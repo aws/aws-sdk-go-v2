@@ -7,2923 +7,2481 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCancelBatchJobExecution                                smithy.SchemaExtensions
-	eCreateApplication                                      smithy.SchemaExtensions
-	eCreateDataSetExportTask                                smithy.SchemaExtensions
-	eCreateDataSetImportTask                                smithy.SchemaExtensions
-	eCreateDeployment                                       smithy.SchemaExtensions
-	eCreateEnvironment                                      smithy.SchemaExtensions
-	eDeleteApplication                                      smithy.SchemaExtensions
-	eDeleteApplicationFromEnvironment                       smithy.SchemaExtensions
-	eDeleteEnvironment                                      smithy.SchemaExtensions
-	eGetApplication                                         smithy.SchemaExtensions
-	eGetApplicationVersion                                  smithy.SchemaExtensions
-	eGetBatchJobExecution                                   smithy.SchemaExtensions
-	eGetDataSetDetails                                      smithy.SchemaExtensions
-	eGetDataSetExportTask                                   smithy.SchemaExtensions
-	eGetDataSetImportTask                                   smithy.SchemaExtensions
-	eGetDeployment                                          smithy.SchemaExtensions
-	eGetEnvironment                                         smithy.SchemaExtensions
-	eGetSignedBluinsightsUrl                                smithy.SchemaExtensions
-	eListApplications                                       smithy.SchemaExtensions
-	eListApplicationVersions                                smithy.SchemaExtensions
-	eListBatchJobDefinitions                                smithy.SchemaExtensions
-	eListBatchJobExecutions                                 smithy.SchemaExtensions
-	eListBatchJobRestartPoints                              smithy.SchemaExtensions
-	eListDataSetExportHistory                               smithy.SchemaExtensions
-	eListDataSetImportHistory                               smithy.SchemaExtensions
-	eListDataSets                                           smithy.SchemaExtensions
-	eListDeployments                                        smithy.SchemaExtensions
-	eListEngineVersions                                     smithy.SchemaExtensions
-	eListEnvironments                                       smithy.SchemaExtensions
-	eListTagsForResource                                    smithy.SchemaExtensions
-	eStartApplication                                       smithy.SchemaExtensions
-	eStartBatchJob                                          smithy.SchemaExtensions
-	eStopApplication                                        smithy.SchemaExtensions
-	eTagResource                                            smithy.SchemaExtensions
-	eUntagResource                                          smithy.SchemaExtensions
-	eUpdateApplication                                      smithy.SchemaExtensions
-	eUpdateEnvironment                                      smithy.SchemaExtensions
-	e_AwsSupernovaControlPlaneService                       smithy.SchemaExtensions
-	eAccessDeniedException                                  smithy.SchemaExtensions
-	eAccessDeniedException_message                          smithy.SchemaExtensions
-	eAlternateKey                                           smithy.SchemaExtensions
-	eAlternateKey_name                                      smithy.SchemaExtensions
-	eAlternateKey_offset                                    smithy.SchemaExtensions
-	eAlternateKey_length                                    smithy.SchemaExtensions
-	eAlternateKey_allowDuplicates                           smithy.SchemaExtensions
-	e_AlternateKeyList                                      smithy.SchemaExtensions
-	e_AlternateKeyList_member                               smithy.SchemaExtensions
-	e_ApplicationDeploymentLifecycle                        smithy.SchemaExtensions
-	e_ApplicationLifecycle                                  smithy.SchemaExtensions
-	eApplicationSummary                                     smithy.SchemaExtensions
-	eApplicationSummary_name                                smithy.SchemaExtensions
-	eApplicationSummary_description                         smithy.SchemaExtensions
-	eApplicationSummary_applicationId                       smithy.SchemaExtensions
-	eApplicationSummary_applicationArn                      smithy.SchemaExtensions
-	eApplicationSummary_applicationVersion                  smithy.SchemaExtensions
-	eApplicationSummary_status                              smithy.SchemaExtensions
-	eApplicationSummary_engineType                          smithy.SchemaExtensions
-	eApplicationSummary_creationTime                        smithy.SchemaExtensions
-	eApplicationSummary_environmentId                       smithy.SchemaExtensions
-	eApplicationSummary_lastStartTime                       smithy.SchemaExtensions
-	eApplicationSummary_versionStatus                       smithy.SchemaExtensions
-	eApplicationSummary_deploymentStatus                    smithy.SchemaExtensions
-	eApplicationSummary_roleArn                             smithy.SchemaExtensions
-	e_ApplicationSummaryList                                smithy.SchemaExtensions
-	e_ApplicationSummaryList_member                         smithy.SchemaExtensions
-	e_ApplicationVersionLifecycle                           smithy.SchemaExtensions
-	eApplicationVersionSummary                              smithy.SchemaExtensions
-	eApplicationVersionSummary_applicationVersion           smithy.SchemaExtensions
-	eApplicationVersionSummary_status                       smithy.SchemaExtensions
-	eApplicationVersionSummary_statusReason                 smithy.SchemaExtensions
-	eApplicationVersionSummary_creationTime                 smithy.SchemaExtensions
-	e_ApplicationVersionSummaryList                         smithy.SchemaExtensions
-	e_ApplicationVersionSummaryList_member                  smithy.SchemaExtensions
-	e_Arn                                                   smithy.SchemaExtensions
-	e_ArnList                                               smithy.SchemaExtensions
-	e_ArnList_member                                        smithy.SchemaExtensions
-	e_AuthSecretsManagerArn                                 smithy.SchemaExtensions
-	eBatchJobDefinition                                     smithy.SchemaExtensions
-	eBatchJobDefinition_fileBatchJobDefinition              smithy.SchemaExtensions
-	eBatchJobDefinition_scriptBatchJobDefinition            smithy.SchemaExtensions
-	e_BatchJobDefinitions                                   smithy.SchemaExtensions
-	e_BatchJobDefinitions_member                            smithy.SchemaExtensions
-	e_BatchJobExecutionStatus                               smithy.SchemaExtensions
-	eBatchJobExecutionSummary                               smithy.SchemaExtensions
-	eBatchJobExecutionSummary_executionId                   smithy.SchemaExtensions
-	eBatchJobExecutionSummary_applicationId                 smithy.SchemaExtensions
-	eBatchJobExecutionSummary_jobId                         smithy.SchemaExtensions
-	eBatchJobExecutionSummary_jobName                       smithy.SchemaExtensions
-	eBatchJobExecutionSummary_jobType                       smithy.SchemaExtensions
-	eBatchJobExecutionSummary_status                        smithy.SchemaExtensions
-	eBatchJobExecutionSummary_startTime                     smithy.SchemaExtensions
-	eBatchJobExecutionSummary_endTime                       smithy.SchemaExtensions
-	eBatchJobExecutionSummary_returnCode                    smithy.SchemaExtensions
-	eBatchJobExecutionSummary_batchJobIdentifier            smithy.SchemaExtensions
-	e_BatchJobExecutionSummaryList                          smithy.SchemaExtensions
-	e_BatchJobExecutionSummaryList_member                   smithy.SchemaExtensions
-	eBatchJobIdentifier                                     smithy.SchemaExtensions
-	eBatchJobIdentifier_fileBatchJobIdentifier              smithy.SchemaExtensions
-	eBatchJobIdentifier_scriptBatchJobIdentifier            smithy.SchemaExtensions
-	eBatchJobIdentifier_s3BatchJobIdentifier                smithy.SchemaExtensions
-	eBatchJobIdentifier_restartBatchJobIdentifier           smithy.SchemaExtensions
-	e_BatchJobParametersMap                                 smithy.SchemaExtensions
-	e_BatchJobParametersMap_key                             smithy.SchemaExtensions
-	e_BatchJobParametersMap_value                           smithy.SchemaExtensions
-	e_BatchJobStepList                                      smithy.SchemaExtensions
-	e_BatchJobStepList_member                               smithy.SchemaExtensions
-	e_BatchJobType                                          smithy.SchemaExtensions
-	e_BatchParamKey                                         smithy.SchemaExtensions
-	e_BatchParamValue                                       smithy.SchemaExtensions
-	e_Boolean                                               smithy.SchemaExtensions
-	e_CapacityValue                                         smithy.SchemaExtensions
-	e_ClientToken                                           smithy.SchemaExtensions
-	eConflictException                                      smithy.SchemaExtensions
-	eConflictException_message                              smithy.SchemaExtensions
-	eConflictException_resourceId                           smithy.SchemaExtensions
-	eConflictException_resourceType                         smithy.SchemaExtensions
-	eDataSet                                                smithy.SchemaExtensions
-	eDataSet_storageType                                    smithy.SchemaExtensions
-	eDataSet_datasetName                                    smithy.SchemaExtensions
-	eDataSet_datasetOrg                                     smithy.SchemaExtensions
-	eDataSet_relativePath                                   smithy.SchemaExtensions
-	eDataSet_recordLength                                   smithy.SchemaExtensions
-	eDatasetDetailOrgAttributes                             smithy.SchemaExtensions
-	eDatasetDetailOrgAttributes_vsam                        smithy.SchemaExtensions
-	eDatasetDetailOrgAttributes_gdg                         smithy.SchemaExtensions
-	eDatasetDetailOrgAttributes_po                          smithy.SchemaExtensions
-	eDatasetDetailOrgAttributes_ps                          smithy.SchemaExtensions
-	eDataSetExportConfig                                    smithy.SchemaExtensions
-	eDataSetExportConfig_s3Location                         smithy.SchemaExtensions
-	eDataSetExportConfig_dataSets                           smithy.SchemaExtensions
-	eDataSetExportItem                                      smithy.SchemaExtensions
-	eDataSetExportItem_datasetName                          smithy.SchemaExtensions
-	eDataSetExportItem_externalLocation                     smithy.SchemaExtensions
-	e_DataSetExportList                                     smithy.SchemaExtensions
-	e_DataSetExportList_member                              smithy.SchemaExtensions
-	eDataSetExportSummary                                   smithy.SchemaExtensions
-	eDataSetExportSummary_total                             smithy.SchemaExtensions
-	eDataSetExportSummary_succeeded                         smithy.SchemaExtensions
-	eDataSetExportSummary_failed                            smithy.SchemaExtensions
-	eDataSetExportSummary_pending                           smithy.SchemaExtensions
-	eDataSetExportSummary_inProgress                        smithy.SchemaExtensions
-	eDataSetExportTask                                      smithy.SchemaExtensions
-	eDataSetExportTask_taskId                               smithy.SchemaExtensions
-	eDataSetExportTask_status                               smithy.SchemaExtensions
-	eDataSetExportTask_summary                              smithy.SchemaExtensions
-	eDataSetExportTask_statusReason                         smithy.SchemaExtensions
-	e_DataSetExportTaskList                                 smithy.SchemaExtensions
-	e_DataSetExportTaskList_member                          smithy.SchemaExtensions
-	eDataSetImportConfig                                    smithy.SchemaExtensions
-	eDataSetImportConfig_s3Location                         smithy.SchemaExtensions
-	eDataSetImportConfig_dataSets                           smithy.SchemaExtensions
-	eDataSetImportItem                                      smithy.SchemaExtensions
-	eDataSetImportItem_dataSet                              smithy.SchemaExtensions
-	eDataSetImportItem_externalLocation                     smithy.SchemaExtensions
-	e_DataSetImportList                                     smithy.SchemaExtensions
-	e_DataSetImportList_member                              smithy.SchemaExtensions
-	eDataSetImportSummary                                   smithy.SchemaExtensions
-	eDataSetImportSummary_total                             smithy.SchemaExtensions
-	eDataSetImportSummary_succeeded                         smithy.SchemaExtensions
-	eDataSetImportSummary_failed                            smithy.SchemaExtensions
-	eDataSetImportSummary_pending                           smithy.SchemaExtensions
-	eDataSetImportSummary_inProgress                        smithy.SchemaExtensions
-	eDataSetImportTask                                      smithy.SchemaExtensions
-	eDataSetImportTask_taskId                               smithy.SchemaExtensions
-	eDataSetImportTask_status                               smithy.SchemaExtensions
-	eDataSetImportTask_summary                              smithy.SchemaExtensions
-	eDataSetImportTask_statusReason                         smithy.SchemaExtensions
-	e_DataSetImportTaskList                                 smithy.SchemaExtensions
-	e_DataSetImportTaskList_member                          smithy.SchemaExtensions
-	eDatasetOrgAttributes                                   smithy.SchemaExtensions
-	eDatasetOrgAttributes_vsam                              smithy.SchemaExtensions
-	eDatasetOrgAttributes_gdg                               smithy.SchemaExtensions
-	eDatasetOrgAttributes_po                                smithy.SchemaExtensions
-	eDatasetOrgAttributes_ps                                smithy.SchemaExtensions
-	e_DataSetsSummaryList                                   smithy.SchemaExtensions
-	e_DataSetsSummaryList_member                            smithy.SchemaExtensions
-	eDataSetSummary                                         smithy.SchemaExtensions
-	eDataSetSummary_dataSetName                             smithy.SchemaExtensions
-	eDataSetSummary_dataSetOrg                              smithy.SchemaExtensions
-	eDataSetSummary_format                                  smithy.SchemaExtensions
-	eDataSetSummary_creationTime                            smithy.SchemaExtensions
-	eDataSetSummary_lastUpdatedTime                         smithy.SchemaExtensions
-	eDataSetSummary_lastReferencedTime                      smithy.SchemaExtensions
-	e_DataSetTaskLifecycle                                  smithy.SchemaExtensions
-	eDefinition                                             smithy.SchemaExtensions
-	eDefinition_s3Location                                  smithy.SchemaExtensions
-	eDefinition_content                                     smithy.SchemaExtensions
-	eDeployedVersionSummary                                 smithy.SchemaExtensions
-	eDeployedVersionSummary_applicationVersion              smithy.SchemaExtensions
-	eDeployedVersionSummary_status                          smithy.SchemaExtensions
-	eDeployedVersionSummary_statusReason                    smithy.SchemaExtensions
-	e_DeploymentLifecycle                                   smithy.SchemaExtensions
-	e_DeploymentList                                        smithy.SchemaExtensions
-	e_DeploymentList_member                                 smithy.SchemaExtensions
-	eDeploymentSummary                                      smithy.SchemaExtensions
-	eDeploymentSummary_deploymentId                         smithy.SchemaExtensions
-	eDeploymentSummary_applicationId                        smithy.SchemaExtensions
-	eDeploymentSummary_environmentId                        smithy.SchemaExtensions
-	eDeploymentSummary_applicationVersion                   smithy.SchemaExtensions
-	eDeploymentSummary_status                               smithy.SchemaExtensions
-	eDeploymentSummary_creationTime                         smithy.SchemaExtensions
-	eDeploymentSummary_statusReason                         smithy.SchemaExtensions
-	eEfsStorageConfiguration                                smithy.SchemaExtensions
-	eEfsStorageConfiguration_fileSystemId                   smithy.SchemaExtensions
-	eEfsStorageConfiguration_mountPoint                     smithy.SchemaExtensions
-	e_EngineType                                            smithy.SchemaExtensions
-	e_EngineVersion                                         smithy.SchemaExtensions
-	eEngineVersionsSummary                                  smithy.SchemaExtensions
-	eEngineVersionsSummary_engineType                       smithy.SchemaExtensions
-	eEngineVersionsSummary_engineVersion                    smithy.SchemaExtensions
-	e_EngineVersionsSummaryList                             smithy.SchemaExtensions
-	e_EngineVersionsSummaryList_member                      smithy.SchemaExtensions
-	e_EntityDescription                                     smithy.SchemaExtensions
-	e_EntityName                                            smithy.SchemaExtensions
-	e_EntityNameList                                        smithy.SchemaExtensions
-	e_EntityNameList_member                                 smithy.SchemaExtensions
-	e_EnvironmentLifecycle                                  smithy.SchemaExtensions
-	eEnvironmentSummary                                     smithy.SchemaExtensions
-	eEnvironmentSummary_name                                smithy.SchemaExtensions
-	eEnvironmentSummary_environmentArn                      smithy.SchemaExtensions
-	eEnvironmentSummary_environmentId                       smithy.SchemaExtensions
-	eEnvironmentSummary_instanceType                        smithy.SchemaExtensions
-	eEnvironmentSummary_status                              smithy.SchemaExtensions
-	eEnvironmentSummary_engineType                          smithy.SchemaExtensions
-	eEnvironmentSummary_engineVersion                       smithy.SchemaExtensions
-	eEnvironmentSummary_creationTime                        smithy.SchemaExtensions
-	eEnvironmentSummary_networkType                         smithy.SchemaExtensions
-	e_EnvironmentSummaryList                                smithy.SchemaExtensions
-	e_EnvironmentSummaryList_member                         smithy.SchemaExtensions
-	eExecutionTimeoutException                              smithy.SchemaExtensions
-	eExecutionTimeoutException_message                      smithy.SchemaExtensions
-	eExternalLocation                                       smithy.SchemaExtensions
-	eExternalLocation_s3Location                            smithy.SchemaExtensions
-	eFileBatchJobDefinition                                 smithy.SchemaExtensions
-	eFileBatchJobDefinition_fileName                        smithy.SchemaExtensions
-	eFileBatchJobDefinition_folderPath                      smithy.SchemaExtensions
-	eFileBatchJobIdentifier                                 smithy.SchemaExtensions
-	eFileBatchJobIdentifier_fileName                        smithy.SchemaExtensions
-	eFileBatchJobIdentifier_folderPath                      smithy.SchemaExtensions
-	eFsxStorageConfiguration                                smithy.SchemaExtensions
-	eFsxStorageConfiguration_fileSystemId                   smithy.SchemaExtensions
-	eFsxStorageConfiguration_mountPoint                     smithy.SchemaExtensions
-	eGdgAttributes                                          smithy.SchemaExtensions
-	eGdgAttributes_limit                                    smithy.SchemaExtensions
-	eGdgAttributes_rollDisposition                          smithy.SchemaExtensions
-	eGdgDetailAttributes                                    smithy.SchemaExtensions
-	eGdgDetailAttributes_limit                              smithy.SchemaExtensions
-	eGdgDetailAttributes_rollDisposition                    smithy.SchemaExtensions
-	eHighAvailabilityConfig                                 smithy.SchemaExtensions
-	eHighAvailabilityConfig_desiredCapacity                 smithy.SchemaExtensions
-	e_Identifier                                            smithy.SchemaExtensions
-	e_IdentifierList                                        smithy.SchemaExtensions
-	e_IdentifierList_member                                 smithy.SchemaExtensions
-	e_Integer                                               smithy.SchemaExtensions
-	eInternalServerException                                smithy.SchemaExtensions
-	eInternalServerException_message                        smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds              smithy.SchemaExtensions
-	eJobIdentifier                                          smithy.SchemaExtensions
-	eJobIdentifier_fileName                                 smithy.SchemaExtensions
-	eJobIdentifier_scriptName                               smithy.SchemaExtensions
-	eJobStep                                                smithy.SchemaExtensions
-	eJobStep_stepNumber                                     smithy.SchemaExtensions
-	eJobStep_stepName                                       smithy.SchemaExtensions
-	eJobStep_procStepNumber                                 smithy.SchemaExtensions
-	eJobStep_procStepName                                   smithy.SchemaExtensions
-	eJobStep_stepCondCode                                   smithy.SchemaExtensions
-	eJobStep_stepRestartable                                smithy.SchemaExtensions
-	eJobStep_stepCheckpoint                                 smithy.SchemaExtensions
-	eJobStep_stepCheckpointStatus                           smithy.SchemaExtensions
-	eJobStep_stepCheckpointTime                             smithy.SchemaExtensions
-	eJobStepRestartMarker                                   smithy.SchemaExtensions
-	eJobStepRestartMarker_fromStep                          smithy.SchemaExtensions
-	eJobStepRestartMarker_fromProcStep                      smithy.SchemaExtensions
-	eJobStepRestartMarker_toStep                            smithy.SchemaExtensions
-	eJobStepRestartMarker_toProcStep                        smithy.SchemaExtensions
-	eJobStepRestartMarker_stepCheckpoint                    smithy.SchemaExtensions
-	eJobStepRestartMarker_skip                              smithy.SchemaExtensions
-	e_KMSKeyId                                              smithy.SchemaExtensions
-	e_LogGroupIdentifier                                    smithy.SchemaExtensions
-	e_LogGroupSummaries                                     smithy.SchemaExtensions
-	e_LogGroupSummaries_member                              smithy.SchemaExtensions
-	eLogGroupSummary                                        smithy.SchemaExtensions
-	eLogGroupSummary_logType                                smithy.SchemaExtensions
-	eLogGroupSummary_logGroupName                           smithy.SchemaExtensions
-	eMaintenanceSchedule                                    smithy.SchemaExtensions
-	eMaintenanceSchedule_startTime                          smithy.SchemaExtensions
-	eMaintenanceSchedule_endTime                            smithy.SchemaExtensions
-	e_MaxResults                                            smithy.SchemaExtensions
-	e_NetworkType                                           smithy.SchemaExtensions
-	e_NextToken                                             smithy.SchemaExtensions
-	ePendingMaintenance                                     smithy.SchemaExtensions
-	ePendingMaintenance_schedule                            smithy.SchemaExtensions
-	ePendingMaintenance_engineVersion                       smithy.SchemaExtensions
-	ePoAttributes                                           smithy.SchemaExtensions
-	ePoAttributes_format                                    smithy.SchemaExtensions
-	ePoAttributes_encoding                                  smithy.SchemaExtensions
-	ePoAttributes_memberFileExtensions                      smithy.SchemaExtensions
-	ePoDetailAttributes                                     smithy.SchemaExtensions
-	ePoDetailAttributes_format                              smithy.SchemaExtensions
-	ePoDetailAttributes_encoding                            smithy.SchemaExtensions
-	e_PortList                                              smithy.SchemaExtensions
-	e_PortList_member                                       smithy.SchemaExtensions
-	ePrimaryKey                                             smithy.SchemaExtensions
-	ePrimaryKey_name                                        smithy.SchemaExtensions
-	ePrimaryKey_offset                                      smithy.SchemaExtensions
-	ePrimaryKey_length                                      smithy.SchemaExtensions
-	ePsAttributes                                           smithy.SchemaExtensions
-	ePsAttributes_format                                    smithy.SchemaExtensions
-	ePsAttributes_encoding                                  smithy.SchemaExtensions
-	ePsDetailAttributes                                     smithy.SchemaExtensions
-	ePsDetailAttributes_format                              smithy.SchemaExtensions
-	ePsDetailAttributes_encoding                            smithy.SchemaExtensions
-	eRecordLength                                           smithy.SchemaExtensions
-	eRecordLength_min                                       smithy.SchemaExtensions
-	eRecordLength_max                                       smithy.SchemaExtensions
-	eResourceNotFoundException                              smithy.SchemaExtensions
-	eResourceNotFoundException_message                      smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                   smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                 smithy.SchemaExtensions
-	eRestartBatchJobIdentifier                              smithy.SchemaExtensions
-	eRestartBatchJobIdentifier_executionId                  smithy.SchemaExtensions
-	eRestartBatchJobIdentifier_jobStepRestartMarker         smithy.SchemaExtensions
-	eS3BatchJobIdentifier                                   smithy.SchemaExtensions
-	eS3BatchJobIdentifier_bucket                            smithy.SchemaExtensions
-	eS3BatchJobIdentifier_keyPrefix                         smithy.SchemaExtensions
-	eS3BatchJobIdentifier_identifier                        smithy.SchemaExtensions
-	eScriptBatchJobDefinition                               smithy.SchemaExtensions
-	eScriptBatchJobDefinition_scriptName                    smithy.SchemaExtensions
-	eScriptBatchJobIdentifier                               smithy.SchemaExtensions
-	eScriptBatchJobIdentifier_scriptName                    smithy.SchemaExtensions
-	eServiceQuotaExceededException                          smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                  smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId               smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType             smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode              smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                smithy.SchemaExtensions
-	eServiceUnavailableException                            smithy.SchemaExtensions
-	eServiceUnavailableException_message                    smithy.SchemaExtensions
-	eStorageConfiguration                                   smithy.SchemaExtensions
-	eStorageConfiguration_efs                               smithy.SchemaExtensions
-	eStorageConfiguration_fsx                               smithy.SchemaExtensions
-	e_StorageConfigurationList                              smithy.SchemaExtensions
-	e_StorageConfigurationList_member                       smithy.SchemaExtensions
-	e_String100                                             smithy.SchemaExtensions
-	e_String20                                              smithy.SchemaExtensions
-	e_String200                                             smithy.SchemaExtensions
-	e_String2000                                            smithy.SchemaExtensions
-	e_String20List                                          smithy.SchemaExtensions
-	e_String20List_member                                   smithy.SchemaExtensions
-	e_String50                                              smithy.SchemaExtensions
-	e_String50List                                          smithy.SchemaExtensions
-	e_String50List_member                                   smithy.SchemaExtensions
-	e_StringFree65000                                       smithy.SchemaExtensions
-	e_TagKey                                                smithy.SchemaExtensions
-	e_TagKeyList                                            smithy.SchemaExtensions
-	e_TagKeyList_member                                     smithy.SchemaExtensions
-	e_TagMap                                                smithy.SchemaExtensions
-	e_TagMap_key                                            smithy.SchemaExtensions
-	e_TagMap_value                                          smithy.SchemaExtensions
-	e_TagValue                                              smithy.SchemaExtensions
-	eThrottlingException                                    smithy.SchemaExtensions
-	eThrottlingException_message                            smithy.SchemaExtensions
-	eThrottlingException_serviceCode                        smithy.SchemaExtensions
-	eThrottlingException_quotaCode                          smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                  smithy.SchemaExtensions
-	e_Timestamp                                             smithy.SchemaExtensions
-	eValidationException                                    smithy.SchemaExtensions
-	eValidationException_message                            smithy.SchemaExtensions
-	eValidationException_reason                             smithy.SchemaExtensions
-	eValidationException_fieldList                          smithy.SchemaExtensions
-	eValidationExceptionField                               smithy.SchemaExtensions
-	eValidationExceptionField_name                          smithy.SchemaExtensions
-	eValidationExceptionField_message                       smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                          smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                   smithy.SchemaExtensions
-	e_ValidationExceptionReason                             smithy.SchemaExtensions
-	e_Version                                               smithy.SchemaExtensions
-	eVsamAttributes                                         smithy.SchemaExtensions
-	eVsamAttributes_format                                  smithy.SchemaExtensions
-	eVsamAttributes_encoding                                smithy.SchemaExtensions
-	eVsamAttributes_compressed                              smithy.SchemaExtensions
-	eVsamAttributes_primaryKey                              smithy.SchemaExtensions
-	eVsamAttributes_alternateKeys                           smithy.SchemaExtensions
-	eVsamDetailAttributes                                   smithy.SchemaExtensions
-	eVsamDetailAttributes_encoding                          smithy.SchemaExtensions
-	eVsamDetailAttributes_recordFormat                      smithy.SchemaExtensions
-	eVsamDetailAttributes_compressed                        smithy.SchemaExtensions
-	eVsamDetailAttributes_cacheAtStartup                    smithy.SchemaExtensions
-	eVsamDetailAttributes_primaryKey                        smithy.SchemaExtensions
-	eVsamDetailAttributes_alternateKeys                     smithy.SchemaExtensions
-	eCancelBatchJobExecutionRequest                         smithy.SchemaExtensions
-	eCancelBatchJobExecutionRequest_applicationId           smithy.SchemaExtensions
-	eCancelBatchJobExecutionRequest_executionId             smithy.SchemaExtensions
-	eCancelBatchJobExecutionRequest_authSecretsManagerArn   smithy.SchemaExtensions
-	eCancelBatchJobExecutionResponse                        smithy.SchemaExtensions
-	eCreateApplicationRequest                               smithy.SchemaExtensions
-	eCreateApplicationRequest_name                          smithy.SchemaExtensions
-	eCreateApplicationRequest_description                   smithy.SchemaExtensions
-	eCreateApplicationRequest_engineType                    smithy.SchemaExtensions
-	eCreateApplicationRequest_definition                    smithy.SchemaExtensions
-	eCreateApplicationRequest_tags                          smithy.SchemaExtensions
-	eCreateApplicationRequest_clientToken                   smithy.SchemaExtensions
-	eCreateApplicationRequest_kmsKeyId                      smithy.SchemaExtensions
-	eCreateApplicationRequest_roleArn                       smithy.SchemaExtensions
-	eCreateApplicationResponse                              smithy.SchemaExtensions
-	eCreateApplicationResponse_applicationArn               smithy.SchemaExtensions
-	eCreateApplicationResponse_applicationId                smithy.SchemaExtensions
-	eCreateApplicationResponse_applicationVersion           smithy.SchemaExtensions
-	eCreateDataSetExportTaskRequest                         smithy.SchemaExtensions
-	eCreateDataSetExportTaskRequest_applicationId           smithy.SchemaExtensions
-	eCreateDataSetExportTaskRequest_exportConfig            smithy.SchemaExtensions
-	eCreateDataSetExportTaskRequest_clientToken             smithy.SchemaExtensions
-	eCreateDataSetExportTaskRequest_kmsKeyId                smithy.SchemaExtensions
-	eCreateDataSetExportTaskResponse                        smithy.SchemaExtensions
-	eCreateDataSetExportTaskResponse_taskId                 smithy.SchemaExtensions
-	eCreateDataSetImportTaskRequest                         smithy.SchemaExtensions
-	eCreateDataSetImportTaskRequest_applicationId           smithy.SchemaExtensions
-	eCreateDataSetImportTaskRequest_importConfig            smithy.SchemaExtensions
-	eCreateDataSetImportTaskRequest_clientToken             smithy.SchemaExtensions
-	eCreateDataSetImportTaskResponse                        smithy.SchemaExtensions
-	eCreateDataSetImportTaskResponse_taskId                 smithy.SchemaExtensions
-	eCreateDeploymentRequest                                smithy.SchemaExtensions
-	eCreateDeploymentRequest_environmentId                  smithy.SchemaExtensions
-	eCreateDeploymentRequest_applicationId                  smithy.SchemaExtensions
-	eCreateDeploymentRequest_applicationVersion             smithy.SchemaExtensions
-	eCreateDeploymentRequest_clientToken                    smithy.SchemaExtensions
-	eCreateDeploymentResponse                               smithy.SchemaExtensions
-	eCreateDeploymentResponse_deploymentId                  smithy.SchemaExtensions
-	eCreateEnvironmentRequest                               smithy.SchemaExtensions
-	eCreateEnvironmentRequest_name                          smithy.SchemaExtensions
-	eCreateEnvironmentRequest_instanceType                  smithy.SchemaExtensions
-	eCreateEnvironmentRequest_description                   smithy.SchemaExtensions
-	eCreateEnvironmentRequest_engineType                    smithy.SchemaExtensions
-	eCreateEnvironmentRequest_engineVersion                 smithy.SchemaExtensions
-	eCreateEnvironmentRequest_subnetIds                     smithy.SchemaExtensions
-	eCreateEnvironmentRequest_securityGroupIds              smithy.SchemaExtensions
-	eCreateEnvironmentRequest_storageConfigurations         smithy.SchemaExtensions
-	eCreateEnvironmentRequest_publiclyAccessible            smithy.SchemaExtensions
-	eCreateEnvironmentRequest_highAvailabilityConfig        smithy.SchemaExtensions
-	eCreateEnvironmentRequest_tags                          smithy.SchemaExtensions
-	eCreateEnvironmentRequest_preferredMaintenanceWindow    smithy.SchemaExtensions
-	eCreateEnvironmentRequest_networkType                   smithy.SchemaExtensions
-	eCreateEnvironmentRequest_clientToken                   smithy.SchemaExtensions
-	eCreateEnvironmentRequest_kmsKeyId                      smithy.SchemaExtensions
-	eCreateEnvironmentResponse                              smithy.SchemaExtensions
-	eCreateEnvironmentResponse_environmentId                smithy.SchemaExtensions
-	eDeleteApplicationFromEnvironmentRequest                smithy.SchemaExtensions
-	eDeleteApplicationFromEnvironmentRequest_applicationId  smithy.SchemaExtensions
-	eDeleteApplicationFromEnvironmentRequest_environmentId  smithy.SchemaExtensions
-	eDeleteApplicationFromEnvironmentResponse               smithy.SchemaExtensions
-	eDeleteApplicationRequest                               smithy.SchemaExtensions
-	eDeleteApplicationRequest_applicationId                 smithy.SchemaExtensions
-	eDeleteApplicationResponse                              smithy.SchemaExtensions
-	eDeleteEnvironmentRequest                               smithy.SchemaExtensions
-	eDeleteEnvironmentRequest_environmentId                 smithy.SchemaExtensions
-	eDeleteEnvironmentResponse                              smithy.SchemaExtensions
-	eGetApplicationRequest                                  smithy.SchemaExtensions
-	eGetApplicationRequest_applicationId                    smithy.SchemaExtensions
-	eGetApplicationResponse                                 smithy.SchemaExtensions
-	eGetApplicationResponse_name                            smithy.SchemaExtensions
-	eGetApplicationResponse_description                     smithy.SchemaExtensions
-	eGetApplicationResponse_applicationId                   smithy.SchemaExtensions
-	eGetApplicationResponse_applicationArn                  smithy.SchemaExtensions
-	eGetApplicationResponse_status                          smithy.SchemaExtensions
-	eGetApplicationResponse_latestVersion                   smithy.SchemaExtensions
-	eGetApplicationResponse_deployedVersion                 smithy.SchemaExtensions
-	eGetApplicationResponse_engineType                      smithy.SchemaExtensions
-	eGetApplicationResponse_logGroups                       smithy.SchemaExtensions
-	eGetApplicationResponse_creationTime                    smithy.SchemaExtensions
-	eGetApplicationResponse_lastStartTime                   smithy.SchemaExtensions
-	eGetApplicationResponse_tags                            smithy.SchemaExtensions
-	eGetApplicationResponse_environmentId                   smithy.SchemaExtensions
-	eGetApplicationResponse_targetGroupArns                 smithy.SchemaExtensions
-	eGetApplicationResponse_listenerArns                    smithy.SchemaExtensions
-	eGetApplicationResponse_listenerPorts                   smithy.SchemaExtensions
-	eGetApplicationResponse_loadBalancerDnsName             smithy.SchemaExtensions
-	eGetApplicationResponse_statusReason                    smithy.SchemaExtensions
-	eGetApplicationResponse_kmsKeyId                        smithy.SchemaExtensions
-	eGetApplicationResponse_roleArn                         smithy.SchemaExtensions
-	eGetApplicationVersionRequest                           smithy.SchemaExtensions
-	eGetApplicationVersionRequest_applicationId             smithy.SchemaExtensions
-	eGetApplicationVersionRequest_applicationVersion        smithy.SchemaExtensions
-	eGetApplicationVersionResponse                          smithy.SchemaExtensions
-	eGetApplicationVersionResponse_name                     smithy.SchemaExtensions
-	eGetApplicationVersionResponse_applicationVersion       smithy.SchemaExtensions
-	eGetApplicationVersionResponse_description              smithy.SchemaExtensions
-	eGetApplicationVersionResponse_definitionContent        smithy.SchemaExtensions
-	eGetApplicationVersionResponse_status                   smithy.SchemaExtensions
-	eGetApplicationVersionResponse_creationTime             smithy.SchemaExtensions
-	eGetApplicationVersionResponse_statusReason             smithy.SchemaExtensions
-	eGetBatchJobExecutionRequest                            smithy.SchemaExtensions
-	eGetBatchJobExecutionRequest_applicationId              smithy.SchemaExtensions
-	eGetBatchJobExecutionRequest_executionId                smithy.SchemaExtensions
-	eGetBatchJobExecutionResponse                           smithy.SchemaExtensions
-	eGetBatchJobExecutionResponse_executionId               smithy.SchemaExtensions
-	eGetBatchJobExecutionResponse_applicationId             smithy.SchemaExtensions
-	eGetBatchJobExecutionResponse_jobId                     smithy.SchemaExtensions
-	eGetBatchJobExecutionResponse_jobName                   smithy.SchemaExtensions
-	eGetBatchJobExecutionResponse_jobUser                   smithy.SchemaExtensions
-	eGetBatchJobExecutionResponse_jobType                   smithy.SchemaExtensions
-	eGetBatchJobExecutionResponse_status                    smithy.SchemaExtensions
-	eGetBatchJobExecutionResponse_startTime                 smithy.SchemaExtensions
-	eGetBatchJobExecutionResponse_endTime                   smithy.SchemaExtensions
-	eGetBatchJobExecutionResponse_statusReason              smithy.SchemaExtensions
-	eGetBatchJobExecutionResponse_returnCode                smithy.SchemaExtensions
-	eGetBatchJobExecutionResponse_batchJobIdentifier        smithy.SchemaExtensions
-	eGetBatchJobExecutionResponse_jobStepRestartMarker      smithy.SchemaExtensions
-	eGetDataSetDetailsRequest                               smithy.SchemaExtensions
-	eGetDataSetDetailsRequest_applicationId                 smithy.SchemaExtensions
-	eGetDataSetDetailsRequest_dataSetName                   smithy.SchemaExtensions
-	eGetDataSetDetailsResponse                              smithy.SchemaExtensions
-	eGetDataSetDetailsResponse_dataSetName                  smithy.SchemaExtensions
-	eGetDataSetDetailsResponse_dataSetOrg                   smithy.SchemaExtensions
-	eGetDataSetDetailsResponse_recordLength                 smithy.SchemaExtensions
-	eGetDataSetDetailsResponse_location                     smithy.SchemaExtensions
-	eGetDataSetDetailsResponse_blocksize                    smithy.SchemaExtensions
-	eGetDataSetDetailsResponse_creationTime                 smithy.SchemaExtensions
-	eGetDataSetDetailsResponse_lastUpdatedTime              smithy.SchemaExtensions
-	eGetDataSetDetailsResponse_lastReferencedTime           smithy.SchemaExtensions
-	eGetDataSetDetailsResponse_fileSize                     smithy.SchemaExtensions
-	eGetDataSetExportTaskRequest                            smithy.SchemaExtensions
-	eGetDataSetExportTaskRequest_applicationId              smithy.SchemaExtensions
-	eGetDataSetExportTaskRequest_taskId                     smithy.SchemaExtensions
-	eGetDataSetExportTaskResponse                           smithy.SchemaExtensions
-	eGetDataSetExportTaskResponse_taskId                    smithy.SchemaExtensions
-	eGetDataSetExportTaskResponse_status                    smithy.SchemaExtensions
-	eGetDataSetExportTaskResponse_summary                   smithy.SchemaExtensions
-	eGetDataSetExportTaskResponse_statusReason              smithy.SchemaExtensions
-	eGetDataSetExportTaskResponse_kmsKeyArn                 smithy.SchemaExtensions
-	eGetDataSetImportTaskRequest                            smithy.SchemaExtensions
-	eGetDataSetImportTaskRequest_applicationId              smithy.SchemaExtensions
-	eGetDataSetImportTaskRequest_taskId                     smithy.SchemaExtensions
-	eGetDataSetImportTaskResponse                           smithy.SchemaExtensions
-	eGetDataSetImportTaskResponse_taskId                    smithy.SchemaExtensions
-	eGetDataSetImportTaskResponse_status                    smithy.SchemaExtensions
-	eGetDataSetImportTaskResponse_summary                   smithy.SchemaExtensions
-	eGetDeploymentRequest                                   smithy.SchemaExtensions
-	eGetDeploymentRequest_deploymentId                      smithy.SchemaExtensions
-	eGetDeploymentRequest_applicationId                     smithy.SchemaExtensions
-	eGetDeploymentResponse                                  smithy.SchemaExtensions
-	eGetDeploymentResponse_deploymentId                     smithy.SchemaExtensions
-	eGetDeploymentResponse_applicationId                    smithy.SchemaExtensions
-	eGetDeploymentResponse_environmentId                    smithy.SchemaExtensions
-	eGetDeploymentResponse_applicationVersion               smithy.SchemaExtensions
-	eGetDeploymentResponse_status                           smithy.SchemaExtensions
-	eGetDeploymentResponse_creationTime                     smithy.SchemaExtensions
-	eGetDeploymentResponse_statusReason                     smithy.SchemaExtensions
-	eGetEnvironmentRequest                                  smithy.SchemaExtensions
-	eGetEnvironmentRequest_environmentId                    smithy.SchemaExtensions
-	eGetEnvironmentResponse                                 smithy.SchemaExtensions
-	eGetEnvironmentResponse_name                            smithy.SchemaExtensions
-	eGetEnvironmentResponse_description                     smithy.SchemaExtensions
-	eGetEnvironmentResponse_environmentArn                  smithy.SchemaExtensions
-	eGetEnvironmentResponse_environmentId                   smithy.SchemaExtensions
-	eGetEnvironmentResponse_instanceType                    smithy.SchemaExtensions
-	eGetEnvironmentResponse_status                          smithy.SchemaExtensions
-	eGetEnvironmentResponse_engineType                      smithy.SchemaExtensions
-	eGetEnvironmentResponse_engineVersion                   smithy.SchemaExtensions
-	eGetEnvironmentResponse_vpcId                           smithy.SchemaExtensions
-	eGetEnvironmentResponse_subnetIds                       smithy.SchemaExtensions
-	eGetEnvironmentResponse_securityGroupIds                smithy.SchemaExtensions
-	eGetEnvironmentResponse_creationTime                    smithy.SchemaExtensions
-	eGetEnvironmentResponse_storageConfigurations           smithy.SchemaExtensions
-	eGetEnvironmentResponse_tags                            smithy.SchemaExtensions
-	eGetEnvironmentResponse_highAvailabilityConfig          smithy.SchemaExtensions
-	eGetEnvironmentResponse_publiclyAccessible              smithy.SchemaExtensions
-	eGetEnvironmentResponse_actualCapacity                  smithy.SchemaExtensions
-	eGetEnvironmentResponse_loadBalancerArn                 smithy.SchemaExtensions
-	eGetEnvironmentResponse_statusReason                    smithy.SchemaExtensions
-	eGetEnvironmentResponse_preferredMaintenanceWindow      smithy.SchemaExtensions
-	eGetEnvironmentResponse_pendingMaintenance              smithy.SchemaExtensions
-	eGetEnvironmentResponse_kmsKeyId                        smithy.SchemaExtensions
-	eGetEnvironmentResponse_networkType                     smithy.SchemaExtensions
-	eGetSignedBluinsightsUrlResponse                        smithy.SchemaExtensions
-	eGetSignedBluinsightsUrlResponse_signedBiUrl            smithy.SchemaExtensions
-	eListApplicationsRequest                                smithy.SchemaExtensions
-	eListApplicationsRequest_nextToken                      smithy.SchemaExtensions
-	eListApplicationsRequest_maxResults                     smithy.SchemaExtensions
-	eListApplicationsRequest_names                          smithy.SchemaExtensions
-	eListApplicationsRequest_environmentId                  smithy.SchemaExtensions
-	eListApplicationsResponse                               smithy.SchemaExtensions
-	eListApplicationsResponse_applications                  smithy.SchemaExtensions
-	eListApplicationsResponse_nextToken                     smithy.SchemaExtensions
-	eListApplicationVersionsRequest                         smithy.SchemaExtensions
-	eListApplicationVersionsRequest_nextToken               smithy.SchemaExtensions
-	eListApplicationVersionsRequest_maxResults              smithy.SchemaExtensions
-	eListApplicationVersionsRequest_applicationId           smithy.SchemaExtensions
-	eListApplicationVersionsResponse                        smithy.SchemaExtensions
-	eListApplicationVersionsResponse_applicationVersions    smithy.SchemaExtensions
-	eListApplicationVersionsResponse_nextToken              smithy.SchemaExtensions
-	eListBatchJobDefinitionsRequest                         smithy.SchemaExtensions
-	eListBatchJobDefinitionsRequest_nextToken               smithy.SchemaExtensions
-	eListBatchJobDefinitionsRequest_maxResults              smithy.SchemaExtensions
-	eListBatchJobDefinitionsRequest_applicationId           smithy.SchemaExtensions
-	eListBatchJobDefinitionsRequest_prefix                  smithy.SchemaExtensions
-	eListBatchJobDefinitionsResponse                        smithy.SchemaExtensions
-	eListBatchJobDefinitionsResponse_batchJobDefinitions    smithy.SchemaExtensions
-	eListBatchJobDefinitionsResponse_nextToken              smithy.SchemaExtensions
-	eListBatchJobExecutionsRequest                          smithy.SchemaExtensions
-	eListBatchJobExecutionsRequest_nextToken                smithy.SchemaExtensions
-	eListBatchJobExecutionsRequest_maxResults               smithy.SchemaExtensions
-	eListBatchJobExecutionsRequest_applicationId            smithy.SchemaExtensions
-	eListBatchJobExecutionsRequest_executionIds             smithy.SchemaExtensions
-	eListBatchJobExecutionsRequest_jobName                  smithy.SchemaExtensions
-	eListBatchJobExecutionsRequest_status                   smithy.SchemaExtensions
-	eListBatchJobExecutionsRequest_startedAfter             smithy.SchemaExtensions
-	eListBatchJobExecutionsRequest_startedBefore            smithy.SchemaExtensions
-	eListBatchJobExecutionsResponse                         smithy.SchemaExtensions
-	eListBatchJobExecutionsResponse_batchJobExecutions      smithy.SchemaExtensions
-	eListBatchJobExecutionsResponse_nextToken               smithy.SchemaExtensions
-	eListBatchJobRestartPointsRequest                       smithy.SchemaExtensions
-	eListBatchJobRestartPointsRequest_applicationId         smithy.SchemaExtensions
-	eListBatchJobRestartPointsRequest_executionId           smithy.SchemaExtensions
-	eListBatchJobRestartPointsRequest_authSecretsManagerArn smithy.SchemaExtensions
-	eListBatchJobRestartPointsResponse                      smithy.SchemaExtensions
-	eListBatchJobRestartPointsResponse_batchJobSteps        smithy.SchemaExtensions
-	eListDataSetExportHistoryRequest                        smithy.SchemaExtensions
-	eListDataSetExportHistoryRequest_nextToken              smithy.SchemaExtensions
-	eListDataSetExportHistoryRequest_maxResults             smithy.SchemaExtensions
-	eListDataSetExportHistoryRequest_applicationId          smithy.SchemaExtensions
-	eListDataSetExportHistoryResponse                       smithy.SchemaExtensions
-	eListDataSetExportHistoryResponse_dataSetExportTasks    smithy.SchemaExtensions
-	eListDataSetExportHistoryResponse_nextToken             smithy.SchemaExtensions
-	eListDataSetImportHistoryRequest                        smithy.SchemaExtensions
-	eListDataSetImportHistoryRequest_nextToken              smithy.SchemaExtensions
-	eListDataSetImportHistoryRequest_maxResults             smithy.SchemaExtensions
-	eListDataSetImportHistoryRequest_applicationId          smithy.SchemaExtensions
-	eListDataSetImportHistoryResponse                       smithy.SchemaExtensions
-	eListDataSetImportHistoryResponse_dataSetImportTasks    smithy.SchemaExtensions
-	eListDataSetImportHistoryResponse_nextToken             smithy.SchemaExtensions
-	eListDataSetsRequest                                    smithy.SchemaExtensions
-	eListDataSetsRequest_applicationId                      smithy.SchemaExtensions
-	eListDataSetsRequest_nextToken                          smithy.SchemaExtensions
-	eListDataSetsRequest_maxResults                         smithy.SchemaExtensions
-	eListDataSetsRequest_prefix                             smithy.SchemaExtensions
-	eListDataSetsRequest_nameFilter                         smithy.SchemaExtensions
-	eListDataSetsResponse                                   smithy.SchemaExtensions
-	eListDataSetsResponse_dataSets                          smithy.SchemaExtensions
-	eListDataSetsResponse_nextToken                         smithy.SchemaExtensions
-	eListDeploymentsRequest                                 smithy.SchemaExtensions
-	eListDeploymentsRequest_nextToken                       smithy.SchemaExtensions
-	eListDeploymentsRequest_maxResults                      smithy.SchemaExtensions
-	eListDeploymentsRequest_applicationId                   smithy.SchemaExtensions
-	eListDeploymentsResponse                                smithy.SchemaExtensions
-	eListDeploymentsResponse_deployments                    smithy.SchemaExtensions
-	eListDeploymentsResponse_nextToken                      smithy.SchemaExtensions
-	eListEngineVersionsRequest                              smithy.SchemaExtensions
-	eListEngineVersionsRequest_engineType                   smithy.SchemaExtensions
-	eListEngineVersionsRequest_nextToken                    smithy.SchemaExtensions
-	eListEngineVersionsRequest_maxResults                   smithy.SchemaExtensions
-	eListEngineVersionsResponse                             smithy.SchemaExtensions
-	eListEngineVersionsResponse_engineVersions              smithy.SchemaExtensions
-	eListEngineVersionsResponse_nextToken                   smithy.SchemaExtensions
-	eListEnvironmentsRequest                                smithy.SchemaExtensions
-	eListEnvironmentsRequest_nextToken                      smithy.SchemaExtensions
-	eListEnvironmentsRequest_maxResults                     smithy.SchemaExtensions
-	eListEnvironmentsRequest_names                          smithy.SchemaExtensions
-	eListEnvironmentsRequest_engineType                     smithy.SchemaExtensions
-	eListEnvironmentsResponse                               smithy.SchemaExtensions
-	eListEnvironmentsResponse_environments                  smithy.SchemaExtensions
-	eListEnvironmentsResponse_nextToken                     smithy.SchemaExtensions
-	eListTagsForResourceRequest                             smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                 smithy.SchemaExtensions
-	eListTagsForResourceResponse                            smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                       smithy.SchemaExtensions
-	eStartApplicationRequest                                smithy.SchemaExtensions
-	eStartApplicationRequest_applicationId                  smithy.SchemaExtensions
-	eStartApplicationResponse                               smithy.SchemaExtensions
-	eStartBatchJobRequest                                   smithy.SchemaExtensions
-	eStartBatchJobRequest_applicationId                     smithy.SchemaExtensions
-	eStartBatchJobRequest_batchJobIdentifier                smithy.SchemaExtensions
-	eStartBatchJobRequest_jobParams                         smithy.SchemaExtensions
-	eStartBatchJobRequest_authSecretsManagerArn             smithy.SchemaExtensions
-	eStartBatchJobResponse                                  smithy.SchemaExtensions
-	eStartBatchJobResponse_executionId                      smithy.SchemaExtensions
-	eStopApplicationRequest                                 smithy.SchemaExtensions
-	eStopApplicationRequest_applicationId                   smithy.SchemaExtensions
-	eStopApplicationRequest_forceStop                       smithy.SchemaExtensions
-	eStopApplicationResponse                                smithy.SchemaExtensions
-	eTagResourceRequest                                     smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                         smithy.SchemaExtensions
-	eTagResourceRequest_tags                                smithy.SchemaExtensions
-	eTagResourceResponse                                    smithy.SchemaExtensions
-	eUntagResourceRequest                                   smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                       smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                           smithy.SchemaExtensions
-	eUntagResourceResponse                                  smithy.SchemaExtensions
-	eUpdateApplicationRequest                               smithy.SchemaExtensions
-	eUpdateApplicationRequest_applicationId                 smithy.SchemaExtensions
-	eUpdateApplicationRequest_description                   smithy.SchemaExtensions
-	eUpdateApplicationRequest_currentApplicationVersion     smithy.SchemaExtensions
-	eUpdateApplicationRequest_definition                    smithy.SchemaExtensions
-	eUpdateApplicationResponse                              smithy.SchemaExtensions
-	eUpdateApplicationResponse_applicationVersion           smithy.SchemaExtensions
-	eUpdateEnvironmentRequest                               smithy.SchemaExtensions
-	eUpdateEnvironmentRequest_environmentId                 smithy.SchemaExtensions
-	eUpdateEnvironmentRequest_desiredCapacity               smithy.SchemaExtensions
-	eUpdateEnvironmentRequest_instanceType                  smithy.SchemaExtensions
-	eUpdateEnvironmentRequest_engineVersion                 smithy.SchemaExtensions
-	eUpdateEnvironmentRequest_preferredMaintenanceWindow    smithy.SchemaExtensions
-	eUpdateEnvironmentRequest_applyDuringMaintenanceWindow  smithy.SchemaExtensions
-	eUpdateEnvironmentRequest_forceUpdate                   smithy.SchemaExtensions
-	eUpdateEnvironmentResponse                              smithy.SchemaExtensions
-	eUpdateEnvironmentResponse_environmentId                smithy.SchemaExtensions
+const ns = "com.amazonaws.m2"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCancelBatchJobExecution                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CancelBatchJobExecution"}
-	iCreateApplication                        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CreateApplication"}
-	iCreateDataSetExportTask                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CreateDataSetExportTask"}
-	iCreateDataSetImportTask                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CreateDataSetImportTask"}
-	iCreateDeployment                         = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CreateDeployment"}
-	iCreateEnvironment                        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CreateEnvironment"}
-	iDeleteApplication                        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DeleteApplication"}
-	iDeleteApplicationFromEnvironment         = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DeleteApplicationFromEnvironment"}
-	iDeleteEnvironment                        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DeleteEnvironment"}
-	iGetApplication                           = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetApplication"}
-	iGetApplicationVersion                    = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetApplicationVersion"}
-	iGetBatchJobExecution                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetBatchJobExecution"}
-	iGetDataSetDetails                        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetDataSetDetails"}
-	iGetDataSetExportTask                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetDataSetExportTask"}
-	iGetDataSetImportTask                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetDataSetImportTask"}
-	iGetDeployment                            = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetDeployment"}
-	iGetEnvironment                           = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetEnvironment"}
-	iGetSignedBluinsightsUrl                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetSignedBluinsightsUrl"}
-	iListApplications                         = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListApplications"}
-	iListApplicationVersions                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListApplicationVersions"}
-	iListBatchJobDefinitions                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListBatchJobDefinitions"}
-	iListBatchJobExecutions                   = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListBatchJobExecutions"}
-	iListBatchJobRestartPoints                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListBatchJobRestartPoints"}
-	iListDataSetExportHistory                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListDataSetExportHistory"}
-	iListDataSetImportHistory                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListDataSetImportHistory"}
-	iListDataSets                             = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListDataSets"}
-	iListDeployments                          = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListDeployments"}
-	iListEngineVersions                       = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListEngineVersions"}
-	iListEnvironments                         = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListEnvironments"}
-	iListTagsForResource                      = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListTagsForResource"}
-	iStartApplication                         = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "StartApplication"}
-	iStartBatchJob                            = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "StartBatchJob"}
-	iStopApplication                          = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "StopApplication"}
-	iTagResource                              = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "TagResource"}
-	iUntagResource                            = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "UntagResource"}
-	iUpdateApplication                        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "UpdateApplication"}
-	iUpdateEnvironment                        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "UpdateEnvironment"}
-	i_AwsSupernovaControlPlaneService         = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "AwsSupernovaControlPlaneService"}
-	iAccessDeniedException                    = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "AccessDeniedException"}
-	iAlternateKey                             = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "AlternateKey"}
-	i_AlternateKeyList                        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "AlternateKeyList"}
-	i_ApplicationDeploymentLifecycle          = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ApplicationDeploymentLifecycle"}
-	i_ApplicationLifecycle                    = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ApplicationLifecycle"}
-	iApplicationSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ApplicationSummary"}
-	i_ApplicationSummaryList                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ApplicationSummaryList"}
-	i_ApplicationVersionLifecycle             = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ApplicationVersionLifecycle"}
-	iApplicationVersionSummary                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ApplicationVersionSummary"}
-	i_ApplicationVersionSummaryList           = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ApplicationVersionSummaryList"}
-	i_Arn                                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "Arn"}
-	i_ArnList                                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ArnList"}
-	i_AuthSecretsManagerArn                   = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "AuthSecretsManagerArn"}
-	iBatchJobDefinition                       = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "BatchJobDefinition"}
-	i_BatchJobDefinitions                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "BatchJobDefinitions"}
-	i_BatchJobExecutionStatus                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "BatchJobExecutionStatus"}
-	iBatchJobExecutionSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "BatchJobExecutionSummary"}
-	i_BatchJobExecutionSummaryList            = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "BatchJobExecutionSummaryList"}
-	iBatchJobIdentifier                       = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "BatchJobIdentifier"}
-	i_BatchJobParametersMap                   = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "BatchJobParametersMap"}
-	i_BatchJobStepList                        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "BatchJobStepList"}
-	i_BatchJobType                            = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "BatchJobType"}
-	i_BatchParamKey                           = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "BatchParamKey"}
-	i_BatchParamValue                         = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "BatchParamValue"}
-	i_Boolean                                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "Boolean"}
-	i_CapacityValue                           = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CapacityValue"}
-	i_ClientToken                             = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ClientToken"}
-	iConflictException                        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ConflictException"}
-	iDataSet                                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSet"}
-	iDatasetDetailOrgAttributes               = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DatasetDetailOrgAttributes"}
-	iDataSetExportConfig                      = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSetExportConfig"}
-	iDataSetExportItem                        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSetExportItem"}
-	i_DataSetExportList                       = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSetExportList"}
-	iDataSetExportSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSetExportSummary"}
-	iDataSetExportTask                        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSetExportTask"}
-	i_DataSetExportTaskList                   = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSetExportTaskList"}
-	iDataSetImportConfig                      = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSetImportConfig"}
-	iDataSetImportItem                        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSetImportItem"}
-	i_DataSetImportList                       = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSetImportList"}
-	iDataSetImportSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSetImportSummary"}
-	iDataSetImportTask                        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSetImportTask"}
-	i_DataSetImportTaskList                   = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSetImportTaskList"}
-	iDatasetOrgAttributes                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DatasetOrgAttributes"}
-	i_DataSetsSummaryList                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSetsSummaryList"}
-	iDataSetSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSetSummary"}
-	i_DataSetTaskLifecycle                    = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DataSetTaskLifecycle"}
-	iDefinition                               = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "Definition"}
-	iDeployedVersionSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DeployedVersionSummary"}
-	i_DeploymentLifecycle                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DeploymentLifecycle"}
-	i_DeploymentList                          = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DeploymentList"}
-	iDeploymentSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DeploymentSummary"}
-	iEfsStorageConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "EfsStorageConfiguration"}
-	i_EngineType                              = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "EngineType"}
-	i_EngineVersion                           = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "EngineVersion"}
-	iEngineVersionsSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "EngineVersionsSummary"}
-	i_EngineVersionsSummaryList               = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "EngineVersionsSummaryList"}
-	i_EntityDescription                       = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "EntityDescription"}
-	i_EntityName                              = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "EntityName"}
-	i_EntityNameList                          = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "EntityNameList"}
-	i_EnvironmentLifecycle                    = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "EnvironmentLifecycle"}
-	iEnvironmentSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "EnvironmentSummary"}
-	i_EnvironmentSummaryList                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "EnvironmentSummaryList"}
-	iExecutionTimeoutException                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ExecutionTimeoutException"}
-	iExternalLocation                         = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ExternalLocation"}
-	iFileBatchJobDefinition                   = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "FileBatchJobDefinition"}
-	iFileBatchJobIdentifier                   = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "FileBatchJobIdentifier"}
-	iFsxStorageConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "FsxStorageConfiguration"}
-	iGdgAttributes                            = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GdgAttributes"}
-	iGdgDetailAttributes                      = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GdgDetailAttributes"}
-	iHighAvailabilityConfig                   = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "HighAvailabilityConfig"}
-	i_Identifier                              = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "Identifier"}
-	i_IdentifierList                          = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "IdentifierList"}
-	i_Integer                                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "Integer"}
-	iInternalServerException                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "InternalServerException"}
-	iJobIdentifier                            = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "JobIdentifier"}
-	iJobStep                                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "JobStep"}
-	iJobStepRestartMarker                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "JobStepRestartMarker"}
-	i_KMSKeyId                                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "KMSKeyId"}
-	i_LogGroupIdentifier                      = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "LogGroupIdentifier"}
-	i_LogGroupSummaries                       = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "LogGroupSummaries"}
-	iLogGroupSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "LogGroupSummary"}
-	iMaintenanceSchedule                      = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "MaintenanceSchedule"}
-	i_MaxResults                              = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "MaxResults"}
-	i_NetworkType                             = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "NetworkType"}
-	i_NextToken                               = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "NextToken"}
-	iPendingMaintenance                       = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "PendingMaintenance"}
-	iPoAttributes                             = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "PoAttributes"}
-	iPoDetailAttributes                       = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "PoDetailAttributes"}
-	i_PortList                                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "PortList"}
-	iPrimaryKey                               = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "PrimaryKey"}
-	iPsAttributes                             = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "PsAttributes"}
-	iPsDetailAttributes                       = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "PsDetailAttributes"}
-	iRecordLength                             = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "RecordLength"}
-	iResourceNotFoundException                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ResourceNotFoundException"}
-	iRestartBatchJobIdentifier                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "RestartBatchJobIdentifier"}
-	iS3BatchJobIdentifier                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "S3BatchJobIdentifier"}
-	iScriptBatchJobDefinition                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ScriptBatchJobDefinition"}
-	iScriptBatchJobIdentifier                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ScriptBatchJobIdentifier"}
-	iServiceQuotaExceededException            = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ServiceQuotaExceededException"}
-	iServiceUnavailableException              = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ServiceUnavailableException"}
-	iStorageConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "StorageConfiguration"}
-	i_StorageConfigurationList                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "StorageConfigurationList"}
-	i_String100                               = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "String100"}
-	i_String20                                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "String20"}
-	i_String200                               = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "String200"}
-	i_String2000                              = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "String2000"}
-	i_String20List                            = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "String20List"}
-	i_String50                                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "String50"}
-	i_String50List                            = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "String50List"}
-	i_StringFree65000                         = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "StringFree65000"}
-	i_TagKey                                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "TagKey"}
-	i_TagKeyList                              = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "TagKeyList"}
-	i_TagMap                                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "TagMap"}
-	i_TagValue                                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "TagValue"}
-	iThrottlingException                      = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ThrottlingException"}
-	i_Timestamp                               = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "Timestamp"}
-	iValidationException                      = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ValidationException"}
-	iValidationExceptionField                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList            = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ValidationExceptionFieldList"}
-	i_ValidationExceptionReason               = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ValidationExceptionReason"}
-	i_Version                                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "Version"}
-	iVsamAttributes                           = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "VsamAttributes"}
-	iVsamDetailAttributes                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "VsamDetailAttributes"}
-	iCancelBatchJobExecutionRequest           = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CancelBatchJobExecutionRequest"}
-	iCancelBatchJobExecutionResponse          = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CancelBatchJobExecutionResponse"}
-	iCreateApplicationRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CreateApplicationRequest"}
-	iCreateApplicationResponse                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CreateApplicationResponse"}
-	iCreateDataSetExportTaskRequest           = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CreateDataSetExportTaskRequest"}
-	iCreateDataSetExportTaskResponse          = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CreateDataSetExportTaskResponse"}
-	iCreateDataSetImportTaskRequest           = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CreateDataSetImportTaskRequest"}
-	iCreateDataSetImportTaskResponse          = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CreateDataSetImportTaskResponse"}
-	iCreateDeploymentRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CreateDeploymentRequest"}
-	iCreateDeploymentResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CreateDeploymentResponse"}
-	iCreateEnvironmentRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CreateEnvironmentRequest"}
-	iCreateEnvironmentResponse                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "CreateEnvironmentResponse"}
-	iDeleteApplicationFromEnvironmentRequest  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DeleteApplicationFromEnvironmentRequest"}
-	iDeleteApplicationFromEnvironmentResponse = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DeleteApplicationFromEnvironmentResponse"}
-	iDeleteApplicationRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DeleteApplicationRequest"}
-	iDeleteApplicationResponse                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DeleteApplicationResponse"}
-	iDeleteEnvironmentRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DeleteEnvironmentRequest"}
-	iDeleteEnvironmentResponse                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "DeleteEnvironmentResponse"}
-	iGetApplicationRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetApplicationRequest"}
-	iGetApplicationResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetApplicationResponse"}
-	iGetApplicationVersionRequest             = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetApplicationVersionRequest"}
-	iGetApplicationVersionResponse            = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetApplicationVersionResponse"}
-	iGetBatchJobExecutionRequest              = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetBatchJobExecutionRequest"}
-	iGetBatchJobExecutionResponse             = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetBatchJobExecutionResponse"}
-	iGetDataSetDetailsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetDataSetDetailsRequest"}
-	iGetDataSetDetailsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetDataSetDetailsResponse"}
-	iGetDataSetExportTaskRequest              = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetDataSetExportTaskRequest"}
-	iGetDataSetExportTaskResponse             = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetDataSetExportTaskResponse"}
-	iGetDataSetImportTaskRequest              = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetDataSetImportTaskRequest"}
-	iGetDataSetImportTaskResponse             = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetDataSetImportTaskResponse"}
-	iGetDeploymentRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetDeploymentRequest"}
-	iGetDeploymentResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetDeploymentResponse"}
-	iGetEnvironmentRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetEnvironmentRequest"}
-	iGetEnvironmentResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetEnvironmentResponse"}
-	iGetSignedBluinsightsUrlResponse          = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "GetSignedBluinsightsUrlResponse"}
-	iListApplicationsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListApplicationsRequest"}
-	iListApplicationsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListApplicationsResponse"}
-	iListApplicationVersionsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListApplicationVersionsRequest"}
-	iListApplicationVersionsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListApplicationVersionsResponse"}
-	iListBatchJobDefinitionsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListBatchJobDefinitionsRequest"}
-	iListBatchJobDefinitionsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListBatchJobDefinitionsResponse"}
-	iListBatchJobExecutionsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListBatchJobExecutionsRequest"}
-	iListBatchJobExecutionsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListBatchJobExecutionsResponse"}
-	iListBatchJobRestartPointsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListBatchJobRestartPointsRequest"}
-	iListBatchJobRestartPointsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListBatchJobRestartPointsResponse"}
-	iListDataSetExportHistoryRequest          = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListDataSetExportHistoryRequest"}
-	iListDataSetExportHistoryResponse         = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListDataSetExportHistoryResponse"}
-	iListDataSetImportHistoryRequest          = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListDataSetImportHistoryRequest"}
-	iListDataSetImportHistoryResponse         = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListDataSetImportHistoryResponse"}
-	iListDataSetsRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListDataSetsRequest"}
-	iListDataSetsResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListDataSetsResponse"}
-	iListDeploymentsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListDeploymentsRequest"}
-	iListDeploymentsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListDeploymentsResponse"}
-	iListEngineVersionsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListEngineVersionsRequest"}
-	iListEngineVersionsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListEngineVersionsResponse"}
-	iListEnvironmentsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListEnvironmentsRequest"}
-	iListEnvironmentsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListEnvironmentsResponse"}
-	iListTagsForResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "ListTagsForResourceResponse"}
-	iStartApplicationRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "StartApplicationRequest"}
-	iStartApplicationResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "StartApplicationResponse"}
-	iStartBatchJobRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "StartBatchJobRequest"}
-	iStartBatchJobResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "StartBatchJobResponse"}
-	iStopApplicationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "StopApplicationRequest"}
-	iStopApplicationResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "StopApplicationResponse"}
-	iTagResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "TagResourceRequest"}
-	iTagResourceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "TagResourceResponse"}
-	iUntagResourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "UntagResourceResponse"}
-	iUpdateApplicationRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "UpdateApplicationRequest"}
-	iUpdateApplicationResponse                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "UpdateApplicationResponse"}
-	iUpdateEnvironmentRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "UpdateEnvironmentRequest"}
-	iUpdateEnvironmentResponse                = smithy.ShapeName{Namespace: "com.amazonaws.m2", Name: "UpdateEnvironmentResponse"}
-	pString                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pLong                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eK2Cw,
+	e3gdN,
+	e28Ka,
+	e5Nyn,
+	eDay4,
+	erm17,
+	eE6nC,
+	eGIJm,
+	e6PRf,
+	e6YBE,
+	ePE5W,
+	eFPyp,
+	eSWPF,
+	epfJ1,
+	e54P6,
+	eE2Gq,
+	e8Qmn,
+	eLSMv,
+	evyQH,
+	elx6n,
+	ehqMW,
+	eGk6Z,
+	eNLnR,
+	eqYZF,
+	esBKl,
+	ecxuC,
+	eFl4J,
+	erZem,
+	enuhj,
+	eM9Sf,
+	e38at,
+	eExYU,
+	edWdD,
+	eTF9d,
+	edZFM,
+	emJVB,
+	eAwjC,
+	etrIO,
+	erhKV, eeVOu,
+	etUUq, eP650, eQPgt, eccOh, eH32M,
+	e1at6, em2Dx,
+	eC85r,
+	ezr0T,
+	ennph, emmhK, ePbEZ, erQYG, eyaRX, eYOsG, edPOc, ejthu, edDWi, e8f0p, eSQhT, eKy1c, ee4OF, ebhIk,
+	eUavB, eGyij,
+	eGop9,
+	eMlvh, eFwtv, ecyuE, efvEy, eu85l,
+	e3xpJ, e5GGw,
+	ec9eP,
+	ez0F0, eJcM8,
+	edbeP,
+	ecne4, eoGOg, eHXYd,
+	eA4l4, eoVqd,
+	eVxAT,
+	e2czP, enB2q, eGfzI, eWqeb, ehWNt, e1MkW, eTEnY, eQxFZ, e6wN2, eCzQn, etH6T,
+	efEvj, e7X0N,
+	eBNO4, ezeO3, e6Wut, eZAo7, eSeVh,
+	e42KH, e7HXz, e1e6g,
+	eFAjA, eAdNk,
+	e9KDm,
+	eUTDc,
+	eXbq9,
+	eQ92R,
+	eS6RY,
+	eMQq9,
+	erXRE, eXdI4, euFRI, erLQn,
+	eYUOm, e3OmF, ezdUn, eYPvx, em6Id, eVjpa,
+	e22jf, eZAse, ebtdc, e9GrS, eknUm,
+	eADMb, eL3tf, eIz01,
+	eQRWS, eVFDT, eaEC7,
+	eFpu8, egMwe,
+	eEC7E, e67Mj, eJ8Eb, eQ9gw, eGRUy, ecv8E,
+	ehsHG, eu3b7, eiQc1, ee1uw, eq1uj,
+	eBIgJ, er2Zu,
+	eMUhJ, eIOu6, eXV48,
+	ebJ9F, eCddH, eIGZn,
+	eSd1M, eY2oe,
+	eJ5ww, eAMsE, elUhw, e1S3x, ezFi2, e12EY,
+	eBip5, eTCBh, eUGmq, exKuu, efv7s,
+	eqEx0, eEHCu,
+	elGF2, e4XEf, e7tBi, exmoX, e6d5c,
+	eZAxD, eWCc6,
+	enOSM, eQuk9, eKWej, eGiLq, ejuUl, eoswW, eK18H,
+	ePHYL,
+	eHrpK, erBJv, evwej,
+	eadkr, enBEU, eM2Ms, e5nq6,
+	e1CWT,
+	enttY, eeX9b,
+	eEAG6, exuUa, es16o, ekuqD, epVUn, eNCB3, eQUWM, eTbe1,
+	eUqqU, e3t9Q, eb1Zm,
+	encqO,
+	e5lJn,
+	eo8cV, eyJk2, e7zS4,
+	eSVyf, e73Mo,
+	eRNTb,
+	eZYsv,
+	efDyK, euEGj,
+	eiFLe,
+	eh7QT, eVrpp, eHP90, eXDNX, eZWF3, e73fl, eFmzg, ei4qY, eZlnl, eKQjg,
+	ehVGe, evjBI,
+	euICB, eomsh,
+	eRSGr, eEK0U,
+	eqMFO, ezsx2, eUg9X,
+	eFIMk, eUYg8, ecrmZ,
+	eqXGo, eWVKw, eFsIF,
+	eaZVF, ekZ3P, e4l6N,
+	eo8CZ, ejo6f, e7S0W,
+	eMWOo, eHbEa,
+	egsCd,
+	eRMFK, ehMiz,
+	eaffA,
+	ew1MU, eFXmQ, eYgVK,
+	ewi3p, e2JN7, enqfX,
+	eEWqi, ehtoH, eLcVe, endwr, eLWi2, eucO3, eE6X8, eh01b, ecrpJ, edUQS,
+	eEIv4, eJCTT, e3AE7, eS8pH, eF6Zq, ebZ5b, edS1P,
+	eB9xG,
+	e6FH5,
+	eqvir, eDu4y,
+	eVpA2, eU1BX, e2ngi,
+	eFmG4, e7NQZ, ednlf,
+	eXYwW,
+	eDJfK,
+	eEW8R,
+	efEwl, ez46n, ezHsw,
+	e9unK, eN8Pj, eb0gu, enatQ,
+	euVUH, elHbp, eXjEK,
+	eP09i, emYz9,
+	edXIb, eQnAZ, e120m, e8t8c,
+	eOHN5, ebhZM, evHxc,
+	eWcOe, e0nLm, eqPo8,
+	eBT6O, ejei5, eBbEC,
+	evunP, ezfzD, eZmpz, eG52Y,
+	eHEds, ej5hW, eWAiE,
+	e4Jl2, ezP9S, edmGZ, ec5ST,
+	eDuMX, eMw6v,
+	e3qaI, e5ccm,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	eywKk, elNco,
+	etZrR, eU6He, emND7,
+	elKpK, e7Cvp,
+	ef7Yx,
+	eH4vQ,
+	eSWT1,
+	e2u41,
+	eHwgv, eLa0O,
+	eNvjx,
+	eAxCA, etGfb,
+	esjrt,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	enIVj,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eRTRn,
+	eo6Dg,
+	eTYdM, esada, e8cJX, erqiY, ePIGr, eoH8C,
+	ecnvl, eCcsK, ekyg4, eHVEU, eFOGm, ey4sI, eSB5o,
+	eaEpD, eXCdR, eM7bD, ec4Rh,
+	eX6GI,
+	extqj, eWN0f, eph11, ejclD, elQPH, eWj5J, eshiD, elT1l, exlqI,
+	eRjpK, eCrOY, ehhr0, eMT0V,
+	egCmA, eBptv, eRD7P, e37QA, e67pm,
+	eGTra, eHzTT,
+	edkUQ, eHaZS, eraMr, eOGBa,
+	eRuj1, edjen,
+	eyzqx, eW68s, ezORC, eM3Gb, ewIoL,
+	e91e5, ea4Hn,
+	e2igb, eFb5L, eHhuh, eOV6Y, eBCkJ, ePE1p, esQn3, eOANw, eFco5, eK6EJ, ewFnE, eZ8az, eeYrF, eGbno, erFrm, ewbjv,
+	eHWKI, eiLFI,
+	e4qA7, enTNF, ezJBg,
+	eWR1x,
+	eU60K, evOfz,
+	ehn6N,
+	eNATt, ex0pP,
+	erT1t,
+	eOhYn, efhA1,
+	ezCWs, eb64G, eQIvu, efGtm, e4zzW, ePXjt, eKm8K, eL2SP, ey8EX, eJ9pI, eY9Fm, ec2df, eTbd6, etdl4, e8OMu, ej1nW, eTNdE, eKAaZ, e73zH, eNCWL, eDT43,
+	eyXnG, ey23V, e9Js9,
+	eulYx, et2sL, eGI4P, eEsDc, ecCCd, eWD1j, eVOxm, eKguE,
+	eXcSL, eReFG, eAg4v,
+	e3cfX, edFSJ, egyeb, eBS9X, ebgJF, efh7f, eI9IJ, eUplj, ef0KB, eCtj3, eZRD1, eESXB, eMr9D, evfp4,
+	eS7DD, evdST, e2UYY,
+	e3133, e7ket, erueh, e38um, eN4iR, euRZf, eXQKr, eop5b, eMjj7, esJaV,
+	eBdoP, e9KII, eGtVc,
+	eAUXB, ef4MN, enRy8, eB9xB, ePvhG, eAsKb,
+	eYVud, eyHqr, ekpSw,
+	eabzT, eUIQ6, eXmex, eFo62,
+	edSZ5, eQB1T, epedi,
+	eDJwN, eEYqW, eLOXl, efHCm, eNpti, e3FZH, eterg, esRDk,
+	e2a79, eueIO,
+	ePjle, e4QHe, eqm7a, eJaww, ebiZv, e8qSb, eZhgr, eIpwm, erKkx, el1M8, eGovj, eKiTN, eqGvh, eWppA, ewBfN, e1yM3, ehXaD, eseRm, eIu1j, eLZNw, ezAyv, ey0om, eWMpP, eYUOu,
+	e8dgT, erQgO,
+	elCNQ, eIrVy, etAs7, ex0pV, eL3RP,
+	em9f6, eDqre, edl0T,
+	eSAeg, eRyC8, edJln, eUgeJ,
+	eBWll, ewQ8O, eGMIM,
+	ek8QT, eXFf5, er7fk, erEBi, efuT3,
+	enLnl, eBtOR, evB3j,
+	ekjOo, ecZz2, etf8A, eJYCW, evxLa, eWUpX, eTWeE, eSA0x, esHj6,
+	eXNkH, eJgO2, eEjgc,
+	eGAym, eU9aF, eeW1d, eaxwi,
+	eA0zn, eWJUe,
+	ez2x2, eyecC, eAlao, e8jbv,
+	eK0Vz, evken, esVA5,
+	eXkMa, eSkLE, eixZj, e5oP1,
+	evAs5, eIdJC, essLq,
+	eK3sB, eC7ie, eOPVf, efTvZ, eWj97, eaO7s,
+	eH9J6, enPbG, epvCO,
+	edNtZ, em7bz, ezkbN, e37co,
+	edZeC, eBeIl, eR6SE,
+	eT5sB, eEXz8, eaJ55, e0HN0,
+	eR8nD, e0YT5, egT6M,
+	enBNF, eZV8U, eOd5S, elMXt, eJe1A,
+	eIC2g, eoAlg, e9qHO,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	e8wGq, ebcUz,
+	en6Zq,
+	eN1Xh, ed7Yx, eCkJx, eYIY5, eMC3n,
+	eAVTP, e1R7A,
+	eA1qs, ehQL6, esmdU,
+	eXo0l,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eS3Ed, ewZlE, edofH, edzzQ, eNuPb,
+	e2lom, eVA8V,
+	eiNsE, eIyr3, ebMa2, eHDom, eo0Db, eSLdc, eG9T5, emLsn,
+	er3d0, eYgXd smithy.SchemaExtensions
+
+var iK2Cw = n("CancelBatchJobExecution")
+var i3gdN = n("CreateApplication")
+var i28Ka = n("CreateDataSetExportTask")
+var i5Nyn = n("CreateDataSetImportTask")
+var iDay4 = n("CreateDeployment")
+var irm17 = n("CreateEnvironment")
+var iE6nC = n("DeleteApplication")
+var iGIJm = n("DeleteApplicationFromEnvironment")
+var i6PRf = n("DeleteEnvironment")
+var i6YBE = n("GetApplication")
+var iPE5W = n("GetApplicationVersion")
+var iFPyp = n("GetBatchJobExecution")
+var iSWPF = n("GetDataSetDetails")
+var ipfJ1 = n("GetDataSetExportTask")
+var i54P6 = n("GetDataSetImportTask")
+var iE2Gq = n("GetDeployment")
+var i8Qmn = n("GetEnvironment")
+var iLSMv = n("GetSignedBluinsightsUrl")
+var ivyQH = n("ListApplications")
+var ilx6n = n("ListApplicationVersions")
+var ihqMW = n("ListBatchJobDefinitions")
+var iGk6Z = n("ListBatchJobExecutions")
+var iNLnR = n("ListBatchJobRestartPoints")
+var iqYZF = n("ListDataSetExportHistory")
+var isBKl = n("ListDataSetImportHistory")
+var icxuC = n("ListDataSets")
+var iFl4J = n("ListDeployments")
+var irZem = n("ListEngineVersions")
+var inuhj = n("ListEnvironments")
+var iM9Sf = n("ListTagsForResource")
+var i38at = n("StartApplication")
+var iExYU = n("StartBatchJob")
+var idWdD = n("StopApplication")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var imJVB = n("UpdateApplication")
+var iAwjC = n("UpdateEnvironment")
+var itrIO = n("AwsSupernovaControlPlaneService")
+var irhKV = n("AccessDeniedException")
+var itUUq = n("AlternateKey")
+var i1at6 = n("AlternateKeyList")
+var iC85r = n("ApplicationDeploymentLifecycle")
+var izr0T = n("ApplicationLifecycle")
+var innph = n("ApplicationSummary")
+var iUavB = n("ApplicationSummaryList")
+var iGop9 = n("ApplicationVersionLifecycle")
+var iMlvh = n("ApplicationVersionSummary")
+var i3xpJ = n("ApplicationVersionSummaryList")
+var ic9eP = n("Arn")
+var iz0F0 = n("ArnList")
+var idbeP = n("AuthSecretsManagerArn")
+var icne4 = n("BatchJobDefinition")
+var iA4l4 = n("BatchJobDefinitions")
+var iVxAT = n("BatchJobExecutionStatus")
+var i2czP = n("BatchJobExecutionSummary")
+var ifEvj = n("BatchJobExecutionSummaryList")
+var iBNO4 = n("BatchJobIdentifier")
+var i42KH = n("BatchJobParametersMap")
+var iFAjA = n("BatchJobStepList")
+var i9KDm = n("BatchJobType")
+var iUTDc = n("BatchParamKey")
+var iXbq9 = n("BatchParamValue")
+var iQ92R = n("Boolean")
+var iS6RY = n("CapacityValue")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var iYUOm = n("DataSet")
+var i22jf = n("DatasetDetailOrgAttributes")
+var iADMb = n("DataSetExportConfig")
+var iQRWS = n("DataSetExportItem")
+var iFpu8 = n("DataSetExportList")
+var iEC7E = n("DataSetExportSummary")
+var ihsHG = n("DataSetExportTask")
+var iBIgJ = n("DataSetExportTaskList")
+var iMUhJ = n("DataSetImportConfig")
+var ibJ9F = n("DataSetImportItem")
+var iSd1M = n("DataSetImportList")
+var iJ5ww = n("DataSetImportSummary")
+var iBip5 = n("DataSetImportTask")
+var iqEx0 = n("DataSetImportTaskList")
+var ilGF2 = n("DatasetOrgAttributes")
+var iZAxD = n("DataSetsSummaryList")
+var inOSM = n("DataSetSummary")
+var iPHYL = n("DataSetTaskLifecycle")
+var iHrpK = n("Definition")
+var iadkr = n("DeployedVersionSummary")
+var i1CWT = n("DeploymentLifecycle")
+var inttY = n("DeploymentList")
+var iEAG6 = n("DeploymentSummary")
+var iUqqU = n("EfsStorageConfiguration")
+var incqO = n("EngineType")
+var i5lJn = n("EngineVersion")
+var io8cV = n("EngineVersionsSummary")
+var iSVyf = n("EngineVersionsSummaryList")
+var iRNTb = n("EntityDescription")
+var iZYsv = n("EntityName")
+var ifDyK = n("EntityNameList")
+var iiFLe = n("EnvironmentLifecycle")
+var ih7QT = n("EnvironmentSummary")
+var ihVGe = n("EnvironmentSummaryList")
+var iuICB = n("ExecutionTimeoutException")
+var iRSGr = n("ExternalLocation")
+var iqMFO = n("FileBatchJobDefinition")
+var iFIMk = n("FileBatchJobIdentifier")
+var iqXGo = n("FsxStorageConfiguration")
+var iaZVF = n("GdgAttributes")
+var io8CZ = n("GdgDetailAttributes")
+var iMWOo = n("HighAvailabilityConfig")
+var igsCd = n("Identifier")
+var iRMFK = n("IdentifierList")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var iwi3p = n("JobIdentifier")
+var iEWqi = n("JobStep")
+var iEIv4 = n("JobStepRestartMarker")
+var iB9xG = n("KMSKeyId")
+var i6FH5 = n("LogGroupIdentifier")
+var iqvir = n("LogGroupSummaries")
+var iVpA2 = n("LogGroupSummary")
+var iFmG4 = n("MaintenanceSchedule")
+var iXYwW = n("MaxResults")
+var iDJfK = n("NetworkType")
+var iEW8R = n("NextToken")
+var ifEwl = n("PendingMaintenance")
+var i9unK = n("PoAttributes")
+var iuVUH = n("PoDetailAttributes")
+var iP09i = n("PortList")
+var idXIb = n("PrimaryKey")
+var iOHN5 = n("PsAttributes")
+var iWcOe = n("PsDetailAttributes")
+var iBT6O = n("RecordLength")
+var ivunP = n("ResourceNotFoundException")
+var iHEds = n("RestartBatchJobIdentifier")
+var i4Jl2 = n("S3BatchJobIdentifier")
+var iDuMX = n("ScriptBatchJobDefinition")
+var i3qaI = n("ScriptBatchJobIdentifier")
+var i0a0b = n("ServiceQuotaExceededException")
+var iywKk = n("ServiceUnavailableException")
+var itZrR = n("StorageConfiguration")
+var ilKpK = n("StorageConfigurationList")
+var if7Yx = n("String100")
+var iH4vQ = n("String20")
+var iSWT1 = n("String200")
+var i2u41 = n("String2000")
+var iHwgv = n("String20List")
+var iNvjx = n("String50")
+var iAxCA = n("String50List")
+var isjrt = n("StringFree65000")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iRTRn = n("ValidationExceptionReason")
+var io6Dg = n("Version")
+var iTYdM = n("VsamAttributes")
+var icnvl = n("VsamDetailAttributes")
+var iaEpD = n("CancelBatchJobExecutionRequest")
+var iX6GI = n("CancelBatchJobExecutionResponse")
+var ixtqj = n("CreateApplicationRequest")
+var iRjpK = n("CreateApplicationResponse")
+var igCmA = n("CreateDataSetExportTaskRequest")
+var iGTra = n("CreateDataSetExportTaskResponse")
+var idkUQ = n("CreateDataSetImportTaskRequest")
+var iRuj1 = n("CreateDataSetImportTaskResponse")
+var iyzqx = n("CreateDeploymentRequest")
+var i91e5 = n("CreateDeploymentResponse")
+var i2igb = n("CreateEnvironmentRequest")
+var iHWKI = n("CreateEnvironmentResponse")
+var i4qA7 = n("DeleteApplicationFromEnvironmentRequest")
+var iWR1x = n("DeleteApplicationFromEnvironmentResponse")
+var iU60K = n("DeleteApplicationRequest")
+var ihn6N = n("DeleteApplicationResponse")
+var iNATt = n("DeleteEnvironmentRequest")
+var irT1t = n("DeleteEnvironmentResponse")
+var iOhYn = n("GetApplicationRequest")
+var izCWs = n("GetApplicationResponse")
+var iyXnG = n("GetApplicationVersionRequest")
+var iulYx = n("GetApplicationVersionResponse")
+var iXcSL = n("GetBatchJobExecutionRequest")
+var i3cfX = n("GetBatchJobExecutionResponse")
+var iS7DD = n("GetDataSetDetailsRequest")
+var i3133 = n("GetDataSetDetailsResponse")
+var iBdoP = n("GetDataSetExportTaskRequest")
+var iAUXB = n("GetDataSetExportTaskResponse")
+var iYVud = n("GetDataSetImportTaskRequest")
+var iabzT = n("GetDataSetImportTaskResponse")
+var idSZ5 = n("GetDeploymentRequest")
+var iDJwN = n("GetDeploymentResponse")
+var i2a79 = n("GetEnvironmentRequest")
+var iPjle = n("GetEnvironmentResponse")
+var i8dgT = n("GetSignedBluinsightsUrlResponse")
+var ilCNQ = n("ListApplicationsRequest")
+var im9f6 = n("ListApplicationsResponse")
+var iSAeg = n("ListApplicationVersionsRequest")
+var iBWll = n("ListApplicationVersionsResponse")
+var ik8QT = n("ListBatchJobDefinitionsRequest")
+var inLnl = n("ListBatchJobDefinitionsResponse")
+var ikjOo = n("ListBatchJobExecutionsRequest")
+var iXNkH = n("ListBatchJobExecutionsResponse")
+var iGAym = n("ListBatchJobRestartPointsRequest")
+var iA0zn = n("ListBatchJobRestartPointsResponse")
+var iz2x2 = n("ListDataSetExportHistoryRequest")
+var iK0Vz = n("ListDataSetExportHistoryResponse")
+var iXkMa = n("ListDataSetImportHistoryRequest")
+var ivAs5 = n("ListDataSetImportHistoryResponse")
+var iK3sB = n("ListDataSetsRequest")
+var iH9J6 = n("ListDataSetsResponse")
+var idNtZ = n("ListDeploymentsRequest")
+var idZeC = n("ListDeploymentsResponse")
+var iT5sB = n("ListEngineVersionsRequest")
+var iR8nD = n("ListEngineVersionsResponse")
+var inBNF = n("ListEnvironmentsRequest")
+var iIC2g = n("ListEnvironmentsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i8wGq = n("StartApplicationRequest")
+var in6Zq = n("StartApplicationResponse")
+var iN1Xh = n("StartBatchJobRequest")
+var iAVTP = n("StartBatchJobResponse")
+var iA1qs = n("StopApplicationRequest")
+var iXo0l = n("StopApplicationResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iS3Ed = n("UpdateApplicationRequest")
+var i2lom = n("UpdateApplicationResponse")
+var iiNsE = n("UpdateEnvironmentRequest")
+var ir3d0 = n("UpdateEnvironmentResponse")
+var pString = p("String")
+var pLong = p("Long")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/applications/{applicationId}/batch-job-executions/{executionId}/cancel",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications",
-	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{applicationId}/dataset-export-task",
+	URI:  "/applications",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{applicationId}/dataset-import-task",
+	URI:  "/applications/{applicationId}/dataset-export-task",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{applicationId}/deployments",
+	URI:  "/applications/{applicationId}/dataset-import-task",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/environments",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/applications/{applicationId}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/applications/{applicationId}/environment/{environmentId}",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/environments/{environmentId}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/versions/{applicationVersion}",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/batch-job-executions/{executionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/datasets/{dataSetName}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/dataset-export-tasks/{taskId}",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/dataset-import-tasks/{taskId}",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/deployments/{deploymentId}",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{environmentId}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/signed-bi-url",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/versions",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/batch-job-definitions",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/batch-job-executions",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/batch-job-executions/{executionId}/steps",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/dataset-export-tasks",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/dataset-import-tasks",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/datasets",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/applications/{applicationId}/deployments",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/engine-versions",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/environments",
 	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{applicationId}/start",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{applicationId}/batch-job",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{applicationId}/stop",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/applications/{applicationId}",
 	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/applications/{applicationId}/environment/{environmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/environments/{environmentId}",
 	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "file-system-id"}}, DirectMask: 0x1}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mount-point"}}, DirectMask: 0x1}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 504}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "names"}}, DirectMask: 0x10}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "environmentId"}}, DirectMask: 0x10}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "prefix"}}, DirectMask: 0x10}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "executionIds"}}, DirectMask: 0x10}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobName"}}, DirectMask: 0x10}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startedAfter"}}, DirectMask: 0x10}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startedBefore"}}, DirectMask: 0x10}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "authSecretsManagerArn"}}, DirectMask: 0x10}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nameFilter"}}, DirectMask: 0x10}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "engineType"}}, DirectMask: 0x10}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/versions/{applicationVersion}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/batch-job-executions/{executionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/datasets/{dataSetName}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/dataset-export-tasks/{taskId}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/dataset-import-tasks/{taskId}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/deployments/{deploymentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{environmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/signed-bi-url",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/batch-job-definitions",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/batch-job-executions",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/batch-job-executions/{executionId}/steps",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/dataset-export-tasks",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/dataset-import-tasks",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/datasets",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/deployments",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/engine-versions",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{applicationId}/start",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{applicationId}/batch-job",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{applicationId}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/applications/{applicationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/environments/{environmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "file-system-id"}}, DirectMask: 0x1}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mount-point"}}, DirectMask: 0x1}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 504}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "names"}}, DirectMask: 0x10}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "environmentId"}}, DirectMask: 0x10}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "prefix"}}, DirectMask: 0x10}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "executionIds"}}, DirectMask: 0x10}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobName"}}, DirectMask: 0x10}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startedAfter"}}, DirectMask: 0x10}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startedBefore"}}, DirectMask: 0x10}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "authSecretsManagerArn"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nameFilter"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "engineType"}}, DirectMask: 0x10}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAlternateKey = smithy.SchemaMembers{List: []*smithy.Schema{&sAlternateKey_name, &sAlternateKey_offset, &sAlternateKey_length, &sAlternateKey_allowDuplicates}}
-var m_AlternateKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AlternateKeyList_member}}
-var mApplicationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationSummary_name, &sApplicationSummary_description, &sApplicationSummary_applicationId, &sApplicationSummary_applicationArn, &sApplicationSummary_applicationVersion, &sApplicationSummary_status, &sApplicationSummary_engineType, &sApplicationSummary_creationTime, &sApplicationSummary_environmentId, &sApplicationSummary_lastStartTime, &sApplicationSummary_versionStatus, &sApplicationSummary_deploymentStatus, &sApplicationSummary_roleArn}, Hash: &hApplicationSummary}
-var m_ApplicationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplicationSummaryList_member}}
-var mApplicationVersionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationVersionSummary_applicationVersion, &sApplicationVersionSummary_status, &sApplicationVersionSummary_statusReason, &sApplicationVersionSummary_creationTime}}
-var m_ApplicationVersionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplicationVersionSummaryList_member}}
-var m_ArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ArnList_member}}
-var mBatchJobDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchJobDefinition_fileBatchJobDefinition, &sBatchJobDefinition_scriptBatchJobDefinition}}
-var m_BatchJobDefinitions = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchJobDefinitions_member}}
-var mBatchJobExecutionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchJobExecutionSummary_executionId, &sBatchJobExecutionSummary_applicationId, &sBatchJobExecutionSummary_jobId, &sBatchJobExecutionSummary_jobName, &sBatchJobExecutionSummary_jobType, &sBatchJobExecutionSummary_status, &sBatchJobExecutionSummary_startTime, &sBatchJobExecutionSummary_endTime, &sBatchJobExecutionSummary_returnCode, &sBatchJobExecutionSummary_batchJobIdentifier}, Hash: &hBatchJobExecutionSummary}
-var m_BatchJobExecutionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchJobExecutionSummaryList_member}}
-var mBatchJobIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchJobIdentifier_fileBatchJobIdentifier, &sBatchJobIdentifier_scriptBatchJobIdentifier, &sBatchJobIdentifier_s3BatchJobIdentifier, &sBatchJobIdentifier_restartBatchJobIdentifier}}
-var m_BatchJobParametersMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchJobParametersMap_key, &s_BatchJobParametersMap_value}}
-var m_BatchJobStepList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchJobStepList_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mDataSet = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSet_storageType, &sDataSet_datasetName, &sDataSet_datasetOrg, &sDataSet_relativePath, &sDataSet_recordLength}}
-var mDatasetDetailOrgAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetDetailOrgAttributes_vsam, &sDatasetDetailOrgAttributes_gdg, &sDatasetDetailOrgAttributes_po, &sDatasetDetailOrgAttributes_ps}}
-var mDataSetExportConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSetExportConfig_s3Location, &sDataSetExportConfig_dataSets}}
-var mDataSetExportItem = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSetExportItem_datasetName, &sDataSetExportItem_externalLocation}}
-var m_DataSetExportList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataSetExportList_member}}
-var mDataSetExportSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSetExportSummary_total, &sDataSetExportSummary_succeeded, &sDataSetExportSummary_failed, &sDataSetExportSummary_pending, &sDataSetExportSummary_inProgress}}
-var mDataSetExportTask = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSetExportTask_taskId, &sDataSetExportTask_status, &sDataSetExportTask_summary, &sDataSetExportTask_statusReason}}
-var m_DataSetExportTaskList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataSetExportTaskList_member}}
-var mDataSetImportConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSetImportConfig_s3Location, &sDataSetImportConfig_dataSets}}
-var mDataSetImportItem = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSetImportItem_dataSet, &sDataSetImportItem_externalLocation}}
-var m_DataSetImportList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataSetImportList_member}}
-var mDataSetImportSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSetImportSummary_total, &sDataSetImportSummary_succeeded, &sDataSetImportSummary_failed, &sDataSetImportSummary_pending, &sDataSetImportSummary_inProgress}}
-var mDataSetImportTask = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSetImportTask_taskId, &sDataSetImportTask_status, &sDataSetImportTask_summary, &sDataSetImportTask_statusReason}}
-var m_DataSetImportTaskList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataSetImportTaskList_member}}
-var mDatasetOrgAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetOrgAttributes_vsam, &sDatasetOrgAttributes_gdg, &sDatasetOrgAttributes_po, &sDatasetOrgAttributes_ps}}
-var m_DataSetsSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataSetsSummaryList_member}}
-var mDataSetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSetSummary_dataSetName, &sDataSetSummary_dataSetOrg, &sDataSetSummary_format, &sDataSetSummary_creationTime, &sDataSetSummary_lastUpdatedTime, &sDataSetSummary_lastReferencedTime}}
-var mDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sDefinition_s3Location, &sDefinition_content}}
-var mDeployedVersionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDeployedVersionSummary_applicationVersion, &sDeployedVersionSummary_status, &sDeployedVersionSummary_statusReason}}
-var m_DeploymentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeploymentList_member}}
-var mDeploymentSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentSummary_deploymentId, &sDeploymentSummary_applicationId, &sDeploymentSummary_environmentId, &sDeploymentSummary_applicationVersion, &sDeploymentSummary_status, &sDeploymentSummary_creationTime, &sDeploymentSummary_statusReason}}
-var mEfsStorageConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEfsStorageConfiguration_fileSystemId, &sEfsStorageConfiguration_mountPoint}}
-var mEngineVersionsSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEngineVersionsSummary_engineType, &sEngineVersionsSummary_engineVersion}}
-var m_EngineVersionsSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EngineVersionsSummaryList_member}}
-var m_EntityNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityNameList_member}}
-var mEnvironmentSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentSummary_name, &sEnvironmentSummary_environmentArn, &sEnvironmentSummary_environmentId, &sEnvironmentSummary_instanceType, &sEnvironmentSummary_status, &sEnvironmentSummary_engineType, &sEnvironmentSummary_engineVersion, &sEnvironmentSummary_creationTime, &sEnvironmentSummary_networkType}, Hash: &hEnvironmentSummary}
-var m_EnvironmentSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentSummaryList_member}}
-var mExecutionTimeoutException = smithy.SchemaMembers{List: []*smithy.Schema{&sExecutionTimeoutException_message}}
-var mExternalLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sExternalLocation_s3Location}}
-var mFileBatchJobDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sFileBatchJobDefinition_fileName, &sFileBatchJobDefinition_folderPath}}
-var mFileBatchJobIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sFileBatchJobIdentifier_fileName, &sFileBatchJobIdentifier_folderPath}}
-var mFsxStorageConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sFsxStorageConfiguration_fileSystemId, &sFsxStorageConfiguration_mountPoint}}
-var mGdgAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sGdgAttributes_limit, &sGdgAttributes_rollDisposition}}
-var mGdgDetailAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sGdgDetailAttributes_limit, &sGdgDetailAttributes_rollDisposition}}
-var mHighAvailabilityConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sHighAvailabilityConfig_desiredCapacity}}
-var m_IdentifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdentifierList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var mJobIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sJobIdentifier_fileName, &sJobIdentifier_scriptName}}
-var mJobStep = smithy.SchemaMembers{List: []*smithy.Schema{&sJobStep_stepNumber, &sJobStep_stepName, &sJobStep_procStepNumber, &sJobStep_procStepName, &sJobStep_stepCondCode, &sJobStep_stepRestartable, &sJobStep_stepCheckpoint, &sJobStep_stepCheckpointStatus, &sJobStep_stepCheckpointTime}, Hash: &hJobStep}
-var mJobStepRestartMarker = smithy.SchemaMembers{List: []*smithy.Schema{&sJobStepRestartMarker_fromStep, &sJobStepRestartMarker_fromProcStep, &sJobStepRestartMarker_toStep, &sJobStepRestartMarker_toProcStep, &sJobStepRestartMarker_stepCheckpoint, &sJobStepRestartMarker_skip}}
-var m_LogGroupSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogGroupSummaries_member}}
-var mLogGroupSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sLogGroupSummary_logType, &sLogGroupSummary_logGroupName}}
-var mMaintenanceSchedule = smithy.SchemaMembers{List: []*smithy.Schema{&sMaintenanceSchedule_startTime, &sMaintenanceSchedule_endTime}}
-var mPendingMaintenance = smithy.SchemaMembers{List: []*smithy.Schema{&sPendingMaintenance_schedule, &sPendingMaintenance_engineVersion}}
-var mPoAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sPoAttributes_format, &sPoAttributes_encoding, &sPoAttributes_memberFileExtensions}}
-var mPoDetailAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sPoDetailAttributes_format, &sPoDetailAttributes_encoding}}
-var m_PortList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PortList_member}}
-var mPrimaryKey = smithy.SchemaMembers{List: []*smithy.Schema{&sPrimaryKey_name, &sPrimaryKey_offset, &sPrimaryKey_length}}
-var mPsAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sPsAttributes_format, &sPsAttributes_encoding}}
-var mPsDetailAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sPsDetailAttributes_format, &sPsDetailAttributes_encoding}}
-var mRecordLength = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordLength_min, &sRecordLength_max}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mRestartBatchJobIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sRestartBatchJobIdentifier_executionId, &sRestartBatchJobIdentifier_jobStepRestartMarker}}
-var mS3BatchJobIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sS3BatchJobIdentifier_bucket, &sS3BatchJobIdentifier_keyPrefix, &sS3BatchJobIdentifier_identifier}}
-var mScriptBatchJobDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sScriptBatchJobDefinition_scriptName}}
-var mScriptBatchJobIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sScriptBatchJobIdentifier_scriptName}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_message}}
-var mStorageConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sStorageConfiguration_efs, &sStorageConfiguration_fsx}}
-var m_StorageConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StorageConfigurationList_member}}
-var m_String20List = smithy.SchemaMembers{List: []*smithy.Schema{&s_String20List_member}}
-var m_String50List = smithy.SchemaMembers{List: []*smithy.Schema{&s_String50List_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mVsamAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sVsamAttributes_format, &sVsamAttributes_encoding, &sVsamAttributes_compressed, &sVsamAttributes_primaryKey, &sVsamAttributes_alternateKeys}}
-var mVsamDetailAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sVsamDetailAttributes_encoding, &sVsamDetailAttributes_recordFormat, &sVsamDetailAttributes_compressed, &sVsamDetailAttributes_cacheAtStartup, &sVsamDetailAttributes_primaryKey, &sVsamDetailAttributes_alternateKeys}}
-var mCancelBatchJobExecutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelBatchJobExecutionRequest_applicationId, &sCancelBatchJobExecutionRequest_executionId, &sCancelBatchJobExecutionRequest_authSecretsManagerArn}}
-var mCreateApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApplicationRequest_name, &sCreateApplicationRequest_description, &sCreateApplicationRequest_engineType, &sCreateApplicationRequest_definition, &sCreateApplicationRequest_tags, &sCreateApplicationRequest_clientToken, &sCreateApplicationRequest_kmsKeyId, &sCreateApplicationRequest_roleArn}}
-var mCreateApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApplicationResponse_applicationArn, &sCreateApplicationResponse_applicationId, &sCreateApplicationResponse_applicationVersion}}
-var mCreateDataSetExportTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataSetExportTaskRequest_applicationId, &sCreateDataSetExportTaskRequest_exportConfig, &sCreateDataSetExportTaskRequest_clientToken, &sCreateDataSetExportTaskRequest_kmsKeyId}}
-var mCreateDataSetExportTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataSetExportTaskResponse_taskId}}
-var mCreateDataSetImportTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataSetImportTaskRequest_applicationId, &sCreateDataSetImportTaskRequest_importConfig, &sCreateDataSetImportTaskRequest_clientToken}}
-var mCreateDataSetImportTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataSetImportTaskResponse_taskId}}
-var mCreateDeploymentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDeploymentRequest_environmentId, &sCreateDeploymentRequest_applicationId, &sCreateDeploymentRequest_applicationVersion, &sCreateDeploymentRequest_clientToken}}
-var mCreateDeploymentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDeploymentResponse_deploymentId}}
-var mCreateEnvironmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEnvironmentRequest_name, &sCreateEnvironmentRequest_instanceType, &sCreateEnvironmentRequest_description, &sCreateEnvironmentRequest_engineType, &sCreateEnvironmentRequest_engineVersion, &sCreateEnvironmentRequest_subnetIds, &sCreateEnvironmentRequest_securityGroupIds, &sCreateEnvironmentRequest_storageConfigurations, &sCreateEnvironmentRequest_publiclyAccessible, &sCreateEnvironmentRequest_highAvailabilityConfig, &sCreateEnvironmentRequest_tags, &sCreateEnvironmentRequest_preferredMaintenanceWindow, &sCreateEnvironmentRequest_networkType, &sCreateEnvironmentRequest_clientToken, &sCreateEnvironmentRequest_kmsKeyId}, Hash: &hCreateEnvironmentRequest}
-var mCreateEnvironmentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEnvironmentResponse_environmentId}}
-var mDeleteApplicationFromEnvironmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteApplicationFromEnvironmentRequest_applicationId, &sDeleteApplicationFromEnvironmentRequest_environmentId}}
-var mDeleteApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteApplicationRequest_applicationId}}
-var mDeleteEnvironmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEnvironmentRequest_environmentId}}
-var mGetApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationRequest_applicationId}}
-var mGetApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationResponse_name, &sGetApplicationResponse_description, &sGetApplicationResponse_applicationId, &sGetApplicationResponse_applicationArn, &sGetApplicationResponse_status, &sGetApplicationResponse_latestVersion, &sGetApplicationResponse_deployedVersion, &sGetApplicationResponse_engineType, &sGetApplicationResponse_logGroups, &sGetApplicationResponse_creationTime, &sGetApplicationResponse_lastStartTime, &sGetApplicationResponse_tags, &sGetApplicationResponse_environmentId, &sGetApplicationResponse_targetGroupArns, &sGetApplicationResponse_listenerArns, &sGetApplicationResponse_listenerPorts, &sGetApplicationResponse_loadBalancerDnsName, &sGetApplicationResponse_statusReason, &sGetApplicationResponse_kmsKeyId, &sGetApplicationResponse_roleArn}, Hash: &hGetApplicationResponse}
-var mGetApplicationVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationVersionRequest_applicationId, &sGetApplicationVersionRequest_applicationVersion}}
-var mGetApplicationVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationVersionResponse_name, &sGetApplicationVersionResponse_applicationVersion, &sGetApplicationVersionResponse_description, &sGetApplicationVersionResponse_definitionContent, &sGetApplicationVersionResponse_status, &sGetApplicationVersionResponse_creationTime, &sGetApplicationVersionResponse_statusReason}}
-var mGetBatchJobExecutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBatchJobExecutionRequest_applicationId, &sGetBatchJobExecutionRequest_executionId}}
-var mGetBatchJobExecutionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBatchJobExecutionResponse_executionId, &sGetBatchJobExecutionResponse_applicationId, &sGetBatchJobExecutionResponse_jobId, &sGetBatchJobExecutionResponse_jobName, &sGetBatchJobExecutionResponse_jobUser, &sGetBatchJobExecutionResponse_jobType, &sGetBatchJobExecutionResponse_status, &sGetBatchJobExecutionResponse_startTime, &sGetBatchJobExecutionResponse_endTime, &sGetBatchJobExecutionResponse_statusReason, &sGetBatchJobExecutionResponse_returnCode, &sGetBatchJobExecutionResponse_batchJobIdentifier, &sGetBatchJobExecutionResponse_jobStepRestartMarker}, Hash: &hGetBatchJobExecutionResponse}
-var mGetDataSetDetailsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataSetDetailsRequest_applicationId, &sGetDataSetDetailsRequest_dataSetName}}
-var mGetDataSetDetailsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataSetDetailsResponse_dataSetName, &sGetDataSetDetailsResponse_dataSetOrg, &sGetDataSetDetailsResponse_recordLength, &sGetDataSetDetailsResponse_location, &sGetDataSetDetailsResponse_blocksize, &sGetDataSetDetailsResponse_creationTime, &sGetDataSetDetailsResponse_lastUpdatedTime, &sGetDataSetDetailsResponse_lastReferencedTime, &sGetDataSetDetailsResponse_fileSize}, Hash: &hGetDataSetDetailsResponse}
-var mGetDataSetExportTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataSetExportTaskRequest_applicationId, &sGetDataSetExportTaskRequest_taskId}}
-var mGetDataSetExportTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataSetExportTaskResponse_taskId, &sGetDataSetExportTaskResponse_status, &sGetDataSetExportTaskResponse_summary, &sGetDataSetExportTaskResponse_statusReason, &sGetDataSetExportTaskResponse_kmsKeyArn}}
-var mGetDataSetImportTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataSetImportTaskRequest_applicationId, &sGetDataSetImportTaskRequest_taskId}}
-var mGetDataSetImportTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataSetImportTaskResponse_taskId, &sGetDataSetImportTaskResponse_status, &sGetDataSetImportTaskResponse_summary}}
-var mGetDeploymentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeploymentRequest_deploymentId, &sGetDeploymentRequest_applicationId}}
-var mGetDeploymentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeploymentResponse_deploymentId, &sGetDeploymentResponse_applicationId, &sGetDeploymentResponse_environmentId, &sGetDeploymentResponse_applicationVersion, &sGetDeploymentResponse_status, &sGetDeploymentResponse_creationTime, &sGetDeploymentResponse_statusReason}}
-var mGetEnvironmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentRequest_environmentId}}
-var mGetEnvironmentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentResponse_name, &sGetEnvironmentResponse_description, &sGetEnvironmentResponse_environmentArn, &sGetEnvironmentResponse_environmentId, &sGetEnvironmentResponse_instanceType, &sGetEnvironmentResponse_status, &sGetEnvironmentResponse_engineType, &sGetEnvironmentResponse_engineVersion, &sGetEnvironmentResponse_vpcId, &sGetEnvironmentResponse_subnetIds, &sGetEnvironmentResponse_securityGroupIds, &sGetEnvironmentResponse_creationTime, &sGetEnvironmentResponse_storageConfigurations, &sGetEnvironmentResponse_tags, &sGetEnvironmentResponse_highAvailabilityConfig, &sGetEnvironmentResponse_publiclyAccessible, &sGetEnvironmentResponse_actualCapacity, &sGetEnvironmentResponse_loadBalancerArn, &sGetEnvironmentResponse_statusReason, &sGetEnvironmentResponse_preferredMaintenanceWindow, &sGetEnvironmentResponse_pendingMaintenance, &sGetEnvironmentResponse_kmsKeyId, &sGetEnvironmentResponse_networkType}, Hash: &hGetEnvironmentResponse}
-var mGetSignedBluinsightsUrlResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSignedBluinsightsUrlResponse_signedBiUrl}}
-var mListApplicationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationsRequest_nextToken, &sListApplicationsRequest_maxResults, &sListApplicationsRequest_names, &sListApplicationsRequest_environmentId}}
-var mListApplicationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationsResponse_applications, &sListApplicationsResponse_nextToken}}
-var mListApplicationVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationVersionsRequest_nextToken, &sListApplicationVersionsRequest_maxResults, &sListApplicationVersionsRequest_applicationId}}
-var mListApplicationVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationVersionsResponse_applicationVersions, &sListApplicationVersionsResponse_nextToken}}
-var mListBatchJobDefinitionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListBatchJobDefinitionsRequest_nextToken, &sListBatchJobDefinitionsRequest_maxResults, &sListBatchJobDefinitionsRequest_applicationId, &sListBatchJobDefinitionsRequest_prefix}}
-var mListBatchJobDefinitionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListBatchJobDefinitionsResponse_batchJobDefinitions, &sListBatchJobDefinitionsResponse_nextToken}}
-var mListBatchJobExecutionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListBatchJobExecutionsRequest_nextToken, &sListBatchJobExecutionsRequest_maxResults, &sListBatchJobExecutionsRequest_applicationId, &sListBatchJobExecutionsRequest_executionIds, &sListBatchJobExecutionsRequest_jobName, &sListBatchJobExecutionsRequest_status, &sListBatchJobExecutionsRequest_startedAfter, &sListBatchJobExecutionsRequest_startedBefore}}
-var mListBatchJobExecutionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListBatchJobExecutionsResponse_batchJobExecutions, &sListBatchJobExecutionsResponse_nextToken}}
-var mListBatchJobRestartPointsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListBatchJobRestartPointsRequest_applicationId, &sListBatchJobRestartPointsRequest_executionId, &sListBatchJobRestartPointsRequest_authSecretsManagerArn}}
-var mListBatchJobRestartPointsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListBatchJobRestartPointsResponse_batchJobSteps}}
-var mListDataSetExportHistoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataSetExportHistoryRequest_nextToken, &sListDataSetExportHistoryRequest_maxResults, &sListDataSetExportHistoryRequest_applicationId}}
-var mListDataSetExportHistoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataSetExportHistoryResponse_dataSetExportTasks, &sListDataSetExportHistoryResponse_nextToken}}
-var mListDataSetImportHistoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataSetImportHistoryRequest_nextToken, &sListDataSetImportHistoryRequest_maxResults, &sListDataSetImportHistoryRequest_applicationId}}
-var mListDataSetImportHistoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataSetImportHistoryResponse_dataSetImportTasks, &sListDataSetImportHistoryResponse_nextToken}}
-var mListDataSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataSetsRequest_applicationId, &sListDataSetsRequest_nextToken, &sListDataSetsRequest_maxResults, &sListDataSetsRequest_prefix, &sListDataSetsRequest_nameFilter}}
-var mListDataSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataSetsResponse_dataSets, &sListDataSetsResponse_nextToken}}
-var mListDeploymentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeploymentsRequest_nextToken, &sListDeploymentsRequest_maxResults, &sListDeploymentsRequest_applicationId}}
-var mListDeploymentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeploymentsResponse_deployments, &sListDeploymentsResponse_nextToken}}
-var mListEngineVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEngineVersionsRequest_engineType, &sListEngineVersionsRequest_nextToken, &sListEngineVersionsRequest_maxResults}}
-var mListEngineVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEngineVersionsResponse_engineVersions, &sListEngineVersionsResponse_nextToken}}
-var mListEnvironmentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentsRequest_nextToken, &sListEnvironmentsRequest_maxResults, &sListEnvironmentsRequest_names, &sListEnvironmentsRequest_engineType}}
-var mListEnvironmentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentsResponse_environments, &sListEnvironmentsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mStartApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartApplicationRequest_applicationId}}
-var mStartBatchJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartBatchJobRequest_applicationId, &sStartBatchJobRequest_batchJobIdentifier, &sStartBatchJobRequest_jobParams, &sStartBatchJobRequest_authSecretsManagerArn}}
-var mStartBatchJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartBatchJobResponse_executionId}}
-var mStopApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopApplicationRequest_applicationId, &sStopApplicationRequest_forceStop}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateApplicationRequest_applicationId, &sUpdateApplicationRequest_description, &sUpdateApplicationRequest_currentApplicationVersion, &sUpdateApplicationRequest_definition}}
-var mUpdateApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateApplicationResponse_applicationVersion}}
-var mUpdateEnvironmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnvironmentRequest_environmentId, &sUpdateEnvironmentRequest_desiredCapacity, &sUpdateEnvironmentRequest_instanceType, &sUpdateEnvironmentRequest_engineVersion, &sUpdateEnvironmentRequest_preferredMaintenanceWindow, &sUpdateEnvironmentRequest_applyDuringMaintenanceWindow, &sUpdateEnvironmentRequest_forceUpdate}}
-var mUpdateEnvironmentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnvironmentResponse_environmentId}}
+var mrhKV = l(&seVOu)
+var mtUUq = l(&sP650, &sQPgt, &sccOh, &sH32M)
+var m1at6 = l(&sm2Dx)
+var mnnph = lh(&hnnph, &smmhK, &sPbEZ, &srQYG, &syaRX, &sYOsG, &sdPOc, &sjthu, &sdDWi, &s8f0p, &sSQhT, &sKy1c, &se4OF, &sbhIk)
+var mUavB = l(&sGyij)
+var mMlvh = l(&sFwtv, &scyuE, &sfvEy, &su85l)
+var m3xpJ = l(&s5GGw)
+var mz0F0 = l(&sJcM8)
+var mcne4 = l(&soGOg, &sHXYd)
+var mA4l4 = l(&soVqd)
+var m2czP = lh(&h2czP, &snB2q, &sGfzI, &sWqeb, &shWNt, &s1MkW, &sTEnY, &sQxFZ, &s6wN2, &sCzQn, &stH6T)
+var mfEvj = l(&s7X0N)
+var mBNO4 = l(&szeO3, &s6Wut, &sZAo7, &sSeVh)
+var m42KH = l(&s7HXz, &s1e6g)
+var mFAjA = l(&sAdNk)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mYUOm = l(&s3OmF, &szdUn, &sYPvx, &sm6Id, &sVjpa)
+var m22jf = l(&sZAse, &sbtdc, &s9GrS, &sknUm)
+var mADMb = l(&sL3tf, &sIz01)
+var mQRWS = l(&sVFDT, &saEC7)
+var mFpu8 = l(&sgMwe)
+var mEC7E = l(&s67Mj, &sJ8Eb, &sQ9gw, &sGRUy, &scv8E)
+var mhsHG = l(&su3b7, &siQc1, &se1uw, &sq1uj)
+var mBIgJ = l(&sr2Zu)
+var mMUhJ = l(&sIOu6, &sXV48)
+var mbJ9F = l(&sCddH, &sIGZn)
+var mSd1M = l(&sY2oe)
+var mJ5ww = l(&sAMsE, &slUhw, &s1S3x, &szFi2, &s12EY)
+var mBip5 = l(&sTCBh, &sUGmq, &sxKuu, &sfv7s)
+var mqEx0 = l(&sEHCu)
+var mlGF2 = l(&s4XEf, &s7tBi, &sxmoX, &s6d5c)
+var mZAxD = l(&sWCc6)
+var mnOSM = l(&sQuk9, &sKWej, &sGiLq, &sjuUl, &soswW, &sK18H)
+var mHrpK = l(&srBJv, &svwej)
+var madkr = l(&snBEU, &sM2Ms, &s5nq6)
+var mnttY = l(&seX9b)
+var mEAG6 = l(&sxuUa, &ss16o, &skuqD, &spVUn, &sNCB3, &sQUWM, &sTbe1)
+var mUqqU = l(&s3t9Q, &sb1Zm)
+var mo8cV = l(&syJk2, &s7zS4)
+var mSVyf = l(&s73Mo)
+var mfDyK = l(&suEGj)
+var mh7QT = lh(&hh7QT, &sVrpp, &sHP90, &sXDNX, &sZWF3, &s73fl, &sFmzg, &si4qY, &sZlnl, &sKQjg)
+var mhVGe = l(&svjBI)
+var muICB = l(&somsh)
+var mRSGr = l(&sEK0U)
+var mqMFO = l(&szsx2, &sUg9X)
+var mFIMk = l(&sUYg8, &scrmZ)
+var mqXGo = l(&sWVKw, &sFsIF)
+var maZVF = l(&skZ3P, &s4l6N)
+var mo8CZ = l(&sjo6f, &s7S0W)
+var mMWOo = l(&sHbEa)
+var mRMFK = l(&shMiz)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mwi3p = l(&s2JN7, &snqfX)
+var mEWqi = lh(&hEWqi, &shtoH, &sLcVe, &sndwr, &sLWi2, &sucO3, &sE6X8, &sh01b, &scrpJ, &sdUQS)
+var mEIv4 = l(&sJCTT, &s3AE7, &sS8pH, &sF6Zq, &sbZ5b, &sdS1P)
+var mqvir = l(&sDu4y)
+var mVpA2 = l(&sU1BX, &s2ngi)
+var mFmG4 = l(&s7NQZ, &sdnlf)
+var mfEwl = l(&sz46n, &szHsw)
+var m9unK = l(&sN8Pj, &sb0gu, &snatQ)
+var muVUH = l(&slHbp, &sXjEK)
+var mP09i = l(&smYz9)
+var mdXIb = l(&sQnAZ, &s120m, &s8t8c)
+var mOHN5 = l(&sbhZM, &svHxc)
+var mWcOe = l(&s0nLm, &sqPo8)
+var mBT6O = l(&sjei5, &sBbEC)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mHEds = l(&sj5hW, &sWAiE)
+var m4Jl2 = l(&szP9S, &sdmGZ, &sc5ST)
+var mDuMX = l(&sMw6v)
+var m3qaI = l(&s5ccm)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mywKk = l(&slNco)
+var mtZrR = l(&sU6He, &smND7)
+var mlKpK = l(&s7Cvp)
+var mHwgv = l(&sLa0O)
+var mAxCA = l(&stGfb)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mTYdM = l(&ssada, &s8cJX, &srqiY, &sPIGr, &soH8C)
+var mcnvl = l(&sCcsK, &skyg4, &sHVEU, &sFOGm, &sy4sI, &sSB5o)
+var maEpD = l(&sXCdR, &sM7bD, &sc4Rh)
+var mxtqj = l(&sWN0f, &sph11, &sjclD, &slQPH, &sWj5J, &sshiD, &slT1l, &sxlqI)
+var mRjpK = l(&sCrOY, &shhr0, &sMT0V)
+var mgCmA = l(&sBptv, &sRD7P, &s37QA, &s67pm)
+var mGTra = l(&sHzTT)
+var mdkUQ = l(&sHaZS, &sraMr, &sOGBa)
+var mRuj1 = l(&sdjen)
+var myzqx = l(&sW68s, &szORC, &sM3Gb, &swIoL)
+var m91e5 = l(&sa4Hn)
+var m2igb = lh(&h2igb, &sFb5L, &sHhuh, &sOV6Y, &sBCkJ, &sPE1p, &ssQn3, &sOANw, &sFco5, &sK6EJ, &swFnE, &sZ8az, &seYrF, &sGbno, &srFrm, &swbjv)
+var mHWKI = l(&siLFI)
+var m4qA7 = l(&snTNF, &szJBg)
+var mU60K = l(&svOfz)
+var mNATt = l(&sx0pP)
+var mOhYn = l(&sfhA1)
+var mzCWs = lh(&hzCWs, &sb64G, &sQIvu, &sfGtm, &s4zzW, &sPXjt, &sKm8K, &sL2SP, &sy8EX, &sJ9pI, &sY9Fm, &sc2df, &sTbd6, &stdl4, &s8OMu, &sj1nW, &sTNdE, &sKAaZ, &s73zH, &sNCWL, &sDT43)
+var myXnG = l(&sy23V, &s9Js9)
+var mulYx = l(&st2sL, &sGI4P, &sEsDc, &scCCd, &sWD1j, &sVOxm, &sKguE)
+var mXcSL = l(&sReFG, &sAg4v)
+var m3cfX = lh(&h3cfX, &sdFSJ, &sgyeb, &sBS9X, &sbgJF, &sfh7f, &sI9IJ, &sUplj, &sf0KB, &sCtj3, &sZRD1, &sESXB, &sMr9D, &svfp4)
+var mS7DD = l(&svdST, &s2UYY)
+var m3133 = lh(&h3133, &s7ket, &srueh, &s38um, &sN4iR, &suRZf, &sXQKr, &sop5b, &sMjj7, &ssJaV)
+var mBdoP = l(&s9KII, &sGtVc)
+var mAUXB = l(&sf4MN, &snRy8, &sB9xB, &sPvhG, &sAsKb)
+var mYVud = l(&syHqr, &skpSw)
+var mabzT = l(&sUIQ6, &sXmex, &sFo62)
+var mdSZ5 = l(&sQB1T, &spedi)
+var mDJwN = l(&sEYqW, &sLOXl, &sfHCm, &sNpti, &s3FZH, &sterg, &ssRDk)
+var m2a79 = l(&sueIO)
+var mPjle = lh(&hPjle, &s4QHe, &sqm7a, &sJaww, &sbiZv, &s8qSb, &sZhgr, &sIpwm, &srKkx, &sl1M8, &sGovj, &sKiTN, &sqGvh, &sWppA, &swBfN, &s1yM3, &shXaD, &sseRm, &sIu1j, &sLZNw, &szAyv, &sy0om, &sWMpP, &sYUOu)
+var m8dgT = l(&srQgO)
+var mlCNQ = l(&sIrVy, &stAs7, &sx0pV, &sL3RP)
+var mm9f6 = l(&sDqre, &sdl0T)
+var mSAeg = l(&sRyC8, &sdJln, &sUgeJ)
+var mBWll = l(&swQ8O, &sGMIM)
+var mk8QT = l(&sXFf5, &sr7fk, &srEBi, &sfuT3)
+var mnLnl = l(&sBtOR, &svB3j)
+var mkjOo = l(&scZz2, &stf8A, &sJYCW, &svxLa, &sWUpX, &sTWeE, &sSA0x, &ssHj6)
+var mXNkH = l(&sJgO2, &sEjgc)
+var mGAym = l(&sU9aF, &seW1d, &saxwi)
+var mA0zn = l(&sWJUe)
+var mz2x2 = l(&syecC, &sAlao, &s8jbv)
+var mK0Vz = l(&svken, &ssVA5)
+var mXkMa = l(&sSkLE, &sixZj, &s5oP1)
+var mvAs5 = l(&sIdJC, &sssLq)
+var mK3sB = l(&sC7ie, &sOPVf, &sfTvZ, &sWj97, &saO7s)
+var mH9J6 = l(&snPbG, &spvCO)
+var mdNtZ = l(&sm7bz, &szkbN, &s37co)
+var mdZeC = l(&sBeIl, &sR6SE)
+var mT5sB = l(&sEXz8, &saJ55, &s0HN0)
+var mR8nD = l(&s0YT5, &sgT6M)
+var mnBNF = l(&sZV8U, &sOd5S, &slMXt, &sJe1A)
+var mIC2g = l(&soAlg, &s9qHO)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var m8wGq = l(&sbcUz)
+var mN1Xh = l(&sd7Yx, &sCkJx, &sYIY5, &sMC3n)
+var mAVTP = l(&s1R7A)
+var mA1qs = l(&shQL6, &ssmdU)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mS3Ed = l(&swZlE, &sdofH, &sdzzQ, &sNuPb)
+var m2lom = l(&sVA8V)
+var miNsE = l(&sIyr3, &sbMa2, &sHDom, &so0Db, &sSLdc, &sG9T5, &smLsn)
+var mr3d0 = l(&sYgXd)
 
-var hApplicationSummary = smithy.MemberHash{Seed: 55, Slots: []uint16{
+var hnnph = smithy.MemberHash{Seed: 55, Slots: []uint16{
 	10, 0, 13, 0, 2, 6, 0, 0, 0, 9, 12, 3, 5, 1, 0, 0, 0, 0, 0, 0, 0, 4, 0, 7,
 	8, 0, 0, 0, 0, 0, 0, 11,
 }}
-var hBatchJobExecutionSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h2czP = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	7, 0, 5, 0, 8, 0, 0, 9, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 1, 0, 6, 0,
 	10, 0, 0, 4, 0, 0, 2, 0,
 }}
-var hEnvironmentSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hh7QT = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 0, 6, 1, 0, 3, 4, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0,
 	0, 0, 7, 9, 2, 0, 0, 0,
 }}
-var hJobStep = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hEWqi = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 4, 5, 0, 0, 0, 0, 9, 0, 0, 0, 7, 0, 0, 1, 3, 0, 8, 2, 0, 0, 0, 0,
 	0, 0, 0, 6, 0, 0, 0, 0,
 }}
-var hCreateEnvironmentRequest = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var h2igb = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 7, 12, 0, 0, 2, 0, 15, 13, 0, 1, 0, 10, 0, 0, 0, 3, 0, 14, 9, 0, 5, 8, 4,
 	0, 6, 0, 0, 11, 0, 0, 0,
 }}
-var hGetApplicationResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hzCWs = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 1, 10, 0, 0, 0, 0, 7, 16, 5, 0, 0, 12, 0, 0, 8, 0, 11, 9, 0,
 	0, 0, 0, 14, 0, 0, 13, 0, 0, 18, 19, 0, 0, 0, 0, 0, 4, 17, 0, 0, 0, 0, 6, 0,
 	0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 3, 2, 20, 0,
 }}
-var hGetBatchJobExecutionResponse = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var h3cfX = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 9, 3, 7, 0, 0, 0, 13, 1, 10, 0, 5, 4, 0, 0, 6, 0, 0, 8, 0, 2, 0, 0,
 	0, 0, 0, 0, 0, 0, 11, 12,
 }}
-var hGetDataSetDetailsResponse = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var h3133 = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	2, 4, 0, 1, 0, 8, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 7, 0, 0, 0, 0, 0,
 	0, 6, 0, 0, 0, 0, 5, 0,
 }}
-var hGetEnvironmentResponse = smithy.MemberHash{Seed: 127, Slots: []uint16{
+var hPjle = smithy.MemberHash{Seed: 127, Slots: []uint16{
 	0, 0, 0, 14, 7, 0, 1, 0, 6, 0, 0, 0, 23, 12, 0, 0, 0, 0, 17, 4, 0, 0, 0, 0,
 	8, 2, 13, 0, 0, 0, 0, 0, 0, 0, 21, 11, 19, 0, 0, 0, 20, 0, 0, 18, 0, 0, 0, 22,
 	0, 9, 0, 0, 0, 0, 10, 16, 15, 0, 0, 5, 0, 0, 3, 0,
 }}
 
-var sCancelBatchJobExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelBatchJobExecution, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCancelBatchJobExecution})
-var sCreateApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplication, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateApplication})
-var sCreateDataSetExportTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSetExportTask, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataSetExportTask})
-var sCreateDataSetImportTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSetImportTask, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataSetImportTask})
-var sCreateDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeployment, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateDeployment})
-var sCreateEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironment, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateEnvironment})
-var sDeleteApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplication, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteApplication})
-var sDeleteApplicationFromEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationFromEnvironment, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteApplicationFromEnvironment})
-var sDeleteEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironment, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEnvironment})
-var sGetApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplication, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetApplication})
-var sGetApplicationVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationVersion, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetApplicationVersion})
-var sGetBatchJobExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBatchJobExecution, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetBatchJobExecution})
-var sGetDataSetDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSetDetails, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetDataSetDetails})
-var sGetDataSetExportTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSetExportTask, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetDataSetExportTask})
-var sGetDataSetImportTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSetImportTask, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetDataSetImportTask})
-var sGetDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeployment, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetDeployment})
-var sGetEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironment, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetEnvironment})
-var sGetSignedBluinsightsUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSignedBluinsightsUrl, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetSignedBluinsightsUrl})
-var sListApplications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplications, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListApplications})
-var sListApplicationVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationVersions, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListApplicationVersions})
-var sListBatchJobDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBatchJobDefinitions, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListBatchJobDefinitions})
-var sListBatchJobExecutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBatchJobExecutions, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListBatchJobExecutions})
-var sListBatchJobRestartPoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBatchJobRestartPoints, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListBatchJobRestartPoints})
-var sListDataSetExportHistory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSetExportHistory, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListDataSetExportHistory})
-var sListDataSetImportHistory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSetImportHistory, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eListDataSetImportHistory})
-var sListDataSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSets, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eListDataSets})
-var sListDeployments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeployments, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eListDeployments})
-var sListEngineVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEngineVersions, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eListEngineVersions})
-var sListEnvironments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironments, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eListEnvironments})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sStartApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartApplication, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eStartApplication})
-var sStartBatchJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartBatchJob, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eStartBatchJob})
-var sStopApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopApplication, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eStopApplication})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplication, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eUpdateApplication})
-var sUpdateEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironment, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEnvironment})
-var s_AwsSupernovaControlPlaneService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsSupernovaControlPlaneService, Type: smithy.ShapeTypeService, Ext: &e_AwsSupernovaControlPlaneService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAlternateKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlternateKey, Members: &mAlternateKey, Type: smithy.ShapeTypeStructure, Ext: &eAlternateKey})
-var sAlternateKey_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAlternateKey_name})
-var sAlternateKey_offset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offset", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eAlternateKey_offset})
-var sAlternateKey_length = smithy.NewStaticSchema(smithy.StaticSchema{Member: "length", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eAlternateKey_length})
-var sAlternateKey_allowDuplicates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowDuplicates", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eAlternateKey_allowDuplicates})
-var s_AlternateKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlternateKeyList, Members: &m_AlternateKeyList, Type: smithy.ShapeTypeList, Ext: &e_AlternateKeyList})
-var s_AlternateKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAlternateKey, Members: &mAlternateKey, Type: smithy.ShapeTypeStructure, Ext: &e_AlternateKeyList_member})
-var s_ApplicationDeploymentLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationDeploymentLifecycle, Type: smithy.ShapeTypeString, Ext: &e_ApplicationDeploymentLifecycle})
-var s_ApplicationLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationLifecycle, Type: smithy.ShapeTypeString, Ext: &e_ApplicationLifecycle})
-var sApplicationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationSummary, Members: &mApplicationSummary, Type: smithy.ShapeTypeStructure, Ext: &eApplicationSummary})
-var sApplicationSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_name})
-var sApplicationSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_EntityDescription, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_description})
-var sApplicationSummary_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_applicationId})
-var sApplicationSummary_applicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_applicationArn})
-var sApplicationSummary_applicationVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationVersion", ID: &i_Version, Type: smithy.ShapeTypeInteger, Ext: &eApplicationSummary_applicationVersion})
-var sApplicationSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_ApplicationLifecycle, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_status})
-var sApplicationSummary_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &i_EngineType, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_engineType})
-var sApplicationSummary_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eApplicationSummary_creationTime})
-var sApplicationSummary_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_environmentId})
-var sApplicationSummary_lastStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eApplicationSummary_lastStartTime})
-var sApplicationSummary_versionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionStatus", ID: &i_ApplicationVersionLifecycle, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_versionStatus})
-var sApplicationSummary_deploymentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatus", ID: &i_ApplicationDeploymentLifecycle, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_deploymentStatus})
-var sApplicationSummary_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_roleArn})
-var s_ApplicationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationSummaryList, Members: &m_ApplicationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ApplicationSummaryList})
-var s_ApplicationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApplicationSummary, Members: &mApplicationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ApplicationSummaryList_member})
-var s_ApplicationVersionLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationVersionLifecycle, Type: smithy.ShapeTypeString, Ext: &e_ApplicationVersionLifecycle})
-var sApplicationVersionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationVersionSummary, Members: &mApplicationVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &eApplicationVersionSummary})
-var sApplicationVersionSummary_applicationVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationVersion", ID: &i_Version, Type: smithy.ShapeTypeInteger, Ext: &eApplicationVersionSummary_applicationVersion})
-var sApplicationVersionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_ApplicationVersionLifecycle, Type: smithy.ShapeTypeString, Ext: &eApplicationVersionSummary_status})
-var sApplicationVersionSummary_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApplicationVersionSummary_statusReason})
-var sApplicationVersionSummary_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eApplicationVersionSummary_creationTime})
-var s_ApplicationVersionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationVersionSummaryList, Members: &m_ApplicationVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ApplicationVersionSummaryList})
-var s_ApplicationVersionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApplicationVersionSummary, Members: &mApplicationVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ApplicationVersionSummaryList_member})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_ArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &e_ArnList})
-var s_ArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_ArnList_member})
-var s_AuthSecretsManagerArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthSecretsManagerArn, Type: smithy.ShapeTypeString, Ext: &e_AuthSecretsManagerArn})
-var sBatchJobDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchJobDefinition, Members: &mBatchJobDefinition, Type: smithy.ShapeTypeUnion, Ext: &eBatchJobDefinition})
-var sBatchJobDefinition_fileBatchJobDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileBatchJobDefinition", ID: &iFileBatchJobDefinition, Members: &mFileBatchJobDefinition, Type: smithy.ShapeTypeStructure, Ext: &eBatchJobDefinition_fileBatchJobDefinition})
-var sBatchJobDefinition_scriptBatchJobDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scriptBatchJobDefinition", ID: &iScriptBatchJobDefinition, Members: &mScriptBatchJobDefinition, Type: smithy.ShapeTypeStructure, Ext: &eBatchJobDefinition_scriptBatchJobDefinition})
-var s_BatchJobDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchJobDefinitions, Members: &m_BatchJobDefinitions, Type: smithy.ShapeTypeList, Ext: &e_BatchJobDefinitions})
-var s_BatchJobDefinitions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchJobDefinition, Members: &mBatchJobDefinition, Type: smithy.ShapeTypeUnion, Ext: &e_BatchJobDefinitions_member})
-var s_BatchJobExecutionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchJobExecutionStatus, Type: smithy.ShapeTypeString, Ext: &e_BatchJobExecutionStatus})
-var sBatchJobExecutionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchJobExecutionSummary, Members: &mBatchJobExecutionSummary, Type: smithy.ShapeTypeStructure, Ext: &eBatchJobExecutionSummary})
-var sBatchJobExecutionSummary_executionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eBatchJobExecutionSummary_executionId})
-var sBatchJobExecutionSummary_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eBatchJobExecutionSummary_applicationId})
-var sBatchJobExecutionSummary_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_String100, Type: smithy.ShapeTypeString, Ext: &eBatchJobExecutionSummary_jobId})
-var sBatchJobExecutionSummary_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_String100, Type: smithy.ShapeTypeString, Ext: &eBatchJobExecutionSummary_jobName})
-var sBatchJobExecutionSummary_jobType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobType", ID: &i_BatchJobType, Type: smithy.ShapeTypeString, Ext: &eBatchJobExecutionSummary_jobType})
-var sBatchJobExecutionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_BatchJobExecutionStatus, Type: smithy.ShapeTypeString, Ext: &eBatchJobExecutionSummary_status})
-var sBatchJobExecutionSummary_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchJobExecutionSummary_startTime})
-var sBatchJobExecutionSummary_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchJobExecutionSummary_endTime})
-var sBatchJobExecutionSummary_returnCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "returnCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBatchJobExecutionSummary_returnCode})
-var sBatchJobExecutionSummary_batchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchJobIdentifier", ID: &iBatchJobIdentifier, Members: &mBatchJobIdentifier, Type: smithy.ShapeTypeUnion, Ext: &eBatchJobExecutionSummary_batchJobIdentifier})
-var s_BatchJobExecutionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchJobExecutionSummaryList, Members: &m_BatchJobExecutionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_BatchJobExecutionSummaryList})
-var s_BatchJobExecutionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchJobExecutionSummary, Members: &mBatchJobExecutionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_BatchJobExecutionSummaryList_member})
-var sBatchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchJobIdentifier, Members: &mBatchJobIdentifier, Type: smithy.ShapeTypeUnion, Ext: &eBatchJobIdentifier})
-var sBatchJobIdentifier_fileBatchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileBatchJobIdentifier", ID: &iFileBatchJobIdentifier, Members: &mFileBatchJobIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eBatchJobIdentifier_fileBatchJobIdentifier})
-var sBatchJobIdentifier_scriptBatchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scriptBatchJobIdentifier", ID: &iScriptBatchJobIdentifier, Members: &mScriptBatchJobIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eBatchJobIdentifier_scriptBatchJobIdentifier})
-var sBatchJobIdentifier_s3BatchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3BatchJobIdentifier", ID: &iS3BatchJobIdentifier, Members: &mS3BatchJobIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eBatchJobIdentifier_s3BatchJobIdentifier})
-var sBatchJobIdentifier_restartBatchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restartBatchJobIdentifier", ID: &iRestartBatchJobIdentifier, Members: &mRestartBatchJobIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eBatchJobIdentifier_restartBatchJobIdentifier})
-var s_BatchJobParametersMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchJobParametersMap, Members: &m_BatchJobParametersMap, Type: smithy.ShapeTypeMap, Ext: &e_BatchJobParametersMap})
-var s_BatchJobParametersMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_BatchParamKey, Type: smithy.ShapeTypeString, Ext: &e_BatchJobParametersMap_key})
-var s_BatchJobParametersMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_BatchParamValue, Type: smithy.ShapeTypeString, Ext: &e_BatchJobParametersMap_value})
-var s_BatchJobStepList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchJobStepList, Members: &m_BatchJobStepList, Type: smithy.ShapeTypeList, Ext: &e_BatchJobStepList})
-var s_BatchJobStepList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobStep, Members: &mJobStep, Type: smithy.ShapeTypeStructure, Ext: &e_BatchJobStepList_member})
-var s_BatchJobType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchJobType, Type: smithy.ShapeTypeString, Ext: &e_BatchJobType})
-var s_BatchParamKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchParamKey, Type: smithy.ShapeTypeString, Ext: &e_BatchParamKey})
-var s_BatchParamValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchParamValue, Type: smithy.ShapeTypeString, Ext: &e_BatchParamValue})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var s_CapacityValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapacityValue, Type: smithy.ShapeTypeInteger, Ext: &e_CapacityValue})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sDataSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSet, Members: &mDataSet, Type: smithy.ShapeTypeStructure, Ext: &eDataSet})
-var sDataSet_storageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataSet_storageType})
-var sDataSet_datasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataSet_datasetName})
-var sDataSet_datasetOrg = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetOrg", ID: &iDatasetOrgAttributes, Members: &mDatasetOrgAttributes, Type: smithy.ShapeTypeUnion, Ext: &eDataSet_datasetOrg})
-var sDataSet_relativePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relativePath", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataSet_relativePath})
-var sDataSet_recordLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordLength", ID: &iRecordLength, Members: &mRecordLength, Type: smithy.ShapeTypeStructure, Ext: &eDataSet_recordLength})
-var sDatasetDetailOrgAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetDetailOrgAttributes, Members: &mDatasetDetailOrgAttributes, Type: smithy.ShapeTypeUnion, Ext: &eDatasetDetailOrgAttributes})
-var sDatasetDetailOrgAttributes_vsam = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vsam", ID: &iVsamDetailAttributes, Members: &mVsamDetailAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDatasetDetailOrgAttributes_vsam})
-var sDatasetDetailOrgAttributes_gdg = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gdg", ID: &iGdgDetailAttributes, Members: &mGdgDetailAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDatasetDetailOrgAttributes_gdg})
-var sDatasetDetailOrgAttributes_po = smithy.NewStaticSchema(smithy.StaticSchema{Member: "po", ID: &iPoDetailAttributes, Members: &mPoDetailAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDatasetDetailOrgAttributes_po})
-var sDatasetDetailOrgAttributes_ps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ps", ID: &iPsDetailAttributes, Members: &mPsDetailAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDatasetDetailOrgAttributes_ps})
-var sDataSetExportConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSetExportConfig, Members: &mDataSetExportConfig, Type: smithy.ShapeTypeUnion, Ext: &eDataSetExportConfig})
-var sDataSetExportConfig_s3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Location", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataSetExportConfig_s3Location})
-var sDataSetExportConfig_dataSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSets", ID: &i_DataSetExportList, Members: &m_DataSetExportList, Type: smithy.ShapeTypeList, Ext: &eDataSetExportConfig_dataSets})
-var sDataSetExportItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSetExportItem, Members: &mDataSetExportItem, Type: smithy.ShapeTypeStructure, Ext: &eDataSetExportItem})
-var sDataSetExportItem_datasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetName", ID: &i_String200, Type: smithy.ShapeTypeString, Ext: &eDataSetExportItem_datasetName})
-var sDataSetExportItem_externalLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalLocation", ID: &iExternalLocation, Members: &mExternalLocation, Type: smithy.ShapeTypeUnion, Ext: &eDataSetExportItem_externalLocation})
-var s_DataSetExportList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSetExportList, Members: &m_DataSetExportList, Type: smithy.ShapeTypeList, Ext: &e_DataSetExportList})
-var s_DataSetExportList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataSetExportItem, Members: &mDataSetExportItem, Type: smithy.ShapeTypeStructure, Ext: &e_DataSetExportList_member})
-var sDataSetExportSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSetExportSummary, Members: &mDataSetExportSummary, Type: smithy.ShapeTypeStructure, Ext: &eDataSetExportSummary})
-var sDataSetExportSummary_total = smithy.NewStaticSchema(smithy.StaticSchema{Member: "total", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDataSetExportSummary_total})
-var sDataSetExportSummary_succeeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "succeeded", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDataSetExportSummary_succeeded})
-var sDataSetExportSummary_failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failed", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDataSetExportSummary_failed})
-var sDataSetExportSummary_pending = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pending", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDataSetExportSummary_pending})
-var sDataSetExportSummary_inProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inProgress", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDataSetExportSummary_inProgress})
-var sDataSetExportTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSetExportTask, Members: &mDataSetExportTask, Type: smithy.ShapeTypeStructure, Ext: &eDataSetExportTask})
-var sDataSetExportTask_taskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eDataSetExportTask_taskId})
-var sDataSetExportTask_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_DataSetTaskLifecycle, Type: smithy.ShapeTypeString, Ext: &eDataSetExportTask_status})
-var sDataSetExportTask_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iDataSetExportSummary, Members: &mDataSetExportSummary, Type: smithy.ShapeTypeStructure, Ext: &eDataSetExportTask_summary})
-var sDataSetExportTask_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataSetExportTask_statusReason})
-var s_DataSetExportTaskList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSetExportTaskList, Members: &m_DataSetExportTaskList, Type: smithy.ShapeTypeList, Ext: &e_DataSetExportTaskList})
-var s_DataSetExportTaskList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataSetExportTask, Members: &mDataSetExportTask, Type: smithy.ShapeTypeStructure, Ext: &e_DataSetExportTaskList_member})
-var sDataSetImportConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSetImportConfig, Members: &mDataSetImportConfig, Type: smithy.ShapeTypeUnion, Ext: &eDataSetImportConfig})
-var sDataSetImportConfig_s3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Location", ID: &i_String2000, Type: smithy.ShapeTypeString, Ext: &eDataSetImportConfig_s3Location})
-var sDataSetImportConfig_dataSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSets", ID: &i_DataSetImportList, Members: &m_DataSetImportList, Type: smithy.ShapeTypeList, Ext: &eDataSetImportConfig_dataSets})
-var sDataSetImportItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSetImportItem, Members: &mDataSetImportItem, Type: smithy.ShapeTypeStructure, Ext: &eDataSetImportItem})
-var sDataSetImportItem_dataSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSet", ID: &iDataSet, Members: &mDataSet, Type: smithy.ShapeTypeStructure, Ext: &eDataSetImportItem_dataSet})
-var sDataSetImportItem_externalLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalLocation", ID: &iExternalLocation, Members: &mExternalLocation, Type: smithy.ShapeTypeUnion, Ext: &eDataSetImportItem_externalLocation})
-var s_DataSetImportList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSetImportList, Members: &m_DataSetImportList, Type: smithy.ShapeTypeList, Ext: &e_DataSetImportList})
-var s_DataSetImportList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataSetImportItem, Members: &mDataSetImportItem, Type: smithy.ShapeTypeStructure, Ext: &e_DataSetImportList_member})
-var sDataSetImportSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSetImportSummary, Members: &mDataSetImportSummary, Type: smithy.ShapeTypeStructure, Ext: &eDataSetImportSummary})
-var sDataSetImportSummary_total = smithy.NewStaticSchema(smithy.StaticSchema{Member: "total", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDataSetImportSummary_total})
-var sDataSetImportSummary_succeeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "succeeded", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDataSetImportSummary_succeeded})
-var sDataSetImportSummary_failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failed", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDataSetImportSummary_failed})
-var sDataSetImportSummary_pending = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pending", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDataSetImportSummary_pending})
-var sDataSetImportSummary_inProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inProgress", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDataSetImportSummary_inProgress})
-var sDataSetImportTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSetImportTask, Members: &mDataSetImportTask, Type: smithy.ShapeTypeStructure, Ext: &eDataSetImportTask})
-var sDataSetImportTask_taskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eDataSetImportTask_taskId})
-var sDataSetImportTask_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_DataSetTaskLifecycle, Type: smithy.ShapeTypeString, Ext: &eDataSetImportTask_status})
-var sDataSetImportTask_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iDataSetImportSummary, Members: &mDataSetImportSummary, Type: smithy.ShapeTypeStructure, Ext: &eDataSetImportTask_summary})
-var sDataSetImportTask_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataSetImportTask_statusReason})
-var s_DataSetImportTaskList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSetImportTaskList, Members: &m_DataSetImportTaskList, Type: smithy.ShapeTypeList, Ext: &e_DataSetImportTaskList})
-var s_DataSetImportTaskList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataSetImportTask, Members: &mDataSetImportTask, Type: smithy.ShapeTypeStructure, Ext: &e_DataSetImportTaskList_member})
-var sDatasetOrgAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetOrgAttributes, Members: &mDatasetOrgAttributes, Type: smithy.ShapeTypeUnion, Ext: &eDatasetOrgAttributes})
-var sDatasetOrgAttributes_vsam = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vsam", ID: &iVsamAttributes, Members: &mVsamAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDatasetOrgAttributes_vsam})
-var sDatasetOrgAttributes_gdg = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gdg", ID: &iGdgAttributes, Members: &mGdgAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDatasetOrgAttributes_gdg})
-var sDatasetOrgAttributes_po = smithy.NewStaticSchema(smithy.StaticSchema{Member: "po", ID: &iPoAttributes, Members: &mPoAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDatasetOrgAttributes_po})
-var sDatasetOrgAttributes_ps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ps", ID: &iPsAttributes, Members: &mPsAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDatasetOrgAttributes_ps})
-var s_DataSetsSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSetsSummaryList, Members: &m_DataSetsSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DataSetsSummaryList})
-var s_DataSetsSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataSetSummary, Members: &mDataSetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DataSetsSummaryList_member})
-var sDataSetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSetSummary, Members: &mDataSetSummary, Type: smithy.ShapeTypeStructure, Ext: &eDataSetSummary})
-var sDataSetSummary_dataSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSetName", ID: &i_String200, Type: smithy.ShapeTypeString, Ext: &eDataSetSummary_dataSetName})
-var sDataSetSummary_dataSetOrg = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSetOrg", ID: &i_String20, Type: smithy.ShapeTypeString, Ext: &eDataSetSummary_dataSetOrg})
-var sDataSetSummary_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &i_String20, Type: smithy.ShapeTypeString, Ext: &eDataSetSummary_format})
-var sDataSetSummary_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDataSetSummary_creationTime})
-var sDataSetSummary_lastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDataSetSummary_lastUpdatedTime})
-var sDataSetSummary_lastReferencedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastReferencedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDataSetSummary_lastReferencedTime})
-var s_DataSetTaskLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSetTaskLifecycle, Type: smithy.ShapeTypeString, Ext: &e_DataSetTaskLifecycle})
-var sDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefinition, Members: &mDefinition, Type: smithy.ShapeTypeUnion, Ext: &eDefinition})
-var sDefinition_s3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Location", ID: &i_String2000, Type: smithy.ShapeTypeString, Ext: &eDefinition_s3Location})
-var sDefinition_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &i_StringFree65000, Type: smithy.ShapeTypeString, Ext: &eDefinition_content})
-var sDeployedVersionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeployedVersionSummary, Members: &mDeployedVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &eDeployedVersionSummary})
-var sDeployedVersionSummary_applicationVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationVersion", ID: &i_Version, Type: smithy.ShapeTypeInteger, Ext: &eDeployedVersionSummary_applicationVersion})
-var sDeployedVersionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_DeploymentLifecycle, Type: smithy.ShapeTypeString, Ext: &eDeployedVersionSummary_status})
-var sDeployedVersionSummary_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeployedVersionSummary_statusReason})
-var s_DeploymentLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentLifecycle, Type: smithy.ShapeTypeString, Ext: &e_DeploymentLifecycle})
-var s_DeploymentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentList, Members: &m_DeploymentList, Type: smithy.ShapeTypeList, Ext: &e_DeploymentList})
-var s_DeploymentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDeploymentSummary, Members: &mDeploymentSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DeploymentList_member})
-var sDeploymentSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentSummary, Members: &mDeploymentSummary, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentSummary})
-var sDeploymentSummary_deploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_deploymentId})
-var sDeploymentSummary_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_applicationId})
-var sDeploymentSummary_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_environmentId})
-var sDeploymentSummary_applicationVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationVersion", ID: &i_Version, Type: smithy.ShapeTypeInteger, Ext: &eDeploymentSummary_applicationVersion})
-var sDeploymentSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_DeploymentLifecycle, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_status})
-var sDeploymentSummary_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeploymentSummary_creationTime})
-var sDeploymentSummary_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_statusReason})
-var sEfsStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEfsStorageConfiguration, Members: &mEfsStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEfsStorageConfiguration})
-var sEfsStorageConfiguration_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_String200, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eEfsStorageConfiguration_fileSystemId})
-var sEfsStorageConfiguration_mountPoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mountPoint", ID: &i_String200, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eEfsStorageConfiguration_mountPoint})
-var s_EngineType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EngineType, Type: smithy.ShapeTypeString, Ext: &e_EngineType})
-var s_EngineVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EngineVersion, Type: smithy.ShapeTypeString, Ext: &e_EngineVersion})
-var sEngineVersionsSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEngineVersionsSummary, Members: &mEngineVersionsSummary, Type: smithy.ShapeTypeStructure, Ext: &eEngineVersionsSummary})
-var sEngineVersionsSummary_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEngineVersionsSummary_engineType})
-var sEngineVersionsSummary_engineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEngineVersionsSummary_engineVersion})
-var s_EngineVersionsSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EngineVersionsSummaryList, Members: &m_EngineVersionsSummaryList, Type: smithy.ShapeTypeList, Ext: &e_EngineVersionsSummaryList})
-var s_EngineVersionsSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEngineVersionsSummary, Members: &mEngineVersionsSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EngineVersionsSummaryList_member})
-var s_EntityDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityDescription, Type: smithy.ShapeTypeString, Ext: &e_EntityDescription})
-var s_EntityName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &e_EntityName})
-var s_EntityNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityNameList, Members: &m_EntityNameList, Type: smithy.ShapeTypeList, Ext: &e_EntityNameList})
-var s_EntityNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &e_EntityNameList_member})
-var s_EnvironmentLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentLifecycle, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentLifecycle})
-var sEnvironmentSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentSummary, Members: &mEnvironmentSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentSummary})
-var sEnvironmentSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_name})
-var sEnvironmentSummary_environmentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_environmentArn})
-var sEnvironmentSummary_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_environmentId})
-var sEnvironmentSummary_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &i_String20, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_instanceType})
-var sEnvironmentSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_EnvironmentLifecycle, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_status})
-var sEnvironmentSummary_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &i_EngineType, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_engineType})
-var sEnvironmentSummary_engineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineVersion", ID: &i_EngineVersion, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_engineVersion})
-var sEnvironmentSummary_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentSummary_creationTime})
-var sEnvironmentSummary_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &i_NetworkType, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_networkType})
-var s_EnvironmentSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentSummaryList, Members: &m_EnvironmentSummaryList, Type: smithy.ShapeTypeList, Ext: &e_EnvironmentSummaryList})
-var s_EnvironmentSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnvironmentSummary, Members: &mEnvironmentSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EnvironmentSummaryList_member})
-var sExecutionTimeoutException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecutionTimeoutException, Members: &mExecutionTimeoutException, Traits: &t41, Type: smithy.ShapeTypeStructure, Ext: &eExecutionTimeoutException})
-var sExecutionTimeoutException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eExecutionTimeoutException_message})
-var sExternalLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExternalLocation, Members: &mExternalLocation, Type: smithy.ShapeTypeUnion, Ext: &eExternalLocation})
-var sExternalLocation_s3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Location", ID: &i_String2000, Type: smithy.ShapeTypeString, Ext: &eExternalLocation_s3Location})
-var sFileBatchJobDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileBatchJobDefinition, Members: &mFileBatchJobDefinition, Type: smithy.ShapeTypeStructure, Ext: &eFileBatchJobDefinition})
-var sFileBatchJobDefinition_fileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFileBatchJobDefinition_fileName})
-var sFileBatchJobDefinition_folderPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "folderPath", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFileBatchJobDefinition_folderPath})
-var sFileBatchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileBatchJobIdentifier, Members: &mFileBatchJobIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eFileBatchJobIdentifier})
-var sFileBatchJobIdentifier_fileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFileBatchJobIdentifier_fileName})
-var sFileBatchJobIdentifier_folderPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "folderPath", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFileBatchJobIdentifier_folderPath})
-var sFsxStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFsxStorageConfiguration, Members: &mFsxStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eFsxStorageConfiguration})
-var sFsxStorageConfiguration_fileSystemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemId", ID: &i_String200, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eFsxStorageConfiguration_fileSystemId})
-var sFsxStorageConfiguration_mountPoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mountPoint", ID: &i_String200, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eFsxStorageConfiguration_mountPoint})
-var sGdgAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGdgAttributes, Members: &mGdgAttributes, Type: smithy.ShapeTypeStructure, Ext: &eGdgAttributes})
-var sGdgAttributes_limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limit", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eGdgAttributes_limit})
-var sGdgAttributes_rollDisposition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rollDisposition", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGdgAttributes_rollDisposition})
-var sGdgDetailAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGdgDetailAttributes, Members: &mGdgDetailAttributes, Type: smithy.ShapeTypeStructure, Ext: &eGdgDetailAttributes})
-var sGdgDetailAttributes_limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limit", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eGdgDetailAttributes_limit})
-var sGdgDetailAttributes_rollDisposition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rollDisposition", ID: &i_String50, Type: smithy.ShapeTypeString, Ext: &eGdgDetailAttributes_rollDisposition})
-var sHighAvailabilityConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHighAvailabilityConfig, Members: &mHighAvailabilityConfig, Type: smithy.ShapeTypeStructure, Ext: &eHighAvailabilityConfig})
-var sHighAvailabilityConfig_desiredCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "desiredCapacity", ID: &i_CapacityValue, Type: smithy.ShapeTypeInteger, Ext: &eHighAvailabilityConfig_desiredCapacity})
-var s_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &e_Identifier})
-var s_IdentifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentifierList, Members: &m_IdentifierList, Type: smithy.ShapeTypeList, Ext: &e_IdentifierList})
-var s_IdentifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &e_IdentifierList_member})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &i_Integer, Traits: &t43, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var sJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobIdentifier, Members: &mJobIdentifier, Type: smithy.ShapeTypeUnion, Ext: &eJobIdentifier})
-var sJobIdentifier_fileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobIdentifier_fileName})
-var sJobIdentifier_scriptName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scriptName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobIdentifier_scriptName})
-var sJobStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobStep, Members: &mJobStep, Type: smithy.ShapeTypeStructure, Ext: &eJobStep})
-var sJobStep_stepNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepNumber", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eJobStep_stepNumber})
-var sJobStep_stepName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobStep_stepName})
-var sJobStep_procStepNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "procStepNumber", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eJobStep_procStepNumber})
-var sJobStep_procStepName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "procStepName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobStep_procStepName})
-var sJobStep_stepCondCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepCondCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobStep_stepCondCode})
-var sJobStep_stepRestartable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepRestartable", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eJobStep_stepRestartable})
-var sJobStep_stepCheckpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepCheckpoint", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eJobStep_stepCheckpoint})
-var sJobStep_stepCheckpointStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepCheckpointStatus", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobStep_stepCheckpointStatus})
-var sJobStep_stepCheckpointTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepCheckpointTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eJobStep_stepCheckpointTime})
-var sJobStepRestartMarker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobStepRestartMarker, Members: &mJobStepRestartMarker, Type: smithy.ShapeTypeStructure, Ext: &eJobStepRestartMarker})
-var sJobStepRestartMarker_fromStep = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fromStep", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobStepRestartMarker_fromStep})
-var sJobStepRestartMarker_fromProcStep = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fromProcStep", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobStepRestartMarker_fromProcStep})
-var sJobStepRestartMarker_toStep = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toStep", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobStepRestartMarker_toStep})
-var sJobStepRestartMarker_toProcStep = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toProcStep", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobStepRestartMarker_toProcStep})
-var sJobStepRestartMarker_stepCheckpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepCheckpoint", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eJobStepRestartMarker_stepCheckpoint})
-var sJobStepRestartMarker_skip = smithy.NewStaticSchema(smithy.StaticSchema{Member: "skip", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eJobStepRestartMarker_skip})
-var s_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &e_KMSKeyId})
-var s_LogGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &e_LogGroupIdentifier})
-var s_LogGroupSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogGroupSummaries, Members: &m_LogGroupSummaries, Type: smithy.ShapeTypeList, Ext: &e_LogGroupSummaries})
-var s_LogGroupSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLogGroupSummary, Members: &mLogGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &e_LogGroupSummaries_member})
-var sLogGroupSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogGroupSummary, Members: &mLogGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &eLogGroupSummary})
-var sLogGroupSummary_logType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logType", ID: &i_String20, Type: smithy.ShapeTypeString, Ext: &eLogGroupSummary_logType})
-var sLogGroupSummary_logGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroupName", ID: &i_LogGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eLogGroupSummary_logGroupName})
-var sMaintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eMaintenanceSchedule})
-var sMaintenanceSchedule_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMaintenanceSchedule_startTime})
-var sMaintenanceSchedule_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMaintenanceSchedule_endTime})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkType, Type: smithy.ShapeTypeString, Ext: &e_NetworkType})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sPendingMaintenance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPendingMaintenance, Members: &mPendingMaintenance, Type: smithy.ShapeTypeStructure, Ext: &ePendingMaintenance})
-var sPendingMaintenance_schedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schedule", ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &ePendingMaintenance_schedule})
-var sPendingMaintenance_engineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePendingMaintenance_engineVersion})
-var sPoAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPoAttributes, Members: &mPoAttributes, Type: smithy.ShapeTypeStructure, Ext: &ePoAttributes})
-var sPoAttributes_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePoAttributes_format})
-var sPoAttributes_encoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encoding", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePoAttributes_encoding})
-var sPoAttributes_memberFileExtensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memberFileExtensions", ID: &i_String20List, Members: &m_String20List, Type: smithy.ShapeTypeList, Ext: &ePoAttributes_memberFileExtensions})
-var sPoDetailAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPoDetailAttributes, Members: &mPoDetailAttributes, Type: smithy.ShapeTypeStructure, Ext: &ePoDetailAttributes})
-var sPoDetailAttributes_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePoDetailAttributes_format})
-var sPoDetailAttributes_encoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encoding", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePoDetailAttributes_encoding})
-var s_PortList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PortList, Members: &m_PortList, Type: smithy.ShapeTypeList, Ext: &e_PortList})
-var s_PortList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_PortList_member})
-var sPrimaryKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrimaryKey, Members: &mPrimaryKey, Type: smithy.ShapeTypeStructure, Ext: &ePrimaryKey})
-var sPrimaryKey_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePrimaryKey_name})
-var sPrimaryKey_offset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offset", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &ePrimaryKey_offset})
-var sPrimaryKey_length = smithy.NewStaticSchema(smithy.StaticSchema{Member: "length", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &ePrimaryKey_length})
-var sPsAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPsAttributes, Members: &mPsAttributes, Type: smithy.ShapeTypeStructure, Ext: &ePsAttributes})
-var sPsAttributes_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePsAttributes_format})
-var sPsAttributes_encoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encoding", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePsAttributes_encoding})
-var sPsDetailAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPsDetailAttributes, Members: &mPsDetailAttributes, Type: smithy.ShapeTypeStructure, Ext: &ePsDetailAttributes})
-var sPsDetailAttributes_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePsDetailAttributes_format})
-var sPsDetailAttributes_encoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encoding", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePsDetailAttributes_encoding})
-var sRecordLength = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordLength, Members: &mRecordLength, Type: smithy.ShapeTypeStructure, Ext: &eRecordLength})
-var sRecordLength_min = smithy.NewStaticSchema(smithy.StaticSchema{Member: "min", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eRecordLength_min})
-var sRecordLength_max = smithy.NewStaticSchema(smithy.StaticSchema{Member: "max", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eRecordLength_max})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t44, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sRestartBatchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestartBatchJobIdentifier, Members: &mRestartBatchJobIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eRestartBatchJobIdentifier})
-var sRestartBatchJobIdentifier_executionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eRestartBatchJobIdentifier_executionId})
-var sRestartBatchJobIdentifier_jobStepRestartMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobStepRestartMarker", ID: &iJobStepRestartMarker, Members: &mJobStepRestartMarker, Type: smithy.ShapeTypeStructure, Ext: &eRestartBatchJobIdentifier_jobStepRestartMarker})
-var sS3BatchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3BatchJobIdentifier, Members: &mS3BatchJobIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eS3BatchJobIdentifier})
-var sS3BatchJobIdentifier_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3BatchJobIdentifier_bucket})
-var sS3BatchJobIdentifier_keyPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyPrefix", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3BatchJobIdentifier_keyPrefix})
-var sS3BatchJobIdentifier_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &iJobIdentifier, Members: &mJobIdentifier, Type: smithy.ShapeTypeUnion, Ext: &eS3BatchJobIdentifier_identifier})
-var sScriptBatchJobDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScriptBatchJobDefinition, Members: &mScriptBatchJobDefinition, Type: smithy.ShapeTypeStructure, Ext: &eScriptBatchJobDefinition})
-var sScriptBatchJobDefinition_scriptName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scriptName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eScriptBatchJobDefinition_scriptName})
-var sScriptBatchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScriptBatchJobIdentifier, Members: &mScriptBatchJobIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eScriptBatchJobIdentifier})
-var sScriptBatchJobIdentifier_scriptName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scriptName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eScriptBatchJobIdentifier_scriptName})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t45, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_message})
-var sStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStorageConfiguration, Members: &mStorageConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eStorageConfiguration})
-var sStorageConfiguration_efs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "efs", ID: &iEfsStorageConfiguration, Members: &mEfsStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStorageConfiguration_efs})
-var sStorageConfiguration_fsx = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fsx", ID: &iFsxStorageConfiguration, Members: &mFsxStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStorageConfiguration_fsx})
-var s_StorageConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StorageConfigurationList, Members: &m_StorageConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_StorageConfigurationList})
-var s_StorageConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStorageConfiguration, Members: &mStorageConfiguration, Type: smithy.ShapeTypeUnion, Ext: &e_StorageConfigurationList_member})
-var s_String100 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String100, Type: smithy.ShapeTypeString, Ext: &e_String100})
-var s_String20 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String20, Type: smithy.ShapeTypeString, Ext: &e_String20})
-var s_String200 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String200, Type: smithy.ShapeTypeString, Ext: &e_String200})
-var s_String2000 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String2000, Type: smithy.ShapeTypeString, Ext: &e_String2000})
-var s_String20List = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String20List, Members: &m_String20List, Type: smithy.ShapeTypeList, Ext: &e_String20List})
-var s_String20List_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String20, Type: smithy.ShapeTypeString, Ext: &e_String20List_member})
-var s_String50 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String50, Type: smithy.ShapeTypeString, Ext: &e_String50})
-var s_String50List = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String50List, Members: &m_String50List, Type: smithy.ShapeTypeList, Ext: &e_String50List})
-var s_String50List_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String50, Type: smithy.ShapeTypeString, Ext: &e_String50List_member})
-var s_StringFree65000 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringFree65000, Type: smithy.ShapeTypeString, Ext: &e_StringFree65000})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &i_Integer, Traits: &t43, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var s_ValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionReason})
-var s_Version = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Version, Type: smithy.ShapeTypeInteger, Ext: &e_Version})
-var sVsamAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVsamAttributes, Members: &mVsamAttributes, Type: smithy.ShapeTypeStructure, Ext: &eVsamAttributes})
-var sVsamAttributes_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eVsamAttributes_format})
-var sVsamAttributes_encoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encoding", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eVsamAttributes_encoding})
-var sVsamAttributes_compressed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compressed", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eVsamAttributes_compressed})
-var sVsamAttributes_primaryKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "primaryKey", ID: &iPrimaryKey, Members: &mPrimaryKey, Type: smithy.ShapeTypeStructure, Ext: &eVsamAttributes_primaryKey})
-var sVsamAttributes_alternateKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alternateKeys", ID: &i_AlternateKeyList, Members: &m_AlternateKeyList, Type: smithy.ShapeTypeList, Ext: &eVsamAttributes_alternateKeys})
-var sVsamDetailAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVsamDetailAttributes, Members: &mVsamDetailAttributes, Type: smithy.ShapeTypeStructure, Ext: &eVsamDetailAttributes})
-var sVsamDetailAttributes_encoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encoding", ID: &i_String20, Type: smithy.ShapeTypeString, Ext: &eVsamDetailAttributes_encoding})
-var sVsamDetailAttributes_recordFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordFormat", ID: &i_String20, Type: smithy.ShapeTypeString, Ext: &eVsamDetailAttributes_recordFormat})
-var sVsamDetailAttributes_compressed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compressed", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eVsamDetailAttributes_compressed})
-var sVsamDetailAttributes_cacheAtStartup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheAtStartup", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eVsamDetailAttributes_cacheAtStartup})
-var sVsamDetailAttributes_primaryKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "primaryKey", ID: &iPrimaryKey, Members: &mPrimaryKey, Type: smithy.ShapeTypeStructure, Ext: &eVsamDetailAttributes_primaryKey})
-var sVsamDetailAttributes_alternateKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alternateKeys", ID: &i_AlternateKeyList, Members: &m_AlternateKeyList, Type: smithy.ShapeTypeList, Ext: &eVsamDetailAttributes_alternateKeys})
-var sCancelBatchJobExecutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelBatchJobExecutionRequest, Members: &mCancelBatchJobExecutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelBatchJobExecutionRequest})
-var sCancelBatchJobExecutionRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eCancelBatchJobExecutionRequest_applicationId})
-var sCancelBatchJobExecutionRequest_executionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eCancelBatchJobExecutionRequest_executionId})
-var sCancelBatchJobExecutionRequest_authSecretsManagerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authSecretsManagerArn", ID: &i_AuthSecretsManagerArn, Type: smithy.ShapeTypeString, Ext: &eCancelBatchJobExecutionRequest_authSecretsManagerArn})
-var sCancelBatchJobExecutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelBatchJobExecutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelBatchJobExecutionResponse})
-var sCreateApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplicationRequest, Members: &mCreateApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest})
-var sCreateApplicationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_name})
-var sCreateApplicationRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_EntityDescription, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_description})
-var sCreateApplicationRequest_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &i_EngineType, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_engineType})
-var sCreateApplicationRequest_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iDefinition, Members: &mDefinition, Type: smithy.ShapeTypeUnion, Ext: &eCreateApplicationRequest_definition})
-var sCreateApplicationRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateApplicationRequest_tags})
-var sCreateApplicationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_clientToken})
-var sCreateApplicationRequest_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_kmsKeyId})
-var sCreateApplicationRequest_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_roleArn})
-var sCreateApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplicationResponse, Members: &mCreateApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationResponse})
-var sCreateApplicationResponse_applicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_applicationArn})
-var sCreateApplicationResponse_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_applicationId})
-var sCreateApplicationResponse_applicationVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationVersion", ID: &i_Version, Type: smithy.ShapeTypeInteger, Ext: &eCreateApplicationResponse_applicationVersion})
-var sCreateDataSetExportTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSetExportTaskRequest, Members: &mCreateDataSetExportTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSetExportTaskRequest})
-var sCreateDataSetExportTaskRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetExportTaskRequest_applicationId})
-var sCreateDataSetExportTaskRequest_exportConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportConfig", ID: &iDataSetExportConfig, Members: &mDataSetExportConfig, Type: smithy.ShapeTypeUnion, Ext: &eCreateDataSetExportTaskRequest_exportConfig})
-var sCreateDataSetExportTaskRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetExportTaskRequest_clientToken})
-var sCreateDataSetExportTaskRequest_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetExportTaskRequest_kmsKeyId})
-var sCreateDataSetExportTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSetExportTaskResponse, Members: &mCreateDataSetExportTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSetExportTaskResponse})
-var sCreateDataSetExportTaskResponse_taskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetExportTaskResponse_taskId})
-var sCreateDataSetImportTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSetImportTaskRequest, Members: &mCreateDataSetImportTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSetImportTaskRequest})
-var sCreateDataSetImportTaskRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetImportTaskRequest_applicationId})
-var sCreateDataSetImportTaskRequest_importConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "importConfig", ID: &iDataSetImportConfig, Members: &mDataSetImportConfig, Type: smithy.ShapeTypeUnion, Ext: &eCreateDataSetImportTaskRequest_importConfig})
-var sCreateDataSetImportTaskRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetImportTaskRequest_clientToken})
-var sCreateDataSetImportTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSetImportTaskResponse, Members: &mCreateDataSetImportTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSetImportTaskResponse})
-var sCreateDataSetImportTaskResponse_taskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetImportTaskResponse_taskId})
-var sCreateDeploymentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeploymentRequest, Members: &mCreateDeploymentRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeploymentRequest})
-var sCreateDeploymentRequest_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentRequest_environmentId})
-var sCreateDeploymentRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentRequest_applicationId})
-var sCreateDeploymentRequest_applicationVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationVersion", ID: &i_Version, Type: smithy.ShapeTypeInteger, Ext: &eCreateDeploymentRequest_applicationVersion})
-var sCreateDeploymentRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentRequest_clientToken})
-var sCreateDeploymentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeploymentResponse, Members: &mCreateDeploymentResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeploymentResponse})
-var sCreateDeploymentResponse_deploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentResponse_deploymentId})
-var sCreateEnvironmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentRequest, Members: &mCreateEnvironmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentRequest})
-var sCreateEnvironmentRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentRequest_name})
-var sCreateEnvironmentRequest_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &i_String20, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentRequest_instanceType})
-var sCreateEnvironmentRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_EntityDescription, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentRequest_description})
-var sCreateEnvironmentRequest_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &i_EngineType, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentRequest_engineType})
-var sCreateEnvironmentRequest_engineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineVersion", ID: &i_EngineVersion, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentRequest_engineVersion})
-var sCreateEnvironmentRequest_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_String50List, Members: &m_String50List, Type: smithy.ShapeTypeList, Ext: &eCreateEnvironmentRequest_subnetIds})
-var sCreateEnvironmentRequest_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_String50List, Members: &m_String50List, Type: smithy.ShapeTypeList, Ext: &eCreateEnvironmentRequest_securityGroupIds})
-var sCreateEnvironmentRequest_storageConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageConfigurations", ID: &i_StorageConfigurationList, Members: &m_StorageConfigurationList, Type: smithy.ShapeTypeList, Ext: &eCreateEnvironmentRequest_storageConfigurations})
-var sCreateEnvironmentRequest_publiclyAccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publiclyAccessible", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateEnvironmentRequest_publiclyAccessible})
-var sCreateEnvironmentRequest_highAvailabilityConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "highAvailabilityConfig", ID: &iHighAvailabilityConfig, Members: &mHighAvailabilityConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentRequest_highAvailabilityConfig})
-var sCreateEnvironmentRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateEnvironmentRequest_tags})
-var sCreateEnvironmentRequest_preferredMaintenanceWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferredMaintenanceWindow", ID: &i_String50, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentRequest_preferredMaintenanceWindow})
-var sCreateEnvironmentRequest_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &i_NetworkType, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentRequest_networkType})
-var sCreateEnvironmentRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentRequest_clientToken})
-var sCreateEnvironmentRequest_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentRequest_kmsKeyId})
-var sCreateEnvironmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentResponse, Members: &mCreateEnvironmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentResponse})
-var sCreateEnvironmentResponse_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentResponse_environmentId})
-var sDeleteApplicationFromEnvironmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationFromEnvironmentRequest, Members: &mDeleteApplicationFromEnvironmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationFromEnvironmentRequest})
-var sDeleteApplicationFromEnvironmentRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationFromEnvironmentRequest_applicationId})
-var sDeleteApplicationFromEnvironmentRequest_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationFromEnvironmentRequest_environmentId})
-var sDeleteApplicationFromEnvironmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationFromEnvironmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationFromEnvironmentResponse})
-var sDeleteApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationRequest, Members: &mDeleteApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationRequest})
-var sDeleteApplicationRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationRequest_applicationId})
-var sDeleteApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationResponse})
-var sDeleteEnvironmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentRequest, Members: &mDeleteEnvironmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentRequest})
-var sDeleteEnvironmentRequest_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eDeleteEnvironmentRequest_environmentId})
-var sDeleteEnvironmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentResponse})
-var sGetApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationRequest, Members: &mGetApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationRequest})
-var sGetApplicationRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetApplicationRequest_applicationId})
-var sGetApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationResponse, Members: &mGetApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationResponse})
-var sGetApplicationResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_name})
-var sGetApplicationResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_EntityDescription, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_description})
-var sGetApplicationResponse_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_applicationId})
-var sGetApplicationResponse_applicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_applicationArn})
-var sGetApplicationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_ApplicationLifecycle, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_status})
-var sGetApplicationResponse_latestVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestVersion", ID: &iApplicationVersionSummary, Members: &mApplicationVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationResponse_latestVersion})
-var sGetApplicationResponse_deployedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deployedVersion", ID: &iDeployedVersionSummary, Members: &mDeployedVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationResponse_deployedVersion})
-var sGetApplicationResponse_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &i_EngineType, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_engineType})
-var sGetApplicationResponse_logGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroups", ID: &i_LogGroupSummaries, Members: &m_LogGroupSummaries, Type: smithy.ShapeTypeList, Ext: &eGetApplicationResponse_logGroups})
-var sGetApplicationResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApplicationResponse_creationTime})
-var sGetApplicationResponse_lastStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApplicationResponse_lastStartTime})
-var sGetApplicationResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetApplicationResponse_tags})
-var sGetApplicationResponse_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_environmentId})
-var sGetApplicationResponse_targetGroupArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetGroupArns", ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &eGetApplicationResponse_targetGroupArns})
-var sGetApplicationResponse_listenerArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listenerArns", ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &eGetApplicationResponse_listenerArns})
-var sGetApplicationResponse_listenerPorts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listenerPorts", ID: &i_PortList, Members: &m_PortList, Type: smithy.ShapeTypeList, Ext: &eGetApplicationResponse_listenerPorts})
-var sGetApplicationResponse_loadBalancerDnsName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loadBalancerDnsName", ID: &i_String100, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_loadBalancerDnsName})
-var sGetApplicationResponse_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_statusReason})
-var sGetApplicationResponse_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_kmsKeyId})
-var sGetApplicationResponse_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_roleArn})
-var sGetApplicationVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationVersionRequest, Members: &mGetApplicationVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationVersionRequest})
-var sGetApplicationVersionRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetApplicationVersionRequest_applicationId})
-var sGetApplicationVersionRequest_applicationVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationVersion", ID: &i_Version, Traits: &t49, Type: smithy.ShapeTypeInteger, Ext: &eGetApplicationVersionRequest_applicationVersion})
-var sGetApplicationVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationVersionResponse, Members: &mGetApplicationVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationVersionResponse})
-var sGetApplicationVersionResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eGetApplicationVersionResponse_name})
-var sGetApplicationVersionResponse_applicationVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationVersion", ID: &i_Version, Type: smithy.ShapeTypeInteger, Ext: &eGetApplicationVersionResponse_applicationVersion})
-var sGetApplicationVersionResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_EntityDescription, Type: smithy.ShapeTypeString, Ext: &eGetApplicationVersionResponse_description})
-var sGetApplicationVersionResponse_definitionContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definitionContent", ID: &i_StringFree65000, Type: smithy.ShapeTypeString, Ext: &eGetApplicationVersionResponse_definitionContent})
-var sGetApplicationVersionResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_ApplicationVersionLifecycle, Type: smithy.ShapeTypeString, Ext: &eGetApplicationVersionResponse_status})
-var sGetApplicationVersionResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApplicationVersionResponse_creationTime})
-var sGetApplicationVersionResponse_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetApplicationVersionResponse_statusReason})
-var sGetBatchJobExecutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBatchJobExecutionRequest, Members: &mGetBatchJobExecutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBatchJobExecutionRequest})
-var sGetBatchJobExecutionRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetBatchJobExecutionRequest_applicationId})
-var sGetBatchJobExecutionRequest_executionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetBatchJobExecutionRequest_executionId})
-var sGetBatchJobExecutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBatchJobExecutionResponse, Members: &mGetBatchJobExecutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBatchJobExecutionResponse})
-var sGetBatchJobExecutionResponse_executionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetBatchJobExecutionResponse_executionId})
-var sGetBatchJobExecutionResponse_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetBatchJobExecutionResponse_applicationId})
-var sGetBatchJobExecutionResponse_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_String100, Type: smithy.ShapeTypeString, Ext: &eGetBatchJobExecutionResponse_jobId})
-var sGetBatchJobExecutionResponse_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_String100, Type: smithy.ShapeTypeString, Ext: &eGetBatchJobExecutionResponse_jobName})
-var sGetBatchJobExecutionResponse_jobUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobUser", ID: &i_String100, Type: smithy.ShapeTypeString, Ext: &eGetBatchJobExecutionResponse_jobUser})
-var sGetBatchJobExecutionResponse_jobType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobType", ID: &i_BatchJobType, Type: smithy.ShapeTypeString, Ext: &eGetBatchJobExecutionResponse_jobType})
-var sGetBatchJobExecutionResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_BatchJobExecutionStatus, Type: smithy.ShapeTypeString, Ext: &eGetBatchJobExecutionResponse_status})
-var sGetBatchJobExecutionResponse_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBatchJobExecutionResponse_startTime})
-var sGetBatchJobExecutionResponse_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBatchJobExecutionResponse_endTime})
-var sGetBatchJobExecutionResponse_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBatchJobExecutionResponse_statusReason})
-var sGetBatchJobExecutionResponse_returnCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "returnCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBatchJobExecutionResponse_returnCode})
-var sGetBatchJobExecutionResponse_batchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchJobIdentifier", ID: &iBatchJobIdentifier, Members: &mBatchJobIdentifier, Type: smithy.ShapeTypeUnion, Ext: &eGetBatchJobExecutionResponse_batchJobIdentifier})
-var sGetBatchJobExecutionResponse_jobStepRestartMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobStepRestartMarker", ID: &iJobStepRestartMarker, Members: &mJobStepRestartMarker, Type: smithy.ShapeTypeStructure, Ext: &eGetBatchJobExecutionResponse_jobStepRestartMarker})
-var sGetDataSetDetailsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSetDetailsRequest, Members: &mGetDataSetDetailsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSetDetailsRequest})
-var sGetDataSetDetailsRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetDataSetDetailsRequest_applicationId})
-var sGetDataSetDetailsRequest_dataSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSetName", ID: &i_String200, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetDataSetDetailsRequest_dataSetName})
-var sGetDataSetDetailsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSetDetailsResponse, Members: &mGetDataSetDetailsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSetDetailsResponse})
-var sGetDataSetDetailsResponse_dataSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSetName", ID: &i_String200, Type: smithy.ShapeTypeString, Ext: &eGetDataSetDetailsResponse_dataSetName})
-var sGetDataSetDetailsResponse_dataSetOrg = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSetOrg", ID: &iDatasetDetailOrgAttributes, Members: &mDatasetDetailOrgAttributes, Type: smithy.ShapeTypeUnion, Ext: &eGetDataSetDetailsResponse_dataSetOrg})
-var sGetDataSetDetailsResponse_recordLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordLength", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eGetDataSetDetailsResponse_recordLength})
-var sGetDataSetDetailsResponse_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_String2000, Type: smithy.ShapeTypeString, Ext: &eGetDataSetDetailsResponse_location})
-var sGetDataSetDetailsResponse_blocksize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blocksize", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eGetDataSetDetailsResponse_blocksize})
-var sGetDataSetDetailsResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataSetDetailsResponse_creationTime})
-var sGetDataSetDetailsResponse_lastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataSetDetailsResponse_lastUpdatedTime})
-var sGetDataSetDetailsResponse_lastReferencedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastReferencedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataSetDetailsResponse_lastReferencedTime})
-var sGetDataSetDetailsResponse_fileSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSize", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eGetDataSetDetailsResponse_fileSize})
-var sGetDataSetExportTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSetExportTaskRequest, Members: &mGetDataSetExportTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSetExportTaskRequest})
-var sGetDataSetExportTaskRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetDataSetExportTaskRequest_applicationId})
-var sGetDataSetExportTaskRequest_taskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetDataSetExportTaskRequest_taskId})
-var sGetDataSetExportTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSetExportTaskResponse, Members: &mGetDataSetExportTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSetExportTaskResponse})
-var sGetDataSetExportTaskResponse_taskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetDataSetExportTaskResponse_taskId})
-var sGetDataSetExportTaskResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_DataSetTaskLifecycle, Type: smithy.ShapeTypeString, Ext: &eGetDataSetExportTaskResponse_status})
-var sGetDataSetExportTaskResponse_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iDataSetExportSummary, Members: &mDataSetExportSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSetExportTaskResponse_summary})
-var sGetDataSetExportTaskResponse_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDataSetExportTaskResponse_statusReason})
-var sGetDataSetExportTaskResponse_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDataSetExportTaskResponse_kmsKeyArn})
-var sGetDataSetImportTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSetImportTaskRequest, Members: &mGetDataSetImportTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSetImportTaskRequest})
-var sGetDataSetImportTaskRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetDataSetImportTaskRequest_applicationId})
-var sGetDataSetImportTaskRequest_taskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetDataSetImportTaskRequest_taskId})
-var sGetDataSetImportTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSetImportTaskResponse, Members: &mGetDataSetImportTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSetImportTaskResponse})
-var sGetDataSetImportTaskResponse_taskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetDataSetImportTaskResponse_taskId})
-var sGetDataSetImportTaskResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_DataSetTaskLifecycle, Type: smithy.ShapeTypeString, Ext: &eGetDataSetImportTaskResponse_status})
-var sGetDataSetImportTaskResponse_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iDataSetImportSummary, Members: &mDataSetImportSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSetImportTaskResponse_summary})
-var sGetDeploymentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeploymentRequest, Members: &mGetDeploymentRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDeploymentRequest})
-var sGetDeploymentRequest_deploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentRequest_deploymentId})
-var sGetDeploymentRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentRequest_applicationId})
-var sGetDeploymentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeploymentResponse, Members: &mGetDeploymentResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDeploymentResponse})
-var sGetDeploymentResponse_deploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentResponse_deploymentId})
-var sGetDeploymentResponse_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentResponse_applicationId})
-var sGetDeploymentResponse_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentResponse_environmentId})
-var sGetDeploymentResponse_applicationVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationVersion", ID: &i_Version, Type: smithy.ShapeTypeInteger, Ext: &eGetDeploymentResponse_applicationVersion})
-var sGetDeploymentResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_DeploymentLifecycle, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentResponse_status})
-var sGetDeploymentResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDeploymentResponse_creationTime})
-var sGetDeploymentResponse_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentResponse_statusReason})
-var sGetEnvironmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentRequest, Members: &mGetEnvironmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentRequest})
-var sGetEnvironmentRequest_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentRequest_environmentId})
-var sGetEnvironmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentResponse, Members: &mGetEnvironmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentResponse})
-var sGetEnvironmentResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_name})
-var sGetEnvironmentResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_EntityDescription, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_description})
-var sGetEnvironmentResponse_environmentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_environmentArn})
-var sGetEnvironmentResponse_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_environmentId})
-var sGetEnvironmentResponse_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &i_String20, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_instanceType})
-var sGetEnvironmentResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_EnvironmentLifecycle, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_status})
-var sGetEnvironmentResponse_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &i_EngineType, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_engineType})
-var sGetEnvironmentResponse_engineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineVersion", ID: &i_EngineVersion, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_engineVersion})
-var sGetEnvironmentResponse_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_String50, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_vpcId})
-var sGetEnvironmentResponse_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_String50List, Members: &m_String50List, Type: smithy.ShapeTypeList, Ext: &eGetEnvironmentResponse_subnetIds})
-var sGetEnvironmentResponse_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_String50List, Members: &m_String50List, Type: smithy.ShapeTypeList, Ext: &eGetEnvironmentResponse_securityGroupIds})
-var sGetEnvironmentResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetEnvironmentResponse_creationTime})
-var sGetEnvironmentResponse_storageConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageConfigurations", ID: &i_StorageConfigurationList, Members: &m_StorageConfigurationList, Type: smithy.ShapeTypeList, Ext: &eGetEnvironmentResponse_storageConfigurations})
-var sGetEnvironmentResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetEnvironmentResponse_tags})
-var sGetEnvironmentResponse_highAvailabilityConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "highAvailabilityConfig", ID: &iHighAvailabilityConfig, Members: &mHighAvailabilityConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentResponse_highAvailabilityConfig})
-var sGetEnvironmentResponse_publiclyAccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publiclyAccessible", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetEnvironmentResponse_publiclyAccessible})
-var sGetEnvironmentResponse_actualCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actualCapacity", ID: &i_CapacityValue, Type: smithy.ShapeTypeInteger, Ext: &eGetEnvironmentResponse_actualCapacity})
-var sGetEnvironmentResponse_loadBalancerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loadBalancerArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_loadBalancerArn})
-var sGetEnvironmentResponse_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_statusReason})
-var sGetEnvironmentResponse_preferredMaintenanceWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferredMaintenanceWindow", ID: &i_String50, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_preferredMaintenanceWindow})
-var sGetEnvironmentResponse_pendingMaintenance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pendingMaintenance", ID: &iPendingMaintenance, Members: &mPendingMaintenance, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentResponse_pendingMaintenance})
-var sGetEnvironmentResponse_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_kmsKeyId})
-var sGetEnvironmentResponse_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &i_NetworkType, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_networkType})
-var sGetSignedBluinsightsUrlResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSignedBluinsightsUrlResponse, Members: &mGetSignedBluinsightsUrlResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSignedBluinsightsUrlResponse})
-var sGetSignedBluinsightsUrlResponse_signedBiUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signedBiUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetSignedBluinsightsUrlResponse_signedBiUrl})
-var sListApplicationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationsRequest, Members: &mListApplicationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationsRequest})
-var sListApplicationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eListApplicationsRequest_nextToken})
-var sListApplicationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t51, Type: smithy.ShapeTypeInteger, Ext: &eListApplicationsRequest_maxResults})
-var sListApplicationsRequest_names = smithy.NewStaticSchema(smithy.StaticSchema{Member: "names", ID: &i_EntityNameList, Members: &m_EntityNameList, Traits: &t52, Type: smithy.ShapeTypeList, Ext: &eListApplicationsRequest_names})
-var sListApplicationsRequest_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_Identifier, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListApplicationsRequest_environmentId})
-var sListApplicationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationsResponse, Members: &mListApplicationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationsResponse})
-var sListApplicationsResponse_applications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applications", ID: &i_ApplicationSummaryList, Members: &m_ApplicationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListApplicationsResponse_applications})
-var sListApplicationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListApplicationsResponse_nextToken})
-var sListApplicationVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationVersionsRequest, Members: &mListApplicationVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationVersionsRequest})
-var sListApplicationVersionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eListApplicationVersionsRequest_nextToken})
-var sListApplicationVersionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t51, Type: smithy.ShapeTypeInteger, Ext: &eListApplicationVersionsRequest_maxResults})
-var sListApplicationVersionsRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListApplicationVersionsRequest_applicationId})
-var sListApplicationVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationVersionsResponse, Members: &mListApplicationVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationVersionsResponse})
-var sListApplicationVersionsResponse_applicationVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationVersions", ID: &i_ApplicationVersionSummaryList, Members: &m_ApplicationVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListApplicationVersionsResponse_applicationVersions})
-var sListApplicationVersionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListApplicationVersionsResponse_nextToken})
-var sListBatchJobDefinitionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBatchJobDefinitionsRequest, Members: &mListBatchJobDefinitionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListBatchJobDefinitionsRequest})
-var sListBatchJobDefinitionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eListBatchJobDefinitionsRequest_nextToken})
-var sListBatchJobDefinitionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t51, Type: smithy.ShapeTypeInteger, Ext: &eListBatchJobDefinitionsRequest_maxResults})
-var sListBatchJobDefinitionsRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListBatchJobDefinitionsRequest_applicationId})
-var sListBatchJobDefinitionsRequest_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &pString, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eListBatchJobDefinitionsRequest_prefix})
-var sListBatchJobDefinitionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBatchJobDefinitionsResponse, Members: &mListBatchJobDefinitionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListBatchJobDefinitionsResponse})
-var sListBatchJobDefinitionsResponse_batchJobDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchJobDefinitions", ID: &i_BatchJobDefinitions, Members: &m_BatchJobDefinitions, Type: smithy.ShapeTypeList, Ext: &eListBatchJobDefinitionsResponse_batchJobDefinitions})
-var sListBatchJobDefinitionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListBatchJobDefinitionsResponse_nextToken})
-var sListBatchJobExecutionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBatchJobExecutionsRequest, Members: &mListBatchJobExecutionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListBatchJobExecutionsRequest})
-var sListBatchJobExecutionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eListBatchJobExecutionsRequest_nextToken})
-var sListBatchJobExecutionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t51, Type: smithy.ShapeTypeInteger, Ext: &eListBatchJobExecutionsRequest_maxResults})
-var sListBatchJobExecutionsRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListBatchJobExecutionsRequest_applicationId})
-var sListBatchJobExecutionsRequest_executionIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionIds", ID: &i_IdentifierList, Members: &m_IdentifierList, Traits: &t55, Type: smithy.ShapeTypeList, Ext: &eListBatchJobExecutionsRequest_executionIds})
-var sListBatchJobExecutionsRequest_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_String100, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListBatchJobExecutionsRequest_jobName})
-var sListBatchJobExecutionsRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_BatchJobExecutionStatus, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListBatchJobExecutionsRequest_status})
-var sListBatchJobExecutionsRequest_startedAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAfter", ID: &i_Timestamp, Traits: &t58, Type: smithy.ShapeTypeTimestamp, Ext: &eListBatchJobExecutionsRequest_startedAfter})
-var sListBatchJobExecutionsRequest_startedBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedBefore", ID: &i_Timestamp, Traits: &t59, Type: smithy.ShapeTypeTimestamp, Ext: &eListBatchJobExecutionsRequest_startedBefore})
-var sListBatchJobExecutionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBatchJobExecutionsResponse, Members: &mListBatchJobExecutionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListBatchJobExecutionsResponse})
-var sListBatchJobExecutionsResponse_batchJobExecutions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchJobExecutions", ID: &i_BatchJobExecutionSummaryList, Members: &m_BatchJobExecutionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListBatchJobExecutionsResponse_batchJobExecutions})
-var sListBatchJobExecutionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListBatchJobExecutionsResponse_nextToken})
-var sListBatchJobRestartPointsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBatchJobRestartPointsRequest, Members: &mListBatchJobRestartPointsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListBatchJobRestartPointsRequest})
-var sListBatchJobRestartPointsRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListBatchJobRestartPointsRequest_applicationId})
-var sListBatchJobRestartPointsRequest_executionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListBatchJobRestartPointsRequest_executionId})
-var sListBatchJobRestartPointsRequest_authSecretsManagerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authSecretsManagerArn", ID: &i_AuthSecretsManagerArn, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListBatchJobRestartPointsRequest_authSecretsManagerArn})
-var sListBatchJobRestartPointsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBatchJobRestartPointsResponse, Members: &mListBatchJobRestartPointsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListBatchJobRestartPointsResponse})
-var sListBatchJobRestartPointsResponse_batchJobSteps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchJobSteps", ID: &i_BatchJobStepList, Members: &m_BatchJobStepList, Type: smithy.ShapeTypeList, Ext: &eListBatchJobRestartPointsResponse_batchJobSteps})
-var sListDataSetExportHistoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSetExportHistoryRequest, Members: &mListDataSetExportHistoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataSetExportHistoryRequest})
-var sListDataSetExportHistoryRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eListDataSetExportHistoryRequest_nextToken})
-var sListDataSetExportHistoryRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t51, Type: smithy.ShapeTypeInteger, Ext: &eListDataSetExportHistoryRequest_maxResults})
-var sListDataSetExportHistoryRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListDataSetExportHistoryRequest_applicationId})
-var sListDataSetExportHistoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSetExportHistoryResponse, Members: &mListDataSetExportHistoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataSetExportHistoryResponse})
-var sListDataSetExportHistoryResponse_dataSetExportTasks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSetExportTasks", ID: &i_DataSetExportTaskList, Members: &m_DataSetExportTaskList, Type: smithy.ShapeTypeList, Ext: &eListDataSetExportHistoryResponse_dataSetExportTasks})
-var sListDataSetExportHistoryResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDataSetExportHistoryResponse_nextToken})
-var sListDataSetImportHistoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSetImportHistoryRequest, Members: &mListDataSetImportHistoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataSetImportHistoryRequest})
-var sListDataSetImportHistoryRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eListDataSetImportHistoryRequest_nextToken})
-var sListDataSetImportHistoryRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t51, Type: smithy.ShapeTypeInteger, Ext: &eListDataSetImportHistoryRequest_maxResults})
-var sListDataSetImportHistoryRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListDataSetImportHistoryRequest_applicationId})
-var sListDataSetImportHistoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSetImportHistoryResponse, Members: &mListDataSetImportHistoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataSetImportHistoryResponse})
-var sListDataSetImportHistoryResponse_dataSetImportTasks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSetImportTasks", ID: &i_DataSetImportTaskList, Members: &m_DataSetImportTaskList, Type: smithy.ShapeTypeList, Ext: &eListDataSetImportHistoryResponse_dataSetImportTasks})
-var sListDataSetImportHistoryResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDataSetImportHistoryResponse_nextToken})
-var sListDataSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSetsRequest, Members: &mListDataSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataSetsRequest})
-var sListDataSetsRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListDataSetsRequest_applicationId})
-var sListDataSetsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eListDataSetsRequest_nextToken})
-var sListDataSetsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t51, Type: smithy.ShapeTypeInteger, Ext: &eListDataSetsRequest_maxResults})
-var sListDataSetsRequest_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_String200, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eListDataSetsRequest_prefix})
-var sListDataSetsRequest_nameFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nameFilter", ID: &i_String200, Traits: &t61, Type: smithy.ShapeTypeString, Ext: &eListDataSetsRequest_nameFilter})
-var sListDataSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSetsResponse, Members: &mListDataSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataSetsResponse})
-var sListDataSetsResponse_dataSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSets", ID: &i_DataSetsSummaryList, Members: &m_DataSetsSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDataSetsResponse_dataSets})
-var sListDataSetsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDataSetsResponse_nextToken})
-var sListDeploymentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeploymentsRequest, Members: &mListDeploymentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDeploymentsRequest})
-var sListDeploymentsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eListDeploymentsRequest_nextToken})
-var sListDeploymentsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t51, Type: smithy.ShapeTypeInteger, Ext: &eListDeploymentsRequest_maxResults})
-var sListDeploymentsRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListDeploymentsRequest_applicationId})
-var sListDeploymentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeploymentsResponse, Members: &mListDeploymentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDeploymentsResponse})
-var sListDeploymentsResponse_deployments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deployments", ID: &i_DeploymentList, Members: &m_DeploymentList, Type: smithy.ShapeTypeList, Ext: &eListDeploymentsResponse_deployments})
-var sListDeploymentsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDeploymentsResponse_nextToken})
-var sListEngineVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEngineVersionsRequest, Members: &mListEngineVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEngineVersionsRequest})
-var sListEngineVersionsRequest_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &i_EngineType, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListEngineVersionsRequest_engineType})
-var sListEngineVersionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eListEngineVersionsRequest_nextToken})
-var sListEngineVersionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t51, Type: smithy.ShapeTypeInteger, Ext: &eListEngineVersionsRequest_maxResults})
-var sListEngineVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEngineVersionsResponse, Members: &mListEngineVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEngineVersionsResponse})
-var sListEngineVersionsResponse_engineVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineVersions", ID: &i_EngineVersionsSummaryList, Members: &m_EngineVersionsSummaryList, Type: smithy.ShapeTypeList, Ext: &eListEngineVersionsResponse_engineVersions})
-var sListEngineVersionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEngineVersionsResponse_nextToken})
-var sListEnvironmentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentsRequest, Members: &mListEnvironmentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentsRequest})
-var sListEnvironmentsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentsRequest_nextToken})
-var sListEnvironmentsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t51, Type: smithy.ShapeTypeInteger, Ext: &eListEnvironmentsRequest_maxResults})
-var sListEnvironmentsRequest_names = smithy.NewStaticSchema(smithy.StaticSchema{Member: "names", ID: &i_EntityNameList, Members: &m_EntityNameList, Traits: &t52, Type: smithy.ShapeTypeList, Ext: &eListEnvironmentsRequest_names})
-var sListEnvironmentsRequest_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &i_EngineType, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentsRequest_engineType})
-var sListEnvironmentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentsResponse, Members: &mListEnvironmentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentsResponse})
-var sListEnvironmentsResponse_environments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environments", ID: &i_EnvironmentSummaryList, Members: &m_EnvironmentSummaryList, Type: smithy.ShapeTypeList, Ext: &eListEnvironmentsResponse_environments})
-var sListEnvironmentsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sStartApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartApplicationRequest, Members: &mStartApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartApplicationRequest})
-var sStartApplicationRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eStartApplicationRequest_applicationId})
-var sStartApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartApplicationResponse})
-var sStartBatchJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartBatchJobRequest, Members: &mStartBatchJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartBatchJobRequest})
-var sStartBatchJobRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eStartBatchJobRequest_applicationId})
-var sStartBatchJobRequest_batchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchJobIdentifier", ID: &iBatchJobIdentifier, Members: &mBatchJobIdentifier, Type: smithy.ShapeTypeUnion, Ext: &eStartBatchJobRequest_batchJobIdentifier})
-var sStartBatchJobRequest_jobParams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobParams", ID: &i_BatchJobParametersMap, Members: &m_BatchJobParametersMap, Type: smithy.ShapeTypeMap, Ext: &eStartBatchJobRequest_jobParams})
-var sStartBatchJobRequest_authSecretsManagerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authSecretsManagerArn", ID: &i_AuthSecretsManagerArn, Type: smithy.ShapeTypeString, Ext: &eStartBatchJobRequest_authSecretsManagerArn})
-var sStartBatchJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartBatchJobResponse, Members: &mStartBatchJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartBatchJobResponse})
-var sStartBatchJobResponse_executionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eStartBatchJobResponse_executionId})
-var sStopApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopApplicationRequest, Members: &mStopApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopApplicationRequest})
-var sStopApplicationRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eStopApplicationRequest_applicationId})
-var sStopApplicationRequest_forceStop = smithy.NewStaticSchema(smithy.StaticSchema{Member: "forceStop", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eStopApplicationRequest_forceStop})
-var sStopApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopApplicationResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t63, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplicationRequest, Members: &mUpdateApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationRequest})
-var sUpdateApplicationRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationRequest_applicationId})
-var sUpdateApplicationRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_EntityDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationRequest_description})
-var sUpdateApplicationRequest_currentApplicationVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentApplicationVersion", ID: &i_Version, Type: smithy.ShapeTypeInteger, Ext: &eUpdateApplicationRequest_currentApplicationVersion})
-var sUpdateApplicationRequest_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iDefinition, Members: &mDefinition, Type: smithy.ShapeTypeUnion, Ext: &eUpdateApplicationRequest_definition})
-var sUpdateApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplicationResponse, Members: &mUpdateApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationResponse})
-var sUpdateApplicationResponse_applicationVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationVersion", ID: &i_Version, Type: smithy.ShapeTypeInteger, Ext: &eUpdateApplicationResponse_applicationVersion})
-var sUpdateEnvironmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironmentRequest, Members: &mUpdateEnvironmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentRequest})
-var sUpdateEnvironmentRequest_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_Identifier, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentRequest_environmentId})
-var sUpdateEnvironmentRequest_desiredCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "desiredCapacity", ID: &i_CapacityValue, Type: smithy.ShapeTypeInteger, Ext: &eUpdateEnvironmentRequest_desiredCapacity})
-var sUpdateEnvironmentRequest_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &i_String20, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentRequest_instanceType})
-var sUpdateEnvironmentRequest_engineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineVersion", ID: &i_EngineVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentRequest_engineVersion})
-var sUpdateEnvironmentRequest_preferredMaintenanceWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferredMaintenanceWindow", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentRequest_preferredMaintenanceWindow})
-var sUpdateEnvironmentRequest_applyDuringMaintenanceWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applyDuringMaintenanceWindow", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateEnvironmentRequest_applyDuringMaintenanceWindow})
-var sUpdateEnvironmentRequest_forceUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "forceUpdate", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateEnvironmentRequest_forceUpdate})
-var sUpdateEnvironmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironmentResponse, Members: &mUpdateEnvironmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentResponse})
-var sUpdateEnvironmentResponse_environmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentResponse_environmentId})
-
-var CancelBatchJobExecution = &sCancelBatchJobExecution
-
-var CreateApplication = &sCreateApplication
-
-var CreateDataSetExportTask = &sCreateDataSetExportTask
-
-var CreateDataSetImportTask = &sCreateDataSetImportTask
-
-var CreateDeployment = &sCreateDeployment
-
-var CreateEnvironment = &sCreateEnvironment
-
-var DeleteApplication = &sDeleteApplication
-
-var DeleteApplicationFromEnvironment = &sDeleteApplicationFromEnvironment
-
-var DeleteEnvironment = &sDeleteEnvironment
-
-var GetApplication = &sGetApplication
-
-var GetApplicationVersion = &sGetApplicationVersion
-
-var GetBatchJobExecution = &sGetBatchJobExecution
-
-var GetDataSetDetails = &sGetDataSetDetails
-
-var GetDataSetExportTask = &sGetDataSetExportTask
-
-var GetDataSetImportTask = &sGetDataSetImportTask
-
-var GetDeployment = &sGetDeployment
-
-var GetEnvironment = &sGetEnvironment
-
-var GetSignedBluinsightsUrl = &sGetSignedBluinsightsUrl
-
-var ListApplications = &sListApplications
-
-var ListApplicationVersions = &sListApplicationVersions
-
-var ListBatchJobDefinitions = &sListBatchJobDefinitions
-
-var ListBatchJobExecutions = &sListBatchJobExecutions
-
-var ListBatchJobRestartPoints = &sListBatchJobRestartPoints
-
-var ListDataSetExportHistory = &sListDataSetExportHistory
-
-var ListDataSetImportHistory = &sListDataSetImportHistory
-
-var ListDataSets = &sListDataSets
-
-var ListDeployments = &sListDeployments
-
-var ListEngineVersions = &sListEngineVersions
-
-var ListEnvironments = &sListEnvironments
-
-var ListTagsForResource = &sListTagsForResource
-
-var StartApplication = &sStartApplication
-
-var StartBatchJob = &sStartBatchJob
-
-var StopApplication = &sStopApplication
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateApplication = &sUpdateApplication
-
-var UpdateEnvironment = &sUpdateEnvironment
-
-var _AwsSupernovaControlPlaneService = &s_AwsSupernovaControlPlaneService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var AlternateKey = &sAlternateKey
-var AlternateKey_name = &sAlternateKey_name
-var AlternateKey_offset = &sAlternateKey_offset
-var AlternateKey_length = &sAlternateKey_length
-var AlternateKey_allowDuplicates = &sAlternateKey_allowDuplicates
-
-var _AlternateKeyList = &s_AlternateKeyList
-var _AlternateKeyList_member = &s_AlternateKeyList_member
-
-var _ApplicationDeploymentLifecycle = &s_ApplicationDeploymentLifecycle
-
-var _ApplicationLifecycle = &s_ApplicationLifecycle
-
-var ApplicationSummary = &sApplicationSummary
-var ApplicationSummary_name = &sApplicationSummary_name
-var ApplicationSummary_description = &sApplicationSummary_description
-var ApplicationSummary_applicationId = &sApplicationSummary_applicationId
-var ApplicationSummary_applicationArn = &sApplicationSummary_applicationArn
-var ApplicationSummary_applicationVersion = &sApplicationSummary_applicationVersion
-var ApplicationSummary_status = &sApplicationSummary_status
-var ApplicationSummary_engineType = &sApplicationSummary_engineType
-var ApplicationSummary_creationTime = &sApplicationSummary_creationTime
-var ApplicationSummary_environmentId = &sApplicationSummary_environmentId
-var ApplicationSummary_lastStartTime = &sApplicationSummary_lastStartTime
-var ApplicationSummary_versionStatus = &sApplicationSummary_versionStatus
-var ApplicationSummary_deploymentStatus = &sApplicationSummary_deploymentStatus
-var ApplicationSummary_roleArn = &sApplicationSummary_roleArn
-
-var _ApplicationSummaryList = &s_ApplicationSummaryList
-var _ApplicationSummaryList_member = &s_ApplicationSummaryList_member
-
-var _ApplicationVersionLifecycle = &s_ApplicationVersionLifecycle
-
-var ApplicationVersionSummary = &sApplicationVersionSummary
-var ApplicationVersionSummary_applicationVersion = &sApplicationVersionSummary_applicationVersion
-var ApplicationVersionSummary_status = &sApplicationVersionSummary_status
-var ApplicationVersionSummary_statusReason = &sApplicationVersionSummary_statusReason
-var ApplicationVersionSummary_creationTime = &sApplicationVersionSummary_creationTime
-
-var _ApplicationVersionSummaryList = &s_ApplicationVersionSummaryList
-var _ApplicationVersionSummaryList_member = &s_ApplicationVersionSummaryList_member
-
-var _Arn = &s_Arn
-
-var _ArnList = &s_ArnList
-var _ArnList_member = &s_ArnList_member
-
-var _AuthSecretsManagerArn = &s_AuthSecretsManagerArn
-
-var BatchJobDefinition = &sBatchJobDefinition
-var BatchJobDefinition_fileBatchJobDefinition = &sBatchJobDefinition_fileBatchJobDefinition
-var BatchJobDefinition_scriptBatchJobDefinition = &sBatchJobDefinition_scriptBatchJobDefinition
-
-var _BatchJobDefinitions = &s_BatchJobDefinitions
-var _BatchJobDefinitions_member = &s_BatchJobDefinitions_member
-
-var _BatchJobExecutionStatus = &s_BatchJobExecutionStatus
-
-var BatchJobExecutionSummary = &sBatchJobExecutionSummary
-var BatchJobExecutionSummary_executionId = &sBatchJobExecutionSummary_executionId
-var BatchJobExecutionSummary_applicationId = &sBatchJobExecutionSummary_applicationId
-var BatchJobExecutionSummary_jobId = &sBatchJobExecutionSummary_jobId
-var BatchJobExecutionSummary_jobName = &sBatchJobExecutionSummary_jobName
-var BatchJobExecutionSummary_jobType = &sBatchJobExecutionSummary_jobType
-var BatchJobExecutionSummary_status = &sBatchJobExecutionSummary_status
-var BatchJobExecutionSummary_startTime = &sBatchJobExecutionSummary_startTime
-var BatchJobExecutionSummary_endTime = &sBatchJobExecutionSummary_endTime
-var BatchJobExecutionSummary_returnCode = &sBatchJobExecutionSummary_returnCode
-var BatchJobExecutionSummary_batchJobIdentifier = &sBatchJobExecutionSummary_batchJobIdentifier
-
-var _BatchJobExecutionSummaryList = &s_BatchJobExecutionSummaryList
-var _BatchJobExecutionSummaryList_member = &s_BatchJobExecutionSummaryList_member
-
-var BatchJobIdentifier = &sBatchJobIdentifier
-var BatchJobIdentifier_fileBatchJobIdentifier = &sBatchJobIdentifier_fileBatchJobIdentifier
-var BatchJobIdentifier_scriptBatchJobIdentifier = &sBatchJobIdentifier_scriptBatchJobIdentifier
-var BatchJobIdentifier_s3BatchJobIdentifier = &sBatchJobIdentifier_s3BatchJobIdentifier
-var BatchJobIdentifier_restartBatchJobIdentifier = &sBatchJobIdentifier_restartBatchJobIdentifier
-
-var _BatchJobParametersMap = &s_BatchJobParametersMap
-var _BatchJobParametersMap_key = &s_BatchJobParametersMap_key
-var _BatchJobParametersMap_value = &s_BatchJobParametersMap_value
-
-var _BatchJobStepList = &s_BatchJobStepList
-var _BatchJobStepList_member = &s_BatchJobStepList_member
-
-var _BatchJobType = &s_BatchJobType
-
-var _BatchParamKey = &s_BatchParamKey
-
-var _BatchParamValue = &s_BatchParamValue
-
-var _Boolean = &s_Boolean
-
-var _CapacityValue = &s_CapacityValue
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var DataSet = &sDataSet
-var DataSet_storageType = &sDataSet_storageType
-var DataSet_datasetName = &sDataSet_datasetName
-var DataSet_datasetOrg = &sDataSet_datasetOrg
-var DataSet_relativePath = &sDataSet_relativePath
-var DataSet_recordLength = &sDataSet_recordLength
-
-var DatasetDetailOrgAttributes = &sDatasetDetailOrgAttributes
-var DatasetDetailOrgAttributes_vsam = &sDatasetDetailOrgAttributes_vsam
-var DatasetDetailOrgAttributes_gdg = &sDatasetDetailOrgAttributes_gdg
-var DatasetDetailOrgAttributes_po = &sDatasetDetailOrgAttributes_po
-var DatasetDetailOrgAttributes_ps = &sDatasetDetailOrgAttributes_ps
-
-var DataSetExportConfig = &sDataSetExportConfig
-var DataSetExportConfig_s3Location = &sDataSetExportConfig_s3Location
-var DataSetExportConfig_dataSets = &sDataSetExportConfig_dataSets
-
-var DataSetExportItem = &sDataSetExportItem
-var DataSetExportItem_datasetName = &sDataSetExportItem_datasetName
-var DataSetExportItem_externalLocation = &sDataSetExportItem_externalLocation
-
-var _DataSetExportList = &s_DataSetExportList
-var _DataSetExportList_member = &s_DataSetExportList_member
-
-var DataSetExportSummary = &sDataSetExportSummary
-var DataSetExportSummary_total = &sDataSetExportSummary_total
-var DataSetExportSummary_succeeded = &sDataSetExportSummary_succeeded
-var DataSetExportSummary_failed = &sDataSetExportSummary_failed
-var DataSetExportSummary_pending = &sDataSetExportSummary_pending
-var DataSetExportSummary_inProgress = &sDataSetExportSummary_inProgress
-
-var DataSetExportTask = &sDataSetExportTask
-var DataSetExportTask_taskId = &sDataSetExportTask_taskId
-var DataSetExportTask_status = &sDataSetExportTask_status
-var DataSetExportTask_summary = &sDataSetExportTask_summary
-var DataSetExportTask_statusReason = &sDataSetExportTask_statusReason
-
-var _DataSetExportTaskList = &s_DataSetExportTaskList
-var _DataSetExportTaskList_member = &s_DataSetExportTaskList_member
-
-var DataSetImportConfig = &sDataSetImportConfig
-var DataSetImportConfig_s3Location = &sDataSetImportConfig_s3Location
-var DataSetImportConfig_dataSets = &sDataSetImportConfig_dataSets
-
-var DataSetImportItem = &sDataSetImportItem
-var DataSetImportItem_dataSet = &sDataSetImportItem_dataSet
-var DataSetImportItem_externalLocation = &sDataSetImportItem_externalLocation
-
-var _DataSetImportList = &s_DataSetImportList
-var _DataSetImportList_member = &s_DataSetImportList_member
-
-var DataSetImportSummary = &sDataSetImportSummary
-var DataSetImportSummary_total = &sDataSetImportSummary_total
-var DataSetImportSummary_succeeded = &sDataSetImportSummary_succeeded
-var DataSetImportSummary_failed = &sDataSetImportSummary_failed
-var DataSetImportSummary_pending = &sDataSetImportSummary_pending
-var DataSetImportSummary_inProgress = &sDataSetImportSummary_inProgress
-
-var DataSetImportTask = &sDataSetImportTask
-var DataSetImportTask_taskId = &sDataSetImportTask_taskId
-var DataSetImportTask_status = &sDataSetImportTask_status
-var DataSetImportTask_summary = &sDataSetImportTask_summary
-var DataSetImportTask_statusReason = &sDataSetImportTask_statusReason
-
-var _DataSetImportTaskList = &s_DataSetImportTaskList
-var _DataSetImportTaskList_member = &s_DataSetImportTaskList_member
-
-var DatasetOrgAttributes = &sDatasetOrgAttributes
-var DatasetOrgAttributes_vsam = &sDatasetOrgAttributes_vsam
-var DatasetOrgAttributes_gdg = &sDatasetOrgAttributes_gdg
-var DatasetOrgAttributes_po = &sDatasetOrgAttributes_po
-var DatasetOrgAttributes_ps = &sDatasetOrgAttributes_ps
-
-var _DataSetsSummaryList = &s_DataSetsSummaryList
-var _DataSetsSummaryList_member = &s_DataSetsSummaryList_member
-
-var DataSetSummary = &sDataSetSummary
-var DataSetSummary_dataSetName = &sDataSetSummary_dataSetName
-var DataSetSummary_dataSetOrg = &sDataSetSummary_dataSetOrg
-var DataSetSummary_format = &sDataSetSummary_format
-var DataSetSummary_creationTime = &sDataSetSummary_creationTime
-var DataSetSummary_lastUpdatedTime = &sDataSetSummary_lastUpdatedTime
-var DataSetSummary_lastReferencedTime = &sDataSetSummary_lastReferencedTime
-
-var _DataSetTaskLifecycle = &s_DataSetTaskLifecycle
-
-var Definition = &sDefinition
-var Definition_s3Location = &sDefinition_s3Location
-var Definition_content = &sDefinition_content
-
-var DeployedVersionSummary = &sDeployedVersionSummary
-var DeployedVersionSummary_applicationVersion = &sDeployedVersionSummary_applicationVersion
-var DeployedVersionSummary_status = &sDeployedVersionSummary_status
-var DeployedVersionSummary_statusReason = &sDeployedVersionSummary_statusReason
-
-var _DeploymentLifecycle = &s_DeploymentLifecycle
-
-var _DeploymentList = &s_DeploymentList
-var _DeploymentList_member = &s_DeploymentList_member
-
-var DeploymentSummary = &sDeploymentSummary
-var DeploymentSummary_deploymentId = &sDeploymentSummary_deploymentId
-var DeploymentSummary_applicationId = &sDeploymentSummary_applicationId
-var DeploymentSummary_environmentId = &sDeploymentSummary_environmentId
-var DeploymentSummary_applicationVersion = &sDeploymentSummary_applicationVersion
-var DeploymentSummary_status = &sDeploymentSummary_status
-var DeploymentSummary_creationTime = &sDeploymentSummary_creationTime
-var DeploymentSummary_statusReason = &sDeploymentSummary_statusReason
-
-var EfsStorageConfiguration = &sEfsStorageConfiguration
-var EfsStorageConfiguration_fileSystemId = &sEfsStorageConfiguration_fileSystemId
-var EfsStorageConfiguration_mountPoint = &sEfsStorageConfiguration_mountPoint
-
-var _EngineType = &s_EngineType
-
-var _EngineVersion = &s_EngineVersion
-
-var EngineVersionsSummary = &sEngineVersionsSummary
-var EngineVersionsSummary_engineType = &sEngineVersionsSummary_engineType
-var EngineVersionsSummary_engineVersion = &sEngineVersionsSummary_engineVersion
-
-var _EngineVersionsSummaryList = &s_EngineVersionsSummaryList
-var _EngineVersionsSummaryList_member = &s_EngineVersionsSummaryList_member
-
-var _EntityDescription = &s_EntityDescription
-
-var _EntityName = &s_EntityName
-
-var _EntityNameList = &s_EntityNameList
-var _EntityNameList_member = &s_EntityNameList_member
-
-var _EnvironmentLifecycle = &s_EnvironmentLifecycle
-
-var EnvironmentSummary = &sEnvironmentSummary
-var EnvironmentSummary_name = &sEnvironmentSummary_name
-var EnvironmentSummary_environmentArn = &sEnvironmentSummary_environmentArn
-var EnvironmentSummary_environmentId = &sEnvironmentSummary_environmentId
-var EnvironmentSummary_instanceType = &sEnvironmentSummary_instanceType
-var EnvironmentSummary_status = &sEnvironmentSummary_status
-var EnvironmentSummary_engineType = &sEnvironmentSummary_engineType
-var EnvironmentSummary_engineVersion = &sEnvironmentSummary_engineVersion
-var EnvironmentSummary_creationTime = &sEnvironmentSummary_creationTime
-var EnvironmentSummary_networkType = &sEnvironmentSummary_networkType
-
-var _EnvironmentSummaryList = &s_EnvironmentSummaryList
-var _EnvironmentSummaryList_member = &s_EnvironmentSummaryList_member
-
-var ExecutionTimeoutException = &sExecutionTimeoutException
-var ExecutionTimeoutException_message = &sExecutionTimeoutException_message
-
-var ExternalLocation = &sExternalLocation
-var ExternalLocation_s3Location = &sExternalLocation_s3Location
-
-var FileBatchJobDefinition = &sFileBatchJobDefinition
-var FileBatchJobDefinition_fileName = &sFileBatchJobDefinition_fileName
-var FileBatchJobDefinition_folderPath = &sFileBatchJobDefinition_folderPath
-
-var FileBatchJobIdentifier = &sFileBatchJobIdentifier
-var FileBatchJobIdentifier_fileName = &sFileBatchJobIdentifier_fileName
-var FileBatchJobIdentifier_folderPath = &sFileBatchJobIdentifier_folderPath
-
-var FsxStorageConfiguration = &sFsxStorageConfiguration
-var FsxStorageConfiguration_fileSystemId = &sFsxStorageConfiguration_fileSystemId
-var FsxStorageConfiguration_mountPoint = &sFsxStorageConfiguration_mountPoint
-
-var GdgAttributes = &sGdgAttributes
-var GdgAttributes_limit = &sGdgAttributes_limit
-var GdgAttributes_rollDisposition = &sGdgAttributes_rollDisposition
-
-var GdgDetailAttributes = &sGdgDetailAttributes
-var GdgDetailAttributes_limit = &sGdgDetailAttributes_limit
-var GdgDetailAttributes_rollDisposition = &sGdgDetailAttributes_rollDisposition
-
-var HighAvailabilityConfig = &sHighAvailabilityConfig
-var HighAvailabilityConfig_desiredCapacity = &sHighAvailabilityConfig_desiredCapacity
-
-var _Identifier = &s_Identifier
-
-var _IdentifierList = &s_IdentifierList
-var _IdentifierList_member = &s_IdentifierList_member
-
-var _Integer = &s_Integer
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-
-var JobIdentifier = &sJobIdentifier
-var JobIdentifier_fileName = &sJobIdentifier_fileName
-var JobIdentifier_scriptName = &sJobIdentifier_scriptName
-
-var JobStep = &sJobStep
-var JobStep_stepNumber = &sJobStep_stepNumber
-var JobStep_stepName = &sJobStep_stepName
-var JobStep_procStepNumber = &sJobStep_procStepNumber
-var JobStep_procStepName = &sJobStep_procStepName
-var JobStep_stepCondCode = &sJobStep_stepCondCode
-var JobStep_stepRestartable = &sJobStep_stepRestartable
-var JobStep_stepCheckpoint = &sJobStep_stepCheckpoint
-var JobStep_stepCheckpointStatus = &sJobStep_stepCheckpointStatus
-var JobStep_stepCheckpointTime = &sJobStep_stepCheckpointTime
-
-var JobStepRestartMarker = &sJobStepRestartMarker
-var JobStepRestartMarker_fromStep = &sJobStepRestartMarker_fromStep
-var JobStepRestartMarker_fromProcStep = &sJobStepRestartMarker_fromProcStep
-var JobStepRestartMarker_toStep = &sJobStepRestartMarker_toStep
-var JobStepRestartMarker_toProcStep = &sJobStepRestartMarker_toProcStep
-var JobStepRestartMarker_stepCheckpoint = &sJobStepRestartMarker_stepCheckpoint
-var JobStepRestartMarker_skip = &sJobStepRestartMarker_skip
-
-var _KMSKeyId = &s_KMSKeyId
-
-var _LogGroupIdentifier = &s_LogGroupIdentifier
-
-var _LogGroupSummaries = &s_LogGroupSummaries
-var _LogGroupSummaries_member = &s_LogGroupSummaries_member
-
-var LogGroupSummary = &sLogGroupSummary
-var LogGroupSummary_logType = &sLogGroupSummary_logType
-var LogGroupSummary_logGroupName = &sLogGroupSummary_logGroupName
-
-var MaintenanceSchedule = &sMaintenanceSchedule
-var MaintenanceSchedule_startTime = &sMaintenanceSchedule_startTime
-var MaintenanceSchedule_endTime = &sMaintenanceSchedule_endTime
-
-var _MaxResults = &s_MaxResults
-
-var _NetworkType = &s_NetworkType
-
-var _NextToken = &s_NextToken
-
-var PendingMaintenance = &sPendingMaintenance
-var PendingMaintenance_schedule = &sPendingMaintenance_schedule
-var PendingMaintenance_engineVersion = &sPendingMaintenance_engineVersion
-
-var PoAttributes = &sPoAttributes
-var PoAttributes_format = &sPoAttributes_format
-var PoAttributes_encoding = &sPoAttributes_encoding
-var PoAttributes_memberFileExtensions = &sPoAttributes_memberFileExtensions
-
-var PoDetailAttributes = &sPoDetailAttributes
-var PoDetailAttributes_format = &sPoDetailAttributes_format
-var PoDetailAttributes_encoding = &sPoDetailAttributes_encoding
-
-var _PortList = &s_PortList
-var _PortList_member = &s_PortList_member
-
-var PrimaryKey = &sPrimaryKey
-var PrimaryKey_name = &sPrimaryKey_name
-var PrimaryKey_offset = &sPrimaryKey_offset
-var PrimaryKey_length = &sPrimaryKey_length
-
-var PsAttributes = &sPsAttributes
-var PsAttributes_format = &sPsAttributes_format
-var PsAttributes_encoding = &sPsAttributes_encoding
-
-var PsDetailAttributes = &sPsDetailAttributes
-var PsDetailAttributes_format = &sPsDetailAttributes_format
-var PsDetailAttributes_encoding = &sPsDetailAttributes_encoding
-
-var RecordLength = &sRecordLength
-var RecordLength_min = &sRecordLength_min
-var RecordLength_max = &sRecordLength_max
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var RestartBatchJobIdentifier = &sRestartBatchJobIdentifier
-var RestartBatchJobIdentifier_executionId = &sRestartBatchJobIdentifier_executionId
-var RestartBatchJobIdentifier_jobStepRestartMarker = &sRestartBatchJobIdentifier_jobStepRestartMarker
-
-var S3BatchJobIdentifier = &sS3BatchJobIdentifier
-var S3BatchJobIdentifier_bucket = &sS3BatchJobIdentifier_bucket
-var S3BatchJobIdentifier_keyPrefix = &sS3BatchJobIdentifier_keyPrefix
-var S3BatchJobIdentifier_identifier = &sS3BatchJobIdentifier_identifier
-
-var ScriptBatchJobDefinition = &sScriptBatchJobDefinition
-var ScriptBatchJobDefinition_scriptName = &sScriptBatchJobDefinition_scriptName
-
-var ScriptBatchJobIdentifier = &sScriptBatchJobIdentifier
-var ScriptBatchJobIdentifier_scriptName = &sScriptBatchJobIdentifier_scriptName
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_message = &sServiceUnavailableException_message
-
-var StorageConfiguration = &sStorageConfiguration
-var StorageConfiguration_efs = &sStorageConfiguration_efs
-var StorageConfiguration_fsx = &sStorageConfiguration_fsx
-
-var _StorageConfigurationList = &s_StorageConfigurationList
-var _StorageConfigurationList_member = &s_StorageConfigurationList_member
-
-var _String100 = &s_String100
-
-var _String20 = &s_String20
-
-var _String200 = &s_String200
-
-var _String2000 = &s_String2000
-
-var _String20List = &s_String20List
-var _String20List_member = &s_String20List_member
-
-var _String50 = &s_String50
-
-var _String50List = &s_String50List
-var _String50List_member = &s_String50List_member
-
-var _StringFree65000 = &s_StringFree65000
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var _Timestamp = &s_Timestamp
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var _ValidationExceptionReason = &s_ValidationExceptionReason
-
-var _Version = &s_Version
-
-var VsamAttributes = &sVsamAttributes
-var VsamAttributes_format = &sVsamAttributes_format
-var VsamAttributes_encoding = &sVsamAttributes_encoding
-var VsamAttributes_compressed = &sVsamAttributes_compressed
-var VsamAttributes_primaryKey = &sVsamAttributes_primaryKey
-var VsamAttributes_alternateKeys = &sVsamAttributes_alternateKeys
-
-var VsamDetailAttributes = &sVsamDetailAttributes
-var VsamDetailAttributes_encoding = &sVsamDetailAttributes_encoding
-var VsamDetailAttributes_recordFormat = &sVsamDetailAttributes_recordFormat
-var VsamDetailAttributes_compressed = &sVsamDetailAttributes_compressed
-var VsamDetailAttributes_cacheAtStartup = &sVsamDetailAttributes_cacheAtStartup
-var VsamDetailAttributes_primaryKey = &sVsamDetailAttributes_primaryKey
-var VsamDetailAttributes_alternateKeys = &sVsamDetailAttributes_alternateKeys
-
-var CancelBatchJobExecutionRequest = &sCancelBatchJobExecutionRequest
-var CancelBatchJobExecutionRequest_applicationId = &sCancelBatchJobExecutionRequest_applicationId
-var CancelBatchJobExecutionRequest_executionId = &sCancelBatchJobExecutionRequest_executionId
-var CancelBatchJobExecutionRequest_authSecretsManagerArn = &sCancelBatchJobExecutionRequest_authSecretsManagerArn
-
-var CancelBatchJobExecutionResponse = &sCancelBatchJobExecutionResponse
-
-var CreateApplicationRequest = &sCreateApplicationRequest
-var CreateApplicationRequest_name = &sCreateApplicationRequest_name
-var CreateApplicationRequest_description = &sCreateApplicationRequest_description
-var CreateApplicationRequest_engineType = &sCreateApplicationRequest_engineType
-var CreateApplicationRequest_definition = &sCreateApplicationRequest_definition
-var CreateApplicationRequest_tags = &sCreateApplicationRequest_tags
-var CreateApplicationRequest_clientToken = &sCreateApplicationRequest_clientToken
-var CreateApplicationRequest_kmsKeyId = &sCreateApplicationRequest_kmsKeyId
-var CreateApplicationRequest_roleArn = &sCreateApplicationRequest_roleArn
-
-var CreateApplicationResponse = &sCreateApplicationResponse
-var CreateApplicationResponse_applicationArn = &sCreateApplicationResponse_applicationArn
-var CreateApplicationResponse_applicationId = &sCreateApplicationResponse_applicationId
-var CreateApplicationResponse_applicationVersion = &sCreateApplicationResponse_applicationVersion
-
-var CreateDataSetExportTaskRequest = &sCreateDataSetExportTaskRequest
-var CreateDataSetExportTaskRequest_applicationId = &sCreateDataSetExportTaskRequest_applicationId
-var CreateDataSetExportTaskRequest_exportConfig = &sCreateDataSetExportTaskRequest_exportConfig
-var CreateDataSetExportTaskRequest_clientToken = &sCreateDataSetExportTaskRequest_clientToken
-var CreateDataSetExportTaskRequest_kmsKeyId = &sCreateDataSetExportTaskRequest_kmsKeyId
-
-var CreateDataSetExportTaskResponse = &sCreateDataSetExportTaskResponse
-var CreateDataSetExportTaskResponse_taskId = &sCreateDataSetExportTaskResponse_taskId
-
-var CreateDataSetImportTaskRequest = &sCreateDataSetImportTaskRequest
-var CreateDataSetImportTaskRequest_applicationId = &sCreateDataSetImportTaskRequest_applicationId
-var CreateDataSetImportTaskRequest_importConfig = &sCreateDataSetImportTaskRequest_importConfig
-var CreateDataSetImportTaskRequest_clientToken = &sCreateDataSetImportTaskRequest_clientToken
-
-var CreateDataSetImportTaskResponse = &sCreateDataSetImportTaskResponse
-var CreateDataSetImportTaskResponse_taskId = &sCreateDataSetImportTaskResponse_taskId
-
-var CreateDeploymentRequest = &sCreateDeploymentRequest
-var CreateDeploymentRequest_environmentId = &sCreateDeploymentRequest_environmentId
-var CreateDeploymentRequest_applicationId = &sCreateDeploymentRequest_applicationId
-var CreateDeploymentRequest_applicationVersion = &sCreateDeploymentRequest_applicationVersion
-var CreateDeploymentRequest_clientToken = &sCreateDeploymentRequest_clientToken
-
-var CreateDeploymentResponse = &sCreateDeploymentResponse
-var CreateDeploymentResponse_deploymentId = &sCreateDeploymentResponse_deploymentId
-
-var CreateEnvironmentRequest = &sCreateEnvironmentRequest
-var CreateEnvironmentRequest_name = &sCreateEnvironmentRequest_name
-var CreateEnvironmentRequest_instanceType = &sCreateEnvironmentRequest_instanceType
-var CreateEnvironmentRequest_description = &sCreateEnvironmentRequest_description
-var CreateEnvironmentRequest_engineType = &sCreateEnvironmentRequest_engineType
-var CreateEnvironmentRequest_engineVersion = &sCreateEnvironmentRequest_engineVersion
-var CreateEnvironmentRequest_subnetIds = &sCreateEnvironmentRequest_subnetIds
-var CreateEnvironmentRequest_securityGroupIds = &sCreateEnvironmentRequest_securityGroupIds
-var CreateEnvironmentRequest_storageConfigurations = &sCreateEnvironmentRequest_storageConfigurations
-var CreateEnvironmentRequest_publiclyAccessible = &sCreateEnvironmentRequest_publiclyAccessible
-var CreateEnvironmentRequest_highAvailabilityConfig = &sCreateEnvironmentRequest_highAvailabilityConfig
-var CreateEnvironmentRequest_tags = &sCreateEnvironmentRequest_tags
-var CreateEnvironmentRequest_preferredMaintenanceWindow = &sCreateEnvironmentRequest_preferredMaintenanceWindow
-var CreateEnvironmentRequest_networkType = &sCreateEnvironmentRequest_networkType
-var CreateEnvironmentRequest_clientToken = &sCreateEnvironmentRequest_clientToken
-var CreateEnvironmentRequest_kmsKeyId = &sCreateEnvironmentRequest_kmsKeyId
-
-var CreateEnvironmentResponse = &sCreateEnvironmentResponse
-var CreateEnvironmentResponse_environmentId = &sCreateEnvironmentResponse_environmentId
-
-var DeleteApplicationFromEnvironmentRequest = &sDeleteApplicationFromEnvironmentRequest
-var DeleteApplicationFromEnvironmentRequest_applicationId = &sDeleteApplicationFromEnvironmentRequest_applicationId
-var DeleteApplicationFromEnvironmentRequest_environmentId = &sDeleteApplicationFromEnvironmentRequest_environmentId
-
-var DeleteApplicationFromEnvironmentResponse = &sDeleteApplicationFromEnvironmentResponse
-
-var DeleteApplicationRequest = &sDeleteApplicationRequest
-var DeleteApplicationRequest_applicationId = &sDeleteApplicationRequest_applicationId
-
-var DeleteApplicationResponse = &sDeleteApplicationResponse
-
-var DeleteEnvironmentRequest = &sDeleteEnvironmentRequest
-var DeleteEnvironmentRequest_environmentId = &sDeleteEnvironmentRequest_environmentId
-
-var DeleteEnvironmentResponse = &sDeleteEnvironmentResponse
-
-var GetApplicationRequest = &sGetApplicationRequest
-var GetApplicationRequest_applicationId = &sGetApplicationRequest_applicationId
-
-var GetApplicationResponse = &sGetApplicationResponse
-var GetApplicationResponse_name = &sGetApplicationResponse_name
-var GetApplicationResponse_description = &sGetApplicationResponse_description
-var GetApplicationResponse_applicationId = &sGetApplicationResponse_applicationId
-var GetApplicationResponse_applicationArn = &sGetApplicationResponse_applicationArn
-var GetApplicationResponse_status = &sGetApplicationResponse_status
-var GetApplicationResponse_latestVersion = &sGetApplicationResponse_latestVersion
-var GetApplicationResponse_deployedVersion = &sGetApplicationResponse_deployedVersion
-var GetApplicationResponse_engineType = &sGetApplicationResponse_engineType
-var GetApplicationResponse_logGroups = &sGetApplicationResponse_logGroups
-var GetApplicationResponse_creationTime = &sGetApplicationResponse_creationTime
-var GetApplicationResponse_lastStartTime = &sGetApplicationResponse_lastStartTime
-var GetApplicationResponse_tags = &sGetApplicationResponse_tags
-var GetApplicationResponse_environmentId = &sGetApplicationResponse_environmentId
-var GetApplicationResponse_targetGroupArns = &sGetApplicationResponse_targetGroupArns
-var GetApplicationResponse_listenerArns = &sGetApplicationResponse_listenerArns
-var GetApplicationResponse_listenerPorts = &sGetApplicationResponse_listenerPorts
-var GetApplicationResponse_loadBalancerDnsName = &sGetApplicationResponse_loadBalancerDnsName
-var GetApplicationResponse_statusReason = &sGetApplicationResponse_statusReason
-var GetApplicationResponse_kmsKeyId = &sGetApplicationResponse_kmsKeyId
-var GetApplicationResponse_roleArn = &sGetApplicationResponse_roleArn
-
-var GetApplicationVersionRequest = &sGetApplicationVersionRequest
-var GetApplicationVersionRequest_applicationId = &sGetApplicationVersionRequest_applicationId
-var GetApplicationVersionRequest_applicationVersion = &sGetApplicationVersionRequest_applicationVersion
-
-var GetApplicationVersionResponse = &sGetApplicationVersionResponse
-var GetApplicationVersionResponse_name = &sGetApplicationVersionResponse_name
-var GetApplicationVersionResponse_applicationVersion = &sGetApplicationVersionResponse_applicationVersion
-var GetApplicationVersionResponse_description = &sGetApplicationVersionResponse_description
-var GetApplicationVersionResponse_definitionContent = &sGetApplicationVersionResponse_definitionContent
-var GetApplicationVersionResponse_status = &sGetApplicationVersionResponse_status
-var GetApplicationVersionResponse_creationTime = &sGetApplicationVersionResponse_creationTime
-var GetApplicationVersionResponse_statusReason = &sGetApplicationVersionResponse_statusReason
-
-var GetBatchJobExecutionRequest = &sGetBatchJobExecutionRequest
-var GetBatchJobExecutionRequest_applicationId = &sGetBatchJobExecutionRequest_applicationId
-var GetBatchJobExecutionRequest_executionId = &sGetBatchJobExecutionRequest_executionId
-
-var GetBatchJobExecutionResponse = &sGetBatchJobExecutionResponse
-var GetBatchJobExecutionResponse_executionId = &sGetBatchJobExecutionResponse_executionId
-var GetBatchJobExecutionResponse_applicationId = &sGetBatchJobExecutionResponse_applicationId
-var GetBatchJobExecutionResponse_jobId = &sGetBatchJobExecutionResponse_jobId
-var GetBatchJobExecutionResponse_jobName = &sGetBatchJobExecutionResponse_jobName
-var GetBatchJobExecutionResponse_jobUser = &sGetBatchJobExecutionResponse_jobUser
-var GetBatchJobExecutionResponse_jobType = &sGetBatchJobExecutionResponse_jobType
-var GetBatchJobExecutionResponse_status = &sGetBatchJobExecutionResponse_status
-var GetBatchJobExecutionResponse_startTime = &sGetBatchJobExecutionResponse_startTime
-var GetBatchJobExecutionResponse_endTime = &sGetBatchJobExecutionResponse_endTime
-var GetBatchJobExecutionResponse_statusReason = &sGetBatchJobExecutionResponse_statusReason
-var GetBatchJobExecutionResponse_returnCode = &sGetBatchJobExecutionResponse_returnCode
-var GetBatchJobExecutionResponse_batchJobIdentifier = &sGetBatchJobExecutionResponse_batchJobIdentifier
-var GetBatchJobExecutionResponse_jobStepRestartMarker = &sGetBatchJobExecutionResponse_jobStepRestartMarker
-
-var GetDataSetDetailsRequest = &sGetDataSetDetailsRequest
-var GetDataSetDetailsRequest_applicationId = &sGetDataSetDetailsRequest_applicationId
-var GetDataSetDetailsRequest_dataSetName = &sGetDataSetDetailsRequest_dataSetName
-
-var GetDataSetDetailsResponse = &sGetDataSetDetailsResponse
-var GetDataSetDetailsResponse_dataSetName = &sGetDataSetDetailsResponse_dataSetName
-var GetDataSetDetailsResponse_dataSetOrg = &sGetDataSetDetailsResponse_dataSetOrg
-var GetDataSetDetailsResponse_recordLength = &sGetDataSetDetailsResponse_recordLength
-var GetDataSetDetailsResponse_location = &sGetDataSetDetailsResponse_location
-var GetDataSetDetailsResponse_blocksize = &sGetDataSetDetailsResponse_blocksize
-var GetDataSetDetailsResponse_creationTime = &sGetDataSetDetailsResponse_creationTime
-var GetDataSetDetailsResponse_lastUpdatedTime = &sGetDataSetDetailsResponse_lastUpdatedTime
-var GetDataSetDetailsResponse_lastReferencedTime = &sGetDataSetDetailsResponse_lastReferencedTime
-var GetDataSetDetailsResponse_fileSize = &sGetDataSetDetailsResponse_fileSize
-
-var GetDataSetExportTaskRequest = &sGetDataSetExportTaskRequest
-var GetDataSetExportTaskRequest_applicationId = &sGetDataSetExportTaskRequest_applicationId
-var GetDataSetExportTaskRequest_taskId = &sGetDataSetExportTaskRequest_taskId
-
-var GetDataSetExportTaskResponse = &sGetDataSetExportTaskResponse
-var GetDataSetExportTaskResponse_taskId = &sGetDataSetExportTaskResponse_taskId
-var GetDataSetExportTaskResponse_status = &sGetDataSetExportTaskResponse_status
-var GetDataSetExportTaskResponse_summary = &sGetDataSetExportTaskResponse_summary
-var GetDataSetExportTaskResponse_statusReason = &sGetDataSetExportTaskResponse_statusReason
-var GetDataSetExportTaskResponse_kmsKeyArn = &sGetDataSetExportTaskResponse_kmsKeyArn
-
-var GetDataSetImportTaskRequest = &sGetDataSetImportTaskRequest
-var GetDataSetImportTaskRequest_applicationId = &sGetDataSetImportTaskRequest_applicationId
-var GetDataSetImportTaskRequest_taskId = &sGetDataSetImportTaskRequest_taskId
-
-var GetDataSetImportTaskResponse = &sGetDataSetImportTaskResponse
-var GetDataSetImportTaskResponse_taskId = &sGetDataSetImportTaskResponse_taskId
-var GetDataSetImportTaskResponse_status = &sGetDataSetImportTaskResponse_status
-var GetDataSetImportTaskResponse_summary = &sGetDataSetImportTaskResponse_summary
-
-var GetDeploymentRequest = &sGetDeploymentRequest
-var GetDeploymentRequest_deploymentId = &sGetDeploymentRequest_deploymentId
-var GetDeploymentRequest_applicationId = &sGetDeploymentRequest_applicationId
-
-var GetDeploymentResponse = &sGetDeploymentResponse
-var GetDeploymentResponse_deploymentId = &sGetDeploymentResponse_deploymentId
-var GetDeploymentResponse_applicationId = &sGetDeploymentResponse_applicationId
-var GetDeploymentResponse_environmentId = &sGetDeploymentResponse_environmentId
-var GetDeploymentResponse_applicationVersion = &sGetDeploymentResponse_applicationVersion
-var GetDeploymentResponse_status = &sGetDeploymentResponse_status
-var GetDeploymentResponse_creationTime = &sGetDeploymentResponse_creationTime
-var GetDeploymentResponse_statusReason = &sGetDeploymentResponse_statusReason
-
-var GetEnvironmentRequest = &sGetEnvironmentRequest
-var GetEnvironmentRequest_environmentId = &sGetEnvironmentRequest_environmentId
-
-var GetEnvironmentResponse = &sGetEnvironmentResponse
-var GetEnvironmentResponse_name = &sGetEnvironmentResponse_name
-var GetEnvironmentResponse_description = &sGetEnvironmentResponse_description
-var GetEnvironmentResponse_environmentArn = &sGetEnvironmentResponse_environmentArn
-var GetEnvironmentResponse_environmentId = &sGetEnvironmentResponse_environmentId
-var GetEnvironmentResponse_instanceType = &sGetEnvironmentResponse_instanceType
-var GetEnvironmentResponse_status = &sGetEnvironmentResponse_status
-var GetEnvironmentResponse_engineType = &sGetEnvironmentResponse_engineType
-var GetEnvironmentResponse_engineVersion = &sGetEnvironmentResponse_engineVersion
-var GetEnvironmentResponse_vpcId = &sGetEnvironmentResponse_vpcId
-var GetEnvironmentResponse_subnetIds = &sGetEnvironmentResponse_subnetIds
-var GetEnvironmentResponse_securityGroupIds = &sGetEnvironmentResponse_securityGroupIds
-var GetEnvironmentResponse_creationTime = &sGetEnvironmentResponse_creationTime
-var GetEnvironmentResponse_storageConfigurations = &sGetEnvironmentResponse_storageConfigurations
-var GetEnvironmentResponse_tags = &sGetEnvironmentResponse_tags
-var GetEnvironmentResponse_highAvailabilityConfig = &sGetEnvironmentResponse_highAvailabilityConfig
-var GetEnvironmentResponse_publiclyAccessible = &sGetEnvironmentResponse_publiclyAccessible
-var GetEnvironmentResponse_actualCapacity = &sGetEnvironmentResponse_actualCapacity
-var GetEnvironmentResponse_loadBalancerArn = &sGetEnvironmentResponse_loadBalancerArn
-var GetEnvironmentResponse_statusReason = &sGetEnvironmentResponse_statusReason
-var GetEnvironmentResponse_preferredMaintenanceWindow = &sGetEnvironmentResponse_preferredMaintenanceWindow
-var GetEnvironmentResponse_pendingMaintenance = &sGetEnvironmentResponse_pendingMaintenance
-var GetEnvironmentResponse_kmsKeyId = &sGetEnvironmentResponse_kmsKeyId
-var GetEnvironmentResponse_networkType = &sGetEnvironmentResponse_networkType
-
-var GetSignedBluinsightsUrlResponse = &sGetSignedBluinsightsUrlResponse
-var GetSignedBluinsightsUrlResponse_signedBiUrl = &sGetSignedBluinsightsUrlResponse_signedBiUrl
-
-var ListApplicationsRequest = &sListApplicationsRequest
-var ListApplicationsRequest_nextToken = &sListApplicationsRequest_nextToken
-var ListApplicationsRequest_maxResults = &sListApplicationsRequest_maxResults
-var ListApplicationsRequest_names = &sListApplicationsRequest_names
-var ListApplicationsRequest_environmentId = &sListApplicationsRequest_environmentId
-
-var ListApplicationsResponse = &sListApplicationsResponse
-var ListApplicationsResponse_applications = &sListApplicationsResponse_applications
-var ListApplicationsResponse_nextToken = &sListApplicationsResponse_nextToken
-
-var ListApplicationVersionsRequest = &sListApplicationVersionsRequest
-var ListApplicationVersionsRequest_nextToken = &sListApplicationVersionsRequest_nextToken
-var ListApplicationVersionsRequest_maxResults = &sListApplicationVersionsRequest_maxResults
-var ListApplicationVersionsRequest_applicationId = &sListApplicationVersionsRequest_applicationId
-
-var ListApplicationVersionsResponse = &sListApplicationVersionsResponse
-var ListApplicationVersionsResponse_applicationVersions = &sListApplicationVersionsResponse_applicationVersions
-var ListApplicationVersionsResponse_nextToken = &sListApplicationVersionsResponse_nextToken
-
-var ListBatchJobDefinitionsRequest = &sListBatchJobDefinitionsRequest
-var ListBatchJobDefinitionsRequest_nextToken = &sListBatchJobDefinitionsRequest_nextToken
-var ListBatchJobDefinitionsRequest_maxResults = &sListBatchJobDefinitionsRequest_maxResults
-var ListBatchJobDefinitionsRequest_applicationId = &sListBatchJobDefinitionsRequest_applicationId
-var ListBatchJobDefinitionsRequest_prefix = &sListBatchJobDefinitionsRequest_prefix
-
-var ListBatchJobDefinitionsResponse = &sListBatchJobDefinitionsResponse
-var ListBatchJobDefinitionsResponse_batchJobDefinitions = &sListBatchJobDefinitionsResponse_batchJobDefinitions
-var ListBatchJobDefinitionsResponse_nextToken = &sListBatchJobDefinitionsResponse_nextToken
-
-var ListBatchJobExecutionsRequest = &sListBatchJobExecutionsRequest
-var ListBatchJobExecutionsRequest_nextToken = &sListBatchJobExecutionsRequest_nextToken
-var ListBatchJobExecutionsRequest_maxResults = &sListBatchJobExecutionsRequest_maxResults
-var ListBatchJobExecutionsRequest_applicationId = &sListBatchJobExecutionsRequest_applicationId
-var ListBatchJobExecutionsRequest_executionIds = &sListBatchJobExecutionsRequest_executionIds
-var ListBatchJobExecutionsRequest_jobName = &sListBatchJobExecutionsRequest_jobName
-var ListBatchJobExecutionsRequest_status = &sListBatchJobExecutionsRequest_status
-var ListBatchJobExecutionsRequest_startedAfter = &sListBatchJobExecutionsRequest_startedAfter
-var ListBatchJobExecutionsRequest_startedBefore = &sListBatchJobExecutionsRequest_startedBefore
-
-var ListBatchJobExecutionsResponse = &sListBatchJobExecutionsResponse
-var ListBatchJobExecutionsResponse_batchJobExecutions = &sListBatchJobExecutionsResponse_batchJobExecutions
-var ListBatchJobExecutionsResponse_nextToken = &sListBatchJobExecutionsResponse_nextToken
-
-var ListBatchJobRestartPointsRequest = &sListBatchJobRestartPointsRequest
-var ListBatchJobRestartPointsRequest_applicationId = &sListBatchJobRestartPointsRequest_applicationId
-var ListBatchJobRestartPointsRequest_executionId = &sListBatchJobRestartPointsRequest_executionId
-var ListBatchJobRestartPointsRequest_authSecretsManagerArn = &sListBatchJobRestartPointsRequest_authSecretsManagerArn
-
-var ListBatchJobRestartPointsResponse = &sListBatchJobRestartPointsResponse
-var ListBatchJobRestartPointsResponse_batchJobSteps = &sListBatchJobRestartPointsResponse_batchJobSteps
-
-var ListDataSetExportHistoryRequest = &sListDataSetExportHistoryRequest
-var ListDataSetExportHistoryRequest_nextToken = &sListDataSetExportHistoryRequest_nextToken
-var ListDataSetExportHistoryRequest_maxResults = &sListDataSetExportHistoryRequest_maxResults
-var ListDataSetExportHistoryRequest_applicationId = &sListDataSetExportHistoryRequest_applicationId
-
-var ListDataSetExportHistoryResponse = &sListDataSetExportHistoryResponse
-var ListDataSetExportHistoryResponse_dataSetExportTasks = &sListDataSetExportHistoryResponse_dataSetExportTasks
-var ListDataSetExportHistoryResponse_nextToken = &sListDataSetExportHistoryResponse_nextToken
-
-var ListDataSetImportHistoryRequest = &sListDataSetImportHistoryRequest
-var ListDataSetImportHistoryRequest_nextToken = &sListDataSetImportHistoryRequest_nextToken
-var ListDataSetImportHistoryRequest_maxResults = &sListDataSetImportHistoryRequest_maxResults
-var ListDataSetImportHistoryRequest_applicationId = &sListDataSetImportHistoryRequest_applicationId
-
-var ListDataSetImportHistoryResponse = &sListDataSetImportHistoryResponse
-var ListDataSetImportHistoryResponse_dataSetImportTasks = &sListDataSetImportHistoryResponse_dataSetImportTasks
-var ListDataSetImportHistoryResponse_nextToken = &sListDataSetImportHistoryResponse_nextToken
-
-var ListDataSetsRequest = &sListDataSetsRequest
-var ListDataSetsRequest_applicationId = &sListDataSetsRequest_applicationId
-var ListDataSetsRequest_nextToken = &sListDataSetsRequest_nextToken
-var ListDataSetsRequest_maxResults = &sListDataSetsRequest_maxResults
-var ListDataSetsRequest_prefix = &sListDataSetsRequest_prefix
-var ListDataSetsRequest_nameFilter = &sListDataSetsRequest_nameFilter
-
-var ListDataSetsResponse = &sListDataSetsResponse
-var ListDataSetsResponse_dataSets = &sListDataSetsResponse_dataSets
-var ListDataSetsResponse_nextToken = &sListDataSetsResponse_nextToken
-
-var ListDeploymentsRequest = &sListDeploymentsRequest
-var ListDeploymentsRequest_nextToken = &sListDeploymentsRequest_nextToken
-var ListDeploymentsRequest_maxResults = &sListDeploymentsRequest_maxResults
-var ListDeploymentsRequest_applicationId = &sListDeploymentsRequest_applicationId
-
-var ListDeploymentsResponse = &sListDeploymentsResponse
-var ListDeploymentsResponse_deployments = &sListDeploymentsResponse_deployments
-var ListDeploymentsResponse_nextToken = &sListDeploymentsResponse_nextToken
-
-var ListEngineVersionsRequest = &sListEngineVersionsRequest
-var ListEngineVersionsRequest_engineType = &sListEngineVersionsRequest_engineType
-var ListEngineVersionsRequest_nextToken = &sListEngineVersionsRequest_nextToken
-var ListEngineVersionsRequest_maxResults = &sListEngineVersionsRequest_maxResults
-
-var ListEngineVersionsResponse = &sListEngineVersionsResponse
-var ListEngineVersionsResponse_engineVersions = &sListEngineVersionsResponse_engineVersions
-var ListEngineVersionsResponse_nextToken = &sListEngineVersionsResponse_nextToken
-
-var ListEnvironmentsRequest = &sListEnvironmentsRequest
-var ListEnvironmentsRequest_nextToken = &sListEnvironmentsRequest_nextToken
-var ListEnvironmentsRequest_maxResults = &sListEnvironmentsRequest_maxResults
-var ListEnvironmentsRequest_names = &sListEnvironmentsRequest_names
-var ListEnvironmentsRequest_engineType = &sListEnvironmentsRequest_engineType
-
-var ListEnvironmentsResponse = &sListEnvironmentsResponse
-var ListEnvironmentsResponse_environments = &sListEnvironmentsResponse_environments
-var ListEnvironmentsResponse_nextToken = &sListEnvironmentsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var StartApplicationRequest = &sStartApplicationRequest
-var StartApplicationRequest_applicationId = &sStartApplicationRequest_applicationId
-
-var StartApplicationResponse = &sStartApplicationResponse
-
-var StartBatchJobRequest = &sStartBatchJobRequest
-var StartBatchJobRequest_applicationId = &sStartBatchJobRequest_applicationId
-var StartBatchJobRequest_batchJobIdentifier = &sStartBatchJobRequest_batchJobIdentifier
-var StartBatchJobRequest_jobParams = &sStartBatchJobRequest_jobParams
-var StartBatchJobRequest_authSecretsManagerArn = &sStartBatchJobRequest_authSecretsManagerArn
-
-var StartBatchJobResponse = &sStartBatchJobResponse
-var StartBatchJobResponse_executionId = &sStartBatchJobResponse_executionId
-
-var StopApplicationRequest = &sStopApplicationRequest
-var StopApplicationRequest_applicationId = &sStopApplicationRequest_applicationId
-var StopApplicationRequest_forceStop = &sStopApplicationRequest_forceStop
-
-var StopApplicationResponse = &sStopApplicationResponse
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateApplicationRequest = &sUpdateApplicationRequest
-var UpdateApplicationRequest_applicationId = &sUpdateApplicationRequest_applicationId
-var UpdateApplicationRequest_description = &sUpdateApplicationRequest_description
-var UpdateApplicationRequest_currentApplicationVersion = &sUpdateApplicationRequest_currentApplicationVersion
-var UpdateApplicationRequest_definition = &sUpdateApplicationRequest_definition
-
-var UpdateApplicationResponse = &sUpdateApplicationResponse
-var UpdateApplicationResponse_applicationVersion = &sUpdateApplicationResponse_applicationVersion
-
-var UpdateEnvironmentRequest = &sUpdateEnvironmentRequest
-var UpdateEnvironmentRequest_environmentId = &sUpdateEnvironmentRequest_environmentId
-var UpdateEnvironmentRequest_desiredCapacity = &sUpdateEnvironmentRequest_desiredCapacity
-var UpdateEnvironmentRequest_instanceType = &sUpdateEnvironmentRequest_instanceType
-var UpdateEnvironmentRequest_engineVersion = &sUpdateEnvironmentRequest_engineVersion
-var UpdateEnvironmentRequest_preferredMaintenanceWindow = &sUpdateEnvironmentRequest_preferredMaintenanceWindow
-var UpdateEnvironmentRequest_applyDuringMaintenanceWindow = &sUpdateEnvironmentRequest_applyDuringMaintenanceWindow
-var UpdateEnvironmentRequest_forceUpdate = &sUpdateEnvironmentRequest_forceUpdate
-
-var UpdateEnvironmentResponse = &sUpdateEnvironmentResponse
-var UpdateEnvironmentResponse_environmentId = &sUpdateEnvironmentResponse_environmentId
-
-var AwsSupernovaControlPlaneService = &smithy.ServiceSchema{Schema: &s_AwsSupernovaControlPlaneService, Version: "2021-04-28"}
+var sK2Cw = s(&iK2Cw, nil, &t1, kO, &eK2Cw)
+var s3gdN = s(&i3gdN, nil, &t2, kO, &e3gdN)
+var s28Ka = s(&i28Ka, nil, &t3, kO, &e28Ka)
+var s5Nyn = s(&i5Nyn, nil, &t4, kO, &e5Nyn)
+var sDay4 = s(&iDay4, nil, &t5, kO, &eDay4)
+var srm17 = s(&irm17, nil, &t6, kO, &erm17)
+var sE6nC = s(&iE6nC, nil, &t7, kO, &eE6nC)
+var sGIJm = s(&iGIJm, nil, &t8, kO, &eGIJm)
+var s6PRf = s(&i6PRf, nil, &t9, kO, &e6PRf)
+var s6YBE = s(&i6YBE, nil, &t10, kO, &e6YBE)
+var sPE5W = s(&iPE5W, nil, &t11, kO, &ePE5W)
+var sFPyp = s(&iFPyp, nil, &t12, kO, &eFPyp)
+var sSWPF = s(&iSWPF, nil, &t13, kO, &eSWPF)
+var spfJ1 = s(&ipfJ1, nil, &t14, kO, &epfJ1)
+var s54P6 = s(&i54P6, nil, &t15, kO, &e54P6)
+var sE2Gq = s(&iE2Gq, nil, &t16, kO, &eE2Gq)
+var s8Qmn = s(&i8Qmn, nil, &t17, kO, &e8Qmn)
+var sLSMv = s(&iLSMv, nil, &t18, kO, &eLSMv)
+var svyQH = s(&ivyQH, nil, &t19, kO, &evyQH)
+var slx6n = s(&ilx6n, nil, &t20, kO, &elx6n)
+var shqMW = s(&ihqMW, nil, &t21, kO, &ehqMW)
+var sGk6Z = s(&iGk6Z, nil, &t22, kO, &eGk6Z)
+var sNLnR = s(&iNLnR, nil, &t23, kO, &eNLnR)
+var sqYZF = s(&iqYZF, nil, &t24, kO, &eqYZF)
+var ssBKl = s(&isBKl, nil, &t25, kO, &esBKl)
+var scxuC = s(&icxuC, nil, &t26, kO, &ecxuC)
+var sFl4J = s(&iFl4J, nil, &t27, kO, &eFl4J)
+var srZem = s(&irZem, nil, &t28, kO, &erZem)
+var snuhj = s(&inuhj, nil, &t29, kO, &enuhj)
+var sM9Sf = s(&iM9Sf, nil, &t30, kO, &eM9Sf)
+var s38at = s(&i38at, nil, &t31, kO, &e38at)
+var sExYU = s(&iExYU, nil, &t32, kO, &eExYU)
+var sdWdD = s(&idWdD, nil, &t33, kO, &edWdD)
+var sTF9d = s(&iTF9d, nil, &t34, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t35, kO, &edZFM)
+var smJVB = s(&imJVB, nil, &t36, kO, &emJVB)
+var sAwjC = s(&iAwjC, nil, &t37, kO, &eAwjC)
+var strIO = s(&itrIO, nil, nil, kV, &etrIO)
+var srhKV = s(&irhKV, &mrhKV, &t38, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var stUUq = s(&itUUq, &mtUUq, nil, kT, &etUUq)
+var sP650 = f("name", &pString, nil, nil, ks, &eP650)
+var sQPgt = f("offset", &iaffA, nil, nil, ki, &eQPgt)
+var sccOh = f("length", &iaffA, nil, nil, ki, &eccOh)
+var sH32M = f("allowDuplicates", &iQ92R, nil, nil, kz, &eH32M)
+var s1at6 = s(&i1at6, &m1at6, nil, kL, &e1at6)
+var sm2Dx = f("member", &itUUq, &mtUUq, nil, kT, &em2Dx)
+var sC85r = s(&iC85r, nil, nil, ks, &eC85r)
+var szr0T = s(&izr0T, nil, nil, ks, &ezr0T)
+var snnph = s(&innph, &mnnph, nil, kT, &ennph)
+var smmhK = f("name", &iZYsv, nil, nil, ks, &emmhK)
+var sPbEZ = f("description", &iRNTb, nil, nil, ks, &ePbEZ)
+var srQYG = f("applicationId", &igsCd, nil, nil, ks, &erQYG)
+var syaRX = f("applicationArn", &ic9eP, nil, nil, ks, &eyaRX)
+var sYOsG = f("applicationVersion", &io6Dg, nil, nil, ki, &eYOsG)
+var sdPOc = f("status", &izr0T, nil, nil, ks, &edPOc)
+var sjthu = f("engineType", &incqO, nil, nil, ks, &ejthu)
+var sdDWi = f("creationTime", &inIVj, nil, nil, kt, &edDWi)
+var s8f0p = f("environmentId", &igsCd, nil, nil, ks, &e8f0p)
+var sSQhT = f("lastStartTime", &inIVj, nil, nil, kt, &eSQhT)
+var sKy1c = f("versionStatus", &iGop9, nil, nil, ks, &eKy1c)
+var se4OF = f("deploymentStatus", &iC85r, nil, nil, ks, &ee4OF)
+var sbhIk = f("roleArn", &ic9eP, nil, nil, ks, &ebhIk)
+var sUavB = s(&iUavB, &mUavB, nil, kL, &eUavB)
+var sGyij = f("member", &innph, &mnnph, nil, kT, &eGyij)
+var sGop9 = s(&iGop9, nil, nil, ks, &eGop9)
+var sMlvh = s(&iMlvh, &mMlvh, nil, kT, &eMlvh)
+var sFwtv = f("applicationVersion", &io6Dg, nil, nil, ki, &eFwtv)
+var scyuE = f("status", &iGop9, nil, nil, ks, &ecyuE)
+var sfvEy = f("statusReason", &pString, nil, nil, ks, &efvEy)
+var su85l = f("creationTime", &inIVj, nil, nil, kt, &eu85l)
+var s3xpJ = s(&i3xpJ, &m3xpJ, nil, kL, &e3xpJ)
+var s5GGw = f("member", &iMlvh, &mMlvh, nil, kT, &e5GGw)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sz0F0 = s(&iz0F0, &mz0F0, nil, kL, &ez0F0)
+var sJcM8 = f("member", &ic9eP, nil, nil, ks, &eJcM8)
+var sdbeP = s(&idbeP, nil, nil, ks, &edbeP)
+var scne4 = s(&icne4, &mcne4, nil, kU, &ecne4)
+var soGOg = f("fileBatchJobDefinition", &iqMFO, &mqMFO, nil, kT, &eoGOg)
+var sHXYd = f("scriptBatchJobDefinition", &iDuMX, &mDuMX, nil, kT, &eHXYd)
+var sA4l4 = s(&iA4l4, &mA4l4, nil, kL, &eA4l4)
+var soVqd = f("member", &icne4, &mcne4, nil, kU, &eoVqd)
+var sVxAT = s(&iVxAT, nil, nil, ks, &eVxAT)
+var s2czP = s(&i2czP, &m2czP, nil, kT, &e2czP)
+var snB2q = f("executionId", &igsCd, nil, nil, ks, &enB2q)
+var sGfzI = f("applicationId", &igsCd, nil, nil, ks, &eGfzI)
+var sWqeb = f("jobId", &if7Yx, nil, nil, ks, &eWqeb)
+var shWNt = f("jobName", &if7Yx, nil, nil, ks, &ehWNt)
+var s1MkW = f("jobType", &i9KDm, nil, nil, ks, &e1MkW)
+var sTEnY = f("status", &iVxAT, nil, nil, ks, &eTEnY)
+var sQxFZ = f("startTime", &inIVj, nil, nil, kt, &eQxFZ)
+var s6wN2 = f("endTime", &inIVj, nil, nil, kt, &e6wN2)
+var sCzQn = f("returnCode", &pString, nil, nil, ks, &eCzQn)
+var stH6T = f("batchJobIdentifier", &iBNO4, &mBNO4, nil, kU, &etH6T)
+var sfEvj = s(&ifEvj, &mfEvj, nil, kL, &efEvj)
+var s7X0N = f("member", &i2czP, &m2czP, nil, kT, &e7X0N)
+var sBNO4 = s(&iBNO4, &mBNO4, nil, kU, &eBNO4)
+var szeO3 = f("fileBatchJobIdentifier", &iFIMk, &mFIMk, nil, kT, &ezeO3)
+var s6Wut = f("scriptBatchJobIdentifier", &i3qaI, &m3qaI, nil, kT, &e6Wut)
+var sZAo7 = f("s3BatchJobIdentifier", &i4Jl2, &m4Jl2, nil, kT, &eZAo7)
+var sSeVh = f("restartBatchJobIdentifier", &iHEds, &mHEds, nil, kT, &eSeVh)
+var s42KH = s(&i42KH, &m42KH, nil, kM, &e42KH)
+var s7HXz = f("key", &iUTDc, nil, nil, ks, &e7HXz)
+var s1e6g = f("value", &iXbq9, nil, nil, ks, &e1e6g)
+var sFAjA = s(&iFAjA, &mFAjA, nil, kL, &eFAjA)
+var sAdNk = f("member", &iEWqi, &mEWqi, nil, kT, &eAdNk)
+var s9KDm = s(&i9KDm, nil, nil, ks, &e9KDm)
+var sUTDc = s(&iUTDc, nil, nil, ks, &eUTDc)
+var sXbq9 = s(&iXbq9, nil, nil, ks, &eXbq9)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sS6RY = s(&iS6RY, nil, nil, ki, &eS6RY)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t39, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sYUOm = s(&iYUOm, &mYUOm, nil, kT, &eYUOm)
+var s3OmF = f("storageType", &pString, nil, nil, ks, &e3OmF)
+var szdUn = f("datasetName", &pString, nil, nil, ks, &ezdUn)
+var sYPvx = f("datasetOrg", &ilGF2, &mlGF2, nil, kU, &eYPvx)
+var sm6Id = f("relativePath", &pString, nil, nil, ks, &em6Id)
+var sVjpa = f("recordLength", &iBT6O, &mBT6O, nil, kT, &eVjpa)
+var s22jf = s(&i22jf, &m22jf, nil, kU, &e22jf)
+var sZAse = f("vsam", &icnvl, &mcnvl, nil, kT, &eZAse)
+var sbtdc = f("gdg", &io8CZ, &mo8CZ, nil, kT, &ebtdc)
+var s9GrS = f("po", &iuVUH, &muVUH, nil, kT, &e9GrS)
+var sknUm = f("ps", &iWcOe, &mWcOe, nil, kT, &eknUm)
+var sADMb = s(&iADMb, &mADMb, nil, kU, &eADMb)
+var sL3tf = f("s3Location", &pString, nil, nil, ks, &eL3tf)
+var sIz01 = f("dataSets", &iFpu8, &mFpu8, nil, kL, &eIz01)
+var sQRWS = s(&iQRWS, &mQRWS, nil, kT, &eQRWS)
+var sVFDT = f("datasetName", &iSWT1, nil, nil, ks, &eVFDT)
+var saEC7 = f("externalLocation", &iRSGr, &mRSGr, nil, kU, &eaEC7)
+var sFpu8 = s(&iFpu8, &mFpu8, nil, kL, &eFpu8)
+var sgMwe = f("member", &iQRWS, &mQRWS, nil, kT, &egMwe)
+var sEC7E = s(&iEC7E, &mEC7E, nil, kT, &eEC7E)
+var s67Mj = f("total", &iaffA, nil, nil, ki, &e67Mj)
+var sJ8Eb = f("succeeded", &iaffA, nil, nil, ki, &eJ8Eb)
+var sQ9gw = f("failed", &iaffA, nil, nil, ki, &eQ9gw)
+var sGRUy = f("pending", &iaffA, nil, nil, ki, &eGRUy)
+var scv8E = f("inProgress", &iaffA, nil, nil, ki, &ecv8E)
+var shsHG = s(&ihsHG, &mhsHG, nil, kT, &ehsHG)
+var su3b7 = f("taskId", &igsCd, nil, nil, ks, &eu3b7)
+var siQc1 = f("status", &iPHYL, nil, nil, ks, &eiQc1)
+var se1uw = f("summary", &iEC7E, &mEC7E, nil, kT, &ee1uw)
+var sq1uj = f("statusReason", &pString, nil, nil, ks, &eq1uj)
+var sBIgJ = s(&iBIgJ, &mBIgJ, nil, kL, &eBIgJ)
+var sr2Zu = f("member", &ihsHG, &mhsHG, nil, kT, &er2Zu)
+var sMUhJ = s(&iMUhJ, &mMUhJ, nil, kU, &eMUhJ)
+var sIOu6 = f("s3Location", &i2u41, nil, nil, ks, &eIOu6)
+var sXV48 = f("dataSets", &iSd1M, &mSd1M, nil, kL, &eXV48)
+var sbJ9F = s(&ibJ9F, &mbJ9F, nil, kT, &ebJ9F)
+var sCddH = f("dataSet", &iYUOm, &mYUOm, nil, kT, &eCddH)
+var sIGZn = f("externalLocation", &iRSGr, &mRSGr, nil, kU, &eIGZn)
+var sSd1M = s(&iSd1M, &mSd1M, nil, kL, &eSd1M)
+var sY2oe = f("member", &ibJ9F, &mbJ9F, nil, kT, &eY2oe)
+var sJ5ww = s(&iJ5ww, &mJ5ww, nil, kT, &eJ5ww)
+var sAMsE = f("total", &iaffA, nil, nil, ki, &eAMsE)
+var slUhw = f("succeeded", &iaffA, nil, nil, ki, &elUhw)
+var s1S3x = f("failed", &iaffA, nil, nil, ki, &e1S3x)
+var szFi2 = f("pending", &iaffA, nil, nil, ki, &ezFi2)
+var s12EY = f("inProgress", &iaffA, nil, nil, ki, &e12EY)
+var sBip5 = s(&iBip5, &mBip5, nil, kT, &eBip5)
+var sTCBh = f("taskId", &igsCd, nil, nil, ks, &eTCBh)
+var sUGmq = f("status", &iPHYL, nil, nil, ks, &eUGmq)
+var sxKuu = f("summary", &iJ5ww, &mJ5ww, nil, kT, &exKuu)
+var sfv7s = f("statusReason", &pString, nil, nil, ks, &efv7s)
+var sqEx0 = s(&iqEx0, &mqEx0, nil, kL, &eqEx0)
+var sEHCu = f("member", &iBip5, &mBip5, nil, kT, &eEHCu)
+var slGF2 = s(&ilGF2, &mlGF2, nil, kU, &elGF2)
+var s4XEf = f("vsam", &iTYdM, &mTYdM, nil, kT, &e4XEf)
+var s7tBi = f("gdg", &iaZVF, &maZVF, nil, kT, &e7tBi)
+var sxmoX = f("po", &i9unK, &m9unK, nil, kT, &exmoX)
+var s6d5c = f("ps", &iOHN5, &mOHN5, nil, kT, &e6d5c)
+var sZAxD = s(&iZAxD, &mZAxD, nil, kL, &eZAxD)
+var sWCc6 = f("member", &inOSM, &mnOSM, nil, kT, &eWCc6)
+var snOSM = s(&inOSM, &mnOSM, nil, kT, &enOSM)
+var sQuk9 = f("dataSetName", &iSWT1, nil, nil, ks, &eQuk9)
+var sKWej = f("dataSetOrg", &iH4vQ, nil, nil, ks, &eKWej)
+var sGiLq = f("format", &iH4vQ, nil, nil, ks, &eGiLq)
+var sjuUl = f("creationTime", &inIVj, nil, nil, kt, &ejuUl)
+var soswW = f("lastUpdatedTime", &inIVj, nil, nil, kt, &eoswW)
+var sK18H = f("lastReferencedTime", &inIVj, nil, nil, kt, &eK18H)
+var sPHYL = s(&iPHYL, nil, nil, ks, &ePHYL)
+var sHrpK = s(&iHrpK, &mHrpK, nil, kU, &eHrpK)
+var srBJv = f("s3Location", &i2u41, nil, nil, ks, &erBJv)
+var svwej = f("content", &isjrt, nil, nil, ks, &evwej)
+var sadkr = s(&iadkr, &madkr, nil, kT, &eadkr)
+var snBEU = f("applicationVersion", &io6Dg, nil, nil, ki, &enBEU)
+var sM2Ms = f("status", &i1CWT, nil, nil, ks, &eM2Ms)
+var s5nq6 = f("statusReason", &pString, nil, nil, ks, &e5nq6)
+var s1CWT = s(&i1CWT, nil, nil, ks, &e1CWT)
+var snttY = s(&inttY, &mnttY, nil, kL, &enttY)
+var seX9b = f("member", &iEAG6, &mEAG6, nil, kT, &eeX9b)
+var sEAG6 = s(&iEAG6, &mEAG6, nil, kT, &eEAG6)
+var sxuUa = f("deploymentId", &igsCd, nil, nil, ks, &exuUa)
+var ss16o = f("applicationId", &igsCd, nil, nil, ks, &es16o)
+var skuqD = f("environmentId", &igsCd, nil, nil, ks, &ekuqD)
+var spVUn = f("applicationVersion", &io6Dg, nil, nil, ki, &epVUn)
+var sNCB3 = f("status", &i1CWT, nil, nil, ks, &eNCB3)
+var sQUWM = f("creationTime", &inIVj, nil, nil, kt, &eQUWM)
+var sTbe1 = f("statusReason", &pString, nil, nil, ks, &eTbe1)
+var sUqqU = s(&iUqqU, &mUqqU, nil, kT, &eUqqU)
+var s3t9Q = f("fileSystemId", &iSWT1, nil, &t40, ks, &e3t9Q)
+var sb1Zm = f("mountPoint", &iSWT1, nil, &t41, ks, &eb1Zm)
+var sncqO = s(&incqO, nil, nil, ks, &encqO)
+var s5lJn = s(&i5lJn, nil, nil, ks, &e5lJn)
+var so8cV = s(&io8cV, &mo8cV, nil, kT, &eo8cV)
+var syJk2 = f("engineType", &pString, nil, nil, ks, &eyJk2)
+var s7zS4 = f("engineVersion", &pString, nil, nil, ks, &e7zS4)
+var sSVyf = s(&iSVyf, &mSVyf, nil, kL, &eSVyf)
+var s73Mo = f("member", &io8cV, &mo8cV, nil, kT, &e73Mo)
+var sRNTb = s(&iRNTb, nil, nil, ks, &eRNTb)
+var sZYsv = s(&iZYsv, nil, nil, ks, &eZYsv)
+var sfDyK = s(&ifDyK, &mfDyK, nil, kL, &efDyK)
+var suEGj = f("member", &iZYsv, nil, nil, ks, &euEGj)
+var siFLe = s(&iiFLe, nil, nil, ks, &eiFLe)
+var sh7QT = s(&ih7QT, &mh7QT, nil, kT, &eh7QT)
+var sVrpp = f("name", &iZYsv, nil, nil, ks, &eVrpp)
+var sHP90 = f("environmentArn", &ic9eP, nil, nil, ks, &eHP90)
+var sXDNX = f("environmentId", &igsCd, nil, nil, ks, &eXDNX)
+var sZWF3 = f("instanceType", &iH4vQ, nil, nil, ks, &eZWF3)
+var s73fl = f("status", &iiFLe, nil, nil, ks, &e73fl)
+var sFmzg = f("engineType", &incqO, nil, nil, ks, &eFmzg)
+var si4qY = f("engineVersion", &i5lJn, nil, nil, ks, &ei4qY)
+var sZlnl = f("creationTime", &inIVj, nil, nil, kt, &eZlnl)
+var sKQjg = f("networkType", &iDJfK, nil, nil, ks, &eKQjg)
+var shVGe = s(&ihVGe, &mhVGe, nil, kL, &ehVGe)
+var svjBI = f("member", &ih7QT, &mh7QT, nil, kT, &evjBI)
+var suICB = s(&iuICB, &muICB, &t42, kT, &euICB)
+var somsh = f("message", &pString, nil, nil, ks, &eomsh)
+var sRSGr = s(&iRSGr, &mRSGr, nil, kU, &eRSGr)
+var sEK0U = f("s3Location", &i2u41, nil, nil, ks, &eEK0U)
+var sqMFO = s(&iqMFO, &mqMFO, nil, kT, &eqMFO)
+var szsx2 = f("fileName", &pString, nil, nil, ks, &ezsx2)
+var sUg9X = f("folderPath", &pString, nil, nil, ks, &eUg9X)
+var sFIMk = s(&iFIMk, &mFIMk, nil, kT, &eFIMk)
+var sUYg8 = f("fileName", &pString, nil, nil, ks, &eUYg8)
+var scrmZ = f("folderPath", &pString, nil, nil, ks, &ecrmZ)
+var sqXGo = s(&iqXGo, &mqXGo, nil, kT, &eqXGo)
+var sWVKw = f("fileSystemId", &iSWT1, nil, &t40, ks, &eWVKw)
+var sFsIF = f("mountPoint", &iSWT1, nil, &t41, ks, &eFsIF)
+var saZVF = s(&iaZVF, &maZVF, nil, kT, &eaZVF)
+var skZ3P = f("limit", &iaffA, nil, nil, ki, &ekZ3P)
+var s4l6N = f("rollDisposition", &pString, nil, nil, ks, &e4l6N)
+var so8CZ = s(&io8CZ, &mo8CZ, nil, kT, &eo8CZ)
+var sjo6f = f("limit", &iaffA, nil, nil, ki, &ejo6f)
+var s7S0W = f("rollDisposition", &iNvjx, nil, nil, ks, &e7S0W)
+var sMWOo = s(&iMWOo, &mMWOo, nil, kT, &eMWOo)
+var sHbEa = f("desiredCapacity", &iS6RY, nil, nil, ki, &eHbEa)
+var sgsCd = s(&igsCd, nil, nil, ks, &egsCd)
+var sRMFK = s(&iRMFK, &mRMFK, nil, kL, &eRMFK)
+var shMiz = f("member", &igsCd, nil, nil, ks, &ehMiz)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t43, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &iaffA, nil, &t44, ki, &eYgVK)
+var swi3p = s(&iwi3p, &mwi3p, nil, kU, &ewi3p)
+var s2JN7 = f("fileName", &pString, nil, nil, ks, &e2JN7)
+var snqfX = f("scriptName", &pString, nil, nil, ks, &enqfX)
+var sEWqi = s(&iEWqi, &mEWqi, nil, kT, &eEWqi)
+var shtoH = f("stepNumber", &iaffA, nil, nil, ki, &ehtoH)
+var sLcVe = f("stepName", &pString, nil, nil, ks, &eLcVe)
+var sndwr = f("procStepNumber", &iaffA, nil, nil, ki, &endwr)
+var sLWi2 = f("procStepName", &pString, nil, nil, ks, &eLWi2)
+var sucO3 = f("stepCondCode", &pString, nil, nil, ks, &eucO3)
+var sE6X8 = f("stepRestartable", &iQ92R, nil, nil, kz, &eE6X8)
+var sh01b = f("stepCheckpoint", &iaffA, nil, nil, ki, &eh01b)
+var scrpJ = f("stepCheckpointStatus", &pString, nil, nil, ks, &ecrpJ)
+var sdUQS = f("stepCheckpointTime", &inIVj, nil, nil, kt, &edUQS)
+var sEIv4 = s(&iEIv4, &mEIv4, nil, kT, &eEIv4)
+var sJCTT = f("fromStep", &pString, nil, nil, ks, &eJCTT)
+var s3AE7 = f("fromProcStep", &pString, nil, nil, ks, &e3AE7)
+var sS8pH = f("toStep", &pString, nil, nil, ks, &eS8pH)
+var sF6Zq = f("toProcStep", &pString, nil, nil, ks, &eF6Zq)
+var sbZ5b = f("stepCheckpoint", &iaffA, nil, nil, ki, &ebZ5b)
+var sdS1P = f("skip", &iQ92R, nil, nil, kz, &edS1P)
+var sB9xG = s(&iB9xG, nil, nil, ks, &eB9xG)
+var s6FH5 = s(&i6FH5, nil, nil, ks, &e6FH5)
+var sqvir = s(&iqvir, &mqvir, nil, kL, &eqvir)
+var sDu4y = f("member", &iVpA2, &mVpA2, nil, kT, &eDu4y)
+var sVpA2 = s(&iVpA2, &mVpA2, nil, kT, &eVpA2)
+var sU1BX = f("logType", &iH4vQ, nil, nil, ks, &eU1BX)
+var s2ngi = f("logGroupName", &i6FH5, nil, nil, ks, &e2ngi)
+var sFmG4 = s(&iFmG4, &mFmG4, nil, kT, &eFmG4)
+var s7NQZ = f("startTime", &inIVj, nil, nil, kt, &e7NQZ)
+var sdnlf = f("endTime", &inIVj, nil, nil, kt, &ednlf)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sDJfK = s(&iDJfK, nil, nil, ks, &eDJfK)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sfEwl = s(&ifEwl, &mfEwl, nil, kT, &efEwl)
+var sz46n = f("schedule", &iFmG4, &mFmG4, nil, kT, &ez46n)
+var szHsw = f("engineVersion", &pString, nil, nil, ks, &ezHsw)
+var s9unK = s(&i9unK, &m9unK, nil, kT, &e9unK)
+var sN8Pj = f("format", &pString, nil, nil, ks, &eN8Pj)
+var sb0gu = f("encoding", &pString, nil, nil, ks, &eb0gu)
+var snatQ = f("memberFileExtensions", &iHwgv, &mHwgv, nil, kL, &enatQ)
+var suVUH = s(&iuVUH, &muVUH, nil, kT, &euVUH)
+var slHbp = f("format", &pString, nil, nil, ks, &elHbp)
+var sXjEK = f("encoding", &pString, nil, nil, ks, &eXjEK)
+var sP09i = s(&iP09i, &mP09i, nil, kL, &eP09i)
+var smYz9 = f("member", &iaffA, nil, nil, ki, &emYz9)
+var sdXIb = s(&idXIb, &mdXIb, nil, kT, &edXIb)
+var sQnAZ = f("name", &pString, nil, nil, ks, &eQnAZ)
+var s120m = f("offset", &iaffA, nil, nil, ki, &e120m)
+var s8t8c = f("length", &iaffA, nil, nil, ki, &e8t8c)
+var sOHN5 = s(&iOHN5, &mOHN5, nil, kT, &eOHN5)
+var sbhZM = f("format", &pString, nil, nil, ks, &ebhZM)
+var svHxc = f("encoding", &pString, nil, nil, ks, &evHxc)
+var sWcOe = s(&iWcOe, &mWcOe, nil, kT, &eWcOe)
+var s0nLm = f("format", &pString, nil, nil, ks, &e0nLm)
+var sqPo8 = f("encoding", &pString, nil, nil, ks, &eqPo8)
+var sBT6O = s(&iBT6O, &mBT6O, nil, kT, &eBT6O)
+var sjei5 = f("min", &iaffA, nil, nil, ki, &ejei5)
+var sBbEC = f("max", &iaffA, nil, nil, ki, &eBbEC)
+var svunP = s(&ivunP, &mvunP, &t45, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var sHEds = s(&iHEds, &mHEds, nil, kT, &eHEds)
+var sj5hW = f("executionId", &igsCd, nil, nil, ks, &ej5hW)
+var sWAiE = f("jobStepRestartMarker", &iEIv4, &mEIv4, nil, kT, &eWAiE)
+var s4Jl2 = s(&i4Jl2, &m4Jl2, nil, kT, &e4Jl2)
+var szP9S = f("bucket", &pString, nil, nil, ks, &ezP9S)
+var sdmGZ = f("keyPrefix", &pString, nil, nil, ks, &edmGZ)
+var sc5ST = f("identifier", &iwi3p, &mwi3p, nil, kU, &ec5ST)
+var sDuMX = s(&iDuMX, &mDuMX, nil, kT, &eDuMX)
+var sMw6v = f("scriptName", &pString, nil, nil, ks, &eMw6v)
+var s3qaI = s(&i3qaI, &m3qaI, nil, kT, &e3qaI)
+var s5ccm = f("scriptName", &pString, nil, nil, ks, &e5ccm)
+var s0a0b = s(&i0a0b, &m0a0b, &t46, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var sywKk = s(&iywKk, &mywKk, &t47, kT, &eywKk)
+var slNco = f("message", &pString, nil, nil, ks, &elNco)
+var stZrR = s(&itZrR, &mtZrR, nil, kU, &etZrR)
+var sU6He = f("efs", &iUqqU, &mUqqU, nil, kT, &eU6He)
+var smND7 = f("fsx", &iqXGo, &mqXGo, nil, kT, &emND7)
+var slKpK = s(&ilKpK, &mlKpK, nil, kL, &elKpK)
+var s7Cvp = f("member", &itZrR, &mtZrR, nil, kU, &e7Cvp)
+var sf7Yx = s(&if7Yx, nil, nil, ks, &ef7Yx)
+var sH4vQ = s(&iH4vQ, nil, nil, ks, &eH4vQ)
+var sSWT1 = s(&iSWT1, nil, nil, ks, &eSWT1)
+var s2u41 = s(&i2u41, nil, nil, ks, &e2u41)
+var sHwgv = s(&iHwgv, &mHwgv, nil, kL, &eHwgv)
+var sLa0O = f("member", &iH4vQ, nil, nil, ks, &eLa0O)
+var sNvjx = s(&iNvjx, nil, nil, ks, &eNvjx)
+var sAxCA = s(&iAxCA, &mAxCA, nil, kL, &eAxCA)
+var stGfb = f("member", &iNvjx, nil, nil, ks, &etGfb)
+var ssjrt = s(&isjrt, nil, nil, ks, &esjrt)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t48, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &pString, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &iaffA, nil, &t44, ki, &ezMF9)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sOfYK = s(&iOfYK, &mOfYK, &t49, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iRTRn, nil, nil, ks, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sRTRn = s(&iRTRn, nil, nil, ks, &eRTRn)
+var so6Dg = s(&io6Dg, nil, nil, ki, &eo6Dg)
+var sTYdM = s(&iTYdM, &mTYdM, nil, kT, &eTYdM)
+var ssada = f("format", &pString, nil, nil, ks, &esada)
+var s8cJX = f("encoding", &pString, nil, nil, ks, &e8cJX)
+var srqiY = f("compressed", &iQ92R, nil, nil, kz, &erqiY)
+var sPIGr = f("primaryKey", &idXIb, &mdXIb, nil, kT, &ePIGr)
+var soH8C = f("alternateKeys", &i1at6, &m1at6, nil, kL, &eoH8C)
+var scnvl = s(&icnvl, &mcnvl, nil, kT, &ecnvl)
+var sCcsK = f("encoding", &iH4vQ, nil, nil, ks, &eCcsK)
+var skyg4 = f("recordFormat", &iH4vQ, nil, nil, ks, &ekyg4)
+var sHVEU = f("compressed", &iQ92R, nil, nil, kz, &eHVEU)
+var sFOGm = f("cacheAtStartup", &iQ92R, nil, nil, kz, &eFOGm)
+var sy4sI = f("primaryKey", &idXIb, &mdXIb, nil, kT, &ey4sI)
+var sSB5o = f("alternateKeys", &i1at6, &m1at6, nil, kL, &eSB5o)
+var saEpD = s(&iaEpD, &maEpD, nil, kT, &eaEpD)
+var sXCdR = f("applicationId", &igsCd, nil, &t50, ks, &eXCdR)
+var sM7bD = f("executionId", &igsCd, nil, &t50, ks, &eM7bD)
+var sc4Rh = f("authSecretsManagerArn", &idbeP, nil, nil, ks, &ec4Rh)
+var sX6GI = s(&iX6GI, nil, nil, kT, &eX6GI)
+var sxtqj = s(&ixtqj, &mxtqj, nil, kT, &extqj)
+var sWN0f = f("name", &iZYsv, nil, nil, ks, &eWN0f)
+var sph11 = f("description", &iRNTb, nil, nil, ks, &eph11)
+var sjclD = f("engineType", &incqO, nil, nil, ks, &ejclD)
+var slQPH = f("definition", &iHrpK, &mHrpK, nil, kU, &elQPH)
+var sWj5J = f("tags", &i3suJ, &m3suJ, nil, kM, &eWj5J)
+var sshiD = f("clientToken", &iMQq9, nil, nil, ks, &eshiD)
+var slT1l = f("kmsKeyId", &pString, nil, nil, ks, &elT1l)
+var sxlqI = f("roleArn", &ic9eP, nil, nil, ks, &exlqI)
+var sRjpK = s(&iRjpK, &mRjpK, nil, kT, &eRjpK)
+var sCrOY = f("applicationArn", &ic9eP, nil, nil, ks, &eCrOY)
+var shhr0 = f("applicationId", &igsCd, nil, nil, ks, &ehhr0)
+var sMT0V = f("applicationVersion", &io6Dg, nil, nil, ki, &eMT0V)
+var sgCmA = s(&igCmA, &mgCmA, nil, kT, &egCmA)
+var sBptv = f("applicationId", &igsCd, nil, &t50, ks, &eBptv)
+var sRD7P = f("exportConfig", &iADMb, &mADMb, nil, kU, &eRD7P)
+var s37QA = f("clientToken", &iMQq9, nil, nil, ks, &e37QA)
+var s67pm = f("kmsKeyId", &iB9xG, nil, nil, ks, &e67pm)
+var sGTra = s(&iGTra, &mGTra, nil, kT, &eGTra)
+var sHzTT = f("taskId", &igsCd, nil, nil, ks, &eHzTT)
+var sdkUQ = s(&idkUQ, &mdkUQ, nil, kT, &edkUQ)
+var sHaZS = f("applicationId", &igsCd, nil, &t50, ks, &eHaZS)
+var sraMr = f("importConfig", &iMUhJ, &mMUhJ, nil, kU, &eraMr)
+var sOGBa = f("clientToken", &iMQq9, nil, nil, ks, &eOGBa)
+var sRuj1 = s(&iRuj1, &mRuj1, nil, kT, &eRuj1)
+var sdjen = f("taskId", &igsCd, nil, nil, ks, &edjen)
+var syzqx = s(&iyzqx, &myzqx, nil, kT, &eyzqx)
+var sW68s = f("environmentId", &igsCd, nil, nil, ks, &eW68s)
+var szORC = f("applicationId", &igsCd, nil, &t50, ks, &ezORC)
+var sM3Gb = f("applicationVersion", &io6Dg, nil, nil, ki, &eM3Gb)
+var swIoL = f("clientToken", &iMQq9, nil, nil, ks, &ewIoL)
+var s91e5 = s(&i91e5, &m91e5, nil, kT, &e91e5)
+var sa4Hn = f("deploymentId", &igsCd, nil, nil, ks, &ea4Hn)
+var s2igb = s(&i2igb, &m2igb, nil, kT, &e2igb)
+var sFb5L = f("name", &iZYsv, nil, nil, ks, &eFb5L)
+var sHhuh = f("instanceType", &iH4vQ, nil, nil, ks, &eHhuh)
+var sOV6Y = f("description", &iRNTb, nil, nil, ks, &eOV6Y)
+var sBCkJ = f("engineType", &incqO, nil, nil, ks, &eBCkJ)
+var sPE1p = f("engineVersion", &i5lJn, nil, nil, ks, &ePE1p)
+var ssQn3 = f("subnetIds", &iAxCA, &mAxCA, nil, kL, &esQn3)
+var sOANw = f("securityGroupIds", &iAxCA, &mAxCA, nil, kL, &eOANw)
+var sFco5 = f("storageConfigurations", &ilKpK, &mlKpK, nil, kL, &eFco5)
+var sK6EJ = f("publiclyAccessible", &iQ92R, nil, nil, kz, &eK6EJ)
+var swFnE = f("highAvailabilityConfig", &iMWOo, &mMWOo, nil, kT, &ewFnE)
+var sZ8az = f("tags", &i3suJ, &m3suJ, nil, kM, &eZ8az)
+var seYrF = f("preferredMaintenanceWindow", &iNvjx, nil, nil, ks, &eeYrF)
+var sGbno = f("networkType", &iDJfK, nil, nil, ks, &eGbno)
+var srFrm = f("clientToken", &iMQq9, nil, nil, ks, &erFrm)
+var swbjv = f("kmsKeyId", &pString, nil, nil, ks, &ewbjv)
+var sHWKI = s(&iHWKI, &mHWKI, nil, kT, &eHWKI)
+var siLFI = f("environmentId", &igsCd, nil, nil, ks, &eiLFI)
+var s4qA7 = s(&i4qA7, &m4qA7, nil, kT, &e4qA7)
+var snTNF = f("applicationId", &igsCd, nil, &t50, ks, &enTNF)
+var szJBg = f("environmentId", &igsCd, nil, &t50, ks, &ezJBg)
+var sWR1x = s(&iWR1x, nil, nil, kT, &eWR1x)
+var sU60K = s(&iU60K, &mU60K, nil, kT, &eU60K)
+var svOfz = f("applicationId", &igsCd, nil, &t50, ks, &evOfz)
+var shn6N = s(&ihn6N, nil, nil, kT, &ehn6N)
+var sNATt = s(&iNATt, &mNATt, nil, kT, &eNATt)
+var sx0pP = f("environmentId", &igsCd, nil, &t50, ks, &ex0pP)
+var srT1t = s(&irT1t, nil, nil, kT, &erT1t)
+var sOhYn = s(&iOhYn, &mOhYn, nil, kT, &eOhYn)
+var sfhA1 = f("applicationId", &igsCd, nil, &t50, ks, &efhA1)
+var szCWs = s(&izCWs, &mzCWs, nil, kT, &ezCWs)
+var sb64G = f("name", &iZYsv, nil, nil, ks, &eb64G)
+var sQIvu = f("description", &iRNTb, nil, nil, ks, &eQIvu)
+var sfGtm = f("applicationId", &igsCd, nil, nil, ks, &efGtm)
+var s4zzW = f("applicationArn", &ic9eP, nil, nil, ks, &e4zzW)
+var sPXjt = f("status", &izr0T, nil, nil, ks, &ePXjt)
+var sKm8K = f("latestVersion", &iMlvh, &mMlvh, nil, kT, &eKm8K)
+var sL2SP = f("deployedVersion", &iadkr, &madkr, nil, kT, &eL2SP)
+var sy8EX = f("engineType", &incqO, nil, nil, ks, &ey8EX)
+var sJ9pI = f("logGroups", &iqvir, &mqvir, nil, kL, &eJ9pI)
+var sY9Fm = f("creationTime", &inIVj, nil, nil, kt, &eY9Fm)
+var sc2df = f("lastStartTime", &inIVj, nil, nil, kt, &ec2df)
+var sTbd6 = f("tags", &i3suJ, &m3suJ, nil, kM, &eTbd6)
+var stdl4 = f("environmentId", &igsCd, nil, nil, ks, &etdl4)
+var s8OMu = f("targetGroupArns", &iz0F0, &mz0F0, nil, kL, &e8OMu)
+var sj1nW = f("listenerArns", &iz0F0, &mz0F0, nil, kL, &ej1nW)
+var sTNdE = f("listenerPorts", &iP09i, &mP09i, nil, kL, &eTNdE)
+var sKAaZ = f("loadBalancerDnsName", &if7Yx, nil, nil, ks, &eKAaZ)
+var s73zH = f("statusReason", &pString, nil, nil, ks, &e73zH)
+var sNCWL = f("kmsKeyId", &pString, nil, nil, ks, &eNCWL)
+var sDT43 = f("roleArn", &ic9eP, nil, nil, ks, &eDT43)
+var syXnG = s(&iyXnG, &myXnG, nil, kT, &eyXnG)
+var sy23V = f("applicationId", &igsCd, nil, &t50, ks, &ey23V)
+var s9Js9 = f("applicationVersion", &io6Dg, nil, &t50, ki, &e9Js9)
+var sulYx = s(&iulYx, &mulYx, nil, kT, &eulYx)
+var st2sL = f("name", &iZYsv, nil, nil, ks, &et2sL)
+var sGI4P = f("applicationVersion", &io6Dg, nil, nil, ki, &eGI4P)
+var sEsDc = f("description", &iRNTb, nil, nil, ks, &eEsDc)
+var scCCd = f("definitionContent", &isjrt, nil, nil, ks, &ecCCd)
+var sWD1j = f("status", &iGop9, nil, nil, ks, &eWD1j)
+var sVOxm = f("creationTime", &inIVj, nil, nil, kt, &eVOxm)
+var sKguE = f("statusReason", &pString, nil, nil, ks, &eKguE)
+var sXcSL = s(&iXcSL, &mXcSL, nil, kT, &eXcSL)
+var sReFG = f("applicationId", &igsCd, nil, &t50, ks, &eReFG)
+var sAg4v = f("executionId", &igsCd, nil, &t50, ks, &eAg4v)
+var s3cfX = s(&i3cfX, &m3cfX, nil, kT, &e3cfX)
+var sdFSJ = f("executionId", &igsCd, nil, nil, ks, &edFSJ)
+var sgyeb = f("applicationId", &igsCd, nil, nil, ks, &egyeb)
+var sBS9X = f("jobId", &if7Yx, nil, nil, ks, &eBS9X)
+var sbgJF = f("jobName", &if7Yx, nil, nil, ks, &ebgJF)
+var sfh7f = f("jobUser", &if7Yx, nil, nil, ks, &efh7f)
+var sI9IJ = f("jobType", &i9KDm, nil, nil, ks, &eI9IJ)
+var sUplj = f("status", &iVxAT, nil, nil, ks, &eUplj)
+var sf0KB = f("startTime", &inIVj, nil, nil, kt, &ef0KB)
+var sCtj3 = f("endTime", &inIVj, nil, nil, kt, &eCtj3)
+var sZRD1 = f("statusReason", &pString, nil, nil, ks, &eZRD1)
+var sESXB = f("returnCode", &pString, nil, nil, ks, &eESXB)
+var sMr9D = f("batchJobIdentifier", &iBNO4, &mBNO4, nil, kU, &eMr9D)
+var svfp4 = f("jobStepRestartMarker", &iEIv4, &mEIv4, nil, kT, &evfp4)
+var sS7DD = s(&iS7DD, &mS7DD, nil, kT, &eS7DD)
+var svdST = f("applicationId", &igsCd, nil, &t50, ks, &evdST)
+var s2UYY = f("dataSetName", &iSWT1, nil, &t50, ks, &e2UYY)
+var s3133 = s(&i3133, &m3133, nil, kT, &e3133)
+var s7ket = f("dataSetName", &iSWT1, nil, nil, ks, &e7ket)
+var srueh = f("dataSetOrg", &i22jf, &m22jf, nil, kU, &erueh)
+var s38um = f("recordLength", &iaffA, nil, nil, ki, &e38um)
+var sN4iR = f("location", &i2u41, nil, nil, ks, &eN4iR)
+var suRZf = f("blocksize", &iaffA, nil, nil, ki, &euRZf)
+var sXQKr = f("creationTime", &inIVj, nil, nil, kt, &eXQKr)
+var sop5b = f("lastUpdatedTime", &inIVj, nil, nil, kt, &eop5b)
+var sMjj7 = f("lastReferencedTime", &inIVj, nil, nil, kt, &eMjj7)
+var ssJaV = f("fileSize", &pLong, nil, nil, kl, &esJaV)
+var sBdoP = s(&iBdoP, &mBdoP, nil, kT, &eBdoP)
+var s9KII = f("applicationId", &igsCd, nil, &t50, ks, &e9KII)
+var sGtVc = f("taskId", &igsCd, nil, &t50, ks, &eGtVc)
+var sAUXB = s(&iAUXB, &mAUXB, nil, kT, &eAUXB)
+var sf4MN = f("taskId", &igsCd, nil, nil, ks, &ef4MN)
+var snRy8 = f("status", &iPHYL, nil, nil, ks, &enRy8)
+var sB9xB = f("summary", &iEC7E, &mEC7E, nil, kT, &eB9xB)
+var sPvhG = f("statusReason", &pString, nil, nil, ks, &ePvhG)
+var sAsKb = f("kmsKeyArn", &pString, nil, nil, ks, &eAsKb)
+var sYVud = s(&iYVud, &mYVud, nil, kT, &eYVud)
+var syHqr = f("applicationId", &igsCd, nil, &t50, ks, &eyHqr)
+var skpSw = f("taskId", &igsCd, nil, &t50, ks, &ekpSw)
+var sabzT = s(&iabzT, &mabzT, nil, kT, &eabzT)
+var sUIQ6 = f("taskId", &igsCd, nil, nil, ks, &eUIQ6)
+var sXmex = f("status", &iPHYL, nil, nil, ks, &eXmex)
+var sFo62 = f("summary", &iJ5ww, &mJ5ww, nil, kT, &eFo62)
+var sdSZ5 = s(&idSZ5, &mdSZ5, nil, kT, &edSZ5)
+var sQB1T = f("deploymentId", &igsCd, nil, &t50, ks, &eQB1T)
+var spedi = f("applicationId", &igsCd, nil, &t50, ks, &epedi)
+var sDJwN = s(&iDJwN, &mDJwN, nil, kT, &eDJwN)
+var sEYqW = f("deploymentId", &igsCd, nil, nil, ks, &eEYqW)
+var sLOXl = f("applicationId", &igsCd, nil, nil, ks, &eLOXl)
+var sfHCm = f("environmentId", &igsCd, nil, nil, ks, &efHCm)
+var sNpti = f("applicationVersion", &io6Dg, nil, nil, ki, &eNpti)
+var s3FZH = f("status", &i1CWT, nil, nil, ks, &e3FZH)
+var sterg = f("creationTime", &inIVj, nil, nil, kt, &eterg)
+var ssRDk = f("statusReason", &pString, nil, nil, ks, &esRDk)
+var s2a79 = s(&i2a79, &m2a79, nil, kT, &e2a79)
+var sueIO = f("environmentId", &igsCd, nil, &t50, ks, &eueIO)
+var sPjle = s(&iPjle, &mPjle, nil, kT, &ePjle)
+var s4QHe = f("name", &iZYsv, nil, nil, ks, &e4QHe)
+var sqm7a = f("description", &iRNTb, nil, nil, ks, &eqm7a)
+var sJaww = f("environmentArn", &ic9eP, nil, nil, ks, &eJaww)
+var sbiZv = f("environmentId", &igsCd, nil, nil, ks, &ebiZv)
+var s8qSb = f("instanceType", &iH4vQ, nil, nil, ks, &e8qSb)
+var sZhgr = f("status", &iiFLe, nil, nil, ks, &eZhgr)
+var sIpwm = f("engineType", &incqO, nil, nil, ks, &eIpwm)
+var srKkx = f("engineVersion", &i5lJn, nil, nil, ks, &erKkx)
+var sl1M8 = f("vpcId", &iNvjx, nil, nil, ks, &el1M8)
+var sGovj = f("subnetIds", &iAxCA, &mAxCA, nil, kL, &eGovj)
+var sKiTN = f("securityGroupIds", &iAxCA, &mAxCA, nil, kL, &eKiTN)
+var sqGvh = f("creationTime", &inIVj, nil, nil, kt, &eqGvh)
+var sWppA = f("storageConfigurations", &ilKpK, &mlKpK, nil, kL, &eWppA)
+var swBfN = f("tags", &i3suJ, &m3suJ, nil, kM, &ewBfN)
+var s1yM3 = f("highAvailabilityConfig", &iMWOo, &mMWOo, nil, kT, &e1yM3)
+var shXaD = f("publiclyAccessible", &iQ92R, nil, nil, kz, &ehXaD)
+var sseRm = f("actualCapacity", &iS6RY, nil, nil, ki, &eseRm)
+var sIu1j = f("loadBalancerArn", &pString, nil, nil, ks, &eIu1j)
+var sLZNw = f("statusReason", &pString, nil, nil, ks, &eLZNw)
+var szAyv = f("preferredMaintenanceWindow", &iNvjx, nil, nil, ks, &ezAyv)
+var sy0om = f("pendingMaintenance", &ifEwl, &mfEwl, nil, kT, &ey0om)
+var sWMpP = f("kmsKeyId", &pString, nil, nil, ks, &eWMpP)
+var sYUOu = f("networkType", &iDJfK, nil, nil, ks, &eYUOu)
+var s8dgT = s(&i8dgT, &m8dgT, nil, kT, &e8dgT)
+var srQgO = f("signedBiUrl", &pString, nil, nil, ks, &erQgO)
+var slCNQ = s(&ilCNQ, &mlCNQ, nil, kT, &elCNQ)
+var sIrVy = f("nextToken", &iEW8R, nil, &t51, ks, &eIrVy)
+var stAs7 = f("maxResults", &iXYwW, nil, &t52, ki, &etAs7)
+var sx0pV = f("names", &ifDyK, &mfDyK, &t53, kL, &ex0pV)
+var sL3RP = f("environmentId", &igsCd, nil, &t54, ks, &eL3RP)
+var sm9f6 = s(&im9f6, &mm9f6, nil, kT, &em9f6)
+var sDqre = f("applications", &iUavB, &mUavB, nil, kL, &eDqre)
+var sdl0T = f("nextToken", &iEW8R, nil, nil, ks, &edl0T)
+var sSAeg = s(&iSAeg, &mSAeg, nil, kT, &eSAeg)
+var sRyC8 = f("nextToken", &iEW8R, nil, &t51, ks, &eRyC8)
+var sdJln = f("maxResults", &iXYwW, nil, &t52, ki, &edJln)
+var sUgeJ = f("applicationId", &igsCd, nil, &t50, ks, &eUgeJ)
+var sBWll = s(&iBWll, &mBWll, nil, kT, &eBWll)
+var swQ8O = f("applicationVersions", &i3xpJ, &m3xpJ, nil, kL, &ewQ8O)
+var sGMIM = f("nextToken", &iEW8R, nil, nil, ks, &eGMIM)
+var sk8QT = s(&ik8QT, &mk8QT, nil, kT, &ek8QT)
+var sXFf5 = f("nextToken", &iEW8R, nil, &t51, ks, &eXFf5)
+var sr7fk = f("maxResults", &iXYwW, nil, &t52, ki, &er7fk)
+var srEBi = f("applicationId", &igsCd, nil, &t50, ks, &erEBi)
+var sfuT3 = f("prefix", &pString, nil, &t55, ks, &efuT3)
+var snLnl = s(&inLnl, &mnLnl, nil, kT, &enLnl)
+var sBtOR = f("batchJobDefinitions", &iA4l4, &mA4l4, nil, kL, &eBtOR)
+var svB3j = f("nextToken", &iEW8R, nil, nil, ks, &evB3j)
+var skjOo = s(&ikjOo, &mkjOo, nil, kT, &ekjOo)
+var scZz2 = f("nextToken", &iEW8R, nil, &t51, ks, &ecZz2)
+var stf8A = f("maxResults", &iXYwW, nil, &t52, ki, &etf8A)
+var sJYCW = f("applicationId", &igsCd, nil, &t50, ks, &eJYCW)
+var svxLa = f("executionIds", &iRMFK, &mRMFK, &t56, kL, &evxLa)
+var sWUpX = f("jobName", &if7Yx, nil, &t57, ks, &eWUpX)
+var sTWeE = f("status", &iVxAT, nil, &t58, ks, &eTWeE)
+var sSA0x = f("startedAfter", &inIVj, nil, &t59, kt, &eSA0x)
+var ssHj6 = f("startedBefore", &inIVj, nil, &t60, kt, &esHj6)
+var sXNkH = s(&iXNkH, &mXNkH, nil, kT, &eXNkH)
+var sJgO2 = f("batchJobExecutions", &ifEvj, &mfEvj, nil, kL, &eJgO2)
+var sEjgc = f("nextToken", &iEW8R, nil, nil, ks, &eEjgc)
+var sGAym = s(&iGAym, &mGAym, nil, kT, &eGAym)
+var sU9aF = f("applicationId", &igsCd, nil, &t50, ks, &eU9aF)
+var seW1d = f("executionId", &igsCd, nil, &t50, ks, &eeW1d)
+var saxwi = f("authSecretsManagerArn", &idbeP, nil, &t61, ks, &eaxwi)
+var sA0zn = s(&iA0zn, &mA0zn, nil, kT, &eA0zn)
+var sWJUe = f("batchJobSteps", &iFAjA, &mFAjA, nil, kL, &eWJUe)
+var sz2x2 = s(&iz2x2, &mz2x2, nil, kT, &ez2x2)
+var syecC = f("nextToken", &iEW8R, nil, &t51, ks, &eyecC)
+var sAlao = f("maxResults", &iXYwW, nil, &t52, ki, &eAlao)
+var s8jbv = f("applicationId", &igsCd, nil, &t50, ks, &e8jbv)
+var sK0Vz = s(&iK0Vz, &mK0Vz, nil, kT, &eK0Vz)
+var svken = f("dataSetExportTasks", &iBIgJ, &mBIgJ, nil, kL, &evken)
+var ssVA5 = f("nextToken", &iEW8R, nil, nil, ks, &esVA5)
+var sXkMa = s(&iXkMa, &mXkMa, nil, kT, &eXkMa)
+var sSkLE = f("nextToken", &iEW8R, nil, &t51, ks, &eSkLE)
+var sixZj = f("maxResults", &iXYwW, nil, &t52, ki, &eixZj)
+var s5oP1 = f("applicationId", &igsCd, nil, &t50, ks, &e5oP1)
+var svAs5 = s(&ivAs5, &mvAs5, nil, kT, &evAs5)
+var sIdJC = f("dataSetImportTasks", &iqEx0, &mqEx0, nil, kL, &eIdJC)
+var sssLq = f("nextToken", &iEW8R, nil, nil, ks, &essLq)
+var sK3sB = s(&iK3sB, &mK3sB, nil, kT, &eK3sB)
+var sC7ie = f("applicationId", &igsCd, nil, &t50, ks, &eC7ie)
+var sOPVf = f("nextToken", &iEW8R, nil, &t51, ks, &eOPVf)
+var sfTvZ = f("maxResults", &iXYwW, nil, &t52, ki, &efTvZ)
+var sWj97 = f("prefix", &iSWT1, nil, &t55, ks, &eWj97)
+var saO7s = f("nameFilter", &iSWT1, nil, &t62, ks, &eaO7s)
+var sH9J6 = s(&iH9J6, &mH9J6, nil, kT, &eH9J6)
+var snPbG = f("dataSets", &iZAxD, &mZAxD, nil, kL, &enPbG)
+var spvCO = f("nextToken", &iEW8R, nil, nil, ks, &epvCO)
+var sdNtZ = s(&idNtZ, &mdNtZ, nil, kT, &edNtZ)
+var sm7bz = f("nextToken", &iEW8R, nil, &t51, ks, &em7bz)
+var szkbN = f("maxResults", &iXYwW, nil, &t52, ki, &ezkbN)
+var s37co = f("applicationId", &igsCd, nil, &t50, ks, &e37co)
+var sdZeC = s(&idZeC, &mdZeC, nil, kT, &edZeC)
+var sBeIl = f("deployments", &inttY, &mnttY, nil, kL, &eBeIl)
+var sR6SE = f("nextToken", &iEW8R, nil, nil, ks, &eR6SE)
+var sT5sB = s(&iT5sB, &mT5sB, nil, kT, &eT5sB)
+var sEXz8 = f("engineType", &incqO, nil, &t63, ks, &eEXz8)
+var saJ55 = f("nextToken", &iEW8R, nil, &t51, ks, &eaJ55)
+var s0HN0 = f("maxResults", &iXYwW, nil, &t52, ki, &e0HN0)
+var sR8nD = s(&iR8nD, &mR8nD, nil, kT, &eR8nD)
+var s0YT5 = f("engineVersions", &iSVyf, &mSVyf, nil, kL, &e0YT5)
+var sgT6M = f("nextToken", &iEW8R, nil, nil, ks, &egT6M)
+var snBNF = s(&inBNF, &mnBNF, nil, kT, &enBNF)
+var sZV8U = f("nextToken", &iEW8R, nil, &t51, ks, &eZV8U)
+var sOd5S = f("maxResults", &iXYwW, nil, &t52, ki, &eOd5S)
+var slMXt = f("names", &ifDyK, &mfDyK, &t53, kL, &elMXt)
+var sJe1A = f("engineType", &incqO, nil, &t63, ks, &eJe1A)
+var sIC2g = s(&iIC2g, &mIC2g, nil, kT, &eIC2g)
+var soAlg = f("environments", &ihVGe, &mhVGe, nil, kL, &eoAlg)
+var s9qHO = f("nextToken", &iEW8R, nil, nil, ks, &e9qHO)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ic9eP, nil, &t50, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var s8wGq = s(&i8wGq, &m8wGq, nil, kT, &e8wGq)
+var sbcUz = f("applicationId", &igsCd, nil, &t50, ks, &ebcUz)
+var sn6Zq = s(&in6Zq, nil, nil, kT, &en6Zq)
+var sN1Xh = s(&iN1Xh, &mN1Xh, nil, kT, &eN1Xh)
+var sd7Yx = f("applicationId", &igsCd, nil, &t50, ks, &ed7Yx)
+var sCkJx = f("batchJobIdentifier", &iBNO4, &mBNO4, nil, kU, &eCkJx)
+var sYIY5 = f("jobParams", &i42KH, &m42KH, nil, kM, &eYIY5)
+var sMC3n = f("authSecretsManagerArn", &idbeP, nil, nil, ks, &eMC3n)
+var sAVTP = s(&iAVTP, &mAVTP, nil, kT, &eAVTP)
+var s1R7A = f("executionId", &igsCd, nil, nil, ks, &e1R7A)
+var sA1qs = s(&iA1qs, &mA1qs, nil, kT, &eA1qs)
+var shQL6 = f("applicationId", &igsCd, nil, &t50, ks, &ehQL6)
+var ssmdU = f("forceStop", &iQ92R, nil, nil, kz, &esmdU)
+var sXo0l = s(&iXo0l, nil, nil, kT, &eXo0l)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ic9eP, nil, &t50, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ic9eP, nil, &t50, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t64, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sS3Ed = s(&iS3Ed, &mS3Ed, nil, kT, &eS3Ed)
+var swZlE = f("applicationId", &igsCd, nil, &t50, ks, &ewZlE)
+var sdofH = f("description", &iRNTb, nil, nil, ks, &edofH)
+var sdzzQ = f("currentApplicationVersion", &io6Dg, nil, nil, ki, &edzzQ)
+var sNuPb = f("definition", &iHrpK, &mHrpK, nil, kU, &eNuPb)
+var s2lom = s(&i2lom, &m2lom, nil, kT, &e2lom)
+var sVA8V = f("applicationVersion", &io6Dg, nil, nil, ki, &eVA8V)
+var siNsE = s(&iiNsE, &miNsE, nil, kT, &eiNsE)
+var sIyr3 = f("environmentId", &igsCd, nil, &t50, ks, &eIyr3)
+var sbMa2 = f("desiredCapacity", &iS6RY, nil, nil, ki, &ebMa2)
+var sHDom = f("instanceType", &iH4vQ, nil, nil, ks, &eHDom)
+var so0Db = f("engineVersion", &i5lJn, nil, nil, ks, &eo0Db)
+var sSLdc = f("preferredMaintenanceWindow", &pString, nil, nil, ks, &eSLdc)
+var sG9T5 = f("applyDuringMaintenanceWindow", &iQ92R, nil, nil, kz, &eG9T5)
+var smLsn = f("forceUpdate", &iQ92R, nil, nil, kz, &emLsn)
+var sr3d0 = s(&ir3d0, &mr3d0, nil, kT, &er3d0)
+var sYgXd = f("environmentId", &igsCd, nil, nil, ks, &eYgXd)
+
+var CancelBatchJobExecution = &sK2Cw
+
+var CreateApplication = &s3gdN
+
+var CreateDataSetExportTask = &s28Ka
+
+var CreateDataSetImportTask = &s5Nyn
+
+var CreateDeployment = &sDay4
+
+var CreateEnvironment = &srm17
+
+var DeleteApplication = &sE6nC
+
+var DeleteApplicationFromEnvironment = &sGIJm
+
+var DeleteEnvironment = &s6PRf
+
+var GetApplication = &s6YBE
+
+var GetApplicationVersion = &sPE5W
+
+var GetBatchJobExecution = &sFPyp
+
+var GetDataSetDetails = &sSWPF
+
+var GetDataSetExportTask = &spfJ1
+
+var GetDataSetImportTask = &s54P6
+
+var GetDeployment = &sE2Gq
+
+var GetEnvironment = &s8Qmn
+
+var GetSignedBluinsightsUrl = &sLSMv
+
+var ListApplications = &svyQH
+
+var ListApplicationVersions = &slx6n
+
+var ListBatchJobDefinitions = &shqMW
+
+var ListBatchJobExecutions = &sGk6Z
+
+var ListBatchJobRestartPoints = &sNLnR
+
+var ListDataSetExportHistory = &sqYZF
+
+var ListDataSetImportHistory = &ssBKl
+
+var ListDataSets = &scxuC
+
+var ListDeployments = &sFl4J
+
+var ListEngineVersions = &srZem
+
+var ListEnvironments = &snuhj
+
+var ListTagsForResource = &sM9Sf
+
+var StartApplication = &s38at
+
+var StartBatchJob = &sExYU
+
+var StopApplication = &sdWdD
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateApplication = &smJVB
+
+var UpdateEnvironment = &sAwjC
+
+var _AwsSupernovaControlPlaneService = &strIO
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AlternateKey = &stUUq
+var AlternateKey_name = &sP650
+var AlternateKey_offset = &sQPgt
+var AlternateKey_length = &sccOh
+var AlternateKey_allowDuplicates = &sH32M
+
+var _AlternateKeyList = &s1at6
+var _AlternateKeyList_member = &sm2Dx
+
+var _ApplicationDeploymentLifecycle = &sC85r
+
+var _ApplicationLifecycle = &szr0T
+
+var ApplicationSummary = &snnph
+var ApplicationSummary_name = &smmhK
+var ApplicationSummary_description = &sPbEZ
+var ApplicationSummary_applicationId = &srQYG
+var ApplicationSummary_applicationArn = &syaRX
+var ApplicationSummary_applicationVersion = &sYOsG
+var ApplicationSummary_status = &sdPOc
+var ApplicationSummary_engineType = &sjthu
+var ApplicationSummary_creationTime = &sdDWi
+var ApplicationSummary_environmentId = &s8f0p
+var ApplicationSummary_lastStartTime = &sSQhT
+var ApplicationSummary_versionStatus = &sKy1c
+var ApplicationSummary_deploymentStatus = &se4OF
+var ApplicationSummary_roleArn = &sbhIk
+
+var _ApplicationSummaryList = &sUavB
+var _ApplicationSummaryList_member = &sGyij
+
+var _ApplicationVersionLifecycle = &sGop9
+
+var ApplicationVersionSummary = &sMlvh
+var ApplicationVersionSummary_applicationVersion = &sFwtv
+var ApplicationVersionSummary_status = &scyuE
+var ApplicationVersionSummary_statusReason = &sfvEy
+var ApplicationVersionSummary_creationTime = &su85l
+
+var _ApplicationVersionSummaryList = &s3xpJ
+var _ApplicationVersionSummaryList_member = &s5GGw
+
+var _Arn = &sc9eP
+
+var _ArnList = &sz0F0
+var _ArnList_member = &sJcM8
+
+var _AuthSecretsManagerArn = &sdbeP
+
+var BatchJobDefinition = &scne4
+var BatchJobDefinition_fileBatchJobDefinition = &soGOg
+var BatchJobDefinition_scriptBatchJobDefinition = &sHXYd
+
+var _BatchJobDefinitions = &sA4l4
+var _BatchJobDefinitions_member = &soVqd
+
+var _BatchJobExecutionStatus = &sVxAT
+
+var BatchJobExecutionSummary = &s2czP
+var BatchJobExecutionSummary_executionId = &snB2q
+var BatchJobExecutionSummary_applicationId = &sGfzI
+var BatchJobExecutionSummary_jobId = &sWqeb
+var BatchJobExecutionSummary_jobName = &shWNt
+var BatchJobExecutionSummary_jobType = &s1MkW
+var BatchJobExecutionSummary_status = &sTEnY
+var BatchJobExecutionSummary_startTime = &sQxFZ
+var BatchJobExecutionSummary_endTime = &s6wN2
+var BatchJobExecutionSummary_returnCode = &sCzQn
+var BatchJobExecutionSummary_batchJobIdentifier = &stH6T
+
+var _BatchJobExecutionSummaryList = &sfEvj
+var _BatchJobExecutionSummaryList_member = &s7X0N
+
+var BatchJobIdentifier = &sBNO4
+var BatchJobIdentifier_fileBatchJobIdentifier = &szeO3
+var BatchJobIdentifier_scriptBatchJobIdentifier = &s6Wut
+var BatchJobIdentifier_s3BatchJobIdentifier = &sZAo7
+var BatchJobIdentifier_restartBatchJobIdentifier = &sSeVh
+
+var _BatchJobParametersMap = &s42KH
+var _BatchJobParametersMap_key = &s7HXz
+var _BatchJobParametersMap_value = &s1e6g
+
+var _BatchJobStepList = &sFAjA
+var _BatchJobStepList_member = &sAdNk
+
+var _BatchJobType = &s9KDm
+
+var _BatchParamKey = &sUTDc
+
+var _BatchParamValue = &sXbq9
+
+var _Boolean = &sQ92R
+
+var _CapacityValue = &sS6RY
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var DataSet = &sYUOm
+var DataSet_storageType = &s3OmF
+var DataSet_datasetName = &szdUn
+var DataSet_datasetOrg = &sYPvx
+var DataSet_relativePath = &sm6Id
+var DataSet_recordLength = &sVjpa
+
+var DatasetDetailOrgAttributes = &s22jf
+var DatasetDetailOrgAttributes_vsam = &sZAse
+var DatasetDetailOrgAttributes_gdg = &sbtdc
+var DatasetDetailOrgAttributes_po = &s9GrS
+var DatasetDetailOrgAttributes_ps = &sknUm
+
+var DataSetExportConfig = &sADMb
+var DataSetExportConfig_s3Location = &sL3tf
+var DataSetExportConfig_dataSets = &sIz01
+
+var DataSetExportItem = &sQRWS
+var DataSetExportItem_datasetName = &sVFDT
+var DataSetExportItem_externalLocation = &saEC7
+
+var _DataSetExportList = &sFpu8
+var _DataSetExportList_member = &sgMwe
+
+var DataSetExportSummary = &sEC7E
+var DataSetExportSummary_total = &s67Mj
+var DataSetExportSummary_succeeded = &sJ8Eb
+var DataSetExportSummary_failed = &sQ9gw
+var DataSetExportSummary_pending = &sGRUy
+var DataSetExportSummary_inProgress = &scv8E
+
+var DataSetExportTask = &shsHG
+var DataSetExportTask_taskId = &su3b7
+var DataSetExportTask_status = &siQc1
+var DataSetExportTask_summary = &se1uw
+var DataSetExportTask_statusReason = &sq1uj
+
+var _DataSetExportTaskList = &sBIgJ
+var _DataSetExportTaskList_member = &sr2Zu
+
+var DataSetImportConfig = &sMUhJ
+var DataSetImportConfig_s3Location = &sIOu6
+var DataSetImportConfig_dataSets = &sXV48
+
+var DataSetImportItem = &sbJ9F
+var DataSetImportItem_dataSet = &sCddH
+var DataSetImportItem_externalLocation = &sIGZn
+
+var _DataSetImportList = &sSd1M
+var _DataSetImportList_member = &sY2oe
+
+var DataSetImportSummary = &sJ5ww
+var DataSetImportSummary_total = &sAMsE
+var DataSetImportSummary_succeeded = &slUhw
+var DataSetImportSummary_failed = &s1S3x
+var DataSetImportSummary_pending = &szFi2
+var DataSetImportSummary_inProgress = &s12EY
+
+var DataSetImportTask = &sBip5
+var DataSetImportTask_taskId = &sTCBh
+var DataSetImportTask_status = &sUGmq
+var DataSetImportTask_summary = &sxKuu
+var DataSetImportTask_statusReason = &sfv7s
+
+var _DataSetImportTaskList = &sqEx0
+var _DataSetImportTaskList_member = &sEHCu
+
+var DatasetOrgAttributes = &slGF2
+var DatasetOrgAttributes_vsam = &s4XEf
+var DatasetOrgAttributes_gdg = &s7tBi
+var DatasetOrgAttributes_po = &sxmoX
+var DatasetOrgAttributes_ps = &s6d5c
+
+var _DataSetsSummaryList = &sZAxD
+var _DataSetsSummaryList_member = &sWCc6
+
+var DataSetSummary = &snOSM
+var DataSetSummary_dataSetName = &sQuk9
+var DataSetSummary_dataSetOrg = &sKWej
+var DataSetSummary_format = &sGiLq
+var DataSetSummary_creationTime = &sjuUl
+var DataSetSummary_lastUpdatedTime = &soswW
+var DataSetSummary_lastReferencedTime = &sK18H
+
+var _DataSetTaskLifecycle = &sPHYL
+
+var Definition = &sHrpK
+var Definition_s3Location = &srBJv
+var Definition_content = &svwej
+
+var DeployedVersionSummary = &sadkr
+var DeployedVersionSummary_applicationVersion = &snBEU
+var DeployedVersionSummary_status = &sM2Ms
+var DeployedVersionSummary_statusReason = &s5nq6
+
+var _DeploymentLifecycle = &s1CWT
+
+var _DeploymentList = &snttY
+var _DeploymentList_member = &seX9b
+
+var DeploymentSummary = &sEAG6
+var DeploymentSummary_deploymentId = &sxuUa
+var DeploymentSummary_applicationId = &ss16o
+var DeploymentSummary_environmentId = &skuqD
+var DeploymentSummary_applicationVersion = &spVUn
+var DeploymentSummary_status = &sNCB3
+var DeploymentSummary_creationTime = &sQUWM
+var DeploymentSummary_statusReason = &sTbe1
+
+var EfsStorageConfiguration = &sUqqU
+var EfsStorageConfiguration_fileSystemId = &s3t9Q
+var EfsStorageConfiguration_mountPoint = &sb1Zm
+
+var _EngineType = &sncqO
+
+var _EngineVersion = &s5lJn
+
+var EngineVersionsSummary = &so8cV
+var EngineVersionsSummary_engineType = &syJk2
+var EngineVersionsSummary_engineVersion = &s7zS4
+
+var _EngineVersionsSummaryList = &sSVyf
+var _EngineVersionsSummaryList_member = &s73Mo
+
+var _EntityDescription = &sRNTb
+
+var _EntityName = &sZYsv
+
+var _EntityNameList = &sfDyK
+var _EntityNameList_member = &suEGj
+
+var _EnvironmentLifecycle = &siFLe
+
+var EnvironmentSummary = &sh7QT
+var EnvironmentSummary_name = &sVrpp
+var EnvironmentSummary_environmentArn = &sHP90
+var EnvironmentSummary_environmentId = &sXDNX
+var EnvironmentSummary_instanceType = &sZWF3
+var EnvironmentSummary_status = &s73fl
+var EnvironmentSummary_engineType = &sFmzg
+var EnvironmentSummary_engineVersion = &si4qY
+var EnvironmentSummary_creationTime = &sZlnl
+var EnvironmentSummary_networkType = &sKQjg
+
+var _EnvironmentSummaryList = &shVGe
+var _EnvironmentSummaryList_member = &svjBI
+
+var ExecutionTimeoutException = &suICB
+var ExecutionTimeoutException_message = &somsh
+
+var ExternalLocation = &sRSGr
+var ExternalLocation_s3Location = &sEK0U
+
+var FileBatchJobDefinition = &sqMFO
+var FileBatchJobDefinition_fileName = &szsx2
+var FileBatchJobDefinition_folderPath = &sUg9X
+
+var FileBatchJobIdentifier = &sFIMk
+var FileBatchJobIdentifier_fileName = &sUYg8
+var FileBatchJobIdentifier_folderPath = &scrmZ
+
+var FsxStorageConfiguration = &sqXGo
+var FsxStorageConfiguration_fileSystemId = &sWVKw
+var FsxStorageConfiguration_mountPoint = &sFsIF
+
+var GdgAttributes = &saZVF
+var GdgAttributes_limit = &skZ3P
+var GdgAttributes_rollDisposition = &s4l6N
+
+var GdgDetailAttributes = &so8CZ
+var GdgDetailAttributes_limit = &sjo6f
+var GdgDetailAttributes_rollDisposition = &s7S0W
+
+var HighAvailabilityConfig = &sMWOo
+var HighAvailabilityConfig_desiredCapacity = &sHbEa
+
+var _Identifier = &sgsCd
+
+var _IdentifierList = &sRMFK
+var _IdentifierList_member = &shMiz
+
+var _Integer = &saffA
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var JobIdentifier = &swi3p
+var JobIdentifier_fileName = &s2JN7
+var JobIdentifier_scriptName = &snqfX
+
+var JobStep = &sEWqi
+var JobStep_stepNumber = &shtoH
+var JobStep_stepName = &sLcVe
+var JobStep_procStepNumber = &sndwr
+var JobStep_procStepName = &sLWi2
+var JobStep_stepCondCode = &sucO3
+var JobStep_stepRestartable = &sE6X8
+var JobStep_stepCheckpoint = &sh01b
+var JobStep_stepCheckpointStatus = &scrpJ
+var JobStep_stepCheckpointTime = &sdUQS
+
+var JobStepRestartMarker = &sEIv4
+var JobStepRestartMarker_fromStep = &sJCTT
+var JobStepRestartMarker_fromProcStep = &s3AE7
+var JobStepRestartMarker_toStep = &sS8pH
+var JobStepRestartMarker_toProcStep = &sF6Zq
+var JobStepRestartMarker_stepCheckpoint = &sbZ5b
+var JobStepRestartMarker_skip = &sdS1P
+
+var _KMSKeyId = &sB9xG
+
+var _LogGroupIdentifier = &s6FH5
+
+var _LogGroupSummaries = &sqvir
+var _LogGroupSummaries_member = &sDu4y
+
+var LogGroupSummary = &sVpA2
+var LogGroupSummary_logType = &sU1BX
+var LogGroupSummary_logGroupName = &s2ngi
+
+var MaintenanceSchedule = &sFmG4
+var MaintenanceSchedule_startTime = &s7NQZ
+var MaintenanceSchedule_endTime = &sdnlf
+
+var _MaxResults = &sXYwW
+
+var _NetworkType = &sDJfK
+
+var _NextToken = &sEW8R
+
+var PendingMaintenance = &sfEwl
+var PendingMaintenance_schedule = &sz46n
+var PendingMaintenance_engineVersion = &szHsw
+
+var PoAttributes = &s9unK
+var PoAttributes_format = &sN8Pj
+var PoAttributes_encoding = &sb0gu
+var PoAttributes_memberFileExtensions = &snatQ
+
+var PoDetailAttributes = &suVUH
+var PoDetailAttributes_format = &slHbp
+var PoDetailAttributes_encoding = &sXjEK
+
+var _PortList = &sP09i
+var _PortList_member = &smYz9
+
+var PrimaryKey = &sdXIb
+var PrimaryKey_name = &sQnAZ
+var PrimaryKey_offset = &s120m
+var PrimaryKey_length = &s8t8c
+
+var PsAttributes = &sOHN5
+var PsAttributes_format = &sbhZM
+var PsAttributes_encoding = &svHxc
+
+var PsDetailAttributes = &sWcOe
+var PsDetailAttributes_format = &s0nLm
+var PsDetailAttributes_encoding = &sqPo8
+
+var RecordLength = &sBT6O
+var RecordLength_min = &sjei5
+var RecordLength_max = &sBbEC
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var RestartBatchJobIdentifier = &sHEds
+var RestartBatchJobIdentifier_executionId = &sj5hW
+var RestartBatchJobIdentifier_jobStepRestartMarker = &sWAiE
+
+var S3BatchJobIdentifier = &s4Jl2
+var S3BatchJobIdentifier_bucket = &szP9S
+var S3BatchJobIdentifier_keyPrefix = &sdmGZ
+var S3BatchJobIdentifier_identifier = &sc5ST
+
+var ScriptBatchJobDefinition = &sDuMX
+var ScriptBatchJobDefinition_scriptName = &sMw6v
+
+var ScriptBatchJobIdentifier = &s3qaI
+var ScriptBatchJobIdentifier_scriptName = &s5ccm
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
+
+var StorageConfiguration = &stZrR
+var StorageConfiguration_efs = &sU6He
+var StorageConfiguration_fsx = &smND7
+
+var _StorageConfigurationList = &slKpK
+var _StorageConfigurationList_member = &s7Cvp
+
+var _String100 = &sf7Yx
+
+var _String20 = &sH4vQ
+
+var _String200 = &sSWT1
+
+var _String2000 = &s2u41
+
+var _String20List = &sHwgv
+var _String20List_member = &sLa0O
+
+var _String50 = &sNvjx
+
+var _String50List = &sAxCA
+var _String50List_member = &stGfb
+
+var _StringFree65000 = &ssjrt
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _Timestamp = &snIVj
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidationExceptionReason = &sRTRn
+
+var _Version = &so6Dg
+
+var VsamAttributes = &sTYdM
+var VsamAttributes_format = &ssada
+var VsamAttributes_encoding = &s8cJX
+var VsamAttributes_compressed = &srqiY
+var VsamAttributes_primaryKey = &sPIGr
+var VsamAttributes_alternateKeys = &soH8C
+
+var VsamDetailAttributes = &scnvl
+var VsamDetailAttributes_encoding = &sCcsK
+var VsamDetailAttributes_recordFormat = &skyg4
+var VsamDetailAttributes_compressed = &sHVEU
+var VsamDetailAttributes_cacheAtStartup = &sFOGm
+var VsamDetailAttributes_primaryKey = &sy4sI
+var VsamDetailAttributes_alternateKeys = &sSB5o
+
+var CancelBatchJobExecutionRequest = &saEpD
+var CancelBatchJobExecutionRequest_applicationId = &sXCdR
+var CancelBatchJobExecutionRequest_executionId = &sM7bD
+var CancelBatchJobExecutionRequest_authSecretsManagerArn = &sc4Rh
+
+var CancelBatchJobExecutionResponse = &sX6GI
+
+var CreateApplicationRequest = &sxtqj
+var CreateApplicationRequest_name = &sWN0f
+var CreateApplicationRequest_description = &sph11
+var CreateApplicationRequest_engineType = &sjclD
+var CreateApplicationRequest_definition = &slQPH
+var CreateApplicationRequest_tags = &sWj5J
+var CreateApplicationRequest_clientToken = &sshiD
+var CreateApplicationRequest_kmsKeyId = &slT1l
+var CreateApplicationRequest_roleArn = &sxlqI
+
+var CreateApplicationResponse = &sRjpK
+var CreateApplicationResponse_applicationArn = &sCrOY
+var CreateApplicationResponse_applicationId = &shhr0
+var CreateApplicationResponse_applicationVersion = &sMT0V
+
+var CreateDataSetExportTaskRequest = &sgCmA
+var CreateDataSetExportTaskRequest_applicationId = &sBptv
+var CreateDataSetExportTaskRequest_exportConfig = &sRD7P
+var CreateDataSetExportTaskRequest_clientToken = &s37QA
+var CreateDataSetExportTaskRequest_kmsKeyId = &s67pm
+
+var CreateDataSetExportTaskResponse = &sGTra
+var CreateDataSetExportTaskResponse_taskId = &sHzTT
+
+var CreateDataSetImportTaskRequest = &sdkUQ
+var CreateDataSetImportTaskRequest_applicationId = &sHaZS
+var CreateDataSetImportTaskRequest_importConfig = &sraMr
+var CreateDataSetImportTaskRequest_clientToken = &sOGBa
+
+var CreateDataSetImportTaskResponse = &sRuj1
+var CreateDataSetImportTaskResponse_taskId = &sdjen
+
+var CreateDeploymentRequest = &syzqx
+var CreateDeploymentRequest_environmentId = &sW68s
+var CreateDeploymentRequest_applicationId = &szORC
+var CreateDeploymentRequest_applicationVersion = &sM3Gb
+var CreateDeploymentRequest_clientToken = &swIoL
+
+var CreateDeploymentResponse = &s91e5
+var CreateDeploymentResponse_deploymentId = &sa4Hn
+
+var CreateEnvironmentRequest = &s2igb
+var CreateEnvironmentRequest_name = &sFb5L
+var CreateEnvironmentRequest_instanceType = &sHhuh
+var CreateEnvironmentRequest_description = &sOV6Y
+var CreateEnvironmentRequest_engineType = &sBCkJ
+var CreateEnvironmentRequest_engineVersion = &sPE1p
+var CreateEnvironmentRequest_subnetIds = &ssQn3
+var CreateEnvironmentRequest_securityGroupIds = &sOANw
+var CreateEnvironmentRequest_storageConfigurations = &sFco5
+var CreateEnvironmentRequest_publiclyAccessible = &sK6EJ
+var CreateEnvironmentRequest_highAvailabilityConfig = &swFnE
+var CreateEnvironmentRequest_tags = &sZ8az
+var CreateEnvironmentRequest_preferredMaintenanceWindow = &seYrF
+var CreateEnvironmentRequest_networkType = &sGbno
+var CreateEnvironmentRequest_clientToken = &srFrm
+var CreateEnvironmentRequest_kmsKeyId = &swbjv
+
+var CreateEnvironmentResponse = &sHWKI
+var CreateEnvironmentResponse_environmentId = &siLFI
+
+var DeleteApplicationFromEnvironmentRequest = &s4qA7
+var DeleteApplicationFromEnvironmentRequest_applicationId = &snTNF
+var DeleteApplicationFromEnvironmentRequest_environmentId = &szJBg
+
+var DeleteApplicationFromEnvironmentResponse = &sWR1x
+
+var DeleteApplicationRequest = &sU60K
+var DeleteApplicationRequest_applicationId = &svOfz
+
+var DeleteApplicationResponse = &shn6N
+
+var DeleteEnvironmentRequest = &sNATt
+var DeleteEnvironmentRequest_environmentId = &sx0pP
+
+var DeleteEnvironmentResponse = &srT1t
+
+var GetApplicationRequest = &sOhYn
+var GetApplicationRequest_applicationId = &sfhA1
+
+var GetApplicationResponse = &szCWs
+var GetApplicationResponse_name = &sb64G
+var GetApplicationResponse_description = &sQIvu
+var GetApplicationResponse_applicationId = &sfGtm
+var GetApplicationResponse_applicationArn = &s4zzW
+var GetApplicationResponse_status = &sPXjt
+var GetApplicationResponse_latestVersion = &sKm8K
+var GetApplicationResponse_deployedVersion = &sL2SP
+var GetApplicationResponse_engineType = &sy8EX
+var GetApplicationResponse_logGroups = &sJ9pI
+var GetApplicationResponse_creationTime = &sY9Fm
+var GetApplicationResponse_lastStartTime = &sc2df
+var GetApplicationResponse_tags = &sTbd6
+var GetApplicationResponse_environmentId = &stdl4
+var GetApplicationResponse_targetGroupArns = &s8OMu
+var GetApplicationResponse_listenerArns = &sj1nW
+var GetApplicationResponse_listenerPorts = &sTNdE
+var GetApplicationResponse_loadBalancerDnsName = &sKAaZ
+var GetApplicationResponse_statusReason = &s73zH
+var GetApplicationResponse_kmsKeyId = &sNCWL
+var GetApplicationResponse_roleArn = &sDT43
+
+var GetApplicationVersionRequest = &syXnG
+var GetApplicationVersionRequest_applicationId = &sy23V
+var GetApplicationVersionRequest_applicationVersion = &s9Js9
+
+var GetApplicationVersionResponse = &sulYx
+var GetApplicationVersionResponse_name = &st2sL
+var GetApplicationVersionResponse_applicationVersion = &sGI4P
+var GetApplicationVersionResponse_description = &sEsDc
+var GetApplicationVersionResponse_definitionContent = &scCCd
+var GetApplicationVersionResponse_status = &sWD1j
+var GetApplicationVersionResponse_creationTime = &sVOxm
+var GetApplicationVersionResponse_statusReason = &sKguE
+
+var GetBatchJobExecutionRequest = &sXcSL
+var GetBatchJobExecutionRequest_applicationId = &sReFG
+var GetBatchJobExecutionRequest_executionId = &sAg4v
+
+var GetBatchJobExecutionResponse = &s3cfX
+var GetBatchJobExecutionResponse_executionId = &sdFSJ
+var GetBatchJobExecutionResponse_applicationId = &sgyeb
+var GetBatchJobExecutionResponse_jobId = &sBS9X
+var GetBatchJobExecutionResponse_jobName = &sbgJF
+var GetBatchJobExecutionResponse_jobUser = &sfh7f
+var GetBatchJobExecutionResponse_jobType = &sI9IJ
+var GetBatchJobExecutionResponse_status = &sUplj
+var GetBatchJobExecutionResponse_startTime = &sf0KB
+var GetBatchJobExecutionResponse_endTime = &sCtj3
+var GetBatchJobExecutionResponse_statusReason = &sZRD1
+var GetBatchJobExecutionResponse_returnCode = &sESXB
+var GetBatchJobExecutionResponse_batchJobIdentifier = &sMr9D
+var GetBatchJobExecutionResponse_jobStepRestartMarker = &svfp4
+
+var GetDataSetDetailsRequest = &sS7DD
+var GetDataSetDetailsRequest_applicationId = &svdST
+var GetDataSetDetailsRequest_dataSetName = &s2UYY
+
+var GetDataSetDetailsResponse = &s3133
+var GetDataSetDetailsResponse_dataSetName = &s7ket
+var GetDataSetDetailsResponse_dataSetOrg = &srueh
+var GetDataSetDetailsResponse_recordLength = &s38um
+var GetDataSetDetailsResponse_location = &sN4iR
+var GetDataSetDetailsResponse_blocksize = &suRZf
+var GetDataSetDetailsResponse_creationTime = &sXQKr
+var GetDataSetDetailsResponse_lastUpdatedTime = &sop5b
+var GetDataSetDetailsResponse_lastReferencedTime = &sMjj7
+var GetDataSetDetailsResponse_fileSize = &ssJaV
+
+var GetDataSetExportTaskRequest = &sBdoP
+var GetDataSetExportTaskRequest_applicationId = &s9KII
+var GetDataSetExportTaskRequest_taskId = &sGtVc
+
+var GetDataSetExportTaskResponse = &sAUXB
+var GetDataSetExportTaskResponse_taskId = &sf4MN
+var GetDataSetExportTaskResponse_status = &snRy8
+var GetDataSetExportTaskResponse_summary = &sB9xB
+var GetDataSetExportTaskResponse_statusReason = &sPvhG
+var GetDataSetExportTaskResponse_kmsKeyArn = &sAsKb
+
+var GetDataSetImportTaskRequest = &sYVud
+var GetDataSetImportTaskRequest_applicationId = &syHqr
+var GetDataSetImportTaskRequest_taskId = &skpSw
+
+var GetDataSetImportTaskResponse = &sabzT
+var GetDataSetImportTaskResponse_taskId = &sUIQ6
+var GetDataSetImportTaskResponse_status = &sXmex
+var GetDataSetImportTaskResponse_summary = &sFo62
+
+var GetDeploymentRequest = &sdSZ5
+var GetDeploymentRequest_deploymentId = &sQB1T
+var GetDeploymentRequest_applicationId = &spedi
+
+var GetDeploymentResponse = &sDJwN
+var GetDeploymentResponse_deploymentId = &sEYqW
+var GetDeploymentResponse_applicationId = &sLOXl
+var GetDeploymentResponse_environmentId = &sfHCm
+var GetDeploymentResponse_applicationVersion = &sNpti
+var GetDeploymentResponse_status = &s3FZH
+var GetDeploymentResponse_creationTime = &sterg
+var GetDeploymentResponse_statusReason = &ssRDk
+
+var GetEnvironmentRequest = &s2a79
+var GetEnvironmentRequest_environmentId = &sueIO
+
+var GetEnvironmentResponse = &sPjle
+var GetEnvironmentResponse_name = &s4QHe
+var GetEnvironmentResponse_description = &sqm7a
+var GetEnvironmentResponse_environmentArn = &sJaww
+var GetEnvironmentResponse_environmentId = &sbiZv
+var GetEnvironmentResponse_instanceType = &s8qSb
+var GetEnvironmentResponse_status = &sZhgr
+var GetEnvironmentResponse_engineType = &sIpwm
+var GetEnvironmentResponse_engineVersion = &srKkx
+var GetEnvironmentResponse_vpcId = &sl1M8
+var GetEnvironmentResponse_subnetIds = &sGovj
+var GetEnvironmentResponse_securityGroupIds = &sKiTN
+var GetEnvironmentResponse_creationTime = &sqGvh
+var GetEnvironmentResponse_storageConfigurations = &sWppA
+var GetEnvironmentResponse_tags = &swBfN
+var GetEnvironmentResponse_highAvailabilityConfig = &s1yM3
+var GetEnvironmentResponse_publiclyAccessible = &shXaD
+var GetEnvironmentResponse_actualCapacity = &sseRm
+var GetEnvironmentResponse_loadBalancerArn = &sIu1j
+var GetEnvironmentResponse_statusReason = &sLZNw
+var GetEnvironmentResponse_preferredMaintenanceWindow = &szAyv
+var GetEnvironmentResponse_pendingMaintenance = &sy0om
+var GetEnvironmentResponse_kmsKeyId = &sWMpP
+var GetEnvironmentResponse_networkType = &sYUOu
+
+var GetSignedBluinsightsUrlResponse = &s8dgT
+var GetSignedBluinsightsUrlResponse_signedBiUrl = &srQgO
+
+var ListApplicationsRequest = &slCNQ
+var ListApplicationsRequest_nextToken = &sIrVy
+var ListApplicationsRequest_maxResults = &stAs7
+var ListApplicationsRequest_names = &sx0pV
+var ListApplicationsRequest_environmentId = &sL3RP
+
+var ListApplicationsResponse = &sm9f6
+var ListApplicationsResponse_applications = &sDqre
+var ListApplicationsResponse_nextToken = &sdl0T
+
+var ListApplicationVersionsRequest = &sSAeg
+var ListApplicationVersionsRequest_nextToken = &sRyC8
+var ListApplicationVersionsRequest_maxResults = &sdJln
+var ListApplicationVersionsRequest_applicationId = &sUgeJ
+
+var ListApplicationVersionsResponse = &sBWll
+var ListApplicationVersionsResponse_applicationVersions = &swQ8O
+var ListApplicationVersionsResponse_nextToken = &sGMIM
+
+var ListBatchJobDefinitionsRequest = &sk8QT
+var ListBatchJobDefinitionsRequest_nextToken = &sXFf5
+var ListBatchJobDefinitionsRequest_maxResults = &sr7fk
+var ListBatchJobDefinitionsRequest_applicationId = &srEBi
+var ListBatchJobDefinitionsRequest_prefix = &sfuT3
+
+var ListBatchJobDefinitionsResponse = &snLnl
+var ListBatchJobDefinitionsResponse_batchJobDefinitions = &sBtOR
+var ListBatchJobDefinitionsResponse_nextToken = &svB3j
+
+var ListBatchJobExecutionsRequest = &skjOo
+var ListBatchJobExecutionsRequest_nextToken = &scZz2
+var ListBatchJobExecutionsRequest_maxResults = &stf8A
+var ListBatchJobExecutionsRequest_applicationId = &sJYCW
+var ListBatchJobExecutionsRequest_executionIds = &svxLa
+var ListBatchJobExecutionsRequest_jobName = &sWUpX
+var ListBatchJobExecutionsRequest_status = &sTWeE
+var ListBatchJobExecutionsRequest_startedAfter = &sSA0x
+var ListBatchJobExecutionsRequest_startedBefore = &ssHj6
+
+var ListBatchJobExecutionsResponse = &sXNkH
+var ListBatchJobExecutionsResponse_batchJobExecutions = &sJgO2
+var ListBatchJobExecutionsResponse_nextToken = &sEjgc
+
+var ListBatchJobRestartPointsRequest = &sGAym
+var ListBatchJobRestartPointsRequest_applicationId = &sU9aF
+var ListBatchJobRestartPointsRequest_executionId = &seW1d
+var ListBatchJobRestartPointsRequest_authSecretsManagerArn = &saxwi
+
+var ListBatchJobRestartPointsResponse = &sA0zn
+var ListBatchJobRestartPointsResponse_batchJobSteps = &sWJUe
+
+var ListDataSetExportHistoryRequest = &sz2x2
+var ListDataSetExportHistoryRequest_nextToken = &syecC
+var ListDataSetExportHistoryRequest_maxResults = &sAlao
+var ListDataSetExportHistoryRequest_applicationId = &s8jbv
+
+var ListDataSetExportHistoryResponse = &sK0Vz
+var ListDataSetExportHistoryResponse_dataSetExportTasks = &svken
+var ListDataSetExportHistoryResponse_nextToken = &ssVA5
+
+var ListDataSetImportHistoryRequest = &sXkMa
+var ListDataSetImportHistoryRequest_nextToken = &sSkLE
+var ListDataSetImportHistoryRequest_maxResults = &sixZj
+var ListDataSetImportHistoryRequest_applicationId = &s5oP1
+
+var ListDataSetImportHistoryResponse = &svAs5
+var ListDataSetImportHistoryResponse_dataSetImportTasks = &sIdJC
+var ListDataSetImportHistoryResponse_nextToken = &sssLq
+
+var ListDataSetsRequest = &sK3sB
+var ListDataSetsRequest_applicationId = &sC7ie
+var ListDataSetsRequest_nextToken = &sOPVf
+var ListDataSetsRequest_maxResults = &sfTvZ
+var ListDataSetsRequest_prefix = &sWj97
+var ListDataSetsRequest_nameFilter = &saO7s
+
+var ListDataSetsResponse = &sH9J6
+var ListDataSetsResponse_dataSets = &snPbG
+var ListDataSetsResponse_nextToken = &spvCO
+
+var ListDeploymentsRequest = &sdNtZ
+var ListDeploymentsRequest_nextToken = &sm7bz
+var ListDeploymentsRequest_maxResults = &szkbN
+var ListDeploymentsRequest_applicationId = &s37co
+
+var ListDeploymentsResponse = &sdZeC
+var ListDeploymentsResponse_deployments = &sBeIl
+var ListDeploymentsResponse_nextToken = &sR6SE
+
+var ListEngineVersionsRequest = &sT5sB
+var ListEngineVersionsRequest_engineType = &sEXz8
+var ListEngineVersionsRequest_nextToken = &saJ55
+var ListEngineVersionsRequest_maxResults = &s0HN0
+
+var ListEngineVersionsResponse = &sR8nD
+var ListEngineVersionsResponse_engineVersions = &s0YT5
+var ListEngineVersionsResponse_nextToken = &sgT6M
+
+var ListEnvironmentsRequest = &snBNF
+var ListEnvironmentsRequest_nextToken = &sZV8U
+var ListEnvironmentsRequest_maxResults = &sOd5S
+var ListEnvironmentsRequest_names = &slMXt
+var ListEnvironmentsRequest_engineType = &sJe1A
+
+var ListEnvironmentsResponse = &sIC2g
+var ListEnvironmentsResponse_environments = &soAlg
+var ListEnvironmentsResponse_nextToken = &s9qHO
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var StartApplicationRequest = &s8wGq
+var StartApplicationRequest_applicationId = &sbcUz
+
+var StartApplicationResponse = &sn6Zq
+
+var StartBatchJobRequest = &sN1Xh
+var StartBatchJobRequest_applicationId = &sd7Yx
+var StartBatchJobRequest_batchJobIdentifier = &sCkJx
+var StartBatchJobRequest_jobParams = &sYIY5
+var StartBatchJobRequest_authSecretsManagerArn = &sMC3n
+
+var StartBatchJobResponse = &sAVTP
+var StartBatchJobResponse_executionId = &s1R7A
+
+var StopApplicationRequest = &sA1qs
+var StopApplicationRequest_applicationId = &shQL6
+var StopApplicationRequest_forceStop = &ssmdU
+
+var StopApplicationResponse = &sXo0l
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateApplicationRequest = &sS3Ed
+var UpdateApplicationRequest_applicationId = &swZlE
+var UpdateApplicationRequest_description = &sdofH
+var UpdateApplicationRequest_currentApplicationVersion = &sdzzQ
+var UpdateApplicationRequest_definition = &sNuPb
+
+var UpdateApplicationResponse = &s2lom
+var UpdateApplicationResponse_applicationVersion = &sVA8V
+
+var UpdateEnvironmentRequest = &siNsE
+var UpdateEnvironmentRequest_environmentId = &sIyr3
+var UpdateEnvironmentRequest_desiredCapacity = &sbMa2
+var UpdateEnvironmentRequest_instanceType = &sHDom
+var UpdateEnvironmentRequest_engineVersion = &so0Db
+var UpdateEnvironmentRequest_preferredMaintenanceWindow = &sSLdc
+var UpdateEnvironmentRequest_applyDuringMaintenanceWindow = &sG9T5
+var UpdateEnvironmentRequest_forceUpdate = &smLsn
+
+var UpdateEnvironmentResponse = &sr3d0
+var UpdateEnvironmentResponse_environmentId = &sYgXd
+
+var AwsSupernovaControlPlaneService = &smithy.ServiceSchema{Schema: &strIO, Version: "2021-04-28"}

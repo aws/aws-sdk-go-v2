@@ -7,5093 +7,4358 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateSourceNetworkStack                                                          smithy.SchemaExtensions
-	eCancelRecoveryPlanExecution                                                          smithy.SchemaExtensions
-	eCreateExtendedSourceServer                                                           smithy.SchemaExtensions
-	eCreateLaunchConfigurationTemplate                                                    smithy.SchemaExtensions
-	eCreateRecoveryPlan                                                                   smithy.SchemaExtensions
-	eCreateRecoveryPlanStep                                                               smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplate                                               smithy.SchemaExtensions
-	eCreateSourceNetwork                                                                  smithy.SchemaExtensions
-	eDeleteJob                                                                            smithy.SchemaExtensions
-	eDeleteLaunchAction                                                                   smithy.SchemaExtensions
-	eDeleteLaunchConfigurationTemplate                                                    smithy.SchemaExtensions
-	eDeleteRecoveryInstance                                                               smithy.SchemaExtensions
-	eDeleteRecoveryPlan                                                                   smithy.SchemaExtensions
-	eDeleteRecoveryPlanExecution                                                          smithy.SchemaExtensions
-	eDeleteRecoveryPlanStep                                                               smithy.SchemaExtensions
-	eDeleteReplicationConfigurationTemplate                                               smithy.SchemaExtensions
-	eDeleteSourceNetwork                                                                  smithy.SchemaExtensions
-	eDeleteSourceServer                                                                   smithy.SchemaExtensions
-	eDescribeJobLogItems                                                                  smithy.SchemaExtensions
-	eDescribeJobs                                                                         smithy.SchemaExtensions
-	eDescribeLaunchConfigurationTemplates                                                 smithy.SchemaExtensions
-	eDescribeRecoveryInstances                                                            smithy.SchemaExtensions
-	eDescribeRecoverySnapshots                                                            smithy.SchemaExtensions
-	eDescribeReplicationConfigurationTemplates                                            smithy.SchemaExtensions
-	eDescribeSourceNetworks                                                               smithy.SchemaExtensions
-	eDescribeSourceServers                                                                smithy.SchemaExtensions
-	eDisconnectRecoveryInstance                                                           smithy.SchemaExtensions
-	eDisconnectSourceServer                                                               smithy.SchemaExtensions
-	eExportSourceNetworkCfnTemplate                                                       smithy.SchemaExtensions
-	eGetFailbackReplicationConfiguration                                                  smithy.SchemaExtensions
-	eGetLaunchConfiguration                                                               smithy.SchemaExtensions
-	eGetRecoveryPlan                                                                      smithy.SchemaExtensions
-	eGetRecoveryPlanExecution                                                             smithy.SchemaExtensions
-	eGetRecoveryPlanExecutionStep                                                         smithy.SchemaExtensions
-	eGetRecoveryPlanStep                                                                  smithy.SchemaExtensions
-	eGetReplicationConfiguration                                                          smithy.SchemaExtensions
-	eInitializeService                                                                    smithy.SchemaExtensions
-	eListExtensibleSourceServers                                                          smithy.SchemaExtensions
-	eListLaunchActions                                                                    smithy.SchemaExtensions
-	eListRecoveryPlanExecutions                                                           smithy.SchemaExtensions
-	eListRecoveryPlanExecutionSteps                                                       smithy.SchemaExtensions
-	eListRecoveryPlans                                                                    smithy.SchemaExtensions
-	eListRecoveryPlanSteps                                                                smithy.SchemaExtensions
-	eListStagingAccounts                                                                  smithy.SchemaExtensions
-	eListTagsForResource                                                                  smithy.SchemaExtensions
-	ePutLaunchAction                                                                      smithy.SchemaExtensions
-	eReorderRecoveryPlanSteps                                                             smithy.SchemaExtensions
-	eRetryDataReplication                                                                 smithy.SchemaExtensions
-	eRetryRecoveryPlanExecutionStep                                                       smithy.SchemaExtensions
-	eReverseReplication                                                                   smithy.SchemaExtensions
-	eStartFailbackLaunch                                                                  smithy.SchemaExtensions
-	eStartRecovery                                                                        smithy.SchemaExtensions
-	eStartRecoveryPlanExecution                                                           smithy.SchemaExtensions
-	eStartReplication                                                                     smithy.SchemaExtensions
-	eStartSourceNetworkRecovery                                                           smithy.SchemaExtensions
-	eStartSourceNetworkReplication                                                        smithy.SchemaExtensions
-	eStopFailback                                                                         smithy.SchemaExtensions
-	eStopReplication                                                                      smithy.SchemaExtensions
-	eStopSourceNetworkReplication                                                         smithy.SchemaExtensions
-	eTagResource                                                                          smithy.SchemaExtensions
-	eTerminateRecoveryInstances                                                           smithy.SchemaExtensions
-	eUntagResource                                                                        smithy.SchemaExtensions
-	eUpdateFailbackReplicationConfiguration                                               smithy.SchemaExtensions
-	eUpdateLaunchConfiguration                                                            smithy.SchemaExtensions
-	eUpdateLaunchConfigurationTemplate                                                    smithy.SchemaExtensions
-	eUpdateRecoveryPlan                                                                   smithy.SchemaExtensions
-	eUpdateRecoveryPlanExecutionStep                                                      smithy.SchemaExtensions
-	eUpdateRecoveryPlanStep                                                               smithy.SchemaExtensions
-	eUpdateReplicationConfiguration                                                       smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplate                                               smithy.SchemaExtensions
-	e_ElasticDisasterRecoveryService                                                      smithy.SchemaExtensions
-	eAccessDeniedException                                                                smithy.SchemaExtensions
-	eAccessDeniedException_message                                                        smithy.SchemaExtensions
-	eAccessDeniedException_code                                                           smithy.SchemaExtensions
-	eAccount                                                                              smithy.SchemaExtensions
-	eAccount_accountID                                                                    smithy.SchemaExtensions
-	e_AccountID                                                                           smithy.SchemaExtensions
-	e_AccountIDs                                                                          smithy.SchemaExtensions
-	e_AccountIDs_member                                                                   smithy.SchemaExtensions
-	e_Accounts                                                                            smithy.SchemaExtensions
-	e_Accounts_member                                                                     smithy.SchemaExtensions
-	e_AgentVersion                                                                        smithy.SchemaExtensions
-	e_ARN                                                                                 smithy.SchemaExtensions
-	e_AwsAvailabilityZone                                                                 smithy.SchemaExtensions
-	e_AwsRegion                                                                           smithy.SchemaExtensions
-	e_BoundedString                                                                       smithy.SchemaExtensions
-	e_CfnStackName                                                                        smithy.SchemaExtensions
-	e_ClientIdempotencyToken                                                              smithy.SchemaExtensions
-	eConflictException                                                                    smithy.SchemaExtensions
-	eConflictException_message                                                            smithy.SchemaExtensions
-	eConflictException_code                                                               smithy.SchemaExtensions
-	eConflictException_resourceId                                                         smithy.SchemaExtensions
-	eConflictException_resourceType                                                       smithy.SchemaExtensions
-	e_ConversionMap                                                                       smithy.SchemaExtensions
-	e_ConversionMap_key                                                                   smithy.SchemaExtensions
-	e_ConversionMap_value                                                                 smithy.SchemaExtensions
-	eConversionProperties                                                                 smithy.SchemaExtensions
-	eConversionProperties_volumeToConversionMap                                           smithy.SchemaExtensions
-	eConversionProperties_rootVolumeName                                                  smithy.SchemaExtensions
-	eConversionProperties_forceUefi                                                       smithy.SchemaExtensions
-	eConversionProperties_dataTimestamp                                                   smithy.SchemaExtensions
-	eConversionProperties_volumeToVolumeSize                                              smithy.SchemaExtensions
-	eConversionProperties_volumeToProductCodes                                            smithy.SchemaExtensions
-	eCPU                                                                                  smithy.SchemaExtensions
-	eCPU_cores                                                                            smithy.SchemaExtensions
-	eCPU_modelName                                                                        smithy.SchemaExtensions
-	e_Cpus                                                                                smithy.SchemaExtensions
-	e_Cpus_member                                                                         smithy.SchemaExtensions
-	eDataReplicationError                                                                 smithy.SchemaExtensions
-	eDataReplicationError_error                                                           smithy.SchemaExtensions
-	eDataReplicationError_rawError                                                        smithy.SchemaExtensions
-	e_DataReplicationErrorString                                                          smithy.SchemaExtensions
-	eDataReplicationInfo                                                                  smithy.SchemaExtensions
-	eDataReplicationInfo_lagDuration                                                      smithy.SchemaExtensions
-	eDataReplicationInfo_etaDateTime                                                      smithy.SchemaExtensions
-	eDataReplicationInfo_replicatedDisks                                                  smithy.SchemaExtensions
-	eDataReplicationInfo_dataReplicationState                                             smithy.SchemaExtensions
-	eDataReplicationInfo_dataReplicationInitiation                                        smithy.SchemaExtensions
-	eDataReplicationInfo_dataReplicationError                                             smithy.SchemaExtensions
-	eDataReplicationInfo_stagingAvailabilityZone                                          smithy.SchemaExtensions
-	eDataReplicationInfo_stagingOutpostArn                                                smithy.SchemaExtensions
-	eDataReplicationInfoReplicatedDisk                                                    smithy.SchemaExtensions
-	eDataReplicationInfoReplicatedDisk_deviceName                                         smithy.SchemaExtensions
-	eDataReplicationInfoReplicatedDisk_totalStorageBytes                                  smithy.SchemaExtensions
-	eDataReplicationInfoReplicatedDisk_replicatedStorageBytes                             smithy.SchemaExtensions
-	eDataReplicationInfoReplicatedDisk_rescannedStorageBytes                              smithy.SchemaExtensions
-	eDataReplicationInfoReplicatedDisk_backloggedStorageBytes                             smithy.SchemaExtensions
-	eDataReplicationInfoReplicatedDisk_volumeStatus                                       smithy.SchemaExtensions
-	e_DataReplicationInfoReplicatedDisks                                                  smithy.SchemaExtensions
-	e_DataReplicationInfoReplicatedDisks_member                                           smithy.SchemaExtensions
-	eDataReplicationInitiation                                                            smithy.SchemaExtensions
-	eDataReplicationInitiation_startDateTime                                              smithy.SchemaExtensions
-	eDataReplicationInitiation_nextAttemptDateTime                                        smithy.SchemaExtensions
-	eDataReplicationInitiation_steps                                                      smithy.SchemaExtensions
-	eDataReplicationInitiationStep                                                        smithy.SchemaExtensions
-	eDataReplicationInitiationStep_name                                                   smithy.SchemaExtensions
-	eDataReplicationInitiationStep_status                                                 smithy.SchemaExtensions
-	e_DataReplicationInitiationStepName                                                   smithy.SchemaExtensions
-	e_DataReplicationInitiationSteps                                                      smithy.SchemaExtensions
-	e_DataReplicationInitiationSteps_member                                               smithy.SchemaExtensions
-	e_DataReplicationInitiationStepStatus                                                 smithy.SchemaExtensions
-	e_DataReplicationState                                                                smithy.SchemaExtensions
-	eDescribeJobsRequestFilters                                                           smithy.SchemaExtensions
-	eDescribeJobsRequestFilters_jobIDs                                                    smithy.SchemaExtensions
-	eDescribeJobsRequestFilters_fromDate                                                  smithy.SchemaExtensions
-	eDescribeJobsRequestFilters_toDate                                                    smithy.SchemaExtensions
-	e_DescribeJobsRequestFiltersJobIDs                                                    smithy.SchemaExtensions
-	e_DescribeJobsRequestFiltersJobIDs_member                                             smithy.SchemaExtensions
-	e_DescribeRecoveryInstancesItems                                                      smithy.SchemaExtensions
-	e_DescribeRecoveryInstancesItems_member                                               smithy.SchemaExtensions
-	eDescribeRecoveryInstancesRequestFilters                                              smithy.SchemaExtensions
-	eDescribeRecoveryInstancesRequestFilters_recoveryInstanceIDs                          smithy.SchemaExtensions
-	eDescribeRecoveryInstancesRequestFilters_sourceServerIDs                              smithy.SchemaExtensions
-	eDescribeRecoverySnapshotsRequestFilters                                              smithy.SchemaExtensions
-	eDescribeRecoverySnapshotsRequestFilters_fromDateTime                                 smithy.SchemaExtensions
-	eDescribeRecoverySnapshotsRequestFilters_toDateTime                                   smithy.SchemaExtensions
-	eDescribeSourceNetworksRequestFilters                                                 smithy.SchemaExtensions
-	eDescribeSourceNetworksRequestFilters_sourceNetworkIDs                                smithy.SchemaExtensions
-	eDescribeSourceNetworksRequestFilters_originAccountID                                 smithy.SchemaExtensions
-	eDescribeSourceNetworksRequestFilters_originRegion                                    smithy.SchemaExtensions
-	e_DescribeSourceNetworksRequestFiltersIDs                                             smithy.SchemaExtensions
-	e_DescribeSourceNetworksRequestFiltersIDs_member                                      smithy.SchemaExtensions
-	eDescribeSourceServersRequestFilters                                                  smithy.SchemaExtensions
-	eDescribeSourceServersRequestFilters_sourceServerIDs                                  smithy.SchemaExtensions
-	eDescribeSourceServersRequestFilters_hardwareId                                       smithy.SchemaExtensions
-	eDescribeSourceServersRequestFilters_stagingAccountIDs                                smithy.SchemaExtensions
-	e_DescribeSourceServersRequestFiltersIDs                                              smithy.SchemaExtensions
-	e_DescribeSourceServersRequestFiltersIDs_member                                       smithy.SchemaExtensions
-	eDisk                                                                                 smithy.SchemaExtensions
-	eDisk_deviceName                                                                      smithy.SchemaExtensions
-	eDisk_bytes                                                                           smithy.SchemaExtensions
-	e_Disks                                                                               smithy.SchemaExtensions
-	e_Disks_member                                                                        smithy.SchemaExtensions
-	e_EbsSnapshot                                                                         smithy.SchemaExtensions
-	e_EbsSnapshotsList                                                                    smithy.SchemaExtensions
-	e_EbsSnapshotsList_member                                                             smithy.SchemaExtensions
-	e_EbsVolumeID                                                                         smithy.SchemaExtensions
-	e_EC2InstanceID                                                                       smithy.SchemaExtensions
-	e_EC2InstanceState                                                                    smithy.SchemaExtensions
-	e_EC2InstanceType                                                                     smithy.SchemaExtensions
-	eErrorDetail                                                                          smithy.SchemaExtensions
-	eErrorDetail_message                                                                  smithy.SchemaExtensions
-	eErrorDetail_code                                                                     smithy.SchemaExtensions
-	eEventResourceData                                                                    smithy.SchemaExtensions
-	eEventResourceData_sourceNetworkData                                                  smithy.SchemaExtensions
-	eExecutionServerStepConfiguration                                                     smithy.SchemaExtensions
-	eExecutionServerStepConfiguration_servers                                             smithy.SchemaExtensions
-	e_ExtensionStatus                                                                     smithy.SchemaExtensions
-	e_FailbackLaunchType                                                                  smithy.SchemaExtensions
-	e_FailbackReplicationError                                                            smithy.SchemaExtensions
-	e_FailbackState                                                                       smithy.SchemaExtensions
-	e_FailureReason                                                                       smithy.SchemaExtensions
-	eIdentificationHints                                                                  smithy.SchemaExtensions
-	eIdentificationHints_fqdn                                                             smithy.SchemaExtensions
-	eIdentificationHints_hostname                                                         smithy.SchemaExtensions
-	eIdentificationHints_vmWareUuid                                                       smithy.SchemaExtensions
-	eIdentificationHints_awsInstanceID                                                    smithy.SchemaExtensions
-	e_InitiatedBy                                                                         smithy.SchemaExtensions
-	eInternalServerException                                                              smithy.SchemaExtensions
-	eInternalServerException_message                                                      smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds                                            smithy.SchemaExtensions
-	e_InternetProtocol                                                                    smithy.SchemaExtensions
-	e_IPsList                                                                             smithy.SchemaExtensions
-	e_IPsList_member                                                                      smithy.SchemaExtensions
-	e_ISO8601DatetimeString                                                               smithy.SchemaExtensions
-	e_ISO8601DurationString                                                               smithy.SchemaExtensions
-	eJob                                                                                  smithy.SchemaExtensions
-	eJob_jobID                                                                            smithy.SchemaExtensions
-	eJob_arn                                                                              smithy.SchemaExtensions
-	eJob_type                                                                             smithy.SchemaExtensions
-	eJob_initiatedBy                                                                      smithy.SchemaExtensions
-	eJob_creationDateTime                                                                 smithy.SchemaExtensions
-	eJob_endDateTime                                                                      smithy.SchemaExtensions
-	eJob_status                                                                           smithy.SchemaExtensions
-	eJob_participatingServers                                                             smithy.SchemaExtensions
-	eJob_tags                                                                             smithy.SchemaExtensions
-	eJob_participatingResources                                                           smithy.SchemaExtensions
-	e_JobEventAttemptCount                                                                smithy.SchemaExtensions
-	e_JobID                                                                               smithy.SchemaExtensions
-	eJobLog                                                                               smithy.SchemaExtensions
-	eJobLog_logDateTime                                                                   smithy.SchemaExtensions
-	eJobLog_event                                                                         smithy.SchemaExtensions
-	eJobLog_eventData                                                                     smithy.SchemaExtensions
-	e_JobLogEvent                                                                         smithy.SchemaExtensions
-	eJobLogEventData                                                                      smithy.SchemaExtensions
-	eJobLogEventData_sourceServerID                                                       smithy.SchemaExtensions
-	eJobLogEventData_conversionServerID                                                   smithy.SchemaExtensions
-	eJobLogEventData_targetInstanceID                                                     smithy.SchemaExtensions
-	eJobLogEventData_rawError                                                             smithy.SchemaExtensions
-	eJobLogEventData_conversionProperties                                                 smithy.SchemaExtensions
-	eJobLogEventData_eventResourceData                                                    smithy.SchemaExtensions
-	eJobLogEventData_attemptCount                                                         smithy.SchemaExtensions
-	eJobLogEventData_maxAttemptsCount                                                     smithy.SchemaExtensions
-	e_JobLogs                                                                             smithy.SchemaExtensions
-	e_JobLogs_member                                                                      smithy.SchemaExtensions
-	e_JobsList                                                                            smithy.SchemaExtensions
-	e_JobsList_member                                                                     smithy.SchemaExtensions
-	e_JobStatus                                                                           smithy.SchemaExtensions
-	e_JobType                                                                             smithy.SchemaExtensions
-	e_LargeBoundedString                                                                  smithy.SchemaExtensions
-	e_LastLaunchResult                                                                    smithy.SchemaExtensions
-	e_LastLaunchType                                                                      smithy.SchemaExtensions
-	eLaunchAction                                                                         smithy.SchemaExtensions
-	eLaunchAction_actionId                                                                smithy.SchemaExtensions
-	eLaunchAction_actionCode                                                              smithy.SchemaExtensions
-	eLaunchAction_type                                                                    smithy.SchemaExtensions
-	eLaunchAction_name                                                                    smithy.SchemaExtensions
-	eLaunchAction_active                                                                  smithy.SchemaExtensions
-	eLaunchAction_order                                                                   smithy.SchemaExtensions
-	eLaunchAction_actionVersion                                                           smithy.SchemaExtensions
-	eLaunchAction_optional                                                                smithy.SchemaExtensions
-	eLaunchAction_parameters                                                              smithy.SchemaExtensions
-	eLaunchAction_description                                                             smithy.SchemaExtensions
-	eLaunchAction_category                                                                smithy.SchemaExtensions
-	e_LaunchActionCategory                                                                smithy.SchemaExtensions
-	e_LaunchActionDescription                                                             smithy.SchemaExtensions
-	e_LaunchActionId                                                                      smithy.SchemaExtensions
-	e_LaunchActionIds                                                                     smithy.SchemaExtensions
-	e_LaunchActionIds_member                                                              smithy.SchemaExtensions
-	e_LaunchActionName                                                                    smithy.SchemaExtensions
-	e_LaunchActionOrder                                                                   smithy.SchemaExtensions
-	eLaunchActionParameter                                                                smithy.SchemaExtensions
-	eLaunchActionParameter_value                                                          smithy.SchemaExtensions
-	eLaunchActionParameter_type                                                           smithy.SchemaExtensions
-	e_LaunchActionParameterName                                                           smithy.SchemaExtensions
-	e_LaunchActionParameters                                                              smithy.SchemaExtensions
-	e_LaunchActionParameters_key                                                          smithy.SchemaExtensions
-	e_LaunchActionParameters_value                                                        smithy.SchemaExtensions
-	e_LaunchActionParameterType                                                           smithy.SchemaExtensions
-	e_LaunchActionParameterValue                                                          smithy.SchemaExtensions
-	e_LaunchActionResourceId                                                              smithy.SchemaExtensions
-	eLaunchActionRun                                                                      smithy.SchemaExtensions
-	eLaunchActionRun_action                                                               smithy.SchemaExtensions
-	eLaunchActionRun_runId                                                                smithy.SchemaExtensions
-	eLaunchActionRun_status                                                               smithy.SchemaExtensions
-	eLaunchActionRun_failureReason                                                        smithy.SchemaExtensions
-	e_LaunchActionRunId                                                                   smithy.SchemaExtensions
-	e_LaunchActionRuns                                                                    smithy.SchemaExtensions
-	e_LaunchActionRuns_member                                                             smithy.SchemaExtensions
-	e_LaunchActionRunStatus                                                               smithy.SchemaExtensions
-	e_LaunchActions                                                                       smithy.SchemaExtensions
-	e_LaunchActions_member                                                                smithy.SchemaExtensions
-	eLaunchActionsRequestFilters                                                          smithy.SchemaExtensions
-	eLaunchActionsRequestFilters_actionIds                                                smithy.SchemaExtensions
-	eLaunchActionsStatus                                                                  smithy.SchemaExtensions
-	eLaunchActionsStatus_ssmAgentDiscoveryDatetime                                        smithy.SchemaExtensions
-	eLaunchActionsStatus_runs                                                             smithy.SchemaExtensions
-	e_LaunchActionType                                                                    smithy.SchemaExtensions
-	e_LaunchActionVersion                                                                 smithy.SchemaExtensions
-	eLaunchConfigurationTemplate                                                          smithy.SchemaExtensions
-	eLaunchConfigurationTemplate_launchConfigurationTemplateID                            smithy.SchemaExtensions
-	eLaunchConfigurationTemplate_arn                                                      smithy.SchemaExtensions
-	eLaunchConfigurationTemplate_tags                                                     smithy.SchemaExtensions
-	eLaunchConfigurationTemplate_launchDisposition                                        smithy.SchemaExtensions
-	eLaunchConfigurationTemplate_targetInstanceTypeRightSizingMethod                      smithy.SchemaExtensions
-	eLaunchConfigurationTemplate_copyPrivateIp                                            smithy.SchemaExtensions
-	eLaunchConfigurationTemplate_copyTags                                                 smithy.SchemaExtensions
-	eLaunchConfigurationTemplate_licensing                                                smithy.SchemaExtensions
-	eLaunchConfigurationTemplate_exportBucketArn                                          smithy.SchemaExtensions
-	eLaunchConfigurationTemplate_postLaunchEnabled                                        smithy.SchemaExtensions
-	eLaunchConfigurationTemplate_launchIntoSourceInstance                                 smithy.SchemaExtensions
-	eLaunchConfigurationTemplate_recoveryMode                                             smithy.SchemaExtensions
-	e_LaunchConfigurationTemplateID                                                       smithy.SchemaExtensions
-	e_LaunchConfigurationTemplateIDs                                                      smithy.SchemaExtensions
-	e_LaunchConfigurationTemplateIDs_member                                               smithy.SchemaExtensions
-	e_LaunchConfigurationTemplates                                                        smithy.SchemaExtensions
-	e_LaunchConfigurationTemplates_member                                                 smithy.SchemaExtensions
-	e_LaunchDisposition                                                                   smithy.SchemaExtensions
-	eLaunchIntoInstanceProperties                                                         smithy.SchemaExtensions
-	eLaunchIntoInstanceProperties_launchIntoEC2InstanceID                                 smithy.SchemaExtensions
-	e_LaunchStatus                                                                        smithy.SchemaExtensions
-	eLicensing                                                                            smithy.SchemaExtensions
-	eLicensing_osByol                                                                     smithy.SchemaExtensions
-	eLifeCycle                                                                            smithy.SchemaExtensions
-	eLifeCycle_addedToServiceDateTime                                                     smithy.SchemaExtensions
-	eLifeCycle_firstByteDateTime                                                          smithy.SchemaExtensions
-	eLifeCycle_elapsedReplicationDuration                                                 smithy.SchemaExtensions
-	eLifeCycle_lastSeenByServiceDateTime                                                  smithy.SchemaExtensions
-	eLifeCycle_lastLaunch                                                                 smithy.SchemaExtensions
-	eLifeCycleLastLaunch                                                                  smithy.SchemaExtensions
-	eLifeCycleLastLaunch_initiated                                                        smithy.SchemaExtensions
-	eLifeCycleLastLaunch_status                                                           smithy.SchemaExtensions
-	eLifeCycleLastLaunchInitiated                                                         smithy.SchemaExtensions
-	eLifeCycleLastLaunchInitiated_apiCallDateTime                                         smithy.SchemaExtensions
-	eLifeCycleLastLaunchInitiated_jobID                                                   smithy.SchemaExtensions
-	eLifeCycleLastLaunchInitiated_type                                                    smithy.SchemaExtensions
-	eListRecoveryPlanExecutionStepsFilter                                                 smithy.SchemaExtensions
-	eListRecoveryPlanExecutionStepsFilter_status                                          smithy.SchemaExtensions
-	e_MaxResultsReplicatingSourceServers                                                  smithy.SchemaExtensions
-	e_MaxResultsType                                                                      smithy.SchemaExtensions
-	e_MultiAzEnabledType                                                                  smithy.SchemaExtensions
-	eNetworkInterface                                                                     smithy.SchemaExtensions
-	eNetworkInterface_macAddress                                                          smithy.SchemaExtensions
-	eNetworkInterface_ips                                                                 smithy.SchemaExtensions
-	eNetworkInterface_isPrimary                                                           smithy.SchemaExtensions
-	e_NetworkInterfaces                                                                   smithy.SchemaExtensions
-	e_NetworkInterfaces_member                                                            smithy.SchemaExtensions
-	e_OriginEnvironment                                                                   smithy.SchemaExtensions
-	eOS                                                                                   smithy.SchemaExtensions
-	eOS_fullString                                                                        smithy.SchemaExtensions
-	e_OutpostARN                                                                          smithy.SchemaExtensions
-	e_PaginationToken                                                                     smithy.SchemaExtensions
-	eParticipatingResource                                                                smithy.SchemaExtensions
-	eParticipatingResource_participatingResourceID                                        smithy.SchemaExtensions
-	eParticipatingResource_launchStatus                                                   smithy.SchemaExtensions
-	eParticipatingResourceID                                                              smithy.SchemaExtensions
-	eParticipatingResourceID_sourceNetworkID                                              smithy.SchemaExtensions
-	e_ParticipatingResources                                                              smithy.SchemaExtensions
-	e_ParticipatingResources_member                                                       smithy.SchemaExtensions
-	eParticipatingServer                                                                  smithy.SchemaExtensions
-	eParticipatingServer_sourceServerID                                                   smithy.SchemaExtensions
-	eParticipatingServer_recoveryInstanceID                                               smithy.SchemaExtensions
-	eParticipatingServer_launchStatus                                                     smithy.SchemaExtensions
-	eParticipatingServer_launchActionsStatus                                              smithy.SchemaExtensions
-	e_ParticipatingServers                                                                smithy.SchemaExtensions
-	e_ParticipatingServers_member                                                         smithy.SchemaExtensions
-	e_PITPolicy                                                                           smithy.SchemaExtensions
-	e_PITPolicy_member                                                                    smithy.SchemaExtensions
-	ePITPolicyRule                                                                        smithy.SchemaExtensions
-	ePITPolicyRule_ruleID                                                                 smithy.SchemaExtensions
-	ePITPolicyRule_units                                                                  smithy.SchemaExtensions
-	ePITPolicyRule_interval                                                               smithy.SchemaExtensions
-	ePITPolicyRule_retentionDuration                                                      smithy.SchemaExtensions
-	ePITPolicyRule_enabled                                                                smithy.SchemaExtensions
-	e_PITPolicyRuleUnits                                                                  smithy.SchemaExtensions
-	e_PositiveInteger                                                                     smithy.SchemaExtensions
-	eProductCode                                                                          smithy.SchemaExtensions
-	eProductCode_productCodeId                                                            smithy.SchemaExtensions
-	eProductCode_productCodeMode                                                          smithy.SchemaExtensions
-	e_ProductCodeId                                                                       smithy.SchemaExtensions
-	e_ProductCodeMode                                                                     smithy.SchemaExtensions
-	e_ProductCodes                                                                        smithy.SchemaExtensions
-	e_ProductCodes_member                                                                 smithy.SchemaExtensions
-	eRecoveryInstance                                                                     smithy.SchemaExtensions
-	eRecoveryInstance_ec2InstanceID                                                       smithy.SchemaExtensions
-	eRecoveryInstance_ec2InstanceState                                                    smithy.SchemaExtensions
-	eRecoveryInstance_jobID                                                               smithy.SchemaExtensions
-	eRecoveryInstance_recoveryInstanceID                                                  smithy.SchemaExtensions
-	eRecoveryInstance_sourceServerID                                                      smithy.SchemaExtensions
-	eRecoveryInstance_arn                                                                 smithy.SchemaExtensions
-	eRecoveryInstance_tags                                                                smithy.SchemaExtensions
-	eRecoveryInstance_failback                                                            smithy.SchemaExtensions
-	eRecoveryInstance_dataReplicationInfo                                                 smithy.SchemaExtensions
-	eRecoveryInstance_recoveryInstanceProperties                                          smithy.SchemaExtensions
-	eRecoveryInstance_pointInTimeSnapshotDateTime                                         smithy.SchemaExtensions
-	eRecoveryInstance_isDrill                                                             smithy.SchemaExtensions
-	eRecoveryInstance_originEnvironment                                                   smithy.SchemaExtensions
-	eRecoveryInstance_originAvailabilityZone                                              smithy.SchemaExtensions
-	eRecoveryInstance_agentVersion                                                        smithy.SchemaExtensions
-	eRecoveryInstance_sourceOutpostArn                                                    smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationError                                                 smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationError_error                                           smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationError_rawError                                        smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInfo                                                  smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInfo_lagDuration                                      smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInfo_etaDateTime                                      smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInfo_replicatedDisks                                  smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInfo_dataReplicationState                             smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInfo_dataReplicationInitiation                        smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInfo_dataReplicationError                             smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInfo_stagingAvailabilityZone                          smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInfo_stagingOutpostArn                                smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInfoReplicatedDisk                                    smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInfoReplicatedDisk_deviceName                         smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInfoReplicatedDisk_totalStorageBytes                  smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInfoReplicatedDisk_replicatedStorageBytes             smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInfoReplicatedDisk_rescannedStorageBytes              smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInfoReplicatedDisk_backloggedStorageBytes             smithy.SchemaExtensions
-	e_RecoveryInstanceDataReplicationInfoReplicatedDisks                                  smithy.SchemaExtensions
-	e_RecoveryInstanceDataReplicationInfoReplicatedDisks_member                           smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInitiation                                            smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInitiation_startDateTime                              smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInitiation_steps                                      smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInitiationStep                                        smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInitiationStep_name                                   smithy.SchemaExtensions
-	eRecoveryInstanceDataReplicationInitiationStep_status                                 smithy.SchemaExtensions
-	e_RecoveryInstanceDataReplicationInitiationStepName                                   smithy.SchemaExtensions
-	e_RecoveryInstanceDataReplicationInitiationSteps                                      smithy.SchemaExtensions
-	e_RecoveryInstanceDataReplicationInitiationSteps_member                               smithy.SchemaExtensions
-	e_RecoveryInstanceDataReplicationInitiationStepStatus                                 smithy.SchemaExtensions
-	e_RecoveryInstanceDataReplicationState                                                smithy.SchemaExtensions
-	eRecoveryInstanceDisk                                                                 smithy.SchemaExtensions
-	eRecoveryInstanceDisk_internalDeviceName                                              smithy.SchemaExtensions
-	eRecoveryInstanceDisk_bytes                                                           smithy.SchemaExtensions
-	eRecoveryInstanceDisk_ebsVolumeID                                                     smithy.SchemaExtensions
-	e_RecoveryInstanceDisks                                                               smithy.SchemaExtensions
-	e_RecoveryInstanceDisks_member                                                        smithy.SchemaExtensions
-	eRecoveryInstanceFailback                                                             smithy.SchemaExtensions
-	eRecoveryInstanceFailback_failbackClientID                                            smithy.SchemaExtensions
-	eRecoveryInstanceFailback_failbackJobID                                               smithy.SchemaExtensions
-	eRecoveryInstanceFailback_failbackInitiationTime                                      smithy.SchemaExtensions
-	eRecoveryInstanceFailback_state                                                       smithy.SchemaExtensions
-	eRecoveryInstanceFailback_agentLastSeenByServiceDateTime                              smithy.SchemaExtensions
-	eRecoveryInstanceFailback_failbackClientLastSeenByServiceDateTime                     smithy.SchemaExtensions
-	eRecoveryInstanceFailback_failbackToOriginalServer                                    smithy.SchemaExtensions
-	eRecoveryInstanceFailback_firstByteDateTime                                           smithy.SchemaExtensions
-	eRecoveryInstanceFailback_elapsedReplicationDuration                                  smithy.SchemaExtensions
-	eRecoveryInstanceFailback_failbackLaunchType                                          smithy.SchemaExtensions
-	e_RecoveryInstanceID                                                                  smithy.SchemaExtensions
-	e_RecoveryInstanceIDs                                                                 smithy.SchemaExtensions
-	e_RecoveryInstanceIDs_member                                                          smithy.SchemaExtensions
-	eRecoveryInstanceProperties                                                           smithy.SchemaExtensions
-	eRecoveryInstanceProperties_lastUpdatedDateTime                                       smithy.SchemaExtensions
-	eRecoveryInstanceProperties_identificationHints                                       smithy.SchemaExtensions
-	eRecoveryInstanceProperties_networkInterfaces                                         smithy.SchemaExtensions
-	eRecoveryInstanceProperties_disks                                                     smithy.SchemaExtensions
-	eRecoveryInstanceProperties_cpus                                                      smithy.SchemaExtensions
-	eRecoveryInstanceProperties_ramBytes                                                  smithy.SchemaExtensions
-	eRecoveryInstanceProperties_os                                                        smithy.SchemaExtensions
-	e_RecoveryInstancesForTerminationRequest                                              smithy.SchemaExtensions
-	e_RecoveryInstancesForTerminationRequest_member                                       smithy.SchemaExtensions
-	eRecoveryLifeCycle                                                                    smithy.SchemaExtensions
-	eRecoveryLifeCycle_apiCallDateTime                                                    smithy.SchemaExtensions
-	eRecoveryLifeCycle_jobID                                                              smithy.SchemaExtensions
-	eRecoveryLifeCycle_lastRecoveryResult                                                 smithy.SchemaExtensions
-	e_RecoveryMode                                                                        smithy.SchemaExtensions
-	eRecoveryPlan                                                                         smithy.SchemaExtensions
-	eRecoveryPlan_recoveryPlanArn                                                         smithy.SchemaExtensions
-	eRecoveryPlan_name                                                                    smithy.SchemaExtensions
-	eRecoveryPlan_description                                                             smithy.SchemaExtensions
-	eRecoveryPlan_status                                                                  smithy.SchemaExtensions
-	eRecoveryPlan_createdAt                                                               smithy.SchemaExtensions
-	eRecoveryPlan_updatedAt                                                               smithy.SchemaExtensions
-	eRecoveryPlan_tags                                                                    smithy.SchemaExtensions
-	e_RecoveryPlanDescription                                                             smithy.SchemaExtensions
-	eRecoveryPlanExecution                                                                smithy.SchemaExtensions
-	eRecoveryPlanExecution_recoveryPlanExecutionArn                                       smithy.SchemaExtensions
-	eRecoveryPlanExecution_recoveryPlanArn                                                smithy.SchemaExtensions
-	eRecoveryPlanExecution_mode                                                           smithy.SchemaExtensions
-	eRecoveryPlanExecution_status                                                         smithy.SchemaExtensions
-	eRecoveryPlanExecution_startedAt                                                      smithy.SchemaExtensions
-	eRecoveryPlanExecution_completedAt                                                    smithy.SchemaExtensions
-	eRecoveryPlanExecution_errorDetail                                                    smithy.SchemaExtensions
-	eRecoveryPlanExecution_tags                                                           smithy.SchemaExtensions
-	e_RecoveryPlanExecutionMode                                                           smithy.SchemaExtensions
-	eRecoveryPlanExecutionServer                                                          smithy.SchemaExtensions
-	eRecoveryPlanExecutionServer_serverArn                                                smithy.SchemaExtensions
-	eRecoveryPlanExecutionServer_impactLevel                                              smithy.SchemaExtensions
-	eRecoveryPlanExecutionServer_jobID                                                    smithy.SchemaExtensions
-	e_RecoveryPlanExecutionServers                                                        smithy.SchemaExtensions
-	e_RecoveryPlanExecutionServers_member                                                 smithy.SchemaExtensions
-	eRecoveryPlanExecutionSourceServer                                                    smithy.SchemaExtensions
-	eRecoveryPlanExecutionSourceServer_sourceServerID                                     smithy.SchemaExtensions
-	eRecoveryPlanExecutionSourceServer_recoverySnapshotID                                 smithy.SchemaExtensions
-	e_RecoveryPlanExecutionSourceServerList                                               smithy.SchemaExtensions
-	e_RecoveryPlanExecutionSourceServerList_member                                        smithy.SchemaExtensions
-	e_RecoveryPlanExecutionStatus                                                         smithy.SchemaExtensions
-	eRecoveryPlanExecutionStep                                                            smithy.SchemaExtensions
-	eRecoveryPlanExecutionStep_recoveryPlanExecutionStepArn                               smithy.SchemaExtensions
-	eRecoveryPlanExecutionStep_stepIndex                                                  smithy.SchemaExtensions
-	eRecoveryPlanExecutionStep_status                                                     smithy.SchemaExtensions
-	eRecoveryPlanExecutionStep_stepName                                                   smithy.SchemaExtensions
-	eRecoveryPlanExecutionStep_configuration                                              smithy.SchemaExtensions
-	eRecoveryPlanExecutionStep_errorDetail                                                smithy.SchemaExtensions
-	eRecoveryPlanExecutionStep_attempt                                                    smithy.SchemaExtensions
-	eRecoveryPlanExecutionStep_createdAt                                                  smithy.SchemaExtensions
-	eRecoveryPlanExecutionStep_updatedAt                                                  smithy.SchemaExtensions
-	eRecoveryPlanExecutionStepConfiguration                                               smithy.SchemaExtensions
-	eRecoveryPlanExecutionStepConfiguration_executionServerStepConfiguration              smithy.SchemaExtensions
-	eRecoveryPlanExecutionStepConfiguration_waitStepConfiguration                         smithy.SchemaExtensions
-	e_RecoveryPlanExecutionStepStatus                                                     smithy.SchemaExtensions
-	eRecoveryPlanExecutionStepSummary                                                     smithy.SchemaExtensions
-	eRecoveryPlanExecutionStepSummary_recoveryPlanExecutionStepArn                        smithy.SchemaExtensions
-	eRecoveryPlanExecutionStepSummary_stepName                                            smithy.SchemaExtensions
-	eRecoveryPlanExecutionStepSummary_stepIndex                                           smithy.SchemaExtensions
-	eRecoveryPlanExecutionStepSummary_status                                              smithy.SchemaExtensions
-	eRecoveryPlanExecutionStepSummary_configuration                                       smithy.SchemaExtensions
-	eRecoveryPlanExecutionStepSummary_errorDetail                                         smithy.SchemaExtensions
-	e_RecoveryPlanExecutionStepSummaryList                                                smithy.SchemaExtensions
-	e_RecoveryPlanExecutionStepSummaryList_member                                         smithy.SchemaExtensions
-	eRecoveryPlanExecutionSummary                                                         smithy.SchemaExtensions
-	eRecoveryPlanExecutionSummary_recoveryPlanExecutionArn                                smithy.SchemaExtensions
-	eRecoveryPlanExecutionSummary_recoveryPlanArn                                         smithy.SchemaExtensions
-	eRecoveryPlanExecutionSummary_mode                                                    smithy.SchemaExtensions
-	eRecoveryPlanExecutionSummary_status                                                  smithy.SchemaExtensions
-	eRecoveryPlanExecutionSummary_startedAt                                               smithy.SchemaExtensions
-	eRecoveryPlanExecutionSummary_errorDetail                                             smithy.SchemaExtensions
-	e_RecoveryPlanExecutionSummaryList                                                    smithy.SchemaExtensions
-	e_RecoveryPlanExecutionSummaryList_member                                             smithy.SchemaExtensions
-	e_RecoveryPlanName                                                                    smithy.SchemaExtensions
-	eRecoveryPlanServer                                                                   smithy.SchemaExtensions
-	eRecoveryPlanServer_serverArn                                                         smithy.SchemaExtensions
-	eRecoveryPlanServer_impactLevel                                                       smithy.SchemaExtensions
-	e_RecoveryPlanServerImpactLevel                                                       smithy.SchemaExtensions
-	e_RecoveryPlanServers                                                                 smithy.SchemaExtensions
-	e_RecoveryPlanServers_member                                                          smithy.SchemaExtensions
-	e_RecoveryPlanStatus                                                                  smithy.SchemaExtensions
-	eRecoveryPlanStep                                                                     smithy.SchemaExtensions
-	eRecoveryPlanStep_recoveryPlanStepArn                                                 smithy.SchemaExtensions
-	eRecoveryPlanStep_stepOrder                                                           smithy.SchemaExtensions
-	eRecoveryPlanStep_stepName                                                            smithy.SchemaExtensions
-	eRecoveryPlanStep_configuration                                                       smithy.SchemaExtensions
-	eRecoveryPlanStep_createdAt                                                           smithy.SchemaExtensions
-	eRecoveryPlanStep_updatedAt                                                           smithy.SchemaExtensions
-	e_RecoveryPlanStepArnList                                                             smithy.SchemaExtensions
-	e_RecoveryPlanStepArnList_member                                                      smithy.SchemaExtensions
-	eRecoveryPlanStepConfiguration                                                        smithy.SchemaExtensions
-	eRecoveryPlanStepConfiguration_serverStepConfiguration                                smithy.SchemaExtensions
-	eRecoveryPlanStepConfiguration_waitStepConfiguration                                  smithy.SchemaExtensions
-	e_RecoveryPlanStepList                                                                smithy.SchemaExtensions
-	e_RecoveryPlanStepList_member                                                         smithy.SchemaExtensions
-	e_RecoveryPlanStepName                                                                smithy.SchemaExtensions
-	e_RecoveryPlanStepOrder                                                               smithy.SchemaExtensions
-	eRecoveryPlanSummary                                                                  smithy.SchemaExtensions
-	eRecoveryPlanSummary_recoveryPlanArn                                                  smithy.SchemaExtensions
-	eRecoveryPlanSummary_name                                                             smithy.SchemaExtensions
-	eRecoveryPlanSummary_status                                                           smithy.SchemaExtensions
-	eRecoveryPlanSummary_createdAt                                                        smithy.SchemaExtensions
-	eRecoveryPlanSummary_updatedAt                                                        smithy.SchemaExtensions
-	e_RecoveryPlanSummaryList                                                             smithy.SchemaExtensions
-	e_RecoveryPlanSummaryList_member                                                      smithy.SchemaExtensions
-	e_RecoveryResult                                                                      smithy.SchemaExtensions
-	eRecoverySnapshot                                                                     smithy.SchemaExtensions
-	eRecoverySnapshot_snapshotID                                                          smithy.SchemaExtensions
-	eRecoverySnapshot_sourceServerID                                                      smithy.SchemaExtensions
-	eRecoverySnapshot_expectedTimestamp                                                   smithy.SchemaExtensions
-	eRecoverySnapshot_timestamp                                                           smithy.SchemaExtensions
-	eRecoverySnapshot_ebsSnapshots                                                        smithy.SchemaExtensions
-	e_RecoverySnapshotID                                                                  smithy.SchemaExtensions
-	e_RecoverySnapshotsList                                                               smithy.SchemaExtensions
-	e_RecoverySnapshotsList_member                                                        smithy.SchemaExtensions
-	e_RecoverySnapshotsOrder                                                              smithy.SchemaExtensions
-	e_ReplicationConfigurationDataPlaneRouting                                            smithy.SchemaExtensions
-	e_ReplicationConfigurationDefaultLargeStagingDiskType                                 smithy.SchemaExtensions
-	e_ReplicationConfigurationEbsEncryption                                               smithy.SchemaExtensions
-	eReplicationConfigurationReplicatedDisk                                               smithy.SchemaExtensions
-	eReplicationConfigurationReplicatedDisk_deviceName                                    smithy.SchemaExtensions
-	eReplicationConfigurationReplicatedDisk_isBootDisk                                    smithy.SchemaExtensions
-	eReplicationConfigurationReplicatedDisk_stagingDiskType                               smithy.SchemaExtensions
-	eReplicationConfigurationReplicatedDisk_iops                                          smithy.SchemaExtensions
-	eReplicationConfigurationReplicatedDisk_throughput                                    smithy.SchemaExtensions
-	eReplicationConfigurationReplicatedDisk_optimizedStagingDiskType                      smithy.SchemaExtensions
-	e_ReplicationConfigurationReplicatedDisks                                             smithy.SchemaExtensions
-	e_ReplicationConfigurationReplicatedDisks_member                                      smithy.SchemaExtensions
-	e_ReplicationConfigurationReplicatedDiskStagingDiskType                               smithy.SchemaExtensions
-	eReplicationConfigurationTemplate                                                     smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_replicationConfigurationTemplateID                  smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_arn                                                 smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_stagingAreaSubnetId                                 smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_associateDefaultSecurityGroup                       smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_replicationServersSecurityGroupsIDs                 smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_replicationServerInstanceType                       smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_useDedicatedReplicationServer                       smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_defaultLargeStagingDiskType                         smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_ebsEncryption                                       smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_ebsEncryptionKeyArn                                 smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_bandwidthThrottling                                 smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_dataPlaneRouting                                    smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_createPublicIP                                      smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_stagingAreaTags                                     smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_tags                                                smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_pitPolicy                                           smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_autoReplicateNewDisks                               smithy.SchemaExtensions
-	eReplicationConfigurationTemplate_internetProtocol                                    smithy.SchemaExtensions
-	e_ReplicationConfigurationTemplateID                                                  smithy.SchemaExtensions
-	e_ReplicationConfigurationTemplateIDs                                                 smithy.SchemaExtensions
-	e_ReplicationConfigurationTemplateIDs_member                                          smithy.SchemaExtensions
-	e_ReplicationConfigurationTemplates                                                   smithy.SchemaExtensions
-	e_ReplicationConfigurationTemplates_member                                            smithy.SchemaExtensions
-	e_ReplicationDirection                                                                smithy.SchemaExtensions
-	e_ReplicationServersSecurityGroupsIDs                                                 smithy.SchemaExtensions
-	e_ReplicationServersSecurityGroupsIDs_member                                          smithy.SchemaExtensions
-	e_ReplicationStatus                                                                   smithy.SchemaExtensions
-	eResourceNotFoundException                                                            smithy.SchemaExtensions
-	eResourceNotFoundException_message                                                    smithy.SchemaExtensions
-	eResourceNotFoundException_code                                                       smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                                                 smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                                               smithy.SchemaExtensions
-	e_SecurityGroupID                                                                     smithy.SchemaExtensions
-	e_SensitiveBoundedString                                                              smithy.SchemaExtensions
-	eServerStepConfiguration                                                              smithy.SchemaExtensions
-	eServerStepConfiguration_servers                                                      smithy.SchemaExtensions
-	eServiceQuotaExceededException                                                        smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                                smithy.SchemaExtensions
-	eServiceQuotaExceededException_code                                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                                             smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                                           smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                                            smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                                              smithy.SchemaExtensions
-	e_SmallBoundedString                                                                  smithy.SchemaExtensions
-	eSourceCloudProperties                                                                smithy.SchemaExtensions
-	eSourceCloudProperties_originAccountID                                                smithy.SchemaExtensions
-	eSourceCloudProperties_originRegion                                                   smithy.SchemaExtensions
-	eSourceCloudProperties_originAvailabilityZone                                         smithy.SchemaExtensions
-	eSourceCloudProperties_sourceOutpostArn                                               smithy.SchemaExtensions
-	eSourceNetwork                                                                        smithy.SchemaExtensions
-	eSourceNetwork_sourceNetworkID                                                        smithy.SchemaExtensions
-	eSourceNetwork_sourceVpcID                                                            smithy.SchemaExtensions
-	eSourceNetwork_arn                                                                    smithy.SchemaExtensions
-	eSourceNetwork_tags                                                                   smithy.SchemaExtensions
-	eSourceNetwork_replicationStatus                                                      smithy.SchemaExtensions
-	eSourceNetwork_replicationStatusDetails                                               smithy.SchemaExtensions
-	eSourceNetwork_cfnStackName                                                           smithy.SchemaExtensions
-	eSourceNetwork_sourceRegion                                                           smithy.SchemaExtensions
-	eSourceNetwork_sourceAccountID                                                        smithy.SchemaExtensions
-	eSourceNetwork_lastRecovery                                                           smithy.SchemaExtensions
-	eSourceNetwork_launchedVpcID                                                          smithy.SchemaExtensions
-	eSourceNetworkData                                                                    smithy.SchemaExtensions
-	eSourceNetworkData_sourceNetworkID                                                    smithy.SchemaExtensions
-	eSourceNetworkData_sourceVpc                                                          smithy.SchemaExtensions
-	eSourceNetworkData_targetVpc                                                          smithy.SchemaExtensions
-	eSourceNetworkData_stackName                                                          smithy.SchemaExtensions
-	e_SourceNetworkID                                                                     smithy.SchemaExtensions
-	e_SourceNetworksList                                                                  smithy.SchemaExtensions
-	e_SourceNetworksList_member                                                           smithy.SchemaExtensions
-	eSourceProperties                                                                     smithy.SchemaExtensions
-	eSourceProperties_lastUpdatedDateTime                                                 smithy.SchemaExtensions
-	eSourceProperties_recommendedInstanceType                                             smithy.SchemaExtensions
-	eSourceProperties_identificationHints                                                 smithy.SchemaExtensions
-	eSourceProperties_networkInterfaces                                                   smithy.SchemaExtensions
-	eSourceProperties_disks                                                               smithy.SchemaExtensions
-	eSourceProperties_cpus                                                                smithy.SchemaExtensions
-	eSourceProperties_ramBytes                                                            smithy.SchemaExtensions
-	eSourceProperties_os                                                                  smithy.SchemaExtensions
-	eSourceProperties_supportsNitroInstances                                              smithy.SchemaExtensions
-	eSourceProperties_architecture                                                        smithy.SchemaExtensions
-	eSourceServer                                                                         smithy.SchemaExtensions
-	eSourceServer_sourceServerID                                                          smithy.SchemaExtensions
-	eSourceServer_arn                                                                     smithy.SchemaExtensions
-	eSourceServer_tags                                                                    smithy.SchemaExtensions
-	eSourceServer_recoveryInstanceId                                                      smithy.SchemaExtensions
-	eSourceServer_lastLaunchResult                                                        smithy.SchemaExtensions
-	eSourceServer_dataReplicationInfo                                                     smithy.SchemaExtensions
-	eSourceServer_lifeCycle                                                               smithy.SchemaExtensions
-	eSourceServer_sourceProperties                                                        smithy.SchemaExtensions
-	eSourceServer_stagingArea                                                             smithy.SchemaExtensions
-	eSourceServer_sourceCloudProperties                                                   smithy.SchemaExtensions
-	eSourceServer_replicationDirection                                                    smithy.SchemaExtensions
-	eSourceServer_reversedDirectionSourceServerArn                                        smithy.SchemaExtensions
-	eSourceServer_sourceNetworkID                                                         smithy.SchemaExtensions
-	eSourceServer_agentVersion                                                            smithy.SchemaExtensions
-	eSourceServer_multiAzEnabledType                                                      smithy.SchemaExtensions
-	e_SourceServerArchitecture                                                            smithy.SchemaExtensions
-	e_SourceServerARN                                                                     smithy.SchemaExtensions
-	e_SourceServerID                                                                      smithy.SchemaExtensions
-	e_SourceServerIDs                                                                     smithy.SchemaExtensions
-	e_SourceServerIDs_member                                                              smithy.SchemaExtensions
-	e_SourceServersList                                                                   smithy.SchemaExtensions
-	e_SourceServersList_member                                                            smithy.SchemaExtensions
-	e_SsmDocumentName                                                                     smithy.SchemaExtensions
-	eStagingArea                                                                          smithy.SchemaExtensions
-	eStagingArea_status                                                                   smithy.SchemaExtensions
-	eStagingArea_stagingAccountID                                                         smithy.SchemaExtensions
-	eStagingArea_stagingSourceServerArn                                                   smithy.SchemaExtensions
-	eStagingArea_errorMessage                                                             smithy.SchemaExtensions
-	eStagingSourceServer                                                                  smithy.SchemaExtensions
-	eStagingSourceServer_hostname                                                         smithy.SchemaExtensions
-	eStagingSourceServer_arn                                                              smithy.SchemaExtensions
-	eStagingSourceServer_tags                                                             smithy.SchemaExtensions
-	e_StagingSourceServersList                                                            smithy.SchemaExtensions
-	e_StagingSourceServersList_member                                                     smithy.SchemaExtensions
-	e_StartFailbackRequestRecoveryInstanceIDs                                             smithy.SchemaExtensions
-	e_StartFailbackRequestRecoveryInstanceIDs_member                                      smithy.SchemaExtensions
-	eStartRecoveryRequestSourceServer                                                     smithy.SchemaExtensions
-	eStartRecoveryRequestSourceServer_sourceServerID                                      smithy.SchemaExtensions
-	eStartRecoveryRequestSourceServer_recoverySnapshotID                                  smithy.SchemaExtensions
-	e_StartRecoveryRequestSourceServers                                                   smithy.SchemaExtensions
-	e_StartRecoveryRequestSourceServers_member                                            smithy.SchemaExtensions
-	e_StartSourceNetworkRecoveryRequestNetworkEntries                                     smithy.SchemaExtensions
-	e_StartSourceNetworkRecoveryRequestNetworkEntries_member                              smithy.SchemaExtensions
-	eStartSourceNetworkRecoveryRequestNetworkEntry                                        smithy.SchemaExtensions
-	eStartSourceNetworkRecoveryRequestNetworkEntry_sourceNetworkID                        smithy.SchemaExtensions
-	eStartSourceNetworkRecoveryRequestNetworkEntry_cfnStackName                           smithy.SchemaExtensions
-	e_StrictDRSARN                                                                        smithy.SchemaExtensions
-	e_StrictlyPositiveInteger                                                             smithy.SchemaExtensions
-	e_SubnetID                                                                            smithy.SchemaExtensions
-	e_TagKey                                                                              smithy.SchemaExtensions
-	e_TagKeys                                                                             smithy.SchemaExtensions
-	e_TagKeys_member                                                                      smithy.SchemaExtensions
-	e_TagsMap                                                                             smithy.SchemaExtensions
-	e_TagsMap_key                                                                         smithy.SchemaExtensions
-	e_TagsMap_value                                                                       smithy.SchemaExtensions
-	e_TagValue                                                                            smithy.SchemaExtensions
-	e_TargetInstanceTypeRightSizingMethod                                                 smithy.SchemaExtensions
-	eThrottlingException                                                                  smithy.SchemaExtensions
-	eThrottlingException_message                                                          smithy.SchemaExtensions
-	eThrottlingException_serviceCode                                                      smithy.SchemaExtensions
-	eThrottlingException_quotaCode                                                        smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                                                smithy.SchemaExtensions
-	eUninitializedAccountException                                                        smithy.SchemaExtensions
-	eUninitializedAccountException_message                                                smithy.SchemaExtensions
-	eUninitializedAccountException_code                                                   smithy.SchemaExtensions
-	eValidationException                                                                  smithy.SchemaExtensions
-	eValidationException_message                                                          smithy.SchemaExtensions
-	eValidationException_code                                                             smithy.SchemaExtensions
-	eValidationException_reason                                                           smithy.SchemaExtensions
-	eValidationException_fieldList                                                        smithy.SchemaExtensions
-	eValidationExceptionField                                                             smithy.SchemaExtensions
-	eValidationExceptionField_name                                                        smithy.SchemaExtensions
-	eValidationExceptionField_message                                                     smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                                        smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                                                 smithy.SchemaExtensions
-	e_ValidationExceptionReason                                                           smithy.SchemaExtensions
-	e_VolumeStatus                                                                        smithy.SchemaExtensions
-	e_VolumeToConversionMap                                                               smithy.SchemaExtensions
-	e_VolumeToConversionMap_key                                                           smithy.SchemaExtensions
-	e_VolumeToConversionMap_value                                                         smithy.SchemaExtensions
-	e_VolumeToProductCodes                                                                smithy.SchemaExtensions
-	e_VolumeToProductCodes_key                                                            smithy.SchemaExtensions
-	e_VolumeToProductCodes_value                                                          smithy.SchemaExtensions
-	e_VolumeToSizeMap                                                                     smithy.SchemaExtensions
-	e_VolumeToSizeMap_key                                                                 smithy.SchemaExtensions
-	e_VolumeToSizeMap_value                                                               smithy.SchemaExtensions
-	e_VpcID                                                                               smithy.SchemaExtensions
-	e_WaitDurationMinutes                                                                 smithy.SchemaExtensions
-	eWaitStepConfiguration                                                                smithy.SchemaExtensions
-	eWaitStepConfiguration_waitDurationMinutes                                            smithy.SchemaExtensions
-	eAssociateSourceNetworkStackRequest                                                   smithy.SchemaExtensions
-	eAssociateSourceNetworkStackRequest_sourceNetworkID                                   smithy.SchemaExtensions
-	eAssociateSourceNetworkStackRequest_cfnStackName                                      smithy.SchemaExtensions
-	eAssociateSourceNetworkStackResponse                                                  smithy.SchemaExtensions
-	eAssociateSourceNetworkStackResponse_job                                              smithy.SchemaExtensions
-	eCancelRecoveryPlanExecutionRequest                                                   smithy.SchemaExtensions
-	eCancelRecoveryPlanExecutionRequest_recoveryPlanExecutionArn                          smithy.SchemaExtensions
-	eCancelRecoveryPlanExecutionResponse                                                  smithy.SchemaExtensions
-	eCancelRecoveryPlanExecutionResponse_recoveryPlanExecution                            smithy.SchemaExtensions
-	eCreateExtendedSourceServerRequest                                                    smithy.SchemaExtensions
-	eCreateExtendedSourceServerRequest_sourceServerArn                                    smithy.SchemaExtensions
-	eCreateExtendedSourceServerRequest_tags                                               smithy.SchemaExtensions
-	eCreateExtendedSourceServerResponse                                                   smithy.SchemaExtensions
-	eCreateExtendedSourceServerResponse_sourceServer                                      smithy.SchemaExtensions
-	eCreateLaunchConfigurationTemplateRequest                                             smithy.SchemaExtensions
-	eCreateLaunchConfigurationTemplateRequest_tags                                        smithy.SchemaExtensions
-	eCreateLaunchConfigurationTemplateRequest_launchDisposition                           smithy.SchemaExtensions
-	eCreateLaunchConfigurationTemplateRequest_targetInstanceTypeRightSizingMethod         smithy.SchemaExtensions
-	eCreateLaunchConfigurationTemplateRequest_copyPrivateIp                               smithy.SchemaExtensions
-	eCreateLaunchConfigurationTemplateRequest_copyTags                                    smithy.SchemaExtensions
-	eCreateLaunchConfigurationTemplateRequest_licensing                                   smithy.SchemaExtensions
-	eCreateLaunchConfigurationTemplateRequest_exportBucketArn                             smithy.SchemaExtensions
-	eCreateLaunchConfigurationTemplateRequest_postLaunchEnabled                           smithy.SchemaExtensions
-	eCreateLaunchConfigurationTemplateRequest_launchIntoSourceInstance                    smithy.SchemaExtensions
-	eCreateLaunchConfigurationTemplateRequest_recoveryMode                                smithy.SchemaExtensions
-	eCreateLaunchConfigurationTemplateResponse                                            smithy.SchemaExtensions
-	eCreateLaunchConfigurationTemplateResponse_launchConfigurationTemplate                smithy.SchemaExtensions
-	eCreateRecoveryPlanRequest                                                            smithy.SchemaExtensions
-	eCreateRecoveryPlanRequest_name                                                       smithy.SchemaExtensions
-	eCreateRecoveryPlanRequest_description                                                smithy.SchemaExtensions
-	eCreateRecoveryPlanRequest_clientToken                                                smithy.SchemaExtensions
-	eCreateRecoveryPlanRequest_tags                                                       smithy.SchemaExtensions
-	eCreateRecoveryPlanResponse                                                           smithy.SchemaExtensions
-	eCreateRecoveryPlanResponse_recoveryPlan                                              smithy.SchemaExtensions
-	eCreateRecoveryPlanStepRequest                                                        smithy.SchemaExtensions
-	eCreateRecoveryPlanStepRequest_recoveryPlanArn                                        smithy.SchemaExtensions
-	eCreateRecoveryPlanStepRequest_stepName                                               smithy.SchemaExtensions
-	eCreateRecoveryPlanStepRequest_stepOrder                                              smithy.SchemaExtensions
-	eCreateRecoveryPlanStepRequest_configuration                                          smithy.SchemaExtensions
-	eCreateRecoveryPlanStepRequest_clientToken                                            smithy.SchemaExtensions
-	eCreateRecoveryPlanStepResponse                                                       smithy.SchemaExtensions
-	eCreateRecoveryPlanStepResponse_recoveryPlanStep                                      smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest                                        smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_stagingAreaSubnetId                    smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_associateDefaultSecurityGroup          smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs    smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_replicationServerInstanceType          smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_useDedicatedReplicationServer          smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_defaultLargeStagingDiskType            smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_ebsEncryption                          smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_ebsEncryptionKeyArn                    smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_bandwidthThrottling                    smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_dataPlaneRouting                       smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_createPublicIP                         smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_stagingAreaTags                        smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_pitPolicy                              smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_tags                                   smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_autoReplicateNewDisks                  smithy.SchemaExtensions
-	eCreateReplicationConfigurationTemplateRequest_internetProtocol                       smithy.SchemaExtensions
-	eCreateSourceNetworkRequest                                                           smithy.SchemaExtensions
-	eCreateSourceNetworkRequest_vpcID                                                     smithy.SchemaExtensions
-	eCreateSourceNetworkRequest_originAccountID                                           smithy.SchemaExtensions
-	eCreateSourceNetworkRequest_originRegion                                              smithy.SchemaExtensions
-	eCreateSourceNetworkRequest_tags                                                      smithy.SchemaExtensions
-	eCreateSourceNetworkResponse                                                          smithy.SchemaExtensions
-	eCreateSourceNetworkResponse_sourceNetworkID                                          smithy.SchemaExtensions
-	eDeleteJobRequest                                                                     smithy.SchemaExtensions
-	eDeleteJobRequest_jobID                                                               smithy.SchemaExtensions
-	eDeleteJobResponse                                                                    smithy.SchemaExtensions
-	eDeleteLaunchActionRequest                                                            smithy.SchemaExtensions
-	eDeleteLaunchActionRequest_resourceId                                                 smithy.SchemaExtensions
-	eDeleteLaunchActionRequest_actionId                                                   smithy.SchemaExtensions
-	eDeleteLaunchActionResponse                                                           smithy.SchemaExtensions
-	eDeleteLaunchConfigurationTemplateRequest                                             smithy.SchemaExtensions
-	eDeleteLaunchConfigurationTemplateRequest_launchConfigurationTemplateID               smithy.SchemaExtensions
-	eDeleteLaunchConfigurationTemplateResponse                                            smithy.SchemaExtensions
-	eDeleteRecoveryInstanceRequest                                                        smithy.SchemaExtensions
-	eDeleteRecoveryInstanceRequest_recoveryInstanceID                                     smithy.SchemaExtensions
-	eDeleteRecoveryPlanExecutionRequest                                                   smithy.SchemaExtensions
-	eDeleteRecoveryPlanExecutionRequest_recoveryPlanExecutionArn                          smithy.SchemaExtensions
-	eDeleteRecoveryPlanExecutionResponse                                                  smithy.SchemaExtensions
-	eDeleteRecoveryPlanExecutionResponse_recoveryPlanExecutionArn                         smithy.SchemaExtensions
-	eDeleteRecoveryPlanRequest                                                            smithy.SchemaExtensions
-	eDeleteRecoveryPlanRequest_recoveryPlanArn                                            smithy.SchemaExtensions
-	eDeleteRecoveryPlanResponse                                                           smithy.SchemaExtensions
-	eDeleteRecoveryPlanResponse_recoveryPlanArn                                           smithy.SchemaExtensions
-	eDeleteRecoveryPlanStepRequest                                                        smithy.SchemaExtensions
-	eDeleteRecoveryPlanStepRequest_recoveryPlanStepArn                                    smithy.SchemaExtensions
-	eDeleteRecoveryPlanStepResponse                                                       smithy.SchemaExtensions
-	eDeleteRecoveryPlanStepResponse_recoveryPlanStepArn                                   smithy.SchemaExtensions
-	eDeleteReplicationConfigurationTemplateRequest                                        smithy.SchemaExtensions
-	eDeleteReplicationConfigurationTemplateRequest_replicationConfigurationTemplateID     smithy.SchemaExtensions
-	eDeleteReplicationConfigurationTemplateResponse                                       smithy.SchemaExtensions
-	eDeleteSourceNetworkRequest                                                           smithy.SchemaExtensions
-	eDeleteSourceNetworkRequest_sourceNetworkID                                           smithy.SchemaExtensions
-	eDeleteSourceNetworkResponse                                                          smithy.SchemaExtensions
-	eDeleteSourceServerRequest                                                            smithy.SchemaExtensions
-	eDeleteSourceServerRequest_sourceServerID                                             smithy.SchemaExtensions
-	eDeleteSourceServerResponse                                                           smithy.SchemaExtensions
-	eDescribeJobLogItemsRequest                                                           smithy.SchemaExtensions
-	eDescribeJobLogItemsRequest_jobID                                                     smithy.SchemaExtensions
-	eDescribeJobLogItemsRequest_maxResults                                                smithy.SchemaExtensions
-	eDescribeJobLogItemsRequest_nextToken                                                 smithy.SchemaExtensions
-	eDescribeJobLogItemsResponse                                                          smithy.SchemaExtensions
-	eDescribeJobLogItemsResponse_items                                                    smithy.SchemaExtensions
-	eDescribeJobLogItemsResponse_nextToken                                                smithy.SchemaExtensions
-	eDescribeJobsRequest                                                                  smithy.SchemaExtensions
-	eDescribeJobsRequest_filters                                                          smithy.SchemaExtensions
-	eDescribeJobsRequest_maxResults                                                       smithy.SchemaExtensions
-	eDescribeJobsRequest_nextToken                                                        smithy.SchemaExtensions
-	eDescribeJobsResponse                                                                 smithy.SchemaExtensions
-	eDescribeJobsResponse_items                                                           smithy.SchemaExtensions
-	eDescribeJobsResponse_nextToken                                                       smithy.SchemaExtensions
-	eDescribeLaunchConfigurationTemplatesRequest                                          smithy.SchemaExtensions
-	eDescribeLaunchConfigurationTemplatesRequest_launchConfigurationTemplateIDs           smithy.SchemaExtensions
-	eDescribeLaunchConfigurationTemplatesRequest_maxResults                               smithy.SchemaExtensions
-	eDescribeLaunchConfigurationTemplatesRequest_nextToken                                smithy.SchemaExtensions
-	eDescribeLaunchConfigurationTemplatesResponse                                         smithy.SchemaExtensions
-	eDescribeLaunchConfigurationTemplatesResponse_items                                   smithy.SchemaExtensions
-	eDescribeLaunchConfigurationTemplatesResponse_nextToken                               smithy.SchemaExtensions
-	eDescribeRecoveryInstancesRequest                                                     smithy.SchemaExtensions
-	eDescribeRecoveryInstancesRequest_filters                                             smithy.SchemaExtensions
-	eDescribeRecoveryInstancesRequest_maxResults                                          smithy.SchemaExtensions
-	eDescribeRecoveryInstancesRequest_nextToken                                           smithy.SchemaExtensions
-	eDescribeRecoveryInstancesResponse                                                    smithy.SchemaExtensions
-	eDescribeRecoveryInstancesResponse_nextToken                                          smithy.SchemaExtensions
-	eDescribeRecoveryInstancesResponse_items                                              smithy.SchemaExtensions
-	eDescribeRecoverySnapshotsRequest                                                     smithy.SchemaExtensions
-	eDescribeRecoverySnapshotsRequest_sourceServerID                                      smithy.SchemaExtensions
-	eDescribeRecoverySnapshotsRequest_filters                                             smithy.SchemaExtensions
-	eDescribeRecoverySnapshotsRequest_order                                               smithy.SchemaExtensions
-	eDescribeRecoverySnapshotsRequest_maxResults                                          smithy.SchemaExtensions
-	eDescribeRecoverySnapshotsRequest_nextToken                                           smithy.SchemaExtensions
-	eDescribeRecoverySnapshotsResponse                                                    smithy.SchemaExtensions
-	eDescribeRecoverySnapshotsResponse_items                                              smithy.SchemaExtensions
-	eDescribeRecoverySnapshotsResponse_nextToken                                          smithy.SchemaExtensions
-	eDescribeReplicationConfigurationTemplatesRequest                                     smithy.SchemaExtensions
-	eDescribeReplicationConfigurationTemplatesRequest_replicationConfigurationTemplateIDs smithy.SchemaExtensions
-	eDescribeReplicationConfigurationTemplatesRequest_maxResults                          smithy.SchemaExtensions
-	eDescribeReplicationConfigurationTemplatesRequest_nextToken                           smithy.SchemaExtensions
-	eDescribeReplicationConfigurationTemplatesResponse                                    smithy.SchemaExtensions
-	eDescribeReplicationConfigurationTemplatesResponse_items                              smithy.SchemaExtensions
-	eDescribeReplicationConfigurationTemplatesResponse_nextToken                          smithy.SchemaExtensions
-	eDescribeSourceNetworksRequest                                                        smithy.SchemaExtensions
-	eDescribeSourceNetworksRequest_filters                                                smithy.SchemaExtensions
-	eDescribeSourceNetworksRequest_maxResults                                             smithy.SchemaExtensions
-	eDescribeSourceNetworksRequest_nextToken                                              smithy.SchemaExtensions
-	eDescribeSourceNetworksResponse                                                       smithy.SchemaExtensions
-	eDescribeSourceNetworksResponse_items                                                 smithy.SchemaExtensions
-	eDescribeSourceNetworksResponse_nextToken                                             smithy.SchemaExtensions
-	eDescribeSourceServersRequest                                                         smithy.SchemaExtensions
-	eDescribeSourceServersRequest_filters                                                 smithy.SchemaExtensions
-	eDescribeSourceServersRequest_maxResults                                              smithy.SchemaExtensions
-	eDescribeSourceServersRequest_nextToken                                               smithy.SchemaExtensions
-	eDescribeSourceServersResponse                                                        smithy.SchemaExtensions
-	eDescribeSourceServersResponse_items                                                  smithy.SchemaExtensions
-	eDescribeSourceServersResponse_nextToken                                              smithy.SchemaExtensions
-	eDisconnectRecoveryInstanceRequest                                                    smithy.SchemaExtensions
-	eDisconnectRecoveryInstanceRequest_recoveryInstanceID                                 smithy.SchemaExtensions
-	eDisconnectSourceServerRequest                                                        smithy.SchemaExtensions
-	eDisconnectSourceServerRequest_sourceServerID                                         smithy.SchemaExtensions
-	eExportSourceNetworkCfnTemplateRequest                                                smithy.SchemaExtensions
-	eExportSourceNetworkCfnTemplateRequest_sourceNetworkID                                smithy.SchemaExtensions
-	eExportSourceNetworkCfnTemplateResponse                                               smithy.SchemaExtensions
-	eExportSourceNetworkCfnTemplateResponse_s3DestinationUrl                              smithy.SchemaExtensions
-	eGetFailbackReplicationConfigurationRequest                                           smithy.SchemaExtensions
-	eGetFailbackReplicationConfigurationRequest_recoveryInstanceID                        smithy.SchemaExtensions
-	eGetFailbackReplicationConfigurationResponse                                          smithy.SchemaExtensions
-	eGetFailbackReplicationConfigurationResponse_recoveryInstanceID                       smithy.SchemaExtensions
-	eGetFailbackReplicationConfigurationResponse_name                                     smithy.SchemaExtensions
-	eGetFailbackReplicationConfigurationResponse_bandwidthThrottling                      smithy.SchemaExtensions
-	eGetFailbackReplicationConfigurationResponse_usePrivateIP                             smithy.SchemaExtensions
-	eGetFailbackReplicationConfigurationResponse_internetProtocol                         smithy.SchemaExtensions
-	eGetLaunchConfigurationRequest                                                        smithy.SchemaExtensions
-	eGetLaunchConfigurationRequest_sourceServerID                                         smithy.SchemaExtensions
-	eLaunchConfiguration                                                                  smithy.SchemaExtensions
-	eLaunchConfiguration_sourceServerID                                                   smithy.SchemaExtensions
-	eLaunchConfiguration_name                                                             smithy.SchemaExtensions
-	eLaunchConfiguration_ec2LaunchTemplateID                                              smithy.SchemaExtensions
-	eLaunchConfiguration_launchDisposition                                                smithy.SchemaExtensions
-	eLaunchConfiguration_targetInstanceTypeRightSizingMethod                              smithy.SchemaExtensions
-	eLaunchConfiguration_copyPrivateIp                                                    smithy.SchemaExtensions
-	eLaunchConfiguration_copyTags                                                         smithy.SchemaExtensions
-	eLaunchConfiguration_licensing                                                        smithy.SchemaExtensions
-	eLaunchConfiguration_postLaunchEnabled                                                smithy.SchemaExtensions
-	eLaunchConfiguration_launchIntoInstanceProperties                                     smithy.SchemaExtensions
-	eLaunchConfiguration_recoveryMode                                                     smithy.SchemaExtensions
-	eGetRecoveryPlanExecutionRequest                                                      smithy.SchemaExtensions
-	eGetRecoveryPlanExecutionRequest_recoveryPlanExecutionArn                             smithy.SchemaExtensions
-	eGetRecoveryPlanExecutionResponse                                                     smithy.SchemaExtensions
-	eGetRecoveryPlanExecutionResponse_recoveryPlanExecution                               smithy.SchemaExtensions
-	eGetRecoveryPlanExecutionStepRequest                                                  smithy.SchemaExtensions
-	eGetRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn                     smithy.SchemaExtensions
-	eGetRecoveryPlanExecutionStepResponse                                                 smithy.SchemaExtensions
-	eGetRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep                       smithy.SchemaExtensions
-	eGetRecoveryPlanRequest                                                               smithy.SchemaExtensions
-	eGetRecoveryPlanRequest_recoveryPlanArn                                               smithy.SchemaExtensions
-	eGetRecoveryPlanResponse                                                              smithy.SchemaExtensions
-	eGetRecoveryPlanResponse_recoveryPlan                                                 smithy.SchemaExtensions
-	eGetRecoveryPlanStepRequest                                                           smithy.SchemaExtensions
-	eGetRecoveryPlanStepRequest_recoveryPlanStepArn                                       smithy.SchemaExtensions
-	eGetRecoveryPlanStepResponse                                                          smithy.SchemaExtensions
-	eGetRecoveryPlanStepResponse_recoveryPlanStep                                         smithy.SchemaExtensions
-	eGetReplicationConfigurationRequest                                                   smithy.SchemaExtensions
-	eGetReplicationConfigurationRequest_sourceServerID                                    smithy.SchemaExtensions
-	eReplicationConfiguration                                                             smithy.SchemaExtensions
-	eReplicationConfiguration_sourceServerID                                              smithy.SchemaExtensions
-	eReplicationConfiguration_name                                                        smithy.SchemaExtensions
-	eReplicationConfiguration_stagingAreaSubnetId                                         smithy.SchemaExtensions
-	eReplicationConfiguration_associateDefaultSecurityGroup                               smithy.SchemaExtensions
-	eReplicationConfiguration_replicationServersSecurityGroupsIDs                         smithy.SchemaExtensions
-	eReplicationConfiguration_replicationServerInstanceType                               smithy.SchemaExtensions
-	eReplicationConfiguration_useDedicatedReplicationServer                               smithy.SchemaExtensions
-	eReplicationConfiguration_defaultLargeStagingDiskType                                 smithy.SchemaExtensions
-	eReplicationConfiguration_replicatedDisks                                             smithy.SchemaExtensions
-	eReplicationConfiguration_ebsEncryption                                               smithy.SchemaExtensions
-	eReplicationConfiguration_ebsEncryptionKeyArn                                         smithy.SchemaExtensions
-	eReplicationConfiguration_bandwidthThrottling                                         smithy.SchemaExtensions
-	eReplicationConfiguration_dataPlaneRouting                                            smithy.SchemaExtensions
-	eReplicationConfiguration_createPublicIP                                              smithy.SchemaExtensions
-	eReplicationConfiguration_stagingAreaTags                                             smithy.SchemaExtensions
-	eReplicationConfiguration_pitPolicy                                                   smithy.SchemaExtensions
-	eReplicationConfiguration_autoReplicateNewDisks                                       smithy.SchemaExtensions
-	eReplicationConfiguration_internetProtocol                                            smithy.SchemaExtensions
-	eInitializeServiceRequest                                                             smithy.SchemaExtensions
-	eInitializeServiceResponse                                                            smithy.SchemaExtensions
-	eListExtensibleSourceServersRequest                                                   smithy.SchemaExtensions
-	eListExtensibleSourceServersRequest_stagingAccountID                                  smithy.SchemaExtensions
-	eListExtensibleSourceServersRequest_maxResults                                        smithy.SchemaExtensions
-	eListExtensibleSourceServersRequest_nextToken                                         smithy.SchemaExtensions
-	eListExtensibleSourceServersResponse                                                  smithy.SchemaExtensions
-	eListExtensibleSourceServersResponse_items                                            smithy.SchemaExtensions
-	eListExtensibleSourceServersResponse_nextToken                                        smithy.SchemaExtensions
-	eListLaunchActionsRequest                                                             smithy.SchemaExtensions
-	eListLaunchActionsRequest_resourceId                                                  smithy.SchemaExtensions
-	eListLaunchActionsRequest_filters                                                     smithy.SchemaExtensions
-	eListLaunchActionsRequest_maxResults                                                  smithy.SchemaExtensions
-	eListLaunchActionsRequest_nextToken                                                   smithy.SchemaExtensions
-	eListLaunchActionsResponse                                                            smithy.SchemaExtensions
-	eListLaunchActionsResponse_items                                                      smithy.SchemaExtensions
-	eListLaunchActionsResponse_nextToken                                                  smithy.SchemaExtensions
-	eListRecoveryPlanExecutionsRequest                                                    smithy.SchemaExtensions
-	eListRecoveryPlanExecutionsRequest_recoveryPlanArn                                    smithy.SchemaExtensions
-	eListRecoveryPlanExecutionsRequest_status                                             smithy.SchemaExtensions
-	eListRecoveryPlanExecutionsRequest_maxResults                                         smithy.SchemaExtensions
-	eListRecoveryPlanExecutionsRequest_nextToken                                          smithy.SchemaExtensions
-	eListRecoveryPlanExecutionsResponse                                                   smithy.SchemaExtensions
-	eListRecoveryPlanExecutionsResponse_recoveryPlanExecutions                            smithy.SchemaExtensions
-	eListRecoveryPlanExecutionsResponse_nextToken                                         smithy.SchemaExtensions
-	eListRecoveryPlanExecutionStepsRequest                                                smithy.SchemaExtensions
-	eListRecoveryPlanExecutionStepsRequest_recoveryPlanExecutionArn                       smithy.SchemaExtensions
-	eListRecoveryPlanExecutionStepsRequest_filter                                         smithy.SchemaExtensions
-	eListRecoveryPlanExecutionStepsRequest_maxResults                                     smithy.SchemaExtensions
-	eListRecoveryPlanExecutionStepsRequest_nextToken                                      smithy.SchemaExtensions
-	eListRecoveryPlanExecutionStepsResponse                                               smithy.SchemaExtensions
-	eListRecoveryPlanExecutionStepsResponse_recoveryPlanExecutionSteps                    smithy.SchemaExtensions
-	eListRecoveryPlanExecutionStepsResponse_nextToken                                     smithy.SchemaExtensions
-	eListRecoveryPlansRequest                                                             smithy.SchemaExtensions
-	eListRecoveryPlansRequest_maxResults                                                  smithy.SchemaExtensions
-	eListRecoveryPlansRequest_nextToken                                                   smithy.SchemaExtensions
-	eListRecoveryPlansResponse                                                            smithy.SchemaExtensions
-	eListRecoveryPlansResponse_recoveryPlans                                              smithy.SchemaExtensions
-	eListRecoveryPlansResponse_nextToken                                                  smithy.SchemaExtensions
-	eListRecoveryPlanStepsRequest                                                         smithy.SchemaExtensions
-	eListRecoveryPlanStepsRequest_recoveryPlanArn                                         smithy.SchemaExtensions
-	eListRecoveryPlanStepsRequest_maxResults                                              smithy.SchemaExtensions
-	eListRecoveryPlanStepsRequest_nextToken                                               smithy.SchemaExtensions
-	eListRecoveryPlanStepsResponse                                                        smithy.SchemaExtensions
-	eListRecoveryPlanStepsResponse_recoveryPlanSteps                                      smithy.SchemaExtensions
-	eListRecoveryPlanStepsResponse_nextToken                                              smithy.SchemaExtensions
-	eListStagingAccountsRequest                                                           smithy.SchemaExtensions
-	eListStagingAccountsRequest_maxResults                                                smithy.SchemaExtensions
-	eListStagingAccountsRequest_nextToken                                                 smithy.SchemaExtensions
-	eListStagingAccountsResponse                                                          smithy.SchemaExtensions
-	eListStagingAccountsResponse_accounts                                                 smithy.SchemaExtensions
-	eListStagingAccountsResponse_nextToken                                                smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                           smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                                               smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                          smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                                     smithy.SchemaExtensions
-	ePutLaunchActionRequest                                                               smithy.SchemaExtensions
-	ePutLaunchActionRequest_resourceId                                                    smithy.SchemaExtensions
-	ePutLaunchActionRequest_actionCode                                                    smithy.SchemaExtensions
-	ePutLaunchActionRequest_order                                                         smithy.SchemaExtensions
-	ePutLaunchActionRequest_actionId                                                      smithy.SchemaExtensions
-	ePutLaunchActionRequest_optional                                                      smithy.SchemaExtensions
-	ePutLaunchActionRequest_active                                                        smithy.SchemaExtensions
-	ePutLaunchActionRequest_name                                                          smithy.SchemaExtensions
-	ePutLaunchActionRequest_actionVersion                                                 smithy.SchemaExtensions
-	ePutLaunchActionRequest_category                                                      smithy.SchemaExtensions
-	ePutLaunchActionRequest_parameters                                                    smithy.SchemaExtensions
-	ePutLaunchActionRequest_description                                                   smithy.SchemaExtensions
-	ePutLaunchActionResponse                                                              smithy.SchemaExtensions
-	ePutLaunchActionResponse_resourceId                                                   smithy.SchemaExtensions
-	ePutLaunchActionResponse_actionId                                                     smithy.SchemaExtensions
-	ePutLaunchActionResponse_actionCode                                                   smithy.SchemaExtensions
-	ePutLaunchActionResponse_type                                                         smithy.SchemaExtensions
-	ePutLaunchActionResponse_name                                                         smithy.SchemaExtensions
-	ePutLaunchActionResponse_active                                                       smithy.SchemaExtensions
-	ePutLaunchActionResponse_order                                                        smithy.SchemaExtensions
-	ePutLaunchActionResponse_actionVersion                                                smithy.SchemaExtensions
-	ePutLaunchActionResponse_optional                                                     smithy.SchemaExtensions
-	ePutLaunchActionResponse_parameters                                                   smithy.SchemaExtensions
-	ePutLaunchActionResponse_description                                                  smithy.SchemaExtensions
-	ePutLaunchActionResponse_category                                                     smithy.SchemaExtensions
-	eReorderRecoveryPlanStepsRequest                                                      smithy.SchemaExtensions
-	eReorderRecoveryPlanStepsRequest_recoveryPlanArn                                      smithy.SchemaExtensions
-	eReorderRecoveryPlanStepsRequest_orderedStepArns                                      smithy.SchemaExtensions
-	eReorderRecoveryPlanStepsResponse                                                     smithy.SchemaExtensions
-	eReorderRecoveryPlanStepsResponse_recoveryPlanSteps                                   smithy.SchemaExtensions
-	eRetryDataReplicationRequest                                                          smithy.SchemaExtensions
-	eRetryDataReplicationRequest_sourceServerID                                           smithy.SchemaExtensions
-	eRetryRecoveryPlanExecutionStepRequest                                                smithy.SchemaExtensions
-	eRetryRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn                   smithy.SchemaExtensions
-	eRetryRecoveryPlanExecutionStepResponse                                               smithy.SchemaExtensions
-	eRetryRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep                     smithy.SchemaExtensions
-	eReverseReplicationRequest                                                            smithy.SchemaExtensions
-	eReverseReplicationRequest_recoveryInstanceID                                         smithy.SchemaExtensions
-	eReverseReplicationResponse                                                           smithy.SchemaExtensions
-	eReverseReplicationResponse_reversedDirectionSourceServerArn                          smithy.SchemaExtensions
-	eStartFailbackLaunchRequest                                                           smithy.SchemaExtensions
-	eStartFailbackLaunchRequest_recoveryInstanceIDs                                       smithy.SchemaExtensions
-	eStartFailbackLaunchRequest_tags                                                      smithy.SchemaExtensions
-	eStartFailbackLaunchResponse                                                          smithy.SchemaExtensions
-	eStartFailbackLaunchResponse_job                                                      smithy.SchemaExtensions
-	eStartRecoveryRequest                                                                 smithy.SchemaExtensions
-	eStartRecoveryRequest_sourceServers                                                   smithy.SchemaExtensions
-	eStartRecoveryRequest_isDrill                                                         smithy.SchemaExtensions
-	eStartRecoveryRequest_tags                                                            smithy.SchemaExtensions
-	eStartRecoveryResponse                                                                smithy.SchemaExtensions
-	eStartRecoveryResponse_job                                                            smithy.SchemaExtensions
-	eStartRecoveryPlanExecutionRequest                                                    smithy.SchemaExtensions
-	eStartRecoveryPlanExecutionRequest_recoveryPlanArn                                    smithy.SchemaExtensions
-	eStartRecoveryPlanExecutionRequest_mode                                               smithy.SchemaExtensions
-	eStartRecoveryPlanExecutionRequest_clientToken                                        smithy.SchemaExtensions
-	eStartRecoveryPlanExecutionRequest_sourceServers                                      smithy.SchemaExtensions
-	eStartRecoveryPlanExecutionRequest_tags                                               smithy.SchemaExtensions
-	eStartRecoveryPlanExecutionResponse                                                   smithy.SchemaExtensions
-	eStartRecoveryPlanExecutionResponse_recoveryPlanExecution                             smithy.SchemaExtensions
-	eStartReplicationRequest                                                              smithy.SchemaExtensions
-	eStartReplicationRequest_sourceServerID                                               smithy.SchemaExtensions
-	eStartReplicationResponse                                                             smithy.SchemaExtensions
-	eStartReplicationResponse_sourceServer                                                smithy.SchemaExtensions
-	eStartSourceNetworkRecoveryRequest                                                    smithy.SchemaExtensions
-	eStartSourceNetworkRecoveryRequest_sourceNetworks                                     smithy.SchemaExtensions
-	eStartSourceNetworkRecoveryRequest_deployAsNew                                        smithy.SchemaExtensions
-	eStartSourceNetworkRecoveryRequest_tags                                               smithy.SchemaExtensions
-	eStartSourceNetworkRecoveryResponse                                                   smithy.SchemaExtensions
-	eStartSourceNetworkRecoveryResponse_job                                               smithy.SchemaExtensions
-	eStartSourceNetworkReplicationRequest                                                 smithy.SchemaExtensions
-	eStartSourceNetworkReplicationRequest_sourceNetworkID                                 smithy.SchemaExtensions
-	eStartSourceNetworkReplicationResponse                                                smithy.SchemaExtensions
-	eStartSourceNetworkReplicationResponse_sourceNetwork                                  smithy.SchemaExtensions
-	eStopFailbackRequest                                                                  smithy.SchemaExtensions
-	eStopFailbackRequest_recoveryInstanceID                                               smithy.SchemaExtensions
-	eStopReplicationRequest                                                               smithy.SchemaExtensions
-	eStopReplicationRequest_sourceServerID                                                smithy.SchemaExtensions
-	eStopReplicationResponse                                                              smithy.SchemaExtensions
-	eStopReplicationResponse_sourceServer                                                 smithy.SchemaExtensions
-	eStopSourceNetworkReplicationRequest                                                  smithy.SchemaExtensions
-	eStopSourceNetworkReplicationRequest_sourceNetworkID                                  smithy.SchemaExtensions
-	eStopSourceNetworkReplicationResponse                                                 smithy.SchemaExtensions
-	eStopSourceNetworkReplicationResponse_sourceNetwork                                   smithy.SchemaExtensions
-	eTagResourceRequest                                                                   smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                                       smithy.SchemaExtensions
-	eTagResourceRequest_tags                                                              smithy.SchemaExtensions
-	eTerminateRecoveryInstancesRequest                                                    smithy.SchemaExtensions
-	eTerminateRecoveryInstancesRequest_recoveryInstanceIDs                                smithy.SchemaExtensions
-	eTerminateRecoveryInstancesResponse                                                   smithy.SchemaExtensions
-	eTerminateRecoveryInstancesResponse_job                                               smithy.SchemaExtensions
-	eUntagResourceRequest                                                                 smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                                     smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                                         smithy.SchemaExtensions
-	eUpdateFailbackReplicationConfigurationRequest                                        smithy.SchemaExtensions
-	eUpdateFailbackReplicationConfigurationRequest_recoveryInstanceID                     smithy.SchemaExtensions
-	eUpdateFailbackReplicationConfigurationRequest_name                                   smithy.SchemaExtensions
-	eUpdateFailbackReplicationConfigurationRequest_bandwidthThrottling                    smithy.SchemaExtensions
-	eUpdateFailbackReplicationConfigurationRequest_usePrivateIP                           smithy.SchemaExtensions
-	eUpdateFailbackReplicationConfigurationRequest_internetProtocol                       smithy.SchemaExtensions
-	eUpdateLaunchConfigurationRequest                                                     smithy.SchemaExtensions
-	eUpdateLaunchConfigurationRequest_sourceServerID                                      smithy.SchemaExtensions
-	eUpdateLaunchConfigurationRequest_name                                                smithy.SchemaExtensions
-	eUpdateLaunchConfigurationRequest_launchDisposition                                   smithy.SchemaExtensions
-	eUpdateLaunchConfigurationRequest_targetInstanceTypeRightSizingMethod                 smithy.SchemaExtensions
-	eUpdateLaunchConfigurationRequest_copyPrivateIp                                       smithy.SchemaExtensions
-	eUpdateLaunchConfigurationRequest_copyTags                                            smithy.SchemaExtensions
-	eUpdateLaunchConfigurationRequest_licensing                                           smithy.SchemaExtensions
-	eUpdateLaunchConfigurationRequest_postLaunchEnabled                                   smithy.SchemaExtensions
-	eUpdateLaunchConfigurationRequest_launchIntoInstanceProperties                        smithy.SchemaExtensions
-	eUpdateLaunchConfigurationRequest_recoveryMode                                        smithy.SchemaExtensions
-	eUpdateLaunchConfigurationTemplateRequest                                             smithy.SchemaExtensions
-	eUpdateLaunchConfigurationTemplateRequest_launchConfigurationTemplateID               smithy.SchemaExtensions
-	eUpdateLaunchConfigurationTemplateRequest_launchDisposition                           smithy.SchemaExtensions
-	eUpdateLaunchConfigurationTemplateRequest_targetInstanceTypeRightSizingMethod         smithy.SchemaExtensions
-	eUpdateLaunchConfigurationTemplateRequest_copyPrivateIp                               smithy.SchemaExtensions
-	eUpdateLaunchConfigurationTemplateRequest_copyTags                                    smithy.SchemaExtensions
-	eUpdateLaunchConfigurationTemplateRequest_licensing                                   smithy.SchemaExtensions
-	eUpdateLaunchConfigurationTemplateRequest_exportBucketArn                             smithy.SchemaExtensions
-	eUpdateLaunchConfigurationTemplateRequest_postLaunchEnabled                           smithy.SchemaExtensions
-	eUpdateLaunchConfigurationTemplateRequest_launchIntoSourceInstance                    smithy.SchemaExtensions
-	eUpdateLaunchConfigurationTemplateRequest_recoveryMode                                smithy.SchemaExtensions
-	eUpdateLaunchConfigurationTemplateResponse                                            smithy.SchemaExtensions
-	eUpdateLaunchConfigurationTemplateResponse_launchConfigurationTemplate                smithy.SchemaExtensions
-	eUpdateRecoveryPlanExecutionStepRequest                                               smithy.SchemaExtensions
-	eUpdateRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn                  smithy.SchemaExtensions
-	eUpdateRecoveryPlanExecutionStepRequest_status                                        smithy.SchemaExtensions
-	eUpdateRecoveryPlanExecutionStepRequest_servers                                       smithy.SchemaExtensions
-	eUpdateRecoveryPlanExecutionStepRequest_waitDurationMinutes                           smithy.SchemaExtensions
-	eUpdateRecoveryPlanExecutionStepResponse                                              smithy.SchemaExtensions
-	eUpdateRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep                    smithy.SchemaExtensions
-	eUpdateRecoveryPlanRequest                                                            smithy.SchemaExtensions
-	eUpdateRecoveryPlanRequest_recoveryPlanArn                                            smithy.SchemaExtensions
-	eUpdateRecoveryPlanRequest_name                                                       smithy.SchemaExtensions
-	eUpdateRecoveryPlanRequest_description                                                smithy.SchemaExtensions
-	eUpdateRecoveryPlanResponse                                                           smithy.SchemaExtensions
-	eUpdateRecoveryPlanResponse_recoveryPlan                                              smithy.SchemaExtensions
-	eUpdateRecoveryPlanStepRequest                                                        smithy.SchemaExtensions
-	eUpdateRecoveryPlanStepRequest_recoveryPlanStepArn                                    smithy.SchemaExtensions
-	eUpdateRecoveryPlanStepRequest_stepName                                               smithy.SchemaExtensions
-	eUpdateRecoveryPlanStepRequest_configuration                                          smithy.SchemaExtensions
-	eUpdateRecoveryPlanStepResponse                                                       smithy.SchemaExtensions
-	eUpdateRecoveryPlanStepResponse_recoveryPlanStep                                      smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest                                                smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_sourceServerID                                 smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_name                                           smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_stagingAreaSubnetId                            smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_associateDefaultSecurityGroup                  smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_replicationServersSecurityGroupsIDs            smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_replicationServerInstanceType                  smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_useDedicatedReplicationServer                  smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_defaultLargeStagingDiskType                    smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_replicatedDisks                                smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_ebsEncryption                                  smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_ebsEncryptionKeyArn                            smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_bandwidthThrottling                            smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_dataPlaneRouting                               smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_createPublicIP                                 smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_stagingAreaTags                                smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_pitPolicy                                      smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_autoReplicateNewDisks                          smithy.SchemaExtensions
-	eUpdateReplicationConfigurationRequest_internetProtocol                               smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest                                        smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_replicationConfigurationTemplateID     smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_arn                                    smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_stagingAreaSubnetId                    smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_associateDefaultSecurityGroup          smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs    smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_replicationServerInstanceType          smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_useDedicatedReplicationServer          smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_defaultLargeStagingDiskType            smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_ebsEncryption                          smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_ebsEncryptionKeyArn                    smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_bandwidthThrottling                    smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_dataPlaneRouting                       smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_createPublicIP                         smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_stagingAreaTags                        smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_pitPolicy                              smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_autoReplicateNewDisks                  smithy.SchemaExtensions
-	eUpdateReplicationConfigurationTemplateRequest_internetProtocol                       smithy.SchemaExtensions
+const ns = "com.amazonaws.drs"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAssociateSourceNetworkStack                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "AssociateSourceNetworkStack"}
-	iCancelRecoveryPlanExecution                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CancelRecoveryPlanExecution"}
-	iCreateExtendedSourceServer                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateExtendedSourceServer"}
-	iCreateLaunchConfigurationTemplate                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateLaunchConfigurationTemplate"}
-	iCreateRecoveryPlan                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateRecoveryPlan"}
-	iCreateRecoveryPlanStep                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateRecoveryPlanStep"}
-	iCreateReplicationConfigurationTemplate                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateReplicationConfigurationTemplate"}
-	iCreateSourceNetwork                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateSourceNetwork"}
-	iDeleteJob                                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteJob"}
-	iDeleteLaunchAction                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteLaunchAction"}
-	iDeleteLaunchConfigurationTemplate                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteLaunchConfigurationTemplate"}
-	iDeleteRecoveryInstance                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteRecoveryInstance"}
-	iDeleteRecoveryPlan                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteRecoveryPlan"}
-	iDeleteRecoveryPlanExecution                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteRecoveryPlanExecution"}
-	iDeleteRecoveryPlanStep                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteRecoveryPlanStep"}
-	iDeleteReplicationConfigurationTemplate                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteReplicationConfigurationTemplate"}
-	iDeleteSourceNetwork                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteSourceNetwork"}
-	iDeleteSourceServer                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteSourceServer"}
-	iDescribeJobLogItems                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeJobLogItems"}
-	iDescribeJobs                                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeJobs"}
-	iDescribeLaunchConfigurationTemplates                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeLaunchConfigurationTemplates"}
-	iDescribeRecoveryInstances                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeRecoveryInstances"}
-	iDescribeRecoverySnapshots                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeRecoverySnapshots"}
-	iDescribeReplicationConfigurationTemplates              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeReplicationConfigurationTemplates"}
-	iDescribeSourceNetworks                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeSourceNetworks"}
-	iDescribeSourceServers                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeSourceServers"}
-	iDisconnectRecoveryInstance                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DisconnectRecoveryInstance"}
-	iDisconnectSourceServer                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DisconnectSourceServer"}
-	iExportSourceNetworkCfnTemplate                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ExportSourceNetworkCfnTemplate"}
-	iGetFailbackReplicationConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetFailbackReplicationConfiguration"}
-	iGetLaunchConfiguration                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetLaunchConfiguration"}
-	iGetRecoveryPlan                                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetRecoveryPlan"}
-	iGetRecoveryPlanExecution                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetRecoveryPlanExecution"}
-	iGetRecoveryPlanExecutionStep                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetRecoveryPlanExecutionStep"}
-	iGetRecoveryPlanStep                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetRecoveryPlanStep"}
-	iGetReplicationConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetReplicationConfiguration"}
-	iInitializeService                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "InitializeService"}
-	iListExtensibleSourceServers                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListExtensibleSourceServers"}
-	iListLaunchActions                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListLaunchActions"}
-	iListRecoveryPlanExecutions                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListRecoveryPlanExecutions"}
-	iListRecoveryPlanExecutionSteps                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListRecoveryPlanExecutionSteps"}
-	iListRecoveryPlans                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListRecoveryPlans"}
-	iListRecoveryPlanSteps                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListRecoveryPlanSteps"}
-	iListStagingAccounts                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListStagingAccounts"}
-	iListTagsForResource                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListTagsForResource"}
-	iPutLaunchAction                                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "PutLaunchAction"}
-	iReorderRecoveryPlanSteps                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReorderRecoveryPlanSteps"}
-	iRetryDataReplication                                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RetryDataReplication"}
-	iRetryRecoveryPlanExecutionStep                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RetryRecoveryPlanExecutionStep"}
-	iReverseReplication                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReverseReplication"}
-	iStartFailbackLaunch                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartFailbackLaunch"}
-	iStartRecovery                                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartRecovery"}
-	iStartRecoveryPlanExecution                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartRecoveryPlanExecution"}
-	iStartReplication                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartReplication"}
-	iStartSourceNetworkRecovery                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartSourceNetworkRecovery"}
-	iStartSourceNetworkReplication                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartSourceNetworkReplication"}
-	iStopFailback                                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StopFailback"}
-	iStopReplication                                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StopReplication"}
-	iStopSourceNetworkReplication                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StopSourceNetworkReplication"}
-	iTagResource                                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "TagResource"}
-	iTerminateRecoveryInstances                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "TerminateRecoveryInstances"}
-	iUntagResource                                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UntagResource"}
-	iUpdateFailbackReplicationConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateFailbackReplicationConfiguration"}
-	iUpdateLaunchConfiguration                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateLaunchConfiguration"}
-	iUpdateLaunchConfigurationTemplate                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateLaunchConfigurationTemplate"}
-	iUpdateRecoveryPlan                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateRecoveryPlan"}
-	iUpdateRecoveryPlanExecutionStep                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateRecoveryPlanExecutionStep"}
-	iUpdateRecoveryPlanStep                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateRecoveryPlanStep"}
-	iUpdateReplicationConfiguration                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateReplicationConfiguration"}
-	iUpdateReplicationConfigurationTemplate                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateReplicationConfigurationTemplate"}
-	i_ElasticDisasterRecoveryService                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ElasticDisasterRecoveryService"}
-	iAccessDeniedException                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "AccessDeniedException"}
-	iAccount                                                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "Account"}
-	i_AccountID                                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "AccountID"}
-	i_AccountIDs                                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "AccountIDs"}
-	i_Accounts                                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "Accounts"}
-	i_AgentVersion                                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "AgentVersion"}
-	i_ARN                                                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ARN"}
-	i_AwsAvailabilityZone                                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "AwsAvailabilityZone"}
-	i_AwsRegion                                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "AwsRegion"}
-	i_BoundedString                                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "BoundedString"}
-	i_CfnStackName                                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CfnStackName"}
-	i_ClientIdempotencyToken                                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ClientIdempotencyToken"}
-	iConflictException                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ConflictException"}
-	i_ConversionMap                                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ConversionMap"}
-	iConversionProperties                                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ConversionProperties"}
-	iCPU                                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CPU"}
-	i_Cpus                                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "Cpus"}
-	iDataReplicationError                                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DataReplicationError"}
-	i_DataReplicationErrorString                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DataReplicationErrorString"}
-	iDataReplicationInfo                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DataReplicationInfo"}
-	iDataReplicationInfoReplicatedDisk                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DataReplicationInfoReplicatedDisk"}
-	i_DataReplicationInfoReplicatedDisks                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DataReplicationInfoReplicatedDisks"}
-	iDataReplicationInitiation                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DataReplicationInitiation"}
-	iDataReplicationInitiationStep                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DataReplicationInitiationStep"}
-	i_DataReplicationInitiationStepName                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DataReplicationInitiationStepName"}
-	i_DataReplicationInitiationSteps                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DataReplicationInitiationSteps"}
-	i_DataReplicationInitiationStepStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DataReplicationInitiationStepStatus"}
-	i_DataReplicationState                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DataReplicationState"}
-	iDescribeJobsRequestFilters                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeJobsRequestFilters"}
-	i_DescribeJobsRequestFiltersJobIDs                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeJobsRequestFiltersJobIDs"}
-	i_DescribeRecoveryInstancesItems                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeRecoveryInstancesItems"}
-	iDescribeRecoveryInstancesRequestFilters                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeRecoveryInstancesRequestFilters"}
-	iDescribeRecoverySnapshotsRequestFilters                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeRecoverySnapshotsRequestFilters"}
-	iDescribeSourceNetworksRequestFilters                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeSourceNetworksRequestFilters"}
-	i_DescribeSourceNetworksRequestFiltersIDs               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeSourceNetworksRequestFiltersIDs"}
-	iDescribeSourceServersRequestFilters                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeSourceServersRequestFilters"}
-	i_DescribeSourceServersRequestFiltersIDs                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeSourceServersRequestFiltersIDs"}
-	iDisk                                                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "Disk"}
-	i_Disks                                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "Disks"}
-	i_EbsSnapshot                                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "EbsSnapshot"}
-	i_EbsSnapshotsList                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "EbsSnapshotsList"}
-	i_EbsVolumeID                                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "EbsVolumeID"}
-	i_EC2InstanceID                                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "EC2InstanceID"}
-	i_EC2InstanceState                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "EC2InstanceState"}
-	i_EC2InstanceType                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "EC2InstanceType"}
-	iErrorDetail                                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ErrorDetail"}
-	iEventResourceData                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "EventResourceData"}
-	iExecutionServerStepConfiguration                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ExecutionServerStepConfiguration"}
-	i_ExtensionStatus                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ExtensionStatus"}
-	i_FailbackLaunchType                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "FailbackLaunchType"}
-	i_FailbackReplicationError                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "FailbackReplicationError"}
-	i_FailbackState                                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "FailbackState"}
-	i_FailureReason                                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "FailureReason"}
-	iIdentificationHints                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "IdentificationHints"}
-	i_InitiatedBy                                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "InitiatedBy"}
-	iInternalServerException                                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "InternalServerException"}
-	i_InternetProtocol                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "InternetProtocol"}
-	i_IPsList                                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "IPsList"}
-	i_ISO8601DatetimeString                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ISO8601DatetimeString"}
-	i_ISO8601DurationString                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ISO8601DurationString"}
-	iJob                                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "Job"}
-	i_JobEventAttemptCount                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "JobEventAttemptCount"}
-	i_JobID                                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "JobID"}
-	iJobLog                                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "JobLog"}
-	i_JobLogEvent                                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "JobLogEvent"}
-	iJobLogEventData                                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "JobLogEventData"}
-	i_JobLogs                                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "JobLogs"}
-	i_JobsList                                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "JobsList"}
-	i_JobStatus                                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "JobStatus"}
-	i_JobType                                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "JobType"}
-	i_LargeBoundedString                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LargeBoundedString"}
-	i_LastLaunchResult                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LastLaunchResult"}
-	i_LastLaunchType                                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LastLaunchType"}
-	iLaunchAction                                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchAction"}
-	i_LaunchActionCategory                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionCategory"}
-	i_LaunchActionDescription                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionDescription"}
-	i_LaunchActionId                                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionId"}
-	i_LaunchActionIds                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionIds"}
-	i_LaunchActionName                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionName"}
-	i_LaunchActionOrder                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionOrder"}
-	iLaunchActionParameter                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionParameter"}
-	i_LaunchActionParameterName                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionParameterName"}
-	i_LaunchActionParameters                                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionParameters"}
-	i_LaunchActionParameterType                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionParameterType"}
-	i_LaunchActionParameterValue                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionParameterValue"}
-	i_LaunchActionResourceId                                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionResourceId"}
-	iLaunchActionRun                                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionRun"}
-	i_LaunchActionRunId                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionRunId"}
-	i_LaunchActionRuns                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionRuns"}
-	i_LaunchActionRunStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionRunStatus"}
-	i_LaunchActions                                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActions"}
-	iLaunchActionsRequestFilters                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionsRequestFilters"}
-	iLaunchActionsStatus                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionsStatus"}
-	i_LaunchActionType                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionType"}
-	i_LaunchActionVersion                                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchActionVersion"}
-	iLaunchConfigurationTemplate                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchConfigurationTemplate"}
-	i_LaunchConfigurationTemplateID                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchConfigurationTemplateID"}
-	i_LaunchConfigurationTemplateIDs                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchConfigurationTemplateIDs"}
-	i_LaunchConfigurationTemplates                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchConfigurationTemplates"}
-	i_LaunchDisposition                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchDisposition"}
-	iLaunchIntoInstanceProperties                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchIntoInstanceProperties"}
-	i_LaunchStatus                                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchStatus"}
-	iLicensing                                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "Licensing"}
-	iLifeCycle                                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LifeCycle"}
-	iLifeCycleLastLaunch                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LifeCycleLastLaunch"}
-	iLifeCycleLastLaunchInitiated                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LifeCycleLastLaunchInitiated"}
-	iListRecoveryPlanExecutionStepsFilter                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListRecoveryPlanExecutionStepsFilter"}
-	i_MaxResultsReplicatingSourceServers                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "MaxResultsReplicatingSourceServers"}
-	i_MaxResultsType                                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "MaxResultsType"}
-	i_MultiAzEnabledType                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "MultiAzEnabledType"}
-	iNetworkInterface                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "NetworkInterface"}
-	i_NetworkInterfaces                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "NetworkInterfaces"}
-	i_OriginEnvironment                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "OriginEnvironment"}
-	iOS                                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "OS"}
-	i_OutpostARN                                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "OutpostARN"}
-	i_PaginationToken                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "PaginationToken"}
-	iParticipatingResource                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ParticipatingResource"}
-	iParticipatingResourceID                                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ParticipatingResourceID"}
-	i_ParticipatingResources                                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ParticipatingResources"}
-	iParticipatingServer                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ParticipatingServer"}
-	i_ParticipatingServers                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ParticipatingServers"}
-	i_PITPolicy                                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "PITPolicy"}
-	iPITPolicyRule                                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "PITPolicyRule"}
-	i_PITPolicyRuleUnits                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "PITPolicyRuleUnits"}
-	i_PositiveInteger                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "PositiveInteger"}
-	iProductCode                                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ProductCode"}
-	i_ProductCodeId                                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ProductCodeId"}
-	i_ProductCodeMode                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ProductCodeMode"}
-	i_ProductCodes                                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ProductCodes"}
-	iRecoveryInstance                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstance"}
-	iRecoveryInstanceDataReplicationError                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceDataReplicationError"}
-	iRecoveryInstanceDataReplicationInfo                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceDataReplicationInfo"}
-	iRecoveryInstanceDataReplicationInfoReplicatedDisk      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceDataReplicationInfoReplicatedDisk"}
-	i_RecoveryInstanceDataReplicationInfoReplicatedDisks    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceDataReplicationInfoReplicatedDisks"}
-	iRecoveryInstanceDataReplicationInitiation              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceDataReplicationInitiation"}
-	iRecoveryInstanceDataReplicationInitiationStep          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceDataReplicationInitiationStep"}
-	i_RecoveryInstanceDataReplicationInitiationStepName     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceDataReplicationInitiationStepName"}
-	i_RecoveryInstanceDataReplicationInitiationSteps        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceDataReplicationInitiationSteps"}
-	i_RecoveryInstanceDataReplicationInitiationStepStatus   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceDataReplicationInitiationStepStatus"}
-	i_RecoveryInstanceDataReplicationState                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceDataReplicationState"}
-	iRecoveryInstanceDisk                                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceDisk"}
-	i_RecoveryInstanceDisks                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceDisks"}
-	iRecoveryInstanceFailback                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceFailback"}
-	i_RecoveryInstanceID                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceID"}
-	i_RecoveryInstanceIDs                                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceIDs"}
-	iRecoveryInstanceProperties                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstanceProperties"}
-	i_RecoveryInstancesForTerminationRequest                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryInstancesForTerminationRequest"}
-	iRecoveryLifeCycle                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryLifeCycle"}
-	i_RecoveryMode                                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryMode"}
-	iRecoveryPlan                                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlan"}
-	i_RecoveryPlanDescription                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanDescription"}
-	iRecoveryPlanExecution                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanExecution"}
-	i_RecoveryPlanExecutionMode                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanExecutionMode"}
-	iRecoveryPlanExecutionServer                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanExecutionServer"}
-	i_RecoveryPlanExecutionServers                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanExecutionServers"}
-	iRecoveryPlanExecutionSourceServer                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanExecutionSourceServer"}
-	i_RecoveryPlanExecutionSourceServerList                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanExecutionSourceServerList"}
-	i_RecoveryPlanExecutionStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanExecutionStatus"}
-	iRecoveryPlanExecutionStep                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanExecutionStep"}
-	iRecoveryPlanExecutionStepConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanExecutionStepConfiguration"}
-	i_RecoveryPlanExecutionStepStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanExecutionStepStatus"}
-	iRecoveryPlanExecutionStepSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanExecutionStepSummary"}
-	i_RecoveryPlanExecutionStepSummaryList                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanExecutionStepSummaryList"}
-	iRecoveryPlanExecutionSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanExecutionSummary"}
-	i_RecoveryPlanExecutionSummaryList                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanExecutionSummaryList"}
-	i_RecoveryPlanName                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanName"}
-	iRecoveryPlanServer                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanServer"}
-	i_RecoveryPlanServerImpactLevel                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanServerImpactLevel"}
-	i_RecoveryPlanServers                                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanServers"}
-	i_RecoveryPlanStatus                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanStatus"}
-	iRecoveryPlanStep                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanStep"}
-	i_RecoveryPlanStepArnList                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanStepArnList"}
-	iRecoveryPlanStepConfiguration                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanStepConfiguration"}
-	i_RecoveryPlanStepList                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanStepList"}
-	i_RecoveryPlanStepName                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanStepName"}
-	i_RecoveryPlanStepOrder                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanStepOrder"}
-	iRecoveryPlanSummary                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanSummary"}
-	i_RecoveryPlanSummaryList                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryPlanSummaryList"}
-	i_RecoveryResult                                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoveryResult"}
-	iRecoverySnapshot                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoverySnapshot"}
-	i_RecoverySnapshotID                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoverySnapshotID"}
-	i_RecoverySnapshotsList                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoverySnapshotsList"}
-	i_RecoverySnapshotsOrder                                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RecoverySnapshotsOrder"}
-	i_ReplicationConfigurationDataPlaneRouting              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReplicationConfigurationDataPlaneRouting"}
-	i_ReplicationConfigurationDefaultLargeStagingDiskType   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReplicationConfigurationDefaultLargeStagingDiskType"}
-	i_ReplicationConfigurationEbsEncryption                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReplicationConfigurationEbsEncryption"}
-	iReplicationConfigurationReplicatedDisk                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReplicationConfigurationReplicatedDisk"}
-	i_ReplicationConfigurationReplicatedDisks               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReplicationConfigurationReplicatedDisks"}
-	i_ReplicationConfigurationReplicatedDiskStagingDiskType = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReplicationConfigurationReplicatedDiskStagingDiskType"}
-	iReplicationConfigurationTemplate                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReplicationConfigurationTemplate"}
-	i_ReplicationConfigurationTemplateID                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReplicationConfigurationTemplateID"}
-	i_ReplicationConfigurationTemplateIDs                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReplicationConfigurationTemplateIDs"}
-	i_ReplicationConfigurationTemplates                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReplicationConfigurationTemplates"}
-	i_ReplicationDirection                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReplicationDirection"}
-	i_ReplicationServersSecurityGroupsIDs                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReplicationServersSecurityGroupsIDs"}
-	i_ReplicationStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReplicationStatus"}
-	iResourceNotFoundException                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ResourceNotFoundException"}
-	i_SecurityGroupID                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SecurityGroupID"}
-	i_SensitiveBoundedString                                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SensitiveBoundedString"}
-	iServerStepConfiguration                                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ServerStepConfiguration"}
-	iServiceQuotaExceededException                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ServiceQuotaExceededException"}
-	i_SmallBoundedString                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SmallBoundedString"}
-	iSourceCloudProperties                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SourceCloudProperties"}
-	iSourceNetwork                                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SourceNetwork"}
-	iSourceNetworkData                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SourceNetworkData"}
-	i_SourceNetworkID                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SourceNetworkID"}
-	i_SourceNetworksList                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SourceNetworksList"}
-	iSourceProperties                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SourceProperties"}
-	iSourceServer                                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SourceServer"}
-	i_SourceServerArchitecture                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SourceServerArchitecture"}
-	i_SourceServerARN                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SourceServerARN"}
-	i_SourceServerID                                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SourceServerID"}
-	i_SourceServerIDs                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SourceServerIDs"}
-	i_SourceServersList                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SourceServersList"}
-	i_SsmDocumentName                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SsmDocumentName"}
-	iStagingArea                                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StagingArea"}
-	iStagingSourceServer                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StagingSourceServer"}
-	i_StagingSourceServersList                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StagingSourceServersList"}
-	i_StartFailbackRequestRecoveryInstanceIDs               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartFailbackRequestRecoveryInstanceIDs"}
-	iStartRecoveryRequestSourceServer                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartRecoveryRequestSourceServer"}
-	i_StartRecoveryRequestSourceServers                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartRecoveryRequestSourceServers"}
-	i_StartSourceNetworkRecoveryRequestNetworkEntries       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartSourceNetworkRecoveryRequestNetworkEntries"}
-	iStartSourceNetworkRecoveryRequestNetworkEntry          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartSourceNetworkRecoveryRequestNetworkEntry"}
-	i_StrictDRSARN                                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StrictDRSARN"}
-	i_StrictlyPositiveInteger                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StrictlyPositiveInteger"}
-	i_SubnetID                                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "SubnetID"}
-	i_TagKey                                                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "TagKey"}
-	i_TagKeys                                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "TagKeys"}
-	i_TagsMap                                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "TagsMap"}
-	i_TagValue                                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "TagValue"}
-	i_TargetInstanceTypeRightSizingMethod                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "TargetInstanceTypeRightSizingMethod"}
-	iThrottlingException                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ThrottlingException"}
-	iUninitializedAccountException                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UninitializedAccountException"}
-	iValidationException                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ValidationException"}
-	iValidationExceptionField                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ValidationExceptionFieldList"}
-	i_ValidationExceptionReason                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ValidationExceptionReason"}
-	i_VolumeStatus                                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "VolumeStatus"}
-	i_VolumeToConversionMap                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "VolumeToConversionMap"}
-	i_VolumeToProductCodes                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "VolumeToProductCodes"}
-	i_VolumeToSizeMap                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "VolumeToSizeMap"}
-	i_VpcID                                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "VpcID"}
-	i_WaitDurationMinutes                                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "WaitDurationMinutes"}
-	iWaitStepConfiguration                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "WaitStepConfiguration"}
-	iAssociateSourceNetworkStackRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "AssociateSourceNetworkStackRequest"}
-	iAssociateSourceNetworkStackResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "AssociateSourceNetworkStackResponse"}
-	iCancelRecoveryPlanExecutionRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CancelRecoveryPlanExecutionRequest"}
-	iCancelRecoveryPlanExecutionResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CancelRecoveryPlanExecutionResponse"}
-	iCreateExtendedSourceServerRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateExtendedSourceServerRequest"}
-	iCreateExtendedSourceServerResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateExtendedSourceServerResponse"}
-	iCreateLaunchConfigurationTemplateRequest               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateLaunchConfigurationTemplateRequest"}
-	iCreateLaunchConfigurationTemplateResponse              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateLaunchConfigurationTemplateResponse"}
-	iCreateRecoveryPlanRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateRecoveryPlanRequest"}
-	iCreateRecoveryPlanResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateRecoveryPlanResponse"}
-	iCreateRecoveryPlanStepRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateRecoveryPlanStepRequest"}
-	iCreateRecoveryPlanStepResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateRecoveryPlanStepResponse"}
-	iCreateReplicationConfigurationTemplateRequest          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateReplicationConfigurationTemplateRequest"}
-	iCreateSourceNetworkRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateSourceNetworkRequest"}
-	iCreateSourceNetworkResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "CreateSourceNetworkResponse"}
-	iDeleteJobRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteJobRequest"}
-	iDeleteJobResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteJobResponse"}
-	iDeleteLaunchActionRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteLaunchActionRequest"}
-	iDeleteLaunchActionResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteLaunchActionResponse"}
-	iDeleteLaunchConfigurationTemplateRequest               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteLaunchConfigurationTemplateRequest"}
-	iDeleteLaunchConfigurationTemplateResponse              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteLaunchConfigurationTemplateResponse"}
-	iDeleteRecoveryInstanceRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteRecoveryInstanceRequest"}
-	iDeleteRecoveryPlanExecutionRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteRecoveryPlanExecutionRequest"}
-	iDeleteRecoveryPlanExecutionResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteRecoveryPlanExecutionResponse"}
-	iDeleteRecoveryPlanRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteRecoveryPlanRequest"}
-	iDeleteRecoveryPlanResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteRecoveryPlanResponse"}
-	iDeleteRecoveryPlanStepRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteRecoveryPlanStepRequest"}
-	iDeleteRecoveryPlanStepResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteRecoveryPlanStepResponse"}
-	iDeleteReplicationConfigurationTemplateRequest          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteReplicationConfigurationTemplateRequest"}
-	iDeleteReplicationConfigurationTemplateResponse         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteReplicationConfigurationTemplateResponse"}
-	iDeleteSourceNetworkRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteSourceNetworkRequest"}
-	iDeleteSourceNetworkResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteSourceNetworkResponse"}
-	iDeleteSourceServerRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteSourceServerRequest"}
-	iDeleteSourceServerResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DeleteSourceServerResponse"}
-	iDescribeJobLogItemsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeJobLogItemsRequest"}
-	iDescribeJobLogItemsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeJobLogItemsResponse"}
-	iDescribeJobsRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeJobsRequest"}
-	iDescribeJobsResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeJobsResponse"}
-	iDescribeLaunchConfigurationTemplatesRequest            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeLaunchConfigurationTemplatesRequest"}
-	iDescribeLaunchConfigurationTemplatesResponse           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeLaunchConfigurationTemplatesResponse"}
-	iDescribeRecoveryInstancesRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeRecoveryInstancesRequest"}
-	iDescribeRecoveryInstancesResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeRecoveryInstancesResponse"}
-	iDescribeRecoverySnapshotsRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeRecoverySnapshotsRequest"}
-	iDescribeRecoverySnapshotsResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeRecoverySnapshotsResponse"}
-	iDescribeReplicationConfigurationTemplatesRequest       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeReplicationConfigurationTemplatesRequest"}
-	iDescribeReplicationConfigurationTemplatesResponse      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeReplicationConfigurationTemplatesResponse"}
-	iDescribeSourceNetworksRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeSourceNetworksRequest"}
-	iDescribeSourceNetworksResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeSourceNetworksResponse"}
-	iDescribeSourceServersRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeSourceServersRequest"}
-	iDescribeSourceServersResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DescribeSourceServersResponse"}
-	iDisconnectRecoveryInstanceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DisconnectRecoveryInstanceRequest"}
-	iDisconnectSourceServerRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "DisconnectSourceServerRequest"}
-	iExportSourceNetworkCfnTemplateRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ExportSourceNetworkCfnTemplateRequest"}
-	iExportSourceNetworkCfnTemplateResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ExportSourceNetworkCfnTemplateResponse"}
-	iGetFailbackReplicationConfigurationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetFailbackReplicationConfigurationRequest"}
-	iGetFailbackReplicationConfigurationResponse            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetFailbackReplicationConfigurationResponse"}
-	iGetLaunchConfigurationRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetLaunchConfigurationRequest"}
-	iLaunchConfiguration                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "LaunchConfiguration"}
-	iGetRecoveryPlanExecutionRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetRecoveryPlanExecutionRequest"}
-	iGetRecoveryPlanExecutionResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetRecoveryPlanExecutionResponse"}
-	iGetRecoveryPlanExecutionStepRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetRecoveryPlanExecutionStepRequest"}
-	iGetRecoveryPlanExecutionStepResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetRecoveryPlanExecutionStepResponse"}
-	iGetRecoveryPlanRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetRecoveryPlanRequest"}
-	iGetRecoveryPlanResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetRecoveryPlanResponse"}
-	iGetRecoveryPlanStepRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetRecoveryPlanStepRequest"}
-	iGetRecoveryPlanStepResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetRecoveryPlanStepResponse"}
-	iGetReplicationConfigurationRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "GetReplicationConfigurationRequest"}
-	iReplicationConfiguration                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReplicationConfiguration"}
-	iInitializeServiceRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "InitializeServiceRequest"}
-	iInitializeServiceResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "InitializeServiceResponse"}
-	iListExtensibleSourceServersRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListExtensibleSourceServersRequest"}
-	iListExtensibleSourceServersResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListExtensibleSourceServersResponse"}
-	iListLaunchActionsRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListLaunchActionsRequest"}
-	iListLaunchActionsResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListLaunchActionsResponse"}
-	iListRecoveryPlanExecutionsRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListRecoveryPlanExecutionsRequest"}
-	iListRecoveryPlanExecutionsResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListRecoveryPlanExecutionsResponse"}
-	iListRecoveryPlanExecutionStepsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListRecoveryPlanExecutionStepsRequest"}
-	iListRecoveryPlanExecutionStepsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListRecoveryPlanExecutionStepsResponse"}
-	iListRecoveryPlansRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListRecoveryPlansRequest"}
-	iListRecoveryPlansResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListRecoveryPlansResponse"}
-	iListRecoveryPlanStepsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListRecoveryPlanStepsRequest"}
-	iListRecoveryPlanStepsResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListRecoveryPlanStepsResponse"}
-	iListStagingAccountsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListStagingAccountsRequest"}
-	iListStagingAccountsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListStagingAccountsResponse"}
-	iListTagsForResourceRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ListTagsForResourceResponse"}
-	iPutLaunchActionRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "PutLaunchActionRequest"}
-	iPutLaunchActionResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "PutLaunchActionResponse"}
-	iReorderRecoveryPlanStepsRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReorderRecoveryPlanStepsRequest"}
-	iReorderRecoveryPlanStepsResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReorderRecoveryPlanStepsResponse"}
-	iRetryDataReplicationRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RetryDataReplicationRequest"}
-	iRetryRecoveryPlanExecutionStepRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RetryRecoveryPlanExecutionStepRequest"}
-	iRetryRecoveryPlanExecutionStepResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "RetryRecoveryPlanExecutionStepResponse"}
-	iReverseReplicationRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReverseReplicationRequest"}
-	iReverseReplicationResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "ReverseReplicationResponse"}
-	iStartFailbackLaunchRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartFailbackLaunchRequest"}
-	iStartFailbackLaunchResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartFailbackLaunchResponse"}
-	iStartRecoveryRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartRecoveryRequest"}
-	iStartRecoveryResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartRecoveryResponse"}
-	iStartRecoveryPlanExecutionRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartRecoveryPlanExecutionRequest"}
-	iStartRecoveryPlanExecutionResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartRecoveryPlanExecutionResponse"}
-	iStartReplicationRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartReplicationRequest"}
-	iStartReplicationResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartReplicationResponse"}
-	iStartSourceNetworkRecoveryRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartSourceNetworkRecoveryRequest"}
-	iStartSourceNetworkRecoveryResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartSourceNetworkRecoveryResponse"}
-	iStartSourceNetworkReplicationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartSourceNetworkReplicationRequest"}
-	iStartSourceNetworkReplicationResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StartSourceNetworkReplicationResponse"}
-	iStopFailbackRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StopFailbackRequest"}
-	iStopReplicationRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StopReplicationRequest"}
-	iStopReplicationResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StopReplicationResponse"}
-	iStopSourceNetworkReplicationRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StopSourceNetworkReplicationRequest"}
-	iStopSourceNetworkReplicationResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "StopSourceNetworkReplicationResponse"}
-	iTagResourceRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "TagResourceRequest"}
-	iTerminateRecoveryInstancesRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "TerminateRecoveryInstancesRequest"}
-	iTerminateRecoveryInstancesResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "TerminateRecoveryInstancesResponse"}
-	iUntagResourceRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UntagResourceRequest"}
-	iUpdateFailbackReplicationConfigurationRequest          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateFailbackReplicationConfigurationRequest"}
-	iUpdateLaunchConfigurationRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateLaunchConfigurationRequest"}
-	iUpdateLaunchConfigurationTemplateRequest               = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateLaunchConfigurationTemplateRequest"}
-	iUpdateLaunchConfigurationTemplateResponse              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateLaunchConfigurationTemplateResponse"}
-	iUpdateRecoveryPlanExecutionStepRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateRecoveryPlanExecutionStepRequest"}
-	iUpdateRecoveryPlanExecutionStepResponse                = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateRecoveryPlanExecutionStepResponse"}
-	iUpdateRecoveryPlanRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateRecoveryPlanRequest"}
-	iUpdateRecoveryPlanResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateRecoveryPlanResponse"}
-	iUpdateRecoveryPlanStepRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateRecoveryPlanStepRequest"}
-	iUpdateRecoveryPlanStepResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateRecoveryPlanStepResponse"}
-	iUpdateReplicationConfigurationRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateReplicationConfigurationRequest"}
-	iUpdateReplicationConfigurationTemplateRequest          = smithy.ShapeName{Namespace: "com.amazonaws.drs", Name: "UpdateReplicationConfigurationTemplateRequest"}
-	pBoolean                                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pString                                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eeJgY,
+	eDPgA,
+	epzNf,
+	e5u2S,
+	euo8O,
+	eWIbI,
+	eZKcw,
+	eiQLe,
+	eOWAU,
+	ercbn,
+	eMDIK,
+	eWm93,
+	eBWgg,
+	e86Sv,
+	eCIwE,
+	e1z64,
+	eAkxR,
+	epU1i,
+	eudkN,
+	eQwSJ,
+	eHyhd,
+	eAhJl,
+	euc6x,
+	eF9TT,
+	efJHr,
+	e5izb,
+	e6YVJ,
+	epsec,
+	e4oGi,
+	eeoUp,
+	ehKnw,
+	eW1eJ,
+	ed2OR,
+	eRP37,
+	eYCWc,
+	euekB,
+	edrz8,
+	ey9g0,
+	eVTFR,
+	el1Cf,
+	eQ2ow,
+	e91Ti,
+	ePNzZ,
+	eNSuF,
+	eM9Sf,
+	ePDYi,
+	eNjB0,
+	eH21r,
+	emabF,
+	eFqLT,
+	eas7u,
+	ebB1R,
+	e3OVl,
+	eyFCU,
+	eN7Ip,
+	eyaWe,
+	eyGV9,
+	efZt8,
+	eRk42,
+	eTF9d,
+	e0yAN,
+	edZFM,
+	emr6M,
+	e90VX,
+	eAALY,
+	esnYT,
+	eD0IZ,
+	e1wqj,
+	e2GQY,
+	eyQUv,
+	eIrR5,
+	erhKV, eeVOu, exMAA,
+	eQoNu, eC7Ov,
+	eNklB,
+	eEW79, erEqV,
+	eVuhZ, eqfUf,
+	eNugr,
+	ev8pW,
+	eKgyb,
+	eWIKK,
+	eFXf9,
+	ebCW6,
+	e2yC1,
+	erXRE, eXdI4, eIBLf, euFRI, erLQn,
+	eFVZ0, e5mhd, ePvSP,
+	e0nhG, eF081, eIfpl, espgz, emhkc, ei3XN, eFNF8,
+	emD1R, e09v7, e3ecq,
+	e14Uw, epAsL,
+	ewdTT, ejs17, eGiao,
+	egG20,
+	eMjro, eauTW, edpA9, eYNd6, eQ3Sk, ey2cZ, egSlG, ev268, ewAyQ,
+	eKMKN, ezeOG, e7UBo, e5kJ2, e8wln, emZs6, ey72y,
+	erkAp, e6NS8,
+	ehIVT, elXPs, eUeqs, eqilk,
+	efTb3, exWQF, e0kCY,
+	eAOEY,
+	e7B8U, exNtK,
+	ezUdV,
+	eWDEQ,
+	enD7Z, ertMq, e8fDs, eGu3Z,
+	eO5cC, ezVhm,
+	etdlW, eMtQd,
+	ekHrw, eIl9D, el5nd,
+	ew71l, eN4ma, eFGC2,
+	eehND, eSJXG, e2QpY, efGI7,
+	eBDEc, eb2Bq,
+	e4ca0, eyDiO, ezD5P, edBrd,
+	eRASv, ezOWy,
+	e5Z49, eVAmv, eZqIN,
+	eG7xR, eV0xM,
+	eGhSN,
+	eUBgw, eh5Z9,
+	eKWK9,
+	elzcG,
+	eOrvb,
+	eGBLt,
+	eIqub, eiBbu, eJqlb,
+	eZrTK, ePrRB,
+	eReI6, ehkeT,
+	eEfrT,
+	ei92V,
+	e0Hsl,
+	e64Kv,
+	e9PO8,
+	eDLA4, er0KF, eFlCq, eB4PD, eFYVf,
+	exUYk,
+	ew1MU, eFXmQ, eYgVK,
+	eyq4l,
+	ePaqY, eNFYA,
+	ewo5N,
+	e6hye,
+	eLr36, eA3Qy, egm8B, ewZOC, eE7uj, eiWzd, ePUno, eNrF3, e82Ds, estrD, eDtKm,
+	eYf6J,
+	eOycs,
+	eckq6, ecQsh, eCS26, efqR8,
+	epszR,
+	eqLbD, eNHR8, eETkS, ec7uS, eJsV3, eoJcp, ezpYB, eRziQ, e7vnS,
+	e2KvZ, eo36Y,
+	eIwt9, eCjiL,
+	eK2Xb,
+	e9inJ,
+	eRweW,
+	ezyvf,
+	eLouB,
+	eSvlW, eaB8I, eIWW4, ezp3j, er3hL, exgVj, erkzw, eTH0y, ezt7f, e6fW6, eJtbx, exUI1,
+	egSzE,
+	eY5Dc,
+	ewUYj,
+	epilA, eoXBd,
+	e3Pnw,
+	esrXA,
+	exADH, euCDS, eY7WD,
+	eUEZz,
+	e4JGc, eImiM, e07XO,
+	eJ57p,
+	e5uTv,
+	epB2X,
+	eWSVd, ez19V, eoidI, eQXWB, edB95,
+	einEN,
+	eJIZ7, extxw,
+	e9rrV,
+	eUg11, eJtIB,
+	em8I1, eZ9PW,
+	eOr4f, esRbN, ekT7c,
+	eZAsn,
+	eZqGh,
+	eLrWd, eYkON, ePPjg, eFneg, exopZ, e95KH, eIW5D, e8Sfv, em7tY, er7Un, en30f, eOAZK, ePSor,
+	ezuTY,
+	e821y, eAZcz,
+	enGMQ, eNxFU,
+	elqpN,
+	eTEzg, eiHDz,
+	ehfRD,
+	erGZB, emkhC,
+	e8wqu, e6U3z, eOhj9, eo51Y, ehU9a, eVzSU,
+	en7FA, e2WtZ, ex7HK,
+	eW0Vm, ebKtz, eCqOm, es4lv,
+	e9ldo, en7L2,
+	eYWhw,
+	eBjuh,
+	eAIOC,
+	ei8co, eUI7k, em3N6, ezkM0,
+	e2vsS, ewRmO,
+	eFlxv,
+	eIopN, eb6Ec,
+	eazRo,
+	eMfLZ,
+	ePRxx, eZUUy, etvtQ,
+	eyu1K, e2uYj,
+	edUYH, eyAs8,
+	egSpx, ewz4q, eQblF, eSKdT, enpX7,
+	eFhij, ei3xC,
+	eOmwc, eAKLr,
+	eKZf5, eL0ue, eq3dp, eBpXN, eIJIB, eUGnt,
+	eVr9d,
+	e3j1L,
+	ecULp, eyY4h, e3dvU,
+	ePEMR,
+	evfI6,
+	etDlH, edvCL,
+	eIIFi, e4Jw8, evAJj, esSoV, eG24o, eXWk9, e7KGH, ecO0J, e8JnX, eSrI2, eE3cR, eq3Ft, elFzf, eEmok, egr1t, eg9hy, eYIhz,
+	eZlHz, e1atS, e05mQ,
+	e8Pfb, em0D2, e1JeH, emvMa, eYgvQ, eK7CC, e1qL1, eFfhD, eB0vx,
+	eWTv1, eWQ7j, eLRat, eCpyn, ecolq, eXUQj,
+	ePXBk, eEF6M,
+	eQ3ca, eTEVp, e0Mgt,
+	eYMOJ, eHyDH, eMiwI,
+	e0iEv,
+	e4Ih7, ensyk,
+	eaMFU,
+	e11gV,
+	eNNIx, e1hWF, eR8lx, ebHTF,
+	eycDk, eCwai,
+	ejMT0, eiHTs, eKBn7, e60oA, eNadm, ecyA2, eKBvy, epRQ6, epCqH, eYaEY, eMKNJ,
+	eXzUV,
+	ez9pE, eryQe,
+	eWtJI, ehy82, etQxC, et38I, eTzLV, eXgeT, e2hIj, ejnm3,
+	eJOPM, e3ycq,
+	eOn4W, ey1Sl, ec3dk, e3LZp,
+	elpiP,
+	eDODr, eDheu, elzev, eULMt, eFVkj, eIpx3, ej2X3, e2dUm,
+	eDWuR,
+	erJ3Z, eKb7v, ePH3A, eT75w, efyok, e4Ybn, eMexz, eKxYI, edl4g,
+	edoKv,
+	e4qu7, e0imA, eYmyf, e8u5s,
+	eCNFw, ey8pa,
+	eZl5b, eSdRk, eXpfb,
+	eJQyH, eiZ3f,
+	ewxOH,
+	egYO8, eHloo, eMkBM, ebqoR, ezmnp, e0rUx, ePp4O, e9nEz, eTOCP, eXVjM,
+	eTqlJ, ekujt, eOkzy,
+	eD4p3,
+	exiKh, eRfDy, eSKwm, emfA1, eLlEa, eL4In, enDKP,
+	etuGl, ezBPI,
+	e8zyx, e8IGl, eEJfd, esYxZ, emJ4O, eHPy0, eF332,
+	ePqMO, e0rGS,
+	ePZse,
+	eOemM, ePtQm, endqZ,
+	eTl1t,
+	evM4b, etxPv,
+	ep9Vq,
+	ereB6, ePZi4, ed1eI, eTICc, eciil, eMUDX, e4tEE,
+	ed2dp, e8PuR,
+	etFgK, eMPI2, eyKen,
+	eFcl6, eF855,
+	eibid,
+	eTPSV,
+	extRi, eAYuo, eGp5A, eOVxV, egXqI, e8AIw,
+	eVOtr, e54wc,
+	eA949,
+	e5Fnh, eDs9R, e1eM0, elDat, e72lp, eZLjq,
+	eosaK,
+	eAMKY, emh9J,
+	eweM7,
+	ePdUS,
+	eoLqe,
+	eUnZ5,
+	eYF1d, ewPew, eZZn5, eAIRF, e3Nms, eybq9, ehK9q,
+	eoJ3b, eobN6,
+	eyJsi,
+	ea9uV, eL8yD, eO614, e0QGC, e6JJ1, eEZJN, ezU9P, eoMwt, eC8lb, eNXai, eSGgx, e7nGr, etiF3, efUFD, emqUh, eKFPB, edaiQ, ezsST, eeskr,
+	eS60P,
+	ew0gd, eLOC9,
+	e1BnI, ekoR8,
+	eUNvh,
+	e2Fq4, eiKZc,
+	eZFHZ,
+	evunP, ezfzD, eupZF, eZmpz, eG52Y,
+	efSMn,
+	eulog,
+	eOApX, evTI9,
+	e0a0b, eqpX5, e4AFk, ee4zS, es6ug, ecihz, eIfFT,
+	e21x7,
+	eTabz, em4nC, e4PIo, eFTuF, e024j,
+	eRFdT, eagZ6, ebJSc, eDTck, ey2jE, eXvpn, esd5b, eLL5c, ehzCE, e9wYn, eAFmx, eVnDX,
+	e91x0, eqKh2, eXrvo, eEtTp, etHTY,
+	eyAKO,
+	emKDc, e3Sr4,
+	eQgtG, e346D, eZdi3, e4LQQ, ewcG6, eT2VV, e2uSn, ewNRd, ecmgD, e5fPK, e1Km3,
+	eftnv, eWs7x, eP22E, etBA0, ekJ3q, ejUvW, e4naQ, elO6l, ewVZW, eJmtF, evdWV, eBGCS, eag6X, eGHYw, eBwtt, eVsxM,
+	ebROQ,
+	ePt8X,
+	eETsN,
+	eDj0G, eA861,
+	eZQpg, exhmV,
+	eYUYn,
+	edyiA, eMjmZ, e6pqr, eNPvn, ebGxy,
+	e3Gfc, eQP3B, eNwZf, e5h9J,
+	e0Ae4, epDsh,
+	eTj8p, enMIq,
+	e34nO, en9pG, eKiQU,
+	edBgO, eRQHI,
+	eIdhr, eyIm3,
+	ezPQo, eG35a, eR373,
+	egDok,
+	eEodn,
+	eKBDv,
+	enU9A,
+	eZ7sN, eliN7,
+	eKRKN, eH8Qe, er0GT,
+	eH8rv,
+	eMPGX,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	eQP3M, egtBr, e1b2P,
+	eOfYK, eCVAt, eTOgZ, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eRTRn,
+	eDg8s,
+	eY3wI, eiR18, eLcj9,
+	eONCm, eA6Mh, eOwL5,
+	eeb0e, eipfV, erSiV,
+	eMgRJ,
+	eGDbe,
+	ezOxr, e75aO,
+	eB70f, e1Un0, eq7w4,
+	euitE, eRGVb,
+	eDcKs, exS1j,
+	ec9v4, e743A,
+	e1VU2, eOwcy, eo9zW,
+	ei6Nw, eKolB,
+	e0hr6, eR0jw, eIy0v, ej5Ka, emus9, exqLs, eHRg0, e2FCf, ePD4u, exinp, eKoEc,
+	e2flP, e4Qu8,
+	e1r3H, eAvFd, e3b8F, eIiBJ, essMx,
+	ebQ4f, eLNzV,
+	elH1T, ekxN2, ehIbv, eN1O1, ewDpV, ejKS3,
+	evad9, eVUNf,
+	et0AC, emsKD, eybgV, eAl1K, eDxLn, eqVas, eRRm0, eQ7HT, e2Pkx, efMgE, eIfjn, eMnDM, emrYI, eK0nS, esdOE, eoJys, e1nZ3,
+	eOu7k, eC2gb, ebUtU, esuNE, eJmok,
+	enT4V, e3D9f,
+	eC6SA, e4xX6,
+	e14qo,
+	e10zB, eU8KX, eEVlL,
+	eZdHQ,
+	e9CmA, euVor,
+	e44Ge,
+	eoaXN, egmwk,
+	eDdaG, eslzB,
+	eMl5S, eUfrG,
+	e9Z6e, enHR4,
+	eRc4H, emreU,
+	eFhlR, eajsR,
+	eguQp, eLM4K,
+	eLHKf, eDRsL,
+	eXAzi,
+	etU9K, eXeqc,
+	e0pV9,
+	e3VOO, eZaKO,
+	ejqNX,
+	eyqvs, ey9pD, exDNX, et9b5,
+	eFNFP, ehjso, eqrOr,
+	eRkBP, eu0Jg, eWyy3, e2ZFZ,
+	eDzWj, e6e1V, eEFhm,
+	eapTA, eX2KS, esUeg, eyHha,
+	ejVfY, er59h, eQ8ME,
+	e5UFJ, e11f8, eLjUa, eOH76,
+	et4ed, e82KQ, eTFRQ,
+	eFgKY, ecLni, eOHvc, eEpiG, edP0C, eyp75,
+	efdF8, eV249, eLIm3,
+	eq8x0, ewUDi, ejgWt, eFcrq,
+	eZjDv, eROwQ, eb4hr,
+	eITNn, eeEcF, eWIDD, e5Y9q,
+	e1sKg, ej2uY, e3rRm,
+	eyzQY, ekyer, eEUQz, etPuS,
+	eIgcZ, ew6rf, eUJdR,
+	eq200, eAdq7,
+	eJwTI, eV48g,
+	eWW6k, eFzdC,
+	eMYcY, e02yZ,
+	eH1TX, ei5Sh,
+	eW6ls, ewPQu, eSNR8, exy0U, eWTwu, eKC78,
+	eyj5h, eODA1,
+	eYLph, eNQYf, e7ehK, e298x, ec4ME, eOsH9, eL4FC, eEtZn, eb6tL, eUFWp, efXqI, e1dzd,
+	ejitO, ecim6,
+	eK13R, eVBSs,
+	eagCd, eo0W3,
+	eYqjq, eMBOg,
+	eOfoi, e2hxJ,
+	ey0zh, exPdn,
+	eJMcz, egWAf,
+	el2mK, eUXI7,
+	eX88g, e5hA1,
+	e98v2, e9ZEF, e94Io, exGjE, eniyc, esUpi, ekUyu, eJq7A, eEQkK, eTro6, evgRx, etUJl, efiFQ, euZiB, eIgZu, e20wz, ebJdf, ec8jt, eprzU,
+	e8uVj,
+	ezTRG,
+	eLZnd, easG5, eoIrx, evaRO,
+	ea1rI, eLkUR, eJhpL,
+	eChzE, exuPs, eISUC, emdey, eKZm4,
+	eD5in, emzAT, eVM9D,
+	ebaS9, eMEMu, e7Mn4, egAxr, eD463,
+	emWyP, eeI99, e3J5R,
+	elgku, eW5lh, eHpf3, eNhAS, eRVTp,
+	eciOH, eBgmn, eeQjW,
+	ezNar, eSt7u, eeGmL,
+	ebTnw, e9vca, egjIT,
+	ekxGM, eLlg3, edYmq, eCnym,
+	e2HcV, e05vB, e5skL,
+	et5Rc, eDi3m, egrRX,
+	eouf5, eika1, eQR41,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eapdT, eoaoD, ejnEj, eXfSQ, eL2pW, eFTtq, eRA7b, e3NOT, ew0lM, eHoLX, eUYTg, eINSR,
+	eMtVw, eEX0Q, ewhk3, eOvkL, eQsdc, evutG, eUwdY, eUeJP, erD2C, eCpL6, eJzhA, eRJ7I, eSu3u,
+	eo6Vr, evBxc, e7GxY,
+	eCIGu, ela52,
+	eIBJv, e8aQa,
+	epi4o, eA20f,
+	emhX4, em85j,
+	e94Cg, ekUc5,
+	e8yD4, eGfv7,
+	e4ziF, eYb3L, eRbAn,
+	enZbk, eDMro,
+	eIzps, ejBPp, ecLZl, eYOcL,
+	ejggi, elTQs,
+	ebaar, eU3gh, eLcnX, eWEFi, eJMyl, eeZQe,
+	e9VNS, eTTNh,
+	ez7zu, eD1su,
+	ez1sE, eKtvL,
+	eWPRM, eevPo, eMj0R, e6jp4,
+	efWYn, evgkA,
+	eQOGO, eq4CR,
+	e6bcr, esa0E,
+	e4Xh6, eOobN,
+	eGKYP, e8fF0,
+	eTXad, et2aL,
+	eFCxo, et89s,
+	eiLGt, eTOtt,
+	eHpCO, eyYnI, eTwZT,
+	ePcZN, eMRp2,
+	eR95f, eeN2w,
+	eHL0K, e0qZ7, e38Ee,
+	eCYzg, edk2L, eiLVO, e69sq, e8ZXi, ereAg,
+	eMrwl, e6kJq, etDiX, elSsB, eCfcA, ej4mJ, ep4og, eCsHD, eA42i, elatP, eMtUc,
+	eEZsv, e2fRh, eyJ8h, eh08x, eCwy1, e000a, e7UPm, eYxXB, ezESn, eqlus, eNpzu,
+	eNpMH, erRdi,
+	et4Nl, eFKnI, eCpua, eQPUc, egvlB,
+	ejpMC, eXprx,
+	e1IVD, eTpsx, e3mI3, eO4VX,
+	edsG8, eVzs0,
+	est4z, eVP4Y, eGWvf, ea9w2,
+	ezF0D, elGNy,
+	eqRzl, eGRTU, eNuP8, etBWQ, epGmO, eRXzp, eJAqc, eFBeT, eCLPP, eIEbK, e305u, eRXTP, efo4m, eRHyd, ehqHG, ekPHc, eTf8P, efKcE, eLXMs,
+	eSn7z, e1qYt, elM67, eqn5v, emckM, eVk2g, etTRf, eSQ9t, eEHO7, ez7Wy, eww4H, eZBwT, e1T3H, eq6sl, esdCT, eleR4, eZUb8, e8dhM smithy.SchemaExtensions
+
+var ieJgY = n("AssociateSourceNetworkStack")
+var iDPgA = n("CancelRecoveryPlanExecution")
+var ipzNf = n("CreateExtendedSourceServer")
+var i5u2S = n("CreateLaunchConfigurationTemplate")
+var iuo8O = n("CreateRecoveryPlan")
+var iWIbI = n("CreateRecoveryPlanStep")
+var iZKcw = n("CreateReplicationConfigurationTemplate")
+var iiQLe = n("CreateSourceNetwork")
+var iOWAU = n("DeleteJob")
+var ircbn = n("DeleteLaunchAction")
+var iMDIK = n("DeleteLaunchConfigurationTemplate")
+var iWm93 = n("DeleteRecoveryInstance")
+var iBWgg = n("DeleteRecoveryPlan")
+var i86Sv = n("DeleteRecoveryPlanExecution")
+var iCIwE = n("DeleteRecoveryPlanStep")
+var i1z64 = n("DeleteReplicationConfigurationTemplate")
+var iAkxR = n("DeleteSourceNetwork")
+var ipU1i = n("DeleteSourceServer")
+var iudkN = n("DescribeJobLogItems")
+var iQwSJ = n("DescribeJobs")
+var iHyhd = n("DescribeLaunchConfigurationTemplates")
+var iAhJl = n("DescribeRecoveryInstances")
+var iuc6x = n("DescribeRecoverySnapshots")
+var iF9TT = n("DescribeReplicationConfigurationTemplates")
+var ifJHr = n("DescribeSourceNetworks")
+var i5izb = n("DescribeSourceServers")
+var i6YVJ = n("DisconnectRecoveryInstance")
+var ipsec = n("DisconnectSourceServer")
+var i4oGi = n("ExportSourceNetworkCfnTemplate")
+var ieoUp = n("GetFailbackReplicationConfiguration")
+var ihKnw = n("GetLaunchConfiguration")
+var iW1eJ = n("GetRecoveryPlan")
+var id2OR = n("GetRecoveryPlanExecution")
+var iRP37 = n("GetRecoveryPlanExecutionStep")
+var iYCWc = n("GetRecoveryPlanStep")
+var iuekB = n("GetReplicationConfiguration")
+var idrz8 = n("InitializeService")
+var iy9g0 = n("ListExtensibleSourceServers")
+var iVTFR = n("ListLaunchActions")
+var il1Cf = n("ListRecoveryPlanExecutions")
+var iQ2ow = n("ListRecoveryPlanExecutionSteps")
+var i91Ti = n("ListRecoveryPlans")
+var iPNzZ = n("ListRecoveryPlanSteps")
+var iNSuF = n("ListStagingAccounts")
+var iM9Sf = n("ListTagsForResource")
+var iPDYi = n("PutLaunchAction")
+var iNjB0 = n("ReorderRecoveryPlanSteps")
+var iH21r = n("RetryDataReplication")
+var imabF = n("RetryRecoveryPlanExecutionStep")
+var iFqLT = n("ReverseReplication")
+var ias7u = n("StartFailbackLaunch")
+var ibB1R = n("StartRecovery")
+var i3OVl = n("StartRecoveryPlanExecution")
+var iyFCU = n("StartReplication")
+var iN7Ip = n("StartSourceNetworkRecovery")
+var iyaWe = n("StartSourceNetworkReplication")
+var iyGV9 = n("StopFailback")
+var ifZt8 = n("StopReplication")
+var iRk42 = n("StopSourceNetworkReplication")
+var iTF9d = n("TagResource")
+var i0yAN = n("TerminateRecoveryInstances")
+var idZFM = n("UntagResource")
+var imr6M = n("UpdateFailbackReplicationConfiguration")
+var i90VX = n("UpdateLaunchConfiguration")
+var iAALY = n("UpdateLaunchConfigurationTemplate")
+var isnYT = n("UpdateRecoveryPlan")
+var iD0IZ = n("UpdateRecoveryPlanExecutionStep")
+var i1wqj = n("UpdateRecoveryPlanStep")
+var i2GQY = n("UpdateReplicationConfiguration")
+var iyQUv = n("UpdateReplicationConfigurationTemplate")
+var iIrR5 = n("ElasticDisasterRecoveryService")
+var irhKV = n("AccessDeniedException")
+var iQoNu = n("Account")
+var iNklB = n("AccountID")
+var iEW79 = n("AccountIDs")
+var iVuhZ = n("Accounts")
+var iNugr = n("AgentVersion")
+var iv8pW = n("ARN")
+var iKgyb = n("AwsAvailabilityZone")
+var iWIKK = n("AwsRegion")
+var iFXf9 = n("BoundedString")
+var ibCW6 = n("CfnStackName")
+var i2yC1 = n("ClientIdempotencyToken")
+var irXRE = n("ConflictException")
+var iFVZ0 = n("ConversionMap")
+var i0nhG = n("ConversionProperties")
+var imD1R = n("CPU")
+var i14Uw = n("Cpus")
+var iwdTT = n("DataReplicationError")
+var igG20 = n("DataReplicationErrorString")
+var iMjro = n("DataReplicationInfo")
+var iKMKN = n("DataReplicationInfoReplicatedDisk")
+var irkAp = n("DataReplicationInfoReplicatedDisks")
+var ihIVT = n("DataReplicationInitiation")
+var ifTb3 = n("DataReplicationInitiationStep")
+var iAOEY = n("DataReplicationInitiationStepName")
+var i7B8U = n("DataReplicationInitiationSteps")
+var izUdV = n("DataReplicationInitiationStepStatus")
+var iWDEQ = n("DataReplicationState")
+var inD7Z = n("DescribeJobsRequestFilters")
+var iO5cC = n("DescribeJobsRequestFiltersJobIDs")
+var itdlW = n("DescribeRecoveryInstancesItems")
+var ikHrw = n("DescribeRecoveryInstancesRequestFilters")
+var iw71l = n("DescribeRecoverySnapshotsRequestFilters")
+var iehND = n("DescribeSourceNetworksRequestFilters")
+var iBDEc = n("DescribeSourceNetworksRequestFiltersIDs")
+var i4ca0 = n("DescribeSourceServersRequestFilters")
+var iRASv = n("DescribeSourceServersRequestFiltersIDs")
+var i5Z49 = n("Disk")
+var iG7xR = n("Disks")
+var iGhSN = n("EbsSnapshot")
+var iUBgw = n("EbsSnapshotsList")
+var iKWK9 = n("EbsVolumeID")
+var ilzcG = n("EC2InstanceID")
+var iOrvb = n("EC2InstanceState")
+var iGBLt = n("EC2InstanceType")
+var iIqub = n("ErrorDetail")
+var iZrTK = n("EventResourceData")
+var iReI6 = n("ExecutionServerStepConfiguration")
+var iEfrT = n("ExtensionStatus")
+var ii92V = n("FailbackLaunchType")
+var i0Hsl = n("FailbackReplicationError")
+var i64Kv = n("FailbackState")
+var i9PO8 = n("FailureReason")
+var iDLA4 = n("IdentificationHints")
+var ixUYk = n("InitiatedBy")
+var iw1MU = n("InternalServerException")
+var iyq4l = n("InternetProtocol")
+var iPaqY = n("IPsList")
+var iwo5N = n("ISO8601DatetimeString")
+var i6hye = n("ISO8601DurationString")
+var iLr36 = n("Job")
+var iYf6J = n("JobEventAttemptCount")
+var iOycs = n("JobID")
+var ickq6 = n("JobLog")
+var ipszR = n("JobLogEvent")
+var iqLbD = n("JobLogEventData")
+var i2KvZ = n("JobLogs")
+var iIwt9 = n("JobsList")
+var iK2Xb = n("JobStatus")
+var i9inJ = n("JobType")
+var iRweW = n("LargeBoundedString")
+var izyvf = n("LastLaunchResult")
+var iLouB = n("LastLaunchType")
+var iSvlW = n("LaunchAction")
+var igSzE = n("LaunchActionCategory")
+var iY5Dc = n("LaunchActionDescription")
+var iwUYj = n("LaunchActionId")
+var ipilA = n("LaunchActionIds")
+var i3Pnw = n("LaunchActionName")
+var isrXA = n("LaunchActionOrder")
+var ixADH = n("LaunchActionParameter")
+var iUEZz = n("LaunchActionParameterName")
+var i4JGc = n("LaunchActionParameters")
+var iJ57p = n("LaunchActionParameterType")
+var i5uTv = n("LaunchActionParameterValue")
+var ipB2X = n("LaunchActionResourceId")
+var iWSVd = n("LaunchActionRun")
+var iinEN = n("LaunchActionRunId")
+var iJIZ7 = n("LaunchActionRuns")
+var i9rrV = n("LaunchActionRunStatus")
+var iUg11 = n("LaunchActions")
+var im8I1 = n("LaunchActionsRequestFilters")
+var iOr4f = n("LaunchActionsStatus")
+var iZAsn = n("LaunchActionType")
+var iZqGh = n("LaunchActionVersion")
+var iLrWd = n("LaunchConfigurationTemplate")
+var izuTY = n("LaunchConfigurationTemplateID")
+var i821y = n("LaunchConfigurationTemplateIDs")
+var inGMQ = n("LaunchConfigurationTemplates")
+var ilqpN = n("LaunchDisposition")
+var iTEzg = n("LaunchIntoInstanceProperties")
+var ihfRD = n("LaunchStatus")
+var irGZB = n("Licensing")
+var i8wqu = n("LifeCycle")
+var in7FA = n("LifeCycleLastLaunch")
+var iW0Vm = n("LifeCycleLastLaunchInitiated")
+var i9ldo = n("ListRecoveryPlanExecutionStepsFilter")
+var iYWhw = n("MaxResultsReplicatingSourceServers")
+var iBjuh = n("MaxResultsType")
+var iAIOC = n("MultiAzEnabledType")
+var ii8co = n("NetworkInterface")
+var i2vsS = n("NetworkInterfaces")
+var iFlxv = n("OriginEnvironment")
+var iIopN = n("OS")
+var iazRo = n("OutpostARN")
+var iMfLZ = n("PaginationToken")
+var iPRxx = n("ParticipatingResource")
+var iyu1K = n("ParticipatingResourceID")
+var idUYH = n("ParticipatingResources")
+var igSpx = n("ParticipatingServer")
+var iFhij = n("ParticipatingServers")
+var iOmwc = n("PITPolicy")
+var iKZf5 = n("PITPolicyRule")
+var iVr9d = n("PITPolicyRuleUnits")
+var i3j1L = n("PositiveInteger")
+var icULp = n("ProductCode")
+var iPEMR = n("ProductCodeId")
+var ivfI6 = n("ProductCodeMode")
+var itDlH = n("ProductCodes")
+var iIIFi = n("RecoveryInstance")
+var iZlHz = n("RecoveryInstanceDataReplicationError")
+var i8Pfb = n("RecoveryInstanceDataReplicationInfo")
+var iWTv1 = n("RecoveryInstanceDataReplicationInfoReplicatedDisk")
+var iPXBk = n("RecoveryInstanceDataReplicationInfoReplicatedDisks")
+var iQ3ca = n("RecoveryInstanceDataReplicationInitiation")
+var iYMOJ = n("RecoveryInstanceDataReplicationInitiationStep")
+var i0iEv = n("RecoveryInstanceDataReplicationInitiationStepName")
+var i4Ih7 = n("RecoveryInstanceDataReplicationInitiationSteps")
+var iaMFU = n("RecoveryInstanceDataReplicationInitiationStepStatus")
+var i11gV = n("RecoveryInstanceDataReplicationState")
+var iNNIx = n("RecoveryInstanceDisk")
+var iycDk = n("RecoveryInstanceDisks")
+var ijMT0 = n("RecoveryInstanceFailback")
+var iXzUV = n("RecoveryInstanceID")
+var iz9pE = n("RecoveryInstanceIDs")
+var iWtJI = n("RecoveryInstanceProperties")
+var iJOPM = n("RecoveryInstancesForTerminationRequest")
+var iOn4W = n("RecoveryLifeCycle")
+var ilpiP = n("RecoveryMode")
+var iDODr = n("RecoveryPlan")
+var iDWuR = n("RecoveryPlanDescription")
+var irJ3Z = n("RecoveryPlanExecution")
+var idoKv = n("RecoveryPlanExecutionMode")
+var i4qu7 = n("RecoveryPlanExecutionServer")
+var iCNFw = n("RecoveryPlanExecutionServers")
+var iZl5b = n("RecoveryPlanExecutionSourceServer")
+var iJQyH = n("RecoveryPlanExecutionSourceServerList")
+var iwxOH = n("RecoveryPlanExecutionStatus")
+var igYO8 = n("RecoveryPlanExecutionStep")
+var iTqlJ = n("RecoveryPlanExecutionStepConfiguration")
+var iD4p3 = n("RecoveryPlanExecutionStepStatus")
+var ixiKh = n("RecoveryPlanExecutionStepSummary")
+var ituGl = n("RecoveryPlanExecutionStepSummaryList")
+var i8zyx = n("RecoveryPlanExecutionSummary")
+var iPqMO = n("RecoveryPlanExecutionSummaryList")
+var iPZse = n("RecoveryPlanName")
+var iOemM = n("RecoveryPlanServer")
+var iTl1t = n("RecoveryPlanServerImpactLevel")
+var ivM4b = n("RecoveryPlanServers")
+var ip9Vq = n("RecoveryPlanStatus")
+var ireB6 = n("RecoveryPlanStep")
+var id2dp = n("RecoveryPlanStepArnList")
+var itFgK = n("RecoveryPlanStepConfiguration")
+var iFcl6 = n("RecoveryPlanStepList")
+var iibid = n("RecoveryPlanStepName")
+var iTPSV = n("RecoveryPlanStepOrder")
+var ixtRi = n("RecoveryPlanSummary")
+var iVOtr = n("RecoveryPlanSummaryList")
+var iA949 = n("RecoveryResult")
+var i5Fnh = n("RecoverySnapshot")
+var iosaK = n("RecoverySnapshotID")
+var iAMKY = n("RecoverySnapshotsList")
+var iweM7 = n("RecoverySnapshotsOrder")
+var iPdUS = n("ReplicationConfigurationDataPlaneRouting")
+var ioLqe = n("ReplicationConfigurationDefaultLargeStagingDiskType")
+var iUnZ5 = n("ReplicationConfigurationEbsEncryption")
+var iYF1d = n("ReplicationConfigurationReplicatedDisk")
+var ioJ3b = n("ReplicationConfigurationReplicatedDisks")
+var iyJsi = n("ReplicationConfigurationReplicatedDiskStagingDiskType")
+var ia9uV = n("ReplicationConfigurationTemplate")
+var iS60P = n("ReplicationConfigurationTemplateID")
+var iw0gd = n("ReplicationConfigurationTemplateIDs")
+var i1BnI = n("ReplicationConfigurationTemplates")
+var iUNvh = n("ReplicationDirection")
+var i2Fq4 = n("ReplicationServersSecurityGroupsIDs")
+var iZFHZ = n("ReplicationStatus")
+var ivunP = n("ResourceNotFoundException")
+var ifSMn = n("SecurityGroupID")
+var iulog = n("SensitiveBoundedString")
+var iOApX = n("ServerStepConfiguration")
+var i0a0b = n("ServiceQuotaExceededException")
+var i21x7 = n("SmallBoundedString")
+var iTabz = n("SourceCloudProperties")
+var iRFdT = n("SourceNetwork")
+var i91x0 = n("SourceNetworkData")
+var iyAKO = n("SourceNetworkID")
+var imKDc = n("SourceNetworksList")
+var iQgtG = n("SourceProperties")
+var iftnv = n("SourceServer")
+var ibROQ = n("SourceServerArchitecture")
+var iPt8X = n("SourceServerARN")
+var iETsN = n("SourceServerID")
+var iDj0G = n("SourceServerIDs")
+var iZQpg = n("SourceServersList")
+var iYUYn = n("SsmDocumentName")
+var idyiA = n("StagingArea")
+var i3Gfc = n("StagingSourceServer")
+var i0Ae4 = n("StagingSourceServersList")
+var iTj8p = n("StartFailbackRequestRecoveryInstanceIDs")
+var i34nO = n("StartRecoveryRequestSourceServer")
+var idBgO = n("StartRecoveryRequestSourceServers")
+var iIdhr = n("StartSourceNetworkRecoveryRequestNetworkEntries")
+var izPQo = n("StartSourceNetworkRecoveryRequestNetworkEntry")
+var igDok = n("StrictDRSARN")
+var iEodn = n("StrictlyPositiveInteger")
+var iKBDv = n("SubnetID")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var iKRKN = n("TagsMap")
+var iH8rv = n("TagValue")
+var iMPGX = n("TargetInstanceTypeRightSizingMethod")
+var iOkKV = n("ThrottlingException")
+var iQP3M = n("UninitializedAccountException")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iRTRn = n("ValidationExceptionReason")
+var iDg8s = n("VolumeStatus")
+var iY3wI = n("VolumeToConversionMap")
+var iONCm = n("VolumeToProductCodes")
+var ieb0e = n("VolumeToSizeMap")
+var iMgRJ = n("VpcID")
+var iGDbe = n("WaitDurationMinutes")
+var izOxr = n("WaitStepConfiguration")
+var iB70f = n("AssociateSourceNetworkStackRequest")
+var iuitE = n("AssociateSourceNetworkStackResponse")
+var iDcKs = n("CancelRecoveryPlanExecutionRequest")
+var ic9v4 = n("CancelRecoveryPlanExecutionResponse")
+var i1VU2 = n("CreateExtendedSourceServerRequest")
+var ii6Nw = n("CreateExtendedSourceServerResponse")
+var i0hr6 = n("CreateLaunchConfigurationTemplateRequest")
+var i2flP = n("CreateLaunchConfigurationTemplateResponse")
+var i1r3H = n("CreateRecoveryPlanRequest")
+var ibQ4f = n("CreateRecoveryPlanResponse")
+var ilH1T = n("CreateRecoveryPlanStepRequest")
+var ivad9 = n("CreateRecoveryPlanStepResponse")
+var it0AC = n("CreateReplicationConfigurationTemplateRequest")
+var iOu7k = n("CreateSourceNetworkRequest")
+var inT4V = n("CreateSourceNetworkResponse")
+var iC6SA = n("DeleteJobRequest")
+var i14qo = n("DeleteJobResponse")
+var i10zB = n("DeleteLaunchActionRequest")
+var iZdHQ = n("DeleteLaunchActionResponse")
+var i9CmA = n("DeleteLaunchConfigurationTemplateRequest")
+var i44Ge = n("DeleteLaunchConfigurationTemplateResponse")
+var ioaXN = n("DeleteRecoveryInstanceRequest")
+var iDdaG = n("DeleteRecoveryPlanExecutionRequest")
+var iMl5S = n("DeleteRecoveryPlanExecutionResponse")
+var i9Z6e = n("DeleteRecoveryPlanRequest")
+var iRc4H = n("DeleteRecoveryPlanResponse")
+var iFhlR = n("DeleteRecoveryPlanStepRequest")
+var iguQp = n("DeleteRecoveryPlanStepResponse")
+var iLHKf = n("DeleteReplicationConfigurationTemplateRequest")
+var iXAzi = n("DeleteReplicationConfigurationTemplateResponse")
+var itU9K = n("DeleteSourceNetworkRequest")
+var i0pV9 = n("DeleteSourceNetworkResponse")
+var i3VOO = n("DeleteSourceServerRequest")
+var ijqNX = n("DeleteSourceServerResponse")
+var iyqvs = n("DescribeJobLogItemsRequest")
+var iFNFP = n("DescribeJobLogItemsResponse")
+var iRkBP = n("DescribeJobsRequest")
+var iDzWj = n("DescribeJobsResponse")
+var iapTA = n("DescribeLaunchConfigurationTemplatesRequest")
+var ijVfY = n("DescribeLaunchConfigurationTemplatesResponse")
+var i5UFJ = n("DescribeRecoveryInstancesRequest")
+var it4ed = n("DescribeRecoveryInstancesResponse")
+var iFgKY = n("DescribeRecoverySnapshotsRequest")
+var ifdF8 = n("DescribeRecoverySnapshotsResponse")
+var iq8x0 = n("DescribeReplicationConfigurationTemplatesRequest")
+var iZjDv = n("DescribeReplicationConfigurationTemplatesResponse")
+var iITNn = n("DescribeSourceNetworksRequest")
+var i1sKg = n("DescribeSourceNetworksResponse")
+var iyzQY = n("DescribeSourceServersRequest")
+var iIgcZ = n("DescribeSourceServersResponse")
+var iq200 = n("DisconnectRecoveryInstanceRequest")
+var iJwTI = n("DisconnectSourceServerRequest")
+var iWW6k = n("ExportSourceNetworkCfnTemplateRequest")
+var iMYcY = n("ExportSourceNetworkCfnTemplateResponse")
+var iH1TX = n("GetFailbackReplicationConfigurationRequest")
+var iW6ls = n("GetFailbackReplicationConfigurationResponse")
+var iyj5h = n("GetLaunchConfigurationRequest")
+var iYLph = n("LaunchConfiguration")
+var ijitO = n("GetRecoveryPlanExecutionRequest")
+var iK13R = n("GetRecoveryPlanExecutionResponse")
+var iagCd = n("GetRecoveryPlanExecutionStepRequest")
+var iYqjq = n("GetRecoveryPlanExecutionStepResponse")
+var iOfoi = n("GetRecoveryPlanRequest")
+var iy0zh = n("GetRecoveryPlanResponse")
+var iJMcz = n("GetRecoveryPlanStepRequest")
+var il2mK = n("GetRecoveryPlanStepResponse")
+var iX88g = n("GetReplicationConfigurationRequest")
+var i98v2 = n("ReplicationConfiguration")
+var i8uVj = n("InitializeServiceRequest")
+var izTRG = n("InitializeServiceResponse")
+var iLZnd = n("ListExtensibleSourceServersRequest")
+var ia1rI = n("ListExtensibleSourceServersResponse")
+var iChzE = n("ListLaunchActionsRequest")
+var iD5in = n("ListLaunchActionsResponse")
+var ibaS9 = n("ListRecoveryPlanExecutionsRequest")
+var imWyP = n("ListRecoveryPlanExecutionsResponse")
+var ilgku = n("ListRecoveryPlanExecutionStepsRequest")
+var iciOH = n("ListRecoveryPlanExecutionStepsResponse")
+var izNar = n("ListRecoveryPlansRequest")
+var ibTnw = n("ListRecoveryPlansResponse")
+var ikxGM = n("ListRecoveryPlanStepsRequest")
+var i2HcV = n("ListRecoveryPlanStepsResponse")
+var it5Rc = n("ListStagingAccountsRequest")
+var iouf5 = n("ListStagingAccountsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iapdT = n("PutLaunchActionRequest")
+var iMtVw = n("PutLaunchActionResponse")
+var io6Vr = n("ReorderRecoveryPlanStepsRequest")
+var iCIGu = n("ReorderRecoveryPlanStepsResponse")
+var iIBJv = n("RetryDataReplicationRequest")
+var ipi4o = n("RetryRecoveryPlanExecutionStepRequest")
+var imhX4 = n("RetryRecoveryPlanExecutionStepResponse")
+var i94Cg = n("ReverseReplicationRequest")
+var i8yD4 = n("ReverseReplicationResponse")
+var i4ziF = n("StartFailbackLaunchRequest")
+var inZbk = n("StartFailbackLaunchResponse")
+var iIzps = n("StartRecoveryRequest")
+var ijggi = n("StartRecoveryResponse")
+var ibaar = n("StartRecoveryPlanExecutionRequest")
+var i9VNS = n("StartRecoveryPlanExecutionResponse")
+var iz7zu = n("StartReplicationRequest")
+var iz1sE = n("StartReplicationResponse")
+var iWPRM = n("StartSourceNetworkRecoveryRequest")
+var ifWYn = n("StartSourceNetworkRecoveryResponse")
+var iQOGO = n("StartSourceNetworkReplicationRequest")
+var i6bcr = n("StartSourceNetworkReplicationResponse")
+var i4Xh6 = n("StopFailbackRequest")
+var iGKYP = n("StopReplicationRequest")
+var iTXad = n("StopReplicationResponse")
+var iFCxo = n("StopSourceNetworkReplicationRequest")
+var iiLGt = n("StopSourceNetworkReplicationResponse")
+var iHpCO = n("TagResourceRequest")
+var iPcZN = n("TerminateRecoveryInstancesRequest")
+var iR95f = n("TerminateRecoveryInstancesResponse")
+var iHL0K = n("UntagResourceRequest")
+var iCYzg = n("UpdateFailbackReplicationConfigurationRequest")
+var iMrwl = n("UpdateLaunchConfigurationRequest")
+var iEZsv = n("UpdateLaunchConfigurationTemplateRequest")
+var iNpMH = n("UpdateLaunchConfigurationTemplateResponse")
+var it4Nl = n("UpdateRecoveryPlanExecutionStepRequest")
+var ijpMC = n("UpdateRecoveryPlanExecutionStepResponse")
+var i1IVD = n("UpdateRecoveryPlanRequest")
+var idsG8 = n("UpdateRecoveryPlanResponse")
+var ist4z = n("UpdateRecoveryPlanStepRequest")
+var izF0D = n("UpdateRecoveryPlanStepResponse")
+var iqRzl = n("UpdateReplicationConfigurationRequest")
+var iSn7z = n("UpdateReplicationConfigurationTemplateRequest")
+var pBoolean = p("Boolean")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/AssociateSourceNetworkStack",
 	Code: 202}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CancelRecoveryPlanExecution",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateExtendedSourceServer",
 	Code: 201}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateLaunchConfigurationTemplate",
 	Code: 201}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateRecoveryPlan",
 	Code: 201}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateRecoveryPlanStep",
 	Code: 201}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateReplicationConfigurationTemplate",
 	Code: 201}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateSourceNetwork",
 	Code: 201}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteJob",
 	Code: 204}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteLaunchAction",
 	Code: 204}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteLaunchConfigurationTemplate",
 	Code: 204}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteRecoveryInstance",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteRecoveryPlan",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteRecoveryPlanExecution",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteRecoveryPlanStep",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteReplicationConfigurationTemplate",
 	Code: 204}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteSourceNetwork",
 	Code: 204}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteSourceServer",
 	Code: 204}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DescribeJobLogItems",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DescribeJobs",
 	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DescribeLaunchConfigurationTemplates",
 	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DescribeRecoveryInstances",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DescribeRecoverySnapshots",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DescribeReplicationConfigurationTemplates",
 	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DescribeSourceNetworks",
 	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DescribeSourceServers",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DisconnectRecoveryInstance",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DisconnectSourceServer",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ExportSourceNetworkCfnTemplate",
 	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetFailbackReplicationConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetLaunchConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetRecoveryPlan",
 	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetRecoveryPlanExecution",
 	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetRecoveryPlanExecutionStep",
 	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetRecoveryPlanStep",
 	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetReplicationConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/InitializeService",
 	Code: 204}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListExtensibleSourceServers",
 	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListLaunchActions",
 	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListRecoveryPlanExecutions",
 	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListRecoveryPlanExecutionSteps",
 	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListRecoveryPlans",
 	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListRecoveryPlanSteps",
 	Code: 200}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/ListStagingAccounts",
 	Code: 200}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/PutLaunchAction",
 	Code: 200}}, DirectMask: 0x2}
 var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ReorderRecoveryPlanSteps",
+	URI:  "/PutLaunchAction",
 	Code: 200}}, DirectMask: 0x2}
 var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/RetryDataReplication",
+	URI:  "/ReorderRecoveryPlanSteps",
 	Code: 200}}, DirectMask: 0x2}
 var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/RetryRecoveryPlanExecutionStep",
+	URI:  "/RetryDataReplication",
 	Code: 200}}, DirectMask: 0x2}
 var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ReverseReplication",
+	URI:  "/RetryRecoveryPlanExecutionStep",
 	Code: 200}}, DirectMask: 0x2}
 var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/StartFailbackLaunch",
+	URI:  "/ReverseReplication",
 	Code: 200}}, DirectMask: 0x2}
 var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/StartFailbackLaunch",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/StartRecovery",
 	Code: 202}}, DirectMask: 0x2}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/StartRecoveryPlanExecution",
 	Code: 201}}, DirectMask: 0x2}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/StartReplication",
 	Code: 200}}, DirectMask: 0x2}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/StartSourceNetworkRecovery",
 	Code: 202}}, DirectMask: 0x2}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/StartSourceNetworkReplication",
 	Code: 200}}, DirectMask: 0x2}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/StopFailback",
 	Code: 200}}, DirectMask: 0x2}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/StopReplication",
 	Code: 200}}, DirectMask: 0x2}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/StopSourceNetworkReplication",
 	Code: 200}}, DirectMask: 0x2}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/TerminateRecoveryInstances",
 	Code: 200}}, DirectMask: 0x2}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateFailbackReplicationConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateLaunchConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateLaunchConfigurationTemplate",
 	Code: 200}}, DirectMask: 0x2}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateRecoveryPlan",
 	Code: 200}}, DirectMask: 0x2}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateRecoveryPlanExecutionStep",
 	Code: 200}}, DirectMask: 0x2}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateRecoveryPlanStep",
 	Code: 200}}, DirectMask: 0x2}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateReplicationConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateReplicationConfigurationTemplate",
 	Code: 200}}, DirectMask: 0x2}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message, &sAccessDeniedException_code}}
-var mAccount = smithy.SchemaMembers{List: []*smithy.Schema{&sAccount_accountID}}
-var m_AccountIDs = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountIDs_member}}
-var m_Accounts = smithy.SchemaMembers{List: []*smithy.Schema{&s_Accounts_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_code, &sConflictException_resourceId, &sConflictException_resourceType}}
-var m_ConversionMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConversionMap_key, &s_ConversionMap_value}}
-var mConversionProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sConversionProperties_volumeToConversionMap, &sConversionProperties_rootVolumeName, &sConversionProperties_forceUefi, &sConversionProperties_dataTimestamp, &sConversionProperties_volumeToVolumeSize, &sConversionProperties_volumeToProductCodes}}
-var mCPU = smithy.SchemaMembers{List: []*smithy.Schema{&sCPU_cores, &sCPU_modelName}}
-var m_Cpus = smithy.SchemaMembers{List: []*smithy.Schema{&s_Cpus_member}}
-var mDataReplicationError = smithy.SchemaMembers{List: []*smithy.Schema{&sDataReplicationError_error, &sDataReplicationError_rawError}}
-var mDataReplicationInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sDataReplicationInfo_lagDuration, &sDataReplicationInfo_etaDateTime, &sDataReplicationInfo_replicatedDisks, &sDataReplicationInfo_dataReplicationState, &sDataReplicationInfo_dataReplicationInitiation, &sDataReplicationInfo_dataReplicationError, &sDataReplicationInfo_stagingAvailabilityZone, &sDataReplicationInfo_stagingOutpostArn}}
-var mDataReplicationInfoReplicatedDisk = smithy.SchemaMembers{List: []*smithy.Schema{&sDataReplicationInfoReplicatedDisk_deviceName, &sDataReplicationInfoReplicatedDisk_totalStorageBytes, &sDataReplicationInfoReplicatedDisk_replicatedStorageBytes, &sDataReplicationInfoReplicatedDisk_rescannedStorageBytes, &sDataReplicationInfoReplicatedDisk_backloggedStorageBytes, &sDataReplicationInfoReplicatedDisk_volumeStatus}}
-var m_DataReplicationInfoReplicatedDisks = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataReplicationInfoReplicatedDisks_member}}
-var mDataReplicationInitiation = smithy.SchemaMembers{List: []*smithy.Schema{&sDataReplicationInitiation_startDateTime, &sDataReplicationInitiation_nextAttemptDateTime, &sDataReplicationInitiation_steps}}
-var mDataReplicationInitiationStep = smithy.SchemaMembers{List: []*smithy.Schema{&sDataReplicationInitiationStep_name, &sDataReplicationInitiationStep_status}}
-var m_DataReplicationInitiationSteps = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataReplicationInitiationSteps_member}}
-var mDescribeJobsRequestFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeJobsRequestFilters_jobIDs, &sDescribeJobsRequestFilters_fromDate, &sDescribeJobsRequestFilters_toDate}}
-var m_DescribeJobsRequestFiltersJobIDs = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescribeJobsRequestFiltersJobIDs_member}}
-var m_DescribeRecoveryInstancesItems = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescribeRecoveryInstancesItems_member}}
-var mDescribeRecoveryInstancesRequestFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRecoveryInstancesRequestFilters_recoveryInstanceIDs, &sDescribeRecoveryInstancesRequestFilters_sourceServerIDs}}
-var mDescribeRecoverySnapshotsRequestFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRecoverySnapshotsRequestFilters_fromDateTime, &sDescribeRecoverySnapshotsRequestFilters_toDateTime}}
-var mDescribeSourceNetworksRequestFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSourceNetworksRequestFilters_sourceNetworkIDs, &sDescribeSourceNetworksRequestFilters_originAccountID, &sDescribeSourceNetworksRequestFilters_originRegion}}
-var m_DescribeSourceNetworksRequestFiltersIDs = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescribeSourceNetworksRequestFiltersIDs_member}}
-var mDescribeSourceServersRequestFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSourceServersRequestFilters_sourceServerIDs, &sDescribeSourceServersRequestFilters_hardwareId, &sDescribeSourceServersRequestFilters_stagingAccountIDs}}
-var m_DescribeSourceServersRequestFiltersIDs = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescribeSourceServersRequestFiltersIDs_member}}
-var mDisk = smithy.SchemaMembers{List: []*smithy.Schema{&sDisk_deviceName, &sDisk_bytes}}
-var m_Disks = smithy.SchemaMembers{List: []*smithy.Schema{&s_Disks_member}}
-var m_EbsSnapshotsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EbsSnapshotsList_member}}
-var mErrorDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorDetail_message, &sErrorDetail_code}}
-var mEventResourceData = smithy.SchemaMembers{List: []*smithy.Schema{&sEventResourceData_sourceNetworkData}}
-var mExecutionServerStepConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sExecutionServerStepConfiguration_servers}}
-var mIdentificationHints = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentificationHints_fqdn, &sIdentificationHints_hostname, &sIdentificationHints_vmWareUuid, &sIdentificationHints_awsInstanceID}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var m_IPsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IPsList_member}}
-var mJob = smithy.SchemaMembers{List: []*smithy.Schema{&sJob_jobID, &sJob_arn, &sJob_type, &sJob_initiatedBy, &sJob_creationDateTime, &sJob_endDateTime, &sJob_status, &sJob_participatingServers, &sJob_tags, &sJob_participatingResources}, Hash: &hJob}
-var mJobLog = smithy.SchemaMembers{List: []*smithy.Schema{&sJobLog_logDateTime, &sJobLog_event, &sJobLog_eventData}}
-var mJobLogEventData = smithy.SchemaMembers{List: []*smithy.Schema{&sJobLogEventData_sourceServerID, &sJobLogEventData_conversionServerID, &sJobLogEventData_targetInstanceID, &sJobLogEventData_rawError, &sJobLogEventData_conversionProperties, &sJobLogEventData_eventResourceData, &sJobLogEventData_attemptCount, &sJobLogEventData_maxAttemptsCount}}
-var m_JobLogs = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobLogs_member}}
-var m_JobsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobsList_member}}
-var mLaunchAction = smithy.SchemaMembers{List: []*smithy.Schema{&sLaunchAction_actionId, &sLaunchAction_actionCode, &sLaunchAction_type, &sLaunchAction_name, &sLaunchAction_active, &sLaunchAction_order, &sLaunchAction_actionVersion, &sLaunchAction_optional, &sLaunchAction_parameters, &sLaunchAction_description, &sLaunchAction_category}, Hash: &hLaunchAction}
-var m_LaunchActionIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_LaunchActionIds_member}}
-var mLaunchActionParameter = smithy.SchemaMembers{List: []*smithy.Schema{&sLaunchActionParameter_value, &sLaunchActionParameter_type}}
-var m_LaunchActionParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_LaunchActionParameters_key, &s_LaunchActionParameters_value}}
-var mLaunchActionRun = smithy.SchemaMembers{List: []*smithy.Schema{&sLaunchActionRun_action, &sLaunchActionRun_runId, &sLaunchActionRun_status, &sLaunchActionRun_failureReason}}
-var m_LaunchActionRuns = smithy.SchemaMembers{List: []*smithy.Schema{&s_LaunchActionRuns_member}}
-var m_LaunchActions = smithy.SchemaMembers{List: []*smithy.Schema{&s_LaunchActions_member}}
-var mLaunchActionsRequestFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sLaunchActionsRequestFilters_actionIds}}
-var mLaunchActionsStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sLaunchActionsStatus_ssmAgentDiscoveryDatetime, &sLaunchActionsStatus_runs}}
-var mLaunchConfigurationTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sLaunchConfigurationTemplate_launchConfigurationTemplateID, &sLaunchConfigurationTemplate_arn, &sLaunchConfigurationTemplate_tags, &sLaunchConfigurationTemplate_launchDisposition, &sLaunchConfigurationTemplate_targetInstanceTypeRightSizingMethod, &sLaunchConfigurationTemplate_copyPrivateIp, &sLaunchConfigurationTemplate_copyTags, &sLaunchConfigurationTemplate_licensing, &sLaunchConfigurationTemplate_exportBucketArn, &sLaunchConfigurationTemplate_postLaunchEnabled, &sLaunchConfigurationTemplate_launchIntoSourceInstance, &sLaunchConfigurationTemplate_recoveryMode}, Hash: &hLaunchConfigurationTemplate}
-var m_LaunchConfigurationTemplateIDs = smithy.SchemaMembers{List: []*smithy.Schema{&s_LaunchConfigurationTemplateIDs_member}}
-var m_LaunchConfigurationTemplates = smithy.SchemaMembers{List: []*smithy.Schema{&s_LaunchConfigurationTemplates_member}}
-var mLaunchIntoInstanceProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sLaunchIntoInstanceProperties_launchIntoEC2InstanceID}}
-var mLicensing = smithy.SchemaMembers{List: []*smithy.Schema{&sLicensing_osByol}}
-var mLifeCycle = smithy.SchemaMembers{List: []*smithy.Schema{&sLifeCycle_addedToServiceDateTime, &sLifeCycle_firstByteDateTime, &sLifeCycle_elapsedReplicationDuration, &sLifeCycle_lastSeenByServiceDateTime, &sLifeCycle_lastLaunch}}
-var mLifeCycleLastLaunch = smithy.SchemaMembers{List: []*smithy.Schema{&sLifeCycleLastLaunch_initiated, &sLifeCycleLastLaunch_status}}
-var mLifeCycleLastLaunchInitiated = smithy.SchemaMembers{List: []*smithy.Schema{&sLifeCycleLastLaunchInitiated_apiCallDateTime, &sLifeCycleLastLaunchInitiated_jobID, &sLifeCycleLastLaunchInitiated_type}}
-var mListRecoveryPlanExecutionStepsFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecoveryPlanExecutionStepsFilter_status}}
-var mNetworkInterface = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkInterface_macAddress, &sNetworkInterface_ips, &sNetworkInterface_isPrimary}}
-var m_NetworkInterfaces = smithy.SchemaMembers{List: []*smithy.Schema{&s_NetworkInterfaces_member}}
-var mOS = smithy.SchemaMembers{List: []*smithy.Schema{&sOS_fullString}}
-var mParticipatingResource = smithy.SchemaMembers{List: []*smithy.Schema{&sParticipatingResource_participatingResourceID, &sParticipatingResource_launchStatus}}
-var mParticipatingResourceID = smithy.SchemaMembers{List: []*smithy.Schema{&sParticipatingResourceID_sourceNetworkID}}
-var m_ParticipatingResources = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParticipatingResources_member}}
-var mParticipatingServer = smithy.SchemaMembers{List: []*smithy.Schema{&sParticipatingServer_sourceServerID, &sParticipatingServer_recoveryInstanceID, &sParticipatingServer_launchStatus, &sParticipatingServer_launchActionsStatus}}
-var m_ParticipatingServers = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParticipatingServers_member}}
-var m_PITPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&s_PITPolicy_member}}
-var mPITPolicyRule = smithy.SchemaMembers{List: []*smithy.Schema{&sPITPolicyRule_ruleID, &sPITPolicyRule_units, &sPITPolicyRule_interval, &sPITPolicyRule_retentionDuration, &sPITPolicyRule_enabled}}
-var mProductCode = smithy.SchemaMembers{List: []*smithy.Schema{&sProductCode_productCodeId, &sProductCode_productCodeMode}}
-var m_ProductCodes = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProductCodes_member}}
-var mRecoveryInstance = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryInstance_ec2InstanceID, &sRecoveryInstance_ec2InstanceState, &sRecoveryInstance_jobID, &sRecoveryInstance_recoveryInstanceID, &sRecoveryInstance_sourceServerID, &sRecoveryInstance_arn, &sRecoveryInstance_tags, &sRecoveryInstance_failback, &sRecoveryInstance_dataReplicationInfo, &sRecoveryInstance_recoveryInstanceProperties, &sRecoveryInstance_pointInTimeSnapshotDateTime, &sRecoveryInstance_isDrill, &sRecoveryInstance_originEnvironment, &sRecoveryInstance_originAvailabilityZone, &sRecoveryInstance_agentVersion, &sRecoveryInstance_sourceOutpostArn}, Hash: &hRecoveryInstance}
-var mRecoveryInstanceDataReplicationError = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryInstanceDataReplicationError_error, &sRecoveryInstanceDataReplicationError_rawError}}
-var mRecoveryInstanceDataReplicationInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryInstanceDataReplicationInfo_lagDuration, &sRecoveryInstanceDataReplicationInfo_etaDateTime, &sRecoveryInstanceDataReplicationInfo_replicatedDisks, &sRecoveryInstanceDataReplicationInfo_dataReplicationState, &sRecoveryInstanceDataReplicationInfo_dataReplicationInitiation, &sRecoveryInstanceDataReplicationInfo_dataReplicationError, &sRecoveryInstanceDataReplicationInfo_stagingAvailabilityZone, &sRecoveryInstanceDataReplicationInfo_stagingOutpostArn}}
-var mRecoveryInstanceDataReplicationInfoReplicatedDisk = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryInstanceDataReplicationInfoReplicatedDisk_deviceName, &sRecoveryInstanceDataReplicationInfoReplicatedDisk_totalStorageBytes, &sRecoveryInstanceDataReplicationInfoReplicatedDisk_replicatedStorageBytes, &sRecoveryInstanceDataReplicationInfoReplicatedDisk_rescannedStorageBytes, &sRecoveryInstanceDataReplicationInfoReplicatedDisk_backloggedStorageBytes}}
-var m_RecoveryInstanceDataReplicationInfoReplicatedDisks = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecoveryInstanceDataReplicationInfoReplicatedDisks_member}}
-var mRecoveryInstanceDataReplicationInitiation = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryInstanceDataReplicationInitiation_startDateTime, &sRecoveryInstanceDataReplicationInitiation_steps}}
-var mRecoveryInstanceDataReplicationInitiationStep = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryInstanceDataReplicationInitiationStep_name, &sRecoveryInstanceDataReplicationInitiationStep_status}}
-var m_RecoveryInstanceDataReplicationInitiationSteps = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecoveryInstanceDataReplicationInitiationSteps_member}}
-var mRecoveryInstanceDisk = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryInstanceDisk_internalDeviceName, &sRecoveryInstanceDisk_bytes, &sRecoveryInstanceDisk_ebsVolumeID}}
-var m_RecoveryInstanceDisks = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecoveryInstanceDisks_member}}
-var mRecoveryInstanceFailback = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryInstanceFailback_failbackClientID, &sRecoveryInstanceFailback_failbackJobID, &sRecoveryInstanceFailback_failbackInitiationTime, &sRecoveryInstanceFailback_state, &sRecoveryInstanceFailback_agentLastSeenByServiceDateTime, &sRecoveryInstanceFailback_failbackClientLastSeenByServiceDateTime, &sRecoveryInstanceFailback_failbackToOriginalServer, &sRecoveryInstanceFailback_firstByteDateTime, &sRecoveryInstanceFailback_elapsedReplicationDuration, &sRecoveryInstanceFailback_failbackLaunchType}, Hash: &hRecoveryInstanceFailback}
-var m_RecoveryInstanceIDs = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecoveryInstanceIDs_member}}
-var mRecoveryInstanceProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryInstanceProperties_lastUpdatedDateTime, &sRecoveryInstanceProperties_identificationHints, &sRecoveryInstanceProperties_networkInterfaces, &sRecoveryInstanceProperties_disks, &sRecoveryInstanceProperties_cpus, &sRecoveryInstanceProperties_ramBytes, &sRecoveryInstanceProperties_os}}
-var m_RecoveryInstancesForTerminationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecoveryInstancesForTerminationRequest_member}}
-var mRecoveryLifeCycle = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryLifeCycle_apiCallDateTime, &sRecoveryLifeCycle_jobID, &sRecoveryLifeCycle_lastRecoveryResult}}
-var mRecoveryPlan = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryPlan_recoveryPlanArn, &sRecoveryPlan_name, &sRecoveryPlan_description, &sRecoveryPlan_status, &sRecoveryPlan_createdAt, &sRecoveryPlan_updatedAt, &sRecoveryPlan_tags}}
-var mRecoveryPlanExecution = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryPlanExecution_recoveryPlanExecutionArn, &sRecoveryPlanExecution_recoveryPlanArn, &sRecoveryPlanExecution_mode, &sRecoveryPlanExecution_status, &sRecoveryPlanExecution_startedAt, &sRecoveryPlanExecution_completedAt, &sRecoveryPlanExecution_errorDetail, &sRecoveryPlanExecution_tags}}
-var mRecoveryPlanExecutionServer = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryPlanExecutionServer_serverArn, &sRecoveryPlanExecutionServer_impactLevel, &sRecoveryPlanExecutionServer_jobID}}
-var m_RecoveryPlanExecutionServers = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecoveryPlanExecutionServers_member}}
-var mRecoveryPlanExecutionSourceServer = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryPlanExecutionSourceServer_sourceServerID, &sRecoveryPlanExecutionSourceServer_recoverySnapshotID}}
-var m_RecoveryPlanExecutionSourceServerList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecoveryPlanExecutionSourceServerList_member}}
-var mRecoveryPlanExecutionStep = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryPlanExecutionStep_recoveryPlanExecutionStepArn, &sRecoveryPlanExecutionStep_stepIndex, &sRecoveryPlanExecutionStep_status, &sRecoveryPlanExecutionStep_stepName, &sRecoveryPlanExecutionStep_configuration, &sRecoveryPlanExecutionStep_errorDetail, &sRecoveryPlanExecutionStep_attempt, &sRecoveryPlanExecutionStep_createdAt, &sRecoveryPlanExecutionStep_updatedAt}, Hash: &hRecoveryPlanExecutionStep}
-var mRecoveryPlanExecutionStepConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryPlanExecutionStepConfiguration_executionServerStepConfiguration, &sRecoveryPlanExecutionStepConfiguration_waitStepConfiguration}}
-var mRecoveryPlanExecutionStepSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryPlanExecutionStepSummary_recoveryPlanExecutionStepArn, &sRecoveryPlanExecutionStepSummary_stepName, &sRecoveryPlanExecutionStepSummary_stepIndex, &sRecoveryPlanExecutionStepSummary_status, &sRecoveryPlanExecutionStepSummary_configuration, &sRecoveryPlanExecutionStepSummary_errorDetail}}
-var m_RecoveryPlanExecutionStepSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecoveryPlanExecutionStepSummaryList_member}}
-var mRecoveryPlanExecutionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryPlanExecutionSummary_recoveryPlanExecutionArn, &sRecoveryPlanExecutionSummary_recoveryPlanArn, &sRecoveryPlanExecutionSummary_mode, &sRecoveryPlanExecutionSummary_status, &sRecoveryPlanExecutionSummary_startedAt, &sRecoveryPlanExecutionSummary_errorDetail}}
-var m_RecoveryPlanExecutionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecoveryPlanExecutionSummaryList_member}}
-var mRecoveryPlanServer = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryPlanServer_serverArn, &sRecoveryPlanServer_impactLevel}}
-var m_RecoveryPlanServers = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecoveryPlanServers_member}}
-var mRecoveryPlanStep = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryPlanStep_recoveryPlanStepArn, &sRecoveryPlanStep_stepOrder, &sRecoveryPlanStep_stepName, &sRecoveryPlanStep_configuration, &sRecoveryPlanStep_createdAt, &sRecoveryPlanStep_updatedAt}}
-var m_RecoveryPlanStepArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecoveryPlanStepArnList_member}}
-var mRecoveryPlanStepConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryPlanStepConfiguration_serverStepConfiguration, &sRecoveryPlanStepConfiguration_waitStepConfiguration}}
-var m_RecoveryPlanStepList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecoveryPlanStepList_member}}
-var mRecoveryPlanSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryPlanSummary_recoveryPlanArn, &sRecoveryPlanSummary_name, &sRecoveryPlanSummary_status, &sRecoveryPlanSummary_createdAt, &sRecoveryPlanSummary_updatedAt}}
-var m_RecoveryPlanSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecoveryPlanSummaryList_member}}
-var mRecoverySnapshot = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoverySnapshot_snapshotID, &sRecoverySnapshot_sourceServerID, &sRecoverySnapshot_expectedTimestamp, &sRecoverySnapshot_timestamp, &sRecoverySnapshot_ebsSnapshots}}
-var m_RecoverySnapshotsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecoverySnapshotsList_member}}
-var mReplicationConfigurationReplicatedDisk = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationConfigurationReplicatedDisk_deviceName, &sReplicationConfigurationReplicatedDisk_isBootDisk, &sReplicationConfigurationReplicatedDisk_stagingDiskType, &sReplicationConfigurationReplicatedDisk_iops, &sReplicationConfigurationReplicatedDisk_throughput, &sReplicationConfigurationReplicatedDisk_optimizedStagingDiskType}}
-var m_ReplicationConfigurationReplicatedDisks = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicationConfigurationReplicatedDisks_member}}
-var mReplicationConfigurationTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationConfigurationTemplate_replicationConfigurationTemplateID, &sReplicationConfigurationTemplate_arn, &sReplicationConfigurationTemplate_stagingAreaSubnetId, &sReplicationConfigurationTemplate_associateDefaultSecurityGroup, &sReplicationConfigurationTemplate_replicationServersSecurityGroupsIDs, &sReplicationConfigurationTemplate_replicationServerInstanceType, &sReplicationConfigurationTemplate_useDedicatedReplicationServer, &sReplicationConfigurationTemplate_defaultLargeStagingDiskType, &sReplicationConfigurationTemplate_ebsEncryption, &sReplicationConfigurationTemplate_ebsEncryptionKeyArn, &sReplicationConfigurationTemplate_bandwidthThrottling, &sReplicationConfigurationTemplate_dataPlaneRouting, &sReplicationConfigurationTemplate_createPublicIP, &sReplicationConfigurationTemplate_stagingAreaTags, &sReplicationConfigurationTemplate_tags, &sReplicationConfigurationTemplate_pitPolicy, &sReplicationConfigurationTemplate_autoReplicateNewDisks, &sReplicationConfigurationTemplate_internetProtocol}, Hash: &hReplicationConfigurationTemplate}
-var m_ReplicationConfigurationTemplateIDs = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicationConfigurationTemplateIDs_member}}
-var m_ReplicationConfigurationTemplates = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicationConfigurationTemplates_member}}
-var m_ReplicationServersSecurityGroupsIDs = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicationServersSecurityGroupsIDs_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_code, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mServerStepConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sServerStepConfiguration_servers}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_code, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var mSourceCloudProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceCloudProperties_originAccountID, &sSourceCloudProperties_originRegion, &sSourceCloudProperties_originAvailabilityZone, &sSourceCloudProperties_sourceOutpostArn}}
-var mSourceNetwork = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceNetwork_sourceNetworkID, &sSourceNetwork_sourceVpcID, &sSourceNetwork_arn, &sSourceNetwork_tags, &sSourceNetwork_replicationStatus, &sSourceNetwork_replicationStatusDetails, &sSourceNetwork_cfnStackName, &sSourceNetwork_sourceRegion, &sSourceNetwork_sourceAccountID, &sSourceNetwork_lastRecovery, &sSourceNetwork_launchedVpcID}, Hash: &hSourceNetwork}
-var mSourceNetworkData = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceNetworkData_sourceNetworkID, &sSourceNetworkData_sourceVpc, &sSourceNetworkData_targetVpc, &sSourceNetworkData_stackName}}
-var m_SourceNetworksList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SourceNetworksList_member}}
-var mSourceProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceProperties_lastUpdatedDateTime, &sSourceProperties_recommendedInstanceType, &sSourceProperties_identificationHints, &sSourceProperties_networkInterfaces, &sSourceProperties_disks, &sSourceProperties_cpus, &sSourceProperties_ramBytes, &sSourceProperties_os, &sSourceProperties_supportsNitroInstances, &sSourceProperties_architecture}, Hash: &hSourceProperties}
-var mSourceServer = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceServer_sourceServerID, &sSourceServer_arn, &sSourceServer_tags, &sSourceServer_recoveryInstanceId, &sSourceServer_lastLaunchResult, &sSourceServer_dataReplicationInfo, &sSourceServer_lifeCycle, &sSourceServer_sourceProperties, &sSourceServer_stagingArea, &sSourceServer_sourceCloudProperties, &sSourceServer_replicationDirection, &sSourceServer_reversedDirectionSourceServerArn, &sSourceServer_sourceNetworkID, &sSourceServer_agentVersion, &sSourceServer_multiAzEnabledType}, Hash: &hSourceServer}
-var m_SourceServerIDs = smithy.SchemaMembers{List: []*smithy.Schema{&s_SourceServerIDs_member}}
-var m_SourceServersList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SourceServersList_member}}
-var mStagingArea = smithy.SchemaMembers{List: []*smithy.Schema{&sStagingArea_status, &sStagingArea_stagingAccountID, &sStagingArea_stagingSourceServerArn, &sStagingArea_errorMessage}}
-var mStagingSourceServer = smithy.SchemaMembers{List: []*smithy.Schema{&sStagingSourceServer_hostname, &sStagingSourceServer_arn, &sStagingSourceServer_tags}}
-var m_StagingSourceServersList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StagingSourceServersList_member}}
-var m_StartFailbackRequestRecoveryInstanceIDs = smithy.SchemaMembers{List: []*smithy.Schema{&s_StartFailbackRequestRecoveryInstanceIDs_member}}
-var mStartRecoveryRequestSourceServer = smithy.SchemaMembers{List: []*smithy.Schema{&sStartRecoveryRequestSourceServer_sourceServerID, &sStartRecoveryRequestSourceServer_recoverySnapshotID}}
-var m_StartRecoveryRequestSourceServers = smithy.SchemaMembers{List: []*smithy.Schema{&s_StartRecoveryRequestSourceServers_member}}
-var m_StartSourceNetworkRecoveryRequestNetworkEntries = smithy.SchemaMembers{List: []*smithy.Schema{&s_StartSourceNetworkRecoveryRequestNetworkEntries_member}}
-var mStartSourceNetworkRecoveryRequestNetworkEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSourceNetworkRecoveryRequestNetworkEntry_sourceNetworkID, &sStartSourceNetworkRecoveryRequestNetworkEntry_cfnStackName}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagsMap_key, &s_TagsMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
-var mUninitializedAccountException = smithy.SchemaMembers{List: []*smithy.Schema{&sUninitializedAccountException_message, &sUninitializedAccountException_code}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_code, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var m_VolumeToConversionMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_VolumeToConversionMap_key, &s_VolumeToConversionMap_value}}
-var m_VolumeToProductCodes = smithy.SchemaMembers{List: []*smithy.Schema{&s_VolumeToProductCodes_key, &s_VolumeToProductCodes_value}}
-var m_VolumeToSizeMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_VolumeToSizeMap_key, &s_VolumeToSizeMap_value}}
-var mWaitStepConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sWaitStepConfiguration_waitDurationMinutes}}
-var mAssociateSourceNetworkStackRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateSourceNetworkStackRequest_sourceNetworkID, &sAssociateSourceNetworkStackRequest_cfnStackName}}
-var mAssociateSourceNetworkStackResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateSourceNetworkStackResponse_job}}
-var mCancelRecoveryPlanExecutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelRecoveryPlanExecutionRequest_recoveryPlanExecutionArn}}
-var mCancelRecoveryPlanExecutionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelRecoveryPlanExecutionResponse_recoveryPlanExecution}}
-var mCreateExtendedSourceServerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateExtendedSourceServerRequest_sourceServerArn, &sCreateExtendedSourceServerRequest_tags}}
-var mCreateExtendedSourceServerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateExtendedSourceServerResponse_sourceServer}}
-var mCreateLaunchConfigurationTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLaunchConfigurationTemplateRequest_tags, &sCreateLaunchConfigurationTemplateRequest_launchDisposition, &sCreateLaunchConfigurationTemplateRequest_targetInstanceTypeRightSizingMethod, &sCreateLaunchConfigurationTemplateRequest_copyPrivateIp, &sCreateLaunchConfigurationTemplateRequest_copyTags, &sCreateLaunchConfigurationTemplateRequest_licensing, &sCreateLaunchConfigurationTemplateRequest_exportBucketArn, &sCreateLaunchConfigurationTemplateRequest_postLaunchEnabled, &sCreateLaunchConfigurationTemplateRequest_launchIntoSourceInstance, &sCreateLaunchConfigurationTemplateRequest_recoveryMode}, Hash: &hCreateLaunchConfigurationTemplateRequest}
-var mCreateLaunchConfigurationTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLaunchConfigurationTemplateResponse_launchConfigurationTemplate}}
-var mCreateRecoveryPlanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRecoveryPlanRequest_name, &sCreateRecoveryPlanRequest_description, &sCreateRecoveryPlanRequest_clientToken, &sCreateRecoveryPlanRequest_tags}}
-var mCreateRecoveryPlanResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRecoveryPlanResponse_recoveryPlan}}
-var mCreateRecoveryPlanStepRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRecoveryPlanStepRequest_recoveryPlanArn, &sCreateRecoveryPlanStepRequest_stepName, &sCreateRecoveryPlanStepRequest_stepOrder, &sCreateRecoveryPlanStepRequest_configuration, &sCreateRecoveryPlanStepRequest_clientToken}}
-var mCreateRecoveryPlanStepResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRecoveryPlanStepResponse_recoveryPlanStep}}
-var mCreateReplicationConfigurationTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateReplicationConfigurationTemplateRequest_stagingAreaSubnetId, &sCreateReplicationConfigurationTemplateRequest_associateDefaultSecurityGroup, &sCreateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs, &sCreateReplicationConfigurationTemplateRequest_replicationServerInstanceType, &sCreateReplicationConfigurationTemplateRequest_useDedicatedReplicationServer, &sCreateReplicationConfigurationTemplateRequest_defaultLargeStagingDiskType, &sCreateReplicationConfigurationTemplateRequest_ebsEncryption, &sCreateReplicationConfigurationTemplateRequest_ebsEncryptionKeyArn, &sCreateReplicationConfigurationTemplateRequest_bandwidthThrottling, &sCreateReplicationConfigurationTemplateRequest_dataPlaneRouting, &sCreateReplicationConfigurationTemplateRequest_createPublicIP, &sCreateReplicationConfigurationTemplateRequest_stagingAreaTags, &sCreateReplicationConfigurationTemplateRequest_pitPolicy, &sCreateReplicationConfigurationTemplateRequest_tags, &sCreateReplicationConfigurationTemplateRequest_autoReplicateNewDisks, &sCreateReplicationConfigurationTemplateRequest_internetProtocol}, Hash: &hCreateReplicationConfigurationTemplateRequest}
-var mCreateSourceNetworkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSourceNetworkRequest_vpcID, &sCreateSourceNetworkRequest_originAccountID, &sCreateSourceNetworkRequest_originRegion, &sCreateSourceNetworkRequest_tags}}
-var mCreateSourceNetworkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSourceNetworkResponse_sourceNetworkID}}
-var mDeleteJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteJobRequest_jobID}}
-var mDeleteLaunchActionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLaunchActionRequest_resourceId, &sDeleteLaunchActionRequest_actionId}}
-var mDeleteLaunchConfigurationTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLaunchConfigurationTemplateRequest_launchConfigurationTemplateID}}
-var mDeleteRecoveryInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRecoveryInstanceRequest_recoveryInstanceID}}
-var mDeleteRecoveryPlanExecutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRecoveryPlanExecutionRequest_recoveryPlanExecutionArn}}
-var mDeleteRecoveryPlanExecutionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRecoveryPlanExecutionResponse_recoveryPlanExecutionArn}}
-var mDeleteRecoveryPlanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRecoveryPlanRequest_recoveryPlanArn}}
-var mDeleteRecoveryPlanResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRecoveryPlanResponse_recoveryPlanArn}}
-var mDeleteRecoveryPlanStepRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRecoveryPlanStepRequest_recoveryPlanStepArn}}
-var mDeleteRecoveryPlanStepResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRecoveryPlanStepResponse_recoveryPlanStepArn}}
-var mDeleteReplicationConfigurationTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteReplicationConfigurationTemplateRequest_replicationConfigurationTemplateID}}
-var mDeleteSourceNetworkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSourceNetworkRequest_sourceNetworkID}}
-var mDeleteSourceServerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSourceServerRequest_sourceServerID}}
-var mDescribeJobLogItemsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeJobLogItemsRequest_jobID, &sDescribeJobLogItemsRequest_maxResults, &sDescribeJobLogItemsRequest_nextToken}}
-var mDescribeJobLogItemsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeJobLogItemsResponse_items, &sDescribeJobLogItemsResponse_nextToken}}
-var mDescribeJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeJobsRequest_filters, &sDescribeJobsRequest_maxResults, &sDescribeJobsRequest_nextToken}}
-var mDescribeJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeJobsResponse_items, &sDescribeJobsResponse_nextToken}}
-var mDescribeLaunchConfigurationTemplatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLaunchConfigurationTemplatesRequest_launchConfigurationTemplateIDs, &sDescribeLaunchConfigurationTemplatesRequest_maxResults, &sDescribeLaunchConfigurationTemplatesRequest_nextToken}}
-var mDescribeLaunchConfigurationTemplatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLaunchConfigurationTemplatesResponse_items, &sDescribeLaunchConfigurationTemplatesResponse_nextToken}}
-var mDescribeRecoveryInstancesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRecoveryInstancesRequest_filters, &sDescribeRecoveryInstancesRequest_maxResults, &sDescribeRecoveryInstancesRequest_nextToken}}
-var mDescribeRecoveryInstancesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRecoveryInstancesResponse_nextToken, &sDescribeRecoveryInstancesResponse_items}}
-var mDescribeRecoverySnapshotsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRecoverySnapshotsRequest_sourceServerID, &sDescribeRecoverySnapshotsRequest_filters, &sDescribeRecoverySnapshotsRequest_order, &sDescribeRecoverySnapshotsRequest_maxResults, &sDescribeRecoverySnapshotsRequest_nextToken}}
-var mDescribeRecoverySnapshotsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRecoverySnapshotsResponse_items, &sDescribeRecoverySnapshotsResponse_nextToken}}
-var mDescribeReplicationConfigurationTemplatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeReplicationConfigurationTemplatesRequest_replicationConfigurationTemplateIDs, &sDescribeReplicationConfigurationTemplatesRequest_maxResults, &sDescribeReplicationConfigurationTemplatesRequest_nextToken}}
-var mDescribeReplicationConfigurationTemplatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeReplicationConfigurationTemplatesResponse_items, &sDescribeReplicationConfigurationTemplatesResponse_nextToken}}
-var mDescribeSourceNetworksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSourceNetworksRequest_filters, &sDescribeSourceNetworksRequest_maxResults, &sDescribeSourceNetworksRequest_nextToken}}
-var mDescribeSourceNetworksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSourceNetworksResponse_items, &sDescribeSourceNetworksResponse_nextToken}}
-var mDescribeSourceServersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSourceServersRequest_filters, &sDescribeSourceServersRequest_maxResults, &sDescribeSourceServersRequest_nextToken}}
-var mDescribeSourceServersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSourceServersResponse_items, &sDescribeSourceServersResponse_nextToken}}
-var mDisconnectRecoveryInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisconnectRecoveryInstanceRequest_recoveryInstanceID}}
-var mDisconnectSourceServerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisconnectSourceServerRequest_sourceServerID}}
-var mExportSourceNetworkCfnTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sExportSourceNetworkCfnTemplateRequest_sourceNetworkID}}
-var mExportSourceNetworkCfnTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sExportSourceNetworkCfnTemplateResponse_s3DestinationUrl}}
-var mGetFailbackReplicationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFailbackReplicationConfigurationRequest_recoveryInstanceID}}
-var mGetFailbackReplicationConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFailbackReplicationConfigurationResponse_recoveryInstanceID, &sGetFailbackReplicationConfigurationResponse_name, &sGetFailbackReplicationConfigurationResponse_bandwidthThrottling, &sGetFailbackReplicationConfigurationResponse_usePrivateIP, &sGetFailbackReplicationConfigurationResponse_internetProtocol}}
-var mGetLaunchConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLaunchConfigurationRequest_sourceServerID}}
-var mLaunchConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sLaunchConfiguration_sourceServerID, &sLaunchConfiguration_name, &sLaunchConfiguration_ec2LaunchTemplateID, &sLaunchConfiguration_launchDisposition, &sLaunchConfiguration_targetInstanceTypeRightSizingMethod, &sLaunchConfiguration_copyPrivateIp, &sLaunchConfiguration_copyTags, &sLaunchConfiguration_licensing, &sLaunchConfiguration_postLaunchEnabled, &sLaunchConfiguration_launchIntoInstanceProperties, &sLaunchConfiguration_recoveryMode}, Hash: &hLaunchConfiguration}
-var mGetRecoveryPlanExecutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecoveryPlanExecutionRequest_recoveryPlanExecutionArn}}
-var mGetRecoveryPlanExecutionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecoveryPlanExecutionResponse_recoveryPlanExecution}}
-var mGetRecoveryPlanExecutionStepRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn}}
-var mGetRecoveryPlanExecutionStepResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep}}
-var mGetRecoveryPlanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecoveryPlanRequest_recoveryPlanArn}}
-var mGetRecoveryPlanResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecoveryPlanResponse_recoveryPlan}}
-var mGetRecoveryPlanStepRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecoveryPlanStepRequest_recoveryPlanStepArn}}
-var mGetRecoveryPlanStepResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecoveryPlanStepResponse_recoveryPlanStep}}
-var mGetReplicationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetReplicationConfigurationRequest_sourceServerID}}
-var mReplicationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationConfiguration_sourceServerID, &sReplicationConfiguration_name, &sReplicationConfiguration_stagingAreaSubnetId, &sReplicationConfiguration_associateDefaultSecurityGroup, &sReplicationConfiguration_replicationServersSecurityGroupsIDs, &sReplicationConfiguration_replicationServerInstanceType, &sReplicationConfiguration_useDedicatedReplicationServer, &sReplicationConfiguration_defaultLargeStagingDiskType, &sReplicationConfiguration_replicatedDisks, &sReplicationConfiguration_ebsEncryption, &sReplicationConfiguration_ebsEncryptionKeyArn, &sReplicationConfiguration_bandwidthThrottling, &sReplicationConfiguration_dataPlaneRouting, &sReplicationConfiguration_createPublicIP, &sReplicationConfiguration_stagingAreaTags, &sReplicationConfiguration_pitPolicy, &sReplicationConfiguration_autoReplicateNewDisks, &sReplicationConfiguration_internetProtocol}, Hash: &hReplicationConfiguration}
-var mListExtensibleSourceServersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListExtensibleSourceServersRequest_stagingAccountID, &sListExtensibleSourceServersRequest_maxResults, &sListExtensibleSourceServersRequest_nextToken}}
-var mListExtensibleSourceServersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListExtensibleSourceServersResponse_items, &sListExtensibleSourceServersResponse_nextToken}}
-var mListLaunchActionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLaunchActionsRequest_resourceId, &sListLaunchActionsRequest_filters, &sListLaunchActionsRequest_maxResults, &sListLaunchActionsRequest_nextToken}}
-var mListLaunchActionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListLaunchActionsResponse_items, &sListLaunchActionsResponse_nextToken}}
-var mListRecoveryPlanExecutionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecoveryPlanExecutionsRequest_recoveryPlanArn, &sListRecoveryPlanExecutionsRequest_status, &sListRecoveryPlanExecutionsRequest_maxResults, &sListRecoveryPlanExecutionsRequest_nextToken}}
-var mListRecoveryPlanExecutionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecoveryPlanExecutionsResponse_recoveryPlanExecutions, &sListRecoveryPlanExecutionsResponse_nextToken}}
-var mListRecoveryPlanExecutionStepsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecoveryPlanExecutionStepsRequest_recoveryPlanExecutionArn, &sListRecoveryPlanExecutionStepsRequest_filter, &sListRecoveryPlanExecutionStepsRequest_maxResults, &sListRecoveryPlanExecutionStepsRequest_nextToken}}
-var mListRecoveryPlanExecutionStepsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecoveryPlanExecutionStepsResponse_recoveryPlanExecutionSteps, &sListRecoveryPlanExecutionStepsResponse_nextToken}}
-var mListRecoveryPlansRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecoveryPlansRequest_maxResults, &sListRecoveryPlansRequest_nextToken}}
-var mListRecoveryPlansResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecoveryPlansResponse_recoveryPlans, &sListRecoveryPlansResponse_nextToken}}
-var mListRecoveryPlanStepsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecoveryPlanStepsRequest_recoveryPlanArn, &sListRecoveryPlanStepsRequest_maxResults, &sListRecoveryPlanStepsRequest_nextToken}}
-var mListRecoveryPlanStepsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecoveryPlanStepsResponse_recoveryPlanSteps, &sListRecoveryPlanStepsResponse_nextToken}}
-var mListStagingAccountsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListStagingAccountsRequest_maxResults, &sListStagingAccountsRequest_nextToken}}
-var mListStagingAccountsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListStagingAccountsResponse_accounts, &sListStagingAccountsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mPutLaunchActionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutLaunchActionRequest_resourceId, &sPutLaunchActionRequest_actionCode, &sPutLaunchActionRequest_order, &sPutLaunchActionRequest_actionId, &sPutLaunchActionRequest_optional, &sPutLaunchActionRequest_active, &sPutLaunchActionRequest_name, &sPutLaunchActionRequest_actionVersion, &sPutLaunchActionRequest_category, &sPutLaunchActionRequest_parameters, &sPutLaunchActionRequest_description}, Hash: &hPutLaunchActionRequest}
-var mPutLaunchActionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutLaunchActionResponse_resourceId, &sPutLaunchActionResponse_actionId, &sPutLaunchActionResponse_actionCode, &sPutLaunchActionResponse_type, &sPutLaunchActionResponse_name, &sPutLaunchActionResponse_active, &sPutLaunchActionResponse_order, &sPutLaunchActionResponse_actionVersion, &sPutLaunchActionResponse_optional, &sPutLaunchActionResponse_parameters, &sPutLaunchActionResponse_description, &sPutLaunchActionResponse_category}, Hash: &hPutLaunchActionResponse}
-var mReorderRecoveryPlanStepsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sReorderRecoveryPlanStepsRequest_recoveryPlanArn, &sReorderRecoveryPlanStepsRequest_orderedStepArns}}
-var mReorderRecoveryPlanStepsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sReorderRecoveryPlanStepsResponse_recoveryPlanSteps}}
-var mRetryDataReplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRetryDataReplicationRequest_sourceServerID}}
-var mRetryRecoveryPlanExecutionStepRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRetryRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn}}
-var mRetryRecoveryPlanExecutionStepResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRetryRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep}}
-var mReverseReplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sReverseReplicationRequest_recoveryInstanceID}}
-var mReverseReplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sReverseReplicationResponse_reversedDirectionSourceServerArn}}
-var mStartFailbackLaunchRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartFailbackLaunchRequest_recoveryInstanceIDs, &sStartFailbackLaunchRequest_tags}}
-var mStartFailbackLaunchResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartFailbackLaunchResponse_job}}
-var mStartRecoveryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartRecoveryRequest_sourceServers, &sStartRecoveryRequest_isDrill, &sStartRecoveryRequest_tags}}
-var mStartRecoveryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartRecoveryResponse_job}}
-var mStartRecoveryPlanExecutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartRecoveryPlanExecutionRequest_recoveryPlanArn, &sStartRecoveryPlanExecutionRequest_mode, &sStartRecoveryPlanExecutionRequest_clientToken, &sStartRecoveryPlanExecutionRequest_sourceServers, &sStartRecoveryPlanExecutionRequest_tags}}
-var mStartRecoveryPlanExecutionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartRecoveryPlanExecutionResponse_recoveryPlanExecution}}
-var mStartReplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartReplicationRequest_sourceServerID}}
-var mStartReplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartReplicationResponse_sourceServer}}
-var mStartSourceNetworkRecoveryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSourceNetworkRecoveryRequest_sourceNetworks, &sStartSourceNetworkRecoveryRequest_deployAsNew, &sStartSourceNetworkRecoveryRequest_tags}}
-var mStartSourceNetworkRecoveryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSourceNetworkRecoveryResponse_job}}
-var mStartSourceNetworkReplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSourceNetworkReplicationRequest_sourceNetworkID}}
-var mStartSourceNetworkReplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSourceNetworkReplicationResponse_sourceNetwork}}
-var mStopFailbackRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopFailbackRequest_recoveryInstanceID}}
-var mStopReplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopReplicationRequest_sourceServerID}}
-var mStopReplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStopReplicationResponse_sourceServer}}
-var mStopSourceNetworkReplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopSourceNetworkReplicationRequest_sourceNetworkID}}
-var mStopSourceNetworkReplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStopSourceNetworkReplicationResponse_sourceNetwork}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mTerminateRecoveryInstancesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminateRecoveryInstancesRequest_recoveryInstanceIDs}}
-var mTerminateRecoveryInstancesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminateRecoveryInstancesResponse_job}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateFailbackReplicationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFailbackReplicationConfigurationRequest_recoveryInstanceID, &sUpdateFailbackReplicationConfigurationRequest_name, &sUpdateFailbackReplicationConfigurationRequest_bandwidthThrottling, &sUpdateFailbackReplicationConfigurationRequest_usePrivateIP, &sUpdateFailbackReplicationConfigurationRequest_internetProtocol}}
-var mUpdateLaunchConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLaunchConfigurationRequest_sourceServerID, &sUpdateLaunchConfigurationRequest_name, &sUpdateLaunchConfigurationRequest_launchDisposition, &sUpdateLaunchConfigurationRequest_targetInstanceTypeRightSizingMethod, &sUpdateLaunchConfigurationRequest_copyPrivateIp, &sUpdateLaunchConfigurationRequest_copyTags, &sUpdateLaunchConfigurationRequest_licensing, &sUpdateLaunchConfigurationRequest_postLaunchEnabled, &sUpdateLaunchConfigurationRequest_launchIntoInstanceProperties, &sUpdateLaunchConfigurationRequest_recoveryMode}, Hash: &hUpdateLaunchConfigurationRequest}
-var mUpdateLaunchConfigurationTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLaunchConfigurationTemplateRequest_launchConfigurationTemplateID, &sUpdateLaunchConfigurationTemplateRequest_launchDisposition, &sUpdateLaunchConfigurationTemplateRequest_targetInstanceTypeRightSizingMethod, &sUpdateLaunchConfigurationTemplateRequest_copyPrivateIp, &sUpdateLaunchConfigurationTemplateRequest_copyTags, &sUpdateLaunchConfigurationTemplateRequest_licensing, &sUpdateLaunchConfigurationTemplateRequest_exportBucketArn, &sUpdateLaunchConfigurationTemplateRequest_postLaunchEnabled, &sUpdateLaunchConfigurationTemplateRequest_launchIntoSourceInstance, &sUpdateLaunchConfigurationTemplateRequest_recoveryMode}, Hash: &hUpdateLaunchConfigurationTemplateRequest}
-var mUpdateLaunchConfigurationTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLaunchConfigurationTemplateResponse_launchConfigurationTemplate}}
-var mUpdateRecoveryPlanExecutionStepRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn, &sUpdateRecoveryPlanExecutionStepRequest_status, &sUpdateRecoveryPlanExecutionStepRequest_servers, &sUpdateRecoveryPlanExecutionStepRequest_waitDurationMinutes}}
-var mUpdateRecoveryPlanExecutionStepResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep}}
-var mUpdateRecoveryPlanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecoveryPlanRequest_recoveryPlanArn, &sUpdateRecoveryPlanRequest_name, &sUpdateRecoveryPlanRequest_description}}
-var mUpdateRecoveryPlanResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecoveryPlanResponse_recoveryPlan}}
-var mUpdateRecoveryPlanStepRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecoveryPlanStepRequest_recoveryPlanStepArn, &sUpdateRecoveryPlanStepRequest_stepName, &sUpdateRecoveryPlanStepRequest_configuration}}
-var mUpdateRecoveryPlanStepResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecoveryPlanStepResponse_recoveryPlanStep}}
-var mUpdateReplicationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateReplicationConfigurationRequest_sourceServerID, &sUpdateReplicationConfigurationRequest_name, &sUpdateReplicationConfigurationRequest_stagingAreaSubnetId, &sUpdateReplicationConfigurationRequest_associateDefaultSecurityGroup, &sUpdateReplicationConfigurationRequest_replicationServersSecurityGroupsIDs, &sUpdateReplicationConfigurationRequest_replicationServerInstanceType, &sUpdateReplicationConfigurationRequest_useDedicatedReplicationServer, &sUpdateReplicationConfigurationRequest_defaultLargeStagingDiskType, &sUpdateReplicationConfigurationRequest_replicatedDisks, &sUpdateReplicationConfigurationRequest_ebsEncryption, &sUpdateReplicationConfigurationRequest_ebsEncryptionKeyArn, &sUpdateReplicationConfigurationRequest_bandwidthThrottling, &sUpdateReplicationConfigurationRequest_dataPlaneRouting, &sUpdateReplicationConfigurationRequest_createPublicIP, &sUpdateReplicationConfigurationRequest_stagingAreaTags, &sUpdateReplicationConfigurationRequest_pitPolicy, &sUpdateReplicationConfigurationRequest_autoReplicateNewDisks, &sUpdateReplicationConfigurationRequest_internetProtocol}, Hash: &hUpdateReplicationConfigurationRequest}
-var mUpdateReplicationConfigurationTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateReplicationConfigurationTemplateRequest_replicationConfigurationTemplateID, &sUpdateReplicationConfigurationTemplateRequest_arn, &sUpdateReplicationConfigurationTemplateRequest_stagingAreaSubnetId, &sUpdateReplicationConfigurationTemplateRequest_associateDefaultSecurityGroup, &sUpdateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs, &sUpdateReplicationConfigurationTemplateRequest_replicationServerInstanceType, &sUpdateReplicationConfigurationTemplateRequest_useDedicatedReplicationServer, &sUpdateReplicationConfigurationTemplateRequest_defaultLargeStagingDiskType, &sUpdateReplicationConfigurationTemplateRequest_ebsEncryption, &sUpdateReplicationConfigurationTemplateRequest_ebsEncryptionKeyArn, &sUpdateReplicationConfigurationTemplateRequest_bandwidthThrottling, &sUpdateReplicationConfigurationTemplateRequest_dataPlaneRouting, &sUpdateReplicationConfigurationTemplateRequest_createPublicIP, &sUpdateReplicationConfigurationTemplateRequest_stagingAreaTags, &sUpdateReplicationConfigurationTemplateRequest_pitPolicy, &sUpdateReplicationConfigurationTemplateRequest_autoReplicateNewDisks, &sUpdateReplicationConfigurationTemplateRequest_internetProtocol}, Hash: &hUpdateReplicationConfigurationTemplateRequest}
+var mrhKV = l(&seVOu, &sxMAA)
+var mQoNu = l(&sC7Ov)
+var mEW79 = l(&srEqV)
+var mVuhZ = l(&sqfUf)
+var mrXRE = l(&sXdI4, &sIBLf, &suFRI, &srLQn)
+var mFVZ0 = l(&s5mhd, &sPvSP)
+var m0nhG = l(&sF081, &sIfpl, &sspgz, &smhkc, &si3XN, &sFNF8)
+var mmD1R = l(&s09v7, &s3ecq)
+var m14Uw = l(&spAsL)
+var mwdTT = l(&sjs17, &sGiao)
+var mMjro = l(&sauTW, &sdpA9, &sYNd6, &sQ3Sk, &sy2cZ, &sgSlG, &sv268, &swAyQ)
+var mKMKN = l(&szeOG, &s7UBo, &s5kJ2, &s8wln, &smZs6, &sy72y)
+var mrkAp = l(&s6NS8)
+var mhIVT = l(&slXPs, &sUeqs, &sqilk)
+var mfTb3 = l(&sxWQF, &s0kCY)
+var m7B8U = l(&sxNtK)
+var mnD7Z = l(&srtMq, &s8fDs, &sGu3Z)
+var mO5cC = l(&szVhm)
+var mtdlW = l(&sMtQd)
+var mkHrw = l(&sIl9D, &sl5nd)
+var mw71l = l(&sN4ma, &sFGC2)
+var mehND = l(&sSJXG, &s2QpY, &sfGI7)
+var mBDEc = l(&sb2Bq)
+var m4ca0 = l(&syDiO, &szD5P, &sdBrd)
+var mRASv = l(&szOWy)
+var m5Z49 = l(&sVAmv, &sZqIN)
+var mG7xR = l(&sV0xM)
+var mUBgw = l(&sh5Z9)
+var mIqub = l(&siBbu, &sJqlb)
+var mZrTK = l(&sPrRB)
+var mReI6 = l(&shkeT)
+var mDLA4 = l(&sr0KF, &sFlCq, &sB4PD, &sFYVf)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mPaqY = l(&sNFYA)
+var mLr36 = lh(&hLr36, &sA3Qy, &sgm8B, &swZOC, &sE7uj, &siWzd, &sPUno, &sNrF3, &s82Ds, &sstrD, &sDtKm)
+var mckq6 = l(&scQsh, &sCS26, &sfqR8)
+var mqLbD = l(&sNHR8, &sETkS, &sc7uS, &sJsV3, &soJcp, &szpYB, &sRziQ, &s7vnS)
+var m2KvZ = l(&so36Y)
+var mIwt9 = l(&sCjiL)
+var mSvlW = lh(&hSvlW, &saB8I, &sIWW4, &szp3j, &sr3hL, &sxgVj, &srkzw, &sTH0y, &szt7f, &s6fW6, &sJtbx, &sxUI1)
+var mpilA = l(&soXBd)
+var mxADH = l(&suCDS, &sY7WD)
+var m4JGc = l(&sImiM, &s07XO)
+var mWSVd = l(&sz19V, &soidI, &sQXWB, &sdB95)
+var mJIZ7 = l(&sxtxw)
+var mUg11 = l(&sJtIB)
+var mm8I1 = l(&sZ9PW)
+var mOr4f = l(&ssRbN, &skT7c)
+var mLrWd = lh(&hLrWd, &sYkON, &sPPjg, &sFneg, &sxopZ, &s95KH, &sIW5D, &s8Sfv, &sm7tY, &sr7Un, &sn30f, &sOAZK, &sPSor)
+var m821y = l(&sAZcz)
+var mnGMQ = l(&sNxFU)
+var mTEzg = l(&siHDz)
+var mrGZB = l(&smkhC)
+var m8wqu = l(&s6U3z, &sOhj9, &so51Y, &shU9a, &sVzSU)
+var mn7FA = l(&s2WtZ, &sx7HK)
+var mW0Vm = l(&sbKtz, &sCqOm, &ss4lv)
+var m9ldo = l(&sn7L2)
+var mi8co = l(&sUI7k, &sm3N6, &szkM0)
+var m2vsS = l(&swRmO)
+var mIopN = l(&sb6Ec)
+var mPRxx = l(&sZUUy, &stvtQ)
+var myu1K = l(&s2uYj)
+var mdUYH = l(&syAs8)
+var mgSpx = l(&swz4q, &sQblF, &sSKdT, &snpX7)
+var mFhij = l(&si3xC)
+var mOmwc = l(&sAKLr)
+var mKZf5 = l(&sL0ue, &sq3dp, &sBpXN, &sIJIB, &sUGnt)
+var mcULp = l(&syY4h, &s3dvU)
+var mtDlH = l(&sdvCL)
+var mIIFi = lh(&hIIFi, &s4Jw8, &svAJj, &ssSoV, &sG24o, &sXWk9, &s7KGH, &scO0J, &s8JnX, &sSrI2, &sE3cR, &sq3Ft, &slFzf, &sEmok, &sgr1t, &sg9hy, &sYIhz)
+var mZlHz = l(&s1atS, &s05mQ)
+var m8Pfb = l(&sm0D2, &s1JeH, &smvMa, &sYgvQ, &sK7CC, &s1qL1, &sFfhD, &sB0vx)
+var mWTv1 = l(&sWQ7j, &sLRat, &sCpyn, &scolq, &sXUQj)
+var mPXBk = l(&sEF6M)
+var mQ3ca = l(&sTEVp, &s0Mgt)
+var mYMOJ = l(&sHyDH, &sMiwI)
+var m4Ih7 = l(&snsyk)
+var mNNIx = l(&s1hWF, &sR8lx, &sbHTF)
+var mycDk = l(&sCwai)
+var mjMT0 = lh(&hjMT0, &siHTs, &sKBn7, &s60oA, &sNadm, &scyA2, &sKBvy, &spRQ6, &spCqH, &sYaEY, &sMKNJ)
+var mz9pE = l(&sryQe)
+var mWtJI = l(&shy82, &stQxC, &st38I, &sTzLV, &sXgeT, &s2hIj, &sjnm3)
+var mJOPM = l(&s3ycq)
+var mOn4W = l(&sy1Sl, &sc3dk, &s3LZp)
+var mDODr = l(&sDheu, &slzev, &sULMt, &sFVkj, &sIpx3, &sj2X3, &s2dUm)
+var mrJ3Z = l(&sKb7v, &sPH3A, &sT75w, &sfyok, &s4Ybn, &sMexz, &sKxYI, &sdl4g)
+var m4qu7 = l(&s0imA, &sYmyf, &s8u5s)
+var mCNFw = l(&sy8pa)
+var mZl5b = l(&sSdRk, &sXpfb)
+var mJQyH = l(&siZ3f)
+var mgYO8 = lh(&hgYO8, &sHloo, &sMkBM, &sbqoR, &szmnp, &s0rUx, &sPp4O, &s9nEz, &sTOCP, &sXVjM)
+var mTqlJ = l(&skujt, &sOkzy)
+var mxiKh = l(&sRfDy, &sSKwm, &smfA1, &sLlEa, &sL4In, &snDKP)
+var mtuGl = l(&szBPI)
+var m8zyx = l(&s8IGl, &sEJfd, &ssYxZ, &smJ4O, &sHPy0, &sF332)
+var mPqMO = l(&s0rGS)
+var mOemM = l(&sPtQm, &sndqZ)
+var mvM4b = l(&stxPv)
+var mreB6 = l(&sPZi4, &sd1eI, &sTICc, &sciil, &sMUDX, &s4tEE)
+var md2dp = l(&s8PuR)
+var mtFgK = l(&sMPI2, &syKen)
+var mFcl6 = l(&sF855)
+var mxtRi = l(&sAYuo, &sGp5A, &sOVxV, &sgXqI, &s8AIw)
+var mVOtr = l(&s54wc)
+var m5Fnh = l(&sDs9R, &s1eM0, &slDat, &s72lp, &sZLjq)
+var mAMKY = l(&smh9J)
+var mYF1d = l(&swPew, &sZZn5, &sAIRF, &s3Nms, &sybq9, &shK9q)
+var moJ3b = l(&sobN6)
+var ma9uV = lh(&ha9uV, &sL8yD, &sO614, &s0QGC, &s6JJ1, &sEZJN, &szU9P, &soMwt, &sC8lb, &sNXai, &sSGgx, &s7nGr, &stiF3, &sfUFD, &smqUh, &sKFPB, &sdaiQ, &szsST, &seskr)
+var mw0gd = l(&sLOC9)
+var m1BnI = l(&skoR8)
+var m2Fq4 = l(&siKZc)
+var mvunP = l(&szfzD, &supZF, &sZmpz, &sG52Y)
+var mOApX = l(&svTI9)
+var m0a0b = l(&sqpX5, &s4AFk, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mTabz = l(&sm4nC, &s4PIo, &sFTuF, &s024j)
+var mRFdT = lh(&hRFdT, &sagZ6, &sbJSc, &sDTck, &sy2jE, &sXvpn, &ssd5b, &sLL5c, &shzCE, &s9wYn, &sAFmx, &sVnDX)
+var m91x0 = l(&sqKh2, &sXrvo, &sEtTp, &stHTY)
+var mmKDc = l(&s3Sr4)
+var mQgtG = lh(&hQgtG, &s346D, &sZdi3, &s4LQQ, &swcG6, &sT2VV, &s2uSn, &swNRd, &scmgD, &s5fPK, &s1Km3)
+var mftnv = lh(&hftnv, &sWs7x, &sP22E, &stBA0, &skJ3q, &sjUvW, &s4naQ, &slO6l, &swVZW, &sJmtF, &svdWV, &sBGCS, &sag6X, &sGHYw, &sBwtt, &sVsxM)
+var mDj0G = l(&sA861)
+var mZQpg = l(&sxhmV)
+var mdyiA = l(&sMjmZ, &s6pqr, &sNPvn, &sbGxy)
+var m3Gfc = l(&sQP3B, &sNwZf, &s5h9J)
+var m0Ae4 = l(&spDsh)
+var mTj8p = l(&snMIq)
+var m34nO = l(&sn9pG, &sKiQU)
+var mdBgO = l(&sRQHI)
+var mIdhr = l(&syIm3)
+var mzPQo = l(&sG35a, &sR373)
+var mZ7sN = l(&sliN7)
+var mKRKN = l(&sH8Qe, &sr0GT)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mQP3M = l(&sgtBr, &s1b2P)
+var mOfYK = l(&sCVAt, &sTOgZ, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mY3wI = l(&siR18, &sLcj9)
+var mONCm = l(&sA6Mh, &sOwL5)
+var meb0e = l(&sipfV, &srSiV)
+var mzOxr = l(&s75aO)
+var mB70f = l(&s1Un0, &sq7w4)
+var muitE = l(&sRGVb)
+var mDcKs = l(&sxS1j)
+var mc9v4 = l(&s743A)
+var m1VU2 = l(&sOwcy, &so9zW)
+var mi6Nw = l(&sKolB)
+var m0hr6 = lh(&h0hr6, &sR0jw, &sIy0v, &sj5Ka, &smus9, &sxqLs, &sHRg0, &s2FCf, &sPD4u, &sxinp, &sKoEc)
+var m2flP = l(&s4Qu8)
+var m1r3H = l(&sAvFd, &s3b8F, &sIiBJ, &sssMx)
+var mbQ4f = l(&sLNzV)
+var mlH1T = l(&skxN2, &shIbv, &sN1O1, &swDpV, &sjKS3)
+var mvad9 = l(&sVUNf)
+var mt0AC = lh(&ht0AC, &smsKD, &sybgV, &sAl1K, &sDxLn, &sqVas, &sRRm0, &sQ7HT, &s2Pkx, &sfMgE, &sIfjn, &sMnDM, &smrYI, &sK0nS, &ssdOE, &soJys, &s1nZ3)
+var mOu7k = l(&sC2gb, &sbUtU, &ssuNE, &sJmok)
+var mnT4V = l(&s3D9f)
+var mC6SA = l(&s4xX6)
+var m10zB = l(&sU8KX, &sEVlL)
+var m9CmA = l(&suVor)
+var moaXN = l(&sgmwk)
+var mDdaG = l(&sslzB)
+var mMl5S = l(&sUfrG)
+var m9Z6e = l(&snHR4)
+var mRc4H = l(&smreU)
+var mFhlR = l(&sajsR)
+var mguQp = l(&sLM4K)
+var mLHKf = l(&sDRsL)
+var mtU9K = l(&sXeqc)
+var m3VOO = l(&sZaKO)
+var myqvs = l(&sy9pD, &sxDNX, &st9b5)
+var mFNFP = l(&shjso, &sqrOr)
+var mRkBP = l(&su0Jg, &sWyy3, &s2ZFZ)
+var mDzWj = l(&s6e1V, &sEFhm)
+var mapTA = l(&sX2KS, &ssUeg, &syHha)
+var mjVfY = l(&sr59h, &sQ8ME)
+var m5UFJ = l(&s11f8, &sLjUa, &sOH76)
+var mt4ed = l(&s82KQ, &sTFRQ)
+var mFgKY = l(&scLni, &sOHvc, &sEpiG, &sdP0C, &syp75)
+var mfdF8 = l(&sV249, &sLIm3)
+var mq8x0 = l(&swUDi, &sjgWt, &sFcrq)
+var mZjDv = l(&sROwQ, &sb4hr)
+var mITNn = l(&seEcF, &sWIDD, &s5Y9q)
+var m1sKg = l(&sj2uY, &s3rRm)
+var myzQY = l(&skyer, &sEUQz, &stPuS)
+var mIgcZ = l(&sw6rf, &sUJdR)
+var mq200 = l(&sAdq7)
+var mJwTI = l(&sV48g)
+var mWW6k = l(&sFzdC)
+var mMYcY = l(&s02yZ)
+var mH1TX = l(&si5Sh)
+var mW6ls = l(&swPQu, &sSNR8, &sxy0U, &sWTwu, &sKC78)
+var myj5h = l(&sODA1)
+var mYLph = lh(&hYLph, &sNQYf, &s7ehK, &s298x, &sc4ME, &sOsH9, &sL4FC, &sEtZn, &sb6tL, &sUFWp, &sfXqI, &s1dzd)
+var mjitO = l(&scim6)
+var mK13R = l(&sVBSs)
+var magCd = l(&so0W3)
+var mYqjq = l(&sMBOg)
+var mOfoi = l(&s2hxJ)
+var my0zh = l(&sxPdn)
+var mJMcz = l(&sgWAf)
+var ml2mK = l(&sUXI7)
+var mX88g = l(&s5hA1)
+var m98v2 = lh(&h98v2, &s9ZEF, &s94Io, &sxGjE, &sniyc, &ssUpi, &skUyu, &sJq7A, &sEQkK, &sTro6, &svgRx, &stUJl, &sfiFQ, &suZiB, &sIgZu, &s20wz, &sbJdf, &sc8jt, &sprzU)
+var mLZnd = l(&sasG5, &soIrx, &svaRO)
+var ma1rI = l(&sLkUR, &sJhpL)
+var mChzE = l(&sxuPs, &sISUC, &smdey, &sKZm4)
+var mD5in = l(&smzAT, &sVM9D)
+var mbaS9 = l(&sMEMu, &s7Mn4, &sgAxr, &sD463)
+var mmWyP = l(&seI99, &s3J5R)
+var mlgku = l(&sW5lh, &sHpf3, &sNhAS, &sRVTp)
+var mciOH = l(&sBgmn, &seQjW)
+var mzNar = l(&sSt7u, &seGmL)
+var mbTnw = l(&s9vca, &sgjIT)
+var mkxGM = l(&sLlg3, &sdYmq, &sCnym)
+var m2HcV = l(&s05vB, &s5skL)
+var mt5Rc = l(&sDi3m, &sgrRX)
+var mouf5 = l(&sika1, &sQR41)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mapdT = lh(&hapdT, &soaoD, &sjnEj, &sXfSQ, &sL2pW, &sFTtq, &sRA7b, &s3NOT, &sw0lM, &sHoLX, &sUYTg, &sINSR)
+var mMtVw = lh(&hMtVw, &sEX0Q, &swhk3, &sOvkL, &sQsdc, &svutG, &sUwdY, &sUeJP, &srD2C, &sCpL6, &sJzhA, &sRJ7I, &sSu3u)
+var mo6Vr = l(&svBxc, &s7GxY)
+var mCIGu = l(&sla52)
+var mIBJv = l(&s8aQa)
+var mpi4o = l(&sA20f)
+var mmhX4 = l(&sm85j)
+var m94Cg = l(&skUc5)
+var m8yD4 = l(&sGfv7)
+var m4ziF = l(&sYb3L, &sRbAn)
+var mnZbk = l(&sDMro)
+var mIzps = l(&sjBPp, &scLZl, &sYOcL)
+var mjggi = l(&slTQs)
+var mbaar = l(&sU3gh, &sLcnX, &sWEFi, &sJMyl, &seZQe)
+var m9VNS = l(&sTTNh)
+var mz7zu = l(&sD1su)
+var mz1sE = l(&sKtvL)
+var mWPRM = l(&sevPo, &sMj0R, &s6jp4)
+var mfWYn = l(&svgkA)
+var mQOGO = l(&sq4CR)
+var m6bcr = l(&ssa0E)
+var m4Xh6 = l(&sOobN)
+var mGKYP = l(&s8fF0)
+var mTXad = l(&st2aL)
+var mFCxo = l(&st89s)
+var miLGt = l(&sTOtt)
+var mHpCO = l(&syYnI, &sTwZT)
+var mPcZN = l(&sMRp2)
+var mR95f = l(&seN2w)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mCYzg = l(&sdk2L, &siLVO, &s69sq, &s8ZXi, &sreAg)
+var mMrwl = lh(&hMrwl, &s6kJq, &stDiX, &slSsB, &sCfcA, &sj4mJ, &sp4og, &sCsHD, &sA42i, &slatP, &sMtUc)
+var mEZsv = lh(&hEZsv, &s2fRh, &syJ8h, &sh08x, &sCwy1, &s000a, &s7UPm, &sYxXB, &szESn, &sqlus, &sNpzu)
+var mNpMH = l(&srRdi)
+var mt4Nl = l(&sFKnI, &sCpua, &sQPUc, &sgvlB)
+var mjpMC = l(&sXprx)
+var m1IVD = l(&sTpsx, &s3mI3, &sO4VX)
+var mdsG8 = l(&sVzs0)
+var mst4z = l(&sVP4Y, &sGWvf, &sa9w2)
+var mzF0D = l(&slGNy)
+var mqRzl = lh(&hqRzl, &sGRTU, &sNuP8, &stBWQ, &spGmO, &sRXzp, &sJAqc, &sFBeT, &sCLPP, &sIEbK, &s305u, &sRXTP, &sfo4m, &sRHyd, &shqHG, &skPHc, &sTf8P, &sfKcE, &sLXMs)
+var mSn7z = lh(&hSn7z, &s1qYt, &slM67, &sqn5v, &smckM, &sVk2g, &stTRf, &sSQ9t, &sEHO7, &sz7Wy, &sww4H, &sZBwT, &s1T3H, &sq6sl, &ssdCT, &sleR4, &sZUb8, &s8dhM)
 
-var hJob = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hLr36 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	2, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 8, 0, 5, 4, 7, 0,
 	1, 0, 3, 0, 0, 0, 0, 6,
 }}
-var hLaunchAction = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hSvlW = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 11, 1, 0, 0, 4, 2, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 9,
 	10, 0, 3, 0, 0, 8, 7, 0,
 }}
-var hLaunchConfigurationTemplate = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var hLrWd = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	0, 1, 9, 0, 8, 0, 6, 0, 0, 0, 0, 0, 3, 0, 0, 7, 0, 11, 0, 4, 0, 10, 0, 0,
 	0, 0, 0, 5, 12, 0, 2, 0,
 }}
-var hRecoveryInstance = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hIIFi = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	6, 0, 12, 0, 0, 0, 2, 0, 0, 10, 13, 14, 9, 3, 4, 0, 0, 0, 5, 15, 0, 0, 7, 0,
 	0, 8, 1, 0, 16, 0, 0, 11,
 }}
-var hRecoveryInstanceFailback = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hjMT0 = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 6, 0, 0, 0, 10, 0, 0, 0, 0, 1, 8, 7, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0,
 	0, 5, 9, 4, 0, 0, 0, 2,
 }}
-var hRecoveryPlanExecutionStep = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hgYO8 = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 2, 0, 0, 9, 0, 0, 0, 0, 3, 5, 0, 1, 8, 0, 0, 0, 4, 7, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 6, 0, 0, 0,
 }}
-var hReplicationConfigurationTemplate = smithy.MemberHash{Seed: 32, Slots: []uint16{
+var ha9uV = smithy.MemberHash{Seed: 32, Slots: []uint16{
 	11, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 15, 0, 0, 3, 0, 0, 0, 0, 0, 12, 0, 0, 8,
 	0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 10, 14, 0, 0, 0, 17, 0, 7, 16, 0, 0, 0, 0,
 	0, 0, 6, 5, 4, 2, 0, 0, 0, 0, 0, 0, 9, 0, 18, 0,
 }}
-var hSourceNetwork = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hRFdT = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 7, 0, 0, 1, 9, 0, 0, 0, 0, 8, 0, 0, 11,
 	2, 0, 0, 10, 5, 6, 0, 0,
 }}
-var hSourceProperties = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hQgtG = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 3, 10, 0, 8, 0, 5, 0, 7, 0, 0, 4, 0, 6, 0, 0, 9, 0, 0, 0, 1, 0, 2,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hSourceServer = smithy.MemberHash{Seed: 33, Slots: []uint16{
+var hftnv = smithy.MemberHash{Seed: 33, Slots: []uint16{
 	0, 11, 0, 0, 9, 0, 13, 14, 4, 5, 0, 1, 8, 0, 0, 0, 3, 0, 12, 0, 2, 7, 10, 0,
 	0, 6, 0, 0, 0, 0, 15, 0,
 }}
-var hCreateLaunchConfigurationTemplateRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h0hr6 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 6, 0, 0, 2, 9, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 8, 4, 0, 0, 0, 7, 1, 0,
 	0, 0, 5, 0, 0, 0, 10, 0,
 }}
-var hCreateReplicationConfigurationTemplateRequest = smithy.MemberHash{Seed: 93, Slots: []uint16{
+var ht0AC = smithy.MemberHash{Seed: 93, Slots: []uint16{
 	8, 13, 0, 5, 0, 0, 0, 0, 0, 6, 4, 12, 0, 10, 1, 9, 3, 0, 0, 0, 2, 11, 14, 0,
 	0, 15, 0, 0, 0, 7, 0, 16,
 }}
-var hLaunchConfiguration = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hYLph = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 8, 10, 2, 4, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 9, 6, 1, 0, 0, 0, 0, 0,
 	0, 0, 7, 0, 3, 0, 11, 0,
 }}
-var hReplicationConfiguration = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var h98v2 = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	3, 0, 16, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 8, 10, 0, 0, 0, 0, 0, 7, 0, 0, 11,
 	13, 0, 0, 0, 0, 0, 0, 4, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0,
 	0, 1, 0, 5, 0, 0, 18, 0, 15, 0, 9, 0, 0, 12, 0, 2,
 }}
-var hPutLaunchActionRequest = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hapdT = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	11, 6, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 9, 0, 0,
 	3, 0, 5, 8, 0, 1, 4, 7,
 }}
-var hPutLaunchActionResponse = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hMtVw = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	11, 6, 0, 4, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 12, 0, 0,
 	7, 0, 9, 8, 0, 1, 2, 5,
 }}
-var hUpdateLaunchConfigurationRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hMrwl = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 7, 9, 2, 3, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 8, 5, 1, 0, 0, 0, 0, 0,
 	0, 0, 6, 0, 0, 0, 10, 0,
 }}
-var hUpdateLaunchConfigurationTemplateRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hEZsv = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 6, 0, 0, 0, 0, 0, 9, 0, 0, 0, 1, 7, 0, 3, 0, 0, 0, 10, 0, 0, 5, 0, 0,
 	8, 0, 0, 0, 4, 0, 0, 2,
 }}
-var hUpdateReplicationConfigurationRequest = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hqRzl = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	3, 0, 16, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 8, 10, 0, 0, 0, 0, 0, 7, 0, 0, 11,
 	13, 0, 0, 0, 0, 0, 0, 4, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0,
 	0, 1, 0, 5, 0, 0, 18, 0, 15, 0, 9, 0, 0, 12, 0, 2,
 }}
-var hUpdateReplicationConfigurationTemplateRequest = smithy.MemberHash{Seed: 32, Slots: []uint16{
+var hSn7z = smithy.MemberHash{Seed: 32, Slots: []uint16{
 	11, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 12, 0, 0, 8,
 	0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 10, 14, 0, 0, 0, 16, 0, 7, 15, 0, 0, 0, 0,
 	0, 0, 6, 5, 4, 2, 0, 0, 0, 0, 0, 0, 9, 0, 17, 0,
 }}
 
-var sAssociateSourceNetworkStack = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateSourceNetworkStack, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssociateSourceNetworkStack})
-var sCancelRecoveryPlanExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelRecoveryPlanExecution, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCancelRecoveryPlanExecution})
-var sCreateExtendedSourceServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateExtendedSourceServer, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateExtendedSourceServer})
-var sCreateLaunchConfigurationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLaunchConfigurationTemplate, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateLaunchConfigurationTemplate})
-var sCreateRecoveryPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRecoveryPlan, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateRecoveryPlan})
-var sCreateRecoveryPlanStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRecoveryPlanStep, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateRecoveryPlanStep})
-var sCreateReplicationConfigurationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateReplicationConfigurationTemplate, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateReplicationConfigurationTemplate})
-var sCreateSourceNetwork = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSourceNetwork, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eCreateSourceNetwork})
-var sDeleteJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteJob, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteJob})
-var sDeleteLaunchAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLaunchAction, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLaunchAction})
-var sDeleteLaunchConfigurationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLaunchConfigurationTemplate, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLaunchConfigurationTemplate})
-var sDeleteRecoveryInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecoveryInstance, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRecoveryInstance})
-var sDeleteRecoveryPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecoveryPlan, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRecoveryPlan})
-var sDeleteRecoveryPlanExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecoveryPlanExecution, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRecoveryPlanExecution})
-var sDeleteRecoveryPlanStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecoveryPlanStep, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRecoveryPlanStep})
-var sDeleteReplicationConfigurationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReplicationConfigurationTemplate, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eDeleteReplicationConfigurationTemplate})
-var sDeleteSourceNetwork = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSourceNetwork, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSourceNetwork})
-var sDeleteSourceServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSourceServer, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSourceServer})
-var sDescribeJobLogItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeJobLogItems, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eDescribeJobLogItems})
-var sDescribeJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeJobs, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eDescribeJobs})
-var sDescribeLaunchConfigurationTemplates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLaunchConfigurationTemplates, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLaunchConfigurationTemplates})
-var sDescribeRecoveryInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecoveryInstances, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRecoveryInstances})
-var sDescribeRecoverySnapshots = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecoverySnapshots, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRecoverySnapshots})
-var sDescribeReplicationConfigurationTemplates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeReplicationConfigurationTemplates, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eDescribeReplicationConfigurationTemplates})
-var sDescribeSourceNetworks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSourceNetworks, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSourceNetworks})
-var sDescribeSourceServers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSourceServers, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSourceServers})
-var sDisconnectRecoveryInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisconnectRecoveryInstance, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eDisconnectRecoveryInstance})
-var sDisconnectSourceServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisconnectSourceServer, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eDisconnectSourceServer})
-var sExportSourceNetworkCfnTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportSourceNetworkCfnTemplate, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eExportSourceNetworkCfnTemplate})
-var sGetFailbackReplicationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFailbackReplicationConfiguration, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eGetFailbackReplicationConfiguration})
-var sGetLaunchConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLaunchConfiguration, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eGetLaunchConfiguration})
-var sGetRecoveryPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryPlan, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eGetRecoveryPlan})
-var sGetRecoveryPlanExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryPlanExecution, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eGetRecoveryPlanExecution})
-var sGetRecoveryPlanExecutionStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryPlanExecutionStep, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eGetRecoveryPlanExecutionStep})
-var sGetRecoveryPlanStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryPlanStep, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eGetRecoveryPlanStep})
-var sGetReplicationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReplicationConfiguration, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eGetReplicationConfiguration})
-var sInitializeService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitializeService, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eInitializeService})
-var sListExtensibleSourceServers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListExtensibleSourceServers, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eListExtensibleSourceServers})
-var sListLaunchActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLaunchActions, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eListLaunchActions})
-var sListRecoveryPlanExecutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryPlanExecutions, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eListRecoveryPlanExecutions})
-var sListRecoveryPlanExecutionSteps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryPlanExecutionSteps, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eListRecoveryPlanExecutionSteps})
-var sListRecoveryPlans = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryPlans, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eListRecoveryPlans})
-var sListRecoveryPlanSteps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryPlanSteps, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eListRecoveryPlanSteps})
-var sListStagingAccounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStagingAccounts, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eListStagingAccounts})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t44, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutLaunchAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLaunchAction, Traits: &t45, Type: smithy.ShapeTypeOperation, Ext: &ePutLaunchAction})
-var sReorderRecoveryPlanSteps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReorderRecoveryPlanSteps, Traits: &t46, Type: smithy.ShapeTypeOperation, Ext: &eReorderRecoveryPlanSteps})
-var sRetryDataReplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryDataReplication, Traits: &t47, Type: smithy.ShapeTypeOperation, Ext: &eRetryDataReplication})
-var sRetryRecoveryPlanExecutionStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryRecoveryPlanExecutionStep, Traits: &t48, Type: smithy.ShapeTypeOperation, Ext: &eRetryRecoveryPlanExecutionStep})
-var sReverseReplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReverseReplication, Traits: &t49, Type: smithy.ShapeTypeOperation, Ext: &eReverseReplication})
-var sStartFailbackLaunch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartFailbackLaunch, Traits: &t50, Type: smithy.ShapeTypeOperation, Ext: &eStartFailbackLaunch})
-var sStartRecovery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRecovery, Traits: &t51, Type: smithy.ShapeTypeOperation, Ext: &eStartRecovery})
-var sStartRecoveryPlanExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRecoveryPlanExecution, Traits: &t52, Type: smithy.ShapeTypeOperation, Ext: &eStartRecoveryPlanExecution})
-var sStartReplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartReplication, Traits: &t53, Type: smithy.ShapeTypeOperation, Ext: &eStartReplication})
-var sStartSourceNetworkRecovery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSourceNetworkRecovery, Traits: &t54, Type: smithy.ShapeTypeOperation, Ext: &eStartSourceNetworkRecovery})
-var sStartSourceNetworkReplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSourceNetworkReplication, Traits: &t55, Type: smithy.ShapeTypeOperation, Ext: &eStartSourceNetworkReplication})
-var sStopFailback = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopFailback, Traits: &t56, Type: smithy.ShapeTypeOperation, Ext: &eStopFailback})
-var sStopReplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopReplication, Traits: &t57, Type: smithy.ShapeTypeOperation, Ext: &eStopReplication})
-var sStopSourceNetworkReplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSourceNetworkReplication, Traits: &t58, Type: smithy.ShapeTypeOperation, Ext: &eStopSourceNetworkReplication})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t59, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sTerminateRecoveryInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateRecoveryInstances, Traits: &t60, Type: smithy.ShapeTypeOperation, Ext: &eTerminateRecoveryInstances})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t61, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateFailbackReplicationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFailbackReplicationConfiguration, Traits: &t62, Type: smithy.ShapeTypeOperation, Ext: &eUpdateFailbackReplicationConfiguration})
-var sUpdateLaunchConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLaunchConfiguration, Traits: &t63, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLaunchConfiguration})
-var sUpdateLaunchConfigurationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLaunchConfigurationTemplate, Traits: &t64, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLaunchConfigurationTemplate})
-var sUpdateRecoveryPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecoveryPlan, Traits: &t65, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRecoveryPlan})
-var sUpdateRecoveryPlanExecutionStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecoveryPlanExecutionStep, Traits: &t66, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRecoveryPlanExecutionStep})
-var sUpdateRecoveryPlanStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecoveryPlanStep, Traits: &t67, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRecoveryPlanStep})
-var sUpdateReplicationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReplicationConfiguration, Traits: &t68, Type: smithy.ShapeTypeOperation, Ext: &eUpdateReplicationConfiguration})
-var sUpdateReplicationConfigurationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReplicationConfigurationTemplate, Traits: &t69, Type: smithy.ShapeTypeOperation, Ext: &eUpdateReplicationConfigurationTemplate})
-var s_ElasticDisasterRecoveryService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ElasticDisasterRecoveryService, Type: smithy.ShapeTypeService, Ext: &e_ElasticDisasterRecoveryService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t70, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccessDeniedException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_code})
-var sAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccount, Members: &mAccount, Type: smithy.ShapeTypeStructure, Ext: &eAccount})
-var sAccount_accountID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountID", ID: &i_AccountID, Type: smithy.ShapeTypeString, Ext: &eAccount_accountID})
-var s_AccountID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountID, Type: smithy.ShapeTypeString, Ext: &e_AccountID})
-var s_AccountIDs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountIDs, Members: &m_AccountIDs, Type: smithy.ShapeTypeList, Ext: &e_AccountIDs})
-var s_AccountIDs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccountID, Type: smithy.ShapeTypeString, Ext: &e_AccountIDs_member})
-var s_Accounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Accounts, Members: &m_Accounts, Type: smithy.ShapeTypeList, Ext: &e_Accounts})
-var s_Accounts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccount, Members: &mAccount, Type: smithy.ShapeTypeStructure, Ext: &e_Accounts_member})
-var s_AgentVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AgentVersion, Type: smithy.ShapeTypeString, Ext: &e_AgentVersion})
-var s_ARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &e_ARN})
-var s_AwsAvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAvailabilityZone, Type: smithy.ShapeTypeString, Ext: &e_AwsAvailabilityZone})
-var s_AwsRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsRegion, Type: smithy.ShapeTypeString, Ext: &e_AwsRegion})
-var s_BoundedString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &e_BoundedString})
-var s_CfnStackName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CfnStackName, Traits: &t71, Type: smithy.ShapeTypeString, Ext: &e_CfnStackName})
-var s_ClientIdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientIdempotencyToken, Type: smithy.ShapeTypeString, Ext: &e_ClientIdempotencyToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t72, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eConflictException_code})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var s_ConversionMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConversionMap, Members: &m_ConversionMap, Type: smithy.ShapeTypeMap, Ext: &e_ConversionMap})
-var s_ConversionMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_EbsSnapshot, Type: smithy.ShapeTypeString, Ext: &e_ConversionMap_key})
-var s_ConversionMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_EbsSnapshot, Type: smithy.ShapeTypeString, Ext: &e_ConversionMap_value})
-var sConversionProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConversionProperties, Members: &mConversionProperties, Type: smithy.ShapeTypeStructure, Ext: &eConversionProperties})
-var sConversionProperties_volumeToConversionMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "volumeToConversionMap", ID: &i_VolumeToConversionMap, Members: &m_VolumeToConversionMap, Type: smithy.ShapeTypeMap, Ext: &eConversionProperties_volumeToConversionMap})
-var sConversionProperties_rootVolumeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rootVolumeName", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eConversionProperties_rootVolumeName})
-var sConversionProperties_forceUefi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "forceUefi", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eConversionProperties_forceUefi})
-var sConversionProperties_dataTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataTimestamp", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eConversionProperties_dataTimestamp})
-var sConversionProperties_volumeToVolumeSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "volumeToVolumeSize", ID: &i_VolumeToSizeMap, Members: &m_VolumeToSizeMap, Type: smithy.ShapeTypeMap, Ext: &eConversionProperties_volumeToVolumeSize})
-var sConversionProperties_volumeToProductCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "volumeToProductCodes", ID: &i_VolumeToProductCodes, Members: &m_VolumeToProductCodes, Type: smithy.ShapeTypeMap, Ext: &eConversionProperties_volumeToProductCodes})
-var sCPU = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCPU, Members: &mCPU, Type: smithy.ShapeTypeStructure, Ext: &eCPU})
-var sCPU_cores = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cores", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eCPU_cores})
-var sCPU_modelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelName", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eCPU_modelName})
-var s_Cpus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Cpus, Members: &m_Cpus, Type: smithy.ShapeTypeList, Ext: &e_Cpus})
-var s_Cpus_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCPU, Members: &mCPU, Type: smithy.ShapeTypeStructure, Ext: &e_Cpus_member})
-var sDataReplicationError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataReplicationError, Members: &mDataReplicationError, Type: smithy.ShapeTypeStructure, Ext: &eDataReplicationError})
-var sDataReplicationError_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &i_DataReplicationErrorString, Type: smithy.ShapeTypeString, Ext: &eDataReplicationError_error})
-var sDataReplicationError_rawError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rawError", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eDataReplicationError_rawError})
-var s_DataReplicationErrorString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataReplicationErrorString, Type: smithy.ShapeTypeString, Ext: &e_DataReplicationErrorString})
-var sDataReplicationInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataReplicationInfo, Members: &mDataReplicationInfo, Type: smithy.ShapeTypeStructure, Ext: &eDataReplicationInfo})
-var sDataReplicationInfo_lagDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lagDuration", ID: &i_ISO8601DurationString, Type: smithy.ShapeTypeString, Ext: &eDataReplicationInfo_lagDuration})
-var sDataReplicationInfo_etaDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "etaDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eDataReplicationInfo_etaDateTime})
-var sDataReplicationInfo_replicatedDisks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicatedDisks", ID: &i_DataReplicationInfoReplicatedDisks, Members: &m_DataReplicationInfoReplicatedDisks, Type: smithy.ShapeTypeList, Ext: &eDataReplicationInfo_replicatedDisks})
-var sDataReplicationInfo_dataReplicationState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataReplicationState", ID: &i_DataReplicationState, Type: smithy.ShapeTypeString, Ext: &eDataReplicationInfo_dataReplicationState})
-var sDataReplicationInfo_dataReplicationInitiation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataReplicationInitiation", ID: &iDataReplicationInitiation, Members: &mDataReplicationInitiation, Type: smithy.ShapeTypeStructure, Ext: &eDataReplicationInfo_dataReplicationInitiation})
-var sDataReplicationInfo_dataReplicationError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataReplicationError", ID: &iDataReplicationError, Members: &mDataReplicationError, Type: smithy.ShapeTypeStructure, Ext: &eDataReplicationInfo_dataReplicationError})
-var sDataReplicationInfo_stagingAvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingAvailabilityZone", ID: &i_AwsAvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eDataReplicationInfo_stagingAvailabilityZone})
-var sDataReplicationInfo_stagingOutpostArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingOutpostArn", ID: &i_OutpostARN, Type: smithy.ShapeTypeString, Ext: &eDataReplicationInfo_stagingOutpostArn})
-var sDataReplicationInfoReplicatedDisk = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataReplicationInfoReplicatedDisk, Members: &mDataReplicationInfoReplicatedDisk, Type: smithy.ShapeTypeStructure, Ext: &eDataReplicationInfoReplicatedDisk})
-var sDataReplicationInfoReplicatedDisk_deviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceName", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eDataReplicationInfoReplicatedDisk_deviceName})
-var sDataReplicationInfoReplicatedDisk_totalStorageBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalStorageBytes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eDataReplicationInfoReplicatedDisk_totalStorageBytes})
-var sDataReplicationInfoReplicatedDisk_replicatedStorageBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicatedStorageBytes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eDataReplicationInfoReplicatedDisk_replicatedStorageBytes})
-var sDataReplicationInfoReplicatedDisk_rescannedStorageBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rescannedStorageBytes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eDataReplicationInfoReplicatedDisk_rescannedStorageBytes})
-var sDataReplicationInfoReplicatedDisk_backloggedStorageBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backloggedStorageBytes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eDataReplicationInfoReplicatedDisk_backloggedStorageBytes})
-var sDataReplicationInfoReplicatedDisk_volumeStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "volumeStatus", ID: &i_VolumeStatus, Type: smithy.ShapeTypeString, Ext: &eDataReplicationInfoReplicatedDisk_volumeStatus})
-var s_DataReplicationInfoReplicatedDisks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataReplicationInfoReplicatedDisks, Members: &m_DataReplicationInfoReplicatedDisks, Type: smithy.ShapeTypeList, Ext: &e_DataReplicationInfoReplicatedDisks})
-var s_DataReplicationInfoReplicatedDisks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataReplicationInfoReplicatedDisk, Members: &mDataReplicationInfoReplicatedDisk, Type: smithy.ShapeTypeStructure, Ext: &e_DataReplicationInfoReplicatedDisks_member})
-var sDataReplicationInitiation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataReplicationInitiation, Members: &mDataReplicationInitiation, Type: smithy.ShapeTypeStructure, Ext: &eDataReplicationInitiation})
-var sDataReplicationInitiation_startDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eDataReplicationInitiation_startDateTime})
-var sDataReplicationInitiation_nextAttemptDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextAttemptDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eDataReplicationInitiation_nextAttemptDateTime})
-var sDataReplicationInitiation_steps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "steps", ID: &i_DataReplicationInitiationSteps, Members: &m_DataReplicationInitiationSteps, Type: smithy.ShapeTypeList, Ext: &eDataReplicationInitiation_steps})
-var sDataReplicationInitiationStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataReplicationInitiationStep, Members: &mDataReplicationInitiationStep, Type: smithy.ShapeTypeStructure, Ext: &eDataReplicationInitiationStep})
-var sDataReplicationInitiationStep_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DataReplicationInitiationStepName, Type: smithy.ShapeTypeString, Ext: &eDataReplicationInitiationStep_name})
-var sDataReplicationInitiationStep_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_DataReplicationInitiationStepStatus, Type: smithy.ShapeTypeString, Ext: &eDataReplicationInitiationStep_status})
-var s_DataReplicationInitiationStepName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataReplicationInitiationStepName, Type: smithy.ShapeTypeString, Ext: &e_DataReplicationInitiationStepName})
-var s_DataReplicationInitiationSteps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataReplicationInitiationSteps, Members: &m_DataReplicationInitiationSteps, Type: smithy.ShapeTypeList, Ext: &e_DataReplicationInitiationSteps})
-var s_DataReplicationInitiationSteps_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataReplicationInitiationStep, Members: &mDataReplicationInitiationStep, Type: smithy.ShapeTypeStructure, Ext: &e_DataReplicationInitiationSteps_member})
-var s_DataReplicationInitiationStepStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataReplicationInitiationStepStatus, Type: smithy.ShapeTypeString, Ext: &e_DataReplicationInitiationStepStatus})
-var s_DataReplicationState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataReplicationState, Type: smithy.ShapeTypeString, Ext: &e_DataReplicationState})
-var sDescribeJobsRequestFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeJobsRequestFilters, Members: &mDescribeJobsRequestFilters, Type: smithy.ShapeTypeStructure, Ext: &eDescribeJobsRequestFilters})
-var sDescribeJobsRequestFilters_jobIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobIDs", ID: &i_DescribeJobsRequestFiltersJobIDs, Members: &m_DescribeJobsRequestFiltersJobIDs, Type: smithy.ShapeTypeList, Ext: &eDescribeJobsRequestFilters_jobIDs})
-var sDescribeJobsRequestFilters_fromDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fromDate", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eDescribeJobsRequestFilters_fromDate})
-var sDescribeJobsRequestFilters_toDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toDate", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eDescribeJobsRequestFilters_toDate})
-var s_DescribeJobsRequestFiltersJobIDs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeJobsRequestFiltersJobIDs, Members: &m_DescribeJobsRequestFiltersJobIDs, Type: smithy.ShapeTypeList, Ext: &e_DescribeJobsRequestFiltersJobIDs})
-var s_DescribeJobsRequestFiltersJobIDs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_JobID, Type: smithy.ShapeTypeString, Ext: &e_DescribeJobsRequestFiltersJobIDs_member})
-var s_DescribeRecoveryInstancesItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeRecoveryInstancesItems, Members: &m_DescribeRecoveryInstancesItems, Type: smithy.ShapeTypeList, Ext: &e_DescribeRecoveryInstancesItems})
-var s_DescribeRecoveryInstancesItems_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecoveryInstance, Members: &mRecoveryInstance, Type: smithy.ShapeTypeStructure, Ext: &e_DescribeRecoveryInstancesItems_member})
-var sDescribeRecoveryInstancesRequestFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecoveryInstancesRequestFilters, Members: &mDescribeRecoveryInstancesRequestFilters, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecoveryInstancesRequestFilters})
-var sDescribeRecoveryInstancesRequestFilters_recoveryInstanceIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryInstanceIDs", ID: &i_RecoveryInstanceIDs, Members: &m_RecoveryInstanceIDs, Type: smithy.ShapeTypeList, Ext: &eDescribeRecoveryInstancesRequestFilters_recoveryInstanceIDs})
-var sDescribeRecoveryInstancesRequestFilters_sourceServerIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerIDs", ID: &i_SourceServerIDs, Members: &m_SourceServerIDs, Type: smithy.ShapeTypeList, Ext: &eDescribeRecoveryInstancesRequestFilters_sourceServerIDs})
-var sDescribeRecoverySnapshotsRequestFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecoverySnapshotsRequestFilters, Members: &mDescribeRecoverySnapshotsRequestFilters, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecoverySnapshotsRequestFilters})
-var sDescribeRecoverySnapshotsRequestFilters_fromDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fromDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eDescribeRecoverySnapshotsRequestFilters_fromDateTime})
-var sDescribeRecoverySnapshotsRequestFilters_toDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eDescribeRecoverySnapshotsRequestFilters_toDateTime})
-var sDescribeSourceNetworksRequestFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSourceNetworksRequestFilters, Members: &mDescribeSourceNetworksRequestFilters, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSourceNetworksRequestFilters})
-var sDescribeSourceNetworksRequestFilters_sourceNetworkIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetworkIDs", ID: &i_DescribeSourceNetworksRequestFiltersIDs, Members: &m_DescribeSourceNetworksRequestFiltersIDs, Type: smithy.ShapeTypeList, Ext: &eDescribeSourceNetworksRequestFilters_sourceNetworkIDs})
-var sDescribeSourceNetworksRequestFilters_originAccountID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originAccountID", ID: &i_AccountID, Type: smithy.ShapeTypeString, Ext: &eDescribeSourceNetworksRequestFilters_originAccountID})
-var sDescribeSourceNetworksRequestFilters_originRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originRegion", ID: &i_AwsRegion, Type: smithy.ShapeTypeString, Ext: &eDescribeSourceNetworksRequestFilters_originRegion})
-var s_DescribeSourceNetworksRequestFiltersIDs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeSourceNetworksRequestFiltersIDs, Members: &m_DescribeSourceNetworksRequestFiltersIDs, Type: smithy.ShapeTypeList, Ext: &e_DescribeSourceNetworksRequestFiltersIDs})
-var s_DescribeSourceNetworksRequestFiltersIDs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SourceNetworkID, Type: smithy.ShapeTypeString, Ext: &e_DescribeSourceNetworksRequestFiltersIDs_member})
-var sDescribeSourceServersRequestFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSourceServersRequestFilters, Members: &mDescribeSourceServersRequestFilters, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSourceServersRequestFilters})
-var sDescribeSourceServersRequestFilters_sourceServerIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerIDs", ID: &i_DescribeSourceServersRequestFiltersIDs, Members: &m_DescribeSourceServersRequestFiltersIDs, Type: smithy.ShapeTypeList, Ext: &eDescribeSourceServersRequestFilters_sourceServerIDs})
-var sDescribeSourceServersRequestFilters_hardwareId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hardwareId", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eDescribeSourceServersRequestFilters_hardwareId})
-var sDescribeSourceServersRequestFilters_stagingAccountIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingAccountIDs", ID: &i_AccountIDs, Members: &m_AccountIDs, Type: smithy.ShapeTypeList, Ext: &eDescribeSourceServersRequestFilters_stagingAccountIDs})
-var s_DescribeSourceServersRequestFiltersIDs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeSourceServersRequestFiltersIDs, Members: &m_DescribeSourceServersRequestFiltersIDs, Type: smithy.ShapeTypeList, Ext: &e_DescribeSourceServersRequestFiltersIDs})
-var s_DescribeSourceServersRequestFiltersIDs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &e_DescribeSourceServersRequestFiltersIDs_member})
-var sDisk = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisk, Members: &mDisk, Type: smithy.ShapeTypeStructure, Ext: &eDisk})
-var sDisk_deviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceName", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eDisk_deviceName})
-var sDisk_bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bytes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eDisk_bytes})
-var s_Disks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Disks, Members: &m_Disks, Type: smithy.ShapeTypeList, Ext: &e_Disks})
-var s_Disks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDisk, Members: &mDisk, Type: smithy.ShapeTypeStructure, Ext: &e_Disks_member})
-var s_EbsSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EbsSnapshot, Type: smithy.ShapeTypeString, Ext: &e_EbsSnapshot})
-var s_EbsSnapshotsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EbsSnapshotsList, Members: &m_EbsSnapshotsList, Type: smithy.ShapeTypeList, Ext: &e_EbsSnapshotsList})
-var s_EbsSnapshotsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EbsSnapshot, Type: smithy.ShapeTypeString, Ext: &e_EbsSnapshotsList_member})
-var s_EbsVolumeID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EbsVolumeID, Type: smithy.ShapeTypeString, Ext: &e_EbsVolumeID})
-var s_EC2InstanceID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EC2InstanceID, Type: smithy.ShapeTypeString, Ext: &e_EC2InstanceID})
-var s_EC2InstanceState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EC2InstanceState, Type: smithy.ShapeTypeString, Ext: &e_EC2InstanceState})
-var s_EC2InstanceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EC2InstanceType, Type: smithy.ShapeTypeString, Ext: &e_EC2InstanceType})
-var sErrorDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorDetail, Members: &mErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &eErrorDetail})
-var sErrorDetail_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eErrorDetail_message})
-var sErrorDetail_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eErrorDetail_code})
-var sEventResourceData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventResourceData, Members: &mEventResourceData, Type: smithy.ShapeTypeUnion, Ext: &eEventResourceData})
-var sEventResourceData_sourceNetworkData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetworkData", ID: &iSourceNetworkData, Members: &mSourceNetworkData, Type: smithy.ShapeTypeStructure, Ext: &eEventResourceData_sourceNetworkData})
-var sExecutionServerStepConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecutionServerStepConfiguration, Members: &mExecutionServerStepConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExecutionServerStepConfiguration})
-var sExecutionServerStepConfiguration_servers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "servers", ID: &i_RecoveryPlanExecutionServers, Members: &m_RecoveryPlanExecutionServers, Type: smithy.ShapeTypeList, Ext: &eExecutionServerStepConfiguration_servers})
-var s_ExtensionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtensionStatus, Type: smithy.ShapeTypeString, Ext: &e_ExtensionStatus})
-var s_FailbackLaunchType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailbackLaunchType, Type: smithy.ShapeTypeString, Ext: &e_FailbackLaunchType})
-var s_FailbackReplicationError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailbackReplicationError, Type: smithy.ShapeTypeString, Ext: &e_FailbackReplicationError})
-var s_FailbackState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailbackState, Type: smithy.ShapeTypeString, Ext: &e_FailbackState})
-var s_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &e_FailureReason})
-var sIdentificationHints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentificationHints, Members: &mIdentificationHints, Type: smithy.ShapeTypeStructure, Ext: &eIdentificationHints})
-var sIdentificationHints_fqdn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fqdn", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eIdentificationHints_fqdn})
-var sIdentificationHints_hostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hostname", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eIdentificationHints_hostname})
-var sIdentificationHints_vmWareUuid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vmWareUuid", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eIdentificationHints_vmWareUuid})
-var sIdentificationHints_awsInstanceID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsInstanceID", ID: &i_EC2InstanceID, Type: smithy.ShapeTypeString, Ext: &eIdentificationHints_awsInstanceID})
-var s_InitiatedBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InitiatedBy, Type: smithy.ShapeTypeString, Ext: &e_InitiatedBy})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t73, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &i_PositiveInteger, Traits: &t74, Type: smithy.ShapeTypeLong, Ext: &eInternalServerException_retryAfterSeconds})
-var s_InternetProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InternetProtocol, Type: smithy.ShapeTypeString, Ext: &e_InternetProtocol})
-var s_IPsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IPsList, Members: &m_IPsList, Type: smithy.ShapeTypeList, Ext: &e_IPsList})
-var s_IPsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &e_IPsList_member})
-var s_ISO8601DatetimeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &e_ISO8601DatetimeString})
-var s_ISO8601DurationString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ISO8601DurationString, Type: smithy.ShapeTypeString, Ext: &e_ISO8601DurationString})
-var sJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJob, Members: &mJob, Type: smithy.ShapeTypeStructure, Ext: &eJob})
-var sJob_jobID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobID", ID: &i_JobID, Type: smithy.ShapeTypeString, Ext: &eJob_jobID})
-var sJob_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eJob_arn})
-var sJob_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_JobType, Type: smithy.ShapeTypeString, Ext: &eJob_type})
-var sJob_initiatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initiatedBy", ID: &i_InitiatedBy, Type: smithy.ShapeTypeString, Ext: &eJob_initiatedBy})
-var sJob_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eJob_creationDateTime})
-var sJob_endDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eJob_endDateTime})
-var sJob_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_JobStatus, Type: smithy.ShapeTypeString, Ext: &eJob_status})
-var sJob_participatingServers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "participatingServers", ID: &i_ParticipatingServers, Members: &m_ParticipatingServers, Type: smithy.ShapeTypeList, Ext: &eJob_participatingServers})
-var sJob_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eJob_tags})
-var sJob_participatingResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "participatingResources", ID: &i_ParticipatingResources, Members: &m_ParticipatingResources, Type: smithy.ShapeTypeList, Ext: &eJob_participatingResources})
-var s_JobEventAttemptCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobEventAttemptCount, Type: smithy.ShapeTypeLong, Ext: &e_JobEventAttemptCount})
-var s_JobID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobID, Type: smithy.ShapeTypeString, Ext: &e_JobID})
-var sJobLog = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobLog, Members: &mJobLog, Type: smithy.ShapeTypeStructure, Ext: &eJobLog})
-var sJobLog_logDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eJobLog_logDateTime})
-var sJobLog_event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "event", ID: &i_JobLogEvent, Type: smithy.ShapeTypeString, Ext: &eJobLog_event})
-var sJobLog_eventData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventData", ID: &iJobLogEventData, Members: &mJobLogEventData, Type: smithy.ShapeTypeStructure, Ext: &eJobLog_eventData})
-var s_JobLogEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobLogEvent, Type: smithy.ShapeTypeString, Ext: &e_JobLogEvent})
-var sJobLogEventData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobLogEventData, Members: &mJobLogEventData, Type: smithy.ShapeTypeStructure, Ext: &eJobLogEventData})
-var sJobLogEventData_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eJobLogEventData_sourceServerID})
-var sJobLogEventData_conversionServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conversionServerID", ID: &i_EC2InstanceID, Type: smithy.ShapeTypeString, Ext: &eJobLogEventData_conversionServerID})
-var sJobLogEventData_targetInstanceID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetInstanceID", ID: &i_EC2InstanceID, Type: smithy.ShapeTypeString, Ext: &eJobLogEventData_targetInstanceID})
-var sJobLogEventData_rawError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rawError", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eJobLogEventData_rawError})
-var sJobLogEventData_conversionProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conversionProperties", ID: &iConversionProperties, Members: &mConversionProperties, Type: smithy.ShapeTypeStructure, Ext: &eJobLogEventData_conversionProperties})
-var sJobLogEventData_eventResourceData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventResourceData", ID: &iEventResourceData, Members: &mEventResourceData, Type: smithy.ShapeTypeUnion, Ext: &eJobLogEventData_eventResourceData})
-var sJobLogEventData_attemptCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attemptCount", ID: &i_JobEventAttemptCount, Type: smithy.ShapeTypeLong, Ext: &eJobLogEventData_attemptCount})
-var sJobLogEventData_maxAttemptsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxAttemptsCount", ID: &i_JobEventAttemptCount, Type: smithy.ShapeTypeLong, Ext: &eJobLogEventData_maxAttemptsCount})
-var s_JobLogs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobLogs, Members: &m_JobLogs, Type: smithy.ShapeTypeList, Ext: &e_JobLogs})
-var s_JobLogs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobLog, Members: &mJobLog, Type: smithy.ShapeTypeStructure, Ext: &e_JobLogs_member})
-var s_JobsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobsList, Members: &m_JobsList, Type: smithy.ShapeTypeList, Ext: &e_JobsList})
-var s_JobsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJob, Members: &mJob, Type: smithy.ShapeTypeStructure, Ext: &e_JobsList_member})
-var s_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobStatus, Type: smithy.ShapeTypeString, Ext: &e_JobStatus})
-var s_JobType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobType, Type: smithy.ShapeTypeString, Ext: &e_JobType})
-var s_LargeBoundedString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &e_LargeBoundedString})
-var s_LastLaunchResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastLaunchResult, Type: smithy.ShapeTypeString, Ext: &e_LastLaunchResult})
-var s_LastLaunchType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastLaunchType, Type: smithy.ShapeTypeString, Ext: &e_LastLaunchType})
-var sLaunchAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLaunchAction, Members: &mLaunchAction, Type: smithy.ShapeTypeStructure, Ext: &eLaunchAction})
-var sLaunchAction_actionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionId", ID: &i_LaunchActionId, Type: smithy.ShapeTypeString, Ext: &eLaunchAction_actionId})
-var sLaunchAction_actionCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionCode", ID: &i_SsmDocumentName, Type: smithy.ShapeTypeString, Ext: &eLaunchAction_actionCode})
-var sLaunchAction_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_LaunchActionType, Type: smithy.ShapeTypeString, Ext: &eLaunchAction_type})
-var sLaunchAction_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_LaunchActionName, Type: smithy.ShapeTypeString, Ext: &eLaunchAction_name})
-var sLaunchAction_active = smithy.NewStaticSchema(smithy.StaticSchema{Member: "active", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eLaunchAction_active})
-var sLaunchAction_order = smithy.NewStaticSchema(smithy.StaticSchema{Member: "order", ID: &i_LaunchActionOrder, Type: smithy.ShapeTypeInteger, Ext: &eLaunchAction_order})
-var sLaunchAction_actionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionVersion", ID: &i_LaunchActionVersion, Type: smithy.ShapeTypeString, Ext: &eLaunchAction_actionVersion})
-var sLaunchAction_optional = smithy.NewStaticSchema(smithy.StaticSchema{Member: "optional", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eLaunchAction_optional})
-var sLaunchAction_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &i_LaunchActionParameters, Members: &m_LaunchActionParameters, Type: smithy.ShapeTypeMap, Ext: &eLaunchAction_parameters})
-var sLaunchAction_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_LaunchActionDescription, Type: smithy.ShapeTypeString, Ext: &eLaunchAction_description})
-var sLaunchAction_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &i_LaunchActionCategory, Type: smithy.ShapeTypeString, Ext: &eLaunchAction_category})
-var s_LaunchActionCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionCategory, Type: smithy.ShapeTypeString, Ext: &e_LaunchActionCategory})
-var s_LaunchActionDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionDescription, Type: smithy.ShapeTypeString, Ext: &e_LaunchActionDescription})
-var s_LaunchActionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionId, Type: smithy.ShapeTypeString, Ext: &e_LaunchActionId})
-var s_LaunchActionIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionIds, Members: &m_LaunchActionIds, Type: smithy.ShapeTypeList, Ext: &e_LaunchActionIds})
-var s_LaunchActionIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LaunchActionId, Type: smithy.ShapeTypeString, Ext: &e_LaunchActionIds_member})
-var s_LaunchActionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionName, Type: smithy.ShapeTypeString, Ext: &e_LaunchActionName})
-var s_LaunchActionOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionOrder, Type: smithy.ShapeTypeInteger, Ext: &e_LaunchActionOrder})
-var sLaunchActionParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLaunchActionParameter, Members: &mLaunchActionParameter, Type: smithy.ShapeTypeStructure, Ext: &eLaunchActionParameter})
-var sLaunchActionParameter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_LaunchActionParameterValue, Type: smithy.ShapeTypeString, Ext: &eLaunchActionParameter_value})
-var sLaunchActionParameter_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_LaunchActionParameterType, Type: smithy.ShapeTypeString, Ext: &eLaunchActionParameter_type})
-var s_LaunchActionParameterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionParameterName, Type: smithy.ShapeTypeString, Ext: &e_LaunchActionParameterName})
-var s_LaunchActionParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionParameters, Members: &m_LaunchActionParameters, Type: smithy.ShapeTypeMap, Ext: &e_LaunchActionParameters})
-var s_LaunchActionParameters_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_LaunchActionParameterName, Type: smithy.ShapeTypeString, Ext: &e_LaunchActionParameters_key})
-var s_LaunchActionParameters_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iLaunchActionParameter, Members: &mLaunchActionParameter, Type: smithy.ShapeTypeStructure, Ext: &e_LaunchActionParameters_value})
-var s_LaunchActionParameterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionParameterType, Type: smithy.ShapeTypeString, Ext: &e_LaunchActionParameterType})
-var s_LaunchActionParameterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionParameterValue, Type: smithy.ShapeTypeString, Ext: &e_LaunchActionParameterValue})
-var s_LaunchActionResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionResourceId, Type: smithy.ShapeTypeString, Ext: &e_LaunchActionResourceId})
-var sLaunchActionRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLaunchActionRun, Members: &mLaunchActionRun, Type: smithy.ShapeTypeStructure, Ext: &eLaunchActionRun})
-var sLaunchActionRun_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &iLaunchAction, Members: &mLaunchAction, Type: smithy.ShapeTypeStructure, Ext: &eLaunchActionRun_action})
-var sLaunchActionRun_runId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runId", ID: &i_LaunchActionRunId, Type: smithy.ShapeTypeString, Ext: &eLaunchActionRun_runId})
-var sLaunchActionRun_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_LaunchActionRunStatus, Type: smithy.ShapeTypeString, Ext: &eLaunchActionRun_status})
-var sLaunchActionRun_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eLaunchActionRun_failureReason})
-var s_LaunchActionRunId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionRunId, Type: smithy.ShapeTypeString, Ext: &e_LaunchActionRunId})
-var s_LaunchActionRuns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionRuns, Members: &m_LaunchActionRuns, Type: smithy.ShapeTypeList, Ext: &e_LaunchActionRuns})
-var s_LaunchActionRuns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLaunchActionRun, Members: &mLaunchActionRun, Type: smithy.ShapeTypeStructure, Ext: &e_LaunchActionRuns_member})
-var s_LaunchActionRunStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionRunStatus, Type: smithy.ShapeTypeString, Ext: &e_LaunchActionRunStatus})
-var s_LaunchActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActions, Members: &m_LaunchActions, Type: smithy.ShapeTypeList, Ext: &e_LaunchActions})
-var s_LaunchActions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLaunchAction, Members: &mLaunchAction, Type: smithy.ShapeTypeStructure, Ext: &e_LaunchActions_member})
-var sLaunchActionsRequestFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLaunchActionsRequestFilters, Members: &mLaunchActionsRequestFilters, Type: smithy.ShapeTypeStructure, Ext: &eLaunchActionsRequestFilters})
-var sLaunchActionsRequestFilters_actionIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionIds", ID: &i_LaunchActionIds, Members: &m_LaunchActionIds, Type: smithy.ShapeTypeList, Ext: &eLaunchActionsRequestFilters_actionIds})
-var sLaunchActionsStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLaunchActionsStatus, Members: &mLaunchActionsStatus, Type: smithy.ShapeTypeStructure, Ext: &eLaunchActionsStatus})
-var sLaunchActionsStatus_ssmAgentDiscoveryDatetime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ssmAgentDiscoveryDatetime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eLaunchActionsStatus_ssmAgentDiscoveryDatetime})
-var sLaunchActionsStatus_runs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runs", ID: &i_LaunchActionRuns, Members: &m_LaunchActionRuns, Type: smithy.ShapeTypeList, Ext: &eLaunchActionsStatus_runs})
-var s_LaunchActionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionType, Type: smithy.ShapeTypeString, Ext: &e_LaunchActionType})
-var s_LaunchActionVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchActionVersion, Type: smithy.ShapeTypeString, Ext: &e_LaunchActionVersion})
-var sLaunchConfigurationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLaunchConfigurationTemplate, Members: &mLaunchConfigurationTemplate, Type: smithy.ShapeTypeStructure, Ext: &eLaunchConfigurationTemplate})
-var sLaunchConfigurationTemplate_launchConfigurationTemplateID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchConfigurationTemplateID", ID: &i_LaunchConfigurationTemplateID, Type: smithy.ShapeTypeString, Ext: &eLaunchConfigurationTemplate_launchConfigurationTemplateID})
-var sLaunchConfigurationTemplate_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eLaunchConfigurationTemplate_arn})
-var sLaunchConfigurationTemplate_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eLaunchConfigurationTemplate_tags})
-var sLaunchConfigurationTemplate_launchDisposition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchDisposition", ID: &i_LaunchDisposition, Type: smithy.ShapeTypeString, Ext: &eLaunchConfigurationTemplate_launchDisposition})
-var sLaunchConfigurationTemplate_targetInstanceTypeRightSizingMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetInstanceTypeRightSizingMethod", ID: &i_TargetInstanceTypeRightSizingMethod, Type: smithy.ShapeTypeString, Ext: &eLaunchConfigurationTemplate_targetInstanceTypeRightSizingMethod})
-var sLaunchConfigurationTemplate_copyPrivateIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "copyPrivateIp", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eLaunchConfigurationTemplate_copyPrivateIp})
-var sLaunchConfigurationTemplate_copyTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "copyTags", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eLaunchConfigurationTemplate_copyTags})
-var sLaunchConfigurationTemplate_licensing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "licensing", ID: &iLicensing, Members: &mLicensing, Type: smithy.ShapeTypeStructure, Ext: &eLaunchConfigurationTemplate_licensing})
-var sLaunchConfigurationTemplate_exportBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportBucketArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eLaunchConfigurationTemplate_exportBucketArn})
-var sLaunchConfigurationTemplate_postLaunchEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postLaunchEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eLaunchConfigurationTemplate_postLaunchEnabled})
-var sLaunchConfigurationTemplate_launchIntoSourceInstance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchIntoSourceInstance", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eLaunchConfigurationTemplate_launchIntoSourceInstance})
-var sLaunchConfigurationTemplate_recoveryMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryMode", ID: &i_RecoveryMode, Type: smithy.ShapeTypeString, Ext: &eLaunchConfigurationTemplate_recoveryMode})
-var s_LaunchConfigurationTemplateID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchConfigurationTemplateID, Type: smithy.ShapeTypeString, Ext: &e_LaunchConfigurationTemplateID})
-var s_LaunchConfigurationTemplateIDs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchConfigurationTemplateIDs, Members: &m_LaunchConfigurationTemplateIDs, Type: smithy.ShapeTypeList, Ext: &e_LaunchConfigurationTemplateIDs})
-var s_LaunchConfigurationTemplateIDs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LaunchConfigurationTemplateID, Type: smithy.ShapeTypeString, Ext: &e_LaunchConfigurationTemplateIDs_member})
-var s_LaunchConfigurationTemplates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchConfigurationTemplates, Members: &m_LaunchConfigurationTemplates, Type: smithy.ShapeTypeList, Ext: &e_LaunchConfigurationTemplates})
-var s_LaunchConfigurationTemplates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLaunchConfigurationTemplate, Members: &mLaunchConfigurationTemplate, Type: smithy.ShapeTypeStructure, Ext: &e_LaunchConfigurationTemplates_member})
-var s_LaunchDisposition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchDisposition, Type: smithy.ShapeTypeString, Ext: &e_LaunchDisposition})
-var sLaunchIntoInstanceProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLaunchIntoInstanceProperties, Members: &mLaunchIntoInstanceProperties, Type: smithy.ShapeTypeStructure, Ext: &eLaunchIntoInstanceProperties})
-var sLaunchIntoInstanceProperties_launchIntoEC2InstanceID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchIntoEC2InstanceID", ID: &i_EC2InstanceID, Type: smithy.ShapeTypeString, Ext: &eLaunchIntoInstanceProperties_launchIntoEC2InstanceID})
-var s_LaunchStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchStatus, Type: smithy.ShapeTypeString, Ext: &e_LaunchStatus})
-var sLicensing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLicensing, Members: &mLicensing, Type: smithy.ShapeTypeStructure, Ext: &eLicensing})
-var sLicensing_osByol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "osByol", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eLicensing_osByol})
-var sLifeCycle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifeCycle, Members: &mLifeCycle, Type: smithy.ShapeTypeStructure, Ext: &eLifeCycle})
-var sLifeCycle_addedToServiceDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addedToServiceDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eLifeCycle_addedToServiceDateTime})
-var sLifeCycle_firstByteDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firstByteDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eLifeCycle_firstByteDateTime})
-var sLifeCycle_elapsedReplicationDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "elapsedReplicationDuration", ID: &i_ISO8601DurationString, Type: smithy.ShapeTypeString, Ext: &eLifeCycle_elapsedReplicationDuration})
-var sLifeCycle_lastSeenByServiceDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSeenByServiceDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eLifeCycle_lastSeenByServiceDateTime})
-var sLifeCycle_lastLaunch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastLaunch", ID: &iLifeCycleLastLaunch, Members: &mLifeCycleLastLaunch, Type: smithy.ShapeTypeStructure, Ext: &eLifeCycle_lastLaunch})
-var sLifeCycleLastLaunch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifeCycleLastLaunch, Members: &mLifeCycleLastLaunch, Type: smithy.ShapeTypeStructure, Ext: &eLifeCycleLastLaunch})
-var sLifeCycleLastLaunch_initiated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initiated", ID: &iLifeCycleLastLaunchInitiated, Members: &mLifeCycleLastLaunchInitiated, Type: smithy.ShapeTypeStructure, Ext: &eLifeCycleLastLaunch_initiated})
-var sLifeCycleLastLaunch_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_LaunchStatus, Type: smithy.ShapeTypeString, Ext: &eLifeCycleLastLaunch_status})
-var sLifeCycleLastLaunchInitiated = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifeCycleLastLaunchInitiated, Members: &mLifeCycleLastLaunchInitiated, Type: smithy.ShapeTypeStructure, Ext: &eLifeCycleLastLaunchInitiated})
-var sLifeCycleLastLaunchInitiated_apiCallDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiCallDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eLifeCycleLastLaunchInitiated_apiCallDateTime})
-var sLifeCycleLastLaunchInitiated_jobID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobID", ID: &i_JobID, Type: smithy.ShapeTypeString, Ext: &eLifeCycleLastLaunchInitiated_jobID})
-var sLifeCycleLastLaunchInitiated_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_LastLaunchType, Type: smithy.ShapeTypeString, Ext: &eLifeCycleLastLaunchInitiated_type})
-var sListRecoveryPlanExecutionStepsFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryPlanExecutionStepsFilter, Members: &mListRecoveryPlanExecutionStepsFilter, Type: smithy.ShapeTypeStructure, Ext: &eListRecoveryPlanExecutionStepsFilter})
-var sListRecoveryPlanExecutionStepsFilter_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_RecoveryPlanExecutionStepStatus, Type: smithy.ShapeTypeString, Ext: &eListRecoveryPlanExecutionStepsFilter_status})
-var s_MaxResultsReplicatingSourceServers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResultsReplicatingSourceServers, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResultsReplicatingSourceServers})
-var s_MaxResultsType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResultsType, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResultsType})
-var s_MultiAzEnabledType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MultiAzEnabledType, Type: smithy.ShapeTypeString, Ext: &e_MultiAzEnabledType})
-var sNetworkInterface = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkInterface, Members: &mNetworkInterface, Type: smithy.ShapeTypeStructure, Ext: &eNetworkInterface})
-var sNetworkInterface_macAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "macAddress", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eNetworkInterface_macAddress})
-var sNetworkInterface_ips = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ips", ID: &i_IPsList, Members: &m_IPsList, Type: smithy.ShapeTypeList, Ext: &eNetworkInterface_ips})
-var sNetworkInterface_isPrimary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPrimary", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eNetworkInterface_isPrimary})
-var s_NetworkInterfaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkInterfaces, Members: &m_NetworkInterfaces, Type: smithy.ShapeTypeList, Ext: &e_NetworkInterfaces})
-var s_NetworkInterfaces_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNetworkInterface, Members: &mNetworkInterface, Type: smithy.ShapeTypeStructure, Ext: &e_NetworkInterfaces_member})
-var s_OriginEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OriginEnvironment, Type: smithy.ShapeTypeString, Ext: &e_OriginEnvironment})
-var sOS = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOS, Members: &mOS, Type: smithy.ShapeTypeStructure, Ext: &eOS})
-var sOS_fullString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fullString", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eOS_fullString})
-var s_OutpostARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutpostARN, Type: smithy.ShapeTypeString, Ext: &e_OutpostARN})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var sParticipatingResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParticipatingResource, Members: &mParticipatingResource, Type: smithy.ShapeTypeStructure, Ext: &eParticipatingResource})
-var sParticipatingResource_participatingResourceID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "participatingResourceID", ID: &iParticipatingResourceID, Members: &mParticipatingResourceID, Type: smithy.ShapeTypeUnion, Ext: &eParticipatingResource_participatingResourceID})
-var sParticipatingResource_launchStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchStatus", ID: &i_LaunchStatus, Type: smithy.ShapeTypeString, Ext: &eParticipatingResource_launchStatus})
-var sParticipatingResourceID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParticipatingResourceID, Members: &mParticipatingResourceID, Type: smithy.ShapeTypeUnion, Ext: &eParticipatingResourceID})
-var sParticipatingResourceID_sourceNetworkID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetworkID", ID: &i_SourceNetworkID, Type: smithy.ShapeTypeString, Ext: &eParticipatingResourceID_sourceNetworkID})
-var s_ParticipatingResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParticipatingResources, Members: &m_ParticipatingResources, Type: smithy.ShapeTypeList, Ext: &e_ParticipatingResources})
-var s_ParticipatingResources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iParticipatingResource, Members: &mParticipatingResource, Type: smithy.ShapeTypeStructure, Ext: &e_ParticipatingResources_member})
-var sParticipatingServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParticipatingServer, Members: &mParticipatingServer, Type: smithy.ShapeTypeStructure, Ext: &eParticipatingServer})
-var sParticipatingServer_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eParticipatingServer_sourceServerID})
-var sParticipatingServer_recoveryInstanceID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryInstanceID", ID: &i_RecoveryInstanceID, Type: smithy.ShapeTypeString, Ext: &eParticipatingServer_recoveryInstanceID})
-var sParticipatingServer_launchStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchStatus", ID: &i_LaunchStatus, Type: smithy.ShapeTypeString, Ext: &eParticipatingServer_launchStatus})
-var sParticipatingServer_launchActionsStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchActionsStatus", ID: &iLaunchActionsStatus, Members: &mLaunchActionsStatus, Type: smithy.ShapeTypeStructure, Ext: &eParticipatingServer_launchActionsStatus})
-var s_ParticipatingServers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParticipatingServers, Members: &m_ParticipatingServers, Type: smithy.ShapeTypeList, Ext: &e_ParticipatingServers})
-var s_ParticipatingServers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iParticipatingServer, Members: &mParticipatingServer, Type: smithy.ShapeTypeStructure, Ext: &e_ParticipatingServers_member})
-var s_PITPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PITPolicy, Members: &m_PITPolicy, Type: smithy.ShapeTypeList, Ext: &e_PITPolicy})
-var s_PITPolicy_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPITPolicyRule, Members: &mPITPolicyRule, Type: smithy.ShapeTypeStructure, Ext: &e_PITPolicy_member})
-var sPITPolicyRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPITPolicyRule, Members: &mPITPolicyRule, Type: smithy.ShapeTypeStructure, Ext: &ePITPolicyRule})
-var sPITPolicyRule_ruleID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleID", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &ePITPolicyRule_ruleID})
-var sPITPolicyRule_units = smithy.NewStaticSchema(smithy.StaticSchema{Member: "units", ID: &i_PITPolicyRuleUnits, Type: smithy.ShapeTypeString, Ext: &ePITPolicyRule_units})
-var sPITPolicyRule_interval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "interval", ID: &i_StrictlyPositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &ePITPolicyRule_interval})
-var sPITPolicyRule_retentionDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retentionDuration", ID: &i_StrictlyPositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &ePITPolicyRule_retentionDuration})
-var sPITPolicyRule_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePITPolicyRule_enabled})
-var s_PITPolicyRuleUnits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PITPolicyRuleUnits, Type: smithy.ShapeTypeString, Ext: &e_PITPolicyRuleUnits})
-var s_PositiveInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &e_PositiveInteger})
-var sProductCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProductCode, Members: &mProductCode, Type: smithy.ShapeTypeStructure, Ext: &eProductCode})
-var sProductCode_productCodeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productCodeId", ID: &i_ProductCodeId, Type: smithy.ShapeTypeString, Ext: &eProductCode_productCodeId})
-var sProductCode_productCodeMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productCodeMode", ID: &i_ProductCodeMode, Type: smithy.ShapeTypeString, Ext: &eProductCode_productCodeMode})
-var s_ProductCodeId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductCodeId, Type: smithy.ShapeTypeString, Ext: &e_ProductCodeId})
-var s_ProductCodeMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductCodeMode, Type: smithy.ShapeTypeString, Ext: &e_ProductCodeMode})
-var s_ProductCodes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductCodes, Members: &m_ProductCodes, Type: smithy.ShapeTypeList, Ext: &e_ProductCodes})
-var s_ProductCodes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProductCode, Members: &mProductCode, Type: smithy.ShapeTypeStructure, Ext: &e_ProductCodes_member})
-var sRecoveryInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryInstance, Members: &mRecoveryInstance, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstance})
-var sRecoveryInstance_ec2InstanceID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ec2InstanceID", ID: &i_EC2InstanceID, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstance_ec2InstanceID})
-var sRecoveryInstance_ec2InstanceState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ec2InstanceState", ID: &i_EC2InstanceState, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstance_ec2InstanceState})
-var sRecoveryInstance_jobID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobID", ID: &i_JobID, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstance_jobID})
-var sRecoveryInstance_recoveryInstanceID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryInstanceID", ID: &i_RecoveryInstanceID, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstance_recoveryInstanceID})
-var sRecoveryInstance_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstance_sourceServerID})
-var sRecoveryInstance_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstance_arn})
-var sRecoveryInstance_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eRecoveryInstance_tags})
-var sRecoveryInstance_failback = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failback", ID: &iRecoveryInstanceFailback, Members: &mRecoveryInstanceFailback, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstance_failback})
-var sRecoveryInstance_dataReplicationInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataReplicationInfo", ID: &iRecoveryInstanceDataReplicationInfo, Members: &mRecoveryInstanceDataReplicationInfo, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstance_dataReplicationInfo})
-var sRecoveryInstance_recoveryInstanceProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryInstanceProperties", ID: &iRecoveryInstanceProperties, Members: &mRecoveryInstanceProperties, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstance_recoveryInstanceProperties})
-var sRecoveryInstance_pointInTimeSnapshotDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pointInTimeSnapshotDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstance_pointInTimeSnapshotDateTime})
-var sRecoveryInstance_isDrill = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isDrill", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eRecoveryInstance_isDrill})
-var sRecoveryInstance_originEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originEnvironment", ID: &i_OriginEnvironment, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstance_originEnvironment})
-var sRecoveryInstance_originAvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originAvailabilityZone", ID: &i_AwsAvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstance_originAvailabilityZone})
-var sRecoveryInstance_agentVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "agentVersion", ID: &i_AgentVersion, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstance_agentVersion})
-var sRecoveryInstance_sourceOutpostArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceOutpostArn", ID: &i_OutpostARN, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstance_sourceOutpostArn})
-var sRecoveryInstanceDataReplicationError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryInstanceDataReplicationError, Members: &mRecoveryInstanceDataReplicationError, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstanceDataReplicationError})
-var sRecoveryInstanceDataReplicationError_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &i_FailbackReplicationError, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceDataReplicationError_error})
-var sRecoveryInstanceDataReplicationError_rawError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rawError", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceDataReplicationError_rawError})
-var sRecoveryInstanceDataReplicationInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryInstanceDataReplicationInfo, Members: &mRecoveryInstanceDataReplicationInfo, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstanceDataReplicationInfo})
-var sRecoveryInstanceDataReplicationInfo_lagDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lagDuration", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceDataReplicationInfo_lagDuration})
-var sRecoveryInstanceDataReplicationInfo_etaDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "etaDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceDataReplicationInfo_etaDateTime})
-var sRecoveryInstanceDataReplicationInfo_replicatedDisks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicatedDisks", ID: &i_RecoveryInstanceDataReplicationInfoReplicatedDisks, Members: &m_RecoveryInstanceDataReplicationInfoReplicatedDisks, Type: smithy.ShapeTypeList, Ext: &eRecoveryInstanceDataReplicationInfo_replicatedDisks})
-var sRecoveryInstanceDataReplicationInfo_dataReplicationState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataReplicationState", ID: &i_RecoveryInstanceDataReplicationState, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceDataReplicationInfo_dataReplicationState})
-var sRecoveryInstanceDataReplicationInfo_dataReplicationInitiation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataReplicationInitiation", ID: &iRecoveryInstanceDataReplicationInitiation, Members: &mRecoveryInstanceDataReplicationInitiation, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstanceDataReplicationInfo_dataReplicationInitiation})
-var sRecoveryInstanceDataReplicationInfo_dataReplicationError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataReplicationError", ID: &iRecoveryInstanceDataReplicationError, Members: &mRecoveryInstanceDataReplicationError, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstanceDataReplicationInfo_dataReplicationError})
-var sRecoveryInstanceDataReplicationInfo_stagingAvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingAvailabilityZone", ID: &i_AwsAvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceDataReplicationInfo_stagingAvailabilityZone})
-var sRecoveryInstanceDataReplicationInfo_stagingOutpostArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingOutpostArn", ID: &i_OutpostARN, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceDataReplicationInfo_stagingOutpostArn})
-var sRecoveryInstanceDataReplicationInfoReplicatedDisk = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryInstanceDataReplicationInfoReplicatedDisk, Members: &mRecoveryInstanceDataReplicationInfoReplicatedDisk, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstanceDataReplicationInfoReplicatedDisk})
-var sRecoveryInstanceDataReplicationInfoReplicatedDisk_deviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceName", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceDataReplicationInfoReplicatedDisk_deviceName})
-var sRecoveryInstanceDataReplicationInfoReplicatedDisk_totalStorageBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalStorageBytes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eRecoveryInstanceDataReplicationInfoReplicatedDisk_totalStorageBytes})
-var sRecoveryInstanceDataReplicationInfoReplicatedDisk_replicatedStorageBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicatedStorageBytes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eRecoveryInstanceDataReplicationInfoReplicatedDisk_replicatedStorageBytes})
-var sRecoveryInstanceDataReplicationInfoReplicatedDisk_rescannedStorageBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rescannedStorageBytes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eRecoveryInstanceDataReplicationInfoReplicatedDisk_rescannedStorageBytes})
-var sRecoveryInstanceDataReplicationInfoReplicatedDisk_backloggedStorageBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backloggedStorageBytes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eRecoveryInstanceDataReplicationInfoReplicatedDisk_backloggedStorageBytes})
-var s_RecoveryInstanceDataReplicationInfoReplicatedDisks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryInstanceDataReplicationInfoReplicatedDisks, Members: &m_RecoveryInstanceDataReplicationInfoReplicatedDisks, Type: smithy.ShapeTypeList, Ext: &e_RecoveryInstanceDataReplicationInfoReplicatedDisks})
-var s_RecoveryInstanceDataReplicationInfoReplicatedDisks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecoveryInstanceDataReplicationInfoReplicatedDisk, Members: &mRecoveryInstanceDataReplicationInfoReplicatedDisk, Type: smithy.ShapeTypeStructure, Ext: &e_RecoveryInstanceDataReplicationInfoReplicatedDisks_member})
-var sRecoveryInstanceDataReplicationInitiation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryInstanceDataReplicationInitiation, Members: &mRecoveryInstanceDataReplicationInitiation, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstanceDataReplicationInitiation})
-var sRecoveryInstanceDataReplicationInitiation_startDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceDataReplicationInitiation_startDateTime})
-var sRecoveryInstanceDataReplicationInitiation_steps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "steps", ID: &i_RecoveryInstanceDataReplicationInitiationSteps, Members: &m_RecoveryInstanceDataReplicationInitiationSteps, Type: smithy.ShapeTypeList, Ext: &eRecoveryInstanceDataReplicationInitiation_steps})
-var sRecoveryInstanceDataReplicationInitiationStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryInstanceDataReplicationInitiationStep, Members: &mRecoveryInstanceDataReplicationInitiationStep, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstanceDataReplicationInitiationStep})
-var sRecoveryInstanceDataReplicationInitiationStep_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RecoveryInstanceDataReplicationInitiationStepName, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceDataReplicationInitiationStep_name})
-var sRecoveryInstanceDataReplicationInitiationStep_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_RecoveryInstanceDataReplicationInitiationStepStatus, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceDataReplicationInitiationStep_status})
-var s_RecoveryInstanceDataReplicationInitiationStepName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryInstanceDataReplicationInitiationStepName, Type: smithy.ShapeTypeString, Ext: &e_RecoveryInstanceDataReplicationInitiationStepName})
-var s_RecoveryInstanceDataReplicationInitiationSteps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryInstanceDataReplicationInitiationSteps, Members: &m_RecoveryInstanceDataReplicationInitiationSteps, Type: smithy.ShapeTypeList, Ext: &e_RecoveryInstanceDataReplicationInitiationSteps})
-var s_RecoveryInstanceDataReplicationInitiationSteps_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecoveryInstanceDataReplicationInitiationStep, Members: &mRecoveryInstanceDataReplicationInitiationStep, Type: smithy.ShapeTypeStructure, Ext: &e_RecoveryInstanceDataReplicationInitiationSteps_member})
-var s_RecoveryInstanceDataReplicationInitiationStepStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryInstanceDataReplicationInitiationStepStatus, Type: smithy.ShapeTypeString, Ext: &e_RecoveryInstanceDataReplicationInitiationStepStatus})
-var s_RecoveryInstanceDataReplicationState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryInstanceDataReplicationState, Type: smithy.ShapeTypeString, Ext: &e_RecoveryInstanceDataReplicationState})
-var sRecoveryInstanceDisk = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryInstanceDisk, Members: &mRecoveryInstanceDisk, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstanceDisk})
-var sRecoveryInstanceDisk_internalDeviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internalDeviceName", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceDisk_internalDeviceName})
-var sRecoveryInstanceDisk_bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bytes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eRecoveryInstanceDisk_bytes})
-var sRecoveryInstanceDisk_ebsVolumeID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ebsVolumeID", ID: &i_EbsVolumeID, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceDisk_ebsVolumeID})
-var s_RecoveryInstanceDisks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryInstanceDisks, Members: &m_RecoveryInstanceDisks, Type: smithy.ShapeTypeList, Ext: &e_RecoveryInstanceDisks})
-var s_RecoveryInstanceDisks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecoveryInstanceDisk, Members: &mRecoveryInstanceDisk, Type: smithy.ShapeTypeStructure, Ext: &e_RecoveryInstanceDisks_member})
-var sRecoveryInstanceFailback = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryInstanceFailback, Members: &mRecoveryInstanceFailback, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstanceFailback})
-var sRecoveryInstanceFailback_failbackClientID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failbackClientID", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceFailback_failbackClientID})
-var sRecoveryInstanceFailback_failbackJobID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failbackJobID", ID: &i_JobID, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceFailback_failbackJobID})
-var sRecoveryInstanceFailback_failbackInitiationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failbackInitiationTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceFailback_failbackInitiationTime})
-var sRecoveryInstanceFailback_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_FailbackState, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceFailback_state})
-var sRecoveryInstanceFailback_agentLastSeenByServiceDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "agentLastSeenByServiceDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceFailback_agentLastSeenByServiceDateTime})
-var sRecoveryInstanceFailback_failbackClientLastSeenByServiceDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failbackClientLastSeenByServiceDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceFailback_failbackClientLastSeenByServiceDateTime})
-var sRecoveryInstanceFailback_failbackToOriginalServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failbackToOriginalServer", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eRecoveryInstanceFailback_failbackToOriginalServer})
-var sRecoveryInstanceFailback_firstByteDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firstByteDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceFailback_firstByteDateTime})
-var sRecoveryInstanceFailback_elapsedReplicationDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "elapsedReplicationDuration", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceFailback_elapsedReplicationDuration})
-var sRecoveryInstanceFailback_failbackLaunchType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failbackLaunchType", ID: &i_FailbackLaunchType, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceFailback_failbackLaunchType})
-var s_RecoveryInstanceID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryInstanceID, Type: smithy.ShapeTypeString, Ext: &e_RecoveryInstanceID})
-var s_RecoveryInstanceIDs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryInstanceIDs, Members: &m_RecoveryInstanceIDs, Type: smithy.ShapeTypeList, Ext: &e_RecoveryInstanceIDs})
-var s_RecoveryInstanceIDs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RecoveryInstanceID, Type: smithy.ShapeTypeString, Ext: &e_RecoveryInstanceIDs_member})
-var sRecoveryInstanceProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryInstanceProperties, Members: &mRecoveryInstanceProperties, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstanceProperties})
-var sRecoveryInstanceProperties_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryInstanceProperties_lastUpdatedDateTime})
-var sRecoveryInstanceProperties_identificationHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identificationHints", ID: &iIdentificationHints, Members: &mIdentificationHints, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstanceProperties_identificationHints})
-var sRecoveryInstanceProperties_networkInterfaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkInterfaces", ID: &i_NetworkInterfaces, Members: &m_NetworkInterfaces, Type: smithy.ShapeTypeList, Ext: &eRecoveryInstanceProperties_networkInterfaces})
-var sRecoveryInstanceProperties_disks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "disks", ID: &i_RecoveryInstanceDisks, Members: &m_RecoveryInstanceDisks, Type: smithy.ShapeTypeList, Ext: &eRecoveryInstanceProperties_disks})
-var sRecoveryInstanceProperties_cpus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cpus", ID: &i_Cpus, Members: &m_Cpus, Type: smithy.ShapeTypeList, Ext: &eRecoveryInstanceProperties_cpus})
-var sRecoveryInstanceProperties_ramBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ramBytes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eRecoveryInstanceProperties_ramBytes})
-var sRecoveryInstanceProperties_os = smithy.NewStaticSchema(smithy.StaticSchema{Member: "os", ID: &iOS, Members: &mOS, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryInstanceProperties_os})
-var s_RecoveryInstancesForTerminationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryInstancesForTerminationRequest, Members: &m_RecoveryInstancesForTerminationRequest, Type: smithy.ShapeTypeList, Ext: &e_RecoveryInstancesForTerminationRequest})
-var s_RecoveryInstancesForTerminationRequest_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RecoveryInstanceID, Type: smithy.ShapeTypeString, Ext: &e_RecoveryInstancesForTerminationRequest_member})
-var sRecoveryLifeCycle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryLifeCycle, Members: &mRecoveryLifeCycle, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryLifeCycle})
-var sRecoveryLifeCycle_apiCallDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiCallDateTime", ID: &pTimestamp, Traits: &t76, Type: smithy.ShapeTypeTimestamp, Ext: &eRecoveryLifeCycle_apiCallDateTime})
-var sRecoveryLifeCycle_jobID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobID", ID: &i_JobID, Type: smithy.ShapeTypeString, Ext: &eRecoveryLifeCycle_jobID})
-var sRecoveryLifeCycle_lastRecoveryResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastRecoveryResult", ID: &i_RecoveryResult, Type: smithy.ShapeTypeString, Ext: &eRecoveryLifeCycle_lastRecoveryResult})
-var s_RecoveryMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryMode, Type: smithy.ShapeTypeString, Ext: &e_RecoveryMode})
-var sRecoveryPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryPlan, Members: &mRecoveryPlan, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlan})
-var sRecoveryPlan_recoveryPlanArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlan_recoveryPlanArn})
-var sRecoveryPlan_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RecoveryPlanName, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlan_name})
-var sRecoveryPlan_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_RecoveryPlanDescription, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlan_description})
-var sRecoveryPlan_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_RecoveryPlanStatus, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlan_status})
-var sRecoveryPlan_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlan_createdAt})
-var sRecoveryPlan_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlan_updatedAt})
-var sRecoveryPlan_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eRecoveryPlan_tags})
-var s_RecoveryPlanDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanDescription, Type: smithy.ShapeTypeString, Ext: &e_RecoveryPlanDescription})
-var sRecoveryPlanExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryPlanExecution, Members: &mRecoveryPlanExecution, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanExecution})
-var sRecoveryPlanExecution_recoveryPlanExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecution_recoveryPlanExecutionArn})
-var sRecoveryPlanExecution_recoveryPlanArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecution_recoveryPlanArn})
-var sRecoveryPlanExecution_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &i_RecoveryPlanExecutionMode, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecution_mode})
-var sRecoveryPlanExecution_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_RecoveryPlanExecutionStatus, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecution_status})
-var sRecoveryPlanExecution_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecution_startedAt})
-var sRecoveryPlanExecution_completedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completedAt", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecution_completedAt})
-var sRecoveryPlanExecution_errorDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetail", ID: &iErrorDetail, Members: &mErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanExecution_errorDetail})
-var sRecoveryPlanExecution_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eRecoveryPlanExecution_tags})
-var s_RecoveryPlanExecutionMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanExecutionMode, Type: smithy.ShapeTypeString, Ext: &e_RecoveryPlanExecutionMode})
-var sRecoveryPlanExecutionServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryPlanExecutionServer, Members: &mRecoveryPlanExecutionServer, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanExecutionServer})
-var sRecoveryPlanExecutionServer_serverArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serverArn", ID: &i_SourceServerARN, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionServer_serverArn})
-var sRecoveryPlanExecutionServer_impactLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "impactLevel", ID: &i_RecoveryPlanServerImpactLevel, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionServer_impactLevel})
-var sRecoveryPlanExecutionServer_jobID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobID", ID: &i_JobID, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionServer_jobID})
-var s_RecoveryPlanExecutionServers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanExecutionServers, Members: &m_RecoveryPlanExecutionServers, Type: smithy.ShapeTypeList, Ext: &e_RecoveryPlanExecutionServers})
-var s_RecoveryPlanExecutionServers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecoveryPlanExecutionServer, Members: &mRecoveryPlanExecutionServer, Type: smithy.ShapeTypeStructure, Ext: &e_RecoveryPlanExecutionServers_member})
-var sRecoveryPlanExecutionSourceServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryPlanExecutionSourceServer, Members: &mRecoveryPlanExecutionSourceServer, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanExecutionSourceServer})
-var sRecoveryPlanExecutionSourceServer_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionSourceServer_sourceServerID})
-var sRecoveryPlanExecutionSourceServer_recoverySnapshotID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoverySnapshotID", ID: &i_RecoverySnapshotID, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionSourceServer_recoverySnapshotID})
-var s_RecoveryPlanExecutionSourceServerList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanExecutionSourceServerList, Members: &m_RecoveryPlanExecutionSourceServerList, Type: smithy.ShapeTypeList, Ext: &e_RecoveryPlanExecutionSourceServerList})
-var s_RecoveryPlanExecutionSourceServerList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecoveryPlanExecutionSourceServer, Members: &mRecoveryPlanExecutionSourceServer, Type: smithy.ShapeTypeStructure, Ext: &e_RecoveryPlanExecutionSourceServerList_member})
-var s_RecoveryPlanExecutionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanExecutionStatus, Type: smithy.ShapeTypeString, Ext: &e_RecoveryPlanExecutionStatus})
-var sRecoveryPlanExecutionStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryPlanExecutionStep, Members: &mRecoveryPlanExecutionStep, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanExecutionStep})
-var sRecoveryPlanExecutionStep_recoveryPlanExecutionStepArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionStepArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionStep_recoveryPlanExecutionStepArn})
-var sRecoveryPlanExecutionStep_stepIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepIndex", ID: &i_RecoveryPlanStepOrder, Type: smithy.ShapeTypeInteger, Ext: &eRecoveryPlanExecutionStep_stepIndex})
-var sRecoveryPlanExecutionStep_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_RecoveryPlanExecutionStepStatus, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionStep_status})
-var sRecoveryPlanExecutionStep_stepName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepName", ID: &i_RecoveryPlanStepName, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionStep_stepName})
-var sRecoveryPlanExecutionStep_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iRecoveryPlanExecutionStepConfiguration, Members: &mRecoveryPlanExecutionStepConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eRecoveryPlanExecutionStep_configuration})
-var sRecoveryPlanExecutionStep_errorDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetail", ID: &iErrorDetail, Members: &mErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanExecutionStep_errorDetail})
-var sRecoveryPlanExecutionStep_attempt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attempt", ID: &i_StrictlyPositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &eRecoveryPlanExecutionStep_attempt})
-var sRecoveryPlanExecutionStep_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionStep_createdAt})
-var sRecoveryPlanExecutionStep_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionStep_updatedAt})
-var sRecoveryPlanExecutionStepConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryPlanExecutionStepConfiguration, Members: &mRecoveryPlanExecutionStepConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eRecoveryPlanExecutionStepConfiguration})
-var sRecoveryPlanExecutionStepConfiguration_executionServerStepConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionServerStepConfiguration", ID: &iExecutionServerStepConfiguration, Members: &mExecutionServerStepConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanExecutionStepConfiguration_executionServerStepConfiguration})
-var sRecoveryPlanExecutionStepConfiguration_waitStepConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "waitStepConfiguration", ID: &iWaitStepConfiguration, Members: &mWaitStepConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanExecutionStepConfiguration_waitStepConfiguration})
-var s_RecoveryPlanExecutionStepStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanExecutionStepStatus, Type: smithy.ShapeTypeString, Ext: &e_RecoveryPlanExecutionStepStatus})
-var sRecoveryPlanExecutionStepSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryPlanExecutionStepSummary, Members: &mRecoveryPlanExecutionStepSummary, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanExecutionStepSummary})
-var sRecoveryPlanExecutionStepSummary_recoveryPlanExecutionStepArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionStepArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionStepSummary_recoveryPlanExecutionStepArn})
-var sRecoveryPlanExecutionStepSummary_stepName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepName", ID: &i_RecoveryPlanStepName, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionStepSummary_stepName})
-var sRecoveryPlanExecutionStepSummary_stepIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepIndex", ID: &i_RecoveryPlanStepOrder, Type: smithy.ShapeTypeInteger, Ext: &eRecoveryPlanExecutionStepSummary_stepIndex})
-var sRecoveryPlanExecutionStepSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_RecoveryPlanExecutionStepStatus, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionStepSummary_status})
-var sRecoveryPlanExecutionStepSummary_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iRecoveryPlanExecutionStepConfiguration, Members: &mRecoveryPlanExecutionStepConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eRecoveryPlanExecutionStepSummary_configuration})
-var sRecoveryPlanExecutionStepSummary_errorDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetail", ID: &iErrorDetail, Members: &mErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanExecutionStepSummary_errorDetail})
-var s_RecoveryPlanExecutionStepSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanExecutionStepSummaryList, Members: &m_RecoveryPlanExecutionStepSummaryList, Type: smithy.ShapeTypeList, Ext: &e_RecoveryPlanExecutionStepSummaryList})
-var s_RecoveryPlanExecutionStepSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecoveryPlanExecutionStepSummary, Members: &mRecoveryPlanExecutionStepSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RecoveryPlanExecutionStepSummaryList_member})
-var sRecoveryPlanExecutionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryPlanExecutionSummary, Members: &mRecoveryPlanExecutionSummary, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanExecutionSummary})
-var sRecoveryPlanExecutionSummary_recoveryPlanExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionSummary_recoveryPlanExecutionArn})
-var sRecoveryPlanExecutionSummary_recoveryPlanArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionSummary_recoveryPlanArn})
-var sRecoveryPlanExecutionSummary_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &i_RecoveryPlanExecutionMode, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionSummary_mode})
-var sRecoveryPlanExecutionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_RecoveryPlanExecutionStatus, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionSummary_status})
-var sRecoveryPlanExecutionSummary_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanExecutionSummary_startedAt})
-var sRecoveryPlanExecutionSummary_errorDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetail", ID: &iErrorDetail, Members: &mErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanExecutionSummary_errorDetail})
-var s_RecoveryPlanExecutionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanExecutionSummaryList, Members: &m_RecoveryPlanExecutionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_RecoveryPlanExecutionSummaryList})
-var s_RecoveryPlanExecutionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecoveryPlanExecutionSummary, Members: &mRecoveryPlanExecutionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RecoveryPlanExecutionSummaryList_member})
-var s_RecoveryPlanName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanName, Type: smithy.ShapeTypeString, Ext: &e_RecoveryPlanName})
-var sRecoveryPlanServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryPlanServer, Members: &mRecoveryPlanServer, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanServer})
-var sRecoveryPlanServer_serverArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serverArn", ID: &i_SourceServerARN, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanServer_serverArn})
-var sRecoveryPlanServer_impactLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "impactLevel", ID: &i_RecoveryPlanServerImpactLevel, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanServer_impactLevel})
-var s_RecoveryPlanServerImpactLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanServerImpactLevel, Type: smithy.ShapeTypeString, Ext: &e_RecoveryPlanServerImpactLevel})
-var s_RecoveryPlanServers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanServers, Members: &m_RecoveryPlanServers, Type: smithy.ShapeTypeList, Ext: &e_RecoveryPlanServers})
-var s_RecoveryPlanServers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecoveryPlanServer, Members: &mRecoveryPlanServer, Type: smithy.ShapeTypeStructure, Ext: &e_RecoveryPlanServers_member})
-var s_RecoveryPlanStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanStatus, Type: smithy.ShapeTypeString, Ext: &e_RecoveryPlanStatus})
-var sRecoveryPlanStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryPlanStep, Members: &mRecoveryPlanStep, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanStep})
-var sRecoveryPlanStep_recoveryPlanStepArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanStepArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanStep_recoveryPlanStepArn})
-var sRecoveryPlanStep_stepOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepOrder", ID: &i_RecoveryPlanStepOrder, Type: smithy.ShapeTypeInteger, Ext: &eRecoveryPlanStep_stepOrder})
-var sRecoveryPlanStep_stepName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepName", ID: &i_RecoveryPlanStepName, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanStep_stepName})
-var sRecoveryPlanStep_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iRecoveryPlanStepConfiguration, Members: &mRecoveryPlanStepConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eRecoveryPlanStep_configuration})
-var sRecoveryPlanStep_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanStep_createdAt})
-var sRecoveryPlanStep_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanStep_updatedAt})
-var s_RecoveryPlanStepArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanStepArnList, Members: &m_RecoveryPlanStepArnList, Type: smithy.ShapeTypeList, Ext: &e_RecoveryPlanStepArnList})
-var s_RecoveryPlanStepArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &e_RecoveryPlanStepArnList_member})
-var sRecoveryPlanStepConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryPlanStepConfiguration, Members: &mRecoveryPlanStepConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eRecoveryPlanStepConfiguration})
-var sRecoveryPlanStepConfiguration_serverStepConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serverStepConfiguration", ID: &iServerStepConfiguration, Members: &mServerStepConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanStepConfiguration_serverStepConfiguration})
-var sRecoveryPlanStepConfiguration_waitStepConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "waitStepConfiguration", ID: &iWaitStepConfiguration, Members: &mWaitStepConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanStepConfiguration_waitStepConfiguration})
-var s_RecoveryPlanStepList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanStepList, Members: &m_RecoveryPlanStepList, Type: smithy.ShapeTypeList, Ext: &e_RecoveryPlanStepList})
-var s_RecoveryPlanStepList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecoveryPlanStep, Members: &mRecoveryPlanStep, Type: smithy.ShapeTypeStructure, Ext: &e_RecoveryPlanStepList_member})
-var s_RecoveryPlanStepName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanStepName, Type: smithy.ShapeTypeString, Ext: &e_RecoveryPlanStepName})
-var s_RecoveryPlanStepOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanStepOrder, Type: smithy.ShapeTypeInteger, Ext: &e_RecoveryPlanStepOrder})
-var sRecoveryPlanSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryPlanSummary, Members: &mRecoveryPlanSummary, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryPlanSummary})
-var sRecoveryPlanSummary_recoveryPlanArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanSummary_recoveryPlanArn})
-var sRecoveryPlanSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RecoveryPlanName, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanSummary_name})
-var sRecoveryPlanSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_RecoveryPlanStatus, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanSummary_status})
-var sRecoveryPlanSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanSummary_createdAt})
-var sRecoveryPlanSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoveryPlanSummary_updatedAt})
-var s_RecoveryPlanSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPlanSummaryList, Members: &m_RecoveryPlanSummaryList, Type: smithy.ShapeTypeList, Ext: &e_RecoveryPlanSummaryList})
-var s_RecoveryPlanSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecoveryPlanSummary, Members: &mRecoveryPlanSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RecoveryPlanSummaryList_member})
-var s_RecoveryResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryResult, Type: smithy.ShapeTypeString, Ext: &e_RecoveryResult})
-var sRecoverySnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoverySnapshot, Members: &mRecoverySnapshot, Type: smithy.ShapeTypeStructure, Ext: &eRecoverySnapshot})
-var sRecoverySnapshot_snapshotID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotID", ID: &i_RecoverySnapshotID, Type: smithy.ShapeTypeString, Ext: &eRecoverySnapshot_snapshotID})
-var sRecoverySnapshot_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eRecoverySnapshot_sourceServerID})
-var sRecoverySnapshot_expectedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expectedTimestamp", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoverySnapshot_expectedTimestamp})
-var sRecoverySnapshot_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestamp", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eRecoverySnapshot_timestamp})
-var sRecoverySnapshot_ebsSnapshots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ebsSnapshots", ID: &i_EbsSnapshotsList, Members: &m_EbsSnapshotsList, Type: smithy.ShapeTypeList, Ext: &eRecoverySnapshot_ebsSnapshots})
-var s_RecoverySnapshotID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoverySnapshotID, Type: smithy.ShapeTypeString, Ext: &e_RecoverySnapshotID})
-var s_RecoverySnapshotsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoverySnapshotsList, Members: &m_RecoverySnapshotsList, Type: smithy.ShapeTypeList, Ext: &e_RecoverySnapshotsList})
-var s_RecoverySnapshotsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecoverySnapshot, Members: &mRecoverySnapshot, Type: smithy.ShapeTypeStructure, Ext: &e_RecoverySnapshotsList_member})
-var s_RecoverySnapshotsOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoverySnapshotsOrder, Type: smithy.ShapeTypeString, Ext: &e_RecoverySnapshotsOrder})
-var s_ReplicationConfigurationDataPlaneRouting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationConfigurationDataPlaneRouting, Type: smithy.ShapeTypeString, Ext: &e_ReplicationConfigurationDataPlaneRouting})
-var s_ReplicationConfigurationDefaultLargeStagingDiskType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationConfigurationDefaultLargeStagingDiskType, Type: smithy.ShapeTypeString, Ext: &e_ReplicationConfigurationDefaultLargeStagingDiskType})
-var s_ReplicationConfigurationEbsEncryption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationConfigurationEbsEncryption, Type: smithy.ShapeTypeString, Ext: &e_ReplicationConfigurationEbsEncryption})
-var sReplicationConfigurationReplicatedDisk = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationConfigurationReplicatedDisk, Members: &mReplicationConfigurationReplicatedDisk, Type: smithy.ShapeTypeStructure, Ext: &eReplicationConfigurationReplicatedDisk})
-var sReplicationConfigurationReplicatedDisk_deviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceName", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eReplicationConfigurationReplicatedDisk_deviceName})
-var sReplicationConfigurationReplicatedDisk_isBootDisk = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isBootDisk", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eReplicationConfigurationReplicatedDisk_isBootDisk})
-var sReplicationConfigurationReplicatedDisk_stagingDiskType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingDiskType", ID: &i_ReplicationConfigurationReplicatedDiskStagingDiskType, Type: smithy.ShapeTypeString, Ext: &eReplicationConfigurationReplicatedDisk_stagingDiskType})
-var sReplicationConfigurationReplicatedDisk_iops = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iops", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eReplicationConfigurationReplicatedDisk_iops})
-var sReplicationConfigurationReplicatedDisk_throughput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throughput", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eReplicationConfigurationReplicatedDisk_throughput})
-var sReplicationConfigurationReplicatedDisk_optimizedStagingDiskType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "optimizedStagingDiskType", ID: &i_ReplicationConfigurationReplicatedDiskStagingDiskType, Type: smithy.ShapeTypeString, Ext: &eReplicationConfigurationReplicatedDisk_optimizedStagingDiskType})
-var s_ReplicationConfigurationReplicatedDisks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationConfigurationReplicatedDisks, Members: &m_ReplicationConfigurationReplicatedDisks, Type: smithy.ShapeTypeList, Ext: &e_ReplicationConfigurationReplicatedDisks})
-var s_ReplicationConfigurationReplicatedDisks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReplicationConfigurationReplicatedDisk, Members: &mReplicationConfigurationReplicatedDisk, Type: smithy.ShapeTypeStructure, Ext: &e_ReplicationConfigurationReplicatedDisks_member})
-var s_ReplicationConfigurationReplicatedDiskStagingDiskType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationConfigurationReplicatedDiskStagingDiskType, Type: smithy.ShapeTypeString, Ext: &e_ReplicationConfigurationReplicatedDiskStagingDiskType})
-var sReplicationConfigurationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationConfigurationTemplate, Members: &mReplicationConfigurationTemplate, Type: smithy.ShapeTypeStructure, Ext: &eReplicationConfigurationTemplate})
-var sReplicationConfigurationTemplate_replicationConfigurationTemplateID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationConfigurationTemplateID", ID: &i_ReplicationConfigurationTemplateID, Type: smithy.ShapeTypeString, Ext: &eReplicationConfigurationTemplate_replicationConfigurationTemplateID})
-var sReplicationConfigurationTemplate_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eReplicationConfigurationTemplate_arn})
-var sReplicationConfigurationTemplate_stagingAreaSubnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingAreaSubnetId", ID: &i_SubnetID, Type: smithy.ShapeTypeString, Ext: &eReplicationConfigurationTemplate_stagingAreaSubnetId})
-var sReplicationConfigurationTemplate_associateDefaultSecurityGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associateDefaultSecurityGroup", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eReplicationConfigurationTemplate_associateDefaultSecurityGroup})
-var sReplicationConfigurationTemplate_replicationServersSecurityGroupsIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationServersSecurityGroupsIDs", ID: &i_ReplicationServersSecurityGroupsIDs, Members: &m_ReplicationServersSecurityGroupsIDs, Type: smithy.ShapeTypeList, Ext: &eReplicationConfigurationTemplate_replicationServersSecurityGroupsIDs})
-var sReplicationConfigurationTemplate_replicationServerInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationServerInstanceType", ID: &i_EC2InstanceType, Type: smithy.ShapeTypeString, Ext: &eReplicationConfigurationTemplate_replicationServerInstanceType})
-var sReplicationConfigurationTemplate_useDedicatedReplicationServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "useDedicatedReplicationServer", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eReplicationConfigurationTemplate_useDedicatedReplicationServer})
-var sReplicationConfigurationTemplate_defaultLargeStagingDiskType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultLargeStagingDiskType", ID: &i_ReplicationConfigurationDefaultLargeStagingDiskType, Type: smithy.ShapeTypeString, Ext: &eReplicationConfigurationTemplate_defaultLargeStagingDiskType})
-var sReplicationConfigurationTemplate_ebsEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ebsEncryption", ID: &i_ReplicationConfigurationEbsEncryption, Type: smithy.ShapeTypeString, Ext: &eReplicationConfigurationTemplate_ebsEncryption})
-var sReplicationConfigurationTemplate_ebsEncryptionKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ebsEncryptionKeyArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eReplicationConfigurationTemplate_ebsEncryptionKeyArn})
-var sReplicationConfigurationTemplate_bandwidthThrottling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bandwidthThrottling", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eReplicationConfigurationTemplate_bandwidthThrottling})
-var sReplicationConfigurationTemplate_dataPlaneRouting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataPlaneRouting", ID: &i_ReplicationConfigurationDataPlaneRouting, Type: smithy.ShapeTypeString, Ext: &eReplicationConfigurationTemplate_dataPlaneRouting})
-var sReplicationConfigurationTemplate_createPublicIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createPublicIP", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eReplicationConfigurationTemplate_createPublicIP})
-var sReplicationConfigurationTemplate_stagingAreaTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingAreaTags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eReplicationConfigurationTemplate_stagingAreaTags})
-var sReplicationConfigurationTemplate_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eReplicationConfigurationTemplate_tags})
-var sReplicationConfigurationTemplate_pitPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pitPolicy", ID: &i_PITPolicy, Members: &m_PITPolicy, Type: smithy.ShapeTypeList, Ext: &eReplicationConfigurationTemplate_pitPolicy})
-var sReplicationConfigurationTemplate_autoReplicateNewDisks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoReplicateNewDisks", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eReplicationConfigurationTemplate_autoReplicateNewDisks})
-var sReplicationConfigurationTemplate_internetProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internetProtocol", ID: &i_InternetProtocol, Type: smithy.ShapeTypeString, Ext: &eReplicationConfigurationTemplate_internetProtocol})
-var s_ReplicationConfigurationTemplateID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationConfigurationTemplateID, Type: smithy.ShapeTypeString, Ext: &e_ReplicationConfigurationTemplateID})
-var s_ReplicationConfigurationTemplateIDs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationConfigurationTemplateIDs, Members: &m_ReplicationConfigurationTemplateIDs, Type: smithy.ShapeTypeList, Ext: &e_ReplicationConfigurationTemplateIDs})
-var s_ReplicationConfigurationTemplateIDs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ReplicationConfigurationTemplateID, Type: smithy.ShapeTypeString, Ext: &e_ReplicationConfigurationTemplateIDs_member})
-var s_ReplicationConfigurationTemplates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationConfigurationTemplates, Members: &m_ReplicationConfigurationTemplates, Type: smithy.ShapeTypeList, Ext: &e_ReplicationConfigurationTemplates})
-var s_ReplicationConfigurationTemplates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReplicationConfigurationTemplate, Members: &mReplicationConfigurationTemplate, Type: smithy.ShapeTypeStructure, Ext: &e_ReplicationConfigurationTemplates_member})
-var s_ReplicationDirection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationDirection, Type: smithy.ShapeTypeString, Ext: &e_ReplicationDirection})
-var s_ReplicationServersSecurityGroupsIDs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationServersSecurityGroupsIDs, Members: &m_ReplicationServersSecurityGroupsIDs, Type: smithy.ShapeTypeList, Ext: &e_ReplicationServersSecurityGroupsIDs})
-var s_ReplicationServersSecurityGroupsIDs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SecurityGroupID, Type: smithy.ShapeTypeString, Ext: &e_ReplicationServersSecurityGroupsIDs_member})
-var s_ReplicationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationStatus, Type: smithy.ShapeTypeString, Ext: &e_ReplicationStatus})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t77, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_code})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var s_SecurityGroupID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupID, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupID})
-var s_SensitiveBoundedString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveBoundedString, Traits: &t71, Type: smithy.ShapeTypeString, Ext: &e_SensitiveBoundedString})
-var sServerStepConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServerStepConfiguration, Members: &mServerStepConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eServerStepConfiguration})
-var sServerStepConfiguration_servers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "servers", ID: &i_RecoveryPlanServers, Members: &m_RecoveryPlanServers, Type: smithy.ShapeTypeList, Ext: &eServerStepConfiguration_servers})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t78, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_code})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var s_SmallBoundedString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SmallBoundedString, Type: smithy.ShapeTypeString, Ext: &e_SmallBoundedString})
-var sSourceCloudProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceCloudProperties, Members: &mSourceCloudProperties, Type: smithy.ShapeTypeStructure, Ext: &eSourceCloudProperties})
-var sSourceCloudProperties_originAccountID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originAccountID", ID: &i_AccountID, Type: smithy.ShapeTypeString, Ext: &eSourceCloudProperties_originAccountID})
-var sSourceCloudProperties_originRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originRegion", ID: &i_AwsRegion, Type: smithy.ShapeTypeString, Ext: &eSourceCloudProperties_originRegion})
-var sSourceCloudProperties_originAvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originAvailabilityZone", ID: &i_AwsAvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eSourceCloudProperties_originAvailabilityZone})
-var sSourceCloudProperties_sourceOutpostArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceOutpostArn", ID: &i_OutpostARN, Type: smithy.ShapeTypeString, Ext: &eSourceCloudProperties_sourceOutpostArn})
-var sSourceNetwork = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceNetwork, Members: &mSourceNetwork, Type: smithy.ShapeTypeStructure, Ext: &eSourceNetwork})
-var sSourceNetwork_sourceNetworkID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetworkID", ID: &i_SourceNetworkID, Type: smithy.ShapeTypeString, Ext: &eSourceNetwork_sourceNetworkID})
-var sSourceNetwork_sourceVpcID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVpcID", ID: &i_VpcID, Type: smithy.ShapeTypeString, Ext: &eSourceNetwork_sourceVpcID})
-var sSourceNetwork_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eSourceNetwork_arn})
-var sSourceNetwork_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eSourceNetwork_tags})
-var sSourceNetwork_replicationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationStatus", ID: &i_ReplicationStatus, Type: smithy.ShapeTypeString, Ext: &eSourceNetwork_replicationStatus})
-var sSourceNetwork_replicationStatusDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationStatusDetails", ID: &i_SensitiveBoundedString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eSourceNetwork_replicationStatusDetails})
-var sSourceNetwork_cfnStackName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cfnStackName", ID: &i_CfnStackName, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eSourceNetwork_cfnStackName})
-var sSourceNetwork_sourceRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceRegion", ID: &i_AwsRegion, Type: smithy.ShapeTypeString, Ext: &eSourceNetwork_sourceRegion})
-var sSourceNetwork_sourceAccountID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceAccountID", ID: &i_AccountID, Type: smithy.ShapeTypeString, Ext: &eSourceNetwork_sourceAccountID})
-var sSourceNetwork_lastRecovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastRecovery", ID: &iRecoveryLifeCycle, Members: &mRecoveryLifeCycle, Type: smithy.ShapeTypeStructure, Ext: &eSourceNetwork_lastRecovery})
-var sSourceNetwork_launchedVpcID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchedVpcID", ID: &i_VpcID, Type: smithy.ShapeTypeString, Ext: &eSourceNetwork_launchedVpcID})
-var sSourceNetworkData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceNetworkData, Members: &mSourceNetworkData, Type: smithy.ShapeTypeStructure, Ext: &eSourceNetworkData})
-var sSourceNetworkData_sourceNetworkID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetworkID", ID: &i_SourceNetworkID, Type: smithy.ShapeTypeString, Ext: &eSourceNetworkData_sourceNetworkID})
-var sSourceNetworkData_sourceVpc = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVpc", ID: &i_VpcID, Type: smithy.ShapeTypeString, Ext: &eSourceNetworkData_sourceVpc})
-var sSourceNetworkData_targetVpc = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetVpc", ID: &i_VpcID, Type: smithy.ShapeTypeString, Ext: &eSourceNetworkData_targetVpc})
-var sSourceNetworkData_stackName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stackName", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eSourceNetworkData_stackName})
-var s_SourceNetworkID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceNetworkID, Type: smithy.ShapeTypeString, Ext: &e_SourceNetworkID})
-var s_SourceNetworksList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceNetworksList, Members: &m_SourceNetworksList, Type: smithy.ShapeTypeList, Ext: &e_SourceNetworksList})
-var s_SourceNetworksList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSourceNetwork, Members: &mSourceNetwork, Type: smithy.ShapeTypeStructure, Ext: &e_SourceNetworksList_member})
-var sSourceProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceProperties, Members: &mSourceProperties, Type: smithy.ShapeTypeStructure, Ext: &eSourceProperties})
-var sSourceProperties_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_ISO8601DatetimeString, Type: smithy.ShapeTypeString, Ext: &eSourceProperties_lastUpdatedDateTime})
-var sSourceProperties_recommendedInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedInstanceType", ID: &i_EC2InstanceType, Type: smithy.ShapeTypeString, Ext: &eSourceProperties_recommendedInstanceType})
-var sSourceProperties_identificationHints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identificationHints", ID: &iIdentificationHints, Members: &mIdentificationHints, Type: smithy.ShapeTypeStructure, Ext: &eSourceProperties_identificationHints})
-var sSourceProperties_networkInterfaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkInterfaces", ID: &i_NetworkInterfaces, Members: &m_NetworkInterfaces, Type: smithy.ShapeTypeList, Ext: &eSourceProperties_networkInterfaces})
-var sSourceProperties_disks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "disks", ID: &i_Disks, Members: &m_Disks, Type: smithy.ShapeTypeList, Ext: &eSourceProperties_disks})
-var sSourceProperties_cpus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cpus", ID: &i_Cpus, Members: &m_Cpus, Type: smithy.ShapeTypeList, Ext: &eSourceProperties_cpus})
-var sSourceProperties_ramBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ramBytes", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eSourceProperties_ramBytes})
-var sSourceProperties_os = smithy.NewStaticSchema(smithy.StaticSchema{Member: "os", ID: &iOS, Members: &mOS, Type: smithy.ShapeTypeStructure, Ext: &eSourceProperties_os})
-var sSourceProperties_supportsNitroInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportsNitroInstances", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSourceProperties_supportsNitroInstances})
-var sSourceProperties_architecture = smithy.NewStaticSchema(smithy.StaticSchema{Member: "architecture", ID: &i_SourceServerArchitecture, Type: smithy.ShapeTypeString, Ext: &eSourceProperties_architecture})
-var sSourceServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceServer, Members: &mSourceServer, Type: smithy.ShapeTypeStructure, Ext: &eSourceServer})
-var sSourceServer_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eSourceServer_sourceServerID})
-var sSourceServer_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eSourceServer_arn})
-var sSourceServer_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eSourceServer_tags})
-var sSourceServer_recoveryInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryInstanceId", ID: &i_RecoveryInstanceID, Type: smithy.ShapeTypeString, Ext: &eSourceServer_recoveryInstanceId})
-var sSourceServer_lastLaunchResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastLaunchResult", ID: &i_LastLaunchResult, Type: smithy.ShapeTypeString, Ext: &eSourceServer_lastLaunchResult})
-var sSourceServer_dataReplicationInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataReplicationInfo", ID: &iDataReplicationInfo, Members: &mDataReplicationInfo, Type: smithy.ShapeTypeStructure, Ext: &eSourceServer_dataReplicationInfo})
-var sSourceServer_lifeCycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifeCycle", ID: &iLifeCycle, Members: &mLifeCycle, Type: smithy.ShapeTypeStructure, Ext: &eSourceServer_lifeCycle})
-var sSourceServer_sourceProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceProperties", ID: &iSourceProperties, Members: &mSourceProperties, Type: smithy.ShapeTypeStructure, Ext: &eSourceServer_sourceProperties})
-var sSourceServer_stagingArea = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingArea", ID: &iStagingArea, Members: &mStagingArea, Type: smithy.ShapeTypeStructure, Ext: &eSourceServer_stagingArea})
-var sSourceServer_sourceCloudProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceCloudProperties", ID: &iSourceCloudProperties, Members: &mSourceCloudProperties, Type: smithy.ShapeTypeStructure, Ext: &eSourceServer_sourceCloudProperties})
-var sSourceServer_replicationDirection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationDirection", ID: &i_ReplicationDirection, Type: smithy.ShapeTypeString, Ext: &eSourceServer_replicationDirection})
-var sSourceServer_reversedDirectionSourceServerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reversedDirectionSourceServerArn", ID: &i_SourceServerARN, Type: smithy.ShapeTypeString, Ext: &eSourceServer_reversedDirectionSourceServerArn})
-var sSourceServer_sourceNetworkID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetworkID", ID: &i_SourceNetworkID, Type: smithy.ShapeTypeString, Ext: &eSourceServer_sourceNetworkID})
-var sSourceServer_agentVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "agentVersion", ID: &i_AgentVersion, Type: smithy.ShapeTypeString, Ext: &eSourceServer_agentVersion})
-var sSourceServer_multiAzEnabledType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "multiAzEnabledType", ID: &i_MultiAzEnabledType, Type: smithy.ShapeTypeString, Ext: &eSourceServer_multiAzEnabledType})
-var s_SourceServerArchitecture = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceServerArchitecture, Type: smithy.ShapeTypeString, Ext: &e_SourceServerArchitecture})
-var s_SourceServerARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceServerARN, Type: smithy.ShapeTypeString, Ext: &e_SourceServerARN})
-var s_SourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &e_SourceServerID})
-var s_SourceServerIDs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceServerIDs, Members: &m_SourceServerIDs, Type: smithy.ShapeTypeList, Ext: &e_SourceServerIDs})
-var s_SourceServerIDs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &e_SourceServerIDs_member})
-var s_SourceServersList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceServersList, Members: &m_SourceServersList, Type: smithy.ShapeTypeList, Ext: &e_SourceServersList})
-var s_SourceServersList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSourceServer, Members: &mSourceServer, Type: smithy.ShapeTypeStructure, Ext: &e_SourceServersList_member})
-var s_SsmDocumentName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SsmDocumentName, Type: smithy.ShapeTypeString, Ext: &e_SsmDocumentName})
-var sStagingArea = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStagingArea, Members: &mStagingArea, Type: smithy.ShapeTypeStructure, Ext: &eStagingArea})
-var sStagingArea_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_ExtensionStatus, Type: smithy.ShapeTypeString, Ext: &eStagingArea_status})
-var sStagingArea_stagingAccountID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingAccountID", ID: &i_AccountID, Type: smithy.ShapeTypeString, Ext: &eStagingArea_stagingAccountID})
-var sStagingArea_stagingSourceServerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingSourceServerArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eStagingArea_stagingSourceServerArn})
-var sStagingArea_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eStagingArea_errorMessage})
-var sStagingSourceServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStagingSourceServer, Members: &mStagingSourceServer, Type: smithy.ShapeTypeStructure, Ext: &eStagingSourceServer})
-var sStagingSourceServer_hostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hostname", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eStagingSourceServer_hostname})
-var sStagingSourceServer_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_SourceServerARN, Type: smithy.ShapeTypeString, Ext: &eStagingSourceServer_arn})
-var sStagingSourceServer_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eStagingSourceServer_tags})
-var s_StagingSourceServersList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StagingSourceServersList, Members: &m_StagingSourceServersList, Type: smithy.ShapeTypeList, Ext: &e_StagingSourceServersList})
-var s_StagingSourceServersList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStagingSourceServer, Members: &mStagingSourceServer, Type: smithy.ShapeTypeStructure, Ext: &e_StagingSourceServersList_member})
-var s_StartFailbackRequestRecoveryInstanceIDs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartFailbackRequestRecoveryInstanceIDs, Members: &m_StartFailbackRequestRecoveryInstanceIDs, Type: smithy.ShapeTypeList, Ext: &e_StartFailbackRequestRecoveryInstanceIDs})
-var s_StartFailbackRequestRecoveryInstanceIDs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RecoveryInstanceID, Type: smithy.ShapeTypeString, Ext: &e_StartFailbackRequestRecoveryInstanceIDs_member})
-var sStartRecoveryRequestSourceServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRecoveryRequestSourceServer, Members: &mStartRecoveryRequestSourceServer, Type: smithy.ShapeTypeStructure, Ext: &eStartRecoveryRequestSourceServer})
-var sStartRecoveryRequestSourceServer_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eStartRecoveryRequestSourceServer_sourceServerID})
-var sStartRecoveryRequestSourceServer_recoverySnapshotID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoverySnapshotID", ID: &i_RecoverySnapshotID, Type: smithy.ShapeTypeString, Ext: &eStartRecoveryRequestSourceServer_recoverySnapshotID})
-var s_StartRecoveryRequestSourceServers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartRecoveryRequestSourceServers, Members: &m_StartRecoveryRequestSourceServers, Type: smithy.ShapeTypeList, Ext: &e_StartRecoveryRequestSourceServers})
-var s_StartRecoveryRequestSourceServers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStartRecoveryRequestSourceServer, Members: &mStartRecoveryRequestSourceServer, Type: smithy.ShapeTypeStructure, Ext: &e_StartRecoveryRequestSourceServers_member})
-var s_StartSourceNetworkRecoveryRequestNetworkEntries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartSourceNetworkRecoveryRequestNetworkEntries, Members: &m_StartSourceNetworkRecoveryRequestNetworkEntries, Type: smithy.ShapeTypeList, Ext: &e_StartSourceNetworkRecoveryRequestNetworkEntries})
-var s_StartSourceNetworkRecoveryRequestNetworkEntries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStartSourceNetworkRecoveryRequestNetworkEntry, Members: &mStartSourceNetworkRecoveryRequestNetworkEntry, Type: smithy.ShapeTypeStructure, Ext: &e_StartSourceNetworkRecoveryRequestNetworkEntries_member})
-var sStartSourceNetworkRecoveryRequestNetworkEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSourceNetworkRecoveryRequestNetworkEntry, Members: &mStartSourceNetworkRecoveryRequestNetworkEntry, Type: smithy.ShapeTypeStructure, Ext: &eStartSourceNetworkRecoveryRequestNetworkEntry})
-var sStartSourceNetworkRecoveryRequestNetworkEntry_sourceNetworkID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetworkID", ID: &i_SourceNetworkID, Type: smithy.ShapeTypeString, Ext: &eStartSourceNetworkRecoveryRequestNetworkEntry_sourceNetworkID})
-var sStartSourceNetworkRecoveryRequestNetworkEntry_cfnStackName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cfnStackName", ID: &i_CfnStackName, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eStartSourceNetworkRecoveryRequestNetworkEntry_cfnStackName})
-var s_StrictDRSARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &e_StrictDRSARN})
-var s_StrictlyPositiveInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StrictlyPositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &e_StrictlyPositiveInteger})
-var s_SubnetID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetID, Type: smithy.ShapeTypeString, Ext: &e_SubnetID})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t71, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t71, Type: smithy.ShapeTypeMap, Ext: &e_TagsMap})
-var s_TagsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_key})
-var s_TagsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TargetInstanceTypeRightSizingMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetInstanceTypeRightSizingMethod, Type: smithy.ShapeTypeString, Ext: &e_TargetInstanceTypeRightSizingMethod})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t79, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &i_LargeBoundedString, Traits: &t74, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_retryAfterSeconds})
-var sUninitializedAccountException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUninitializedAccountException, Members: &mUninitializedAccountException, Traits: &t80, Type: smithy.ShapeTypeStructure, Ext: &eUninitializedAccountException})
-var sUninitializedAccountException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eUninitializedAccountException_message})
-var sUninitializedAccountException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eUninitializedAccountException_code})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t80, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eValidationException_code})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var s_ValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionReason})
-var s_VolumeStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeStatus, Type: smithy.ShapeTypeString, Ext: &e_VolumeStatus})
-var s_VolumeToConversionMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeToConversionMap, Members: &m_VolumeToConversionMap, Type: smithy.ShapeTypeMap, Ext: &e_VolumeToConversionMap})
-var s_VolumeToConversionMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &e_VolumeToConversionMap_key})
-var s_VolumeToConversionMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ConversionMap, Members: &m_ConversionMap, Type: smithy.ShapeTypeMap, Ext: &e_VolumeToConversionMap_value})
-var s_VolumeToProductCodes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeToProductCodes, Members: &m_VolumeToProductCodes, Type: smithy.ShapeTypeMap, Ext: &e_VolumeToProductCodes})
-var s_VolumeToProductCodes_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &e_VolumeToProductCodes_key})
-var s_VolumeToProductCodes_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ProductCodes, Members: &m_ProductCodes, Type: smithy.ShapeTypeList, Ext: &e_VolumeToProductCodes_value})
-var s_VolumeToSizeMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeToSizeMap, Members: &m_VolumeToSizeMap, Type: smithy.ShapeTypeMap, Ext: &e_VolumeToSizeMap})
-var s_VolumeToSizeMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &e_VolumeToSizeMap_key})
-var s_VolumeToSizeMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &e_VolumeToSizeMap_value})
-var s_VpcID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcID, Type: smithy.ShapeTypeString, Ext: &e_VpcID})
-var s_WaitDurationMinutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WaitDurationMinutes, Type: smithy.ShapeTypeInteger, Ext: &e_WaitDurationMinutes})
-var sWaitStepConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWaitStepConfiguration, Members: &mWaitStepConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWaitStepConfiguration})
-var sWaitStepConfiguration_waitDurationMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "waitDurationMinutes", ID: &i_WaitDurationMinutes, Type: smithy.ShapeTypeInteger, Ext: &eWaitStepConfiguration_waitDurationMinutes})
-var sAssociateSourceNetworkStackRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateSourceNetworkStackRequest, Members: &mAssociateSourceNetworkStackRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateSourceNetworkStackRequest})
-var sAssociateSourceNetworkStackRequest_sourceNetworkID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetworkID", ID: &i_SourceNetworkID, Type: smithy.ShapeTypeString, Ext: &eAssociateSourceNetworkStackRequest_sourceNetworkID})
-var sAssociateSourceNetworkStackRequest_cfnStackName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cfnStackName", ID: &i_CfnStackName, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eAssociateSourceNetworkStackRequest_cfnStackName})
-var sAssociateSourceNetworkStackResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateSourceNetworkStackResponse, Members: &mAssociateSourceNetworkStackResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateSourceNetworkStackResponse})
-var sAssociateSourceNetworkStackResponse_job = smithy.NewStaticSchema(smithy.StaticSchema{Member: "job", ID: &iJob, Members: &mJob, Type: smithy.ShapeTypeStructure, Ext: &eAssociateSourceNetworkStackResponse_job})
-var sCancelRecoveryPlanExecutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelRecoveryPlanExecutionRequest, Members: &mCancelRecoveryPlanExecutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelRecoveryPlanExecutionRequest})
-var sCancelRecoveryPlanExecutionRequest_recoveryPlanExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eCancelRecoveryPlanExecutionRequest_recoveryPlanExecutionArn})
-var sCancelRecoveryPlanExecutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelRecoveryPlanExecutionResponse, Members: &mCancelRecoveryPlanExecutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelRecoveryPlanExecutionResponse})
-var sCancelRecoveryPlanExecutionResponse_recoveryPlanExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecution", ID: &iRecoveryPlanExecution, Members: &mRecoveryPlanExecution, Type: smithy.ShapeTypeStructure, Ext: &eCancelRecoveryPlanExecutionResponse_recoveryPlanExecution})
-var sCreateExtendedSourceServerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateExtendedSourceServerRequest, Members: &mCreateExtendedSourceServerRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateExtendedSourceServerRequest})
-var sCreateExtendedSourceServerRequest_sourceServerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerArn", ID: &i_SourceServerARN, Type: smithy.ShapeTypeString, Ext: &eCreateExtendedSourceServerRequest_sourceServerArn})
-var sCreateExtendedSourceServerRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eCreateExtendedSourceServerRequest_tags})
-var sCreateExtendedSourceServerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateExtendedSourceServerResponse, Members: &mCreateExtendedSourceServerResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateExtendedSourceServerResponse})
-var sCreateExtendedSourceServerResponse_sourceServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServer", ID: &iSourceServer, Members: &mSourceServer, Type: smithy.ShapeTypeStructure, Ext: &eCreateExtendedSourceServerResponse_sourceServer})
-var sCreateLaunchConfigurationTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLaunchConfigurationTemplateRequest, Members: &mCreateLaunchConfigurationTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLaunchConfigurationTemplateRequest})
-var sCreateLaunchConfigurationTemplateRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eCreateLaunchConfigurationTemplateRequest_tags})
-var sCreateLaunchConfigurationTemplateRequest_launchDisposition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchDisposition", ID: &i_LaunchDisposition, Type: smithy.ShapeTypeString, Ext: &eCreateLaunchConfigurationTemplateRequest_launchDisposition})
-var sCreateLaunchConfigurationTemplateRequest_targetInstanceTypeRightSizingMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetInstanceTypeRightSizingMethod", ID: &i_TargetInstanceTypeRightSizingMethod, Type: smithy.ShapeTypeString, Ext: &eCreateLaunchConfigurationTemplateRequest_targetInstanceTypeRightSizingMethod})
-var sCreateLaunchConfigurationTemplateRequest_copyPrivateIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "copyPrivateIp", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateLaunchConfigurationTemplateRequest_copyPrivateIp})
-var sCreateLaunchConfigurationTemplateRequest_copyTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "copyTags", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateLaunchConfigurationTemplateRequest_copyTags})
-var sCreateLaunchConfigurationTemplateRequest_licensing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "licensing", ID: &iLicensing, Members: &mLicensing, Type: smithy.ShapeTypeStructure, Ext: &eCreateLaunchConfigurationTemplateRequest_licensing})
-var sCreateLaunchConfigurationTemplateRequest_exportBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportBucketArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eCreateLaunchConfigurationTemplateRequest_exportBucketArn})
-var sCreateLaunchConfigurationTemplateRequest_postLaunchEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postLaunchEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateLaunchConfigurationTemplateRequest_postLaunchEnabled})
-var sCreateLaunchConfigurationTemplateRequest_launchIntoSourceInstance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchIntoSourceInstance", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateLaunchConfigurationTemplateRequest_launchIntoSourceInstance})
-var sCreateLaunchConfigurationTemplateRequest_recoveryMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryMode", ID: &i_RecoveryMode, Type: smithy.ShapeTypeString, Ext: &eCreateLaunchConfigurationTemplateRequest_recoveryMode})
-var sCreateLaunchConfigurationTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLaunchConfigurationTemplateResponse, Members: &mCreateLaunchConfigurationTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLaunchConfigurationTemplateResponse})
-var sCreateLaunchConfigurationTemplateResponse_launchConfigurationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchConfigurationTemplate", ID: &iLaunchConfigurationTemplate, Members: &mLaunchConfigurationTemplate, Type: smithy.ShapeTypeStructure, Ext: &eCreateLaunchConfigurationTemplateResponse_launchConfigurationTemplate})
-var sCreateRecoveryPlanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRecoveryPlanRequest, Members: &mCreateRecoveryPlanRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecoveryPlanRequest})
-var sCreateRecoveryPlanRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RecoveryPlanName, Type: smithy.ShapeTypeString, Ext: &eCreateRecoveryPlanRequest_name})
-var sCreateRecoveryPlanRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_RecoveryPlanDescription, Type: smithy.ShapeTypeString, Ext: &eCreateRecoveryPlanRequest_description})
-var sCreateRecoveryPlanRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientIdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateRecoveryPlanRequest_clientToken})
-var sCreateRecoveryPlanRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eCreateRecoveryPlanRequest_tags})
-var sCreateRecoveryPlanResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRecoveryPlanResponse, Members: &mCreateRecoveryPlanResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecoveryPlanResponse})
-var sCreateRecoveryPlanResponse_recoveryPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlan", ID: &iRecoveryPlan, Members: &mRecoveryPlan, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecoveryPlanResponse_recoveryPlan})
-var sCreateRecoveryPlanStepRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRecoveryPlanStepRequest, Members: &mCreateRecoveryPlanStepRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecoveryPlanStepRequest})
-var sCreateRecoveryPlanStepRequest_recoveryPlanArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eCreateRecoveryPlanStepRequest_recoveryPlanArn})
-var sCreateRecoveryPlanStepRequest_stepName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepName", ID: &i_RecoveryPlanStepName, Type: smithy.ShapeTypeString, Ext: &eCreateRecoveryPlanStepRequest_stepName})
-var sCreateRecoveryPlanStepRequest_stepOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepOrder", ID: &i_RecoveryPlanStepOrder, Type: smithy.ShapeTypeInteger, Ext: &eCreateRecoveryPlanStepRequest_stepOrder})
-var sCreateRecoveryPlanStepRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iRecoveryPlanStepConfiguration, Members: &mRecoveryPlanStepConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateRecoveryPlanStepRequest_configuration})
-var sCreateRecoveryPlanStepRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientIdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateRecoveryPlanStepRequest_clientToken})
-var sCreateRecoveryPlanStepResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRecoveryPlanStepResponse, Members: &mCreateRecoveryPlanStepResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecoveryPlanStepResponse})
-var sCreateRecoveryPlanStepResponse_recoveryPlanStep = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanStep", ID: &iRecoveryPlanStep, Members: &mRecoveryPlanStep, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecoveryPlanStepResponse_recoveryPlanStep})
-var sCreateReplicationConfigurationTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateReplicationConfigurationTemplateRequest, Members: &mCreateReplicationConfigurationTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateReplicationConfigurationTemplateRequest})
-var sCreateReplicationConfigurationTemplateRequest_stagingAreaSubnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingAreaSubnetId", ID: &i_SubnetID, Type: smithy.ShapeTypeString, Ext: &eCreateReplicationConfigurationTemplateRequest_stagingAreaSubnetId})
-var sCreateReplicationConfigurationTemplateRequest_associateDefaultSecurityGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associateDefaultSecurityGroup", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateReplicationConfigurationTemplateRequest_associateDefaultSecurityGroup})
-var sCreateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationServersSecurityGroupsIDs", ID: &i_ReplicationServersSecurityGroupsIDs, Members: &m_ReplicationServersSecurityGroupsIDs, Type: smithy.ShapeTypeList, Ext: &eCreateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs})
-var sCreateReplicationConfigurationTemplateRequest_replicationServerInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationServerInstanceType", ID: &i_EC2InstanceType, Type: smithy.ShapeTypeString, Ext: &eCreateReplicationConfigurationTemplateRequest_replicationServerInstanceType})
-var sCreateReplicationConfigurationTemplateRequest_useDedicatedReplicationServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "useDedicatedReplicationServer", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateReplicationConfigurationTemplateRequest_useDedicatedReplicationServer})
-var sCreateReplicationConfigurationTemplateRequest_defaultLargeStagingDiskType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultLargeStagingDiskType", ID: &i_ReplicationConfigurationDefaultLargeStagingDiskType, Type: smithy.ShapeTypeString, Ext: &eCreateReplicationConfigurationTemplateRequest_defaultLargeStagingDiskType})
-var sCreateReplicationConfigurationTemplateRequest_ebsEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ebsEncryption", ID: &i_ReplicationConfigurationEbsEncryption, Type: smithy.ShapeTypeString, Ext: &eCreateReplicationConfigurationTemplateRequest_ebsEncryption})
-var sCreateReplicationConfigurationTemplateRequest_ebsEncryptionKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ebsEncryptionKeyArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eCreateReplicationConfigurationTemplateRequest_ebsEncryptionKeyArn})
-var sCreateReplicationConfigurationTemplateRequest_bandwidthThrottling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bandwidthThrottling", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eCreateReplicationConfigurationTemplateRequest_bandwidthThrottling})
-var sCreateReplicationConfigurationTemplateRequest_dataPlaneRouting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataPlaneRouting", ID: &i_ReplicationConfigurationDataPlaneRouting, Type: smithy.ShapeTypeString, Ext: &eCreateReplicationConfigurationTemplateRequest_dataPlaneRouting})
-var sCreateReplicationConfigurationTemplateRequest_createPublicIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createPublicIP", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateReplicationConfigurationTemplateRequest_createPublicIP})
-var sCreateReplicationConfigurationTemplateRequest_stagingAreaTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingAreaTags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eCreateReplicationConfigurationTemplateRequest_stagingAreaTags})
-var sCreateReplicationConfigurationTemplateRequest_pitPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pitPolicy", ID: &i_PITPolicy, Members: &m_PITPolicy, Type: smithy.ShapeTypeList, Ext: &eCreateReplicationConfigurationTemplateRequest_pitPolicy})
-var sCreateReplicationConfigurationTemplateRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eCreateReplicationConfigurationTemplateRequest_tags})
-var sCreateReplicationConfigurationTemplateRequest_autoReplicateNewDisks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoReplicateNewDisks", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateReplicationConfigurationTemplateRequest_autoReplicateNewDisks})
-var sCreateReplicationConfigurationTemplateRequest_internetProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internetProtocol", ID: &i_InternetProtocol, Type: smithy.ShapeTypeString, Ext: &eCreateReplicationConfigurationTemplateRequest_internetProtocol})
-var sCreateSourceNetworkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSourceNetworkRequest, Members: &mCreateSourceNetworkRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSourceNetworkRequest})
-var sCreateSourceNetworkRequest_vpcID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcID", ID: &i_VpcID, Type: smithy.ShapeTypeString, Ext: &eCreateSourceNetworkRequest_vpcID})
-var sCreateSourceNetworkRequest_originAccountID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originAccountID", ID: &i_AccountID, Type: smithy.ShapeTypeString, Ext: &eCreateSourceNetworkRequest_originAccountID})
-var sCreateSourceNetworkRequest_originRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originRegion", ID: &i_AwsRegion, Type: smithy.ShapeTypeString, Ext: &eCreateSourceNetworkRequest_originRegion})
-var sCreateSourceNetworkRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eCreateSourceNetworkRequest_tags})
-var sCreateSourceNetworkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSourceNetworkResponse, Members: &mCreateSourceNetworkResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSourceNetworkResponse})
-var sCreateSourceNetworkResponse_sourceNetworkID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetworkID", ID: &i_SourceNetworkID, Type: smithy.ShapeTypeString, Ext: &eCreateSourceNetworkResponse_sourceNetworkID})
-var sDeleteJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteJobRequest, Members: &mDeleteJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteJobRequest})
-var sDeleteJobRequest_jobID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobID", ID: &i_JobID, Type: smithy.ShapeTypeString, Ext: &eDeleteJobRequest_jobID})
-var sDeleteJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteJobResponse})
-var sDeleteLaunchActionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLaunchActionRequest, Members: &mDeleteLaunchActionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLaunchActionRequest})
-var sDeleteLaunchActionRequest_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_LaunchActionResourceId, Type: smithy.ShapeTypeString, Ext: &eDeleteLaunchActionRequest_resourceId})
-var sDeleteLaunchActionRequest_actionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionId", ID: &i_LaunchActionId, Type: smithy.ShapeTypeString, Ext: &eDeleteLaunchActionRequest_actionId})
-var sDeleteLaunchActionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLaunchActionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLaunchActionResponse})
-var sDeleteLaunchConfigurationTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLaunchConfigurationTemplateRequest, Members: &mDeleteLaunchConfigurationTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLaunchConfigurationTemplateRequest})
-var sDeleteLaunchConfigurationTemplateRequest_launchConfigurationTemplateID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchConfigurationTemplateID", ID: &i_LaunchConfigurationTemplateID, Type: smithy.ShapeTypeString, Ext: &eDeleteLaunchConfigurationTemplateRequest_launchConfigurationTemplateID})
-var sDeleteLaunchConfigurationTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLaunchConfigurationTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLaunchConfigurationTemplateResponse})
-var sDeleteRecoveryInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecoveryInstanceRequest, Members: &mDeleteRecoveryInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRecoveryInstanceRequest})
-var sDeleteRecoveryInstanceRequest_recoveryInstanceID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryInstanceID", ID: &i_RecoveryInstanceID, Type: smithy.ShapeTypeString, Ext: &eDeleteRecoveryInstanceRequest_recoveryInstanceID})
-var sDeleteRecoveryPlanExecutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecoveryPlanExecutionRequest, Members: &mDeleteRecoveryPlanExecutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRecoveryPlanExecutionRequest})
-var sDeleteRecoveryPlanExecutionRequest_recoveryPlanExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eDeleteRecoveryPlanExecutionRequest_recoveryPlanExecutionArn})
-var sDeleteRecoveryPlanExecutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecoveryPlanExecutionResponse, Members: &mDeleteRecoveryPlanExecutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRecoveryPlanExecutionResponse})
-var sDeleteRecoveryPlanExecutionResponse_recoveryPlanExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eDeleteRecoveryPlanExecutionResponse_recoveryPlanExecutionArn})
-var sDeleteRecoveryPlanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecoveryPlanRequest, Members: &mDeleteRecoveryPlanRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRecoveryPlanRequest})
-var sDeleteRecoveryPlanRequest_recoveryPlanArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eDeleteRecoveryPlanRequest_recoveryPlanArn})
-var sDeleteRecoveryPlanResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecoveryPlanResponse, Members: &mDeleteRecoveryPlanResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRecoveryPlanResponse})
-var sDeleteRecoveryPlanResponse_recoveryPlanArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eDeleteRecoveryPlanResponse_recoveryPlanArn})
-var sDeleteRecoveryPlanStepRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecoveryPlanStepRequest, Members: &mDeleteRecoveryPlanStepRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRecoveryPlanStepRequest})
-var sDeleteRecoveryPlanStepRequest_recoveryPlanStepArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanStepArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eDeleteRecoveryPlanStepRequest_recoveryPlanStepArn})
-var sDeleteRecoveryPlanStepResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecoveryPlanStepResponse, Members: &mDeleteRecoveryPlanStepResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRecoveryPlanStepResponse})
-var sDeleteRecoveryPlanStepResponse_recoveryPlanStepArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanStepArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eDeleteRecoveryPlanStepResponse_recoveryPlanStepArn})
-var sDeleteReplicationConfigurationTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReplicationConfigurationTemplateRequest, Members: &mDeleteReplicationConfigurationTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteReplicationConfigurationTemplateRequest})
-var sDeleteReplicationConfigurationTemplateRequest_replicationConfigurationTemplateID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationConfigurationTemplateID", ID: &i_ReplicationConfigurationTemplateID, Type: smithy.ShapeTypeString, Ext: &eDeleteReplicationConfigurationTemplateRequest_replicationConfigurationTemplateID})
-var sDeleteReplicationConfigurationTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReplicationConfigurationTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteReplicationConfigurationTemplateResponse})
-var sDeleteSourceNetworkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSourceNetworkRequest, Members: &mDeleteSourceNetworkRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSourceNetworkRequest})
-var sDeleteSourceNetworkRequest_sourceNetworkID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetworkID", ID: &i_SourceNetworkID, Type: smithy.ShapeTypeString, Ext: &eDeleteSourceNetworkRequest_sourceNetworkID})
-var sDeleteSourceNetworkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSourceNetworkResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSourceNetworkResponse})
-var sDeleteSourceServerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSourceServerRequest, Members: &mDeleteSourceServerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSourceServerRequest})
-var sDeleteSourceServerRequest_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eDeleteSourceServerRequest_sourceServerID})
-var sDeleteSourceServerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSourceServerResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSourceServerResponse})
-var sDescribeJobLogItemsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeJobLogItemsRequest, Members: &mDescribeJobLogItemsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeJobLogItemsRequest})
-var sDescribeJobLogItemsRequest_jobID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobID", ID: &i_JobID, Type: smithy.ShapeTypeString, Ext: &eDescribeJobLogItemsRequest_jobID})
-var sDescribeJobLogItemsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_StrictlyPositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &eDescribeJobLogItemsRequest_maxResults})
-var sDescribeJobLogItemsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeJobLogItemsRequest_nextToken})
-var sDescribeJobLogItemsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeJobLogItemsResponse, Members: &mDescribeJobLogItemsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeJobLogItemsResponse})
-var sDescribeJobLogItemsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_JobLogs, Members: &m_JobLogs, Type: smithy.ShapeTypeList, Ext: &eDescribeJobLogItemsResponse_items})
-var sDescribeJobLogItemsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeJobLogItemsResponse_nextToken})
-var sDescribeJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeJobsRequest, Members: &mDescribeJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeJobsRequest})
-var sDescribeJobsRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &iDescribeJobsRequestFilters, Members: &mDescribeJobsRequestFilters, Type: smithy.ShapeTypeStructure, Ext: &eDescribeJobsRequest_filters})
-var sDescribeJobsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_StrictlyPositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &eDescribeJobsRequest_maxResults})
-var sDescribeJobsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeJobsRequest_nextToken})
-var sDescribeJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeJobsResponse, Members: &mDescribeJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeJobsResponse})
-var sDescribeJobsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_JobsList, Members: &m_JobsList, Type: smithy.ShapeTypeList, Ext: &eDescribeJobsResponse_items})
-var sDescribeJobsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeJobsResponse_nextToken})
-var sDescribeLaunchConfigurationTemplatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLaunchConfigurationTemplatesRequest, Members: &mDescribeLaunchConfigurationTemplatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLaunchConfigurationTemplatesRequest})
-var sDescribeLaunchConfigurationTemplatesRequest_launchConfigurationTemplateIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchConfigurationTemplateIDs", ID: &i_LaunchConfigurationTemplateIDs, Members: &m_LaunchConfigurationTemplateIDs, Type: smithy.ShapeTypeList, Ext: &eDescribeLaunchConfigurationTemplatesRequest_launchConfigurationTemplateIDs})
-var sDescribeLaunchConfigurationTemplatesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResultsType, Type: smithy.ShapeTypeInteger, Ext: &eDescribeLaunchConfigurationTemplatesRequest_maxResults})
-var sDescribeLaunchConfigurationTemplatesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeLaunchConfigurationTemplatesRequest_nextToken})
-var sDescribeLaunchConfigurationTemplatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLaunchConfigurationTemplatesResponse, Members: &mDescribeLaunchConfigurationTemplatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLaunchConfigurationTemplatesResponse})
-var sDescribeLaunchConfigurationTemplatesResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_LaunchConfigurationTemplates, Members: &m_LaunchConfigurationTemplates, Type: smithy.ShapeTypeList, Ext: &eDescribeLaunchConfigurationTemplatesResponse_items})
-var sDescribeLaunchConfigurationTemplatesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeLaunchConfigurationTemplatesResponse_nextToken})
-var sDescribeRecoveryInstancesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecoveryInstancesRequest, Members: &mDescribeRecoveryInstancesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecoveryInstancesRequest})
-var sDescribeRecoveryInstancesRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &iDescribeRecoveryInstancesRequestFilters, Members: &mDescribeRecoveryInstancesRequestFilters, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecoveryInstancesRequest_filters})
-var sDescribeRecoveryInstancesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_StrictlyPositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &eDescribeRecoveryInstancesRequest_maxResults})
-var sDescribeRecoveryInstancesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeRecoveryInstancesRequest_nextToken})
-var sDescribeRecoveryInstancesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecoveryInstancesResponse, Members: &mDescribeRecoveryInstancesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecoveryInstancesResponse})
-var sDescribeRecoveryInstancesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeRecoveryInstancesResponse_nextToken})
-var sDescribeRecoveryInstancesResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_DescribeRecoveryInstancesItems, Members: &m_DescribeRecoveryInstancesItems, Type: smithy.ShapeTypeList, Ext: &eDescribeRecoveryInstancesResponse_items})
-var sDescribeRecoverySnapshotsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecoverySnapshotsRequest, Members: &mDescribeRecoverySnapshotsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecoverySnapshotsRequest})
-var sDescribeRecoverySnapshotsRequest_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eDescribeRecoverySnapshotsRequest_sourceServerID})
-var sDescribeRecoverySnapshotsRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &iDescribeRecoverySnapshotsRequestFilters, Members: &mDescribeRecoverySnapshotsRequestFilters, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecoverySnapshotsRequest_filters})
-var sDescribeRecoverySnapshotsRequest_order = smithy.NewStaticSchema(smithy.StaticSchema{Member: "order", ID: &i_RecoverySnapshotsOrder, Type: smithy.ShapeTypeString, Ext: &eDescribeRecoverySnapshotsRequest_order})
-var sDescribeRecoverySnapshotsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_StrictlyPositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &eDescribeRecoverySnapshotsRequest_maxResults})
-var sDescribeRecoverySnapshotsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeRecoverySnapshotsRequest_nextToken})
-var sDescribeRecoverySnapshotsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecoverySnapshotsResponse, Members: &mDescribeRecoverySnapshotsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecoverySnapshotsResponse})
-var sDescribeRecoverySnapshotsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_RecoverySnapshotsList, Members: &m_RecoverySnapshotsList, Type: smithy.ShapeTypeList, Ext: &eDescribeRecoverySnapshotsResponse_items})
-var sDescribeRecoverySnapshotsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeRecoverySnapshotsResponse_nextToken})
-var sDescribeReplicationConfigurationTemplatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeReplicationConfigurationTemplatesRequest, Members: &mDescribeReplicationConfigurationTemplatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeReplicationConfigurationTemplatesRequest})
-var sDescribeReplicationConfigurationTemplatesRequest_replicationConfigurationTemplateIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationConfigurationTemplateIDs", ID: &i_ReplicationConfigurationTemplateIDs, Members: &m_ReplicationConfigurationTemplateIDs, Type: smithy.ShapeTypeList, Ext: &eDescribeReplicationConfigurationTemplatesRequest_replicationConfigurationTemplateIDs})
-var sDescribeReplicationConfigurationTemplatesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_StrictlyPositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &eDescribeReplicationConfigurationTemplatesRequest_maxResults})
-var sDescribeReplicationConfigurationTemplatesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeReplicationConfigurationTemplatesRequest_nextToken})
-var sDescribeReplicationConfigurationTemplatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeReplicationConfigurationTemplatesResponse, Members: &mDescribeReplicationConfigurationTemplatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeReplicationConfigurationTemplatesResponse})
-var sDescribeReplicationConfigurationTemplatesResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ReplicationConfigurationTemplates, Members: &m_ReplicationConfigurationTemplates, Type: smithy.ShapeTypeList, Ext: &eDescribeReplicationConfigurationTemplatesResponse_items})
-var sDescribeReplicationConfigurationTemplatesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeReplicationConfigurationTemplatesResponse_nextToken})
-var sDescribeSourceNetworksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSourceNetworksRequest, Members: &mDescribeSourceNetworksRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSourceNetworksRequest})
-var sDescribeSourceNetworksRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &iDescribeSourceNetworksRequestFilters, Members: &mDescribeSourceNetworksRequestFilters, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSourceNetworksRequest_filters})
-var sDescribeSourceNetworksRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_StrictlyPositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &eDescribeSourceNetworksRequest_maxResults})
-var sDescribeSourceNetworksRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSourceNetworksRequest_nextToken})
-var sDescribeSourceNetworksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSourceNetworksResponse, Members: &mDescribeSourceNetworksResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSourceNetworksResponse})
-var sDescribeSourceNetworksResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_SourceNetworksList, Members: &m_SourceNetworksList, Type: smithy.ShapeTypeList, Ext: &eDescribeSourceNetworksResponse_items})
-var sDescribeSourceNetworksResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSourceNetworksResponse_nextToken})
-var sDescribeSourceServersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSourceServersRequest, Members: &mDescribeSourceServersRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSourceServersRequest})
-var sDescribeSourceServersRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &iDescribeSourceServersRequestFilters, Members: &mDescribeSourceServersRequestFilters, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSourceServersRequest_filters})
-var sDescribeSourceServersRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_StrictlyPositiveInteger, Type: smithy.ShapeTypeInteger, Ext: &eDescribeSourceServersRequest_maxResults})
-var sDescribeSourceServersRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSourceServersRequest_nextToken})
-var sDescribeSourceServersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSourceServersResponse, Members: &mDescribeSourceServersResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSourceServersResponse})
-var sDescribeSourceServersResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_SourceServersList, Members: &m_SourceServersList, Type: smithy.ShapeTypeList, Ext: &eDescribeSourceServersResponse_items})
-var sDescribeSourceServersResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSourceServersResponse_nextToken})
-var sDisconnectRecoveryInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisconnectRecoveryInstanceRequest, Members: &mDisconnectRecoveryInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectRecoveryInstanceRequest})
-var sDisconnectRecoveryInstanceRequest_recoveryInstanceID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryInstanceID", ID: &i_RecoveryInstanceID, Type: smithy.ShapeTypeString, Ext: &eDisconnectRecoveryInstanceRequest_recoveryInstanceID})
-var sDisconnectSourceServerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisconnectSourceServerRequest, Members: &mDisconnectSourceServerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectSourceServerRequest})
-var sDisconnectSourceServerRequest_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eDisconnectSourceServerRequest_sourceServerID})
-var sExportSourceNetworkCfnTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportSourceNetworkCfnTemplateRequest, Members: &mExportSourceNetworkCfnTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eExportSourceNetworkCfnTemplateRequest})
-var sExportSourceNetworkCfnTemplateRequest_sourceNetworkID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetworkID", ID: &i_SourceNetworkID, Type: smithy.ShapeTypeString, Ext: &eExportSourceNetworkCfnTemplateRequest_sourceNetworkID})
-var sExportSourceNetworkCfnTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportSourceNetworkCfnTemplateResponse, Members: &mExportSourceNetworkCfnTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eExportSourceNetworkCfnTemplateResponse})
-var sExportSourceNetworkCfnTemplateResponse_s3DestinationUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3DestinationUrl", ID: &i_LargeBoundedString, Type: smithy.ShapeTypeString, Ext: &eExportSourceNetworkCfnTemplateResponse_s3DestinationUrl})
-var sGetFailbackReplicationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFailbackReplicationConfigurationRequest, Members: &mGetFailbackReplicationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFailbackReplicationConfigurationRequest})
-var sGetFailbackReplicationConfigurationRequest_recoveryInstanceID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryInstanceID", ID: &i_RecoveryInstanceID, Type: smithy.ShapeTypeString, Ext: &eGetFailbackReplicationConfigurationRequest_recoveryInstanceID})
-var sGetFailbackReplicationConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFailbackReplicationConfigurationResponse, Members: &mGetFailbackReplicationConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFailbackReplicationConfigurationResponse})
-var sGetFailbackReplicationConfigurationResponse_recoveryInstanceID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryInstanceID", ID: &i_RecoveryInstanceID, Type: smithy.ShapeTypeString, Ext: &eGetFailbackReplicationConfigurationResponse_recoveryInstanceID})
-var sGetFailbackReplicationConfigurationResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eGetFailbackReplicationConfigurationResponse_name})
-var sGetFailbackReplicationConfigurationResponse_bandwidthThrottling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bandwidthThrottling", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eGetFailbackReplicationConfigurationResponse_bandwidthThrottling})
-var sGetFailbackReplicationConfigurationResponse_usePrivateIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usePrivateIP", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetFailbackReplicationConfigurationResponse_usePrivateIP})
-var sGetFailbackReplicationConfigurationResponse_internetProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internetProtocol", ID: &i_InternetProtocol, Type: smithy.ShapeTypeString, Ext: &eGetFailbackReplicationConfigurationResponse_internetProtocol})
-var sGetLaunchConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLaunchConfigurationRequest, Members: &mGetLaunchConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetLaunchConfigurationRequest})
-var sGetLaunchConfigurationRequest_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eGetLaunchConfigurationRequest_sourceServerID})
-var sLaunchConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLaunchConfiguration, Members: &mLaunchConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLaunchConfiguration})
-var sLaunchConfiguration_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eLaunchConfiguration_sourceServerID})
-var sLaunchConfiguration_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SmallBoundedString, Type: smithy.ShapeTypeString, Ext: &eLaunchConfiguration_name})
-var sLaunchConfiguration_ec2LaunchTemplateID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ec2LaunchTemplateID", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eLaunchConfiguration_ec2LaunchTemplateID})
-var sLaunchConfiguration_launchDisposition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchDisposition", ID: &i_LaunchDisposition, Type: smithy.ShapeTypeString, Ext: &eLaunchConfiguration_launchDisposition})
-var sLaunchConfiguration_targetInstanceTypeRightSizingMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetInstanceTypeRightSizingMethod", ID: &i_TargetInstanceTypeRightSizingMethod, Type: smithy.ShapeTypeString, Ext: &eLaunchConfiguration_targetInstanceTypeRightSizingMethod})
-var sLaunchConfiguration_copyPrivateIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "copyPrivateIp", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eLaunchConfiguration_copyPrivateIp})
-var sLaunchConfiguration_copyTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "copyTags", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eLaunchConfiguration_copyTags})
-var sLaunchConfiguration_licensing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "licensing", ID: &iLicensing, Members: &mLicensing, Type: smithy.ShapeTypeStructure, Ext: &eLaunchConfiguration_licensing})
-var sLaunchConfiguration_postLaunchEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postLaunchEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eLaunchConfiguration_postLaunchEnabled})
-var sLaunchConfiguration_launchIntoInstanceProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchIntoInstanceProperties", ID: &iLaunchIntoInstanceProperties, Members: &mLaunchIntoInstanceProperties, Type: smithy.ShapeTypeStructure, Ext: &eLaunchConfiguration_launchIntoInstanceProperties})
-var sLaunchConfiguration_recoveryMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryMode", ID: &i_RecoveryMode, Type: smithy.ShapeTypeString, Ext: &eLaunchConfiguration_recoveryMode})
-var sGetRecoveryPlanExecutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryPlanExecutionRequest, Members: &mGetRecoveryPlanExecutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryPlanExecutionRequest})
-var sGetRecoveryPlanExecutionRequest_recoveryPlanExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eGetRecoveryPlanExecutionRequest_recoveryPlanExecutionArn})
-var sGetRecoveryPlanExecutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryPlanExecutionResponse, Members: &mGetRecoveryPlanExecutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryPlanExecutionResponse})
-var sGetRecoveryPlanExecutionResponse_recoveryPlanExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecution", ID: &iRecoveryPlanExecution, Members: &mRecoveryPlanExecution, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryPlanExecutionResponse_recoveryPlanExecution})
-var sGetRecoveryPlanExecutionStepRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryPlanExecutionStepRequest, Members: &mGetRecoveryPlanExecutionStepRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryPlanExecutionStepRequest})
-var sGetRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionStepArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eGetRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn})
-var sGetRecoveryPlanExecutionStepResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryPlanExecutionStepResponse, Members: &mGetRecoveryPlanExecutionStepResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryPlanExecutionStepResponse})
-var sGetRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionStep", ID: &iRecoveryPlanExecutionStep, Members: &mRecoveryPlanExecutionStep, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep})
-var sGetRecoveryPlanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryPlanRequest, Members: &mGetRecoveryPlanRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryPlanRequest})
-var sGetRecoveryPlanRequest_recoveryPlanArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eGetRecoveryPlanRequest_recoveryPlanArn})
-var sGetRecoveryPlanResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryPlanResponse, Members: &mGetRecoveryPlanResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryPlanResponse})
-var sGetRecoveryPlanResponse_recoveryPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlan", ID: &iRecoveryPlan, Members: &mRecoveryPlan, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryPlanResponse_recoveryPlan})
-var sGetRecoveryPlanStepRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryPlanStepRequest, Members: &mGetRecoveryPlanStepRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryPlanStepRequest})
-var sGetRecoveryPlanStepRequest_recoveryPlanStepArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanStepArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eGetRecoveryPlanStepRequest_recoveryPlanStepArn})
-var sGetRecoveryPlanStepResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryPlanStepResponse, Members: &mGetRecoveryPlanStepResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryPlanStepResponse})
-var sGetRecoveryPlanStepResponse_recoveryPlanStep = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanStep", ID: &iRecoveryPlanStep, Members: &mRecoveryPlanStep, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryPlanStepResponse_recoveryPlanStep})
-var sGetReplicationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReplicationConfigurationRequest, Members: &mGetReplicationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetReplicationConfigurationRequest})
-var sGetReplicationConfigurationRequest_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eGetReplicationConfigurationRequest_sourceServerID})
-var sReplicationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationConfiguration, Members: &mReplicationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eReplicationConfiguration})
-var sReplicationConfiguration_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eReplicationConfiguration_sourceServerID})
-var sReplicationConfiguration_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SmallBoundedString, Type: smithy.ShapeTypeString, Ext: &eReplicationConfiguration_name})
-var sReplicationConfiguration_stagingAreaSubnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingAreaSubnetId", ID: &i_SubnetID, Type: smithy.ShapeTypeString, Ext: &eReplicationConfiguration_stagingAreaSubnetId})
-var sReplicationConfiguration_associateDefaultSecurityGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associateDefaultSecurityGroup", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eReplicationConfiguration_associateDefaultSecurityGroup})
-var sReplicationConfiguration_replicationServersSecurityGroupsIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationServersSecurityGroupsIDs", ID: &i_ReplicationServersSecurityGroupsIDs, Members: &m_ReplicationServersSecurityGroupsIDs, Type: smithy.ShapeTypeList, Ext: &eReplicationConfiguration_replicationServersSecurityGroupsIDs})
-var sReplicationConfiguration_replicationServerInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationServerInstanceType", ID: &i_EC2InstanceType, Type: smithy.ShapeTypeString, Ext: &eReplicationConfiguration_replicationServerInstanceType})
-var sReplicationConfiguration_useDedicatedReplicationServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "useDedicatedReplicationServer", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eReplicationConfiguration_useDedicatedReplicationServer})
-var sReplicationConfiguration_defaultLargeStagingDiskType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultLargeStagingDiskType", ID: &i_ReplicationConfigurationDefaultLargeStagingDiskType, Type: smithy.ShapeTypeString, Ext: &eReplicationConfiguration_defaultLargeStagingDiskType})
-var sReplicationConfiguration_replicatedDisks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicatedDisks", ID: &i_ReplicationConfigurationReplicatedDisks, Members: &m_ReplicationConfigurationReplicatedDisks, Type: smithy.ShapeTypeList, Ext: &eReplicationConfiguration_replicatedDisks})
-var sReplicationConfiguration_ebsEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ebsEncryption", ID: &i_ReplicationConfigurationEbsEncryption, Type: smithy.ShapeTypeString, Ext: &eReplicationConfiguration_ebsEncryption})
-var sReplicationConfiguration_ebsEncryptionKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ebsEncryptionKeyArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eReplicationConfiguration_ebsEncryptionKeyArn})
-var sReplicationConfiguration_bandwidthThrottling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bandwidthThrottling", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eReplicationConfiguration_bandwidthThrottling})
-var sReplicationConfiguration_dataPlaneRouting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataPlaneRouting", ID: &i_ReplicationConfigurationDataPlaneRouting, Type: smithy.ShapeTypeString, Ext: &eReplicationConfiguration_dataPlaneRouting})
-var sReplicationConfiguration_createPublicIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createPublicIP", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eReplicationConfiguration_createPublicIP})
-var sReplicationConfiguration_stagingAreaTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingAreaTags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eReplicationConfiguration_stagingAreaTags})
-var sReplicationConfiguration_pitPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pitPolicy", ID: &i_PITPolicy, Members: &m_PITPolicy, Type: smithy.ShapeTypeList, Ext: &eReplicationConfiguration_pitPolicy})
-var sReplicationConfiguration_autoReplicateNewDisks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoReplicateNewDisks", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eReplicationConfiguration_autoReplicateNewDisks})
-var sReplicationConfiguration_internetProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internetProtocol", ID: &i_InternetProtocol, Type: smithy.ShapeTypeString, Ext: &eReplicationConfiguration_internetProtocol})
-var sInitializeServiceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitializeServiceRequest, Type: smithy.ShapeTypeStructure, Ext: &eInitializeServiceRequest})
-var sInitializeServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitializeServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &eInitializeServiceResponse})
-var sListExtensibleSourceServersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListExtensibleSourceServersRequest, Members: &mListExtensibleSourceServersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListExtensibleSourceServersRequest})
-var sListExtensibleSourceServersRequest_stagingAccountID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingAccountID", ID: &i_AccountID, Type: smithy.ShapeTypeString, Ext: &eListExtensibleSourceServersRequest_stagingAccountID})
-var sListExtensibleSourceServersRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResultsReplicatingSourceServers, Type: smithy.ShapeTypeInteger, Ext: &eListExtensibleSourceServersRequest_maxResults})
-var sListExtensibleSourceServersRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListExtensibleSourceServersRequest_nextToken})
-var sListExtensibleSourceServersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListExtensibleSourceServersResponse, Members: &mListExtensibleSourceServersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListExtensibleSourceServersResponse})
-var sListExtensibleSourceServersResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_StagingSourceServersList, Members: &m_StagingSourceServersList, Type: smithy.ShapeTypeList, Ext: &eListExtensibleSourceServersResponse_items})
-var sListExtensibleSourceServersResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListExtensibleSourceServersResponse_nextToken})
-var sListLaunchActionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLaunchActionsRequest, Members: &mListLaunchActionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLaunchActionsRequest})
-var sListLaunchActionsRequest_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_LaunchActionResourceId, Type: smithy.ShapeTypeString, Ext: &eListLaunchActionsRequest_resourceId})
-var sListLaunchActionsRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &iLaunchActionsRequestFilters, Members: &mLaunchActionsRequestFilters, Type: smithy.ShapeTypeStructure, Ext: &eListLaunchActionsRequest_filters})
-var sListLaunchActionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResultsType, Type: smithy.ShapeTypeInteger, Ext: &eListLaunchActionsRequest_maxResults})
-var sListLaunchActionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListLaunchActionsRequest_nextToken})
-var sListLaunchActionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLaunchActionsResponse, Members: &mListLaunchActionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListLaunchActionsResponse})
-var sListLaunchActionsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_LaunchActions, Members: &m_LaunchActions, Type: smithy.ShapeTypeList, Ext: &eListLaunchActionsResponse_items})
-var sListLaunchActionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListLaunchActionsResponse_nextToken})
-var sListRecoveryPlanExecutionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryPlanExecutionsRequest, Members: &mListRecoveryPlanExecutionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecoveryPlanExecutionsRequest})
-var sListRecoveryPlanExecutionsRequest_recoveryPlanArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eListRecoveryPlanExecutionsRequest_recoveryPlanArn})
-var sListRecoveryPlanExecutionsRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_RecoveryPlanExecutionStatus, Type: smithy.ShapeTypeString, Ext: &eListRecoveryPlanExecutionsRequest_status})
-var sListRecoveryPlanExecutionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResultsType, Type: smithy.ShapeTypeInteger, Ext: &eListRecoveryPlanExecutionsRequest_maxResults})
-var sListRecoveryPlanExecutionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRecoveryPlanExecutionsRequest_nextToken})
-var sListRecoveryPlanExecutionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryPlanExecutionsResponse, Members: &mListRecoveryPlanExecutionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecoveryPlanExecutionsResponse})
-var sListRecoveryPlanExecutionsResponse_recoveryPlanExecutions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutions", ID: &i_RecoveryPlanExecutionSummaryList, Members: &m_RecoveryPlanExecutionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListRecoveryPlanExecutionsResponse_recoveryPlanExecutions})
-var sListRecoveryPlanExecutionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRecoveryPlanExecutionsResponse_nextToken})
-var sListRecoveryPlanExecutionStepsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryPlanExecutionStepsRequest, Members: &mListRecoveryPlanExecutionStepsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecoveryPlanExecutionStepsRequest})
-var sListRecoveryPlanExecutionStepsRequest_recoveryPlanExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eListRecoveryPlanExecutionStepsRequest_recoveryPlanExecutionArn})
-var sListRecoveryPlanExecutionStepsRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iListRecoveryPlanExecutionStepsFilter, Members: &mListRecoveryPlanExecutionStepsFilter, Type: smithy.ShapeTypeStructure, Ext: &eListRecoveryPlanExecutionStepsRequest_filter})
-var sListRecoveryPlanExecutionStepsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResultsType, Type: smithy.ShapeTypeInteger, Ext: &eListRecoveryPlanExecutionStepsRequest_maxResults})
-var sListRecoveryPlanExecutionStepsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRecoveryPlanExecutionStepsRequest_nextToken})
-var sListRecoveryPlanExecutionStepsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryPlanExecutionStepsResponse, Members: &mListRecoveryPlanExecutionStepsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecoveryPlanExecutionStepsResponse})
-var sListRecoveryPlanExecutionStepsResponse_recoveryPlanExecutionSteps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionSteps", ID: &i_RecoveryPlanExecutionStepSummaryList, Members: &m_RecoveryPlanExecutionStepSummaryList, Type: smithy.ShapeTypeList, Ext: &eListRecoveryPlanExecutionStepsResponse_recoveryPlanExecutionSteps})
-var sListRecoveryPlanExecutionStepsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRecoveryPlanExecutionStepsResponse_nextToken})
-var sListRecoveryPlansRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryPlansRequest, Members: &mListRecoveryPlansRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecoveryPlansRequest})
-var sListRecoveryPlansRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResultsType, Type: smithy.ShapeTypeInteger, Ext: &eListRecoveryPlansRequest_maxResults})
-var sListRecoveryPlansRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRecoveryPlansRequest_nextToken})
-var sListRecoveryPlansResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryPlansResponse, Members: &mListRecoveryPlansResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecoveryPlansResponse})
-var sListRecoveryPlansResponse_recoveryPlans = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlans", ID: &i_RecoveryPlanSummaryList, Members: &m_RecoveryPlanSummaryList, Type: smithy.ShapeTypeList, Ext: &eListRecoveryPlansResponse_recoveryPlans})
-var sListRecoveryPlansResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRecoveryPlansResponse_nextToken})
-var sListRecoveryPlanStepsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryPlanStepsRequest, Members: &mListRecoveryPlanStepsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecoveryPlanStepsRequest})
-var sListRecoveryPlanStepsRequest_recoveryPlanArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eListRecoveryPlanStepsRequest_recoveryPlanArn})
-var sListRecoveryPlanStepsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResultsType, Type: smithy.ShapeTypeInteger, Ext: &eListRecoveryPlanStepsRequest_maxResults})
-var sListRecoveryPlanStepsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRecoveryPlanStepsRequest_nextToken})
-var sListRecoveryPlanStepsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryPlanStepsResponse, Members: &mListRecoveryPlanStepsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecoveryPlanStepsResponse})
-var sListRecoveryPlanStepsResponse_recoveryPlanSteps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanSteps", ID: &i_RecoveryPlanStepList, Members: &m_RecoveryPlanStepList, Type: smithy.ShapeTypeList, Ext: &eListRecoveryPlanStepsResponse_recoveryPlanSteps})
-var sListRecoveryPlanStepsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRecoveryPlanStepsResponse_nextToken})
-var sListStagingAccountsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStagingAccountsRequest, Members: &mListStagingAccountsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListStagingAccountsRequest})
-var sListStagingAccountsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t81, Type: smithy.ShapeTypeInteger, Ext: &eListStagingAccountsRequest_maxResults})
-var sListStagingAccountsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListStagingAccountsRequest_nextToken})
-var sListStagingAccountsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStagingAccountsResponse, Members: &mListStagingAccountsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListStagingAccountsResponse})
-var sListStagingAccountsResponse_accounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accounts", ID: &i_Accounts, Members: &m_Accounts, Type: smithy.ShapeTypeList, Ext: &eListStagingAccountsResponse_accounts})
-var sListStagingAccountsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListStagingAccountsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sPutLaunchActionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLaunchActionRequest, Members: &mPutLaunchActionRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutLaunchActionRequest})
-var sPutLaunchActionRequest_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_LaunchActionResourceId, Type: smithy.ShapeTypeString, Ext: &ePutLaunchActionRequest_resourceId})
-var sPutLaunchActionRequest_actionCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionCode", ID: &i_SsmDocumentName, Type: smithy.ShapeTypeString, Ext: &ePutLaunchActionRequest_actionCode})
-var sPutLaunchActionRequest_order = smithy.NewStaticSchema(smithy.StaticSchema{Member: "order", ID: &i_LaunchActionOrder, Type: smithy.ShapeTypeInteger, Ext: &ePutLaunchActionRequest_order})
-var sPutLaunchActionRequest_actionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionId", ID: &i_LaunchActionId, Type: smithy.ShapeTypeString, Ext: &ePutLaunchActionRequest_actionId})
-var sPutLaunchActionRequest_optional = smithy.NewStaticSchema(smithy.StaticSchema{Member: "optional", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutLaunchActionRequest_optional})
-var sPutLaunchActionRequest_active = smithy.NewStaticSchema(smithy.StaticSchema{Member: "active", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutLaunchActionRequest_active})
-var sPutLaunchActionRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_LaunchActionName, Type: smithy.ShapeTypeString, Ext: &ePutLaunchActionRequest_name})
-var sPutLaunchActionRequest_actionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionVersion", ID: &i_LaunchActionVersion, Type: smithy.ShapeTypeString, Ext: &ePutLaunchActionRequest_actionVersion})
-var sPutLaunchActionRequest_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &i_LaunchActionCategory, Type: smithy.ShapeTypeString, Ext: &ePutLaunchActionRequest_category})
-var sPutLaunchActionRequest_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &i_LaunchActionParameters, Members: &m_LaunchActionParameters, Type: smithy.ShapeTypeMap, Ext: &ePutLaunchActionRequest_parameters})
-var sPutLaunchActionRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_LaunchActionDescription, Type: smithy.ShapeTypeString, Ext: &ePutLaunchActionRequest_description})
-var sPutLaunchActionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLaunchActionResponse, Members: &mPutLaunchActionResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutLaunchActionResponse})
-var sPutLaunchActionResponse_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_LaunchActionResourceId, Type: smithy.ShapeTypeString, Ext: &ePutLaunchActionResponse_resourceId})
-var sPutLaunchActionResponse_actionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionId", ID: &i_LaunchActionId, Type: smithy.ShapeTypeString, Ext: &ePutLaunchActionResponse_actionId})
-var sPutLaunchActionResponse_actionCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionCode", ID: &i_SsmDocumentName, Type: smithy.ShapeTypeString, Ext: &ePutLaunchActionResponse_actionCode})
-var sPutLaunchActionResponse_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_LaunchActionType, Type: smithy.ShapeTypeString, Ext: &ePutLaunchActionResponse_type})
-var sPutLaunchActionResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_LaunchActionName, Type: smithy.ShapeTypeString, Ext: &ePutLaunchActionResponse_name})
-var sPutLaunchActionResponse_active = smithy.NewStaticSchema(smithy.StaticSchema{Member: "active", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutLaunchActionResponse_active})
-var sPutLaunchActionResponse_order = smithy.NewStaticSchema(smithy.StaticSchema{Member: "order", ID: &i_LaunchActionOrder, Type: smithy.ShapeTypeInteger, Ext: &ePutLaunchActionResponse_order})
-var sPutLaunchActionResponse_actionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionVersion", ID: &i_LaunchActionVersion, Type: smithy.ShapeTypeString, Ext: &ePutLaunchActionResponse_actionVersion})
-var sPutLaunchActionResponse_optional = smithy.NewStaticSchema(smithy.StaticSchema{Member: "optional", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutLaunchActionResponse_optional})
-var sPutLaunchActionResponse_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &i_LaunchActionParameters, Members: &m_LaunchActionParameters, Type: smithy.ShapeTypeMap, Ext: &ePutLaunchActionResponse_parameters})
-var sPutLaunchActionResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_LaunchActionDescription, Type: smithy.ShapeTypeString, Ext: &ePutLaunchActionResponse_description})
-var sPutLaunchActionResponse_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &i_LaunchActionCategory, Type: smithy.ShapeTypeString, Ext: &ePutLaunchActionResponse_category})
-var sReorderRecoveryPlanStepsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReorderRecoveryPlanStepsRequest, Members: &mReorderRecoveryPlanStepsRequest, Type: smithy.ShapeTypeStructure, Ext: &eReorderRecoveryPlanStepsRequest})
-var sReorderRecoveryPlanStepsRequest_recoveryPlanArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eReorderRecoveryPlanStepsRequest_recoveryPlanArn})
-var sReorderRecoveryPlanStepsRequest_orderedStepArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "orderedStepArns", ID: &i_RecoveryPlanStepArnList, Members: &m_RecoveryPlanStepArnList, Type: smithy.ShapeTypeList, Ext: &eReorderRecoveryPlanStepsRequest_orderedStepArns})
-var sReorderRecoveryPlanStepsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReorderRecoveryPlanStepsResponse, Members: &mReorderRecoveryPlanStepsResponse, Type: smithy.ShapeTypeStructure, Ext: &eReorderRecoveryPlanStepsResponse})
-var sReorderRecoveryPlanStepsResponse_recoveryPlanSteps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanSteps", ID: &i_RecoveryPlanStepList, Members: &m_RecoveryPlanStepList, Type: smithy.ShapeTypeList, Ext: &eReorderRecoveryPlanStepsResponse_recoveryPlanSteps})
-var sRetryDataReplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryDataReplicationRequest, Members: &mRetryDataReplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eRetryDataReplicationRequest})
-var sRetryDataReplicationRequest_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eRetryDataReplicationRequest_sourceServerID})
-var sRetryRecoveryPlanExecutionStepRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryRecoveryPlanExecutionStepRequest, Members: &mRetryRecoveryPlanExecutionStepRequest, Type: smithy.ShapeTypeStructure, Ext: &eRetryRecoveryPlanExecutionStepRequest})
-var sRetryRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionStepArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eRetryRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn})
-var sRetryRecoveryPlanExecutionStepResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryRecoveryPlanExecutionStepResponse, Members: &mRetryRecoveryPlanExecutionStepResponse, Type: smithy.ShapeTypeStructure, Ext: &eRetryRecoveryPlanExecutionStepResponse})
-var sRetryRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionStep", ID: &iRecoveryPlanExecutionStep, Members: &mRecoveryPlanExecutionStep, Type: smithy.ShapeTypeStructure, Ext: &eRetryRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep})
-var sReverseReplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReverseReplicationRequest, Members: &mReverseReplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eReverseReplicationRequest})
-var sReverseReplicationRequest_recoveryInstanceID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryInstanceID", ID: &i_RecoveryInstanceID, Type: smithy.ShapeTypeString, Ext: &eReverseReplicationRequest_recoveryInstanceID})
-var sReverseReplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReverseReplicationResponse, Members: &mReverseReplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eReverseReplicationResponse})
-var sReverseReplicationResponse_reversedDirectionSourceServerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reversedDirectionSourceServerArn", ID: &i_SourceServerARN, Type: smithy.ShapeTypeString, Ext: &eReverseReplicationResponse_reversedDirectionSourceServerArn})
-var sStartFailbackLaunchRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartFailbackLaunchRequest, Members: &mStartFailbackLaunchRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartFailbackLaunchRequest})
-var sStartFailbackLaunchRequest_recoveryInstanceIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryInstanceIDs", ID: &i_StartFailbackRequestRecoveryInstanceIDs, Members: &m_StartFailbackRequestRecoveryInstanceIDs, Type: smithy.ShapeTypeList, Ext: &eStartFailbackLaunchRequest_recoveryInstanceIDs})
-var sStartFailbackLaunchRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eStartFailbackLaunchRequest_tags})
-var sStartFailbackLaunchResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartFailbackLaunchResponse, Members: &mStartFailbackLaunchResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartFailbackLaunchResponse})
-var sStartFailbackLaunchResponse_job = smithy.NewStaticSchema(smithy.StaticSchema{Member: "job", ID: &iJob, Members: &mJob, Type: smithy.ShapeTypeStructure, Ext: &eStartFailbackLaunchResponse_job})
-var sStartRecoveryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRecoveryRequest, Members: &mStartRecoveryRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartRecoveryRequest})
-var sStartRecoveryRequest_sourceServers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServers", ID: &i_StartRecoveryRequestSourceServers, Members: &m_StartRecoveryRequestSourceServers, Type: smithy.ShapeTypeList, Ext: &eStartRecoveryRequest_sourceServers})
-var sStartRecoveryRequest_isDrill = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isDrill", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartRecoveryRequest_isDrill})
-var sStartRecoveryRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eStartRecoveryRequest_tags})
-var sStartRecoveryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRecoveryResponse, Members: &mStartRecoveryResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartRecoveryResponse})
-var sStartRecoveryResponse_job = smithy.NewStaticSchema(smithy.StaticSchema{Member: "job", ID: &iJob, Members: &mJob, Type: smithy.ShapeTypeStructure, Ext: &eStartRecoveryResponse_job})
-var sStartRecoveryPlanExecutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRecoveryPlanExecutionRequest, Members: &mStartRecoveryPlanExecutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartRecoveryPlanExecutionRequest})
-var sStartRecoveryPlanExecutionRequest_recoveryPlanArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eStartRecoveryPlanExecutionRequest_recoveryPlanArn})
-var sStartRecoveryPlanExecutionRequest_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &i_RecoveryPlanExecutionMode, Type: smithy.ShapeTypeString, Ext: &eStartRecoveryPlanExecutionRequest_mode})
-var sStartRecoveryPlanExecutionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientIdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eStartRecoveryPlanExecutionRequest_clientToken})
-var sStartRecoveryPlanExecutionRequest_sourceServers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServers", ID: &i_RecoveryPlanExecutionSourceServerList, Members: &m_RecoveryPlanExecutionSourceServerList, Type: smithy.ShapeTypeList, Ext: &eStartRecoveryPlanExecutionRequest_sourceServers})
-var sStartRecoveryPlanExecutionRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eStartRecoveryPlanExecutionRequest_tags})
-var sStartRecoveryPlanExecutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRecoveryPlanExecutionResponse, Members: &mStartRecoveryPlanExecutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartRecoveryPlanExecutionResponse})
-var sStartRecoveryPlanExecutionResponse_recoveryPlanExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecution", ID: &iRecoveryPlanExecution, Members: &mRecoveryPlanExecution, Type: smithy.ShapeTypeStructure, Ext: &eStartRecoveryPlanExecutionResponse_recoveryPlanExecution})
-var sStartReplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartReplicationRequest, Members: &mStartReplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartReplicationRequest})
-var sStartReplicationRequest_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eStartReplicationRequest_sourceServerID})
-var sStartReplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartReplicationResponse, Members: &mStartReplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartReplicationResponse})
-var sStartReplicationResponse_sourceServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServer", ID: &iSourceServer, Members: &mSourceServer, Type: smithy.ShapeTypeStructure, Ext: &eStartReplicationResponse_sourceServer})
-var sStartSourceNetworkRecoveryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSourceNetworkRecoveryRequest, Members: &mStartSourceNetworkRecoveryRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartSourceNetworkRecoveryRequest})
-var sStartSourceNetworkRecoveryRequest_sourceNetworks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetworks", ID: &i_StartSourceNetworkRecoveryRequestNetworkEntries, Members: &m_StartSourceNetworkRecoveryRequestNetworkEntries, Type: smithy.ShapeTypeList, Ext: &eStartSourceNetworkRecoveryRequest_sourceNetworks})
-var sStartSourceNetworkRecoveryRequest_deployAsNew = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deployAsNew", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartSourceNetworkRecoveryRequest_deployAsNew})
-var sStartSourceNetworkRecoveryRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eStartSourceNetworkRecoveryRequest_tags})
-var sStartSourceNetworkRecoveryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSourceNetworkRecoveryResponse, Members: &mStartSourceNetworkRecoveryResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartSourceNetworkRecoveryResponse})
-var sStartSourceNetworkRecoveryResponse_job = smithy.NewStaticSchema(smithy.StaticSchema{Member: "job", ID: &iJob, Members: &mJob, Type: smithy.ShapeTypeStructure, Ext: &eStartSourceNetworkRecoveryResponse_job})
-var sStartSourceNetworkReplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSourceNetworkReplicationRequest, Members: &mStartSourceNetworkReplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartSourceNetworkReplicationRequest})
-var sStartSourceNetworkReplicationRequest_sourceNetworkID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetworkID", ID: &i_SourceNetworkID, Type: smithy.ShapeTypeString, Ext: &eStartSourceNetworkReplicationRequest_sourceNetworkID})
-var sStartSourceNetworkReplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSourceNetworkReplicationResponse, Members: &mStartSourceNetworkReplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartSourceNetworkReplicationResponse})
-var sStartSourceNetworkReplicationResponse_sourceNetwork = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetwork", ID: &iSourceNetwork, Members: &mSourceNetwork, Type: smithy.ShapeTypeStructure, Ext: &eStartSourceNetworkReplicationResponse_sourceNetwork})
-var sStopFailbackRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopFailbackRequest, Members: &mStopFailbackRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopFailbackRequest})
-var sStopFailbackRequest_recoveryInstanceID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryInstanceID", ID: &i_RecoveryInstanceID, Type: smithy.ShapeTypeString, Ext: &eStopFailbackRequest_recoveryInstanceID})
-var sStopReplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopReplicationRequest, Members: &mStopReplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopReplicationRequest})
-var sStopReplicationRequest_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eStopReplicationRequest_sourceServerID})
-var sStopReplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopReplicationResponse, Members: &mStopReplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopReplicationResponse})
-var sStopReplicationResponse_sourceServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServer", ID: &iSourceServer, Members: &mSourceServer, Type: smithy.ShapeTypeStructure, Ext: &eStopReplicationResponse_sourceServer})
-var sStopSourceNetworkReplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSourceNetworkReplicationRequest, Members: &mStopSourceNetworkReplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopSourceNetworkReplicationRequest})
-var sStopSourceNetworkReplicationRequest_sourceNetworkID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetworkID", ID: &i_SourceNetworkID, Type: smithy.ShapeTypeString, Ext: &eStopSourceNetworkReplicationRequest_sourceNetworkID})
-var sStopSourceNetworkReplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSourceNetworkReplicationResponse, Members: &mStopSourceNetworkReplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopSourceNetworkReplicationResponse})
-var sStopSourceNetworkReplicationResponse_sourceNetwork = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceNetwork", ID: &iSourceNetwork, Members: &mSourceNetwork, Type: smithy.ShapeTypeStructure, Ext: &eStopSourceNetworkReplicationResponse_sourceNetwork})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTerminateRecoveryInstancesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateRecoveryInstancesRequest, Members: &mTerminateRecoveryInstancesRequest, Type: smithy.ShapeTypeStructure, Ext: &eTerminateRecoveryInstancesRequest})
-var sTerminateRecoveryInstancesRequest_recoveryInstanceIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryInstanceIDs", ID: &i_RecoveryInstancesForTerminationRequest, Members: &m_RecoveryInstancesForTerminationRequest, Type: smithy.ShapeTypeList, Ext: &eTerminateRecoveryInstancesRequest_recoveryInstanceIDs})
-var sTerminateRecoveryInstancesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateRecoveryInstancesResponse, Members: &mTerminateRecoveryInstancesResponse, Type: smithy.ShapeTypeStructure, Ext: &eTerminateRecoveryInstancesResponse})
-var sTerminateRecoveryInstancesResponse_job = smithy.NewStaticSchema(smithy.StaticSchema{Member: "job", ID: &iJob, Members: &mJob, Type: smithy.ShapeTypeStructure, Ext: &eTerminateRecoveryInstancesResponse_job})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ARN, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t84, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUpdateFailbackReplicationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFailbackReplicationConfigurationRequest, Members: &mUpdateFailbackReplicationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFailbackReplicationConfigurationRequest})
-var sUpdateFailbackReplicationConfigurationRequest_recoveryInstanceID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryInstanceID", ID: &i_RecoveryInstanceID, Type: smithy.ShapeTypeString, Ext: &eUpdateFailbackReplicationConfigurationRequest_recoveryInstanceID})
-var sUpdateFailbackReplicationConfigurationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eUpdateFailbackReplicationConfigurationRequest_name})
-var sUpdateFailbackReplicationConfigurationRequest_bandwidthThrottling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bandwidthThrottling", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eUpdateFailbackReplicationConfigurationRequest_bandwidthThrottling})
-var sUpdateFailbackReplicationConfigurationRequest_usePrivateIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usePrivateIP", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateFailbackReplicationConfigurationRequest_usePrivateIP})
-var sUpdateFailbackReplicationConfigurationRequest_internetProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internetProtocol", ID: &i_InternetProtocol, Type: smithy.ShapeTypeString, Ext: &eUpdateFailbackReplicationConfigurationRequest_internetProtocol})
-var sUpdateLaunchConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLaunchConfigurationRequest, Members: &mUpdateLaunchConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLaunchConfigurationRequest})
-var sUpdateLaunchConfigurationRequest_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eUpdateLaunchConfigurationRequest_sourceServerID})
-var sUpdateLaunchConfigurationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SmallBoundedString, Type: smithy.ShapeTypeString, Ext: &eUpdateLaunchConfigurationRequest_name})
-var sUpdateLaunchConfigurationRequest_launchDisposition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchDisposition", ID: &i_LaunchDisposition, Type: smithy.ShapeTypeString, Ext: &eUpdateLaunchConfigurationRequest_launchDisposition})
-var sUpdateLaunchConfigurationRequest_targetInstanceTypeRightSizingMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetInstanceTypeRightSizingMethod", ID: &i_TargetInstanceTypeRightSizingMethod, Type: smithy.ShapeTypeString, Ext: &eUpdateLaunchConfigurationRequest_targetInstanceTypeRightSizingMethod})
-var sUpdateLaunchConfigurationRequest_copyPrivateIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "copyPrivateIp", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateLaunchConfigurationRequest_copyPrivateIp})
-var sUpdateLaunchConfigurationRequest_copyTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "copyTags", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateLaunchConfigurationRequest_copyTags})
-var sUpdateLaunchConfigurationRequest_licensing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "licensing", ID: &iLicensing, Members: &mLicensing, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLaunchConfigurationRequest_licensing})
-var sUpdateLaunchConfigurationRequest_postLaunchEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postLaunchEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateLaunchConfigurationRequest_postLaunchEnabled})
-var sUpdateLaunchConfigurationRequest_launchIntoInstanceProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchIntoInstanceProperties", ID: &iLaunchIntoInstanceProperties, Members: &mLaunchIntoInstanceProperties, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLaunchConfigurationRequest_launchIntoInstanceProperties})
-var sUpdateLaunchConfigurationRequest_recoveryMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryMode", ID: &i_RecoveryMode, Type: smithy.ShapeTypeString, Ext: &eUpdateLaunchConfigurationRequest_recoveryMode})
-var sUpdateLaunchConfigurationTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLaunchConfigurationTemplateRequest, Members: &mUpdateLaunchConfigurationTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLaunchConfigurationTemplateRequest})
-var sUpdateLaunchConfigurationTemplateRequest_launchConfigurationTemplateID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchConfigurationTemplateID", ID: &i_LaunchConfigurationTemplateID, Type: smithy.ShapeTypeString, Ext: &eUpdateLaunchConfigurationTemplateRequest_launchConfigurationTemplateID})
-var sUpdateLaunchConfigurationTemplateRequest_launchDisposition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchDisposition", ID: &i_LaunchDisposition, Type: smithy.ShapeTypeString, Ext: &eUpdateLaunchConfigurationTemplateRequest_launchDisposition})
-var sUpdateLaunchConfigurationTemplateRequest_targetInstanceTypeRightSizingMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetInstanceTypeRightSizingMethod", ID: &i_TargetInstanceTypeRightSizingMethod, Type: smithy.ShapeTypeString, Ext: &eUpdateLaunchConfigurationTemplateRequest_targetInstanceTypeRightSizingMethod})
-var sUpdateLaunchConfigurationTemplateRequest_copyPrivateIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "copyPrivateIp", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateLaunchConfigurationTemplateRequest_copyPrivateIp})
-var sUpdateLaunchConfigurationTemplateRequest_copyTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "copyTags", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateLaunchConfigurationTemplateRequest_copyTags})
-var sUpdateLaunchConfigurationTemplateRequest_licensing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "licensing", ID: &iLicensing, Members: &mLicensing, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLaunchConfigurationTemplateRequest_licensing})
-var sUpdateLaunchConfigurationTemplateRequest_exportBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportBucketArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eUpdateLaunchConfigurationTemplateRequest_exportBucketArn})
-var sUpdateLaunchConfigurationTemplateRequest_postLaunchEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postLaunchEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateLaunchConfigurationTemplateRequest_postLaunchEnabled})
-var sUpdateLaunchConfigurationTemplateRequest_launchIntoSourceInstance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchIntoSourceInstance", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateLaunchConfigurationTemplateRequest_launchIntoSourceInstance})
-var sUpdateLaunchConfigurationTemplateRequest_recoveryMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryMode", ID: &i_RecoveryMode, Type: smithy.ShapeTypeString, Ext: &eUpdateLaunchConfigurationTemplateRequest_recoveryMode})
-var sUpdateLaunchConfigurationTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLaunchConfigurationTemplateResponse, Members: &mUpdateLaunchConfigurationTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLaunchConfigurationTemplateResponse})
-var sUpdateLaunchConfigurationTemplateResponse_launchConfigurationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchConfigurationTemplate", ID: &iLaunchConfigurationTemplate, Members: &mLaunchConfigurationTemplate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLaunchConfigurationTemplateResponse_launchConfigurationTemplate})
-var sUpdateRecoveryPlanExecutionStepRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecoveryPlanExecutionStepRequest, Members: &mUpdateRecoveryPlanExecutionStepRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecoveryPlanExecutionStepRequest})
-var sUpdateRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionStepArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eUpdateRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn})
-var sUpdateRecoveryPlanExecutionStepRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_RecoveryPlanExecutionStepStatus, Type: smithy.ShapeTypeString, Ext: &eUpdateRecoveryPlanExecutionStepRequest_status})
-var sUpdateRecoveryPlanExecutionStepRequest_servers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "servers", ID: &i_RecoveryPlanServers, Members: &m_RecoveryPlanServers, Type: smithy.ShapeTypeList, Ext: &eUpdateRecoveryPlanExecutionStepRequest_servers})
-var sUpdateRecoveryPlanExecutionStepRequest_waitDurationMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "waitDurationMinutes", ID: &i_WaitDurationMinutes, Type: smithy.ShapeTypeInteger, Ext: &eUpdateRecoveryPlanExecutionStepRequest_waitDurationMinutes})
-var sUpdateRecoveryPlanExecutionStepResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecoveryPlanExecutionStepResponse, Members: &mUpdateRecoveryPlanExecutionStepResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecoveryPlanExecutionStepResponse})
-var sUpdateRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanExecutionStep", ID: &iRecoveryPlanExecutionStep, Members: &mRecoveryPlanExecutionStep, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep})
-var sUpdateRecoveryPlanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecoveryPlanRequest, Members: &mUpdateRecoveryPlanRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecoveryPlanRequest})
-var sUpdateRecoveryPlanRequest_recoveryPlanArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eUpdateRecoveryPlanRequest_recoveryPlanArn})
-var sUpdateRecoveryPlanRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RecoveryPlanName, Type: smithy.ShapeTypeString, Ext: &eUpdateRecoveryPlanRequest_name})
-var sUpdateRecoveryPlanRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_RecoveryPlanDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateRecoveryPlanRequest_description})
-var sUpdateRecoveryPlanResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecoveryPlanResponse, Members: &mUpdateRecoveryPlanResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecoveryPlanResponse})
-var sUpdateRecoveryPlanResponse_recoveryPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlan", ID: &iRecoveryPlan, Members: &mRecoveryPlan, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecoveryPlanResponse_recoveryPlan})
-var sUpdateRecoveryPlanStepRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecoveryPlanStepRequest, Members: &mUpdateRecoveryPlanStepRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecoveryPlanStepRequest})
-var sUpdateRecoveryPlanStepRequest_recoveryPlanStepArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanStepArn", ID: &i_StrictDRSARN, Type: smithy.ShapeTypeString, Ext: &eUpdateRecoveryPlanStepRequest_recoveryPlanStepArn})
-var sUpdateRecoveryPlanStepRequest_stepName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepName", ID: &i_RecoveryPlanStepName, Type: smithy.ShapeTypeString, Ext: &eUpdateRecoveryPlanStepRequest_stepName})
-var sUpdateRecoveryPlanStepRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iRecoveryPlanStepConfiguration, Members: &mRecoveryPlanStepConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateRecoveryPlanStepRequest_configuration})
-var sUpdateRecoveryPlanStepResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecoveryPlanStepResponse, Members: &mUpdateRecoveryPlanStepResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecoveryPlanStepResponse})
-var sUpdateRecoveryPlanStepResponse_recoveryPlanStep = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recoveryPlanStep", ID: &iRecoveryPlanStep, Members: &mRecoveryPlanStep, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecoveryPlanStepResponse_recoveryPlanStep})
-var sUpdateReplicationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReplicationConfigurationRequest, Members: &mUpdateReplicationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateReplicationConfigurationRequest})
-var sUpdateReplicationConfigurationRequest_sourceServerID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceServerID", ID: &i_SourceServerID, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationRequest_sourceServerID})
-var sUpdateReplicationConfigurationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SmallBoundedString, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationRequest_name})
-var sUpdateReplicationConfigurationRequest_stagingAreaSubnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingAreaSubnetId", ID: &i_SubnetID, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationRequest_stagingAreaSubnetId})
-var sUpdateReplicationConfigurationRequest_associateDefaultSecurityGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associateDefaultSecurityGroup", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateReplicationConfigurationRequest_associateDefaultSecurityGroup})
-var sUpdateReplicationConfigurationRequest_replicationServersSecurityGroupsIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationServersSecurityGroupsIDs", ID: &i_ReplicationServersSecurityGroupsIDs, Members: &m_ReplicationServersSecurityGroupsIDs, Type: smithy.ShapeTypeList, Ext: &eUpdateReplicationConfigurationRequest_replicationServersSecurityGroupsIDs})
-var sUpdateReplicationConfigurationRequest_replicationServerInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationServerInstanceType", ID: &i_EC2InstanceType, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationRequest_replicationServerInstanceType})
-var sUpdateReplicationConfigurationRequest_useDedicatedReplicationServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "useDedicatedReplicationServer", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateReplicationConfigurationRequest_useDedicatedReplicationServer})
-var sUpdateReplicationConfigurationRequest_defaultLargeStagingDiskType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultLargeStagingDiskType", ID: &i_ReplicationConfigurationDefaultLargeStagingDiskType, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationRequest_defaultLargeStagingDiskType})
-var sUpdateReplicationConfigurationRequest_replicatedDisks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicatedDisks", ID: &i_ReplicationConfigurationReplicatedDisks, Members: &m_ReplicationConfigurationReplicatedDisks, Type: smithy.ShapeTypeList, Ext: &eUpdateReplicationConfigurationRequest_replicatedDisks})
-var sUpdateReplicationConfigurationRequest_ebsEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ebsEncryption", ID: &i_ReplicationConfigurationEbsEncryption, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationRequest_ebsEncryption})
-var sUpdateReplicationConfigurationRequest_ebsEncryptionKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ebsEncryptionKeyArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationRequest_ebsEncryptionKeyArn})
-var sUpdateReplicationConfigurationRequest_bandwidthThrottling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bandwidthThrottling", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eUpdateReplicationConfigurationRequest_bandwidthThrottling})
-var sUpdateReplicationConfigurationRequest_dataPlaneRouting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataPlaneRouting", ID: &i_ReplicationConfigurationDataPlaneRouting, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationRequest_dataPlaneRouting})
-var sUpdateReplicationConfigurationRequest_createPublicIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createPublicIP", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateReplicationConfigurationRequest_createPublicIP})
-var sUpdateReplicationConfigurationRequest_stagingAreaTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingAreaTags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eUpdateReplicationConfigurationRequest_stagingAreaTags})
-var sUpdateReplicationConfigurationRequest_pitPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pitPolicy", ID: &i_PITPolicy, Members: &m_PITPolicy, Type: smithy.ShapeTypeList, Ext: &eUpdateReplicationConfigurationRequest_pitPolicy})
-var sUpdateReplicationConfigurationRequest_autoReplicateNewDisks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoReplicateNewDisks", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateReplicationConfigurationRequest_autoReplicateNewDisks})
-var sUpdateReplicationConfigurationRequest_internetProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internetProtocol", ID: &i_InternetProtocol, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationRequest_internetProtocol})
-var sUpdateReplicationConfigurationTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReplicationConfigurationTemplateRequest, Members: &mUpdateReplicationConfigurationTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateReplicationConfigurationTemplateRequest})
-var sUpdateReplicationConfigurationTemplateRequest_replicationConfigurationTemplateID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationConfigurationTemplateID", ID: &i_ReplicationConfigurationTemplateID, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationTemplateRequest_replicationConfigurationTemplateID})
-var sUpdateReplicationConfigurationTemplateRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationTemplateRequest_arn})
-var sUpdateReplicationConfigurationTemplateRequest_stagingAreaSubnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingAreaSubnetId", ID: &i_SubnetID, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationTemplateRequest_stagingAreaSubnetId})
-var sUpdateReplicationConfigurationTemplateRequest_associateDefaultSecurityGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associateDefaultSecurityGroup", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateReplicationConfigurationTemplateRequest_associateDefaultSecurityGroup})
-var sUpdateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationServersSecurityGroupsIDs", ID: &i_ReplicationServersSecurityGroupsIDs, Members: &m_ReplicationServersSecurityGroupsIDs, Type: smithy.ShapeTypeList, Ext: &eUpdateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs})
-var sUpdateReplicationConfigurationTemplateRequest_replicationServerInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationServerInstanceType", ID: &i_EC2InstanceType, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationTemplateRequest_replicationServerInstanceType})
-var sUpdateReplicationConfigurationTemplateRequest_useDedicatedReplicationServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "useDedicatedReplicationServer", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateReplicationConfigurationTemplateRequest_useDedicatedReplicationServer})
-var sUpdateReplicationConfigurationTemplateRequest_defaultLargeStagingDiskType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultLargeStagingDiskType", ID: &i_ReplicationConfigurationDefaultLargeStagingDiskType, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationTemplateRequest_defaultLargeStagingDiskType})
-var sUpdateReplicationConfigurationTemplateRequest_ebsEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ebsEncryption", ID: &i_ReplicationConfigurationEbsEncryption, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationTemplateRequest_ebsEncryption})
-var sUpdateReplicationConfigurationTemplateRequest_ebsEncryptionKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ebsEncryptionKeyArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationTemplateRequest_ebsEncryptionKeyArn})
-var sUpdateReplicationConfigurationTemplateRequest_bandwidthThrottling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bandwidthThrottling", ID: &i_PositiveInteger, Type: smithy.ShapeTypeLong, Ext: &eUpdateReplicationConfigurationTemplateRequest_bandwidthThrottling})
-var sUpdateReplicationConfigurationTemplateRequest_dataPlaneRouting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataPlaneRouting", ID: &i_ReplicationConfigurationDataPlaneRouting, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationTemplateRequest_dataPlaneRouting})
-var sUpdateReplicationConfigurationTemplateRequest_createPublicIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createPublicIP", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateReplicationConfigurationTemplateRequest_createPublicIP})
-var sUpdateReplicationConfigurationTemplateRequest_stagingAreaTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stagingAreaTags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &eUpdateReplicationConfigurationTemplateRequest_stagingAreaTags})
-var sUpdateReplicationConfigurationTemplateRequest_pitPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pitPolicy", ID: &i_PITPolicy, Members: &m_PITPolicy, Type: smithy.ShapeTypeList, Ext: &eUpdateReplicationConfigurationTemplateRequest_pitPolicy})
-var sUpdateReplicationConfigurationTemplateRequest_autoReplicateNewDisks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoReplicateNewDisks", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateReplicationConfigurationTemplateRequest_autoReplicateNewDisks})
-var sUpdateReplicationConfigurationTemplateRequest_internetProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "internetProtocol", ID: &i_InternetProtocol, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationConfigurationTemplateRequest_internetProtocol})
-
-var AssociateSourceNetworkStack = &sAssociateSourceNetworkStack
-
-var CancelRecoveryPlanExecution = &sCancelRecoveryPlanExecution
-
-var CreateExtendedSourceServer = &sCreateExtendedSourceServer
-
-var CreateLaunchConfigurationTemplate = &sCreateLaunchConfigurationTemplate
-
-var CreateRecoveryPlan = &sCreateRecoveryPlan
-
-var CreateRecoveryPlanStep = &sCreateRecoveryPlanStep
-
-var CreateReplicationConfigurationTemplate = &sCreateReplicationConfigurationTemplate
-
-var CreateSourceNetwork = &sCreateSourceNetwork
-
-var DeleteJob = &sDeleteJob
-
-var DeleteLaunchAction = &sDeleteLaunchAction
-
-var DeleteLaunchConfigurationTemplate = &sDeleteLaunchConfigurationTemplate
-
-var DeleteRecoveryInstance = &sDeleteRecoveryInstance
-
-var DeleteRecoveryPlan = &sDeleteRecoveryPlan
-
-var DeleteRecoveryPlanExecution = &sDeleteRecoveryPlanExecution
-
-var DeleteRecoveryPlanStep = &sDeleteRecoveryPlanStep
-
-var DeleteReplicationConfigurationTemplate = &sDeleteReplicationConfigurationTemplate
-
-var DeleteSourceNetwork = &sDeleteSourceNetwork
-
-var DeleteSourceServer = &sDeleteSourceServer
-
-var DescribeJobLogItems = &sDescribeJobLogItems
-
-var DescribeJobs = &sDescribeJobs
-
-var DescribeLaunchConfigurationTemplates = &sDescribeLaunchConfigurationTemplates
-
-var DescribeRecoveryInstances = &sDescribeRecoveryInstances
-
-var DescribeRecoverySnapshots = &sDescribeRecoverySnapshots
-
-var DescribeReplicationConfigurationTemplates = &sDescribeReplicationConfigurationTemplates
-
-var DescribeSourceNetworks = &sDescribeSourceNetworks
-
-var DescribeSourceServers = &sDescribeSourceServers
-
-var DisconnectRecoveryInstance = &sDisconnectRecoveryInstance
-
-var DisconnectSourceServer = &sDisconnectSourceServer
-
-var ExportSourceNetworkCfnTemplate = &sExportSourceNetworkCfnTemplate
-
-var GetFailbackReplicationConfiguration = &sGetFailbackReplicationConfiguration
-
-var GetLaunchConfiguration = &sGetLaunchConfiguration
-
-var GetRecoveryPlan = &sGetRecoveryPlan
-
-var GetRecoveryPlanExecution = &sGetRecoveryPlanExecution
-
-var GetRecoveryPlanExecutionStep = &sGetRecoveryPlanExecutionStep
-
-var GetRecoveryPlanStep = &sGetRecoveryPlanStep
-
-var GetReplicationConfiguration = &sGetReplicationConfiguration
-
-var InitializeService = &sInitializeService
-
-var ListExtensibleSourceServers = &sListExtensibleSourceServers
-
-var ListLaunchActions = &sListLaunchActions
-
-var ListRecoveryPlanExecutions = &sListRecoveryPlanExecutions
-
-var ListRecoveryPlanExecutionSteps = &sListRecoveryPlanExecutionSteps
-
-var ListRecoveryPlans = &sListRecoveryPlans
-
-var ListRecoveryPlanSteps = &sListRecoveryPlanSteps
-
-var ListStagingAccounts = &sListStagingAccounts
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutLaunchAction = &sPutLaunchAction
-
-var ReorderRecoveryPlanSteps = &sReorderRecoveryPlanSteps
-
-var RetryDataReplication = &sRetryDataReplication
-
-var RetryRecoveryPlanExecutionStep = &sRetryRecoveryPlanExecutionStep
-
-var ReverseReplication = &sReverseReplication
-
-var StartFailbackLaunch = &sStartFailbackLaunch
-
-var StartRecovery = &sStartRecovery
-
-var StartRecoveryPlanExecution = &sStartRecoveryPlanExecution
-
-var StartReplication = &sStartReplication
-
-var StartSourceNetworkRecovery = &sStartSourceNetworkRecovery
-
-var StartSourceNetworkReplication = &sStartSourceNetworkReplication
-
-var StopFailback = &sStopFailback
-
-var StopReplication = &sStopReplication
-
-var StopSourceNetworkReplication = &sStopSourceNetworkReplication
-
-var TagResource = &sTagResource
-
-var TerminateRecoveryInstances = &sTerminateRecoveryInstances
-
-var UntagResource = &sUntagResource
-
-var UpdateFailbackReplicationConfiguration = &sUpdateFailbackReplicationConfiguration
-
-var UpdateLaunchConfiguration = &sUpdateLaunchConfiguration
-
-var UpdateLaunchConfigurationTemplate = &sUpdateLaunchConfigurationTemplate
-
-var UpdateRecoveryPlan = &sUpdateRecoveryPlan
-
-var UpdateRecoveryPlanExecutionStep = &sUpdateRecoveryPlanExecutionStep
-
-var UpdateRecoveryPlanStep = &sUpdateRecoveryPlanStep
-
-var UpdateReplicationConfiguration = &sUpdateReplicationConfiguration
-
-var UpdateReplicationConfigurationTemplate = &sUpdateReplicationConfigurationTemplate
-
-var _ElasticDisasterRecoveryService = &s_ElasticDisasterRecoveryService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-var AccessDeniedException_code = &sAccessDeniedException_code
-
-var Account = &sAccount
-var Account_accountID = &sAccount_accountID
-
-var _AccountID = &s_AccountID
-
-var _AccountIDs = &s_AccountIDs
-var _AccountIDs_member = &s_AccountIDs_member
-
-var _Accounts = &s_Accounts
-var _Accounts_member = &s_Accounts_member
-
-var _AgentVersion = &s_AgentVersion
-
-var _ARN = &s_ARN
-
-var _AwsAvailabilityZone = &s_AwsAvailabilityZone
-
-var _AwsRegion = &s_AwsRegion
-
-var _BoundedString = &s_BoundedString
-
-var _CfnStackName = &s_CfnStackName
-
-var _ClientIdempotencyToken = &s_ClientIdempotencyToken
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_code = &sConflictException_code
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var _ConversionMap = &s_ConversionMap
-var _ConversionMap_key = &s_ConversionMap_key
-var _ConversionMap_value = &s_ConversionMap_value
-
-var ConversionProperties = &sConversionProperties
-var ConversionProperties_volumeToConversionMap = &sConversionProperties_volumeToConversionMap
-var ConversionProperties_rootVolumeName = &sConversionProperties_rootVolumeName
-var ConversionProperties_forceUefi = &sConversionProperties_forceUefi
-var ConversionProperties_dataTimestamp = &sConversionProperties_dataTimestamp
-var ConversionProperties_volumeToVolumeSize = &sConversionProperties_volumeToVolumeSize
-var ConversionProperties_volumeToProductCodes = &sConversionProperties_volumeToProductCodes
-
-var CPU = &sCPU
-var CPU_cores = &sCPU_cores
-var CPU_modelName = &sCPU_modelName
-
-var _Cpus = &s_Cpus
-var _Cpus_member = &s_Cpus_member
-
-var DataReplicationError = &sDataReplicationError
-var DataReplicationError_error = &sDataReplicationError_error
-var DataReplicationError_rawError = &sDataReplicationError_rawError
-
-var _DataReplicationErrorString = &s_DataReplicationErrorString
-
-var DataReplicationInfo = &sDataReplicationInfo
-var DataReplicationInfo_lagDuration = &sDataReplicationInfo_lagDuration
-var DataReplicationInfo_etaDateTime = &sDataReplicationInfo_etaDateTime
-var DataReplicationInfo_replicatedDisks = &sDataReplicationInfo_replicatedDisks
-var DataReplicationInfo_dataReplicationState = &sDataReplicationInfo_dataReplicationState
-var DataReplicationInfo_dataReplicationInitiation = &sDataReplicationInfo_dataReplicationInitiation
-var DataReplicationInfo_dataReplicationError = &sDataReplicationInfo_dataReplicationError
-var DataReplicationInfo_stagingAvailabilityZone = &sDataReplicationInfo_stagingAvailabilityZone
-var DataReplicationInfo_stagingOutpostArn = &sDataReplicationInfo_stagingOutpostArn
-
-var DataReplicationInfoReplicatedDisk = &sDataReplicationInfoReplicatedDisk
-var DataReplicationInfoReplicatedDisk_deviceName = &sDataReplicationInfoReplicatedDisk_deviceName
-var DataReplicationInfoReplicatedDisk_totalStorageBytes = &sDataReplicationInfoReplicatedDisk_totalStorageBytes
-var DataReplicationInfoReplicatedDisk_replicatedStorageBytes = &sDataReplicationInfoReplicatedDisk_replicatedStorageBytes
-var DataReplicationInfoReplicatedDisk_rescannedStorageBytes = &sDataReplicationInfoReplicatedDisk_rescannedStorageBytes
-var DataReplicationInfoReplicatedDisk_backloggedStorageBytes = &sDataReplicationInfoReplicatedDisk_backloggedStorageBytes
-var DataReplicationInfoReplicatedDisk_volumeStatus = &sDataReplicationInfoReplicatedDisk_volumeStatus
-
-var _DataReplicationInfoReplicatedDisks = &s_DataReplicationInfoReplicatedDisks
-var _DataReplicationInfoReplicatedDisks_member = &s_DataReplicationInfoReplicatedDisks_member
-
-var DataReplicationInitiation = &sDataReplicationInitiation
-var DataReplicationInitiation_startDateTime = &sDataReplicationInitiation_startDateTime
-var DataReplicationInitiation_nextAttemptDateTime = &sDataReplicationInitiation_nextAttemptDateTime
-var DataReplicationInitiation_steps = &sDataReplicationInitiation_steps
-
-var DataReplicationInitiationStep = &sDataReplicationInitiationStep
-var DataReplicationInitiationStep_name = &sDataReplicationInitiationStep_name
-var DataReplicationInitiationStep_status = &sDataReplicationInitiationStep_status
-
-var _DataReplicationInitiationStepName = &s_DataReplicationInitiationStepName
-
-var _DataReplicationInitiationSteps = &s_DataReplicationInitiationSteps
-var _DataReplicationInitiationSteps_member = &s_DataReplicationInitiationSteps_member
-
-var _DataReplicationInitiationStepStatus = &s_DataReplicationInitiationStepStatus
-
-var _DataReplicationState = &s_DataReplicationState
-
-var DescribeJobsRequestFilters = &sDescribeJobsRequestFilters
-var DescribeJobsRequestFilters_jobIDs = &sDescribeJobsRequestFilters_jobIDs
-var DescribeJobsRequestFilters_fromDate = &sDescribeJobsRequestFilters_fromDate
-var DescribeJobsRequestFilters_toDate = &sDescribeJobsRequestFilters_toDate
-
-var _DescribeJobsRequestFiltersJobIDs = &s_DescribeJobsRequestFiltersJobIDs
-var _DescribeJobsRequestFiltersJobIDs_member = &s_DescribeJobsRequestFiltersJobIDs_member
-
-var _DescribeRecoveryInstancesItems = &s_DescribeRecoveryInstancesItems
-var _DescribeRecoveryInstancesItems_member = &s_DescribeRecoveryInstancesItems_member
-
-var DescribeRecoveryInstancesRequestFilters = &sDescribeRecoveryInstancesRequestFilters
-var DescribeRecoveryInstancesRequestFilters_recoveryInstanceIDs = &sDescribeRecoveryInstancesRequestFilters_recoveryInstanceIDs
-var DescribeRecoveryInstancesRequestFilters_sourceServerIDs = &sDescribeRecoveryInstancesRequestFilters_sourceServerIDs
-
-var DescribeRecoverySnapshotsRequestFilters = &sDescribeRecoverySnapshotsRequestFilters
-var DescribeRecoverySnapshotsRequestFilters_fromDateTime = &sDescribeRecoverySnapshotsRequestFilters_fromDateTime
-var DescribeRecoverySnapshotsRequestFilters_toDateTime = &sDescribeRecoverySnapshotsRequestFilters_toDateTime
-
-var DescribeSourceNetworksRequestFilters = &sDescribeSourceNetworksRequestFilters
-var DescribeSourceNetworksRequestFilters_sourceNetworkIDs = &sDescribeSourceNetworksRequestFilters_sourceNetworkIDs
-var DescribeSourceNetworksRequestFilters_originAccountID = &sDescribeSourceNetworksRequestFilters_originAccountID
-var DescribeSourceNetworksRequestFilters_originRegion = &sDescribeSourceNetworksRequestFilters_originRegion
-
-var _DescribeSourceNetworksRequestFiltersIDs = &s_DescribeSourceNetworksRequestFiltersIDs
-var _DescribeSourceNetworksRequestFiltersIDs_member = &s_DescribeSourceNetworksRequestFiltersIDs_member
-
-var DescribeSourceServersRequestFilters = &sDescribeSourceServersRequestFilters
-var DescribeSourceServersRequestFilters_sourceServerIDs = &sDescribeSourceServersRequestFilters_sourceServerIDs
-var DescribeSourceServersRequestFilters_hardwareId = &sDescribeSourceServersRequestFilters_hardwareId
-var DescribeSourceServersRequestFilters_stagingAccountIDs = &sDescribeSourceServersRequestFilters_stagingAccountIDs
-
-var _DescribeSourceServersRequestFiltersIDs = &s_DescribeSourceServersRequestFiltersIDs
-var _DescribeSourceServersRequestFiltersIDs_member = &s_DescribeSourceServersRequestFiltersIDs_member
-
-var Disk = &sDisk
-var Disk_deviceName = &sDisk_deviceName
-var Disk_bytes = &sDisk_bytes
-
-var _Disks = &s_Disks
-var _Disks_member = &s_Disks_member
-
-var _EbsSnapshot = &s_EbsSnapshot
-
-var _EbsSnapshotsList = &s_EbsSnapshotsList
-var _EbsSnapshotsList_member = &s_EbsSnapshotsList_member
-
-var _EbsVolumeID = &s_EbsVolumeID
-
-var _EC2InstanceID = &s_EC2InstanceID
-
-var _EC2InstanceState = &s_EC2InstanceState
-
-var _EC2InstanceType = &s_EC2InstanceType
-
-var ErrorDetail = &sErrorDetail
-var ErrorDetail_message = &sErrorDetail_message
-var ErrorDetail_code = &sErrorDetail_code
-
-var EventResourceData = &sEventResourceData
-var EventResourceData_sourceNetworkData = &sEventResourceData_sourceNetworkData
-
-var ExecutionServerStepConfiguration = &sExecutionServerStepConfiguration
-var ExecutionServerStepConfiguration_servers = &sExecutionServerStepConfiguration_servers
-
-var _ExtensionStatus = &s_ExtensionStatus
-
-var _FailbackLaunchType = &s_FailbackLaunchType
-
-var _FailbackReplicationError = &s_FailbackReplicationError
-
-var _FailbackState = &s_FailbackState
-
-var _FailureReason = &s_FailureReason
-
-var IdentificationHints = &sIdentificationHints
-var IdentificationHints_fqdn = &sIdentificationHints_fqdn
-var IdentificationHints_hostname = &sIdentificationHints_hostname
-var IdentificationHints_vmWareUuid = &sIdentificationHints_vmWareUuid
-var IdentificationHints_awsInstanceID = &sIdentificationHints_awsInstanceID
-
-var _InitiatedBy = &s_InitiatedBy
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-
-var _InternetProtocol = &s_InternetProtocol
-
-var _IPsList = &s_IPsList
-var _IPsList_member = &s_IPsList_member
-
-var _ISO8601DatetimeString = &s_ISO8601DatetimeString
-
-var _ISO8601DurationString = &s_ISO8601DurationString
-
-var Job = &sJob
-var Job_jobID = &sJob_jobID
-var Job_arn = &sJob_arn
-var Job_type = &sJob_type
-var Job_initiatedBy = &sJob_initiatedBy
-var Job_creationDateTime = &sJob_creationDateTime
-var Job_endDateTime = &sJob_endDateTime
-var Job_status = &sJob_status
-var Job_participatingServers = &sJob_participatingServers
-var Job_tags = &sJob_tags
-var Job_participatingResources = &sJob_participatingResources
-
-var _JobEventAttemptCount = &s_JobEventAttemptCount
-
-var _JobID = &s_JobID
-
-var JobLog = &sJobLog
-var JobLog_logDateTime = &sJobLog_logDateTime
-var JobLog_event = &sJobLog_event
-var JobLog_eventData = &sJobLog_eventData
-
-var _JobLogEvent = &s_JobLogEvent
-
-var JobLogEventData = &sJobLogEventData
-var JobLogEventData_sourceServerID = &sJobLogEventData_sourceServerID
-var JobLogEventData_conversionServerID = &sJobLogEventData_conversionServerID
-var JobLogEventData_targetInstanceID = &sJobLogEventData_targetInstanceID
-var JobLogEventData_rawError = &sJobLogEventData_rawError
-var JobLogEventData_conversionProperties = &sJobLogEventData_conversionProperties
-var JobLogEventData_eventResourceData = &sJobLogEventData_eventResourceData
-var JobLogEventData_attemptCount = &sJobLogEventData_attemptCount
-var JobLogEventData_maxAttemptsCount = &sJobLogEventData_maxAttemptsCount
-
-var _JobLogs = &s_JobLogs
-var _JobLogs_member = &s_JobLogs_member
-
-var _JobsList = &s_JobsList
-var _JobsList_member = &s_JobsList_member
-
-var _JobStatus = &s_JobStatus
-
-var _JobType = &s_JobType
-
-var _LargeBoundedString = &s_LargeBoundedString
-
-var _LastLaunchResult = &s_LastLaunchResult
-
-var _LastLaunchType = &s_LastLaunchType
-
-var LaunchAction = &sLaunchAction
-var LaunchAction_actionId = &sLaunchAction_actionId
-var LaunchAction_actionCode = &sLaunchAction_actionCode
-var LaunchAction_type = &sLaunchAction_type
-var LaunchAction_name = &sLaunchAction_name
-var LaunchAction_active = &sLaunchAction_active
-var LaunchAction_order = &sLaunchAction_order
-var LaunchAction_actionVersion = &sLaunchAction_actionVersion
-var LaunchAction_optional = &sLaunchAction_optional
-var LaunchAction_parameters = &sLaunchAction_parameters
-var LaunchAction_description = &sLaunchAction_description
-var LaunchAction_category = &sLaunchAction_category
-
-var _LaunchActionCategory = &s_LaunchActionCategory
-
-var _LaunchActionDescription = &s_LaunchActionDescription
-
-var _LaunchActionId = &s_LaunchActionId
-
-var _LaunchActionIds = &s_LaunchActionIds
-var _LaunchActionIds_member = &s_LaunchActionIds_member
-
-var _LaunchActionName = &s_LaunchActionName
-
-var _LaunchActionOrder = &s_LaunchActionOrder
-
-var LaunchActionParameter = &sLaunchActionParameter
-var LaunchActionParameter_value = &sLaunchActionParameter_value
-var LaunchActionParameter_type = &sLaunchActionParameter_type
-
-var _LaunchActionParameterName = &s_LaunchActionParameterName
-
-var _LaunchActionParameters = &s_LaunchActionParameters
-var _LaunchActionParameters_key = &s_LaunchActionParameters_key
-var _LaunchActionParameters_value = &s_LaunchActionParameters_value
-
-var _LaunchActionParameterType = &s_LaunchActionParameterType
-
-var _LaunchActionParameterValue = &s_LaunchActionParameterValue
-
-var _LaunchActionResourceId = &s_LaunchActionResourceId
-
-var LaunchActionRun = &sLaunchActionRun
-var LaunchActionRun_action = &sLaunchActionRun_action
-var LaunchActionRun_runId = &sLaunchActionRun_runId
-var LaunchActionRun_status = &sLaunchActionRun_status
-var LaunchActionRun_failureReason = &sLaunchActionRun_failureReason
-
-var _LaunchActionRunId = &s_LaunchActionRunId
-
-var _LaunchActionRuns = &s_LaunchActionRuns
-var _LaunchActionRuns_member = &s_LaunchActionRuns_member
-
-var _LaunchActionRunStatus = &s_LaunchActionRunStatus
-
-var _LaunchActions = &s_LaunchActions
-var _LaunchActions_member = &s_LaunchActions_member
-
-var LaunchActionsRequestFilters = &sLaunchActionsRequestFilters
-var LaunchActionsRequestFilters_actionIds = &sLaunchActionsRequestFilters_actionIds
-
-var LaunchActionsStatus = &sLaunchActionsStatus
-var LaunchActionsStatus_ssmAgentDiscoveryDatetime = &sLaunchActionsStatus_ssmAgentDiscoveryDatetime
-var LaunchActionsStatus_runs = &sLaunchActionsStatus_runs
-
-var _LaunchActionType = &s_LaunchActionType
-
-var _LaunchActionVersion = &s_LaunchActionVersion
-
-var LaunchConfigurationTemplate = &sLaunchConfigurationTemplate
-var LaunchConfigurationTemplate_launchConfigurationTemplateID = &sLaunchConfigurationTemplate_launchConfigurationTemplateID
-var LaunchConfigurationTemplate_arn = &sLaunchConfigurationTemplate_arn
-var LaunchConfigurationTemplate_tags = &sLaunchConfigurationTemplate_tags
-var LaunchConfigurationTemplate_launchDisposition = &sLaunchConfigurationTemplate_launchDisposition
-var LaunchConfigurationTemplate_targetInstanceTypeRightSizingMethod = &sLaunchConfigurationTemplate_targetInstanceTypeRightSizingMethod
-var LaunchConfigurationTemplate_copyPrivateIp = &sLaunchConfigurationTemplate_copyPrivateIp
-var LaunchConfigurationTemplate_copyTags = &sLaunchConfigurationTemplate_copyTags
-var LaunchConfigurationTemplate_licensing = &sLaunchConfigurationTemplate_licensing
-var LaunchConfigurationTemplate_exportBucketArn = &sLaunchConfigurationTemplate_exportBucketArn
-var LaunchConfigurationTemplate_postLaunchEnabled = &sLaunchConfigurationTemplate_postLaunchEnabled
-var LaunchConfigurationTemplate_launchIntoSourceInstance = &sLaunchConfigurationTemplate_launchIntoSourceInstance
-var LaunchConfigurationTemplate_recoveryMode = &sLaunchConfigurationTemplate_recoveryMode
-
-var _LaunchConfigurationTemplateID = &s_LaunchConfigurationTemplateID
-
-var _LaunchConfigurationTemplateIDs = &s_LaunchConfigurationTemplateIDs
-var _LaunchConfigurationTemplateIDs_member = &s_LaunchConfigurationTemplateIDs_member
-
-var _LaunchConfigurationTemplates = &s_LaunchConfigurationTemplates
-var _LaunchConfigurationTemplates_member = &s_LaunchConfigurationTemplates_member
-
-var _LaunchDisposition = &s_LaunchDisposition
-
-var LaunchIntoInstanceProperties = &sLaunchIntoInstanceProperties
-var LaunchIntoInstanceProperties_launchIntoEC2InstanceID = &sLaunchIntoInstanceProperties_launchIntoEC2InstanceID
-
-var _LaunchStatus = &s_LaunchStatus
-
-var Licensing = &sLicensing
-var Licensing_osByol = &sLicensing_osByol
-
-var LifeCycle = &sLifeCycle
-var LifeCycle_addedToServiceDateTime = &sLifeCycle_addedToServiceDateTime
-var LifeCycle_firstByteDateTime = &sLifeCycle_firstByteDateTime
-var LifeCycle_elapsedReplicationDuration = &sLifeCycle_elapsedReplicationDuration
-var LifeCycle_lastSeenByServiceDateTime = &sLifeCycle_lastSeenByServiceDateTime
-var LifeCycle_lastLaunch = &sLifeCycle_lastLaunch
-
-var LifeCycleLastLaunch = &sLifeCycleLastLaunch
-var LifeCycleLastLaunch_initiated = &sLifeCycleLastLaunch_initiated
-var LifeCycleLastLaunch_status = &sLifeCycleLastLaunch_status
-
-var LifeCycleLastLaunchInitiated = &sLifeCycleLastLaunchInitiated
-var LifeCycleLastLaunchInitiated_apiCallDateTime = &sLifeCycleLastLaunchInitiated_apiCallDateTime
-var LifeCycleLastLaunchInitiated_jobID = &sLifeCycleLastLaunchInitiated_jobID
-var LifeCycleLastLaunchInitiated_type = &sLifeCycleLastLaunchInitiated_type
-
-var ListRecoveryPlanExecutionStepsFilter = &sListRecoveryPlanExecutionStepsFilter
-var ListRecoveryPlanExecutionStepsFilter_status = &sListRecoveryPlanExecutionStepsFilter_status
-
-var _MaxResultsReplicatingSourceServers = &s_MaxResultsReplicatingSourceServers
-
-var _MaxResultsType = &s_MaxResultsType
-
-var _MultiAzEnabledType = &s_MultiAzEnabledType
-
-var NetworkInterface = &sNetworkInterface
-var NetworkInterface_macAddress = &sNetworkInterface_macAddress
-var NetworkInterface_ips = &sNetworkInterface_ips
-var NetworkInterface_isPrimary = &sNetworkInterface_isPrimary
-
-var _NetworkInterfaces = &s_NetworkInterfaces
-var _NetworkInterfaces_member = &s_NetworkInterfaces_member
-
-var _OriginEnvironment = &s_OriginEnvironment
-
-var OS = &sOS
-var OS_fullString = &sOS_fullString
-
-var _OutpostARN = &s_OutpostARN
-
-var _PaginationToken = &s_PaginationToken
-
-var ParticipatingResource = &sParticipatingResource
-var ParticipatingResource_participatingResourceID = &sParticipatingResource_participatingResourceID
-var ParticipatingResource_launchStatus = &sParticipatingResource_launchStatus
-
-var ParticipatingResourceID = &sParticipatingResourceID
-var ParticipatingResourceID_sourceNetworkID = &sParticipatingResourceID_sourceNetworkID
-
-var _ParticipatingResources = &s_ParticipatingResources
-var _ParticipatingResources_member = &s_ParticipatingResources_member
-
-var ParticipatingServer = &sParticipatingServer
-var ParticipatingServer_sourceServerID = &sParticipatingServer_sourceServerID
-var ParticipatingServer_recoveryInstanceID = &sParticipatingServer_recoveryInstanceID
-var ParticipatingServer_launchStatus = &sParticipatingServer_launchStatus
-var ParticipatingServer_launchActionsStatus = &sParticipatingServer_launchActionsStatus
-
-var _ParticipatingServers = &s_ParticipatingServers
-var _ParticipatingServers_member = &s_ParticipatingServers_member
-
-var _PITPolicy = &s_PITPolicy
-var _PITPolicy_member = &s_PITPolicy_member
-
-var PITPolicyRule = &sPITPolicyRule
-var PITPolicyRule_ruleID = &sPITPolicyRule_ruleID
-var PITPolicyRule_units = &sPITPolicyRule_units
-var PITPolicyRule_interval = &sPITPolicyRule_interval
-var PITPolicyRule_retentionDuration = &sPITPolicyRule_retentionDuration
-var PITPolicyRule_enabled = &sPITPolicyRule_enabled
-
-var _PITPolicyRuleUnits = &s_PITPolicyRuleUnits
-
-var _PositiveInteger = &s_PositiveInteger
-
-var ProductCode = &sProductCode
-var ProductCode_productCodeId = &sProductCode_productCodeId
-var ProductCode_productCodeMode = &sProductCode_productCodeMode
-
-var _ProductCodeId = &s_ProductCodeId
-
-var _ProductCodeMode = &s_ProductCodeMode
-
-var _ProductCodes = &s_ProductCodes
-var _ProductCodes_member = &s_ProductCodes_member
-
-var RecoveryInstance = &sRecoveryInstance
-var RecoveryInstance_ec2InstanceID = &sRecoveryInstance_ec2InstanceID
-var RecoveryInstance_ec2InstanceState = &sRecoveryInstance_ec2InstanceState
-var RecoveryInstance_jobID = &sRecoveryInstance_jobID
-var RecoveryInstance_recoveryInstanceID = &sRecoveryInstance_recoveryInstanceID
-var RecoveryInstance_sourceServerID = &sRecoveryInstance_sourceServerID
-var RecoveryInstance_arn = &sRecoveryInstance_arn
-var RecoveryInstance_tags = &sRecoveryInstance_tags
-var RecoveryInstance_failback = &sRecoveryInstance_failback
-var RecoveryInstance_dataReplicationInfo = &sRecoveryInstance_dataReplicationInfo
-var RecoveryInstance_recoveryInstanceProperties = &sRecoveryInstance_recoveryInstanceProperties
-var RecoveryInstance_pointInTimeSnapshotDateTime = &sRecoveryInstance_pointInTimeSnapshotDateTime
-var RecoveryInstance_isDrill = &sRecoveryInstance_isDrill
-var RecoveryInstance_originEnvironment = &sRecoveryInstance_originEnvironment
-var RecoveryInstance_originAvailabilityZone = &sRecoveryInstance_originAvailabilityZone
-var RecoveryInstance_agentVersion = &sRecoveryInstance_agentVersion
-var RecoveryInstance_sourceOutpostArn = &sRecoveryInstance_sourceOutpostArn
-
-var RecoveryInstanceDataReplicationError = &sRecoveryInstanceDataReplicationError
-var RecoveryInstanceDataReplicationError_error = &sRecoveryInstanceDataReplicationError_error
-var RecoveryInstanceDataReplicationError_rawError = &sRecoveryInstanceDataReplicationError_rawError
-
-var RecoveryInstanceDataReplicationInfo = &sRecoveryInstanceDataReplicationInfo
-var RecoveryInstanceDataReplicationInfo_lagDuration = &sRecoveryInstanceDataReplicationInfo_lagDuration
-var RecoveryInstanceDataReplicationInfo_etaDateTime = &sRecoveryInstanceDataReplicationInfo_etaDateTime
-var RecoveryInstanceDataReplicationInfo_replicatedDisks = &sRecoveryInstanceDataReplicationInfo_replicatedDisks
-var RecoveryInstanceDataReplicationInfo_dataReplicationState = &sRecoveryInstanceDataReplicationInfo_dataReplicationState
-var RecoveryInstanceDataReplicationInfo_dataReplicationInitiation = &sRecoveryInstanceDataReplicationInfo_dataReplicationInitiation
-var RecoveryInstanceDataReplicationInfo_dataReplicationError = &sRecoveryInstanceDataReplicationInfo_dataReplicationError
-var RecoveryInstanceDataReplicationInfo_stagingAvailabilityZone = &sRecoveryInstanceDataReplicationInfo_stagingAvailabilityZone
-var RecoveryInstanceDataReplicationInfo_stagingOutpostArn = &sRecoveryInstanceDataReplicationInfo_stagingOutpostArn
-
-var RecoveryInstanceDataReplicationInfoReplicatedDisk = &sRecoveryInstanceDataReplicationInfoReplicatedDisk
-var RecoveryInstanceDataReplicationInfoReplicatedDisk_deviceName = &sRecoveryInstanceDataReplicationInfoReplicatedDisk_deviceName
-var RecoveryInstanceDataReplicationInfoReplicatedDisk_totalStorageBytes = &sRecoveryInstanceDataReplicationInfoReplicatedDisk_totalStorageBytes
-var RecoveryInstanceDataReplicationInfoReplicatedDisk_replicatedStorageBytes = &sRecoveryInstanceDataReplicationInfoReplicatedDisk_replicatedStorageBytes
-var RecoveryInstanceDataReplicationInfoReplicatedDisk_rescannedStorageBytes = &sRecoveryInstanceDataReplicationInfoReplicatedDisk_rescannedStorageBytes
-var RecoveryInstanceDataReplicationInfoReplicatedDisk_backloggedStorageBytes = &sRecoveryInstanceDataReplicationInfoReplicatedDisk_backloggedStorageBytes
-
-var _RecoveryInstanceDataReplicationInfoReplicatedDisks = &s_RecoveryInstanceDataReplicationInfoReplicatedDisks
-var _RecoveryInstanceDataReplicationInfoReplicatedDisks_member = &s_RecoveryInstanceDataReplicationInfoReplicatedDisks_member
-
-var RecoveryInstanceDataReplicationInitiation = &sRecoveryInstanceDataReplicationInitiation
-var RecoveryInstanceDataReplicationInitiation_startDateTime = &sRecoveryInstanceDataReplicationInitiation_startDateTime
-var RecoveryInstanceDataReplicationInitiation_steps = &sRecoveryInstanceDataReplicationInitiation_steps
-
-var RecoveryInstanceDataReplicationInitiationStep = &sRecoveryInstanceDataReplicationInitiationStep
-var RecoveryInstanceDataReplicationInitiationStep_name = &sRecoveryInstanceDataReplicationInitiationStep_name
-var RecoveryInstanceDataReplicationInitiationStep_status = &sRecoveryInstanceDataReplicationInitiationStep_status
-
-var _RecoveryInstanceDataReplicationInitiationStepName = &s_RecoveryInstanceDataReplicationInitiationStepName
-
-var _RecoveryInstanceDataReplicationInitiationSteps = &s_RecoveryInstanceDataReplicationInitiationSteps
-var _RecoveryInstanceDataReplicationInitiationSteps_member = &s_RecoveryInstanceDataReplicationInitiationSteps_member
-
-var _RecoveryInstanceDataReplicationInitiationStepStatus = &s_RecoveryInstanceDataReplicationInitiationStepStatus
-
-var _RecoveryInstanceDataReplicationState = &s_RecoveryInstanceDataReplicationState
-
-var RecoveryInstanceDisk = &sRecoveryInstanceDisk
-var RecoveryInstanceDisk_internalDeviceName = &sRecoveryInstanceDisk_internalDeviceName
-var RecoveryInstanceDisk_bytes = &sRecoveryInstanceDisk_bytes
-var RecoveryInstanceDisk_ebsVolumeID = &sRecoveryInstanceDisk_ebsVolumeID
-
-var _RecoveryInstanceDisks = &s_RecoveryInstanceDisks
-var _RecoveryInstanceDisks_member = &s_RecoveryInstanceDisks_member
-
-var RecoveryInstanceFailback = &sRecoveryInstanceFailback
-var RecoveryInstanceFailback_failbackClientID = &sRecoveryInstanceFailback_failbackClientID
-var RecoveryInstanceFailback_failbackJobID = &sRecoveryInstanceFailback_failbackJobID
-var RecoveryInstanceFailback_failbackInitiationTime = &sRecoveryInstanceFailback_failbackInitiationTime
-var RecoveryInstanceFailback_state = &sRecoveryInstanceFailback_state
-var RecoveryInstanceFailback_agentLastSeenByServiceDateTime = &sRecoveryInstanceFailback_agentLastSeenByServiceDateTime
-var RecoveryInstanceFailback_failbackClientLastSeenByServiceDateTime = &sRecoveryInstanceFailback_failbackClientLastSeenByServiceDateTime
-var RecoveryInstanceFailback_failbackToOriginalServer = &sRecoveryInstanceFailback_failbackToOriginalServer
-var RecoveryInstanceFailback_firstByteDateTime = &sRecoveryInstanceFailback_firstByteDateTime
-var RecoveryInstanceFailback_elapsedReplicationDuration = &sRecoveryInstanceFailback_elapsedReplicationDuration
-var RecoveryInstanceFailback_failbackLaunchType = &sRecoveryInstanceFailback_failbackLaunchType
-
-var _RecoveryInstanceID = &s_RecoveryInstanceID
-
-var _RecoveryInstanceIDs = &s_RecoveryInstanceIDs
-var _RecoveryInstanceIDs_member = &s_RecoveryInstanceIDs_member
-
-var RecoveryInstanceProperties = &sRecoveryInstanceProperties
-var RecoveryInstanceProperties_lastUpdatedDateTime = &sRecoveryInstanceProperties_lastUpdatedDateTime
-var RecoveryInstanceProperties_identificationHints = &sRecoveryInstanceProperties_identificationHints
-var RecoveryInstanceProperties_networkInterfaces = &sRecoveryInstanceProperties_networkInterfaces
-var RecoveryInstanceProperties_disks = &sRecoveryInstanceProperties_disks
-var RecoveryInstanceProperties_cpus = &sRecoveryInstanceProperties_cpus
-var RecoveryInstanceProperties_ramBytes = &sRecoveryInstanceProperties_ramBytes
-var RecoveryInstanceProperties_os = &sRecoveryInstanceProperties_os
-
-var _RecoveryInstancesForTerminationRequest = &s_RecoveryInstancesForTerminationRequest
-var _RecoveryInstancesForTerminationRequest_member = &s_RecoveryInstancesForTerminationRequest_member
-
-var RecoveryLifeCycle = &sRecoveryLifeCycle
-var RecoveryLifeCycle_apiCallDateTime = &sRecoveryLifeCycle_apiCallDateTime
-var RecoveryLifeCycle_jobID = &sRecoveryLifeCycle_jobID
-var RecoveryLifeCycle_lastRecoveryResult = &sRecoveryLifeCycle_lastRecoveryResult
-
-var _RecoveryMode = &s_RecoveryMode
-
-var RecoveryPlan = &sRecoveryPlan
-var RecoveryPlan_recoveryPlanArn = &sRecoveryPlan_recoveryPlanArn
-var RecoveryPlan_name = &sRecoveryPlan_name
-var RecoveryPlan_description = &sRecoveryPlan_description
-var RecoveryPlan_status = &sRecoveryPlan_status
-var RecoveryPlan_createdAt = &sRecoveryPlan_createdAt
-var RecoveryPlan_updatedAt = &sRecoveryPlan_updatedAt
-var RecoveryPlan_tags = &sRecoveryPlan_tags
-
-var _RecoveryPlanDescription = &s_RecoveryPlanDescription
-
-var RecoveryPlanExecution = &sRecoveryPlanExecution
-var RecoveryPlanExecution_recoveryPlanExecutionArn = &sRecoveryPlanExecution_recoveryPlanExecutionArn
-var RecoveryPlanExecution_recoveryPlanArn = &sRecoveryPlanExecution_recoveryPlanArn
-var RecoveryPlanExecution_mode = &sRecoveryPlanExecution_mode
-var RecoveryPlanExecution_status = &sRecoveryPlanExecution_status
-var RecoveryPlanExecution_startedAt = &sRecoveryPlanExecution_startedAt
-var RecoveryPlanExecution_completedAt = &sRecoveryPlanExecution_completedAt
-var RecoveryPlanExecution_errorDetail = &sRecoveryPlanExecution_errorDetail
-var RecoveryPlanExecution_tags = &sRecoveryPlanExecution_tags
-
-var _RecoveryPlanExecutionMode = &s_RecoveryPlanExecutionMode
-
-var RecoveryPlanExecutionServer = &sRecoveryPlanExecutionServer
-var RecoveryPlanExecutionServer_serverArn = &sRecoveryPlanExecutionServer_serverArn
-var RecoveryPlanExecutionServer_impactLevel = &sRecoveryPlanExecutionServer_impactLevel
-var RecoveryPlanExecutionServer_jobID = &sRecoveryPlanExecutionServer_jobID
-
-var _RecoveryPlanExecutionServers = &s_RecoveryPlanExecutionServers
-var _RecoveryPlanExecutionServers_member = &s_RecoveryPlanExecutionServers_member
-
-var RecoveryPlanExecutionSourceServer = &sRecoveryPlanExecutionSourceServer
-var RecoveryPlanExecutionSourceServer_sourceServerID = &sRecoveryPlanExecutionSourceServer_sourceServerID
-var RecoveryPlanExecutionSourceServer_recoverySnapshotID = &sRecoveryPlanExecutionSourceServer_recoverySnapshotID
-
-var _RecoveryPlanExecutionSourceServerList = &s_RecoveryPlanExecutionSourceServerList
-var _RecoveryPlanExecutionSourceServerList_member = &s_RecoveryPlanExecutionSourceServerList_member
-
-var _RecoveryPlanExecutionStatus = &s_RecoveryPlanExecutionStatus
-
-var RecoveryPlanExecutionStep = &sRecoveryPlanExecutionStep
-var RecoveryPlanExecutionStep_recoveryPlanExecutionStepArn = &sRecoveryPlanExecutionStep_recoveryPlanExecutionStepArn
-var RecoveryPlanExecutionStep_stepIndex = &sRecoveryPlanExecutionStep_stepIndex
-var RecoveryPlanExecutionStep_status = &sRecoveryPlanExecutionStep_status
-var RecoveryPlanExecutionStep_stepName = &sRecoveryPlanExecutionStep_stepName
-var RecoveryPlanExecutionStep_configuration = &sRecoveryPlanExecutionStep_configuration
-var RecoveryPlanExecutionStep_errorDetail = &sRecoveryPlanExecutionStep_errorDetail
-var RecoveryPlanExecutionStep_attempt = &sRecoveryPlanExecutionStep_attempt
-var RecoveryPlanExecutionStep_createdAt = &sRecoveryPlanExecutionStep_createdAt
-var RecoveryPlanExecutionStep_updatedAt = &sRecoveryPlanExecutionStep_updatedAt
-
-var RecoveryPlanExecutionStepConfiguration = &sRecoveryPlanExecutionStepConfiguration
-var RecoveryPlanExecutionStepConfiguration_executionServerStepConfiguration = &sRecoveryPlanExecutionStepConfiguration_executionServerStepConfiguration
-var RecoveryPlanExecutionStepConfiguration_waitStepConfiguration = &sRecoveryPlanExecutionStepConfiguration_waitStepConfiguration
-
-var _RecoveryPlanExecutionStepStatus = &s_RecoveryPlanExecutionStepStatus
-
-var RecoveryPlanExecutionStepSummary = &sRecoveryPlanExecutionStepSummary
-var RecoveryPlanExecutionStepSummary_recoveryPlanExecutionStepArn = &sRecoveryPlanExecutionStepSummary_recoveryPlanExecutionStepArn
-var RecoveryPlanExecutionStepSummary_stepName = &sRecoveryPlanExecutionStepSummary_stepName
-var RecoveryPlanExecutionStepSummary_stepIndex = &sRecoveryPlanExecutionStepSummary_stepIndex
-var RecoveryPlanExecutionStepSummary_status = &sRecoveryPlanExecutionStepSummary_status
-var RecoveryPlanExecutionStepSummary_configuration = &sRecoveryPlanExecutionStepSummary_configuration
-var RecoveryPlanExecutionStepSummary_errorDetail = &sRecoveryPlanExecutionStepSummary_errorDetail
-
-var _RecoveryPlanExecutionStepSummaryList = &s_RecoveryPlanExecutionStepSummaryList
-var _RecoveryPlanExecutionStepSummaryList_member = &s_RecoveryPlanExecutionStepSummaryList_member
-
-var RecoveryPlanExecutionSummary = &sRecoveryPlanExecutionSummary
-var RecoveryPlanExecutionSummary_recoveryPlanExecutionArn = &sRecoveryPlanExecutionSummary_recoveryPlanExecutionArn
-var RecoveryPlanExecutionSummary_recoveryPlanArn = &sRecoveryPlanExecutionSummary_recoveryPlanArn
-var RecoveryPlanExecutionSummary_mode = &sRecoveryPlanExecutionSummary_mode
-var RecoveryPlanExecutionSummary_status = &sRecoveryPlanExecutionSummary_status
-var RecoveryPlanExecutionSummary_startedAt = &sRecoveryPlanExecutionSummary_startedAt
-var RecoveryPlanExecutionSummary_errorDetail = &sRecoveryPlanExecutionSummary_errorDetail
-
-var _RecoveryPlanExecutionSummaryList = &s_RecoveryPlanExecutionSummaryList
-var _RecoveryPlanExecutionSummaryList_member = &s_RecoveryPlanExecutionSummaryList_member
-
-var _RecoveryPlanName = &s_RecoveryPlanName
-
-var RecoveryPlanServer = &sRecoveryPlanServer
-var RecoveryPlanServer_serverArn = &sRecoveryPlanServer_serverArn
-var RecoveryPlanServer_impactLevel = &sRecoveryPlanServer_impactLevel
-
-var _RecoveryPlanServerImpactLevel = &s_RecoveryPlanServerImpactLevel
-
-var _RecoveryPlanServers = &s_RecoveryPlanServers
-var _RecoveryPlanServers_member = &s_RecoveryPlanServers_member
-
-var _RecoveryPlanStatus = &s_RecoveryPlanStatus
-
-var RecoveryPlanStep = &sRecoveryPlanStep
-var RecoveryPlanStep_recoveryPlanStepArn = &sRecoveryPlanStep_recoveryPlanStepArn
-var RecoveryPlanStep_stepOrder = &sRecoveryPlanStep_stepOrder
-var RecoveryPlanStep_stepName = &sRecoveryPlanStep_stepName
-var RecoveryPlanStep_configuration = &sRecoveryPlanStep_configuration
-var RecoveryPlanStep_createdAt = &sRecoveryPlanStep_createdAt
-var RecoveryPlanStep_updatedAt = &sRecoveryPlanStep_updatedAt
-
-var _RecoveryPlanStepArnList = &s_RecoveryPlanStepArnList
-var _RecoveryPlanStepArnList_member = &s_RecoveryPlanStepArnList_member
-
-var RecoveryPlanStepConfiguration = &sRecoveryPlanStepConfiguration
-var RecoveryPlanStepConfiguration_serverStepConfiguration = &sRecoveryPlanStepConfiguration_serverStepConfiguration
-var RecoveryPlanStepConfiguration_waitStepConfiguration = &sRecoveryPlanStepConfiguration_waitStepConfiguration
-
-var _RecoveryPlanStepList = &s_RecoveryPlanStepList
-var _RecoveryPlanStepList_member = &s_RecoveryPlanStepList_member
-
-var _RecoveryPlanStepName = &s_RecoveryPlanStepName
-
-var _RecoveryPlanStepOrder = &s_RecoveryPlanStepOrder
-
-var RecoveryPlanSummary = &sRecoveryPlanSummary
-var RecoveryPlanSummary_recoveryPlanArn = &sRecoveryPlanSummary_recoveryPlanArn
-var RecoveryPlanSummary_name = &sRecoveryPlanSummary_name
-var RecoveryPlanSummary_status = &sRecoveryPlanSummary_status
-var RecoveryPlanSummary_createdAt = &sRecoveryPlanSummary_createdAt
-var RecoveryPlanSummary_updatedAt = &sRecoveryPlanSummary_updatedAt
-
-var _RecoveryPlanSummaryList = &s_RecoveryPlanSummaryList
-var _RecoveryPlanSummaryList_member = &s_RecoveryPlanSummaryList_member
-
-var _RecoveryResult = &s_RecoveryResult
-
-var RecoverySnapshot = &sRecoverySnapshot
-var RecoverySnapshot_snapshotID = &sRecoverySnapshot_snapshotID
-var RecoverySnapshot_sourceServerID = &sRecoverySnapshot_sourceServerID
-var RecoverySnapshot_expectedTimestamp = &sRecoverySnapshot_expectedTimestamp
-var RecoverySnapshot_timestamp = &sRecoverySnapshot_timestamp
-var RecoverySnapshot_ebsSnapshots = &sRecoverySnapshot_ebsSnapshots
-
-var _RecoverySnapshotID = &s_RecoverySnapshotID
-
-var _RecoverySnapshotsList = &s_RecoverySnapshotsList
-var _RecoverySnapshotsList_member = &s_RecoverySnapshotsList_member
-
-var _RecoverySnapshotsOrder = &s_RecoverySnapshotsOrder
-
-var _ReplicationConfigurationDataPlaneRouting = &s_ReplicationConfigurationDataPlaneRouting
-
-var _ReplicationConfigurationDefaultLargeStagingDiskType = &s_ReplicationConfigurationDefaultLargeStagingDiskType
-
-var _ReplicationConfigurationEbsEncryption = &s_ReplicationConfigurationEbsEncryption
-
-var ReplicationConfigurationReplicatedDisk = &sReplicationConfigurationReplicatedDisk
-var ReplicationConfigurationReplicatedDisk_deviceName = &sReplicationConfigurationReplicatedDisk_deviceName
-var ReplicationConfigurationReplicatedDisk_isBootDisk = &sReplicationConfigurationReplicatedDisk_isBootDisk
-var ReplicationConfigurationReplicatedDisk_stagingDiskType = &sReplicationConfigurationReplicatedDisk_stagingDiskType
-var ReplicationConfigurationReplicatedDisk_iops = &sReplicationConfigurationReplicatedDisk_iops
-var ReplicationConfigurationReplicatedDisk_throughput = &sReplicationConfigurationReplicatedDisk_throughput
-var ReplicationConfigurationReplicatedDisk_optimizedStagingDiskType = &sReplicationConfigurationReplicatedDisk_optimizedStagingDiskType
-
-var _ReplicationConfigurationReplicatedDisks = &s_ReplicationConfigurationReplicatedDisks
-var _ReplicationConfigurationReplicatedDisks_member = &s_ReplicationConfigurationReplicatedDisks_member
-
-var _ReplicationConfigurationReplicatedDiskStagingDiskType = &s_ReplicationConfigurationReplicatedDiskStagingDiskType
-
-var ReplicationConfigurationTemplate = &sReplicationConfigurationTemplate
-var ReplicationConfigurationTemplate_replicationConfigurationTemplateID = &sReplicationConfigurationTemplate_replicationConfigurationTemplateID
-var ReplicationConfigurationTemplate_arn = &sReplicationConfigurationTemplate_arn
-var ReplicationConfigurationTemplate_stagingAreaSubnetId = &sReplicationConfigurationTemplate_stagingAreaSubnetId
-var ReplicationConfigurationTemplate_associateDefaultSecurityGroup = &sReplicationConfigurationTemplate_associateDefaultSecurityGroup
-var ReplicationConfigurationTemplate_replicationServersSecurityGroupsIDs = &sReplicationConfigurationTemplate_replicationServersSecurityGroupsIDs
-var ReplicationConfigurationTemplate_replicationServerInstanceType = &sReplicationConfigurationTemplate_replicationServerInstanceType
-var ReplicationConfigurationTemplate_useDedicatedReplicationServer = &sReplicationConfigurationTemplate_useDedicatedReplicationServer
-var ReplicationConfigurationTemplate_defaultLargeStagingDiskType = &sReplicationConfigurationTemplate_defaultLargeStagingDiskType
-var ReplicationConfigurationTemplate_ebsEncryption = &sReplicationConfigurationTemplate_ebsEncryption
-var ReplicationConfigurationTemplate_ebsEncryptionKeyArn = &sReplicationConfigurationTemplate_ebsEncryptionKeyArn
-var ReplicationConfigurationTemplate_bandwidthThrottling = &sReplicationConfigurationTemplate_bandwidthThrottling
-var ReplicationConfigurationTemplate_dataPlaneRouting = &sReplicationConfigurationTemplate_dataPlaneRouting
-var ReplicationConfigurationTemplate_createPublicIP = &sReplicationConfigurationTemplate_createPublicIP
-var ReplicationConfigurationTemplate_stagingAreaTags = &sReplicationConfigurationTemplate_stagingAreaTags
-var ReplicationConfigurationTemplate_tags = &sReplicationConfigurationTemplate_tags
-var ReplicationConfigurationTemplate_pitPolicy = &sReplicationConfigurationTemplate_pitPolicy
-var ReplicationConfigurationTemplate_autoReplicateNewDisks = &sReplicationConfigurationTemplate_autoReplicateNewDisks
-var ReplicationConfigurationTemplate_internetProtocol = &sReplicationConfigurationTemplate_internetProtocol
-
-var _ReplicationConfigurationTemplateID = &s_ReplicationConfigurationTemplateID
-
-var _ReplicationConfigurationTemplateIDs = &s_ReplicationConfigurationTemplateIDs
-var _ReplicationConfigurationTemplateIDs_member = &s_ReplicationConfigurationTemplateIDs_member
-
-var _ReplicationConfigurationTemplates = &s_ReplicationConfigurationTemplates
-var _ReplicationConfigurationTemplates_member = &s_ReplicationConfigurationTemplates_member
-
-var _ReplicationDirection = &s_ReplicationDirection
-
-var _ReplicationServersSecurityGroupsIDs = &s_ReplicationServersSecurityGroupsIDs
-var _ReplicationServersSecurityGroupsIDs_member = &s_ReplicationServersSecurityGroupsIDs_member
-
-var _ReplicationStatus = &s_ReplicationStatus
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_code = &sResourceNotFoundException_code
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var _SecurityGroupID = &s_SecurityGroupID
-
-var _SensitiveBoundedString = &s_SensitiveBoundedString
-
-var ServerStepConfiguration = &sServerStepConfiguration
-var ServerStepConfiguration_servers = &sServerStepConfiguration_servers
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_code = &sServiceQuotaExceededException_code
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var _SmallBoundedString = &s_SmallBoundedString
-
-var SourceCloudProperties = &sSourceCloudProperties
-var SourceCloudProperties_originAccountID = &sSourceCloudProperties_originAccountID
-var SourceCloudProperties_originRegion = &sSourceCloudProperties_originRegion
-var SourceCloudProperties_originAvailabilityZone = &sSourceCloudProperties_originAvailabilityZone
-var SourceCloudProperties_sourceOutpostArn = &sSourceCloudProperties_sourceOutpostArn
-
-var SourceNetwork = &sSourceNetwork
-var SourceNetwork_sourceNetworkID = &sSourceNetwork_sourceNetworkID
-var SourceNetwork_sourceVpcID = &sSourceNetwork_sourceVpcID
-var SourceNetwork_arn = &sSourceNetwork_arn
-var SourceNetwork_tags = &sSourceNetwork_tags
-var SourceNetwork_replicationStatus = &sSourceNetwork_replicationStatus
-var SourceNetwork_replicationStatusDetails = &sSourceNetwork_replicationStatusDetails
-var SourceNetwork_cfnStackName = &sSourceNetwork_cfnStackName
-var SourceNetwork_sourceRegion = &sSourceNetwork_sourceRegion
-var SourceNetwork_sourceAccountID = &sSourceNetwork_sourceAccountID
-var SourceNetwork_lastRecovery = &sSourceNetwork_lastRecovery
-var SourceNetwork_launchedVpcID = &sSourceNetwork_launchedVpcID
-
-var SourceNetworkData = &sSourceNetworkData
-var SourceNetworkData_sourceNetworkID = &sSourceNetworkData_sourceNetworkID
-var SourceNetworkData_sourceVpc = &sSourceNetworkData_sourceVpc
-var SourceNetworkData_targetVpc = &sSourceNetworkData_targetVpc
-var SourceNetworkData_stackName = &sSourceNetworkData_stackName
-
-var _SourceNetworkID = &s_SourceNetworkID
-
-var _SourceNetworksList = &s_SourceNetworksList
-var _SourceNetworksList_member = &s_SourceNetworksList_member
-
-var SourceProperties = &sSourceProperties
-var SourceProperties_lastUpdatedDateTime = &sSourceProperties_lastUpdatedDateTime
-var SourceProperties_recommendedInstanceType = &sSourceProperties_recommendedInstanceType
-var SourceProperties_identificationHints = &sSourceProperties_identificationHints
-var SourceProperties_networkInterfaces = &sSourceProperties_networkInterfaces
-var SourceProperties_disks = &sSourceProperties_disks
-var SourceProperties_cpus = &sSourceProperties_cpus
-var SourceProperties_ramBytes = &sSourceProperties_ramBytes
-var SourceProperties_os = &sSourceProperties_os
-var SourceProperties_supportsNitroInstances = &sSourceProperties_supportsNitroInstances
-var SourceProperties_architecture = &sSourceProperties_architecture
-
-var SourceServer = &sSourceServer
-var SourceServer_sourceServerID = &sSourceServer_sourceServerID
-var SourceServer_arn = &sSourceServer_arn
-var SourceServer_tags = &sSourceServer_tags
-var SourceServer_recoveryInstanceId = &sSourceServer_recoveryInstanceId
-var SourceServer_lastLaunchResult = &sSourceServer_lastLaunchResult
-var SourceServer_dataReplicationInfo = &sSourceServer_dataReplicationInfo
-var SourceServer_lifeCycle = &sSourceServer_lifeCycle
-var SourceServer_sourceProperties = &sSourceServer_sourceProperties
-var SourceServer_stagingArea = &sSourceServer_stagingArea
-var SourceServer_sourceCloudProperties = &sSourceServer_sourceCloudProperties
-var SourceServer_replicationDirection = &sSourceServer_replicationDirection
-var SourceServer_reversedDirectionSourceServerArn = &sSourceServer_reversedDirectionSourceServerArn
-var SourceServer_sourceNetworkID = &sSourceServer_sourceNetworkID
-var SourceServer_agentVersion = &sSourceServer_agentVersion
-var SourceServer_multiAzEnabledType = &sSourceServer_multiAzEnabledType
-
-var _SourceServerArchitecture = &s_SourceServerArchitecture
-
-var _SourceServerARN = &s_SourceServerARN
-
-var _SourceServerID = &s_SourceServerID
-
-var _SourceServerIDs = &s_SourceServerIDs
-var _SourceServerIDs_member = &s_SourceServerIDs_member
-
-var _SourceServersList = &s_SourceServersList
-var _SourceServersList_member = &s_SourceServersList_member
-
-var _SsmDocumentName = &s_SsmDocumentName
-
-var StagingArea = &sStagingArea
-var StagingArea_status = &sStagingArea_status
-var StagingArea_stagingAccountID = &sStagingArea_stagingAccountID
-var StagingArea_stagingSourceServerArn = &sStagingArea_stagingSourceServerArn
-var StagingArea_errorMessage = &sStagingArea_errorMessage
-
-var StagingSourceServer = &sStagingSourceServer
-var StagingSourceServer_hostname = &sStagingSourceServer_hostname
-var StagingSourceServer_arn = &sStagingSourceServer_arn
-var StagingSourceServer_tags = &sStagingSourceServer_tags
-
-var _StagingSourceServersList = &s_StagingSourceServersList
-var _StagingSourceServersList_member = &s_StagingSourceServersList_member
-
-var _StartFailbackRequestRecoveryInstanceIDs = &s_StartFailbackRequestRecoveryInstanceIDs
-var _StartFailbackRequestRecoveryInstanceIDs_member = &s_StartFailbackRequestRecoveryInstanceIDs_member
-
-var StartRecoveryRequestSourceServer = &sStartRecoveryRequestSourceServer
-var StartRecoveryRequestSourceServer_sourceServerID = &sStartRecoveryRequestSourceServer_sourceServerID
-var StartRecoveryRequestSourceServer_recoverySnapshotID = &sStartRecoveryRequestSourceServer_recoverySnapshotID
-
-var _StartRecoveryRequestSourceServers = &s_StartRecoveryRequestSourceServers
-var _StartRecoveryRequestSourceServers_member = &s_StartRecoveryRequestSourceServers_member
-
-var _StartSourceNetworkRecoveryRequestNetworkEntries = &s_StartSourceNetworkRecoveryRequestNetworkEntries
-var _StartSourceNetworkRecoveryRequestNetworkEntries_member = &s_StartSourceNetworkRecoveryRequestNetworkEntries_member
-
-var StartSourceNetworkRecoveryRequestNetworkEntry = &sStartSourceNetworkRecoveryRequestNetworkEntry
-var StartSourceNetworkRecoveryRequestNetworkEntry_sourceNetworkID = &sStartSourceNetworkRecoveryRequestNetworkEntry_sourceNetworkID
-var StartSourceNetworkRecoveryRequestNetworkEntry_cfnStackName = &sStartSourceNetworkRecoveryRequestNetworkEntry_cfnStackName
-
-var _StrictDRSARN = &s_StrictDRSARN
-
-var _StrictlyPositiveInteger = &s_StrictlyPositiveInteger
-
-var _SubnetID = &s_SubnetID
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagsMap = &s_TagsMap
-var _TagsMap_key = &s_TagsMap_key
-var _TagsMap_value = &s_TagsMap_value
-
-var _TagValue = &s_TagValue
-
-var _TargetInstanceTypeRightSizingMethod = &s_TargetInstanceTypeRightSizingMethod
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var UninitializedAccountException = &sUninitializedAccountException
-var UninitializedAccountException_message = &sUninitializedAccountException_message
-var UninitializedAccountException_code = &sUninitializedAccountException_code
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_code = &sValidationException_code
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var _ValidationExceptionReason = &s_ValidationExceptionReason
-
-var _VolumeStatus = &s_VolumeStatus
-
-var _VolumeToConversionMap = &s_VolumeToConversionMap
-var _VolumeToConversionMap_key = &s_VolumeToConversionMap_key
-var _VolumeToConversionMap_value = &s_VolumeToConversionMap_value
-
-var _VolumeToProductCodes = &s_VolumeToProductCodes
-var _VolumeToProductCodes_key = &s_VolumeToProductCodes_key
-var _VolumeToProductCodes_value = &s_VolumeToProductCodes_value
-
-var _VolumeToSizeMap = &s_VolumeToSizeMap
-var _VolumeToSizeMap_key = &s_VolumeToSizeMap_key
-var _VolumeToSizeMap_value = &s_VolumeToSizeMap_value
-
-var _VpcID = &s_VpcID
-
-var _WaitDurationMinutes = &s_WaitDurationMinutes
-
-var WaitStepConfiguration = &sWaitStepConfiguration
-var WaitStepConfiguration_waitDurationMinutes = &sWaitStepConfiguration_waitDurationMinutes
-
-var AssociateSourceNetworkStackRequest = &sAssociateSourceNetworkStackRequest
-var AssociateSourceNetworkStackRequest_sourceNetworkID = &sAssociateSourceNetworkStackRequest_sourceNetworkID
-var AssociateSourceNetworkStackRequest_cfnStackName = &sAssociateSourceNetworkStackRequest_cfnStackName
-
-var AssociateSourceNetworkStackResponse = &sAssociateSourceNetworkStackResponse
-var AssociateSourceNetworkStackResponse_job = &sAssociateSourceNetworkStackResponse_job
-
-var CancelRecoveryPlanExecutionRequest = &sCancelRecoveryPlanExecutionRequest
-var CancelRecoveryPlanExecutionRequest_recoveryPlanExecutionArn = &sCancelRecoveryPlanExecutionRequest_recoveryPlanExecutionArn
-
-var CancelRecoveryPlanExecutionResponse = &sCancelRecoveryPlanExecutionResponse
-var CancelRecoveryPlanExecutionResponse_recoveryPlanExecution = &sCancelRecoveryPlanExecutionResponse_recoveryPlanExecution
-
-var CreateExtendedSourceServerRequest = &sCreateExtendedSourceServerRequest
-var CreateExtendedSourceServerRequest_sourceServerArn = &sCreateExtendedSourceServerRequest_sourceServerArn
-var CreateExtendedSourceServerRequest_tags = &sCreateExtendedSourceServerRequest_tags
-
-var CreateExtendedSourceServerResponse = &sCreateExtendedSourceServerResponse
-var CreateExtendedSourceServerResponse_sourceServer = &sCreateExtendedSourceServerResponse_sourceServer
-
-var CreateLaunchConfigurationTemplateRequest = &sCreateLaunchConfigurationTemplateRequest
-var CreateLaunchConfigurationTemplateRequest_tags = &sCreateLaunchConfigurationTemplateRequest_tags
-var CreateLaunchConfigurationTemplateRequest_launchDisposition = &sCreateLaunchConfigurationTemplateRequest_launchDisposition
-var CreateLaunchConfigurationTemplateRequest_targetInstanceTypeRightSizingMethod = &sCreateLaunchConfigurationTemplateRequest_targetInstanceTypeRightSizingMethod
-var CreateLaunchConfigurationTemplateRequest_copyPrivateIp = &sCreateLaunchConfigurationTemplateRequest_copyPrivateIp
-var CreateLaunchConfigurationTemplateRequest_copyTags = &sCreateLaunchConfigurationTemplateRequest_copyTags
-var CreateLaunchConfigurationTemplateRequest_licensing = &sCreateLaunchConfigurationTemplateRequest_licensing
-var CreateLaunchConfigurationTemplateRequest_exportBucketArn = &sCreateLaunchConfigurationTemplateRequest_exportBucketArn
-var CreateLaunchConfigurationTemplateRequest_postLaunchEnabled = &sCreateLaunchConfigurationTemplateRequest_postLaunchEnabled
-var CreateLaunchConfigurationTemplateRequest_launchIntoSourceInstance = &sCreateLaunchConfigurationTemplateRequest_launchIntoSourceInstance
-var CreateLaunchConfigurationTemplateRequest_recoveryMode = &sCreateLaunchConfigurationTemplateRequest_recoveryMode
-
-var CreateLaunchConfigurationTemplateResponse = &sCreateLaunchConfigurationTemplateResponse
-var CreateLaunchConfigurationTemplateResponse_launchConfigurationTemplate = &sCreateLaunchConfigurationTemplateResponse_launchConfigurationTemplate
-
-var CreateRecoveryPlanRequest = &sCreateRecoveryPlanRequest
-var CreateRecoveryPlanRequest_name = &sCreateRecoveryPlanRequest_name
-var CreateRecoveryPlanRequest_description = &sCreateRecoveryPlanRequest_description
-var CreateRecoveryPlanRequest_clientToken = &sCreateRecoveryPlanRequest_clientToken
-var CreateRecoveryPlanRequest_tags = &sCreateRecoveryPlanRequest_tags
-
-var CreateRecoveryPlanResponse = &sCreateRecoveryPlanResponse
-var CreateRecoveryPlanResponse_recoveryPlan = &sCreateRecoveryPlanResponse_recoveryPlan
-
-var CreateRecoveryPlanStepRequest = &sCreateRecoveryPlanStepRequest
-var CreateRecoveryPlanStepRequest_recoveryPlanArn = &sCreateRecoveryPlanStepRequest_recoveryPlanArn
-var CreateRecoveryPlanStepRequest_stepName = &sCreateRecoveryPlanStepRequest_stepName
-var CreateRecoveryPlanStepRequest_stepOrder = &sCreateRecoveryPlanStepRequest_stepOrder
-var CreateRecoveryPlanStepRequest_configuration = &sCreateRecoveryPlanStepRequest_configuration
-var CreateRecoveryPlanStepRequest_clientToken = &sCreateRecoveryPlanStepRequest_clientToken
-
-var CreateRecoveryPlanStepResponse = &sCreateRecoveryPlanStepResponse
-var CreateRecoveryPlanStepResponse_recoveryPlanStep = &sCreateRecoveryPlanStepResponse_recoveryPlanStep
-
-var CreateReplicationConfigurationTemplateRequest = &sCreateReplicationConfigurationTemplateRequest
-var CreateReplicationConfigurationTemplateRequest_stagingAreaSubnetId = &sCreateReplicationConfigurationTemplateRequest_stagingAreaSubnetId
-var CreateReplicationConfigurationTemplateRequest_associateDefaultSecurityGroup = &sCreateReplicationConfigurationTemplateRequest_associateDefaultSecurityGroup
-var CreateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs = &sCreateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs
-var CreateReplicationConfigurationTemplateRequest_replicationServerInstanceType = &sCreateReplicationConfigurationTemplateRequest_replicationServerInstanceType
-var CreateReplicationConfigurationTemplateRequest_useDedicatedReplicationServer = &sCreateReplicationConfigurationTemplateRequest_useDedicatedReplicationServer
-var CreateReplicationConfigurationTemplateRequest_defaultLargeStagingDiskType = &sCreateReplicationConfigurationTemplateRequest_defaultLargeStagingDiskType
-var CreateReplicationConfigurationTemplateRequest_ebsEncryption = &sCreateReplicationConfigurationTemplateRequest_ebsEncryption
-var CreateReplicationConfigurationTemplateRequest_ebsEncryptionKeyArn = &sCreateReplicationConfigurationTemplateRequest_ebsEncryptionKeyArn
-var CreateReplicationConfigurationTemplateRequest_bandwidthThrottling = &sCreateReplicationConfigurationTemplateRequest_bandwidthThrottling
-var CreateReplicationConfigurationTemplateRequest_dataPlaneRouting = &sCreateReplicationConfigurationTemplateRequest_dataPlaneRouting
-var CreateReplicationConfigurationTemplateRequest_createPublicIP = &sCreateReplicationConfigurationTemplateRequest_createPublicIP
-var CreateReplicationConfigurationTemplateRequest_stagingAreaTags = &sCreateReplicationConfigurationTemplateRequest_stagingAreaTags
-var CreateReplicationConfigurationTemplateRequest_pitPolicy = &sCreateReplicationConfigurationTemplateRequest_pitPolicy
-var CreateReplicationConfigurationTemplateRequest_tags = &sCreateReplicationConfigurationTemplateRequest_tags
-var CreateReplicationConfigurationTemplateRequest_autoReplicateNewDisks = &sCreateReplicationConfigurationTemplateRequest_autoReplicateNewDisks
-var CreateReplicationConfigurationTemplateRequest_internetProtocol = &sCreateReplicationConfigurationTemplateRequest_internetProtocol
-
-var CreateSourceNetworkRequest = &sCreateSourceNetworkRequest
-var CreateSourceNetworkRequest_vpcID = &sCreateSourceNetworkRequest_vpcID
-var CreateSourceNetworkRequest_originAccountID = &sCreateSourceNetworkRequest_originAccountID
-var CreateSourceNetworkRequest_originRegion = &sCreateSourceNetworkRequest_originRegion
-var CreateSourceNetworkRequest_tags = &sCreateSourceNetworkRequest_tags
-
-var CreateSourceNetworkResponse = &sCreateSourceNetworkResponse
-var CreateSourceNetworkResponse_sourceNetworkID = &sCreateSourceNetworkResponse_sourceNetworkID
-
-var DeleteJobRequest = &sDeleteJobRequest
-var DeleteJobRequest_jobID = &sDeleteJobRequest_jobID
-
-var DeleteJobResponse = &sDeleteJobResponse
-
-var DeleteLaunchActionRequest = &sDeleteLaunchActionRequest
-var DeleteLaunchActionRequest_resourceId = &sDeleteLaunchActionRequest_resourceId
-var DeleteLaunchActionRequest_actionId = &sDeleteLaunchActionRequest_actionId
-
-var DeleteLaunchActionResponse = &sDeleteLaunchActionResponse
-
-var DeleteLaunchConfigurationTemplateRequest = &sDeleteLaunchConfigurationTemplateRequest
-var DeleteLaunchConfigurationTemplateRequest_launchConfigurationTemplateID = &sDeleteLaunchConfigurationTemplateRequest_launchConfigurationTemplateID
-
-var DeleteLaunchConfigurationTemplateResponse = &sDeleteLaunchConfigurationTemplateResponse
-
-var DeleteRecoveryInstanceRequest = &sDeleteRecoveryInstanceRequest
-var DeleteRecoveryInstanceRequest_recoveryInstanceID = &sDeleteRecoveryInstanceRequest_recoveryInstanceID
-
-var DeleteRecoveryPlanExecutionRequest = &sDeleteRecoveryPlanExecutionRequest
-var DeleteRecoveryPlanExecutionRequest_recoveryPlanExecutionArn = &sDeleteRecoveryPlanExecutionRequest_recoveryPlanExecutionArn
-
-var DeleteRecoveryPlanExecutionResponse = &sDeleteRecoveryPlanExecutionResponse
-var DeleteRecoveryPlanExecutionResponse_recoveryPlanExecutionArn = &sDeleteRecoveryPlanExecutionResponse_recoveryPlanExecutionArn
-
-var DeleteRecoveryPlanRequest = &sDeleteRecoveryPlanRequest
-var DeleteRecoveryPlanRequest_recoveryPlanArn = &sDeleteRecoveryPlanRequest_recoveryPlanArn
-
-var DeleteRecoveryPlanResponse = &sDeleteRecoveryPlanResponse
-var DeleteRecoveryPlanResponse_recoveryPlanArn = &sDeleteRecoveryPlanResponse_recoveryPlanArn
-
-var DeleteRecoveryPlanStepRequest = &sDeleteRecoveryPlanStepRequest
-var DeleteRecoveryPlanStepRequest_recoveryPlanStepArn = &sDeleteRecoveryPlanStepRequest_recoveryPlanStepArn
-
-var DeleteRecoveryPlanStepResponse = &sDeleteRecoveryPlanStepResponse
-var DeleteRecoveryPlanStepResponse_recoveryPlanStepArn = &sDeleteRecoveryPlanStepResponse_recoveryPlanStepArn
-
-var DeleteReplicationConfigurationTemplateRequest = &sDeleteReplicationConfigurationTemplateRequest
-var DeleteReplicationConfigurationTemplateRequest_replicationConfigurationTemplateID = &sDeleteReplicationConfigurationTemplateRequest_replicationConfigurationTemplateID
-
-var DeleteReplicationConfigurationTemplateResponse = &sDeleteReplicationConfigurationTemplateResponse
-
-var DeleteSourceNetworkRequest = &sDeleteSourceNetworkRequest
-var DeleteSourceNetworkRequest_sourceNetworkID = &sDeleteSourceNetworkRequest_sourceNetworkID
-
-var DeleteSourceNetworkResponse = &sDeleteSourceNetworkResponse
-
-var DeleteSourceServerRequest = &sDeleteSourceServerRequest
-var DeleteSourceServerRequest_sourceServerID = &sDeleteSourceServerRequest_sourceServerID
-
-var DeleteSourceServerResponse = &sDeleteSourceServerResponse
-
-var DescribeJobLogItemsRequest = &sDescribeJobLogItemsRequest
-var DescribeJobLogItemsRequest_jobID = &sDescribeJobLogItemsRequest_jobID
-var DescribeJobLogItemsRequest_maxResults = &sDescribeJobLogItemsRequest_maxResults
-var DescribeJobLogItemsRequest_nextToken = &sDescribeJobLogItemsRequest_nextToken
-
-var DescribeJobLogItemsResponse = &sDescribeJobLogItemsResponse
-var DescribeJobLogItemsResponse_items = &sDescribeJobLogItemsResponse_items
-var DescribeJobLogItemsResponse_nextToken = &sDescribeJobLogItemsResponse_nextToken
-
-var DescribeJobsRequest = &sDescribeJobsRequest
-var DescribeJobsRequest_filters = &sDescribeJobsRequest_filters
-var DescribeJobsRequest_maxResults = &sDescribeJobsRequest_maxResults
-var DescribeJobsRequest_nextToken = &sDescribeJobsRequest_nextToken
-
-var DescribeJobsResponse = &sDescribeJobsResponse
-var DescribeJobsResponse_items = &sDescribeJobsResponse_items
-var DescribeJobsResponse_nextToken = &sDescribeJobsResponse_nextToken
-
-var DescribeLaunchConfigurationTemplatesRequest = &sDescribeLaunchConfigurationTemplatesRequest
-var DescribeLaunchConfigurationTemplatesRequest_launchConfigurationTemplateIDs = &sDescribeLaunchConfigurationTemplatesRequest_launchConfigurationTemplateIDs
-var DescribeLaunchConfigurationTemplatesRequest_maxResults = &sDescribeLaunchConfigurationTemplatesRequest_maxResults
-var DescribeLaunchConfigurationTemplatesRequest_nextToken = &sDescribeLaunchConfigurationTemplatesRequest_nextToken
-
-var DescribeLaunchConfigurationTemplatesResponse = &sDescribeLaunchConfigurationTemplatesResponse
-var DescribeLaunchConfigurationTemplatesResponse_items = &sDescribeLaunchConfigurationTemplatesResponse_items
-var DescribeLaunchConfigurationTemplatesResponse_nextToken = &sDescribeLaunchConfigurationTemplatesResponse_nextToken
-
-var DescribeRecoveryInstancesRequest = &sDescribeRecoveryInstancesRequest
-var DescribeRecoveryInstancesRequest_filters = &sDescribeRecoveryInstancesRequest_filters
-var DescribeRecoveryInstancesRequest_maxResults = &sDescribeRecoveryInstancesRequest_maxResults
-var DescribeRecoveryInstancesRequest_nextToken = &sDescribeRecoveryInstancesRequest_nextToken
-
-var DescribeRecoveryInstancesResponse = &sDescribeRecoveryInstancesResponse
-var DescribeRecoveryInstancesResponse_nextToken = &sDescribeRecoveryInstancesResponse_nextToken
-var DescribeRecoveryInstancesResponse_items = &sDescribeRecoveryInstancesResponse_items
-
-var DescribeRecoverySnapshotsRequest = &sDescribeRecoverySnapshotsRequest
-var DescribeRecoverySnapshotsRequest_sourceServerID = &sDescribeRecoverySnapshotsRequest_sourceServerID
-var DescribeRecoverySnapshotsRequest_filters = &sDescribeRecoverySnapshotsRequest_filters
-var DescribeRecoverySnapshotsRequest_order = &sDescribeRecoverySnapshotsRequest_order
-var DescribeRecoverySnapshotsRequest_maxResults = &sDescribeRecoverySnapshotsRequest_maxResults
-var DescribeRecoverySnapshotsRequest_nextToken = &sDescribeRecoverySnapshotsRequest_nextToken
-
-var DescribeRecoverySnapshotsResponse = &sDescribeRecoverySnapshotsResponse
-var DescribeRecoverySnapshotsResponse_items = &sDescribeRecoverySnapshotsResponse_items
-var DescribeRecoverySnapshotsResponse_nextToken = &sDescribeRecoverySnapshotsResponse_nextToken
-
-var DescribeReplicationConfigurationTemplatesRequest = &sDescribeReplicationConfigurationTemplatesRequest
-var DescribeReplicationConfigurationTemplatesRequest_replicationConfigurationTemplateIDs = &sDescribeReplicationConfigurationTemplatesRequest_replicationConfigurationTemplateIDs
-var DescribeReplicationConfigurationTemplatesRequest_maxResults = &sDescribeReplicationConfigurationTemplatesRequest_maxResults
-var DescribeReplicationConfigurationTemplatesRequest_nextToken = &sDescribeReplicationConfigurationTemplatesRequest_nextToken
-
-var DescribeReplicationConfigurationTemplatesResponse = &sDescribeReplicationConfigurationTemplatesResponse
-var DescribeReplicationConfigurationTemplatesResponse_items = &sDescribeReplicationConfigurationTemplatesResponse_items
-var DescribeReplicationConfigurationTemplatesResponse_nextToken = &sDescribeReplicationConfigurationTemplatesResponse_nextToken
-
-var DescribeSourceNetworksRequest = &sDescribeSourceNetworksRequest
-var DescribeSourceNetworksRequest_filters = &sDescribeSourceNetworksRequest_filters
-var DescribeSourceNetworksRequest_maxResults = &sDescribeSourceNetworksRequest_maxResults
-var DescribeSourceNetworksRequest_nextToken = &sDescribeSourceNetworksRequest_nextToken
-
-var DescribeSourceNetworksResponse = &sDescribeSourceNetworksResponse
-var DescribeSourceNetworksResponse_items = &sDescribeSourceNetworksResponse_items
-var DescribeSourceNetworksResponse_nextToken = &sDescribeSourceNetworksResponse_nextToken
-
-var DescribeSourceServersRequest = &sDescribeSourceServersRequest
-var DescribeSourceServersRequest_filters = &sDescribeSourceServersRequest_filters
-var DescribeSourceServersRequest_maxResults = &sDescribeSourceServersRequest_maxResults
-var DescribeSourceServersRequest_nextToken = &sDescribeSourceServersRequest_nextToken
-
-var DescribeSourceServersResponse = &sDescribeSourceServersResponse
-var DescribeSourceServersResponse_items = &sDescribeSourceServersResponse_items
-var DescribeSourceServersResponse_nextToken = &sDescribeSourceServersResponse_nextToken
-
-var DisconnectRecoveryInstanceRequest = &sDisconnectRecoveryInstanceRequest
-var DisconnectRecoveryInstanceRequest_recoveryInstanceID = &sDisconnectRecoveryInstanceRequest_recoveryInstanceID
-
-var DisconnectSourceServerRequest = &sDisconnectSourceServerRequest
-var DisconnectSourceServerRequest_sourceServerID = &sDisconnectSourceServerRequest_sourceServerID
-
-var ExportSourceNetworkCfnTemplateRequest = &sExportSourceNetworkCfnTemplateRequest
-var ExportSourceNetworkCfnTemplateRequest_sourceNetworkID = &sExportSourceNetworkCfnTemplateRequest_sourceNetworkID
-
-var ExportSourceNetworkCfnTemplateResponse = &sExportSourceNetworkCfnTemplateResponse
-var ExportSourceNetworkCfnTemplateResponse_s3DestinationUrl = &sExportSourceNetworkCfnTemplateResponse_s3DestinationUrl
-
-var GetFailbackReplicationConfigurationRequest = &sGetFailbackReplicationConfigurationRequest
-var GetFailbackReplicationConfigurationRequest_recoveryInstanceID = &sGetFailbackReplicationConfigurationRequest_recoveryInstanceID
-
-var GetFailbackReplicationConfigurationResponse = &sGetFailbackReplicationConfigurationResponse
-var GetFailbackReplicationConfigurationResponse_recoveryInstanceID = &sGetFailbackReplicationConfigurationResponse_recoveryInstanceID
-var GetFailbackReplicationConfigurationResponse_name = &sGetFailbackReplicationConfigurationResponse_name
-var GetFailbackReplicationConfigurationResponse_bandwidthThrottling = &sGetFailbackReplicationConfigurationResponse_bandwidthThrottling
-var GetFailbackReplicationConfigurationResponse_usePrivateIP = &sGetFailbackReplicationConfigurationResponse_usePrivateIP
-var GetFailbackReplicationConfigurationResponse_internetProtocol = &sGetFailbackReplicationConfigurationResponse_internetProtocol
-
-var GetLaunchConfigurationRequest = &sGetLaunchConfigurationRequest
-var GetLaunchConfigurationRequest_sourceServerID = &sGetLaunchConfigurationRequest_sourceServerID
-
-var LaunchConfiguration = &sLaunchConfiguration
-var LaunchConfiguration_sourceServerID = &sLaunchConfiguration_sourceServerID
-var LaunchConfiguration_name = &sLaunchConfiguration_name
-var LaunchConfiguration_ec2LaunchTemplateID = &sLaunchConfiguration_ec2LaunchTemplateID
-var LaunchConfiguration_launchDisposition = &sLaunchConfiguration_launchDisposition
-var LaunchConfiguration_targetInstanceTypeRightSizingMethod = &sLaunchConfiguration_targetInstanceTypeRightSizingMethod
-var LaunchConfiguration_copyPrivateIp = &sLaunchConfiguration_copyPrivateIp
-var LaunchConfiguration_copyTags = &sLaunchConfiguration_copyTags
-var LaunchConfiguration_licensing = &sLaunchConfiguration_licensing
-var LaunchConfiguration_postLaunchEnabled = &sLaunchConfiguration_postLaunchEnabled
-var LaunchConfiguration_launchIntoInstanceProperties = &sLaunchConfiguration_launchIntoInstanceProperties
-var LaunchConfiguration_recoveryMode = &sLaunchConfiguration_recoveryMode
-
-var GetRecoveryPlanExecutionRequest = &sGetRecoveryPlanExecutionRequest
-var GetRecoveryPlanExecutionRequest_recoveryPlanExecutionArn = &sGetRecoveryPlanExecutionRequest_recoveryPlanExecutionArn
-
-var GetRecoveryPlanExecutionResponse = &sGetRecoveryPlanExecutionResponse
-var GetRecoveryPlanExecutionResponse_recoveryPlanExecution = &sGetRecoveryPlanExecutionResponse_recoveryPlanExecution
-
-var GetRecoveryPlanExecutionStepRequest = &sGetRecoveryPlanExecutionStepRequest
-var GetRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn = &sGetRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn
-
-var GetRecoveryPlanExecutionStepResponse = &sGetRecoveryPlanExecutionStepResponse
-var GetRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep = &sGetRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep
-
-var GetRecoveryPlanRequest = &sGetRecoveryPlanRequest
-var GetRecoveryPlanRequest_recoveryPlanArn = &sGetRecoveryPlanRequest_recoveryPlanArn
-
-var GetRecoveryPlanResponse = &sGetRecoveryPlanResponse
-var GetRecoveryPlanResponse_recoveryPlan = &sGetRecoveryPlanResponse_recoveryPlan
-
-var GetRecoveryPlanStepRequest = &sGetRecoveryPlanStepRequest
-var GetRecoveryPlanStepRequest_recoveryPlanStepArn = &sGetRecoveryPlanStepRequest_recoveryPlanStepArn
-
-var GetRecoveryPlanStepResponse = &sGetRecoveryPlanStepResponse
-var GetRecoveryPlanStepResponse_recoveryPlanStep = &sGetRecoveryPlanStepResponse_recoveryPlanStep
-
-var GetReplicationConfigurationRequest = &sGetReplicationConfigurationRequest
-var GetReplicationConfigurationRequest_sourceServerID = &sGetReplicationConfigurationRequest_sourceServerID
-
-var ReplicationConfiguration = &sReplicationConfiguration
-var ReplicationConfiguration_sourceServerID = &sReplicationConfiguration_sourceServerID
-var ReplicationConfiguration_name = &sReplicationConfiguration_name
-var ReplicationConfiguration_stagingAreaSubnetId = &sReplicationConfiguration_stagingAreaSubnetId
-var ReplicationConfiguration_associateDefaultSecurityGroup = &sReplicationConfiguration_associateDefaultSecurityGroup
-var ReplicationConfiguration_replicationServersSecurityGroupsIDs = &sReplicationConfiguration_replicationServersSecurityGroupsIDs
-var ReplicationConfiguration_replicationServerInstanceType = &sReplicationConfiguration_replicationServerInstanceType
-var ReplicationConfiguration_useDedicatedReplicationServer = &sReplicationConfiguration_useDedicatedReplicationServer
-var ReplicationConfiguration_defaultLargeStagingDiskType = &sReplicationConfiguration_defaultLargeStagingDiskType
-var ReplicationConfiguration_replicatedDisks = &sReplicationConfiguration_replicatedDisks
-var ReplicationConfiguration_ebsEncryption = &sReplicationConfiguration_ebsEncryption
-var ReplicationConfiguration_ebsEncryptionKeyArn = &sReplicationConfiguration_ebsEncryptionKeyArn
-var ReplicationConfiguration_bandwidthThrottling = &sReplicationConfiguration_bandwidthThrottling
-var ReplicationConfiguration_dataPlaneRouting = &sReplicationConfiguration_dataPlaneRouting
-var ReplicationConfiguration_createPublicIP = &sReplicationConfiguration_createPublicIP
-var ReplicationConfiguration_stagingAreaTags = &sReplicationConfiguration_stagingAreaTags
-var ReplicationConfiguration_pitPolicy = &sReplicationConfiguration_pitPolicy
-var ReplicationConfiguration_autoReplicateNewDisks = &sReplicationConfiguration_autoReplicateNewDisks
-var ReplicationConfiguration_internetProtocol = &sReplicationConfiguration_internetProtocol
-
-var InitializeServiceRequest = &sInitializeServiceRequest
-
-var InitializeServiceResponse = &sInitializeServiceResponse
-
-var ListExtensibleSourceServersRequest = &sListExtensibleSourceServersRequest
-var ListExtensibleSourceServersRequest_stagingAccountID = &sListExtensibleSourceServersRequest_stagingAccountID
-var ListExtensibleSourceServersRequest_maxResults = &sListExtensibleSourceServersRequest_maxResults
-var ListExtensibleSourceServersRequest_nextToken = &sListExtensibleSourceServersRequest_nextToken
-
-var ListExtensibleSourceServersResponse = &sListExtensibleSourceServersResponse
-var ListExtensibleSourceServersResponse_items = &sListExtensibleSourceServersResponse_items
-var ListExtensibleSourceServersResponse_nextToken = &sListExtensibleSourceServersResponse_nextToken
-
-var ListLaunchActionsRequest = &sListLaunchActionsRequest
-var ListLaunchActionsRequest_resourceId = &sListLaunchActionsRequest_resourceId
-var ListLaunchActionsRequest_filters = &sListLaunchActionsRequest_filters
-var ListLaunchActionsRequest_maxResults = &sListLaunchActionsRequest_maxResults
-var ListLaunchActionsRequest_nextToken = &sListLaunchActionsRequest_nextToken
-
-var ListLaunchActionsResponse = &sListLaunchActionsResponse
-var ListLaunchActionsResponse_items = &sListLaunchActionsResponse_items
-var ListLaunchActionsResponse_nextToken = &sListLaunchActionsResponse_nextToken
-
-var ListRecoveryPlanExecutionsRequest = &sListRecoveryPlanExecutionsRequest
-var ListRecoveryPlanExecutionsRequest_recoveryPlanArn = &sListRecoveryPlanExecutionsRequest_recoveryPlanArn
-var ListRecoveryPlanExecutionsRequest_status = &sListRecoveryPlanExecutionsRequest_status
-var ListRecoveryPlanExecutionsRequest_maxResults = &sListRecoveryPlanExecutionsRequest_maxResults
-var ListRecoveryPlanExecutionsRequest_nextToken = &sListRecoveryPlanExecutionsRequest_nextToken
-
-var ListRecoveryPlanExecutionsResponse = &sListRecoveryPlanExecutionsResponse
-var ListRecoveryPlanExecutionsResponse_recoveryPlanExecutions = &sListRecoveryPlanExecutionsResponse_recoveryPlanExecutions
-var ListRecoveryPlanExecutionsResponse_nextToken = &sListRecoveryPlanExecutionsResponse_nextToken
-
-var ListRecoveryPlanExecutionStepsRequest = &sListRecoveryPlanExecutionStepsRequest
-var ListRecoveryPlanExecutionStepsRequest_recoveryPlanExecutionArn = &sListRecoveryPlanExecutionStepsRequest_recoveryPlanExecutionArn
-var ListRecoveryPlanExecutionStepsRequest_filter = &sListRecoveryPlanExecutionStepsRequest_filter
-var ListRecoveryPlanExecutionStepsRequest_maxResults = &sListRecoveryPlanExecutionStepsRequest_maxResults
-var ListRecoveryPlanExecutionStepsRequest_nextToken = &sListRecoveryPlanExecutionStepsRequest_nextToken
-
-var ListRecoveryPlanExecutionStepsResponse = &sListRecoveryPlanExecutionStepsResponse
-var ListRecoveryPlanExecutionStepsResponse_recoveryPlanExecutionSteps = &sListRecoveryPlanExecutionStepsResponse_recoveryPlanExecutionSteps
-var ListRecoveryPlanExecutionStepsResponse_nextToken = &sListRecoveryPlanExecutionStepsResponse_nextToken
-
-var ListRecoveryPlansRequest = &sListRecoveryPlansRequest
-var ListRecoveryPlansRequest_maxResults = &sListRecoveryPlansRequest_maxResults
-var ListRecoveryPlansRequest_nextToken = &sListRecoveryPlansRequest_nextToken
-
-var ListRecoveryPlansResponse = &sListRecoveryPlansResponse
-var ListRecoveryPlansResponse_recoveryPlans = &sListRecoveryPlansResponse_recoveryPlans
-var ListRecoveryPlansResponse_nextToken = &sListRecoveryPlansResponse_nextToken
-
-var ListRecoveryPlanStepsRequest = &sListRecoveryPlanStepsRequest
-var ListRecoveryPlanStepsRequest_recoveryPlanArn = &sListRecoveryPlanStepsRequest_recoveryPlanArn
-var ListRecoveryPlanStepsRequest_maxResults = &sListRecoveryPlanStepsRequest_maxResults
-var ListRecoveryPlanStepsRequest_nextToken = &sListRecoveryPlanStepsRequest_nextToken
-
-var ListRecoveryPlanStepsResponse = &sListRecoveryPlanStepsResponse
-var ListRecoveryPlanStepsResponse_recoveryPlanSteps = &sListRecoveryPlanStepsResponse_recoveryPlanSteps
-var ListRecoveryPlanStepsResponse_nextToken = &sListRecoveryPlanStepsResponse_nextToken
-
-var ListStagingAccountsRequest = &sListStagingAccountsRequest
-var ListStagingAccountsRequest_maxResults = &sListStagingAccountsRequest_maxResults
-var ListStagingAccountsRequest_nextToken = &sListStagingAccountsRequest_nextToken
-
-var ListStagingAccountsResponse = &sListStagingAccountsResponse
-var ListStagingAccountsResponse_accounts = &sListStagingAccountsResponse_accounts
-var ListStagingAccountsResponse_nextToken = &sListStagingAccountsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var PutLaunchActionRequest = &sPutLaunchActionRequest
-var PutLaunchActionRequest_resourceId = &sPutLaunchActionRequest_resourceId
-var PutLaunchActionRequest_actionCode = &sPutLaunchActionRequest_actionCode
-var PutLaunchActionRequest_order = &sPutLaunchActionRequest_order
-var PutLaunchActionRequest_actionId = &sPutLaunchActionRequest_actionId
-var PutLaunchActionRequest_optional = &sPutLaunchActionRequest_optional
-var PutLaunchActionRequest_active = &sPutLaunchActionRequest_active
-var PutLaunchActionRequest_name = &sPutLaunchActionRequest_name
-var PutLaunchActionRequest_actionVersion = &sPutLaunchActionRequest_actionVersion
-var PutLaunchActionRequest_category = &sPutLaunchActionRequest_category
-var PutLaunchActionRequest_parameters = &sPutLaunchActionRequest_parameters
-var PutLaunchActionRequest_description = &sPutLaunchActionRequest_description
-
-var PutLaunchActionResponse = &sPutLaunchActionResponse
-var PutLaunchActionResponse_resourceId = &sPutLaunchActionResponse_resourceId
-var PutLaunchActionResponse_actionId = &sPutLaunchActionResponse_actionId
-var PutLaunchActionResponse_actionCode = &sPutLaunchActionResponse_actionCode
-var PutLaunchActionResponse_type = &sPutLaunchActionResponse_type
-var PutLaunchActionResponse_name = &sPutLaunchActionResponse_name
-var PutLaunchActionResponse_active = &sPutLaunchActionResponse_active
-var PutLaunchActionResponse_order = &sPutLaunchActionResponse_order
-var PutLaunchActionResponse_actionVersion = &sPutLaunchActionResponse_actionVersion
-var PutLaunchActionResponse_optional = &sPutLaunchActionResponse_optional
-var PutLaunchActionResponse_parameters = &sPutLaunchActionResponse_parameters
-var PutLaunchActionResponse_description = &sPutLaunchActionResponse_description
-var PutLaunchActionResponse_category = &sPutLaunchActionResponse_category
-
-var ReorderRecoveryPlanStepsRequest = &sReorderRecoveryPlanStepsRequest
-var ReorderRecoveryPlanStepsRequest_recoveryPlanArn = &sReorderRecoveryPlanStepsRequest_recoveryPlanArn
-var ReorderRecoveryPlanStepsRequest_orderedStepArns = &sReorderRecoveryPlanStepsRequest_orderedStepArns
-
-var ReorderRecoveryPlanStepsResponse = &sReorderRecoveryPlanStepsResponse
-var ReorderRecoveryPlanStepsResponse_recoveryPlanSteps = &sReorderRecoveryPlanStepsResponse_recoveryPlanSteps
-
-var RetryDataReplicationRequest = &sRetryDataReplicationRequest
-var RetryDataReplicationRequest_sourceServerID = &sRetryDataReplicationRequest_sourceServerID
-
-var RetryRecoveryPlanExecutionStepRequest = &sRetryRecoveryPlanExecutionStepRequest
-var RetryRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn = &sRetryRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn
-
-var RetryRecoveryPlanExecutionStepResponse = &sRetryRecoveryPlanExecutionStepResponse
-var RetryRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep = &sRetryRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep
-
-var ReverseReplicationRequest = &sReverseReplicationRequest
-var ReverseReplicationRequest_recoveryInstanceID = &sReverseReplicationRequest_recoveryInstanceID
-
-var ReverseReplicationResponse = &sReverseReplicationResponse
-var ReverseReplicationResponse_reversedDirectionSourceServerArn = &sReverseReplicationResponse_reversedDirectionSourceServerArn
-
-var StartFailbackLaunchRequest = &sStartFailbackLaunchRequest
-var StartFailbackLaunchRequest_recoveryInstanceIDs = &sStartFailbackLaunchRequest_recoveryInstanceIDs
-var StartFailbackLaunchRequest_tags = &sStartFailbackLaunchRequest_tags
-
-var StartFailbackLaunchResponse = &sStartFailbackLaunchResponse
-var StartFailbackLaunchResponse_job = &sStartFailbackLaunchResponse_job
-
-var StartRecoveryRequest = &sStartRecoveryRequest
-var StartRecoveryRequest_sourceServers = &sStartRecoveryRequest_sourceServers
-var StartRecoveryRequest_isDrill = &sStartRecoveryRequest_isDrill
-var StartRecoveryRequest_tags = &sStartRecoveryRequest_tags
-
-var StartRecoveryResponse = &sStartRecoveryResponse
-var StartRecoveryResponse_job = &sStartRecoveryResponse_job
-
-var StartRecoveryPlanExecutionRequest = &sStartRecoveryPlanExecutionRequest
-var StartRecoveryPlanExecutionRequest_recoveryPlanArn = &sStartRecoveryPlanExecutionRequest_recoveryPlanArn
-var StartRecoveryPlanExecutionRequest_mode = &sStartRecoveryPlanExecutionRequest_mode
-var StartRecoveryPlanExecutionRequest_clientToken = &sStartRecoveryPlanExecutionRequest_clientToken
-var StartRecoveryPlanExecutionRequest_sourceServers = &sStartRecoveryPlanExecutionRequest_sourceServers
-var StartRecoveryPlanExecutionRequest_tags = &sStartRecoveryPlanExecutionRequest_tags
-
-var StartRecoveryPlanExecutionResponse = &sStartRecoveryPlanExecutionResponse
-var StartRecoveryPlanExecutionResponse_recoveryPlanExecution = &sStartRecoveryPlanExecutionResponse_recoveryPlanExecution
-
-var StartReplicationRequest = &sStartReplicationRequest
-var StartReplicationRequest_sourceServerID = &sStartReplicationRequest_sourceServerID
-
-var StartReplicationResponse = &sStartReplicationResponse
-var StartReplicationResponse_sourceServer = &sStartReplicationResponse_sourceServer
-
-var StartSourceNetworkRecoveryRequest = &sStartSourceNetworkRecoveryRequest
-var StartSourceNetworkRecoveryRequest_sourceNetworks = &sStartSourceNetworkRecoveryRequest_sourceNetworks
-var StartSourceNetworkRecoveryRequest_deployAsNew = &sStartSourceNetworkRecoveryRequest_deployAsNew
-var StartSourceNetworkRecoveryRequest_tags = &sStartSourceNetworkRecoveryRequest_tags
-
-var StartSourceNetworkRecoveryResponse = &sStartSourceNetworkRecoveryResponse
-var StartSourceNetworkRecoveryResponse_job = &sStartSourceNetworkRecoveryResponse_job
-
-var StartSourceNetworkReplicationRequest = &sStartSourceNetworkReplicationRequest
-var StartSourceNetworkReplicationRequest_sourceNetworkID = &sStartSourceNetworkReplicationRequest_sourceNetworkID
-
-var StartSourceNetworkReplicationResponse = &sStartSourceNetworkReplicationResponse
-var StartSourceNetworkReplicationResponse_sourceNetwork = &sStartSourceNetworkReplicationResponse_sourceNetwork
-
-var StopFailbackRequest = &sStopFailbackRequest
-var StopFailbackRequest_recoveryInstanceID = &sStopFailbackRequest_recoveryInstanceID
-
-var StopReplicationRequest = &sStopReplicationRequest
-var StopReplicationRequest_sourceServerID = &sStopReplicationRequest_sourceServerID
-
-var StopReplicationResponse = &sStopReplicationResponse
-var StopReplicationResponse_sourceServer = &sStopReplicationResponse_sourceServer
-
-var StopSourceNetworkReplicationRequest = &sStopSourceNetworkReplicationRequest
-var StopSourceNetworkReplicationRequest_sourceNetworkID = &sStopSourceNetworkReplicationRequest_sourceNetworkID
-
-var StopSourceNetworkReplicationResponse = &sStopSourceNetworkReplicationResponse
-var StopSourceNetworkReplicationResponse_sourceNetwork = &sStopSourceNetworkReplicationResponse_sourceNetwork
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TerminateRecoveryInstancesRequest = &sTerminateRecoveryInstancesRequest
-var TerminateRecoveryInstancesRequest_recoveryInstanceIDs = &sTerminateRecoveryInstancesRequest_recoveryInstanceIDs
-
-var TerminateRecoveryInstancesResponse = &sTerminateRecoveryInstancesResponse
-var TerminateRecoveryInstancesResponse_job = &sTerminateRecoveryInstancesResponse_job
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UpdateFailbackReplicationConfigurationRequest = &sUpdateFailbackReplicationConfigurationRequest
-var UpdateFailbackReplicationConfigurationRequest_recoveryInstanceID = &sUpdateFailbackReplicationConfigurationRequest_recoveryInstanceID
-var UpdateFailbackReplicationConfigurationRequest_name = &sUpdateFailbackReplicationConfigurationRequest_name
-var UpdateFailbackReplicationConfigurationRequest_bandwidthThrottling = &sUpdateFailbackReplicationConfigurationRequest_bandwidthThrottling
-var UpdateFailbackReplicationConfigurationRequest_usePrivateIP = &sUpdateFailbackReplicationConfigurationRequest_usePrivateIP
-var UpdateFailbackReplicationConfigurationRequest_internetProtocol = &sUpdateFailbackReplicationConfigurationRequest_internetProtocol
-
-var UpdateLaunchConfigurationRequest = &sUpdateLaunchConfigurationRequest
-var UpdateLaunchConfigurationRequest_sourceServerID = &sUpdateLaunchConfigurationRequest_sourceServerID
-var UpdateLaunchConfigurationRequest_name = &sUpdateLaunchConfigurationRequest_name
-var UpdateLaunchConfigurationRequest_launchDisposition = &sUpdateLaunchConfigurationRequest_launchDisposition
-var UpdateLaunchConfigurationRequest_targetInstanceTypeRightSizingMethod = &sUpdateLaunchConfigurationRequest_targetInstanceTypeRightSizingMethod
-var UpdateLaunchConfigurationRequest_copyPrivateIp = &sUpdateLaunchConfigurationRequest_copyPrivateIp
-var UpdateLaunchConfigurationRequest_copyTags = &sUpdateLaunchConfigurationRequest_copyTags
-var UpdateLaunchConfigurationRequest_licensing = &sUpdateLaunchConfigurationRequest_licensing
-var UpdateLaunchConfigurationRequest_postLaunchEnabled = &sUpdateLaunchConfigurationRequest_postLaunchEnabled
-var UpdateLaunchConfigurationRequest_launchIntoInstanceProperties = &sUpdateLaunchConfigurationRequest_launchIntoInstanceProperties
-var UpdateLaunchConfigurationRequest_recoveryMode = &sUpdateLaunchConfigurationRequest_recoveryMode
-
-var UpdateLaunchConfigurationTemplateRequest = &sUpdateLaunchConfigurationTemplateRequest
-var UpdateLaunchConfigurationTemplateRequest_launchConfigurationTemplateID = &sUpdateLaunchConfigurationTemplateRequest_launchConfigurationTemplateID
-var UpdateLaunchConfigurationTemplateRequest_launchDisposition = &sUpdateLaunchConfigurationTemplateRequest_launchDisposition
-var UpdateLaunchConfigurationTemplateRequest_targetInstanceTypeRightSizingMethod = &sUpdateLaunchConfigurationTemplateRequest_targetInstanceTypeRightSizingMethod
-var UpdateLaunchConfigurationTemplateRequest_copyPrivateIp = &sUpdateLaunchConfigurationTemplateRequest_copyPrivateIp
-var UpdateLaunchConfigurationTemplateRequest_copyTags = &sUpdateLaunchConfigurationTemplateRequest_copyTags
-var UpdateLaunchConfigurationTemplateRequest_licensing = &sUpdateLaunchConfigurationTemplateRequest_licensing
-var UpdateLaunchConfigurationTemplateRequest_exportBucketArn = &sUpdateLaunchConfigurationTemplateRequest_exportBucketArn
-var UpdateLaunchConfigurationTemplateRequest_postLaunchEnabled = &sUpdateLaunchConfigurationTemplateRequest_postLaunchEnabled
-var UpdateLaunchConfigurationTemplateRequest_launchIntoSourceInstance = &sUpdateLaunchConfigurationTemplateRequest_launchIntoSourceInstance
-var UpdateLaunchConfigurationTemplateRequest_recoveryMode = &sUpdateLaunchConfigurationTemplateRequest_recoveryMode
-
-var UpdateLaunchConfigurationTemplateResponse = &sUpdateLaunchConfigurationTemplateResponse
-var UpdateLaunchConfigurationTemplateResponse_launchConfigurationTemplate = &sUpdateLaunchConfigurationTemplateResponse_launchConfigurationTemplate
-
-var UpdateRecoveryPlanExecutionStepRequest = &sUpdateRecoveryPlanExecutionStepRequest
-var UpdateRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn = &sUpdateRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn
-var UpdateRecoveryPlanExecutionStepRequest_status = &sUpdateRecoveryPlanExecutionStepRequest_status
-var UpdateRecoveryPlanExecutionStepRequest_servers = &sUpdateRecoveryPlanExecutionStepRequest_servers
-var UpdateRecoveryPlanExecutionStepRequest_waitDurationMinutes = &sUpdateRecoveryPlanExecutionStepRequest_waitDurationMinutes
-
-var UpdateRecoveryPlanExecutionStepResponse = &sUpdateRecoveryPlanExecutionStepResponse
-var UpdateRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep = &sUpdateRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep
-
-var UpdateRecoveryPlanRequest = &sUpdateRecoveryPlanRequest
-var UpdateRecoveryPlanRequest_recoveryPlanArn = &sUpdateRecoveryPlanRequest_recoveryPlanArn
-var UpdateRecoveryPlanRequest_name = &sUpdateRecoveryPlanRequest_name
-var UpdateRecoveryPlanRequest_description = &sUpdateRecoveryPlanRequest_description
-
-var UpdateRecoveryPlanResponse = &sUpdateRecoveryPlanResponse
-var UpdateRecoveryPlanResponse_recoveryPlan = &sUpdateRecoveryPlanResponse_recoveryPlan
-
-var UpdateRecoveryPlanStepRequest = &sUpdateRecoveryPlanStepRequest
-var UpdateRecoveryPlanStepRequest_recoveryPlanStepArn = &sUpdateRecoveryPlanStepRequest_recoveryPlanStepArn
-var UpdateRecoveryPlanStepRequest_stepName = &sUpdateRecoveryPlanStepRequest_stepName
-var UpdateRecoveryPlanStepRequest_configuration = &sUpdateRecoveryPlanStepRequest_configuration
-
-var UpdateRecoveryPlanStepResponse = &sUpdateRecoveryPlanStepResponse
-var UpdateRecoveryPlanStepResponse_recoveryPlanStep = &sUpdateRecoveryPlanStepResponse_recoveryPlanStep
-
-var UpdateReplicationConfigurationRequest = &sUpdateReplicationConfigurationRequest
-var UpdateReplicationConfigurationRequest_sourceServerID = &sUpdateReplicationConfigurationRequest_sourceServerID
-var UpdateReplicationConfigurationRequest_name = &sUpdateReplicationConfigurationRequest_name
-var UpdateReplicationConfigurationRequest_stagingAreaSubnetId = &sUpdateReplicationConfigurationRequest_stagingAreaSubnetId
-var UpdateReplicationConfigurationRequest_associateDefaultSecurityGroup = &sUpdateReplicationConfigurationRequest_associateDefaultSecurityGroup
-var UpdateReplicationConfigurationRequest_replicationServersSecurityGroupsIDs = &sUpdateReplicationConfigurationRequest_replicationServersSecurityGroupsIDs
-var UpdateReplicationConfigurationRequest_replicationServerInstanceType = &sUpdateReplicationConfigurationRequest_replicationServerInstanceType
-var UpdateReplicationConfigurationRequest_useDedicatedReplicationServer = &sUpdateReplicationConfigurationRequest_useDedicatedReplicationServer
-var UpdateReplicationConfigurationRequest_defaultLargeStagingDiskType = &sUpdateReplicationConfigurationRequest_defaultLargeStagingDiskType
-var UpdateReplicationConfigurationRequest_replicatedDisks = &sUpdateReplicationConfigurationRequest_replicatedDisks
-var UpdateReplicationConfigurationRequest_ebsEncryption = &sUpdateReplicationConfigurationRequest_ebsEncryption
-var UpdateReplicationConfigurationRequest_ebsEncryptionKeyArn = &sUpdateReplicationConfigurationRequest_ebsEncryptionKeyArn
-var UpdateReplicationConfigurationRequest_bandwidthThrottling = &sUpdateReplicationConfigurationRequest_bandwidthThrottling
-var UpdateReplicationConfigurationRequest_dataPlaneRouting = &sUpdateReplicationConfigurationRequest_dataPlaneRouting
-var UpdateReplicationConfigurationRequest_createPublicIP = &sUpdateReplicationConfigurationRequest_createPublicIP
-var UpdateReplicationConfigurationRequest_stagingAreaTags = &sUpdateReplicationConfigurationRequest_stagingAreaTags
-var UpdateReplicationConfigurationRequest_pitPolicy = &sUpdateReplicationConfigurationRequest_pitPolicy
-var UpdateReplicationConfigurationRequest_autoReplicateNewDisks = &sUpdateReplicationConfigurationRequest_autoReplicateNewDisks
-var UpdateReplicationConfigurationRequest_internetProtocol = &sUpdateReplicationConfigurationRequest_internetProtocol
-
-var UpdateReplicationConfigurationTemplateRequest = &sUpdateReplicationConfigurationTemplateRequest
-var UpdateReplicationConfigurationTemplateRequest_replicationConfigurationTemplateID = &sUpdateReplicationConfigurationTemplateRequest_replicationConfigurationTemplateID
-var UpdateReplicationConfigurationTemplateRequest_arn = &sUpdateReplicationConfigurationTemplateRequest_arn
-var UpdateReplicationConfigurationTemplateRequest_stagingAreaSubnetId = &sUpdateReplicationConfigurationTemplateRequest_stagingAreaSubnetId
-var UpdateReplicationConfigurationTemplateRequest_associateDefaultSecurityGroup = &sUpdateReplicationConfigurationTemplateRequest_associateDefaultSecurityGroup
-var UpdateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs = &sUpdateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs
-var UpdateReplicationConfigurationTemplateRequest_replicationServerInstanceType = &sUpdateReplicationConfigurationTemplateRequest_replicationServerInstanceType
-var UpdateReplicationConfigurationTemplateRequest_useDedicatedReplicationServer = &sUpdateReplicationConfigurationTemplateRequest_useDedicatedReplicationServer
-var UpdateReplicationConfigurationTemplateRequest_defaultLargeStagingDiskType = &sUpdateReplicationConfigurationTemplateRequest_defaultLargeStagingDiskType
-var UpdateReplicationConfigurationTemplateRequest_ebsEncryption = &sUpdateReplicationConfigurationTemplateRequest_ebsEncryption
-var UpdateReplicationConfigurationTemplateRequest_ebsEncryptionKeyArn = &sUpdateReplicationConfigurationTemplateRequest_ebsEncryptionKeyArn
-var UpdateReplicationConfigurationTemplateRequest_bandwidthThrottling = &sUpdateReplicationConfigurationTemplateRequest_bandwidthThrottling
-var UpdateReplicationConfigurationTemplateRequest_dataPlaneRouting = &sUpdateReplicationConfigurationTemplateRequest_dataPlaneRouting
-var UpdateReplicationConfigurationTemplateRequest_createPublicIP = &sUpdateReplicationConfigurationTemplateRequest_createPublicIP
-var UpdateReplicationConfigurationTemplateRequest_stagingAreaTags = &sUpdateReplicationConfigurationTemplateRequest_stagingAreaTags
-var UpdateReplicationConfigurationTemplateRequest_pitPolicy = &sUpdateReplicationConfigurationTemplateRequest_pitPolicy
-var UpdateReplicationConfigurationTemplateRequest_autoReplicateNewDisks = &sUpdateReplicationConfigurationTemplateRequest_autoReplicateNewDisks
-var UpdateReplicationConfigurationTemplateRequest_internetProtocol = &sUpdateReplicationConfigurationTemplateRequest_internetProtocol
-
-var ElasticDisasterRecoveryService = &smithy.ServiceSchema{Schema: &s_ElasticDisasterRecoveryService, Version: "2020-02-26"}
+var seJgY = s(&ieJgY, nil, &t1, kO, &eeJgY)
+var sDPgA = s(&iDPgA, nil, &t2, kO, &eDPgA)
+var spzNf = s(&ipzNf, nil, &t3, kO, &epzNf)
+var s5u2S = s(&i5u2S, nil, &t4, kO, &e5u2S)
+var suo8O = s(&iuo8O, nil, &t5, kO, &euo8O)
+var sWIbI = s(&iWIbI, nil, &t6, kO, &eWIbI)
+var sZKcw = s(&iZKcw, nil, &t7, kO, &eZKcw)
+var siQLe = s(&iiQLe, nil, &t8, kO, &eiQLe)
+var sOWAU = s(&iOWAU, nil, &t9, kO, &eOWAU)
+var srcbn = s(&ircbn, nil, &t10, kO, &ercbn)
+var sMDIK = s(&iMDIK, nil, &t11, kO, &eMDIK)
+var sWm93 = s(&iWm93, nil, &t12, kO, &eWm93)
+var sBWgg = s(&iBWgg, nil, &t13, kO, &eBWgg)
+var s86Sv = s(&i86Sv, nil, &t14, kO, &e86Sv)
+var sCIwE = s(&iCIwE, nil, &t15, kO, &eCIwE)
+var s1z64 = s(&i1z64, nil, &t16, kO, &e1z64)
+var sAkxR = s(&iAkxR, nil, &t17, kO, &eAkxR)
+var spU1i = s(&ipU1i, nil, &t18, kO, &epU1i)
+var sudkN = s(&iudkN, nil, &t19, kO, &eudkN)
+var sQwSJ = s(&iQwSJ, nil, &t20, kO, &eQwSJ)
+var sHyhd = s(&iHyhd, nil, &t21, kO, &eHyhd)
+var sAhJl = s(&iAhJl, nil, &t22, kO, &eAhJl)
+var suc6x = s(&iuc6x, nil, &t23, kO, &euc6x)
+var sF9TT = s(&iF9TT, nil, &t24, kO, &eF9TT)
+var sfJHr = s(&ifJHr, nil, &t25, kO, &efJHr)
+var s5izb = s(&i5izb, nil, &t26, kO, &e5izb)
+var s6YVJ = s(&i6YVJ, nil, &t27, kO, &e6YVJ)
+var spsec = s(&ipsec, nil, &t28, kO, &epsec)
+var s4oGi = s(&i4oGi, nil, &t29, kO, &e4oGi)
+var seoUp = s(&ieoUp, nil, &t30, kO, &eeoUp)
+var shKnw = s(&ihKnw, nil, &t31, kO, &ehKnw)
+var sW1eJ = s(&iW1eJ, nil, &t32, kO, &eW1eJ)
+var sd2OR = s(&id2OR, nil, &t33, kO, &ed2OR)
+var sRP37 = s(&iRP37, nil, &t34, kO, &eRP37)
+var sYCWc = s(&iYCWc, nil, &t35, kO, &eYCWc)
+var suekB = s(&iuekB, nil, &t36, kO, &euekB)
+var sdrz8 = s(&idrz8, nil, &t37, kO, &edrz8)
+var sy9g0 = s(&iy9g0, nil, &t38, kO, &ey9g0)
+var sVTFR = s(&iVTFR, nil, &t39, kO, &eVTFR)
+var sl1Cf = s(&il1Cf, nil, &t40, kO, &el1Cf)
+var sQ2ow = s(&iQ2ow, nil, &t41, kO, &eQ2ow)
+var s91Ti = s(&i91Ti, nil, &t42, kO, &e91Ti)
+var sPNzZ = s(&iPNzZ, nil, &t43, kO, &ePNzZ)
+var sNSuF = s(&iNSuF, nil, &t44, kO, &eNSuF)
+var sM9Sf = s(&iM9Sf, nil, &t45, kO, &eM9Sf)
+var sPDYi = s(&iPDYi, nil, &t46, kO, &ePDYi)
+var sNjB0 = s(&iNjB0, nil, &t47, kO, &eNjB0)
+var sH21r = s(&iH21r, nil, &t48, kO, &eH21r)
+var smabF = s(&imabF, nil, &t49, kO, &emabF)
+var sFqLT = s(&iFqLT, nil, &t50, kO, &eFqLT)
+var sas7u = s(&ias7u, nil, &t51, kO, &eas7u)
+var sbB1R = s(&ibB1R, nil, &t52, kO, &ebB1R)
+var s3OVl = s(&i3OVl, nil, &t53, kO, &e3OVl)
+var syFCU = s(&iyFCU, nil, &t54, kO, &eyFCU)
+var sN7Ip = s(&iN7Ip, nil, &t55, kO, &eN7Ip)
+var syaWe = s(&iyaWe, nil, &t56, kO, &eyaWe)
+var syGV9 = s(&iyGV9, nil, &t57, kO, &eyGV9)
+var sfZt8 = s(&ifZt8, nil, &t58, kO, &efZt8)
+var sRk42 = s(&iRk42, nil, &t59, kO, &eRk42)
+var sTF9d = s(&iTF9d, nil, &t60, kO, &eTF9d)
+var s0yAN = s(&i0yAN, nil, &t61, kO, &e0yAN)
+var sdZFM = s(&idZFM, nil, &t62, kO, &edZFM)
+var smr6M = s(&imr6M, nil, &t63, kO, &emr6M)
+var s90VX = s(&i90VX, nil, &t64, kO, &e90VX)
+var sAALY = s(&iAALY, nil, &t65, kO, &eAALY)
+var ssnYT = s(&isnYT, nil, &t66, kO, &esnYT)
+var sD0IZ = s(&iD0IZ, nil, &t67, kO, &eD0IZ)
+var s1wqj = s(&i1wqj, nil, &t68, kO, &e1wqj)
+var s2GQY = s(&i2GQY, nil, &t69, kO, &e2GQY)
+var syQUv = s(&iyQUv, nil, &t70, kO, &eyQUv)
+var sIrR5 = s(&iIrR5, nil, nil, kV, &eIrR5)
+var srhKV = s(&irhKV, &mrhKV, &t71, kT, &erhKV)
+var seVOu = f("message", &iRweW, nil, nil, ks, &eeVOu)
+var sxMAA = f("code", &iRweW, nil, nil, ks, &exMAA)
+var sQoNu = s(&iQoNu, &mQoNu, nil, kT, &eQoNu)
+var sC7Ov = f("accountID", &iNklB, nil, nil, ks, &eC7Ov)
+var sNklB = s(&iNklB, nil, nil, ks, &eNklB)
+var sEW79 = s(&iEW79, &mEW79, nil, kL, &eEW79)
+var srEqV = f("member", &iNklB, nil, nil, ks, &erEqV)
+var sVuhZ = s(&iVuhZ, &mVuhZ, nil, kL, &eVuhZ)
+var sqfUf = f("member", &iQoNu, &mQoNu, nil, kT, &eqfUf)
+var sNugr = s(&iNugr, nil, nil, ks, &eNugr)
+var sv8pW = s(&iv8pW, nil, nil, ks, &ev8pW)
+var sKgyb = s(&iKgyb, nil, nil, ks, &eKgyb)
+var sWIKK = s(&iWIKK, nil, nil, ks, &eWIKK)
+var sFXf9 = s(&iFXf9, nil, nil, ks, &eFXf9)
+var sbCW6 = s(&ibCW6, nil, &t72, ks, &ebCW6)
+var s2yC1 = s(&i2yC1, nil, nil, ks, &e2yC1)
+var srXRE = s(&irXRE, &mrXRE, &t73, kT, &erXRE)
+var sXdI4 = f("message", &iRweW, nil, nil, ks, &eXdI4)
+var sIBLf = f("code", &iRweW, nil, nil, ks, &eIBLf)
+var suFRI = f("resourceId", &iRweW, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &iRweW, nil, nil, ks, &erLQn)
+var sFVZ0 = s(&iFVZ0, &mFVZ0, nil, kM, &eFVZ0)
+var s5mhd = f("key", &iGhSN, nil, nil, ks, &e5mhd)
+var sPvSP = f("value", &iGhSN, nil, nil, ks, &ePvSP)
+var s0nhG = s(&i0nhG, &m0nhG, nil, kT, &e0nhG)
+var sF081 = f("volumeToConversionMap", &iY3wI, &mY3wI, nil, kM, &eF081)
+var sIfpl = f("rootVolumeName", &iRweW, nil, nil, ks, &eIfpl)
+var sspgz = f("forceUefi", &pBoolean, nil, nil, kz, &espgz)
+var smhkc = f("dataTimestamp", &iRweW, nil, nil, ks, &emhkc)
+var si3XN = f("volumeToVolumeSize", &ieb0e, &meb0e, nil, kM, &ei3XN)
+var sFNF8 = f("volumeToProductCodes", &iONCm, &mONCm, nil, kM, &eFNF8)
+var smD1R = s(&imD1R, &mmD1R, nil, kT, &emD1R)
+var s09v7 = f("cores", &i3j1L, nil, nil, kl, &e09v7)
+var s3ecq = f("modelName", &iFXf9, nil, nil, ks, &e3ecq)
+var s14Uw = s(&i14Uw, &m14Uw, nil, kL, &e14Uw)
+var spAsL = f("member", &imD1R, &mmD1R, nil, kT, &epAsL)
+var swdTT = s(&iwdTT, &mwdTT, nil, kT, &ewdTT)
+var sjs17 = f("error", &igG20, nil, nil, ks, &ejs17)
+var sGiao = f("rawError", &iRweW, nil, nil, ks, &eGiao)
+var sgG20 = s(&igG20, nil, nil, ks, &egG20)
+var sMjro = s(&iMjro, &mMjro, nil, kT, &eMjro)
+var sauTW = f("lagDuration", &i6hye, nil, nil, ks, &eauTW)
+var sdpA9 = f("etaDateTime", &iwo5N, nil, nil, ks, &edpA9)
+var sYNd6 = f("replicatedDisks", &irkAp, &mrkAp, nil, kL, &eYNd6)
+var sQ3Sk = f("dataReplicationState", &iWDEQ, nil, nil, ks, &eQ3Sk)
+var sy2cZ = f("dataReplicationInitiation", &ihIVT, &mhIVT, nil, kT, &ey2cZ)
+var sgSlG = f("dataReplicationError", &iwdTT, &mwdTT, nil, kT, &egSlG)
+var sv268 = f("stagingAvailabilityZone", &iKgyb, nil, nil, ks, &ev268)
+var swAyQ = f("stagingOutpostArn", &iazRo, nil, nil, ks, &ewAyQ)
+var sKMKN = s(&iKMKN, &mKMKN, nil, kT, &eKMKN)
+var szeOG = f("deviceName", &iFXf9, nil, nil, ks, &ezeOG)
+var s7UBo = f("totalStorageBytes", &i3j1L, nil, nil, kl, &e7UBo)
+var s5kJ2 = f("replicatedStorageBytes", &i3j1L, nil, nil, kl, &e5kJ2)
+var s8wln = f("rescannedStorageBytes", &i3j1L, nil, nil, kl, &e8wln)
+var smZs6 = f("backloggedStorageBytes", &i3j1L, nil, nil, kl, &emZs6)
+var sy72y = f("volumeStatus", &iDg8s, nil, nil, ks, &ey72y)
+var srkAp = s(&irkAp, &mrkAp, nil, kL, &erkAp)
+var s6NS8 = f("member", &iKMKN, &mKMKN, nil, kT, &e6NS8)
+var shIVT = s(&ihIVT, &mhIVT, nil, kT, &ehIVT)
+var slXPs = f("startDateTime", &iwo5N, nil, nil, ks, &elXPs)
+var sUeqs = f("nextAttemptDateTime", &iwo5N, nil, nil, ks, &eUeqs)
+var sqilk = f("steps", &i7B8U, &m7B8U, nil, kL, &eqilk)
+var sfTb3 = s(&ifTb3, &mfTb3, nil, kT, &efTb3)
+var sxWQF = f("name", &iAOEY, nil, nil, ks, &exWQF)
+var s0kCY = f("status", &izUdV, nil, nil, ks, &e0kCY)
+var sAOEY = s(&iAOEY, nil, nil, ks, &eAOEY)
+var s7B8U = s(&i7B8U, &m7B8U, nil, kL, &e7B8U)
+var sxNtK = f("member", &ifTb3, &mfTb3, nil, kT, &exNtK)
+var szUdV = s(&izUdV, nil, nil, ks, &ezUdV)
+var sWDEQ = s(&iWDEQ, nil, nil, ks, &eWDEQ)
+var snD7Z = s(&inD7Z, &mnD7Z, nil, kT, &enD7Z)
+var srtMq = f("jobIDs", &iO5cC, &mO5cC, nil, kL, &ertMq)
+var s8fDs = f("fromDate", &iwo5N, nil, nil, ks, &e8fDs)
+var sGu3Z = f("toDate", &iwo5N, nil, nil, ks, &eGu3Z)
+var sO5cC = s(&iO5cC, &mO5cC, nil, kL, &eO5cC)
+var szVhm = f("member", &iOycs, nil, nil, ks, &ezVhm)
+var stdlW = s(&itdlW, &mtdlW, nil, kL, &etdlW)
+var sMtQd = f("member", &iIIFi, &mIIFi, nil, kT, &eMtQd)
+var skHrw = s(&ikHrw, &mkHrw, nil, kT, &ekHrw)
+var sIl9D = f("recoveryInstanceIDs", &iz9pE, &mz9pE, nil, kL, &eIl9D)
+var sl5nd = f("sourceServerIDs", &iDj0G, &mDj0G, nil, kL, &el5nd)
+var sw71l = s(&iw71l, &mw71l, nil, kT, &ew71l)
+var sN4ma = f("fromDateTime", &iwo5N, nil, nil, ks, &eN4ma)
+var sFGC2 = f("toDateTime", &iwo5N, nil, nil, ks, &eFGC2)
+var sehND = s(&iehND, &mehND, nil, kT, &eehND)
+var sSJXG = f("sourceNetworkIDs", &iBDEc, &mBDEc, nil, kL, &eSJXG)
+var s2QpY = f("originAccountID", &iNklB, nil, nil, ks, &e2QpY)
+var sfGI7 = f("originRegion", &iWIKK, nil, nil, ks, &efGI7)
+var sBDEc = s(&iBDEc, &mBDEc, nil, kL, &eBDEc)
+var sb2Bq = f("member", &iyAKO, nil, nil, ks, &eb2Bq)
+var s4ca0 = s(&i4ca0, &m4ca0, nil, kT, &e4ca0)
+var syDiO = f("sourceServerIDs", &iRASv, &mRASv, nil, kL, &eyDiO)
+var szD5P = f("hardwareId", &iFXf9, nil, nil, ks, &ezD5P)
+var sdBrd = f("stagingAccountIDs", &iEW79, &mEW79, nil, kL, &edBrd)
+var sRASv = s(&iRASv, &mRASv, nil, kL, &eRASv)
+var szOWy = f("member", &iETsN, nil, nil, ks, &ezOWy)
+var s5Z49 = s(&i5Z49, &m5Z49, nil, kT, &e5Z49)
+var sVAmv = f("deviceName", &iFXf9, nil, nil, ks, &eVAmv)
+var sZqIN = f("bytes", &i3j1L, nil, nil, kl, &eZqIN)
+var sG7xR = s(&iG7xR, &mG7xR, nil, kL, &eG7xR)
+var sV0xM = f("member", &i5Z49, &m5Z49, nil, kT, &eV0xM)
+var sGhSN = s(&iGhSN, nil, nil, ks, &eGhSN)
+var sUBgw = s(&iUBgw, &mUBgw, nil, kL, &eUBgw)
+var sh5Z9 = f("member", &iGhSN, nil, nil, ks, &eh5Z9)
+var sKWK9 = s(&iKWK9, nil, nil, ks, &eKWK9)
+var slzcG = s(&ilzcG, nil, nil, ks, &elzcG)
+var sOrvb = s(&iOrvb, nil, nil, ks, &eOrvb)
+var sGBLt = s(&iGBLt, nil, nil, ks, &eGBLt)
+var sIqub = s(&iIqub, &mIqub, nil, kT, &eIqub)
+var siBbu = f("message", &pString, nil, nil, ks, &eiBbu)
+var sJqlb = f("code", &pString, nil, nil, ks, &eJqlb)
+var sZrTK = s(&iZrTK, &mZrTK, nil, kU, &eZrTK)
+var sPrRB = f("sourceNetworkData", &i91x0, &m91x0, nil, kT, &ePrRB)
+var sReI6 = s(&iReI6, &mReI6, nil, kT, &eReI6)
+var shkeT = f("servers", &iCNFw, &mCNFw, nil, kL, &ehkeT)
+var sEfrT = s(&iEfrT, nil, nil, ks, &eEfrT)
+var si92V = s(&ii92V, nil, nil, ks, &ei92V)
+var s0Hsl = s(&i0Hsl, nil, nil, ks, &e0Hsl)
+var s64Kv = s(&i64Kv, nil, nil, ks, &e64Kv)
+var s9PO8 = s(&i9PO8, nil, nil, ks, &e9PO8)
+var sDLA4 = s(&iDLA4, &mDLA4, nil, kT, &eDLA4)
+var sr0KF = f("fqdn", &iFXf9, nil, nil, ks, &er0KF)
+var sFlCq = f("hostname", &iFXf9, nil, nil, ks, &eFlCq)
+var sB4PD = f("vmWareUuid", &iFXf9, nil, nil, ks, &eB4PD)
+var sFYVf = f("awsInstanceID", &ilzcG, nil, nil, ks, &eFYVf)
+var sxUYk = s(&ixUYk, nil, nil, ks, &exUYk)
+var sw1MU = s(&iw1MU, &mw1MU, &t74, kT, &ew1MU)
+var sFXmQ = f("message", &iRweW, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &i3j1L, nil, &t75, kl, &eYgVK)
+var syq4l = s(&iyq4l, nil, nil, ks, &eyq4l)
+var sPaqY = s(&iPaqY, &mPaqY, nil, kL, &ePaqY)
+var sNFYA = f("member", &iFXf9, nil, nil, ks, &eNFYA)
+var swo5N = s(&iwo5N, nil, nil, ks, &ewo5N)
+var s6hye = s(&i6hye, nil, nil, ks, &e6hye)
+var sLr36 = s(&iLr36, &mLr36, nil, kT, &eLr36)
+var sA3Qy = f("jobID", &iOycs, nil, nil, ks, &eA3Qy)
+var sgm8B = f("arn", &iv8pW, nil, nil, ks, &egm8B)
+var swZOC = f("type", &i9inJ, nil, nil, ks, &ewZOC)
+var sE7uj = f("initiatedBy", &ixUYk, nil, nil, ks, &eE7uj)
+var siWzd = f("creationDateTime", &iwo5N, nil, nil, ks, &eiWzd)
+var sPUno = f("endDateTime", &iwo5N, nil, nil, ks, &ePUno)
+var sNrF3 = f("status", &iK2Xb, nil, nil, ks, &eNrF3)
+var s82Ds = f("participatingServers", &iFhij, &mFhij, nil, kL, &e82Ds)
+var sstrD = f("tags", &iKRKN, &mKRKN, &t76, kM, &estrD)
+var sDtKm = f("participatingResources", &idUYH, &mdUYH, nil, kL, &eDtKm)
+var sYf6J = s(&iYf6J, nil, nil, kl, &eYf6J)
+var sOycs = s(&iOycs, nil, nil, ks, &eOycs)
+var sckq6 = s(&ickq6, &mckq6, nil, kT, &eckq6)
+var scQsh = f("logDateTime", &iwo5N, nil, nil, ks, &ecQsh)
+var sCS26 = f("event", &ipszR, nil, nil, ks, &eCS26)
+var sfqR8 = f("eventData", &iqLbD, &mqLbD, nil, kT, &efqR8)
+var spszR = s(&ipszR, nil, nil, ks, &epszR)
+var sqLbD = s(&iqLbD, &mqLbD, nil, kT, &eqLbD)
+var sNHR8 = f("sourceServerID", &iETsN, nil, nil, ks, &eNHR8)
+var sETkS = f("conversionServerID", &ilzcG, nil, nil, ks, &eETkS)
+var sc7uS = f("targetInstanceID", &ilzcG, nil, nil, ks, &ec7uS)
+var sJsV3 = f("rawError", &iRweW, nil, nil, ks, &eJsV3)
+var soJcp = f("conversionProperties", &i0nhG, &m0nhG, nil, kT, &eoJcp)
+var szpYB = f("eventResourceData", &iZrTK, &mZrTK, nil, kU, &ezpYB)
+var sRziQ = f("attemptCount", &iYf6J, nil, nil, kl, &eRziQ)
+var s7vnS = f("maxAttemptsCount", &iYf6J, nil, nil, kl, &e7vnS)
+var s2KvZ = s(&i2KvZ, &m2KvZ, nil, kL, &e2KvZ)
+var so36Y = f("member", &ickq6, &mckq6, nil, kT, &eo36Y)
+var sIwt9 = s(&iIwt9, &mIwt9, nil, kL, &eIwt9)
+var sCjiL = f("member", &iLr36, &mLr36, nil, kT, &eCjiL)
+var sK2Xb = s(&iK2Xb, nil, nil, ks, &eK2Xb)
+var s9inJ = s(&i9inJ, nil, nil, ks, &e9inJ)
+var sRweW = s(&iRweW, nil, nil, ks, &eRweW)
+var szyvf = s(&izyvf, nil, nil, ks, &ezyvf)
+var sLouB = s(&iLouB, nil, nil, ks, &eLouB)
+var sSvlW = s(&iSvlW, &mSvlW, nil, kT, &eSvlW)
+var saB8I = f("actionId", &iwUYj, nil, nil, ks, &eaB8I)
+var sIWW4 = f("actionCode", &iYUYn, nil, nil, ks, &eIWW4)
+var szp3j = f("type", &iZAsn, nil, nil, ks, &ezp3j)
+var sr3hL = f("name", &i3Pnw, nil, nil, ks, &er3hL)
+var sxgVj = f("active", &pBoolean, nil, nil, kz, &exgVj)
+var srkzw = f("order", &isrXA, nil, nil, ki, &erkzw)
+var sTH0y = f("actionVersion", &iZqGh, nil, nil, ks, &eTH0y)
+var szt7f = f("optional", &pBoolean, nil, nil, kz, &ezt7f)
+var s6fW6 = f("parameters", &i4JGc, &m4JGc, nil, kM, &e6fW6)
+var sJtbx = f("description", &iY5Dc, nil, nil, ks, &eJtbx)
+var sxUI1 = f("category", &igSzE, nil, nil, ks, &exUI1)
+var sgSzE = s(&igSzE, nil, nil, ks, &egSzE)
+var sY5Dc = s(&iY5Dc, nil, nil, ks, &eY5Dc)
+var swUYj = s(&iwUYj, nil, nil, ks, &ewUYj)
+var spilA = s(&ipilA, &mpilA, nil, kL, &epilA)
+var soXBd = f("member", &iwUYj, nil, nil, ks, &eoXBd)
+var s3Pnw = s(&i3Pnw, nil, nil, ks, &e3Pnw)
+var ssrXA = s(&isrXA, nil, nil, ki, &esrXA)
+var sxADH = s(&ixADH, &mxADH, nil, kT, &exADH)
+var suCDS = f("value", &i5uTv, nil, nil, ks, &euCDS)
+var sY7WD = f("type", &iJ57p, nil, nil, ks, &eY7WD)
+var sUEZz = s(&iUEZz, nil, nil, ks, &eUEZz)
+var s4JGc = s(&i4JGc, &m4JGc, nil, kM, &e4JGc)
+var sImiM = f("key", &iUEZz, nil, nil, ks, &eImiM)
+var s07XO = f("value", &ixADH, &mxADH, nil, kT, &e07XO)
+var sJ57p = s(&iJ57p, nil, nil, ks, &eJ57p)
+var s5uTv = s(&i5uTv, nil, nil, ks, &e5uTv)
+var spB2X = s(&ipB2X, nil, nil, ks, &epB2X)
+var sWSVd = s(&iWSVd, &mWSVd, nil, kT, &eWSVd)
+var sz19V = f("action", &iSvlW, &mSvlW, nil, kT, &ez19V)
+var soidI = f("runId", &iinEN, nil, nil, ks, &eoidI)
+var sQXWB = f("status", &i9rrV, nil, nil, ks, &eQXWB)
+var sdB95 = f("failureReason", &i9PO8, nil, nil, ks, &edB95)
+var sinEN = s(&iinEN, nil, nil, ks, &einEN)
+var sJIZ7 = s(&iJIZ7, &mJIZ7, nil, kL, &eJIZ7)
+var sxtxw = f("member", &iWSVd, &mWSVd, nil, kT, &extxw)
+var s9rrV = s(&i9rrV, nil, nil, ks, &e9rrV)
+var sUg11 = s(&iUg11, &mUg11, nil, kL, &eUg11)
+var sJtIB = f("member", &iSvlW, &mSvlW, nil, kT, &eJtIB)
+var sm8I1 = s(&im8I1, &mm8I1, nil, kT, &em8I1)
+var sZ9PW = f("actionIds", &ipilA, &mpilA, nil, kL, &eZ9PW)
+var sOr4f = s(&iOr4f, &mOr4f, nil, kT, &eOr4f)
+var ssRbN = f("ssmAgentDiscoveryDatetime", &iwo5N, nil, nil, ks, &esRbN)
+var skT7c = f("runs", &iJIZ7, &mJIZ7, nil, kL, &ekT7c)
+var sZAsn = s(&iZAsn, nil, nil, ks, &eZAsn)
+var sZqGh = s(&iZqGh, nil, nil, ks, &eZqGh)
+var sLrWd = s(&iLrWd, &mLrWd, nil, kT, &eLrWd)
+var sYkON = f("launchConfigurationTemplateID", &izuTY, nil, nil, ks, &eYkON)
+var sPPjg = f("arn", &iv8pW, nil, nil, ks, &ePPjg)
+var sFneg = f("tags", &iKRKN, &mKRKN, &t76, kM, &eFneg)
+var sxopZ = f("launchDisposition", &ilqpN, nil, nil, ks, &exopZ)
+var s95KH = f("targetInstanceTypeRightSizingMethod", &iMPGX, nil, nil, ks, &e95KH)
+var sIW5D = f("copyPrivateIp", &pBoolean, nil, nil, kz, &eIW5D)
+var s8Sfv = f("copyTags", &pBoolean, nil, nil, kz, &e8Sfv)
+var sm7tY = f("licensing", &irGZB, &mrGZB, nil, kT, &em7tY)
+var sr7Un = f("exportBucketArn", &iv8pW, nil, nil, ks, &er7Un)
+var sn30f = f("postLaunchEnabled", &pBoolean, nil, nil, kz, &en30f)
+var sOAZK = f("launchIntoSourceInstance", &pBoolean, nil, nil, kz, &eOAZK)
+var sPSor = f("recoveryMode", &ilpiP, nil, nil, ks, &ePSor)
+var szuTY = s(&izuTY, nil, nil, ks, &ezuTY)
+var s821y = s(&i821y, &m821y, nil, kL, &e821y)
+var sAZcz = f("member", &izuTY, nil, nil, ks, &eAZcz)
+var snGMQ = s(&inGMQ, &mnGMQ, nil, kL, &enGMQ)
+var sNxFU = f("member", &iLrWd, &mLrWd, nil, kT, &eNxFU)
+var slqpN = s(&ilqpN, nil, nil, ks, &elqpN)
+var sTEzg = s(&iTEzg, &mTEzg, nil, kT, &eTEzg)
+var siHDz = f("launchIntoEC2InstanceID", &ilzcG, nil, nil, ks, &eiHDz)
+var shfRD = s(&ihfRD, nil, nil, ks, &ehfRD)
+var srGZB = s(&irGZB, &mrGZB, nil, kT, &erGZB)
+var smkhC = f("osByol", &pBoolean, nil, nil, kz, &emkhC)
+var s8wqu = s(&i8wqu, &m8wqu, nil, kT, &e8wqu)
+var s6U3z = f("addedToServiceDateTime", &iwo5N, nil, nil, ks, &e6U3z)
+var sOhj9 = f("firstByteDateTime", &iwo5N, nil, nil, ks, &eOhj9)
+var so51Y = f("elapsedReplicationDuration", &i6hye, nil, nil, ks, &eo51Y)
+var shU9a = f("lastSeenByServiceDateTime", &iwo5N, nil, nil, ks, &ehU9a)
+var sVzSU = f("lastLaunch", &in7FA, &mn7FA, nil, kT, &eVzSU)
+var sn7FA = s(&in7FA, &mn7FA, nil, kT, &en7FA)
+var s2WtZ = f("initiated", &iW0Vm, &mW0Vm, nil, kT, &e2WtZ)
+var sx7HK = f("status", &ihfRD, nil, nil, ks, &ex7HK)
+var sW0Vm = s(&iW0Vm, &mW0Vm, nil, kT, &eW0Vm)
+var sbKtz = f("apiCallDateTime", &iwo5N, nil, nil, ks, &ebKtz)
+var sCqOm = f("jobID", &iOycs, nil, nil, ks, &eCqOm)
+var ss4lv = f("type", &iLouB, nil, nil, ks, &es4lv)
+var s9ldo = s(&i9ldo, &m9ldo, nil, kT, &e9ldo)
+var sn7L2 = f("status", &iD4p3, nil, nil, ks, &en7L2)
+var sYWhw = s(&iYWhw, nil, nil, ki, &eYWhw)
+var sBjuh = s(&iBjuh, nil, nil, ki, &eBjuh)
+var sAIOC = s(&iAIOC, nil, nil, ks, &eAIOC)
+var si8co = s(&ii8co, &mi8co, nil, kT, &ei8co)
+var sUI7k = f("macAddress", &iFXf9, nil, nil, ks, &eUI7k)
+var sm3N6 = f("ips", &iPaqY, &mPaqY, nil, kL, &em3N6)
+var szkM0 = f("isPrimary", &pBoolean, nil, nil, kz, &ezkM0)
+var s2vsS = s(&i2vsS, &m2vsS, nil, kL, &e2vsS)
+var swRmO = f("member", &ii8co, &mi8co, nil, kT, &ewRmO)
+var sFlxv = s(&iFlxv, nil, nil, ks, &eFlxv)
+var sIopN = s(&iIopN, &mIopN, nil, kT, &eIopN)
+var sb6Ec = f("fullString", &iFXf9, nil, nil, ks, &eb6Ec)
+var sazRo = s(&iazRo, nil, nil, ks, &eazRo)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sPRxx = s(&iPRxx, &mPRxx, nil, kT, &ePRxx)
+var sZUUy = f("participatingResourceID", &iyu1K, &myu1K, nil, kU, &eZUUy)
+var stvtQ = f("launchStatus", &ihfRD, nil, nil, ks, &etvtQ)
+var syu1K = s(&iyu1K, &myu1K, nil, kU, &eyu1K)
+var s2uYj = f("sourceNetworkID", &iyAKO, nil, nil, ks, &e2uYj)
+var sdUYH = s(&idUYH, &mdUYH, nil, kL, &edUYH)
+var syAs8 = f("member", &iPRxx, &mPRxx, nil, kT, &eyAs8)
+var sgSpx = s(&igSpx, &mgSpx, nil, kT, &egSpx)
+var swz4q = f("sourceServerID", &iETsN, nil, nil, ks, &ewz4q)
+var sQblF = f("recoveryInstanceID", &iXzUV, nil, nil, ks, &eQblF)
+var sSKdT = f("launchStatus", &ihfRD, nil, nil, ks, &eSKdT)
+var snpX7 = f("launchActionsStatus", &iOr4f, &mOr4f, nil, kT, &enpX7)
+var sFhij = s(&iFhij, &mFhij, nil, kL, &eFhij)
+var si3xC = f("member", &igSpx, &mgSpx, nil, kT, &ei3xC)
+var sOmwc = s(&iOmwc, &mOmwc, nil, kL, &eOmwc)
+var sAKLr = f("member", &iKZf5, &mKZf5, nil, kT, &eAKLr)
+var sKZf5 = s(&iKZf5, &mKZf5, nil, kT, &eKZf5)
+var sL0ue = f("ruleID", &i3j1L, nil, nil, kl, &eL0ue)
+var sq3dp = f("units", &iVr9d, nil, nil, ks, &eq3dp)
+var sBpXN = f("interval", &iEodn, nil, nil, ki, &eBpXN)
+var sIJIB = f("retentionDuration", &iEodn, nil, nil, ki, &eIJIB)
+var sUGnt = f("enabled", &pBoolean, nil, nil, kz, &eUGnt)
+var sVr9d = s(&iVr9d, nil, nil, ks, &eVr9d)
+var s3j1L = s(&i3j1L, nil, nil, kl, &e3j1L)
+var scULp = s(&icULp, &mcULp, nil, kT, &ecULp)
+var syY4h = f("productCodeId", &iPEMR, nil, nil, ks, &eyY4h)
+var s3dvU = f("productCodeMode", &ivfI6, nil, nil, ks, &e3dvU)
+var sPEMR = s(&iPEMR, nil, nil, ks, &ePEMR)
+var svfI6 = s(&ivfI6, nil, nil, ks, &evfI6)
+var stDlH = s(&itDlH, &mtDlH, nil, kL, &etDlH)
+var sdvCL = f("member", &icULp, &mcULp, nil, kT, &edvCL)
+var sIIFi = s(&iIIFi, &mIIFi, nil, kT, &eIIFi)
+var s4Jw8 = f("ec2InstanceID", &ilzcG, nil, nil, ks, &e4Jw8)
+var svAJj = f("ec2InstanceState", &iOrvb, nil, nil, ks, &evAJj)
+var ssSoV = f("jobID", &iOycs, nil, nil, ks, &esSoV)
+var sG24o = f("recoveryInstanceID", &iXzUV, nil, nil, ks, &eG24o)
+var sXWk9 = f("sourceServerID", &iETsN, nil, nil, ks, &eXWk9)
+var s7KGH = f("arn", &iv8pW, nil, nil, ks, &e7KGH)
+var scO0J = f("tags", &iKRKN, &mKRKN, &t76, kM, &ecO0J)
+var s8JnX = f("failback", &ijMT0, &mjMT0, nil, kT, &e8JnX)
+var sSrI2 = f("dataReplicationInfo", &i8Pfb, &m8Pfb, nil, kT, &eSrI2)
+var sE3cR = f("recoveryInstanceProperties", &iWtJI, &mWtJI, nil, kT, &eE3cR)
+var sq3Ft = f("pointInTimeSnapshotDateTime", &iwo5N, nil, nil, ks, &eq3Ft)
+var slFzf = f("isDrill", &pBoolean, nil, nil, kz, &elFzf)
+var sEmok = f("originEnvironment", &iFlxv, nil, nil, ks, &eEmok)
+var sgr1t = f("originAvailabilityZone", &iKgyb, nil, nil, ks, &egr1t)
+var sg9hy = f("agentVersion", &iNugr, nil, nil, ks, &eg9hy)
+var sYIhz = f("sourceOutpostArn", &iazRo, nil, nil, ks, &eYIhz)
+var sZlHz = s(&iZlHz, &mZlHz, nil, kT, &eZlHz)
+var s1atS = f("error", &i0Hsl, nil, nil, ks, &e1atS)
+var s05mQ = f("rawError", &iRweW, nil, nil, ks, &e05mQ)
+var s8Pfb = s(&i8Pfb, &m8Pfb, nil, kT, &e8Pfb)
+var sm0D2 = f("lagDuration", &iwo5N, nil, nil, ks, &em0D2)
+var s1JeH = f("etaDateTime", &iwo5N, nil, nil, ks, &e1JeH)
+var smvMa = f("replicatedDisks", &iPXBk, &mPXBk, nil, kL, &emvMa)
+var sYgvQ = f("dataReplicationState", &i11gV, nil, nil, ks, &eYgvQ)
+var sK7CC = f("dataReplicationInitiation", &iQ3ca, &mQ3ca, nil, kT, &eK7CC)
+var s1qL1 = f("dataReplicationError", &iZlHz, &mZlHz, nil, kT, &e1qL1)
+var sFfhD = f("stagingAvailabilityZone", &iKgyb, nil, nil, ks, &eFfhD)
+var sB0vx = f("stagingOutpostArn", &iazRo, nil, nil, ks, &eB0vx)
+var sWTv1 = s(&iWTv1, &mWTv1, nil, kT, &eWTv1)
+var sWQ7j = f("deviceName", &iFXf9, nil, nil, ks, &eWQ7j)
+var sLRat = f("totalStorageBytes", &i3j1L, nil, nil, kl, &eLRat)
+var sCpyn = f("replicatedStorageBytes", &i3j1L, nil, nil, kl, &eCpyn)
+var scolq = f("rescannedStorageBytes", &i3j1L, nil, nil, kl, &ecolq)
+var sXUQj = f("backloggedStorageBytes", &i3j1L, nil, nil, kl, &eXUQj)
+var sPXBk = s(&iPXBk, &mPXBk, nil, kL, &ePXBk)
+var sEF6M = f("member", &iWTv1, &mWTv1, nil, kT, &eEF6M)
+var sQ3ca = s(&iQ3ca, &mQ3ca, nil, kT, &eQ3ca)
+var sTEVp = f("startDateTime", &iwo5N, nil, nil, ks, &eTEVp)
+var s0Mgt = f("steps", &i4Ih7, &m4Ih7, nil, kL, &e0Mgt)
+var sYMOJ = s(&iYMOJ, &mYMOJ, nil, kT, &eYMOJ)
+var sHyDH = f("name", &i0iEv, nil, nil, ks, &eHyDH)
+var sMiwI = f("status", &iaMFU, nil, nil, ks, &eMiwI)
+var s0iEv = s(&i0iEv, nil, nil, ks, &e0iEv)
+var s4Ih7 = s(&i4Ih7, &m4Ih7, nil, kL, &e4Ih7)
+var snsyk = f("member", &iYMOJ, &mYMOJ, nil, kT, &ensyk)
+var saMFU = s(&iaMFU, nil, nil, ks, &eaMFU)
+var s11gV = s(&i11gV, nil, nil, ks, &e11gV)
+var sNNIx = s(&iNNIx, &mNNIx, nil, kT, &eNNIx)
+var s1hWF = f("internalDeviceName", &iFXf9, nil, nil, ks, &e1hWF)
+var sR8lx = f("bytes", &i3j1L, nil, nil, kl, &eR8lx)
+var sbHTF = f("ebsVolumeID", &iKWK9, nil, nil, ks, &ebHTF)
+var sycDk = s(&iycDk, &mycDk, nil, kL, &eycDk)
+var sCwai = f("member", &iNNIx, &mNNIx, nil, kT, &eCwai)
+var sjMT0 = s(&ijMT0, &mjMT0, nil, kT, &ejMT0)
+var siHTs = f("failbackClientID", &iFXf9, nil, nil, ks, &eiHTs)
+var sKBn7 = f("failbackJobID", &iOycs, nil, nil, ks, &eKBn7)
+var s60oA = f("failbackInitiationTime", &iwo5N, nil, nil, ks, &e60oA)
+var sNadm = f("state", &i64Kv, nil, nil, ks, &eNadm)
+var scyA2 = f("agentLastSeenByServiceDateTime", &iwo5N, nil, nil, ks, &ecyA2)
+var sKBvy = f("failbackClientLastSeenByServiceDateTime", &iwo5N, nil, nil, ks, &eKBvy)
+var spRQ6 = f("failbackToOriginalServer", &pBoolean, nil, nil, kz, &epRQ6)
+var spCqH = f("firstByteDateTime", &iwo5N, nil, nil, ks, &epCqH)
+var sYaEY = f("elapsedReplicationDuration", &iwo5N, nil, nil, ks, &eYaEY)
+var sMKNJ = f("failbackLaunchType", &ii92V, nil, nil, ks, &eMKNJ)
+var sXzUV = s(&iXzUV, nil, nil, ks, &eXzUV)
+var sz9pE = s(&iz9pE, &mz9pE, nil, kL, &ez9pE)
+var sryQe = f("member", &iXzUV, nil, nil, ks, &eryQe)
+var sWtJI = s(&iWtJI, &mWtJI, nil, kT, &eWtJI)
+var shy82 = f("lastUpdatedDateTime", &iwo5N, nil, nil, ks, &ehy82)
+var stQxC = f("identificationHints", &iDLA4, &mDLA4, nil, kT, &etQxC)
+var st38I = f("networkInterfaces", &i2vsS, &m2vsS, nil, kL, &et38I)
+var sTzLV = f("disks", &iycDk, &mycDk, nil, kL, &eTzLV)
+var sXgeT = f("cpus", &i14Uw, &m14Uw, nil, kL, &eXgeT)
+var s2hIj = f("ramBytes", &i3j1L, nil, nil, kl, &e2hIj)
+var sjnm3 = f("os", &iIopN, &mIopN, nil, kT, &ejnm3)
+var sJOPM = s(&iJOPM, &mJOPM, nil, kL, &eJOPM)
+var s3ycq = f("member", &iXzUV, nil, nil, ks, &e3ycq)
+var sOn4W = s(&iOn4W, &mOn4W, nil, kT, &eOn4W)
+var sy1Sl = f("apiCallDateTime", &pTimestamp, nil, &t77, kt, &ey1Sl)
+var sc3dk = f("jobID", &iOycs, nil, nil, ks, &ec3dk)
+var s3LZp = f("lastRecoveryResult", &iA949, nil, nil, ks, &e3LZp)
+var slpiP = s(&ilpiP, nil, nil, ks, &elpiP)
+var sDODr = s(&iDODr, &mDODr, nil, kT, &eDODr)
+var sDheu = f("recoveryPlanArn", &igDok, nil, nil, ks, &eDheu)
+var slzev = f("name", &iPZse, nil, nil, ks, &elzev)
+var sULMt = f("description", &iDWuR, nil, nil, ks, &eULMt)
+var sFVkj = f("status", &ip9Vq, nil, nil, ks, &eFVkj)
+var sIpx3 = f("createdAt", &iwo5N, nil, nil, ks, &eIpx3)
+var sj2X3 = f("updatedAt", &iwo5N, nil, nil, ks, &ej2X3)
+var s2dUm = f("tags", &iKRKN, &mKRKN, &t76, kM, &e2dUm)
+var sDWuR = s(&iDWuR, nil, nil, ks, &eDWuR)
+var srJ3Z = s(&irJ3Z, &mrJ3Z, nil, kT, &erJ3Z)
+var sKb7v = f("recoveryPlanExecutionArn", &igDok, nil, nil, ks, &eKb7v)
+var sPH3A = f("recoveryPlanArn", &igDok, nil, nil, ks, &ePH3A)
+var sT75w = f("mode", &idoKv, nil, nil, ks, &eT75w)
+var sfyok = f("status", &iwxOH, nil, nil, ks, &efyok)
+var s4Ybn = f("startedAt", &iwo5N, nil, nil, ks, &e4Ybn)
+var sMexz = f("completedAt", &iwo5N, nil, nil, ks, &eMexz)
+var sKxYI = f("errorDetail", &iIqub, &mIqub, nil, kT, &eKxYI)
+var sdl4g = f("tags", &iKRKN, &mKRKN, &t76, kM, &edl4g)
+var sdoKv = s(&idoKv, nil, nil, ks, &edoKv)
+var s4qu7 = s(&i4qu7, &m4qu7, nil, kT, &e4qu7)
+var s0imA = f("serverArn", &iPt8X, nil, nil, ks, &e0imA)
+var sYmyf = f("impactLevel", &iTl1t, nil, nil, ks, &eYmyf)
+var s8u5s = f("jobID", &iOycs, nil, nil, ks, &e8u5s)
+var sCNFw = s(&iCNFw, &mCNFw, nil, kL, &eCNFw)
+var sy8pa = f("member", &i4qu7, &m4qu7, nil, kT, &ey8pa)
+var sZl5b = s(&iZl5b, &mZl5b, nil, kT, &eZl5b)
+var sSdRk = f("sourceServerID", &iETsN, nil, nil, ks, &eSdRk)
+var sXpfb = f("recoverySnapshotID", &iosaK, nil, nil, ks, &eXpfb)
+var sJQyH = s(&iJQyH, &mJQyH, nil, kL, &eJQyH)
+var siZ3f = f("member", &iZl5b, &mZl5b, nil, kT, &eiZ3f)
+var swxOH = s(&iwxOH, nil, nil, ks, &ewxOH)
+var sgYO8 = s(&igYO8, &mgYO8, nil, kT, &egYO8)
+var sHloo = f("recoveryPlanExecutionStepArn", &igDok, nil, nil, ks, &eHloo)
+var sMkBM = f("stepIndex", &iTPSV, nil, nil, ki, &eMkBM)
+var sbqoR = f("status", &iD4p3, nil, nil, ks, &ebqoR)
+var szmnp = f("stepName", &iibid, nil, nil, ks, &ezmnp)
+var s0rUx = f("configuration", &iTqlJ, &mTqlJ, nil, kU, &e0rUx)
+var sPp4O = f("errorDetail", &iIqub, &mIqub, nil, kT, &ePp4O)
+var s9nEz = f("attempt", &iEodn, nil, nil, ki, &e9nEz)
+var sTOCP = f("createdAt", &iwo5N, nil, nil, ks, &eTOCP)
+var sXVjM = f("updatedAt", &iwo5N, nil, nil, ks, &eXVjM)
+var sTqlJ = s(&iTqlJ, &mTqlJ, nil, kU, &eTqlJ)
+var skujt = f("executionServerStepConfiguration", &iReI6, &mReI6, nil, kT, &ekujt)
+var sOkzy = f("waitStepConfiguration", &izOxr, &mzOxr, nil, kT, &eOkzy)
+var sD4p3 = s(&iD4p3, nil, nil, ks, &eD4p3)
+var sxiKh = s(&ixiKh, &mxiKh, nil, kT, &exiKh)
+var sRfDy = f("recoveryPlanExecutionStepArn", &igDok, nil, nil, ks, &eRfDy)
+var sSKwm = f("stepName", &iibid, nil, nil, ks, &eSKwm)
+var smfA1 = f("stepIndex", &iTPSV, nil, nil, ki, &emfA1)
+var sLlEa = f("status", &iD4p3, nil, nil, ks, &eLlEa)
+var sL4In = f("configuration", &iTqlJ, &mTqlJ, nil, kU, &eL4In)
+var snDKP = f("errorDetail", &iIqub, &mIqub, nil, kT, &enDKP)
+var stuGl = s(&ituGl, &mtuGl, nil, kL, &etuGl)
+var szBPI = f("member", &ixiKh, &mxiKh, nil, kT, &ezBPI)
+var s8zyx = s(&i8zyx, &m8zyx, nil, kT, &e8zyx)
+var s8IGl = f("recoveryPlanExecutionArn", &igDok, nil, nil, ks, &e8IGl)
+var sEJfd = f("recoveryPlanArn", &igDok, nil, nil, ks, &eEJfd)
+var ssYxZ = f("mode", &idoKv, nil, nil, ks, &esYxZ)
+var smJ4O = f("status", &iwxOH, nil, nil, ks, &emJ4O)
+var sHPy0 = f("startedAt", &iwo5N, nil, nil, ks, &eHPy0)
+var sF332 = f("errorDetail", &iIqub, &mIqub, nil, kT, &eF332)
+var sPqMO = s(&iPqMO, &mPqMO, nil, kL, &ePqMO)
+var s0rGS = f("member", &i8zyx, &m8zyx, nil, kT, &e0rGS)
+var sPZse = s(&iPZse, nil, nil, ks, &ePZse)
+var sOemM = s(&iOemM, &mOemM, nil, kT, &eOemM)
+var sPtQm = f("serverArn", &iPt8X, nil, nil, ks, &ePtQm)
+var sndqZ = f("impactLevel", &iTl1t, nil, nil, ks, &endqZ)
+var sTl1t = s(&iTl1t, nil, nil, ks, &eTl1t)
+var svM4b = s(&ivM4b, &mvM4b, nil, kL, &evM4b)
+var stxPv = f("member", &iOemM, &mOemM, nil, kT, &etxPv)
+var sp9Vq = s(&ip9Vq, nil, nil, ks, &ep9Vq)
+var sreB6 = s(&ireB6, &mreB6, nil, kT, &ereB6)
+var sPZi4 = f("recoveryPlanStepArn", &igDok, nil, nil, ks, &ePZi4)
+var sd1eI = f("stepOrder", &iTPSV, nil, nil, ki, &ed1eI)
+var sTICc = f("stepName", &iibid, nil, nil, ks, &eTICc)
+var sciil = f("configuration", &itFgK, &mtFgK, nil, kU, &eciil)
+var sMUDX = f("createdAt", &iwo5N, nil, nil, ks, &eMUDX)
+var s4tEE = f("updatedAt", &iwo5N, nil, nil, ks, &e4tEE)
+var sd2dp = s(&id2dp, &md2dp, nil, kL, &ed2dp)
+var s8PuR = f("member", &igDok, nil, nil, ks, &e8PuR)
+var stFgK = s(&itFgK, &mtFgK, nil, kU, &etFgK)
+var sMPI2 = f("serverStepConfiguration", &iOApX, &mOApX, nil, kT, &eMPI2)
+var syKen = f("waitStepConfiguration", &izOxr, &mzOxr, nil, kT, &eyKen)
+var sFcl6 = s(&iFcl6, &mFcl6, nil, kL, &eFcl6)
+var sF855 = f("member", &ireB6, &mreB6, nil, kT, &eF855)
+var sibid = s(&iibid, nil, nil, ks, &eibid)
+var sTPSV = s(&iTPSV, nil, nil, ki, &eTPSV)
+var sxtRi = s(&ixtRi, &mxtRi, nil, kT, &extRi)
+var sAYuo = f("recoveryPlanArn", &igDok, nil, nil, ks, &eAYuo)
+var sGp5A = f("name", &iPZse, nil, nil, ks, &eGp5A)
+var sOVxV = f("status", &ip9Vq, nil, nil, ks, &eOVxV)
+var sgXqI = f("createdAt", &iwo5N, nil, nil, ks, &egXqI)
+var s8AIw = f("updatedAt", &iwo5N, nil, nil, ks, &e8AIw)
+var sVOtr = s(&iVOtr, &mVOtr, nil, kL, &eVOtr)
+var s54wc = f("member", &ixtRi, &mxtRi, nil, kT, &e54wc)
+var sA949 = s(&iA949, nil, nil, ks, &eA949)
+var s5Fnh = s(&i5Fnh, &m5Fnh, nil, kT, &e5Fnh)
+var sDs9R = f("snapshotID", &iosaK, nil, nil, ks, &eDs9R)
+var s1eM0 = f("sourceServerID", &iETsN, nil, nil, ks, &e1eM0)
+var slDat = f("expectedTimestamp", &iwo5N, nil, nil, ks, &elDat)
+var s72lp = f("timestamp", &iwo5N, nil, nil, ks, &e72lp)
+var sZLjq = f("ebsSnapshots", &iUBgw, &mUBgw, nil, kL, &eZLjq)
+var sosaK = s(&iosaK, nil, nil, ks, &eosaK)
+var sAMKY = s(&iAMKY, &mAMKY, nil, kL, &eAMKY)
+var smh9J = f("member", &i5Fnh, &m5Fnh, nil, kT, &emh9J)
+var sweM7 = s(&iweM7, nil, nil, ks, &eweM7)
+var sPdUS = s(&iPdUS, nil, nil, ks, &ePdUS)
+var soLqe = s(&ioLqe, nil, nil, ks, &eoLqe)
+var sUnZ5 = s(&iUnZ5, nil, nil, ks, &eUnZ5)
+var sYF1d = s(&iYF1d, &mYF1d, nil, kT, &eYF1d)
+var swPew = f("deviceName", &iFXf9, nil, nil, ks, &ewPew)
+var sZZn5 = f("isBootDisk", &pBoolean, nil, nil, kz, &eZZn5)
+var sAIRF = f("stagingDiskType", &iyJsi, nil, nil, ks, &eAIRF)
+var s3Nms = f("iops", &i3j1L, nil, nil, kl, &e3Nms)
+var sybq9 = f("throughput", &i3j1L, nil, nil, kl, &eybq9)
+var shK9q = f("optimizedStagingDiskType", &iyJsi, nil, nil, ks, &ehK9q)
+var soJ3b = s(&ioJ3b, &moJ3b, nil, kL, &eoJ3b)
+var sobN6 = f("member", &iYF1d, &mYF1d, nil, kT, &eobN6)
+var syJsi = s(&iyJsi, nil, nil, ks, &eyJsi)
+var sa9uV = s(&ia9uV, &ma9uV, nil, kT, &ea9uV)
+var sL8yD = f("replicationConfigurationTemplateID", &iS60P, nil, nil, ks, &eL8yD)
+var sO614 = f("arn", &iv8pW, nil, nil, ks, &eO614)
+var s0QGC = f("stagingAreaSubnetId", &iKBDv, nil, nil, ks, &e0QGC)
+var s6JJ1 = f("associateDefaultSecurityGroup", &pBoolean, nil, nil, kz, &e6JJ1)
+var sEZJN = f("replicationServersSecurityGroupsIDs", &i2Fq4, &m2Fq4, nil, kL, &eEZJN)
+var szU9P = f("replicationServerInstanceType", &iGBLt, nil, nil, ks, &ezU9P)
+var soMwt = f("useDedicatedReplicationServer", &pBoolean, nil, nil, kz, &eoMwt)
+var sC8lb = f("defaultLargeStagingDiskType", &ioLqe, nil, nil, ks, &eC8lb)
+var sNXai = f("ebsEncryption", &iUnZ5, nil, nil, ks, &eNXai)
+var sSGgx = f("ebsEncryptionKeyArn", &iv8pW, nil, nil, ks, &eSGgx)
+var s7nGr = f("bandwidthThrottling", &i3j1L, nil, nil, kl, &e7nGr)
+var stiF3 = f("dataPlaneRouting", &iPdUS, nil, nil, ks, &etiF3)
+var sfUFD = f("createPublicIP", &pBoolean, nil, nil, kz, &efUFD)
+var smqUh = f("stagingAreaTags", &iKRKN, &mKRKN, &t76, kM, &emqUh)
+var sKFPB = f("tags", &iKRKN, &mKRKN, &t76, kM, &eKFPB)
+var sdaiQ = f("pitPolicy", &iOmwc, &mOmwc, nil, kL, &edaiQ)
+var szsST = f("autoReplicateNewDisks", &pBoolean, nil, nil, kz, &ezsST)
+var seskr = f("internetProtocol", &iyq4l, nil, nil, ks, &eeskr)
+var sS60P = s(&iS60P, nil, nil, ks, &eS60P)
+var sw0gd = s(&iw0gd, &mw0gd, nil, kL, &ew0gd)
+var sLOC9 = f("member", &iS60P, nil, nil, ks, &eLOC9)
+var s1BnI = s(&i1BnI, &m1BnI, nil, kL, &e1BnI)
+var skoR8 = f("member", &ia9uV, &ma9uV, nil, kT, &ekoR8)
+var sUNvh = s(&iUNvh, nil, nil, ks, &eUNvh)
+var s2Fq4 = s(&i2Fq4, &m2Fq4, nil, kL, &e2Fq4)
+var siKZc = f("member", &ifSMn, nil, nil, ks, &eiKZc)
+var sZFHZ = s(&iZFHZ, nil, nil, ks, &eZFHZ)
+var svunP = s(&ivunP, &mvunP, &t78, kT, &evunP)
+var szfzD = f("message", &iRweW, nil, nil, ks, &ezfzD)
+var supZF = f("code", &iRweW, nil, nil, ks, &eupZF)
+var sZmpz = f("resourceId", &iRweW, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &iRweW, nil, nil, ks, &eG52Y)
+var sfSMn = s(&ifSMn, nil, nil, ks, &efSMn)
+var sulog = s(&iulog, nil, &t72, ks, &eulog)
+var sOApX = s(&iOApX, &mOApX, nil, kT, &eOApX)
+var svTI9 = f("servers", &ivM4b, &mvM4b, nil, kL, &evTI9)
+var s0a0b = s(&i0a0b, &m0a0b, &t79, kT, &e0a0b)
+var sqpX5 = f("message", &iRweW, nil, nil, ks, &eqpX5)
+var s4AFk = f("code", &iRweW, nil, nil, ks, &e4AFk)
+var se4zS = f("resourceId", &iRweW, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &iRweW, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &iRweW, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &iRweW, nil, nil, ks, &eIfFT)
+var s21x7 = s(&i21x7, nil, nil, ks, &e21x7)
+var sTabz = s(&iTabz, &mTabz, nil, kT, &eTabz)
+var sm4nC = f("originAccountID", &iNklB, nil, nil, ks, &em4nC)
+var s4PIo = f("originRegion", &iWIKK, nil, nil, ks, &e4PIo)
+var sFTuF = f("originAvailabilityZone", &iKgyb, nil, nil, ks, &eFTuF)
+var s024j = f("sourceOutpostArn", &iazRo, nil, nil, ks, &e024j)
+var sRFdT = s(&iRFdT, &mRFdT, nil, kT, &eRFdT)
+var sagZ6 = f("sourceNetworkID", &iyAKO, nil, nil, ks, &eagZ6)
+var sbJSc = f("sourceVpcID", &iMgRJ, nil, nil, ks, &ebJSc)
+var sDTck = f("arn", &iv8pW, nil, nil, ks, &eDTck)
+var sy2jE = f("tags", &iKRKN, &mKRKN, &t76, kM, &ey2jE)
+var sXvpn = f("replicationStatus", &iZFHZ, nil, nil, ks, &eXvpn)
+var ssd5b = f("replicationStatusDetails", &iulog, nil, &t76, ks, &esd5b)
+var sLL5c = f("cfnStackName", &ibCW6, nil, &t76, ks, &eLL5c)
+var shzCE = f("sourceRegion", &iWIKK, nil, nil, ks, &ehzCE)
+var s9wYn = f("sourceAccountID", &iNklB, nil, nil, ks, &e9wYn)
+var sAFmx = f("lastRecovery", &iOn4W, &mOn4W, nil, kT, &eAFmx)
+var sVnDX = f("launchedVpcID", &iMgRJ, nil, nil, ks, &eVnDX)
+var s91x0 = s(&i91x0, &m91x0, nil, kT, &e91x0)
+var sqKh2 = f("sourceNetworkID", &iyAKO, nil, nil, ks, &eqKh2)
+var sXrvo = f("sourceVpc", &iMgRJ, nil, nil, ks, &eXrvo)
+var sEtTp = f("targetVpc", &iMgRJ, nil, nil, ks, &eEtTp)
+var stHTY = f("stackName", &iRweW, nil, nil, ks, &etHTY)
+var syAKO = s(&iyAKO, nil, nil, ks, &eyAKO)
+var smKDc = s(&imKDc, &mmKDc, nil, kL, &emKDc)
+var s3Sr4 = f("member", &iRFdT, &mRFdT, nil, kT, &e3Sr4)
+var sQgtG = s(&iQgtG, &mQgtG, nil, kT, &eQgtG)
+var s346D = f("lastUpdatedDateTime", &iwo5N, nil, nil, ks, &e346D)
+var sZdi3 = f("recommendedInstanceType", &iGBLt, nil, nil, ks, &eZdi3)
+var s4LQQ = f("identificationHints", &iDLA4, &mDLA4, nil, kT, &e4LQQ)
+var swcG6 = f("networkInterfaces", &i2vsS, &m2vsS, nil, kL, &ewcG6)
+var sT2VV = f("disks", &iG7xR, &mG7xR, nil, kL, &eT2VV)
+var s2uSn = f("cpus", &i14Uw, &m14Uw, nil, kL, &e2uSn)
+var swNRd = f("ramBytes", &i3j1L, nil, nil, kl, &ewNRd)
+var scmgD = f("os", &iIopN, &mIopN, nil, kT, &ecmgD)
+var s5fPK = f("supportsNitroInstances", &pBoolean, nil, nil, kz, &e5fPK)
+var s1Km3 = f("architecture", &ibROQ, nil, nil, ks, &e1Km3)
+var sftnv = s(&iftnv, &mftnv, nil, kT, &eftnv)
+var sWs7x = f("sourceServerID", &iETsN, nil, nil, ks, &eWs7x)
+var sP22E = f("arn", &iv8pW, nil, nil, ks, &eP22E)
+var stBA0 = f("tags", &iKRKN, &mKRKN, &t76, kM, &etBA0)
+var skJ3q = f("recoveryInstanceId", &iXzUV, nil, nil, ks, &ekJ3q)
+var sjUvW = f("lastLaunchResult", &izyvf, nil, nil, ks, &ejUvW)
+var s4naQ = f("dataReplicationInfo", &iMjro, &mMjro, nil, kT, &e4naQ)
+var slO6l = f("lifeCycle", &i8wqu, &m8wqu, nil, kT, &elO6l)
+var swVZW = f("sourceProperties", &iQgtG, &mQgtG, nil, kT, &ewVZW)
+var sJmtF = f("stagingArea", &idyiA, &mdyiA, nil, kT, &eJmtF)
+var svdWV = f("sourceCloudProperties", &iTabz, &mTabz, nil, kT, &evdWV)
+var sBGCS = f("replicationDirection", &iUNvh, nil, nil, ks, &eBGCS)
+var sag6X = f("reversedDirectionSourceServerArn", &iPt8X, nil, nil, ks, &eag6X)
+var sGHYw = f("sourceNetworkID", &iyAKO, nil, nil, ks, &eGHYw)
+var sBwtt = f("agentVersion", &iNugr, nil, nil, ks, &eBwtt)
+var sVsxM = f("multiAzEnabledType", &iAIOC, nil, nil, ks, &eVsxM)
+var sbROQ = s(&ibROQ, nil, nil, ks, &ebROQ)
+var sPt8X = s(&iPt8X, nil, nil, ks, &ePt8X)
+var sETsN = s(&iETsN, nil, nil, ks, &eETsN)
+var sDj0G = s(&iDj0G, &mDj0G, nil, kL, &eDj0G)
+var sA861 = f("member", &iETsN, nil, nil, ks, &eA861)
+var sZQpg = s(&iZQpg, &mZQpg, nil, kL, &eZQpg)
+var sxhmV = f("member", &iftnv, &mftnv, nil, kT, &exhmV)
+var sYUYn = s(&iYUYn, nil, nil, ks, &eYUYn)
+var sdyiA = s(&idyiA, &mdyiA, nil, kT, &edyiA)
+var sMjmZ = f("status", &iEfrT, nil, nil, ks, &eMjmZ)
+var s6pqr = f("stagingAccountID", &iNklB, nil, nil, ks, &e6pqr)
+var sNPvn = f("stagingSourceServerArn", &iv8pW, nil, nil, ks, &eNPvn)
+var sbGxy = f("errorMessage", &iRweW, nil, nil, ks, &ebGxy)
+var s3Gfc = s(&i3Gfc, &m3Gfc, nil, kT, &e3Gfc)
+var sQP3B = f("hostname", &iFXf9, nil, nil, ks, &eQP3B)
+var sNwZf = f("arn", &iPt8X, nil, nil, ks, &eNwZf)
+var s5h9J = f("tags", &iKRKN, &mKRKN, &t76, kM, &e5h9J)
+var s0Ae4 = s(&i0Ae4, &m0Ae4, nil, kL, &e0Ae4)
+var spDsh = f("member", &i3Gfc, &m3Gfc, nil, kT, &epDsh)
+var sTj8p = s(&iTj8p, &mTj8p, nil, kL, &eTj8p)
+var snMIq = f("member", &iXzUV, nil, nil, ks, &enMIq)
+var s34nO = s(&i34nO, &m34nO, nil, kT, &e34nO)
+var sn9pG = f("sourceServerID", &iETsN, nil, nil, ks, &en9pG)
+var sKiQU = f("recoverySnapshotID", &iosaK, nil, nil, ks, &eKiQU)
+var sdBgO = s(&idBgO, &mdBgO, nil, kL, &edBgO)
+var sRQHI = f("member", &i34nO, &m34nO, nil, kT, &eRQHI)
+var sIdhr = s(&iIdhr, &mIdhr, nil, kL, &eIdhr)
+var syIm3 = f("member", &izPQo, &mzPQo, nil, kT, &eyIm3)
+var szPQo = s(&izPQo, &mzPQo, nil, kT, &ezPQo)
+var sG35a = f("sourceNetworkID", &iyAKO, nil, nil, ks, &eG35a)
+var sR373 = f("cfnStackName", &ibCW6, nil, &t76, ks, &eR373)
+var sgDok = s(&igDok, nil, nil, ks, &egDok)
+var sEodn = s(&iEodn, nil, nil, ki, &eEodn)
+var sKBDv = s(&iKBDv, nil, nil, ks, &eKBDv)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, &t72, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var sKRKN = s(&iKRKN, &mKRKN, &t72, kM, &eKRKN)
+var sH8Qe = f("key", &inU9A, nil, nil, ks, &eH8Qe)
+var sr0GT = f("value", &iH8rv, nil, nil, ks, &er0GT)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sMPGX = s(&iMPGX, nil, nil, ks, &eMPGX)
+var sOkKV = s(&iOkKV, &mOkKV, &t80, kT, &eOkKV)
+var sJb8b = f("message", &iRweW, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &iRweW, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &iRweW, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &iRweW, nil, &t75, ks, &ezMF9)
+var sQP3M = s(&iQP3M, &mQP3M, &t81, kT, &eQP3M)
+var sgtBr = f("message", &iRweW, nil, nil, ks, &egtBr)
+var s1b2P = f("code", &iRweW, nil, nil, ks, &e1b2P)
+var sOfYK = s(&iOfYK, &mOfYK, &t81, kT, &eOfYK)
+var sCVAt = f("message", &iRweW, nil, nil, ks, &eCVAt)
+var sTOgZ = f("code", &iRweW, nil, nil, ks, &eTOgZ)
+var spjkU = f("reason", &iRTRn, nil, nil, ks, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &iRweW, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &iRweW, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sRTRn = s(&iRTRn, nil, nil, ks, &eRTRn)
+var sDg8s = s(&iDg8s, nil, nil, ks, &eDg8s)
+var sY3wI = s(&iY3wI, &mY3wI, nil, kM, &eY3wI)
+var siR18 = f("key", &iRweW, nil, nil, ks, &eiR18)
+var sLcj9 = f("value", &iFVZ0, &mFVZ0, nil, kM, &eLcj9)
+var sONCm = s(&iONCm, &mONCm, nil, kM, &eONCm)
+var sA6Mh = f("key", &iRweW, nil, nil, ks, &eA6Mh)
+var sOwL5 = f("value", &itDlH, &mtDlH, nil, kL, &eOwL5)
+var seb0e = s(&ieb0e, &meb0e, nil, kM, &eeb0e)
+var sipfV = f("key", &iRweW, nil, nil, ks, &eipfV)
+var srSiV = f("value", &i3j1L, nil, nil, kl, &erSiV)
+var sMgRJ = s(&iMgRJ, nil, nil, ks, &eMgRJ)
+var sGDbe = s(&iGDbe, nil, nil, ki, &eGDbe)
+var szOxr = s(&izOxr, &mzOxr, nil, kT, &ezOxr)
+var s75aO = f("waitDurationMinutes", &iGDbe, nil, nil, ki, &e75aO)
+var sB70f = s(&iB70f, &mB70f, nil, kT, &eB70f)
+var s1Un0 = f("sourceNetworkID", &iyAKO, nil, nil, ks, &e1Un0)
+var sq7w4 = f("cfnStackName", &ibCW6, nil, &t76, ks, &eq7w4)
+var suitE = s(&iuitE, &muitE, nil, kT, &euitE)
+var sRGVb = f("job", &iLr36, &mLr36, nil, kT, &eRGVb)
+var sDcKs = s(&iDcKs, &mDcKs, nil, kT, &eDcKs)
+var sxS1j = f("recoveryPlanExecutionArn", &igDok, nil, nil, ks, &exS1j)
+var sc9v4 = s(&ic9v4, &mc9v4, nil, kT, &ec9v4)
+var s743A = f("recoveryPlanExecution", &irJ3Z, &mrJ3Z, nil, kT, &e743A)
+var s1VU2 = s(&i1VU2, &m1VU2, nil, kT, &e1VU2)
+var sOwcy = f("sourceServerArn", &iPt8X, nil, nil, ks, &eOwcy)
+var so9zW = f("tags", &iKRKN, &mKRKN, &t76, kM, &eo9zW)
+var si6Nw = s(&ii6Nw, &mi6Nw, nil, kT, &ei6Nw)
+var sKolB = f("sourceServer", &iftnv, &mftnv, nil, kT, &eKolB)
+var s0hr6 = s(&i0hr6, &m0hr6, nil, kT, &e0hr6)
+var sR0jw = f("tags", &iKRKN, &mKRKN, &t76, kM, &eR0jw)
+var sIy0v = f("launchDisposition", &ilqpN, nil, nil, ks, &eIy0v)
+var sj5Ka = f("targetInstanceTypeRightSizingMethod", &iMPGX, nil, nil, ks, &ej5Ka)
+var smus9 = f("copyPrivateIp", &pBoolean, nil, nil, kz, &emus9)
+var sxqLs = f("copyTags", &pBoolean, nil, nil, kz, &exqLs)
+var sHRg0 = f("licensing", &irGZB, &mrGZB, nil, kT, &eHRg0)
+var s2FCf = f("exportBucketArn", &iv8pW, nil, nil, ks, &e2FCf)
+var sPD4u = f("postLaunchEnabled", &pBoolean, nil, nil, kz, &ePD4u)
+var sxinp = f("launchIntoSourceInstance", &pBoolean, nil, nil, kz, &exinp)
+var sKoEc = f("recoveryMode", &ilpiP, nil, nil, ks, &eKoEc)
+var s2flP = s(&i2flP, &m2flP, nil, kT, &e2flP)
+var s4Qu8 = f("launchConfigurationTemplate", &iLrWd, &mLrWd, nil, kT, &e4Qu8)
+var s1r3H = s(&i1r3H, &m1r3H, nil, kT, &e1r3H)
+var sAvFd = f("name", &iPZse, nil, nil, ks, &eAvFd)
+var s3b8F = f("description", &iDWuR, nil, nil, ks, &e3b8F)
+var sIiBJ = f("clientToken", &i2yC1, nil, nil, ks, &eIiBJ)
+var sssMx = f("tags", &iKRKN, &mKRKN, &t76, kM, &essMx)
+var sbQ4f = s(&ibQ4f, &mbQ4f, nil, kT, &ebQ4f)
+var sLNzV = f("recoveryPlan", &iDODr, &mDODr, nil, kT, &eLNzV)
+var slH1T = s(&ilH1T, &mlH1T, nil, kT, &elH1T)
+var skxN2 = f("recoveryPlanArn", &igDok, nil, nil, ks, &ekxN2)
+var shIbv = f("stepName", &iibid, nil, nil, ks, &ehIbv)
+var sN1O1 = f("stepOrder", &iTPSV, nil, nil, ki, &eN1O1)
+var swDpV = f("configuration", &itFgK, &mtFgK, nil, kU, &ewDpV)
+var sjKS3 = f("clientToken", &i2yC1, nil, nil, ks, &ejKS3)
+var svad9 = s(&ivad9, &mvad9, nil, kT, &evad9)
+var sVUNf = f("recoveryPlanStep", &ireB6, &mreB6, nil, kT, &eVUNf)
+var st0AC = s(&it0AC, &mt0AC, nil, kT, &et0AC)
+var smsKD = f("stagingAreaSubnetId", &iKBDv, nil, nil, ks, &emsKD)
+var sybgV = f("associateDefaultSecurityGroup", &pBoolean, nil, nil, kz, &eybgV)
+var sAl1K = f("replicationServersSecurityGroupsIDs", &i2Fq4, &m2Fq4, nil, kL, &eAl1K)
+var sDxLn = f("replicationServerInstanceType", &iGBLt, nil, nil, ks, &eDxLn)
+var sqVas = f("useDedicatedReplicationServer", &pBoolean, nil, nil, kz, &eqVas)
+var sRRm0 = f("defaultLargeStagingDiskType", &ioLqe, nil, nil, ks, &eRRm0)
+var sQ7HT = f("ebsEncryption", &iUnZ5, nil, nil, ks, &eQ7HT)
+var s2Pkx = f("ebsEncryptionKeyArn", &iv8pW, nil, nil, ks, &e2Pkx)
+var sfMgE = f("bandwidthThrottling", &i3j1L, nil, nil, kl, &efMgE)
+var sIfjn = f("dataPlaneRouting", &iPdUS, nil, nil, ks, &eIfjn)
+var sMnDM = f("createPublicIP", &pBoolean, nil, nil, kz, &eMnDM)
+var smrYI = f("stagingAreaTags", &iKRKN, &mKRKN, &t76, kM, &emrYI)
+var sK0nS = f("pitPolicy", &iOmwc, &mOmwc, nil, kL, &eK0nS)
+var ssdOE = f("tags", &iKRKN, &mKRKN, &t76, kM, &esdOE)
+var soJys = f("autoReplicateNewDisks", &pBoolean, nil, nil, kz, &eoJys)
+var s1nZ3 = f("internetProtocol", &iyq4l, nil, nil, ks, &e1nZ3)
+var sOu7k = s(&iOu7k, &mOu7k, nil, kT, &eOu7k)
+var sC2gb = f("vpcID", &iMgRJ, nil, nil, ks, &eC2gb)
+var sbUtU = f("originAccountID", &iNklB, nil, nil, ks, &ebUtU)
+var ssuNE = f("originRegion", &iWIKK, nil, nil, ks, &esuNE)
+var sJmok = f("tags", &iKRKN, &mKRKN, &t76, kM, &eJmok)
+var snT4V = s(&inT4V, &mnT4V, nil, kT, &enT4V)
+var s3D9f = f("sourceNetworkID", &iyAKO, nil, nil, ks, &e3D9f)
+var sC6SA = s(&iC6SA, &mC6SA, nil, kT, &eC6SA)
+var s4xX6 = f("jobID", &iOycs, nil, nil, ks, &e4xX6)
+var s14qo = s(&i14qo, nil, nil, kT, &e14qo)
+var s10zB = s(&i10zB, &m10zB, nil, kT, &e10zB)
+var sU8KX = f("resourceId", &ipB2X, nil, nil, ks, &eU8KX)
+var sEVlL = f("actionId", &iwUYj, nil, nil, ks, &eEVlL)
+var sZdHQ = s(&iZdHQ, nil, nil, kT, &eZdHQ)
+var s9CmA = s(&i9CmA, &m9CmA, nil, kT, &e9CmA)
+var suVor = f("launchConfigurationTemplateID", &izuTY, nil, nil, ks, &euVor)
+var s44Ge = s(&i44Ge, nil, nil, kT, &e44Ge)
+var soaXN = s(&ioaXN, &moaXN, nil, kT, &eoaXN)
+var sgmwk = f("recoveryInstanceID", &iXzUV, nil, nil, ks, &egmwk)
+var sDdaG = s(&iDdaG, &mDdaG, nil, kT, &eDdaG)
+var sslzB = f("recoveryPlanExecutionArn", &igDok, nil, nil, ks, &eslzB)
+var sMl5S = s(&iMl5S, &mMl5S, nil, kT, &eMl5S)
+var sUfrG = f("recoveryPlanExecutionArn", &igDok, nil, nil, ks, &eUfrG)
+var s9Z6e = s(&i9Z6e, &m9Z6e, nil, kT, &e9Z6e)
+var snHR4 = f("recoveryPlanArn", &igDok, nil, nil, ks, &enHR4)
+var sRc4H = s(&iRc4H, &mRc4H, nil, kT, &eRc4H)
+var smreU = f("recoveryPlanArn", &igDok, nil, nil, ks, &emreU)
+var sFhlR = s(&iFhlR, &mFhlR, nil, kT, &eFhlR)
+var sajsR = f("recoveryPlanStepArn", &igDok, nil, nil, ks, &eajsR)
+var sguQp = s(&iguQp, &mguQp, nil, kT, &eguQp)
+var sLM4K = f("recoveryPlanStepArn", &igDok, nil, nil, ks, &eLM4K)
+var sLHKf = s(&iLHKf, &mLHKf, nil, kT, &eLHKf)
+var sDRsL = f("replicationConfigurationTemplateID", &iS60P, nil, nil, ks, &eDRsL)
+var sXAzi = s(&iXAzi, nil, nil, kT, &eXAzi)
+var stU9K = s(&itU9K, &mtU9K, nil, kT, &etU9K)
+var sXeqc = f("sourceNetworkID", &iyAKO, nil, nil, ks, &eXeqc)
+var s0pV9 = s(&i0pV9, nil, nil, kT, &e0pV9)
+var s3VOO = s(&i3VOO, &m3VOO, nil, kT, &e3VOO)
+var sZaKO = f("sourceServerID", &iETsN, nil, nil, ks, &eZaKO)
+var sjqNX = s(&ijqNX, nil, nil, kT, &ejqNX)
+var syqvs = s(&iyqvs, &myqvs, nil, kT, &eyqvs)
+var sy9pD = f("jobID", &iOycs, nil, nil, ks, &ey9pD)
+var sxDNX = f("maxResults", &iEodn, nil, nil, ki, &exDNX)
+var st9b5 = f("nextToken", &iMfLZ, nil, nil, ks, &et9b5)
+var sFNFP = s(&iFNFP, &mFNFP, nil, kT, &eFNFP)
+var shjso = f("items", &i2KvZ, &m2KvZ, nil, kL, &ehjso)
+var sqrOr = f("nextToken", &iMfLZ, nil, nil, ks, &eqrOr)
+var sRkBP = s(&iRkBP, &mRkBP, nil, kT, &eRkBP)
+var su0Jg = f("filters", &inD7Z, &mnD7Z, nil, kT, &eu0Jg)
+var sWyy3 = f("maxResults", &iEodn, nil, nil, ki, &eWyy3)
+var s2ZFZ = f("nextToken", &iMfLZ, nil, nil, ks, &e2ZFZ)
+var sDzWj = s(&iDzWj, &mDzWj, nil, kT, &eDzWj)
+var s6e1V = f("items", &iIwt9, &mIwt9, nil, kL, &e6e1V)
+var sEFhm = f("nextToken", &iMfLZ, nil, nil, ks, &eEFhm)
+var sapTA = s(&iapTA, &mapTA, nil, kT, &eapTA)
+var sX2KS = f("launchConfigurationTemplateIDs", &i821y, &m821y, nil, kL, &eX2KS)
+var ssUeg = f("maxResults", &iBjuh, nil, nil, ki, &esUeg)
+var syHha = f("nextToken", &iMfLZ, nil, nil, ks, &eyHha)
+var sjVfY = s(&ijVfY, &mjVfY, nil, kT, &ejVfY)
+var sr59h = f("items", &inGMQ, &mnGMQ, nil, kL, &er59h)
+var sQ8ME = f("nextToken", &iMfLZ, nil, nil, ks, &eQ8ME)
+var s5UFJ = s(&i5UFJ, &m5UFJ, nil, kT, &e5UFJ)
+var s11f8 = f("filters", &ikHrw, &mkHrw, nil, kT, &e11f8)
+var sLjUa = f("maxResults", &iEodn, nil, nil, ki, &eLjUa)
+var sOH76 = f("nextToken", &iMfLZ, nil, nil, ks, &eOH76)
+var st4ed = s(&it4ed, &mt4ed, nil, kT, &et4ed)
+var s82KQ = f("nextToken", &iMfLZ, nil, nil, ks, &e82KQ)
+var sTFRQ = f("items", &itdlW, &mtdlW, nil, kL, &eTFRQ)
+var sFgKY = s(&iFgKY, &mFgKY, nil, kT, &eFgKY)
+var scLni = f("sourceServerID", &iETsN, nil, nil, ks, &ecLni)
+var sOHvc = f("filters", &iw71l, &mw71l, nil, kT, &eOHvc)
+var sEpiG = f("order", &iweM7, nil, nil, ks, &eEpiG)
+var sdP0C = f("maxResults", &iEodn, nil, nil, ki, &edP0C)
+var syp75 = f("nextToken", &iMfLZ, nil, nil, ks, &eyp75)
+var sfdF8 = s(&ifdF8, &mfdF8, nil, kT, &efdF8)
+var sV249 = f("items", &iAMKY, &mAMKY, nil, kL, &eV249)
+var sLIm3 = f("nextToken", &iMfLZ, nil, nil, ks, &eLIm3)
+var sq8x0 = s(&iq8x0, &mq8x0, nil, kT, &eq8x0)
+var swUDi = f("replicationConfigurationTemplateIDs", &iw0gd, &mw0gd, nil, kL, &ewUDi)
+var sjgWt = f("maxResults", &iEodn, nil, nil, ki, &ejgWt)
+var sFcrq = f("nextToken", &iMfLZ, nil, nil, ks, &eFcrq)
+var sZjDv = s(&iZjDv, &mZjDv, nil, kT, &eZjDv)
+var sROwQ = f("items", &i1BnI, &m1BnI, nil, kL, &eROwQ)
+var sb4hr = f("nextToken", &iMfLZ, nil, nil, ks, &eb4hr)
+var sITNn = s(&iITNn, &mITNn, nil, kT, &eITNn)
+var seEcF = f("filters", &iehND, &mehND, nil, kT, &eeEcF)
+var sWIDD = f("maxResults", &iEodn, nil, nil, ki, &eWIDD)
+var s5Y9q = f("nextToken", &iMfLZ, nil, nil, ks, &e5Y9q)
+var s1sKg = s(&i1sKg, &m1sKg, nil, kT, &e1sKg)
+var sj2uY = f("items", &imKDc, &mmKDc, nil, kL, &ej2uY)
+var s3rRm = f("nextToken", &iMfLZ, nil, nil, ks, &e3rRm)
+var syzQY = s(&iyzQY, &myzQY, nil, kT, &eyzQY)
+var skyer = f("filters", &i4ca0, &m4ca0, nil, kT, &ekyer)
+var sEUQz = f("maxResults", &iEodn, nil, nil, ki, &eEUQz)
+var stPuS = f("nextToken", &iMfLZ, nil, nil, ks, &etPuS)
+var sIgcZ = s(&iIgcZ, &mIgcZ, nil, kT, &eIgcZ)
+var sw6rf = f("items", &iZQpg, &mZQpg, nil, kL, &ew6rf)
+var sUJdR = f("nextToken", &iMfLZ, nil, nil, ks, &eUJdR)
+var sq200 = s(&iq200, &mq200, nil, kT, &eq200)
+var sAdq7 = f("recoveryInstanceID", &iXzUV, nil, nil, ks, &eAdq7)
+var sJwTI = s(&iJwTI, &mJwTI, nil, kT, &eJwTI)
+var sV48g = f("sourceServerID", &iETsN, nil, nil, ks, &eV48g)
+var sWW6k = s(&iWW6k, &mWW6k, nil, kT, &eWW6k)
+var sFzdC = f("sourceNetworkID", &iyAKO, nil, nil, ks, &eFzdC)
+var sMYcY = s(&iMYcY, &mMYcY, nil, kT, &eMYcY)
+var s02yZ = f("s3DestinationUrl", &iRweW, nil, nil, ks, &e02yZ)
+var sH1TX = s(&iH1TX, &mH1TX, nil, kT, &eH1TX)
+var si5Sh = f("recoveryInstanceID", &iXzUV, nil, nil, ks, &ei5Sh)
+var sW6ls = s(&iW6ls, &mW6ls, nil, kT, &eW6ls)
+var swPQu = f("recoveryInstanceID", &iXzUV, nil, nil, ks, &ewPQu)
+var sSNR8 = f("name", &iFXf9, nil, nil, ks, &eSNR8)
+var sxy0U = f("bandwidthThrottling", &i3j1L, nil, nil, kl, &exy0U)
+var sWTwu = f("usePrivateIP", &pBoolean, nil, nil, kz, &eWTwu)
+var sKC78 = f("internetProtocol", &iyq4l, nil, nil, ks, &eKC78)
+var syj5h = s(&iyj5h, &myj5h, nil, kT, &eyj5h)
+var sODA1 = f("sourceServerID", &iETsN, nil, nil, ks, &eODA1)
+var sYLph = s(&iYLph, &mYLph, nil, kT, &eYLph)
+var sNQYf = f("sourceServerID", &iETsN, nil, nil, ks, &eNQYf)
+var s7ehK = f("name", &i21x7, nil, nil, ks, &e7ehK)
+var s298x = f("ec2LaunchTemplateID", &iFXf9, nil, nil, ks, &e298x)
+var sc4ME = f("launchDisposition", &ilqpN, nil, nil, ks, &ec4ME)
+var sOsH9 = f("targetInstanceTypeRightSizingMethod", &iMPGX, nil, nil, ks, &eOsH9)
+var sL4FC = f("copyPrivateIp", &pBoolean, nil, nil, kz, &eL4FC)
+var sEtZn = f("copyTags", &pBoolean, nil, nil, kz, &eEtZn)
+var sb6tL = f("licensing", &irGZB, &mrGZB, nil, kT, &eb6tL)
+var sUFWp = f("postLaunchEnabled", &pBoolean, nil, nil, kz, &eUFWp)
+var sfXqI = f("launchIntoInstanceProperties", &iTEzg, &mTEzg, nil, kT, &efXqI)
+var s1dzd = f("recoveryMode", &ilpiP, nil, nil, ks, &e1dzd)
+var sjitO = s(&ijitO, &mjitO, nil, kT, &ejitO)
+var scim6 = f("recoveryPlanExecutionArn", &igDok, nil, nil, ks, &ecim6)
+var sK13R = s(&iK13R, &mK13R, nil, kT, &eK13R)
+var sVBSs = f("recoveryPlanExecution", &irJ3Z, &mrJ3Z, nil, kT, &eVBSs)
+var sagCd = s(&iagCd, &magCd, nil, kT, &eagCd)
+var so0W3 = f("recoveryPlanExecutionStepArn", &igDok, nil, nil, ks, &eo0W3)
+var sYqjq = s(&iYqjq, &mYqjq, nil, kT, &eYqjq)
+var sMBOg = f("recoveryPlanExecutionStep", &igYO8, &mgYO8, nil, kT, &eMBOg)
+var sOfoi = s(&iOfoi, &mOfoi, nil, kT, &eOfoi)
+var s2hxJ = f("recoveryPlanArn", &igDok, nil, nil, ks, &e2hxJ)
+var sy0zh = s(&iy0zh, &my0zh, nil, kT, &ey0zh)
+var sxPdn = f("recoveryPlan", &iDODr, &mDODr, nil, kT, &exPdn)
+var sJMcz = s(&iJMcz, &mJMcz, nil, kT, &eJMcz)
+var sgWAf = f("recoveryPlanStepArn", &igDok, nil, nil, ks, &egWAf)
+var sl2mK = s(&il2mK, &ml2mK, nil, kT, &el2mK)
+var sUXI7 = f("recoveryPlanStep", &ireB6, &mreB6, nil, kT, &eUXI7)
+var sX88g = s(&iX88g, &mX88g, nil, kT, &eX88g)
+var s5hA1 = f("sourceServerID", &iETsN, nil, nil, ks, &e5hA1)
+var s98v2 = s(&i98v2, &m98v2, nil, kT, &e98v2)
+var s9ZEF = f("sourceServerID", &iETsN, nil, nil, ks, &e9ZEF)
+var s94Io = f("name", &i21x7, nil, nil, ks, &e94Io)
+var sxGjE = f("stagingAreaSubnetId", &iKBDv, nil, nil, ks, &exGjE)
+var sniyc = f("associateDefaultSecurityGroup", &pBoolean, nil, nil, kz, &eniyc)
+var ssUpi = f("replicationServersSecurityGroupsIDs", &i2Fq4, &m2Fq4, nil, kL, &esUpi)
+var skUyu = f("replicationServerInstanceType", &iGBLt, nil, nil, ks, &ekUyu)
+var sJq7A = f("useDedicatedReplicationServer", &pBoolean, nil, nil, kz, &eJq7A)
+var sEQkK = f("defaultLargeStagingDiskType", &ioLqe, nil, nil, ks, &eEQkK)
+var sTro6 = f("replicatedDisks", &ioJ3b, &moJ3b, nil, kL, &eTro6)
+var svgRx = f("ebsEncryption", &iUnZ5, nil, nil, ks, &evgRx)
+var stUJl = f("ebsEncryptionKeyArn", &iv8pW, nil, nil, ks, &etUJl)
+var sfiFQ = f("bandwidthThrottling", &i3j1L, nil, nil, kl, &efiFQ)
+var suZiB = f("dataPlaneRouting", &iPdUS, nil, nil, ks, &euZiB)
+var sIgZu = f("createPublicIP", &pBoolean, nil, nil, kz, &eIgZu)
+var s20wz = f("stagingAreaTags", &iKRKN, &mKRKN, &t76, kM, &e20wz)
+var sbJdf = f("pitPolicy", &iOmwc, &mOmwc, nil, kL, &ebJdf)
+var sc8jt = f("autoReplicateNewDisks", &pBoolean, nil, nil, kz, &ec8jt)
+var sprzU = f("internetProtocol", &iyq4l, nil, nil, ks, &eprzU)
+var s8uVj = s(&i8uVj, nil, nil, kT, &e8uVj)
+var szTRG = s(&izTRG, nil, nil, kT, &ezTRG)
+var sLZnd = s(&iLZnd, &mLZnd, nil, kT, &eLZnd)
+var sasG5 = f("stagingAccountID", &iNklB, nil, nil, ks, &easG5)
+var soIrx = f("maxResults", &iYWhw, nil, nil, ki, &eoIrx)
+var svaRO = f("nextToken", &iMfLZ, nil, nil, ks, &evaRO)
+var sa1rI = s(&ia1rI, &ma1rI, nil, kT, &ea1rI)
+var sLkUR = f("items", &i0Ae4, &m0Ae4, nil, kL, &eLkUR)
+var sJhpL = f("nextToken", &iMfLZ, nil, nil, ks, &eJhpL)
+var sChzE = s(&iChzE, &mChzE, nil, kT, &eChzE)
+var sxuPs = f("resourceId", &ipB2X, nil, nil, ks, &exuPs)
+var sISUC = f("filters", &im8I1, &mm8I1, nil, kT, &eISUC)
+var smdey = f("maxResults", &iBjuh, nil, nil, ki, &emdey)
+var sKZm4 = f("nextToken", &iMfLZ, nil, nil, ks, &eKZm4)
+var sD5in = s(&iD5in, &mD5in, nil, kT, &eD5in)
+var smzAT = f("items", &iUg11, &mUg11, nil, kL, &emzAT)
+var sVM9D = f("nextToken", &iMfLZ, nil, nil, ks, &eVM9D)
+var sbaS9 = s(&ibaS9, &mbaS9, nil, kT, &ebaS9)
+var sMEMu = f("recoveryPlanArn", &igDok, nil, nil, ks, &eMEMu)
+var s7Mn4 = f("status", &iwxOH, nil, nil, ks, &e7Mn4)
+var sgAxr = f("maxResults", &iBjuh, nil, nil, ki, &egAxr)
+var sD463 = f("nextToken", &iMfLZ, nil, nil, ks, &eD463)
+var smWyP = s(&imWyP, &mmWyP, nil, kT, &emWyP)
+var seI99 = f("recoveryPlanExecutions", &iPqMO, &mPqMO, nil, kL, &eeI99)
+var s3J5R = f("nextToken", &iMfLZ, nil, nil, ks, &e3J5R)
+var slgku = s(&ilgku, &mlgku, nil, kT, &elgku)
+var sW5lh = f("recoveryPlanExecutionArn", &igDok, nil, nil, ks, &eW5lh)
+var sHpf3 = f("filter", &i9ldo, &m9ldo, nil, kT, &eHpf3)
+var sNhAS = f("maxResults", &iBjuh, nil, nil, ki, &eNhAS)
+var sRVTp = f("nextToken", &iMfLZ, nil, nil, ks, &eRVTp)
+var sciOH = s(&iciOH, &mciOH, nil, kT, &eciOH)
+var sBgmn = f("recoveryPlanExecutionSteps", &ituGl, &mtuGl, nil, kL, &eBgmn)
+var seQjW = f("nextToken", &iMfLZ, nil, nil, ks, &eeQjW)
+var szNar = s(&izNar, &mzNar, nil, kT, &ezNar)
+var sSt7u = f("maxResults", &iBjuh, nil, nil, ki, &eSt7u)
+var seGmL = f("nextToken", &iMfLZ, nil, nil, ks, &eeGmL)
+var sbTnw = s(&ibTnw, &mbTnw, nil, kT, &ebTnw)
+var s9vca = f("recoveryPlans", &iVOtr, &mVOtr, nil, kL, &e9vca)
+var sgjIT = f("nextToken", &iMfLZ, nil, nil, ks, &egjIT)
+var skxGM = s(&ikxGM, &mkxGM, nil, kT, &ekxGM)
+var sLlg3 = f("recoveryPlanArn", &igDok, nil, nil, ks, &eLlg3)
+var sdYmq = f("maxResults", &iBjuh, nil, nil, ki, &edYmq)
+var sCnym = f("nextToken", &iMfLZ, nil, nil, ks, &eCnym)
+var s2HcV = s(&i2HcV, &m2HcV, nil, kT, &e2HcV)
+var s05vB = f("recoveryPlanSteps", &iFcl6, &mFcl6, nil, kL, &e05vB)
+var s5skL = f("nextToken", &iMfLZ, nil, nil, ks, &e5skL)
+var st5Rc = s(&it5Rc, &mt5Rc, nil, kT, &et5Rc)
+var sDi3m = f("maxResults", &pInteger, nil, &t82, ki, &eDi3m)
+var sgrRX = f("nextToken", &iMfLZ, nil, &t83, ks, &egrRX)
+var souf5 = s(&iouf5, &mouf5, nil, kT, &eouf5)
+var sika1 = f("accounts", &iVuhZ, &mVuhZ, nil, kL, &eika1)
+var sQR41 = f("nextToken", &iMfLZ, nil, nil, ks, &eQR41)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iv8pW, nil, &t84, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &iKRKN, &mKRKN, &t76, kM, &eHWdi)
+var sapdT = s(&iapdT, &mapdT, nil, kT, &eapdT)
+var soaoD = f("resourceId", &ipB2X, nil, nil, ks, &eoaoD)
+var sjnEj = f("actionCode", &iYUYn, nil, nil, ks, &ejnEj)
+var sXfSQ = f("order", &isrXA, nil, nil, ki, &eXfSQ)
+var sL2pW = f("actionId", &iwUYj, nil, nil, ks, &eL2pW)
+var sFTtq = f("optional", &pBoolean, nil, nil, kz, &eFTtq)
+var sRA7b = f("active", &pBoolean, nil, nil, kz, &eRA7b)
+var s3NOT = f("name", &i3Pnw, nil, nil, ks, &e3NOT)
+var sw0lM = f("actionVersion", &iZqGh, nil, nil, ks, &ew0lM)
+var sHoLX = f("category", &igSzE, nil, nil, ks, &eHoLX)
+var sUYTg = f("parameters", &i4JGc, &m4JGc, nil, kM, &eUYTg)
+var sINSR = f("description", &iY5Dc, nil, nil, ks, &eINSR)
+var sMtVw = s(&iMtVw, &mMtVw, nil, kT, &eMtVw)
+var sEX0Q = f("resourceId", &ipB2X, nil, nil, ks, &eEX0Q)
+var swhk3 = f("actionId", &iwUYj, nil, nil, ks, &ewhk3)
+var sOvkL = f("actionCode", &iYUYn, nil, nil, ks, &eOvkL)
+var sQsdc = f("type", &iZAsn, nil, nil, ks, &eQsdc)
+var svutG = f("name", &i3Pnw, nil, nil, ks, &evutG)
+var sUwdY = f("active", &pBoolean, nil, nil, kz, &eUwdY)
+var sUeJP = f("order", &isrXA, nil, nil, ki, &eUeJP)
+var srD2C = f("actionVersion", &iZqGh, nil, nil, ks, &erD2C)
+var sCpL6 = f("optional", &pBoolean, nil, nil, kz, &eCpL6)
+var sJzhA = f("parameters", &i4JGc, &m4JGc, nil, kM, &eJzhA)
+var sRJ7I = f("description", &iY5Dc, nil, nil, ks, &eRJ7I)
+var sSu3u = f("category", &igSzE, nil, nil, ks, &eSu3u)
+var so6Vr = s(&io6Vr, &mo6Vr, nil, kT, &eo6Vr)
+var svBxc = f("recoveryPlanArn", &igDok, nil, nil, ks, &evBxc)
+var s7GxY = f("orderedStepArns", &id2dp, &md2dp, nil, kL, &e7GxY)
+var sCIGu = s(&iCIGu, &mCIGu, nil, kT, &eCIGu)
+var sla52 = f("recoveryPlanSteps", &iFcl6, &mFcl6, nil, kL, &ela52)
+var sIBJv = s(&iIBJv, &mIBJv, nil, kT, &eIBJv)
+var s8aQa = f("sourceServerID", &iETsN, nil, nil, ks, &e8aQa)
+var spi4o = s(&ipi4o, &mpi4o, nil, kT, &epi4o)
+var sA20f = f("recoveryPlanExecutionStepArn", &igDok, nil, nil, ks, &eA20f)
+var smhX4 = s(&imhX4, &mmhX4, nil, kT, &emhX4)
+var sm85j = f("recoveryPlanExecutionStep", &igYO8, &mgYO8, nil, kT, &em85j)
+var s94Cg = s(&i94Cg, &m94Cg, nil, kT, &e94Cg)
+var skUc5 = f("recoveryInstanceID", &iXzUV, nil, nil, ks, &ekUc5)
+var s8yD4 = s(&i8yD4, &m8yD4, nil, kT, &e8yD4)
+var sGfv7 = f("reversedDirectionSourceServerArn", &iPt8X, nil, nil, ks, &eGfv7)
+var s4ziF = s(&i4ziF, &m4ziF, nil, kT, &e4ziF)
+var sYb3L = f("recoveryInstanceIDs", &iTj8p, &mTj8p, nil, kL, &eYb3L)
+var sRbAn = f("tags", &iKRKN, &mKRKN, &t76, kM, &eRbAn)
+var snZbk = s(&inZbk, &mnZbk, nil, kT, &enZbk)
+var sDMro = f("job", &iLr36, &mLr36, nil, kT, &eDMro)
+var sIzps = s(&iIzps, &mIzps, nil, kT, &eIzps)
+var sjBPp = f("sourceServers", &idBgO, &mdBgO, nil, kL, &ejBPp)
+var scLZl = f("isDrill", &pBoolean, nil, nil, kz, &ecLZl)
+var sYOcL = f("tags", &iKRKN, &mKRKN, &t76, kM, &eYOcL)
+var sjggi = s(&ijggi, &mjggi, nil, kT, &ejggi)
+var slTQs = f("job", &iLr36, &mLr36, nil, kT, &elTQs)
+var sbaar = s(&ibaar, &mbaar, nil, kT, &ebaar)
+var sU3gh = f("recoveryPlanArn", &igDok, nil, nil, ks, &eU3gh)
+var sLcnX = f("mode", &idoKv, nil, nil, ks, &eLcnX)
+var sWEFi = f("clientToken", &i2yC1, nil, nil, ks, &eWEFi)
+var sJMyl = f("sourceServers", &iJQyH, &mJQyH, nil, kL, &eJMyl)
+var seZQe = f("tags", &iKRKN, &mKRKN, &t76, kM, &eeZQe)
+var s9VNS = s(&i9VNS, &m9VNS, nil, kT, &e9VNS)
+var sTTNh = f("recoveryPlanExecution", &irJ3Z, &mrJ3Z, nil, kT, &eTTNh)
+var sz7zu = s(&iz7zu, &mz7zu, nil, kT, &ez7zu)
+var sD1su = f("sourceServerID", &iETsN, nil, nil, ks, &eD1su)
+var sz1sE = s(&iz1sE, &mz1sE, nil, kT, &ez1sE)
+var sKtvL = f("sourceServer", &iftnv, &mftnv, nil, kT, &eKtvL)
+var sWPRM = s(&iWPRM, &mWPRM, nil, kT, &eWPRM)
+var sevPo = f("sourceNetworks", &iIdhr, &mIdhr, nil, kL, &eevPo)
+var sMj0R = f("deployAsNew", &pBoolean, nil, nil, kz, &eMj0R)
+var s6jp4 = f("tags", &iKRKN, &mKRKN, &t76, kM, &e6jp4)
+var sfWYn = s(&ifWYn, &mfWYn, nil, kT, &efWYn)
+var svgkA = f("job", &iLr36, &mLr36, nil, kT, &evgkA)
+var sQOGO = s(&iQOGO, &mQOGO, nil, kT, &eQOGO)
+var sq4CR = f("sourceNetworkID", &iyAKO, nil, nil, ks, &eq4CR)
+var s6bcr = s(&i6bcr, &m6bcr, nil, kT, &e6bcr)
+var ssa0E = f("sourceNetwork", &iRFdT, &mRFdT, nil, kT, &esa0E)
+var s4Xh6 = s(&i4Xh6, &m4Xh6, nil, kT, &e4Xh6)
+var sOobN = f("recoveryInstanceID", &iXzUV, nil, nil, ks, &eOobN)
+var sGKYP = s(&iGKYP, &mGKYP, nil, kT, &eGKYP)
+var s8fF0 = f("sourceServerID", &iETsN, nil, nil, ks, &e8fF0)
+var sTXad = s(&iTXad, &mTXad, nil, kT, &eTXad)
+var st2aL = f("sourceServer", &iftnv, &mftnv, nil, kT, &et2aL)
+var sFCxo = s(&iFCxo, &mFCxo, nil, kT, &eFCxo)
+var st89s = f("sourceNetworkID", &iyAKO, nil, nil, ks, &et89s)
+var siLGt = s(&iiLGt, &miLGt, nil, kT, &eiLGt)
+var sTOtt = f("sourceNetwork", &iRFdT, &mRFdT, nil, kT, &eTOtt)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iv8pW, nil, &t84, ks, &eyYnI)
+var sTwZT = f("tags", &iKRKN, &mKRKN, &t76, kM, &eTwZT)
+var sPcZN = s(&iPcZN, &mPcZN, nil, kT, &ePcZN)
+var sMRp2 = f("recoveryInstanceIDs", &iJOPM, &mJOPM, nil, kL, &eMRp2)
+var sR95f = s(&iR95f, &mR95f, nil, kT, &eR95f)
+var seN2w = f("job", &iLr36, &mLr36, nil, kT, &eeN2w)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iv8pW, nil, &t84, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, &t85, kL, &e38Ee)
+var sCYzg = s(&iCYzg, &mCYzg, nil, kT, &eCYzg)
+var sdk2L = f("recoveryInstanceID", &iXzUV, nil, nil, ks, &edk2L)
+var siLVO = f("name", &iFXf9, nil, nil, ks, &eiLVO)
+var s69sq = f("bandwidthThrottling", &i3j1L, nil, nil, kl, &e69sq)
+var s8ZXi = f("usePrivateIP", &pBoolean, nil, nil, kz, &e8ZXi)
+var sreAg = f("internetProtocol", &iyq4l, nil, nil, ks, &ereAg)
+var sMrwl = s(&iMrwl, &mMrwl, nil, kT, &eMrwl)
+var s6kJq = f("sourceServerID", &iETsN, nil, nil, ks, &e6kJq)
+var stDiX = f("name", &i21x7, nil, nil, ks, &etDiX)
+var slSsB = f("launchDisposition", &ilqpN, nil, nil, ks, &elSsB)
+var sCfcA = f("targetInstanceTypeRightSizingMethod", &iMPGX, nil, nil, ks, &eCfcA)
+var sj4mJ = f("copyPrivateIp", &pBoolean, nil, nil, kz, &ej4mJ)
+var sp4og = f("copyTags", &pBoolean, nil, nil, kz, &ep4og)
+var sCsHD = f("licensing", &irGZB, &mrGZB, nil, kT, &eCsHD)
+var sA42i = f("postLaunchEnabled", &pBoolean, nil, nil, kz, &eA42i)
+var slatP = f("launchIntoInstanceProperties", &iTEzg, &mTEzg, nil, kT, &elatP)
+var sMtUc = f("recoveryMode", &ilpiP, nil, nil, ks, &eMtUc)
+var sEZsv = s(&iEZsv, &mEZsv, nil, kT, &eEZsv)
+var s2fRh = f("launchConfigurationTemplateID", &izuTY, nil, nil, ks, &e2fRh)
+var syJ8h = f("launchDisposition", &ilqpN, nil, nil, ks, &eyJ8h)
+var sh08x = f("targetInstanceTypeRightSizingMethod", &iMPGX, nil, nil, ks, &eh08x)
+var sCwy1 = f("copyPrivateIp", &pBoolean, nil, nil, kz, &eCwy1)
+var s000a = f("copyTags", &pBoolean, nil, nil, kz, &e000a)
+var s7UPm = f("licensing", &irGZB, &mrGZB, nil, kT, &e7UPm)
+var sYxXB = f("exportBucketArn", &iv8pW, nil, nil, ks, &eYxXB)
+var szESn = f("postLaunchEnabled", &pBoolean, nil, nil, kz, &ezESn)
+var sqlus = f("launchIntoSourceInstance", &pBoolean, nil, nil, kz, &eqlus)
+var sNpzu = f("recoveryMode", &ilpiP, nil, nil, ks, &eNpzu)
+var sNpMH = s(&iNpMH, &mNpMH, nil, kT, &eNpMH)
+var srRdi = f("launchConfigurationTemplate", &iLrWd, &mLrWd, nil, kT, &erRdi)
+var st4Nl = s(&it4Nl, &mt4Nl, nil, kT, &et4Nl)
+var sFKnI = f("recoveryPlanExecutionStepArn", &igDok, nil, nil, ks, &eFKnI)
+var sCpua = f("status", &iD4p3, nil, nil, ks, &eCpua)
+var sQPUc = f("servers", &ivM4b, &mvM4b, nil, kL, &eQPUc)
+var sgvlB = f("waitDurationMinutes", &iGDbe, nil, nil, ki, &egvlB)
+var sjpMC = s(&ijpMC, &mjpMC, nil, kT, &ejpMC)
+var sXprx = f("recoveryPlanExecutionStep", &igYO8, &mgYO8, nil, kT, &eXprx)
+var s1IVD = s(&i1IVD, &m1IVD, nil, kT, &e1IVD)
+var sTpsx = f("recoveryPlanArn", &igDok, nil, nil, ks, &eTpsx)
+var s3mI3 = f("name", &iPZse, nil, nil, ks, &e3mI3)
+var sO4VX = f("description", &iDWuR, nil, nil, ks, &eO4VX)
+var sdsG8 = s(&idsG8, &mdsG8, nil, kT, &edsG8)
+var sVzs0 = f("recoveryPlan", &iDODr, &mDODr, nil, kT, &eVzs0)
+var sst4z = s(&ist4z, &mst4z, nil, kT, &est4z)
+var sVP4Y = f("recoveryPlanStepArn", &igDok, nil, nil, ks, &eVP4Y)
+var sGWvf = f("stepName", &iibid, nil, nil, ks, &eGWvf)
+var sa9w2 = f("configuration", &itFgK, &mtFgK, nil, kU, &ea9w2)
+var szF0D = s(&izF0D, &mzF0D, nil, kT, &ezF0D)
+var slGNy = f("recoveryPlanStep", &ireB6, &mreB6, nil, kT, &elGNy)
+var sqRzl = s(&iqRzl, &mqRzl, nil, kT, &eqRzl)
+var sGRTU = f("sourceServerID", &iETsN, nil, nil, ks, &eGRTU)
+var sNuP8 = f("name", &i21x7, nil, nil, ks, &eNuP8)
+var stBWQ = f("stagingAreaSubnetId", &iKBDv, nil, nil, ks, &etBWQ)
+var spGmO = f("associateDefaultSecurityGroup", &pBoolean, nil, nil, kz, &epGmO)
+var sRXzp = f("replicationServersSecurityGroupsIDs", &i2Fq4, &m2Fq4, nil, kL, &eRXzp)
+var sJAqc = f("replicationServerInstanceType", &iGBLt, nil, nil, ks, &eJAqc)
+var sFBeT = f("useDedicatedReplicationServer", &pBoolean, nil, nil, kz, &eFBeT)
+var sCLPP = f("defaultLargeStagingDiskType", &ioLqe, nil, nil, ks, &eCLPP)
+var sIEbK = f("replicatedDisks", &ioJ3b, &moJ3b, nil, kL, &eIEbK)
+var s305u = f("ebsEncryption", &iUnZ5, nil, nil, ks, &e305u)
+var sRXTP = f("ebsEncryptionKeyArn", &iv8pW, nil, nil, ks, &eRXTP)
+var sfo4m = f("bandwidthThrottling", &i3j1L, nil, nil, kl, &efo4m)
+var sRHyd = f("dataPlaneRouting", &iPdUS, nil, nil, ks, &eRHyd)
+var shqHG = f("createPublicIP", &pBoolean, nil, nil, kz, &ehqHG)
+var skPHc = f("stagingAreaTags", &iKRKN, &mKRKN, &t76, kM, &ekPHc)
+var sTf8P = f("pitPolicy", &iOmwc, &mOmwc, nil, kL, &eTf8P)
+var sfKcE = f("autoReplicateNewDisks", &pBoolean, nil, nil, kz, &efKcE)
+var sLXMs = f("internetProtocol", &iyq4l, nil, nil, ks, &eLXMs)
+var sSn7z = s(&iSn7z, &mSn7z, nil, kT, &eSn7z)
+var s1qYt = f("replicationConfigurationTemplateID", &iS60P, nil, nil, ks, &e1qYt)
+var slM67 = f("arn", &iv8pW, nil, nil, ks, &elM67)
+var sqn5v = f("stagingAreaSubnetId", &iKBDv, nil, nil, ks, &eqn5v)
+var smckM = f("associateDefaultSecurityGroup", &pBoolean, nil, nil, kz, &emckM)
+var sVk2g = f("replicationServersSecurityGroupsIDs", &i2Fq4, &m2Fq4, nil, kL, &eVk2g)
+var stTRf = f("replicationServerInstanceType", &iGBLt, nil, nil, ks, &etTRf)
+var sSQ9t = f("useDedicatedReplicationServer", &pBoolean, nil, nil, kz, &eSQ9t)
+var sEHO7 = f("defaultLargeStagingDiskType", &ioLqe, nil, nil, ks, &eEHO7)
+var sz7Wy = f("ebsEncryption", &iUnZ5, nil, nil, ks, &ez7Wy)
+var sww4H = f("ebsEncryptionKeyArn", &iv8pW, nil, nil, ks, &eww4H)
+var sZBwT = f("bandwidthThrottling", &i3j1L, nil, nil, kl, &eZBwT)
+var s1T3H = f("dataPlaneRouting", &iPdUS, nil, nil, ks, &e1T3H)
+var sq6sl = f("createPublicIP", &pBoolean, nil, nil, kz, &eq6sl)
+var ssdCT = f("stagingAreaTags", &iKRKN, &mKRKN, &t76, kM, &esdCT)
+var sleR4 = f("pitPolicy", &iOmwc, &mOmwc, nil, kL, &eleR4)
+var sZUb8 = f("autoReplicateNewDisks", &pBoolean, nil, nil, kz, &eZUb8)
+var s8dhM = f("internetProtocol", &iyq4l, nil, nil, ks, &e8dhM)
+
+var AssociateSourceNetworkStack = &seJgY
+
+var CancelRecoveryPlanExecution = &sDPgA
+
+var CreateExtendedSourceServer = &spzNf
+
+var CreateLaunchConfigurationTemplate = &s5u2S
+
+var CreateRecoveryPlan = &suo8O
+
+var CreateRecoveryPlanStep = &sWIbI
+
+var CreateReplicationConfigurationTemplate = &sZKcw
+
+var CreateSourceNetwork = &siQLe
+
+var DeleteJob = &sOWAU
+
+var DeleteLaunchAction = &srcbn
+
+var DeleteLaunchConfigurationTemplate = &sMDIK
+
+var DeleteRecoveryInstance = &sWm93
+
+var DeleteRecoveryPlan = &sBWgg
+
+var DeleteRecoveryPlanExecution = &s86Sv
+
+var DeleteRecoveryPlanStep = &sCIwE
+
+var DeleteReplicationConfigurationTemplate = &s1z64
+
+var DeleteSourceNetwork = &sAkxR
+
+var DeleteSourceServer = &spU1i
+
+var DescribeJobLogItems = &sudkN
+
+var DescribeJobs = &sQwSJ
+
+var DescribeLaunchConfigurationTemplates = &sHyhd
+
+var DescribeRecoveryInstances = &sAhJl
+
+var DescribeRecoverySnapshots = &suc6x
+
+var DescribeReplicationConfigurationTemplates = &sF9TT
+
+var DescribeSourceNetworks = &sfJHr
+
+var DescribeSourceServers = &s5izb
+
+var DisconnectRecoveryInstance = &s6YVJ
+
+var DisconnectSourceServer = &spsec
+
+var ExportSourceNetworkCfnTemplate = &s4oGi
+
+var GetFailbackReplicationConfiguration = &seoUp
+
+var GetLaunchConfiguration = &shKnw
+
+var GetRecoveryPlan = &sW1eJ
+
+var GetRecoveryPlanExecution = &sd2OR
+
+var GetRecoveryPlanExecutionStep = &sRP37
+
+var GetRecoveryPlanStep = &sYCWc
+
+var GetReplicationConfiguration = &suekB
+
+var InitializeService = &sdrz8
+
+var ListExtensibleSourceServers = &sy9g0
+
+var ListLaunchActions = &sVTFR
+
+var ListRecoveryPlanExecutions = &sl1Cf
+
+var ListRecoveryPlanExecutionSteps = &sQ2ow
+
+var ListRecoveryPlans = &s91Ti
+
+var ListRecoveryPlanSteps = &sPNzZ
+
+var ListStagingAccounts = &sNSuF
+
+var ListTagsForResource = &sM9Sf
+
+var PutLaunchAction = &sPDYi
+
+var ReorderRecoveryPlanSteps = &sNjB0
+
+var RetryDataReplication = &sH21r
+
+var RetryRecoveryPlanExecutionStep = &smabF
+
+var ReverseReplication = &sFqLT
+
+var StartFailbackLaunch = &sas7u
+
+var StartRecovery = &sbB1R
+
+var StartRecoveryPlanExecution = &s3OVl
+
+var StartReplication = &syFCU
+
+var StartSourceNetworkRecovery = &sN7Ip
+
+var StartSourceNetworkReplication = &syaWe
+
+var StopFailback = &syGV9
+
+var StopReplication = &sfZt8
+
+var StopSourceNetworkReplication = &sRk42
+
+var TagResource = &sTF9d
+
+var TerminateRecoveryInstances = &s0yAN
+
+var UntagResource = &sdZFM
+
+var UpdateFailbackReplicationConfiguration = &smr6M
+
+var UpdateLaunchConfiguration = &s90VX
+
+var UpdateLaunchConfigurationTemplate = &sAALY
+
+var UpdateRecoveryPlan = &ssnYT
+
+var UpdateRecoveryPlanExecutionStep = &sD0IZ
+
+var UpdateRecoveryPlanStep = &s1wqj
+
+var UpdateReplicationConfiguration = &s2GQY
+
+var UpdateReplicationConfigurationTemplate = &syQUv
+
+var _ElasticDisasterRecoveryService = &sIrR5
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+var AccessDeniedException_code = &sxMAA
+
+var Account = &sQoNu
+var Account_accountID = &sC7Ov
+
+var _AccountID = &sNklB
+
+var _AccountIDs = &sEW79
+var _AccountIDs_member = &srEqV
+
+var _Accounts = &sVuhZ
+var _Accounts_member = &sqfUf
+
+var _AgentVersion = &sNugr
+
+var _ARN = &sv8pW
+
+var _AwsAvailabilityZone = &sKgyb
+
+var _AwsRegion = &sWIKK
+
+var _BoundedString = &sFXf9
+
+var _CfnStackName = &sbCW6
+
+var _ClientIdempotencyToken = &s2yC1
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_code = &sIBLf
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var _ConversionMap = &sFVZ0
+var _ConversionMap_key = &s5mhd
+var _ConversionMap_value = &sPvSP
+
+var ConversionProperties = &s0nhG
+var ConversionProperties_volumeToConversionMap = &sF081
+var ConversionProperties_rootVolumeName = &sIfpl
+var ConversionProperties_forceUefi = &sspgz
+var ConversionProperties_dataTimestamp = &smhkc
+var ConversionProperties_volumeToVolumeSize = &si3XN
+var ConversionProperties_volumeToProductCodes = &sFNF8
+
+var CPU = &smD1R
+var CPU_cores = &s09v7
+var CPU_modelName = &s3ecq
+
+var _Cpus = &s14Uw
+var _Cpus_member = &spAsL
+
+var DataReplicationError = &swdTT
+var DataReplicationError_error = &sjs17
+var DataReplicationError_rawError = &sGiao
+
+var _DataReplicationErrorString = &sgG20
+
+var DataReplicationInfo = &sMjro
+var DataReplicationInfo_lagDuration = &sauTW
+var DataReplicationInfo_etaDateTime = &sdpA9
+var DataReplicationInfo_replicatedDisks = &sYNd6
+var DataReplicationInfo_dataReplicationState = &sQ3Sk
+var DataReplicationInfo_dataReplicationInitiation = &sy2cZ
+var DataReplicationInfo_dataReplicationError = &sgSlG
+var DataReplicationInfo_stagingAvailabilityZone = &sv268
+var DataReplicationInfo_stagingOutpostArn = &swAyQ
+
+var DataReplicationInfoReplicatedDisk = &sKMKN
+var DataReplicationInfoReplicatedDisk_deviceName = &szeOG
+var DataReplicationInfoReplicatedDisk_totalStorageBytes = &s7UBo
+var DataReplicationInfoReplicatedDisk_replicatedStorageBytes = &s5kJ2
+var DataReplicationInfoReplicatedDisk_rescannedStorageBytes = &s8wln
+var DataReplicationInfoReplicatedDisk_backloggedStorageBytes = &smZs6
+var DataReplicationInfoReplicatedDisk_volumeStatus = &sy72y
+
+var _DataReplicationInfoReplicatedDisks = &srkAp
+var _DataReplicationInfoReplicatedDisks_member = &s6NS8
+
+var DataReplicationInitiation = &shIVT
+var DataReplicationInitiation_startDateTime = &slXPs
+var DataReplicationInitiation_nextAttemptDateTime = &sUeqs
+var DataReplicationInitiation_steps = &sqilk
+
+var DataReplicationInitiationStep = &sfTb3
+var DataReplicationInitiationStep_name = &sxWQF
+var DataReplicationInitiationStep_status = &s0kCY
+
+var _DataReplicationInitiationStepName = &sAOEY
+
+var _DataReplicationInitiationSteps = &s7B8U
+var _DataReplicationInitiationSteps_member = &sxNtK
+
+var _DataReplicationInitiationStepStatus = &szUdV
+
+var _DataReplicationState = &sWDEQ
+
+var DescribeJobsRequestFilters = &snD7Z
+var DescribeJobsRequestFilters_jobIDs = &srtMq
+var DescribeJobsRequestFilters_fromDate = &s8fDs
+var DescribeJobsRequestFilters_toDate = &sGu3Z
+
+var _DescribeJobsRequestFiltersJobIDs = &sO5cC
+var _DescribeJobsRequestFiltersJobIDs_member = &szVhm
+
+var _DescribeRecoveryInstancesItems = &stdlW
+var _DescribeRecoveryInstancesItems_member = &sMtQd
+
+var DescribeRecoveryInstancesRequestFilters = &skHrw
+var DescribeRecoveryInstancesRequestFilters_recoveryInstanceIDs = &sIl9D
+var DescribeRecoveryInstancesRequestFilters_sourceServerIDs = &sl5nd
+
+var DescribeRecoverySnapshotsRequestFilters = &sw71l
+var DescribeRecoverySnapshotsRequestFilters_fromDateTime = &sN4ma
+var DescribeRecoverySnapshotsRequestFilters_toDateTime = &sFGC2
+
+var DescribeSourceNetworksRequestFilters = &sehND
+var DescribeSourceNetworksRequestFilters_sourceNetworkIDs = &sSJXG
+var DescribeSourceNetworksRequestFilters_originAccountID = &s2QpY
+var DescribeSourceNetworksRequestFilters_originRegion = &sfGI7
+
+var _DescribeSourceNetworksRequestFiltersIDs = &sBDEc
+var _DescribeSourceNetworksRequestFiltersIDs_member = &sb2Bq
+
+var DescribeSourceServersRequestFilters = &s4ca0
+var DescribeSourceServersRequestFilters_sourceServerIDs = &syDiO
+var DescribeSourceServersRequestFilters_hardwareId = &szD5P
+var DescribeSourceServersRequestFilters_stagingAccountIDs = &sdBrd
+
+var _DescribeSourceServersRequestFiltersIDs = &sRASv
+var _DescribeSourceServersRequestFiltersIDs_member = &szOWy
+
+var Disk = &s5Z49
+var Disk_deviceName = &sVAmv
+var Disk_bytes = &sZqIN
+
+var _Disks = &sG7xR
+var _Disks_member = &sV0xM
+
+var _EbsSnapshot = &sGhSN
+
+var _EbsSnapshotsList = &sUBgw
+var _EbsSnapshotsList_member = &sh5Z9
+
+var _EbsVolumeID = &sKWK9
+
+var _EC2InstanceID = &slzcG
+
+var _EC2InstanceState = &sOrvb
+
+var _EC2InstanceType = &sGBLt
+
+var ErrorDetail = &sIqub
+var ErrorDetail_message = &siBbu
+var ErrorDetail_code = &sJqlb
+
+var EventResourceData = &sZrTK
+var EventResourceData_sourceNetworkData = &sPrRB
+
+var ExecutionServerStepConfiguration = &sReI6
+var ExecutionServerStepConfiguration_servers = &shkeT
+
+var _ExtensionStatus = &sEfrT
+
+var _FailbackLaunchType = &si92V
+
+var _FailbackReplicationError = &s0Hsl
+
+var _FailbackState = &s64Kv
+
+var _FailureReason = &s9PO8
+
+var IdentificationHints = &sDLA4
+var IdentificationHints_fqdn = &sr0KF
+var IdentificationHints_hostname = &sFlCq
+var IdentificationHints_vmWareUuid = &sB4PD
+var IdentificationHints_awsInstanceID = &sFYVf
+
+var _InitiatedBy = &sxUYk
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var _InternetProtocol = &syq4l
+
+var _IPsList = &sPaqY
+var _IPsList_member = &sNFYA
+
+var _ISO8601DatetimeString = &swo5N
+
+var _ISO8601DurationString = &s6hye
+
+var Job = &sLr36
+var Job_jobID = &sA3Qy
+var Job_arn = &sgm8B
+var Job_type = &swZOC
+var Job_initiatedBy = &sE7uj
+var Job_creationDateTime = &siWzd
+var Job_endDateTime = &sPUno
+var Job_status = &sNrF3
+var Job_participatingServers = &s82Ds
+var Job_tags = &sstrD
+var Job_participatingResources = &sDtKm
+
+var _JobEventAttemptCount = &sYf6J
+
+var _JobID = &sOycs
+
+var JobLog = &sckq6
+var JobLog_logDateTime = &scQsh
+var JobLog_event = &sCS26
+var JobLog_eventData = &sfqR8
+
+var _JobLogEvent = &spszR
+
+var JobLogEventData = &sqLbD
+var JobLogEventData_sourceServerID = &sNHR8
+var JobLogEventData_conversionServerID = &sETkS
+var JobLogEventData_targetInstanceID = &sc7uS
+var JobLogEventData_rawError = &sJsV3
+var JobLogEventData_conversionProperties = &soJcp
+var JobLogEventData_eventResourceData = &szpYB
+var JobLogEventData_attemptCount = &sRziQ
+var JobLogEventData_maxAttemptsCount = &s7vnS
+
+var _JobLogs = &s2KvZ
+var _JobLogs_member = &so36Y
+
+var _JobsList = &sIwt9
+var _JobsList_member = &sCjiL
+
+var _JobStatus = &sK2Xb
+
+var _JobType = &s9inJ
+
+var _LargeBoundedString = &sRweW
+
+var _LastLaunchResult = &szyvf
+
+var _LastLaunchType = &sLouB
+
+var LaunchAction = &sSvlW
+var LaunchAction_actionId = &saB8I
+var LaunchAction_actionCode = &sIWW4
+var LaunchAction_type = &szp3j
+var LaunchAction_name = &sr3hL
+var LaunchAction_active = &sxgVj
+var LaunchAction_order = &srkzw
+var LaunchAction_actionVersion = &sTH0y
+var LaunchAction_optional = &szt7f
+var LaunchAction_parameters = &s6fW6
+var LaunchAction_description = &sJtbx
+var LaunchAction_category = &sxUI1
+
+var _LaunchActionCategory = &sgSzE
+
+var _LaunchActionDescription = &sY5Dc
+
+var _LaunchActionId = &swUYj
+
+var _LaunchActionIds = &spilA
+var _LaunchActionIds_member = &soXBd
+
+var _LaunchActionName = &s3Pnw
+
+var _LaunchActionOrder = &ssrXA
+
+var LaunchActionParameter = &sxADH
+var LaunchActionParameter_value = &suCDS
+var LaunchActionParameter_type = &sY7WD
+
+var _LaunchActionParameterName = &sUEZz
+
+var _LaunchActionParameters = &s4JGc
+var _LaunchActionParameters_key = &sImiM
+var _LaunchActionParameters_value = &s07XO
+
+var _LaunchActionParameterType = &sJ57p
+
+var _LaunchActionParameterValue = &s5uTv
+
+var _LaunchActionResourceId = &spB2X
+
+var LaunchActionRun = &sWSVd
+var LaunchActionRun_action = &sz19V
+var LaunchActionRun_runId = &soidI
+var LaunchActionRun_status = &sQXWB
+var LaunchActionRun_failureReason = &sdB95
+
+var _LaunchActionRunId = &sinEN
+
+var _LaunchActionRuns = &sJIZ7
+var _LaunchActionRuns_member = &sxtxw
+
+var _LaunchActionRunStatus = &s9rrV
+
+var _LaunchActions = &sUg11
+var _LaunchActions_member = &sJtIB
+
+var LaunchActionsRequestFilters = &sm8I1
+var LaunchActionsRequestFilters_actionIds = &sZ9PW
+
+var LaunchActionsStatus = &sOr4f
+var LaunchActionsStatus_ssmAgentDiscoveryDatetime = &ssRbN
+var LaunchActionsStatus_runs = &skT7c
+
+var _LaunchActionType = &sZAsn
+
+var _LaunchActionVersion = &sZqGh
+
+var LaunchConfigurationTemplate = &sLrWd
+var LaunchConfigurationTemplate_launchConfigurationTemplateID = &sYkON
+var LaunchConfigurationTemplate_arn = &sPPjg
+var LaunchConfigurationTemplate_tags = &sFneg
+var LaunchConfigurationTemplate_launchDisposition = &sxopZ
+var LaunchConfigurationTemplate_targetInstanceTypeRightSizingMethod = &s95KH
+var LaunchConfigurationTemplate_copyPrivateIp = &sIW5D
+var LaunchConfigurationTemplate_copyTags = &s8Sfv
+var LaunchConfigurationTemplate_licensing = &sm7tY
+var LaunchConfigurationTemplate_exportBucketArn = &sr7Un
+var LaunchConfigurationTemplate_postLaunchEnabled = &sn30f
+var LaunchConfigurationTemplate_launchIntoSourceInstance = &sOAZK
+var LaunchConfigurationTemplate_recoveryMode = &sPSor
+
+var _LaunchConfigurationTemplateID = &szuTY
+
+var _LaunchConfigurationTemplateIDs = &s821y
+var _LaunchConfigurationTemplateIDs_member = &sAZcz
+
+var _LaunchConfigurationTemplates = &snGMQ
+var _LaunchConfigurationTemplates_member = &sNxFU
+
+var _LaunchDisposition = &slqpN
+
+var LaunchIntoInstanceProperties = &sTEzg
+var LaunchIntoInstanceProperties_launchIntoEC2InstanceID = &siHDz
+
+var _LaunchStatus = &shfRD
+
+var Licensing = &srGZB
+var Licensing_osByol = &smkhC
+
+var LifeCycle = &s8wqu
+var LifeCycle_addedToServiceDateTime = &s6U3z
+var LifeCycle_firstByteDateTime = &sOhj9
+var LifeCycle_elapsedReplicationDuration = &so51Y
+var LifeCycle_lastSeenByServiceDateTime = &shU9a
+var LifeCycle_lastLaunch = &sVzSU
+
+var LifeCycleLastLaunch = &sn7FA
+var LifeCycleLastLaunch_initiated = &s2WtZ
+var LifeCycleLastLaunch_status = &sx7HK
+
+var LifeCycleLastLaunchInitiated = &sW0Vm
+var LifeCycleLastLaunchInitiated_apiCallDateTime = &sbKtz
+var LifeCycleLastLaunchInitiated_jobID = &sCqOm
+var LifeCycleLastLaunchInitiated_type = &ss4lv
+
+var ListRecoveryPlanExecutionStepsFilter = &s9ldo
+var ListRecoveryPlanExecutionStepsFilter_status = &sn7L2
+
+var _MaxResultsReplicatingSourceServers = &sYWhw
+
+var _MaxResultsType = &sBjuh
+
+var _MultiAzEnabledType = &sAIOC
+
+var NetworkInterface = &si8co
+var NetworkInterface_macAddress = &sUI7k
+var NetworkInterface_ips = &sm3N6
+var NetworkInterface_isPrimary = &szkM0
+
+var _NetworkInterfaces = &s2vsS
+var _NetworkInterfaces_member = &swRmO
+
+var _OriginEnvironment = &sFlxv
+
+var OS = &sIopN
+var OS_fullString = &sb6Ec
+
+var _OutpostARN = &sazRo
+
+var _PaginationToken = &sMfLZ
+
+var ParticipatingResource = &sPRxx
+var ParticipatingResource_participatingResourceID = &sZUUy
+var ParticipatingResource_launchStatus = &stvtQ
+
+var ParticipatingResourceID = &syu1K
+var ParticipatingResourceID_sourceNetworkID = &s2uYj
+
+var _ParticipatingResources = &sdUYH
+var _ParticipatingResources_member = &syAs8
+
+var ParticipatingServer = &sgSpx
+var ParticipatingServer_sourceServerID = &swz4q
+var ParticipatingServer_recoveryInstanceID = &sQblF
+var ParticipatingServer_launchStatus = &sSKdT
+var ParticipatingServer_launchActionsStatus = &snpX7
+
+var _ParticipatingServers = &sFhij
+var _ParticipatingServers_member = &si3xC
+
+var _PITPolicy = &sOmwc
+var _PITPolicy_member = &sAKLr
+
+var PITPolicyRule = &sKZf5
+var PITPolicyRule_ruleID = &sL0ue
+var PITPolicyRule_units = &sq3dp
+var PITPolicyRule_interval = &sBpXN
+var PITPolicyRule_retentionDuration = &sIJIB
+var PITPolicyRule_enabled = &sUGnt
+
+var _PITPolicyRuleUnits = &sVr9d
+
+var _PositiveInteger = &s3j1L
+
+var ProductCode = &scULp
+var ProductCode_productCodeId = &syY4h
+var ProductCode_productCodeMode = &s3dvU
+
+var _ProductCodeId = &sPEMR
+
+var _ProductCodeMode = &svfI6
+
+var _ProductCodes = &stDlH
+var _ProductCodes_member = &sdvCL
+
+var RecoveryInstance = &sIIFi
+var RecoveryInstance_ec2InstanceID = &s4Jw8
+var RecoveryInstance_ec2InstanceState = &svAJj
+var RecoveryInstance_jobID = &ssSoV
+var RecoveryInstance_recoveryInstanceID = &sG24o
+var RecoveryInstance_sourceServerID = &sXWk9
+var RecoveryInstance_arn = &s7KGH
+var RecoveryInstance_tags = &scO0J
+var RecoveryInstance_failback = &s8JnX
+var RecoveryInstance_dataReplicationInfo = &sSrI2
+var RecoveryInstance_recoveryInstanceProperties = &sE3cR
+var RecoveryInstance_pointInTimeSnapshotDateTime = &sq3Ft
+var RecoveryInstance_isDrill = &slFzf
+var RecoveryInstance_originEnvironment = &sEmok
+var RecoveryInstance_originAvailabilityZone = &sgr1t
+var RecoveryInstance_agentVersion = &sg9hy
+var RecoveryInstance_sourceOutpostArn = &sYIhz
+
+var RecoveryInstanceDataReplicationError = &sZlHz
+var RecoveryInstanceDataReplicationError_error = &s1atS
+var RecoveryInstanceDataReplicationError_rawError = &s05mQ
+
+var RecoveryInstanceDataReplicationInfo = &s8Pfb
+var RecoveryInstanceDataReplicationInfo_lagDuration = &sm0D2
+var RecoveryInstanceDataReplicationInfo_etaDateTime = &s1JeH
+var RecoveryInstanceDataReplicationInfo_replicatedDisks = &smvMa
+var RecoveryInstanceDataReplicationInfo_dataReplicationState = &sYgvQ
+var RecoveryInstanceDataReplicationInfo_dataReplicationInitiation = &sK7CC
+var RecoveryInstanceDataReplicationInfo_dataReplicationError = &s1qL1
+var RecoveryInstanceDataReplicationInfo_stagingAvailabilityZone = &sFfhD
+var RecoveryInstanceDataReplicationInfo_stagingOutpostArn = &sB0vx
+
+var RecoveryInstanceDataReplicationInfoReplicatedDisk = &sWTv1
+var RecoveryInstanceDataReplicationInfoReplicatedDisk_deviceName = &sWQ7j
+var RecoveryInstanceDataReplicationInfoReplicatedDisk_totalStorageBytes = &sLRat
+var RecoveryInstanceDataReplicationInfoReplicatedDisk_replicatedStorageBytes = &sCpyn
+var RecoveryInstanceDataReplicationInfoReplicatedDisk_rescannedStorageBytes = &scolq
+var RecoveryInstanceDataReplicationInfoReplicatedDisk_backloggedStorageBytes = &sXUQj
+
+var _RecoveryInstanceDataReplicationInfoReplicatedDisks = &sPXBk
+var _RecoveryInstanceDataReplicationInfoReplicatedDisks_member = &sEF6M
+
+var RecoveryInstanceDataReplicationInitiation = &sQ3ca
+var RecoveryInstanceDataReplicationInitiation_startDateTime = &sTEVp
+var RecoveryInstanceDataReplicationInitiation_steps = &s0Mgt
+
+var RecoveryInstanceDataReplicationInitiationStep = &sYMOJ
+var RecoveryInstanceDataReplicationInitiationStep_name = &sHyDH
+var RecoveryInstanceDataReplicationInitiationStep_status = &sMiwI
+
+var _RecoveryInstanceDataReplicationInitiationStepName = &s0iEv
+
+var _RecoveryInstanceDataReplicationInitiationSteps = &s4Ih7
+var _RecoveryInstanceDataReplicationInitiationSteps_member = &snsyk
+
+var _RecoveryInstanceDataReplicationInitiationStepStatus = &saMFU
+
+var _RecoveryInstanceDataReplicationState = &s11gV
+
+var RecoveryInstanceDisk = &sNNIx
+var RecoveryInstanceDisk_internalDeviceName = &s1hWF
+var RecoveryInstanceDisk_bytes = &sR8lx
+var RecoveryInstanceDisk_ebsVolumeID = &sbHTF
+
+var _RecoveryInstanceDisks = &sycDk
+var _RecoveryInstanceDisks_member = &sCwai
+
+var RecoveryInstanceFailback = &sjMT0
+var RecoveryInstanceFailback_failbackClientID = &siHTs
+var RecoveryInstanceFailback_failbackJobID = &sKBn7
+var RecoveryInstanceFailback_failbackInitiationTime = &s60oA
+var RecoveryInstanceFailback_state = &sNadm
+var RecoveryInstanceFailback_agentLastSeenByServiceDateTime = &scyA2
+var RecoveryInstanceFailback_failbackClientLastSeenByServiceDateTime = &sKBvy
+var RecoveryInstanceFailback_failbackToOriginalServer = &spRQ6
+var RecoveryInstanceFailback_firstByteDateTime = &spCqH
+var RecoveryInstanceFailback_elapsedReplicationDuration = &sYaEY
+var RecoveryInstanceFailback_failbackLaunchType = &sMKNJ
+
+var _RecoveryInstanceID = &sXzUV
+
+var _RecoveryInstanceIDs = &sz9pE
+var _RecoveryInstanceIDs_member = &sryQe
+
+var RecoveryInstanceProperties = &sWtJI
+var RecoveryInstanceProperties_lastUpdatedDateTime = &shy82
+var RecoveryInstanceProperties_identificationHints = &stQxC
+var RecoveryInstanceProperties_networkInterfaces = &st38I
+var RecoveryInstanceProperties_disks = &sTzLV
+var RecoveryInstanceProperties_cpus = &sXgeT
+var RecoveryInstanceProperties_ramBytes = &s2hIj
+var RecoveryInstanceProperties_os = &sjnm3
+
+var _RecoveryInstancesForTerminationRequest = &sJOPM
+var _RecoveryInstancesForTerminationRequest_member = &s3ycq
+
+var RecoveryLifeCycle = &sOn4W
+var RecoveryLifeCycle_apiCallDateTime = &sy1Sl
+var RecoveryLifeCycle_jobID = &sc3dk
+var RecoveryLifeCycle_lastRecoveryResult = &s3LZp
+
+var _RecoveryMode = &slpiP
+
+var RecoveryPlan = &sDODr
+var RecoveryPlan_recoveryPlanArn = &sDheu
+var RecoveryPlan_name = &slzev
+var RecoveryPlan_description = &sULMt
+var RecoveryPlan_status = &sFVkj
+var RecoveryPlan_createdAt = &sIpx3
+var RecoveryPlan_updatedAt = &sj2X3
+var RecoveryPlan_tags = &s2dUm
+
+var _RecoveryPlanDescription = &sDWuR
+
+var RecoveryPlanExecution = &srJ3Z
+var RecoveryPlanExecution_recoveryPlanExecutionArn = &sKb7v
+var RecoveryPlanExecution_recoveryPlanArn = &sPH3A
+var RecoveryPlanExecution_mode = &sT75w
+var RecoveryPlanExecution_status = &sfyok
+var RecoveryPlanExecution_startedAt = &s4Ybn
+var RecoveryPlanExecution_completedAt = &sMexz
+var RecoveryPlanExecution_errorDetail = &sKxYI
+var RecoveryPlanExecution_tags = &sdl4g
+
+var _RecoveryPlanExecutionMode = &sdoKv
+
+var RecoveryPlanExecutionServer = &s4qu7
+var RecoveryPlanExecutionServer_serverArn = &s0imA
+var RecoveryPlanExecutionServer_impactLevel = &sYmyf
+var RecoveryPlanExecutionServer_jobID = &s8u5s
+
+var _RecoveryPlanExecutionServers = &sCNFw
+var _RecoveryPlanExecutionServers_member = &sy8pa
+
+var RecoveryPlanExecutionSourceServer = &sZl5b
+var RecoveryPlanExecutionSourceServer_sourceServerID = &sSdRk
+var RecoveryPlanExecutionSourceServer_recoverySnapshotID = &sXpfb
+
+var _RecoveryPlanExecutionSourceServerList = &sJQyH
+var _RecoveryPlanExecutionSourceServerList_member = &siZ3f
+
+var _RecoveryPlanExecutionStatus = &swxOH
+
+var RecoveryPlanExecutionStep = &sgYO8
+var RecoveryPlanExecutionStep_recoveryPlanExecutionStepArn = &sHloo
+var RecoveryPlanExecutionStep_stepIndex = &sMkBM
+var RecoveryPlanExecutionStep_status = &sbqoR
+var RecoveryPlanExecutionStep_stepName = &szmnp
+var RecoveryPlanExecutionStep_configuration = &s0rUx
+var RecoveryPlanExecutionStep_errorDetail = &sPp4O
+var RecoveryPlanExecutionStep_attempt = &s9nEz
+var RecoveryPlanExecutionStep_createdAt = &sTOCP
+var RecoveryPlanExecutionStep_updatedAt = &sXVjM
+
+var RecoveryPlanExecutionStepConfiguration = &sTqlJ
+var RecoveryPlanExecutionStepConfiguration_executionServerStepConfiguration = &skujt
+var RecoveryPlanExecutionStepConfiguration_waitStepConfiguration = &sOkzy
+
+var _RecoveryPlanExecutionStepStatus = &sD4p3
+
+var RecoveryPlanExecutionStepSummary = &sxiKh
+var RecoveryPlanExecutionStepSummary_recoveryPlanExecutionStepArn = &sRfDy
+var RecoveryPlanExecutionStepSummary_stepName = &sSKwm
+var RecoveryPlanExecutionStepSummary_stepIndex = &smfA1
+var RecoveryPlanExecutionStepSummary_status = &sLlEa
+var RecoveryPlanExecutionStepSummary_configuration = &sL4In
+var RecoveryPlanExecutionStepSummary_errorDetail = &snDKP
+
+var _RecoveryPlanExecutionStepSummaryList = &stuGl
+var _RecoveryPlanExecutionStepSummaryList_member = &szBPI
+
+var RecoveryPlanExecutionSummary = &s8zyx
+var RecoveryPlanExecutionSummary_recoveryPlanExecutionArn = &s8IGl
+var RecoveryPlanExecutionSummary_recoveryPlanArn = &sEJfd
+var RecoveryPlanExecutionSummary_mode = &ssYxZ
+var RecoveryPlanExecutionSummary_status = &smJ4O
+var RecoveryPlanExecutionSummary_startedAt = &sHPy0
+var RecoveryPlanExecutionSummary_errorDetail = &sF332
+
+var _RecoveryPlanExecutionSummaryList = &sPqMO
+var _RecoveryPlanExecutionSummaryList_member = &s0rGS
+
+var _RecoveryPlanName = &sPZse
+
+var RecoveryPlanServer = &sOemM
+var RecoveryPlanServer_serverArn = &sPtQm
+var RecoveryPlanServer_impactLevel = &sndqZ
+
+var _RecoveryPlanServerImpactLevel = &sTl1t
+
+var _RecoveryPlanServers = &svM4b
+var _RecoveryPlanServers_member = &stxPv
+
+var _RecoveryPlanStatus = &sp9Vq
+
+var RecoveryPlanStep = &sreB6
+var RecoveryPlanStep_recoveryPlanStepArn = &sPZi4
+var RecoveryPlanStep_stepOrder = &sd1eI
+var RecoveryPlanStep_stepName = &sTICc
+var RecoveryPlanStep_configuration = &sciil
+var RecoveryPlanStep_createdAt = &sMUDX
+var RecoveryPlanStep_updatedAt = &s4tEE
+
+var _RecoveryPlanStepArnList = &sd2dp
+var _RecoveryPlanStepArnList_member = &s8PuR
+
+var RecoveryPlanStepConfiguration = &stFgK
+var RecoveryPlanStepConfiguration_serverStepConfiguration = &sMPI2
+var RecoveryPlanStepConfiguration_waitStepConfiguration = &syKen
+
+var _RecoveryPlanStepList = &sFcl6
+var _RecoveryPlanStepList_member = &sF855
+
+var _RecoveryPlanStepName = &sibid
+
+var _RecoveryPlanStepOrder = &sTPSV
+
+var RecoveryPlanSummary = &sxtRi
+var RecoveryPlanSummary_recoveryPlanArn = &sAYuo
+var RecoveryPlanSummary_name = &sGp5A
+var RecoveryPlanSummary_status = &sOVxV
+var RecoveryPlanSummary_createdAt = &sgXqI
+var RecoveryPlanSummary_updatedAt = &s8AIw
+
+var _RecoveryPlanSummaryList = &sVOtr
+var _RecoveryPlanSummaryList_member = &s54wc
+
+var _RecoveryResult = &sA949
+
+var RecoverySnapshot = &s5Fnh
+var RecoverySnapshot_snapshotID = &sDs9R
+var RecoverySnapshot_sourceServerID = &s1eM0
+var RecoverySnapshot_expectedTimestamp = &slDat
+var RecoverySnapshot_timestamp = &s72lp
+var RecoverySnapshot_ebsSnapshots = &sZLjq
+
+var _RecoverySnapshotID = &sosaK
+
+var _RecoverySnapshotsList = &sAMKY
+var _RecoverySnapshotsList_member = &smh9J
+
+var _RecoverySnapshotsOrder = &sweM7
+
+var _ReplicationConfigurationDataPlaneRouting = &sPdUS
+
+var _ReplicationConfigurationDefaultLargeStagingDiskType = &soLqe
+
+var _ReplicationConfigurationEbsEncryption = &sUnZ5
+
+var ReplicationConfigurationReplicatedDisk = &sYF1d
+var ReplicationConfigurationReplicatedDisk_deviceName = &swPew
+var ReplicationConfigurationReplicatedDisk_isBootDisk = &sZZn5
+var ReplicationConfigurationReplicatedDisk_stagingDiskType = &sAIRF
+var ReplicationConfigurationReplicatedDisk_iops = &s3Nms
+var ReplicationConfigurationReplicatedDisk_throughput = &sybq9
+var ReplicationConfigurationReplicatedDisk_optimizedStagingDiskType = &shK9q
+
+var _ReplicationConfigurationReplicatedDisks = &soJ3b
+var _ReplicationConfigurationReplicatedDisks_member = &sobN6
+
+var _ReplicationConfigurationReplicatedDiskStagingDiskType = &syJsi
+
+var ReplicationConfigurationTemplate = &sa9uV
+var ReplicationConfigurationTemplate_replicationConfigurationTemplateID = &sL8yD
+var ReplicationConfigurationTemplate_arn = &sO614
+var ReplicationConfigurationTemplate_stagingAreaSubnetId = &s0QGC
+var ReplicationConfigurationTemplate_associateDefaultSecurityGroup = &s6JJ1
+var ReplicationConfigurationTemplate_replicationServersSecurityGroupsIDs = &sEZJN
+var ReplicationConfigurationTemplate_replicationServerInstanceType = &szU9P
+var ReplicationConfigurationTemplate_useDedicatedReplicationServer = &soMwt
+var ReplicationConfigurationTemplate_defaultLargeStagingDiskType = &sC8lb
+var ReplicationConfigurationTemplate_ebsEncryption = &sNXai
+var ReplicationConfigurationTemplate_ebsEncryptionKeyArn = &sSGgx
+var ReplicationConfigurationTemplate_bandwidthThrottling = &s7nGr
+var ReplicationConfigurationTemplate_dataPlaneRouting = &stiF3
+var ReplicationConfigurationTemplate_createPublicIP = &sfUFD
+var ReplicationConfigurationTemplate_stagingAreaTags = &smqUh
+var ReplicationConfigurationTemplate_tags = &sKFPB
+var ReplicationConfigurationTemplate_pitPolicy = &sdaiQ
+var ReplicationConfigurationTemplate_autoReplicateNewDisks = &szsST
+var ReplicationConfigurationTemplate_internetProtocol = &seskr
+
+var _ReplicationConfigurationTemplateID = &sS60P
+
+var _ReplicationConfigurationTemplateIDs = &sw0gd
+var _ReplicationConfigurationTemplateIDs_member = &sLOC9
+
+var _ReplicationConfigurationTemplates = &s1BnI
+var _ReplicationConfigurationTemplates_member = &skoR8
+
+var _ReplicationDirection = &sUNvh
+
+var _ReplicationServersSecurityGroupsIDs = &s2Fq4
+var _ReplicationServersSecurityGroupsIDs_member = &siKZc
+
+var _ReplicationStatus = &sZFHZ
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_code = &supZF
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var _SecurityGroupID = &sfSMn
+
+var _SensitiveBoundedString = &sulog
+
+var ServerStepConfiguration = &sOApX
+var ServerStepConfiguration_servers = &svTI9
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_code = &s4AFk
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _SmallBoundedString = &s21x7
+
+var SourceCloudProperties = &sTabz
+var SourceCloudProperties_originAccountID = &sm4nC
+var SourceCloudProperties_originRegion = &s4PIo
+var SourceCloudProperties_originAvailabilityZone = &sFTuF
+var SourceCloudProperties_sourceOutpostArn = &s024j
+
+var SourceNetwork = &sRFdT
+var SourceNetwork_sourceNetworkID = &sagZ6
+var SourceNetwork_sourceVpcID = &sbJSc
+var SourceNetwork_arn = &sDTck
+var SourceNetwork_tags = &sy2jE
+var SourceNetwork_replicationStatus = &sXvpn
+var SourceNetwork_replicationStatusDetails = &ssd5b
+var SourceNetwork_cfnStackName = &sLL5c
+var SourceNetwork_sourceRegion = &shzCE
+var SourceNetwork_sourceAccountID = &s9wYn
+var SourceNetwork_lastRecovery = &sAFmx
+var SourceNetwork_launchedVpcID = &sVnDX
+
+var SourceNetworkData = &s91x0
+var SourceNetworkData_sourceNetworkID = &sqKh2
+var SourceNetworkData_sourceVpc = &sXrvo
+var SourceNetworkData_targetVpc = &sEtTp
+var SourceNetworkData_stackName = &stHTY
+
+var _SourceNetworkID = &syAKO
+
+var _SourceNetworksList = &smKDc
+var _SourceNetworksList_member = &s3Sr4
+
+var SourceProperties = &sQgtG
+var SourceProperties_lastUpdatedDateTime = &s346D
+var SourceProperties_recommendedInstanceType = &sZdi3
+var SourceProperties_identificationHints = &s4LQQ
+var SourceProperties_networkInterfaces = &swcG6
+var SourceProperties_disks = &sT2VV
+var SourceProperties_cpus = &s2uSn
+var SourceProperties_ramBytes = &swNRd
+var SourceProperties_os = &scmgD
+var SourceProperties_supportsNitroInstances = &s5fPK
+var SourceProperties_architecture = &s1Km3
+
+var SourceServer = &sftnv
+var SourceServer_sourceServerID = &sWs7x
+var SourceServer_arn = &sP22E
+var SourceServer_tags = &stBA0
+var SourceServer_recoveryInstanceId = &skJ3q
+var SourceServer_lastLaunchResult = &sjUvW
+var SourceServer_dataReplicationInfo = &s4naQ
+var SourceServer_lifeCycle = &slO6l
+var SourceServer_sourceProperties = &swVZW
+var SourceServer_stagingArea = &sJmtF
+var SourceServer_sourceCloudProperties = &svdWV
+var SourceServer_replicationDirection = &sBGCS
+var SourceServer_reversedDirectionSourceServerArn = &sag6X
+var SourceServer_sourceNetworkID = &sGHYw
+var SourceServer_agentVersion = &sBwtt
+var SourceServer_multiAzEnabledType = &sVsxM
+
+var _SourceServerArchitecture = &sbROQ
+
+var _SourceServerARN = &sPt8X
+
+var _SourceServerID = &sETsN
+
+var _SourceServerIDs = &sDj0G
+var _SourceServerIDs_member = &sA861
+
+var _SourceServersList = &sZQpg
+var _SourceServersList_member = &sxhmV
+
+var _SsmDocumentName = &sYUYn
+
+var StagingArea = &sdyiA
+var StagingArea_status = &sMjmZ
+var StagingArea_stagingAccountID = &s6pqr
+var StagingArea_stagingSourceServerArn = &sNPvn
+var StagingArea_errorMessage = &sbGxy
+
+var StagingSourceServer = &s3Gfc
+var StagingSourceServer_hostname = &sQP3B
+var StagingSourceServer_arn = &sNwZf
+var StagingSourceServer_tags = &s5h9J
+
+var _StagingSourceServersList = &s0Ae4
+var _StagingSourceServersList_member = &spDsh
+
+var _StartFailbackRequestRecoveryInstanceIDs = &sTj8p
+var _StartFailbackRequestRecoveryInstanceIDs_member = &snMIq
+
+var StartRecoveryRequestSourceServer = &s34nO
+var StartRecoveryRequestSourceServer_sourceServerID = &sn9pG
+var StartRecoveryRequestSourceServer_recoverySnapshotID = &sKiQU
+
+var _StartRecoveryRequestSourceServers = &sdBgO
+var _StartRecoveryRequestSourceServers_member = &sRQHI
+
+var _StartSourceNetworkRecoveryRequestNetworkEntries = &sIdhr
+var _StartSourceNetworkRecoveryRequestNetworkEntries_member = &syIm3
+
+var StartSourceNetworkRecoveryRequestNetworkEntry = &szPQo
+var StartSourceNetworkRecoveryRequestNetworkEntry_sourceNetworkID = &sG35a
+var StartSourceNetworkRecoveryRequestNetworkEntry_cfnStackName = &sR373
+
+var _StrictDRSARN = &sgDok
+
+var _StrictlyPositiveInteger = &sEodn
+
+var _SubnetID = &sKBDv
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagsMap = &sKRKN
+var _TagsMap_key = &sH8Qe
+var _TagsMap_value = &sr0GT
+
+var _TagValue = &sH8rv
+
+var _TargetInstanceTypeRightSizingMethod = &sMPGX
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var UninitializedAccountException = &sQP3M
+var UninitializedAccountException_message = &sgtBr
+var UninitializedAccountException_code = &s1b2P
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_code = &sTOgZ
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidationExceptionReason = &sRTRn
+
+var _VolumeStatus = &sDg8s
+
+var _VolumeToConversionMap = &sY3wI
+var _VolumeToConversionMap_key = &siR18
+var _VolumeToConversionMap_value = &sLcj9
+
+var _VolumeToProductCodes = &sONCm
+var _VolumeToProductCodes_key = &sA6Mh
+var _VolumeToProductCodes_value = &sOwL5
+
+var _VolumeToSizeMap = &seb0e
+var _VolumeToSizeMap_key = &sipfV
+var _VolumeToSizeMap_value = &srSiV
+
+var _VpcID = &sMgRJ
+
+var _WaitDurationMinutes = &sGDbe
+
+var WaitStepConfiguration = &szOxr
+var WaitStepConfiguration_waitDurationMinutes = &s75aO
+
+var AssociateSourceNetworkStackRequest = &sB70f
+var AssociateSourceNetworkStackRequest_sourceNetworkID = &s1Un0
+var AssociateSourceNetworkStackRequest_cfnStackName = &sq7w4
+
+var AssociateSourceNetworkStackResponse = &suitE
+var AssociateSourceNetworkStackResponse_job = &sRGVb
+
+var CancelRecoveryPlanExecutionRequest = &sDcKs
+var CancelRecoveryPlanExecutionRequest_recoveryPlanExecutionArn = &sxS1j
+
+var CancelRecoveryPlanExecutionResponse = &sc9v4
+var CancelRecoveryPlanExecutionResponse_recoveryPlanExecution = &s743A
+
+var CreateExtendedSourceServerRequest = &s1VU2
+var CreateExtendedSourceServerRequest_sourceServerArn = &sOwcy
+var CreateExtendedSourceServerRequest_tags = &so9zW
+
+var CreateExtendedSourceServerResponse = &si6Nw
+var CreateExtendedSourceServerResponse_sourceServer = &sKolB
+
+var CreateLaunchConfigurationTemplateRequest = &s0hr6
+var CreateLaunchConfigurationTemplateRequest_tags = &sR0jw
+var CreateLaunchConfigurationTemplateRequest_launchDisposition = &sIy0v
+var CreateLaunchConfigurationTemplateRequest_targetInstanceTypeRightSizingMethod = &sj5Ka
+var CreateLaunchConfigurationTemplateRequest_copyPrivateIp = &smus9
+var CreateLaunchConfigurationTemplateRequest_copyTags = &sxqLs
+var CreateLaunchConfigurationTemplateRequest_licensing = &sHRg0
+var CreateLaunchConfigurationTemplateRequest_exportBucketArn = &s2FCf
+var CreateLaunchConfigurationTemplateRequest_postLaunchEnabled = &sPD4u
+var CreateLaunchConfigurationTemplateRequest_launchIntoSourceInstance = &sxinp
+var CreateLaunchConfigurationTemplateRequest_recoveryMode = &sKoEc
+
+var CreateLaunchConfigurationTemplateResponse = &s2flP
+var CreateLaunchConfigurationTemplateResponse_launchConfigurationTemplate = &s4Qu8
+
+var CreateRecoveryPlanRequest = &s1r3H
+var CreateRecoveryPlanRequest_name = &sAvFd
+var CreateRecoveryPlanRequest_description = &s3b8F
+var CreateRecoveryPlanRequest_clientToken = &sIiBJ
+var CreateRecoveryPlanRequest_tags = &sssMx
+
+var CreateRecoveryPlanResponse = &sbQ4f
+var CreateRecoveryPlanResponse_recoveryPlan = &sLNzV
+
+var CreateRecoveryPlanStepRequest = &slH1T
+var CreateRecoveryPlanStepRequest_recoveryPlanArn = &skxN2
+var CreateRecoveryPlanStepRequest_stepName = &shIbv
+var CreateRecoveryPlanStepRequest_stepOrder = &sN1O1
+var CreateRecoveryPlanStepRequest_configuration = &swDpV
+var CreateRecoveryPlanStepRequest_clientToken = &sjKS3
+
+var CreateRecoveryPlanStepResponse = &svad9
+var CreateRecoveryPlanStepResponse_recoveryPlanStep = &sVUNf
+
+var CreateReplicationConfigurationTemplateRequest = &st0AC
+var CreateReplicationConfigurationTemplateRequest_stagingAreaSubnetId = &smsKD
+var CreateReplicationConfigurationTemplateRequest_associateDefaultSecurityGroup = &sybgV
+var CreateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs = &sAl1K
+var CreateReplicationConfigurationTemplateRequest_replicationServerInstanceType = &sDxLn
+var CreateReplicationConfigurationTemplateRequest_useDedicatedReplicationServer = &sqVas
+var CreateReplicationConfigurationTemplateRequest_defaultLargeStagingDiskType = &sRRm0
+var CreateReplicationConfigurationTemplateRequest_ebsEncryption = &sQ7HT
+var CreateReplicationConfigurationTemplateRequest_ebsEncryptionKeyArn = &s2Pkx
+var CreateReplicationConfigurationTemplateRequest_bandwidthThrottling = &sfMgE
+var CreateReplicationConfigurationTemplateRequest_dataPlaneRouting = &sIfjn
+var CreateReplicationConfigurationTemplateRequest_createPublicIP = &sMnDM
+var CreateReplicationConfigurationTemplateRequest_stagingAreaTags = &smrYI
+var CreateReplicationConfigurationTemplateRequest_pitPolicy = &sK0nS
+var CreateReplicationConfigurationTemplateRequest_tags = &ssdOE
+var CreateReplicationConfigurationTemplateRequest_autoReplicateNewDisks = &soJys
+var CreateReplicationConfigurationTemplateRequest_internetProtocol = &s1nZ3
+
+var CreateSourceNetworkRequest = &sOu7k
+var CreateSourceNetworkRequest_vpcID = &sC2gb
+var CreateSourceNetworkRequest_originAccountID = &sbUtU
+var CreateSourceNetworkRequest_originRegion = &ssuNE
+var CreateSourceNetworkRequest_tags = &sJmok
+
+var CreateSourceNetworkResponse = &snT4V
+var CreateSourceNetworkResponse_sourceNetworkID = &s3D9f
+
+var DeleteJobRequest = &sC6SA
+var DeleteJobRequest_jobID = &s4xX6
+
+var DeleteJobResponse = &s14qo
+
+var DeleteLaunchActionRequest = &s10zB
+var DeleteLaunchActionRequest_resourceId = &sU8KX
+var DeleteLaunchActionRequest_actionId = &sEVlL
+
+var DeleteLaunchActionResponse = &sZdHQ
+
+var DeleteLaunchConfigurationTemplateRequest = &s9CmA
+var DeleteLaunchConfigurationTemplateRequest_launchConfigurationTemplateID = &suVor
+
+var DeleteLaunchConfigurationTemplateResponse = &s44Ge
+
+var DeleteRecoveryInstanceRequest = &soaXN
+var DeleteRecoveryInstanceRequest_recoveryInstanceID = &sgmwk
+
+var DeleteRecoveryPlanExecutionRequest = &sDdaG
+var DeleteRecoveryPlanExecutionRequest_recoveryPlanExecutionArn = &sslzB
+
+var DeleteRecoveryPlanExecutionResponse = &sMl5S
+var DeleteRecoveryPlanExecutionResponse_recoveryPlanExecutionArn = &sUfrG
+
+var DeleteRecoveryPlanRequest = &s9Z6e
+var DeleteRecoveryPlanRequest_recoveryPlanArn = &snHR4
+
+var DeleteRecoveryPlanResponse = &sRc4H
+var DeleteRecoveryPlanResponse_recoveryPlanArn = &smreU
+
+var DeleteRecoveryPlanStepRequest = &sFhlR
+var DeleteRecoveryPlanStepRequest_recoveryPlanStepArn = &sajsR
+
+var DeleteRecoveryPlanStepResponse = &sguQp
+var DeleteRecoveryPlanStepResponse_recoveryPlanStepArn = &sLM4K
+
+var DeleteReplicationConfigurationTemplateRequest = &sLHKf
+var DeleteReplicationConfigurationTemplateRequest_replicationConfigurationTemplateID = &sDRsL
+
+var DeleteReplicationConfigurationTemplateResponse = &sXAzi
+
+var DeleteSourceNetworkRequest = &stU9K
+var DeleteSourceNetworkRequest_sourceNetworkID = &sXeqc
+
+var DeleteSourceNetworkResponse = &s0pV9
+
+var DeleteSourceServerRequest = &s3VOO
+var DeleteSourceServerRequest_sourceServerID = &sZaKO
+
+var DeleteSourceServerResponse = &sjqNX
+
+var DescribeJobLogItemsRequest = &syqvs
+var DescribeJobLogItemsRequest_jobID = &sy9pD
+var DescribeJobLogItemsRequest_maxResults = &sxDNX
+var DescribeJobLogItemsRequest_nextToken = &st9b5
+
+var DescribeJobLogItemsResponse = &sFNFP
+var DescribeJobLogItemsResponse_items = &shjso
+var DescribeJobLogItemsResponse_nextToken = &sqrOr
+
+var DescribeJobsRequest = &sRkBP
+var DescribeJobsRequest_filters = &su0Jg
+var DescribeJobsRequest_maxResults = &sWyy3
+var DescribeJobsRequest_nextToken = &s2ZFZ
+
+var DescribeJobsResponse = &sDzWj
+var DescribeJobsResponse_items = &s6e1V
+var DescribeJobsResponse_nextToken = &sEFhm
+
+var DescribeLaunchConfigurationTemplatesRequest = &sapTA
+var DescribeLaunchConfigurationTemplatesRequest_launchConfigurationTemplateIDs = &sX2KS
+var DescribeLaunchConfigurationTemplatesRequest_maxResults = &ssUeg
+var DescribeLaunchConfigurationTemplatesRequest_nextToken = &syHha
+
+var DescribeLaunchConfigurationTemplatesResponse = &sjVfY
+var DescribeLaunchConfigurationTemplatesResponse_items = &sr59h
+var DescribeLaunchConfigurationTemplatesResponse_nextToken = &sQ8ME
+
+var DescribeRecoveryInstancesRequest = &s5UFJ
+var DescribeRecoveryInstancesRequest_filters = &s11f8
+var DescribeRecoveryInstancesRequest_maxResults = &sLjUa
+var DescribeRecoveryInstancesRequest_nextToken = &sOH76
+
+var DescribeRecoveryInstancesResponse = &st4ed
+var DescribeRecoveryInstancesResponse_nextToken = &s82KQ
+var DescribeRecoveryInstancesResponse_items = &sTFRQ
+
+var DescribeRecoverySnapshotsRequest = &sFgKY
+var DescribeRecoverySnapshotsRequest_sourceServerID = &scLni
+var DescribeRecoverySnapshotsRequest_filters = &sOHvc
+var DescribeRecoverySnapshotsRequest_order = &sEpiG
+var DescribeRecoverySnapshotsRequest_maxResults = &sdP0C
+var DescribeRecoverySnapshotsRequest_nextToken = &syp75
+
+var DescribeRecoverySnapshotsResponse = &sfdF8
+var DescribeRecoverySnapshotsResponse_items = &sV249
+var DescribeRecoverySnapshotsResponse_nextToken = &sLIm3
+
+var DescribeReplicationConfigurationTemplatesRequest = &sq8x0
+var DescribeReplicationConfigurationTemplatesRequest_replicationConfigurationTemplateIDs = &swUDi
+var DescribeReplicationConfigurationTemplatesRequest_maxResults = &sjgWt
+var DescribeReplicationConfigurationTemplatesRequest_nextToken = &sFcrq
+
+var DescribeReplicationConfigurationTemplatesResponse = &sZjDv
+var DescribeReplicationConfigurationTemplatesResponse_items = &sROwQ
+var DescribeReplicationConfigurationTemplatesResponse_nextToken = &sb4hr
+
+var DescribeSourceNetworksRequest = &sITNn
+var DescribeSourceNetworksRequest_filters = &seEcF
+var DescribeSourceNetworksRequest_maxResults = &sWIDD
+var DescribeSourceNetworksRequest_nextToken = &s5Y9q
+
+var DescribeSourceNetworksResponse = &s1sKg
+var DescribeSourceNetworksResponse_items = &sj2uY
+var DescribeSourceNetworksResponse_nextToken = &s3rRm
+
+var DescribeSourceServersRequest = &syzQY
+var DescribeSourceServersRequest_filters = &skyer
+var DescribeSourceServersRequest_maxResults = &sEUQz
+var DescribeSourceServersRequest_nextToken = &stPuS
+
+var DescribeSourceServersResponse = &sIgcZ
+var DescribeSourceServersResponse_items = &sw6rf
+var DescribeSourceServersResponse_nextToken = &sUJdR
+
+var DisconnectRecoveryInstanceRequest = &sq200
+var DisconnectRecoveryInstanceRequest_recoveryInstanceID = &sAdq7
+
+var DisconnectSourceServerRequest = &sJwTI
+var DisconnectSourceServerRequest_sourceServerID = &sV48g
+
+var ExportSourceNetworkCfnTemplateRequest = &sWW6k
+var ExportSourceNetworkCfnTemplateRequest_sourceNetworkID = &sFzdC
+
+var ExportSourceNetworkCfnTemplateResponse = &sMYcY
+var ExportSourceNetworkCfnTemplateResponse_s3DestinationUrl = &s02yZ
+
+var GetFailbackReplicationConfigurationRequest = &sH1TX
+var GetFailbackReplicationConfigurationRequest_recoveryInstanceID = &si5Sh
+
+var GetFailbackReplicationConfigurationResponse = &sW6ls
+var GetFailbackReplicationConfigurationResponse_recoveryInstanceID = &swPQu
+var GetFailbackReplicationConfigurationResponse_name = &sSNR8
+var GetFailbackReplicationConfigurationResponse_bandwidthThrottling = &sxy0U
+var GetFailbackReplicationConfigurationResponse_usePrivateIP = &sWTwu
+var GetFailbackReplicationConfigurationResponse_internetProtocol = &sKC78
+
+var GetLaunchConfigurationRequest = &syj5h
+var GetLaunchConfigurationRequest_sourceServerID = &sODA1
+
+var LaunchConfiguration = &sYLph
+var LaunchConfiguration_sourceServerID = &sNQYf
+var LaunchConfiguration_name = &s7ehK
+var LaunchConfiguration_ec2LaunchTemplateID = &s298x
+var LaunchConfiguration_launchDisposition = &sc4ME
+var LaunchConfiguration_targetInstanceTypeRightSizingMethod = &sOsH9
+var LaunchConfiguration_copyPrivateIp = &sL4FC
+var LaunchConfiguration_copyTags = &sEtZn
+var LaunchConfiguration_licensing = &sb6tL
+var LaunchConfiguration_postLaunchEnabled = &sUFWp
+var LaunchConfiguration_launchIntoInstanceProperties = &sfXqI
+var LaunchConfiguration_recoveryMode = &s1dzd
+
+var GetRecoveryPlanExecutionRequest = &sjitO
+var GetRecoveryPlanExecutionRequest_recoveryPlanExecutionArn = &scim6
+
+var GetRecoveryPlanExecutionResponse = &sK13R
+var GetRecoveryPlanExecutionResponse_recoveryPlanExecution = &sVBSs
+
+var GetRecoveryPlanExecutionStepRequest = &sagCd
+var GetRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn = &so0W3
+
+var GetRecoveryPlanExecutionStepResponse = &sYqjq
+var GetRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep = &sMBOg
+
+var GetRecoveryPlanRequest = &sOfoi
+var GetRecoveryPlanRequest_recoveryPlanArn = &s2hxJ
+
+var GetRecoveryPlanResponse = &sy0zh
+var GetRecoveryPlanResponse_recoveryPlan = &sxPdn
+
+var GetRecoveryPlanStepRequest = &sJMcz
+var GetRecoveryPlanStepRequest_recoveryPlanStepArn = &sgWAf
+
+var GetRecoveryPlanStepResponse = &sl2mK
+var GetRecoveryPlanStepResponse_recoveryPlanStep = &sUXI7
+
+var GetReplicationConfigurationRequest = &sX88g
+var GetReplicationConfigurationRequest_sourceServerID = &s5hA1
+
+var ReplicationConfiguration = &s98v2
+var ReplicationConfiguration_sourceServerID = &s9ZEF
+var ReplicationConfiguration_name = &s94Io
+var ReplicationConfiguration_stagingAreaSubnetId = &sxGjE
+var ReplicationConfiguration_associateDefaultSecurityGroup = &sniyc
+var ReplicationConfiguration_replicationServersSecurityGroupsIDs = &ssUpi
+var ReplicationConfiguration_replicationServerInstanceType = &skUyu
+var ReplicationConfiguration_useDedicatedReplicationServer = &sJq7A
+var ReplicationConfiguration_defaultLargeStagingDiskType = &sEQkK
+var ReplicationConfiguration_replicatedDisks = &sTro6
+var ReplicationConfiguration_ebsEncryption = &svgRx
+var ReplicationConfiguration_ebsEncryptionKeyArn = &stUJl
+var ReplicationConfiguration_bandwidthThrottling = &sfiFQ
+var ReplicationConfiguration_dataPlaneRouting = &suZiB
+var ReplicationConfiguration_createPublicIP = &sIgZu
+var ReplicationConfiguration_stagingAreaTags = &s20wz
+var ReplicationConfiguration_pitPolicy = &sbJdf
+var ReplicationConfiguration_autoReplicateNewDisks = &sc8jt
+var ReplicationConfiguration_internetProtocol = &sprzU
+
+var InitializeServiceRequest = &s8uVj
+
+var InitializeServiceResponse = &szTRG
+
+var ListExtensibleSourceServersRequest = &sLZnd
+var ListExtensibleSourceServersRequest_stagingAccountID = &sasG5
+var ListExtensibleSourceServersRequest_maxResults = &soIrx
+var ListExtensibleSourceServersRequest_nextToken = &svaRO
+
+var ListExtensibleSourceServersResponse = &sa1rI
+var ListExtensibleSourceServersResponse_items = &sLkUR
+var ListExtensibleSourceServersResponse_nextToken = &sJhpL
+
+var ListLaunchActionsRequest = &sChzE
+var ListLaunchActionsRequest_resourceId = &sxuPs
+var ListLaunchActionsRequest_filters = &sISUC
+var ListLaunchActionsRequest_maxResults = &smdey
+var ListLaunchActionsRequest_nextToken = &sKZm4
+
+var ListLaunchActionsResponse = &sD5in
+var ListLaunchActionsResponse_items = &smzAT
+var ListLaunchActionsResponse_nextToken = &sVM9D
+
+var ListRecoveryPlanExecutionsRequest = &sbaS9
+var ListRecoveryPlanExecutionsRequest_recoveryPlanArn = &sMEMu
+var ListRecoveryPlanExecutionsRequest_status = &s7Mn4
+var ListRecoveryPlanExecutionsRequest_maxResults = &sgAxr
+var ListRecoveryPlanExecutionsRequest_nextToken = &sD463
+
+var ListRecoveryPlanExecutionsResponse = &smWyP
+var ListRecoveryPlanExecutionsResponse_recoveryPlanExecutions = &seI99
+var ListRecoveryPlanExecutionsResponse_nextToken = &s3J5R
+
+var ListRecoveryPlanExecutionStepsRequest = &slgku
+var ListRecoveryPlanExecutionStepsRequest_recoveryPlanExecutionArn = &sW5lh
+var ListRecoveryPlanExecutionStepsRequest_filter = &sHpf3
+var ListRecoveryPlanExecutionStepsRequest_maxResults = &sNhAS
+var ListRecoveryPlanExecutionStepsRequest_nextToken = &sRVTp
+
+var ListRecoveryPlanExecutionStepsResponse = &sciOH
+var ListRecoveryPlanExecutionStepsResponse_recoveryPlanExecutionSteps = &sBgmn
+var ListRecoveryPlanExecutionStepsResponse_nextToken = &seQjW
+
+var ListRecoveryPlansRequest = &szNar
+var ListRecoveryPlansRequest_maxResults = &sSt7u
+var ListRecoveryPlansRequest_nextToken = &seGmL
+
+var ListRecoveryPlansResponse = &sbTnw
+var ListRecoveryPlansResponse_recoveryPlans = &s9vca
+var ListRecoveryPlansResponse_nextToken = &sgjIT
+
+var ListRecoveryPlanStepsRequest = &skxGM
+var ListRecoveryPlanStepsRequest_recoveryPlanArn = &sLlg3
+var ListRecoveryPlanStepsRequest_maxResults = &sdYmq
+var ListRecoveryPlanStepsRequest_nextToken = &sCnym
+
+var ListRecoveryPlanStepsResponse = &s2HcV
+var ListRecoveryPlanStepsResponse_recoveryPlanSteps = &s05vB
+var ListRecoveryPlanStepsResponse_nextToken = &s5skL
+
+var ListStagingAccountsRequest = &st5Rc
+var ListStagingAccountsRequest_maxResults = &sDi3m
+var ListStagingAccountsRequest_nextToken = &sgrRX
+
+var ListStagingAccountsResponse = &souf5
+var ListStagingAccountsResponse_accounts = &sika1
+var ListStagingAccountsResponse_nextToken = &sQR41
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var PutLaunchActionRequest = &sapdT
+var PutLaunchActionRequest_resourceId = &soaoD
+var PutLaunchActionRequest_actionCode = &sjnEj
+var PutLaunchActionRequest_order = &sXfSQ
+var PutLaunchActionRequest_actionId = &sL2pW
+var PutLaunchActionRequest_optional = &sFTtq
+var PutLaunchActionRequest_active = &sRA7b
+var PutLaunchActionRequest_name = &s3NOT
+var PutLaunchActionRequest_actionVersion = &sw0lM
+var PutLaunchActionRequest_category = &sHoLX
+var PutLaunchActionRequest_parameters = &sUYTg
+var PutLaunchActionRequest_description = &sINSR
+
+var PutLaunchActionResponse = &sMtVw
+var PutLaunchActionResponse_resourceId = &sEX0Q
+var PutLaunchActionResponse_actionId = &swhk3
+var PutLaunchActionResponse_actionCode = &sOvkL
+var PutLaunchActionResponse_type = &sQsdc
+var PutLaunchActionResponse_name = &svutG
+var PutLaunchActionResponse_active = &sUwdY
+var PutLaunchActionResponse_order = &sUeJP
+var PutLaunchActionResponse_actionVersion = &srD2C
+var PutLaunchActionResponse_optional = &sCpL6
+var PutLaunchActionResponse_parameters = &sJzhA
+var PutLaunchActionResponse_description = &sRJ7I
+var PutLaunchActionResponse_category = &sSu3u
+
+var ReorderRecoveryPlanStepsRequest = &so6Vr
+var ReorderRecoveryPlanStepsRequest_recoveryPlanArn = &svBxc
+var ReorderRecoveryPlanStepsRequest_orderedStepArns = &s7GxY
+
+var ReorderRecoveryPlanStepsResponse = &sCIGu
+var ReorderRecoveryPlanStepsResponse_recoveryPlanSteps = &sla52
+
+var RetryDataReplicationRequest = &sIBJv
+var RetryDataReplicationRequest_sourceServerID = &s8aQa
+
+var RetryRecoveryPlanExecutionStepRequest = &spi4o
+var RetryRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn = &sA20f
+
+var RetryRecoveryPlanExecutionStepResponse = &smhX4
+var RetryRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep = &sm85j
+
+var ReverseReplicationRequest = &s94Cg
+var ReverseReplicationRequest_recoveryInstanceID = &skUc5
+
+var ReverseReplicationResponse = &s8yD4
+var ReverseReplicationResponse_reversedDirectionSourceServerArn = &sGfv7
+
+var StartFailbackLaunchRequest = &s4ziF
+var StartFailbackLaunchRequest_recoveryInstanceIDs = &sYb3L
+var StartFailbackLaunchRequest_tags = &sRbAn
+
+var StartFailbackLaunchResponse = &snZbk
+var StartFailbackLaunchResponse_job = &sDMro
+
+var StartRecoveryRequest = &sIzps
+var StartRecoveryRequest_sourceServers = &sjBPp
+var StartRecoveryRequest_isDrill = &scLZl
+var StartRecoveryRequest_tags = &sYOcL
+
+var StartRecoveryResponse = &sjggi
+var StartRecoveryResponse_job = &slTQs
+
+var StartRecoveryPlanExecutionRequest = &sbaar
+var StartRecoveryPlanExecutionRequest_recoveryPlanArn = &sU3gh
+var StartRecoveryPlanExecutionRequest_mode = &sLcnX
+var StartRecoveryPlanExecutionRequest_clientToken = &sWEFi
+var StartRecoveryPlanExecutionRequest_sourceServers = &sJMyl
+var StartRecoveryPlanExecutionRequest_tags = &seZQe
+
+var StartRecoveryPlanExecutionResponse = &s9VNS
+var StartRecoveryPlanExecutionResponse_recoveryPlanExecution = &sTTNh
+
+var StartReplicationRequest = &sz7zu
+var StartReplicationRequest_sourceServerID = &sD1su
+
+var StartReplicationResponse = &sz1sE
+var StartReplicationResponse_sourceServer = &sKtvL
+
+var StartSourceNetworkRecoveryRequest = &sWPRM
+var StartSourceNetworkRecoveryRequest_sourceNetworks = &sevPo
+var StartSourceNetworkRecoveryRequest_deployAsNew = &sMj0R
+var StartSourceNetworkRecoveryRequest_tags = &s6jp4
+
+var StartSourceNetworkRecoveryResponse = &sfWYn
+var StartSourceNetworkRecoveryResponse_job = &svgkA
+
+var StartSourceNetworkReplicationRequest = &sQOGO
+var StartSourceNetworkReplicationRequest_sourceNetworkID = &sq4CR
+
+var StartSourceNetworkReplicationResponse = &s6bcr
+var StartSourceNetworkReplicationResponse_sourceNetwork = &ssa0E
+
+var StopFailbackRequest = &s4Xh6
+var StopFailbackRequest_recoveryInstanceID = &sOobN
+
+var StopReplicationRequest = &sGKYP
+var StopReplicationRequest_sourceServerID = &s8fF0
+
+var StopReplicationResponse = &sTXad
+var StopReplicationResponse_sourceServer = &st2aL
+
+var StopSourceNetworkReplicationRequest = &sFCxo
+var StopSourceNetworkReplicationRequest_sourceNetworkID = &st89s
+
+var StopSourceNetworkReplicationResponse = &siLGt
+var StopSourceNetworkReplicationResponse_sourceNetwork = &sTOtt
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TerminateRecoveryInstancesRequest = &sPcZN
+var TerminateRecoveryInstancesRequest_recoveryInstanceIDs = &sMRp2
+
+var TerminateRecoveryInstancesResponse = &sR95f
+var TerminateRecoveryInstancesResponse_job = &seN2w
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UpdateFailbackReplicationConfigurationRequest = &sCYzg
+var UpdateFailbackReplicationConfigurationRequest_recoveryInstanceID = &sdk2L
+var UpdateFailbackReplicationConfigurationRequest_name = &siLVO
+var UpdateFailbackReplicationConfigurationRequest_bandwidthThrottling = &s69sq
+var UpdateFailbackReplicationConfigurationRequest_usePrivateIP = &s8ZXi
+var UpdateFailbackReplicationConfigurationRequest_internetProtocol = &sreAg
+
+var UpdateLaunchConfigurationRequest = &sMrwl
+var UpdateLaunchConfigurationRequest_sourceServerID = &s6kJq
+var UpdateLaunchConfigurationRequest_name = &stDiX
+var UpdateLaunchConfigurationRequest_launchDisposition = &slSsB
+var UpdateLaunchConfigurationRequest_targetInstanceTypeRightSizingMethod = &sCfcA
+var UpdateLaunchConfigurationRequest_copyPrivateIp = &sj4mJ
+var UpdateLaunchConfigurationRequest_copyTags = &sp4og
+var UpdateLaunchConfigurationRequest_licensing = &sCsHD
+var UpdateLaunchConfigurationRequest_postLaunchEnabled = &sA42i
+var UpdateLaunchConfigurationRequest_launchIntoInstanceProperties = &slatP
+var UpdateLaunchConfigurationRequest_recoveryMode = &sMtUc
+
+var UpdateLaunchConfigurationTemplateRequest = &sEZsv
+var UpdateLaunchConfigurationTemplateRequest_launchConfigurationTemplateID = &s2fRh
+var UpdateLaunchConfigurationTemplateRequest_launchDisposition = &syJ8h
+var UpdateLaunchConfigurationTemplateRequest_targetInstanceTypeRightSizingMethod = &sh08x
+var UpdateLaunchConfigurationTemplateRequest_copyPrivateIp = &sCwy1
+var UpdateLaunchConfigurationTemplateRequest_copyTags = &s000a
+var UpdateLaunchConfigurationTemplateRequest_licensing = &s7UPm
+var UpdateLaunchConfigurationTemplateRequest_exportBucketArn = &sYxXB
+var UpdateLaunchConfigurationTemplateRequest_postLaunchEnabled = &szESn
+var UpdateLaunchConfigurationTemplateRequest_launchIntoSourceInstance = &sqlus
+var UpdateLaunchConfigurationTemplateRequest_recoveryMode = &sNpzu
+
+var UpdateLaunchConfigurationTemplateResponse = &sNpMH
+var UpdateLaunchConfigurationTemplateResponse_launchConfigurationTemplate = &srRdi
+
+var UpdateRecoveryPlanExecutionStepRequest = &st4Nl
+var UpdateRecoveryPlanExecutionStepRequest_recoveryPlanExecutionStepArn = &sFKnI
+var UpdateRecoveryPlanExecutionStepRequest_status = &sCpua
+var UpdateRecoveryPlanExecutionStepRequest_servers = &sQPUc
+var UpdateRecoveryPlanExecutionStepRequest_waitDurationMinutes = &sgvlB
+
+var UpdateRecoveryPlanExecutionStepResponse = &sjpMC
+var UpdateRecoveryPlanExecutionStepResponse_recoveryPlanExecutionStep = &sXprx
+
+var UpdateRecoveryPlanRequest = &s1IVD
+var UpdateRecoveryPlanRequest_recoveryPlanArn = &sTpsx
+var UpdateRecoveryPlanRequest_name = &s3mI3
+var UpdateRecoveryPlanRequest_description = &sO4VX
+
+var UpdateRecoveryPlanResponse = &sdsG8
+var UpdateRecoveryPlanResponse_recoveryPlan = &sVzs0
+
+var UpdateRecoveryPlanStepRequest = &sst4z
+var UpdateRecoveryPlanStepRequest_recoveryPlanStepArn = &sVP4Y
+var UpdateRecoveryPlanStepRequest_stepName = &sGWvf
+var UpdateRecoveryPlanStepRequest_configuration = &sa9w2
+
+var UpdateRecoveryPlanStepResponse = &szF0D
+var UpdateRecoveryPlanStepResponse_recoveryPlanStep = &slGNy
+
+var UpdateReplicationConfigurationRequest = &sqRzl
+var UpdateReplicationConfigurationRequest_sourceServerID = &sGRTU
+var UpdateReplicationConfigurationRequest_name = &sNuP8
+var UpdateReplicationConfigurationRequest_stagingAreaSubnetId = &stBWQ
+var UpdateReplicationConfigurationRequest_associateDefaultSecurityGroup = &spGmO
+var UpdateReplicationConfigurationRequest_replicationServersSecurityGroupsIDs = &sRXzp
+var UpdateReplicationConfigurationRequest_replicationServerInstanceType = &sJAqc
+var UpdateReplicationConfigurationRequest_useDedicatedReplicationServer = &sFBeT
+var UpdateReplicationConfigurationRequest_defaultLargeStagingDiskType = &sCLPP
+var UpdateReplicationConfigurationRequest_replicatedDisks = &sIEbK
+var UpdateReplicationConfigurationRequest_ebsEncryption = &s305u
+var UpdateReplicationConfigurationRequest_ebsEncryptionKeyArn = &sRXTP
+var UpdateReplicationConfigurationRequest_bandwidthThrottling = &sfo4m
+var UpdateReplicationConfigurationRequest_dataPlaneRouting = &sRHyd
+var UpdateReplicationConfigurationRequest_createPublicIP = &shqHG
+var UpdateReplicationConfigurationRequest_stagingAreaTags = &skPHc
+var UpdateReplicationConfigurationRequest_pitPolicy = &sTf8P
+var UpdateReplicationConfigurationRequest_autoReplicateNewDisks = &sfKcE
+var UpdateReplicationConfigurationRequest_internetProtocol = &sLXMs
+
+var UpdateReplicationConfigurationTemplateRequest = &sSn7z
+var UpdateReplicationConfigurationTemplateRequest_replicationConfigurationTemplateID = &s1qYt
+var UpdateReplicationConfigurationTemplateRequest_arn = &slM67
+var UpdateReplicationConfigurationTemplateRequest_stagingAreaSubnetId = &sqn5v
+var UpdateReplicationConfigurationTemplateRequest_associateDefaultSecurityGroup = &smckM
+var UpdateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs = &sVk2g
+var UpdateReplicationConfigurationTemplateRequest_replicationServerInstanceType = &stTRf
+var UpdateReplicationConfigurationTemplateRequest_useDedicatedReplicationServer = &sSQ9t
+var UpdateReplicationConfigurationTemplateRequest_defaultLargeStagingDiskType = &sEHO7
+var UpdateReplicationConfigurationTemplateRequest_ebsEncryption = &sz7Wy
+var UpdateReplicationConfigurationTemplateRequest_ebsEncryptionKeyArn = &sww4H
+var UpdateReplicationConfigurationTemplateRequest_bandwidthThrottling = &sZBwT
+var UpdateReplicationConfigurationTemplateRequest_dataPlaneRouting = &s1T3H
+var UpdateReplicationConfigurationTemplateRequest_createPublicIP = &sq6sl
+var UpdateReplicationConfigurationTemplateRequest_stagingAreaTags = &ssdCT
+var UpdateReplicationConfigurationTemplateRequest_pitPolicy = &sleR4
+var UpdateReplicationConfigurationTemplateRequest_autoReplicateNewDisks = &sZUb8
+var UpdateReplicationConfigurationTemplateRequest_internetProtocol = &s8dhM
+
+var ElasticDisasterRecoveryService = &smithy.ServiceSchema{Schema: &sIrR5, Version: "2020-02-26"}

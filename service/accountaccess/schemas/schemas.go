@@ -7,782 +7,708 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateApplication                           smithy.SchemaExtensions
-	eCreateEntitlement                           smithy.SchemaExtensions
-	eDeleteApplication                           smithy.SchemaExtensions
-	eDeleteEntitlement                           smithy.SchemaExtensions
-	eGetApplication                              smithy.SchemaExtensions
-	eGetEntitlement                              smithy.SchemaExtensions
-	eListApplications                            smithy.SchemaExtensions
-	eListEntitlements                            smithy.SchemaExtensions
-	eListTagsForResource                         smithy.SchemaExtensions
-	eTagResource                                 smithy.SchemaExtensions
-	eUntagResource                               smithy.SchemaExtensions
-	e_AWSAccountAccess                           smithy.SchemaExtensions
-	eAccessDeniedException                       smithy.SchemaExtensions
-	eAccessDeniedException_message               smithy.SchemaExtensions
-	e_Account                                    smithy.SchemaExtensions
-	eAlreadyCreatedException                     smithy.SchemaExtensions
-	eAlreadyCreatedException_message             smithy.SchemaExtensions
-	e_ApplicationArn                             smithy.SchemaExtensions
-	e_ApplicationList                            smithy.SchemaExtensions
-	e_ApplicationList_member                     smithy.SchemaExtensions
-	eApplicationSummary                          smithy.SchemaExtensions
-	eApplicationSummary_applicationArn           smithy.SchemaExtensions
-	eApplicationSummary_tenantId                 smithy.SchemaExtensions
-	eApplicationSummary_createdAt                smithy.SchemaExtensions
-	eApplicationSummary_updatedAt                smithy.SchemaExtensions
-	eConflictException                           smithy.SchemaExtensions
-	eConflictException_message                   smithy.SchemaExtensions
-	e_DateTime                                   smithy.SchemaExtensions
-	eEntitlement                                 smithy.SchemaExtensions
-	eEntitlement_principalRole                   smithy.SchemaExtensions
-	eEntitlementDetails                          smithy.SchemaExtensions
-	eEntitlementDetails_principalRole            smithy.SchemaExtensions
-	eEntitlementFilter                           smithy.SchemaExtensions
-	eEntitlementFilter_principalRole             smithy.SchemaExtensions
-	e_EntitlementsList                           smithy.SchemaExtensions
-	e_EntitlementsList_member                    smithy.SchemaExtensions
-	eEntitlementsListMember                      smithy.SchemaExtensions
-	eEntitlementsListMember_entitlementId        smithy.SchemaExtensions
-	eEntitlementsListMember_entitlement          smithy.SchemaExtensions
-	eEntitlementsListMember_createdAt            smithy.SchemaExtensions
-	eEntitlementSummary                          smithy.SchemaExtensions
-	eEntitlementSummary_principalRole            smithy.SchemaExtensions
-	eErrorCode                                   smithy.SchemaExtensions
-	eErrorCode_AUTHORIZATION_ERROR               smithy.SchemaExtensions
-	eErrorCode_RESOURCE_NOT_FOUND_ERROR          smithy.SchemaExtensions
-	eErrorCode_SERVICE_QUOTA_EXCEEDED_ERROR      smithy.SchemaExtensions
-	eErrorCode_INTERNAL_SERVICE_ERROR            smithy.SchemaExtensions
-	eErrorDetails                                smithy.SchemaExtensions
-	eErrorDetails_code                           smithy.SchemaExtensions
-	eErrorDetails_message                        smithy.SchemaExtensions
-	e_GroupId                                    smithy.SchemaExtensions
-	eIdentityCenter                              smithy.SchemaExtensions
-	eIdentityCenter_instanceArn                  smithy.SchemaExtensions
-	e_IdentityCenterApplicationArn               smithy.SchemaExtensions
-	eIdentityCenterDetails                       smithy.SchemaExtensions
-	eIdentityCenterDetails_instanceArn           smithy.SchemaExtensions
-	eIdentityCenterDetails_applicationArn        smithy.SchemaExtensions
-	e_IdentityCenterInstanceArn                  smithy.SchemaExtensions
-	eIdentityCenterPrincipal                     smithy.SchemaExtensions
-	eIdentityCenterPrincipal_userId              smithy.SchemaExtensions
-	eIdentityCenterPrincipal_groupId             smithy.SchemaExtensions
-	eIdentityCenterPrincipalFilter               smithy.SchemaExtensions
-	eIdentityCenterPrincipalFilter_userId        smithy.SchemaExtensions
-	eIdentityCenterPrincipalFilter_groupId       smithy.SchemaExtensions
-	eIdentitySource                              smithy.SchemaExtensions
-	eIdentitySource_identityCenter               smithy.SchemaExtensions
-	eIdentitySourceDetails                       smithy.SchemaExtensions
-	eIdentitySourceDetails_identityCenter        smithy.SchemaExtensions
-	eInternalServerException                     smithy.SchemaExtensions
-	eInternalServerException_message             smithy.SchemaExtensions
-	ePrincipal                                   smithy.SchemaExtensions
-	ePrincipal_identityCenter                    smithy.SchemaExtensions
-	ePrincipalFilter                             smithy.SchemaExtensions
-	ePrincipalFilter_identityCenter              smithy.SchemaExtensions
-	ePrincipalRoleEntitlement                    smithy.SchemaExtensions
-	ePrincipalRoleEntitlement_principal          smithy.SchemaExtensions
-	ePrincipalRoleEntitlement_roleArn            smithy.SchemaExtensions
-	ePrincipalRoleEntitlementDetails             smithy.SchemaExtensions
-	ePrincipalRoleEntitlementDetails_principal   smithy.SchemaExtensions
-	ePrincipalRoleEntitlementDetails_roleArn     smithy.SchemaExtensions
-	ePrincipalRoleEntitlementDetails_account     smithy.SchemaExtensions
-	ePrincipalRoleEntitlementDetails_accountName smithy.SchemaExtensions
-	ePrincipalRoleEntitlementFilter              smithy.SchemaExtensions
-	ePrincipalRoleEntitlementFilter_principal    smithy.SchemaExtensions
-	ePrincipalRoleEntitlementFilter_roleArn      smithy.SchemaExtensions
-	ePrincipalRoleEntitlementFilter_account      smithy.SchemaExtensions
-	ePrincipalRoleEntitlementSummary             smithy.SchemaExtensions
-	ePrincipalRoleEntitlementSummary_principal   smithy.SchemaExtensions
-	ePrincipalRoleEntitlementSummary_roleArn     smithy.SchemaExtensions
-	ePrincipalRoleEntitlementSummary_account     smithy.SchemaExtensions
-	ePrincipalRoleEntitlementSummary_accountName smithy.SchemaExtensions
-	eResourceNotFoundException                   smithy.SchemaExtensions
-	eResourceNotFoundException_message           smithy.SchemaExtensions
-	e_RoleArn                                    smithy.SchemaExtensions
-	eServiceQuotaExceededException               smithy.SchemaExtensions
-	eServiceQuotaExceededException_message       smithy.SchemaExtensions
-	eStatus                                      smithy.SchemaExtensions
-	eStatus_CREATE_IN_PROGRESS                   smithy.SchemaExtensions
-	eStatus_ACTIVE                               smithy.SchemaExtensions
-	eStatus_DELETE_IN_PROGRESS                   smithy.SchemaExtensions
-	eStatus_CREATE_FAILED                        smithy.SchemaExtensions
-	eStatus_DELETE_FAILED                        smithy.SchemaExtensions
-	e_TagKeys                                    smithy.SchemaExtensions
-	e_TagKeys_member                             smithy.SchemaExtensions
-	e_TagsMap                                    smithy.SchemaExtensions
-	e_TagsMap_key                                smithy.SchemaExtensions
-	e_TagsMap_value                              smithy.SchemaExtensions
-	eThrottlingException                         smithy.SchemaExtensions
-	eThrottlingException_message                 smithy.SchemaExtensions
-	e_UserId                                     smithy.SchemaExtensions
-	eValidationException                         smithy.SchemaExtensions
-	eValidationException_message                 smithy.SchemaExtensions
-	eCreateApplicationRequest                    smithy.SchemaExtensions
-	eCreateApplicationRequest_identitySource     smithy.SchemaExtensions
-	eCreateApplicationRequest_tags               smithy.SchemaExtensions
-	eCreateApplicationResponse                   smithy.SchemaExtensions
-	eCreateApplicationResponse_applicationArn    smithy.SchemaExtensions
-	eCreateEntitlementRequest                    smithy.SchemaExtensions
-	eCreateEntitlementRequest_applicationArn     smithy.SchemaExtensions
-	eCreateEntitlementRequest_entitlement        smithy.SchemaExtensions
-	eCreateEntitlementResponse                   smithy.SchemaExtensions
-	eCreateEntitlementResponse_entitlementId     smithy.SchemaExtensions
-	eDeleteApplicationRequest                    smithy.SchemaExtensions
-	eDeleteApplicationRequest_applicationArn     smithy.SchemaExtensions
-	eDeleteApplicationResponse                   smithy.SchemaExtensions
-	eDeleteEntitlementRequest                    smithy.SchemaExtensions
-	eDeleteEntitlementRequest_applicationArn     smithy.SchemaExtensions
-	eDeleteEntitlementRequest_entitlementId      smithy.SchemaExtensions
-	eDeleteEntitlementResponse                   smithy.SchemaExtensions
-	eGetApplicationRequest                       smithy.SchemaExtensions
-	eGetApplicationRequest_applicationArn        smithy.SchemaExtensions
-	eGetApplicationResponse                      smithy.SchemaExtensions
-	eGetApplicationResponse_identitySource       smithy.SchemaExtensions
-	eGetApplicationResponse_status               smithy.SchemaExtensions
-	eGetApplicationResponse_tenantId             smithy.SchemaExtensions
-	eGetApplicationResponse_createdAt            smithy.SchemaExtensions
-	eGetApplicationResponse_updatedAt            smithy.SchemaExtensions
-	eGetApplicationResponse_tags                 smithy.SchemaExtensions
-	eGetApplicationResponse_error                smithy.SchemaExtensions
-	eGetEntitlementRequest                       smithy.SchemaExtensions
-	eGetEntitlementRequest_applicationArn        smithy.SchemaExtensions
-	eGetEntitlementRequest_entitlementId         smithy.SchemaExtensions
-	eGetEntitlementResponse                      smithy.SchemaExtensions
-	eGetEntitlementResponse_applicationArn       smithy.SchemaExtensions
-	eGetEntitlementResponse_entitlementId        smithy.SchemaExtensions
-	eGetEntitlementResponse_entitlement          smithy.SchemaExtensions
-	eGetEntitlementResponse_createdAt            smithy.SchemaExtensions
-	eListApplicationsRequest                     smithy.SchemaExtensions
-	eListApplicationsRequest_maxResults          smithy.SchemaExtensions
-	eListApplicationsRequest_nextToken           smithy.SchemaExtensions
-	eListApplicationsResponse                    smithy.SchemaExtensions
-	eListApplicationsResponse_applications       smithy.SchemaExtensions
-	eListApplicationsResponse_nextToken          smithy.SchemaExtensions
-	eListEntitlementsRequest                     smithy.SchemaExtensions
-	eListEntitlementsRequest_applicationArn      smithy.SchemaExtensions
-	eListEntitlementsRequest_filter              smithy.SchemaExtensions
-	eListEntitlementsRequest_nextToken           smithy.SchemaExtensions
-	eListEntitlementsRequest_maxResults          smithy.SchemaExtensions
-	eListEntitlementsResponse                    smithy.SchemaExtensions
-	eListEntitlementsResponse_entitlements       smithy.SchemaExtensions
-	eListEntitlementsResponse_nextToken          smithy.SchemaExtensions
-	eListTagsForResourceRequest                  smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn      smithy.SchemaExtensions
-	eListTagsForResourceResponse                 smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags            smithy.SchemaExtensions
-	eTagResourceRequest                          smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn              smithy.SchemaExtensions
-	eTagResourceRequest_tags                     smithy.SchemaExtensions
-	eTagResourceResponse                         smithy.SchemaExtensions
-	eUntagResourceRequest                        smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn            smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                smithy.SchemaExtensions
-	eUntagResourceResponse                       smithy.SchemaExtensions
+const ns = "com.amazonaws.accountaccess"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateApplication               = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "CreateApplication"}
-	iCreateEntitlement               = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "CreateEntitlement"}
-	iDeleteApplication               = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "DeleteApplication"}
-	iDeleteEntitlement               = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "DeleteEntitlement"}
-	iGetApplication                  = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "GetApplication"}
-	iGetEntitlement                  = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "GetEntitlement"}
-	iListApplications                = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ListApplications"}
-	iListEntitlements                = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ListEntitlements"}
-	iListTagsForResource             = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ListTagsForResource"}
-	iTagResource                     = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "TagResource"}
-	iUntagResource                   = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "UntagResource"}
-	i_AWSAccountAccess               = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "AWSAccountAccess"}
-	iAccessDeniedException           = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "AccessDeniedException"}
-	i_Account                        = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "Account"}
-	iAlreadyCreatedException         = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "AlreadyCreatedException"}
-	i_ApplicationArn                 = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ApplicationArn"}
-	i_ApplicationList                = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ApplicationList"}
-	iApplicationSummary              = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ApplicationSummary"}
-	iConflictException               = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ConflictException"}
-	i_DateTime                       = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "DateTime"}
-	iEntitlement                     = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "Entitlement"}
-	iEntitlementDetails              = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "EntitlementDetails"}
-	iEntitlementFilter               = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "EntitlementFilter"}
-	i_EntitlementsList               = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "EntitlementsList"}
-	iEntitlementsListMember          = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "EntitlementsListMember"}
-	iEntitlementSummary              = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "EntitlementSummary"}
-	iErrorCode                       = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ErrorCode"}
-	iErrorDetails                    = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ErrorDetails"}
-	i_GroupId                        = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "GroupId"}
-	iIdentityCenter                  = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "IdentityCenter"}
-	i_IdentityCenterApplicationArn   = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "IdentityCenterApplicationArn"}
-	iIdentityCenterDetails           = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "IdentityCenterDetails"}
-	i_IdentityCenterInstanceArn      = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "IdentityCenterInstanceArn"}
-	iIdentityCenterPrincipal         = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "IdentityCenterPrincipal"}
-	iIdentityCenterPrincipalFilter   = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "IdentityCenterPrincipalFilter"}
-	iIdentitySource                  = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "IdentitySource"}
-	iIdentitySourceDetails           = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "IdentitySourceDetails"}
-	iInternalServerException         = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "InternalServerException"}
-	iPrincipal                       = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "Principal"}
-	iPrincipalFilter                 = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "PrincipalFilter"}
-	iPrincipalRoleEntitlement        = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "PrincipalRoleEntitlement"}
-	iPrincipalRoleEntitlementDetails = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "PrincipalRoleEntitlementDetails"}
-	iPrincipalRoleEntitlementFilter  = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "PrincipalRoleEntitlementFilter"}
-	iPrincipalRoleEntitlementSummary = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "PrincipalRoleEntitlementSummary"}
-	iResourceNotFoundException       = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ResourceNotFoundException"}
-	i_RoleArn                        = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "RoleArn"}
-	iServiceQuotaExceededException   = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ServiceQuotaExceededException"}
-	iStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "Status"}
-	i_TagKeys                        = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "TagKeys"}
-	i_TagsMap                        = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "TagsMap"}
-	iThrottlingException             = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ThrottlingException"}
-	i_UserId                         = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "UserId"}
-	iValidationException             = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ValidationException"}
-	iCreateApplicationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "CreateApplicationRequest"}
-	iCreateApplicationResponse       = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "CreateApplicationResponse"}
-	iCreateEntitlementRequest        = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "CreateEntitlementRequest"}
-	iCreateEntitlementResponse       = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "CreateEntitlementResponse"}
-	iDeleteApplicationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "DeleteApplicationRequest"}
-	iDeleteApplicationResponse       = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "DeleteApplicationResponse"}
-	iDeleteEntitlementRequest        = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "DeleteEntitlementRequest"}
-	iDeleteEntitlementResponse       = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "DeleteEntitlementResponse"}
-	iGetApplicationRequest           = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "GetApplicationRequest"}
-	iGetApplicationResponse          = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "GetApplicationResponse"}
-	iGetEntitlementRequest           = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "GetEntitlementRequest"}
-	iGetEntitlementResponse          = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "GetEntitlementResponse"}
-	iListApplicationsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ListApplicationsRequest"}
-	iListApplicationsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ListApplicationsResponse"}
-	iListEntitlementsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ListEntitlementsRequest"}
-	iListEntitlementsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ListEntitlementsResponse"}
-	iListTagsForResourceRequest      = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse     = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "ListTagsForResourceResponse"}
-	iTagResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "TagResourceRequest"}
-	iTagResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "TagResourceResponse"}
-	iUntagResourceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "UntagResourceRequest"}
-	iUntagResourceResponse           = smithy.ShapeName{Namespace: "com.amazonaws.accountaccess", Name: "UntagResourceResponse"}
-	pString                          = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pInteger                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var e3gdN,
+	e0jbW,
+	eE6nC,
+	enAJR,
+	e6YBE,
+	eCNep,
+	evyQH,
+	ehGpT,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	eHujV,
+	erhKV, eeVOu,
+	eJJFG,
+	etiCY, ePOrc,
+	eICym,
+	ezHcs, e6yKz,
+	ennph, eyaRX, eJEqk, eatoc, etFza,
+	erXRE, eXdI4,
+	eQBxG,
+	e1h5i, eEemO,
+	eO38b, eyMzt,
+	e2LxG, eRbVX,
+	eyg3n, eP0x8,
+	eBl6Z, eQiE5, esBlH, eRtAQ,
+	es1Ov, eB5pK,
+	eqfQd, e2Slt, ecO57, ebea5, eubJV,
+	e3WN5, eUECK, eRp5Y,
+	etYoz,
+	eFIzF, eOqEX,
+	eKj5w,
+	efLr9, egSUZ, emR6r,
+	ev5Zx,
+	enHzJ, eAFUt, ecV5K,
+	eD6U3, exqAi, eLtUK,
+	e8Ven, eqGTa,
+	eAqXz, e3Rhl,
+	ew1MU, eFXmQ,
+	e4O57, ewC7O,
+	eOgNU, etCRd,
+	e5y8C, er81p, emU7A,
+	ew2VB, eHg2h, e2hQZ, ei9Sa, eULB0,
+	eAbyG, egE3I, eZ06S, e8PD6,
+	e7Ih1, eBgdh, ea91G, eB6o2, eSs0y,
+	evunP, ezfzD,
+	eRsV6,
+	e0a0b, eqpX5,
+	ec8Ol, eF28t, ePmoZ, es0IS, ePJC2, eYnOI,
+	eZ7sN, eliN7,
+	eKRKN, eH8Qe, er0GT,
+	eOkKV, eJb8b,
+	eS4SE,
+	eOfYK, eCVAt,
+	extqj, eIPoY, eWj5J,
+	eRjpK, eCrOY,
+	e51jx, eVf3d, eik4z,
+	en3be, eWEtr,
+	eU60K, ebxP5,
+	ehn6N,
+	ebOMq, eLrPy, e9Fic,
+	eiuPz,
+	eOhYn, eAyFq,
+	ezCWs, eJdXk, ePXjt, eBM5U, e7GUk, eJdTQ, eTbd6, eFnQs,
+	estyS, eU1nn, eSRdZ,
+	e48mD, e1fJH, ebEmh, eRKDy, e98o9,
+	elCNQ, etAs7, eIrVy,
+	em9f6, eDqre, edl0T,
+	eespi, eC5oQ, ehHu6, eoU6T, eqJAC,
+	eCKB9, e2m6B, eXrAG,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi smithy.SchemaExtensions
+
+var i3gdN = n("CreateApplication")
+var i0jbW = n("CreateEntitlement")
+var iE6nC = n("DeleteApplication")
+var inAJR = n("DeleteEntitlement")
+var i6YBE = n("GetApplication")
+var iCNep = n("GetEntitlement")
+var ivyQH = n("ListApplications")
+var ihGpT = n("ListEntitlements")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iHujV = n("AWSAccountAccess")
+var irhKV = n("AccessDeniedException")
+var iJJFG = n("Account")
+var itiCY = n("AlreadyCreatedException")
+var iICym = n("ApplicationArn")
+var izHcs = n("ApplicationList")
+var innph = n("ApplicationSummary")
+var irXRE = n("ConflictException")
+var iQBxG = n("DateTime")
+var i1h5i = n("Entitlement")
+var iO38b = n("EntitlementDetails")
+var i2LxG = n("EntitlementFilter")
+var iyg3n = n("EntitlementsList")
+var iBl6Z = n("EntitlementsListMember")
+var is1Ov = n("EntitlementSummary")
+var iqfQd = n("ErrorCode")
+var i3WN5 = n("ErrorDetails")
+var itYoz = n("GroupId")
+var iFIzF = n("IdentityCenter")
+var iKj5w = n("IdentityCenterApplicationArn")
+var ifLr9 = n("IdentityCenterDetails")
+var iv5Zx = n("IdentityCenterInstanceArn")
+var inHzJ = n("IdentityCenterPrincipal")
+var iD6U3 = n("IdentityCenterPrincipalFilter")
+var i8Ven = n("IdentitySource")
+var iAqXz = n("IdentitySourceDetails")
+var iw1MU = n("InternalServerException")
+var i4O57 = n("Principal")
+var iOgNU = n("PrincipalFilter")
+var i5y8C = n("PrincipalRoleEntitlement")
+var iw2VB = n("PrincipalRoleEntitlementDetails")
+var iAbyG = n("PrincipalRoleEntitlementFilter")
+var i7Ih1 = n("PrincipalRoleEntitlementSummary")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var i0a0b = n("ServiceQuotaExceededException")
+var ic8Ol = n("Status")
+var iZ7sN = n("TagKeys")
+var iKRKN = n("TagsMap")
+var iOkKV = n("ThrottlingException")
+var iS4SE = n("UserId")
+var iOfYK = n("ValidationException")
+var ixtqj = n("CreateApplicationRequest")
+var iRjpK = n("CreateApplicationResponse")
+var i51jx = n("CreateEntitlementRequest")
+var in3be = n("CreateEntitlementResponse")
+var iU60K = n("DeleteApplicationRequest")
+var ihn6N = n("DeleteApplicationResponse")
+var ibOMq = n("DeleteEntitlementRequest")
+var iiuPz = n("DeleteEntitlementResponse")
+var iOhYn = n("GetApplicationRequest")
+var izCWs = n("GetApplicationResponse")
+var istyS = n("GetEntitlementRequest")
+var i48mD = n("GetEntitlementResponse")
+var ilCNQ = n("ListApplicationsRequest")
+var im9f6 = n("ListApplicationsResponse")
+var iespi = n("ListEntitlementsRequest")
+var iCKB9 = n("ListEntitlementsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/applications",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/entitlements",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/applications/{applicationArn}",
-	Code: 204}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/applications/{applicationArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/entitlements/{entitlementId}",
 	Code: 204}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/applications/{applicationArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/entitlements/{entitlementId}",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications-list",
 	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications-list",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/entitlements-list",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "applicationArn"}}, DirectMask: 0x10}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
-
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAlreadyCreatedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAlreadyCreatedException_message}}
-var m_ApplicationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplicationList_member}}
-var mApplicationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationSummary_applicationArn, &sApplicationSummary_tenantId, &sApplicationSummary_createdAt, &sApplicationSummary_updatedAt}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mEntitlement = smithy.SchemaMembers{List: []*smithy.Schema{&sEntitlement_principalRole}}
-var mEntitlementDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sEntitlementDetails_principalRole}}
-var mEntitlementFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sEntitlementFilter_principalRole}}
-var m_EntitlementsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntitlementsList_member}}
-var mEntitlementsListMember = smithy.SchemaMembers{List: []*smithy.Schema{&sEntitlementsListMember_entitlementId, &sEntitlementsListMember_entitlement, &sEntitlementsListMember_createdAt}}
-var mEntitlementSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEntitlementSummary_principalRole}}
-var mErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorCode_AUTHORIZATION_ERROR, &sErrorCode_RESOURCE_NOT_FOUND_ERROR, &sErrorCode_SERVICE_QUOTA_EXCEEDED_ERROR, &sErrorCode_INTERNAL_SERVICE_ERROR}}
-var mErrorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorDetails_code, &sErrorDetails_message}}
-var mIdentityCenter = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityCenter_instanceArn}}
-var mIdentityCenterDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityCenterDetails_instanceArn, &sIdentityCenterDetails_applicationArn}}
-var mIdentityCenterPrincipal = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityCenterPrincipal_userId, &sIdentityCenterPrincipal_groupId}}
-var mIdentityCenterPrincipalFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityCenterPrincipalFilter_userId, &sIdentityCenterPrincipalFilter_groupId}}
-var mIdentitySource = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentitySource_identityCenter}}
-var mIdentitySourceDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentitySourceDetails_identityCenter}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mPrincipal = smithy.SchemaMembers{List: []*smithy.Schema{&sPrincipal_identityCenter}}
-var mPrincipalFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sPrincipalFilter_identityCenter}}
-var mPrincipalRoleEntitlement = smithy.SchemaMembers{List: []*smithy.Schema{&sPrincipalRoleEntitlement_principal, &sPrincipalRoleEntitlement_roleArn}}
-var mPrincipalRoleEntitlementDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sPrincipalRoleEntitlementDetails_principal, &sPrincipalRoleEntitlementDetails_roleArn, &sPrincipalRoleEntitlementDetails_account, &sPrincipalRoleEntitlementDetails_accountName}}
-var mPrincipalRoleEntitlementFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sPrincipalRoleEntitlementFilter_principal, &sPrincipalRoleEntitlementFilter_roleArn, &sPrincipalRoleEntitlementFilter_account}}
-var mPrincipalRoleEntitlementSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPrincipalRoleEntitlementSummary_principal, &sPrincipalRoleEntitlementSummary_roleArn, &sPrincipalRoleEntitlementSummary_account, &sPrincipalRoleEntitlementSummary_accountName}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStatus_CREATE_IN_PROGRESS, &sStatus_ACTIVE, &sStatus_DELETE_IN_PROGRESS, &sStatus_CREATE_FAILED, &sStatus_DELETE_FAILED}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagsMap_key, &s_TagsMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mCreateApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApplicationRequest_identitySource, &sCreateApplicationRequest_tags}}
-var mCreateApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApplicationResponse_applicationArn}}
-var mCreateEntitlementRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEntitlementRequest_applicationArn, &sCreateEntitlementRequest_entitlement}}
-var mCreateEntitlementResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEntitlementResponse_entitlementId}}
-var mDeleteApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteApplicationRequest_applicationArn}}
-var mDeleteEntitlementRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEntitlementRequest_applicationArn, &sDeleteEntitlementRequest_entitlementId}}
-var mGetApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationRequest_applicationArn}}
-var mGetApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationResponse_identitySource, &sGetApplicationResponse_status, &sGetApplicationResponse_tenantId, &sGetApplicationResponse_createdAt, &sGetApplicationResponse_updatedAt, &sGetApplicationResponse_tags, &sGetApplicationResponse_error}}
-var mGetEntitlementRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEntitlementRequest_applicationArn, &sGetEntitlementRequest_entitlementId}}
-var mGetEntitlementResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEntitlementResponse_applicationArn, &sGetEntitlementResponse_entitlementId, &sGetEntitlementResponse_entitlement, &sGetEntitlementResponse_createdAt}}
-var mListApplicationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationsRequest_maxResults, &sListApplicationsRequest_nextToken}}
-var mListApplicationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationsResponse_applications, &sListApplicationsResponse_nextToken}}
-var mListEntitlementsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEntitlementsRequest_applicationArn, &sListEntitlementsRequest_filter, &sListEntitlementsRequest_nextToken, &sListEntitlementsRequest_maxResults}}
-var mListEntitlementsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEntitlementsResponse_entitlements, &sListEntitlementsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-
-var sCreateApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplication, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateApplication})
-var sCreateEntitlement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEntitlement, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateEntitlement})
-var sDeleteApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplication, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteApplication})
-var sDeleteEntitlement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEntitlement, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEntitlement})
-var sGetApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplication, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetApplication})
-var sGetEntitlement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEntitlement, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetEntitlement})
-var sListApplications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplications, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListApplications})
-var sListEntitlements = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEntitlements, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListEntitlements})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_AWSAccountAccess = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSAccountAccess, Type: smithy.ShapeTypeService, Ext: &e_AWSAccountAccess})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_Account = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Account, Type: smithy.ShapeTypeString, Ext: &e_Account})
-var sAlreadyCreatedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlreadyCreatedException, Members: &mAlreadyCreatedException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eAlreadyCreatedException})
-var sAlreadyCreatedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAlreadyCreatedException_message})
-var s_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &e_ApplicationArn})
-var s_ApplicationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationList, Members: &m_ApplicationList, Type: smithy.ShapeTypeList, Ext: &e_ApplicationList})
-var s_ApplicationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApplicationSummary, Members: &mApplicationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ApplicationList_member})
-var sApplicationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationSummary, Members: &mApplicationSummary, Type: smithy.ShapeTypeStructure, Ext: &eApplicationSummary})
-var sApplicationSummary_applicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_applicationArn})
-var sApplicationSummary_tenantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenantId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_tenantId})
-var sApplicationSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t13, Type: smithy.ShapeTypeTimestamp, Ext: &eApplicationSummary_createdAt})
-var sApplicationSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t13, Type: smithy.ShapeTypeTimestamp, Ext: &eApplicationSummary_updatedAt})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_DateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateTime, Traits: &t15, Type: smithy.ShapeTypeTimestamp, Ext: &e_DateTime})
-var sEntitlement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntitlement, Members: &mEntitlement, Type: smithy.ShapeTypeUnion, Ext: &eEntitlement})
-var sEntitlement_principalRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principalRole", ID: &iPrincipalRoleEntitlement, Members: &mPrincipalRoleEntitlement, Type: smithy.ShapeTypeStructure, Ext: &eEntitlement_principalRole})
-var sEntitlementDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntitlementDetails, Members: &mEntitlementDetails, Type: smithy.ShapeTypeUnion, Ext: &eEntitlementDetails})
-var sEntitlementDetails_principalRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principalRole", ID: &iPrincipalRoleEntitlementDetails, Members: &mPrincipalRoleEntitlementDetails, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementDetails_principalRole})
-var sEntitlementFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntitlementFilter, Members: &mEntitlementFilter, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementFilter})
-var sEntitlementFilter_principalRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principalRole", ID: &iPrincipalRoleEntitlementFilter, Members: &mPrincipalRoleEntitlementFilter, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementFilter_principalRole})
-var s_EntitlementsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntitlementsList, Members: &m_EntitlementsList, Type: smithy.ShapeTypeList, Ext: &e_EntitlementsList})
-var s_EntitlementsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEntitlementsListMember, Members: &mEntitlementsListMember, Type: smithy.ShapeTypeStructure, Ext: &e_EntitlementsList_member})
-var sEntitlementsListMember = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntitlementsListMember, Members: &mEntitlementsListMember, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementsListMember})
-var sEntitlementsListMember_entitlementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entitlementId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEntitlementsListMember_entitlementId})
-var sEntitlementsListMember_entitlement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entitlement", ID: &iEntitlementSummary, Members: &mEntitlementSummary, Type: smithy.ShapeTypeUnion, Ext: &eEntitlementsListMember_entitlement})
-var sEntitlementsListMember_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t13, Type: smithy.ShapeTypeTimestamp, Ext: &eEntitlementsListMember_createdAt})
-var sEntitlementSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntitlementSummary, Members: &mEntitlementSummary, Type: smithy.ShapeTypeUnion, Ext: &eEntitlementSummary})
-var sEntitlementSummary_principalRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principalRole", ID: &iPrincipalRoleEntitlementSummary, Members: &mPrincipalRoleEntitlementSummary, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementSummary_principalRole})
-var sErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eErrorCode})
-var sErrorCode_AUTHORIZATION_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTHORIZATION_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_AUTHORIZATION_ERROR})
-var sErrorCode_RESOURCE_NOT_FOUND_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_NOT_FOUND_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_RESOURCE_NOT_FOUND_ERROR})
-var sErrorCode_SERVICE_QUOTA_EXCEEDED_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_QUOTA_EXCEEDED_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_SERVICE_QUOTA_EXCEEDED_ERROR})
-var sErrorCode_INTERNAL_SERVICE_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_SERVICE_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_INTERNAL_SERVICE_ERROR})
-var sErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorDetails, Members: &mErrorDetails, Type: smithy.ShapeTypeStructure, Ext: &eErrorDetails})
-var sErrorDetails_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eErrorDetails_code})
-var sErrorDetails_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eErrorDetails_message})
-var s_GroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupId, Type: smithy.ShapeTypeString, Ext: &e_GroupId})
-var sIdentityCenter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityCenter, Members: &mIdentityCenter, Type: smithy.ShapeTypeStructure, Ext: &eIdentityCenter})
-var sIdentityCenter_instanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceArn", ID: &i_IdentityCenterInstanceArn, Type: smithy.ShapeTypeString, Ext: &eIdentityCenter_instanceArn})
-var s_IdentityCenterApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityCenterApplicationArn, Type: smithy.ShapeTypeString, Ext: &e_IdentityCenterApplicationArn})
-var sIdentityCenterDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityCenterDetails, Members: &mIdentityCenterDetails, Type: smithy.ShapeTypeStructure, Ext: &eIdentityCenterDetails})
-var sIdentityCenterDetails_instanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceArn", ID: &i_IdentityCenterInstanceArn, Type: smithy.ShapeTypeString, Ext: &eIdentityCenterDetails_instanceArn})
-var sIdentityCenterDetails_applicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationArn", ID: &i_IdentityCenterApplicationArn, Type: smithy.ShapeTypeString, Ext: &eIdentityCenterDetails_applicationArn})
-var s_IdentityCenterInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityCenterInstanceArn, Type: smithy.ShapeTypeString, Ext: &e_IdentityCenterInstanceArn})
-var sIdentityCenterPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityCenterPrincipal, Members: &mIdentityCenterPrincipal, Type: smithy.ShapeTypeUnion, Ext: &eIdentityCenterPrincipal})
-var sIdentityCenterPrincipal_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &eIdentityCenterPrincipal_userId})
-var sIdentityCenterPrincipal_groupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupId", ID: &i_GroupId, Type: smithy.ShapeTypeString, Ext: &eIdentityCenterPrincipal_groupId})
-var sIdentityCenterPrincipalFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityCenterPrincipalFilter, Members: &mIdentityCenterPrincipalFilter, Type: smithy.ShapeTypeUnion, Ext: &eIdentityCenterPrincipalFilter})
-var sIdentityCenterPrincipalFilter_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &eIdentityCenterPrincipalFilter_userId})
-var sIdentityCenterPrincipalFilter_groupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupId", ID: &i_GroupId, Type: smithy.ShapeTypeString, Ext: &eIdentityCenterPrincipalFilter_groupId})
-var sIdentitySource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentitySource, Members: &mIdentitySource, Type: smithy.ShapeTypeUnion, Ext: &eIdentitySource})
-var sIdentitySource_identityCenter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenter", ID: &iIdentityCenter, Members: &mIdentityCenter, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySource_identityCenter})
-var sIdentitySourceDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentitySourceDetails, Members: &mIdentitySourceDetails, Type: smithy.ShapeTypeUnion, Ext: &eIdentitySourceDetails})
-var sIdentitySourceDetails_identityCenter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenter", ID: &iIdentityCenterDetails, Members: &mIdentityCenterDetails, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySourceDetails_identityCenter})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrincipal, Members: &mPrincipal, Type: smithy.ShapeTypeUnion, Ext: &ePrincipal})
-var sPrincipal_identityCenter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenter", ID: &iIdentityCenterPrincipal, Members: &mIdentityCenterPrincipal, Type: smithy.ShapeTypeUnion, Ext: &ePrincipal_identityCenter})
-var sPrincipalFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrincipalFilter, Members: &mPrincipalFilter, Type: smithy.ShapeTypeUnion, Ext: &ePrincipalFilter})
-var sPrincipalFilter_identityCenter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenter", ID: &iIdentityCenterPrincipalFilter, Members: &mIdentityCenterPrincipalFilter, Type: smithy.ShapeTypeUnion, Ext: &ePrincipalFilter_identityCenter})
-var sPrincipalRoleEntitlement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrincipalRoleEntitlement, Members: &mPrincipalRoleEntitlement, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalRoleEntitlement})
-var sPrincipalRoleEntitlement_principal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principal", ID: &iPrincipal, Members: &mPrincipal, Type: smithy.ShapeTypeUnion, Ext: &ePrincipalRoleEntitlement_principal})
-var sPrincipalRoleEntitlement_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &ePrincipalRoleEntitlement_roleArn})
-var sPrincipalRoleEntitlementDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrincipalRoleEntitlementDetails, Members: &mPrincipalRoleEntitlementDetails, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalRoleEntitlementDetails})
-var sPrincipalRoleEntitlementDetails_principal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principal", ID: &iPrincipal, Members: &mPrincipal, Type: smithy.ShapeTypeUnion, Ext: &ePrincipalRoleEntitlementDetails_principal})
-var sPrincipalRoleEntitlementDetails_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &ePrincipalRoleEntitlementDetails_roleArn})
-var sPrincipalRoleEntitlementDetails_account = smithy.NewStaticSchema(smithy.StaticSchema{Member: "account", ID: &i_Account, Type: smithy.ShapeTypeString, Ext: &ePrincipalRoleEntitlementDetails_account})
-var sPrincipalRoleEntitlementDetails_accountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePrincipalRoleEntitlementDetails_accountName})
-var sPrincipalRoleEntitlementFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrincipalRoleEntitlementFilter, Members: &mPrincipalRoleEntitlementFilter, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalRoleEntitlementFilter})
-var sPrincipalRoleEntitlementFilter_principal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principal", ID: &iPrincipalFilter, Members: &mPrincipalFilter, Type: smithy.ShapeTypeUnion, Ext: &ePrincipalRoleEntitlementFilter_principal})
-var sPrincipalRoleEntitlementFilter_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &ePrincipalRoleEntitlementFilter_roleArn})
-var sPrincipalRoleEntitlementFilter_account = smithy.NewStaticSchema(smithy.StaticSchema{Member: "account", ID: &i_Account, Type: smithy.ShapeTypeString, Ext: &ePrincipalRoleEntitlementFilter_account})
-var sPrincipalRoleEntitlementSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrincipalRoleEntitlementSummary, Members: &mPrincipalRoleEntitlementSummary, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalRoleEntitlementSummary})
-var sPrincipalRoleEntitlementSummary_principal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principal", ID: &iPrincipal, Members: &mPrincipal, Type: smithy.ShapeTypeUnion, Ext: &ePrincipalRoleEntitlementSummary_principal})
-var sPrincipalRoleEntitlementSummary_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &ePrincipalRoleEntitlementSummary_roleArn})
-var sPrincipalRoleEntitlementSummary_account = smithy.NewStaticSchema(smithy.StaticSchema{Member: "account", ID: &i_Account, Type: smithy.ShapeTypeString, Ext: &ePrincipalRoleEntitlementSummary_account})
-var sPrincipalRoleEntitlementSummary_accountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePrincipalRoleEntitlementSummary_accountName})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eStatus})
-var sStatus_CREATE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_CREATE_IN_PROGRESS})
-var sStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_ACTIVE})
-var sStatus_DELETE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_DELETE_IN_PROGRESS})
-var sStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_CREATE_FAILED})
-var sStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_DELETE_FAILED})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &e_TagsMap})
-var s_TagsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_key})
-var s_TagsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_value})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var s_UserId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &e_UserId})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sCreateApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplicationRequest, Members: &mCreateApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest})
-var sCreateApplicationRequest_identitySource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identitySource", ID: &iIdentitySource, Members: &mIdentitySource, Type: smithy.ShapeTypeUnion, Ext: &eCreateApplicationRequest_identitySource})
-var sCreateApplicationRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateApplicationRequest_tags})
-var sCreateApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplicationResponse, Members: &mCreateApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationResponse})
-var sCreateApplicationResponse_applicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_applicationArn})
-var sCreateEntitlementRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEntitlementRequest, Members: &mCreateEntitlementRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateEntitlementRequest})
-var sCreateEntitlementRequest_applicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eCreateEntitlementRequest_applicationArn})
-var sCreateEntitlementRequest_entitlement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entitlement", ID: &iEntitlement, Members: &mEntitlement, Type: smithy.ShapeTypeUnion, Ext: &eCreateEntitlementRequest_entitlement})
-var sCreateEntitlementResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEntitlementResponse, Members: &mCreateEntitlementResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateEntitlementResponse})
-var sCreateEntitlementResponse_entitlementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entitlementId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateEntitlementResponse_entitlementId})
-var sDeleteApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationRequest, Members: &mDeleteApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationRequest})
-var sDeleteApplicationRequest_applicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationArn", ID: &i_ApplicationArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationRequest_applicationArn})
-var sDeleteApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationResponse})
-var sDeleteEntitlementRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEntitlementRequest, Members: &mDeleteEntitlementRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEntitlementRequest})
-var sDeleteEntitlementRequest_applicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationArn", ID: &i_ApplicationArn, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDeleteEntitlementRequest_applicationArn})
-var sDeleteEntitlementRequest_entitlementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entitlementId", ID: &pString, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eDeleteEntitlementRequest_entitlementId})
-var sDeleteEntitlementResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEntitlementResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEntitlementResponse})
-var sGetApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationRequest, Members: &mGetApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationRequest})
-var sGetApplicationRequest_applicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationArn", ID: &i_ApplicationArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eGetApplicationRequest_applicationArn})
-var sGetApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationResponse, Members: &mGetApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationResponse})
-var sGetApplicationResponse_identitySource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identitySource", ID: &iIdentitySourceDetails, Members: &mIdentitySourceDetails, Type: smithy.ShapeTypeUnion, Ext: &eGetApplicationResponse_identitySource})
-var sGetApplicationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetApplicationResponse_status})
-var sGetApplicationResponse_tenantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenantId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_tenantId})
-var sGetApplicationResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t13, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApplicationResponse_createdAt})
-var sGetApplicationResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t13, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApplicationResponse_updatedAt})
-var sGetApplicationResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eGetApplicationResponse_tags})
-var sGetApplicationResponse_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &iErrorDetails, Members: &mErrorDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationResponse_error})
-var sGetEntitlementRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEntitlementRequest, Members: &mGetEntitlementRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEntitlementRequest})
-var sGetEntitlementRequest_applicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationArn", ID: &i_ApplicationArn, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eGetEntitlementRequest_applicationArn})
-var sGetEntitlementRequest_entitlementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entitlementId", ID: &pString, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eGetEntitlementRequest_entitlementId})
-var sGetEntitlementResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEntitlementResponse, Members: &mGetEntitlementResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEntitlementResponse})
-var sGetEntitlementResponse_applicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eGetEntitlementResponse_applicationArn})
-var sGetEntitlementResponse_entitlementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entitlementId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetEntitlementResponse_entitlementId})
-var sGetEntitlementResponse_entitlement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entitlement", ID: &iEntitlementDetails, Members: &mEntitlementDetails, Type: smithy.ShapeTypeUnion, Ext: &eGetEntitlementResponse_entitlement})
-var sGetEntitlementResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t13, Type: smithy.ShapeTypeTimestamp, Ext: &eGetEntitlementResponse_createdAt})
-var sListApplicationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationsRequest, Members: &mListApplicationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationsRequest})
-var sListApplicationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListApplicationsRequest_maxResults})
-var sListApplicationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListApplicationsRequest_nextToken})
-var sListApplicationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationsResponse, Members: &mListApplicationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationsResponse})
-var sListApplicationsResponse_applications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applications", ID: &i_ApplicationList, Members: &m_ApplicationList, Type: smithy.ShapeTypeList, Ext: &eListApplicationsResponse_applications})
-var sListApplicationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListApplicationsResponse_nextToken})
-var sListEntitlementsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEntitlementsRequest, Members: &mListEntitlementsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEntitlementsRequest})
-var sListEntitlementsRequest_applicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eListEntitlementsRequest_applicationArn})
-var sListEntitlementsRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iEntitlementFilter, Members: &mEntitlementFilter, Type: smithy.ShapeTypeStructure, Ext: &eListEntitlementsRequest_filter})
-var sListEntitlementsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListEntitlementsRequest_nextToken})
-var sListEntitlementsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListEntitlementsRequest_maxResults})
-var sListEntitlementsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEntitlementsResponse, Members: &mListEntitlementsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEntitlementsResponse})
-var sListEntitlementsResponse_entitlements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entitlements", ID: &i_EntitlementsList, Members: &m_EntitlementsList, Type: smithy.ShapeTypeList, Ext: &eListEntitlementsResponse_entitlements})
-var sListEntitlementsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListEntitlementsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ApplicationArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ApplicationArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ApplicationArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t23, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-
-var CreateApplication = &sCreateApplication
-
-var CreateEntitlement = &sCreateEntitlement
-
-var DeleteApplication = &sDeleteApplication
-
-var DeleteEntitlement = &sDeleteEntitlement
-
-var GetApplication = &sGetApplication
-
-var GetEntitlement = &sGetEntitlement
-
-var ListApplications = &sListApplications
-
-var ListEntitlements = &sListEntitlements
-
-var ListTagsForResource = &sListTagsForResource
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var _AWSAccountAccess = &s_AWSAccountAccess
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _Account = &s_Account
-
-var AlreadyCreatedException = &sAlreadyCreatedException
-var AlreadyCreatedException_message = &sAlreadyCreatedException_message
-
-var _ApplicationArn = &s_ApplicationArn
-
-var _ApplicationList = &s_ApplicationList
-var _ApplicationList_member = &s_ApplicationList_member
-
-var ApplicationSummary = &sApplicationSummary
-var ApplicationSummary_applicationArn = &sApplicationSummary_applicationArn
-var ApplicationSummary_tenantId = &sApplicationSummary_tenantId
-var ApplicationSummary_createdAt = &sApplicationSummary_createdAt
-var ApplicationSummary_updatedAt = &sApplicationSummary_updatedAt
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var _DateTime = &s_DateTime
-
-var Entitlement = &sEntitlement
-var Entitlement_principalRole = &sEntitlement_principalRole
-
-var EntitlementDetails = &sEntitlementDetails
-var EntitlementDetails_principalRole = &sEntitlementDetails_principalRole
-
-var EntitlementFilter = &sEntitlementFilter
-var EntitlementFilter_principalRole = &sEntitlementFilter_principalRole
-
-var _EntitlementsList = &s_EntitlementsList
-var _EntitlementsList_member = &s_EntitlementsList_member
-
-var EntitlementsListMember = &sEntitlementsListMember
-var EntitlementsListMember_entitlementId = &sEntitlementsListMember_entitlementId
-var EntitlementsListMember_entitlement = &sEntitlementsListMember_entitlement
-var EntitlementsListMember_createdAt = &sEntitlementsListMember_createdAt
-
-var EntitlementSummary = &sEntitlementSummary
-var EntitlementSummary_principalRole = &sEntitlementSummary_principalRole
-
-var ErrorCode = &sErrorCode
-var ErrorCode_AUTHORIZATION_ERROR = &sErrorCode_AUTHORIZATION_ERROR
-var ErrorCode_RESOURCE_NOT_FOUND_ERROR = &sErrorCode_RESOURCE_NOT_FOUND_ERROR
-var ErrorCode_SERVICE_QUOTA_EXCEEDED_ERROR = &sErrorCode_SERVICE_QUOTA_EXCEEDED_ERROR
-var ErrorCode_INTERNAL_SERVICE_ERROR = &sErrorCode_INTERNAL_SERVICE_ERROR
-
-var ErrorDetails = &sErrorDetails
-var ErrorDetails_code = &sErrorDetails_code
-var ErrorDetails_message = &sErrorDetails_message
-
-var _GroupId = &s_GroupId
-
-var IdentityCenter = &sIdentityCenter
-var IdentityCenter_instanceArn = &sIdentityCenter_instanceArn
-
-var _IdentityCenterApplicationArn = &s_IdentityCenterApplicationArn
-
-var IdentityCenterDetails = &sIdentityCenterDetails
-var IdentityCenterDetails_instanceArn = &sIdentityCenterDetails_instanceArn
-var IdentityCenterDetails_applicationArn = &sIdentityCenterDetails_applicationArn
-
-var _IdentityCenterInstanceArn = &s_IdentityCenterInstanceArn
-
-var IdentityCenterPrincipal = &sIdentityCenterPrincipal
-var IdentityCenterPrincipal_userId = &sIdentityCenterPrincipal_userId
-var IdentityCenterPrincipal_groupId = &sIdentityCenterPrincipal_groupId
-
-var IdentityCenterPrincipalFilter = &sIdentityCenterPrincipalFilter
-var IdentityCenterPrincipalFilter_userId = &sIdentityCenterPrincipalFilter_userId
-var IdentityCenterPrincipalFilter_groupId = &sIdentityCenterPrincipalFilter_groupId
-
-var IdentitySource = &sIdentitySource
-var IdentitySource_identityCenter = &sIdentitySource_identityCenter
-
-var IdentitySourceDetails = &sIdentitySourceDetails
-var IdentitySourceDetails_identityCenter = &sIdentitySourceDetails_identityCenter
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var Principal = &sPrincipal
-var Principal_identityCenter = &sPrincipal_identityCenter
-
-var PrincipalFilter = &sPrincipalFilter
-var PrincipalFilter_identityCenter = &sPrincipalFilter_identityCenter
-
-var PrincipalRoleEntitlement = &sPrincipalRoleEntitlement
-var PrincipalRoleEntitlement_principal = &sPrincipalRoleEntitlement_principal
-var PrincipalRoleEntitlement_roleArn = &sPrincipalRoleEntitlement_roleArn
-
-var PrincipalRoleEntitlementDetails = &sPrincipalRoleEntitlementDetails
-var PrincipalRoleEntitlementDetails_principal = &sPrincipalRoleEntitlementDetails_principal
-var PrincipalRoleEntitlementDetails_roleArn = &sPrincipalRoleEntitlementDetails_roleArn
-var PrincipalRoleEntitlementDetails_account = &sPrincipalRoleEntitlementDetails_account
-var PrincipalRoleEntitlementDetails_accountName = &sPrincipalRoleEntitlementDetails_accountName
-
-var PrincipalRoleEntitlementFilter = &sPrincipalRoleEntitlementFilter
-var PrincipalRoleEntitlementFilter_principal = &sPrincipalRoleEntitlementFilter_principal
-var PrincipalRoleEntitlementFilter_roleArn = &sPrincipalRoleEntitlementFilter_roleArn
-var PrincipalRoleEntitlementFilter_account = &sPrincipalRoleEntitlementFilter_account
-
-var PrincipalRoleEntitlementSummary = &sPrincipalRoleEntitlementSummary
-var PrincipalRoleEntitlementSummary_principal = &sPrincipalRoleEntitlementSummary_principal
-var PrincipalRoleEntitlementSummary_roleArn = &sPrincipalRoleEntitlementSummary_roleArn
-var PrincipalRoleEntitlementSummary_account = &sPrincipalRoleEntitlementSummary_account
-var PrincipalRoleEntitlementSummary_accountName = &sPrincipalRoleEntitlementSummary_accountName
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _RoleArn = &s_RoleArn
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var Status = &sStatus
-var Status_CREATE_IN_PROGRESS = &sStatus_CREATE_IN_PROGRESS
-var Status_ACTIVE = &sStatus_ACTIVE
-var Status_DELETE_IN_PROGRESS = &sStatus_DELETE_IN_PROGRESS
-var Status_CREATE_FAILED = &sStatus_CREATE_FAILED
-var Status_DELETE_FAILED = &sStatus_DELETE_FAILED
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagsMap = &s_TagsMap
-var _TagsMap_key = &s_TagsMap_key
-var _TagsMap_value = &s_TagsMap_value
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var _UserId = &s_UserId
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var CreateApplicationRequest = &sCreateApplicationRequest
-var CreateApplicationRequest_identitySource = &sCreateApplicationRequest_identitySource
-var CreateApplicationRequest_tags = &sCreateApplicationRequest_tags
-
-var CreateApplicationResponse = &sCreateApplicationResponse
-var CreateApplicationResponse_applicationArn = &sCreateApplicationResponse_applicationArn
-
-var CreateEntitlementRequest = &sCreateEntitlementRequest
-var CreateEntitlementRequest_applicationArn = &sCreateEntitlementRequest_applicationArn
-var CreateEntitlementRequest_entitlement = &sCreateEntitlementRequest_entitlement
-
-var CreateEntitlementResponse = &sCreateEntitlementResponse
-var CreateEntitlementResponse_entitlementId = &sCreateEntitlementResponse_entitlementId
-
-var DeleteApplicationRequest = &sDeleteApplicationRequest
-var DeleteApplicationRequest_applicationArn = &sDeleteApplicationRequest_applicationArn
-
-var DeleteApplicationResponse = &sDeleteApplicationResponse
-
-var DeleteEntitlementRequest = &sDeleteEntitlementRequest
-var DeleteEntitlementRequest_applicationArn = &sDeleteEntitlementRequest_applicationArn
-var DeleteEntitlementRequest_entitlementId = &sDeleteEntitlementRequest_entitlementId
-
-var DeleteEntitlementResponse = &sDeleteEntitlementResponse
-
-var GetApplicationRequest = &sGetApplicationRequest
-var GetApplicationRequest_applicationArn = &sGetApplicationRequest_applicationArn
-
-var GetApplicationResponse = &sGetApplicationResponse
-var GetApplicationResponse_identitySource = &sGetApplicationResponse_identitySource
-var GetApplicationResponse_status = &sGetApplicationResponse_status
-var GetApplicationResponse_tenantId = &sGetApplicationResponse_tenantId
-var GetApplicationResponse_createdAt = &sGetApplicationResponse_createdAt
-var GetApplicationResponse_updatedAt = &sGetApplicationResponse_updatedAt
-var GetApplicationResponse_tags = &sGetApplicationResponse_tags
-var GetApplicationResponse_error = &sGetApplicationResponse_error
-
-var GetEntitlementRequest = &sGetEntitlementRequest
-var GetEntitlementRequest_applicationArn = &sGetEntitlementRequest_applicationArn
-var GetEntitlementRequest_entitlementId = &sGetEntitlementRequest_entitlementId
-
-var GetEntitlementResponse = &sGetEntitlementResponse
-var GetEntitlementResponse_applicationArn = &sGetEntitlementResponse_applicationArn
-var GetEntitlementResponse_entitlementId = &sGetEntitlementResponse_entitlementId
-var GetEntitlementResponse_entitlement = &sGetEntitlementResponse_entitlement
-var GetEntitlementResponse_createdAt = &sGetEntitlementResponse_createdAt
-
-var ListApplicationsRequest = &sListApplicationsRequest
-var ListApplicationsRequest_maxResults = &sListApplicationsRequest_maxResults
-var ListApplicationsRequest_nextToken = &sListApplicationsRequest_nextToken
-
-var ListApplicationsResponse = &sListApplicationsResponse
-var ListApplicationsResponse_applications = &sListApplicationsResponse_applications
-var ListApplicationsResponse_nextToken = &sListApplicationsResponse_nextToken
-
-var ListEntitlementsRequest = &sListEntitlementsRequest
-var ListEntitlementsRequest_applicationArn = &sListEntitlementsRequest_applicationArn
-var ListEntitlementsRequest_filter = &sListEntitlementsRequest_filter
-var ListEntitlementsRequest_nextToken = &sListEntitlementsRequest_nextToken
-var ListEntitlementsRequest_maxResults = &sListEntitlementsRequest_maxResults
-
-var ListEntitlementsResponse = &sListEntitlementsResponse
-var ListEntitlementsResponse_entitlements = &sListEntitlementsResponse_entitlements
-var ListEntitlementsResponse_nextToken = &sListEntitlementsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var AWSAccountAccess = &smithy.ServiceSchema{Schema: &s_AWSAccountAccess, Version: "2018-05-10"}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "applicationArn"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&seVOu)
+var mtiCY = l(&sPOrc)
+var mzHcs = l(&s6yKz)
+var mnnph = l(&syaRX, &sJEqk, &satoc, &stFza)
+var mrXRE = l(&sXdI4)
+var m1h5i = l(&sEemO)
+var mO38b = l(&syMzt)
+var m2LxG = l(&sRbVX)
+var myg3n = l(&sP0x8)
+var mBl6Z = l(&sQiE5, &ssBlH, &sRtAQ)
+var ms1Ov = l(&sB5pK)
+var mqfQd = l(&s2Slt, &scO57, &sbea5, &subJV)
+var m3WN5 = l(&sUECK, &sRp5Y)
+var mFIzF = l(&sOqEX)
+var mfLr9 = l(&sgSUZ, &smR6r)
+var mnHzJ = l(&sAFUt, &scV5K)
+var mD6U3 = l(&sxqAi, &sLtUK)
+var m8Ven = l(&sqGTa)
+var mAqXz = l(&s3Rhl)
+var mw1MU = l(&sFXmQ)
+var m4O57 = l(&swC7O)
+var mOgNU = l(&stCRd)
+var m5y8C = l(&sr81p, &smU7A)
+var mw2VB = l(&sHg2h, &s2hQZ, &si9Sa, &sULB0)
+var mAbyG = l(&sgE3I, &sZ06S, &s8PD6)
+var m7Ih1 = l(&sBgdh, &sa91G, &sB6o2, &sSs0y)
+var mvunP = l(&szfzD)
+var m0a0b = l(&sqpX5)
+var mc8Ol = l(&sF28t, &sPmoZ, &ss0IS, &sPJC2, &sYnOI)
+var mZ7sN = l(&sliN7)
+var mKRKN = l(&sH8Qe, &sr0GT)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt)
+var mxtqj = l(&sIPoY, &sWj5J)
+var mRjpK = l(&sCrOY)
+var m51jx = l(&sVf3d, &sik4z)
+var mn3be = l(&sWEtr)
+var mU60K = l(&sbxP5)
+var mbOMq = l(&sLrPy, &s9Fic)
+var mOhYn = l(&sAyFq)
+var mzCWs = l(&sJdXk, &sPXjt, &sBM5U, &s7GUk, &sJdTQ, &sTbd6, &sFnQs)
+var mstyS = l(&sU1nn, &sSRdZ)
+var m48mD = l(&s1fJH, &sbEmh, &sRKDy, &s98o9)
+var mlCNQ = l(&stAs7, &sIrVy)
+var mm9f6 = l(&sDqre, &sdl0T)
+var mespi = l(&sC5oQ, &shHu6, &soU6T, &sqJAC)
+var mCKB9 = l(&s2m6B, &sXrAG)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+
+var s3gdN = s(&i3gdN, nil, &t1, kO, &e3gdN)
+var s0jbW = s(&i0jbW, nil, &t2, kO, &e0jbW)
+var sE6nC = s(&iE6nC, nil, &t3, kO, &eE6nC)
+var snAJR = s(&inAJR, nil, &t4, kO, &enAJR)
+var s6YBE = s(&i6YBE, nil, &t5, kO, &e6YBE)
+var sCNep = s(&iCNep, nil, &t6, kO, &eCNep)
+var svyQH = s(&ivyQH, nil, &t7, kO, &evyQH)
+var shGpT = s(&ihGpT, nil, &t8, kO, &ehGpT)
+var sM9Sf = s(&iM9Sf, nil, &t9, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, &t10, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t11, kO, &edZFM)
+var sHujV = s(&iHujV, nil, nil, kV, &eHujV)
+var srhKV = s(&irhKV, &mrhKV, &t12, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sJJFG = s(&iJJFG, nil, nil, ks, &eJJFG)
+var stiCY = s(&itiCY, &mtiCY, &t13, kT, &etiCY)
+var sPOrc = f("message", &pString, nil, nil, ks, &ePOrc)
+var sICym = s(&iICym, nil, nil, ks, &eICym)
+var szHcs = s(&izHcs, &mzHcs, nil, kL, &ezHcs)
+var s6yKz = f("member", &innph, &mnnph, nil, kT, &e6yKz)
+var snnph = s(&innph, &mnnph, nil, kT, &ennph)
+var syaRX = f("applicationArn", &iICym, nil, nil, ks, &eyaRX)
+var sJEqk = f("tenantId", &pString, nil, nil, ks, &eJEqk)
+var satoc = f("createdAt", &iQBxG, nil, &t14, kt, &eatoc)
+var stFza = f("updatedAt", &iQBxG, nil, &t14, kt, &etFza)
+var srXRE = s(&irXRE, &mrXRE, &t15, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sQBxG = s(&iQBxG, nil, &t16, kt, &eQBxG)
+var s1h5i = s(&i1h5i, &m1h5i, nil, kU, &e1h5i)
+var sEemO = f("principalRole", &i5y8C, &m5y8C, nil, kT, &eEemO)
+var sO38b = s(&iO38b, &mO38b, nil, kU, &eO38b)
+var syMzt = f("principalRole", &iw2VB, &mw2VB, nil, kT, &eyMzt)
+var s2LxG = s(&i2LxG, &m2LxG, nil, kT, &e2LxG)
+var sRbVX = f("principalRole", &iAbyG, &mAbyG, nil, kT, &eRbVX)
+var syg3n = s(&iyg3n, &myg3n, nil, kL, &eyg3n)
+var sP0x8 = f("member", &iBl6Z, &mBl6Z, nil, kT, &eP0x8)
+var sBl6Z = s(&iBl6Z, &mBl6Z, nil, kT, &eBl6Z)
+var sQiE5 = f("entitlementId", &pString, nil, nil, ks, &eQiE5)
+var ssBlH = f("entitlement", &is1Ov, &ms1Ov, nil, kU, &esBlH)
+var sRtAQ = f("createdAt", &iQBxG, nil, &t14, kt, &eRtAQ)
+var ss1Ov = s(&is1Ov, &ms1Ov, nil, kU, &es1Ov)
+var sB5pK = f("principalRole", &i7Ih1, &m7Ih1, nil, kT, &eB5pK)
+var sqfQd = s(&iqfQd, &mqfQd, nil, ke, &eqfQd)
+var s2Slt = f("AUTHORIZATION_ERROR", &pUnit, nil, nil, kT, &e2Slt)
+var scO57 = f("RESOURCE_NOT_FOUND_ERROR", &pUnit, nil, nil, kT, &ecO57)
+var sbea5 = f("SERVICE_QUOTA_EXCEEDED_ERROR", &pUnit, nil, nil, kT, &ebea5)
+var subJV = f("INTERNAL_SERVICE_ERROR", &pUnit, nil, nil, kT, &eubJV)
+var s3WN5 = s(&i3WN5, &m3WN5, nil, kT, &e3WN5)
+var sUECK = f("code", &iqfQd, &mqfQd, nil, ke, &eUECK)
+var sRp5Y = f("message", &pString, nil, nil, ks, &eRp5Y)
+var stYoz = s(&itYoz, nil, nil, ks, &etYoz)
+var sFIzF = s(&iFIzF, &mFIzF, nil, kT, &eFIzF)
+var sOqEX = f("instanceArn", &iv5Zx, nil, nil, ks, &eOqEX)
+var sKj5w = s(&iKj5w, nil, nil, ks, &eKj5w)
+var sfLr9 = s(&ifLr9, &mfLr9, nil, kT, &efLr9)
+var sgSUZ = f("instanceArn", &iv5Zx, nil, nil, ks, &egSUZ)
+var smR6r = f("applicationArn", &iKj5w, nil, nil, ks, &emR6r)
+var sv5Zx = s(&iv5Zx, nil, nil, ks, &ev5Zx)
+var snHzJ = s(&inHzJ, &mnHzJ, nil, kU, &enHzJ)
+var sAFUt = f("userId", &iS4SE, nil, nil, ks, &eAFUt)
+var scV5K = f("groupId", &itYoz, nil, nil, ks, &ecV5K)
+var sD6U3 = s(&iD6U3, &mD6U3, nil, kU, &eD6U3)
+var sxqAi = f("userId", &iS4SE, nil, nil, ks, &exqAi)
+var sLtUK = f("groupId", &itYoz, nil, nil, ks, &eLtUK)
+var s8Ven = s(&i8Ven, &m8Ven, nil, kU, &e8Ven)
+var sqGTa = f("identityCenter", &iFIzF, &mFIzF, nil, kT, &eqGTa)
+var sAqXz = s(&iAqXz, &mAqXz, nil, kU, &eAqXz)
+var s3Rhl = f("identityCenter", &ifLr9, &mfLr9, nil, kT, &e3Rhl)
+var sw1MU = s(&iw1MU, &mw1MU, &t17, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var s4O57 = s(&i4O57, &m4O57, nil, kU, &e4O57)
+var swC7O = f("identityCenter", &inHzJ, &mnHzJ, nil, kU, &ewC7O)
+var sOgNU = s(&iOgNU, &mOgNU, nil, kU, &eOgNU)
+var stCRd = f("identityCenter", &iD6U3, &mD6U3, nil, kU, &etCRd)
+var s5y8C = s(&i5y8C, &m5y8C, nil, kT, &e5y8C)
+var sr81p = f("principal", &i4O57, &m4O57, nil, kU, &er81p)
+var smU7A = f("roleArn", &iRsV6, nil, nil, ks, &emU7A)
+var sw2VB = s(&iw2VB, &mw2VB, nil, kT, &ew2VB)
+var sHg2h = f("principal", &i4O57, &m4O57, nil, kU, &eHg2h)
+var s2hQZ = f("roleArn", &iRsV6, nil, nil, ks, &e2hQZ)
+var si9Sa = f("account", &iJJFG, nil, nil, ks, &ei9Sa)
+var sULB0 = f("accountName", &pString, nil, nil, ks, &eULB0)
+var sAbyG = s(&iAbyG, &mAbyG, nil, kT, &eAbyG)
+var sgE3I = f("principal", &iOgNU, &mOgNU, nil, kU, &egE3I)
+var sZ06S = f("roleArn", &iRsV6, nil, nil, ks, &eZ06S)
+var s8PD6 = f("account", &iJJFG, nil, nil, ks, &e8PD6)
+var s7Ih1 = s(&i7Ih1, &m7Ih1, nil, kT, &e7Ih1)
+var sBgdh = f("principal", &i4O57, &m4O57, nil, kU, &eBgdh)
+var sa91G = f("roleArn", &iRsV6, nil, nil, ks, &ea91G)
+var sB6o2 = f("account", &iJJFG, nil, nil, ks, &eB6o2)
+var sSs0y = f("accountName", &pString, nil, nil, ks, &eSs0y)
+var svunP = s(&ivunP, &mvunP, &t18, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var s0a0b = s(&i0a0b, &m0a0b, &t19, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var sF28t = f("CREATE_IN_PROGRESS", &pUnit, nil, nil, kT, &eF28t)
+var sPmoZ = f("ACTIVE", &pUnit, nil, nil, kT, &ePmoZ)
+var ss0IS = f("DELETE_IN_PROGRESS", &pUnit, nil, nil, kT, &es0IS)
+var sPJC2 = f("CREATE_FAILED", &pUnit, nil, nil, kT, &ePJC2)
+var sYnOI = f("DELETE_FAILED", &pUnit, nil, nil, kT, &eYnOI)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &pString, nil, nil, ks, &eliN7)
+var sKRKN = s(&iKRKN, &mKRKN, nil, kM, &eKRKN)
+var sH8Qe = f("key", &pString, nil, nil, ks, &eH8Qe)
+var sr0GT = f("value", &pString, nil, nil, ks, &er0GT)
+var sOkKV = s(&iOkKV, &mOkKV, &t20, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sS4SE = s(&iS4SE, nil, nil, ks, &eS4SE)
+var sOfYK = s(&iOfYK, &mOfYK, &t21, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sxtqj = s(&ixtqj, &mxtqj, nil, kT, &extqj)
+var sIPoY = f("identitySource", &i8Ven, &m8Ven, nil, kU, &eIPoY)
+var sWj5J = f("tags", &iKRKN, &mKRKN, nil, kM, &eWj5J)
+var sRjpK = s(&iRjpK, &mRjpK, nil, kT, &eRjpK)
+var sCrOY = f("applicationArn", &iICym, nil, nil, ks, &eCrOY)
+var s51jx = s(&i51jx, &m51jx, nil, kT, &e51jx)
+var sVf3d = f("applicationArn", &iICym, nil, nil, ks, &eVf3d)
+var sik4z = f("entitlement", &i1h5i, &m1h5i, nil, kU, &eik4z)
+var sn3be = s(&in3be, &mn3be, nil, kT, &en3be)
+var sWEtr = f("entitlementId", &pString, nil, nil, ks, &eWEtr)
+var sU60K = s(&iU60K, &mU60K, nil, kT, &eU60K)
+var sbxP5 = f("applicationArn", &iICym, nil, &t22, ks, &ebxP5)
+var shn6N = s(&ihn6N, nil, nil, kT, &ehn6N)
+var sbOMq = s(&ibOMq, &mbOMq, nil, kT, &ebOMq)
+var sLrPy = f("applicationArn", &iICym, nil, &t23, ks, &eLrPy)
+var s9Fic = f("entitlementId", &pString, nil, &t22, ks, &e9Fic)
+var siuPz = s(&iiuPz, nil, nil, kT, &eiuPz)
+var sOhYn = s(&iOhYn, &mOhYn, nil, kT, &eOhYn)
+var sAyFq = f("applicationArn", &iICym, nil, &t22, ks, &eAyFq)
+var szCWs = s(&izCWs, &mzCWs, nil, kT, &ezCWs)
+var sJdXk = f("identitySource", &iAqXz, &mAqXz, nil, kU, &eJdXk)
+var sPXjt = f("status", &ic8Ol, &mc8Ol, nil, ke, &ePXjt)
+var sBM5U = f("tenantId", &pString, nil, nil, ks, &eBM5U)
+var s7GUk = f("createdAt", &iQBxG, nil, &t14, kt, &e7GUk)
+var sJdTQ = f("updatedAt", &iQBxG, nil, &t14, kt, &eJdTQ)
+var sTbd6 = f("tags", &iKRKN, &mKRKN, nil, kM, &eTbd6)
+var sFnQs = f("error", &i3WN5, &m3WN5, nil, kT, &eFnQs)
+var sstyS = s(&istyS, &mstyS, nil, kT, &estyS)
+var sU1nn = f("applicationArn", &iICym, nil, &t23, ks, &eU1nn)
+var sSRdZ = f("entitlementId", &pString, nil, &t22, ks, &eSRdZ)
+var s48mD = s(&i48mD, &m48mD, nil, kT, &e48mD)
+var s1fJH = f("applicationArn", &iICym, nil, nil, ks, &e1fJH)
+var sbEmh = f("entitlementId", &pString, nil, nil, ks, &ebEmh)
+var sRKDy = f("entitlement", &iO38b, &mO38b, nil, kU, &eRKDy)
+var s98o9 = f("createdAt", &iQBxG, nil, &t14, kt, &e98o9)
+var slCNQ = s(&ilCNQ, &mlCNQ, nil, kT, &elCNQ)
+var stAs7 = f("maxResults", &pInteger, nil, nil, ki, &etAs7)
+var sIrVy = f("nextToken", &pString, nil, nil, ks, &eIrVy)
+var sm9f6 = s(&im9f6, &mm9f6, nil, kT, &em9f6)
+var sDqre = f("applications", &izHcs, &mzHcs, nil, kL, &eDqre)
+var sdl0T = f("nextToken", &pString, nil, nil, ks, &edl0T)
+var sespi = s(&iespi, &mespi, nil, kT, &eespi)
+var sC5oQ = f("applicationArn", &iICym, nil, nil, ks, &eC5oQ)
+var shHu6 = f("filter", &i2LxG, &m2LxG, nil, kT, &ehHu6)
+var soU6T = f("nextToken", &pString, nil, nil, ks, &eoU6T)
+var sqJAC = f("maxResults", &pInteger, nil, nil, ki, &eqJAC)
+var sCKB9 = s(&iCKB9, &mCKB9, nil, kT, &eCKB9)
+var s2m6B = f("entitlements", &iyg3n, &myg3n, nil, kL, &e2m6B)
+var sXrAG = f("nextToken", &pString, nil, nil, ks, &eXrAG)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iICym, nil, &t22, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &iKRKN, &mKRKN, nil, kM, &eHWdi)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iICym, nil, &t22, ks, &eyYnI)
+var sTwZT = f("tags", &iKRKN, &mKRKN, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iICym, nil, &t22, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, &t24, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+
+var CreateApplication = &s3gdN
+
+var CreateEntitlement = &s0jbW
+
+var DeleteApplication = &sE6nC
+
+var DeleteEntitlement = &snAJR
+
+var GetApplication = &s6YBE
+
+var GetEntitlement = &sCNep
+
+var ListApplications = &svyQH
+
+var ListEntitlements = &shGpT
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _AWSAccountAccess = &sHujV
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _Account = &sJJFG
+
+var AlreadyCreatedException = &stiCY
+var AlreadyCreatedException_message = &sPOrc
+
+var _ApplicationArn = &sICym
+
+var _ApplicationList = &szHcs
+var _ApplicationList_member = &s6yKz
+
+var ApplicationSummary = &snnph
+var ApplicationSummary_applicationArn = &syaRX
+var ApplicationSummary_tenantId = &sJEqk
+var ApplicationSummary_createdAt = &satoc
+var ApplicationSummary_updatedAt = &stFza
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _DateTime = &sQBxG
+
+var Entitlement = &s1h5i
+var Entitlement_principalRole = &sEemO
+
+var EntitlementDetails = &sO38b
+var EntitlementDetails_principalRole = &syMzt
+
+var EntitlementFilter = &s2LxG
+var EntitlementFilter_principalRole = &sRbVX
+
+var _EntitlementsList = &syg3n
+var _EntitlementsList_member = &sP0x8
+
+var EntitlementsListMember = &sBl6Z
+var EntitlementsListMember_entitlementId = &sQiE5
+var EntitlementsListMember_entitlement = &ssBlH
+var EntitlementsListMember_createdAt = &sRtAQ
+
+var EntitlementSummary = &ss1Ov
+var EntitlementSummary_principalRole = &sB5pK
+
+var ErrorCode = &sqfQd
+var ErrorCode_AUTHORIZATION_ERROR = &s2Slt
+var ErrorCode_RESOURCE_NOT_FOUND_ERROR = &scO57
+var ErrorCode_SERVICE_QUOTA_EXCEEDED_ERROR = &sbea5
+var ErrorCode_INTERNAL_SERVICE_ERROR = &subJV
+
+var ErrorDetails = &s3WN5
+var ErrorDetails_code = &sUECK
+var ErrorDetails_message = &sRp5Y
+
+var _GroupId = &stYoz
+
+var IdentityCenter = &sFIzF
+var IdentityCenter_instanceArn = &sOqEX
+
+var _IdentityCenterApplicationArn = &sKj5w
+
+var IdentityCenterDetails = &sfLr9
+var IdentityCenterDetails_instanceArn = &sgSUZ
+var IdentityCenterDetails_applicationArn = &smR6r
+
+var _IdentityCenterInstanceArn = &sv5Zx
+
+var IdentityCenterPrincipal = &snHzJ
+var IdentityCenterPrincipal_userId = &sAFUt
+var IdentityCenterPrincipal_groupId = &scV5K
+
+var IdentityCenterPrincipalFilter = &sD6U3
+var IdentityCenterPrincipalFilter_userId = &sxqAi
+var IdentityCenterPrincipalFilter_groupId = &sLtUK
+
+var IdentitySource = &s8Ven
+var IdentitySource_identityCenter = &sqGTa
+
+var IdentitySourceDetails = &sAqXz
+var IdentitySourceDetails_identityCenter = &s3Rhl
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var Principal = &s4O57
+var Principal_identityCenter = &swC7O
+
+var PrincipalFilter = &sOgNU
+var PrincipalFilter_identityCenter = &stCRd
+
+var PrincipalRoleEntitlement = &s5y8C
+var PrincipalRoleEntitlement_principal = &sr81p
+var PrincipalRoleEntitlement_roleArn = &smU7A
+
+var PrincipalRoleEntitlementDetails = &sw2VB
+var PrincipalRoleEntitlementDetails_principal = &sHg2h
+var PrincipalRoleEntitlementDetails_roleArn = &s2hQZ
+var PrincipalRoleEntitlementDetails_account = &si9Sa
+var PrincipalRoleEntitlementDetails_accountName = &sULB0
+
+var PrincipalRoleEntitlementFilter = &sAbyG
+var PrincipalRoleEntitlementFilter_principal = &sgE3I
+var PrincipalRoleEntitlementFilter_roleArn = &sZ06S
+var PrincipalRoleEntitlementFilter_account = &s8PD6
+
+var PrincipalRoleEntitlementSummary = &s7Ih1
+var PrincipalRoleEntitlementSummary_principal = &sBgdh
+var PrincipalRoleEntitlementSummary_roleArn = &sa91G
+var PrincipalRoleEntitlementSummary_account = &sB6o2
+var PrincipalRoleEntitlementSummary_accountName = &sSs0y
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _RoleArn = &sRsV6
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var Status = &sc8Ol
+var Status_CREATE_IN_PROGRESS = &sF28t
+var Status_ACTIVE = &sPmoZ
+var Status_DELETE_IN_PROGRESS = &ss0IS
+var Status_CREATE_FAILED = &sPJC2
+var Status_DELETE_FAILED = &sYnOI
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagsMap = &sKRKN
+var _TagsMap_key = &sH8Qe
+var _TagsMap_value = &sr0GT
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _UserId = &sS4SE
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var CreateApplicationRequest = &sxtqj
+var CreateApplicationRequest_identitySource = &sIPoY
+var CreateApplicationRequest_tags = &sWj5J
+
+var CreateApplicationResponse = &sRjpK
+var CreateApplicationResponse_applicationArn = &sCrOY
+
+var CreateEntitlementRequest = &s51jx
+var CreateEntitlementRequest_applicationArn = &sVf3d
+var CreateEntitlementRequest_entitlement = &sik4z
+
+var CreateEntitlementResponse = &sn3be
+var CreateEntitlementResponse_entitlementId = &sWEtr
+
+var DeleteApplicationRequest = &sU60K
+var DeleteApplicationRequest_applicationArn = &sbxP5
+
+var DeleteApplicationResponse = &shn6N
+
+var DeleteEntitlementRequest = &sbOMq
+var DeleteEntitlementRequest_applicationArn = &sLrPy
+var DeleteEntitlementRequest_entitlementId = &s9Fic
+
+var DeleteEntitlementResponse = &siuPz
+
+var GetApplicationRequest = &sOhYn
+var GetApplicationRequest_applicationArn = &sAyFq
+
+var GetApplicationResponse = &szCWs
+var GetApplicationResponse_identitySource = &sJdXk
+var GetApplicationResponse_status = &sPXjt
+var GetApplicationResponse_tenantId = &sBM5U
+var GetApplicationResponse_createdAt = &s7GUk
+var GetApplicationResponse_updatedAt = &sJdTQ
+var GetApplicationResponse_tags = &sTbd6
+var GetApplicationResponse_error = &sFnQs
+
+var GetEntitlementRequest = &sstyS
+var GetEntitlementRequest_applicationArn = &sU1nn
+var GetEntitlementRequest_entitlementId = &sSRdZ
+
+var GetEntitlementResponse = &s48mD
+var GetEntitlementResponse_applicationArn = &s1fJH
+var GetEntitlementResponse_entitlementId = &sbEmh
+var GetEntitlementResponse_entitlement = &sRKDy
+var GetEntitlementResponse_createdAt = &s98o9
+
+var ListApplicationsRequest = &slCNQ
+var ListApplicationsRequest_maxResults = &stAs7
+var ListApplicationsRequest_nextToken = &sIrVy
+
+var ListApplicationsResponse = &sm9f6
+var ListApplicationsResponse_applications = &sDqre
+var ListApplicationsResponse_nextToken = &sdl0T
+
+var ListEntitlementsRequest = &sespi
+var ListEntitlementsRequest_applicationArn = &sC5oQ
+var ListEntitlementsRequest_filter = &shHu6
+var ListEntitlementsRequest_nextToken = &soU6T
+var ListEntitlementsRequest_maxResults = &sqJAC
+
+var ListEntitlementsResponse = &sCKB9
+var ListEntitlementsResponse_entitlements = &s2m6B
+var ListEntitlementsResponse_nextToken = &sXrAG
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var AWSAccountAccess = &smithy.ServiceSchema{Schema: &sHujV, Version: "2018-05-10"}

@@ -7,1633 +7,1416 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateRepository                                                smithy.SchemaExtensions
-	eCreateCodeReview                                                   smithy.SchemaExtensions
-	eDescribeCodeReview                                                 smithy.SchemaExtensions
-	eDescribeRecommendationFeedback                                     smithy.SchemaExtensions
-	eDescribeRepositoryAssociation                                      smithy.SchemaExtensions
-	eDisassociateRepository                                             smithy.SchemaExtensions
-	eListCodeReviews                                                    smithy.SchemaExtensions
-	eListRecommendationFeedback                                         smithy.SchemaExtensions
-	eListRecommendations                                                smithy.SchemaExtensions
-	eListRepositoryAssociations                                         smithy.SchemaExtensions
-	eListTagsForResource                                                smithy.SchemaExtensions
-	ePutRecommendationFeedback                                          smithy.SchemaExtensions
-	eTagResource                                                        smithy.SchemaExtensions
-	eUntagResource                                                      smithy.SchemaExtensions
-	e_AWSGuruFrontendService                                            smithy.SchemaExtensions
-	eAccessDeniedException                                              smithy.SchemaExtensions
-	eAccessDeniedException_Message                                      smithy.SchemaExtensions
-	eAnalysisType                                                       smithy.SchemaExtensions
-	eAnalysisType_SECURITY                                              smithy.SchemaExtensions
-	eAnalysisType_CODE_QUALITY                                          smithy.SchemaExtensions
-	e_AnalysisTypes                                                     smithy.SchemaExtensions
-	e_AnalysisTypes_member                                              smithy.SchemaExtensions
-	e_Arn                                                               smithy.SchemaExtensions
-	e_AssociationArn                                                    smithy.SchemaExtensions
-	e_AssociationId                                                     smithy.SchemaExtensions
-	eBranchDiffSourceCodeType                                           smithy.SchemaExtensions
-	eBranchDiffSourceCodeType_SourceBranchName                          smithy.SchemaExtensions
-	eBranchDiffSourceCodeType_DestinationBranchName                     smithy.SchemaExtensions
-	e_BranchName                                                        smithy.SchemaExtensions
-	e_BuildArtifactsObjectKey                                           smithy.SchemaExtensions
-	e_ClientRequestToken                                                smithy.SchemaExtensions
-	eCodeArtifacts                                                      smithy.SchemaExtensions
-	eCodeArtifacts_SourceCodeArtifactsObjectKey                         smithy.SchemaExtensions
-	eCodeArtifacts_BuildArtifactsObjectKey                              smithy.SchemaExtensions
-	eCodeCommitRepository                                               smithy.SchemaExtensions
-	eCodeCommitRepository_Name                                          smithy.SchemaExtensions
-	eCodeReview                                                         smithy.SchemaExtensions
-	eCodeReview_Name                                                    smithy.SchemaExtensions
-	eCodeReview_CodeReviewArn                                           smithy.SchemaExtensions
-	eCodeReview_RepositoryName                                          smithy.SchemaExtensions
-	eCodeReview_Owner                                                   smithy.SchemaExtensions
-	eCodeReview_ProviderType                                            smithy.SchemaExtensions
-	eCodeReview_State                                                   smithy.SchemaExtensions
-	eCodeReview_StateReason                                             smithy.SchemaExtensions
-	eCodeReview_CreatedTimeStamp                                        smithy.SchemaExtensions
-	eCodeReview_LastUpdatedTimeStamp                                    smithy.SchemaExtensions
-	eCodeReview_Type                                                    smithy.SchemaExtensions
-	eCodeReview_PullRequestId                                           smithy.SchemaExtensions
-	eCodeReview_SourceCodeType                                          smithy.SchemaExtensions
-	eCodeReview_AssociationArn                                          smithy.SchemaExtensions
-	eCodeReview_Metrics                                                 smithy.SchemaExtensions
-	eCodeReview_AnalysisTypes                                           smithy.SchemaExtensions
-	eCodeReview_ConfigFileState                                         smithy.SchemaExtensions
-	e_CodeReviewName                                                    smithy.SchemaExtensions
-	e_CodeReviewSummaries                                               smithy.SchemaExtensions
-	e_CodeReviewSummaries_member                                        smithy.SchemaExtensions
-	eCodeReviewSummary                                                  smithy.SchemaExtensions
-	eCodeReviewSummary_Name                                             smithy.SchemaExtensions
-	eCodeReviewSummary_CodeReviewArn                                    smithy.SchemaExtensions
-	eCodeReviewSummary_RepositoryName                                   smithy.SchemaExtensions
-	eCodeReviewSummary_Owner                                            smithy.SchemaExtensions
-	eCodeReviewSummary_ProviderType                                     smithy.SchemaExtensions
-	eCodeReviewSummary_State                                            smithy.SchemaExtensions
-	eCodeReviewSummary_CreatedTimeStamp                                 smithy.SchemaExtensions
-	eCodeReviewSummary_LastUpdatedTimeStamp                             smithy.SchemaExtensions
-	eCodeReviewSummary_Type                                             smithy.SchemaExtensions
-	eCodeReviewSummary_PullRequestId                                    smithy.SchemaExtensions
-	eCodeReviewSummary_MetricsSummary                                   smithy.SchemaExtensions
-	eCodeReviewSummary_SourceCodeType                                   smithy.SchemaExtensions
-	eCodeReviewType                                                     smithy.SchemaExtensions
-	eCodeReviewType_RepositoryAnalysis                                  smithy.SchemaExtensions
-	eCodeReviewType_AnalysisTypes                                       smithy.SchemaExtensions
-	eCommitDiffSourceCodeType                                           smithy.SchemaExtensions
-	eCommitDiffSourceCodeType_SourceCommit                              smithy.SchemaExtensions
-	eCommitDiffSourceCodeType_DestinationCommit                         smithy.SchemaExtensions
-	eCommitDiffSourceCodeType_MergeBaseCommit                           smithy.SchemaExtensions
-	e_CommitId                                                          smithy.SchemaExtensions
-	eConfigFileState                                                    smithy.SchemaExtensions
-	eConfigFileState_PRESENT                                            smithy.SchemaExtensions
-	eConfigFileState_ABSENT                                             smithy.SchemaExtensions
-	eConfigFileState_PRESENT_WITH_ERRORS                                smithy.SchemaExtensions
-	eConflictException                                                  smithy.SchemaExtensions
-	eConflictException_Message                                          smithy.SchemaExtensions
-	e_ConnectionArn                                                     smithy.SchemaExtensions
-	eEncryptionOption                                                   smithy.SchemaExtensions
-	eEncryptionOption_AoCmk                                             smithy.SchemaExtensions
-	eEncryptionOption_CmCmk                                             smithy.SchemaExtensions
-	e_ErrorMessage                                                      smithy.SchemaExtensions
-	eEventInfo                                                          smithy.SchemaExtensions
-	eEventInfo_Name                                                     smithy.SchemaExtensions
-	eEventInfo_State                                                    smithy.SchemaExtensions
-	e_EventName                                                         smithy.SchemaExtensions
-	e_EventState                                                        smithy.SchemaExtensions
-	e_FilePath                                                          smithy.SchemaExtensions
-	e_FindingsCount                                                     smithy.SchemaExtensions
-	eInternalServerException                                            smithy.SchemaExtensions
-	eInternalServerException_Message                                    smithy.SchemaExtensions
-	eJobState                                                           smithy.SchemaExtensions
-	eJobState_COMPLETED                                                 smithy.SchemaExtensions
-	eJobState_PENDING                                                   smithy.SchemaExtensions
-	eJobState_FAILED                                                    smithy.SchemaExtensions
-	eJobState_DELETING                                                  smithy.SchemaExtensions
-	e_JobStates                                                         smithy.SchemaExtensions
-	e_JobStates_member                                                  smithy.SchemaExtensions
-	eKMSKeyDetails                                                      smithy.SchemaExtensions
-	eKMSKeyDetails_KMSKeyId                                             smithy.SchemaExtensions
-	eKMSKeyDetails_EncryptionOption                                     smithy.SchemaExtensions
-	e_KMSKeyId                                                          smithy.SchemaExtensions
-	e_LineNumber                                                        smithy.SchemaExtensions
-	e_LinesOfCodeCount                                                  smithy.SchemaExtensions
-	e_ListCodeReviewsMaxResults                                         smithy.SchemaExtensions
-	e_ListRecommendationsMaxResults                                     smithy.SchemaExtensions
-	e_LongDescription                                                   smithy.SchemaExtensions
-	e_MaxResults                                                        smithy.SchemaExtensions
-	eMetrics                                                            smithy.SchemaExtensions
-	eMetrics_MeteredLinesOfCodeCount                                    smithy.SchemaExtensions
-	eMetrics_SuppressedLinesOfCodeCount                                 smithy.SchemaExtensions
-	eMetrics_FindingsCount                                              smithy.SchemaExtensions
-	eMetricsSummary                                                     smithy.SchemaExtensions
-	eMetricsSummary_MeteredLinesOfCodeCount                             smithy.SchemaExtensions
-	eMetricsSummary_SuppressedLinesOfCodeCount                          smithy.SchemaExtensions
-	eMetricsSummary_FindingsCount                                       smithy.SchemaExtensions
-	e_Name                                                              smithy.SchemaExtensions
-	e_Names                                                             smithy.SchemaExtensions
-	e_Names_member                                                      smithy.SchemaExtensions
-	e_NextToken                                                         smithy.SchemaExtensions
-	eNotFoundException                                                  smithy.SchemaExtensions
-	eNotFoundException_Message                                          smithy.SchemaExtensions
-	e_Owner                                                             smithy.SchemaExtensions
-	e_Owners                                                            smithy.SchemaExtensions
-	e_Owners_member                                                     smithy.SchemaExtensions
-	eProviderType                                                       smithy.SchemaExtensions
-	eProviderType_CODE_COMMIT                                           smithy.SchemaExtensions
-	eProviderType_GIT_HUB                                               smithy.SchemaExtensions
-	eProviderType_BITBUCKET                                             smithy.SchemaExtensions
-	eProviderType_GIT_HUB_ENTERPRISE_SERVER                             smithy.SchemaExtensions
-	eProviderType_S3_BUCKET                                             smithy.SchemaExtensions
-	e_ProviderTypes                                                     smithy.SchemaExtensions
-	e_ProviderTypes_member                                              smithy.SchemaExtensions
-	e_PullRequestId                                                     smithy.SchemaExtensions
-	eReaction                                                           smithy.SchemaExtensions
-	eReaction_THUMBS_UP                                                 smithy.SchemaExtensions
-	eReaction_THUMBS_DOWN                                               smithy.SchemaExtensions
-	e_Reactions                                                         smithy.SchemaExtensions
-	e_Reactions_member                                                  smithy.SchemaExtensions
-	eRecommendationCategory                                             smithy.SchemaExtensions
-	eRecommendationCategory_AWS_BEST_PRACTICES                          smithy.SchemaExtensions
-	eRecommendationCategory_AWS_CLOUDFORMATION_ISSUES                   smithy.SchemaExtensions
-	eRecommendationCategory_DUPLICATE_CODE                              smithy.SchemaExtensions
-	eRecommendationCategory_CODE_MAINTENANCE_ISSUES                     smithy.SchemaExtensions
-	eRecommendationCategory_CONCURRENCY_ISSUES                          smithy.SchemaExtensions
-	eRecommendationCategory_INPUT_VALIDATIONS                           smithy.SchemaExtensions
-	eRecommendationCategory_PYTHON_BEST_PRACTICES                       smithy.SchemaExtensions
-	eRecommendationCategory_JAVA_BEST_PRACTICES                         smithy.SchemaExtensions
-	eRecommendationCategory_RESOURCE_LEAKS                              smithy.SchemaExtensions
-	eRecommendationCategory_SECURITY_ISSUES                             smithy.SchemaExtensions
-	eRecommendationCategory_CODE_INCONSISTENCIES                        smithy.SchemaExtensions
-	eRecommendationFeedback                                             smithy.SchemaExtensions
-	eRecommendationFeedback_CodeReviewArn                               smithy.SchemaExtensions
-	eRecommendationFeedback_RecommendationId                            smithy.SchemaExtensions
-	eRecommendationFeedback_Reactions                                   smithy.SchemaExtensions
-	eRecommendationFeedback_UserId                                      smithy.SchemaExtensions
-	eRecommendationFeedback_CreatedTimeStamp                            smithy.SchemaExtensions
-	eRecommendationFeedback_LastUpdatedTimeStamp                        smithy.SchemaExtensions
-	e_RecommendationFeedbackSummaries                                   smithy.SchemaExtensions
-	e_RecommendationFeedbackSummaries_member                            smithy.SchemaExtensions
-	eRecommendationFeedbackSummary                                      smithy.SchemaExtensions
-	eRecommendationFeedbackSummary_RecommendationId                     smithy.SchemaExtensions
-	eRecommendationFeedbackSummary_Reactions                            smithy.SchemaExtensions
-	eRecommendationFeedbackSummary_UserId                               smithy.SchemaExtensions
-	e_RecommendationId                                                  smithy.SchemaExtensions
-	e_RecommendationIds                                                 smithy.SchemaExtensions
-	e_RecommendationIds_member                                          smithy.SchemaExtensions
-	e_RecommendationSummaries                                           smithy.SchemaExtensions
-	e_RecommendationSummaries_member                                    smithy.SchemaExtensions
-	eRecommendationSummary                                              smithy.SchemaExtensions
-	eRecommendationSummary_FilePath                                     smithy.SchemaExtensions
-	eRecommendationSummary_RecommendationId                             smithy.SchemaExtensions
-	eRecommendationSummary_StartLine                                    smithy.SchemaExtensions
-	eRecommendationSummary_EndLine                                      smithy.SchemaExtensions
-	eRecommendationSummary_Description                                  smithy.SchemaExtensions
-	eRecommendationSummary_RecommendationCategory                       smithy.SchemaExtensions
-	eRecommendationSummary_RuleMetadata                                 smithy.SchemaExtensions
-	eRecommendationSummary_Severity                                     smithy.SchemaExtensions
-	eRepository                                                         smithy.SchemaExtensions
-	eRepository_CodeCommit                                              smithy.SchemaExtensions
-	eRepository_Bitbucket                                               smithy.SchemaExtensions
-	eRepository_GitHubEnterpriseServer                                  smithy.SchemaExtensions
-	eRepository_S3Bucket                                                smithy.SchemaExtensions
-	eRepositoryAnalysis                                                 smithy.SchemaExtensions
-	eRepositoryAnalysis_RepositoryHead                                  smithy.SchemaExtensions
-	eRepositoryAnalysis_SourceCodeType                                  smithy.SchemaExtensions
-	eRepositoryAssociation                                              smithy.SchemaExtensions
-	eRepositoryAssociation_AssociationId                                smithy.SchemaExtensions
-	eRepositoryAssociation_AssociationArn                               smithy.SchemaExtensions
-	eRepositoryAssociation_ConnectionArn                                smithy.SchemaExtensions
-	eRepositoryAssociation_Name                                         smithy.SchemaExtensions
-	eRepositoryAssociation_Owner                                        smithy.SchemaExtensions
-	eRepositoryAssociation_ProviderType                                 smithy.SchemaExtensions
-	eRepositoryAssociation_State                                        smithy.SchemaExtensions
-	eRepositoryAssociation_StateReason                                  smithy.SchemaExtensions
-	eRepositoryAssociation_LastUpdatedTimeStamp                         smithy.SchemaExtensions
-	eRepositoryAssociation_CreatedTimeStamp                             smithy.SchemaExtensions
-	eRepositoryAssociation_KMSKeyDetails                                smithy.SchemaExtensions
-	eRepositoryAssociation_S3RepositoryDetails                          smithy.SchemaExtensions
-	eRepositoryAssociationState                                         smithy.SchemaExtensions
-	eRepositoryAssociationState_ASSOCIATED                              smithy.SchemaExtensions
-	eRepositoryAssociationState_ASSOCIATING                             smithy.SchemaExtensions
-	eRepositoryAssociationState_FAILED                                  smithy.SchemaExtensions
-	eRepositoryAssociationState_DISASSOCIATING                          smithy.SchemaExtensions
-	eRepositoryAssociationState_DISASSOCIATED                           smithy.SchemaExtensions
-	e_RepositoryAssociationStates                                       smithy.SchemaExtensions
-	e_RepositoryAssociationStates_member                                smithy.SchemaExtensions
-	e_RepositoryAssociationSummaries                                    smithy.SchemaExtensions
-	e_RepositoryAssociationSummaries_member                             smithy.SchemaExtensions
-	eRepositoryAssociationSummary                                       smithy.SchemaExtensions
-	eRepositoryAssociationSummary_AssociationArn                        smithy.SchemaExtensions
-	eRepositoryAssociationSummary_ConnectionArn                         smithy.SchemaExtensions
-	eRepositoryAssociationSummary_LastUpdatedTimeStamp                  smithy.SchemaExtensions
-	eRepositoryAssociationSummary_AssociationId                         smithy.SchemaExtensions
-	eRepositoryAssociationSummary_Name                                  smithy.SchemaExtensions
-	eRepositoryAssociationSummary_Owner                                 smithy.SchemaExtensions
-	eRepositoryAssociationSummary_ProviderType                          smithy.SchemaExtensions
-	eRepositoryAssociationSummary_State                                 smithy.SchemaExtensions
-	eRepositoryHeadSourceCodeType                                       smithy.SchemaExtensions
-	eRepositoryHeadSourceCodeType_BranchName                            smithy.SchemaExtensions
-	e_RepositoryNames                                                   smithy.SchemaExtensions
-	e_RepositoryNames_member                                            smithy.SchemaExtensions
-	e_Requester                                                         smithy.SchemaExtensions
-	e_RequestId                                                         smithy.SchemaExtensions
-	eRequestMetadata                                                    smithy.SchemaExtensions
-	eRequestMetadata_RequestId                                          smithy.SchemaExtensions
-	eRequestMetadata_Requester                                          smithy.SchemaExtensions
-	eRequestMetadata_EventInfo                                          smithy.SchemaExtensions
-	eRequestMetadata_VendorName                                         smithy.SchemaExtensions
-	eResourceNotFoundException                                          smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                  smithy.SchemaExtensions
-	e_RuleId                                                            smithy.SchemaExtensions
-	eRuleMetadata                                                       smithy.SchemaExtensions
-	eRuleMetadata_RuleId                                                smithy.SchemaExtensions
-	eRuleMetadata_RuleName                                              smithy.SchemaExtensions
-	eRuleMetadata_ShortDescription                                      smithy.SchemaExtensions
-	eRuleMetadata_LongDescription                                       smithy.SchemaExtensions
-	eRuleMetadata_RuleTags                                              smithy.SchemaExtensions
-	e_RuleName                                                          smithy.SchemaExtensions
-	e_RuleTag                                                           smithy.SchemaExtensions
-	e_RuleTags                                                          smithy.SchemaExtensions
-	e_RuleTags_member                                                   smithy.SchemaExtensions
-	e_S3BucketName                                                      smithy.SchemaExtensions
-	eS3BucketRepository                                                 smithy.SchemaExtensions
-	eS3BucketRepository_Name                                            smithy.SchemaExtensions
-	eS3BucketRepository_Details                                         smithy.SchemaExtensions
-	eS3Repository                                                       smithy.SchemaExtensions
-	eS3Repository_Name                                                  smithy.SchemaExtensions
-	eS3Repository_BucketName                                            smithy.SchemaExtensions
-	eS3RepositoryDetails                                                smithy.SchemaExtensions
-	eS3RepositoryDetails_BucketName                                     smithy.SchemaExtensions
-	eS3RepositoryDetails_CodeArtifacts                                  smithy.SchemaExtensions
-	eSeverity                                                           smithy.SchemaExtensions
-	eSeverity_INFO                                                      smithy.SchemaExtensions
-	eSeverity_LOW                                                       smithy.SchemaExtensions
-	eSeverity_MEDIUM                                                    smithy.SchemaExtensions
-	eSeverity_HIGH                                                      smithy.SchemaExtensions
-	eSeverity_CRITICAL                                                  smithy.SchemaExtensions
-	e_ShortDescription                                                  smithy.SchemaExtensions
-	e_SourceCodeArtifactsObjectKey                                      smithy.SchemaExtensions
-	eSourceCodeType                                                     smithy.SchemaExtensions
-	eSourceCodeType_CommitDiff                                          smithy.SchemaExtensions
-	eSourceCodeType_RepositoryHead                                      smithy.SchemaExtensions
-	eSourceCodeType_BranchDiff                                          smithy.SchemaExtensions
-	eSourceCodeType_S3BucketRepository                                  smithy.SchemaExtensions
-	eSourceCodeType_RequestMetadata                                     smithy.SchemaExtensions
-	e_StateReason                                                       smithy.SchemaExtensions
-	e_TagKey                                                            smithy.SchemaExtensions
-	e_TagKeyList                                                        smithy.SchemaExtensions
-	e_TagKeyList_member                                                 smithy.SchemaExtensions
-	e_TagMap                                                            smithy.SchemaExtensions
-	e_TagMap_key                                                        smithy.SchemaExtensions
-	e_TagMap_value                                                      smithy.SchemaExtensions
-	e_TagValue                                                          smithy.SchemaExtensions
-	e_Text                                                              smithy.SchemaExtensions
-	eThirdPartySourceRepository                                         smithy.SchemaExtensions
-	eThirdPartySourceRepository_Name                                    smithy.SchemaExtensions
-	eThirdPartySourceRepository_ConnectionArn                           smithy.SchemaExtensions
-	eThirdPartySourceRepository_Owner                                   smithy.SchemaExtensions
-	eThrottlingException                                                smithy.SchemaExtensions
-	eThrottlingException_Message                                        smithy.SchemaExtensions
-	e_TimeStamp                                                         smithy.SchemaExtensions
-	eType                                                               smithy.SchemaExtensions
-	eType_PULL_REQUEST                                                  smithy.SchemaExtensions
-	eType_REPOSITORY_ANALYSIS                                           smithy.SchemaExtensions
-	e_UserId                                                            smithy.SchemaExtensions
-	e_UserIds                                                           smithy.SchemaExtensions
-	e_UserIds_member                                                    smithy.SchemaExtensions
-	eValidationException                                                smithy.SchemaExtensions
-	eValidationException_Message                                        smithy.SchemaExtensions
-	eVendorName                                                         smithy.SchemaExtensions
-	eVendorName_GITHUB                                                  smithy.SchemaExtensions
-	eVendorName_GITLAB                                                  smithy.SchemaExtensions
-	eVendorName_NATIVE_S3                                               smithy.SchemaExtensions
-	eAssociateRepositoryRequest                                         smithy.SchemaExtensions
-	eAssociateRepositoryRequest_Repository                              smithy.SchemaExtensions
-	eAssociateRepositoryRequest_ClientRequestToken                      smithy.SchemaExtensions
-	eAssociateRepositoryRequest_Tags                                    smithy.SchemaExtensions
-	eAssociateRepositoryRequest_KMSKeyDetails                           smithy.SchemaExtensions
-	eAssociateRepositoryResponse                                        smithy.SchemaExtensions
-	eAssociateRepositoryResponse_RepositoryAssociation                  smithy.SchemaExtensions
-	eAssociateRepositoryResponse_Tags                                   smithy.SchemaExtensions
-	eCreateCodeReviewRequest                                            smithy.SchemaExtensions
-	eCreateCodeReviewRequest_Name                                       smithy.SchemaExtensions
-	eCreateCodeReviewRequest_RepositoryAssociationArn                   smithy.SchemaExtensions
-	eCreateCodeReviewRequest_Type                                       smithy.SchemaExtensions
-	eCreateCodeReviewRequest_ClientRequestToken                         smithy.SchemaExtensions
-	eCreateCodeReviewResponse                                           smithy.SchemaExtensions
-	eCreateCodeReviewResponse_CodeReview                                smithy.SchemaExtensions
-	eDescribeCodeReviewRequest                                          smithy.SchemaExtensions
-	eDescribeCodeReviewRequest_CodeReviewArn                            smithy.SchemaExtensions
-	eDescribeCodeReviewResponse                                         smithy.SchemaExtensions
-	eDescribeCodeReviewResponse_CodeReview                              smithy.SchemaExtensions
-	eDescribeRecommendationFeedbackRequest                              smithy.SchemaExtensions
-	eDescribeRecommendationFeedbackRequest_CodeReviewArn                smithy.SchemaExtensions
-	eDescribeRecommendationFeedbackRequest_RecommendationId             smithy.SchemaExtensions
-	eDescribeRecommendationFeedbackRequest_UserId                       smithy.SchemaExtensions
-	eDescribeRecommendationFeedbackResponse                             smithy.SchemaExtensions
-	eDescribeRecommendationFeedbackResponse_RecommendationFeedback      smithy.SchemaExtensions
-	eDescribeRepositoryAssociationRequest                               smithy.SchemaExtensions
-	eDescribeRepositoryAssociationRequest_AssociationArn                smithy.SchemaExtensions
-	eDescribeRepositoryAssociationResponse                              smithy.SchemaExtensions
-	eDescribeRepositoryAssociationResponse_RepositoryAssociation        smithy.SchemaExtensions
-	eDescribeRepositoryAssociationResponse_Tags                         smithy.SchemaExtensions
-	eDisassociateRepositoryRequest                                      smithy.SchemaExtensions
-	eDisassociateRepositoryRequest_AssociationArn                       smithy.SchemaExtensions
-	eDisassociateRepositoryResponse                                     smithy.SchemaExtensions
-	eDisassociateRepositoryResponse_RepositoryAssociation               smithy.SchemaExtensions
-	eDisassociateRepositoryResponse_Tags                                smithy.SchemaExtensions
-	eListCodeReviewsRequest                                             smithy.SchemaExtensions
-	eListCodeReviewsRequest_ProviderTypes                               smithy.SchemaExtensions
-	eListCodeReviewsRequest_States                                      smithy.SchemaExtensions
-	eListCodeReviewsRequest_RepositoryNames                             smithy.SchemaExtensions
-	eListCodeReviewsRequest_Type                                        smithy.SchemaExtensions
-	eListCodeReviewsRequest_MaxResults                                  smithy.SchemaExtensions
-	eListCodeReviewsRequest_NextToken                                   smithy.SchemaExtensions
-	eListCodeReviewsResponse                                            smithy.SchemaExtensions
-	eListCodeReviewsResponse_CodeReviewSummaries                        smithy.SchemaExtensions
-	eListCodeReviewsResponse_NextToken                                  smithy.SchemaExtensions
-	eListRecommendationFeedbackRequest                                  smithy.SchemaExtensions
-	eListRecommendationFeedbackRequest_NextToken                        smithy.SchemaExtensions
-	eListRecommendationFeedbackRequest_MaxResults                       smithy.SchemaExtensions
-	eListRecommendationFeedbackRequest_CodeReviewArn                    smithy.SchemaExtensions
-	eListRecommendationFeedbackRequest_UserIds                          smithy.SchemaExtensions
-	eListRecommendationFeedbackRequest_RecommendationIds                smithy.SchemaExtensions
-	eListRecommendationFeedbackResponse                                 smithy.SchemaExtensions
-	eListRecommendationFeedbackResponse_RecommendationFeedbackSummaries smithy.SchemaExtensions
-	eListRecommendationFeedbackResponse_NextToken                       smithy.SchemaExtensions
-	eListRecommendationsRequest                                         smithy.SchemaExtensions
-	eListRecommendationsRequest_NextToken                               smithy.SchemaExtensions
-	eListRecommendationsRequest_MaxResults                              smithy.SchemaExtensions
-	eListRecommendationsRequest_CodeReviewArn                           smithy.SchemaExtensions
-	eListRecommendationsResponse                                        smithy.SchemaExtensions
-	eListRecommendationsResponse_RecommendationSummaries                smithy.SchemaExtensions
-	eListRecommendationsResponse_NextToken                              smithy.SchemaExtensions
-	eListRepositoryAssociationsRequest                                  smithy.SchemaExtensions
-	eListRepositoryAssociationsRequest_ProviderTypes                    smithy.SchemaExtensions
-	eListRepositoryAssociationsRequest_States                           smithy.SchemaExtensions
-	eListRepositoryAssociationsRequest_Names                            smithy.SchemaExtensions
-	eListRepositoryAssociationsRequest_Owners                           smithy.SchemaExtensions
-	eListRepositoryAssociationsRequest_MaxResults                       smithy.SchemaExtensions
-	eListRepositoryAssociationsRequest_NextToken                        smithy.SchemaExtensions
-	eListRepositoryAssociationsResponse                                 smithy.SchemaExtensions
-	eListRepositoryAssociationsResponse_RepositoryAssociationSummaries  smithy.SchemaExtensions
-	eListRepositoryAssociationsResponse_NextToken                       smithy.SchemaExtensions
-	eListTagsForResourceRequest                                         smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                             smithy.SchemaExtensions
-	eListTagsForResourceResponse                                        smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                   smithy.SchemaExtensions
-	ePutRecommendationFeedbackRequest                                   smithy.SchemaExtensions
-	ePutRecommendationFeedbackRequest_CodeReviewArn                     smithy.SchemaExtensions
-	ePutRecommendationFeedbackRequest_RecommendationId                  smithy.SchemaExtensions
-	ePutRecommendationFeedbackRequest_Reactions                         smithy.SchemaExtensions
-	ePutRecommendationFeedbackResponse                                  smithy.SchemaExtensions
-	eTagResourceRequest                                                 smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                     smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                            smithy.SchemaExtensions
-	eTagResourceResponse                                                smithy.SchemaExtensions
-	eUntagResourceRequest                                               smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                   smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                       smithy.SchemaExtensions
-	eUntagResourceResponse                                              smithy.SchemaExtensions
+const ns = "com.amazonaws.codegurureviewer"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAssociateRepository                    = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "AssociateRepository"}
-	iCreateCodeReview                       = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "CreateCodeReview"}
-	iDescribeCodeReview                     = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "DescribeCodeReview"}
-	iDescribeRecommendationFeedback         = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "DescribeRecommendationFeedback"}
-	iDescribeRepositoryAssociation          = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "DescribeRepositoryAssociation"}
-	iDisassociateRepository                 = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "DisassociateRepository"}
-	iListCodeReviews                        = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListCodeReviews"}
-	iListRecommendationFeedback             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListRecommendationFeedback"}
-	iListRecommendations                    = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListRecommendations"}
-	iListRepositoryAssociations             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListRepositoryAssociations"}
-	iListTagsForResource                    = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListTagsForResource"}
-	iPutRecommendationFeedback              = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "PutRecommendationFeedback"}
-	iTagResource                            = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "TagResource"}
-	iUntagResource                          = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "UntagResource"}
-	i_AWSGuruFrontendService                = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "AWSGuruFrontendService"}
-	iAccessDeniedException                  = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "AccessDeniedException"}
-	iAnalysisType                           = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "AnalysisType"}
-	i_AnalysisTypes                         = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "AnalysisTypes"}
-	i_Arn                                   = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "Arn"}
-	i_AssociationArn                        = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "AssociationArn"}
-	i_AssociationId                         = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "AssociationId"}
-	iBranchDiffSourceCodeType               = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "BranchDiffSourceCodeType"}
-	i_BranchName                            = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "BranchName"}
-	i_BuildArtifactsObjectKey               = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "BuildArtifactsObjectKey"}
-	i_ClientRequestToken                    = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ClientRequestToken"}
-	iCodeArtifacts                          = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "CodeArtifacts"}
-	iCodeCommitRepository                   = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "CodeCommitRepository"}
-	iCodeReview                             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "CodeReview"}
-	i_CodeReviewName                        = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "CodeReviewName"}
-	i_CodeReviewSummaries                   = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "CodeReviewSummaries"}
-	iCodeReviewSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "CodeReviewSummary"}
-	iCodeReviewType                         = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "CodeReviewType"}
-	iCommitDiffSourceCodeType               = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "CommitDiffSourceCodeType"}
-	i_CommitId                              = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "CommitId"}
-	iConfigFileState                        = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ConfigFileState"}
-	iConflictException                      = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ConflictException"}
-	i_ConnectionArn                         = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ConnectionArn"}
-	iEncryptionOption                       = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "EncryptionOption"}
-	i_ErrorMessage                          = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ErrorMessage"}
-	iEventInfo                              = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "EventInfo"}
-	i_EventName                             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "EventName"}
-	i_EventState                            = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "EventState"}
-	i_FilePath                              = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "FilePath"}
-	i_FindingsCount                         = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "FindingsCount"}
-	iInternalServerException                = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "InternalServerException"}
-	iJobState                               = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "JobState"}
-	i_JobStates                             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "JobStates"}
-	iKMSKeyDetails                          = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "KMSKeyDetails"}
-	i_KMSKeyId                              = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "KMSKeyId"}
-	i_LineNumber                            = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "LineNumber"}
-	i_LinesOfCodeCount                      = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "LinesOfCodeCount"}
-	i_ListCodeReviewsMaxResults             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListCodeReviewsMaxResults"}
-	i_ListRecommendationsMaxResults         = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListRecommendationsMaxResults"}
-	i_LongDescription                       = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "LongDescription"}
-	i_MaxResults                            = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "MaxResults"}
-	iMetrics                                = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "Metrics"}
-	iMetricsSummary                         = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "MetricsSummary"}
-	i_Name                                  = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "Name"}
-	i_Names                                 = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "Names"}
-	i_NextToken                             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "NextToken"}
-	iNotFoundException                      = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "NotFoundException"}
-	i_Owner                                 = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "Owner"}
-	i_Owners                                = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "Owners"}
-	iProviderType                           = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ProviderType"}
-	i_ProviderTypes                         = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ProviderTypes"}
-	i_PullRequestId                         = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "PullRequestId"}
-	iReaction                               = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "Reaction"}
-	i_Reactions                             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "Reactions"}
-	iRecommendationCategory                 = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RecommendationCategory"}
-	iRecommendationFeedback                 = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RecommendationFeedback"}
-	i_RecommendationFeedbackSummaries       = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RecommendationFeedbackSummaries"}
-	iRecommendationFeedbackSummary          = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RecommendationFeedbackSummary"}
-	i_RecommendationId                      = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RecommendationId"}
-	i_RecommendationIds                     = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RecommendationIds"}
-	i_RecommendationSummaries               = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RecommendationSummaries"}
-	iRecommendationSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RecommendationSummary"}
-	iRepository                             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "Repository"}
-	iRepositoryAnalysis                     = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RepositoryAnalysis"}
-	iRepositoryAssociation                  = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RepositoryAssociation"}
-	iRepositoryAssociationState             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RepositoryAssociationState"}
-	i_RepositoryAssociationStates           = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RepositoryAssociationStates"}
-	i_RepositoryAssociationSummaries        = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RepositoryAssociationSummaries"}
-	iRepositoryAssociationSummary           = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RepositoryAssociationSummary"}
-	iRepositoryHeadSourceCodeType           = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RepositoryHeadSourceCodeType"}
-	i_RepositoryNames                       = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RepositoryNames"}
-	i_Requester                             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "Requester"}
-	i_RequestId                             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RequestId"}
-	iRequestMetadata                        = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RequestMetadata"}
-	iResourceNotFoundException              = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ResourceNotFoundException"}
-	i_RuleId                                = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RuleId"}
-	iRuleMetadata                           = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RuleMetadata"}
-	i_RuleName                              = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RuleName"}
-	i_RuleTag                               = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RuleTag"}
-	i_RuleTags                              = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "RuleTags"}
-	i_S3BucketName                          = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "S3BucketName"}
-	iS3BucketRepository                     = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "S3BucketRepository"}
-	iS3Repository                           = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "S3Repository"}
-	iS3RepositoryDetails                    = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "S3RepositoryDetails"}
-	iSeverity                               = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "Severity"}
-	i_ShortDescription                      = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ShortDescription"}
-	i_SourceCodeArtifactsObjectKey          = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "SourceCodeArtifactsObjectKey"}
-	iSourceCodeType                         = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "SourceCodeType"}
-	i_StateReason                           = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "StateReason"}
-	i_TagKey                                = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "TagKey"}
-	i_TagKeyList                            = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "TagKeyList"}
-	i_TagMap                                = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "TagMap"}
-	i_TagValue                              = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "TagValue"}
-	i_Text                                  = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "Text"}
-	iThirdPartySourceRepository             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ThirdPartySourceRepository"}
-	iThrottlingException                    = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ThrottlingException"}
-	i_TimeStamp                             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "TimeStamp"}
-	iType                                   = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "Type"}
-	i_UserId                                = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "UserId"}
-	i_UserIds                               = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "UserIds"}
-	iValidationException                    = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ValidationException"}
-	iVendorName                             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "VendorName"}
-	iAssociateRepositoryRequest             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "AssociateRepositoryRequest"}
-	iAssociateRepositoryResponse            = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "AssociateRepositoryResponse"}
-	iCreateCodeReviewRequest                = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "CreateCodeReviewRequest"}
-	iCreateCodeReviewResponse               = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "CreateCodeReviewResponse"}
-	iDescribeCodeReviewRequest              = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "DescribeCodeReviewRequest"}
-	iDescribeCodeReviewResponse             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "DescribeCodeReviewResponse"}
-	iDescribeRecommendationFeedbackRequest  = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "DescribeRecommendationFeedbackRequest"}
-	iDescribeRecommendationFeedbackResponse = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "DescribeRecommendationFeedbackResponse"}
-	iDescribeRepositoryAssociationRequest   = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "DescribeRepositoryAssociationRequest"}
-	iDescribeRepositoryAssociationResponse  = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "DescribeRepositoryAssociationResponse"}
-	iDisassociateRepositoryRequest          = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "DisassociateRepositoryRequest"}
-	iDisassociateRepositoryResponse         = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "DisassociateRepositoryResponse"}
-	iListCodeReviewsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListCodeReviewsRequest"}
-	iListCodeReviewsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListCodeReviewsResponse"}
-	iListRecommendationFeedbackRequest      = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListRecommendationFeedbackRequest"}
-	iListRecommendationFeedbackResponse     = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListRecommendationFeedbackResponse"}
-	iListRecommendationsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListRecommendationsRequest"}
-	iListRecommendationsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListRecommendationsResponse"}
-	iListRepositoryAssociationsRequest      = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListRepositoryAssociationsRequest"}
-	iListRepositoryAssociationsResponse     = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListRepositoryAssociationsResponse"}
-	iListTagsForResourceRequest             = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse            = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "ListTagsForResourceResponse"}
-	iPutRecommendationFeedbackRequest       = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "PutRecommendationFeedbackRequest"}
-	iPutRecommendationFeedbackResponse      = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "PutRecommendationFeedbackResponse"}
-	iTagResourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "TagResourceRequest"}
-	iTagResourceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "TagResourceResponse"}
-	iUntagResourceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.codegurureviewer", Name: "UntagResourceResponse"}
-	pUnit                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eULMh,
+	ePkRY,
+	e9HlS,
+	e4XEw,
+	ebSXI,
+	eTcZg,
+	eqrDJ,
+	evbQx,
+	eMRc5,
+	e24GV,
+	eM9Sf,
+	erj6a,
+	eTF9d,
+	edZFM,
+	eFjSB,
+	erhKV, exSnA,
+	eFhLE, eWyxJ, eCM85,
+	es6Iy, eROJi,
+	ec9eP,
+	eIXPZ,
+	ehqkc,
+	eqEU7, eCRio, ecnCw,
+	eaOVx,
+	e3N1Y,
+	edzfO,
+	efzqH, eswTK, epY4y,
+	e91wM, e8rjv,
+	eoapa, eiMRy, eubWH, eZDvp, eGCve, ewn2p, eBXah, ec9Kz, eGkEF, e1ecD, e3tij, ennIC, eTI2b, eTrCC, e4dv3, e4Xkw, eejtZ,
+	e8D0V,
+	eSqmA, eIiT9,
+	ekFNs, etQI9, eoMii, eUeDV, eC17T, ejety, eWon6, ecQLS, e3qby, e0kjJ, eFzuz, eQMT7, eJxiV,
+	egP6F, eYGR9, erHY0,
+	eHBvG, eakjs, eDW7K, ehh17,
+	eVqY6,
+	enxig, eRs7s, e2QBn, eU2wk,
+	erXRE, eNc7w,
+	ef4SA,
+	eYdQp, eNT5k, e9DUN,
+	euPT3,
+	eoHr9, e13G7, eR2ei,
+	e4AmB,
+	e05I0,
+	evDVM,
+	efOu3,
+	ew1MU, evx6u,
+	eEwn2, eseSZ, eo1dO, eYHHK, eBDOL,
+	eUNoL, eZWVM,
+	eQFwp, eYLQb, eF8vt,
+	eB9xG,
+	emBU4,
+	eIjEw,
+	eMUMc,
+	eqHyC,
+	eOigd,
+	eXYwW,
+	e2iy7, eGwTp, eaBp7, eBPNr,
+	eo6Az, eUM9H, e1x5O, eMHmb,
+	eLDAO,
+	e1dmE, ezfFf,
+	eEW8R,
+	eoXX2, eXmQ2,
+	e4STZ,
+	eaOyl, eRool,
+	e0gw9, ep6ZW, eyS2F, eZO3w, e1Pjp, e8R2Z,
+	el5Sv, eYdHe,
+	ec7Kc,
+	etGZv, eenGJ, e9i1d,
+	e5dpz, eX9yp,
+	eGMZn, eUQsD, e0jwd, enbfs, eCGVT, eDNrf, eA1rR, eY9KB, eBNbe, eD8Ac, eU7qj, e1whk,
+	ewVjk, e0Zii, eVeSQ, eSCt8, eaeFH, eDR8k, edAM0,
+	eldsv, ecA6n,
+	e2R1j, eTaZR, eSTq7, en4y8,
+	eXqav,
+	eplYx, eWDiW,
+	eRQix, eX8wi,
+	es4Cq, eCaQ4, eiTHK, eAvNa, eNvGn, eWppY, eXrJq, eU4lL, eDG4w,
+	e8hnc, ebXMP, erdN4, e6X7J, eC7EN,
+	e6aFd, eOPAL, esINA,
+	etU7Q, ebYAW, e14US, eP7Q9, eHtsY, eglbg, emc1P, ex0QC, eocWC, eX6Ho, eX2cB, e8jvm, eYVMR,
+	e6vHG, e2FmL, ekUiP, eUrxQ, ekiBy, eTcSm,
+	erv6l, ealER,
+	eSxuF, efKdt,
+	emtRJ, ekbGa, eRrTJ, ecuCx, eflCF, egfN0, eBSCX, eLiFU, elkbE,
+	exDcS, e5Pyz,
+	eOeH5, el1r0,
+	e2AgQ,
+	eq0Uy,
+	e5k0f, ezy9k, edfDu, em0WD, elJJe,
+	evunP, eYgrR,
+	e64TD,
+	e29Gz, eCkoz, er90w, e6jGC, e7H78, ePwWx,
+	eTzsn,
+	emG23,
+	emAu2, e0upN,
+	eoY9E,
+	eFbPL, eEOxK, egIVl,
+	eLABR, e9GlM, e3u0C,
+	e55kp, eF2mS, eTsWp,
+	e9OxQ, eJROj, ew7BW, eFUsB, erLK3, e9wpI,
+	e2Bs5,
+	e5Np4,
+	eQ6EV, e3KGU, eHJcI, ewo4I, eCIaZ, eTbxt,
+	em5Eb,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eCkTb,
+	e9TO3, eIeA7, eKWjr, ee2UM,
+	eOkKV, emGb8,
+	ePtMB,
+	e3d0L, ewfHF, eQxS6,
+	eS4SE,
+	ewP3J, eYXsZ,
+	eOfYK, ed9Ix,
+	ePzsS, eWjRV, e6Ey5, ehlgx,
+	edEhD, ei79Q, etvdl, ey4WV, ehva6,
+	ecIj7, efO0g, el1Xz,
+	eXJU8, e2JCu, eNPt4, eKxU8, elAtk,
+	ev2y3, espbC,
+	eVUho, e2r4f,
+	e1oRm, en5Cv,
+	es6EF, ekRn2, eZ5Pn, endJ2,
+	eHzCQ, e9pAw,
+	e4Uug, esnFr,
+	eV815, eHuFl, epO7v,
+	edWHz, e66nm,
+	eYDh1, eURMz, exrm1,
+	eNzSB, ewHx4, eYpqT, eMBw4, ePvNq, eCbnN, e8Cpr,
+	epHfE, eWnjZ, e147W,
+	eZnWE, eKhA7, ew9iv, ePr9L, ePO74, eBYZW,
+	e8qfF, efVaZ, erJPR,
+	eH7b7, eCS0U, esEA1, eEBnV,
+	end0R, eVYpN, eBMuk,
+	ePkSE, eMqde, eBNKa, eQIVU, eGDMb, eAACl, e0mmN,
+	eWXPs, eD4Pb, e4H2W,
+	ehTxW, er9js,
+	eafXZ, eXaSM,
+	edl3o, eLSLS, eSMBT, eJ3rt,
+	eO51j,
+	eHpCO, eyYnI, eeLaW,
+	euaLD,
+	eHL0K, e0qZ7, eK3Vp,
+	eR4oi smithy.SchemaExtensions
+
+var iULMh = n("AssociateRepository")
+var iPkRY = n("CreateCodeReview")
+var i9HlS = n("DescribeCodeReview")
+var i4XEw = n("DescribeRecommendationFeedback")
+var ibSXI = n("DescribeRepositoryAssociation")
+var iTcZg = n("DisassociateRepository")
+var iqrDJ = n("ListCodeReviews")
+var ivbQx = n("ListRecommendationFeedback")
+var iMRc5 = n("ListRecommendations")
+var i24GV = n("ListRepositoryAssociations")
+var iM9Sf = n("ListTagsForResource")
+var irj6a = n("PutRecommendationFeedback")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iFjSB = n("AWSGuruFrontendService")
+var irhKV = n("AccessDeniedException")
+var iFhLE = n("AnalysisType")
+var is6Iy = n("AnalysisTypes")
+var ic9eP = n("Arn")
+var iIXPZ = n("AssociationArn")
+var ihqkc = n("AssociationId")
+var iqEU7 = n("BranchDiffSourceCodeType")
+var iaOVx = n("BranchName")
+var i3N1Y = n("BuildArtifactsObjectKey")
+var idzfO = n("ClientRequestToken")
+var ifzqH = n("CodeArtifacts")
+var i91wM = n("CodeCommitRepository")
+var ioapa = n("CodeReview")
+var i8D0V = n("CodeReviewName")
+var iSqmA = n("CodeReviewSummaries")
+var ikFNs = n("CodeReviewSummary")
+var igP6F = n("CodeReviewType")
+var iHBvG = n("CommitDiffSourceCodeType")
+var iVqY6 = n("CommitId")
+var inxig = n("ConfigFileState")
+var irXRE = n("ConflictException")
+var if4SA = n("ConnectionArn")
+var iYdQp = n("EncryptionOption")
+var iuPT3 = n("ErrorMessage")
+var ioHr9 = n("EventInfo")
+var i4AmB = n("EventName")
+var i05I0 = n("EventState")
+var ivDVM = n("FilePath")
+var ifOu3 = n("FindingsCount")
+var iw1MU = n("InternalServerException")
+var iEwn2 = n("JobState")
+var iUNoL = n("JobStates")
+var iQFwp = n("KMSKeyDetails")
+var iB9xG = n("KMSKeyId")
+var imBU4 = n("LineNumber")
+var iIjEw = n("LinesOfCodeCount")
+var iMUMc = n("ListCodeReviewsMaxResults")
+var iqHyC = n("ListRecommendationsMaxResults")
+var iOigd = n("LongDescription")
+var iXYwW = n("MaxResults")
+var i2iy7 = n("Metrics")
+var io6Az = n("MetricsSummary")
+var iLDAO = n("Name")
+var i1dmE = n("Names")
+var iEW8R = n("NextToken")
+var ioXX2 = n("NotFoundException")
+var i4STZ = n("Owner")
+var iaOyl = n("Owners")
+var i0gw9 = n("ProviderType")
+var il5Sv = n("ProviderTypes")
+var ic7Kc = n("PullRequestId")
+var itGZv = n("Reaction")
+var i5dpz = n("Reactions")
+var iGMZn = n("RecommendationCategory")
+var iwVjk = n("RecommendationFeedback")
+var ildsv = n("RecommendationFeedbackSummaries")
+var i2R1j = n("RecommendationFeedbackSummary")
+var iXqav = n("RecommendationId")
+var iplYx = n("RecommendationIds")
+var iRQix = n("RecommendationSummaries")
+var is4Cq = n("RecommendationSummary")
+var i8hnc = n("Repository")
+var i6aFd = n("RepositoryAnalysis")
+var itU7Q = n("RepositoryAssociation")
+var i6vHG = n("RepositoryAssociationState")
+var irv6l = n("RepositoryAssociationStates")
+var iSxuF = n("RepositoryAssociationSummaries")
+var imtRJ = n("RepositoryAssociationSummary")
+var ixDcS = n("RepositoryHeadSourceCodeType")
+var iOeH5 = n("RepositoryNames")
+var i2AgQ = n("Requester")
+var iq0Uy = n("RequestId")
+var i5k0f = n("RequestMetadata")
+var ivunP = n("ResourceNotFoundException")
+var i64TD = n("RuleId")
+var i29Gz = n("RuleMetadata")
+var iTzsn = n("RuleName")
+var imG23 = n("RuleTag")
+var imAu2 = n("RuleTags")
+var ioY9E = n("S3BucketName")
+var iFbPL = n("S3BucketRepository")
+var iLABR = n("S3Repository")
+var i55kp = n("S3RepositoryDetails")
+var i9OxQ = n("Severity")
+var i2Bs5 = n("ShortDescription")
+var i5Np4 = n("SourceCodeArtifactsObjectKey")
+var iQ6EV = n("SourceCodeType")
+var im5Eb = n("StateReason")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iCkTb = n("Text")
+var i9TO3 = n("ThirdPartySourceRepository")
+var iOkKV = n("ThrottlingException")
+var iPtMB = n("TimeStamp")
+var i3d0L = n("Type")
+var iS4SE = n("UserId")
+var iwP3J = n("UserIds")
+var iOfYK = n("ValidationException")
+var iPzsS = n("VendorName")
+var idEhD = n("AssociateRepositoryRequest")
+var icIj7 = n("AssociateRepositoryResponse")
+var iXJU8 = n("CreateCodeReviewRequest")
+var iv2y3 = n("CreateCodeReviewResponse")
+var iVUho = n("DescribeCodeReviewRequest")
+var i1oRm = n("DescribeCodeReviewResponse")
+var is6EF = n("DescribeRecommendationFeedbackRequest")
+var iHzCQ = n("DescribeRecommendationFeedbackResponse")
+var i4Uug = n("DescribeRepositoryAssociationRequest")
+var iV815 = n("DescribeRepositoryAssociationResponse")
+var idWHz = n("DisassociateRepositoryRequest")
+var iYDh1 = n("DisassociateRepositoryResponse")
+var iNzSB = n("ListCodeReviewsRequest")
+var ipHfE = n("ListCodeReviewsResponse")
+var iZnWE = n("ListRecommendationFeedbackRequest")
+var i8qfF = n("ListRecommendationFeedbackResponse")
+var iH7b7 = n("ListRecommendationsRequest")
+var ind0R = n("ListRecommendationsResponse")
+var iPkSE = n("ListRepositoryAssociationsRequest")
+var iWXPs = n("ListRepositoryAssociationsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var idl3o = n("PutRecommendationFeedbackRequest")
+var iO51j = n("PutRecommendationFeedbackResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/associations",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/codereviews",
-	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/codereviews/{CodeReviewArn}",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/feedback/{CodeReviewArn}",
+	URI:  "/codereviews/{CodeReviewArn}",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/feedback/{CodeReviewArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/associations/{AssociationArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/associations/{AssociationArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/codereviews",
 	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/feedback/{CodeReviewArn}/RecommendationFeedback",
+	URI:  "/codereviews",
 	Code: 200}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/codereviews/{CodeReviewArn}/Recommendations",
+	URI:  "/feedback/{CodeReviewArn}/RecommendationFeedback",
 	Code: 200}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/associations",
+	URI:  "/codereviews/{CodeReviewArn}/Recommendations",
 	Code: 200}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/associations",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/feedback",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RecommendationId"}}, DirectMask: 0x10}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "UserId"}}, DirectMask: 0x10}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ProviderTypes"}}, DirectMask: 0x10}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "States"}}, DirectMask: 0x10}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RepositoryNames"}}, DirectMask: 0x10}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Type"}}, DirectMask: 0x10}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "UserIds"}}, DirectMask: 0x10}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RecommendationIds"}}, DirectMask: 0x10}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ProviderType"}}, DirectMask: 0x10}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "State"}}, DirectMask: 0x10}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Name"}}, DirectMask: 0x10}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Owner"}}, DirectMask: 0x10}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RecommendationId"}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "UserId"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ProviderTypes"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "States"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RepositoryNames"}}, DirectMask: 0x10}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Type"}}, DirectMask: 0x10}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "UserIds"}}, DirectMask: 0x10}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RecommendationIds"}}, DirectMask: 0x10}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ProviderType"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "State"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Name"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Owner"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAnalysisType = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalysisType_SECURITY, &sAnalysisType_CODE_QUALITY}}
-var m_AnalysisTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_AnalysisTypes_member}}
-var mBranchDiffSourceCodeType = smithy.SchemaMembers{List: []*smithy.Schema{&sBranchDiffSourceCodeType_SourceBranchName, &sBranchDiffSourceCodeType_DestinationBranchName}}
-var mCodeArtifacts = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeArtifacts_SourceCodeArtifactsObjectKey, &sCodeArtifacts_BuildArtifactsObjectKey}}
-var mCodeCommitRepository = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeCommitRepository_Name}}
-var mCodeReview = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeReview_Name, &sCodeReview_CodeReviewArn, &sCodeReview_RepositoryName, &sCodeReview_Owner, &sCodeReview_ProviderType, &sCodeReview_State, &sCodeReview_StateReason, &sCodeReview_CreatedTimeStamp, &sCodeReview_LastUpdatedTimeStamp, &sCodeReview_Type, &sCodeReview_PullRequestId, &sCodeReview_SourceCodeType, &sCodeReview_AssociationArn, &sCodeReview_Metrics, &sCodeReview_AnalysisTypes, &sCodeReview_ConfigFileState}, Hash: &hCodeReview}
-var m_CodeReviewSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_CodeReviewSummaries_member}}
-var mCodeReviewSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeReviewSummary_Name, &sCodeReviewSummary_CodeReviewArn, &sCodeReviewSummary_RepositoryName, &sCodeReviewSummary_Owner, &sCodeReviewSummary_ProviderType, &sCodeReviewSummary_State, &sCodeReviewSummary_CreatedTimeStamp, &sCodeReviewSummary_LastUpdatedTimeStamp, &sCodeReviewSummary_Type, &sCodeReviewSummary_PullRequestId, &sCodeReviewSummary_MetricsSummary, &sCodeReviewSummary_SourceCodeType}, Hash: &hCodeReviewSummary}
-var mCodeReviewType = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeReviewType_RepositoryAnalysis, &sCodeReviewType_AnalysisTypes}}
-var mCommitDiffSourceCodeType = smithy.SchemaMembers{List: []*smithy.Schema{&sCommitDiffSourceCodeType_SourceCommit, &sCommitDiffSourceCodeType_DestinationCommit, &sCommitDiffSourceCodeType_MergeBaseCommit}}
-var mConfigFileState = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigFileState_PRESENT, &sConfigFileState_ABSENT, &sConfigFileState_PRESENT_WITH_ERRORS}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mEncryptionOption = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionOption_AoCmk, &sEncryptionOption_CmCmk}}
-var mEventInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sEventInfo_Name, &sEventInfo_State}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mJobState = smithy.SchemaMembers{List: []*smithy.Schema{&sJobState_COMPLETED, &sJobState_PENDING, &sJobState_FAILED, &sJobState_DELETING}}
-var m_JobStates = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobStates_member}}
-var mKMSKeyDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sKMSKeyDetails_KMSKeyId, &sKMSKeyDetails_EncryptionOption}}
-var mMetrics = smithy.SchemaMembers{List: []*smithy.Schema{&sMetrics_MeteredLinesOfCodeCount, &sMetrics_SuppressedLinesOfCodeCount, &sMetrics_FindingsCount}}
-var mMetricsSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricsSummary_MeteredLinesOfCodeCount, &sMetricsSummary_SuppressedLinesOfCodeCount, &sMetricsSummary_FindingsCount}}
-var m_Names = smithy.SchemaMembers{List: []*smithy.Schema{&s_Names_member}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_Message}}
-var m_Owners = smithy.SchemaMembers{List: []*smithy.Schema{&s_Owners_member}}
-var mProviderType = smithy.SchemaMembers{List: []*smithy.Schema{&sProviderType_CODE_COMMIT, &sProviderType_GIT_HUB, &sProviderType_BITBUCKET, &sProviderType_GIT_HUB_ENTERPRISE_SERVER, &sProviderType_S3_BUCKET}}
-var m_ProviderTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProviderTypes_member}}
-var mReaction = smithy.SchemaMembers{List: []*smithy.Schema{&sReaction_THUMBS_UP, &sReaction_THUMBS_DOWN}}
-var m_Reactions = smithy.SchemaMembers{List: []*smithy.Schema{&s_Reactions_member}}
-var mRecommendationCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationCategory_AWS_BEST_PRACTICES, &sRecommendationCategory_AWS_CLOUDFORMATION_ISSUES, &sRecommendationCategory_DUPLICATE_CODE, &sRecommendationCategory_CODE_MAINTENANCE_ISSUES, &sRecommendationCategory_CONCURRENCY_ISSUES, &sRecommendationCategory_INPUT_VALIDATIONS, &sRecommendationCategory_PYTHON_BEST_PRACTICES, &sRecommendationCategory_JAVA_BEST_PRACTICES, &sRecommendationCategory_RESOURCE_LEAKS, &sRecommendationCategory_SECURITY_ISSUES, &sRecommendationCategory_CODE_INCONSISTENCIES}, Hash: &hRecommendationCategory}
-var mRecommendationFeedback = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationFeedback_CodeReviewArn, &sRecommendationFeedback_RecommendationId, &sRecommendationFeedback_Reactions, &sRecommendationFeedback_UserId, &sRecommendationFeedback_CreatedTimeStamp, &sRecommendationFeedback_LastUpdatedTimeStamp}}
-var m_RecommendationFeedbackSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationFeedbackSummaries_member}}
-var mRecommendationFeedbackSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationFeedbackSummary_RecommendationId, &sRecommendationFeedbackSummary_Reactions, &sRecommendationFeedbackSummary_UserId}}
-var m_RecommendationIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationIds_member}}
-var m_RecommendationSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationSummaries_member}}
-var mRecommendationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationSummary_FilePath, &sRecommendationSummary_RecommendationId, &sRecommendationSummary_StartLine, &sRecommendationSummary_EndLine, &sRecommendationSummary_Description, &sRecommendationSummary_RecommendationCategory, &sRecommendationSummary_RuleMetadata, &sRecommendationSummary_Severity}}
-var mRepository = smithy.SchemaMembers{List: []*smithy.Schema{&sRepository_CodeCommit, &sRepository_Bitbucket, &sRepository_GitHubEnterpriseServer, &sRepository_S3Bucket}}
-var mRepositoryAnalysis = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryAnalysis_RepositoryHead, &sRepositoryAnalysis_SourceCodeType}}
-var mRepositoryAssociation = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryAssociation_AssociationId, &sRepositoryAssociation_AssociationArn, &sRepositoryAssociation_ConnectionArn, &sRepositoryAssociation_Name, &sRepositoryAssociation_Owner, &sRepositoryAssociation_ProviderType, &sRepositoryAssociation_State, &sRepositoryAssociation_StateReason, &sRepositoryAssociation_LastUpdatedTimeStamp, &sRepositoryAssociation_CreatedTimeStamp, &sRepositoryAssociation_KMSKeyDetails, &sRepositoryAssociation_S3RepositoryDetails}, Hash: &hRepositoryAssociation}
-var mRepositoryAssociationState = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryAssociationState_ASSOCIATED, &sRepositoryAssociationState_ASSOCIATING, &sRepositoryAssociationState_FAILED, &sRepositoryAssociationState_DISASSOCIATING, &sRepositoryAssociationState_DISASSOCIATED}}
-var m_RepositoryAssociationStates = smithy.SchemaMembers{List: []*smithy.Schema{&s_RepositoryAssociationStates_member}}
-var m_RepositoryAssociationSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_RepositoryAssociationSummaries_member}}
-var mRepositoryAssociationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryAssociationSummary_AssociationArn, &sRepositoryAssociationSummary_ConnectionArn, &sRepositoryAssociationSummary_LastUpdatedTimeStamp, &sRepositoryAssociationSummary_AssociationId, &sRepositoryAssociationSummary_Name, &sRepositoryAssociationSummary_Owner, &sRepositoryAssociationSummary_ProviderType, &sRepositoryAssociationSummary_State}}
-var mRepositoryHeadSourceCodeType = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryHeadSourceCodeType_BranchName}}
-var m_RepositoryNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_RepositoryNames_member}}
-var mRequestMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestMetadata_RequestId, &sRequestMetadata_Requester, &sRequestMetadata_EventInfo, &sRequestMetadata_VendorName}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mRuleMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleMetadata_RuleId, &sRuleMetadata_RuleName, &sRuleMetadata_ShortDescription, &sRuleMetadata_LongDescription, &sRuleMetadata_RuleTags}}
-var m_RuleTags = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleTags_member}}
-var mS3BucketRepository = smithy.SchemaMembers{List: []*smithy.Schema{&sS3BucketRepository_Name, &sS3BucketRepository_Details}}
-var mS3Repository = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Repository_Name, &sS3Repository_BucketName}}
-var mS3RepositoryDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sS3RepositoryDetails_BucketName, &sS3RepositoryDetails_CodeArtifacts}}
-var mSeverity = smithy.SchemaMembers{List: []*smithy.Schema{&sSeverity_INFO, &sSeverity_LOW, &sSeverity_MEDIUM, &sSeverity_HIGH, &sSeverity_CRITICAL}}
-var mSourceCodeType = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceCodeType_CommitDiff, &sSourceCodeType_RepositoryHead, &sSourceCodeType_BranchDiff, &sSourceCodeType_S3BucketRepository, &sSourceCodeType_RequestMetadata}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThirdPartySourceRepository = smithy.SchemaMembers{List: []*smithy.Schema{&sThirdPartySourceRepository_Name, &sThirdPartySourceRepository_ConnectionArn, &sThirdPartySourceRepository_Owner}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mType = smithy.SchemaMembers{List: []*smithy.Schema{&sType_PULL_REQUEST, &sType_REPOSITORY_ANALYSIS}}
-var m_UserIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserIds_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mVendorName = smithy.SchemaMembers{List: []*smithy.Schema{&sVendorName_GITHUB, &sVendorName_GITLAB, &sVendorName_NATIVE_S3}}
-var mAssociateRepositoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateRepositoryRequest_Repository, &sAssociateRepositoryRequest_ClientRequestToken, &sAssociateRepositoryRequest_Tags, &sAssociateRepositoryRequest_KMSKeyDetails}}
-var mAssociateRepositoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateRepositoryResponse_RepositoryAssociation, &sAssociateRepositoryResponse_Tags}}
-var mCreateCodeReviewRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCodeReviewRequest_Name, &sCreateCodeReviewRequest_RepositoryAssociationArn, &sCreateCodeReviewRequest_Type, &sCreateCodeReviewRequest_ClientRequestToken}}
-var mCreateCodeReviewResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCodeReviewResponse_CodeReview}}
-var mDescribeCodeReviewRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCodeReviewRequest_CodeReviewArn}}
-var mDescribeCodeReviewResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCodeReviewResponse_CodeReview}}
-var mDescribeRecommendationFeedbackRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRecommendationFeedbackRequest_CodeReviewArn, &sDescribeRecommendationFeedbackRequest_RecommendationId, &sDescribeRecommendationFeedbackRequest_UserId}}
-var mDescribeRecommendationFeedbackResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRecommendationFeedbackResponse_RecommendationFeedback}}
-var mDescribeRepositoryAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRepositoryAssociationRequest_AssociationArn}}
-var mDescribeRepositoryAssociationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRepositoryAssociationResponse_RepositoryAssociation, &sDescribeRepositoryAssociationResponse_Tags}}
-var mDisassociateRepositoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateRepositoryRequest_AssociationArn}}
-var mDisassociateRepositoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateRepositoryResponse_RepositoryAssociation, &sDisassociateRepositoryResponse_Tags}}
-var mListCodeReviewsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCodeReviewsRequest_ProviderTypes, &sListCodeReviewsRequest_States, &sListCodeReviewsRequest_RepositoryNames, &sListCodeReviewsRequest_Type, &sListCodeReviewsRequest_MaxResults, &sListCodeReviewsRequest_NextToken}}
-var mListCodeReviewsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCodeReviewsResponse_CodeReviewSummaries, &sListCodeReviewsResponse_NextToken}}
-var mListRecommendationFeedbackRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationFeedbackRequest_NextToken, &sListRecommendationFeedbackRequest_MaxResults, &sListRecommendationFeedbackRequest_CodeReviewArn, &sListRecommendationFeedbackRequest_UserIds, &sListRecommendationFeedbackRequest_RecommendationIds}}
-var mListRecommendationFeedbackResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationFeedbackResponse_RecommendationFeedbackSummaries, &sListRecommendationFeedbackResponse_NextToken}}
-var mListRecommendationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationsRequest_NextToken, &sListRecommendationsRequest_MaxResults, &sListRecommendationsRequest_CodeReviewArn}}
-var mListRecommendationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationsResponse_RecommendationSummaries, &sListRecommendationsResponse_NextToken}}
-var mListRepositoryAssociationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRepositoryAssociationsRequest_ProviderTypes, &sListRepositoryAssociationsRequest_States, &sListRepositoryAssociationsRequest_Names, &sListRepositoryAssociationsRequest_Owners, &sListRepositoryAssociationsRequest_MaxResults, &sListRepositoryAssociationsRequest_NextToken}}
-var mListRepositoryAssociationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRepositoryAssociationsResponse_RepositoryAssociationSummaries, &sListRepositoryAssociationsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mPutRecommendationFeedbackRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRecommendationFeedbackRequest_CodeReviewArn, &sPutRecommendationFeedbackRequest_RecommendationId, &sPutRecommendationFeedbackRequest_Reactions}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_TagKeys}}
+var mrhKV = l(&sxSnA)
+var mFhLE = l(&sWyxJ, &sCM85)
+var ms6Iy = l(&sROJi)
+var mqEU7 = l(&sCRio, &scnCw)
+var mfzqH = l(&sswTK, &spY4y)
+var m91wM = l(&s8rjv)
+var moapa = lh(&hoapa, &siMRy, &subWH, &sZDvp, &sGCve, &swn2p, &sBXah, &sc9Kz, &sGkEF, &s1ecD, &s3tij, &snnIC, &sTI2b, &sTrCC, &s4dv3, &s4Xkw, &sejtZ)
+var mSqmA = l(&sIiT9)
+var mkFNs = lh(&hkFNs, &stQI9, &soMii, &sUeDV, &sC17T, &sjety, &sWon6, &scQLS, &s3qby, &s0kjJ, &sFzuz, &sQMT7, &sJxiV)
+var mgP6F = l(&sYGR9, &srHY0)
+var mHBvG = l(&sakjs, &sDW7K, &shh17)
+var mnxig = l(&sRs7s, &s2QBn, &sU2wk)
+var mrXRE = l(&sNc7w)
+var mYdQp = l(&sNT5k, &s9DUN)
+var moHr9 = l(&s13G7, &sR2ei)
+var mw1MU = l(&svx6u)
+var mEwn2 = l(&sseSZ, &so1dO, &sYHHK, &sBDOL)
+var mUNoL = l(&sZWVM)
+var mQFwp = l(&sYLQb, &sF8vt)
+var m2iy7 = l(&sGwTp, &saBp7, &sBPNr)
+var mo6Az = l(&sUM9H, &s1x5O, &sMHmb)
+var m1dmE = l(&szfFf)
+var moXX2 = l(&sXmQ2)
+var maOyl = l(&sRool)
+var m0gw9 = l(&sp6ZW, &syS2F, &sZO3w, &s1Pjp, &s8R2Z)
+var ml5Sv = l(&sYdHe)
+var mtGZv = l(&senGJ, &s9i1d)
+var m5dpz = l(&sX9yp)
+var mGMZn = lh(&hGMZn, &sUQsD, &s0jwd, &snbfs, &sCGVT, &sDNrf, &sA1rR, &sY9KB, &sBNbe, &sD8Ac, &sU7qj, &s1whk)
+var mwVjk = l(&s0Zii, &sVeSQ, &sSCt8, &saeFH, &sDR8k, &sdAM0)
+var mldsv = l(&scA6n)
+var m2R1j = l(&sTaZR, &sSTq7, &sn4y8)
+var mplYx = l(&sWDiW)
+var mRQix = l(&sX8wi)
+var ms4Cq = l(&sCaQ4, &siTHK, &sAvNa, &sNvGn, &sWppY, &sXrJq, &sU4lL, &sDG4w)
+var m8hnc = l(&sbXMP, &srdN4, &s6X7J, &sC7EN)
+var m6aFd = l(&sOPAL, &ssINA)
+var mtU7Q = lh(&htU7Q, &sbYAW, &s14US, &sP7Q9, &sHtsY, &sglbg, &smc1P, &sx0QC, &socWC, &sX6Ho, &sX2cB, &s8jvm, &sYVMR)
+var m6vHG = l(&s2FmL, &skUiP, &sUrxQ, &skiBy, &sTcSm)
+var mrv6l = l(&salER)
+var mSxuF = l(&sfKdt)
+var mmtRJ = l(&skbGa, &sRrTJ, &scuCx, &sflCF, &sgfN0, &sBSCX, &sLiFU, &slkbE)
+var mxDcS = l(&s5Pyz)
+var mOeH5 = l(&sl1r0)
+var m5k0f = l(&szy9k, &sdfDu, &sm0WD, &slJJe)
+var mvunP = l(&sYgrR)
+var m29Gz = l(&sCkoz, &sr90w, &s6jGC, &s7H78, &sPwWx)
+var mmAu2 = l(&s0upN)
+var mFbPL = l(&sEOxK, &sgIVl)
+var mLABR = l(&s9GlM, &s3u0C)
+var m55kp = l(&sF2mS, &sTsWp)
+var m9OxQ = l(&sJROj, &sw7BW, &sFUsB, &srLK3, &s9wpI)
+var mQ6EV = l(&s3KGU, &sHJcI, &swo4I, &sCIaZ, &sTbxt)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var m9TO3 = l(&sIeA7, &sKWjr, &se2UM)
+var mOkKV = l(&smGb8)
+var m3d0L = l(&swfHF, &sQxS6)
+var mwP3J = l(&sYXsZ)
+var mOfYK = l(&sd9Ix)
+var mPzsS = l(&sWjRV, &s6Ey5, &shlgx)
+var mdEhD = l(&si79Q, &stvdl, &sy4WV, &shva6)
+var mcIj7 = l(&sfO0g, &sl1Xz)
+var mXJU8 = l(&s2JCu, &sNPt4, &sKxU8, &slAtk)
+var mv2y3 = l(&sspbC)
+var mVUho = l(&s2r4f)
+var m1oRm = l(&sn5Cv)
+var ms6EF = l(&skRn2, &sZ5Pn, &sndJ2)
+var mHzCQ = l(&s9pAw)
+var m4Uug = l(&ssnFr)
+var mV815 = l(&sHuFl, &spO7v)
+var mdWHz = l(&s66nm)
+var mYDh1 = l(&sURMz, &sxrm1)
+var mNzSB = l(&swHx4, &sYpqT, &sMBw4, &sPvNq, &sCbnN, &s8Cpr)
+var mpHfE = l(&sWnjZ, &s147W)
+var mZnWE = l(&sKhA7, &sw9iv, &sPr9L, &sPO74, &sBYZW)
+var m8qfF = l(&sfVaZ, &srJPR)
+var mH7b7 = l(&sCS0U, &ssEA1, &sEBnV)
+var mnd0R = l(&sVYpN, &sBMuk)
+var mPkSE = l(&sMqde, &sBNKa, &sQIVU, &sGDMb, &sAACl, &s0mmN)
+var mWXPs = l(&sD4Pb, &s4H2W)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sXaSM)
+var mdl3o = l(&sLSLS, &sSMBT, &sJ3rt)
+var mHpCO = l(&syYnI, &seLaW)
+var mHL0K = l(&s0qZ7, &sK3Vp)
 
-var hCodeReview = smithy.MemberHash{Seed: 37, Slots: []uint16{
+var hoapa = smithy.MemberHash{Seed: 37, Slots: []uint16{
 	7, 5, 9, 0, 0, 4, 6, 11, 0, 0, 2, 13, 15, 0, 8, 0, 1, 16, 0, 0, 10, 0, 14, 0,
 	0, 3, 0, 0, 0, 12, 0, 0,
 }}
-var hCodeReviewSummary = smithy.MemberHash{Seed: 15, Slots: []uint16{
+var hkFNs = smithy.MemberHash{Seed: 15, Slots: []uint16{
 	0, 1, 2, 0, 3, 0, 0, 12, 0, 8, 4, 0, 0, 0, 10, 11, 9, 0, 0, 0, 0, 0, 0, 6,
 	0, 5, 0, 0, 0, 0, 0, 7,
 }}
-var hRecommendationCategory = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hGMZn = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 3, 7, 9, 0, 1, 4, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 8, 10, 0,
 	5, 0, 0, 6, 0, 0, 2, 0,
 }}
-var hRepositoryAssociation = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var htU7Q = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 10, 0, 0, 2, 0, 0, 0, 1, 0, 8, 11, 4, 0, 9, 0, 5, 0, 0, 0, 6, 12,
 	0, 0, 0, 0, 0, 3, 7, 0,
 }}
 
-var sAssociateRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateRepository, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssociateRepository})
-var sCreateCodeReview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCodeReview, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateCodeReview})
-var sDescribeCodeReview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCodeReview, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCodeReview})
-var sDescribeRecommendationFeedback = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecommendationFeedback, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRecommendationFeedback})
-var sDescribeRepositoryAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRepositoryAssociation, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRepositoryAssociation})
-var sDisassociateRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateRepository, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateRepository})
-var sListCodeReviews = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCodeReviews, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListCodeReviews})
-var sListRecommendationFeedback = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationFeedback, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListRecommendationFeedback})
-var sListRecommendations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendations, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListRecommendations})
-var sListRepositoryAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRepositoryAssociations, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListRepositoryAssociations})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutRecommendationFeedback = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRecommendationFeedback, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &ePutRecommendationFeedback})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_AWSGuruFrontendService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSGuruFrontendService, Type: smithy.ShapeTypeService, Ext: &e_AWSGuruFrontendService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAnalysisType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalysisType, Members: &mAnalysisType, Type: smithy.ShapeTypeEnum, Ext: &eAnalysisType})
-var sAnalysisType_SECURITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisType_SECURITY})
-var sAnalysisType_CODE_QUALITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CODE_QUALITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalysisType_CODE_QUALITY})
-var s_AnalysisTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnalysisTypes, Members: &m_AnalysisTypes, Type: smithy.ShapeTypeList, Ext: &e_AnalysisTypes})
-var s_AnalysisTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAnalysisType, Members: &mAnalysisType, Type: smithy.ShapeTypeEnum, Ext: &e_AnalysisTypes_member})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_AssociationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociationArn, Type: smithy.ShapeTypeString, Ext: &e_AssociationArn})
-var s_AssociationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociationId, Type: smithy.ShapeTypeString, Ext: &e_AssociationId})
-var sBranchDiffSourceCodeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBranchDiffSourceCodeType, Members: &mBranchDiffSourceCodeType, Type: smithy.ShapeTypeStructure, Ext: &eBranchDiffSourceCodeType})
-var sBranchDiffSourceCodeType_SourceBranchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceBranchName", ID: &i_BranchName, Type: smithy.ShapeTypeString, Ext: &eBranchDiffSourceCodeType_SourceBranchName})
-var sBranchDiffSourceCodeType_DestinationBranchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationBranchName", ID: &i_BranchName, Type: smithy.ShapeTypeString, Ext: &eBranchDiffSourceCodeType_DestinationBranchName})
-var s_BranchName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BranchName, Type: smithy.ShapeTypeString, Ext: &e_BranchName})
-var s_BuildArtifactsObjectKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuildArtifactsObjectKey, Type: smithy.ShapeTypeString, Ext: &e_BuildArtifactsObjectKey})
-var s_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &e_ClientRequestToken})
-var sCodeArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeArtifacts, Members: &mCodeArtifacts, Type: smithy.ShapeTypeStructure, Ext: &eCodeArtifacts})
-var sCodeArtifacts_SourceCodeArtifactsObjectKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceCodeArtifactsObjectKey", ID: &i_SourceCodeArtifactsObjectKey, Type: smithy.ShapeTypeString, Ext: &eCodeArtifacts_SourceCodeArtifactsObjectKey})
-var sCodeArtifacts_BuildArtifactsObjectKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BuildArtifactsObjectKey", ID: &i_BuildArtifactsObjectKey, Type: smithy.ShapeTypeString, Ext: &eCodeArtifacts_BuildArtifactsObjectKey})
-var sCodeCommitRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeCommitRepository, Members: &mCodeCommitRepository, Type: smithy.ShapeTypeStructure, Ext: &eCodeCommitRepository})
-var sCodeCommitRepository_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCodeCommitRepository_Name})
-var sCodeReview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeReview, Members: &mCodeReview, Type: smithy.ShapeTypeStructure, Ext: &eCodeReview})
-var sCodeReview_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCodeReview_Name})
-var sCodeReview_CodeReviewArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeReviewArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCodeReview_CodeReviewArn})
-var sCodeReview_RepositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RepositoryName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCodeReview_RepositoryName})
-var sCodeReview_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i_Owner, Type: smithy.ShapeTypeString, Ext: &eCodeReview_Owner})
-var sCodeReview_ProviderType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderType", ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &eCodeReview_ProviderType})
-var sCodeReview_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iJobState, Members: &mJobState, Type: smithy.ShapeTypeEnum, Ext: &eCodeReview_State})
-var sCodeReview_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &i_StateReason, Type: smithy.ShapeTypeString, Ext: &eCodeReview_StateReason})
-var sCodeReview_CreatedTimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimeStamp", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCodeReview_CreatedTimeStamp})
-var sCodeReview_LastUpdatedTimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTimeStamp", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCodeReview_LastUpdatedTimeStamp})
-var sCodeReview_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iType, Members: &mType, Type: smithy.ShapeTypeEnum, Ext: &eCodeReview_Type})
-var sCodeReview_PullRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PullRequestId", ID: &i_PullRequestId, Type: smithy.ShapeTypeString, Ext: &eCodeReview_PullRequestId})
-var sCodeReview_SourceCodeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceCodeType", ID: &iSourceCodeType, Members: &mSourceCodeType, Type: smithy.ShapeTypeStructure, Ext: &eCodeReview_SourceCodeType})
-var sCodeReview_AssociationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociationArn", ID: &i_AssociationArn, Type: smithy.ShapeTypeString, Ext: &eCodeReview_AssociationArn})
-var sCodeReview_Metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metrics", ID: &iMetrics, Members: &mMetrics, Type: smithy.ShapeTypeStructure, Ext: &eCodeReview_Metrics})
-var sCodeReview_AnalysisTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalysisTypes", ID: &i_AnalysisTypes, Members: &m_AnalysisTypes, Type: smithy.ShapeTypeList, Ext: &eCodeReview_AnalysisTypes})
-var sCodeReview_ConfigFileState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigFileState", ID: &iConfigFileState, Members: &mConfigFileState, Type: smithy.ShapeTypeEnum, Ext: &eCodeReview_ConfigFileState})
-var s_CodeReviewName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodeReviewName, Type: smithy.ShapeTypeString, Ext: &e_CodeReviewName})
-var s_CodeReviewSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodeReviewSummaries, Members: &m_CodeReviewSummaries, Type: smithy.ShapeTypeList, Ext: &e_CodeReviewSummaries})
-var s_CodeReviewSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCodeReviewSummary, Members: &mCodeReviewSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CodeReviewSummaries_member})
-var sCodeReviewSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeReviewSummary, Members: &mCodeReviewSummary, Type: smithy.ShapeTypeStructure, Ext: &eCodeReviewSummary})
-var sCodeReviewSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCodeReviewSummary_Name})
-var sCodeReviewSummary_CodeReviewArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeReviewArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCodeReviewSummary_CodeReviewArn})
-var sCodeReviewSummary_RepositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RepositoryName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCodeReviewSummary_RepositoryName})
-var sCodeReviewSummary_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i_Owner, Type: smithy.ShapeTypeString, Ext: &eCodeReviewSummary_Owner})
-var sCodeReviewSummary_ProviderType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderType", ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &eCodeReviewSummary_ProviderType})
-var sCodeReviewSummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iJobState, Members: &mJobState, Type: smithy.ShapeTypeEnum, Ext: &eCodeReviewSummary_State})
-var sCodeReviewSummary_CreatedTimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimeStamp", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCodeReviewSummary_CreatedTimeStamp})
-var sCodeReviewSummary_LastUpdatedTimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTimeStamp", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCodeReviewSummary_LastUpdatedTimeStamp})
-var sCodeReviewSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iType, Members: &mType, Type: smithy.ShapeTypeEnum, Ext: &eCodeReviewSummary_Type})
-var sCodeReviewSummary_PullRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PullRequestId", ID: &i_PullRequestId, Type: smithy.ShapeTypeString, Ext: &eCodeReviewSummary_PullRequestId})
-var sCodeReviewSummary_MetricsSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricsSummary", ID: &iMetricsSummary, Members: &mMetricsSummary, Type: smithy.ShapeTypeStructure, Ext: &eCodeReviewSummary_MetricsSummary})
-var sCodeReviewSummary_SourceCodeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceCodeType", ID: &iSourceCodeType, Members: &mSourceCodeType, Type: smithy.ShapeTypeStructure, Ext: &eCodeReviewSummary_SourceCodeType})
-var sCodeReviewType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeReviewType, Members: &mCodeReviewType, Type: smithy.ShapeTypeStructure, Ext: &eCodeReviewType})
-var sCodeReviewType_RepositoryAnalysis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RepositoryAnalysis", ID: &iRepositoryAnalysis, Members: &mRepositoryAnalysis, Type: smithy.ShapeTypeStructure, Ext: &eCodeReviewType_RepositoryAnalysis})
-var sCodeReviewType_AnalysisTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalysisTypes", ID: &i_AnalysisTypes, Members: &m_AnalysisTypes, Type: smithy.ShapeTypeList, Ext: &eCodeReviewType_AnalysisTypes})
-var sCommitDiffSourceCodeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommitDiffSourceCodeType, Members: &mCommitDiffSourceCodeType, Type: smithy.ShapeTypeStructure, Ext: &eCommitDiffSourceCodeType})
-var sCommitDiffSourceCodeType_SourceCommit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceCommit", ID: &i_CommitId, Type: smithy.ShapeTypeString, Ext: &eCommitDiffSourceCodeType_SourceCommit})
-var sCommitDiffSourceCodeType_DestinationCommit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationCommit", ID: &i_CommitId, Type: smithy.ShapeTypeString, Ext: &eCommitDiffSourceCodeType_DestinationCommit})
-var sCommitDiffSourceCodeType_MergeBaseCommit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MergeBaseCommit", ID: &i_CommitId, Type: smithy.ShapeTypeString, Ext: &eCommitDiffSourceCodeType_MergeBaseCommit})
-var s_CommitId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommitId, Type: smithy.ShapeTypeString, Ext: &e_CommitId})
-var sConfigFileState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigFileState, Members: &mConfigFileState, Type: smithy.ShapeTypeEnum, Ext: &eConfigFileState})
-var sConfigFileState_PRESENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigFileState_PRESENT})
-var sConfigFileState_ABSENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ABSENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigFileState_ABSENT})
-var sConfigFileState_PRESENT_WITH_ERRORS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESENT_WITH_ERRORS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigFileState_PRESENT_WITH_ERRORS})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_ConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectionArn, Type: smithy.ShapeTypeString, Ext: &e_ConnectionArn})
-var sEncryptionOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionOption, Members: &mEncryptionOption, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionOption})
-var sEncryptionOption_AoCmk = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AoCmk", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionOption_AoCmk})
-var sEncryptionOption_CmCmk = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmCmk", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionOption_CmCmk})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sEventInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventInfo, Members: &mEventInfo, Type: smithy.ShapeTypeStructure, Ext: &eEventInfo})
-var sEventInfo_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EventName, Type: smithy.ShapeTypeString, Ext: &eEventInfo_Name})
-var sEventInfo_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_EventState, Type: smithy.ShapeTypeString, Ext: &eEventInfo_State})
-var s_EventName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventName, Type: smithy.ShapeTypeString, Ext: &e_EventName})
-var s_EventState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventState, Type: smithy.ShapeTypeString, Ext: &e_EventState})
-var s_FilePath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilePath, Type: smithy.ShapeTypeString, Ext: &e_FilePath})
-var s_FindingsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingsCount, Type: smithy.ShapeTypeLong, Ext: &e_FindingsCount})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sJobState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobState, Members: &mJobState, Type: smithy.ShapeTypeEnum, Ext: &eJobState})
-var sJobState_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobState_COMPLETED})
-var sJobState_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobState_PENDING})
-var sJobState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobState_FAILED})
-var sJobState_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobState_DELETING})
-var s_JobStates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobStates, Members: &m_JobStates, Type: smithy.ShapeTypeList, Ext: &e_JobStates})
-var s_JobStates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobState, Members: &mJobState, Type: smithy.ShapeTypeEnum, Ext: &e_JobStates_member})
-var sKMSKeyDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKMSKeyDetails, Members: &mKMSKeyDetails, Type: smithy.ShapeTypeStructure, Ext: &eKMSKeyDetails})
-var sKMSKeyDetails_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eKMSKeyDetails_KMSKeyId})
-var sKMSKeyDetails_EncryptionOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionOption", ID: &iEncryptionOption, Members: &mEncryptionOption, Type: smithy.ShapeTypeEnum, Ext: &eKMSKeyDetails_EncryptionOption})
-var s_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &e_KMSKeyId})
-var s_LineNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LineNumber, Type: smithy.ShapeTypeInteger, Ext: &e_LineNumber})
-var s_LinesOfCodeCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinesOfCodeCount, Type: smithy.ShapeTypeLong, Ext: &e_LinesOfCodeCount})
-var s_ListCodeReviewsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListCodeReviewsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListCodeReviewsMaxResults})
-var s_ListRecommendationsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListRecommendationsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListRecommendationsMaxResults})
-var s_LongDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LongDescription, Type: smithy.ShapeTypeString, Ext: &e_LongDescription})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetrics, Members: &mMetrics, Type: smithy.ShapeTypeStructure, Ext: &eMetrics})
-var sMetrics_MeteredLinesOfCodeCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MeteredLinesOfCodeCount", ID: &i_LinesOfCodeCount, Type: smithy.ShapeTypeLong, Ext: &eMetrics_MeteredLinesOfCodeCount})
-var sMetrics_SuppressedLinesOfCodeCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SuppressedLinesOfCodeCount", ID: &i_LinesOfCodeCount, Type: smithy.ShapeTypeLong, Ext: &eMetrics_SuppressedLinesOfCodeCount})
-var sMetrics_FindingsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FindingsCount", ID: &i_FindingsCount, Type: smithy.ShapeTypeLong, Ext: &eMetrics_FindingsCount})
-var sMetricsSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricsSummary, Members: &mMetricsSummary, Type: smithy.ShapeTypeStructure, Ext: &eMetricsSummary})
-var sMetricsSummary_MeteredLinesOfCodeCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MeteredLinesOfCodeCount", ID: &i_LinesOfCodeCount, Type: smithy.ShapeTypeLong, Ext: &eMetricsSummary_MeteredLinesOfCodeCount})
-var sMetricsSummary_SuppressedLinesOfCodeCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SuppressedLinesOfCodeCount", ID: &i_LinesOfCodeCount, Type: smithy.ShapeTypeLong, Ext: &eMetricsSummary_SuppressedLinesOfCodeCount})
-var sMetricsSummary_FindingsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FindingsCount", ID: &i_FindingsCount, Type: smithy.ShapeTypeLong, Ext: &eMetricsSummary_FindingsCount})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var s_Names = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Names, Members: &m_Names, Type: smithy.ShapeTypeList, Ext: &e_Names})
-var s_Names_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Names_member})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_Message})
-var s_Owner = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Owner, Type: smithy.ShapeTypeString, Ext: &e_Owner})
-var s_Owners = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Owners, Members: &m_Owners, Type: smithy.ShapeTypeList, Ext: &e_Owners})
-var s_Owners_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Owner, Type: smithy.ShapeTypeString, Ext: &e_Owners_member})
-var sProviderType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &eProviderType})
-var sProviderType_CODE_COMMIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CODE_COMMIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderType_CODE_COMMIT})
-var sProviderType_GIT_HUB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GIT_HUB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderType_GIT_HUB})
-var sProviderType_BITBUCKET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BITBUCKET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderType_BITBUCKET})
-var sProviderType_GIT_HUB_ENTERPRISE_SERVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GIT_HUB_ENTERPRISE_SERVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderType_GIT_HUB_ENTERPRISE_SERVER})
-var sProviderType_S3_BUCKET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3_BUCKET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderType_S3_BUCKET})
-var s_ProviderTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProviderTypes, Members: &m_ProviderTypes, Type: smithy.ShapeTypeList, Ext: &e_ProviderTypes})
-var s_ProviderTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &e_ProviderTypes_member})
-var s_PullRequestId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PullRequestId, Type: smithy.ShapeTypeString, Ext: &e_PullRequestId})
-var sReaction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReaction, Members: &mReaction, Type: smithy.ShapeTypeEnum, Ext: &eReaction})
-var sReaction_THUMBS_UP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THUMBS_UP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReaction_THUMBS_UP})
-var sReaction_THUMBS_DOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THUMBS_DOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReaction_THUMBS_DOWN})
-var s_Reactions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Reactions, Members: &m_Reactions, Type: smithy.ShapeTypeList, Ext: &e_Reactions})
-var s_Reactions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReaction, Members: &mReaction, Type: smithy.ShapeTypeEnum, Ext: &e_Reactions_member})
-var sRecommendationCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationCategory, Members: &mRecommendationCategory, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationCategory})
-var sRecommendationCategory_AWS_BEST_PRACTICES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_BEST_PRACTICES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationCategory_AWS_BEST_PRACTICES})
-var sRecommendationCategory_AWS_CLOUDFORMATION_ISSUES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_CLOUDFORMATION_ISSUES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationCategory_AWS_CLOUDFORMATION_ISSUES})
-var sRecommendationCategory_DUPLICATE_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUPLICATE_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationCategory_DUPLICATE_CODE})
-var sRecommendationCategory_CODE_MAINTENANCE_ISSUES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CODE_MAINTENANCE_ISSUES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationCategory_CODE_MAINTENANCE_ISSUES})
-var sRecommendationCategory_CONCURRENCY_ISSUES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONCURRENCY_ISSUES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationCategory_CONCURRENCY_ISSUES})
-var sRecommendationCategory_INPUT_VALIDATIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INPUT_VALIDATIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationCategory_INPUT_VALIDATIONS})
-var sRecommendationCategory_PYTHON_BEST_PRACTICES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PYTHON_BEST_PRACTICES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationCategory_PYTHON_BEST_PRACTICES})
-var sRecommendationCategory_JAVA_BEST_PRACTICES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JAVA_BEST_PRACTICES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationCategory_JAVA_BEST_PRACTICES})
-var sRecommendationCategory_RESOURCE_LEAKS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_LEAKS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationCategory_RESOURCE_LEAKS})
-var sRecommendationCategory_SECURITY_ISSUES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITY_ISSUES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationCategory_SECURITY_ISSUES})
-var sRecommendationCategory_CODE_INCONSISTENCIES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CODE_INCONSISTENCIES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationCategory_CODE_INCONSISTENCIES})
-var sRecommendationFeedback = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationFeedback, Members: &mRecommendationFeedback, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationFeedback})
-var sRecommendationFeedback_CodeReviewArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeReviewArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRecommendationFeedback_CodeReviewArn})
-var sRecommendationFeedback_RecommendationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecommendationId", ID: &i_RecommendationId, Type: smithy.ShapeTypeString, Ext: &eRecommendationFeedback_RecommendationId})
-var sRecommendationFeedback_Reactions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reactions", ID: &i_Reactions, Members: &m_Reactions, Type: smithy.ShapeTypeList, Ext: &eRecommendationFeedback_Reactions})
-var sRecommendationFeedback_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &eRecommendationFeedback_UserId})
-var sRecommendationFeedback_CreatedTimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimeStamp", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommendationFeedback_CreatedTimeStamp})
-var sRecommendationFeedback_LastUpdatedTimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTimeStamp", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommendationFeedback_LastUpdatedTimeStamp})
-var s_RecommendationFeedbackSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationFeedbackSummaries, Members: &m_RecommendationFeedbackSummaries, Type: smithy.ShapeTypeList, Ext: &e_RecommendationFeedbackSummaries})
-var s_RecommendationFeedbackSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendationFeedbackSummary, Members: &mRecommendationFeedbackSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendationFeedbackSummaries_member})
-var sRecommendationFeedbackSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationFeedbackSummary, Members: &mRecommendationFeedbackSummary, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationFeedbackSummary})
-var sRecommendationFeedbackSummary_RecommendationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecommendationId", ID: &i_RecommendationId, Type: smithy.ShapeTypeString, Ext: &eRecommendationFeedbackSummary_RecommendationId})
-var sRecommendationFeedbackSummary_Reactions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reactions", ID: &i_Reactions, Members: &m_Reactions, Type: smithy.ShapeTypeList, Ext: &eRecommendationFeedbackSummary_Reactions})
-var sRecommendationFeedbackSummary_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &eRecommendationFeedbackSummary_UserId})
-var s_RecommendationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationId, Type: smithy.ShapeTypeString, Ext: &e_RecommendationId})
-var s_RecommendationIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationIds, Members: &m_RecommendationIds, Type: smithy.ShapeTypeList, Ext: &e_RecommendationIds})
-var s_RecommendationIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RecommendationId, Type: smithy.ShapeTypeString, Ext: &e_RecommendationIds_member})
-var s_RecommendationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationSummaries, Members: &m_RecommendationSummaries, Type: smithy.ShapeTypeList, Ext: &e_RecommendationSummaries})
-var s_RecommendationSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendationSummary, Members: &mRecommendationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendationSummaries_member})
-var sRecommendationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationSummary, Members: &mRecommendationSummary, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSummary})
-var sRecommendationSummary_FilePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilePath", ID: &i_FilePath, Type: smithy.ShapeTypeString, Ext: &eRecommendationSummary_FilePath})
-var sRecommendationSummary_RecommendationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecommendationId", ID: &i_RecommendationId, Type: smithy.ShapeTypeString, Ext: &eRecommendationSummary_RecommendationId})
-var sRecommendationSummary_StartLine = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartLine", ID: &i_LineNumber, Type: smithy.ShapeTypeInteger, Ext: &eRecommendationSummary_StartLine})
-var sRecommendationSummary_EndLine = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndLine", ID: &i_LineNumber, Type: smithy.ShapeTypeInteger, Ext: &eRecommendationSummary_EndLine})
-var sRecommendationSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Text, Type: smithy.ShapeTypeString, Ext: &eRecommendationSummary_Description})
-var sRecommendationSummary_RecommendationCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecommendationCategory", ID: &iRecommendationCategory, Members: &mRecommendationCategory, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationSummary_RecommendationCategory})
-var sRecommendationSummary_RuleMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleMetadata", ID: &iRuleMetadata, Members: &mRuleMetadata, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSummary_RuleMetadata})
-var sRecommendationSummary_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iSeverity, Members: &mSeverity, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationSummary_Severity})
-var sRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepository, Members: &mRepository, Type: smithy.ShapeTypeStructure, Ext: &eRepository})
-var sRepository_CodeCommit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeCommit", ID: &iCodeCommitRepository, Members: &mCodeCommitRepository, Type: smithy.ShapeTypeStructure, Ext: &eRepository_CodeCommit})
-var sRepository_Bitbucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bitbucket", ID: &iThirdPartySourceRepository, Members: &mThirdPartySourceRepository, Type: smithy.ShapeTypeStructure, Ext: &eRepository_Bitbucket})
-var sRepository_GitHubEnterpriseServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GitHubEnterpriseServer", ID: &iThirdPartySourceRepository, Members: &mThirdPartySourceRepository, Type: smithy.ShapeTypeStructure, Ext: &eRepository_GitHubEnterpriseServer})
-var sRepository_S3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Bucket", ID: &iS3Repository, Members: &mS3Repository, Type: smithy.ShapeTypeStructure, Ext: &eRepository_S3Bucket})
-var sRepositoryAnalysis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryAnalysis, Members: &mRepositoryAnalysis, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryAnalysis})
-var sRepositoryAnalysis_RepositoryHead = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RepositoryHead", ID: &iRepositoryHeadSourceCodeType, Members: &mRepositoryHeadSourceCodeType, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryAnalysis_RepositoryHead})
-var sRepositoryAnalysis_SourceCodeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceCodeType", ID: &iSourceCodeType, Members: &mSourceCodeType, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryAnalysis_SourceCodeType})
-var sRepositoryAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryAssociation, Members: &mRepositoryAssociation, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryAssociation})
-var sRepositoryAssociation_AssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociationId", ID: &i_AssociationId, Type: smithy.ShapeTypeString, Ext: &eRepositoryAssociation_AssociationId})
-var sRepositoryAssociation_AssociationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRepositoryAssociation_AssociationArn})
-var sRepositoryAssociation_ConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionArn", ID: &i_ConnectionArn, Type: smithy.ShapeTypeString, Ext: &eRepositoryAssociation_ConnectionArn})
-var sRepositoryAssociation_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eRepositoryAssociation_Name})
-var sRepositoryAssociation_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i_Owner, Type: smithy.ShapeTypeString, Ext: &eRepositoryAssociation_Owner})
-var sRepositoryAssociation_ProviderType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderType", ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &eRepositoryAssociation_ProviderType})
-var sRepositoryAssociation_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iRepositoryAssociationState, Members: &mRepositoryAssociationState, Type: smithy.ShapeTypeEnum, Ext: &eRepositoryAssociation_State})
-var sRepositoryAssociation_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &i_StateReason, Type: smithy.ShapeTypeString, Ext: &eRepositoryAssociation_StateReason})
-var sRepositoryAssociation_LastUpdatedTimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTimeStamp", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRepositoryAssociation_LastUpdatedTimeStamp})
-var sRepositoryAssociation_CreatedTimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimeStamp", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRepositoryAssociation_CreatedTimeStamp})
-var sRepositoryAssociation_KMSKeyDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKeyDetails", ID: &iKMSKeyDetails, Members: &mKMSKeyDetails, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryAssociation_KMSKeyDetails})
-var sRepositoryAssociation_S3RepositoryDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3RepositoryDetails", ID: &iS3RepositoryDetails, Members: &mS3RepositoryDetails, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryAssociation_S3RepositoryDetails})
-var sRepositoryAssociationState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryAssociationState, Members: &mRepositoryAssociationState, Type: smithy.ShapeTypeEnum, Ext: &eRepositoryAssociationState})
-var sRepositoryAssociationState_ASSOCIATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryAssociationState_ASSOCIATED})
-var sRepositoryAssociationState_ASSOCIATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryAssociationState_ASSOCIATING})
-var sRepositoryAssociationState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryAssociationState_FAILED})
-var sRepositoryAssociationState_DISASSOCIATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISASSOCIATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryAssociationState_DISASSOCIATING})
-var sRepositoryAssociationState_DISASSOCIATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISASSOCIATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryAssociationState_DISASSOCIATED})
-var s_RepositoryAssociationStates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryAssociationStates, Members: &m_RepositoryAssociationStates, Type: smithy.ShapeTypeList, Ext: &e_RepositoryAssociationStates})
-var s_RepositoryAssociationStates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRepositoryAssociationState, Members: &mRepositoryAssociationState, Type: smithy.ShapeTypeEnum, Ext: &e_RepositoryAssociationStates_member})
-var s_RepositoryAssociationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryAssociationSummaries, Members: &m_RepositoryAssociationSummaries, Type: smithy.ShapeTypeList, Ext: &e_RepositoryAssociationSummaries})
-var s_RepositoryAssociationSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRepositoryAssociationSummary, Members: &mRepositoryAssociationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RepositoryAssociationSummaries_member})
-var sRepositoryAssociationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryAssociationSummary, Members: &mRepositoryAssociationSummary, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryAssociationSummary})
-var sRepositoryAssociationSummary_AssociationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRepositoryAssociationSummary_AssociationArn})
-var sRepositoryAssociationSummary_ConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionArn", ID: &i_ConnectionArn, Type: smithy.ShapeTypeString, Ext: &eRepositoryAssociationSummary_ConnectionArn})
-var sRepositoryAssociationSummary_LastUpdatedTimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTimeStamp", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRepositoryAssociationSummary_LastUpdatedTimeStamp})
-var sRepositoryAssociationSummary_AssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociationId", ID: &i_AssociationId, Type: smithy.ShapeTypeString, Ext: &eRepositoryAssociationSummary_AssociationId})
-var sRepositoryAssociationSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eRepositoryAssociationSummary_Name})
-var sRepositoryAssociationSummary_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i_Owner, Type: smithy.ShapeTypeString, Ext: &eRepositoryAssociationSummary_Owner})
-var sRepositoryAssociationSummary_ProviderType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderType", ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &eRepositoryAssociationSummary_ProviderType})
-var sRepositoryAssociationSummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iRepositoryAssociationState, Members: &mRepositoryAssociationState, Type: smithy.ShapeTypeEnum, Ext: &eRepositoryAssociationSummary_State})
-var sRepositoryHeadSourceCodeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryHeadSourceCodeType, Members: &mRepositoryHeadSourceCodeType, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryHeadSourceCodeType})
-var sRepositoryHeadSourceCodeType_BranchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BranchName", ID: &i_BranchName, Type: smithy.ShapeTypeString, Ext: &eRepositoryHeadSourceCodeType_BranchName})
-var s_RepositoryNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryNames, Members: &m_RepositoryNames, Type: smithy.ShapeTypeList, Ext: &e_RepositoryNames})
-var s_RepositoryNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_RepositoryNames_member})
-var s_Requester = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Requester, Type: smithy.ShapeTypeString, Ext: &e_Requester})
-var s_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &e_RequestId})
-var sRequestMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestMetadata, Members: &mRequestMetadata, Type: smithy.ShapeTypeStructure, Ext: &eRequestMetadata})
-var sRequestMetadata_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eRequestMetadata_RequestId})
-var sRequestMetadata_Requester = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Requester", ID: &i_Requester, Type: smithy.ShapeTypeString, Ext: &eRequestMetadata_Requester})
-var sRequestMetadata_EventInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventInfo", ID: &iEventInfo, Members: &mEventInfo, Type: smithy.ShapeTypeStructure, Ext: &eRequestMetadata_EventInfo})
-var sRequestMetadata_VendorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VendorName", ID: &iVendorName, Members: &mVendorName, Type: smithy.ShapeTypeEnum, Ext: &eRequestMetadata_VendorName})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &e_RuleId})
-var sRuleMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleMetadata, Members: &mRuleMetadata, Type: smithy.ShapeTypeStructure, Ext: &eRuleMetadata})
-var sRuleMetadata_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &eRuleMetadata_RuleId})
-var sRuleMetadata_RuleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleName", ID: &i_RuleName, Type: smithy.ShapeTypeString, Ext: &eRuleMetadata_RuleName})
-var sRuleMetadata_ShortDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShortDescription", ID: &i_ShortDescription, Type: smithy.ShapeTypeString, Ext: &eRuleMetadata_ShortDescription})
-var sRuleMetadata_LongDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LongDescription", ID: &i_LongDescription, Type: smithy.ShapeTypeString, Ext: &eRuleMetadata_LongDescription})
-var sRuleMetadata_RuleTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleTags", ID: &i_RuleTags, Members: &m_RuleTags, Type: smithy.ShapeTypeList, Ext: &eRuleMetadata_RuleTags})
-var s_RuleName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleName, Type: smithy.ShapeTypeString, Ext: &e_RuleName})
-var s_RuleTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleTag, Type: smithy.ShapeTypeString, Ext: &e_RuleTag})
-var s_RuleTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleTags, Members: &m_RuleTags, Type: smithy.ShapeTypeList, Ext: &e_RuleTags})
-var s_RuleTags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RuleTag, Type: smithy.ShapeTypeString, Ext: &e_RuleTags_member})
-var s_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &e_S3BucketName})
-var sS3BucketRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3BucketRepository, Members: &mS3BucketRepository, Type: smithy.ShapeTypeStructure, Ext: &eS3BucketRepository})
-var sS3BucketRepository_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eS3BucketRepository_Name})
-var sS3BucketRepository_Details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Details", ID: &iS3RepositoryDetails, Members: &mS3RepositoryDetails, Type: smithy.ShapeTypeStructure, Ext: &eS3BucketRepository_Details})
-var sS3Repository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Repository, Members: &mS3Repository, Type: smithy.ShapeTypeStructure, Ext: &eS3Repository})
-var sS3Repository_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eS3Repository_Name})
-var sS3Repository_BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketName", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eS3Repository_BucketName})
-var sS3RepositoryDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3RepositoryDetails, Members: &mS3RepositoryDetails, Type: smithy.ShapeTypeStructure, Ext: &eS3RepositoryDetails})
-var sS3RepositoryDetails_BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketName", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eS3RepositoryDetails_BucketName})
-var sS3RepositoryDetails_CodeArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeArtifacts", ID: &iCodeArtifacts, Members: &mCodeArtifacts, Type: smithy.ShapeTypeStructure, Ext: &eS3RepositoryDetails_CodeArtifacts})
-var sSeverity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSeverity, Members: &mSeverity, Type: smithy.ShapeTypeEnum, Ext: &eSeverity})
-var sSeverity_INFO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSeverity_INFO})
-var sSeverity_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSeverity_LOW})
-var sSeverity_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSeverity_MEDIUM})
-var sSeverity_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSeverity_HIGH})
-var sSeverity_CRITICAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRITICAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSeverity_CRITICAL})
-var s_ShortDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ShortDescription, Type: smithy.ShapeTypeString, Ext: &e_ShortDescription})
-var s_SourceCodeArtifactsObjectKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceCodeArtifactsObjectKey, Type: smithy.ShapeTypeString, Ext: &e_SourceCodeArtifactsObjectKey})
-var sSourceCodeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceCodeType, Members: &mSourceCodeType, Type: smithy.ShapeTypeStructure, Ext: &eSourceCodeType})
-var sSourceCodeType_CommitDiff = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommitDiff", ID: &iCommitDiffSourceCodeType, Members: &mCommitDiffSourceCodeType, Type: smithy.ShapeTypeStructure, Ext: &eSourceCodeType_CommitDiff})
-var sSourceCodeType_RepositoryHead = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RepositoryHead", ID: &iRepositoryHeadSourceCodeType, Members: &mRepositoryHeadSourceCodeType, Type: smithy.ShapeTypeStructure, Ext: &eSourceCodeType_RepositoryHead})
-var sSourceCodeType_BranchDiff = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BranchDiff", ID: &iBranchDiffSourceCodeType, Members: &mBranchDiffSourceCodeType, Type: smithy.ShapeTypeStructure, Ext: &eSourceCodeType_BranchDiff})
-var sSourceCodeType_S3BucketRepository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketRepository", ID: &iS3BucketRepository, Members: &mS3BucketRepository, Type: smithy.ShapeTypeStructure, Ext: &eSourceCodeType_S3BucketRepository})
-var sSourceCodeType_RequestMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestMetadata", ID: &iRequestMetadata, Members: &mRequestMetadata, Type: smithy.ShapeTypeStructure, Ext: &eSourceCodeType_RequestMetadata})
-var s_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StateReason, Type: smithy.ShapeTypeString, Ext: &e_StateReason})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_Text = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Text, Type: smithy.ShapeTypeString, Ext: &e_Text})
-var sThirdPartySourceRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThirdPartySourceRepository, Members: &mThirdPartySourceRepository, Type: smithy.ShapeTypeStructure, Ext: &eThirdPartySourceRepository})
-var sThirdPartySourceRepository_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eThirdPartySourceRepository_Name})
-var sThirdPartySourceRepository_ConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionArn", ID: &i_ConnectionArn, Type: smithy.ShapeTypeString, Ext: &eThirdPartySourceRepository_ConnectionArn})
-var sThirdPartySourceRepository_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i_Owner, Type: smithy.ShapeTypeString, Ext: &eThirdPartySourceRepository_Owner})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var s_TimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_TimeStamp})
-var sType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iType, Members: &mType, Type: smithy.ShapeTypeEnum, Ext: &eType})
-var sType_PULL_REQUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PULL_REQUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eType_PULL_REQUEST})
-var sType_REPOSITORY_ANALYSIS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPOSITORY_ANALYSIS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eType_REPOSITORY_ANALYSIS})
-var s_UserId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &e_UserId})
-var s_UserIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserIds, Members: &m_UserIds, Type: smithy.ShapeTypeList, Ext: &e_UserIds})
-var s_UserIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &e_UserIds_member})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sVendorName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVendorName, Members: &mVendorName, Type: smithy.ShapeTypeEnum, Ext: &eVendorName})
-var sVendorName_GITHUB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITHUB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVendorName_GITHUB})
-var sVendorName_GITLAB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITLAB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVendorName_GITLAB})
-var sVendorName_NATIVE_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NATIVE_S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVendorName_NATIVE_S3})
-var sAssociateRepositoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateRepositoryRequest, Members: &mAssociateRepositoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateRepositoryRequest})
-var sAssociateRepositoryRequest_Repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Repository", ID: &iRepository, Members: &mRepository, Type: smithy.ShapeTypeStructure, Ext: &eAssociateRepositoryRequest_Repository})
-var sAssociateRepositoryRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eAssociateRepositoryRequest_ClientRequestToken})
-var sAssociateRepositoryRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eAssociateRepositoryRequest_Tags})
-var sAssociateRepositoryRequest_KMSKeyDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKeyDetails", ID: &iKMSKeyDetails, Members: &mKMSKeyDetails, Type: smithy.ShapeTypeStructure, Ext: &eAssociateRepositoryRequest_KMSKeyDetails})
-var sAssociateRepositoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateRepositoryResponse, Members: &mAssociateRepositoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateRepositoryResponse})
-var sAssociateRepositoryResponse_RepositoryAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RepositoryAssociation", ID: &iRepositoryAssociation, Members: &mRepositoryAssociation, Type: smithy.ShapeTypeStructure, Ext: &eAssociateRepositoryResponse_RepositoryAssociation})
-var sAssociateRepositoryResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eAssociateRepositoryResponse_Tags})
-var sCreateCodeReviewRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCodeReviewRequest, Members: &mCreateCodeReviewRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCodeReviewRequest})
-var sCreateCodeReviewRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CodeReviewName, Type: smithy.ShapeTypeString, Ext: &eCreateCodeReviewRequest_Name})
-var sCreateCodeReviewRequest_RepositoryAssociationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RepositoryAssociationArn", ID: &i_AssociationArn, Type: smithy.ShapeTypeString, Ext: &eCreateCodeReviewRequest_RepositoryAssociationArn})
-var sCreateCodeReviewRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iCodeReviewType, Members: &mCodeReviewType, Type: smithy.ShapeTypeStructure, Ext: &eCreateCodeReviewRequest_Type})
-var sCreateCodeReviewRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eCreateCodeReviewRequest_ClientRequestToken})
-var sCreateCodeReviewResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCodeReviewResponse, Members: &mCreateCodeReviewResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCodeReviewResponse})
-var sCreateCodeReviewResponse_CodeReview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeReview", ID: &iCodeReview, Members: &mCodeReview, Type: smithy.ShapeTypeStructure, Ext: &eCreateCodeReviewResponse_CodeReview})
-var sDescribeCodeReviewRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCodeReviewRequest, Members: &mDescribeCodeReviewRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCodeReviewRequest})
-var sDescribeCodeReviewRequest_CodeReviewArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeReviewArn", ID: &i_Arn, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eDescribeCodeReviewRequest_CodeReviewArn})
-var sDescribeCodeReviewResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCodeReviewResponse, Members: &mDescribeCodeReviewResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCodeReviewResponse})
-var sDescribeCodeReviewResponse_CodeReview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeReview", ID: &iCodeReview, Members: &mCodeReview, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCodeReviewResponse_CodeReview})
-var sDescribeRecommendationFeedbackRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecommendationFeedbackRequest, Members: &mDescribeRecommendationFeedbackRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecommendationFeedbackRequest})
-var sDescribeRecommendationFeedbackRequest_CodeReviewArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeReviewArn", ID: &i_Arn, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eDescribeRecommendationFeedbackRequest_CodeReviewArn})
-var sDescribeRecommendationFeedbackRequest_RecommendationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecommendationId", ID: &i_RecommendationId, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eDescribeRecommendationFeedbackRequest_RecommendationId})
-var sDescribeRecommendationFeedbackRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UserId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDescribeRecommendationFeedbackRequest_UserId})
-var sDescribeRecommendationFeedbackResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecommendationFeedbackResponse, Members: &mDescribeRecommendationFeedbackResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecommendationFeedbackResponse})
-var sDescribeRecommendationFeedbackResponse_RecommendationFeedback = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecommendationFeedback", ID: &iRecommendationFeedback, Members: &mRecommendationFeedback, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecommendationFeedbackResponse_RecommendationFeedback})
-var sDescribeRepositoryAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRepositoryAssociationRequest, Members: &mDescribeRepositoryAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRepositoryAssociationRequest})
-var sDescribeRepositoryAssociationRequest_AssociationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociationArn", ID: &i_AssociationArn, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eDescribeRepositoryAssociationRequest_AssociationArn})
-var sDescribeRepositoryAssociationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRepositoryAssociationResponse, Members: &mDescribeRepositoryAssociationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRepositoryAssociationResponse})
-var sDescribeRepositoryAssociationResponse_RepositoryAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RepositoryAssociation", ID: &iRepositoryAssociation, Members: &mRepositoryAssociation, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRepositoryAssociationResponse_RepositoryAssociation})
-var sDescribeRepositoryAssociationResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eDescribeRepositoryAssociationResponse_Tags})
-var sDisassociateRepositoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateRepositoryRequest, Members: &mDisassociateRepositoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateRepositoryRequest})
-var sDisassociateRepositoryRequest_AssociationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociationArn", ID: &i_AssociationArn, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eDisassociateRepositoryRequest_AssociationArn})
-var sDisassociateRepositoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateRepositoryResponse, Members: &mDisassociateRepositoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateRepositoryResponse})
-var sDisassociateRepositoryResponse_RepositoryAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RepositoryAssociation", ID: &iRepositoryAssociation, Members: &mRepositoryAssociation, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateRepositoryResponse_RepositoryAssociation})
-var sDisassociateRepositoryResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eDisassociateRepositoryResponse_Tags})
-var sListCodeReviewsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCodeReviewsRequest, Members: &mListCodeReviewsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCodeReviewsRequest})
-var sListCodeReviewsRequest_ProviderTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderTypes", ID: &i_ProviderTypes, Members: &m_ProviderTypes, Traits: &t23, Type: smithy.ShapeTypeList, Ext: &eListCodeReviewsRequest_ProviderTypes})
-var sListCodeReviewsRequest_States = smithy.NewStaticSchema(smithy.StaticSchema{Member: "States", ID: &i_JobStates, Members: &m_JobStates, Traits: &t24, Type: smithy.ShapeTypeList, Ext: &eListCodeReviewsRequest_States})
-var sListCodeReviewsRequest_RepositoryNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RepositoryNames", ID: &i_RepositoryNames, Members: &m_RepositoryNames, Traits: &t25, Type: smithy.ShapeTypeList, Ext: &eListCodeReviewsRequest_RepositoryNames})
-var sListCodeReviewsRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iType, Members: &mType, Traits: &t26, Type: smithy.ShapeTypeEnum, Ext: &eListCodeReviewsRequest_Type})
-var sListCodeReviewsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListCodeReviewsMaxResults, Traits: &t27, Type: smithy.ShapeTypeInteger, Ext: &eListCodeReviewsRequest_MaxResults})
-var sListCodeReviewsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eListCodeReviewsRequest_NextToken})
-var sListCodeReviewsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCodeReviewsResponse, Members: &mListCodeReviewsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCodeReviewsResponse})
-var sListCodeReviewsResponse_CodeReviewSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeReviewSummaries", ID: &i_CodeReviewSummaries, Members: &m_CodeReviewSummaries, Type: smithy.ShapeTypeList, Ext: &eListCodeReviewsResponse_CodeReviewSummaries})
-var sListCodeReviewsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCodeReviewsResponse_NextToken})
-var sListRecommendationFeedbackRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationFeedbackRequest, Members: &mListRecommendationFeedbackRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationFeedbackRequest})
-var sListRecommendationFeedbackRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eListRecommendationFeedbackRequest_NextToken})
-var sListRecommendationFeedbackRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t27, Type: smithy.ShapeTypeInteger, Ext: &eListRecommendationFeedbackRequest_MaxResults})
-var sListRecommendationFeedbackRequest_CodeReviewArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeReviewArn", ID: &i_Arn, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eListRecommendationFeedbackRequest_CodeReviewArn})
-var sListRecommendationFeedbackRequest_UserIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserIds", ID: &i_UserIds, Members: &m_UserIds, Traits: &t29, Type: smithy.ShapeTypeList, Ext: &eListRecommendationFeedbackRequest_UserIds})
-var sListRecommendationFeedbackRequest_RecommendationIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecommendationIds", ID: &i_RecommendationIds, Members: &m_RecommendationIds, Traits: &t30, Type: smithy.ShapeTypeList, Ext: &eListRecommendationFeedbackRequest_RecommendationIds})
-var sListRecommendationFeedbackResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationFeedbackResponse, Members: &mListRecommendationFeedbackResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationFeedbackResponse})
-var sListRecommendationFeedbackResponse_RecommendationFeedbackSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecommendationFeedbackSummaries", ID: &i_RecommendationFeedbackSummaries, Members: &m_RecommendationFeedbackSummaries, Type: smithy.ShapeTypeList, Ext: &eListRecommendationFeedbackResponse_RecommendationFeedbackSummaries})
-var sListRecommendationFeedbackResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRecommendationFeedbackResponse_NextToken})
-var sListRecommendationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationsRequest, Members: &mListRecommendationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationsRequest})
-var sListRecommendationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsRequest_NextToken})
-var sListRecommendationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListRecommendationsMaxResults, Traits: &t27, Type: smithy.ShapeTypeInteger, Ext: &eListRecommendationsRequest_MaxResults})
-var sListRecommendationsRequest_CodeReviewArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeReviewArn", ID: &i_Arn, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsRequest_CodeReviewArn})
-var sListRecommendationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationsResponse, Members: &mListRecommendationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationsResponse})
-var sListRecommendationsResponse_RecommendationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecommendationSummaries", ID: &i_RecommendationSummaries, Members: &m_RecommendationSummaries, Type: smithy.ShapeTypeList, Ext: &eListRecommendationsResponse_RecommendationSummaries})
-var sListRecommendationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsResponse_NextToken})
-var sListRepositoryAssociationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRepositoryAssociationsRequest, Members: &mListRepositoryAssociationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRepositoryAssociationsRequest})
-var sListRepositoryAssociationsRequest_ProviderTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderTypes", ID: &i_ProviderTypes, Members: &m_ProviderTypes, Traits: &t31, Type: smithy.ShapeTypeList, Ext: &eListRepositoryAssociationsRequest_ProviderTypes})
-var sListRepositoryAssociationsRequest_States = smithy.NewStaticSchema(smithy.StaticSchema{Member: "States", ID: &i_RepositoryAssociationStates, Members: &m_RepositoryAssociationStates, Traits: &t32, Type: smithy.ShapeTypeList, Ext: &eListRepositoryAssociationsRequest_States})
-var sListRepositoryAssociationsRequest_Names = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Names", ID: &i_Names, Members: &m_Names, Traits: &t33, Type: smithy.ShapeTypeList, Ext: &eListRepositoryAssociationsRequest_Names})
-var sListRepositoryAssociationsRequest_Owners = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owners", ID: &i_Owners, Members: &m_Owners, Traits: &t34, Type: smithy.ShapeTypeList, Ext: &eListRepositoryAssociationsRequest_Owners})
-var sListRepositoryAssociationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t27, Type: smithy.ShapeTypeInteger, Ext: &eListRepositoryAssociationsRequest_MaxResults})
-var sListRepositoryAssociationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eListRepositoryAssociationsRequest_NextToken})
-var sListRepositoryAssociationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRepositoryAssociationsResponse, Members: &mListRepositoryAssociationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRepositoryAssociationsResponse})
-var sListRepositoryAssociationsResponse_RepositoryAssociationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RepositoryAssociationSummaries", ID: &i_RepositoryAssociationSummaries, Members: &m_RepositoryAssociationSummaries, Type: smithy.ShapeTypeList, Ext: &eListRepositoryAssociationsResponse_RepositoryAssociationSummaries})
-var sListRepositoryAssociationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRepositoryAssociationsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AssociationArn, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
-var sPutRecommendationFeedbackRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRecommendationFeedbackRequest, Members: &mPutRecommendationFeedbackRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutRecommendationFeedbackRequest})
-var sPutRecommendationFeedbackRequest_CodeReviewArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeReviewArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &ePutRecommendationFeedbackRequest_CodeReviewArn})
-var sPutRecommendationFeedbackRequest_RecommendationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecommendationId", ID: &i_RecommendationId, Type: smithy.ShapeTypeString, Ext: &ePutRecommendationFeedbackRequest_RecommendationId})
-var sPutRecommendationFeedbackRequest_Reactions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reactions", ID: &i_Reactions, Members: &m_Reactions, Type: smithy.ShapeTypeList, Ext: &ePutRecommendationFeedbackRequest_Reactions})
-var sPutRecommendationFeedbackResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRecommendationFeedbackResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutRecommendationFeedbackResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AssociationArn, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AssociationArn, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t35, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-
-var AssociateRepository = &sAssociateRepository
-
-var CreateCodeReview = &sCreateCodeReview
-
-var DescribeCodeReview = &sDescribeCodeReview
-
-var DescribeRecommendationFeedback = &sDescribeRecommendationFeedback
-
-var DescribeRepositoryAssociation = &sDescribeRepositoryAssociation
-
-var DisassociateRepository = &sDisassociateRepository
-
-var ListCodeReviews = &sListCodeReviews
-
-var ListRecommendationFeedback = &sListRecommendationFeedback
-
-var ListRecommendations = &sListRecommendations
-
-var ListRepositoryAssociations = &sListRepositoryAssociations
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutRecommendationFeedback = &sPutRecommendationFeedback
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var _AWSGuruFrontendService = &s_AWSGuruFrontendService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var AnalysisType = &sAnalysisType
-var AnalysisType_SECURITY = &sAnalysisType_SECURITY
-var AnalysisType_CODE_QUALITY = &sAnalysisType_CODE_QUALITY
-
-var _AnalysisTypes = &s_AnalysisTypes
-var _AnalysisTypes_member = &s_AnalysisTypes_member
-
-var _Arn = &s_Arn
-
-var _AssociationArn = &s_AssociationArn
-
-var _AssociationId = &s_AssociationId
-
-var BranchDiffSourceCodeType = &sBranchDiffSourceCodeType
-var BranchDiffSourceCodeType_SourceBranchName = &sBranchDiffSourceCodeType_SourceBranchName
-var BranchDiffSourceCodeType_DestinationBranchName = &sBranchDiffSourceCodeType_DestinationBranchName
-
-var _BranchName = &s_BranchName
-
-var _BuildArtifactsObjectKey = &s_BuildArtifactsObjectKey
-
-var _ClientRequestToken = &s_ClientRequestToken
-
-var CodeArtifacts = &sCodeArtifacts
-var CodeArtifacts_SourceCodeArtifactsObjectKey = &sCodeArtifacts_SourceCodeArtifactsObjectKey
-var CodeArtifacts_BuildArtifactsObjectKey = &sCodeArtifacts_BuildArtifactsObjectKey
-
-var CodeCommitRepository = &sCodeCommitRepository
-var CodeCommitRepository_Name = &sCodeCommitRepository_Name
-
-var CodeReview = &sCodeReview
-var CodeReview_Name = &sCodeReview_Name
-var CodeReview_CodeReviewArn = &sCodeReview_CodeReviewArn
-var CodeReview_RepositoryName = &sCodeReview_RepositoryName
-var CodeReview_Owner = &sCodeReview_Owner
-var CodeReview_ProviderType = &sCodeReview_ProviderType
-var CodeReview_State = &sCodeReview_State
-var CodeReview_StateReason = &sCodeReview_StateReason
-var CodeReview_CreatedTimeStamp = &sCodeReview_CreatedTimeStamp
-var CodeReview_LastUpdatedTimeStamp = &sCodeReview_LastUpdatedTimeStamp
-var CodeReview_Type = &sCodeReview_Type
-var CodeReview_PullRequestId = &sCodeReview_PullRequestId
-var CodeReview_SourceCodeType = &sCodeReview_SourceCodeType
-var CodeReview_AssociationArn = &sCodeReview_AssociationArn
-var CodeReview_Metrics = &sCodeReview_Metrics
-var CodeReview_AnalysisTypes = &sCodeReview_AnalysisTypes
-var CodeReview_ConfigFileState = &sCodeReview_ConfigFileState
-
-var _CodeReviewName = &s_CodeReviewName
-
-var _CodeReviewSummaries = &s_CodeReviewSummaries
-var _CodeReviewSummaries_member = &s_CodeReviewSummaries_member
-
-var CodeReviewSummary = &sCodeReviewSummary
-var CodeReviewSummary_Name = &sCodeReviewSummary_Name
-var CodeReviewSummary_CodeReviewArn = &sCodeReviewSummary_CodeReviewArn
-var CodeReviewSummary_RepositoryName = &sCodeReviewSummary_RepositoryName
-var CodeReviewSummary_Owner = &sCodeReviewSummary_Owner
-var CodeReviewSummary_ProviderType = &sCodeReviewSummary_ProviderType
-var CodeReviewSummary_State = &sCodeReviewSummary_State
-var CodeReviewSummary_CreatedTimeStamp = &sCodeReviewSummary_CreatedTimeStamp
-var CodeReviewSummary_LastUpdatedTimeStamp = &sCodeReviewSummary_LastUpdatedTimeStamp
-var CodeReviewSummary_Type = &sCodeReviewSummary_Type
-var CodeReviewSummary_PullRequestId = &sCodeReviewSummary_PullRequestId
-var CodeReviewSummary_MetricsSummary = &sCodeReviewSummary_MetricsSummary
-var CodeReviewSummary_SourceCodeType = &sCodeReviewSummary_SourceCodeType
-
-var CodeReviewType = &sCodeReviewType
-var CodeReviewType_RepositoryAnalysis = &sCodeReviewType_RepositoryAnalysis
-var CodeReviewType_AnalysisTypes = &sCodeReviewType_AnalysisTypes
-
-var CommitDiffSourceCodeType = &sCommitDiffSourceCodeType
-var CommitDiffSourceCodeType_SourceCommit = &sCommitDiffSourceCodeType_SourceCommit
-var CommitDiffSourceCodeType_DestinationCommit = &sCommitDiffSourceCodeType_DestinationCommit
-var CommitDiffSourceCodeType_MergeBaseCommit = &sCommitDiffSourceCodeType_MergeBaseCommit
-
-var _CommitId = &s_CommitId
-
-var ConfigFileState = &sConfigFileState
-var ConfigFileState_PRESENT = &sConfigFileState_PRESENT
-var ConfigFileState_ABSENT = &sConfigFileState_ABSENT
-var ConfigFileState_PRESENT_WITH_ERRORS = &sConfigFileState_PRESENT_WITH_ERRORS
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var _ConnectionArn = &s_ConnectionArn
-
-var EncryptionOption = &sEncryptionOption
-var EncryptionOption_AoCmk = &sEncryptionOption_AoCmk
-var EncryptionOption_CmCmk = &sEncryptionOption_CmCmk
-
-var _ErrorMessage = &s_ErrorMessage
-
-var EventInfo = &sEventInfo
-var EventInfo_Name = &sEventInfo_Name
-var EventInfo_State = &sEventInfo_State
-
-var _EventName = &s_EventName
-
-var _EventState = &s_EventState
-
-var _FilePath = &s_FilePath
-
-var _FindingsCount = &s_FindingsCount
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var JobState = &sJobState
-var JobState_COMPLETED = &sJobState_COMPLETED
-var JobState_PENDING = &sJobState_PENDING
-var JobState_FAILED = &sJobState_FAILED
-var JobState_DELETING = &sJobState_DELETING
-
-var _JobStates = &s_JobStates
-var _JobStates_member = &s_JobStates_member
-
-var KMSKeyDetails = &sKMSKeyDetails
-var KMSKeyDetails_KMSKeyId = &sKMSKeyDetails_KMSKeyId
-var KMSKeyDetails_EncryptionOption = &sKMSKeyDetails_EncryptionOption
-
-var _KMSKeyId = &s_KMSKeyId
-
-var _LineNumber = &s_LineNumber
-
-var _LinesOfCodeCount = &s_LinesOfCodeCount
-
-var _ListCodeReviewsMaxResults = &s_ListCodeReviewsMaxResults
-
-var _ListRecommendationsMaxResults = &s_ListRecommendationsMaxResults
-
-var _LongDescription = &s_LongDescription
-
-var _MaxResults = &s_MaxResults
-
-var Metrics = &sMetrics
-var Metrics_MeteredLinesOfCodeCount = &sMetrics_MeteredLinesOfCodeCount
-var Metrics_SuppressedLinesOfCodeCount = &sMetrics_SuppressedLinesOfCodeCount
-var Metrics_FindingsCount = &sMetrics_FindingsCount
-
-var MetricsSummary = &sMetricsSummary
-var MetricsSummary_MeteredLinesOfCodeCount = &sMetricsSummary_MeteredLinesOfCodeCount
-var MetricsSummary_SuppressedLinesOfCodeCount = &sMetricsSummary_SuppressedLinesOfCodeCount
-var MetricsSummary_FindingsCount = &sMetricsSummary_FindingsCount
-
-var _Name = &s_Name
-
-var _Names = &s_Names
-var _Names_member = &s_Names_member
-
-var _NextToken = &s_NextToken
-
-var NotFoundException = &sNotFoundException
-var NotFoundException_Message = &sNotFoundException_Message
-
-var _Owner = &s_Owner
-
-var _Owners = &s_Owners
-var _Owners_member = &s_Owners_member
-
-var ProviderType = &sProviderType
-var ProviderType_CODE_COMMIT = &sProviderType_CODE_COMMIT
-var ProviderType_GIT_HUB = &sProviderType_GIT_HUB
-var ProviderType_BITBUCKET = &sProviderType_BITBUCKET
-var ProviderType_GIT_HUB_ENTERPRISE_SERVER = &sProviderType_GIT_HUB_ENTERPRISE_SERVER
-var ProviderType_S3_BUCKET = &sProviderType_S3_BUCKET
-
-var _ProviderTypes = &s_ProviderTypes
-var _ProviderTypes_member = &s_ProviderTypes_member
-
-var _PullRequestId = &s_PullRequestId
-
-var Reaction = &sReaction
-var Reaction_THUMBS_UP = &sReaction_THUMBS_UP
-var Reaction_THUMBS_DOWN = &sReaction_THUMBS_DOWN
-
-var _Reactions = &s_Reactions
-var _Reactions_member = &s_Reactions_member
-
-var RecommendationCategory = &sRecommendationCategory
-var RecommendationCategory_AWS_BEST_PRACTICES = &sRecommendationCategory_AWS_BEST_PRACTICES
-var RecommendationCategory_AWS_CLOUDFORMATION_ISSUES = &sRecommendationCategory_AWS_CLOUDFORMATION_ISSUES
-var RecommendationCategory_DUPLICATE_CODE = &sRecommendationCategory_DUPLICATE_CODE
-var RecommendationCategory_CODE_MAINTENANCE_ISSUES = &sRecommendationCategory_CODE_MAINTENANCE_ISSUES
-var RecommendationCategory_CONCURRENCY_ISSUES = &sRecommendationCategory_CONCURRENCY_ISSUES
-var RecommendationCategory_INPUT_VALIDATIONS = &sRecommendationCategory_INPUT_VALIDATIONS
-var RecommendationCategory_PYTHON_BEST_PRACTICES = &sRecommendationCategory_PYTHON_BEST_PRACTICES
-var RecommendationCategory_JAVA_BEST_PRACTICES = &sRecommendationCategory_JAVA_BEST_PRACTICES
-var RecommendationCategory_RESOURCE_LEAKS = &sRecommendationCategory_RESOURCE_LEAKS
-var RecommendationCategory_SECURITY_ISSUES = &sRecommendationCategory_SECURITY_ISSUES
-var RecommendationCategory_CODE_INCONSISTENCIES = &sRecommendationCategory_CODE_INCONSISTENCIES
-
-var RecommendationFeedback = &sRecommendationFeedback
-var RecommendationFeedback_CodeReviewArn = &sRecommendationFeedback_CodeReviewArn
-var RecommendationFeedback_RecommendationId = &sRecommendationFeedback_RecommendationId
-var RecommendationFeedback_Reactions = &sRecommendationFeedback_Reactions
-var RecommendationFeedback_UserId = &sRecommendationFeedback_UserId
-var RecommendationFeedback_CreatedTimeStamp = &sRecommendationFeedback_CreatedTimeStamp
-var RecommendationFeedback_LastUpdatedTimeStamp = &sRecommendationFeedback_LastUpdatedTimeStamp
-
-var _RecommendationFeedbackSummaries = &s_RecommendationFeedbackSummaries
-var _RecommendationFeedbackSummaries_member = &s_RecommendationFeedbackSummaries_member
-
-var RecommendationFeedbackSummary = &sRecommendationFeedbackSummary
-var RecommendationFeedbackSummary_RecommendationId = &sRecommendationFeedbackSummary_RecommendationId
-var RecommendationFeedbackSummary_Reactions = &sRecommendationFeedbackSummary_Reactions
-var RecommendationFeedbackSummary_UserId = &sRecommendationFeedbackSummary_UserId
-
-var _RecommendationId = &s_RecommendationId
-
-var _RecommendationIds = &s_RecommendationIds
-var _RecommendationIds_member = &s_RecommendationIds_member
-
-var _RecommendationSummaries = &s_RecommendationSummaries
-var _RecommendationSummaries_member = &s_RecommendationSummaries_member
-
-var RecommendationSummary = &sRecommendationSummary
-var RecommendationSummary_FilePath = &sRecommendationSummary_FilePath
-var RecommendationSummary_RecommendationId = &sRecommendationSummary_RecommendationId
-var RecommendationSummary_StartLine = &sRecommendationSummary_StartLine
-var RecommendationSummary_EndLine = &sRecommendationSummary_EndLine
-var RecommendationSummary_Description = &sRecommendationSummary_Description
-var RecommendationSummary_RecommendationCategory = &sRecommendationSummary_RecommendationCategory
-var RecommendationSummary_RuleMetadata = &sRecommendationSummary_RuleMetadata
-var RecommendationSummary_Severity = &sRecommendationSummary_Severity
-
-var Repository = &sRepository
-var Repository_CodeCommit = &sRepository_CodeCommit
-var Repository_Bitbucket = &sRepository_Bitbucket
-var Repository_GitHubEnterpriseServer = &sRepository_GitHubEnterpriseServer
-var Repository_S3Bucket = &sRepository_S3Bucket
-
-var RepositoryAnalysis = &sRepositoryAnalysis
-var RepositoryAnalysis_RepositoryHead = &sRepositoryAnalysis_RepositoryHead
-var RepositoryAnalysis_SourceCodeType = &sRepositoryAnalysis_SourceCodeType
-
-var RepositoryAssociation = &sRepositoryAssociation
-var RepositoryAssociation_AssociationId = &sRepositoryAssociation_AssociationId
-var RepositoryAssociation_AssociationArn = &sRepositoryAssociation_AssociationArn
-var RepositoryAssociation_ConnectionArn = &sRepositoryAssociation_ConnectionArn
-var RepositoryAssociation_Name = &sRepositoryAssociation_Name
-var RepositoryAssociation_Owner = &sRepositoryAssociation_Owner
-var RepositoryAssociation_ProviderType = &sRepositoryAssociation_ProviderType
-var RepositoryAssociation_State = &sRepositoryAssociation_State
-var RepositoryAssociation_StateReason = &sRepositoryAssociation_StateReason
-var RepositoryAssociation_LastUpdatedTimeStamp = &sRepositoryAssociation_LastUpdatedTimeStamp
-var RepositoryAssociation_CreatedTimeStamp = &sRepositoryAssociation_CreatedTimeStamp
-var RepositoryAssociation_KMSKeyDetails = &sRepositoryAssociation_KMSKeyDetails
-var RepositoryAssociation_S3RepositoryDetails = &sRepositoryAssociation_S3RepositoryDetails
-
-var RepositoryAssociationState = &sRepositoryAssociationState
-var RepositoryAssociationState_ASSOCIATED = &sRepositoryAssociationState_ASSOCIATED
-var RepositoryAssociationState_ASSOCIATING = &sRepositoryAssociationState_ASSOCIATING
-var RepositoryAssociationState_FAILED = &sRepositoryAssociationState_FAILED
-var RepositoryAssociationState_DISASSOCIATING = &sRepositoryAssociationState_DISASSOCIATING
-var RepositoryAssociationState_DISASSOCIATED = &sRepositoryAssociationState_DISASSOCIATED
-
-var _RepositoryAssociationStates = &s_RepositoryAssociationStates
-var _RepositoryAssociationStates_member = &s_RepositoryAssociationStates_member
-
-var _RepositoryAssociationSummaries = &s_RepositoryAssociationSummaries
-var _RepositoryAssociationSummaries_member = &s_RepositoryAssociationSummaries_member
-
-var RepositoryAssociationSummary = &sRepositoryAssociationSummary
-var RepositoryAssociationSummary_AssociationArn = &sRepositoryAssociationSummary_AssociationArn
-var RepositoryAssociationSummary_ConnectionArn = &sRepositoryAssociationSummary_ConnectionArn
-var RepositoryAssociationSummary_LastUpdatedTimeStamp = &sRepositoryAssociationSummary_LastUpdatedTimeStamp
-var RepositoryAssociationSummary_AssociationId = &sRepositoryAssociationSummary_AssociationId
-var RepositoryAssociationSummary_Name = &sRepositoryAssociationSummary_Name
-var RepositoryAssociationSummary_Owner = &sRepositoryAssociationSummary_Owner
-var RepositoryAssociationSummary_ProviderType = &sRepositoryAssociationSummary_ProviderType
-var RepositoryAssociationSummary_State = &sRepositoryAssociationSummary_State
-
-var RepositoryHeadSourceCodeType = &sRepositoryHeadSourceCodeType
-var RepositoryHeadSourceCodeType_BranchName = &sRepositoryHeadSourceCodeType_BranchName
-
-var _RepositoryNames = &s_RepositoryNames
-var _RepositoryNames_member = &s_RepositoryNames_member
-
-var _Requester = &s_Requester
-
-var _RequestId = &s_RequestId
-
-var RequestMetadata = &sRequestMetadata
-var RequestMetadata_RequestId = &sRequestMetadata_RequestId
-var RequestMetadata_Requester = &sRequestMetadata_Requester
-var RequestMetadata_EventInfo = &sRequestMetadata_EventInfo
-var RequestMetadata_VendorName = &sRequestMetadata_VendorName
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _RuleId = &s_RuleId
-
-var RuleMetadata = &sRuleMetadata
-var RuleMetadata_RuleId = &sRuleMetadata_RuleId
-var RuleMetadata_RuleName = &sRuleMetadata_RuleName
-var RuleMetadata_ShortDescription = &sRuleMetadata_ShortDescription
-var RuleMetadata_LongDescription = &sRuleMetadata_LongDescription
-var RuleMetadata_RuleTags = &sRuleMetadata_RuleTags
-
-var _RuleName = &s_RuleName
-
-var _RuleTag = &s_RuleTag
-
-var _RuleTags = &s_RuleTags
-var _RuleTags_member = &s_RuleTags_member
-
-var _S3BucketName = &s_S3BucketName
-
-var S3BucketRepository = &sS3BucketRepository
-var S3BucketRepository_Name = &sS3BucketRepository_Name
-var S3BucketRepository_Details = &sS3BucketRepository_Details
-
-var S3Repository = &sS3Repository
-var S3Repository_Name = &sS3Repository_Name
-var S3Repository_BucketName = &sS3Repository_BucketName
-
-var S3RepositoryDetails = &sS3RepositoryDetails
-var S3RepositoryDetails_BucketName = &sS3RepositoryDetails_BucketName
-var S3RepositoryDetails_CodeArtifacts = &sS3RepositoryDetails_CodeArtifacts
-
-var Severity = &sSeverity
-var Severity_INFO = &sSeverity_INFO
-var Severity_LOW = &sSeverity_LOW
-var Severity_MEDIUM = &sSeverity_MEDIUM
-var Severity_HIGH = &sSeverity_HIGH
-var Severity_CRITICAL = &sSeverity_CRITICAL
-
-var _ShortDescription = &s_ShortDescription
-
-var _SourceCodeArtifactsObjectKey = &s_SourceCodeArtifactsObjectKey
-
-var SourceCodeType = &sSourceCodeType
-var SourceCodeType_CommitDiff = &sSourceCodeType_CommitDiff
-var SourceCodeType_RepositoryHead = &sSourceCodeType_RepositoryHead
-var SourceCodeType_BranchDiff = &sSourceCodeType_BranchDiff
-var SourceCodeType_S3BucketRepository = &sSourceCodeType_S3BucketRepository
-var SourceCodeType_RequestMetadata = &sSourceCodeType_RequestMetadata
-
-var _StateReason = &s_StateReason
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var _Text = &s_Text
-
-var ThirdPartySourceRepository = &sThirdPartySourceRepository
-var ThirdPartySourceRepository_Name = &sThirdPartySourceRepository_Name
-var ThirdPartySourceRepository_ConnectionArn = &sThirdPartySourceRepository_ConnectionArn
-var ThirdPartySourceRepository_Owner = &sThirdPartySourceRepository_Owner
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var _TimeStamp = &s_TimeStamp
-
-var Type = &sType
-var Type_PULL_REQUEST = &sType_PULL_REQUEST
-var Type_REPOSITORY_ANALYSIS = &sType_REPOSITORY_ANALYSIS
-
-var _UserId = &s_UserId
-
-var _UserIds = &s_UserIds
-var _UserIds_member = &s_UserIds_member
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var VendorName = &sVendorName
-var VendorName_GITHUB = &sVendorName_GITHUB
-var VendorName_GITLAB = &sVendorName_GITLAB
-var VendorName_NATIVE_S3 = &sVendorName_NATIVE_S3
-
-var AssociateRepositoryRequest = &sAssociateRepositoryRequest
-var AssociateRepositoryRequest_Repository = &sAssociateRepositoryRequest_Repository
-var AssociateRepositoryRequest_ClientRequestToken = &sAssociateRepositoryRequest_ClientRequestToken
-var AssociateRepositoryRequest_Tags = &sAssociateRepositoryRequest_Tags
-var AssociateRepositoryRequest_KMSKeyDetails = &sAssociateRepositoryRequest_KMSKeyDetails
-
-var AssociateRepositoryResponse = &sAssociateRepositoryResponse
-var AssociateRepositoryResponse_RepositoryAssociation = &sAssociateRepositoryResponse_RepositoryAssociation
-var AssociateRepositoryResponse_Tags = &sAssociateRepositoryResponse_Tags
-
-var CreateCodeReviewRequest = &sCreateCodeReviewRequest
-var CreateCodeReviewRequest_Name = &sCreateCodeReviewRequest_Name
-var CreateCodeReviewRequest_RepositoryAssociationArn = &sCreateCodeReviewRequest_RepositoryAssociationArn
-var CreateCodeReviewRequest_Type = &sCreateCodeReviewRequest_Type
-var CreateCodeReviewRequest_ClientRequestToken = &sCreateCodeReviewRequest_ClientRequestToken
-
-var CreateCodeReviewResponse = &sCreateCodeReviewResponse
-var CreateCodeReviewResponse_CodeReview = &sCreateCodeReviewResponse_CodeReview
-
-var DescribeCodeReviewRequest = &sDescribeCodeReviewRequest
-var DescribeCodeReviewRequest_CodeReviewArn = &sDescribeCodeReviewRequest_CodeReviewArn
-
-var DescribeCodeReviewResponse = &sDescribeCodeReviewResponse
-var DescribeCodeReviewResponse_CodeReview = &sDescribeCodeReviewResponse_CodeReview
-
-var DescribeRecommendationFeedbackRequest = &sDescribeRecommendationFeedbackRequest
-var DescribeRecommendationFeedbackRequest_CodeReviewArn = &sDescribeRecommendationFeedbackRequest_CodeReviewArn
-var DescribeRecommendationFeedbackRequest_RecommendationId = &sDescribeRecommendationFeedbackRequest_RecommendationId
-var DescribeRecommendationFeedbackRequest_UserId = &sDescribeRecommendationFeedbackRequest_UserId
-
-var DescribeRecommendationFeedbackResponse = &sDescribeRecommendationFeedbackResponse
-var DescribeRecommendationFeedbackResponse_RecommendationFeedback = &sDescribeRecommendationFeedbackResponse_RecommendationFeedback
-
-var DescribeRepositoryAssociationRequest = &sDescribeRepositoryAssociationRequest
-var DescribeRepositoryAssociationRequest_AssociationArn = &sDescribeRepositoryAssociationRequest_AssociationArn
-
-var DescribeRepositoryAssociationResponse = &sDescribeRepositoryAssociationResponse
-var DescribeRepositoryAssociationResponse_RepositoryAssociation = &sDescribeRepositoryAssociationResponse_RepositoryAssociation
-var DescribeRepositoryAssociationResponse_Tags = &sDescribeRepositoryAssociationResponse_Tags
-
-var DisassociateRepositoryRequest = &sDisassociateRepositoryRequest
-var DisassociateRepositoryRequest_AssociationArn = &sDisassociateRepositoryRequest_AssociationArn
-
-var DisassociateRepositoryResponse = &sDisassociateRepositoryResponse
-var DisassociateRepositoryResponse_RepositoryAssociation = &sDisassociateRepositoryResponse_RepositoryAssociation
-var DisassociateRepositoryResponse_Tags = &sDisassociateRepositoryResponse_Tags
-
-var ListCodeReviewsRequest = &sListCodeReviewsRequest
-var ListCodeReviewsRequest_ProviderTypes = &sListCodeReviewsRequest_ProviderTypes
-var ListCodeReviewsRequest_States = &sListCodeReviewsRequest_States
-var ListCodeReviewsRequest_RepositoryNames = &sListCodeReviewsRequest_RepositoryNames
-var ListCodeReviewsRequest_Type = &sListCodeReviewsRequest_Type
-var ListCodeReviewsRequest_MaxResults = &sListCodeReviewsRequest_MaxResults
-var ListCodeReviewsRequest_NextToken = &sListCodeReviewsRequest_NextToken
-
-var ListCodeReviewsResponse = &sListCodeReviewsResponse
-var ListCodeReviewsResponse_CodeReviewSummaries = &sListCodeReviewsResponse_CodeReviewSummaries
-var ListCodeReviewsResponse_NextToken = &sListCodeReviewsResponse_NextToken
-
-var ListRecommendationFeedbackRequest = &sListRecommendationFeedbackRequest
-var ListRecommendationFeedbackRequest_NextToken = &sListRecommendationFeedbackRequest_NextToken
-var ListRecommendationFeedbackRequest_MaxResults = &sListRecommendationFeedbackRequest_MaxResults
-var ListRecommendationFeedbackRequest_CodeReviewArn = &sListRecommendationFeedbackRequest_CodeReviewArn
-var ListRecommendationFeedbackRequest_UserIds = &sListRecommendationFeedbackRequest_UserIds
-var ListRecommendationFeedbackRequest_RecommendationIds = &sListRecommendationFeedbackRequest_RecommendationIds
-
-var ListRecommendationFeedbackResponse = &sListRecommendationFeedbackResponse
-var ListRecommendationFeedbackResponse_RecommendationFeedbackSummaries = &sListRecommendationFeedbackResponse_RecommendationFeedbackSummaries
-var ListRecommendationFeedbackResponse_NextToken = &sListRecommendationFeedbackResponse_NextToken
-
-var ListRecommendationsRequest = &sListRecommendationsRequest
-var ListRecommendationsRequest_NextToken = &sListRecommendationsRequest_NextToken
-var ListRecommendationsRequest_MaxResults = &sListRecommendationsRequest_MaxResults
-var ListRecommendationsRequest_CodeReviewArn = &sListRecommendationsRequest_CodeReviewArn
-
-var ListRecommendationsResponse = &sListRecommendationsResponse
-var ListRecommendationsResponse_RecommendationSummaries = &sListRecommendationsResponse_RecommendationSummaries
-var ListRecommendationsResponse_NextToken = &sListRecommendationsResponse_NextToken
-
-var ListRepositoryAssociationsRequest = &sListRepositoryAssociationsRequest
-var ListRepositoryAssociationsRequest_ProviderTypes = &sListRepositoryAssociationsRequest_ProviderTypes
-var ListRepositoryAssociationsRequest_States = &sListRepositoryAssociationsRequest_States
-var ListRepositoryAssociationsRequest_Names = &sListRepositoryAssociationsRequest_Names
-var ListRepositoryAssociationsRequest_Owners = &sListRepositoryAssociationsRequest_Owners
-var ListRepositoryAssociationsRequest_MaxResults = &sListRepositoryAssociationsRequest_MaxResults
-var ListRepositoryAssociationsRequest_NextToken = &sListRepositoryAssociationsRequest_NextToken
-
-var ListRepositoryAssociationsResponse = &sListRepositoryAssociationsResponse
-var ListRepositoryAssociationsResponse_RepositoryAssociationSummaries = &sListRepositoryAssociationsResponse_RepositoryAssociationSummaries
-var ListRepositoryAssociationsResponse_NextToken = &sListRepositoryAssociationsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var PutRecommendationFeedbackRequest = &sPutRecommendationFeedbackRequest
-var PutRecommendationFeedbackRequest_CodeReviewArn = &sPutRecommendationFeedbackRequest_CodeReviewArn
-var PutRecommendationFeedbackRequest_RecommendationId = &sPutRecommendationFeedbackRequest_RecommendationId
-var PutRecommendationFeedbackRequest_Reactions = &sPutRecommendationFeedbackRequest_Reactions
-
-var PutRecommendationFeedbackResponse = &sPutRecommendationFeedbackResponse
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var AWSGuruFrontendService = &smithy.ServiceSchema{Schema: &s_AWSGuruFrontendService, Version: "2019-09-19"}
+var sULMh = s(&iULMh, nil, &t1, kO, &eULMh)
+var sPkRY = s(&iPkRY, nil, &t2, kO, &ePkRY)
+var s9HlS = s(&i9HlS, nil, &t3, kO, &e9HlS)
+var s4XEw = s(&i4XEw, nil, &t4, kO, &e4XEw)
+var sbSXI = s(&ibSXI, nil, &t5, kO, &ebSXI)
+var sTcZg = s(&iTcZg, nil, &t6, kO, &eTcZg)
+var sqrDJ = s(&iqrDJ, nil, &t7, kO, &eqrDJ)
+var svbQx = s(&ivbQx, nil, &t8, kO, &evbQx)
+var sMRc5 = s(&iMRc5, nil, &t9, kO, &eMRc5)
+var s24GV = s(&i24GV, nil, &t10, kO, &e24GV)
+var sM9Sf = s(&iM9Sf, nil, &t11, kO, &eM9Sf)
+var srj6a = s(&irj6a, nil, &t12, kO, &erj6a)
+var sTF9d = s(&iTF9d, nil, &t13, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t14, kO, &edZFM)
+var sFjSB = s(&iFjSB, nil, nil, kV, &eFjSB)
+var srhKV = s(&irhKV, &mrhKV, &t15, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var sFhLE = s(&iFhLE, &mFhLE, nil, ke, &eFhLE)
+var sWyxJ = f("SECURITY", &pUnit, nil, nil, kT, &eWyxJ)
+var sCM85 = f("CODE_QUALITY", &pUnit, nil, nil, kT, &eCM85)
+var ss6Iy = s(&is6Iy, &ms6Iy, nil, kL, &es6Iy)
+var sROJi = f("member", &iFhLE, &mFhLE, nil, ke, &eROJi)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sIXPZ = s(&iIXPZ, nil, nil, ks, &eIXPZ)
+var shqkc = s(&ihqkc, nil, nil, ks, &ehqkc)
+var sqEU7 = s(&iqEU7, &mqEU7, nil, kT, &eqEU7)
+var sCRio = f("SourceBranchName", &iaOVx, nil, nil, ks, &eCRio)
+var scnCw = f("DestinationBranchName", &iaOVx, nil, nil, ks, &ecnCw)
+var saOVx = s(&iaOVx, nil, nil, ks, &eaOVx)
+var s3N1Y = s(&i3N1Y, nil, nil, ks, &e3N1Y)
+var sdzfO = s(&idzfO, nil, nil, ks, &edzfO)
+var sfzqH = s(&ifzqH, &mfzqH, nil, kT, &efzqH)
+var sswTK = f("SourceCodeArtifactsObjectKey", &i5Np4, nil, nil, ks, &eswTK)
+var spY4y = f("BuildArtifactsObjectKey", &i3N1Y, nil, nil, ks, &epY4y)
+var s91wM = s(&i91wM, &m91wM, nil, kT, &e91wM)
+var s8rjv = f("Name", &iLDAO, nil, nil, ks, &e8rjv)
+var soapa = s(&ioapa, &moapa, nil, kT, &eoapa)
+var siMRy = f("Name", &iLDAO, nil, nil, ks, &eiMRy)
+var subWH = f("CodeReviewArn", &ic9eP, nil, nil, ks, &eubWH)
+var sZDvp = f("RepositoryName", &iLDAO, nil, nil, ks, &eZDvp)
+var sGCve = f("Owner", &i4STZ, nil, nil, ks, &eGCve)
+var swn2p = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &ewn2p)
+var sBXah = f("State", &iEwn2, &mEwn2, nil, ke, &eBXah)
+var sc9Kz = f("StateReason", &im5Eb, nil, nil, ks, &ec9Kz)
+var sGkEF = f("CreatedTimeStamp", &iPtMB, nil, nil, kt, &eGkEF)
+var s1ecD = f("LastUpdatedTimeStamp", &iPtMB, nil, nil, kt, &e1ecD)
+var s3tij = f("Type", &i3d0L, &m3d0L, nil, ke, &e3tij)
+var snnIC = f("PullRequestId", &ic7Kc, nil, nil, ks, &ennIC)
+var sTI2b = f("SourceCodeType", &iQ6EV, &mQ6EV, nil, kT, &eTI2b)
+var sTrCC = f("AssociationArn", &iIXPZ, nil, nil, ks, &eTrCC)
+var s4dv3 = f("Metrics", &i2iy7, &m2iy7, nil, kT, &e4dv3)
+var s4Xkw = f("AnalysisTypes", &is6Iy, &ms6Iy, nil, kL, &e4Xkw)
+var sejtZ = f("ConfigFileState", &inxig, &mnxig, nil, ke, &eejtZ)
+var s8D0V = s(&i8D0V, nil, nil, ks, &e8D0V)
+var sSqmA = s(&iSqmA, &mSqmA, nil, kL, &eSqmA)
+var sIiT9 = f("member", &ikFNs, &mkFNs, nil, kT, &eIiT9)
+var skFNs = s(&ikFNs, &mkFNs, nil, kT, &ekFNs)
+var stQI9 = f("Name", &iLDAO, nil, nil, ks, &etQI9)
+var soMii = f("CodeReviewArn", &ic9eP, nil, nil, ks, &eoMii)
+var sUeDV = f("RepositoryName", &iLDAO, nil, nil, ks, &eUeDV)
+var sC17T = f("Owner", &i4STZ, nil, nil, ks, &eC17T)
+var sjety = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &ejety)
+var sWon6 = f("State", &iEwn2, &mEwn2, nil, ke, &eWon6)
+var scQLS = f("CreatedTimeStamp", &iPtMB, nil, nil, kt, &ecQLS)
+var s3qby = f("LastUpdatedTimeStamp", &iPtMB, nil, nil, kt, &e3qby)
+var s0kjJ = f("Type", &i3d0L, &m3d0L, nil, ke, &e0kjJ)
+var sFzuz = f("PullRequestId", &ic7Kc, nil, nil, ks, &eFzuz)
+var sQMT7 = f("MetricsSummary", &io6Az, &mo6Az, nil, kT, &eQMT7)
+var sJxiV = f("SourceCodeType", &iQ6EV, &mQ6EV, nil, kT, &eJxiV)
+var sgP6F = s(&igP6F, &mgP6F, nil, kT, &egP6F)
+var sYGR9 = f("RepositoryAnalysis", &i6aFd, &m6aFd, nil, kT, &eYGR9)
+var srHY0 = f("AnalysisTypes", &is6Iy, &ms6Iy, nil, kL, &erHY0)
+var sHBvG = s(&iHBvG, &mHBvG, nil, kT, &eHBvG)
+var sakjs = f("SourceCommit", &iVqY6, nil, nil, ks, &eakjs)
+var sDW7K = f("DestinationCommit", &iVqY6, nil, nil, ks, &eDW7K)
+var shh17 = f("MergeBaseCommit", &iVqY6, nil, nil, ks, &ehh17)
+var sVqY6 = s(&iVqY6, nil, nil, ks, &eVqY6)
+var snxig = s(&inxig, &mnxig, nil, ke, &enxig)
+var sRs7s = f("PRESENT", &pUnit, nil, nil, kT, &eRs7s)
+var s2QBn = f("ABSENT", &pUnit, nil, nil, kT, &e2QBn)
+var sU2wk = f("PRESENT_WITH_ERRORS", &pUnit, nil, nil, kT, &eU2wk)
+var srXRE = s(&irXRE, &mrXRE, &t16, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var sf4SA = s(&if4SA, nil, nil, ks, &ef4SA)
+var sYdQp = s(&iYdQp, &mYdQp, nil, ke, &eYdQp)
+var sNT5k = f("AoCmk", &pUnit, nil, nil, kT, &eNT5k)
+var s9DUN = f("CmCmk", &pUnit, nil, nil, kT, &e9DUN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var soHr9 = s(&ioHr9, &moHr9, nil, kT, &eoHr9)
+var s13G7 = f("Name", &i4AmB, nil, nil, ks, &e13G7)
+var sR2ei = f("State", &i05I0, nil, nil, ks, &eR2ei)
+var s4AmB = s(&i4AmB, nil, nil, ks, &e4AmB)
+var s05I0 = s(&i05I0, nil, nil, ks, &e05I0)
+var svDVM = s(&ivDVM, nil, nil, ks, &evDVM)
+var sfOu3 = s(&ifOu3, nil, nil, kl, &efOu3)
+var sw1MU = s(&iw1MU, &mw1MU, &t17, kT, &ew1MU)
+var svx6u = f("Message", &iuPT3, nil, nil, ks, &evx6u)
+var sEwn2 = s(&iEwn2, &mEwn2, nil, ke, &eEwn2)
+var sseSZ = f("COMPLETED", &pUnit, nil, nil, kT, &eseSZ)
+var so1dO = f("PENDING", &pUnit, nil, nil, kT, &eo1dO)
+var sYHHK = f("FAILED", &pUnit, nil, nil, kT, &eYHHK)
+var sBDOL = f("DELETING", &pUnit, nil, nil, kT, &eBDOL)
+var sUNoL = s(&iUNoL, &mUNoL, nil, kL, &eUNoL)
+var sZWVM = f("member", &iEwn2, &mEwn2, nil, ke, &eZWVM)
+var sQFwp = s(&iQFwp, &mQFwp, nil, kT, &eQFwp)
+var sYLQb = f("KMSKeyId", &iB9xG, nil, nil, ks, &eYLQb)
+var sF8vt = f("EncryptionOption", &iYdQp, &mYdQp, nil, ke, &eF8vt)
+var sB9xG = s(&iB9xG, nil, nil, ks, &eB9xG)
+var smBU4 = s(&imBU4, nil, nil, ki, &emBU4)
+var sIjEw = s(&iIjEw, nil, nil, kl, &eIjEw)
+var sMUMc = s(&iMUMc, nil, nil, ki, &eMUMc)
+var sqHyC = s(&iqHyC, nil, nil, ki, &eqHyC)
+var sOigd = s(&iOigd, nil, nil, ks, &eOigd)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s2iy7 = s(&i2iy7, &m2iy7, nil, kT, &e2iy7)
+var sGwTp = f("MeteredLinesOfCodeCount", &iIjEw, nil, nil, kl, &eGwTp)
+var saBp7 = f("SuppressedLinesOfCodeCount", &iIjEw, nil, nil, kl, &eaBp7)
+var sBPNr = f("FindingsCount", &ifOu3, nil, nil, kl, &eBPNr)
+var so6Az = s(&io6Az, &mo6Az, nil, kT, &eo6Az)
+var sUM9H = f("MeteredLinesOfCodeCount", &iIjEw, nil, nil, kl, &eUM9H)
+var s1x5O = f("SuppressedLinesOfCodeCount", &iIjEw, nil, nil, kl, &e1x5O)
+var sMHmb = f("FindingsCount", &ifOu3, nil, nil, kl, &eMHmb)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var s1dmE = s(&i1dmE, &m1dmE, nil, kL, &e1dmE)
+var szfFf = f("member", &iLDAO, nil, nil, ks, &ezfFf)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var soXX2 = s(&ioXX2, &moXX2, &t18, kT, &eoXX2)
+var sXmQ2 = f("Message", &iuPT3, nil, nil, ks, &eXmQ2)
+var s4STZ = s(&i4STZ, nil, nil, ks, &e4STZ)
+var saOyl = s(&iaOyl, &maOyl, nil, kL, &eaOyl)
+var sRool = f("member", &i4STZ, nil, nil, ks, &eRool)
+var s0gw9 = s(&i0gw9, &m0gw9, nil, ke, &e0gw9)
+var sp6ZW = f("CODE_COMMIT", &pUnit, nil, nil, kT, &ep6ZW)
+var syS2F = f("GIT_HUB", &pUnit, nil, nil, kT, &eyS2F)
+var sZO3w = f("BITBUCKET", &pUnit, nil, nil, kT, &eZO3w)
+var s1Pjp = f("GIT_HUB_ENTERPRISE_SERVER", &pUnit, nil, nil, kT, &e1Pjp)
+var s8R2Z = f("S3_BUCKET", &pUnit, nil, nil, kT, &e8R2Z)
+var sl5Sv = s(&il5Sv, &ml5Sv, nil, kL, &el5Sv)
+var sYdHe = f("member", &i0gw9, &m0gw9, nil, ke, &eYdHe)
+var sc7Kc = s(&ic7Kc, nil, nil, ks, &ec7Kc)
+var stGZv = s(&itGZv, &mtGZv, nil, ke, &etGZv)
+var senGJ = f("THUMBS_UP", &pUnit, nil, nil, kT, &eenGJ)
+var s9i1d = f("THUMBS_DOWN", &pUnit, nil, nil, kT, &e9i1d)
+var s5dpz = s(&i5dpz, &m5dpz, nil, kL, &e5dpz)
+var sX9yp = f("member", &itGZv, &mtGZv, nil, ke, &eX9yp)
+var sGMZn = s(&iGMZn, &mGMZn, nil, ke, &eGMZn)
+var sUQsD = f("AWS_BEST_PRACTICES", &pUnit, nil, nil, kT, &eUQsD)
+var s0jwd = f("AWS_CLOUDFORMATION_ISSUES", &pUnit, nil, nil, kT, &e0jwd)
+var snbfs = f("DUPLICATE_CODE", &pUnit, nil, nil, kT, &enbfs)
+var sCGVT = f("CODE_MAINTENANCE_ISSUES", &pUnit, nil, nil, kT, &eCGVT)
+var sDNrf = f("CONCURRENCY_ISSUES", &pUnit, nil, nil, kT, &eDNrf)
+var sA1rR = f("INPUT_VALIDATIONS", &pUnit, nil, nil, kT, &eA1rR)
+var sY9KB = f("PYTHON_BEST_PRACTICES", &pUnit, nil, nil, kT, &eY9KB)
+var sBNbe = f("JAVA_BEST_PRACTICES", &pUnit, nil, nil, kT, &eBNbe)
+var sD8Ac = f("RESOURCE_LEAKS", &pUnit, nil, nil, kT, &eD8Ac)
+var sU7qj = f("SECURITY_ISSUES", &pUnit, nil, nil, kT, &eU7qj)
+var s1whk = f("CODE_INCONSISTENCIES", &pUnit, nil, nil, kT, &e1whk)
+var swVjk = s(&iwVjk, &mwVjk, nil, kT, &ewVjk)
+var s0Zii = f("CodeReviewArn", &ic9eP, nil, nil, ks, &e0Zii)
+var sVeSQ = f("RecommendationId", &iXqav, nil, nil, ks, &eVeSQ)
+var sSCt8 = f("Reactions", &i5dpz, &m5dpz, nil, kL, &eSCt8)
+var saeFH = f("UserId", &iS4SE, nil, nil, ks, &eaeFH)
+var sDR8k = f("CreatedTimeStamp", &iPtMB, nil, nil, kt, &eDR8k)
+var sdAM0 = f("LastUpdatedTimeStamp", &iPtMB, nil, nil, kt, &edAM0)
+var sldsv = s(&ildsv, &mldsv, nil, kL, &eldsv)
+var scA6n = f("member", &i2R1j, &m2R1j, nil, kT, &ecA6n)
+var s2R1j = s(&i2R1j, &m2R1j, nil, kT, &e2R1j)
+var sTaZR = f("RecommendationId", &iXqav, nil, nil, ks, &eTaZR)
+var sSTq7 = f("Reactions", &i5dpz, &m5dpz, nil, kL, &eSTq7)
+var sn4y8 = f("UserId", &iS4SE, nil, nil, ks, &en4y8)
+var sXqav = s(&iXqav, nil, nil, ks, &eXqav)
+var splYx = s(&iplYx, &mplYx, nil, kL, &eplYx)
+var sWDiW = f("member", &iXqav, nil, nil, ks, &eWDiW)
+var sRQix = s(&iRQix, &mRQix, nil, kL, &eRQix)
+var sX8wi = f("member", &is4Cq, &ms4Cq, nil, kT, &eX8wi)
+var ss4Cq = s(&is4Cq, &ms4Cq, nil, kT, &es4Cq)
+var sCaQ4 = f("FilePath", &ivDVM, nil, nil, ks, &eCaQ4)
+var siTHK = f("RecommendationId", &iXqav, nil, nil, ks, &eiTHK)
+var sAvNa = f("StartLine", &imBU4, nil, nil, ki, &eAvNa)
+var sNvGn = f("EndLine", &imBU4, nil, nil, ki, &eNvGn)
+var sWppY = f("Description", &iCkTb, nil, nil, ks, &eWppY)
+var sXrJq = f("RecommendationCategory", &iGMZn, &mGMZn, nil, ke, &eXrJq)
+var sU4lL = f("RuleMetadata", &i29Gz, &m29Gz, nil, kT, &eU4lL)
+var sDG4w = f("Severity", &i9OxQ, &m9OxQ, nil, ke, &eDG4w)
+var s8hnc = s(&i8hnc, &m8hnc, nil, kT, &e8hnc)
+var sbXMP = f("CodeCommit", &i91wM, &m91wM, nil, kT, &ebXMP)
+var srdN4 = f("Bitbucket", &i9TO3, &m9TO3, nil, kT, &erdN4)
+var s6X7J = f("GitHubEnterpriseServer", &i9TO3, &m9TO3, nil, kT, &e6X7J)
+var sC7EN = f("S3Bucket", &iLABR, &mLABR, nil, kT, &eC7EN)
+var s6aFd = s(&i6aFd, &m6aFd, nil, kT, &e6aFd)
+var sOPAL = f("RepositoryHead", &ixDcS, &mxDcS, nil, kT, &eOPAL)
+var ssINA = f("SourceCodeType", &iQ6EV, &mQ6EV, nil, kT, &esINA)
+var stU7Q = s(&itU7Q, &mtU7Q, nil, kT, &etU7Q)
+var sbYAW = f("AssociationId", &ihqkc, nil, nil, ks, &ebYAW)
+var s14US = f("AssociationArn", &ic9eP, nil, nil, ks, &e14US)
+var sP7Q9 = f("ConnectionArn", &if4SA, nil, nil, ks, &eP7Q9)
+var sHtsY = f("Name", &iLDAO, nil, nil, ks, &eHtsY)
+var sglbg = f("Owner", &i4STZ, nil, nil, ks, &eglbg)
+var smc1P = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &emc1P)
+var sx0QC = f("State", &i6vHG, &m6vHG, nil, ke, &ex0QC)
+var socWC = f("StateReason", &im5Eb, nil, nil, ks, &eocWC)
+var sX6Ho = f("LastUpdatedTimeStamp", &iPtMB, nil, nil, kt, &eX6Ho)
+var sX2cB = f("CreatedTimeStamp", &iPtMB, nil, nil, kt, &eX2cB)
+var s8jvm = f("KMSKeyDetails", &iQFwp, &mQFwp, nil, kT, &e8jvm)
+var sYVMR = f("S3RepositoryDetails", &i55kp, &m55kp, nil, kT, &eYVMR)
+var s6vHG = s(&i6vHG, &m6vHG, nil, ke, &e6vHG)
+var s2FmL = f("ASSOCIATED", &pUnit, nil, nil, kT, &e2FmL)
+var skUiP = f("ASSOCIATING", &pUnit, nil, nil, kT, &ekUiP)
+var sUrxQ = f("FAILED", &pUnit, nil, nil, kT, &eUrxQ)
+var skiBy = f("DISASSOCIATING", &pUnit, nil, nil, kT, &ekiBy)
+var sTcSm = f("DISASSOCIATED", &pUnit, nil, nil, kT, &eTcSm)
+var srv6l = s(&irv6l, &mrv6l, nil, kL, &erv6l)
+var salER = f("member", &i6vHG, &m6vHG, nil, ke, &ealER)
+var sSxuF = s(&iSxuF, &mSxuF, nil, kL, &eSxuF)
+var sfKdt = f("member", &imtRJ, &mmtRJ, nil, kT, &efKdt)
+var smtRJ = s(&imtRJ, &mmtRJ, nil, kT, &emtRJ)
+var skbGa = f("AssociationArn", &ic9eP, nil, nil, ks, &ekbGa)
+var sRrTJ = f("ConnectionArn", &if4SA, nil, nil, ks, &eRrTJ)
+var scuCx = f("LastUpdatedTimeStamp", &iPtMB, nil, nil, kt, &ecuCx)
+var sflCF = f("AssociationId", &ihqkc, nil, nil, ks, &eflCF)
+var sgfN0 = f("Name", &iLDAO, nil, nil, ks, &egfN0)
+var sBSCX = f("Owner", &i4STZ, nil, nil, ks, &eBSCX)
+var sLiFU = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &eLiFU)
+var slkbE = f("State", &i6vHG, &m6vHG, nil, ke, &elkbE)
+var sxDcS = s(&ixDcS, &mxDcS, nil, kT, &exDcS)
+var s5Pyz = f("BranchName", &iaOVx, nil, nil, ks, &e5Pyz)
+var sOeH5 = s(&iOeH5, &mOeH5, nil, kL, &eOeH5)
+var sl1r0 = f("member", &iLDAO, nil, nil, ks, &el1r0)
+var s2AgQ = s(&i2AgQ, nil, nil, ks, &e2AgQ)
+var sq0Uy = s(&iq0Uy, nil, nil, ks, &eq0Uy)
+var s5k0f = s(&i5k0f, &m5k0f, nil, kT, &e5k0f)
+var szy9k = f("RequestId", &iq0Uy, nil, nil, ks, &ezy9k)
+var sdfDu = f("Requester", &i2AgQ, nil, nil, ks, &edfDu)
+var sm0WD = f("EventInfo", &ioHr9, &moHr9, nil, kT, &em0WD)
+var slJJe = f("VendorName", &iPzsS, &mPzsS, nil, ke, &elJJe)
+var svunP = s(&ivunP, &mvunP, &t18, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var s64TD = s(&i64TD, nil, nil, ks, &e64TD)
+var s29Gz = s(&i29Gz, &m29Gz, nil, kT, &e29Gz)
+var sCkoz = f("RuleId", &i64TD, nil, nil, ks, &eCkoz)
+var sr90w = f("RuleName", &iTzsn, nil, nil, ks, &er90w)
+var s6jGC = f("ShortDescription", &i2Bs5, nil, nil, ks, &e6jGC)
+var s7H78 = f("LongDescription", &iOigd, nil, nil, ks, &e7H78)
+var sPwWx = f("RuleTags", &imAu2, &mmAu2, nil, kL, &ePwWx)
+var sTzsn = s(&iTzsn, nil, nil, ks, &eTzsn)
+var smG23 = s(&imG23, nil, nil, ks, &emG23)
+var smAu2 = s(&imAu2, &mmAu2, nil, kL, &emAu2)
+var s0upN = f("member", &imG23, nil, nil, ks, &e0upN)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sFbPL = s(&iFbPL, &mFbPL, nil, kT, &eFbPL)
+var sEOxK = f("Name", &iLDAO, nil, nil, ks, &eEOxK)
+var sgIVl = f("Details", &i55kp, &m55kp, nil, kT, &egIVl)
+var sLABR = s(&iLABR, &mLABR, nil, kT, &eLABR)
+var s9GlM = f("Name", &iLDAO, nil, nil, ks, &e9GlM)
+var s3u0C = f("BucketName", &ioY9E, nil, nil, ks, &e3u0C)
+var s55kp = s(&i55kp, &m55kp, nil, kT, &e55kp)
+var sF2mS = f("BucketName", &ioY9E, nil, nil, ks, &eF2mS)
+var sTsWp = f("CodeArtifacts", &ifzqH, &mfzqH, nil, kT, &eTsWp)
+var s9OxQ = s(&i9OxQ, &m9OxQ, nil, ke, &e9OxQ)
+var sJROj = f("INFO", &pUnit, nil, nil, kT, &eJROj)
+var sw7BW = f("LOW", &pUnit, nil, nil, kT, &ew7BW)
+var sFUsB = f("MEDIUM", &pUnit, nil, nil, kT, &eFUsB)
+var srLK3 = f("HIGH", &pUnit, nil, nil, kT, &erLK3)
+var s9wpI = f("CRITICAL", &pUnit, nil, nil, kT, &e9wpI)
+var s2Bs5 = s(&i2Bs5, nil, nil, ks, &e2Bs5)
+var s5Np4 = s(&i5Np4, nil, nil, ks, &e5Np4)
+var sQ6EV = s(&iQ6EV, &mQ6EV, nil, kT, &eQ6EV)
+var s3KGU = f("CommitDiff", &iHBvG, &mHBvG, nil, kT, &e3KGU)
+var sHJcI = f("RepositoryHead", &ixDcS, &mxDcS, nil, kT, &eHJcI)
+var swo4I = f("BranchDiff", &iqEU7, &mqEU7, nil, kT, &ewo4I)
+var sCIaZ = f("S3BucketRepository", &iFbPL, &mFbPL, nil, kT, &eCIaZ)
+var sTbxt = f("RequestMetadata", &i5k0f, &m5k0f, nil, kT, &eTbxt)
+var sm5Eb = s(&im5Eb, nil, nil, ks, &em5Eb)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sCkTb = s(&iCkTb, nil, nil, ks, &eCkTb)
+var s9TO3 = s(&i9TO3, &m9TO3, nil, kT, &e9TO3)
+var sIeA7 = f("Name", &iLDAO, nil, nil, ks, &eIeA7)
+var sKWjr = f("ConnectionArn", &if4SA, nil, nil, ks, &eKWjr)
+var se2UM = f("Owner", &i4STZ, nil, nil, ks, &ee2UM)
+var sOkKV = s(&iOkKV, &mOkKV, &t19, kT, &eOkKV)
+var smGb8 = f("Message", &iuPT3, nil, nil, ks, &emGb8)
+var sPtMB = s(&iPtMB, nil, nil, kt, &ePtMB)
+var s3d0L = s(&i3d0L, &m3d0L, nil, ke, &e3d0L)
+var swfHF = f("PULL_REQUEST", &pUnit, nil, nil, kT, &ewfHF)
+var sQxS6 = f("REPOSITORY_ANALYSIS", &pUnit, nil, nil, kT, &eQxS6)
+var sS4SE = s(&iS4SE, nil, nil, ks, &eS4SE)
+var swP3J = s(&iwP3J, &mwP3J, nil, kL, &ewP3J)
+var sYXsZ = f("member", &iS4SE, nil, nil, ks, &eYXsZ)
+var sOfYK = s(&iOfYK, &mOfYK, &t20, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sPzsS = s(&iPzsS, &mPzsS, nil, ke, &ePzsS)
+var sWjRV = f("GITHUB", &pUnit, nil, nil, kT, &eWjRV)
+var s6Ey5 = f("GITLAB", &pUnit, nil, nil, kT, &e6Ey5)
+var shlgx = f("NATIVE_S3", &pUnit, nil, nil, kT, &ehlgx)
+var sdEhD = s(&idEhD, &mdEhD, nil, kT, &edEhD)
+var si79Q = f("Repository", &i8hnc, &m8hnc, nil, kT, &ei79Q)
+var stvdl = f("ClientRequestToken", &idzfO, nil, nil, ks, &etvdl)
+var sy4WV = f("Tags", &i3suJ, &m3suJ, nil, kM, &ey4WV)
+var shva6 = f("KMSKeyDetails", &iQFwp, &mQFwp, nil, kT, &ehva6)
+var scIj7 = s(&icIj7, &mcIj7, nil, kT, &ecIj7)
+var sfO0g = f("RepositoryAssociation", &itU7Q, &mtU7Q, nil, kT, &efO0g)
+var sl1Xz = f("Tags", &i3suJ, &m3suJ, nil, kM, &el1Xz)
+var sXJU8 = s(&iXJU8, &mXJU8, nil, kT, &eXJU8)
+var s2JCu = f("Name", &i8D0V, nil, nil, ks, &e2JCu)
+var sNPt4 = f("RepositoryAssociationArn", &iIXPZ, nil, nil, ks, &eNPt4)
+var sKxU8 = f("Type", &igP6F, &mgP6F, nil, kT, &eKxU8)
+var slAtk = f("ClientRequestToken", &idzfO, nil, nil, ks, &elAtk)
+var sv2y3 = s(&iv2y3, &mv2y3, nil, kT, &ev2y3)
+var sspbC = f("CodeReview", &ioapa, &moapa, nil, kT, &espbC)
+var sVUho = s(&iVUho, &mVUho, nil, kT, &eVUho)
+var s2r4f = f("CodeReviewArn", &ic9eP, nil, &t21, ks, &e2r4f)
+var s1oRm = s(&i1oRm, &m1oRm, nil, kT, &e1oRm)
+var sn5Cv = f("CodeReview", &ioapa, &moapa, nil, kT, &en5Cv)
+var ss6EF = s(&is6EF, &ms6EF, nil, kT, &es6EF)
+var skRn2 = f("CodeReviewArn", &ic9eP, nil, &t21, ks, &ekRn2)
+var sZ5Pn = f("RecommendationId", &iXqav, nil, &t22, ks, &eZ5Pn)
+var sndJ2 = f("UserId", &iS4SE, nil, &t23, ks, &endJ2)
+var sHzCQ = s(&iHzCQ, &mHzCQ, nil, kT, &eHzCQ)
+var s9pAw = f("RecommendationFeedback", &iwVjk, &mwVjk, nil, kT, &e9pAw)
+var s4Uug = s(&i4Uug, &m4Uug, nil, kT, &e4Uug)
+var ssnFr = f("AssociationArn", &iIXPZ, nil, &t21, ks, &esnFr)
+var sV815 = s(&iV815, &mV815, nil, kT, &eV815)
+var sHuFl = f("RepositoryAssociation", &itU7Q, &mtU7Q, nil, kT, &eHuFl)
+var spO7v = f("Tags", &i3suJ, &m3suJ, nil, kM, &epO7v)
+var sdWHz = s(&idWHz, &mdWHz, nil, kT, &edWHz)
+var s66nm = f("AssociationArn", &iIXPZ, nil, &t21, ks, &e66nm)
+var sYDh1 = s(&iYDh1, &mYDh1, nil, kT, &eYDh1)
+var sURMz = f("RepositoryAssociation", &itU7Q, &mtU7Q, nil, kT, &eURMz)
+var sxrm1 = f("Tags", &i3suJ, &m3suJ, nil, kM, &exrm1)
+var sNzSB = s(&iNzSB, &mNzSB, nil, kT, &eNzSB)
+var swHx4 = f("ProviderTypes", &il5Sv, &ml5Sv, &t24, kL, &ewHx4)
+var sYpqT = f("States", &iUNoL, &mUNoL, &t25, kL, &eYpqT)
+var sMBw4 = f("RepositoryNames", &iOeH5, &mOeH5, &t26, kL, &eMBw4)
+var sPvNq = f("Type", &i3d0L, &m3d0L, &t27, ke, &ePvNq)
+var sCbnN = f("MaxResults", &iMUMc, nil, &t28, ki, &eCbnN)
+var s8Cpr = f("NextToken", &iEW8R, nil, &t29, ks, &e8Cpr)
+var spHfE = s(&ipHfE, &mpHfE, nil, kT, &epHfE)
+var sWnjZ = f("CodeReviewSummaries", &iSqmA, &mSqmA, nil, kL, &eWnjZ)
+var s147W = f("NextToken", &iEW8R, nil, nil, ks, &e147W)
+var sZnWE = s(&iZnWE, &mZnWE, nil, kT, &eZnWE)
+var sKhA7 = f("NextToken", &iEW8R, nil, &t29, ks, &eKhA7)
+var sw9iv = f("MaxResults", &iXYwW, nil, &t28, ki, &ew9iv)
+var sPr9L = f("CodeReviewArn", &ic9eP, nil, &t21, ks, &ePr9L)
+var sPO74 = f("UserIds", &iwP3J, &mwP3J, &t30, kL, &ePO74)
+var sBYZW = f("RecommendationIds", &iplYx, &mplYx, &t31, kL, &eBYZW)
+var s8qfF = s(&i8qfF, &m8qfF, nil, kT, &e8qfF)
+var sfVaZ = f("RecommendationFeedbackSummaries", &ildsv, &mldsv, nil, kL, &efVaZ)
+var srJPR = f("NextToken", &iEW8R, nil, nil, ks, &erJPR)
+var sH7b7 = s(&iH7b7, &mH7b7, nil, kT, &eH7b7)
+var sCS0U = f("NextToken", &iEW8R, nil, &t29, ks, &eCS0U)
+var ssEA1 = f("MaxResults", &iqHyC, nil, &t28, ki, &esEA1)
+var sEBnV = f("CodeReviewArn", &ic9eP, nil, &t21, ks, &eEBnV)
+var snd0R = s(&ind0R, &mnd0R, nil, kT, &end0R)
+var sVYpN = f("RecommendationSummaries", &iRQix, &mRQix, nil, kL, &eVYpN)
+var sBMuk = f("NextToken", &iEW8R, nil, nil, ks, &eBMuk)
+var sPkSE = s(&iPkSE, &mPkSE, nil, kT, &ePkSE)
+var sMqde = f("ProviderTypes", &il5Sv, &ml5Sv, &t32, kL, &eMqde)
+var sBNKa = f("States", &irv6l, &mrv6l, &t33, kL, &eBNKa)
+var sQIVU = f("Names", &i1dmE, &m1dmE, &t34, kL, &eQIVU)
+var sGDMb = f("Owners", &iaOyl, &maOyl, &t35, kL, &eGDMb)
+var sAACl = f("MaxResults", &iXYwW, nil, &t28, ki, &eAACl)
+var s0mmN = f("NextToken", &iEW8R, nil, &t29, ks, &e0mmN)
+var sWXPs = s(&iWXPs, &mWXPs, nil, kT, &eWXPs)
+var sD4Pb = f("RepositoryAssociationSummaries", &iSxuF, &mSxuF, nil, kL, &eD4Pb)
+var s4H2W = f("NextToken", &iEW8R, nil, nil, ks, &e4H2W)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iIXPZ, nil, &t21, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &i3suJ, &m3suJ, nil, kM, &eXaSM)
+var sdl3o = s(&idl3o, &mdl3o, nil, kT, &edl3o)
+var sLSLS = f("CodeReviewArn", &ic9eP, nil, nil, ks, &eLSLS)
+var sSMBT = f("RecommendationId", &iXqav, nil, nil, ks, &eSMBT)
+var sJ3rt = f("Reactions", &i5dpz, &m5dpz, nil, kL, &eJ3rt)
+var sO51j = s(&iO51j, nil, nil, kT, &eO51j)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iIXPZ, nil, &t21, ks, &eyYnI)
+var seLaW = f("Tags", &i3suJ, &m3suJ, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iIXPZ, nil, &t21, ks, &e0qZ7)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t36, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+
+var AssociateRepository = &sULMh
+
+var CreateCodeReview = &sPkRY
+
+var DescribeCodeReview = &s9HlS
+
+var DescribeRecommendationFeedback = &s4XEw
+
+var DescribeRepositoryAssociation = &sbSXI
+
+var DisassociateRepository = &sTcZg
+
+var ListCodeReviews = &sqrDJ
+
+var ListRecommendationFeedback = &svbQx
+
+var ListRecommendations = &sMRc5
+
+var ListRepositoryAssociations = &s24GV
+
+var ListTagsForResource = &sM9Sf
+
+var PutRecommendationFeedback = &srj6a
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _AWSGuruFrontendService = &sFjSB
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AnalysisType = &sFhLE
+var AnalysisType_SECURITY = &sWyxJ
+var AnalysisType_CODE_QUALITY = &sCM85
+
+var _AnalysisTypes = &ss6Iy
+var _AnalysisTypes_member = &sROJi
+
+var _Arn = &sc9eP
+
+var _AssociationArn = &sIXPZ
+
+var _AssociationId = &shqkc
+
+var BranchDiffSourceCodeType = &sqEU7
+var BranchDiffSourceCodeType_SourceBranchName = &sCRio
+var BranchDiffSourceCodeType_DestinationBranchName = &scnCw
+
+var _BranchName = &saOVx
+
+var _BuildArtifactsObjectKey = &s3N1Y
+
+var _ClientRequestToken = &sdzfO
+
+var CodeArtifacts = &sfzqH
+var CodeArtifacts_SourceCodeArtifactsObjectKey = &sswTK
+var CodeArtifacts_BuildArtifactsObjectKey = &spY4y
+
+var CodeCommitRepository = &s91wM
+var CodeCommitRepository_Name = &s8rjv
+
+var CodeReview = &soapa
+var CodeReview_Name = &siMRy
+var CodeReview_CodeReviewArn = &subWH
+var CodeReview_RepositoryName = &sZDvp
+var CodeReview_Owner = &sGCve
+var CodeReview_ProviderType = &swn2p
+var CodeReview_State = &sBXah
+var CodeReview_StateReason = &sc9Kz
+var CodeReview_CreatedTimeStamp = &sGkEF
+var CodeReview_LastUpdatedTimeStamp = &s1ecD
+var CodeReview_Type = &s3tij
+var CodeReview_PullRequestId = &snnIC
+var CodeReview_SourceCodeType = &sTI2b
+var CodeReview_AssociationArn = &sTrCC
+var CodeReview_Metrics = &s4dv3
+var CodeReview_AnalysisTypes = &s4Xkw
+var CodeReview_ConfigFileState = &sejtZ
+
+var _CodeReviewName = &s8D0V
+
+var _CodeReviewSummaries = &sSqmA
+var _CodeReviewSummaries_member = &sIiT9
+
+var CodeReviewSummary = &skFNs
+var CodeReviewSummary_Name = &stQI9
+var CodeReviewSummary_CodeReviewArn = &soMii
+var CodeReviewSummary_RepositoryName = &sUeDV
+var CodeReviewSummary_Owner = &sC17T
+var CodeReviewSummary_ProviderType = &sjety
+var CodeReviewSummary_State = &sWon6
+var CodeReviewSummary_CreatedTimeStamp = &scQLS
+var CodeReviewSummary_LastUpdatedTimeStamp = &s3qby
+var CodeReviewSummary_Type = &s0kjJ
+var CodeReviewSummary_PullRequestId = &sFzuz
+var CodeReviewSummary_MetricsSummary = &sQMT7
+var CodeReviewSummary_SourceCodeType = &sJxiV
+
+var CodeReviewType = &sgP6F
+var CodeReviewType_RepositoryAnalysis = &sYGR9
+var CodeReviewType_AnalysisTypes = &srHY0
+
+var CommitDiffSourceCodeType = &sHBvG
+var CommitDiffSourceCodeType_SourceCommit = &sakjs
+var CommitDiffSourceCodeType_DestinationCommit = &sDW7K
+var CommitDiffSourceCodeType_MergeBaseCommit = &shh17
+
+var _CommitId = &sVqY6
+
+var ConfigFileState = &snxig
+var ConfigFileState_PRESENT = &sRs7s
+var ConfigFileState_ABSENT = &s2QBn
+var ConfigFileState_PRESENT_WITH_ERRORS = &sU2wk
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _ConnectionArn = &sf4SA
+
+var EncryptionOption = &sYdQp
+var EncryptionOption_AoCmk = &sNT5k
+var EncryptionOption_CmCmk = &s9DUN
+
+var _ErrorMessage = &suPT3
+
+var EventInfo = &soHr9
+var EventInfo_Name = &s13G7
+var EventInfo_State = &sR2ei
+
+var _EventName = &s4AmB
+
+var _EventState = &s05I0
+
+var _FilePath = &svDVM
+
+var _FindingsCount = &sfOu3
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var JobState = &sEwn2
+var JobState_COMPLETED = &sseSZ
+var JobState_PENDING = &so1dO
+var JobState_FAILED = &sYHHK
+var JobState_DELETING = &sBDOL
+
+var _JobStates = &sUNoL
+var _JobStates_member = &sZWVM
+
+var KMSKeyDetails = &sQFwp
+var KMSKeyDetails_KMSKeyId = &sYLQb
+var KMSKeyDetails_EncryptionOption = &sF8vt
+
+var _KMSKeyId = &sB9xG
+
+var _LineNumber = &smBU4
+
+var _LinesOfCodeCount = &sIjEw
+
+var _ListCodeReviewsMaxResults = &sMUMc
+
+var _ListRecommendationsMaxResults = &sqHyC
+
+var _LongDescription = &sOigd
+
+var _MaxResults = &sXYwW
+
+var Metrics = &s2iy7
+var Metrics_MeteredLinesOfCodeCount = &sGwTp
+var Metrics_SuppressedLinesOfCodeCount = &saBp7
+var Metrics_FindingsCount = &sBPNr
+
+var MetricsSummary = &so6Az
+var MetricsSummary_MeteredLinesOfCodeCount = &sUM9H
+var MetricsSummary_SuppressedLinesOfCodeCount = &s1x5O
+var MetricsSummary_FindingsCount = &sMHmb
+
+var _Name = &sLDAO
+
+var _Names = &s1dmE
+var _Names_member = &szfFf
+
+var _NextToken = &sEW8R
+
+var NotFoundException = &soXX2
+var NotFoundException_Message = &sXmQ2
+
+var _Owner = &s4STZ
+
+var _Owners = &saOyl
+var _Owners_member = &sRool
+
+var ProviderType = &s0gw9
+var ProviderType_CODE_COMMIT = &sp6ZW
+var ProviderType_GIT_HUB = &syS2F
+var ProviderType_BITBUCKET = &sZO3w
+var ProviderType_GIT_HUB_ENTERPRISE_SERVER = &s1Pjp
+var ProviderType_S3_BUCKET = &s8R2Z
+
+var _ProviderTypes = &sl5Sv
+var _ProviderTypes_member = &sYdHe
+
+var _PullRequestId = &sc7Kc
+
+var Reaction = &stGZv
+var Reaction_THUMBS_UP = &senGJ
+var Reaction_THUMBS_DOWN = &s9i1d
+
+var _Reactions = &s5dpz
+var _Reactions_member = &sX9yp
+
+var RecommendationCategory = &sGMZn
+var RecommendationCategory_AWS_BEST_PRACTICES = &sUQsD
+var RecommendationCategory_AWS_CLOUDFORMATION_ISSUES = &s0jwd
+var RecommendationCategory_DUPLICATE_CODE = &snbfs
+var RecommendationCategory_CODE_MAINTENANCE_ISSUES = &sCGVT
+var RecommendationCategory_CONCURRENCY_ISSUES = &sDNrf
+var RecommendationCategory_INPUT_VALIDATIONS = &sA1rR
+var RecommendationCategory_PYTHON_BEST_PRACTICES = &sY9KB
+var RecommendationCategory_JAVA_BEST_PRACTICES = &sBNbe
+var RecommendationCategory_RESOURCE_LEAKS = &sD8Ac
+var RecommendationCategory_SECURITY_ISSUES = &sU7qj
+var RecommendationCategory_CODE_INCONSISTENCIES = &s1whk
+
+var RecommendationFeedback = &swVjk
+var RecommendationFeedback_CodeReviewArn = &s0Zii
+var RecommendationFeedback_RecommendationId = &sVeSQ
+var RecommendationFeedback_Reactions = &sSCt8
+var RecommendationFeedback_UserId = &saeFH
+var RecommendationFeedback_CreatedTimeStamp = &sDR8k
+var RecommendationFeedback_LastUpdatedTimeStamp = &sdAM0
+
+var _RecommendationFeedbackSummaries = &sldsv
+var _RecommendationFeedbackSummaries_member = &scA6n
+
+var RecommendationFeedbackSummary = &s2R1j
+var RecommendationFeedbackSummary_RecommendationId = &sTaZR
+var RecommendationFeedbackSummary_Reactions = &sSTq7
+var RecommendationFeedbackSummary_UserId = &sn4y8
+
+var _RecommendationId = &sXqav
+
+var _RecommendationIds = &splYx
+var _RecommendationIds_member = &sWDiW
+
+var _RecommendationSummaries = &sRQix
+var _RecommendationSummaries_member = &sX8wi
+
+var RecommendationSummary = &ss4Cq
+var RecommendationSummary_FilePath = &sCaQ4
+var RecommendationSummary_RecommendationId = &siTHK
+var RecommendationSummary_StartLine = &sAvNa
+var RecommendationSummary_EndLine = &sNvGn
+var RecommendationSummary_Description = &sWppY
+var RecommendationSummary_RecommendationCategory = &sXrJq
+var RecommendationSummary_RuleMetadata = &sU4lL
+var RecommendationSummary_Severity = &sDG4w
+
+var Repository = &s8hnc
+var Repository_CodeCommit = &sbXMP
+var Repository_Bitbucket = &srdN4
+var Repository_GitHubEnterpriseServer = &s6X7J
+var Repository_S3Bucket = &sC7EN
+
+var RepositoryAnalysis = &s6aFd
+var RepositoryAnalysis_RepositoryHead = &sOPAL
+var RepositoryAnalysis_SourceCodeType = &ssINA
+
+var RepositoryAssociation = &stU7Q
+var RepositoryAssociation_AssociationId = &sbYAW
+var RepositoryAssociation_AssociationArn = &s14US
+var RepositoryAssociation_ConnectionArn = &sP7Q9
+var RepositoryAssociation_Name = &sHtsY
+var RepositoryAssociation_Owner = &sglbg
+var RepositoryAssociation_ProviderType = &smc1P
+var RepositoryAssociation_State = &sx0QC
+var RepositoryAssociation_StateReason = &socWC
+var RepositoryAssociation_LastUpdatedTimeStamp = &sX6Ho
+var RepositoryAssociation_CreatedTimeStamp = &sX2cB
+var RepositoryAssociation_KMSKeyDetails = &s8jvm
+var RepositoryAssociation_S3RepositoryDetails = &sYVMR
+
+var RepositoryAssociationState = &s6vHG
+var RepositoryAssociationState_ASSOCIATED = &s2FmL
+var RepositoryAssociationState_ASSOCIATING = &skUiP
+var RepositoryAssociationState_FAILED = &sUrxQ
+var RepositoryAssociationState_DISASSOCIATING = &skiBy
+var RepositoryAssociationState_DISASSOCIATED = &sTcSm
+
+var _RepositoryAssociationStates = &srv6l
+var _RepositoryAssociationStates_member = &salER
+
+var _RepositoryAssociationSummaries = &sSxuF
+var _RepositoryAssociationSummaries_member = &sfKdt
+
+var RepositoryAssociationSummary = &smtRJ
+var RepositoryAssociationSummary_AssociationArn = &skbGa
+var RepositoryAssociationSummary_ConnectionArn = &sRrTJ
+var RepositoryAssociationSummary_LastUpdatedTimeStamp = &scuCx
+var RepositoryAssociationSummary_AssociationId = &sflCF
+var RepositoryAssociationSummary_Name = &sgfN0
+var RepositoryAssociationSummary_Owner = &sBSCX
+var RepositoryAssociationSummary_ProviderType = &sLiFU
+var RepositoryAssociationSummary_State = &slkbE
+
+var RepositoryHeadSourceCodeType = &sxDcS
+var RepositoryHeadSourceCodeType_BranchName = &s5Pyz
+
+var _RepositoryNames = &sOeH5
+var _RepositoryNames_member = &sl1r0
+
+var _Requester = &s2AgQ
+
+var _RequestId = &sq0Uy
+
+var RequestMetadata = &s5k0f
+var RequestMetadata_RequestId = &szy9k
+var RequestMetadata_Requester = &sdfDu
+var RequestMetadata_EventInfo = &sm0WD
+var RequestMetadata_VendorName = &slJJe
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _RuleId = &s64TD
+
+var RuleMetadata = &s29Gz
+var RuleMetadata_RuleId = &sCkoz
+var RuleMetadata_RuleName = &sr90w
+var RuleMetadata_ShortDescription = &s6jGC
+var RuleMetadata_LongDescription = &s7H78
+var RuleMetadata_RuleTags = &sPwWx
+
+var _RuleName = &sTzsn
+
+var _RuleTag = &smG23
+
+var _RuleTags = &smAu2
+var _RuleTags_member = &s0upN
+
+var _S3BucketName = &soY9E
+
+var S3BucketRepository = &sFbPL
+var S3BucketRepository_Name = &sEOxK
+var S3BucketRepository_Details = &sgIVl
+
+var S3Repository = &sLABR
+var S3Repository_Name = &s9GlM
+var S3Repository_BucketName = &s3u0C
+
+var S3RepositoryDetails = &s55kp
+var S3RepositoryDetails_BucketName = &sF2mS
+var S3RepositoryDetails_CodeArtifacts = &sTsWp
+
+var Severity = &s9OxQ
+var Severity_INFO = &sJROj
+var Severity_LOW = &sw7BW
+var Severity_MEDIUM = &sFUsB
+var Severity_HIGH = &srLK3
+var Severity_CRITICAL = &s9wpI
+
+var _ShortDescription = &s2Bs5
+
+var _SourceCodeArtifactsObjectKey = &s5Np4
+
+var SourceCodeType = &sQ6EV
+var SourceCodeType_CommitDiff = &s3KGU
+var SourceCodeType_RepositoryHead = &sHJcI
+var SourceCodeType_BranchDiff = &swo4I
+var SourceCodeType_S3BucketRepository = &sCIaZ
+var SourceCodeType_RequestMetadata = &sTbxt
+
+var _StateReason = &sm5Eb
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var _Text = &sCkTb
+
+var ThirdPartySourceRepository = &s9TO3
+var ThirdPartySourceRepository_Name = &sIeA7
+var ThirdPartySourceRepository_ConnectionArn = &sKWjr
+var ThirdPartySourceRepository_Owner = &se2UM
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _TimeStamp = &sPtMB
+
+var Type = &s3d0L
+var Type_PULL_REQUEST = &swfHF
+var Type_REPOSITORY_ANALYSIS = &sQxS6
+
+var _UserId = &sS4SE
+
+var _UserIds = &swP3J
+var _UserIds_member = &sYXsZ
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var VendorName = &sPzsS
+var VendorName_GITHUB = &sWjRV
+var VendorName_GITLAB = &s6Ey5
+var VendorName_NATIVE_S3 = &shlgx
+
+var AssociateRepositoryRequest = &sdEhD
+var AssociateRepositoryRequest_Repository = &si79Q
+var AssociateRepositoryRequest_ClientRequestToken = &stvdl
+var AssociateRepositoryRequest_Tags = &sy4WV
+var AssociateRepositoryRequest_KMSKeyDetails = &shva6
+
+var AssociateRepositoryResponse = &scIj7
+var AssociateRepositoryResponse_RepositoryAssociation = &sfO0g
+var AssociateRepositoryResponse_Tags = &sl1Xz
+
+var CreateCodeReviewRequest = &sXJU8
+var CreateCodeReviewRequest_Name = &s2JCu
+var CreateCodeReviewRequest_RepositoryAssociationArn = &sNPt4
+var CreateCodeReviewRequest_Type = &sKxU8
+var CreateCodeReviewRequest_ClientRequestToken = &slAtk
+
+var CreateCodeReviewResponse = &sv2y3
+var CreateCodeReviewResponse_CodeReview = &sspbC
+
+var DescribeCodeReviewRequest = &sVUho
+var DescribeCodeReviewRequest_CodeReviewArn = &s2r4f
+
+var DescribeCodeReviewResponse = &s1oRm
+var DescribeCodeReviewResponse_CodeReview = &sn5Cv
+
+var DescribeRecommendationFeedbackRequest = &ss6EF
+var DescribeRecommendationFeedbackRequest_CodeReviewArn = &skRn2
+var DescribeRecommendationFeedbackRequest_RecommendationId = &sZ5Pn
+var DescribeRecommendationFeedbackRequest_UserId = &sndJ2
+
+var DescribeRecommendationFeedbackResponse = &sHzCQ
+var DescribeRecommendationFeedbackResponse_RecommendationFeedback = &s9pAw
+
+var DescribeRepositoryAssociationRequest = &s4Uug
+var DescribeRepositoryAssociationRequest_AssociationArn = &ssnFr
+
+var DescribeRepositoryAssociationResponse = &sV815
+var DescribeRepositoryAssociationResponse_RepositoryAssociation = &sHuFl
+var DescribeRepositoryAssociationResponse_Tags = &spO7v
+
+var DisassociateRepositoryRequest = &sdWHz
+var DisassociateRepositoryRequest_AssociationArn = &s66nm
+
+var DisassociateRepositoryResponse = &sYDh1
+var DisassociateRepositoryResponse_RepositoryAssociation = &sURMz
+var DisassociateRepositoryResponse_Tags = &sxrm1
+
+var ListCodeReviewsRequest = &sNzSB
+var ListCodeReviewsRequest_ProviderTypes = &swHx4
+var ListCodeReviewsRequest_States = &sYpqT
+var ListCodeReviewsRequest_RepositoryNames = &sMBw4
+var ListCodeReviewsRequest_Type = &sPvNq
+var ListCodeReviewsRequest_MaxResults = &sCbnN
+var ListCodeReviewsRequest_NextToken = &s8Cpr
+
+var ListCodeReviewsResponse = &spHfE
+var ListCodeReviewsResponse_CodeReviewSummaries = &sWnjZ
+var ListCodeReviewsResponse_NextToken = &s147W
+
+var ListRecommendationFeedbackRequest = &sZnWE
+var ListRecommendationFeedbackRequest_NextToken = &sKhA7
+var ListRecommendationFeedbackRequest_MaxResults = &sw9iv
+var ListRecommendationFeedbackRequest_CodeReviewArn = &sPr9L
+var ListRecommendationFeedbackRequest_UserIds = &sPO74
+var ListRecommendationFeedbackRequest_RecommendationIds = &sBYZW
+
+var ListRecommendationFeedbackResponse = &s8qfF
+var ListRecommendationFeedbackResponse_RecommendationFeedbackSummaries = &sfVaZ
+var ListRecommendationFeedbackResponse_NextToken = &srJPR
+
+var ListRecommendationsRequest = &sH7b7
+var ListRecommendationsRequest_NextToken = &sCS0U
+var ListRecommendationsRequest_MaxResults = &ssEA1
+var ListRecommendationsRequest_CodeReviewArn = &sEBnV
+
+var ListRecommendationsResponse = &snd0R
+var ListRecommendationsResponse_RecommendationSummaries = &sVYpN
+var ListRecommendationsResponse_NextToken = &sBMuk
+
+var ListRepositoryAssociationsRequest = &sPkSE
+var ListRepositoryAssociationsRequest_ProviderTypes = &sMqde
+var ListRepositoryAssociationsRequest_States = &sBNKa
+var ListRepositoryAssociationsRequest_Names = &sQIVU
+var ListRepositoryAssociationsRequest_Owners = &sGDMb
+var ListRepositoryAssociationsRequest_MaxResults = &sAACl
+var ListRepositoryAssociationsRequest_NextToken = &s0mmN
+
+var ListRepositoryAssociationsResponse = &sWXPs
+var ListRepositoryAssociationsResponse_RepositoryAssociationSummaries = &sD4Pb
+var ListRepositoryAssociationsResponse_NextToken = &s4H2W
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PutRecommendationFeedbackRequest = &sdl3o
+var PutRecommendationFeedbackRequest_CodeReviewArn = &sLSLS
+var PutRecommendationFeedbackRequest_RecommendationId = &sSMBT
+var PutRecommendationFeedbackRequest_Reactions = &sJ3rt
+
+var PutRecommendationFeedbackResponse = &sO51j
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var AWSGuruFrontendService = &smithy.ServiceSchema{Schema: &sFjSB, Version: "2019-09-19"}

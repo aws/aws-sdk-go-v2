@@ -7,1672 +7,1444 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAddProfilePermission                                   smithy.SchemaExtensions
-	eCancelSigningProfile                                   smithy.SchemaExtensions
-	eDescribeSigningJob                                     smithy.SchemaExtensions
-	eGetRevocationStatus                                    smithy.SchemaExtensions
-	eGetSigningPlatform                                     smithy.SchemaExtensions
-	eGetSigningProfile                                      smithy.SchemaExtensions
-	eListProfilePermissions                                 smithy.SchemaExtensions
-	eListSigningJobs                                        smithy.SchemaExtensions
-	eListSigningPlatforms                                   smithy.SchemaExtensions
-	eListSigningProfiles                                    smithy.SchemaExtensions
-	eListTagsForResource                                    smithy.SchemaExtensions
-	ePutSigningProfile                                      smithy.SchemaExtensions
-	eRemoveProfilePermission                                smithy.SchemaExtensions
-	eRevokeSignature                                        smithy.SchemaExtensions
-	eRevokeSigningProfile                                   smithy.SchemaExtensions
-	eSignPayload                                            smithy.SchemaExtensions
-	eStartSigningJob                                        smithy.SchemaExtensions
-	eTagResource                                            smithy.SchemaExtensions
-	eUntagResource                                          smithy.SchemaExtensions
-	e_WallabyService                                        smithy.SchemaExtensions
-	eAccessDeniedException                                  smithy.SchemaExtensions
-	eAccessDeniedException_message                          smithy.SchemaExtensions
-	eAccessDeniedException_code                             smithy.SchemaExtensions
-	e_AccountId                                             smithy.SchemaExtensions
-	e_Arn                                                   smithy.SchemaExtensions
-	eBadRequestException                                    smithy.SchemaExtensions
-	eBadRequestException_message                            smithy.SchemaExtensions
-	eBadRequestException_code                               smithy.SchemaExtensions
-	e_Blob                                                  smithy.SchemaExtensions
-	e_bool                                                  smithy.SchemaExtensions
-	e_BucketName                                            smithy.SchemaExtensions
-	eCategory                                               smithy.SchemaExtensions
-	eCategory_AWSIoT                                        smithy.SchemaExtensions
-	e_CertificateArn                                        smithy.SchemaExtensions
-	e_CertificateHashes                                     smithy.SchemaExtensions
-	e_CertificateHashes_member                              smithy.SchemaExtensions
-	e_ClientRequestToken                                    smithy.SchemaExtensions
-	eConflictException                                      smithy.SchemaExtensions
-	eConflictException_message                              smithy.SchemaExtensions
-	eConflictException_code                                 smithy.SchemaExtensions
-	eDestination                                            smithy.SchemaExtensions
-	eDestination_s3                                         smithy.SchemaExtensions
-	e_DisplayName                                           smithy.SchemaExtensions
-	eEncryptionAlgorithm                                    smithy.SchemaExtensions
-	eEncryptionAlgorithm_RSA                                smithy.SchemaExtensions
-	eEncryptionAlgorithm_ECDSA                              smithy.SchemaExtensions
-	eEncryptionAlgorithmOptions                             smithy.SchemaExtensions
-	eEncryptionAlgorithmOptions_allowedValues               smithy.SchemaExtensions
-	eEncryptionAlgorithmOptions_defaultValue                smithy.SchemaExtensions
-	e_EncryptionAlgorithms                                  smithy.SchemaExtensions
-	e_EncryptionAlgorithms_member                           smithy.SchemaExtensions
-	e_ErrorCode                                             smithy.SchemaExtensions
-	e_ErrorMessage                                          smithy.SchemaExtensions
-	eHashAlgorithm                                          smithy.SchemaExtensions
-	eHashAlgorithm_SHA1                                     smithy.SchemaExtensions
-	eHashAlgorithm_SHA256                                   smithy.SchemaExtensions
-	eHashAlgorithmOptions                                   smithy.SchemaExtensions
-	eHashAlgorithmOptions_allowedValues                     smithy.SchemaExtensions
-	eHashAlgorithmOptions_defaultValue                      smithy.SchemaExtensions
-	e_HashAlgorithms                                        smithy.SchemaExtensions
-	e_HashAlgorithms_member                                 smithy.SchemaExtensions
-	eImageFormat                                            smithy.SchemaExtensions
-	eImageFormat_JSON                                       smithy.SchemaExtensions
-	eImageFormat_JSONEmbedded                               smithy.SchemaExtensions
-	eImageFormat_JSONDetached                               smithy.SchemaExtensions
-	e_ImageFormats                                          smithy.SchemaExtensions
-	e_ImageFormats_member                                   smithy.SchemaExtensions
-	e_Integer                                               smithy.SchemaExtensions
-	eInternalServiceErrorException                          smithy.SchemaExtensions
-	eInternalServiceErrorException_message                  smithy.SchemaExtensions
-	eInternalServiceErrorException_code                     smithy.SchemaExtensions
-	e_JobId                                                 smithy.SchemaExtensions
-	e_Key                                                   smithy.SchemaExtensions
-	e_MaxResults                                            smithy.SchemaExtensions
-	e_MaxSizeInMB                                           smithy.SchemaExtensions
-	e_Metadata                                              smithy.SchemaExtensions
-	e_Metadata_key                                          smithy.SchemaExtensions
-	e_Metadata_value                                        smithy.SchemaExtensions
-	e_NextToken                                             smithy.SchemaExtensions
-	eNotFoundException                                      smithy.SchemaExtensions
-	eNotFoundException_message                              smithy.SchemaExtensions
-	eNotFoundException_code                                 smithy.SchemaExtensions
-	e_Payload                                               smithy.SchemaExtensions
-	ePermission                                             smithy.SchemaExtensions
-	ePermission_action                                      smithy.SchemaExtensions
-	ePermission_principal                                   smithy.SchemaExtensions
-	ePermission_statementId                                 smithy.SchemaExtensions
-	ePermission_profileVersion                              smithy.SchemaExtensions
-	e_Permissions                                           smithy.SchemaExtensions
-	e_Permissions_member                                    smithy.SchemaExtensions
-	e_PlatformId                                            smithy.SchemaExtensions
-	e_PolicySizeBytes                                       smithy.SchemaExtensions
-	e_Prefix                                                smithy.SchemaExtensions
-	e_ProfileName                                           smithy.SchemaExtensions
-	e_ProfileVersion                                        smithy.SchemaExtensions
-	e_RequestedBy                                           smithy.SchemaExtensions
-	eResourceNotFoundException                              smithy.SchemaExtensions
-	eResourceNotFoundException_message                      smithy.SchemaExtensions
-	eResourceNotFoundException_code                         smithy.SchemaExtensions
-	e_RevocationReasonString                                smithy.SchemaExtensions
-	e_RevokedEntities                                       smithy.SchemaExtensions
-	e_RevokedEntities_member                                smithy.SchemaExtensions
-	eS3Destination                                          smithy.SchemaExtensions
-	eS3Destination_bucketName                               smithy.SchemaExtensions
-	eS3Destination_prefix                                   smithy.SchemaExtensions
-	eS3SignedObject                                         smithy.SchemaExtensions
-	eS3SignedObject_bucketName                              smithy.SchemaExtensions
-	eS3SignedObject_key                                     smithy.SchemaExtensions
-	eS3Source                                               smithy.SchemaExtensions
-	eS3Source_bucketName                                    smithy.SchemaExtensions
-	eS3Source_key                                           smithy.SchemaExtensions
-	eS3Source_version                                       smithy.SchemaExtensions
-	eServiceLimitExceededException                          smithy.SchemaExtensions
-	eServiceLimitExceededException_message                  smithy.SchemaExtensions
-	eServiceLimitExceededException_code                     smithy.SchemaExtensions
-	eSignatureValidityPeriod                                smithy.SchemaExtensions
-	eSignatureValidityPeriod_value                          smithy.SchemaExtensions
-	eSignatureValidityPeriod_type                           smithy.SchemaExtensions
-	eSignedObject                                           smithy.SchemaExtensions
-	eSignedObject_s3                                        smithy.SchemaExtensions
-	eSigningConfiguration                                   smithy.SchemaExtensions
-	eSigningConfiguration_encryptionAlgorithmOptions        smithy.SchemaExtensions
-	eSigningConfiguration_hashAlgorithmOptions              smithy.SchemaExtensions
-	eSigningConfigurationOverrides                          smithy.SchemaExtensions
-	eSigningConfigurationOverrides_encryptionAlgorithm      smithy.SchemaExtensions
-	eSigningConfigurationOverrides_hashAlgorithm            smithy.SchemaExtensions
-	eSigningImageFormat                                     smithy.SchemaExtensions
-	eSigningImageFormat_supportedFormats                    smithy.SchemaExtensions
-	eSigningImageFormat_defaultFormat                       smithy.SchemaExtensions
-	eSigningJob                                             smithy.SchemaExtensions
-	eSigningJob_jobId                                       smithy.SchemaExtensions
-	eSigningJob_source                                      smithy.SchemaExtensions
-	eSigningJob_signedObject                                smithy.SchemaExtensions
-	eSigningJob_signingMaterial                             smithy.SchemaExtensions
-	eSigningJob_createdAt                                   smithy.SchemaExtensions
-	eSigningJob_status                                      smithy.SchemaExtensions
-	eSigningJob_isRevoked                                   smithy.SchemaExtensions
-	eSigningJob_profileName                                 smithy.SchemaExtensions
-	eSigningJob_profileVersion                              smithy.SchemaExtensions
-	eSigningJob_platformId                                  smithy.SchemaExtensions
-	eSigningJob_platformDisplayName                         smithy.SchemaExtensions
-	eSigningJob_signatureExpiresAt                          smithy.SchemaExtensions
-	eSigningJob_jobOwner                                    smithy.SchemaExtensions
-	eSigningJob_jobInvoker                                  smithy.SchemaExtensions
-	eSigningJobRevocationRecord                             smithy.SchemaExtensions
-	eSigningJobRevocationRecord_reason                      smithy.SchemaExtensions
-	eSigningJobRevocationRecord_revokedAt                   smithy.SchemaExtensions
-	eSigningJobRevocationRecord_revokedBy                   smithy.SchemaExtensions
-	e_SigningJobs                                           smithy.SchemaExtensions
-	e_SigningJobs_member                                    smithy.SchemaExtensions
-	eSigningMaterial                                        smithy.SchemaExtensions
-	eSigningMaterial_certificateArn                         smithy.SchemaExtensions
-	e_SigningParameterKey                                   smithy.SchemaExtensions
-	e_SigningParameters                                     smithy.SchemaExtensions
-	e_SigningParameters_key                                 smithy.SchemaExtensions
-	e_SigningParameters_value                               smithy.SchemaExtensions
-	e_SigningParameterValue                                 smithy.SchemaExtensions
-	eSigningPlatform                                        smithy.SchemaExtensions
-	eSigningPlatform_platformId                             smithy.SchemaExtensions
-	eSigningPlatform_displayName                            smithy.SchemaExtensions
-	eSigningPlatform_partner                                smithy.SchemaExtensions
-	eSigningPlatform_target                                 smithy.SchemaExtensions
-	eSigningPlatform_category                               smithy.SchemaExtensions
-	eSigningPlatform_signingConfiguration                   smithy.SchemaExtensions
-	eSigningPlatform_signingImageFormat                     smithy.SchemaExtensions
-	eSigningPlatform_maxSizeInMB                            smithy.SchemaExtensions
-	eSigningPlatform_revocationSupported                    smithy.SchemaExtensions
-	eSigningPlatformOverrides                               smithy.SchemaExtensions
-	eSigningPlatformOverrides_signingConfiguration          smithy.SchemaExtensions
-	eSigningPlatformOverrides_signingImageFormat            smithy.SchemaExtensions
-	e_SigningPlatforms                                      smithy.SchemaExtensions
-	e_SigningPlatforms_member                               smithy.SchemaExtensions
-	eSigningProfile                                         smithy.SchemaExtensions
-	eSigningProfile_profileName                             smithy.SchemaExtensions
-	eSigningProfile_profileVersion                          smithy.SchemaExtensions
-	eSigningProfile_profileVersionArn                       smithy.SchemaExtensions
-	eSigningProfile_signingMaterial                         smithy.SchemaExtensions
-	eSigningProfile_signatureValidityPeriod                 smithy.SchemaExtensions
-	eSigningProfile_platformId                              smithy.SchemaExtensions
-	eSigningProfile_platformDisplayName                     smithy.SchemaExtensions
-	eSigningProfile_signingParameters                       smithy.SchemaExtensions
-	eSigningProfile_status                                  smithy.SchemaExtensions
-	eSigningProfile_arn                                     smithy.SchemaExtensions
-	eSigningProfile_tags                                    smithy.SchemaExtensions
-	eSigningProfileRevocationRecord                         smithy.SchemaExtensions
-	eSigningProfileRevocationRecord_revocationEffectiveFrom smithy.SchemaExtensions
-	eSigningProfileRevocationRecord_revokedAt               smithy.SchemaExtensions
-	eSigningProfileRevocationRecord_revokedBy               smithy.SchemaExtensions
-	e_SigningProfiles                                       smithy.SchemaExtensions
-	e_SigningProfiles_member                                smithy.SchemaExtensions
-	eSigningProfileStatus                                   smithy.SchemaExtensions
-	eSigningProfileStatus_Active                            smithy.SchemaExtensions
-	eSigningProfileStatus_Canceled                          smithy.SchemaExtensions
-	eSigningProfileStatus_Revoked                           smithy.SchemaExtensions
-	eSigningStatus                                          smithy.SchemaExtensions
-	eSigningStatus_InProgress                               smithy.SchemaExtensions
-	eSigningStatus_Failed                                   smithy.SchemaExtensions
-	eSigningStatus_Succeeded                                smithy.SchemaExtensions
-	eSource                                                 smithy.SchemaExtensions
-	eSource_s3                                              smithy.SchemaExtensions
-	e_Statuses                                              smithy.SchemaExtensions
-	e_Statuses_member                                       smithy.SchemaExtensions
-	e_StatusReason                                          smithy.SchemaExtensions
-	e_String                                                smithy.SchemaExtensions
-	e_TagKey                                                smithy.SchemaExtensions
-	e_TagKeyList                                            smithy.SchemaExtensions
-	e_TagKeyList_member                                     smithy.SchemaExtensions
-	e_TagMap                                                smithy.SchemaExtensions
-	e_TagMap_key                                            smithy.SchemaExtensions
-	e_TagMap_value                                          smithy.SchemaExtensions
-	e_TagValue                                              smithy.SchemaExtensions
-	eThrottlingException                                    smithy.SchemaExtensions
-	eThrottlingException_message                            smithy.SchemaExtensions
-	eThrottlingException_code                               smithy.SchemaExtensions
-	e_Timestamp                                             smithy.SchemaExtensions
-	eTooManyRequestsException                               smithy.SchemaExtensions
-	eTooManyRequestsException_message                       smithy.SchemaExtensions
-	eTooManyRequestsException_code                          smithy.SchemaExtensions
-	eValidationException                                    smithy.SchemaExtensions
-	eValidationException_message                            smithy.SchemaExtensions
-	eValidationException_code                               smithy.SchemaExtensions
-	eValidityType                                           smithy.SchemaExtensions
-	eValidityType_DAYS                                      smithy.SchemaExtensions
-	eValidityType_MONTHS                                    smithy.SchemaExtensions
-	eValidityType_YEARS                                     smithy.SchemaExtensions
-	e_Version                                               smithy.SchemaExtensions
-	eAddProfilePermissionRequest                            smithy.SchemaExtensions
-	eAddProfilePermissionRequest_profileName                smithy.SchemaExtensions
-	eAddProfilePermissionRequest_profileVersion             smithy.SchemaExtensions
-	eAddProfilePermissionRequest_action                     smithy.SchemaExtensions
-	eAddProfilePermissionRequest_principal                  smithy.SchemaExtensions
-	eAddProfilePermissionRequest_revisionId                 smithy.SchemaExtensions
-	eAddProfilePermissionRequest_statementId                smithy.SchemaExtensions
-	eAddProfilePermissionResponse                           smithy.SchemaExtensions
-	eAddProfilePermissionResponse_revisionId                smithy.SchemaExtensions
-	eCancelSigningProfileRequest                            smithy.SchemaExtensions
-	eCancelSigningProfileRequest_profileName                smithy.SchemaExtensions
-	eDescribeSigningJobRequest                              smithy.SchemaExtensions
-	eDescribeSigningJobRequest_jobId                        smithy.SchemaExtensions
-	eDescribeSigningJobResponse                             smithy.SchemaExtensions
-	eDescribeSigningJobResponse_jobId                       smithy.SchemaExtensions
-	eDescribeSigningJobResponse_source                      smithy.SchemaExtensions
-	eDescribeSigningJobResponse_signingMaterial             smithy.SchemaExtensions
-	eDescribeSigningJobResponse_platformId                  smithy.SchemaExtensions
-	eDescribeSigningJobResponse_platformDisplayName         smithy.SchemaExtensions
-	eDescribeSigningJobResponse_profileName                 smithy.SchemaExtensions
-	eDescribeSigningJobResponse_profileVersion              smithy.SchemaExtensions
-	eDescribeSigningJobResponse_overrides                   smithy.SchemaExtensions
-	eDescribeSigningJobResponse_signingParameters           smithy.SchemaExtensions
-	eDescribeSigningJobResponse_createdAt                   smithy.SchemaExtensions
-	eDescribeSigningJobResponse_completedAt                 smithy.SchemaExtensions
-	eDescribeSigningJobResponse_signatureExpiresAt          smithy.SchemaExtensions
-	eDescribeSigningJobResponse_requestedBy                 smithy.SchemaExtensions
-	eDescribeSigningJobResponse_status                      smithy.SchemaExtensions
-	eDescribeSigningJobResponse_statusReason                smithy.SchemaExtensions
-	eDescribeSigningJobResponse_revocationRecord            smithy.SchemaExtensions
-	eDescribeSigningJobResponse_signedObject                smithy.SchemaExtensions
-	eDescribeSigningJobResponse_jobOwner                    smithy.SchemaExtensions
-	eDescribeSigningJobResponse_jobInvoker                  smithy.SchemaExtensions
-	eGetRevocationStatusRequest                             smithy.SchemaExtensions
-	eGetRevocationStatusRequest_signatureTimestamp          smithy.SchemaExtensions
-	eGetRevocationStatusRequest_platformId                  smithy.SchemaExtensions
-	eGetRevocationStatusRequest_profileVersionArn           smithy.SchemaExtensions
-	eGetRevocationStatusRequest_jobArn                      smithy.SchemaExtensions
-	eGetRevocationStatusRequest_certificateHashes           smithy.SchemaExtensions
-	eGetRevocationStatusResponse                            smithy.SchemaExtensions
-	eGetRevocationStatusResponse_revokedEntities            smithy.SchemaExtensions
-	eGetSigningPlatformRequest                              smithy.SchemaExtensions
-	eGetSigningPlatformRequest_platformId                   smithy.SchemaExtensions
-	eGetSigningPlatformResponse                             smithy.SchemaExtensions
-	eGetSigningPlatformResponse_platformId                  smithy.SchemaExtensions
-	eGetSigningPlatformResponse_displayName                 smithy.SchemaExtensions
-	eGetSigningPlatformResponse_partner                     smithy.SchemaExtensions
-	eGetSigningPlatformResponse_target                      smithy.SchemaExtensions
-	eGetSigningPlatformResponse_category                    smithy.SchemaExtensions
-	eGetSigningPlatformResponse_signingConfiguration        smithy.SchemaExtensions
-	eGetSigningPlatformResponse_signingImageFormat          smithy.SchemaExtensions
-	eGetSigningPlatformResponse_maxSizeInMB                 smithy.SchemaExtensions
-	eGetSigningPlatformResponse_revocationSupported         smithy.SchemaExtensions
-	eGetSigningProfileRequest                               smithy.SchemaExtensions
-	eGetSigningProfileRequest_profileName                   smithy.SchemaExtensions
-	eGetSigningProfileRequest_profileOwner                  smithy.SchemaExtensions
-	eGetSigningProfileResponse                              smithy.SchemaExtensions
-	eGetSigningProfileResponse_profileName                  smithy.SchemaExtensions
-	eGetSigningProfileResponse_profileVersion               smithy.SchemaExtensions
-	eGetSigningProfileResponse_profileVersionArn            smithy.SchemaExtensions
-	eGetSigningProfileResponse_revocationRecord             smithy.SchemaExtensions
-	eGetSigningProfileResponse_signingMaterial              smithy.SchemaExtensions
-	eGetSigningProfileResponse_platformId                   smithy.SchemaExtensions
-	eGetSigningProfileResponse_platformDisplayName          smithy.SchemaExtensions
-	eGetSigningProfileResponse_signatureValidityPeriod      smithy.SchemaExtensions
-	eGetSigningProfileResponse_overrides                    smithy.SchemaExtensions
-	eGetSigningProfileResponse_signingParameters            smithy.SchemaExtensions
-	eGetSigningProfileResponse_status                       smithy.SchemaExtensions
-	eGetSigningProfileResponse_statusReason                 smithy.SchemaExtensions
-	eGetSigningProfileResponse_arn                          smithy.SchemaExtensions
-	eGetSigningProfileResponse_tags                         smithy.SchemaExtensions
-	eListProfilePermissionsRequest                          smithy.SchemaExtensions
-	eListProfilePermissionsRequest_profileName              smithy.SchemaExtensions
-	eListProfilePermissionsRequest_nextToken                smithy.SchemaExtensions
-	eListProfilePermissionsResponse                         smithy.SchemaExtensions
-	eListProfilePermissionsResponse_revisionId              smithy.SchemaExtensions
-	eListProfilePermissionsResponse_policySizeBytes         smithy.SchemaExtensions
-	eListProfilePermissionsResponse_permissions             smithy.SchemaExtensions
-	eListProfilePermissionsResponse_nextToken               smithy.SchemaExtensions
-	eListSigningJobsRequest                                 smithy.SchemaExtensions
-	eListSigningJobsRequest_status                          smithy.SchemaExtensions
-	eListSigningJobsRequest_platformId                      smithy.SchemaExtensions
-	eListSigningJobsRequest_requestedBy                     smithy.SchemaExtensions
-	eListSigningJobsRequest_maxResults                      smithy.SchemaExtensions
-	eListSigningJobsRequest_nextToken                       smithy.SchemaExtensions
-	eListSigningJobsRequest_isRevoked                       smithy.SchemaExtensions
-	eListSigningJobsRequest_signatureExpiresBefore          smithy.SchemaExtensions
-	eListSigningJobsRequest_signatureExpiresAfter           smithy.SchemaExtensions
-	eListSigningJobsRequest_jobInvoker                      smithy.SchemaExtensions
-	eListSigningJobsResponse                                smithy.SchemaExtensions
-	eListSigningJobsResponse_jobs                           smithy.SchemaExtensions
-	eListSigningJobsResponse_nextToken                      smithy.SchemaExtensions
-	eListSigningPlatformsRequest                            smithy.SchemaExtensions
-	eListSigningPlatformsRequest_category                   smithy.SchemaExtensions
-	eListSigningPlatformsRequest_partner                    smithy.SchemaExtensions
-	eListSigningPlatformsRequest_target                     smithy.SchemaExtensions
-	eListSigningPlatformsRequest_maxResults                 smithy.SchemaExtensions
-	eListSigningPlatformsRequest_nextToken                  smithy.SchemaExtensions
-	eListSigningPlatformsResponse                           smithy.SchemaExtensions
-	eListSigningPlatformsResponse_platforms                 smithy.SchemaExtensions
-	eListSigningPlatformsResponse_nextToken                 smithy.SchemaExtensions
-	eListSigningProfilesRequest                             smithy.SchemaExtensions
-	eListSigningProfilesRequest_includeCanceled             smithy.SchemaExtensions
-	eListSigningProfilesRequest_maxResults                  smithy.SchemaExtensions
-	eListSigningProfilesRequest_nextToken                   smithy.SchemaExtensions
-	eListSigningProfilesRequest_platformId                  smithy.SchemaExtensions
-	eListSigningProfilesRequest_statuses                    smithy.SchemaExtensions
-	eListSigningProfilesResponse                            smithy.SchemaExtensions
-	eListSigningProfilesResponse_profiles                   smithy.SchemaExtensions
-	eListSigningProfilesResponse_nextToken                  smithy.SchemaExtensions
-	eListTagsForResourceRequest                             smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                 smithy.SchemaExtensions
-	eListTagsForResourceResponse                            smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                       smithy.SchemaExtensions
-	ePutSigningProfileRequest                               smithy.SchemaExtensions
-	ePutSigningProfileRequest_profileName                   smithy.SchemaExtensions
-	ePutSigningProfileRequest_signingMaterial               smithy.SchemaExtensions
-	ePutSigningProfileRequest_signatureValidityPeriod       smithy.SchemaExtensions
-	ePutSigningProfileRequest_platformId                    smithy.SchemaExtensions
-	ePutSigningProfileRequest_overrides                     smithy.SchemaExtensions
-	ePutSigningProfileRequest_signingParameters             smithy.SchemaExtensions
-	ePutSigningProfileRequest_tags                          smithy.SchemaExtensions
-	ePutSigningProfileResponse                              smithy.SchemaExtensions
-	ePutSigningProfileResponse_arn                          smithy.SchemaExtensions
-	ePutSigningProfileResponse_profileVersion               smithy.SchemaExtensions
-	ePutSigningProfileResponse_profileVersionArn            smithy.SchemaExtensions
-	eRemoveProfilePermissionRequest                         smithy.SchemaExtensions
-	eRemoveProfilePermissionRequest_profileName             smithy.SchemaExtensions
-	eRemoveProfilePermissionRequest_revisionId              smithy.SchemaExtensions
-	eRemoveProfilePermissionRequest_statementId             smithy.SchemaExtensions
-	eRemoveProfilePermissionResponse                        smithy.SchemaExtensions
-	eRemoveProfilePermissionResponse_revisionId             smithy.SchemaExtensions
-	eRevokeSignatureRequest                                 smithy.SchemaExtensions
-	eRevokeSignatureRequest_jobId                           smithy.SchemaExtensions
-	eRevokeSignatureRequest_jobOwner                        smithy.SchemaExtensions
-	eRevokeSignatureRequest_reason                          smithy.SchemaExtensions
-	eRevokeSigningProfileRequest                            smithy.SchemaExtensions
-	eRevokeSigningProfileRequest_profileName                smithy.SchemaExtensions
-	eRevokeSigningProfileRequest_profileVersion             smithy.SchemaExtensions
-	eRevokeSigningProfileRequest_reason                     smithy.SchemaExtensions
-	eRevokeSigningProfileRequest_effectiveTime              smithy.SchemaExtensions
-	eSignPayloadRequest                                     smithy.SchemaExtensions
-	eSignPayloadRequest_profileName                         smithy.SchemaExtensions
-	eSignPayloadRequest_profileOwner                        smithy.SchemaExtensions
-	eSignPayloadRequest_payload                             smithy.SchemaExtensions
-	eSignPayloadRequest_payloadFormat                       smithy.SchemaExtensions
-	eSignPayloadResponse                                    smithy.SchemaExtensions
-	eSignPayloadResponse_jobId                              smithy.SchemaExtensions
-	eSignPayloadResponse_jobOwner                           smithy.SchemaExtensions
-	eSignPayloadResponse_metadata                           smithy.SchemaExtensions
-	eSignPayloadResponse_signature                          smithy.SchemaExtensions
-	eStartSigningJobRequest                                 smithy.SchemaExtensions
-	eStartSigningJobRequest_source                          smithy.SchemaExtensions
-	eStartSigningJobRequest_destination                     smithy.SchemaExtensions
-	eStartSigningJobRequest_profileName                     smithy.SchemaExtensions
-	eStartSigningJobRequest_clientRequestToken              smithy.SchemaExtensions
-	eStartSigningJobRequest_profileOwner                    smithy.SchemaExtensions
-	eStartSigningJobResponse                                smithy.SchemaExtensions
-	eStartSigningJobResponse_jobId                          smithy.SchemaExtensions
-	eStartSigningJobResponse_jobOwner                       smithy.SchemaExtensions
-	eTagResourceRequest                                     smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                         smithy.SchemaExtensions
-	eTagResourceRequest_tags                                smithy.SchemaExtensions
-	eTagResourceResponse                                    smithy.SchemaExtensions
-	eUntagResourceRequest                                   smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                       smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                           smithy.SchemaExtensions
-	eUntagResourceResponse                                  smithy.SchemaExtensions
+const ns = "com.amazonaws.signer"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAddProfilePermission            = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "AddProfilePermission"}
-	iCancelSigningProfile            = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "CancelSigningProfile"}
-	iDescribeSigningJob              = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "DescribeSigningJob"}
-	iGetRevocationStatus             = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "GetRevocationStatus"}
-	iGetSigningPlatform              = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "GetSigningPlatform"}
-	iGetSigningProfile               = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "GetSigningProfile"}
-	iListProfilePermissions          = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ListProfilePermissions"}
-	iListSigningJobs                 = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ListSigningJobs"}
-	iListSigningPlatforms            = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ListSigningPlatforms"}
-	iListSigningProfiles             = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ListSigningProfiles"}
-	iListTagsForResource             = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ListTagsForResource"}
-	iPutSigningProfile               = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "PutSigningProfile"}
-	iRemoveProfilePermission         = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "RemoveProfilePermission"}
-	iRevokeSignature                 = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "RevokeSignature"}
-	iRevokeSigningProfile            = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "RevokeSigningProfile"}
-	iSignPayload                     = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SignPayload"}
-	iStartSigningJob                 = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "StartSigningJob"}
-	iTagResource                     = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "TagResource"}
-	iUntagResource                   = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "UntagResource"}
-	i_WallabyService                 = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "WallabyService"}
-	iAccessDeniedException           = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "AccessDeniedException"}
-	i_AccountId                      = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "AccountId"}
-	i_Arn                            = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "Arn"}
-	iBadRequestException             = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "BadRequestException"}
-	i_Blob                           = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "Blob"}
-	i_bool                           = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "bool"}
-	i_BucketName                     = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "BucketName"}
-	iCategory                        = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "Category"}
-	i_CertificateArn                 = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "CertificateArn"}
-	i_CertificateHashes              = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "CertificateHashes"}
-	i_ClientRequestToken             = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ClientRequestToken"}
-	iConflictException               = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ConflictException"}
-	iDestination                     = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "Destination"}
-	i_DisplayName                    = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "DisplayName"}
-	iEncryptionAlgorithm             = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "EncryptionAlgorithm"}
-	iEncryptionAlgorithmOptions      = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "EncryptionAlgorithmOptions"}
-	i_EncryptionAlgorithms           = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "EncryptionAlgorithms"}
-	i_ErrorCode                      = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ErrorCode"}
-	i_ErrorMessage                   = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ErrorMessage"}
-	iHashAlgorithm                   = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "HashAlgorithm"}
-	iHashAlgorithmOptions            = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "HashAlgorithmOptions"}
-	i_HashAlgorithms                 = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "HashAlgorithms"}
-	iImageFormat                     = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ImageFormat"}
-	i_ImageFormats                   = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ImageFormats"}
-	i_Integer                        = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "Integer"}
-	iInternalServiceErrorException   = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "InternalServiceErrorException"}
-	i_JobId                          = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "JobId"}
-	i_Key                            = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "Key"}
-	i_MaxResults                     = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "MaxResults"}
-	i_MaxSizeInMB                    = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "MaxSizeInMB"}
-	i_Metadata                       = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "Metadata"}
-	i_NextToken                      = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "NextToken"}
-	iNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "NotFoundException"}
-	i_Payload                        = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "Payload"}
-	iPermission                      = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "Permission"}
-	i_Permissions                    = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "Permissions"}
-	i_PlatformId                     = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "PlatformId"}
-	i_PolicySizeBytes                = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "PolicySizeBytes"}
-	i_Prefix                         = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "Prefix"}
-	i_ProfileName                    = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ProfileName"}
-	i_ProfileVersion                 = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ProfileVersion"}
-	i_RequestedBy                    = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "RequestedBy"}
-	iResourceNotFoundException       = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ResourceNotFoundException"}
-	i_RevocationReasonString         = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "RevocationReasonString"}
-	i_RevokedEntities                = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "RevokedEntities"}
-	iS3Destination                   = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "S3Destination"}
-	iS3SignedObject                  = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "S3SignedObject"}
-	iS3Source                        = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "S3Source"}
-	iServiceLimitExceededException   = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ServiceLimitExceededException"}
-	iSignatureValidityPeriod         = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SignatureValidityPeriod"}
-	iSignedObject                    = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SignedObject"}
-	iSigningConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningConfiguration"}
-	iSigningConfigurationOverrides   = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningConfigurationOverrides"}
-	iSigningImageFormat              = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningImageFormat"}
-	iSigningJob                      = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningJob"}
-	iSigningJobRevocationRecord      = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningJobRevocationRecord"}
-	i_SigningJobs                    = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningJobs"}
-	iSigningMaterial                 = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningMaterial"}
-	i_SigningParameterKey            = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningParameterKey"}
-	i_SigningParameters              = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningParameters"}
-	i_SigningParameterValue          = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningParameterValue"}
-	iSigningPlatform                 = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningPlatform"}
-	iSigningPlatformOverrides        = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningPlatformOverrides"}
-	i_SigningPlatforms               = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningPlatforms"}
-	iSigningProfile                  = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningProfile"}
-	iSigningProfileRevocationRecord  = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningProfileRevocationRecord"}
-	i_SigningProfiles                = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningProfiles"}
-	iSigningProfileStatus            = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningProfileStatus"}
-	iSigningStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SigningStatus"}
-	iSource                          = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "Source"}
-	i_Statuses                       = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "Statuses"}
-	i_StatusReason                   = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "StatusReason"}
-	i_String                         = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "String"}
-	i_TagKey                         = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "TagKey"}
-	i_TagKeyList                     = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "TagKeyList"}
-	i_TagMap                         = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "TagMap"}
-	i_TagValue                       = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "TagValue"}
-	iThrottlingException             = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ThrottlingException"}
-	i_Timestamp                      = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "Timestamp"}
-	iTooManyRequestsException        = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "TooManyRequestsException"}
-	iValidationException             = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ValidationException"}
-	iValidityType                    = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ValidityType"}
-	i_Version                        = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "Version"}
-	iAddProfilePermissionRequest     = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "AddProfilePermissionRequest"}
-	iAddProfilePermissionResponse    = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "AddProfilePermissionResponse"}
-	iCancelSigningProfileRequest     = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "CancelSigningProfileRequest"}
-	iDescribeSigningJobRequest       = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "DescribeSigningJobRequest"}
-	iDescribeSigningJobResponse      = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "DescribeSigningJobResponse"}
-	iGetRevocationStatusRequest      = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "GetRevocationStatusRequest"}
-	iGetRevocationStatusResponse     = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "GetRevocationStatusResponse"}
-	iGetSigningPlatformRequest       = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "GetSigningPlatformRequest"}
-	iGetSigningPlatformResponse      = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "GetSigningPlatformResponse"}
-	iGetSigningProfileRequest        = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "GetSigningProfileRequest"}
-	iGetSigningProfileResponse       = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "GetSigningProfileResponse"}
-	iListProfilePermissionsRequest   = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ListProfilePermissionsRequest"}
-	iListProfilePermissionsResponse  = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ListProfilePermissionsResponse"}
-	iListSigningJobsRequest          = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ListSigningJobsRequest"}
-	iListSigningJobsResponse         = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ListSigningJobsResponse"}
-	iListSigningPlatformsRequest     = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ListSigningPlatformsRequest"}
-	iListSigningPlatformsResponse    = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ListSigningPlatformsResponse"}
-	iListSigningProfilesRequest      = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ListSigningProfilesRequest"}
-	iListSigningProfilesResponse     = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ListSigningProfilesResponse"}
-	iListTagsForResourceRequest      = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse     = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "ListTagsForResourceResponse"}
-	iPutSigningProfileRequest        = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "PutSigningProfileRequest"}
-	iPutSigningProfileResponse       = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "PutSigningProfileResponse"}
-	iRemoveProfilePermissionRequest  = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "RemoveProfilePermissionRequest"}
-	iRemoveProfilePermissionResponse = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "RemoveProfilePermissionResponse"}
-	iRevokeSignatureRequest          = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "RevokeSignatureRequest"}
-	iRevokeSigningProfileRequest     = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "RevokeSigningProfileRequest"}
-	iSignPayloadRequest              = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SignPayloadRequest"}
-	iSignPayloadResponse             = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "SignPayloadResponse"}
-	iStartSigningJobRequest          = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "StartSigningJobRequest"}
-	iStartSigningJobResponse         = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "StartSigningJobResponse"}
-	iTagResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "TagResourceRequest"}
-	iTagResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "TagResourceResponse"}
-	iUntagResourceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "UntagResourceRequest"}
-	iUntagResourceResponse           = smithy.ShapeName{Namespace: "com.amazonaws.signer", Name: "UntagResourceResponse"}
-	pUnit                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eRTXN,
+	eTzz2,
+	exIbY,
+	eTvo3,
+	eCPNO,
+	eBHUv,
+	e35NR,
+	ejPuy,
+	eBZmW,
+	efrJp,
+	eM9Sf,
+	eqUar,
+	eszzM,
+	eESlp,
+	ebr2l,
+	eKzq9,
+	ecZiA,
+	eTF9d,
+	edZFM,
+	emYHt,
+	erhKV, eeVOu, exMAA,
+	eB6R6,
+	ec9eP,
+	efMKj, e1v8B, ecqmN,
+	eI5ZS,
+	eLbVE,
+	eaVgw,
+	eqIEM, eciDy,
+	eWrKr,
+	e56HT, ecEfP,
+	edzfO,
+	erXRE, eXdI4, eIBLf,
+	eQg6S, emfbg,
+	eKtJd,
+	esa63, eKdDp, e6aZX,
+	eRAT4, ebSVa, elZGD,
+	eG5r1, e7waQ,
+	ew8IN,
+	euPT3,
+	eiNzA, e1yfN, eCM9R,
+	eLEBs, eD6Jp, eeAE6,
+	ejDEb, elrlp,
+	eNQyK, ehkp1, epVyj, eTwTx,
+	ecavI, edLJ3,
+	eaffA,
+	eoRfl, eFVzU, euC5H,
+	e00Ac,
+	easQ8,
+	eXYwW,
+	ez8Fu,
+	eAobr, erDg5, emqdo,
+	eEW8R,
+	eoXX2, eQXVR, eRpB3,
+	eG5ZU,
+	eKCmR, eDj4r, e2V2e, eMd99, egVjV,
+	eCLtI, e2rHy,
+	eTMS6,
+	eznBr,
+	eQp43,
+	eqlIA,
+	eSvN8,
+	eK9If,
+	evunP, ezfzD, eupZF,
+	emC1E,
+	eikAc, e0D6K,
+	e2hGc, e91kD, eOluS,
+	eAguy, eUE24, eYkOW,
+	eToTZ, ejybO, e1aFW, ecgxv,
+	ezn4q, ev6uS, e0FGT,
+	eSa3t, et1So, eukyc,
+	euYEe, ewBMx,
+	eTpnR, ezVzG, eJ5RQ,
+	e1kBC, e49Z6, ecQy2,
+	epLEg, es2UT, eqpbc,
+	erhmm, evIjM, evyzz, eIfE1, egNDS, exOx6, eZQUB, eIqUU, eMrXA, efzJu, eo21Q, efmAU, eLbnf, egRm1, e3JJG,
+	eRV8s, e2d54, e5SDi, eY63x,
+	ezNHn, eUMKR,
+	eJZRF, ejd4l,
+	etoXW,
+	eXn6T, eTEoA, eyyYO,
+	eelo6,
+	eMM40, eW8Mx, eTD2Y, ep335, eiWQT, eu9bA, ePW6L, ergRl, ePTYe, ejidW,
+	eZfGL, ecq5w, e3gbO,
+	emQUs, eiksP,
+	eRKmL, ed4QW, e35np, eixWJ, eL41g, eGW5N, eT18j, edr0a, eoANU, eCMlm, emIp8, eQXtl,
+	eF5P1, eK6Ig, eR7Ho, e0fLM,
+	ewACk, eTxQG,
+	eIo4p, eimc0, ei4kQ, eMgD0,
+	eGBlw, e26mD, eC5DI, eG1fR,
+	eGj5T, eum9M,
+	ebUUd, e3pIz,
+	eFQg1,
+	eLdlk,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b, eibol,
+	enIVj,
+	erBxz, eYs1K, eGn2r,
+	eOfYK, eCVAt, eTOgZ,
+	eu544, eQ162, eEVwF, eBmaf,
+	eo6Dg,
+	eq7oX, eVZMI, e0IFo, ep4NV, eslqL, eYcjt, et1Mz,
+	eCrYL, edpIH,
+	e8bRm, ez1eO,
+	efAVs, eIpOc,
+	eD0C9, eNteY, e7ERk, eGwVi, edqNL, efeLq, eOIlk, eV4u3, eJt7z, evIwY, eMU21, eCMe8, etvVu, eRnrw, eEJky, eCSzW, ed1Re, exOUa, eu6l6, egUAi,
+	ehHVX, eaTGY, ehE8S, e1f76, e64ck, erIse,
+	eKFm3, efXkz,
+	ecgNx, eAu8V,
+	ecqTQ, exgNa, e3oTH, euzft, e0sJS, edaOY, eokor, e9GtS, ebknD, epKH6,
+	eng3c, e9jRy, eflK3,
+	eHMtD, entMp, ekGeR, eBeZy, ekfa3, enyVM, eXAWz, eyCJv, eV3ST, esjin, eGpU8, exCl8, eCa36, eypiw, ewpBT,
+	eHPBO, ePxAG, e8Vrw,
+	ec1rI, ekFy3, eoO3H, ezFKm, eZuFY,
+	eLADz, e6WvI, emjiT, e3zty, eXWMn, eBVgU, eK0BS, e9p3e, ecHP9, e861X,
+	ew9cH, e1K1D, ejmUx,
+	er5TJ, egpWw, e29At, e5Mpi, ez7Vl, eLvfc,
+	epcY1, e6loU, e9JYq,
+	ehwAe, eMyn5, eHBKy, eKiV2, eBtfQ, eZtb4,
+	eCNO0, epOLW, eMfEp,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	e34XQ, ezxt6, egBpA, e59Gt, eSSki, eJDBq, eMtO8, eM6CY,
+	eoFjS, eOvBX, e4ast, edGt5,
+	eQiYV, eOK2p, e2VqX, egTbO,
+	eWEbI, etF80,
+	eb3lT, e4zBO, eXQfs, eVRmw,
+	enc4G, eInmd, enZsi, exc4e, ezxGs,
+	eQrV2, eyvZO, eXnfI, epnZm, eFrKx,
+	egXdk, etrnP, ehrwL, eehUl, efkat,
+	eEgKn, eErcY, e0aJE, e0qZN, erUqw, eioVD,
+	eOtKm, eAVUP, e4c3r,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi smithy.SchemaExtensions
+
+var iRTXN = n("AddProfilePermission")
+var iTzz2 = n("CancelSigningProfile")
+var ixIbY = n("DescribeSigningJob")
+var iTvo3 = n("GetRevocationStatus")
+var iCPNO = n("GetSigningPlatform")
+var iBHUv = n("GetSigningProfile")
+var i35NR = n("ListProfilePermissions")
+var ijPuy = n("ListSigningJobs")
+var iBZmW = n("ListSigningPlatforms")
+var ifrJp = n("ListSigningProfiles")
+var iM9Sf = n("ListTagsForResource")
+var iqUar = n("PutSigningProfile")
+var iszzM = n("RemoveProfilePermission")
+var iESlp = n("RevokeSignature")
+var ibr2l = n("RevokeSigningProfile")
+var iKzq9 = n("SignPayload")
+var icZiA = n("StartSigningJob")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var imYHt = n("WallabyService")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var ic9eP = n("Arn")
+var ifMKj = n("BadRequestException")
+var iI5ZS = n("Blob")
+var iLbVE = n("bool")
+var iaVgw = n("BucketName")
+var iqIEM = n("Category")
+var iWrKr = n("CertificateArn")
+var i56HT = n("CertificateHashes")
+var idzfO = n("ClientRequestToken")
+var irXRE = n("ConflictException")
+var iQg6S = n("Destination")
+var iKtJd = n("DisplayName")
+var isa63 = n("EncryptionAlgorithm")
+var iRAT4 = n("EncryptionAlgorithmOptions")
+var iG5r1 = n("EncryptionAlgorithms")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var iiNzA = n("HashAlgorithm")
+var iLEBs = n("HashAlgorithmOptions")
+var ijDEb = n("HashAlgorithms")
+var iNQyK = n("ImageFormat")
+var icavI = n("ImageFormats")
+var iaffA = n("Integer")
+var ioRfl = n("InternalServiceErrorException")
+var i00Ac = n("JobId")
+var iasQ8 = n("Key")
+var iXYwW = n("MaxResults")
+var iz8Fu = n("MaxSizeInMB")
+var iAobr = n("Metadata")
+var iEW8R = n("NextToken")
+var ioXX2 = n("NotFoundException")
+var iG5ZU = n("Payload")
+var iKCmR = n("Permission")
+var iCLtI = n("Permissions")
+var iTMS6 = n("PlatformId")
+var iznBr = n("PolicySizeBytes")
+var iQp43 = n("Prefix")
+var iqlIA = n("ProfileName")
+var iSvN8 = n("ProfileVersion")
+var iK9If = n("RequestedBy")
+var ivunP = n("ResourceNotFoundException")
+var imC1E = n("RevocationReasonString")
+var iikAc = n("RevokedEntities")
+var i2hGc = n("S3Destination")
+var iAguy = n("S3SignedObject")
+var iToTZ = n("S3Source")
+var izn4q = n("ServiceLimitExceededException")
+var iSa3t = n("SignatureValidityPeriod")
+var iuYEe = n("SignedObject")
+var iTpnR = n("SigningConfiguration")
+var i1kBC = n("SigningConfigurationOverrides")
+var ipLEg = n("SigningImageFormat")
+var irhmm = n("SigningJob")
+var iRV8s = n("SigningJobRevocationRecord")
+var izNHn = n("SigningJobs")
+var iJZRF = n("SigningMaterial")
+var itoXW = n("SigningParameterKey")
+var iXn6T = n("SigningParameters")
+var ielo6 = n("SigningParameterValue")
+var iMM40 = n("SigningPlatform")
+var iZfGL = n("SigningPlatformOverrides")
+var imQUs = n("SigningPlatforms")
+var iRKmL = n("SigningProfile")
+var iF5P1 = n("SigningProfileRevocationRecord")
+var iwACk = n("SigningProfiles")
+var iIo4p = n("SigningProfileStatus")
+var iGBlw = n("SigningStatus")
+var iGj5T = n("Source")
+var ibUUd = n("Statuses")
+var iFQg1 = n("StatusReason")
+var iLdlk = n("String")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var irBxz = n("TooManyRequestsException")
+var iOfYK = n("ValidationException")
+var iu544 = n("ValidityType")
+var io6Dg = n("Version")
+var iq7oX = n("AddProfilePermissionRequest")
+var iCrYL = n("AddProfilePermissionResponse")
+var i8bRm = n("CancelSigningProfileRequest")
+var ifAVs = n("DescribeSigningJobRequest")
+var iD0C9 = n("DescribeSigningJobResponse")
+var ihHVX = n("GetRevocationStatusRequest")
+var iKFm3 = n("GetRevocationStatusResponse")
+var icgNx = n("GetSigningPlatformRequest")
+var icqTQ = n("GetSigningPlatformResponse")
+var ing3c = n("GetSigningProfileRequest")
+var iHMtD = n("GetSigningProfileResponse")
+var iHPBO = n("ListProfilePermissionsRequest")
+var ic1rI = n("ListProfilePermissionsResponse")
+var iLADz = n("ListSigningJobsRequest")
+var iw9cH = n("ListSigningJobsResponse")
+var ir5TJ = n("ListSigningPlatformsRequest")
+var ipcY1 = n("ListSigningPlatformsResponse")
+var ihwAe = n("ListSigningProfilesRequest")
+var iCNO0 = n("ListSigningProfilesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i34XQ = n("PutSigningProfileRequest")
+var ioFjS = n("PutSigningProfileResponse")
+var iQiYV = n("RemoveProfilePermissionRequest")
+var iWEbI = n("RemoveProfilePermissionResponse")
+var ib3lT = n("RevokeSignatureRequest")
+var inc4G = n("RevokeSigningProfileRequest")
+var iQrV2 = n("SignPayloadRequest")
+var igXdk = n("SignPayloadResponse")
+var iEgKn = n("StartSigningJobRequest")
+var iOtKm = n("StartSigningJobResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/signing-profiles/{profileName}/permissions",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/signing-profiles/{profileName}",
-	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/signing-jobs/{jobId}",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/revocations",
+	URI:  "/signing-jobs/{jobId}",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/signing-platforms/{platformId}",
+	URI:  "/revocations",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/signing-profiles/{profileName}",
+	URI:  "/signing-platforms/{platformId}",
 	Code: 200}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/signing-profiles/{profileName}/permissions",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/signing-jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/signing-platforms",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/signing-profiles",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/signing-profiles/{profileName}",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/signing-profiles/{profileName}/permissions/{statementId}",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/signing-profiles/{profileName}/permissions",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/signing-jobs/{jobId}/revoke",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/signing-profiles/{profileName}/revoke",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/signing-jobs/with-payload",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/signing-jobs",
 	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/signing-platforms",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/signing-profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/signing-profiles/{profileName}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/signing-profiles/{profileName}/permissions/{statementId}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/signing-jobs/{jobId}/revoke",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/signing-profiles/{profileName}/revoke",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/signing-jobs/with-payload",
+	Code: 200}}, DirectMask: 0x2}
 var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/signing-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "signatureTimestamp"}}, DirectMask: 0x10}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "platformId"}}, DirectMask: 0x10}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "profileVersionArn"}}, DirectMask: 0x10}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobArn"}}, DirectMask: 0x10}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "certificateHashes"}}, DirectMask: 0x10}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "profileOwner"}}, DirectMask: 0x10}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "requestedBy"}}, DirectMask: 0x10}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "isRevoked"}}, DirectMask: 0x10}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "signatureExpiresBefore"}}, DirectMask: 0x10}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "signatureExpiresAfter"}}, DirectMask: 0x10}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobInvoker"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "category"}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "partner"}}, DirectMask: 0x10}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "target"}}, DirectMask: 0x10}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeCanceled"}}, DirectMask: 0x10}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "statuses"}}, DirectMask: 0x10}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "revisionId"}}, DirectMask: 0x10}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "signatureTimestamp"}}, DirectMask: 0x10}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "platformId"}}, DirectMask: 0x10}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "profileVersionArn"}}, DirectMask: 0x10}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobArn"}}, DirectMask: 0x10}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "certificateHashes"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "profileOwner"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "requestedBy"}}, DirectMask: 0x10}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "isRevoked"}}, DirectMask: 0x10}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "signatureExpiresBefore"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "signatureExpiresAfter"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobInvoker"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "category"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "partner"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "target"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeCanceled"}}, DirectMask: 0x10}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "statuses"}}, DirectMask: 0x10}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "revisionId"}}, DirectMask: 0x10}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message, &sAccessDeniedException_code}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_message, &sBadRequestException_code}}
-var mCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sCategory_AWSIoT}}
-var m_CertificateHashes = smithy.SchemaMembers{List: []*smithy.Schema{&s_CertificateHashes_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_code}}
-var mDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sDestination_s3}}
-var mEncryptionAlgorithm = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionAlgorithm_RSA, &sEncryptionAlgorithm_ECDSA}}
-var mEncryptionAlgorithmOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionAlgorithmOptions_allowedValues, &sEncryptionAlgorithmOptions_defaultValue}}
-var m_EncryptionAlgorithms = smithy.SchemaMembers{List: []*smithy.Schema{&s_EncryptionAlgorithms_member}}
-var mHashAlgorithm = smithy.SchemaMembers{List: []*smithy.Schema{&sHashAlgorithm_SHA1, &sHashAlgorithm_SHA256}}
-var mHashAlgorithmOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sHashAlgorithmOptions_allowedValues, &sHashAlgorithmOptions_defaultValue}}
-var m_HashAlgorithms = smithy.SchemaMembers{List: []*smithy.Schema{&s_HashAlgorithms_member}}
-var mImageFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sImageFormat_JSON, &sImageFormat_JSONEmbedded, &sImageFormat_JSONDetached}}
-var m_ImageFormats = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageFormats_member}}
-var mInternalServiceErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceErrorException_message, &sInternalServiceErrorException_code}}
-var m_Metadata = smithy.SchemaMembers{List: []*smithy.Schema{&s_Metadata_key, &s_Metadata_value}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_message, &sNotFoundException_code}}
-var mPermission = smithy.SchemaMembers{List: []*smithy.Schema{&sPermission_action, &sPermission_principal, &sPermission_statementId, &sPermission_profileVersion}}
-var m_Permissions = smithy.SchemaMembers{List: []*smithy.Schema{&s_Permissions_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_code}}
-var m_RevokedEntities = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevokedEntities_member}}
-var mS3Destination = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Destination_bucketName, &sS3Destination_prefix}}
-var mS3SignedObject = smithy.SchemaMembers{List: []*smithy.Schema{&sS3SignedObject_bucketName, &sS3SignedObject_key}}
-var mS3Source = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Source_bucketName, &sS3Source_key, &sS3Source_version}}
-var mServiceLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceLimitExceededException_message, &sServiceLimitExceededException_code}}
-var mSignatureValidityPeriod = smithy.SchemaMembers{List: []*smithy.Schema{&sSignatureValidityPeriod_value, &sSignatureValidityPeriod_type}}
-var mSignedObject = smithy.SchemaMembers{List: []*smithy.Schema{&sSignedObject_s3}}
-var mSigningConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningConfiguration_encryptionAlgorithmOptions, &sSigningConfiguration_hashAlgorithmOptions}}
-var mSigningConfigurationOverrides = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningConfigurationOverrides_encryptionAlgorithm, &sSigningConfigurationOverrides_hashAlgorithm}}
-var mSigningImageFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningImageFormat_supportedFormats, &sSigningImageFormat_defaultFormat}}
-var mSigningJob = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningJob_jobId, &sSigningJob_source, &sSigningJob_signedObject, &sSigningJob_signingMaterial, &sSigningJob_createdAt, &sSigningJob_status, &sSigningJob_isRevoked, &sSigningJob_profileName, &sSigningJob_profileVersion, &sSigningJob_platformId, &sSigningJob_platformDisplayName, &sSigningJob_signatureExpiresAt, &sSigningJob_jobOwner, &sSigningJob_jobInvoker}, Hash: &hSigningJob}
-var mSigningJobRevocationRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningJobRevocationRecord_reason, &sSigningJobRevocationRecord_revokedAt, &sSigningJobRevocationRecord_revokedBy}}
-var m_SigningJobs = smithy.SchemaMembers{List: []*smithy.Schema{&s_SigningJobs_member}}
-var mSigningMaterial = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningMaterial_certificateArn}}
-var m_SigningParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_SigningParameters_key, &s_SigningParameters_value}}
-var mSigningPlatform = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningPlatform_platformId, &sSigningPlatform_displayName, &sSigningPlatform_partner, &sSigningPlatform_target, &sSigningPlatform_category, &sSigningPlatform_signingConfiguration, &sSigningPlatform_signingImageFormat, &sSigningPlatform_maxSizeInMB, &sSigningPlatform_revocationSupported}, Hash: &hSigningPlatform}
-var mSigningPlatformOverrides = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningPlatformOverrides_signingConfiguration, &sSigningPlatformOverrides_signingImageFormat}}
-var m_SigningPlatforms = smithy.SchemaMembers{List: []*smithy.Schema{&s_SigningPlatforms_member}}
-var mSigningProfile = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningProfile_profileName, &sSigningProfile_profileVersion, &sSigningProfile_profileVersionArn, &sSigningProfile_signingMaterial, &sSigningProfile_signatureValidityPeriod, &sSigningProfile_platformId, &sSigningProfile_platformDisplayName, &sSigningProfile_signingParameters, &sSigningProfile_status, &sSigningProfile_arn, &sSigningProfile_tags}, Hash: &hSigningProfile}
-var mSigningProfileRevocationRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningProfileRevocationRecord_revocationEffectiveFrom, &sSigningProfileRevocationRecord_revokedAt, &sSigningProfileRevocationRecord_revokedBy}}
-var m_SigningProfiles = smithy.SchemaMembers{List: []*smithy.Schema{&s_SigningProfiles_member}}
-var mSigningProfileStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningProfileStatus_Active, &sSigningProfileStatus_Canceled, &sSigningProfileStatus_Revoked}}
-var mSigningStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningStatus_InProgress, &sSigningStatus_Failed, &sSigningStatus_Succeeded}}
-var mSource = smithy.SchemaMembers{List: []*smithy.Schema{&sSource_s3}}
-var m_Statuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_Statuses_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_code}}
-var mTooManyRequestsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyRequestsException_message, &sTooManyRequestsException_code}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_code}}
-var mValidityType = smithy.SchemaMembers{List: []*smithy.Schema{&sValidityType_DAYS, &sValidityType_MONTHS, &sValidityType_YEARS}}
-var mAddProfilePermissionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAddProfilePermissionRequest_profileName, &sAddProfilePermissionRequest_profileVersion, &sAddProfilePermissionRequest_action, &sAddProfilePermissionRequest_principal, &sAddProfilePermissionRequest_revisionId, &sAddProfilePermissionRequest_statementId}}
-var mAddProfilePermissionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAddProfilePermissionResponse_revisionId}}
-var mCancelSigningProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelSigningProfileRequest_profileName}}
-var mDescribeSigningJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSigningJobRequest_jobId}}
-var mDescribeSigningJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSigningJobResponse_jobId, &sDescribeSigningJobResponse_source, &sDescribeSigningJobResponse_signingMaterial, &sDescribeSigningJobResponse_platformId, &sDescribeSigningJobResponse_platformDisplayName, &sDescribeSigningJobResponse_profileName, &sDescribeSigningJobResponse_profileVersion, &sDescribeSigningJobResponse_overrides, &sDescribeSigningJobResponse_signingParameters, &sDescribeSigningJobResponse_createdAt, &sDescribeSigningJobResponse_completedAt, &sDescribeSigningJobResponse_signatureExpiresAt, &sDescribeSigningJobResponse_requestedBy, &sDescribeSigningJobResponse_status, &sDescribeSigningJobResponse_statusReason, &sDescribeSigningJobResponse_revocationRecord, &sDescribeSigningJobResponse_signedObject, &sDescribeSigningJobResponse_jobOwner, &sDescribeSigningJobResponse_jobInvoker}, Hash: &hDescribeSigningJobResponse}
-var mGetRevocationStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRevocationStatusRequest_signatureTimestamp, &sGetRevocationStatusRequest_platformId, &sGetRevocationStatusRequest_profileVersionArn, &sGetRevocationStatusRequest_jobArn, &sGetRevocationStatusRequest_certificateHashes}}
-var mGetRevocationStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRevocationStatusResponse_revokedEntities}}
-var mGetSigningPlatformRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSigningPlatformRequest_platformId}}
-var mGetSigningPlatformResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSigningPlatformResponse_platformId, &sGetSigningPlatformResponse_displayName, &sGetSigningPlatformResponse_partner, &sGetSigningPlatformResponse_target, &sGetSigningPlatformResponse_category, &sGetSigningPlatformResponse_signingConfiguration, &sGetSigningPlatformResponse_signingImageFormat, &sGetSigningPlatformResponse_maxSizeInMB, &sGetSigningPlatformResponse_revocationSupported}, Hash: &hGetSigningPlatformResponse}
-var mGetSigningProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSigningProfileRequest_profileName, &sGetSigningProfileRequest_profileOwner}}
-var mGetSigningProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSigningProfileResponse_profileName, &sGetSigningProfileResponse_profileVersion, &sGetSigningProfileResponse_profileVersionArn, &sGetSigningProfileResponse_revocationRecord, &sGetSigningProfileResponse_signingMaterial, &sGetSigningProfileResponse_platformId, &sGetSigningProfileResponse_platformDisplayName, &sGetSigningProfileResponse_signatureValidityPeriod, &sGetSigningProfileResponse_overrides, &sGetSigningProfileResponse_signingParameters, &sGetSigningProfileResponse_status, &sGetSigningProfileResponse_statusReason, &sGetSigningProfileResponse_arn, &sGetSigningProfileResponse_tags}, Hash: &hGetSigningProfileResponse}
-var mListProfilePermissionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProfilePermissionsRequest_profileName, &sListProfilePermissionsRequest_nextToken}}
-var mListProfilePermissionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProfilePermissionsResponse_revisionId, &sListProfilePermissionsResponse_policySizeBytes, &sListProfilePermissionsResponse_permissions, &sListProfilePermissionsResponse_nextToken}}
-var mListSigningJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSigningJobsRequest_status, &sListSigningJobsRequest_platformId, &sListSigningJobsRequest_requestedBy, &sListSigningJobsRequest_maxResults, &sListSigningJobsRequest_nextToken, &sListSigningJobsRequest_isRevoked, &sListSigningJobsRequest_signatureExpiresBefore, &sListSigningJobsRequest_signatureExpiresAfter, &sListSigningJobsRequest_jobInvoker}, Hash: &hListSigningJobsRequest}
-var mListSigningJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSigningJobsResponse_jobs, &sListSigningJobsResponse_nextToken}}
-var mListSigningPlatformsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSigningPlatformsRequest_category, &sListSigningPlatformsRequest_partner, &sListSigningPlatformsRequest_target, &sListSigningPlatformsRequest_maxResults, &sListSigningPlatformsRequest_nextToken}}
-var mListSigningPlatformsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSigningPlatformsResponse_platforms, &sListSigningPlatformsResponse_nextToken}}
-var mListSigningProfilesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSigningProfilesRequest_includeCanceled, &sListSigningProfilesRequest_maxResults, &sListSigningProfilesRequest_nextToken, &sListSigningProfilesRequest_platformId, &sListSigningProfilesRequest_statuses}}
-var mListSigningProfilesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSigningProfilesResponse_profiles, &sListSigningProfilesResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mPutSigningProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSigningProfileRequest_profileName, &sPutSigningProfileRequest_signingMaterial, &sPutSigningProfileRequest_signatureValidityPeriod, &sPutSigningProfileRequest_platformId, &sPutSigningProfileRequest_overrides, &sPutSigningProfileRequest_signingParameters, &sPutSigningProfileRequest_tags}}
-var mPutSigningProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSigningProfileResponse_arn, &sPutSigningProfileResponse_profileVersion, &sPutSigningProfileResponse_profileVersionArn}}
-var mRemoveProfilePermissionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveProfilePermissionRequest_profileName, &sRemoveProfilePermissionRequest_revisionId, &sRemoveProfilePermissionRequest_statementId}}
-var mRemoveProfilePermissionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveProfilePermissionResponse_revisionId}}
-var mRevokeSignatureRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeSignatureRequest_jobId, &sRevokeSignatureRequest_jobOwner, &sRevokeSignatureRequest_reason}}
-var mRevokeSigningProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeSigningProfileRequest_profileName, &sRevokeSigningProfileRequest_profileVersion, &sRevokeSigningProfileRequest_reason, &sRevokeSigningProfileRequest_effectiveTime}}
-var mSignPayloadRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSignPayloadRequest_profileName, &sSignPayloadRequest_profileOwner, &sSignPayloadRequest_payload, &sSignPayloadRequest_payloadFormat}}
-var mSignPayloadResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSignPayloadResponse_jobId, &sSignPayloadResponse_jobOwner, &sSignPayloadResponse_metadata, &sSignPayloadResponse_signature}}
-var mStartSigningJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSigningJobRequest_source, &sStartSigningJobRequest_destination, &sStartSigningJobRequest_profileName, &sStartSigningJobRequest_clientRequestToken, &sStartSigningJobRequest_profileOwner}}
-var mStartSigningJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSigningJobResponse_jobId, &sStartSigningJobResponse_jobOwner}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
+var mrhKV = l(&seVOu, &sxMAA)
+var mfMKj = l(&s1v8B, &scqmN)
+var mqIEM = l(&sciDy)
+var m56HT = l(&scEfP)
+var mrXRE = l(&sXdI4, &sIBLf)
+var mQg6S = l(&smfbg)
+var msa63 = l(&sKdDp, &s6aZX)
+var mRAT4 = l(&sbSVa, &slZGD)
+var mG5r1 = l(&s7waQ)
+var miNzA = l(&s1yfN, &sCM9R)
+var mLEBs = l(&sD6Jp, &seAE6)
+var mjDEb = l(&slrlp)
+var mNQyK = l(&shkp1, &spVyj, &sTwTx)
+var mcavI = l(&sdLJ3)
+var moRfl = l(&sFVzU, &suC5H)
+var mAobr = l(&srDg5, &smqdo)
+var moXX2 = l(&sQXVR, &sRpB3)
+var mKCmR = l(&sDj4r, &s2V2e, &sMd99, &sgVjV)
+var mCLtI = l(&s2rHy)
+var mvunP = l(&szfzD, &supZF)
+var mikAc = l(&s0D6K)
+var m2hGc = l(&s91kD, &sOluS)
+var mAguy = l(&sUE24, &sYkOW)
+var mToTZ = l(&sjybO, &s1aFW, &scgxv)
+var mzn4q = l(&sv6uS, &s0FGT)
+var mSa3t = l(&st1So, &sukyc)
+var muYEe = l(&swBMx)
+var mTpnR = l(&szVzG, &sJ5RQ)
+var m1kBC = l(&s49Z6, &scQy2)
+var mpLEg = l(&ss2UT, &sqpbc)
+var mrhmm = lh(&hrhmm, &svIjM, &svyzz, &sIfE1, &sgNDS, &sxOx6, &sZQUB, &sIqUU, &sMrXA, &sfzJu, &so21Q, &sfmAU, &sLbnf, &sgRm1, &s3JJG)
+var mRV8s = l(&s2d54, &s5SDi, &sY63x)
+var mzNHn = l(&sUMKR)
+var mJZRF = l(&sjd4l)
+var mXn6T = l(&sTEoA, &syyYO)
+var mMM40 = lh(&hMM40, &sW8Mx, &sTD2Y, &sp335, &siWQT, &su9bA, &sPW6L, &srgRl, &sPTYe, &sjidW)
+var mZfGL = l(&scq5w, &s3gbO)
+var mmQUs = l(&siksP)
+var mRKmL = lh(&hRKmL, &sd4QW, &s35np, &sixWJ, &sL41g, &sGW5N, &sT18j, &sdr0a, &soANU, &sCMlm, &smIp8, &sQXtl)
+var mF5P1 = l(&sK6Ig, &sR7Ho, &s0fLM)
+var mwACk = l(&sTxQG)
+var mIo4p = l(&simc0, &si4kQ, &sMgD0)
+var mGBlw = l(&s26mD, &sC5DI, &sG1fR)
+var mGj5T = l(&sum9M)
+var mbUUd = l(&s3pIz)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b, &sibol)
+var mrBxz = l(&sYs1K, &sGn2r)
+var mOfYK = l(&sCVAt, &sTOgZ)
+var mu544 = l(&sQ162, &sEVwF, &sBmaf)
+var mq7oX = l(&sVZMI, &s0IFo, &sp4NV, &sslqL, &sYcjt, &st1Mz)
+var mCrYL = l(&sdpIH)
+var m8bRm = l(&sz1eO)
+var mfAVs = l(&sIpOc)
+var mD0C9 = lh(&hD0C9, &sNteY, &s7ERk, &sGwVi, &sdqNL, &sfeLq, &sOIlk, &sV4u3, &sJt7z, &svIwY, &sMU21, &sCMe8, &stvVu, &sRnrw, &sEJky, &sCSzW, &sd1Re, &sxOUa, &su6l6, &sgUAi)
+var mhHVX = l(&saTGY, &shE8S, &s1f76, &s64ck, &srIse)
+var mKFm3 = l(&sfXkz)
+var mcgNx = l(&sAu8V)
+var mcqTQ = lh(&hcqTQ, &sxgNa, &s3oTH, &suzft, &s0sJS, &sdaOY, &sokor, &s9GtS, &sbknD, &spKH6)
+var mng3c = l(&s9jRy, &sflK3)
+var mHMtD = lh(&hHMtD, &sntMp, &skGeR, &sBeZy, &skfa3, &snyVM, &sXAWz, &syCJv, &sV3ST, &ssjin, &sGpU8, &sxCl8, &sCa36, &sypiw, &swpBT)
+var mHPBO = l(&sPxAG, &s8Vrw)
+var mc1rI = l(&skFy3, &soO3H, &szFKm, &sZuFY)
+var mLADz = lh(&hLADz, &s6WvI, &smjiT, &s3zty, &sXWMn, &sBVgU, &sK0BS, &s9p3e, &scHP9, &s861X)
+var mw9cH = l(&s1K1D, &sjmUx)
+var mr5TJ = l(&sgpWw, &s29At, &s5Mpi, &sz7Vl, &sLvfc)
+var mpcY1 = l(&s6loU, &s9JYq)
+var mhwAe = l(&sMyn5, &sHBKy, &sKiV2, &sBtfQ, &sZtb4)
+var mCNO0 = l(&spOLW, &sMfEp)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var m34XQ = l(&szxt6, &sgBpA, &s59Gt, &sSSki, &sJDBq, &sMtO8, &sM6CY)
+var moFjS = l(&sOvBX, &s4ast, &sdGt5)
+var mQiYV = l(&sOK2p, &s2VqX, &sgTbO)
+var mWEbI = l(&stF80)
+var mb3lT = l(&s4zBO, &sXQfs, &sVRmw)
+var mnc4G = l(&sInmd, &snZsi, &sxc4e, &szxGs)
+var mQrV2 = l(&syvZO, &sXnfI, &spnZm, &sFrKx)
+var mgXdk = l(&strnP, &shrwL, &sehUl, &sfkat)
+var mEgKn = l(&sErcY, &s0aJE, &s0qZN, &srUqw, &sioVD)
+var mOtKm = l(&sAVUP, &s4c3r)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
 
-var hSigningJob = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hrhmm = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 1, 7, 4, 0, 8, 2, 9, 10, 0, 6, 3, 0, 0, 13, 0, 0, 0, 14,
 	0, 5, 0, 0, 11, 12, 0, 0,
 }}
-var hSigningPlatform = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hMM40 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 5, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 6, 9, 0, 3, 0, 2, 0, 0, 0, 0,
 	0, 0, 0, 8, 0, 0, 0, 4,
 }}
-var hSigningProfile = smithy.MemberHash{Seed: 15, Slots: []uint16{
+var hRKmL = smithy.MemberHash{Seed: 15, Slots: []uint16{
 	0, 0, 0, 0, 3, 10, 4, 0, 2, 0, 6, 7, 0, 0, 0, 0, 8, 0, 1, 0, 0, 0, 9, 5,
 	0, 0, 0, 0, 0, 11, 0, 0,
 }}
-var hDescribeSigningJobResponse = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hD0C9 = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 0, 0, 0, 15, 11, 1, 0, 3, 0, 0, 2, 7, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	8, 10, 0, 0, 5, 0, 0, 0, 0, 0, 0, 13, 0, 16, 0, 0, 0, 0, 6, 0, 0, 9, 0, 14,
 	17, 0, 0, 18, 0, 0, 0, 19, 0, 0, 0, 0, 0, 12, 0, 0,
 }}
-var hGetSigningPlatformResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hcqTQ = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 5, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 6, 9, 0, 3, 0, 2, 0, 0, 0, 0,
 	0, 0, 0, 8, 0, 0, 0, 4,
 }}
-var hGetSigningProfileResponse = smithy.MemberHash{Seed: 38, Slots: []uint16{
+var hHMtD = smithy.MemberHash{Seed: 38, Slots: []uint16{
 	0, 0, 0, 0, 6, 0, 0, 0, 0, 4, 0, 3, 14, 0, 1, 2, 0, 12, 0, 11, 5, 0, 9, 0,
 	8, 10, 7, 0, 0, 0, 13, 0,
 }}
-var hListSigningJobsRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hLADz = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 7, 0, 0, 0, 3, 0, 9, 0, 0, 2, 0, 0, 4, 0, 0, 0, 0, 1, 6, 8, 0, 0, 0,
 	0, 5, 0, 0, 0, 0, 0, 0,
 }}
 
-var sAddProfilePermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddProfilePermission, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAddProfilePermission})
-var sCancelSigningProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelSigningProfile, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCancelSigningProfile})
-var sDescribeSigningJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSigningJob, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSigningJob})
-var sGetRevocationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevocationStatus, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetRevocationStatus})
-var sGetSigningPlatform = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSigningPlatform, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetSigningPlatform})
-var sGetSigningProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSigningProfile, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetSigningProfile})
-var sListProfilePermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfilePermissions, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListProfilePermissions})
-var sListSigningJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSigningJobs, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListSigningJobs})
-var sListSigningPlatforms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSigningPlatforms, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListSigningPlatforms})
-var sListSigningProfiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSigningProfiles, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListSigningProfiles})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutSigningProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSigningProfile, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &ePutSigningProfile})
-var sRemoveProfilePermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveProfilePermission, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eRemoveProfilePermission})
-var sRevokeSignature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeSignature, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eRevokeSignature})
-var sRevokeSigningProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeSigningProfile, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eRevokeSigningProfile})
-var sSignPayload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignPayload, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eSignPayload})
-var sStartSigningJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSigningJob, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eStartSigningJob})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_WallabyService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WallabyService, Type: smithy.ShapeTypeService, Ext: &e_WallabyService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccessDeniedException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_code})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_message})
-var sBadRequestException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_code})
-var s_Blob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Blob, Type: smithy.ShapeTypeBlob, Ext: &e_Blob})
-var s_bool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_bool, Type: smithy.ShapeTypeBoolean, Ext: &e_bool})
-var s_BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BucketName, Type: smithy.ShapeTypeString, Ext: &e_BucketName})
-var sCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCategory, Members: &mCategory, Type: smithy.ShapeTypeEnum, Ext: &eCategory})
-var sCategory_AWSIoT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWSIoT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCategory_AWSIoT})
-var s_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateArn, Type: smithy.ShapeTypeString, Ext: &e_CertificateArn})
-var s_CertificateHashes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateHashes, Members: &m_CertificateHashes, Type: smithy.ShapeTypeList, Ext: &e_CertificateHashes})
-var s_CertificateHashes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_CertificateHashes_member})
-var s_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &e_ClientRequestToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eConflictException_code})
-var sDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeStructure, Ext: &eDestination})
-var sDestination_s3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3", ID: &iS3Destination, Members: &mS3Destination, Type: smithy.ShapeTypeStructure, Ext: &eDestination_s3})
-var s_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &e_DisplayName})
-var sEncryptionAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionAlgorithm, Members: &mEncryptionAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionAlgorithm})
-var sEncryptionAlgorithm_RSA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionAlgorithm_RSA})
-var sEncryptionAlgorithm_ECDSA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECDSA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionAlgorithm_ECDSA})
-var sEncryptionAlgorithmOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionAlgorithmOptions, Members: &mEncryptionAlgorithmOptions, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionAlgorithmOptions})
-var sEncryptionAlgorithmOptions_allowedValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedValues", ID: &i_EncryptionAlgorithms, Members: &m_EncryptionAlgorithms, Type: smithy.ShapeTypeList, Ext: &eEncryptionAlgorithmOptions_allowedValues})
-var sEncryptionAlgorithmOptions_defaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultValue", ID: &iEncryptionAlgorithm, Members: &mEncryptionAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionAlgorithmOptions_defaultValue})
-var s_EncryptionAlgorithms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionAlgorithms, Members: &m_EncryptionAlgorithms, Type: smithy.ShapeTypeList, Ext: &e_EncryptionAlgorithms})
-var s_EncryptionAlgorithms_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEncryptionAlgorithm, Members: &mEncryptionAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &e_EncryptionAlgorithms_member})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ErrorCode})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sHashAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHashAlgorithm, Members: &mHashAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eHashAlgorithm})
-var sHashAlgorithm_SHA1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHA1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHashAlgorithm_SHA1})
-var sHashAlgorithm_SHA256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHA256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHashAlgorithm_SHA256})
-var sHashAlgorithmOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHashAlgorithmOptions, Members: &mHashAlgorithmOptions, Type: smithy.ShapeTypeStructure, Ext: &eHashAlgorithmOptions})
-var sHashAlgorithmOptions_allowedValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedValues", ID: &i_HashAlgorithms, Members: &m_HashAlgorithms, Type: smithy.ShapeTypeList, Ext: &eHashAlgorithmOptions_allowedValues})
-var sHashAlgorithmOptions_defaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultValue", ID: &iHashAlgorithm, Members: &mHashAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eHashAlgorithmOptions_defaultValue})
-var s_HashAlgorithms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HashAlgorithms, Members: &m_HashAlgorithms, Type: smithy.ShapeTypeList, Ext: &e_HashAlgorithms})
-var s_HashAlgorithms_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHashAlgorithm, Members: &mHashAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &e_HashAlgorithms_member})
-var sImageFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageFormat, Members: &mImageFormat, Type: smithy.ShapeTypeEnum, Ext: &eImageFormat})
-var sImageFormat_JSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFormat_JSON})
-var sImageFormat_JSONEmbedded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSONEmbedded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFormat_JSONEmbedded})
-var sImageFormat_JSONDetached = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSONDetached", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFormat_JSONDetached})
-var s_ImageFormats = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageFormats, Members: &m_ImageFormats, Type: smithy.ShapeTypeList, Ext: &e_ImageFormats})
-var s_ImageFormats_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImageFormat, Members: &mImageFormat, Type: smithy.ShapeTypeEnum, Ext: &e_ImageFormats_member})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInternalServiceErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceErrorException, Members: &mInternalServiceErrorException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceErrorException})
-var sInternalServiceErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServiceErrorException_message})
-var sInternalServiceErrorException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eInternalServiceErrorException_code})
-var s_JobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &e_JobId})
-var s_Key = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Key, Type: smithy.ShapeTypeString, Ext: &e_Key})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MaxSizeInMB = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxSizeInMB, Type: smithy.ShapeTypeInteger, Ext: &e_MaxSizeInMB})
-var s_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Metadata, Members: &m_Metadata, Type: smithy.ShapeTypeMap, Ext: &e_Metadata})
-var s_Metadata_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_Metadata_key})
-var s_Metadata_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_Metadata_value})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_message})
-var sNotFoundException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_code})
-var s_Payload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Payload, Type: smithy.ShapeTypeBlob, Ext: &e_Payload})
-var sPermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPermission, Members: &mPermission, Type: smithy.ShapeTypeStructure, Ext: &ePermission})
-var sPermission_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePermission_action})
-var sPermission_principal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principal", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePermission_principal})
-var sPermission_statementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statementId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePermission_statementId})
-var sPermission_profileVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileVersion", ID: &i_ProfileVersion, Type: smithy.ShapeTypeString, Ext: &ePermission_profileVersion})
-var s_Permissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Permissions, Members: &m_Permissions, Type: smithy.ShapeTypeList, Ext: &e_Permissions})
-var s_Permissions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPermission, Members: &mPermission, Type: smithy.ShapeTypeStructure, Ext: &e_Permissions_member})
-var s_PlatformId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlatformId, Type: smithy.ShapeTypeString, Ext: &e_PlatformId})
-var s_PolicySizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicySizeBytes, Type: smithy.ShapeTypeInteger, Ext: &e_PolicySizeBytes})
-var s_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Prefix, Type: smithy.ShapeTypeString, Ext: &e_Prefix})
-var s_ProfileName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileName, Type: smithy.ShapeTypeString, Ext: &e_ProfileName})
-var s_ProfileVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileVersion, Type: smithy.ShapeTypeString, Ext: &e_ProfileVersion})
-var s_RequestedBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestedBy, Type: smithy.ShapeTypeString, Ext: &e_RequestedBy})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_code})
-var s_RevocationReasonString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevocationReasonString, Type: smithy.ShapeTypeString, Ext: &e_RevocationReasonString})
-var s_RevokedEntities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevokedEntities, Members: &m_RevokedEntities, Type: smithy.ShapeTypeList, Ext: &e_RevokedEntities})
-var s_RevokedEntities_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_RevokedEntities_member})
-var sS3Destination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Destination, Members: &mS3Destination, Type: smithy.ShapeTypeStructure, Ext: &eS3Destination})
-var sS3Destination_bucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketName", ID: &i_BucketName, Type: smithy.ShapeTypeString, Ext: &eS3Destination_bucketName})
-var sS3Destination_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_Prefix, Type: smithy.ShapeTypeString, Ext: &eS3Destination_prefix})
-var sS3SignedObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3SignedObject, Members: &mS3SignedObject, Type: smithy.ShapeTypeStructure, Ext: &eS3SignedObject})
-var sS3SignedObject_bucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketName", ID: &i_BucketName, Type: smithy.ShapeTypeString, Ext: &eS3SignedObject_bucketName})
-var sS3SignedObject_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_Key, Type: smithy.ShapeTypeString, Ext: &eS3SignedObject_key})
-var sS3Source = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Source, Members: &mS3Source, Type: smithy.ShapeTypeStructure, Ext: &eS3Source})
-var sS3Source_bucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketName", ID: &i_BucketName, Type: smithy.ShapeTypeString, Ext: &eS3Source_bucketName})
-var sS3Source_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_Key, Type: smithy.ShapeTypeString, Ext: &eS3Source_key})
-var sS3Source_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eS3Source_version})
-var sServiceLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceLimitExceededException, Members: &mServiceLimitExceededException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eServiceLimitExceededException})
-var sServiceLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceLimitExceededException_message})
-var sServiceLimitExceededException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eServiceLimitExceededException_code})
-var sSignatureValidityPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignatureValidityPeriod, Members: &mSignatureValidityPeriod, Type: smithy.ShapeTypeStructure, Ext: &eSignatureValidityPeriod})
-var sSignatureValidityPeriod_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eSignatureValidityPeriod_value})
-var sSignatureValidityPeriod_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iValidityType, Members: &mValidityType, Type: smithy.ShapeTypeEnum, Ext: &eSignatureValidityPeriod_type})
-var sSignedObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignedObject, Members: &mSignedObject, Type: smithy.ShapeTypeStructure, Ext: &eSignedObject})
-var sSignedObject_s3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3", ID: &iS3SignedObject, Members: &mS3SignedObject, Type: smithy.ShapeTypeStructure, Ext: &eSignedObject_s3})
-var sSigningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningConfiguration, Members: &mSigningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSigningConfiguration})
-var sSigningConfiguration_encryptionAlgorithmOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionAlgorithmOptions", ID: &iEncryptionAlgorithmOptions, Members: &mEncryptionAlgorithmOptions, Type: smithy.ShapeTypeStructure, Ext: &eSigningConfiguration_encryptionAlgorithmOptions})
-var sSigningConfiguration_hashAlgorithmOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hashAlgorithmOptions", ID: &iHashAlgorithmOptions, Members: &mHashAlgorithmOptions, Type: smithy.ShapeTypeStructure, Ext: &eSigningConfiguration_hashAlgorithmOptions})
-var sSigningConfigurationOverrides = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningConfigurationOverrides, Members: &mSigningConfigurationOverrides, Type: smithy.ShapeTypeStructure, Ext: &eSigningConfigurationOverrides})
-var sSigningConfigurationOverrides_encryptionAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionAlgorithm", ID: &iEncryptionAlgorithm, Members: &mEncryptionAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eSigningConfigurationOverrides_encryptionAlgorithm})
-var sSigningConfigurationOverrides_hashAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hashAlgorithm", ID: &iHashAlgorithm, Members: &mHashAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eSigningConfigurationOverrides_hashAlgorithm})
-var sSigningImageFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningImageFormat, Members: &mSigningImageFormat, Type: smithy.ShapeTypeStructure, Ext: &eSigningImageFormat})
-var sSigningImageFormat_supportedFormats = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedFormats", ID: &i_ImageFormats, Members: &m_ImageFormats, Type: smithy.ShapeTypeList, Ext: &eSigningImageFormat_supportedFormats})
-var sSigningImageFormat_defaultFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultFormat", ID: &iImageFormat, Members: &mImageFormat, Type: smithy.ShapeTypeEnum, Ext: &eSigningImageFormat_defaultFormat})
-var sSigningJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningJob, Members: &mSigningJob, Type: smithy.ShapeTypeStructure, Ext: &eSigningJob})
-var sSigningJob_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eSigningJob_jobId})
-var sSigningJob_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iSource, Members: &mSource, Type: smithy.ShapeTypeStructure, Ext: &eSigningJob_source})
-var sSigningJob_signedObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signedObject", ID: &iSignedObject, Members: &mSignedObject, Type: smithy.ShapeTypeStructure, Ext: &eSigningJob_signedObject})
-var sSigningJob_signingMaterial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingMaterial", ID: &iSigningMaterial, Members: &mSigningMaterial, Type: smithy.ShapeTypeStructure, Ext: &eSigningJob_signingMaterial})
-var sSigningJob_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSigningJob_createdAt})
-var sSigningJob_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSigningStatus, Members: &mSigningStatus, Type: smithy.ShapeTypeEnum, Ext: &eSigningJob_status})
-var sSigningJob_isRevoked = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isRevoked", ID: &i_bool, Type: smithy.ShapeTypeBoolean, Ext: &eSigningJob_isRevoked})
-var sSigningJob_profileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileName", ID: &i_ProfileName, Type: smithy.ShapeTypeString, Ext: &eSigningJob_profileName})
-var sSigningJob_profileVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileVersion", ID: &i_ProfileVersion, Type: smithy.ShapeTypeString, Ext: &eSigningJob_profileVersion})
-var sSigningJob_platformId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformId", ID: &i_PlatformId, Type: smithy.ShapeTypeString, Ext: &eSigningJob_platformId})
-var sSigningJob_platformDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformDisplayName", ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &eSigningJob_platformDisplayName})
-var sSigningJob_signatureExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatureExpiresAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSigningJob_signatureExpiresAt})
-var sSigningJob_jobOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobOwner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eSigningJob_jobOwner})
-var sSigningJob_jobInvoker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobInvoker", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eSigningJob_jobInvoker})
-var sSigningJobRevocationRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningJobRevocationRecord, Members: &mSigningJobRevocationRecord, Type: smithy.ShapeTypeStructure, Ext: &eSigningJobRevocationRecord})
-var sSigningJobRevocationRecord_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSigningJobRevocationRecord_reason})
-var sSigningJobRevocationRecord_revokedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revokedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSigningJobRevocationRecord_revokedAt})
-var sSigningJobRevocationRecord_revokedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revokedBy", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSigningJobRevocationRecord_revokedBy})
-var s_SigningJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SigningJobs, Members: &m_SigningJobs, Type: smithy.ShapeTypeList, Ext: &e_SigningJobs})
-var s_SigningJobs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSigningJob, Members: &mSigningJob, Type: smithy.ShapeTypeStructure, Ext: &e_SigningJobs_member})
-var sSigningMaterial = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningMaterial, Members: &mSigningMaterial, Type: smithy.ShapeTypeStructure, Ext: &eSigningMaterial})
-var sSigningMaterial_certificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateArn", ID: &i_CertificateArn, Type: smithy.ShapeTypeString, Ext: &eSigningMaterial_certificateArn})
-var s_SigningParameterKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SigningParameterKey, Type: smithy.ShapeTypeString, Ext: &e_SigningParameterKey})
-var s_SigningParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SigningParameters, Members: &m_SigningParameters, Type: smithy.ShapeTypeMap, Ext: &e_SigningParameters})
-var s_SigningParameters_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_SigningParameterKey, Type: smithy.ShapeTypeString, Ext: &e_SigningParameters_key})
-var s_SigningParameters_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_SigningParameterValue, Type: smithy.ShapeTypeString, Ext: &e_SigningParameters_value})
-var s_SigningParameterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SigningParameterValue, Type: smithy.ShapeTypeString, Ext: &e_SigningParameterValue})
-var sSigningPlatform = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningPlatform, Members: &mSigningPlatform, Type: smithy.ShapeTypeStructure, Ext: &eSigningPlatform})
-var sSigningPlatform_platformId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSigningPlatform_platformId})
-var sSigningPlatform_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSigningPlatform_displayName})
-var sSigningPlatform_partner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partner", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSigningPlatform_partner})
-var sSigningPlatform_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSigningPlatform_target})
-var sSigningPlatform_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &iCategory, Members: &mCategory, Type: smithy.ShapeTypeEnum, Ext: &eSigningPlatform_category})
-var sSigningPlatform_signingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingConfiguration", ID: &iSigningConfiguration, Members: &mSigningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSigningPlatform_signingConfiguration})
-var sSigningPlatform_signingImageFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingImageFormat", ID: &iSigningImageFormat, Members: &mSigningImageFormat, Type: smithy.ShapeTypeStructure, Ext: &eSigningPlatform_signingImageFormat})
-var sSigningPlatform_maxSizeInMB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxSizeInMB", ID: &i_MaxSizeInMB, Type: smithy.ShapeTypeInteger, Ext: &eSigningPlatform_maxSizeInMB})
-var sSigningPlatform_revocationSupported = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revocationSupported", ID: &i_bool, Type: smithy.ShapeTypeBoolean, Ext: &eSigningPlatform_revocationSupported})
-var sSigningPlatformOverrides = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningPlatformOverrides, Members: &mSigningPlatformOverrides, Type: smithy.ShapeTypeStructure, Ext: &eSigningPlatformOverrides})
-var sSigningPlatformOverrides_signingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingConfiguration", ID: &iSigningConfigurationOverrides, Members: &mSigningConfigurationOverrides, Type: smithy.ShapeTypeStructure, Ext: &eSigningPlatformOverrides_signingConfiguration})
-var sSigningPlatformOverrides_signingImageFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingImageFormat", ID: &iImageFormat, Members: &mImageFormat, Type: smithy.ShapeTypeEnum, Ext: &eSigningPlatformOverrides_signingImageFormat})
-var s_SigningPlatforms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SigningPlatforms, Members: &m_SigningPlatforms, Type: smithy.ShapeTypeList, Ext: &e_SigningPlatforms})
-var s_SigningPlatforms_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSigningPlatform, Members: &mSigningPlatform, Type: smithy.ShapeTypeStructure, Ext: &e_SigningPlatforms_member})
-var sSigningProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningProfile, Members: &mSigningProfile, Type: smithy.ShapeTypeStructure, Ext: &eSigningProfile})
-var sSigningProfile_profileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileName", ID: &i_ProfileName, Type: smithy.ShapeTypeString, Ext: &eSigningProfile_profileName})
-var sSigningProfile_profileVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileVersion", ID: &i_ProfileVersion, Type: smithy.ShapeTypeString, Ext: &eSigningProfile_profileVersion})
-var sSigningProfile_profileVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSigningProfile_profileVersionArn})
-var sSigningProfile_signingMaterial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingMaterial", ID: &iSigningMaterial, Members: &mSigningMaterial, Type: smithy.ShapeTypeStructure, Ext: &eSigningProfile_signingMaterial})
-var sSigningProfile_signatureValidityPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatureValidityPeriod", ID: &iSignatureValidityPeriod, Members: &mSignatureValidityPeriod, Type: smithy.ShapeTypeStructure, Ext: &eSigningProfile_signatureValidityPeriod})
-var sSigningProfile_platformId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformId", ID: &i_PlatformId, Type: smithy.ShapeTypeString, Ext: &eSigningProfile_platformId})
-var sSigningProfile_platformDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformDisplayName", ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &eSigningProfile_platformDisplayName})
-var sSigningProfile_signingParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingParameters", ID: &i_SigningParameters, Members: &m_SigningParameters, Type: smithy.ShapeTypeMap, Ext: &eSigningProfile_signingParameters})
-var sSigningProfile_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSigningProfileStatus, Members: &mSigningProfileStatus, Type: smithy.ShapeTypeEnum, Ext: &eSigningProfile_status})
-var sSigningProfile_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSigningProfile_arn})
-var sSigningProfile_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eSigningProfile_tags})
-var sSigningProfileRevocationRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningProfileRevocationRecord, Members: &mSigningProfileRevocationRecord, Type: smithy.ShapeTypeStructure, Ext: &eSigningProfileRevocationRecord})
-var sSigningProfileRevocationRecord_revocationEffectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revocationEffectiveFrom", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSigningProfileRevocationRecord_revocationEffectiveFrom})
-var sSigningProfileRevocationRecord_revokedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revokedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSigningProfileRevocationRecord_revokedAt})
-var sSigningProfileRevocationRecord_revokedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revokedBy", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSigningProfileRevocationRecord_revokedBy})
-var s_SigningProfiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SigningProfiles, Members: &m_SigningProfiles, Type: smithy.ShapeTypeList, Ext: &e_SigningProfiles})
-var s_SigningProfiles_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSigningProfile, Members: &mSigningProfile, Type: smithy.ShapeTypeStructure, Ext: &e_SigningProfiles_member})
-var sSigningProfileStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningProfileStatus, Members: &mSigningProfileStatus, Type: smithy.ShapeTypeEnum, Ext: &eSigningProfileStatus})
-var sSigningProfileStatus_Active = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Active", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningProfileStatus_Active})
-var sSigningProfileStatus_Canceled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Canceled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningProfileStatus_Canceled})
-var sSigningProfileStatus_Revoked = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revoked", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningProfileStatus_Revoked})
-var sSigningStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningStatus, Members: &mSigningStatus, Type: smithy.ShapeTypeEnum, Ext: &eSigningStatus})
-var sSigningStatus_InProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningStatus_InProgress})
-var sSigningStatus_Failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningStatus_Failed})
-var sSigningStatus_Succeeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Succeeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningStatus_Succeeded})
-var sSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSource, Members: &mSource, Type: smithy.ShapeTypeStructure, Ext: &eSource})
-var sSource_s3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3", ID: &iS3Source, Members: &mS3Source, Type: smithy.ShapeTypeStructure, Ext: &eSource_s3})
-var s_Statuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Statuses, Members: &m_Statuses, Type: smithy.ShapeTypeList, Ext: &e_Statuses})
-var s_Statuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSigningProfileStatus, Members: &mSigningProfileStatus, Type: smithy.ShapeTypeEnum, Ext: &e_Statuses_member})
-var s_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &e_StatusReason})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_code})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTooManyRequestsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyRequestsException, Members: &mTooManyRequestsException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eTooManyRequestsException})
-var sTooManyRequestsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_message})
-var sTooManyRequestsException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_code})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eValidationException_code})
-var sValidityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidityType, Members: &mValidityType, Type: smithy.ShapeTypeEnum, Ext: &eValidityType})
-var sValidityType_DAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidityType_DAYS})
-var sValidityType_MONTHS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidityType_MONTHS})
-var sValidityType_YEARS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "YEARS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidityType_YEARS})
-var s_Version = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &e_Version})
-var sAddProfilePermissionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddProfilePermissionRequest, Members: &mAddProfilePermissionRequest, Type: smithy.ShapeTypeStructure, Ext: &eAddProfilePermissionRequest})
-var sAddProfilePermissionRequest_profileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileName", ID: &i_ProfileName, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eAddProfilePermissionRequest_profileName})
-var sAddProfilePermissionRequest_profileVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileVersion", ID: &i_ProfileVersion, Type: smithy.ShapeTypeString, Ext: &eAddProfilePermissionRequest_profileVersion})
-var sAddProfilePermissionRequest_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAddProfilePermissionRequest_action})
-var sAddProfilePermissionRequest_principal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principal", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAddProfilePermissionRequest_principal})
-var sAddProfilePermissionRequest_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAddProfilePermissionRequest_revisionId})
-var sAddProfilePermissionRequest_statementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statementId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAddProfilePermissionRequest_statementId})
-var sAddProfilePermissionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddProfilePermissionResponse, Members: &mAddProfilePermissionResponse, Type: smithy.ShapeTypeStructure, Ext: &eAddProfilePermissionResponse})
-var sAddProfilePermissionResponse_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAddProfilePermissionResponse_revisionId})
-var sCancelSigningProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelSigningProfileRequest, Members: &mCancelSigningProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelSigningProfileRequest})
-var sCancelSigningProfileRequest_profileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileName", ID: &i_ProfileName, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eCancelSigningProfileRequest_profileName})
-var sDescribeSigningJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSigningJobRequest, Members: &mDescribeSigningJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSigningJobRequest})
-var sDescribeSigningJobRequest_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eDescribeSigningJobRequest_jobId})
-var sDescribeSigningJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSigningJobResponse, Members: &mDescribeSigningJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSigningJobResponse})
-var sDescribeSigningJobResponse_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eDescribeSigningJobResponse_jobId})
-var sDescribeSigningJobResponse_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iSource, Members: &mSource, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSigningJobResponse_source})
-var sDescribeSigningJobResponse_signingMaterial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingMaterial", ID: &iSigningMaterial, Members: &mSigningMaterial, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSigningJobResponse_signingMaterial})
-var sDescribeSigningJobResponse_platformId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformId", ID: &i_PlatformId, Type: smithy.ShapeTypeString, Ext: &eDescribeSigningJobResponse_platformId})
-var sDescribeSigningJobResponse_platformDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformDisplayName", ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &eDescribeSigningJobResponse_platformDisplayName})
-var sDescribeSigningJobResponse_profileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileName", ID: &i_ProfileName, Type: smithy.ShapeTypeString, Ext: &eDescribeSigningJobResponse_profileName})
-var sDescribeSigningJobResponse_profileVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileVersion", ID: &i_ProfileVersion, Type: smithy.ShapeTypeString, Ext: &eDescribeSigningJobResponse_profileVersion})
-var sDescribeSigningJobResponse_overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrides", ID: &iSigningPlatformOverrides, Members: &mSigningPlatformOverrides, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSigningJobResponse_overrides})
-var sDescribeSigningJobResponse_signingParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingParameters", ID: &i_SigningParameters, Members: &m_SigningParameters, Type: smithy.ShapeTypeMap, Ext: &eDescribeSigningJobResponse_signingParameters})
-var sDescribeSigningJobResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeSigningJobResponse_createdAt})
-var sDescribeSigningJobResponse_completedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeSigningJobResponse_completedAt})
-var sDescribeSigningJobResponse_signatureExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatureExpiresAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeSigningJobResponse_signatureExpiresAt})
-var sDescribeSigningJobResponse_requestedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestedBy", ID: &i_RequestedBy, Type: smithy.ShapeTypeString, Ext: &eDescribeSigningJobResponse_requestedBy})
-var sDescribeSigningJobResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSigningStatus, Members: &mSigningStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeSigningJobResponse_status})
-var sDescribeSigningJobResponse_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &eDescribeSigningJobResponse_statusReason})
-var sDescribeSigningJobResponse_revocationRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revocationRecord", ID: &iSigningJobRevocationRecord, Members: &mSigningJobRevocationRecord, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSigningJobResponse_revocationRecord})
-var sDescribeSigningJobResponse_signedObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signedObject", ID: &iSignedObject, Members: &mSignedObject, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSigningJobResponse_signedObject})
-var sDescribeSigningJobResponse_jobOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobOwner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDescribeSigningJobResponse_jobOwner})
-var sDescribeSigningJobResponse_jobInvoker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobInvoker", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDescribeSigningJobResponse_jobInvoker})
-var sGetRevocationStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevocationStatusRequest, Members: &mGetRevocationStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRevocationStatusRequest})
-var sGetRevocationStatusRequest_signatureTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatureTimestamp", ID: &i_Timestamp, Traits: &t27, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRevocationStatusRequest_signatureTimestamp})
-var sGetRevocationStatusRequest_platformId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformId", ID: &i_PlatformId, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eGetRevocationStatusRequest_platformId})
-var sGetRevocationStatusRequest_profileVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileVersionArn", ID: &i_Arn, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetRevocationStatusRequest_profileVersionArn})
-var sGetRevocationStatusRequest_jobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobArn", ID: &i_Arn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eGetRevocationStatusRequest_jobArn})
-var sGetRevocationStatusRequest_certificateHashes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateHashes", ID: &i_CertificateHashes, Members: &m_CertificateHashes, Traits: &t31, Type: smithy.ShapeTypeList, Ext: &eGetRevocationStatusRequest_certificateHashes})
-var sGetRevocationStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevocationStatusResponse, Members: &mGetRevocationStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRevocationStatusResponse})
-var sGetRevocationStatusResponse_revokedEntities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revokedEntities", ID: &i_RevokedEntities, Members: &m_RevokedEntities, Type: smithy.ShapeTypeList, Ext: &eGetRevocationStatusResponse_revokedEntities})
-var sGetSigningPlatformRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSigningPlatformRequest, Members: &mGetSigningPlatformRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSigningPlatformRequest})
-var sGetSigningPlatformRequest_platformId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformId", ID: &i_PlatformId, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eGetSigningPlatformRequest_platformId})
-var sGetSigningPlatformResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSigningPlatformResponse, Members: &mGetSigningPlatformResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSigningPlatformResponse})
-var sGetSigningPlatformResponse_platformId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformId", ID: &i_PlatformId, Type: smithy.ShapeTypeString, Ext: &eGetSigningPlatformResponse_platformId})
-var sGetSigningPlatformResponse_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &eGetSigningPlatformResponse_displayName})
-var sGetSigningPlatformResponse_partner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partner", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetSigningPlatformResponse_partner})
-var sGetSigningPlatformResponse_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetSigningPlatformResponse_target})
-var sGetSigningPlatformResponse_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &iCategory, Members: &mCategory, Type: smithy.ShapeTypeEnum, Ext: &eGetSigningPlatformResponse_category})
-var sGetSigningPlatformResponse_signingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingConfiguration", ID: &iSigningConfiguration, Members: &mSigningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetSigningPlatformResponse_signingConfiguration})
-var sGetSigningPlatformResponse_signingImageFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingImageFormat", ID: &iSigningImageFormat, Members: &mSigningImageFormat, Type: smithy.ShapeTypeStructure, Ext: &eGetSigningPlatformResponse_signingImageFormat})
-var sGetSigningPlatformResponse_maxSizeInMB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxSizeInMB", ID: &i_MaxSizeInMB, Type: smithy.ShapeTypeInteger, Ext: &eGetSigningPlatformResponse_maxSizeInMB})
-var sGetSigningPlatformResponse_revocationSupported = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revocationSupported", ID: &i_bool, Type: smithy.ShapeTypeBoolean, Ext: &eGetSigningPlatformResponse_revocationSupported})
-var sGetSigningProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSigningProfileRequest, Members: &mGetSigningProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSigningProfileRequest})
-var sGetSigningProfileRequest_profileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileName", ID: &i_ProfileName, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eGetSigningProfileRequest_profileName})
-var sGetSigningProfileRequest_profileOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileOwner", ID: &i_AccountId, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eGetSigningProfileRequest_profileOwner})
-var sGetSigningProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSigningProfileResponse, Members: &mGetSigningProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSigningProfileResponse})
-var sGetSigningProfileResponse_profileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileName", ID: &i_ProfileName, Type: smithy.ShapeTypeString, Ext: &eGetSigningProfileResponse_profileName})
-var sGetSigningProfileResponse_profileVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileVersion", ID: &i_ProfileVersion, Type: smithy.ShapeTypeString, Ext: &eGetSigningProfileResponse_profileVersion})
-var sGetSigningProfileResponse_profileVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetSigningProfileResponse_profileVersionArn})
-var sGetSigningProfileResponse_revocationRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revocationRecord", ID: &iSigningProfileRevocationRecord, Members: &mSigningProfileRevocationRecord, Type: smithy.ShapeTypeStructure, Ext: &eGetSigningProfileResponse_revocationRecord})
-var sGetSigningProfileResponse_signingMaterial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingMaterial", ID: &iSigningMaterial, Members: &mSigningMaterial, Type: smithy.ShapeTypeStructure, Ext: &eGetSigningProfileResponse_signingMaterial})
-var sGetSigningProfileResponse_platformId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformId", ID: &i_PlatformId, Type: smithy.ShapeTypeString, Ext: &eGetSigningProfileResponse_platformId})
-var sGetSigningProfileResponse_platformDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformDisplayName", ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &eGetSigningProfileResponse_platformDisplayName})
-var sGetSigningProfileResponse_signatureValidityPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatureValidityPeriod", ID: &iSignatureValidityPeriod, Members: &mSignatureValidityPeriod, Type: smithy.ShapeTypeStructure, Ext: &eGetSigningProfileResponse_signatureValidityPeriod})
-var sGetSigningProfileResponse_overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrides", ID: &iSigningPlatformOverrides, Members: &mSigningPlatformOverrides, Type: smithy.ShapeTypeStructure, Ext: &eGetSigningProfileResponse_overrides})
-var sGetSigningProfileResponse_signingParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingParameters", ID: &i_SigningParameters, Members: &m_SigningParameters, Type: smithy.ShapeTypeMap, Ext: &eGetSigningProfileResponse_signingParameters})
-var sGetSigningProfileResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSigningProfileStatus, Members: &mSigningProfileStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetSigningProfileResponse_status})
-var sGetSigningProfileResponse_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetSigningProfileResponse_statusReason})
-var sGetSigningProfileResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetSigningProfileResponse_arn})
-var sGetSigningProfileResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetSigningProfileResponse_tags})
-var sListProfilePermissionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfilePermissionsRequest, Members: &mListProfilePermissionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProfilePermissionsRequest})
-var sListProfilePermissionsRequest_profileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileName", ID: &i_ProfileName, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eListProfilePermissionsRequest_profileName})
-var sListProfilePermissionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eListProfilePermissionsRequest_nextToken})
-var sListProfilePermissionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProfilePermissionsResponse, Members: &mListProfilePermissionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProfilePermissionsResponse})
-var sListProfilePermissionsResponse_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListProfilePermissionsResponse_revisionId})
-var sListProfilePermissionsResponse_policySizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policySizeBytes", ID: &i_PolicySizeBytes, Type: smithy.ShapeTypeInteger, Ext: &eListProfilePermissionsResponse_policySizeBytes})
-var sListProfilePermissionsResponse_permissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permissions", ID: &i_Permissions, Members: &m_Permissions, Type: smithy.ShapeTypeList, Ext: &eListProfilePermissionsResponse_permissions})
-var sListProfilePermissionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListProfilePermissionsResponse_nextToken})
-var sListSigningJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSigningJobsRequest, Members: &mListSigningJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSigningJobsRequest})
-var sListSigningJobsRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSigningStatus, Members: &mSigningStatus, Traits: &t34, Type: smithy.ShapeTypeEnum, Ext: &eListSigningJobsRequest_status})
-var sListSigningJobsRequest_platformId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformId", ID: &i_PlatformId, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eListSigningJobsRequest_platformId})
-var sListSigningJobsRequest_requestedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestedBy", ID: &i_RequestedBy, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListSigningJobsRequest_requestedBy})
-var sListSigningJobsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListSigningJobsRequest_maxResults})
-var sListSigningJobsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eListSigningJobsRequest_nextToken})
-var sListSigningJobsRequest_isRevoked = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isRevoked", ID: &i_bool, Traits: &t37, Type: smithy.ShapeTypeBoolean, Ext: &eListSigningJobsRequest_isRevoked})
-var sListSigningJobsRequest_signatureExpiresBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatureExpiresBefore", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eListSigningJobsRequest_signatureExpiresBefore})
-var sListSigningJobsRequest_signatureExpiresAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatureExpiresAfter", ID: &i_Timestamp, Traits: &t39, Type: smithy.ShapeTypeTimestamp, Ext: &eListSigningJobsRequest_signatureExpiresAfter})
-var sListSigningJobsRequest_jobInvoker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobInvoker", ID: &i_AccountId, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListSigningJobsRequest_jobInvoker})
-var sListSigningJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSigningJobsResponse, Members: &mListSigningJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSigningJobsResponse})
-var sListSigningJobsResponse_jobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobs", ID: &i_SigningJobs, Members: &m_SigningJobs, Type: smithy.ShapeTypeList, Ext: &eListSigningJobsResponse_jobs})
-var sListSigningJobsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSigningJobsResponse_nextToken})
-var sListSigningPlatformsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSigningPlatformsRequest, Members: &mListSigningPlatformsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSigningPlatformsRequest})
-var sListSigningPlatformsRequest_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &i_String, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eListSigningPlatformsRequest_category})
-var sListSigningPlatformsRequest_partner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partner", ID: &i_String, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eListSigningPlatformsRequest_partner})
-var sListSigningPlatformsRequest_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &i_String, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eListSigningPlatformsRequest_target})
-var sListSigningPlatformsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListSigningPlatformsRequest_maxResults})
-var sListSigningPlatformsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eListSigningPlatformsRequest_nextToken})
-var sListSigningPlatformsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSigningPlatformsResponse, Members: &mListSigningPlatformsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSigningPlatformsResponse})
-var sListSigningPlatformsResponse_platforms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platforms", ID: &i_SigningPlatforms, Members: &m_SigningPlatforms, Type: smithy.ShapeTypeList, Ext: &eListSigningPlatformsResponse_platforms})
-var sListSigningPlatformsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSigningPlatformsResponse_nextToken})
-var sListSigningProfilesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSigningProfilesRequest, Members: &mListSigningProfilesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSigningProfilesRequest})
-var sListSigningProfilesRequest_includeCanceled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeCanceled", ID: &i_bool, Traits: &t44, Type: smithy.ShapeTypeBoolean, Ext: &eListSigningProfilesRequest_includeCanceled})
-var sListSigningProfilesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListSigningProfilesRequest_maxResults})
-var sListSigningProfilesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eListSigningProfilesRequest_nextToken})
-var sListSigningProfilesRequest_platformId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformId", ID: &i_PlatformId, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eListSigningProfilesRequest_platformId})
-var sListSigningProfilesRequest_statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statuses", ID: &i_Statuses, Members: &m_Statuses, Traits: &t45, Type: smithy.ShapeTypeList, Ext: &eListSigningProfilesRequest_statuses})
-var sListSigningProfilesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSigningProfilesResponse, Members: &mListSigningProfilesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSigningProfilesResponse})
-var sListSigningProfilesResponse_profiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profiles", ID: &i_SigningProfiles, Members: &m_SigningProfiles, Type: smithy.ShapeTypeList, Ext: &eListSigningProfilesResponse_profiles})
-var sListSigningProfilesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSigningProfilesResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_String, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sPutSigningProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSigningProfileRequest, Members: &mPutSigningProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutSigningProfileRequest})
-var sPutSigningProfileRequest_profileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileName", ID: &i_ProfileName, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &ePutSigningProfileRequest_profileName})
-var sPutSigningProfileRequest_signingMaterial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingMaterial", ID: &iSigningMaterial, Members: &mSigningMaterial, Type: smithy.ShapeTypeStructure, Ext: &ePutSigningProfileRequest_signingMaterial})
-var sPutSigningProfileRequest_signatureValidityPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatureValidityPeriod", ID: &iSignatureValidityPeriod, Members: &mSignatureValidityPeriod, Type: smithy.ShapeTypeStructure, Ext: &ePutSigningProfileRequest_signatureValidityPeriod})
-var sPutSigningProfileRequest_platformId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformId", ID: &i_PlatformId, Type: smithy.ShapeTypeString, Ext: &ePutSigningProfileRequest_platformId})
-var sPutSigningProfileRequest_overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrides", ID: &iSigningPlatformOverrides, Members: &mSigningPlatformOverrides, Type: smithy.ShapeTypeStructure, Ext: &ePutSigningProfileRequest_overrides})
-var sPutSigningProfileRequest_signingParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingParameters", ID: &i_SigningParameters, Members: &m_SigningParameters, Type: smithy.ShapeTypeMap, Ext: &ePutSigningProfileRequest_signingParameters})
-var sPutSigningProfileRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &ePutSigningProfileRequest_tags})
-var sPutSigningProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSigningProfileResponse, Members: &mPutSigningProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutSigningProfileResponse})
-var sPutSigningProfileResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutSigningProfileResponse_arn})
-var sPutSigningProfileResponse_profileVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileVersion", ID: &i_ProfileVersion, Type: smithy.ShapeTypeString, Ext: &ePutSigningProfileResponse_profileVersion})
-var sPutSigningProfileResponse_profileVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &ePutSigningProfileResponse_profileVersionArn})
-var sRemoveProfilePermissionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveProfilePermissionRequest, Members: &mRemoveProfilePermissionRequest, Type: smithy.ShapeTypeStructure, Ext: &eRemoveProfilePermissionRequest})
-var sRemoveProfilePermissionRequest_profileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileName", ID: &i_ProfileName, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eRemoveProfilePermissionRequest_profileName})
-var sRemoveProfilePermissionRequest_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &i_String, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eRemoveProfilePermissionRequest_revisionId})
-var sRemoveProfilePermissionRequest_statementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statementId", ID: &i_String, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eRemoveProfilePermissionRequest_statementId})
-var sRemoveProfilePermissionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveProfilePermissionResponse, Members: &mRemoveProfilePermissionResponse, Type: smithy.ShapeTypeStructure, Ext: &eRemoveProfilePermissionResponse})
-var sRemoveProfilePermissionResponse_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eRemoveProfilePermissionResponse_revisionId})
-var sRevokeSignatureRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeSignatureRequest, Members: &mRevokeSignatureRequest, Type: smithy.ShapeTypeStructure, Ext: &eRevokeSignatureRequest})
-var sRevokeSignatureRequest_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eRevokeSignatureRequest_jobId})
-var sRevokeSignatureRequest_jobOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobOwner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eRevokeSignatureRequest_jobOwner})
-var sRevokeSignatureRequest_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_RevocationReasonString, Type: smithy.ShapeTypeString, Ext: &eRevokeSignatureRequest_reason})
-var sRevokeSigningProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeSigningProfileRequest, Members: &mRevokeSigningProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eRevokeSigningProfileRequest})
-var sRevokeSigningProfileRequest_profileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileName", ID: &i_ProfileName, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eRevokeSigningProfileRequest_profileName})
-var sRevokeSigningProfileRequest_profileVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileVersion", ID: &i_ProfileVersion, Type: smithy.ShapeTypeString, Ext: &eRevokeSigningProfileRequest_profileVersion})
-var sRevokeSigningProfileRequest_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_RevocationReasonString, Type: smithy.ShapeTypeString, Ext: &eRevokeSigningProfileRequest_reason})
-var sRevokeSigningProfileRequest_effectiveTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRevokeSigningProfileRequest_effectiveTime})
-var sSignPayloadRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignPayloadRequest, Members: &mSignPayloadRequest, Type: smithy.ShapeTypeStructure, Ext: &eSignPayloadRequest})
-var sSignPayloadRequest_profileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileName", ID: &i_ProfileName, Type: smithy.ShapeTypeString, Ext: &eSignPayloadRequest_profileName})
-var sSignPayloadRequest_profileOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileOwner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eSignPayloadRequest_profileOwner})
-var sSignPayloadRequest_payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payload", ID: &i_Payload, Type: smithy.ShapeTypeBlob, Ext: &eSignPayloadRequest_payload})
-var sSignPayloadRequest_payloadFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payloadFormat", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSignPayloadRequest_payloadFormat})
-var sSignPayloadResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignPayloadResponse, Members: &mSignPayloadResponse, Type: smithy.ShapeTypeStructure, Ext: &eSignPayloadResponse})
-var sSignPayloadResponse_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eSignPayloadResponse_jobId})
-var sSignPayloadResponse_jobOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobOwner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eSignPayloadResponse_jobOwner})
-var sSignPayloadResponse_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_Metadata, Members: &m_Metadata, Type: smithy.ShapeTypeMap, Ext: &eSignPayloadResponse_metadata})
-var sSignPayloadResponse_signature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signature", ID: &i_Blob, Type: smithy.ShapeTypeBlob, Ext: &eSignPayloadResponse_signature})
-var sStartSigningJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSigningJobRequest, Members: &mStartSigningJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartSigningJobRequest})
-var sStartSigningJobRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iSource, Members: &mSource, Type: smithy.ShapeTypeStructure, Ext: &eStartSigningJobRequest_source})
-var sStartSigningJobRequest_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeStructure, Ext: &eStartSigningJobRequest_destination})
-var sStartSigningJobRequest_profileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileName", ID: &i_ProfileName, Type: smithy.ShapeTypeString, Ext: &eStartSigningJobRequest_profileName})
-var sStartSigningJobRequest_clientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eStartSigningJobRequest_clientRequestToken})
-var sStartSigningJobRequest_profileOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileOwner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eStartSigningJobRequest_profileOwner})
-var sStartSigningJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSigningJobResponse, Members: &mStartSigningJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartSigningJobResponse})
-var sStartSigningJobResponse_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartSigningJobResponse_jobId})
-var sStartSigningJobResponse_jobOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobOwner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eStartSigningJobResponse_jobOwner})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_String, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_String, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t47, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-
-var AddProfilePermission = &sAddProfilePermission
-
-var CancelSigningProfile = &sCancelSigningProfile
-
-var DescribeSigningJob = &sDescribeSigningJob
-
-var GetRevocationStatus = &sGetRevocationStatus
-
-var GetSigningPlatform = &sGetSigningPlatform
-
-var GetSigningProfile = &sGetSigningProfile
-
-var ListProfilePermissions = &sListProfilePermissions
-
-var ListSigningJobs = &sListSigningJobs
-
-var ListSigningPlatforms = &sListSigningPlatforms
-
-var ListSigningProfiles = &sListSigningProfiles
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutSigningProfile = &sPutSigningProfile
-
-var RemoveProfilePermission = &sRemoveProfilePermission
-
-var RevokeSignature = &sRevokeSignature
-
-var RevokeSigningProfile = &sRevokeSigningProfile
-
-var SignPayload = &sSignPayload
-
-var StartSigningJob = &sStartSigningJob
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var _WallabyService = &s_WallabyService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-var AccessDeniedException_code = &sAccessDeniedException_code
-
-var _AccountId = &s_AccountId
-
-var _Arn = &s_Arn
-
-var BadRequestException = &sBadRequestException
-var BadRequestException_message = &sBadRequestException_message
-var BadRequestException_code = &sBadRequestException_code
-
-var _Blob = &s_Blob
-
-var _bool = &s_bool
-
-var _BucketName = &s_BucketName
-
-var Category = &sCategory
-var Category_AWSIoT = &sCategory_AWSIoT
-
-var _CertificateArn = &s_CertificateArn
-
-var _CertificateHashes = &s_CertificateHashes
-var _CertificateHashes_member = &s_CertificateHashes_member
-
-var _ClientRequestToken = &s_ClientRequestToken
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_code = &sConflictException_code
-
-var Destination = &sDestination
-var Destination_s3 = &sDestination_s3
-
-var _DisplayName = &s_DisplayName
-
-var EncryptionAlgorithm = &sEncryptionAlgorithm
-var EncryptionAlgorithm_RSA = &sEncryptionAlgorithm_RSA
-var EncryptionAlgorithm_ECDSA = &sEncryptionAlgorithm_ECDSA
-
-var EncryptionAlgorithmOptions = &sEncryptionAlgorithmOptions
-var EncryptionAlgorithmOptions_allowedValues = &sEncryptionAlgorithmOptions_allowedValues
-var EncryptionAlgorithmOptions_defaultValue = &sEncryptionAlgorithmOptions_defaultValue
-
-var _EncryptionAlgorithms = &s_EncryptionAlgorithms
-var _EncryptionAlgorithms_member = &s_EncryptionAlgorithms_member
-
-var _ErrorCode = &s_ErrorCode
-
-var _ErrorMessage = &s_ErrorMessage
-
-var HashAlgorithm = &sHashAlgorithm
-var HashAlgorithm_SHA1 = &sHashAlgorithm_SHA1
-var HashAlgorithm_SHA256 = &sHashAlgorithm_SHA256
-
-var HashAlgorithmOptions = &sHashAlgorithmOptions
-var HashAlgorithmOptions_allowedValues = &sHashAlgorithmOptions_allowedValues
-var HashAlgorithmOptions_defaultValue = &sHashAlgorithmOptions_defaultValue
-
-var _HashAlgorithms = &s_HashAlgorithms
-var _HashAlgorithms_member = &s_HashAlgorithms_member
-
-var ImageFormat = &sImageFormat
-var ImageFormat_JSON = &sImageFormat_JSON
-var ImageFormat_JSONEmbedded = &sImageFormat_JSONEmbedded
-var ImageFormat_JSONDetached = &sImageFormat_JSONDetached
-
-var _ImageFormats = &s_ImageFormats
-var _ImageFormats_member = &s_ImageFormats_member
-
-var _Integer = &s_Integer
-
-var InternalServiceErrorException = &sInternalServiceErrorException
-var InternalServiceErrorException_message = &sInternalServiceErrorException_message
-var InternalServiceErrorException_code = &sInternalServiceErrorException_code
-
-var _JobId = &s_JobId
-
-var _Key = &s_Key
-
-var _MaxResults = &s_MaxResults
-
-var _MaxSizeInMB = &s_MaxSizeInMB
-
-var _Metadata = &s_Metadata
-var _Metadata_key = &s_Metadata_key
-var _Metadata_value = &s_Metadata_value
-
-var _NextToken = &s_NextToken
-
-var NotFoundException = &sNotFoundException
-var NotFoundException_message = &sNotFoundException_message
-var NotFoundException_code = &sNotFoundException_code
-
-var _Payload = &s_Payload
-
-var Permission = &sPermission
-var Permission_action = &sPermission_action
-var Permission_principal = &sPermission_principal
-var Permission_statementId = &sPermission_statementId
-var Permission_profileVersion = &sPermission_profileVersion
-
-var _Permissions = &s_Permissions
-var _Permissions_member = &s_Permissions_member
-
-var _PlatformId = &s_PlatformId
-
-var _PolicySizeBytes = &s_PolicySizeBytes
-
-var _Prefix = &s_Prefix
-
-var _ProfileName = &s_ProfileName
-
-var _ProfileVersion = &s_ProfileVersion
-
-var _RequestedBy = &s_RequestedBy
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_code = &sResourceNotFoundException_code
-
-var _RevocationReasonString = &s_RevocationReasonString
-
-var _RevokedEntities = &s_RevokedEntities
-var _RevokedEntities_member = &s_RevokedEntities_member
-
-var S3Destination = &sS3Destination
-var S3Destination_bucketName = &sS3Destination_bucketName
-var S3Destination_prefix = &sS3Destination_prefix
-
-var S3SignedObject = &sS3SignedObject
-var S3SignedObject_bucketName = &sS3SignedObject_bucketName
-var S3SignedObject_key = &sS3SignedObject_key
-
-var S3Source = &sS3Source
-var S3Source_bucketName = &sS3Source_bucketName
-var S3Source_key = &sS3Source_key
-var S3Source_version = &sS3Source_version
-
-var ServiceLimitExceededException = &sServiceLimitExceededException
-var ServiceLimitExceededException_message = &sServiceLimitExceededException_message
-var ServiceLimitExceededException_code = &sServiceLimitExceededException_code
-
-var SignatureValidityPeriod = &sSignatureValidityPeriod
-var SignatureValidityPeriod_value = &sSignatureValidityPeriod_value
-var SignatureValidityPeriod_type = &sSignatureValidityPeriod_type
-
-var SignedObject = &sSignedObject
-var SignedObject_s3 = &sSignedObject_s3
-
-var SigningConfiguration = &sSigningConfiguration
-var SigningConfiguration_encryptionAlgorithmOptions = &sSigningConfiguration_encryptionAlgorithmOptions
-var SigningConfiguration_hashAlgorithmOptions = &sSigningConfiguration_hashAlgorithmOptions
-
-var SigningConfigurationOverrides = &sSigningConfigurationOverrides
-var SigningConfigurationOverrides_encryptionAlgorithm = &sSigningConfigurationOverrides_encryptionAlgorithm
-var SigningConfigurationOverrides_hashAlgorithm = &sSigningConfigurationOverrides_hashAlgorithm
-
-var SigningImageFormat = &sSigningImageFormat
-var SigningImageFormat_supportedFormats = &sSigningImageFormat_supportedFormats
-var SigningImageFormat_defaultFormat = &sSigningImageFormat_defaultFormat
-
-var SigningJob = &sSigningJob
-var SigningJob_jobId = &sSigningJob_jobId
-var SigningJob_source = &sSigningJob_source
-var SigningJob_signedObject = &sSigningJob_signedObject
-var SigningJob_signingMaterial = &sSigningJob_signingMaterial
-var SigningJob_createdAt = &sSigningJob_createdAt
-var SigningJob_status = &sSigningJob_status
-var SigningJob_isRevoked = &sSigningJob_isRevoked
-var SigningJob_profileName = &sSigningJob_profileName
-var SigningJob_profileVersion = &sSigningJob_profileVersion
-var SigningJob_platformId = &sSigningJob_platformId
-var SigningJob_platformDisplayName = &sSigningJob_platformDisplayName
-var SigningJob_signatureExpiresAt = &sSigningJob_signatureExpiresAt
-var SigningJob_jobOwner = &sSigningJob_jobOwner
-var SigningJob_jobInvoker = &sSigningJob_jobInvoker
-
-var SigningJobRevocationRecord = &sSigningJobRevocationRecord
-var SigningJobRevocationRecord_reason = &sSigningJobRevocationRecord_reason
-var SigningJobRevocationRecord_revokedAt = &sSigningJobRevocationRecord_revokedAt
-var SigningJobRevocationRecord_revokedBy = &sSigningJobRevocationRecord_revokedBy
-
-var _SigningJobs = &s_SigningJobs
-var _SigningJobs_member = &s_SigningJobs_member
-
-var SigningMaterial = &sSigningMaterial
-var SigningMaterial_certificateArn = &sSigningMaterial_certificateArn
-
-var _SigningParameterKey = &s_SigningParameterKey
-
-var _SigningParameters = &s_SigningParameters
-var _SigningParameters_key = &s_SigningParameters_key
-var _SigningParameters_value = &s_SigningParameters_value
-
-var _SigningParameterValue = &s_SigningParameterValue
-
-var SigningPlatform = &sSigningPlatform
-var SigningPlatform_platformId = &sSigningPlatform_platformId
-var SigningPlatform_displayName = &sSigningPlatform_displayName
-var SigningPlatform_partner = &sSigningPlatform_partner
-var SigningPlatform_target = &sSigningPlatform_target
-var SigningPlatform_category = &sSigningPlatform_category
-var SigningPlatform_signingConfiguration = &sSigningPlatform_signingConfiguration
-var SigningPlatform_signingImageFormat = &sSigningPlatform_signingImageFormat
-var SigningPlatform_maxSizeInMB = &sSigningPlatform_maxSizeInMB
-var SigningPlatform_revocationSupported = &sSigningPlatform_revocationSupported
-
-var SigningPlatformOverrides = &sSigningPlatformOverrides
-var SigningPlatformOverrides_signingConfiguration = &sSigningPlatformOverrides_signingConfiguration
-var SigningPlatformOverrides_signingImageFormat = &sSigningPlatformOverrides_signingImageFormat
-
-var _SigningPlatforms = &s_SigningPlatforms
-var _SigningPlatforms_member = &s_SigningPlatforms_member
-
-var SigningProfile = &sSigningProfile
-var SigningProfile_profileName = &sSigningProfile_profileName
-var SigningProfile_profileVersion = &sSigningProfile_profileVersion
-var SigningProfile_profileVersionArn = &sSigningProfile_profileVersionArn
-var SigningProfile_signingMaterial = &sSigningProfile_signingMaterial
-var SigningProfile_signatureValidityPeriod = &sSigningProfile_signatureValidityPeriod
-var SigningProfile_platformId = &sSigningProfile_platformId
-var SigningProfile_platformDisplayName = &sSigningProfile_platformDisplayName
-var SigningProfile_signingParameters = &sSigningProfile_signingParameters
-var SigningProfile_status = &sSigningProfile_status
-var SigningProfile_arn = &sSigningProfile_arn
-var SigningProfile_tags = &sSigningProfile_tags
-
-var SigningProfileRevocationRecord = &sSigningProfileRevocationRecord
-var SigningProfileRevocationRecord_revocationEffectiveFrom = &sSigningProfileRevocationRecord_revocationEffectiveFrom
-var SigningProfileRevocationRecord_revokedAt = &sSigningProfileRevocationRecord_revokedAt
-var SigningProfileRevocationRecord_revokedBy = &sSigningProfileRevocationRecord_revokedBy
-
-var _SigningProfiles = &s_SigningProfiles
-var _SigningProfiles_member = &s_SigningProfiles_member
-
-var SigningProfileStatus = &sSigningProfileStatus
-var SigningProfileStatus_Active = &sSigningProfileStatus_Active
-var SigningProfileStatus_Canceled = &sSigningProfileStatus_Canceled
-var SigningProfileStatus_Revoked = &sSigningProfileStatus_Revoked
-
-var SigningStatus = &sSigningStatus
-var SigningStatus_InProgress = &sSigningStatus_InProgress
-var SigningStatus_Failed = &sSigningStatus_Failed
-var SigningStatus_Succeeded = &sSigningStatus_Succeeded
-
-var Source = &sSource
-var Source_s3 = &sSource_s3
-
-var _Statuses = &s_Statuses
-var _Statuses_member = &s_Statuses_member
-
-var _StatusReason = &s_StatusReason
-
-var _String = &s_String
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_code = &sThrottlingException_code
-
-var _Timestamp = &s_Timestamp
-
-var TooManyRequestsException = &sTooManyRequestsException
-var TooManyRequestsException_message = &sTooManyRequestsException_message
-var TooManyRequestsException_code = &sTooManyRequestsException_code
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_code = &sValidationException_code
-
-var ValidityType = &sValidityType
-var ValidityType_DAYS = &sValidityType_DAYS
-var ValidityType_MONTHS = &sValidityType_MONTHS
-var ValidityType_YEARS = &sValidityType_YEARS
-
-var _Version = &s_Version
-
-var AddProfilePermissionRequest = &sAddProfilePermissionRequest
-var AddProfilePermissionRequest_profileName = &sAddProfilePermissionRequest_profileName
-var AddProfilePermissionRequest_profileVersion = &sAddProfilePermissionRequest_profileVersion
-var AddProfilePermissionRequest_action = &sAddProfilePermissionRequest_action
-var AddProfilePermissionRequest_principal = &sAddProfilePermissionRequest_principal
-var AddProfilePermissionRequest_revisionId = &sAddProfilePermissionRequest_revisionId
-var AddProfilePermissionRequest_statementId = &sAddProfilePermissionRequest_statementId
-
-var AddProfilePermissionResponse = &sAddProfilePermissionResponse
-var AddProfilePermissionResponse_revisionId = &sAddProfilePermissionResponse_revisionId
-
-var CancelSigningProfileRequest = &sCancelSigningProfileRequest
-var CancelSigningProfileRequest_profileName = &sCancelSigningProfileRequest_profileName
-
-var DescribeSigningJobRequest = &sDescribeSigningJobRequest
-var DescribeSigningJobRequest_jobId = &sDescribeSigningJobRequest_jobId
-
-var DescribeSigningJobResponse = &sDescribeSigningJobResponse
-var DescribeSigningJobResponse_jobId = &sDescribeSigningJobResponse_jobId
-var DescribeSigningJobResponse_source = &sDescribeSigningJobResponse_source
-var DescribeSigningJobResponse_signingMaterial = &sDescribeSigningJobResponse_signingMaterial
-var DescribeSigningJobResponse_platformId = &sDescribeSigningJobResponse_platformId
-var DescribeSigningJobResponse_platformDisplayName = &sDescribeSigningJobResponse_platformDisplayName
-var DescribeSigningJobResponse_profileName = &sDescribeSigningJobResponse_profileName
-var DescribeSigningJobResponse_profileVersion = &sDescribeSigningJobResponse_profileVersion
-var DescribeSigningJobResponse_overrides = &sDescribeSigningJobResponse_overrides
-var DescribeSigningJobResponse_signingParameters = &sDescribeSigningJobResponse_signingParameters
-var DescribeSigningJobResponse_createdAt = &sDescribeSigningJobResponse_createdAt
-var DescribeSigningJobResponse_completedAt = &sDescribeSigningJobResponse_completedAt
-var DescribeSigningJobResponse_signatureExpiresAt = &sDescribeSigningJobResponse_signatureExpiresAt
-var DescribeSigningJobResponse_requestedBy = &sDescribeSigningJobResponse_requestedBy
-var DescribeSigningJobResponse_status = &sDescribeSigningJobResponse_status
-var DescribeSigningJobResponse_statusReason = &sDescribeSigningJobResponse_statusReason
-var DescribeSigningJobResponse_revocationRecord = &sDescribeSigningJobResponse_revocationRecord
-var DescribeSigningJobResponse_signedObject = &sDescribeSigningJobResponse_signedObject
-var DescribeSigningJobResponse_jobOwner = &sDescribeSigningJobResponse_jobOwner
-var DescribeSigningJobResponse_jobInvoker = &sDescribeSigningJobResponse_jobInvoker
-
-var GetRevocationStatusRequest = &sGetRevocationStatusRequest
-var GetRevocationStatusRequest_signatureTimestamp = &sGetRevocationStatusRequest_signatureTimestamp
-var GetRevocationStatusRequest_platformId = &sGetRevocationStatusRequest_platformId
-var GetRevocationStatusRequest_profileVersionArn = &sGetRevocationStatusRequest_profileVersionArn
-var GetRevocationStatusRequest_jobArn = &sGetRevocationStatusRequest_jobArn
-var GetRevocationStatusRequest_certificateHashes = &sGetRevocationStatusRequest_certificateHashes
-
-var GetRevocationStatusResponse = &sGetRevocationStatusResponse
-var GetRevocationStatusResponse_revokedEntities = &sGetRevocationStatusResponse_revokedEntities
-
-var GetSigningPlatformRequest = &sGetSigningPlatformRequest
-var GetSigningPlatformRequest_platformId = &sGetSigningPlatformRequest_platformId
-
-var GetSigningPlatformResponse = &sGetSigningPlatformResponse
-var GetSigningPlatformResponse_platformId = &sGetSigningPlatformResponse_platformId
-var GetSigningPlatformResponse_displayName = &sGetSigningPlatformResponse_displayName
-var GetSigningPlatformResponse_partner = &sGetSigningPlatformResponse_partner
-var GetSigningPlatformResponse_target = &sGetSigningPlatformResponse_target
-var GetSigningPlatformResponse_category = &sGetSigningPlatformResponse_category
-var GetSigningPlatformResponse_signingConfiguration = &sGetSigningPlatformResponse_signingConfiguration
-var GetSigningPlatformResponse_signingImageFormat = &sGetSigningPlatformResponse_signingImageFormat
-var GetSigningPlatformResponse_maxSizeInMB = &sGetSigningPlatformResponse_maxSizeInMB
-var GetSigningPlatformResponse_revocationSupported = &sGetSigningPlatformResponse_revocationSupported
-
-var GetSigningProfileRequest = &sGetSigningProfileRequest
-var GetSigningProfileRequest_profileName = &sGetSigningProfileRequest_profileName
-var GetSigningProfileRequest_profileOwner = &sGetSigningProfileRequest_profileOwner
-
-var GetSigningProfileResponse = &sGetSigningProfileResponse
-var GetSigningProfileResponse_profileName = &sGetSigningProfileResponse_profileName
-var GetSigningProfileResponse_profileVersion = &sGetSigningProfileResponse_profileVersion
-var GetSigningProfileResponse_profileVersionArn = &sGetSigningProfileResponse_profileVersionArn
-var GetSigningProfileResponse_revocationRecord = &sGetSigningProfileResponse_revocationRecord
-var GetSigningProfileResponse_signingMaterial = &sGetSigningProfileResponse_signingMaterial
-var GetSigningProfileResponse_platformId = &sGetSigningProfileResponse_platformId
-var GetSigningProfileResponse_platformDisplayName = &sGetSigningProfileResponse_platformDisplayName
-var GetSigningProfileResponse_signatureValidityPeriod = &sGetSigningProfileResponse_signatureValidityPeriod
-var GetSigningProfileResponse_overrides = &sGetSigningProfileResponse_overrides
-var GetSigningProfileResponse_signingParameters = &sGetSigningProfileResponse_signingParameters
-var GetSigningProfileResponse_status = &sGetSigningProfileResponse_status
-var GetSigningProfileResponse_statusReason = &sGetSigningProfileResponse_statusReason
-var GetSigningProfileResponse_arn = &sGetSigningProfileResponse_arn
-var GetSigningProfileResponse_tags = &sGetSigningProfileResponse_tags
-
-var ListProfilePermissionsRequest = &sListProfilePermissionsRequest
-var ListProfilePermissionsRequest_profileName = &sListProfilePermissionsRequest_profileName
-var ListProfilePermissionsRequest_nextToken = &sListProfilePermissionsRequest_nextToken
-
-var ListProfilePermissionsResponse = &sListProfilePermissionsResponse
-var ListProfilePermissionsResponse_revisionId = &sListProfilePermissionsResponse_revisionId
-var ListProfilePermissionsResponse_policySizeBytes = &sListProfilePermissionsResponse_policySizeBytes
-var ListProfilePermissionsResponse_permissions = &sListProfilePermissionsResponse_permissions
-var ListProfilePermissionsResponse_nextToken = &sListProfilePermissionsResponse_nextToken
-
-var ListSigningJobsRequest = &sListSigningJobsRequest
-var ListSigningJobsRequest_status = &sListSigningJobsRequest_status
-var ListSigningJobsRequest_platformId = &sListSigningJobsRequest_platformId
-var ListSigningJobsRequest_requestedBy = &sListSigningJobsRequest_requestedBy
-var ListSigningJobsRequest_maxResults = &sListSigningJobsRequest_maxResults
-var ListSigningJobsRequest_nextToken = &sListSigningJobsRequest_nextToken
-var ListSigningJobsRequest_isRevoked = &sListSigningJobsRequest_isRevoked
-var ListSigningJobsRequest_signatureExpiresBefore = &sListSigningJobsRequest_signatureExpiresBefore
-var ListSigningJobsRequest_signatureExpiresAfter = &sListSigningJobsRequest_signatureExpiresAfter
-var ListSigningJobsRequest_jobInvoker = &sListSigningJobsRequest_jobInvoker
-
-var ListSigningJobsResponse = &sListSigningJobsResponse
-var ListSigningJobsResponse_jobs = &sListSigningJobsResponse_jobs
-var ListSigningJobsResponse_nextToken = &sListSigningJobsResponse_nextToken
-
-var ListSigningPlatformsRequest = &sListSigningPlatformsRequest
-var ListSigningPlatformsRequest_category = &sListSigningPlatformsRequest_category
-var ListSigningPlatformsRequest_partner = &sListSigningPlatformsRequest_partner
-var ListSigningPlatformsRequest_target = &sListSigningPlatformsRequest_target
-var ListSigningPlatformsRequest_maxResults = &sListSigningPlatformsRequest_maxResults
-var ListSigningPlatformsRequest_nextToken = &sListSigningPlatformsRequest_nextToken
-
-var ListSigningPlatformsResponse = &sListSigningPlatformsResponse
-var ListSigningPlatformsResponse_platforms = &sListSigningPlatformsResponse_platforms
-var ListSigningPlatformsResponse_nextToken = &sListSigningPlatformsResponse_nextToken
-
-var ListSigningProfilesRequest = &sListSigningProfilesRequest
-var ListSigningProfilesRequest_includeCanceled = &sListSigningProfilesRequest_includeCanceled
-var ListSigningProfilesRequest_maxResults = &sListSigningProfilesRequest_maxResults
-var ListSigningProfilesRequest_nextToken = &sListSigningProfilesRequest_nextToken
-var ListSigningProfilesRequest_platformId = &sListSigningProfilesRequest_platformId
-var ListSigningProfilesRequest_statuses = &sListSigningProfilesRequest_statuses
-
-var ListSigningProfilesResponse = &sListSigningProfilesResponse
-var ListSigningProfilesResponse_profiles = &sListSigningProfilesResponse_profiles
-var ListSigningProfilesResponse_nextToken = &sListSigningProfilesResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var PutSigningProfileRequest = &sPutSigningProfileRequest
-var PutSigningProfileRequest_profileName = &sPutSigningProfileRequest_profileName
-var PutSigningProfileRequest_signingMaterial = &sPutSigningProfileRequest_signingMaterial
-var PutSigningProfileRequest_signatureValidityPeriod = &sPutSigningProfileRequest_signatureValidityPeriod
-var PutSigningProfileRequest_platformId = &sPutSigningProfileRequest_platformId
-var PutSigningProfileRequest_overrides = &sPutSigningProfileRequest_overrides
-var PutSigningProfileRequest_signingParameters = &sPutSigningProfileRequest_signingParameters
-var PutSigningProfileRequest_tags = &sPutSigningProfileRequest_tags
-
-var PutSigningProfileResponse = &sPutSigningProfileResponse
-var PutSigningProfileResponse_arn = &sPutSigningProfileResponse_arn
-var PutSigningProfileResponse_profileVersion = &sPutSigningProfileResponse_profileVersion
-var PutSigningProfileResponse_profileVersionArn = &sPutSigningProfileResponse_profileVersionArn
-
-var RemoveProfilePermissionRequest = &sRemoveProfilePermissionRequest
-var RemoveProfilePermissionRequest_profileName = &sRemoveProfilePermissionRequest_profileName
-var RemoveProfilePermissionRequest_revisionId = &sRemoveProfilePermissionRequest_revisionId
-var RemoveProfilePermissionRequest_statementId = &sRemoveProfilePermissionRequest_statementId
-
-var RemoveProfilePermissionResponse = &sRemoveProfilePermissionResponse
-var RemoveProfilePermissionResponse_revisionId = &sRemoveProfilePermissionResponse_revisionId
-
-var RevokeSignatureRequest = &sRevokeSignatureRequest
-var RevokeSignatureRequest_jobId = &sRevokeSignatureRequest_jobId
-var RevokeSignatureRequest_jobOwner = &sRevokeSignatureRequest_jobOwner
-var RevokeSignatureRequest_reason = &sRevokeSignatureRequest_reason
-
-var RevokeSigningProfileRequest = &sRevokeSigningProfileRequest
-var RevokeSigningProfileRequest_profileName = &sRevokeSigningProfileRequest_profileName
-var RevokeSigningProfileRequest_profileVersion = &sRevokeSigningProfileRequest_profileVersion
-var RevokeSigningProfileRequest_reason = &sRevokeSigningProfileRequest_reason
-var RevokeSigningProfileRequest_effectiveTime = &sRevokeSigningProfileRequest_effectiveTime
-
-var SignPayloadRequest = &sSignPayloadRequest
-var SignPayloadRequest_profileName = &sSignPayloadRequest_profileName
-var SignPayloadRequest_profileOwner = &sSignPayloadRequest_profileOwner
-var SignPayloadRequest_payload = &sSignPayloadRequest_payload
-var SignPayloadRequest_payloadFormat = &sSignPayloadRequest_payloadFormat
-
-var SignPayloadResponse = &sSignPayloadResponse
-var SignPayloadResponse_jobId = &sSignPayloadResponse_jobId
-var SignPayloadResponse_jobOwner = &sSignPayloadResponse_jobOwner
-var SignPayloadResponse_metadata = &sSignPayloadResponse_metadata
-var SignPayloadResponse_signature = &sSignPayloadResponse_signature
-
-var StartSigningJobRequest = &sStartSigningJobRequest
-var StartSigningJobRequest_source = &sStartSigningJobRequest_source
-var StartSigningJobRequest_destination = &sStartSigningJobRequest_destination
-var StartSigningJobRequest_profileName = &sStartSigningJobRequest_profileName
-var StartSigningJobRequest_clientRequestToken = &sStartSigningJobRequest_clientRequestToken
-var StartSigningJobRequest_profileOwner = &sStartSigningJobRequest_profileOwner
-
-var StartSigningJobResponse = &sStartSigningJobResponse
-var StartSigningJobResponse_jobId = &sStartSigningJobResponse_jobId
-var StartSigningJobResponse_jobOwner = &sStartSigningJobResponse_jobOwner
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var WallabyService = &smithy.ServiceSchema{Schema: &s_WallabyService, Version: "2017-08-25"}
+var sRTXN = s(&iRTXN, nil, &t1, kO, &eRTXN)
+var sTzz2 = s(&iTzz2, nil, &t2, kO, &eTzz2)
+var sxIbY = s(&ixIbY, nil, &t3, kO, &exIbY)
+var sTvo3 = s(&iTvo3, nil, &t4, kO, &eTvo3)
+var sCPNO = s(&iCPNO, nil, &t5, kO, &eCPNO)
+var sBHUv = s(&iBHUv, nil, &t6, kO, &eBHUv)
+var s35NR = s(&i35NR, nil, &t7, kO, &e35NR)
+var sjPuy = s(&ijPuy, nil, &t8, kO, &ejPuy)
+var sBZmW = s(&iBZmW, nil, &t9, kO, &eBZmW)
+var sfrJp = s(&ifrJp, nil, &t10, kO, &efrJp)
+var sM9Sf = s(&iM9Sf, nil, &t11, kO, &eM9Sf)
+var sqUar = s(&iqUar, nil, &t12, kO, &eqUar)
+var sszzM = s(&iszzM, nil, &t13, kO, &eszzM)
+var sESlp = s(&iESlp, nil, &t14, kO, &eESlp)
+var sbr2l = s(&ibr2l, nil, &t15, kO, &ebr2l)
+var sKzq9 = s(&iKzq9, nil, &t16, kO, &eKzq9)
+var scZiA = s(&icZiA, nil, &t17, kO, &ecZiA)
+var sTF9d = s(&iTF9d, nil, &t18, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t19, kO, &edZFM)
+var smYHt = s(&imYHt, nil, nil, kV, &emYHt)
+var srhKV = s(&irhKV, &mrhKV, &t20, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var sxMAA = f("code", &iw8IN, nil, nil, ks, &exMAA)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sfMKj = s(&ifMKj, &mfMKj, &t21, kT, &efMKj)
+var s1v8B = f("message", &iuPT3, nil, nil, ks, &e1v8B)
+var scqmN = f("code", &iw8IN, nil, nil, ks, &ecqmN)
+var sI5ZS = s(&iI5ZS, nil, nil, kb, &eI5ZS)
+var sLbVE = s(&iLbVE, nil, nil, kz, &eLbVE)
+var saVgw = s(&iaVgw, nil, nil, ks, &eaVgw)
+var sqIEM = s(&iqIEM, &mqIEM, nil, ke, &eqIEM)
+var sciDy = f("AWSIoT", &pUnit, nil, nil, kT, &eciDy)
+var sWrKr = s(&iWrKr, nil, nil, ks, &eWrKr)
+var s56HT = s(&i56HT, &m56HT, nil, kL, &e56HT)
+var scEfP = f("member", &iLdlk, nil, nil, ks, &ecEfP)
+var sdzfO = s(&idzfO, nil, nil, ks, &edzfO)
+var srXRE = s(&irXRE, &mrXRE, &t22, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
+var sIBLf = f("code", &iw8IN, nil, nil, ks, &eIBLf)
+var sQg6S = s(&iQg6S, &mQg6S, nil, kT, &eQg6S)
+var smfbg = f("s3", &i2hGc, &m2hGc, nil, kT, &emfbg)
+var sKtJd = s(&iKtJd, nil, nil, ks, &eKtJd)
+var ssa63 = s(&isa63, &msa63, nil, ke, &esa63)
+var sKdDp = f("RSA", &pUnit, nil, nil, kT, &eKdDp)
+var s6aZX = f("ECDSA", &pUnit, nil, nil, kT, &e6aZX)
+var sRAT4 = s(&iRAT4, &mRAT4, nil, kT, &eRAT4)
+var sbSVa = f("allowedValues", &iG5r1, &mG5r1, nil, kL, &ebSVa)
+var slZGD = f("defaultValue", &isa63, &msa63, nil, ke, &elZGD)
+var sG5r1 = s(&iG5r1, &mG5r1, nil, kL, &eG5r1)
+var s7waQ = f("member", &isa63, &msa63, nil, ke, &e7waQ)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var siNzA = s(&iiNzA, &miNzA, nil, ke, &eiNzA)
+var s1yfN = f("SHA1", &pUnit, nil, nil, kT, &e1yfN)
+var sCM9R = f("SHA256", &pUnit, nil, nil, kT, &eCM9R)
+var sLEBs = s(&iLEBs, &mLEBs, nil, kT, &eLEBs)
+var sD6Jp = f("allowedValues", &ijDEb, &mjDEb, nil, kL, &eD6Jp)
+var seAE6 = f("defaultValue", &iiNzA, &miNzA, nil, ke, &eeAE6)
+var sjDEb = s(&ijDEb, &mjDEb, nil, kL, &ejDEb)
+var slrlp = f("member", &iiNzA, &miNzA, nil, ke, &elrlp)
+var sNQyK = s(&iNQyK, &mNQyK, nil, ke, &eNQyK)
+var shkp1 = f("JSON", &pUnit, nil, nil, kT, &ehkp1)
+var spVyj = f("JSONEmbedded", &pUnit, nil, nil, kT, &epVyj)
+var sTwTx = f("JSONDetached", &pUnit, nil, nil, kT, &eTwTx)
+var scavI = s(&icavI, &mcavI, nil, kL, &ecavI)
+var sdLJ3 = f("member", &iNQyK, &mNQyK, nil, ke, &edLJ3)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var soRfl = s(&ioRfl, &moRfl, &t23, kT, &eoRfl)
+var sFVzU = f("message", &iuPT3, nil, nil, ks, &eFVzU)
+var suC5H = f("code", &iw8IN, nil, nil, ks, &euC5H)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var sasQ8 = s(&iasQ8, nil, nil, ks, &easQ8)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sz8Fu = s(&iz8Fu, nil, nil, ki, &ez8Fu)
+var sAobr = s(&iAobr, &mAobr, nil, kM, &eAobr)
+var srDg5 = f("key", &iLdlk, nil, nil, ks, &erDg5)
+var smqdo = f("value", &iLdlk, nil, nil, ks, &emqdo)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var soXX2 = s(&ioXX2, &moXX2, &t24, kT, &eoXX2)
+var sQXVR = f("message", &iuPT3, nil, nil, ks, &eQXVR)
+var sRpB3 = f("code", &iw8IN, nil, nil, ks, &eRpB3)
+var sG5ZU = s(&iG5ZU, nil, nil, kb, &eG5ZU)
+var sKCmR = s(&iKCmR, &mKCmR, nil, kT, &eKCmR)
+var sDj4r = f("action", &iLdlk, nil, nil, ks, &eDj4r)
+var s2V2e = f("principal", &iLdlk, nil, nil, ks, &e2V2e)
+var sMd99 = f("statementId", &iLdlk, nil, nil, ks, &eMd99)
+var sgVjV = f("profileVersion", &iSvN8, nil, nil, ks, &egVjV)
+var sCLtI = s(&iCLtI, &mCLtI, nil, kL, &eCLtI)
+var s2rHy = f("member", &iKCmR, &mKCmR, nil, kT, &e2rHy)
+var sTMS6 = s(&iTMS6, nil, nil, ks, &eTMS6)
+var sznBr = s(&iznBr, nil, nil, ki, &eznBr)
+var sQp43 = s(&iQp43, nil, nil, ks, &eQp43)
+var sqlIA = s(&iqlIA, nil, nil, ks, &eqlIA)
+var sSvN8 = s(&iSvN8, nil, nil, ks, &eSvN8)
+var sK9If = s(&iK9If, nil, nil, ks, &eK9If)
+var svunP = s(&ivunP, &mvunP, &t24, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var supZF = f("code", &iw8IN, nil, nil, ks, &eupZF)
+var smC1E = s(&imC1E, nil, nil, ks, &emC1E)
+var sikAc = s(&iikAc, &mikAc, nil, kL, &eikAc)
+var s0D6K = f("member", &iLdlk, nil, nil, ks, &e0D6K)
+var s2hGc = s(&i2hGc, &m2hGc, nil, kT, &e2hGc)
+var s91kD = f("bucketName", &iaVgw, nil, nil, ks, &e91kD)
+var sOluS = f("prefix", &iQp43, nil, nil, ks, &eOluS)
+var sAguy = s(&iAguy, &mAguy, nil, kT, &eAguy)
+var sUE24 = f("bucketName", &iaVgw, nil, nil, ks, &eUE24)
+var sYkOW = f("key", &iasQ8, nil, nil, ks, &eYkOW)
+var sToTZ = s(&iToTZ, &mToTZ, nil, kT, &eToTZ)
+var sjybO = f("bucketName", &iaVgw, nil, nil, ks, &ejybO)
+var s1aFW = f("key", &iasQ8, nil, nil, ks, &e1aFW)
+var scgxv = f("version", &io6Dg, nil, nil, ks, &ecgxv)
+var szn4q = s(&izn4q, &mzn4q, &t25, kT, &ezn4q)
+var sv6uS = f("message", &iuPT3, nil, nil, ks, &ev6uS)
+var s0FGT = f("code", &iw8IN, nil, nil, ks, &e0FGT)
+var sSa3t = s(&iSa3t, &mSa3t, nil, kT, &eSa3t)
+var st1So = f("value", &iaffA, nil, nil, ki, &et1So)
+var sukyc = f("type", &iu544, &mu544, nil, ke, &eukyc)
+var suYEe = s(&iuYEe, &muYEe, nil, kT, &euYEe)
+var swBMx = f("s3", &iAguy, &mAguy, nil, kT, &ewBMx)
+var sTpnR = s(&iTpnR, &mTpnR, nil, kT, &eTpnR)
+var szVzG = f("encryptionAlgorithmOptions", &iRAT4, &mRAT4, nil, kT, &ezVzG)
+var sJ5RQ = f("hashAlgorithmOptions", &iLEBs, &mLEBs, nil, kT, &eJ5RQ)
+var s1kBC = s(&i1kBC, &m1kBC, nil, kT, &e1kBC)
+var s49Z6 = f("encryptionAlgorithm", &isa63, &msa63, nil, ke, &e49Z6)
+var scQy2 = f("hashAlgorithm", &iiNzA, &miNzA, nil, ke, &ecQy2)
+var spLEg = s(&ipLEg, &mpLEg, nil, kT, &epLEg)
+var ss2UT = f("supportedFormats", &icavI, &mcavI, nil, kL, &es2UT)
+var sqpbc = f("defaultFormat", &iNQyK, &mNQyK, nil, ke, &eqpbc)
+var srhmm = s(&irhmm, &mrhmm, nil, kT, &erhmm)
+var svIjM = f("jobId", &i00Ac, nil, nil, ks, &evIjM)
+var svyzz = f("source", &iGj5T, &mGj5T, nil, kT, &evyzz)
+var sIfE1 = f("signedObject", &iuYEe, &muYEe, nil, kT, &eIfE1)
+var sgNDS = f("signingMaterial", &iJZRF, &mJZRF, nil, kT, &egNDS)
+var sxOx6 = f("createdAt", &inIVj, nil, nil, kt, &exOx6)
+var sZQUB = f("status", &iGBlw, &mGBlw, nil, ke, &eZQUB)
+var sIqUU = f("isRevoked", &iLbVE, nil, nil, kz, &eIqUU)
+var sMrXA = f("profileName", &iqlIA, nil, nil, ks, &eMrXA)
+var sfzJu = f("profileVersion", &iSvN8, nil, nil, ks, &efzJu)
+var so21Q = f("platformId", &iTMS6, nil, nil, ks, &eo21Q)
+var sfmAU = f("platformDisplayName", &iKtJd, nil, nil, ks, &efmAU)
+var sLbnf = f("signatureExpiresAt", &inIVj, nil, nil, kt, &eLbnf)
+var sgRm1 = f("jobOwner", &iB6R6, nil, nil, ks, &egRm1)
+var s3JJG = f("jobInvoker", &iB6R6, nil, nil, ks, &e3JJG)
+var sRV8s = s(&iRV8s, &mRV8s, nil, kT, &eRV8s)
+var s2d54 = f("reason", &iLdlk, nil, nil, ks, &e2d54)
+var s5SDi = f("revokedAt", &inIVj, nil, nil, kt, &e5SDi)
+var sY63x = f("revokedBy", &iLdlk, nil, nil, ks, &eY63x)
+var szNHn = s(&izNHn, &mzNHn, nil, kL, &ezNHn)
+var sUMKR = f("member", &irhmm, &mrhmm, nil, kT, &eUMKR)
+var sJZRF = s(&iJZRF, &mJZRF, nil, kT, &eJZRF)
+var sjd4l = f("certificateArn", &iWrKr, nil, nil, ks, &ejd4l)
+var stoXW = s(&itoXW, nil, nil, ks, &etoXW)
+var sXn6T = s(&iXn6T, &mXn6T, nil, kM, &eXn6T)
+var sTEoA = f("key", &itoXW, nil, nil, ks, &eTEoA)
+var syyYO = f("value", &ielo6, nil, nil, ks, &eyyYO)
+var selo6 = s(&ielo6, nil, nil, ks, &eelo6)
+var sMM40 = s(&iMM40, &mMM40, nil, kT, &eMM40)
+var sW8Mx = f("platformId", &iLdlk, nil, nil, ks, &eW8Mx)
+var sTD2Y = f("displayName", &iLdlk, nil, nil, ks, &eTD2Y)
+var sp335 = f("partner", &iLdlk, nil, nil, ks, &ep335)
+var siWQT = f("target", &iLdlk, nil, nil, ks, &eiWQT)
+var su9bA = f("category", &iqIEM, &mqIEM, nil, ke, &eu9bA)
+var sPW6L = f("signingConfiguration", &iTpnR, &mTpnR, nil, kT, &ePW6L)
+var srgRl = f("signingImageFormat", &ipLEg, &mpLEg, nil, kT, &ergRl)
+var sPTYe = f("maxSizeInMB", &iz8Fu, nil, nil, ki, &ePTYe)
+var sjidW = f("revocationSupported", &iLbVE, nil, nil, kz, &ejidW)
+var sZfGL = s(&iZfGL, &mZfGL, nil, kT, &eZfGL)
+var scq5w = f("signingConfiguration", &i1kBC, &m1kBC, nil, kT, &ecq5w)
+var s3gbO = f("signingImageFormat", &iNQyK, &mNQyK, nil, ke, &e3gbO)
+var smQUs = s(&imQUs, &mmQUs, nil, kL, &emQUs)
+var siksP = f("member", &iMM40, &mMM40, nil, kT, &eiksP)
+var sRKmL = s(&iRKmL, &mRKmL, nil, kT, &eRKmL)
+var sd4QW = f("profileName", &iqlIA, nil, nil, ks, &ed4QW)
+var s35np = f("profileVersion", &iSvN8, nil, nil, ks, &e35np)
+var sixWJ = f("profileVersionArn", &ic9eP, nil, nil, ks, &eixWJ)
+var sL41g = f("signingMaterial", &iJZRF, &mJZRF, nil, kT, &eL41g)
+var sGW5N = f("signatureValidityPeriod", &iSa3t, &mSa3t, nil, kT, &eGW5N)
+var sT18j = f("platformId", &iTMS6, nil, nil, ks, &eT18j)
+var sdr0a = f("platformDisplayName", &iKtJd, nil, nil, ks, &edr0a)
+var soANU = f("signingParameters", &iXn6T, &mXn6T, nil, kM, &eoANU)
+var sCMlm = f("status", &iIo4p, &mIo4p, nil, ke, &eCMlm)
+var smIp8 = f("arn", &iLdlk, nil, nil, ks, &emIp8)
+var sQXtl = f("tags", &i3suJ, &m3suJ, nil, kM, &eQXtl)
+var sF5P1 = s(&iF5P1, &mF5P1, nil, kT, &eF5P1)
+var sK6Ig = f("revocationEffectiveFrom", &inIVj, nil, nil, kt, &eK6Ig)
+var sR7Ho = f("revokedAt", &inIVj, nil, nil, kt, &eR7Ho)
+var s0fLM = f("revokedBy", &iLdlk, nil, nil, ks, &e0fLM)
+var swACk = s(&iwACk, &mwACk, nil, kL, &ewACk)
+var sTxQG = f("member", &iRKmL, &mRKmL, nil, kT, &eTxQG)
+var sIo4p = s(&iIo4p, &mIo4p, nil, ke, &eIo4p)
+var simc0 = f("Active", &pUnit, nil, nil, kT, &eimc0)
+var si4kQ = f("Canceled", &pUnit, nil, nil, kT, &ei4kQ)
+var sMgD0 = f("Revoked", &pUnit, nil, nil, kT, &eMgD0)
+var sGBlw = s(&iGBlw, &mGBlw, nil, ke, &eGBlw)
+var s26mD = f("InProgress", &pUnit, nil, nil, kT, &e26mD)
+var sC5DI = f("Failed", &pUnit, nil, nil, kT, &eC5DI)
+var sG1fR = f("Succeeded", &pUnit, nil, nil, kT, &eG1fR)
+var sGj5T = s(&iGj5T, &mGj5T, nil, kT, &eGj5T)
+var sum9M = f("s3", &iToTZ, &mToTZ, nil, kT, &eum9M)
+var sbUUd = s(&ibUUd, &mbUUd, nil, kL, &ebUUd)
+var s3pIz = f("member", &iIo4p, &mIo4p, nil, ke, &e3pIz)
+var sFQg1 = s(&iFQg1, nil, nil, ks, &eFQg1)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t26, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var sibol = f("code", &iw8IN, nil, nil, ks, &eibol)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var srBxz = s(&irBxz, &mrBxz, &t26, kT, &erBxz)
+var sYs1K = f("message", &iuPT3, nil, nil, ks, &eYs1K)
+var sGn2r = f("code", &iw8IN, nil, nil, ks, &eGn2r)
+var sOfYK = s(&iOfYK, &mOfYK, &t21, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
+var sTOgZ = f("code", &iw8IN, nil, nil, ks, &eTOgZ)
+var su544 = s(&iu544, &mu544, nil, ke, &eu544)
+var sQ162 = f("DAYS", &pUnit, nil, nil, kT, &eQ162)
+var sEVwF = f("MONTHS", &pUnit, nil, nil, kT, &eEVwF)
+var sBmaf = f("YEARS", &pUnit, nil, nil, kT, &eBmaf)
+var so6Dg = s(&io6Dg, nil, nil, ks, &eo6Dg)
+var sq7oX = s(&iq7oX, &mq7oX, nil, kT, &eq7oX)
+var sVZMI = f("profileName", &iqlIA, nil, &t27, ks, &eVZMI)
+var s0IFo = f("profileVersion", &iSvN8, nil, nil, ks, &e0IFo)
+var sp4NV = f("action", &iLdlk, nil, nil, ks, &ep4NV)
+var sslqL = f("principal", &iLdlk, nil, nil, ks, &eslqL)
+var sYcjt = f("revisionId", &iLdlk, nil, nil, ks, &eYcjt)
+var st1Mz = f("statementId", &iLdlk, nil, nil, ks, &et1Mz)
+var sCrYL = s(&iCrYL, &mCrYL, nil, kT, &eCrYL)
+var sdpIH = f("revisionId", &iLdlk, nil, nil, ks, &edpIH)
+var s8bRm = s(&i8bRm, &m8bRm, nil, kT, &e8bRm)
+var sz1eO = f("profileName", &iqlIA, nil, &t27, ks, &ez1eO)
+var sfAVs = s(&ifAVs, &mfAVs, nil, kT, &efAVs)
+var sIpOc = f("jobId", &i00Ac, nil, &t27, ks, &eIpOc)
+var sD0C9 = s(&iD0C9, &mD0C9, nil, kT, &eD0C9)
+var sNteY = f("jobId", &i00Ac, nil, nil, ks, &eNteY)
+var s7ERk = f("source", &iGj5T, &mGj5T, nil, kT, &e7ERk)
+var sGwVi = f("signingMaterial", &iJZRF, &mJZRF, nil, kT, &eGwVi)
+var sdqNL = f("platformId", &iTMS6, nil, nil, ks, &edqNL)
+var sfeLq = f("platformDisplayName", &iKtJd, nil, nil, ks, &efeLq)
+var sOIlk = f("profileName", &iqlIA, nil, nil, ks, &eOIlk)
+var sV4u3 = f("profileVersion", &iSvN8, nil, nil, ks, &eV4u3)
+var sJt7z = f("overrides", &iZfGL, &mZfGL, nil, kT, &eJt7z)
+var svIwY = f("signingParameters", &iXn6T, &mXn6T, nil, kM, &evIwY)
+var sMU21 = f("createdAt", &inIVj, nil, nil, kt, &eMU21)
+var sCMe8 = f("completedAt", &inIVj, nil, nil, kt, &eCMe8)
+var stvVu = f("signatureExpiresAt", &inIVj, nil, nil, kt, &etvVu)
+var sRnrw = f("requestedBy", &iK9If, nil, nil, ks, &eRnrw)
+var sEJky = f("status", &iGBlw, &mGBlw, nil, ke, &eEJky)
+var sCSzW = f("statusReason", &iFQg1, nil, nil, ks, &eCSzW)
+var sd1Re = f("revocationRecord", &iRV8s, &mRV8s, nil, kT, &ed1Re)
+var sxOUa = f("signedObject", &iuYEe, &muYEe, nil, kT, &exOUa)
+var su6l6 = f("jobOwner", &iB6R6, nil, nil, ks, &eu6l6)
+var sgUAi = f("jobInvoker", &iB6R6, nil, nil, ks, &egUAi)
+var shHVX = s(&ihHVX, &mhHVX, nil, kT, &ehHVX)
+var saTGY = f("signatureTimestamp", &inIVj, nil, &t28, kt, &eaTGY)
+var shE8S = f("platformId", &iTMS6, nil, &t29, ks, &ehE8S)
+var s1f76 = f("profileVersionArn", &ic9eP, nil, &t30, ks, &e1f76)
+var s64ck = f("jobArn", &ic9eP, nil, &t31, ks, &e64ck)
+var srIse = f("certificateHashes", &i56HT, &m56HT, &t32, kL, &erIse)
+var sKFm3 = s(&iKFm3, &mKFm3, nil, kT, &eKFm3)
+var sfXkz = f("revokedEntities", &iikAc, &mikAc, nil, kL, &efXkz)
+var scgNx = s(&icgNx, &mcgNx, nil, kT, &ecgNx)
+var sAu8V = f("platformId", &iTMS6, nil, &t27, ks, &eAu8V)
+var scqTQ = s(&icqTQ, &mcqTQ, nil, kT, &ecqTQ)
+var sxgNa = f("platformId", &iTMS6, nil, nil, ks, &exgNa)
+var s3oTH = f("displayName", &iKtJd, nil, nil, ks, &e3oTH)
+var suzft = f("partner", &iLdlk, nil, nil, ks, &euzft)
+var s0sJS = f("target", &iLdlk, nil, nil, ks, &e0sJS)
+var sdaOY = f("category", &iqIEM, &mqIEM, nil, ke, &edaOY)
+var sokor = f("signingConfiguration", &iTpnR, &mTpnR, nil, kT, &eokor)
+var s9GtS = f("signingImageFormat", &ipLEg, &mpLEg, nil, kT, &e9GtS)
+var sbknD = f("maxSizeInMB", &iz8Fu, nil, nil, ki, &ebknD)
+var spKH6 = f("revocationSupported", &iLbVE, nil, nil, kz, &epKH6)
+var sng3c = s(&ing3c, &mng3c, nil, kT, &eng3c)
+var s9jRy = f("profileName", &iqlIA, nil, &t27, ks, &e9jRy)
+var sflK3 = f("profileOwner", &iB6R6, nil, &t33, ks, &eflK3)
+var sHMtD = s(&iHMtD, &mHMtD, nil, kT, &eHMtD)
+var sntMp = f("profileName", &iqlIA, nil, nil, ks, &entMp)
+var skGeR = f("profileVersion", &iSvN8, nil, nil, ks, &ekGeR)
+var sBeZy = f("profileVersionArn", &ic9eP, nil, nil, ks, &eBeZy)
+var skfa3 = f("revocationRecord", &iF5P1, &mF5P1, nil, kT, &ekfa3)
+var snyVM = f("signingMaterial", &iJZRF, &mJZRF, nil, kT, &enyVM)
+var sXAWz = f("platformId", &iTMS6, nil, nil, ks, &eXAWz)
+var syCJv = f("platformDisplayName", &iKtJd, nil, nil, ks, &eyCJv)
+var sV3ST = f("signatureValidityPeriod", &iSa3t, &mSa3t, nil, kT, &eV3ST)
+var ssjin = f("overrides", &iZfGL, &mZfGL, nil, kT, &esjin)
+var sGpU8 = f("signingParameters", &iXn6T, &mXn6T, nil, kM, &eGpU8)
+var sxCl8 = f("status", &iIo4p, &mIo4p, nil, ke, &exCl8)
+var sCa36 = f("statusReason", &iLdlk, nil, nil, ks, &eCa36)
+var sypiw = f("arn", &iLdlk, nil, nil, ks, &eypiw)
+var swpBT = f("tags", &i3suJ, &m3suJ, nil, kM, &ewpBT)
+var sHPBO = s(&iHPBO, &mHPBO, nil, kT, &eHPBO)
+var sPxAG = f("profileName", &iqlIA, nil, &t27, ks, &ePxAG)
+var s8Vrw = f("nextToken", &iLdlk, nil, &t34, ks, &e8Vrw)
+var sc1rI = s(&ic1rI, &mc1rI, nil, kT, &ec1rI)
+var skFy3 = f("revisionId", &iLdlk, nil, nil, ks, &ekFy3)
+var soO3H = f("policySizeBytes", &iznBr, nil, nil, ki, &eoO3H)
+var szFKm = f("permissions", &iCLtI, &mCLtI, nil, kL, &ezFKm)
+var sZuFY = f("nextToken", &iLdlk, nil, nil, ks, &eZuFY)
+var sLADz = s(&iLADz, &mLADz, nil, kT, &eLADz)
+var s6WvI = f("status", &iGBlw, &mGBlw, &t35, ke, &e6WvI)
+var smjiT = f("platformId", &iTMS6, nil, &t29, ks, &emjiT)
+var s3zty = f("requestedBy", &iK9If, nil, &t36, ks, &e3zty)
+var sXWMn = f("maxResults", &iXYwW, nil, &t37, ki, &eXWMn)
+var sBVgU = f("nextToken", &iEW8R, nil, &t34, ks, &eBVgU)
+var sK0BS = f("isRevoked", &iLbVE, nil, &t38, kz, &eK0BS)
+var s9p3e = f("signatureExpiresBefore", &inIVj, nil, &t39, kt, &e9p3e)
+var scHP9 = f("signatureExpiresAfter", &inIVj, nil, &t40, kt, &ecHP9)
+var s861X = f("jobInvoker", &iB6R6, nil, &t41, ks, &e861X)
+var sw9cH = s(&iw9cH, &mw9cH, nil, kT, &ew9cH)
+var s1K1D = f("jobs", &izNHn, &mzNHn, nil, kL, &e1K1D)
+var sjmUx = f("nextToken", &iEW8R, nil, nil, ks, &ejmUx)
+var sr5TJ = s(&ir5TJ, &mr5TJ, nil, kT, &er5TJ)
+var sgpWw = f("category", &iLdlk, nil, &t42, ks, &egpWw)
+var s29At = f("partner", &iLdlk, nil, &t43, ks, &e29At)
+var s5Mpi = f("target", &iLdlk, nil, &t44, ks, &e5Mpi)
+var sz7Vl = f("maxResults", &iXYwW, nil, &t37, ki, &ez7Vl)
+var sLvfc = f("nextToken", &iLdlk, nil, &t34, ks, &eLvfc)
+var spcY1 = s(&ipcY1, &mpcY1, nil, kT, &epcY1)
+var s6loU = f("platforms", &imQUs, &mmQUs, nil, kL, &e6loU)
+var s9JYq = f("nextToken", &iLdlk, nil, nil, ks, &e9JYq)
+var shwAe = s(&ihwAe, &mhwAe, nil, kT, &ehwAe)
+var sMyn5 = f("includeCanceled", &iLbVE, nil, &t45, kz, &eMyn5)
+var sHBKy = f("maxResults", &iXYwW, nil, &t37, ki, &eHBKy)
+var sKiV2 = f("nextToken", &iEW8R, nil, &t34, ks, &eKiV2)
+var sBtfQ = f("platformId", &iTMS6, nil, &t29, ks, &eBtfQ)
+var sZtb4 = f("statuses", &ibUUd, &mbUUd, &t46, kL, &eZtb4)
+var sCNO0 = s(&iCNO0, &mCNO0, nil, kT, &eCNO0)
+var spOLW = f("profiles", &iwACk, &mwACk, nil, kL, &epOLW)
+var sMfEp = f("nextToken", &iEW8R, nil, nil, ks, &eMfEp)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iLdlk, nil, &t27, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var s34XQ = s(&i34XQ, &m34XQ, nil, kT, &e34XQ)
+var szxt6 = f("profileName", &iqlIA, nil, &t27, ks, &ezxt6)
+var sgBpA = f("signingMaterial", &iJZRF, &mJZRF, nil, kT, &egBpA)
+var s59Gt = f("signatureValidityPeriod", &iSa3t, &mSa3t, nil, kT, &e59Gt)
+var sSSki = f("platformId", &iTMS6, nil, nil, ks, &eSSki)
+var sJDBq = f("overrides", &iZfGL, &mZfGL, nil, kT, &eJDBq)
+var sMtO8 = f("signingParameters", &iXn6T, &mXn6T, nil, kM, &eMtO8)
+var sM6CY = f("tags", &i3suJ, &m3suJ, nil, kM, &eM6CY)
+var soFjS = s(&ioFjS, &moFjS, nil, kT, &eoFjS)
+var sOvBX = f("arn", &iLdlk, nil, nil, ks, &eOvBX)
+var s4ast = f("profileVersion", &iSvN8, nil, nil, ks, &e4ast)
+var sdGt5 = f("profileVersionArn", &ic9eP, nil, nil, ks, &edGt5)
+var sQiYV = s(&iQiYV, &mQiYV, nil, kT, &eQiYV)
+var sOK2p = f("profileName", &iqlIA, nil, &t27, ks, &eOK2p)
+var s2VqX = f("revisionId", &iLdlk, nil, &t47, ks, &e2VqX)
+var sgTbO = f("statementId", &iLdlk, nil, &t27, ks, &egTbO)
+var sWEbI = s(&iWEbI, &mWEbI, nil, kT, &eWEbI)
+var stF80 = f("revisionId", &iLdlk, nil, nil, ks, &etF80)
+var sb3lT = s(&ib3lT, &mb3lT, nil, kT, &eb3lT)
+var s4zBO = f("jobId", &i00Ac, nil, &t27, ks, &e4zBO)
+var sXQfs = f("jobOwner", &iB6R6, nil, nil, ks, &eXQfs)
+var sVRmw = f("reason", &imC1E, nil, nil, ks, &eVRmw)
+var snc4G = s(&inc4G, &mnc4G, nil, kT, &enc4G)
+var sInmd = f("profileName", &iqlIA, nil, &t27, ks, &eInmd)
+var snZsi = f("profileVersion", &iSvN8, nil, nil, ks, &enZsi)
+var sxc4e = f("reason", &imC1E, nil, nil, ks, &exc4e)
+var szxGs = f("effectiveTime", &inIVj, nil, nil, kt, &ezxGs)
+var sQrV2 = s(&iQrV2, &mQrV2, nil, kT, &eQrV2)
+var syvZO = f("profileName", &iqlIA, nil, nil, ks, &eyvZO)
+var sXnfI = f("profileOwner", &iB6R6, nil, nil, ks, &eXnfI)
+var spnZm = f("payload", &iG5ZU, nil, nil, kb, &epnZm)
+var sFrKx = f("payloadFormat", &iLdlk, nil, nil, ks, &eFrKx)
+var sgXdk = s(&igXdk, &mgXdk, nil, kT, &egXdk)
+var strnP = f("jobId", &i00Ac, nil, nil, ks, &etrnP)
+var shrwL = f("jobOwner", &iB6R6, nil, nil, ks, &ehrwL)
+var sehUl = f("metadata", &iAobr, &mAobr, nil, kM, &eehUl)
+var sfkat = f("signature", &iI5ZS, nil, nil, kb, &efkat)
+var sEgKn = s(&iEgKn, &mEgKn, nil, kT, &eEgKn)
+var sErcY = f("source", &iGj5T, &mGj5T, nil, kT, &eErcY)
+var s0aJE = f("destination", &iQg6S, &mQg6S, nil, kT, &e0aJE)
+var s0qZN = f("profileName", &iqlIA, nil, nil, ks, &e0qZN)
+var srUqw = f("clientRequestToken", &idzfO, nil, nil, ks, &erUqw)
+var sioVD = f("profileOwner", &iB6R6, nil, nil, ks, &eioVD)
+var sOtKm = s(&iOtKm, &mOtKm, nil, kT, &eOtKm)
+var sAVUP = f("jobId", &i00Ac, nil, nil, ks, &eAVUP)
+var s4c3r = f("jobOwner", &iB6R6, nil, nil, ks, &e4c3r)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iLdlk, nil, &t27, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iLdlk, nil, &t27, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t48, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+
+var AddProfilePermission = &sRTXN
+
+var CancelSigningProfile = &sTzz2
+
+var DescribeSigningJob = &sxIbY
+
+var GetRevocationStatus = &sTvo3
+
+var GetSigningPlatform = &sCPNO
+
+var GetSigningProfile = &sBHUv
+
+var ListProfilePermissions = &s35NR
+
+var ListSigningJobs = &sjPuy
+
+var ListSigningPlatforms = &sBZmW
+
+var ListSigningProfiles = &sfrJp
+
+var ListTagsForResource = &sM9Sf
+
+var PutSigningProfile = &sqUar
+
+var RemoveProfilePermission = &sszzM
+
+var RevokeSignature = &sESlp
+
+var RevokeSigningProfile = &sbr2l
+
+var SignPayload = &sKzq9
+
+var StartSigningJob = &scZiA
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _WallabyService = &smYHt
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+var AccessDeniedException_code = &sxMAA
+
+var _AccountId = &sB6R6
+
+var _Arn = &sc9eP
+
+var BadRequestException = &sfMKj
+var BadRequestException_message = &s1v8B
+var BadRequestException_code = &scqmN
+
+var _Blob = &sI5ZS
+
+var _bool = &sLbVE
+
+var _BucketName = &saVgw
+
+var Category = &sqIEM
+var Category_AWSIoT = &sciDy
+
+var _CertificateArn = &sWrKr
+
+var _CertificateHashes = &s56HT
+var _CertificateHashes_member = &scEfP
+
+var _ClientRequestToken = &sdzfO
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_code = &sIBLf
+
+var Destination = &sQg6S
+var Destination_s3 = &smfbg
+
+var _DisplayName = &sKtJd
+
+var EncryptionAlgorithm = &ssa63
+var EncryptionAlgorithm_RSA = &sKdDp
+var EncryptionAlgorithm_ECDSA = &s6aZX
+
+var EncryptionAlgorithmOptions = &sRAT4
+var EncryptionAlgorithmOptions_allowedValues = &sbSVa
+var EncryptionAlgorithmOptions_defaultValue = &slZGD
+
+var _EncryptionAlgorithms = &sG5r1
+var _EncryptionAlgorithms_member = &s7waQ
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var HashAlgorithm = &siNzA
+var HashAlgorithm_SHA1 = &s1yfN
+var HashAlgorithm_SHA256 = &sCM9R
+
+var HashAlgorithmOptions = &sLEBs
+var HashAlgorithmOptions_allowedValues = &sD6Jp
+var HashAlgorithmOptions_defaultValue = &seAE6
+
+var _HashAlgorithms = &sjDEb
+var _HashAlgorithms_member = &slrlp
+
+var ImageFormat = &sNQyK
+var ImageFormat_JSON = &shkp1
+var ImageFormat_JSONEmbedded = &spVyj
+var ImageFormat_JSONDetached = &sTwTx
+
+var _ImageFormats = &scavI
+var _ImageFormats_member = &sdLJ3
+
+var _Integer = &saffA
+
+var InternalServiceErrorException = &soRfl
+var InternalServiceErrorException_message = &sFVzU
+var InternalServiceErrorException_code = &suC5H
+
+var _JobId = &s00Ac
+
+var _Key = &sasQ8
+
+var _MaxResults = &sXYwW
+
+var _MaxSizeInMB = &sz8Fu
+
+var _Metadata = &sAobr
+var _Metadata_key = &srDg5
+var _Metadata_value = &smqdo
+
+var _NextToken = &sEW8R
+
+var NotFoundException = &soXX2
+var NotFoundException_message = &sQXVR
+var NotFoundException_code = &sRpB3
+
+var _Payload = &sG5ZU
+
+var Permission = &sKCmR
+var Permission_action = &sDj4r
+var Permission_principal = &s2V2e
+var Permission_statementId = &sMd99
+var Permission_profileVersion = &sgVjV
+
+var _Permissions = &sCLtI
+var _Permissions_member = &s2rHy
+
+var _PlatformId = &sTMS6
+
+var _PolicySizeBytes = &sznBr
+
+var _Prefix = &sQp43
+
+var _ProfileName = &sqlIA
+
+var _ProfileVersion = &sSvN8
+
+var _RequestedBy = &sK9If
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_code = &supZF
+
+var _RevocationReasonString = &smC1E
+
+var _RevokedEntities = &sikAc
+var _RevokedEntities_member = &s0D6K
+
+var S3Destination = &s2hGc
+var S3Destination_bucketName = &s91kD
+var S3Destination_prefix = &sOluS
+
+var S3SignedObject = &sAguy
+var S3SignedObject_bucketName = &sUE24
+var S3SignedObject_key = &sYkOW
+
+var S3Source = &sToTZ
+var S3Source_bucketName = &sjybO
+var S3Source_key = &s1aFW
+var S3Source_version = &scgxv
+
+var ServiceLimitExceededException = &szn4q
+var ServiceLimitExceededException_message = &sv6uS
+var ServiceLimitExceededException_code = &s0FGT
+
+var SignatureValidityPeriod = &sSa3t
+var SignatureValidityPeriod_value = &st1So
+var SignatureValidityPeriod_type = &sukyc
+
+var SignedObject = &suYEe
+var SignedObject_s3 = &swBMx
+
+var SigningConfiguration = &sTpnR
+var SigningConfiguration_encryptionAlgorithmOptions = &szVzG
+var SigningConfiguration_hashAlgorithmOptions = &sJ5RQ
+
+var SigningConfigurationOverrides = &s1kBC
+var SigningConfigurationOverrides_encryptionAlgorithm = &s49Z6
+var SigningConfigurationOverrides_hashAlgorithm = &scQy2
+
+var SigningImageFormat = &spLEg
+var SigningImageFormat_supportedFormats = &ss2UT
+var SigningImageFormat_defaultFormat = &sqpbc
+
+var SigningJob = &srhmm
+var SigningJob_jobId = &svIjM
+var SigningJob_source = &svyzz
+var SigningJob_signedObject = &sIfE1
+var SigningJob_signingMaterial = &sgNDS
+var SigningJob_createdAt = &sxOx6
+var SigningJob_status = &sZQUB
+var SigningJob_isRevoked = &sIqUU
+var SigningJob_profileName = &sMrXA
+var SigningJob_profileVersion = &sfzJu
+var SigningJob_platformId = &so21Q
+var SigningJob_platformDisplayName = &sfmAU
+var SigningJob_signatureExpiresAt = &sLbnf
+var SigningJob_jobOwner = &sgRm1
+var SigningJob_jobInvoker = &s3JJG
+
+var SigningJobRevocationRecord = &sRV8s
+var SigningJobRevocationRecord_reason = &s2d54
+var SigningJobRevocationRecord_revokedAt = &s5SDi
+var SigningJobRevocationRecord_revokedBy = &sY63x
+
+var _SigningJobs = &szNHn
+var _SigningJobs_member = &sUMKR
+
+var SigningMaterial = &sJZRF
+var SigningMaterial_certificateArn = &sjd4l
+
+var _SigningParameterKey = &stoXW
+
+var _SigningParameters = &sXn6T
+var _SigningParameters_key = &sTEoA
+var _SigningParameters_value = &syyYO
+
+var _SigningParameterValue = &selo6
+
+var SigningPlatform = &sMM40
+var SigningPlatform_platformId = &sW8Mx
+var SigningPlatform_displayName = &sTD2Y
+var SigningPlatform_partner = &sp335
+var SigningPlatform_target = &siWQT
+var SigningPlatform_category = &su9bA
+var SigningPlatform_signingConfiguration = &sPW6L
+var SigningPlatform_signingImageFormat = &srgRl
+var SigningPlatform_maxSizeInMB = &sPTYe
+var SigningPlatform_revocationSupported = &sjidW
+
+var SigningPlatformOverrides = &sZfGL
+var SigningPlatformOverrides_signingConfiguration = &scq5w
+var SigningPlatformOverrides_signingImageFormat = &s3gbO
+
+var _SigningPlatforms = &smQUs
+var _SigningPlatforms_member = &siksP
+
+var SigningProfile = &sRKmL
+var SigningProfile_profileName = &sd4QW
+var SigningProfile_profileVersion = &s35np
+var SigningProfile_profileVersionArn = &sixWJ
+var SigningProfile_signingMaterial = &sL41g
+var SigningProfile_signatureValidityPeriod = &sGW5N
+var SigningProfile_platformId = &sT18j
+var SigningProfile_platformDisplayName = &sdr0a
+var SigningProfile_signingParameters = &soANU
+var SigningProfile_status = &sCMlm
+var SigningProfile_arn = &smIp8
+var SigningProfile_tags = &sQXtl
+
+var SigningProfileRevocationRecord = &sF5P1
+var SigningProfileRevocationRecord_revocationEffectiveFrom = &sK6Ig
+var SigningProfileRevocationRecord_revokedAt = &sR7Ho
+var SigningProfileRevocationRecord_revokedBy = &s0fLM
+
+var _SigningProfiles = &swACk
+var _SigningProfiles_member = &sTxQG
+
+var SigningProfileStatus = &sIo4p
+var SigningProfileStatus_Active = &simc0
+var SigningProfileStatus_Canceled = &si4kQ
+var SigningProfileStatus_Revoked = &sMgD0
+
+var SigningStatus = &sGBlw
+var SigningStatus_InProgress = &s26mD
+var SigningStatus_Failed = &sC5DI
+var SigningStatus_Succeeded = &sG1fR
+
+var Source = &sGj5T
+var Source_s3 = &sum9M
+
+var _Statuses = &sbUUd
+var _Statuses_member = &s3pIz
+
+var _StatusReason = &sFQg1
+
+var _String = &sLdlk
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_code = &sibol
+
+var _Timestamp = &snIVj
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_message = &sYs1K
+var TooManyRequestsException_code = &sGn2r
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_code = &sTOgZ
+
+var ValidityType = &su544
+var ValidityType_DAYS = &sQ162
+var ValidityType_MONTHS = &sEVwF
+var ValidityType_YEARS = &sBmaf
+
+var _Version = &so6Dg
+
+var AddProfilePermissionRequest = &sq7oX
+var AddProfilePermissionRequest_profileName = &sVZMI
+var AddProfilePermissionRequest_profileVersion = &s0IFo
+var AddProfilePermissionRequest_action = &sp4NV
+var AddProfilePermissionRequest_principal = &sslqL
+var AddProfilePermissionRequest_revisionId = &sYcjt
+var AddProfilePermissionRequest_statementId = &st1Mz
+
+var AddProfilePermissionResponse = &sCrYL
+var AddProfilePermissionResponse_revisionId = &sdpIH
+
+var CancelSigningProfileRequest = &s8bRm
+var CancelSigningProfileRequest_profileName = &sz1eO
+
+var DescribeSigningJobRequest = &sfAVs
+var DescribeSigningJobRequest_jobId = &sIpOc
+
+var DescribeSigningJobResponse = &sD0C9
+var DescribeSigningJobResponse_jobId = &sNteY
+var DescribeSigningJobResponse_source = &s7ERk
+var DescribeSigningJobResponse_signingMaterial = &sGwVi
+var DescribeSigningJobResponse_platformId = &sdqNL
+var DescribeSigningJobResponse_platformDisplayName = &sfeLq
+var DescribeSigningJobResponse_profileName = &sOIlk
+var DescribeSigningJobResponse_profileVersion = &sV4u3
+var DescribeSigningJobResponse_overrides = &sJt7z
+var DescribeSigningJobResponse_signingParameters = &svIwY
+var DescribeSigningJobResponse_createdAt = &sMU21
+var DescribeSigningJobResponse_completedAt = &sCMe8
+var DescribeSigningJobResponse_signatureExpiresAt = &stvVu
+var DescribeSigningJobResponse_requestedBy = &sRnrw
+var DescribeSigningJobResponse_status = &sEJky
+var DescribeSigningJobResponse_statusReason = &sCSzW
+var DescribeSigningJobResponse_revocationRecord = &sd1Re
+var DescribeSigningJobResponse_signedObject = &sxOUa
+var DescribeSigningJobResponse_jobOwner = &su6l6
+var DescribeSigningJobResponse_jobInvoker = &sgUAi
+
+var GetRevocationStatusRequest = &shHVX
+var GetRevocationStatusRequest_signatureTimestamp = &saTGY
+var GetRevocationStatusRequest_platformId = &shE8S
+var GetRevocationStatusRequest_profileVersionArn = &s1f76
+var GetRevocationStatusRequest_jobArn = &s64ck
+var GetRevocationStatusRequest_certificateHashes = &srIse
+
+var GetRevocationStatusResponse = &sKFm3
+var GetRevocationStatusResponse_revokedEntities = &sfXkz
+
+var GetSigningPlatformRequest = &scgNx
+var GetSigningPlatformRequest_platformId = &sAu8V
+
+var GetSigningPlatformResponse = &scqTQ
+var GetSigningPlatformResponse_platformId = &sxgNa
+var GetSigningPlatformResponse_displayName = &s3oTH
+var GetSigningPlatformResponse_partner = &suzft
+var GetSigningPlatformResponse_target = &s0sJS
+var GetSigningPlatformResponse_category = &sdaOY
+var GetSigningPlatformResponse_signingConfiguration = &sokor
+var GetSigningPlatformResponse_signingImageFormat = &s9GtS
+var GetSigningPlatformResponse_maxSizeInMB = &sbknD
+var GetSigningPlatformResponse_revocationSupported = &spKH6
+
+var GetSigningProfileRequest = &sng3c
+var GetSigningProfileRequest_profileName = &s9jRy
+var GetSigningProfileRequest_profileOwner = &sflK3
+
+var GetSigningProfileResponse = &sHMtD
+var GetSigningProfileResponse_profileName = &sntMp
+var GetSigningProfileResponse_profileVersion = &skGeR
+var GetSigningProfileResponse_profileVersionArn = &sBeZy
+var GetSigningProfileResponse_revocationRecord = &skfa3
+var GetSigningProfileResponse_signingMaterial = &snyVM
+var GetSigningProfileResponse_platformId = &sXAWz
+var GetSigningProfileResponse_platformDisplayName = &syCJv
+var GetSigningProfileResponse_signatureValidityPeriod = &sV3ST
+var GetSigningProfileResponse_overrides = &ssjin
+var GetSigningProfileResponse_signingParameters = &sGpU8
+var GetSigningProfileResponse_status = &sxCl8
+var GetSigningProfileResponse_statusReason = &sCa36
+var GetSigningProfileResponse_arn = &sypiw
+var GetSigningProfileResponse_tags = &swpBT
+
+var ListProfilePermissionsRequest = &sHPBO
+var ListProfilePermissionsRequest_profileName = &sPxAG
+var ListProfilePermissionsRequest_nextToken = &s8Vrw
+
+var ListProfilePermissionsResponse = &sc1rI
+var ListProfilePermissionsResponse_revisionId = &skFy3
+var ListProfilePermissionsResponse_policySizeBytes = &soO3H
+var ListProfilePermissionsResponse_permissions = &szFKm
+var ListProfilePermissionsResponse_nextToken = &sZuFY
+
+var ListSigningJobsRequest = &sLADz
+var ListSigningJobsRequest_status = &s6WvI
+var ListSigningJobsRequest_platformId = &smjiT
+var ListSigningJobsRequest_requestedBy = &s3zty
+var ListSigningJobsRequest_maxResults = &sXWMn
+var ListSigningJobsRequest_nextToken = &sBVgU
+var ListSigningJobsRequest_isRevoked = &sK0BS
+var ListSigningJobsRequest_signatureExpiresBefore = &s9p3e
+var ListSigningJobsRequest_signatureExpiresAfter = &scHP9
+var ListSigningJobsRequest_jobInvoker = &s861X
+
+var ListSigningJobsResponse = &sw9cH
+var ListSigningJobsResponse_jobs = &s1K1D
+var ListSigningJobsResponse_nextToken = &sjmUx
+
+var ListSigningPlatformsRequest = &sr5TJ
+var ListSigningPlatformsRequest_category = &sgpWw
+var ListSigningPlatformsRequest_partner = &s29At
+var ListSigningPlatformsRequest_target = &s5Mpi
+var ListSigningPlatformsRequest_maxResults = &sz7Vl
+var ListSigningPlatformsRequest_nextToken = &sLvfc
+
+var ListSigningPlatformsResponse = &spcY1
+var ListSigningPlatformsResponse_platforms = &s6loU
+var ListSigningPlatformsResponse_nextToken = &s9JYq
+
+var ListSigningProfilesRequest = &shwAe
+var ListSigningProfilesRequest_includeCanceled = &sMyn5
+var ListSigningProfilesRequest_maxResults = &sHBKy
+var ListSigningProfilesRequest_nextToken = &sKiV2
+var ListSigningProfilesRequest_platformId = &sBtfQ
+var ListSigningProfilesRequest_statuses = &sZtb4
+
+var ListSigningProfilesResponse = &sCNO0
+var ListSigningProfilesResponse_profiles = &spOLW
+var ListSigningProfilesResponse_nextToken = &sMfEp
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var PutSigningProfileRequest = &s34XQ
+var PutSigningProfileRequest_profileName = &szxt6
+var PutSigningProfileRequest_signingMaterial = &sgBpA
+var PutSigningProfileRequest_signatureValidityPeriod = &s59Gt
+var PutSigningProfileRequest_platformId = &sSSki
+var PutSigningProfileRequest_overrides = &sJDBq
+var PutSigningProfileRequest_signingParameters = &sMtO8
+var PutSigningProfileRequest_tags = &sM6CY
+
+var PutSigningProfileResponse = &soFjS
+var PutSigningProfileResponse_arn = &sOvBX
+var PutSigningProfileResponse_profileVersion = &s4ast
+var PutSigningProfileResponse_profileVersionArn = &sdGt5
+
+var RemoveProfilePermissionRequest = &sQiYV
+var RemoveProfilePermissionRequest_profileName = &sOK2p
+var RemoveProfilePermissionRequest_revisionId = &s2VqX
+var RemoveProfilePermissionRequest_statementId = &sgTbO
+
+var RemoveProfilePermissionResponse = &sWEbI
+var RemoveProfilePermissionResponse_revisionId = &stF80
+
+var RevokeSignatureRequest = &sb3lT
+var RevokeSignatureRequest_jobId = &s4zBO
+var RevokeSignatureRequest_jobOwner = &sXQfs
+var RevokeSignatureRequest_reason = &sVRmw
+
+var RevokeSigningProfileRequest = &snc4G
+var RevokeSigningProfileRequest_profileName = &sInmd
+var RevokeSigningProfileRequest_profileVersion = &snZsi
+var RevokeSigningProfileRequest_reason = &sxc4e
+var RevokeSigningProfileRequest_effectiveTime = &szxGs
+
+var SignPayloadRequest = &sQrV2
+var SignPayloadRequest_profileName = &syvZO
+var SignPayloadRequest_profileOwner = &sXnfI
+var SignPayloadRequest_payload = &spnZm
+var SignPayloadRequest_payloadFormat = &sFrKx
+
+var SignPayloadResponse = &sgXdk
+var SignPayloadResponse_jobId = &strnP
+var SignPayloadResponse_jobOwner = &shrwL
+var SignPayloadResponse_metadata = &sehUl
+var SignPayloadResponse_signature = &sfkat
+
+var StartSigningJobRequest = &sEgKn
+var StartSigningJobRequest_source = &sErcY
+var StartSigningJobRequest_destination = &s0aJE
+var StartSigningJobRequest_profileName = &s0qZN
+var StartSigningJobRequest_clientRequestToken = &srUqw
+var StartSigningJobRequest_profileOwner = &sioVD
+
+var StartSigningJobResponse = &sOtKm
+var StartSigningJobResponse_jobId = &sAVUP
+var StartSigningJobResponse_jobOwner = &s4c3r
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var WallabyService = &smithy.ServiceSchema{Schema: &smYHt, Version: "2017-08-25"}

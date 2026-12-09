@@ -7,1587 +7,1365 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateParallelData                                               smithy.SchemaExtensions
-	eDeleteParallelData                                               smithy.SchemaExtensions
-	eDeleteTerminology                                                smithy.SchemaExtensions
-	eDescribeTextTranslationJob                                       smithy.SchemaExtensions
-	eGetParallelData                                                  smithy.SchemaExtensions
-	eGetTerminology                                                   smithy.SchemaExtensions
-	eImportTerminology                                                smithy.SchemaExtensions
-	eListLanguages                                                    smithy.SchemaExtensions
-	eListParallelData                                                 smithy.SchemaExtensions
-	eListTagsForResource                                              smithy.SchemaExtensions
-	eListTerminologies                                                smithy.SchemaExtensions
-	eListTextTranslationJobs                                          smithy.SchemaExtensions
-	eStartTextTranslationJob                                          smithy.SchemaExtensions
-	eStopTextTranslationJob                                           smithy.SchemaExtensions
-	eTagResource                                                      smithy.SchemaExtensions
-	eTranslateDocument                                                smithy.SchemaExtensions
-	eTranslateText                                                    smithy.SchemaExtensions
-	eUntagResource                                                    smithy.SchemaExtensions
-	eUpdateParallelData                                               smithy.SchemaExtensions
-	e_AWSShineFrontendService_20170701                                smithy.SchemaExtensions
-	eAppliedTerminology                                               smithy.SchemaExtensions
-	eAppliedTerminology_Name                                          smithy.SchemaExtensions
-	eAppliedTerminology_Terms                                         smithy.SchemaExtensions
-	e_AppliedTerminologyList                                          smithy.SchemaExtensions
-	e_AppliedTerminologyList_member                                   smithy.SchemaExtensions
-	e_BoundedLengthString                                             smithy.SchemaExtensions
-	eBrevity                                                          smithy.SchemaExtensions
-	eBrevity_ON                                                       smithy.SchemaExtensions
-	e_ClientTokenString                                               smithy.SchemaExtensions
-	eConcurrentModificationException                                  smithy.SchemaExtensions
-	eConcurrentModificationException_Message                          smithy.SchemaExtensions
-	eConflictException                                                smithy.SchemaExtensions
-	eConflictException_Message                                        smithy.SchemaExtensions
-	e_ContentType                                                     smithy.SchemaExtensions
-	e_Description                                                     smithy.SchemaExtensions
-	eDetectedLanguageLowConfidenceException                           smithy.SchemaExtensions
-	eDetectedLanguageLowConfidenceException_Message                   smithy.SchemaExtensions
-	eDetectedLanguageLowConfidenceException_DetectedLanguageCode      smithy.SchemaExtensions
-	eDirectionality                                                   smithy.SchemaExtensions
-	eDirectionality_UNI                                               smithy.SchemaExtensions
-	eDirectionality_MULTI                                             smithy.SchemaExtensions
-	eDisplayLanguageCode                                              smithy.SchemaExtensions
-	eDisplayLanguageCode_DE                                           smithy.SchemaExtensions
-	eDisplayLanguageCode_EN                                           smithy.SchemaExtensions
-	eDisplayLanguageCode_ES                                           smithy.SchemaExtensions
-	eDisplayLanguageCode_FR                                           smithy.SchemaExtensions
-	eDisplayLanguageCode_IT                                           smithy.SchemaExtensions
-	eDisplayLanguageCode_JA                                           smithy.SchemaExtensions
-	eDisplayLanguageCode_KO                                           smithy.SchemaExtensions
-	eDisplayLanguageCode_PT                                           smithy.SchemaExtensions
-	eDisplayLanguageCode_ZH                                           smithy.SchemaExtensions
-	eDisplayLanguageCode_ZH_TW                                        smithy.SchemaExtensions
-	eDocument                                                         smithy.SchemaExtensions
-	eDocument_Content                                                 smithy.SchemaExtensions
-	eDocument_ContentType                                             smithy.SchemaExtensions
-	e_DocumentContent                                                 smithy.SchemaExtensions
-	eEncryptionKey                                                    smithy.SchemaExtensions
-	eEncryptionKey_Type                                               smithy.SchemaExtensions
-	eEncryptionKey_Id                                                 smithy.SchemaExtensions
-	e_EncryptionKeyID                                                 smithy.SchemaExtensions
-	eEncryptionKeyType                                                smithy.SchemaExtensions
-	eEncryptionKeyType_KMS                                            smithy.SchemaExtensions
-	eFormality                                                        smithy.SchemaExtensions
-	eFormality_FORMAL                                                 smithy.SchemaExtensions
-	eFormality_INFORMAL                                               smithy.SchemaExtensions
-	e_IamRoleArn                                                      smithy.SchemaExtensions
-	eInputDataConfig                                                  smithy.SchemaExtensions
-	eInputDataConfig_S3Uri                                            smithy.SchemaExtensions
-	eInputDataConfig_ContentType                                      smithy.SchemaExtensions
-	e_Integer                                                         smithy.SchemaExtensions
-	eInternalServerException                                          smithy.SchemaExtensions
-	eInternalServerException_Message                                  smithy.SchemaExtensions
-	eInvalidFilterException                                           smithy.SchemaExtensions
-	eInvalidFilterException_Message                                   smithy.SchemaExtensions
-	eInvalidParameterValueException                                   smithy.SchemaExtensions
-	eInvalidParameterValueException_Message                           smithy.SchemaExtensions
-	eInvalidRequestException                                          smithy.SchemaExtensions
-	eInvalidRequestException_Message                                  smithy.SchemaExtensions
-	eJobDetails                                                       smithy.SchemaExtensions
-	eJobDetails_TranslatedDocumentsCount                              smithy.SchemaExtensions
-	eJobDetails_DocumentsWithErrorsCount                              smithy.SchemaExtensions
-	eJobDetails_InputDocumentsCount                                   smithy.SchemaExtensions
-	e_JobId                                                           smithy.SchemaExtensions
-	e_JobName                                                         smithy.SchemaExtensions
-	eJobStatus                                                        smithy.SchemaExtensions
-	eJobStatus_SUBMITTED                                              smithy.SchemaExtensions
-	eJobStatus_IN_PROGRESS                                            smithy.SchemaExtensions
-	eJobStatus_COMPLETED                                              smithy.SchemaExtensions
-	eJobStatus_COMPLETED_WITH_ERROR                                   smithy.SchemaExtensions
-	eJobStatus_FAILED                                                 smithy.SchemaExtensions
-	eJobStatus_STOP_REQUESTED                                         smithy.SchemaExtensions
-	eJobStatus_STOPPED                                                smithy.SchemaExtensions
-	eLanguage                                                         smithy.SchemaExtensions
-	eLanguage_LanguageName                                            smithy.SchemaExtensions
-	eLanguage_LanguageCode                                            smithy.SchemaExtensions
-	e_LanguageCodeString                                              smithy.SchemaExtensions
-	e_LanguageCodeStringList                                          smithy.SchemaExtensions
-	e_LanguageCodeStringList_member                                   smithy.SchemaExtensions
-	e_LanguagesList                                                   smithy.SchemaExtensions
-	e_LanguagesList_member                                            smithy.SchemaExtensions
-	eLimitExceededException                                           smithy.SchemaExtensions
-	eLimitExceededException_Message                                   smithy.SchemaExtensions
-	e_LocalizedNameString                                             smithy.SchemaExtensions
-	e_Long                                                            smithy.SchemaExtensions
-	e_MaxResultsInteger                                               smithy.SchemaExtensions
-	eMergeStrategy                                                    smithy.SchemaExtensions
-	eMergeStrategy_OVERWRITE                                          smithy.SchemaExtensions
-	e_NextToken                                                       smithy.SchemaExtensions
-	eOutputDataConfig                                                 smithy.SchemaExtensions
-	eOutputDataConfig_S3Uri                                           smithy.SchemaExtensions
-	eOutputDataConfig_EncryptionKey                                   smithy.SchemaExtensions
-	e_ParallelDataArn                                                 smithy.SchemaExtensions
-	eParallelDataConfig                                               smithy.SchemaExtensions
-	eParallelDataConfig_S3Uri                                         smithy.SchemaExtensions
-	eParallelDataConfig_Format                                        smithy.SchemaExtensions
-	eParallelDataDataLocation                                         smithy.SchemaExtensions
-	eParallelDataDataLocation_RepositoryType                          smithy.SchemaExtensions
-	eParallelDataDataLocation_Location                                smithy.SchemaExtensions
-	eParallelDataFormat                                               smithy.SchemaExtensions
-	eParallelDataFormat_TSV                                           smithy.SchemaExtensions
-	eParallelDataFormat_CSV                                           smithy.SchemaExtensions
-	eParallelDataFormat_TMX                                           smithy.SchemaExtensions
-	eParallelDataProperties                                           smithy.SchemaExtensions
-	eParallelDataProperties_Name                                      smithy.SchemaExtensions
-	eParallelDataProperties_Arn                                       smithy.SchemaExtensions
-	eParallelDataProperties_Description                               smithy.SchemaExtensions
-	eParallelDataProperties_Status                                    smithy.SchemaExtensions
-	eParallelDataProperties_SourceLanguageCode                        smithy.SchemaExtensions
-	eParallelDataProperties_TargetLanguageCodes                       smithy.SchemaExtensions
-	eParallelDataProperties_ParallelDataConfig                        smithy.SchemaExtensions
-	eParallelDataProperties_Message                                   smithy.SchemaExtensions
-	eParallelDataProperties_ImportedDataSize                          smithy.SchemaExtensions
-	eParallelDataProperties_ImportedRecordCount                       smithy.SchemaExtensions
-	eParallelDataProperties_FailedRecordCount                         smithy.SchemaExtensions
-	eParallelDataProperties_SkippedRecordCount                        smithy.SchemaExtensions
-	eParallelDataProperties_EncryptionKey                             smithy.SchemaExtensions
-	eParallelDataProperties_CreatedAt                                 smithy.SchemaExtensions
-	eParallelDataProperties_LastUpdatedAt                             smithy.SchemaExtensions
-	eParallelDataProperties_LatestUpdateAttemptStatus                 smithy.SchemaExtensions
-	eParallelDataProperties_LatestUpdateAttemptAt                     smithy.SchemaExtensions
-	e_ParallelDataPropertiesList                                      smithy.SchemaExtensions
-	e_ParallelDataPropertiesList_member                               smithy.SchemaExtensions
-	eParallelDataStatus                                               smithy.SchemaExtensions
-	eParallelDataStatus_CREATING                                      smithy.SchemaExtensions
-	eParallelDataStatus_UPDATING                                      smithy.SchemaExtensions
-	eParallelDataStatus_ACTIVE                                        smithy.SchemaExtensions
-	eParallelDataStatus_DELETING                                      smithy.SchemaExtensions
-	eParallelDataStatus_FAILED                                        smithy.SchemaExtensions
-	eProfanity                                                        smithy.SchemaExtensions
-	eProfanity_MASK                                                   smithy.SchemaExtensions
-	e_ResourceArn                                                     smithy.SchemaExtensions
-	e_ResourceName                                                    smithy.SchemaExtensions
-	e_ResourceNameList                                                smithy.SchemaExtensions
-	e_ResourceNameList_member                                         smithy.SchemaExtensions
-	eResourceNotFoundException                                        smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                smithy.SchemaExtensions
-	e_S3Uri                                                           smithy.SchemaExtensions
-	eServiceUnavailableException                                      smithy.SchemaExtensions
-	eServiceUnavailableException_Message                              smithy.SchemaExtensions
-	e_String                                                          smithy.SchemaExtensions
-	eTag                                                              smithy.SchemaExtensions
-	eTag_Key                                                          smithy.SchemaExtensions
-	eTag_Value                                                        smithy.SchemaExtensions
-	e_TagKey                                                          smithy.SchemaExtensions
-	e_TagKeyList                                                      smithy.SchemaExtensions
-	e_TagKeyList_member                                               smithy.SchemaExtensions
-	e_TagList                                                         smithy.SchemaExtensions
-	e_TagList_member                                                  smithy.SchemaExtensions
-	e_TagValue                                                        smithy.SchemaExtensions
-	e_TargetLanguageCodeStringList                                    smithy.SchemaExtensions
-	e_TargetLanguageCodeStringList_member                             smithy.SchemaExtensions
-	eTerm                                                             smithy.SchemaExtensions
-	eTerm_SourceText                                                  smithy.SchemaExtensions
-	eTerm_TargetText                                                  smithy.SchemaExtensions
-	e_TerminologyArn                                                  smithy.SchemaExtensions
-	eTerminologyData                                                  smithy.SchemaExtensions
-	eTerminologyData_File                                             smithy.SchemaExtensions
-	eTerminologyData_Format                                           smithy.SchemaExtensions
-	eTerminologyData_Directionality                                   smithy.SchemaExtensions
-	eTerminologyDataFormat                                            smithy.SchemaExtensions
-	eTerminologyDataFormat_CSV                                        smithy.SchemaExtensions
-	eTerminologyDataFormat_TMX                                        smithy.SchemaExtensions
-	eTerminologyDataFormat_TSV                                        smithy.SchemaExtensions
-	eTerminologyDataLocation                                          smithy.SchemaExtensions
-	eTerminologyDataLocation_RepositoryType                           smithy.SchemaExtensions
-	eTerminologyDataLocation_Location                                 smithy.SchemaExtensions
-	e_TerminologyFile                                                 smithy.SchemaExtensions
-	eTerminologyProperties                                            smithy.SchemaExtensions
-	eTerminologyProperties_Name                                       smithy.SchemaExtensions
-	eTerminologyProperties_Description                                smithy.SchemaExtensions
-	eTerminologyProperties_Arn                                        smithy.SchemaExtensions
-	eTerminologyProperties_SourceLanguageCode                         smithy.SchemaExtensions
-	eTerminologyProperties_TargetLanguageCodes                        smithy.SchemaExtensions
-	eTerminologyProperties_EncryptionKey                              smithy.SchemaExtensions
-	eTerminologyProperties_SizeBytes                                  smithy.SchemaExtensions
-	eTerminologyProperties_TermCount                                  smithy.SchemaExtensions
-	eTerminologyProperties_CreatedAt                                  smithy.SchemaExtensions
-	eTerminologyProperties_LastUpdatedAt                              smithy.SchemaExtensions
-	eTerminologyProperties_Directionality                             smithy.SchemaExtensions
-	eTerminologyProperties_Message                                    smithy.SchemaExtensions
-	eTerminologyProperties_SkippedTermCount                           smithy.SchemaExtensions
-	eTerminologyProperties_Format                                     smithy.SchemaExtensions
-	e_TerminologyPropertiesList                                       smithy.SchemaExtensions
-	e_TerminologyPropertiesList_member                                smithy.SchemaExtensions
-	e_TermList                                                        smithy.SchemaExtensions
-	e_TermList_member                                                 smithy.SchemaExtensions
-	eTextSizeLimitExceededException                                   smithy.SchemaExtensions
-	eTextSizeLimitExceededException_Message                           smithy.SchemaExtensions
-	eTextTranslationJobFilter                                         smithy.SchemaExtensions
-	eTextTranslationJobFilter_JobName                                 smithy.SchemaExtensions
-	eTextTranslationJobFilter_JobStatus                               smithy.SchemaExtensions
-	eTextTranslationJobFilter_SubmittedBeforeTime                     smithy.SchemaExtensions
-	eTextTranslationJobFilter_SubmittedAfterTime                      smithy.SchemaExtensions
-	eTextTranslationJobProperties                                     smithy.SchemaExtensions
-	eTextTranslationJobProperties_JobId                               smithy.SchemaExtensions
-	eTextTranslationJobProperties_JobName                             smithy.SchemaExtensions
-	eTextTranslationJobProperties_JobStatus                           smithy.SchemaExtensions
-	eTextTranslationJobProperties_JobDetails                          smithy.SchemaExtensions
-	eTextTranslationJobProperties_SourceLanguageCode                  smithy.SchemaExtensions
-	eTextTranslationJobProperties_TargetLanguageCodes                 smithy.SchemaExtensions
-	eTextTranslationJobProperties_TerminologyNames                    smithy.SchemaExtensions
-	eTextTranslationJobProperties_ParallelDataNames                   smithy.SchemaExtensions
-	eTextTranslationJobProperties_Message                             smithy.SchemaExtensions
-	eTextTranslationJobProperties_SubmittedTime                       smithy.SchemaExtensions
-	eTextTranslationJobProperties_EndTime                             smithy.SchemaExtensions
-	eTextTranslationJobProperties_InputDataConfig                     smithy.SchemaExtensions
-	eTextTranslationJobProperties_OutputDataConfig                    smithy.SchemaExtensions
-	eTextTranslationJobProperties_DataAccessRoleArn                   smithy.SchemaExtensions
-	eTextTranslationJobProperties_Settings                            smithy.SchemaExtensions
-	e_TextTranslationJobPropertiesList                                smithy.SchemaExtensions
-	e_TextTranslationJobPropertiesList_member                         smithy.SchemaExtensions
-	e_Timestamp                                                       smithy.SchemaExtensions
-	eTooManyRequestsException                                         smithy.SchemaExtensions
-	eTooManyRequestsException_Message                                 smithy.SchemaExtensions
-	eTooManyTagsException                                             smithy.SchemaExtensions
-	eTooManyTagsException_message                                     smithy.SchemaExtensions
-	eTooManyTagsException_ResourceArn                                 smithy.SchemaExtensions
-	eTranslatedDocument                                               smithy.SchemaExtensions
-	eTranslatedDocument_Content                                       smithy.SchemaExtensions
-	e_TranslatedDocumentContent                                       smithy.SchemaExtensions
-	e_TranslatedTextString                                            smithy.SchemaExtensions
-	eTranslationSettings                                              smithy.SchemaExtensions
-	eTranslationSettings_Formality                                    smithy.SchemaExtensions
-	eTranslationSettings_Profanity                                    smithy.SchemaExtensions
-	eTranslationSettings_Brevity                                      smithy.SchemaExtensions
-	e_UnboundedLengthString                                           smithy.SchemaExtensions
-	eUnsupportedDisplayLanguageCodeException                          smithy.SchemaExtensions
-	eUnsupportedDisplayLanguageCodeException_Message                  smithy.SchemaExtensions
-	eUnsupportedDisplayLanguageCodeException_DisplayLanguageCode      smithy.SchemaExtensions
-	eUnsupportedLanguagePairException                                 smithy.SchemaExtensions
-	eUnsupportedLanguagePairException_Message                         smithy.SchemaExtensions
-	eUnsupportedLanguagePairException_SourceLanguageCode              smithy.SchemaExtensions
-	eUnsupportedLanguagePairException_TargetLanguageCode              smithy.SchemaExtensions
-	eCreateParallelDataRequest                                        smithy.SchemaExtensions
-	eCreateParallelDataRequest_Name                                   smithy.SchemaExtensions
-	eCreateParallelDataRequest_Description                            smithy.SchemaExtensions
-	eCreateParallelDataRequest_ParallelDataConfig                     smithy.SchemaExtensions
-	eCreateParallelDataRequest_EncryptionKey                          smithy.SchemaExtensions
-	eCreateParallelDataRequest_ClientToken                            smithy.SchemaExtensions
-	eCreateParallelDataRequest_Tags                                   smithy.SchemaExtensions
-	eCreateParallelDataResponse                                       smithy.SchemaExtensions
-	eCreateParallelDataResponse_Name                                  smithy.SchemaExtensions
-	eCreateParallelDataResponse_Status                                smithy.SchemaExtensions
-	eDeleteParallelDataRequest                                        smithy.SchemaExtensions
-	eDeleteParallelDataRequest_Name                                   smithy.SchemaExtensions
-	eDeleteParallelDataResponse                                       smithy.SchemaExtensions
-	eDeleteParallelDataResponse_Name                                  smithy.SchemaExtensions
-	eDeleteParallelDataResponse_Status                                smithy.SchemaExtensions
-	eDeleteTerminologyRequest                                         smithy.SchemaExtensions
-	eDeleteTerminologyRequest_Name                                    smithy.SchemaExtensions
-	eDescribeTextTranslationJobRequest                                smithy.SchemaExtensions
-	eDescribeTextTranslationJobRequest_JobId                          smithy.SchemaExtensions
-	eDescribeTextTranslationJobResponse                               smithy.SchemaExtensions
-	eDescribeTextTranslationJobResponse_TextTranslationJobProperties  smithy.SchemaExtensions
-	eGetParallelDataRequest                                           smithy.SchemaExtensions
-	eGetParallelDataRequest_Name                                      smithy.SchemaExtensions
-	eGetParallelDataResponse                                          smithy.SchemaExtensions
-	eGetParallelDataResponse_ParallelDataProperties                   smithy.SchemaExtensions
-	eGetParallelDataResponse_DataLocation                             smithy.SchemaExtensions
-	eGetParallelDataResponse_AuxiliaryDataLocation                    smithy.SchemaExtensions
-	eGetParallelDataResponse_LatestUpdateAttemptAuxiliaryDataLocation smithy.SchemaExtensions
-	eGetTerminologyRequest                                            smithy.SchemaExtensions
-	eGetTerminologyRequest_Name                                       smithy.SchemaExtensions
-	eGetTerminologyRequest_TerminologyDataFormat                      smithy.SchemaExtensions
-	eGetTerminologyResponse                                           smithy.SchemaExtensions
-	eGetTerminologyResponse_TerminologyProperties                     smithy.SchemaExtensions
-	eGetTerminologyResponse_TerminologyDataLocation                   smithy.SchemaExtensions
-	eGetTerminologyResponse_AuxiliaryDataLocation                     smithy.SchemaExtensions
-	eImportTerminologyRequest                                         smithy.SchemaExtensions
-	eImportTerminologyRequest_Name                                    smithy.SchemaExtensions
-	eImportTerminologyRequest_MergeStrategy                           smithy.SchemaExtensions
-	eImportTerminologyRequest_Description                             smithy.SchemaExtensions
-	eImportTerminologyRequest_TerminologyData                         smithy.SchemaExtensions
-	eImportTerminologyRequest_EncryptionKey                           smithy.SchemaExtensions
-	eImportTerminologyRequest_Tags                                    smithy.SchemaExtensions
-	eImportTerminologyResponse                                        smithy.SchemaExtensions
-	eImportTerminologyResponse_TerminologyProperties                  smithy.SchemaExtensions
-	eImportTerminologyResponse_AuxiliaryDataLocation                  smithy.SchemaExtensions
-	eListLanguagesRequest                                             smithy.SchemaExtensions
-	eListLanguagesRequest_DisplayLanguageCode                         smithy.SchemaExtensions
-	eListLanguagesRequest_NextToken                                   smithy.SchemaExtensions
-	eListLanguagesRequest_MaxResults                                  smithy.SchemaExtensions
-	eListLanguagesResponse                                            smithy.SchemaExtensions
-	eListLanguagesResponse_Languages                                  smithy.SchemaExtensions
-	eListLanguagesResponse_DisplayLanguageCode                        smithy.SchemaExtensions
-	eListLanguagesResponse_NextToken                                  smithy.SchemaExtensions
-	eListParallelDataRequest                                          smithy.SchemaExtensions
-	eListParallelDataRequest_NextToken                                smithy.SchemaExtensions
-	eListParallelDataRequest_MaxResults                               smithy.SchemaExtensions
-	eListParallelDataResponse                                         smithy.SchemaExtensions
-	eListParallelDataResponse_ParallelDataPropertiesList              smithy.SchemaExtensions
-	eListParallelDataResponse_NextToken                               smithy.SchemaExtensions
-	eListTagsForResourceRequest                                       smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                           smithy.SchemaExtensions
-	eListTagsForResourceResponse                                      smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                 smithy.SchemaExtensions
-	eListTerminologiesRequest                                         smithy.SchemaExtensions
-	eListTerminologiesRequest_NextToken                               smithy.SchemaExtensions
-	eListTerminologiesRequest_MaxResults                              smithy.SchemaExtensions
-	eListTerminologiesResponse                                        smithy.SchemaExtensions
-	eListTerminologiesResponse_TerminologyPropertiesList              smithy.SchemaExtensions
-	eListTerminologiesResponse_NextToken                              smithy.SchemaExtensions
-	eListTextTranslationJobsRequest                                   smithy.SchemaExtensions
-	eListTextTranslationJobsRequest_Filter                            smithy.SchemaExtensions
-	eListTextTranslationJobsRequest_NextToken                         smithy.SchemaExtensions
-	eListTextTranslationJobsRequest_MaxResults                        smithy.SchemaExtensions
-	eListTextTranslationJobsResponse                                  smithy.SchemaExtensions
-	eListTextTranslationJobsResponse_TextTranslationJobPropertiesList smithy.SchemaExtensions
-	eListTextTranslationJobsResponse_NextToken                        smithy.SchemaExtensions
-	eStartTextTranslationJobRequest                                   smithy.SchemaExtensions
-	eStartTextTranslationJobRequest_JobName                           smithy.SchemaExtensions
-	eStartTextTranslationJobRequest_InputDataConfig                   smithy.SchemaExtensions
-	eStartTextTranslationJobRequest_OutputDataConfig                  smithy.SchemaExtensions
-	eStartTextTranslationJobRequest_DataAccessRoleArn                 smithy.SchemaExtensions
-	eStartTextTranslationJobRequest_SourceLanguageCode                smithy.SchemaExtensions
-	eStartTextTranslationJobRequest_TargetLanguageCodes               smithy.SchemaExtensions
-	eStartTextTranslationJobRequest_TerminologyNames                  smithy.SchemaExtensions
-	eStartTextTranslationJobRequest_ParallelDataNames                 smithy.SchemaExtensions
-	eStartTextTranslationJobRequest_ClientToken                       smithy.SchemaExtensions
-	eStartTextTranslationJobRequest_Settings                          smithy.SchemaExtensions
-	eStartTextTranslationJobResponse                                  smithy.SchemaExtensions
-	eStartTextTranslationJobResponse_JobId                            smithy.SchemaExtensions
-	eStartTextTranslationJobResponse_JobStatus                        smithy.SchemaExtensions
-	eStopTextTranslationJobRequest                                    smithy.SchemaExtensions
-	eStopTextTranslationJobRequest_JobId                              smithy.SchemaExtensions
-	eStopTextTranslationJobResponse                                   smithy.SchemaExtensions
-	eStopTextTranslationJobResponse_JobId                             smithy.SchemaExtensions
-	eStopTextTranslationJobResponse_JobStatus                         smithy.SchemaExtensions
-	eTagResourceRequest                                               smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                   smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                          smithy.SchemaExtensions
-	eTagResourceResponse                                              smithy.SchemaExtensions
-	eTranslateDocumentRequest                                         smithy.SchemaExtensions
-	eTranslateDocumentRequest_Document                                smithy.SchemaExtensions
-	eTranslateDocumentRequest_TerminologyNames                        smithy.SchemaExtensions
-	eTranslateDocumentRequest_SourceLanguageCode                      smithy.SchemaExtensions
-	eTranslateDocumentRequest_TargetLanguageCode                      smithy.SchemaExtensions
-	eTranslateDocumentRequest_Settings                                smithy.SchemaExtensions
-	eTranslateDocumentResponse                                        smithy.SchemaExtensions
-	eTranslateDocumentResponse_TranslatedDocument                     smithy.SchemaExtensions
-	eTranslateDocumentResponse_SourceLanguageCode                     smithy.SchemaExtensions
-	eTranslateDocumentResponse_TargetLanguageCode                     smithy.SchemaExtensions
-	eTranslateDocumentResponse_AppliedTerminologies                   smithy.SchemaExtensions
-	eTranslateDocumentResponse_AppliedSettings                        smithy.SchemaExtensions
-	eTranslateTextRequest                                             smithy.SchemaExtensions
-	eTranslateTextRequest_Text                                        smithy.SchemaExtensions
-	eTranslateTextRequest_TerminologyNames                            smithy.SchemaExtensions
-	eTranslateTextRequest_SourceLanguageCode                          smithy.SchemaExtensions
-	eTranslateTextRequest_TargetLanguageCode                          smithy.SchemaExtensions
-	eTranslateTextRequest_Settings                                    smithy.SchemaExtensions
-	eTranslateTextResponse                                            smithy.SchemaExtensions
-	eTranslateTextResponse_TranslatedText                             smithy.SchemaExtensions
-	eTranslateTextResponse_SourceLanguageCode                         smithy.SchemaExtensions
-	eTranslateTextResponse_TargetLanguageCode                         smithy.SchemaExtensions
-	eTranslateTextResponse_AppliedTerminologies                       smithy.SchemaExtensions
-	eTranslateTextResponse_AppliedSettings                            smithy.SchemaExtensions
-	eUntagResourceRequest                                             smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                                 smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                     smithy.SchemaExtensions
-	eUntagResourceResponse                                            smithy.SchemaExtensions
-	eUpdateParallelDataRequest                                        smithy.SchemaExtensions
-	eUpdateParallelDataRequest_Name                                   smithy.SchemaExtensions
-	eUpdateParallelDataRequest_Description                            smithy.SchemaExtensions
-	eUpdateParallelDataRequest_ParallelDataConfig                     smithy.SchemaExtensions
-	eUpdateParallelDataRequest_ClientToken                            smithy.SchemaExtensions
-	eUpdateParallelDataResponse                                       smithy.SchemaExtensions
-	eUpdateParallelDataResponse_Name                                  smithy.SchemaExtensions
-	eUpdateParallelDataResponse_Status                                smithy.SchemaExtensions
-	eUpdateParallelDataResponse_LatestUpdateAttemptStatus             smithy.SchemaExtensions
-	eUpdateParallelDataResponse_LatestUpdateAttemptAt                 smithy.SchemaExtensions
+const ns = "com.amazonaws.translate"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateParallelData                      = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "CreateParallelData"}
-	iDeleteParallelData                      = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "DeleteParallelData"}
-	iDeleteTerminology                       = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "DeleteTerminology"}
-	iDescribeTextTranslationJob              = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "DescribeTextTranslationJob"}
-	iGetParallelData                         = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "GetParallelData"}
-	iGetTerminology                          = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "GetTerminology"}
-	iImportTerminology                       = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ImportTerminology"}
-	iListLanguages                           = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ListLanguages"}
-	iListParallelData                        = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ListParallelData"}
-	iListTagsForResource                     = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ListTagsForResource"}
-	iListTerminologies                       = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ListTerminologies"}
-	iListTextTranslationJobs                 = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ListTextTranslationJobs"}
-	iStartTextTranslationJob                 = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "StartTextTranslationJob"}
-	iStopTextTranslationJob                  = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "StopTextTranslationJob"}
-	iTagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TagResource"}
-	iTranslateDocument                       = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TranslateDocument"}
-	iTranslateText                           = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TranslateText"}
-	iUntagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "UntagResource"}
-	iUpdateParallelData                      = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "UpdateParallelData"}
-	i_AWSShineFrontendService_20170701       = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "AWSShineFrontendService_20170701"}
-	iAppliedTerminology                      = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "AppliedTerminology"}
-	i_AppliedTerminologyList                 = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "AppliedTerminologyList"}
-	i_BoundedLengthString                    = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "BoundedLengthString"}
-	iBrevity                                 = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "Brevity"}
-	i_ClientTokenString                      = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ClientTokenString"}
-	iConcurrentModificationException         = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ConcurrentModificationException"}
-	iConflictException                       = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ConflictException"}
-	i_ContentType                            = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ContentType"}
-	i_Description                            = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "Description"}
-	iDetectedLanguageLowConfidenceException  = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "DetectedLanguageLowConfidenceException"}
-	iDirectionality                          = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "Directionality"}
-	iDisplayLanguageCode                     = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "DisplayLanguageCode"}
-	iDocument                                = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "Document"}
-	i_DocumentContent                        = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "DocumentContent"}
-	iEncryptionKey                           = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "EncryptionKey"}
-	i_EncryptionKeyID                        = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "EncryptionKeyID"}
-	iEncryptionKeyType                       = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "EncryptionKeyType"}
-	iFormality                               = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "Formality"}
-	i_IamRoleArn                             = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "IamRoleArn"}
-	iInputDataConfig                         = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "InputDataConfig"}
-	i_Integer                                = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "Integer"}
-	iInternalServerException                 = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "InternalServerException"}
-	iInvalidFilterException                  = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "InvalidFilterException"}
-	iInvalidParameterValueException          = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "InvalidParameterValueException"}
-	iInvalidRequestException                 = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "InvalidRequestException"}
-	iJobDetails                              = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "JobDetails"}
-	i_JobId                                  = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "JobId"}
-	i_JobName                                = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "JobName"}
-	iJobStatus                               = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "JobStatus"}
-	iLanguage                                = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "Language"}
-	i_LanguageCodeString                     = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "LanguageCodeString"}
-	i_LanguageCodeStringList                 = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "LanguageCodeStringList"}
-	i_LanguagesList                          = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "LanguagesList"}
-	iLimitExceededException                  = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "LimitExceededException"}
-	i_LocalizedNameString                    = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "LocalizedNameString"}
-	i_Long                                   = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "Long"}
-	i_MaxResultsInteger                      = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "MaxResultsInteger"}
-	iMergeStrategy                           = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "MergeStrategy"}
-	i_NextToken                              = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "NextToken"}
-	iOutputDataConfig                        = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "OutputDataConfig"}
-	i_ParallelDataArn                        = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ParallelDataArn"}
-	iParallelDataConfig                      = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ParallelDataConfig"}
-	iParallelDataDataLocation                = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ParallelDataDataLocation"}
-	iParallelDataFormat                      = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ParallelDataFormat"}
-	iParallelDataProperties                  = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ParallelDataProperties"}
-	i_ParallelDataPropertiesList             = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ParallelDataPropertiesList"}
-	iParallelDataStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ParallelDataStatus"}
-	iProfanity                               = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "Profanity"}
-	i_ResourceArn                            = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ResourceArn"}
-	i_ResourceName                           = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ResourceName"}
-	i_ResourceNameList                       = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ResourceNameList"}
-	iResourceNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ResourceNotFoundException"}
-	i_S3Uri                                  = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "S3Uri"}
-	iServiceUnavailableException             = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ServiceUnavailableException"}
-	i_String                                 = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "String"}
-	iTag                                     = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "Tag"}
-	i_TagKey                                 = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TagKey"}
-	i_TagKeyList                             = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TagKeyList"}
-	i_TagList                                = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TagList"}
-	i_TagValue                               = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TagValue"}
-	i_TargetLanguageCodeStringList           = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TargetLanguageCodeStringList"}
-	iTerm                                    = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "Term"}
-	i_TerminologyArn                         = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TerminologyArn"}
-	iTerminologyData                         = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TerminologyData"}
-	iTerminologyDataFormat                   = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TerminologyDataFormat"}
-	iTerminologyDataLocation                 = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TerminologyDataLocation"}
-	i_TerminologyFile                        = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TerminologyFile"}
-	iTerminologyProperties                   = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TerminologyProperties"}
-	i_TerminologyPropertiesList              = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TerminologyPropertiesList"}
-	i_TermList                               = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TermList"}
-	iTextSizeLimitExceededException          = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TextSizeLimitExceededException"}
-	iTextTranslationJobFilter                = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TextTranslationJobFilter"}
-	iTextTranslationJobProperties            = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TextTranslationJobProperties"}
-	i_TextTranslationJobPropertiesList       = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TextTranslationJobPropertiesList"}
-	i_Timestamp                              = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "Timestamp"}
-	iTooManyRequestsException                = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TooManyRequestsException"}
-	iTooManyTagsException                    = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TooManyTagsException"}
-	iTranslatedDocument                      = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TranslatedDocument"}
-	i_TranslatedDocumentContent              = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TranslatedDocumentContent"}
-	i_TranslatedTextString                   = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TranslatedTextString"}
-	iTranslationSettings                     = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TranslationSettings"}
-	i_UnboundedLengthString                  = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "UnboundedLengthString"}
-	iUnsupportedDisplayLanguageCodeException = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "UnsupportedDisplayLanguageCodeException"}
-	iUnsupportedLanguagePairException        = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "UnsupportedLanguagePairException"}
-	iCreateParallelDataRequest               = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "CreateParallelDataRequest"}
-	iCreateParallelDataResponse              = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "CreateParallelDataResponse"}
-	iDeleteParallelDataRequest               = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "DeleteParallelDataRequest"}
-	iDeleteParallelDataResponse              = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "DeleteParallelDataResponse"}
-	iDeleteTerminologyRequest                = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "DeleteTerminologyRequest"}
-	iDescribeTextTranslationJobRequest       = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "DescribeTextTranslationJobRequest"}
-	iDescribeTextTranslationJobResponse      = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "DescribeTextTranslationJobResponse"}
-	iGetParallelDataRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "GetParallelDataRequest"}
-	iGetParallelDataResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "GetParallelDataResponse"}
-	iGetTerminologyRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "GetTerminologyRequest"}
-	iGetTerminologyResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "GetTerminologyResponse"}
-	iImportTerminologyRequest                = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ImportTerminologyRequest"}
-	iImportTerminologyResponse               = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ImportTerminologyResponse"}
-	iListLanguagesRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ListLanguagesRequest"}
-	iListLanguagesResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ListLanguagesResponse"}
-	iListParallelDataRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ListParallelDataRequest"}
-	iListParallelDataResponse                = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ListParallelDataResponse"}
-	iListTagsForResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ListTagsForResourceResponse"}
-	iListTerminologiesRequest                = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ListTerminologiesRequest"}
-	iListTerminologiesResponse               = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ListTerminologiesResponse"}
-	iListTextTranslationJobsRequest          = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ListTextTranslationJobsRequest"}
-	iListTextTranslationJobsResponse         = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "ListTextTranslationJobsResponse"}
-	iStartTextTranslationJobRequest          = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "StartTextTranslationJobRequest"}
-	iStartTextTranslationJobResponse         = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "StartTextTranslationJobResponse"}
-	iStopTextTranslationJobRequest           = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "StopTextTranslationJobRequest"}
-	iStopTextTranslationJobResponse          = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "StopTextTranslationJobResponse"}
-	iTagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TagResourceRequest"}
-	iTagResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TagResourceResponse"}
-	iTranslateDocumentRequest                = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TranslateDocumentRequest"}
-	iTranslateDocumentResponse               = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TranslateDocumentResponse"}
-	iTranslateTextRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TranslateTextRequest"}
-	iTranslateTextResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "TranslateTextResponse"}
-	iUntagResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "UntagResourceResponse"}
-	iUpdateParallelDataRequest               = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "UpdateParallelDataRequest"}
-	iUpdateParallelDataResponse              = smithy.ShapeName{Namespace: "com.amazonaws.translate", Name: "UpdateParallelDataResponse"}
-	pUnit                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAppliedTerminology = smithy.SchemaMembers{List: []*smithy.Schema{&sAppliedTerminology_Name, &sAppliedTerminology_Terms}}
-var m_AppliedTerminologyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AppliedTerminologyList_member}}
-var mBrevity = smithy.SchemaMembers{List: []*smithy.Schema{&sBrevity_ON}}
-var mConcurrentModificationException = smithy.SchemaMembers{List: []*smithy.Schema{&sConcurrentModificationException_Message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mDetectedLanguageLowConfidenceException = smithy.SchemaMembers{List: []*smithy.Schema{&sDetectedLanguageLowConfidenceException_Message, &sDetectedLanguageLowConfidenceException_DetectedLanguageCode}}
-var mDirectionality = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectionality_UNI, &sDirectionality_MULTI}}
-var mDisplayLanguageCode = smithy.SchemaMembers{List: []*smithy.Schema{&sDisplayLanguageCode_DE, &sDisplayLanguageCode_EN, &sDisplayLanguageCode_ES, &sDisplayLanguageCode_FR, &sDisplayLanguageCode_IT, &sDisplayLanguageCode_JA, &sDisplayLanguageCode_KO, &sDisplayLanguageCode_PT, &sDisplayLanguageCode_ZH, &sDisplayLanguageCode_ZH_TW}, Hash: &hDisplayLanguageCode}
-var mDocument = smithy.SchemaMembers{List: []*smithy.Schema{&sDocument_Content, &sDocument_ContentType}}
-var mEncryptionKey = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionKey_Type, &sEncryptionKey_Id}}
-var mEncryptionKeyType = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionKeyType_KMS}}
-var mFormality = smithy.SchemaMembers{List: []*smithy.Schema{&sFormality_FORMAL, &sFormality_INFORMAL}}
-var mInputDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sInputDataConfig_S3Uri, &sInputDataConfig_ContentType}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mInvalidFilterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidFilterException_Message}}
-var mInvalidParameterValueException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterValueException_Message}}
-var mInvalidRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidRequestException_Message}}
-var mJobDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sJobDetails_TranslatedDocumentsCount, &sJobDetails_DocumentsWithErrorsCount, &sJobDetails_InputDocumentsCount}}
-var mJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sJobStatus_SUBMITTED, &sJobStatus_IN_PROGRESS, &sJobStatus_COMPLETED, &sJobStatus_COMPLETED_WITH_ERROR, &sJobStatus_FAILED, &sJobStatus_STOP_REQUESTED, &sJobStatus_STOPPED}}
-var mLanguage = smithy.SchemaMembers{List: []*smithy.Schema{&sLanguage_LanguageName, &sLanguage_LanguageCode}}
-var m_LanguageCodeStringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LanguageCodeStringList_member}}
-var m_LanguagesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LanguagesList_member}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Message}}
-var mMergeStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sMergeStrategy_OVERWRITE}}
-var mOutputDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputDataConfig_S3Uri, &sOutputDataConfig_EncryptionKey}}
-var mParallelDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sParallelDataConfig_S3Uri, &sParallelDataConfig_Format}}
-var mParallelDataDataLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sParallelDataDataLocation_RepositoryType, &sParallelDataDataLocation_Location}}
-var mParallelDataFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sParallelDataFormat_TSV, &sParallelDataFormat_CSV, &sParallelDataFormat_TMX}}
-var mParallelDataProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sParallelDataProperties_Name, &sParallelDataProperties_Arn, &sParallelDataProperties_Description, &sParallelDataProperties_Status, &sParallelDataProperties_SourceLanguageCode, &sParallelDataProperties_TargetLanguageCodes, &sParallelDataProperties_ParallelDataConfig, &sParallelDataProperties_Message, &sParallelDataProperties_ImportedDataSize, &sParallelDataProperties_ImportedRecordCount, &sParallelDataProperties_FailedRecordCount, &sParallelDataProperties_SkippedRecordCount, &sParallelDataProperties_EncryptionKey, &sParallelDataProperties_CreatedAt, &sParallelDataProperties_LastUpdatedAt, &sParallelDataProperties_LatestUpdateAttemptStatus, &sParallelDataProperties_LatestUpdateAttemptAt}, Hash: &hParallelDataProperties}
-var m_ParallelDataPropertiesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParallelDataPropertiesList_member}}
-var mParallelDataStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sParallelDataStatus_CREATING, &sParallelDataStatus_UPDATING, &sParallelDataStatus_ACTIVE, &sParallelDataStatus_DELETING, &sParallelDataStatus_FAILED}}
-var mProfanity = smithy.SchemaMembers{List: []*smithy.Schema{&sProfanity_MASK}}
-var m_ResourceNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceNameList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_Message}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var m_TargetLanguageCodeStringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TargetLanguageCodeStringList_member}}
-var mTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sTerm_SourceText, &sTerm_TargetText}}
-var mTerminologyData = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminologyData_File, &sTerminologyData_Format, &sTerminologyData_Directionality}}
-var mTerminologyDataFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminologyDataFormat_CSV, &sTerminologyDataFormat_TMX, &sTerminologyDataFormat_TSV}}
-var mTerminologyDataLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminologyDataLocation_RepositoryType, &sTerminologyDataLocation_Location}}
-var mTerminologyProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminologyProperties_Name, &sTerminologyProperties_Description, &sTerminologyProperties_Arn, &sTerminologyProperties_SourceLanguageCode, &sTerminologyProperties_TargetLanguageCodes, &sTerminologyProperties_EncryptionKey, &sTerminologyProperties_SizeBytes, &sTerminologyProperties_TermCount, &sTerminologyProperties_CreatedAt, &sTerminologyProperties_LastUpdatedAt, &sTerminologyProperties_Directionality, &sTerminologyProperties_Message, &sTerminologyProperties_SkippedTermCount, &sTerminologyProperties_Format}, Hash: &hTerminologyProperties}
-var m_TerminologyPropertiesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TerminologyPropertiesList_member}}
-var m_TermList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TermList_member}}
-var mTextSizeLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sTextSizeLimitExceededException_Message}}
-var mTextTranslationJobFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sTextTranslationJobFilter_JobName, &sTextTranslationJobFilter_JobStatus, &sTextTranslationJobFilter_SubmittedBeforeTime, &sTextTranslationJobFilter_SubmittedAfterTime}}
-var mTextTranslationJobProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sTextTranslationJobProperties_JobId, &sTextTranslationJobProperties_JobName, &sTextTranslationJobProperties_JobStatus, &sTextTranslationJobProperties_JobDetails, &sTextTranslationJobProperties_SourceLanguageCode, &sTextTranslationJobProperties_TargetLanguageCodes, &sTextTranslationJobProperties_TerminologyNames, &sTextTranslationJobProperties_ParallelDataNames, &sTextTranslationJobProperties_Message, &sTextTranslationJobProperties_SubmittedTime, &sTextTranslationJobProperties_EndTime, &sTextTranslationJobProperties_InputDataConfig, &sTextTranslationJobProperties_OutputDataConfig, &sTextTranslationJobProperties_DataAccessRoleArn, &sTextTranslationJobProperties_Settings}, Hash: &hTextTranslationJobProperties}
-var m_TextTranslationJobPropertiesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TextTranslationJobPropertiesList_member}}
-var mTooManyRequestsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyRequestsException_Message}}
-var mTooManyTagsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyTagsException_message, &sTooManyTagsException_ResourceArn}}
-var mTranslatedDocument = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslatedDocument_Content}}
-var mTranslationSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslationSettings_Formality, &sTranslationSettings_Profanity, &sTranslationSettings_Brevity}}
-var mUnsupportedDisplayLanguageCodeException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedDisplayLanguageCodeException_Message, &sUnsupportedDisplayLanguageCodeException_DisplayLanguageCode}}
-var mUnsupportedLanguagePairException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedLanguagePairException_Message, &sUnsupportedLanguagePairException_SourceLanguageCode, &sUnsupportedLanguagePairException_TargetLanguageCode}}
-var mCreateParallelDataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateParallelDataRequest_Name, &sCreateParallelDataRequest_Description, &sCreateParallelDataRequest_ParallelDataConfig, &sCreateParallelDataRequest_EncryptionKey, &sCreateParallelDataRequest_ClientToken, &sCreateParallelDataRequest_Tags}}
-var mCreateParallelDataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateParallelDataResponse_Name, &sCreateParallelDataResponse_Status}}
-var mDeleteParallelDataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteParallelDataRequest_Name}}
-var mDeleteParallelDataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteParallelDataResponse_Name, &sDeleteParallelDataResponse_Status}}
-var mDeleteTerminologyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTerminologyRequest_Name}}
-var mDescribeTextTranslationJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTextTranslationJobRequest_JobId}}
-var mDescribeTextTranslationJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTextTranslationJobResponse_TextTranslationJobProperties}}
-var mGetParallelDataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetParallelDataRequest_Name}}
-var mGetParallelDataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetParallelDataResponse_ParallelDataProperties, &sGetParallelDataResponse_DataLocation, &sGetParallelDataResponse_AuxiliaryDataLocation, &sGetParallelDataResponse_LatestUpdateAttemptAuxiliaryDataLocation}}
-var mGetTerminologyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTerminologyRequest_Name, &sGetTerminologyRequest_TerminologyDataFormat}}
-var mGetTerminologyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTerminologyResponse_TerminologyProperties, &sGetTerminologyResponse_TerminologyDataLocation, &sGetTerminologyResponse_AuxiliaryDataLocation}}
-var mImportTerminologyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sImportTerminologyRequest_Name, &sImportTerminologyRequest_MergeStrategy, &sImportTerminologyRequest_Description, &sImportTerminologyRequest_TerminologyData, &sImportTerminologyRequest_EncryptionKey, &sImportTerminologyRequest_Tags}}
-var mImportTerminologyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sImportTerminologyResponse_TerminologyProperties, &sImportTerminologyResponse_AuxiliaryDataLocation}}
-var mListLanguagesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLanguagesRequest_DisplayLanguageCode, &sListLanguagesRequest_NextToken, &sListLanguagesRequest_MaxResults}}
-var mListLanguagesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListLanguagesResponse_Languages, &sListLanguagesResponse_DisplayLanguageCode, &sListLanguagesResponse_NextToken}}
-var mListParallelDataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListParallelDataRequest_NextToken, &sListParallelDataRequest_MaxResults}}
-var mListParallelDataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListParallelDataResponse_ParallelDataPropertiesList, &sListParallelDataResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mListTerminologiesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTerminologiesRequest_NextToken, &sListTerminologiesRequest_MaxResults}}
-var mListTerminologiesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTerminologiesResponse_TerminologyPropertiesList, &sListTerminologiesResponse_NextToken}}
-var mListTextTranslationJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTextTranslationJobsRequest_Filter, &sListTextTranslationJobsRequest_NextToken, &sListTextTranslationJobsRequest_MaxResults}}
-var mListTextTranslationJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTextTranslationJobsResponse_TextTranslationJobPropertiesList, &sListTextTranslationJobsResponse_NextToken}}
-var mStartTextTranslationJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartTextTranslationJobRequest_JobName, &sStartTextTranslationJobRequest_InputDataConfig, &sStartTextTranslationJobRequest_OutputDataConfig, &sStartTextTranslationJobRequest_DataAccessRoleArn, &sStartTextTranslationJobRequest_SourceLanguageCode, &sStartTextTranslationJobRequest_TargetLanguageCodes, &sStartTextTranslationJobRequest_TerminologyNames, &sStartTextTranslationJobRequest_ParallelDataNames, &sStartTextTranslationJobRequest_ClientToken, &sStartTextTranslationJobRequest_Settings}, Hash: &hStartTextTranslationJobRequest}
-var mStartTextTranslationJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartTextTranslationJobResponse_JobId, &sStartTextTranslationJobResponse_JobStatus}}
-var mStopTextTranslationJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopTextTranslationJobRequest_JobId}}
-var mStopTextTranslationJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStopTextTranslationJobResponse_JobId, &sStopTextTranslationJobResponse_JobStatus}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mTranslateDocumentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslateDocumentRequest_Document, &sTranslateDocumentRequest_TerminologyNames, &sTranslateDocumentRequest_SourceLanguageCode, &sTranslateDocumentRequest_TargetLanguageCode, &sTranslateDocumentRequest_Settings}}
-var mTranslateDocumentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslateDocumentResponse_TranslatedDocument, &sTranslateDocumentResponse_SourceLanguageCode, &sTranslateDocumentResponse_TargetLanguageCode, &sTranslateDocumentResponse_AppliedTerminologies, &sTranslateDocumentResponse_AppliedSettings}}
-var mTranslateTextRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslateTextRequest_Text, &sTranslateTextRequest_TerminologyNames, &sTranslateTextRequest_SourceLanguageCode, &sTranslateTextRequest_TargetLanguageCode, &sTranslateTextRequest_Settings}}
-var mTranslateTextResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslateTextResponse_TranslatedText, &sTranslateTextResponse_SourceLanguageCode, &sTranslateTextResponse_TargetLanguageCode, &sTranslateTextResponse_AppliedTerminologies, &sTranslateTextResponse_AppliedSettings}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateParallelDataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateParallelDataRequest_Name, &sUpdateParallelDataRequest_Description, &sUpdateParallelDataRequest_ParallelDataConfig, &sUpdateParallelDataRequest_ClientToken}}
-var mUpdateParallelDataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateParallelDataResponse_Name, &sUpdateParallelDataResponse_Status, &sUpdateParallelDataResponse_LatestUpdateAttemptStatus, &sUpdateParallelDataResponse_LatestUpdateAttemptAt}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hDisplayLanguageCode = smithy.MemberHash{Seed: 1, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eDPIW,
+	eqndn,
+	e1Oa7,
+	ezk0H,
+	eP6qg,
+	exMkA,
+	e6Ssz,
+	erQsg,
+	eHrWO,
+	eM9Sf,
+	esPec,
+	e21Sc,
+	eFhhG,
+	eVX1u,
+	eTF9d,
+	ePoEd,
+	ecbwy,
+	edZFM,
+	ed8Ee,
+	ewIeo,
+	e3FOi, eKEYC, e1plE,
+	evxi4, eyeBE,
+	edj65,
+	eeqrx, eYfBy,
+	eINY0,
+	eXhbY, eBycr,
+	erXRE, eNc7w,
+	euBZk,
+	eaKgY,
+	e0L43, eF7Al, eFDbI,
+	eyV7O, e9uS4, em5mZ,
+	eboyV, eBtbj, eSOAI, eijWQ, eg7tr, eLgLx, eAz8x, eKGSq, eBv2k, eMYv3, e2muL,
+	eM8sR, eBFEE, eX2NG,
+	eey8T,
+	e4A8R, eF3Zn, eNPIx,
+	efRzG,
+	eeP2r, e6TWi,
+	egTb9, eA1v4, eoM3N,
+	eXW48,
+	eb6mr, eoHTJ, em5Ms,
+	eaffA,
+	ew1MU, evx6u,
+	erJu9, eKiHn,
+	eKsSt, epcHR,
+	eZR0K, eiqIo,
+	eGwq7, eE9qP, ekBfR, eVt4N,
+	e00Ac,
+	ez9PM,
+	euDlJ, euHLS, ezV1b, ex2aP, eVh94, eVHJ7, eW4Ga, eb8qm,
+	eGwaT, esXJv, eMpoJ,
+	e55VQ,
+	eBHkT, euOSl,
+	esMd3, eD8Ag,
+	eeC8n, eSrIW,
+	ecN1Y,
+	ehAv0,
+	edmBR,
+	ewImz, etKVp,
+	eEW8R,
+	esBLF, eyk3X, e1pz7,
+	emtWf,
+	eKlcT, eYO5y, eXCYB,
+	eJE2W, eImTF, edfl7,
+	eHLVA, eon4C, e2YYX, e70JP,
+	ehZX9, efLyX, ejaEk, e3iqA, eLFB9, eFPiQ, eC5EA, e7uCg, eGjup, eNJfq, eN9cP, eWmk6, eT6ss, evI6W, ebbwL, eAA5t, eZYww, eFvLZ,
+	eEYdk, e5yiX,
+	efbzB, e27ar, e37U3, eNd8g, e8SCm, eO0RN,
+	eI9LV, ePu0o,
+	eL3Ec,
+	eSKtp,
+	exEh6, ev4Pp,
+	evunP, eYgrR,
+	eo8vO,
+	eywKk, edz7I,
+	eLdlk,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	e8ZyI, eLCxW,
+	et002, e4DAX, ek5l1,
+	eBkyZ,
+	eFexI, eR4GY, euLAJ, eHhGn,
+	eoAdm, ed2M5, eSY4j, ebm3p,
+	e2s2y, eP8Qt, eIi4i,
+	eK6iO,
+	emwcn, eKoD7, egwIl, eKGhf, e0bK4, etNqw, eBVVq, eCjyD, eg2Tq, ebVa2, edMaA, eBG5E, edpJX, eBs13, eumLV,
+	ewGtN, eVFal,
+	eOa1d, eNDGz,
+	eikxL, ekM8I,
+	eodr2, eaINN, e9fH4, ei1gk, eL5Ju,
+	evd8C, e1Kzv, eUJwJ, eDgyC, ePJ22, emjMO, e3v7K, eCuTG, el8sF, e902M, ew80M, eW9s3, egAjO, eoKp3, eSGxA, ehU3u,
+	eTjtS, eVkaD,
+	enIVj,
+	erBxz, euCcj,
+	eMPOC, ej1Vo, e7viU,
+	eqdn0, epfUK,
+	eoAh1,
+	ecUv2,
+	ebIvm, elj72, e16Qj, eIxSi,
+	e3mwk,
+	eKmpp, eCSit, en09J,
+	ePpk2, ekaGU, eIEmP, ebxzG,
+	eHJC5, ecYp4, ezDtu, e3YPi, e2LkE, eWuFu, etZGv,
+	e8w7u, expWG, eODvl,
+	eF6sn, e6i61,
+	eQoFY, eEWPn, eo6je,
+	eW6Bz, eukbE,
+	eZPuV, eIGEJ,
+	eXoGA, eLFWG,
+	eUs3s, eWoUN,
+	e69Wj, eWTVQ, e62cr, ejOfK, eXHsa,
+	erisf, eLLiA, eQYLW,
+	erkUd, eCc7p, eZsxC, esF0o,
+	eqpzx, e2Ae9, eYXRa, em5Fv, esi6z, e2NRy, efpjk,
+	eYrRC, eUDjJ, eoQSk,
+	eL3wm, ekjN7, e64SD, el9ud,
+	eziGP, eZwk8, exR0I, epita,
+	ewlpG, eUJpR, e9kGZ,
+	eisqN, etOGO, eHGdW,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	e9kEb, ef78s, eRDMo,
+	epgs6, e3NA2, etx1e,
+	eJfAY, eq4GI, eLThd, evNh6,
+	eycU3, ec0Ht, eWg74,
+	eGLAo, e6SdE, ePlJU, eeL0S, epWa4, eeFH1, eY4wO, eHWYW, e6Krl, eOm3g, eAPEl,
+	eKsSH, eICfO, eXuY9,
+	eju3Q, eULMV,
+	eTTFA, elor2, e8zcr,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	e1zLW, ehCDj, efESF, elcyZ, eVYlX, e17Ay,
+	eR490, exUNq, eRypL, eNrTk, etiLj, e3Vy2,
+	e5eC2, eMn5C, eHnZc, ephS5, ejq1C, eLdjZ,
+	eoko9, eELUB, ey04O, e7z68, eLcLS, eiMye,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eUicD, eTbDq, erKuP, eqYod, eq1r1,
+	e8IKM, eBP9b, eDco1, echxV, eguPl smithy.SchemaExtensions
+
+var iDPIW = n("CreateParallelData")
+var iqndn = n("DeleteParallelData")
+var i1Oa7 = n("DeleteTerminology")
+var izk0H = n("DescribeTextTranslationJob")
+var iP6qg = n("GetParallelData")
+var ixMkA = n("GetTerminology")
+var i6Ssz = n("ImportTerminology")
+var irQsg = n("ListLanguages")
+var iHrWO = n("ListParallelData")
+var iM9Sf = n("ListTagsForResource")
+var isPec = n("ListTerminologies")
+var i21Sc = n("ListTextTranslationJobs")
+var iFhhG = n("StartTextTranslationJob")
+var iVX1u = n("StopTextTranslationJob")
+var iTF9d = n("TagResource")
+var iPoEd = n("TranslateDocument")
+var icbwy = n("TranslateText")
+var idZFM = n("UntagResource")
+var id8Ee = n("UpdateParallelData")
+var iwIeo = n("AWSShineFrontendService_20170701")
+var i3FOi = n("AppliedTerminology")
+var ivxi4 = n("AppliedTerminologyList")
+var idj65 = n("BoundedLengthString")
+var ieqrx = n("Brevity")
+var iINY0 = n("ClientTokenString")
+var iXhbY = n("ConcurrentModificationException")
+var irXRE = n("ConflictException")
+var iuBZk = n("ContentType")
+var iaKgY = n("Description")
+var i0L43 = n("DetectedLanguageLowConfidenceException")
+var iyV7O = n("Directionality")
+var iboyV = n("DisplayLanguageCode")
+var iM8sR = n("Document")
+var iey8T = n("DocumentContent")
+var i4A8R = n("EncryptionKey")
+var ifRzG = n("EncryptionKeyID")
+var ieP2r = n("EncryptionKeyType")
+var igTb9 = n("Formality")
+var iXW48 = n("IamRoleArn")
+var ib6mr = n("InputDataConfig")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var irJu9 = n("InvalidFilterException")
+var iKsSt = n("InvalidParameterValueException")
+var iZR0K = n("InvalidRequestException")
+var iGwq7 = n("JobDetails")
+var i00Ac = n("JobId")
+var iz9PM = n("JobName")
+var iuDlJ = n("JobStatus")
+var iGwaT = n("Language")
+var i55VQ = n("LanguageCodeString")
+var iBHkT = n("LanguageCodeStringList")
+var isMd3 = n("LanguagesList")
+var ieC8n = n("LimitExceededException")
+var icN1Y = n("LocalizedNameString")
+var ihAv0 = n("Long")
+var idmBR = n("MaxResultsInteger")
+var iwImz = n("MergeStrategy")
+var iEW8R = n("NextToken")
+var isBLF = n("OutputDataConfig")
+var imtWf = n("ParallelDataArn")
+var iKlcT = n("ParallelDataConfig")
+var iJE2W = n("ParallelDataDataLocation")
+var iHLVA = n("ParallelDataFormat")
+var ihZX9 = n("ParallelDataProperties")
+var iEYdk = n("ParallelDataPropertiesList")
+var ifbzB = n("ParallelDataStatus")
+var iI9LV = n("Profanity")
+var iL3Ec = n("ResourceArn")
+var iSKtp = n("ResourceName")
+var ixEh6 = n("ResourceNameList")
+var ivunP = n("ResourceNotFoundException")
+var io8vO = n("S3Uri")
+var iywKk = n("ServiceUnavailableException")
+var iLdlk = n("String")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var i8ZyI = n("TargetLanguageCodeStringList")
+var it002 = n("Term")
+var iBkyZ = n("TerminologyArn")
+var iFexI = n("TerminologyData")
+var ioAdm = n("TerminologyDataFormat")
+var i2s2y = n("TerminologyDataLocation")
+var iK6iO = n("TerminologyFile")
+var imwcn = n("TerminologyProperties")
+var iwGtN = n("TerminologyPropertiesList")
+var iOa1d = n("TermList")
+var iikxL = n("TextSizeLimitExceededException")
+var iodr2 = n("TextTranslationJobFilter")
+var ivd8C = n("TextTranslationJobProperties")
+var iTjtS = n("TextTranslationJobPropertiesList")
+var inIVj = n("Timestamp")
+var irBxz = n("TooManyRequestsException")
+var iMPOC = n("TooManyTagsException")
+var iqdn0 = n("TranslatedDocument")
+var ioAh1 = n("TranslatedDocumentContent")
+var icUv2 = n("TranslatedTextString")
+var ibIvm = n("TranslationSettings")
+var i3mwk = n("UnboundedLengthString")
+var iKmpp = n("UnsupportedDisplayLanguageCodeException")
+var iPpk2 = n("UnsupportedLanguagePairException")
+var iHJC5 = n("CreateParallelDataRequest")
+var i8w7u = n("CreateParallelDataResponse")
+var iF6sn = n("DeleteParallelDataRequest")
+var iQoFY = n("DeleteParallelDataResponse")
+var iW6Bz = n("DeleteTerminologyRequest")
+var iZPuV = n("DescribeTextTranslationJobRequest")
+var iXoGA = n("DescribeTextTranslationJobResponse")
+var iUs3s = n("GetParallelDataRequest")
+var i69Wj = n("GetParallelDataResponse")
+var irisf = n("GetTerminologyRequest")
+var irkUd = n("GetTerminologyResponse")
+var iqpzx = n("ImportTerminologyRequest")
+var iYrRC = n("ImportTerminologyResponse")
+var iL3wm = n("ListLanguagesRequest")
+var iziGP = n("ListLanguagesResponse")
+var iwlpG = n("ListParallelDataRequest")
+var iisqN = n("ListParallelDataResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i9kEb = n("ListTerminologiesRequest")
+var ipgs6 = n("ListTerminologiesResponse")
+var iJfAY = n("ListTextTranslationJobsRequest")
+var iycU3 = n("ListTextTranslationJobsResponse")
+var iGLAo = n("StartTextTranslationJobRequest")
+var iKsSH = n("StartTextTranslationJobResponse")
+var iju3Q = n("StopTextTranslationJobRequest")
+var iTTFA = n("StopTextTranslationJobResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var i1zLW = n("TranslateDocumentRequest")
+var iR490 = n("TranslateDocumentResponse")
+var i5eC2 = n("TranslateTextRequest")
+var ioko9 = n("TranslateTextResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iUicD = n("UpdateParallelDataRequest")
+var i8IKM = n("UpdateParallelDataResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var m3FOi = l(&sKEYC, &s1plE)
+var mvxi4 = l(&syeBE)
+var meqrx = l(&sYfBy)
+var mXhbY = l(&sBycr)
+var mrXRE = l(&sNc7w)
+var m0L43 = l(&sF7Al, &sFDbI)
+var myV7O = l(&s9uS4, &sm5mZ)
+var mboyV = lh(&hboyV, &sBtbj, &sSOAI, &sijWQ, &sg7tr, &sLgLx, &sAz8x, &sKGSq, &sBv2k, &sMYv3, &s2muL)
+var mM8sR = l(&sBFEE, &sX2NG)
+var m4A8R = l(&sF3Zn, &sNPIx)
+var meP2r = l(&s6TWi)
+var mgTb9 = l(&sA1v4, &soM3N)
+var mb6mr = l(&soHTJ, &sm5Ms)
+var mw1MU = l(&svx6u)
+var mrJu9 = l(&sKiHn)
+var mKsSt = l(&spcHR)
+var mZR0K = l(&siqIo)
+var mGwq7 = l(&sE9qP, &skBfR, &sVt4N)
+var muDlJ = l(&suHLS, &szV1b, &sx2aP, &sVh94, &sVHJ7, &sW4Ga, &sb8qm)
+var mGwaT = l(&ssXJv, &sMpoJ)
+var mBHkT = l(&suOSl)
+var msMd3 = l(&sD8Ag)
+var meC8n = l(&sSrIW)
+var mwImz = l(&stKVp)
+var msBLF = l(&syk3X, &s1pz7)
+var mKlcT = l(&sYO5y, &sXCYB)
+var mJE2W = l(&sImTF, &sdfl7)
+var mHLVA = l(&son4C, &s2YYX, &s70JP)
+var mhZX9 = lh(&hhZX9, &sfLyX, &sjaEk, &s3iqA, &sLFB9, &sFPiQ, &sC5EA, &s7uCg, &sGjup, &sNJfq, &sN9cP, &sWmk6, &sT6ss, &svI6W, &sbbwL, &sAA5t, &sZYww, &sFvLZ)
+var mEYdk = l(&s5yiX)
+var mfbzB = l(&s27ar, &s37U3, &sNd8g, &s8SCm, &sO0RN)
+var mI9LV = l(&sPu0o)
+var mxEh6 = l(&sv4Pp)
+var mvunP = l(&sYgrR)
+var mywKk = l(&sdz7I)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var m8ZyI = l(&sLCxW)
+var mt002 = l(&s4DAX, &sk5l1)
+var mFexI = l(&sR4GY, &suLAJ, &sHhGn)
+var moAdm = l(&sd2M5, &sSY4j, &sbm3p)
+var m2s2y = l(&sP8Qt, &sIi4i)
+var mmwcn = lh(&hmwcn, &sKoD7, &sgwIl, &sKGhf, &s0bK4, &stNqw, &sBVVq, &sCjyD, &sg2Tq, &sbVa2, &sdMaA, &sBG5E, &sdpJX, &sBs13, &sumLV)
+var mwGtN = l(&sVFal)
+var mOa1d = l(&sNDGz)
+var mikxL = l(&skM8I)
+var modr2 = l(&saINN, &s9fH4, &si1gk, &sL5Ju)
+var mvd8C = lh(&hvd8C, &s1Kzv, &sUJwJ, &sDgyC, &sPJ22, &smjMO, &s3v7K, &sCuTG, &sl8sF, &s902M, &sw80M, &sW9s3, &sgAjO, &soKp3, &sSGxA, &shU3u)
+var mTjtS = l(&sVkaD)
+var mrBxz = l(&suCcj)
+var mMPOC = l(&sj1Vo, &s7viU)
+var mqdn0 = l(&spfUK)
+var mbIvm = l(&slj72, &s16Qj, &sIxSi)
+var mKmpp = l(&sCSit, &sn09J)
+var mPpk2 = l(&skaGU, &sIEmP, &sbxzG)
+var mHJC5 = l(&scYp4, &szDtu, &s3YPi, &s2LkE, &sWuFu, &stZGv)
+var m8w7u = l(&sxpWG, &sODvl)
+var mF6sn = l(&s6i61)
+var mQoFY = l(&sEWPn, &so6je)
+var mW6Bz = l(&sukbE)
+var mZPuV = l(&sIGEJ)
+var mXoGA = l(&sLFWG)
+var mUs3s = l(&sWoUN)
+var m69Wj = l(&sWTVQ, &s62cr, &sjOfK, &sXHsa)
+var mrisf = l(&sLLiA, &sQYLW)
+var mrkUd = l(&sCc7p, &sZsxC, &ssF0o)
+var mqpzx = l(&s2Ae9, &sYXRa, &sm5Fv, &ssi6z, &s2NRy, &sfpjk)
+var mYrRC = l(&sUDjJ, &soQSk)
+var mL3wm = l(&skjN7, &s64SD, &sl9ud)
+var mziGP = l(&sZwk8, &sxR0I, &spita)
+var mwlpG = l(&sUJpR, &s9kGZ)
+var misqN = l(&stOGO, &sHGdW)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var m9kEb = l(&sf78s, &sRDMo)
+var mpgs6 = l(&s3NA2, &stx1e)
+var mJfAY = l(&sq4GI, &sLThd, &svNh6)
+var mycU3 = l(&sc0Ht, &sWg74)
+var mGLAo = lh(&hGLAo, &s6SdE, &sPlJU, &seL0S, &spWa4, &seFH1, &sY4wO, &sHWYW, &s6Krl, &sOm3g, &sAPEl)
+var mKsSH = l(&sICfO, &sXuY9)
+var mju3Q = l(&sULMV)
+var mTTFA = l(&slor2, &s8zcr)
+var mHpCO = l(&sRXzc, &seLaW)
+var m1zLW = l(&shCDj, &sfESF, &slcyZ, &sVYlX, &s17Ay)
+var mR490 = l(&sxUNq, &sRypL, &sNrTk, &stiLj, &s3Vy2)
+var m5eC2 = l(&sMn5C, &sHnZc, &sphS5, &sjq1C, &sLdjZ)
+var moko9 = l(&sELUB, &sy04O, &s7z68, &sLcLS, &siMye)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mUicD = l(&sTbDq, &srKuP, &sqYod, &sq1r1)
+var m8IKM = l(&sBP9b, &sDco1, &schxV, &sguPl)
+
+var hboyV = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	7, 0, 0, 0, 0, 0, 0, 8, 0, 2, 0, 0, 0, 0, 3, 0, 0, 0, 6, 9, 4, 0, 0, 10,
 	0, 0, 0, 0, 0, 1, 5, 0,
 }}
-var hParallelDataProperties = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hhZX9 = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 1, 0, 0, 0, 3, 0, 8, 0, 0, 0, 11, 16, 0, 0, 0, 17, 0, 0, 0, 0, 0, 4, 0,
 	0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 7, 0, 0, 0, 0, 0, 0, 13,
 	0, 9, 0, 6, 0, 5, 2, 0, 14, 0, 0, 10, 0, 0, 0, 0,
 }}
-var hTerminologyProperties = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hmwcn = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	11, 1, 0, 10, 14, 4, 0, 13, 0, 0, 0, 0, 0, 0, 0, 12, 2, 0, 0, 3, 0, 8, 0, 0,
 	6, 0, 7, 0, 0, 0, 5, 9,
 }}
-var hTextTranslationJobProperties = smithy.MemberHash{Seed: 20, Slots: []uint16{
+var hvd8C = smithy.MemberHash{Seed: 20, Slots: []uint16{
 	0, 0, 1, 6, 0, 0, 7, 0, 0, 9, 0, 0, 13, 0, 0, 15, 0, 4, 0, 0, 14, 11, 5, 0,
 	10, 0, 0, 2, 8, 0, 12, 3,
 }}
-var hStartTextTranslationJobRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hGLAo = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 3, 0, 2, 7, 0, 0, 0, 0, 0, 0, 0, 8, 0, 10, 0, 0, 1, 0, 6,
 	0, 0, 0, 9, 0, 0, 4, 5,
 }}
 
-var sCreateParallelData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateParallelData, Type: smithy.ShapeTypeOperation, Ext: &eCreateParallelData})
-var sDeleteParallelData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteParallelData, Type: smithy.ShapeTypeOperation, Ext: &eDeleteParallelData})
-var sDeleteTerminology = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTerminology, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTerminology})
-var sDescribeTextTranslationJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTextTranslationJob, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTextTranslationJob})
-var sGetParallelData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetParallelData, Type: smithy.ShapeTypeOperation, Ext: &eGetParallelData})
-var sGetTerminology = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTerminology, Type: smithy.ShapeTypeOperation, Ext: &eGetTerminology})
-var sImportTerminology = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportTerminology, Type: smithy.ShapeTypeOperation, Ext: &eImportTerminology})
-var sListLanguages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLanguages, Type: smithy.ShapeTypeOperation, Ext: &eListLanguages})
-var sListParallelData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListParallelData, Type: smithy.ShapeTypeOperation, Ext: &eListParallelData})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTerminologies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTerminologies, Type: smithy.ShapeTypeOperation, Ext: &eListTerminologies})
-var sListTextTranslationJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTextTranslationJobs, Type: smithy.ShapeTypeOperation, Ext: &eListTextTranslationJobs})
-var sStartTextTranslationJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTextTranslationJob, Type: smithy.ShapeTypeOperation, Ext: &eStartTextTranslationJob})
-var sStopTextTranslationJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopTextTranslationJob, Type: smithy.ShapeTypeOperation, Ext: &eStopTextTranslationJob})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sTranslateDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslateDocument, Type: smithy.ShapeTypeOperation, Ext: &eTranslateDocument})
-var sTranslateText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslateText, Type: smithy.ShapeTypeOperation, Ext: &eTranslateText})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateParallelData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateParallelData, Type: smithy.ShapeTypeOperation, Ext: &eUpdateParallelData})
-var s_AWSShineFrontendService_20170701 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSShineFrontendService_20170701, Type: smithy.ShapeTypeService, Ext: &e_AWSShineFrontendService_20170701})
-var sAppliedTerminology = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppliedTerminology, Members: &mAppliedTerminology, Type: smithy.ShapeTypeStructure, Ext: &eAppliedTerminology})
-var sAppliedTerminology_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eAppliedTerminology_Name})
-var sAppliedTerminology_Terms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Terms", ID: &i_TermList, Members: &m_TermList, Type: smithy.ShapeTypeList, Ext: &eAppliedTerminology_Terms})
-var s_AppliedTerminologyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppliedTerminologyList, Members: &m_AppliedTerminologyList, Type: smithy.ShapeTypeList, Ext: &e_AppliedTerminologyList})
-var s_AppliedTerminologyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAppliedTerminology, Members: &mAppliedTerminology, Type: smithy.ShapeTypeStructure, Ext: &e_AppliedTerminologyList_member})
-var s_BoundedLengthString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &e_BoundedLengthString})
-var sBrevity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBrevity, Members: &mBrevity, Type: smithy.ShapeTypeEnum, Ext: &eBrevity})
-var sBrevity_ON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBrevity_ON})
-var s_ClientTokenString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientTokenString, Type: smithy.ShapeTypeString, Ext: &e_ClientTokenString})
-var sConcurrentModificationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConcurrentModificationException, Members: &mConcurrentModificationException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eConcurrentModificationException})
-var sConcurrentModificationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConcurrentModificationException_Message})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContentType, Type: smithy.ShapeTypeString, Ext: &e_ContentType})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var sDetectedLanguageLowConfidenceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetectedLanguageLowConfidenceException, Members: &mDetectedLanguageLowConfidenceException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDetectedLanguageLowConfidenceException})
-var sDetectedLanguageLowConfidenceException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDetectedLanguageLowConfidenceException_Message})
-var sDetectedLanguageLowConfidenceException_DetectedLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetectedLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eDetectedLanguageLowConfidenceException_DetectedLanguageCode})
-var sDirectionality = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectionality, Members: &mDirectionality, Type: smithy.ShapeTypeEnum, Ext: &eDirectionality})
-var sDirectionality_UNI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectionality_UNI})
-var sDirectionality_MULTI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectionality_MULTI})
-var sDisplayLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisplayLanguageCode, Members: &mDisplayLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eDisplayLanguageCode})
-var sDisplayLanguageCode_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisplayLanguageCode_DE})
-var sDisplayLanguageCode_EN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisplayLanguageCode_EN})
-var sDisplayLanguageCode_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisplayLanguageCode_ES})
-var sDisplayLanguageCode_FR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisplayLanguageCode_FR})
-var sDisplayLanguageCode_IT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisplayLanguageCode_IT})
-var sDisplayLanguageCode_JA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisplayLanguageCode_JA})
-var sDisplayLanguageCode_KO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisplayLanguageCode_KO})
-var sDisplayLanguageCode_PT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisplayLanguageCode_PT})
-var sDisplayLanguageCode_ZH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisplayLanguageCode_ZH})
-var sDisplayLanguageCode_ZH_TW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_TW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisplayLanguageCode_ZH_TW})
-var sDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocument, Members: &mDocument, Type: smithy.ShapeTypeStructure, Ext: &eDocument})
-var sDocument_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_DocumentContent, Traits: &t2, Type: smithy.ShapeTypeBlob, Ext: &eDocument_Content})
-var sDocument_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_ContentType, Type: smithy.ShapeTypeString, Ext: &eDocument_ContentType})
-var s_DocumentContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DocumentContent, Traits: &t3, Type: smithy.ShapeTypeBlob, Ext: &e_DocumentContent})
-var sEncryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionKey, Members: &mEncryptionKey, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionKey})
-var sEncryptionKey_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iEncryptionKeyType, Members: &mEncryptionKeyType, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionKey_Type})
-var sEncryptionKey_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_EncryptionKeyID, Type: smithy.ShapeTypeString, Ext: &eEncryptionKey_Id})
-var s_EncryptionKeyID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionKeyID, Type: smithy.ShapeTypeString, Ext: &e_EncryptionKeyID})
-var sEncryptionKeyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionKeyType, Members: &mEncryptionKeyType, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionKeyType})
-var sEncryptionKeyType_KMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionKeyType_KMS})
-var sFormality = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormality, Members: &mFormality, Type: smithy.ShapeTypeEnum, Ext: &eFormality})
-var sFormality_FORMAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FORMAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormality_FORMAL})
-var sFormality_INFORMAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFORMAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormality_INFORMAL})
-var s_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArn})
-var sInputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputDataConfig, Members: &mInputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eInputDataConfig})
-var sInputDataConfig_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eInputDataConfig_S3Uri})
-var sInputDataConfig_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_ContentType, Type: smithy.ShapeTypeString, Ext: &eInputDataConfig_ContentType})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sInvalidFilterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidFilterException, Members: &mInvalidFilterException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidFilterException})
-var sInvalidFilterException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidFilterException_Message})
-var sInvalidParameterValueException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterValueException, Members: &mInvalidParameterValueException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterValueException})
-var sInvalidParameterValueException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterValueException_Message})
-var sInvalidRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidRequestException, Members: &mInvalidRequestException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidRequestException})
-var sInvalidRequestException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_Message})
-var sJobDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobDetails, Members: &mJobDetails, Type: smithy.ShapeTypeStructure, Ext: &eJobDetails})
-var sJobDetails_TranslatedDocumentsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranslatedDocumentsCount", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eJobDetails_TranslatedDocumentsCount})
-var sJobDetails_DocumentsWithErrorsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentsWithErrorsCount", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eJobDetails_DocumentsWithErrorsCount})
-var sJobDetails_InputDocumentsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDocumentsCount", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eJobDetails_InputDocumentsCount})
-var s_JobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &e_JobId})
-var s_JobName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &e_JobName})
-var sJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eJobStatus})
-var sJobStatus_SUBMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_SUBMITTED})
-var sJobStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_IN_PROGRESS})
-var sJobStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_COMPLETED})
-var sJobStatus_COMPLETED_WITH_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED_WITH_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_COMPLETED_WITH_ERROR})
-var sJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_FAILED})
-var sJobStatus_STOP_REQUESTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOP_REQUESTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_STOP_REQUESTED})
-var sJobStatus_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_STOPPED})
-var sLanguage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLanguage, Members: &mLanguage, Type: smithy.ShapeTypeStructure, Ext: &eLanguage})
-var sLanguage_LanguageName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageName", ID: &i_LocalizedNameString, Type: smithy.ShapeTypeString, Ext: &eLanguage_LanguageName})
-var sLanguage_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eLanguage_LanguageCode})
-var s_LanguageCodeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &e_LanguageCodeString})
-var s_LanguageCodeStringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LanguageCodeStringList, Members: &m_LanguageCodeStringList, Type: smithy.ShapeTypeList, Ext: &e_LanguageCodeStringList})
-var s_LanguageCodeStringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &e_LanguageCodeStringList_member})
-var s_LanguagesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LanguagesList, Members: &m_LanguagesList, Type: smithy.ShapeTypeList, Ext: &e_LanguagesList})
-var s_LanguagesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLanguage, Members: &mLanguage, Type: smithy.ShapeTypeStructure, Ext: &e_LanguagesList_member})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
-var s_LocalizedNameString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocalizedNameString, Type: smithy.ShapeTypeString, Ext: &e_LocalizedNameString})
-var s_Long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &e_Long})
-var s_MaxResultsInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResultsInteger, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResultsInteger})
-var sMergeStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMergeStrategy, Members: &mMergeStrategy, Type: smithy.ShapeTypeEnum, Ext: &eMergeStrategy})
-var sMergeStrategy_OVERWRITE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OVERWRITE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMergeStrategy_OVERWRITE})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sOutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputDataConfig, Members: &mOutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eOutputDataConfig})
-var sOutputDataConfig_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eOutputDataConfig_S3Uri})
-var sOutputDataConfig_EncryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionKey", ID: &iEncryptionKey, Members: &mEncryptionKey, Type: smithy.ShapeTypeStructure, Ext: &eOutputDataConfig_EncryptionKey})
-var s_ParallelDataArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParallelDataArn, Type: smithy.ShapeTypeString, Ext: &e_ParallelDataArn})
-var sParallelDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParallelDataConfig, Members: &mParallelDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eParallelDataConfig})
-var sParallelDataConfig_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eParallelDataConfig_S3Uri})
-var sParallelDataConfig_Format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Format", ID: &iParallelDataFormat, Members: &mParallelDataFormat, Type: smithy.ShapeTypeEnum, Ext: &eParallelDataConfig_Format})
-var sParallelDataDataLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParallelDataDataLocation, Members: &mParallelDataDataLocation, Type: smithy.ShapeTypeStructure, Ext: &eParallelDataDataLocation})
-var sParallelDataDataLocation_RepositoryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RepositoryType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eParallelDataDataLocation_RepositoryType})
-var sParallelDataDataLocation_Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Location", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eParallelDataDataLocation_Location})
-var sParallelDataFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParallelDataFormat, Members: &mParallelDataFormat, Type: smithy.ShapeTypeEnum, Ext: &eParallelDataFormat})
-var sParallelDataFormat_TSV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TSV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParallelDataFormat_TSV})
-var sParallelDataFormat_CSV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CSV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParallelDataFormat_CSV})
-var sParallelDataFormat_TMX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TMX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParallelDataFormat_TMX})
-var sParallelDataProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParallelDataProperties, Members: &mParallelDataProperties, Type: smithy.ShapeTypeStructure, Ext: &eParallelDataProperties})
-var sParallelDataProperties_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eParallelDataProperties_Name})
-var sParallelDataProperties_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ParallelDataArn, Type: smithy.ShapeTypeString, Ext: &eParallelDataProperties_Arn})
-var sParallelDataProperties_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eParallelDataProperties_Description})
-var sParallelDataProperties_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iParallelDataStatus, Members: &mParallelDataStatus, Type: smithy.ShapeTypeEnum, Ext: &eParallelDataProperties_Status})
-var sParallelDataProperties_SourceLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eParallelDataProperties_SourceLanguageCode})
-var sParallelDataProperties_TargetLanguageCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetLanguageCodes", ID: &i_LanguageCodeStringList, Members: &m_LanguageCodeStringList, Type: smithy.ShapeTypeList, Ext: &eParallelDataProperties_TargetLanguageCodes})
-var sParallelDataProperties_ParallelDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParallelDataConfig", ID: &iParallelDataConfig, Members: &mParallelDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eParallelDataProperties_ParallelDataConfig})
-var sParallelDataProperties_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_UnboundedLengthString, Type: smithy.ShapeTypeString, Ext: &eParallelDataProperties_Message})
-var sParallelDataProperties_ImportedDataSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportedDataSize", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eParallelDataProperties_ImportedDataSize})
-var sParallelDataProperties_ImportedRecordCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportedRecordCount", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eParallelDataProperties_ImportedRecordCount})
-var sParallelDataProperties_FailedRecordCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedRecordCount", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eParallelDataProperties_FailedRecordCount})
-var sParallelDataProperties_SkippedRecordCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SkippedRecordCount", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eParallelDataProperties_SkippedRecordCount})
-var sParallelDataProperties_EncryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionKey", ID: &iEncryptionKey, Members: &mEncryptionKey, Type: smithy.ShapeTypeStructure, Ext: &eParallelDataProperties_EncryptionKey})
-var sParallelDataProperties_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eParallelDataProperties_CreatedAt})
-var sParallelDataProperties_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eParallelDataProperties_LastUpdatedAt})
-var sParallelDataProperties_LatestUpdateAttemptStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestUpdateAttemptStatus", ID: &iParallelDataStatus, Members: &mParallelDataStatus, Type: smithy.ShapeTypeEnum, Ext: &eParallelDataProperties_LatestUpdateAttemptStatus})
-var sParallelDataProperties_LatestUpdateAttemptAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestUpdateAttemptAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eParallelDataProperties_LatestUpdateAttemptAt})
-var s_ParallelDataPropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParallelDataPropertiesList, Members: &m_ParallelDataPropertiesList, Type: smithy.ShapeTypeList, Ext: &e_ParallelDataPropertiesList})
-var s_ParallelDataPropertiesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iParallelDataProperties, Members: &mParallelDataProperties, Type: smithy.ShapeTypeStructure, Ext: &e_ParallelDataPropertiesList_member})
-var sParallelDataStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParallelDataStatus, Members: &mParallelDataStatus, Type: smithy.ShapeTypeEnum, Ext: &eParallelDataStatus})
-var sParallelDataStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParallelDataStatus_CREATING})
-var sParallelDataStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParallelDataStatus_UPDATING})
-var sParallelDataStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParallelDataStatus_ACTIVE})
-var sParallelDataStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParallelDataStatus_DELETING})
-var sParallelDataStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParallelDataStatus_FAILED})
-var sProfanity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProfanity, Members: &mProfanity, Type: smithy.ShapeTypeEnum, Ext: &eProfanity})
-var sProfanity_MASK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MASK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProfanity_MASK})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var s_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceName})
-var s_ResourceNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceNameList, Members: &m_ResourceNameList, Type: smithy.ShapeTypeList, Ext: &e_ResourceNameList})
-var s_ResourceNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceNameList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &e_S3Uri})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_Message})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TargetLanguageCodeStringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetLanguageCodeStringList, Members: &m_TargetLanguageCodeStringList, Type: smithy.ShapeTypeList, Ext: &e_TargetLanguageCodeStringList})
-var s_TargetLanguageCodeStringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &e_TargetLanguageCodeStringList_member})
-var sTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerm, Members: &mTerm, Type: smithy.ShapeTypeStructure, Ext: &eTerm})
-var sTerm_SourceText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceText", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTerm_SourceText})
-var sTerm_TargetText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetText", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTerm_TargetText})
-var s_TerminologyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TerminologyArn, Type: smithy.ShapeTypeString, Ext: &e_TerminologyArn})
-var sTerminologyData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminologyData, Members: &mTerminologyData, Type: smithy.ShapeTypeStructure, Ext: &eTerminologyData})
-var sTerminologyData_File = smithy.NewStaticSchema(smithy.StaticSchema{Member: "File", ID: &i_TerminologyFile, Traits: &t2, Type: smithy.ShapeTypeBlob, Ext: &eTerminologyData_File})
-var sTerminologyData_Format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Format", ID: &iTerminologyDataFormat, Members: &mTerminologyDataFormat, Type: smithy.ShapeTypeEnum, Ext: &eTerminologyData_Format})
-var sTerminologyData_Directionality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Directionality", ID: &iDirectionality, Members: &mDirectionality, Type: smithy.ShapeTypeEnum, Ext: &eTerminologyData_Directionality})
-var sTerminologyDataFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminologyDataFormat, Members: &mTerminologyDataFormat, Type: smithy.ShapeTypeEnum, Ext: &eTerminologyDataFormat})
-var sTerminologyDataFormat_CSV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CSV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTerminologyDataFormat_CSV})
-var sTerminologyDataFormat_TMX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TMX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTerminologyDataFormat_TMX})
-var sTerminologyDataFormat_TSV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TSV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTerminologyDataFormat_TSV})
-var sTerminologyDataLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminologyDataLocation, Members: &mTerminologyDataLocation, Type: smithy.ShapeTypeStructure, Ext: &eTerminologyDataLocation})
-var sTerminologyDataLocation_RepositoryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RepositoryType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTerminologyDataLocation_RepositoryType})
-var sTerminologyDataLocation_Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Location", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTerminologyDataLocation_Location})
-var s_TerminologyFile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TerminologyFile, Traits: &t3, Type: smithy.ShapeTypeBlob, Ext: &e_TerminologyFile})
-var sTerminologyProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminologyProperties, Members: &mTerminologyProperties, Type: smithy.ShapeTypeStructure, Ext: &eTerminologyProperties})
-var sTerminologyProperties_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eTerminologyProperties_Name})
-var sTerminologyProperties_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eTerminologyProperties_Description})
-var sTerminologyProperties_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_TerminologyArn, Type: smithy.ShapeTypeString, Ext: &eTerminologyProperties_Arn})
-var sTerminologyProperties_SourceLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eTerminologyProperties_SourceLanguageCode})
-var sTerminologyProperties_TargetLanguageCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetLanguageCodes", ID: &i_LanguageCodeStringList, Members: &m_LanguageCodeStringList, Type: smithy.ShapeTypeList, Ext: &eTerminologyProperties_TargetLanguageCodes})
-var sTerminologyProperties_EncryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionKey", ID: &iEncryptionKey, Members: &mEncryptionKey, Type: smithy.ShapeTypeStructure, Ext: &eTerminologyProperties_EncryptionKey})
-var sTerminologyProperties_SizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeBytes", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eTerminologyProperties_SizeBytes})
-var sTerminologyProperties_TermCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TermCount", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eTerminologyProperties_TermCount})
-var sTerminologyProperties_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTerminologyProperties_CreatedAt})
-var sTerminologyProperties_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTerminologyProperties_LastUpdatedAt})
-var sTerminologyProperties_Directionality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Directionality", ID: &iDirectionality, Members: &mDirectionality, Type: smithy.ShapeTypeEnum, Ext: &eTerminologyProperties_Directionality})
-var sTerminologyProperties_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_UnboundedLengthString, Type: smithy.ShapeTypeString, Ext: &eTerminologyProperties_Message})
-var sTerminologyProperties_SkippedTermCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SkippedTermCount", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eTerminologyProperties_SkippedTermCount})
-var sTerminologyProperties_Format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Format", ID: &iTerminologyDataFormat, Members: &mTerminologyDataFormat, Type: smithy.ShapeTypeEnum, Ext: &eTerminologyProperties_Format})
-var s_TerminologyPropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TerminologyPropertiesList, Members: &m_TerminologyPropertiesList, Type: smithy.ShapeTypeList, Ext: &e_TerminologyPropertiesList})
-var s_TerminologyPropertiesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTerminologyProperties, Members: &mTerminologyProperties, Type: smithy.ShapeTypeStructure, Ext: &e_TerminologyPropertiesList_member})
-var s_TermList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TermList, Members: &m_TermList, Type: smithy.ShapeTypeList, Ext: &e_TermList})
-var s_TermList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTerm, Members: &mTerm, Type: smithy.ShapeTypeStructure, Ext: &e_TermList_member})
-var sTextSizeLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextSizeLimitExceededException, Members: &mTextSizeLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eTextSizeLimitExceededException})
-var sTextSizeLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTextSizeLimitExceededException_Message})
-var sTextTranslationJobFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextTranslationJobFilter, Members: &mTextTranslationJobFilter, Type: smithy.ShapeTypeStructure, Ext: &eTextTranslationJobFilter})
-var sTextTranslationJobFilter_JobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobName", ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &eTextTranslationJobFilter_JobName})
-var sTextTranslationJobFilter_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eTextTranslationJobFilter_JobStatus})
-var sTextTranslationJobFilter_SubmittedBeforeTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmittedBeforeTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTextTranslationJobFilter_SubmittedBeforeTime})
-var sTextTranslationJobFilter_SubmittedAfterTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmittedAfterTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTextTranslationJobFilter_SubmittedAfterTime})
-var sTextTranslationJobProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextTranslationJobProperties, Members: &mTextTranslationJobProperties, Type: smithy.ShapeTypeStructure, Ext: &eTextTranslationJobProperties})
-var sTextTranslationJobProperties_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eTextTranslationJobProperties_JobId})
-var sTextTranslationJobProperties_JobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobName", ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &eTextTranslationJobProperties_JobName})
-var sTextTranslationJobProperties_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eTextTranslationJobProperties_JobStatus})
-var sTextTranslationJobProperties_JobDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobDetails", ID: &iJobDetails, Members: &mJobDetails, Type: smithy.ShapeTypeStructure, Ext: &eTextTranslationJobProperties_JobDetails})
-var sTextTranslationJobProperties_SourceLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eTextTranslationJobProperties_SourceLanguageCode})
-var sTextTranslationJobProperties_TargetLanguageCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetLanguageCodes", ID: &i_TargetLanguageCodeStringList, Members: &m_TargetLanguageCodeStringList, Type: smithy.ShapeTypeList, Ext: &eTextTranslationJobProperties_TargetLanguageCodes})
-var sTextTranslationJobProperties_TerminologyNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminologyNames", ID: &i_ResourceNameList, Members: &m_ResourceNameList, Type: smithy.ShapeTypeList, Ext: &eTextTranslationJobProperties_TerminologyNames})
-var sTextTranslationJobProperties_ParallelDataNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParallelDataNames", ID: &i_ResourceNameList, Members: &m_ResourceNameList, Type: smithy.ShapeTypeList, Ext: &eTextTranslationJobProperties_ParallelDataNames})
-var sTextTranslationJobProperties_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_UnboundedLengthString, Type: smithy.ShapeTypeString, Ext: &eTextTranslationJobProperties_Message})
-var sTextTranslationJobProperties_SubmittedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmittedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTextTranslationJobProperties_SubmittedTime})
-var sTextTranslationJobProperties_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTextTranslationJobProperties_EndTime})
-var sTextTranslationJobProperties_InputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDataConfig", ID: &iInputDataConfig, Members: &mInputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eTextTranslationJobProperties_InputDataConfig})
-var sTextTranslationJobProperties_OutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputDataConfig", ID: &iOutputDataConfig, Members: &mOutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eTextTranslationJobProperties_OutputDataConfig})
-var sTextTranslationJobProperties_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eTextTranslationJobProperties_DataAccessRoleArn})
-var sTextTranslationJobProperties_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iTranslationSettings, Members: &mTranslationSettings, Type: smithy.ShapeTypeStructure, Ext: &eTextTranslationJobProperties_Settings})
-var s_TextTranslationJobPropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TextTranslationJobPropertiesList, Members: &m_TextTranslationJobPropertiesList, Type: smithy.ShapeTypeList, Ext: &e_TextTranslationJobPropertiesList})
-var s_TextTranslationJobPropertiesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTextTranslationJobProperties, Members: &mTextTranslationJobProperties, Type: smithy.ShapeTypeStructure, Ext: &e_TextTranslationJobPropertiesList_member})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTooManyRequestsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyRequestsException, Members: &mTooManyRequestsException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eTooManyRequestsException})
-var sTooManyRequestsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_Message})
-var sTooManyTagsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyTagsException, Members: &mTooManyTagsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eTooManyTagsException})
-var sTooManyTagsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsException_message})
-var sTooManyTagsException_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsException_ResourceArn})
-var sTranslatedDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslatedDocument, Members: &mTranslatedDocument, Type: smithy.ShapeTypeStructure, Ext: &eTranslatedDocument})
-var sTranslatedDocument_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_TranslatedDocumentContent, Traits: &t2, Type: smithy.ShapeTypeBlob, Ext: &eTranslatedDocument_Content})
-var s_TranslatedDocumentContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TranslatedDocumentContent, Traits: &t3, Type: smithy.ShapeTypeBlob, Ext: &e_TranslatedDocumentContent})
-var s_TranslatedTextString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TranslatedTextString, Type: smithy.ShapeTypeString, Ext: &e_TranslatedTextString})
-var sTranslationSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslationSettings, Members: &mTranslationSettings, Type: smithy.ShapeTypeStructure, Ext: &eTranslationSettings})
-var sTranslationSettings_Formality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Formality", ID: &iFormality, Members: &mFormality, Type: smithy.ShapeTypeEnum, Ext: &eTranslationSettings_Formality})
-var sTranslationSettings_Profanity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Profanity", ID: &iProfanity, Members: &mProfanity, Type: smithy.ShapeTypeEnum, Ext: &eTranslationSettings_Profanity})
-var sTranslationSettings_Brevity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Brevity", ID: &iBrevity, Members: &mBrevity, Type: smithy.ShapeTypeEnum, Ext: &eTranslationSettings_Brevity})
-var s_UnboundedLengthString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UnboundedLengthString, Type: smithy.ShapeTypeString, Ext: &e_UnboundedLengthString})
-var sUnsupportedDisplayLanguageCodeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedDisplayLanguageCodeException, Members: &mUnsupportedDisplayLanguageCodeException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedDisplayLanguageCodeException})
-var sUnsupportedDisplayLanguageCodeException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUnsupportedDisplayLanguageCodeException_Message})
-var sUnsupportedDisplayLanguageCodeException_DisplayLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eUnsupportedDisplayLanguageCodeException_DisplayLanguageCode})
-var sUnsupportedLanguagePairException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedLanguagePairException, Members: &mUnsupportedLanguagePairException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedLanguagePairException})
-var sUnsupportedLanguagePairException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUnsupportedLanguagePairException_Message})
-var sUnsupportedLanguagePairException_SourceLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eUnsupportedLanguagePairException_SourceLanguageCode})
-var sUnsupportedLanguagePairException_TargetLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eUnsupportedLanguagePairException_TargetLanguageCode})
-var sCreateParallelDataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateParallelDataRequest, Members: &mCreateParallelDataRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateParallelDataRequest})
-var sCreateParallelDataRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateParallelDataRequest_Name})
-var sCreateParallelDataRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateParallelDataRequest_Description})
-var sCreateParallelDataRequest_ParallelDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParallelDataConfig", ID: &iParallelDataConfig, Members: &mParallelDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateParallelDataRequest_ParallelDataConfig})
-var sCreateParallelDataRequest_EncryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionKey", ID: &iEncryptionKey, Members: &mEncryptionKey, Type: smithy.ShapeTypeStructure, Ext: &eCreateParallelDataRequest_EncryptionKey})
-var sCreateParallelDataRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientTokenString, Type: smithy.ShapeTypeString, Ext: &eCreateParallelDataRequest_ClientToken})
-var sCreateParallelDataRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateParallelDataRequest_Tags})
-var sCreateParallelDataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateParallelDataResponse, Members: &mCreateParallelDataResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateParallelDataResponse})
-var sCreateParallelDataResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateParallelDataResponse_Name})
-var sCreateParallelDataResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iParallelDataStatus, Members: &mParallelDataStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateParallelDataResponse_Status})
-var sDeleteParallelDataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteParallelDataRequest, Members: &mDeleteParallelDataRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteParallelDataRequest})
-var sDeleteParallelDataRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeleteParallelDataRequest_Name})
-var sDeleteParallelDataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteParallelDataResponse, Members: &mDeleteParallelDataResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteParallelDataResponse})
-var sDeleteParallelDataResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeleteParallelDataResponse_Name})
-var sDeleteParallelDataResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iParallelDataStatus, Members: &mParallelDataStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteParallelDataResponse_Status})
-var sDeleteTerminologyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTerminologyRequest, Members: &mDeleteTerminologyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTerminologyRequest})
-var sDeleteTerminologyRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeleteTerminologyRequest_Name})
-var sDescribeTextTranslationJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTextTranslationJobRequest, Members: &mDescribeTextTranslationJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTextTranslationJobRequest})
-var sDescribeTextTranslationJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eDescribeTextTranslationJobRequest_JobId})
-var sDescribeTextTranslationJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTextTranslationJobResponse, Members: &mDescribeTextTranslationJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTextTranslationJobResponse})
-var sDescribeTextTranslationJobResponse_TextTranslationJobProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextTranslationJobProperties", ID: &iTextTranslationJobProperties, Members: &mTextTranslationJobProperties, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTextTranslationJobResponse_TextTranslationJobProperties})
-var sGetParallelDataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetParallelDataRequest, Members: &mGetParallelDataRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetParallelDataRequest})
-var sGetParallelDataRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetParallelDataRequest_Name})
-var sGetParallelDataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetParallelDataResponse, Members: &mGetParallelDataResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetParallelDataResponse})
-var sGetParallelDataResponse_ParallelDataProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParallelDataProperties", ID: &iParallelDataProperties, Members: &mParallelDataProperties, Type: smithy.ShapeTypeStructure, Ext: &eGetParallelDataResponse_ParallelDataProperties})
-var sGetParallelDataResponse_DataLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataLocation", ID: &iParallelDataDataLocation, Members: &mParallelDataDataLocation, Type: smithy.ShapeTypeStructure, Ext: &eGetParallelDataResponse_DataLocation})
-var sGetParallelDataResponse_AuxiliaryDataLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuxiliaryDataLocation", ID: &iParallelDataDataLocation, Members: &mParallelDataDataLocation, Type: smithy.ShapeTypeStructure, Ext: &eGetParallelDataResponse_AuxiliaryDataLocation})
-var sGetParallelDataResponse_LatestUpdateAttemptAuxiliaryDataLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestUpdateAttemptAuxiliaryDataLocation", ID: &iParallelDataDataLocation, Members: &mParallelDataDataLocation, Type: smithy.ShapeTypeStructure, Ext: &eGetParallelDataResponse_LatestUpdateAttemptAuxiliaryDataLocation})
-var sGetTerminologyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTerminologyRequest, Members: &mGetTerminologyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTerminologyRequest})
-var sGetTerminologyRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetTerminologyRequest_Name})
-var sGetTerminologyRequest_TerminologyDataFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminologyDataFormat", ID: &iTerminologyDataFormat, Members: &mTerminologyDataFormat, Type: smithy.ShapeTypeEnum, Ext: &eGetTerminologyRequest_TerminologyDataFormat})
-var sGetTerminologyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTerminologyResponse, Members: &mGetTerminologyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTerminologyResponse})
-var sGetTerminologyResponse_TerminologyProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminologyProperties", ID: &iTerminologyProperties, Members: &mTerminologyProperties, Type: smithy.ShapeTypeStructure, Ext: &eGetTerminologyResponse_TerminologyProperties})
-var sGetTerminologyResponse_TerminologyDataLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminologyDataLocation", ID: &iTerminologyDataLocation, Members: &mTerminologyDataLocation, Type: smithy.ShapeTypeStructure, Ext: &eGetTerminologyResponse_TerminologyDataLocation})
-var sGetTerminologyResponse_AuxiliaryDataLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuxiliaryDataLocation", ID: &iTerminologyDataLocation, Members: &mTerminologyDataLocation, Type: smithy.ShapeTypeStructure, Ext: &eGetTerminologyResponse_AuxiliaryDataLocation})
-var sImportTerminologyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportTerminologyRequest, Members: &mImportTerminologyRequest, Type: smithy.ShapeTypeStructure, Ext: &eImportTerminologyRequest})
-var sImportTerminologyRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eImportTerminologyRequest_Name})
-var sImportTerminologyRequest_MergeStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MergeStrategy", ID: &iMergeStrategy, Members: &mMergeStrategy, Type: smithy.ShapeTypeEnum, Ext: &eImportTerminologyRequest_MergeStrategy})
-var sImportTerminologyRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eImportTerminologyRequest_Description})
-var sImportTerminologyRequest_TerminologyData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminologyData", ID: &iTerminologyData, Members: &mTerminologyData, Type: smithy.ShapeTypeStructure, Ext: &eImportTerminologyRequest_TerminologyData})
-var sImportTerminologyRequest_EncryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionKey", ID: &iEncryptionKey, Members: &mEncryptionKey, Type: smithy.ShapeTypeStructure, Ext: &eImportTerminologyRequest_EncryptionKey})
-var sImportTerminologyRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eImportTerminologyRequest_Tags})
-var sImportTerminologyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportTerminologyResponse, Members: &mImportTerminologyResponse, Type: smithy.ShapeTypeStructure, Ext: &eImportTerminologyResponse})
-var sImportTerminologyResponse_TerminologyProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminologyProperties", ID: &iTerminologyProperties, Members: &mTerminologyProperties, Type: smithy.ShapeTypeStructure, Ext: &eImportTerminologyResponse_TerminologyProperties})
-var sImportTerminologyResponse_AuxiliaryDataLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuxiliaryDataLocation", ID: &iTerminologyDataLocation, Members: &mTerminologyDataLocation, Type: smithy.ShapeTypeStructure, Ext: &eImportTerminologyResponse_AuxiliaryDataLocation})
-var sListLanguagesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLanguagesRequest, Members: &mListLanguagesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLanguagesRequest})
-var sListLanguagesRequest_DisplayLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayLanguageCode", ID: &iDisplayLanguageCode, Members: &mDisplayLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eListLanguagesRequest_DisplayLanguageCode})
-var sListLanguagesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLanguagesRequest_NextToken})
-var sListLanguagesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResultsInteger, Type: smithy.ShapeTypeInteger, Ext: &eListLanguagesRequest_MaxResults})
-var sListLanguagesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLanguagesResponse, Members: &mListLanguagesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListLanguagesResponse})
-var sListLanguagesResponse_Languages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Languages", ID: &i_LanguagesList, Members: &m_LanguagesList, Type: smithy.ShapeTypeList, Ext: &eListLanguagesResponse_Languages})
-var sListLanguagesResponse_DisplayLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayLanguageCode", ID: &iDisplayLanguageCode, Members: &mDisplayLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eListLanguagesResponse_DisplayLanguageCode})
-var sListLanguagesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLanguagesResponse_NextToken})
-var sListParallelDataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListParallelDataRequest, Members: &mListParallelDataRequest, Type: smithy.ShapeTypeStructure, Ext: &eListParallelDataRequest})
-var sListParallelDataRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListParallelDataRequest_NextToken})
-var sListParallelDataRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResultsInteger, Type: smithy.ShapeTypeInteger, Ext: &eListParallelDataRequest_MaxResults})
-var sListParallelDataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListParallelDataResponse, Members: &mListParallelDataResponse, Type: smithy.ShapeTypeStructure, Ext: &eListParallelDataResponse})
-var sListParallelDataResponse_ParallelDataPropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParallelDataPropertiesList", ID: &i_ParallelDataPropertiesList, Members: &m_ParallelDataPropertiesList, Type: smithy.ShapeTypeList, Ext: &eListParallelDataResponse_ParallelDataPropertiesList})
-var sListParallelDataResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListParallelDataResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sListTerminologiesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTerminologiesRequest, Members: &mListTerminologiesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTerminologiesRequest})
-var sListTerminologiesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTerminologiesRequest_NextToken})
-var sListTerminologiesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResultsInteger, Type: smithy.ShapeTypeInteger, Ext: &eListTerminologiesRequest_MaxResults})
-var sListTerminologiesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTerminologiesResponse, Members: &mListTerminologiesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTerminologiesResponse})
-var sListTerminologiesResponse_TerminologyPropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminologyPropertiesList", ID: &i_TerminologyPropertiesList, Members: &m_TerminologyPropertiesList, Type: smithy.ShapeTypeList, Ext: &eListTerminologiesResponse_TerminologyPropertiesList})
-var sListTerminologiesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTerminologiesResponse_NextToken})
-var sListTextTranslationJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTextTranslationJobsRequest, Members: &mListTextTranslationJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTextTranslationJobsRequest})
-var sListTextTranslationJobsRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iTextTranslationJobFilter, Members: &mTextTranslationJobFilter, Type: smithy.ShapeTypeStructure, Ext: &eListTextTranslationJobsRequest_Filter})
-var sListTextTranslationJobsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTextTranslationJobsRequest_NextToken})
-var sListTextTranslationJobsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResultsInteger, Type: smithy.ShapeTypeInteger, Ext: &eListTextTranslationJobsRequest_MaxResults})
-var sListTextTranslationJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTextTranslationJobsResponse, Members: &mListTextTranslationJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTextTranslationJobsResponse})
-var sListTextTranslationJobsResponse_TextTranslationJobPropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextTranslationJobPropertiesList", ID: &i_TextTranslationJobPropertiesList, Members: &m_TextTranslationJobPropertiesList, Type: smithy.ShapeTypeList, Ext: &eListTextTranslationJobsResponse_TextTranslationJobPropertiesList})
-var sListTextTranslationJobsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTextTranslationJobsResponse_NextToken})
-var sStartTextTranslationJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTextTranslationJobRequest, Members: &mStartTextTranslationJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartTextTranslationJobRequest})
-var sStartTextTranslationJobRequest_JobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobName", ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &eStartTextTranslationJobRequest_JobName})
-var sStartTextTranslationJobRequest_InputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDataConfig", ID: &iInputDataConfig, Members: &mInputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartTextTranslationJobRequest_InputDataConfig})
-var sStartTextTranslationJobRequest_OutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputDataConfig", ID: &iOutputDataConfig, Members: &mOutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartTextTranslationJobRequest_OutputDataConfig})
-var sStartTextTranslationJobRequest_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartTextTranslationJobRequest_DataAccessRoleArn})
-var sStartTextTranslationJobRequest_SourceLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eStartTextTranslationJobRequest_SourceLanguageCode})
-var sStartTextTranslationJobRequest_TargetLanguageCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetLanguageCodes", ID: &i_TargetLanguageCodeStringList, Members: &m_TargetLanguageCodeStringList, Type: smithy.ShapeTypeList, Ext: &eStartTextTranslationJobRequest_TargetLanguageCodes})
-var sStartTextTranslationJobRequest_TerminologyNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminologyNames", ID: &i_ResourceNameList, Members: &m_ResourceNameList, Type: smithy.ShapeTypeList, Ext: &eStartTextTranslationJobRequest_TerminologyNames})
-var sStartTextTranslationJobRequest_ParallelDataNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParallelDataNames", ID: &i_ResourceNameList, Members: &m_ResourceNameList, Type: smithy.ShapeTypeList, Ext: &eStartTextTranslationJobRequest_ParallelDataNames})
-var sStartTextTranslationJobRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientTokenString, Type: smithy.ShapeTypeString, Ext: &eStartTextTranslationJobRequest_ClientToken})
-var sStartTextTranslationJobRequest_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iTranslationSettings, Members: &mTranslationSettings, Type: smithy.ShapeTypeStructure, Ext: &eStartTextTranslationJobRequest_Settings})
-var sStartTextTranslationJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTextTranslationJobResponse, Members: &mStartTextTranslationJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartTextTranslationJobResponse})
-var sStartTextTranslationJobResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartTextTranslationJobResponse_JobId})
-var sStartTextTranslationJobResponse_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartTextTranslationJobResponse_JobStatus})
-var sStopTextTranslationJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopTextTranslationJobRequest, Members: &mStopTextTranslationJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopTextTranslationJobRequest})
-var sStopTextTranslationJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStopTextTranslationJobRequest_JobId})
-var sStopTextTranslationJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopTextTranslationJobResponse, Members: &mStopTextTranslationJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopTextTranslationJobResponse})
-var sStopTextTranslationJobResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStopTextTranslationJobResponse_JobId})
-var sStopTextTranslationJobResponse_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eStopTextTranslationJobResponse_JobStatus})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sTranslateDocumentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslateDocumentRequest, Members: &mTranslateDocumentRequest, Type: smithy.ShapeTypeStructure, Ext: &eTranslateDocumentRequest})
-var sTranslateDocumentRequest_Document = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Document", ID: &iDocument, Members: &mDocument, Type: smithy.ShapeTypeStructure, Ext: &eTranslateDocumentRequest_Document})
-var sTranslateDocumentRequest_TerminologyNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminologyNames", ID: &i_ResourceNameList, Members: &m_ResourceNameList, Type: smithy.ShapeTypeList, Ext: &eTranslateDocumentRequest_TerminologyNames})
-var sTranslateDocumentRequest_SourceLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eTranslateDocumentRequest_SourceLanguageCode})
-var sTranslateDocumentRequest_TargetLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eTranslateDocumentRequest_TargetLanguageCode})
-var sTranslateDocumentRequest_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iTranslationSettings, Members: &mTranslationSettings, Type: smithy.ShapeTypeStructure, Ext: &eTranslateDocumentRequest_Settings})
-var sTranslateDocumentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslateDocumentResponse, Members: &mTranslateDocumentResponse, Type: smithy.ShapeTypeStructure, Ext: &eTranslateDocumentResponse})
-var sTranslateDocumentResponse_TranslatedDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranslatedDocument", ID: &iTranslatedDocument, Members: &mTranslatedDocument, Type: smithy.ShapeTypeStructure, Ext: &eTranslateDocumentResponse_TranslatedDocument})
-var sTranslateDocumentResponse_SourceLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eTranslateDocumentResponse_SourceLanguageCode})
-var sTranslateDocumentResponse_TargetLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eTranslateDocumentResponse_TargetLanguageCode})
-var sTranslateDocumentResponse_AppliedTerminologies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppliedTerminologies", ID: &i_AppliedTerminologyList, Members: &m_AppliedTerminologyList, Type: smithy.ShapeTypeList, Ext: &eTranslateDocumentResponse_AppliedTerminologies})
-var sTranslateDocumentResponse_AppliedSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppliedSettings", ID: &iTranslationSettings, Members: &mTranslationSettings, Type: smithy.ShapeTypeStructure, Ext: &eTranslateDocumentResponse_AppliedSettings})
-var sTranslateTextRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslateTextRequest, Members: &mTranslateTextRequest, Type: smithy.ShapeTypeStructure, Ext: &eTranslateTextRequest})
-var sTranslateTextRequest_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eTranslateTextRequest_Text})
-var sTranslateTextRequest_TerminologyNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminologyNames", ID: &i_ResourceNameList, Members: &m_ResourceNameList, Type: smithy.ShapeTypeList, Ext: &eTranslateTextRequest_TerminologyNames})
-var sTranslateTextRequest_SourceLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eTranslateTextRequest_SourceLanguageCode})
-var sTranslateTextRequest_TargetLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eTranslateTextRequest_TargetLanguageCode})
-var sTranslateTextRequest_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iTranslationSettings, Members: &mTranslationSettings, Type: smithy.ShapeTypeStructure, Ext: &eTranslateTextRequest_Settings})
-var sTranslateTextResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslateTextResponse, Members: &mTranslateTextResponse, Type: smithy.ShapeTypeStructure, Ext: &eTranslateTextResponse})
-var sTranslateTextResponse_TranslatedText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranslatedText", ID: &i_TranslatedTextString, Type: smithy.ShapeTypeString, Ext: &eTranslateTextResponse_TranslatedText})
-var sTranslateTextResponse_SourceLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eTranslateTextResponse_SourceLanguageCode})
-var sTranslateTextResponse_TargetLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetLanguageCode", ID: &i_LanguageCodeString, Type: smithy.ShapeTypeString, Ext: &eTranslateTextResponse_TargetLanguageCode})
-var sTranslateTextResponse_AppliedTerminologies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppliedTerminologies", ID: &i_AppliedTerminologyList, Members: &m_AppliedTerminologyList, Type: smithy.ShapeTypeList, Ext: &eTranslateTextResponse_AppliedTerminologies})
-var sTranslateTextResponse_AppliedSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppliedSettings", ID: &iTranslationSettings, Members: &mTranslationSettings, Type: smithy.ShapeTypeStructure, Ext: &eTranslateTextResponse_AppliedSettings})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateParallelDataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateParallelDataRequest, Members: &mUpdateParallelDataRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateParallelDataRequest})
-var sUpdateParallelDataRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateParallelDataRequest_Name})
-var sUpdateParallelDataRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateParallelDataRequest_Description})
-var sUpdateParallelDataRequest_ParallelDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParallelDataConfig", ID: &iParallelDataConfig, Members: &mParallelDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateParallelDataRequest_ParallelDataConfig})
-var sUpdateParallelDataRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientTokenString, Type: smithy.ShapeTypeString, Ext: &eUpdateParallelDataRequest_ClientToken})
-var sUpdateParallelDataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateParallelDataResponse, Members: &mUpdateParallelDataResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateParallelDataResponse})
-var sUpdateParallelDataResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateParallelDataResponse_Name})
-var sUpdateParallelDataResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iParallelDataStatus, Members: &mParallelDataStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateParallelDataResponse_Status})
-var sUpdateParallelDataResponse_LatestUpdateAttemptStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestUpdateAttemptStatus", ID: &iParallelDataStatus, Members: &mParallelDataStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateParallelDataResponse_LatestUpdateAttemptStatus})
-var sUpdateParallelDataResponse_LatestUpdateAttemptAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestUpdateAttemptAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateParallelDataResponse_LatestUpdateAttemptAt})
-
-var CreateParallelData = &sCreateParallelData
-
-var DeleteParallelData = &sDeleteParallelData
-
-var DeleteTerminology = &sDeleteTerminology
-
-var DescribeTextTranslationJob = &sDescribeTextTranslationJob
-
-var GetParallelData = &sGetParallelData
-
-var GetTerminology = &sGetTerminology
-
-var ImportTerminology = &sImportTerminology
-
-var ListLanguages = &sListLanguages
-
-var ListParallelData = &sListParallelData
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListTerminologies = &sListTerminologies
-
-var ListTextTranslationJobs = &sListTextTranslationJobs
-
-var StartTextTranslationJob = &sStartTextTranslationJob
-
-var StopTextTranslationJob = &sStopTextTranslationJob
-
-var TagResource = &sTagResource
-
-var TranslateDocument = &sTranslateDocument
-
-var TranslateText = &sTranslateText
-
-var UntagResource = &sUntagResource
-
-var UpdateParallelData = &sUpdateParallelData
-
-var _AWSShineFrontendService_20170701 = &s_AWSShineFrontendService_20170701
-
-var AppliedTerminology = &sAppliedTerminology
-var AppliedTerminology_Name = &sAppliedTerminology_Name
-var AppliedTerminology_Terms = &sAppliedTerminology_Terms
-
-var _AppliedTerminologyList = &s_AppliedTerminologyList
-var _AppliedTerminologyList_member = &s_AppliedTerminologyList_member
-
-var _BoundedLengthString = &s_BoundedLengthString
-
-var Brevity = &sBrevity
-var Brevity_ON = &sBrevity_ON
-
-var _ClientTokenString = &s_ClientTokenString
-
-var ConcurrentModificationException = &sConcurrentModificationException
-var ConcurrentModificationException_Message = &sConcurrentModificationException_Message
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var _ContentType = &s_ContentType
-
-var _Description = &s_Description
-
-var DetectedLanguageLowConfidenceException = &sDetectedLanguageLowConfidenceException
-var DetectedLanguageLowConfidenceException_Message = &sDetectedLanguageLowConfidenceException_Message
-var DetectedLanguageLowConfidenceException_DetectedLanguageCode = &sDetectedLanguageLowConfidenceException_DetectedLanguageCode
-
-var Directionality = &sDirectionality
-var Directionality_UNI = &sDirectionality_UNI
-var Directionality_MULTI = &sDirectionality_MULTI
-
-var DisplayLanguageCode = &sDisplayLanguageCode
-var DisplayLanguageCode_DE = &sDisplayLanguageCode_DE
-var DisplayLanguageCode_EN = &sDisplayLanguageCode_EN
-var DisplayLanguageCode_ES = &sDisplayLanguageCode_ES
-var DisplayLanguageCode_FR = &sDisplayLanguageCode_FR
-var DisplayLanguageCode_IT = &sDisplayLanguageCode_IT
-var DisplayLanguageCode_JA = &sDisplayLanguageCode_JA
-var DisplayLanguageCode_KO = &sDisplayLanguageCode_KO
-var DisplayLanguageCode_PT = &sDisplayLanguageCode_PT
-var DisplayLanguageCode_ZH = &sDisplayLanguageCode_ZH
-var DisplayLanguageCode_ZH_TW = &sDisplayLanguageCode_ZH_TW
-
-var Document = &sDocument
-var Document_Content = &sDocument_Content
-var Document_ContentType = &sDocument_ContentType
-
-var _DocumentContent = &s_DocumentContent
-
-var EncryptionKey = &sEncryptionKey
-var EncryptionKey_Type = &sEncryptionKey_Type
-var EncryptionKey_Id = &sEncryptionKey_Id
-
-var _EncryptionKeyID = &s_EncryptionKeyID
-
-var EncryptionKeyType = &sEncryptionKeyType
-var EncryptionKeyType_KMS = &sEncryptionKeyType_KMS
-
-var Formality = &sFormality
-var Formality_FORMAL = &sFormality_FORMAL
-var Formality_INFORMAL = &sFormality_INFORMAL
-
-var _IamRoleArn = &s_IamRoleArn
-
-var InputDataConfig = &sInputDataConfig
-var InputDataConfig_S3Uri = &sInputDataConfig_S3Uri
-var InputDataConfig_ContentType = &sInputDataConfig_ContentType
-
-var _Integer = &s_Integer
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var InvalidFilterException = &sInvalidFilterException
-var InvalidFilterException_Message = &sInvalidFilterException_Message
-
-var InvalidParameterValueException = &sInvalidParameterValueException
-var InvalidParameterValueException_Message = &sInvalidParameterValueException_Message
-
-var InvalidRequestException = &sInvalidRequestException
-var InvalidRequestException_Message = &sInvalidRequestException_Message
-
-var JobDetails = &sJobDetails
-var JobDetails_TranslatedDocumentsCount = &sJobDetails_TranslatedDocumentsCount
-var JobDetails_DocumentsWithErrorsCount = &sJobDetails_DocumentsWithErrorsCount
-var JobDetails_InputDocumentsCount = &sJobDetails_InputDocumentsCount
-
-var _JobId = &s_JobId
-
-var _JobName = &s_JobName
-
-var JobStatus = &sJobStatus
-var JobStatus_SUBMITTED = &sJobStatus_SUBMITTED
-var JobStatus_IN_PROGRESS = &sJobStatus_IN_PROGRESS
-var JobStatus_COMPLETED = &sJobStatus_COMPLETED
-var JobStatus_COMPLETED_WITH_ERROR = &sJobStatus_COMPLETED_WITH_ERROR
-var JobStatus_FAILED = &sJobStatus_FAILED
-var JobStatus_STOP_REQUESTED = &sJobStatus_STOP_REQUESTED
-var JobStatus_STOPPED = &sJobStatus_STOPPED
-
-var Language = &sLanguage
-var Language_LanguageName = &sLanguage_LanguageName
-var Language_LanguageCode = &sLanguage_LanguageCode
-
-var _LanguageCodeString = &s_LanguageCodeString
-
-var _LanguageCodeStringList = &s_LanguageCodeStringList
-var _LanguageCodeStringList_member = &s_LanguageCodeStringList_member
-
-var _LanguagesList = &s_LanguagesList
-var _LanguagesList_member = &s_LanguagesList_member
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_Message = &sLimitExceededException_Message
-
-var _LocalizedNameString = &s_LocalizedNameString
-
-var _Long = &s_Long
-
-var _MaxResultsInteger = &s_MaxResultsInteger
-
-var MergeStrategy = &sMergeStrategy
-var MergeStrategy_OVERWRITE = &sMergeStrategy_OVERWRITE
-
-var _NextToken = &s_NextToken
-
-var OutputDataConfig = &sOutputDataConfig
-var OutputDataConfig_S3Uri = &sOutputDataConfig_S3Uri
-var OutputDataConfig_EncryptionKey = &sOutputDataConfig_EncryptionKey
-
-var _ParallelDataArn = &s_ParallelDataArn
-
-var ParallelDataConfig = &sParallelDataConfig
-var ParallelDataConfig_S3Uri = &sParallelDataConfig_S3Uri
-var ParallelDataConfig_Format = &sParallelDataConfig_Format
-
-var ParallelDataDataLocation = &sParallelDataDataLocation
-var ParallelDataDataLocation_RepositoryType = &sParallelDataDataLocation_RepositoryType
-var ParallelDataDataLocation_Location = &sParallelDataDataLocation_Location
-
-var ParallelDataFormat = &sParallelDataFormat
-var ParallelDataFormat_TSV = &sParallelDataFormat_TSV
-var ParallelDataFormat_CSV = &sParallelDataFormat_CSV
-var ParallelDataFormat_TMX = &sParallelDataFormat_TMX
-
-var ParallelDataProperties = &sParallelDataProperties
-var ParallelDataProperties_Name = &sParallelDataProperties_Name
-var ParallelDataProperties_Arn = &sParallelDataProperties_Arn
-var ParallelDataProperties_Description = &sParallelDataProperties_Description
-var ParallelDataProperties_Status = &sParallelDataProperties_Status
-var ParallelDataProperties_SourceLanguageCode = &sParallelDataProperties_SourceLanguageCode
-var ParallelDataProperties_TargetLanguageCodes = &sParallelDataProperties_TargetLanguageCodes
-var ParallelDataProperties_ParallelDataConfig = &sParallelDataProperties_ParallelDataConfig
-var ParallelDataProperties_Message = &sParallelDataProperties_Message
-var ParallelDataProperties_ImportedDataSize = &sParallelDataProperties_ImportedDataSize
-var ParallelDataProperties_ImportedRecordCount = &sParallelDataProperties_ImportedRecordCount
-var ParallelDataProperties_FailedRecordCount = &sParallelDataProperties_FailedRecordCount
-var ParallelDataProperties_SkippedRecordCount = &sParallelDataProperties_SkippedRecordCount
-var ParallelDataProperties_EncryptionKey = &sParallelDataProperties_EncryptionKey
-var ParallelDataProperties_CreatedAt = &sParallelDataProperties_CreatedAt
-var ParallelDataProperties_LastUpdatedAt = &sParallelDataProperties_LastUpdatedAt
-var ParallelDataProperties_LatestUpdateAttemptStatus = &sParallelDataProperties_LatestUpdateAttemptStatus
-var ParallelDataProperties_LatestUpdateAttemptAt = &sParallelDataProperties_LatestUpdateAttemptAt
-
-var _ParallelDataPropertiesList = &s_ParallelDataPropertiesList
-var _ParallelDataPropertiesList_member = &s_ParallelDataPropertiesList_member
-
-var ParallelDataStatus = &sParallelDataStatus
-var ParallelDataStatus_CREATING = &sParallelDataStatus_CREATING
-var ParallelDataStatus_UPDATING = &sParallelDataStatus_UPDATING
-var ParallelDataStatus_ACTIVE = &sParallelDataStatus_ACTIVE
-var ParallelDataStatus_DELETING = &sParallelDataStatus_DELETING
-var ParallelDataStatus_FAILED = &sParallelDataStatus_FAILED
-
-var Profanity = &sProfanity
-var Profanity_MASK = &sProfanity_MASK
-
-var _ResourceArn = &s_ResourceArn
-
-var _ResourceName = &s_ResourceName
-
-var _ResourceNameList = &s_ResourceNameList
-var _ResourceNameList_member = &s_ResourceNameList_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _S3Uri = &s_S3Uri
-
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_Message = &sServiceUnavailableException_Message
-
-var _String = &s_String
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var _TargetLanguageCodeStringList = &s_TargetLanguageCodeStringList
-var _TargetLanguageCodeStringList_member = &s_TargetLanguageCodeStringList_member
-
-var Term = &sTerm
-var Term_SourceText = &sTerm_SourceText
-var Term_TargetText = &sTerm_TargetText
-
-var _TerminologyArn = &s_TerminologyArn
-
-var TerminologyData = &sTerminologyData
-var TerminologyData_File = &sTerminologyData_File
-var TerminologyData_Format = &sTerminologyData_Format
-var TerminologyData_Directionality = &sTerminologyData_Directionality
-
-var TerminologyDataFormat = &sTerminologyDataFormat
-var TerminologyDataFormat_CSV = &sTerminologyDataFormat_CSV
-var TerminologyDataFormat_TMX = &sTerminologyDataFormat_TMX
-var TerminologyDataFormat_TSV = &sTerminologyDataFormat_TSV
-
-var TerminologyDataLocation = &sTerminologyDataLocation
-var TerminologyDataLocation_RepositoryType = &sTerminologyDataLocation_RepositoryType
-var TerminologyDataLocation_Location = &sTerminologyDataLocation_Location
-
-var _TerminologyFile = &s_TerminologyFile
-
-var TerminologyProperties = &sTerminologyProperties
-var TerminologyProperties_Name = &sTerminologyProperties_Name
-var TerminologyProperties_Description = &sTerminologyProperties_Description
-var TerminologyProperties_Arn = &sTerminologyProperties_Arn
-var TerminologyProperties_SourceLanguageCode = &sTerminologyProperties_SourceLanguageCode
-var TerminologyProperties_TargetLanguageCodes = &sTerminologyProperties_TargetLanguageCodes
-var TerminologyProperties_EncryptionKey = &sTerminologyProperties_EncryptionKey
-var TerminologyProperties_SizeBytes = &sTerminologyProperties_SizeBytes
-var TerminologyProperties_TermCount = &sTerminologyProperties_TermCount
-var TerminologyProperties_CreatedAt = &sTerminologyProperties_CreatedAt
-var TerminologyProperties_LastUpdatedAt = &sTerminologyProperties_LastUpdatedAt
-var TerminologyProperties_Directionality = &sTerminologyProperties_Directionality
-var TerminologyProperties_Message = &sTerminologyProperties_Message
-var TerminologyProperties_SkippedTermCount = &sTerminologyProperties_SkippedTermCount
-var TerminologyProperties_Format = &sTerminologyProperties_Format
-
-var _TerminologyPropertiesList = &s_TerminologyPropertiesList
-var _TerminologyPropertiesList_member = &s_TerminologyPropertiesList_member
-
-var _TermList = &s_TermList
-var _TermList_member = &s_TermList_member
-
-var TextSizeLimitExceededException = &sTextSizeLimitExceededException
-var TextSizeLimitExceededException_Message = &sTextSizeLimitExceededException_Message
-
-var TextTranslationJobFilter = &sTextTranslationJobFilter
-var TextTranslationJobFilter_JobName = &sTextTranslationJobFilter_JobName
-var TextTranslationJobFilter_JobStatus = &sTextTranslationJobFilter_JobStatus
-var TextTranslationJobFilter_SubmittedBeforeTime = &sTextTranslationJobFilter_SubmittedBeforeTime
-var TextTranslationJobFilter_SubmittedAfterTime = &sTextTranslationJobFilter_SubmittedAfterTime
-
-var TextTranslationJobProperties = &sTextTranslationJobProperties
-var TextTranslationJobProperties_JobId = &sTextTranslationJobProperties_JobId
-var TextTranslationJobProperties_JobName = &sTextTranslationJobProperties_JobName
-var TextTranslationJobProperties_JobStatus = &sTextTranslationJobProperties_JobStatus
-var TextTranslationJobProperties_JobDetails = &sTextTranslationJobProperties_JobDetails
-var TextTranslationJobProperties_SourceLanguageCode = &sTextTranslationJobProperties_SourceLanguageCode
-var TextTranslationJobProperties_TargetLanguageCodes = &sTextTranslationJobProperties_TargetLanguageCodes
-var TextTranslationJobProperties_TerminologyNames = &sTextTranslationJobProperties_TerminologyNames
-var TextTranslationJobProperties_ParallelDataNames = &sTextTranslationJobProperties_ParallelDataNames
-var TextTranslationJobProperties_Message = &sTextTranslationJobProperties_Message
-var TextTranslationJobProperties_SubmittedTime = &sTextTranslationJobProperties_SubmittedTime
-var TextTranslationJobProperties_EndTime = &sTextTranslationJobProperties_EndTime
-var TextTranslationJobProperties_InputDataConfig = &sTextTranslationJobProperties_InputDataConfig
-var TextTranslationJobProperties_OutputDataConfig = &sTextTranslationJobProperties_OutputDataConfig
-var TextTranslationJobProperties_DataAccessRoleArn = &sTextTranslationJobProperties_DataAccessRoleArn
-var TextTranslationJobProperties_Settings = &sTextTranslationJobProperties_Settings
-
-var _TextTranslationJobPropertiesList = &s_TextTranslationJobPropertiesList
-var _TextTranslationJobPropertiesList_member = &s_TextTranslationJobPropertiesList_member
-
-var _Timestamp = &s_Timestamp
-
-var TooManyRequestsException = &sTooManyRequestsException
-var TooManyRequestsException_Message = &sTooManyRequestsException_Message
-
-var TooManyTagsException = &sTooManyTagsException
-var TooManyTagsException_message = &sTooManyTagsException_message
-var TooManyTagsException_ResourceArn = &sTooManyTagsException_ResourceArn
-
-var TranslatedDocument = &sTranslatedDocument
-var TranslatedDocument_Content = &sTranslatedDocument_Content
-
-var _TranslatedDocumentContent = &s_TranslatedDocumentContent
-
-var _TranslatedTextString = &s_TranslatedTextString
-
-var TranslationSettings = &sTranslationSettings
-var TranslationSettings_Formality = &sTranslationSettings_Formality
-var TranslationSettings_Profanity = &sTranslationSettings_Profanity
-var TranslationSettings_Brevity = &sTranslationSettings_Brevity
-
-var _UnboundedLengthString = &s_UnboundedLengthString
-
-var UnsupportedDisplayLanguageCodeException = &sUnsupportedDisplayLanguageCodeException
-var UnsupportedDisplayLanguageCodeException_Message = &sUnsupportedDisplayLanguageCodeException_Message
-var UnsupportedDisplayLanguageCodeException_DisplayLanguageCode = &sUnsupportedDisplayLanguageCodeException_DisplayLanguageCode
-
-var UnsupportedLanguagePairException = &sUnsupportedLanguagePairException
-var UnsupportedLanguagePairException_Message = &sUnsupportedLanguagePairException_Message
-var UnsupportedLanguagePairException_SourceLanguageCode = &sUnsupportedLanguagePairException_SourceLanguageCode
-var UnsupportedLanguagePairException_TargetLanguageCode = &sUnsupportedLanguagePairException_TargetLanguageCode
-
-var CreateParallelDataRequest = &sCreateParallelDataRequest
-var CreateParallelDataRequest_Name = &sCreateParallelDataRequest_Name
-var CreateParallelDataRequest_Description = &sCreateParallelDataRequest_Description
-var CreateParallelDataRequest_ParallelDataConfig = &sCreateParallelDataRequest_ParallelDataConfig
-var CreateParallelDataRequest_EncryptionKey = &sCreateParallelDataRequest_EncryptionKey
-var CreateParallelDataRequest_ClientToken = &sCreateParallelDataRequest_ClientToken
-var CreateParallelDataRequest_Tags = &sCreateParallelDataRequest_Tags
-
-var CreateParallelDataResponse = &sCreateParallelDataResponse
-var CreateParallelDataResponse_Name = &sCreateParallelDataResponse_Name
-var CreateParallelDataResponse_Status = &sCreateParallelDataResponse_Status
-
-var DeleteParallelDataRequest = &sDeleteParallelDataRequest
-var DeleteParallelDataRequest_Name = &sDeleteParallelDataRequest_Name
-
-var DeleteParallelDataResponse = &sDeleteParallelDataResponse
-var DeleteParallelDataResponse_Name = &sDeleteParallelDataResponse_Name
-var DeleteParallelDataResponse_Status = &sDeleteParallelDataResponse_Status
-
-var DeleteTerminologyRequest = &sDeleteTerminologyRequest
-var DeleteTerminologyRequest_Name = &sDeleteTerminologyRequest_Name
-
-var DescribeTextTranslationJobRequest = &sDescribeTextTranslationJobRequest
-var DescribeTextTranslationJobRequest_JobId = &sDescribeTextTranslationJobRequest_JobId
-
-var DescribeTextTranslationJobResponse = &sDescribeTextTranslationJobResponse
-var DescribeTextTranslationJobResponse_TextTranslationJobProperties = &sDescribeTextTranslationJobResponse_TextTranslationJobProperties
-
-var GetParallelDataRequest = &sGetParallelDataRequest
-var GetParallelDataRequest_Name = &sGetParallelDataRequest_Name
-
-var GetParallelDataResponse = &sGetParallelDataResponse
-var GetParallelDataResponse_ParallelDataProperties = &sGetParallelDataResponse_ParallelDataProperties
-var GetParallelDataResponse_DataLocation = &sGetParallelDataResponse_DataLocation
-var GetParallelDataResponse_AuxiliaryDataLocation = &sGetParallelDataResponse_AuxiliaryDataLocation
-var GetParallelDataResponse_LatestUpdateAttemptAuxiliaryDataLocation = &sGetParallelDataResponse_LatestUpdateAttemptAuxiliaryDataLocation
-
-var GetTerminologyRequest = &sGetTerminologyRequest
-var GetTerminologyRequest_Name = &sGetTerminologyRequest_Name
-var GetTerminologyRequest_TerminologyDataFormat = &sGetTerminologyRequest_TerminologyDataFormat
-
-var GetTerminologyResponse = &sGetTerminologyResponse
-var GetTerminologyResponse_TerminologyProperties = &sGetTerminologyResponse_TerminologyProperties
-var GetTerminologyResponse_TerminologyDataLocation = &sGetTerminologyResponse_TerminologyDataLocation
-var GetTerminologyResponse_AuxiliaryDataLocation = &sGetTerminologyResponse_AuxiliaryDataLocation
-
-var ImportTerminologyRequest = &sImportTerminologyRequest
-var ImportTerminologyRequest_Name = &sImportTerminologyRequest_Name
-var ImportTerminologyRequest_MergeStrategy = &sImportTerminologyRequest_MergeStrategy
-var ImportTerminologyRequest_Description = &sImportTerminologyRequest_Description
-var ImportTerminologyRequest_TerminologyData = &sImportTerminologyRequest_TerminologyData
-var ImportTerminologyRequest_EncryptionKey = &sImportTerminologyRequest_EncryptionKey
-var ImportTerminologyRequest_Tags = &sImportTerminologyRequest_Tags
-
-var ImportTerminologyResponse = &sImportTerminologyResponse
-var ImportTerminologyResponse_TerminologyProperties = &sImportTerminologyResponse_TerminologyProperties
-var ImportTerminologyResponse_AuxiliaryDataLocation = &sImportTerminologyResponse_AuxiliaryDataLocation
-
-var ListLanguagesRequest = &sListLanguagesRequest
-var ListLanguagesRequest_DisplayLanguageCode = &sListLanguagesRequest_DisplayLanguageCode
-var ListLanguagesRequest_NextToken = &sListLanguagesRequest_NextToken
-var ListLanguagesRequest_MaxResults = &sListLanguagesRequest_MaxResults
-
-var ListLanguagesResponse = &sListLanguagesResponse
-var ListLanguagesResponse_Languages = &sListLanguagesResponse_Languages
-var ListLanguagesResponse_DisplayLanguageCode = &sListLanguagesResponse_DisplayLanguageCode
-var ListLanguagesResponse_NextToken = &sListLanguagesResponse_NextToken
-
-var ListParallelDataRequest = &sListParallelDataRequest
-var ListParallelDataRequest_NextToken = &sListParallelDataRequest_NextToken
-var ListParallelDataRequest_MaxResults = &sListParallelDataRequest_MaxResults
-
-var ListParallelDataResponse = &sListParallelDataResponse
-var ListParallelDataResponse_ParallelDataPropertiesList = &sListParallelDataResponse_ParallelDataPropertiesList
-var ListParallelDataResponse_NextToken = &sListParallelDataResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var ListTerminologiesRequest = &sListTerminologiesRequest
-var ListTerminologiesRequest_NextToken = &sListTerminologiesRequest_NextToken
-var ListTerminologiesRequest_MaxResults = &sListTerminologiesRequest_MaxResults
-
-var ListTerminologiesResponse = &sListTerminologiesResponse
-var ListTerminologiesResponse_TerminologyPropertiesList = &sListTerminologiesResponse_TerminologyPropertiesList
-var ListTerminologiesResponse_NextToken = &sListTerminologiesResponse_NextToken
-
-var ListTextTranslationJobsRequest = &sListTextTranslationJobsRequest
-var ListTextTranslationJobsRequest_Filter = &sListTextTranslationJobsRequest_Filter
-var ListTextTranslationJobsRequest_NextToken = &sListTextTranslationJobsRequest_NextToken
-var ListTextTranslationJobsRequest_MaxResults = &sListTextTranslationJobsRequest_MaxResults
-
-var ListTextTranslationJobsResponse = &sListTextTranslationJobsResponse
-var ListTextTranslationJobsResponse_TextTranslationJobPropertiesList = &sListTextTranslationJobsResponse_TextTranslationJobPropertiesList
-var ListTextTranslationJobsResponse_NextToken = &sListTextTranslationJobsResponse_NextToken
-
-var StartTextTranslationJobRequest = &sStartTextTranslationJobRequest
-var StartTextTranslationJobRequest_JobName = &sStartTextTranslationJobRequest_JobName
-var StartTextTranslationJobRequest_InputDataConfig = &sStartTextTranslationJobRequest_InputDataConfig
-var StartTextTranslationJobRequest_OutputDataConfig = &sStartTextTranslationJobRequest_OutputDataConfig
-var StartTextTranslationJobRequest_DataAccessRoleArn = &sStartTextTranslationJobRequest_DataAccessRoleArn
-var StartTextTranslationJobRequest_SourceLanguageCode = &sStartTextTranslationJobRequest_SourceLanguageCode
-var StartTextTranslationJobRequest_TargetLanguageCodes = &sStartTextTranslationJobRequest_TargetLanguageCodes
-var StartTextTranslationJobRequest_TerminologyNames = &sStartTextTranslationJobRequest_TerminologyNames
-var StartTextTranslationJobRequest_ParallelDataNames = &sStartTextTranslationJobRequest_ParallelDataNames
-var StartTextTranslationJobRequest_ClientToken = &sStartTextTranslationJobRequest_ClientToken
-var StartTextTranslationJobRequest_Settings = &sStartTextTranslationJobRequest_Settings
-
-var StartTextTranslationJobResponse = &sStartTextTranslationJobResponse
-var StartTextTranslationJobResponse_JobId = &sStartTextTranslationJobResponse_JobId
-var StartTextTranslationJobResponse_JobStatus = &sStartTextTranslationJobResponse_JobStatus
-
-var StopTextTranslationJobRequest = &sStopTextTranslationJobRequest
-var StopTextTranslationJobRequest_JobId = &sStopTextTranslationJobRequest_JobId
-
-var StopTextTranslationJobResponse = &sStopTextTranslationJobResponse
-var StopTextTranslationJobResponse_JobId = &sStopTextTranslationJobResponse_JobId
-var StopTextTranslationJobResponse_JobStatus = &sStopTextTranslationJobResponse_JobStatus
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var TranslateDocumentRequest = &sTranslateDocumentRequest
-var TranslateDocumentRequest_Document = &sTranslateDocumentRequest_Document
-var TranslateDocumentRequest_TerminologyNames = &sTranslateDocumentRequest_TerminologyNames
-var TranslateDocumentRequest_SourceLanguageCode = &sTranslateDocumentRequest_SourceLanguageCode
-var TranslateDocumentRequest_TargetLanguageCode = &sTranslateDocumentRequest_TargetLanguageCode
-var TranslateDocumentRequest_Settings = &sTranslateDocumentRequest_Settings
-
-var TranslateDocumentResponse = &sTranslateDocumentResponse
-var TranslateDocumentResponse_TranslatedDocument = &sTranslateDocumentResponse_TranslatedDocument
-var TranslateDocumentResponse_SourceLanguageCode = &sTranslateDocumentResponse_SourceLanguageCode
-var TranslateDocumentResponse_TargetLanguageCode = &sTranslateDocumentResponse_TargetLanguageCode
-var TranslateDocumentResponse_AppliedTerminologies = &sTranslateDocumentResponse_AppliedTerminologies
-var TranslateDocumentResponse_AppliedSettings = &sTranslateDocumentResponse_AppliedSettings
-
-var TranslateTextRequest = &sTranslateTextRequest
-var TranslateTextRequest_Text = &sTranslateTextRequest_Text
-var TranslateTextRequest_TerminologyNames = &sTranslateTextRequest_TerminologyNames
-var TranslateTextRequest_SourceLanguageCode = &sTranslateTextRequest_SourceLanguageCode
-var TranslateTextRequest_TargetLanguageCode = &sTranslateTextRequest_TargetLanguageCode
-var TranslateTextRequest_Settings = &sTranslateTextRequest_Settings
-
-var TranslateTextResponse = &sTranslateTextResponse
-var TranslateTextResponse_TranslatedText = &sTranslateTextResponse_TranslatedText
-var TranslateTextResponse_SourceLanguageCode = &sTranslateTextResponse_SourceLanguageCode
-var TranslateTextResponse_TargetLanguageCode = &sTranslateTextResponse_TargetLanguageCode
-var TranslateTextResponse_AppliedTerminologies = &sTranslateTextResponse_AppliedTerminologies
-var TranslateTextResponse_AppliedSettings = &sTranslateTextResponse_AppliedSettings
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateParallelDataRequest = &sUpdateParallelDataRequest
-var UpdateParallelDataRequest_Name = &sUpdateParallelDataRequest_Name
-var UpdateParallelDataRequest_Description = &sUpdateParallelDataRequest_Description
-var UpdateParallelDataRequest_ParallelDataConfig = &sUpdateParallelDataRequest_ParallelDataConfig
-var UpdateParallelDataRequest_ClientToken = &sUpdateParallelDataRequest_ClientToken
-
-var UpdateParallelDataResponse = &sUpdateParallelDataResponse
-var UpdateParallelDataResponse_Name = &sUpdateParallelDataResponse_Name
-var UpdateParallelDataResponse_Status = &sUpdateParallelDataResponse_Status
-var UpdateParallelDataResponse_LatestUpdateAttemptStatus = &sUpdateParallelDataResponse_LatestUpdateAttemptStatus
-var UpdateParallelDataResponse_LatestUpdateAttemptAt = &sUpdateParallelDataResponse_LatestUpdateAttemptAt
-
-var AWSShineFrontendService_20170701 = &smithy.ServiceSchema{Schema: &s_AWSShineFrontendService_20170701, Version: "2017-07-01"}
+var sDPIW = s(&iDPIW, nil, nil, kO, &eDPIW)
+var sqndn = s(&iqndn, nil, nil, kO, &eqndn)
+var s1Oa7 = s(&i1Oa7, nil, nil, kO, &e1Oa7)
+var szk0H = s(&izk0H, nil, nil, kO, &ezk0H)
+var sP6qg = s(&iP6qg, nil, nil, kO, &eP6qg)
+var sxMkA = s(&ixMkA, nil, nil, kO, &exMkA)
+var s6Ssz = s(&i6Ssz, nil, nil, kO, &e6Ssz)
+var srQsg = s(&irQsg, nil, nil, kO, &erQsg)
+var sHrWO = s(&iHrWO, nil, nil, kO, &eHrWO)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var ssPec = s(&isPec, nil, nil, kO, &esPec)
+var s21Sc = s(&i21Sc, nil, nil, kO, &e21Sc)
+var sFhhG = s(&iFhhG, nil, nil, kO, &eFhhG)
+var sVX1u = s(&iVX1u, nil, nil, kO, &eVX1u)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sPoEd = s(&iPoEd, nil, nil, kO, &ePoEd)
+var scbwy = s(&icbwy, nil, nil, kO, &ecbwy)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sd8Ee = s(&id8Ee, nil, nil, kO, &ed8Ee)
+var swIeo = s(&iwIeo, nil, nil, kV, &ewIeo)
+var s3FOi = s(&i3FOi, &m3FOi, nil, kT, &e3FOi)
+var sKEYC = f("Name", &iSKtp, nil, nil, ks, &eKEYC)
+var s1plE = f("Terms", &iOa1d, &mOa1d, nil, kL, &e1plE)
+var svxi4 = s(&ivxi4, &mvxi4, nil, kL, &evxi4)
+var syeBE = f("member", &i3FOi, &m3FOi, nil, kT, &eyeBE)
+var sdj65 = s(&idj65, nil, nil, ks, &edj65)
+var seqrx = s(&ieqrx, &meqrx, nil, ke, &eeqrx)
+var sYfBy = f("ON", &pUnit, nil, nil, kT, &eYfBy)
+var sINY0 = s(&iINY0, nil, nil, ks, &eINY0)
+var sXhbY = s(&iXhbY, &mXhbY, &t1, kT, &eXhbY)
+var sBycr = f("Message", &iLdlk, nil, nil, ks, &eBycr)
+var srXRE = s(&irXRE, &mrXRE, &t1, kT, &erXRE)
+var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var suBZk = s(&iuBZk, nil, nil, ks, &euBZk)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var s0L43 = s(&i0L43, &m0L43, &t2, kT, &e0L43)
+var sF7Al = f("Message", &iLdlk, nil, nil, ks, &eF7Al)
+var sFDbI = f("DetectedLanguageCode", &i55VQ, nil, nil, ks, &eFDbI)
+var syV7O = s(&iyV7O, &myV7O, nil, ke, &eyV7O)
+var s9uS4 = f("UNI", &pUnit, nil, nil, kT, &e9uS4)
+var sm5mZ = f("MULTI", &pUnit, nil, nil, kT, &em5mZ)
+var sboyV = s(&iboyV, &mboyV, nil, ke, &eboyV)
+var sBtbj = f("DE", &pUnit, nil, nil, kT, &eBtbj)
+var sSOAI = f("EN", &pUnit, nil, nil, kT, &eSOAI)
+var sijWQ = f("ES", &pUnit, nil, nil, kT, &eijWQ)
+var sg7tr = f("FR", &pUnit, nil, nil, kT, &eg7tr)
+var sLgLx = f("IT", &pUnit, nil, nil, kT, &eLgLx)
+var sAz8x = f("JA", &pUnit, nil, nil, kT, &eAz8x)
+var sKGSq = f("KO", &pUnit, nil, nil, kT, &eKGSq)
+var sBv2k = f("PT", &pUnit, nil, nil, kT, &eBv2k)
+var sMYv3 = f("ZH", &pUnit, nil, nil, kT, &eMYv3)
+var s2muL = f("ZH_TW", &pUnit, nil, nil, kT, &e2muL)
+var sM8sR = s(&iM8sR, &mM8sR, nil, kT, &eM8sR)
+var sBFEE = f("Content", &iey8T, nil, &t3, kb, &eBFEE)
+var sX2NG = f("ContentType", &iuBZk, nil, nil, ks, &eX2NG)
+var sey8T = s(&iey8T, nil, &t4, kb, &eey8T)
+var s4A8R = s(&i4A8R, &m4A8R, nil, kT, &e4A8R)
+var sF3Zn = f("Type", &ieP2r, &meP2r, nil, ke, &eF3Zn)
+var sNPIx = f("Id", &ifRzG, nil, nil, ks, &eNPIx)
+var sfRzG = s(&ifRzG, nil, nil, ks, &efRzG)
+var seP2r = s(&ieP2r, &meP2r, nil, ke, &eeP2r)
+var s6TWi = f("KMS", &pUnit, nil, nil, kT, &e6TWi)
+var sgTb9 = s(&igTb9, &mgTb9, nil, ke, &egTb9)
+var sA1v4 = f("FORMAL", &pUnit, nil, nil, kT, &eA1v4)
+var soM3N = f("INFORMAL", &pUnit, nil, nil, kT, &eoM3N)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sb6mr = s(&ib6mr, &mb6mr, nil, kT, &eb6mr)
+var soHTJ = f("S3Uri", &io8vO, nil, nil, ks, &eoHTJ)
+var sm5Ms = f("ContentType", &iuBZk, nil, nil, ks, &em5Ms)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t5, kT, &ew1MU)
+var svx6u = f("Message", &iLdlk, nil, nil, ks, &evx6u)
+var srJu9 = s(&irJu9, &mrJu9, &t2, kT, &erJu9)
+var sKiHn = f("Message", &iLdlk, nil, nil, ks, &eKiHn)
+var sKsSt = s(&iKsSt, &mKsSt, &t2, kT, &eKsSt)
+var spcHR = f("Message", &iLdlk, nil, nil, ks, &epcHR)
+var sZR0K = s(&iZR0K, &mZR0K, &t2, kT, &eZR0K)
+var siqIo = f("Message", &iLdlk, nil, nil, ks, &eiqIo)
+var sGwq7 = s(&iGwq7, &mGwq7, nil, kT, &eGwq7)
+var sE9qP = f("TranslatedDocumentsCount", &iaffA, nil, nil, ki, &eE9qP)
+var skBfR = f("DocumentsWithErrorsCount", &iaffA, nil, nil, ki, &ekBfR)
+var sVt4N = f("InputDocumentsCount", &iaffA, nil, nil, ki, &eVt4N)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var sz9PM = s(&iz9PM, nil, nil, ks, &ez9PM)
+var suDlJ = s(&iuDlJ, &muDlJ, nil, ke, &euDlJ)
+var suHLS = f("SUBMITTED", &pUnit, nil, nil, kT, &euHLS)
+var szV1b = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ezV1b)
+var sx2aP = f("COMPLETED", &pUnit, nil, nil, kT, &ex2aP)
+var sVh94 = f("COMPLETED_WITH_ERROR", &pUnit, nil, nil, kT, &eVh94)
+var sVHJ7 = f("FAILED", &pUnit, nil, nil, kT, &eVHJ7)
+var sW4Ga = f("STOP_REQUESTED", &pUnit, nil, nil, kT, &eW4Ga)
+var sb8qm = f("STOPPED", &pUnit, nil, nil, kT, &eb8qm)
+var sGwaT = s(&iGwaT, &mGwaT, nil, kT, &eGwaT)
+var ssXJv = f("LanguageName", &icN1Y, nil, nil, ks, &esXJv)
+var sMpoJ = f("LanguageCode", &i55VQ, nil, nil, ks, &eMpoJ)
+var s55VQ = s(&i55VQ, nil, nil, ks, &e55VQ)
+var sBHkT = s(&iBHkT, &mBHkT, nil, kL, &eBHkT)
+var suOSl = f("member", &i55VQ, nil, nil, ks, &euOSl)
+var ssMd3 = s(&isMd3, &msMd3, nil, kL, &esMd3)
+var sD8Ag = f("member", &iGwaT, &mGwaT, nil, kT, &eD8Ag)
+var seC8n = s(&ieC8n, &meC8n, &t2, kT, &eeC8n)
+var sSrIW = f("Message", &iLdlk, nil, nil, ks, &eSrIW)
+var scN1Y = s(&icN1Y, nil, nil, ks, &ecN1Y)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sdmBR = s(&idmBR, nil, nil, ki, &edmBR)
+var swImz = s(&iwImz, &mwImz, nil, ke, &ewImz)
+var stKVp = f("OVERWRITE", &pUnit, nil, nil, kT, &etKVp)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var ssBLF = s(&isBLF, &msBLF, nil, kT, &esBLF)
+var syk3X = f("S3Uri", &io8vO, nil, nil, ks, &eyk3X)
+var s1pz7 = f("EncryptionKey", &i4A8R, &m4A8R, nil, kT, &e1pz7)
+var smtWf = s(&imtWf, nil, nil, ks, &emtWf)
+var sKlcT = s(&iKlcT, &mKlcT, nil, kT, &eKlcT)
+var sYO5y = f("S3Uri", &io8vO, nil, nil, ks, &eYO5y)
+var sXCYB = f("Format", &iHLVA, &mHLVA, nil, ke, &eXCYB)
+var sJE2W = s(&iJE2W, &mJE2W, nil, kT, &eJE2W)
+var sImTF = f("RepositoryType", &iLdlk, nil, nil, ks, &eImTF)
+var sdfl7 = f("Location", &iLdlk, nil, nil, ks, &edfl7)
+var sHLVA = s(&iHLVA, &mHLVA, nil, ke, &eHLVA)
+var son4C = f("TSV", &pUnit, nil, nil, kT, &eon4C)
+var s2YYX = f("CSV", &pUnit, nil, nil, kT, &e2YYX)
+var s70JP = f("TMX", &pUnit, nil, nil, kT, &e70JP)
+var shZX9 = s(&ihZX9, &mhZX9, nil, kT, &ehZX9)
+var sfLyX = f("Name", &iSKtp, nil, nil, ks, &efLyX)
+var sjaEk = f("Arn", &imtWf, nil, nil, ks, &ejaEk)
+var s3iqA = f("Description", &iaKgY, nil, nil, ks, &e3iqA)
+var sLFB9 = f("Status", &ifbzB, &mfbzB, nil, ke, &eLFB9)
+var sFPiQ = f("SourceLanguageCode", &i55VQ, nil, nil, ks, &eFPiQ)
+var sC5EA = f("TargetLanguageCodes", &iBHkT, &mBHkT, nil, kL, &eC5EA)
+var s7uCg = f("ParallelDataConfig", &iKlcT, &mKlcT, nil, kT, &e7uCg)
+var sGjup = f("Message", &i3mwk, nil, nil, ks, &eGjup)
+var sNJfq = f("ImportedDataSize", &ihAv0, nil, nil, kl, &eNJfq)
+var sN9cP = f("ImportedRecordCount", &ihAv0, nil, nil, kl, &eN9cP)
+var sWmk6 = f("FailedRecordCount", &ihAv0, nil, nil, kl, &eWmk6)
+var sT6ss = f("SkippedRecordCount", &ihAv0, nil, nil, kl, &eT6ss)
+var svI6W = f("EncryptionKey", &i4A8R, &m4A8R, nil, kT, &evI6W)
+var sbbwL = f("CreatedAt", &inIVj, nil, nil, kt, &ebbwL)
+var sAA5t = f("LastUpdatedAt", &inIVj, nil, nil, kt, &eAA5t)
+var sZYww = f("LatestUpdateAttemptStatus", &ifbzB, &mfbzB, nil, ke, &eZYww)
+var sFvLZ = f("LatestUpdateAttemptAt", &inIVj, nil, nil, kt, &eFvLZ)
+var sEYdk = s(&iEYdk, &mEYdk, nil, kL, &eEYdk)
+var s5yiX = f("member", &ihZX9, &mhZX9, nil, kT, &e5yiX)
+var sfbzB = s(&ifbzB, &mfbzB, nil, ke, &efbzB)
+var s27ar = f("CREATING", &pUnit, nil, nil, kT, &e27ar)
+var s37U3 = f("UPDATING", &pUnit, nil, nil, kT, &e37U3)
+var sNd8g = f("ACTIVE", &pUnit, nil, nil, kT, &eNd8g)
+var s8SCm = f("DELETING", &pUnit, nil, nil, kT, &e8SCm)
+var sO0RN = f("FAILED", &pUnit, nil, nil, kT, &eO0RN)
+var sI9LV = s(&iI9LV, &mI9LV, nil, ke, &eI9LV)
+var sPu0o = f("MASK", &pUnit, nil, nil, kT, &ePu0o)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var sxEh6 = s(&ixEh6, &mxEh6, nil, kL, &exEh6)
+var sv4Pp = f("member", &iSKtp, nil, nil, ks, &ev4Pp)
+var svunP = s(&ivunP, &mvunP, &t6, kT, &evunP)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var so8vO = s(&io8vO, nil, nil, ks, &eo8vO)
+var sywKk = s(&iywKk, &mywKk, &t7, kT, &eywKk)
+var sdz7I = f("Message", &iLdlk, nil, nil, ks, &edz7I)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var s8ZyI = s(&i8ZyI, &m8ZyI, nil, kL, &e8ZyI)
+var sLCxW = f("member", &i55VQ, nil, nil, ks, &eLCxW)
+var st002 = s(&it002, &mt002, nil, kT, &et002)
+var s4DAX = f("SourceText", &iLdlk, nil, nil, ks, &e4DAX)
+var sk5l1 = f("TargetText", &iLdlk, nil, nil, ks, &ek5l1)
+var sBkyZ = s(&iBkyZ, nil, nil, ks, &eBkyZ)
+var sFexI = s(&iFexI, &mFexI, nil, kT, &eFexI)
+var sR4GY = f("File", &iK6iO, nil, &t3, kb, &eR4GY)
+var suLAJ = f("Format", &ioAdm, &moAdm, nil, ke, &euLAJ)
+var sHhGn = f("Directionality", &iyV7O, &myV7O, nil, ke, &eHhGn)
+var soAdm = s(&ioAdm, &moAdm, nil, ke, &eoAdm)
+var sd2M5 = f("CSV", &pUnit, nil, nil, kT, &ed2M5)
+var sSY4j = f("TMX", &pUnit, nil, nil, kT, &eSY4j)
+var sbm3p = f("TSV", &pUnit, nil, nil, kT, &ebm3p)
+var s2s2y = s(&i2s2y, &m2s2y, nil, kT, &e2s2y)
+var sP8Qt = f("RepositoryType", &iLdlk, nil, nil, ks, &eP8Qt)
+var sIi4i = f("Location", &iLdlk, nil, nil, ks, &eIi4i)
+var sK6iO = s(&iK6iO, nil, &t4, kb, &eK6iO)
+var smwcn = s(&imwcn, &mmwcn, nil, kT, &emwcn)
+var sKoD7 = f("Name", &iSKtp, nil, nil, ks, &eKoD7)
+var sgwIl = f("Description", &iaKgY, nil, nil, ks, &egwIl)
+var sKGhf = f("Arn", &iBkyZ, nil, nil, ks, &eKGhf)
+var s0bK4 = f("SourceLanguageCode", &i55VQ, nil, nil, ks, &e0bK4)
+var stNqw = f("TargetLanguageCodes", &iBHkT, &mBHkT, nil, kL, &etNqw)
+var sBVVq = f("EncryptionKey", &i4A8R, &m4A8R, nil, kT, &eBVVq)
+var sCjyD = f("SizeBytes", &iaffA, nil, nil, ki, &eCjyD)
+var sg2Tq = f("TermCount", &iaffA, nil, nil, ki, &eg2Tq)
+var sbVa2 = f("CreatedAt", &inIVj, nil, nil, kt, &ebVa2)
+var sdMaA = f("LastUpdatedAt", &inIVj, nil, nil, kt, &edMaA)
+var sBG5E = f("Directionality", &iyV7O, &myV7O, nil, ke, &eBG5E)
+var sdpJX = f("Message", &i3mwk, nil, nil, ks, &edpJX)
+var sBs13 = f("SkippedTermCount", &iaffA, nil, nil, ki, &eBs13)
+var sumLV = f("Format", &ioAdm, &moAdm, nil, ke, &eumLV)
+var swGtN = s(&iwGtN, &mwGtN, nil, kL, &ewGtN)
+var sVFal = f("member", &imwcn, &mmwcn, nil, kT, &eVFal)
+var sOa1d = s(&iOa1d, &mOa1d, nil, kL, &eOa1d)
+var sNDGz = f("member", &it002, &mt002, nil, kT, &eNDGz)
+var sikxL = s(&iikxL, &mikxL, &t2, kT, &eikxL)
+var skM8I = f("Message", &iLdlk, nil, nil, ks, &ekM8I)
+var sodr2 = s(&iodr2, &modr2, nil, kT, &eodr2)
+var saINN = f("JobName", &iz9PM, nil, nil, ks, &eaINN)
+var s9fH4 = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &e9fH4)
+var si1gk = f("SubmittedBeforeTime", &inIVj, nil, nil, kt, &ei1gk)
+var sL5Ju = f("SubmittedAfterTime", &inIVj, nil, nil, kt, &eL5Ju)
+var svd8C = s(&ivd8C, &mvd8C, nil, kT, &evd8C)
+var s1Kzv = f("JobId", &i00Ac, nil, nil, ks, &e1Kzv)
+var sUJwJ = f("JobName", &iz9PM, nil, nil, ks, &eUJwJ)
+var sDgyC = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eDgyC)
+var sPJ22 = f("JobDetails", &iGwq7, &mGwq7, nil, kT, &ePJ22)
+var smjMO = f("SourceLanguageCode", &i55VQ, nil, nil, ks, &emjMO)
+var s3v7K = f("TargetLanguageCodes", &i8ZyI, &m8ZyI, nil, kL, &e3v7K)
+var sCuTG = f("TerminologyNames", &ixEh6, &mxEh6, nil, kL, &eCuTG)
+var sl8sF = f("ParallelDataNames", &ixEh6, &mxEh6, nil, kL, &el8sF)
+var s902M = f("Message", &i3mwk, nil, nil, ks, &e902M)
+var sw80M = f("SubmittedTime", &inIVj, nil, nil, kt, &ew80M)
+var sW9s3 = f("EndTime", &inIVj, nil, nil, kt, &eW9s3)
+var sgAjO = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &egAjO)
+var soKp3 = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eoKp3)
+var sSGxA = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eSGxA)
+var shU3u = f("Settings", &ibIvm, &mbIvm, nil, kT, &ehU3u)
+var sTjtS = s(&iTjtS, &mTjtS, nil, kL, &eTjtS)
+var sVkaD = f("member", &ivd8C, &mvd8C, nil, kT, &eVkaD)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var srBxz = s(&irBxz, &mrBxz, &t8, kT, &erBxz)
+var suCcj = f("Message", &iLdlk, nil, nil, ks, &euCcj)
+var sMPOC = s(&iMPOC, &mMPOC, &t2, kT, &eMPOC)
+var sj1Vo = f("message", &iLdlk, nil, nil, ks, &ej1Vo)
+var s7viU = f("ResourceArn", &iL3Ec, nil, nil, ks, &e7viU)
+var sqdn0 = s(&iqdn0, &mqdn0, nil, kT, &eqdn0)
+var spfUK = f("Content", &ioAh1, nil, &t3, kb, &epfUK)
+var soAh1 = s(&ioAh1, nil, &t4, kb, &eoAh1)
+var scUv2 = s(&icUv2, nil, nil, ks, &ecUv2)
+var sbIvm = s(&ibIvm, &mbIvm, nil, kT, &ebIvm)
+var slj72 = f("Formality", &igTb9, &mgTb9, nil, ke, &elj72)
+var s16Qj = f("Profanity", &iI9LV, &mI9LV, nil, ke, &e16Qj)
+var sIxSi = f("Brevity", &ieqrx, &meqrx, nil, ke, &eIxSi)
+var s3mwk = s(&i3mwk, nil, nil, ks, &e3mwk)
+var sKmpp = s(&iKmpp, &mKmpp, &t2, kT, &eKmpp)
+var sCSit = f("Message", &iLdlk, nil, nil, ks, &eCSit)
+var sn09J = f("DisplayLanguageCode", &i55VQ, nil, nil, ks, &en09J)
+var sPpk2 = s(&iPpk2, &mPpk2, &t2, kT, &ePpk2)
+var skaGU = f("Message", &iLdlk, nil, nil, ks, &ekaGU)
+var sIEmP = f("SourceLanguageCode", &i55VQ, nil, nil, ks, &eIEmP)
+var sbxzG = f("TargetLanguageCode", &i55VQ, nil, nil, ks, &ebxzG)
+var sHJC5 = s(&iHJC5, &mHJC5, nil, kT, &eHJC5)
+var scYp4 = f("Name", &iSKtp, nil, nil, ks, &ecYp4)
+var szDtu = f("Description", &iaKgY, nil, nil, ks, &ezDtu)
+var s3YPi = f("ParallelDataConfig", &iKlcT, &mKlcT, nil, kT, &e3YPi)
+var s2LkE = f("EncryptionKey", &i4A8R, &m4A8R, nil, kT, &e2LkE)
+var sWuFu = f("ClientToken", &iINY0, nil, nil, ks, &eWuFu)
+var stZGv = f("Tags", &ivT8A, &mvT8A, nil, kL, &etZGv)
+var s8w7u = s(&i8w7u, &m8w7u, nil, kT, &e8w7u)
+var sxpWG = f("Name", &iSKtp, nil, nil, ks, &expWG)
+var sODvl = f("Status", &ifbzB, &mfbzB, nil, ke, &eODvl)
+var sF6sn = s(&iF6sn, &mF6sn, nil, kT, &eF6sn)
+var s6i61 = f("Name", &iSKtp, nil, nil, ks, &e6i61)
+var sQoFY = s(&iQoFY, &mQoFY, nil, kT, &eQoFY)
+var sEWPn = f("Name", &iSKtp, nil, nil, ks, &eEWPn)
+var so6je = f("Status", &ifbzB, &mfbzB, nil, ke, &eo6je)
+var sW6Bz = s(&iW6Bz, &mW6Bz, nil, kT, &eW6Bz)
+var sukbE = f("Name", &iSKtp, nil, nil, ks, &eukbE)
+var sZPuV = s(&iZPuV, &mZPuV, nil, kT, &eZPuV)
+var sIGEJ = f("JobId", &i00Ac, nil, nil, ks, &eIGEJ)
+var sXoGA = s(&iXoGA, &mXoGA, nil, kT, &eXoGA)
+var sLFWG = f("TextTranslationJobProperties", &ivd8C, &mvd8C, nil, kT, &eLFWG)
+var sUs3s = s(&iUs3s, &mUs3s, nil, kT, &eUs3s)
+var sWoUN = f("Name", &iSKtp, nil, nil, ks, &eWoUN)
+var s69Wj = s(&i69Wj, &m69Wj, nil, kT, &e69Wj)
+var sWTVQ = f("ParallelDataProperties", &ihZX9, &mhZX9, nil, kT, &eWTVQ)
+var s62cr = f("DataLocation", &iJE2W, &mJE2W, nil, kT, &e62cr)
+var sjOfK = f("AuxiliaryDataLocation", &iJE2W, &mJE2W, nil, kT, &ejOfK)
+var sXHsa = f("LatestUpdateAttemptAuxiliaryDataLocation", &iJE2W, &mJE2W, nil, kT, &eXHsa)
+var srisf = s(&irisf, &mrisf, nil, kT, &erisf)
+var sLLiA = f("Name", &iSKtp, nil, nil, ks, &eLLiA)
+var sQYLW = f("TerminologyDataFormat", &ioAdm, &moAdm, nil, ke, &eQYLW)
+var srkUd = s(&irkUd, &mrkUd, nil, kT, &erkUd)
+var sCc7p = f("TerminologyProperties", &imwcn, &mmwcn, nil, kT, &eCc7p)
+var sZsxC = f("TerminologyDataLocation", &i2s2y, &m2s2y, nil, kT, &eZsxC)
+var ssF0o = f("AuxiliaryDataLocation", &i2s2y, &m2s2y, nil, kT, &esF0o)
+var sqpzx = s(&iqpzx, &mqpzx, nil, kT, &eqpzx)
+var s2Ae9 = f("Name", &iSKtp, nil, nil, ks, &e2Ae9)
+var sYXRa = f("MergeStrategy", &iwImz, &mwImz, nil, ke, &eYXRa)
+var sm5Fv = f("Description", &iaKgY, nil, nil, ks, &em5Fv)
+var ssi6z = f("TerminologyData", &iFexI, &mFexI, nil, kT, &esi6z)
+var s2NRy = f("EncryptionKey", &i4A8R, &m4A8R, nil, kT, &e2NRy)
+var sfpjk = f("Tags", &ivT8A, &mvT8A, nil, kL, &efpjk)
+var sYrRC = s(&iYrRC, &mYrRC, nil, kT, &eYrRC)
+var sUDjJ = f("TerminologyProperties", &imwcn, &mmwcn, nil, kT, &eUDjJ)
+var soQSk = f("AuxiliaryDataLocation", &i2s2y, &m2s2y, nil, kT, &eoQSk)
+var sL3wm = s(&iL3wm, &mL3wm, nil, kT, &eL3wm)
+var skjN7 = f("DisplayLanguageCode", &iboyV, &mboyV, nil, ke, &ekjN7)
+var s64SD = f("NextToken", &iEW8R, nil, nil, ks, &e64SD)
+var sl9ud = f("MaxResults", &idmBR, nil, nil, ki, &el9ud)
+var sziGP = s(&iziGP, &mziGP, nil, kT, &eziGP)
+var sZwk8 = f("Languages", &isMd3, &msMd3, nil, kL, &eZwk8)
+var sxR0I = f("DisplayLanguageCode", &iboyV, &mboyV, nil, ke, &exR0I)
+var spita = f("NextToken", &iEW8R, nil, nil, ks, &epita)
+var swlpG = s(&iwlpG, &mwlpG, nil, kT, &ewlpG)
+var sUJpR = f("NextToken", &iEW8R, nil, nil, ks, &eUJpR)
+var s9kGZ = f("MaxResults", &idmBR, nil, nil, ki, &e9kGZ)
+var sisqN = s(&iisqN, &misqN, nil, kT, &eisqN)
+var stOGO = f("ParallelDataPropertiesList", &iEYdk, &mEYdk, nil, kL, &etOGO)
+var sHGdW = f("NextToken", &iEW8R, nil, nil, ks, &eHGdW)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &iL3Ec, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var s9kEb = s(&i9kEb, &m9kEb, nil, kT, &e9kEb)
+var sf78s = f("NextToken", &iEW8R, nil, nil, ks, &ef78s)
+var sRDMo = f("MaxResults", &idmBR, nil, nil, ki, &eRDMo)
+var spgs6 = s(&ipgs6, &mpgs6, nil, kT, &epgs6)
+var s3NA2 = f("TerminologyPropertiesList", &iwGtN, &mwGtN, nil, kL, &e3NA2)
+var stx1e = f("NextToken", &iEW8R, nil, nil, ks, &etx1e)
+var sJfAY = s(&iJfAY, &mJfAY, nil, kT, &eJfAY)
+var sq4GI = f("Filter", &iodr2, &modr2, nil, kT, &eq4GI)
+var sLThd = f("NextToken", &iEW8R, nil, nil, ks, &eLThd)
+var svNh6 = f("MaxResults", &idmBR, nil, nil, ki, &evNh6)
+var sycU3 = s(&iycU3, &mycU3, nil, kT, &eycU3)
+var sc0Ht = f("TextTranslationJobPropertiesList", &iTjtS, &mTjtS, nil, kL, &ec0Ht)
+var sWg74 = f("NextToken", &iEW8R, nil, nil, ks, &eWg74)
+var sGLAo = s(&iGLAo, &mGLAo, nil, kT, &eGLAo)
+var s6SdE = f("JobName", &iz9PM, nil, nil, ks, &e6SdE)
+var sPlJU = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &ePlJU)
+var seL0S = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eeL0S)
+var spWa4 = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &epWa4)
+var seFH1 = f("SourceLanguageCode", &i55VQ, nil, nil, ks, &eeFH1)
+var sY4wO = f("TargetLanguageCodes", &i8ZyI, &m8ZyI, nil, kL, &eY4wO)
+var sHWYW = f("TerminologyNames", &ixEh6, &mxEh6, nil, kL, &eHWYW)
+var s6Krl = f("ParallelDataNames", &ixEh6, &mxEh6, nil, kL, &e6Krl)
+var sOm3g = f("ClientToken", &iINY0, nil, nil, ks, &eOm3g)
+var sAPEl = f("Settings", &ibIvm, &mbIvm, nil, kT, &eAPEl)
+var sKsSH = s(&iKsSH, &mKsSH, nil, kT, &eKsSH)
+var sICfO = f("JobId", &i00Ac, nil, nil, ks, &eICfO)
+var sXuY9 = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eXuY9)
+var sju3Q = s(&iju3Q, &mju3Q, nil, kT, &eju3Q)
+var sULMV = f("JobId", &i00Ac, nil, nil, ks, &eULMV)
+var sTTFA = s(&iTTFA, &mTTFA, nil, kT, &eTTFA)
+var slor2 = f("JobId", &i00Ac, nil, nil, ks, &elor2)
+var s8zcr = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &e8zcr)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &iL3Ec, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var s1zLW = s(&i1zLW, &m1zLW, nil, kT, &e1zLW)
+var shCDj = f("Document", &iM8sR, &mM8sR, nil, kT, &ehCDj)
+var sfESF = f("TerminologyNames", &ixEh6, &mxEh6, nil, kL, &efESF)
+var slcyZ = f("SourceLanguageCode", &i55VQ, nil, nil, ks, &elcyZ)
+var sVYlX = f("TargetLanguageCode", &i55VQ, nil, nil, ks, &eVYlX)
+var s17Ay = f("Settings", &ibIvm, &mbIvm, nil, kT, &e17Ay)
+var sR490 = s(&iR490, &mR490, nil, kT, &eR490)
+var sxUNq = f("TranslatedDocument", &iqdn0, &mqdn0, nil, kT, &exUNq)
+var sRypL = f("SourceLanguageCode", &i55VQ, nil, nil, ks, &eRypL)
+var sNrTk = f("TargetLanguageCode", &i55VQ, nil, nil, ks, &eNrTk)
+var stiLj = f("AppliedTerminologies", &ivxi4, &mvxi4, nil, kL, &etiLj)
+var s3Vy2 = f("AppliedSettings", &ibIvm, &mbIvm, nil, kT, &e3Vy2)
+var s5eC2 = s(&i5eC2, &m5eC2, nil, kT, &e5eC2)
+var sMn5C = f("Text", &idj65, nil, nil, ks, &eMn5C)
+var sHnZc = f("TerminologyNames", &ixEh6, &mxEh6, nil, kL, &eHnZc)
+var sphS5 = f("SourceLanguageCode", &i55VQ, nil, nil, ks, &ephS5)
+var sjq1C = f("TargetLanguageCode", &i55VQ, nil, nil, ks, &ejq1C)
+var sLdjZ = f("Settings", &ibIvm, &mbIvm, nil, kT, &eLdjZ)
+var soko9 = s(&ioko9, &moko9, nil, kT, &eoko9)
+var sELUB = f("TranslatedText", &icUv2, nil, nil, ks, &eELUB)
+var sy04O = f("SourceLanguageCode", &i55VQ, nil, nil, ks, &ey04O)
+var s7z68 = f("TargetLanguageCode", &i55VQ, nil, nil, ks, &e7z68)
+var sLcLS = f("AppliedTerminologies", &ivxi4, &mvxi4, nil, kL, &eLcLS)
+var siMye = f("AppliedSettings", &ibIvm, &mbIvm, nil, kT, &eiMye)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &iL3Ec, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sUicD = s(&iUicD, &mUicD, nil, kT, &eUicD)
+var sTbDq = f("Name", &iSKtp, nil, nil, ks, &eTbDq)
+var srKuP = f("Description", &iaKgY, nil, nil, ks, &erKuP)
+var sqYod = f("ParallelDataConfig", &iKlcT, &mKlcT, nil, kT, &eqYod)
+var sq1r1 = f("ClientToken", &iINY0, nil, nil, ks, &eq1r1)
+var s8IKM = s(&i8IKM, &m8IKM, nil, kT, &e8IKM)
+var sBP9b = f("Name", &iSKtp, nil, nil, ks, &eBP9b)
+var sDco1 = f("Status", &ifbzB, &mfbzB, nil, ke, &eDco1)
+var schxV = f("LatestUpdateAttemptStatus", &ifbzB, &mfbzB, nil, ke, &echxV)
+var sguPl = f("LatestUpdateAttemptAt", &inIVj, nil, nil, kt, &eguPl)
+
+var CreateParallelData = &sDPIW
+
+var DeleteParallelData = &sqndn
+
+var DeleteTerminology = &s1Oa7
+
+var DescribeTextTranslationJob = &szk0H
+
+var GetParallelData = &sP6qg
+
+var GetTerminology = &sxMkA
+
+var ImportTerminology = &s6Ssz
+
+var ListLanguages = &srQsg
+
+var ListParallelData = &sHrWO
+
+var ListTagsForResource = &sM9Sf
+
+var ListTerminologies = &ssPec
+
+var ListTextTranslationJobs = &s21Sc
+
+var StartTextTranslationJob = &sFhhG
+
+var StopTextTranslationJob = &sVX1u
+
+var TagResource = &sTF9d
+
+var TranslateDocument = &sPoEd
+
+var TranslateText = &scbwy
+
+var UntagResource = &sdZFM
+
+var UpdateParallelData = &sd8Ee
+
+var _AWSShineFrontendService_20170701 = &swIeo
+
+var AppliedTerminology = &s3FOi
+var AppliedTerminology_Name = &sKEYC
+var AppliedTerminology_Terms = &s1plE
+
+var _AppliedTerminologyList = &svxi4
+var _AppliedTerminologyList_member = &syeBE
+
+var _BoundedLengthString = &sdj65
+
+var Brevity = &seqrx
+var Brevity_ON = &sYfBy
+
+var _ClientTokenString = &sINY0
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_Message = &sBycr
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _ContentType = &suBZk
+
+var _Description = &saKgY
+
+var DetectedLanguageLowConfidenceException = &s0L43
+var DetectedLanguageLowConfidenceException_Message = &sF7Al
+var DetectedLanguageLowConfidenceException_DetectedLanguageCode = &sFDbI
+
+var Directionality = &syV7O
+var Directionality_UNI = &s9uS4
+var Directionality_MULTI = &sm5mZ
+
+var DisplayLanguageCode = &sboyV
+var DisplayLanguageCode_DE = &sBtbj
+var DisplayLanguageCode_EN = &sSOAI
+var DisplayLanguageCode_ES = &sijWQ
+var DisplayLanguageCode_FR = &sg7tr
+var DisplayLanguageCode_IT = &sLgLx
+var DisplayLanguageCode_JA = &sAz8x
+var DisplayLanguageCode_KO = &sKGSq
+var DisplayLanguageCode_PT = &sBv2k
+var DisplayLanguageCode_ZH = &sMYv3
+var DisplayLanguageCode_ZH_TW = &s2muL
+
+var Document = &sM8sR
+var Document_Content = &sBFEE
+var Document_ContentType = &sX2NG
+
+var _DocumentContent = &sey8T
+
+var EncryptionKey = &s4A8R
+var EncryptionKey_Type = &sF3Zn
+var EncryptionKey_Id = &sNPIx
+
+var _EncryptionKeyID = &sfRzG
+
+var EncryptionKeyType = &seP2r
+var EncryptionKeyType_KMS = &s6TWi
+
+var Formality = &sgTb9
+var Formality_FORMAL = &sA1v4
+var Formality_INFORMAL = &soM3N
+
+var _IamRoleArn = &sXW48
+
+var InputDataConfig = &sb6mr
+var InputDataConfig_S3Uri = &soHTJ
+var InputDataConfig_ContentType = &sm5Ms
+
+var _Integer = &saffA
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var InvalidFilterException = &srJu9
+var InvalidFilterException_Message = &sKiHn
+
+var InvalidParameterValueException = &sKsSt
+var InvalidParameterValueException_Message = &spcHR
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+
+var JobDetails = &sGwq7
+var JobDetails_TranslatedDocumentsCount = &sE9qP
+var JobDetails_DocumentsWithErrorsCount = &skBfR
+var JobDetails_InputDocumentsCount = &sVt4N
+
+var _JobId = &s00Ac
+
+var _JobName = &sz9PM
+
+var JobStatus = &suDlJ
+var JobStatus_SUBMITTED = &suHLS
+var JobStatus_IN_PROGRESS = &szV1b
+var JobStatus_COMPLETED = &sx2aP
+var JobStatus_COMPLETED_WITH_ERROR = &sVh94
+var JobStatus_FAILED = &sVHJ7
+var JobStatus_STOP_REQUESTED = &sW4Ga
+var JobStatus_STOPPED = &sb8qm
+
+var Language = &sGwaT
+var Language_LanguageName = &ssXJv
+var Language_LanguageCode = &sMpoJ
+
+var _LanguageCodeString = &s55VQ
+
+var _LanguageCodeStringList = &sBHkT
+var _LanguageCodeStringList_member = &suOSl
+
+var _LanguagesList = &ssMd3
+var _LanguagesList_member = &sD8Ag
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var _LocalizedNameString = &scN1Y
+
+var _Long = &shAv0
+
+var _MaxResultsInteger = &sdmBR
+
+var MergeStrategy = &swImz
+var MergeStrategy_OVERWRITE = &stKVp
+
+var _NextToken = &sEW8R
+
+var OutputDataConfig = &ssBLF
+var OutputDataConfig_S3Uri = &syk3X
+var OutputDataConfig_EncryptionKey = &s1pz7
+
+var _ParallelDataArn = &smtWf
+
+var ParallelDataConfig = &sKlcT
+var ParallelDataConfig_S3Uri = &sYO5y
+var ParallelDataConfig_Format = &sXCYB
+
+var ParallelDataDataLocation = &sJE2W
+var ParallelDataDataLocation_RepositoryType = &sImTF
+var ParallelDataDataLocation_Location = &sdfl7
+
+var ParallelDataFormat = &sHLVA
+var ParallelDataFormat_TSV = &son4C
+var ParallelDataFormat_CSV = &s2YYX
+var ParallelDataFormat_TMX = &s70JP
+
+var ParallelDataProperties = &shZX9
+var ParallelDataProperties_Name = &sfLyX
+var ParallelDataProperties_Arn = &sjaEk
+var ParallelDataProperties_Description = &s3iqA
+var ParallelDataProperties_Status = &sLFB9
+var ParallelDataProperties_SourceLanguageCode = &sFPiQ
+var ParallelDataProperties_TargetLanguageCodes = &sC5EA
+var ParallelDataProperties_ParallelDataConfig = &s7uCg
+var ParallelDataProperties_Message = &sGjup
+var ParallelDataProperties_ImportedDataSize = &sNJfq
+var ParallelDataProperties_ImportedRecordCount = &sN9cP
+var ParallelDataProperties_FailedRecordCount = &sWmk6
+var ParallelDataProperties_SkippedRecordCount = &sT6ss
+var ParallelDataProperties_EncryptionKey = &svI6W
+var ParallelDataProperties_CreatedAt = &sbbwL
+var ParallelDataProperties_LastUpdatedAt = &sAA5t
+var ParallelDataProperties_LatestUpdateAttemptStatus = &sZYww
+var ParallelDataProperties_LatestUpdateAttemptAt = &sFvLZ
+
+var _ParallelDataPropertiesList = &sEYdk
+var _ParallelDataPropertiesList_member = &s5yiX
+
+var ParallelDataStatus = &sfbzB
+var ParallelDataStatus_CREATING = &s27ar
+var ParallelDataStatus_UPDATING = &s37U3
+var ParallelDataStatus_ACTIVE = &sNd8g
+var ParallelDataStatus_DELETING = &s8SCm
+var ParallelDataStatus_FAILED = &sO0RN
+
+var Profanity = &sI9LV
+var Profanity_MASK = &sPu0o
+
+var _ResourceArn = &sL3Ec
+
+var _ResourceName = &sSKtp
+
+var _ResourceNameList = &sxEh6
+var _ResourceNameList_member = &sv4Pp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _S3Uri = &so8vO
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_Message = &sdz7I
+
+var _String = &sLdlk
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _TargetLanguageCodeStringList = &s8ZyI
+var _TargetLanguageCodeStringList_member = &sLCxW
+
+var Term = &st002
+var Term_SourceText = &s4DAX
+var Term_TargetText = &sk5l1
+
+var _TerminologyArn = &sBkyZ
+
+var TerminologyData = &sFexI
+var TerminologyData_File = &sR4GY
+var TerminologyData_Format = &suLAJ
+var TerminologyData_Directionality = &sHhGn
+
+var TerminologyDataFormat = &soAdm
+var TerminologyDataFormat_CSV = &sd2M5
+var TerminologyDataFormat_TMX = &sSY4j
+var TerminologyDataFormat_TSV = &sbm3p
+
+var TerminologyDataLocation = &s2s2y
+var TerminologyDataLocation_RepositoryType = &sP8Qt
+var TerminologyDataLocation_Location = &sIi4i
+
+var _TerminologyFile = &sK6iO
+
+var TerminologyProperties = &smwcn
+var TerminologyProperties_Name = &sKoD7
+var TerminologyProperties_Description = &sgwIl
+var TerminologyProperties_Arn = &sKGhf
+var TerminologyProperties_SourceLanguageCode = &s0bK4
+var TerminologyProperties_TargetLanguageCodes = &stNqw
+var TerminologyProperties_EncryptionKey = &sBVVq
+var TerminologyProperties_SizeBytes = &sCjyD
+var TerminologyProperties_TermCount = &sg2Tq
+var TerminologyProperties_CreatedAt = &sbVa2
+var TerminologyProperties_LastUpdatedAt = &sdMaA
+var TerminologyProperties_Directionality = &sBG5E
+var TerminologyProperties_Message = &sdpJX
+var TerminologyProperties_SkippedTermCount = &sBs13
+var TerminologyProperties_Format = &sumLV
+
+var _TerminologyPropertiesList = &swGtN
+var _TerminologyPropertiesList_member = &sVFal
+
+var _TermList = &sOa1d
+var _TermList_member = &sNDGz
+
+var TextSizeLimitExceededException = &sikxL
+var TextSizeLimitExceededException_Message = &skM8I
+
+var TextTranslationJobFilter = &sodr2
+var TextTranslationJobFilter_JobName = &saINN
+var TextTranslationJobFilter_JobStatus = &s9fH4
+var TextTranslationJobFilter_SubmittedBeforeTime = &si1gk
+var TextTranslationJobFilter_SubmittedAfterTime = &sL5Ju
+
+var TextTranslationJobProperties = &svd8C
+var TextTranslationJobProperties_JobId = &s1Kzv
+var TextTranslationJobProperties_JobName = &sUJwJ
+var TextTranslationJobProperties_JobStatus = &sDgyC
+var TextTranslationJobProperties_JobDetails = &sPJ22
+var TextTranslationJobProperties_SourceLanguageCode = &smjMO
+var TextTranslationJobProperties_TargetLanguageCodes = &s3v7K
+var TextTranslationJobProperties_TerminologyNames = &sCuTG
+var TextTranslationJobProperties_ParallelDataNames = &sl8sF
+var TextTranslationJobProperties_Message = &s902M
+var TextTranslationJobProperties_SubmittedTime = &sw80M
+var TextTranslationJobProperties_EndTime = &sW9s3
+var TextTranslationJobProperties_InputDataConfig = &sgAjO
+var TextTranslationJobProperties_OutputDataConfig = &soKp3
+var TextTranslationJobProperties_DataAccessRoleArn = &sSGxA
+var TextTranslationJobProperties_Settings = &shU3u
+
+var _TextTranslationJobPropertiesList = &sTjtS
+var _TextTranslationJobPropertiesList_member = &sVkaD
+
+var _Timestamp = &snIVj
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_Message = &suCcj
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_message = &sj1Vo
+var TooManyTagsException_ResourceArn = &s7viU
+
+var TranslatedDocument = &sqdn0
+var TranslatedDocument_Content = &spfUK
+
+var _TranslatedDocumentContent = &soAh1
+
+var _TranslatedTextString = &scUv2
+
+var TranslationSettings = &sbIvm
+var TranslationSettings_Formality = &slj72
+var TranslationSettings_Profanity = &s16Qj
+var TranslationSettings_Brevity = &sIxSi
+
+var _UnboundedLengthString = &s3mwk
+
+var UnsupportedDisplayLanguageCodeException = &sKmpp
+var UnsupportedDisplayLanguageCodeException_Message = &sCSit
+var UnsupportedDisplayLanguageCodeException_DisplayLanguageCode = &sn09J
+
+var UnsupportedLanguagePairException = &sPpk2
+var UnsupportedLanguagePairException_Message = &skaGU
+var UnsupportedLanguagePairException_SourceLanguageCode = &sIEmP
+var UnsupportedLanguagePairException_TargetLanguageCode = &sbxzG
+
+var CreateParallelDataRequest = &sHJC5
+var CreateParallelDataRequest_Name = &scYp4
+var CreateParallelDataRequest_Description = &szDtu
+var CreateParallelDataRequest_ParallelDataConfig = &s3YPi
+var CreateParallelDataRequest_EncryptionKey = &s2LkE
+var CreateParallelDataRequest_ClientToken = &sWuFu
+var CreateParallelDataRequest_Tags = &stZGv
+
+var CreateParallelDataResponse = &s8w7u
+var CreateParallelDataResponse_Name = &sxpWG
+var CreateParallelDataResponse_Status = &sODvl
+
+var DeleteParallelDataRequest = &sF6sn
+var DeleteParallelDataRequest_Name = &s6i61
+
+var DeleteParallelDataResponse = &sQoFY
+var DeleteParallelDataResponse_Name = &sEWPn
+var DeleteParallelDataResponse_Status = &so6je
+
+var DeleteTerminologyRequest = &sW6Bz
+var DeleteTerminologyRequest_Name = &sukbE
+
+var DescribeTextTranslationJobRequest = &sZPuV
+var DescribeTextTranslationJobRequest_JobId = &sIGEJ
+
+var DescribeTextTranslationJobResponse = &sXoGA
+var DescribeTextTranslationJobResponse_TextTranslationJobProperties = &sLFWG
+
+var GetParallelDataRequest = &sUs3s
+var GetParallelDataRequest_Name = &sWoUN
+
+var GetParallelDataResponse = &s69Wj
+var GetParallelDataResponse_ParallelDataProperties = &sWTVQ
+var GetParallelDataResponse_DataLocation = &s62cr
+var GetParallelDataResponse_AuxiliaryDataLocation = &sjOfK
+var GetParallelDataResponse_LatestUpdateAttemptAuxiliaryDataLocation = &sXHsa
+
+var GetTerminologyRequest = &srisf
+var GetTerminologyRequest_Name = &sLLiA
+var GetTerminologyRequest_TerminologyDataFormat = &sQYLW
+
+var GetTerminologyResponse = &srkUd
+var GetTerminologyResponse_TerminologyProperties = &sCc7p
+var GetTerminologyResponse_TerminologyDataLocation = &sZsxC
+var GetTerminologyResponse_AuxiliaryDataLocation = &ssF0o
+
+var ImportTerminologyRequest = &sqpzx
+var ImportTerminologyRequest_Name = &s2Ae9
+var ImportTerminologyRequest_MergeStrategy = &sYXRa
+var ImportTerminologyRequest_Description = &sm5Fv
+var ImportTerminologyRequest_TerminologyData = &ssi6z
+var ImportTerminologyRequest_EncryptionKey = &s2NRy
+var ImportTerminologyRequest_Tags = &sfpjk
+
+var ImportTerminologyResponse = &sYrRC
+var ImportTerminologyResponse_TerminologyProperties = &sUDjJ
+var ImportTerminologyResponse_AuxiliaryDataLocation = &soQSk
+
+var ListLanguagesRequest = &sL3wm
+var ListLanguagesRequest_DisplayLanguageCode = &skjN7
+var ListLanguagesRequest_NextToken = &s64SD
+var ListLanguagesRequest_MaxResults = &sl9ud
+
+var ListLanguagesResponse = &sziGP
+var ListLanguagesResponse_Languages = &sZwk8
+var ListLanguagesResponse_DisplayLanguageCode = &sxR0I
+var ListLanguagesResponse_NextToken = &spita
+
+var ListParallelDataRequest = &swlpG
+var ListParallelDataRequest_NextToken = &sUJpR
+var ListParallelDataRequest_MaxResults = &s9kGZ
+
+var ListParallelDataResponse = &sisqN
+var ListParallelDataResponse_ParallelDataPropertiesList = &stOGO
+var ListParallelDataResponse_NextToken = &sHGdW
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListTerminologiesRequest = &s9kEb
+var ListTerminologiesRequest_NextToken = &sf78s
+var ListTerminologiesRequest_MaxResults = &sRDMo
+
+var ListTerminologiesResponse = &spgs6
+var ListTerminologiesResponse_TerminologyPropertiesList = &s3NA2
+var ListTerminologiesResponse_NextToken = &stx1e
+
+var ListTextTranslationJobsRequest = &sJfAY
+var ListTextTranslationJobsRequest_Filter = &sq4GI
+var ListTextTranslationJobsRequest_NextToken = &sLThd
+var ListTextTranslationJobsRequest_MaxResults = &svNh6
+
+var ListTextTranslationJobsResponse = &sycU3
+var ListTextTranslationJobsResponse_TextTranslationJobPropertiesList = &sc0Ht
+var ListTextTranslationJobsResponse_NextToken = &sWg74
+
+var StartTextTranslationJobRequest = &sGLAo
+var StartTextTranslationJobRequest_JobName = &s6SdE
+var StartTextTranslationJobRequest_InputDataConfig = &sPlJU
+var StartTextTranslationJobRequest_OutputDataConfig = &seL0S
+var StartTextTranslationJobRequest_DataAccessRoleArn = &spWa4
+var StartTextTranslationJobRequest_SourceLanguageCode = &seFH1
+var StartTextTranslationJobRequest_TargetLanguageCodes = &sY4wO
+var StartTextTranslationJobRequest_TerminologyNames = &sHWYW
+var StartTextTranslationJobRequest_ParallelDataNames = &s6Krl
+var StartTextTranslationJobRequest_ClientToken = &sOm3g
+var StartTextTranslationJobRequest_Settings = &sAPEl
+
+var StartTextTranslationJobResponse = &sKsSH
+var StartTextTranslationJobResponse_JobId = &sICfO
+var StartTextTranslationJobResponse_JobStatus = &sXuY9
+
+var StopTextTranslationJobRequest = &sju3Q
+var StopTextTranslationJobRequest_JobId = &sULMV
+
+var StopTextTranslationJobResponse = &sTTFA
+var StopTextTranslationJobResponse_JobId = &slor2
+var StopTextTranslationJobResponse_JobStatus = &s8zcr
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var TranslateDocumentRequest = &s1zLW
+var TranslateDocumentRequest_Document = &shCDj
+var TranslateDocumentRequest_TerminologyNames = &sfESF
+var TranslateDocumentRequest_SourceLanguageCode = &slcyZ
+var TranslateDocumentRequest_TargetLanguageCode = &sVYlX
+var TranslateDocumentRequest_Settings = &s17Ay
+
+var TranslateDocumentResponse = &sR490
+var TranslateDocumentResponse_TranslatedDocument = &sxUNq
+var TranslateDocumentResponse_SourceLanguageCode = &sRypL
+var TranslateDocumentResponse_TargetLanguageCode = &sNrTk
+var TranslateDocumentResponse_AppliedTerminologies = &stiLj
+var TranslateDocumentResponse_AppliedSettings = &s3Vy2
+
+var TranslateTextRequest = &s5eC2
+var TranslateTextRequest_Text = &sMn5C
+var TranslateTextRequest_TerminologyNames = &sHnZc
+var TranslateTextRequest_SourceLanguageCode = &sphS5
+var TranslateTextRequest_TargetLanguageCode = &sjq1C
+var TranslateTextRequest_Settings = &sLdjZ
+
+var TranslateTextResponse = &soko9
+var TranslateTextResponse_TranslatedText = &sELUB
+var TranslateTextResponse_SourceLanguageCode = &sy04O
+var TranslateTextResponse_TargetLanguageCode = &s7z68
+var TranslateTextResponse_AppliedTerminologies = &sLcLS
+var TranslateTextResponse_AppliedSettings = &siMye
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateParallelDataRequest = &sUicD
+var UpdateParallelDataRequest_Name = &sTbDq
+var UpdateParallelDataRequest_Description = &srKuP
+var UpdateParallelDataRequest_ParallelDataConfig = &sqYod
+var UpdateParallelDataRequest_ClientToken = &sq1r1
+
+var UpdateParallelDataResponse = &s8IKM
+var UpdateParallelDataResponse_Name = &sBP9b
+var UpdateParallelDataResponse_Status = &sDco1
+var UpdateParallelDataResponse_LatestUpdateAttemptStatus = &schxV
+var UpdateParallelDataResponse_LatestUpdateAttemptAt = &sguPl
+
+var AWSShineFrontendService_20170701 = &smithy.ServiceSchema{Schema: &swIeo, Version: "2017-07-01"}

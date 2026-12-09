@@ -7,196 +7,196 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetMedia                                 smithy.SchemaExtensions
-	e_AWSAcuityInletService                   smithy.SchemaExtensions
-	eClientLimitExceededException             smithy.SchemaExtensions
-	eClientLimitExceededException_Message     smithy.SchemaExtensions
-	eConnectionLimitExceededException         smithy.SchemaExtensions
-	eConnectionLimitExceededException_Message smithy.SchemaExtensions
-	e_ContentType                             smithy.SchemaExtensions
-	e_ContinuationToken                       smithy.SchemaExtensions
-	e_ErrorMessage                            smithy.SchemaExtensions
-	e_FragmentNumberString                    smithy.SchemaExtensions
-	eInvalidArgumentException                 smithy.SchemaExtensions
-	eInvalidArgumentException_Message         smithy.SchemaExtensions
-	eInvalidEndpointException                 smithy.SchemaExtensions
-	eInvalidEndpointException_Message         smithy.SchemaExtensions
-	eNotAuthorizedException                   smithy.SchemaExtensions
-	eNotAuthorizedException_Message           smithy.SchemaExtensions
-	e_Payload                                 smithy.SchemaExtensions
-	e_ResourceARN                             smithy.SchemaExtensions
-	eResourceNotFoundException                smithy.SchemaExtensions
-	eResourceNotFoundException_Message        smithy.SchemaExtensions
-	eStartSelector                            smithy.SchemaExtensions
-	eStartSelector_StartSelectorType          smithy.SchemaExtensions
-	eStartSelector_AfterFragmentNumber        smithy.SchemaExtensions
-	eStartSelector_StartTimestamp             smithy.SchemaExtensions
-	eStartSelector_ContinuationToken          smithy.SchemaExtensions
-	eStartSelectorType                        smithy.SchemaExtensions
-	eStartSelectorType_FRAGMENT_NUMBER        smithy.SchemaExtensions
-	eStartSelectorType_SERVER_TIMESTAMP       smithy.SchemaExtensions
-	eStartSelectorType_PRODUCER_TIMESTAMP     smithy.SchemaExtensions
-	eStartSelectorType_NOW                    smithy.SchemaExtensions
-	eStartSelectorType_EARLIEST               smithy.SchemaExtensions
-	eStartSelectorType_CONTINUATION_TOKEN     smithy.SchemaExtensions
-	e_StreamName                              smithy.SchemaExtensions
-	e_Timestamp                               smithy.SchemaExtensions
-	eGetMediaInput                            smithy.SchemaExtensions
-	eGetMediaInput_StreamName                 smithy.SchemaExtensions
-	eGetMediaInput_StreamARN                  smithy.SchemaExtensions
-	eGetMediaInput_StartSelector              smithy.SchemaExtensions
-	eGetMediaOutput                           smithy.SchemaExtensions
-	eGetMediaOutput_ContentType               smithy.SchemaExtensions
-	eGetMediaOutput_Payload                   smithy.SchemaExtensions
+const ns = "com.amazonaws.kinesisvideomedia"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	ke = smithy.ShapeTypeEnum
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iGetMedia                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "GetMedia"}
-	i_AWSAcuityInletService           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "AWSAcuityInletService"}
-	iClientLimitExceededException     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "ClientLimitExceededException"}
-	iConnectionLimitExceededException = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "ConnectionLimitExceededException"}
-	i_ContentType                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "ContentType"}
-	i_ContinuationToken               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "ContinuationToken"}
-	i_ErrorMessage                    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "ErrorMessage"}
-	i_FragmentNumberString            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "FragmentNumberString"}
-	iInvalidArgumentException         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "InvalidArgumentException"}
-	iInvalidEndpointException         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "InvalidEndpointException"}
-	iNotAuthorizedException           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "NotAuthorizedException"}
-	i_Payload                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "Payload"}
-	i_ResourceARN                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "ResourceARN"}
-	iResourceNotFoundException        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "ResourceNotFoundException"}
-	iStartSelector                    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "StartSelector"}
-	iStartSelectorType                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "StartSelectorType"}
-	i_StreamName                      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "StreamName"}
-	i_Timestamp                       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "Timestamp"}
-	iGetMediaInput                    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "GetMediaInput"}
-	iGetMediaOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideomedia", Name: "GetMediaOutput"}
-	pUnit                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var euCEl,
+	eGsKX,
+	eZlOy, eAnMV,
+	e7sbF, eWjIU,
+	euBZk,
+	e3uoN,
+	euPT3,
+	errJg,
+	eUyIE, eaPvg,
+	eGGt0, eJqLJ,
+	e6Yds, eCe6I,
+	eG5ZU,
+	eOvvl,
+	evunP, eYgrR,
+	exOBT, enO8X, en99a, eBUwS, e2Eii,
+	exgPN, eaO6G, e4PP2, epRDm, ebur5, eqeJT, eEzmw,
+	ehuRB,
+	enIVj,
+	eoUzZ, eMdgC, eRD5h, eHyzr,
+	eEfR9, eBmJw, e5kOO smithy.SchemaExtensions
+
+var iuCEl = n("GetMedia")
+var iGsKX = n("AWSAcuityInletService")
+var iZlOy = n("ClientLimitExceededException")
+var i7sbF = n("ConnectionLimitExceededException")
+var iuBZk = n("ContentType")
+var i3uoN = n("ContinuationToken")
+var iuPT3 = n("ErrorMessage")
+var irrJg = n("FragmentNumberString")
+var iUyIE = n("InvalidArgumentException")
+var iGGt0 = n("InvalidEndpointException")
+var i6Yds = n("NotAuthorizedException")
+var iG5ZU = n("Payload")
+var iOvvl = n("ResourceARN")
+var ivunP = n("ResourceNotFoundException")
+var ixOBT = n("StartSelector")
+var ixgPN = n("StartSelectorType")
+var ihuRB = n("StreamName")
+var inIVj = n("Timestamp")
+var ioUzZ = n("GetMediaInput")
+var iEfR9 = n("GetMediaOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getMedia",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
 
-var mClientLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sClientLimitExceededException_Message}}
-var mConnectionLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectionLimitExceededException_Message}}
-var mInvalidArgumentException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidArgumentException_Message}}
-var mInvalidEndpointException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidEndpointException_Message}}
-var mNotAuthorizedException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotAuthorizedException_Message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mStartSelector = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSelector_StartSelectorType, &sStartSelector_AfterFragmentNumber, &sStartSelector_StartTimestamp, &sStartSelector_ContinuationToken}}
-var mStartSelectorType = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSelectorType_FRAGMENT_NUMBER, &sStartSelectorType_SERVER_TIMESTAMP, &sStartSelectorType_PRODUCER_TIMESTAMP, &sStartSelectorType_NOW, &sStartSelectorType_EARLIEST, &sStartSelectorType_CONTINUATION_TOKEN}}
-var mGetMediaInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMediaInput_StreamName, &sGetMediaInput_StreamARN, &sGetMediaInput_StartSelector}}
-var mGetMediaOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMediaOutput_ContentType, &sGetMediaOutput_Payload}}
+var mZlOy = l(&sAnMV)
+var m7sbF = l(&sWjIU)
+var mUyIE = l(&saPvg)
+var mGGt0 = l(&sJqLJ)
+var m6Yds = l(&sCe6I)
+var mvunP = l(&sYgrR)
+var mxOBT = l(&snO8X, &sn99a, &sBUwS, &s2Eii)
+var mxgPN = l(&saO6G, &s4PP2, &spRDm, &sbur5, &sqeJT, &sEzmw)
+var moUzZ = l(&sMdgC, &sRD5h, &sHyzr)
+var mEfR9 = l(&sBmJw, &s5kOO)
 
-var sGetMedia = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedia, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetMedia})
-var s_AWSAcuityInletService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSAcuityInletService, Type: smithy.ShapeTypeService, Ext: &e_AWSAcuityInletService})
-var sClientLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientLimitExceededException, Members: &mClientLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eClientLimitExceededException})
-var sClientLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eClientLimitExceededException_Message})
-var sConnectionLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectionLimitExceededException, Members: &mConnectionLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eConnectionLimitExceededException})
-var sConnectionLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConnectionLimitExceededException_Message})
-var s_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContentType, Type: smithy.ShapeTypeString, Ext: &e_ContentType})
-var s_ContinuationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContinuationToken, Type: smithy.ShapeTypeString, Ext: &e_ContinuationToken})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_FragmentNumberString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FragmentNumberString, Type: smithy.ShapeTypeString, Ext: &e_FragmentNumberString})
-var sInvalidArgumentException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidArgumentException, Members: &mInvalidArgumentException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidArgumentException})
-var sInvalidArgumentException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidArgumentException_Message})
-var sInvalidEndpointException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidEndpointException, Members: &mInvalidEndpointException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidEndpointException})
-var sInvalidEndpointException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidEndpointException_Message})
-var sNotAuthorizedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotAuthorizedException, Members: &mNotAuthorizedException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eNotAuthorizedException})
-var sNotAuthorizedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNotAuthorizedException_Message})
-var s_Payload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Payload, Traits: &t3, Type: smithy.ShapeTypeBlob, Ext: &e_Payload})
-var s_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &e_ResourceARN})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sStartSelector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSelector, Members: &mStartSelector, Type: smithy.ShapeTypeStructure, Ext: &eStartSelector})
-var sStartSelector_StartSelectorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartSelectorType", ID: &iStartSelectorType, Members: &mStartSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eStartSelector_StartSelectorType})
-var sStartSelector_AfterFragmentNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AfterFragmentNumber", ID: &i_FragmentNumberString, Type: smithy.ShapeTypeString, Ext: &eStartSelector_AfterFragmentNumber})
-var sStartSelector_StartTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartSelector_StartTimestamp})
-var sStartSelector_ContinuationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContinuationToken", ID: &i_ContinuationToken, Type: smithy.ShapeTypeString, Ext: &eStartSelector_ContinuationToken})
-var sStartSelectorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSelectorType, Members: &mStartSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eStartSelectorType})
-var sStartSelectorType_FRAGMENT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FRAGMENT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartSelectorType_FRAGMENT_NUMBER})
-var sStartSelectorType_SERVER_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVER_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartSelectorType_SERVER_TIMESTAMP})
-var sStartSelectorType_PRODUCER_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCER_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartSelectorType_PRODUCER_TIMESTAMP})
-var sStartSelectorType_NOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartSelectorType_NOW})
-var sStartSelectorType_EARLIEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EARLIEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartSelectorType_EARLIEST})
-var sStartSelectorType_CONTINUATION_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTINUATION_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartSelectorType_CONTINUATION_TOKEN})
-var s_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &e_StreamName})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sGetMediaInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMediaInput, Members: &mGetMediaInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMediaInput})
-var sGetMediaInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eGetMediaInput_StreamName})
-var sGetMediaInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eGetMediaInput_StreamARN})
-var sGetMediaInput_StartSelector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartSelector", ID: &iStartSelector, Members: &mStartSelector, Type: smithy.ShapeTypeStructure, Ext: &eGetMediaInput_StartSelector})
-var sGetMediaOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMediaOutput, Members: &mGetMediaOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMediaOutput})
-var sGetMediaOutput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_ContentType, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &eGetMediaOutput_ContentType})
-var sGetMediaOutput_Payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Payload", ID: &i_Payload, Traits: &t6, Type: smithy.ShapeTypeBlob, Ext: &eGetMediaOutput_Payload})
+var suCEl = s(&iuCEl, nil, &t1, kO, &euCEl)
+var sGsKX = s(&iGsKX, nil, nil, kV, &eGsKX)
+var sZlOy = s(&iZlOy, &mZlOy, &t2, kT, &eZlOy)
+var sAnMV = f("Message", &iuPT3, nil, nil, ks, &eAnMV)
+var s7sbF = s(&i7sbF, &m7sbF, &t2, kT, &e7sbF)
+var sWjIU = f("Message", &iuPT3, nil, nil, ks, &eWjIU)
+var suBZk = s(&iuBZk, nil, nil, ks, &euBZk)
+var s3uoN = s(&i3uoN, nil, nil, ks, &e3uoN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var srrJg = s(&irrJg, nil, nil, ks, &errJg)
+var sUyIE = s(&iUyIE, &mUyIE, &t2, kT, &eUyIE)
+var saPvg = f("Message", &iuPT3, nil, nil, ks, &eaPvg)
+var sGGt0 = s(&iGGt0, &mGGt0, &t2, kT, &eGGt0)
+var sJqLJ = f("Message", &iuPT3, nil, nil, ks, &eJqLJ)
+var s6Yds = s(&i6Yds, &m6Yds, &t3, kT, &e6Yds)
+var sCe6I = f("Message", &iuPT3, nil, nil, ks, &eCe6I)
+var sG5ZU = s(&iG5ZU, nil, &t4, kb, &eG5ZU)
+var sOvvl = s(&iOvvl, nil, nil, ks, &eOvvl)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sxOBT = s(&ixOBT, &mxOBT, nil, kT, &exOBT)
+var snO8X = f("StartSelectorType", &ixgPN, &mxgPN, nil, ke, &enO8X)
+var sn99a = f("AfterFragmentNumber", &irrJg, nil, nil, ks, &en99a)
+var sBUwS = f("StartTimestamp", &inIVj, nil, nil, kt, &eBUwS)
+var s2Eii = f("ContinuationToken", &i3uoN, nil, nil, ks, &e2Eii)
+var sxgPN = s(&ixgPN, &mxgPN, nil, ke, &exgPN)
+var saO6G = f("FRAGMENT_NUMBER", &pUnit, nil, nil, kT, &eaO6G)
+var s4PP2 = f("SERVER_TIMESTAMP", &pUnit, nil, nil, kT, &e4PP2)
+var spRDm = f("PRODUCER_TIMESTAMP", &pUnit, nil, nil, kT, &epRDm)
+var sbur5 = f("NOW", &pUnit, nil, nil, kT, &ebur5)
+var sqeJT = f("EARLIEST", &pUnit, nil, nil, kT, &eqeJT)
+var sEzmw = f("CONTINUATION_TOKEN", &pUnit, nil, nil, kT, &eEzmw)
+var shuRB = s(&ihuRB, nil, nil, ks, &ehuRB)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var soUzZ = s(&ioUzZ, &moUzZ, nil, kT, &eoUzZ)
+var sMdgC = f("StreamName", &ihuRB, nil, nil, ks, &eMdgC)
+var sRD5h = f("StreamARN", &iOvvl, nil, nil, ks, &eRD5h)
+var sHyzr = f("StartSelector", &ixOBT, &mxOBT, nil, kT, &eHyzr)
+var sEfR9 = s(&iEfR9, &mEfR9, nil, kT, &eEfR9)
+var sBmJw = f("ContentType", &iuBZk, nil, &t6, ks, &eBmJw)
+var s5kOO = f("Payload", &iG5ZU, nil, &t7, kb, &e5kOO)
 
-var GetMedia = &sGetMedia
+var GetMedia = &suCEl
 
-var _AWSAcuityInletService = &s_AWSAcuityInletService
+var _AWSAcuityInletService = &sGsKX
 
-var ClientLimitExceededException = &sClientLimitExceededException
-var ClientLimitExceededException_Message = &sClientLimitExceededException_Message
+var ClientLimitExceededException = &sZlOy
+var ClientLimitExceededException_Message = &sAnMV
 
-var ConnectionLimitExceededException = &sConnectionLimitExceededException
-var ConnectionLimitExceededException_Message = &sConnectionLimitExceededException_Message
+var ConnectionLimitExceededException = &s7sbF
+var ConnectionLimitExceededException_Message = &sWjIU
 
-var _ContentType = &s_ContentType
+var _ContentType = &suBZk
 
-var _ContinuationToken = &s_ContinuationToken
+var _ContinuationToken = &s3uoN
 
-var _ErrorMessage = &s_ErrorMessage
+var _ErrorMessage = &suPT3
 
-var _FragmentNumberString = &s_FragmentNumberString
+var _FragmentNumberString = &srrJg
 
-var InvalidArgumentException = &sInvalidArgumentException
-var InvalidArgumentException_Message = &sInvalidArgumentException_Message
+var InvalidArgumentException = &sUyIE
+var InvalidArgumentException_Message = &saPvg
 
-var InvalidEndpointException = &sInvalidEndpointException
-var InvalidEndpointException_Message = &sInvalidEndpointException_Message
+var InvalidEndpointException = &sGGt0
+var InvalidEndpointException_Message = &sJqLJ
 
-var NotAuthorizedException = &sNotAuthorizedException
-var NotAuthorizedException_Message = &sNotAuthorizedException_Message
+var NotAuthorizedException = &s6Yds
+var NotAuthorizedException_Message = &sCe6I
 
-var _Payload = &s_Payload
+var _Payload = &sG5ZU
 
-var _ResourceARN = &s_ResourceARN
+var _ResourceARN = &sOvvl
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
 
-var StartSelector = &sStartSelector
-var StartSelector_StartSelectorType = &sStartSelector_StartSelectorType
-var StartSelector_AfterFragmentNumber = &sStartSelector_AfterFragmentNumber
-var StartSelector_StartTimestamp = &sStartSelector_StartTimestamp
-var StartSelector_ContinuationToken = &sStartSelector_ContinuationToken
+var StartSelector = &sxOBT
+var StartSelector_StartSelectorType = &snO8X
+var StartSelector_AfterFragmentNumber = &sn99a
+var StartSelector_StartTimestamp = &sBUwS
+var StartSelector_ContinuationToken = &s2Eii
 
-var StartSelectorType = &sStartSelectorType
-var StartSelectorType_FRAGMENT_NUMBER = &sStartSelectorType_FRAGMENT_NUMBER
-var StartSelectorType_SERVER_TIMESTAMP = &sStartSelectorType_SERVER_TIMESTAMP
-var StartSelectorType_PRODUCER_TIMESTAMP = &sStartSelectorType_PRODUCER_TIMESTAMP
-var StartSelectorType_NOW = &sStartSelectorType_NOW
-var StartSelectorType_EARLIEST = &sStartSelectorType_EARLIEST
-var StartSelectorType_CONTINUATION_TOKEN = &sStartSelectorType_CONTINUATION_TOKEN
+var StartSelectorType = &sxgPN
+var StartSelectorType_FRAGMENT_NUMBER = &saO6G
+var StartSelectorType_SERVER_TIMESTAMP = &s4PP2
+var StartSelectorType_PRODUCER_TIMESTAMP = &spRDm
+var StartSelectorType_NOW = &sbur5
+var StartSelectorType_EARLIEST = &sqeJT
+var StartSelectorType_CONTINUATION_TOKEN = &sEzmw
 
-var _StreamName = &s_StreamName
+var _StreamName = &shuRB
 
-var _Timestamp = &s_Timestamp
+var _Timestamp = &snIVj
 
-var GetMediaInput = &sGetMediaInput
-var GetMediaInput_StreamName = &sGetMediaInput_StreamName
-var GetMediaInput_StreamARN = &sGetMediaInput_StreamARN
-var GetMediaInput_StartSelector = &sGetMediaInput_StartSelector
+var GetMediaInput = &soUzZ
+var GetMediaInput_StreamName = &sMdgC
+var GetMediaInput_StreamARN = &sRD5h
+var GetMediaInput_StartSelector = &sHyzr
 
-var GetMediaOutput = &sGetMediaOutput
-var GetMediaOutput_ContentType = &sGetMediaOutput_ContentType
-var GetMediaOutput_Payload = &sGetMediaOutput_Payload
+var GetMediaOutput = &sEfR9
+var GetMediaOutput_ContentType = &sBmJw
+var GetMediaOutput_Payload = &s5kOO
 
-var AWSAcuityInletService = &smithy.ServiceSchema{Schema: &s_AWSAcuityInletService, Version: "2017-09-30"}
+var AWSAcuityInletService = &smithy.ServiceSchema{Schema: &sGsKX, Version: "2017-09-30"}

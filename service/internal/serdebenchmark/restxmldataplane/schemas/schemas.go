@@ -7,615 +7,301 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCopyObject                                       smithy.SchemaExtensions
-	eGetMetricData                                    smithy.SchemaExtensions
-	eGetObject                                        smithy.SchemaExtensions
-	eHeadObject                                       smithy.SchemaExtensions
-	eHealthcheck                                      smithy.SchemaExtensions
-	ePutMetricData                                    smithy.SchemaExtensions
-	ePutObject                                        smithy.SchemaExtensions
-	e_AwsRestXmlDataPlane                             smithy.SchemaExtensions
-	eChecksumAlgorithm                                smithy.SchemaExtensions
-	eChecksumAlgorithm_CRC32                          smithy.SchemaExtensions
-	eChecksumAlgorithm_CRC32C                         smithy.SchemaExtensions
-	eChecksumAlgorithm_SHA1                           smithy.SchemaExtensions
-	eChecksumAlgorithm_SHA256                         smithy.SchemaExtensions
-	eChecksumAlgorithm_CRC64NVME                      smithy.SchemaExtensions
-	eChecksumMode                                     smithy.SchemaExtensions
-	eChecksumMode_ENABLED                             smithy.SchemaExtensions
-	e_Counts                                          smithy.SchemaExtensions
-	e_Counts_member                                   smithy.SchemaExtensions
-	eDimension                                        smithy.SchemaExtensions
-	eDimension_Name                                   smithy.SchemaExtensions
-	eDimension_Value                                  smithy.SchemaExtensions
-	e_Dimensions                                      smithy.SchemaExtensions
-	e_Dimensions_member                               smithy.SchemaExtensions
-	eEntity                                           smithy.SchemaExtensions
-	eEntity_KeyAttributes                             smithy.SchemaExtensions
-	eEntity_Attributes                                smithy.SchemaExtensions
-	e_EntityAttributesMap                             smithy.SchemaExtensions
-	e_EntityAttributesMap_key                         smithy.SchemaExtensions
-	e_EntityAttributesMap_value                       smithy.SchemaExtensions
-	e_EntityKeyAttributesMap                          smithy.SchemaExtensions
-	e_EntityKeyAttributesMap_key                      smithy.SchemaExtensions
-	e_EntityKeyAttributesMap_value                    smithy.SchemaExtensions
-	e_EntityMetricDataList                            smithy.SchemaExtensions
-	e_EntityMetricDataList_member                     smithy.SchemaExtensions
-	eEntityMetricDatum                                smithy.SchemaExtensions
-	eEntityMetricDatum_Entity                         smithy.SchemaExtensions
-	eEntityMetricDatum_MetricData                     smithy.SchemaExtensions
-	eLabelOptions                                     smithy.SchemaExtensions
-	eLabelOptions_Timezone                            smithy.SchemaExtensions
-	eMessageData                                      smithy.SchemaExtensions
-	eMessageData_Code                                 smithy.SchemaExtensions
-	eMessageData_Value                                smithy.SchemaExtensions
-	e_Metadata                                        smithy.SchemaExtensions
-	e_Metadata_key                                    smithy.SchemaExtensions
-	e_Metadata_value                                  smithy.SchemaExtensions
-	eMetric                                           smithy.SchemaExtensions
-	eMetric_Namespace                                 smithy.SchemaExtensions
-	eMetric_MetricName                                smithy.SchemaExtensions
-	eMetric_Dimensions                                smithy.SchemaExtensions
-	e_MetricData                                      smithy.SchemaExtensions
-	e_MetricData_member                               smithy.SchemaExtensions
-	e_MetricDataQueries                               smithy.SchemaExtensions
-	e_MetricDataQueries_member                        smithy.SchemaExtensions
-	eMetricDataQuery                                  smithy.SchemaExtensions
-	eMetricDataQuery_Id                               smithy.SchemaExtensions
-	eMetricDataQuery_MetricStat                       smithy.SchemaExtensions
-	eMetricDataQuery_Expression                       smithy.SchemaExtensions
-	eMetricDataQuery_Label                            smithy.SchemaExtensions
-	eMetricDataQuery_ReturnData                       smithy.SchemaExtensions
-	eMetricDataQuery_Period                           smithy.SchemaExtensions
-	eMetricDataQuery_AccountId                        smithy.SchemaExtensions
-	eMetricDataResult                                 smithy.SchemaExtensions
-	eMetricDataResult_Id                              smithy.SchemaExtensions
-	eMetricDataResult_Label                           smithy.SchemaExtensions
-	eMetricDataResult_Timestamps                      smithy.SchemaExtensions
-	eMetricDataResult_Values                          smithy.SchemaExtensions
-	eMetricDataResult_StatusCode                      smithy.SchemaExtensions
-	eMetricDataResult_Messages                        smithy.SchemaExtensions
-	e_MetricDataResultMessages                        smithy.SchemaExtensions
-	e_MetricDataResultMessages_member                 smithy.SchemaExtensions
-	e_MetricDataResults                               smithy.SchemaExtensions
-	e_MetricDataResults_member                        smithy.SchemaExtensions
-	eMetricDatum                                      smithy.SchemaExtensions
-	eMetricDatum_MetricName                           smithy.SchemaExtensions
-	eMetricDatum_Dimensions                           smithy.SchemaExtensions
-	eMetricDatum_Timestamp                            smithy.SchemaExtensions
-	eMetricDatum_Value                                smithy.SchemaExtensions
-	eMetricDatum_StatisticValues                      smithy.SchemaExtensions
-	eMetricDatum_Values                               smithy.SchemaExtensions
-	eMetricDatum_Counts                               smithy.SchemaExtensions
-	eMetricDatum_Unit                                 smithy.SchemaExtensions
-	eMetricDatum_StorageResolution                    smithy.SchemaExtensions
-	eMetricStat                                       smithy.SchemaExtensions
-	eMetricStat_Metric                                smithy.SchemaExtensions
-	eMetricStat_Period                                smithy.SchemaExtensions
-	eMetricStat_Stat                                  smithy.SchemaExtensions
-	eMetricStat_Unit                                  smithy.SchemaExtensions
-	eScanBy                                           smithy.SchemaExtensions
-	eScanBy_TIMESTAMP_DESCENDING                      smithy.SchemaExtensions
-	eScanBy_TIMESTAMP_ASCENDING                       smithy.SchemaExtensions
-	eStandardUnit                                     smithy.SchemaExtensions
-	eStandardUnit_SECONDS                             smithy.SchemaExtensions
-	eStandardUnit_MICROSECONDS                        smithy.SchemaExtensions
-	eStandardUnit_MILLISECONDS                        smithy.SchemaExtensions
-	eStandardUnit_BYTES                               smithy.SchemaExtensions
-	eStandardUnit_KILOBYTES                           smithy.SchemaExtensions
-	eStandardUnit_MEGABYTES                           smithy.SchemaExtensions
-	eStandardUnit_GIGABYTES                           smithy.SchemaExtensions
-	eStandardUnit_TERABYTES                           smithy.SchemaExtensions
-	eStandardUnit_BITS                                smithy.SchemaExtensions
-	eStandardUnit_KILOBITS                            smithy.SchemaExtensions
-	eStandardUnit_MEGABITS                            smithy.SchemaExtensions
-	eStandardUnit_GIGABITS                            smithy.SchemaExtensions
-	eStandardUnit_TERABITS                            smithy.SchemaExtensions
-	eStandardUnit_PERCENT                             smithy.SchemaExtensions
-	eStandardUnit_COUNT                               smithy.SchemaExtensions
-	eStandardUnit_BYTES_SECOND                        smithy.SchemaExtensions
-	eStandardUnit_KILOBYTES_SECOND                    smithy.SchemaExtensions
-	eStandardUnit_MEGABYTES_SECOND                    smithy.SchemaExtensions
-	eStandardUnit_GIGABYTES_SECOND                    smithy.SchemaExtensions
-	eStandardUnit_TERABYTES_SECOND                    smithy.SchemaExtensions
-	eStandardUnit_BITS_SECOND                         smithy.SchemaExtensions
-	eStandardUnit_KILOBITS_SECOND                     smithy.SchemaExtensions
-	eStandardUnit_MEGABITS_SECOND                     smithy.SchemaExtensions
-	eStandardUnit_GIGABITS_SECOND                     smithy.SchemaExtensions
-	eStandardUnit_TERABITS_SECOND                     smithy.SchemaExtensions
-	eStandardUnit_COUNT_SECOND                        smithy.SchemaExtensions
-	eStandardUnit_NONE                                smithy.SchemaExtensions
-	eStatisticSet                                     smithy.SchemaExtensions
-	eStatisticSet_SampleCount                         smithy.SchemaExtensions
-	eStatisticSet_Sum                                 smithy.SchemaExtensions
-	eStatisticSet_Minimum                             smithy.SchemaExtensions
-	eStatisticSet_Maximum                             smithy.SchemaExtensions
-	eStatusCode                                       smithy.SchemaExtensions
-	eStatusCode_COMPLETE                              smithy.SchemaExtensions
-	eStatusCode_INTERNAL_ERROR                        smithy.SchemaExtensions
-	eStatusCode_PARTIAL_DATA                          smithy.SchemaExtensions
-	eStatusCode_FORBIDDEN                             smithy.SchemaExtensions
-	e_Timestamps                                      smithy.SchemaExtensions
-	e_Timestamps_member                               smithy.SchemaExtensions
-	e_Values                                          smithy.SchemaExtensions
-	e_Values_member                                   smithy.SchemaExtensions
-	eCopyObjectRequest                                smithy.SchemaExtensions
-	eCopyObjectRequest_ACL                            smithy.SchemaExtensions
-	eCopyObjectRequest_Bucket                         smithy.SchemaExtensions
-	eCopyObjectRequest_CacheControl                   smithy.SchemaExtensions
-	eCopyObjectRequest_ChecksumAlgorithm              smithy.SchemaExtensions
-	eCopyObjectRequest_ContentDisposition             smithy.SchemaExtensions
-	eCopyObjectRequest_ContentEncoding                smithy.SchemaExtensions
-	eCopyObjectRequest_ContentLanguage                smithy.SchemaExtensions
-	eCopyObjectRequest_ContentType                    smithy.SchemaExtensions
-	eCopyObjectRequest_CopySource                     smithy.SchemaExtensions
-	eCopyObjectRequest_CopySourceIfMatch              smithy.SchemaExtensions
-	eCopyObjectRequest_CopySourceIfModifiedSince      smithy.SchemaExtensions
-	eCopyObjectRequest_CopySourceIfNoneMatch          smithy.SchemaExtensions
-	eCopyObjectRequest_CopySourceIfUnmodifiedSince    smithy.SchemaExtensions
-	eCopyObjectRequest_Expires                        smithy.SchemaExtensions
-	eCopyObjectRequest_GrantFullControl               smithy.SchemaExtensions
-	eCopyObjectRequest_GrantRead                      smithy.SchemaExtensions
-	eCopyObjectRequest_GrantReadACP                   smithy.SchemaExtensions
-	eCopyObjectRequest_GrantWriteACP                  smithy.SchemaExtensions
-	eCopyObjectRequest_IfMatch                        smithy.SchemaExtensions
-	eCopyObjectRequest_IfNoneMatch                    smithy.SchemaExtensions
-	eCopyObjectRequest_Key                            smithy.SchemaExtensions
-	eCopyObjectRequest_MetadataDirective              smithy.SchemaExtensions
-	eCopyObjectRequest_TaggingDirective               smithy.SchemaExtensions
-	eCopyObjectRequest_ServerSideEncryption           smithy.SchemaExtensions
-	eCopyObjectRequest_StorageClass                   smithy.SchemaExtensions
-	eCopyObjectRequest_WebsiteRedirectLocation        smithy.SchemaExtensions
-	eCopyObjectRequest_SSECustomerAlgorithm           smithy.SchemaExtensions
-	eCopyObjectRequest_SSECustomerKey                 smithy.SchemaExtensions
-	eCopyObjectRequest_SSECustomerKeyMD5              smithy.SchemaExtensions
-	eCopyObjectRequest_SSEKMSKeyId                    smithy.SchemaExtensions
-	eCopyObjectRequest_SSEKMSEncryptionContext        smithy.SchemaExtensions
-	eCopyObjectRequest_BucketKeyEnabled               smithy.SchemaExtensions
-	eCopyObjectRequest_CopySourceSSECustomerAlgorithm smithy.SchemaExtensions
-	eCopyObjectRequest_CopySourceSSECustomerKey       smithy.SchemaExtensions
-	eCopyObjectRequest_CopySourceSSECustomerKeyMD5    smithy.SchemaExtensions
-	eCopyObjectRequest_RequestPayer                   smithy.SchemaExtensions
-	eCopyObjectRequest_Tagging                        smithy.SchemaExtensions
-	eCopyObjectRequest_ObjectLockMode                 smithy.SchemaExtensions
-	eCopyObjectRequest_ObjectLockRetainUntilDate      smithy.SchemaExtensions
-	eCopyObjectRequest_ObjectLockLegalHoldStatus      smithy.SchemaExtensions
-	eCopyObjectRequest_ExpectedBucketOwner            smithy.SchemaExtensions
-	eCopyObjectRequest_ExpectedSourceBucketOwner      smithy.SchemaExtensions
-	eCopyObjectOutput                                 smithy.SchemaExtensions
-	eCopyObjectOutput_Expiration                      smithy.SchemaExtensions
-	eCopyObjectOutput_CopySourceVersionId             smithy.SchemaExtensions
-	eCopyObjectOutput_VersionId                       smithy.SchemaExtensions
-	eCopyObjectOutput_ServerSideEncryption            smithy.SchemaExtensions
-	eCopyObjectOutput_SSECustomerAlgorithm            smithy.SchemaExtensions
-	eCopyObjectOutput_SSECustomerKeyMD5               smithy.SchemaExtensions
-	eCopyObjectOutput_SSEKMSKeyId                     smithy.SchemaExtensions
-	eCopyObjectOutput_SSEKMSEncryptionContext         smithy.SchemaExtensions
-	eCopyObjectOutput_BucketKeyEnabled                smithy.SchemaExtensions
-	eCopyObjectOutput_RequestCharged                  smithy.SchemaExtensions
-	eCopyObjectOutput_ETag                            smithy.SchemaExtensions
-	eCopyObjectOutput_LastModified                    smithy.SchemaExtensions
-	eCopyObjectOutput_ChecksumType                    smithy.SchemaExtensions
-	eCopyObjectOutput_ChecksumCRC32                   smithy.SchemaExtensions
-	eCopyObjectOutput_ChecksumCRC32C                  smithy.SchemaExtensions
-	eCopyObjectOutput_ChecksumCRC64NVME               smithy.SchemaExtensions
-	eCopyObjectOutput_ChecksumSHA1                    smithy.SchemaExtensions
-	eCopyObjectOutput_ChecksumSHA256                  smithy.SchemaExtensions
-	eGetMetricDataInput                               smithy.SchemaExtensions
-	eGetMetricDataInput_MetricDataQueries             smithy.SchemaExtensions
-	eGetMetricDataInput_StartTime                     smithy.SchemaExtensions
-	eGetMetricDataInput_EndTime                       smithy.SchemaExtensions
-	eGetMetricDataInput_NextToken                     smithy.SchemaExtensions
-	eGetMetricDataInput_ScanBy                        smithy.SchemaExtensions
-	eGetMetricDataInput_MaxDatapoints                 smithy.SchemaExtensions
-	eGetMetricDataInput_LabelOptions                  smithy.SchemaExtensions
-	eGetMetricDataOutput                              smithy.SchemaExtensions
-	eGetMetricDataOutput_MetricDataResults            smithy.SchemaExtensions
-	eGetMetricDataOutput_NextToken                    smithy.SchemaExtensions
-	eGetMetricDataOutput_Messages                     smithy.SchemaExtensions
-	eGetObjectRequest                                 smithy.SchemaExtensions
-	eGetObjectRequest_Bucket                          smithy.SchemaExtensions
-	eGetObjectRequest_Key                             smithy.SchemaExtensions
-	eGetObjectRequest_IfMatch                         smithy.SchemaExtensions
-	eGetObjectRequest_IfModifiedSince                 smithy.SchemaExtensions
-	eGetObjectRequest_IfNoneMatch                     smithy.SchemaExtensions
-	eGetObjectRequest_IfUnmodifiedSince               smithy.SchemaExtensions
-	eGetObjectRequest_Range                           smithy.SchemaExtensions
-	eGetObjectRequest_ResponseCacheControl            smithy.SchemaExtensions
-	eGetObjectRequest_ResponseContentDisposition      smithy.SchemaExtensions
-	eGetObjectRequest_ResponseContentEncoding         smithy.SchemaExtensions
-	eGetObjectRequest_ResponseContentLanguage         smithy.SchemaExtensions
-	eGetObjectRequest_ResponseContentType             smithy.SchemaExtensions
-	eGetObjectRequest_ResponseExpires                 smithy.SchemaExtensions
-	eGetObjectRequest_VersionId                       smithy.SchemaExtensions
-	eGetObjectRequest_SSECustomerAlgorithm            smithy.SchemaExtensions
-	eGetObjectRequest_SSECustomerKey                  smithy.SchemaExtensions
-	eGetObjectRequest_SSECustomerKeyMD5               smithy.SchemaExtensions
-	eGetObjectRequest_RequestPayer                    smithy.SchemaExtensions
-	eGetObjectRequest_PartNumber                      smithy.SchemaExtensions
-	eGetObjectRequest_ExpectedBucketOwner             smithy.SchemaExtensions
-	eGetObjectRequest_ChecksumMode                    smithy.SchemaExtensions
-	eGetObjectOutput                                  smithy.SchemaExtensions
-	eGetObjectOutput_Body                             smithy.SchemaExtensions
-	eGetObjectOutput_DeleteMarker                     smithy.SchemaExtensions
-	eGetObjectOutput_AcceptRanges                     smithy.SchemaExtensions
-	eGetObjectOutput_Expiration                       smithy.SchemaExtensions
-	eGetObjectOutput_Restore                          smithy.SchemaExtensions
-	eGetObjectOutput_LastModified                     smithy.SchemaExtensions
-	eGetObjectOutput_ContentLength                    smithy.SchemaExtensions
-	eGetObjectOutput_ETag                             smithy.SchemaExtensions
-	eGetObjectOutput_ChecksumCRC32                    smithy.SchemaExtensions
-	eGetObjectOutput_ChecksumCRC32C                   smithy.SchemaExtensions
-	eGetObjectOutput_ChecksumCRC64NVME                smithy.SchemaExtensions
-	eGetObjectOutput_ChecksumSHA1                     smithy.SchemaExtensions
-	eGetObjectOutput_ChecksumSHA256                   smithy.SchemaExtensions
-	eGetObjectOutput_ChecksumType                     smithy.SchemaExtensions
-	eGetObjectOutput_MissingMeta                      smithy.SchemaExtensions
-	eGetObjectOutput_VersionId                        smithy.SchemaExtensions
-	eGetObjectOutput_CacheControl                     smithy.SchemaExtensions
-	eGetObjectOutput_ContentDisposition               smithy.SchemaExtensions
-	eGetObjectOutput_ContentEncoding                  smithy.SchemaExtensions
-	eGetObjectOutput_ContentLanguage                  smithy.SchemaExtensions
-	eGetObjectOutput_ContentType                      smithy.SchemaExtensions
-	eGetObjectOutput_Expires                          smithy.SchemaExtensions
-	eGetObjectOutput_WebsiteRedirectLocation          smithy.SchemaExtensions
-	eGetObjectOutput_ServerSideEncryption             smithy.SchemaExtensions
-	eGetObjectOutput_SSECustomerAlgorithm             smithy.SchemaExtensions
-	eGetObjectOutput_SSECustomerKeyMD5                smithy.SchemaExtensions
-	eGetObjectOutput_SSEKMSKeyId                      smithy.SchemaExtensions
-	eGetObjectOutput_BucketKeyEnabled                 smithy.SchemaExtensions
-	eGetObjectOutput_StorageClass                     smithy.SchemaExtensions
-	eGetObjectOutput_RequestCharged                   smithy.SchemaExtensions
-	eGetObjectOutput_ReplicationStatus                smithy.SchemaExtensions
-	eGetObjectOutput_PartsCount                       smithy.SchemaExtensions
-	eGetObjectOutput_TagCount                         smithy.SchemaExtensions
-	eGetObjectOutput_ObjectLockMode                   smithy.SchemaExtensions
-	eGetObjectOutput_ObjectLockRetainUntilDate        smithy.SchemaExtensions
-	eGetObjectOutput_ObjectLockLegalHoldStatus        smithy.SchemaExtensions
-	eHeadObjectRequest                                smithy.SchemaExtensions
-	eHeadObjectRequest_Bucket                         smithy.SchemaExtensions
-	eHeadObjectRequest_IfMatch                        smithy.SchemaExtensions
-	eHeadObjectRequest_IfModifiedSince                smithy.SchemaExtensions
-	eHeadObjectRequest_IfNoneMatch                    smithy.SchemaExtensions
-	eHeadObjectRequest_IfUnmodifiedSince              smithy.SchemaExtensions
-	eHeadObjectRequest_Key                            smithy.SchemaExtensions
-	eHeadObjectRequest_Range                          smithy.SchemaExtensions
-	eHeadObjectRequest_ResponseCacheControl           smithy.SchemaExtensions
-	eHeadObjectRequest_ResponseContentDisposition     smithy.SchemaExtensions
-	eHeadObjectRequest_ResponseContentEncoding        smithy.SchemaExtensions
-	eHeadObjectRequest_ResponseContentLanguage        smithy.SchemaExtensions
-	eHeadObjectRequest_ResponseContentType            smithy.SchemaExtensions
-	eHeadObjectRequest_ResponseExpires                smithy.SchemaExtensions
-	eHeadObjectRequest_VersionId                      smithy.SchemaExtensions
-	eHeadObjectRequest_SSECustomerAlgorithm           smithy.SchemaExtensions
-	eHeadObjectRequest_SSECustomerKey                 smithy.SchemaExtensions
-	eHeadObjectRequest_SSECustomerKeyMD5              smithy.SchemaExtensions
-	eHeadObjectRequest_RequestPayer                   smithy.SchemaExtensions
-	eHeadObjectRequest_PartNumber                     smithy.SchemaExtensions
-	eHeadObjectRequest_ExpectedBucketOwner            smithy.SchemaExtensions
-	eHeadObjectRequest_ChecksumMode                   smithy.SchemaExtensions
-	eHeadObjectOutput                                 smithy.SchemaExtensions
-	eHeadObjectOutput_DeleteMarker                    smithy.SchemaExtensions
-	eHeadObjectOutput_AcceptRanges                    smithy.SchemaExtensions
-	eHeadObjectOutput_Expiration                      smithy.SchemaExtensions
-	eHeadObjectOutput_Restore                         smithy.SchemaExtensions
-	eHeadObjectOutput_ArchiveStatus                   smithy.SchemaExtensions
-	eHeadObjectOutput_LastModified                    smithy.SchemaExtensions
-	eHeadObjectOutput_ContentLength                   smithy.SchemaExtensions
-	eHeadObjectOutput_ChecksumCRC32                   smithy.SchemaExtensions
-	eHeadObjectOutput_ChecksumCRC32C                  smithy.SchemaExtensions
-	eHeadObjectOutput_ChecksumCRC64NVME               smithy.SchemaExtensions
-	eHeadObjectOutput_ChecksumSHA1                    smithy.SchemaExtensions
-	eHeadObjectOutput_ChecksumSHA256                  smithy.SchemaExtensions
-	eHeadObjectOutput_ChecksumType                    smithy.SchemaExtensions
-	eHeadObjectOutput_ETag                            smithy.SchemaExtensions
-	eHeadObjectOutput_MissingMeta                     smithy.SchemaExtensions
-	eHeadObjectOutput_VersionId                       smithy.SchemaExtensions
-	eHeadObjectOutput_CacheControl                    smithy.SchemaExtensions
-	eHeadObjectOutput_ContentDisposition              smithy.SchemaExtensions
-	eHeadObjectOutput_ContentEncoding                 smithy.SchemaExtensions
-	eHeadObjectOutput_ContentLanguage                 smithy.SchemaExtensions
-	eHeadObjectOutput_ContentType                     smithy.SchemaExtensions
-	eHeadObjectOutput_ContentRange                    smithy.SchemaExtensions
-	eHeadObjectOutput_Expires                         smithy.SchemaExtensions
-	eHeadObjectOutput_WebsiteRedirectLocation         smithy.SchemaExtensions
-	eHeadObjectOutput_ServerSideEncryption            smithy.SchemaExtensions
-	eHeadObjectOutput_SSECustomerAlgorithm            smithy.SchemaExtensions
-	eHeadObjectOutput_SSECustomerKeyMD5               smithy.SchemaExtensions
-	eHeadObjectOutput_SSEKMSKeyId                     smithy.SchemaExtensions
-	eHeadObjectOutput_BucketKeyEnabled                smithy.SchemaExtensions
-	eHeadObjectOutput_StorageClass                    smithy.SchemaExtensions
-	eHeadObjectOutput_RequestCharged                  smithy.SchemaExtensions
-	eHeadObjectOutput_ReplicationStatus               smithy.SchemaExtensions
-	eHeadObjectOutput_PartsCount                      smithy.SchemaExtensions
-	eHeadObjectOutput_TagCount                        smithy.SchemaExtensions
-	eHeadObjectOutput_ObjectLockMode                  smithy.SchemaExtensions
-	eHeadObjectOutput_ObjectLockRetainUntilDate       smithy.SchemaExtensions
-	eHeadObjectOutput_ObjectLockLegalHoldStatus       smithy.SchemaExtensions
-	eHealthcheckOutput                                smithy.SchemaExtensions
-	eHealthcheckOutput_ok                             smithy.SchemaExtensions
-	ePutMetricDataInput                               smithy.SchemaExtensions
-	ePutMetricDataInput_Namespace                     smithy.SchemaExtensions
-	ePutMetricDataInput_MetricData                    smithy.SchemaExtensions
-	ePutMetricDataInput_EntityMetricData              smithy.SchemaExtensions
-	ePutMetricDataInput_StrictEntityValidation        smithy.SchemaExtensions
-	ePutObjectRequest                                 smithy.SchemaExtensions
-	ePutObjectRequest_Bucket                          smithy.SchemaExtensions
-	ePutObjectRequest_Key                             smithy.SchemaExtensions
-	ePutObjectRequest_Body                            smithy.SchemaExtensions
-	ePutObjectRequest_ACL                             smithy.SchemaExtensions
-	ePutObjectRequest_CacheControl                    smithy.SchemaExtensions
-	ePutObjectRequest_ContentDisposition              smithy.SchemaExtensions
-	ePutObjectRequest_ContentEncoding                 smithy.SchemaExtensions
-	ePutObjectRequest_ContentLanguage                 smithy.SchemaExtensions
-	ePutObjectRequest_ContentLength                   smithy.SchemaExtensions
-	ePutObjectRequest_ContentMD5                      smithy.SchemaExtensions
-	ePutObjectRequest_ContentType                     smithy.SchemaExtensions
-	ePutObjectRequest_ChecksumAlgorithm               smithy.SchemaExtensions
-	ePutObjectRequest_ChecksumCRC32                   smithy.SchemaExtensions
-	ePutObjectRequest_ChecksumCRC32C                  smithy.SchemaExtensions
-	ePutObjectRequest_ChecksumCRC64NVME               smithy.SchemaExtensions
-	ePutObjectRequest_ChecksumSHA1                    smithy.SchemaExtensions
-	ePutObjectRequest_ChecksumSHA256                  smithy.SchemaExtensions
-	ePutObjectRequest_Expires                         smithy.SchemaExtensions
-	ePutObjectRequest_IfMatch                         smithy.SchemaExtensions
-	ePutObjectRequest_IfNoneMatch                     smithy.SchemaExtensions
-	ePutObjectRequest_GrantFullControl                smithy.SchemaExtensions
-	ePutObjectRequest_GrantRead                       smithy.SchemaExtensions
-	ePutObjectRequest_GrantReadACP                    smithy.SchemaExtensions
-	ePutObjectRequest_GrantWriteACP                   smithy.SchemaExtensions
-	ePutObjectRequest_WriteOffsetBytes                smithy.SchemaExtensions
-	ePutObjectRequest_Metadata                        smithy.SchemaExtensions
-	ePutObjectRequest_ServerSideEncryption            smithy.SchemaExtensions
-	ePutObjectRequest_StorageClass                    smithy.SchemaExtensions
-	ePutObjectRequest_WebsiteRedirectLocation         smithy.SchemaExtensions
-	ePutObjectRequest_SSECustomerAlgorithm            smithy.SchemaExtensions
-	ePutObjectRequest_SSECustomerKey                  smithy.SchemaExtensions
-	ePutObjectRequest_SSECustomerKeyMD5               smithy.SchemaExtensions
-	ePutObjectRequest_SSEKMSKeyId                     smithy.SchemaExtensions
-	ePutObjectRequest_SSEKMSEncryptionContext         smithy.SchemaExtensions
-	ePutObjectRequest_BucketKeyEnabled                smithy.SchemaExtensions
-	ePutObjectRequest_RequestPayer                    smithy.SchemaExtensions
-	ePutObjectRequest_Tagging                         smithy.SchemaExtensions
-	ePutObjectRequest_ObjectLockMode                  smithy.SchemaExtensions
-	ePutObjectRequest_ObjectLockRetainUntilDate       smithy.SchemaExtensions
-	ePutObjectRequest_ObjectLockLegalHoldStatus       smithy.SchemaExtensions
-	ePutObjectRequest_ExpectedBucketOwner             smithy.SchemaExtensions
-	ePutObjectOutput                                  smithy.SchemaExtensions
-	ePutObjectOutput_Expiration                       smithy.SchemaExtensions
-	ePutObjectOutput_ETag                             smithy.SchemaExtensions
-	ePutObjectOutput_ChecksumCRC32                    smithy.SchemaExtensions
-	ePutObjectOutput_ChecksumCRC32C                   smithy.SchemaExtensions
-	ePutObjectOutput_ChecksumCRC64NVME                smithy.SchemaExtensions
-	ePutObjectOutput_ChecksumSHA1                     smithy.SchemaExtensions
-	ePutObjectOutput_ChecksumSHA256                   smithy.SchemaExtensions
-	ePutObjectOutput_ChecksumType                     smithy.SchemaExtensions
-	ePutObjectOutput_ServerSideEncryption             smithy.SchemaExtensions
-	ePutObjectOutput_VersionId                        smithy.SchemaExtensions
-	ePutObjectOutput_SSECustomerAlgorithm             smithy.SchemaExtensions
-	ePutObjectOutput_SSECustomerKeyMD5                smithy.SchemaExtensions
-	ePutObjectOutput_SSEKMSKeyId                      smithy.SchemaExtensions
-	ePutObjectOutput_SSEKMSEncryptionContext          smithy.SchemaExtensions
-	ePutObjectOutput_BucketKeyEnabled                 smithy.SchemaExtensions
-	ePutObjectOutput_Size                             smithy.SchemaExtensions
-	ePutObjectOutput_RequestCharged                   smithy.SchemaExtensions
+const ns = "com.amazonaws.sdk.benchmark"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCopyObject                = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "CopyObject"}
-	iGetMetricData             = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "GetMetricData"}
-	iGetObject                 = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "GetObject"}
-	iHeadObject                = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "HeadObject"}
-	iHealthcheck               = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "Healthcheck"}
-	iPutMetricData             = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "PutMetricData"}
-	iPutObject                 = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "PutObject"}
-	i_AwsRestXmlDataPlane      = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "AwsRestXmlDataPlane"}
-	iChecksumAlgorithm         = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "ChecksumAlgorithm"}
-	iChecksumMode              = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "ChecksumMode"}
-	i_Counts                   = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "Counts"}
-	iDimension                 = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "Dimension"}
-	i_Dimensions               = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "Dimensions"}
-	iEntity                    = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "Entity"}
-	i_EntityAttributesMap      = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "EntityAttributesMap"}
-	i_EntityKeyAttributesMap   = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "EntityKeyAttributesMap"}
-	i_EntityMetricDataList     = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "EntityMetricDataList"}
-	iEntityMetricDatum         = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "EntityMetricDatum"}
-	iLabelOptions              = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "LabelOptions"}
-	iMessageData               = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "MessageData"}
-	i_Metadata                 = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "Metadata"}
-	iMetric                    = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "Metric"}
-	i_MetricData               = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "MetricData"}
-	i_MetricDataQueries        = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "MetricDataQueries"}
-	iMetricDataQuery           = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "MetricDataQuery"}
-	iMetricDataResult          = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "MetricDataResult"}
-	i_MetricDataResultMessages = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "MetricDataResultMessages"}
-	i_MetricDataResults        = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "MetricDataResults"}
-	iMetricDatum               = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "MetricDatum"}
-	iMetricStat                = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "MetricStat"}
-	iScanBy                    = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "ScanBy"}
-	iStandardUnit              = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "StandardUnit"}
-	iStatisticSet              = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "StatisticSet"}
-	iStatusCode                = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "StatusCode"}
-	i_Timestamps               = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "Timestamps"}
-	i_Values                   = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "Values"}
-	iCopyObjectRequest         = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "CopyObjectRequest"}
-	iCopyObjectOutput          = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "CopyObjectOutput"}
-	iGetMetricDataInput        = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "GetMetricDataInput"}
-	iGetMetricDataOutput       = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "GetMetricDataOutput"}
-	iGetObjectRequest          = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "GetObjectRequest"}
-	iGetObjectOutput           = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "GetObjectOutput"}
-	iHeadObjectRequest         = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "HeadObjectRequest"}
-	iHeadObjectOutput          = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "HeadObjectOutput"}
-	iHealthcheckOutput         = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "HealthcheckOutput"}
-	iPutMetricDataInput        = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "PutMetricDataInput"}
-	iPutObjectRequest          = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "PutObjectRequest"}
-	iPutObjectOutput           = smithy.ShapeName{Namespace: "com.amazonaws.sdk.benchmark", Name: "PutObjectOutput"}
-	pUnit                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pDouble                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pString                    = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pBoolean                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pInteger                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pTimestamp                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pBlob                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Blob"}
-	pLong                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var em2hg,
+	e007x,
+	e3eNE,
+	eH08L,
+	ew7Ip,
+	eoA99,
+	eZZCg,
+	eg2ag,
+	ebd3x, e17VE, eCy7R, eOVPO, ePtyV, eTnzJ,
+	eth6S, eECby,
+	e4sHz, evxX8,
+	eDAGq, e8SUs, eUMkd,
+	e9lHz, eDVtb,
+	eanCn, e3lDe, eO3Oy,
+	eBPIq, ehGfV, eDkQJ,
+	eWMuv, enpg5, eiKIL,
+	eWChV, eIdXO,
+	e0Xk4, exI5h, eJ5vW,
+	eirBl, evxBG,
+	em02K, eRXBQ, e4V3r,
+	eAobr, erDg5, emqdo,
+	e2AH4, e9agV, eOvrH, eMUKj,
+	elOxO, e5CR3,
+	eS1pJ, ezXdA,
+	e8chm, e1BWA, eROko, eqidf, edTUp, eGymP, epP1p, ev2eL,
+	eLehc, eyzBO, eV2dY, eDYQr, eCXQT, exlQL, eGUV3,
+	epJZF, eE0pE,
+	eE6Fg, el1nX,
+	ePP8U, eCwk8, eAdI4, eSIvs, eTy8p, eTX1L, eG2WN, eJdXZ, eH6ae, e5xm1,
+	ewhf3, eF6FJ, e5Mzt, eqjqk, emK7L,
+	eVaGB, egGRI, eMrwv,
+	ekBsB, eLPU2, e9V1d, ekp70, egMZ1, esEeP, egHtt, eEKzf, edMNY, exVoz, edkXP, ed7zY, eSS1h, ef4fi, eUBWx, e3hw6, ePLT4, exQ2U, egbfT, e4leo, enKN3, e9rox, eQsjb, eRpy7, efiUP, eb98I, eL8oh, e2yYg,
+	etYMX, eZSnP, eLsFU, e1Nd7, em1Qx,
+	enoDz, eunKT, eNv7y, eSx5M, e3W3M,
+	etfZq, eFicw,
+	eWvtT, e6rpK,
+	ecnfK, eOebI, eXSJn, eUPcy, eGfwV, evjcr, eUHCE, e9cCz, eaUyO, e8eTc, esyjg, eLL3H, etKy7, eM543, eV1Fs, ejCLH, epOa7, e2ERE, ePENP, eejKw, eQwVf, e9N7W, eseK0, etu1f, epTO6, eqOl8, ebvi6, e7GBS, e2TMu, eZ5e1, edmxp, ede1q, epftS, ejk0e, eD3Xu, eX2HE, e7BAW, eWeY7, eZx2z, eu3zx, e2x0M, ejAmH, eXKfn,
+	exEak, e6pRD, eaR4T, eWU5N, eiBi1, eoNWU, e6ZOH, eHXdX, eVnL2, el9Rh, e5nho, eoWZw, eyNeJ, ebysF, eOUOp, erpDi, eTmaq, eJEIy, eGEMA,
+	eO0xT, eurD5, ek98h, e6AkV, emZLM, eJ7ed, ekJga, eVHMG,
+	ep6GD, eSHVv, eA2lr, ezFST,
+	eei6I, e0XES, enJKi, eEvm9, eIWKh, eCBrg, eVmK4, eUGaP, ef7ln, eub88, e4hGh, emwF9, eu1nB, eKCAn, efeSt, e4eaA, efjn8, enYSg, eHRmw, enbB0, eyqzB, eLYEb,
+	eCjlA, e3dFa, eZTSp, e7LZj, eyjMI, euEeP, ewvtk, eIYjd, eepkV, eV0B0, eaqFJ, eZHus, eOxa6, ezkFi, eDIcp, ejffx, eBQzO, ese7h, e5O4D, eU5J3, eEoGm, eSyEf, eTTGQ, eWxEN, eLlLl, e81Xi, eIgCT, eJGBB, et8Pn, eUMst, euNaV, eNwnp, e7UQr, eYRAy, eXcav, eMQuH, e0aGk,
+	e2Sus, erpva, eWJlM, ekKj5, eCXZM, eaXsy, e4MGG, e4Kke, eviPk, el4yb, ePpFz, enRmg, eeik8, eJGPw, ez3v2, eSiDx, erRxl, efgq2, e0t1m, eeDXW, eZ8nO, ekHK3,
+	eechW, ekWao, e7k1g, eBlQ6, eVB6B, eYmzB, eUYjO, e2xxn, euXJl, ehI95, e5JBx, eIVlT, eqrmJ, eaQHK, e6l0K, eakhn, e1uWy, edXpU, ebqc8, enEcC, ejd2l, eKohh, evc4O, evSS5, epU4m, euL4u, eKi8Z, eIQGG, eIXj9, e95Wv, etmXf, e8E45, eRcB2, erYdG, eMgAf, e3gS4, e765A, eaonR,
+	eegGN, eapZz,
+	ezXzq, e9nHx, er3RV, ePvuu, eVSZe,
+	ei8Qc, e6CYn, ecwjP, edXSd, el9IA, eHzTW, eIQtf, eCz9A, eNF3x, eYc15, es6QJ, eQQib, ehzyf, eGNAw, eqDhd, e9hUQ, e3h51, e9j45, exPPc, e91jl, eNBD7, eYlf6, eBDHV, eeq1v, eFWgq, eNYC2, ezElq, eGnLA, eVIqc, eG0Kl, exQHS, ellOw, eCzIW, eOnUL, eGxxC, ekeHe, e4jH5, e6K3A, eCLix, eFX7n, e7xp2, eR2rD,
+	eqOja, es8Wj, euWf3, elciw, eGVz8, evovJ, ensQW, eMAfO, e6MOy, edjPD, er2a5, ec5F5, eT2C8, eFGAh, edjLO, eTFb5, eLYGO, eZrL3 smithy.SchemaExtensions
+
+var im2hg = n("CopyObject")
+var i007x = n("GetMetricData")
+var i3eNE = n("GetObject")
+var iH08L = n("HeadObject")
+var iw7Ip = n("Healthcheck")
+var ioA99 = n("PutMetricData")
+var iZZCg = n("PutObject")
+var ig2ag = n("AwsRestXmlDataPlane")
+var ibd3x = n("ChecksumAlgorithm")
+var ith6S = n("ChecksumMode")
+var i4sHz = n("Counts")
+var iDAGq = n("Dimension")
+var i9lHz = n("Dimensions")
+var ianCn = n("Entity")
+var iBPIq = n("EntityAttributesMap")
+var iWMuv = n("EntityKeyAttributesMap")
+var iWChV = n("EntityMetricDataList")
+var i0Xk4 = n("EntityMetricDatum")
+var iirBl = n("LabelOptions")
+var im02K = n("MessageData")
+var iAobr = n("Metadata")
+var i2AH4 = n("Metric")
+var ilOxO = n("MetricData")
+var iS1pJ = n("MetricDataQueries")
+var i8chm = n("MetricDataQuery")
+var iLehc = n("MetricDataResult")
+var ipJZF = n("MetricDataResultMessages")
+var iE6Fg = n("MetricDataResults")
+var iPP8U = n("MetricDatum")
+var iwhf3 = n("MetricStat")
+var iVaGB = n("ScanBy")
+var ikBsB = n("StandardUnit")
+var itYMX = n("StatisticSet")
+var inoDz = n("StatusCode")
+var itfZq = n("Timestamps")
+var iWvtT = n("Values")
+var icnfK = n("CopyObjectRequest")
+var ixEak = n("CopyObjectOutput")
+var iO0xT = n("GetMetricDataInput")
+var ip6GD = n("GetMetricDataOutput")
+var iei6I = n("GetObjectRequest")
+var iCjlA = n("GetObjectOutput")
+var i2Sus = n("HeadObjectRequest")
+var iechW = n("HeadObjectOutput")
+var iegGN = n("HealthcheckOutput")
+var izXzq = n("PutMetricDataInput")
+var ii8Qc = n("PutObjectRequest")
+var iqOja = n("PutObjectOutput")
+var pUnit = p("Unit")
+var pDouble = p("Double")
+var pString = p("String")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+var pTimestamp = p("Timestamp")
+var pBlob = p("Blob")
+var pLong = p("Long")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/{Bucket}/{Key+}?x-id=CopyObject",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetMetricData",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/{Bucket}/{Key}",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "HEAD",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "HEAD",
 	URI:  "/{Bucket}/{Key+}",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/Healthcheck",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/PutMetricData",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/{Bucket}/{Key}",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://awsrestxmldataplane.amazonaws.com"}}, DirectMask: 0x8000}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-acl"}}, DirectMask: 0x80}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Cache-Control"}}, DirectMask: 0x80}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-algorithm"}}, DirectMask: 0x80}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Disposition"}}, DirectMask: 0x80}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Encoding"}}, DirectMask: 0x80}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Language"}}, DirectMask: 0x80}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source"}}, DirectMask: 0x80}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-match"}}, DirectMask: 0x80}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-modified-since"}}, DirectMask: 0x80}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-none-match"}}, DirectMask: 0x80}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-unmodified-since"}}, DirectMask: 0x80}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Expires"}}, DirectMask: 0x80}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-grant-full-control"}}, DirectMask: 0x80}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-grant-read"}}, DirectMask: 0x80}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-grant-read-acp"}}, DirectMask: 0x80}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-grant-write-acp"}}, DirectMask: 0x80}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-Match"}}, DirectMask: 0x80}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-None-Match"}}, DirectMask: 0x80}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-metadata-directive"}}, DirectMask: 0x80}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-tagging-directive"}}, DirectMask: 0x80}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption"}}, DirectMask: 0x80}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-storage-class"}}, DirectMask: 0x80}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-website-redirect-location"}}, DirectMask: 0x80}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-algorithm"}}, DirectMask: 0x80}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key"}}, DirectMask: 0x80}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key-MD5"}}, DirectMask: 0x80}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-aws-kms-key-id"}}, DirectMask: 0x80}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-context"}}, DirectMask: 0x80}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-bucket-key-enabled"}}, DirectMask: 0x80}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-server-side-encryption-customer-algorithm"}}, DirectMask: 0x80}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-server-side-encryption-customer-key"}}, DirectMask: 0x80}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-server-side-encryption-customer-key-MD5"}}, DirectMask: 0x80}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-request-payer"}}, DirectMask: 0x80}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-tagging"}}, DirectMask: 0x80}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-mode"}}, DirectMask: 0x80}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-retain-until-date"}}, DirectMask: 0x80}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-legal-hold"}}, DirectMask: 0x80}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-expected-bucket-owner"}}, DirectMask: 0x80}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-source-expected-bucket-owner"}}, DirectMask: 0x80}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-expiration"}}, DirectMask: 0x80}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-version-id"}}, DirectMask: 0x80}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-version-id"}}, DirectMask: 0x80}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-request-charged"}}, DirectMask: 0x80}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-Modified-Since"}}, DirectMask: 0x80}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-Unmodified-Since"}}, DirectMask: 0x80}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Range"}}, DirectMask: 0x80}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-cache-control"}}, DirectMask: 0x10}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-content-disposition"}}, DirectMask: 0x10}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-content-encoding"}}, DirectMask: 0x10}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-content-language"}}, DirectMask: 0x10}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-content-type"}}, DirectMask: 0x10}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-expires"}}, DirectMask: 0x10}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "versionId"}}, DirectMask: 0x10}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "partNumber"}}, DirectMask: 0x10}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-mode"}}, DirectMask: 0x80}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-delete-marker"}}, DirectMask: 0x80}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "accept-ranges"}}, DirectMask: 0x80}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-restore"}}, DirectMask: 0x80}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Last-Modified"}}, DirectMask: 0x80}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Length"}}, DirectMask: 0x80}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "ETag"}}, DirectMask: 0x80}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc32"}}, DirectMask: 0x80}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc32c"}}, DirectMask: 0x80}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc64nvme"}}, DirectMask: 0x80}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-sha1"}}, DirectMask: 0x80}
-var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-sha256"}}, DirectMask: 0x80}
-var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-type"}}, DirectMask: 0x80}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-missing-meta"}}, DirectMask: 0x80}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-replication-status"}}, DirectMask: 0x80}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-mp-parts-count"}}, DirectMask: 0x80}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-tagging-count"}}, DirectMask: 0x80}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-archive-status"}}, DirectMask: 0x80}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Range"}}, DirectMask: 0x80}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-MD5"}}, DirectMask: 0x80}
-var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-sdk-checksum-algorithm"}}, DirectMask: 0x80}
-var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-write-offset-bytes"}}, DirectMask: 0x80}
-var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPrefixHeaders{Prefix: "x-amz-meta-"}}, DirectMask: 0x200000}
-var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-object-size"}}, DirectMask: 0x80}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://awsrestxmldataplane.amazonaws.com"}}, DirectMask: 0x8000}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-acl"}}, DirectMask: 0x80}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Cache-Control"}}, DirectMask: 0x80}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-algorithm"}}, DirectMask: 0x80}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Disposition"}}, DirectMask: 0x80}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Encoding"}}, DirectMask: 0x80}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Language"}}, DirectMask: 0x80}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source"}}, DirectMask: 0x80}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-match"}}, DirectMask: 0x80}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-modified-since"}}, DirectMask: 0x80}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-none-match"}}, DirectMask: 0x80}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-unmodified-since"}}, DirectMask: 0x80}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Expires"}}, DirectMask: 0x80}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-grant-full-control"}}, DirectMask: 0x80}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-grant-read"}}, DirectMask: 0x80}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-grant-read-acp"}}, DirectMask: 0x80}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-grant-write-acp"}}, DirectMask: 0x80}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-Match"}}, DirectMask: 0x80}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-None-Match"}}, DirectMask: 0x80}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-metadata-directive"}}, DirectMask: 0x80}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-tagging-directive"}}, DirectMask: 0x80}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption"}}, DirectMask: 0x80}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-storage-class"}}, DirectMask: 0x80}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-website-redirect-location"}}, DirectMask: 0x80}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-algorithm"}}, DirectMask: 0x80}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key"}}, DirectMask: 0x80}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key-MD5"}}, DirectMask: 0x80}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-aws-kms-key-id"}}, DirectMask: 0x80}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-context"}}, DirectMask: 0x80}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-bucket-key-enabled"}}, DirectMask: 0x80}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-server-side-encryption-customer-algorithm"}}, DirectMask: 0x80}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-server-side-encryption-customer-key"}}, DirectMask: 0x80}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-server-side-encryption-customer-key-MD5"}}, DirectMask: 0x80}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-request-payer"}}, DirectMask: 0x80}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-tagging"}}, DirectMask: 0x80}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-mode"}}, DirectMask: 0x80}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-retain-until-date"}}, DirectMask: 0x80}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-legal-hold"}}, DirectMask: 0x80}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-expected-bucket-owner"}}, DirectMask: 0x80}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-source-expected-bucket-owner"}}, DirectMask: 0x80}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-expiration"}}, DirectMask: 0x80}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-version-id"}}, DirectMask: 0x80}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-version-id"}}, DirectMask: 0x80}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-request-charged"}}, DirectMask: 0x80}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-Modified-Since"}}, DirectMask: 0x80}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-Unmodified-Since"}}, DirectMask: 0x80}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Range"}}, DirectMask: 0x80}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-cache-control"}}, DirectMask: 0x10}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-content-disposition"}}, DirectMask: 0x10}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-content-encoding"}}, DirectMask: 0x10}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-content-language"}}, DirectMask: 0x10}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-content-type"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-expires"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "versionId"}}, DirectMask: 0x10}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "partNumber"}}, DirectMask: 0x10}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-mode"}}, DirectMask: 0x80}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-delete-marker"}}, DirectMask: 0x80}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "accept-ranges"}}, DirectMask: 0x80}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-restore"}}, DirectMask: 0x80}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Last-Modified"}}, DirectMask: 0x80}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Length"}}, DirectMask: 0x80}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "ETag"}}, DirectMask: 0x80}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc32"}}, DirectMask: 0x80}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc32c"}}, DirectMask: 0x80}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc64nvme"}}, DirectMask: 0x80}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-sha1"}}, DirectMask: 0x80}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-sha256"}}, DirectMask: 0x80}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-type"}}, DirectMask: 0x80}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-missing-meta"}}, DirectMask: 0x80}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-replication-status"}}, DirectMask: 0x80}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-mp-parts-count"}}, DirectMask: 0x80}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-tagging-count"}}, DirectMask: 0x80}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-archive-status"}}, DirectMask: 0x80}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Range"}}, DirectMask: 0x80}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-MD5"}}, DirectMask: 0x80}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-sdk-checksum-algorithm"}}, DirectMask: 0x80}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-write-offset-bytes"}}, DirectMask: 0x80}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPrefixHeaders{Prefix: "x-amz-meta-"}}, DirectMask: 0x200000}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-object-size"}}, DirectMask: 0x80}
 
-var mChecksumAlgorithm = smithy.SchemaMembers{List: []*smithy.Schema{&sChecksumAlgorithm_CRC32, &sChecksumAlgorithm_CRC32C, &sChecksumAlgorithm_SHA1, &sChecksumAlgorithm_SHA256, &sChecksumAlgorithm_CRC64NVME}}
-var mChecksumMode = smithy.SchemaMembers{List: []*smithy.Schema{&sChecksumMode_ENABLED}}
-var m_Counts = smithy.SchemaMembers{List: []*smithy.Schema{&s_Counts_member}}
-var mDimension = smithy.SchemaMembers{List: []*smithy.Schema{&sDimension_Name, &sDimension_Value}}
-var m_Dimensions = smithy.SchemaMembers{List: []*smithy.Schema{&s_Dimensions_member}}
-var mEntity = smithy.SchemaMembers{List: []*smithy.Schema{&sEntity_KeyAttributes, &sEntity_Attributes}}
-var m_EntityAttributesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityAttributesMap_key, &s_EntityAttributesMap_value}}
-var m_EntityKeyAttributesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityKeyAttributesMap_key, &s_EntityKeyAttributesMap_value}}
-var m_EntityMetricDataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityMetricDataList_member}}
-var mEntityMetricDatum = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityMetricDatum_Entity, &sEntityMetricDatum_MetricData}}
-var mLabelOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sLabelOptions_Timezone}}
-var mMessageData = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageData_Code, &sMessageData_Value}}
-var m_Metadata = smithy.SchemaMembers{List: []*smithy.Schema{&s_Metadata_key, &s_Metadata_value}}
-var mMetric = smithy.SchemaMembers{List: []*smithy.Schema{&sMetric_Namespace, &sMetric_MetricName, &sMetric_Dimensions}}
-var m_MetricData = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricData_member}}
-var m_MetricDataQueries = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricDataQueries_member}}
-var mMetricDataQuery = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricDataQuery_Id, &sMetricDataQuery_MetricStat, &sMetricDataQuery_Expression, &sMetricDataQuery_Label, &sMetricDataQuery_ReturnData, &sMetricDataQuery_Period, &sMetricDataQuery_AccountId}}
-var mMetricDataResult = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricDataResult_Id, &sMetricDataResult_Label, &sMetricDataResult_Timestamps, &sMetricDataResult_Values, &sMetricDataResult_StatusCode, &sMetricDataResult_Messages}}
-var m_MetricDataResultMessages = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricDataResultMessages_member}}
-var m_MetricDataResults = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricDataResults_member}}
-var mMetricDatum = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricDatum_MetricName, &sMetricDatum_Dimensions, &sMetricDatum_Timestamp, &sMetricDatum_Value, &sMetricDatum_StatisticValues, &sMetricDatum_Values, &sMetricDatum_Counts, &sMetricDatum_Unit, &sMetricDatum_StorageResolution}, Hash: &hMetricDatum}
-var mMetricStat = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricStat_Metric, &sMetricStat_Period, &sMetricStat_Stat, &sMetricStat_Unit}}
-var mScanBy = smithy.SchemaMembers{List: []*smithy.Schema{&sScanBy_TIMESTAMP_DESCENDING, &sScanBy_TIMESTAMP_ASCENDING}}
-var mStandardUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sStandardUnit_SECONDS, &sStandardUnit_MICROSECONDS, &sStandardUnit_MILLISECONDS, &sStandardUnit_BYTES, &sStandardUnit_KILOBYTES, &sStandardUnit_MEGABYTES, &sStandardUnit_GIGABYTES, &sStandardUnit_TERABYTES, &sStandardUnit_BITS, &sStandardUnit_KILOBITS, &sStandardUnit_MEGABITS, &sStandardUnit_GIGABITS, &sStandardUnit_TERABITS, &sStandardUnit_PERCENT, &sStandardUnit_COUNT, &sStandardUnit_BYTES_SECOND, &sStandardUnit_KILOBYTES_SECOND, &sStandardUnit_MEGABYTES_SECOND, &sStandardUnit_GIGABYTES_SECOND, &sStandardUnit_TERABYTES_SECOND, &sStandardUnit_BITS_SECOND, &sStandardUnit_KILOBITS_SECOND, &sStandardUnit_MEGABITS_SECOND, &sStandardUnit_GIGABITS_SECOND, &sStandardUnit_TERABITS_SECOND, &sStandardUnit_COUNT_SECOND, &sStandardUnit_NONE}, Hash: &hStandardUnit}
-var mStatisticSet = smithy.SchemaMembers{List: []*smithy.Schema{&sStatisticSet_SampleCount, &sStatisticSet_Sum, &sStatisticSet_Minimum, &sStatisticSet_Maximum}}
-var mStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&sStatusCode_COMPLETE, &sStatusCode_INTERNAL_ERROR, &sStatusCode_PARTIAL_DATA, &sStatusCode_FORBIDDEN}}
-var m_Timestamps = smithy.SchemaMembers{List: []*smithy.Schema{&s_Timestamps_member}}
-var m_Values = smithy.SchemaMembers{List: []*smithy.Schema{&s_Values_member}}
-var mCopyObjectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyObjectRequest_ACL, &sCopyObjectRequest_Bucket, &sCopyObjectRequest_CacheControl, &sCopyObjectRequest_ChecksumAlgorithm, &sCopyObjectRequest_ContentDisposition, &sCopyObjectRequest_ContentEncoding, &sCopyObjectRequest_ContentLanguage, &sCopyObjectRequest_ContentType, &sCopyObjectRequest_CopySource, &sCopyObjectRequest_CopySourceIfMatch, &sCopyObjectRequest_CopySourceIfModifiedSince, &sCopyObjectRequest_CopySourceIfNoneMatch, &sCopyObjectRequest_CopySourceIfUnmodifiedSince, &sCopyObjectRequest_Expires, &sCopyObjectRequest_GrantFullControl, &sCopyObjectRequest_GrantRead, &sCopyObjectRequest_GrantReadACP, &sCopyObjectRequest_GrantWriteACP, &sCopyObjectRequest_IfMatch, &sCopyObjectRequest_IfNoneMatch, &sCopyObjectRequest_Key, &sCopyObjectRequest_MetadataDirective, &sCopyObjectRequest_TaggingDirective, &sCopyObjectRequest_ServerSideEncryption, &sCopyObjectRequest_StorageClass, &sCopyObjectRequest_WebsiteRedirectLocation, &sCopyObjectRequest_SSECustomerAlgorithm, &sCopyObjectRequest_SSECustomerKey, &sCopyObjectRequest_SSECustomerKeyMD5, &sCopyObjectRequest_SSEKMSKeyId, &sCopyObjectRequest_SSEKMSEncryptionContext, &sCopyObjectRequest_BucketKeyEnabled, &sCopyObjectRequest_CopySourceSSECustomerAlgorithm, &sCopyObjectRequest_CopySourceSSECustomerKey, &sCopyObjectRequest_CopySourceSSECustomerKeyMD5, &sCopyObjectRequest_RequestPayer, &sCopyObjectRequest_Tagging, &sCopyObjectRequest_ObjectLockMode, &sCopyObjectRequest_ObjectLockRetainUntilDate, &sCopyObjectRequest_ObjectLockLegalHoldStatus, &sCopyObjectRequest_ExpectedBucketOwner, &sCopyObjectRequest_ExpectedSourceBucketOwner}, Hash: &hCopyObjectRequest}
-var mCopyObjectOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyObjectOutput_Expiration, &sCopyObjectOutput_CopySourceVersionId, &sCopyObjectOutput_VersionId, &sCopyObjectOutput_ServerSideEncryption, &sCopyObjectOutput_SSECustomerAlgorithm, &sCopyObjectOutput_SSECustomerKeyMD5, &sCopyObjectOutput_SSEKMSKeyId, &sCopyObjectOutput_SSEKMSEncryptionContext, &sCopyObjectOutput_BucketKeyEnabled, &sCopyObjectOutput_RequestCharged, &sCopyObjectOutput_ETag, &sCopyObjectOutput_LastModified, &sCopyObjectOutput_ChecksumType, &sCopyObjectOutput_ChecksumCRC32, &sCopyObjectOutput_ChecksumCRC32C, &sCopyObjectOutput_ChecksumCRC64NVME, &sCopyObjectOutput_ChecksumSHA1, &sCopyObjectOutput_ChecksumSHA256}, Hash: &hCopyObjectOutput}
-var mGetMetricDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricDataInput_MetricDataQueries, &sGetMetricDataInput_StartTime, &sGetMetricDataInput_EndTime, &sGetMetricDataInput_NextToken, &sGetMetricDataInput_ScanBy, &sGetMetricDataInput_MaxDatapoints, &sGetMetricDataInput_LabelOptions}}
-var mGetMetricDataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricDataOutput_MetricDataResults, &sGetMetricDataOutput_NextToken, &sGetMetricDataOutput_Messages}}
-var mGetObjectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetObjectRequest_Bucket, &sGetObjectRequest_Key, &sGetObjectRequest_IfMatch, &sGetObjectRequest_IfModifiedSince, &sGetObjectRequest_IfNoneMatch, &sGetObjectRequest_IfUnmodifiedSince, &sGetObjectRequest_Range, &sGetObjectRequest_ResponseCacheControl, &sGetObjectRequest_ResponseContentDisposition, &sGetObjectRequest_ResponseContentEncoding, &sGetObjectRequest_ResponseContentLanguage, &sGetObjectRequest_ResponseContentType, &sGetObjectRequest_ResponseExpires, &sGetObjectRequest_VersionId, &sGetObjectRequest_SSECustomerAlgorithm, &sGetObjectRequest_SSECustomerKey, &sGetObjectRequest_SSECustomerKeyMD5, &sGetObjectRequest_RequestPayer, &sGetObjectRequest_PartNumber, &sGetObjectRequest_ExpectedBucketOwner, &sGetObjectRequest_ChecksumMode}, Hash: &hGetObjectRequest}
-var mGetObjectOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetObjectOutput_Body, &sGetObjectOutput_DeleteMarker, &sGetObjectOutput_AcceptRanges, &sGetObjectOutput_Expiration, &sGetObjectOutput_Restore, &sGetObjectOutput_LastModified, &sGetObjectOutput_ContentLength, &sGetObjectOutput_ETag, &sGetObjectOutput_ChecksumCRC32, &sGetObjectOutput_ChecksumCRC32C, &sGetObjectOutput_ChecksumCRC64NVME, &sGetObjectOutput_ChecksumSHA1, &sGetObjectOutput_ChecksumSHA256, &sGetObjectOutput_ChecksumType, &sGetObjectOutput_MissingMeta, &sGetObjectOutput_VersionId, &sGetObjectOutput_CacheControl, &sGetObjectOutput_ContentDisposition, &sGetObjectOutput_ContentEncoding, &sGetObjectOutput_ContentLanguage, &sGetObjectOutput_ContentType, &sGetObjectOutput_Expires, &sGetObjectOutput_WebsiteRedirectLocation, &sGetObjectOutput_ServerSideEncryption, &sGetObjectOutput_SSECustomerAlgorithm, &sGetObjectOutput_SSECustomerKeyMD5, &sGetObjectOutput_SSEKMSKeyId, &sGetObjectOutput_BucketKeyEnabled, &sGetObjectOutput_StorageClass, &sGetObjectOutput_RequestCharged, &sGetObjectOutput_ReplicationStatus, &sGetObjectOutput_PartsCount, &sGetObjectOutput_TagCount, &sGetObjectOutput_ObjectLockMode, &sGetObjectOutput_ObjectLockRetainUntilDate, &sGetObjectOutput_ObjectLockLegalHoldStatus}, Hash: &hGetObjectOutput}
-var mHeadObjectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sHeadObjectRequest_Bucket, &sHeadObjectRequest_IfMatch, &sHeadObjectRequest_IfModifiedSince, &sHeadObjectRequest_IfNoneMatch, &sHeadObjectRequest_IfUnmodifiedSince, &sHeadObjectRequest_Key, &sHeadObjectRequest_Range, &sHeadObjectRequest_ResponseCacheControl, &sHeadObjectRequest_ResponseContentDisposition, &sHeadObjectRequest_ResponseContentEncoding, &sHeadObjectRequest_ResponseContentLanguage, &sHeadObjectRequest_ResponseContentType, &sHeadObjectRequest_ResponseExpires, &sHeadObjectRequest_VersionId, &sHeadObjectRequest_SSECustomerAlgorithm, &sHeadObjectRequest_SSECustomerKey, &sHeadObjectRequest_SSECustomerKeyMD5, &sHeadObjectRequest_RequestPayer, &sHeadObjectRequest_PartNumber, &sHeadObjectRequest_ExpectedBucketOwner, &sHeadObjectRequest_ChecksumMode}, Hash: &hHeadObjectRequest}
-var mHeadObjectOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sHeadObjectOutput_DeleteMarker, &sHeadObjectOutput_AcceptRanges, &sHeadObjectOutput_Expiration, &sHeadObjectOutput_Restore, &sHeadObjectOutput_ArchiveStatus, &sHeadObjectOutput_LastModified, &sHeadObjectOutput_ContentLength, &sHeadObjectOutput_ChecksumCRC32, &sHeadObjectOutput_ChecksumCRC32C, &sHeadObjectOutput_ChecksumCRC64NVME, &sHeadObjectOutput_ChecksumSHA1, &sHeadObjectOutput_ChecksumSHA256, &sHeadObjectOutput_ChecksumType, &sHeadObjectOutput_ETag, &sHeadObjectOutput_MissingMeta, &sHeadObjectOutput_VersionId, &sHeadObjectOutput_CacheControl, &sHeadObjectOutput_ContentDisposition, &sHeadObjectOutput_ContentEncoding, &sHeadObjectOutput_ContentLanguage, &sHeadObjectOutput_ContentType, &sHeadObjectOutput_ContentRange, &sHeadObjectOutput_Expires, &sHeadObjectOutput_WebsiteRedirectLocation, &sHeadObjectOutput_ServerSideEncryption, &sHeadObjectOutput_SSECustomerAlgorithm, &sHeadObjectOutput_SSECustomerKeyMD5, &sHeadObjectOutput_SSEKMSKeyId, &sHeadObjectOutput_BucketKeyEnabled, &sHeadObjectOutput_StorageClass, &sHeadObjectOutput_RequestCharged, &sHeadObjectOutput_ReplicationStatus, &sHeadObjectOutput_PartsCount, &sHeadObjectOutput_TagCount, &sHeadObjectOutput_ObjectLockMode, &sHeadObjectOutput_ObjectLockRetainUntilDate, &sHeadObjectOutput_ObjectLockLegalHoldStatus}, Hash: &hHeadObjectOutput}
-var mHealthcheckOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sHealthcheckOutput_ok}}
-var mPutMetricDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutMetricDataInput_Namespace, &sPutMetricDataInput_MetricData, &sPutMetricDataInput_EntityMetricData, &sPutMetricDataInput_StrictEntityValidation}}
-var mPutObjectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutObjectRequest_Bucket, &sPutObjectRequest_Key, &sPutObjectRequest_Body, &sPutObjectRequest_ACL, &sPutObjectRequest_CacheControl, &sPutObjectRequest_ContentDisposition, &sPutObjectRequest_ContentEncoding, &sPutObjectRequest_ContentLanguage, &sPutObjectRequest_ContentLength, &sPutObjectRequest_ContentMD5, &sPutObjectRequest_ContentType, &sPutObjectRequest_ChecksumAlgorithm, &sPutObjectRequest_ChecksumCRC32, &sPutObjectRequest_ChecksumCRC32C, &sPutObjectRequest_ChecksumCRC64NVME, &sPutObjectRequest_ChecksumSHA1, &sPutObjectRequest_ChecksumSHA256, &sPutObjectRequest_Expires, &sPutObjectRequest_IfMatch, &sPutObjectRequest_IfNoneMatch, &sPutObjectRequest_GrantFullControl, &sPutObjectRequest_GrantRead, &sPutObjectRequest_GrantReadACP, &sPutObjectRequest_GrantWriteACP, &sPutObjectRequest_WriteOffsetBytes, &sPutObjectRequest_Metadata, &sPutObjectRequest_ServerSideEncryption, &sPutObjectRequest_StorageClass, &sPutObjectRequest_WebsiteRedirectLocation, &sPutObjectRequest_SSECustomerAlgorithm, &sPutObjectRequest_SSECustomerKey, &sPutObjectRequest_SSECustomerKeyMD5, &sPutObjectRequest_SSEKMSKeyId, &sPutObjectRequest_SSEKMSEncryptionContext, &sPutObjectRequest_BucketKeyEnabled, &sPutObjectRequest_RequestPayer, &sPutObjectRequest_Tagging, &sPutObjectRequest_ObjectLockMode, &sPutObjectRequest_ObjectLockRetainUntilDate, &sPutObjectRequest_ObjectLockLegalHoldStatus, &sPutObjectRequest_ExpectedBucketOwner}, Hash: &hPutObjectRequest}
-var mPutObjectOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutObjectOutput_Expiration, &sPutObjectOutput_ETag, &sPutObjectOutput_ChecksumCRC32, &sPutObjectOutput_ChecksumCRC32C, &sPutObjectOutput_ChecksumCRC64NVME, &sPutObjectOutput_ChecksumSHA1, &sPutObjectOutput_ChecksumSHA256, &sPutObjectOutput_ChecksumType, &sPutObjectOutput_ServerSideEncryption, &sPutObjectOutput_VersionId, &sPutObjectOutput_SSECustomerAlgorithm, &sPutObjectOutput_SSECustomerKeyMD5, &sPutObjectOutput_SSEKMSKeyId, &sPutObjectOutput_SSEKMSEncryptionContext, &sPutObjectOutput_BucketKeyEnabled, &sPutObjectOutput_Size, &sPutObjectOutput_RequestCharged}, Hash: &hPutObjectOutput}
+var mbd3x = l(&s17VE, &sCy7R, &sOVPO, &sPtyV, &sTnzJ)
+var mth6S = l(&sECby)
+var m4sHz = l(&svxX8)
+var mDAGq = l(&s8SUs, &sUMkd)
+var m9lHz = l(&sDVtb)
+var manCn = l(&s3lDe, &sO3Oy)
+var mBPIq = l(&shGfV, &sDkQJ)
+var mWMuv = l(&snpg5, &siKIL)
+var mWChV = l(&sIdXO)
+var m0Xk4 = l(&sxI5h, &sJ5vW)
+var mirBl = l(&svxBG)
+var mm02K = l(&sRXBQ, &s4V3r)
+var mAobr = l(&srDg5, &smqdo)
+var m2AH4 = l(&s9agV, &sOvrH, &sMUKj)
+var mlOxO = l(&s5CR3)
+var mS1pJ = l(&szXdA)
+var m8chm = l(&s1BWA, &sROko, &sqidf, &sdTUp, &sGymP, &spP1p, &sv2eL)
+var mLehc = l(&syzBO, &sV2dY, &sDYQr, &sCXQT, &sxlQL, &sGUV3)
+var mpJZF = l(&sE0pE)
+var mE6Fg = l(&sl1nX)
+var mPP8U = lh(&hPP8U, &sCwk8, &sAdI4, &sSIvs, &sTy8p, &sTX1L, &sG2WN, &sJdXZ, &sH6ae, &s5xm1)
+var mwhf3 = l(&sF6FJ, &s5Mzt, &sqjqk, &smK7L)
+var mVaGB = l(&sgGRI, &sMrwv)
+var mkBsB = lh(&hkBsB, &sLPU2, &s9V1d, &skp70, &sgMZ1, &ssEeP, &sgHtt, &sEKzf, &sdMNY, &sxVoz, &sdkXP, &sd7zY, &sSS1h, &sf4fi, &sUBWx, &s3hw6, &sPLT4, &sxQ2U, &sgbfT, &s4leo, &snKN3, &s9rox, &sQsjb, &sRpy7, &sfiUP, &sb98I, &sL8oh, &s2yYg)
+var mtYMX = l(&sZSnP, &sLsFU, &s1Nd7, &sm1Qx)
+var mnoDz = l(&sunKT, &sNv7y, &sSx5M, &s3W3M)
+var mtfZq = l(&sFicw)
+var mWvtT = l(&s6rpK)
+var mcnfK = lh(&hcnfK, &sOebI, &sXSJn, &sUPcy, &sGfwV, &svjcr, &sUHCE, &s9cCz, &saUyO, &s8eTc, &ssyjg, &sLL3H, &stKy7, &sM543, &sV1Fs, &sjCLH, &spOa7, &s2ERE, &sPENP, &sejKw, &sQwVf, &s9N7W, &sseK0, &stu1f, &spTO6, &sqOl8, &sbvi6, &s7GBS, &s2TMu, &sZ5e1, &sdmxp, &sde1q, &spftS, &sjk0e, &sD3Xu, &sX2HE, &s7BAW, &sWeY7, &sZx2z, &su3zx, &s2x0M, &sjAmH, &sXKfn)
+var mxEak = lh(&hxEak, &s6pRD, &saR4T, &sWU5N, &siBi1, &soNWU, &s6ZOH, &sHXdX, &sVnL2, &sl9Rh, &s5nho, &soWZw, &syNeJ, &sbysF, &sOUOp, &srpDi, &sTmaq, &sJEIy, &sGEMA)
+var mO0xT = l(&surD5, &sk98h, &s6AkV, &smZLM, &sJ7ed, &skJga, &sVHMG)
+var mp6GD = l(&sSHVv, &sA2lr, &szFST)
+var mei6I = lh(&hei6I, &s0XES, &snJKi, &sEvm9, &sIWKh, &sCBrg, &sVmK4, &sUGaP, &sf7ln, &sub88, &s4hGh, &smwF9, &su1nB, &sKCAn, &sfeSt, &s4eaA, &sfjn8, &snYSg, &sHRmw, &snbB0, &syqzB, &sLYEb)
+var mCjlA = lh(&hCjlA, &s3dFa, &sZTSp, &s7LZj, &syjMI, &suEeP, &swvtk, &sIYjd, &sepkV, &sV0B0, &saqFJ, &sZHus, &sOxa6, &szkFi, &sDIcp, &sjffx, &sBQzO, &sse7h, &s5O4D, &sU5J3, &sEoGm, &sSyEf, &sTTGQ, &sWxEN, &sLlLl, &s81Xi, &sIgCT, &sJGBB, &st8Pn, &sUMst, &suNaV, &sNwnp, &s7UQr, &sYRAy, &sXcav, &sMQuH, &s0aGk)
+var m2Sus = lh(&h2Sus, &srpva, &sWJlM, &skKj5, &sCXZM, &saXsy, &s4MGG, &s4Kke, &sviPk, &sl4yb, &sPpFz, &snRmg, &seik8, &sJGPw, &sz3v2, &sSiDx, &srRxl, &sfgq2, &s0t1m, &seDXW, &sZ8nO, &skHK3)
+var mechW = lh(&hechW, &skWao, &s7k1g, &sBlQ6, &sVB6B, &sYmzB, &sUYjO, &s2xxn, &suXJl, &shI95, &s5JBx, &sIVlT, &sqrmJ, &saQHK, &s6l0K, &sakhn, &s1uWy, &sdXpU, &sbqc8, &snEcC, &sjd2l, &sKohh, &svc4O, &svSS5, &spU4m, &suL4u, &sKi8Z, &sIQGG, &sIXj9, &s95Wv, &stmXf, &s8E45, &sRcB2, &srYdG, &sMgAf, &s3gS4, &s765A, &saonR)
+var megGN = l(&sapZz)
+var mzXzq = l(&s9nHx, &sr3RV, &sPvuu, &sVSZe)
+var mi8Qc = lh(&hi8Qc, &s6CYn, &scwjP, &sdXSd, &sl9IA, &sHzTW, &sIQtf, &sCz9A, &sNF3x, &sYc15, &ss6QJ, &sQQib, &shzyf, &sGNAw, &sqDhd, &s9hUQ, &s3h51, &s9j45, &sxPPc, &s91jl, &sNBD7, &sYlf6, &sBDHV, &seq1v, &sFWgq, &sNYC2, &szElq, &sGnLA, &sVIqc, &sG0Kl, &sxQHS, &sllOw, &sCzIW, &sOnUL, &sGxxC, &skeHe, &s4jH5, &s6K3A, &sCLix, &sFX7n, &s7xp2, &sR2rD)
+var mqOja = lh(&hqOja, &ss8Wj, &suWf3, &slciw, &sGVz8, &svovJ, &snsQW, &sMAfO, &s6MOy, &sdjPD, &sr2a5, &sc5F5, &sT2C8, &sFGAh, &sdjLO, &sTFb5, &sLYGO, &sZrL3)
 
-var hMetricDatum = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hPP8U = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 6, 7, 0, 0, 0, 1, 0, 4, 0, 5, 0, 0, 0, 0, 0, 0, 0, 9,
 	3, 0, 2, 0, 0, 8, 0, 0,
 }}
-var hStandardUnit = smithy.MemberHash{Seed: 282, Slots: []uint16{
+var hkBsB = smithy.MemberHash{Seed: 282, Slots: []uint16{
 	16, 7, 25, 18, 19, 0, 23, 11, 0, 5, 21, 12, 2, 6, 0, 0, 0, 0, 0, 27, 4, 10, 0, 0,
 	22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 8, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 15, 0, 17, 9, 0, 1, 3, 0, 13, 0, 0, 26, 0, 0, 24,
 }}
-var hCopyObjectRequest = smithy.MemberHash{Seed: 1004, Slots: []uint16{
+var hcnfK = smithy.MemberHash{Seed: 1004, Slots: []uint16{
 	0, 12, 0, 0, 4, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 15, 0, 0, 0, 38,
 	31, 0, 0, 25, 0, 34, 0, 0, 0, 0, 0, 0, 21, 16, 0, 0, 27, 0, 0, 0, 0, 0, 20, 0,
 	0, 0, 0, 0, 0, 1, 33, 0, 0, 0, 0, 28, 0, 0, 0, 42, 23, 0, 30, 0, 2, 0, 11, 3,
@@ -623,17 +309,17 @@ var hCopyObjectRequest = smithy.MemberHash{Seed: 1004, Slots: []uint16{
 	0, 0, 13, 0, 0, 0, 35, 0, 0, 0, 22, 0, 0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 7, 39,
 	6, 0, 0, 29, 18, 0, 0, 0,
 }}
-var hCopyObjectOutput = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hxEak = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 0, 0, 8, 18, 0, 0, 15, 0, 6, 0, 0, 3, 5, 0, 10, 0, 0, 0, 0, 13, 0, 0, 12,
 	0, 9, 17, 2, 0, 0, 0, 0, 1, 0, 0, 14, 4, 0, 0, 0, 7, 0, 0, 0, 0, 0, 16, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0,
 }}
-var hGetObjectRequest = smithy.MemberHash{Seed: 116, Slots: []uint16{
+var hei6I = smithy.MemberHash{Seed: 116, Slots: []uint16{
 	0, 6, 5, 0, 0, 17, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 7, 0, 0, 0, 4, 0,
 	0, 12, 15, 0, 18, 0, 0, 14, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 11, 9, 16,
 	0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 19, 21, 0, 2, 0, 13,
 }}
-var hGetObjectOutput = smithy.MemberHash{Seed: 529, Slots: []uint16{
+var hCjlA = smithy.MemberHash{Seed: 529, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 1, 21, 0, 0, 0, 0, 0, 0, 0, 24, 0, 0, 3, 9, 0, 12,
 	17, 15, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 31, 0, 0, 0,
 	0, 0, 0, 6, 0, 13, 0, 33, 0, 0, 0, 0, 0, 26, 0, 0, 0, 0, 0, 0, 0, 11, 0, 2,
@@ -641,12 +327,12 @@ var hGetObjectOutput = smithy.MemberHash{Seed: 529, Slots: []uint16{
 	0, 0, 0, 0, 27, 0, 0, 28, 0, 0, 8, 0, 0, 0, 0, 35, 0, 19, 29, 0, 0, 32, 36, 10,
 	0, 0, 7, 22, 0, 20, 5, 0,
 }}
-var hHeadObjectRequest = smithy.MemberHash{Seed: 116, Slots: []uint16{
+var h2Sus = smithy.MemberHash{Seed: 116, Slots: []uint16{
 	0, 5, 4, 0, 0, 17, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 7, 0, 0, 0, 3, 0,
 	0, 12, 15, 0, 18, 0, 0, 14, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 11, 9, 16,
 	0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 19, 21, 0, 6, 0, 13,
 }}
-var hHeadObjectOutput = smithy.MemberHash{Seed: 351, Slots: []uint16{
+var hechW = smithy.MemberHash{Seed: 351, Slots: []uint16{
 	0, 0, 4, 31, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 29,
 	0, 0, 26, 0, 0, 0, 0, 0, 37, 0, 0, 0, 33, 8, 0, 9, 19, 5, 0, 21, 0, 0, 0, 0,
 	20, 0, 0, 0, 0, 0, 0, 14, 10, 23, 13, 0, 0, 0, 0, 0, 11, 0, 1, 0, 0, 0, 25, 0,
@@ -654,7 +340,7 @@ var hHeadObjectOutput = smithy.MemberHash{Seed: 351, Slots: []uint16{
 	36, 0, 0, 2, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 24, 0, 17, 0, 0, 0, 0, 0, 28, 0,
 	0, 0, 0, 0, 0, 0, 34, 0,
 }}
-var hPutObjectRequest = smithy.MemberHash{Seed: 1666, Slots: []uint16{
+var hi8Qc = smithy.MemberHash{Seed: 1666, Slots: []uint16{
 	27, 0, 0, 0, 0, 24, 0, 17, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 15,
 	0, 11, 38, 19, 13, 0, 0, 0, 0, 34, 29, 0, 16, 10, 0, 0, 0, 37, 0, 0, 0, 0, 0, 36,
 	0, 28, 22, 40, 0, 0, 30, 0, 0, 32, 0, 0, 0, 5, 0, 0, 0, 0, 14, 0, 0, 0, 33, 0,
@@ -662,843 +348,843 @@ var hPutObjectRequest = smithy.MemberHash{Seed: 1666, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 7, 2, 0, 23, 4, 25, 0, 0, 0, 39, 0, 0, 12, 0, 0, 31, 0,
 	0, 0, 9, 1, 0, 6, 0, 0,
 }}
-var hPutObjectOutput = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hqOja = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 0, 0, 14, 7, 0, 0, 4, 0, 12, 0, 0, 10, 11, 0, 17, 0, 0, 0, 0, 8, 0, 0, 0,
 	0, 15, 6, 0, 0, 0, 0, 0, 1, 0, 0, 3, 9, 0, 0, 0, 13, 0, 0, 0, 0, 0, 5, 0,
 	0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0,
 }}
 
-var sCopyObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyObject, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCopyObject})
-var sGetMetricData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricData, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetMetricData})
-var sGetObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetObject, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetObject})
-var sHeadObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHeadObject, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eHeadObject})
-var sHealthcheck = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthcheck, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eHealthcheck})
-var sPutMetricData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetricData, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &ePutMetricData})
-var sPutObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutObject, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &ePutObject})
-var s_AwsRestXmlDataPlane = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsRestXmlDataPlane, Traits: &t7, Type: smithy.ShapeTypeService, Ext: &e_AwsRestXmlDataPlane})
-var sChecksumAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChecksumAlgorithm, Members: &mChecksumAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eChecksumAlgorithm})
-var sChecksumAlgorithm_CRC32 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRC32", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChecksumAlgorithm_CRC32})
-var sChecksumAlgorithm_CRC32C = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRC32C", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChecksumAlgorithm_CRC32C})
-var sChecksumAlgorithm_SHA1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHA1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChecksumAlgorithm_SHA1})
-var sChecksumAlgorithm_SHA256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHA256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChecksumAlgorithm_SHA256})
-var sChecksumAlgorithm_CRC64NVME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRC64NVME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChecksumAlgorithm_CRC64NVME})
-var sChecksumMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChecksumMode, Members: &mChecksumMode, Type: smithy.ShapeTypeEnum, Ext: &eChecksumMode})
-var sChecksumMode_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChecksumMode_ENABLED})
-var s_Counts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Counts, Members: &m_Counts, Type: smithy.ShapeTypeList, Ext: &e_Counts})
-var s_Counts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &e_Counts_member})
-var sDimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDimension, Members: &mDimension, Type: smithy.ShapeTypeStructure, Ext: &eDimension})
-var sDimension_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDimension_Name})
-var sDimension_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDimension_Value})
-var s_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &e_Dimensions})
-var s_Dimensions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDimension, Members: &mDimension, Type: smithy.ShapeTypeStructure, Ext: &e_Dimensions_member})
-var sEntity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntity, Members: &mEntity, Type: smithy.ShapeTypeStructure, Ext: &eEntity})
-var sEntity_KeyAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyAttributes", ID: &i_EntityKeyAttributesMap, Members: &m_EntityKeyAttributesMap, Type: smithy.ShapeTypeMap, Ext: &eEntity_KeyAttributes})
-var sEntity_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_EntityAttributesMap, Members: &m_EntityAttributesMap, Type: smithy.ShapeTypeMap, Ext: &eEntity_Attributes})
-var s_EntityAttributesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityAttributesMap, Members: &m_EntityAttributesMap, Type: smithy.ShapeTypeMap, Ext: &e_EntityAttributesMap})
-var s_EntityAttributesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_EntityAttributesMap_key})
-var s_EntityAttributesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_EntityAttributesMap_value})
-var s_EntityKeyAttributesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityKeyAttributesMap, Members: &m_EntityKeyAttributesMap, Type: smithy.ShapeTypeMap, Ext: &e_EntityKeyAttributesMap})
-var s_EntityKeyAttributesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_EntityKeyAttributesMap_key})
-var s_EntityKeyAttributesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_EntityKeyAttributesMap_value})
-var s_EntityMetricDataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityMetricDataList, Members: &m_EntityMetricDataList, Type: smithy.ShapeTypeList, Ext: &e_EntityMetricDataList})
-var s_EntityMetricDataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEntityMetricDatum, Members: &mEntityMetricDatum, Type: smithy.ShapeTypeStructure, Ext: &e_EntityMetricDataList_member})
-var sEntityMetricDatum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityMetricDatum, Members: &mEntityMetricDatum, Type: smithy.ShapeTypeStructure, Ext: &eEntityMetricDatum})
-var sEntityMetricDatum_Entity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Entity", ID: &iEntity, Members: &mEntity, Type: smithy.ShapeTypeStructure, Ext: &eEntityMetricDatum_Entity})
-var sEntityMetricDatum_MetricData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricData", ID: &i_MetricData, Members: &m_MetricData, Type: smithy.ShapeTypeList, Ext: &eEntityMetricDatum_MetricData})
-var sLabelOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLabelOptions, Members: &mLabelOptions, Type: smithy.ShapeTypeStructure, Ext: &eLabelOptions})
-var sLabelOptions_Timezone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timezone", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLabelOptions_Timezone})
-var sMessageData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageData, Members: &mMessageData, Type: smithy.ShapeTypeStructure, Ext: &eMessageData})
-var sMessageData_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMessageData_Code})
-var sMessageData_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMessageData_Value})
-var s_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Metadata, Members: &m_Metadata, Type: smithy.ShapeTypeMap, Ext: &e_Metadata})
-var s_Metadata_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Metadata_key})
-var s_Metadata_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Metadata_value})
-var sMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetric, Members: &mMetric, Type: smithy.ShapeTypeStructure, Ext: &eMetric})
-var sMetric_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetric_Namespace})
-var sMetric_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetric_MetricName})
-var sMetric_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &eMetric_Dimensions})
-var s_MetricData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricData, Members: &m_MetricData, Type: smithy.ShapeTypeList, Ext: &e_MetricData})
-var s_MetricData_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricDatum, Members: &mMetricDatum, Type: smithy.ShapeTypeStructure, Ext: &e_MetricData_member})
-var s_MetricDataQueries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDataQueries, Members: &m_MetricDataQueries, Type: smithy.ShapeTypeList, Ext: &e_MetricDataQueries})
-var s_MetricDataQueries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricDataQuery, Members: &mMetricDataQuery, Type: smithy.ShapeTypeStructure, Ext: &e_MetricDataQueries_member})
-var sMetricDataQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricDataQuery, Members: &mMetricDataQuery, Type: smithy.ShapeTypeStructure, Ext: &eMetricDataQuery})
-var sMetricDataQuery_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetricDataQuery_Id})
-var sMetricDataQuery_MetricStat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricStat", ID: &iMetricStat, Members: &mMetricStat, Type: smithy.ShapeTypeStructure, Ext: &eMetricDataQuery_MetricStat})
-var sMetricDataQuery_Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expression", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetricDataQuery_Expression})
-var sMetricDataQuery_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetricDataQuery_Label})
-var sMetricDataQuery_ReturnData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReturnData", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eMetricDataQuery_ReturnData})
-var sMetricDataQuery_Period = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Period", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eMetricDataQuery_Period})
-var sMetricDataQuery_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetricDataQuery_AccountId})
-var sMetricDataResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricDataResult, Members: &mMetricDataResult, Type: smithy.ShapeTypeStructure, Ext: &eMetricDataResult})
-var sMetricDataResult_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetricDataResult_Id})
-var sMetricDataResult_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetricDataResult_Label})
-var sMetricDataResult_Timestamps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamps", ID: &i_Timestamps, Members: &m_Timestamps, Type: smithy.ShapeTypeList, Ext: &eMetricDataResult_Timestamps})
-var sMetricDataResult_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_Values, Members: &m_Values, Type: smithy.ShapeTypeList, Ext: &eMetricDataResult_Values})
-var sMetricDataResult_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &iStatusCode, Members: &mStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eMetricDataResult_StatusCode})
-var sMetricDataResult_Messages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Messages", ID: &i_MetricDataResultMessages, Members: &m_MetricDataResultMessages, Type: smithy.ShapeTypeList, Ext: &eMetricDataResult_Messages})
-var s_MetricDataResultMessages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDataResultMessages, Members: &m_MetricDataResultMessages, Type: smithy.ShapeTypeList, Ext: &e_MetricDataResultMessages})
-var s_MetricDataResultMessages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMessageData, Members: &mMessageData, Type: smithy.ShapeTypeStructure, Ext: &e_MetricDataResultMessages_member})
-var s_MetricDataResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDataResults, Members: &m_MetricDataResults, Type: smithy.ShapeTypeList, Ext: &e_MetricDataResults})
-var s_MetricDataResults_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricDataResult, Members: &mMetricDataResult, Type: smithy.ShapeTypeStructure, Ext: &e_MetricDataResults_member})
-var sMetricDatum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricDatum, Members: &mMetricDatum, Type: smithy.ShapeTypeStructure, Ext: &eMetricDatum})
-var sMetricDatum_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetricDatum_MetricName})
-var sMetricDatum_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &eMetricDatum_Dimensions})
-var sMetricDatum_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMetricDatum_Timestamp})
-var sMetricDatum_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eMetricDatum_Value})
-var sMetricDatum_StatisticValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatisticValues", ID: &iStatisticSet, Members: &mStatisticSet, Type: smithy.ShapeTypeStructure, Ext: &eMetricDatum_StatisticValues})
-var sMetricDatum_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_Values, Members: &m_Values, Type: smithy.ShapeTypeList, Ext: &eMetricDatum_Values})
-var sMetricDatum_Counts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Counts", ID: &i_Counts, Members: &m_Counts, Type: smithy.ShapeTypeList, Ext: &eMetricDatum_Counts})
-var sMetricDatum_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &iStandardUnit, Members: &mStandardUnit, Type: smithy.ShapeTypeEnum, Ext: &eMetricDatum_Unit})
-var sMetricDatum_StorageResolution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageResolution", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eMetricDatum_StorageResolution})
-var sMetricStat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricStat, Members: &mMetricStat, Type: smithy.ShapeTypeStructure, Ext: &eMetricStat})
-var sMetricStat_Metric = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metric", ID: &iMetric, Members: &mMetric, Type: smithy.ShapeTypeStructure, Ext: &eMetricStat_Metric})
-var sMetricStat_Period = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Period", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eMetricStat_Period})
-var sMetricStat_Stat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stat", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetricStat_Stat})
-var sMetricStat_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &iStandardUnit, Members: &mStandardUnit, Type: smithy.ShapeTypeEnum, Ext: &eMetricStat_Unit})
-var sScanBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScanBy, Members: &mScanBy, Type: smithy.ShapeTypeEnum, Ext: &eScanBy})
-var sScanBy_TIMESTAMP_DESCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMESTAMP_DESCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanBy_TIMESTAMP_DESCENDING})
-var sScanBy_TIMESTAMP_ASCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMESTAMP_ASCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanBy_TIMESTAMP_ASCENDING})
-var sStandardUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStandardUnit, Members: &mStandardUnit, Type: smithy.ShapeTypeEnum, Ext: &eStandardUnit})
-var sStandardUnit_SECONDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECONDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_SECONDS})
-var sStandardUnit_MICROSECONDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MICROSECONDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_MICROSECONDS})
-var sStandardUnit_MILLISECONDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MILLISECONDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_MILLISECONDS})
-var sStandardUnit_BYTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BYTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_BYTES})
-var sStandardUnit_KILOBYTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KILOBYTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_KILOBYTES})
-var sStandardUnit_MEGABYTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEGABYTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_MEGABYTES})
-var sStandardUnit_GIGABYTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GIGABYTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_GIGABYTES})
-var sStandardUnit_TERABYTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERABYTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_TERABYTES})
-var sStandardUnit_BITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_BITS})
-var sStandardUnit_KILOBITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KILOBITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_KILOBITS})
-var sStandardUnit_MEGABITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEGABITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_MEGABITS})
-var sStandardUnit_GIGABITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GIGABITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_GIGABITS})
-var sStandardUnit_TERABITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERABITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_TERABITS})
-var sStandardUnit_PERCENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PERCENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_PERCENT})
-var sStandardUnit_COUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_COUNT})
-var sStandardUnit_BYTES_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BYTES_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_BYTES_SECOND})
-var sStandardUnit_KILOBYTES_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KILOBYTES_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_KILOBYTES_SECOND})
-var sStandardUnit_MEGABYTES_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEGABYTES_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_MEGABYTES_SECOND})
-var sStandardUnit_GIGABYTES_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GIGABYTES_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_GIGABYTES_SECOND})
-var sStandardUnit_TERABYTES_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERABYTES_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_TERABYTES_SECOND})
-var sStandardUnit_BITS_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BITS_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_BITS_SECOND})
-var sStandardUnit_KILOBITS_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KILOBITS_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_KILOBITS_SECOND})
-var sStandardUnit_MEGABITS_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEGABITS_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_MEGABITS_SECOND})
-var sStandardUnit_GIGABITS_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GIGABITS_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_GIGABITS_SECOND})
-var sStandardUnit_TERABITS_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERABITS_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_TERABITS_SECOND})
-var sStandardUnit_COUNT_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COUNT_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_COUNT_SECOND})
-var sStandardUnit_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStandardUnit_NONE})
-var sStatisticSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatisticSet, Members: &mStatisticSet, Type: smithy.ShapeTypeStructure, Ext: &eStatisticSet})
-var sStatisticSet_SampleCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleCount", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eStatisticSet_SampleCount})
-var sStatisticSet_Sum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sum", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eStatisticSet_Sum})
-var sStatisticSet_Minimum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Minimum", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eStatisticSet_Minimum})
-var sStatisticSet_Maximum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Maximum", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eStatisticSet_Maximum})
-var sStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatusCode, Members: &mStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eStatusCode})
-var sStatusCode_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusCode_COMPLETE})
-var sStatusCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusCode_INTERNAL_ERROR})
-var sStatusCode_PARTIAL_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTIAL_DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusCode_PARTIAL_DATA})
-var sStatusCode_FORBIDDEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FORBIDDEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusCode_FORBIDDEN})
-var s_Timestamps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamps, Members: &m_Timestamps, Type: smithy.ShapeTypeList, Ext: &e_Timestamps})
-var s_Timestamps_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamps_member})
-var s_Values = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Values, Members: &m_Values, Type: smithy.ShapeTypeList, Ext: &e_Values})
-var s_Values_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &e_Values_member})
-var sCopyObjectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyObjectRequest, Members: &mCopyObjectRequest, Type: smithy.ShapeTypeStructure, Ext: &eCopyObjectRequest})
-var sCopyObjectRequest_ACL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACL", ID: &pString, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_ACL})
-var sCopyObjectRequest_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &pString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_Bucket})
-var sCopyObjectRequest_CacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheControl", ID: &pString, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_CacheControl})
-var sCopyObjectRequest_ChecksumAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumAlgorithm", ID: &pString, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_ChecksumAlgorithm})
-var sCopyObjectRequest_ContentDisposition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentDisposition", ID: &pString, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_ContentDisposition})
-var sCopyObjectRequest_ContentEncoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentEncoding", ID: &pString, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_ContentEncoding})
-var sCopyObjectRequest_ContentLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentLanguage", ID: &pString, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_ContentLanguage})
-var sCopyObjectRequest_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_ContentType})
-var sCopyObjectRequest_CopySource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopySource", ID: &pString, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_CopySource})
-var sCopyObjectRequest_CopySourceIfMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopySourceIfMatch", ID: &pString, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_CopySourceIfMatch})
-var sCopyObjectRequest_CopySourceIfModifiedSince = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopySourceIfModifiedSince", ID: &pTimestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eCopyObjectRequest_CopySourceIfModifiedSince})
-var sCopyObjectRequest_CopySourceIfNoneMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopySourceIfNoneMatch", ID: &pString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_CopySourceIfNoneMatch})
-var sCopyObjectRequest_CopySourceIfUnmodifiedSince = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopySourceIfUnmodifiedSince", ID: &pTimestamp, Traits: &t20, Type: smithy.ShapeTypeTimestamp, Ext: &eCopyObjectRequest_CopySourceIfUnmodifiedSince})
-var sCopyObjectRequest_Expires = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expires", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eCopyObjectRequest_Expires})
-var sCopyObjectRequest_GrantFullControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantFullControl", ID: &pString, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_GrantFullControl})
-var sCopyObjectRequest_GrantRead = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantRead", ID: &pString, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_GrantRead})
-var sCopyObjectRequest_GrantReadACP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantReadACP", ID: &pString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_GrantReadACP})
-var sCopyObjectRequest_GrantWriteACP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantWriteACP", ID: &pString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_GrantWriteACP})
-var sCopyObjectRequest_IfMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IfMatch", ID: &pString, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_IfMatch})
-var sCopyObjectRequest_IfNoneMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IfNoneMatch", ID: &pString, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_IfNoneMatch})
-var sCopyObjectRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &pString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_Key})
-var sCopyObjectRequest_MetadataDirective = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetadataDirective", ID: &pString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_MetadataDirective})
-var sCopyObjectRequest_TaggingDirective = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaggingDirective", ID: &pString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_TaggingDirective})
-var sCopyObjectRequest_ServerSideEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideEncryption", ID: &pString, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_ServerSideEncryption})
-var sCopyObjectRequest_StorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageClass", ID: &pString, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_StorageClass})
-var sCopyObjectRequest_WebsiteRedirectLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebsiteRedirectLocation", ID: &pString, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_WebsiteRedirectLocation})
-var sCopyObjectRequest_SSECustomerAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerAlgorithm", ID: &pString, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_SSECustomerAlgorithm})
-var sCopyObjectRequest_SSECustomerKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerKey", ID: &pString, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_SSECustomerKey})
-var sCopyObjectRequest_SSECustomerKeyMD5 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerKeyMD5", ID: &pString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_SSECustomerKeyMD5})
-var sCopyObjectRequest_SSEKMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSEKMSKeyId", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_SSEKMSKeyId})
-var sCopyObjectRequest_SSEKMSEncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSEKMSEncryptionContext", ID: &pString, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_SSEKMSEncryptionContext})
-var sCopyObjectRequest_BucketKeyEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketKeyEnabled", ID: &pBoolean, Traits: &t38, Type: smithy.ShapeTypeBoolean, Ext: &eCopyObjectRequest_BucketKeyEnabled})
-var sCopyObjectRequest_CopySourceSSECustomerAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopySourceSSECustomerAlgorithm", ID: &pString, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_CopySourceSSECustomerAlgorithm})
-var sCopyObjectRequest_CopySourceSSECustomerKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopySourceSSECustomerKey", ID: &pString, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_CopySourceSSECustomerKey})
-var sCopyObjectRequest_CopySourceSSECustomerKeyMD5 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopySourceSSECustomerKeyMD5", ID: &pString, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_CopySourceSSECustomerKeyMD5})
-var sCopyObjectRequest_RequestPayer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestPayer", ID: &pString, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_RequestPayer})
-var sCopyObjectRequest_Tagging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tagging", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_Tagging})
-var sCopyObjectRequest_ObjectLockMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectLockMode", ID: &pString, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_ObjectLockMode})
-var sCopyObjectRequest_ObjectLockRetainUntilDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectLockRetainUntilDate", ID: &pTimestamp, Traits: &t45, Type: smithy.ShapeTypeTimestamp, Ext: &eCopyObjectRequest_ObjectLockRetainUntilDate})
-var sCopyObjectRequest_ObjectLockLegalHoldStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectLockLegalHoldStatus", ID: &pString, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_ObjectLockLegalHoldStatus})
-var sCopyObjectRequest_ExpectedBucketOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpectedBucketOwner", ID: &pString, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_ExpectedBucketOwner})
-var sCopyObjectRequest_ExpectedSourceBucketOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpectedSourceBucketOwner", ID: &pString, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eCopyObjectRequest_ExpectedSourceBucketOwner})
-var sCopyObjectOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyObjectOutput, Members: &mCopyObjectOutput, Type: smithy.ShapeTypeStructure, Ext: &eCopyObjectOutput})
-var sCopyObjectOutput_Expiration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expiration", ID: &pString, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_Expiration})
-var sCopyObjectOutput_CopySourceVersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopySourceVersionId", ID: &pString, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_CopySourceVersionId})
-var sCopyObjectOutput_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &pString, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_VersionId})
-var sCopyObjectOutput_ServerSideEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideEncryption", ID: &pString, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_ServerSideEncryption})
-var sCopyObjectOutput_SSECustomerAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerAlgorithm", ID: &pString, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_SSECustomerAlgorithm})
-var sCopyObjectOutput_SSECustomerKeyMD5 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerKeyMD5", ID: &pString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_SSECustomerKeyMD5})
-var sCopyObjectOutput_SSEKMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSEKMSKeyId", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_SSEKMSKeyId})
-var sCopyObjectOutput_SSEKMSEncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSEKMSEncryptionContext", ID: &pString, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_SSEKMSEncryptionContext})
-var sCopyObjectOutput_BucketKeyEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketKeyEnabled", ID: &pBoolean, Traits: &t38, Type: smithy.ShapeTypeBoolean, Ext: &eCopyObjectOutput_BucketKeyEnabled})
-var sCopyObjectOutput_RequestCharged = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestCharged", ID: &pString, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_RequestCharged})
-var sCopyObjectOutput_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_ETag})
-var sCopyObjectOutput_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCopyObjectOutput_LastModified})
-var sCopyObjectOutput_ChecksumType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_ChecksumType})
-var sCopyObjectOutput_ChecksumCRC32 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumCRC32", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_ChecksumCRC32})
-var sCopyObjectOutput_ChecksumCRC32C = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumCRC32C", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_ChecksumCRC32C})
-var sCopyObjectOutput_ChecksumCRC64NVME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumCRC64NVME", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_ChecksumCRC64NVME})
-var sCopyObjectOutput_ChecksumSHA1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumSHA1", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_ChecksumSHA1})
-var sCopyObjectOutput_ChecksumSHA256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumSHA256", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCopyObjectOutput_ChecksumSHA256})
-var sGetMetricDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricDataInput, Members: &mGetMetricDataInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricDataInput})
-var sGetMetricDataInput_MetricDataQueries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDataQueries", ID: &i_MetricDataQueries, Members: &m_MetricDataQueries, Type: smithy.ShapeTypeList, Ext: &eGetMetricDataInput_MetricDataQueries})
-var sGetMetricDataInput_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMetricDataInput_StartTime})
-var sGetMetricDataInput_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMetricDataInput_EndTime})
-var sGetMetricDataInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetMetricDataInput_NextToken})
-var sGetMetricDataInput_ScanBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScanBy", ID: &iScanBy, Members: &mScanBy, Type: smithy.ShapeTypeEnum, Ext: &eGetMetricDataInput_ScanBy})
-var sGetMetricDataInput_MaxDatapoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxDatapoints", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetMetricDataInput_MaxDatapoints})
-var sGetMetricDataInput_LabelOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelOptions", ID: &iLabelOptions, Members: &mLabelOptions, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricDataInput_LabelOptions})
-var sGetMetricDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricDataOutput, Members: &mGetMetricDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricDataOutput})
-var sGetMetricDataOutput_MetricDataResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDataResults", ID: &i_MetricDataResults, Members: &m_MetricDataResults, Type: smithy.ShapeTypeList, Ext: &eGetMetricDataOutput_MetricDataResults})
-var sGetMetricDataOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetMetricDataOutput_NextToken})
-var sGetMetricDataOutput_Messages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Messages", ID: &i_MetricDataResultMessages, Members: &m_MetricDataResultMessages, Type: smithy.ShapeTypeList, Ext: &eGetMetricDataOutput_Messages})
-var sGetObjectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetObjectRequest, Members: &mGetObjectRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetObjectRequest})
-var sGetObjectRequest_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &pString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_Bucket})
-var sGetObjectRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &pString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_Key})
-var sGetObjectRequest_IfMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IfMatch", ID: &pString, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_IfMatch})
-var sGetObjectRequest_IfModifiedSince = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IfModifiedSince", ID: &pTimestamp, Traits: &t53, Type: smithy.ShapeTypeTimestamp, Ext: &eGetObjectRequest_IfModifiedSince})
-var sGetObjectRequest_IfNoneMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IfNoneMatch", ID: &pString, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_IfNoneMatch})
-var sGetObjectRequest_IfUnmodifiedSince = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IfUnmodifiedSince", ID: &pTimestamp, Traits: &t54, Type: smithy.ShapeTypeTimestamp, Ext: &eGetObjectRequest_IfUnmodifiedSince})
-var sGetObjectRequest_Range = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Range", ID: &pString, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_Range})
-var sGetObjectRequest_ResponseCacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseCacheControl", ID: &pString, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_ResponseCacheControl})
-var sGetObjectRequest_ResponseContentDisposition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseContentDisposition", ID: &pString, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_ResponseContentDisposition})
-var sGetObjectRequest_ResponseContentEncoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseContentEncoding", ID: &pString, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_ResponseContentEncoding})
-var sGetObjectRequest_ResponseContentLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseContentLanguage", ID: &pString, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_ResponseContentLanguage})
-var sGetObjectRequest_ResponseContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseContentType", ID: &pString, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_ResponseContentType})
-var sGetObjectRequest_ResponseExpires = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseExpires", ID: &pTimestamp, Traits: &t61, Type: smithy.ShapeTypeTimestamp, Ext: &eGetObjectRequest_ResponseExpires})
-var sGetObjectRequest_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &pString, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_VersionId})
-var sGetObjectRequest_SSECustomerAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerAlgorithm", ID: &pString, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_SSECustomerAlgorithm})
-var sGetObjectRequest_SSECustomerKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerKey", ID: &pString, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_SSECustomerKey})
-var sGetObjectRequest_SSECustomerKeyMD5 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerKeyMD5", ID: &pString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_SSECustomerKeyMD5})
-var sGetObjectRequest_RequestPayer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestPayer", ID: &pString, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_RequestPayer})
-var sGetObjectRequest_PartNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartNumber", ID: &pInteger, Traits: &t63, Type: smithy.ShapeTypeInteger, Ext: &eGetObjectRequest_PartNumber})
-var sGetObjectRequest_ExpectedBucketOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpectedBucketOwner", ID: &pString, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eGetObjectRequest_ExpectedBucketOwner})
-var sGetObjectRequest_ChecksumMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumMode", ID: &iChecksumMode, Members: &mChecksumMode, Traits: &t64, Type: smithy.ShapeTypeEnum, Ext: &eGetObjectRequest_ChecksumMode})
-var sGetObjectOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetObjectOutput, Members: &mGetObjectOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetObjectOutput})
-var sGetObjectOutput_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &pBlob, Traits: &t65, Type: smithy.ShapeTypeBlob, Ext: &eGetObjectOutput_Body})
-var sGetObjectOutput_DeleteMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteMarker", ID: &pBoolean, Traits: &t66, Type: smithy.ShapeTypeBoolean, Ext: &eGetObjectOutput_DeleteMarker})
-var sGetObjectOutput_AcceptRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptRanges", ID: &pString, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_AcceptRanges})
-var sGetObjectOutput_Expiration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expiration", ID: &pString, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_Expiration})
-var sGetObjectOutput_Restore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Restore", ID: &pString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_Restore})
-var sGetObjectOutput_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &pTimestamp, Traits: &t69, Type: smithy.ShapeTypeTimestamp, Ext: &eGetObjectOutput_LastModified})
-var sGetObjectOutput_ContentLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentLength", ID: &pLong, Traits: &t70, Type: smithy.ShapeTypeLong, Ext: &eGetObjectOutput_ContentLength})
-var sGetObjectOutput_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &pString, Traits: &t71, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_ETag})
-var sGetObjectOutput_ChecksumCRC32 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumCRC32", ID: &pString, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_ChecksumCRC32})
-var sGetObjectOutput_ChecksumCRC32C = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumCRC32C", ID: &pString, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_ChecksumCRC32C})
-var sGetObjectOutput_ChecksumCRC64NVME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumCRC64NVME", ID: &pString, Traits: &t74, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_ChecksumCRC64NVME})
-var sGetObjectOutput_ChecksumSHA1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumSHA1", ID: &pString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_ChecksumSHA1})
-var sGetObjectOutput_ChecksumSHA256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumSHA256", ID: &pString, Traits: &t76, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_ChecksumSHA256})
-var sGetObjectOutput_ChecksumType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumType", ID: &pString, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_ChecksumType})
-var sGetObjectOutput_MissingMeta = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MissingMeta", ID: &pInteger, Traits: &t78, Type: smithy.ShapeTypeInteger, Ext: &eGetObjectOutput_MissingMeta})
-var sGetObjectOutput_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &pString, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_VersionId})
-var sGetObjectOutput_CacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheControl", ID: &pString, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_CacheControl})
-var sGetObjectOutput_ContentDisposition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentDisposition", ID: &pString, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_ContentDisposition})
-var sGetObjectOutput_ContentEncoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentEncoding", ID: &pString, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_ContentEncoding})
-var sGetObjectOutput_ContentLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentLanguage", ID: &pString, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_ContentLanguage})
-var sGetObjectOutput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_ContentType})
-var sGetObjectOutput_Expires = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expires", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eGetObjectOutput_Expires})
-var sGetObjectOutput_WebsiteRedirectLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebsiteRedirectLocation", ID: &pString, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_WebsiteRedirectLocation})
-var sGetObjectOutput_ServerSideEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideEncryption", ID: &pString, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_ServerSideEncryption})
-var sGetObjectOutput_SSECustomerAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerAlgorithm", ID: &pString, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_SSECustomerAlgorithm})
-var sGetObjectOutput_SSECustomerKeyMD5 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerKeyMD5", ID: &pString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_SSECustomerKeyMD5})
-var sGetObjectOutput_SSEKMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSEKMSKeyId", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_SSEKMSKeyId})
-var sGetObjectOutput_BucketKeyEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketKeyEnabled", ID: &pBoolean, Traits: &t38, Type: smithy.ShapeTypeBoolean, Ext: &eGetObjectOutput_BucketKeyEnabled})
-var sGetObjectOutput_StorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageClass", ID: &pString, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_StorageClass})
-var sGetObjectOutput_RequestCharged = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestCharged", ID: &pString, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_RequestCharged})
-var sGetObjectOutput_ReplicationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplicationStatus", ID: &pString, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_ReplicationStatus})
-var sGetObjectOutput_PartsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartsCount", ID: &pInteger, Traits: &t80, Type: smithy.ShapeTypeInteger, Ext: &eGetObjectOutput_PartsCount})
-var sGetObjectOutput_TagCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagCount", ID: &pInteger, Traits: &t81, Type: smithy.ShapeTypeInteger, Ext: &eGetObjectOutput_TagCount})
-var sGetObjectOutput_ObjectLockMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectLockMode", ID: &pString, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_ObjectLockMode})
-var sGetObjectOutput_ObjectLockRetainUntilDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectLockRetainUntilDate", ID: &pTimestamp, Traits: &t45, Type: smithy.ShapeTypeTimestamp, Ext: &eGetObjectOutput_ObjectLockRetainUntilDate})
-var sGetObjectOutput_ObjectLockLegalHoldStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectLockLegalHoldStatus", ID: &pString, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetObjectOutput_ObjectLockLegalHoldStatus})
-var sHeadObjectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHeadObjectRequest, Members: &mHeadObjectRequest, Type: smithy.ShapeTypeStructure, Ext: &eHeadObjectRequest})
-var sHeadObjectRequest_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &pString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_Bucket})
-var sHeadObjectRequest_IfMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IfMatch", ID: &pString, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_IfMatch})
-var sHeadObjectRequest_IfModifiedSince = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IfModifiedSince", ID: &pTimestamp, Traits: &t53, Type: smithy.ShapeTypeTimestamp, Ext: &eHeadObjectRequest_IfModifiedSince})
-var sHeadObjectRequest_IfNoneMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IfNoneMatch", ID: &pString, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_IfNoneMatch})
-var sHeadObjectRequest_IfUnmodifiedSince = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IfUnmodifiedSince", ID: &pTimestamp, Traits: &t54, Type: smithy.ShapeTypeTimestamp, Ext: &eHeadObjectRequest_IfUnmodifiedSince})
-var sHeadObjectRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &pString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_Key})
-var sHeadObjectRequest_Range = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Range", ID: &pString, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_Range})
-var sHeadObjectRequest_ResponseCacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseCacheControl", ID: &pString, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_ResponseCacheControl})
-var sHeadObjectRequest_ResponseContentDisposition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseContentDisposition", ID: &pString, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_ResponseContentDisposition})
-var sHeadObjectRequest_ResponseContentEncoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseContentEncoding", ID: &pString, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_ResponseContentEncoding})
-var sHeadObjectRequest_ResponseContentLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseContentLanguage", ID: &pString, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_ResponseContentLanguage})
-var sHeadObjectRequest_ResponseContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseContentType", ID: &pString, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_ResponseContentType})
-var sHeadObjectRequest_ResponseExpires = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseExpires", ID: &pTimestamp, Traits: &t61, Type: smithy.ShapeTypeTimestamp, Ext: &eHeadObjectRequest_ResponseExpires})
-var sHeadObjectRequest_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &pString, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_VersionId})
-var sHeadObjectRequest_SSECustomerAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerAlgorithm", ID: &pString, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_SSECustomerAlgorithm})
-var sHeadObjectRequest_SSECustomerKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerKey", ID: &pString, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_SSECustomerKey})
-var sHeadObjectRequest_SSECustomerKeyMD5 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerKeyMD5", ID: &pString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_SSECustomerKeyMD5})
-var sHeadObjectRequest_RequestPayer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestPayer", ID: &pString, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_RequestPayer})
-var sHeadObjectRequest_PartNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartNumber", ID: &pInteger, Traits: &t63, Type: smithy.ShapeTypeInteger, Ext: &eHeadObjectRequest_PartNumber})
-var sHeadObjectRequest_ExpectedBucketOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpectedBucketOwner", ID: &pString, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_ExpectedBucketOwner})
-var sHeadObjectRequest_ChecksumMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumMode", ID: &pString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eHeadObjectRequest_ChecksumMode})
-var sHeadObjectOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHeadObjectOutput, Members: &mHeadObjectOutput, Type: smithy.ShapeTypeStructure, Ext: &eHeadObjectOutput})
-var sHeadObjectOutput_DeleteMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteMarker", ID: &pBoolean, Traits: &t66, Type: smithy.ShapeTypeBoolean, Ext: &eHeadObjectOutput_DeleteMarker})
-var sHeadObjectOutput_AcceptRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptRanges", ID: &pString, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_AcceptRanges})
-var sHeadObjectOutput_Expiration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expiration", ID: &pString, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_Expiration})
-var sHeadObjectOutput_Restore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Restore", ID: &pString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_Restore})
-var sHeadObjectOutput_ArchiveStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveStatus", ID: &pString, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ArchiveStatus})
-var sHeadObjectOutput_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &pTimestamp, Traits: &t69, Type: smithy.ShapeTypeTimestamp, Ext: &eHeadObjectOutput_LastModified})
-var sHeadObjectOutput_ContentLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentLength", ID: &pLong, Traits: &t70, Type: smithy.ShapeTypeLong, Ext: &eHeadObjectOutput_ContentLength})
-var sHeadObjectOutput_ChecksumCRC32 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumCRC32", ID: &pString, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ChecksumCRC32})
-var sHeadObjectOutput_ChecksumCRC32C = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumCRC32C", ID: &pString, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ChecksumCRC32C})
-var sHeadObjectOutput_ChecksumCRC64NVME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumCRC64NVME", ID: &pString, Traits: &t74, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ChecksumCRC64NVME})
-var sHeadObjectOutput_ChecksumSHA1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumSHA1", ID: &pString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ChecksumSHA1})
-var sHeadObjectOutput_ChecksumSHA256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumSHA256", ID: &pString, Traits: &t76, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ChecksumSHA256})
-var sHeadObjectOutput_ChecksumType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumType", ID: &pString, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ChecksumType})
-var sHeadObjectOutput_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &pString, Traits: &t71, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ETag})
-var sHeadObjectOutput_MissingMeta = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MissingMeta", ID: &pInteger, Traits: &t78, Type: smithy.ShapeTypeInteger, Ext: &eHeadObjectOutput_MissingMeta})
-var sHeadObjectOutput_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &pString, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_VersionId})
-var sHeadObjectOutput_CacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheControl", ID: &pString, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_CacheControl})
-var sHeadObjectOutput_ContentDisposition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentDisposition", ID: &pString, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ContentDisposition})
-var sHeadObjectOutput_ContentEncoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentEncoding", ID: &pString, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ContentEncoding})
-var sHeadObjectOutput_ContentLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentLanguage", ID: &pString, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ContentLanguage})
-var sHeadObjectOutput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ContentType})
-var sHeadObjectOutput_ContentRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentRange", ID: &pString, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ContentRange})
-var sHeadObjectOutput_Expires = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expires", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eHeadObjectOutput_Expires})
-var sHeadObjectOutput_WebsiteRedirectLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebsiteRedirectLocation", ID: &pString, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_WebsiteRedirectLocation})
-var sHeadObjectOutput_ServerSideEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideEncryption", ID: &pString, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ServerSideEncryption})
-var sHeadObjectOutput_SSECustomerAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerAlgorithm", ID: &pString, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_SSECustomerAlgorithm})
-var sHeadObjectOutput_SSECustomerKeyMD5 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerKeyMD5", ID: &pString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_SSECustomerKeyMD5})
-var sHeadObjectOutput_SSEKMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSEKMSKeyId", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_SSEKMSKeyId})
-var sHeadObjectOutput_BucketKeyEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketKeyEnabled", ID: &pBoolean, Traits: &t38, Type: smithy.ShapeTypeBoolean, Ext: &eHeadObjectOutput_BucketKeyEnabled})
-var sHeadObjectOutput_StorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageClass", ID: &pString, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_StorageClass})
-var sHeadObjectOutput_RequestCharged = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestCharged", ID: &pString, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_RequestCharged})
-var sHeadObjectOutput_ReplicationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplicationStatus", ID: &pString, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ReplicationStatus})
-var sHeadObjectOutput_PartsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartsCount", ID: &pInteger, Traits: &t80, Type: smithy.ShapeTypeInteger, Ext: &eHeadObjectOutput_PartsCount})
-var sHeadObjectOutput_TagCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagCount", ID: &pInteger, Traits: &t81, Type: smithy.ShapeTypeInteger, Ext: &eHeadObjectOutput_TagCount})
-var sHeadObjectOutput_ObjectLockMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectLockMode", ID: &pString, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ObjectLockMode})
-var sHeadObjectOutput_ObjectLockRetainUntilDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectLockRetainUntilDate", ID: &pTimestamp, Traits: &t45, Type: smithy.ShapeTypeTimestamp, Ext: &eHeadObjectOutput_ObjectLockRetainUntilDate})
-var sHeadObjectOutput_ObjectLockLegalHoldStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectLockLegalHoldStatus", ID: &pString, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eHeadObjectOutput_ObjectLockLegalHoldStatus})
-var sHealthcheckOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthcheckOutput, Members: &mHealthcheckOutput, Type: smithy.ShapeTypeStructure, Ext: &eHealthcheckOutput})
-var sHealthcheckOutput_ok = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ok", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHealthcheckOutput_ok})
-var sPutMetricDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetricDataInput, Members: &mPutMetricDataInput, Type: smithy.ShapeTypeStructure, Ext: &ePutMetricDataInput})
-var sPutMetricDataInput_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutMetricDataInput_Namespace})
-var sPutMetricDataInput_MetricData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricData", ID: &i_MetricData, Members: &m_MetricData, Type: smithy.ShapeTypeList, Ext: &ePutMetricDataInput_MetricData})
-var sPutMetricDataInput_EntityMetricData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityMetricData", ID: &i_EntityMetricDataList, Members: &m_EntityMetricDataList, Type: smithy.ShapeTypeList, Ext: &ePutMetricDataInput_EntityMetricData})
-var sPutMetricDataInput_StrictEntityValidation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StrictEntityValidation", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutMetricDataInput_StrictEntityValidation})
-var sPutObjectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutObjectRequest, Members: &mPutObjectRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutObjectRequest})
-var sPutObjectRequest_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &pString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_Bucket})
-var sPutObjectRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &pString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_Key})
-var sPutObjectRequest_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &pBlob, Traits: &t65, Type: smithy.ShapeTypeBlob, Ext: &ePutObjectRequest_Body})
-var sPutObjectRequest_ACL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACL", ID: &pString, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_ACL})
-var sPutObjectRequest_CacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheControl", ID: &pString, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_CacheControl})
-var sPutObjectRequest_ContentDisposition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentDisposition", ID: &pString, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_ContentDisposition})
-var sPutObjectRequest_ContentEncoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentEncoding", ID: &pString, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_ContentEncoding})
-var sPutObjectRequest_ContentLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentLanguage", ID: &pString, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_ContentLanguage})
-var sPutObjectRequest_ContentLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentLength", ID: &pLong, Traits: &t70, Type: smithy.ShapeTypeLong, Ext: &ePutObjectRequest_ContentLength})
-var sPutObjectRequest_ContentMD5 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentMD5", ID: &pString, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_ContentMD5})
-var sPutObjectRequest_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_ContentType})
-var sPutObjectRequest_ChecksumAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumAlgorithm", ID: &iChecksumAlgorithm, Members: &mChecksumAlgorithm, Traits: &t85, Type: smithy.ShapeTypeEnum, Ext: &ePutObjectRequest_ChecksumAlgorithm})
-var sPutObjectRequest_ChecksumCRC32 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumCRC32", ID: &pString, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_ChecksumCRC32})
-var sPutObjectRequest_ChecksumCRC32C = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumCRC32C", ID: &pString, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_ChecksumCRC32C})
-var sPutObjectRequest_ChecksumCRC64NVME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumCRC64NVME", ID: &pString, Traits: &t74, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_ChecksumCRC64NVME})
-var sPutObjectRequest_ChecksumSHA1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumSHA1", ID: &pString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_ChecksumSHA1})
-var sPutObjectRequest_ChecksumSHA256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumSHA256", ID: &pString, Traits: &t76, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_ChecksumSHA256})
-var sPutObjectRequest_Expires = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expires", ID: &pTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &ePutObjectRequest_Expires})
-var sPutObjectRequest_IfMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IfMatch", ID: &pString, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_IfMatch})
-var sPutObjectRequest_IfNoneMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IfNoneMatch", ID: &pString, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_IfNoneMatch})
-var sPutObjectRequest_GrantFullControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantFullControl", ID: &pString, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_GrantFullControl})
-var sPutObjectRequest_GrantRead = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantRead", ID: &pString, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_GrantRead})
-var sPutObjectRequest_GrantReadACP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantReadACP", ID: &pString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_GrantReadACP})
-var sPutObjectRequest_GrantWriteACP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantWriteACP", ID: &pString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_GrantWriteACP})
-var sPutObjectRequest_WriteOffsetBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WriteOffsetBytes", ID: &pLong, Traits: &t86, Type: smithy.ShapeTypeLong, Ext: &ePutObjectRequest_WriteOffsetBytes})
-var sPutObjectRequest_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metadata", ID: &i_Metadata, Members: &m_Metadata, Traits: &t87, Type: smithy.ShapeTypeMap, Ext: &ePutObjectRequest_Metadata})
-var sPutObjectRequest_ServerSideEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideEncryption", ID: &pString, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_ServerSideEncryption})
-var sPutObjectRequest_StorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageClass", ID: &pString, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_StorageClass})
-var sPutObjectRequest_WebsiteRedirectLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebsiteRedirectLocation", ID: &pString, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_WebsiteRedirectLocation})
-var sPutObjectRequest_SSECustomerAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerAlgorithm", ID: &pString, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_SSECustomerAlgorithm})
-var sPutObjectRequest_SSECustomerKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerKey", ID: &pString, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_SSECustomerKey})
-var sPutObjectRequest_SSECustomerKeyMD5 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerKeyMD5", ID: &pString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_SSECustomerKeyMD5})
-var sPutObjectRequest_SSEKMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSEKMSKeyId", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_SSEKMSKeyId})
-var sPutObjectRequest_SSEKMSEncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSEKMSEncryptionContext", ID: &pString, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_SSEKMSEncryptionContext})
-var sPutObjectRequest_BucketKeyEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketKeyEnabled", ID: &pBoolean, Traits: &t38, Type: smithy.ShapeTypeBoolean, Ext: &ePutObjectRequest_BucketKeyEnabled})
-var sPutObjectRequest_RequestPayer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestPayer", ID: &pString, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_RequestPayer})
-var sPutObjectRequest_Tagging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tagging", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_Tagging})
-var sPutObjectRequest_ObjectLockMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectLockMode", ID: &pString, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_ObjectLockMode})
-var sPutObjectRequest_ObjectLockRetainUntilDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectLockRetainUntilDate", ID: &pTimestamp, Traits: &t45, Type: smithy.ShapeTypeTimestamp, Ext: &ePutObjectRequest_ObjectLockRetainUntilDate})
-var sPutObjectRequest_ObjectLockLegalHoldStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectLockLegalHoldStatus", ID: &pString, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_ObjectLockLegalHoldStatus})
-var sPutObjectRequest_ExpectedBucketOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpectedBucketOwner", ID: &pString, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &ePutObjectRequest_ExpectedBucketOwner})
-var sPutObjectOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutObjectOutput, Members: &mPutObjectOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutObjectOutput})
-var sPutObjectOutput_Expiration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expiration", ID: &pString, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &ePutObjectOutput_Expiration})
-var sPutObjectOutput_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &pString, Traits: &t71, Type: smithy.ShapeTypeString, Ext: &ePutObjectOutput_ETag})
-var sPutObjectOutput_ChecksumCRC32 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumCRC32", ID: &pString, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &ePutObjectOutput_ChecksumCRC32})
-var sPutObjectOutput_ChecksumCRC32C = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumCRC32C", ID: &pString, Traits: &t73, Type: smithy.ShapeTypeString, Ext: &ePutObjectOutput_ChecksumCRC32C})
-var sPutObjectOutput_ChecksumCRC64NVME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumCRC64NVME", ID: &pString, Traits: &t74, Type: smithy.ShapeTypeString, Ext: &ePutObjectOutput_ChecksumCRC64NVME})
-var sPutObjectOutput_ChecksumSHA1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumSHA1", ID: &pString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &ePutObjectOutput_ChecksumSHA1})
-var sPutObjectOutput_ChecksumSHA256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumSHA256", ID: &pString, Traits: &t76, Type: smithy.ShapeTypeString, Ext: &ePutObjectOutput_ChecksumSHA256})
-var sPutObjectOutput_ChecksumType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumType", ID: &pString, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &ePutObjectOutput_ChecksumType})
-var sPutObjectOutput_ServerSideEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerSideEncryption", ID: &pString, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &ePutObjectOutput_ServerSideEncryption})
-var sPutObjectOutput_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &pString, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &ePutObjectOutput_VersionId})
-var sPutObjectOutput_SSECustomerAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerAlgorithm", ID: &pString, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &ePutObjectOutput_SSECustomerAlgorithm})
-var sPutObjectOutput_SSECustomerKeyMD5 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSECustomerKeyMD5", ID: &pString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &ePutObjectOutput_SSECustomerKeyMD5})
-var sPutObjectOutput_SSEKMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSEKMSKeyId", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &ePutObjectOutput_SSEKMSKeyId})
-var sPutObjectOutput_SSEKMSEncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSEKMSEncryptionContext", ID: &pString, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &ePutObjectOutput_SSEKMSEncryptionContext})
-var sPutObjectOutput_BucketKeyEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketKeyEnabled", ID: &pBoolean, Traits: &t38, Type: smithy.ShapeTypeBoolean, Ext: &ePutObjectOutput_BucketKeyEnabled})
-var sPutObjectOutput_Size = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Size", ID: &pLong, Traits: &t88, Type: smithy.ShapeTypeLong, Ext: &ePutObjectOutput_Size})
-var sPutObjectOutput_RequestCharged = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestCharged", ID: &pString, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePutObjectOutput_RequestCharged})
+var sm2hg = s(&im2hg, nil, &t1, kO, &em2hg)
+var s007x = s(&i007x, nil, &t2, kO, &e007x)
+var s3eNE = s(&i3eNE, nil, &t3, kO, &e3eNE)
+var sH08L = s(&iH08L, nil, &t4, kO, &eH08L)
+var sw7Ip = s(&iw7Ip, nil, &t5, kO, &ew7Ip)
+var soA99 = s(&ioA99, nil, &t6, kO, &eoA99)
+var sZZCg = s(&iZZCg, nil, &t7, kO, &eZZCg)
+var sg2ag = s(&ig2ag, nil, &t8, kV, &eg2ag)
+var sbd3x = s(&ibd3x, &mbd3x, nil, ke, &ebd3x)
+var s17VE = f("CRC32", &pUnit, nil, nil, kT, &e17VE)
+var sCy7R = f("CRC32C", &pUnit, nil, nil, kT, &eCy7R)
+var sOVPO = f("SHA1", &pUnit, nil, nil, kT, &eOVPO)
+var sPtyV = f("SHA256", &pUnit, nil, nil, kT, &ePtyV)
+var sTnzJ = f("CRC64NVME", &pUnit, nil, nil, kT, &eTnzJ)
+var sth6S = s(&ith6S, &mth6S, nil, ke, &eth6S)
+var sECby = f("ENABLED", &pUnit, nil, nil, kT, &eECby)
+var s4sHz = s(&i4sHz, &m4sHz, nil, kL, &e4sHz)
+var svxX8 = f("member", &pDouble, nil, nil, kx, &evxX8)
+var sDAGq = s(&iDAGq, &mDAGq, nil, kT, &eDAGq)
+var s8SUs = f("Name", &pString, nil, nil, ks, &e8SUs)
+var sUMkd = f("Value", &pString, nil, nil, ks, &eUMkd)
+var s9lHz = s(&i9lHz, &m9lHz, nil, kL, &e9lHz)
+var sDVtb = f("member", &iDAGq, &mDAGq, nil, kT, &eDVtb)
+var sanCn = s(&ianCn, &manCn, nil, kT, &eanCn)
+var s3lDe = f("KeyAttributes", &iWMuv, &mWMuv, nil, kM, &e3lDe)
+var sO3Oy = f("Attributes", &iBPIq, &mBPIq, nil, kM, &eO3Oy)
+var sBPIq = s(&iBPIq, &mBPIq, nil, kM, &eBPIq)
+var shGfV = f("key", &pString, nil, nil, ks, &ehGfV)
+var sDkQJ = f("value", &pString, nil, nil, ks, &eDkQJ)
+var sWMuv = s(&iWMuv, &mWMuv, nil, kM, &eWMuv)
+var snpg5 = f("key", &pString, nil, nil, ks, &enpg5)
+var siKIL = f("value", &pString, nil, nil, ks, &eiKIL)
+var sWChV = s(&iWChV, &mWChV, nil, kL, &eWChV)
+var sIdXO = f("member", &i0Xk4, &m0Xk4, nil, kT, &eIdXO)
+var s0Xk4 = s(&i0Xk4, &m0Xk4, nil, kT, &e0Xk4)
+var sxI5h = f("Entity", &ianCn, &manCn, nil, kT, &exI5h)
+var sJ5vW = f("MetricData", &ilOxO, &mlOxO, nil, kL, &eJ5vW)
+var sirBl = s(&iirBl, &mirBl, nil, kT, &eirBl)
+var svxBG = f("Timezone", &pString, nil, nil, ks, &evxBG)
+var sm02K = s(&im02K, &mm02K, nil, kT, &em02K)
+var sRXBQ = f("Code", &pString, nil, nil, ks, &eRXBQ)
+var s4V3r = f("Value", &pString, nil, nil, ks, &e4V3r)
+var sAobr = s(&iAobr, &mAobr, nil, kM, &eAobr)
+var srDg5 = f("key", &pString, nil, nil, ks, &erDg5)
+var smqdo = f("value", &pString, nil, nil, ks, &emqdo)
+var s2AH4 = s(&i2AH4, &m2AH4, nil, kT, &e2AH4)
+var s9agV = f("Namespace", &pString, nil, nil, ks, &e9agV)
+var sOvrH = f("MetricName", &pString, nil, nil, ks, &eOvrH)
+var sMUKj = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eMUKj)
+var slOxO = s(&ilOxO, &mlOxO, nil, kL, &elOxO)
+var s5CR3 = f("member", &iPP8U, &mPP8U, nil, kT, &e5CR3)
+var sS1pJ = s(&iS1pJ, &mS1pJ, nil, kL, &eS1pJ)
+var szXdA = f("member", &i8chm, &m8chm, nil, kT, &ezXdA)
+var s8chm = s(&i8chm, &m8chm, nil, kT, &e8chm)
+var s1BWA = f("Id", &pString, nil, nil, ks, &e1BWA)
+var sROko = f("MetricStat", &iwhf3, &mwhf3, nil, kT, &eROko)
+var sqidf = f("Expression", &pString, nil, nil, ks, &eqidf)
+var sdTUp = f("Label", &pString, nil, nil, ks, &edTUp)
+var sGymP = f("ReturnData", &pBoolean, nil, nil, kz, &eGymP)
+var spP1p = f("Period", &pInteger, nil, nil, ki, &epP1p)
+var sv2eL = f("AccountId", &pString, nil, nil, ks, &ev2eL)
+var sLehc = s(&iLehc, &mLehc, nil, kT, &eLehc)
+var syzBO = f("Id", &pString, nil, nil, ks, &eyzBO)
+var sV2dY = f("Label", &pString, nil, nil, ks, &eV2dY)
+var sDYQr = f("Timestamps", &itfZq, &mtfZq, nil, kL, &eDYQr)
+var sCXQT = f("Values", &iWvtT, &mWvtT, nil, kL, &eCXQT)
+var sxlQL = f("StatusCode", &inoDz, &mnoDz, nil, ke, &exlQL)
+var sGUV3 = f("Messages", &ipJZF, &mpJZF, nil, kL, &eGUV3)
+var spJZF = s(&ipJZF, &mpJZF, nil, kL, &epJZF)
+var sE0pE = f("member", &im02K, &mm02K, nil, kT, &eE0pE)
+var sE6Fg = s(&iE6Fg, &mE6Fg, nil, kL, &eE6Fg)
+var sl1nX = f("member", &iLehc, &mLehc, nil, kT, &el1nX)
+var sPP8U = s(&iPP8U, &mPP8U, nil, kT, &ePP8U)
+var sCwk8 = f("MetricName", &pString, nil, nil, ks, &eCwk8)
+var sAdI4 = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eAdI4)
+var sSIvs = f("Timestamp", &pTimestamp, nil, nil, kt, &eSIvs)
+var sTy8p = f("Value", &pDouble, nil, nil, kx, &eTy8p)
+var sTX1L = f("StatisticValues", &itYMX, &mtYMX, nil, kT, &eTX1L)
+var sG2WN = f("Values", &iWvtT, &mWvtT, nil, kL, &eG2WN)
+var sJdXZ = f("Counts", &i4sHz, &m4sHz, nil, kL, &eJdXZ)
+var sH6ae = f("Unit", &ikBsB, &mkBsB, nil, ke, &eH6ae)
+var s5xm1 = f("StorageResolution", &pInteger, nil, nil, ki, &e5xm1)
+var swhf3 = s(&iwhf3, &mwhf3, nil, kT, &ewhf3)
+var sF6FJ = f("Metric", &i2AH4, &m2AH4, nil, kT, &eF6FJ)
+var s5Mzt = f("Period", &pInteger, nil, nil, ki, &e5Mzt)
+var sqjqk = f("Stat", &pString, nil, nil, ks, &eqjqk)
+var smK7L = f("Unit", &ikBsB, &mkBsB, nil, ke, &emK7L)
+var sVaGB = s(&iVaGB, &mVaGB, nil, ke, &eVaGB)
+var sgGRI = f("TIMESTAMP_DESCENDING", &pUnit, nil, nil, kT, &egGRI)
+var sMrwv = f("TIMESTAMP_ASCENDING", &pUnit, nil, nil, kT, &eMrwv)
+var skBsB = s(&ikBsB, &mkBsB, nil, ke, &ekBsB)
+var sLPU2 = f("SECONDS", &pUnit, nil, nil, kT, &eLPU2)
+var s9V1d = f("MICROSECONDS", &pUnit, nil, nil, kT, &e9V1d)
+var skp70 = f("MILLISECONDS", &pUnit, nil, nil, kT, &ekp70)
+var sgMZ1 = f("BYTES", &pUnit, nil, nil, kT, &egMZ1)
+var ssEeP = f("KILOBYTES", &pUnit, nil, nil, kT, &esEeP)
+var sgHtt = f("MEGABYTES", &pUnit, nil, nil, kT, &egHtt)
+var sEKzf = f("GIGABYTES", &pUnit, nil, nil, kT, &eEKzf)
+var sdMNY = f("TERABYTES", &pUnit, nil, nil, kT, &edMNY)
+var sxVoz = f("BITS", &pUnit, nil, nil, kT, &exVoz)
+var sdkXP = f("KILOBITS", &pUnit, nil, nil, kT, &edkXP)
+var sd7zY = f("MEGABITS", &pUnit, nil, nil, kT, &ed7zY)
+var sSS1h = f("GIGABITS", &pUnit, nil, nil, kT, &eSS1h)
+var sf4fi = f("TERABITS", &pUnit, nil, nil, kT, &ef4fi)
+var sUBWx = f("PERCENT", &pUnit, nil, nil, kT, &eUBWx)
+var s3hw6 = f("COUNT", &pUnit, nil, nil, kT, &e3hw6)
+var sPLT4 = f("BYTES_SECOND", &pUnit, nil, nil, kT, &ePLT4)
+var sxQ2U = f("KILOBYTES_SECOND", &pUnit, nil, nil, kT, &exQ2U)
+var sgbfT = f("MEGABYTES_SECOND", &pUnit, nil, nil, kT, &egbfT)
+var s4leo = f("GIGABYTES_SECOND", &pUnit, nil, nil, kT, &e4leo)
+var snKN3 = f("TERABYTES_SECOND", &pUnit, nil, nil, kT, &enKN3)
+var s9rox = f("BITS_SECOND", &pUnit, nil, nil, kT, &e9rox)
+var sQsjb = f("KILOBITS_SECOND", &pUnit, nil, nil, kT, &eQsjb)
+var sRpy7 = f("MEGABITS_SECOND", &pUnit, nil, nil, kT, &eRpy7)
+var sfiUP = f("GIGABITS_SECOND", &pUnit, nil, nil, kT, &efiUP)
+var sb98I = f("TERABITS_SECOND", &pUnit, nil, nil, kT, &eb98I)
+var sL8oh = f("COUNT_SECOND", &pUnit, nil, nil, kT, &eL8oh)
+var s2yYg = f("NONE", &pUnit, nil, nil, kT, &e2yYg)
+var stYMX = s(&itYMX, &mtYMX, nil, kT, &etYMX)
+var sZSnP = f("SampleCount", &pDouble, nil, nil, kx, &eZSnP)
+var sLsFU = f("Sum", &pDouble, nil, nil, kx, &eLsFU)
+var s1Nd7 = f("Minimum", &pDouble, nil, nil, kx, &e1Nd7)
+var sm1Qx = f("Maximum", &pDouble, nil, nil, kx, &em1Qx)
+var snoDz = s(&inoDz, &mnoDz, nil, ke, &enoDz)
+var sunKT = f("COMPLETE", &pUnit, nil, nil, kT, &eunKT)
+var sNv7y = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eNv7y)
+var sSx5M = f("PARTIAL_DATA", &pUnit, nil, nil, kT, &eSx5M)
+var s3W3M = f("FORBIDDEN", &pUnit, nil, nil, kT, &e3W3M)
+var stfZq = s(&itfZq, &mtfZq, nil, kL, &etfZq)
+var sFicw = f("member", &pTimestamp, nil, nil, kt, &eFicw)
+var sWvtT = s(&iWvtT, &mWvtT, nil, kL, &eWvtT)
+var s6rpK = f("member", &pDouble, nil, nil, kx, &e6rpK)
+var scnfK = s(&icnfK, &mcnfK, nil, kT, &ecnfK)
+var sOebI = f("ACL", &pString, nil, &t9, ks, &eOebI)
+var sXSJn = f("Bucket", &pString, nil, &t10, ks, &eXSJn)
+var sUPcy = f("CacheControl", &pString, nil, &t11, ks, &eUPcy)
+var sGfwV = f("ChecksumAlgorithm", &pString, nil, &t12, ks, &eGfwV)
+var svjcr = f("ContentDisposition", &pString, nil, &t13, ks, &evjcr)
+var sUHCE = f("ContentEncoding", &pString, nil, &t14, ks, &eUHCE)
+var s9cCz = f("ContentLanguage", &pString, nil, &t15, ks, &e9cCz)
+var saUyO = f("ContentType", &pString, nil, &t16, ks, &eaUyO)
+var s8eTc = f("CopySource", &pString, nil, &t17, ks, &e8eTc)
+var ssyjg = f("CopySourceIfMatch", &pString, nil, &t18, ks, &esyjg)
+var sLL3H = f("CopySourceIfModifiedSince", &pTimestamp, nil, &t19, kt, &eLL3H)
+var stKy7 = f("CopySourceIfNoneMatch", &pString, nil, &t20, ks, &etKy7)
+var sM543 = f("CopySourceIfUnmodifiedSince", &pTimestamp, nil, &t21, kt, &eM543)
+var sV1Fs = f("Expires", &pTimestamp, nil, &t22, kt, &eV1Fs)
+var sjCLH = f("GrantFullControl", &pString, nil, &t23, ks, &ejCLH)
+var spOa7 = f("GrantRead", &pString, nil, &t24, ks, &epOa7)
+var s2ERE = f("GrantReadACP", &pString, nil, &t25, ks, &e2ERE)
+var sPENP = f("GrantWriteACP", &pString, nil, &t26, ks, &ePENP)
+var sejKw = f("IfMatch", &pString, nil, &t27, ks, &eejKw)
+var sQwVf = f("IfNoneMatch", &pString, nil, &t28, ks, &eQwVf)
+var s9N7W = f("Key", &pString, nil, &t10, ks, &e9N7W)
+var sseK0 = f("MetadataDirective", &pString, nil, &t29, ks, &eseK0)
+var stu1f = f("TaggingDirective", &pString, nil, &t30, ks, &etu1f)
+var spTO6 = f("ServerSideEncryption", &pString, nil, &t31, ks, &epTO6)
+var sqOl8 = f("StorageClass", &pString, nil, &t32, ks, &eqOl8)
+var sbvi6 = f("WebsiteRedirectLocation", &pString, nil, &t33, ks, &ebvi6)
+var s7GBS = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &e7GBS)
+var s2TMu = f("SSECustomerKey", &pString, nil, &t35, ks, &e2TMu)
+var sZ5e1 = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &eZ5e1)
+var sdmxp = f("SSEKMSKeyId", &pString, nil, &t37, ks, &edmxp)
+var sde1q = f("SSEKMSEncryptionContext", &pString, nil, &t38, ks, &ede1q)
+var spftS = f("BucketKeyEnabled", &pBoolean, nil, &t39, kz, &epftS)
+var sjk0e = f("CopySourceSSECustomerAlgorithm", &pString, nil, &t40, ks, &ejk0e)
+var sD3Xu = f("CopySourceSSECustomerKey", &pString, nil, &t41, ks, &eD3Xu)
+var sX2HE = f("CopySourceSSECustomerKeyMD5", &pString, nil, &t42, ks, &eX2HE)
+var s7BAW = f("RequestPayer", &pString, nil, &t43, ks, &e7BAW)
+var sWeY7 = f("Tagging", &pString, nil, &t44, ks, &eWeY7)
+var sZx2z = f("ObjectLockMode", &pString, nil, &t45, ks, &eZx2z)
+var su3zx = f("ObjectLockRetainUntilDate", &pTimestamp, nil, &t46, kt, &eu3zx)
+var s2x0M = f("ObjectLockLegalHoldStatus", &pString, nil, &t47, ks, &e2x0M)
+var sjAmH = f("ExpectedBucketOwner", &pString, nil, &t48, ks, &ejAmH)
+var sXKfn = f("ExpectedSourceBucketOwner", &pString, nil, &t49, ks, &eXKfn)
+var sxEak = s(&ixEak, &mxEak, nil, kT, &exEak)
+var s6pRD = f("Expiration", &pString, nil, &t50, ks, &e6pRD)
+var saR4T = f("CopySourceVersionId", &pString, nil, &t51, ks, &eaR4T)
+var sWU5N = f("VersionId", &pString, nil, &t52, ks, &eWU5N)
+var siBi1 = f("ServerSideEncryption", &pString, nil, &t31, ks, &eiBi1)
+var soNWU = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &eoNWU)
+var s6ZOH = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &e6ZOH)
+var sHXdX = f("SSEKMSKeyId", &pString, nil, &t37, ks, &eHXdX)
+var sVnL2 = f("SSEKMSEncryptionContext", &pString, nil, &t38, ks, &eVnL2)
+var sl9Rh = f("BucketKeyEnabled", &pBoolean, nil, &t39, kz, &el9Rh)
+var s5nho = f("RequestCharged", &pString, nil, &t53, ks, &e5nho)
+var soWZw = f("ETag", &pString, nil, nil, ks, &eoWZw)
+var syNeJ = f("LastModified", &pTimestamp, nil, nil, kt, &eyNeJ)
+var sbysF = f("ChecksumType", &pString, nil, nil, ks, &ebysF)
+var sOUOp = f("ChecksumCRC32", &pString, nil, nil, ks, &eOUOp)
+var srpDi = f("ChecksumCRC32C", &pString, nil, nil, ks, &erpDi)
+var sTmaq = f("ChecksumCRC64NVME", &pString, nil, nil, ks, &eTmaq)
+var sJEIy = f("ChecksumSHA1", &pString, nil, nil, ks, &eJEIy)
+var sGEMA = f("ChecksumSHA256", &pString, nil, nil, ks, &eGEMA)
+var sO0xT = s(&iO0xT, &mO0xT, nil, kT, &eO0xT)
+var surD5 = f("MetricDataQueries", &iS1pJ, &mS1pJ, nil, kL, &eurD5)
+var sk98h = f("StartTime", &pTimestamp, nil, nil, kt, &ek98h)
+var s6AkV = f("EndTime", &pTimestamp, nil, nil, kt, &e6AkV)
+var smZLM = f("NextToken", &pString, nil, nil, ks, &emZLM)
+var sJ7ed = f("ScanBy", &iVaGB, &mVaGB, nil, ke, &eJ7ed)
+var skJga = f("MaxDatapoints", &pInteger, nil, nil, ki, &ekJga)
+var sVHMG = f("LabelOptions", &iirBl, &mirBl, nil, kT, &eVHMG)
+var sp6GD = s(&ip6GD, &mp6GD, nil, kT, &ep6GD)
+var sSHVv = f("MetricDataResults", &iE6Fg, &mE6Fg, nil, kL, &eSHVv)
+var sA2lr = f("NextToken", &pString, nil, nil, ks, &eA2lr)
+var szFST = f("Messages", &ipJZF, &mpJZF, nil, kL, &ezFST)
+var sei6I = s(&iei6I, &mei6I, nil, kT, &eei6I)
+var s0XES = f("Bucket", &pString, nil, &t10, ks, &e0XES)
+var snJKi = f("Key", &pString, nil, &t10, ks, &enJKi)
+var sEvm9 = f("IfMatch", &pString, nil, &t27, ks, &eEvm9)
+var sIWKh = f("IfModifiedSince", &pTimestamp, nil, &t54, kt, &eIWKh)
+var sCBrg = f("IfNoneMatch", &pString, nil, &t28, ks, &eCBrg)
+var sVmK4 = f("IfUnmodifiedSince", &pTimestamp, nil, &t55, kt, &eVmK4)
+var sUGaP = f("Range", &pString, nil, &t56, ks, &eUGaP)
+var sf7ln = f("ResponseCacheControl", &pString, nil, &t57, ks, &ef7ln)
+var sub88 = f("ResponseContentDisposition", &pString, nil, &t58, ks, &eub88)
+var s4hGh = f("ResponseContentEncoding", &pString, nil, &t59, ks, &e4hGh)
+var smwF9 = f("ResponseContentLanguage", &pString, nil, &t60, ks, &emwF9)
+var su1nB = f("ResponseContentType", &pString, nil, &t61, ks, &eu1nB)
+var sKCAn = f("ResponseExpires", &pTimestamp, nil, &t62, kt, &eKCAn)
+var sfeSt = f("VersionId", &pString, nil, &t63, ks, &efeSt)
+var s4eaA = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &e4eaA)
+var sfjn8 = f("SSECustomerKey", &pString, nil, &t35, ks, &efjn8)
+var snYSg = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &enYSg)
+var sHRmw = f("RequestPayer", &pString, nil, &t43, ks, &eHRmw)
+var snbB0 = f("PartNumber", &pInteger, nil, &t64, ki, &enbB0)
+var syqzB = f("ExpectedBucketOwner", &pString, nil, &t48, ks, &eyqzB)
+var sLYEb = f("ChecksumMode", &ith6S, &mth6S, &t65, ke, &eLYEb)
+var sCjlA = s(&iCjlA, &mCjlA, nil, kT, &eCjlA)
+var s3dFa = f("Body", &pBlob, nil, &t66, kb, &e3dFa)
+var sZTSp = f("DeleteMarker", &pBoolean, nil, &t67, kz, &eZTSp)
+var s7LZj = f("AcceptRanges", &pString, nil, &t68, ks, &e7LZj)
+var syjMI = f("Expiration", &pString, nil, &t50, ks, &eyjMI)
+var suEeP = f("Restore", &pString, nil, &t69, ks, &euEeP)
+var swvtk = f("LastModified", &pTimestamp, nil, &t70, kt, &ewvtk)
+var sIYjd = f("ContentLength", &pLong, nil, &t71, kl, &eIYjd)
+var sepkV = f("ETag", &pString, nil, &t72, ks, &eepkV)
+var sV0B0 = f("ChecksumCRC32", &pString, nil, &t73, ks, &eV0B0)
+var saqFJ = f("ChecksumCRC32C", &pString, nil, &t74, ks, &eaqFJ)
+var sZHus = f("ChecksumCRC64NVME", &pString, nil, &t75, ks, &eZHus)
+var sOxa6 = f("ChecksumSHA1", &pString, nil, &t76, ks, &eOxa6)
+var szkFi = f("ChecksumSHA256", &pString, nil, &t77, ks, &ezkFi)
+var sDIcp = f("ChecksumType", &pString, nil, &t78, ks, &eDIcp)
+var sjffx = f("MissingMeta", &pInteger, nil, &t79, ki, &ejffx)
+var sBQzO = f("VersionId", &pString, nil, &t52, ks, &eBQzO)
+var sse7h = f("CacheControl", &pString, nil, &t11, ks, &ese7h)
+var s5O4D = f("ContentDisposition", &pString, nil, &t13, ks, &e5O4D)
+var sU5J3 = f("ContentEncoding", &pString, nil, &t14, ks, &eU5J3)
+var sEoGm = f("ContentLanguage", &pString, nil, &t15, ks, &eEoGm)
+var sSyEf = f("ContentType", &pString, nil, &t16, ks, &eSyEf)
+var sTTGQ = f("Expires", &pTimestamp, nil, &t22, kt, &eTTGQ)
+var sWxEN = f("WebsiteRedirectLocation", &pString, nil, &t33, ks, &eWxEN)
+var sLlLl = f("ServerSideEncryption", &pString, nil, &t31, ks, &eLlLl)
+var s81Xi = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &e81Xi)
+var sIgCT = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &eIgCT)
+var sJGBB = f("SSEKMSKeyId", &pString, nil, &t37, ks, &eJGBB)
+var st8Pn = f("BucketKeyEnabled", &pBoolean, nil, &t39, kz, &et8Pn)
+var sUMst = f("StorageClass", &pString, nil, &t32, ks, &eUMst)
+var suNaV = f("RequestCharged", &pString, nil, &t53, ks, &euNaV)
+var sNwnp = f("ReplicationStatus", &pString, nil, &t80, ks, &eNwnp)
+var s7UQr = f("PartsCount", &pInteger, nil, &t81, ki, &e7UQr)
+var sYRAy = f("TagCount", &pInteger, nil, &t82, ki, &eYRAy)
+var sXcav = f("ObjectLockMode", &pString, nil, &t45, ks, &eXcav)
+var sMQuH = f("ObjectLockRetainUntilDate", &pTimestamp, nil, &t46, kt, &eMQuH)
+var s0aGk = f("ObjectLockLegalHoldStatus", &pString, nil, &t47, ks, &e0aGk)
+var s2Sus = s(&i2Sus, &m2Sus, nil, kT, &e2Sus)
+var srpva = f("Bucket", &pString, nil, &t10, ks, &erpva)
+var sWJlM = f("IfMatch", &pString, nil, &t27, ks, &eWJlM)
+var skKj5 = f("IfModifiedSince", &pTimestamp, nil, &t54, kt, &ekKj5)
+var sCXZM = f("IfNoneMatch", &pString, nil, &t28, ks, &eCXZM)
+var saXsy = f("IfUnmodifiedSince", &pTimestamp, nil, &t55, kt, &eaXsy)
+var s4MGG = f("Key", &pString, nil, &t10, ks, &e4MGG)
+var s4Kke = f("Range", &pString, nil, &t56, ks, &e4Kke)
+var sviPk = f("ResponseCacheControl", &pString, nil, &t57, ks, &eviPk)
+var sl4yb = f("ResponseContentDisposition", &pString, nil, &t58, ks, &el4yb)
+var sPpFz = f("ResponseContentEncoding", &pString, nil, &t59, ks, &ePpFz)
+var snRmg = f("ResponseContentLanguage", &pString, nil, &t60, ks, &enRmg)
+var seik8 = f("ResponseContentType", &pString, nil, &t61, ks, &eeik8)
+var sJGPw = f("ResponseExpires", &pTimestamp, nil, &t62, kt, &eJGPw)
+var sz3v2 = f("VersionId", &pString, nil, &t63, ks, &ez3v2)
+var sSiDx = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &eSiDx)
+var srRxl = f("SSECustomerKey", &pString, nil, &t35, ks, &erRxl)
+var sfgq2 = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &efgq2)
+var s0t1m = f("RequestPayer", &pString, nil, &t43, ks, &e0t1m)
+var seDXW = f("PartNumber", &pInteger, nil, &t64, ki, &eeDXW)
+var sZ8nO = f("ExpectedBucketOwner", &pString, nil, &t48, ks, &eZ8nO)
+var skHK3 = f("ChecksumMode", &pString, nil, &t65, ks, &ekHK3)
+var sechW = s(&iechW, &mechW, nil, kT, &eechW)
+var skWao = f("DeleteMarker", &pBoolean, nil, &t67, kz, &ekWao)
+var s7k1g = f("AcceptRanges", &pString, nil, &t68, ks, &e7k1g)
+var sBlQ6 = f("Expiration", &pString, nil, &t50, ks, &eBlQ6)
+var sVB6B = f("Restore", &pString, nil, &t69, ks, &eVB6B)
+var sYmzB = f("ArchiveStatus", &pString, nil, &t83, ks, &eYmzB)
+var sUYjO = f("LastModified", &pTimestamp, nil, &t70, kt, &eUYjO)
+var s2xxn = f("ContentLength", &pLong, nil, &t71, kl, &e2xxn)
+var suXJl = f("ChecksumCRC32", &pString, nil, &t73, ks, &euXJl)
+var shI95 = f("ChecksumCRC32C", &pString, nil, &t74, ks, &ehI95)
+var s5JBx = f("ChecksumCRC64NVME", &pString, nil, &t75, ks, &e5JBx)
+var sIVlT = f("ChecksumSHA1", &pString, nil, &t76, ks, &eIVlT)
+var sqrmJ = f("ChecksumSHA256", &pString, nil, &t77, ks, &eqrmJ)
+var saQHK = f("ChecksumType", &pString, nil, &t78, ks, &eaQHK)
+var s6l0K = f("ETag", &pString, nil, &t72, ks, &e6l0K)
+var sakhn = f("MissingMeta", &pInteger, nil, &t79, ki, &eakhn)
+var s1uWy = f("VersionId", &pString, nil, &t52, ks, &e1uWy)
+var sdXpU = f("CacheControl", &pString, nil, &t11, ks, &edXpU)
+var sbqc8 = f("ContentDisposition", &pString, nil, &t13, ks, &ebqc8)
+var snEcC = f("ContentEncoding", &pString, nil, &t14, ks, &enEcC)
+var sjd2l = f("ContentLanguage", &pString, nil, &t15, ks, &ejd2l)
+var sKohh = f("ContentType", &pString, nil, &t16, ks, &eKohh)
+var svc4O = f("ContentRange", &pString, nil, &t84, ks, &evc4O)
+var svSS5 = f("Expires", &pTimestamp, nil, &t22, kt, &evSS5)
+var spU4m = f("WebsiteRedirectLocation", &pString, nil, &t33, ks, &epU4m)
+var suL4u = f("ServerSideEncryption", &pString, nil, &t31, ks, &euL4u)
+var sKi8Z = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &eKi8Z)
+var sIQGG = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &eIQGG)
+var sIXj9 = f("SSEKMSKeyId", &pString, nil, &t37, ks, &eIXj9)
+var s95Wv = f("BucketKeyEnabled", &pBoolean, nil, &t39, kz, &e95Wv)
+var stmXf = f("StorageClass", &pString, nil, &t32, ks, &etmXf)
+var s8E45 = f("RequestCharged", &pString, nil, &t53, ks, &e8E45)
+var sRcB2 = f("ReplicationStatus", &pString, nil, &t80, ks, &eRcB2)
+var srYdG = f("PartsCount", &pInteger, nil, &t81, ki, &erYdG)
+var sMgAf = f("TagCount", &pInteger, nil, &t82, ki, &eMgAf)
+var s3gS4 = f("ObjectLockMode", &pString, nil, &t45, ks, &e3gS4)
+var s765A = f("ObjectLockRetainUntilDate", &pTimestamp, nil, &t46, kt, &e765A)
+var saonR = f("ObjectLockLegalHoldStatus", &pString, nil, &t47, ks, &eaonR)
+var segGN = s(&iegGN, &megGN, nil, kT, &eegGN)
+var sapZz = f("ok", &pString, nil, nil, ks, &eapZz)
+var szXzq = s(&izXzq, &mzXzq, nil, kT, &ezXzq)
+var s9nHx = f("Namespace", &pString, nil, nil, ks, &e9nHx)
+var sr3RV = f("MetricData", &ilOxO, &mlOxO, nil, kL, &er3RV)
+var sPvuu = f("EntityMetricData", &iWChV, &mWChV, nil, kL, &ePvuu)
+var sVSZe = f("StrictEntityValidation", &pBoolean, nil, nil, kz, &eVSZe)
+var si8Qc = s(&ii8Qc, &mi8Qc, nil, kT, &ei8Qc)
+var s6CYn = f("Bucket", &pString, nil, &t10, ks, &e6CYn)
+var scwjP = f("Key", &pString, nil, &t10, ks, &ecwjP)
+var sdXSd = f("Body", &pBlob, nil, &t66, kb, &edXSd)
+var sl9IA = f("ACL", &pString, nil, &t9, ks, &el9IA)
+var sHzTW = f("CacheControl", &pString, nil, &t11, ks, &eHzTW)
+var sIQtf = f("ContentDisposition", &pString, nil, &t13, ks, &eIQtf)
+var sCz9A = f("ContentEncoding", &pString, nil, &t14, ks, &eCz9A)
+var sNF3x = f("ContentLanguage", &pString, nil, &t15, ks, &eNF3x)
+var sYc15 = f("ContentLength", &pLong, nil, &t71, kl, &eYc15)
+var ss6QJ = f("ContentMD5", &pString, nil, &t85, ks, &es6QJ)
+var sQQib = f("ContentType", &pString, nil, &t16, ks, &eQQib)
+var shzyf = f("ChecksumAlgorithm", &ibd3x, &mbd3x, &t86, ke, &ehzyf)
+var sGNAw = f("ChecksumCRC32", &pString, nil, &t73, ks, &eGNAw)
+var sqDhd = f("ChecksumCRC32C", &pString, nil, &t74, ks, &eqDhd)
+var s9hUQ = f("ChecksumCRC64NVME", &pString, nil, &t75, ks, &e9hUQ)
+var s3h51 = f("ChecksumSHA1", &pString, nil, &t76, ks, &e3h51)
+var s9j45 = f("ChecksumSHA256", &pString, nil, &t77, ks, &e9j45)
+var sxPPc = f("Expires", &pTimestamp, nil, &t22, kt, &exPPc)
+var s91jl = f("IfMatch", &pString, nil, &t27, ks, &e91jl)
+var sNBD7 = f("IfNoneMatch", &pString, nil, &t28, ks, &eNBD7)
+var sYlf6 = f("GrantFullControl", &pString, nil, &t23, ks, &eYlf6)
+var sBDHV = f("GrantRead", &pString, nil, &t24, ks, &eBDHV)
+var seq1v = f("GrantReadACP", &pString, nil, &t25, ks, &eeq1v)
+var sFWgq = f("GrantWriteACP", &pString, nil, &t26, ks, &eFWgq)
+var sNYC2 = f("WriteOffsetBytes", &pLong, nil, &t87, kl, &eNYC2)
+var szElq = f("Metadata", &iAobr, &mAobr, &t88, kM, &ezElq)
+var sGnLA = f("ServerSideEncryption", &pString, nil, &t31, ks, &eGnLA)
+var sVIqc = f("StorageClass", &pString, nil, &t32, ks, &eVIqc)
+var sG0Kl = f("WebsiteRedirectLocation", &pString, nil, &t33, ks, &eG0Kl)
+var sxQHS = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &exQHS)
+var sllOw = f("SSECustomerKey", &pString, nil, &t35, ks, &ellOw)
+var sCzIW = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &eCzIW)
+var sOnUL = f("SSEKMSKeyId", &pString, nil, &t37, ks, &eOnUL)
+var sGxxC = f("SSEKMSEncryptionContext", &pString, nil, &t38, ks, &eGxxC)
+var skeHe = f("BucketKeyEnabled", &pBoolean, nil, &t39, kz, &ekeHe)
+var s4jH5 = f("RequestPayer", &pString, nil, &t43, ks, &e4jH5)
+var s6K3A = f("Tagging", &pString, nil, &t44, ks, &e6K3A)
+var sCLix = f("ObjectLockMode", &pString, nil, &t45, ks, &eCLix)
+var sFX7n = f("ObjectLockRetainUntilDate", &pTimestamp, nil, &t46, kt, &eFX7n)
+var s7xp2 = f("ObjectLockLegalHoldStatus", &pString, nil, &t47, ks, &e7xp2)
+var sR2rD = f("ExpectedBucketOwner", &pString, nil, &t48, ks, &eR2rD)
+var sqOja = s(&iqOja, &mqOja, nil, kT, &eqOja)
+var ss8Wj = f("Expiration", &pString, nil, &t50, ks, &es8Wj)
+var suWf3 = f("ETag", &pString, nil, &t72, ks, &euWf3)
+var slciw = f("ChecksumCRC32", &pString, nil, &t73, ks, &elciw)
+var sGVz8 = f("ChecksumCRC32C", &pString, nil, &t74, ks, &eGVz8)
+var svovJ = f("ChecksumCRC64NVME", &pString, nil, &t75, ks, &evovJ)
+var snsQW = f("ChecksumSHA1", &pString, nil, &t76, ks, &ensQW)
+var sMAfO = f("ChecksumSHA256", &pString, nil, &t77, ks, &eMAfO)
+var s6MOy = f("ChecksumType", &pString, nil, &t78, ks, &e6MOy)
+var sdjPD = f("ServerSideEncryption", &pString, nil, &t31, ks, &edjPD)
+var sr2a5 = f("VersionId", &pString, nil, &t52, ks, &er2a5)
+var sc5F5 = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &ec5F5)
+var sT2C8 = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &eT2C8)
+var sFGAh = f("SSEKMSKeyId", &pString, nil, &t37, ks, &eFGAh)
+var sdjLO = f("SSEKMSEncryptionContext", &pString, nil, &t38, ks, &edjLO)
+var sTFb5 = f("BucketKeyEnabled", &pBoolean, nil, &t39, kz, &eTFb5)
+var sLYGO = f("Size", &pLong, nil, &t89, kl, &eLYGO)
+var sZrL3 = f("RequestCharged", &pString, nil, &t53, ks, &eZrL3)
 
-var CopyObject = &sCopyObject
+var CopyObject = &sm2hg
 
-var GetMetricData = &sGetMetricData
+var GetMetricData = &s007x
 
-var GetObject = &sGetObject
+var GetObject = &s3eNE
 
-var HeadObject = &sHeadObject
+var HeadObject = &sH08L
 
-var Healthcheck = &sHealthcheck
+var Healthcheck = &sw7Ip
 
-var PutMetricData = &sPutMetricData
+var PutMetricData = &soA99
 
-var PutObject = &sPutObject
+var PutObject = &sZZCg
 
-var _AwsRestXmlDataPlane = &s_AwsRestXmlDataPlane
+var _AwsRestXmlDataPlane = &sg2ag
 
-var ChecksumAlgorithm = &sChecksumAlgorithm
-var ChecksumAlgorithm_CRC32 = &sChecksumAlgorithm_CRC32
-var ChecksumAlgorithm_CRC32C = &sChecksumAlgorithm_CRC32C
-var ChecksumAlgorithm_SHA1 = &sChecksumAlgorithm_SHA1
-var ChecksumAlgorithm_SHA256 = &sChecksumAlgorithm_SHA256
-var ChecksumAlgorithm_CRC64NVME = &sChecksumAlgorithm_CRC64NVME
+var ChecksumAlgorithm = &sbd3x
+var ChecksumAlgorithm_CRC32 = &s17VE
+var ChecksumAlgorithm_CRC32C = &sCy7R
+var ChecksumAlgorithm_SHA1 = &sOVPO
+var ChecksumAlgorithm_SHA256 = &sPtyV
+var ChecksumAlgorithm_CRC64NVME = &sTnzJ
 
-var ChecksumMode = &sChecksumMode
-var ChecksumMode_ENABLED = &sChecksumMode_ENABLED
+var ChecksumMode = &sth6S
+var ChecksumMode_ENABLED = &sECby
 
-var _Counts = &s_Counts
-var _Counts_member = &s_Counts_member
+var _Counts = &s4sHz
+var _Counts_member = &svxX8
 
-var Dimension = &sDimension
-var Dimension_Name = &sDimension_Name
-var Dimension_Value = &sDimension_Value
+var Dimension = &sDAGq
+var Dimension_Name = &s8SUs
+var Dimension_Value = &sUMkd
 
-var _Dimensions = &s_Dimensions
-var _Dimensions_member = &s_Dimensions_member
+var _Dimensions = &s9lHz
+var _Dimensions_member = &sDVtb
 
-var Entity = &sEntity
-var Entity_KeyAttributes = &sEntity_KeyAttributes
-var Entity_Attributes = &sEntity_Attributes
+var Entity = &sanCn
+var Entity_KeyAttributes = &s3lDe
+var Entity_Attributes = &sO3Oy
 
-var _EntityAttributesMap = &s_EntityAttributesMap
-var _EntityAttributesMap_key = &s_EntityAttributesMap_key
-var _EntityAttributesMap_value = &s_EntityAttributesMap_value
+var _EntityAttributesMap = &sBPIq
+var _EntityAttributesMap_key = &shGfV
+var _EntityAttributesMap_value = &sDkQJ
 
-var _EntityKeyAttributesMap = &s_EntityKeyAttributesMap
-var _EntityKeyAttributesMap_key = &s_EntityKeyAttributesMap_key
-var _EntityKeyAttributesMap_value = &s_EntityKeyAttributesMap_value
+var _EntityKeyAttributesMap = &sWMuv
+var _EntityKeyAttributesMap_key = &snpg5
+var _EntityKeyAttributesMap_value = &siKIL
 
-var _EntityMetricDataList = &s_EntityMetricDataList
-var _EntityMetricDataList_member = &s_EntityMetricDataList_member
+var _EntityMetricDataList = &sWChV
+var _EntityMetricDataList_member = &sIdXO
 
-var EntityMetricDatum = &sEntityMetricDatum
-var EntityMetricDatum_Entity = &sEntityMetricDatum_Entity
-var EntityMetricDatum_MetricData = &sEntityMetricDatum_MetricData
+var EntityMetricDatum = &s0Xk4
+var EntityMetricDatum_Entity = &sxI5h
+var EntityMetricDatum_MetricData = &sJ5vW
 
-var LabelOptions = &sLabelOptions
-var LabelOptions_Timezone = &sLabelOptions_Timezone
+var LabelOptions = &sirBl
+var LabelOptions_Timezone = &svxBG
 
-var MessageData = &sMessageData
-var MessageData_Code = &sMessageData_Code
-var MessageData_Value = &sMessageData_Value
+var MessageData = &sm02K
+var MessageData_Code = &sRXBQ
+var MessageData_Value = &s4V3r
 
-var _Metadata = &s_Metadata
-var _Metadata_key = &s_Metadata_key
-var _Metadata_value = &s_Metadata_value
+var _Metadata = &sAobr
+var _Metadata_key = &srDg5
+var _Metadata_value = &smqdo
 
-var Metric = &sMetric
-var Metric_Namespace = &sMetric_Namespace
-var Metric_MetricName = &sMetric_MetricName
-var Metric_Dimensions = &sMetric_Dimensions
+var Metric = &s2AH4
+var Metric_Namespace = &s9agV
+var Metric_MetricName = &sOvrH
+var Metric_Dimensions = &sMUKj
 
-var _MetricData = &s_MetricData
-var _MetricData_member = &s_MetricData_member
+var _MetricData = &slOxO
+var _MetricData_member = &s5CR3
 
-var _MetricDataQueries = &s_MetricDataQueries
-var _MetricDataQueries_member = &s_MetricDataQueries_member
+var _MetricDataQueries = &sS1pJ
+var _MetricDataQueries_member = &szXdA
 
-var MetricDataQuery = &sMetricDataQuery
-var MetricDataQuery_Id = &sMetricDataQuery_Id
-var MetricDataQuery_MetricStat = &sMetricDataQuery_MetricStat
-var MetricDataQuery_Expression = &sMetricDataQuery_Expression
-var MetricDataQuery_Label = &sMetricDataQuery_Label
-var MetricDataQuery_ReturnData = &sMetricDataQuery_ReturnData
-var MetricDataQuery_Period = &sMetricDataQuery_Period
-var MetricDataQuery_AccountId = &sMetricDataQuery_AccountId
+var MetricDataQuery = &s8chm
+var MetricDataQuery_Id = &s1BWA
+var MetricDataQuery_MetricStat = &sROko
+var MetricDataQuery_Expression = &sqidf
+var MetricDataQuery_Label = &sdTUp
+var MetricDataQuery_ReturnData = &sGymP
+var MetricDataQuery_Period = &spP1p
+var MetricDataQuery_AccountId = &sv2eL
 
-var MetricDataResult = &sMetricDataResult
-var MetricDataResult_Id = &sMetricDataResult_Id
-var MetricDataResult_Label = &sMetricDataResult_Label
-var MetricDataResult_Timestamps = &sMetricDataResult_Timestamps
-var MetricDataResult_Values = &sMetricDataResult_Values
-var MetricDataResult_StatusCode = &sMetricDataResult_StatusCode
-var MetricDataResult_Messages = &sMetricDataResult_Messages
+var MetricDataResult = &sLehc
+var MetricDataResult_Id = &syzBO
+var MetricDataResult_Label = &sV2dY
+var MetricDataResult_Timestamps = &sDYQr
+var MetricDataResult_Values = &sCXQT
+var MetricDataResult_StatusCode = &sxlQL
+var MetricDataResult_Messages = &sGUV3
 
-var _MetricDataResultMessages = &s_MetricDataResultMessages
-var _MetricDataResultMessages_member = &s_MetricDataResultMessages_member
+var _MetricDataResultMessages = &spJZF
+var _MetricDataResultMessages_member = &sE0pE
 
-var _MetricDataResults = &s_MetricDataResults
-var _MetricDataResults_member = &s_MetricDataResults_member
+var _MetricDataResults = &sE6Fg
+var _MetricDataResults_member = &sl1nX
 
-var MetricDatum = &sMetricDatum
-var MetricDatum_MetricName = &sMetricDatum_MetricName
-var MetricDatum_Dimensions = &sMetricDatum_Dimensions
-var MetricDatum_Timestamp = &sMetricDatum_Timestamp
-var MetricDatum_Value = &sMetricDatum_Value
-var MetricDatum_StatisticValues = &sMetricDatum_StatisticValues
-var MetricDatum_Values = &sMetricDatum_Values
-var MetricDatum_Counts = &sMetricDatum_Counts
-var MetricDatum_Unit = &sMetricDatum_Unit
-var MetricDatum_StorageResolution = &sMetricDatum_StorageResolution
+var MetricDatum = &sPP8U
+var MetricDatum_MetricName = &sCwk8
+var MetricDatum_Dimensions = &sAdI4
+var MetricDatum_Timestamp = &sSIvs
+var MetricDatum_Value = &sTy8p
+var MetricDatum_StatisticValues = &sTX1L
+var MetricDatum_Values = &sG2WN
+var MetricDatum_Counts = &sJdXZ
+var MetricDatum_Unit = &sH6ae
+var MetricDatum_StorageResolution = &s5xm1
 
-var MetricStat = &sMetricStat
-var MetricStat_Metric = &sMetricStat_Metric
-var MetricStat_Period = &sMetricStat_Period
-var MetricStat_Stat = &sMetricStat_Stat
-var MetricStat_Unit = &sMetricStat_Unit
+var MetricStat = &swhf3
+var MetricStat_Metric = &sF6FJ
+var MetricStat_Period = &s5Mzt
+var MetricStat_Stat = &sqjqk
+var MetricStat_Unit = &smK7L
 
-var ScanBy = &sScanBy
-var ScanBy_TIMESTAMP_DESCENDING = &sScanBy_TIMESTAMP_DESCENDING
-var ScanBy_TIMESTAMP_ASCENDING = &sScanBy_TIMESTAMP_ASCENDING
+var ScanBy = &sVaGB
+var ScanBy_TIMESTAMP_DESCENDING = &sgGRI
+var ScanBy_TIMESTAMP_ASCENDING = &sMrwv
 
-var StandardUnit = &sStandardUnit
-var StandardUnit_SECONDS = &sStandardUnit_SECONDS
-var StandardUnit_MICROSECONDS = &sStandardUnit_MICROSECONDS
-var StandardUnit_MILLISECONDS = &sStandardUnit_MILLISECONDS
-var StandardUnit_BYTES = &sStandardUnit_BYTES
-var StandardUnit_KILOBYTES = &sStandardUnit_KILOBYTES
-var StandardUnit_MEGABYTES = &sStandardUnit_MEGABYTES
-var StandardUnit_GIGABYTES = &sStandardUnit_GIGABYTES
-var StandardUnit_TERABYTES = &sStandardUnit_TERABYTES
-var StandardUnit_BITS = &sStandardUnit_BITS
-var StandardUnit_KILOBITS = &sStandardUnit_KILOBITS
-var StandardUnit_MEGABITS = &sStandardUnit_MEGABITS
-var StandardUnit_GIGABITS = &sStandardUnit_GIGABITS
-var StandardUnit_TERABITS = &sStandardUnit_TERABITS
-var StandardUnit_PERCENT = &sStandardUnit_PERCENT
-var StandardUnit_COUNT = &sStandardUnit_COUNT
-var StandardUnit_BYTES_SECOND = &sStandardUnit_BYTES_SECOND
-var StandardUnit_KILOBYTES_SECOND = &sStandardUnit_KILOBYTES_SECOND
-var StandardUnit_MEGABYTES_SECOND = &sStandardUnit_MEGABYTES_SECOND
-var StandardUnit_GIGABYTES_SECOND = &sStandardUnit_GIGABYTES_SECOND
-var StandardUnit_TERABYTES_SECOND = &sStandardUnit_TERABYTES_SECOND
-var StandardUnit_BITS_SECOND = &sStandardUnit_BITS_SECOND
-var StandardUnit_KILOBITS_SECOND = &sStandardUnit_KILOBITS_SECOND
-var StandardUnit_MEGABITS_SECOND = &sStandardUnit_MEGABITS_SECOND
-var StandardUnit_GIGABITS_SECOND = &sStandardUnit_GIGABITS_SECOND
-var StandardUnit_TERABITS_SECOND = &sStandardUnit_TERABITS_SECOND
-var StandardUnit_COUNT_SECOND = &sStandardUnit_COUNT_SECOND
-var StandardUnit_NONE = &sStandardUnit_NONE
+var StandardUnit = &skBsB
+var StandardUnit_SECONDS = &sLPU2
+var StandardUnit_MICROSECONDS = &s9V1d
+var StandardUnit_MILLISECONDS = &skp70
+var StandardUnit_BYTES = &sgMZ1
+var StandardUnit_KILOBYTES = &ssEeP
+var StandardUnit_MEGABYTES = &sgHtt
+var StandardUnit_GIGABYTES = &sEKzf
+var StandardUnit_TERABYTES = &sdMNY
+var StandardUnit_BITS = &sxVoz
+var StandardUnit_KILOBITS = &sdkXP
+var StandardUnit_MEGABITS = &sd7zY
+var StandardUnit_GIGABITS = &sSS1h
+var StandardUnit_TERABITS = &sf4fi
+var StandardUnit_PERCENT = &sUBWx
+var StandardUnit_COUNT = &s3hw6
+var StandardUnit_BYTES_SECOND = &sPLT4
+var StandardUnit_KILOBYTES_SECOND = &sxQ2U
+var StandardUnit_MEGABYTES_SECOND = &sgbfT
+var StandardUnit_GIGABYTES_SECOND = &s4leo
+var StandardUnit_TERABYTES_SECOND = &snKN3
+var StandardUnit_BITS_SECOND = &s9rox
+var StandardUnit_KILOBITS_SECOND = &sQsjb
+var StandardUnit_MEGABITS_SECOND = &sRpy7
+var StandardUnit_GIGABITS_SECOND = &sfiUP
+var StandardUnit_TERABITS_SECOND = &sb98I
+var StandardUnit_COUNT_SECOND = &sL8oh
+var StandardUnit_NONE = &s2yYg
 
-var StatisticSet = &sStatisticSet
-var StatisticSet_SampleCount = &sStatisticSet_SampleCount
-var StatisticSet_Sum = &sStatisticSet_Sum
-var StatisticSet_Minimum = &sStatisticSet_Minimum
-var StatisticSet_Maximum = &sStatisticSet_Maximum
+var StatisticSet = &stYMX
+var StatisticSet_SampleCount = &sZSnP
+var StatisticSet_Sum = &sLsFU
+var StatisticSet_Minimum = &s1Nd7
+var StatisticSet_Maximum = &sm1Qx
 
-var StatusCode = &sStatusCode
-var StatusCode_COMPLETE = &sStatusCode_COMPLETE
-var StatusCode_INTERNAL_ERROR = &sStatusCode_INTERNAL_ERROR
-var StatusCode_PARTIAL_DATA = &sStatusCode_PARTIAL_DATA
-var StatusCode_FORBIDDEN = &sStatusCode_FORBIDDEN
+var StatusCode = &snoDz
+var StatusCode_COMPLETE = &sunKT
+var StatusCode_INTERNAL_ERROR = &sNv7y
+var StatusCode_PARTIAL_DATA = &sSx5M
+var StatusCode_FORBIDDEN = &s3W3M
 
-var _Timestamps = &s_Timestamps
-var _Timestamps_member = &s_Timestamps_member
+var _Timestamps = &stfZq
+var _Timestamps_member = &sFicw
 
-var _Values = &s_Values
-var _Values_member = &s_Values_member
+var _Values = &sWvtT
+var _Values_member = &s6rpK
 
-var CopyObjectRequest = &sCopyObjectRequest
-var CopyObjectRequest_ACL = &sCopyObjectRequest_ACL
-var CopyObjectRequest_Bucket = &sCopyObjectRequest_Bucket
-var CopyObjectRequest_CacheControl = &sCopyObjectRequest_CacheControl
-var CopyObjectRequest_ChecksumAlgorithm = &sCopyObjectRequest_ChecksumAlgorithm
-var CopyObjectRequest_ContentDisposition = &sCopyObjectRequest_ContentDisposition
-var CopyObjectRequest_ContentEncoding = &sCopyObjectRequest_ContentEncoding
-var CopyObjectRequest_ContentLanguage = &sCopyObjectRequest_ContentLanguage
-var CopyObjectRequest_ContentType = &sCopyObjectRequest_ContentType
-var CopyObjectRequest_CopySource = &sCopyObjectRequest_CopySource
-var CopyObjectRequest_CopySourceIfMatch = &sCopyObjectRequest_CopySourceIfMatch
-var CopyObjectRequest_CopySourceIfModifiedSince = &sCopyObjectRequest_CopySourceIfModifiedSince
-var CopyObjectRequest_CopySourceIfNoneMatch = &sCopyObjectRequest_CopySourceIfNoneMatch
-var CopyObjectRequest_CopySourceIfUnmodifiedSince = &sCopyObjectRequest_CopySourceIfUnmodifiedSince
-var CopyObjectRequest_Expires = &sCopyObjectRequest_Expires
-var CopyObjectRequest_GrantFullControl = &sCopyObjectRequest_GrantFullControl
-var CopyObjectRequest_GrantRead = &sCopyObjectRequest_GrantRead
-var CopyObjectRequest_GrantReadACP = &sCopyObjectRequest_GrantReadACP
-var CopyObjectRequest_GrantWriteACP = &sCopyObjectRequest_GrantWriteACP
-var CopyObjectRequest_IfMatch = &sCopyObjectRequest_IfMatch
-var CopyObjectRequest_IfNoneMatch = &sCopyObjectRequest_IfNoneMatch
-var CopyObjectRequest_Key = &sCopyObjectRequest_Key
-var CopyObjectRequest_MetadataDirective = &sCopyObjectRequest_MetadataDirective
-var CopyObjectRequest_TaggingDirective = &sCopyObjectRequest_TaggingDirective
-var CopyObjectRequest_ServerSideEncryption = &sCopyObjectRequest_ServerSideEncryption
-var CopyObjectRequest_StorageClass = &sCopyObjectRequest_StorageClass
-var CopyObjectRequest_WebsiteRedirectLocation = &sCopyObjectRequest_WebsiteRedirectLocation
-var CopyObjectRequest_SSECustomerAlgorithm = &sCopyObjectRequest_SSECustomerAlgorithm
-var CopyObjectRequest_SSECustomerKey = &sCopyObjectRequest_SSECustomerKey
-var CopyObjectRequest_SSECustomerKeyMD5 = &sCopyObjectRequest_SSECustomerKeyMD5
-var CopyObjectRequest_SSEKMSKeyId = &sCopyObjectRequest_SSEKMSKeyId
-var CopyObjectRequest_SSEKMSEncryptionContext = &sCopyObjectRequest_SSEKMSEncryptionContext
-var CopyObjectRequest_BucketKeyEnabled = &sCopyObjectRequest_BucketKeyEnabled
-var CopyObjectRequest_CopySourceSSECustomerAlgorithm = &sCopyObjectRequest_CopySourceSSECustomerAlgorithm
-var CopyObjectRequest_CopySourceSSECustomerKey = &sCopyObjectRequest_CopySourceSSECustomerKey
-var CopyObjectRequest_CopySourceSSECustomerKeyMD5 = &sCopyObjectRequest_CopySourceSSECustomerKeyMD5
-var CopyObjectRequest_RequestPayer = &sCopyObjectRequest_RequestPayer
-var CopyObjectRequest_Tagging = &sCopyObjectRequest_Tagging
-var CopyObjectRequest_ObjectLockMode = &sCopyObjectRequest_ObjectLockMode
-var CopyObjectRequest_ObjectLockRetainUntilDate = &sCopyObjectRequest_ObjectLockRetainUntilDate
-var CopyObjectRequest_ObjectLockLegalHoldStatus = &sCopyObjectRequest_ObjectLockLegalHoldStatus
-var CopyObjectRequest_ExpectedBucketOwner = &sCopyObjectRequest_ExpectedBucketOwner
-var CopyObjectRequest_ExpectedSourceBucketOwner = &sCopyObjectRequest_ExpectedSourceBucketOwner
+var CopyObjectRequest = &scnfK
+var CopyObjectRequest_ACL = &sOebI
+var CopyObjectRequest_Bucket = &sXSJn
+var CopyObjectRequest_CacheControl = &sUPcy
+var CopyObjectRequest_ChecksumAlgorithm = &sGfwV
+var CopyObjectRequest_ContentDisposition = &svjcr
+var CopyObjectRequest_ContentEncoding = &sUHCE
+var CopyObjectRequest_ContentLanguage = &s9cCz
+var CopyObjectRequest_ContentType = &saUyO
+var CopyObjectRequest_CopySource = &s8eTc
+var CopyObjectRequest_CopySourceIfMatch = &ssyjg
+var CopyObjectRequest_CopySourceIfModifiedSince = &sLL3H
+var CopyObjectRequest_CopySourceIfNoneMatch = &stKy7
+var CopyObjectRequest_CopySourceIfUnmodifiedSince = &sM543
+var CopyObjectRequest_Expires = &sV1Fs
+var CopyObjectRequest_GrantFullControl = &sjCLH
+var CopyObjectRequest_GrantRead = &spOa7
+var CopyObjectRequest_GrantReadACP = &s2ERE
+var CopyObjectRequest_GrantWriteACP = &sPENP
+var CopyObjectRequest_IfMatch = &sejKw
+var CopyObjectRequest_IfNoneMatch = &sQwVf
+var CopyObjectRequest_Key = &s9N7W
+var CopyObjectRequest_MetadataDirective = &sseK0
+var CopyObjectRequest_TaggingDirective = &stu1f
+var CopyObjectRequest_ServerSideEncryption = &spTO6
+var CopyObjectRequest_StorageClass = &sqOl8
+var CopyObjectRequest_WebsiteRedirectLocation = &sbvi6
+var CopyObjectRequest_SSECustomerAlgorithm = &s7GBS
+var CopyObjectRequest_SSECustomerKey = &s2TMu
+var CopyObjectRequest_SSECustomerKeyMD5 = &sZ5e1
+var CopyObjectRequest_SSEKMSKeyId = &sdmxp
+var CopyObjectRequest_SSEKMSEncryptionContext = &sde1q
+var CopyObjectRequest_BucketKeyEnabled = &spftS
+var CopyObjectRequest_CopySourceSSECustomerAlgorithm = &sjk0e
+var CopyObjectRequest_CopySourceSSECustomerKey = &sD3Xu
+var CopyObjectRequest_CopySourceSSECustomerKeyMD5 = &sX2HE
+var CopyObjectRequest_RequestPayer = &s7BAW
+var CopyObjectRequest_Tagging = &sWeY7
+var CopyObjectRequest_ObjectLockMode = &sZx2z
+var CopyObjectRequest_ObjectLockRetainUntilDate = &su3zx
+var CopyObjectRequest_ObjectLockLegalHoldStatus = &s2x0M
+var CopyObjectRequest_ExpectedBucketOwner = &sjAmH
+var CopyObjectRequest_ExpectedSourceBucketOwner = &sXKfn
 
-var CopyObjectOutput = &sCopyObjectOutput
-var CopyObjectOutput_Expiration = &sCopyObjectOutput_Expiration
-var CopyObjectOutput_CopySourceVersionId = &sCopyObjectOutput_CopySourceVersionId
-var CopyObjectOutput_VersionId = &sCopyObjectOutput_VersionId
-var CopyObjectOutput_ServerSideEncryption = &sCopyObjectOutput_ServerSideEncryption
-var CopyObjectOutput_SSECustomerAlgorithm = &sCopyObjectOutput_SSECustomerAlgorithm
-var CopyObjectOutput_SSECustomerKeyMD5 = &sCopyObjectOutput_SSECustomerKeyMD5
-var CopyObjectOutput_SSEKMSKeyId = &sCopyObjectOutput_SSEKMSKeyId
-var CopyObjectOutput_SSEKMSEncryptionContext = &sCopyObjectOutput_SSEKMSEncryptionContext
-var CopyObjectOutput_BucketKeyEnabled = &sCopyObjectOutput_BucketKeyEnabled
-var CopyObjectOutput_RequestCharged = &sCopyObjectOutput_RequestCharged
-var CopyObjectOutput_ETag = &sCopyObjectOutput_ETag
-var CopyObjectOutput_LastModified = &sCopyObjectOutput_LastModified
-var CopyObjectOutput_ChecksumType = &sCopyObjectOutput_ChecksumType
-var CopyObjectOutput_ChecksumCRC32 = &sCopyObjectOutput_ChecksumCRC32
-var CopyObjectOutput_ChecksumCRC32C = &sCopyObjectOutput_ChecksumCRC32C
-var CopyObjectOutput_ChecksumCRC64NVME = &sCopyObjectOutput_ChecksumCRC64NVME
-var CopyObjectOutput_ChecksumSHA1 = &sCopyObjectOutput_ChecksumSHA1
-var CopyObjectOutput_ChecksumSHA256 = &sCopyObjectOutput_ChecksumSHA256
+var CopyObjectOutput = &sxEak
+var CopyObjectOutput_Expiration = &s6pRD
+var CopyObjectOutput_CopySourceVersionId = &saR4T
+var CopyObjectOutput_VersionId = &sWU5N
+var CopyObjectOutput_ServerSideEncryption = &siBi1
+var CopyObjectOutput_SSECustomerAlgorithm = &soNWU
+var CopyObjectOutput_SSECustomerKeyMD5 = &s6ZOH
+var CopyObjectOutput_SSEKMSKeyId = &sHXdX
+var CopyObjectOutput_SSEKMSEncryptionContext = &sVnL2
+var CopyObjectOutput_BucketKeyEnabled = &sl9Rh
+var CopyObjectOutput_RequestCharged = &s5nho
+var CopyObjectOutput_ETag = &soWZw
+var CopyObjectOutput_LastModified = &syNeJ
+var CopyObjectOutput_ChecksumType = &sbysF
+var CopyObjectOutput_ChecksumCRC32 = &sOUOp
+var CopyObjectOutput_ChecksumCRC32C = &srpDi
+var CopyObjectOutput_ChecksumCRC64NVME = &sTmaq
+var CopyObjectOutput_ChecksumSHA1 = &sJEIy
+var CopyObjectOutput_ChecksumSHA256 = &sGEMA
 
-var GetMetricDataInput = &sGetMetricDataInput
-var GetMetricDataInput_MetricDataQueries = &sGetMetricDataInput_MetricDataQueries
-var GetMetricDataInput_StartTime = &sGetMetricDataInput_StartTime
-var GetMetricDataInput_EndTime = &sGetMetricDataInput_EndTime
-var GetMetricDataInput_NextToken = &sGetMetricDataInput_NextToken
-var GetMetricDataInput_ScanBy = &sGetMetricDataInput_ScanBy
-var GetMetricDataInput_MaxDatapoints = &sGetMetricDataInput_MaxDatapoints
-var GetMetricDataInput_LabelOptions = &sGetMetricDataInput_LabelOptions
+var GetMetricDataInput = &sO0xT
+var GetMetricDataInput_MetricDataQueries = &surD5
+var GetMetricDataInput_StartTime = &sk98h
+var GetMetricDataInput_EndTime = &s6AkV
+var GetMetricDataInput_NextToken = &smZLM
+var GetMetricDataInput_ScanBy = &sJ7ed
+var GetMetricDataInput_MaxDatapoints = &skJga
+var GetMetricDataInput_LabelOptions = &sVHMG
 
-var GetMetricDataOutput = &sGetMetricDataOutput
-var GetMetricDataOutput_MetricDataResults = &sGetMetricDataOutput_MetricDataResults
-var GetMetricDataOutput_NextToken = &sGetMetricDataOutput_NextToken
-var GetMetricDataOutput_Messages = &sGetMetricDataOutput_Messages
+var GetMetricDataOutput = &sp6GD
+var GetMetricDataOutput_MetricDataResults = &sSHVv
+var GetMetricDataOutput_NextToken = &sA2lr
+var GetMetricDataOutput_Messages = &szFST
 
-var GetObjectRequest = &sGetObjectRequest
-var GetObjectRequest_Bucket = &sGetObjectRequest_Bucket
-var GetObjectRequest_Key = &sGetObjectRequest_Key
-var GetObjectRequest_IfMatch = &sGetObjectRequest_IfMatch
-var GetObjectRequest_IfModifiedSince = &sGetObjectRequest_IfModifiedSince
-var GetObjectRequest_IfNoneMatch = &sGetObjectRequest_IfNoneMatch
-var GetObjectRequest_IfUnmodifiedSince = &sGetObjectRequest_IfUnmodifiedSince
-var GetObjectRequest_Range = &sGetObjectRequest_Range
-var GetObjectRequest_ResponseCacheControl = &sGetObjectRequest_ResponseCacheControl
-var GetObjectRequest_ResponseContentDisposition = &sGetObjectRequest_ResponseContentDisposition
-var GetObjectRequest_ResponseContentEncoding = &sGetObjectRequest_ResponseContentEncoding
-var GetObjectRequest_ResponseContentLanguage = &sGetObjectRequest_ResponseContentLanguage
-var GetObjectRequest_ResponseContentType = &sGetObjectRequest_ResponseContentType
-var GetObjectRequest_ResponseExpires = &sGetObjectRequest_ResponseExpires
-var GetObjectRequest_VersionId = &sGetObjectRequest_VersionId
-var GetObjectRequest_SSECustomerAlgorithm = &sGetObjectRequest_SSECustomerAlgorithm
-var GetObjectRequest_SSECustomerKey = &sGetObjectRequest_SSECustomerKey
-var GetObjectRequest_SSECustomerKeyMD5 = &sGetObjectRequest_SSECustomerKeyMD5
-var GetObjectRequest_RequestPayer = &sGetObjectRequest_RequestPayer
-var GetObjectRequest_PartNumber = &sGetObjectRequest_PartNumber
-var GetObjectRequest_ExpectedBucketOwner = &sGetObjectRequest_ExpectedBucketOwner
-var GetObjectRequest_ChecksumMode = &sGetObjectRequest_ChecksumMode
+var GetObjectRequest = &sei6I
+var GetObjectRequest_Bucket = &s0XES
+var GetObjectRequest_Key = &snJKi
+var GetObjectRequest_IfMatch = &sEvm9
+var GetObjectRequest_IfModifiedSince = &sIWKh
+var GetObjectRequest_IfNoneMatch = &sCBrg
+var GetObjectRequest_IfUnmodifiedSince = &sVmK4
+var GetObjectRequest_Range = &sUGaP
+var GetObjectRequest_ResponseCacheControl = &sf7ln
+var GetObjectRequest_ResponseContentDisposition = &sub88
+var GetObjectRequest_ResponseContentEncoding = &s4hGh
+var GetObjectRequest_ResponseContentLanguage = &smwF9
+var GetObjectRequest_ResponseContentType = &su1nB
+var GetObjectRequest_ResponseExpires = &sKCAn
+var GetObjectRequest_VersionId = &sfeSt
+var GetObjectRequest_SSECustomerAlgorithm = &s4eaA
+var GetObjectRequest_SSECustomerKey = &sfjn8
+var GetObjectRequest_SSECustomerKeyMD5 = &snYSg
+var GetObjectRequest_RequestPayer = &sHRmw
+var GetObjectRequest_PartNumber = &snbB0
+var GetObjectRequest_ExpectedBucketOwner = &syqzB
+var GetObjectRequest_ChecksumMode = &sLYEb
 
-var GetObjectOutput = &sGetObjectOutput
-var GetObjectOutput_Body = &sGetObjectOutput_Body
-var GetObjectOutput_DeleteMarker = &sGetObjectOutput_DeleteMarker
-var GetObjectOutput_AcceptRanges = &sGetObjectOutput_AcceptRanges
-var GetObjectOutput_Expiration = &sGetObjectOutput_Expiration
-var GetObjectOutput_Restore = &sGetObjectOutput_Restore
-var GetObjectOutput_LastModified = &sGetObjectOutput_LastModified
-var GetObjectOutput_ContentLength = &sGetObjectOutput_ContentLength
-var GetObjectOutput_ETag = &sGetObjectOutput_ETag
-var GetObjectOutput_ChecksumCRC32 = &sGetObjectOutput_ChecksumCRC32
-var GetObjectOutput_ChecksumCRC32C = &sGetObjectOutput_ChecksumCRC32C
-var GetObjectOutput_ChecksumCRC64NVME = &sGetObjectOutput_ChecksumCRC64NVME
-var GetObjectOutput_ChecksumSHA1 = &sGetObjectOutput_ChecksumSHA1
-var GetObjectOutput_ChecksumSHA256 = &sGetObjectOutput_ChecksumSHA256
-var GetObjectOutput_ChecksumType = &sGetObjectOutput_ChecksumType
-var GetObjectOutput_MissingMeta = &sGetObjectOutput_MissingMeta
-var GetObjectOutput_VersionId = &sGetObjectOutput_VersionId
-var GetObjectOutput_CacheControl = &sGetObjectOutput_CacheControl
-var GetObjectOutput_ContentDisposition = &sGetObjectOutput_ContentDisposition
-var GetObjectOutput_ContentEncoding = &sGetObjectOutput_ContentEncoding
-var GetObjectOutput_ContentLanguage = &sGetObjectOutput_ContentLanguage
-var GetObjectOutput_ContentType = &sGetObjectOutput_ContentType
-var GetObjectOutput_Expires = &sGetObjectOutput_Expires
-var GetObjectOutput_WebsiteRedirectLocation = &sGetObjectOutput_WebsiteRedirectLocation
-var GetObjectOutput_ServerSideEncryption = &sGetObjectOutput_ServerSideEncryption
-var GetObjectOutput_SSECustomerAlgorithm = &sGetObjectOutput_SSECustomerAlgorithm
-var GetObjectOutput_SSECustomerKeyMD5 = &sGetObjectOutput_SSECustomerKeyMD5
-var GetObjectOutput_SSEKMSKeyId = &sGetObjectOutput_SSEKMSKeyId
-var GetObjectOutput_BucketKeyEnabled = &sGetObjectOutput_BucketKeyEnabled
-var GetObjectOutput_StorageClass = &sGetObjectOutput_StorageClass
-var GetObjectOutput_RequestCharged = &sGetObjectOutput_RequestCharged
-var GetObjectOutput_ReplicationStatus = &sGetObjectOutput_ReplicationStatus
-var GetObjectOutput_PartsCount = &sGetObjectOutput_PartsCount
-var GetObjectOutput_TagCount = &sGetObjectOutput_TagCount
-var GetObjectOutput_ObjectLockMode = &sGetObjectOutput_ObjectLockMode
-var GetObjectOutput_ObjectLockRetainUntilDate = &sGetObjectOutput_ObjectLockRetainUntilDate
-var GetObjectOutput_ObjectLockLegalHoldStatus = &sGetObjectOutput_ObjectLockLegalHoldStatus
+var GetObjectOutput = &sCjlA
+var GetObjectOutput_Body = &s3dFa
+var GetObjectOutput_DeleteMarker = &sZTSp
+var GetObjectOutput_AcceptRanges = &s7LZj
+var GetObjectOutput_Expiration = &syjMI
+var GetObjectOutput_Restore = &suEeP
+var GetObjectOutput_LastModified = &swvtk
+var GetObjectOutput_ContentLength = &sIYjd
+var GetObjectOutput_ETag = &sepkV
+var GetObjectOutput_ChecksumCRC32 = &sV0B0
+var GetObjectOutput_ChecksumCRC32C = &saqFJ
+var GetObjectOutput_ChecksumCRC64NVME = &sZHus
+var GetObjectOutput_ChecksumSHA1 = &sOxa6
+var GetObjectOutput_ChecksumSHA256 = &szkFi
+var GetObjectOutput_ChecksumType = &sDIcp
+var GetObjectOutput_MissingMeta = &sjffx
+var GetObjectOutput_VersionId = &sBQzO
+var GetObjectOutput_CacheControl = &sse7h
+var GetObjectOutput_ContentDisposition = &s5O4D
+var GetObjectOutput_ContentEncoding = &sU5J3
+var GetObjectOutput_ContentLanguage = &sEoGm
+var GetObjectOutput_ContentType = &sSyEf
+var GetObjectOutput_Expires = &sTTGQ
+var GetObjectOutput_WebsiteRedirectLocation = &sWxEN
+var GetObjectOutput_ServerSideEncryption = &sLlLl
+var GetObjectOutput_SSECustomerAlgorithm = &s81Xi
+var GetObjectOutput_SSECustomerKeyMD5 = &sIgCT
+var GetObjectOutput_SSEKMSKeyId = &sJGBB
+var GetObjectOutput_BucketKeyEnabled = &st8Pn
+var GetObjectOutput_StorageClass = &sUMst
+var GetObjectOutput_RequestCharged = &suNaV
+var GetObjectOutput_ReplicationStatus = &sNwnp
+var GetObjectOutput_PartsCount = &s7UQr
+var GetObjectOutput_TagCount = &sYRAy
+var GetObjectOutput_ObjectLockMode = &sXcav
+var GetObjectOutput_ObjectLockRetainUntilDate = &sMQuH
+var GetObjectOutput_ObjectLockLegalHoldStatus = &s0aGk
 
-var HeadObjectRequest = &sHeadObjectRequest
-var HeadObjectRequest_Bucket = &sHeadObjectRequest_Bucket
-var HeadObjectRequest_IfMatch = &sHeadObjectRequest_IfMatch
-var HeadObjectRequest_IfModifiedSince = &sHeadObjectRequest_IfModifiedSince
-var HeadObjectRequest_IfNoneMatch = &sHeadObjectRequest_IfNoneMatch
-var HeadObjectRequest_IfUnmodifiedSince = &sHeadObjectRequest_IfUnmodifiedSince
-var HeadObjectRequest_Key = &sHeadObjectRequest_Key
-var HeadObjectRequest_Range = &sHeadObjectRequest_Range
-var HeadObjectRequest_ResponseCacheControl = &sHeadObjectRequest_ResponseCacheControl
-var HeadObjectRequest_ResponseContentDisposition = &sHeadObjectRequest_ResponseContentDisposition
-var HeadObjectRequest_ResponseContentEncoding = &sHeadObjectRequest_ResponseContentEncoding
-var HeadObjectRequest_ResponseContentLanguage = &sHeadObjectRequest_ResponseContentLanguage
-var HeadObjectRequest_ResponseContentType = &sHeadObjectRequest_ResponseContentType
-var HeadObjectRequest_ResponseExpires = &sHeadObjectRequest_ResponseExpires
-var HeadObjectRequest_VersionId = &sHeadObjectRequest_VersionId
-var HeadObjectRequest_SSECustomerAlgorithm = &sHeadObjectRequest_SSECustomerAlgorithm
-var HeadObjectRequest_SSECustomerKey = &sHeadObjectRequest_SSECustomerKey
-var HeadObjectRequest_SSECustomerKeyMD5 = &sHeadObjectRequest_SSECustomerKeyMD5
-var HeadObjectRequest_RequestPayer = &sHeadObjectRequest_RequestPayer
-var HeadObjectRequest_PartNumber = &sHeadObjectRequest_PartNumber
-var HeadObjectRequest_ExpectedBucketOwner = &sHeadObjectRequest_ExpectedBucketOwner
-var HeadObjectRequest_ChecksumMode = &sHeadObjectRequest_ChecksumMode
+var HeadObjectRequest = &s2Sus
+var HeadObjectRequest_Bucket = &srpva
+var HeadObjectRequest_IfMatch = &sWJlM
+var HeadObjectRequest_IfModifiedSince = &skKj5
+var HeadObjectRequest_IfNoneMatch = &sCXZM
+var HeadObjectRequest_IfUnmodifiedSince = &saXsy
+var HeadObjectRequest_Key = &s4MGG
+var HeadObjectRequest_Range = &s4Kke
+var HeadObjectRequest_ResponseCacheControl = &sviPk
+var HeadObjectRequest_ResponseContentDisposition = &sl4yb
+var HeadObjectRequest_ResponseContentEncoding = &sPpFz
+var HeadObjectRequest_ResponseContentLanguage = &snRmg
+var HeadObjectRequest_ResponseContentType = &seik8
+var HeadObjectRequest_ResponseExpires = &sJGPw
+var HeadObjectRequest_VersionId = &sz3v2
+var HeadObjectRequest_SSECustomerAlgorithm = &sSiDx
+var HeadObjectRequest_SSECustomerKey = &srRxl
+var HeadObjectRequest_SSECustomerKeyMD5 = &sfgq2
+var HeadObjectRequest_RequestPayer = &s0t1m
+var HeadObjectRequest_PartNumber = &seDXW
+var HeadObjectRequest_ExpectedBucketOwner = &sZ8nO
+var HeadObjectRequest_ChecksumMode = &skHK3
 
-var HeadObjectOutput = &sHeadObjectOutput
-var HeadObjectOutput_DeleteMarker = &sHeadObjectOutput_DeleteMarker
-var HeadObjectOutput_AcceptRanges = &sHeadObjectOutput_AcceptRanges
-var HeadObjectOutput_Expiration = &sHeadObjectOutput_Expiration
-var HeadObjectOutput_Restore = &sHeadObjectOutput_Restore
-var HeadObjectOutput_ArchiveStatus = &sHeadObjectOutput_ArchiveStatus
-var HeadObjectOutput_LastModified = &sHeadObjectOutput_LastModified
-var HeadObjectOutput_ContentLength = &sHeadObjectOutput_ContentLength
-var HeadObjectOutput_ChecksumCRC32 = &sHeadObjectOutput_ChecksumCRC32
-var HeadObjectOutput_ChecksumCRC32C = &sHeadObjectOutput_ChecksumCRC32C
-var HeadObjectOutput_ChecksumCRC64NVME = &sHeadObjectOutput_ChecksumCRC64NVME
-var HeadObjectOutput_ChecksumSHA1 = &sHeadObjectOutput_ChecksumSHA1
-var HeadObjectOutput_ChecksumSHA256 = &sHeadObjectOutput_ChecksumSHA256
-var HeadObjectOutput_ChecksumType = &sHeadObjectOutput_ChecksumType
-var HeadObjectOutput_ETag = &sHeadObjectOutput_ETag
-var HeadObjectOutput_MissingMeta = &sHeadObjectOutput_MissingMeta
-var HeadObjectOutput_VersionId = &sHeadObjectOutput_VersionId
-var HeadObjectOutput_CacheControl = &sHeadObjectOutput_CacheControl
-var HeadObjectOutput_ContentDisposition = &sHeadObjectOutput_ContentDisposition
-var HeadObjectOutput_ContentEncoding = &sHeadObjectOutput_ContentEncoding
-var HeadObjectOutput_ContentLanguage = &sHeadObjectOutput_ContentLanguage
-var HeadObjectOutput_ContentType = &sHeadObjectOutput_ContentType
-var HeadObjectOutput_ContentRange = &sHeadObjectOutput_ContentRange
-var HeadObjectOutput_Expires = &sHeadObjectOutput_Expires
-var HeadObjectOutput_WebsiteRedirectLocation = &sHeadObjectOutput_WebsiteRedirectLocation
-var HeadObjectOutput_ServerSideEncryption = &sHeadObjectOutput_ServerSideEncryption
-var HeadObjectOutput_SSECustomerAlgorithm = &sHeadObjectOutput_SSECustomerAlgorithm
-var HeadObjectOutput_SSECustomerKeyMD5 = &sHeadObjectOutput_SSECustomerKeyMD5
-var HeadObjectOutput_SSEKMSKeyId = &sHeadObjectOutput_SSEKMSKeyId
-var HeadObjectOutput_BucketKeyEnabled = &sHeadObjectOutput_BucketKeyEnabled
-var HeadObjectOutput_StorageClass = &sHeadObjectOutput_StorageClass
-var HeadObjectOutput_RequestCharged = &sHeadObjectOutput_RequestCharged
-var HeadObjectOutput_ReplicationStatus = &sHeadObjectOutput_ReplicationStatus
-var HeadObjectOutput_PartsCount = &sHeadObjectOutput_PartsCount
-var HeadObjectOutput_TagCount = &sHeadObjectOutput_TagCount
-var HeadObjectOutput_ObjectLockMode = &sHeadObjectOutput_ObjectLockMode
-var HeadObjectOutput_ObjectLockRetainUntilDate = &sHeadObjectOutput_ObjectLockRetainUntilDate
-var HeadObjectOutput_ObjectLockLegalHoldStatus = &sHeadObjectOutput_ObjectLockLegalHoldStatus
+var HeadObjectOutput = &sechW
+var HeadObjectOutput_DeleteMarker = &skWao
+var HeadObjectOutput_AcceptRanges = &s7k1g
+var HeadObjectOutput_Expiration = &sBlQ6
+var HeadObjectOutput_Restore = &sVB6B
+var HeadObjectOutput_ArchiveStatus = &sYmzB
+var HeadObjectOutput_LastModified = &sUYjO
+var HeadObjectOutput_ContentLength = &s2xxn
+var HeadObjectOutput_ChecksumCRC32 = &suXJl
+var HeadObjectOutput_ChecksumCRC32C = &shI95
+var HeadObjectOutput_ChecksumCRC64NVME = &s5JBx
+var HeadObjectOutput_ChecksumSHA1 = &sIVlT
+var HeadObjectOutput_ChecksumSHA256 = &sqrmJ
+var HeadObjectOutput_ChecksumType = &saQHK
+var HeadObjectOutput_ETag = &s6l0K
+var HeadObjectOutput_MissingMeta = &sakhn
+var HeadObjectOutput_VersionId = &s1uWy
+var HeadObjectOutput_CacheControl = &sdXpU
+var HeadObjectOutput_ContentDisposition = &sbqc8
+var HeadObjectOutput_ContentEncoding = &snEcC
+var HeadObjectOutput_ContentLanguage = &sjd2l
+var HeadObjectOutput_ContentType = &sKohh
+var HeadObjectOutput_ContentRange = &svc4O
+var HeadObjectOutput_Expires = &svSS5
+var HeadObjectOutput_WebsiteRedirectLocation = &spU4m
+var HeadObjectOutput_ServerSideEncryption = &suL4u
+var HeadObjectOutput_SSECustomerAlgorithm = &sKi8Z
+var HeadObjectOutput_SSECustomerKeyMD5 = &sIQGG
+var HeadObjectOutput_SSEKMSKeyId = &sIXj9
+var HeadObjectOutput_BucketKeyEnabled = &s95Wv
+var HeadObjectOutput_StorageClass = &stmXf
+var HeadObjectOutput_RequestCharged = &s8E45
+var HeadObjectOutput_ReplicationStatus = &sRcB2
+var HeadObjectOutput_PartsCount = &srYdG
+var HeadObjectOutput_TagCount = &sMgAf
+var HeadObjectOutput_ObjectLockMode = &s3gS4
+var HeadObjectOutput_ObjectLockRetainUntilDate = &s765A
+var HeadObjectOutput_ObjectLockLegalHoldStatus = &saonR
 
-var HealthcheckOutput = &sHealthcheckOutput
-var HealthcheckOutput_ok = &sHealthcheckOutput_ok
+var HealthcheckOutput = &segGN
+var HealthcheckOutput_ok = &sapZz
 
-var PutMetricDataInput = &sPutMetricDataInput
-var PutMetricDataInput_Namespace = &sPutMetricDataInput_Namespace
-var PutMetricDataInput_MetricData = &sPutMetricDataInput_MetricData
-var PutMetricDataInput_EntityMetricData = &sPutMetricDataInput_EntityMetricData
-var PutMetricDataInput_StrictEntityValidation = &sPutMetricDataInput_StrictEntityValidation
+var PutMetricDataInput = &szXzq
+var PutMetricDataInput_Namespace = &s9nHx
+var PutMetricDataInput_MetricData = &sr3RV
+var PutMetricDataInput_EntityMetricData = &sPvuu
+var PutMetricDataInput_StrictEntityValidation = &sVSZe
 
-var PutObjectRequest = &sPutObjectRequest
-var PutObjectRequest_Bucket = &sPutObjectRequest_Bucket
-var PutObjectRequest_Key = &sPutObjectRequest_Key
-var PutObjectRequest_Body = &sPutObjectRequest_Body
-var PutObjectRequest_ACL = &sPutObjectRequest_ACL
-var PutObjectRequest_CacheControl = &sPutObjectRequest_CacheControl
-var PutObjectRequest_ContentDisposition = &sPutObjectRequest_ContentDisposition
-var PutObjectRequest_ContentEncoding = &sPutObjectRequest_ContentEncoding
-var PutObjectRequest_ContentLanguage = &sPutObjectRequest_ContentLanguage
-var PutObjectRequest_ContentLength = &sPutObjectRequest_ContentLength
-var PutObjectRequest_ContentMD5 = &sPutObjectRequest_ContentMD5
-var PutObjectRequest_ContentType = &sPutObjectRequest_ContentType
-var PutObjectRequest_ChecksumAlgorithm = &sPutObjectRequest_ChecksumAlgorithm
-var PutObjectRequest_ChecksumCRC32 = &sPutObjectRequest_ChecksumCRC32
-var PutObjectRequest_ChecksumCRC32C = &sPutObjectRequest_ChecksumCRC32C
-var PutObjectRequest_ChecksumCRC64NVME = &sPutObjectRequest_ChecksumCRC64NVME
-var PutObjectRequest_ChecksumSHA1 = &sPutObjectRequest_ChecksumSHA1
-var PutObjectRequest_ChecksumSHA256 = &sPutObjectRequest_ChecksumSHA256
-var PutObjectRequest_Expires = &sPutObjectRequest_Expires
-var PutObjectRequest_IfMatch = &sPutObjectRequest_IfMatch
-var PutObjectRequest_IfNoneMatch = &sPutObjectRequest_IfNoneMatch
-var PutObjectRequest_GrantFullControl = &sPutObjectRequest_GrantFullControl
-var PutObjectRequest_GrantRead = &sPutObjectRequest_GrantRead
-var PutObjectRequest_GrantReadACP = &sPutObjectRequest_GrantReadACP
-var PutObjectRequest_GrantWriteACP = &sPutObjectRequest_GrantWriteACP
-var PutObjectRequest_WriteOffsetBytes = &sPutObjectRequest_WriteOffsetBytes
-var PutObjectRequest_Metadata = &sPutObjectRequest_Metadata
-var PutObjectRequest_ServerSideEncryption = &sPutObjectRequest_ServerSideEncryption
-var PutObjectRequest_StorageClass = &sPutObjectRequest_StorageClass
-var PutObjectRequest_WebsiteRedirectLocation = &sPutObjectRequest_WebsiteRedirectLocation
-var PutObjectRequest_SSECustomerAlgorithm = &sPutObjectRequest_SSECustomerAlgorithm
-var PutObjectRequest_SSECustomerKey = &sPutObjectRequest_SSECustomerKey
-var PutObjectRequest_SSECustomerKeyMD5 = &sPutObjectRequest_SSECustomerKeyMD5
-var PutObjectRequest_SSEKMSKeyId = &sPutObjectRequest_SSEKMSKeyId
-var PutObjectRequest_SSEKMSEncryptionContext = &sPutObjectRequest_SSEKMSEncryptionContext
-var PutObjectRequest_BucketKeyEnabled = &sPutObjectRequest_BucketKeyEnabled
-var PutObjectRequest_RequestPayer = &sPutObjectRequest_RequestPayer
-var PutObjectRequest_Tagging = &sPutObjectRequest_Tagging
-var PutObjectRequest_ObjectLockMode = &sPutObjectRequest_ObjectLockMode
-var PutObjectRequest_ObjectLockRetainUntilDate = &sPutObjectRequest_ObjectLockRetainUntilDate
-var PutObjectRequest_ObjectLockLegalHoldStatus = &sPutObjectRequest_ObjectLockLegalHoldStatus
-var PutObjectRequest_ExpectedBucketOwner = &sPutObjectRequest_ExpectedBucketOwner
+var PutObjectRequest = &si8Qc
+var PutObjectRequest_Bucket = &s6CYn
+var PutObjectRequest_Key = &scwjP
+var PutObjectRequest_Body = &sdXSd
+var PutObjectRequest_ACL = &sl9IA
+var PutObjectRequest_CacheControl = &sHzTW
+var PutObjectRequest_ContentDisposition = &sIQtf
+var PutObjectRequest_ContentEncoding = &sCz9A
+var PutObjectRequest_ContentLanguage = &sNF3x
+var PutObjectRequest_ContentLength = &sYc15
+var PutObjectRequest_ContentMD5 = &ss6QJ
+var PutObjectRequest_ContentType = &sQQib
+var PutObjectRequest_ChecksumAlgorithm = &shzyf
+var PutObjectRequest_ChecksumCRC32 = &sGNAw
+var PutObjectRequest_ChecksumCRC32C = &sqDhd
+var PutObjectRequest_ChecksumCRC64NVME = &s9hUQ
+var PutObjectRequest_ChecksumSHA1 = &s3h51
+var PutObjectRequest_ChecksumSHA256 = &s9j45
+var PutObjectRequest_Expires = &sxPPc
+var PutObjectRequest_IfMatch = &s91jl
+var PutObjectRequest_IfNoneMatch = &sNBD7
+var PutObjectRequest_GrantFullControl = &sYlf6
+var PutObjectRequest_GrantRead = &sBDHV
+var PutObjectRequest_GrantReadACP = &seq1v
+var PutObjectRequest_GrantWriteACP = &sFWgq
+var PutObjectRequest_WriteOffsetBytes = &sNYC2
+var PutObjectRequest_Metadata = &szElq
+var PutObjectRequest_ServerSideEncryption = &sGnLA
+var PutObjectRequest_StorageClass = &sVIqc
+var PutObjectRequest_WebsiteRedirectLocation = &sG0Kl
+var PutObjectRequest_SSECustomerAlgorithm = &sxQHS
+var PutObjectRequest_SSECustomerKey = &sllOw
+var PutObjectRequest_SSECustomerKeyMD5 = &sCzIW
+var PutObjectRequest_SSEKMSKeyId = &sOnUL
+var PutObjectRequest_SSEKMSEncryptionContext = &sGxxC
+var PutObjectRequest_BucketKeyEnabled = &skeHe
+var PutObjectRequest_RequestPayer = &s4jH5
+var PutObjectRequest_Tagging = &s6K3A
+var PutObjectRequest_ObjectLockMode = &sCLix
+var PutObjectRequest_ObjectLockRetainUntilDate = &sFX7n
+var PutObjectRequest_ObjectLockLegalHoldStatus = &s7xp2
+var PutObjectRequest_ExpectedBucketOwner = &sR2rD
 
-var PutObjectOutput = &sPutObjectOutput
-var PutObjectOutput_Expiration = &sPutObjectOutput_Expiration
-var PutObjectOutput_ETag = &sPutObjectOutput_ETag
-var PutObjectOutput_ChecksumCRC32 = &sPutObjectOutput_ChecksumCRC32
-var PutObjectOutput_ChecksumCRC32C = &sPutObjectOutput_ChecksumCRC32C
-var PutObjectOutput_ChecksumCRC64NVME = &sPutObjectOutput_ChecksumCRC64NVME
-var PutObjectOutput_ChecksumSHA1 = &sPutObjectOutput_ChecksumSHA1
-var PutObjectOutput_ChecksumSHA256 = &sPutObjectOutput_ChecksumSHA256
-var PutObjectOutput_ChecksumType = &sPutObjectOutput_ChecksumType
-var PutObjectOutput_ServerSideEncryption = &sPutObjectOutput_ServerSideEncryption
-var PutObjectOutput_VersionId = &sPutObjectOutput_VersionId
-var PutObjectOutput_SSECustomerAlgorithm = &sPutObjectOutput_SSECustomerAlgorithm
-var PutObjectOutput_SSECustomerKeyMD5 = &sPutObjectOutput_SSECustomerKeyMD5
-var PutObjectOutput_SSEKMSKeyId = &sPutObjectOutput_SSEKMSKeyId
-var PutObjectOutput_SSEKMSEncryptionContext = &sPutObjectOutput_SSEKMSEncryptionContext
-var PutObjectOutput_BucketKeyEnabled = &sPutObjectOutput_BucketKeyEnabled
-var PutObjectOutput_Size = &sPutObjectOutput_Size
-var PutObjectOutput_RequestCharged = &sPutObjectOutput_RequestCharged
+var PutObjectOutput = &sqOja
+var PutObjectOutput_Expiration = &ss8Wj
+var PutObjectOutput_ETag = &suWf3
+var PutObjectOutput_ChecksumCRC32 = &slciw
+var PutObjectOutput_ChecksumCRC32C = &sGVz8
+var PutObjectOutput_ChecksumCRC64NVME = &svovJ
+var PutObjectOutput_ChecksumSHA1 = &snsQW
+var PutObjectOutput_ChecksumSHA256 = &sMAfO
+var PutObjectOutput_ChecksumType = &s6MOy
+var PutObjectOutput_ServerSideEncryption = &sdjPD
+var PutObjectOutput_VersionId = &sr2a5
+var PutObjectOutput_SSECustomerAlgorithm = &sc5F5
+var PutObjectOutput_SSECustomerKeyMD5 = &sT2C8
+var PutObjectOutput_SSEKMSKeyId = &sFGAh
+var PutObjectOutput_SSEKMSEncryptionContext = &sdjLO
+var PutObjectOutput_BucketKeyEnabled = &sTFb5
+var PutObjectOutput_Size = &sLYGO
+var PutObjectOutput_RequestCharged = &sZrL3
 
-var AwsRestXmlDataPlane = &smithy.ServiceSchema{Schema: &s_AwsRestXmlDataPlane, Version: "1999-12-31"}
+var AwsRestXmlDataPlane = &smithy.ServiceSchema{Schema: &sg2ag, Version: "1999-12-31"}

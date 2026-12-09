@@ -7,1736 +7,1535 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAddAttachmentsToSet                                                smithy.SchemaExtensions
-	eAddCommunicationToCase                                             smithy.SchemaExtensions
-	eCompleteAttachmentUpload                                           smithy.SchemaExtensions
-	eCreateCase                                                         smithy.SchemaExtensions
-	eDescribeAttachment                                                 smithy.SchemaExtensions
-	eDescribeAttachmentUploadStatus                                     smithy.SchemaExtensions
-	eDescribeCases                                                      smithy.SchemaExtensions
-	eDescribeCommunications                                             smithy.SchemaExtensions
-	eDescribeCreateCaseOptions                                          smithy.SchemaExtensions
-	eDescribeServices                                                   smithy.SchemaExtensions
-	eDescribeSeverityLevels                                             smithy.SchemaExtensions
-	eDescribeSupportedLanguages                                         smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckRefreshStatuses                         smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckResult                                  smithy.SchemaExtensions
-	eDescribeTrustedAdvisorChecks                                       smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckSummaries                               smithy.SchemaExtensions
-	eGetAttachmentDownloadLink                                          smithy.SchemaExtensions
-	eGetAttachmentUploadLinks                                           smithy.SchemaExtensions
-	eRefreshTrustedAdvisorCheck                                         smithy.SchemaExtensions
-	eResolveCase                                                        smithy.SchemaExtensions
-	e_AWSSupport_20130415                                               smithy.SchemaExtensions
-	e_AfterTime                                                         smithy.SchemaExtensions
-	eAttachment                                                         smithy.SchemaExtensions
-	eAttachment_fileName                                                smithy.SchemaExtensions
-	eAttachment_data                                                    smithy.SchemaExtensions
-	eAttachmentDetails                                                  smithy.SchemaExtensions
-	eAttachmentDetails_attachmentId                                     smithy.SchemaExtensions
-	eAttachmentDetails_fileName                                         smithy.SchemaExtensions
-	e_AttachmentId                                                      smithy.SchemaExtensions
-	eAttachmentIdNotFound                                               smithy.SchemaExtensions
-	eAttachmentIdNotFound_message                                       smithy.SchemaExtensions
-	eAttachmentLimitExceeded                                            smithy.SchemaExtensions
-	eAttachmentLimitExceeded_message                                    smithy.SchemaExtensions
-	e_Attachments                                                       smithy.SchemaExtensions
-	e_Attachments_member                                                smithy.SchemaExtensions
-	e_AttachmentSet                                                     smithy.SchemaExtensions
-	e_AttachmentSet_member                                              smithy.SchemaExtensions
-	eAttachmentSetExpired                                               smithy.SchemaExtensions
-	eAttachmentSetExpired_message                                       smithy.SchemaExtensions
-	e_AttachmentSetId                                                   smithy.SchemaExtensions
-	eAttachmentSetIdNotFound                                            smithy.SchemaExtensions
-	eAttachmentSetIdNotFound_message                                    smithy.SchemaExtensions
-	eAttachmentSetSizeLimitExceeded                                     smithy.SchemaExtensions
-	eAttachmentSetSizeLimitExceeded_message                             smithy.SchemaExtensions
-	e_AvailabilityErrorMessage                                          smithy.SchemaExtensions
-	e_BeforeTime                                                        smithy.SchemaExtensions
-	e_Boolean                                                           smithy.SchemaExtensions
-	eCaseCreationLimitExceeded                                          smithy.SchemaExtensions
-	eCaseCreationLimitExceeded_message                                  smithy.SchemaExtensions
-	eCaseDetails                                                        smithy.SchemaExtensions
-	eCaseDetails_caseId                                                 smithy.SchemaExtensions
-	eCaseDetails_displayId                                              smithy.SchemaExtensions
-	eCaseDetails_subject                                                smithy.SchemaExtensions
-	eCaseDetails_status                                                 smithy.SchemaExtensions
-	eCaseDetails_serviceCode                                            smithy.SchemaExtensions
-	eCaseDetails_categoryCode                                           smithy.SchemaExtensions
-	eCaseDetails_severityCode                                           smithy.SchemaExtensions
-	eCaseDetails_submittedBy                                            smithy.SchemaExtensions
-	eCaseDetails_timeCreated                                            smithy.SchemaExtensions
-	eCaseDetails_recentCommunications                                   smithy.SchemaExtensions
-	eCaseDetails_ccEmailAddresses                                       smithy.SchemaExtensions
-	eCaseDetails_language                                               smithy.SchemaExtensions
-	e_CaseId                                                            smithy.SchemaExtensions
-	e_CaseIdList                                                        smithy.SchemaExtensions
-	e_CaseIdList_member                                                 smithy.SchemaExtensions
-	eCaseIdNotFound                                                     smithy.SchemaExtensions
-	eCaseIdNotFound_message                                             smithy.SchemaExtensions
-	e_CaseList                                                          smithy.SchemaExtensions
-	e_CaseList_member                                                   smithy.SchemaExtensions
-	e_CaseStatus                                                        smithy.SchemaExtensions
-	eCategory                                                           smithy.SchemaExtensions
-	eCategory_code                                                      smithy.SchemaExtensions
-	eCategory_name                                                      smithy.SchemaExtensions
-	e_CategoryCode                                                      smithy.SchemaExtensions
-	e_CategoryList                                                      smithy.SchemaExtensions
-	e_CategoryList_member                                               smithy.SchemaExtensions
-	e_CategoryName                                                      smithy.SchemaExtensions
-	e_CcEmailAddress                                                    smithy.SchemaExtensions
-	e_CcEmailAddressList                                                smithy.SchemaExtensions
-	e_CcEmailAddressList_member                                         smithy.SchemaExtensions
-	e_Code                                                              smithy.SchemaExtensions
-	eCommunication                                                      smithy.SchemaExtensions
-	eCommunication_caseId                                               smithy.SchemaExtensions
-	eCommunication_body                                                 smithy.SchemaExtensions
-	eCommunication_submittedBy                                          smithy.SchemaExtensions
-	eCommunication_timeCreated                                          smithy.SchemaExtensions
-	eCommunication_attachments                                          smithy.SchemaExtensions
-	eCommunication_attachmentSet                                        smithy.SchemaExtensions
-	e_CommunicationBody                                                 smithy.SchemaExtensions
-	e_CommunicationList                                                 smithy.SchemaExtensions
-	e_CommunicationList_member                                          smithy.SchemaExtensions
-	eCommunicationTypeOptions                                           smithy.SchemaExtensions
-	eCommunicationTypeOptions_type                                      smithy.SchemaExtensions
-	eCommunicationTypeOptions_supportedHours                            smithy.SchemaExtensions
-	eCommunicationTypeOptions_datesWithoutSupport                       smithy.SchemaExtensions
-	e_CommunicationTypeOptionsList                                      smithy.SchemaExtensions
-	e_CommunicationTypeOptionsList_member                               smithy.SchemaExtensions
-	eCompletedUpload                                                    smithy.SchemaExtensions
-	eCompletedUpload_partIndex                                          smithy.SchemaExtensions
-	eCompletedUpload_eTag                                               smithy.SchemaExtensions
-	e_CompletedUploadList                                               smithy.SchemaExtensions
-	e_CompletedUploadList_member                                        smithy.SchemaExtensions
-	e_CoralAvailabilityThrottledResource                                smithy.SchemaExtensions
-	e_CoralAvailabilityThrottlingReason                                 smithy.SchemaExtensions
-	e_Data                                                              smithy.SchemaExtensions
-	eDateInterval                                                       smithy.SchemaExtensions
-	eDateInterval_startDateTime                                         smithy.SchemaExtensions
-	eDateInterval_endDateTime                                           smithy.SchemaExtensions
-	e_DatesWithoutSupportList                                           smithy.SchemaExtensions
-	e_DatesWithoutSupportList_member                                    smithy.SchemaExtensions
-	eDescribeAttachmentLimitExceeded                                    smithy.SchemaExtensions
-	eDescribeAttachmentLimitExceeded_message                            smithy.SchemaExtensions
-	e_Display                                                           smithy.SchemaExtensions
-	e_DisplayId                                                         smithy.SchemaExtensions
-	e_Double                                                            smithy.SchemaExtensions
-	eDownloadUrl                                                        smithy.SchemaExtensions
-	eDownloadUrl_url                                                    smithy.SchemaExtensions
-	eDownloadUrl_expiryDate                                             smithy.SchemaExtensions
-	eDryRunOperationException                                           smithy.SchemaExtensions
-	eDryRunOperationException_message                                   smithy.SchemaExtensions
-	e_EndIndex                                                          smithy.SchemaExtensions
-	e_EndTime                                                           smithy.SchemaExtensions
-	e_ErrorMessage                                                      smithy.SchemaExtensions
-	e_ETag                                                              smithy.SchemaExtensions
-	e_ExpiryTime                                                        smithy.SchemaExtensions
-	e_FieldIntegerValue                                                 smithy.SchemaExtensions
-	e_FileName                                                          smithy.SchemaExtensions
-	e_FileSize                                                          smithy.SchemaExtensions
-	e_HttpsUrl                                                          smithy.SchemaExtensions
-	e_IncludeCommunications                                             smithy.SchemaExtensions
-	e_IncludeResolvedCases                                              smithy.SchemaExtensions
-	e_Integer                                                           smithy.SchemaExtensions
-	eInternalServerError                                                smithy.SchemaExtensions
-	eInternalServerError_message                                        smithy.SchemaExtensions
-	e_IssueType                                                         smithy.SchemaExtensions
-	e_Language                                                          smithy.SchemaExtensions
-	e_Long                                                              smithy.SchemaExtensions
-	e_MaxResults                                                        smithy.SchemaExtensions
-	e_NextToken                                                         smithy.SchemaExtensions
-	e_NullableBooleanType                                               smithy.SchemaExtensions
-	e_PartSizeBytes                                                     smithy.SchemaExtensions
-	eRecentCaseCommunications                                           smithy.SchemaExtensions
-	eRecentCaseCommunications_communications                            smithy.SchemaExtensions
-	eRecentCaseCommunications_nextToken                                 smithy.SchemaExtensions
-	e_Result                                                            smithy.SchemaExtensions
-	eService                                                            smithy.SchemaExtensions
-	eService_code                                                       smithy.SchemaExtensions
-	eService_name                                                       smithy.SchemaExtensions
-	eService_categories                                                 smithy.SchemaExtensions
-	e_ServiceCode                                                       smithy.SchemaExtensions
-	e_ServiceCode2                                                      smithy.SchemaExtensions
-	e_ServiceCodeList                                                   smithy.SchemaExtensions
-	e_ServiceCodeList_member                                            smithy.SchemaExtensions
-	e_ServiceList                                                       smithy.SchemaExtensions
-	e_ServiceList_member                                                smithy.SchemaExtensions
-	e_ServiceName                                                       smithy.SchemaExtensions
-	e_SeverityCode                                                      smithy.SchemaExtensions
-	eSeverityLevel                                                      smithy.SchemaExtensions
-	eSeverityLevel_code                                                 smithy.SchemaExtensions
-	eSeverityLevel_name                                                 smithy.SchemaExtensions
-	e_SeverityLevelCode                                                 smithy.SchemaExtensions
-	e_SeverityLevelName                                                 smithy.SchemaExtensions
-	e_SeverityLevelsList                                                smithy.SchemaExtensions
-	e_SeverityLevelsList_member                                         smithy.SchemaExtensions
-	e_StartIndex                                                        smithy.SchemaExtensions
-	e_StartTime                                                         smithy.SchemaExtensions
-	e_Status                                                            smithy.SchemaExtensions
-	e_String                                                            smithy.SchemaExtensions
-	e_StringList                                                        smithy.SchemaExtensions
-	e_StringList_member                                                 smithy.SchemaExtensions
-	e_Subject                                                           smithy.SchemaExtensions
-	e_SubmittedBy                                                       smithy.SchemaExtensions
-	eSupportedHour                                                      smithy.SchemaExtensions
-	eSupportedHour_startTime                                            smithy.SchemaExtensions
-	eSupportedHour_endTime                                              smithy.SchemaExtensions
-	e_SupportedHoursList                                                smithy.SchemaExtensions
-	e_SupportedHoursList_member                                         smithy.SchemaExtensions
-	eSupportedLanguage                                                  smithy.SchemaExtensions
-	eSupportedLanguage_code                                             smithy.SchemaExtensions
-	eSupportedLanguage_language                                         smithy.SchemaExtensions
-	eSupportedLanguage_display                                          smithy.SchemaExtensions
-	e_SupportedLanguagesList                                            smithy.SchemaExtensions
-	e_SupportedLanguagesList_member                                     smithy.SchemaExtensions
-	eThrottlingException                                                smithy.SchemaExtensions
-	eThrottlingException_message                                        smithy.SchemaExtensions
-	eThrottlingException_throttlingReasons                              smithy.SchemaExtensions
-	eThrottlingReason                                                   smithy.SchemaExtensions
-	eThrottlingReason_reason                                            smithy.SchemaExtensions
-	eThrottlingReason_resource                                          smithy.SchemaExtensions
-	e_ThrottlingReasonList                                              smithy.SchemaExtensions
-	e_ThrottlingReasonList_member                                       smithy.SchemaExtensions
-	e_TimeCreated                                                       smithy.SchemaExtensions
-	eTrustedAdvisorCategorySpecificSummary                              smithy.SchemaExtensions
-	eTrustedAdvisorCategorySpecificSummary_costOptimizing               smithy.SchemaExtensions
-	eTrustedAdvisorCheckDescription                                     smithy.SchemaExtensions
-	eTrustedAdvisorCheckDescription_id                                  smithy.SchemaExtensions
-	eTrustedAdvisorCheckDescription_name                                smithy.SchemaExtensions
-	eTrustedAdvisorCheckDescription_description                         smithy.SchemaExtensions
-	eTrustedAdvisorCheckDescription_category                            smithy.SchemaExtensions
-	eTrustedAdvisorCheckDescription_metadata                            smithy.SchemaExtensions
-	e_TrustedAdvisorCheckList                                           smithy.SchemaExtensions
-	e_TrustedAdvisorCheckList_member                                    smithy.SchemaExtensions
-	eTrustedAdvisorCheckRefreshStatus                                   smithy.SchemaExtensions
-	eTrustedAdvisorCheckRefreshStatus_checkId                           smithy.SchemaExtensions
-	eTrustedAdvisorCheckRefreshStatus_status                            smithy.SchemaExtensions
-	eTrustedAdvisorCheckRefreshStatus_millisUntilNextRefreshable        smithy.SchemaExtensions
-	e_TrustedAdvisorCheckRefreshStatusList                              smithy.SchemaExtensions
-	e_TrustedAdvisorCheckRefreshStatusList_member                       smithy.SchemaExtensions
-	eTrustedAdvisorCheckResult                                          smithy.SchemaExtensions
-	eTrustedAdvisorCheckResult_checkId                                  smithy.SchemaExtensions
-	eTrustedAdvisorCheckResult_timestamp                                smithy.SchemaExtensions
-	eTrustedAdvisorCheckResult_status                                   smithy.SchemaExtensions
-	eTrustedAdvisorCheckResult_resourcesSummary                         smithy.SchemaExtensions
-	eTrustedAdvisorCheckResult_categorySpecificSummary                  smithy.SchemaExtensions
-	eTrustedAdvisorCheckResult_flaggedResources                         smithy.SchemaExtensions
-	eTrustedAdvisorCheckSummary                                         smithy.SchemaExtensions
-	eTrustedAdvisorCheckSummary_checkId                                 smithy.SchemaExtensions
-	eTrustedAdvisorCheckSummary_timestamp                               smithy.SchemaExtensions
-	eTrustedAdvisorCheckSummary_status                                  smithy.SchemaExtensions
-	eTrustedAdvisorCheckSummary_hasFlaggedResources                     smithy.SchemaExtensions
-	eTrustedAdvisorCheckSummary_resourcesSummary                        smithy.SchemaExtensions
-	eTrustedAdvisorCheckSummary_categorySpecificSummary                 smithy.SchemaExtensions
-	e_TrustedAdvisorCheckSummaryList                                    smithy.SchemaExtensions
-	e_TrustedAdvisorCheckSummaryList_member                             smithy.SchemaExtensions
-	eTrustedAdvisorCostOptimizingSummary                                smithy.SchemaExtensions
-	eTrustedAdvisorCostOptimizingSummary_estimatedMonthlySavings        smithy.SchemaExtensions
-	eTrustedAdvisorCostOptimizingSummary_estimatedPercentMonthlySavings smithy.SchemaExtensions
-	eTrustedAdvisorResourceDetail                                       smithy.SchemaExtensions
-	eTrustedAdvisorResourceDetail_status                                smithy.SchemaExtensions
-	eTrustedAdvisorResourceDetail_region                                smithy.SchemaExtensions
-	eTrustedAdvisorResourceDetail_resourceId                            smithy.SchemaExtensions
-	eTrustedAdvisorResourceDetail_isSuppressed                          smithy.SchemaExtensions
-	eTrustedAdvisorResourceDetail_metadata                              smithy.SchemaExtensions
-	e_TrustedAdvisorResourceDetailList                                  smithy.SchemaExtensions
-	e_TrustedAdvisorResourceDetailList_member                           smithy.SchemaExtensions
-	eTrustedAdvisorResourcesSummary                                     smithy.SchemaExtensions
-	eTrustedAdvisorResourcesSummary_resourcesProcessed                  smithy.SchemaExtensions
-	eTrustedAdvisorResourcesSummary_resourcesFlagged                    smithy.SchemaExtensions
-	eTrustedAdvisorResourcesSummary_resourcesIgnored                    smithy.SchemaExtensions
-	eTrustedAdvisorResourcesSummary_resourcesSuppressed                 smithy.SchemaExtensions
-	e_Type                                                              smithy.SchemaExtensions
-	e_UploadId                                                          smithy.SchemaExtensions
-	eUploadIdNotFound                                                   smithy.SchemaExtensions
-	eUploadIdNotFound_message                                           smithy.SchemaExtensions
-	e_UploadIds                                                         smithy.SchemaExtensions
-	e_UploadIds_member                                                  smithy.SchemaExtensions
-	eUploadProgress                                                     smithy.SchemaExtensions
-	eUploadProgress_totalParts                                          smithy.SchemaExtensions
-	eUploadProgress_completedPartsCount                                 smithy.SchemaExtensions
-	eUploadRange                                                        smithy.SchemaExtensions
-	eUploadRange_startIndex                                             smithy.SchemaExtensions
-	eUploadRange_endIndex                                               smithy.SchemaExtensions
-	eUploadStatus                                                       smithy.SchemaExtensions
-	eUploadStatus_ATTACHMENT_READY                                      smithy.SchemaExtensions
-	eUploadStatus_ATTACHMENT_NOT_READY                                  smithy.SchemaExtensions
-	eUploadStatus_FAILED                                                smithy.SchemaExtensions
-	eUploadUrl                                                          smithy.SchemaExtensions
-	eUploadUrl_url                                                      smithy.SchemaExtensions
-	eUploadUrl_partIndex                                                smithy.SchemaExtensions
-	eUploadUrl_expiryDate                                               smithy.SchemaExtensions
-	e_UploadUrlList                                                     smithy.SchemaExtensions
-	e_UploadUrlList_member                                              smithy.SchemaExtensions
-	e_ValidatedCategoryCode                                             smithy.SchemaExtensions
-	e_ValidatedCommunicationBody                                        smithy.SchemaExtensions
-	e_ValidatedDateTime                                                 smithy.SchemaExtensions
-	e_ValidatedIssueTypeString                                          smithy.SchemaExtensions
-	e_ValidatedLanguageAvailability                                     smithy.SchemaExtensions
-	e_ValidatedServiceCode                                              smithy.SchemaExtensions
-	eAddAttachmentsToSetRequest                                         smithy.SchemaExtensions
-	eAddAttachmentsToSetRequest_attachmentSetId                         smithy.SchemaExtensions
-	eAddAttachmentsToSetRequest_attachments                             smithy.SchemaExtensions
-	eAddAttachmentsToSetRequest_dryRun                                  smithy.SchemaExtensions
-	eAddAttachmentsToSetResponse                                        smithy.SchemaExtensions
-	eAddAttachmentsToSetResponse_attachmentSetId                        smithy.SchemaExtensions
-	eAddAttachmentsToSetResponse_expiryTime                             smithy.SchemaExtensions
-	eAddCommunicationToCaseRequest                                      smithy.SchemaExtensions
-	eAddCommunicationToCaseRequest_caseId                               smithy.SchemaExtensions
-	eAddCommunicationToCaseRequest_communicationBody                    smithy.SchemaExtensions
-	eAddCommunicationToCaseRequest_ccEmailAddresses                     smithy.SchemaExtensions
-	eAddCommunicationToCaseRequest_attachmentSetId                      smithy.SchemaExtensions
-	eAddCommunicationToCaseRequest_uploadIds                            smithy.SchemaExtensions
-	eAddCommunicationToCaseRequest_dryRun                               smithy.SchemaExtensions
-	eAddCommunicationToCaseResponse                                     smithy.SchemaExtensions
-	eAddCommunicationToCaseResponse_result                              smithy.SchemaExtensions
-	eCompleteAttachmentUploadRequest                                    smithy.SchemaExtensions
-	eCompleteAttachmentUploadRequest_uploadId                           smithy.SchemaExtensions
-	eCompleteAttachmentUploadRequest_completedUploads                   smithy.SchemaExtensions
-	eCompleteAttachmentUploadRequest_dryRun                             smithy.SchemaExtensions
-	eCompleteAttachmentUploadResponse                                   smithy.SchemaExtensions
-	eCompleteAttachmentUploadResponse_uploadStatus                      smithy.SchemaExtensions
-	eCreateCaseRequest                                                  smithy.SchemaExtensions
-	eCreateCaseRequest_subject                                          smithy.SchemaExtensions
-	eCreateCaseRequest_serviceCode                                      smithy.SchemaExtensions
-	eCreateCaseRequest_severityCode                                     smithy.SchemaExtensions
-	eCreateCaseRequest_categoryCode                                     smithy.SchemaExtensions
-	eCreateCaseRequest_communicationBody                                smithy.SchemaExtensions
-	eCreateCaseRequest_ccEmailAddresses                                 smithy.SchemaExtensions
-	eCreateCaseRequest_language                                         smithy.SchemaExtensions
-	eCreateCaseRequest_issueType                                        smithy.SchemaExtensions
-	eCreateCaseRequest_attachmentSetId                                  smithy.SchemaExtensions
-	eCreateCaseRequest_uploadIds                                        smithy.SchemaExtensions
-	eCreateCaseRequest_dryRun                                           smithy.SchemaExtensions
-	eCreateCaseResponse                                                 smithy.SchemaExtensions
-	eCreateCaseResponse_caseId                                          smithy.SchemaExtensions
-	eDescribeAttachmentRequest                                          smithy.SchemaExtensions
-	eDescribeAttachmentRequest_attachmentId                             smithy.SchemaExtensions
-	eDescribeAttachmentRequest_dryRun                                   smithy.SchemaExtensions
-	eDescribeAttachmentResponse                                         smithy.SchemaExtensions
-	eDescribeAttachmentResponse_attachment                              smithy.SchemaExtensions
-	eDescribeAttachmentUploadStatusRequest                              smithy.SchemaExtensions
-	eDescribeAttachmentUploadStatusRequest_uploadId                     smithy.SchemaExtensions
-	eDescribeAttachmentUploadStatusRequest_dryRun                       smithy.SchemaExtensions
-	eDescribeAttachmentUploadStatusResponse                             smithy.SchemaExtensions
-	eDescribeAttachmentUploadStatusResponse_uploadStatus                smithy.SchemaExtensions
-	eDescribeAttachmentUploadStatusResponse_fileName                    smithy.SchemaExtensions
-	eDescribeAttachmentUploadStatusResponse_uploadProgress              smithy.SchemaExtensions
-	eDescribeCasesRequest                                               smithy.SchemaExtensions
-	eDescribeCasesRequest_caseIdList                                    smithy.SchemaExtensions
-	eDescribeCasesRequest_displayId                                     smithy.SchemaExtensions
-	eDescribeCasesRequest_afterTime                                     smithy.SchemaExtensions
-	eDescribeCasesRequest_beforeTime                                    smithy.SchemaExtensions
-	eDescribeCasesRequest_includeResolvedCases                          smithy.SchemaExtensions
-	eDescribeCasesRequest_nextToken                                     smithy.SchemaExtensions
-	eDescribeCasesRequest_maxResults                                    smithy.SchemaExtensions
-	eDescribeCasesRequest_language                                      smithy.SchemaExtensions
-	eDescribeCasesRequest_includeCommunications                         smithy.SchemaExtensions
-	eDescribeCasesRequest_dryRun                                        smithy.SchemaExtensions
-	eDescribeCasesResponse                                              smithy.SchemaExtensions
-	eDescribeCasesResponse_cases                                        smithy.SchemaExtensions
-	eDescribeCasesResponse_nextToken                                    smithy.SchemaExtensions
-	eDescribeCommunicationsRequest                                      smithy.SchemaExtensions
-	eDescribeCommunicationsRequest_caseId                               smithy.SchemaExtensions
-	eDescribeCommunicationsRequest_beforeTime                           smithy.SchemaExtensions
-	eDescribeCommunicationsRequest_afterTime                            smithy.SchemaExtensions
-	eDescribeCommunicationsRequest_nextToken                            smithy.SchemaExtensions
-	eDescribeCommunicationsRequest_maxResults                           smithy.SchemaExtensions
-	eDescribeCommunicationsRequest_dryRun                               smithy.SchemaExtensions
-	eDescribeCommunicationsResponse                                     smithy.SchemaExtensions
-	eDescribeCommunicationsResponse_communications                      smithy.SchemaExtensions
-	eDescribeCommunicationsResponse_nextToken                           smithy.SchemaExtensions
-	eDescribeCreateCaseOptionsRequest                                   smithy.SchemaExtensions
-	eDescribeCreateCaseOptionsRequest_issueType                         smithy.SchemaExtensions
-	eDescribeCreateCaseOptionsRequest_serviceCode                       smithy.SchemaExtensions
-	eDescribeCreateCaseOptionsRequest_language                          smithy.SchemaExtensions
-	eDescribeCreateCaseOptionsRequest_categoryCode                      smithy.SchemaExtensions
-	eDescribeCreateCaseOptionsRequest_dryRun                            smithy.SchemaExtensions
-	eDescribeCreateCaseOptionsResponse                                  smithy.SchemaExtensions
-	eDescribeCreateCaseOptionsResponse_languageAvailability             smithy.SchemaExtensions
-	eDescribeCreateCaseOptionsResponse_communicationTypes               smithy.SchemaExtensions
-	eDescribeServicesRequest                                            smithy.SchemaExtensions
-	eDescribeServicesRequest_serviceCodeList                            smithy.SchemaExtensions
-	eDescribeServicesRequest_language                                   smithy.SchemaExtensions
-	eDescribeServicesRequest_dryRun                                     smithy.SchemaExtensions
-	eDescribeServicesResponse                                           smithy.SchemaExtensions
-	eDescribeServicesResponse_services                                  smithy.SchemaExtensions
-	eDescribeSeverityLevelsRequest                                      smithy.SchemaExtensions
-	eDescribeSeverityLevelsRequest_language                             smithy.SchemaExtensions
-	eDescribeSeverityLevelsRequest_dryRun                               smithy.SchemaExtensions
-	eDescribeSeverityLevelsResponse                                     smithy.SchemaExtensions
-	eDescribeSeverityLevelsResponse_severityLevels                      smithy.SchemaExtensions
-	eDescribeSupportedLanguagesRequest                                  smithy.SchemaExtensions
-	eDescribeSupportedLanguagesRequest_issueType                        smithy.SchemaExtensions
-	eDescribeSupportedLanguagesRequest_serviceCode                      smithy.SchemaExtensions
-	eDescribeSupportedLanguagesRequest_categoryCode                     smithy.SchemaExtensions
-	eDescribeSupportedLanguagesRequest_dryRun                           smithy.SchemaExtensions
-	eDescribeSupportedLanguagesResponse                                 smithy.SchemaExtensions
-	eDescribeSupportedLanguagesResponse_supportedLanguages              smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckRefreshStatusesRequest                  smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckRefreshStatusesRequest_checkIds         smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckRefreshStatusesResponse                 smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckRefreshStatusesResponse_statuses        smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckResultRequest                           smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckResultRequest_checkId                   smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckResultRequest_language                  smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckResultResponse                          smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckResultResponse_result                   smithy.SchemaExtensions
-	eDescribeTrustedAdvisorChecksRequest                                smithy.SchemaExtensions
-	eDescribeTrustedAdvisorChecksRequest_language                       smithy.SchemaExtensions
-	eDescribeTrustedAdvisorChecksResponse                               smithy.SchemaExtensions
-	eDescribeTrustedAdvisorChecksResponse_checks                        smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckSummariesRequest                        smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckSummariesRequest_checkIds               smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckSummariesResponse                       smithy.SchemaExtensions
-	eDescribeTrustedAdvisorCheckSummariesResponse_summaries             smithy.SchemaExtensions
-	eGetAttachmentDownloadLinkRequest                                   smithy.SchemaExtensions
-	eGetAttachmentDownloadLinkRequest_attachmentId                      smithy.SchemaExtensions
-	eGetAttachmentDownloadLinkRequest_dryRun                            smithy.SchemaExtensions
-	eGetAttachmentDownloadLinkResponse                                  smithy.SchemaExtensions
-	eGetAttachmentDownloadLinkResponse_fileName                         smithy.SchemaExtensions
-	eGetAttachmentDownloadLinkResponse_downloadUrl                      smithy.SchemaExtensions
-	eGetAttachmentUploadLinksRequest                                    smithy.SchemaExtensions
-	eGetAttachmentUploadLinksRequest_fileName                           smithy.SchemaExtensions
-	eGetAttachmentUploadLinksRequest_fileSizeBytes                      smithy.SchemaExtensions
-	eGetAttachmentUploadLinksRequest_uploadId                           smithy.SchemaExtensions
-	eGetAttachmentUploadLinksRequest_uploadRange                        smithy.SchemaExtensions
-	eGetAttachmentUploadLinksRequest_dryRun                             smithy.SchemaExtensions
-	eGetAttachmentUploadLinksResponse                                   smithy.SchemaExtensions
-	eGetAttachmentUploadLinksResponse_uploadId                          smithy.SchemaExtensions
-	eGetAttachmentUploadLinksResponse_partSizeBytes                     smithy.SchemaExtensions
-	eGetAttachmentUploadLinksResponse_totalParts                        smithy.SchemaExtensions
-	eGetAttachmentUploadLinksResponse_nextIndex                         smithy.SchemaExtensions
-	eGetAttachmentUploadLinksResponse_uploadUrls                        smithy.SchemaExtensions
-	eRefreshTrustedAdvisorCheckRequest                                  smithy.SchemaExtensions
-	eRefreshTrustedAdvisorCheckRequest_checkId                          smithy.SchemaExtensions
-	eRefreshTrustedAdvisorCheckResponse                                 smithy.SchemaExtensions
-	eRefreshTrustedAdvisorCheckResponse_status                          smithy.SchemaExtensions
-	eResolveCaseRequest                                                 smithy.SchemaExtensions
-	eResolveCaseRequest_caseId                                          smithy.SchemaExtensions
-	eResolveCaseRequest_dryRun                                          smithy.SchemaExtensions
-	eResolveCaseResponse                                                smithy.SchemaExtensions
-	eResolveCaseResponse_initialCaseStatus                              smithy.SchemaExtensions
-	eResolveCaseResponse_finalCaseStatus                                smithy.SchemaExtensions
+const ns = "com.amazonaws.support"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iAddAttachmentsToSet                                = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AddAttachmentsToSet"}
-	iAddCommunicationToCase                             = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AddCommunicationToCase"}
-	iCompleteAttachmentUpload                           = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CompleteAttachmentUpload"}
-	iCreateCase                                         = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CreateCase"}
-	iDescribeAttachment                                 = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeAttachment"}
-	iDescribeAttachmentUploadStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeAttachmentUploadStatus"}
-	iDescribeCases                                      = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeCases"}
-	iDescribeCommunications                             = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeCommunications"}
-	iDescribeCreateCaseOptions                          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeCreateCaseOptions"}
-	iDescribeServices                                   = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeServices"}
-	iDescribeSeverityLevels                             = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeSeverityLevels"}
-	iDescribeSupportedLanguages                         = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeSupportedLanguages"}
-	iDescribeTrustedAdvisorCheckRefreshStatuses         = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeTrustedAdvisorCheckRefreshStatuses"}
-	iDescribeTrustedAdvisorCheckResult                  = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeTrustedAdvisorCheckResult"}
-	iDescribeTrustedAdvisorChecks                       = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeTrustedAdvisorChecks"}
-	iDescribeTrustedAdvisorCheckSummaries               = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeTrustedAdvisorCheckSummaries"}
-	iGetAttachmentDownloadLink                          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "GetAttachmentDownloadLink"}
-	iGetAttachmentUploadLinks                           = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "GetAttachmentUploadLinks"}
-	iRefreshTrustedAdvisorCheck                         = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "RefreshTrustedAdvisorCheck"}
-	iResolveCase                                        = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ResolveCase"}
-	i_AWSSupport_20130415                               = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AWSSupport_20130415"}
-	i_AfterTime                                         = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AfterTime"}
-	iAttachment                                         = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Attachment"}
-	iAttachmentDetails                                  = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AttachmentDetails"}
-	i_AttachmentId                                      = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AttachmentId"}
-	iAttachmentIdNotFound                               = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AttachmentIdNotFound"}
-	iAttachmentLimitExceeded                            = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AttachmentLimitExceeded"}
-	i_Attachments                                       = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Attachments"}
-	i_AttachmentSet                                     = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AttachmentSet"}
-	iAttachmentSetExpired                               = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AttachmentSetExpired"}
-	i_AttachmentSetId                                   = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AttachmentSetId"}
-	iAttachmentSetIdNotFound                            = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AttachmentSetIdNotFound"}
-	iAttachmentSetSizeLimitExceeded                     = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AttachmentSetSizeLimitExceeded"}
-	i_AvailabilityErrorMessage                          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AvailabilityErrorMessage"}
-	i_BeforeTime                                        = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "BeforeTime"}
-	i_Boolean                                           = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Boolean"}
-	iCaseCreationLimitExceeded                          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CaseCreationLimitExceeded"}
-	iCaseDetails                                        = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CaseDetails"}
-	i_CaseId                                            = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CaseId"}
-	i_CaseIdList                                        = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CaseIdList"}
-	iCaseIdNotFound                                     = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CaseIdNotFound"}
-	i_CaseList                                          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CaseList"}
-	i_CaseStatus                                        = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CaseStatus"}
-	iCategory                                           = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Category"}
-	i_CategoryCode                                      = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CategoryCode"}
-	i_CategoryList                                      = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CategoryList"}
-	i_CategoryName                                      = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CategoryName"}
-	i_CcEmailAddress                                    = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CcEmailAddress"}
-	i_CcEmailAddressList                                = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CcEmailAddressList"}
-	i_Code                                              = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Code"}
-	iCommunication                                      = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Communication"}
-	i_CommunicationBody                                 = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CommunicationBody"}
-	i_CommunicationList                                 = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CommunicationList"}
-	iCommunicationTypeOptions                           = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CommunicationTypeOptions"}
-	i_CommunicationTypeOptionsList                      = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CommunicationTypeOptionsList"}
-	iCompletedUpload                                    = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CompletedUpload"}
-	i_CompletedUploadList                               = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CompletedUploadList"}
-	i_CoralAvailabilityThrottledResource                = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CoralAvailabilityThrottledResource"}
-	i_CoralAvailabilityThrottlingReason                 = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CoralAvailabilityThrottlingReason"}
-	i_Data                                              = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Data"}
-	iDateInterval                                       = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DateInterval"}
-	i_DatesWithoutSupportList                           = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DatesWithoutSupportList"}
-	iDescribeAttachmentLimitExceeded                    = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeAttachmentLimitExceeded"}
-	i_Display                                           = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Display"}
-	i_DisplayId                                         = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DisplayId"}
-	i_Double                                            = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Double"}
-	iDownloadUrl                                        = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DownloadUrl"}
-	iDryRunOperationException                           = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DryRunOperationException"}
-	i_EndIndex                                          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "EndIndex"}
-	i_EndTime                                           = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "EndTime"}
-	i_ErrorMessage                                      = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ErrorMessage"}
-	i_ETag                                              = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ETag"}
-	i_ExpiryTime                                        = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ExpiryTime"}
-	i_FieldIntegerValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "FieldIntegerValue"}
-	i_FileName                                          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "FileName"}
-	i_FileSize                                          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "FileSize"}
-	i_HttpsUrl                                          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "HttpsUrl"}
-	i_IncludeCommunications                             = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "IncludeCommunications"}
-	i_IncludeResolvedCases                              = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "IncludeResolvedCases"}
-	i_Integer                                           = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Integer"}
-	iInternalServerError                                = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "InternalServerError"}
-	i_IssueType                                         = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "IssueType"}
-	i_Language                                          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Language"}
-	i_Long                                              = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Long"}
-	i_MaxResults                                        = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "MaxResults"}
-	i_NextToken                                         = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "NextToken"}
-	i_NullableBooleanType                               = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "NullableBooleanType"}
-	i_PartSizeBytes                                     = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "PartSizeBytes"}
-	iRecentCaseCommunications                           = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "RecentCaseCommunications"}
-	i_Result                                            = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Result"}
-	iService                                            = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Service"}
-	i_ServiceCode                                       = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ServiceCode"}
-	i_ServiceCode2                                      = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ServiceCode2"}
-	i_ServiceCodeList                                   = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ServiceCodeList"}
-	i_ServiceList                                       = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ServiceList"}
-	i_ServiceName                                       = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ServiceName"}
-	i_SeverityCode                                      = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "SeverityCode"}
-	iSeverityLevel                                      = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "SeverityLevel"}
-	i_SeverityLevelCode                                 = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "SeverityLevelCode"}
-	i_SeverityLevelName                                 = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "SeverityLevelName"}
-	i_SeverityLevelsList                                = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "SeverityLevelsList"}
-	i_StartIndex                                        = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "StartIndex"}
-	i_StartTime                                         = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "StartTime"}
-	i_Status                                            = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Status"}
-	i_String                                            = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "String"}
-	i_StringList                                        = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "StringList"}
-	i_Subject                                           = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Subject"}
-	i_SubmittedBy                                       = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "SubmittedBy"}
-	iSupportedHour                                      = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "SupportedHour"}
-	i_SupportedHoursList                                = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "SupportedHoursList"}
-	iSupportedLanguage                                  = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "SupportedLanguage"}
-	i_SupportedLanguagesList                            = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "SupportedLanguagesList"}
-	iThrottlingException                                = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ThrottlingException"}
-	iThrottlingReason                                   = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ThrottlingReason"}
-	i_ThrottlingReasonList                              = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ThrottlingReasonList"}
-	i_TimeCreated                                       = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "TimeCreated"}
-	iTrustedAdvisorCategorySpecificSummary              = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "TrustedAdvisorCategorySpecificSummary"}
-	iTrustedAdvisorCheckDescription                     = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "TrustedAdvisorCheckDescription"}
-	i_TrustedAdvisorCheckList                           = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "TrustedAdvisorCheckList"}
-	iTrustedAdvisorCheckRefreshStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "TrustedAdvisorCheckRefreshStatus"}
-	i_TrustedAdvisorCheckRefreshStatusList              = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "TrustedAdvisorCheckRefreshStatusList"}
-	iTrustedAdvisorCheckResult                          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "TrustedAdvisorCheckResult"}
-	iTrustedAdvisorCheckSummary                         = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "TrustedAdvisorCheckSummary"}
-	i_TrustedAdvisorCheckSummaryList                    = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "TrustedAdvisorCheckSummaryList"}
-	iTrustedAdvisorCostOptimizingSummary                = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "TrustedAdvisorCostOptimizingSummary"}
-	iTrustedAdvisorResourceDetail                       = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "TrustedAdvisorResourceDetail"}
-	i_TrustedAdvisorResourceDetailList                  = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "TrustedAdvisorResourceDetailList"}
-	iTrustedAdvisorResourcesSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "TrustedAdvisorResourcesSummary"}
-	i_Type                                              = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "Type"}
-	i_UploadId                                          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "UploadId"}
-	iUploadIdNotFound                                   = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "UploadIdNotFound"}
-	i_UploadIds                                         = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "UploadIds"}
-	iUploadProgress                                     = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "UploadProgress"}
-	iUploadRange                                        = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "UploadRange"}
-	iUploadStatus                                       = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "UploadStatus"}
-	iUploadUrl                                          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "UploadUrl"}
-	i_UploadUrlList                                     = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "UploadUrlList"}
-	i_ValidatedCategoryCode                             = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ValidatedCategoryCode"}
-	i_ValidatedCommunicationBody                        = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ValidatedCommunicationBody"}
-	i_ValidatedDateTime                                 = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ValidatedDateTime"}
-	i_ValidatedIssueTypeString                          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ValidatedIssueTypeString"}
-	i_ValidatedLanguageAvailability                     = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ValidatedLanguageAvailability"}
-	i_ValidatedServiceCode                              = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ValidatedServiceCode"}
-	iAddAttachmentsToSetRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AddAttachmentsToSetRequest"}
-	iAddAttachmentsToSetResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AddAttachmentsToSetResponse"}
-	iAddCommunicationToCaseRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AddCommunicationToCaseRequest"}
-	iAddCommunicationToCaseResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "AddCommunicationToCaseResponse"}
-	iCompleteAttachmentUploadRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CompleteAttachmentUploadRequest"}
-	iCompleteAttachmentUploadResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CompleteAttachmentUploadResponse"}
-	iCreateCaseRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CreateCaseRequest"}
-	iCreateCaseResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "CreateCaseResponse"}
-	iDescribeAttachmentRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeAttachmentRequest"}
-	iDescribeAttachmentResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeAttachmentResponse"}
-	iDescribeAttachmentUploadStatusRequest              = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeAttachmentUploadStatusRequest"}
-	iDescribeAttachmentUploadStatusResponse             = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeAttachmentUploadStatusResponse"}
-	iDescribeCasesRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeCasesRequest"}
-	iDescribeCasesResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeCasesResponse"}
-	iDescribeCommunicationsRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeCommunicationsRequest"}
-	iDescribeCommunicationsResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeCommunicationsResponse"}
-	iDescribeCreateCaseOptionsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeCreateCaseOptionsRequest"}
-	iDescribeCreateCaseOptionsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeCreateCaseOptionsResponse"}
-	iDescribeServicesRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeServicesRequest"}
-	iDescribeServicesResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeServicesResponse"}
-	iDescribeSeverityLevelsRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeSeverityLevelsRequest"}
-	iDescribeSeverityLevelsResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeSeverityLevelsResponse"}
-	iDescribeSupportedLanguagesRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeSupportedLanguagesRequest"}
-	iDescribeSupportedLanguagesResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeSupportedLanguagesResponse"}
-	iDescribeTrustedAdvisorCheckRefreshStatusesRequest  = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeTrustedAdvisorCheckRefreshStatusesRequest"}
-	iDescribeTrustedAdvisorCheckRefreshStatusesResponse = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeTrustedAdvisorCheckRefreshStatusesResponse"}
-	iDescribeTrustedAdvisorCheckResultRequest           = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeTrustedAdvisorCheckResultRequest"}
-	iDescribeTrustedAdvisorCheckResultResponse          = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeTrustedAdvisorCheckResultResponse"}
-	iDescribeTrustedAdvisorChecksRequest                = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeTrustedAdvisorChecksRequest"}
-	iDescribeTrustedAdvisorChecksResponse               = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeTrustedAdvisorChecksResponse"}
-	iDescribeTrustedAdvisorCheckSummariesRequest        = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeTrustedAdvisorCheckSummariesRequest"}
-	iDescribeTrustedAdvisorCheckSummariesResponse       = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "DescribeTrustedAdvisorCheckSummariesResponse"}
-	iGetAttachmentDownloadLinkRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "GetAttachmentDownloadLinkRequest"}
-	iGetAttachmentDownloadLinkResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "GetAttachmentDownloadLinkResponse"}
-	iGetAttachmentUploadLinksRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "GetAttachmentUploadLinksRequest"}
-	iGetAttachmentUploadLinksResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "GetAttachmentUploadLinksResponse"}
-	iRefreshTrustedAdvisorCheckRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "RefreshTrustedAdvisorCheckRequest"}
-	iRefreshTrustedAdvisorCheckResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "RefreshTrustedAdvisorCheckResponse"}
-	iResolveCaseRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ResolveCaseRequest"}
-	iResolveCaseResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.support", Name: "ResolveCaseResponse"}
-	pUnit                                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://support.amazonaws.com/doc/2013-04-15/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Throttling",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eTYVN,
+	e0o65,
+	eib0r,
+	ep4ld,
+	e5xy6,
+	ePKuP,
+	ecAua,
+	eh46G,
+	eIeOk,
+	eljN0,
+	eWSDK,
+	eonwR,
+	eCzIC,
+	eNC0t,
+	e9bLX,
+	ecJ6f,
+	egNjS,
+	eH9YE,
+	e0gx8,
+	e3CWV,
+	eoQte,
+	eySM2,
+	eZZRW, emlJV, ejAYg,
+	e2MvP, eL7lD, e4740,
+	eFeiY,
+	ep0UQ, e4EsA,
+	eH80M, eK6PH,
+	eUkqy, eKZOl,
+	ef7fI, eJZ5Z,
+	eAzWz, eS9uV,
+	etMar,
+	eRChA, e9aFR,
+	eaQet, e1GMJ,
+	eZ3Kc,
+	eVwkH,
+	eQ92R,
+	eYcQ0, evPXb,
+	eFMS0, ehgSD, ey0h9, ew0ni, e7LB6, eKLZE, eUR9N, eWCII, eU7oV, e6PAL, ed3IA, e72ng, ehvNN,
+	et89U,
+	etERA, eWbtp,
+	eAa1w, eDSd3,
+	e7lxv, e9ea7,
+	ePpp1,
+	eqIEM, ez8y1, egVza,
+	e8c7i,
+	eP3bt, eLT8J,
+	e4d8M,
+	eBv8t,
+	etdd6, emSJ9,
+	e77U8,
+	eLWVg, essCu, eRZXN, erZew, eX06v, eqMgs, eDSR0,
+	emSL4,
+	emdZW, emXi7,
+	eHkKj, eQ7BD, etCen, eMPMc,
+	e2rzh, erlwT,
+	e1WZV, edzxX, eI1R2,
+	eXWYF, euwVz,
+	efGnq,
+	eOl3o,
+	eo5sx,
+	ewrGb, eoEnI, ep97d,
+	eyFN9, evaom,
+	eGPUT, euk1X,
+	etlCT,
+	eNBNq,
+	ey7ad,
+	e23cS, ezmnr, eavCF,
+	eyjoR, enj2s,
+	e1vXs,
+	eq966,
+	euPT3,
+	e5YMn,
+	eG8nU,
+	ePcGp,
+	eSqm9,
+	eyWAY,
+	eMwjM,
+	eQxC9,
+	etvP7,
+	eaffA,
+	ez2Rg, e0HNz,
+	ecf6K,
+	eOhOB,
+	ehAv0,
+	eXYwW,
+	eEW8R,
+	eSaVs,
+	eNqwC,
+	eWq1K, eOqTh, eMb3Q,
+	eAKSr,
+	eiqQT, ebiiW, ewFFe, e7Z0a,
+	eVWJv,
+	egRQx,
+	eodJ0, eYtVN,
+	e8Byh, eWS9x,
+	enNyI,
+	eIjOq,
+	eiIJ2, eCldH, e7KKx,
+	eWNAj,
+	ecMRK,
+	e0Kyo, eBYwF,
+	eSQ78,
+	eGYCb,
+	eMUhg,
+	eLdlk,
+	e8AwC, eC1Gl,
+	e4NBK,
+	e97ID,
+	e3RoK, eDn8d, eZqz1,
+	eCxvS, emBZf,
+	eZVQJ, ebgcz, eYxnd, e4dzj,
+	eBbZU, eEn52,
+	eOkKV, eJb8b, eHv7m,
+	esUTj, eRXJZ, ehG5J,
+	eKokf, e2lYN,
+	eQ8qJ,
+	erQhR, eHXue,
+	eMB6i, eSZE2, eglGm, eETqR, eae6Z, eo9Wh,
+	eNa6S, eG5Ku,
+	etQsf, etI16, eFtcj, eYWpS,
+	e7cmU, eN6vO,
+	eatyb, efTQK, eWExL, evlOT, ekRWK, ewaTk, eckct,
+	eUjqo, eO1no, eQPsZ, eMNa5, e1VKf, eyDQ3, esEZ9,
+	eT42r, eT0Z2,
+	e8eVy, en0WG, ef6LT,
+	eTXZT, ego41, esNrf, eQvCO, ere2j, eQuV3,
+	eoxTw, ejDND,
+	eGrDC, e7nzt, eq7oC, e1pjJ, eUuZa,
+	exmMB,
+	eFeO2,
+	eL3S8, eQD1z,
+	eB6rQ, eZMaj,
+	edj5e, edGpC, e5HZy,
+	e51jZ, eTqUh, eNWxT,
+	eyrEd, eG2Ba, exwdp, eahrl,
+	eCsin, eL2oj, eQINc, ectWD,
+	e4Zzv, ey8Uo,
+	eiAD7,
+	eUKjB,
+	et6cJ,
+	eumdc,
+	eZsRY,
+	emH49,
+	eMyOb, eqP4l, eR6PB, e94hq,
+	ee8So, eWQ6R, erdBF,
+	e8YYP, eSZda, eIHmx, edeKB, erIXV, eDWgD, eMM4X,
+	eem1N, eqRec,
+	eMQj9, e6U9o, ek6Hh, eWeqs,
+	eCV52, eCzj6,
+	eq32Z, e7952, eQ3kE, eUkV3, eXsxL, ecthl, e0MQT, e9Aef, epa3R, eQXr5, e1ukx, e8QOL,
+	ebkv7, e7Aqc,
+	eJtYX, eM4DQ, eEFXy,
+	e3591, epCbr,
+	enEPi, eYase, ewObP,
+	exzz8, eNSwe, eMeVg, ebhHO,
+	e0P6D, ej93Y, efRNA, e7VH0, e8tEG, eAXBo, euHXf, e4Ue7, eF6Mf, ekrIf, eRWCA,
+	eWQsJ, eciFg, ehBVP,
+	eHZRD, eZLTU, emBcm, eyFqb, ebklK, erS6R, e6JJr,
+	e0eQO, eTPY0, ekon0,
+	eu9aW, e8Ddr, ekTcE, eECJs, ekfx1, ewejj,
+	ehspk, e8eCi, e1ZN0,
+	ecdq1, ePUAw, e7Ykm, eYNYS,
+	e7mBg, eIdtb,
+	eoITP, eb5tS, eygjT,
+	eZxcd, ek30C,
+	e2CuS, esOJO, eZ2OC, elRhk, eXgss,
+	efE35, e1RUU,
+	eAUUm, eJe0e,
+	eyIa4, eDr0Z,
+	eAnxt, eHv9V, eEKYq,
+	e427X, enTnV,
+	ecgay, eoEHO,
+	eJjeb, ew6t3,
+	eTOGR, eU2J6,
+	eVzAi, eoRsI,
+	eus6x, e44SE, eGHjx,
+	eHT4G, eBx7Z, e3yig,
+	eOezY, eQhFf, e4MN4, ekAbX, e6NfU, eBAWO,
+	en8YZ, e5Hna, ejYzZ, eVxeM, eAGpU, et4ar,
+	ez47q, elIYA,
+	eg4ei, ejx8O,
+	eFkcI, eDwRg, ejKEY,
+	e50oN, egT0c, eKthO smithy.SchemaExtensions
+
+var iTYVN = n("AddAttachmentsToSet")
+var i0o65 = n("AddCommunicationToCase")
+var iib0r = n("CompleteAttachmentUpload")
+var ip4ld = n("CreateCase")
+var i5xy6 = n("DescribeAttachment")
+var iPKuP = n("DescribeAttachmentUploadStatus")
+var icAua = n("DescribeCases")
+var ih46G = n("DescribeCommunications")
+var iIeOk = n("DescribeCreateCaseOptions")
+var iljN0 = n("DescribeServices")
+var iWSDK = n("DescribeSeverityLevels")
+var ionwR = n("DescribeSupportedLanguages")
+var iCzIC = n("DescribeTrustedAdvisorCheckRefreshStatuses")
+var iNC0t = n("DescribeTrustedAdvisorCheckResult")
+var i9bLX = n("DescribeTrustedAdvisorChecks")
+var icJ6f = n("DescribeTrustedAdvisorCheckSummaries")
+var igNjS = n("GetAttachmentDownloadLink")
+var iH9YE = n("GetAttachmentUploadLinks")
+var i0gx8 = n("RefreshTrustedAdvisorCheck")
+var i3CWV = n("ResolveCase")
+var ioQte = n("AWSSupport_20130415")
+var iySM2 = n("AfterTime")
+var iZZRW = n("Attachment")
+var i2MvP = n("AttachmentDetails")
+var iFeiY = n("AttachmentId")
+var ip0UQ = n("AttachmentIdNotFound")
+var iH80M = n("AttachmentLimitExceeded")
+var iUkqy = n("Attachments")
+var if7fI = n("AttachmentSet")
+var iAzWz = n("AttachmentSetExpired")
+var itMar = n("AttachmentSetId")
+var iRChA = n("AttachmentSetIdNotFound")
+var iaQet = n("AttachmentSetSizeLimitExceeded")
+var iZ3Kc = n("AvailabilityErrorMessage")
+var iVwkH = n("BeforeTime")
+var iQ92R = n("Boolean")
+var iYcQ0 = n("CaseCreationLimitExceeded")
+var iFMS0 = n("CaseDetails")
+var it89U = n("CaseId")
+var itERA = n("CaseIdList")
+var iAa1w = n("CaseIdNotFound")
+var i7lxv = n("CaseList")
+var iPpp1 = n("CaseStatus")
+var iqIEM = n("Category")
+var i8c7i = n("CategoryCode")
+var iP3bt = n("CategoryList")
+var i4d8M = n("CategoryName")
+var iBv8t = n("CcEmailAddress")
+var itdd6 = n("CcEmailAddressList")
+var i77U8 = n("Code")
+var iLWVg = n("Communication")
+var imSL4 = n("CommunicationBody")
+var imdZW = n("CommunicationList")
+var iHkKj = n("CommunicationTypeOptions")
+var i2rzh = n("CommunicationTypeOptionsList")
+var i1WZV = n("CompletedUpload")
+var iXWYF = n("CompletedUploadList")
+var ifGnq = n("CoralAvailabilityThrottledResource")
+var iOl3o = n("CoralAvailabilityThrottlingReason")
+var io5sx = n("Data")
+var iwrGb = n("DateInterval")
+var iyFN9 = n("DatesWithoutSupportList")
+var iGPUT = n("DescribeAttachmentLimitExceeded")
+var itlCT = n("Display")
+var iNBNq = n("DisplayId")
+var iy7ad = n("Double")
+var i23cS = n("DownloadUrl")
+var iyjoR = n("DryRunOperationException")
+var i1vXs = n("EndIndex")
+var iq966 = n("EndTime")
+var iuPT3 = n("ErrorMessage")
+var i5YMn = n("ETag")
+var iG8nU = n("ExpiryTime")
+var iPcGp = n("FieldIntegerValue")
+var iSqm9 = n("FileName")
+var iyWAY = n("FileSize")
+var iMwjM = n("HttpsUrl")
+var iQxC9 = n("IncludeCommunications")
+var itvP7 = n("IncludeResolvedCases")
+var iaffA = n("Integer")
+var iz2Rg = n("InternalServerError")
+var icf6K = n("IssueType")
+var iOhOB = n("Language")
+var ihAv0 = n("Long")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var iSaVs = n("NullableBooleanType")
+var iNqwC = n("PartSizeBytes")
+var iWq1K = n("RecentCaseCommunications")
+var iAKSr = n("Result")
+var iiqQT = n("Service")
+var iVWJv = n("ServiceCode")
+var igRQx = n("ServiceCode2")
+var iodJ0 = n("ServiceCodeList")
+var i8Byh = n("ServiceList")
+var inNyI = n("ServiceName")
+var iIjOq = n("SeverityCode")
+var iiIJ2 = n("SeverityLevel")
+var iWNAj = n("SeverityLevelCode")
+var icMRK = n("SeverityLevelName")
+var i0Kyo = n("SeverityLevelsList")
+var iSQ78 = n("StartIndex")
+var iGYCb = n("StartTime")
+var iMUhg = n("Status")
+var iLdlk = n("String")
+var i8AwC = n("StringList")
+var i4NBK = n("Subject")
+var i97ID = n("SubmittedBy")
+var i3RoK = n("SupportedHour")
+var iCxvS = n("SupportedHoursList")
+var iZVQJ = n("SupportedLanguage")
+var iBbZU = n("SupportedLanguagesList")
+var iOkKV = n("ThrottlingException")
+var isUTj = n("ThrottlingReason")
+var iKokf = n("ThrottlingReasonList")
+var iQ8qJ = n("TimeCreated")
+var irQhR = n("TrustedAdvisorCategorySpecificSummary")
+var iMB6i = n("TrustedAdvisorCheckDescription")
+var iNa6S = n("TrustedAdvisorCheckList")
+var itQsf = n("TrustedAdvisorCheckRefreshStatus")
+var i7cmU = n("TrustedAdvisorCheckRefreshStatusList")
+var iatyb = n("TrustedAdvisorCheckResult")
+var iUjqo = n("TrustedAdvisorCheckSummary")
+var iT42r = n("TrustedAdvisorCheckSummaryList")
+var i8eVy = n("TrustedAdvisorCostOptimizingSummary")
+var iTXZT = n("TrustedAdvisorResourceDetail")
+var ioxTw = n("TrustedAdvisorResourceDetailList")
+var iGrDC = n("TrustedAdvisorResourcesSummary")
+var ixmMB = n("Type")
+var iFeO2 = n("UploadId")
+var iL3S8 = n("UploadIdNotFound")
+var iB6rQ = n("UploadIds")
+var idj5e = n("UploadProgress")
+var i51jZ = n("UploadRange")
+var iyrEd = n("UploadStatus")
+var iCsin = n("UploadUrl")
+var i4Zzv = n("UploadUrlList")
+var iiAD7 = n("ValidatedCategoryCode")
+var iUKjB = n("ValidatedCommunicationBody")
+var it6cJ = n("ValidatedDateTime")
+var iumdc = n("ValidatedIssueTypeString")
+var iZsRY = n("ValidatedLanguageAvailability")
+var imH49 = n("ValidatedServiceCode")
+var iMyOb = n("AddAttachmentsToSetRequest")
+var ie8So = n("AddAttachmentsToSetResponse")
+var i8YYP = n("AddCommunicationToCaseRequest")
+var iem1N = n("AddCommunicationToCaseResponse")
+var iMQj9 = n("CompleteAttachmentUploadRequest")
+var iCV52 = n("CompleteAttachmentUploadResponse")
+var iq32Z = n("CreateCaseRequest")
+var ibkv7 = n("CreateCaseResponse")
+var iJtYX = n("DescribeAttachmentRequest")
+var i3591 = n("DescribeAttachmentResponse")
+var inEPi = n("DescribeAttachmentUploadStatusRequest")
+var ixzz8 = n("DescribeAttachmentUploadStatusResponse")
+var i0P6D = n("DescribeCasesRequest")
+var iWQsJ = n("DescribeCasesResponse")
+var iHZRD = n("DescribeCommunicationsRequest")
+var i0eQO = n("DescribeCommunicationsResponse")
+var iu9aW = n("DescribeCreateCaseOptionsRequest")
+var ihspk = n("DescribeCreateCaseOptionsResponse")
+var icdq1 = n("DescribeServicesRequest")
+var i7mBg = n("DescribeServicesResponse")
+var ioITP = n("DescribeSeverityLevelsRequest")
+var iZxcd = n("DescribeSeverityLevelsResponse")
+var i2CuS = n("DescribeSupportedLanguagesRequest")
+var ifE35 = n("DescribeSupportedLanguagesResponse")
+var iAUUm = n("DescribeTrustedAdvisorCheckRefreshStatusesRequest")
+var iyIa4 = n("DescribeTrustedAdvisorCheckRefreshStatusesResponse")
+var iAnxt = n("DescribeTrustedAdvisorCheckResultRequest")
+var i427X = n("DescribeTrustedAdvisorCheckResultResponse")
+var icgay = n("DescribeTrustedAdvisorChecksRequest")
+var iJjeb = n("DescribeTrustedAdvisorChecksResponse")
+var iTOGR = n("DescribeTrustedAdvisorCheckSummariesRequest")
+var iVzAi = n("DescribeTrustedAdvisorCheckSummariesResponse")
+var ius6x = n("GetAttachmentDownloadLinkRequest")
+var iHT4G = n("GetAttachmentDownloadLinkResponse")
+var iOezY = n("GetAttachmentUploadLinksRequest")
+var in8YZ = n("GetAttachmentUploadLinksResponse")
+var iz47q = n("RefreshTrustedAdvisorCheckRequest")
+var ig4ei = n("RefreshTrustedAdvisorCheckResponse")
+var iFkcI = n("ResolveCaseRequest")
+var i50oN = n("ResolveCaseResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://support.amazonaws.com/doc/2013-04-15/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Throttling",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
 
-var mAttachment = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachment_fileName, &sAttachment_data}}
-var mAttachmentDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachmentDetails_attachmentId, &sAttachmentDetails_fileName}}
-var mAttachmentIdNotFound = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachmentIdNotFound_message}}
-var mAttachmentLimitExceeded = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachmentLimitExceeded_message}}
-var m_Attachments = smithy.SchemaMembers{List: []*smithy.Schema{&s_Attachments_member}}
-var m_AttachmentSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttachmentSet_member}}
-var mAttachmentSetExpired = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachmentSetExpired_message}}
-var mAttachmentSetIdNotFound = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachmentSetIdNotFound_message}}
-var mAttachmentSetSizeLimitExceeded = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachmentSetSizeLimitExceeded_message}}
-var mCaseCreationLimitExceeded = smithy.SchemaMembers{List: []*smithy.Schema{&sCaseCreationLimitExceeded_message}}
-var mCaseDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sCaseDetails_caseId, &sCaseDetails_displayId, &sCaseDetails_subject, &sCaseDetails_status, &sCaseDetails_serviceCode, &sCaseDetails_categoryCode, &sCaseDetails_severityCode, &sCaseDetails_submittedBy, &sCaseDetails_timeCreated, &sCaseDetails_recentCommunications, &sCaseDetails_ccEmailAddresses, &sCaseDetails_language}, Hash: &hCaseDetails}
-var m_CaseIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CaseIdList_member}}
-var mCaseIdNotFound = smithy.SchemaMembers{List: []*smithy.Schema{&sCaseIdNotFound_message}}
-var m_CaseList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CaseList_member}}
-var mCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sCategory_code, &sCategory_name}}
-var m_CategoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CategoryList_member}}
-var m_CcEmailAddressList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CcEmailAddressList_member}}
-var mCommunication = smithy.SchemaMembers{List: []*smithy.Schema{&sCommunication_caseId, &sCommunication_body, &sCommunication_submittedBy, &sCommunication_timeCreated, &sCommunication_attachments, &sCommunication_attachmentSet}}
-var m_CommunicationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CommunicationList_member}}
-var mCommunicationTypeOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sCommunicationTypeOptions_type, &sCommunicationTypeOptions_supportedHours, &sCommunicationTypeOptions_datesWithoutSupport}}
-var m_CommunicationTypeOptionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CommunicationTypeOptionsList_member}}
-var mCompletedUpload = smithy.SchemaMembers{List: []*smithy.Schema{&sCompletedUpload_partIndex, &sCompletedUpload_eTag}}
-var m_CompletedUploadList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CompletedUploadList_member}}
-var mDateInterval = smithy.SchemaMembers{List: []*smithy.Schema{&sDateInterval_startDateTime, &sDateInterval_endDateTime}}
-var m_DatesWithoutSupportList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatesWithoutSupportList_member}}
-var mDescribeAttachmentLimitExceeded = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAttachmentLimitExceeded_message}}
-var mDownloadUrl = smithy.SchemaMembers{List: []*smithy.Schema{&sDownloadUrl_url, &sDownloadUrl_expiryDate}}
-var mDryRunOperationException = smithy.SchemaMembers{List: []*smithy.Schema{&sDryRunOperationException_message}}
-var mInternalServerError = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerError_message}}
-var mRecentCaseCommunications = smithy.SchemaMembers{List: []*smithy.Schema{&sRecentCaseCommunications_communications, &sRecentCaseCommunications_nextToken}}
-var mService = smithy.SchemaMembers{List: []*smithy.Schema{&sService_code, &sService_name, &sService_categories}}
-var m_ServiceCodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceCodeList_member}}
-var m_ServiceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceList_member}}
-var mSeverityLevel = smithy.SchemaMembers{List: []*smithy.Schema{&sSeverityLevel_code, &sSeverityLevel_name}}
-var m_SeverityLevelsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SeverityLevelsList_member}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var mSupportedHour = smithy.SchemaMembers{List: []*smithy.Schema{&sSupportedHour_startTime, &sSupportedHour_endTime}}
-var m_SupportedHoursList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SupportedHoursList_member}}
-var mSupportedLanguage = smithy.SchemaMembers{List: []*smithy.Schema{&sSupportedLanguage_code, &sSupportedLanguage_language, &sSupportedLanguage_display}}
-var m_SupportedLanguagesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SupportedLanguagesList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_throttlingReasons}}
-var mThrottlingReason = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingReason_reason, &sThrottlingReason_resource}}
-var m_ThrottlingReasonList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ThrottlingReasonList_member}}
-var mTrustedAdvisorCategorySpecificSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustedAdvisorCategorySpecificSummary_costOptimizing}}
-var mTrustedAdvisorCheckDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustedAdvisorCheckDescription_id, &sTrustedAdvisorCheckDescription_name, &sTrustedAdvisorCheckDescription_description, &sTrustedAdvisorCheckDescription_category, &sTrustedAdvisorCheckDescription_metadata}}
-var m_TrustedAdvisorCheckList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrustedAdvisorCheckList_member}}
-var mTrustedAdvisorCheckRefreshStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustedAdvisorCheckRefreshStatus_checkId, &sTrustedAdvisorCheckRefreshStatus_status, &sTrustedAdvisorCheckRefreshStatus_millisUntilNextRefreshable}}
-var m_TrustedAdvisorCheckRefreshStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrustedAdvisorCheckRefreshStatusList_member}}
-var mTrustedAdvisorCheckResult = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustedAdvisorCheckResult_checkId, &sTrustedAdvisorCheckResult_timestamp, &sTrustedAdvisorCheckResult_status, &sTrustedAdvisorCheckResult_resourcesSummary, &sTrustedAdvisorCheckResult_categorySpecificSummary, &sTrustedAdvisorCheckResult_flaggedResources}}
-var mTrustedAdvisorCheckSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustedAdvisorCheckSummary_checkId, &sTrustedAdvisorCheckSummary_timestamp, &sTrustedAdvisorCheckSummary_status, &sTrustedAdvisorCheckSummary_hasFlaggedResources, &sTrustedAdvisorCheckSummary_resourcesSummary, &sTrustedAdvisorCheckSummary_categorySpecificSummary}}
-var m_TrustedAdvisorCheckSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrustedAdvisorCheckSummaryList_member}}
-var mTrustedAdvisorCostOptimizingSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustedAdvisorCostOptimizingSummary_estimatedMonthlySavings, &sTrustedAdvisorCostOptimizingSummary_estimatedPercentMonthlySavings}}
-var mTrustedAdvisorResourceDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustedAdvisorResourceDetail_status, &sTrustedAdvisorResourceDetail_region, &sTrustedAdvisorResourceDetail_resourceId, &sTrustedAdvisorResourceDetail_isSuppressed, &sTrustedAdvisorResourceDetail_metadata}}
-var m_TrustedAdvisorResourceDetailList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrustedAdvisorResourceDetailList_member}}
-var mTrustedAdvisorResourcesSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustedAdvisorResourcesSummary_resourcesProcessed, &sTrustedAdvisorResourcesSummary_resourcesFlagged, &sTrustedAdvisorResourcesSummary_resourcesIgnored, &sTrustedAdvisorResourcesSummary_resourcesSuppressed}}
-var mUploadIdNotFound = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadIdNotFound_message}}
-var m_UploadIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_UploadIds_member}}
-var mUploadProgress = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadProgress_totalParts, &sUploadProgress_completedPartsCount}}
-var mUploadRange = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadRange_startIndex, &sUploadRange_endIndex}}
-var mUploadStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadStatus_ATTACHMENT_READY, &sUploadStatus_ATTACHMENT_NOT_READY, &sUploadStatus_FAILED}}
-var mUploadUrl = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadUrl_url, &sUploadUrl_partIndex, &sUploadUrl_expiryDate}}
-var m_UploadUrlList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UploadUrlList_member}}
-var mAddAttachmentsToSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAddAttachmentsToSetRequest_attachmentSetId, &sAddAttachmentsToSetRequest_attachments, &sAddAttachmentsToSetRequest_dryRun}}
-var mAddAttachmentsToSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAddAttachmentsToSetResponse_attachmentSetId, &sAddAttachmentsToSetResponse_expiryTime}}
-var mAddCommunicationToCaseRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAddCommunicationToCaseRequest_caseId, &sAddCommunicationToCaseRequest_communicationBody, &sAddCommunicationToCaseRequest_ccEmailAddresses, &sAddCommunicationToCaseRequest_attachmentSetId, &sAddCommunicationToCaseRequest_uploadIds, &sAddCommunicationToCaseRequest_dryRun}}
-var mAddCommunicationToCaseResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAddCommunicationToCaseResponse_result}}
-var mCompleteAttachmentUploadRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCompleteAttachmentUploadRequest_uploadId, &sCompleteAttachmentUploadRequest_completedUploads, &sCompleteAttachmentUploadRequest_dryRun}}
-var mCompleteAttachmentUploadResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCompleteAttachmentUploadResponse_uploadStatus}}
-var mCreateCaseRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCaseRequest_subject, &sCreateCaseRequest_serviceCode, &sCreateCaseRequest_severityCode, &sCreateCaseRequest_categoryCode, &sCreateCaseRequest_communicationBody, &sCreateCaseRequest_ccEmailAddresses, &sCreateCaseRequest_language, &sCreateCaseRequest_issueType, &sCreateCaseRequest_attachmentSetId, &sCreateCaseRequest_uploadIds, &sCreateCaseRequest_dryRun}, Hash: &hCreateCaseRequest}
-var mCreateCaseResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCaseResponse_caseId}}
-var mDescribeAttachmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAttachmentRequest_attachmentId, &sDescribeAttachmentRequest_dryRun}}
-var mDescribeAttachmentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAttachmentResponse_attachment}}
-var mDescribeAttachmentUploadStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAttachmentUploadStatusRequest_uploadId, &sDescribeAttachmentUploadStatusRequest_dryRun}}
-var mDescribeAttachmentUploadStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAttachmentUploadStatusResponse_uploadStatus, &sDescribeAttachmentUploadStatusResponse_fileName, &sDescribeAttachmentUploadStatusResponse_uploadProgress}}
-var mDescribeCasesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCasesRequest_caseIdList, &sDescribeCasesRequest_displayId, &sDescribeCasesRequest_afterTime, &sDescribeCasesRequest_beforeTime, &sDescribeCasesRequest_includeResolvedCases, &sDescribeCasesRequest_nextToken, &sDescribeCasesRequest_maxResults, &sDescribeCasesRequest_language, &sDescribeCasesRequest_includeCommunications, &sDescribeCasesRequest_dryRun}, Hash: &hDescribeCasesRequest}
-var mDescribeCasesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCasesResponse_cases, &sDescribeCasesResponse_nextToken}}
-var mDescribeCommunicationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCommunicationsRequest_caseId, &sDescribeCommunicationsRequest_beforeTime, &sDescribeCommunicationsRequest_afterTime, &sDescribeCommunicationsRequest_nextToken, &sDescribeCommunicationsRequest_maxResults, &sDescribeCommunicationsRequest_dryRun}}
-var mDescribeCommunicationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCommunicationsResponse_communications, &sDescribeCommunicationsResponse_nextToken}}
-var mDescribeCreateCaseOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCreateCaseOptionsRequest_issueType, &sDescribeCreateCaseOptionsRequest_serviceCode, &sDescribeCreateCaseOptionsRequest_language, &sDescribeCreateCaseOptionsRequest_categoryCode, &sDescribeCreateCaseOptionsRequest_dryRun}}
-var mDescribeCreateCaseOptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCreateCaseOptionsResponse_languageAvailability, &sDescribeCreateCaseOptionsResponse_communicationTypes}}
-var mDescribeServicesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeServicesRequest_serviceCodeList, &sDescribeServicesRequest_language, &sDescribeServicesRequest_dryRun}}
-var mDescribeServicesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeServicesResponse_services}}
-var mDescribeSeverityLevelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSeverityLevelsRequest_language, &sDescribeSeverityLevelsRequest_dryRun}}
-var mDescribeSeverityLevelsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSeverityLevelsResponse_severityLevels}}
-var mDescribeSupportedLanguagesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSupportedLanguagesRequest_issueType, &sDescribeSupportedLanguagesRequest_serviceCode, &sDescribeSupportedLanguagesRequest_categoryCode, &sDescribeSupportedLanguagesRequest_dryRun}}
-var mDescribeSupportedLanguagesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSupportedLanguagesResponse_supportedLanguages}}
-var mDescribeTrustedAdvisorCheckRefreshStatusesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrustedAdvisorCheckRefreshStatusesRequest_checkIds}}
-var mDescribeTrustedAdvisorCheckRefreshStatusesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrustedAdvisorCheckRefreshStatusesResponse_statuses}}
-var mDescribeTrustedAdvisorCheckResultRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrustedAdvisorCheckResultRequest_checkId, &sDescribeTrustedAdvisorCheckResultRequest_language}}
-var mDescribeTrustedAdvisorCheckResultResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrustedAdvisorCheckResultResponse_result}}
-var mDescribeTrustedAdvisorChecksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrustedAdvisorChecksRequest_language}}
-var mDescribeTrustedAdvisorChecksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrustedAdvisorChecksResponse_checks}}
-var mDescribeTrustedAdvisorCheckSummariesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrustedAdvisorCheckSummariesRequest_checkIds}}
-var mDescribeTrustedAdvisorCheckSummariesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrustedAdvisorCheckSummariesResponse_summaries}}
-var mGetAttachmentDownloadLinkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAttachmentDownloadLinkRequest_attachmentId, &sGetAttachmentDownloadLinkRequest_dryRun}}
-var mGetAttachmentDownloadLinkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAttachmentDownloadLinkResponse_fileName, &sGetAttachmentDownloadLinkResponse_downloadUrl}}
-var mGetAttachmentUploadLinksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAttachmentUploadLinksRequest_fileName, &sGetAttachmentUploadLinksRequest_fileSizeBytes, &sGetAttachmentUploadLinksRequest_uploadId, &sGetAttachmentUploadLinksRequest_uploadRange, &sGetAttachmentUploadLinksRequest_dryRun}}
-var mGetAttachmentUploadLinksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAttachmentUploadLinksResponse_uploadId, &sGetAttachmentUploadLinksResponse_partSizeBytes, &sGetAttachmentUploadLinksResponse_totalParts, &sGetAttachmentUploadLinksResponse_nextIndex, &sGetAttachmentUploadLinksResponse_uploadUrls}}
-var mRefreshTrustedAdvisorCheckRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRefreshTrustedAdvisorCheckRequest_checkId}}
-var mRefreshTrustedAdvisorCheckResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRefreshTrustedAdvisorCheckResponse_status}}
-var mResolveCaseRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResolveCaseRequest_caseId, &sResolveCaseRequest_dryRun}}
-var mResolveCaseResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sResolveCaseResponse_initialCaseStatus, &sResolveCaseResponse_finalCaseStatus}}
+var mZZRW = l(&smlJV, &sjAYg)
+var m2MvP = l(&sL7lD, &s4740)
+var mp0UQ = l(&s4EsA)
+var mH80M = l(&sK6PH)
+var mUkqy = l(&sKZOl)
+var mf7fI = l(&sJZ5Z)
+var mAzWz = l(&sS9uV)
+var mRChA = l(&s9aFR)
+var maQet = l(&s1GMJ)
+var mYcQ0 = l(&svPXb)
+var mFMS0 = lh(&hFMS0, &shgSD, &sy0h9, &sw0ni, &s7LB6, &sKLZE, &sUR9N, &sWCII, &sU7oV, &s6PAL, &sd3IA, &s72ng, &shvNN)
+var mtERA = l(&sWbtp)
+var mAa1w = l(&sDSd3)
+var m7lxv = l(&s9ea7)
+var mqIEM = l(&sz8y1, &sgVza)
+var mP3bt = l(&sLT8J)
+var mtdd6 = l(&smSJ9)
+var mLWVg = l(&sssCu, &sRZXN, &srZew, &sX06v, &sqMgs, &sDSR0)
+var mmdZW = l(&smXi7)
+var mHkKj = l(&sQ7BD, &stCen, &sMPMc)
+var m2rzh = l(&srlwT)
+var m1WZV = l(&sdzxX, &sI1R2)
+var mXWYF = l(&suwVz)
+var mwrGb = l(&soEnI, &sp97d)
+var myFN9 = l(&svaom)
+var mGPUT = l(&suk1X)
+var m23cS = l(&szmnr, &savCF)
+var myjoR = l(&snj2s)
+var mz2Rg = l(&s0HNz)
+var mWq1K = l(&sOqTh, &sMb3Q)
+var miqQT = l(&sbiiW, &swFFe, &s7Z0a)
+var modJ0 = l(&sYtVN)
+var m8Byh = l(&sWS9x)
+var miIJ2 = l(&sCldH, &s7KKx)
+var m0Kyo = l(&sBYwF)
+var m8AwC = l(&sC1Gl)
+var m3RoK = l(&sDn8d, &sZqz1)
+var mCxvS = l(&smBZf)
+var mZVQJ = l(&sbgcz, &sYxnd, &s4dzj)
+var mBbZU = l(&sEn52)
+var mOkKV = l(&sJb8b, &sHv7m)
+var msUTj = l(&sRXJZ, &shG5J)
+var mKokf = l(&s2lYN)
+var mrQhR = l(&sHXue)
+var mMB6i = l(&sSZE2, &sglGm, &sETqR, &sae6Z, &so9Wh)
+var mNa6S = l(&sG5Ku)
+var mtQsf = l(&stI16, &sFtcj, &sYWpS)
+var m7cmU = l(&sN6vO)
+var matyb = l(&sfTQK, &sWExL, &svlOT, &skRWK, &swaTk, &sckct)
+var mUjqo = l(&sO1no, &sQPsZ, &sMNa5, &s1VKf, &syDQ3, &ssEZ9)
+var mT42r = l(&sT0Z2)
+var m8eVy = l(&sn0WG, &sf6LT)
+var mTXZT = l(&sgo41, &ssNrf, &sQvCO, &sre2j, &sQuV3)
+var moxTw = l(&sjDND)
+var mGrDC = l(&s7nzt, &sq7oC, &s1pjJ, &sUuZa)
+var mL3S8 = l(&sQD1z)
+var mB6rQ = l(&sZMaj)
+var mdj5e = l(&sdGpC, &s5HZy)
+var m51jZ = l(&sTqUh, &sNWxT)
+var myrEd = l(&sG2Ba, &sxwdp, &sahrl)
+var mCsin = l(&sL2oj, &sQINc, &sctWD)
+var m4Zzv = l(&sy8Uo)
+var mMyOb = l(&sqP4l, &sR6PB, &s94hq)
+var me8So = l(&sWQ6R, &srdBF)
+var m8YYP = l(&sSZda, &sIHmx, &sdeKB, &srIXV, &sDWgD, &sMM4X)
+var mem1N = l(&sqRec)
+var mMQj9 = l(&s6U9o, &sk6Hh, &sWeqs)
+var mCV52 = l(&sCzj6)
+var mq32Z = lh(&hq32Z, &s7952, &sQ3kE, &sUkV3, &sXsxL, &scthl, &s0MQT, &s9Aef, &spa3R, &sQXr5, &s1ukx, &s8QOL)
+var mbkv7 = l(&s7Aqc)
+var mJtYX = l(&sM4DQ, &sEFXy)
+var m3591 = l(&spCbr)
+var mnEPi = l(&sYase, &swObP)
+var mxzz8 = l(&sNSwe, &sMeVg, &sbhHO)
+var m0P6D = lh(&h0P6D, &sj93Y, &sfRNA, &s7VH0, &s8tEG, &sAXBo, &suHXf, &s4Ue7, &sF6Mf, &skrIf, &sRWCA)
+var mWQsJ = l(&sciFg, &shBVP)
+var mHZRD = l(&sZLTU, &smBcm, &syFqb, &sbklK, &srS6R, &s6JJr)
+var m0eQO = l(&sTPY0, &skon0)
+var mu9aW = l(&s8Ddr, &skTcE, &sECJs, &skfx1, &swejj)
+var mhspk = l(&s8eCi, &s1ZN0)
+var mcdq1 = l(&sPUAw, &s7Ykm, &sYNYS)
+var m7mBg = l(&sIdtb)
+var moITP = l(&sb5tS, &sygjT)
+var mZxcd = l(&sk30C)
+var m2CuS = l(&ssOJO, &sZ2OC, &slRhk, &sXgss)
+var mfE35 = l(&s1RUU)
+var mAUUm = l(&sJe0e)
+var myIa4 = l(&sDr0Z)
+var mAnxt = l(&sHv9V, &sEKYq)
+var m427X = l(&snTnV)
+var mcgay = l(&soEHO)
+var mJjeb = l(&sw6t3)
+var mTOGR = l(&sU2J6)
+var mVzAi = l(&soRsI)
+var mus6x = l(&s44SE, &sGHjx)
+var mHT4G = l(&sBx7Z, &s3yig)
+var mOezY = l(&sQhFf, &s4MN4, &skAbX, &s6NfU, &sBAWO)
+var mn8YZ = l(&s5Hna, &sjYzZ, &sVxeM, &sAGpU, &st4ar)
+var mz47q = l(&slIYA)
+var mg4ei = l(&sjx8O)
+var mFkcI = l(&sDwRg, &sjKEY)
+var m50oN = l(&sgT0c, &sKthO)
 
-var hCaseDetails = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hFMS0 = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 5, 0, 4, 0, 0, 0, 7, 8, 0, 10, 0, 0, 0, 3, 0, 1, 9, 0, 0, 0, 2, 0,
 	0, 0, 11, 0, 0, 12, 0, 6,
 }}
-var hCreateCaseRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hq32Z = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	10, 0, 0, 0, 8, 2, 0, 11, 0, 0, 0, 1, 0, 3, 5, 0, 0, 0, 6, 7, 0, 0, 0, 0,
 	0, 0, 9, 0, 0, 0, 0, 4,
 }}
-var hDescribeCasesRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h0P6D = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	3, 0, 0, 2, 0, 9, 0, 10, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 8, 0, 1, 0, 0,
 	0, 6, 4, 0, 0, 0, 0, 5,
 }}
 
-var sAddAttachmentsToSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddAttachmentsToSet, Type: smithy.ShapeTypeOperation, Ext: &eAddAttachmentsToSet})
-var sAddCommunicationToCase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddCommunicationToCase, Type: smithy.ShapeTypeOperation, Ext: &eAddCommunicationToCase})
-var sCompleteAttachmentUpload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteAttachmentUpload, Type: smithy.ShapeTypeOperation, Ext: &eCompleteAttachmentUpload})
-var sCreateCase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCase, Type: smithy.ShapeTypeOperation, Ext: &eCreateCase})
-var sDescribeAttachment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAttachment, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAttachment})
-var sDescribeAttachmentUploadStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAttachmentUploadStatus, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAttachmentUploadStatus})
-var sDescribeCases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCases, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCases})
-var sDescribeCommunications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCommunications, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCommunications})
-var sDescribeCreateCaseOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCreateCaseOptions, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCreateCaseOptions})
-var sDescribeServices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServices, Type: smithy.ShapeTypeOperation, Ext: &eDescribeServices})
-var sDescribeSeverityLevels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSeverityLevels, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSeverityLevels})
-var sDescribeSupportedLanguages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSupportedLanguages, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSupportedLanguages})
-var sDescribeTrustedAdvisorCheckRefreshStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustedAdvisorCheckRefreshStatuses, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTrustedAdvisorCheckRefreshStatuses})
-var sDescribeTrustedAdvisorCheckResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustedAdvisorCheckResult, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTrustedAdvisorCheckResult})
-var sDescribeTrustedAdvisorChecks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustedAdvisorChecks, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTrustedAdvisorChecks})
-var sDescribeTrustedAdvisorCheckSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustedAdvisorCheckSummaries, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTrustedAdvisorCheckSummaries})
-var sGetAttachmentDownloadLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAttachmentDownloadLink, Type: smithy.ShapeTypeOperation, Ext: &eGetAttachmentDownloadLink})
-var sGetAttachmentUploadLinks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAttachmentUploadLinks, Type: smithy.ShapeTypeOperation, Ext: &eGetAttachmentUploadLinks})
-var sRefreshTrustedAdvisorCheck = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRefreshTrustedAdvisorCheck, Type: smithy.ShapeTypeOperation, Ext: &eRefreshTrustedAdvisorCheck})
-var sResolveCase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResolveCase, Type: smithy.ShapeTypeOperation, Ext: &eResolveCase})
-var s_AWSSupport_20130415 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSSupport_20130415, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_AWSSupport_20130415})
-var s_AfterTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AfterTime, Type: smithy.ShapeTypeString, Ext: &e_AfterTime})
-var sAttachment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachment, Members: &mAttachment, Type: smithy.ShapeTypeStructure, Ext: &eAttachment})
-var sAttachment_fileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileName", ID: &i_FileName, Type: smithy.ShapeTypeString, Ext: &eAttachment_fileName})
-var sAttachment_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_Data, Type: smithy.ShapeTypeBlob, Ext: &eAttachment_data})
-var sAttachmentDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachmentDetails, Members: &mAttachmentDetails, Type: smithy.ShapeTypeStructure, Ext: &eAttachmentDetails})
-var sAttachmentDetails_attachmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachmentId", ID: &i_AttachmentId, Type: smithy.ShapeTypeString, Ext: &eAttachmentDetails_attachmentId})
-var sAttachmentDetails_fileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileName", ID: &i_FileName, Type: smithy.ShapeTypeString, Ext: &eAttachmentDetails_fileName})
-var s_AttachmentId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttachmentId, Type: smithy.ShapeTypeString, Ext: &e_AttachmentId})
-var sAttachmentIdNotFound = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachmentIdNotFound, Members: &mAttachmentIdNotFound, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAttachmentIdNotFound})
-var sAttachmentIdNotFound_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAttachmentIdNotFound_message})
-var sAttachmentLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachmentLimitExceeded, Members: &mAttachmentLimitExceeded, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAttachmentLimitExceeded})
-var sAttachmentLimitExceeded_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAttachmentLimitExceeded_message})
-var s_Attachments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Attachments, Members: &m_Attachments, Type: smithy.ShapeTypeList, Ext: &e_Attachments})
-var s_Attachments_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttachment, Members: &mAttachment, Type: smithy.ShapeTypeStructure, Ext: &e_Attachments_member})
-var s_AttachmentSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttachmentSet, Members: &m_AttachmentSet, Type: smithy.ShapeTypeList, Ext: &e_AttachmentSet})
-var s_AttachmentSet_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttachmentDetails, Members: &mAttachmentDetails, Type: smithy.ShapeTypeStructure, Ext: &e_AttachmentSet_member})
-var sAttachmentSetExpired = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachmentSetExpired, Members: &mAttachmentSetExpired, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAttachmentSetExpired})
-var sAttachmentSetExpired_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAttachmentSetExpired_message})
-var s_AttachmentSetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttachmentSetId, Type: smithy.ShapeTypeString, Ext: &e_AttachmentSetId})
-var sAttachmentSetIdNotFound = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachmentSetIdNotFound, Members: &mAttachmentSetIdNotFound, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAttachmentSetIdNotFound})
-var sAttachmentSetIdNotFound_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAttachmentSetIdNotFound_message})
-var sAttachmentSetSizeLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachmentSetSizeLimitExceeded, Members: &mAttachmentSetSizeLimitExceeded, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAttachmentSetSizeLimitExceeded})
-var sAttachmentSetSizeLimitExceeded_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAttachmentSetSizeLimitExceeded_message})
-var s_AvailabilityErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityErrorMessage})
-var s_BeforeTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BeforeTime, Type: smithy.ShapeTypeString, Ext: &e_BeforeTime})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var sCaseCreationLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCaseCreationLimitExceeded, Members: &mCaseCreationLimitExceeded, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eCaseCreationLimitExceeded})
-var sCaseCreationLimitExceeded_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eCaseCreationLimitExceeded_message})
-var sCaseDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCaseDetails, Members: &mCaseDetails, Type: smithy.ShapeTypeStructure, Ext: &eCaseDetails})
-var sCaseDetails_caseId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "caseId", ID: &i_CaseId, Type: smithy.ShapeTypeString, Ext: &eCaseDetails_caseId})
-var sCaseDetails_displayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayId", ID: &i_DisplayId, Type: smithy.ShapeTypeString, Ext: &eCaseDetails_displayId})
-var sCaseDetails_subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subject", ID: &i_Subject, Type: smithy.ShapeTypeString, Ext: &eCaseDetails_subject})
-var sCaseDetails_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eCaseDetails_status})
-var sCaseDetails_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_ServiceCode, Type: smithy.ShapeTypeString, Ext: &eCaseDetails_serviceCode})
-var sCaseDetails_categoryCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categoryCode", ID: &i_CategoryCode, Type: smithy.ShapeTypeString, Ext: &eCaseDetails_categoryCode})
-var sCaseDetails_severityCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "severityCode", ID: &i_SeverityCode, Type: smithy.ShapeTypeString, Ext: &eCaseDetails_severityCode})
-var sCaseDetails_submittedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submittedBy", ID: &i_SubmittedBy, Type: smithy.ShapeTypeString, Ext: &eCaseDetails_submittedBy})
-var sCaseDetails_timeCreated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeCreated", ID: &i_TimeCreated, Type: smithy.ShapeTypeString, Ext: &eCaseDetails_timeCreated})
-var sCaseDetails_recentCommunications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recentCommunications", ID: &iRecentCaseCommunications, Members: &mRecentCaseCommunications, Type: smithy.ShapeTypeStructure, Ext: &eCaseDetails_recentCommunications})
-var sCaseDetails_ccEmailAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ccEmailAddresses", ID: &i_CcEmailAddressList, Members: &m_CcEmailAddressList, Type: smithy.ShapeTypeList, Ext: &eCaseDetails_ccEmailAddresses})
-var sCaseDetails_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &i_Language, Type: smithy.ShapeTypeString, Ext: &eCaseDetails_language})
-var s_CaseId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CaseId, Type: smithy.ShapeTypeString, Ext: &e_CaseId})
-var s_CaseIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CaseIdList, Members: &m_CaseIdList, Type: smithy.ShapeTypeList, Ext: &e_CaseIdList})
-var s_CaseIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CaseId, Type: smithy.ShapeTypeString, Ext: &e_CaseIdList_member})
-var sCaseIdNotFound = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCaseIdNotFound, Members: &mCaseIdNotFound, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eCaseIdNotFound})
-var sCaseIdNotFound_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eCaseIdNotFound_message})
-var s_CaseList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CaseList, Members: &m_CaseList, Type: smithy.ShapeTypeList, Ext: &e_CaseList})
-var s_CaseList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCaseDetails, Members: &mCaseDetails, Type: smithy.ShapeTypeStructure, Ext: &e_CaseList_member})
-var s_CaseStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CaseStatus, Type: smithy.ShapeTypeString, Ext: &e_CaseStatus})
-var sCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCategory, Members: &mCategory, Type: smithy.ShapeTypeStructure, Ext: &eCategory})
-var sCategory_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_CategoryCode, Type: smithy.ShapeTypeString, Ext: &eCategory_code})
-var sCategory_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CategoryName, Type: smithy.ShapeTypeString, Ext: &eCategory_name})
-var s_CategoryCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoryCode, Type: smithy.ShapeTypeString, Ext: &e_CategoryCode})
-var s_CategoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &e_CategoryList})
-var s_CategoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCategory, Members: &mCategory, Type: smithy.ShapeTypeStructure, Ext: &e_CategoryList_member})
-var s_CategoryName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoryName, Type: smithy.ShapeTypeString, Ext: &e_CategoryName})
-var s_CcEmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CcEmailAddress, Type: smithy.ShapeTypeString, Ext: &e_CcEmailAddress})
-var s_CcEmailAddressList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CcEmailAddressList, Members: &m_CcEmailAddressList, Type: smithy.ShapeTypeList, Ext: &e_CcEmailAddressList})
-var s_CcEmailAddressList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CcEmailAddress, Type: smithy.ShapeTypeString, Ext: &e_CcEmailAddressList_member})
-var s_Code = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Code, Type: smithy.ShapeTypeString, Ext: &e_Code})
-var sCommunication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommunication, Members: &mCommunication, Type: smithy.ShapeTypeStructure, Ext: &eCommunication})
-var sCommunication_caseId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "caseId", ID: &i_CaseId, Type: smithy.ShapeTypeString, Ext: &eCommunication_caseId})
-var sCommunication_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_ValidatedCommunicationBody, Type: smithy.ShapeTypeString, Ext: &eCommunication_body})
-var sCommunication_submittedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submittedBy", ID: &i_SubmittedBy, Type: smithy.ShapeTypeString, Ext: &eCommunication_submittedBy})
-var sCommunication_timeCreated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeCreated", ID: &i_TimeCreated, Type: smithy.ShapeTypeString, Ext: &eCommunication_timeCreated})
-var sCommunication_attachments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachments", ID: &i_AttachmentSet, Members: &m_AttachmentSet, Type: smithy.ShapeTypeList, Ext: &eCommunication_attachments})
-var sCommunication_attachmentSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachmentSet", ID: &i_AttachmentSet, Members: &m_AttachmentSet, Type: smithy.ShapeTypeList, Ext: &eCommunication_attachmentSet})
-var s_CommunicationBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommunicationBody, Type: smithy.ShapeTypeString, Ext: &e_CommunicationBody})
-var s_CommunicationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommunicationList, Members: &m_CommunicationList, Type: smithy.ShapeTypeList, Ext: &e_CommunicationList})
-var s_CommunicationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCommunication, Members: &mCommunication, Type: smithy.ShapeTypeStructure, Ext: &e_CommunicationList_member})
-var sCommunicationTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommunicationTypeOptions, Members: &mCommunicationTypeOptions, Type: smithy.ShapeTypeStructure, Ext: &eCommunicationTypeOptions})
-var sCommunicationTypeOptions_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &eCommunicationTypeOptions_type})
-var sCommunicationTypeOptions_supportedHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedHours", ID: &i_SupportedHoursList, Members: &m_SupportedHoursList, Type: smithy.ShapeTypeList, Ext: &eCommunicationTypeOptions_supportedHours})
-var sCommunicationTypeOptions_datesWithoutSupport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datesWithoutSupport", ID: &i_DatesWithoutSupportList, Members: &m_DatesWithoutSupportList, Type: smithy.ShapeTypeList, Ext: &eCommunicationTypeOptions_datesWithoutSupport})
-var s_CommunicationTypeOptionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommunicationTypeOptionsList, Members: &m_CommunicationTypeOptionsList, Type: smithy.ShapeTypeList, Ext: &e_CommunicationTypeOptionsList})
-var s_CommunicationTypeOptionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCommunicationTypeOptions, Members: &mCommunicationTypeOptions, Type: smithy.ShapeTypeStructure, Ext: &e_CommunicationTypeOptionsList_member})
-var sCompletedUpload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompletedUpload, Members: &mCompletedUpload, Type: smithy.ShapeTypeStructure, Ext: &eCompletedUpload})
-var sCompletedUpload_partIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partIndex", ID: &i_FieldIntegerValue, Type: smithy.ShapeTypeInteger, Ext: &eCompletedUpload_partIndex})
-var sCompletedUpload_eTag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eTag", ID: &i_ETag, Type: smithy.ShapeTypeString, Ext: &eCompletedUpload_eTag})
-var s_CompletedUploadList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CompletedUploadList, Members: &m_CompletedUploadList, Type: smithy.ShapeTypeList, Ext: &e_CompletedUploadList})
-var s_CompletedUploadList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCompletedUpload, Members: &mCompletedUpload, Type: smithy.ShapeTypeStructure, Ext: &e_CompletedUploadList_member})
-var s_CoralAvailabilityThrottledResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CoralAvailabilityThrottledResource, Type: smithy.ShapeTypeString, Ext: &e_CoralAvailabilityThrottledResource})
-var s_CoralAvailabilityThrottlingReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CoralAvailabilityThrottlingReason, Type: smithy.ShapeTypeString, Ext: &e_CoralAvailabilityThrottlingReason})
-var s_Data = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Data, Type: smithy.ShapeTypeBlob, Ext: &e_Data})
-var sDateInterval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDateInterval, Members: &mDateInterval, Type: smithy.ShapeTypeStructure, Ext: &eDateInterval})
-var sDateInterval_startDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startDateTime", ID: &i_ValidatedDateTime, Type: smithy.ShapeTypeString, Ext: &eDateInterval_startDateTime})
-var sDateInterval_endDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endDateTime", ID: &i_ValidatedDateTime, Type: smithy.ShapeTypeString, Ext: &eDateInterval_endDateTime})
-var s_DatesWithoutSupportList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatesWithoutSupportList, Members: &m_DatesWithoutSupportList, Type: smithy.ShapeTypeList, Ext: &e_DatesWithoutSupportList})
-var s_DatesWithoutSupportList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDateInterval, Members: &mDateInterval, Type: smithy.ShapeTypeStructure, Ext: &e_DatesWithoutSupportList_member})
-var sDescribeAttachmentLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAttachmentLimitExceeded, Members: &mDescribeAttachmentLimitExceeded, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAttachmentLimitExceeded})
-var sDescribeAttachmentLimitExceeded_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDescribeAttachmentLimitExceeded_message})
-var s_Display = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Display, Type: smithy.ShapeTypeString, Ext: &e_Display})
-var s_DisplayId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DisplayId, Type: smithy.ShapeTypeString, Ext: &e_DisplayId})
-var s_Double = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &e_Double})
-var sDownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDownloadUrl, Members: &mDownloadUrl, Type: smithy.ShapeTypeStructure, Ext: &eDownloadUrl})
-var sDownloadUrl_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_HttpsUrl, Type: smithy.ShapeTypeString, Ext: &eDownloadUrl_url})
-var sDownloadUrl_expiryDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiryDate", ID: &i_ValidatedDateTime, Type: smithy.ShapeTypeString, Ext: &eDownloadUrl_expiryDate})
-var sDryRunOperationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDryRunOperationException, Members: &mDryRunOperationException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDryRunOperationException})
-var sDryRunOperationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDryRunOperationException_message})
-var s_EndIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndIndex, Type: smithy.ShapeTypeInteger, Ext: &e_EndIndex})
-var s_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndTime, Type: smithy.ShapeTypeString, Ext: &e_EndTime})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_ETag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ETag, Type: smithy.ShapeTypeString, Ext: &e_ETag})
-var s_ExpiryTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExpiryTime, Type: smithy.ShapeTypeString, Ext: &e_ExpiryTime})
-var s_FieldIntegerValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FieldIntegerValue, Type: smithy.ShapeTypeInteger, Ext: &e_FieldIntegerValue})
-var s_FileName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileName, Type: smithy.ShapeTypeString, Ext: &e_FileName})
-var s_FileSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileSize, Type: smithy.ShapeTypeLong, Ext: &e_FileSize})
-var s_HttpsUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HttpsUrl, Type: smithy.ShapeTypeString, Ext: &e_HttpsUrl})
-var s_IncludeCommunications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncludeCommunications, Type: smithy.ShapeTypeBoolean, Ext: &e_IncludeCommunications})
-var s_IncludeResolvedCases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncludeResolvedCases, Type: smithy.ShapeTypeBoolean, Ext: &e_IncludeResolvedCases})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInternalServerError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerError, Members: &mInternalServerError, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerError})
-var sInternalServerError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerError_message})
-var s_IssueType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IssueType, Type: smithy.ShapeTypeString, Ext: &e_IssueType})
-var s_Language = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Language, Type: smithy.ShapeTypeString, Ext: &e_Language})
-var s_Long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &e_Long})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_NullableBooleanType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &e_NullableBooleanType})
-var s_PartSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartSizeBytes, Type: smithy.ShapeTypeLong, Ext: &e_PartSizeBytes})
-var sRecentCaseCommunications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecentCaseCommunications, Members: &mRecentCaseCommunications, Type: smithy.ShapeTypeStructure, Ext: &eRecentCaseCommunications})
-var sRecentCaseCommunications_communications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "communications", ID: &i_CommunicationList, Members: &m_CommunicationList, Type: smithy.ShapeTypeList, Ext: &eRecentCaseCommunications_communications})
-var sRecentCaseCommunications_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eRecentCaseCommunications_nextToken})
-var s_Result = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Result, Type: smithy.ShapeTypeBoolean, Ext: &e_Result})
-var sService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eService})
-var sService_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ServiceCode, Type: smithy.ShapeTypeString, Ext: &eService_code})
-var sService_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eService_name})
-var sService_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eService_categories})
-var s_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceCode, Type: smithy.ShapeTypeString, Ext: &e_ServiceCode})
-var s_ServiceCode2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceCode2, Type: smithy.ShapeTypeString, Ext: &e_ServiceCode2})
-var s_ServiceCodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceCodeList, Members: &m_ServiceCodeList, Type: smithy.ShapeTypeList, Ext: &e_ServiceCodeList})
-var s_ServiceCodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ServiceCode2, Type: smithy.ShapeTypeString, Ext: &e_ServiceCodeList_member})
-var s_ServiceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceList, Members: &m_ServiceList, Type: smithy.ShapeTypeList, Ext: &e_ServiceList})
-var s_ServiceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceList_member})
-var s_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &e_ServiceName})
-var s_SeverityCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SeverityCode, Type: smithy.ShapeTypeString, Ext: &e_SeverityCode})
-var sSeverityLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSeverityLevel, Members: &mSeverityLevel, Type: smithy.ShapeTypeStructure, Ext: &eSeverityLevel})
-var sSeverityLevel_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_SeverityLevelCode, Type: smithy.ShapeTypeString, Ext: &eSeverityLevel_code})
-var sSeverityLevel_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SeverityLevelName, Type: smithy.ShapeTypeString, Ext: &eSeverityLevel_name})
-var s_SeverityLevelCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SeverityLevelCode, Type: smithy.ShapeTypeString, Ext: &e_SeverityLevelCode})
-var s_SeverityLevelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SeverityLevelName, Type: smithy.ShapeTypeString, Ext: &e_SeverityLevelName})
-var s_SeverityLevelsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SeverityLevelsList, Members: &m_SeverityLevelsList, Type: smithy.ShapeTypeList, Ext: &e_SeverityLevelsList})
-var s_SeverityLevelsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSeverityLevel, Members: &mSeverityLevel, Type: smithy.ShapeTypeStructure, Ext: &e_SeverityLevelsList_member})
-var s_StartIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartIndex, Type: smithy.ShapeTypeInteger, Ext: &e_StartIndex})
-var s_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartTime, Type: smithy.ShapeTypeString, Ext: &e_StartTime})
-var s_Status = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &e_Status})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var s_Subject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Subject, Type: smithy.ShapeTypeString, Ext: &e_Subject})
-var s_SubmittedBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubmittedBy, Type: smithy.ShapeTypeString, Ext: &e_SubmittedBy})
-var sSupportedHour = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSupportedHour, Members: &mSupportedHour, Type: smithy.ShapeTypeStructure, Ext: &eSupportedHour})
-var sSupportedHour_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_StartTime, Type: smithy.ShapeTypeString, Ext: &eSupportedHour_startTime})
-var sSupportedHour_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_EndTime, Type: smithy.ShapeTypeString, Ext: &eSupportedHour_endTime})
-var s_SupportedHoursList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupportedHoursList, Members: &m_SupportedHoursList, Type: smithy.ShapeTypeList, Ext: &e_SupportedHoursList})
-var s_SupportedHoursList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSupportedHour, Members: &mSupportedHour, Type: smithy.ShapeTypeStructure, Ext: &e_SupportedHoursList_member})
-var sSupportedLanguage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSupportedLanguage, Members: &mSupportedLanguage, Type: smithy.ShapeTypeStructure, Ext: &eSupportedLanguage})
-var sSupportedLanguage_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_Code, Type: smithy.ShapeTypeString, Ext: &eSupportedLanguage_code})
-var sSupportedLanguage_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &i_Language, Type: smithy.ShapeTypeString, Ext: &eSupportedLanguage_language})
-var sSupportedLanguage_display = smithy.NewStaticSchema(smithy.StaticSchema{Member: "display", ID: &i_Display, Type: smithy.ShapeTypeString, Ext: &eSupportedLanguage_display})
-var s_SupportedLanguagesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupportedLanguagesList, Members: &m_SupportedLanguagesList, Type: smithy.ShapeTypeList, Ext: &e_SupportedLanguagesList})
-var s_SupportedLanguagesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSupportedLanguage, Members: &mSupportedLanguage, Type: smithy.ShapeTypeStructure, Ext: &e_SupportedLanguagesList_member})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_AvailabilityErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_throttlingReasons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throttlingReasons", ID: &i_ThrottlingReasonList, Members: &m_ThrottlingReasonList, Type: smithy.ShapeTypeList, Ext: &eThrottlingException_throttlingReasons})
-var sThrottlingReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingReason, Members: &mThrottlingReason, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingReason})
-var sThrottlingReason_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_CoralAvailabilityThrottlingReason, Type: smithy.ShapeTypeString, Ext: &eThrottlingReason_reason})
-var sThrottlingReason_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &i_CoralAvailabilityThrottledResource, Type: smithy.ShapeTypeString, Ext: &eThrottlingReason_resource})
-var s_ThrottlingReasonList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThrottlingReasonList, Members: &m_ThrottlingReasonList, Type: smithy.ShapeTypeList, Ext: &e_ThrottlingReasonList})
-var s_ThrottlingReasonList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iThrottlingReason, Members: &mThrottlingReason, Type: smithy.ShapeTypeStructure, Ext: &e_ThrottlingReasonList_member})
-var s_TimeCreated = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeCreated, Type: smithy.ShapeTypeString, Ext: &e_TimeCreated})
-var sTrustedAdvisorCategorySpecificSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustedAdvisorCategorySpecificSummary, Members: &mTrustedAdvisorCategorySpecificSummary, Type: smithy.ShapeTypeStructure, Ext: &eTrustedAdvisorCategorySpecificSummary})
-var sTrustedAdvisorCategorySpecificSummary_costOptimizing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costOptimizing", ID: &iTrustedAdvisorCostOptimizingSummary, Members: &mTrustedAdvisorCostOptimizingSummary, Type: smithy.ShapeTypeStructure, Ext: &eTrustedAdvisorCategorySpecificSummary_costOptimizing})
-var sTrustedAdvisorCheckDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustedAdvisorCheckDescription, Members: &mTrustedAdvisorCheckDescription, Type: smithy.ShapeTypeStructure, Ext: &eTrustedAdvisorCheckDescription})
-var sTrustedAdvisorCheckDescription_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrustedAdvisorCheckDescription_id})
-var sTrustedAdvisorCheckDescription_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrustedAdvisorCheckDescription_name})
-var sTrustedAdvisorCheckDescription_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrustedAdvisorCheckDescription_description})
-var sTrustedAdvisorCheckDescription_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrustedAdvisorCheckDescription_category})
-var sTrustedAdvisorCheckDescription_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eTrustedAdvisorCheckDescription_metadata})
-var s_TrustedAdvisorCheckList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustedAdvisorCheckList, Members: &m_TrustedAdvisorCheckList, Type: smithy.ShapeTypeList, Ext: &e_TrustedAdvisorCheckList})
-var s_TrustedAdvisorCheckList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrustedAdvisorCheckDescription, Members: &mTrustedAdvisorCheckDescription, Type: smithy.ShapeTypeStructure, Ext: &e_TrustedAdvisorCheckList_member})
-var sTrustedAdvisorCheckRefreshStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustedAdvisorCheckRefreshStatus, Members: &mTrustedAdvisorCheckRefreshStatus, Type: smithy.ShapeTypeStructure, Ext: &eTrustedAdvisorCheckRefreshStatus})
-var sTrustedAdvisorCheckRefreshStatus_checkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrustedAdvisorCheckRefreshStatus_checkId})
-var sTrustedAdvisorCheckRefreshStatus_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrustedAdvisorCheckRefreshStatus_status})
-var sTrustedAdvisorCheckRefreshStatus_millisUntilNextRefreshable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "millisUntilNextRefreshable", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eTrustedAdvisorCheckRefreshStatus_millisUntilNextRefreshable})
-var s_TrustedAdvisorCheckRefreshStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustedAdvisorCheckRefreshStatusList, Members: &m_TrustedAdvisorCheckRefreshStatusList, Type: smithy.ShapeTypeList, Ext: &e_TrustedAdvisorCheckRefreshStatusList})
-var s_TrustedAdvisorCheckRefreshStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrustedAdvisorCheckRefreshStatus, Members: &mTrustedAdvisorCheckRefreshStatus, Type: smithy.ShapeTypeStructure, Ext: &e_TrustedAdvisorCheckRefreshStatusList_member})
-var sTrustedAdvisorCheckResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustedAdvisorCheckResult, Members: &mTrustedAdvisorCheckResult, Type: smithy.ShapeTypeStructure, Ext: &eTrustedAdvisorCheckResult})
-var sTrustedAdvisorCheckResult_checkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrustedAdvisorCheckResult_checkId})
-var sTrustedAdvisorCheckResult_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestamp", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrustedAdvisorCheckResult_timestamp})
-var sTrustedAdvisorCheckResult_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrustedAdvisorCheckResult_status})
-var sTrustedAdvisorCheckResult_resourcesSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcesSummary", ID: &iTrustedAdvisorResourcesSummary, Members: &mTrustedAdvisorResourcesSummary, Type: smithy.ShapeTypeStructure, Ext: &eTrustedAdvisorCheckResult_resourcesSummary})
-var sTrustedAdvisorCheckResult_categorySpecificSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categorySpecificSummary", ID: &iTrustedAdvisorCategorySpecificSummary, Members: &mTrustedAdvisorCategorySpecificSummary, Type: smithy.ShapeTypeStructure, Ext: &eTrustedAdvisorCheckResult_categorySpecificSummary})
-var sTrustedAdvisorCheckResult_flaggedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flaggedResources", ID: &i_TrustedAdvisorResourceDetailList, Members: &m_TrustedAdvisorResourceDetailList, Type: smithy.ShapeTypeList, Ext: &eTrustedAdvisorCheckResult_flaggedResources})
-var sTrustedAdvisorCheckSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustedAdvisorCheckSummary, Members: &mTrustedAdvisorCheckSummary, Type: smithy.ShapeTypeStructure, Ext: &eTrustedAdvisorCheckSummary})
-var sTrustedAdvisorCheckSummary_checkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrustedAdvisorCheckSummary_checkId})
-var sTrustedAdvisorCheckSummary_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestamp", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrustedAdvisorCheckSummary_timestamp})
-var sTrustedAdvisorCheckSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrustedAdvisorCheckSummary_status})
-var sTrustedAdvisorCheckSummary_hasFlaggedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasFlaggedResources", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTrustedAdvisorCheckSummary_hasFlaggedResources})
-var sTrustedAdvisorCheckSummary_resourcesSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcesSummary", ID: &iTrustedAdvisorResourcesSummary, Members: &mTrustedAdvisorResourcesSummary, Type: smithy.ShapeTypeStructure, Ext: &eTrustedAdvisorCheckSummary_resourcesSummary})
-var sTrustedAdvisorCheckSummary_categorySpecificSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categorySpecificSummary", ID: &iTrustedAdvisorCategorySpecificSummary, Members: &mTrustedAdvisorCategorySpecificSummary, Type: smithy.ShapeTypeStructure, Ext: &eTrustedAdvisorCheckSummary_categorySpecificSummary})
-var s_TrustedAdvisorCheckSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustedAdvisorCheckSummaryList, Members: &m_TrustedAdvisorCheckSummaryList, Type: smithy.ShapeTypeList, Ext: &e_TrustedAdvisorCheckSummaryList})
-var s_TrustedAdvisorCheckSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrustedAdvisorCheckSummary, Members: &mTrustedAdvisorCheckSummary, Type: smithy.ShapeTypeStructure, Ext: &e_TrustedAdvisorCheckSummaryList_member})
-var sTrustedAdvisorCostOptimizingSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustedAdvisorCostOptimizingSummary, Members: &mTrustedAdvisorCostOptimizingSummary, Type: smithy.ShapeTypeStructure, Ext: &eTrustedAdvisorCostOptimizingSummary})
-var sTrustedAdvisorCostOptimizingSummary_estimatedMonthlySavings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedMonthlySavings", ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &eTrustedAdvisorCostOptimizingSummary_estimatedMonthlySavings})
-var sTrustedAdvisorCostOptimizingSummary_estimatedPercentMonthlySavings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedPercentMonthlySavings", ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &eTrustedAdvisorCostOptimizingSummary_estimatedPercentMonthlySavings})
-var sTrustedAdvisorResourceDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustedAdvisorResourceDetail, Members: &mTrustedAdvisorResourceDetail, Type: smithy.ShapeTypeStructure, Ext: &eTrustedAdvisorResourceDetail})
-var sTrustedAdvisorResourceDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrustedAdvisorResourceDetail_status})
-var sTrustedAdvisorResourceDetail_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrustedAdvisorResourceDetail_region})
-var sTrustedAdvisorResourceDetail_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrustedAdvisorResourceDetail_resourceId})
-var sTrustedAdvisorResourceDetail_isSuppressed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSuppressed", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTrustedAdvisorResourceDetail_isSuppressed})
-var sTrustedAdvisorResourceDetail_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eTrustedAdvisorResourceDetail_metadata})
-var s_TrustedAdvisorResourceDetailList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustedAdvisorResourceDetailList, Members: &m_TrustedAdvisorResourceDetailList, Type: smithy.ShapeTypeList, Ext: &e_TrustedAdvisorResourceDetailList})
-var s_TrustedAdvisorResourceDetailList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrustedAdvisorResourceDetail, Members: &mTrustedAdvisorResourceDetail, Type: smithy.ShapeTypeStructure, Ext: &e_TrustedAdvisorResourceDetailList_member})
-var sTrustedAdvisorResourcesSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustedAdvisorResourcesSummary, Members: &mTrustedAdvisorResourcesSummary, Type: smithy.ShapeTypeStructure, Ext: &eTrustedAdvisorResourcesSummary})
-var sTrustedAdvisorResourcesSummary_resourcesProcessed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcesProcessed", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eTrustedAdvisorResourcesSummary_resourcesProcessed})
-var sTrustedAdvisorResourcesSummary_resourcesFlagged = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcesFlagged", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eTrustedAdvisorResourcesSummary_resourcesFlagged})
-var sTrustedAdvisorResourcesSummary_resourcesIgnored = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcesIgnored", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eTrustedAdvisorResourcesSummary_resourcesIgnored})
-var sTrustedAdvisorResourcesSummary_resourcesSuppressed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcesSuppressed", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eTrustedAdvisorResourcesSummary_resourcesSuppressed})
-var s_Type = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &e_Type})
-var s_UploadId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &e_UploadId})
-var sUploadIdNotFound = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadIdNotFound, Members: &mUploadIdNotFound, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUploadIdNotFound})
-var sUploadIdNotFound_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUploadIdNotFound_message})
-var s_UploadIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UploadIds, Members: &m_UploadIds, Type: smithy.ShapeTypeList, Ext: &e_UploadIds})
-var s_UploadIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &e_UploadIds_member})
-var sUploadProgress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadProgress, Members: &mUploadProgress, Type: smithy.ShapeTypeStructure, Ext: &eUploadProgress})
-var sUploadProgress_totalParts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalParts", ID: &i_FieldIntegerValue, Type: smithy.ShapeTypeInteger, Ext: &eUploadProgress_totalParts})
-var sUploadProgress_completedPartsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completedPartsCount", ID: &i_FieldIntegerValue, Type: smithy.ShapeTypeInteger, Ext: &eUploadProgress_completedPartsCount})
-var sUploadRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadRange, Members: &mUploadRange, Type: smithy.ShapeTypeStructure, Ext: &eUploadRange})
-var sUploadRange_startIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startIndex", ID: &i_StartIndex, Type: smithy.ShapeTypeInteger, Ext: &eUploadRange_startIndex})
-var sUploadRange_endIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endIndex", ID: &i_EndIndex, Type: smithy.ShapeTypeInteger, Ext: &eUploadRange_endIndex})
-var sUploadStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadStatus, Members: &mUploadStatus, Type: smithy.ShapeTypeEnum, Ext: &eUploadStatus})
-var sUploadStatus_ATTACHMENT_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ATTACHMENT_READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUploadStatus_ATTACHMENT_READY})
-var sUploadStatus_ATTACHMENT_NOT_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ATTACHMENT_NOT_READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUploadStatus_ATTACHMENT_NOT_READY})
-var sUploadStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUploadStatus_FAILED})
-var sUploadUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadUrl, Members: &mUploadUrl, Type: smithy.ShapeTypeStructure, Ext: &eUploadUrl})
-var sUploadUrl_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_HttpsUrl, Type: smithy.ShapeTypeString, Ext: &eUploadUrl_url})
-var sUploadUrl_partIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partIndex", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eUploadUrl_partIndex})
-var sUploadUrl_expiryDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiryDate", ID: &i_ValidatedDateTime, Type: smithy.ShapeTypeString, Ext: &eUploadUrl_expiryDate})
-var s_UploadUrlList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UploadUrlList, Members: &m_UploadUrlList, Type: smithy.ShapeTypeList, Ext: &e_UploadUrlList})
-var s_UploadUrlList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUploadUrl, Members: &mUploadUrl, Type: smithy.ShapeTypeStructure, Ext: &e_UploadUrlList_member})
-var s_ValidatedCategoryCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidatedCategoryCode, Type: smithy.ShapeTypeString, Ext: &e_ValidatedCategoryCode})
-var s_ValidatedCommunicationBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidatedCommunicationBody, Type: smithy.ShapeTypeString, Ext: &e_ValidatedCommunicationBody})
-var s_ValidatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidatedDateTime, Type: smithy.ShapeTypeString, Ext: &e_ValidatedDateTime})
-var s_ValidatedIssueTypeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidatedIssueTypeString, Type: smithy.ShapeTypeString, Ext: &e_ValidatedIssueTypeString})
-var s_ValidatedLanguageAvailability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidatedLanguageAvailability, Type: smithy.ShapeTypeString, Ext: &e_ValidatedLanguageAvailability})
-var s_ValidatedServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidatedServiceCode, Type: smithy.ShapeTypeString, Ext: &e_ValidatedServiceCode})
-var sAddAttachmentsToSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddAttachmentsToSetRequest, Members: &mAddAttachmentsToSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eAddAttachmentsToSetRequest})
-var sAddAttachmentsToSetRequest_attachmentSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachmentSetId", ID: &i_AttachmentSetId, Type: smithy.ShapeTypeString, Ext: &eAddAttachmentsToSetRequest_attachmentSetId})
-var sAddAttachmentsToSetRequest_attachments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachments", ID: &i_Attachments, Members: &m_Attachments, Type: smithy.ShapeTypeList, Ext: &eAddAttachmentsToSetRequest_attachments})
-var sAddAttachmentsToSetRequest_dryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eAddAttachmentsToSetRequest_dryRun})
-var sAddAttachmentsToSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddAttachmentsToSetResponse, Members: &mAddAttachmentsToSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eAddAttachmentsToSetResponse})
-var sAddAttachmentsToSetResponse_attachmentSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachmentSetId", ID: &i_AttachmentSetId, Type: smithy.ShapeTypeString, Ext: &eAddAttachmentsToSetResponse_attachmentSetId})
-var sAddAttachmentsToSetResponse_expiryTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiryTime", ID: &i_ExpiryTime, Type: smithy.ShapeTypeString, Ext: &eAddAttachmentsToSetResponse_expiryTime})
-var sAddCommunicationToCaseRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddCommunicationToCaseRequest, Members: &mAddCommunicationToCaseRequest, Type: smithy.ShapeTypeStructure, Ext: &eAddCommunicationToCaseRequest})
-var sAddCommunicationToCaseRequest_caseId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "caseId", ID: &i_CaseId, Type: smithy.ShapeTypeString, Ext: &eAddCommunicationToCaseRequest_caseId})
-var sAddCommunicationToCaseRequest_communicationBody = smithy.NewStaticSchema(smithy.StaticSchema{Member: "communicationBody", ID: &i_CommunicationBody, Type: smithy.ShapeTypeString, Ext: &eAddCommunicationToCaseRequest_communicationBody})
-var sAddCommunicationToCaseRequest_ccEmailAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ccEmailAddresses", ID: &i_CcEmailAddressList, Members: &m_CcEmailAddressList, Type: smithy.ShapeTypeList, Ext: &eAddCommunicationToCaseRequest_ccEmailAddresses})
-var sAddCommunicationToCaseRequest_attachmentSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachmentSetId", ID: &i_AttachmentSetId, Type: smithy.ShapeTypeString, Ext: &eAddCommunicationToCaseRequest_attachmentSetId})
-var sAddCommunicationToCaseRequest_uploadIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadIds", ID: &i_UploadIds, Members: &m_UploadIds, Type: smithy.ShapeTypeList, Ext: &eAddCommunicationToCaseRequest_uploadIds})
-var sAddCommunicationToCaseRequest_dryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eAddCommunicationToCaseRequest_dryRun})
-var sAddCommunicationToCaseResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddCommunicationToCaseResponse, Members: &mAddCommunicationToCaseResponse, Type: smithy.ShapeTypeStructure, Ext: &eAddCommunicationToCaseResponse})
-var sAddCommunicationToCaseResponse_result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "result", ID: &i_Result, Type: smithy.ShapeTypeBoolean, Ext: &eAddCommunicationToCaseResponse_result})
-var sCompleteAttachmentUploadRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteAttachmentUploadRequest, Members: &mCompleteAttachmentUploadRequest, Type: smithy.ShapeTypeStructure, Ext: &eCompleteAttachmentUploadRequest})
-var sCompleteAttachmentUploadRequest_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &eCompleteAttachmentUploadRequest_uploadId})
-var sCompleteAttachmentUploadRequest_completedUploads = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completedUploads", ID: &i_CompletedUploadList, Members: &m_CompletedUploadList, Type: smithy.ShapeTypeList, Ext: &eCompleteAttachmentUploadRequest_completedUploads})
-var sCompleteAttachmentUploadRequest_dryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eCompleteAttachmentUploadRequest_dryRun})
-var sCompleteAttachmentUploadResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteAttachmentUploadResponse, Members: &mCompleteAttachmentUploadResponse, Type: smithy.ShapeTypeStructure, Ext: &eCompleteAttachmentUploadResponse})
-var sCompleteAttachmentUploadResponse_uploadStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadStatus", ID: &iUploadStatus, Members: &mUploadStatus, Type: smithy.ShapeTypeEnum, Ext: &eCompleteAttachmentUploadResponse_uploadStatus})
-var sCreateCaseRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCaseRequest, Members: &mCreateCaseRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCaseRequest})
-var sCreateCaseRequest_subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subject", ID: &i_Subject, Type: smithy.ShapeTypeString, Ext: &eCreateCaseRequest_subject})
-var sCreateCaseRequest_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_ServiceCode2, Type: smithy.ShapeTypeString, Ext: &eCreateCaseRequest_serviceCode})
-var sCreateCaseRequest_severityCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "severityCode", ID: &i_SeverityCode, Type: smithy.ShapeTypeString, Ext: &eCreateCaseRequest_severityCode})
-var sCreateCaseRequest_categoryCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categoryCode", ID: &i_CategoryCode, Type: smithy.ShapeTypeString, Ext: &eCreateCaseRequest_categoryCode})
-var sCreateCaseRequest_communicationBody = smithy.NewStaticSchema(smithy.StaticSchema{Member: "communicationBody", ID: &i_CommunicationBody, Type: smithy.ShapeTypeString, Ext: &eCreateCaseRequest_communicationBody})
-var sCreateCaseRequest_ccEmailAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ccEmailAddresses", ID: &i_CcEmailAddressList, Members: &m_CcEmailAddressList, Type: smithy.ShapeTypeList, Ext: &eCreateCaseRequest_ccEmailAddresses})
-var sCreateCaseRequest_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &i_Language, Type: smithy.ShapeTypeString, Ext: &eCreateCaseRequest_language})
-var sCreateCaseRequest_issueType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issueType", ID: &i_IssueType, Type: smithy.ShapeTypeString, Ext: &eCreateCaseRequest_issueType})
-var sCreateCaseRequest_attachmentSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachmentSetId", ID: &i_AttachmentSetId, Type: smithy.ShapeTypeString, Ext: &eCreateCaseRequest_attachmentSetId})
-var sCreateCaseRequest_uploadIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadIds", ID: &i_UploadIds, Members: &m_UploadIds, Type: smithy.ShapeTypeList, Ext: &eCreateCaseRequest_uploadIds})
-var sCreateCaseRequest_dryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eCreateCaseRequest_dryRun})
-var sCreateCaseResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCaseResponse, Members: &mCreateCaseResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCaseResponse})
-var sCreateCaseResponse_caseId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "caseId", ID: &i_CaseId, Type: smithy.ShapeTypeString, Ext: &eCreateCaseResponse_caseId})
-var sDescribeAttachmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAttachmentRequest, Members: &mDescribeAttachmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAttachmentRequest})
-var sDescribeAttachmentRequest_attachmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachmentId", ID: &i_AttachmentId, Type: smithy.ShapeTypeString, Ext: &eDescribeAttachmentRequest_attachmentId})
-var sDescribeAttachmentRequest_dryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeAttachmentRequest_dryRun})
-var sDescribeAttachmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAttachmentResponse, Members: &mDescribeAttachmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAttachmentResponse})
-var sDescribeAttachmentResponse_attachment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachment", ID: &iAttachment, Members: &mAttachment, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAttachmentResponse_attachment})
-var sDescribeAttachmentUploadStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAttachmentUploadStatusRequest, Members: &mDescribeAttachmentUploadStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAttachmentUploadStatusRequest})
-var sDescribeAttachmentUploadStatusRequest_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &eDescribeAttachmentUploadStatusRequest_uploadId})
-var sDescribeAttachmentUploadStatusRequest_dryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeAttachmentUploadStatusRequest_dryRun})
-var sDescribeAttachmentUploadStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAttachmentUploadStatusResponse, Members: &mDescribeAttachmentUploadStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAttachmentUploadStatusResponse})
-var sDescribeAttachmentUploadStatusResponse_uploadStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadStatus", ID: &iUploadStatus, Members: &mUploadStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeAttachmentUploadStatusResponse_uploadStatus})
-var sDescribeAttachmentUploadStatusResponse_fileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileName", ID: &i_FileName, Type: smithy.ShapeTypeString, Ext: &eDescribeAttachmentUploadStatusResponse_fileName})
-var sDescribeAttachmentUploadStatusResponse_uploadProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadProgress", ID: &iUploadProgress, Members: &mUploadProgress, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAttachmentUploadStatusResponse_uploadProgress})
-var sDescribeCasesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCasesRequest, Members: &mDescribeCasesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCasesRequest})
-var sDescribeCasesRequest_caseIdList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "caseIdList", ID: &i_CaseIdList, Members: &m_CaseIdList, Type: smithy.ShapeTypeList, Ext: &eDescribeCasesRequest_caseIdList})
-var sDescribeCasesRequest_displayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayId", ID: &i_DisplayId, Type: smithy.ShapeTypeString, Ext: &eDescribeCasesRequest_displayId})
-var sDescribeCasesRequest_afterTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "afterTime", ID: &i_AfterTime, Type: smithy.ShapeTypeString, Ext: &eDescribeCasesRequest_afterTime})
-var sDescribeCasesRequest_beforeTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "beforeTime", ID: &i_BeforeTime, Type: smithy.ShapeTypeString, Ext: &eDescribeCasesRequest_beforeTime})
-var sDescribeCasesRequest_includeResolvedCases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeResolvedCases", ID: &i_IncludeResolvedCases, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeCasesRequest_includeResolvedCases})
-var sDescribeCasesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeCasesRequest_nextToken})
-var sDescribeCasesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeCasesRequest_maxResults})
-var sDescribeCasesRequest_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &i_Language, Type: smithy.ShapeTypeString, Ext: &eDescribeCasesRequest_language})
-var sDescribeCasesRequest_includeCommunications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeCommunications", ID: &i_IncludeCommunications, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeCasesRequest_includeCommunications})
-var sDescribeCasesRequest_dryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeCasesRequest_dryRun})
-var sDescribeCasesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCasesResponse, Members: &mDescribeCasesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCasesResponse})
-var sDescribeCasesResponse_cases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cases", ID: &i_CaseList, Members: &m_CaseList, Type: smithy.ShapeTypeList, Ext: &eDescribeCasesResponse_cases})
-var sDescribeCasesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeCasesResponse_nextToken})
-var sDescribeCommunicationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCommunicationsRequest, Members: &mDescribeCommunicationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCommunicationsRequest})
-var sDescribeCommunicationsRequest_caseId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "caseId", ID: &i_CaseId, Type: smithy.ShapeTypeString, Ext: &eDescribeCommunicationsRequest_caseId})
-var sDescribeCommunicationsRequest_beforeTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "beforeTime", ID: &i_BeforeTime, Type: smithy.ShapeTypeString, Ext: &eDescribeCommunicationsRequest_beforeTime})
-var sDescribeCommunicationsRequest_afterTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "afterTime", ID: &i_AfterTime, Type: smithy.ShapeTypeString, Ext: &eDescribeCommunicationsRequest_afterTime})
-var sDescribeCommunicationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeCommunicationsRequest_nextToken})
-var sDescribeCommunicationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeCommunicationsRequest_maxResults})
-var sDescribeCommunicationsRequest_dryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeCommunicationsRequest_dryRun})
-var sDescribeCommunicationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCommunicationsResponse, Members: &mDescribeCommunicationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCommunicationsResponse})
-var sDescribeCommunicationsResponse_communications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "communications", ID: &i_CommunicationList, Members: &m_CommunicationList, Type: smithy.ShapeTypeList, Ext: &eDescribeCommunicationsResponse_communications})
-var sDescribeCommunicationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeCommunicationsResponse_nextToken})
-var sDescribeCreateCaseOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCreateCaseOptionsRequest, Members: &mDescribeCreateCaseOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCreateCaseOptionsRequest})
-var sDescribeCreateCaseOptionsRequest_issueType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issueType", ID: &i_IssueType, Type: smithy.ShapeTypeString, Ext: &eDescribeCreateCaseOptionsRequest_issueType})
-var sDescribeCreateCaseOptionsRequest_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_ServiceCode2, Type: smithy.ShapeTypeString, Ext: &eDescribeCreateCaseOptionsRequest_serviceCode})
-var sDescribeCreateCaseOptionsRequest_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &i_Language, Type: smithy.ShapeTypeString, Ext: &eDescribeCreateCaseOptionsRequest_language})
-var sDescribeCreateCaseOptionsRequest_categoryCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categoryCode", ID: &i_CategoryCode, Type: smithy.ShapeTypeString, Ext: &eDescribeCreateCaseOptionsRequest_categoryCode})
-var sDescribeCreateCaseOptionsRequest_dryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeCreateCaseOptionsRequest_dryRun})
-var sDescribeCreateCaseOptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCreateCaseOptionsResponse, Members: &mDescribeCreateCaseOptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCreateCaseOptionsResponse})
-var sDescribeCreateCaseOptionsResponse_languageAvailability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "languageAvailability", ID: &i_ValidatedLanguageAvailability, Type: smithy.ShapeTypeString, Ext: &eDescribeCreateCaseOptionsResponse_languageAvailability})
-var sDescribeCreateCaseOptionsResponse_communicationTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "communicationTypes", ID: &i_CommunicationTypeOptionsList, Members: &m_CommunicationTypeOptionsList, Type: smithy.ShapeTypeList, Ext: &eDescribeCreateCaseOptionsResponse_communicationTypes})
-var sDescribeServicesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServicesRequest, Members: &mDescribeServicesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServicesRequest})
-var sDescribeServicesRequest_serviceCodeList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCodeList", ID: &i_ServiceCodeList, Members: &m_ServiceCodeList, Type: smithy.ShapeTypeList, Ext: &eDescribeServicesRequest_serviceCodeList})
-var sDescribeServicesRequest_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &i_Language, Type: smithy.ShapeTypeString, Ext: &eDescribeServicesRequest_language})
-var sDescribeServicesRequest_dryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeServicesRequest_dryRun})
-var sDescribeServicesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServicesResponse, Members: &mDescribeServicesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServicesResponse})
-var sDescribeServicesResponse_services = smithy.NewStaticSchema(smithy.StaticSchema{Member: "services", ID: &i_ServiceList, Members: &m_ServiceList, Type: smithy.ShapeTypeList, Ext: &eDescribeServicesResponse_services})
-var sDescribeSeverityLevelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSeverityLevelsRequest, Members: &mDescribeSeverityLevelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSeverityLevelsRequest})
-var sDescribeSeverityLevelsRequest_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &i_Language, Type: smithy.ShapeTypeString, Ext: &eDescribeSeverityLevelsRequest_language})
-var sDescribeSeverityLevelsRequest_dryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeSeverityLevelsRequest_dryRun})
-var sDescribeSeverityLevelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSeverityLevelsResponse, Members: &mDescribeSeverityLevelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSeverityLevelsResponse})
-var sDescribeSeverityLevelsResponse_severityLevels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "severityLevels", ID: &i_SeverityLevelsList, Members: &m_SeverityLevelsList, Type: smithy.ShapeTypeList, Ext: &eDescribeSeverityLevelsResponse_severityLevels})
-var sDescribeSupportedLanguagesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSupportedLanguagesRequest, Members: &mDescribeSupportedLanguagesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSupportedLanguagesRequest})
-var sDescribeSupportedLanguagesRequest_issueType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issueType", ID: &i_ValidatedIssueTypeString, Type: smithy.ShapeTypeString, Ext: &eDescribeSupportedLanguagesRequest_issueType})
-var sDescribeSupportedLanguagesRequest_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_ValidatedServiceCode, Type: smithy.ShapeTypeString, Ext: &eDescribeSupportedLanguagesRequest_serviceCode})
-var sDescribeSupportedLanguagesRequest_categoryCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categoryCode", ID: &i_ValidatedCategoryCode, Type: smithy.ShapeTypeString, Ext: &eDescribeSupportedLanguagesRequest_categoryCode})
-var sDescribeSupportedLanguagesRequest_dryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeSupportedLanguagesRequest_dryRun})
-var sDescribeSupportedLanguagesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSupportedLanguagesResponse, Members: &mDescribeSupportedLanguagesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSupportedLanguagesResponse})
-var sDescribeSupportedLanguagesResponse_supportedLanguages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedLanguages", ID: &i_SupportedLanguagesList, Members: &m_SupportedLanguagesList, Type: smithy.ShapeTypeList, Ext: &eDescribeSupportedLanguagesResponse_supportedLanguages})
-var sDescribeTrustedAdvisorCheckRefreshStatusesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustedAdvisorCheckRefreshStatusesRequest, Members: &mDescribeTrustedAdvisorCheckRefreshStatusesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrustedAdvisorCheckRefreshStatusesRequest})
-var sDescribeTrustedAdvisorCheckRefreshStatusesRequest_checkIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkIds", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eDescribeTrustedAdvisorCheckRefreshStatusesRequest_checkIds})
-var sDescribeTrustedAdvisorCheckRefreshStatusesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustedAdvisorCheckRefreshStatusesResponse, Members: &mDescribeTrustedAdvisorCheckRefreshStatusesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrustedAdvisorCheckRefreshStatusesResponse})
-var sDescribeTrustedAdvisorCheckRefreshStatusesResponse_statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statuses", ID: &i_TrustedAdvisorCheckRefreshStatusList, Members: &m_TrustedAdvisorCheckRefreshStatusList, Type: smithy.ShapeTypeList, Ext: &eDescribeTrustedAdvisorCheckRefreshStatusesResponse_statuses})
-var sDescribeTrustedAdvisorCheckResultRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustedAdvisorCheckResultRequest, Members: &mDescribeTrustedAdvisorCheckResultRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrustedAdvisorCheckResultRequest})
-var sDescribeTrustedAdvisorCheckResultRequest_checkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeTrustedAdvisorCheckResultRequest_checkId})
-var sDescribeTrustedAdvisorCheckResultRequest_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeTrustedAdvisorCheckResultRequest_language})
-var sDescribeTrustedAdvisorCheckResultResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustedAdvisorCheckResultResponse, Members: &mDescribeTrustedAdvisorCheckResultResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrustedAdvisorCheckResultResponse})
-var sDescribeTrustedAdvisorCheckResultResponse_result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "result", ID: &iTrustedAdvisorCheckResult, Members: &mTrustedAdvisorCheckResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrustedAdvisorCheckResultResponse_result})
-var sDescribeTrustedAdvisorChecksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustedAdvisorChecksRequest, Members: &mDescribeTrustedAdvisorChecksRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrustedAdvisorChecksRequest})
-var sDescribeTrustedAdvisorChecksRequest_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeTrustedAdvisorChecksRequest_language})
-var sDescribeTrustedAdvisorChecksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustedAdvisorChecksResponse, Members: &mDescribeTrustedAdvisorChecksResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrustedAdvisorChecksResponse})
-var sDescribeTrustedAdvisorChecksResponse_checks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checks", ID: &i_TrustedAdvisorCheckList, Members: &m_TrustedAdvisorCheckList, Type: smithy.ShapeTypeList, Ext: &eDescribeTrustedAdvisorChecksResponse_checks})
-var sDescribeTrustedAdvisorCheckSummariesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustedAdvisorCheckSummariesRequest, Members: &mDescribeTrustedAdvisorCheckSummariesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrustedAdvisorCheckSummariesRequest})
-var sDescribeTrustedAdvisorCheckSummariesRequest_checkIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkIds", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eDescribeTrustedAdvisorCheckSummariesRequest_checkIds})
-var sDescribeTrustedAdvisorCheckSummariesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustedAdvisorCheckSummariesResponse, Members: &mDescribeTrustedAdvisorCheckSummariesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrustedAdvisorCheckSummariesResponse})
-var sDescribeTrustedAdvisorCheckSummariesResponse_summaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summaries", ID: &i_TrustedAdvisorCheckSummaryList, Members: &m_TrustedAdvisorCheckSummaryList, Type: smithy.ShapeTypeList, Ext: &eDescribeTrustedAdvisorCheckSummariesResponse_summaries})
-var sGetAttachmentDownloadLinkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAttachmentDownloadLinkRequest, Members: &mGetAttachmentDownloadLinkRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAttachmentDownloadLinkRequest})
-var sGetAttachmentDownloadLinkRequest_attachmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachmentId", ID: &i_AttachmentId, Type: smithy.ShapeTypeString, Ext: &eGetAttachmentDownloadLinkRequest_attachmentId})
-var sGetAttachmentDownloadLinkRequest_dryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eGetAttachmentDownloadLinkRequest_dryRun})
-var sGetAttachmentDownloadLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAttachmentDownloadLinkResponse, Members: &mGetAttachmentDownloadLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAttachmentDownloadLinkResponse})
-var sGetAttachmentDownloadLinkResponse_fileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileName", ID: &i_FileName, Type: smithy.ShapeTypeString, Ext: &eGetAttachmentDownloadLinkResponse_fileName})
-var sGetAttachmentDownloadLinkResponse_downloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "downloadUrl", ID: &iDownloadUrl, Members: &mDownloadUrl, Type: smithy.ShapeTypeStructure, Ext: &eGetAttachmentDownloadLinkResponse_downloadUrl})
-var sGetAttachmentUploadLinksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAttachmentUploadLinksRequest, Members: &mGetAttachmentUploadLinksRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAttachmentUploadLinksRequest})
-var sGetAttachmentUploadLinksRequest_fileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileName", ID: &i_FileName, Type: smithy.ShapeTypeString, Ext: &eGetAttachmentUploadLinksRequest_fileName})
-var sGetAttachmentUploadLinksRequest_fileSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSizeBytes", ID: &i_FileSize, Type: smithy.ShapeTypeLong, Ext: &eGetAttachmentUploadLinksRequest_fileSizeBytes})
-var sGetAttachmentUploadLinksRequest_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &eGetAttachmentUploadLinksRequest_uploadId})
-var sGetAttachmentUploadLinksRequest_uploadRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadRange", ID: &iUploadRange, Members: &mUploadRange, Type: smithy.ShapeTypeStructure, Ext: &eGetAttachmentUploadLinksRequest_uploadRange})
-var sGetAttachmentUploadLinksRequest_dryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eGetAttachmentUploadLinksRequest_dryRun})
-var sGetAttachmentUploadLinksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAttachmentUploadLinksResponse, Members: &mGetAttachmentUploadLinksResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAttachmentUploadLinksResponse})
-var sGetAttachmentUploadLinksResponse_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &eGetAttachmentUploadLinksResponse_uploadId})
-var sGetAttachmentUploadLinksResponse_partSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partSizeBytes", ID: &i_PartSizeBytes, Type: smithy.ShapeTypeLong, Ext: &eGetAttachmentUploadLinksResponse_partSizeBytes})
-var sGetAttachmentUploadLinksResponse_totalParts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalParts", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eGetAttachmentUploadLinksResponse_totalParts})
-var sGetAttachmentUploadLinksResponse_nextIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextIndex", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eGetAttachmentUploadLinksResponse_nextIndex})
-var sGetAttachmentUploadLinksResponse_uploadUrls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadUrls", ID: &i_UploadUrlList, Members: &m_UploadUrlList, Type: smithy.ShapeTypeList, Ext: &eGetAttachmentUploadLinksResponse_uploadUrls})
-var sRefreshTrustedAdvisorCheckRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRefreshTrustedAdvisorCheckRequest, Members: &mRefreshTrustedAdvisorCheckRequest, Type: smithy.ShapeTypeStructure, Ext: &eRefreshTrustedAdvisorCheckRequest})
-var sRefreshTrustedAdvisorCheckRequest_checkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eRefreshTrustedAdvisorCheckRequest_checkId})
-var sRefreshTrustedAdvisorCheckResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRefreshTrustedAdvisorCheckResponse, Members: &mRefreshTrustedAdvisorCheckResponse, Type: smithy.ShapeTypeStructure, Ext: &eRefreshTrustedAdvisorCheckResponse})
-var sRefreshTrustedAdvisorCheckResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTrustedAdvisorCheckRefreshStatus, Members: &mTrustedAdvisorCheckRefreshStatus, Type: smithy.ShapeTypeStructure, Ext: &eRefreshTrustedAdvisorCheckResponse_status})
-var sResolveCaseRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResolveCaseRequest, Members: &mResolveCaseRequest, Type: smithy.ShapeTypeStructure, Ext: &eResolveCaseRequest})
-var sResolveCaseRequest_caseId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "caseId", ID: &i_CaseId, Type: smithy.ShapeTypeString, Ext: &eResolveCaseRequest_caseId})
-var sResolveCaseRequest_dryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eResolveCaseRequest_dryRun})
-var sResolveCaseResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResolveCaseResponse, Members: &mResolveCaseResponse, Type: smithy.ShapeTypeStructure, Ext: &eResolveCaseResponse})
-var sResolveCaseResponse_initialCaseStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initialCaseStatus", ID: &i_CaseStatus, Type: smithy.ShapeTypeString, Ext: &eResolveCaseResponse_initialCaseStatus})
-var sResolveCaseResponse_finalCaseStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "finalCaseStatus", ID: &i_CaseStatus, Type: smithy.ShapeTypeString, Ext: &eResolveCaseResponse_finalCaseStatus})
-
-var AddAttachmentsToSet = &sAddAttachmentsToSet
-
-var AddCommunicationToCase = &sAddCommunicationToCase
-
-var CompleteAttachmentUpload = &sCompleteAttachmentUpload
-
-var CreateCase = &sCreateCase
-
-var DescribeAttachment = &sDescribeAttachment
-
-var DescribeAttachmentUploadStatus = &sDescribeAttachmentUploadStatus
-
-var DescribeCases = &sDescribeCases
-
-var DescribeCommunications = &sDescribeCommunications
-
-var DescribeCreateCaseOptions = &sDescribeCreateCaseOptions
-
-var DescribeServices = &sDescribeServices
-
-var DescribeSeverityLevels = &sDescribeSeverityLevels
-
-var DescribeSupportedLanguages = &sDescribeSupportedLanguages
-
-var DescribeTrustedAdvisorCheckRefreshStatuses = &sDescribeTrustedAdvisorCheckRefreshStatuses
-
-var DescribeTrustedAdvisorCheckResult = &sDescribeTrustedAdvisorCheckResult
-
-var DescribeTrustedAdvisorChecks = &sDescribeTrustedAdvisorChecks
-
-var DescribeTrustedAdvisorCheckSummaries = &sDescribeTrustedAdvisorCheckSummaries
-
-var GetAttachmentDownloadLink = &sGetAttachmentDownloadLink
-
-var GetAttachmentUploadLinks = &sGetAttachmentUploadLinks
-
-var RefreshTrustedAdvisorCheck = &sRefreshTrustedAdvisorCheck
-
-var ResolveCase = &sResolveCase
-
-var _AWSSupport_20130415 = &s_AWSSupport_20130415
-
-var _AfterTime = &s_AfterTime
-
-var Attachment = &sAttachment
-var Attachment_fileName = &sAttachment_fileName
-var Attachment_data = &sAttachment_data
-
-var AttachmentDetails = &sAttachmentDetails
-var AttachmentDetails_attachmentId = &sAttachmentDetails_attachmentId
-var AttachmentDetails_fileName = &sAttachmentDetails_fileName
-
-var _AttachmentId = &s_AttachmentId
-
-var AttachmentIdNotFound = &sAttachmentIdNotFound
-var AttachmentIdNotFound_message = &sAttachmentIdNotFound_message
-
-var AttachmentLimitExceeded = &sAttachmentLimitExceeded
-var AttachmentLimitExceeded_message = &sAttachmentLimitExceeded_message
-
-var _Attachments = &s_Attachments
-var _Attachments_member = &s_Attachments_member
-
-var _AttachmentSet = &s_AttachmentSet
-var _AttachmentSet_member = &s_AttachmentSet_member
-
-var AttachmentSetExpired = &sAttachmentSetExpired
-var AttachmentSetExpired_message = &sAttachmentSetExpired_message
-
-var _AttachmentSetId = &s_AttachmentSetId
-
-var AttachmentSetIdNotFound = &sAttachmentSetIdNotFound
-var AttachmentSetIdNotFound_message = &sAttachmentSetIdNotFound_message
-
-var AttachmentSetSizeLimitExceeded = &sAttachmentSetSizeLimitExceeded
-var AttachmentSetSizeLimitExceeded_message = &sAttachmentSetSizeLimitExceeded_message
-
-var _AvailabilityErrorMessage = &s_AvailabilityErrorMessage
-
-var _BeforeTime = &s_BeforeTime
-
-var _Boolean = &s_Boolean
-
-var CaseCreationLimitExceeded = &sCaseCreationLimitExceeded
-var CaseCreationLimitExceeded_message = &sCaseCreationLimitExceeded_message
-
-var CaseDetails = &sCaseDetails
-var CaseDetails_caseId = &sCaseDetails_caseId
-var CaseDetails_displayId = &sCaseDetails_displayId
-var CaseDetails_subject = &sCaseDetails_subject
-var CaseDetails_status = &sCaseDetails_status
-var CaseDetails_serviceCode = &sCaseDetails_serviceCode
-var CaseDetails_categoryCode = &sCaseDetails_categoryCode
-var CaseDetails_severityCode = &sCaseDetails_severityCode
-var CaseDetails_submittedBy = &sCaseDetails_submittedBy
-var CaseDetails_timeCreated = &sCaseDetails_timeCreated
-var CaseDetails_recentCommunications = &sCaseDetails_recentCommunications
-var CaseDetails_ccEmailAddresses = &sCaseDetails_ccEmailAddresses
-var CaseDetails_language = &sCaseDetails_language
-
-var _CaseId = &s_CaseId
-
-var _CaseIdList = &s_CaseIdList
-var _CaseIdList_member = &s_CaseIdList_member
-
-var CaseIdNotFound = &sCaseIdNotFound
-var CaseIdNotFound_message = &sCaseIdNotFound_message
-
-var _CaseList = &s_CaseList
-var _CaseList_member = &s_CaseList_member
-
-var _CaseStatus = &s_CaseStatus
-
-var Category = &sCategory
-var Category_code = &sCategory_code
-var Category_name = &sCategory_name
-
-var _CategoryCode = &s_CategoryCode
-
-var _CategoryList = &s_CategoryList
-var _CategoryList_member = &s_CategoryList_member
-
-var _CategoryName = &s_CategoryName
-
-var _CcEmailAddress = &s_CcEmailAddress
-
-var _CcEmailAddressList = &s_CcEmailAddressList
-var _CcEmailAddressList_member = &s_CcEmailAddressList_member
-
-var _Code = &s_Code
-
-var Communication = &sCommunication
-var Communication_caseId = &sCommunication_caseId
-var Communication_body = &sCommunication_body
-var Communication_submittedBy = &sCommunication_submittedBy
-var Communication_timeCreated = &sCommunication_timeCreated
-var Communication_attachments = &sCommunication_attachments
-var Communication_attachmentSet = &sCommunication_attachmentSet
-
-var _CommunicationBody = &s_CommunicationBody
-
-var _CommunicationList = &s_CommunicationList
-var _CommunicationList_member = &s_CommunicationList_member
-
-var CommunicationTypeOptions = &sCommunicationTypeOptions
-var CommunicationTypeOptions_type = &sCommunicationTypeOptions_type
-var CommunicationTypeOptions_supportedHours = &sCommunicationTypeOptions_supportedHours
-var CommunicationTypeOptions_datesWithoutSupport = &sCommunicationTypeOptions_datesWithoutSupport
-
-var _CommunicationTypeOptionsList = &s_CommunicationTypeOptionsList
-var _CommunicationTypeOptionsList_member = &s_CommunicationTypeOptionsList_member
-
-var CompletedUpload = &sCompletedUpload
-var CompletedUpload_partIndex = &sCompletedUpload_partIndex
-var CompletedUpload_eTag = &sCompletedUpload_eTag
-
-var _CompletedUploadList = &s_CompletedUploadList
-var _CompletedUploadList_member = &s_CompletedUploadList_member
-
-var _CoralAvailabilityThrottledResource = &s_CoralAvailabilityThrottledResource
-
-var _CoralAvailabilityThrottlingReason = &s_CoralAvailabilityThrottlingReason
-
-var _Data = &s_Data
-
-var DateInterval = &sDateInterval
-var DateInterval_startDateTime = &sDateInterval_startDateTime
-var DateInterval_endDateTime = &sDateInterval_endDateTime
-
-var _DatesWithoutSupportList = &s_DatesWithoutSupportList
-var _DatesWithoutSupportList_member = &s_DatesWithoutSupportList_member
-
-var DescribeAttachmentLimitExceeded = &sDescribeAttachmentLimitExceeded
-var DescribeAttachmentLimitExceeded_message = &sDescribeAttachmentLimitExceeded_message
-
-var _Display = &s_Display
-
-var _DisplayId = &s_DisplayId
-
-var _Double = &s_Double
-
-var DownloadUrl = &sDownloadUrl
-var DownloadUrl_url = &sDownloadUrl_url
-var DownloadUrl_expiryDate = &sDownloadUrl_expiryDate
-
-var DryRunOperationException = &sDryRunOperationException
-var DryRunOperationException_message = &sDryRunOperationException_message
-
-var _EndIndex = &s_EndIndex
-
-var _EndTime = &s_EndTime
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _ETag = &s_ETag
-
-var _ExpiryTime = &s_ExpiryTime
-
-var _FieldIntegerValue = &s_FieldIntegerValue
-
-var _FileName = &s_FileName
-
-var _FileSize = &s_FileSize
-
-var _HttpsUrl = &s_HttpsUrl
-
-var _IncludeCommunications = &s_IncludeCommunications
-
-var _IncludeResolvedCases = &s_IncludeResolvedCases
-
-var _Integer = &s_Integer
-
-var InternalServerError = &sInternalServerError
-var InternalServerError_message = &sInternalServerError_message
-
-var _IssueType = &s_IssueType
-
-var _Language = &s_Language
-
-var _Long = &s_Long
-
-var _MaxResults = &s_MaxResults
-
-var _NextToken = &s_NextToken
-
-var _NullableBooleanType = &s_NullableBooleanType
-
-var _PartSizeBytes = &s_PartSizeBytes
-
-var RecentCaseCommunications = &sRecentCaseCommunications
-var RecentCaseCommunications_communications = &sRecentCaseCommunications_communications
-var RecentCaseCommunications_nextToken = &sRecentCaseCommunications_nextToken
-
-var _Result = &s_Result
-
-var Service = &sService
-var Service_code = &sService_code
-var Service_name = &sService_name
-var Service_categories = &sService_categories
-
-var _ServiceCode = &s_ServiceCode
-
-var _ServiceCode2 = &s_ServiceCode2
-
-var _ServiceCodeList = &s_ServiceCodeList
-var _ServiceCodeList_member = &s_ServiceCodeList_member
-
-var _ServiceList = &s_ServiceList
-var _ServiceList_member = &s_ServiceList_member
-
-var _ServiceName = &s_ServiceName
-
-var _SeverityCode = &s_SeverityCode
-
-var SeverityLevel = &sSeverityLevel
-var SeverityLevel_code = &sSeverityLevel_code
-var SeverityLevel_name = &sSeverityLevel_name
-
-var _SeverityLevelCode = &s_SeverityLevelCode
-
-var _SeverityLevelName = &s_SeverityLevelName
-
-var _SeverityLevelsList = &s_SeverityLevelsList
-var _SeverityLevelsList_member = &s_SeverityLevelsList_member
-
-var _StartIndex = &s_StartIndex
-
-var _StartTime = &s_StartTime
-
-var _Status = &s_Status
-
-var _String = &s_String
-
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
-
-var _Subject = &s_Subject
-
-var _SubmittedBy = &s_SubmittedBy
-
-var SupportedHour = &sSupportedHour
-var SupportedHour_startTime = &sSupportedHour_startTime
-var SupportedHour_endTime = &sSupportedHour_endTime
-
-var _SupportedHoursList = &s_SupportedHoursList
-var _SupportedHoursList_member = &s_SupportedHoursList_member
-
-var SupportedLanguage = &sSupportedLanguage
-var SupportedLanguage_code = &sSupportedLanguage_code
-var SupportedLanguage_language = &sSupportedLanguage_language
-var SupportedLanguage_display = &sSupportedLanguage_display
-
-var _SupportedLanguagesList = &s_SupportedLanguagesList
-var _SupportedLanguagesList_member = &s_SupportedLanguagesList_member
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_throttlingReasons = &sThrottlingException_throttlingReasons
-
-var ThrottlingReason = &sThrottlingReason
-var ThrottlingReason_reason = &sThrottlingReason_reason
-var ThrottlingReason_resource = &sThrottlingReason_resource
-
-var _ThrottlingReasonList = &s_ThrottlingReasonList
-var _ThrottlingReasonList_member = &s_ThrottlingReasonList_member
-
-var _TimeCreated = &s_TimeCreated
-
-var TrustedAdvisorCategorySpecificSummary = &sTrustedAdvisorCategorySpecificSummary
-var TrustedAdvisorCategorySpecificSummary_costOptimizing = &sTrustedAdvisorCategorySpecificSummary_costOptimizing
-
-var TrustedAdvisorCheckDescription = &sTrustedAdvisorCheckDescription
-var TrustedAdvisorCheckDescription_id = &sTrustedAdvisorCheckDescription_id
-var TrustedAdvisorCheckDescription_name = &sTrustedAdvisorCheckDescription_name
-var TrustedAdvisorCheckDescription_description = &sTrustedAdvisorCheckDescription_description
-var TrustedAdvisorCheckDescription_category = &sTrustedAdvisorCheckDescription_category
-var TrustedAdvisorCheckDescription_metadata = &sTrustedAdvisorCheckDescription_metadata
-
-var _TrustedAdvisorCheckList = &s_TrustedAdvisorCheckList
-var _TrustedAdvisorCheckList_member = &s_TrustedAdvisorCheckList_member
-
-var TrustedAdvisorCheckRefreshStatus = &sTrustedAdvisorCheckRefreshStatus
-var TrustedAdvisorCheckRefreshStatus_checkId = &sTrustedAdvisorCheckRefreshStatus_checkId
-var TrustedAdvisorCheckRefreshStatus_status = &sTrustedAdvisorCheckRefreshStatus_status
-var TrustedAdvisorCheckRefreshStatus_millisUntilNextRefreshable = &sTrustedAdvisorCheckRefreshStatus_millisUntilNextRefreshable
-
-var _TrustedAdvisorCheckRefreshStatusList = &s_TrustedAdvisorCheckRefreshStatusList
-var _TrustedAdvisorCheckRefreshStatusList_member = &s_TrustedAdvisorCheckRefreshStatusList_member
-
-var TrustedAdvisorCheckResult = &sTrustedAdvisorCheckResult
-var TrustedAdvisorCheckResult_checkId = &sTrustedAdvisorCheckResult_checkId
-var TrustedAdvisorCheckResult_timestamp = &sTrustedAdvisorCheckResult_timestamp
-var TrustedAdvisorCheckResult_status = &sTrustedAdvisorCheckResult_status
-var TrustedAdvisorCheckResult_resourcesSummary = &sTrustedAdvisorCheckResult_resourcesSummary
-var TrustedAdvisorCheckResult_categorySpecificSummary = &sTrustedAdvisorCheckResult_categorySpecificSummary
-var TrustedAdvisorCheckResult_flaggedResources = &sTrustedAdvisorCheckResult_flaggedResources
-
-var TrustedAdvisorCheckSummary = &sTrustedAdvisorCheckSummary
-var TrustedAdvisorCheckSummary_checkId = &sTrustedAdvisorCheckSummary_checkId
-var TrustedAdvisorCheckSummary_timestamp = &sTrustedAdvisorCheckSummary_timestamp
-var TrustedAdvisorCheckSummary_status = &sTrustedAdvisorCheckSummary_status
-var TrustedAdvisorCheckSummary_hasFlaggedResources = &sTrustedAdvisorCheckSummary_hasFlaggedResources
-var TrustedAdvisorCheckSummary_resourcesSummary = &sTrustedAdvisorCheckSummary_resourcesSummary
-var TrustedAdvisorCheckSummary_categorySpecificSummary = &sTrustedAdvisorCheckSummary_categorySpecificSummary
-
-var _TrustedAdvisorCheckSummaryList = &s_TrustedAdvisorCheckSummaryList
-var _TrustedAdvisorCheckSummaryList_member = &s_TrustedAdvisorCheckSummaryList_member
-
-var TrustedAdvisorCostOptimizingSummary = &sTrustedAdvisorCostOptimizingSummary
-var TrustedAdvisorCostOptimizingSummary_estimatedMonthlySavings = &sTrustedAdvisorCostOptimizingSummary_estimatedMonthlySavings
-var TrustedAdvisorCostOptimizingSummary_estimatedPercentMonthlySavings = &sTrustedAdvisorCostOptimizingSummary_estimatedPercentMonthlySavings
-
-var TrustedAdvisorResourceDetail = &sTrustedAdvisorResourceDetail
-var TrustedAdvisorResourceDetail_status = &sTrustedAdvisorResourceDetail_status
-var TrustedAdvisorResourceDetail_region = &sTrustedAdvisorResourceDetail_region
-var TrustedAdvisorResourceDetail_resourceId = &sTrustedAdvisorResourceDetail_resourceId
-var TrustedAdvisorResourceDetail_isSuppressed = &sTrustedAdvisorResourceDetail_isSuppressed
-var TrustedAdvisorResourceDetail_metadata = &sTrustedAdvisorResourceDetail_metadata
-
-var _TrustedAdvisorResourceDetailList = &s_TrustedAdvisorResourceDetailList
-var _TrustedAdvisorResourceDetailList_member = &s_TrustedAdvisorResourceDetailList_member
-
-var TrustedAdvisorResourcesSummary = &sTrustedAdvisorResourcesSummary
-var TrustedAdvisorResourcesSummary_resourcesProcessed = &sTrustedAdvisorResourcesSummary_resourcesProcessed
-var TrustedAdvisorResourcesSummary_resourcesFlagged = &sTrustedAdvisorResourcesSummary_resourcesFlagged
-var TrustedAdvisorResourcesSummary_resourcesIgnored = &sTrustedAdvisorResourcesSummary_resourcesIgnored
-var TrustedAdvisorResourcesSummary_resourcesSuppressed = &sTrustedAdvisorResourcesSummary_resourcesSuppressed
-
-var _Type = &s_Type
-
-var _UploadId = &s_UploadId
-
-var UploadIdNotFound = &sUploadIdNotFound
-var UploadIdNotFound_message = &sUploadIdNotFound_message
-
-var _UploadIds = &s_UploadIds
-var _UploadIds_member = &s_UploadIds_member
-
-var UploadProgress = &sUploadProgress
-var UploadProgress_totalParts = &sUploadProgress_totalParts
-var UploadProgress_completedPartsCount = &sUploadProgress_completedPartsCount
-
-var UploadRange = &sUploadRange
-var UploadRange_startIndex = &sUploadRange_startIndex
-var UploadRange_endIndex = &sUploadRange_endIndex
-
-var UploadStatus = &sUploadStatus
-var UploadStatus_ATTACHMENT_READY = &sUploadStatus_ATTACHMENT_READY
-var UploadStatus_ATTACHMENT_NOT_READY = &sUploadStatus_ATTACHMENT_NOT_READY
-var UploadStatus_FAILED = &sUploadStatus_FAILED
-
-var UploadUrl = &sUploadUrl
-var UploadUrl_url = &sUploadUrl_url
-var UploadUrl_partIndex = &sUploadUrl_partIndex
-var UploadUrl_expiryDate = &sUploadUrl_expiryDate
-
-var _UploadUrlList = &s_UploadUrlList
-var _UploadUrlList_member = &s_UploadUrlList_member
-
-var _ValidatedCategoryCode = &s_ValidatedCategoryCode
-
-var _ValidatedCommunicationBody = &s_ValidatedCommunicationBody
-
-var _ValidatedDateTime = &s_ValidatedDateTime
-
-var _ValidatedIssueTypeString = &s_ValidatedIssueTypeString
-
-var _ValidatedLanguageAvailability = &s_ValidatedLanguageAvailability
-
-var _ValidatedServiceCode = &s_ValidatedServiceCode
-
-var AddAttachmentsToSetRequest = &sAddAttachmentsToSetRequest
-var AddAttachmentsToSetRequest_attachmentSetId = &sAddAttachmentsToSetRequest_attachmentSetId
-var AddAttachmentsToSetRequest_attachments = &sAddAttachmentsToSetRequest_attachments
-var AddAttachmentsToSetRequest_dryRun = &sAddAttachmentsToSetRequest_dryRun
-
-var AddAttachmentsToSetResponse = &sAddAttachmentsToSetResponse
-var AddAttachmentsToSetResponse_attachmentSetId = &sAddAttachmentsToSetResponse_attachmentSetId
-var AddAttachmentsToSetResponse_expiryTime = &sAddAttachmentsToSetResponse_expiryTime
-
-var AddCommunicationToCaseRequest = &sAddCommunicationToCaseRequest
-var AddCommunicationToCaseRequest_caseId = &sAddCommunicationToCaseRequest_caseId
-var AddCommunicationToCaseRequest_communicationBody = &sAddCommunicationToCaseRequest_communicationBody
-var AddCommunicationToCaseRequest_ccEmailAddresses = &sAddCommunicationToCaseRequest_ccEmailAddresses
-var AddCommunicationToCaseRequest_attachmentSetId = &sAddCommunicationToCaseRequest_attachmentSetId
-var AddCommunicationToCaseRequest_uploadIds = &sAddCommunicationToCaseRequest_uploadIds
-var AddCommunicationToCaseRequest_dryRun = &sAddCommunicationToCaseRequest_dryRun
-
-var AddCommunicationToCaseResponse = &sAddCommunicationToCaseResponse
-var AddCommunicationToCaseResponse_result = &sAddCommunicationToCaseResponse_result
-
-var CompleteAttachmentUploadRequest = &sCompleteAttachmentUploadRequest
-var CompleteAttachmentUploadRequest_uploadId = &sCompleteAttachmentUploadRequest_uploadId
-var CompleteAttachmentUploadRequest_completedUploads = &sCompleteAttachmentUploadRequest_completedUploads
-var CompleteAttachmentUploadRequest_dryRun = &sCompleteAttachmentUploadRequest_dryRun
-
-var CompleteAttachmentUploadResponse = &sCompleteAttachmentUploadResponse
-var CompleteAttachmentUploadResponse_uploadStatus = &sCompleteAttachmentUploadResponse_uploadStatus
-
-var CreateCaseRequest = &sCreateCaseRequest
-var CreateCaseRequest_subject = &sCreateCaseRequest_subject
-var CreateCaseRequest_serviceCode = &sCreateCaseRequest_serviceCode
-var CreateCaseRequest_severityCode = &sCreateCaseRequest_severityCode
-var CreateCaseRequest_categoryCode = &sCreateCaseRequest_categoryCode
-var CreateCaseRequest_communicationBody = &sCreateCaseRequest_communicationBody
-var CreateCaseRequest_ccEmailAddresses = &sCreateCaseRequest_ccEmailAddresses
-var CreateCaseRequest_language = &sCreateCaseRequest_language
-var CreateCaseRequest_issueType = &sCreateCaseRequest_issueType
-var CreateCaseRequest_attachmentSetId = &sCreateCaseRequest_attachmentSetId
-var CreateCaseRequest_uploadIds = &sCreateCaseRequest_uploadIds
-var CreateCaseRequest_dryRun = &sCreateCaseRequest_dryRun
-
-var CreateCaseResponse = &sCreateCaseResponse
-var CreateCaseResponse_caseId = &sCreateCaseResponse_caseId
-
-var DescribeAttachmentRequest = &sDescribeAttachmentRequest
-var DescribeAttachmentRequest_attachmentId = &sDescribeAttachmentRequest_attachmentId
-var DescribeAttachmentRequest_dryRun = &sDescribeAttachmentRequest_dryRun
-
-var DescribeAttachmentResponse = &sDescribeAttachmentResponse
-var DescribeAttachmentResponse_attachment = &sDescribeAttachmentResponse_attachment
-
-var DescribeAttachmentUploadStatusRequest = &sDescribeAttachmentUploadStatusRequest
-var DescribeAttachmentUploadStatusRequest_uploadId = &sDescribeAttachmentUploadStatusRequest_uploadId
-var DescribeAttachmentUploadStatusRequest_dryRun = &sDescribeAttachmentUploadStatusRequest_dryRun
-
-var DescribeAttachmentUploadStatusResponse = &sDescribeAttachmentUploadStatusResponse
-var DescribeAttachmentUploadStatusResponse_uploadStatus = &sDescribeAttachmentUploadStatusResponse_uploadStatus
-var DescribeAttachmentUploadStatusResponse_fileName = &sDescribeAttachmentUploadStatusResponse_fileName
-var DescribeAttachmentUploadStatusResponse_uploadProgress = &sDescribeAttachmentUploadStatusResponse_uploadProgress
-
-var DescribeCasesRequest = &sDescribeCasesRequest
-var DescribeCasesRequest_caseIdList = &sDescribeCasesRequest_caseIdList
-var DescribeCasesRequest_displayId = &sDescribeCasesRequest_displayId
-var DescribeCasesRequest_afterTime = &sDescribeCasesRequest_afterTime
-var DescribeCasesRequest_beforeTime = &sDescribeCasesRequest_beforeTime
-var DescribeCasesRequest_includeResolvedCases = &sDescribeCasesRequest_includeResolvedCases
-var DescribeCasesRequest_nextToken = &sDescribeCasesRequest_nextToken
-var DescribeCasesRequest_maxResults = &sDescribeCasesRequest_maxResults
-var DescribeCasesRequest_language = &sDescribeCasesRequest_language
-var DescribeCasesRequest_includeCommunications = &sDescribeCasesRequest_includeCommunications
-var DescribeCasesRequest_dryRun = &sDescribeCasesRequest_dryRun
-
-var DescribeCasesResponse = &sDescribeCasesResponse
-var DescribeCasesResponse_cases = &sDescribeCasesResponse_cases
-var DescribeCasesResponse_nextToken = &sDescribeCasesResponse_nextToken
-
-var DescribeCommunicationsRequest = &sDescribeCommunicationsRequest
-var DescribeCommunicationsRequest_caseId = &sDescribeCommunicationsRequest_caseId
-var DescribeCommunicationsRequest_beforeTime = &sDescribeCommunicationsRequest_beforeTime
-var DescribeCommunicationsRequest_afterTime = &sDescribeCommunicationsRequest_afterTime
-var DescribeCommunicationsRequest_nextToken = &sDescribeCommunicationsRequest_nextToken
-var DescribeCommunicationsRequest_maxResults = &sDescribeCommunicationsRequest_maxResults
-var DescribeCommunicationsRequest_dryRun = &sDescribeCommunicationsRequest_dryRun
-
-var DescribeCommunicationsResponse = &sDescribeCommunicationsResponse
-var DescribeCommunicationsResponse_communications = &sDescribeCommunicationsResponse_communications
-var DescribeCommunicationsResponse_nextToken = &sDescribeCommunicationsResponse_nextToken
-
-var DescribeCreateCaseOptionsRequest = &sDescribeCreateCaseOptionsRequest
-var DescribeCreateCaseOptionsRequest_issueType = &sDescribeCreateCaseOptionsRequest_issueType
-var DescribeCreateCaseOptionsRequest_serviceCode = &sDescribeCreateCaseOptionsRequest_serviceCode
-var DescribeCreateCaseOptionsRequest_language = &sDescribeCreateCaseOptionsRequest_language
-var DescribeCreateCaseOptionsRequest_categoryCode = &sDescribeCreateCaseOptionsRequest_categoryCode
-var DescribeCreateCaseOptionsRequest_dryRun = &sDescribeCreateCaseOptionsRequest_dryRun
-
-var DescribeCreateCaseOptionsResponse = &sDescribeCreateCaseOptionsResponse
-var DescribeCreateCaseOptionsResponse_languageAvailability = &sDescribeCreateCaseOptionsResponse_languageAvailability
-var DescribeCreateCaseOptionsResponse_communicationTypes = &sDescribeCreateCaseOptionsResponse_communicationTypes
-
-var DescribeServicesRequest = &sDescribeServicesRequest
-var DescribeServicesRequest_serviceCodeList = &sDescribeServicesRequest_serviceCodeList
-var DescribeServicesRequest_language = &sDescribeServicesRequest_language
-var DescribeServicesRequest_dryRun = &sDescribeServicesRequest_dryRun
-
-var DescribeServicesResponse = &sDescribeServicesResponse
-var DescribeServicesResponse_services = &sDescribeServicesResponse_services
-
-var DescribeSeverityLevelsRequest = &sDescribeSeverityLevelsRequest
-var DescribeSeverityLevelsRequest_language = &sDescribeSeverityLevelsRequest_language
-var DescribeSeverityLevelsRequest_dryRun = &sDescribeSeverityLevelsRequest_dryRun
-
-var DescribeSeverityLevelsResponse = &sDescribeSeverityLevelsResponse
-var DescribeSeverityLevelsResponse_severityLevels = &sDescribeSeverityLevelsResponse_severityLevels
-
-var DescribeSupportedLanguagesRequest = &sDescribeSupportedLanguagesRequest
-var DescribeSupportedLanguagesRequest_issueType = &sDescribeSupportedLanguagesRequest_issueType
-var DescribeSupportedLanguagesRequest_serviceCode = &sDescribeSupportedLanguagesRequest_serviceCode
-var DescribeSupportedLanguagesRequest_categoryCode = &sDescribeSupportedLanguagesRequest_categoryCode
-var DescribeSupportedLanguagesRequest_dryRun = &sDescribeSupportedLanguagesRequest_dryRun
-
-var DescribeSupportedLanguagesResponse = &sDescribeSupportedLanguagesResponse
-var DescribeSupportedLanguagesResponse_supportedLanguages = &sDescribeSupportedLanguagesResponse_supportedLanguages
-
-var DescribeTrustedAdvisorCheckRefreshStatusesRequest = &sDescribeTrustedAdvisorCheckRefreshStatusesRequest
-var DescribeTrustedAdvisorCheckRefreshStatusesRequest_checkIds = &sDescribeTrustedAdvisorCheckRefreshStatusesRequest_checkIds
-
-var DescribeTrustedAdvisorCheckRefreshStatusesResponse = &sDescribeTrustedAdvisorCheckRefreshStatusesResponse
-var DescribeTrustedAdvisorCheckRefreshStatusesResponse_statuses = &sDescribeTrustedAdvisorCheckRefreshStatusesResponse_statuses
-
-var DescribeTrustedAdvisorCheckResultRequest = &sDescribeTrustedAdvisorCheckResultRequest
-var DescribeTrustedAdvisorCheckResultRequest_checkId = &sDescribeTrustedAdvisorCheckResultRequest_checkId
-var DescribeTrustedAdvisorCheckResultRequest_language = &sDescribeTrustedAdvisorCheckResultRequest_language
-
-var DescribeTrustedAdvisorCheckResultResponse = &sDescribeTrustedAdvisorCheckResultResponse
-var DescribeTrustedAdvisorCheckResultResponse_result = &sDescribeTrustedAdvisorCheckResultResponse_result
-
-var DescribeTrustedAdvisorChecksRequest = &sDescribeTrustedAdvisorChecksRequest
-var DescribeTrustedAdvisorChecksRequest_language = &sDescribeTrustedAdvisorChecksRequest_language
-
-var DescribeTrustedAdvisorChecksResponse = &sDescribeTrustedAdvisorChecksResponse
-var DescribeTrustedAdvisorChecksResponse_checks = &sDescribeTrustedAdvisorChecksResponse_checks
-
-var DescribeTrustedAdvisorCheckSummariesRequest = &sDescribeTrustedAdvisorCheckSummariesRequest
-var DescribeTrustedAdvisorCheckSummariesRequest_checkIds = &sDescribeTrustedAdvisorCheckSummariesRequest_checkIds
-
-var DescribeTrustedAdvisorCheckSummariesResponse = &sDescribeTrustedAdvisorCheckSummariesResponse
-var DescribeTrustedAdvisorCheckSummariesResponse_summaries = &sDescribeTrustedAdvisorCheckSummariesResponse_summaries
-
-var GetAttachmentDownloadLinkRequest = &sGetAttachmentDownloadLinkRequest
-var GetAttachmentDownloadLinkRequest_attachmentId = &sGetAttachmentDownloadLinkRequest_attachmentId
-var GetAttachmentDownloadLinkRequest_dryRun = &sGetAttachmentDownloadLinkRequest_dryRun
-
-var GetAttachmentDownloadLinkResponse = &sGetAttachmentDownloadLinkResponse
-var GetAttachmentDownloadLinkResponse_fileName = &sGetAttachmentDownloadLinkResponse_fileName
-var GetAttachmentDownloadLinkResponse_downloadUrl = &sGetAttachmentDownloadLinkResponse_downloadUrl
-
-var GetAttachmentUploadLinksRequest = &sGetAttachmentUploadLinksRequest
-var GetAttachmentUploadLinksRequest_fileName = &sGetAttachmentUploadLinksRequest_fileName
-var GetAttachmentUploadLinksRequest_fileSizeBytes = &sGetAttachmentUploadLinksRequest_fileSizeBytes
-var GetAttachmentUploadLinksRequest_uploadId = &sGetAttachmentUploadLinksRequest_uploadId
-var GetAttachmentUploadLinksRequest_uploadRange = &sGetAttachmentUploadLinksRequest_uploadRange
-var GetAttachmentUploadLinksRequest_dryRun = &sGetAttachmentUploadLinksRequest_dryRun
-
-var GetAttachmentUploadLinksResponse = &sGetAttachmentUploadLinksResponse
-var GetAttachmentUploadLinksResponse_uploadId = &sGetAttachmentUploadLinksResponse_uploadId
-var GetAttachmentUploadLinksResponse_partSizeBytes = &sGetAttachmentUploadLinksResponse_partSizeBytes
-var GetAttachmentUploadLinksResponse_totalParts = &sGetAttachmentUploadLinksResponse_totalParts
-var GetAttachmentUploadLinksResponse_nextIndex = &sGetAttachmentUploadLinksResponse_nextIndex
-var GetAttachmentUploadLinksResponse_uploadUrls = &sGetAttachmentUploadLinksResponse_uploadUrls
-
-var RefreshTrustedAdvisorCheckRequest = &sRefreshTrustedAdvisorCheckRequest
-var RefreshTrustedAdvisorCheckRequest_checkId = &sRefreshTrustedAdvisorCheckRequest_checkId
-
-var RefreshTrustedAdvisorCheckResponse = &sRefreshTrustedAdvisorCheckResponse
-var RefreshTrustedAdvisorCheckResponse_status = &sRefreshTrustedAdvisorCheckResponse_status
-
-var ResolveCaseRequest = &sResolveCaseRequest
-var ResolveCaseRequest_caseId = &sResolveCaseRequest_caseId
-var ResolveCaseRequest_dryRun = &sResolveCaseRequest_dryRun
-
-var ResolveCaseResponse = &sResolveCaseResponse
-var ResolveCaseResponse_initialCaseStatus = &sResolveCaseResponse_initialCaseStatus
-var ResolveCaseResponse_finalCaseStatus = &sResolveCaseResponse_finalCaseStatus
-
-var AWSSupport_20130415 = &smithy.ServiceSchema{Schema: &s_AWSSupport_20130415, Version: "2013-04-15"}
+var sTYVN = s(&iTYVN, nil, nil, kO, &eTYVN)
+var s0o65 = s(&i0o65, nil, nil, kO, &e0o65)
+var sib0r = s(&iib0r, nil, nil, kO, &eib0r)
+var sp4ld = s(&ip4ld, nil, nil, kO, &ep4ld)
+var s5xy6 = s(&i5xy6, nil, nil, kO, &e5xy6)
+var sPKuP = s(&iPKuP, nil, nil, kO, &ePKuP)
+var scAua = s(&icAua, nil, nil, kO, &ecAua)
+var sh46G = s(&ih46G, nil, nil, kO, &eh46G)
+var sIeOk = s(&iIeOk, nil, nil, kO, &eIeOk)
+var sljN0 = s(&iljN0, nil, nil, kO, &eljN0)
+var sWSDK = s(&iWSDK, nil, nil, kO, &eWSDK)
+var sonwR = s(&ionwR, nil, nil, kO, &eonwR)
+var sCzIC = s(&iCzIC, nil, nil, kO, &eCzIC)
+var sNC0t = s(&iNC0t, nil, nil, kO, &eNC0t)
+var s9bLX = s(&i9bLX, nil, nil, kO, &e9bLX)
+var scJ6f = s(&icJ6f, nil, nil, kO, &ecJ6f)
+var sgNjS = s(&igNjS, nil, nil, kO, &egNjS)
+var sH9YE = s(&iH9YE, nil, nil, kO, &eH9YE)
+var s0gx8 = s(&i0gx8, nil, nil, kO, &e0gx8)
+var s3CWV = s(&i3CWV, nil, nil, kO, &e3CWV)
+var soQte = s(&ioQte, nil, &t1, kV, &eoQte)
+var sySM2 = s(&iySM2, nil, nil, ks, &eySM2)
+var sZZRW = s(&iZZRW, &mZZRW, nil, kT, &eZZRW)
+var smlJV = f("fileName", &iSqm9, nil, nil, ks, &emlJV)
+var sjAYg = f("data", &io5sx, nil, nil, kb, &ejAYg)
+var s2MvP = s(&i2MvP, &m2MvP, nil, kT, &e2MvP)
+var sL7lD = f("attachmentId", &iFeiY, nil, nil, ks, &eL7lD)
+var s4740 = f("fileName", &iSqm9, nil, nil, ks, &e4740)
+var sFeiY = s(&iFeiY, nil, nil, ks, &eFeiY)
+var sp0UQ = s(&ip0UQ, &mp0UQ, &t2, kT, &ep0UQ)
+var s4EsA = f("message", &iuPT3, nil, nil, ks, &e4EsA)
+var sH80M = s(&iH80M, &mH80M, &t2, kT, &eH80M)
+var sK6PH = f("message", &iuPT3, nil, nil, ks, &eK6PH)
+var sUkqy = s(&iUkqy, &mUkqy, nil, kL, &eUkqy)
+var sKZOl = f("member", &iZZRW, &mZZRW, nil, kT, &eKZOl)
+var sf7fI = s(&if7fI, &mf7fI, nil, kL, &ef7fI)
+var sJZ5Z = f("member", &i2MvP, &m2MvP, nil, kT, &eJZ5Z)
+var sAzWz = s(&iAzWz, &mAzWz, &t2, kT, &eAzWz)
+var sS9uV = f("message", &iuPT3, nil, nil, ks, &eS9uV)
+var stMar = s(&itMar, nil, nil, ks, &etMar)
+var sRChA = s(&iRChA, &mRChA, &t2, kT, &eRChA)
+var s9aFR = f("message", &iuPT3, nil, nil, ks, &e9aFR)
+var saQet = s(&iaQet, &maQet, &t2, kT, &eaQet)
+var s1GMJ = f("message", &iuPT3, nil, nil, ks, &e1GMJ)
+var sZ3Kc = s(&iZ3Kc, nil, nil, ks, &eZ3Kc)
+var sVwkH = s(&iVwkH, nil, nil, ks, &eVwkH)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sYcQ0 = s(&iYcQ0, &mYcQ0, &t2, kT, &eYcQ0)
+var svPXb = f("message", &iuPT3, nil, nil, ks, &evPXb)
+var sFMS0 = s(&iFMS0, &mFMS0, nil, kT, &eFMS0)
+var shgSD = f("caseId", &it89U, nil, nil, ks, &ehgSD)
+var sy0h9 = f("displayId", &iNBNq, nil, nil, ks, &ey0h9)
+var sw0ni = f("subject", &i4NBK, nil, nil, ks, &ew0ni)
+var s7LB6 = f("status", &iMUhg, nil, nil, ks, &e7LB6)
+var sKLZE = f("serviceCode", &iVWJv, nil, nil, ks, &eKLZE)
+var sUR9N = f("categoryCode", &i8c7i, nil, nil, ks, &eUR9N)
+var sWCII = f("severityCode", &iIjOq, nil, nil, ks, &eWCII)
+var sU7oV = f("submittedBy", &i97ID, nil, nil, ks, &eU7oV)
+var s6PAL = f("timeCreated", &iQ8qJ, nil, nil, ks, &e6PAL)
+var sd3IA = f("recentCommunications", &iWq1K, &mWq1K, nil, kT, &ed3IA)
+var s72ng = f("ccEmailAddresses", &itdd6, &mtdd6, nil, kL, &e72ng)
+var shvNN = f("language", &iOhOB, nil, nil, ks, &ehvNN)
+var st89U = s(&it89U, nil, nil, ks, &et89U)
+var stERA = s(&itERA, &mtERA, nil, kL, &etERA)
+var sWbtp = f("member", &it89U, nil, nil, ks, &eWbtp)
+var sAa1w = s(&iAa1w, &mAa1w, &t2, kT, &eAa1w)
+var sDSd3 = f("message", &iuPT3, nil, nil, ks, &eDSd3)
+var s7lxv = s(&i7lxv, &m7lxv, nil, kL, &e7lxv)
+var s9ea7 = f("member", &iFMS0, &mFMS0, nil, kT, &e9ea7)
+var sPpp1 = s(&iPpp1, nil, nil, ks, &ePpp1)
+var sqIEM = s(&iqIEM, &mqIEM, nil, kT, &eqIEM)
+var sz8y1 = f("code", &i8c7i, nil, nil, ks, &ez8y1)
+var sgVza = f("name", &i4d8M, nil, nil, ks, &egVza)
+var s8c7i = s(&i8c7i, nil, nil, ks, &e8c7i)
+var sP3bt = s(&iP3bt, &mP3bt, nil, kL, &eP3bt)
+var sLT8J = f("member", &iqIEM, &mqIEM, nil, kT, &eLT8J)
+var s4d8M = s(&i4d8M, nil, nil, ks, &e4d8M)
+var sBv8t = s(&iBv8t, nil, nil, ks, &eBv8t)
+var stdd6 = s(&itdd6, &mtdd6, nil, kL, &etdd6)
+var smSJ9 = f("member", &iBv8t, nil, nil, ks, &emSJ9)
+var s77U8 = s(&i77U8, nil, nil, ks, &e77U8)
+var sLWVg = s(&iLWVg, &mLWVg, nil, kT, &eLWVg)
+var sssCu = f("caseId", &it89U, nil, nil, ks, &essCu)
+var sRZXN = f("body", &iUKjB, nil, nil, ks, &eRZXN)
+var srZew = f("submittedBy", &i97ID, nil, nil, ks, &erZew)
+var sX06v = f("timeCreated", &iQ8qJ, nil, nil, ks, &eX06v)
+var sqMgs = f("attachments", &if7fI, &mf7fI, nil, kL, &eqMgs)
+var sDSR0 = f("attachmentSet", &if7fI, &mf7fI, nil, kL, &eDSR0)
+var smSL4 = s(&imSL4, nil, nil, ks, &emSL4)
+var smdZW = s(&imdZW, &mmdZW, nil, kL, &emdZW)
+var smXi7 = f("member", &iLWVg, &mLWVg, nil, kT, &emXi7)
+var sHkKj = s(&iHkKj, &mHkKj, nil, kT, &eHkKj)
+var sQ7BD = f("type", &ixmMB, nil, nil, ks, &eQ7BD)
+var stCen = f("supportedHours", &iCxvS, &mCxvS, nil, kL, &etCen)
+var sMPMc = f("datesWithoutSupport", &iyFN9, &myFN9, nil, kL, &eMPMc)
+var s2rzh = s(&i2rzh, &m2rzh, nil, kL, &e2rzh)
+var srlwT = f("member", &iHkKj, &mHkKj, nil, kT, &erlwT)
+var s1WZV = s(&i1WZV, &m1WZV, nil, kT, &e1WZV)
+var sdzxX = f("partIndex", &iPcGp, nil, nil, ki, &edzxX)
+var sI1R2 = f("eTag", &i5YMn, nil, nil, ks, &eI1R2)
+var sXWYF = s(&iXWYF, &mXWYF, nil, kL, &eXWYF)
+var suwVz = f("member", &i1WZV, &m1WZV, nil, kT, &euwVz)
+var sfGnq = s(&ifGnq, nil, nil, ks, &efGnq)
+var sOl3o = s(&iOl3o, nil, nil, ks, &eOl3o)
+var so5sx = s(&io5sx, nil, nil, kb, &eo5sx)
+var swrGb = s(&iwrGb, &mwrGb, nil, kT, &ewrGb)
+var soEnI = f("startDateTime", &it6cJ, nil, nil, ks, &eoEnI)
+var sp97d = f("endDateTime", &it6cJ, nil, nil, ks, &ep97d)
+var syFN9 = s(&iyFN9, &myFN9, nil, kL, &eyFN9)
+var svaom = f("member", &iwrGb, &mwrGb, nil, kT, &evaom)
+var sGPUT = s(&iGPUT, &mGPUT, &t2, kT, &eGPUT)
+var suk1X = f("message", &iuPT3, nil, nil, ks, &euk1X)
+var stlCT = s(&itlCT, nil, nil, ks, &etlCT)
+var sNBNq = s(&iNBNq, nil, nil, ks, &eNBNq)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var s23cS = s(&i23cS, &m23cS, nil, kT, &e23cS)
+var szmnr = f("url", &iMwjM, nil, nil, ks, &ezmnr)
+var savCF = f("expiryDate", &it6cJ, nil, nil, ks, &eavCF)
+var syjoR = s(&iyjoR, &myjoR, &t2, kT, &eyjoR)
+var snj2s = f("message", &iuPT3, nil, nil, ks, &enj2s)
+var s1vXs = s(&i1vXs, nil, nil, ki, &e1vXs)
+var sq966 = s(&iq966, nil, nil, ks, &eq966)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var s5YMn = s(&i5YMn, nil, nil, ks, &e5YMn)
+var sG8nU = s(&iG8nU, nil, nil, ks, &eG8nU)
+var sPcGp = s(&iPcGp, nil, nil, ki, &ePcGp)
+var sSqm9 = s(&iSqm9, nil, nil, ks, &eSqm9)
+var syWAY = s(&iyWAY, nil, nil, kl, &eyWAY)
+var sMwjM = s(&iMwjM, nil, nil, ks, &eMwjM)
+var sQxC9 = s(&iQxC9, nil, nil, kz, &eQxC9)
+var stvP7 = s(&itvP7, nil, nil, kz, &etvP7)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sz2Rg = s(&iz2Rg, &mz2Rg, &t3, kT, &ez2Rg)
+var s0HNz = f("message", &iuPT3, nil, nil, ks, &e0HNz)
+var scf6K = s(&icf6K, nil, nil, ks, &ecf6K)
+var sOhOB = s(&iOhOB, nil, nil, ks, &eOhOB)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sSaVs = s(&iSaVs, nil, nil, kz, &eSaVs)
+var sNqwC = s(&iNqwC, nil, nil, kl, &eNqwC)
+var sWq1K = s(&iWq1K, &mWq1K, nil, kT, &eWq1K)
+var sOqTh = f("communications", &imdZW, &mmdZW, nil, kL, &eOqTh)
+var sMb3Q = f("nextToken", &iEW8R, nil, nil, ks, &eMb3Q)
+var sAKSr = s(&iAKSr, nil, nil, kz, &eAKSr)
+var siqQT = s(&iiqQT, &miqQT, nil, kT, &eiqQT)
+var sbiiW = f("code", &iVWJv, nil, nil, ks, &ebiiW)
+var swFFe = f("name", &inNyI, nil, nil, ks, &ewFFe)
+var s7Z0a = f("categories", &iP3bt, &mP3bt, nil, kL, &e7Z0a)
+var sVWJv = s(&iVWJv, nil, nil, ks, &eVWJv)
+var sgRQx = s(&igRQx, nil, nil, ks, &egRQx)
+var sodJ0 = s(&iodJ0, &modJ0, nil, kL, &eodJ0)
+var sYtVN = f("member", &igRQx, nil, nil, ks, &eYtVN)
+var s8Byh = s(&i8Byh, &m8Byh, nil, kL, &e8Byh)
+var sWS9x = f("member", &iiqQT, &miqQT, nil, kT, &eWS9x)
+var snNyI = s(&inNyI, nil, nil, ks, &enNyI)
+var sIjOq = s(&iIjOq, nil, nil, ks, &eIjOq)
+var siIJ2 = s(&iiIJ2, &miIJ2, nil, kT, &eiIJ2)
+var sCldH = f("code", &iWNAj, nil, nil, ks, &eCldH)
+var s7KKx = f("name", &icMRK, nil, nil, ks, &e7KKx)
+var sWNAj = s(&iWNAj, nil, nil, ks, &eWNAj)
+var scMRK = s(&icMRK, nil, nil, ks, &ecMRK)
+var s0Kyo = s(&i0Kyo, &m0Kyo, nil, kL, &e0Kyo)
+var sBYwF = f("member", &iiIJ2, &miIJ2, nil, kT, &eBYwF)
+var sSQ78 = s(&iSQ78, nil, nil, ki, &eSQ78)
+var sGYCb = s(&iGYCb, nil, nil, ks, &eGYCb)
+var sMUhg = s(&iMUhg, nil, nil, ks, &eMUhg)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
+var s4NBK = s(&i4NBK, nil, nil, ks, &e4NBK)
+var s97ID = s(&i97ID, nil, nil, ks, &e97ID)
+var s3RoK = s(&i3RoK, &m3RoK, nil, kT, &e3RoK)
+var sDn8d = f("startTime", &iGYCb, nil, nil, ks, &eDn8d)
+var sZqz1 = f("endTime", &iq966, nil, nil, ks, &eZqz1)
+var sCxvS = s(&iCxvS, &mCxvS, nil, kL, &eCxvS)
+var smBZf = f("member", &i3RoK, &m3RoK, nil, kT, &emBZf)
+var sZVQJ = s(&iZVQJ, &mZVQJ, nil, kT, &eZVQJ)
+var sbgcz = f("code", &i77U8, nil, nil, ks, &ebgcz)
+var sYxnd = f("language", &iOhOB, nil, nil, ks, &eYxnd)
+var s4dzj = f("display", &itlCT, nil, nil, ks, &e4dzj)
+var sBbZU = s(&iBbZU, &mBbZU, nil, kL, &eBbZU)
+var sEn52 = f("member", &iZVQJ, &mZVQJ, nil, kT, &eEn52)
+var sOkKV = s(&iOkKV, &mOkKV, &t4, kT, &eOkKV)
+var sJb8b = f("message", &iZ3Kc, nil, nil, ks, &eJb8b)
+var sHv7m = f("throttlingReasons", &iKokf, &mKokf, nil, kL, &eHv7m)
+var ssUTj = s(&isUTj, &msUTj, nil, kT, &esUTj)
+var sRXJZ = f("reason", &iOl3o, nil, nil, ks, &eRXJZ)
+var shG5J = f("resource", &ifGnq, nil, nil, ks, &ehG5J)
+var sKokf = s(&iKokf, &mKokf, nil, kL, &eKokf)
+var s2lYN = f("member", &isUTj, &msUTj, nil, kT, &e2lYN)
+var sQ8qJ = s(&iQ8qJ, nil, nil, ks, &eQ8qJ)
+var srQhR = s(&irQhR, &mrQhR, nil, kT, &erQhR)
+var sHXue = f("costOptimizing", &i8eVy, &m8eVy, nil, kT, &eHXue)
+var sMB6i = s(&iMB6i, &mMB6i, nil, kT, &eMB6i)
+var sSZE2 = f("id", &iLdlk, nil, nil, ks, &eSZE2)
+var sglGm = f("name", &iLdlk, nil, nil, ks, &eglGm)
+var sETqR = f("description", &iLdlk, nil, nil, ks, &eETqR)
+var sae6Z = f("category", &iLdlk, nil, nil, ks, &eae6Z)
+var so9Wh = f("metadata", &i8AwC, &m8AwC, nil, kL, &eo9Wh)
+var sNa6S = s(&iNa6S, &mNa6S, nil, kL, &eNa6S)
+var sG5Ku = f("member", &iMB6i, &mMB6i, nil, kT, &eG5Ku)
+var stQsf = s(&itQsf, &mtQsf, nil, kT, &etQsf)
+var stI16 = f("checkId", &iLdlk, nil, nil, ks, &etI16)
+var sFtcj = f("status", &iLdlk, nil, nil, ks, &eFtcj)
+var sYWpS = f("millisUntilNextRefreshable", &ihAv0, nil, nil, kl, &eYWpS)
+var s7cmU = s(&i7cmU, &m7cmU, nil, kL, &e7cmU)
+var sN6vO = f("member", &itQsf, &mtQsf, nil, kT, &eN6vO)
+var satyb = s(&iatyb, &matyb, nil, kT, &eatyb)
+var sfTQK = f("checkId", &iLdlk, nil, nil, ks, &efTQK)
+var sWExL = f("timestamp", &iLdlk, nil, nil, ks, &eWExL)
+var svlOT = f("status", &iLdlk, nil, nil, ks, &evlOT)
+var skRWK = f("resourcesSummary", &iGrDC, &mGrDC, nil, kT, &ekRWK)
+var swaTk = f("categorySpecificSummary", &irQhR, &mrQhR, nil, kT, &ewaTk)
+var sckct = f("flaggedResources", &ioxTw, &moxTw, nil, kL, &eckct)
+var sUjqo = s(&iUjqo, &mUjqo, nil, kT, &eUjqo)
+var sO1no = f("checkId", &iLdlk, nil, nil, ks, &eO1no)
+var sQPsZ = f("timestamp", &iLdlk, nil, nil, ks, &eQPsZ)
+var sMNa5 = f("status", &iLdlk, nil, nil, ks, &eMNa5)
+var s1VKf = f("hasFlaggedResources", &iQ92R, nil, nil, kz, &e1VKf)
+var syDQ3 = f("resourcesSummary", &iGrDC, &mGrDC, nil, kT, &eyDQ3)
+var ssEZ9 = f("categorySpecificSummary", &irQhR, &mrQhR, nil, kT, &esEZ9)
+var sT42r = s(&iT42r, &mT42r, nil, kL, &eT42r)
+var sT0Z2 = f("member", &iUjqo, &mUjqo, nil, kT, &eT0Z2)
+var s8eVy = s(&i8eVy, &m8eVy, nil, kT, &e8eVy)
+var sn0WG = f("estimatedMonthlySavings", &iy7ad, nil, nil, kx, &en0WG)
+var sf6LT = f("estimatedPercentMonthlySavings", &iy7ad, nil, nil, kx, &ef6LT)
+var sTXZT = s(&iTXZT, &mTXZT, nil, kT, &eTXZT)
+var sgo41 = f("status", &iLdlk, nil, nil, ks, &ego41)
+var ssNrf = f("region", &iLdlk, nil, nil, ks, &esNrf)
+var sQvCO = f("resourceId", &iLdlk, nil, nil, ks, &eQvCO)
+var sre2j = f("isSuppressed", &iQ92R, nil, nil, kz, &ere2j)
+var sQuV3 = f("metadata", &i8AwC, &m8AwC, nil, kL, &eQuV3)
+var soxTw = s(&ioxTw, &moxTw, nil, kL, &eoxTw)
+var sjDND = f("member", &iTXZT, &mTXZT, nil, kT, &ejDND)
+var sGrDC = s(&iGrDC, &mGrDC, nil, kT, &eGrDC)
+var s7nzt = f("resourcesProcessed", &ihAv0, nil, nil, kl, &e7nzt)
+var sq7oC = f("resourcesFlagged", &ihAv0, nil, nil, kl, &eq7oC)
+var s1pjJ = f("resourcesIgnored", &ihAv0, nil, nil, kl, &e1pjJ)
+var sUuZa = f("resourcesSuppressed", &ihAv0, nil, nil, kl, &eUuZa)
+var sxmMB = s(&ixmMB, nil, nil, ks, &exmMB)
+var sFeO2 = s(&iFeO2, nil, nil, ks, &eFeO2)
+var sL3S8 = s(&iL3S8, &mL3S8, &t2, kT, &eL3S8)
+var sQD1z = f("message", &iuPT3, nil, nil, ks, &eQD1z)
+var sB6rQ = s(&iB6rQ, &mB6rQ, nil, kL, &eB6rQ)
+var sZMaj = f("member", &iFeO2, nil, nil, ks, &eZMaj)
+var sdj5e = s(&idj5e, &mdj5e, nil, kT, &edj5e)
+var sdGpC = f("totalParts", &iPcGp, nil, nil, ki, &edGpC)
+var s5HZy = f("completedPartsCount", &iPcGp, nil, nil, ki, &e5HZy)
+var s51jZ = s(&i51jZ, &m51jZ, nil, kT, &e51jZ)
+var sTqUh = f("startIndex", &iSQ78, nil, nil, ki, &eTqUh)
+var sNWxT = f("endIndex", &i1vXs, nil, nil, ki, &eNWxT)
+var syrEd = s(&iyrEd, &myrEd, nil, ke, &eyrEd)
+var sG2Ba = f("ATTACHMENT_READY", &pUnit, nil, nil, kT, &eG2Ba)
+var sxwdp = f("ATTACHMENT_NOT_READY", &pUnit, nil, nil, kT, &exwdp)
+var sahrl = f("FAILED", &pUnit, nil, nil, kT, &eahrl)
+var sCsin = s(&iCsin, &mCsin, nil, kT, &eCsin)
+var sL2oj = f("url", &iMwjM, nil, nil, ks, &eL2oj)
+var sQINc = f("partIndex", &iaffA, nil, nil, ki, &eQINc)
+var sctWD = f("expiryDate", &it6cJ, nil, nil, ks, &ectWD)
+var s4Zzv = s(&i4Zzv, &m4Zzv, nil, kL, &e4Zzv)
+var sy8Uo = f("member", &iCsin, &mCsin, nil, kT, &ey8Uo)
+var siAD7 = s(&iiAD7, nil, nil, ks, &eiAD7)
+var sUKjB = s(&iUKjB, nil, nil, ks, &eUKjB)
+var st6cJ = s(&it6cJ, nil, nil, ks, &et6cJ)
+var sumdc = s(&iumdc, nil, nil, ks, &eumdc)
+var sZsRY = s(&iZsRY, nil, nil, ks, &eZsRY)
+var smH49 = s(&imH49, nil, nil, ks, &emH49)
+var sMyOb = s(&iMyOb, &mMyOb, nil, kT, &eMyOb)
+var sqP4l = f("attachmentSetId", &itMar, nil, nil, ks, &eqP4l)
+var sR6PB = f("attachments", &iUkqy, &mUkqy, nil, kL, &eR6PB)
+var s94hq = f("dryRun", &iSaVs, nil, nil, kz, &e94hq)
+var se8So = s(&ie8So, &me8So, nil, kT, &ee8So)
+var sWQ6R = f("attachmentSetId", &itMar, nil, nil, ks, &eWQ6R)
+var srdBF = f("expiryTime", &iG8nU, nil, nil, ks, &erdBF)
+var s8YYP = s(&i8YYP, &m8YYP, nil, kT, &e8YYP)
+var sSZda = f("caseId", &it89U, nil, nil, ks, &eSZda)
+var sIHmx = f("communicationBody", &imSL4, nil, nil, ks, &eIHmx)
+var sdeKB = f("ccEmailAddresses", &itdd6, &mtdd6, nil, kL, &edeKB)
+var srIXV = f("attachmentSetId", &itMar, nil, nil, ks, &erIXV)
+var sDWgD = f("uploadIds", &iB6rQ, &mB6rQ, nil, kL, &eDWgD)
+var sMM4X = f("dryRun", &iSaVs, nil, nil, kz, &eMM4X)
+var sem1N = s(&iem1N, &mem1N, nil, kT, &eem1N)
+var sqRec = f("result", &iAKSr, nil, nil, kz, &eqRec)
+var sMQj9 = s(&iMQj9, &mMQj9, nil, kT, &eMQj9)
+var s6U9o = f("uploadId", &iFeO2, nil, nil, ks, &e6U9o)
+var sk6Hh = f("completedUploads", &iXWYF, &mXWYF, nil, kL, &ek6Hh)
+var sWeqs = f("dryRun", &iSaVs, nil, nil, kz, &eWeqs)
+var sCV52 = s(&iCV52, &mCV52, nil, kT, &eCV52)
+var sCzj6 = f("uploadStatus", &iyrEd, &myrEd, nil, ke, &eCzj6)
+var sq32Z = s(&iq32Z, &mq32Z, nil, kT, &eq32Z)
+var s7952 = f("subject", &i4NBK, nil, nil, ks, &e7952)
+var sQ3kE = f("serviceCode", &igRQx, nil, nil, ks, &eQ3kE)
+var sUkV3 = f("severityCode", &iIjOq, nil, nil, ks, &eUkV3)
+var sXsxL = f("categoryCode", &i8c7i, nil, nil, ks, &eXsxL)
+var scthl = f("communicationBody", &imSL4, nil, nil, ks, &ecthl)
+var s0MQT = f("ccEmailAddresses", &itdd6, &mtdd6, nil, kL, &e0MQT)
+var s9Aef = f("language", &iOhOB, nil, nil, ks, &e9Aef)
+var spa3R = f("issueType", &icf6K, nil, nil, ks, &epa3R)
+var sQXr5 = f("attachmentSetId", &itMar, nil, nil, ks, &eQXr5)
+var s1ukx = f("uploadIds", &iB6rQ, &mB6rQ, nil, kL, &e1ukx)
+var s8QOL = f("dryRun", &iSaVs, nil, nil, kz, &e8QOL)
+var sbkv7 = s(&ibkv7, &mbkv7, nil, kT, &ebkv7)
+var s7Aqc = f("caseId", &it89U, nil, nil, ks, &e7Aqc)
+var sJtYX = s(&iJtYX, &mJtYX, nil, kT, &eJtYX)
+var sM4DQ = f("attachmentId", &iFeiY, nil, nil, ks, &eM4DQ)
+var sEFXy = f("dryRun", &iSaVs, nil, nil, kz, &eEFXy)
+var s3591 = s(&i3591, &m3591, nil, kT, &e3591)
+var spCbr = f("attachment", &iZZRW, &mZZRW, nil, kT, &epCbr)
+var snEPi = s(&inEPi, &mnEPi, nil, kT, &enEPi)
+var sYase = f("uploadId", &iFeO2, nil, nil, ks, &eYase)
+var swObP = f("dryRun", &iSaVs, nil, nil, kz, &ewObP)
+var sxzz8 = s(&ixzz8, &mxzz8, nil, kT, &exzz8)
+var sNSwe = f("uploadStatus", &iyrEd, &myrEd, nil, ke, &eNSwe)
+var sMeVg = f("fileName", &iSqm9, nil, nil, ks, &eMeVg)
+var sbhHO = f("uploadProgress", &idj5e, &mdj5e, nil, kT, &ebhHO)
+var s0P6D = s(&i0P6D, &m0P6D, nil, kT, &e0P6D)
+var sj93Y = f("caseIdList", &itERA, &mtERA, nil, kL, &ej93Y)
+var sfRNA = f("displayId", &iNBNq, nil, nil, ks, &efRNA)
+var s7VH0 = f("afterTime", &iySM2, nil, nil, ks, &e7VH0)
+var s8tEG = f("beforeTime", &iVwkH, nil, nil, ks, &e8tEG)
+var sAXBo = f("includeResolvedCases", &itvP7, nil, nil, kz, &eAXBo)
+var suHXf = f("nextToken", &iEW8R, nil, nil, ks, &euHXf)
+var s4Ue7 = f("maxResults", &iXYwW, nil, nil, ki, &e4Ue7)
+var sF6Mf = f("language", &iOhOB, nil, nil, ks, &eF6Mf)
+var skrIf = f("includeCommunications", &iQxC9, nil, nil, kz, &ekrIf)
+var sRWCA = f("dryRun", &iSaVs, nil, nil, kz, &eRWCA)
+var sWQsJ = s(&iWQsJ, &mWQsJ, nil, kT, &eWQsJ)
+var sciFg = f("cases", &i7lxv, &m7lxv, nil, kL, &eciFg)
+var shBVP = f("nextToken", &iEW8R, nil, nil, ks, &ehBVP)
+var sHZRD = s(&iHZRD, &mHZRD, nil, kT, &eHZRD)
+var sZLTU = f("caseId", &it89U, nil, nil, ks, &eZLTU)
+var smBcm = f("beforeTime", &iVwkH, nil, nil, ks, &emBcm)
+var syFqb = f("afterTime", &iySM2, nil, nil, ks, &eyFqb)
+var sbklK = f("nextToken", &iEW8R, nil, nil, ks, &ebklK)
+var srS6R = f("maxResults", &iXYwW, nil, nil, ki, &erS6R)
+var s6JJr = f("dryRun", &iSaVs, nil, nil, kz, &e6JJr)
+var s0eQO = s(&i0eQO, &m0eQO, nil, kT, &e0eQO)
+var sTPY0 = f("communications", &imdZW, &mmdZW, nil, kL, &eTPY0)
+var skon0 = f("nextToken", &iEW8R, nil, nil, ks, &ekon0)
+var su9aW = s(&iu9aW, &mu9aW, nil, kT, &eu9aW)
+var s8Ddr = f("issueType", &icf6K, nil, nil, ks, &e8Ddr)
+var skTcE = f("serviceCode", &igRQx, nil, nil, ks, &ekTcE)
+var sECJs = f("language", &iOhOB, nil, nil, ks, &eECJs)
+var skfx1 = f("categoryCode", &i8c7i, nil, nil, ks, &ekfx1)
+var swejj = f("dryRun", &iSaVs, nil, nil, kz, &ewejj)
+var shspk = s(&ihspk, &mhspk, nil, kT, &ehspk)
+var s8eCi = f("languageAvailability", &iZsRY, nil, nil, ks, &e8eCi)
+var s1ZN0 = f("communicationTypes", &i2rzh, &m2rzh, nil, kL, &e1ZN0)
+var scdq1 = s(&icdq1, &mcdq1, nil, kT, &ecdq1)
+var sPUAw = f("serviceCodeList", &iodJ0, &modJ0, nil, kL, &ePUAw)
+var s7Ykm = f("language", &iOhOB, nil, nil, ks, &e7Ykm)
+var sYNYS = f("dryRun", &iSaVs, nil, nil, kz, &eYNYS)
+var s7mBg = s(&i7mBg, &m7mBg, nil, kT, &e7mBg)
+var sIdtb = f("services", &i8Byh, &m8Byh, nil, kL, &eIdtb)
+var soITP = s(&ioITP, &moITP, nil, kT, &eoITP)
+var sb5tS = f("language", &iOhOB, nil, nil, ks, &eb5tS)
+var sygjT = f("dryRun", &iSaVs, nil, nil, kz, &eygjT)
+var sZxcd = s(&iZxcd, &mZxcd, nil, kT, &eZxcd)
+var sk30C = f("severityLevels", &i0Kyo, &m0Kyo, nil, kL, &ek30C)
+var s2CuS = s(&i2CuS, &m2CuS, nil, kT, &e2CuS)
+var ssOJO = f("issueType", &iumdc, nil, nil, ks, &esOJO)
+var sZ2OC = f("serviceCode", &imH49, nil, nil, ks, &eZ2OC)
+var slRhk = f("categoryCode", &iiAD7, nil, nil, ks, &elRhk)
+var sXgss = f("dryRun", &iSaVs, nil, nil, kz, &eXgss)
+var sfE35 = s(&ifE35, &mfE35, nil, kT, &efE35)
+var s1RUU = f("supportedLanguages", &iBbZU, &mBbZU, nil, kL, &e1RUU)
+var sAUUm = s(&iAUUm, &mAUUm, nil, kT, &eAUUm)
+var sJe0e = f("checkIds", &i8AwC, &m8AwC, nil, kL, &eJe0e)
+var syIa4 = s(&iyIa4, &myIa4, nil, kT, &eyIa4)
+var sDr0Z = f("statuses", &i7cmU, &m7cmU, nil, kL, &eDr0Z)
+var sAnxt = s(&iAnxt, &mAnxt, nil, kT, &eAnxt)
+var sHv9V = f("checkId", &iLdlk, nil, nil, ks, &eHv9V)
+var sEKYq = f("language", &iLdlk, nil, nil, ks, &eEKYq)
+var s427X = s(&i427X, &m427X, nil, kT, &e427X)
+var snTnV = f("result", &iatyb, &matyb, nil, kT, &enTnV)
+var scgay = s(&icgay, &mcgay, nil, kT, &ecgay)
+var soEHO = f("language", &iLdlk, nil, nil, ks, &eoEHO)
+var sJjeb = s(&iJjeb, &mJjeb, nil, kT, &eJjeb)
+var sw6t3 = f("checks", &iNa6S, &mNa6S, nil, kL, &ew6t3)
+var sTOGR = s(&iTOGR, &mTOGR, nil, kT, &eTOGR)
+var sU2J6 = f("checkIds", &i8AwC, &m8AwC, nil, kL, &eU2J6)
+var sVzAi = s(&iVzAi, &mVzAi, nil, kT, &eVzAi)
+var soRsI = f("summaries", &iT42r, &mT42r, nil, kL, &eoRsI)
+var sus6x = s(&ius6x, &mus6x, nil, kT, &eus6x)
+var s44SE = f("attachmentId", &iFeiY, nil, nil, ks, &e44SE)
+var sGHjx = f("dryRun", &iSaVs, nil, nil, kz, &eGHjx)
+var sHT4G = s(&iHT4G, &mHT4G, nil, kT, &eHT4G)
+var sBx7Z = f("fileName", &iSqm9, nil, nil, ks, &eBx7Z)
+var s3yig = f("downloadUrl", &i23cS, &m23cS, nil, kT, &e3yig)
+var sOezY = s(&iOezY, &mOezY, nil, kT, &eOezY)
+var sQhFf = f("fileName", &iSqm9, nil, nil, ks, &eQhFf)
+var s4MN4 = f("fileSizeBytes", &iyWAY, nil, nil, kl, &e4MN4)
+var skAbX = f("uploadId", &iFeO2, nil, nil, ks, &ekAbX)
+var s6NfU = f("uploadRange", &i51jZ, &m51jZ, nil, kT, &e6NfU)
+var sBAWO = f("dryRun", &iSaVs, nil, nil, kz, &eBAWO)
+var sn8YZ = s(&in8YZ, &mn8YZ, nil, kT, &en8YZ)
+var s5Hna = f("uploadId", &iFeO2, nil, nil, ks, &e5Hna)
+var sjYzZ = f("partSizeBytes", &iNqwC, nil, nil, kl, &ejYzZ)
+var sVxeM = f("totalParts", &iaffA, nil, nil, ki, &eVxeM)
+var sAGpU = f("nextIndex", &iaffA, nil, nil, ki, &eAGpU)
+var st4ar = f("uploadUrls", &i4Zzv, &m4Zzv, nil, kL, &et4ar)
+var sz47q = s(&iz47q, &mz47q, nil, kT, &ez47q)
+var slIYA = f("checkId", &iLdlk, nil, nil, ks, &elIYA)
+var sg4ei = s(&ig4ei, &mg4ei, nil, kT, &eg4ei)
+var sjx8O = f("status", &itQsf, &mtQsf, nil, kT, &ejx8O)
+var sFkcI = s(&iFkcI, &mFkcI, nil, kT, &eFkcI)
+var sDwRg = f("caseId", &it89U, nil, nil, ks, &eDwRg)
+var sjKEY = f("dryRun", &iSaVs, nil, nil, kz, &ejKEY)
+var s50oN = s(&i50oN, &m50oN, nil, kT, &e50oN)
+var sgT0c = f("initialCaseStatus", &iPpp1, nil, nil, ks, &egT0c)
+var sKthO = f("finalCaseStatus", &iPpp1, nil, nil, ks, &eKthO)
+
+var AddAttachmentsToSet = &sTYVN
+
+var AddCommunicationToCase = &s0o65
+
+var CompleteAttachmentUpload = &sib0r
+
+var CreateCase = &sp4ld
+
+var DescribeAttachment = &s5xy6
+
+var DescribeAttachmentUploadStatus = &sPKuP
+
+var DescribeCases = &scAua
+
+var DescribeCommunications = &sh46G
+
+var DescribeCreateCaseOptions = &sIeOk
+
+var DescribeServices = &sljN0
+
+var DescribeSeverityLevels = &sWSDK
+
+var DescribeSupportedLanguages = &sonwR
+
+var DescribeTrustedAdvisorCheckRefreshStatuses = &sCzIC
+
+var DescribeTrustedAdvisorCheckResult = &sNC0t
+
+var DescribeTrustedAdvisorChecks = &s9bLX
+
+var DescribeTrustedAdvisorCheckSummaries = &scJ6f
+
+var GetAttachmentDownloadLink = &sgNjS
+
+var GetAttachmentUploadLinks = &sH9YE
+
+var RefreshTrustedAdvisorCheck = &s0gx8
+
+var ResolveCase = &s3CWV
+
+var _AWSSupport_20130415 = &soQte
+
+var _AfterTime = &sySM2
+
+var Attachment = &sZZRW
+var Attachment_fileName = &smlJV
+var Attachment_data = &sjAYg
+
+var AttachmentDetails = &s2MvP
+var AttachmentDetails_attachmentId = &sL7lD
+var AttachmentDetails_fileName = &s4740
+
+var _AttachmentId = &sFeiY
+
+var AttachmentIdNotFound = &sp0UQ
+var AttachmentIdNotFound_message = &s4EsA
+
+var AttachmentLimitExceeded = &sH80M
+var AttachmentLimitExceeded_message = &sK6PH
+
+var _Attachments = &sUkqy
+var _Attachments_member = &sKZOl
+
+var _AttachmentSet = &sf7fI
+var _AttachmentSet_member = &sJZ5Z
+
+var AttachmentSetExpired = &sAzWz
+var AttachmentSetExpired_message = &sS9uV
+
+var _AttachmentSetId = &stMar
+
+var AttachmentSetIdNotFound = &sRChA
+var AttachmentSetIdNotFound_message = &s9aFR
+
+var AttachmentSetSizeLimitExceeded = &saQet
+var AttachmentSetSizeLimitExceeded_message = &s1GMJ
+
+var _AvailabilityErrorMessage = &sZ3Kc
+
+var _BeforeTime = &sVwkH
+
+var _Boolean = &sQ92R
+
+var CaseCreationLimitExceeded = &sYcQ0
+var CaseCreationLimitExceeded_message = &svPXb
+
+var CaseDetails = &sFMS0
+var CaseDetails_caseId = &shgSD
+var CaseDetails_displayId = &sy0h9
+var CaseDetails_subject = &sw0ni
+var CaseDetails_status = &s7LB6
+var CaseDetails_serviceCode = &sKLZE
+var CaseDetails_categoryCode = &sUR9N
+var CaseDetails_severityCode = &sWCII
+var CaseDetails_submittedBy = &sU7oV
+var CaseDetails_timeCreated = &s6PAL
+var CaseDetails_recentCommunications = &sd3IA
+var CaseDetails_ccEmailAddresses = &s72ng
+var CaseDetails_language = &shvNN
+
+var _CaseId = &st89U
+
+var _CaseIdList = &stERA
+var _CaseIdList_member = &sWbtp
+
+var CaseIdNotFound = &sAa1w
+var CaseIdNotFound_message = &sDSd3
+
+var _CaseList = &s7lxv
+var _CaseList_member = &s9ea7
+
+var _CaseStatus = &sPpp1
+
+var Category = &sqIEM
+var Category_code = &sz8y1
+var Category_name = &sgVza
+
+var _CategoryCode = &s8c7i
+
+var _CategoryList = &sP3bt
+var _CategoryList_member = &sLT8J
+
+var _CategoryName = &s4d8M
+
+var _CcEmailAddress = &sBv8t
+
+var _CcEmailAddressList = &stdd6
+var _CcEmailAddressList_member = &smSJ9
+
+var _Code = &s77U8
+
+var Communication = &sLWVg
+var Communication_caseId = &sssCu
+var Communication_body = &sRZXN
+var Communication_submittedBy = &srZew
+var Communication_timeCreated = &sX06v
+var Communication_attachments = &sqMgs
+var Communication_attachmentSet = &sDSR0
+
+var _CommunicationBody = &smSL4
+
+var _CommunicationList = &smdZW
+var _CommunicationList_member = &smXi7
+
+var CommunicationTypeOptions = &sHkKj
+var CommunicationTypeOptions_type = &sQ7BD
+var CommunicationTypeOptions_supportedHours = &stCen
+var CommunicationTypeOptions_datesWithoutSupport = &sMPMc
+
+var _CommunicationTypeOptionsList = &s2rzh
+var _CommunicationTypeOptionsList_member = &srlwT
+
+var CompletedUpload = &s1WZV
+var CompletedUpload_partIndex = &sdzxX
+var CompletedUpload_eTag = &sI1R2
+
+var _CompletedUploadList = &sXWYF
+var _CompletedUploadList_member = &suwVz
+
+var _CoralAvailabilityThrottledResource = &sfGnq
+
+var _CoralAvailabilityThrottlingReason = &sOl3o
+
+var _Data = &so5sx
+
+var DateInterval = &swrGb
+var DateInterval_startDateTime = &soEnI
+var DateInterval_endDateTime = &sp97d
+
+var _DatesWithoutSupportList = &syFN9
+var _DatesWithoutSupportList_member = &svaom
+
+var DescribeAttachmentLimitExceeded = &sGPUT
+var DescribeAttachmentLimitExceeded_message = &suk1X
+
+var _Display = &stlCT
+
+var _DisplayId = &sNBNq
+
+var _Double = &sy7ad
+
+var DownloadUrl = &s23cS
+var DownloadUrl_url = &szmnr
+var DownloadUrl_expiryDate = &savCF
+
+var DryRunOperationException = &syjoR
+var DryRunOperationException_message = &snj2s
+
+var _EndIndex = &s1vXs
+
+var _EndTime = &sq966
+
+var _ErrorMessage = &suPT3
+
+var _ETag = &s5YMn
+
+var _ExpiryTime = &sG8nU
+
+var _FieldIntegerValue = &sPcGp
+
+var _FileName = &sSqm9
+
+var _FileSize = &syWAY
+
+var _HttpsUrl = &sMwjM
+
+var _IncludeCommunications = &sQxC9
+
+var _IncludeResolvedCases = &stvP7
+
+var _Integer = &saffA
+
+var InternalServerError = &sz2Rg
+var InternalServerError_message = &s0HNz
+
+var _IssueType = &scf6K
+
+var _Language = &sOhOB
+
+var _Long = &shAv0
+
+var _MaxResults = &sXYwW
+
+var _NextToken = &sEW8R
+
+var _NullableBooleanType = &sSaVs
+
+var _PartSizeBytes = &sNqwC
+
+var RecentCaseCommunications = &sWq1K
+var RecentCaseCommunications_communications = &sOqTh
+var RecentCaseCommunications_nextToken = &sMb3Q
+
+var _Result = &sAKSr
+
+var Service = &siqQT
+var Service_code = &sbiiW
+var Service_name = &swFFe
+var Service_categories = &s7Z0a
+
+var _ServiceCode = &sVWJv
+
+var _ServiceCode2 = &sgRQx
+
+var _ServiceCodeList = &sodJ0
+var _ServiceCodeList_member = &sYtVN
+
+var _ServiceList = &s8Byh
+var _ServiceList_member = &sWS9x
+
+var _ServiceName = &snNyI
+
+var _SeverityCode = &sIjOq
+
+var SeverityLevel = &siIJ2
+var SeverityLevel_code = &sCldH
+var SeverityLevel_name = &s7KKx
+
+var _SeverityLevelCode = &sWNAj
+
+var _SeverityLevelName = &scMRK
+
+var _SeverityLevelsList = &s0Kyo
+var _SeverityLevelsList_member = &sBYwF
+
+var _StartIndex = &sSQ78
+
+var _StartTime = &sGYCb
+
+var _Status = &sMUhg
+
+var _String = &sLdlk
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _Subject = &s4NBK
+
+var _SubmittedBy = &s97ID
+
+var SupportedHour = &s3RoK
+var SupportedHour_startTime = &sDn8d
+var SupportedHour_endTime = &sZqz1
+
+var _SupportedHoursList = &sCxvS
+var _SupportedHoursList_member = &smBZf
+
+var SupportedLanguage = &sZVQJ
+var SupportedLanguage_code = &sbgcz
+var SupportedLanguage_language = &sYxnd
+var SupportedLanguage_display = &s4dzj
+
+var _SupportedLanguagesList = &sBbZU
+var _SupportedLanguagesList_member = &sEn52
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_throttlingReasons = &sHv7m
+
+var ThrottlingReason = &ssUTj
+var ThrottlingReason_reason = &sRXJZ
+var ThrottlingReason_resource = &shG5J
+
+var _ThrottlingReasonList = &sKokf
+var _ThrottlingReasonList_member = &s2lYN
+
+var _TimeCreated = &sQ8qJ
+
+var TrustedAdvisorCategorySpecificSummary = &srQhR
+var TrustedAdvisorCategorySpecificSummary_costOptimizing = &sHXue
+
+var TrustedAdvisorCheckDescription = &sMB6i
+var TrustedAdvisorCheckDescription_id = &sSZE2
+var TrustedAdvisorCheckDescription_name = &sglGm
+var TrustedAdvisorCheckDescription_description = &sETqR
+var TrustedAdvisorCheckDescription_category = &sae6Z
+var TrustedAdvisorCheckDescription_metadata = &so9Wh
+
+var _TrustedAdvisorCheckList = &sNa6S
+var _TrustedAdvisorCheckList_member = &sG5Ku
+
+var TrustedAdvisorCheckRefreshStatus = &stQsf
+var TrustedAdvisorCheckRefreshStatus_checkId = &stI16
+var TrustedAdvisorCheckRefreshStatus_status = &sFtcj
+var TrustedAdvisorCheckRefreshStatus_millisUntilNextRefreshable = &sYWpS
+
+var _TrustedAdvisorCheckRefreshStatusList = &s7cmU
+var _TrustedAdvisorCheckRefreshStatusList_member = &sN6vO
+
+var TrustedAdvisorCheckResult = &satyb
+var TrustedAdvisorCheckResult_checkId = &sfTQK
+var TrustedAdvisorCheckResult_timestamp = &sWExL
+var TrustedAdvisorCheckResult_status = &svlOT
+var TrustedAdvisorCheckResult_resourcesSummary = &skRWK
+var TrustedAdvisorCheckResult_categorySpecificSummary = &swaTk
+var TrustedAdvisorCheckResult_flaggedResources = &sckct
+
+var TrustedAdvisorCheckSummary = &sUjqo
+var TrustedAdvisorCheckSummary_checkId = &sO1no
+var TrustedAdvisorCheckSummary_timestamp = &sQPsZ
+var TrustedAdvisorCheckSummary_status = &sMNa5
+var TrustedAdvisorCheckSummary_hasFlaggedResources = &s1VKf
+var TrustedAdvisorCheckSummary_resourcesSummary = &syDQ3
+var TrustedAdvisorCheckSummary_categorySpecificSummary = &ssEZ9
+
+var _TrustedAdvisorCheckSummaryList = &sT42r
+var _TrustedAdvisorCheckSummaryList_member = &sT0Z2
+
+var TrustedAdvisorCostOptimizingSummary = &s8eVy
+var TrustedAdvisorCostOptimizingSummary_estimatedMonthlySavings = &sn0WG
+var TrustedAdvisorCostOptimizingSummary_estimatedPercentMonthlySavings = &sf6LT
+
+var TrustedAdvisorResourceDetail = &sTXZT
+var TrustedAdvisorResourceDetail_status = &sgo41
+var TrustedAdvisorResourceDetail_region = &ssNrf
+var TrustedAdvisorResourceDetail_resourceId = &sQvCO
+var TrustedAdvisorResourceDetail_isSuppressed = &sre2j
+var TrustedAdvisorResourceDetail_metadata = &sQuV3
+
+var _TrustedAdvisorResourceDetailList = &soxTw
+var _TrustedAdvisorResourceDetailList_member = &sjDND
+
+var TrustedAdvisorResourcesSummary = &sGrDC
+var TrustedAdvisorResourcesSummary_resourcesProcessed = &s7nzt
+var TrustedAdvisorResourcesSummary_resourcesFlagged = &sq7oC
+var TrustedAdvisorResourcesSummary_resourcesIgnored = &s1pjJ
+var TrustedAdvisorResourcesSummary_resourcesSuppressed = &sUuZa
+
+var _Type = &sxmMB
+
+var _UploadId = &sFeO2
+
+var UploadIdNotFound = &sL3S8
+var UploadIdNotFound_message = &sQD1z
+
+var _UploadIds = &sB6rQ
+var _UploadIds_member = &sZMaj
+
+var UploadProgress = &sdj5e
+var UploadProgress_totalParts = &sdGpC
+var UploadProgress_completedPartsCount = &s5HZy
+
+var UploadRange = &s51jZ
+var UploadRange_startIndex = &sTqUh
+var UploadRange_endIndex = &sNWxT
+
+var UploadStatus = &syrEd
+var UploadStatus_ATTACHMENT_READY = &sG2Ba
+var UploadStatus_ATTACHMENT_NOT_READY = &sxwdp
+var UploadStatus_FAILED = &sahrl
+
+var UploadUrl = &sCsin
+var UploadUrl_url = &sL2oj
+var UploadUrl_partIndex = &sQINc
+var UploadUrl_expiryDate = &sctWD
+
+var _UploadUrlList = &s4Zzv
+var _UploadUrlList_member = &sy8Uo
+
+var _ValidatedCategoryCode = &siAD7
+
+var _ValidatedCommunicationBody = &sUKjB
+
+var _ValidatedDateTime = &st6cJ
+
+var _ValidatedIssueTypeString = &sumdc
+
+var _ValidatedLanguageAvailability = &sZsRY
+
+var _ValidatedServiceCode = &smH49
+
+var AddAttachmentsToSetRequest = &sMyOb
+var AddAttachmentsToSetRequest_attachmentSetId = &sqP4l
+var AddAttachmentsToSetRequest_attachments = &sR6PB
+var AddAttachmentsToSetRequest_dryRun = &s94hq
+
+var AddAttachmentsToSetResponse = &se8So
+var AddAttachmentsToSetResponse_attachmentSetId = &sWQ6R
+var AddAttachmentsToSetResponse_expiryTime = &srdBF
+
+var AddCommunicationToCaseRequest = &s8YYP
+var AddCommunicationToCaseRequest_caseId = &sSZda
+var AddCommunicationToCaseRequest_communicationBody = &sIHmx
+var AddCommunicationToCaseRequest_ccEmailAddresses = &sdeKB
+var AddCommunicationToCaseRequest_attachmentSetId = &srIXV
+var AddCommunicationToCaseRequest_uploadIds = &sDWgD
+var AddCommunicationToCaseRequest_dryRun = &sMM4X
+
+var AddCommunicationToCaseResponse = &sem1N
+var AddCommunicationToCaseResponse_result = &sqRec
+
+var CompleteAttachmentUploadRequest = &sMQj9
+var CompleteAttachmentUploadRequest_uploadId = &s6U9o
+var CompleteAttachmentUploadRequest_completedUploads = &sk6Hh
+var CompleteAttachmentUploadRequest_dryRun = &sWeqs
+
+var CompleteAttachmentUploadResponse = &sCV52
+var CompleteAttachmentUploadResponse_uploadStatus = &sCzj6
+
+var CreateCaseRequest = &sq32Z
+var CreateCaseRequest_subject = &s7952
+var CreateCaseRequest_serviceCode = &sQ3kE
+var CreateCaseRequest_severityCode = &sUkV3
+var CreateCaseRequest_categoryCode = &sXsxL
+var CreateCaseRequest_communicationBody = &scthl
+var CreateCaseRequest_ccEmailAddresses = &s0MQT
+var CreateCaseRequest_language = &s9Aef
+var CreateCaseRequest_issueType = &spa3R
+var CreateCaseRequest_attachmentSetId = &sQXr5
+var CreateCaseRequest_uploadIds = &s1ukx
+var CreateCaseRequest_dryRun = &s8QOL
+
+var CreateCaseResponse = &sbkv7
+var CreateCaseResponse_caseId = &s7Aqc
+
+var DescribeAttachmentRequest = &sJtYX
+var DescribeAttachmentRequest_attachmentId = &sM4DQ
+var DescribeAttachmentRequest_dryRun = &sEFXy
+
+var DescribeAttachmentResponse = &s3591
+var DescribeAttachmentResponse_attachment = &spCbr
+
+var DescribeAttachmentUploadStatusRequest = &snEPi
+var DescribeAttachmentUploadStatusRequest_uploadId = &sYase
+var DescribeAttachmentUploadStatusRequest_dryRun = &swObP
+
+var DescribeAttachmentUploadStatusResponse = &sxzz8
+var DescribeAttachmentUploadStatusResponse_uploadStatus = &sNSwe
+var DescribeAttachmentUploadStatusResponse_fileName = &sMeVg
+var DescribeAttachmentUploadStatusResponse_uploadProgress = &sbhHO
+
+var DescribeCasesRequest = &s0P6D
+var DescribeCasesRequest_caseIdList = &sj93Y
+var DescribeCasesRequest_displayId = &sfRNA
+var DescribeCasesRequest_afterTime = &s7VH0
+var DescribeCasesRequest_beforeTime = &s8tEG
+var DescribeCasesRequest_includeResolvedCases = &sAXBo
+var DescribeCasesRequest_nextToken = &suHXf
+var DescribeCasesRequest_maxResults = &s4Ue7
+var DescribeCasesRequest_language = &sF6Mf
+var DescribeCasesRequest_includeCommunications = &skrIf
+var DescribeCasesRequest_dryRun = &sRWCA
+
+var DescribeCasesResponse = &sWQsJ
+var DescribeCasesResponse_cases = &sciFg
+var DescribeCasesResponse_nextToken = &shBVP
+
+var DescribeCommunicationsRequest = &sHZRD
+var DescribeCommunicationsRequest_caseId = &sZLTU
+var DescribeCommunicationsRequest_beforeTime = &smBcm
+var DescribeCommunicationsRequest_afterTime = &syFqb
+var DescribeCommunicationsRequest_nextToken = &sbklK
+var DescribeCommunicationsRequest_maxResults = &srS6R
+var DescribeCommunicationsRequest_dryRun = &s6JJr
+
+var DescribeCommunicationsResponse = &s0eQO
+var DescribeCommunicationsResponse_communications = &sTPY0
+var DescribeCommunicationsResponse_nextToken = &skon0
+
+var DescribeCreateCaseOptionsRequest = &su9aW
+var DescribeCreateCaseOptionsRequest_issueType = &s8Ddr
+var DescribeCreateCaseOptionsRequest_serviceCode = &skTcE
+var DescribeCreateCaseOptionsRequest_language = &sECJs
+var DescribeCreateCaseOptionsRequest_categoryCode = &skfx1
+var DescribeCreateCaseOptionsRequest_dryRun = &swejj
+
+var DescribeCreateCaseOptionsResponse = &shspk
+var DescribeCreateCaseOptionsResponse_languageAvailability = &s8eCi
+var DescribeCreateCaseOptionsResponse_communicationTypes = &s1ZN0
+
+var DescribeServicesRequest = &scdq1
+var DescribeServicesRequest_serviceCodeList = &sPUAw
+var DescribeServicesRequest_language = &s7Ykm
+var DescribeServicesRequest_dryRun = &sYNYS
+
+var DescribeServicesResponse = &s7mBg
+var DescribeServicesResponse_services = &sIdtb
+
+var DescribeSeverityLevelsRequest = &soITP
+var DescribeSeverityLevelsRequest_language = &sb5tS
+var DescribeSeverityLevelsRequest_dryRun = &sygjT
+
+var DescribeSeverityLevelsResponse = &sZxcd
+var DescribeSeverityLevelsResponse_severityLevels = &sk30C
+
+var DescribeSupportedLanguagesRequest = &s2CuS
+var DescribeSupportedLanguagesRequest_issueType = &ssOJO
+var DescribeSupportedLanguagesRequest_serviceCode = &sZ2OC
+var DescribeSupportedLanguagesRequest_categoryCode = &slRhk
+var DescribeSupportedLanguagesRequest_dryRun = &sXgss
+
+var DescribeSupportedLanguagesResponse = &sfE35
+var DescribeSupportedLanguagesResponse_supportedLanguages = &s1RUU
+
+var DescribeTrustedAdvisorCheckRefreshStatusesRequest = &sAUUm
+var DescribeTrustedAdvisorCheckRefreshStatusesRequest_checkIds = &sJe0e
+
+var DescribeTrustedAdvisorCheckRefreshStatusesResponse = &syIa4
+var DescribeTrustedAdvisorCheckRefreshStatusesResponse_statuses = &sDr0Z
+
+var DescribeTrustedAdvisorCheckResultRequest = &sAnxt
+var DescribeTrustedAdvisorCheckResultRequest_checkId = &sHv9V
+var DescribeTrustedAdvisorCheckResultRequest_language = &sEKYq
+
+var DescribeTrustedAdvisorCheckResultResponse = &s427X
+var DescribeTrustedAdvisorCheckResultResponse_result = &snTnV
+
+var DescribeTrustedAdvisorChecksRequest = &scgay
+var DescribeTrustedAdvisorChecksRequest_language = &soEHO
+
+var DescribeTrustedAdvisorChecksResponse = &sJjeb
+var DescribeTrustedAdvisorChecksResponse_checks = &sw6t3
+
+var DescribeTrustedAdvisorCheckSummariesRequest = &sTOGR
+var DescribeTrustedAdvisorCheckSummariesRequest_checkIds = &sU2J6
+
+var DescribeTrustedAdvisorCheckSummariesResponse = &sVzAi
+var DescribeTrustedAdvisorCheckSummariesResponse_summaries = &soRsI
+
+var GetAttachmentDownloadLinkRequest = &sus6x
+var GetAttachmentDownloadLinkRequest_attachmentId = &s44SE
+var GetAttachmentDownloadLinkRequest_dryRun = &sGHjx
+
+var GetAttachmentDownloadLinkResponse = &sHT4G
+var GetAttachmentDownloadLinkResponse_fileName = &sBx7Z
+var GetAttachmentDownloadLinkResponse_downloadUrl = &s3yig
+
+var GetAttachmentUploadLinksRequest = &sOezY
+var GetAttachmentUploadLinksRequest_fileName = &sQhFf
+var GetAttachmentUploadLinksRequest_fileSizeBytes = &s4MN4
+var GetAttachmentUploadLinksRequest_uploadId = &skAbX
+var GetAttachmentUploadLinksRequest_uploadRange = &s6NfU
+var GetAttachmentUploadLinksRequest_dryRun = &sBAWO
+
+var GetAttachmentUploadLinksResponse = &sn8YZ
+var GetAttachmentUploadLinksResponse_uploadId = &s5Hna
+var GetAttachmentUploadLinksResponse_partSizeBytes = &sjYzZ
+var GetAttachmentUploadLinksResponse_totalParts = &sVxeM
+var GetAttachmentUploadLinksResponse_nextIndex = &sAGpU
+var GetAttachmentUploadLinksResponse_uploadUrls = &st4ar
+
+var RefreshTrustedAdvisorCheckRequest = &sz47q
+var RefreshTrustedAdvisorCheckRequest_checkId = &slIYA
+
+var RefreshTrustedAdvisorCheckResponse = &sg4ei
+var RefreshTrustedAdvisorCheckResponse_status = &sjx8O
+
+var ResolveCaseRequest = &sFkcI
+var ResolveCaseRequest_caseId = &sDwRg
+var ResolveCaseRequest_dryRun = &sjKEY
+
+var ResolveCaseResponse = &s50oN
+var ResolveCaseResponse_initialCaseStatus = &sgT0c
+var ResolveCaseResponse_finalCaseStatus = &sKthO
+
+var AWSSupport_20130415 = &smithy.ServiceSchema{Schema: &soQte, Version: "2013-04-15"}

@@ -7,2011 +7,1805 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAddPermission                                                  smithy.SchemaExtensions
-	eCheckIfPhoneNumberIsOptedOut                                   smithy.SchemaExtensions
-	eConfirmSubscription                                            smithy.SchemaExtensions
-	eCreatePlatformApplication                                      smithy.SchemaExtensions
-	eCreatePlatformEndpoint                                         smithy.SchemaExtensions
-	eCreateSMSSandboxPhoneNumber                                    smithy.SchemaExtensions
-	eCreateTopic                                                    smithy.SchemaExtensions
-	eDeleteEndpoint                                                 smithy.SchemaExtensions
-	eDeletePlatformApplication                                      smithy.SchemaExtensions
-	eDeleteSMSSandboxPhoneNumber                                    smithy.SchemaExtensions
-	eDeleteTopic                                                    smithy.SchemaExtensions
-	eGetDataProtectionPolicy                                        smithy.SchemaExtensions
-	eGetEndpointAttributes                                          smithy.SchemaExtensions
-	eGetPlatformApplicationAttributes                               smithy.SchemaExtensions
-	eGetSMSAttributes                                               smithy.SchemaExtensions
-	eGetSMSSandboxAccountStatus                                     smithy.SchemaExtensions
-	eGetSubscriptionAttributes                                      smithy.SchemaExtensions
-	eGetTopicAttributes                                             smithy.SchemaExtensions
-	eListEndpointsByPlatformApplication                             smithy.SchemaExtensions
-	eListOriginationNumbers                                         smithy.SchemaExtensions
-	eListPhoneNumbersOptedOut                                       smithy.SchemaExtensions
-	eListPlatformApplications                                       smithy.SchemaExtensions
-	eListSMSSandboxPhoneNumbers                                     smithy.SchemaExtensions
-	eListSubscriptions                                              smithy.SchemaExtensions
-	eListSubscriptionsByTopic                                       smithy.SchemaExtensions
-	eListTagsForResource                                            smithy.SchemaExtensions
-	eListTopics                                                     smithy.SchemaExtensions
-	eOptInPhoneNumber                                               smithy.SchemaExtensions
-	ePublish                                                        smithy.SchemaExtensions
-	ePublishBatch                                                   smithy.SchemaExtensions
-	ePutDataProtectionPolicy                                        smithy.SchemaExtensions
-	eRemovePermission                                               smithy.SchemaExtensions
-	eSetEndpointAttributes                                          smithy.SchemaExtensions
-	eSetPlatformApplicationAttributes                               smithy.SchemaExtensions
-	eSetSMSAttributes                                               smithy.SchemaExtensions
-	eSetSubscriptionAttributes                                      smithy.SchemaExtensions
-	eSetTopicAttributes                                             smithy.SchemaExtensions
-	eSubscribe                                                      smithy.SchemaExtensions
-	eTagResource                                                    smithy.SchemaExtensions
-	eUnsubscribe                                                    smithy.SchemaExtensions
-	eUntagResource                                                  smithy.SchemaExtensions
-	eVerifySMSSandboxPhoneNumber                                    smithy.SchemaExtensions
-	e_AmazonSimpleNotificationService                               smithy.SchemaExtensions
-	e_account                                                       smithy.SchemaExtensions
-	e_action                                                        smithy.SchemaExtensions
-	e_ActionsList                                                   smithy.SchemaExtensions
-	e_ActionsList_member                                            smithy.SchemaExtensions
-	e_AmazonResourceName                                            smithy.SchemaExtensions
-	e_attributeName                                                 smithy.SchemaExtensions
-	e_attributeValue                                                smithy.SchemaExtensions
-	e_authenticateOnUnsubscribe                                     smithy.SchemaExtensions
-	eAuthorizationErrorException                                    smithy.SchemaExtensions
-	eAuthorizationErrorException_message                            smithy.SchemaExtensions
-	eBatchEntryIdsNotDistinctException                              smithy.SchemaExtensions
-	eBatchEntryIdsNotDistinctException_message                      smithy.SchemaExtensions
-	eBatchRequestTooLongException                                   smithy.SchemaExtensions
-	eBatchRequestTooLongException_message                           smithy.SchemaExtensions
-	eBatchResultErrorEntry                                          smithy.SchemaExtensions
-	eBatchResultErrorEntry_Id                                       smithy.SchemaExtensions
-	eBatchResultErrorEntry_Code                                     smithy.SchemaExtensions
-	eBatchResultErrorEntry_Message                                  smithy.SchemaExtensions
-	eBatchResultErrorEntry_SenderFault                              smithy.SchemaExtensions
-	e_BatchResultErrorEntryList                                     smithy.SchemaExtensions
-	e_BatchResultErrorEntryList_member                              smithy.SchemaExtensions
-	e_Binary                                                        smithy.SchemaExtensions
-	e_boolean                                                       smithy.SchemaExtensions
-	eConcurrentAccessException                                      smithy.SchemaExtensions
-	eConcurrentAccessException_message                              smithy.SchemaExtensions
-	e_delegate                                                      smithy.SchemaExtensions
-	e_DelegatesList                                                 smithy.SchemaExtensions
-	e_DelegatesList_member                                          smithy.SchemaExtensions
-	eEmptyBatchRequestException                                     smithy.SchemaExtensions
-	eEmptyBatchRequestException_message                             smithy.SchemaExtensions
-	eEndpoint                                                       smithy.SchemaExtensions
-	eEndpoint_EndpointArn                                           smithy.SchemaExtensions
-	eEndpoint_Attributes                                            smithy.SchemaExtensions
-	e_Endpoint2                                                     smithy.SchemaExtensions
-	eEndpointDisabledException                                      smithy.SchemaExtensions
-	eEndpointDisabledException_message                              smithy.SchemaExtensions
-	eFilterPolicyLimitExceededException                             smithy.SchemaExtensions
-	eFilterPolicyLimitExceededException_message                     smithy.SchemaExtensions
-	eInternalErrorException                                         smithy.SchemaExtensions
-	eInternalErrorException_message                                 smithy.SchemaExtensions
-	eInvalidBatchEntryIdException                                   smithy.SchemaExtensions
-	eInvalidBatchEntryIdException_message                           smithy.SchemaExtensions
-	eInvalidParameterException                                      smithy.SchemaExtensions
-	eInvalidParameterException_message                              smithy.SchemaExtensions
-	eInvalidParameterValueException                                 smithy.SchemaExtensions
-	eInvalidParameterValueException_message                         smithy.SchemaExtensions
-	eInvalidSecurityException                                       smithy.SchemaExtensions
-	eInvalidSecurityException_message                               smithy.SchemaExtensions
-	eInvalidStateException                                          smithy.SchemaExtensions
-	eInvalidStateException_message                                  smithy.SchemaExtensions
-	e_Iso2CountryCode                                               smithy.SchemaExtensions
-	eKMSAccessDeniedException                                       smithy.SchemaExtensions
-	eKMSAccessDeniedException_message                               smithy.SchemaExtensions
-	eKMSDisabledException                                           smithy.SchemaExtensions
-	eKMSDisabledException_message                                   smithy.SchemaExtensions
-	eKMSInvalidStateException                                       smithy.SchemaExtensions
-	eKMSInvalidStateException_message                               smithy.SchemaExtensions
-	eKMSNotFoundException                                           smithy.SchemaExtensions
-	eKMSNotFoundException_message                                   smithy.SchemaExtensions
-	eKMSOptInRequired                                               smithy.SchemaExtensions
-	eKMSOptInRequired_message                                       smithy.SchemaExtensions
-	eKMSThrottlingException                                         smithy.SchemaExtensions
-	eKMSThrottlingException_message                                 smithy.SchemaExtensions
-	e_label                                                         smithy.SchemaExtensions
-	eLanguageCodeString                                             smithy.SchemaExtensions
-	eLanguageCodeString_en_US                                       smithy.SchemaExtensions
-	eLanguageCodeString_en_GB                                       smithy.SchemaExtensions
-	eLanguageCodeString_es_419                                      smithy.SchemaExtensions
-	eLanguageCodeString_es_ES                                       smithy.SchemaExtensions
-	eLanguageCodeString_de_DE                                       smithy.SchemaExtensions
-	eLanguageCodeString_fr_CA                                       smithy.SchemaExtensions
-	eLanguageCodeString_fr_FR                                       smithy.SchemaExtensions
-	eLanguageCodeString_it_IT                                       smithy.SchemaExtensions
-	eLanguageCodeString_jp_JP                                       smithy.SchemaExtensions
-	eLanguageCodeString_pt_BR                                       smithy.SchemaExtensions
-	eLanguageCodeString_kr_KR                                       smithy.SchemaExtensions
-	eLanguageCodeString_zh_CN                                       smithy.SchemaExtensions
-	eLanguageCodeString_zh_TW                                       smithy.SchemaExtensions
-	e_ListOfEndpoints                                               smithy.SchemaExtensions
-	e_ListOfEndpoints_member                                        smithy.SchemaExtensions
-	e_ListOfPlatformApplications                                    smithy.SchemaExtensions
-	e_ListOfPlatformApplications_member                             smithy.SchemaExtensions
-	e_ListString                                                    smithy.SchemaExtensions
-	e_ListString_member                                             smithy.SchemaExtensions
-	e_MapStringToString                                             smithy.SchemaExtensions
-	e_MapStringToString_key                                         smithy.SchemaExtensions
-	e_MapStringToString_value                                       smithy.SchemaExtensions
-	e_MaxItems                                                      smithy.SchemaExtensions
-	e_MaxItemsListOriginationNumbers                                smithy.SchemaExtensions
-	e_message                                                       smithy.SchemaExtensions
-	e_MessageAttributeMap                                           smithy.SchemaExtensions
-	e_MessageAttributeMap_key                                       smithy.SchemaExtensions
-	e_MessageAttributeMap_value                                     smithy.SchemaExtensions
-	eMessageAttributeValue                                          smithy.SchemaExtensions
-	eMessageAttributeValue_DataType                                 smithy.SchemaExtensions
-	eMessageAttributeValue_StringValue                              smithy.SchemaExtensions
-	eMessageAttributeValue_BinaryValue                              smithy.SchemaExtensions
-	e_messageId                                                     smithy.SchemaExtensions
-	e_messageStructure                                              smithy.SchemaExtensions
-	e_nextToken                                                     smithy.SchemaExtensions
-	eNotFoundException                                              smithy.SchemaExtensions
-	eNotFoundException_message                                      smithy.SchemaExtensions
-	eNumberCapability                                               smithy.SchemaExtensions
-	eNumberCapability_SMS                                           smithy.SchemaExtensions
-	eNumberCapability_MMS                                           smithy.SchemaExtensions
-	eNumberCapability_VOICE                                         smithy.SchemaExtensions
-	e_NumberCapabilityList                                          smithy.SchemaExtensions
-	e_NumberCapabilityList_member                                   smithy.SchemaExtensions
-	eOptedOutException                                              smithy.SchemaExtensions
-	eOptedOutException_message                                      smithy.SchemaExtensions
-	e_OTPCode                                                       smithy.SchemaExtensions
-	e_PhoneNumber                                                   smithy.SchemaExtensions
-	ePhoneNumberInformation                                         smithy.SchemaExtensions
-	ePhoneNumberInformation_CreatedAt                               smithy.SchemaExtensions
-	ePhoneNumberInformation_PhoneNumber                             smithy.SchemaExtensions
-	ePhoneNumberInformation_Status                                  smithy.SchemaExtensions
-	ePhoneNumberInformation_Iso2CountryCode                         smithy.SchemaExtensions
-	ePhoneNumberInformation_RouteType                               smithy.SchemaExtensions
-	ePhoneNumberInformation_NumberCapabilities                      smithy.SchemaExtensions
-	e_PhoneNumberInformationList                                    smithy.SchemaExtensions
-	e_PhoneNumberInformationList_member                             smithy.SchemaExtensions
-	e_PhoneNumberList                                               smithy.SchemaExtensions
-	e_PhoneNumberList_member                                        smithy.SchemaExtensions
-	e_PhoneNumberString                                             smithy.SchemaExtensions
-	ePlatformApplication                                            smithy.SchemaExtensions
-	ePlatformApplication_PlatformApplicationArn                     smithy.SchemaExtensions
-	ePlatformApplication_Attributes                                 smithy.SchemaExtensions
-	ePlatformApplicationDisabledException                           smithy.SchemaExtensions
-	ePlatformApplicationDisabledException_message                   smithy.SchemaExtensions
-	e_protocol                                                      smithy.SchemaExtensions
-	ePublishBatchRequestEntry                                       smithy.SchemaExtensions
-	ePublishBatchRequestEntry_Id                                    smithy.SchemaExtensions
-	ePublishBatchRequestEntry_Message                               smithy.SchemaExtensions
-	ePublishBatchRequestEntry_Subject                               smithy.SchemaExtensions
-	ePublishBatchRequestEntry_MessageStructure                      smithy.SchemaExtensions
-	ePublishBatchRequestEntry_MessageAttributes                     smithy.SchemaExtensions
-	ePublishBatchRequestEntry_MessageDeduplicationId                smithy.SchemaExtensions
-	ePublishBatchRequestEntry_MessageGroupId                        smithy.SchemaExtensions
-	e_PublishBatchRequestEntryList                                  smithy.SchemaExtensions
-	e_PublishBatchRequestEntryList_member                           smithy.SchemaExtensions
-	ePublishBatchResultEntry                                        smithy.SchemaExtensions
-	ePublishBatchResultEntry_Id                                     smithy.SchemaExtensions
-	ePublishBatchResultEntry_MessageId                              smithy.SchemaExtensions
-	ePublishBatchResultEntry_SequenceNumber                         smithy.SchemaExtensions
-	e_PublishBatchResultEntryList                                   smithy.SchemaExtensions
-	e_PublishBatchResultEntryList_member                            smithy.SchemaExtensions
-	eReplayLimitExceededException                                   smithy.SchemaExtensions
-	eReplayLimitExceededException_message                           smithy.SchemaExtensions
-	eResourceNotFoundException                                      smithy.SchemaExtensions
-	eResourceNotFoundException_message                              smithy.SchemaExtensions
-	eRouteType                                                      smithy.SchemaExtensions
-	eRouteType_Transactional                                        smithy.SchemaExtensions
-	eRouteType_Promotional                                          smithy.SchemaExtensions
-	eRouteType_Premium                                              smithy.SchemaExtensions
-	eSMSSandboxPhoneNumber                                          smithy.SchemaExtensions
-	eSMSSandboxPhoneNumber_PhoneNumber                              smithy.SchemaExtensions
-	eSMSSandboxPhoneNumber_Status                                   smithy.SchemaExtensions
-	e_SMSSandboxPhoneNumberList                                     smithy.SchemaExtensions
-	e_SMSSandboxPhoneNumberList_member                              smithy.SchemaExtensions
-	eSMSSandboxPhoneNumberVerificationStatus                        smithy.SchemaExtensions
-	eSMSSandboxPhoneNumberVerificationStatus_Pending                smithy.SchemaExtensions
-	eSMSSandboxPhoneNumberVerificationStatus_Verified               smithy.SchemaExtensions
-	eStaleTagException                                              smithy.SchemaExtensions
-	eStaleTagException_message                                      smithy.SchemaExtensions
-	e_String                                                        smithy.SchemaExtensions
-	e_subject                                                       smithy.SchemaExtensions
-	eSubscription                                                   smithy.SchemaExtensions
-	eSubscription_SubscriptionArn                                   smithy.SchemaExtensions
-	eSubscription_Owner                                             smithy.SchemaExtensions
-	eSubscription_Protocol                                          smithy.SchemaExtensions
-	eSubscription_Endpoint                                          smithy.SchemaExtensions
-	eSubscription_TopicArn                                          smithy.SchemaExtensions
-	e_subscriptionARN                                               smithy.SchemaExtensions
-	e_SubscriptionAttributesMap                                     smithy.SchemaExtensions
-	e_SubscriptionAttributesMap_key                                 smithy.SchemaExtensions
-	e_SubscriptionAttributesMap_value                               smithy.SchemaExtensions
-	eSubscriptionLimitExceededException                             smithy.SchemaExtensions
-	eSubscriptionLimitExceededException_message                     smithy.SchemaExtensions
-	e_SubscriptionsList                                             smithy.SchemaExtensions
-	e_SubscriptionsList_member                                      smithy.SchemaExtensions
-	eTag                                                            smithy.SchemaExtensions
-	eTag_Key                                                        smithy.SchemaExtensions
-	eTag_Value                                                      smithy.SchemaExtensions
-	e_TagKey                                                        smithy.SchemaExtensions
-	e_TagKeyList                                                    smithy.SchemaExtensions
-	e_TagKeyList_member                                             smithy.SchemaExtensions
-	eTagLimitExceededException                                      smithy.SchemaExtensions
-	eTagLimitExceededException_message                              smithy.SchemaExtensions
-	e_TagList                                                       smithy.SchemaExtensions
-	e_TagList_member                                                smithy.SchemaExtensions
-	eTagPolicyException                                             smithy.SchemaExtensions
-	eTagPolicyException_message                                     smithy.SchemaExtensions
-	e_TagValue                                                      smithy.SchemaExtensions
-	eThrottledException                                             smithy.SchemaExtensions
-	eThrottledException_message                                     smithy.SchemaExtensions
-	e_Timestamp                                                     smithy.SchemaExtensions
-	e_token                                                         smithy.SchemaExtensions
-	eTooManyEntriesInBatchRequestException                          smithy.SchemaExtensions
-	eTooManyEntriesInBatchRequestException_message                  smithy.SchemaExtensions
-	eTopic                                                          smithy.SchemaExtensions
-	eTopic_TopicArn                                                 smithy.SchemaExtensions
-	e_topicARN                                                      smithy.SchemaExtensions
-	e_TopicAttributesMap                                            smithy.SchemaExtensions
-	e_TopicAttributesMap_key                                        smithy.SchemaExtensions
-	e_TopicAttributesMap_value                                      smithy.SchemaExtensions
-	eTopicLimitExceededException                                    smithy.SchemaExtensions
-	eTopicLimitExceededException_message                            smithy.SchemaExtensions
-	e_topicName                                                     smithy.SchemaExtensions
-	e_TopicsList                                                    smithy.SchemaExtensions
-	e_TopicsList_member                                             smithy.SchemaExtensions
-	eUserErrorException                                             smithy.SchemaExtensions
-	eUserErrorException_message                                     smithy.SchemaExtensions
-	eValidationException                                            smithy.SchemaExtensions
-	eValidationException_Message                                    smithy.SchemaExtensions
-	eVerificationException                                          smithy.SchemaExtensions
-	eVerificationException_Message                                  smithy.SchemaExtensions
-	eVerificationException_Status                                   smithy.SchemaExtensions
-	eAddPermissionInput                                             smithy.SchemaExtensions
-	eAddPermissionInput_TopicArn                                    smithy.SchemaExtensions
-	eAddPermissionInput_Label                                       smithy.SchemaExtensions
-	eAddPermissionInput_AWSAccountId                                smithy.SchemaExtensions
-	eAddPermissionInput_ActionName                                  smithy.SchemaExtensions
-	eCheckIfPhoneNumberIsOptedOutInput                              smithy.SchemaExtensions
-	eCheckIfPhoneNumberIsOptedOutInput_phoneNumber                  smithy.SchemaExtensions
-	eCheckIfPhoneNumberIsOptedOutResponse                           smithy.SchemaExtensions
-	eCheckIfPhoneNumberIsOptedOutResponse_isOptedOut                smithy.SchemaExtensions
-	eConfirmSubscriptionInput                                       smithy.SchemaExtensions
-	eConfirmSubscriptionInput_TopicArn                              smithy.SchemaExtensions
-	eConfirmSubscriptionInput_Token                                 smithy.SchemaExtensions
-	eConfirmSubscriptionInput_AuthenticateOnUnsubscribe             smithy.SchemaExtensions
-	eConfirmSubscriptionResponse                                    smithy.SchemaExtensions
-	eConfirmSubscriptionResponse_SubscriptionArn                    smithy.SchemaExtensions
-	eCreatePlatformApplicationInput                                 smithy.SchemaExtensions
-	eCreatePlatformApplicationInput_Name                            smithy.SchemaExtensions
-	eCreatePlatformApplicationInput_Platform                        smithy.SchemaExtensions
-	eCreatePlatformApplicationInput_Attributes                      smithy.SchemaExtensions
-	eCreatePlatformApplicationResponse                              smithy.SchemaExtensions
-	eCreatePlatformApplicationResponse_PlatformApplicationArn       smithy.SchemaExtensions
-	eCreatePlatformEndpointInput                                    smithy.SchemaExtensions
-	eCreatePlatformEndpointInput_PlatformApplicationArn             smithy.SchemaExtensions
-	eCreatePlatformEndpointInput_Token                              smithy.SchemaExtensions
-	eCreatePlatformEndpointInput_CustomUserData                     smithy.SchemaExtensions
-	eCreatePlatformEndpointInput_Attributes                         smithy.SchemaExtensions
-	eCreateEndpointResponse                                         smithy.SchemaExtensions
-	eCreateEndpointResponse_EndpointArn                             smithy.SchemaExtensions
-	eCreateSMSSandboxPhoneNumberInput                               smithy.SchemaExtensions
-	eCreateSMSSandboxPhoneNumberInput_PhoneNumber                   smithy.SchemaExtensions
-	eCreateSMSSandboxPhoneNumberInput_LanguageCode                  smithy.SchemaExtensions
-	eCreateSMSSandboxPhoneNumberResult                              smithy.SchemaExtensions
-	eCreateTopicInput                                               smithy.SchemaExtensions
-	eCreateTopicInput_Name                                          smithy.SchemaExtensions
-	eCreateTopicInput_Attributes                                    smithy.SchemaExtensions
-	eCreateTopicInput_Tags                                          smithy.SchemaExtensions
-	eCreateTopicInput_DataProtectionPolicy                          smithy.SchemaExtensions
-	eCreateTopicResponse                                            smithy.SchemaExtensions
-	eCreateTopicResponse_TopicArn                                   smithy.SchemaExtensions
-	eDeleteEndpointInput                                            smithy.SchemaExtensions
-	eDeleteEndpointInput_EndpointArn                                smithy.SchemaExtensions
-	eDeletePlatformApplicationInput                                 smithy.SchemaExtensions
-	eDeletePlatformApplicationInput_PlatformApplicationArn          smithy.SchemaExtensions
-	eDeleteSMSSandboxPhoneNumberInput                               smithy.SchemaExtensions
-	eDeleteSMSSandboxPhoneNumberInput_PhoneNumber                   smithy.SchemaExtensions
-	eDeleteSMSSandboxPhoneNumberResult                              smithy.SchemaExtensions
-	eDeleteTopicInput                                               smithy.SchemaExtensions
-	eDeleteTopicInput_TopicArn                                      smithy.SchemaExtensions
-	eGetDataProtectionPolicyInput                                   smithy.SchemaExtensions
-	eGetDataProtectionPolicyInput_ResourceArn                       smithy.SchemaExtensions
-	eGetDataProtectionPolicyResponse                                smithy.SchemaExtensions
-	eGetDataProtectionPolicyResponse_DataProtectionPolicy           smithy.SchemaExtensions
-	eGetEndpointAttributesInput                                     smithy.SchemaExtensions
-	eGetEndpointAttributesInput_EndpointArn                         smithy.SchemaExtensions
-	eGetEndpointAttributesResponse                                  smithy.SchemaExtensions
-	eGetEndpointAttributesResponse_Attributes                       smithy.SchemaExtensions
-	eGetPlatformApplicationAttributesInput                          smithy.SchemaExtensions
-	eGetPlatformApplicationAttributesInput_PlatformApplicationArn   smithy.SchemaExtensions
-	eGetPlatformApplicationAttributesResponse                       smithy.SchemaExtensions
-	eGetPlatformApplicationAttributesResponse_Attributes            smithy.SchemaExtensions
-	eGetSMSAttributesInput                                          smithy.SchemaExtensions
-	eGetSMSAttributesInput_attributes                               smithy.SchemaExtensions
-	eGetSMSAttributesResponse                                       smithy.SchemaExtensions
-	eGetSMSAttributesResponse_attributes                            smithy.SchemaExtensions
-	eGetSMSSandboxAccountStatusInput                                smithy.SchemaExtensions
-	eGetSMSSandboxAccountStatusResult                               smithy.SchemaExtensions
-	eGetSMSSandboxAccountStatusResult_IsInSandbox                   smithy.SchemaExtensions
-	eGetSubscriptionAttributesInput                                 smithy.SchemaExtensions
-	eGetSubscriptionAttributesInput_SubscriptionArn                 smithy.SchemaExtensions
-	eGetSubscriptionAttributesResponse                              smithy.SchemaExtensions
-	eGetSubscriptionAttributesResponse_Attributes                   smithy.SchemaExtensions
-	eGetTopicAttributesInput                                        smithy.SchemaExtensions
-	eGetTopicAttributesInput_TopicArn                               smithy.SchemaExtensions
-	eGetTopicAttributesResponse                                     smithy.SchemaExtensions
-	eGetTopicAttributesResponse_Attributes                          smithy.SchemaExtensions
-	eListEndpointsByPlatformApplicationInput                        smithy.SchemaExtensions
-	eListEndpointsByPlatformApplicationInput_PlatformApplicationArn smithy.SchemaExtensions
-	eListEndpointsByPlatformApplicationInput_NextToken              smithy.SchemaExtensions
-	eListEndpointsByPlatformApplicationResponse                     smithy.SchemaExtensions
-	eListEndpointsByPlatformApplicationResponse_Endpoints           smithy.SchemaExtensions
-	eListEndpointsByPlatformApplicationResponse_NextToken           smithy.SchemaExtensions
-	eListOriginationNumbersRequest                                  smithy.SchemaExtensions
-	eListOriginationNumbersRequest_NextToken                        smithy.SchemaExtensions
-	eListOriginationNumbersRequest_MaxResults                       smithy.SchemaExtensions
-	eListOriginationNumbersResult                                   smithy.SchemaExtensions
-	eListOriginationNumbersResult_NextToken                         smithy.SchemaExtensions
-	eListOriginationNumbersResult_PhoneNumbers                      smithy.SchemaExtensions
-	eListPhoneNumbersOptedOutInput                                  smithy.SchemaExtensions
-	eListPhoneNumbersOptedOutInput_nextToken                        smithy.SchemaExtensions
-	eListPhoneNumbersOptedOutResponse                               smithy.SchemaExtensions
-	eListPhoneNumbersOptedOutResponse_phoneNumbers                  smithy.SchemaExtensions
-	eListPhoneNumbersOptedOutResponse_nextToken                     smithy.SchemaExtensions
-	eListPlatformApplicationsInput                                  smithy.SchemaExtensions
-	eListPlatformApplicationsInput_NextToken                        smithy.SchemaExtensions
-	eListPlatformApplicationsResponse                               smithy.SchemaExtensions
-	eListPlatformApplicationsResponse_PlatformApplications          smithy.SchemaExtensions
-	eListPlatformApplicationsResponse_NextToken                     smithy.SchemaExtensions
-	eListSMSSandboxPhoneNumbersInput                                smithy.SchemaExtensions
-	eListSMSSandboxPhoneNumbersInput_NextToken                      smithy.SchemaExtensions
-	eListSMSSandboxPhoneNumbersInput_MaxResults                     smithy.SchemaExtensions
-	eListSMSSandboxPhoneNumbersResult                               smithy.SchemaExtensions
-	eListSMSSandboxPhoneNumbersResult_PhoneNumbers                  smithy.SchemaExtensions
-	eListSMSSandboxPhoneNumbersResult_NextToken                     smithy.SchemaExtensions
-	eListSubscriptionsByTopicInput                                  smithy.SchemaExtensions
-	eListSubscriptionsByTopicInput_TopicArn                         smithy.SchemaExtensions
-	eListSubscriptionsByTopicInput_NextToken                        smithy.SchemaExtensions
-	eListSubscriptionsByTopicResponse                               smithy.SchemaExtensions
-	eListSubscriptionsByTopicResponse_Subscriptions                 smithy.SchemaExtensions
-	eListSubscriptionsByTopicResponse_NextToken                     smithy.SchemaExtensions
-	eListSubscriptionsInput                                         smithy.SchemaExtensions
-	eListSubscriptionsInput_NextToken                               smithy.SchemaExtensions
-	eListSubscriptionsResponse                                      smithy.SchemaExtensions
-	eListSubscriptionsResponse_Subscriptions                        smithy.SchemaExtensions
-	eListSubscriptionsResponse_NextToken                            smithy.SchemaExtensions
-	eListTagsForResourceRequest                                     smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                         smithy.SchemaExtensions
-	eListTagsForResourceResponse                                    smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                               smithy.SchemaExtensions
-	eListTopicsInput                                                smithy.SchemaExtensions
-	eListTopicsInput_NextToken                                      smithy.SchemaExtensions
-	eListTopicsResponse                                             smithy.SchemaExtensions
-	eListTopicsResponse_Topics                                      smithy.SchemaExtensions
-	eListTopicsResponse_NextToken                                   smithy.SchemaExtensions
-	eOptInPhoneNumberInput                                          smithy.SchemaExtensions
-	eOptInPhoneNumberInput_phoneNumber                              smithy.SchemaExtensions
-	eOptInPhoneNumberResponse                                       smithy.SchemaExtensions
-	ePublishBatchInput                                              smithy.SchemaExtensions
-	ePublishBatchInput_TopicArn                                     smithy.SchemaExtensions
-	ePublishBatchInput_PublishBatchRequestEntries                   smithy.SchemaExtensions
-	ePublishBatchResponse                                           smithy.SchemaExtensions
-	ePublishBatchResponse_Successful                                smithy.SchemaExtensions
-	ePublishBatchResponse_Failed                                    smithy.SchemaExtensions
-	ePublishInput                                                   smithy.SchemaExtensions
-	ePublishInput_TopicArn                                          smithy.SchemaExtensions
-	ePublishInput_TargetArn                                         smithy.SchemaExtensions
-	ePublishInput_PhoneNumber                                       smithy.SchemaExtensions
-	ePublishInput_Message                                           smithy.SchemaExtensions
-	ePublishInput_Subject                                           smithy.SchemaExtensions
-	ePublishInput_MessageStructure                                  smithy.SchemaExtensions
-	ePublishInput_MessageAttributes                                 smithy.SchemaExtensions
-	ePublishInput_MessageDeduplicationId                            smithy.SchemaExtensions
-	ePublishInput_MessageGroupId                                    smithy.SchemaExtensions
-	ePublishResponse                                                smithy.SchemaExtensions
-	ePublishResponse_MessageId                                      smithy.SchemaExtensions
-	ePublishResponse_SequenceNumber                                 smithy.SchemaExtensions
-	ePutDataProtectionPolicyInput                                   smithy.SchemaExtensions
-	ePutDataProtectionPolicyInput_ResourceArn                       smithy.SchemaExtensions
-	ePutDataProtectionPolicyInput_DataProtectionPolicy              smithy.SchemaExtensions
-	eRemovePermissionInput                                          smithy.SchemaExtensions
-	eRemovePermissionInput_TopicArn                                 smithy.SchemaExtensions
-	eRemovePermissionInput_Label                                    smithy.SchemaExtensions
-	eSetEndpointAttributesInput                                     smithy.SchemaExtensions
-	eSetEndpointAttributesInput_EndpointArn                         smithy.SchemaExtensions
-	eSetEndpointAttributesInput_Attributes                          smithy.SchemaExtensions
-	eSetPlatformApplicationAttributesInput                          smithy.SchemaExtensions
-	eSetPlatformApplicationAttributesInput_PlatformApplicationArn   smithy.SchemaExtensions
-	eSetPlatformApplicationAttributesInput_Attributes               smithy.SchemaExtensions
-	eSetSMSAttributesInput                                          smithy.SchemaExtensions
-	eSetSMSAttributesInput_attributes                               smithy.SchemaExtensions
-	eSetSMSAttributesResponse                                       smithy.SchemaExtensions
-	eSetSubscriptionAttributesInput                                 smithy.SchemaExtensions
-	eSetSubscriptionAttributesInput_SubscriptionArn                 smithy.SchemaExtensions
-	eSetSubscriptionAttributesInput_AttributeName                   smithy.SchemaExtensions
-	eSetSubscriptionAttributesInput_AttributeValue                  smithy.SchemaExtensions
-	eSetTopicAttributesInput                                        smithy.SchemaExtensions
-	eSetTopicAttributesInput_TopicArn                               smithy.SchemaExtensions
-	eSetTopicAttributesInput_AttributeName                          smithy.SchemaExtensions
-	eSetTopicAttributesInput_AttributeValue                         smithy.SchemaExtensions
-	eSubscribeInput                                                 smithy.SchemaExtensions
-	eSubscribeInput_TopicArn                                        smithy.SchemaExtensions
-	eSubscribeInput_Protocol                                        smithy.SchemaExtensions
-	eSubscribeInput_Endpoint                                        smithy.SchemaExtensions
-	eSubscribeInput_Attributes                                      smithy.SchemaExtensions
-	eSubscribeInput_ReturnSubscriptionArn                           smithy.SchemaExtensions
-	eSubscribeResponse                                              smithy.SchemaExtensions
-	eSubscribeResponse_SubscriptionArn                              smithy.SchemaExtensions
-	eTagResourceRequest                                             smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                 smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                        smithy.SchemaExtensions
-	eTagResourceResponse                                            smithy.SchemaExtensions
-	eUnsubscribeInput                                               smithy.SchemaExtensions
-	eUnsubscribeInput_SubscriptionArn                               smithy.SchemaExtensions
-	eUntagResourceRequest                                           smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                               smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                   smithy.SchemaExtensions
-	eUntagResourceResponse                                          smithy.SchemaExtensions
-	eVerifySMSSandboxPhoneNumberInput                               smithy.SchemaExtensions
-	eVerifySMSSandboxPhoneNumberInput_PhoneNumber                   smithy.SchemaExtensions
-	eVerifySMSSandboxPhoneNumberInput_OneTimePassword               smithy.SchemaExtensions
-	eVerifySMSSandboxPhoneNumberResult                              smithy.SchemaExtensions
+const ns = "com.amazonaws.sns"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAddPermission                              = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "AddPermission"}
-	iCheckIfPhoneNumberIsOptedOut               = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "CheckIfPhoneNumberIsOptedOut"}
-	iConfirmSubscription                        = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ConfirmSubscription"}
-	iCreatePlatformApplication                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "CreatePlatformApplication"}
-	iCreatePlatformEndpoint                     = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "CreatePlatformEndpoint"}
-	iCreateSMSSandboxPhoneNumber                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "CreateSMSSandboxPhoneNumber"}
-	iCreateTopic                                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "CreateTopic"}
-	iDeleteEndpoint                             = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "DeleteEndpoint"}
-	iDeletePlatformApplication                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "DeletePlatformApplication"}
-	iDeleteSMSSandboxPhoneNumber                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "DeleteSMSSandboxPhoneNumber"}
-	iDeleteTopic                                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "DeleteTopic"}
-	iGetDataProtectionPolicy                    = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetDataProtectionPolicy"}
-	iGetEndpointAttributes                      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetEndpointAttributes"}
-	iGetPlatformApplicationAttributes           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetPlatformApplicationAttributes"}
-	iGetSMSAttributes                           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetSMSAttributes"}
-	iGetSMSSandboxAccountStatus                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetSMSSandboxAccountStatus"}
-	iGetSubscriptionAttributes                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetSubscriptionAttributes"}
-	iGetTopicAttributes                         = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetTopicAttributes"}
-	iListEndpointsByPlatformApplication         = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListEndpointsByPlatformApplication"}
-	iListOriginationNumbers                     = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListOriginationNumbers"}
-	iListPhoneNumbersOptedOut                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListPhoneNumbersOptedOut"}
-	iListPlatformApplications                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListPlatformApplications"}
-	iListSMSSandboxPhoneNumbers                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListSMSSandboxPhoneNumbers"}
-	iListSubscriptions                          = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListSubscriptions"}
-	iListSubscriptionsByTopic                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListSubscriptionsByTopic"}
-	iListTagsForResource                        = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListTagsForResource"}
-	iListTopics                                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListTopics"}
-	iOptInPhoneNumber                           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "OptInPhoneNumber"}
-	iPublish                                    = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "Publish"}
-	iPublishBatch                               = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PublishBatch"}
-	iPutDataProtectionPolicy                    = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PutDataProtectionPolicy"}
-	iRemovePermission                           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "RemovePermission"}
-	iSetEndpointAttributes                      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SetEndpointAttributes"}
-	iSetPlatformApplicationAttributes           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SetPlatformApplicationAttributes"}
-	iSetSMSAttributes                           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SetSMSAttributes"}
-	iSetSubscriptionAttributes                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SetSubscriptionAttributes"}
-	iSetTopicAttributes                         = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SetTopicAttributes"}
-	iSubscribe                                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "Subscribe"}
-	iTagResource                                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "TagResource"}
-	iUnsubscribe                                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "Unsubscribe"}
-	iUntagResource                              = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "UntagResource"}
-	iVerifySMSSandboxPhoneNumber                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "VerifySMSSandboxPhoneNumber"}
-	i_AmazonSimpleNotificationService           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "AmazonSimpleNotificationService"}
-	i_account                                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "account"}
-	i_action                                    = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "action"}
-	i_ActionsList                               = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ActionsList"}
-	i_AmazonResourceName                        = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "AmazonResourceName"}
-	i_attributeName                             = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "attributeName"}
-	i_attributeValue                            = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "attributeValue"}
-	i_authenticateOnUnsubscribe                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "authenticateOnUnsubscribe"}
-	iAuthorizationErrorException                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "AuthorizationErrorException"}
-	iBatchEntryIdsNotDistinctException          = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "BatchEntryIdsNotDistinctException"}
-	iBatchRequestTooLongException               = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "BatchRequestTooLongException"}
-	iBatchResultErrorEntry                      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "BatchResultErrorEntry"}
-	i_BatchResultErrorEntryList                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "BatchResultErrorEntryList"}
-	i_Binary                                    = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "Binary"}
-	i_boolean                                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "boolean"}
-	iConcurrentAccessException                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ConcurrentAccessException"}
-	i_delegate                                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "delegate"}
-	i_DelegatesList                             = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "DelegatesList"}
-	iEmptyBatchRequestException                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "EmptyBatchRequestException"}
-	iEndpoint                                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "Endpoint"}
-	i_Endpoint2                                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "Endpoint2"}
-	iEndpointDisabledException                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "EndpointDisabledException"}
-	iFilterPolicyLimitExceededException         = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "FilterPolicyLimitExceededException"}
-	iInternalErrorException                     = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "InternalErrorException"}
-	iInvalidBatchEntryIdException               = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "InvalidBatchEntryIdException"}
-	iInvalidParameterException                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "InvalidParameterException"}
-	iInvalidParameterValueException             = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "InvalidParameterValueException"}
-	iInvalidSecurityException                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "InvalidSecurityException"}
-	iInvalidStateException                      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "InvalidStateException"}
-	i_Iso2CountryCode                           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "Iso2CountryCode"}
-	iKMSAccessDeniedException                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "KMSAccessDeniedException"}
-	iKMSDisabledException                       = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "KMSDisabledException"}
-	iKMSInvalidStateException                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "KMSInvalidStateException"}
-	iKMSNotFoundException                       = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "KMSNotFoundException"}
-	iKMSOptInRequired                           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "KMSOptInRequired"}
-	iKMSThrottlingException                     = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "KMSThrottlingException"}
-	i_label                                     = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "label"}
-	iLanguageCodeString                         = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "LanguageCodeString"}
-	i_ListOfEndpoints                           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListOfEndpoints"}
-	i_ListOfPlatformApplications                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListOfPlatformApplications"}
-	i_ListString                                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListString"}
-	i_MapStringToString                         = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "MapStringToString"}
-	i_MaxItems                                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "MaxItems"}
-	i_MaxItemsListOriginationNumbers            = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "MaxItemsListOriginationNumbers"}
-	i_message                                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "message"}
-	i_MessageAttributeMap                       = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "MessageAttributeMap"}
-	iMessageAttributeValue                      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "MessageAttributeValue"}
-	i_messageId                                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "messageId"}
-	i_messageStructure                          = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "messageStructure"}
-	i_nextToken                                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "nextToken"}
-	iNotFoundException                          = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "NotFoundException"}
-	iNumberCapability                           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "NumberCapability"}
-	i_NumberCapabilityList                      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "NumberCapabilityList"}
-	iOptedOutException                          = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "OptedOutException"}
-	i_OTPCode                                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "OTPCode"}
-	i_PhoneNumber                               = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PhoneNumber"}
-	iPhoneNumberInformation                     = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PhoneNumberInformation"}
-	i_PhoneNumberInformationList                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PhoneNumberInformationList"}
-	i_PhoneNumberList                           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PhoneNumberList"}
-	i_PhoneNumberString                         = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PhoneNumberString"}
-	iPlatformApplication                        = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PlatformApplication"}
-	iPlatformApplicationDisabledException       = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PlatformApplicationDisabledException"}
-	i_protocol                                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "protocol"}
-	iPublishBatchRequestEntry                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PublishBatchRequestEntry"}
-	i_PublishBatchRequestEntryList              = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PublishBatchRequestEntryList"}
-	iPublishBatchResultEntry                    = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PublishBatchResultEntry"}
-	i_PublishBatchResultEntryList               = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PublishBatchResultEntryList"}
-	iReplayLimitExceededException               = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ReplayLimitExceededException"}
-	iResourceNotFoundException                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ResourceNotFoundException"}
-	iRouteType                                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "RouteType"}
-	iSMSSandboxPhoneNumber                      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SMSSandboxPhoneNumber"}
-	i_SMSSandboxPhoneNumberList                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SMSSandboxPhoneNumberList"}
-	iSMSSandboxPhoneNumberVerificationStatus    = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SMSSandboxPhoneNumberVerificationStatus"}
-	iStaleTagException                          = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "StaleTagException"}
-	i_String                                    = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "String"}
-	i_subject                                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "subject"}
-	iSubscription                               = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "Subscription"}
-	i_subscriptionARN                           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "subscriptionARN"}
-	i_SubscriptionAttributesMap                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SubscriptionAttributesMap"}
-	iSubscriptionLimitExceededException         = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SubscriptionLimitExceededException"}
-	i_SubscriptionsList                         = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SubscriptionsList"}
-	iTag                                        = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "Tag"}
-	i_TagKey                                    = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "TagKey"}
-	i_TagKeyList                                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "TagKeyList"}
-	iTagLimitExceededException                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "TagLimitExceededException"}
-	i_TagList                                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "TagList"}
-	iTagPolicyException                         = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "TagPolicyException"}
-	i_TagValue                                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "TagValue"}
-	iThrottledException                         = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ThrottledException"}
-	i_Timestamp                                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "Timestamp"}
-	i_token                                     = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "token"}
-	iTooManyEntriesInBatchRequestException      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "TooManyEntriesInBatchRequestException"}
-	iTopic                                      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "Topic"}
-	i_topicARN                                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "topicARN"}
-	i_TopicAttributesMap                        = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "TopicAttributesMap"}
-	iTopicLimitExceededException                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "TopicLimitExceededException"}
-	i_topicName                                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "topicName"}
-	i_TopicsList                                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "TopicsList"}
-	iUserErrorException                         = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "UserErrorException"}
-	iValidationException                        = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ValidationException"}
-	iVerificationException                      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "VerificationException"}
-	iAddPermissionInput                         = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "AddPermissionInput"}
-	iCheckIfPhoneNumberIsOptedOutInput          = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "CheckIfPhoneNumberIsOptedOutInput"}
-	iCheckIfPhoneNumberIsOptedOutResponse       = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "CheckIfPhoneNumberIsOptedOutResponse"}
-	iConfirmSubscriptionInput                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ConfirmSubscriptionInput"}
-	iConfirmSubscriptionResponse                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ConfirmSubscriptionResponse"}
-	iCreatePlatformApplicationInput             = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "CreatePlatformApplicationInput"}
-	iCreatePlatformApplicationResponse          = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "CreatePlatformApplicationResponse"}
-	iCreatePlatformEndpointInput                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "CreatePlatformEndpointInput"}
-	iCreateEndpointResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "CreateEndpointResponse"}
-	iCreateSMSSandboxPhoneNumberInput           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "CreateSMSSandboxPhoneNumberInput"}
-	iCreateSMSSandboxPhoneNumberResult          = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "CreateSMSSandboxPhoneNumberResult"}
-	iCreateTopicInput                           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "CreateTopicInput"}
-	iCreateTopicResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "CreateTopicResponse"}
-	iDeleteEndpointInput                        = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "DeleteEndpointInput"}
-	iDeletePlatformApplicationInput             = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "DeletePlatformApplicationInput"}
-	iDeleteSMSSandboxPhoneNumberInput           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "DeleteSMSSandboxPhoneNumberInput"}
-	iDeleteSMSSandboxPhoneNumberResult          = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "DeleteSMSSandboxPhoneNumberResult"}
-	iDeleteTopicInput                           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "DeleteTopicInput"}
-	iGetDataProtectionPolicyInput               = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetDataProtectionPolicyInput"}
-	iGetDataProtectionPolicyResponse            = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetDataProtectionPolicyResponse"}
-	iGetEndpointAttributesInput                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetEndpointAttributesInput"}
-	iGetEndpointAttributesResponse              = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetEndpointAttributesResponse"}
-	iGetPlatformApplicationAttributesInput      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetPlatformApplicationAttributesInput"}
-	iGetPlatformApplicationAttributesResponse   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetPlatformApplicationAttributesResponse"}
-	iGetSMSAttributesInput                      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetSMSAttributesInput"}
-	iGetSMSAttributesResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetSMSAttributesResponse"}
-	iGetSMSSandboxAccountStatusInput            = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetSMSSandboxAccountStatusInput"}
-	iGetSMSSandboxAccountStatusResult           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetSMSSandboxAccountStatusResult"}
-	iGetSubscriptionAttributesInput             = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetSubscriptionAttributesInput"}
-	iGetSubscriptionAttributesResponse          = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetSubscriptionAttributesResponse"}
-	iGetTopicAttributesInput                    = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetTopicAttributesInput"}
-	iGetTopicAttributesResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "GetTopicAttributesResponse"}
-	iListEndpointsByPlatformApplicationInput    = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListEndpointsByPlatformApplicationInput"}
-	iListEndpointsByPlatformApplicationResponse = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListEndpointsByPlatformApplicationResponse"}
-	iListOriginationNumbersRequest              = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListOriginationNumbersRequest"}
-	iListOriginationNumbersResult               = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListOriginationNumbersResult"}
-	iListPhoneNumbersOptedOutInput              = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListPhoneNumbersOptedOutInput"}
-	iListPhoneNumbersOptedOutResponse           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListPhoneNumbersOptedOutResponse"}
-	iListPlatformApplicationsInput              = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListPlatformApplicationsInput"}
-	iListPlatformApplicationsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListPlatformApplicationsResponse"}
-	iListSMSSandboxPhoneNumbersInput            = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListSMSSandboxPhoneNumbersInput"}
-	iListSMSSandboxPhoneNumbersResult           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListSMSSandboxPhoneNumbersResult"}
-	iListSubscriptionsByTopicInput              = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListSubscriptionsByTopicInput"}
-	iListSubscriptionsByTopicResponse           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListSubscriptionsByTopicResponse"}
-	iListSubscriptionsInput                     = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListSubscriptionsInput"}
-	iListSubscriptionsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListSubscriptionsResponse"}
-	iListTagsForResourceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListTagsForResourceResponse"}
-	iListTopicsInput                            = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListTopicsInput"}
-	iListTopicsResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "ListTopicsResponse"}
-	iOptInPhoneNumberInput                      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "OptInPhoneNumberInput"}
-	iOptInPhoneNumberResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "OptInPhoneNumberResponse"}
-	iPublishBatchInput                          = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PublishBatchInput"}
-	iPublishBatchResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PublishBatchResponse"}
-	iPublishInput                               = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PublishInput"}
-	iPublishResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PublishResponse"}
-	iPutDataProtectionPolicyInput               = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "PutDataProtectionPolicyInput"}
-	iRemovePermissionInput                      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "RemovePermissionInput"}
-	iSetEndpointAttributesInput                 = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SetEndpointAttributesInput"}
-	iSetPlatformApplicationAttributesInput      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SetPlatformApplicationAttributesInput"}
-	iSetSMSAttributesInput                      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SetSMSAttributesInput"}
-	iSetSMSAttributesResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SetSMSAttributesResponse"}
-	iSetSubscriptionAttributesInput             = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SetSubscriptionAttributesInput"}
-	iSetTopicAttributesInput                    = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SetTopicAttributesInput"}
-	iSubscribeInput                             = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SubscribeInput"}
-	iSubscribeResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "SubscribeResponse"}
-	iTagResourceRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "TagResourceRequest"}
-	iTagResourceResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "TagResourceResponse"}
-	iUnsubscribeInput                           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "UnsubscribeInput"}
-	iUntagResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "UntagResourceResponse"}
-	iVerifySMSSandboxPhoneNumberInput           = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "VerifySMSSandboxPhoneNumberInput"}
-	iVerifySMSSandboxPhoneNumberResult          = smithy.ShapeName{Namespace: "com.amazonaws.sns", Name: "VerifySMSSandboxPhoneNumberResult"}
-	pUnit                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://sns.amazonaws.com/doc/2010-03-31/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AuthorizationError",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ebvrj,
+	eMBj4,
+	eGLr6,
+	e4TjL,
+	ez2S9,
+	eutkR,
+	e23nv,
+	eoTLZ,
+	e4G7W,
+	e6JAK,
+	edZxD,
+	emTqU,
+	e6LHl,
+	eoGEt,
+	eRZiV,
+	ecYLU,
+	eC2Vw,
+	evLS5,
+	eC3Y6,
+	eNawU,
+	egSO0,
+	eZ3e7,
+	e49tB,
+	eY03y,
+	eru7L,
+	eM9Sf,
+	eUabI,
+	eeoEz,
+	ewEVf,
+	ejoBh,
+	eG86q,
+	eVMAz,
+	efnjr,
+	e0Sln,
+	e2Ls2,
+	eIyrf,
+	e8s1k,
+	eMXUv,
+	eTF9d,
+	eoCxv,
+	edZFM,
+	e9yVF,
+	etTCW,
+	eLWt9,
+	eHOm4,
+	em9Ez, ehDMX,
+	e5dau,
+	ei7RE,
+	eoIjJ,
+	eHGDa,
+	eJplp, eVtAG,
+	e0NZE, ecrCv,
+	eZSFI, e28yC,
+	eHMYB, eR0sK, ef92J, eHrpp, eM4Yd,
+	e0JPV, eLlcH,
+	em6Ad,
+	er1Gn,
+	eL6Ua, eJGZq,
+	eKwFw,
+	ewSwj, ecXqj,
+	eGLyG, ej7uC,
+	ei5Yq, eAp0b, eFSKi,
+	ezsH7,
+	eBZlZ, eiLDj,
+	e2Oyb, eReGP,
+	eTIPd, eDNYb,
+	e7i3L, evj0Z,
+	eYGNY, e0pch,
+	eKsSt, ebwJ7,
+	eRVnq, eWO05,
+	ekhQe, eFZ8G,
+	el7DS,
+	eOdpU, ecQRR,
+	esyIN, eDIQn,
+	eYKTU, eK8Fn,
+	eV9Km, eXbUc,
+	eGa1M, eYX0v,
+	eFkkh, er6XE,
+	edX3q,
+	e0dZY, eZ6aK, eQbnX, eLiqV, eKItJ, eZrUH, epkWK, eBXvJ, ey7UC, ebc5Q, e24sj, ep7aj, eJwTx, eUHyC,
+	eGmgM, e0oNT,
+	ejqhM, eOnts,
+	e0req, eZ0wK,
+	efURp, e2MvR, eH54w,
+	eW6iw,
+	euMSe,
+	ebNMa,
+	eN5pn, eUvTj, ezVml,
+	edk9r, em2SJ, eA4M3, e9q3N,
+	e6AkJ,
+	e1aZi,
+	e0qW6,
+	eoXX2, eQXVR,
+	ea485, euiQz, etpIl, eauoe,
+	eYYaA, enmvo,
+	eHO0m, e5COj,
+	eTU6f,
+	eKrWq,
+	eOlZl, el937, elC1K, eDOqD, expSq, erlII, eGNVy,
+	e6wdO, eftXu,
+	eM3BN, eQhkg,
+	eqhKa,
+	etimq, eY9Cp, ewLBk,
+	eKdSS, etxVd,
+	eEUjS,
+	eAfwy, eLR35, eTYLh, ec3d5, eZfLX, ekl0C, erAnf, eU0Cu,
+	e9rZD, eIzWa,
+	eEeFD, eNNSf, eMMgL, e152Y,
+	eT7HV, ev2np,
+	eYLHe, eXGxG,
+	evunP, ezfzD,
+	eeVun, ec7qN, e4CL2, efmQX,
+	e2G7V, eZiqd, e3blL,
+	eHJez, eCwxO,
+	eJ0gT, erwFO, ePhBR,
+	eqsDQ, eLEiH,
+	eLdlk,
+	eDN1k,
+	eBSvj, eeo1O, epdP6, eBl1O, euvQT, eFIhG,
+	eNAvx,
+	e5GcD, egl0N, ezbYV,
+	etcZ6, ecig5,
+	emL4p, eUHBw,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	eb1kt, ehE7b,
+	evT8A, euvtv,
+	ebUWC, ehrqJ,
+	eH8rv,
+	ejtTP, ekdb0,
+	enIVj,
+	ezwcI,
+	eZF6r, ewpID,
+	e7MZg, eF0tB,
+	esXOR,
+	e9x4C, e7gfW, ecBZK,
+	eyyXm, eR5na,
+	eGNZt,
+	eXctG, elcLB,
+	eX3Zw, e7dLR,
+	eOfYK, ed9Ix,
+	edJEP, eehlS, eEOzc,
+	eVX89, evXnK, exjb2, eDeB6, eI3gF,
+	emrXt, ewRFi,
+	evw7Y, eCkw5,
+	ejiri, erxZ8, eUcHM, evKz5,
+	elo99, evp1M,
+	e1ui4, eHDzE, e64Ky, eSi1g,
+	e5b9u, eYXyy,
+	ekrqc, eYDlB, ejSPN, ez7gQ, e4U5B,
+	eKH0I, ebJXz,
+	eT8Di, eONPh, enRfk,
+	edTF7,
+	eeR76, en4BH, ejhTs, eErLV, eL1wd,
+	eNvUK, e7u63,
+	ePh8z, eIPHX,
+	ezOxk, eVRQ2,
+	eJtfd, emsV5,
+	ePnHm,
+	e1ZFH, ezh3L,
+	eZouG, esReN,
+	eeean, eDCKx,
+	e6EYX, ebTDn,
+	es4lh, eqxOQ,
+	eByZp, ePP9j,
+	ec1Ky, eqeHM,
+	e4sFb, evGwD,
+	eFXyV, eobn4,
+	eoJGR,
+	eofvG, eg8OT,
+	eibwA, eUQDd,
+	ej7mJ, e3BUd,
+	eW1vh, e3v6p,
+	edgrx, eXcAY,
+	eMV9f, eDkiR, ezzwZ,
+	eyBlm, eoqkG, eU0th,
+	epGJp, eXEdv, eDWmh,
+	eqmSt, es8ff, egFZO,
+	eTBII, eSt88,
+	eWpoW, edBQE, e4DM5,
+	eWBp2, elO5b,
+	eTK7j, eW9yP, e2qCz,
+	eMPEi, etQ59, e5I9R,
+	e0ju2, eWln8, eeUgk,
+	e96yJ, eBm4M, e5Gk1,
+	elkMQ, eCQSQ, eY5cE,
+	eUwPq, eL7oW,
+	er3et, eEYEZ, eX5Aw,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eZaqI, eIJ6i,
+	eZu2W, eMcJS, eyXSc,
+	eaSEe, eoJQv,
+	ecTs4,
+	e400D, eCaE4, ehyXI,
+	eZazA, eswco, eWTtQ,
+	eOzzv, eCzdO, erSiT, eaEHy, em2kQ, eA8XW, e3jwg, eR6Wh, eTZ19, ej3Xb,
+	e3aFr, eR9Co, eOA6A,
+	e2rCS, e2kGx, e5NWN,
+	eZ2ut, eobvM, eULee,
+	ePxWq, eK1f4, eXKQ4,
+	edDF4, eBZ6m, eJ1fo,
+	eq8T4, eVR0G,
+	eDql4,
+	eb8Hq, ea3pb, ehRV5, eTi4w,
+	eHFf3, eipec, eohbC, eDTeK,
+	eGBwU, ehRlT, edCV4, eF6tI, e0Ucf, elvrq,
+	eAXnP, eYOZz,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eb7YK, eaXfe,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eV4aF, eLKmB, eNRPx,
+	eUwFL smithy.SchemaExtensions
+
+var ibvrj = n("AddPermission")
+var iMBj4 = n("CheckIfPhoneNumberIsOptedOut")
+var iGLr6 = n("ConfirmSubscription")
+var i4TjL = n("CreatePlatformApplication")
+var iz2S9 = n("CreatePlatformEndpoint")
+var iutkR = n("CreateSMSSandboxPhoneNumber")
+var i23nv = n("CreateTopic")
+var ioTLZ = n("DeleteEndpoint")
+var i4G7W = n("DeletePlatformApplication")
+var i6JAK = n("DeleteSMSSandboxPhoneNumber")
+var idZxD = n("DeleteTopic")
+var imTqU = n("GetDataProtectionPolicy")
+var i6LHl = n("GetEndpointAttributes")
+var ioGEt = n("GetPlatformApplicationAttributes")
+var iRZiV = n("GetSMSAttributes")
+var icYLU = n("GetSMSSandboxAccountStatus")
+var iC2Vw = n("GetSubscriptionAttributes")
+var ivLS5 = n("GetTopicAttributes")
+var iC3Y6 = n("ListEndpointsByPlatformApplication")
+var iNawU = n("ListOriginationNumbers")
+var igSO0 = n("ListPhoneNumbersOptedOut")
+var iZ3e7 = n("ListPlatformApplications")
+var i49tB = n("ListSMSSandboxPhoneNumbers")
+var iY03y = n("ListSubscriptions")
+var iru7L = n("ListSubscriptionsByTopic")
+var iM9Sf = n("ListTagsForResource")
+var iUabI = n("ListTopics")
+var ieoEz = n("OptInPhoneNumber")
+var iwEVf = n("Publish")
+var ijoBh = n("PublishBatch")
+var iG86q = n("PutDataProtectionPolicy")
+var iVMAz = n("RemovePermission")
+var ifnjr = n("SetEndpointAttributes")
+var i0Sln = n("SetPlatformApplicationAttributes")
+var i2Ls2 = n("SetSMSAttributes")
+var iIyrf = n("SetSubscriptionAttributes")
+var i8s1k = n("SetTopicAttributes")
+var iMXUv = n("Subscribe")
+var iTF9d = n("TagResource")
+var ioCxv = n("Unsubscribe")
+var idZFM = n("UntagResource")
+var i9yVF = n("VerifySMSSandboxPhoneNumber")
+var itTCW = n("AmazonSimpleNotificationService")
+var iLWt9 = n("account")
+var iHOm4 = n("action")
+var im9Ez = n("ActionsList")
+var i5dau = n("AmazonResourceName")
+var ii7RE = n("attributeName")
+var ioIjJ = n("attributeValue")
+var iHGDa = n("authenticateOnUnsubscribe")
+var iJplp = n("AuthorizationErrorException")
+var i0NZE = n("BatchEntryIdsNotDistinctException")
+var iZSFI = n("BatchRequestTooLongException")
+var iHMYB = n("BatchResultErrorEntry")
+var i0JPV = n("BatchResultErrorEntryList")
+var im6Ad = n("Binary")
+var ir1Gn = n("boolean")
+var iL6Ua = n("ConcurrentAccessException")
+var iKwFw = n("delegate")
+var iwSwj = n("DelegatesList")
+var iGLyG = n("EmptyBatchRequestException")
+var ii5Yq = n("Endpoint")
+var izsH7 = n("Endpoint2")
+var iBZlZ = n("EndpointDisabledException")
+var i2Oyb = n("FilterPolicyLimitExceededException")
+var iTIPd = n("InternalErrorException")
+var i7i3L = n("InvalidBatchEntryIdException")
+var iYGNY = n("InvalidParameterException")
+var iKsSt = n("InvalidParameterValueException")
+var iRVnq = n("InvalidSecurityException")
+var ikhQe = n("InvalidStateException")
+var il7DS = n("Iso2CountryCode")
+var iOdpU = n("KMSAccessDeniedException")
+var isyIN = n("KMSDisabledException")
+var iYKTU = n("KMSInvalidStateException")
+var iV9Km = n("KMSNotFoundException")
+var iGa1M = n("KMSOptInRequired")
+var iFkkh = n("KMSThrottlingException")
+var idX3q = n("label")
+var i0dZY = n("LanguageCodeString")
+var iGmgM = n("ListOfEndpoints")
+var ijqhM = n("ListOfPlatformApplications")
+var i0req = n("ListString")
+var ifURp = n("MapStringToString")
+var iW6iw = n("MaxItems")
+var iuMSe = n("MaxItemsListOriginationNumbers")
+var ibNMa = n("message")
+var iN5pn = n("MessageAttributeMap")
+var idk9r = n("MessageAttributeValue")
+var i6AkJ = n("messageId")
+var i1aZi = n("messageStructure")
+var i0qW6 = n("nextToken")
+var ioXX2 = n("NotFoundException")
+var ia485 = n("NumberCapability")
+var iYYaA = n("NumberCapabilityList")
+var iHO0m = n("OptedOutException")
+var iTU6f = n("OTPCode")
+var iKrWq = n("PhoneNumber")
+var iOlZl = n("PhoneNumberInformation")
+var i6wdO = n("PhoneNumberInformationList")
+var iM3BN = n("PhoneNumberList")
+var iqhKa = n("PhoneNumberString")
+var itimq = n("PlatformApplication")
+var iKdSS = n("PlatformApplicationDisabledException")
+var iEUjS = n("protocol")
+var iAfwy = n("PublishBatchRequestEntry")
+var i9rZD = n("PublishBatchRequestEntryList")
+var iEeFD = n("PublishBatchResultEntry")
+var iT7HV = n("PublishBatchResultEntryList")
+var iYLHe = n("ReplayLimitExceededException")
+var ivunP = n("ResourceNotFoundException")
+var ieVun = n("RouteType")
+var i2G7V = n("SMSSandboxPhoneNumber")
+var iHJez = n("SMSSandboxPhoneNumberList")
+var iJ0gT = n("SMSSandboxPhoneNumberVerificationStatus")
+var iqsDQ = n("StaleTagException")
+var iLdlk = n("String")
+var iDN1k = n("subject")
+var iBSvj = n("Subscription")
+var iNAvx = n("subscriptionARN")
+var i5GcD = n("SubscriptionAttributesMap")
+var itcZ6 = n("SubscriptionLimitExceededException")
+var imL4p = n("SubscriptionsList")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ib1kt = n("TagLimitExceededException")
+var ivT8A = n("TagList")
+var ibUWC = n("TagPolicyException")
+var iH8rv = n("TagValue")
+var ijtTP = n("ThrottledException")
+var inIVj = n("Timestamp")
+var izwcI = n("token")
+var iZF6r = n("TooManyEntriesInBatchRequestException")
+var i7MZg = n("Topic")
+var isXOR = n("topicARN")
+var i9x4C = n("TopicAttributesMap")
+var iyyXm = n("TopicLimitExceededException")
+var iGNZt = n("topicName")
+var iXctG = n("TopicsList")
+var iX3Zw = n("UserErrorException")
+var iOfYK = n("ValidationException")
+var idJEP = n("VerificationException")
+var iVX89 = n("AddPermissionInput")
+var imrXt = n("CheckIfPhoneNumberIsOptedOutInput")
+var ivw7Y = n("CheckIfPhoneNumberIsOptedOutResponse")
+var ijiri = n("ConfirmSubscriptionInput")
+var ilo99 = n("ConfirmSubscriptionResponse")
+var i1ui4 = n("CreatePlatformApplicationInput")
+var i5b9u = n("CreatePlatformApplicationResponse")
+var ikrqc = n("CreatePlatformEndpointInput")
+var iKH0I = n("CreateEndpointResponse")
+var iT8Di = n("CreateSMSSandboxPhoneNumberInput")
+var idTF7 = n("CreateSMSSandboxPhoneNumberResult")
+var ieR76 = n("CreateTopicInput")
+var iNvUK = n("CreateTopicResponse")
+var iPh8z = n("DeleteEndpointInput")
+var izOxk = n("DeletePlatformApplicationInput")
+var iJtfd = n("DeleteSMSSandboxPhoneNumberInput")
+var iPnHm = n("DeleteSMSSandboxPhoneNumberResult")
+var i1ZFH = n("DeleteTopicInput")
+var iZouG = n("GetDataProtectionPolicyInput")
+var ieean = n("GetDataProtectionPolicyResponse")
+var i6EYX = n("GetEndpointAttributesInput")
+var is4lh = n("GetEndpointAttributesResponse")
+var iByZp = n("GetPlatformApplicationAttributesInput")
+var ic1Ky = n("GetPlatformApplicationAttributesResponse")
+var i4sFb = n("GetSMSAttributesInput")
+var iFXyV = n("GetSMSAttributesResponse")
+var ioJGR = n("GetSMSSandboxAccountStatusInput")
+var iofvG = n("GetSMSSandboxAccountStatusResult")
+var iibwA = n("GetSubscriptionAttributesInput")
+var ij7mJ = n("GetSubscriptionAttributesResponse")
+var iW1vh = n("GetTopicAttributesInput")
+var idgrx = n("GetTopicAttributesResponse")
+var iMV9f = n("ListEndpointsByPlatformApplicationInput")
+var iyBlm = n("ListEndpointsByPlatformApplicationResponse")
+var ipGJp = n("ListOriginationNumbersRequest")
+var iqmSt = n("ListOriginationNumbersResult")
+var iTBII = n("ListPhoneNumbersOptedOutInput")
+var iWpoW = n("ListPhoneNumbersOptedOutResponse")
+var iWBp2 = n("ListPlatformApplicationsInput")
+var iTK7j = n("ListPlatformApplicationsResponse")
+var iMPEi = n("ListSMSSandboxPhoneNumbersInput")
+var i0ju2 = n("ListSMSSandboxPhoneNumbersResult")
+var i96yJ = n("ListSubscriptionsByTopicInput")
+var ilkMQ = n("ListSubscriptionsByTopicResponse")
+var iUwPq = n("ListSubscriptionsInput")
+var ir3et = n("ListSubscriptionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iZaqI = n("ListTopicsInput")
+var iZu2W = n("ListTopicsResponse")
+var iaSEe = n("OptInPhoneNumberInput")
+var icTs4 = n("OptInPhoneNumberResponse")
+var i400D = n("PublishBatchInput")
+var iZazA = n("PublishBatchResponse")
+var iOzzv = n("PublishInput")
+var i3aFr = n("PublishResponse")
+var i2rCS = n("PutDataProtectionPolicyInput")
+var iZ2ut = n("RemovePermissionInput")
+var iPxWq = n("SetEndpointAttributesInput")
+var idDF4 = n("SetPlatformApplicationAttributesInput")
+var iq8T4 = n("SetSMSAttributesInput")
+var iDql4 = n("SetSMSAttributesResponse")
+var ib8Hq = n("SetSubscriptionAttributesInput")
+var iHFf3 = n("SetTopicAttributesInput")
+var iGBwU = n("SubscribeInput")
+var iAXnP = n("SubscribeResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var ib7YK = n("UnsubscribeInput")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iV4aF = n("VerifySMSSandboxPhoneNumberInput")
+var iUwFL = n("VerifySMSSandboxPhoneNumberResult")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://sns.amazonaws.com/doc/2010-03-31/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AuthorizationError",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "BatchEntryIdsNotDistinct",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "BatchEntryIdsNotDistinct",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "BatchRequestTooLong",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "BatchRequestTooLong",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConcurrentAccess",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConcurrentAccess",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EmptyBatchRequest",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EmptyBatchRequest",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EndpointDisabled",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EndpointDisabled",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "FilterPolicyLimitExceeded",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "FilterPolicyLimitExceeded",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalError",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalError",
 	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidBatchEntryId",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidBatchEntryId",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameter",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameter",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ParameterValueInvalid",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ParameterValueInvalid",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidSecurity",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidSecurity",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidState",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidState",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSAccessDenied",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSAccessDenied",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSDisabled",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSDisabled",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSInvalidState",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSInvalidState",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSNotFound",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSNotFound",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSOptInRequired",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSOptInRequired",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSThrottling",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSThrottling",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Name"}}, DirectMask: 0x8}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Value"}}, DirectMask: 0x8}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NotFound",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Name"}}, DirectMask: 0x8}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Value"}}, DirectMask: 0x8}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "OptedOut",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "OptedOut",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "PlatformApplicationDisabled",
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "PlatformApplicationDisabled",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ReplayLimitExceeded",
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ReplayLimitExceeded",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFound",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "StaleTag",
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "StaleTag",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubscriptionLimitExceeded",
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubscriptionLimitExceeded",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagLimitExceeded",
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagLimitExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagPolicy",
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagPolicy",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Throttled",
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Throttled",
 	StatusCode: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TooManyEntriesInBatchRequest",
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TooManyEntriesInBatchRequest",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TopicLimitExceeded",
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TopicLimitExceeded",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "UserError",
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "UserError",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationException",
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t38 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t39 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
 
-var m_ActionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActionsList_member}}
-var mAuthorizationErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthorizationErrorException_message}}
-var mBatchEntryIdsNotDistinctException = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchEntryIdsNotDistinctException_message}}
-var mBatchRequestTooLongException = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchRequestTooLongException_message}}
-var mBatchResultErrorEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchResultErrorEntry_Id, &sBatchResultErrorEntry_Code, &sBatchResultErrorEntry_Message, &sBatchResultErrorEntry_SenderFault}}
-var m_BatchResultErrorEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchResultErrorEntryList_member}}
-var mConcurrentAccessException = smithy.SchemaMembers{List: []*smithy.Schema{&sConcurrentAccessException_message}}
-var m_DelegatesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DelegatesList_member}}
-var mEmptyBatchRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sEmptyBatchRequestException_message}}
-var mEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpoint_EndpointArn, &sEndpoint_Attributes}}
-var mEndpointDisabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointDisabledException_message}}
-var mFilterPolicyLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterPolicyLimitExceededException_message}}
-var mInternalErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalErrorException_message}}
-var mInvalidBatchEntryIdException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidBatchEntryIdException_message}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_message}}
-var mInvalidParameterValueException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterValueException_message}}
-var mInvalidSecurityException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidSecurityException_message}}
-var mInvalidStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidStateException_message}}
-var mKMSAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sKMSAccessDeniedException_message}}
-var mKMSDisabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sKMSDisabledException_message}}
-var mKMSInvalidStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sKMSInvalidStateException_message}}
-var mKMSNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sKMSNotFoundException_message}}
-var mKMSOptInRequired = smithy.SchemaMembers{List: []*smithy.Schema{&sKMSOptInRequired_message}}
-var mKMSThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sKMSThrottlingException_message}}
-var mLanguageCodeString = smithy.SchemaMembers{List: []*smithy.Schema{&sLanguageCodeString_en_US, &sLanguageCodeString_en_GB, &sLanguageCodeString_es_419, &sLanguageCodeString_es_ES, &sLanguageCodeString_de_DE, &sLanguageCodeString_fr_CA, &sLanguageCodeString_fr_FR, &sLanguageCodeString_it_IT, &sLanguageCodeString_jp_JP, &sLanguageCodeString_pt_BR, &sLanguageCodeString_kr_KR, &sLanguageCodeString_zh_CN, &sLanguageCodeString_zh_TW}, Hash: &hLanguageCodeString}
-var m_ListOfEndpoints = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfEndpoints_member}}
-var m_ListOfPlatformApplications = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfPlatformApplications_member}}
-var m_ListString = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListString_member}}
-var m_MapStringToString = smithy.SchemaMembers{List: []*smithy.Schema{&s_MapStringToString_key, &s_MapStringToString_value}}
-var m_MessageAttributeMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_MessageAttributeMap_key, &s_MessageAttributeMap_value}}
-var mMessageAttributeValue = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageAttributeValue_DataType, &sMessageAttributeValue_StringValue, &sMessageAttributeValue_BinaryValue}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_message}}
-var mNumberCapability = smithy.SchemaMembers{List: []*smithy.Schema{&sNumberCapability_SMS, &sNumberCapability_MMS, &sNumberCapability_VOICE}}
-var m_NumberCapabilityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NumberCapabilityList_member}}
-var mOptedOutException = smithy.SchemaMembers{List: []*smithy.Schema{&sOptedOutException_message}}
-var mPhoneNumberInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberInformation_CreatedAt, &sPhoneNumberInformation_PhoneNumber, &sPhoneNumberInformation_Status, &sPhoneNumberInformation_Iso2CountryCode, &sPhoneNumberInformation_RouteType, &sPhoneNumberInformation_NumberCapabilities}}
-var m_PhoneNumberInformationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhoneNumberInformationList_member}}
-var m_PhoneNumberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhoneNumberList_member}}
-var mPlatformApplication = smithy.SchemaMembers{List: []*smithy.Schema{&sPlatformApplication_PlatformApplicationArn, &sPlatformApplication_Attributes}}
-var mPlatformApplicationDisabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sPlatformApplicationDisabledException_message}}
-var mPublishBatchRequestEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishBatchRequestEntry_Id, &sPublishBatchRequestEntry_Message, &sPublishBatchRequestEntry_Subject, &sPublishBatchRequestEntry_MessageStructure, &sPublishBatchRequestEntry_MessageAttributes, &sPublishBatchRequestEntry_MessageDeduplicationId, &sPublishBatchRequestEntry_MessageGroupId}}
-var m_PublishBatchRequestEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PublishBatchRequestEntryList_member}}
-var mPublishBatchResultEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishBatchResultEntry_Id, &sPublishBatchResultEntry_MessageId, &sPublishBatchResultEntry_SequenceNumber}}
-var m_PublishBatchResultEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PublishBatchResultEntryList_member}}
-var mReplayLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sReplayLimitExceededException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mRouteType = smithy.SchemaMembers{List: []*smithy.Schema{&sRouteType_Transactional, &sRouteType_Promotional, &sRouteType_Premium}}
-var mSMSSandboxPhoneNumber = smithy.SchemaMembers{List: []*smithy.Schema{&sSMSSandboxPhoneNumber_PhoneNumber, &sSMSSandboxPhoneNumber_Status}}
-var m_SMSSandboxPhoneNumberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SMSSandboxPhoneNumberList_member}}
-var mSMSSandboxPhoneNumberVerificationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSMSSandboxPhoneNumberVerificationStatus_Pending, &sSMSSandboxPhoneNumberVerificationStatus_Verified}}
-var mStaleTagException = smithy.SchemaMembers{List: []*smithy.Schema{&sStaleTagException_message}}
-var mSubscription = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscription_SubscriptionArn, &sSubscription_Owner, &sSubscription_Protocol, &sSubscription_Endpoint, &sSubscription_TopicArn}}
-var m_SubscriptionAttributesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubscriptionAttributesMap_key, &s_SubscriptionAttributesMap_value}}
-var mSubscriptionLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriptionLimitExceededException_message}}
-var m_SubscriptionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubscriptionsList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var mTagLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sTagLimitExceededException_message}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTagPolicyException = smithy.SchemaMembers{List: []*smithy.Schema{&sTagPolicyException_message}}
-var mThrottledException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottledException_message}}
-var mTooManyEntriesInBatchRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyEntriesInBatchRequestException_message}}
-var mTopic = smithy.SchemaMembers{List: []*smithy.Schema{&sTopic_TopicArn}}
-var m_TopicAttributesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TopicAttributesMap_key, &s_TopicAttributesMap_value}}
-var mTopicLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sTopicLimitExceededException_message}}
-var m_TopicsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TopicsList_member}}
-var mUserErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sUserErrorException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mVerificationException = smithy.SchemaMembers{List: []*smithy.Schema{&sVerificationException_Message, &sVerificationException_Status}}
-var mAddPermissionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddPermissionInput_TopicArn, &sAddPermissionInput_Label, &sAddPermissionInput_AWSAccountId, &sAddPermissionInput_ActionName}}
-var mCheckIfPhoneNumberIsOptedOutInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckIfPhoneNumberIsOptedOutInput_phoneNumber}}
-var mCheckIfPhoneNumberIsOptedOutResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckIfPhoneNumberIsOptedOutResponse_isOptedOut}}
-var mConfirmSubscriptionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sConfirmSubscriptionInput_TopicArn, &sConfirmSubscriptionInput_Token, &sConfirmSubscriptionInput_AuthenticateOnUnsubscribe}}
-var mConfirmSubscriptionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sConfirmSubscriptionResponse_SubscriptionArn}}
-var mCreatePlatformApplicationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePlatformApplicationInput_Name, &sCreatePlatformApplicationInput_Platform, &sCreatePlatformApplicationInput_Attributes}}
-var mCreatePlatformApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePlatformApplicationResponse_PlatformApplicationArn}}
-var mCreatePlatformEndpointInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePlatformEndpointInput_PlatformApplicationArn, &sCreatePlatformEndpointInput_Token, &sCreatePlatformEndpointInput_CustomUserData, &sCreatePlatformEndpointInput_Attributes}}
-var mCreateEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEndpointResponse_EndpointArn}}
-var mCreateSMSSandboxPhoneNumberInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSMSSandboxPhoneNumberInput_PhoneNumber, &sCreateSMSSandboxPhoneNumberInput_LanguageCode}}
-var mCreateTopicInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTopicInput_Name, &sCreateTopicInput_Attributes, &sCreateTopicInput_Tags, &sCreateTopicInput_DataProtectionPolicy}}
-var mCreateTopicResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTopicResponse_TopicArn}}
-var mDeleteEndpointInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEndpointInput_EndpointArn}}
-var mDeletePlatformApplicationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePlatformApplicationInput_PlatformApplicationArn}}
-var mDeleteSMSSandboxPhoneNumberInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSMSSandboxPhoneNumberInput_PhoneNumber}}
-var mDeleteTopicInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTopicInput_TopicArn}}
-var mGetDataProtectionPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataProtectionPolicyInput_ResourceArn}}
-var mGetDataProtectionPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataProtectionPolicyResponse_DataProtectionPolicy}}
-var mGetEndpointAttributesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEndpointAttributesInput_EndpointArn}}
-var mGetEndpointAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEndpointAttributesResponse_Attributes}}
-var mGetPlatformApplicationAttributesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlatformApplicationAttributesInput_PlatformApplicationArn}}
-var mGetPlatformApplicationAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlatformApplicationAttributesResponse_Attributes}}
-var mGetSMSAttributesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSMSAttributesInput_attributes}}
-var mGetSMSAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSMSAttributesResponse_attributes}}
-var mGetSMSSandboxAccountStatusResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSMSSandboxAccountStatusResult_IsInSandbox}}
-var mGetSubscriptionAttributesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSubscriptionAttributesInput_SubscriptionArn}}
-var mGetSubscriptionAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSubscriptionAttributesResponse_Attributes}}
-var mGetTopicAttributesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTopicAttributesInput_TopicArn}}
-var mGetTopicAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTopicAttributesResponse_Attributes}}
-var mListEndpointsByPlatformApplicationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEndpointsByPlatformApplicationInput_PlatformApplicationArn, &sListEndpointsByPlatformApplicationInput_NextToken}}
-var mListEndpointsByPlatformApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEndpointsByPlatformApplicationResponse_Endpoints, &sListEndpointsByPlatformApplicationResponse_NextToken}}
-var mListOriginationNumbersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOriginationNumbersRequest_NextToken, &sListOriginationNumbersRequest_MaxResults}}
-var mListOriginationNumbersResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListOriginationNumbersResult_NextToken, &sListOriginationNumbersResult_PhoneNumbers}}
-var mListPhoneNumbersOptedOutInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPhoneNumbersOptedOutInput_nextToken}}
-var mListPhoneNumbersOptedOutResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPhoneNumbersOptedOutResponse_phoneNumbers, &sListPhoneNumbersOptedOutResponse_nextToken}}
-var mListPlatformApplicationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPlatformApplicationsInput_NextToken}}
-var mListPlatformApplicationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPlatformApplicationsResponse_PlatformApplications, &sListPlatformApplicationsResponse_NextToken}}
-var mListSMSSandboxPhoneNumbersInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSMSSandboxPhoneNumbersInput_NextToken, &sListSMSSandboxPhoneNumbersInput_MaxResults}}
-var mListSMSSandboxPhoneNumbersResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListSMSSandboxPhoneNumbersResult_PhoneNumbers, &sListSMSSandboxPhoneNumbersResult_NextToken}}
-var mListSubscriptionsByTopicInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubscriptionsByTopicInput_TopicArn, &sListSubscriptionsByTopicInput_NextToken}}
-var mListSubscriptionsByTopicResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubscriptionsByTopicResponse_Subscriptions, &sListSubscriptionsByTopicResponse_NextToken}}
-var mListSubscriptionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubscriptionsInput_NextToken}}
-var mListSubscriptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubscriptionsResponse_Subscriptions, &sListSubscriptionsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mListTopicsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTopicsInput_NextToken}}
-var mListTopicsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTopicsResponse_Topics, &sListTopicsResponse_NextToken}}
-var mOptInPhoneNumberInput = smithy.SchemaMembers{List: []*smithy.Schema{&sOptInPhoneNumberInput_phoneNumber}}
-var mPublishBatchInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishBatchInput_TopicArn, &sPublishBatchInput_PublishBatchRequestEntries}}
-var mPublishBatchResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishBatchResponse_Successful, &sPublishBatchResponse_Failed}}
-var mPublishInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishInput_TopicArn, &sPublishInput_TargetArn, &sPublishInput_PhoneNumber, &sPublishInput_Message, &sPublishInput_Subject, &sPublishInput_MessageStructure, &sPublishInput_MessageAttributes, &sPublishInput_MessageDeduplicationId, &sPublishInput_MessageGroupId}, Hash: &hPublishInput}
-var mPublishResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishResponse_MessageId, &sPublishResponse_SequenceNumber}}
-var mPutDataProtectionPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDataProtectionPolicyInput_ResourceArn, &sPutDataProtectionPolicyInput_DataProtectionPolicy}}
-var mRemovePermissionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRemovePermissionInput_TopicArn, &sRemovePermissionInput_Label}}
-var mSetEndpointAttributesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetEndpointAttributesInput_EndpointArn, &sSetEndpointAttributesInput_Attributes}}
-var mSetPlatformApplicationAttributesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetPlatformApplicationAttributesInput_PlatformApplicationArn, &sSetPlatformApplicationAttributesInput_Attributes}}
-var mSetSMSAttributesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetSMSAttributesInput_attributes}}
-var mSetSubscriptionAttributesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetSubscriptionAttributesInput_SubscriptionArn, &sSetSubscriptionAttributesInput_AttributeName, &sSetSubscriptionAttributesInput_AttributeValue}}
-var mSetTopicAttributesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetTopicAttributesInput_TopicArn, &sSetTopicAttributesInput_AttributeName, &sSetTopicAttributesInput_AttributeValue}}
-var mSubscribeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscribeInput_TopicArn, &sSubscribeInput_Protocol, &sSubscribeInput_Endpoint, &sSubscribeInput_Attributes, &sSubscribeInput_ReturnSubscriptionArn}}
-var mSubscribeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscribeResponse_SubscriptionArn}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUnsubscribeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsubscribeInput_SubscriptionArn}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mVerifySMSSandboxPhoneNumberInput = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifySMSSandboxPhoneNumberInput_PhoneNumber, &sVerifySMSSandboxPhoneNumberInput_OneTimePassword}}
+var mm9Ez = l(&shDMX)
+var mJplp = l(&sVtAG)
+var m0NZE = l(&scrCv)
+var mZSFI = l(&s28yC)
+var mHMYB = l(&sR0sK, &sf92J, &sHrpp, &sM4Yd)
+var m0JPV = l(&sLlcH)
+var mL6Ua = l(&sJGZq)
+var mwSwj = l(&scXqj)
+var mGLyG = l(&sj7uC)
+var mi5Yq = l(&sAp0b, &sFSKi)
+var mBZlZ = l(&siLDj)
+var m2Oyb = l(&sReGP)
+var mTIPd = l(&sDNYb)
+var m7i3L = l(&svj0Z)
+var mYGNY = l(&s0pch)
+var mKsSt = l(&sbwJ7)
+var mRVnq = l(&sWO05)
+var mkhQe = l(&sFZ8G)
+var mOdpU = l(&scQRR)
+var msyIN = l(&sDIQn)
+var mYKTU = l(&sK8Fn)
+var mV9Km = l(&sXbUc)
+var mGa1M = l(&sYX0v)
+var mFkkh = l(&sr6XE)
+var m0dZY = lh(&h0dZY, &sZ6aK, &sQbnX, &sLiqV, &sKItJ, &sZrUH, &spkWK, &sBXvJ, &sy7UC, &sbc5Q, &s24sj, &sp7aj, &sJwTx, &sUHyC)
+var mGmgM = l(&s0oNT)
+var mjqhM = l(&sOnts)
+var m0req = l(&sZ0wK)
+var mfURp = l(&s2MvR, &sH54w)
+var mN5pn = l(&sUvTj, &szVml)
+var mdk9r = l(&sm2SJ, &sA4M3, &s9q3N)
+var moXX2 = l(&sQXVR)
+var ma485 = l(&suiQz, &stpIl, &sauoe)
+var mYYaA = l(&snmvo)
+var mHO0m = l(&s5COj)
+var mOlZl = l(&sl937, &slC1K, &sDOqD, &sxpSq, &srlII, &sGNVy)
+var m6wdO = l(&sftXu)
+var mM3BN = l(&sQhkg)
+var mtimq = l(&sY9Cp, &swLBk)
+var mKdSS = l(&stxVd)
+var mAfwy = l(&sLR35, &sTYLh, &sc3d5, &sZfLX, &skl0C, &srAnf, &sU0Cu)
+var m9rZD = l(&sIzWa)
+var mEeFD = l(&sNNSf, &sMMgL, &s152Y)
+var mT7HV = l(&sv2np)
+var mYLHe = l(&sXGxG)
+var mvunP = l(&szfzD)
+var meVun = l(&sc7qN, &s4CL2, &sfmQX)
+var m2G7V = l(&sZiqd, &s3blL)
+var mHJez = l(&sCwxO)
+var mJ0gT = l(&srwFO, &sPhBR)
+var mqsDQ = l(&sLEiH)
+var mBSvj = l(&seo1O, &spdP6, &sBl1O, &suvQT, &sFIhG)
+var m5GcD = l(&sgl0N, &szbYV)
+var mtcZ6 = l(&scig5)
+var mmL4p = l(&sUHBw)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mb1kt = l(&shE7b)
+var mvT8A = l(&suvtv)
+var mbUWC = l(&shrqJ)
+var mjtTP = l(&skdb0)
+var mZF6r = l(&swpID)
+var m7MZg = l(&sF0tB)
+var m9x4C = l(&s7gfW, &scBZK)
+var myyXm = l(&sR5na)
+var mXctG = l(&slcLB)
+var mX3Zw = l(&s7dLR)
+var mOfYK = l(&sd9Ix)
+var mdJEP = l(&sehlS, &sEOzc)
+var mVX89 = l(&svXnK, &sxjb2, &sDeB6, &sI3gF)
+var mmrXt = l(&swRFi)
+var mvw7Y = l(&sCkw5)
+var mjiri = l(&srxZ8, &sUcHM, &svKz5)
+var mlo99 = l(&svp1M)
+var m1ui4 = l(&sHDzE, &s64Ky, &sSi1g)
+var m5b9u = l(&sYXyy)
+var mkrqc = l(&sYDlB, &sjSPN, &sz7gQ, &s4U5B)
+var mKH0I = l(&sbJXz)
+var mT8Di = l(&sONPh, &snRfk)
+var meR76 = l(&sn4BH, &sjhTs, &sErLV, &sL1wd)
+var mNvUK = l(&s7u63)
+var mPh8z = l(&sIPHX)
+var mzOxk = l(&sVRQ2)
+var mJtfd = l(&smsV5)
+var m1ZFH = l(&szh3L)
+var mZouG = l(&ssReN)
+var meean = l(&sDCKx)
+var m6EYX = l(&sbTDn)
+var ms4lh = l(&sqxOQ)
+var mByZp = l(&sPP9j)
+var mc1Ky = l(&sqeHM)
+var m4sFb = l(&svGwD)
+var mFXyV = l(&sobn4)
+var mofvG = l(&sg8OT)
+var mibwA = l(&sUQDd)
+var mj7mJ = l(&s3BUd)
+var mW1vh = l(&s3v6p)
+var mdgrx = l(&sXcAY)
+var mMV9f = l(&sDkiR, &szzwZ)
+var myBlm = l(&soqkG, &sU0th)
+var mpGJp = l(&sXEdv, &sDWmh)
+var mqmSt = l(&ss8ff, &sgFZO)
+var mTBII = l(&sSt88)
+var mWpoW = l(&sdBQE, &s4DM5)
+var mWBp2 = l(&slO5b)
+var mTK7j = l(&sW9yP, &s2qCz)
+var mMPEi = l(&stQ59, &s5I9R)
+var m0ju2 = l(&sWln8, &seUgk)
+var m96yJ = l(&sBm4M, &s5Gk1)
+var mlkMQ = l(&sCQSQ, &sY5cE)
+var mUwPq = l(&sL7oW)
+var mr3et = l(&sEYEZ, &sX5Aw)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mZaqI = l(&sIJ6i)
+var mZu2W = l(&sMcJS, &syXSc)
+var maSEe = l(&soJQv)
+var m400D = l(&sCaE4, &shyXI)
+var mZazA = l(&sswco, &sWTtQ)
+var mOzzv = lh(&hOzzv, &sCzdO, &srSiT, &saEHy, &sm2kQ, &sA8XW, &s3jwg, &sR6Wh, &sTZ19, &sj3Xb)
+var m3aFr = l(&sR9Co, &sOA6A)
+var m2rCS = l(&s2kGx, &s5NWN)
+var mZ2ut = l(&sobvM, &sULee)
+var mPxWq = l(&sK1f4, &sXKQ4)
+var mdDF4 = l(&sBZ6m, &sJ1fo)
+var mq8T4 = l(&sVR0G)
+var mb8Hq = l(&sa3pb, &shRV5, &sTi4w)
+var mHFf3 = l(&sipec, &sohbC, &sDTeK)
+var mGBwU = l(&shRlT, &sdCV4, &sF6tI, &s0Ucf, &slvrq)
+var mAXnP = l(&sYOZz)
+var mHpCO = l(&sRXzc, &seLaW)
+var mb7YK = l(&saXfe)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mV4aF = l(&sLKmB, &sNRPx)
 
-var hLanguageCodeString = smithy.MemberHash{Seed: 26, Slots: []uint16{
+var h0dZY = smithy.MemberHash{Seed: 26, Slots: []uint16{
 	9, 0, 0, 8, 0, 0, 5, 0, 0, 0, 11, 0, 0, 0, 0, 1, 0, 0, 6, 4, 0, 12, 0, 0,
 	13, 0, 3, 0, 0, 2, 10, 7,
 }}
-var hPublishInput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hOzzv = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 2, 7, 0, 0, 0, 0, 0, 8, 6, 0, 9, 0, 0, 0, 4, 0, 0, 0, 0, 3,
 	0, 0, 1, 0, 0, 5, 0, 0,
 }}
 
-var sAddPermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddPermission, Type: smithy.ShapeTypeOperation, Ext: &eAddPermission})
-var sCheckIfPhoneNumberIsOptedOut = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckIfPhoneNumberIsOptedOut, Type: smithy.ShapeTypeOperation, Ext: &eCheckIfPhoneNumberIsOptedOut})
-var sConfirmSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfirmSubscription, Type: smithy.ShapeTypeOperation, Ext: &eConfirmSubscription})
-var sCreatePlatformApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePlatformApplication, Type: smithy.ShapeTypeOperation, Ext: &eCreatePlatformApplication})
-var sCreatePlatformEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePlatformEndpoint, Type: smithy.ShapeTypeOperation, Ext: &eCreatePlatformEndpoint})
-var sCreateSMSSandboxPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSMSSandboxPhoneNumber, Type: smithy.ShapeTypeOperation, Ext: &eCreateSMSSandboxPhoneNumber})
-var sCreateTopic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTopic, Type: smithy.ShapeTypeOperation, Ext: &eCreateTopic})
-var sDeleteEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEndpoint, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEndpoint})
-var sDeletePlatformApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePlatformApplication, Type: smithy.ShapeTypeOperation, Ext: &eDeletePlatformApplication})
-var sDeleteSMSSandboxPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSMSSandboxPhoneNumber, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSMSSandboxPhoneNumber})
-var sDeleteTopic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTopic, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTopic})
-var sGetDataProtectionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataProtectionPolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetDataProtectionPolicy})
-var sGetEndpointAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEndpointAttributes, Type: smithy.ShapeTypeOperation, Ext: &eGetEndpointAttributes})
-var sGetPlatformApplicationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlatformApplicationAttributes, Type: smithy.ShapeTypeOperation, Ext: &eGetPlatformApplicationAttributes})
-var sGetSMSAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSMSAttributes, Type: smithy.ShapeTypeOperation, Ext: &eGetSMSAttributes})
-var sGetSMSSandboxAccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSMSSandboxAccountStatus, Type: smithy.ShapeTypeOperation, Ext: &eGetSMSSandboxAccountStatus})
-var sGetSubscriptionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriptionAttributes, Type: smithy.ShapeTypeOperation, Ext: &eGetSubscriptionAttributes})
-var sGetTopicAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTopicAttributes, Type: smithy.ShapeTypeOperation, Ext: &eGetTopicAttributes})
-var sListEndpointsByPlatformApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEndpointsByPlatformApplication, Type: smithy.ShapeTypeOperation, Ext: &eListEndpointsByPlatformApplication})
-var sListOriginationNumbers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOriginationNumbers, Type: smithy.ShapeTypeOperation, Ext: &eListOriginationNumbers})
-var sListPhoneNumbersOptedOut = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPhoneNumbersOptedOut, Type: smithy.ShapeTypeOperation, Ext: &eListPhoneNumbersOptedOut})
-var sListPlatformApplications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlatformApplications, Type: smithy.ShapeTypeOperation, Ext: &eListPlatformApplications})
-var sListSMSSandboxPhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSMSSandboxPhoneNumbers, Type: smithy.ShapeTypeOperation, Ext: &eListSMSSandboxPhoneNumbers})
-var sListSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscriptions, Type: smithy.ShapeTypeOperation, Ext: &eListSubscriptions})
-var sListSubscriptionsByTopic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscriptionsByTopic, Type: smithy.ShapeTypeOperation, Ext: &eListSubscriptionsByTopic})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTopics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTopics, Type: smithy.ShapeTypeOperation, Ext: &eListTopics})
-var sOptInPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOptInPhoneNumber, Type: smithy.ShapeTypeOperation, Ext: &eOptInPhoneNumber})
-var sPublish = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublish, Type: smithy.ShapeTypeOperation, Ext: &ePublish})
-var sPublishBatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishBatch, Type: smithy.ShapeTypeOperation, Ext: &ePublishBatch})
-var sPutDataProtectionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDataProtectionPolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutDataProtectionPolicy})
-var sRemovePermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemovePermission, Type: smithy.ShapeTypeOperation, Ext: &eRemovePermission})
-var sSetEndpointAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetEndpointAttributes, Type: smithy.ShapeTypeOperation, Ext: &eSetEndpointAttributes})
-var sSetPlatformApplicationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetPlatformApplicationAttributes, Type: smithy.ShapeTypeOperation, Ext: &eSetPlatformApplicationAttributes})
-var sSetSMSAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetSMSAttributes, Type: smithy.ShapeTypeOperation, Ext: &eSetSMSAttributes})
-var sSetSubscriptionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetSubscriptionAttributes, Type: smithy.ShapeTypeOperation, Ext: &eSetSubscriptionAttributes})
-var sSetTopicAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetTopicAttributes, Type: smithy.ShapeTypeOperation, Ext: &eSetTopicAttributes})
-var sSubscribe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribe, Type: smithy.ShapeTypeOperation, Ext: &eSubscribe})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUnsubscribe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsubscribe, Type: smithy.ShapeTypeOperation, Ext: &eUnsubscribe})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sVerifySMSSandboxPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifySMSSandboxPhoneNumber, Type: smithy.ShapeTypeOperation, Ext: &eVerifySMSSandboxPhoneNumber})
-var s_AmazonSimpleNotificationService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonSimpleNotificationService, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_AmazonSimpleNotificationService})
-var s_account = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_account, Type: smithy.ShapeTypeString, Ext: &e_account})
-var s_action = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_action, Type: smithy.ShapeTypeString, Ext: &e_action})
-var s_ActionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionsList, Members: &m_ActionsList, Type: smithy.ShapeTypeList, Ext: &e_ActionsList})
-var s_ActionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_action, Type: smithy.ShapeTypeString, Ext: &e_ActionsList_member})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var s_attributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_attributeName, Type: smithy.ShapeTypeString, Ext: &e_attributeName})
-var s_attributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_attributeValue, Type: smithy.ShapeTypeString, Ext: &e_attributeValue})
-var s_authenticateOnUnsubscribe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_authenticateOnUnsubscribe, Type: smithy.ShapeTypeString, Ext: &e_authenticateOnUnsubscribe})
-var sAuthorizationErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthorizationErrorException, Members: &mAuthorizationErrorException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAuthorizationErrorException})
-var sAuthorizationErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAuthorizationErrorException_message})
-var sBatchEntryIdsNotDistinctException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchEntryIdsNotDistinctException, Members: &mBatchEntryIdsNotDistinctException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eBatchEntryIdsNotDistinctException})
-var sBatchEntryIdsNotDistinctException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBatchEntryIdsNotDistinctException_message})
-var sBatchRequestTooLongException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchRequestTooLongException, Members: &mBatchRequestTooLongException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eBatchRequestTooLongException})
-var sBatchRequestTooLongException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBatchRequestTooLongException_message})
-var sBatchResultErrorEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchResultErrorEntry, Members: &mBatchResultErrorEntry, Type: smithy.ShapeTypeStructure, Ext: &eBatchResultErrorEntry})
-var sBatchResultErrorEntry_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBatchResultErrorEntry_Id})
-var sBatchResultErrorEntry_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBatchResultErrorEntry_Code})
-var sBatchResultErrorEntry_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBatchResultErrorEntry_Message})
-var sBatchResultErrorEntry_SenderFault = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SenderFault", ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &eBatchResultErrorEntry_SenderFault})
-var s_BatchResultErrorEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchResultErrorEntryList, Members: &m_BatchResultErrorEntryList, Type: smithy.ShapeTypeList, Ext: &e_BatchResultErrorEntryList})
-var s_BatchResultErrorEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchResultErrorEntry, Members: &mBatchResultErrorEntry, Type: smithy.ShapeTypeStructure, Ext: &e_BatchResultErrorEntryList_member})
-var s_Binary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Binary, Type: smithy.ShapeTypeBlob, Ext: &e_Binary})
-var s_boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_boolean})
-var sConcurrentAccessException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConcurrentAccessException, Members: &mConcurrentAccessException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eConcurrentAccessException})
-var sConcurrentAccessException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConcurrentAccessException_message})
-var s_delegate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_delegate, Type: smithy.ShapeTypeString, Ext: &e_delegate})
-var s_DelegatesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DelegatesList, Members: &m_DelegatesList, Type: smithy.ShapeTypeList, Ext: &e_DelegatesList})
-var s_DelegatesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_delegate, Type: smithy.ShapeTypeString, Ext: &e_DelegatesList_member})
-var sEmptyBatchRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmptyBatchRequestException, Members: &mEmptyBatchRequestException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eEmptyBatchRequestException})
-var sEmptyBatchRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEmptyBatchRequestException_message})
-var sEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpoint, Members: &mEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eEndpoint})
-var sEndpoint_EndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEndpoint_EndpointArn})
-var sEndpoint_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_MapStringToString, Members: &m_MapStringToString, Type: smithy.ShapeTypeMap, Ext: &eEndpoint_Attributes})
-var s_Endpoint2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Endpoint2, Type: smithy.ShapeTypeString, Ext: &e_Endpoint2})
-var sEndpointDisabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointDisabledException, Members: &mEndpointDisabledException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eEndpointDisabledException})
-var sEndpointDisabledException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEndpointDisabledException_message})
-var sFilterPolicyLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterPolicyLimitExceededException, Members: &mFilterPolicyLimitExceededException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eFilterPolicyLimitExceededException})
-var sFilterPolicyLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eFilterPolicyLimitExceededException_message})
-var sInternalErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalErrorException, Members: &mInternalErrorException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eInternalErrorException})
-var sInternalErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalErrorException_message})
-var sInvalidBatchEntryIdException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidBatchEntryIdException, Members: &mInvalidBatchEntryIdException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eInvalidBatchEntryIdException})
-var sInvalidBatchEntryIdException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidBatchEntryIdException_message})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_message})
-var sInvalidParameterValueException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterValueException, Members: &mInvalidParameterValueException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterValueException})
-var sInvalidParameterValueException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterValueException_message})
-var sInvalidSecurityException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidSecurityException, Members: &mInvalidSecurityException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eInvalidSecurityException})
-var sInvalidSecurityException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidSecurityException_message})
-var sInvalidStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidStateException, Members: &mInvalidStateException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eInvalidStateException})
-var sInvalidStateException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidStateException_message})
-var s_Iso2CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Iso2CountryCode, Type: smithy.ShapeTypeString, Ext: &e_Iso2CountryCode})
-var sKMSAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKMSAccessDeniedException, Members: &mKMSAccessDeniedException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eKMSAccessDeniedException})
-var sKMSAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eKMSAccessDeniedException_message})
-var sKMSDisabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKMSDisabledException, Members: &mKMSDisabledException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eKMSDisabledException})
-var sKMSDisabledException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eKMSDisabledException_message})
-var sKMSInvalidStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKMSInvalidStateException, Members: &mKMSInvalidStateException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eKMSInvalidStateException})
-var sKMSInvalidStateException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eKMSInvalidStateException_message})
-var sKMSNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKMSNotFoundException, Members: &mKMSNotFoundException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eKMSNotFoundException})
-var sKMSNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eKMSNotFoundException_message})
-var sKMSOptInRequired = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKMSOptInRequired, Members: &mKMSOptInRequired, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eKMSOptInRequired})
-var sKMSOptInRequired_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eKMSOptInRequired_message})
-var sKMSThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKMSThrottlingException, Members: &mKMSThrottlingException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eKMSThrottlingException})
-var sKMSThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eKMSThrottlingException_message})
-var s_label = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_label, Type: smithy.ShapeTypeString, Ext: &e_label})
-var sLanguageCodeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLanguageCodeString, Members: &mLanguageCodeString, Type: smithy.ShapeTypeEnum, Ext: &eLanguageCodeString})
-var sLanguageCodeString_en_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "en_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeString_en_US})
-var sLanguageCodeString_en_GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "en_GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeString_en_GB})
-var sLanguageCodeString_es_419 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "es_419", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeString_es_419})
-var sLanguageCodeString_es_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "es_ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeString_es_ES})
-var sLanguageCodeString_de_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "de_DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeString_de_DE})
-var sLanguageCodeString_fr_CA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fr_CA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeString_fr_CA})
-var sLanguageCodeString_fr_FR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fr_FR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeString_fr_FR})
-var sLanguageCodeString_it_IT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "it_IT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeString_it_IT})
-var sLanguageCodeString_jp_JP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jp_JP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeString_jp_JP})
-var sLanguageCodeString_pt_BR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pt_BR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeString_pt_BR})
-var sLanguageCodeString_kr_KR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kr_KR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeString_kr_KR})
-var sLanguageCodeString_zh_CN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zh_CN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeString_zh_CN})
-var sLanguageCodeString_zh_TW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zh_TW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeString_zh_TW})
-var s_ListOfEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfEndpoints, Members: &m_ListOfEndpoints, Type: smithy.ShapeTypeList, Ext: &e_ListOfEndpoints})
-var s_ListOfEndpoints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEndpoint, Members: &mEndpoint, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfEndpoints_member})
-var s_ListOfPlatformApplications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfPlatformApplications, Members: &m_ListOfPlatformApplications, Type: smithy.ShapeTypeList, Ext: &e_ListOfPlatformApplications})
-var s_ListOfPlatformApplications_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPlatformApplication, Members: &mPlatformApplication, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfPlatformApplications_member})
-var s_ListString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListString, Members: &m_ListString, Type: smithy.ShapeTypeList, Ext: &e_ListString})
-var s_ListString_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_ListString_member})
-var s_MapStringToString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MapStringToString, Members: &m_MapStringToString, Type: smithy.ShapeTypeMap, Ext: &e_MapStringToString})
-var s_MapStringToString_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_MapStringToString_key})
-var s_MapStringToString_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_MapStringToString_value})
-var s_MaxItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxItems, Type: smithy.ShapeTypeInteger, Ext: &e_MaxItems})
-var s_MaxItemsListOriginationNumbers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxItemsListOriginationNumbers, Type: smithy.ShapeTypeInteger, Ext: &e_MaxItemsListOriginationNumbers})
-var s_message = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_message, Type: smithy.ShapeTypeString, Ext: &e_message})
-var s_MessageAttributeMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageAttributeMap, Members: &m_MessageAttributeMap, Type: smithy.ShapeTypeMap, Ext: &e_MessageAttributeMap})
-var s_MessageAttributeMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_String, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &e_MessageAttributeMap_key})
-var s_MessageAttributeMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iMessageAttributeValue, Members: &mMessageAttributeValue, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &e_MessageAttributeMap_value})
-var sMessageAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageAttributeValue, Members: &mMessageAttributeValue, Type: smithy.ShapeTypeStructure, Ext: &eMessageAttributeValue})
-var sMessageAttributeValue_DataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eMessageAttributeValue_DataType})
-var sMessageAttributeValue_StringValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StringValue", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eMessageAttributeValue_StringValue})
-var sMessageAttributeValue_BinaryValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BinaryValue", ID: &i_Binary, Type: smithy.ShapeTypeBlob, Ext: &eMessageAttributeValue_BinaryValue})
-var s_messageId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_messageId, Type: smithy.ShapeTypeString, Ext: &e_messageId})
-var s_messageStructure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_messageStructure, Type: smithy.ShapeTypeString, Ext: &e_messageStructure})
-var s_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &e_nextToken})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_message})
-var sNumberCapability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNumberCapability, Members: &mNumberCapability, Type: smithy.ShapeTypeEnum, Ext: &eNumberCapability})
-var sNumberCapability_SMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNumberCapability_SMS})
-var sNumberCapability_MMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNumberCapability_MMS})
-var sNumberCapability_VOICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VOICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNumberCapability_VOICE})
-var s_NumberCapabilityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumberCapabilityList, Members: &m_NumberCapabilityList, Type: smithy.ShapeTypeList, Ext: &e_NumberCapabilityList})
-var s_NumberCapabilityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNumberCapability, Members: &mNumberCapability, Type: smithy.ShapeTypeEnum, Ext: &e_NumberCapabilityList_member})
-var sOptedOutException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOptedOutException, Members: &mOptedOutException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eOptedOutException})
-var sOptedOutException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eOptedOutException_message})
-var s_OTPCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OTPCode, Type: smithy.ShapeTypeString, Ext: &e_OTPCode})
-var s_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumber, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_PhoneNumber})
-var sPhoneNumberInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberInformation, Members: &mPhoneNumberInformation, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberInformation})
-var sPhoneNumberInformation_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePhoneNumberInformation_CreatedAt})
-var sPhoneNumberInformation_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &i_PhoneNumber, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &ePhoneNumberInformation_PhoneNumber})
-var sPhoneNumberInformation_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePhoneNumberInformation_Status})
-var sPhoneNumberInformation_Iso2CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Iso2CountryCode", ID: &i_Iso2CountryCode, Type: smithy.ShapeTypeString, Ext: &ePhoneNumberInformation_Iso2CountryCode})
-var sPhoneNumberInformation_RouteType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteType", ID: &iRouteType, Members: &mRouteType, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberInformation_RouteType})
-var sPhoneNumberInformation_NumberCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberCapabilities", ID: &i_NumberCapabilityList, Members: &m_NumberCapabilityList, Type: smithy.ShapeTypeList, Ext: &ePhoneNumberInformation_NumberCapabilities})
-var s_PhoneNumberInformationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberInformationList, Members: &m_PhoneNumberInformationList, Type: smithy.ShapeTypeList, Ext: &e_PhoneNumberInformationList})
-var s_PhoneNumberInformationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPhoneNumberInformation, Members: &mPhoneNumberInformation, Type: smithy.ShapeTypeStructure, Ext: &e_PhoneNumberInformationList_member})
-var s_PhoneNumberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberList, Members: &m_PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &e_PhoneNumberList})
-var s_PhoneNumberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PhoneNumber, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &e_PhoneNumberList_member})
-var s_PhoneNumberString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_PhoneNumberString})
-var sPlatformApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlatformApplication, Members: &mPlatformApplication, Type: smithy.ShapeTypeStructure, Ext: &ePlatformApplication})
-var sPlatformApplication_PlatformApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlatformApplicationArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePlatformApplication_PlatformApplicationArn})
-var sPlatformApplication_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_MapStringToString, Members: &m_MapStringToString, Type: smithy.ShapeTypeMap, Ext: &ePlatformApplication_Attributes})
-var sPlatformApplicationDisabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlatformApplicationDisabledException, Members: &mPlatformApplicationDisabledException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &ePlatformApplicationDisabledException})
-var sPlatformApplicationDisabledException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePlatformApplicationDisabledException_message})
-var s_protocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_protocol, Type: smithy.ShapeTypeString, Ext: &e_protocol})
-var sPublishBatchRequestEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishBatchRequestEntry, Members: &mPublishBatchRequestEntry, Type: smithy.ShapeTypeStructure, Ext: &ePublishBatchRequestEntry})
-var sPublishBatchRequestEntry_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePublishBatchRequestEntry_Id})
-var sPublishBatchRequestEntry_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_message, Type: smithy.ShapeTypeString, Ext: &ePublishBatchRequestEntry_Message})
-var sPublishBatchRequestEntry_Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subject", ID: &i_subject, Type: smithy.ShapeTypeString, Ext: &ePublishBatchRequestEntry_Subject})
-var sPublishBatchRequestEntry_MessageStructure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageStructure", ID: &i_messageStructure, Type: smithy.ShapeTypeString, Ext: &ePublishBatchRequestEntry_MessageStructure})
-var sPublishBatchRequestEntry_MessageAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageAttributes", ID: &i_MessageAttributeMap, Members: &m_MessageAttributeMap, Type: smithy.ShapeTypeMap, Ext: &ePublishBatchRequestEntry_MessageAttributes})
-var sPublishBatchRequestEntry_MessageDeduplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageDeduplicationId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePublishBatchRequestEntry_MessageDeduplicationId})
-var sPublishBatchRequestEntry_MessageGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageGroupId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePublishBatchRequestEntry_MessageGroupId})
-var s_PublishBatchRequestEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PublishBatchRequestEntryList, Members: &m_PublishBatchRequestEntryList, Type: smithy.ShapeTypeList, Ext: &e_PublishBatchRequestEntryList})
-var s_PublishBatchRequestEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPublishBatchRequestEntry, Members: &mPublishBatchRequestEntry, Type: smithy.ShapeTypeStructure, Ext: &e_PublishBatchRequestEntryList_member})
-var sPublishBatchResultEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishBatchResultEntry, Members: &mPublishBatchResultEntry, Type: smithy.ShapeTypeStructure, Ext: &ePublishBatchResultEntry})
-var sPublishBatchResultEntry_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePublishBatchResultEntry_Id})
-var sPublishBatchResultEntry_MessageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageId", ID: &i_messageId, Type: smithy.ShapeTypeString, Ext: &ePublishBatchResultEntry_MessageId})
-var sPublishBatchResultEntry_SequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SequenceNumber", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePublishBatchResultEntry_SequenceNumber})
-var s_PublishBatchResultEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PublishBatchResultEntryList, Members: &m_PublishBatchResultEntryList, Type: smithy.ShapeTypeList, Ext: &e_PublishBatchResultEntryList})
-var s_PublishBatchResultEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPublishBatchResultEntry, Members: &mPublishBatchResultEntry, Type: smithy.ShapeTypeStructure, Ext: &e_PublishBatchResultEntryList_member})
-var sReplayLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplayLimitExceededException, Members: &mReplayLimitExceededException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eReplayLimitExceededException})
-var sReplayLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReplayLimitExceededException_message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sRouteType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRouteType, Members: &mRouteType, Type: smithy.ShapeTypeEnum, Ext: &eRouteType})
-var sRouteType_Transactional = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Transactional", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRouteType_Transactional})
-var sRouteType_Promotional = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Promotional", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRouteType_Promotional})
-var sRouteType_Premium = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Premium", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRouteType_Premium})
-var sSMSSandboxPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSMSSandboxPhoneNumber, Members: &mSMSSandboxPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &eSMSSandboxPhoneNumber})
-var sSMSSandboxPhoneNumber_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &i_PhoneNumberString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eSMSSandboxPhoneNumber_PhoneNumber})
-var sSMSSandboxPhoneNumber_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iSMSSandboxPhoneNumberVerificationStatus, Members: &mSMSSandboxPhoneNumberVerificationStatus, Type: smithy.ShapeTypeEnum, Ext: &eSMSSandboxPhoneNumber_Status})
-var s_SMSSandboxPhoneNumberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SMSSandboxPhoneNumberList, Members: &m_SMSSandboxPhoneNumberList, Type: smithy.ShapeTypeList, Ext: &e_SMSSandboxPhoneNumberList})
-var s_SMSSandboxPhoneNumberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSMSSandboxPhoneNumber, Members: &mSMSSandboxPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &e_SMSSandboxPhoneNumberList_member})
-var sSMSSandboxPhoneNumberVerificationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSMSSandboxPhoneNumberVerificationStatus, Members: &mSMSSandboxPhoneNumberVerificationStatus, Type: smithy.ShapeTypeEnum, Ext: &eSMSSandboxPhoneNumberVerificationStatus})
-var sSMSSandboxPhoneNumberVerificationStatus_Pending = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pending", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSMSSandboxPhoneNumberVerificationStatus_Pending})
-var sSMSSandboxPhoneNumberVerificationStatus_Verified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Verified", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSMSSandboxPhoneNumberVerificationStatus_Verified})
-var sStaleTagException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStaleTagException, Members: &mStaleTagException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eStaleTagException})
-var sStaleTagException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStaleTagException_message})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_subject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_subject, Type: smithy.ShapeTypeString, Ext: &e_subject})
-var sSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscription, Members: &mSubscription, Type: smithy.ShapeTypeStructure, Ext: &eSubscription})
-var sSubscription_SubscriptionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionArn", ID: &i_subscriptionARN, Type: smithy.ShapeTypeString, Ext: &eSubscription_SubscriptionArn})
-var sSubscription_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i_account, Type: smithy.ShapeTypeString, Ext: &eSubscription_Owner})
-var sSubscription_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &i_protocol, Type: smithy.ShapeTypeString, Ext: &eSubscription_Protocol})
-var sSubscription_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &i_Endpoint2, Type: smithy.ShapeTypeString, Ext: &eSubscription_Endpoint})
-var sSubscription_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &eSubscription_TopicArn})
-var s_subscriptionARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_subscriptionARN, Type: smithy.ShapeTypeString, Ext: &e_subscriptionARN})
-var s_SubscriptionAttributesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionAttributesMap, Members: &m_SubscriptionAttributesMap, Type: smithy.ShapeTypeMap, Ext: &e_SubscriptionAttributesMap})
-var s_SubscriptionAttributesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_attributeName, Type: smithy.ShapeTypeString, Ext: &e_SubscriptionAttributesMap_key})
-var s_SubscriptionAttributesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_attributeValue, Type: smithy.ShapeTypeString, Ext: &e_SubscriptionAttributesMap_value})
-var sSubscriptionLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriptionLimitExceededException, Members: &mSubscriptionLimitExceededException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionLimitExceededException})
-var sSubscriptionLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSubscriptionLimitExceededException_message})
-var s_SubscriptionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionsList, Members: &m_SubscriptionsList, Type: smithy.ShapeTypeList, Ext: &e_SubscriptionsList})
-var s_SubscriptionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubscription, Members: &mSubscription, Type: smithy.ShapeTypeStructure, Ext: &e_SubscriptionsList_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var sTagLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagLimitExceededException, Members: &mTagLimitExceededException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eTagLimitExceededException})
-var sTagLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTagLimitExceededException_message})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var sTagPolicyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagPolicyException, Members: &mTagPolicyException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eTagPolicyException})
-var sTagPolicyException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTagPolicyException_message})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottledException, Members: &mThrottledException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eThrottledException})
-var sThrottledException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eThrottledException_message})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_token = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_token, Type: smithy.ShapeTypeString, Ext: &e_token})
-var sTooManyEntriesInBatchRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyEntriesInBatchRequestException, Members: &mTooManyEntriesInBatchRequestException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eTooManyEntriesInBatchRequestException})
-var sTooManyEntriesInBatchRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTooManyEntriesInBatchRequestException_message})
-var sTopic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTopic, Members: &mTopic, Type: smithy.ShapeTypeStructure, Ext: &eTopic})
-var sTopic_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &eTopic_TopicArn})
-var s_topicARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &e_topicARN})
-var s_TopicAttributesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TopicAttributesMap, Members: &m_TopicAttributesMap, Type: smithy.ShapeTypeMap, Ext: &e_TopicAttributesMap})
-var s_TopicAttributesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_attributeName, Type: smithy.ShapeTypeString, Ext: &e_TopicAttributesMap_key})
-var s_TopicAttributesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_attributeValue, Type: smithy.ShapeTypeString, Ext: &e_TopicAttributesMap_value})
-var sTopicLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTopicLimitExceededException, Members: &mTopicLimitExceededException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eTopicLimitExceededException})
-var sTopicLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTopicLimitExceededException_message})
-var s_topicName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_topicName, Type: smithy.ShapeTypeString, Ext: &e_topicName})
-var s_TopicsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TopicsList, Members: &m_TopicsList, Type: smithy.ShapeTypeList, Ext: &e_TopicsList})
-var s_TopicsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTopic, Members: &mTopic, Type: smithy.ShapeTypeStructure, Ext: &e_TopicsList_member})
-var sUserErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserErrorException, Members: &mUserErrorException, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eUserErrorException})
-var sUserErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUserErrorException_message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sVerificationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerificationException, Members: &mVerificationException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eVerificationException})
-var sVerificationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eVerificationException_Message})
-var sVerificationException_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eVerificationException_Status})
-var sAddPermissionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddPermissionInput, Members: &mAddPermissionInput, Type: smithy.ShapeTypeStructure, Ext: &eAddPermissionInput})
-var sAddPermissionInput_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &eAddPermissionInput_TopicArn})
-var sAddPermissionInput_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &i_label, Type: smithy.ShapeTypeString, Ext: &eAddPermissionInput_Label})
-var sAddPermissionInput_AWSAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWSAccountId", ID: &i_DelegatesList, Members: &m_DelegatesList, Type: smithy.ShapeTypeList, Ext: &eAddPermissionInput_AWSAccountId})
-var sAddPermissionInput_ActionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionName", ID: &i_ActionsList, Members: &m_ActionsList, Type: smithy.ShapeTypeList, Ext: &eAddPermissionInput_ActionName})
-var sCheckIfPhoneNumberIsOptedOutInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckIfPhoneNumberIsOptedOutInput, Members: &mCheckIfPhoneNumberIsOptedOutInput, Type: smithy.ShapeTypeStructure, Ext: &eCheckIfPhoneNumberIsOptedOutInput})
-var sCheckIfPhoneNumberIsOptedOutInput_phoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phoneNumber", ID: &i_PhoneNumber, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eCheckIfPhoneNumberIsOptedOutInput_phoneNumber})
-var sCheckIfPhoneNumberIsOptedOutResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckIfPhoneNumberIsOptedOutResponse, Members: &mCheckIfPhoneNumberIsOptedOutResponse, Type: smithy.ShapeTypeStructure, Ext: &eCheckIfPhoneNumberIsOptedOutResponse})
-var sCheckIfPhoneNumberIsOptedOutResponse_isOptedOut = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isOptedOut", ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCheckIfPhoneNumberIsOptedOutResponse_isOptedOut})
-var sConfirmSubscriptionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfirmSubscriptionInput, Members: &mConfirmSubscriptionInput, Type: smithy.ShapeTypeStructure, Ext: &eConfirmSubscriptionInput})
-var sConfirmSubscriptionInput_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &eConfirmSubscriptionInput_TopicArn})
-var sConfirmSubscriptionInput_Token = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Token", ID: &i_token, Type: smithy.ShapeTypeString, Ext: &eConfirmSubscriptionInput_Token})
-var sConfirmSubscriptionInput_AuthenticateOnUnsubscribe = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticateOnUnsubscribe", ID: &i_authenticateOnUnsubscribe, Type: smithy.ShapeTypeString, Ext: &eConfirmSubscriptionInput_AuthenticateOnUnsubscribe})
-var sConfirmSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfirmSubscriptionResponse, Members: &mConfirmSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eConfirmSubscriptionResponse})
-var sConfirmSubscriptionResponse_SubscriptionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionArn", ID: &i_subscriptionARN, Type: smithy.ShapeTypeString, Ext: &eConfirmSubscriptionResponse_SubscriptionArn})
-var sCreatePlatformApplicationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePlatformApplicationInput, Members: &mCreatePlatformApplicationInput, Type: smithy.ShapeTypeStructure, Ext: &eCreatePlatformApplicationInput})
-var sCreatePlatformApplicationInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreatePlatformApplicationInput_Name})
-var sCreatePlatformApplicationInput_Platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platform", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreatePlatformApplicationInput_Platform})
-var sCreatePlatformApplicationInput_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_MapStringToString, Members: &m_MapStringToString, Type: smithy.ShapeTypeMap, Ext: &eCreatePlatformApplicationInput_Attributes})
-var sCreatePlatformApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePlatformApplicationResponse, Members: &mCreatePlatformApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePlatformApplicationResponse})
-var sCreatePlatformApplicationResponse_PlatformApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlatformApplicationArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreatePlatformApplicationResponse_PlatformApplicationArn})
-var sCreatePlatformEndpointInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePlatformEndpointInput, Members: &mCreatePlatformEndpointInput, Type: smithy.ShapeTypeStructure, Ext: &eCreatePlatformEndpointInput})
-var sCreatePlatformEndpointInput_PlatformApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlatformApplicationArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreatePlatformEndpointInput_PlatformApplicationArn})
-var sCreatePlatformEndpointInput_Token = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Token", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreatePlatformEndpointInput_Token})
-var sCreatePlatformEndpointInput_CustomUserData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomUserData", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreatePlatformEndpointInput_CustomUserData})
-var sCreatePlatformEndpointInput_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_MapStringToString, Members: &m_MapStringToString, Type: smithy.ShapeTypeMap, Ext: &eCreatePlatformEndpointInput_Attributes})
-var sCreateEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEndpointResponse, Members: &mCreateEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateEndpointResponse})
-var sCreateEndpointResponse_EndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateEndpointResponse_EndpointArn})
-var sCreateSMSSandboxPhoneNumberInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSMSSandboxPhoneNumberInput, Members: &mCreateSMSSandboxPhoneNumberInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSMSSandboxPhoneNumberInput})
-var sCreateSMSSandboxPhoneNumberInput_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &i_PhoneNumberString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eCreateSMSSandboxPhoneNumberInput_PhoneNumber})
-var sCreateSMSSandboxPhoneNumberInput_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCodeString, Members: &mLanguageCodeString, Type: smithy.ShapeTypeEnum, Ext: &eCreateSMSSandboxPhoneNumberInput_LanguageCode})
-var sCreateSMSSandboxPhoneNumberResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSMSSandboxPhoneNumberResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateSMSSandboxPhoneNumberResult})
-var sCreateTopicInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTopicInput, Members: &mCreateTopicInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateTopicInput})
-var sCreateTopicInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_topicName, Type: smithy.ShapeTypeString, Ext: &eCreateTopicInput_Name})
-var sCreateTopicInput_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_TopicAttributesMap, Members: &m_TopicAttributesMap, Type: smithy.ShapeTypeMap, Ext: &eCreateTopicInput_Attributes})
-var sCreateTopicInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateTopicInput_Tags})
-var sCreateTopicInput_DataProtectionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataProtectionPolicy", ID: &i_attributeValue, Type: smithy.ShapeTypeString, Ext: &eCreateTopicInput_DataProtectionPolicy})
-var sCreateTopicResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTopicResponse, Members: &mCreateTopicResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateTopicResponse})
-var sCreateTopicResponse_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &eCreateTopicResponse_TopicArn})
-var sDeleteEndpointInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEndpointInput, Members: &mDeleteEndpointInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEndpointInput})
-var sDeleteEndpointInput_EndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDeleteEndpointInput_EndpointArn})
-var sDeletePlatformApplicationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePlatformApplicationInput, Members: &mDeletePlatformApplicationInput, Type: smithy.ShapeTypeStructure, Ext: &eDeletePlatformApplicationInput})
-var sDeletePlatformApplicationInput_PlatformApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlatformApplicationArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDeletePlatformApplicationInput_PlatformApplicationArn})
-var sDeleteSMSSandboxPhoneNumberInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSMSSandboxPhoneNumberInput, Members: &mDeleteSMSSandboxPhoneNumberInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSMSSandboxPhoneNumberInput})
-var sDeleteSMSSandboxPhoneNumberInput_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &i_PhoneNumberString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eDeleteSMSSandboxPhoneNumberInput_PhoneNumber})
-var sDeleteSMSSandboxPhoneNumberResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSMSSandboxPhoneNumberResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSMSSandboxPhoneNumberResult})
-var sDeleteTopicInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTopicInput, Members: &mDeleteTopicInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTopicInput})
-var sDeleteTopicInput_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &eDeleteTopicInput_TopicArn})
-var sGetDataProtectionPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataProtectionPolicyInput, Members: &mGetDataProtectionPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDataProtectionPolicyInput})
-var sGetDataProtectionPolicyInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &eGetDataProtectionPolicyInput_ResourceArn})
-var sGetDataProtectionPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataProtectionPolicyResponse, Members: &mGetDataProtectionPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataProtectionPolicyResponse})
-var sGetDataProtectionPolicyResponse_DataProtectionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataProtectionPolicy", ID: &i_attributeValue, Type: smithy.ShapeTypeString, Ext: &eGetDataProtectionPolicyResponse_DataProtectionPolicy})
-var sGetEndpointAttributesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEndpointAttributesInput, Members: &mGetEndpointAttributesInput, Type: smithy.ShapeTypeStructure, Ext: &eGetEndpointAttributesInput})
-var sGetEndpointAttributesInput_EndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetEndpointAttributesInput_EndpointArn})
-var sGetEndpointAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEndpointAttributesResponse, Members: &mGetEndpointAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEndpointAttributesResponse})
-var sGetEndpointAttributesResponse_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_MapStringToString, Members: &m_MapStringToString, Type: smithy.ShapeTypeMap, Ext: &eGetEndpointAttributesResponse_Attributes})
-var sGetPlatformApplicationAttributesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlatformApplicationAttributesInput, Members: &mGetPlatformApplicationAttributesInput, Type: smithy.ShapeTypeStructure, Ext: &eGetPlatformApplicationAttributesInput})
-var sGetPlatformApplicationAttributesInput_PlatformApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlatformApplicationArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetPlatformApplicationAttributesInput_PlatformApplicationArn})
-var sGetPlatformApplicationAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlatformApplicationAttributesResponse, Members: &mGetPlatformApplicationAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPlatformApplicationAttributesResponse})
-var sGetPlatformApplicationAttributesResponse_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_MapStringToString, Members: &m_MapStringToString, Type: smithy.ShapeTypeMap, Ext: &eGetPlatformApplicationAttributesResponse_Attributes})
-var sGetSMSAttributesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSMSAttributesInput, Members: &mGetSMSAttributesInput, Type: smithy.ShapeTypeStructure, Ext: &eGetSMSAttributesInput})
-var sGetSMSAttributesInput_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_ListString, Members: &m_ListString, Type: smithy.ShapeTypeList, Ext: &eGetSMSAttributesInput_attributes})
-var sGetSMSAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSMSAttributesResponse, Members: &mGetSMSAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSMSAttributesResponse})
-var sGetSMSAttributesResponse_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_MapStringToString, Members: &m_MapStringToString, Type: smithy.ShapeTypeMap, Ext: &eGetSMSAttributesResponse_attributes})
-var sGetSMSSandboxAccountStatusInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSMSSandboxAccountStatusInput, Type: smithy.ShapeTypeStructure, Ext: &eGetSMSSandboxAccountStatusInput})
-var sGetSMSSandboxAccountStatusResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSMSSandboxAccountStatusResult, Members: &mGetSMSSandboxAccountStatusResult, Type: smithy.ShapeTypeStructure, Ext: &eGetSMSSandboxAccountStatusResult})
-var sGetSMSSandboxAccountStatusResult_IsInSandbox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsInSandbox", ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetSMSSandboxAccountStatusResult_IsInSandbox})
-var sGetSubscriptionAttributesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriptionAttributesInput, Members: &mGetSubscriptionAttributesInput, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriptionAttributesInput})
-var sGetSubscriptionAttributesInput_SubscriptionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionArn", ID: &i_subscriptionARN, Type: smithy.ShapeTypeString, Ext: &eGetSubscriptionAttributesInput_SubscriptionArn})
-var sGetSubscriptionAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriptionAttributesResponse, Members: &mGetSubscriptionAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriptionAttributesResponse})
-var sGetSubscriptionAttributesResponse_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_SubscriptionAttributesMap, Members: &m_SubscriptionAttributesMap, Type: smithy.ShapeTypeMap, Ext: &eGetSubscriptionAttributesResponse_Attributes})
-var sGetTopicAttributesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTopicAttributesInput, Members: &mGetTopicAttributesInput, Type: smithy.ShapeTypeStructure, Ext: &eGetTopicAttributesInput})
-var sGetTopicAttributesInput_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &eGetTopicAttributesInput_TopicArn})
-var sGetTopicAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTopicAttributesResponse, Members: &mGetTopicAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTopicAttributesResponse})
-var sGetTopicAttributesResponse_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_TopicAttributesMap, Members: &m_TopicAttributesMap, Type: smithy.ShapeTypeMap, Ext: &eGetTopicAttributesResponse_Attributes})
-var sListEndpointsByPlatformApplicationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEndpointsByPlatformApplicationInput, Members: &mListEndpointsByPlatformApplicationInput, Type: smithy.ShapeTypeStructure, Ext: &eListEndpointsByPlatformApplicationInput})
-var sListEndpointsByPlatformApplicationInput_PlatformApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlatformApplicationArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListEndpointsByPlatformApplicationInput_PlatformApplicationArn})
-var sListEndpointsByPlatformApplicationInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListEndpointsByPlatformApplicationInput_NextToken})
-var sListEndpointsByPlatformApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEndpointsByPlatformApplicationResponse, Members: &mListEndpointsByPlatformApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEndpointsByPlatformApplicationResponse})
-var sListEndpointsByPlatformApplicationResponse_Endpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoints", ID: &i_ListOfEndpoints, Members: &m_ListOfEndpoints, Type: smithy.ShapeTypeList, Ext: &eListEndpointsByPlatformApplicationResponse_Endpoints})
-var sListEndpointsByPlatformApplicationResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListEndpointsByPlatformApplicationResponse_NextToken})
-var sListOriginationNumbersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOriginationNumbersRequest, Members: &mListOriginationNumbersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOriginationNumbersRequest})
-var sListOriginationNumbersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eListOriginationNumbersRequest_NextToken})
-var sListOriginationNumbersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxItemsListOriginationNumbers, Type: smithy.ShapeTypeInteger, Ext: &eListOriginationNumbersRequest_MaxResults})
-var sListOriginationNumbersResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOriginationNumbersResult, Members: &mListOriginationNumbersResult, Type: smithy.ShapeTypeStructure, Ext: &eListOriginationNumbersResult})
-var sListOriginationNumbersResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eListOriginationNumbersResult_NextToken})
-var sListOriginationNumbersResult_PhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumbers", ID: &i_PhoneNumberInformationList, Members: &m_PhoneNumberInformationList, Type: smithy.ShapeTypeList, Ext: &eListOriginationNumbersResult_PhoneNumbers})
-var sListPhoneNumbersOptedOutInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPhoneNumbersOptedOutInput, Members: &mListPhoneNumbersOptedOutInput, Type: smithy.ShapeTypeStructure, Ext: &eListPhoneNumbersOptedOutInput})
-var sListPhoneNumbersOptedOutInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListPhoneNumbersOptedOutInput_nextToken})
-var sListPhoneNumbersOptedOutResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPhoneNumbersOptedOutResponse, Members: &mListPhoneNumbersOptedOutResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPhoneNumbersOptedOutResponse})
-var sListPhoneNumbersOptedOutResponse_phoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phoneNumbers", ID: &i_PhoneNumberList, Members: &m_PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &eListPhoneNumbersOptedOutResponse_phoneNumbers})
-var sListPhoneNumbersOptedOutResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListPhoneNumbersOptedOutResponse_nextToken})
-var sListPlatformApplicationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlatformApplicationsInput, Members: &mListPlatformApplicationsInput, Type: smithy.ShapeTypeStructure, Ext: &eListPlatformApplicationsInput})
-var sListPlatformApplicationsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListPlatformApplicationsInput_NextToken})
-var sListPlatformApplicationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlatformApplicationsResponse, Members: &mListPlatformApplicationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPlatformApplicationsResponse})
-var sListPlatformApplicationsResponse_PlatformApplications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlatformApplications", ID: &i_ListOfPlatformApplications, Members: &m_ListOfPlatformApplications, Type: smithy.ShapeTypeList, Ext: &eListPlatformApplicationsResponse_PlatformApplications})
-var sListPlatformApplicationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListPlatformApplicationsResponse_NextToken})
-var sListSMSSandboxPhoneNumbersInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSMSSandboxPhoneNumbersInput, Members: &mListSMSSandboxPhoneNumbersInput, Type: smithy.ShapeTypeStructure, Ext: &eListSMSSandboxPhoneNumbersInput})
-var sListSMSSandboxPhoneNumbersInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eListSMSSandboxPhoneNumbersInput_NextToken})
-var sListSMSSandboxPhoneNumbersInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxItems, Type: smithy.ShapeTypeInteger, Ext: &eListSMSSandboxPhoneNumbersInput_MaxResults})
-var sListSMSSandboxPhoneNumbersResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSMSSandboxPhoneNumbersResult, Members: &mListSMSSandboxPhoneNumbersResult, Type: smithy.ShapeTypeStructure, Ext: &eListSMSSandboxPhoneNumbersResult})
-var sListSMSSandboxPhoneNumbersResult_PhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumbers", ID: &i_SMSSandboxPhoneNumberList, Members: &m_SMSSandboxPhoneNumberList, Type: smithy.ShapeTypeList, Ext: &eListSMSSandboxPhoneNumbersResult_PhoneNumbers})
-var sListSMSSandboxPhoneNumbersResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSMSSandboxPhoneNumbersResult_NextToken})
-var sListSubscriptionsByTopicInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscriptionsByTopicInput, Members: &mListSubscriptionsByTopicInput, Type: smithy.ShapeTypeStructure, Ext: &eListSubscriptionsByTopicInput})
-var sListSubscriptionsByTopicInput_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &eListSubscriptionsByTopicInput_TopicArn})
-var sListSubscriptionsByTopicInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eListSubscriptionsByTopicInput_NextToken})
-var sListSubscriptionsByTopicResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscriptionsByTopicResponse, Members: &mListSubscriptionsByTopicResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSubscriptionsByTopicResponse})
-var sListSubscriptionsByTopicResponse_Subscriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subscriptions", ID: &i_SubscriptionsList, Members: &m_SubscriptionsList, Type: smithy.ShapeTypeList, Ext: &eListSubscriptionsByTopicResponse_Subscriptions})
-var sListSubscriptionsByTopicResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eListSubscriptionsByTopicResponse_NextToken})
-var sListSubscriptionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscriptionsInput, Members: &mListSubscriptionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListSubscriptionsInput})
-var sListSubscriptionsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eListSubscriptionsInput_NextToken})
-var sListSubscriptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscriptionsResponse, Members: &mListSubscriptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSubscriptionsResponse})
-var sListSubscriptionsResponse_Subscriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subscriptions", ID: &i_SubscriptionsList, Members: &m_SubscriptionsList, Type: smithy.ShapeTypeList, Ext: &eListSubscriptionsResponse_Subscriptions})
-var sListSubscriptionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eListSubscriptionsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sListTopicsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTopicsInput, Members: &mListTopicsInput, Type: smithy.ShapeTypeStructure, Ext: &eListTopicsInput})
-var sListTopicsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eListTopicsInput_NextToken})
-var sListTopicsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTopicsResponse, Members: &mListTopicsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTopicsResponse})
-var sListTopicsResponse_Topics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Topics", ID: &i_TopicsList, Members: &m_TopicsList, Type: smithy.ShapeTypeList, Ext: &eListTopicsResponse_Topics})
-var sListTopicsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eListTopicsResponse_NextToken})
-var sOptInPhoneNumberInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOptInPhoneNumberInput, Members: &mOptInPhoneNumberInput, Type: smithy.ShapeTypeStructure, Ext: &eOptInPhoneNumberInput})
-var sOptInPhoneNumberInput_phoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phoneNumber", ID: &i_PhoneNumber, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eOptInPhoneNumberInput_phoneNumber})
-var sOptInPhoneNumberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOptInPhoneNumberResponse, Type: smithy.ShapeTypeStructure, Ext: &eOptInPhoneNumberResponse})
-var sPublishBatchInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishBatchInput, Members: &mPublishBatchInput, Type: smithy.ShapeTypeStructure, Ext: &ePublishBatchInput})
-var sPublishBatchInput_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &ePublishBatchInput_TopicArn})
-var sPublishBatchInput_PublishBatchRequestEntries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublishBatchRequestEntries", ID: &i_PublishBatchRequestEntryList, Members: &m_PublishBatchRequestEntryList, Type: smithy.ShapeTypeList, Ext: &ePublishBatchInput_PublishBatchRequestEntries})
-var sPublishBatchResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishBatchResponse, Members: &mPublishBatchResponse, Type: smithy.ShapeTypeStructure, Ext: &ePublishBatchResponse})
-var sPublishBatchResponse_Successful = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Successful", ID: &i_PublishBatchResultEntryList, Members: &m_PublishBatchResultEntryList, Type: smithy.ShapeTypeList, Ext: &ePublishBatchResponse_Successful})
-var sPublishBatchResponse_Failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failed", ID: &i_BatchResultErrorEntryList, Members: &m_BatchResultErrorEntryList, Type: smithy.ShapeTypeList, Ext: &ePublishBatchResponse_Failed})
-var sPublishInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishInput, Members: &mPublishInput, Type: smithy.ShapeTypeStructure, Ext: &ePublishInput})
-var sPublishInput_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &ePublishInput_TopicArn})
-var sPublishInput_TargetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePublishInput_TargetArn})
-var sPublishInput_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &i_PhoneNumber, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &ePublishInput_PhoneNumber})
-var sPublishInput_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_message, Type: smithy.ShapeTypeString, Ext: &ePublishInput_Message})
-var sPublishInput_Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subject", ID: &i_subject, Type: smithy.ShapeTypeString, Ext: &ePublishInput_Subject})
-var sPublishInput_MessageStructure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageStructure", ID: &i_messageStructure, Type: smithy.ShapeTypeString, Ext: &ePublishInput_MessageStructure})
-var sPublishInput_MessageAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageAttributes", ID: &i_MessageAttributeMap, Members: &m_MessageAttributeMap, Type: smithy.ShapeTypeMap, Ext: &ePublishInput_MessageAttributes})
-var sPublishInput_MessageDeduplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageDeduplicationId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePublishInput_MessageDeduplicationId})
-var sPublishInput_MessageGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageGroupId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePublishInput_MessageGroupId})
-var sPublishResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishResponse, Members: &mPublishResponse, Type: smithy.ShapeTypeStructure, Ext: &ePublishResponse})
-var sPublishResponse_MessageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageId", ID: &i_messageId, Type: smithy.ShapeTypeString, Ext: &ePublishResponse_MessageId})
-var sPublishResponse_SequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SequenceNumber", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePublishResponse_SequenceNumber})
-var sPutDataProtectionPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDataProtectionPolicyInput, Members: &mPutDataProtectionPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &ePutDataProtectionPolicyInput})
-var sPutDataProtectionPolicyInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &ePutDataProtectionPolicyInput_ResourceArn})
-var sPutDataProtectionPolicyInput_DataProtectionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataProtectionPolicy", ID: &i_attributeValue, Type: smithy.ShapeTypeString, Ext: &ePutDataProtectionPolicyInput_DataProtectionPolicy})
-var sRemovePermissionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemovePermissionInput, Members: &mRemovePermissionInput, Type: smithy.ShapeTypeStructure, Ext: &eRemovePermissionInput})
-var sRemovePermissionInput_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &eRemovePermissionInput_TopicArn})
-var sRemovePermissionInput_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &i_label, Type: smithy.ShapeTypeString, Ext: &eRemovePermissionInput_Label})
-var sSetEndpointAttributesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetEndpointAttributesInput, Members: &mSetEndpointAttributesInput, Type: smithy.ShapeTypeStructure, Ext: &eSetEndpointAttributesInput})
-var sSetEndpointAttributesInput_EndpointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSetEndpointAttributesInput_EndpointArn})
-var sSetEndpointAttributesInput_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_MapStringToString, Members: &m_MapStringToString, Type: smithy.ShapeTypeMap, Ext: &eSetEndpointAttributesInput_Attributes})
-var sSetPlatformApplicationAttributesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetPlatformApplicationAttributesInput, Members: &mSetPlatformApplicationAttributesInput, Type: smithy.ShapeTypeStructure, Ext: &eSetPlatformApplicationAttributesInput})
-var sSetPlatformApplicationAttributesInput_PlatformApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlatformApplicationArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSetPlatformApplicationAttributesInput_PlatformApplicationArn})
-var sSetPlatformApplicationAttributesInput_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_MapStringToString, Members: &m_MapStringToString, Type: smithy.ShapeTypeMap, Ext: &eSetPlatformApplicationAttributesInput_Attributes})
-var sSetSMSAttributesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetSMSAttributesInput, Members: &mSetSMSAttributesInput, Type: smithy.ShapeTypeStructure, Ext: &eSetSMSAttributesInput})
-var sSetSMSAttributesInput_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_MapStringToString, Members: &m_MapStringToString, Type: smithy.ShapeTypeMap, Ext: &eSetSMSAttributesInput_attributes})
-var sSetSMSAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetSMSAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eSetSMSAttributesResponse})
-var sSetSubscriptionAttributesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetSubscriptionAttributesInput, Members: &mSetSubscriptionAttributesInput, Type: smithy.ShapeTypeStructure, Ext: &eSetSubscriptionAttributesInput})
-var sSetSubscriptionAttributesInput_SubscriptionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionArn", ID: &i_subscriptionARN, Type: smithy.ShapeTypeString, Ext: &eSetSubscriptionAttributesInput_SubscriptionArn})
-var sSetSubscriptionAttributesInput_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeName", ID: &i_attributeName, Type: smithy.ShapeTypeString, Ext: &eSetSubscriptionAttributesInput_AttributeName})
-var sSetSubscriptionAttributesInput_AttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeValue", ID: &i_attributeValue, Type: smithy.ShapeTypeString, Ext: &eSetSubscriptionAttributesInput_AttributeValue})
-var sSetTopicAttributesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetTopicAttributesInput, Members: &mSetTopicAttributesInput, Type: smithy.ShapeTypeStructure, Ext: &eSetTopicAttributesInput})
-var sSetTopicAttributesInput_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &eSetTopicAttributesInput_TopicArn})
-var sSetTopicAttributesInput_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeName", ID: &i_attributeName, Type: smithy.ShapeTypeString, Ext: &eSetTopicAttributesInput_AttributeName})
-var sSetTopicAttributesInput_AttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeValue", ID: &i_attributeValue, Type: smithy.ShapeTypeString, Ext: &eSetTopicAttributesInput_AttributeValue})
-var sSubscribeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribeInput, Members: &mSubscribeInput, Type: smithy.ShapeTypeStructure, Ext: &eSubscribeInput})
-var sSubscribeInput_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_topicARN, Type: smithy.ShapeTypeString, Ext: &eSubscribeInput_TopicArn})
-var sSubscribeInput_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &i_protocol, Type: smithy.ShapeTypeString, Ext: &eSubscribeInput_Protocol})
-var sSubscribeInput_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &i_Endpoint2, Type: smithy.ShapeTypeString, Ext: &eSubscribeInput_Endpoint})
-var sSubscribeInput_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_SubscriptionAttributesMap, Members: &m_SubscriptionAttributesMap, Type: smithy.ShapeTypeMap, Ext: &eSubscribeInput_Attributes})
-var sSubscribeInput_ReturnSubscriptionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReturnSubscriptionArn", ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSubscribeInput_ReturnSubscriptionArn})
-var sSubscribeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribeResponse, Members: &mSubscribeResponse, Type: smithy.ShapeTypeStructure, Ext: &eSubscribeResponse})
-var sSubscribeResponse_SubscriptionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionArn", ID: &i_subscriptionARN, Type: smithy.ShapeTypeString, Ext: &eSubscribeResponse_SubscriptionArn})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUnsubscribeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsubscribeInput, Members: &mUnsubscribeInput, Type: smithy.ShapeTypeStructure, Ext: &eUnsubscribeInput})
-var sUnsubscribeInput_SubscriptionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionArn", ID: &i_subscriptionARN, Type: smithy.ShapeTypeString, Ext: &eUnsubscribeInput_SubscriptionArn})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sVerifySMSSandboxPhoneNumberInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifySMSSandboxPhoneNumberInput, Members: &mVerifySMSSandboxPhoneNumberInput, Type: smithy.ShapeTypeStructure, Ext: &eVerifySMSSandboxPhoneNumberInput})
-var sVerifySMSSandboxPhoneNumberInput_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &i_PhoneNumberString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eVerifySMSSandboxPhoneNumberInput_PhoneNumber})
-var sVerifySMSSandboxPhoneNumberInput_OneTimePassword = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OneTimePassword", ID: &i_OTPCode, Type: smithy.ShapeTypeString, Ext: &eVerifySMSSandboxPhoneNumberInput_OneTimePassword})
-var sVerifySMSSandboxPhoneNumberResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifySMSSandboxPhoneNumberResult, Type: smithy.ShapeTypeStructure, Ext: &eVerifySMSSandboxPhoneNumberResult})
-
-var AddPermission = &sAddPermission
-
-var CheckIfPhoneNumberIsOptedOut = &sCheckIfPhoneNumberIsOptedOut
-
-var ConfirmSubscription = &sConfirmSubscription
-
-var CreatePlatformApplication = &sCreatePlatformApplication
-
-var CreatePlatformEndpoint = &sCreatePlatformEndpoint
-
-var CreateSMSSandboxPhoneNumber = &sCreateSMSSandboxPhoneNumber
-
-var CreateTopic = &sCreateTopic
-
-var DeleteEndpoint = &sDeleteEndpoint
-
-var DeletePlatformApplication = &sDeletePlatformApplication
-
-var DeleteSMSSandboxPhoneNumber = &sDeleteSMSSandboxPhoneNumber
-
-var DeleteTopic = &sDeleteTopic
-
-var GetDataProtectionPolicy = &sGetDataProtectionPolicy
-
-var GetEndpointAttributes = &sGetEndpointAttributes
-
-var GetPlatformApplicationAttributes = &sGetPlatformApplicationAttributes
-
-var GetSMSAttributes = &sGetSMSAttributes
-
-var GetSMSSandboxAccountStatus = &sGetSMSSandboxAccountStatus
-
-var GetSubscriptionAttributes = &sGetSubscriptionAttributes
-
-var GetTopicAttributes = &sGetTopicAttributes
-
-var ListEndpointsByPlatformApplication = &sListEndpointsByPlatformApplication
-
-var ListOriginationNumbers = &sListOriginationNumbers
-
-var ListPhoneNumbersOptedOut = &sListPhoneNumbersOptedOut
-
-var ListPlatformApplications = &sListPlatformApplications
-
-var ListSMSSandboxPhoneNumbers = &sListSMSSandboxPhoneNumbers
-
-var ListSubscriptions = &sListSubscriptions
-
-var ListSubscriptionsByTopic = &sListSubscriptionsByTopic
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListTopics = &sListTopics
-
-var OptInPhoneNumber = &sOptInPhoneNumber
-
-var Publish = &sPublish
-
-var PublishBatch = &sPublishBatch
-
-var PutDataProtectionPolicy = &sPutDataProtectionPolicy
-
-var RemovePermission = &sRemovePermission
-
-var SetEndpointAttributes = &sSetEndpointAttributes
-
-var SetPlatformApplicationAttributes = &sSetPlatformApplicationAttributes
-
-var SetSMSAttributes = &sSetSMSAttributes
-
-var SetSubscriptionAttributes = &sSetSubscriptionAttributes
-
-var SetTopicAttributes = &sSetTopicAttributes
-
-var Subscribe = &sSubscribe
-
-var TagResource = &sTagResource
-
-var Unsubscribe = &sUnsubscribe
-
-var UntagResource = &sUntagResource
-
-var VerifySMSSandboxPhoneNumber = &sVerifySMSSandboxPhoneNumber
-
-var _AmazonSimpleNotificationService = &s_AmazonSimpleNotificationService
-
-var _account = &s_account
-
-var _action = &s_action
-
-var _ActionsList = &s_ActionsList
-var _ActionsList_member = &s_ActionsList_member
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var _attributeName = &s_attributeName
-
-var _attributeValue = &s_attributeValue
-
-var _authenticateOnUnsubscribe = &s_authenticateOnUnsubscribe
-
-var AuthorizationErrorException = &sAuthorizationErrorException
-var AuthorizationErrorException_message = &sAuthorizationErrorException_message
-
-var BatchEntryIdsNotDistinctException = &sBatchEntryIdsNotDistinctException
-var BatchEntryIdsNotDistinctException_message = &sBatchEntryIdsNotDistinctException_message
-
-var BatchRequestTooLongException = &sBatchRequestTooLongException
-var BatchRequestTooLongException_message = &sBatchRequestTooLongException_message
-
-var BatchResultErrorEntry = &sBatchResultErrorEntry
-var BatchResultErrorEntry_Id = &sBatchResultErrorEntry_Id
-var BatchResultErrorEntry_Code = &sBatchResultErrorEntry_Code
-var BatchResultErrorEntry_Message = &sBatchResultErrorEntry_Message
-var BatchResultErrorEntry_SenderFault = &sBatchResultErrorEntry_SenderFault
-
-var _BatchResultErrorEntryList = &s_BatchResultErrorEntryList
-var _BatchResultErrorEntryList_member = &s_BatchResultErrorEntryList_member
-
-var _Binary = &s_Binary
-
-var _boolean = &s_boolean
-
-var ConcurrentAccessException = &sConcurrentAccessException
-var ConcurrentAccessException_message = &sConcurrentAccessException_message
-
-var _delegate = &s_delegate
-
-var _DelegatesList = &s_DelegatesList
-var _DelegatesList_member = &s_DelegatesList_member
-
-var EmptyBatchRequestException = &sEmptyBatchRequestException
-var EmptyBatchRequestException_message = &sEmptyBatchRequestException_message
-
-var Endpoint = &sEndpoint
-var Endpoint_EndpointArn = &sEndpoint_EndpointArn
-var Endpoint_Attributes = &sEndpoint_Attributes
-
-var _Endpoint2 = &s_Endpoint2
-
-var EndpointDisabledException = &sEndpointDisabledException
-var EndpointDisabledException_message = &sEndpointDisabledException_message
-
-var FilterPolicyLimitExceededException = &sFilterPolicyLimitExceededException
-var FilterPolicyLimitExceededException_message = &sFilterPolicyLimitExceededException_message
-
-var InternalErrorException = &sInternalErrorException
-var InternalErrorException_message = &sInternalErrorException_message
-
-var InvalidBatchEntryIdException = &sInvalidBatchEntryIdException
-var InvalidBatchEntryIdException_message = &sInvalidBatchEntryIdException_message
-
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_message = &sInvalidParameterException_message
-
-var InvalidParameterValueException = &sInvalidParameterValueException
-var InvalidParameterValueException_message = &sInvalidParameterValueException_message
-
-var InvalidSecurityException = &sInvalidSecurityException
-var InvalidSecurityException_message = &sInvalidSecurityException_message
-
-var InvalidStateException = &sInvalidStateException
-var InvalidStateException_message = &sInvalidStateException_message
-
-var _Iso2CountryCode = &s_Iso2CountryCode
-
-var KMSAccessDeniedException = &sKMSAccessDeniedException
-var KMSAccessDeniedException_message = &sKMSAccessDeniedException_message
-
-var KMSDisabledException = &sKMSDisabledException
-var KMSDisabledException_message = &sKMSDisabledException_message
-
-var KMSInvalidStateException = &sKMSInvalidStateException
-var KMSInvalidStateException_message = &sKMSInvalidStateException_message
-
-var KMSNotFoundException = &sKMSNotFoundException
-var KMSNotFoundException_message = &sKMSNotFoundException_message
-
-var KMSOptInRequired = &sKMSOptInRequired
-var KMSOptInRequired_message = &sKMSOptInRequired_message
-
-var KMSThrottlingException = &sKMSThrottlingException
-var KMSThrottlingException_message = &sKMSThrottlingException_message
-
-var _label = &s_label
-
-var LanguageCodeString = &sLanguageCodeString
-var LanguageCodeString_en_US = &sLanguageCodeString_en_US
-var LanguageCodeString_en_GB = &sLanguageCodeString_en_GB
-var LanguageCodeString_es_419 = &sLanguageCodeString_es_419
-var LanguageCodeString_es_ES = &sLanguageCodeString_es_ES
-var LanguageCodeString_de_DE = &sLanguageCodeString_de_DE
-var LanguageCodeString_fr_CA = &sLanguageCodeString_fr_CA
-var LanguageCodeString_fr_FR = &sLanguageCodeString_fr_FR
-var LanguageCodeString_it_IT = &sLanguageCodeString_it_IT
-var LanguageCodeString_jp_JP = &sLanguageCodeString_jp_JP
-var LanguageCodeString_pt_BR = &sLanguageCodeString_pt_BR
-var LanguageCodeString_kr_KR = &sLanguageCodeString_kr_KR
-var LanguageCodeString_zh_CN = &sLanguageCodeString_zh_CN
-var LanguageCodeString_zh_TW = &sLanguageCodeString_zh_TW
-
-var _ListOfEndpoints = &s_ListOfEndpoints
-var _ListOfEndpoints_member = &s_ListOfEndpoints_member
-
-var _ListOfPlatformApplications = &s_ListOfPlatformApplications
-var _ListOfPlatformApplications_member = &s_ListOfPlatformApplications_member
-
-var _ListString = &s_ListString
-var _ListString_member = &s_ListString_member
-
-var _MapStringToString = &s_MapStringToString
-var _MapStringToString_key = &s_MapStringToString_key
-var _MapStringToString_value = &s_MapStringToString_value
-
-var _MaxItems = &s_MaxItems
-
-var _MaxItemsListOriginationNumbers = &s_MaxItemsListOriginationNumbers
-
-var _message = &s_message
-
-var _MessageAttributeMap = &s_MessageAttributeMap
-var _MessageAttributeMap_key = &s_MessageAttributeMap_key
-var _MessageAttributeMap_value = &s_MessageAttributeMap_value
-
-var MessageAttributeValue = &sMessageAttributeValue
-var MessageAttributeValue_DataType = &sMessageAttributeValue_DataType
-var MessageAttributeValue_StringValue = &sMessageAttributeValue_StringValue
-var MessageAttributeValue_BinaryValue = &sMessageAttributeValue_BinaryValue
-
-var _messageId = &s_messageId
-
-var _messageStructure = &s_messageStructure
-
-var _nextToken = &s_nextToken
-
-var NotFoundException = &sNotFoundException
-var NotFoundException_message = &sNotFoundException_message
-
-var NumberCapability = &sNumberCapability
-var NumberCapability_SMS = &sNumberCapability_SMS
-var NumberCapability_MMS = &sNumberCapability_MMS
-var NumberCapability_VOICE = &sNumberCapability_VOICE
-
-var _NumberCapabilityList = &s_NumberCapabilityList
-var _NumberCapabilityList_member = &s_NumberCapabilityList_member
-
-var OptedOutException = &sOptedOutException
-var OptedOutException_message = &sOptedOutException_message
-
-var _OTPCode = &s_OTPCode
-
-var _PhoneNumber = &s_PhoneNumber
-
-var PhoneNumberInformation = &sPhoneNumberInformation
-var PhoneNumberInformation_CreatedAt = &sPhoneNumberInformation_CreatedAt
-var PhoneNumberInformation_PhoneNumber = &sPhoneNumberInformation_PhoneNumber
-var PhoneNumberInformation_Status = &sPhoneNumberInformation_Status
-var PhoneNumberInformation_Iso2CountryCode = &sPhoneNumberInformation_Iso2CountryCode
-var PhoneNumberInformation_RouteType = &sPhoneNumberInformation_RouteType
-var PhoneNumberInformation_NumberCapabilities = &sPhoneNumberInformation_NumberCapabilities
-
-var _PhoneNumberInformationList = &s_PhoneNumberInformationList
-var _PhoneNumberInformationList_member = &s_PhoneNumberInformationList_member
-
-var _PhoneNumberList = &s_PhoneNumberList
-var _PhoneNumberList_member = &s_PhoneNumberList_member
-
-var _PhoneNumberString = &s_PhoneNumberString
-
-var PlatformApplication = &sPlatformApplication
-var PlatformApplication_PlatformApplicationArn = &sPlatformApplication_PlatformApplicationArn
-var PlatformApplication_Attributes = &sPlatformApplication_Attributes
-
-var PlatformApplicationDisabledException = &sPlatformApplicationDisabledException
-var PlatformApplicationDisabledException_message = &sPlatformApplicationDisabledException_message
-
-var _protocol = &s_protocol
-
-var PublishBatchRequestEntry = &sPublishBatchRequestEntry
-var PublishBatchRequestEntry_Id = &sPublishBatchRequestEntry_Id
-var PublishBatchRequestEntry_Message = &sPublishBatchRequestEntry_Message
-var PublishBatchRequestEntry_Subject = &sPublishBatchRequestEntry_Subject
-var PublishBatchRequestEntry_MessageStructure = &sPublishBatchRequestEntry_MessageStructure
-var PublishBatchRequestEntry_MessageAttributes = &sPublishBatchRequestEntry_MessageAttributes
-var PublishBatchRequestEntry_MessageDeduplicationId = &sPublishBatchRequestEntry_MessageDeduplicationId
-var PublishBatchRequestEntry_MessageGroupId = &sPublishBatchRequestEntry_MessageGroupId
-
-var _PublishBatchRequestEntryList = &s_PublishBatchRequestEntryList
-var _PublishBatchRequestEntryList_member = &s_PublishBatchRequestEntryList_member
-
-var PublishBatchResultEntry = &sPublishBatchResultEntry
-var PublishBatchResultEntry_Id = &sPublishBatchResultEntry_Id
-var PublishBatchResultEntry_MessageId = &sPublishBatchResultEntry_MessageId
-var PublishBatchResultEntry_SequenceNumber = &sPublishBatchResultEntry_SequenceNumber
-
-var _PublishBatchResultEntryList = &s_PublishBatchResultEntryList
-var _PublishBatchResultEntryList_member = &s_PublishBatchResultEntryList_member
-
-var ReplayLimitExceededException = &sReplayLimitExceededException
-var ReplayLimitExceededException_message = &sReplayLimitExceededException_message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var RouteType = &sRouteType
-var RouteType_Transactional = &sRouteType_Transactional
-var RouteType_Promotional = &sRouteType_Promotional
-var RouteType_Premium = &sRouteType_Premium
-
-var SMSSandboxPhoneNumber = &sSMSSandboxPhoneNumber
-var SMSSandboxPhoneNumber_PhoneNumber = &sSMSSandboxPhoneNumber_PhoneNumber
-var SMSSandboxPhoneNumber_Status = &sSMSSandboxPhoneNumber_Status
-
-var _SMSSandboxPhoneNumberList = &s_SMSSandboxPhoneNumberList
-var _SMSSandboxPhoneNumberList_member = &s_SMSSandboxPhoneNumberList_member
-
-var SMSSandboxPhoneNumberVerificationStatus = &sSMSSandboxPhoneNumberVerificationStatus
-var SMSSandboxPhoneNumberVerificationStatus_Pending = &sSMSSandboxPhoneNumberVerificationStatus_Pending
-var SMSSandboxPhoneNumberVerificationStatus_Verified = &sSMSSandboxPhoneNumberVerificationStatus_Verified
-
-var StaleTagException = &sStaleTagException
-var StaleTagException_message = &sStaleTagException_message
-
-var _String = &s_String
-
-var _subject = &s_subject
-
-var Subscription = &sSubscription
-var Subscription_SubscriptionArn = &sSubscription_SubscriptionArn
-var Subscription_Owner = &sSubscription_Owner
-var Subscription_Protocol = &sSubscription_Protocol
-var Subscription_Endpoint = &sSubscription_Endpoint
-var Subscription_TopicArn = &sSubscription_TopicArn
-
-var _subscriptionARN = &s_subscriptionARN
-
-var _SubscriptionAttributesMap = &s_SubscriptionAttributesMap
-var _SubscriptionAttributesMap_key = &s_SubscriptionAttributesMap_key
-var _SubscriptionAttributesMap_value = &s_SubscriptionAttributesMap_value
-
-var SubscriptionLimitExceededException = &sSubscriptionLimitExceededException
-var SubscriptionLimitExceededException_message = &sSubscriptionLimitExceededException_message
-
-var _SubscriptionsList = &s_SubscriptionsList
-var _SubscriptionsList_member = &s_SubscriptionsList_member
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var TagLimitExceededException = &sTagLimitExceededException
-var TagLimitExceededException_message = &sTagLimitExceededException_message
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var TagPolicyException = &sTagPolicyException
-var TagPolicyException_message = &sTagPolicyException_message
-
-var _TagValue = &s_TagValue
-
-var ThrottledException = &sThrottledException
-var ThrottledException_message = &sThrottledException_message
-
-var _Timestamp = &s_Timestamp
-
-var _token = &s_token
-
-var TooManyEntriesInBatchRequestException = &sTooManyEntriesInBatchRequestException
-var TooManyEntriesInBatchRequestException_message = &sTooManyEntriesInBatchRequestException_message
-
-var Topic = &sTopic
-var Topic_TopicArn = &sTopic_TopicArn
-
-var _topicARN = &s_topicARN
-
-var _TopicAttributesMap = &s_TopicAttributesMap
-var _TopicAttributesMap_key = &s_TopicAttributesMap_key
-var _TopicAttributesMap_value = &s_TopicAttributesMap_value
-
-var TopicLimitExceededException = &sTopicLimitExceededException
-var TopicLimitExceededException_message = &sTopicLimitExceededException_message
-
-var _topicName = &s_topicName
-
-var _TopicsList = &s_TopicsList
-var _TopicsList_member = &s_TopicsList_member
-
-var UserErrorException = &sUserErrorException
-var UserErrorException_message = &sUserErrorException_message
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var VerificationException = &sVerificationException
-var VerificationException_Message = &sVerificationException_Message
-var VerificationException_Status = &sVerificationException_Status
-
-var AddPermissionInput = &sAddPermissionInput
-var AddPermissionInput_TopicArn = &sAddPermissionInput_TopicArn
-var AddPermissionInput_Label = &sAddPermissionInput_Label
-var AddPermissionInput_AWSAccountId = &sAddPermissionInput_AWSAccountId
-var AddPermissionInput_ActionName = &sAddPermissionInput_ActionName
-
-var CheckIfPhoneNumberIsOptedOutInput = &sCheckIfPhoneNumberIsOptedOutInput
-var CheckIfPhoneNumberIsOptedOutInput_phoneNumber = &sCheckIfPhoneNumberIsOptedOutInput_phoneNumber
-
-var CheckIfPhoneNumberIsOptedOutResponse = &sCheckIfPhoneNumberIsOptedOutResponse
-var CheckIfPhoneNumberIsOptedOutResponse_isOptedOut = &sCheckIfPhoneNumberIsOptedOutResponse_isOptedOut
-
-var ConfirmSubscriptionInput = &sConfirmSubscriptionInput
-var ConfirmSubscriptionInput_TopicArn = &sConfirmSubscriptionInput_TopicArn
-var ConfirmSubscriptionInput_Token = &sConfirmSubscriptionInput_Token
-var ConfirmSubscriptionInput_AuthenticateOnUnsubscribe = &sConfirmSubscriptionInput_AuthenticateOnUnsubscribe
-
-var ConfirmSubscriptionResponse = &sConfirmSubscriptionResponse
-var ConfirmSubscriptionResponse_SubscriptionArn = &sConfirmSubscriptionResponse_SubscriptionArn
-
-var CreatePlatformApplicationInput = &sCreatePlatformApplicationInput
-var CreatePlatformApplicationInput_Name = &sCreatePlatformApplicationInput_Name
-var CreatePlatformApplicationInput_Platform = &sCreatePlatformApplicationInput_Platform
-var CreatePlatformApplicationInput_Attributes = &sCreatePlatformApplicationInput_Attributes
-
-var CreatePlatformApplicationResponse = &sCreatePlatformApplicationResponse
-var CreatePlatformApplicationResponse_PlatformApplicationArn = &sCreatePlatformApplicationResponse_PlatformApplicationArn
-
-var CreatePlatformEndpointInput = &sCreatePlatformEndpointInput
-var CreatePlatformEndpointInput_PlatformApplicationArn = &sCreatePlatformEndpointInput_PlatformApplicationArn
-var CreatePlatformEndpointInput_Token = &sCreatePlatformEndpointInput_Token
-var CreatePlatformEndpointInput_CustomUserData = &sCreatePlatformEndpointInput_CustomUserData
-var CreatePlatformEndpointInput_Attributes = &sCreatePlatformEndpointInput_Attributes
-
-var CreateEndpointResponse = &sCreateEndpointResponse
-var CreateEndpointResponse_EndpointArn = &sCreateEndpointResponse_EndpointArn
-
-var CreateSMSSandboxPhoneNumberInput = &sCreateSMSSandboxPhoneNumberInput
-var CreateSMSSandboxPhoneNumberInput_PhoneNumber = &sCreateSMSSandboxPhoneNumberInput_PhoneNumber
-var CreateSMSSandboxPhoneNumberInput_LanguageCode = &sCreateSMSSandboxPhoneNumberInput_LanguageCode
-
-var CreateSMSSandboxPhoneNumberResult = &sCreateSMSSandboxPhoneNumberResult
-
-var CreateTopicInput = &sCreateTopicInput
-var CreateTopicInput_Name = &sCreateTopicInput_Name
-var CreateTopicInput_Attributes = &sCreateTopicInput_Attributes
-var CreateTopicInput_Tags = &sCreateTopicInput_Tags
-var CreateTopicInput_DataProtectionPolicy = &sCreateTopicInput_DataProtectionPolicy
-
-var CreateTopicResponse = &sCreateTopicResponse
-var CreateTopicResponse_TopicArn = &sCreateTopicResponse_TopicArn
-
-var DeleteEndpointInput = &sDeleteEndpointInput
-var DeleteEndpointInput_EndpointArn = &sDeleteEndpointInput_EndpointArn
-
-var DeletePlatformApplicationInput = &sDeletePlatformApplicationInput
-var DeletePlatformApplicationInput_PlatformApplicationArn = &sDeletePlatformApplicationInput_PlatformApplicationArn
-
-var DeleteSMSSandboxPhoneNumberInput = &sDeleteSMSSandboxPhoneNumberInput
-var DeleteSMSSandboxPhoneNumberInput_PhoneNumber = &sDeleteSMSSandboxPhoneNumberInput_PhoneNumber
-
-var DeleteSMSSandboxPhoneNumberResult = &sDeleteSMSSandboxPhoneNumberResult
-
-var DeleteTopicInput = &sDeleteTopicInput
-var DeleteTopicInput_TopicArn = &sDeleteTopicInput_TopicArn
-
-var GetDataProtectionPolicyInput = &sGetDataProtectionPolicyInput
-var GetDataProtectionPolicyInput_ResourceArn = &sGetDataProtectionPolicyInput_ResourceArn
-
-var GetDataProtectionPolicyResponse = &sGetDataProtectionPolicyResponse
-var GetDataProtectionPolicyResponse_DataProtectionPolicy = &sGetDataProtectionPolicyResponse_DataProtectionPolicy
-
-var GetEndpointAttributesInput = &sGetEndpointAttributesInput
-var GetEndpointAttributesInput_EndpointArn = &sGetEndpointAttributesInput_EndpointArn
-
-var GetEndpointAttributesResponse = &sGetEndpointAttributesResponse
-var GetEndpointAttributesResponse_Attributes = &sGetEndpointAttributesResponse_Attributes
-
-var GetPlatformApplicationAttributesInput = &sGetPlatformApplicationAttributesInput
-var GetPlatformApplicationAttributesInput_PlatformApplicationArn = &sGetPlatformApplicationAttributesInput_PlatformApplicationArn
-
-var GetPlatformApplicationAttributesResponse = &sGetPlatformApplicationAttributesResponse
-var GetPlatformApplicationAttributesResponse_Attributes = &sGetPlatformApplicationAttributesResponse_Attributes
-
-var GetSMSAttributesInput = &sGetSMSAttributesInput
-var GetSMSAttributesInput_attributes = &sGetSMSAttributesInput_attributes
-
-var GetSMSAttributesResponse = &sGetSMSAttributesResponse
-var GetSMSAttributesResponse_attributes = &sGetSMSAttributesResponse_attributes
-
-var GetSMSSandboxAccountStatusInput = &sGetSMSSandboxAccountStatusInput
-
-var GetSMSSandboxAccountStatusResult = &sGetSMSSandboxAccountStatusResult
-var GetSMSSandboxAccountStatusResult_IsInSandbox = &sGetSMSSandboxAccountStatusResult_IsInSandbox
-
-var GetSubscriptionAttributesInput = &sGetSubscriptionAttributesInput
-var GetSubscriptionAttributesInput_SubscriptionArn = &sGetSubscriptionAttributesInput_SubscriptionArn
-
-var GetSubscriptionAttributesResponse = &sGetSubscriptionAttributesResponse
-var GetSubscriptionAttributesResponse_Attributes = &sGetSubscriptionAttributesResponse_Attributes
-
-var GetTopicAttributesInput = &sGetTopicAttributesInput
-var GetTopicAttributesInput_TopicArn = &sGetTopicAttributesInput_TopicArn
-
-var GetTopicAttributesResponse = &sGetTopicAttributesResponse
-var GetTopicAttributesResponse_Attributes = &sGetTopicAttributesResponse_Attributes
-
-var ListEndpointsByPlatformApplicationInput = &sListEndpointsByPlatformApplicationInput
-var ListEndpointsByPlatformApplicationInput_PlatformApplicationArn = &sListEndpointsByPlatformApplicationInput_PlatformApplicationArn
-var ListEndpointsByPlatformApplicationInput_NextToken = &sListEndpointsByPlatformApplicationInput_NextToken
-
-var ListEndpointsByPlatformApplicationResponse = &sListEndpointsByPlatformApplicationResponse
-var ListEndpointsByPlatformApplicationResponse_Endpoints = &sListEndpointsByPlatformApplicationResponse_Endpoints
-var ListEndpointsByPlatformApplicationResponse_NextToken = &sListEndpointsByPlatformApplicationResponse_NextToken
-
-var ListOriginationNumbersRequest = &sListOriginationNumbersRequest
-var ListOriginationNumbersRequest_NextToken = &sListOriginationNumbersRequest_NextToken
-var ListOriginationNumbersRequest_MaxResults = &sListOriginationNumbersRequest_MaxResults
-
-var ListOriginationNumbersResult = &sListOriginationNumbersResult
-var ListOriginationNumbersResult_NextToken = &sListOriginationNumbersResult_NextToken
-var ListOriginationNumbersResult_PhoneNumbers = &sListOriginationNumbersResult_PhoneNumbers
-
-var ListPhoneNumbersOptedOutInput = &sListPhoneNumbersOptedOutInput
-var ListPhoneNumbersOptedOutInput_nextToken = &sListPhoneNumbersOptedOutInput_nextToken
-
-var ListPhoneNumbersOptedOutResponse = &sListPhoneNumbersOptedOutResponse
-var ListPhoneNumbersOptedOutResponse_phoneNumbers = &sListPhoneNumbersOptedOutResponse_phoneNumbers
-var ListPhoneNumbersOptedOutResponse_nextToken = &sListPhoneNumbersOptedOutResponse_nextToken
-
-var ListPlatformApplicationsInput = &sListPlatformApplicationsInput
-var ListPlatformApplicationsInput_NextToken = &sListPlatformApplicationsInput_NextToken
-
-var ListPlatformApplicationsResponse = &sListPlatformApplicationsResponse
-var ListPlatformApplicationsResponse_PlatformApplications = &sListPlatformApplicationsResponse_PlatformApplications
-var ListPlatformApplicationsResponse_NextToken = &sListPlatformApplicationsResponse_NextToken
-
-var ListSMSSandboxPhoneNumbersInput = &sListSMSSandboxPhoneNumbersInput
-var ListSMSSandboxPhoneNumbersInput_NextToken = &sListSMSSandboxPhoneNumbersInput_NextToken
-var ListSMSSandboxPhoneNumbersInput_MaxResults = &sListSMSSandboxPhoneNumbersInput_MaxResults
-
-var ListSMSSandboxPhoneNumbersResult = &sListSMSSandboxPhoneNumbersResult
-var ListSMSSandboxPhoneNumbersResult_PhoneNumbers = &sListSMSSandboxPhoneNumbersResult_PhoneNumbers
-var ListSMSSandboxPhoneNumbersResult_NextToken = &sListSMSSandboxPhoneNumbersResult_NextToken
-
-var ListSubscriptionsByTopicInput = &sListSubscriptionsByTopicInput
-var ListSubscriptionsByTopicInput_TopicArn = &sListSubscriptionsByTopicInput_TopicArn
-var ListSubscriptionsByTopicInput_NextToken = &sListSubscriptionsByTopicInput_NextToken
-
-var ListSubscriptionsByTopicResponse = &sListSubscriptionsByTopicResponse
-var ListSubscriptionsByTopicResponse_Subscriptions = &sListSubscriptionsByTopicResponse_Subscriptions
-var ListSubscriptionsByTopicResponse_NextToken = &sListSubscriptionsByTopicResponse_NextToken
-
-var ListSubscriptionsInput = &sListSubscriptionsInput
-var ListSubscriptionsInput_NextToken = &sListSubscriptionsInput_NextToken
-
-var ListSubscriptionsResponse = &sListSubscriptionsResponse
-var ListSubscriptionsResponse_Subscriptions = &sListSubscriptionsResponse_Subscriptions
-var ListSubscriptionsResponse_NextToken = &sListSubscriptionsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var ListTopicsInput = &sListTopicsInput
-var ListTopicsInput_NextToken = &sListTopicsInput_NextToken
-
-var ListTopicsResponse = &sListTopicsResponse
-var ListTopicsResponse_Topics = &sListTopicsResponse_Topics
-var ListTopicsResponse_NextToken = &sListTopicsResponse_NextToken
-
-var OptInPhoneNumberInput = &sOptInPhoneNumberInput
-var OptInPhoneNumberInput_phoneNumber = &sOptInPhoneNumberInput_phoneNumber
-
-var OptInPhoneNumberResponse = &sOptInPhoneNumberResponse
-
-var PublishBatchInput = &sPublishBatchInput
-var PublishBatchInput_TopicArn = &sPublishBatchInput_TopicArn
-var PublishBatchInput_PublishBatchRequestEntries = &sPublishBatchInput_PublishBatchRequestEntries
-
-var PublishBatchResponse = &sPublishBatchResponse
-var PublishBatchResponse_Successful = &sPublishBatchResponse_Successful
-var PublishBatchResponse_Failed = &sPublishBatchResponse_Failed
-
-var PublishInput = &sPublishInput
-var PublishInput_TopicArn = &sPublishInput_TopicArn
-var PublishInput_TargetArn = &sPublishInput_TargetArn
-var PublishInput_PhoneNumber = &sPublishInput_PhoneNumber
-var PublishInput_Message = &sPublishInput_Message
-var PublishInput_Subject = &sPublishInput_Subject
-var PublishInput_MessageStructure = &sPublishInput_MessageStructure
-var PublishInput_MessageAttributes = &sPublishInput_MessageAttributes
-var PublishInput_MessageDeduplicationId = &sPublishInput_MessageDeduplicationId
-var PublishInput_MessageGroupId = &sPublishInput_MessageGroupId
-
-var PublishResponse = &sPublishResponse
-var PublishResponse_MessageId = &sPublishResponse_MessageId
-var PublishResponse_SequenceNumber = &sPublishResponse_SequenceNumber
-
-var PutDataProtectionPolicyInput = &sPutDataProtectionPolicyInput
-var PutDataProtectionPolicyInput_ResourceArn = &sPutDataProtectionPolicyInput_ResourceArn
-var PutDataProtectionPolicyInput_DataProtectionPolicy = &sPutDataProtectionPolicyInput_DataProtectionPolicy
-
-var RemovePermissionInput = &sRemovePermissionInput
-var RemovePermissionInput_TopicArn = &sRemovePermissionInput_TopicArn
-var RemovePermissionInput_Label = &sRemovePermissionInput_Label
-
-var SetEndpointAttributesInput = &sSetEndpointAttributesInput
-var SetEndpointAttributesInput_EndpointArn = &sSetEndpointAttributesInput_EndpointArn
-var SetEndpointAttributesInput_Attributes = &sSetEndpointAttributesInput_Attributes
-
-var SetPlatformApplicationAttributesInput = &sSetPlatformApplicationAttributesInput
-var SetPlatformApplicationAttributesInput_PlatformApplicationArn = &sSetPlatformApplicationAttributesInput_PlatformApplicationArn
-var SetPlatformApplicationAttributesInput_Attributes = &sSetPlatformApplicationAttributesInput_Attributes
-
-var SetSMSAttributesInput = &sSetSMSAttributesInput
-var SetSMSAttributesInput_attributes = &sSetSMSAttributesInput_attributes
-
-var SetSMSAttributesResponse = &sSetSMSAttributesResponse
-
-var SetSubscriptionAttributesInput = &sSetSubscriptionAttributesInput
-var SetSubscriptionAttributesInput_SubscriptionArn = &sSetSubscriptionAttributesInput_SubscriptionArn
-var SetSubscriptionAttributesInput_AttributeName = &sSetSubscriptionAttributesInput_AttributeName
-var SetSubscriptionAttributesInput_AttributeValue = &sSetSubscriptionAttributesInput_AttributeValue
-
-var SetTopicAttributesInput = &sSetTopicAttributesInput
-var SetTopicAttributesInput_TopicArn = &sSetTopicAttributesInput_TopicArn
-var SetTopicAttributesInput_AttributeName = &sSetTopicAttributesInput_AttributeName
-var SetTopicAttributesInput_AttributeValue = &sSetTopicAttributesInput_AttributeValue
-
-var SubscribeInput = &sSubscribeInput
-var SubscribeInput_TopicArn = &sSubscribeInput_TopicArn
-var SubscribeInput_Protocol = &sSubscribeInput_Protocol
-var SubscribeInput_Endpoint = &sSubscribeInput_Endpoint
-var SubscribeInput_Attributes = &sSubscribeInput_Attributes
-var SubscribeInput_ReturnSubscriptionArn = &sSubscribeInput_ReturnSubscriptionArn
-
-var SubscribeResponse = &sSubscribeResponse
-var SubscribeResponse_SubscriptionArn = &sSubscribeResponse_SubscriptionArn
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UnsubscribeInput = &sUnsubscribeInput
-var UnsubscribeInput_SubscriptionArn = &sUnsubscribeInput_SubscriptionArn
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var VerifySMSSandboxPhoneNumberInput = &sVerifySMSSandboxPhoneNumberInput
-var VerifySMSSandboxPhoneNumberInput_PhoneNumber = &sVerifySMSSandboxPhoneNumberInput_PhoneNumber
-var VerifySMSSandboxPhoneNumberInput_OneTimePassword = &sVerifySMSSandboxPhoneNumberInput_OneTimePassword
-
-var VerifySMSSandboxPhoneNumberResult = &sVerifySMSSandboxPhoneNumberResult
-
-var AmazonSimpleNotificationService = &smithy.ServiceSchema{Schema: &s_AmazonSimpleNotificationService, Version: "2010-03-31"}
+var sbvrj = s(&ibvrj, nil, nil, kO, &ebvrj)
+var sMBj4 = s(&iMBj4, nil, nil, kO, &eMBj4)
+var sGLr6 = s(&iGLr6, nil, nil, kO, &eGLr6)
+var s4TjL = s(&i4TjL, nil, nil, kO, &e4TjL)
+var sz2S9 = s(&iz2S9, nil, nil, kO, &ez2S9)
+var sutkR = s(&iutkR, nil, nil, kO, &eutkR)
+var s23nv = s(&i23nv, nil, nil, kO, &e23nv)
+var soTLZ = s(&ioTLZ, nil, nil, kO, &eoTLZ)
+var s4G7W = s(&i4G7W, nil, nil, kO, &e4G7W)
+var s6JAK = s(&i6JAK, nil, nil, kO, &e6JAK)
+var sdZxD = s(&idZxD, nil, nil, kO, &edZxD)
+var smTqU = s(&imTqU, nil, nil, kO, &emTqU)
+var s6LHl = s(&i6LHl, nil, nil, kO, &e6LHl)
+var soGEt = s(&ioGEt, nil, nil, kO, &eoGEt)
+var sRZiV = s(&iRZiV, nil, nil, kO, &eRZiV)
+var scYLU = s(&icYLU, nil, nil, kO, &ecYLU)
+var sC2Vw = s(&iC2Vw, nil, nil, kO, &eC2Vw)
+var svLS5 = s(&ivLS5, nil, nil, kO, &evLS5)
+var sC3Y6 = s(&iC3Y6, nil, nil, kO, &eC3Y6)
+var sNawU = s(&iNawU, nil, nil, kO, &eNawU)
+var sgSO0 = s(&igSO0, nil, nil, kO, &egSO0)
+var sZ3e7 = s(&iZ3e7, nil, nil, kO, &eZ3e7)
+var s49tB = s(&i49tB, nil, nil, kO, &e49tB)
+var sY03y = s(&iY03y, nil, nil, kO, &eY03y)
+var sru7L = s(&iru7L, nil, nil, kO, &eru7L)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sUabI = s(&iUabI, nil, nil, kO, &eUabI)
+var seoEz = s(&ieoEz, nil, nil, kO, &eeoEz)
+var swEVf = s(&iwEVf, nil, nil, kO, &ewEVf)
+var sjoBh = s(&ijoBh, nil, nil, kO, &ejoBh)
+var sG86q = s(&iG86q, nil, nil, kO, &eG86q)
+var sVMAz = s(&iVMAz, nil, nil, kO, &eVMAz)
+var sfnjr = s(&ifnjr, nil, nil, kO, &efnjr)
+var s0Sln = s(&i0Sln, nil, nil, kO, &e0Sln)
+var s2Ls2 = s(&i2Ls2, nil, nil, kO, &e2Ls2)
+var sIyrf = s(&iIyrf, nil, nil, kO, &eIyrf)
+var s8s1k = s(&i8s1k, nil, nil, kO, &e8s1k)
+var sMXUv = s(&iMXUv, nil, nil, kO, &eMXUv)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var soCxv = s(&ioCxv, nil, nil, kO, &eoCxv)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s9yVF = s(&i9yVF, nil, nil, kO, &e9yVF)
+var stTCW = s(&itTCW, nil, &t1, kV, &etTCW)
+var sLWt9 = s(&iLWt9, nil, nil, ks, &eLWt9)
+var sHOm4 = s(&iHOm4, nil, nil, ks, &eHOm4)
+var sm9Ez = s(&im9Ez, &mm9Ez, nil, kL, &em9Ez)
+var shDMX = f("member", &iHOm4, nil, nil, ks, &ehDMX)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var si7RE = s(&ii7RE, nil, nil, ks, &ei7RE)
+var soIjJ = s(&ioIjJ, nil, nil, ks, &eoIjJ)
+var sHGDa = s(&iHGDa, nil, nil, ks, &eHGDa)
+var sJplp = s(&iJplp, &mJplp, &t2, kT, &eJplp)
+var sVtAG = f("message", &iLdlk, nil, nil, ks, &eVtAG)
+var s0NZE = s(&i0NZE, &m0NZE, &t3, kT, &e0NZE)
+var scrCv = f("message", &iLdlk, nil, nil, ks, &ecrCv)
+var sZSFI = s(&iZSFI, &mZSFI, &t4, kT, &eZSFI)
+var s28yC = f("message", &iLdlk, nil, nil, ks, &e28yC)
+var sHMYB = s(&iHMYB, &mHMYB, nil, kT, &eHMYB)
+var sR0sK = f("Id", &iLdlk, nil, nil, ks, &eR0sK)
+var sf92J = f("Code", &iLdlk, nil, nil, ks, &ef92J)
+var sHrpp = f("Message", &iLdlk, nil, nil, ks, &eHrpp)
+var sM4Yd = f("SenderFault", &ir1Gn, nil, nil, kz, &eM4Yd)
+var s0JPV = s(&i0JPV, &m0JPV, nil, kL, &e0JPV)
+var sLlcH = f("member", &iHMYB, &mHMYB, nil, kT, &eLlcH)
+var sm6Ad = s(&im6Ad, nil, nil, kb, &em6Ad)
+var sr1Gn = s(&ir1Gn, nil, nil, kz, &er1Gn)
+var sL6Ua = s(&iL6Ua, &mL6Ua, &t5, kT, &eL6Ua)
+var sJGZq = f("message", &iLdlk, nil, nil, ks, &eJGZq)
+var sKwFw = s(&iKwFw, nil, nil, ks, &eKwFw)
+var swSwj = s(&iwSwj, &mwSwj, nil, kL, &ewSwj)
+var scXqj = f("member", &iKwFw, nil, nil, ks, &ecXqj)
+var sGLyG = s(&iGLyG, &mGLyG, &t6, kT, &eGLyG)
+var sj7uC = f("message", &iLdlk, nil, nil, ks, &ej7uC)
+var si5Yq = s(&ii5Yq, &mi5Yq, nil, kT, &ei5Yq)
+var sAp0b = f("EndpointArn", &iLdlk, nil, nil, ks, &eAp0b)
+var sFSKi = f("Attributes", &ifURp, &mfURp, nil, kM, &eFSKi)
+var szsH7 = s(&izsH7, nil, nil, ks, &ezsH7)
+var sBZlZ = s(&iBZlZ, &mBZlZ, &t7, kT, &eBZlZ)
+var siLDj = f("message", &iLdlk, nil, nil, ks, &eiLDj)
+var s2Oyb = s(&i2Oyb, &m2Oyb, &t8, kT, &e2Oyb)
+var sReGP = f("message", &iLdlk, nil, nil, ks, &eReGP)
+var sTIPd = s(&iTIPd, &mTIPd, &t9, kT, &eTIPd)
+var sDNYb = f("message", &iLdlk, nil, nil, ks, &eDNYb)
+var s7i3L = s(&i7i3L, &m7i3L, &t10, kT, &e7i3L)
+var svj0Z = f("message", &iLdlk, nil, nil, ks, &evj0Z)
+var sYGNY = s(&iYGNY, &mYGNY, &t11, kT, &eYGNY)
+var s0pch = f("message", &iLdlk, nil, nil, ks, &e0pch)
+var sKsSt = s(&iKsSt, &mKsSt, &t12, kT, &eKsSt)
+var sbwJ7 = f("message", &iLdlk, nil, nil, ks, &ebwJ7)
+var sRVnq = s(&iRVnq, &mRVnq, &t13, kT, &eRVnq)
+var sWO05 = f("message", &iLdlk, nil, nil, ks, &eWO05)
+var skhQe = s(&ikhQe, &mkhQe, &t14, kT, &ekhQe)
+var sFZ8G = f("message", &iLdlk, nil, nil, ks, &eFZ8G)
+var sl7DS = s(&il7DS, nil, nil, ks, &el7DS)
+var sOdpU = s(&iOdpU, &mOdpU, &t15, kT, &eOdpU)
+var scQRR = f("message", &iLdlk, nil, nil, ks, &ecQRR)
+var ssyIN = s(&isyIN, &msyIN, &t16, kT, &esyIN)
+var sDIQn = f("message", &iLdlk, nil, nil, ks, &eDIQn)
+var sYKTU = s(&iYKTU, &mYKTU, &t17, kT, &eYKTU)
+var sK8Fn = f("message", &iLdlk, nil, nil, ks, &eK8Fn)
+var sV9Km = s(&iV9Km, &mV9Km, &t18, kT, &eV9Km)
+var sXbUc = f("message", &iLdlk, nil, nil, ks, &eXbUc)
+var sGa1M = s(&iGa1M, &mGa1M, &t19, kT, &eGa1M)
+var sYX0v = f("message", &iLdlk, nil, nil, ks, &eYX0v)
+var sFkkh = s(&iFkkh, &mFkkh, &t20, kT, &eFkkh)
+var sr6XE = f("message", &iLdlk, nil, nil, ks, &er6XE)
+var sdX3q = s(&idX3q, nil, nil, ks, &edX3q)
+var s0dZY = s(&i0dZY, &m0dZY, nil, ke, &e0dZY)
+var sZ6aK = f("en_US", &pUnit, nil, nil, kT, &eZ6aK)
+var sQbnX = f("en_GB", &pUnit, nil, nil, kT, &eQbnX)
+var sLiqV = f("es_419", &pUnit, nil, nil, kT, &eLiqV)
+var sKItJ = f("es_ES", &pUnit, nil, nil, kT, &eKItJ)
+var sZrUH = f("de_DE", &pUnit, nil, nil, kT, &eZrUH)
+var spkWK = f("fr_CA", &pUnit, nil, nil, kT, &epkWK)
+var sBXvJ = f("fr_FR", &pUnit, nil, nil, kT, &eBXvJ)
+var sy7UC = f("it_IT", &pUnit, nil, nil, kT, &ey7UC)
+var sbc5Q = f("jp_JP", &pUnit, nil, nil, kT, &ebc5Q)
+var s24sj = f("pt_BR", &pUnit, nil, nil, kT, &e24sj)
+var sp7aj = f("kr_KR", &pUnit, nil, nil, kT, &ep7aj)
+var sJwTx = f("zh_CN", &pUnit, nil, nil, kT, &eJwTx)
+var sUHyC = f("zh_TW", &pUnit, nil, nil, kT, &eUHyC)
+var sGmgM = s(&iGmgM, &mGmgM, nil, kL, &eGmgM)
+var s0oNT = f("member", &ii5Yq, &mi5Yq, nil, kT, &e0oNT)
+var sjqhM = s(&ijqhM, &mjqhM, nil, kL, &ejqhM)
+var sOnts = f("member", &itimq, &mtimq, nil, kT, &eOnts)
+var s0req = s(&i0req, &m0req, nil, kL, &e0req)
+var sZ0wK = f("member", &iLdlk, nil, nil, ks, &eZ0wK)
+var sfURp = s(&ifURp, &mfURp, nil, kM, &efURp)
+var s2MvR = f("key", &iLdlk, nil, nil, ks, &e2MvR)
+var sH54w = f("value", &iLdlk, nil, nil, ks, &eH54w)
+var sW6iw = s(&iW6iw, nil, nil, ki, &eW6iw)
+var suMSe = s(&iuMSe, nil, nil, ki, &euMSe)
+var sbNMa = s(&ibNMa, nil, nil, ks, &ebNMa)
+var sN5pn = s(&iN5pn, &mN5pn, nil, kM, &eN5pn)
+var sUvTj = f("key", &iLdlk, nil, &t21, ks, &eUvTj)
+var szVml = f("value", &idk9r, &mdk9r, &t22, kT, &ezVml)
+var sdk9r = s(&idk9r, &mdk9r, nil, kT, &edk9r)
+var sm2SJ = f("DataType", &iLdlk, nil, nil, ks, &em2SJ)
+var sA4M3 = f("StringValue", &iLdlk, nil, nil, ks, &eA4M3)
+var s9q3N = f("BinaryValue", &im6Ad, nil, nil, kb, &e9q3N)
+var s6AkJ = s(&i6AkJ, nil, nil, ks, &e6AkJ)
+var s1aZi = s(&i1aZi, nil, nil, ks, &e1aZi)
+var s0qW6 = s(&i0qW6, nil, nil, ks, &e0qW6)
+var soXX2 = s(&ioXX2, &moXX2, &t23, kT, &eoXX2)
+var sQXVR = f("message", &iLdlk, nil, nil, ks, &eQXVR)
+var sa485 = s(&ia485, &ma485, nil, ke, &ea485)
+var suiQz = f("SMS", &pUnit, nil, nil, kT, &euiQz)
+var stpIl = f("MMS", &pUnit, nil, nil, kT, &etpIl)
+var sauoe = f("VOICE", &pUnit, nil, nil, kT, &eauoe)
+var sYYaA = s(&iYYaA, &mYYaA, nil, kL, &eYYaA)
+var snmvo = f("member", &ia485, &ma485, nil, ke, &enmvo)
+var sHO0m = s(&iHO0m, &mHO0m, &t24, kT, &eHO0m)
+var s5COj = f("message", &iLdlk, nil, nil, ks, &e5COj)
+var sTU6f = s(&iTU6f, nil, nil, ks, &eTU6f)
+var sKrWq = s(&iKrWq, nil, &t25, ks, &eKrWq)
+var sOlZl = s(&iOlZl, &mOlZl, nil, kT, &eOlZl)
+var sl937 = f("CreatedAt", &inIVj, nil, nil, kt, &el937)
+var slC1K = f("PhoneNumber", &iKrWq, nil, &t26, ks, &elC1K)
+var sDOqD = f("Status", &iLdlk, nil, nil, ks, &eDOqD)
+var sxpSq = f("Iso2CountryCode", &il7DS, nil, nil, ks, &expSq)
+var srlII = f("RouteType", &ieVun, &meVun, nil, ke, &erlII)
+var sGNVy = f("NumberCapabilities", &iYYaA, &mYYaA, nil, kL, &eGNVy)
+var s6wdO = s(&i6wdO, &m6wdO, nil, kL, &e6wdO)
+var sftXu = f("member", &iOlZl, &mOlZl, nil, kT, &eftXu)
+var sM3BN = s(&iM3BN, &mM3BN, nil, kL, &eM3BN)
+var sQhkg = f("member", &iKrWq, nil, &t26, ks, &eQhkg)
+var sqhKa = s(&iqhKa, nil, &t25, ks, &eqhKa)
+var stimq = s(&itimq, &mtimq, nil, kT, &etimq)
+var sY9Cp = f("PlatformApplicationArn", &iLdlk, nil, nil, ks, &eY9Cp)
+var swLBk = f("Attributes", &ifURp, &mfURp, nil, kM, &ewLBk)
+var sKdSS = s(&iKdSS, &mKdSS, &t27, kT, &eKdSS)
+var stxVd = f("message", &iLdlk, nil, nil, ks, &etxVd)
+var sEUjS = s(&iEUjS, nil, nil, ks, &eEUjS)
+var sAfwy = s(&iAfwy, &mAfwy, nil, kT, &eAfwy)
+var sLR35 = f("Id", &iLdlk, nil, nil, ks, &eLR35)
+var sTYLh = f("Message", &ibNMa, nil, nil, ks, &eTYLh)
+var sc3d5 = f("Subject", &iDN1k, nil, nil, ks, &ec3d5)
+var sZfLX = f("MessageStructure", &i1aZi, nil, nil, ks, &eZfLX)
+var skl0C = f("MessageAttributes", &iN5pn, &mN5pn, nil, kM, &ekl0C)
+var srAnf = f("MessageDeduplicationId", &iLdlk, nil, nil, ks, &erAnf)
+var sU0Cu = f("MessageGroupId", &iLdlk, nil, nil, ks, &eU0Cu)
+var s9rZD = s(&i9rZD, &m9rZD, nil, kL, &e9rZD)
+var sIzWa = f("member", &iAfwy, &mAfwy, nil, kT, &eIzWa)
+var sEeFD = s(&iEeFD, &mEeFD, nil, kT, &eEeFD)
+var sNNSf = f("Id", &iLdlk, nil, nil, ks, &eNNSf)
+var sMMgL = f("MessageId", &i6AkJ, nil, nil, ks, &eMMgL)
+var s152Y = f("SequenceNumber", &iLdlk, nil, nil, ks, &e152Y)
+var sT7HV = s(&iT7HV, &mT7HV, nil, kL, &eT7HV)
+var sv2np = f("member", &iEeFD, &mEeFD, nil, kT, &ev2np)
+var sYLHe = s(&iYLHe, &mYLHe, &t28, kT, &eYLHe)
+var sXGxG = f("message", &iLdlk, nil, nil, ks, &eXGxG)
+var svunP = s(&ivunP, &mvunP, &t29, kT, &evunP)
+var szfzD = f("message", &iLdlk, nil, nil, ks, &ezfzD)
+var seVun = s(&ieVun, &meVun, nil, ke, &eeVun)
+var sc7qN = f("Transactional", &pUnit, nil, nil, kT, &ec7qN)
+var s4CL2 = f("Promotional", &pUnit, nil, nil, kT, &e4CL2)
+var sfmQX = f("Premium", &pUnit, nil, nil, kT, &efmQX)
+var s2G7V = s(&i2G7V, &m2G7V, nil, kT, &e2G7V)
+var sZiqd = f("PhoneNumber", &iqhKa, nil, &t26, ks, &eZiqd)
+var s3blL = f("Status", &iJ0gT, &mJ0gT, nil, ke, &e3blL)
+var sHJez = s(&iHJez, &mHJez, nil, kL, &eHJez)
+var sCwxO = f("member", &i2G7V, &m2G7V, nil, kT, &eCwxO)
+var sJ0gT = s(&iJ0gT, &mJ0gT, nil, ke, &eJ0gT)
+var srwFO = f("Pending", &pUnit, nil, nil, kT, &erwFO)
+var sPhBR = f("Verified", &pUnit, nil, nil, kT, &ePhBR)
+var sqsDQ = s(&iqsDQ, &mqsDQ, &t30, kT, &eqsDQ)
+var sLEiH = f("message", &iLdlk, nil, nil, ks, &eLEiH)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sDN1k = s(&iDN1k, nil, nil, ks, &eDN1k)
+var sBSvj = s(&iBSvj, &mBSvj, nil, kT, &eBSvj)
+var seo1O = f("SubscriptionArn", &iNAvx, nil, nil, ks, &eeo1O)
+var spdP6 = f("Owner", &iLWt9, nil, nil, ks, &epdP6)
+var sBl1O = f("Protocol", &iEUjS, nil, nil, ks, &eBl1O)
+var suvQT = f("Endpoint", &izsH7, nil, nil, ks, &euvQT)
+var sFIhG = f("TopicArn", &isXOR, nil, nil, ks, &eFIhG)
+var sNAvx = s(&iNAvx, nil, nil, ks, &eNAvx)
+var s5GcD = s(&i5GcD, &m5GcD, nil, kM, &e5GcD)
+var sgl0N = f("key", &ii7RE, nil, nil, ks, &egl0N)
+var szbYV = f("value", &ioIjJ, nil, nil, ks, &ezbYV)
+var stcZ6 = s(&itcZ6, &mtcZ6, &t31, kT, &etcZ6)
+var scig5 = f("message", &iLdlk, nil, nil, ks, &ecig5)
+var smL4p = s(&imL4p, &mmL4p, nil, kL, &emL4p)
+var sUHBw = f("member", &iBSvj, &mBSvj, nil, kT, &eUHBw)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var sb1kt = s(&ib1kt, &mb1kt, &t32, kT, &eb1kt)
+var shE7b = f("message", &iLdlk, nil, nil, ks, &ehE7b)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sbUWC = s(&ibUWC, &mbUWC, &t33, kT, &ebUWC)
+var shrqJ = f("message", &iLdlk, nil, nil, ks, &ehrqJ)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sjtTP = s(&ijtTP, &mjtTP, &t34, kT, &ejtTP)
+var skdb0 = f("message", &iLdlk, nil, nil, ks, &ekdb0)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var szwcI = s(&izwcI, nil, nil, ks, &ezwcI)
+var sZF6r = s(&iZF6r, &mZF6r, &t35, kT, &eZF6r)
+var swpID = f("message", &iLdlk, nil, nil, ks, &ewpID)
+var s7MZg = s(&i7MZg, &m7MZg, nil, kT, &e7MZg)
+var sF0tB = f("TopicArn", &isXOR, nil, nil, ks, &eF0tB)
+var ssXOR = s(&isXOR, nil, nil, ks, &esXOR)
+var s9x4C = s(&i9x4C, &m9x4C, nil, kM, &e9x4C)
+var s7gfW = f("key", &ii7RE, nil, nil, ks, &e7gfW)
+var scBZK = f("value", &ioIjJ, nil, nil, ks, &ecBZK)
+var syyXm = s(&iyyXm, &myyXm, &t36, kT, &eyyXm)
+var sR5na = f("message", &iLdlk, nil, nil, ks, &eR5na)
+var sGNZt = s(&iGNZt, nil, nil, ks, &eGNZt)
+var sXctG = s(&iXctG, &mXctG, nil, kL, &eXctG)
+var slcLB = f("member", &i7MZg, &m7MZg, nil, kT, &elcLB)
+var sX3Zw = s(&iX3Zw, &mX3Zw, &t37, kT, &eX3Zw)
+var s7dLR = f("message", &iLdlk, nil, nil, ks, &e7dLR)
+var sOfYK = s(&iOfYK, &mOfYK, &t38, kT, &eOfYK)
+var sd9Ix = f("Message", &iLdlk, nil, nil, ks, &ed9Ix)
+var sdJEP = s(&idJEP, &mdJEP, &t39, kT, &edJEP)
+var sehlS = f("Message", &iLdlk, nil, nil, ks, &eehlS)
+var sEOzc = f("Status", &iLdlk, nil, nil, ks, &eEOzc)
+var sVX89 = s(&iVX89, &mVX89, nil, kT, &eVX89)
+var svXnK = f("TopicArn", &isXOR, nil, nil, ks, &evXnK)
+var sxjb2 = f("Label", &idX3q, nil, nil, ks, &exjb2)
+var sDeB6 = f("AWSAccountId", &iwSwj, &mwSwj, nil, kL, &eDeB6)
+var sI3gF = f("ActionName", &im9Ez, &mm9Ez, nil, kL, &eI3gF)
+var smrXt = s(&imrXt, &mmrXt, nil, kT, &emrXt)
+var swRFi = f("phoneNumber", &iKrWq, nil, &t26, ks, &ewRFi)
+var svw7Y = s(&ivw7Y, &mvw7Y, nil, kT, &evw7Y)
+var sCkw5 = f("isOptedOut", &ir1Gn, nil, nil, kz, &eCkw5)
+var sjiri = s(&ijiri, &mjiri, nil, kT, &ejiri)
+var srxZ8 = f("TopicArn", &isXOR, nil, nil, ks, &erxZ8)
+var sUcHM = f("Token", &izwcI, nil, nil, ks, &eUcHM)
+var svKz5 = f("AuthenticateOnUnsubscribe", &iHGDa, nil, nil, ks, &evKz5)
+var slo99 = s(&ilo99, &mlo99, nil, kT, &elo99)
+var svp1M = f("SubscriptionArn", &iNAvx, nil, nil, ks, &evp1M)
+var s1ui4 = s(&i1ui4, &m1ui4, nil, kT, &e1ui4)
+var sHDzE = f("Name", &iLdlk, nil, nil, ks, &eHDzE)
+var s64Ky = f("Platform", &iLdlk, nil, nil, ks, &e64Ky)
+var sSi1g = f("Attributes", &ifURp, &mfURp, nil, kM, &eSi1g)
+var s5b9u = s(&i5b9u, &m5b9u, nil, kT, &e5b9u)
+var sYXyy = f("PlatformApplicationArn", &iLdlk, nil, nil, ks, &eYXyy)
+var skrqc = s(&ikrqc, &mkrqc, nil, kT, &ekrqc)
+var sYDlB = f("PlatformApplicationArn", &iLdlk, nil, nil, ks, &eYDlB)
+var sjSPN = f("Token", &iLdlk, nil, nil, ks, &ejSPN)
+var sz7gQ = f("CustomUserData", &iLdlk, nil, nil, ks, &ez7gQ)
+var s4U5B = f("Attributes", &ifURp, &mfURp, nil, kM, &e4U5B)
+var sKH0I = s(&iKH0I, &mKH0I, nil, kT, &eKH0I)
+var sbJXz = f("EndpointArn", &iLdlk, nil, nil, ks, &ebJXz)
+var sT8Di = s(&iT8Di, &mT8Di, nil, kT, &eT8Di)
+var sONPh = f("PhoneNumber", &iqhKa, nil, &t26, ks, &eONPh)
+var snRfk = f("LanguageCode", &i0dZY, &m0dZY, nil, ke, &enRfk)
+var sdTF7 = s(&idTF7, nil, nil, kT, &edTF7)
+var seR76 = s(&ieR76, &meR76, nil, kT, &eeR76)
+var sn4BH = f("Name", &iGNZt, nil, nil, ks, &en4BH)
+var sjhTs = f("Attributes", &i9x4C, &m9x4C, nil, kM, &ejhTs)
+var sErLV = f("Tags", &ivT8A, &mvT8A, nil, kL, &eErLV)
+var sL1wd = f("DataProtectionPolicy", &ioIjJ, nil, nil, ks, &eL1wd)
+var sNvUK = s(&iNvUK, &mNvUK, nil, kT, &eNvUK)
+var s7u63 = f("TopicArn", &isXOR, nil, nil, ks, &e7u63)
+var sPh8z = s(&iPh8z, &mPh8z, nil, kT, &ePh8z)
+var sIPHX = f("EndpointArn", &iLdlk, nil, nil, ks, &eIPHX)
+var szOxk = s(&izOxk, &mzOxk, nil, kT, &ezOxk)
+var sVRQ2 = f("PlatformApplicationArn", &iLdlk, nil, nil, ks, &eVRQ2)
+var sJtfd = s(&iJtfd, &mJtfd, nil, kT, &eJtfd)
+var smsV5 = f("PhoneNumber", &iqhKa, nil, &t26, ks, &emsV5)
+var sPnHm = s(&iPnHm, nil, nil, kT, &ePnHm)
+var s1ZFH = s(&i1ZFH, &m1ZFH, nil, kT, &e1ZFH)
+var szh3L = f("TopicArn", &isXOR, nil, nil, ks, &ezh3L)
+var sZouG = s(&iZouG, &mZouG, nil, kT, &eZouG)
+var ssReN = f("ResourceArn", &isXOR, nil, nil, ks, &esReN)
+var seean = s(&ieean, &meean, nil, kT, &eeean)
+var sDCKx = f("DataProtectionPolicy", &ioIjJ, nil, nil, ks, &eDCKx)
+var s6EYX = s(&i6EYX, &m6EYX, nil, kT, &e6EYX)
+var sbTDn = f("EndpointArn", &iLdlk, nil, nil, ks, &ebTDn)
+var ss4lh = s(&is4lh, &ms4lh, nil, kT, &es4lh)
+var sqxOQ = f("Attributes", &ifURp, &mfURp, nil, kM, &eqxOQ)
+var sByZp = s(&iByZp, &mByZp, nil, kT, &eByZp)
+var sPP9j = f("PlatformApplicationArn", &iLdlk, nil, nil, ks, &ePP9j)
+var sc1Ky = s(&ic1Ky, &mc1Ky, nil, kT, &ec1Ky)
+var sqeHM = f("Attributes", &ifURp, &mfURp, nil, kM, &eqeHM)
+var s4sFb = s(&i4sFb, &m4sFb, nil, kT, &e4sFb)
+var svGwD = f("attributes", &i0req, &m0req, nil, kL, &evGwD)
+var sFXyV = s(&iFXyV, &mFXyV, nil, kT, &eFXyV)
+var sobn4 = f("attributes", &ifURp, &mfURp, nil, kM, &eobn4)
+var soJGR = s(&ioJGR, nil, nil, kT, &eoJGR)
+var sofvG = s(&iofvG, &mofvG, nil, kT, &eofvG)
+var sg8OT = f("IsInSandbox", &ir1Gn, nil, nil, kz, &eg8OT)
+var sibwA = s(&iibwA, &mibwA, nil, kT, &eibwA)
+var sUQDd = f("SubscriptionArn", &iNAvx, nil, nil, ks, &eUQDd)
+var sj7mJ = s(&ij7mJ, &mj7mJ, nil, kT, &ej7mJ)
+var s3BUd = f("Attributes", &i5GcD, &m5GcD, nil, kM, &e3BUd)
+var sW1vh = s(&iW1vh, &mW1vh, nil, kT, &eW1vh)
+var s3v6p = f("TopicArn", &isXOR, nil, nil, ks, &e3v6p)
+var sdgrx = s(&idgrx, &mdgrx, nil, kT, &edgrx)
+var sXcAY = f("Attributes", &i9x4C, &m9x4C, nil, kM, &eXcAY)
+var sMV9f = s(&iMV9f, &mMV9f, nil, kT, &eMV9f)
+var sDkiR = f("PlatformApplicationArn", &iLdlk, nil, nil, ks, &eDkiR)
+var szzwZ = f("NextToken", &iLdlk, nil, nil, ks, &ezzwZ)
+var syBlm = s(&iyBlm, &myBlm, nil, kT, &eyBlm)
+var soqkG = f("Endpoints", &iGmgM, &mGmgM, nil, kL, &eoqkG)
+var sU0th = f("NextToken", &iLdlk, nil, nil, ks, &eU0th)
+var spGJp = s(&ipGJp, &mpGJp, nil, kT, &epGJp)
+var sXEdv = f("NextToken", &i0qW6, nil, nil, ks, &eXEdv)
+var sDWmh = f("MaxResults", &iuMSe, nil, nil, ki, &eDWmh)
+var sqmSt = s(&iqmSt, &mqmSt, nil, kT, &eqmSt)
+var ss8ff = f("NextToken", &i0qW6, nil, nil, ks, &es8ff)
+var sgFZO = f("PhoneNumbers", &i6wdO, &m6wdO, nil, kL, &egFZO)
+var sTBII = s(&iTBII, &mTBII, nil, kT, &eTBII)
+var sSt88 = f("nextToken", &iLdlk, nil, nil, ks, &eSt88)
+var sWpoW = s(&iWpoW, &mWpoW, nil, kT, &eWpoW)
+var sdBQE = f("phoneNumbers", &iM3BN, &mM3BN, nil, kL, &edBQE)
+var s4DM5 = f("nextToken", &iLdlk, nil, nil, ks, &e4DM5)
+var sWBp2 = s(&iWBp2, &mWBp2, nil, kT, &eWBp2)
+var slO5b = f("NextToken", &iLdlk, nil, nil, ks, &elO5b)
+var sTK7j = s(&iTK7j, &mTK7j, nil, kT, &eTK7j)
+var sW9yP = f("PlatformApplications", &ijqhM, &mjqhM, nil, kL, &eW9yP)
+var s2qCz = f("NextToken", &iLdlk, nil, nil, ks, &e2qCz)
+var sMPEi = s(&iMPEi, &mMPEi, nil, kT, &eMPEi)
+var stQ59 = f("NextToken", &i0qW6, nil, nil, ks, &etQ59)
+var s5I9R = f("MaxResults", &iW6iw, nil, nil, ki, &e5I9R)
+var s0ju2 = s(&i0ju2, &m0ju2, nil, kT, &e0ju2)
+var sWln8 = f("PhoneNumbers", &iHJez, &mHJez, nil, kL, &eWln8)
+var seUgk = f("NextToken", &iLdlk, nil, nil, ks, &eeUgk)
+var s96yJ = s(&i96yJ, &m96yJ, nil, kT, &e96yJ)
+var sBm4M = f("TopicArn", &isXOR, nil, nil, ks, &eBm4M)
+var s5Gk1 = f("NextToken", &i0qW6, nil, nil, ks, &e5Gk1)
+var slkMQ = s(&ilkMQ, &mlkMQ, nil, kT, &elkMQ)
+var sCQSQ = f("Subscriptions", &imL4p, &mmL4p, nil, kL, &eCQSQ)
+var sY5cE = f("NextToken", &i0qW6, nil, nil, ks, &eY5cE)
+var sUwPq = s(&iUwPq, &mUwPq, nil, kT, &eUwPq)
+var sL7oW = f("NextToken", &i0qW6, nil, nil, ks, &eL7oW)
+var sr3et = s(&ir3et, &mr3et, nil, kT, &er3et)
+var sEYEZ = f("Subscriptions", &imL4p, &mmL4p, nil, kL, &eEYEZ)
+var sX5Aw = f("NextToken", &i0qW6, nil, nil, ks, &eX5Aw)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &i5dau, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sZaqI = s(&iZaqI, &mZaqI, nil, kT, &eZaqI)
+var sIJ6i = f("NextToken", &i0qW6, nil, nil, ks, &eIJ6i)
+var sZu2W = s(&iZu2W, &mZu2W, nil, kT, &eZu2W)
+var sMcJS = f("Topics", &iXctG, &mXctG, nil, kL, &eMcJS)
+var syXSc = f("NextToken", &i0qW6, nil, nil, ks, &eyXSc)
+var saSEe = s(&iaSEe, &maSEe, nil, kT, &eaSEe)
+var soJQv = f("phoneNumber", &iKrWq, nil, &t26, ks, &eoJQv)
+var scTs4 = s(&icTs4, nil, nil, kT, &ecTs4)
+var s400D = s(&i400D, &m400D, nil, kT, &e400D)
+var sCaE4 = f("TopicArn", &isXOR, nil, nil, ks, &eCaE4)
+var shyXI = f("PublishBatchRequestEntries", &i9rZD, &m9rZD, nil, kL, &ehyXI)
+var sZazA = s(&iZazA, &mZazA, nil, kT, &eZazA)
+var sswco = f("Successful", &iT7HV, &mT7HV, nil, kL, &eswco)
+var sWTtQ = f("Failed", &i0JPV, &m0JPV, nil, kL, &eWTtQ)
+var sOzzv = s(&iOzzv, &mOzzv, nil, kT, &eOzzv)
+var sCzdO = f("TopicArn", &isXOR, nil, nil, ks, &eCzdO)
+var srSiT = f("TargetArn", &iLdlk, nil, nil, ks, &erSiT)
+var saEHy = f("PhoneNumber", &iKrWq, nil, &t26, ks, &eaEHy)
+var sm2kQ = f("Message", &ibNMa, nil, nil, ks, &em2kQ)
+var sA8XW = f("Subject", &iDN1k, nil, nil, ks, &eA8XW)
+var s3jwg = f("MessageStructure", &i1aZi, nil, nil, ks, &e3jwg)
+var sR6Wh = f("MessageAttributes", &iN5pn, &mN5pn, nil, kM, &eR6Wh)
+var sTZ19 = f("MessageDeduplicationId", &iLdlk, nil, nil, ks, &eTZ19)
+var sj3Xb = f("MessageGroupId", &iLdlk, nil, nil, ks, &ej3Xb)
+var s3aFr = s(&i3aFr, &m3aFr, nil, kT, &e3aFr)
+var sR9Co = f("MessageId", &i6AkJ, nil, nil, ks, &eR9Co)
+var sOA6A = f("SequenceNumber", &iLdlk, nil, nil, ks, &eOA6A)
+var s2rCS = s(&i2rCS, &m2rCS, nil, kT, &e2rCS)
+var s2kGx = f("ResourceArn", &isXOR, nil, nil, ks, &e2kGx)
+var s5NWN = f("DataProtectionPolicy", &ioIjJ, nil, nil, ks, &e5NWN)
+var sZ2ut = s(&iZ2ut, &mZ2ut, nil, kT, &eZ2ut)
+var sobvM = f("TopicArn", &isXOR, nil, nil, ks, &eobvM)
+var sULee = f("Label", &idX3q, nil, nil, ks, &eULee)
+var sPxWq = s(&iPxWq, &mPxWq, nil, kT, &ePxWq)
+var sK1f4 = f("EndpointArn", &iLdlk, nil, nil, ks, &eK1f4)
+var sXKQ4 = f("Attributes", &ifURp, &mfURp, nil, kM, &eXKQ4)
+var sdDF4 = s(&idDF4, &mdDF4, nil, kT, &edDF4)
+var sBZ6m = f("PlatformApplicationArn", &iLdlk, nil, nil, ks, &eBZ6m)
+var sJ1fo = f("Attributes", &ifURp, &mfURp, nil, kM, &eJ1fo)
+var sq8T4 = s(&iq8T4, &mq8T4, nil, kT, &eq8T4)
+var sVR0G = f("attributes", &ifURp, &mfURp, nil, kM, &eVR0G)
+var sDql4 = s(&iDql4, nil, nil, kT, &eDql4)
+var sb8Hq = s(&ib8Hq, &mb8Hq, nil, kT, &eb8Hq)
+var sa3pb = f("SubscriptionArn", &iNAvx, nil, nil, ks, &ea3pb)
+var shRV5 = f("AttributeName", &ii7RE, nil, nil, ks, &ehRV5)
+var sTi4w = f("AttributeValue", &ioIjJ, nil, nil, ks, &eTi4w)
+var sHFf3 = s(&iHFf3, &mHFf3, nil, kT, &eHFf3)
+var sipec = f("TopicArn", &isXOR, nil, nil, ks, &eipec)
+var sohbC = f("AttributeName", &ii7RE, nil, nil, ks, &eohbC)
+var sDTeK = f("AttributeValue", &ioIjJ, nil, nil, ks, &eDTeK)
+var sGBwU = s(&iGBwU, &mGBwU, nil, kT, &eGBwU)
+var shRlT = f("TopicArn", &isXOR, nil, nil, ks, &ehRlT)
+var sdCV4 = f("Protocol", &iEUjS, nil, nil, ks, &edCV4)
+var sF6tI = f("Endpoint", &izsH7, nil, nil, ks, &eF6tI)
+var s0Ucf = f("Attributes", &i5GcD, &m5GcD, nil, kM, &e0Ucf)
+var slvrq = f("ReturnSubscriptionArn", &ir1Gn, nil, nil, kz, &elvrq)
+var sAXnP = s(&iAXnP, &mAXnP, nil, kT, &eAXnP)
+var sYOZz = f("SubscriptionArn", &iNAvx, nil, nil, ks, &eYOZz)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &i5dau, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sb7YK = s(&ib7YK, &mb7YK, nil, kT, &eb7YK)
+var saXfe = f("SubscriptionArn", &iNAvx, nil, nil, ks, &eaXfe)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &i5dau, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sV4aF = s(&iV4aF, &mV4aF, nil, kT, &eV4aF)
+var sLKmB = f("PhoneNumber", &iqhKa, nil, &t26, ks, &eLKmB)
+var sNRPx = f("OneTimePassword", &iTU6f, nil, nil, ks, &eNRPx)
+var sUwFL = s(&iUwFL, nil, nil, kT, &eUwFL)
+
+var AddPermission = &sbvrj
+
+var CheckIfPhoneNumberIsOptedOut = &sMBj4
+
+var ConfirmSubscription = &sGLr6
+
+var CreatePlatformApplication = &s4TjL
+
+var CreatePlatformEndpoint = &sz2S9
+
+var CreateSMSSandboxPhoneNumber = &sutkR
+
+var CreateTopic = &s23nv
+
+var DeleteEndpoint = &soTLZ
+
+var DeletePlatformApplication = &s4G7W
+
+var DeleteSMSSandboxPhoneNumber = &s6JAK
+
+var DeleteTopic = &sdZxD
+
+var GetDataProtectionPolicy = &smTqU
+
+var GetEndpointAttributes = &s6LHl
+
+var GetPlatformApplicationAttributes = &soGEt
+
+var GetSMSAttributes = &sRZiV
+
+var GetSMSSandboxAccountStatus = &scYLU
+
+var GetSubscriptionAttributes = &sC2Vw
+
+var GetTopicAttributes = &svLS5
+
+var ListEndpointsByPlatformApplication = &sC3Y6
+
+var ListOriginationNumbers = &sNawU
+
+var ListPhoneNumbersOptedOut = &sgSO0
+
+var ListPlatformApplications = &sZ3e7
+
+var ListSMSSandboxPhoneNumbers = &s49tB
+
+var ListSubscriptions = &sY03y
+
+var ListSubscriptionsByTopic = &sru7L
+
+var ListTagsForResource = &sM9Sf
+
+var ListTopics = &sUabI
+
+var OptInPhoneNumber = &seoEz
+
+var Publish = &swEVf
+
+var PublishBatch = &sjoBh
+
+var PutDataProtectionPolicy = &sG86q
+
+var RemovePermission = &sVMAz
+
+var SetEndpointAttributes = &sfnjr
+
+var SetPlatformApplicationAttributes = &s0Sln
+
+var SetSMSAttributes = &s2Ls2
+
+var SetSubscriptionAttributes = &sIyrf
+
+var SetTopicAttributes = &s8s1k
+
+var Subscribe = &sMXUv
+
+var TagResource = &sTF9d
+
+var Unsubscribe = &soCxv
+
+var UntagResource = &sdZFM
+
+var VerifySMSSandboxPhoneNumber = &s9yVF
+
+var _AmazonSimpleNotificationService = &stTCW
+
+var _account = &sLWt9
+
+var _action = &sHOm4
+
+var _ActionsList = &sm9Ez
+var _ActionsList_member = &shDMX
+
+var _AmazonResourceName = &s5dau
+
+var _attributeName = &si7RE
+
+var _attributeValue = &soIjJ
+
+var _authenticateOnUnsubscribe = &sHGDa
+
+var AuthorizationErrorException = &sJplp
+var AuthorizationErrorException_message = &sVtAG
+
+var BatchEntryIdsNotDistinctException = &s0NZE
+var BatchEntryIdsNotDistinctException_message = &scrCv
+
+var BatchRequestTooLongException = &sZSFI
+var BatchRequestTooLongException_message = &s28yC
+
+var BatchResultErrorEntry = &sHMYB
+var BatchResultErrorEntry_Id = &sR0sK
+var BatchResultErrorEntry_Code = &sf92J
+var BatchResultErrorEntry_Message = &sHrpp
+var BatchResultErrorEntry_SenderFault = &sM4Yd
+
+var _BatchResultErrorEntryList = &s0JPV
+var _BatchResultErrorEntryList_member = &sLlcH
+
+var _Binary = &sm6Ad
+
+var _boolean = &sr1Gn
+
+var ConcurrentAccessException = &sL6Ua
+var ConcurrentAccessException_message = &sJGZq
+
+var _delegate = &sKwFw
+
+var _DelegatesList = &swSwj
+var _DelegatesList_member = &scXqj
+
+var EmptyBatchRequestException = &sGLyG
+var EmptyBatchRequestException_message = &sj7uC
+
+var Endpoint = &si5Yq
+var Endpoint_EndpointArn = &sAp0b
+var Endpoint_Attributes = &sFSKi
+
+var _Endpoint2 = &szsH7
+
+var EndpointDisabledException = &sBZlZ
+var EndpointDisabledException_message = &siLDj
+
+var FilterPolicyLimitExceededException = &s2Oyb
+var FilterPolicyLimitExceededException_message = &sReGP
+
+var InternalErrorException = &sTIPd
+var InternalErrorException_message = &sDNYb
+
+var InvalidBatchEntryIdException = &s7i3L
+var InvalidBatchEntryIdException_message = &svj0Z
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_message = &s0pch
+
+var InvalidParameterValueException = &sKsSt
+var InvalidParameterValueException_message = &sbwJ7
+
+var InvalidSecurityException = &sRVnq
+var InvalidSecurityException_message = &sWO05
+
+var InvalidStateException = &skhQe
+var InvalidStateException_message = &sFZ8G
+
+var _Iso2CountryCode = &sl7DS
+
+var KMSAccessDeniedException = &sOdpU
+var KMSAccessDeniedException_message = &scQRR
+
+var KMSDisabledException = &ssyIN
+var KMSDisabledException_message = &sDIQn
+
+var KMSInvalidStateException = &sYKTU
+var KMSInvalidStateException_message = &sK8Fn
+
+var KMSNotFoundException = &sV9Km
+var KMSNotFoundException_message = &sXbUc
+
+var KMSOptInRequired = &sGa1M
+var KMSOptInRequired_message = &sYX0v
+
+var KMSThrottlingException = &sFkkh
+var KMSThrottlingException_message = &sr6XE
+
+var _label = &sdX3q
+
+var LanguageCodeString = &s0dZY
+var LanguageCodeString_en_US = &sZ6aK
+var LanguageCodeString_en_GB = &sQbnX
+var LanguageCodeString_es_419 = &sLiqV
+var LanguageCodeString_es_ES = &sKItJ
+var LanguageCodeString_de_DE = &sZrUH
+var LanguageCodeString_fr_CA = &spkWK
+var LanguageCodeString_fr_FR = &sBXvJ
+var LanguageCodeString_it_IT = &sy7UC
+var LanguageCodeString_jp_JP = &sbc5Q
+var LanguageCodeString_pt_BR = &s24sj
+var LanguageCodeString_kr_KR = &sp7aj
+var LanguageCodeString_zh_CN = &sJwTx
+var LanguageCodeString_zh_TW = &sUHyC
+
+var _ListOfEndpoints = &sGmgM
+var _ListOfEndpoints_member = &s0oNT
+
+var _ListOfPlatformApplications = &sjqhM
+var _ListOfPlatformApplications_member = &sOnts
+
+var _ListString = &s0req
+var _ListString_member = &sZ0wK
+
+var _MapStringToString = &sfURp
+var _MapStringToString_key = &s2MvR
+var _MapStringToString_value = &sH54w
+
+var _MaxItems = &sW6iw
+
+var _MaxItemsListOriginationNumbers = &suMSe
+
+var _message = &sbNMa
+
+var _MessageAttributeMap = &sN5pn
+var _MessageAttributeMap_key = &sUvTj
+var _MessageAttributeMap_value = &szVml
+
+var MessageAttributeValue = &sdk9r
+var MessageAttributeValue_DataType = &sm2SJ
+var MessageAttributeValue_StringValue = &sA4M3
+var MessageAttributeValue_BinaryValue = &s9q3N
+
+var _messageId = &s6AkJ
+
+var _messageStructure = &s1aZi
+
+var _nextToken = &s0qW6
+
+var NotFoundException = &soXX2
+var NotFoundException_message = &sQXVR
+
+var NumberCapability = &sa485
+var NumberCapability_SMS = &suiQz
+var NumberCapability_MMS = &stpIl
+var NumberCapability_VOICE = &sauoe
+
+var _NumberCapabilityList = &sYYaA
+var _NumberCapabilityList_member = &snmvo
+
+var OptedOutException = &sHO0m
+var OptedOutException_message = &s5COj
+
+var _OTPCode = &sTU6f
+
+var _PhoneNumber = &sKrWq
+
+var PhoneNumberInformation = &sOlZl
+var PhoneNumberInformation_CreatedAt = &sl937
+var PhoneNumberInformation_PhoneNumber = &slC1K
+var PhoneNumberInformation_Status = &sDOqD
+var PhoneNumberInformation_Iso2CountryCode = &sxpSq
+var PhoneNumberInformation_RouteType = &srlII
+var PhoneNumberInformation_NumberCapabilities = &sGNVy
+
+var _PhoneNumberInformationList = &s6wdO
+var _PhoneNumberInformationList_member = &sftXu
+
+var _PhoneNumberList = &sM3BN
+var _PhoneNumberList_member = &sQhkg
+
+var _PhoneNumberString = &sqhKa
+
+var PlatformApplication = &stimq
+var PlatformApplication_PlatformApplicationArn = &sY9Cp
+var PlatformApplication_Attributes = &swLBk
+
+var PlatformApplicationDisabledException = &sKdSS
+var PlatformApplicationDisabledException_message = &stxVd
+
+var _protocol = &sEUjS
+
+var PublishBatchRequestEntry = &sAfwy
+var PublishBatchRequestEntry_Id = &sLR35
+var PublishBatchRequestEntry_Message = &sTYLh
+var PublishBatchRequestEntry_Subject = &sc3d5
+var PublishBatchRequestEntry_MessageStructure = &sZfLX
+var PublishBatchRequestEntry_MessageAttributes = &skl0C
+var PublishBatchRequestEntry_MessageDeduplicationId = &srAnf
+var PublishBatchRequestEntry_MessageGroupId = &sU0Cu
+
+var _PublishBatchRequestEntryList = &s9rZD
+var _PublishBatchRequestEntryList_member = &sIzWa
+
+var PublishBatchResultEntry = &sEeFD
+var PublishBatchResultEntry_Id = &sNNSf
+var PublishBatchResultEntry_MessageId = &sMMgL
+var PublishBatchResultEntry_SequenceNumber = &s152Y
+
+var _PublishBatchResultEntryList = &sT7HV
+var _PublishBatchResultEntryList_member = &sv2np
+
+var ReplayLimitExceededException = &sYLHe
+var ReplayLimitExceededException_message = &sXGxG
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var RouteType = &seVun
+var RouteType_Transactional = &sc7qN
+var RouteType_Promotional = &s4CL2
+var RouteType_Premium = &sfmQX
+
+var SMSSandboxPhoneNumber = &s2G7V
+var SMSSandboxPhoneNumber_PhoneNumber = &sZiqd
+var SMSSandboxPhoneNumber_Status = &s3blL
+
+var _SMSSandboxPhoneNumberList = &sHJez
+var _SMSSandboxPhoneNumberList_member = &sCwxO
+
+var SMSSandboxPhoneNumberVerificationStatus = &sJ0gT
+var SMSSandboxPhoneNumberVerificationStatus_Pending = &srwFO
+var SMSSandboxPhoneNumberVerificationStatus_Verified = &sPhBR
+
+var StaleTagException = &sqsDQ
+var StaleTagException_message = &sLEiH
+
+var _String = &sLdlk
+
+var _subject = &sDN1k
+
+var Subscription = &sBSvj
+var Subscription_SubscriptionArn = &seo1O
+var Subscription_Owner = &spdP6
+var Subscription_Protocol = &sBl1O
+var Subscription_Endpoint = &suvQT
+var Subscription_TopicArn = &sFIhG
+
+var _subscriptionARN = &sNAvx
+
+var _SubscriptionAttributesMap = &s5GcD
+var _SubscriptionAttributesMap_key = &sgl0N
+var _SubscriptionAttributesMap_value = &szbYV
+
+var SubscriptionLimitExceededException = &stcZ6
+var SubscriptionLimitExceededException_message = &scig5
+
+var _SubscriptionsList = &smL4p
+var _SubscriptionsList_member = &sUHBw
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var TagLimitExceededException = &sb1kt
+var TagLimitExceededException_message = &shE7b
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var TagPolicyException = &sbUWC
+var TagPolicyException_message = &shrqJ
+
+var _TagValue = &sH8rv
+
+var ThrottledException = &sjtTP
+var ThrottledException_message = &skdb0
+
+var _Timestamp = &snIVj
+
+var _token = &szwcI
+
+var TooManyEntriesInBatchRequestException = &sZF6r
+var TooManyEntriesInBatchRequestException_message = &swpID
+
+var Topic = &s7MZg
+var Topic_TopicArn = &sF0tB
+
+var _topicARN = &ssXOR
+
+var _TopicAttributesMap = &s9x4C
+var _TopicAttributesMap_key = &s7gfW
+var _TopicAttributesMap_value = &scBZK
+
+var TopicLimitExceededException = &syyXm
+var TopicLimitExceededException_message = &sR5na
+
+var _topicName = &sGNZt
+
+var _TopicsList = &sXctG
+var _TopicsList_member = &slcLB
+
+var UserErrorException = &sX3Zw
+var UserErrorException_message = &s7dLR
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var VerificationException = &sdJEP
+var VerificationException_Message = &sehlS
+var VerificationException_Status = &sEOzc
+
+var AddPermissionInput = &sVX89
+var AddPermissionInput_TopicArn = &svXnK
+var AddPermissionInput_Label = &sxjb2
+var AddPermissionInput_AWSAccountId = &sDeB6
+var AddPermissionInput_ActionName = &sI3gF
+
+var CheckIfPhoneNumberIsOptedOutInput = &smrXt
+var CheckIfPhoneNumberIsOptedOutInput_phoneNumber = &swRFi
+
+var CheckIfPhoneNumberIsOptedOutResponse = &svw7Y
+var CheckIfPhoneNumberIsOptedOutResponse_isOptedOut = &sCkw5
+
+var ConfirmSubscriptionInput = &sjiri
+var ConfirmSubscriptionInput_TopicArn = &srxZ8
+var ConfirmSubscriptionInput_Token = &sUcHM
+var ConfirmSubscriptionInput_AuthenticateOnUnsubscribe = &svKz5
+
+var ConfirmSubscriptionResponse = &slo99
+var ConfirmSubscriptionResponse_SubscriptionArn = &svp1M
+
+var CreatePlatformApplicationInput = &s1ui4
+var CreatePlatformApplicationInput_Name = &sHDzE
+var CreatePlatformApplicationInput_Platform = &s64Ky
+var CreatePlatformApplicationInput_Attributes = &sSi1g
+
+var CreatePlatformApplicationResponse = &s5b9u
+var CreatePlatformApplicationResponse_PlatformApplicationArn = &sYXyy
+
+var CreatePlatformEndpointInput = &skrqc
+var CreatePlatformEndpointInput_PlatformApplicationArn = &sYDlB
+var CreatePlatformEndpointInput_Token = &sjSPN
+var CreatePlatformEndpointInput_CustomUserData = &sz7gQ
+var CreatePlatformEndpointInput_Attributes = &s4U5B
+
+var CreateEndpointResponse = &sKH0I
+var CreateEndpointResponse_EndpointArn = &sbJXz
+
+var CreateSMSSandboxPhoneNumberInput = &sT8Di
+var CreateSMSSandboxPhoneNumberInput_PhoneNumber = &sONPh
+var CreateSMSSandboxPhoneNumberInput_LanguageCode = &snRfk
+
+var CreateSMSSandboxPhoneNumberResult = &sdTF7
+
+var CreateTopicInput = &seR76
+var CreateTopicInput_Name = &sn4BH
+var CreateTopicInput_Attributes = &sjhTs
+var CreateTopicInput_Tags = &sErLV
+var CreateTopicInput_DataProtectionPolicy = &sL1wd
+
+var CreateTopicResponse = &sNvUK
+var CreateTopicResponse_TopicArn = &s7u63
+
+var DeleteEndpointInput = &sPh8z
+var DeleteEndpointInput_EndpointArn = &sIPHX
+
+var DeletePlatformApplicationInput = &szOxk
+var DeletePlatformApplicationInput_PlatformApplicationArn = &sVRQ2
+
+var DeleteSMSSandboxPhoneNumberInput = &sJtfd
+var DeleteSMSSandboxPhoneNumberInput_PhoneNumber = &smsV5
+
+var DeleteSMSSandboxPhoneNumberResult = &sPnHm
+
+var DeleteTopicInput = &s1ZFH
+var DeleteTopicInput_TopicArn = &szh3L
+
+var GetDataProtectionPolicyInput = &sZouG
+var GetDataProtectionPolicyInput_ResourceArn = &ssReN
+
+var GetDataProtectionPolicyResponse = &seean
+var GetDataProtectionPolicyResponse_DataProtectionPolicy = &sDCKx
+
+var GetEndpointAttributesInput = &s6EYX
+var GetEndpointAttributesInput_EndpointArn = &sbTDn
+
+var GetEndpointAttributesResponse = &ss4lh
+var GetEndpointAttributesResponse_Attributes = &sqxOQ
+
+var GetPlatformApplicationAttributesInput = &sByZp
+var GetPlatformApplicationAttributesInput_PlatformApplicationArn = &sPP9j
+
+var GetPlatformApplicationAttributesResponse = &sc1Ky
+var GetPlatformApplicationAttributesResponse_Attributes = &sqeHM
+
+var GetSMSAttributesInput = &s4sFb
+var GetSMSAttributesInput_attributes = &svGwD
+
+var GetSMSAttributesResponse = &sFXyV
+var GetSMSAttributesResponse_attributes = &sobn4
+
+var GetSMSSandboxAccountStatusInput = &soJGR
+
+var GetSMSSandboxAccountStatusResult = &sofvG
+var GetSMSSandboxAccountStatusResult_IsInSandbox = &sg8OT
+
+var GetSubscriptionAttributesInput = &sibwA
+var GetSubscriptionAttributesInput_SubscriptionArn = &sUQDd
+
+var GetSubscriptionAttributesResponse = &sj7mJ
+var GetSubscriptionAttributesResponse_Attributes = &s3BUd
+
+var GetTopicAttributesInput = &sW1vh
+var GetTopicAttributesInput_TopicArn = &s3v6p
+
+var GetTopicAttributesResponse = &sdgrx
+var GetTopicAttributesResponse_Attributes = &sXcAY
+
+var ListEndpointsByPlatformApplicationInput = &sMV9f
+var ListEndpointsByPlatformApplicationInput_PlatformApplicationArn = &sDkiR
+var ListEndpointsByPlatformApplicationInput_NextToken = &szzwZ
+
+var ListEndpointsByPlatformApplicationResponse = &syBlm
+var ListEndpointsByPlatformApplicationResponse_Endpoints = &soqkG
+var ListEndpointsByPlatformApplicationResponse_NextToken = &sU0th
+
+var ListOriginationNumbersRequest = &spGJp
+var ListOriginationNumbersRequest_NextToken = &sXEdv
+var ListOriginationNumbersRequest_MaxResults = &sDWmh
+
+var ListOriginationNumbersResult = &sqmSt
+var ListOriginationNumbersResult_NextToken = &ss8ff
+var ListOriginationNumbersResult_PhoneNumbers = &sgFZO
+
+var ListPhoneNumbersOptedOutInput = &sTBII
+var ListPhoneNumbersOptedOutInput_nextToken = &sSt88
+
+var ListPhoneNumbersOptedOutResponse = &sWpoW
+var ListPhoneNumbersOptedOutResponse_phoneNumbers = &sdBQE
+var ListPhoneNumbersOptedOutResponse_nextToken = &s4DM5
+
+var ListPlatformApplicationsInput = &sWBp2
+var ListPlatformApplicationsInput_NextToken = &slO5b
+
+var ListPlatformApplicationsResponse = &sTK7j
+var ListPlatformApplicationsResponse_PlatformApplications = &sW9yP
+var ListPlatformApplicationsResponse_NextToken = &s2qCz
+
+var ListSMSSandboxPhoneNumbersInput = &sMPEi
+var ListSMSSandboxPhoneNumbersInput_NextToken = &stQ59
+var ListSMSSandboxPhoneNumbersInput_MaxResults = &s5I9R
+
+var ListSMSSandboxPhoneNumbersResult = &s0ju2
+var ListSMSSandboxPhoneNumbersResult_PhoneNumbers = &sWln8
+var ListSMSSandboxPhoneNumbersResult_NextToken = &seUgk
+
+var ListSubscriptionsByTopicInput = &s96yJ
+var ListSubscriptionsByTopicInput_TopicArn = &sBm4M
+var ListSubscriptionsByTopicInput_NextToken = &s5Gk1
+
+var ListSubscriptionsByTopicResponse = &slkMQ
+var ListSubscriptionsByTopicResponse_Subscriptions = &sCQSQ
+var ListSubscriptionsByTopicResponse_NextToken = &sY5cE
+
+var ListSubscriptionsInput = &sUwPq
+var ListSubscriptionsInput_NextToken = &sL7oW
+
+var ListSubscriptionsResponse = &sr3et
+var ListSubscriptionsResponse_Subscriptions = &sEYEZ
+var ListSubscriptionsResponse_NextToken = &sX5Aw
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListTopicsInput = &sZaqI
+var ListTopicsInput_NextToken = &sIJ6i
+
+var ListTopicsResponse = &sZu2W
+var ListTopicsResponse_Topics = &sMcJS
+var ListTopicsResponse_NextToken = &syXSc
+
+var OptInPhoneNumberInput = &saSEe
+var OptInPhoneNumberInput_phoneNumber = &soJQv
+
+var OptInPhoneNumberResponse = &scTs4
+
+var PublishBatchInput = &s400D
+var PublishBatchInput_TopicArn = &sCaE4
+var PublishBatchInput_PublishBatchRequestEntries = &shyXI
+
+var PublishBatchResponse = &sZazA
+var PublishBatchResponse_Successful = &sswco
+var PublishBatchResponse_Failed = &sWTtQ
+
+var PublishInput = &sOzzv
+var PublishInput_TopicArn = &sCzdO
+var PublishInput_TargetArn = &srSiT
+var PublishInput_PhoneNumber = &saEHy
+var PublishInput_Message = &sm2kQ
+var PublishInput_Subject = &sA8XW
+var PublishInput_MessageStructure = &s3jwg
+var PublishInput_MessageAttributes = &sR6Wh
+var PublishInput_MessageDeduplicationId = &sTZ19
+var PublishInput_MessageGroupId = &sj3Xb
+
+var PublishResponse = &s3aFr
+var PublishResponse_MessageId = &sR9Co
+var PublishResponse_SequenceNumber = &sOA6A
+
+var PutDataProtectionPolicyInput = &s2rCS
+var PutDataProtectionPolicyInput_ResourceArn = &s2kGx
+var PutDataProtectionPolicyInput_DataProtectionPolicy = &s5NWN
+
+var RemovePermissionInput = &sZ2ut
+var RemovePermissionInput_TopicArn = &sobvM
+var RemovePermissionInput_Label = &sULee
+
+var SetEndpointAttributesInput = &sPxWq
+var SetEndpointAttributesInput_EndpointArn = &sK1f4
+var SetEndpointAttributesInput_Attributes = &sXKQ4
+
+var SetPlatformApplicationAttributesInput = &sdDF4
+var SetPlatformApplicationAttributesInput_PlatformApplicationArn = &sBZ6m
+var SetPlatformApplicationAttributesInput_Attributes = &sJ1fo
+
+var SetSMSAttributesInput = &sq8T4
+var SetSMSAttributesInput_attributes = &sVR0G
+
+var SetSMSAttributesResponse = &sDql4
+
+var SetSubscriptionAttributesInput = &sb8Hq
+var SetSubscriptionAttributesInput_SubscriptionArn = &sa3pb
+var SetSubscriptionAttributesInput_AttributeName = &shRV5
+var SetSubscriptionAttributesInput_AttributeValue = &sTi4w
+
+var SetTopicAttributesInput = &sHFf3
+var SetTopicAttributesInput_TopicArn = &sipec
+var SetTopicAttributesInput_AttributeName = &sohbC
+var SetTopicAttributesInput_AttributeValue = &sDTeK
+
+var SubscribeInput = &sGBwU
+var SubscribeInput_TopicArn = &shRlT
+var SubscribeInput_Protocol = &sdCV4
+var SubscribeInput_Endpoint = &sF6tI
+var SubscribeInput_Attributes = &s0Ucf
+var SubscribeInput_ReturnSubscriptionArn = &slvrq
+
+var SubscribeResponse = &sAXnP
+var SubscribeResponse_SubscriptionArn = &sYOZz
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UnsubscribeInput = &sb7YK
+var UnsubscribeInput_SubscriptionArn = &saXfe
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var VerifySMSSandboxPhoneNumberInput = &sV4aF
+var VerifySMSSandboxPhoneNumberInput_PhoneNumber = &sLKmB
+var VerifySMSSandboxPhoneNumberInput_OneTimePassword = &sNRPx
+
+var VerifySMSSandboxPhoneNumberResult = &sUwFL
+
+var AmazonSimpleNotificationService = &smithy.ServiceSchema{Schema: &stTCW, Version: "2010-03-31"}

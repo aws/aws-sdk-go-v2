@@ -7,766 +7,678 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCompleteSnapshot                                                      smithy.SchemaExtensions
-	eGetSnapshotBlock                                                      smithy.SchemaExtensions
-	eListChangedBlocks                                                     smithy.SchemaExtensions
-	eListSnapshotBlocks                                                    smithy.SchemaExtensions
-	ePutSnapshotBlock                                                      smithy.SchemaExtensions
-	eStartSnapshot                                                         smithy.SchemaExtensions
-	e_Ebs                                                                  smithy.SchemaExtensions
-	eAccessDeniedException                                                 smithy.SchemaExtensions
-	eAccessDeniedException_Message                                         smithy.SchemaExtensions
-	eAccessDeniedException_Reason                                          smithy.SchemaExtensions
-	eAccessDeniedExceptionReason                                           smithy.SchemaExtensions
-	eAccessDeniedExceptionReason_UNAUTHORIZED_ACCOUNT                      smithy.SchemaExtensions
-	eAccessDeniedExceptionReason_DEPENDENCY_ACCESS_DENIED                  smithy.SchemaExtensions
-	eBlock                                                                 smithy.SchemaExtensions
-	eBlock_BlockIndex                                                      smithy.SchemaExtensions
-	eBlock_BlockToken                                                      smithy.SchemaExtensions
-	e_BlockData                                                            smithy.SchemaExtensions
-	e_BlockIndex                                                           smithy.SchemaExtensions
-	e_Blocks                                                               smithy.SchemaExtensions
-	e_Blocks_member                                                        smithy.SchemaExtensions
-	e_BlockSize                                                            smithy.SchemaExtensions
-	e_BlockToken                                                           smithy.SchemaExtensions
-	e_Boolean                                                              smithy.SchemaExtensions
-	eChangedBlock                                                          smithy.SchemaExtensions
-	eChangedBlock_BlockIndex                                               smithy.SchemaExtensions
-	eChangedBlock_FirstBlockToken                                          smithy.SchemaExtensions
-	eChangedBlock_SecondBlockToken                                         smithy.SchemaExtensions
-	e_ChangedBlocks                                                        smithy.SchemaExtensions
-	e_ChangedBlocks_member                                                 smithy.SchemaExtensions
-	e_ChangedBlocksCount                                                   smithy.SchemaExtensions
-	e_Checksum                                                             smithy.SchemaExtensions
-	eChecksumAggregationMethod                                             smithy.SchemaExtensions
-	eChecksumAggregationMethod_CHECKSUM_AGGREGATION_LINEAR                 smithy.SchemaExtensions
-	eChecksumAlgorithm                                                     smithy.SchemaExtensions
-	eChecksumAlgorithm_CHECKSUM_ALGORITHM_SHA256                           smithy.SchemaExtensions
-	eConcurrentLimitExceededException                                      smithy.SchemaExtensions
-	eConcurrentLimitExceededException_Message                              smithy.SchemaExtensions
-	eConflictException                                                     smithy.SchemaExtensions
-	eConflictException_Message                                             smithy.SchemaExtensions
-	e_DataLength                                                           smithy.SchemaExtensions
-	e_Description                                                          smithy.SchemaExtensions
-	e_ErrorMessage                                                         smithy.SchemaExtensions
-	e_IdempotencyToken                                                     smithy.SchemaExtensions
-	eInternalServerException                                               smithy.SchemaExtensions
-	eInternalServerException_Message                                       smithy.SchemaExtensions
-	e_KmsKeyArn                                                            smithy.SchemaExtensions
-	e_MaxResults                                                           smithy.SchemaExtensions
-	e_OwnerId                                                              smithy.SchemaExtensions
-	e_PageToken                                                            smithy.SchemaExtensions
-	e_Progress                                                             smithy.SchemaExtensions
-	eRequestThrottledException                                             smithy.SchemaExtensions
-	eRequestThrottledException_Message                                     smithy.SchemaExtensions
-	eRequestThrottledException_Reason                                      smithy.SchemaExtensions
-	eRequestThrottledExceptionReason                                       smithy.SchemaExtensions
-	eRequestThrottledExceptionReason_ACCOUNT_THROTTLED                     smithy.SchemaExtensions
-	eRequestThrottledExceptionReason_DEPENDENCY_REQUEST_THROTTLED          smithy.SchemaExtensions
-	eRequestThrottledExceptionReason_RESOURCE_LEVEL_THROTTLE               smithy.SchemaExtensions
-	eResourceNotFoundException                                             smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                     smithy.SchemaExtensions
-	eResourceNotFoundException_Reason                                      smithy.SchemaExtensions
-	eResourceNotFoundExceptionReason                                       smithy.SchemaExtensions
-	eResourceNotFoundExceptionReason_SNAPSHOT_NOT_FOUND                    smithy.SchemaExtensions
-	eResourceNotFoundExceptionReason_GRANT_NOT_FOUND                       smithy.SchemaExtensions
-	eResourceNotFoundExceptionReason_DEPENDENCY_RESOURCE_NOT_FOUND         smithy.SchemaExtensions
-	eResourceNotFoundExceptionReason_IMAGE_NOT_FOUND                       smithy.SchemaExtensions
-	eServiceQuotaExceededException                                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                                 smithy.SchemaExtensions
-	eServiceQuotaExceededException_Reason                                  smithy.SchemaExtensions
-	eServiceQuotaExceededExceptionReason                                   smithy.SchemaExtensions
-	eServiceQuotaExceededExceptionReason_DEPENDENCY_SERVICE_QUOTA_EXCEEDED smithy.SchemaExtensions
-	e_SnapshotId                                                           smithy.SchemaExtensions
-	eSSEType                                                               smithy.SchemaExtensions
-	eSSEType_SSE_EBS                                                       smithy.SchemaExtensions
-	eSSEType_SSE_KMS                                                       smithy.SchemaExtensions
-	eSSEType_NONE                                                          smithy.SchemaExtensions
-	eStatus                                                                smithy.SchemaExtensions
-	eStatus_COMPLETED                                                      smithy.SchemaExtensions
-	eStatus_PENDING                                                        smithy.SchemaExtensions
-	eStatus_ERROR                                                          smithy.SchemaExtensions
-	eTag                                                                   smithy.SchemaExtensions
-	eTag_Key                                                               smithy.SchemaExtensions
-	eTag_Value                                                             smithy.SchemaExtensions
-	e_TagKey                                                               smithy.SchemaExtensions
-	e_Tags                                                                 smithy.SchemaExtensions
-	e_Tags_member                                                          smithy.SchemaExtensions
-	e_TagValue                                                             smithy.SchemaExtensions
-	e_Timeout                                                              smithy.SchemaExtensions
-	e_TimeStamp                                                            smithy.SchemaExtensions
-	eValidationException                                                   smithy.SchemaExtensions
-	eValidationException_Message                                           smithy.SchemaExtensions
-	eValidationException_Reason                                            smithy.SchemaExtensions
-	eValidationExceptionReason                                             smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_CUSTOMER_KEY                        smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_PAGE_TOKEN                          smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_BLOCK_TOKEN                         smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_GRANT_TOKEN                         smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_SNAPSHOT_ID                         smithy.SchemaExtensions
-	eValidationExceptionReason_UNRELATED_SNAPSHOTS                         smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_BLOCK                               smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_CONTENT_ENCODING                    smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_TAG                                 smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_DEPENDENCY_REQUEST                  smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_PARAMETER_VALUE                     smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_VOLUME_SIZE                         smithy.SchemaExtensions
-	eValidationExceptionReason_CONFLICTING_BLOCK_UPDATE                    smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_IMAGE_ID                            smithy.SchemaExtensions
-	eValidationExceptionReason_WRITE_REQUEST_TIMEOUT                       smithy.SchemaExtensions
-	e_VolumeSize                                                           smithy.SchemaExtensions
-	eCompleteSnapshotRequest                                               smithy.SchemaExtensions
-	eCompleteSnapshotRequest_SnapshotId                                    smithy.SchemaExtensions
-	eCompleteSnapshotRequest_ChangedBlocksCount                            smithy.SchemaExtensions
-	eCompleteSnapshotRequest_Checksum                                      smithy.SchemaExtensions
-	eCompleteSnapshotRequest_ChecksumAlgorithm                             smithy.SchemaExtensions
-	eCompleteSnapshotRequest_ChecksumAggregationMethod                     smithy.SchemaExtensions
-	eCompleteSnapshotResponse                                              smithy.SchemaExtensions
-	eCompleteSnapshotResponse_Status                                       smithy.SchemaExtensions
-	eGetSnapshotBlockRequest                                               smithy.SchemaExtensions
-	eGetSnapshotBlockRequest_SnapshotId                                    smithy.SchemaExtensions
-	eGetSnapshotBlockRequest_BlockIndex                                    smithy.SchemaExtensions
-	eGetSnapshotBlockRequest_BlockToken                                    smithy.SchemaExtensions
-	eGetSnapshotBlockResponse                                              smithy.SchemaExtensions
-	eGetSnapshotBlockResponse_DataLength                                   smithy.SchemaExtensions
-	eGetSnapshotBlockResponse_BlockData                                    smithy.SchemaExtensions
-	eGetSnapshotBlockResponse_Checksum                                     smithy.SchemaExtensions
-	eGetSnapshotBlockResponse_ChecksumAlgorithm                            smithy.SchemaExtensions
-	eListChangedBlocksRequest                                              smithy.SchemaExtensions
-	eListChangedBlocksRequest_FirstSnapshotId                              smithy.SchemaExtensions
-	eListChangedBlocksRequest_SecondSnapshotId                             smithy.SchemaExtensions
-	eListChangedBlocksRequest_NextToken                                    smithy.SchemaExtensions
-	eListChangedBlocksRequest_MaxResults                                   smithy.SchemaExtensions
-	eListChangedBlocksRequest_StartingBlockIndex                           smithy.SchemaExtensions
-	eListChangedBlocksResponse                                             smithy.SchemaExtensions
-	eListChangedBlocksResponse_ChangedBlocks                               smithy.SchemaExtensions
-	eListChangedBlocksResponse_ExpiryTime                                  smithy.SchemaExtensions
-	eListChangedBlocksResponse_VolumeSize                                  smithy.SchemaExtensions
-	eListChangedBlocksResponse_BlockSize                                   smithy.SchemaExtensions
-	eListChangedBlocksResponse_NextToken                                   smithy.SchemaExtensions
-	eListSnapshotBlocksRequest                                             smithy.SchemaExtensions
-	eListSnapshotBlocksRequest_SnapshotId                                  smithy.SchemaExtensions
-	eListSnapshotBlocksRequest_NextToken                                   smithy.SchemaExtensions
-	eListSnapshotBlocksRequest_MaxResults                                  smithy.SchemaExtensions
-	eListSnapshotBlocksRequest_StartingBlockIndex                          smithy.SchemaExtensions
-	eListSnapshotBlocksResponse                                            smithy.SchemaExtensions
-	eListSnapshotBlocksResponse_Blocks                                     smithy.SchemaExtensions
-	eListSnapshotBlocksResponse_ExpiryTime                                 smithy.SchemaExtensions
-	eListSnapshotBlocksResponse_VolumeSize                                 smithy.SchemaExtensions
-	eListSnapshotBlocksResponse_BlockSize                                  smithy.SchemaExtensions
-	eListSnapshotBlocksResponse_NextToken                                  smithy.SchemaExtensions
-	ePutSnapshotBlockRequest                                               smithy.SchemaExtensions
-	ePutSnapshotBlockRequest_SnapshotId                                    smithy.SchemaExtensions
-	ePutSnapshotBlockRequest_BlockIndex                                    smithy.SchemaExtensions
-	ePutSnapshotBlockRequest_BlockData                                     smithy.SchemaExtensions
-	ePutSnapshotBlockRequest_DataLength                                    smithy.SchemaExtensions
-	ePutSnapshotBlockRequest_Progress                                      smithy.SchemaExtensions
-	ePutSnapshotBlockRequest_Checksum                                      smithy.SchemaExtensions
-	ePutSnapshotBlockRequest_ChecksumAlgorithm                             smithy.SchemaExtensions
-	ePutSnapshotBlockResponse                                              smithy.SchemaExtensions
-	ePutSnapshotBlockResponse_Checksum                                     smithy.SchemaExtensions
-	ePutSnapshotBlockResponse_ChecksumAlgorithm                            smithy.SchemaExtensions
-	eStartSnapshotRequest                                                  smithy.SchemaExtensions
-	eStartSnapshotRequest_VolumeSize                                       smithy.SchemaExtensions
-	eStartSnapshotRequest_ParentSnapshotId                                 smithy.SchemaExtensions
-	eStartSnapshotRequest_Tags                                             smithy.SchemaExtensions
-	eStartSnapshotRequest_Description                                      smithy.SchemaExtensions
-	eStartSnapshotRequest_ClientToken                                      smithy.SchemaExtensions
-	eStartSnapshotRequest_Encrypted                                        smithy.SchemaExtensions
-	eStartSnapshotRequest_KmsKeyArn                                        smithy.SchemaExtensions
-	eStartSnapshotRequest_Timeout                                          smithy.SchemaExtensions
-	eStartSnapshotResponse                                                 smithy.SchemaExtensions
-	eStartSnapshotResponse_Description                                     smithy.SchemaExtensions
-	eStartSnapshotResponse_SnapshotId                                      smithy.SchemaExtensions
-	eStartSnapshotResponse_OwnerId                                         smithy.SchemaExtensions
-	eStartSnapshotResponse_Status                                          smithy.SchemaExtensions
-	eStartSnapshotResponse_StartTime                                       smithy.SchemaExtensions
-	eStartSnapshotResponse_VolumeSize                                      smithy.SchemaExtensions
-	eStartSnapshotResponse_BlockSize                                       smithy.SchemaExtensions
-	eStartSnapshotResponse_Tags                                            smithy.SchemaExtensions
-	eStartSnapshotResponse_ParentSnapshotId                                smithy.SchemaExtensions
-	eStartSnapshotResponse_KmsKeyArn                                       smithy.SchemaExtensions
-	eStartSnapshotResponse_SseType                                         smithy.SchemaExtensions
+const ns = "com.amazonaws.ebs"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCompleteSnapshot                    = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "CompleteSnapshot"}
-	iGetSnapshotBlock                    = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "GetSnapshotBlock"}
-	iListChangedBlocks                   = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ListChangedBlocks"}
-	iListSnapshotBlocks                  = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ListSnapshotBlocks"}
-	iPutSnapshotBlock                    = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "PutSnapshotBlock"}
-	iStartSnapshot                       = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "StartSnapshot"}
-	i_Ebs                                = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "Ebs"}
-	iAccessDeniedException               = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "AccessDeniedException"}
-	iAccessDeniedExceptionReason         = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "AccessDeniedExceptionReason"}
-	iBlock                               = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "Block"}
-	i_BlockData                          = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "BlockData"}
-	i_BlockIndex                         = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "BlockIndex"}
-	i_Blocks                             = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "Blocks"}
-	i_BlockSize                          = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "BlockSize"}
-	i_BlockToken                         = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "BlockToken"}
-	i_Boolean                            = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "Boolean"}
-	iChangedBlock                        = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ChangedBlock"}
-	i_ChangedBlocks                      = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ChangedBlocks"}
-	i_ChangedBlocksCount                 = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ChangedBlocksCount"}
-	i_Checksum                           = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "Checksum"}
-	iChecksumAggregationMethod           = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ChecksumAggregationMethod"}
-	iChecksumAlgorithm                   = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ChecksumAlgorithm"}
-	iConcurrentLimitExceededException    = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ConcurrentLimitExceededException"}
-	iConflictException                   = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ConflictException"}
-	i_DataLength                         = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "DataLength"}
-	i_Description                        = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "Description"}
-	i_ErrorMessage                       = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ErrorMessage"}
-	i_IdempotencyToken                   = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "IdempotencyToken"}
-	iInternalServerException             = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "InternalServerException"}
-	i_KmsKeyArn                          = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "KmsKeyArn"}
-	i_MaxResults                         = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "MaxResults"}
-	i_OwnerId                            = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "OwnerId"}
-	i_PageToken                          = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "PageToken"}
-	i_Progress                           = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "Progress"}
-	iRequestThrottledException           = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "RequestThrottledException"}
-	iRequestThrottledExceptionReason     = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "RequestThrottledExceptionReason"}
-	iResourceNotFoundException           = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ResourceNotFoundException"}
-	iResourceNotFoundExceptionReason     = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ResourceNotFoundExceptionReason"}
-	iServiceQuotaExceededException       = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ServiceQuotaExceededException"}
-	iServiceQuotaExceededExceptionReason = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ServiceQuotaExceededExceptionReason"}
-	i_SnapshotId                         = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "SnapshotId"}
-	iSSEType                             = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "SSEType"}
-	iStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "Status"}
-	iTag                                 = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "Tag"}
-	i_TagKey                             = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "TagKey"}
-	i_Tags                               = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "Tags"}
-	i_TagValue                           = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "TagValue"}
-	i_Timeout                            = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "Timeout"}
-	i_TimeStamp                          = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "TimeStamp"}
-	iValidationException                 = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ValidationException"}
-	iValidationExceptionReason           = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ValidationExceptionReason"}
-	i_VolumeSize                         = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "VolumeSize"}
-	iCompleteSnapshotRequest             = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "CompleteSnapshotRequest"}
-	iCompleteSnapshotResponse            = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "CompleteSnapshotResponse"}
-	iGetSnapshotBlockRequest             = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "GetSnapshotBlockRequest"}
-	iGetSnapshotBlockResponse            = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "GetSnapshotBlockResponse"}
-	iListChangedBlocksRequest            = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ListChangedBlocksRequest"}
-	iListChangedBlocksResponse           = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ListChangedBlocksResponse"}
-	iListSnapshotBlocksRequest           = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ListSnapshotBlocksRequest"}
-	iListSnapshotBlocksResponse          = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "ListSnapshotBlocksResponse"}
-	iPutSnapshotBlockRequest             = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "PutSnapshotBlockRequest"}
-	iPutSnapshotBlockResponse            = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "PutSnapshotBlockResponse"}
-	iStartSnapshotRequest                = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "StartSnapshotRequest"}
-	iStartSnapshotResponse               = smithy.ShapeName{Namespace: "com.amazonaws.ebs", Name: "StartSnapshotResponse"}
-	pUnit                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eHZl2,
+	e1hj6,
+	ebMjv,
+	eiuGN,
+	eHpF1,
+	eEFe3,
+	eKNGp,
+	erhKV, exSnA, eSATV,
+	eL5m1, eLQXx, eJXYg,
+	e8Qbo, e8Gmy, er3wB,
+	eySX3,
+	eW451,
+	eY1Uy, eqRnI,
+	e8QuN,
+	eaG68,
+	eQ92R,
+	eK3x2, eSCei, eIbOr, e1TnZ,
+	e8hqN, eWzUa,
+	egbnB,
+	eMFIi,
+	eIUoF, e5Kmy,
+	ebd3x, evMyJ,
+	eRSho, erWMh,
+	erXRE, eNc7w,
+	eUtZa,
+	eaKgY,
+	euPT3,
+	eeXvk,
+	ew1MU, evx6u,
+	eNyb9,
+	eXYwW,
+	eDYTt,
+	eYH1Y,
+	eWRzw,
+	eE9qX, ecELV, eK56h,
+	eb11S, enAqv, e67wV, ewPOz,
+	evunP, eYgrR, eaJTV,
+	e0P8m, e8Dq3, e4JcJ, eAHHj, erkm2,
+	e0a0b, eCqnO, egyed,
+	eVm8P, ekoWl,
+	eTo43,
+	eQE3k, eYEa9, e5Uv6, e5Sh1,
+	ec8Ol, ey2gY, eIajc, exIP4,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eoKcR, egBAt,
+	eH8rv,
+	e2PGK,
+	ePtMB,
+	eOfYK, ed9Ix, eD5fK,
+	eKUWJ, eYf1p, egzA0, evfZI, eIDpu, eVBaf, eLXI3, eD50b, eWX2s, egppH, eHs9k, ebvKf, emH9j, e2caA, e3Pke, emCeK,
+	elIpj,
+	eVPNL, eMzwv, ehy4Z, e4jXt, eYAAX, eu4HX,
+	eAfPG, egizD,
+	eu2b4, e396z, ejr6Y, eRV71,
+	eEM7p, eD2Nf, e3OJD, eQ5HZ, ezcWK,
+	eec16, euDIW, ev6eo, eEHuH, eXms3, er0pR,
+	eeOI6, evTKp, e3tOo, eMceM, eLjOZ, ekFqv,
+	ek9hg, eUBkr, eriPB, exaXO, eJgik,
+	e11yf, eQ7uu, e9qPs, eq2QE, e5vgP, eRETf,
+	eHdzi, epMo2, e52GG, eqveC, eR9v4, ewGMc, eKe68, eJ5oN,
+	edu5C, egBJR, eRee6,
+	en5ST, e4tdx, eebaG, eR8vy, eAQUc, eUNRI, edpue, eH5qd, eC9E7,
+	eJRSJ, e7T4k, e66wL, ex7VD, eLHaC, e5b4n, eRrG2, ePta2, eqEHy, eisaP, e2IHk, eArLD smithy.SchemaExtensions
+
+var iHZl2 = n("CompleteSnapshot")
+var i1hj6 = n("GetSnapshotBlock")
+var ibMjv = n("ListChangedBlocks")
+var iiuGN = n("ListSnapshotBlocks")
+var iHpF1 = n("PutSnapshotBlock")
+var iEFe3 = n("StartSnapshot")
+var iKNGp = n("Ebs")
+var irhKV = n("AccessDeniedException")
+var iL5m1 = n("AccessDeniedExceptionReason")
+var i8Qbo = n("Block")
+var iySX3 = n("BlockData")
+var iW451 = n("BlockIndex")
+var iY1Uy = n("Blocks")
+var i8QuN = n("BlockSize")
+var iaG68 = n("BlockToken")
+var iQ92R = n("Boolean")
+var iK3x2 = n("ChangedBlock")
+var i8hqN = n("ChangedBlocks")
+var igbnB = n("ChangedBlocksCount")
+var iMFIi = n("Checksum")
+var iIUoF = n("ChecksumAggregationMethod")
+var ibd3x = n("ChecksumAlgorithm")
+var iRSho = n("ConcurrentLimitExceededException")
+var irXRE = n("ConflictException")
+var iUtZa = n("DataLength")
+var iaKgY = n("Description")
+var iuPT3 = n("ErrorMessage")
+var ieXvk = n("IdempotencyToken")
+var iw1MU = n("InternalServerException")
+var iNyb9 = n("KmsKeyArn")
+var iXYwW = n("MaxResults")
+var iDYTt = n("OwnerId")
+var iYH1Y = n("PageToken")
+var iWRzw = n("Progress")
+var iE9qX = n("RequestThrottledException")
+var ib11S = n("RequestThrottledExceptionReason")
+var ivunP = n("ResourceNotFoundException")
+var i0P8m = n("ResourceNotFoundExceptionReason")
+var i0a0b = n("ServiceQuotaExceededException")
+var iVm8P = n("ServiceQuotaExceededExceptionReason")
+var iTo43 = n("SnapshotId")
+var iQE3k = n("SSEType")
+var ic8Ol = n("Status")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var i2PGK = n("Timeout")
+var iPtMB = n("TimeStamp")
+var iOfYK = n("ValidationException")
+var iKUWJ = n("ValidationExceptionReason")
+var ilIpj = n("VolumeSize")
+var iVPNL = n("CompleteSnapshotRequest")
+var iAfPG = n("CompleteSnapshotResponse")
+var iu2b4 = n("GetSnapshotBlockRequest")
+var iEM7p = n("GetSnapshotBlockResponse")
+var iec16 = n("ListChangedBlocksRequest")
+var ieOI6 = n("ListChangedBlocksResponse")
+var ik9hg = n("ListSnapshotBlocksRequest")
+var i11yf = n("ListSnapshotBlocksResponse")
+var iHdzi = n("PutSnapshotBlockRequest")
+var idu5C = n("PutSnapshotBlockResponse")
+var in5ST = n("StartSnapshotRequest")
+var iJRSJ = n("StartSnapshotResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/snapshots/completion/{SnapshotId}",
 	Code: 202}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/snapshots/{SnapshotId}/blocks/{BlockIndex}",
-	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/snapshots/{SecondSnapshotId}/changedblocks",
+	URI:  "/snapshots/{SnapshotId}/blocks/{BlockIndex}",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/snapshots/{SecondSnapshotId}/changedblocks",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/snapshots/{SnapshotId}/blocks",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/snapshots/{SnapshotId}/blocks/{BlockIndex}",
 	Code: 201}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/snapshots",
 	Code: 201}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20100}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-ChangedBlocksCount"}}, DirectMask: 0x80}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-Checksum"}}, DirectMask: 0x80}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-Checksum-Algorithm"}}, DirectMask: 0x80}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-Checksum-Aggregation-Method"}}, DirectMask: 0x80}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "blockToken"}}, DirectMask: 0x10}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-Data-Length"}}, DirectMask: 0x80}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "firstSnapshotId"}}, DirectMask: 0x10}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "pageToken"}}, DirectMask: 0x10}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startingBlockIndex"}}, DirectMask: 0x10}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-Progress"}}, DirectMask: 0x80}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20100}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-ChangedBlocksCount"}}, DirectMask: 0x80}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-Checksum"}}, DirectMask: 0x80}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-Checksum-Algorithm"}}, DirectMask: 0x80}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-Checksum-Aggregation-Method"}}, DirectMask: 0x80}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "blockToken"}}, DirectMask: 0x10}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-Data-Length"}}, DirectMask: 0x80}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "firstSnapshotId"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "pageToken"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startingBlockIndex"}}, DirectMask: 0x10}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-Progress"}}, DirectMask: 0x80}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message, &sAccessDeniedException_Reason}}
-var mAccessDeniedExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedExceptionReason_UNAUTHORIZED_ACCOUNT, &sAccessDeniedExceptionReason_DEPENDENCY_ACCESS_DENIED}}
-var mBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sBlock_BlockIndex, &sBlock_BlockToken}}
-var m_Blocks = smithy.SchemaMembers{List: []*smithy.Schema{&s_Blocks_member}}
-var mChangedBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sChangedBlock_BlockIndex, &sChangedBlock_FirstBlockToken, &sChangedBlock_SecondBlockToken}}
-var m_ChangedBlocks = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChangedBlocks_member}}
-var mChecksumAggregationMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sChecksumAggregationMethod_CHECKSUM_AGGREGATION_LINEAR}}
-var mChecksumAlgorithm = smithy.SchemaMembers{List: []*smithy.Schema{&sChecksumAlgorithm_CHECKSUM_ALGORITHM_SHA256}}
-var mConcurrentLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sConcurrentLimitExceededException_Message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mRequestThrottledException = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestThrottledException_Message, &sRequestThrottledException_Reason}}
-var mRequestThrottledExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestThrottledExceptionReason_ACCOUNT_THROTTLED, &sRequestThrottledExceptionReason_DEPENDENCY_REQUEST_THROTTLED, &sRequestThrottledExceptionReason_RESOURCE_LEVEL_THROTTLE}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_Reason}}
-var mResourceNotFoundExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundExceptionReason_SNAPSHOT_NOT_FOUND, &sResourceNotFoundExceptionReason_GRANT_NOT_FOUND, &sResourceNotFoundExceptionReason_DEPENDENCY_RESOURCE_NOT_FOUND, &sResourceNotFoundExceptionReason_IMAGE_NOT_FOUND}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message, &sServiceQuotaExceededException_Reason}}
-var mServiceQuotaExceededExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededExceptionReason_DEPENDENCY_SERVICE_QUOTA_EXCEEDED}}
-var mSSEType = smithy.SchemaMembers{List: []*smithy.Schema{&sSSEType_SSE_EBS, &sSSEType_SSE_KMS, &sSSEType_NONE}}
-var mStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStatus_COMPLETED, &sStatus_PENDING, &sStatus_ERROR}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Reason}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_INVALID_CUSTOMER_KEY, &sValidationExceptionReason_INVALID_PAGE_TOKEN, &sValidationExceptionReason_INVALID_BLOCK_TOKEN, &sValidationExceptionReason_INVALID_GRANT_TOKEN, &sValidationExceptionReason_INVALID_SNAPSHOT_ID, &sValidationExceptionReason_UNRELATED_SNAPSHOTS, &sValidationExceptionReason_INVALID_BLOCK, &sValidationExceptionReason_INVALID_CONTENT_ENCODING, &sValidationExceptionReason_INVALID_TAG, &sValidationExceptionReason_INVALID_DEPENDENCY_REQUEST, &sValidationExceptionReason_INVALID_PARAMETER_VALUE, &sValidationExceptionReason_INVALID_VOLUME_SIZE, &sValidationExceptionReason_CONFLICTING_BLOCK_UPDATE, &sValidationExceptionReason_INVALID_IMAGE_ID, &sValidationExceptionReason_WRITE_REQUEST_TIMEOUT}, Hash: &hValidationExceptionReason}
-var mCompleteSnapshotRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCompleteSnapshotRequest_SnapshotId, &sCompleteSnapshotRequest_ChangedBlocksCount, &sCompleteSnapshotRequest_Checksum, &sCompleteSnapshotRequest_ChecksumAlgorithm, &sCompleteSnapshotRequest_ChecksumAggregationMethod}}
-var mCompleteSnapshotResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCompleteSnapshotResponse_Status}}
-var mGetSnapshotBlockRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSnapshotBlockRequest_SnapshotId, &sGetSnapshotBlockRequest_BlockIndex, &sGetSnapshotBlockRequest_BlockToken}}
-var mGetSnapshotBlockResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSnapshotBlockResponse_DataLength, &sGetSnapshotBlockResponse_BlockData, &sGetSnapshotBlockResponse_Checksum, &sGetSnapshotBlockResponse_ChecksumAlgorithm}}
-var mListChangedBlocksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListChangedBlocksRequest_FirstSnapshotId, &sListChangedBlocksRequest_SecondSnapshotId, &sListChangedBlocksRequest_NextToken, &sListChangedBlocksRequest_MaxResults, &sListChangedBlocksRequest_StartingBlockIndex}}
-var mListChangedBlocksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListChangedBlocksResponse_ChangedBlocks, &sListChangedBlocksResponse_ExpiryTime, &sListChangedBlocksResponse_VolumeSize, &sListChangedBlocksResponse_BlockSize, &sListChangedBlocksResponse_NextToken}}
-var mListSnapshotBlocksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSnapshotBlocksRequest_SnapshotId, &sListSnapshotBlocksRequest_NextToken, &sListSnapshotBlocksRequest_MaxResults, &sListSnapshotBlocksRequest_StartingBlockIndex}}
-var mListSnapshotBlocksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSnapshotBlocksResponse_Blocks, &sListSnapshotBlocksResponse_ExpiryTime, &sListSnapshotBlocksResponse_VolumeSize, &sListSnapshotBlocksResponse_BlockSize, &sListSnapshotBlocksResponse_NextToken}}
-var mPutSnapshotBlockRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSnapshotBlockRequest_SnapshotId, &sPutSnapshotBlockRequest_BlockIndex, &sPutSnapshotBlockRequest_BlockData, &sPutSnapshotBlockRequest_DataLength, &sPutSnapshotBlockRequest_Progress, &sPutSnapshotBlockRequest_Checksum, &sPutSnapshotBlockRequest_ChecksumAlgorithm}}
-var mPutSnapshotBlockResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSnapshotBlockResponse_Checksum, &sPutSnapshotBlockResponse_ChecksumAlgorithm}}
-var mStartSnapshotRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSnapshotRequest_VolumeSize, &sStartSnapshotRequest_ParentSnapshotId, &sStartSnapshotRequest_Tags, &sStartSnapshotRequest_Description, &sStartSnapshotRequest_ClientToken, &sStartSnapshotRequest_Encrypted, &sStartSnapshotRequest_KmsKeyArn, &sStartSnapshotRequest_Timeout}}
-var mStartSnapshotResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSnapshotResponse_Description, &sStartSnapshotResponse_SnapshotId, &sStartSnapshotResponse_OwnerId, &sStartSnapshotResponse_Status, &sStartSnapshotResponse_StartTime, &sStartSnapshotResponse_VolumeSize, &sStartSnapshotResponse_BlockSize, &sStartSnapshotResponse_Tags, &sStartSnapshotResponse_ParentSnapshotId, &sStartSnapshotResponse_KmsKeyArn, &sStartSnapshotResponse_SseType}, Hash: &hStartSnapshotResponse}
+var mrhKV = l(&sxSnA, &sSATV)
+var mL5m1 = l(&sLQXx, &sJXYg)
+var m8Qbo = l(&s8Gmy, &sr3wB)
+var mY1Uy = l(&sqRnI)
+var mK3x2 = l(&sSCei, &sIbOr, &s1TnZ)
+var m8hqN = l(&sWzUa)
+var mIUoF = l(&s5Kmy)
+var mbd3x = l(&svMyJ)
+var mRSho = l(&srWMh)
+var mrXRE = l(&sNc7w)
+var mw1MU = l(&svx6u)
+var mE9qX = l(&scELV, &sK56h)
+var mb11S = l(&snAqv, &s67wV, &swPOz)
+var mvunP = l(&sYgrR, &saJTV)
+var m0P8m = l(&s8Dq3, &s4JcJ, &sAHHj, &srkm2)
+var m0a0b = l(&sCqnO, &sgyed)
+var mVm8P = l(&skoWl)
+var mQE3k = l(&sYEa9, &s5Uv6, &s5Sh1)
+var mc8Ol = l(&sy2gY, &sIajc, &sxIP4)
+var m40B7 = l(&stmIz, &sevSQ)
+var moKcR = l(&sgBAt)
+var mOfYK = l(&sd9Ix, &sD5fK)
+var mKUWJ = lh(&hKUWJ, &sYf1p, &sgzA0, &svfZI, &sIDpu, &sVBaf, &sLXI3, &sD50b, &sWX2s, &sgppH, &sHs9k, &sbvKf, &smH9j, &s2caA, &s3Pke, &smCeK)
+var mVPNL = l(&sMzwv, &shy4Z, &s4jXt, &sYAAX, &su4HX)
+var mAfPG = l(&sgizD)
+var mu2b4 = l(&s396z, &sjr6Y, &sRV71)
+var mEM7p = l(&sD2Nf, &s3OJD, &sQ5HZ, &szcWK)
+var mec16 = l(&suDIW, &sv6eo, &sEHuH, &sXms3, &sr0pR)
+var meOI6 = l(&svTKp, &s3tOo, &sMceM, &sLjOZ, &skFqv)
+var mk9hg = l(&sUBkr, &sriPB, &sxaXO, &sJgik)
+var m11yf = l(&sQ7uu, &s9qPs, &sq2QE, &s5vgP, &sRETf)
+var mHdzi = l(&spMo2, &s52GG, &sqveC, &sR9v4, &swGMc, &sKe68, &sJ5oN)
+var mdu5C = l(&sgBJR, &sRee6)
+var mn5ST = l(&s4tdx, &sebaG, &sR8vy, &sAQUc, &sUNRI, &sdpue, &sH5qd, &sC9E7)
+var mJRSJ = lh(&hJRSJ, &s7T4k, &s66wL, &sx7VD, &sLHaC, &s5b4n, &sRrG2, &sPta2, &sqEHy, &sisaP, &s2IHk, &sArLD)
 
-var hValidationExceptionReason = smithy.MemberHash{Seed: 67, Slots: []uint16{
+var hKUWJ = smithy.MemberHash{Seed: 67, Slots: []uint16{
 	0, 0, 0, 10, 3, 1, 0, 7, 0, 4, 0, 0, 15, 9, 6, 0, 0, 14, 0, 8, 13, 0, 0, 2,
 	5, 12, 0, 0, 0, 11, 0, 0,
 }}
-var hStartSnapshotResponse = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hJRSJ = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 7, 0, 0, 0, 4, 0, 3, 0, 0, 11, 5, 0, 0, 8, 9, 0, 0, 0, 0, 10, 0,
 	2, 0, 0, 6, 0, 0, 0, 1,
 }}
 
-var sCompleteSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteSnapshot, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCompleteSnapshot})
-var sGetSnapshotBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSnapshotBlock, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetSnapshotBlock})
-var sListChangedBlocks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChangedBlocks, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eListChangedBlocks})
-var sListSnapshotBlocks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSnapshotBlocks, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eListSnapshotBlocks})
-var sPutSnapshotBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSnapshotBlock, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &ePutSnapshotBlock})
-var sStartSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSnapshot, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eStartSnapshot})
-var s_Ebs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ebs, Type: smithy.ShapeTypeService, Ext: &e_Ebs})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAccessDeniedException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iAccessDeniedExceptionReason, Members: &mAccessDeniedExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedException_Reason})
-var sAccessDeniedExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedExceptionReason, Members: &mAccessDeniedExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedExceptionReason})
-var sAccessDeniedExceptionReason_UNAUTHORIZED_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNAUTHORIZED_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedExceptionReason_UNAUTHORIZED_ACCOUNT})
-var sAccessDeniedExceptionReason_DEPENDENCY_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPENDENCY_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedExceptionReason_DEPENDENCY_ACCESS_DENIED})
-var sBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlock, Members: &mBlock, Type: smithy.ShapeTypeStructure, Ext: &eBlock})
-var sBlock_BlockIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockIndex", ID: &i_BlockIndex, Type: smithy.ShapeTypeInteger, Ext: &eBlock_BlockIndex})
-var sBlock_BlockToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockToken", ID: &i_BlockToken, Type: smithy.ShapeTypeString, Ext: &eBlock_BlockToken})
-var s_BlockData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlockData, Traits: &t7, Type: smithy.ShapeTypeBlob, Ext: &e_BlockData})
-var s_BlockIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlockIndex, Type: smithy.ShapeTypeInteger, Ext: &e_BlockIndex})
-var s_Blocks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Blocks, Members: &m_Blocks, Traits: &t8, Type: smithy.ShapeTypeList, Ext: &e_Blocks})
-var s_Blocks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBlock, Members: &mBlock, Type: smithy.ShapeTypeStructure, Ext: &e_Blocks_member})
-var s_BlockSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlockSize, Type: smithy.ShapeTypeInteger, Ext: &e_BlockSize})
-var s_BlockToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlockToken, Type: smithy.ShapeTypeString, Ext: &e_BlockToken})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var sChangedBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChangedBlock, Members: &mChangedBlock, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eChangedBlock})
-var sChangedBlock_BlockIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockIndex", ID: &i_BlockIndex, Type: smithy.ShapeTypeInteger, Ext: &eChangedBlock_BlockIndex})
-var sChangedBlock_FirstBlockToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FirstBlockToken", ID: &i_BlockToken, Type: smithy.ShapeTypeString, Ext: &eChangedBlock_FirstBlockToken})
-var sChangedBlock_SecondBlockToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecondBlockToken", ID: &i_BlockToken, Type: smithy.ShapeTypeString, Ext: &eChangedBlock_SecondBlockToken})
-var s_ChangedBlocks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChangedBlocks, Members: &m_ChangedBlocks, Type: smithy.ShapeTypeList, Ext: &e_ChangedBlocks})
-var s_ChangedBlocks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChangedBlock, Members: &mChangedBlock, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &e_ChangedBlocks_member})
-var s_ChangedBlocksCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChangedBlocksCount, Type: smithy.ShapeTypeInteger, Ext: &e_ChangedBlocksCount})
-var s_Checksum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Checksum, Type: smithy.ShapeTypeString, Ext: &e_Checksum})
-var sChecksumAggregationMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChecksumAggregationMethod, Members: &mChecksumAggregationMethod, Type: smithy.ShapeTypeEnum, Ext: &eChecksumAggregationMethod})
-var sChecksumAggregationMethod_CHECKSUM_AGGREGATION_LINEAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHECKSUM_AGGREGATION_LINEAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChecksumAggregationMethod_CHECKSUM_AGGREGATION_LINEAR})
-var sChecksumAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChecksumAlgorithm, Members: &mChecksumAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eChecksumAlgorithm})
-var sChecksumAlgorithm_CHECKSUM_ALGORITHM_SHA256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHECKSUM_ALGORITHM_SHA256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChecksumAlgorithm_CHECKSUM_ALGORITHM_SHA256})
-var sConcurrentLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConcurrentLimitExceededException, Members: &mConcurrentLimitExceededException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eConcurrentLimitExceededException})
-var sConcurrentLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConcurrentLimitExceededException_Message})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_DataLength = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLength, Type: smithy.ShapeTypeInteger, Ext: &e_DataLength})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &e_IdempotencyToken})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_OwnerId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OwnerId, Type: smithy.ShapeTypeString, Ext: &e_OwnerId})
-var s_PageToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &e_PageToken})
-var s_Progress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Progress, Type: smithy.ShapeTypeInteger, Ext: &e_Progress})
-var sRequestThrottledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestThrottledException, Members: &mRequestThrottledException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eRequestThrottledException})
-var sRequestThrottledException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eRequestThrottledException_Message})
-var sRequestThrottledException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iRequestThrottledExceptionReason, Members: &mRequestThrottledExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eRequestThrottledException_Reason})
-var sRequestThrottledExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestThrottledExceptionReason, Members: &mRequestThrottledExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eRequestThrottledExceptionReason})
-var sRequestThrottledExceptionReason_ACCOUNT_THROTTLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_THROTTLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequestThrottledExceptionReason_ACCOUNT_THROTTLED})
-var sRequestThrottledExceptionReason_DEPENDENCY_REQUEST_THROTTLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPENDENCY_REQUEST_THROTTLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequestThrottledExceptionReason_DEPENDENCY_REQUEST_THROTTLED})
-var sRequestThrottledExceptionReason_RESOURCE_LEVEL_THROTTLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_LEVEL_THROTTLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequestThrottledExceptionReason_RESOURCE_LEVEL_THROTTLE})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iResourceNotFoundExceptionReason, Members: &mResourceNotFoundExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eResourceNotFoundException_Reason})
-var sResourceNotFoundExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundExceptionReason, Members: &mResourceNotFoundExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eResourceNotFoundExceptionReason})
-var sResourceNotFoundExceptionReason_SNAPSHOT_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SNAPSHOT_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundExceptionReason_SNAPSHOT_NOT_FOUND})
-var sResourceNotFoundExceptionReason_GRANT_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GRANT_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundExceptionReason_GRANT_NOT_FOUND})
-var sResourceNotFoundExceptionReason_DEPENDENCY_RESOURCE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPENDENCY_RESOURCE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundExceptionReason_DEPENDENCY_RESOURCE_NOT_FOUND})
-var sResourceNotFoundExceptionReason_IMAGE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMAGE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundExceptionReason_IMAGE_NOT_FOUND})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sServiceQuotaExceededException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iServiceQuotaExceededExceptionReason, Members: &mServiceQuotaExceededExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eServiceQuotaExceededException_Reason})
-var sServiceQuotaExceededExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededExceptionReason, Members: &mServiceQuotaExceededExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eServiceQuotaExceededExceptionReason})
-var sServiceQuotaExceededExceptionReason_DEPENDENCY_SERVICE_QUOTA_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPENDENCY_SERVICE_QUOTA_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededExceptionReason_DEPENDENCY_SERVICE_QUOTA_EXCEEDED})
-var s_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &e_SnapshotId})
-var sSSEType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSSEType, Members: &mSSEType, Type: smithy.ShapeTypeEnum, Ext: &eSSEType})
-var sSSEType_SSE_EBS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSE_EBS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSSEType_SSE_EBS})
-var sSSEType_SSE_KMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSE_KMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSSEType_SSE_KMS})
-var sSSEType_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSSEType_NONE})
-var sStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eStatus})
-var sStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_COMPLETED})
-var sStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_PENDING})
-var sStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_ERROR})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &e_Tags})
-var s_Tags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_Tags_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_Timeout = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timeout, Type: smithy.ShapeTypeInteger, Ext: &e_Timeout})
-var s_TimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_TimeStamp})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_Reason})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_INVALID_CUSTOMER_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_CUSTOMER_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_CUSTOMER_KEY})
-var sValidationExceptionReason_INVALID_PAGE_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PAGE_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_PAGE_TOKEN})
-var sValidationExceptionReason_INVALID_BLOCK_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_BLOCK_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_BLOCK_TOKEN})
-var sValidationExceptionReason_INVALID_GRANT_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_GRANT_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_GRANT_TOKEN})
-var sValidationExceptionReason_INVALID_SNAPSHOT_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_SNAPSHOT_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_SNAPSHOT_ID})
-var sValidationExceptionReason_UNRELATED_SNAPSHOTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNRELATED_SNAPSHOTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNRELATED_SNAPSHOTS})
-var sValidationExceptionReason_INVALID_BLOCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_BLOCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_BLOCK})
-var sValidationExceptionReason_INVALID_CONTENT_ENCODING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_CONTENT_ENCODING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_CONTENT_ENCODING})
-var sValidationExceptionReason_INVALID_TAG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_TAG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_TAG})
-var sValidationExceptionReason_INVALID_DEPENDENCY_REQUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_DEPENDENCY_REQUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_DEPENDENCY_REQUEST})
-var sValidationExceptionReason_INVALID_PARAMETER_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PARAMETER_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_PARAMETER_VALUE})
-var sValidationExceptionReason_INVALID_VOLUME_SIZE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_VOLUME_SIZE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_VOLUME_SIZE})
-var sValidationExceptionReason_CONFLICTING_BLOCK_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONFLICTING_BLOCK_UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CONFLICTING_BLOCK_UPDATE})
-var sValidationExceptionReason_INVALID_IMAGE_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_IMAGE_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_IMAGE_ID})
-var sValidationExceptionReason_WRITE_REQUEST_TIMEOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WRITE_REQUEST_TIMEOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_WRITE_REQUEST_TIMEOUT})
-var s_VolumeSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeSize, Type: smithy.ShapeTypeLong, Ext: &e_VolumeSize})
-var sCompleteSnapshotRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteSnapshotRequest, Members: &mCompleteSnapshotRequest, Type: smithy.ShapeTypeStructure, Ext: &eCompleteSnapshotRequest})
-var sCompleteSnapshotRequest_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotId", ID: &i_SnapshotId, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eCompleteSnapshotRequest_SnapshotId})
-var sCompleteSnapshotRequest_ChangedBlocksCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangedBlocksCount", ID: &i_ChangedBlocksCount, Traits: &t16, Type: smithy.ShapeTypeInteger, Ext: &eCompleteSnapshotRequest_ChangedBlocksCount})
-var sCompleteSnapshotRequest_Checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Checksum", ID: &i_Checksum, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eCompleteSnapshotRequest_Checksum})
-var sCompleteSnapshotRequest_ChecksumAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumAlgorithm", ID: &iChecksumAlgorithm, Members: &mChecksumAlgorithm, Traits: &t18, Type: smithy.ShapeTypeEnum, Ext: &eCompleteSnapshotRequest_ChecksumAlgorithm})
-var sCompleteSnapshotRequest_ChecksumAggregationMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumAggregationMethod", ID: &iChecksumAggregationMethod, Members: &mChecksumAggregationMethod, Traits: &t19, Type: smithy.ShapeTypeEnum, Ext: &eCompleteSnapshotRequest_ChecksumAggregationMethod})
-var sCompleteSnapshotResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteSnapshotResponse, Members: &mCompleteSnapshotResponse, Type: smithy.ShapeTypeStructure, Ext: &eCompleteSnapshotResponse})
-var sCompleteSnapshotResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eCompleteSnapshotResponse_Status})
-var sGetSnapshotBlockRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSnapshotBlockRequest, Members: &mGetSnapshotBlockRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSnapshotBlockRequest})
-var sGetSnapshotBlockRequest_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotId", ID: &i_SnapshotId, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eGetSnapshotBlockRequest_SnapshotId})
-var sGetSnapshotBlockRequest_BlockIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockIndex", ID: &i_BlockIndex, Traits: &t15, Type: smithy.ShapeTypeInteger, Ext: &eGetSnapshotBlockRequest_BlockIndex})
-var sGetSnapshotBlockRequest_BlockToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockToken", ID: &i_BlockToken, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eGetSnapshotBlockRequest_BlockToken})
-var sGetSnapshotBlockResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSnapshotBlockResponse, Members: &mGetSnapshotBlockResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSnapshotBlockResponse})
-var sGetSnapshotBlockResponse_DataLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataLength", ID: &i_DataLength, Traits: &t21, Type: smithy.ShapeTypeInteger, Ext: &eGetSnapshotBlockResponse_DataLength})
-var sGetSnapshotBlockResponse_BlockData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockData", ID: &i_BlockData, Traits: &t22, Type: smithy.ShapeTypeBlob, Ext: &eGetSnapshotBlockResponse_BlockData})
-var sGetSnapshotBlockResponse_Checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Checksum", ID: &i_Checksum, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eGetSnapshotBlockResponse_Checksum})
-var sGetSnapshotBlockResponse_ChecksumAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumAlgorithm", ID: &iChecksumAlgorithm, Members: &mChecksumAlgorithm, Traits: &t18, Type: smithy.ShapeTypeEnum, Ext: &eGetSnapshotBlockResponse_ChecksumAlgorithm})
-var sListChangedBlocksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChangedBlocksRequest, Members: &mListChangedBlocksRequest, Type: smithy.ShapeTypeStructure, Ext: &eListChangedBlocksRequest})
-var sListChangedBlocksRequest_FirstSnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FirstSnapshotId", ID: &i_SnapshotId, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListChangedBlocksRequest_FirstSnapshotId})
-var sListChangedBlocksRequest_SecondSnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecondSnapshotId", ID: &i_SnapshotId, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eListChangedBlocksRequest_SecondSnapshotId})
-var sListChangedBlocksRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PageToken, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eListChangedBlocksRequest_NextToken})
-var sListChangedBlocksRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t25, Type: smithy.ShapeTypeInteger, Ext: &eListChangedBlocksRequest_MaxResults})
-var sListChangedBlocksRequest_StartingBlockIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartingBlockIndex", ID: &i_BlockIndex, Traits: &t26, Type: smithy.ShapeTypeInteger, Ext: &eListChangedBlocksRequest_StartingBlockIndex})
-var sListChangedBlocksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChangedBlocksResponse, Members: &mListChangedBlocksResponse, Type: smithy.ShapeTypeStructure, Ext: &eListChangedBlocksResponse})
-var sListChangedBlocksResponse_ChangedBlocks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangedBlocks", ID: &i_ChangedBlocks, Members: &m_ChangedBlocks, Type: smithy.ShapeTypeList, Ext: &eListChangedBlocksResponse_ChangedBlocks})
-var sListChangedBlocksResponse_ExpiryTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiryTime", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListChangedBlocksResponse_ExpiryTime})
-var sListChangedBlocksResponse_VolumeSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeSize", ID: &i_VolumeSize, Type: smithy.ShapeTypeLong, Ext: &eListChangedBlocksResponse_VolumeSize})
-var sListChangedBlocksResponse_BlockSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockSize", ID: &i_BlockSize, Type: smithy.ShapeTypeInteger, Ext: &eListChangedBlocksResponse_BlockSize})
-var sListChangedBlocksResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eListChangedBlocksResponse_NextToken})
-var sListSnapshotBlocksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSnapshotBlocksRequest, Members: &mListSnapshotBlocksRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSnapshotBlocksRequest})
-var sListSnapshotBlocksRequest_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotId", ID: &i_SnapshotId, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eListSnapshotBlocksRequest_SnapshotId})
-var sListSnapshotBlocksRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PageToken, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eListSnapshotBlocksRequest_NextToken})
-var sListSnapshotBlocksRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t25, Type: smithy.ShapeTypeInteger, Ext: &eListSnapshotBlocksRequest_MaxResults})
-var sListSnapshotBlocksRequest_StartingBlockIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartingBlockIndex", ID: &i_BlockIndex, Traits: &t26, Type: smithy.ShapeTypeInteger, Ext: &eListSnapshotBlocksRequest_StartingBlockIndex})
-var sListSnapshotBlocksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSnapshotBlocksResponse, Members: &mListSnapshotBlocksResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSnapshotBlocksResponse})
-var sListSnapshotBlocksResponse_Blocks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blocks", ID: &i_Blocks, Members: &m_Blocks, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eListSnapshotBlocksResponse_Blocks})
-var sListSnapshotBlocksResponse_ExpiryTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiryTime", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListSnapshotBlocksResponse_ExpiryTime})
-var sListSnapshotBlocksResponse_VolumeSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeSize", ID: &i_VolumeSize, Type: smithy.ShapeTypeLong, Ext: &eListSnapshotBlocksResponse_VolumeSize})
-var sListSnapshotBlocksResponse_BlockSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockSize", ID: &i_BlockSize, Type: smithy.ShapeTypeInteger, Ext: &eListSnapshotBlocksResponse_BlockSize})
-var sListSnapshotBlocksResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eListSnapshotBlocksResponse_NextToken})
-var sPutSnapshotBlockRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSnapshotBlockRequest, Members: &mPutSnapshotBlockRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutSnapshotBlockRequest})
-var sPutSnapshotBlockRequest_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotId", ID: &i_SnapshotId, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &ePutSnapshotBlockRequest_SnapshotId})
-var sPutSnapshotBlockRequest_BlockIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockIndex", ID: &i_BlockIndex, Traits: &t15, Type: smithy.ShapeTypeInteger, Ext: &ePutSnapshotBlockRequest_BlockIndex})
-var sPutSnapshotBlockRequest_BlockData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockData", ID: &i_BlockData, Traits: &t22, Type: smithy.ShapeTypeBlob, Ext: &ePutSnapshotBlockRequest_BlockData})
-var sPutSnapshotBlockRequest_DataLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataLength", ID: &i_DataLength, Traits: &t21, Type: smithy.ShapeTypeInteger, Ext: &ePutSnapshotBlockRequest_DataLength})
-var sPutSnapshotBlockRequest_Progress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Progress", ID: &i_Progress, Traits: &t27, Type: smithy.ShapeTypeInteger, Ext: &ePutSnapshotBlockRequest_Progress})
-var sPutSnapshotBlockRequest_Checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Checksum", ID: &i_Checksum, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &ePutSnapshotBlockRequest_Checksum})
-var sPutSnapshotBlockRequest_ChecksumAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumAlgorithm", ID: &iChecksumAlgorithm, Members: &mChecksumAlgorithm, Traits: &t18, Type: smithy.ShapeTypeEnum, Ext: &ePutSnapshotBlockRequest_ChecksumAlgorithm})
-var sPutSnapshotBlockResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSnapshotBlockResponse, Members: &mPutSnapshotBlockResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutSnapshotBlockResponse})
-var sPutSnapshotBlockResponse_Checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Checksum", ID: &i_Checksum, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &ePutSnapshotBlockResponse_Checksum})
-var sPutSnapshotBlockResponse_ChecksumAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChecksumAlgorithm", ID: &iChecksumAlgorithm, Members: &mChecksumAlgorithm, Traits: &t18, Type: smithy.ShapeTypeEnum, Ext: &ePutSnapshotBlockResponse_ChecksumAlgorithm})
-var sStartSnapshotRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSnapshotRequest, Members: &mStartSnapshotRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartSnapshotRequest})
-var sStartSnapshotRequest_VolumeSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeSize", ID: &i_VolumeSize, Type: smithy.ShapeTypeLong, Ext: &eStartSnapshotRequest_VolumeSize})
-var sStartSnapshotRequest_ParentSnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentSnapshotId", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &eStartSnapshotRequest_ParentSnapshotId})
-var sStartSnapshotRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eStartSnapshotRequest_Tags})
-var sStartSnapshotRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eStartSnapshotRequest_Description})
-var sStartSnapshotRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eStartSnapshotRequest_ClientToken})
-var sStartSnapshotRequest_Encrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encrypted", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartSnapshotRequest_Encrypted})
-var sStartSnapshotRequest_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eStartSnapshotRequest_KmsKeyArn})
-var sStartSnapshotRequest_Timeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timeout", ID: &i_Timeout, Type: smithy.ShapeTypeInteger, Ext: &eStartSnapshotRequest_Timeout})
-var sStartSnapshotResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSnapshotResponse, Members: &mStartSnapshotResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartSnapshotResponse})
-var sStartSnapshotResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eStartSnapshotResponse_Description})
-var sStartSnapshotResponse_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotId", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &eStartSnapshotResponse_SnapshotId})
-var sStartSnapshotResponse_OwnerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerId", ID: &i_OwnerId, Type: smithy.ShapeTypeString, Ext: &eStartSnapshotResponse_OwnerId})
-var sStartSnapshotResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartSnapshotResponse_Status})
-var sStartSnapshotResponse_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartSnapshotResponse_StartTime})
-var sStartSnapshotResponse_VolumeSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeSize", ID: &i_VolumeSize, Type: smithy.ShapeTypeLong, Ext: &eStartSnapshotResponse_VolumeSize})
-var sStartSnapshotResponse_BlockSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockSize", ID: &i_BlockSize, Type: smithy.ShapeTypeInteger, Ext: &eStartSnapshotResponse_BlockSize})
-var sStartSnapshotResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eStartSnapshotResponse_Tags})
-var sStartSnapshotResponse_ParentSnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentSnapshotId", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &eStartSnapshotResponse_ParentSnapshotId})
-var sStartSnapshotResponse_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eStartSnapshotResponse_KmsKeyArn})
-var sStartSnapshotResponse_SseType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SseType", ID: &iSSEType, Members: &mSSEType, Type: smithy.ShapeTypeEnum, Ext: &eStartSnapshotResponse_SseType})
-
-var CompleteSnapshot = &sCompleteSnapshot
-
-var GetSnapshotBlock = &sGetSnapshotBlock
-
-var ListChangedBlocks = &sListChangedBlocks
-
-var ListSnapshotBlocks = &sListSnapshotBlocks
-
-var PutSnapshotBlock = &sPutSnapshotBlock
-
-var StartSnapshot = &sStartSnapshot
-
-var _Ebs = &s_Ebs
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-var AccessDeniedException_Reason = &sAccessDeniedException_Reason
-
-var AccessDeniedExceptionReason = &sAccessDeniedExceptionReason
-var AccessDeniedExceptionReason_UNAUTHORIZED_ACCOUNT = &sAccessDeniedExceptionReason_UNAUTHORIZED_ACCOUNT
-var AccessDeniedExceptionReason_DEPENDENCY_ACCESS_DENIED = &sAccessDeniedExceptionReason_DEPENDENCY_ACCESS_DENIED
-
-var Block = &sBlock
-var Block_BlockIndex = &sBlock_BlockIndex
-var Block_BlockToken = &sBlock_BlockToken
-
-var _BlockData = &s_BlockData
-
-var _BlockIndex = &s_BlockIndex
-
-var _Blocks = &s_Blocks
-var _Blocks_member = &s_Blocks_member
-
-var _BlockSize = &s_BlockSize
-
-var _BlockToken = &s_BlockToken
-
-var _Boolean = &s_Boolean
-
-var ChangedBlock = &sChangedBlock
-var ChangedBlock_BlockIndex = &sChangedBlock_BlockIndex
-var ChangedBlock_FirstBlockToken = &sChangedBlock_FirstBlockToken
-var ChangedBlock_SecondBlockToken = &sChangedBlock_SecondBlockToken
-
-var _ChangedBlocks = &s_ChangedBlocks
-var _ChangedBlocks_member = &s_ChangedBlocks_member
-
-var _ChangedBlocksCount = &s_ChangedBlocksCount
-
-var _Checksum = &s_Checksum
-
-var ChecksumAggregationMethod = &sChecksumAggregationMethod
-var ChecksumAggregationMethod_CHECKSUM_AGGREGATION_LINEAR = &sChecksumAggregationMethod_CHECKSUM_AGGREGATION_LINEAR
-
-var ChecksumAlgorithm = &sChecksumAlgorithm
-var ChecksumAlgorithm_CHECKSUM_ALGORITHM_SHA256 = &sChecksumAlgorithm_CHECKSUM_ALGORITHM_SHA256
-
-var ConcurrentLimitExceededException = &sConcurrentLimitExceededException
-var ConcurrentLimitExceededException_Message = &sConcurrentLimitExceededException_Message
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var _DataLength = &s_DataLength
-
-var _Description = &s_Description
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _IdempotencyToken = &s_IdempotencyToken
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var _MaxResults = &s_MaxResults
-
-var _OwnerId = &s_OwnerId
-
-var _PageToken = &s_PageToken
-
-var _Progress = &s_Progress
-
-var RequestThrottledException = &sRequestThrottledException
-var RequestThrottledException_Message = &sRequestThrottledException_Message
-var RequestThrottledException_Reason = &sRequestThrottledException_Reason
-
-var RequestThrottledExceptionReason = &sRequestThrottledExceptionReason
-var RequestThrottledExceptionReason_ACCOUNT_THROTTLED = &sRequestThrottledExceptionReason_ACCOUNT_THROTTLED
-var RequestThrottledExceptionReason_DEPENDENCY_REQUEST_THROTTLED = &sRequestThrottledExceptionReason_DEPENDENCY_REQUEST_THROTTLED
-var RequestThrottledExceptionReason_RESOURCE_LEVEL_THROTTLE = &sRequestThrottledExceptionReason_RESOURCE_LEVEL_THROTTLE
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_Reason = &sResourceNotFoundException_Reason
-
-var ResourceNotFoundExceptionReason = &sResourceNotFoundExceptionReason
-var ResourceNotFoundExceptionReason_SNAPSHOT_NOT_FOUND = &sResourceNotFoundExceptionReason_SNAPSHOT_NOT_FOUND
-var ResourceNotFoundExceptionReason_GRANT_NOT_FOUND = &sResourceNotFoundExceptionReason_GRANT_NOT_FOUND
-var ResourceNotFoundExceptionReason_DEPENDENCY_RESOURCE_NOT_FOUND = &sResourceNotFoundExceptionReason_DEPENDENCY_RESOURCE_NOT_FOUND
-var ResourceNotFoundExceptionReason_IMAGE_NOT_FOUND = &sResourceNotFoundExceptionReason_IMAGE_NOT_FOUND
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-var ServiceQuotaExceededException_Reason = &sServiceQuotaExceededException_Reason
-
-var ServiceQuotaExceededExceptionReason = &sServiceQuotaExceededExceptionReason
-var ServiceQuotaExceededExceptionReason_DEPENDENCY_SERVICE_QUOTA_EXCEEDED = &sServiceQuotaExceededExceptionReason_DEPENDENCY_SERVICE_QUOTA_EXCEEDED
-
-var _SnapshotId = &s_SnapshotId
-
-var SSEType = &sSSEType
-var SSEType_SSE_EBS = &sSSEType_SSE_EBS
-var SSEType_SSE_KMS = &sSSEType_SSE_KMS
-var SSEType_NONE = &sSSEType_NONE
-
-var Status = &sStatus
-var Status_COMPLETED = &sStatus_COMPLETED
-var Status_PENDING = &sStatus_PENDING
-var Status_ERROR = &sStatus_ERROR
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _Tags = &s_Tags
-var _Tags_member = &s_Tags_member
-
-var _TagValue = &s_TagValue
-
-var _Timeout = &s_Timeout
-
-var _TimeStamp = &s_TimeStamp
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_Reason = &sValidationException_Reason
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_INVALID_CUSTOMER_KEY = &sValidationExceptionReason_INVALID_CUSTOMER_KEY
-var ValidationExceptionReason_INVALID_PAGE_TOKEN = &sValidationExceptionReason_INVALID_PAGE_TOKEN
-var ValidationExceptionReason_INVALID_BLOCK_TOKEN = &sValidationExceptionReason_INVALID_BLOCK_TOKEN
-var ValidationExceptionReason_INVALID_GRANT_TOKEN = &sValidationExceptionReason_INVALID_GRANT_TOKEN
-var ValidationExceptionReason_INVALID_SNAPSHOT_ID = &sValidationExceptionReason_INVALID_SNAPSHOT_ID
-var ValidationExceptionReason_UNRELATED_SNAPSHOTS = &sValidationExceptionReason_UNRELATED_SNAPSHOTS
-var ValidationExceptionReason_INVALID_BLOCK = &sValidationExceptionReason_INVALID_BLOCK
-var ValidationExceptionReason_INVALID_CONTENT_ENCODING = &sValidationExceptionReason_INVALID_CONTENT_ENCODING
-var ValidationExceptionReason_INVALID_TAG = &sValidationExceptionReason_INVALID_TAG
-var ValidationExceptionReason_INVALID_DEPENDENCY_REQUEST = &sValidationExceptionReason_INVALID_DEPENDENCY_REQUEST
-var ValidationExceptionReason_INVALID_PARAMETER_VALUE = &sValidationExceptionReason_INVALID_PARAMETER_VALUE
-var ValidationExceptionReason_INVALID_VOLUME_SIZE = &sValidationExceptionReason_INVALID_VOLUME_SIZE
-var ValidationExceptionReason_CONFLICTING_BLOCK_UPDATE = &sValidationExceptionReason_CONFLICTING_BLOCK_UPDATE
-var ValidationExceptionReason_INVALID_IMAGE_ID = &sValidationExceptionReason_INVALID_IMAGE_ID
-var ValidationExceptionReason_WRITE_REQUEST_TIMEOUT = &sValidationExceptionReason_WRITE_REQUEST_TIMEOUT
-
-var _VolumeSize = &s_VolumeSize
-
-var CompleteSnapshotRequest = &sCompleteSnapshotRequest
-var CompleteSnapshotRequest_SnapshotId = &sCompleteSnapshotRequest_SnapshotId
-var CompleteSnapshotRequest_ChangedBlocksCount = &sCompleteSnapshotRequest_ChangedBlocksCount
-var CompleteSnapshotRequest_Checksum = &sCompleteSnapshotRequest_Checksum
-var CompleteSnapshotRequest_ChecksumAlgorithm = &sCompleteSnapshotRequest_ChecksumAlgorithm
-var CompleteSnapshotRequest_ChecksumAggregationMethod = &sCompleteSnapshotRequest_ChecksumAggregationMethod
-
-var CompleteSnapshotResponse = &sCompleteSnapshotResponse
-var CompleteSnapshotResponse_Status = &sCompleteSnapshotResponse_Status
-
-var GetSnapshotBlockRequest = &sGetSnapshotBlockRequest
-var GetSnapshotBlockRequest_SnapshotId = &sGetSnapshotBlockRequest_SnapshotId
-var GetSnapshotBlockRequest_BlockIndex = &sGetSnapshotBlockRequest_BlockIndex
-var GetSnapshotBlockRequest_BlockToken = &sGetSnapshotBlockRequest_BlockToken
-
-var GetSnapshotBlockResponse = &sGetSnapshotBlockResponse
-var GetSnapshotBlockResponse_DataLength = &sGetSnapshotBlockResponse_DataLength
-var GetSnapshotBlockResponse_BlockData = &sGetSnapshotBlockResponse_BlockData
-var GetSnapshotBlockResponse_Checksum = &sGetSnapshotBlockResponse_Checksum
-var GetSnapshotBlockResponse_ChecksumAlgorithm = &sGetSnapshotBlockResponse_ChecksumAlgorithm
-
-var ListChangedBlocksRequest = &sListChangedBlocksRequest
-var ListChangedBlocksRequest_FirstSnapshotId = &sListChangedBlocksRequest_FirstSnapshotId
-var ListChangedBlocksRequest_SecondSnapshotId = &sListChangedBlocksRequest_SecondSnapshotId
-var ListChangedBlocksRequest_NextToken = &sListChangedBlocksRequest_NextToken
-var ListChangedBlocksRequest_MaxResults = &sListChangedBlocksRequest_MaxResults
-var ListChangedBlocksRequest_StartingBlockIndex = &sListChangedBlocksRequest_StartingBlockIndex
-
-var ListChangedBlocksResponse = &sListChangedBlocksResponse
-var ListChangedBlocksResponse_ChangedBlocks = &sListChangedBlocksResponse_ChangedBlocks
-var ListChangedBlocksResponse_ExpiryTime = &sListChangedBlocksResponse_ExpiryTime
-var ListChangedBlocksResponse_VolumeSize = &sListChangedBlocksResponse_VolumeSize
-var ListChangedBlocksResponse_BlockSize = &sListChangedBlocksResponse_BlockSize
-var ListChangedBlocksResponse_NextToken = &sListChangedBlocksResponse_NextToken
-
-var ListSnapshotBlocksRequest = &sListSnapshotBlocksRequest
-var ListSnapshotBlocksRequest_SnapshotId = &sListSnapshotBlocksRequest_SnapshotId
-var ListSnapshotBlocksRequest_NextToken = &sListSnapshotBlocksRequest_NextToken
-var ListSnapshotBlocksRequest_MaxResults = &sListSnapshotBlocksRequest_MaxResults
-var ListSnapshotBlocksRequest_StartingBlockIndex = &sListSnapshotBlocksRequest_StartingBlockIndex
-
-var ListSnapshotBlocksResponse = &sListSnapshotBlocksResponse
-var ListSnapshotBlocksResponse_Blocks = &sListSnapshotBlocksResponse_Blocks
-var ListSnapshotBlocksResponse_ExpiryTime = &sListSnapshotBlocksResponse_ExpiryTime
-var ListSnapshotBlocksResponse_VolumeSize = &sListSnapshotBlocksResponse_VolumeSize
-var ListSnapshotBlocksResponse_BlockSize = &sListSnapshotBlocksResponse_BlockSize
-var ListSnapshotBlocksResponse_NextToken = &sListSnapshotBlocksResponse_NextToken
-
-var PutSnapshotBlockRequest = &sPutSnapshotBlockRequest
-var PutSnapshotBlockRequest_SnapshotId = &sPutSnapshotBlockRequest_SnapshotId
-var PutSnapshotBlockRequest_BlockIndex = &sPutSnapshotBlockRequest_BlockIndex
-var PutSnapshotBlockRequest_BlockData = &sPutSnapshotBlockRequest_BlockData
-var PutSnapshotBlockRequest_DataLength = &sPutSnapshotBlockRequest_DataLength
-var PutSnapshotBlockRequest_Progress = &sPutSnapshotBlockRequest_Progress
-var PutSnapshotBlockRequest_Checksum = &sPutSnapshotBlockRequest_Checksum
-var PutSnapshotBlockRequest_ChecksumAlgorithm = &sPutSnapshotBlockRequest_ChecksumAlgorithm
-
-var PutSnapshotBlockResponse = &sPutSnapshotBlockResponse
-var PutSnapshotBlockResponse_Checksum = &sPutSnapshotBlockResponse_Checksum
-var PutSnapshotBlockResponse_ChecksumAlgorithm = &sPutSnapshotBlockResponse_ChecksumAlgorithm
-
-var StartSnapshotRequest = &sStartSnapshotRequest
-var StartSnapshotRequest_VolumeSize = &sStartSnapshotRequest_VolumeSize
-var StartSnapshotRequest_ParentSnapshotId = &sStartSnapshotRequest_ParentSnapshotId
-var StartSnapshotRequest_Tags = &sStartSnapshotRequest_Tags
-var StartSnapshotRequest_Description = &sStartSnapshotRequest_Description
-var StartSnapshotRequest_ClientToken = &sStartSnapshotRequest_ClientToken
-var StartSnapshotRequest_Encrypted = &sStartSnapshotRequest_Encrypted
-var StartSnapshotRequest_KmsKeyArn = &sStartSnapshotRequest_KmsKeyArn
-var StartSnapshotRequest_Timeout = &sStartSnapshotRequest_Timeout
-
-var StartSnapshotResponse = &sStartSnapshotResponse
-var StartSnapshotResponse_Description = &sStartSnapshotResponse_Description
-var StartSnapshotResponse_SnapshotId = &sStartSnapshotResponse_SnapshotId
-var StartSnapshotResponse_OwnerId = &sStartSnapshotResponse_OwnerId
-var StartSnapshotResponse_Status = &sStartSnapshotResponse_Status
-var StartSnapshotResponse_StartTime = &sStartSnapshotResponse_StartTime
-var StartSnapshotResponse_VolumeSize = &sStartSnapshotResponse_VolumeSize
-var StartSnapshotResponse_BlockSize = &sStartSnapshotResponse_BlockSize
-var StartSnapshotResponse_Tags = &sStartSnapshotResponse_Tags
-var StartSnapshotResponse_ParentSnapshotId = &sStartSnapshotResponse_ParentSnapshotId
-var StartSnapshotResponse_KmsKeyArn = &sStartSnapshotResponse_KmsKeyArn
-var StartSnapshotResponse_SseType = &sStartSnapshotResponse_SseType
-
-var Ebs = &smithy.ServiceSchema{Schema: &s_Ebs, Version: "2019-11-02"}
+var sHZl2 = s(&iHZl2, nil, &t1, kO, &eHZl2)
+var s1hj6 = s(&i1hj6, nil, &t2, kO, &e1hj6)
+var sbMjv = s(&ibMjv, nil, &t3, kO, &ebMjv)
+var siuGN = s(&iiuGN, nil, &t4, kO, &eiuGN)
+var sHpF1 = s(&iHpF1, nil, &t5, kO, &eHpF1)
+var sEFe3 = s(&iEFe3, nil, &t6, kO, &eEFe3)
+var sKNGp = s(&iKNGp, nil, nil, kV, &eKNGp)
+var srhKV = s(&irhKV, &mrhKV, &t7, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var sSATV = f("Reason", &iL5m1, &mL5m1, nil, ke, &eSATV)
+var sL5m1 = s(&iL5m1, &mL5m1, nil, ke, &eL5m1)
+var sLQXx = f("UNAUTHORIZED_ACCOUNT", &pUnit, nil, nil, kT, &eLQXx)
+var sJXYg = f("DEPENDENCY_ACCESS_DENIED", &pUnit, nil, nil, kT, &eJXYg)
+var s8Qbo = s(&i8Qbo, &m8Qbo, nil, kT, &e8Qbo)
+var s8Gmy = f("BlockIndex", &iW451, nil, nil, ki, &e8Gmy)
+var sr3wB = f("BlockToken", &iaG68, nil, nil, ks, &er3wB)
+var sySX3 = s(&iySX3, nil, &t8, kb, &eySX3)
+var sW451 = s(&iW451, nil, nil, ki, &eW451)
+var sY1Uy = s(&iY1Uy, &mY1Uy, &t9, kL, &eY1Uy)
+var sqRnI = f("member", &i8Qbo, &m8Qbo, nil, kT, &eqRnI)
+var s8QuN = s(&i8QuN, nil, nil, ki, &e8QuN)
+var saG68 = s(&iaG68, nil, nil, ks, &eaG68)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sK3x2 = s(&iK3x2, &mK3x2, &t9, kT, &eK3x2)
+var sSCei = f("BlockIndex", &iW451, nil, nil, ki, &eSCei)
+var sIbOr = f("FirstBlockToken", &iaG68, nil, nil, ks, &eIbOr)
+var s1TnZ = f("SecondBlockToken", &iaG68, nil, nil, ks, &e1TnZ)
+var s8hqN = s(&i8hqN, &m8hqN, nil, kL, &e8hqN)
+var sWzUa = f("member", &iK3x2, &mK3x2, &t10, kT, &eWzUa)
+var sgbnB = s(&igbnB, nil, nil, ki, &egbnB)
+var sMFIi = s(&iMFIi, nil, nil, ks, &eMFIi)
+var sIUoF = s(&iIUoF, &mIUoF, nil, ke, &eIUoF)
+var s5Kmy = f("CHECKSUM_AGGREGATION_LINEAR", &pUnit, nil, nil, kT, &e5Kmy)
+var sbd3x = s(&ibd3x, &mbd3x, nil, ke, &ebd3x)
+var svMyJ = f("CHECKSUM_ALGORITHM_SHA256", &pUnit, nil, nil, kT, &evMyJ)
+var sRSho = s(&iRSho, &mRSho, &t11, kT, &eRSho)
+var srWMh = f("Message", &iuPT3, nil, nil, ks, &erWMh)
+var srXRE = s(&irXRE, &mrXRE, &t12, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var sUtZa = s(&iUtZa, nil, nil, ki, &eUtZa)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var sw1MU = s(&iw1MU, &mw1MU, &t13, kT, &ew1MU)
+var svx6u = f("Message", &iuPT3, nil, nil, ks, &evx6u)
+var sNyb9 = s(&iNyb9, nil, &t9, ks, &eNyb9)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sDYTt = s(&iDYTt, nil, nil, ks, &eDYTt)
+var sYH1Y = s(&iYH1Y, nil, nil, ks, &eYH1Y)
+var sWRzw = s(&iWRzw, nil, nil, ki, &eWRzw)
+var sE9qX = s(&iE9qX, &mE9qX, &t11, kT, &eE9qX)
+var scELV = f("Message", &iuPT3, nil, nil, ks, &ecELV)
+var sK56h = f("Reason", &ib11S, &mb11S, nil, ke, &eK56h)
+var sb11S = s(&ib11S, &mb11S, nil, ke, &eb11S)
+var snAqv = f("ACCOUNT_THROTTLED", &pUnit, nil, nil, kT, &enAqv)
+var s67wV = f("DEPENDENCY_REQUEST_THROTTLED", &pUnit, nil, nil, kT, &e67wV)
+var swPOz = f("RESOURCE_LEVEL_THROTTLE", &pUnit, nil, nil, kT, &ewPOz)
+var svunP = s(&ivunP, &mvunP, &t14, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var saJTV = f("Reason", &i0P8m, &m0P8m, nil, ke, &eaJTV)
+var s0P8m = s(&i0P8m, &m0P8m, nil, ke, &e0P8m)
+var s8Dq3 = f("SNAPSHOT_NOT_FOUND", &pUnit, nil, nil, kT, &e8Dq3)
+var s4JcJ = f("GRANT_NOT_FOUND", &pUnit, nil, nil, kT, &e4JcJ)
+var sAHHj = f("DEPENDENCY_RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &eAHHj)
+var srkm2 = f("IMAGE_NOT_FOUND", &pUnit, nil, nil, kT, &erkm2)
+var s0a0b = s(&i0a0b, &m0a0b, &t15, kT, &e0a0b)
+var sCqnO = f("Message", &iuPT3, nil, nil, ks, &eCqnO)
+var sgyed = f("Reason", &iVm8P, &mVm8P, nil, ke, &egyed)
+var sVm8P = s(&iVm8P, &mVm8P, nil, ke, &eVm8P)
+var skoWl = f("DEPENDENCY_SERVICE_QUOTA_EXCEEDED", &pUnit, nil, nil, kT, &ekoWl)
+var sTo43 = s(&iTo43, nil, nil, ks, &eTo43)
+var sQE3k = s(&iQE3k, &mQE3k, nil, ke, &eQE3k)
+var sYEa9 = f("SSE_EBS", &pUnit, nil, nil, kT, &eYEa9)
+var s5Uv6 = f("SSE_KMS", &pUnit, nil, nil, kT, &e5Uv6)
+var s5Sh1 = f("NONE", &pUnit, nil, nil, kT, &e5Sh1)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var sy2gY = f("COMPLETED", &pUnit, nil, nil, kT, &ey2gY)
+var sIajc = f("PENDING", &pUnit, nil, nil, kT, &eIajc)
+var sxIP4 = f("ERROR", &pUnit, nil, nil, kT, &exIP4)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var s2PGK = s(&i2PGK, nil, nil, ki, &e2PGK)
+var sPtMB = s(&iPtMB, nil, nil, kt, &ePtMB)
+var sOfYK = s(&iOfYK, &mOfYK, &t11, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sYf1p = f("INVALID_CUSTOMER_KEY", &pUnit, nil, nil, kT, &eYf1p)
+var sgzA0 = f("INVALID_PAGE_TOKEN", &pUnit, nil, nil, kT, &egzA0)
+var svfZI = f("INVALID_BLOCK_TOKEN", &pUnit, nil, nil, kT, &evfZI)
+var sIDpu = f("INVALID_GRANT_TOKEN", &pUnit, nil, nil, kT, &eIDpu)
+var sVBaf = f("INVALID_SNAPSHOT_ID", &pUnit, nil, nil, kT, &eVBaf)
+var sLXI3 = f("UNRELATED_SNAPSHOTS", &pUnit, nil, nil, kT, &eLXI3)
+var sD50b = f("INVALID_BLOCK", &pUnit, nil, nil, kT, &eD50b)
+var sWX2s = f("INVALID_CONTENT_ENCODING", &pUnit, nil, nil, kT, &eWX2s)
+var sgppH = f("INVALID_TAG", &pUnit, nil, nil, kT, &egppH)
+var sHs9k = f("INVALID_DEPENDENCY_REQUEST", &pUnit, nil, nil, kT, &eHs9k)
+var sbvKf = f("INVALID_PARAMETER_VALUE", &pUnit, nil, nil, kT, &ebvKf)
+var smH9j = f("INVALID_VOLUME_SIZE", &pUnit, nil, nil, kT, &emH9j)
+var s2caA = f("CONFLICTING_BLOCK_UPDATE", &pUnit, nil, nil, kT, &e2caA)
+var s3Pke = f("INVALID_IMAGE_ID", &pUnit, nil, nil, kT, &e3Pke)
+var smCeK = f("WRITE_REQUEST_TIMEOUT", &pUnit, nil, nil, kT, &emCeK)
+var slIpj = s(&ilIpj, nil, nil, kl, &elIpj)
+var sVPNL = s(&iVPNL, &mVPNL, nil, kT, &eVPNL)
+var sMzwv = f("SnapshotId", &iTo43, nil, &t16, ks, &eMzwv)
+var shy4Z = f("ChangedBlocksCount", &igbnB, nil, &t17, ki, &ehy4Z)
+var s4jXt = f("Checksum", &iMFIi, nil, &t18, ks, &e4jXt)
+var sYAAX = f("ChecksumAlgorithm", &ibd3x, &mbd3x, &t19, ke, &eYAAX)
+var su4HX = f("ChecksumAggregationMethod", &iIUoF, &mIUoF, &t20, ke, &eu4HX)
+var sAfPG = s(&iAfPG, &mAfPG, nil, kT, &eAfPG)
+var sgizD = f("Status", &ic8Ol, &mc8Ol, nil, ke, &egizD)
+var su2b4 = s(&iu2b4, &mu2b4, nil, kT, &eu2b4)
+var s396z = f("SnapshotId", &iTo43, nil, &t16, ks, &e396z)
+var sjr6Y = f("BlockIndex", &iW451, nil, &t16, ki, &ejr6Y)
+var sRV71 = f("BlockToken", &iaG68, nil, &t21, ks, &eRV71)
+var sEM7p = s(&iEM7p, &mEM7p, nil, kT, &eEM7p)
+var sD2Nf = f("DataLength", &iUtZa, nil, &t22, ki, &eD2Nf)
+var s3OJD = f("BlockData", &iySX3, nil, &t23, kb, &e3OJD)
+var sQ5HZ = f("Checksum", &iMFIi, nil, &t18, ks, &eQ5HZ)
+var szcWK = f("ChecksumAlgorithm", &ibd3x, &mbd3x, &t19, ke, &ezcWK)
+var sec16 = s(&iec16, &mec16, nil, kT, &eec16)
+var suDIW = f("FirstSnapshotId", &iTo43, nil, &t24, ks, &euDIW)
+var sv6eo = f("SecondSnapshotId", &iTo43, nil, &t16, ks, &ev6eo)
+var sEHuH = f("NextToken", &iYH1Y, nil, &t25, ks, &eEHuH)
+var sXms3 = f("MaxResults", &iXYwW, nil, &t26, ki, &eXms3)
+var sr0pR = f("StartingBlockIndex", &iW451, nil, &t27, ki, &er0pR)
+var seOI6 = s(&ieOI6, &meOI6, nil, kT, &eeOI6)
+var svTKp = f("ChangedBlocks", &i8hqN, &m8hqN, nil, kL, &evTKp)
+var s3tOo = f("ExpiryTime", &iPtMB, nil, nil, kt, &e3tOo)
+var sMceM = f("VolumeSize", &ilIpj, nil, nil, kl, &eMceM)
+var sLjOZ = f("BlockSize", &i8QuN, nil, nil, ki, &eLjOZ)
+var skFqv = f("NextToken", &iYH1Y, nil, nil, ks, &ekFqv)
+var sk9hg = s(&ik9hg, &mk9hg, nil, kT, &ek9hg)
+var sUBkr = f("SnapshotId", &iTo43, nil, &t16, ks, &eUBkr)
+var sriPB = f("NextToken", &iYH1Y, nil, &t25, ks, &eriPB)
+var sxaXO = f("MaxResults", &iXYwW, nil, &t26, ki, &exaXO)
+var sJgik = f("StartingBlockIndex", &iW451, nil, &t27, ki, &eJgik)
+var s11yf = s(&i11yf, &m11yf, nil, kT, &e11yf)
+var sQ7uu = f("Blocks", &iY1Uy, &mY1Uy, &t10, kL, &eQ7uu)
+var s9qPs = f("ExpiryTime", &iPtMB, nil, nil, kt, &e9qPs)
+var sq2QE = f("VolumeSize", &ilIpj, nil, nil, kl, &eq2QE)
+var s5vgP = f("BlockSize", &i8QuN, nil, nil, ki, &e5vgP)
+var sRETf = f("NextToken", &iYH1Y, nil, nil, ks, &eRETf)
+var sHdzi = s(&iHdzi, &mHdzi, nil, kT, &eHdzi)
+var spMo2 = f("SnapshotId", &iTo43, nil, &t16, ks, &epMo2)
+var s52GG = f("BlockIndex", &iW451, nil, &t16, ki, &e52GG)
+var sqveC = f("BlockData", &iySX3, nil, &t23, kb, &eqveC)
+var sR9v4 = f("DataLength", &iUtZa, nil, &t22, ki, &eR9v4)
+var swGMc = f("Progress", &iWRzw, nil, &t28, ki, &ewGMc)
+var sKe68 = f("Checksum", &iMFIi, nil, &t18, ks, &eKe68)
+var sJ5oN = f("ChecksumAlgorithm", &ibd3x, &mbd3x, &t19, ke, &eJ5oN)
+var sdu5C = s(&idu5C, &mdu5C, nil, kT, &edu5C)
+var sgBJR = f("Checksum", &iMFIi, nil, &t18, ks, &egBJR)
+var sRee6 = f("ChecksumAlgorithm", &ibd3x, &mbd3x, &t19, ke, &eRee6)
+var sn5ST = s(&in5ST, &mn5ST, nil, kT, &en5ST)
+var s4tdx = f("VolumeSize", &ilIpj, nil, nil, kl, &e4tdx)
+var sebaG = f("ParentSnapshotId", &iTo43, nil, nil, ks, &eebaG)
+var sR8vy = f("Tags", &ioKcR, &moKcR, nil, kL, &eR8vy)
+var sAQUc = f("Description", &iaKgY, nil, nil, ks, &eAQUc)
+var sUNRI = f("ClientToken", &ieXvk, nil, nil, ks, &eUNRI)
+var sdpue = f("Encrypted", &iQ92R, nil, nil, kz, &edpue)
+var sH5qd = f("KmsKeyArn", &iNyb9, nil, &t10, ks, &eH5qd)
+var sC9E7 = f("Timeout", &i2PGK, nil, nil, ki, &eC9E7)
+var sJRSJ = s(&iJRSJ, &mJRSJ, nil, kT, &eJRSJ)
+var s7T4k = f("Description", &iaKgY, nil, nil, ks, &e7T4k)
+var s66wL = f("SnapshotId", &iTo43, nil, nil, ks, &e66wL)
+var sx7VD = f("OwnerId", &iDYTt, nil, nil, ks, &ex7VD)
+var sLHaC = f("Status", &ic8Ol, &mc8Ol, nil, ke, &eLHaC)
+var s5b4n = f("StartTime", &iPtMB, nil, nil, kt, &e5b4n)
+var sRrG2 = f("VolumeSize", &ilIpj, nil, nil, kl, &eRrG2)
+var sPta2 = f("BlockSize", &i8QuN, nil, nil, ki, &ePta2)
+var sqEHy = f("Tags", &ioKcR, &moKcR, nil, kL, &eqEHy)
+var sisaP = f("ParentSnapshotId", &iTo43, nil, nil, ks, &eisaP)
+var s2IHk = f("KmsKeyArn", &iNyb9, nil, &t10, ks, &e2IHk)
+var sArLD = f("SseType", &iQE3k, &mQE3k, nil, ke, &eArLD)
+
+var CompleteSnapshot = &sHZl2
+
+var GetSnapshotBlock = &s1hj6
+
+var ListChangedBlocks = &sbMjv
+
+var ListSnapshotBlocks = &siuGN
+
+var PutSnapshotBlock = &sHpF1
+
+var StartSnapshot = &sEFe3
+
+var _Ebs = &sKNGp
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+var AccessDeniedException_Reason = &sSATV
+
+var AccessDeniedExceptionReason = &sL5m1
+var AccessDeniedExceptionReason_UNAUTHORIZED_ACCOUNT = &sLQXx
+var AccessDeniedExceptionReason_DEPENDENCY_ACCESS_DENIED = &sJXYg
+
+var Block = &s8Qbo
+var Block_BlockIndex = &s8Gmy
+var Block_BlockToken = &sr3wB
+
+var _BlockData = &sySX3
+
+var _BlockIndex = &sW451
+
+var _Blocks = &sY1Uy
+var _Blocks_member = &sqRnI
+
+var _BlockSize = &s8QuN
+
+var _BlockToken = &saG68
+
+var _Boolean = &sQ92R
+
+var ChangedBlock = &sK3x2
+var ChangedBlock_BlockIndex = &sSCei
+var ChangedBlock_FirstBlockToken = &sIbOr
+var ChangedBlock_SecondBlockToken = &s1TnZ
+
+var _ChangedBlocks = &s8hqN
+var _ChangedBlocks_member = &sWzUa
+
+var _ChangedBlocksCount = &sgbnB
+
+var _Checksum = &sMFIi
+
+var ChecksumAggregationMethod = &sIUoF
+var ChecksumAggregationMethod_CHECKSUM_AGGREGATION_LINEAR = &s5Kmy
+
+var ChecksumAlgorithm = &sbd3x
+var ChecksumAlgorithm_CHECKSUM_ALGORITHM_SHA256 = &svMyJ
+
+var ConcurrentLimitExceededException = &sRSho
+var ConcurrentLimitExceededException_Message = &srWMh
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _DataLength = &sUtZa
+
+var _Description = &saKgY
+
+var _ErrorMessage = &suPT3
+
+var _IdempotencyToken = &seXvk
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _KmsKeyArn = &sNyb9
+
+var _MaxResults = &sXYwW
+
+var _OwnerId = &sDYTt
+
+var _PageToken = &sYH1Y
+
+var _Progress = &sWRzw
+
+var RequestThrottledException = &sE9qX
+var RequestThrottledException_Message = &scELV
+var RequestThrottledException_Reason = &sK56h
+
+var RequestThrottledExceptionReason = &sb11S
+var RequestThrottledExceptionReason_ACCOUNT_THROTTLED = &snAqv
+var RequestThrottledExceptionReason_DEPENDENCY_REQUEST_THROTTLED = &s67wV
+var RequestThrottledExceptionReason_RESOURCE_LEVEL_THROTTLE = &swPOz
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_Reason = &saJTV
+
+var ResourceNotFoundExceptionReason = &s0P8m
+var ResourceNotFoundExceptionReason_SNAPSHOT_NOT_FOUND = &s8Dq3
+var ResourceNotFoundExceptionReason_GRANT_NOT_FOUND = &s4JcJ
+var ResourceNotFoundExceptionReason_DEPENDENCY_RESOURCE_NOT_FOUND = &sAHHj
+var ResourceNotFoundExceptionReason_IMAGE_NOT_FOUND = &srkm2
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_Reason = &sgyed
+
+var ServiceQuotaExceededExceptionReason = &sVm8P
+var ServiceQuotaExceededExceptionReason_DEPENDENCY_SERVICE_QUOTA_EXCEEDED = &skoWl
+
+var _SnapshotId = &sTo43
+
+var SSEType = &sQE3k
+var SSEType_SSE_EBS = &sYEa9
+var SSEType_SSE_KMS = &s5Uv6
+var SSEType_NONE = &s5Sh1
+
+var Status = &sc8Ol
+var Status_COMPLETED = &sy2gY
+var Status_PENDING = &sIajc
+var Status_ERROR = &sxIP4
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var _Timeout = &s2PGK
+
+var _TimeStamp = &sPtMB
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_INVALID_CUSTOMER_KEY = &sYf1p
+var ValidationExceptionReason_INVALID_PAGE_TOKEN = &sgzA0
+var ValidationExceptionReason_INVALID_BLOCK_TOKEN = &svfZI
+var ValidationExceptionReason_INVALID_GRANT_TOKEN = &sIDpu
+var ValidationExceptionReason_INVALID_SNAPSHOT_ID = &sVBaf
+var ValidationExceptionReason_UNRELATED_SNAPSHOTS = &sLXI3
+var ValidationExceptionReason_INVALID_BLOCK = &sD50b
+var ValidationExceptionReason_INVALID_CONTENT_ENCODING = &sWX2s
+var ValidationExceptionReason_INVALID_TAG = &sgppH
+var ValidationExceptionReason_INVALID_DEPENDENCY_REQUEST = &sHs9k
+var ValidationExceptionReason_INVALID_PARAMETER_VALUE = &sbvKf
+var ValidationExceptionReason_INVALID_VOLUME_SIZE = &smH9j
+var ValidationExceptionReason_CONFLICTING_BLOCK_UPDATE = &s2caA
+var ValidationExceptionReason_INVALID_IMAGE_ID = &s3Pke
+var ValidationExceptionReason_WRITE_REQUEST_TIMEOUT = &smCeK
+
+var _VolumeSize = &slIpj
+
+var CompleteSnapshotRequest = &sVPNL
+var CompleteSnapshotRequest_SnapshotId = &sMzwv
+var CompleteSnapshotRequest_ChangedBlocksCount = &shy4Z
+var CompleteSnapshotRequest_Checksum = &s4jXt
+var CompleteSnapshotRequest_ChecksumAlgorithm = &sYAAX
+var CompleteSnapshotRequest_ChecksumAggregationMethod = &su4HX
+
+var CompleteSnapshotResponse = &sAfPG
+var CompleteSnapshotResponse_Status = &sgizD
+
+var GetSnapshotBlockRequest = &su2b4
+var GetSnapshotBlockRequest_SnapshotId = &s396z
+var GetSnapshotBlockRequest_BlockIndex = &sjr6Y
+var GetSnapshotBlockRequest_BlockToken = &sRV71
+
+var GetSnapshotBlockResponse = &sEM7p
+var GetSnapshotBlockResponse_DataLength = &sD2Nf
+var GetSnapshotBlockResponse_BlockData = &s3OJD
+var GetSnapshotBlockResponse_Checksum = &sQ5HZ
+var GetSnapshotBlockResponse_ChecksumAlgorithm = &szcWK
+
+var ListChangedBlocksRequest = &sec16
+var ListChangedBlocksRequest_FirstSnapshotId = &suDIW
+var ListChangedBlocksRequest_SecondSnapshotId = &sv6eo
+var ListChangedBlocksRequest_NextToken = &sEHuH
+var ListChangedBlocksRequest_MaxResults = &sXms3
+var ListChangedBlocksRequest_StartingBlockIndex = &sr0pR
+
+var ListChangedBlocksResponse = &seOI6
+var ListChangedBlocksResponse_ChangedBlocks = &svTKp
+var ListChangedBlocksResponse_ExpiryTime = &s3tOo
+var ListChangedBlocksResponse_VolumeSize = &sMceM
+var ListChangedBlocksResponse_BlockSize = &sLjOZ
+var ListChangedBlocksResponse_NextToken = &skFqv
+
+var ListSnapshotBlocksRequest = &sk9hg
+var ListSnapshotBlocksRequest_SnapshotId = &sUBkr
+var ListSnapshotBlocksRequest_NextToken = &sriPB
+var ListSnapshotBlocksRequest_MaxResults = &sxaXO
+var ListSnapshotBlocksRequest_StartingBlockIndex = &sJgik
+
+var ListSnapshotBlocksResponse = &s11yf
+var ListSnapshotBlocksResponse_Blocks = &sQ7uu
+var ListSnapshotBlocksResponse_ExpiryTime = &s9qPs
+var ListSnapshotBlocksResponse_VolumeSize = &sq2QE
+var ListSnapshotBlocksResponse_BlockSize = &s5vgP
+var ListSnapshotBlocksResponse_NextToken = &sRETf
+
+var PutSnapshotBlockRequest = &sHdzi
+var PutSnapshotBlockRequest_SnapshotId = &spMo2
+var PutSnapshotBlockRequest_BlockIndex = &s52GG
+var PutSnapshotBlockRequest_BlockData = &sqveC
+var PutSnapshotBlockRequest_DataLength = &sR9v4
+var PutSnapshotBlockRequest_Progress = &swGMc
+var PutSnapshotBlockRequest_Checksum = &sKe68
+var PutSnapshotBlockRequest_ChecksumAlgorithm = &sJ5oN
+
+var PutSnapshotBlockResponse = &sdu5C
+var PutSnapshotBlockResponse_Checksum = &sgBJR
+var PutSnapshotBlockResponse_ChecksumAlgorithm = &sRee6
+
+var StartSnapshotRequest = &sn5ST
+var StartSnapshotRequest_VolumeSize = &s4tdx
+var StartSnapshotRequest_ParentSnapshotId = &sebaG
+var StartSnapshotRequest_Tags = &sR8vy
+var StartSnapshotRequest_Description = &sAQUc
+var StartSnapshotRequest_ClientToken = &sUNRI
+var StartSnapshotRequest_Encrypted = &sdpue
+var StartSnapshotRequest_KmsKeyArn = &sH5qd
+var StartSnapshotRequest_Timeout = &sC9E7
+
+var StartSnapshotResponse = &sJRSJ
+var StartSnapshotResponse_Description = &s7T4k
+var StartSnapshotResponse_SnapshotId = &s66wL
+var StartSnapshotResponse_OwnerId = &sx7VD
+var StartSnapshotResponse_Status = &sLHaC
+var StartSnapshotResponse_StartTime = &s5b4n
+var StartSnapshotResponse_VolumeSize = &sRrG2
+var StartSnapshotResponse_BlockSize = &sPta2
+var StartSnapshotResponse_Tags = &sqEHy
+var StartSnapshotResponse_ParentSnapshotId = &sisaP
+var StartSnapshotResponse_KmsKeyArn = &s2IHk
+var StartSnapshotResponse_SseType = &sArLD
+
+var Ebs = &smithy.ServiceSchema{Schema: &sKNGp, Version: "2019-11-02"}

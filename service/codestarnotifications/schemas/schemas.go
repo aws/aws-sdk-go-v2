@@ -7,932 +7,845 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateNotificationRule                               smithy.SchemaExtensions
-	eDeleteNotificationRule                               smithy.SchemaExtensions
-	eDeleteTarget                                         smithy.SchemaExtensions
-	eDescribeNotificationRule                             smithy.SchemaExtensions
-	eListEventTypes                                       smithy.SchemaExtensions
-	eListNotificationRules                                smithy.SchemaExtensions
-	eListTagsForResource                                  smithy.SchemaExtensions
-	eListTargets                                          smithy.SchemaExtensions
-	eSubscribe                                            smithy.SchemaExtensions
-	eTagResource                                          smithy.SchemaExtensions
-	eUnsubscribe                                          smithy.SchemaExtensions
-	eUntagResource                                        smithy.SchemaExtensions
-	eUpdateNotificationRule                               smithy.SchemaExtensions
-	e_CodeStarNotifications_20191015                      smithy.SchemaExtensions
-	eAccessDeniedException                                smithy.SchemaExtensions
-	eAccessDeniedException_Message                        smithy.SchemaExtensions
-	e_ClientRequestToken                                  smithy.SchemaExtensions
-	eConcurrentModificationException                      smithy.SchemaExtensions
-	eConcurrentModificationException_Message              smithy.SchemaExtensions
-	eConfigurationException                               smithy.SchemaExtensions
-	eConfigurationException_Message                       smithy.SchemaExtensions
-	e_CreatedTimestamp                                    smithy.SchemaExtensions
-	eDetailType                                           smithy.SchemaExtensions
-	eDetailType_BASIC                                     smithy.SchemaExtensions
-	eDetailType_FULL                                      smithy.SchemaExtensions
-	e_EventTypeBatch                                      smithy.SchemaExtensions
-	e_EventTypeBatch_member                               smithy.SchemaExtensions
-	e_EventTypeId                                         smithy.SchemaExtensions
-	e_EventTypeIds                                        smithy.SchemaExtensions
-	e_EventTypeIds_member                                 smithy.SchemaExtensions
-	e_EventTypeName                                       smithy.SchemaExtensions
-	eEventTypeSummary                                     smithy.SchemaExtensions
-	eEventTypeSummary_EventTypeId                         smithy.SchemaExtensions
-	eEventTypeSummary_ServiceName                         smithy.SchemaExtensions
-	eEventTypeSummary_EventTypeName                       smithy.SchemaExtensions
-	eEventTypeSummary_ResourceType                        smithy.SchemaExtensions
-	e_ForceUnsubscribeAll                                 smithy.SchemaExtensions
-	eInvalidNextTokenException                            smithy.SchemaExtensions
-	eInvalidNextTokenException_Message                    smithy.SchemaExtensions
-	e_LastModifiedTimestamp                               smithy.SchemaExtensions
-	eLimitExceededException                               smithy.SchemaExtensions
-	eLimitExceededException_Message                       smithy.SchemaExtensions
-	eListEventTypesFilter                                 smithy.SchemaExtensions
-	eListEventTypesFilter_Name                            smithy.SchemaExtensions
-	eListEventTypesFilter_Value                           smithy.SchemaExtensions
-	eListEventTypesFilterName                             smithy.SchemaExtensions
-	eListEventTypesFilterName_RESOURCE_TYPE               smithy.SchemaExtensions
-	eListEventTypesFilterName_SERVICE_NAME                smithy.SchemaExtensions
-	e_ListEventTypesFilters                               smithy.SchemaExtensions
-	e_ListEventTypesFilters_member                        smithy.SchemaExtensions
-	e_ListEventTypesFilterValue                           smithy.SchemaExtensions
-	eListNotificationRulesFilter                          smithy.SchemaExtensions
-	eListNotificationRulesFilter_Name                     smithy.SchemaExtensions
-	eListNotificationRulesFilter_Value                    smithy.SchemaExtensions
-	eListNotificationRulesFilterName                      smithy.SchemaExtensions
-	eListNotificationRulesFilterName_EVENT_TYPE_ID        smithy.SchemaExtensions
-	eListNotificationRulesFilterName_CREATED_BY           smithy.SchemaExtensions
-	eListNotificationRulesFilterName_RESOURCE             smithy.SchemaExtensions
-	eListNotificationRulesFilterName_TARGET_ADDRESS       smithy.SchemaExtensions
-	e_ListNotificationRulesFilters                        smithy.SchemaExtensions
-	e_ListNotificationRulesFilters_member                 smithy.SchemaExtensions
-	e_ListNotificationRulesFilterValue                    smithy.SchemaExtensions
-	eListTargetsFilter                                    smithy.SchemaExtensions
-	eListTargetsFilter_Name                               smithy.SchemaExtensions
-	eListTargetsFilter_Value                              smithy.SchemaExtensions
-	eListTargetsFilterName                                smithy.SchemaExtensions
-	eListTargetsFilterName_TARGET_TYPE                    smithy.SchemaExtensions
-	eListTargetsFilterName_TARGET_ADDRESS                 smithy.SchemaExtensions
-	eListTargetsFilterName_TARGET_STATUS                  smithy.SchemaExtensions
-	e_ListTargetsFilters                                  smithy.SchemaExtensions
-	e_ListTargetsFilters_member                           smithy.SchemaExtensions
-	e_ListTargetsFilterValue                              smithy.SchemaExtensions
-	e_MaxResults                                          smithy.SchemaExtensions
-	e_Message                                             smithy.SchemaExtensions
-	e_NextToken                                           smithy.SchemaExtensions
-	e_NotificationRuleArn                                 smithy.SchemaExtensions
-	e_NotificationRuleBatch                               smithy.SchemaExtensions
-	e_NotificationRuleBatch_member                        smithy.SchemaExtensions
-	e_NotificationRuleCreatedBy                           smithy.SchemaExtensions
-	e_NotificationRuleId                                  smithy.SchemaExtensions
-	e_NotificationRuleName                                smithy.SchemaExtensions
-	e_NotificationRuleResource                            smithy.SchemaExtensions
-	eNotificationRuleStatus                               smithy.SchemaExtensions
-	eNotificationRuleStatus_ENABLED                       smithy.SchemaExtensions
-	eNotificationRuleStatus_DISABLED                      smithy.SchemaExtensions
-	eNotificationRuleSummary                              smithy.SchemaExtensions
-	eNotificationRuleSummary_Id                           smithy.SchemaExtensions
-	eNotificationRuleSummary_Arn                          smithy.SchemaExtensions
-	eResourceAlreadyExistsException                       smithy.SchemaExtensions
-	eResourceAlreadyExistsException_Message               smithy.SchemaExtensions
-	eResourceNotFoundException                            smithy.SchemaExtensions
-	eResourceNotFoundException_Message                    smithy.SchemaExtensions
-	e_ResourceType                                        smithy.SchemaExtensions
-	e_ServiceName                                         smithy.SchemaExtensions
-	e_TagKey                                              smithy.SchemaExtensions
-	e_TagKeys                                             smithy.SchemaExtensions
-	e_TagKeys_member                                      smithy.SchemaExtensions
-	e_Tags                                                smithy.SchemaExtensions
-	e_Tags_key                                            smithy.SchemaExtensions
-	e_Tags_value                                          smithy.SchemaExtensions
-	e_TagValue                                            smithy.SchemaExtensions
-	eTarget                                               smithy.SchemaExtensions
-	eTarget_TargetType                                    smithy.SchemaExtensions
-	eTarget_TargetAddress                                 smithy.SchemaExtensions
-	e_TargetAddress                                       smithy.SchemaExtensions
-	e_Targets                                             smithy.SchemaExtensions
-	e_Targets_member                                      smithy.SchemaExtensions
-	e_TargetsBatch                                        smithy.SchemaExtensions
-	e_TargetsBatch_member                                 smithy.SchemaExtensions
-	eTargetStatus                                         smithy.SchemaExtensions
-	eTargetStatus_PENDING                                 smithy.SchemaExtensions
-	eTargetStatus_ACTIVE                                  smithy.SchemaExtensions
-	eTargetStatus_UNREACHABLE                             smithy.SchemaExtensions
-	eTargetStatus_INACTIVE                                smithy.SchemaExtensions
-	eTargetStatus_DEACTIVATED                             smithy.SchemaExtensions
-	eTargetSummary                                        smithy.SchemaExtensions
-	eTargetSummary_TargetAddress                          smithy.SchemaExtensions
-	eTargetSummary_TargetType                             smithy.SchemaExtensions
-	eTargetSummary_TargetStatus                           smithy.SchemaExtensions
-	e_TargetType                                          smithy.SchemaExtensions
-	eValidationException                                  smithy.SchemaExtensions
-	eValidationException_Message                          smithy.SchemaExtensions
-	eCreateNotificationRuleRequest                        smithy.SchemaExtensions
-	eCreateNotificationRuleRequest_Name                   smithy.SchemaExtensions
-	eCreateNotificationRuleRequest_EventTypeIds           smithy.SchemaExtensions
-	eCreateNotificationRuleRequest_Resource               smithy.SchemaExtensions
-	eCreateNotificationRuleRequest_Targets                smithy.SchemaExtensions
-	eCreateNotificationRuleRequest_DetailType             smithy.SchemaExtensions
-	eCreateNotificationRuleRequest_ClientRequestToken     smithy.SchemaExtensions
-	eCreateNotificationRuleRequest_Tags                   smithy.SchemaExtensions
-	eCreateNotificationRuleRequest_Status                 smithy.SchemaExtensions
-	eCreateNotificationRuleResult                         smithy.SchemaExtensions
-	eCreateNotificationRuleResult_Arn                     smithy.SchemaExtensions
-	eDeleteNotificationRuleRequest                        smithy.SchemaExtensions
-	eDeleteNotificationRuleRequest_Arn                    smithy.SchemaExtensions
-	eDeleteNotificationRuleResult                         smithy.SchemaExtensions
-	eDeleteNotificationRuleResult_Arn                     smithy.SchemaExtensions
-	eDeleteTargetRequest                                  smithy.SchemaExtensions
-	eDeleteTargetRequest_TargetAddress                    smithy.SchemaExtensions
-	eDeleteTargetRequest_ForceUnsubscribeAll              smithy.SchemaExtensions
-	eDeleteTargetResult                                   smithy.SchemaExtensions
-	eDescribeNotificationRuleRequest                      smithy.SchemaExtensions
-	eDescribeNotificationRuleRequest_Arn                  smithy.SchemaExtensions
-	eDescribeNotificationRuleResult                       smithy.SchemaExtensions
-	eDescribeNotificationRuleResult_Arn                   smithy.SchemaExtensions
-	eDescribeNotificationRuleResult_Name                  smithy.SchemaExtensions
-	eDescribeNotificationRuleResult_EventTypes            smithy.SchemaExtensions
-	eDescribeNotificationRuleResult_Resource              smithy.SchemaExtensions
-	eDescribeNotificationRuleResult_Targets               smithy.SchemaExtensions
-	eDescribeNotificationRuleResult_DetailType            smithy.SchemaExtensions
-	eDescribeNotificationRuleResult_CreatedBy             smithy.SchemaExtensions
-	eDescribeNotificationRuleResult_Status                smithy.SchemaExtensions
-	eDescribeNotificationRuleResult_CreatedTimestamp      smithy.SchemaExtensions
-	eDescribeNotificationRuleResult_LastModifiedTimestamp smithy.SchemaExtensions
-	eDescribeNotificationRuleResult_Tags                  smithy.SchemaExtensions
-	eListEventTypesRequest                                smithy.SchemaExtensions
-	eListEventTypesRequest_Filters                        smithy.SchemaExtensions
-	eListEventTypesRequest_NextToken                      smithy.SchemaExtensions
-	eListEventTypesRequest_MaxResults                     smithy.SchemaExtensions
-	eListEventTypesResult                                 smithy.SchemaExtensions
-	eListEventTypesResult_EventTypes                      smithy.SchemaExtensions
-	eListEventTypesResult_NextToken                       smithy.SchemaExtensions
-	eListNotificationRulesRequest                         smithy.SchemaExtensions
-	eListNotificationRulesRequest_Filters                 smithy.SchemaExtensions
-	eListNotificationRulesRequest_NextToken               smithy.SchemaExtensions
-	eListNotificationRulesRequest_MaxResults              smithy.SchemaExtensions
-	eListNotificationRulesResult                          smithy.SchemaExtensions
-	eListNotificationRulesResult_NextToken                smithy.SchemaExtensions
-	eListNotificationRulesResult_NotificationRules        smithy.SchemaExtensions
-	eListTagsForResourceRequest                           smithy.SchemaExtensions
-	eListTagsForResourceRequest_Arn                       smithy.SchemaExtensions
-	eListTagsForResourceResult                            smithy.SchemaExtensions
-	eListTagsForResourceResult_Tags                       smithy.SchemaExtensions
-	eListTargetsRequest                                   smithy.SchemaExtensions
-	eListTargetsRequest_Filters                           smithy.SchemaExtensions
-	eListTargetsRequest_NextToken                         smithy.SchemaExtensions
-	eListTargetsRequest_MaxResults                        smithy.SchemaExtensions
-	eListTargetsResult                                    smithy.SchemaExtensions
-	eListTargetsResult_Targets                            smithy.SchemaExtensions
-	eListTargetsResult_NextToken                          smithy.SchemaExtensions
-	eSubscribeRequest                                     smithy.SchemaExtensions
-	eSubscribeRequest_Arn                                 smithy.SchemaExtensions
-	eSubscribeRequest_Target                              smithy.SchemaExtensions
-	eSubscribeRequest_ClientRequestToken                  smithy.SchemaExtensions
-	eSubscribeResult                                      smithy.SchemaExtensions
-	eSubscribeResult_Arn                                  smithy.SchemaExtensions
-	eTagResourceRequest                                   smithy.SchemaExtensions
-	eTagResourceRequest_Arn                               smithy.SchemaExtensions
-	eTagResourceRequest_Tags                              smithy.SchemaExtensions
-	eTagResourceResult                                    smithy.SchemaExtensions
-	eTagResourceResult_Tags                               smithy.SchemaExtensions
-	eUnsubscribeRequest                                   smithy.SchemaExtensions
-	eUnsubscribeRequest_Arn                               smithy.SchemaExtensions
-	eUnsubscribeRequest_TargetAddress                     smithy.SchemaExtensions
-	eUnsubscribeResult                                    smithy.SchemaExtensions
-	eUnsubscribeResult_Arn                                smithy.SchemaExtensions
-	eUntagResourceRequest                                 smithy.SchemaExtensions
-	eUntagResourceRequest_Arn                             smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                         smithy.SchemaExtensions
-	eUntagResourceResult                                  smithy.SchemaExtensions
-	eUpdateNotificationRuleRequest                        smithy.SchemaExtensions
-	eUpdateNotificationRuleRequest_Arn                    smithy.SchemaExtensions
-	eUpdateNotificationRuleRequest_Name                   smithy.SchemaExtensions
-	eUpdateNotificationRuleRequest_Status                 smithy.SchemaExtensions
-	eUpdateNotificationRuleRequest_EventTypeIds           smithy.SchemaExtensions
-	eUpdateNotificationRuleRequest_Targets                smithy.SchemaExtensions
-	eUpdateNotificationRuleRequest_DetailType             smithy.SchemaExtensions
-	eUpdateNotificationRuleResult                         smithy.SchemaExtensions
+const ns = "com.amazonaws.codestarnotifications"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateNotificationRule            = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "CreateNotificationRule"}
-	iDeleteNotificationRule            = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "DeleteNotificationRule"}
-	iDeleteTarget                      = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "DeleteTarget"}
-	iDescribeNotificationRule          = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "DescribeNotificationRule"}
-	iListEventTypes                    = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListEventTypes"}
-	iListNotificationRules             = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListNotificationRules"}
-	iListTagsForResource               = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListTagsForResource"}
-	iListTargets                       = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListTargets"}
-	iSubscribe                         = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "Subscribe"}
-	iTagResource                       = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "TagResource"}
-	iUnsubscribe                       = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "Unsubscribe"}
-	iUntagResource                     = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "UntagResource"}
-	iUpdateNotificationRule            = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "UpdateNotificationRule"}
-	i_CodeStarNotifications_20191015   = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "CodeStarNotifications_20191015"}
-	iAccessDeniedException             = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "AccessDeniedException"}
-	i_ClientRequestToken               = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ClientRequestToken"}
-	iConcurrentModificationException   = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ConcurrentModificationException"}
-	iConfigurationException            = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ConfigurationException"}
-	i_CreatedTimestamp                 = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "CreatedTimestamp"}
-	iDetailType                        = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "DetailType"}
-	i_EventTypeBatch                   = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "EventTypeBatch"}
-	i_EventTypeId                      = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "EventTypeId"}
-	i_EventTypeIds                     = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "EventTypeIds"}
-	i_EventTypeName                    = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "EventTypeName"}
-	iEventTypeSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "EventTypeSummary"}
-	i_ForceUnsubscribeAll              = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ForceUnsubscribeAll"}
-	iInvalidNextTokenException         = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "InvalidNextTokenException"}
-	i_LastModifiedTimestamp            = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "LastModifiedTimestamp"}
-	iLimitExceededException            = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "LimitExceededException"}
-	iListEventTypesFilter              = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListEventTypesFilter"}
-	iListEventTypesFilterName          = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListEventTypesFilterName"}
-	i_ListEventTypesFilters            = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListEventTypesFilters"}
-	i_ListEventTypesFilterValue        = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListEventTypesFilterValue"}
-	iListNotificationRulesFilter       = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListNotificationRulesFilter"}
-	iListNotificationRulesFilterName   = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListNotificationRulesFilterName"}
-	i_ListNotificationRulesFilters     = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListNotificationRulesFilters"}
-	i_ListNotificationRulesFilterValue = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListNotificationRulesFilterValue"}
-	iListTargetsFilter                 = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListTargetsFilter"}
-	iListTargetsFilterName             = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListTargetsFilterName"}
-	i_ListTargetsFilters               = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListTargetsFilters"}
-	i_ListTargetsFilterValue           = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListTargetsFilterValue"}
-	i_MaxResults                       = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "MaxResults"}
-	i_Message                          = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "Message"}
-	i_NextToken                        = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "NextToken"}
-	i_NotificationRuleArn              = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "NotificationRuleArn"}
-	i_NotificationRuleBatch            = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "NotificationRuleBatch"}
-	i_NotificationRuleCreatedBy        = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "NotificationRuleCreatedBy"}
-	i_NotificationRuleId               = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "NotificationRuleId"}
-	i_NotificationRuleName             = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "NotificationRuleName"}
-	i_NotificationRuleResource         = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "NotificationRuleResource"}
-	iNotificationRuleStatus            = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "NotificationRuleStatus"}
-	iNotificationRuleSummary           = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "NotificationRuleSummary"}
-	iResourceAlreadyExistsException    = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ResourceAlreadyExistsException"}
-	iResourceNotFoundException         = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ResourceNotFoundException"}
-	i_ResourceType                     = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ResourceType"}
-	i_ServiceName                      = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ServiceName"}
-	i_TagKey                           = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "TagKey"}
-	i_TagKeys                          = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "TagKeys"}
-	i_Tags                             = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "Tags"}
-	i_TagValue                         = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "TagValue"}
-	iTarget                            = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "Target"}
-	i_TargetAddress                    = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "TargetAddress"}
-	i_Targets                          = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "Targets"}
-	i_TargetsBatch                     = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "TargetsBatch"}
-	iTargetStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "TargetStatus"}
-	iTargetSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "TargetSummary"}
-	i_TargetType                       = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "TargetType"}
-	iValidationException               = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ValidationException"}
-	iCreateNotificationRuleRequest     = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "CreateNotificationRuleRequest"}
-	iCreateNotificationRuleResult      = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "CreateNotificationRuleResult"}
-	iDeleteNotificationRuleRequest     = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "DeleteNotificationRuleRequest"}
-	iDeleteNotificationRuleResult      = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "DeleteNotificationRuleResult"}
-	iDeleteTargetRequest               = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "DeleteTargetRequest"}
-	iDeleteTargetResult                = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "DeleteTargetResult"}
-	iDescribeNotificationRuleRequest   = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "DescribeNotificationRuleRequest"}
-	iDescribeNotificationRuleResult    = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "DescribeNotificationRuleResult"}
-	iListEventTypesRequest             = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListEventTypesRequest"}
-	iListEventTypesResult              = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListEventTypesResult"}
-	iListNotificationRulesRequest      = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListNotificationRulesRequest"}
-	iListNotificationRulesResult       = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListNotificationRulesResult"}
-	iListTagsForResourceRequest        = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResult         = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListTagsForResourceResult"}
-	iListTargetsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListTargetsRequest"}
-	iListTargetsResult                 = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "ListTargetsResult"}
-	iSubscribeRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "SubscribeRequest"}
-	iSubscribeResult                   = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "SubscribeResult"}
-	iTagResourceRequest                = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "TagResourceRequest"}
-	iTagResourceResult                 = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "TagResourceResult"}
-	iUnsubscribeRequest                = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "UnsubscribeRequest"}
-	iUnsubscribeResult                 = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "UnsubscribeResult"}
-	iUntagResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "UntagResourceRequest"}
-	iUntagResourceResult               = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "UntagResourceResult"}
-	iUpdateNotificationRuleRequest     = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "UpdateNotificationRuleRequest"}
-	iUpdateNotificationRuleResult      = smithy.ShapeName{Namespace: "com.amazonaws.codestarnotifications", Name: "UpdateNotificationRuleResult"}
-	pUnit                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var efeO8,
+	eXd3r,
+	eUtIl,
+	eYZme,
+	ecuRv,
+	eXECb,
+	eM9Sf,
+	e9LUp,
+	eMXUv,
+	eTF9d,
+	eoCxv,
+	edZFM,
+	eNxUU,
+	ev3t8,
+	erhKV, exSnA,
+	edzfO,
+	eXhbY, eBycr,
+	e9prE, eDAZS,
+	epO6t,
+	e2iSD, ejE78, eXuIT,
+	exkCm, ekATe,
+	eZ1Mk,
+	eOVy6, e82xo,
+	e9qVb,
+	e6On3, eMMYy, eZ90a, euzu8, ecSka,
+	e2SxF,
+	e5b4x, eWWNk,
+	ejmrG,
+	eeC8n, eSrIW,
+	eiZv6, eATjw, exaIa,
+	euTqN, erWaJ, eVoGC,
+	ey5ff, e3CNI,
+	epDZt,
+	eCf43, e5fgS, eq2Of,
+	en8Zx, eZhB4, eWM5D, eHu4B, eecFm,
+	ePgQv, evSMC,
+	eW6IS,
+	epbjF, e8CXm, eUbQI,
+	eUVWv, e28Gn, eEptQ, ecGLM,
+	eGxpm, eQ4Ng,
+	eNzTG,
+	eXYwW,
+	eJJJN,
+	eEW8R,
+	erL6A,
+	ehmen, e5zf7,
+	eGlhu,
+	e1nWT,
+	edvip,
+	e7D3i,
+	eTtd3, e5Uy8, e6nxa,
+	elRqx, eWF40, eODnr,
+	emHkZ, er4tv,
+	evunP, eYgrR,
+	egfo9,
+	enNyI,
+	enU9A,
+	eZ7sN, eliN7,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	edhjO, eH4t9, eVP0J,
+	ewKPK,
+	eAHZi, elLAd,
+	efWnZ, eKJcX,
+	eA4FM, eFoyi, ewpUr, eCDdM, e2bCx, eH8Te,
+	eakvX, el0X0, eOuWW, egSnw,
+	eXEXM,
+	eOfYK, ed9Ix,
+	ehPeM, eTkVM, e9886, ebjGX, euHV4, e1XLh, e3Gqw, ewmrB, eoqfu,
+	edlaX, eMssi,
+	eXP8k, eC8JF,
+	eJaqw, eoCXE,
+	ejdDU, eZ141, eNkZJ,
+	e0TfC,
+	ehcwz, ezKR9,
+	eIfk7, e7Cg6, ef2eC, eeFG5, exbhu, emlSB, eOtBz, e9uSl, esNMC, eKUvO, eo7HW, eG75n,
+	eFSPO, ehw6Z, eb1W8, e00bV,
+	epcvj, eqD3F, e1Wja,
+	egJrJ, eMprf, eheh8, eFalK,
+	eaUr6, eo0KO, esOgh,
+	ehTxW, ekh7l,
+	eq0Qz, eKHuR,
+	eKwxI, ecPcv, ejm3b, eT5Zd,
+	eHnn2, esPPZ, eunyV,
+	eRti0, ewkPm, ejDsZ, ekJJb,
+	emX6e, eNmMV,
+	eHpCO, emfFX, eeLaW,
+	eejn4, eSddf,
+	eB3c3, ewHXh, esvEn,
+	eyAG9, e02RB,
+	eHL0K, eh8JG, eK3Vp,
+	epciD,
+	eDiDl, eCwsF, ejXxI, eX7DQ, efdow, eYRdP, eXFhr,
+	eiWOa smithy.SchemaExtensions
+
+var ifeO8 = n("CreateNotificationRule")
+var iXd3r = n("DeleteNotificationRule")
+var iUtIl = n("DeleteTarget")
+var iYZme = n("DescribeNotificationRule")
+var icuRv = n("ListEventTypes")
+var iXECb = n("ListNotificationRules")
+var iM9Sf = n("ListTagsForResource")
+var i9LUp = n("ListTargets")
+var iMXUv = n("Subscribe")
+var iTF9d = n("TagResource")
+var ioCxv = n("Unsubscribe")
+var idZFM = n("UntagResource")
+var iNxUU = n("UpdateNotificationRule")
+var iv3t8 = n("CodeStarNotifications_20191015")
+var irhKV = n("AccessDeniedException")
+var idzfO = n("ClientRequestToken")
+var iXhbY = n("ConcurrentModificationException")
+var i9prE = n("ConfigurationException")
+var ipO6t = n("CreatedTimestamp")
+var i2iSD = n("DetailType")
+var ixkCm = n("EventTypeBatch")
+var iZ1Mk = n("EventTypeId")
+var iOVy6 = n("EventTypeIds")
+var i9qVb = n("EventTypeName")
+var i6On3 = n("EventTypeSummary")
+var i2SxF = n("ForceUnsubscribeAll")
+var i5b4x = n("InvalidNextTokenException")
+var ijmrG = n("LastModifiedTimestamp")
+var ieC8n = n("LimitExceededException")
+var iiZv6 = n("ListEventTypesFilter")
+var iuTqN = n("ListEventTypesFilterName")
+var iy5ff = n("ListEventTypesFilters")
+var ipDZt = n("ListEventTypesFilterValue")
+var iCf43 = n("ListNotificationRulesFilter")
+var in8Zx = n("ListNotificationRulesFilterName")
+var iPgQv = n("ListNotificationRulesFilters")
+var iW6IS = n("ListNotificationRulesFilterValue")
+var ipbjF = n("ListTargetsFilter")
+var iUVWv = n("ListTargetsFilterName")
+var iGxpm = n("ListTargetsFilters")
+var iNzTG = n("ListTargetsFilterValue")
+var iXYwW = n("MaxResults")
+var iJJJN = n("Message")
+var iEW8R = n("NextToken")
+var irL6A = n("NotificationRuleArn")
+var ihmen = n("NotificationRuleBatch")
+var iGlhu = n("NotificationRuleCreatedBy")
+var i1nWT = n("NotificationRuleId")
+var idvip = n("NotificationRuleName")
+var i7D3i = n("NotificationRuleResource")
+var iTtd3 = n("NotificationRuleStatus")
+var ilRqx = n("NotificationRuleSummary")
+var imHkZ = n("ResourceAlreadyExistsException")
+var ivunP = n("ResourceNotFoundException")
+var igfo9 = n("ResourceType")
+var inNyI = n("ServiceName")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var idhjO = n("Target")
+var iwKPK = n("TargetAddress")
+var iAHZi = n("Targets")
+var ifWnZ = n("TargetsBatch")
+var iA4FM = n("TargetStatus")
+var iakvX = n("TargetSummary")
+var iXEXM = n("TargetType")
+var iOfYK = n("ValidationException")
+var ihPeM = n("CreateNotificationRuleRequest")
+var idlaX = n("CreateNotificationRuleResult")
+var iXP8k = n("DeleteNotificationRuleRequest")
+var iJaqw = n("DeleteNotificationRuleResult")
+var ijdDU = n("DeleteTargetRequest")
+var i0TfC = n("DeleteTargetResult")
+var ihcwz = n("DescribeNotificationRuleRequest")
+var iIfk7 = n("DescribeNotificationRuleResult")
+var iFSPO = n("ListEventTypesRequest")
+var ipcvj = n("ListEventTypesResult")
+var igJrJ = n("ListNotificationRulesRequest")
+var iaUr6 = n("ListNotificationRulesResult")
+var ihTxW = n("ListTagsForResourceRequest")
+var iq0Qz = n("ListTagsForResourceResult")
+var iKwxI = n("ListTargetsRequest")
+var iHnn2 = n("ListTargetsResult")
+var iRti0 = n("SubscribeRequest")
+var imX6e = n("SubscribeResult")
+var iHpCO = n("TagResourceRequest")
+var iejn4 = n("TagResourceResult")
+var iB3c3 = n("UnsubscribeRequest")
+var iyAG9 = n("UnsubscribeResult")
+var iHL0K = n("UntagResourceRequest")
+var ipciD = n("UntagResourceResult")
+var iDiDl = n("UpdateNotificationRuleRequest")
+var iiWOa = n("UpdateNotificationRuleResult")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/createNotificationRule",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/deleteNotificationRule",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/deleteTarget",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/describeNotificationRule",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listEventTypes",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listNotificationRules",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listTagsForResource",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listTargets",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/subscribe",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/unsubscribe",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/untagResource/{Arn}",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/updateNotificationRule",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mConcurrentModificationException = smithy.SchemaMembers{List: []*smithy.Schema{&sConcurrentModificationException_Message}}
-var mConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurationException_Message}}
-var mDetailType = smithy.SchemaMembers{List: []*smithy.Schema{&sDetailType_BASIC, &sDetailType_FULL}}
-var m_EventTypeBatch = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventTypeBatch_member}}
-var m_EventTypeIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventTypeIds_member}}
-var mEventTypeSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEventTypeSummary_EventTypeId, &sEventTypeSummary_ServiceName, &sEventTypeSummary_EventTypeName, &sEventTypeSummary_ResourceType}}
-var mInvalidNextTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidNextTokenException_Message}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Message}}
-var mListEventTypesFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventTypesFilter_Name, &sListEventTypesFilter_Value}}
-var mListEventTypesFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventTypesFilterName_RESOURCE_TYPE, &sListEventTypesFilterName_SERVICE_NAME}}
-var m_ListEventTypesFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListEventTypesFilters_member}}
-var mListNotificationRulesFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotificationRulesFilter_Name, &sListNotificationRulesFilter_Value}}
-var mListNotificationRulesFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotificationRulesFilterName_EVENT_TYPE_ID, &sListNotificationRulesFilterName_CREATED_BY, &sListNotificationRulesFilterName_RESOURCE, &sListNotificationRulesFilterName_TARGET_ADDRESS}}
-var m_ListNotificationRulesFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListNotificationRulesFilters_member}}
-var mListTargetsFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sListTargetsFilter_Name, &sListTargetsFilter_Value}}
-var mListTargetsFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sListTargetsFilterName_TARGET_TYPE, &sListTargetsFilterName_TARGET_ADDRESS, &sListTargetsFilterName_TARGET_STATUS}}
-var m_ListTargetsFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListTargetsFilters_member}}
-var m_NotificationRuleBatch = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotificationRuleBatch_member}}
-var mNotificationRuleStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationRuleStatus_ENABLED, &sNotificationRuleStatus_DISABLED}}
-var mNotificationRuleSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationRuleSummary_Id, &sNotificationRuleSummary_Arn}}
-var mResourceAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceAlreadyExistsException_Message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sTarget_TargetType, &sTarget_TargetAddress}}
-var m_Targets = smithy.SchemaMembers{List: []*smithy.Schema{&s_Targets_member}}
-var m_TargetsBatch = smithy.SchemaMembers{List: []*smithy.Schema{&s_TargetsBatch_member}}
-var mTargetStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetStatus_PENDING, &sTargetStatus_ACTIVE, &sTargetStatus_UNREACHABLE, &sTargetStatus_INACTIVE, &sTargetStatus_DEACTIVATED}}
-var mTargetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetSummary_TargetAddress, &sTargetSummary_TargetType, &sTargetSummary_TargetStatus}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mCreateNotificationRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNotificationRuleRequest_Name, &sCreateNotificationRuleRequest_EventTypeIds, &sCreateNotificationRuleRequest_Resource, &sCreateNotificationRuleRequest_Targets, &sCreateNotificationRuleRequest_DetailType, &sCreateNotificationRuleRequest_ClientRequestToken, &sCreateNotificationRuleRequest_Tags, &sCreateNotificationRuleRequest_Status}}
-var mCreateNotificationRuleResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNotificationRuleResult_Arn}}
-var mDeleteNotificationRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteNotificationRuleRequest_Arn}}
-var mDeleteNotificationRuleResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteNotificationRuleResult_Arn}}
-var mDeleteTargetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTargetRequest_TargetAddress, &sDeleteTargetRequest_ForceUnsubscribeAll}}
-var mDescribeNotificationRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeNotificationRuleRequest_Arn}}
-var mDescribeNotificationRuleResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeNotificationRuleResult_Arn, &sDescribeNotificationRuleResult_Name, &sDescribeNotificationRuleResult_EventTypes, &sDescribeNotificationRuleResult_Resource, &sDescribeNotificationRuleResult_Targets, &sDescribeNotificationRuleResult_DetailType, &sDescribeNotificationRuleResult_CreatedBy, &sDescribeNotificationRuleResult_Status, &sDescribeNotificationRuleResult_CreatedTimestamp, &sDescribeNotificationRuleResult_LastModifiedTimestamp, &sDescribeNotificationRuleResult_Tags}, Hash: &hDescribeNotificationRuleResult}
-var mListEventTypesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventTypesRequest_Filters, &sListEventTypesRequest_NextToken, &sListEventTypesRequest_MaxResults}}
-var mListEventTypesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventTypesResult_EventTypes, &sListEventTypesResult_NextToken}}
-var mListNotificationRulesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotificationRulesRequest_Filters, &sListNotificationRulesRequest_NextToken, &sListNotificationRulesRequest_MaxResults}}
-var mListNotificationRulesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotificationRulesResult_NextToken, &sListNotificationRulesResult_NotificationRules}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_Arn}}
-var mListTagsForResourceResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResult_Tags}}
-var mListTargetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTargetsRequest_Filters, &sListTargetsRequest_NextToken, &sListTargetsRequest_MaxResults}}
-var mListTargetsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListTargetsResult_Targets, &sListTargetsResult_NextToken}}
-var mSubscribeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscribeRequest_Arn, &sSubscribeRequest_Target, &sSubscribeRequest_ClientRequestToken}}
-var mSubscribeResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscribeResult_Arn}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_Arn, &sTagResourceRequest_Tags}}
-var mTagResourceResult = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceResult_Tags}}
-var mUnsubscribeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsubscribeRequest_Arn, &sUnsubscribeRequest_TargetAddress}}
-var mUnsubscribeResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsubscribeResult_Arn}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_Arn, &sUntagResourceRequest_TagKeys}}
-var mUpdateNotificationRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNotificationRuleRequest_Arn, &sUpdateNotificationRuleRequest_Name, &sUpdateNotificationRuleRequest_Status, &sUpdateNotificationRuleRequest_EventTypeIds, &sUpdateNotificationRuleRequest_Targets, &sUpdateNotificationRuleRequest_DetailType}}
+var mrhKV = l(&sxSnA)
+var mXhbY = l(&sBycr)
+var m9prE = l(&sDAZS)
+var m2iSD = l(&sjE78, &sXuIT)
+var mxkCm = l(&skATe)
+var mOVy6 = l(&s82xo)
+var m6On3 = l(&sMMYy, &sZ90a, &suzu8, &scSka)
+var m5b4x = l(&sWWNk)
+var meC8n = l(&sSrIW)
+var miZv6 = l(&sATjw, &sxaIa)
+var muTqN = l(&srWaJ, &sVoGC)
+var my5ff = l(&s3CNI)
+var mCf43 = l(&s5fgS, &sq2Of)
+var mn8Zx = l(&sZhB4, &sWM5D, &sHu4B, &secFm)
+var mPgQv = l(&svSMC)
+var mpbjF = l(&s8CXm, &sUbQI)
+var mUVWv = l(&s28Gn, &sEptQ, &scGLM)
+var mGxpm = l(&sQ4Ng)
+var mhmen = l(&s5zf7)
+var mTtd3 = l(&s5Uy8, &s6nxa)
+var mlRqx = l(&sWF40, &sODnr)
+var mmHkZ = l(&sr4tv)
+var mvunP = l(&sYgrR)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sprvF, &sdVqP)
+var mdhjO = l(&sH4t9, &sVP0J)
+var mAHZi = l(&slLAd)
+var mfWnZ = l(&sKJcX)
+var mA4FM = l(&sFoyi, &swpUr, &sCDdM, &s2bCx, &sH8Te)
+var makvX = l(&sl0X0, &sOuWW, &sgSnw)
+var mOfYK = l(&sd9Ix)
+var mhPeM = l(&sTkVM, &s9886, &sbjGX, &suHV4, &s1XLh, &s3Gqw, &swmrB, &soqfu)
+var mdlaX = l(&sMssi)
+var mXP8k = l(&sC8JF)
+var mJaqw = l(&soCXE)
+var mjdDU = l(&sZ141, &sNkZJ)
+var mhcwz = l(&szKR9)
+var mIfk7 = lh(&hIfk7, &s7Cg6, &sf2eC, &seFG5, &sxbhu, &smlSB, &sOtBz, &s9uSl, &ssNMC, &sKUvO, &so7HW, &sG75n)
+var mFSPO = l(&shw6Z, &sb1W8, &s00bV)
+var mpcvj = l(&sqD3F, &s1Wja)
+var mgJrJ = l(&sMprf, &sheh8, &sFalK)
+var maUr6 = l(&so0KO, &ssOgh)
+var mhTxW = l(&skh7l)
+var mq0Qz = l(&sKHuR)
+var mKwxI = l(&scPcv, &sjm3b, &sT5Zd)
+var mHnn2 = l(&ssPPZ, &sunyV)
+var mRti0 = l(&swkPm, &sjDsZ, &skJJb)
+var mmX6e = l(&sNmMV)
+var mHpCO = l(&smfFX, &seLaW)
+var mejn4 = l(&sSddf)
+var mB3c3 = l(&swHXh, &ssvEn)
+var myAG9 = l(&s02RB)
+var mHL0K = l(&sh8JG, &sK3Vp)
+var mDiDl = l(&sCwsF, &sjXxI, &sX7DQ, &sfdow, &sYRdP, &sXFhr)
 
-var hDescribeNotificationRuleResult = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hIfk7 = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	10, 2, 0, 8, 0, 0, 0, 0, 7, 3, 0, 0, 0, 0, 11, 0, 0, 0, 0, 1, 0, 0, 9, 0,
 	6, 0, 0, 0, 0, 5, 0, 4,
 }}
 
-var sCreateNotificationRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotificationRule, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateNotificationRule})
-var sDeleteNotificationRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotificationRule, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteNotificationRule})
-var sDeleteTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTarget, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTarget})
-var sDescribeNotificationRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeNotificationRule, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDescribeNotificationRule})
-var sListEventTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventTypes, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eListEventTypes})
-var sListNotificationRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationRules, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListNotificationRules})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTargets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTargets, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListTargets})
-var sSubscribe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribe, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eSubscribe})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUnsubscribe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsubscribe, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eUnsubscribe})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateNotificationRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotificationRule, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eUpdateNotificationRule})
-var s_CodeStarNotifications_20191015 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodeStarNotifications_20191015, Type: smithy.ShapeTypeService, Ext: &e_CodeStarNotifications_20191015})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &e_ClientRequestToken})
-var sConcurrentModificationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConcurrentModificationException, Members: &mConcurrentModificationException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eConcurrentModificationException})
-var sConcurrentModificationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eConcurrentModificationException_Message})
-var sConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurationException, Members: &mConfigurationException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationException})
-var sConfigurationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eConfigurationException_Message})
-var s_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreatedTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_CreatedTimestamp})
-var sDetailType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetailType, Members: &mDetailType, Type: smithy.ShapeTypeEnum, Ext: &eDetailType})
-var sDetailType_BASIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BASIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDetailType_BASIC})
-var sDetailType_FULL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDetailType_FULL})
-var s_EventTypeBatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTypeBatch, Members: &m_EventTypeBatch, Type: smithy.ShapeTypeList, Ext: &e_EventTypeBatch})
-var s_EventTypeBatch_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventTypeSummary, Members: &mEventTypeSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EventTypeBatch_member})
-var s_EventTypeId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTypeId, Type: smithy.ShapeTypeString, Ext: &e_EventTypeId})
-var s_EventTypeIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTypeIds, Members: &m_EventTypeIds, Type: smithy.ShapeTypeList, Ext: &e_EventTypeIds})
-var s_EventTypeIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EventTypeId, Type: smithy.ShapeTypeString, Ext: &e_EventTypeIds_member})
-var s_EventTypeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTypeName, Type: smithy.ShapeTypeString, Ext: &e_EventTypeName})
-var sEventTypeSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventTypeSummary, Members: &mEventTypeSummary, Type: smithy.ShapeTypeStructure, Ext: &eEventTypeSummary})
-var sEventTypeSummary_EventTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventTypeId", ID: &i_EventTypeId, Type: smithy.ShapeTypeString, Ext: &eEventTypeSummary_EventTypeId})
-var sEventTypeSummary_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceName", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eEventTypeSummary_ServiceName})
-var sEventTypeSummary_EventTypeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventTypeName", ID: &i_EventTypeName, Type: smithy.ShapeTypeString, Ext: &eEventTypeSummary_EventTypeName})
-var sEventTypeSummary_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eEventTypeSummary_ResourceType})
-var s_ForceUnsubscribeAll = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ForceUnsubscribeAll, Type: smithy.ShapeTypeBoolean, Ext: &e_ForceUnsubscribeAll})
-var sInvalidNextTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidNextTokenException, Members: &mInvalidNextTokenException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eInvalidNextTokenException})
-var sInvalidNextTokenException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eInvalidNextTokenException_Message})
-var s_LastModifiedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastModifiedTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_LastModifiedTimestamp})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
-var sListEventTypesFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventTypesFilter, Members: &mListEventTypesFilter, Type: smithy.ShapeTypeStructure, Ext: &eListEventTypesFilter})
-var sListEventTypesFilter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iListEventTypesFilterName, Members: &mListEventTypesFilterName, Type: smithy.ShapeTypeEnum, Ext: &eListEventTypesFilter_Name})
-var sListEventTypesFilter_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_ListEventTypesFilterValue, Type: smithy.ShapeTypeString, Ext: &eListEventTypesFilter_Value})
-var sListEventTypesFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventTypesFilterName, Members: &mListEventTypesFilterName, Type: smithy.ShapeTypeEnum, Ext: &eListEventTypesFilterName})
-var sListEventTypesFilterName_RESOURCE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListEventTypesFilterName_RESOURCE_TYPE})
-var sListEventTypesFilterName_SERVICE_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListEventTypesFilterName_SERVICE_NAME})
-var s_ListEventTypesFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListEventTypesFilters, Members: &m_ListEventTypesFilters, Type: smithy.ShapeTypeList, Ext: &e_ListEventTypesFilters})
-var s_ListEventTypesFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListEventTypesFilter, Members: &mListEventTypesFilter, Type: smithy.ShapeTypeStructure, Ext: &e_ListEventTypesFilters_member})
-var s_ListEventTypesFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListEventTypesFilterValue, Type: smithy.ShapeTypeString, Ext: &e_ListEventTypesFilterValue})
-var sListNotificationRulesFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationRulesFilter, Members: &mListNotificationRulesFilter, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationRulesFilter})
-var sListNotificationRulesFilter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iListNotificationRulesFilterName, Members: &mListNotificationRulesFilterName, Type: smithy.ShapeTypeEnum, Ext: &eListNotificationRulesFilter_Name})
-var sListNotificationRulesFilter_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_ListNotificationRulesFilterValue, Type: smithy.ShapeTypeString, Ext: &eListNotificationRulesFilter_Value})
-var sListNotificationRulesFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationRulesFilterName, Members: &mListNotificationRulesFilterName, Type: smithy.ShapeTypeEnum, Ext: &eListNotificationRulesFilterName})
-var sListNotificationRulesFilterName_EVENT_TYPE_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT_TYPE_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationRulesFilterName_EVENT_TYPE_ID})
-var sListNotificationRulesFilterName_CREATED_BY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED_BY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationRulesFilterName_CREATED_BY})
-var sListNotificationRulesFilterName_RESOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationRulesFilterName_RESOURCE})
-var sListNotificationRulesFilterName_TARGET_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TARGET_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationRulesFilterName_TARGET_ADDRESS})
-var s_ListNotificationRulesFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListNotificationRulesFilters, Members: &m_ListNotificationRulesFilters, Type: smithy.ShapeTypeList, Ext: &e_ListNotificationRulesFilters})
-var s_ListNotificationRulesFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListNotificationRulesFilter, Members: &mListNotificationRulesFilter, Type: smithy.ShapeTypeStructure, Ext: &e_ListNotificationRulesFilters_member})
-var s_ListNotificationRulesFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListNotificationRulesFilterValue, Type: smithy.ShapeTypeString, Ext: &e_ListNotificationRulesFilterValue})
-var sListTargetsFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTargetsFilter, Members: &mListTargetsFilter, Type: smithy.ShapeTypeStructure, Ext: &eListTargetsFilter})
-var sListTargetsFilter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iListTargetsFilterName, Members: &mListTargetsFilterName, Type: smithy.ShapeTypeEnum, Ext: &eListTargetsFilter_Name})
-var sListTargetsFilter_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_ListTargetsFilterValue, Type: smithy.ShapeTypeString, Ext: &eListTargetsFilter_Value})
-var sListTargetsFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTargetsFilterName, Members: &mListTargetsFilterName, Type: smithy.ShapeTypeEnum, Ext: &eListTargetsFilterName})
-var sListTargetsFilterName_TARGET_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TARGET_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListTargetsFilterName_TARGET_TYPE})
-var sListTargetsFilterName_TARGET_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TARGET_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListTargetsFilterName_TARGET_ADDRESS})
-var sListTargetsFilterName_TARGET_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TARGET_STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListTargetsFilterName_TARGET_STATUS})
-var s_ListTargetsFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListTargetsFilters, Members: &m_ListTargetsFilters, Type: smithy.ShapeTypeList, Ext: &e_ListTargetsFilters})
-var s_ListTargetsFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListTargetsFilter, Members: &mListTargetsFilter, Type: smithy.ShapeTypeStructure, Ext: &e_ListTargetsFilters_member})
-var s_ListTargetsFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListTargetsFilterValue, Type: smithy.ShapeTypeString, Ext: &e_ListTargetsFilterValue})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_Message = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &e_Message})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_NotificationRuleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationRuleArn, Type: smithy.ShapeTypeString, Ext: &e_NotificationRuleArn})
-var s_NotificationRuleBatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationRuleBatch, Members: &m_NotificationRuleBatch, Type: smithy.ShapeTypeList, Ext: &e_NotificationRuleBatch})
-var s_NotificationRuleBatch_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotificationRuleSummary, Members: &mNotificationRuleSummary, Type: smithy.ShapeTypeStructure, Ext: &e_NotificationRuleBatch_member})
-var s_NotificationRuleCreatedBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationRuleCreatedBy, Type: smithy.ShapeTypeString, Ext: &e_NotificationRuleCreatedBy})
-var s_NotificationRuleId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationRuleId, Type: smithy.ShapeTypeString, Ext: &e_NotificationRuleId})
-var s_NotificationRuleName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationRuleName, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &e_NotificationRuleName})
-var s_NotificationRuleResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationRuleResource, Type: smithy.ShapeTypeString, Ext: &e_NotificationRuleResource})
-var sNotificationRuleStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationRuleStatus, Members: &mNotificationRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eNotificationRuleStatus})
-var sNotificationRuleStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotificationRuleStatus_ENABLED})
-var sNotificationRuleStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotificationRuleStatus_DISABLED})
-var sNotificationRuleSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationRuleSummary, Members: &mNotificationRuleSummary, Type: smithy.ShapeTypeStructure, Ext: &eNotificationRuleSummary})
-var sNotificationRuleSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_NotificationRuleId, Type: smithy.ShapeTypeString, Ext: &eNotificationRuleSummary_Id})
-var sNotificationRuleSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NotificationRuleArn, Type: smithy.ShapeTypeString, Ext: &eNotificationRuleSummary_Arn})
-var sResourceAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceAlreadyExistsException, Members: &mResourceAlreadyExistsException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eResourceAlreadyExistsException})
-var sResourceAlreadyExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eResourceAlreadyExistsException_Message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &e_ResourceType})
-var s_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &e_ServiceName})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTarget, Members: &mTarget, Type: smithy.ShapeTypeStructure, Ext: &eTarget})
-var sTarget_TargetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetType", ID: &i_TargetType, Type: smithy.ShapeTypeString, Ext: &eTarget_TargetType})
-var sTarget_TargetAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetAddress", ID: &i_TargetAddress, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eTarget_TargetAddress})
-var s_TargetAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetAddress, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &e_TargetAddress})
-var s_Targets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Targets, Members: &m_Targets, Type: smithy.ShapeTypeList, Ext: &e_Targets})
-var s_Targets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTarget, Members: &mTarget, Type: smithy.ShapeTypeStructure, Ext: &e_Targets_member})
-var s_TargetsBatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetsBatch, Members: &m_TargetsBatch, Type: smithy.ShapeTypeList, Ext: &e_TargetsBatch})
-var s_TargetsBatch_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTargetSummary, Members: &mTargetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_TargetsBatch_member})
-var sTargetStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetStatus, Members: &mTargetStatus, Type: smithy.ShapeTypeEnum, Ext: &eTargetStatus})
-var sTargetStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetStatus_PENDING})
-var sTargetStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetStatus_ACTIVE})
-var sTargetStatus_UNREACHABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNREACHABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetStatus_UNREACHABLE})
-var sTargetStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetStatus_INACTIVE})
-var sTargetStatus_DEACTIVATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEACTIVATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetStatus_DEACTIVATED})
-var sTargetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetSummary, Members: &mTargetSummary, Type: smithy.ShapeTypeStructure, Ext: &eTargetSummary})
-var sTargetSummary_TargetAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetAddress", ID: &i_TargetAddress, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eTargetSummary_TargetAddress})
-var sTargetSummary_TargetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetType", ID: &i_TargetType, Type: smithy.ShapeTypeString, Ext: &eTargetSummary_TargetType})
-var sTargetSummary_TargetStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetStatus", ID: &iTargetStatus, Members: &mTargetStatus, Type: smithy.ShapeTypeEnum, Ext: &eTargetSummary_TargetStatus})
-var s_TargetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetType, Type: smithy.ShapeTypeString, Ext: &e_TargetType})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sCreateNotificationRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotificationRuleRequest, Members: &mCreateNotificationRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotificationRuleRequest})
-var sCreateNotificationRuleRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NotificationRuleName, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eCreateNotificationRuleRequest_Name})
-var sCreateNotificationRuleRequest_EventTypeIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventTypeIds", ID: &i_EventTypeIds, Members: &m_EventTypeIds, Type: smithy.ShapeTypeList, Ext: &eCreateNotificationRuleRequest_EventTypeIds})
-var sCreateNotificationRuleRequest_Resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resource", ID: &i_NotificationRuleResource, Type: smithy.ShapeTypeString, Ext: &eCreateNotificationRuleRequest_Resource})
-var sCreateNotificationRuleRequest_Targets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Targets", ID: &i_Targets, Members: &m_Targets, Type: smithy.ShapeTypeList, Ext: &eCreateNotificationRuleRequest_Targets})
-var sCreateNotificationRuleRequest_DetailType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetailType", ID: &iDetailType, Members: &mDetailType, Type: smithy.ShapeTypeEnum, Ext: &eCreateNotificationRuleRequest_DetailType})
-var sCreateNotificationRuleRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eCreateNotificationRuleRequest_ClientRequestToken})
-var sCreateNotificationRuleRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateNotificationRuleRequest_Tags})
-var sCreateNotificationRuleRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iNotificationRuleStatus, Members: &mNotificationRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateNotificationRuleRequest_Status})
-var sCreateNotificationRuleResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotificationRuleResult, Members: &mCreateNotificationRuleResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotificationRuleResult})
-var sCreateNotificationRuleResult_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NotificationRuleArn, Type: smithy.ShapeTypeString, Ext: &eCreateNotificationRuleResult_Arn})
-var sDeleteNotificationRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotificationRuleRequest, Members: &mDeleteNotificationRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNotificationRuleRequest})
-var sDeleteNotificationRuleRequest_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NotificationRuleArn, Type: smithy.ShapeTypeString, Ext: &eDeleteNotificationRuleRequest_Arn})
-var sDeleteNotificationRuleResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotificationRuleResult, Members: &mDeleteNotificationRuleResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNotificationRuleResult})
-var sDeleteNotificationRuleResult_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NotificationRuleArn, Type: smithy.ShapeTypeString, Ext: &eDeleteNotificationRuleResult_Arn})
-var sDeleteTargetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTargetRequest, Members: &mDeleteTargetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTargetRequest})
-var sDeleteTargetRequest_TargetAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetAddress", ID: &i_TargetAddress, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eDeleteTargetRequest_TargetAddress})
-var sDeleteTargetRequest_ForceUnsubscribeAll = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceUnsubscribeAll", ID: &i_ForceUnsubscribeAll, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteTargetRequest_ForceUnsubscribeAll})
-var sDeleteTargetResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTargetResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTargetResult})
-var sDescribeNotificationRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeNotificationRuleRequest, Members: &mDescribeNotificationRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeNotificationRuleRequest})
-var sDescribeNotificationRuleRequest_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NotificationRuleArn, Type: smithy.ShapeTypeString, Ext: &eDescribeNotificationRuleRequest_Arn})
-var sDescribeNotificationRuleResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeNotificationRuleResult, Members: &mDescribeNotificationRuleResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeNotificationRuleResult})
-var sDescribeNotificationRuleResult_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NotificationRuleArn, Type: smithy.ShapeTypeString, Ext: &eDescribeNotificationRuleResult_Arn})
-var sDescribeNotificationRuleResult_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NotificationRuleName, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eDescribeNotificationRuleResult_Name})
-var sDescribeNotificationRuleResult_EventTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventTypes", ID: &i_EventTypeBatch, Members: &m_EventTypeBatch, Type: smithy.ShapeTypeList, Ext: &eDescribeNotificationRuleResult_EventTypes})
-var sDescribeNotificationRuleResult_Resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resource", ID: &i_NotificationRuleResource, Type: smithy.ShapeTypeString, Ext: &eDescribeNotificationRuleResult_Resource})
-var sDescribeNotificationRuleResult_Targets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Targets", ID: &i_TargetsBatch, Members: &m_TargetsBatch, Type: smithy.ShapeTypeList, Ext: &eDescribeNotificationRuleResult_Targets})
-var sDescribeNotificationRuleResult_DetailType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetailType", ID: &iDetailType, Members: &mDetailType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeNotificationRuleResult_DetailType})
-var sDescribeNotificationRuleResult_CreatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedBy", ID: &i_NotificationRuleCreatedBy, Type: smithy.ShapeTypeString, Ext: &eDescribeNotificationRuleResult_CreatedBy})
-var sDescribeNotificationRuleResult_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iNotificationRuleStatus, Members: &mNotificationRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeNotificationRuleResult_Status})
-var sDescribeNotificationRuleResult_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_CreatedTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeNotificationRuleResult_CreatedTimestamp})
-var sDescribeNotificationRuleResult_LastModifiedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTimestamp", ID: &i_LastModifiedTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeNotificationRuleResult_LastModifiedTimestamp})
-var sDescribeNotificationRuleResult_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eDescribeNotificationRuleResult_Tags})
-var sListEventTypesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventTypesRequest, Members: &mListEventTypesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEventTypesRequest})
-var sListEventTypesRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_ListEventTypesFilters, Members: &m_ListEventTypesFilters, Type: smithy.ShapeTypeList, Ext: &eListEventTypesRequest_Filters})
-var sListEventTypesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEventTypesRequest_NextToken})
-var sListEventTypesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListEventTypesRequest_MaxResults})
-var sListEventTypesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventTypesResult, Members: &mListEventTypesResult, Type: smithy.ShapeTypeStructure, Ext: &eListEventTypesResult})
-var sListEventTypesResult_EventTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventTypes", ID: &i_EventTypeBatch, Members: &m_EventTypeBatch, Type: smithy.ShapeTypeList, Ext: &eListEventTypesResult_EventTypes})
-var sListEventTypesResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEventTypesResult_NextToken})
-var sListNotificationRulesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationRulesRequest, Members: &mListNotificationRulesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationRulesRequest})
-var sListNotificationRulesRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_ListNotificationRulesFilters, Members: &m_ListNotificationRulesFilters, Type: smithy.ShapeTypeList, Ext: &eListNotificationRulesRequest_Filters})
-var sListNotificationRulesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListNotificationRulesRequest_NextToken})
-var sListNotificationRulesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListNotificationRulesRequest_MaxResults})
-var sListNotificationRulesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationRulesResult, Members: &mListNotificationRulesResult, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationRulesResult})
-var sListNotificationRulesResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListNotificationRulesResult_NextToken})
-var sListNotificationRulesResult_NotificationRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationRules", ID: &i_NotificationRuleBatch, Members: &m_NotificationRuleBatch, Type: smithy.ShapeTypeList, Ext: &eListNotificationRulesResult_NotificationRules})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NotificationRuleArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_Arn})
-var sListTagsForResourceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResult, Members: &mListTagsForResourceResult, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResult})
-var sListTagsForResourceResult_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResult_Tags})
-var sListTargetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTargetsRequest, Members: &mListTargetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTargetsRequest})
-var sListTargetsRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_ListTargetsFilters, Members: &m_ListTargetsFilters, Type: smithy.ShapeTypeList, Ext: &eListTargetsRequest_Filters})
-var sListTargetsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTargetsRequest_NextToken})
-var sListTargetsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListTargetsRequest_MaxResults})
-var sListTargetsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTargetsResult, Members: &mListTargetsResult, Type: smithy.ShapeTypeStructure, Ext: &eListTargetsResult})
-var sListTargetsResult_Targets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Targets", ID: &i_TargetsBatch, Members: &m_TargetsBatch, Type: smithy.ShapeTypeList, Ext: &eListTargetsResult_Targets})
-var sListTargetsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTargetsResult_NextToken})
-var sSubscribeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribeRequest, Members: &mSubscribeRequest, Type: smithy.ShapeTypeStructure, Ext: &eSubscribeRequest})
-var sSubscribeRequest_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NotificationRuleArn, Type: smithy.ShapeTypeString, Ext: &eSubscribeRequest_Arn})
-var sSubscribeRequest_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &iTarget, Members: &mTarget, Type: smithy.ShapeTypeStructure, Ext: &eSubscribeRequest_Target})
-var sSubscribeRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eSubscribeRequest_ClientRequestToken})
-var sSubscribeResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribeResult, Members: &mSubscribeResult, Type: smithy.ShapeTypeStructure, Ext: &eSubscribeResult})
-var sSubscribeResult_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NotificationRuleArn, Type: smithy.ShapeTypeString, Ext: &eSubscribeResult_Arn})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NotificationRuleArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_Arn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResult, Members: &mTagResourceResult, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResult})
-var sTagResourceResult_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eTagResourceResult_Tags})
-var sUnsubscribeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsubscribeRequest, Members: &mUnsubscribeRequest, Type: smithy.ShapeTypeStructure, Ext: &eUnsubscribeRequest})
-var sUnsubscribeRequest_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NotificationRuleArn, Type: smithy.ShapeTypeString, Ext: &eUnsubscribeRequest_Arn})
-var sUnsubscribeRequest_TargetAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetAddress", ID: &i_TargetAddress, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eUnsubscribeRequest_TargetAddress})
-var sUnsubscribeResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsubscribeResult, Members: &mUnsubscribeResult, Type: smithy.ShapeTypeStructure, Ext: &eUnsubscribeResult})
-var sUnsubscribeResult_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NotificationRuleArn, Type: smithy.ShapeTypeString, Ext: &eUnsubscribeResult_Arn})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NotificationRuleArn, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_Arn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t20, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResult, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResult})
-var sUpdateNotificationRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotificationRuleRequest, Members: &mUpdateNotificationRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotificationRuleRequest})
-var sUpdateNotificationRuleRequest_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NotificationRuleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateNotificationRuleRequest_Arn})
-var sUpdateNotificationRuleRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NotificationRuleName, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eUpdateNotificationRuleRequest_Name})
-var sUpdateNotificationRuleRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iNotificationRuleStatus, Members: &mNotificationRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateNotificationRuleRequest_Status})
-var sUpdateNotificationRuleRequest_EventTypeIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventTypeIds", ID: &i_EventTypeIds, Members: &m_EventTypeIds, Type: smithy.ShapeTypeList, Ext: &eUpdateNotificationRuleRequest_EventTypeIds})
-var sUpdateNotificationRuleRequest_Targets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Targets", ID: &i_Targets, Members: &m_Targets, Type: smithy.ShapeTypeList, Ext: &eUpdateNotificationRuleRequest_Targets})
-var sUpdateNotificationRuleRequest_DetailType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetailType", ID: &iDetailType, Members: &mDetailType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateNotificationRuleRequest_DetailType})
-var sUpdateNotificationRuleResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotificationRuleResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotificationRuleResult})
-
-var CreateNotificationRule = &sCreateNotificationRule
-
-var DeleteNotificationRule = &sDeleteNotificationRule
-
-var DeleteTarget = &sDeleteTarget
-
-var DescribeNotificationRule = &sDescribeNotificationRule
-
-var ListEventTypes = &sListEventTypes
-
-var ListNotificationRules = &sListNotificationRules
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListTargets = &sListTargets
-
-var Subscribe = &sSubscribe
-
-var TagResource = &sTagResource
-
-var Unsubscribe = &sUnsubscribe
-
-var UntagResource = &sUntagResource
-
-var UpdateNotificationRule = &sUpdateNotificationRule
-
-var _CodeStarNotifications_20191015 = &s_CodeStarNotifications_20191015
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var _ClientRequestToken = &s_ClientRequestToken
-
-var ConcurrentModificationException = &sConcurrentModificationException
-var ConcurrentModificationException_Message = &sConcurrentModificationException_Message
-
-var ConfigurationException = &sConfigurationException
-var ConfigurationException_Message = &sConfigurationException_Message
-
-var _CreatedTimestamp = &s_CreatedTimestamp
-
-var DetailType = &sDetailType
-var DetailType_BASIC = &sDetailType_BASIC
-var DetailType_FULL = &sDetailType_FULL
-
-var _EventTypeBatch = &s_EventTypeBatch
-var _EventTypeBatch_member = &s_EventTypeBatch_member
-
-var _EventTypeId = &s_EventTypeId
-
-var _EventTypeIds = &s_EventTypeIds
-var _EventTypeIds_member = &s_EventTypeIds_member
-
-var _EventTypeName = &s_EventTypeName
-
-var EventTypeSummary = &sEventTypeSummary
-var EventTypeSummary_EventTypeId = &sEventTypeSummary_EventTypeId
-var EventTypeSummary_ServiceName = &sEventTypeSummary_ServiceName
-var EventTypeSummary_EventTypeName = &sEventTypeSummary_EventTypeName
-var EventTypeSummary_ResourceType = &sEventTypeSummary_ResourceType
-
-var _ForceUnsubscribeAll = &s_ForceUnsubscribeAll
-
-var InvalidNextTokenException = &sInvalidNextTokenException
-var InvalidNextTokenException_Message = &sInvalidNextTokenException_Message
-
-var _LastModifiedTimestamp = &s_LastModifiedTimestamp
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_Message = &sLimitExceededException_Message
-
-var ListEventTypesFilter = &sListEventTypesFilter
-var ListEventTypesFilter_Name = &sListEventTypesFilter_Name
-var ListEventTypesFilter_Value = &sListEventTypesFilter_Value
-
-var ListEventTypesFilterName = &sListEventTypesFilterName
-var ListEventTypesFilterName_RESOURCE_TYPE = &sListEventTypesFilterName_RESOURCE_TYPE
-var ListEventTypesFilterName_SERVICE_NAME = &sListEventTypesFilterName_SERVICE_NAME
-
-var _ListEventTypesFilters = &s_ListEventTypesFilters
-var _ListEventTypesFilters_member = &s_ListEventTypesFilters_member
-
-var _ListEventTypesFilterValue = &s_ListEventTypesFilterValue
-
-var ListNotificationRulesFilter = &sListNotificationRulesFilter
-var ListNotificationRulesFilter_Name = &sListNotificationRulesFilter_Name
-var ListNotificationRulesFilter_Value = &sListNotificationRulesFilter_Value
-
-var ListNotificationRulesFilterName = &sListNotificationRulesFilterName
-var ListNotificationRulesFilterName_EVENT_TYPE_ID = &sListNotificationRulesFilterName_EVENT_TYPE_ID
-var ListNotificationRulesFilterName_CREATED_BY = &sListNotificationRulesFilterName_CREATED_BY
-var ListNotificationRulesFilterName_RESOURCE = &sListNotificationRulesFilterName_RESOURCE
-var ListNotificationRulesFilterName_TARGET_ADDRESS = &sListNotificationRulesFilterName_TARGET_ADDRESS
-
-var _ListNotificationRulesFilters = &s_ListNotificationRulesFilters
-var _ListNotificationRulesFilters_member = &s_ListNotificationRulesFilters_member
-
-var _ListNotificationRulesFilterValue = &s_ListNotificationRulesFilterValue
-
-var ListTargetsFilter = &sListTargetsFilter
-var ListTargetsFilter_Name = &sListTargetsFilter_Name
-var ListTargetsFilter_Value = &sListTargetsFilter_Value
-
-var ListTargetsFilterName = &sListTargetsFilterName
-var ListTargetsFilterName_TARGET_TYPE = &sListTargetsFilterName_TARGET_TYPE
-var ListTargetsFilterName_TARGET_ADDRESS = &sListTargetsFilterName_TARGET_ADDRESS
-var ListTargetsFilterName_TARGET_STATUS = &sListTargetsFilterName_TARGET_STATUS
-
-var _ListTargetsFilters = &s_ListTargetsFilters
-var _ListTargetsFilters_member = &s_ListTargetsFilters_member
-
-var _ListTargetsFilterValue = &s_ListTargetsFilterValue
-
-var _MaxResults = &s_MaxResults
-
-var _Message = &s_Message
-
-var _NextToken = &s_NextToken
-
-var _NotificationRuleArn = &s_NotificationRuleArn
-
-var _NotificationRuleBatch = &s_NotificationRuleBatch
-var _NotificationRuleBatch_member = &s_NotificationRuleBatch_member
-
-var _NotificationRuleCreatedBy = &s_NotificationRuleCreatedBy
-
-var _NotificationRuleId = &s_NotificationRuleId
-
-var _NotificationRuleName = &s_NotificationRuleName
-
-var _NotificationRuleResource = &s_NotificationRuleResource
-
-var NotificationRuleStatus = &sNotificationRuleStatus
-var NotificationRuleStatus_ENABLED = &sNotificationRuleStatus_ENABLED
-var NotificationRuleStatus_DISABLED = &sNotificationRuleStatus_DISABLED
-
-var NotificationRuleSummary = &sNotificationRuleSummary
-var NotificationRuleSummary_Id = &sNotificationRuleSummary_Id
-var NotificationRuleSummary_Arn = &sNotificationRuleSummary_Arn
-
-var ResourceAlreadyExistsException = &sResourceAlreadyExistsException
-var ResourceAlreadyExistsException_Message = &sResourceAlreadyExistsException_Message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _ResourceType = &s_ResourceType
-
-var _ServiceName = &s_ServiceName
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var _TagValue = &s_TagValue
-
-var Target = &sTarget
-var Target_TargetType = &sTarget_TargetType
-var Target_TargetAddress = &sTarget_TargetAddress
-
-var _TargetAddress = &s_TargetAddress
-
-var _Targets = &s_Targets
-var _Targets_member = &s_Targets_member
-
-var _TargetsBatch = &s_TargetsBatch
-var _TargetsBatch_member = &s_TargetsBatch_member
-
-var TargetStatus = &sTargetStatus
-var TargetStatus_PENDING = &sTargetStatus_PENDING
-var TargetStatus_ACTIVE = &sTargetStatus_ACTIVE
-var TargetStatus_UNREACHABLE = &sTargetStatus_UNREACHABLE
-var TargetStatus_INACTIVE = &sTargetStatus_INACTIVE
-var TargetStatus_DEACTIVATED = &sTargetStatus_DEACTIVATED
-
-var TargetSummary = &sTargetSummary
-var TargetSummary_TargetAddress = &sTargetSummary_TargetAddress
-var TargetSummary_TargetType = &sTargetSummary_TargetType
-var TargetSummary_TargetStatus = &sTargetSummary_TargetStatus
-
-var _TargetType = &s_TargetType
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var CreateNotificationRuleRequest = &sCreateNotificationRuleRequest
-var CreateNotificationRuleRequest_Name = &sCreateNotificationRuleRequest_Name
-var CreateNotificationRuleRequest_EventTypeIds = &sCreateNotificationRuleRequest_EventTypeIds
-var CreateNotificationRuleRequest_Resource = &sCreateNotificationRuleRequest_Resource
-var CreateNotificationRuleRequest_Targets = &sCreateNotificationRuleRequest_Targets
-var CreateNotificationRuleRequest_DetailType = &sCreateNotificationRuleRequest_DetailType
-var CreateNotificationRuleRequest_ClientRequestToken = &sCreateNotificationRuleRequest_ClientRequestToken
-var CreateNotificationRuleRequest_Tags = &sCreateNotificationRuleRequest_Tags
-var CreateNotificationRuleRequest_Status = &sCreateNotificationRuleRequest_Status
-
-var CreateNotificationRuleResult = &sCreateNotificationRuleResult
-var CreateNotificationRuleResult_Arn = &sCreateNotificationRuleResult_Arn
-
-var DeleteNotificationRuleRequest = &sDeleteNotificationRuleRequest
-var DeleteNotificationRuleRequest_Arn = &sDeleteNotificationRuleRequest_Arn
-
-var DeleteNotificationRuleResult = &sDeleteNotificationRuleResult
-var DeleteNotificationRuleResult_Arn = &sDeleteNotificationRuleResult_Arn
-
-var DeleteTargetRequest = &sDeleteTargetRequest
-var DeleteTargetRequest_TargetAddress = &sDeleteTargetRequest_TargetAddress
-var DeleteTargetRequest_ForceUnsubscribeAll = &sDeleteTargetRequest_ForceUnsubscribeAll
-
-var DeleteTargetResult = &sDeleteTargetResult
-
-var DescribeNotificationRuleRequest = &sDescribeNotificationRuleRequest
-var DescribeNotificationRuleRequest_Arn = &sDescribeNotificationRuleRequest_Arn
-
-var DescribeNotificationRuleResult = &sDescribeNotificationRuleResult
-var DescribeNotificationRuleResult_Arn = &sDescribeNotificationRuleResult_Arn
-var DescribeNotificationRuleResult_Name = &sDescribeNotificationRuleResult_Name
-var DescribeNotificationRuleResult_EventTypes = &sDescribeNotificationRuleResult_EventTypes
-var DescribeNotificationRuleResult_Resource = &sDescribeNotificationRuleResult_Resource
-var DescribeNotificationRuleResult_Targets = &sDescribeNotificationRuleResult_Targets
-var DescribeNotificationRuleResult_DetailType = &sDescribeNotificationRuleResult_DetailType
-var DescribeNotificationRuleResult_CreatedBy = &sDescribeNotificationRuleResult_CreatedBy
-var DescribeNotificationRuleResult_Status = &sDescribeNotificationRuleResult_Status
-var DescribeNotificationRuleResult_CreatedTimestamp = &sDescribeNotificationRuleResult_CreatedTimestamp
-var DescribeNotificationRuleResult_LastModifiedTimestamp = &sDescribeNotificationRuleResult_LastModifiedTimestamp
-var DescribeNotificationRuleResult_Tags = &sDescribeNotificationRuleResult_Tags
-
-var ListEventTypesRequest = &sListEventTypesRequest
-var ListEventTypesRequest_Filters = &sListEventTypesRequest_Filters
-var ListEventTypesRequest_NextToken = &sListEventTypesRequest_NextToken
-var ListEventTypesRequest_MaxResults = &sListEventTypesRequest_MaxResults
-
-var ListEventTypesResult = &sListEventTypesResult
-var ListEventTypesResult_EventTypes = &sListEventTypesResult_EventTypes
-var ListEventTypesResult_NextToken = &sListEventTypesResult_NextToken
-
-var ListNotificationRulesRequest = &sListNotificationRulesRequest
-var ListNotificationRulesRequest_Filters = &sListNotificationRulesRequest_Filters
-var ListNotificationRulesRequest_NextToken = &sListNotificationRulesRequest_NextToken
-var ListNotificationRulesRequest_MaxResults = &sListNotificationRulesRequest_MaxResults
-
-var ListNotificationRulesResult = &sListNotificationRulesResult
-var ListNotificationRulesResult_NextToken = &sListNotificationRulesResult_NextToken
-var ListNotificationRulesResult_NotificationRules = &sListNotificationRulesResult_NotificationRules
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_Arn = &sListTagsForResourceRequest_Arn
-
-var ListTagsForResourceResult = &sListTagsForResourceResult
-var ListTagsForResourceResult_Tags = &sListTagsForResourceResult_Tags
-
-var ListTargetsRequest = &sListTargetsRequest
-var ListTargetsRequest_Filters = &sListTargetsRequest_Filters
-var ListTargetsRequest_NextToken = &sListTargetsRequest_NextToken
-var ListTargetsRequest_MaxResults = &sListTargetsRequest_MaxResults
-
-var ListTargetsResult = &sListTargetsResult
-var ListTargetsResult_Targets = &sListTargetsResult_Targets
-var ListTargetsResult_NextToken = &sListTargetsResult_NextToken
-
-var SubscribeRequest = &sSubscribeRequest
-var SubscribeRequest_Arn = &sSubscribeRequest_Arn
-var SubscribeRequest_Target = &sSubscribeRequest_Target
-var SubscribeRequest_ClientRequestToken = &sSubscribeRequest_ClientRequestToken
-
-var SubscribeResult = &sSubscribeResult
-var SubscribeResult_Arn = &sSubscribeResult_Arn
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_Arn = &sTagResourceRequest_Arn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResult = &sTagResourceResult
-var TagResourceResult_Tags = &sTagResourceResult_Tags
-
-var UnsubscribeRequest = &sUnsubscribeRequest
-var UnsubscribeRequest_Arn = &sUnsubscribeRequest_Arn
-var UnsubscribeRequest_TargetAddress = &sUnsubscribeRequest_TargetAddress
-
-var UnsubscribeResult = &sUnsubscribeResult
-var UnsubscribeResult_Arn = &sUnsubscribeResult_Arn
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_Arn = &sUntagResourceRequest_Arn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResult = &sUntagResourceResult
-
-var UpdateNotificationRuleRequest = &sUpdateNotificationRuleRequest
-var UpdateNotificationRuleRequest_Arn = &sUpdateNotificationRuleRequest_Arn
-var UpdateNotificationRuleRequest_Name = &sUpdateNotificationRuleRequest_Name
-var UpdateNotificationRuleRequest_Status = &sUpdateNotificationRuleRequest_Status
-var UpdateNotificationRuleRequest_EventTypeIds = &sUpdateNotificationRuleRequest_EventTypeIds
-var UpdateNotificationRuleRequest_Targets = &sUpdateNotificationRuleRequest_Targets
-var UpdateNotificationRuleRequest_DetailType = &sUpdateNotificationRuleRequest_DetailType
-
-var UpdateNotificationRuleResult = &sUpdateNotificationRuleResult
-
-var CodeStarNotifications_20191015 = &smithy.ServiceSchema{Schema: &s_CodeStarNotifications_20191015, Version: "2019-10-15"}
+var sfeO8 = s(&ifeO8, nil, &t1, kO, &efeO8)
+var sXd3r = s(&iXd3r, nil, &t2, kO, &eXd3r)
+var sUtIl = s(&iUtIl, nil, &t3, kO, &eUtIl)
+var sYZme = s(&iYZme, nil, &t4, kO, &eYZme)
+var scuRv = s(&icuRv, nil, &t5, kO, &ecuRv)
+var sXECb = s(&iXECb, nil, &t6, kO, &eXECb)
+var sM9Sf = s(&iM9Sf, nil, &t7, kO, &eM9Sf)
+var s9LUp = s(&i9LUp, nil, &t8, kO, &e9LUp)
+var sMXUv = s(&iMXUv, nil, &t9, kO, &eMXUv)
+var sTF9d = s(&iTF9d, nil, &t10, kO, &eTF9d)
+var soCxv = s(&ioCxv, nil, &t11, kO, &eoCxv)
+var sdZFM = s(&idZFM, nil, &t12, kO, &edZFM)
+var sNxUU = s(&iNxUU, nil, &t13, kO, &eNxUU)
+var sv3t8 = s(&iv3t8, nil, nil, kV, &ev3t8)
+var srhKV = s(&irhKV, &mrhKV, &t14, kT, &erhKV)
+var sxSnA = f("Message", &iJJJN, nil, nil, ks, &exSnA)
+var sdzfO = s(&idzfO, nil, nil, ks, &edzfO)
+var sXhbY = s(&iXhbY, &mXhbY, &t15, kT, &eXhbY)
+var sBycr = f("Message", &iJJJN, nil, nil, ks, &eBycr)
+var s9prE = s(&i9prE, &m9prE, &t15, kT, &e9prE)
+var sDAZS = f("Message", &iJJJN, nil, nil, ks, &eDAZS)
+var spO6t = s(&ipO6t, nil, nil, kt, &epO6t)
+var s2iSD = s(&i2iSD, &m2iSD, nil, ke, &e2iSD)
+var sjE78 = f("BASIC", &pUnit, nil, nil, kT, &ejE78)
+var sXuIT = f("FULL", &pUnit, nil, nil, kT, &eXuIT)
+var sxkCm = s(&ixkCm, &mxkCm, nil, kL, &exkCm)
+var skATe = f("member", &i6On3, &m6On3, nil, kT, &ekATe)
+var sZ1Mk = s(&iZ1Mk, nil, nil, ks, &eZ1Mk)
+var sOVy6 = s(&iOVy6, &mOVy6, nil, kL, &eOVy6)
+var s82xo = f("member", &iZ1Mk, nil, nil, ks, &e82xo)
+var s9qVb = s(&i9qVb, nil, nil, ks, &e9qVb)
+var s6On3 = s(&i6On3, &m6On3, nil, kT, &e6On3)
+var sMMYy = f("EventTypeId", &iZ1Mk, nil, nil, ks, &eMMYy)
+var sZ90a = f("ServiceName", &inNyI, nil, nil, ks, &eZ90a)
+var suzu8 = f("EventTypeName", &i9qVb, nil, nil, ks, &euzu8)
+var scSka = f("ResourceType", &igfo9, nil, nil, ks, &ecSka)
+var s2SxF = s(&i2SxF, nil, nil, kz, &e2SxF)
+var s5b4x = s(&i5b4x, &m5b4x, &t15, kT, &e5b4x)
+var sWWNk = f("Message", &iJJJN, nil, nil, ks, &eWWNk)
+var sjmrG = s(&ijmrG, nil, nil, kt, &ejmrG)
+var seC8n = s(&ieC8n, &meC8n, &t15, kT, &eeC8n)
+var sSrIW = f("Message", &iJJJN, nil, nil, ks, &eSrIW)
+var siZv6 = s(&iiZv6, &miZv6, nil, kT, &eiZv6)
+var sATjw = f("Name", &iuTqN, &muTqN, nil, ke, &eATjw)
+var sxaIa = f("Value", &ipDZt, nil, nil, ks, &exaIa)
+var suTqN = s(&iuTqN, &muTqN, nil, ke, &euTqN)
+var srWaJ = f("RESOURCE_TYPE", &pUnit, nil, nil, kT, &erWaJ)
+var sVoGC = f("SERVICE_NAME", &pUnit, nil, nil, kT, &eVoGC)
+var sy5ff = s(&iy5ff, &my5ff, nil, kL, &ey5ff)
+var s3CNI = f("member", &iiZv6, &miZv6, nil, kT, &e3CNI)
+var spDZt = s(&ipDZt, nil, nil, ks, &epDZt)
+var sCf43 = s(&iCf43, &mCf43, nil, kT, &eCf43)
+var s5fgS = f("Name", &in8Zx, &mn8Zx, nil, ke, &e5fgS)
+var sq2Of = f("Value", &iW6IS, nil, nil, ks, &eq2Of)
+var sn8Zx = s(&in8Zx, &mn8Zx, nil, ke, &en8Zx)
+var sZhB4 = f("EVENT_TYPE_ID", &pUnit, nil, nil, kT, &eZhB4)
+var sWM5D = f("CREATED_BY", &pUnit, nil, nil, kT, &eWM5D)
+var sHu4B = f("RESOURCE", &pUnit, nil, nil, kT, &eHu4B)
+var secFm = f("TARGET_ADDRESS", &pUnit, nil, nil, kT, &eecFm)
+var sPgQv = s(&iPgQv, &mPgQv, nil, kL, &ePgQv)
+var svSMC = f("member", &iCf43, &mCf43, nil, kT, &evSMC)
+var sW6IS = s(&iW6IS, nil, nil, ks, &eW6IS)
+var spbjF = s(&ipbjF, &mpbjF, nil, kT, &epbjF)
+var s8CXm = f("Name", &iUVWv, &mUVWv, nil, ke, &e8CXm)
+var sUbQI = f("Value", &iNzTG, nil, nil, ks, &eUbQI)
+var sUVWv = s(&iUVWv, &mUVWv, nil, ke, &eUVWv)
+var s28Gn = f("TARGET_TYPE", &pUnit, nil, nil, kT, &e28Gn)
+var sEptQ = f("TARGET_ADDRESS", &pUnit, nil, nil, kT, &eEptQ)
+var scGLM = f("TARGET_STATUS", &pUnit, nil, nil, kT, &ecGLM)
+var sGxpm = s(&iGxpm, &mGxpm, nil, kL, &eGxpm)
+var sQ4Ng = f("member", &ipbjF, &mpbjF, nil, kT, &eQ4Ng)
+var sNzTG = s(&iNzTG, nil, nil, ks, &eNzTG)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var srL6A = s(&irL6A, nil, nil, ks, &erL6A)
+var shmen = s(&ihmen, &mhmen, nil, kL, &ehmen)
+var s5zf7 = f("member", &ilRqx, &mlRqx, nil, kT, &e5zf7)
+var sGlhu = s(&iGlhu, nil, nil, ks, &eGlhu)
+var s1nWT = s(&i1nWT, nil, nil, ks, &e1nWT)
+var sdvip = s(&idvip, nil, &t16, ks, &edvip)
+var s7D3i = s(&i7D3i, nil, nil, ks, &e7D3i)
+var sTtd3 = s(&iTtd3, &mTtd3, nil, ke, &eTtd3)
+var s5Uy8 = f("ENABLED", &pUnit, nil, nil, kT, &e5Uy8)
+var s6nxa = f("DISABLED", &pUnit, nil, nil, kT, &e6nxa)
+var slRqx = s(&ilRqx, &mlRqx, nil, kT, &elRqx)
+var sWF40 = f("Id", &i1nWT, nil, nil, ks, &eWF40)
+var sODnr = f("Arn", &irL6A, nil, nil, ks, &eODnr)
+var smHkZ = s(&imHkZ, &mmHkZ, &t17, kT, &emHkZ)
+var sr4tv = f("Message", &iJJJN, nil, nil, ks, &er4tv)
+var svunP = s(&ivunP, &mvunP, &t18, kT, &evunP)
+var sYgrR = f("Message", &iJJJN, nil, nil, ks, &eYgrR)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var snNyI = s(&inNyI, nil, nil, ks, &enNyI)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sdhjO = s(&idhjO, &mdhjO, nil, kT, &edhjO)
+var sH4t9 = f("TargetType", &iXEXM, nil, nil, ks, &eH4t9)
+var sVP0J = f("TargetAddress", &iwKPK, nil, &t19, ks, &eVP0J)
+var swKPK = s(&iwKPK, nil, &t16, ks, &ewKPK)
+var sAHZi = s(&iAHZi, &mAHZi, nil, kL, &eAHZi)
+var slLAd = f("member", &idhjO, &mdhjO, nil, kT, &elLAd)
+var sfWnZ = s(&ifWnZ, &mfWnZ, nil, kL, &efWnZ)
+var sKJcX = f("member", &iakvX, &makvX, nil, kT, &eKJcX)
+var sA4FM = s(&iA4FM, &mA4FM, nil, ke, &eA4FM)
+var sFoyi = f("PENDING", &pUnit, nil, nil, kT, &eFoyi)
+var swpUr = f("ACTIVE", &pUnit, nil, nil, kT, &ewpUr)
+var sCDdM = f("UNREACHABLE", &pUnit, nil, nil, kT, &eCDdM)
+var s2bCx = f("INACTIVE", &pUnit, nil, nil, kT, &e2bCx)
+var sH8Te = f("DEACTIVATED", &pUnit, nil, nil, kT, &eH8Te)
+var sakvX = s(&iakvX, &makvX, nil, kT, &eakvX)
+var sl0X0 = f("TargetAddress", &iwKPK, nil, &t19, ks, &el0X0)
+var sOuWW = f("TargetType", &iXEXM, nil, nil, ks, &eOuWW)
+var sgSnw = f("TargetStatus", &iA4FM, &mA4FM, nil, ke, &egSnw)
+var sXEXM = s(&iXEXM, nil, nil, ks, &eXEXM)
+var sOfYK = s(&iOfYK, &mOfYK, &t15, kT, &eOfYK)
+var sd9Ix = f("Message", &iJJJN, nil, nil, ks, &ed9Ix)
+var shPeM = s(&ihPeM, &mhPeM, nil, kT, &ehPeM)
+var sTkVM = f("Name", &idvip, nil, &t19, ks, &eTkVM)
+var s9886 = f("EventTypeIds", &iOVy6, &mOVy6, nil, kL, &e9886)
+var sbjGX = f("Resource", &i7D3i, nil, nil, ks, &ebjGX)
+var suHV4 = f("Targets", &iAHZi, &mAHZi, nil, kL, &euHV4)
+var s1XLh = f("DetailType", &i2iSD, &m2iSD, nil, ke, &e1XLh)
+var s3Gqw = f("ClientRequestToken", &idzfO, nil, nil, ks, &e3Gqw)
+var swmrB = f("Tags", &ioKcR, &moKcR, nil, kM, &ewmrB)
+var soqfu = f("Status", &iTtd3, &mTtd3, nil, ke, &eoqfu)
+var sdlaX = s(&idlaX, &mdlaX, nil, kT, &edlaX)
+var sMssi = f("Arn", &irL6A, nil, nil, ks, &eMssi)
+var sXP8k = s(&iXP8k, &mXP8k, nil, kT, &eXP8k)
+var sC8JF = f("Arn", &irL6A, nil, nil, ks, &eC8JF)
+var sJaqw = s(&iJaqw, &mJaqw, nil, kT, &eJaqw)
+var soCXE = f("Arn", &irL6A, nil, nil, ks, &eoCXE)
+var sjdDU = s(&ijdDU, &mjdDU, nil, kT, &ejdDU)
+var sZ141 = f("TargetAddress", &iwKPK, nil, &t19, ks, &eZ141)
+var sNkZJ = f("ForceUnsubscribeAll", &i2SxF, nil, nil, kz, &eNkZJ)
+var s0TfC = s(&i0TfC, nil, nil, kT, &e0TfC)
+var shcwz = s(&ihcwz, &mhcwz, nil, kT, &ehcwz)
+var szKR9 = f("Arn", &irL6A, nil, nil, ks, &ezKR9)
+var sIfk7 = s(&iIfk7, &mIfk7, nil, kT, &eIfk7)
+var s7Cg6 = f("Arn", &irL6A, nil, nil, ks, &e7Cg6)
+var sf2eC = f("Name", &idvip, nil, &t19, ks, &ef2eC)
+var seFG5 = f("EventTypes", &ixkCm, &mxkCm, nil, kL, &eeFG5)
+var sxbhu = f("Resource", &i7D3i, nil, nil, ks, &exbhu)
+var smlSB = f("Targets", &ifWnZ, &mfWnZ, nil, kL, &emlSB)
+var sOtBz = f("DetailType", &i2iSD, &m2iSD, nil, ke, &eOtBz)
+var s9uSl = f("CreatedBy", &iGlhu, nil, nil, ks, &e9uSl)
+var ssNMC = f("Status", &iTtd3, &mTtd3, nil, ke, &esNMC)
+var sKUvO = f("CreatedTimestamp", &ipO6t, nil, nil, kt, &eKUvO)
+var so7HW = f("LastModifiedTimestamp", &ijmrG, nil, nil, kt, &eo7HW)
+var sG75n = f("Tags", &ioKcR, &moKcR, nil, kM, &eG75n)
+var sFSPO = s(&iFSPO, &mFSPO, nil, kT, &eFSPO)
+var shw6Z = f("Filters", &iy5ff, &my5ff, nil, kL, &ehw6Z)
+var sb1W8 = f("NextToken", &iEW8R, nil, nil, ks, &eb1W8)
+var s00bV = f("MaxResults", &iXYwW, nil, nil, ki, &e00bV)
+var spcvj = s(&ipcvj, &mpcvj, nil, kT, &epcvj)
+var sqD3F = f("EventTypes", &ixkCm, &mxkCm, nil, kL, &eqD3F)
+var s1Wja = f("NextToken", &iEW8R, nil, nil, ks, &e1Wja)
+var sgJrJ = s(&igJrJ, &mgJrJ, nil, kT, &egJrJ)
+var sMprf = f("Filters", &iPgQv, &mPgQv, nil, kL, &eMprf)
+var sheh8 = f("NextToken", &iEW8R, nil, nil, ks, &eheh8)
+var sFalK = f("MaxResults", &iXYwW, nil, nil, ki, &eFalK)
+var saUr6 = s(&iaUr6, &maUr6, nil, kT, &eaUr6)
+var so0KO = f("NextToken", &iEW8R, nil, nil, ks, &eo0KO)
+var ssOgh = f("NotificationRules", &ihmen, &mhmen, nil, kL, &esOgh)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var skh7l = f("Arn", &irL6A, nil, nil, ks, &ekh7l)
+var sq0Qz = s(&iq0Qz, &mq0Qz, nil, kT, &eq0Qz)
+var sKHuR = f("Tags", &ioKcR, &moKcR, nil, kM, &eKHuR)
+var sKwxI = s(&iKwxI, &mKwxI, nil, kT, &eKwxI)
+var scPcv = f("Filters", &iGxpm, &mGxpm, nil, kL, &ecPcv)
+var sjm3b = f("NextToken", &iEW8R, nil, nil, ks, &ejm3b)
+var sT5Zd = f("MaxResults", &iXYwW, nil, nil, ki, &eT5Zd)
+var sHnn2 = s(&iHnn2, &mHnn2, nil, kT, &eHnn2)
+var ssPPZ = f("Targets", &ifWnZ, &mfWnZ, nil, kL, &esPPZ)
+var sunyV = f("NextToken", &iEW8R, nil, nil, ks, &eunyV)
+var sRti0 = s(&iRti0, &mRti0, nil, kT, &eRti0)
+var swkPm = f("Arn", &irL6A, nil, nil, ks, &ewkPm)
+var sjDsZ = f("Target", &idhjO, &mdhjO, nil, kT, &ejDsZ)
+var skJJb = f("ClientRequestToken", &idzfO, nil, nil, ks, &ekJJb)
+var smX6e = s(&imX6e, &mmX6e, nil, kT, &emX6e)
+var sNmMV = f("Arn", &irL6A, nil, nil, ks, &eNmMV)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var smfFX = f("Arn", &irL6A, nil, nil, ks, &emfFX)
+var seLaW = f("Tags", &ioKcR, &moKcR, nil, kM, &eeLaW)
+var sejn4 = s(&iejn4, &mejn4, nil, kT, &eejn4)
+var sSddf = f("Tags", &ioKcR, &moKcR, nil, kM, &eSddf)
+var sB3c3 = s(&iB3c3, &mB3c3, nil, kT, &eB3c3)
+var swHXh = f("Arn", &irL6A, nil, nil, ks, &ewHXh)
+var ssvEn = f("TargetAddress", &iwKPK, nil, &t19, ks, &esvEn)
+var syAG9 = s(&iyAG9, &myAG9, nil, kT, &eyAG9)
+var s02RB = f("Arn", &irL6A, nil, nil, ks, &e02RB)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sh8JG = f("Arn", &irL6A, nil, &t20, ks, &eh8JG)
+var sK3Vp = f("TagKeys", &iZ7sN, &mZ7sN, &t21, kL, &eK3Vp)
+var spciD = s(&ipciD, nil, nil, kT, &epciD)
+var sDiDl = s(&iDiDl, &mDiDl, nil, kT, &eDiDl)
+var sCwsF = f("Arn", &irL6A, nil, nil, ks, &eCwsF)
+var sjXxI = f("Name", &idvip, nil, &t19, ks, &ejXxI)
+var sX7DQ = f("Status", &iTtd3, &mTtd3, nil, ke, &eX7DQ)
+var sfdow = f("EventTypeIds", &iOVy6, &mOVy6, nil, kL, &efdow)
+var sYRdP = f("Targets", &iAHZi, &mAHZi, nil, kL, &eYRdP)
+var sXFhr = f("DetailType", &i2iSD, &m2iSD, nil, ke, &eXFhr)
+var siWOa = s(&iiWOa, nil, nil, kT, &eiWOa)
+
+var CreateNotificationRule = &sfeO8
+
+var DeleteNotificationRule = &sXd3r
+
+var DeleteTarget = &sUtIl
+
+var DescribeNotificationRule = &sYZme
+
+var ListEventTypes = &scuRv
+
+var ListNotificationRules = &sXECb
+
+var ListTagsForResource = &sM9Sf
+
+var ListTargets = &s9LUp
+
+var Subscribe = &sMXUv
+
+var TagResource = &sTF9d
+
+var Unsubscribe = &soCxv
+
+var UntagResource = &sdZFM
+
+var UpdateNotificationRule = &sNxUU
+
+var _CodeStarNotifications_20191015 = &sv3t8
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _ClientRequestToken = &sdzfO
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_Message = &sBycr
+
+var ConfigurationException = &s9prE
+var ConfigurationException_Message = &sDAZS
+
+var _CreatedTimestamp = &spO6t
+
+var DetailType = &s2iSD
+var DetailType_BASIC = &sjE78
+var DetailType_FULL = &sXuIT
+
+var _EventTypeBatch = &sxkCm
+var _EventTypeBatch_member = &skATe
+
+var _EventTypeId = &sZ1Mk
+
+var _EventTypeIds = &sOVy6
+var _EventTypeIds_member = &s82xo
+
+var _EventTypeName = &s9qVb
+
+var EventTypeSummary = &s6On3
+var EventTypeSummary_EventTypeId = &sMMYy
+var EventTypeSummary_ServiceName = &sZ90a
+var EventTypeSummary_EventTypeName = &suzu8
+var EventTypeSummary_ResourceType = &scSka
+
+var _ForceUnsubscribeAll = &s2SxF
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_Message = &sWWNk
+
+var _LastModifiedTimestamp = &sjmrG
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var ListEventTypesFilter = &siZv6
+var ListEventTypesFilter_Name = &sATjw
+var ListEventTypesFilter_Value = &sxaIa
+
+var ListEventTypesFilterName = &suTqN
+var ListEventTypesFilterName_RESOURCE_TYPE = &srWaJ
+var ListEventTypesFilterName_SERVICE_NAME = &sVoGC
+
+var _ListEventTypesFilters = &sy5ff
+var _ListEventTypesFilters_member = &s3CNI
+
+var _ListEventTypesFilterValue = &spDZt
+
+var ListNotificationRulesFilter = &sCf43
+var ListNotificationRulesFilter_Name = &s5fgS
+var ListNotificationRulesFilter_Value = &sq2Of
+
+var ListNotificationRulesFilterName = &sn8Zx
+var ListNotificationRulesFilterName_EVENT_TYPE_ID = &sZhB4
+var ListNotificationRulesFilterName_CREATED_BY = &sWM5D
+var ListNotificationRulesFilterName_RESOURCE = &sHu4B
+var ListNotificationRulesFilterName_TARGET_ADDRESS = &secFm
+
+var _ListNotificationRulesFilters = &sPgQv
+var _ListNotificationRulesFilters_member = &svSMC
+
+var _ListNotificationRulesFilterValue = &sW6IS
+
+var ListTargetsFilter = &spbjF
+var ListTargetsFilter_Name = &s8CXm
+var ListTargetsFilter_Value = &sUbQI
+
+var ListTargetsFilterName = &sUVWv
+var ListTargetsFilterName_TARGET_TYPE = &s28Gn
+var ListTargetsFilterName_TARGET_ADDRESS = &sEptQ
+var ListTargetsFilterName_TARGET_STATUS = &scGLM
+
+var _ListTargetsFilters = &sGxpm
+var _ListTargetsFilters_member = &sQ4Ng
+
+var _ListTargetsFilterValue = &sNzTG
+
+var _MaxResults = &sXYwW
+
+var _Message = &sJJJN
+
+var _NextToken = &sEW8R
+
+var _NotificationRuleArn = &srL6A
+
+var _NotificationRuleBatch = &shmen
+var _NotificationRuleBatch_member = &s5zf7
+
+var _NotificationRuleCreatedBy = &sGlhu
+
+var _NotificationRuleId = &s1nWT
+
+var _NotificationRuleName = &sdvip
+
+var _NotificationRuleResource = &s7D3i
+
+var NotificationRuleStatus = &sTtd3
+var NotificationRuleStatus_ENABLED = &s5Uy8
+var NotificationRuleStatus_DISABLED = &s6nxa
+
+var NotificationRuleSummary = &slRqx
+var NotificationRuleSummary_Id = &sWF40
+var NotificationRuleSummary_Arn = &sODnr
+
+var ResourceAlreadyExistsException = &smHkZ
+var ResourceAlreadyExistsException_Message = &sr4tv
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _ResourceType = &sgfo9
+
+var _ServiceName = &snNyI
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var Target = &sdhjO
+var Target_TargetType = &sH4t9
+var Target_TargetAddress = &sVP0J
+
+var _TargetAddress = &swKPK
+
+var _Targets = &sAHZi
+var _Targets_member = &slLAd
+
+var _TargetsBatch = &sfWnZ
+var _TargetsBatch_member = &sKJcX
+
+var TargetStatus = &sA4FM
+var TargetStatus_PENDING = &sFoyi
+var TargetStatus_ACTIVE = &swpUr
+var TargetStatus_UNREACHABLE = &sCDdM
+var TargetStatus_INACTIVE = &s2bCx
+var TargetStatus_DEACTIVATED = &sH8Te
+
+var TargetSummary = &sakvX
+var TargetSummary_TargetAddress = &sl0X0
+var TargetSummary_TargetType = &sOuWW
+var TargetSummary_TargetStatus = &sgSnw
+
+var _TargetType = &sXEXM
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var CreateNotificationRuleRequest = &shPeM
+var CreateNotificationRuleRequest_Name = &sTkVM
+var CreateNotificationRuleRequest_EventTypeIds = &s9886
+var CreateNotificationRuleRequest_Resource = &sbjGX
+var CreateNotificationRuleRequest_Targets = &suHV4
+var CreateNotificationRuleRequest_DetailType = &s1XLh
+var CreateNotificationRuleRequest_ClientRequestToken = &s3Gqw
+var CreateNotificationRuleRequest_Tags = &swmrB
+var CreateNotificationRuleRequest_Status = &soqfu
+
+var CreateNotificationRuleResult = &sdlaX
+var CreateNotificationRuleResult_Arn = &sMssi
+
+var DeleteNotificationRuleRequest = &sXP8k
+var DeleteNotificationRuleRequest_Arn = &sC8JF
+
+var DeleteNotificationRuleResult = &sJaqw
+var DeleteNotificationRuleResult_Arn = &soCXE
+
+var DeleteTargetRequest = &sjdDU
+var DeleteTargetRequest_TargetAddress = &sZ141
+var DeleteTargetRequest_ForceUnsubscribeAll = &sNkZJ
+
+var DeleteTargetResult = &s0TfC
+
+var DescribeNotificationRuleRequest = &shcwz
+var DescribeNotificationRuleRequest_Arn = &szKR9
+
+var DescribeNotificationRuleResult = &sIfk7
+var DescribeNotificationRuleResult_Arn = &s7Cg6
+var DescribeNotificationRuleResult_Name = &sf2eC
+var DescribeNotificationRuleResult_EventTypes = &seFG5
+var DescribeNotificationRuleResult_Resource = &sxbhu
+var DescribeNotificationRuleResult_Targets = &smlSB
+var DescribeNotificationRuleResult_DetailType = &sOtBz
+var DescribeNotificationRuleResult_CreatedBy = &s9uSl
+var DescribeNotificationRuleResult_Status = &ssNMC
+var DescribeNotificationRuleResult_CreatedTimestamp = &sKUvO
+var DescribeNotificationRuleResult_LastModifiedTimestamp = &so7HW
+var DescribeNotificationRuleResult_Tags = &sG75n
+
+var ListEventTypesRequest = &sFSPO
+var ListEventTypesRequest_Filters = &shw6Z
+var ListEventTypesRequest_NextToken = &sb1W8
+var ListEventTypesRequest_MaxResults = &s00bV
+
+var ListEventTypesResult = &spcvj
+var ListEventTypesResult_EventTypes = &sqD3F
+var ListEventTypesResult_NextToken = &s1Wja
+
+var ListNotificationRulesRequest = &sgJrJ
+var ListNotificationRulesRequest_Filters = &sMprf
+var ListNotificationRulesRequest_NextToken = &sheh8
+var ListNotificationRulesRequest_MaxResults = &sFalK
+
+var ListNotificationRulesResult = &saUr6
+var ListNotificationRulesResult_NextToken = &so0KO
+var ListNotificationRulesResult_NotificationRules = &ssOgh
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_Arn = &skh7l
+
+var ListTagsForResourceResult = &sq0Qz
+var ListTagsForResourceResult_Tags = &sKHuR
+
+var ListTargetsRequest = &sKwxI
+var ListTargetsRequest_Filters = &scPcv
+var ListTargetsRequest_NextToken = &sjm3b
+var ListTargetsRequest_MaxResults = &sT5Zd
+
+var ListTargetsResult = &sHnn2
+var ListTargetsResult_Targets = &ssPPZ
+var ListTargetsResult_NextToken = &sunyV
+
+var SubscribeRequest = &sRti0
+var SubscribeRequest_Arn = &swkPm
+var SubscribeRequest_Target = &sjDsZ
+var SubscribeRequest_ClientRequestToken = &skJJb
+
+var SubscribeResult = &smX6e
+var SubscribeResult_Arn = &sNmMV
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_Arn = &smfFX
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResult = &sejn4
+var TagResourceResult_Tags = &sSddf
+
+var UnsubscribeRequest = &sB3c3
+var UnsubscribeRequest_Arn = &swHXh
+var UnsubscribeRequest_TargetAddress = &ssvEn
+
+var UnsubscribeResult = &syAG9
+var UnsubscribeResult_Arn = &s02RB
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_Arn = &sh8JG
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResult = &spciD
+
+var UpdateNotificationRuleRequest = &sDiDl
+var UpdateNotificationRuleRequest_Arn = &sCwsF
+var UpdateNotificationRuleRequest_Name = &sjXxI
+var UpdateNotificationRuleRequest_Status = &sX7DQ
+var UpdateNotificationRuleRequest_EventTypeIds = &sfdow
+var UpdateNotificationRuleRequest_Targets = &sYRdP
+var UpdateNotificationRuleRequest_DetailType = &sXFhr
+
+var UpdateNotificationRuleResult = &siWOa
+
+var CodeStarNotifications_20191015 = &smithy.ServiceSchema{Schema: &sv3t8, Version: "2019-10-15"}

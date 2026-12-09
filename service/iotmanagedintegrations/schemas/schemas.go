@@ -7,6161 +7,5291 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateAccountAssociation                                             smithy.SchemaExtensions
-	eCreateCloudConnector                                                 smithy.SchemaExtensions
-	eCreateConnectorDestination                                           smithy.SchemaExtensions
-	eCreateCredentialLocker                                               smithy.SchemaExtensions
-	eCreateDestination                                                    smithy.SchemaExtensions
-	eCreateEventLogConfiguration                                          smithy.SchemaExtensions
-	eCreateManagedThing                                                   smithy.SchemaExtensions
-	eCreateNotificationConfiguration                                      smithy.SchemaExtensions
-	eCreateOtaTask                                                        smithy.SchemaExtensions
-	eCreateOtaTaskConfiguration                                           smithy.SchemaExtensions
-	eCreateProvisioningProfile                                            smithy.SchemaExtensions
-	eDeleteAccountAssociation                                             smithy.SchemaExtensions
-	eDeleteCloudConnector                                                 smithy.SchemaExtensions
-	eDeleteConnectorDestination                                           smithy.SchemaExtensions
-	eDeleteCredentialLocker                                               smithy.SchemaExtensions
-	eDeleteDestination                                                    smithy.SchemaExtensions
-	eDeleteEventLogConfiguration                                          smithy.SchemaExtensions
-	eDeleteManagedThing                                                   smithy.SchemaExtensions
-	eDeleteNotificationConfiguration                                      smithy.SchemaExtensions
-	eDeleteOtaTask                                                        smithy.SchemaExtensions
-	eDeleteOtaTaskConfiguration                                           smithy.SchemaExtensions
-	eDeleteProvisioningProfile                                            smithy.SchemaExtensions
-	eDeregisterAccountAssociation                                         smithy.SchemaExtensions
-	eGetAccountAssociation                                                smithy.SchemaExtensions
-	eGetCloudConnector                                                    smithy.SchemaExtensions
-	eGetConnectorDestination                                              smithy.SchemaExtensions
-	eGetCredentialLocker                                                  smithy.SchemaExtensions
-	eGetCustomEndpoint                                                    smithy.SchemaExtensions
-	eGetDefaultEncryptionConfiguration                                    smithy.SchemaExtensions
-	eGetDestination                                                       smithy.SchemaExtensions
-	eGetDeviceDiscovery                                                   smithy.SchemaExtensions
-	eGetEventLogConfiguration                                             smithy.SchemaExtensions
-	eGetHubConfiguration                                                  smithy.SchemaExtensions
-	eGetManagedThing                                                      smithy.SchemaExtensions
-	eGetManagedThingCapabilities                                          smithy.SchemaExtensions
-	eGetManagedThingCertificate                                           smithy.SchemaExtensions
-	eGetManagedThingConnectivityData                                      smithy.SchemaExtensions
-	eGetManagedThingMetaData                                              smithy.SchemaExtensions
-	eGetManagedThingState                                                 smithy.SchemaExtensions
-	eGetNotificationConfiguration                                         smithy.SchemaExtensions
-	eGetOtaTask                                                           smithy.SchemaExtensions
-	eGetOtaTaskConfiguration                                              smithy.SchemaExtensions
-	eGetProvisioningProfile                                               smithy.SchemaExtensions
-	eGetRuntimeLogConfiguration                                           smithy.SchemaExtensions
-	eGetSchemaVersion                                                     smithy.SchemaExtensions
-	eListAccountAssociations                                              smithy.SchemaExtensions
-	eListCloudConnectors                                                  smithy.SchemaExtensions
-	eListConnectorDestinations                                            smithy.SchemaExtensions
-	eListCredentialLockers                                                smithy.SchemaExtensions
-	eListDestinations                                                     smithy.SchemaExtensions
-	eListDeviceDiscoveries                                                smithy.SchemaExtensions
-	eListDiscoveredDevices                                                smithy.SchemaExtensions
-	eListEventLogConfigurations                                           smithy.SchemaExtensions
-	eListManagedThingAccountAssociations                                  smithy.SchemaExtensions
-	eListManagedThings                                                    smithy.SchemaExtensions
-	eListManagedThingSchemas                                              smithy.SchemaExtensions
-	eListNotificationConfigurations                                       smithy.SchemaExtensions
-	eListOtaTaskConfigurations                                            smithy.SchemaExtensions
-	eListOtaTaskExecutions                                                smithy.SchemaExtensions
-	eListOtaTasks                                                         smithy.SchemaExtensions
-	eListProvisioningProfiles                                             smithy.SchemaExtensions
-	eListSchemaVersions                                                   smithy.SchemaExtensions
-	eListTagsForResource                                                  smithy.SchemaExtensions
-	ePutDefaultEncryptionConfiguration                                    smithy.SchemaExtensions
-	ePutHubConfiguration                                                  smithy.SchemaExtensions
-	ePutRuntimeLogConfiguration                                           smithy.SchemaExtensions
-	eRegisterAccountAssociation                                           smithy.SchemaExtensions
-	eRegisterCustomEndpoint                                               smithy.SchemaExtensions
-	eResetRuntimeLogConfiguration                                         smithy.SchemaExtensions
-	eSendConnectorEvent                                                   smithy.SchemaExtensions
-	eSendManagedThingCommand                                              smithy.SchemaExtensions
-	eStartAccountAssociationRefresh                                       smithy.SchemaExtensions
-	eStartDeviceDiscovery                                                 smithy.SchemaExtensions
-	eTagResource                                                          smithy.SchemaExtensions
-	eUntagResource                                                        smithy.SchemaExtensions
-	eUpdateAccountAssociation                                             smithy.SchemaExtensions
-	eUpdateCloudConnector                                                 smithy.SchemaExtensions
-	eUpdateConnectorDestination                                           smithy.SchemaExtensions
-	eUpdateDestination                                                    smithy.SchemaExtensions
-	eUpdateEventLogConfiguration                                          smithy.SchemaExtensions
-	eUpdateManagedThing                                                   smithy.SchemaExtensions
-	eUpdateNotificationConfiguration                                      smithy.SchemaExtensions
-	eUpdateOtaTask                                                        smithy.SchemaExtensions
-	e_IotManagedIntegrations                                              smithy.SchemaExtensions
-	eAbortConfigCriteria                                                  smithy.SchemaExtensions
-	eAbortConfigCriteria_Action                                           smithy.SchemaExtensions
-	eAbortConfigCriteria_FailureType                                      smithy.SchemaExtensions
-	eAbortConfigCriteria_MinNumberOfExecutedThings                        smithy.SchemaExtensions
-	eAbortConfigCriteria_ThresholdPercentage                              smithy.SchemaExtensions
-	e_AbortConfigCriteriaList                                             smithy.SchemaExtensions
-	e_AbortConfigCriteriaList_member                                      smithy.SchemaExtensions
-	eAbortCriteriaAction                                                  smithy.SchemaExtensions
-	eAbortCriteriaAction_CANCEL                                           smithy.SchemaExtensions
-	eAbortCriteriaFailureType                                             smithy.SchemaExtensions
-	eAbortCriteriaFailureType_FAILED                                      smithy.SchemaExtensions
-	eAbortCriteriaFailureType_REJECTED                                    smithy.SchemaExtensions
-	eAbortCriteriaFailureType_TIMED_OUT                                   smithy.SchemaExtensions
-	eAbortCriteriaFailureType_ALL                                         smithy.SchemaExtensions
-	eAccessDeniedException                                                smithy.SchemaExtensions
-	eAccessDeniedException_Message                                        smithy.SchemaExtensions
-	e_AccountAssociationArn                                               smithy.SchemaExtensions
-	e_AccountAssociationDescription                                       smithy.SchemaExtensions
-	e_AccountAssociationErrorMessage                                      smithy.SchemaExtensions
-	e_AccountAssociationId                                                smithy.SchemaExtensions
-	eAccountAssociationItem                                               smithy.SchemaExtensions
-	eAccountAssociationItem_AccountAssociationId                          smithy.SchemaExtensions
-	eAccountAssociationItem_AssociationState                              smithy.SchemaExtensions
-	eAccountAssociationItem_ErrorMessage                                  smithy.SchemaExtensions
-	eAccountAssociationItem_ConnectorDestinationId                        smithy.SchemaExtensions
-	eAccountAssociationItem_Name                                          smithy.SchemaExtensions
-	eAccountAssociationItem_Description                                   smithy.SchemaExtensions
-	eAccountAssociationItem_Arn                                           smithy.SchemaExtensions
-	e_AccountAssociationListDefinition                                    smithy.SchemaExtensions
-	e_AccountAssociationListDefinition_member                             smithy.SchemaExtensions
-	e_AccountAssociationName                                              smithy.SchemaExtensions
-	e_ActionName                                                          smithy.SchemaExtensions
-	e_ActionReference                                                     smithy.SchemaExtensions
-	e_ActionTraceId                                                       smithy.SchemaExtensions
-	e_AdvertisedProductId                                                 smithy.SchemaExtensions
-	eAssociationState                                                     smithy.SchemaExtensions
-	eAssociationState_ASSOCIATION_IN_PROGRESS                             smithy.SchemaExtensions
-	eAssociationState_ASSOCIATION_FAILED                                  smithy.SchemaExtensions
-	eAssociationState_ASSOCIATION_SUCCEEDED                               smithy.SchemaExtensions
-	eAssociationState_ASSOCIATION_DELETING                                smithy.SchemaExtensions
-	eAssociationState_REFRESH_TOKEN_EXPIRED                               smithy.SchemaExtensions
-	e_AttributeName                                                       smithy.SchemaExtensions
-	e_AttributeValue                                                      smithy.SchemaExtensions
-	eAuthConfig                                                           smithy.SchemaExtensions
-	eAuthConfig_oAuth                                                     smithy.SchemaExtensions
-	eAuthConfig_GeneralAuthorization                                      smithy.SchemaExtensions
-	eAuthConfigUpdate                                                     smithy.SchemaExtensions
-	eAuthConfigUpdate_oAuthUpdate                                         smithy.SchemaExtensions
-	eAuthConfigUpdate_GeneralAuthorizationUpdate                          smithy.SchemaExtensions
-	eAuthMaterial                                                         smithy.SchemaExtensions
-	eAuthMaterial_SecretsManager                                          smithy.SchemaExtensions
-	eAuthMaterial_AuthMaterialName                                        smithy.SchemaExtensions
-	e_AuthMaterialName                                                    smithy.SchemaExtensions
-	e_AuthMaterials                                                       smithy.SchemaExtensions
-	e_AuthMaterials_member                                                smithy.SchemaExtensions
-	e_AuthMaterialString                                                  smithy.SchemaExtensions
-	eAuthMaterialType                                                     smithy.SchemaExtensions
-	eAuthMaterialType_CUSTOM_PROTOCOL_QR_BAR_CODE                         smithy.SchemaExtensions
-	eAuthMaterialType_WIFI_SETUP_QR_BAR_CODE                              smithy.SchemaExtensions
-	eAuthMaterialType_ZWAVE_QR_BAR_CODE                                   smithy.SchemaExtensions
-	eAuthMaterialType_ZIGBEE_QR_BAR_CODE                                  smithy.SchemaExtensions
-	eAuthMaterialType_DISCOVERED_DEVICE                                   smithy.SchemaExtensions
-	eAuthMaterialType_PRE_ONBOARDED_CLOUD                                 smithy.SchemaExtensions
-	eAuthType                                                             smithy.SchemaExtensions
-	eAuthType_OAUTH                                                       smithy.SchemaExtensions
-	e_AuthUrl                                                             smithy.SchemaExtensions
-	e_BaseRatePerMinute                                                   smithy.SchemaExtensions
-	e_Brand                                                               smithy.SchemaExtensions
-	e_CaCertificate                                                       smithy.SchemaExtensions
-	e_Capabilities                                                        smithy.SchemaExtensions
-	eCapabilityAction                                                     smithy.SchemaExtensions
-	eCapabilityAction_name                                                smithy.SchemaExtensions
-	eCapabilityAction_ref                                                 smithy.SchemaExtensions
-	eCapabilityAction_actionTraceId                                       smithy.SchemaExtensions
-	eCapabilityAction_parameters                                          smithy.SchemaExtensions
-	e_CapabilityActionName                                                smithy.SchemaExtensions
-	e_CapabilityActions                                                   smithy.SchemaExtensions
-	e_CapabilityActions_member                                            smithy.SchemaExtensions
-	e_CapabilityId                                                        smithy.SchemaExtensions
-	e_CapabilityName                                                      smithy.SchemaExtensions
-	e_CapabilityProperties                                                smithy.SchemaExtensions
-	eCapabilityReport                                                     smithy.SchemaExtensions
-	eCapabilityReport_version                                             smithy.SchemaExtensions
-	eCapabilityReport_nodeId                                              smithy.SchemaExtensions
-	eCapabilityReport_endpoints                                           smithy.SchemaExtensions
-	e_CapabilityReportActions                                             smithy.SchemaExtensions
-	e_CapabilityReportActions_member                                      smithy.SchemaExtensions
-	e_CapabilityReportCapabilities                                        smithy.SchemaExtensions
-	e_CapabilityReportCapabilities_member                                 smithy.SchemaExtensions
-	eCapabilityReportCapability                                           smithy.SchemaExtensions
-	eCapabilityReportCapability_id                                        smithy.SchemaExtensions
-	eCapabilityReportCapability_name                                      smithy.SchemaExtensions
-	eCapabilityReportCapability_version                                   smithy.SchemaExtensions
-	eCapabilityReportCapability_properties                                smithy.SchemaExtensions
-	eCapabilityReportCapability_actions                                   smithy.SchemaExtensions
-	eCapabilityReportCapability_events                                    smithy.SchemaExtensions
-	eCapabilityReportEndpoint                                             smithy.SchemaExtensions
-	eCapabilityReportEndpoint_id                                          smithy.SchemaExtensions
-	eCapabilityReportEndpoint_deviceTypes                                 smithy.SchemaExtensions
-	eCapabilityReportEndpoint_capabilities                                smithy.SchemaExtensions
-	e_CapabilityReportEndpoints                                           smithy.SchemaExtensions
-	e_CapabilityReportEndpoints_member                                    smithy.SchemaExtensions
-	e_CapabilityReportEvents                                              smithy.SchemaExtensions
-	e_CapabilityReportEvents_member                                       smithy.SchemaExtensions
-	e_CapabilityReportProperties                                          smithy.SchemaExtensions
-	e_CapabilityReportProperties_member                                   smithy.SchemaExtensions
-	e_CapabilityReportVersion                                             smithy.SchemaExtensions
-	eCapabilitySchemaItem                                                 smithy.SchemaExtensions
-	eCapabilitySchemaItem_Format                                          smithy.SchemaExtensions
-	eCapabilitySchemaItem_CapabilityId                                    smithy.SchemaExtensions
-	eCapabilitySchemaItem_ExtrinsicId                                     smithy.SchemaExtensions
-	eCapabilitySchemaItem_ExtrinsicVersion                                smithy.SchemaExtensions
-	eCapabilitySchemaItem_Schema                                          smithy.SchemaExtensions
-	e_CapabilitySchemas                                                   smithy.SchemaExtensions
-	e_CapabilitySchemas_member                                            smithy.SchemaExtensions
-	e_CapabilityVersion                                                   smithy.SchemaExtensions
-	e_CertificatePem                                                      smithy.SchemaExtensions
-	e_ClaimCertificate                                                    smithy.SchemaExtensions
-	e_ClaimCertificatePrivateKey                                          smithy.SchemaExtensions
-	e_Classification                                                      smithy.SchemaExtensions
-	e_ClientToken                                                         smithy.SchemaExtensions
-	e_CloudConnectorDescription                                           smithy.SchemaExtensions
-	e_CloudConnectorId                                                    smithy.SchemaExtensions
-	eCloudConnectorType                                                   smithy.SchemaExtensions
-	eCloudConnectorType_LISTED                                            smithy.SchemaExtensions
-	eCloudConnectorType_UNLISTED                                          smithy.SchemaExtensions
-	e_ClusterId                                                           smithy.SchemaExtensions
-	e_CommandCapabilities                                                 smithy.SchemaExtensions
-	e_CommandCapabilities_member                                          smithy.SchemaExtensions
-	eCommandCapability                                                    smithy.SchemaExtensions
-	eCommandCapability_id                                                 smithy.SchemaExtensions
-	eCommandCapability_name                                               smithy.SchemaExtensions
-	eCommandCapability_version                                            smithy.SchemaExtensions
-	eCommandCapability_actions                                            smithy.SchemaExtensions
-	eCommandEndpoint                                                      smithy.SchemaExtensions
-	eCommandEndpoint_endpointId                                           smithy.SchemaExtensions
-	eCommandEndpoint_capabilities                                         smithy.SchemaExtensions
-	e_CommandEndpoints                                                    smithy.SchemaExtensions
-	e_CommandEndpoints_member                                             smithy.SchemaExtensions
-	eConfigurationError                                                   smithy.SchemaExtensions
-	eConfigurationError_code                                              smithy.SchemaExtensions
-	eConfigurationError_message                                           smithy.SchemaExtensions
-	e_ConfigurationErrorCode                                              smithy.SchemaExtensions
-	e_ConfigurationErrorMessage                                           smithy.SchemaExtensions
-	eConfigurationState                                                   smithy.SchemaExtensions
-	eConfigurationState_ENABLED                                           smithy.SchemaExtensions
-	eConfigurationState_UPDATE_IN_PROGRESS                                smithy.SchemaExtensions
-	eConfigurationState_UPDATE_FAILED                                     smithy.SchemaExtensions
-	eConfigurationStatus                                                  smithy.SchemaExtensions
-	eConfigurationStatus_error                                            smithy.SchemaExtensions
-	eConfigurationStatus_state                                            smithy.SchemaExtensions
-	eConflictException                                                    smithy.SchemaExtensions
-	eConflictException_Message                                            smithy.SchemaExtensions
-	e_ConnectivityStatus                                                  smithy.SchemaExtensions
-	e_ConnectivityTimestamp                                               smithy.SchemaExtensions
-	e_ConnectorAssociationId                                              smithy.SchemaExtensions
-	e_ConnectorDestinationDescription                                     smithy.SchemaExtensions
-	e_ConnectorDestinationId                                              smithy.SchemaExtensions
-	e_ConnectorDestinationListDefinition                                  smithy.SchemaExtensions
-	e_ConnectorDestinationListDefinition_member                           smithy.SchemaExtensions
-	e_ConnectorDestinationName                                            smithy.SchemaExtensions
-	eConnectorDestinationSummary                                          smithy.SchemaExtensions
-	eConnectorDestinationSummary_Name                                     smithy.SchemaExtensions
-	eConnectorDestinationSummary_Description                              smithy.SchemaExtensions
-	eConnectorDestinationSummary_CloudConnectorId                         smithy.SchemaExtensions
-	eConnectorDestinationSummary_Id                                       smithy.SchemaExtensions
-	e_ConnectorDeviceId                                                   smithy.SchemaExtensions
-	e_ConnectorDeviceIdList                                               smithy.SchemaExtensions
-	e_ConnectorDeviceIdList_member                                        smithy.SchemaExtensions
-	e_ConnectorDeviceName                                                 smithy.SchemaExtensions
-	e_ConnectorEventMessage                                               smithy.SchemaExtensions
-	eConnectorEventOperation                                              smithy.SchemaExtensions
-	eConnectorEventOperation_DEVICE_COMMAND_RESPONSE                      smithy.SchemaExtensions
-	eConnectorEventOperation_DEVICE_DISCOVERY                             smithy.SchemaExtensions
-	eConnectorEventOperation_DEVICE_EVENT                                 smithy.SchemaExtensions
-	eConnectorEventOperation_DEVICE_COMMAND_REQUEST                       smithy.SchemaExtensions
-	e_ConnectorEventOperationVersion                                      smithy.SchemaExtensions
-	e_ConnectorEventStatusCode                                            smithy.SchemaExtensions
-	e_ConnectorId                                                         smithy.SchemaExtensions
-	eConnectorItem                                                        smithy.SchemaExtensions
-	eConnectorItem_Name                                                   smithy.SchemaExtensions
-	eConnectorItem_EndpointConfig                                         smithy.SchemaExtensions
-	eConnectorItem_Description                                            smithy.SchemaExtensions
-	eConnectorItem_EndpointType                                           smithy.SchemaExtensions
-	eConnectorItem_Id                                                     smithy.SchemaExtensions
-	eConnectorItem_Type                                                   smithy.SchemaExtensions
-	e_ConnectorList                                                       smithy.SchemaExtensions
-	e_ConnectorList_member                                                smithy.SchemaExtensions
-	e_ConnectorPolicyId                                                   smithy.SchemaExtensions
-	e_CreatedAt                                                           smithy.SchemaExtensions
-	e_CredentialLockerArn                                                 smithy.SchemaExtensions
-	e_CredentialLockerCreatedAt                                           smithy.SchemaExtensions
-	e_CredentialLockerId                                                  smithy.SchemaExtensions
-	e_CredentialLockerListDefinition                                      smithy.SchemaExtensions
-	e_CredentialLockerListDefinition_member                               smithy.SchemaExtensions
-	e_CredentialLockerName                                                smithy.SchemaExtensions
-	eCredentialLockerSummary                                              smithy.SchemaExtensions
-	eCredentialLockerSummary_Id                                           smithy.SchemaExtensions
-	eCredentialLockerSummary_Arn                                          smithy.SchemaExtensions
-	eCredentialLockerSummary_Name                                         smithy.SchemaExtensions
-	eCredentialLockerSummary_CreatedAt                                    smithy.SchemaExtensions
-	e_CustomProtocolDetail                                                smithy.SchemaExtensions
-	e_CustomProtocolDetail_key                                            smithy.SchemaExtensions
-	e_CustomProtocolDetail_value                                          smithy.SchemaExtensions
-	e_CustomProtocolDetailKey                                             smithy.SchemaExtensions
-	e_CustomProtocolDetailValue                                           smithy.SchemaExtensions
-	e_DeleteLocalStoreAfterUpload                                         smithy.SchemaExtensions
-	e_DeliveryDestinationArn                                              smithy.SchemaExtensions
-	e_DeliveryDestinationRoleArn                                          smithy.SchemaExtensions
-	eDeliveryDestinationType                                              smithy.SchemaExtensions
-	eDeliveryDestinationType_KINESIS                                      smithy.SchemaExtensions
-	e_DestinationCreatedAt                                                smithy.SchemaExtensions
-	e_DestinationDescription                                              smithy.SchemaExtensions
-	e_DestinationListDefinition                                           smithy.SchemaExtensions
-	e_DestinationListDefinition_member                                    smithy.SchemaExtensions
-	e_DestinationName                                                     smithy.SchemaExtensions
-	eDestinationSummary                                                   smithy.SchemaExtensions
-	eDestinationSummary_Description                                       smithy.SchemaExtensions
-	eDestinationSummary_DeliveryDestinationArn                            smithy.SchemaExtensions
-	eDestinationSummary_DeliveryDestinationType                           smithy.SchemaExtensions
-	eDestinationSummary_Name                                              smithy.SchemaExtensions
-	eDestinationSummary_RoleArn                                           smithy.SchemaExtensions
-	e_DestinationUpdatedAt                                                smithy.SchemaExtensions
-	eDevice                                                               smithy.SchemaExtensions
-	eDevice_ConnectorDeviceId                                             smithy.SchemaExtensions
-	eDevice_ConnectorDeviceName                                           smithy.SchemaExtensions
-	eDevice_CapabilityReport                                              smithy.SchemaExtensions
-	eDevice_CapabilitySchemas                                             smithy.SchemaExtensions
-	eDevice_DeviceMetadata                                                smithy.SchemaExtensions
-	e_DeviceDiscoveryArn                                                  smithy.SchemaExtensions
-	e_DeviceDiscoveryId                                                   smithy.SchemaExtensions
-	e_DeviceDiscoveryListDefinition                                       smithy.SchemaExtensions
-	e_DeviceDiscoveryListDefinition_member                                smithy.SchemaExtensions
-	eDeviceDiscoveryStatus                                                smithy.SchemaExtensions
-	eDeviceDiscoveryStatus_RUNNING                                        smithy.SchemaExtensions
-	eDeviceDiscoveryStatus_SUCCEEDED                                      smithy.SchemaExtensions
-	eDeviceDiscoveryStatus_FAILED                                         smithy.SchemaExtensions
-	eDeviceDiscoveryStatus_TIMED_OUT                                      smithy.SchemaExtensions
-	eDeviceDiscoverySummary                                               smithy.SchemaExtensions
-	eDeviceDiscoverySummary_Id                                            smithy.SchemaExtensions
-	eDeviceDiscoverySummary_DiscoveryType                                 smithy.SchemaExtensions
-	eDeviceDiscoverySummary_Status                                        smithy.SchemaExtensions
-	e_DeviceMetadata                                                      smithy.SchemaExtensions
-	e_Devices                                                             smithy.SchemaExtensions
-	e_Devices_member                                                      smithy.SchemaExtensions
-	e_DeviceSpecificKey                                                   smithy.SchemaExtensions
-	e_DeviceType                                                          smithy.SchemaExtensions
-	e_DeviceTypeList                                                      smithy.SchemaExtensions
-	e_DeviceTypeList_member                                               smithy.SchemaExtensions
-	e_DeviceTypes                                                         smithy.SchemaExtensions
-	e_DeviceTypes_member                                                  smithy.SchemaExtensions
-	eDisconnectReasonValue                                                smithy.SchemaExtensions
-	eDisconnectReasonValue_AUTH_ERROR                                     smithy.SchemaExtensions
-	eDisconnectReasonValue_CLIENT_INITIATED_DISCONNECT                    smithy.SchemaExtensions
-	eDisconnectReasonValue_CLIENT_ERROR                                   smithy.SchemaExtensions
-	eDisconnectReasonValue_CONNECTION_LOST                                smithy.SchemaExtensions
-	eDisconnectReasonValue_DUPLICATE_CLIENTID                             smithy.SchemaExtensions
-	eDisconnectReasonValue_FORBIDDEN_ACCESS                               smithy.SchemaExtensions
-	eDisconnectReasonValue_MQTT_KEEP_ALIVE_TIMEOUT                        smithy.SchemaExtensions
-	eDisconnectReasonValue_SERVER_ERROR                                   smithy.SchemaExtensions
-	eDisconnectReasonValue_SERVER_INITIATED_DISCONNECT                    smithy.SchemaExtensions
-	eDisconnectReasonValue_THROTTLED                                      smithy.SchemaExtensions
-	eDisconnectReasonValue_WEBSOCKET_TTL_EXPIRATION                       smithy.SchemaExtensions
-	eDisconnectReasonValue_CUSTOMAUTH_TTL_EXPIRATION                      smithy.SchemaExtensions
-	eDisconnectReasonValue_UNKNOWN                                        smithy.SchemaExtensions
-	eDisconnectReasonValue_NONE                                           smithy.SchemaExtensions
-	e_DiscoveredAt                                                        smithy.SchemaExtensions
-	e_DiscoveredDeviceListDefinition                                      smithy.SchemaExtensions
-	e_DiscoveredDeviceListDefinition_member                               smithy.SchemaExtensions
-	eDiscoveredDeviceSummary                                              smithy.SchemaExtensions
-	eDiscoveredDeviceSummary_ConnectorDeviceId                            smithy.SchemaExtensions
-	eDiscoveredDeviceSummary_ConnectorDeviceName                          smithy.SchemaExtensions
-	eDiscoveredDeviceSummary_DeviceTypes                                  smithy.SchemaExtensions
-	eDiscoveredDeviceSummary_ManagedThingId                               smithy.SchemaExtensions
-	eDiscoveredDeviceSummary_Modification                                 smithy.SchemaExtensions
-	eDiscoveredDeviceSummary_DiscoveredAt                                 smithy.SchemaExtensions
-	eDiscoveredDeviceSummary_Brand                                        smithy.SchemaExtensions
-	eDiscoveredDeviceSummary_Model                                        smithy.SchemaExtensions
-	eDiscoveredDeviceSummary_AuthenticationMaterial                       smithy.SchemaExtensions
-	e_DiscoveryAuthMaterialString                                         smithy.SchemaExtensions
-	eDiscoveryAuthMaterialType                                            smithy.SchemaExtensions
-	eDiscoveryAuthMaterialType_ZWAVE_INSTALL_CODE                         smithy.SchemaExtensions
-	e_DiscoveryFinishedAt                                                 smithy.SchemaExtensions
-	eDiscoveryModification                                                smithy.SchemaExtensions
-	eDiscoveryModification_DISCOVERED                                     smithy.SchemaExtensions
-	eDiscoveryModification_UPDATED                                        smithy.SchemaExtensions
-	eDiscoveryModification_NO_CHANGE                                      smithy.SchemaExtensions
-	e_DiscoveryStartedAt                                                  smithy.SchemaExtensions
-	eDiscoveryType                                                        smithy.SchemaExtensions
-	eDiscoveryType_ZWAVE                                                  smithy.SchemaExtensions
-	eDiscoveryType_ZIGBEE                                                 smithy.SchemaExtensions
-	eDiscoveryType_CLOUD                                                  smithy.SchemaExtensions
-	eDiscoveryType_CUSTOM                                                 smithy.SchemaExtensions
-	eDiscoveryType_CONTROLLER_CAPABILITY_REDISCOVERY                      smithy.SchemaExtensions
-	e_DisplayName                                                         smithy.SchemaExtensions
-	e_DurationInMinutes                                                   smithy.SchemaExtensions
-	e_EnableAsProvisionee                                                 smithy.SchemaExtensions
-	e_EnableAsProvisioner                                                 smithy.SchemaExtensions
-	eEncryptionType                                                       smithy.SchemaExtensions
-	eEncryptionType_MANAGED_INTEGRATIONS_DEFAULT_ENCRYPTION               smithy.SchemaExtensions
-	eEncryptionType_CUSTOMER_KEY_ENCRYPTION                               smithy.SchemaExtensions
-	e_EndpointAddress                                                     smithy.SchemaExtensions
-	eEndpointConfig                                                       smithy.SchemaExtensions
-	eEndpointConfig_lambda                                                smithy.SchemaExtensions
-	e_EndpointId                                                          smithy.SchemaExtensions
-	e_EndpointSemanticTag                                                 smithy.SchemaExtensions
-	eEndpointType                                                         smithy.SchemaExtensions
-	eEndpointType_LAMBDA                                                  smithy.SchemaExtensions
-	e_EndTime                                                             smithy.SchemaExtensions
-	e_ErrorMessage                                                        smithy.SchemaExtensions
-	e_ErrorResourceId                                                     smithy.SchemaExtensions
-	e_ErrorResourceType                                                   smithy.SchemaExtensions
-	e_EventLogConfigurationListDefinition                                 smithy.SchemaExtensions
-	e_EventLogConfigurationListDefinition_member                          smithy.SchemaExtensions
-	eEventLogConfigurationSummary                                         smithy.SchemaExtensions
-	eEventLogConfigurationSummary_Id                                      smithy.SchemaExtensions
-	eEventLogConfigurationSummary_ResourceType                            smithy.SchemaExtensions
-	eEventLogConfigurationSummary_ResourceId                              smithy.SchemaExtensions
-	eEventLogConfigurationSummary_EventLogLevel                           smithy.SchemaExtensions
-	e_EventName                                                           smithy.SchemaExtensions
-	eEventType                                                            smithy.SchemaExtensions
-	eEventType_DEVICE_COMMAND                                             smithy.SchemaExtensions
-	eEventType_DEVICE_COMMAND_REQUEST                                     smithy.SchemaExtensions
-	eEventType_DEVICE_DISCOVERY_STATUS                                    smithy.SchemaExtensions
-	eEventType_DEVICE_EVENT                                               smithy.SchemaExtensions
-	eEventType_DEVICE_LIFE_CYCLE                                          smithy.SchemaExtensions
-	eEventType_DEVICE_STATE                                               smithy.SchemaExtensions
-	eEventType_DEVICE_OTA                                                 smithy.SchemaExtensions
-	eEventType_DEVICE_WSS                                                 smithy.SchemaExtensions
-	eEventType_CONNECTOR_ASSOCIATION                                      smithy.SchemaExtensions
-	eEventType_ACCOUNT_ASSOCIATION                                        smithy.SchemaExtensions
-	eEventType_CONNECTOR_ERROR_REPORT                                     smithy.SchemaExtensions
-	e_ExecutionNumber                                                     smithy.SchemaExtensions
-	eExponentialRolloutRate                                               smithy.SchemaExtensions
-	eExponentialRolloutRate_BaseRatePerMinute                             smithy.SchemaExtensions
-	eExponentialRolloutRate_IncrementFactor                               smithy.SchemaExtensions
-	eExponentialRolloutRate_RateIncreaseCriteria                          smithy.SchemaExtensions
-	e_ExtrinsicSchemaId                                                   smithy.SchemaExtensions
-	eGeneralAuthorizationName                                             smithy.SchemaExtensions
-	eGeneralAuthorizationName_AuthMaterialName                            smithy.SchemaExtensions
-	eGeneralAuthorizationUpdate                                           smithy.SchemaExtensions
-	eGeneralAuthorizationUpdate_AuthMaterialsToAdd                        smithy.SchemaExtensions
-	eGeneralAuthorizationUpdate_AuthMaterialsToUpdate                     smithy.SchemaExtensions
-	e_HubConfigurationUpdatedAt                                           smithy.SchemaExtensions
-	eHubNetworkMode                                                       smithy.SchemaExtensions
-	eHubNetworkMode_STANDARD                                              smithy.SchemaExtensions
-	eHubNetworkMode_NETWORK_WIDE_EXCLUSION                                smithy.SchemaExtensions
-	e_HubTokenTimerExpirySettingInSeconds                                 smithy.SchemaExtensions
-	e_IncrementFactor                                                     smithy.SchemaExtensions
-	e_InProgressTimeoutInMinutes                                          smithy.SchemaExtensions
-	eInternalFailureException                                             smithy.SchemaExtensions
-	eInternalFailureException_Message                                     smithy.SchemaExtensions
-	eInternalServerException                                              smithy.SchemaExtensions
-	eInternalServerException_Message                                      smithy.SchemaExtensions
-	e_InternationalArticleNumber                                          smithy.SchemaExtensions
-	eInvalidRequestException                                              smithy.SchemaExtensions
-	eInvalidRequestException_Message                                      smithy.SchemaExtensions
-	e_IoTManagedIntegrationsResourceARN                                   smithy.SchemaExtensions
-	e_KmsKeyArn                                                           smithy.SchemaExtensions
-	e_LambdaArn                                                           smithy.SchemaExtensions
-	eLambdaConfig                                                         smithy.SchemaExtensions
-	eLambdaConfig_arn                                                     smithy.SchemaExtensions
-	e_LastUpdatedAt                                                       smithy.SchemaExtensions
-	eLimitExceededException                                               smithy.SchemaExtensions
-	eLimitExceededException_Message                                       smithy.SchemaExtensions
-	e_LocalStoreFileRotationMaxBytes                                      smithy.SchemaExtensions
-	e_LocalStoreFileRotationMaxFiles                                      smithy.SchemaExtensions
-	e_LocalStoreLocation                                                  smithy.SchemaExtensions
-	e_LogConfigurationId                                                  smithy.SchemaExtensions
-	eLogLevel                                                             smithy.SchemaExtensions
-	eLogLevel_DEBUG                                                       smithy.SchemaExtensions
-	eLogLevel_ERROR                                                       smithy.SchemaExtensions
-	eLogLevel_INFO                                                        smithy.SchemaExtensions
-	eLogLevel_WARN                                                        smithy.SchemaExtensions
-	e_MacAddress                                                          smithy.SchemaExtensions
-	e_ManagedThingArn                                                     smithy.SchemaExtensions
-	eManagedThingAssociation                                              smithy.SchemaExtensions
-	eManagedThingAssociation_ManagedThingId                               smithy.SchemaExtensions
-	eManagedThingAssociation_AccountAssociationId                         smithy.SchemaExtensions
-	eManagedThingAssociation_ManagedThingAssociationStatus                smithy.SchemaExtensions
-	e_ManagedThingAssociationList                                         smithy.SchemaExtensions
-	e_ManagedThingAssociationList_member                                  smithy.SchemaExtensions
-	eManagedThingAssociationStatus                                        smithy.SchemaExtensions
-	eManagedThingAssociationStatus_PRE_ASSOCIATED                         smithy.SchemaExtensions
-	eManagedThingAssociationStatus_ASSOCIATED                             smithy.SchemaExtensions
-	e_ManagedThingId                                                      smithy.SchemaExtensions
-	e_ManagedThingListDefinition                                          smithy.SchemaExtensions
-	e_ManagedThingListDefinition_member                                   smithy.SchemaExtensions
-	e_ManagedThingSchemaListDefinition                                    smithy.SchemaExtensions
-	e_ManagedThingSchemaListDefinition_member                             smithy.SchemaExtensions
-	eManagedThingSchemaListItem                                           smithy.SchemaExtensions
-	eManagedThingSchemaListItem_EndpointId                                smithy.SchemaExtensions
-	eManagedThingSchemaListItem_CapabilityId                              smithy.SchemaExtensions
-	eManagedThingSchemaListItem_Schema                                    smithy.SchemaExtensions
-	eManagedThingSummary                                                  smithy.SchemaExtensions
-	eManagedThingSummary_Id                                               smithy.SchemaExtensions
-	eManagedThingSummary_Arn                                              smithy.SchemaExtensions
-	eManagedThingSummary_AdvertisedProductId                              smithy.SchemaExtensions
-	eManagedThingSummary_Brand                                            smithy.SchemaExtensions
-	eManagedThingSummary_Classification                                   smithy.SchemaExtensions
-	eManagedThingSummary_ConnectorDeviceId                                smithy.SchemaExtensions
-	eManagedThingSummary_ConnectorPolicyId                                smithy.SchemaExtensions
-	eManagedThingSummary_ConnectorDestinationId                           smithy.SchemaExtensions
-	eManagedThingSummary_Model                                            smithy.SchemaExtensions
-	eManagedThingSummary_Name                                             smithy.SchemaExtensions
-	eManagedThingSummary_Owner                                            smithy.SchemaExtensions
-	eManagedThingSummary_CredentialLockerId                               smithy.SchemaExtensions
-	eManagedThingSummary_ParentControllerId                               smithy.SchemaExtensions
-	eManagedThingSummary_ProvisioningStatus                               smithy.SchemaExtensions
-	eManagedThingSummary_Role                                             smithy.SchemaExtensions
-	eManagedThingSummary_SerialNumber                                     smithy.SchemaExtensions
-	eManagedThingSummary_CreatedAt                                        smithy.SchemaExtensions
-	eManagedThingSummary_UpdatedAt                                        smithy.SchemaExtensions
-	eManagedThingSummary_ActivatedAt                                      smithy.SchemaExtensions
-	e_MatterAttributeId                                                   smithy.SchemaExtensions
-	e_MatterAttributes                                                    smithy.SchemaExtensions
-	eMatterCapabilityReport                                               smithy.SchemaExtensions
-	eMatterCapabilityReport_version                                       smithy.SchemaExtensions
-	eMatterCapabilityReport_nodeId                                        smithy.SchemaExtensions
-	eMatterCapabilityReport_endpoints                                     smithy.SchemaExtensions
-	eMatterCapabilityReportAttribute                                      smithy.SchemaExtensions
-	eMatterCapabilityReportAttribute_id                                   smithy.SchemaExtensions
-	eMatterCapabilityReportAttribute_name                                 smithy.SchemaExtensions
-	eMatterCapabilityReportAttribute_value                                smithy.SchemaExtensions
-	e_MatterCapabilityReportAttributes                                    smithy.SchemaExtensions
-	e_MatterCapabilityReportAttributes_member                             smithy.SchemaExtensions
-	e_MatterCapabilityReportAttributeValue                                smithy.SchemaExtensions
-	eMatterCapabilityReportCluster                                        smithy.SchemaExtensions
-	eMatterCapabilityReportCluster_id                                     smithy.SchemaExtensions
-	eMatterCapabilityReportCluster_revision                               smithy.SchemaExtensions
-	eMatterCapabilityReportCluster_publicId                               smithy.SchemaExtensions
-	eMatterCapabilityReportCluster_name                                   smithy.SchemaExtensions
-	eMatterCapabilityReportCluster_specVersion                            smithy.SchemaExtensions
-	eMatterCapabilityReportCluster_attributes                             smithy.SchemaExtensions
-	eMatterCapabilityReportCluster_commands                               smithy.SchemaExtensions
-	eMatterCapabilityReportCluster_events                                 smithy.SchemaExtensions
-	eMatterCapabilityReportCluster_featureMap                             smithy.SchemaExtensions
-	eMatterCapabilityReportCluster_generatedCommands                      smithy.SchemaExtensions
-	eMatterCapabilityReportCluster_fabricIndex                            smithy.SchemaExtensions
-	e_MatterCapabilityReportClusterRevisionId                             smithy.SchemaExtensions
-	e_MatterCapabilityReportClusters                                      smithy.SchemaExtensions
-	e_MatterCapabilityReportClusters_member                               smithy.SchemaExtensions
-	e_MatterCapabilityReportCommands                                      smithy.SchemaExtensions
-	e_MatterCapabilityReportCommands_member                               smithy.SchemaExtensions
-	eMatterCapabilityReportEndpoint                                       smithy.SchemaExtensions
-	eMatterCapabilityReportEndpoint_id                                    smithy.SchemaExtensions
-	eMatterCapabilityReportEndpoint_deviceTypes                           smithy.SchemaExtensions
-	eMatterCapabilityReportEndpoint_clusters                              smithy.SchemaExtensions
-	eMatterCapabilityReportEndpoint_parts                                 smithy.SchemaExtensions
-	eMatterCapabilityReportEndpoint_semanticTags                          smithy.SchemaExtensions
-	eMatterCapabilityReportEndpoint_clientClusters                        smithy.SchemaExtensions
-	e_MatterCapabilityReportEndpointClientClusters                        smithy.SchemaExtensions
-	e_MatterCapabilityReportEndpointClientClusters_member                 smithy.SchemaExtensions
-	e_MatterCapabilityReportEndpointParts                                 smithy.SchemaExtensions
-	e_MatterCapabilityReportEndpointParts_member                          smithy.SchemaExtensions
-	e_MatterCapabilityReportEndpoints                                     smithy.SchemaExtensions
-	e_MatterCapabilityReportEndpoints_member                              smithy.SchemaExtensions
-	e_MatterCapabilityReportEndpointSemanticTags                          smithy.SchemaExtensions
-	e_MatterCapabilityReportEndpointSemanticTags_member                   smithy.SchemaExtensions
-	e_MatterCapabilityReportEvents                                        smithy.SchemaExtensions
-	e_MatterCapabilityReportEvents_member                                 smithy.SchemaExtensions
-	e_MatterCapabilityReportFabricIndex                                   smithy.SchemaExtensions
-	e_MatterCapabilityReportFeatureMap                                    smithy.SchemaExtensions
-	e_MatterCapabilityReportGeneratedCommands                             smithy.SchemaExtensions
-	e_MatterCapabilityReportGeneratedCommands_member                      smithy.SchemaExtensions
-	eMatterCluster                                                        smithy.SchemaExtensions
-	eMatterCluster_id                                                     smithy.SchemaExtensions
-	eMatterCluster_attributes                                             smithy.SchemaExtensions
-	eMatterCluster_commands                                               smithy.SchemaExtensions
-	eMatterCluster_events                                                 smithy.SchemaExtensions
-	e_MatterClusters                                                      smithy.SchemaExtensions
-	e_MatterClusters_member                                               smithy.SchemaExtensions
-	e_MatterCommandId                                                     smithy.SchemaExtensions
-	e_MatterCommands                                                      smithy.SchemaExtensions
-	e_MatterCommands_key                                                  smithy.SchemaExtensions
-	e_MatterCommands_value                                                smithy.SchemaExtensions
-	eMatterEndpoint                                                       smithy.SchemaExtensions
-	eMatterEndpoint_id                                                    smithy.SchemaExtensions
-	eMatterEndpoint_clusters                                              smithy.SchemaExtensions
-	e_MatterEventId                                                       smithy.SchemaExtensions
-	e_MatterEvents                                                        smithy.SchemaExtensions
-	e_MatterEvents_key                                                    smithy.SchemaExtensions
-	e_MatterEvents_value                                                  smithy.SchemaExtensions
-	e_MatterFields                                                        smithy.SchemaExtensions
-	e_MaximumPerMinute                                                    smithy.SchemaExtensions
-	e_MaxResults                                                          smithy.SchemaExtensions
-	e_MetaData                                                            smithy.SchemaExtensions
-	e_MetaData_key                                                        smithy.SchemaExtensions
-	e_MetaData_value                                                      smithy.SchemaExtensions
-	e_MinNumberOfExecutedThings                                           smithy.SchemaExtensions
-	e_MinNumberOfRetries                                                  smithy.SchemaExtensions
-	e_Model                                                               smithy.SchemaExtensions
-	e_Name                                                                smithy.SchemaExtensions
-	e_NextToken                                                           smithy.SchemaExtensions
-	e_NodeId                                                              smithy.SchemaExtensions
-	e_NotificationConfigurationCreatedAt                                  smithy.SchemaExtensions
-	e_NotificationConfigurationListDefinition                             smithy.SchemaExtensions
-	e_NotificationConfigurationListDefinition_member                      smithy.SchemaExtensions
-	eNotificationConfigurationSummary                                     smithy.SchemaExtensions
-	eNotificationConfigurationSummary_EventType                           smithy.SchemaExtensions
-	eNotificationConfigurationSummary_DestinationName                     smithy.SchemaExtensions
-	e_NotificationConfigurationUpdatedAt                                  smithy.SchemaExtensions
-	e_NumberOfNotifiedThings                                              smithy.SchemaExtensions
-	e_NumberOfSucceededThings                                             smithy.SchemaExtensions
-	e_OAuthAuthorizationUrlOutput                                         smithy.SchemaExtensions
-	e_OAuthCompleteRedirectUrl                                            smithy.SchemaExtensions
-	eOAuthConfig                                                          smithy.SchemaExtensions
-	eOAuthConfig_authUrl                                                  smithy.SchemaExtensions
-	eOAuthConfig_tokenUrl                                                 smithy.SchemaExtensions
-	eOAuthConfig_scope                                                    smithy.SchemaExtensions
-	eOAuthConfig_tokenEndpointAuthenticationScheme                        smithy.SchemaExtensions
-	eOAuthConfig_oAuthCompleteRedirectUrl                                 smithy.SchemaExtensions
-	eOAuthConfig_proactiveRefreshTokenRenewal                             smithy.SchemaExtensions
-	eOAuthUpdate                                                          smithy.SchemaExtensions
-	eOAuthUpdate_oAuthCompleteRedirectUrl                                 smithy.SchemaExtensions
-	eOAuthUpdate_proactiveRefreshTokenRenewal                             smithy.SchemaExtensions
-	e_OtaDescription                                                      smithy.SchemaExtensions
-	eOtaMechanism                                                         smithy.SchemaExtensions
-	eOtaMechanism_PUSH                                                    smithy.SchemaExtensions
-	e_OtaNextToken                                                        smithy.SchemaExtensions
-	eOtaProtocol                                                          smithy.SchemaExtensions
-	eOtaProtocol_HTTP                                                     smithy.SchemaExtensions
-	eOtaStatus                                                            smithy.SchemaExtensions
-	eOtaStatus_IN_PROGRESS                                                smithy.SchemaExtensions
-	eOtaStatus_CANCELED                                                   smithy.SchemaExtensions
-	eOtaStatus_COMPLETED                                                  smithy.SchemaExtensions
-	eOtaStatus_DELETION_IN_PROGRESS                                       smithy.SchemaExtensions
-	eOtaStatus_SCHEDULED                                                  smithy.SchemaExtensions
-	e_OtaTargetQueryString                                                smithy.SchemaExtensions
-	eOtaTaskAbortConfig                                                   smithy.SchemaExtensions
-	eOtaTaskAbortConfig_AbortConfigCriteriaList                           smithy.SchemaExtensions
-	e_OtaTaskArn                                                          smithy.SchemaExtensions
-	e_OtaTaskConfigurationId                                              smithy.SchemaExtensions
-	e_OtaTaskConfigurationListDefinition                                  smithy.SchemaExtensions
-	e_OtaTaskConfigurationListDefinition_member                           smithy.SchemaExtensions
-	e_OtaTaskConfigurationName                                            smithy.SchemaExtensions
-	eOtaTaskConfigurationSummary                                          smithy.SchemaExtensions
-	eOtaTaskConfigurationSummary_TaskConfigurationId                      smithy.SchemaExtensions
-	eOtaTaskConfigurationSummary_Name                                     smithy.SchemaExtensions
-	eOtaTaskConfigurationSummary_CreatedAt                                smithy.SchemaExtensions
-	eOtaTaskExecutionRetryConfig                                          smithy.SchemaExtensions
-	eOtaTaskExecutionRetryConfig_RetryConfigCriteria                      smithy.SchemaExtensions
-	eOtaTaskExecutionRolloutConfig                                        smithy.SchemaExtensions
-	eOtaTaskExecutionRolloutConfig_ExponentialRolloutRate                 smithy.SchemaExtensions
-	eOtaTaskExecutionRolloutConfig_MaximumPerMinute                       smithy.SchemaExtensions
-	eOtaTaskExecutionStatus                                               smithy.SchemaExtensions
-	eOtaTaskExecutionStatus_QUEUED                                        smithy.SchemaExtensions
-	eOtaTaskExecutionStatus_IN_PROGRESS                                   smithy.SchemaExtensions
-	eOtaTaskExecutionStatus_SUCCEEDED                                     smithy.SchemaExtensions
-	eOtaTaskExecutionStatus_FAILED                                        smithy.SchemaExtensions
-	eOtaTaskExecutionStatus_TIMED_OUT                                     smithy.SchemaExtensions
-	eOtaTaskExecutionStatus_REJECTED                                      smithy.SchemaExtensions
-	eOtaTaskExecutionStatus_REMOVED                                       smithy.SchemaExtensions
-	eOtaTaskExecutionStatus_CANCELED                                      smithy.SchemaExtensions
-	eOtaTaskExecutionSummaries                                            smithy.SchemaExtensions
-	eOtaTaskExecutionSummaries_TaskExecutionSummary                       smithy.SchemaExtensions
-	eOtaTaskExecutionSummaries_ManagedThingId                             smithy.SchemaExtensions
-	e_OtaTaskExecutionSummariesListDefinition                             smithy.SchemaExtensions
-	e_OtaTaskExecutionSummariesListDefinition_member                      smithy.SchemaExtensions
-	eOtaTaskExecutionSummary                                              smithy.SchemaExtensions
-	eOtaTaskExecutionSummary_ExecutionNumber                              smithy.SchemaExtensions
-	eOtaTaskExecutionSummary_LastUpdatedAt                                smithy.SchemaExtensions
-	eOtaTaskExecutionSummary_QueuedAt                                     smithy.SchemaExtensions
-	eOtaTaskExecutionSummary_RetryAttempt                                 smithy.SchemaExtensions
-	eOtaTaskExecutionSummary_StartedAt                                    smithy.SchemaExtensions
-	eOtaTaskExecutionSummary_Status                                       smithy.SchemaExtensions
-	e_OtaTaskId                                                           smithy.SchemaExtensions
-	e_OtaTaskListDefinition                                               smithy.SchemaExtensions
-	e_OtaTaskListDefinition_member                                        smithy.SchemaExtensions
-	eOtaTaskSchedulingConfig                                              smithy.SchemaExtensions
-	eOtaTaskSchedulingConfig_EndBehavior                                  smithy.SchemaExtensions
-	eOtaTaskSchedulingConfig_EndTime                                      smithy.SchemaExtensions
-	eOtaTaskSchedulingConfig_MaintenanceWindows                           smithy.SchemaExtensions
-	eOtaTaskSchedulingConfig_StartTime                                    smithy.SchemaExtensions
-	eOtaTaskSummary                                                       smithy.SchemaExtensions
-	eOtaTaskSummary_TaskId                                                smithy.SchemaExtensions
-	eOtaTaskSummary_TaskArn                                               smithy.SchemaExtensions
-	eOtaTaskSummary_CreatedAt                                             smithy.SchemaExtensions
-	eOtaTaskSummary_LastUpdatedAt                                         smithy.SchemaExtensions
-	eOtaTaskSummary_TaskConfigurationId                                   smithy.SchemaExtensions
-	eOtaTaskSummary_Status                                                smithy.SchemaExtensions
-	eOtaTaskTimeoutConfig                                                 smithy.SchemaExtensions
-	eOtaTaskTimeoutConfig_InProgressTimeoutInMinutes                      smithy.SchemaExtensions
-	eOtaType                                                              smithy.SchemaExtensions
-	eOtaType_ONE_TIME                                                     smithy.SchemaExtensions
-	eOtaType_CONTINUOUS                                                   smithy.SchemaExtensions
-	e_Owner                                                               smithy.SchemaExtensions
-	e_ParentControllerId                                                  smithy.SchemaExtensions
-	eProactiveRefreshTokenRenewal                                         smithy.SchemaExtensions
-	eProactiveRefreshTokenRenewal_enabled                                 smithy.SchemaExtensions
-	eProactiveRefreshTokenRenewal_DaysBeforeRenewal                       smithy.SchemaExtensions
-	e_PropertyName                                                        smithy.SchemaExtensions
-	eProtocolType                                                         smithy.SchemaExtensions
-	eProtocolType_ZWAVE                                                   smithy.SchemaExtensions
-	eProtocolType_ZIGBEE                                                  smithy.SchemaExtensions
-	eProtocolType_CUSTOM                                                  smithy.SchemaExtensions
-	e_ProvisioningProfileArn                                              smithy.SchemaExtensions
-	e_ProvisioningProfileId                                               smithy.SchemaExtensions
-	e_ProvisioningProfileListDefinition                                   smithy.SchemaExtensions
-	e_ProvisioningProfileListDefinition_member                            smithy.SchemaExtensions
-	e_ProvisioningProfileName                                             smithy.SchemaExtensions
-	eProvisioningProfileStatus                                            smithy.SchemaExtensions
-	eProvisioningProfileStatus_CREATE_IN_PROGRESS                         smithy.SchemaExtensions
-	eProvisioningProfileStatus_CREATE_FAILED                              smithy.SchemaExtensions
-	eProvisioningProfileStatus_CREATED                                    smithy.SchemaExtensions
-	eProvisioningProfileStatus_DELETE_IN_PROGRESS                         smithy.SchemaExtensions
-	eProvisioningProfileStatus_DELETE_FAILED                              smithy.SchemaExtensions
-	eProvisioningProfileSummary                                           smithy.SchemaExtensions
-	eProvisioningProfileSummary_Name                                      smithy.SchemaExtensions
-	eProvisioningProfileSummary_Id                                        smithy.SchemaExtensions
-	eProvisioningProfileSummary_Arn                                       smithy.SchemaExtensions
-	eProvisioningProfileSummary_ProvisioningType                          smithy.SchemaExtensions
-	eProvisioningProfileSummary_Status                                    smithy.SchemaExtensions
-	eProvisioningStatus                                                   smithy.SchemaExtensions
-	eProvisioningStatus_UNASSOCIATED                                      smithy.SchemaExtensions
-	eProvisioningStatus_PRE_ASSOCIATED                                    smithy.SchemaExtensions
-	eProvisioningStatus_DISCOVERED                                        smithy.SchemaExtensions
-	eProvisioningStatus_ACTIVATED                                         smithy.SchemaExtensions
-	eProvisioningStatus_DELETION_FAILED                                   smithy.SchemaExtensions
-	eProvisioningStatus_DELETE_IN_PROGRESS                                smithy.SchemaExtensions
-	eProvisioningStatus_ISOLATED                                          smithy.SchemaExtensions
-	eProvisioningStatus_DELETED                                           smithy.SchemaExtensions
-	eProvisioningType                                                     smithy.SchemaExtensions
-	eProvisioningType_FLEET_PROVISIONING                                  smithy.SchemaExtensions
-	eProvisioningType_JITR                                                smithy.SchemaExtensions
-	ePushConfig                                                           smithy.SchemaExtensions
-	ePushConfig_AbortConfig                                               smithy.SchemaExtensions
-	ePushConfig_RolloutConfig                                             smithy.SchemaExtensions
-	ePushConfig_TimeoutConfig                                             smithy.SchemaExtensions
-	e_QueuedAt                                                            smithy.SchemaExtensions
-	eResourceNotFoundException                                            smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                    smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceId                                 smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceType                               smithy.SchemaExtensions
-	e_RetryAttempt                                                        smithy.SchemaExtensions
-	eRetryConfigCriteria                                                  smithy.SchemaExtensions
-	eRetryConfigCriteria_FailureType                                      smithy.SchemaExtensions
-	eRetryConfigCriteria_MinNumberOfRetries                               smithy.SchemaExtensions
-	e_RetryConfigCriteriaList                                             smithy.SchemaExtensions
-	e_RetryConfigCriteriaList_member                                      smithy.SchemaExtensions
-	eRetryCriteriaFailureType                                             smithy.SchemaExtensions
-	eRetryCriteriaFailureType_FAILED                                      smithy.SchemaExtensions
-	eRetryCriteriaFailureType_TIMED_OUT                                   smithy.SchemaExtensions
-	eRetryCriteriaFailureType_ALL                                         smithy.SchemaExtensions
-	eRole                                                                 smithy.SchemaExtensions
-	eRole_CONTROLLER                                                      smithy.SchemaExtensions
-	eRole_DEVICE                                                          smithy.SchemaExtensions
-	eRolloutRateIncreaseCriteria                                          smithy.SchemaExtensions
-	eRolloutRateIncreaseCriteria_numberOfNotifiedThings                   smithy.SchemaExtensions
-	eRolloutRateIncreaseCriteria_numberOfSucceededThings                  smithy.SchemaExtensions
-	eRuntimeLogConfigurations                                             smithy.SchemaExtensions
-	eRuntimeLogConfigurations_LogLevel                                    smithy.SchemaExtensions
-	eRuntimeLogConfigurations_LogFlushLevel                               smithy.SchemaExtensions
-	eRuntimeLogConfigurations_LocalStoreLocation                          smithy.SchemaExtensions
-	eRuntimeLogConfigurations_LocalStoreFileRotationMaxFiles              smithy.SchemaExtensions
-	eRuntimeLogConfigurations_LocalStoreFileRotationMaxBytes              smithy.SchemaExtensions
-	eRuntimeLogConfigurations_UploadLog                                   smithy.SchemaExtensions
-	eRuntimeLogConfigurations_UploadPeriodMinutes                         smithy.SchemaExtensions
-	eRuntimeLogConfigurations_DeleteLocalStoreAfterUpload                 smithy.SchemaExtensions
-	e_S3Url                                                               smithy.SchemaExtensions
-	eScheduleMaintenanceWindow                                            smithy.SchemaExtensions
-	eScheduleMaintenanceWindow_DurationInMinutes                          smithy.SchemaExtensions
-	eScheduleMaintenanceWindow_StartTime                                  smithy.SchemaExtensions
-	e_ScheduleMaintenanceWindowList                                       smithy.SchemaExtensions
-	e_ScheduleMaintenanceWindowList_member                                smithy.SchemaExtensions
-	e_ScheduleStartTime                                                   smithy.SchemaExtensions
-	eSchedulingConfigEndBehavior                                          smithy.SchemaExtensions
-	eSchedulingConfigEndBehavior_STOP_ROLLOUT                             smithy.SchemaExtensions
-	eSchedulingConfigEndBehavior_CANCEL                                   smithy.SchemaExtensions
-	eSchedulingConfigEndBehavior_FORCE_CANCEL                             smithy.SchemaExtensions
-	e_SchemaId                                                            smithy.SchemaExtensions
-	e_SchemaVersionDescription                                            smithy.SchemaExtensions
-	e_SchemaVersionedId                                                   smithy.SchemaExtensions
-	eSchemaVersionFormat                                                  smithy.SchemaExtensions
-	eSchemaVersionFormat_AWS                                              smithy.SchemaExtensions
-	eSchemaVersionFormat_ZCL                                              smithy.SchemaExtensions
-	eSchemaVersionFormat_CONNECTOR                                        smithy.SchemaExtensions
-	e_SchemaVersionList                                                   smithy.SchemaExtensions
-	e_SchemaVersionList_member                                            smithy.SchemaExtensions
-	eSchemaVersionListItem                                                smithy.SchemaExtensions
-	eSchemaVersionListItem_SchemaId                                       smithy.SchemaExtensions
-	eSchemaVersionListItem_Type                                           smithy.SchemaExtensions
-	eSchemaVersionListItem_Description                                    smithy.SchemaExtensions
-	eSchemaVersionListItem_Namespace                                      smithy.SchemaExtensions
-	eSchemaVersionListItem_SemanticVersion                                smithy.SchemaExtensions
-	eSchemaVersionListItem_Visibility                                     smithy.SchemaExtensions
-	e_SchemaVersionNamespaceName                                          smithy.SchemaExtensions
-	e_SchemaVersionSchema                                                 smithy.SchemaExtensions
-	eSchemaVersionType                                                    smithy.SchemaExtensions
-	eSchemaVersionType_CAPABILITY                                         smithy.SchemaExtensions
-	eSchemaVersionType_DEFINITION                                         smithy.SchemaExtensions
-	e_SchemaVersionVersion                                                smithy.SchemaExtensions
-	eSchemaVersionVisibility                                              smithy.SchemaExtensions
-	eSchemaVersionVisibility_PUBLIC                                       smithy.SchemaExtensions
-	eSchemaVersionVisibility_PRIVATE                                      smithy.SchemaExtensions
-	eSecretsManager                                                       smithy.SchemaExtensions
-	eSecretsManager_arn                                                   smithy.SchemaExtensions
-	eSecretsManager_versionId                                             smithy.SchemaExtensions
-	e_SecretsManagerArn                                                   smithy.SchemaExtensions
-	e_SecretsManagerVersionId                                             smithy.SchemaExtensions
-	e_SerialNumber                                                        smithy.SchemaExtensions
-	eServiceQuotaExceededException                                        smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                                smithy.SchemaExtensions
-	eServiceUnavailableException                                          smithy.SchemaExtensions
-	eServiceUnavailableException_Message                                  smithy.SchemaExtensions
-	e_SetupAt                                                             smithy.SchemaExtensions
-	e_SmartHomeResourceId                                                 smithy.SchemaExtensions
-	e_SmartHomeResourceType                                               smithy.SchemaExtensions
-	e_SpecVersion                                                         smithy.SchemaExtensions
-	e_StartedAt                                                           smithy.SchemaExtensions
-	e_StartTime                                                           smithy.SchemaExtensions
-	e_StateCapabilities                                                   smithy.SchemaExtensions
-	e_StateCapabilities_member                                            smithy.SchemaExtensions
-	eStateCapability                                                      smithy.SchemaExtensions
-	eStateCapability_id                                                   smithy.SchemaExtensions
-	eStateCapability_name                                                 smithy.SchemaExtensions
-	eStateCapability_version                                              smithy.SchemaExtensions
-	eStateCapability_properties                                           smithy.SchemaExtensions
-	eStateEndpoint                                                        smithy.SchemaExtensions
-	eStateEndpoint_endpointId                                             smithy.SchemaExtensions
-	eStateEndpoint_capabilities                                           smithy.SchemaExtensions
-	e_StateEndpoints                                                      smithy.SchemaExtensions
-	e_StateEndpoints_member                                               smithy.SchemaExtensions
-	e_TagKey                                                              smithy.SchemaExtensions
-	e_TagKeyList                                                          smithy.SchemaExtensions
-	e_TagKeyList_member                                                   smithy.SchemaExtensions
-	e_TagsMap                                                             smithy.SchemaExtensions
-	e_TagsMap_key                                                         smithy.SchemaExtensions
-	e_TagsMap_value                                                       smithy.SchemaExtensions
-	e_TagValue                                                            smithy.SchemaExtensions
-	e_Target                                                              smithy.SchemaExtensions
-	e_Target_member                                                       smithy.SchemaExtensions
-	eTaskProcessingDetails                                                smithy.SchemaExtensions
-	eTaskProcessingDetails_NumberOfCanceledThings                         smithy.SchemaExtensions
-	eTaskProcessingDetails_NumberOfFailedThings                           smithy.SchemaExtensions
-	eTaskProcessingDetails_NumberOfInProgressThings                       smithy.SchemaExtensions
-	eTaskProcessingDetails_numberOfQueuedThings                           smithy.SchemaExtensions
-	eTaskProcessingDetails_numberOfRejectedThings                         smithy.SchemaExtensions
-	eTaskProcessingDetails_numberOfRemovedThings                          smithy.SchemaExtensions
-	eTaskProcessingDetails_numberOfSucceededThings                        smithy.SchemaExtensions
-	eTaskProcessingDetails_numberOfTimedOutThings                         smithy.SchemaExtensions
-	eTaskProcessingDetails_processingTargets                              smithy.SchemaExtensions
-	e_ThirdPartyUserId                                                    smithy.SchemaExtensions
-	e_ThresholdPercentage                                                 smithy.SchemaExtensions
-	eThrottlingException                                                  smithy.SchemaExtensions
-	eThrottlingException_Message                                          smithy.SchemaExtensions
-	e_TimeoutInMinutes                                                    smithy.SchemaExtensions
-	eTokenEndpointAuthenticationScheme                                    smithy.SchemaExtensions
-	eTokenEndpointAuthenticationScheme_HTTP_BASIC                         smithy.SchemaExtensions
-	eTokenEndpointAuthenticationScheme_REQUEST_BODY_CREDENTIALS           smithy.SchemaExtensions
-	e_TokenUrl                                                            smithy.SchemaExtensions
-	e_TraceId                                                             smithy.SchemaExtensions
-	eUnauthorizedException                                                smithy.SchemaExtensions
-	eUnauthorizedException_Message                                        smithy.SchemaExtensions
-	e_UniversalProductCode                                                smithy.SchemaExtensions
-	e_UpdatedAt                                                           smithy.SchemaExtensions
-	e_UploadLog                                                           smithy.SchemaExtensions
-	e_UploadPeriodMinutes                                                 smithy.SchemaExtensions
-	eValidationException                                                  smithy.SchemaExtensions
-	eValidationException_Message                                          smithy.SchemaExtensions
-	e_ValidationSchema                                                    smithy.SchemaExtensions
-	eWiFiSimpleSetupConfiguration                                         smithy.SchemaExtensions
-	eWiFiSimpleSetupConfiguration_EnableAsProvisioner                     smithy.SchemaExtensions
-	eWiFiSimpleSetupConfiguration_EnableAsProvisionee                     smithy.SchemaExtensions
-	eWiFiSimpleSetupConfiguration_TimeoutInMinutes                        smithy.SchemaExtensions
-	eCreateAccountAssociationRequest                                      smithy.SchemaExtensions
-	eCreateAccountAssociationRequest_ClientToken                          smithy.SchemaExtensions
-	eCreateAccountAssociationRequest_ConnectorDestinationId               smithy.SchemaExtensions
-	eCreateAccountAssociationRequest_Name                                 smithy.SchemaExtensions
-	eCreateAccountAssociationRequest_Description                          smithy.SchemaExtensions
-	eCreateAccountAssociationRequest_Tags                                 smithy.SchemaExtensions
-	eCreateAccountAssociationRequest_GeneralAuthorization                 smithy.SchemaExtensions
-	eCreateAccountAssociationResponse                                     smithy.SchemaExtensions
-	eCreateAccountAssociationResponse_OAuthAuthorizationUrl               smithy.SchemaExtensions
-	eCreateAccountAssociationResponse_AccountAssociationId                smithy.SchemaExtensions
-	eCreateAccountAssociationResponse_AssociationState                    smithy.SchemaExtensions
-	eCreateAccountAssociationResponse_Arn                                 smithy.SchemaExtensions
-	eCreateCloudConnectorRequest                                          smithy.SchemaExtensions
-	eCreateCloudConnectorRequest_Name                                     smithy.SchemaExtensions
-	eCreateCloudConnectorRequest_EndpointConfig                           smithy.SchemaExtensions
-	eCreateCloudConnectorRequest_Description                              smithy.SchemaExtensions
-	eCreateCloudConnectorRequest_EndpointType                             smithy.SchemaExtensions
-	eCreateCloudConnectorRequest_ClientToken                              smithy.SchemaExtensions
-	eCreateCloudConnectorResponse                                         smithy.SchemaExtensions
-	eCreateCloudConnectorResponse_Id                                      smithy.SchemaExtensions
-	eCreateConnectorDestinationRequest                                    smithy.SchemaExtensions
-	eCreateConnectorDestinationRequest_Name                               smithy.SchemaExtensions
-	eCreateConnectorDestinationRequest_Description                        smithy.SchemaExtensions
-	eCreateConnectorDestinationRequest_CloudConnectorId                   smithy.SchemaExtensions
-	eCreateConnectorDestinationRequest_AuthType                           smithy.SchemaExtensions
-	eCreateConnectorDestinationRequest_AuthConfig                         smithy.SchemaExtensions
-	eCreateConnectorDestinationRequest_SecretsManager                     smithy.SchemaExtensions
-	eCreateConnectorDestinationRequest_ClientToken                        smithy.SchemaExtensions
-	eCreateConnectorDestinationResponse                                   smithy.SchemaExtensions
-	eCreateConnectorDestinationResponse_Id                                smithy.SchemaExtensions
-	eCreateCredentialLockerRequest                                        smithy.SchemaExtensions
-	eCreateCredentialLockerRequest_Name                                   smithy.SchemaExtensions
-	eCreateCredentialLockerRequest_ClientToken                            smithy.SchemaExtensions
-	eCreateCredentialLockerRequest_Tags                                   smithy.SchemaExtensions
-	eCreateCredentialLockerResponse                                       smithy.SchemaExtensions
-	eCreateCredentialLockerResponse_Id                                    smithy.SchemaExtensions
-	eCreateCredentialLockerResponse_Arn                                   smithy.SchemaExtensions
-	eCreateCredentialLockerResponse_CreatedAt                             smithy.SchemaExtensions
-	eCreateDestinationRequest                                             smithy.SchemaExtensions
-	eCreateDestinationRequest_DeliveryDestinationArn                      smithy.SchemaExtensions
-	eCreateDestinationRequest_DeliveryDestinationType                     smithy.SchemaExtensions
-	eCreateDestinationRequest_Name                                        smithy.SchemaExtensions
-	eCreateDestinationRequest_RoleArn                                     smithy.SchemaExtensions
-	eCreateDestinationRequest_ClientToken                                 smithy.SchemaExtensions
-	eCreateDestinationRequest_Description                                 smithy.SchemaExtensions
-	eCreateDestinationRequest_Tags                                        smithy.SchemaExtensions
-	eCreateDestinationResponse                                            smithy.SchemaExtensions
-	eCreateDestinationResponse_Name                                       smithy.SchemaExtensions
-	eCreateEventLogConfigurationRequest                                   smithy.SchemaExtensions
-	eCreateEventLogConfigurationRequest_ResourceType                      smithy.SchemaExtensions
-	eCreateEventLogConfigurationRequest_ResourceId                        smithy.SchemaExtensions
-	eCreateEventLogConfigurationRequest_EventLogLevel                     smithy.SchemaExtensions
-	eCreateEventLogConfigurationRequest_ClientToken                       smithy.SchemaExtensions
-	eCreateEventLogConfigurationResponse                                  smithy.SchemaExtensions
-	eCreateEventLogConfigurationResponse_Id                               smithy.SchemaExtensions
-	eCreateManagedThingRequest                                            smithy.SchemaExtensions
-	eCreateManagedThingRequest_Role                                       smithy.SchemaExtensions
-	eCreateManagedThingRequest_Owner                                      smithy.SchemaExtensions
-	eCreateManagedThingRequest_CredentialLockerId                         smithy.SchemaExtensions
-	eCreateManagedThingRequest_AuthenticationMaterial                     smithy.SchemaExtensions
-	eCreateManagedThingRequest_AuthenticationMaterialType                 smithy.SchemaExtensions
-	eCreateManagedThingRequest_WiFiSimpleSetupConfiguration               smithy.SchemaExtensions
-	eCreateManagedThingRequest_SerialNumber                               smithy.SchemaExtensions
-	eCreateManagedThingRequest_Brand                                      smithy.SchemaExtensions
-	eCreateManagedThingRequest_Model                                      smithy.SchemaExtensions
-	eCreateManagedThingRequest_Name                                       smithy.SchemaExtensions
-	eCreateManagedThingRequest_CapabilityReport                           smithy.SchemaExtensions
-	eCreateManagedThingRequest_CapabilitySchemas                          smithy.SchemaExtensions
-	eCreateManagedThingRequest_Capabilities                               smithy.SchemaExtensions
-	eCreateManagedThingRequest_ClientToken                                smithy.SchemaExtensions
-	eCreateManagedThingRequest_Classification                             smithy.SchemaExtensions
-	eCreateManagedThingRequest_Tags                                       smithy.SchemaExtensions
-	eCreateManagedThingRequest_MetaData                                   smithy.SchemaExtensions
-	eCreateManagedThingResponse                                           smithy.SchemaExtensions
-	eCreateManagedThingResponse_Id                                        smithy.SchemaExtensions
-	eCreateManagedThingResponse_Arn                                       smithy.SchemaExtensions
-	eCreateManagedThingResponse_CreatedAt                                 smithy.SchemaExtensions
-	eCreateNotificationConfigurationRequest                               smithy.SchemaExtensions
-	eCreateNotificationConfigurationRequest_EventType                     smithy.SchemaExtensions
-	eCreateNotificationConfigurationRequest_DestinationName               smithy.SchemaExtensions
-	eCreateNotificationConfigurationRequest_ClientToken                   smithy.SchemaExtensions
-	eCreateNotificationConfigurationRequest_Tags                          smithy.SchemaExtensions
-	eCreateNotificationConfigurationResponse                              smithy.SchemaExtensions
-	eCreateNotificationConfigurationResponse_EventType                    smithy.SchemaExtensions
-	eCreateOtaTaskConfigurationRequest                                    smithy.SchemaExtensions
-	eCreateOtaTaskConfigurationRequest_Description                        smithy.SchemaExtensions
-	eCreateOtaTaskConfigurationRequest_Name                               smithy.SchemaExtensions
-	eCreateOtaTaskConfigurationRequest_PushConfig                         smithy.SchemaExtensions
-	eCreateOtaTaskConfigurationRequest_ClientToken                        smithy.SchemaExtensions
-	eCreateOtaTaskConfigurationResponse                                   smithy.SchemaExtensions
-	eCreateOtaTaskConfigurationResponse_TaskConfigurationId               smithy.SchemaExtensions
-	eCreateOtaTaskRequest                                                 smithy.SchemaExtensions
-	eCreateOtaTaskRequest_Description                                     smithy.SchemaExtensions
-	eCreateOtaTaskRequest_S3Url                                           smithy.SchemaExtensions
-	eCreateOtaTaskRequest_Protocol                                        smithy.SchemaExtensions
-	eCreateOtaTaskRequest_Target                                          smithy.SchemaExtensions
-	eCreateOtaTaskRequest_TaskConfigurationId                             smithy.SchemaExtensions
-	eCreateOtaTaskRequest_OtaMechanism                                    smithy.SchemaExtensions
-	eCreateOtaTaskRequest_OtaType                                         smithy.SchemaExtensions
-	eCreateOtaTaskRequest_OtaTargetQueryString                            smithy.SchemaExtensions
-	eCreateOtaTaskRequest_ClientToken                                     smithy.SchemaExtensions
-	eCreateOtaTaskRequest_OtaSchedulingConfig                             smithy.SchemaExtensions
-	eCreateOtaTaskRequest_OtaTaskExecutionRetryConfig                     smithy.SchemaExtensions
-	eCreateOtaTaskRequest_Tags                                            smithy.SchemaExtensions
-	eCreateOtaTaskResponse                                                smithy.SchemaExtensions
-	eCreateOtaTaskResponse_TaskId                                         smithy.SchemaExtensions
-	eCreateOtaTaskResponse_TaskArn                                        smithy.SchemaExtensions
-	eCreateOtaTaskResponse_Description                                    smithy.SchemaExtensions
-	eCreateProvisioningProfileRequest                                     smithy.SchemaExtensions
-	eCreateProvisioningProfileRequest_ProvisioningType                    smithy.SchemaExtensions
-	eCreateProvisioningProfileRequest_CaCertificate                       smithy.SchemaExtensions
-	eCreateProvisioningProfileRequest_ClaimCertificate                    smithy.SchemaExtensions
-	eCreateProvisioningProfileRequest_Name                                smithy.SchemaExtensions
-	eCreateProvisioningProfileRequest_ClientToken                         smithy.SchemaExtensions
-	eCreateProvisioningProfileRequest_Tags                                smithy.SchemaExtensions
-	eCreateProvisioningProfileResponse                                    smithy.SchemaExtensions
-	eCreateProvisioningProfileResponse_Arn                                smithy.SchemaExtensions
-	eCreateProvisioningProfileResponse_Name                               smithy.SchemaExtensions
-	eCreateProvisioningProfileResponse_ProvisioningType                   smithy.SchemaExtensions
-	eCreateProvisioningProfileResponse_Id                                 smithy.SchemaExtensions
-	eCreateProvisioningProfileResponse_Status                             smithy.SchemaExtensions
-	eCreateProvisioningProfileResponse_ClaimCertificate                   smithy.SchemaExtensions
-	eCreateProvisioningProfileResponse_ClaimCertificatePrivateKey         smithy.SchemaExtensions
-	eDeleteAccountAssociationRequest                                      smithy.SchemaExtensions
-	eDeleteAccountAssociationRequest_AccountAssociationId                 smithy.SchemaExtensions
-	eDeleteCloudConnectorRequest                                          smithy.SchemaExtensions
-	eDeleteCloudConnectorRequest_Identifier                               smithy.SchemaExtensions
-	eDeleteConnectorDestinationRequest                                    smithy.SchemaExtensions
-	eDeleteConnectorDestinationRequest_Identifier                         smithy.SchemaExtensions
-	eDeleteCredentialLockerRequest                                        smithy.SchemaExtensions
-	eDeleteCredentialLockerRequest_Identifier                             smithy.SchemaExtensions
-	eDeleteDestinationRequest                                             smithy.SchemaExtensions
-	eDeleteDestinationRequest_Name                                        smithy.SchemaExtensions
-	eDeleteEventLogConfigurationRequest                                   smithy.SchemaExtensions
-	eDeleteEventLogConfigurationRequest_Id                                smithy.SchemaExtensions
-	eDeleteManagedThingRequest                                            smithy.SchemaExtensions
-	eDeleteManagedThingRequest_Identifier                                 smithy.SchemaExtensions
-	eDeleteManagedThingRequest_Force                                      smithy.SchemaExtensions
-	eDeleteNotificationConfigurationRequest                               smithy.SchemaExtensions
-	eDeleteNotificationConfigurationRequest_EventType                     smithy.SchemaExtensions
-	eDeleteOtaTaskConfigurationRequest                                    smithy.SchemaExtensions
-	eDeleteOtaTaskConfigurationRequest_Identifier                         smithy.SchemaExtensions
-	eDeleteOtaTaskRequest                                                 smithy.SchemaExtensions
-	eDeleteOtaTaskRequest_Identifier                                      smithy.SchemaExtensions
-	eDeleteProvisioningProfileRequest                                     smithy.SchemaExtensions
-	eDeleteProvisioningProfileRequest_Identifier                          smithy.SchemaExtensions
-	eDeregisterAccountAssociationRequest                                  smithy.SchemaExtensions
-	eDeregisterAccountAssociationRequest_ManagedThingId                   smithy.SchemaExtensions
-	eDeregisterAccountAssociationRequest_AccountAssociationId             smithy.SchemaExtensions
-	eGetAccountAssociationRequest                                         smithy.SchemaExtensions
-	eGetAccountAssociationRequest_AccountAssociationId                    smithy.SchemaExtensions
-	eGetAccountAssociationResponse                                        smithy.SchemaExtensions
-	eGetAccountAssociationResponse_AccountAssociationId                   smithy.SchemaExtensions
-	eGetAccountAssociationResponse_AssociationState                       smithy.SchemaExtensions
-	eGetAccountAssociationResponse_ErrorMessage                           smithy.SchemaExtensions
-	eGetAccountAssociationResponse_ConnectorDestinationId                 smithy.SchemaExtensions
-	eGetAccountAssociationResponse_Name                                   smithy.SchemaExtensions
-	eGetAccountAssociationResponse_Description                            smithy.SchemaExtensions
-	eGetAccountAssociationResponse_Arn                                    smithy.SchemaExtensions
-	eGetAccountAssociationResponse_OAuthAuthorizationUrl                  smithy.SchemaExtensions
-	eGetAccountAssociationResponse_Tags                                   smithy.SchemaExtensions
-	eGetAccountAssociationResponse_GeneralAuthorization                   smithy.SchemaExtensions
-	eGetCloudConnectorRequest                                             smithy.SchemaExtensions
-	eGetCloudConnectorRequest_Identifier                                  smithy.SchemaExtensions
-	eGetCloudConnectorResponse                                            smithy.SchemaExtensions
-	eGetCloudConnectorResponse_Name                                       smithy.SchemaExtensions
-	eGetCloudConnectorResponse_EndpointConfig                             smithy.SchemaExtensions
-	eGetCloudConnectorResponse_Description                                smithy.SchemaExtensions
-	eGetCloudConnectorResponse_EndpointType                               smithy.SchemaExtensions
-	eGetCloudConnectorResponse_Id                                         smithy.SchemaExtensions
-	eGetCloudConnectorResponse_Type                                       smithy.SchemaExtensions
-	eGetConnectorDestinationRequest                                       smithy.SchemaExtensions
-	eGetConnectorDestinationRequest_Identifier                            smithy.SchemaExtensions
-	eGetConnectorDestinationResponse                                      smithy.SchemaExtensions
-	eGetConnectorDestinationResponse_Name                                 smithy.SchemaExtensions
-	eGetConnectorDestinationResponse_Description                          smithy.SchemaExtensions
-	eGetConnectorDestinationResponse_CloudConnectorId                     smithy.SchemaExtensions
-	eGetConnectorDestinationResponse_Id                                   smithy.SchemaExtensions
-	eGetConnectorDestinationResponse_AuthType                             smithy.SchemaExtensions
-	eGetConnectorDestinationResponse_AuthConfig                           smithy.SchemaExtensions
-	eGetConnectorDestinationResponse_SecretsManager                       smithy.SchemaExtensions
-	eGetConnectorDestinationResponse_OAuthCompleteRedirectUrl             smithy.SchemaExtensions
-	eGetCredentialLockerRequest                                           smithy.SchemaExtensions
-	eGetCredentialLockerRequest_Identifier                                smithy.SchemaExtensions
-	eGetCredentialLockerResponse                                          smithy.SchemaExtensions
-	eGetCredentialLockerResponse_Id                                       smithy.SchemaExtensions
-	eGetCredentialLockerResponse_Arn                                      smithy.SchemaExtensions
-	eGetCredentialLockerResponse_Name                                     smithy.SchemaExtensions
-	eGetCredentialLockerResponse_CreatedAt                                smithy.SchemaExtensions
-	eGetCredentialLockerResponse_Tags                                     smithy.SchemaExtensions
-	eGetCustomEndpointRequest                                             smithy.SchemaExtensions
-	eGetCustomEndpointResponse                                            smithy.SchemaExtensions
-	eGetCustomEndpointResponse_EndpointAddress                            smithy.SchemaExtensions
-	eGetDefaultEncryptionConfigurationRequest                             smithy.SchemaExtensions
-	eGetDefaultEncryptionConfigurationResponse                            smithy.SchemaExtensions
-	eGetDefaultEncryptionConfigurationResponse_configurationStatus        smithy.SchemaExtensions
-	eGetDefaultEncryptionConfigurationResponse_encryptionType             smithy.SchemaExtensions
-	eGetDefaultEncryptionConfigurationResponse_kmsKeyArn                  smithy.SchemaExtensions
-	eGetDestinationRequest                                                smithy.SchemaExtensions
-	eGetDestinationRequest_Name                                           smithy.SchemaExtensions
-	eGetDestinationResponse                                               smithy.SchemaExtensions
-	eGetDestinationResponse_Description                                   smithy.SchemaExtensions
-	eGetDestinationResponse_DeliveryDestinationArn                        smithy.SchemaExtensions
-	eGetDestinationResponse_DeliveryDestinationType                       smithy.SchemaExtensions
-	eGetDestinationResponse_Name                                          smithy.SchemaExtensions
-	eGetDestinationResponse_RoleArn                                       smithy.SchemaExtensions
-	eGetDestinationResponse_CreatedAt                                     smithy.SchemaExtensions
-	eGetDestinationResponse_UpdatedAt                                     smithy.SchemaExtensions
-	eGetDestinationResponse_Tags                                          smithy.SchemaExtensions
-	eGetDeviceDiscoveryRequest                                            smithy.SchemaExtensions
-	eGetDeviceDiscoveryRequest_Identifier                                 smithy.SchemaExtensions
-	eGetDeviceDiscoveryResponse                                           smithy.SchemaExtensions
-	eGetDeviceDiscoveryResponse_Id                                        smithy.SchemaExtensions
-	eGetDeviceDiscoveryResponse_Arn                                       smithy.SchemaExtensions
-	eGetDeviceDiscoveryResponse_DiscoveryType                             smithy.SchemaExtensions
-	eGetDeviceDiscoveryResponse_Status                                    smithy.SchemaExtensions
-	eGetDeviceDiscoveryResponse_StartedAt                                 smithy.SchemaExtensions
-	eGetDeviceDiscoveryResponse_ControllerId                              smithy.SchemaExtensions
-	eGetDeviceDiscoveryResponse_ConnectorAssociationId                    smithy.SchemaExtensions
-	eGetDeviceDiscoveryResponse_AccountAssociationId                      smithy.SchemaExtensions
-	eGetDeviceDiscoveryResponse_FinishedAt                                smithy.SchemaExtensions
-	eGetDeviceDiscoveryResponse_Tags                                      smithy.SchemaExtensions
-	eGetEventLogConfigurationRequest                                      smithy.SchemaExtensions
-	eGetEventLogConfigurationRequest_Id                                   smithy.SchemaExtensions
-	eGetEventLogConfigurationResponse                                     smithy.SchemaExtensions
-	eGetEventLogConfigurationResponse_Id                                  smithy.SchemaExtensions
-	eGetEventLogConfigurationResponse_ResourceType                        smithy.SchemaExtensions
-	eGetEventLogConfigurationResponse_ResourceId                          smithy.SchemaExtensions
-	eGetEventLogConfigurationResponse_EventLogLevel                       smithy.SchemaExtensions
-	eGetHubConfigurationRequest                                           smithy.SchemaExtensions
-	eGetHubConfigurationResponse                                          smithy.SchemaExtensions
-	eGetHubConfigurationResponse_HubTokenTimerExpirySettingInSeconds      smithy.SchemaExtensions
-	eGetHubConfigurationResponse_UpdatedAt                                smithy.SchemaExtensions
-	eGetManagedThingCapabilitiesRequest                                   smithy.SchemaExtensions
-	eGetManagedThingCapabilitiesRequest_Identifier                        smithy.SchemaExtensions
-	eGetManagedThingCapabilitiesResponse                                  smithy.SchemaExtensions
-	eGetManagedThingCapabilitiesResponse_ManagedThingId                   smithy.SchemaExtensions
-	eGetManagedThingCapabilitiesResponse_Capabilities                     smithy.SchemaExtensions
-	eGetManagedThingCapabilitiesResponse_CapabilityReport                 smithy.SchemaExtensions
-	eGetManagedThingCertificateRequest                                    smithy.SchemaExtensions
-	eGetManagedThingCertificateRequest_Identifier                         smithy.SchemaExtensions
-	eGetManagedThingCertificateResponse                                   smithy.SchemaExtensions
-	eGetManagedThingCertificateResponse_ManagedThingId                    smithy.SchemaExtensions
-	eGetManagedThingCertificateResponse_CertificatePem                    smithy.SchemaExtensions
-	eGetManagedThingConnectivityDataRequest                               smithy.SchemaExtensions
-	eGetManagedThingConnectivityDataRequest_Identifier                    smithy.SchemaExtensions
-	eGetManagedThingConnectivityDataResponse                              smithy.SchemaExtensions
-	eGetManagedThingConnectivityDataResponse_ManagedThingId               smithy.SchemaExtensions
-	eGetManagedThingConnectivityDataResponse_Connected                    smithy.SchemaExtensions
-	eGetManagedThingConnectivityDataResponse_Timestamp                    smithy.SchemaExtensions
-	eGetManagedThingConnectivityDataResponse_DisconnectReason             smithy.SchemaExtensions
-	eGetManagedThingRequest                                               smithy.SchemaExtensions
-	eGetManagedThingRequest_Identifier                                    smithy.SchemaExtensions
-	eGetManagedThingMetaDataRequest                                       smithy.SchemaExtensions
-	eGetManagedThingMetaDataRequest_Identifier                            smithy.SchemaExtensions
-	eGetManagedThingMetaDataResponse                                      smithy.SchemaExtensions
-	eGetManagedThingMetaDataResponse_ManagedThingId                       smithy.SchemaExtensions
-	eGetManagedThingMetaDataResponse_MetaData                             smithy.SchemaExtensions
-	eGetManagedThingResponse                                              smithy.SchemaExtensions
-	eGetManagedThingResponse_Id                                           smithy.SchemaExtensions
-	eGetManagedThingResponse_Arn                                          smithy.SchemaExtensions
-	eGetManagedThingResponse_Owner                                        smithy.SchemaExtensions
-	eGetManagedThingResponse_CredentialLockerId                           smithy.SchemaExtensions
-	eGetManagedThingResponse_AdvertisedProductId                          smithy.SchemaExtensions
-	eGetManagedThingResponse_Role                                         smithy.SchemaExtensions
-	eGetManagedThingResponse_ProvisioningStatus                           smithy.SchemaExtensions
-	eGetManagedThingResponse_Name                                         smithy.SchemaExtensions
-	eGetManagedThingResponse_Model                                        smithy.SchemaExtensions
-	eGetManagedThingResponse_Brand                                        smithy.SchemaExtensions
-	eGetManagedThingResponse_SerialNumber                                 smithy.SchemaExtensions
-	eGetManagedThingResponse_UniversalProductCode                         smithy.SchemaExtensions
-	eGetManagedThingResponse_InternationalArticleNumber                   smithy.SchemaExtensions
-	eGetManagedThingResponse_ConnectorPolicyId                            smithy.SchemaExtensions
-	eGetManagedThingResponse_ConnectorDestinationId                       smithy.SchemaExtensions
-	eGetManagedThingResponse_ConnectorDeviceId                            smithy.SchemaExtensions
-	eGetManagedThingResponse_DeviceSpecificKey                            smithy.SchemaExtensions
-	eGetManagedThingResponse_MacAddress                                   smithy.SchemaExtensions
-	eGetManagedThingResponse_ParentControllerId                           smithy.SchemaExtensions
-	eGetManagedThingResponse_Classification                               smithy.SchemaExtensions
-	eGetManagedThingResponse_CreatedAt                                    smithy.SchemaExtensions
-	eGetManagedThingResponse_UpdatedAt                                    smithy.SchemaExtensions
-	eGetManagedThingResponse_ActivatedAt                                  smithy.SchemaExtensions
-	eGetManagedThingResponse_HubNetworkMode                               smithy.SchemaExtensions
-	eGetManagedThingResponse_MetaData                                     smithy.SchemaExtensions
-	eGetManagedThingResponse_Tags                                         smithy.SchemaExtensions
-	eGetManagedThingResponse_WiFiSimpleSetupConfiguration                 smithy.SchemaExtensions
-	eGetManagedThingStateRequest                                          smithy.SchemaExtensions
-	eGetManagedThingStateRequest_ManagedThingId                           smithy.SchemaExtensions
-	eGetManagedThingStateResponse                                         smithy.SchemaExtensions
-	eGetManagedThingStateResponse_Endpoints                               smithy.SchemaExtensions
-	eGetNotificationConfigurationRequest                                  smithy.SchemaExtensions
-	eGetNotificationConfigurationRequest_EventType                        smithy.SchemaExtensions
-	eGetNotificationConfigurationResponse                                 smithy.SchemaExtensions
-	eGetNotificationConfigurationResponse_EventType                       smithy.SchemaExtensions
-	eGetNotificationConfigurationResponse_DestinationName                 smithy.SchemaExtensions
-	eGetNotificationConfigurationResponse_CreatedAt                       smithy.SchemaExtensions
-	eGetNotificationConfigurationResponse_UpdatedAt                       smithy.SchemaExtensions
-	eGetNotificationConfigurationResponse_Tags                            smithy.SchemaExtensions
-	eGetOtaTaskConfigurationRequest                                       smithy.SchemaExtensions
-	eGetOtaTaskConfigurationRequest_Identifier                            smithy.SchemaExtensions
-	eGetOtaTaskConfigurationResponse                                      smithy.SchemaExtensions
-	eGetOtaTaskConfigurationResponse_TaskConfigurationId                  smithy.SchemaExtensions
-	eGetOtaTaskConfigurationResponse_Name                                 smithy.SchemaExtensions
-	eGetOtaTaskConfigurationResponse_PushConfig                           smithy.SchemaExtensions
-	eGetOtaTaskConfigurationResponse_Description                          smithy.SchemaExtensions
-	eGetOtaTaskConfigurationResponse_CreatedAt                            smithy.SchemaExtensions
-	eGetOtaTaskRequest                                                    smithy.SchemaExtensions
-	eGetOtaTaskRequest_Identifier                                         smithy.SchemaExtensions
-	eGetOtaTaskResponse                                                   smithy.SchemaExtensions
-	eGetOtaTaskResponse_TaskId                                            smithy.SchemaExtensions
-	eGetOtaTaskResponse_TaskArn                                           smithy.SchemaExtensions
-	eGetOtaTaskResponse_Description                                       smithy.SchemaExtensions
-	eGetOtaTaskResponse_S3Url                                             smithy.SchemaExtensions
-	eGetOtaTaskResponse_Protocol                                          smithy.SchemaExtensions
-	eGetOtaTaskResponse_OtaType                                           smithy.SchemaExtensions
-	eGetOtaTaskResponse_OtaTargetQueryString                              smithy.SchemaExtensions
-	eGetOtaTaskResponse_OtaMechanism                                      smithy.SchemaExtensions
-	eGetOtaTaskResponse_Target                                            smithy.SchemaExtensions
-	eGetOtaTaskResponse_CreatedAt                                         smithy.SchemaExtensions
-	eGetOtaTaskResponse_LastUpdatedAt                                     smithy.SchemaExtensions
-	eGetOtaTaskResponse_TaskConfigurationId                               smithy.SchemaExtensions
-	eGetOtaTaskResponse_TaskProcessingDetails                             smithy.SchemaExtensions
-	eGetOtaTaskResponse_OtaSchedulingConfig                               smithy.SchemaExtensions
-	eGetOtaTaskResponse_OtaTaskExecutionRetryConfig                       smithy.SchemaExtensions
-	eGetOtaTaskResponse_Status                                            smithy.SchemaExtensions
-	eGetOtaTaskResponse_Tags                                              smithy.SchemaExtensions
-	eGetProvisioningProfileRequest                                        smithy.SchemaExtensions
-	eGetProvisioningProfileRequest_Identifier                             smithy.SchemaExtensions
-	eGetProvisioningProfileResponse                                       smithy.SchemaExtensions
-	eGetProvisioningProfileResponse_Arn                                   smithy.SchemaExtensions
-	eGetProvisioningProfileResponse_Name                                  smithy.SchemaExtensions
-	eGetProvisioningProfileResponse_ProvisioningType                      smithy.SchemaExtensions
-	eGetProvisioningProfileResponse_Id                                    smithy.SchemaExtensions
-	eGetProvisioningProfileResponse_Status                                smithy.SchemaExtensions
-	eGetProvisioningProfileResponse_ClaimCertificate                      smithy.SchemaExtensions
-	eGetProvisioningProfileResponse_Tags                                  smithy.SchemaExtensions
-	eGetRuntimeLogConfigurationRequest                                    smithy.SchemaExtensions
-	eGetRuntimeLogConfigurationRequest_ManagedThingId                     smithy.SchemaExtensions
-	eGetRuntimeLogConfigurationResponse                                   smithy.SchemaExtensions
-	eGetRuntimeLogConfigurationResponse_ManagedThingId                    smithy.SchemaExtensions
-	eGetRuntimeLogConfigurationResponse_RuntimeLogConfigurations          smithy.SchemaExtensions
-	eGetSchemaVersionRequest                                              smithy.SchemaExtensions
-	eGetSchemaVersionRequest_Type                                         smithy.SchemaExtensions
-	eGetSchemaVersionRequest_SchemaVersionedId                            smithy.SchemaExtensions
-	eGetSchemaVersionRequest_Format                                       smithy.SchemaExtensions
-	eGetSchemaVersionResponse                                             smithy.SchemaExtensions
-	eGetSchemaVersionResponse_SchemaId                                    smithy.SchemaExtensions
-	eGetSchemaVersionResponse_Type                                        smithy.SchemaExtensions
-	eGetSchemaVersionResponse_Description                                 smithy.SchemaExtensions
-	eGetSchemaVersionResponse_Namespace                                   smithy.SchemaExtensions
-	eGetSchemaVersionResponse_SemanticVersion                             smithy.SchemaExtensions
-	eGetSchemaVersionResponse_Visibility                                  smithy.SchemaExtensions
-	eGetSchemaVersionResponse_Schema                                      smithy.SchemaExtensions
-	eListAccountAssociationsRequest                                       smithy.SchemaExtensions
-	eListAccountAssociationsRequest_ConnectorDestinationId                smithy.SchemaExtensions
-	eListAccountAssociationsRequest_MaxResults                            smithy.SchemaExtensions
-	eListAccountAssociationsRequest_NextToken                             smithy.SchemaExtensions
-	eListAccountAssociationsResponse                                      smithy.SchemaExtensions
-	eListAccountAssociationsResponse_Items                                smithy.SchemaExtensions
-	eListAccountAssociationsResponse_NextToken                            smithy.SchemaExtensions
-	eListCloudConnectorsRequest                                           smithy.SchemaExtensions
-	eListCloudConnectorsRequest_Type                                      smithy.SchemaExtensions
-	eListCloudConnectorsRequest_LambdaArn                                 smithy.SchemaExtensions
-	eListCloudConnectorsRequest_MaxResults                                smithy.SchemaExtensions
-	eListCloudConnectorsRequest_NextToken                                 smithy.SchemaExtensions
-	eListCloudConnectorsResponse                                          smithy.SchemaExtensions
-	eListCloudConnectorsResponse_Items                                    smithy.SchemaExtensions
-	eListCloudConnectorsResponse_NextToken                                smithy.SchemaExtensions
-	eListConnectorDestinationsRequest                                     smithy.SchemaExtensions
-	eListConnectorDestinationsRequest_CloudConnectorId                    smithy.SchemaExtensions
-	eListConnectorDestinationsRequest_NextToken                           smithy.SchemaExtensions
-	eListConnectorDestinationsRequest_MaxResults                          smithy.SchemaExtensions
-	eListConnectorDestinationsResponse                                    smithy.SchemaExtensions
-	eListConnectorDestinationsResponse_ConnectorDestinationList           smithy.SchemaExtensions
-	eListConnectorDestinationsResponse_NextToken                          smithy.SchemaExtensions
-	eListCredentialLockersRequest                                         smithy.SchemaExtensions
-	eListCredentialLockersRequest_NextToken                               smithy.SchemaExtensions
-	eListCredentialLockersRequest_MaxResults                              smithy.SchemaExtensions
-	eListCredentialLockersResponse                                        smithy.SchemaExtensions
-	eListCredentialLockersResponse_Items                                  smithy.SchemaExtensions
-	eListCredentialLockersResponse_NextToken                              smithy.SchemaExtensions
-	eListDestinationsRequest                                              smithy.SchemaExtensions
-	eListDestinationsRequest_NextToken                                    smithy.SchemaExtensions
-	eListDestinationsRequest_MaxResults                                   smithy.SchemaExtensions
-	eListDestinationsResponse                                             smithy.SchemaExtensions
-	eListDestinationsResponse_DestinationList                             smithy.SchemaExtensions
-	eListDestinationsResponse_NextToken                                   smithy.SchemaExtensions
-	eListDeviceDiscoveriesRequest                                         smithy.SchemaExtensions
-	eListDeviceDiscoveriesRequest_NextToken                               smithy.SchemaExtensions
-	eListDeviceDiscoveriesRequest_MaxResults                              smithy.SchemaExtensions
-	eListDeviceDiscoveriesRequest_TypeFilter                              smithy.SchemaExtensions
-	eListDeviceDiscoveriesRequest_StatusFilter                            smithy.SchemaExtensions
-	eListDeviceDiscoveriesResponse                                        smithy.SchemaExtensions
-	eListDeviceDiscoveriesResponse_Items                                  smithy.SchemaExtensions
-	eListDeviceDiscoveriesResponse_NextToken                              smithy.SchemaExtensions
-	eListDiscoveredDevicesRequest                                         smithy.SchemaExtensions
-	eListDiscoveredDevicesRequest_Identifier                              smithy.SchemaExtensions
-	eListDiscoveredDevicesRequest_NextToken                               smithy.SchemaExtensions
-	eListDiscoveredDevicesRequest_MaxResults                              smithy.SchemaExtensions
-	eListDiscoveredDevicesResponse                                        smithy.SchemaExtensions
-	eListDiscoveredDevicesResponse_Items                                  smithy.SchemaExtensions
-	eListDiscoveredDevicesResponse_NextToken                              smithy.SchemaExtensions
-	eListEventLogConfigurationsRequest                                    smithy.SchemaExtensions
-	eListEventLogConfigurationsRequest_NextToken                          smithy.SchemaExtensions
-	eListEventLogConfigurationsRequest_MaxResults                         smithy.SchemaExtensions
-	eListEventLogConfigurationsResponse                                   smithy.SchemaExtensions
-	eListEventLogConfigurationsResponse_EventLogConfigurationList         smithy.SchemaExtensions
-	eListEventLogConfigurationsResponse_NextToken                         smithy.SchemaExtensions
-	eListManagedThingAccountAssociationsRequest                           smithy.SchemaExtensions
-	eListManagedThingAccountAssociationsRequest_ManagedThingId            smithy.SchemaExtensions
-	eListManagedThingAccountAssociationsRequest_AccountAssociationId      smithy.SchemaExtensions
-	eListManagedThingAccountAssociationsRequest_MaxResults                smithy.SchemaExtensions
-	eListManagedThingAccountAssociationsRequest_NextToken                 smithy.SchemaExtensions
-	eListManagedThingAccountAssociationsResponse                          smithy.SchemaExtensions
-	eListManagedThingAccountAssociationsResponse_Items                    smithy.SchemaExtensions
-	eListManagedThingAccountAssociationsResponse_NextToken                smithy.SchemaExtensions
-	eListManagedThingSchemasRequest                                       smithy.SchemaExtensions
-	eListManagedThingSchemasRequest_Identifier                            smithy.SchemaExtensions
-	eListManagedThingSchemasRequest_EndpointIdFilter                      smithy.SchemaExtensions
-	eListManagedThingSchemasRequest_CapabilityIdFilter                    smithy.SchemaExtensions
-	eListManagedThingSchemasRequest_NextToken                             smithy.SchemaExtensions
-	eListManagedThingSchemasRequest_MaxResults                            smithy.SchemaExtensions
-	eListManagedThingSchemasResponse                                      smithy.SchemaExtensions
-	eListManagedThingSchemasResponse_Items                                smithy.SchemaExtensions
-	eListManagedThingSchemasResponse_NextToken                            smithy.SchemaExtensions
-	eListManagedThingsRequest                                             smithy.SchemaExtensions
-	eListManagedThingsRequest_OwnerFilter                                 smithy.SchemaExtensions
-	eListManagedThingsRequest_CredentialLockerFilter                      smithy.SchemaExtensions
-	eListManagedThingsRequest_RoleFilter                                  smithy.SchemaExtensions
-	eListManagedThingsRequest_ParentControllerIdentifierFilter            smithy.SchemaExtensions
-	eListManagedThingsRequest_ConnectorPolicyIdFilter                     smithy.SchemaExtensions
-	eListManagedThingsRequest_ConnectorDestinationIdFilter                smithy.SchemaExtensions
-	eListManagedThingsRequest_ConnectorDeviceIdFilter                     smithy.SchemaExtensions
-	eListManagedThingsRequest_SerialNumberFilter                          smithy.SchemaExtensions
-	eListManagedThingsRequest_ProvisioningStatusFilter                    smithy.SchemaExtensions
-	eListManagedThingsRequest_NextToken                                   smithy.SchemaExtensions
-	eListManagedThingsRequest_MaxResults                                  smithy.SchemaExtensions
-	eListManagedThingsResponse                                            smithy.SchemaExtensions
-	eListManagedThingsResponse_Items                                      smithy.SchemaExtensions
-	eListManagedThingsResponse_NextToken                                  smithy.SchemaExtensions
-	eListNotificationConfigurationsRequest                                smithy.SchemaExtensions
-	eListNotificationConfigurationsRequest_MaxResults                     smithy.SchemaExtensions
-	eListNotificationConfigurationsRequest_NextToken                      smithy.SchemaExtensions
-	eListNotificationConfigurationsResponse                               smithy.SchemaExtensions
-	eListNotificationConfigurationsResponse_NotificationConfigurationList smithy.SchemaExtensions
-	eListNotificationConfigurationsResponse_NextToken                     smithy.SchemaExtensions
-	eListOtaTaskConfigurationsRequest                                     smithy.SchemaExtensions
-	eListOtaTaskConfigurationsRequest_NextToken                           smithy.SchemaExtensions
-	eListOtaTaskConfigurationsRequest_MaxResults                          smithy.SchemaExtensions
-	eListOtaTaskConfigurationsResponse                                    smithy.SchemaExtensions
-	eListOtaTaskConfigurationsResponse_Items                              smithy.SchemaExtensions
-	eListOtaTaskConfigurationsResponse_NextToken                          smithy.SchemaExtensions
-	eListOtaTaskExecutionsRequest                                         smithy.SchemaExtensions
-	eListOtaTaskExecutionsRequest_Identifier                              smithy.SchemaExtensions
-	eListOtaTaskExecutionsRequest_NextToken                               smithy.SchemaExtensions
-	eListOtaTaskExecutionsRequest_MaxResults                              smithy.SchemaExtensions
-	eListOtaTaskExecutionsResponse                                        smithy.SchemaExtensions
-	eListOtaTaskExecutionsResponse_ExecutionSummaries                     smithy.SchemaExtensions
-	eListOtaTaskExecutionsResponse_NextToken                              smithy.SchemaExtensions
-	eListOtaTasksRequest                                                  smithy.SchemaExtensions
-	eListOtaTasksRequest_NextToken                                        smithy.SchemaExtensions
-	eListOtaTasksRequest_MaxResults                                       smithy.SchemaExtensions
-	eListOtaTasksResponse                                                 smithy.SchemaExtensions
-	eListOtaTasksResponse_Tasks                                           smithy.SchemaExtensions
-	eListOtaTasksResponse_NextToken                                       smithy.SchemaExtensions
-	eListProvisioningProfilesRequest                                      smithy.SchemaExtensions
-	eListProvisioningProfilesRequest_NextToken                            smithy.SchemaExtensions
-	eListProvisioningProfilesRequest_MaxResults                           smithy.SchemaExtensions
-	eListProvisioningProfilesResponse                                     smithy.SchemaExtensions
-	eListProvisioningProfilesResponse_Items                               smithy.SchemaExtensions
-	eListProvisioningProfilesResponse_NextToken                           smithy.SchemaExtensions
-	eListSchemaVersionsRequest                                            smithy.SchemaExtensions
-	eListSchemaVersionsRequest_Type                                       smithy.SchemaExtensions
-	eListSchemaVersionsRequest_MaxResults                                 smithy.SchemaExtensions
-	eListSchemaVersionsRequest_NextToken                                  smithy.SchemaExtensions
-	eListSchemaVersionsRequest_SchemaId                                   smithy.SchemaExtensions
-	eListSchemaVersionsRequest_Namespace                                  smithy.SchemaExtensions
-	eListSchemaVersionsRequest_Visibility                                 smithy.SchemaExtensions
-	eListSchemaVersionsRequest_SemanticVersion                            smithy.SchemaExtensions
-	eListSchemaVersionsResponse                                           smithy.SchemaExtensions
-	eListSchemaVersionsResponse_Items                                     smithy.SchemaExtensions
-	eListSchemaVersionsResponse_NextToken                                 smithy.SchemaExtensions
-	eListTagsForResourceRequest                                           smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                               smithy.SchemaExtensions
-	eListTagsForResourceResponse                                          smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                     smithy.SchemaExtensions
-	ePutDefaultEncryptionConfigurationRequest                             smithy.SchemaExtensions
-	ePutDefaultEncryptionConfigurationRequest_encryptionType              smithy.SchemaExtensions
-	ePutDefaultEncryptionConfigurationRequest_kmsKeyArn                   smithy.SchemaExtensions
-	ePutDefaultEncryptionConfigurationResponse                            smithy.SchemaExtensions
-	ePutDefaultEncryptionConfigurationResponse_configurationStatus        smithy.SchemaExtensions
-	ePutDefaultEncryptionConfigurationResponse_encryptionType             smithy.SchemaExtensions
-	ePutDefaultEncryptionConfigurationResponse_kmsKeyArn                  smithy.SchemaExtensions
-	ePutHubConfigurationRequest                                           smithy.SchemaExtensions
-	ePutHubConfigurationRequest_HubTokenTimerExpirySettingInSeconds       smithy.SchemaExtensions
-	ePutHubConfigurationResponse                                          smithy.SchemaExtensions
-	ePutHubConfigurationResponse_HubTokenTimerExpirySettingInSeconds      smithy.SchemaExtensions
-	ePutRuntimeLogConfigurationRequest                                    smithy.SchemaExtensions
-	ePutRuntimeLogConfigurationRequest_ManagedThingId                     smithy.SchemaExtensions
-	ePutRuntimeLogConfigurationRequest_RuntimeLogConfigurations           smithy.SchemaExtensions
-	eRegisterAccountAssociationRequest                                    smithy.SchemaExtensions
-	eRegisterAccountAssociationRequest_ManagedThingId                     smithy.SchemaExtensions
-	eRegisterAccountAssociationRequest_AccountAssociationId               smithy.SchemaExtensions
-	eRegisterAccountAssociationRequest_DeviceDiscoveryId                  smithy.SchemaExtensions
-	eRegisterAccountAssociationResponse                                   smithy.SchemaExtensions
-	eRegisterAccountAssociationResponse_AccountAssociationId              smithy.SchemaExtensions
-	eRegisterAccountAssociationResponse_DeviceDiscoveryId                 smithy.SchemaExtensions
-	eRegisterAccountAssociationResponse_ManagedThingId                    smithy.SchemaExtensions
-	eRegisterCustomEndpointRequest                                        smithy.SchemaExtensions
-	eRegisterCustomEndpointResponse                                       smithy.SchemaExtensions
-	eRegisterCustomEndpointResponse_EndpointAddress                       smithy.SchemaExtensions
-	eResetRuntimeLogConfigurationRequest                                  smithy.SchemaExtensions
-	eResetRuntimeLogConfigurationRequest_ManagedThingId                   smithy.SchemaExtensions
-	eSendConnectorEventRequest                                            smithy.SchemaExtensions
-	eSendConnectorEventRequest_ConnectorId                                smithy.SchemaExtensions
-	eSendConnectorEventRequest_UserId                                     smithy.SchemaExtensions
-	eSendConnectorEventRequest_Operation                                  smithy.SchemaExtensions
-	eSendConnectorEventRequest_OperationVersion                           smithy.SchemaExtensions
-	eSendConnectorEventRequest_StatusCode                                 smithy.SchemaExtensions
-	eSendConnectorEventRequest_Message                                    smithy.SchemaExtensions
-	eSendConnectorEventRequest_DeviceDiscoveryId                          smithy.SchemaExtensions
-	eSendConnectorEventRequest_ConnectorDeviceId                          smithy.SchemaExtensions
-	eSendConnectorEventRequest_TraceId                                    smithy.SchemaExtensions
-	eSendConnectorEventRequest_Devices                                    smithy.SchemaExtensions
-	eSendConnectorEventRequest_MatterEndpoint                             smithy.SchemaExtensions
-	eSendConnectorEventResponse                                           smithy.SchemaExtensions
-	eSendConnectorEventResponse_ConnectorId                               smithy.SchemaExtensions
-	eSendManagedThingCommandRequest                                       smithy.SchemaExtensions
-	eSendManagedThingCommandRequest_ManagedThingId                        smithy.SchemaExtensions
-	eSendManagedThingCommandRequest_Endpoints                             smithy.SchemaExtensions
-	eSendManagedThingCommandRequest_ConnectorAssociationId                smithy.SchemaExtensions
-	eSendManagedThingCommandRequest_AccountAssociationId                  smithy.SchemaExtensions
-	eSendManagedThingCommandResponse                                      smithy.SchemaExtensions
-	eSendManagedThingCommandResponse_TraceId                              smithy.SchemaExtensions
-	eStartAccountAssociationRefreshRequest                                smithy.SchemaExtensions
-	eStartAccountAssociationRefreshRequest_AccountAssociationId           smithy.SchemaExtensions
-	eStartAccountAssociationRefreshResponse                               smithy.SchemaExtensions
-	eStartAccountAssociationRefreshResponse_OAuthAuthorizationUrl         smithy.SchemaExtensions
-	eStartDeviceDiscoveryRequest                                          smithy.SchemaExtensions
-	eStartDeviceDiscoveryRequest_DiscoveryType                            smithy.SchemaExtensions
-	eStartDeviceDiscoveryRequest_CustomProtocolDetail                     smithy.SchemaExtensions
-	eStartDeviceDiscoveryRequest_ControllerIdentifier                     smithy.SchemaExtensions
-	eStartDeviceDiscoveryRequest_ConnectorAssociationIdentifier           smithy.SchemaExtensions
-	eStartDeviceDiscoveryRequest_AccountAssociationId                     smithy.SchemaExtensions
-	eStartDeviceDiscoveryRequest_AuthenticationMaterial                   smithy.SchemaExtensions
-	eStartDeviceDiscoveryRequest_AuthenticationMaterialType               smithy.SchemaExtensions
-	eStartDeviceDiscoveryRequest_ClientToken                              smithy.SchemaExtensions
-	eStartDeviceDiscoveryRequest_Tags                                     smithy.SchemaExtensions
-	eStartDeviceDiscoveryRequest_ConnectorDeviceIdList                    smithy.SchemaExtensions
-	eStartDeviceDiscoveryRequest_Protocol                                 smithy.SchemaExtensions
-	eStartDeviceDiscoveryRequest_EndDeviceIdentifier                      smithy.SchemaExtensions
-	eStartDeviceDiscoveryResponse                                         smithy.SchemaExtensions
-	eStartDeviceDiscoveryResponse_Id                                      smithy.SchemaExtensions
-	eStartDeviceDiscoveryResponse_StartedAt                               smithy.SchemaExtensions
-	eTagResourceRequest                                                   smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                       smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                              smithy.SchemaExtensions
-	eTagResourceResponse                                                  smithy.SchemaExtensions
-	eUntagResourceRequest                                                 smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                                     smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                         smithy.SchemaExtensions
-	eUntagResourceResponse                                                smithy.SchemaExtensions
-	eUpdateAccountAssociationRequest                                      smithy.SchemaExtensions
-	eUpdateAccountAssociationRequest_AccountAssociationId                 smithy.SchemaExtensions
-	eUpdateAccountAssociationRequest_Name                                 smithy.SchemaExtensions
-	eUpdateAccountAssociationRequest_Description                          smithy.SchemaExtensions
-	eUpdateCloudConnectorRequest                                          smithy.SchemaExtensions
-	eUpdateCloudConnectorRequest_Identifier                               smithy.SchemaExtensions
-	eUpdateCloudConnectorRequest_Name                                     smithy.SchemaExtensions
-	eUpdateCloudConnectorRequest_Description                              smithy.SchemaExtensions
-	eUpdateConnectorDestinationRequest                                    smithy.SchemaExtensions
-	eUpdateConnectorDestinationRequest_Identifier                         smithy.SchemaExtensions
-	eUpdateConnectorDestinationRequest_Description                        smithy.SchemaExtensions
-	eUpdateConnectorDestinationRequest_Name                               smithy.SchemaExtensions
-	eUpdateConnectorDestinationRequest_AuthType                           smithy.SchemaExtensions
-	eUpdateConnectorDestinationRequest_AuthConfig                         smithy.SchemaExtensions
-	eUpdateConnectorDestinationRequest_SecretsManager                     smithy.SchemaExtensions
-	eUpdateDestinationRequest                                             smithy.SchemaExtensions
-	eUpdateDestinationRequest_Name                                        smithy.SchemaExtensions
-	eUpdateDestinationRequest_DeliveryDestinationArn                      smithy.SchemaExtensions
-	eUpdateDestinationRequest_DeliveryDestinationType                     smithy.SchemaExtensions
-	eUpdateDestinationRequest_RoleArn                                     smithy.SchemaExtensions
-	eUpdateDestinationRequest_Description                                 smithy.SchemaExtensions
-	eUpdateEventLogConfigurationRequest                                   smithy.SchemaExtensions
-	eUpdateEventLogConfigurationRequest_Id                                smithy.SchemaExtensions
-	eUpdateEventLogConfigurationRequest_EventLogLevel                     smithy.SchemaExtensions
-	eUpdateManagedThingRequest                                            smithy.SchemaExtensions
-	eUpdateManagedThingRequest_Identifier                                 smithy.SchemaExtensions
-	eUpdateManagedThingRequest_Owner                                      smithy.SchemaExtensions
-	eUpdateManagedThingRequest_CredentialLockerId                         smithy.SchemaExtensions
-	eUpdateManagedThingRequest_SerialNumber                               smithy.SchemaExtensions
-	eUpdateManagedThingRequest_WiFiSimpleSetupConfiguration               smithy.SchemaExtensions
-	eUpdateManagedThingRequest_Brand                                      smithy.SchemaExtensions
-	eUpdateManagedThingRequest_Model                                      smithy.SchemaExtensions
-	eUpdateManagedThingRequest_Name                                       smithy.SchemaExtensions
-	eUpdateManagedThingRequest_CapabilityReport                           smithy.SchemaExtensions
-	eUpdateManagedThingRequest_CapabilitySchemas                          smithy.SchemaExtensions
-	eUpdateManagedThingRequest_Capabilities                               smithy.SchemaExtensions
-	eUpdateManagedThingRequest_Classification                             smithy.SchemaExtensions
-	eUpdateManagedThingRequest_HubNetworkMode                             smithy.SchemaExtensions
-	eUpdateManagedThingRequest_MetaData                                   smithy.SchemaExtensions
-	eUpdateNotificationConfigurationRequest                               smithy.SchemaExtensions
-	eUpdateNotificationConfigurationRequest_EventType                     smithy.SchemaExtensions
-	eUpdateNotificationConfigurationRequest_DestinationName               smithy.SchemaExtensions
-	eUpdateOtaTaskRequest                                                 smithy.SchemaExtensions
-	eUpdateOtaTaskRequest_Identifier                                      smithy.SchemaExtensions
-	eUpdateOtaTaskRequest_Description                                     smithy.SchemaExtensions
-	eUpdateOtaTaskRequest_TaskConfigurationId                             smithy.SchemaExtensions
+const ns = "com.amazonaws.iotmanagedintegrations"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateAccountAssociation                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateAccountAssociation"}
-	iCreateCloudConnector                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateCloudConnector"}
-	iCreateConnectorDestination                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateConnectorDestination"}
-	iCreateCredentialLocker                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateCredentialLocker"}
-	iCreateDestination                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateDestination"}
-	iCreateEventLogConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateEventLogConfiguration"}
-	iCreateManagedThing                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateManagedThing"}
-	iCreateNotificationConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateNotificationConfiguration"}
-	iCreateOtaTask                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateOtaTask"}
-	iCreateOtaTaskConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateOtaTaskConfiguration"}
-	iCreateProvisioningProfile                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateProvisioningProfile"}
-	iDeleteAccountAssociation                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteAccountAssociation"}
-	iDeleteCloudConnector                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteCloudConnector"}
-	iDeleteConnectorDestination                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteConnectorDestination"}
-	iDeleteCredentialLocker                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteCredentialLocker"}
-	iDeleteDestination                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteDestination"}
-	iDeleteEventLogConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteEventLogConfiguration"}
-	iDeleteManagedThing                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteManagedThing"}
-	iDeleteNotificationConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteNotificationConfiguration"}
-	iDeleteOtaTask                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteOtaTask"}
-	iDeleteOtaTaskConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteOtaTaskConfiguration"}
-	iDeleteProvisioningProfile                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteProvisioningProfile"}
-	iDeregisterAccountAssociation                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeregisterAccountAssociation"}
-	iGetAccountAssociation                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetAccountAssociation"}
-	iGetCloudConnector                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetCloudConnector"}
-	iGetConnectorDestination                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetConnectorDestination"}
-	iGetCredentialLocker                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetCredentialLocker"}
-	iGetCustomEndpoint                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetCustomEndpoint"}
-	iGetDefaultEncryptionConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetDefaultEncryptionConfiguration"}
-	iGetDestination                                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetDestination"}
-	iGetDeviceDiscovery                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetDeviceDiscovery"}
-	iGetEventLogConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetEventLogConfiguration"}
-	iGetHubConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetHubConfiguration"}
-	iGetManagedThing                               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThing"}
-	iGetManagedThingCapabilities                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingCapabilities"}
-	iGetManagedThingCertificate                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingCertificate"}
-	iGetManagedThingConnectivityData               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingConnectivityData"}
-	iGetManagedThingMetaData                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingMetaData"}
-	iGetManagedThingState                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingState"}
-	iGetNotificationConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetNotificationConfiguration"}
-	iGetOtaTask                                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetOtaTask"}
-	iGetOtaTaskConfiguration                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetOtaTaskConfiguration"}
-	iGetProvisioningProfile                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetProvisioningProfile"}
-	iGetRuntimeLogConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetRuntimeLogConfiguration"}
-	iGetSchemaVersion                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetSchemaVersion"}
-	iListAccountAssociations                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListAccountAssociations"}
-	iListCloudConnectors                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListCloudConnectors"}
-	iListConnectorDestinations                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListConnectorDestinations"}
-	iListCredentialLockers                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListCredentialLockers"}
-	iListDestinations                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListDestinations"}
-	iListDeviceDiscoveries                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListDeviceDiscoveries"}
-	iListDiscoveredDevices                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListDiscoveredDevices"}
-	iListEventLogConfigurations                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListEventLogConfigurations"}
-	iListManagedThingAccountAssociations           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListManagedThingAccountAssociations"}
-	iListManagedThings                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListManagedThings"}
-	iListManagedThingSchemas                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListManagedThingSchemas"}
-	iListNotificationConfigurations                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListNotificationConfigurations"}
-	iListOtaTaskConfigurations                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListOtaTaskConfigurations"}
-	iListOtaTaskExecutions                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListOtaTaskExecutions"}
-	iListOtaTasks                                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListOtaTasks"}
-	iListProvisioningProfiles                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListProvisioningProfiles"}
-	iListSchemaVersions                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListSchemaVersions"}
-	iListTagsForResource                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListTagsForResource"}
-	iPutDefaultEncryptionConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "PutDefaultEncryptionConfiguration"}
-	iPutHubConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "PutHubConfiguration"}
-	iPutRuntimeLogConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "PutRuntimeLogConfiguration"}
-	iRegisterAccountAssociation                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "RegisterAccountAssociation"}
-	iRegisterCustomEndpoint                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "RegisterCustomEndpoint"}
-	iResetRuntimeLogConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ResetRuntimeLogConfiguration"}
-	iSendConnectorEvent                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SendConnectorEvent"}
-	iSendManagedThingCommand                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SendManagedThingCommand"}
-	iStartAccountAssociationRefresh                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "StartAccountAssociationRefresh"}
-	iStartDeviceDiscovery                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "StartDeviceDiscovery"}
-	iTagResource                                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "TagResource"}
-	iUntagResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UntagResource"}
-	iUpdateAccountAssociation                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateAccountAssociation"}
-	iUpdateCloudConnector                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateCloudConnector"}
-	iUpdateConnectorDestination                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateConnectorDestination"}
-	iUpdateDestination                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateDestination"}
-	iUpdateEventLogConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateEventLogConfiguration"}
-	iUpdateManagedThing                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateManagedThing"}
-	iUpdateNotificationConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateNotificationConfiguration"}
-	iUpdateOtaTask                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateOtaTask"}
-	i_IotManagedIntegrations                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "IotManagedIntegrations"}
-	iAbortConfigCriteria                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AbortConfigCriteria"}
-	i_AbortConfigCriteriaList                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AbortConfigCriteriaList"}
-	iAbortCriteriaAction                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AbortCriteriaAction"}
-	iAbortCriteriaFailureType                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AbortCriteriaFailureType"}
-	iAccessDeniedException                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AccessDeniedException"}
-	i_AccountAssociationArn                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AccountAssociationArn"}
-	i_AccountAssociationDescription                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AccountAssociationDescription"}
-	i_AccountAssociationErrorMessage               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AccountAssociationErrorMessage"}
-	i_AccountAssociationId                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AccountAssociationId"}
-	iAccountAssociationItem                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AccountAssociationItem"}
-	i_AccountAssociationListDefinition             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AccountAssociationListDefinition"}
-	i_AccountAssociationName                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AccountAssociationName"}
-	i_ActionName                                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ActionName"}
-	i_ActionReference                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ActionReference"}
-	i_ActionTraceId                                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ActionTraceId"}
-	i_AdvertisedProductId                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AdvertisedProductId"}
-	iAssociationState                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AssociationState"}
-	i_AttributeName                                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AttributeName"}
-	i_AttributeValue                               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AttributeValue"}
-	iAuthConfig                                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AuthConfig"}
-	iAuthConfigUpdate                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AuthConfigUpdate"}
-	iAuthMaterial                                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AuthMaterial"}
-	i_AuthMaterialName                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AuthMaterialName"}
-	i_AuthMaterials                                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AuthMaterials"}
-	i_AuthMaterialString                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AuthMaterialString"}
-	iAuthMaterialType                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AuthMaterialType"}
-	iAuthType                                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AuthType"}
-	i_AuthUrl                                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "AuthUrl"}
-	i_BaseRatePerMinute                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "BaseRatePerMinute"}
-	i_Brand                                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "Brand"}
-	i_CaCertificate                                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CaCertificate"}
-	i_Capabilities                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "Capabilities"}
-	iCapabilityAction                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityAction"}
-	i_CapabilityActionName                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityActionName"}
-	i_CapabilityActions                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityActions"}
-	i_CapabilityId                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityId"}
-	i_CapabilityName                               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityName"}
-	i_CapabilityProperties                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityProperties"}
-	iCapabilityReport                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityReport"}
-	i_CapabilityReportActions                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityReportActions"}
-	i_CapabilityReportCapabilities                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityReportCapabilities"}
-	iCapabilityReportCapability                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityReportCapability"}
-	iCapabilityReportEndpoint                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityReportEndpoint"}
-	i_CapabilityReportEndpoints                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityReportEndpoints"}
-	i_CapabilityReportEvents                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityReportEvents"}
-	i_CapabilityReportProperties                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityReportProperties"}
-	i_CapabilityReportVersion                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityReportVersion"}
-	iCapabilitySchemaItem                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilitySchemaItem"}
-	i_CapabilitySchemas                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilitySchemas"}
-	i_CapabilityVersion                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CapabilityVersion"}
-	i_CertificatePem                               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CertificatePem"}
-	i_ClaimCertificate                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ClaimCertificate"}
-	i_ClaimCertificatePrivateKey                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ClaimCertificatePrivateKey"}
-	i_Classification                               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "Classification"}
-	i_ClientToken                                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ClientToken"}
-	i_CloudConnectorDescription                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CloudConnectorDescription"}
-	i_CloudConnectorId                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CloudConnectorId"}
-	iCloudConnectorType                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CloudConnectorType"}
-	i_ClusterId                                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ClusterId"}
-	i_CommandCapabilities                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CommandCapabilities"}
-	iCommandCapability                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CommandCapability"}
-	iCommandEndpoint                               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CommandEndpoint"}
-	i_CommandEndpoints                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CommandEndpoints"}
-	iConfigurationError                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConfigurationError"}
-	i_ConfigurationErrorCode                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConfigurationErrorCode"}
-	i_ConfigurationErrorMessage                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConfigurationErrorMessage"}
-	iConfigurationState                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConfigurationState"}
-	iConfigurationStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConfigurationStatus"}
-	iConflictException                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConflictException"}
-	i_ConnectivityStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectivityStatus"}
-	i_ConnectivityTimestamp                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectivityTimestamp"}
-	i_ConnectorAssociationId                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorAssociationId"}
-	i_ConnectorDestinationDescription              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorDestinationDescription"}
-	i_ConnectorDestinationId                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorDestinationId"}
-	i_ConnectorDestinationListDefinition           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorDestinationListDefinition"}
-	i_ConnectorDestinationName                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorDestinationName"}
-	iConnectorDestinationSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorDestinationSummary"}
-	i_ConnectorDeviceId                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorDeviceId"}
-	i_ConnectorDeviceIdList                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorDeviceIdList"}
-	i_ConnectorDeviceName                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorDeviceName"}
-	i_ConnectorEventMessage                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorEventMessage"}
-	iConnectorEventOperation                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorEventOperation"}
-	i_ConnectorEventOperationVersion               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorEventOperationVersion"}
-	i_ConnectorEventStatusCode                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorEventStatusCode"}
-	i_ConnectorId                                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorId"}
-	iConnectorItem                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorItem"}
-	i_ConnectorList                                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorList"}
-	i_ConnectorPolicyId                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ConnectorPolicyId"}
-	i_CreatedAt                                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreatedAt"}
-	i_CredentialLockerArn                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CredentialLockerArn"}
-	i_CredentialLockerCreatedAt                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CredentialLockerCreatedAt"}
-	i_CredentialLockerId                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CredentialLockerId"}
-	i_CredentialLockerListDefinition               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CredentialLockerListDefinition"}
-	i_CredentialLockerName                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CredentialLockerName"}
-	iCredentialLockerSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CredentialLockerSummary"}
-	i_CustomProtocolDetail                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CustomProtocolDetail"}
-	i_CustomProtocolDetailKey                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CustomProtocolDetailKey"}
-	i_CustomProtocolDetailValue                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CustomProtocolDetailValue"}
-	i_DeleteLocalStoreAfterUpload                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteLocalStoreAfterUpload"}
-	i_DeliveryDestinationArn                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeliveryDestinationArn"}
-	i_DeliveryDestinationRoleArn                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeliveryDestinationRoleArn"}
-	iDeliveryDestinationType                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeliveryDestinationType"}
-	i_DestinationCreatedAt                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DestinationCreatedAt"}
-	i_DestinationDescription                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DestinationDescription"}
-	i_DestinationListDefinition                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DestinationListDefinition"}
-	i_DestinationName                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DestinationName"}
-	iDestinationSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DestinationSummary"}
-	i_DestinationUpdatedAt                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DestinationUpdatedAt"}
-	iDevice                                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "Device"}
-	i_DeviceDiscoveryArn                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeviceDiscoveryArn"}
-	i_DeviceDiscoveryId                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeviceDiscoveryId"}
-	i_DeviceDiscoveryListDefinition                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeviceDiscoveryListDefinition"}
-	iDeviceDiscoveryStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeviceDiscoveryStatus"}
-	iDeviceDiscoverySummary                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeviceDiscoverySummary"}
-	i_DeviceMetadata                               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeviceMetadata"}
-	i_Devices                                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "Devices"}
-	i_DeviceSpecificKey                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeviceSpecificKey"}
-	i_DeviceType                                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeviceType"}
-	i_DeviceTypeList                               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeviceTypeList"}
-	i_DeviceTypes                                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeviceTypes"}
-	iDisconnectReasonValue                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DisconnectReasonValue"}
-	i_DiscoveredAt                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DiscoveredAt"}
-	i_DiscoveredDeviceListDefinition               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DiscoveredDeviceListDefinition"}
-	iDiscoveredDeviceSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DiscoveredDeviceSummary"}
-	i_DiscoveryAuthMaterialString                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DiscoveryAuthMaterialString"}
-	iDiscoveryAuthMaterialType                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DiscoveryAuthMaterialType"}
-	i_DiscoveryFinishedAt                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DiscoveryFinishedAt"}
-	iDiscoveryModification                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DiscoveryModification"}
-	i_DiscoveryStartedAt                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DiscoveryStartedAt"}
-	iDiscoveryType                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DiscoveryType"}
-	i_DisplayName                                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DisplayName"}
-	i_DurationInMinutes                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DurationInMinutes"}
-	i_EnableAsProvisionee                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "EnableAsProvisionee"}
-	i_EnableAsProvisioner                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "EnableAsProvisioner"}
-	iEncryptionType                                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "EncryptionType"}
-	i_EndpointAddress                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "EndpointAddress"}
-	iEndpointConfig                                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "EndpointConfig"}
-	i_EndpointId                                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "EndpointId"}
-	i_EndpointSemanticTag                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "EndpointSemanticTag"}
-	iEndpointType                                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "EndpointType"}
-	i_EndTime                                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "EndTime"}
-	i_ErrorMessage                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ErrorMessage"}
-	i_ErrorResourceId                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ErrorResourceId"}
-	i_ErrorResourceType                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ErrorResourceType"}
-	i_EventLogConfigurationListDefinition          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "EventLogConfigurationListDefinition"}
-	iEventLogConfigurationSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "EventLogConfigurationSummary"}
-	i_EventName                                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "EventName"}
-	iEventType                                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "EventType"}
-	i_ExecutionNumber                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ExecutionNumber"}
-	iExponentialRolloutRate                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ExponentialRolloutRate"}
-	i_ExtrinsicSchemaId                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ExtrinsicSchemaId"}
-	iGeneralAuthorizationName                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GeneralAuthorizationName"}
-	iGeneralAuthorizationUpdate                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GeneralAuthorizationUpdate"}
-	i_HubConfigurationUpdatedAt                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "HubConfigurationUpdatedAt"}
-	iHubNetworkMode                                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "HubNetworkMode"}
-	i_HubTokenTimerExpirySettingInSeconds          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "HubTokenTimerExpirySettingInSeconds"}
-	i_IncrementFactor                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "IncrementFactor"}
-	i_InProgressTimeoutInMinutes                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "InProgressTimeoutInMinutes"}
-	iInternalFailureException                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "InternalFailureException"}
-	iInternalServerException                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "InternalServerException"}
-	i_InternationalArticleNumber                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "InternationalArticleNumber"}
-	iInvalidRequestException                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "InvalidRequestException"}
-	i_IoTManagedIntegrationsResourceARN            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "IoTManagedIntegrationsResourceARN"}
-	i_KmsKeyArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "KmsKeyArn"}
-	i_LambdaArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "LambdaArn"}
-	iLambdaConfig                                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "LambdaConfig"}
-	i_LastUpdatedAt                                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "LastUpdatedAt"}
-	iLimitExceededException                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "LimitExceededException"}
-	i_LocalStoreFileRotationMaxBytes               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "LocalStoreFileRotationMaxBytes"}
-	i_LocalStoreFileRotationMaxFiles               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "LocalStoreFileRotationMaxFiles"}
-	i_LocalStoreLocation                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "LocalStoreLocation"}
-	i_LogConfigurationId                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "LogConfigurationId"}
-	iLogLevel                                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "LogLevel"}
-	i_MacAddress                                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MacAddress"}
-	i_ManagedThingArn                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ManagedThingArn"}
-	iManagedThingAssociation                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ManagedThingAssociation"}
-	i_ManagedThingAssociationList                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ManagedThingAssociationList"}
-	iManagedThingAssociationStatus                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ManagedThingAssociationStatus"}
-	i_ManagedThingId                               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ManagedThingId"}
-	i_ManagedThingListDefinition                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ManagedThingListDefinition"}
-	i_ManagedThingSchemaListDefinition             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ManagedThingSchemaListDefinition"}
-	iManagedThingSchemaListItem                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ManagedThingSchemaListItem"}
-	iManagedThingSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ManagedThingSummary"}
-	i_MatterAttributeId                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterAttributeId"}
-	i_MatterAttributes                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterAttributes"}
-	iMatterCapabilityReport                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReport"}
-	iMatterCapabilityReportAttribute               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportAttribute"}
-	i_MatterCapabilityReportAttributes             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportAttributes"}
-	i_MatterCapabilityReportAttributeValue         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportAttributeValue"}
-	iMatterCapabilityReportCluster                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportCluster"}
-	i_MatterCapabilityReportClusterRevisionId      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportClusterRevisionId"}
-	i_MatterCapabilityReportClusters               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportClusters"}
-	i_MatterCapabilityReportCommands               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportCommands"}
-	iMatterCapabilityReportEndpoint                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportEndpoint"}
-	i_MatterCapabilityReportEndpointClientClusters = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportEndpointClientClusters"}
-	i_MatterCapabilityReportEndpointParts          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportEndpointParts"}
-	i_MatterCapabilityReportEndpoints              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportEndpoints"}
-	i_MatterCapabilityReportEndpointSemanticTags   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportEndpointSemanticTags"}
-	i_MatterCapabilityReportEvents                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportEvents"}
-	i_MatterCapabilityReportFabricIndex            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportFabricIndex"}
-	i_MatterCapabilityReportFeatureMap             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportFeatureMap"}
-	i_MatterCapabilityReportGeneratedCommands      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCapabilityReportGeneratedCommands"}
-	iMatterCluster                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCluster"}
-	i_MatterClusters                               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterClusters"}
-	i_MatterCommandId                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCommandId"}
-	i_MatterCommands                               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterCommands"}
-	iMatterEndpoint                                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterEndpoint"}
-	i_MatterEventId                                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterEventId"}
-	i_MatterEvents                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterEvents"}
-	i_MatterFields                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MatterFields"}
-	i_MaximumPerMinute                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MaximumPerMinute"}
-	i_MaxResults                                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MaxResults"}
-	i_MetaData                                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MetaData"}
-	i_MinNumberOfExecutedThings                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MinNumberOfExecutedThings"}
-	i_MinNumberOfRetries                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "MinNumberOfRetries"}
-	i_Model                                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "Model"}
-	i_Name                                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "Name"}
-	i_NextToken                                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "NextToken"}
-	i_NodeId                                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "NodeId"}
-	i_NotificationConfigurationCreatedAt           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "NotificationConfigurationCreatedAt"}
-	i_NotificationConfigurationListDefinition      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "NotificationConfigurationListDefinition"}
-	iNotificationConfigurationSummary              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "NotificationConfigurationSummary"}
-	i_NotificationConfigurationUpdatedAt           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "NotificationConfigurationUpdatedAt"}
-	i_NumberOfNotifiedThings                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "NumberOfNotifiedThings"}
-	i_NumberOfSucceededThings                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "NumberOfSucceededThings"}
-	i_OAuthAuthorizationUrlOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OAuthAuthorizationUrlOutput"}
-	i_OAuthCompleteRedirectUrl                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OAuthCompleteRedirectUrl"}
-	iOAuthConfig                                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OAuthConfig"}
-	iOAuthUpdate                                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OAuthUpdate"}
-	i_OtaDescription                               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaDescription"}
-	iOtaMechanism                                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaMechanism"}
-	i_OtaNextToken                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaNextToken"}
-	iOtaProtocol                                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaProtocol"}
-	iOtaStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaStatus"}
-	i_OtaTargetQueryString                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTargetQueryString"}
-	iOtaTaskAbortConfig                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskAbortConfig"}
-	i_OtaTaskArn                                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskArn"}
-	i_OtaTaskConfigurationId                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskConfigurationId"}
-	i_OtaTaskConfigurationListDefinition           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskConfigurationListDefinition"}
-	i_OtaTaskConfigurationName                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskConfigurationName"}
-	iOtaTaskConfigurationSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskConfigurationSummary"}
-	iOtaTaskExecutionRetryConfig                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskExecutionRetryConfig"}
-	iOtaTaskExecutionRolloutConfig                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskExecutionRolloutConfig"}
-	iOtaTaskExecutionStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskExecutionStatus"}
-	iOtaTaskExecutionSummaries                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskExecutionSummaries"}
-	i_OtaTaskExecutionSummariesListDefinition      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskExecutionSummariesListDefinition"}
-	iOtaTaskExecutionSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskExecutionSummary"}
-	i_OtaTaskId                                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskId"}
-	i_OtaTaskListDefinition                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskListDefinition"}
-	iOtaTaskSchedulingConfig                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskSchedulingConfig"}
-	iOtaTaskSummary                                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskSummary"}
-	iOtaTaskTimeoutConfig                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaTaskTimeoutConfig"}
-	iOtaType                                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "OtaType"}
-	i_Owner                                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "Owner"}
-	i_ParentControllerId                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ParentControllerId"}
-	iProactiveRefreshTokenRenewal                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ProactiveRefreshTokenRenewal"}
-	i_PropertyName                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "PropertyName"}
-	iProtocolType                                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ProtocolType"}
-	i_ProvisioningProfileArn                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ProvisioningProfileArn"}
-	i_ProvisioningProfileId                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ProvisioningProfileId"}
-	i_ProvisioningProfileListDefinition            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ProvisioningProfileListDefinition"}
-	i_ProvisioningProfileName                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ProvisioningProfileName"}
-	iProvisioningProfileStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ProvisioningProfileStatus"}
-	iProvisioningProfileSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ProvisioningProfileSummary"}
-	iProvisioningStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ProvisioningStatus"}
-	iProvisioningType                              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ProvisioningType"}
-	iPushConfig                                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "PushConfig"}
-	i_QueuedAt                                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "QueuedAt"}
-	iResourceNotFoundException                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ResourceNotFoundException"}
-	i_RetryAttempt                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "RetryAttempt"}
-	iRetryConfigCriteria                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "RetryConfigCriteria"}
-	i_RetryConfigCriteriaList                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "RetryConfigCriteriaList"}
-	iRetryCriteriaFailureType                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "RetryCriteriaFailureType"}
-	iRole                                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "Role"}
-	iRolloutRateIncreaseCriteria                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "RolloutRateIncreaseCriteria"}
-	iRuntimeLogConfigurations                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "RuntimeLogConfigurations"}
-	i_S3Url                                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "S3Url"}
-	iScheduleMaintenanceWindow                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ScheduleMaintenanceWindow"}
-	i_ScheduleMaintenanceWindowList                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ScheduleMaintenanceWindowList"}
-	i_ScheduleStartTime                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ScheduleStartTime"}
-	iSchedulingConfigEndBehavior                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SchedulingConfigEndBehavior"}
-	i_SchemaId                                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SchemaId"}
-	i_SchemaVersionDescription                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SchemaVersionDescription"}
-	i_SchemaVersionedId                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SchemaVersionedId"}
-	iSchemaVersionFormat                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SchemaVersionFormat"}
-	i_SchemaVersionList                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SchemaVersionList"}
-	iSchemaVersionListItem                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SchemaVersionListItem"}
-	i_SchemaVersionNamespaceName                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SchemaVersionNamespaceName"}
-	i_SchemaVersionSchema                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SchemaVersionSchema"}
-	iSchemaVersionType                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SchemaVersionType"}
-	i_SchemaVersionVersion                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SchemaVersionVersion"}
-	iSchemaVersionVisibility                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SchemaVersionVisibility"}
-	iSecretsManager                                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SecretsManager"}
-	i_SecretsManagerArn                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SecretsManagerArn"}
-	i_SecretsManagerVersionId                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SecretsManagerVersionId"}
-	i_SerialNumber                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SerialNumber"}
-	iServiceQuotaExceededException                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ServiceQuotaExceededException"}
-	iServiceUnavailableException                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ServiceUnavailableException"}
-	i_SetupAt                                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SetupAt"}
-	i_SmartHomeResourceId                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SmartHomeResourceId"}
-	i_SmartHomeResourceType                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SmartHomeResourceType"}
-	i_SpecVersion                                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SpecVersion"}
-	i_StartedAt                                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "StartedAt"}
-	i_StartTime                                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "StartTime"}
-	i_StateCapabilities                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "StateCapabilities"}
-	iStateCapability                               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "StateCapability"}
-	iStateEndpoint                                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "StateEndpoint"}
-	i_StateEndpoints                               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "StateEndpoints"}
-	i_TagKey                                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "TagKey"}
-	i_TagKeyList                                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "TagKeyList"}
-	i_TagsMap                                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "TagsMap"}
-	i_TagValue                                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "TagValue"}
-	i_Target                                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "Target"}
-	iTaskProcessingDetails                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "TaskProcessingDetails"}
-	i_ThirdPartyUserId                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ThirdPartyUserId"}
-	i_ThresholdPercentage                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ThresholdPercentage"}
-	iThrottlingException                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ThrottlingException"}
-	i_TimeoutInMinutes                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "TimeoutInMinutes"}
-	iTokenEndpointAuthenticationScheme             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "TokenEndpointAuthenticationScheme"}
-	i_TokenUrl                                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "TokenUrl"}
-	i_TraceId                                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "TraceId"}
-	iUnauthorizedException                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UnauthorizedException"}
-	i_UniversalProductCode                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UniversalProductCode"}
-	i_UpdatedAt                                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdatedAt"}
-	i_UploadLog                                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UploadLog"}
-	i_UploadPeriodMinutes                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UploadPeriodMinutes"}
-	iValidationException                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ValidationException"}
-	i_ValidationSchema                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ValidationSchema"}
-	iWiFiSimpleSetupConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "WiFiSimpleSetupConfiguration"}
-	iCreateAccountAssociationRequest               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateAccountAssociationRequest"}
-	iCreateAccountAssociationResponse              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateAccountAssociationResponse"}
-	iCreateCloudConnectorRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateCloudConnectorRequest"}
-	iCreateCloudConnectorResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateCloudConnectorResponse"}
-	iCreateConnectorDestinationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateConnectorDestinationRequest"}
-	iCreateConnectorDestinationResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateConnectorDestinationResponse"}
-	iCreateCredentialLockerRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateCredentialLockerRequest"}
-	iCreateCredentialLockerResponse                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateCredentialLockerResponse"}
-	iCreateDestinationRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateDestinationRequest"}
-	iCreateDestinationResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateDestinationResponse"}
-	iCreateEventLogConfigurationRequest            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateEventLogConfigurationRequest"}
-	iCreateEventLogConfigurationResponse           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateEventLogConfigurationResponse"}
-	iCreateManagedThingRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateManagedThingRequest"}
-	iCreateManagedThingResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateManagedThingResponse"}
-	iCreateNotificationConfigurationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateNotificationConfigurationRequest"}
-	iCreateNotificationConfigurationResponse       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateNotificationConfigurationResponse"}
-	iCreateOtaTaskConfigurationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateOtaTaskConfigurationRequest"}
-	iCreateOtaTaskConfigurationResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateOtaTaskConfigurationResponse"}
-	iCreateOtaTaskRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateOtaTaskRequest"}
-	iCreateOtaTaskResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateOtaTaskResponse"}
-	iCreateProvisioningProfileRequest              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateProvisioningProfileRequest"}
-	iCreateProvisioningProfileResponse             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "CreateProvisioningProfileResponse"}
-	iDeleteAccountAssociationRequest               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteAccountAssociationRequest"}
-	iDeleteCloudConnectorRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteCloudConnectorRequest"}
-	iDeleteConnectorDestinationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteConnectorDestinationRequest"}
-	iDeleteCredentialLockerRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteCredentialLockerRequest"}
-	iDeleteDestinationRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteDestinationRequest"}
-	iDeleteEventLogConfigurationRequest            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteEventLogConfigurationRequest"}
-	iDeleteManagedThingRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteManagedThingRequest"}
-	iDeleteNotificationConfigurationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteNotificationConfigurationRequest"}
-	iDeleteOtaTaskConfigurationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteOtaTaskConfigurationRequest"}
-	iDeleteOtaTaskRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteOtaTaskRequest"}
-	iDeleteProvisioningProfileRequest              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeleteProvisioningProfileRequest"}
-	iDeregisterAccountAssociationRequest           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "DeregisterAccountAssociationRequest"}
-	iGetAccountAssociationRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetAccountAssociationRequest"}
-	iGetAccountAssociationResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetAccountAssociationResponse"}
-	iGetCloudConnectorRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetCloudConnectorRequest"}
-	iGetCloudConnectorResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetCloudConnectorResponse"}
-	iGetConnectorDestinationRequest                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetConnectorDestinationRequest"}
-	iGetConnectorDestinationResponse               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetConnectorDestinationResponse"}
-	iGetCredentialLockerRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetCredentialLockerRequest"}
-	iGetCredentialLockerResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetCredentialLockerResponse"}
-	iGetCustomEndpointRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetCustomEndpointRequest"}
-	iGetCustomEndpointResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetCustomEndpointResponse"}
-	iGetDefaultEncryptionConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetDefaultEncryptionConfigurationRequest"}
-	iGetDefaultEncryptionConfigurationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetDefaultEncryptionConfigurationResponse"}
-	iGetDestinationRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetDestinationRequest"}
-	iGetDestinationResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetDestinationResponse"}
-	iGetDeviceDiscoveryRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetDeviceDiscoveryRequest"}
-	iGetDeviceDiscoveryResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetDeviceDiscoveryResponse"}
-	iGetEventLogConfigurationRequest               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetEventLogConfigurationRequest"}
-	iGetEventLogConfigurationResponse              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetEventLogConfigurationResponse"}
-	iGetHubConfigurationRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetHubConfigurationRequest"}
-	iGetHubConfigurationResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetHubConfigurationResponse"}
-	iGetManagedThingCapabilitiesRequest            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingCapabilitiesRequest"}
-	iGetManagedThingCapabilitiesResponse           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingCapabilitiesResponse"}
-	iGetManagedThingCertificateRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingCertificateRequest"}
-	iGetManagedThingCertificateResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingCertificateResponse"}
-	iGetManagedThingConnectivityDataRequest        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingConnectivityDataRequest"}
-	iGetManagedThingConnectivityDataResponse       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingConnectivityDataResponse"}
-	iGetManagedThingRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingRequest"}
-	iGetManagedThingMetaDataRequest                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingMetaDataRequest"}
-	iGetManagedThingMetaDataResponse               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingMetaDataResponse"}
-	iGetManagedThingResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingResponse"}
-	iGetManagedThingStateRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingStateRequest"}
-	iGetManagedThingStateResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetManagedThingStateResponse"}
-	iGetNotificationConfigurationRequest           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetNotificationConfigurationRequest"}
-	iGetNotificationConfigurationResponse          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetNotificationConfigurationResponse"}
-	iGetOtaTaskConfigurationRequest                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetOtaTaskConfigurationRequest"}
-	iGetOtaTaskConfigurationResponse               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetOtaTaskConfigurationResponse"}
-	iGetOtaTaskRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetOtaTaskRequest"}
-	iGetOtaTaskResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetOtaTaskResponse"}
-	iGetProvisioningProfileRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetProvisioningProfileRequest"}
-	iGetProvisioningProfileResponse                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetProvisioningProfileResponse"}
-	iGetRuntimeLogConfigurationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetRuntimeLogConfigurationRequest"}
-	iGetRuntimeLogConfigurationResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetRuntimeLogConfigurationResponse"}
-	iGetSchemaVersionRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetSchemaVersionRequest"}
-	iGetSchemaVersionResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "GetSchemaVersionResponse"}
-	iListAccountAssociationsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListAccountAssociationsRequest"}
-	iListAccountAssociationsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListAccountAssociationsResponse"}
-	iListCloudConnectorsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListCloudConnectorsRequest"}
-	iListCloudConnectorsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListCloudConnectorsResponse"}
-	iListConnectorDestinationsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListConnectorDestinationsRequest"}
-	iListConnectorDestinationsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListConnectorDestinationsResponse"}
-	iListCredentialLockersRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListCredentialLockersRequest"}
-	iListCredentialLockersResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListCredentialLockersResponse"}
-	iListDestinationsRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListDestinationsRequest"}
-	iListDestinationsResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListDestinationsResponse"}
-	iListDeviceDiscoveriesRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListDeviceDiscoveriesRequest"}
-	iListDeviceDiscoveriesResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListDeviceDiscoveriesResponse"}
-	iListDiscoveredDevicesRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListDiscoveredDevicesRequest"}
-	iListDiscoveredDevicesResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListDiscoveredDevicesResponse"}
-	iListEventLogConfigurationsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListEventLogConfigurationsRequest"}
-	iListEventLogConfigurationsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListEventLogConfigurationsResponse"}
-	iListManagedThingAccountAssociationsRequest    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListManagedThingAccountAssociationsRequest"}
-	iListManagedThingAccountAssociationsResponse   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListManagedThingAccountAssociationsResponse"}
-	iListManagedThingSchemasRequest                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListManagedThingSchemasRequest"}
-	iListManagedThingSchemasResponse               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListManagedThingSchemasResponse"}
-	iListManagedThingsRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListManagedThingsRequest"}
-	iListManagedThingsResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListManagedThingsResponse"}
-	iListNotificationConfigurationsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListNotificationConfigurationsRequest"}
-	iListNotificationConfigurationsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListNotificationConfigurationsResponse"}
-	iListOtaTaskConfigurationsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListOtaTaskConfigurationsRequest"}
-	iListOtaTaskConfigurationsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListOtaTaskConfigurationsResponse"}
-	iListOtaTaskExecutionsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListOtaTaskExecutionsRequest"}
-	iListOtaTaskExecutionsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListOtaTaskExecutionsResponse"}
-	iListOtaTasksRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListOtaTasksRequest"}
-	iListOtaTasksResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListOtaTasksResponse"}
-	iListProvisioningProfilesRequest               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListProvisioningProfilesRequest"}
-	iListProvisioningProfilesResponse              = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListProvisioningProfilesResponse"}
-	iListSchemaVersionsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListSchemaVersionsRequest"}
-	iListSchemaVersionsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListSchemaVersionsResponse"}
-	iListTagsForResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ListTagsForResourceResponse"}
-	iPutDefaultEncryptionConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "PutDefaultEncryptionConfigurationRequest"}
-	iPutDefaultEncryptionConfigurationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "PutDefaultEncryptionConfigurationResponse"}
-	iPutHubConfigurationRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "PutHubConfigurationRequest"}
-	iPutHubConfigurationResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "PutHubConfigurationResponse"}
-	iPutRuntimeLogConfigurationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "PutRuntimeLogConfigurationRequest"}
-	iRegisterAccountAssociationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "RegisterAccountAssociationRequest"}
-	iRegisterAccountAssociationResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "RegisterAccountAssociationResponse"}
-	iRegisterCustomEndpointRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "RegisterCustomEndpointRequest"}
-	iRegisterCustomEndpointResponse                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "RegisterCustomEndpointResponse"}
-	iResetRuntimeLogConfigurationRequest           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "ResetRuntimeLogConfigurationRequest"}
-	iSendConnectorEventRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SendConnectorEventRequest"}
-	iSendConnectorEventResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SendConnectorEventResponse"}
-	iSendManagedThingCommandRequest                = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SendManagedThingCommandRequest"}
-	iSendManagedThingCommandResponse               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "SendManagedThingCommandResponse"}
-	iStartAccountAssociationRefreshRequest         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "StartAccountAssociationRefreshRequest"}
-	iStartAccountAssociationRefreshResponse        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "StartAccountAssociationRefreshResponse"}
-	iStartDeviceDiscoveryRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "StartDeviceDiscoveryRequest"}
-	iStartDeviceDiscoveryResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "StartDeviceDiscoveryResponse"}
-	iTagResourceRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "TagResourceRequest"}
-	iTagResourceResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "TagResourceResponse"}
-	iUntagResourceRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UntagResourceResponse"}
-	iUpdateAccountAssociationRequest               = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateAccountAssociationRequest"}
-	iUpdateCloudConnectorRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateCloudConnectorRequest"}
-	iUpdateConnectorDestinationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateConnectorDestinationRequest"}
-	iUpdateDestinationRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateDestinationRequest"}
-	iUpdateEventLogConfigurationRequest            = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateEventLogConfigurationRequest"}
-	iUpdateManagedThingRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateManagedThingRequest"}
-	iUpdateNotificationConfigurationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateNotificationConfigurationRequest"}
-	iUpdateOtaTaskRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.iotmanagedintegrations", Name: "UpdateOtaTaskRequest"}
-	pUnit                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pString                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pBoolean                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pInteger                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/account-associations",
-	Code: 201}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eth8Z,
+	eoRGm,
+	ert2p,
+	efPRN,
+	e5kdU,
+	eZkhZ,
+	e8g4o,
+	e3oRz,
+	ejHH3,
+	eSXLt,
+	eDc5x,
+	eaEcv,
+	erflS,
+	eDyiU,
+	eGKnZ,
+	eB3qM,
+	ebIgx,
+	ea4cU,
+	elx7L,
+	eM3EP,
+	e7bcs,
+	egi9f,
+	elm6a,
+	evNdR,
+	ejYup,
+	egQ9b,
+	ezf4j,
+	eUIGi,
+	eJNpQ,
+	eBqKd,
+	e2ng6,
+	eO1i0,
+	ee7G9,
+	etsSW,
+	e5qFQ,
+	eOrLB,
+	e8lAf,
+	eIkKz,
+	eCtwd,
+	eSH97,
+	egzJr,
+	epRI6,
+	eak60,
+	e9wTZ,
+	egUeX,
+	e2XFE,
+	e6BH0,
+	eD9xg,
+	et1Q6,
+	eEObQ,
+	e3jbJ,
+	eD4GG,
+	eInFV,
+	endx0,
+	eOZ51,
+	eeHAQ,
+	evJCG,
+	eJVAM,
+	eUapi,
+	eDeN6,
+	eX9BV,
+	eZKya,
+	eM9Sf,
+	eZu5n,
+	ePVEy,
+	efCUR,
+	eQHEh,
+	ePOvg,
+	etsjn,
+	eLFyZ,
+	eqjQN,
+	e8ko9,
+	eedY1,
+	eTF9d,
+	edZFM,
+	egaaY,
+	eBSXA,
+	etigL,
+	eoCj5,
+	erVDG,
+	eYtrM,
+	ekgkQ,
+	eWaMH,
+	eaFUE,
+	eHczt, ea6Lp, ebY7h, e0YzA, e9fYF,
+	exTmr, eLexo,
+	eKP5Q, eRTyy,
+	ez84r, emL5Z, eh8MF, esMoK, e5Kp1,
+	erhKV, exSnA,
+	eAGiP,
+	elzuA,
+	ersvv,
+	eyFJb,
+	emcqO, e6Ws1, euGaG, eBZDd, en3U7, eDN5R, ehpKs, eSIjf,
+	e6coW, e7dr6,
+	e88Tl,
+	eLBcq,
+	eJRDJ,
+	e94mI,
+	eA0dt,
+	eKGmc, eToI6, eumd3, et5ql, eqFqf, eXiUt,
+	eZPlI,
+	ee00n,
+	eGyU0, eNtEe, eyiSx,
+	ePuyN, e1gdf, eCqFT,
+	ehwjm, eucFm, eVtUO,
+	eOBxP,
+	egel2, e1u4O,
+	eJY25,
+	eTgoj, erPCJ, eFLfc, ejg0a, eIuWH, eBzrw, ecOJa,
+	eoJTG, ec7VJ,
+	e4DJr,
+	eoCUN,
+	eOgQs,
+	e42qs,
+	ep1dz,
+	e2EUb, e7WUV, eG4Eb, eDYKv, ea83L,
+	eGkde,
+	e3jPG, e1k8Q,
+	eLrWF,
+	eVBIA,
+	eQGfG,
+	e0aWa, esWbh, et1H3, egAim,
+	egPCs, ece4x,
+	edvkQ, ee0U9,
+	etwBp, ecQaQ, e5Tbm, e53RC, eyjsX, eZNM7, ev9Av,
+	efndz, em8Eu, eGotp, eyR0t,
+	eLmx1, eHFQj,
+	eWFs7, eBef0,
+	eQdes, eg6yJ,
+	e5nOA,
+	e6dYs, eoXnA, e9XVC, eHG80, e8or5, ek0dt,
+	efWdQ, eAoC6,
+	em9aw,
+	eq9i1,
+	etT51,
+	e3XS3,
+	ePzSf,
+	eMQq9,
+	e8Wtj,
+	evnRI,
+	eWEK6, e9bvB, eWrFb,
+	eccpY,
+	eLzrH, e4w02,
+	ejoIR, eO0lY, ejXrz, eoF5q, eZK65,
+	e5Aes, eMxlQ, e2aps,
+	e6YWF, e9Z5T,
+	eVdDK, eNl2n, e7KjM,
+	eG4tV,
+	exfdl,
+	e1MQZ, eFFz7, elWyF, ewCgV,
+	egt6R, e6SSx, e00aV,
+	erXRE, eNc7w,
+	ecuYT,
+	eEUYs,
+	eV4HA,
+	epW86,
+	eanjr,
+	estvS, e9ZuZ,
+	eQS5d,
+	e4tsc, eDiZi, esIP6, eEOCe, e5ih5,
+	ezkFX,
+	eC4cR, eqb4A,
+	exNKs,
+	e72ga,
+	eBJED, eAkGV, eCH2A, eaUqz, eC9Di,
+	e5MJF,
+	eifeb,
+	eMPhT,
+	ewu7q, ehHNr, e6JTV, e74pU, elUmr, eZzOp, eyfRU,
+	e7G5D, etxuD,
+	eZITA,
+	e03K6,
+	e3INK,
+	ew6NR,
+	ePXc5,
+	eJKWH, emkKN,
+	ejJup,
+	eZpDJ, efdTk, e555X, ee4Cc, e4GQL,
+	eZxog, eNMqn, eyeLf,
+	e1A8I,
+	eLWNE,
+	eMkj1,
+	ecy23,
+	eEjhU,
+	eFQ9c, eR6oX,
+	eWeoy,
+	et6zS,
+	ennKk, eeOP6,
+	esJ7e,
+	esuUV, eEXTf, eFSMy, eAOFK, eW7fo, eGqvG,
+	eRhgh,
+	eESkr, eJzFo, e9uUI, ejn2T, eFKFt, ee2fU,
+	eJQqt,
+	eN7t6,
+	eUkCc, eETcI,
+	eNqiF, eVZFw, eomeI, e47XK, ewhb9,
+	eSkfN, eZTft, eghxv, eEfXv,
+	eY63O,
+	eJKSq, enipu,
+	e8R8e,
+	eXXs2,
+	eeA9u, eJp7b,
+	eZwkI, e7JoZ,
+	e2TvG, eXlps, exVYy, eGVQj, e9nhB, e546P, e2EHS, eNNTW, e8KJs, ewz0O, eqUIB, eZhc1, ekrCZ, eZNpj, ei9TS,
+	eBZvX,
+	eIdFo, eRtvV,
+	eAVpK, e975c, eBeGu, e55Xw, eQI0X, eWeE6, eA7t4, egKha, eTOJ6, ejczl,
+	eHUdI,
+	emiBD, ewBf0,
+	eKKUs,
+	e5Lkz, eTzYZ, eMRSy, eCDxW,
+	einTZ,
+	ejiDV, eb0XE, e8KZD, eo2cM, ekYQv, ePsZ7,
+	eKtJd,
+	eHiVd,
+	eYoTW,
+	el397,
+	eg8Uk, ejdgS, em1fM,
+	exUZR,
+	eD4Je, eWTps,
+	eGn3Q,
+	es2OH,
+	eRWh6, eyTpY,
+	eq966,
+	euPT3,
+	eltqf,
+	ewzbU,
+	enZ5z, eOSZF,
+	esGrQ, eRes7, esnh8, eGRjA, eZSkb,
+	e4AmB,
+	eTc7z, eiOYx, etbL1, eth63, eR8mC, eHPUq, eYrse, earS8, eUWjp, eY1rJ, emMAv, ecr4g,
+	e5XOx,
+	ehimM, eedjA, ebwPD, ezDjE,
+	e0oL3,
+	eeZTm, eZjIa,
+	eQgJq, ePU1E, edO7t,
+	eBD01,
+	eoPcd, eA4rQ, eAqTY,
+	eFONO,
+	ehFzj,
+	eu22j,
+	eOYX5, ePDHb,
+	ew1MU, evx6u,
+	eWL9X,
+	eZR0K, eiqIo,
+	e0Raq,
+	eNyb9,
+	eFToF,
+	e8myq, eutWQ,
+	eLfrx,
+	eeC8n, eSrIW,
+	eVSfO,
+	eJncc,
+	eUBwj,
+	ekeyq,
+	eEq02, eNeR2, epGBv, ePEIy, eB75m,
+	eE3mp,
+	enCSJ,
+	eEKn1, eKblS, ekvdu, e4qCU,
+	e4m5M, eJapx,
+	eROap, e1MKd, eljaa,
+	elZYA,
+	eDO5x, eO7Ct,
+	e82yW, ePNcH,
+	eHXQD, eJAYy, eDcn2, euTUa,
+	ei5sf, em8XH, eQxQK, eguVd, eIiFb, evkWH, em5Zn, e4qn9, eF5Re, e8DbJ, ef04T, eLEkm, eVOCe, elpQB, evW0P, e7Pgs, elZzv, eHcdz, eAgSd, ej6CA,
+	eOPlv,
+	eYxdC,
+	eSWm6, eAqT1, eqtQB, ehXOz,
+	eglx6, eA9l8, eGSAv, e7OMg,
+	eWJrj, e9tfA,
+	e1evB,
+	e5nvM, em4KL, evex8, e9arv, etmis, e3c8M, e5ZBC, euMfC, e8kBQ, erqco, eKH0B, eRFfY,
+	emWin,
+	eF6Kj, eKuVM,
+	eGqST, eqtD8,
+	exkHO, em9vf, eRW0C, e9HY0, e0k4j, e0PQ0, eU6IE,
+	eOab7, eLkV3,
+	ezAWA, epGej,
+	eSJG3, e3btL,
+	eBH6Q, e4ALz,
+	e0U2Q, eDkQp,
+	eHvTs,
+	eGMkX,
+	eQs1I, eNdZ1,
+	eF8Cn, eDbny, eYIfQ, eGC33, en2if,
+	eNUOO, eorNa,
+	epF2Z,
+	e2u5M, eOkkw, efsNm,
+	eQLW1, egzbe, eWWIF,
+	eL9ld,
+	e4izM, eaPF9, euIBp,
+	eNOvi,
+	eHTPy,
+	eXYwW,
+	eTcb0, erdw3, es8WS,
+	eql4Y,
+	e1tiq,
+	enZkT,
+	eLDAO,
+	eEW8R,
+	ecHY2,
+	e6yHV,
+	euBhM, eeHE8,
+	enAF7, ez9UV, exypc,
+	eaydN,
+	ey3ow,
+	e0CVL,
+	eJgF6,
+	eyKq3,
+	elUJ8, eVkKB, egaLV, eAgPC, e5rtm, eSHPS, eNAcP,
+	elODV, eA8YM, evnG0,
+	eed3W,
+	eWppH, e42JJ,
+	eqqFK,
+	ejaZt, eH01g,
+	e7yl3, elwal, ehg9q, e2vOi, e3tiM, e2nRI,
+	ea3yA,
+	eP3dv, eVBEh,
+	eJbjS,
+	eDNk7,
+	esC5V, edrUx,
+	eIwT3,
+	efSzT, eKm6K, e11Pu, ewhJQ,
+	el8Mq, eSTXV,
+	eUYiy, ednGb, ezRze,
+	eqe5N, e9Y6k, elIAh, eAzle, ePh9P, ebe2V, e631K, eCRDA, e9gKS,
+	eoaxt, egSnJ, ewMlG,
+	e6ngT, eZMJP,
+	efy6W, e12hp, ezEzf, edK5O, ewXuT, eMBdj, ehSne,
+	eOQus,
+	ehpAG, er7V8,
+	evOkY, ePL73, ejwoi, ec0Xu, esqnb,
+	enCZy, ePkOI, ehMR8, eKGgV, eXzS8, edjeS, eqIYU,
+	e5C7Y, eRWrs,
+	eKo7E, etWDl, eKGEe,
+	e4STZ,
+	eff1t,
+	e13r5, eIoYr, eGhso,
+	ewvJQ,
+	eJ6dN, e0W6N, euHcS, eBZzS,
+	eXtWV,
+	ecaia,
+	eWJ3s, eP1Au,
+	ebCZO,
+	eNfI4, ex7hu, e4QKx, ePxjn, ejnQz, esfeM,
+	ejIfl, eS6pQ, eqqdh, eTs08, edyIe, eo2WT,
+	eal0p, ecMga, eCSOB, ejClW, eigIL, eIDiX, eIFWW, eDPvv, enit9,
+	eK1h4, el2LJ, efJNj,
+	eHnWj, epeHe, ekaRv, eljTm,
+	eKudp,
+	evunP, eYgrR, ePVt0, ezgDS,
+	evJ79,
+	enEbL, e8OS0, e0Vei,
+	eCT9P, evdDN,
+	eL6Ug, eKNEk, euGGb, emzSi,
+	ecrw3, evMS5, erTu1,
+	e4bEq, en4Mc, ebc7l,
+	e87r9, eNl9M, ewYTg, e6G6O, eB1Kz, eUSjn, enYpX, elvgg, eLwas,
+	e3UjR,
+	eWMZB, eJDl7, egUlg,
+	erVPu, eYVpT,
+	eiJN0,
+	e8QMl, ezUOw, ePMP1, e7pSm,
+	eMWZl,
+	eDiUw,
+	eGOgL,
+	eNoP1, eeg7W, eSYlM, epRXb,
+	e9Yc0, eIDZr,
+	ecV1j, eywH9, eG8rg, eCY2I, etW3n, e10pp, eAFy2,
+	eSP17,
+	eVPFR,
+	eF3Xt, e5Xh8, e5xVl,
+	edeyY,
+	ekYbV, eHn6G, e9B3J,
+	eh3aE, enBMY, eP32S,
+	eAW6P,
+	eHEhA,
+	e8Ix6,
+	e0a0b, eCqnO,
+	eywKk, edz7I,
+	et1yW,
+	eXixK,
+	eHGVi,
+	ea3My,
+	e3YzQ,
+	eGYCb,
+	e26IH, ePgGF,
+	e9QvR, eP43F, e4c7j, e0qSI, ejjeI,
+	e63bP, eSWPj, eHw61,
+	e45xw, e61Fc,
+	enU9A,
+	eB7IJ, euv5f,
+	eKRKN, eH8Qe, er0GT,
+	eH8rv,
+	eh94q, ebp0B,
+	e1QR4, ewzfE, ejB1b, eqPyF, eXprp, e4um8, eMZji, ePzG9, eq9QR, eivuO,
+	eD7LF,
+	eElsC,
+	eOkKV, emGb8,
+	eUWMG,
+	e8Ud5, eNgZi, erwoR,
+	eC3nH,
+	eR7TL,
+	eZNCy, ePGSX,
+	eFw2G,
+	eN0WB,
+	epJsh,
+	epncY,
+	eOfYK, ed9Ix,
+	eoLoI,
+	eQsTi, erDKH, egNqL, eLyuE,
+	e5DAp, ehZQE, eZ2IP, eqKsy, eFsXC, ebmZt, eSLJD,
+	e0F5X, eDjB4, ecZ0l, e9VxS, eVPJj,
+	eKI80, efBbf, eBxGd, el8oO, eAPL5, eBKyM,
+	eOAP5, eoi61,
+	epvwa, eWZ04, ehUAO, eLQTQ, epUuO, eO6l4, eVMNN, eyXhp,
+	euI3R, eqezS,
+	eT2Wd, efO0K, eaJ9w, etLSc,
+	enG9k, eL6AL, eILBf, e7h6E,
+	e9XZm, eWNes, e473V, ezhbG, egJiq, epTjr, errUm, eIMc7,
+	ewi1D, enqqC,
+	eNSlq, esmAz, err6Q, ewL4B, ew9XR,
+	exfoV, ekDkk,
+	emjV1, egXqs, erCOU, eu9ox, eEMTS, eK8Q6, e8n1Y, ek9pn, edaKE, eYe5w, e5UPC, emrwi, eOsEd, e30Pq, eSkvD, evNKF, eYIme, eSRT8,
+	e8krf, ekaA5, ePaEe, ekzNJ,
+	eZMfg, e3fJO, ePGfT, elKEf, eA7lS,
+	exaNs, ew9UC,
+	eNyQW, e8DJH, eTqOh, eJYin, ejKGz,
+	eWWYC, eC9eH,
+	efB2w, ek1f6, eQiNq, e8Xfm, eSTKQ, eK9Ci, eDmiA, ezLkv, eFQnr, ed7iV, exd26, e0aOH, ekT6j,
+	eZD07, ehCAl, eloh8, eLcUS,
+	eSgnq, eKWZj, e99x8, eDqB0, evk1z, eXQGd, eZ30e,
+	e52Er, eAjWl, eO510, ecPGA, eZFJ8, eHepK, epqgz, eTqTa,
+	ewAeS, eM2Iw,
+	eeTFv, ekpRs,
+	ejnXc, eLbIy,
+	e0PI7, eFckQ,
+	eD1xd, e4fXQ,
+	eTnXF, e0qig,
+	eFBh6, em6SZ, e4DNU,
+	e5Jpu, eoUr8,
+	eL6Cj, eve2A,
+	eg4ro, ee4xT,
+	eiqGf, eCs64,
+	eVeF1, efCAU, eC1yN,
+	eHwfu, eQlIP,
+	e3XEi, eCLZL, eodAZ, eVeJS, e3KEK, ekgrN, eYq3J, eHO4W, etQvl, eScDt, e85Fc,
+	eTU58, e39gO,
+	eHTVP, etxa2, eFhZb, e50L1, eXF2V, eUP3C, eNKg4,
+	e6CzU, eD7Af,
+	eJi30, ehhW6, eWzfk, eJGsG, ePIQz, eFmjY, ekhBW, e2k9u, eSvZi,
+	eLViy, ePMgF,
+	eWY02, ejR5N, eoLaj, e3x2Z, e3e9G, exama,
+	en1Th,
+	epOGh, eoVqh,
+	eGyHd,
+	e45JD, eM9p9, e2Ody, eNEts,
+	elzcu, egIfu,
+	eTY0d, ehpmy, ehqxu, eMSlS, e2Fyn, eHmK4, eXTDu, e61zW, eybbR,
+	eyy4R, em7Xc,
+	enKod, e0pQc, ekCbR, eH1Nv, e5vVY, e5sTc, evWcw, ed1Ul, eINvD, euHjM, eACcq,
+	eLkuf, ecYTi,
+	eNCsj, eGBSz, e1O0d, eqKBP, e8UU1,
+	eqqyo,
+	egEs9, eVhC7, eZYAf,
+	eMl0w, eFap3,
+	ejhLh, eODot, eCtpI, esMrB,
+	eHFDU, elycW,
+	ekqjl, e7xvd, euVxN,
+	eoTa1, eLZUW,
+	e2uMm, evW94, ei1zf, eIAmy, eKpAe,
+	eyEhS, ek5Iv,
+	eeKJQ, edFaK,
+	ewcRw, ehVKo, eWJmp,
+	eywgs, eL3cU, eI6Wl, ewvmS, erreP, eF3SM, ee0v9, e5NQt, elopE, eBiBQ, ejrHA, egy08, eAfkx, ePtpQ, eZ3wt, eeY0p, eD4gZ, eqfVO, eTZCR, erQZw, eqnYS, enbND, eVKlK, e8wmk, ejT2Y, eL75b, ecrlY, eRMXF,
+	eJGei, eA1Cn,
+	exmyZ, eMU8m,
+	ew7HZ, e59D4,
+	elZqw, eP1Kd, e2S6c, emmz7, eguj0, eCdqv,
+	eKQOs, eQh74,
+	es6lC, edDL3, eO4DB, eQyNE, euHsP, eE3FK,
+	ekA1E, emoP5,
+	eCcFG, egunG, eQQKv, e6hPI, eLIUp, ea7OO, ecbEq, eGoXS, e4ecW, eokcu, eT5qk, ep3Yg, e4Ijn, eOi4j, e7lvM, eN1HU, esohl, eTed2,
+	eYM7h, eHFnJ,
+	e2lEg, eXpEA, e2HsI, e9Q3l, etSRC, ebnn2, eC7fl, ei8du,
+	e7oux, ebgjR,
+	eUnfH, eQEs0, ery8n,
+	e3zY2, e6KBX, exD5G, evax3,
+	eJskP, eiDmS, e5mPS, eIt9s, eEYTQ, e9W92, efk9T, euC6O,
+	eydim, eyd1p, emSuJ, eoHzi,
+	eGm5n, esGN6, eHd5U,
+	evqbD, e41Ep, eBo6L, emGqY, eSVpG,
+	eMjJW, eqi9X, eEMyJ,
+	exnQV, ewAkL, eCHEt, e158k,
+	elT4u, epjyi, ewWeQ,
+	etNrU, e3AsA, e1Rwx,
+	etckI, e5nMw, eSquO,
+	e2QrM, euAaC, eNqVS,
+	eKp6I, eaLCH, eV1Oh,
+	euT7t, eAuRI, e1sLC, eZCWg, eG9Pl,
+	eyfcC, efQVg, eJNe3,
+	eiRYx, eshne, epGhk, eDVep,
+	exNP1, e3ydz, ekNLd,
+	e2yDR, ex4WE, efCE4,
+	eXjKR, ewa4f, exlTW,
+	espSN, ebvLt, ezKrm, eCJ8b, eqX6a,
+	edM2B, eNb12, eIRsY,
+	eojxM, edDyH, eywaU, eJemZ, eFXeR, efeic,
+	eBSDp, exTrT, ezgj8,
+	eL2wf, eSUtO, eIQlM, eXUqL, ef9Ny, eh0XZ, eYr9B, e3R3s, eNDhw, emxmz, e47L5, euaan,
+	eUfnT, eje5h, eQZle,
+	ehzUn, er8Qo, eLHTS,
+	ePKeY, ejMYo, eRFL8,
+	eakGS, etdN7, el502,
+	eCGhS, eobGz, exdcy,
+	eLgT6, eqEc1, eSGtI, eeUPB,
+	eF9Py, eNn4z, e4WLk,
+	eNSpJ, e6ati, eor9N,
+	ebeup, eOXze, e5yK7,
+	eWmkU, eFQPB, eQcAS,
+	eEovL, eHvvH, etNjB,
+	es7gO, eGeZc, ejO3V, eh6pq, e6Z7A, el8Gd, eOvCL, e1Y6I,
+	ejzGy, eAWlp, eHDyX,
+	ehTxW, ecWhG,
+	eafXZ, eHWdi,
+	ehG5C, eb9eX, ex4qZ,
+	eHM8d, eXSbI, eoyOL, ekHiM,
+	eKkos, e4fwP,
+	eXoy2, eCmil,
+	exkVi, e0pZU, eXVe9,
+	eiuRs, e5P3Z, ehiZx, eOfBn,
+	eQhF3, eDytf, eNkH5, ey6Im,
+	eXpD1,
+	eWZxy, e7ZRm,
+	e3Qje, ebEBF,
+	ei1Fv, e91Vx, ewdqq, evE4x, eJVre, eaFKO, e5JFw, eMru1, eHLeN, ehUX4, eUTSA, eMO4X,
+	ef2Ha, eMuiv,
+	eCvRs, ePaHU, eiQd7, e9ju0, eXXuW,
+	eE3Tb, eWI2y,
+	eyJ7g, egWo4,
+	e3aDK, ezfoU,
+	ewF4V, egZgv, eeSyi, eBVCi, eabr7, eYPOG, ejG7t, e9jtI, eN4yP, eKGNy, es0vb, ex3sQ, eCscE,
+	eBHmn, eLikt, emgbI,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	epB7H, ePrig, eTgrw, eFpAv,
+	eR6ZC, eQum5, enD4q, eS7Nt,
+	etcft, ezziS, eBh4Y, eD0kd, e3TnN, eusMf, enQjG,
+	eQ5c9, e7jnD, eIXgo, eC5GM, evnK3, e4maT,
+	e9hF4, ekYSw, ecqDf,
+	eZSCC, e5D4f, eWlPx, eIjUI, e889y, e6E4m, eZJNE, ew0H0, emfaZ, eTjTh, ewfJO, eVvmO, eW2Yf, e6nnT, eSySV,
+	eovud, eTqvq, expb1,
+	eHr6I, etQtH, edFwE, eIJEE smithy.SchemaExtensions
+
+var ith8Z = n("CreateAccountAssociation")
+var ioRGm = n("CreateCloudConnector")
+var irt2p = n("CreateConnectorDestination")
+var ifPRN = n("CreateCredentialLocker")
+var i5kdU = n("CreateDestination")
+var iZkhZ = n("CreateEventLogConfiguration")
+var i8g4o = n("CreateManagedThing")
+var i3oRz = n("CreateNotificationConfiguration")
+var ijHH3 = n("CreateOtaTask")
+var iSXLt = n("CreateOtaTaskConfiguration")
+var iDc5x = n("CreateProvisioningProfile")
+var iaEcv = n("DeleteAccountAssociation")
+var irflS = n("DeleteCloudConnector")
+var iDyiU = n("DeleteConnectorDestination")
+var iGKnZ = n("DeleteCredentialLocker")
+var iB3qM = n("DeleteDestination")
+var ibIgx = n("DeleteEventLogConfiguration")
+var ia4cU = n("DeleteManagedThing")
+var ilx7L = n("DeleteNotificationConfiguration")
+var iM3EP = n("DeleteOtaTask")
+var i7bcs = n("DeleteOtaTaskConfiguration")
+var igi9f = n("DeleteProvisioningProfile")
+var ilm6a = n("DeregisterAccountAssociation")
+var ivNdR = n("GetAccountAssociation")
+var ijYup = n("GetCloudConnector")
+var igQ9b = n("GetConnectorDestination")
+var izf4j = n("GetCredentialLocker")
+var iUIGi = n("GetCustomEndpoint")
+var iJNpQ = n("GetDefaultEncryptionConfiguration")
+var iBqKd = n("GetDestination")
+var i2ng6 = n("GetDeviceDiscovery")
+var iO1i0 = n("GetEventLogConfiguration")
+var ie7G9 = n("GetHubConfiguration")
+var itsSW = n("GetManagedThing")
+var i5qFQ = n("GetManagedThingCapabilities")
+var iOrLB = n("GetManagedThingCertificate")
+var i8lAf = n("GetManagedThingConnectivityData")
+var iIkKz = n("GetManagedThingMetaData")
+var iCtwd = n("GetManagedThingState")
+var iSH97 = n("GetNotificationConfiguration")
+var igzJr = n("GetOtaTask")
+var ipRI6 = n("GetOtaTaskConfiguration")
+var iak60 = n("GetProvisioningProfile")
+var i9wTZ = n("GetRuntimeLogConfiguration")
+var igUeX = n("GetSchemaVersion")
+var i2XFE = n("ListAccountAssociations")
+var i6BH0 = n("ListCloudConnectors")
+var iD9xg = n("ListConnectorDestinations")
+var it1Q6 = n("ListCredentialLockers")
+var iEObQ = n("ListDestinations")
+var i3jbJ = n("ListDeviceDiscoveries")
+var iD4GG = n("ListDiscoveredDevices")
+var iInFV = n("ListEventLogConfigurations")
+var indx0 = n("ListManagedThingAccountAssociations")
+var iOZ51 = n("ListManagedThings")
+var ieHAQ = n("ListManagedThingSchemas")
+var ivJCG = n("ListNotificationConfigurations")
+var iJVAM = n("ListOtaTaskConfigurations")
+var iUapi = n("ListOtaTaskExecutions")
+var iDeN6 = n("ListOtaTasks")
+var iX9BV = n("ListProvisioningProfiles")
+var iZKya = n("ListSchemaVersions")
+var iM9Sf = n("ListTagsForResource")
+var iZu5n = n("PutDefaultEncryptionConfiguration")
+var iPVEy = n("PutHubConfiguration")
+var ifCUR = n("PutRuntimeLogConfiguration")
+var iQHEh = n("RegisterAccountAssociation")
+var iPOvg = n("RegisterCustomEndpoint")
+var itsjn = n("ResetRuntimeLogConfiguration")
+var iLFyZ = n("SendConnectorEvent")
+var iqjQN = n("SendManagedThingCommand")
+var i8ko9 = n("StartAccountAssociationRefresh")
+var iedY1 = n("StartDeviceDiscovery")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var igaaY = n("UpdateAccountAssociation")
+var iBSXA = n("UpdateCloudConnector")
+var itigL = n("UpdateConnectorDestination")
+var ioCj5 = n("UpdateDestination")
+var irVDG = n("UpdateEventLogConfiguration")
+var iYtrM = n("UpdateManagedThing")
+var ikgkQ = n("UpdateNotificationConfiguration")
+var iWaMH = n("UpdateOtaTask")
+var iaFUE = n("IotManagedIntegrations")
+var iHczt = n("AbortConfigCriteria")
+var ixTmr = n("AbortConfigCriteriaList")
+var iKP5Q = n("AbortCriteriaAction")
+var iz84r = n("AbortCriteriaFailureType")
+var irhKV = n("AccessDeniedException")
+var iAGiP = n("AccountAssociationArn")
+var ilzuA = n("AccountAssociationDescription")
+var irsvv = n("AccountAssociationErrorMessage")
+var iyFJb = n("AccountAssociationId")
+var imcqO = n("AccountAssociationItem")
+var i6coW = n("AccountAssociationListDefinition")
+var i88Tl = n("AccountAssociationName")
+var iLBcq = n("ActionName")
+var iJRDJ = n("ActionReference")
+var i94mI = n("ActionTraceId")
+var iA0dt = n("AdvertisedProductId")
+var iKGmc = n("AssociationState")
+var iZPlI = n("AttributeName")
+var ie00n = n("AttributeValue")
+var iGyU0 = n("AuthConfig")
+var iPuyN = n("AuthConfigUpdate")
+var ihwjm = n("AuthMaterial")
+var iOBxP = n("AuthMaterialName")
+var igel2 = n("AuthMaterials")
+var iJY25 = n("AuthMaterialString")
+var iTgoj = n("AuthMaterialType")
+var ioJTG = n("AuthType")
+var i4DJr = n("AuthUrl")
+var ioCUN = n("BaseRatePerMinute")
+var iOgQs = n("Brand")
+var i42qs = n("CaCertificate")
+var ip1dz = n("Capabilities")
+var i2EUb = n("CapabilityAction")
+var iGkde = n("CapabilityActionName")
+var i3jPG = n("CapabilityActions")
+var iLrWF = n("CapabilityId")
+var iVBIA = n("CapabilityName")
+var iQGfG = n("CapabilityProperties")
+var i0aWa = n("CapabilityReport")
+var igPCs = n("CapabilityReportActions")
+var idvkQ = n("CapabilityReportCapabilities")
+var itwBp = n("CapabilityReportCapability")
+var ifndz = n("CapabilityReportEndpoint")
+var iLmx1 = n("CapabilityReportEndpoints")
+var iWFs7 = n("CapabilityReportEvents")
+var iQdes = n("CapabilityReportProperties")
+var i5nOA = n("CapabilityReportVersion")
+var i6dYs = n("CapabilitySchemaItem")
+var ifWdQ = n("CapabilitySchemas")
+var im9aw = n("CapabilityVersion")
+var iq9i1 = n("CertificatePem")
+var itT51 = n("ClaimCertificate")
+var i3XS3 = n("ClaimCertificatePrivateKey")
+var iPzSf = n("Classification")
+var iMQq9 = n("ClientToken")
+var i8Wtj = n("CloudConnectorDescription")
+var ivnRI = n("CloudConnectorId")
+var iWEK6 = n("CloudConnectorType")
+var iccpY = n("ClusterId")
+var iLzrH = n("CommandCapabilities")
+var ijoIR = n("CommandCapability")
+var i5Aes = n("CommandEndpoint")
+var i6YWF = n("CommandEndpoints")
+var iVdDK = n("ConfigurationError")
+var iG4tV = n("ConfigurationErrorCode")
+var ixfdl = n("ConfigurationErrorMessage")
+var i1MQZ = n("ConfigurationState")
+var igt6R = n("ConfigurationStatus")
+var irXRE = n("ConflictException")
+var icuYT = n("ConnectivityStatus")
+var iEUYs = n("ConnectivityTimestamp")
+var iV4HA = n("ConnectorAssociationId")
+var ipW86 = n("ConnectorDestinationDescription")
+var ianjr = n("ConnectorDestinationId")
+var istvS = n("ConnectorDestinationListDefinition")
+var iQS5d = n("ConnectorDestinationName")
+var i4tsc = n("ConnectorDestinationSummary")
+var izkFX = n("ConnectorDeviceId")
+var iC4cR = n("ConnectorDeviceIdList")
+var ixNKs = n("ConnectorDeviceName")
+var i72ga = n("ConnectorEventMessage")
+var iBJED = n("ConnectorEventOperation")
+var i5MJF = n("ConnectorEventOperationVersion")
+var iifeb = n("ConnectorEventStatusCode")
+var iMPhT = n("ConnectorId")
+var iwu7q = n("ConnectorItem")
+var i7G5D = n("ConnectorList")
+var iZITA = n("ConnectorPolicyId")
+var i03K6 = n("CreatedAt")
+var i3INK = n("CredentialLockerArn")
+var iw6NR = n("CredentialLockerCreatedAt")
+var iPXc5 = n("CredentialLockerId")
+var iJKWH = n("CredentialLockerListDefinition")
+var ijJup = n("CredentialLockerName")
+var iZpDJ = n("CredentialLockerSummary")
+var iZxog = n("CustomProtocolDetail")
+var i1A8I = n("CustomProtocolDetailKey")
+var iLWNE = n("CustomProtocolDetailValue")
+var iMkj1 = n("DeleteLocalStoreAfterUpload")
+var icy23 = n("DeliveryDestinationArn")
+var iEjhU = n("DeliveryDestinationRoleArn")
+var iFQ9c = n("DeliveryDestinationType")
+var iWeoy = n("DestinationCreatedAt")
+var it6zS = n("DestinationDescription")
+var innKk = n("DestinationListDefinition")
+var isJ7e = n("DestinationName")
+var isuUV = n("DestinationSummary")
+var iRhgh = n("DestinationUpdatedAt")
+var iESkr = n("Device")
+var iJQqt = n("DeviceDiscoveryArn")
+var iN7t6 = n("DeviceDiscoveryId")
+var iUkCc = n("DeviceDiscoveryListDefinition")
+var iNqiF = n("DeviceDiscoveryStatus")
+var iSkfN = n("DeviceDiscoverySummary")
+var iY63O = n("DeviceMetadata")
+var iJKSq = n("Devices")
+var i8R8e = n("DeviceSpecificKey")
+var iXXs2 = n("DeviceType")
+var ieA9u = n("DeviceTypeList")
+var iZwkI = n("DeviceTypes")
+var i2TvG = n("DisconnectReasonValue")
+var iBZvX = n("DiscoveredAt")
+var iIdFo = n("DiscoveredDeviceListDefinition")
+var iAVpK = n("DiscoveredDeviceSummary")
+var iHUdI = n("DiscoveryAuthMaterialString")
+var imiBD = n("DiscoveryAuthMaterialType")
+var iKKUs = n("DiscoveryFinishedAt")
+var i5Lkz = n("DiscoveryModification")
+var iinTZ = n("DiscoveryStartedAt")
+var ijiDV = n("DiscoveryType")
+var iKtJd = n("DisplayName")
+var iHiVd = n("DurationInMinutes")
+var iYoTW = n("EnableAsProvisionee")
+var il397 = n("EnableAsProvisioner")
+var ig8Uk = n("EncryptionType")
+var ixUZR = n("EndpointAddress")
+var iD4Je = n("EndpointConfig")
+var iGn3Q = n("EndpointId")
+var is2OH = n("EndpointSemanticTag")
+var iRWh6 = n("EndpointType")
+var iq966 = n("EndTime")
+var iuPT3 = n("ErrorMessage")
+var iltqf = n("ErrorResourceId")
+var iwzbU = n("ErrorResourceType")
+var inZ5z = n("EventLogConfigurationListDefinition")
+var isGrQ = n("EventLogConfigurationSummary")
+var i4AmB = n("EventName")
+var iTc7z = n("EventType")
+var i5XOx = n("ExecutionNumber")
+var ihimM = n("ExponentialRolloutRate")
+var i0oL3 = n("ExtrinsicSchemaId")
+var ieZTm = n("GeneralAuthorizationName")
+var iQgJq = n("GeneralAuthorizationUpdate")
+var iBD01 = n("HubConfigurationUpdatedAt")
+var ioPcd = n("HubNetworkMode")
+var iFONO = n("HubTokenTimerExpirySettingInSeconds")
+var ihFzj = n("IncrementFactor")
+var iu22j = n("InProgressTimeoutInMinutes")
+var iOYX5 = n("InternalFailureException")
+var iw1MU = n("InternalServerException")
+var iWL9X = n("InternationalArticleNumber")
+var iZR0K = n("InvalidRequestException")
+var i0Raq = n("IoTManagedIntegrationsResourceARN")
+var iNyb9 = n("KmsKeyArn")
+var iFToF = n("LambdaArn")
+var i8myq = n("LambdaConfig")
+var iLfrx = n("LastUpdatedAt")
+var ieC8n = n("LimitExceededException")
+var iVSfO = n("LocalStoreFileRotationMaxBytes")
+var iJncc = n("LocalStoreFileRotationMaxFiles")
+var iUBwj = n("LocalStoreLocation")
+var ikeyq = n("LogConfigurationId")
+var iEq02 = n("LogLevel")
+var iE3mp = n("MacAddress")
+var inCSJ = n("ManagedThingArn")
+var iEKn1 = n("ManagedThingAssociation")
+var i4m5M = n("ManagedThingAssociationList")
+var iROap = n("ManagedThingAssociationStatus")
+var ilZYA = n("ManagedThingId")
+var iDO5x = n("ManagedThingListDefinition")
+var i82yW = n("ManagedThingSchemaListDefinition")
+var iHXQD = n("ManagedThingSchemaListItem")
+var ii5sf = n("ManagedThingSummary")
+var iOPlv = n("MatterAttributeId")
+var iYxdC = n("MatterAttributes")
+var iSWm6 = n("MatterCapabilityReport")
+var iglx6 = n("MatterCapabilityReportAttribute")
+var iWJrj = n("MatterCapabilityReportAttributes")
+var i1evB = n("MatterCapabilityReportAttributeValue")
+var i5nvM = n("MatterCapabilityReportCluster")
+var imWin = n("MatterCapabilityReportClusterRevisionId")
+var iF6Kj = n("MatterCapabilityReportClusters")
+var iGqST = n("MatterCapabilityReportCommands")
+var ixkHO = n("MatterCapabilityReportEndpoint")
+var iOab7 = n("MatterCapabilityReportEndpointClientClusters")
+var izAWA = n("MatterCapabilityReportEndpointParts")
+var iSJG3 = n("MatterCapabilityReportEndpoints")
+var iBH6Q = n("MatterCapabilityReportEndpointSemanticTags")
+var i0U2Q = n("MatterCapabilityReportEvents")
+var iHvTs = n("MatterCapabilityReportFabricIndex")
+var iGMkX = n("MatterCapabilityReportFeatureMap")
+var iQs1I = n("MatterCapabilityReportGeneratedCommands")
+var iF8Cn = n("MatterCluster")
+var iNUOO = n("MatterClusters")
+var ipF2Z = n("MatterCommandId")
+var i2u5M = n("MatterCommands")
+var iQLW1 = n("MatterEndpoint")
+var iL9ld = n("MatterEventId")
+var i4izM = n("MatterEvents")
+var iNOvi = n("MatterFields")
+var iHTPy = n("MaximumPerMinute")
+var iXYwW = n("MaxResults")
+var iTcb0 = n("MetaData")
+var iql4Y = n("MinNumberOfExecutedThings")
+var i1tiq = n("MinNumberOfRetries")
+var inZkT = n("Model")
+var iLDAO = n("Name")
+var iEW8R = n("NextToken")
+var icHY2 = n("NodeId")
+var i6yHV = n("NotificationConfigurationCreatedAt")
+var iuBhM = n("NotificationConfigurationListDefinition")
+var inAF7 = n("NotificationConfigurationSummary")
+var iaydN = n("NotificationConfigurationUpdatedAt")
+var iy3ow = n("NumberOfNotifiedThings")
+var i0CVL = n("NumberOfSucceededThings")
+var iJgF6 = n("OAuthAuthorizationUrlOutput")
+var iyKq3 = n("OAuthCompleteRedirectUrl")
+var ilUJ8 = n("OAuthConfig")
+var ilODV = n("OAuthUpdate")
+var ied3W = n("OtaDescription")
+var iWppH = n("OtaMechanism")
+var iqqFK = n("OtaNextToken")
+var ijaZt = n("OtaProtocol")
+var i7yl3 = n("OtaStatus")
+var ia3yA = n("OtaTargetQueryString")
+var iP3dv = n("OtaTaskAbortConfig")
+var iJbjS = n("OtaTaskArn")
+var iDNk7 = n("OtaTaskConfigurationId")
+var isC5V = n("OtaTaskConfigurationListDefinition")
+var iIwT3 = n("OtaTaskConfigurationName")
+var ifSzT = n("OtaTaskConfigurationSummary")
+var il8Mq = n("OtaTaskExecutionRetryConfig")
+var iUYiy = n("OtaTaskExecutionRolloutConfig")
+var iqe5N = n("OtaTaskExecutionStatus")
+var ioaxt = n("OtaTaskExecutionSummaries")
+var i6ngT = n("OtaTaskExecutionSummariesListDefinition")
+var ify6W = n("OtaTaskExecutionSummary")
+var iOQus = n("OtaTaskId")
+var ihpAG = n("OtaTaskListDefinition")
+var ivOkY = n("OtaTaskSchedulingConfig")
+var inCZy = n("OtaTaskSummary")
+var i5C7Y = n("OtaTaskTimeoutConfig")
+var iKo7E = n("OtaType")
+var i4STZ = n("Owner")
+var iff1t = n("ParentControllerId")
+var i13r5 = n("ProactiveRefreshTokenRenewal")
+var iwvJQ = n("PropertyName")
+var iJ6dN = n("ProtocolType")
+var iXtWV = n("ProvisioningProfileArn")
+var icaia = n("ProvisioningProfileId")
+var iWJ3s = n("ProvisioningProfileListDefinition")
+var ibCZO = n("ProvisioningProfileName")
+var iNfI4 = n("ProvisioningProfileStatus")
+var ijIfl = n("ProvisioningProfileSummary")
+var ial0p = n("ProvisioningStatus")
+var iK1h4 = n("ProvisioningType")
+var iHnWj = n("PushConfig")
+var iKudp = n("QueuedAt")
+var ivunP = n("ResourceNotFoundException")
+var ivJ79 = n("RetryAttempt")
+var inEbL = n("RetryConfigCriteria")
+var iCT9P = n("RetryConfigCriteriaList")
+var iL6Ug = n("RetryCriteriaFailureType")
+var icrw3 = n("Role")
+var i4bEq = n("RolloutRateIncreaseCriteria")
+var i87r9 = n("RuntimeLogConfigurations")
+var i3UjR = n("S3Url")
+var iWMZB = n("ScheduleMaintenanceWindow")
+var irVPu = n("ScheduleMaintenanceWindowList")
+var iiJN0 = n("ScheduleStartTime")
+var i8QMl = n("SchedulingConfigEndBehavior")
+var iMWZl = n("SchemaId")
+var iDiUw = n("SchemaVersionDescription")
+var iGOgL = n("SchemaVersionedId")
+var iNoP1 = n("SchemaVersionFormat")
+var i9Yc0 = n("SchemaVersionList")
+var icV1j = n("SchemaVersionListItem")
+var iSP17 = n("SchemaVersionNamespaceName")
+var iVPFR = n("SchemaVersionSchema")
+var iF3Xt = n("SchemaVersionType")
+var ideyY = n("SchemaVersionVersion")
+var ikYbV = n("SchemaVersionVisibility")
+var ih3aE = n("SecretsManager")
+var iAW6P = n("SecretsManagerArn")
+var iHEhA = n("SecretsManagerVersionId")
+var i8Ix6 = n("SerialNumber")
+var i0a0b = n("ServiceQuotaExceededException")
+var iywKk = n("ServiceUnavailableException")
+var it1yW = n("SetupAt")
+var iXixK = n("SmartHomeResourceId")
+var iHGVi = n("SmartHomeResourceType")
+var ia3My = n("SpecVersion")
+var i3YzQ = n("StartedAt")
+var iGYCb = n("StartTime")
+var i26IH = n("StateCapabilities")
+var i9QvR = n("StateCapability")
+var i63bP = n("StateEndpoint")
+var i45xw = n("StateEndpoints")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var iKRKN = n("TagsMap")
+var iH8rv = n("TagValue")
+var ih94q = n("Target")
+var i1QR4 = n("TaskProcessingDetails")
+var iD7LF = n("ThirdPartyUserId")
+var iElsC = n("ThresholdPercentage")
+var iOkKV = n("ThrottlingException")
+var iUWMG = n("TimeoutInMinutes")
+var i8Ud5 = n("TokenEndpointAuthenticationScheme")
+var iC3nH = n("TokenUrl")
+var iR7TL = n("TraceId")
+var iZNCy = n("UnauthorizedException")
+var iFw2G = n("UniversalProductCode")
+var iN0WB = n("UpdatedAt")
+var ipJsh = n("UploadLog")
+var ipncY = n("UploadPeriodMinutes")
+var iOfYK = n("ValidationException")
+var ioLoI = n("ValidationSchema")
+var iQsTi = n("WiFiSimpleSetupConfiguration")
+var i5DAp = n("CreateAccountAssociationRequest")
+var i0F5X = n("CreateAccountAssociationResponse")
+var iKI80 = n("CreateCloudConnectorRequest")
+var iOAP5 = n("CreateCloudConnectorResponse")
+var ipvwa = n("CreateConnectorDestinationRequest")
+var iuI3R = n("CreateConnectorDestinationResponse")
+var iT2Wd = n("CreateCredentialLockerRequest")
+var inG9k = n("CreateCredentialLockerResponse")
+var i9XZm = n("CreateDestinationRequest")
+var iwi1D = n("CreateDestinationResponse")
+var iNSlq = n("CreateEventLogConfigurationRequest")
+var ixfoV = n("CreateEventLogConfigurationResponse")
+var imjV1 = n("CreateManagedThingRequest")
+var i8krf = n("CreateManagedThingResponse")
+var iZMfg = n("CreateNotificationConfigurationRequest")
+var ixaNs = n("CreateNotificationConfigurationResponse")
+var iNyQW = n("CreateOtaTaskConfigurationRequest")
+var iWWYC = n("CreateOtaTaskConfigurationResponse")
+var ifB2w = n("CreateOtaTaskRequest")
+var iZD07 = n("CreateOtaTaskResponse")
+var iSgnq = n("CreateProvisioningProfileRequest")
+var i52Er = n("CreateProvisioningProfileResponse")
+var iwAeS = n("DeleteAccountAssociationRequest")
+var ieTFv = n("DeleteCloudConnectorRequest")
+var ijnXc = n("DeleteConnectorDestinationRequest")
+var i0PI7 = n("DeleteCredentialLockerRequest")
+var iD1xd = n("DeleteDestinationRequest")
+var iTnXF = n("DeleteEventLogConfigurationRequest")
+var iFBh6 = n("DeleteManagedThingRequest")
+var i5Jpu = n("DeleteNotificationConfigurationRequest")
+var iL6Cj = n("DeleteOtaTaskConfigurationRequest")
+var ig4ro = n("DeleteOtaTaskRequest")
+var iiqGf = n("DeleteProvisioningProfileRequest")
+var iVeF1 = n("DeregisterAccountAssociationRequest")
+var iHwfu = n("GetAccountAssociationRequest")
+var i3XEi = n("GetAccountAssociationResponse")
+var iTU58 = n("GetCloudConnectorRequest")
+var iHTVP = n("GetCloudConnectorResponse")
+var i6CzU = n("GetConnectorDestinationRequest")
+var iJi30 = n("GetConnectorDestinationResponse")
+var iLViy = n("GetCredentialLockerRequest")
+var iWY02 = n("GetCredentialLockerResponse")
+var in1Th = n("GetCustomEndpointRequest")
+var ipOGh = n("GetCustomEndpointResponse")
+var iGyHd = n("GetDefaultEncryptionConfigurationRequest")
+var i45JD = n("GetDefaultEncryptionConfigurationResponse")
+var ilzcu = n("GetDestinationRequest")
+var iTY0d = n("GetDestinationResponse")
+var iyy4R = n("GetDeviceDiscoveryRequest")
+var inKod = n("GetDeviceDiscoveryResponse")
+var iLkuf = n("GetEventLogConfigurationRequest")
+var iNCsj = n("GetEventLogConfigurationResponse")
+var iqqyo = n("GetHubConfigurationRequest")
+var igEs9 = n("GetHubConfigurationResponse")
+var iMl0w = n("GetManagedThingCapabilitiesRequest")
+var ijhLh = n("GetManagedThingCapabilitiesResponse")
+var iHFDU = n("GetManagedThingCertificateRequest")
+var ikqjl = n("GetManagedThingCertificateResponse")
+var ioTa1 = n("GetManagedThingConnectivityDataRequest")
+var i2uMm = n("GetManagedThingConnectivityDataResponse")
+var iyEhS = n("GetManagedThingRequest")
+var ieKJQ = n("GetManagedThingMetaDataRequest")
+var iwcRw = n("GetManagedThingMetaDataResponse")
+var iywgs = n("GetManagedThingResponse")
+var iJGei = n("GetManagedThingStateRequest")
+var ixmyZ = n("GetManagedThingStateResponse")
+var iw7HZ = n("GetNotificationConfigurationRequest")
+var ilZqw = n("GetNotificationConfigurationResponse")
+var iKQOs = n("GetOtaTaskConfigurationRequest")
+var is6lC = n("GetOtaTaskConfigurationResponse")
+var ikA1E = n("GetOtaTaskRequest")
+var iCcFG = n("GetOtaTaskResponse")
+var iYM7h = n("GetProvisioningProfileRequest")
+var i2lEg = n("GetProvisioningProfileResponse")
+var i7oux = n("GetRuntimeLogConfigurationRequest")
+var iUnfH = n("GetRuntimeLogConfigurationResponse")
+var i3zY2 = n("GetSchemaVersionRequest")
+var iJskP = n("GetSchemaVersionResponse")
+var iydim = n("ListAccountAssociationsRequest")
+var iGm5n = n("ListAccountAssociationsResponse")
+var ivqbD = n("ListCloudConnectorsRequest")
+var iMjJW = n("ListCloudConnectorsResponse")
+var ixnQV = n("ListConnectorDestinationsRequest")
+var ilT4u = n("ListConnectorDestinationsResponse")
+var itNrU = n("ListCredentialLockersRequest")
+var itckI = n("ListCredentialLockersResponse")
+var i2QrM = n("ListDestinationsRequest")
+var iKp6I = n("ListDestinationsResponse")
+var iuT7t = n("ListDeviceDiscoveriesRequest")
+var iyfcC = n("ListDeviceDiscoveriesResponse")
+var iiRYx = n("ListDiscoveredDevicesRequest")
+var ixNP1 = n("ListDiscoveredDevicesResponse")
+var i2yDR = n("ListEventLogConfigurationsRequest")
+var iXjKR = n("ListEventLogConfigurationsResponse")
+var ispSN = n("ListManagedThingAccountAssociationsRequest")
+var idM2B = n("ListManagedThingAccountAssociationsResponse")
+var iojxM = n("ListManagedThingSchemasRequest")
+var iBSDp = n("ListManagedThingSchemasResponse")
+var iL2wf = n("ListManagedThingsRequest")
+var iUfnT = n("ListManagedThingsResponse")
+var ihzUn = n("ListNotificationConfigurationsRequest")
+var iPKeY = n("ListNotificationConfigurationsResponse")
+var iakGS = n("ListOtaTaskConfigurationsRequest")
+var iCGhS = n("ListOtaTaskConfigurationsResponse")
+var iLgT6 = n("ListOtaTaskExecutionsRequest")
+var iF9Py = n("ListOtaTaskExecutionsResponse")
+var iNSpJ = n("ListOtaTasksRequest")
+var ibeup = n("ListOtaTasksResponse")
+var iWmkU = n("ListProvisioningProfilesRequest")
+var iEovL = n("ListProvisioningProfilesResponse")
+var is7gO = n("ListSchemaVersionsRequest")
+var ijzGy = n("ListSchemaVersionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var ihG5C = n("PutDefaultEncryptionConfigurationRequest")
+var iHM8d = n("PutDefaultEncryptionConfigurationResponse")
+var iKkos = n("PutHubConfigurationRequest")
+var iXoy2 = n("PutHubConfigurationResponse")
+var ixkVi = n("PutRuntimeLogConfigurationRequest")
+var iiuRs = n("RegisterAccountAssociationRequest")
+var iQhF3 = n("RegisterAccountAssociationResponse")
+var iXpD1 = n("RegisterCustomEndpointRequest")
+var iWZxy = n("RegisterCustomEndpointResponse")
+var i3Qje = n("ResetRuntimeLogConfigurationRequest")
+var ii1Fv = n("SendConnectorEventRequest")
+var if2Ha = n("SendConnectorEventResponse")
+var iCvRs = n("SendManagedThingCommandRequest")
+var iE3Tb = n("SendManagedThingCommandResponse")
+var iyJ7g = n("StartAccountAssociationRefreshRequest")
+var i3aDK = n("StartAccountAssociationRefreshResponse")
+var iwF4V = n("StartDeviceDiscoveryRequest")
+var iBHmn = n("StartDeviceDiscoveryResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ipB7H = n("UpdateAccountAssociationRequest")
+var iR6ZC = n("UpdateCloudConnectorRequest")
+var itcft = n("UpdateConnectorDestinationRequest")
+var iQ5c9 = n("UpdateDestinationRequest")
+var i9hF4 = n("UpdateEventLogConfigurationRequest")
+var iZSCC = n("UpdateManagedThingRequest")
+var iovud = n("UpdateNotificationConfigurationRequest")
+var iHr6I = n("UpdateOtaTaskRequest")
+var pUnit = p("Unit")
+var pString = p("String")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/cloud-connectors",
+	URI:  "/account-associations",
 	Code: 201}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/connector-destinations",
+	URI:  "/cloud-connectors",
 	Code: 201}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/credential-lockers",
+	URI:  "/connector-destinations",
 	Code: 201}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/destinations",
+	URI:  "/credential-lockers",
 	Code: 201}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/event-log-configurations",
+	URI:  "/destinations",
 	Code: 201}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/managed-things",
+	URI:  "/event-log-configurations",
 	Code: 201}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/notification-configurations",
+	URI:  "/managed-things",
 	Code: 201}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ota-tasks",
+	URI:  "/notification-configurations",
 	Code: 201}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ota-task-configurations",
+	URI:  "/ota-tasks",
 	Code: 201}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ota-task-configurations",
+	Code: 201}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/provisioning-profiles",
 	Code: 201}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/account-associations/{AccountAssociationId}",
-	Code: 200}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/cloud-connectors/{Identifier}",
+	URI:  "/account-associations/{AccountAssociationId}",
 	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/connector-destinations/{Identifier}",
+	URI:  "/cloud-connectors/{Identifier}",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/credential-lockers/{Identifier}",
+	URI:  "/connector-destinations/{Identifier}",
 	Code: 200}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/destinations/{Name}",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/event-log-configurations/{Id}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/managed-things/{Identifier}",
-	Code: 204}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/notification-configurations/{EventType}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/ota-tasks/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/ota-task-configurations/{Identifier}",
-	Code: 204}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/provisioning-profiles/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/managed-thing-associations/deregister",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/account-associations/{AccountAssociationId}",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/cloud-connectors/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/connector-destinations/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/credential-lockers/{Identifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/custom-endpoint",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/configuration/account/encryption",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/destinations/{Name}",
 	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/device-discoveries/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/event-log-configurations/{Id}",
 	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/hub-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/managed-things/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managed-things-capabilities/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managed-things-certificate/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/managed-things-connectivity-data/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managed-things-metadata/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managed-thing-states/{ManagedThingId}",
-	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	Code: 204}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/notification-configurations/{EventType}",
 	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/ota-tasks/{Identifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/ota-task-configurations/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	Code: 204}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/provisioning-profiles/{Identifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/runtime-log-configurations/{ManagedThingId}",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/managed-thing-associations/deregister",
 	Code: 200}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/schema-versions/{Type}/{SchemaVersionedId}",
-	Code: 200}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/account-associations",
-	Code: 200}}, DirectMask: 0x2}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/cloud-connectors",
-	Code: 200}}, DirectMask: 0x2}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/connector-destinations",
-	Code: 200}}, DirectMask: 0x2}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/credential-lockers",
-	Code: 200}}, DirectMask: 0x2}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/destinations",
-	Code: 200}}, DirectMask: 0x2}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/device-discoveries",
-	Code: 200}}, DirectMask: 0x2}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/device-discoveries/{Identifier}/devices",
-	Code: 200}}, DirectMask: 0x2}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/event-log-configurations",
-	Code: 200}}, DirectMask: 0x2}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managed-thing-associations",
-	Code: 200}}, DirectMask: 0x2}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managed-things",
-	Code: 200}}, DirectMask: 0x2}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managed-thing-schemas/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/notification-configurations",
-	Code: 200}}, DirectMask: 0x2}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/ota-task-configurations",
-	Code: 200}}, DirectMask: 0x2}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/ota-tasks/{Identifier}/devices",
-	Code: 200}}, DirectMask: 0x2}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/ota-tasks",
-	Code: 200}}, DirectMask: 0x2}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/provisioning-profiles",
-	Code: 200}}, DirectMask: 0x2}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/schema-versions/{Type}",
-	Code: 200}}, DirectMask: 0x2}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/configuration/account/encryption",
-	Code: 201}}, DirectMask: 0x2}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/hub-configuration",
-	Code: 201}}, DirectMask: 0x2}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/runtime-log-configurations/{ManagedThingId}",
-	Code: 200}}, DirectMask: 0x2}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/managed-thing-associations/register",
-	Code: 201}}, DirectMask: 0x2}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/custom-endpoint",
-	Code: 201}}, DirectMask: 0x2}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/runtime-log-configurations/{ManagedThingId}",
-	Code: 200}}, DirectMask: 0x2}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/connector-event/{ConnectorId}",
-	Code: 202}}, DirectMask: 0x2}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/managed-things-command/{ManagedThingId}",
-	Code: 202}}, DirectMask: 0x2}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/account-associations/{AccountAssociationId}/refresh",
-	Code: 200}}, DirectMask: 0x2}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/device-discoveries",
-	Code: 201}}, DirectMask: 0x2}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/account-associations/{AccountAssociationId}",
-	Code: 204}}, DirectMask: 0x2}
-var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/cloud-connectors/{Identifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/connector-destinations/{Identifier}",
-	Code: 204}}, DirectMask: 0x2}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/credential-lockers/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/custom-endpoint",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/configuration/account/encryption",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/destinations/{Name}",
-	Code: 201}}, DirectMask: 0x2}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/device-discoveries/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/event-log-configurations/{Id}",
 	Code: 200}}, DirectMask: 0x2}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/hub-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managed-things/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managed-things-capabilities/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managed-things-certificate/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/managed-things-connectivity-data/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managed-things-metadata/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managed-thing-states/{ManagedThingId}",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/notification-configurations/{EventType}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/ota-tasks/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/ota-task-configurations/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/provisioning-profiles/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/runtime-log-configurations/{ManagedThingId}",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/schema-versions/{Type}/{SchemaVersionedId}",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/account-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/cloud-connectors",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/connector-destinations",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/credential-lockers",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/destinations",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/device-discoveries",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/device-discoveries/{Identifier}/devices",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/event-log-configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managed-thing-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managed-things",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managed-thing-schemas/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/notification-configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/ota-task-configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/ota-tasks/{Identifier}/devices",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/ota-tasks",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/provisioning-profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/schema-versions/{Type}",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/configuration/account/encryption",
+	Code: 201}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/hub-configuration",
+	Code: 201}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/runtime-log-configurations/{ManagedThingId}",
+	Code: 200}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/managed-thing-associations/register",
+	Code: 201}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/custom-endpoint",
+	Code: 201}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/runtime-log-configurations/{ManagedThingId}",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/connector-event/{ConnectorId}",
+	Code: 202}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/managed-things-command/{ManagedThingId}",
+	Code: 202}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/account-associations/{AccountAssociationId}/refresh",
+	Code: 200}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/device-discoveries",
+	Code: 201}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/account-associations/{AccountAssociationId}",
+	Code: 204}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/cloud-connectors/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/connector-destinations/{Identifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/destinations/{Name}",
+	Code: 201}}, DirectMask: 0x2}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/event-log-configurations/{Id}",
+	Code: 200}}, DirectMask: 0x2}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/managed-things/{Identifier}",
 	Code: 204}}, DirectMask: 0x2}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/notification-configurations/{EventType}",
 	Code: 201}}, DirectMask: 0x2}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/ota-tasks/{Identifier}",
 	Code: 204}}, DirectMask: 0x2}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 410}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Force"}}, DirectMask: 0x10}
-var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Format"}}, DirectMask: 0x10}
-var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ConnectorDestinationId"}}, DirectMask: 0x10}
-var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
-var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Type"}}, DirectMask: 0x10}
-var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "LambdaArn"}}, DirectMask: 0x10}
-var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CloudConnectorId"}}, DirectMask: 0x10}
-var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TypeFilter"}}, DirectMask: 0x10}
-var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StatusFilter"}}, DirectMask: 0x10}
-var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ManagedThingId"}}, DirectMask: 0x10}
-var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AccountAssociationId"}}, DirectMask: 0x10}
-var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EndpointIdFilter"}}, DirectMask: 0x10}
-var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CapabilityIdFilter"}}, DirectMask: 0x10}
-var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "OwnerFilter"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CredentialLockerFilter"}}, DirectMask: 0x10}
-var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RoleFilter"}}, DirectMask: 0x10}
-var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ParentControllerIdentifierFilter"}}, DirectMask: 0x10}
-var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ConnectorPolicyIdFilter"}}, DirectMask: 0x10}
-var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ConnectorDestinationIdFilter"}}, DirectMask: 0x10}
-var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ConnectorDeviceIdFilter"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "SerialNumberFilter"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ProvisioningStatusFilter"}}, DirectMask: 0x10}
-var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "SchemaIdFilter"}}, DirectMask: 0x10}
-var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NamespaceFilter"}}, DirectMask: 0x10}
-var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "VisibilityFilter"}}, DirectMask: 0x10}
-var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "SemanticVersionFilter"}}, DirectMask: 0x10}
-var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 410}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Force"}}, DirectMask: 0x10}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Format"}}, DirectMask: 0x10}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ConnectorDestinationId"}}, DirectMask: 0x10}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Type"}}, DirectMask: 0x10}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "LambdaArn"}}, DirectMask: 0x10}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CloudConnectorId"}}, DirectMask: 0x10}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TypeFilter"}}, DirectMask: 0x10}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StatusFilter"}}, DirectMask: 0x10}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ManagedThingId"}}, DirectMask: 0x10}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AccountAssociationId"}}, DirectMask: 0x10}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EndpointIdFilter"}}, DirectMask: 0x10}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CapabilityIdFilter"}}, DirectMask: 0x10}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "OwnerFilter"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CredentialLockerFilter"}}, DirectMask: 0x10}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RoleFilter"}}, DirectMask: 0x10}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ParentControllerIdentifierFilter"}}, DirectMask: 0x10}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ConnectorPolicyIdFilter"}}, DirectMask: 0x10}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ConnectorDestinationIdFilter"}}, DirectMask: 0x10}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ConnectorDeviceIdFilter"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "SerialNumberFilter"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ProvisioningStatusFilter"}}, DirectMask: 0x10}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "SchemaIdFilter"}}, DirectMask: 0x10}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NamespaceFilter"}}, DirectMask: 0x10}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "VisibilityFilter"}}, DirectMask: 0x10}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "SemanticVersionFilter"}}, DirectMask: 0x10}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAbortConfigCriteria = smithy.SchemaMembers{List: []*smithy.Schema{&sAbortConfigCriteria_Action, &sAbortConfigCriteria_FailureType, &sAbortConfigCriteria_MinNumberOfExecutedThings, &sAbortConfigCriteria_ThresholdPercentage}}
-var m_AbortConfigCriteriaList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AbortConfigCriteriaList_member}}
-var mAbortCriteriaAction = smithy.SchemaMembers{List: []*smithy.Schema{&sAbortCriteriaAction_CANCEL}}
-var mAbortCriteriaFailureType = smithy.SchemaMembers{List: []*smithy.Schema{&sAbortCriteriaFailureType_FAILED, &sAbortCriteriaFailureType_REJECTED, &sAbortCriteriaFailureType_TIMED_OUT, &sAbortCriteriaFailureType_ALL}}
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAccountAssociationItem = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountAssociationItem_AccountAssociationId, &sAccountAssociationItem_AssociationState, &sAccountAssociationItem_ErrorMessage, &sAccountAssociationItem_ConnectorDestinationId, &sAccountAssociationItem_Name, &sAccountAssociationItem_Description, &sAccountAssociationItem_Arn}}
-var m_AccountAssociationListDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountAssociationListDefinition_member}}
-var mAssociationState = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociationState_ASSOCIATION_IN_PROGRESS, &sAssociationState_ASSOCIATION_FAILED, &sAssociationState_ASSOCIATION_SUCCEEDED, &sAssociationState_ASSOCIATION_DELETING, &sAssociationState_REFRESH_TOKEN_EXPIRED}}
-var mAuthConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthConfig_oAuth, &sAuthConfig_GeneralAuthorization}}
-var mAuthConfigUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthConfigUpdate_oAuthUpdate, &sAuthConfigUpdate_GeneralAuthorizationUpdate}}
-var mAuthMaterial = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthMaterial_SecretsManager, &sAuthMaterial_AuthMaterialName}}
-var m_AuthMaterials = smithy.SchemaMembers{List: []*smithy.Schema{&s_AuthMaterials_member}}
-var mAuthMaterialType = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthMaterialType_CUSTOM_PROTOCOL_QR_BAR_CODE, &sAuthMaterialType_WIFI_SETUP_QR_BAR_CODE, &sAuthMaterialType_ZWAVE_QR_BAR_CODE, &sAuthMaterialType_ZIGBEE_QR_BAR_CODE, &sAuthMaterialType_DISCOVERED_DEVICE, &sAuthMaterialType_PRE_ONBOARDED_CLOUD}}
-var mAuthType = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthType_OAUTH}}
-var mCapabilityAction = smithy.SchemaMembers{List: []*smithy.Schema{&sCapabilityAction_name, &sCapabilityAction_ref, &sCapabilityAction_actionTraceId, &sCapabilityAction_parameters}}
-var m_CapabilityActions = smithy.SchemaMembers{List: []*smithy.Schema{&s_CapabilityActions_member}}
-var mCapabilityReport = smithy.SchemaMembers{List: []*smithy.Schema{&sCapabilityReport_version, &sCapabilityReport_nodeId, &sCapabilityReport_endpoints}}
-var m_CapabilityReportActions = smithy.SchemaMembers{List: []*smithy.Schema{&s_CapabilityReportActions_member}}
-var m_CapabilityReportCapabilities = smithy.SchemaMembers{List: []*smithy.Schema{&s_CapabilityReportCapabilities_member}}
-var mCapabilityReportCapability = smithy.SchemaMembers{List: []*smithy.Schema{&sCapabilityReportCapability_id, &sCapabilityReportCapability_name, &sCapabilityReportCapability_version, &sCapabilityReportCapability_properties, &sCapabilityReportCapability_actions, &sCapabilityReportCapability_events}}
-var mCapabilityReportEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sCapabilityReportEndpoint_id, &sCapabilityReportEndpoint_deviceTypes, &sCapabilityReportEndpoint_capabilities}}
-var m_CapabilityReportEndpoints = smithy.SchemaMembers{List: []*smithy.Schema{&s_CapabilityReportEndpoints_member}}
-var m_CapabilityReportEvents = smithy.SchemaMembers{List: []*smithy.Schema{&s_CapabilityReportEvents_member}}
-var m_CapabilityReportProperties = smithy.SchemaMembers{List: []*smithy.Schema{&s_CapabilityReportProperties_member}}
-var mCapabilitySchemaItem = smithy.SchemaMembers{List: []*smithy.Schema{&sCapabilitySchemaItem_Format, &sCapabilitySchemaItem_CapabilityId, &sCapabilitySchemaItem_ExtrinsicId, &sCapabilitySchemaItem_ExtrinsicVersion, &sCapabilitySchemaItem_Schema}}
-var m_CapabilitySchemas = smithy.SchemaMembers{List: []*smithy.Schema{&s_CapabilitySchemas_member}}
-var mCloudConnectorType = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudConnectorType_LISTED, &sCloudConnectorType_UNLISTED}}
-var m_CommandCapabilities = smithy.SchemaMembers{List: []*smithy.Schema{&s_CommandCapabilities_member}}
-var mCommandCapability = smithy.SchemaMembers{List: []*smithy.Schema{&sCommandCapability_id, &sCommandCapability_name, &sCommandCapability_version, &sCommandCapability_actions}}
-var mCommandEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sCommandEndpoint_endpointId, &sCommandEndpoint_capabilities}}
-var m_CommandEndpoints = smithy.SchemaMembers{List: []*smithy.Schema{&s_CommandEndpoints_member}}
-var mConfigurationError = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurationError_code, &sConfigurationError_message}}
-var mConfigurationState = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurationState_ENABLED, &sConfigurationState_UPDATE_IN_PROGRESS, &sConfigurationState_UPDATE_FAILED}}
-var mConfigurationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurationStatus_error, &sConfigurationStatus_state}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var m_ConnectorDestinationListDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConnectorDestinationListDefinition_member}}
-var mConnectorDestinationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectorDestinationSummary_Name, &sConnectorDestinationSummary_Description, &sConnectorDestinationSummary_CloudConnectorId, &sConnectorDestinationSummary_Id}}
-var m_ConnectorDeviceIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConnectorDeviceIdList_member}}
-var mConnectorEventOperation = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectorEventOperation_DEVICE_COMMAND_RESPONSE, &sConnectorEventOperation_DEVICE_DISCOVERY, &sConnectorEventOperation_DEVICE_EVENT, &sConnectorEventOperation_DEVICE_COMMAND_REQUEST}}
-var mConnectorItem = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectorItem_Name, &sConnectorItem_EndpointConfig, &sConnectorItem_Description, &sConnectorItem_EndpointType, &sConnectorItem_Id, &sConnectorItem_Type}}
-var m_ConnectorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConnectorList_member}}
-var m_CredentialLockerListDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&s_CredentialLockerListDefinition_member}}
-var mCredentialLockerSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCredentialLockerSummary_Id, &sCredentialLockerSummary_Arn, &sCredentialLockerSummary_Name, &sCredentialLockerSummary_CreatedAt}}
-var m_CustomProtocolDetail = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomProtocolDetail_key, &s_CustomProtocolDetail_value}}
-var mDeliveryDestinationType = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliveryDestinationType_KINESIS}}
-var m_DestinationListDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&s_DestinationListDefinition_member}}
-var mDestinationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDestinationSummary_Description, &sDestinationSummary_DeliveryDestinationArn, &sDestinationSummary_DeliveryDestinationType, &sDestinationSummary_Name, &sDestinationSummary_RoleArn}}
-var mDevice = smithy.SchemaMembers{List: []*smithy.Schema{&sDevice_ConnectorDeviceId, &sDevice_ConnectorDeviceName, &sDevice_CapabilityReport, &sDevice_CapabilitySchemas, &sDevice_DeviceMetadata}}
-var m_DeviceDiscoveryListDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeviceDiscoveryListDefinition_member}}
-var mDeviceDiscoveryStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDeviceDiscoveryStatus_RUNNING, &sDeviceDiscoveryStatus_SUCCEEDED, &sDeviceDiscoveryStatus_FAILED, &sDeviceDiscoveryStatus_TIMED_OUT}}
-var mDeviceDiscoverySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDeviceDiscoverySummary_Id, &sDeviceDiscoverySummary_DiscoveryType, &sDeviceDiscoverySummary_Status}}
-var m_Devices = smithy.SchemaMembers{List: []*smithy.Schema{&s_Devices_member}}
-var m_DeviceTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeviceTypeList_member}}
-var m_DeviceTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeviceTypes_member}}
-var mDisconnectReasonValue = smithy.SchemaMembers{List: []*smithy.Schema{&sDisconnectReasonValue_AUTH_ERROR, &sDisconnectReasonValue_CLIENT_INITIATED_DISCONNECT, &sDisconnectReasonValue_CLIENT_ERROR, &sDisconnectReasonValue_CONNECTION_LOST, &sDisconnectReasonValue_DUPLICATE_CLIENTID, &sDisconnectReasonValue_FORBIDDEN_ACCESS, &sDisconnectReasonValue_MQTT_KEEP_ALIVE_TIMEOUT, &sDisconnectReasonValue_SERVER_ERROR, &sDisconnectReasonValue_SERVER_INITIATED_DISCONNECT, &sDisconnectReasonValue_THROTTLED, &sDisconnectReasonValue_WEBSOCKET_TTL_EXPIRATION, &sDisconnectReasonValue_CUSTOMAUTH_TTL_EXPIRATION, &sDisconnectReasonValue_UNKNOWN, &sDisconnectReasonValue_NONE}, Hash: &hDisconnectReasonValue}
-var m_DiscoveredDeviceListDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&s_DiscoveredDeviceListDefinition_member}}
-var mDiscoveredDeviceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoveredDeviceSummary_ConnectorDeviceId, &sDiscoveredDeviceSummary_ConnectorDeviceName, &sDiscoveredDeviceSummary_DeviceTypes, &sDiscoveredDeviceSummary_ManagedThingId, &sDiscoveredDeviceSummary_Modification, &sDiscoveredDeviceSummary_DiscoveredAt, &sDiscoveredDeviceSummary_Brand, &sDiscoveredDeviceSummary_Model, &sDiscoveredDeviceSummary_AuthenticationMaterial}, Hash: &hDiscoveredDeviceSummary}
-var mDiscoveryAuthMaterialType = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoveryAuthMaterialType_ZWAVE_INSTALL_CODE}}
-var mDiscoveryModification = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoveryModification_DISCOVERED, &sDiscoveryModification_UPDATED, &sDiscoveryModification_NO_CHANGE}}
-var mDiscoveryType = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoveryType_ZWAVE, &sDiscoveryType_ZIGBEE, &sDiscoveryType_CLOUD, &sDiscoveryType_CUSTOM, &sDiscoveryType_CONTROLLER_CAPABILITY_REDISCOVERY}}
-var mEncryptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionType_MANAGED_INTEGRATIONS_DEFAULT_ENCRYPTION, &sEncryptionType_CUSTOMER_KEY_ENCRYPTION}}
-var mEndpointConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointConfig_lambda}}
-var mEndpointType = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointType_LAMBDA}}
-var m_EventLogConfigurationListDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventLogConfigurationListDefinition_member}}
-var mEventLogConfigurationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEventLogConfigurationSummary_Id, &sEventLogConfigurationSummary_ResourceType, &sEventLogConfigurationSummary_ResourceId, &sEventLogConfigurationSummary_EventLogLevel}}
-var mEventType = smithy.SchemaMembers{List: []*smithy.Schema{&sEventType_DEVICE_COMMAND, &sEventType_DEVICE_COMMAND_REQUEST, &sEventType_DEVICE_DISCOVERY_STATUS, &sEventType_DEVICE_EVENT, &sEventType_DEVICE_LIFE_CYCLE, &sEventType_DEVICE_STATE, &sEventType_DEVICE_OTA, &sEventType_DEVICE_WSS, &sEventType_CONNECTOR_ASSOCIATION, &sEventType_ACCOUNT_ASSOCIATION, &sEventType_CONNECTOR_ERROR_REPORT}, Hash: &hEventType}
-var mExponentialRolloutRate = smithy.SchemaMembers{List: []*smithy.Schema{&sExponentialRolloutRate_BaseRatePerMinute, &sExponentialRolloutRate_IncrementFactor, &sExponentialRolloutRate_RateIncreaseCriteria}}
-var mGeneralAuthorizationName = smithy.SchemaMembers{List: []*smithy.Schema{&sGeneralAuthorizationName_AuthMaterialName}}
-var mGeneralAuthorizationUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sGeneralAuthorizationUpdate_AuthMaterialsToAdd, &sGeneralAuthorizationUpdate_AuthMaterialsToUpdate}}
-var mHubNetworkMode = smithy.SchemaMembers{List: []*smithy.Schema{&sHubNetworkMode_STANDARD, &sHubNetworkMode_NETWORK_WIDE_EXCLUSION}}
-var mInternalFailureException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalFailureException_Message}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mInvalidRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidRequestException_Message}}
-var mLambdaConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sLambdaConfig_arn}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Message}}
-var mLogLevel = smithy.SchemaMembers{List: []*smithy.Schema{&sLogLevel_DEBUG, &sLogLevel_ERROR, &sLogLevel_INFO, &sLogLevel_WARN}}
-var mManagedThingAssociation = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedThingAssociation_ManagedThingId, &sManagedThingAssociation_AccountAssociationId, &sManagedThingAssociation_ManagedThingAssociationStatus}}
-var m_ManagedThingAssociationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedThingAssociationList_member}}
-var mManagedThingAssociationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedThingAssociationStatus_PRE_ASSOCIATED, &sManagedThingAssociationStatus_ASSOCIATED}}
-var m_ManagedThingListDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedThingListDefinition_member}}
-var m_ManagedThingSchemaListDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedThingSchemaListDefinition_member}}
-var mManagedThingSchemaListItem = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedThingSchemaListItem_EndpointId, &sManagedThingSchemaListItem_CapabilityId, &sManagedThingSchemaListItem_Schema}}
-var mManagedThingSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedThingSummary_Id, &sManagedThingSummary_Arn, &sManagedThingSummary_AdvertisedProductId, &sManagedThingSummary_Brand, &sManagedThingSummary_Classification, &sManagedThingSummary_ConnectorDeviceId, &sManagedThingSummary_ConnectorPolicyId, &sManagedThingSummary_ConnectorDestinationId, &sManagedThingSummary_Model, &sManagedThingSummary_Name, &sManagedThingSummary_Owner, &sManagedThingSummary_CredentialLockerId, &sManagedThingSummary_ParentControllerId, &sManagedThingSummary_ProvisioningStatus, &sManagedThingSummary_Role, &sManagedThingSummary_SerialNumber, &sManagedThingSummary_CreatedAt, &sManagedThingSummary_UpdatedAt, &sManagedThingSummary_ActivatedAt}, Hash: &hManagedThingSummary}
-var mMatterCapabilityReport = smithy.SchemaMembers{List: []*smithy.Schema{&sMatterCapabilityReport_version, &sMatterCapabilityReport_nodeId, &sMatterCapabilityReport_endpoints}}
-var mMatterCapabilityReportAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sMatterCapabilityReportAttribute_id, &sMatterCapabilityReportAttribute_name, &sMatterCapabilityReportAttribute_value}}
-var m_MatterCapabilityReportAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatterCapabilityReportAttributes_member}}
-var mMatterCapabilityReportCluster = smithy.SchemaMembers{List: []*smithy.Schema{&sMatterCapabilityReportCluster_id, &sMatterCapabilityReportCluster_revision, &sMatterCapabilityReportCluster_publicId, &sMatterCapabilityReportCluster_name, &sMatterCapabilityReportCluster_specVersion, &sMatterCapabilityReportCluster_attributes, &sMatterCapabilityReportCluster_commands, &sMatterCapabilityReportCluster_events, &sMatterCapabilityReportCluster_featureMap, &sMatterCapabilityReportCluster_generatedCommands, &sMatterCapabilityReportCluster_fabricIndex}, Hash: &hMatterCapabilityReportCluster}
-var m_MatterCapabilityReportClusters = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatterCapabilityReportClusters_member}}
-var m_MatterCapabilityReportCommands = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatterCapabilityReportCommands_member}}
-var mMatterCapabilityReportEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sMatterCapabilityReportEndpoint_id, &sMatterCapabilityReportEndpoint_deviceTypes, &sMatterCapabilityReportEndpoint_clusters, &sMatterCapabilityReportEndpoint_parts, &sMatterCapabilityReportEndpoint_semanticTags, &sMatterCapabilityReportEndpoint_clientClusters}}
-var m_MatterCapabilityReportEndpointClientClusters = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatterCapabilityReportEndpointClientClusters_member}}
-var m_MatterCapabilityReportEndpointParts = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatterCapabilityReportEndpointParts_member}}
-var m_MatterCapabilityReportEndpoints = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatterCapabilityReportEndpoints_member}}
-var m_MatterCapabilityReportEndpointSemanticTags = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatterCapabilityReportEndpointSemanticTags_member}}
-var m_MatterCapabilityReportEvents = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatterCapabilityReportEvents_member}}
-var m_MatterCapabilityReportGeneratedCommands = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatterCapabilityReportGeneratedCommands_member}}
-var mMatterCluster = smithy.SchemaMembers{List: []*smithy.Schema{&sMatterCluster_id, &sMatterCluster_attributes, &sMatterCluster_commands, &sMatterCluster_events}}
-var m_MatterClusters = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatterClusters_member}}
-var m_MatterCommands = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatterCommands_key, &s_MatterCommands_value}}
-var mMatterEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sMatterEndpoint_id, &sMatterEndpoint_clusters}}
-var m_MatterEvents = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatterEvents_key, &s_MatterEvents_value}}
-var m_MetaData = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetaData_key, &s_MetaData_value}}
-var m_NotificationConfigurationListDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotificationConfigurationListDefinition_member}}
-var mNotificationConfigurationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationConfigurationSummary_EventType, &sNotificationConfigurationSummary_DestinationName}}
-var mOAuthConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOAuthConfig_authUrl, &sOAuthConfig_tokenUrl, &sOAuthConfig_scope, &sOAuthConfig_tokenEndpointAuthenticationScheme, &sOAuthConfig_oAuthCompleteRedirectUrl, &sOAuthConfig_proactiveRefreshTokenRenewal}}
-var mOAuthUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sOAuthUpdate_oAuthCompleteRedirectUrl, &sOAuthUpdate_proactiveRefreshTokenRenewal}}
-var mOtaMechanism = smithy.SchemaMembers{List: []*smithy.Schema{&sOtaMechanism_PUSH}}
-var mOtaProtocol = smithy.SchemaMembers{List: []*smithy.Schema{&sOtaProtocol_HTTP}}
-var mOtaStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sOtaStatus_IN_PROGRESS, &sOtaStatus_CANCELED, &sOtaStatus_COMPLETED, &sOtaStatus_DELETION_IN_PROGRESS, &sOtaStatus_SCHEDULED}}
-var mOtaTaskAbortConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOtaTaskAbortConfig_AbortConfigCriteriaList}}
-var m_OtaTaskConfigurationListDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&s_OtaTaskConfigurationListDefinition_member}}
-var mOtaTaskConfigurationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sOtaTaskConfigurationSummary_TaskConfigurationId, &sOtaTaskConfigurationSummary_Name, &sOtaTaskConfigurationSummary_CreatedAt}}
-var mOtaTaskExecutionRetryConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOtaTaskExecutionRetryConfig_RetryConfigCriteria}}
-var mOtaTaskExecutionRolloutConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOtaTaskExecutionRolloutConfig_ExponentialRolloutRate, &sOtaTaskExecutionRolloutConfig_MaximumPerMinute}}
-var mOtaTaskExecutionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sOtaTaskExecutionStatus_QUEUED, &sOtaTaskExecutionStatus_IN_PROGRESS, &sOtaTaskExecutionStatus_SUCCEEDED, &sOtaTaskExecutionStatus_FAILED, &sOtaTaskExecutionStatus_TIMED_OUT, &sOtaTaskExecutionStatus_REJECTED, &sOtaTaskExecutionStatus_REMOVED, &sOtaTaskExecutionStatus_CANCELED}}
-var mOtaTaskExecutionSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&sOtaTaskExecutionSummaries_TaskExecutionSummary, &sOtaTaskExecutionSummaries_ManagedThingId}}
-var m_OtaTaskExecutionSummariesListDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&s_OtaTaskExecutionSummariesListDefinition_member}}
-var mOtaTaskExecutionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sOtaTaskExecutionSummary_ExecutionNumber, &sOtaTaskExecutionSummary_LastUpdatedAt, &sOtaTaskExecutionSummary_QueuedAt, &sOtaTaskExecutionSummary_RetryAttempt, &sOtaTaskExecutionSummary_StartedAt, &sOtaTaskExecutionSummary_Status}}
-var m_OtaTaskListDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&s_OtaTaskListDefinition_member}}
-var mOtaTaskSchedulingConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOtaTaskSchedulingConfig_EndBehavior, &sOtaTaskSchedulingConfig_EndTime, &sOtaTaskSchedulingConfig_MaintenanceWindows, &sOtaTaskSchedulingConfig_StartTime}}
-var mOtaTaskSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sOtaTaskSummary_TaskId, &sOtaTaskSummary_TaskArn, &sOtaTaskSummary_CreatedAt, &sOtaTaskSummary_LastUpdatedAt, &sOtaTaskSummary_TaskConfigurationId, &sOtaTaskSummary_Status}}
-var mOtaTaskTimeoutConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOtaTaskTimeoutConfig_InProgressTimeoutInMinutes}}
-var mOtaType = smithy.SchemaMembers{List: []*smithy.Schema{&sOtaType_ONE_TIME, &sOtaType_CONTINUOUS}}
-var mProactiveRefreshTokenRenewal = smithy.SchemaMembers{List: []*smithy.Schema{&sProactiveRefreshTokenRenewal_enabled, &sProactiveRefreshTokenRenewal_DaysBeforeRenewal}}
-var mProtocolType = smithy.SchemaMembers{List: []*smithy.Schema{&sProtocolType_ZWAVE, &sProtocolType_ZIGBEE, &sProtocolType_CUSTOM}}
-var m_ProvisioningProfileListDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProvisioningProfileListDefinition_member}}
-var mProvisioningProfileStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sProvisioningProfileStatus_CREATE_IN_PROGRESS, &sProvisioningProfileStatus_CREATE_FAILED, &sProvisioningProfileStatus_CREATED, &sProvisioningProfileStatus_DELETE_IN_PROGRESS, &sProvisioningProfileStatus_DELETE_FAILED}}
-var mProvisioningProfileSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sProvisioningProfileSummary_Name, &sProvisioningProfileSummary_Id, &sProvisioningProfileSummary_Arn, &sProvisioningProfileSummary_ProvisioningType, &sProvisioningProfileSummary_Status}}
-var mProvisioningStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sProvisioningStatus_UNASSOCIATED, &sProvisioningStatus_PRE_ASSOCIATED, &sProvisioningStatus_DISCOVERED, &sProvisioningStatus_ACTIVATED, &sProvisioningStatus_DELETION_FAILED, &sProvisioningStatus_DELETE_IN_PROGRESS, &sProvisioningStatus_ISOLATED, &sProvisioningStatus_DELETED}}
-var mProvisioningType = smithy.SchemaMembers{List: []*smithy.Schema{&sProvisioningType_FLEET_PROVISIONING, &sProvisioningType_JITR}}
-var mPushConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sPushConfig_AbortConfig, &sPushConfig_RolloutConfig, &sPushConfig_TimeoutConfig}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_ResourceId, &sResourceNotFoundException_ResourceType}}
-var mRetryConfigCriteria = smithy.SchemaMembers{List: []*smithy.Schema{&sRetryConfigCriteria_FailureType, &sRetryConfigCriteria_MinNumberOfRetries}}
-var m_RetryConfigCriteriaList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RetryConfigCriteriaList_member}}
-var mRetryCriteriaFailureType = smithy.SchemaMembers{List: []*smithy.Schema{&sRetryCriteriaFailureType_FAILED, &sRetryCriteriaFailureType_TIMED_OUT, &sRetryCriteriaFailureType_ALL}}
-var mRole = smithy.SchemaMembers{List: []*smithy.Schema{&sRole_CONTROLLER, &sRole_DEVICE}}
-var mRolloutRateIncreaseCriteria = smithy.SchemaMembers{List: []*smithy.Schema{&sRolloutRateIncreaseCriteria_numberOfNotifiedThings, &sRolloutRateIncreaseCriteria_numberOfSucceededThings}}
-var mRuntimeLogConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&sRuntimeLogConfigurations_LogLevel, &sRuntimeLogConfigurations_LogFlushLevel, &sRuntimeLogConfigurations_LocalStoreLocation, &sRuntimeLogConfigurations_LocalStoreFileRotationMaxFiles, &sRuntimeLogConfigurations_LocalStoreFileRotationMaxBytes, &sRuntimeLogConfigurations_UploadLog, &sRuntimeLogConfigurations_UploadPeriodMinutes, &sRuntimeLogConfigurations_DeleteLocalStoreAfterUpload}}
-var mScheduleMaintenanceWindow = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleMaintenanceWindow_DurationInMinutes, &sScheduleMaintenanceWindow_StartTime}}
-var m_ScheduleMaintenanceWindowList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScheduleMaintenanceWindowList_member}}
-var mSchedulingConfigEndBehavior = smithy.SchemaMembers{List: []*smithy.Schema{&sSchedulingConfigEndBehavior_STOP_ROLLOUT, &sSchedulingConfigEndBehavior_CANCEL, &sSchedulingConfigEndBehavior_FORCE_CANCEL}}
-var mSchemaVersionFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaVersionFormat_AWS, &sSchemaVersionFormat_ZCL, &sSchemaVersionFormat_CONNECTOR}}
-var m_SchemaVersionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SchemaVersionList_member}}
-var mSchemaVersionListItem = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaVersionListItem_SchemaId, &sSchemaVersionListItem_Type, &sSchemaVersionListItem_Description, &sSchemaVersionListItem_Namespace, &sSchemaVersionListItem_SemanticVersion, &sSchemaVersionListItem_Visibility}}
-var mSchemaVersionType = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaVersionType_CAPABILITY, &sSchemaVersionType_DEFINITION}}
-var mSchemaVersionVisibility = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaVersionVisibility_PUBLIC, &sSchemaVersionVisibility_PRIVATE}}
-var mSecretsManager = smithy.SchemaMembers{List: []*smithy.Schema{&sSecretsManager_arn, &sSecretsManager_versionId}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_Message}}
-var m_StateCapabilities = smithy.SchemaMembers{List: []*smithy.Schema{&s_StateCapabilities_member}}
-var mStateCapability = smithy.SchemaMembers{List: []*smithy.Schema{&sStateCapability_id, &sStateCapability_name, &sStateCapability_version, &sStateCapability_properties}}
-var mStateEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sStateEndpoint_endpointId, &sStateEndpoint_capabilities}}
-var m_StateEndpoints = smithy.SchemaMembers{List: []*smithy.Schema{&s_StateEndpoints_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagsMap_key, &s_TagsMap_value}}
-var m_Target = smithy.SchemaMembers{List: []*smithy.Schema{&s_Target_member}}
-var mTaskProcessingDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskProcessingDetails_NumberOfCanceledThings, &sTaskProcessingDetails_NumberOfFailedThings, &sTaskProcessingDetails_NumberOfInProgressThings, &sTaskProcessingDetails_numberOfQueuedThings, &sTaskProcessingDetails_numberOfRejectedThings, &sTaskProcessingDetails_numberOfRemovedThings, &sTaskProcessingDetails_numberOfSucceededThings, &sTaskProcessingDetails_numberOfTimedOutThings, &sTaskProcessingDetails_processingTargets}, Hash: &hTaskProcessingDetails}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mTokenEndpointAuthenticationScheme = smithy.SchemaMembers{List: []*smithy.Schema{&sTokenEndpointAuthenticationScheme_HTTP_BASIC, &sTokenEndpointAuthenticationScheme_REQUEST_BODY_CREDENTIALS}}
-var mUnauthorizedException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnauthorizedException_Message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mWiFiSimpleSetupConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sWiFiSimpleSetupConfiguration_EnableAsProvisioner, &sWiFiSimpleSetupConfiguration_EnableAsProvisionee, &sWiFiSimpleSetupConfiguration_TimeoutInMinutes}}
-var mCreateAccountAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccountAssociationRequest_ClientToken, &sCreateAccountAssociationRequest_ConnectorDestinationId, &sCreateAccountAssociationRequest_Name, &sCreateAccountAssociationRequest_Description, &sCreateAccountAssociationRequest_Tags, &sCreateAccountAssociationRequest_GeneralAuthorization}}
-var mCreateAccountAssociationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccountAssociationResponse_OAuthAuthorizationUrl, &sCreateAccountAssociationResponse_AccountAssociationId, &sCreateAccountAssociationResponse_AssociationState, &sCreateAccountAssociationResponse_Arn}}
-var mCreateCloudConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCloudConnectorRequest_Name, &sCreateCloudConnectorRequest_EndpointConfig, &sCreateCloudConnectorRequest_Description, &sCreateCloudConnectorRequest_EndpointType, &sCreateCloudConnectorRequest_ClientToken}}
-var mCreateCloudConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCloudConnectorResponse_Id}}
-var mCreateConnectorDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateConnectorDestinationRequest_Name, &sCreateConnectorDestinationRequest_Description, &sCreateConnectorDestinationRequest_CloudConnectorId, &sCreateConnectorDestinationRequest_AuthType, &sCreateConnectorDestinationRequest_AuthConfig, &sCreateConnectorDestinationRequest_SecretsManager, &sCreateConnectorDestinationRequest_ClientToken}}
-var mCreateConnectorDestinationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateConnectorDestinationResponse_Id}}
-var mCreateCredentialLockerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCredentialLockerRequest_Name, &sCreateCredentialLockerRequest_ClientToken, &sCreateCredentialLockerRequest_Tags}}
-var mCreateCredentialLockerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCredentialLockerResponse_Id, &sCreateCredentialLockerResponse_Arn, &sCreateCredentialLockerResponse_CreatedAt}}
-var mCreateDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDestinationRequest_DeliveryDestinationArn, &sCreateDestinationRequest_DeliveryDestinationType, &sCreateDestinationRequest_Name, &sCreateDestinationRequest_RoleArn, &sCreateDestinationRequest_ClientToken, &sCreateDestinationRequest_Description, &sCreateDestinationRequest_Tags}}
-var mCreateDestinationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDestinationResponse_Name}}
-var mCreateEventLogConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEventLogConfigurationRequest_ResourceType, &sCreateEventLogConfigurationRequest_ResourceId, &sCreateEventLogConfigurationRequest_EventLogLevel, &sCreateEventLogConfigurationRequest_ClientToken}}
-var mCreateEventLogConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEventLogConfigurationResponse_Id}}
-var mCreateManagedThingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateManagedThingRequest_Role, &sCreateManagedThingRequest_Owner, &sCreateManagedThingRequest_CredentialLockerId, &sCreateManagedThingRequest_AuthenticationMaterial, &sCreateManagedThingRequest_AuthenticationMaterialType, &sCreateManagedThingRequest_WiFiSimpleSetupConfiguration, &sCreateManagedThingRequest_SerialNumber, &sCreateManagedThingRequest_Brand, &sCreateManagedThingRequest_Model, &sCreateManagedThingRequest_Name, &sCreateManagedThingRequest_CapabilityReport, &sCreateManagedThingRequest_CapabilitySchemas, &sCreateManagedThingRequest_Capabilities, &sCreateManagedThingRequest_ClientToken, &sCreateManagedThingRequest_Classification, &sCreateManagedThingRequest_Tags, &sCreateManagedThingRequest_MetaData}, Hash: &hCreateManagedThingRequest}
-var mCreateManagedThingResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateManagedThingResponse_Id, &sCreateManagedThingResponse_Arn, &sCreateManagedThingResponse_CreatedAt}}
-var mCreateNotificationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNotificationConfigurationRequest_EventType, &sCreateNotificationConfigurationRequest_DestinationName, &sCreateNotificationConfigurationRequest_ClientToken, &sCreateNotificationConfigurationRequest_Tags}}
-var mCreateNotificationConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNotificationConfigurationResponse_EventType}}
-var mCreateOtaTaskConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOtaTaskConfigurationRequest_Description, &sCreateOtaTaskConfigurationRequest_Name, &sCreateOtaTaskConfigurationRequest_PushConfig, &sCreateOtaTaskConfigurationRequest_ClientToken}}
-var mCreateOtaTaskConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOtaTaskConfigurationResponse_TaskConfigurationId}}
-var mCreateOtaTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOtaTaskRequest_Description, &sCreateOtaTaskRequest_S3Url, &sCreateOtaTaskRequest_Protocol, &sCreateOtaTaskRequest_Target, &sCreateOtaTaskRequest_TaskConfigurationId, &sCreateOtaTaskRequest_OtaMechanism, &sCreateOtaTaskRequest_OtaType, &sCreateOtaTaskRequest_OtaTargetQueryString, &sCreateOtaTaskRequest_ClientToken, &sCreateOtaTaskRequest_OtaSchedulingConfig, &sCreateOtaTaskRequest_OtaTaskExecutionRetryConfig, &sCreateOtaTaskRequest_Tags}, Hash: &hCreateOtaTaskRequest}
-var mCreateOtaTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOtaTaskResponse_TaskId, &sCreateOtaTaskResponse_TaskArn, &sCreateOtaTaskResponse_Description}}
-var mCreateProvisioningProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProvisioningProfileRequest_ProvisioningType, &sCreateProvisioningProfileRequest_CaCertificate, &sCreateProvisioningProfileRequest_ClaimCertificate, &sCreateProvisioningProfileRequest_Name, &sCreateProvisioningProfileRequest_ClientToken, &sCreateProvisioningProfileRequest_Tags}}
-var mCreateProvisioningProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProvisioningProfileResponse_Arn, &sCreateProvisioningProfileResponse_Name, &sCreateProvisioningProfileResponse_ProvisioningType, &sCreateProvisioningProfileResponse_Id, &sCreateProvisioningProfileResponse_Status, &sCreateProvisioningProfileResponse_ClaimCertificate, &sCreateProvisioningProfileResponse_ClaimCertificatePrivateKey}}
-var mDeleteAccountAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAccountAssociationRequest_AccountAssociationId}}
-var mDeleteCloudConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCloudConnectorRequest_Identifier}}
-var mDeleteConnectorDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteConnectorDestinationRequest_Identifier}}
-var mDeleteCredentialLockerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCredentialLockerRequest_Identifier}}
-var mDeleteDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDestinationRequest_Name}}
-var mDeleteEventLogConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEventLogConfigurationRequest_Id}}
-var mDeleteManagedThingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteManagedThingRequest_Identifier, &sDeleteManagedThingRequest_Force}}
-var mDeleteNotificationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteNotificationConfigurationRequest_EventType}}
-var mDeleteOtaTaskConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteOtaTaskConfigurationRequest_Identifier}}
-var mDeleteOtaTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteOtaTaskRequest_Identifier}}
-var mDeleteProvisioningProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProvisioningProfileRequest_Identifier}}
-var mDeregisterAccountAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterAccountAssociationRequest_ManagedThingId, &sDeregisterAccountAssociationRequest_AccountAssociationId}}
-var mGetAccountAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountAssociationRequest_AccountAssociationId}}
-var mGetAccountAssociationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountAssociationResponse_AccountAssociationId, &sGetAccountAssociationResponse_AssociationState, &sGetAccountAssociationResponse_ErrorMessage, &sGetAccountAssociationResponse_ConnectorDestinationId, &sGetAccountAssociationResponse_Name, &sGetAccountAssociationResponse_Description, &sGetAccountAssociationResponse_Arn, &sGetAccountAssociationResponse_OAuthAuthorizationUrl, &sGetAccountAssociationResponse_Tags, &sGetAccountAssociationResponse_GeneralAuthorization}, Hash: &hGetAccountAssociationResponse}
-var mGetCloudConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCloudConnectorRequest_Identifier}}
-var mGetCloudConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCloudConnectorResponse_Name, &sGetCloudConnectorResponse_EndpointConfig, &sGetCloudConnectorResponse_Description, &sGetCloudConnectorResponse_EndpointType, &sGetCloudConnectorResponse_Id, &sGetCloudConnectorResponse_Type}}
-var mGetConnectorDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConnectorDestinationRequest_Identifier}}
-var mGetConnectorDestinationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConnectorDestinationResponse_Name, &sGetConnectorDestinationResponse_Description, &sGetConnectorDestinationResponse_CloudConnectorId, &sGetConnectorDestinationResponse_Id, &sGetConnectorDestinationResponse_AuthType, &sGetConnectorDestinationResponse_AuthConfig, &sGetConnectorDestinationResponse_SecretsManager, &sGetConnectorDestinationResponse_OAuthCompleteRedirectUrl}}
-var mGetCredentialLockerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCredentialLockerRequest_Identifier}}
-var mGetCredentialLockerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCredentialLockerResponse_Id, &sGetCredentialLockerResponse_Arn, &sGetCredentialLockerResponse_Name, &sGetCredentialLockerResponse_CreatedAt, &sGetCredentialLockerResponse_Tags}}
-var mGetCustomEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCustomEndpointResponse_EndpointAddress}}
-var mGetDefaultEncryptionConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDefaultEncryptionConfigurationResponse_configurationStatus, &sGetDefaultEncryptionConfigurationResponse_encryptionType, &sGetDefaultEncryptionConfigurationResponse_kmsKeyArn}}
-var mGetDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDestinationRequest_Name}}
-var mGetDestinationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDestinationResponse_Description, &sGetDestinationResponse_DeliveryDestinationArn, &sGetDestinationResponse_DeliveryDestinationType, &sGetDestinationResponse_Name, &sGetDestinationResponse_RoleArn, &sGetDestinationResponse_CreatedAt, &sGetDestinationResponse_UpdatedAt, &sGetDestinationResponse_Tags}}
-var mGetDeviceDiscoveryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeviceDiscoveryRequest_Identifier}}
-var mGetDeviceDiscoveryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeviceDiscoveryResponse_Id, &sGetDeviceDiscoveryResponse_Arn, &sGetDeviceDiscoveryResponse_DiscoveryType, &sGetDeviceDiscoveryResponse_Status, &sGetDeviceDiscoveryResponse_StartedAt, &sGetDeviceDiscoveryResponse_ControllerId, &sGetDeviceDiscoveryResponse_ConnectorAssociationId, &sGetDeviceDiscoveryResponse_AccountAssociationId, &sGetDeviceDiscoveryResponse_FinishedAt, &sGetDeviceDiscoveryResponse_Tags}, Hash: &hGetDeviceDiscoveryResponse}
-var mGetEventLogConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventLogConfigurationRequest_Id}}
-var mGetEventLogConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventLogConfigurationResponse_Id, &sGetEventLogConfigurationResponse_ResourceType, &sGetEventLogConfigurationResponse_ResourceId, &sGetEventLogConfigurationResponse_EventLogLevel}}
-var mGetHubConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetHubConfigurationResponse_HubTokenTimerExpirySettingInSeconds, &sGetHubConfigurationResponse_UpdatedAt}}
-var mGetManagedThingCapabilitiesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedThingCapabilitiesRequest_Identifier}}
-var mGetManagedThingCapabilitiesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedThingCapabilitiesResponse_ManagedThingId, &sGetManagedThingCapabilitiesResponse_Capabilities, &sGetManagedThingCapabilitiesResponse_CapabilityReport}}
-var mGetManagedThingCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedThingCertificateRequest_Identifier}}
-var mGetManagedThingCertificateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedThingCertificateResponse_ManagedThingId, &sGetManagedThingCertificateResponse_CertificatePem}}
-var mGetManagedThingConnectivityDataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedThingConnectivityDataRequest_Identifier}}
-var mGetManagedThingConnectivityDataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedThingConnectivityDataResponse_ManagedThingId, &sGetManagedThingConnectivityDataResponse_Connected, &sGetManagedThingConnectivityDataResponse_Timestamp, &sGetManagedThingConnectivityDataResponse_DisconnectReason}}
-var mGetManagedThingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedThingRequest_Identifier}}
-var mGetManagedThingMetaDataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedThingMetaDataRequest_Identifier}}
-var mGetManagedThingMetaDataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedThingMetaDataResponse_ManagedThingId, &sGetManagedThingMetaDataResponse_MetaData}}
-var mGetManagedThingResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedThingResponse_Id, &sGetManagedThingResponse_Arn, &sGetManagedThingResponse_Owner, &sGetManagedThingResponse_CredentialLockerId, &sGetManagedThingResponse_AdvertisedProductId, &sGetManagedThingResponse_Role, &sGetManagedThingResponse_ProvisioningStatus, &sGetManagedThingResponse_Name, &sGetManagedThingResponse_Model, &sGetManagedThingResponse_Brand, &sGetManagedThingResponse_SerialNumber, &sGetManagedThingResponse_UniversalProductCode, &sGetManagedThingResponse_InternationalArticleNumber, &sGetManagedThingResponse_ConnectorPolicyId, &sGetManagedThingResponse_ConnectorDestinationId, &sGetManagedThingResponse_ConnectorDeviceId, &sGetManagedThingResponse_DeviceSpecificKey, &sGetManagedThingResponse_MacAddress, &sGetManagedThingResponse_ParentControllerId, &sGetManagedThingResponse_Classification, &sGetManagedThingResponse_CreatedAt, &sGetManagedThingResponse_UpdatedAt, &sGetManagedThingResponse_ActivatedAt, &sGetManagedThingResponse_HubNetworkMode, &sGetManagedThingResponse_MetaData, &sGetManagedThingResponse_Tags, &sGetManagedThingResponse_WiFiSimpleSetupConfiguration}, Hash: &hGetManagedThingResponse}
-var mGetManagedThingStateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedThingStateRequest_ManagedThingId}}
-var mGetManagedThingStateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedThingStateResponse_Endpoints}}
-var mGetNotificationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNotificationConfigurationRequest_EventType}}
-var mGetNotificationConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNotificationConfigurationResponse_EventType, &sGetNotificationConfigurationResponse_DestinationName, &sGetNotificationConfigurationResponse_CreatedAt, &sGetNotificationConfigurationResponse_UpdatedAt, &sGetNotificationConfigurationResponse_Tags}}
-var mGetOtaTaskConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOtaTaskConfigurationRequest_Identifier}}
-var mGetOtaTaskConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOtaTaskConfigurationResponse_TaskConfigurationId, &sGetOtaTaskConfigurationResponse_Name, &sGetOtaTaskConfigurationResponse_PushConfig, &sGetOtaTaskConfigurationResponse_Description, &sGetOtaTaskConfigurationResponse_CreatedAt}}
-var mGetOtaTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOtaTaskRequest_Identifier}}
-var mGetOtaTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOtaTaskResponse_TaskId, &sGetOtaTaskResponse_TaskArn, &sGetOtaTaskResponse_Description, &sGetOtaTaskResponse_S3Url, &sGetOtaTaskResponse_Protocol, &sGetOtaTaskResponse_OtaType, &sGetOtaTaskResponse_OtaTargetQueryString, &sGetOtaTaskResponse_OtaMechanism, &sGetOtaTaskResponse_Target, &sGetOtaTaskResponse_CreatedAt, &sGetOtaTaskResponse_LastUpdatedAt, &sGetOtaTaskResponse_TaskConfigurationId, &sGetOtaTaskResponse_TaskProcessingDetails, &sGetOtaTaskResponse_OtaSchedulingConfig, &sGetOtaTaskResponse_OtaTaskExecutionRetryConfig, &sGetOtaTaskResponse_Status, &sGetOtaTaskResponse_Tags}, Hash: &hGetOtaTaskResponse}
-var mGetProvisioningProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProvisioningProfileRequest_Identifier}}
-var mGetProvisioningProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProvisioningProfileResponse_Arn, &sGetProvisioningProfileResponse_Name, &sGetProvisioningProfileResponse_ProvisioningType, &sGetProvisioningProfileResponse_Id, &sGetProvisioningProfileResponse_Status, &sGetProvisioningProfileResponse_ClaimCertificate, &sGetProvisioningProfileResponse_Tags}}
-var mGetRuntimeLogConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuntimeLogConfigurationRequest_ManagedThingId}}
-var mGetRuntimeLogConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuntimeLogConfigurationResponse_ManagedThingId, &sGetRuntimeLogConfigurationResponse_RuntimeLogConfigurations}}
-var mGetSchemaVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSchemaVersionRequest_Type, &sGetSchemaVersionRequest_SchemaVersionedId, &sGetSchemaVersionRequest_Format}}
-var mGetSchemaVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSchemaVersionResponse_SchemaId, &sGetSchemaVersionResponse_Type, &sGetSchemaVersionResponse_Description, &sGetSchemaVersionResponse_Namespace, &sGetSchemaVersionResponse_SemanticVersion, &sGetSchemaVersionResponse_Visibility, &sGetSchemaVersionResponse_Schema}}
-var mListAccountAssociationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountAssociationsRequest_ConnectorDestinationId, &sListAccountAssociationsRequest_MaxResults, &sListAccountAssociationsRequest_NextToken}}
-var mListAccountAssociationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountAssociationsResponse_Items, &sListAccountAssociationsResponse_NextToken}}
-var mListCloudConnectorsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCloudConnectorsRequest_Type, &sListCloudConnectorsRequest_LambdaArn, &sListCloudConnectorsRequest_MaxResults, &sListCloudConnectorsRequest_NextToken}}
-var mListCloudConnectorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCloudConnectorsResponse_Items, &sListCloudConnectorsResponse_NextToken}}
-var mListConnectorDestinationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListConnectorDestinationsRequest_CloudConnectorId, &sListConnectorDestinationsRequest_NextToken, &sListConnectorDestinationsRequest_MaxResults}}
-var mListConnectorDestinationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListConnectorDestinationsResponse_ConnectorDestinationList, &sListConnectorDestinationsResponse_NextToken}}
-var mListCredentialLockersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCredentialLockersRequest_NextToken, &sListCredentialLockersRequest_MaxResults}}
-var mListCredentialLockersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCredentialLockersResponse_Items, &sListCredentialLockersResponse_NextToken}}
-var mListDestinationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDestinationsRequest_NextToken, &sListDestinationsRequest_MaxResults}}
-var mListDestinationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDestinationsResponse_DestinationList, &sListDestinationsResponse_NextToken}}
-var mListDeviceDiscoveriesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeviceDiscoveriesRequest_NextToken, &sListDeviceDiscoveriesRequest_MaxResults, &sListDeviceDiscoveriesRequest_TypeFilter, &sListDeviceDiscoveriesRequest_StatusFilter}}
-var mListDeviceDiscoveriesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeviceDiscoveriesResponse_Items, &sListDeviceDiscoveriesResponse_NextToken}}
-var mListDiscoveredDevicesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDiscoveredDevicesRequest_Identifier, &sListDiscoveredDevicesRequest_NextToken, &sListDiscoveredDevicesRequest_MaxResults}}
-var mListDiscoveredDevicesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDiscoveredDevicesResponse_Items, &sListDiscoveredDevicesResponse_NextToken}}
-var mListEventLogConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventLogConfigurationsRequest_NextToken, &sListEventLogConfigurationsRequest_MaxResults}}
-var mListEventLogConfigurationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventLogConfigurationsResponse_EventLogConfigurationList, &sListEventLogConfigurationsResponse_NextToken}}
-var mListManagedThingAccountAssociationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedThingAccountAssociationsRequest_ManagedThingId, &sListManagedThingAccountAssociationsRequest_AccountAssociationId, &sListManagedThingAccountAssociationsRequest_MaxResults, &sListManagedThingAccountAssociationsRequest_NextToken}}
-var mListManagedThingAccountAssociationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedThingAccountAssociationsResponse_Items, &sListManagedThingAccountAssociationsResponse_NextToken}}
-var mListManagedThingSchemasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedThingSchemasRequest_Identifier, &sListManagedThingSchemasRequest_EndpointIdFilter, &sListManagedThingSchemasRequest_CapabilityIdFilter, &sListManagedThingSchemasRequest_NextToken, &sListManagedThingSchemasRequest_MaxResults}}
-var mListManagedThingSchemasResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedThingSchemasResponse_Items, &sListManagedThingSchemasResponse_NextToken}}
-var mListManagedThingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedThingsRequest_OwnerFilter, &sListManagedThingsRequest_CredentialLockerFilter, &sListManagedThingsRequest_RoleFilter, &sListManagedThingsRequest_ParentControllerIdentifierFilter, &sListManagedThingsRequest_ConnectorPolicyIdFilter, &sListManagedThingsRequest_ConnectorDestinationIdFilter, &sListManagedThingsRequest_ConnectorDeviceIdFilter, &sListManagedThingsRequest_SerialNumberFilter, &sListManagedThingsRequest_ProvisioningStatusFilter, &sListManagedThingsRequest_NextToken, &sListManagedThingsRequest_MaxResults}, Hash: &hListManagedThingsRequest}
-var mListManagedThingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedThingsResponse_Items, &sListManagedThingsResponse_NextToken}}
-var mListNotificationConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotificationConfigurationsRequest_MaxResults, &sListNotificationConfigurationsRequest_NextToken}}
-var mListNotificationConfigurationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotificationConfigurationsResponse_NotificationConfigurationList, &sListNotificationConfigurationsResponse_NextToken}}
-var mListOtaTaskConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOtaTaskConfigurationsRequest_NextToken, &sListOtaTaskConfigurationsRequest_MaxResults}}
-var mListOtaTaskConfigurationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOtaTaskConfigurationsResponse_Items, &sListOtaTaskConfigurationsResponse_NextToken}}
-var mListOtaTaskExecutionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOtaTaskExecutionsRequest_Identifier, &sListOtaTaskExecutionsRequest_NextToken, &sListOtaTaskExecutionsRequest_MaxResults}}
-var mListOtaTaskExecutionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOtaTaskExecutionsResponse_ExecutionSummaries, &sListOtaTaskExecutionsResponse_NextToken}}
-var mListOtaTasksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOtaTasksRequest_NextToken, &sListOtaTasksRequest_MaxResults}}
-var mListOtaTasksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOtaTasksResponse_Tasks, &sListOtaTasksResponse_NextToken}}
-var mListProvisioningProfilesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProvisioningProfilesRequest_NextToken, &sListProvisioningProfilesRequest_MaxResults}}
-var mListProvisioningProfilesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProvisioningProfilesResponse_Items, &sListProvisioningProfilesResponse_NextToken}}
-var mListSchemaVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSchemaVersionsRequest_Type, &sListSchemaVersionsRequest_MaxResults, &sListSchemaVersionsRequest_NextToken, &sListSchemaVersionsRequest_SchemaId, &sListSchemaVersionsRequest_Namespace, &sListSchemaVersionsRequest_Visibility, &sListSchemaVersionsRequest_SemanticVersion}}
-var mListSchemaVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSchemaVersionsResponse_Items, &sListSchemaVersionsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mPutDefaultEncryptionConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDefaultEncryptionConfigurationRequest_encryptionType, &sPutDefaultEncryptionConfigurationRequest_kmsKeyArn}}
-var mPutDefaultEncryptionConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDefaultEncryptionConfigurationResponse_configurationStatus, &sPutDefaultEncryptionConfigurationResponse_encryptionType, &sPutDefaultEncryptionConfigurationResponse_kmsKeyArn}}
-var mPutHubConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutHubConfigurationRequest_HubTokenTimerExpirySettingInSeconds}}
-var mPutHubConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutHubConfigurationResponse_HubTokenTimerExpirySettingInSeconds}}
-var mPutRuntimeLogConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRuntimeLogConfigurationRequest_ManagedThingId, &sPutRuntimeLogConfigurationRequest_RuntimeLogConfigurations}}
-var mRegisterAccountAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterAccountAssociationRequest_ManagedThingId, &sRegisterAccountAssociationRequest_AccountAssociationId, &sRegisterAccountAssociationRequest_DeviceDiscoveryId}}
-var mRegisterAccountAssociationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterAccountAssociationResponse_AccountAssociationId, &sRegisterAccountAssociationResponse_DeviceDiscoveryId, &sRegisterAccountAssociationResponse_ManagedThingId}}
-var mRegisterCustomEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterCustomEndpointResponse_EndpointAddress}}
-var mResetRuntimeLogConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResetRuntimeLogConfigurationRequest_ManagedThingId}}
-var mSendConnectorEventRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendConnectorEventRequest_ConnectorId, &sSendConnectorEventRequest_UserId, &sSendConnectorEventRequest_Operation, &sSendConnectorEventRequest_OperationVersion, &sSendConnectorEventRequest_StatusCode, &sSendConnectorEventRequest_Message, &sSendConnectorEventRequest_DeviceDiscoveryId, &sSendConnectorEventRequest_ConnectorDeviceId, &sSendConnectorEventRequest_TraceId, &sSendConnectorEventRequest_Devices, &sSendConnectorEventRequest_MatterEndpoint}, Hash: &hSendConnectorEventRequest}
-var mSendConnectorEventResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSendConnectorEventResponse_ConnectorId}}
-var mSendManagedThingCommandRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendManagedThingCommandRequest_ManagedThingId, &sSendManagedThingCommandRequest_Endpoints, &sSendManagedThingCommandRequest_ConnectorAssociationId, &sSendManagedThingCommandRequest_AccountAssociationId}}
-var mSendManagedThingCommandResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSendManagedThingCommandResponse_TraceId}}
-var mStartAccountAssociationRefreshRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartAccountAssociationRefreshRequest_AccountAssociationId}}
-var mStartAccountAssociationRefreshResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartAccountAssociationRefreshResponse_OAuthAuthorizationUrl}}
-var mStartDeviceDiscoveryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDeviceDiscoveryRequest_DiscoveryType, &sStartDeviceDiscoveryRequest_CustomProtocolDetail, &sStartDeviceDiscoveryRequest_ControllerIdentifier, &sStartDeviceDiscoveryRequest_ConnectorAssociationIdentifier, &sStartDeviceDiscoveryRequest_AccountAssociationId, &sStartDeviceDiscoveryRequest_AuthenticationMaterial, &sStartDeviceDiscoveryRequest_AuthenticationMaterialType, &sStartDeviceDiscoveryRequest_ClientToken, &sStartDeviceDiscoveryRequest_Tags, &sStartDeviceDiscoveryRequest_ConnectorDeviceIdList, &sStartDeviceDiscoveryRequest_Protocol, &sStartDeviceDiscoveryRequest_EndDeviceIdentifier}, Hash: &hStartDeviceDiscoveryRequest}
-var mStartDeviceDiscoveryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDeviceDiscoveryResponse_Id, &sStartDeviceDiscoveryResponse_StartedAt}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateAccountAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccountAssociationRequest_AccountAssociationId, &sUpdateAccountAssociationRequest_Name, &sUpdateAccountAssociationRequest_Description}}
-var mUpdateCloudConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCloudConnectorRequest_Identifier, &sUpdateCloudConnectorRequest_Name, &sUpdateCloudConnectorRequest_Description}}
-var mUpdateConnectorDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateConnectorDestinationRequest_Identifier, &sUpdateConnectorDestinationRequest_Description, &sUpdateConnectorDestinationRequest_Name, &sUpdateConnectorDestinationRequest_AuthType, &sUpdateConnectorDestinationRequest_AuthConfig, &sUpdateConnectorDestinationRequest_SecretsManager}}
-var mUpdateDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDestinationRequest_Name, &sUpdateDestinationRequest_DeliveryDestinationArn, &sUpdateDestinationRequest_DeliveryDestinationType, &sUpdateDestinationRequest_RoleArn, &sUpdateDestinationRequest_Description}}
-var mUpdateEventLogConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEventLogConfigurationRequest_Id, &sUpdateEventLogConfigurationRequest_EventLogLevel}}
-var mUpdateManagedThingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateManagedThingRequest_Identifier, &sUpdateManagedThingRequest_Owner, &sUpdateManagedThingRequest_CredentialLockerId, &sUpdateManagedThingRequest_SerialNumber, &sUpdateManagedThingRequest_WiFiSimpleSetupConfiguration, &sUpdateManagedThingRequest_Brand, &sUpdateManagedThingRequest_Model, &sUpdateManagedThingRequest_Name, &sUpdateManagedThingRequest_CapabilityReport, &sUpdateManagedThingRequest_CapabilitySchemas, &sUpdateManagedThingRequest_Capabilities, &sUpdateManagedThingRequest_Classification, &sUpdateManagedThingRequest_HubNetworkMode, &sUpdateManagedThingRequest_MetaData}, Hash: &hUpdateManagedThingRequest}
-var mUpdateNotificationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNotificationConfigurationRequest_EventType, &sUpdateNotificationConfigurationRequest_DestinationName}}
-var mUpdateOtaTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateOtaTaskRequest_Identifier, &sUpdateOtaTaskRequest_Description, &sUpdateOtaTaskRequest_TaskConfigurationId}}
+var mHczt = l(&sa6Lp, &sbY7h, &s0YzA, &s9fYF)
+var mxTmr = l(&sLexo)
+var mKP5Q = l(&sRTyy)
+var mz84r = l(&smL5Z, &sh8MF, &ssMoK, &s5Kp1)
+var mrhKV = l(&sxSnA)
+var mmcqO = l(&s6Ws1, &suGaG, &sBZDd, &sn3U7, &sDN5R, &shpKs, &sSIjf)
+var m6coW = l(&s7dr6)
+var mKGmc = l(&sToI6, &sumd3, &st5ql, &sqFqf, &sXiUt)
+var mGyU0 = l(&sNtEe, &syiSx)
+var mPuyN = l(&s1gdf, &sCqFT)
+var mhwjm = l(&sucFm, &sVtUO)
+var mgel2 = l(&s1u4O)
+var mTgoj = l(&srPCJ, &sFLfc, &sjg0a, &sIuWH, &sBzrw, &scOJa)
+var moJTG = l(&sc7VJ)
+var m2EUb = l(&s7WUV, &sG4Eb, &sDYKv, &sa83L)
+var m3jPG = l(&s1k8Q)
+var m0aWa = l(&ssWbh, &st1H3, &sgAim)
+var mgPCs = l(&sce4x)
+var mdvkQ = l(&se0U9)
+var mtwBp = l(&scQaQ, &s5Tbm, &s53RC, &syjsX, &sZNM7, &sv9Av)
+var mfndz = l(&sm8Eu, &sGotp, &syR0t)
+var mLmx1 = l(&sHFQj)
+var mWFs7 = l(&sBef0)
+var mQdes = l(&sg6yJ)
+var m6dYs = l(&soXnA, &s9XVC, &sHG80, &s8or5, &sk0dt)
+var mfWdQ = l(&sAoC6)
+var mWEK6 = l(&s9bvB, &sWrFb)
+var mLzrH = l(&s4w02)
+var mjoIR = l(&sO0lY, &sjXrz, &soF5q, &sZK65)
+var m5Aes = l(&sMxlQ, &s2aps)
+var m6YWF = l(&s9Z5T)
+var mVdDK = l(&sNl2n, &s7KjM)
+var m1MQZ = l(&sFFz7, &slWyF, &swCgV)
+var mgt6R = l(&s6SSx, &s00aV)
+var mrXRE = l(&sNc7w)
+var mstvS = l(&s9ZuZ)
+var m4tsc = l(&sDiZi, &ssIP6, &sEOCe, &s5ih5)
+var mC4cR = l(&sqb4A)
+var mBJED = l(&sAkGV, &sCH2A, &saUqz, &sC9Di)
+var mwu7q = l(&shHNr, &s6JTV, &s74pU, &slUmr, &sZzOp, &syfRU)
+var m7G5D = l(&stxuD)
+var mJKWH = l(&smkKN)
+var mZpDJ = l(&sfdTk, &s555X, &se4Cc, &s4GQL)
+var mZxog = l(&sNMqn, &syeLf)
+var mFQ9c = l(&sR6oX)
+var mnnKk = l(&seOP6)
+var msuUV = l(&sEXTf, &sFSMy, &sAOFK, &sW7fo, &sGqvG)
+var mESkr = l(&sJzFo, &s9uUI, &sjn2T, &sFKFt, &se2fU)
+var mUkCc = l(&sETcI)
+var mNqiF = l(&sVZFw, &someI, &s47XK, &swhb9)
+var mSkfN = l(&sZTft, &sghxv, &sEfXv)
+var mJKSq = l(&snipu)
+var meA9u = l(&sJp7b)
+var mZwkI = l(&s7JoZ)
+var m2TvG = lh(&h2TvG, &sXlps, &sxVYy, &sGVQj, &s9nhB, &s546P, &s2EHS, &sNNTW, &s8KJs, &swz0O, &sqUIB, &sZhc1, &skrCZ, &sZNpj, &si9TS)
+var mIdFo = l(&sRtvV)
+var mAVpK = lh(&hAVpK, &s975c, &sBeGu, &s55Xw, &sQI0X, &sWeE6, &sA7t4, &sgKha, &sTOJ6, &sjczl)
+var mmiBD = l(&swBf0)
+var m5Lkz = l(&sTzYZ, &sMRSy, &sCDxW)
+var mjiDV = l(&sb0XE, &s8KZD, &so2cM, &skYQv, &sPsZ7)
+var mg8Uk = l(&sjdgS, &sm1fM)
+var mD4Je = l(&sWTps)
+var mRWh6 = l(&syTpY)
+var mnZ5z = l(&sOSZF)
+var msGrQ = l(&sRes7, &ssnh8, &sGRjA, &sZSkb)
+var mTc7z = lh(&hTc7z, &siOYx, &stbL1, &sth63, &sR8mC, &sHPUq, &sYrse, &sarS8, &sUWjp, &sY1rJ, &smMAv, &scr4g)
+var mhimM = l(&sedjA, &sbwPD, &szDjE)
+var meZTm = l(&sZjIa)
+var mQgJq = l(&sPU1E, &sdO7t)
+var moPcd = l(&sA4rQ, &sAqTY)
+var mOYX5 = l(&sPDHb)
+var mw1MU = l(&svx6u)
+var mZR0K = l(&siqIo)
+var m8myq = l(&sutWQ)
+var meC8n = l(&sSrIW)
+var mEq02 = l(&sNeR2, &spGBv, &sPEIy, &sB75m)
+var mEKn1 = l(&sKblS, &skvdu, &s4qCU)
+var m4m5M = l(&sJapx)
+var mROap = l(&s1MKd, &sljaa)
+var mDO5x = l(&sO7Ct)
+var m82yW = l(&sPNcH)
+var mHXQD = l(&sJAYy, &sDcn2, &suTUa)
+var mi5sf = lh(&hi5sf, &sm8XH, &sQxQK, &sguVd, &sIiFb, &svkWH, &sm5Zn, &s4qn9, &sF5Re, &s8DbJ, &sf04T, &sLEkm, &sVOCe, &slpQB, &svW0P, &s7Pgs, &slZzv, &sHcdz, &sAgSd, &sj6CA)
+var mSWm6 = l(&sAqT1, &sqtQB, &shXOz)
+var mglx6 = l(&sA9l8, &sGSAv, &s7OMg)
+var mWJrj = l(&s9tfA)
+var m5nvM = lh(&h5nvM, &sm4KL, &svex8, &s9arv, &stmis, &s3c8M, &s5ZBC, &suMfC, &s8kBQ, &srqco, &sKH0B, &sRFfY)
+var mF6Kj = l(&sKuVM)
+var mGqST = l(&sqtD8)
+var mxkHO = l(&sm9vf, &sRW0C, &s9HY0, &s0k4j, &s0PQ0, &sU6IE)
+var mOab7 = l(&sLkV3)
+var mzAWA = l(&spGej)
+var mSJG3 = l(&s3btL)
+var mBH6Q = l(&s4ALz)
+var m0U2Q = l(&sDkQp)
+var mQs1I = l(&sNdZ1)
+var mF8Cn = l(&sDbny, &sYIfQ, &sGC33, &sn2if)
+var mNUOO = l(&sorNa)
+var m2u5M = l(&sOkkw, &sfsNm)
+var mQLW1 = l(&sgzbe, &sWWIF)
+var m4izM = l(&saPF9, &suIBp)
+var mTcb0 = l(&srdw3, &ss8WS)
+var muBhM = l(&seHE8)
+var mnAF7 = l(&sz9UV, &sxypc)
+var mlUJ8 = l(&sVkKB, &sgaLV, &sAgPC, &s5rtm, &sSHPS, &sNAcP)
+var mlODV = l(&sA8YM, &svnG0)
+var mWppH = l(&s42JJ)
+var mjaZt = l(&sH01g)
+var m7yl3 = l(&slwal, &shg9q, &s2vOi, &s3tiM, &s2nRI)
+var mP3dv = l(&sVBEh)
+var msC5V = l(&sdrUx)
+var mfSzT = l(&sKm6K, &s11Pu, &swhJQ)
+var ml8Mq = l(&sSTXV)
+var mUYiy = l(&sdnGb, &szRze)
+var mqe5N = l(&s9Y6k, &slIAh, &sAzle, &sPh9P, &sbe2V, &s631K, &sCRDA, &s9gKS)
+var moaxt = l(&sgSnJ, &swMlG)
+var m6ngT = l(&sZMJP)
+var mfy6W = l(&s12hp, &szEzf, &sdK5O, &swXuT, &sMBdj, &shSne)
+var mhpAG = l(&sr7V8)
+var mvOkY = l(&sPL73, &sjwoi, &sc0Xu, &ssqnb)
+var mnCZy = l(&sPkOI, &shMR8, &sKGgV, &sXzS8, &sdjeS, &sqIYU)
+var m5C7Y = l(&sRWrs)
+var mKo7E = l(&stWDl, &sKGEe)
+var m13r5 = l(&sIoYr, &sGhso)
+var mJ6dN = l(&s0W6N, &suHcS, &sBZzS)
+var mWJ3s = l(&sP1Au)
+var mNfI4 = l(&sx7hu, &s4QKx, &sPxjn, &sjnQz, &ssfeM)
+var mjIfl = l(&sS6pQ, &sqqdh, &sTs08, &sdyIe, &so2WT)
+var mal0p = l(&scMga, &sCSOB, &sjClW, &sigIL, &sIDiX, &sIFWW, &sDPvv, &snit9)
+var mK1h4 = l(&sl2LJ, &sfJNj)
+var mHnWj = l(&speHe, &skaRv, &sljTm)
+var mvunP = l(&sYgrR, &sPVt0, &szgDS)
+var mnEbL = l(&s8OS0, &s0Vei)
+var mCT9P = l(&svdDN)
+var mL6Ug = l(&sKNEk, &suGGb, &smzSi)
+var mcrw3 = l(&svMS5, &srTu1)
+var m4bEq = l(&sn4Mc, &sbc7l)
+var m87r9 = l(&sNl9M, &swYTg, &s6G6O, &sB1Kz, &sUSjn, &snYpX, &slvgg, &sLwas)
+var mWMZB = l(&sJDl7, &sgUlg)
+var mrVPu = l(&sYVpT)
+var m8QMl = l(&szUOw, &sPMP1, &s7pSm)
+var mNoP1 = l(&seg7W, &sSYlM, &spRXb)
+var m9Yc0 = l(&sIDZr)
+var mcV1j = l(&sywH9, &sG8rg, &sCY2I, &stW3n, &s10pp, &sAFy2)
+var mF3Xt = l(&s5Xh8, &s5xVl)
+var mkYbV = l(&sHn6G, &s9B3J)
+var mh3aE = l(&snBMY, &sP32S)
+var m0a0b = l(&sCqnO)
+var mywKk = l(&sdz7I)
+var m26IH = l(&sPgGF)
+var m9QvR = l(&sP43F, &s4c7j, &s0qSI, &sjjeI)
+var m63bP = l(&sSWPj, &sHw61)
+var m45xw = l(&s61Fc)
+var mB7IJ = l(&suv5f)
+var mKRKN = l(&sH8Qe, &sr0GT)
+var mh94q = l(&sbp0B)
+var m1QR4 = lh(&h1QR4, &swzfE, &sjB1b, &sqPyF, &sXprp, &s4um8, &sMZji, &sPzG9, &sq9QR, &sivuO)
+var mOkKV = l(&smGb8)
+var m8Ud5 = l(&sNgZi, &srwoR)
+var mZNCy = l(&sPGSX)
+var mOfYK = l(&sd9Ix)
+var mQsTi = l(&srDKH, &sgNqL, &sLyuE)
+var m5DAp = l(&shZQE, &sZ2IP, &sqKsy, &sFsXC, &sbmZt, &sSLJD)
+var m0F5X = l(&sDjB4, &scZ0l, &s9VxS, &sVPJj)
+var mKI80 = l(&sfBbf, &sBxGd, &sl8oO, &sAPL5, &sBKyM)
+var mOAP5 = l(&soi61)
+var mpvwa = l(&sWZ04, &shUAO, &sLQTQ, &spUuO, &sO6l4, &sVMNN, &syXhp)
+var muI3R = l(&sqezS)
+var mT2Wd = l(&sfO0K, &saJ9w, &stLSc)
+var mnG9k = l(&sL6AL, &sILBf, &s7h6E)
+var m9XZm = l(&sWNes, &s473V, &szhbG, &sgJiq, &spTjr, &srrUm, &sIMc7)
+var mwi1D = l(&snqqC)
+var mNSlq = l(&ssmAz, &srr6Q, &swL4B, &sw9XR)
+var mxfoV = l(&skDkk)
+var mmjV1 = lh(&hmjV1, &sgXqs, &srCOU, &su9ox, &sEMTS, &sK8Q6, &s8n1Y, &sk9pn, &sdaKE, &sYe5w, &s5UPC, &smrwi, &sOsEd, &s30Pq, &sSkvD, &svNKF, &sYIme, &sSRT8)
+var m8krf = l(&skaA5, &sPaEe, &skzNJ)
+var mZMfg = l(&s3fJO, &sPGfT, &slKEf, &sA7lS)
+var mxaNs = l(&sw9UC)
+var mNyQW = l(&s8DJH, &sTqOh, &sJYin, &sjKGz)
+var mWWYC = l(&sC9eH)
+var mfB2w = lh(&hfB2w, &sk1f6, &sQiNq, &s8Xfm, &sSTKQ, &sK9Ci, &sDmiA, &szLkv, &sFQnr, &sd7iV, &sxd26, &s0aOH, &skT6j)
+var mZD07 = l(&shCAl, &sloh8, &sLcUS)
+var mSgnq = l(&sKWZj, &s99x8, &sDqB0, &svk1z, &sXQGd, &sZ30e)
+var m52Er = l(&sAjWl, &sO510, &scPGA, &sZFJ8, &sHepK, &spqgz, &sTqTa)
+var mwAeS = l(&sM2Iw)
+var meTFv = l(&skpRs)
+var mjnXc = l(&sLbIy)
+var m0PI7 = l(&sFckQ)
+var mD1xd = l(&s4fXQ)
+var mTnXF = l(&s0qig)
+var mFBh6 = l(&sm6SZ, &s4DNU)
+var m5Jpu = l(&soUr8)
+var mL6Cj = l(&sve2A)
+var mg4ro = l(&se4xT)
+var miqGf = l(&sCs64)
+var mVeF1 = l(&sfCAU, &sC1yN)
+var mHwfu = l(&sQlIP)
+var m3XEi = lh(&h3XEi, &sCLZL, &sodAZ, &sVeJS, &s3KEK, &skgrN, &sYq3J, &sHO4W, &stQvl, &sScDt, &s85Fc)
+var mTU58 = l(&s39gO)
+var mHTVP = l(&stxa2, &sFhZb, &s50L1, &sXF2V, &sUP3C, &sNKg4)
+var m6CzU = l(&sD7Af)
+var mJi30 = l(&shhW6, &sWzfk, &sJGsG, &sPIQz, &sFmjY, &skhBW, &s2k9u, &sSvZi)
+var mLViy = l(&sPMgF)
+var mWY02 = l(&sjR5N, &soLaj, &s3x2Z, &s3e9G, &sxama)
+var mpOGh = l(&soVqh)
+var m45JD = l(&sM9p9, &s2Ody, &sNEts)
+var mlzcu = l(&sgIfu)
+var mTY0d = l(&shpmy, &shqxu, &sMSlS, &s2Fyn, &sHmK4, &sXTDu, &s61zW, &sybbR)
+var myy4R = l(&sm7Xc)
+var mnKod = lh(&hnKod, &s0pQc, &skCbR, &sH1Nv, &s5vVY, &s5sTc, &svWcw, &sd1Ul, &sINvD, &suHjM, &sACcq)
+var mLkuf = l(&scYTi)
+var mNCsj = l(&sGBSz, &s1O0d, &sqKBP, &s8UU1)
+var mgEs9 = l(&sVhC7, &sZYAf)
+var mMl0w = l(&sFap3)
+var mjhLh = l(&sODot, &sCtpI, &ssMrB)
+var mHFDU = l(&slycW)
+var mkqjl = l(&s7xvd, &suVxN)
+var moTa1 = l(&sLZUW)
+var m2uMm = l(&svW94, &si1zf, &sIAmy, &sKpAe)
+var myEhS = l(&sk5Iv)
+var meKJQ = l(&sdFaK)
+var mwcRw = l(&shVKo, &sWJmp)
+var mywgs = lh(&hywgs, &sL3cU, &sI6Wl, &swvmS, &srreP, &sF3SM, &se0v9, &s5NQt, &slopE, &sBiBQ, &sjrHA, &sgy08, &sAfkx, &sPtpQ, &sZ3wt, &seY0p, &sD4gZ, &sqfVO, &sTZCR, &srQZw, &sqnYS, &snbND, &sVKlK, &s8wmk, &sjT2Y, &sL75b, &scrlY, &sRMXF)
+var mJGei = l(&sA1Cn)
+var mxmyZ = l(&sMU8m)
+var mw7HZ = l(&s59D4)
+var mlZqw = l(&sP1Kd, &s2S6c, &smmz7, &sguj0, &sCdqv)
+var mKQOs = l(&sQh74)
+var ms6lC = l(&sdDL3, &sO4DB, &sQyNE, &suHsP, &sE3FK)
+var mkA1E = l(&smoP5)
+var mCcFG = lh(&hCcFG, &sgunG, &sQQKv, &s6hPI, &sLIUp, &sa7OO, &scbEq, &sGoXS, &s4ecW, &sokcu, &sT5qk, &sp3Yg, &s4Ijn, &sOi4j, &s7lvM, &sN1HU, &ssohl, &sTed2)
+var mYM7h = l(&sHFnJ)
+var m2lEg = l(&sXpEA, &s2HsI, &s9Q3l, &stSRC, &sbnn2, &sC7fl, &si8du)
+var m7oux = l(&sbgjR)
+var mUnfH = l(&sQEs0, &sry8n)
+var m3zY2 = l(&s6KBX, &sxD5G, &svax3)
+var mJskP = l(&siDmS, &s5mPS, &sIt9s, &sEYTQ, &s9W92, &sfk9T, &suC6O)
+var mydim = l(&syd1p, &smSuJ, &soHzi)
+var mGm5n = l(&ssGN6, &sHd5U)
+var mvqbD = l(&s41Ep, &sBo6L, &smGqY, &sSVpG)
+var mMjJW = l(&sqi9X, &sEMyJ)
+var mxnQV = l(&swAkL, &sCHEt, &s158k)
+var mlT4u = l(&spjyi, &swWeQ)
+var mtNrU = l(&s3AsA, &s1Rwx)
+var mtckI = l(&s5nMw, &sSquO)
+var m2QrM = l(&suAaC, &sNqVS)
+var mKp6I = l(&saLCH, &sV1Oh)
+var muT7t = l(&sAuRI, &s1sLC, &sZCWg, &sG9Pl)
+var myfcC = l(&sfQVg, &sJNe3)
+var miRYx = l(&sshne, &spGhk, &sDVep)
+var mxNP1 = l(&s3ydz, &skNLd)
+var m2yDR = l(&sx4WE, &sfCE4)
+var mXjKR = l(&swa4f, &sxlTW)
+var mspSN = l(&sbvLt, &szKrm, &sCJ8b, &sqX6a)
+var mdM2B = l(&sNb12, &sIRsY)
+var mojxM = l(&sdDyH, &sywaU, &sJemZ, &sFXeR, &sfeic)
+var mBSDp = l(&sxTrT, &szgj8)
+var mL2wf = lh(&hL2wf, &sSUtO, &sIQlM, &sXUqL, &sf9Ny, &sh0XZ, &sYr9B, &s3R3s, &sNDhw, &smxmz, &s47L5, &suaan)
+var mUfnT = l(&sje5h, &sQZle)
+var mhzUn = l(&sr8Qo, &sLHTS)
+var mPKeY = l(&sjMYo, &sRFL8)
+var makGS = l(&stdN7, &sl502)
+var mCGhS = l(&sobGz, &sxdcy)
+var mLgT6 = l(&sqEc1, &sSGtI, &seUPB)
+var mF9Py = l(&sNn4z, &s4WLk)
+var mNSpJ = l(&s6ati, &sor9N)
+var mbeup = l(&sOXze, &s5yK7)
+var mWmkU = l(&sFQPB, &sQcAS)
+var mEovL = l(&sHvvH, &stNjB)
+var ms7gO = l(&sGeZc, &sjO3V, &sh6pq, &s6Z7A, &sl8Gd, &sOvCL, &s1Y6I)
+var mjzGy = l(&sAWlp, &sHDyX)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sHWdi)
+var mhG5C = l(&sb9eX, &sx4qZ)
+var mHM8d = l(&sXSbI, &soyOL, &skHiM)
+var mKkos = l(&s4fwP)
+var mXoy2 = l(&sCmil)
+var mxkVi = l(&s0pZU, &sXVe9)
+var miuRs = l(&s5P3Z, &shiZx, &sOfBn)
+var mQhF3 = l(&sDytf, &sNkH5, &sy6Im)
+var mWZxy = l(&s7ZRm)
+var m3Qje = l(&sbEBF)
+var mi1Fv = lh(&hi1Fv, &s91Vx, &swdqq, &svE4x, &sJVre, &saFKO, &s5JFw, &sMru1, &sHLeN, &shUX4, &sUTSA, &sMO4X)
+var mf2Ha = l(&sMuiv)
+var mCvRs = l(&sPaHU, &siQd7, &s9ju0, &sXXuW)
+var mE3Tb = l(&sWI2y)
+var myJ7g = l(&sgWo4)
+var m3aDK = l(&szfoU)
+var mwF4V = lh(&hwF4V, &sgZgv, &seSyi, &sBVCi, &sabr7, &sYPOG, &sjG7t, &s9jtI, &sN4yP, &sKGNy, &ss0vb, &sx3sQ, &sCscE)
+var mBHmn = l(&sLikt, &smgbI)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mpB7H = l(&sPrig, &sTgrw, &sFpAv)
+var mR6ZC = l(&sQum5, &snD4q, &sS7Nt)
+var mtcft = l(&szziS, &sBh4Y, &sD0kd, &s3TnN, &susMf, &snQjG)
+var mQ5c9 = l(&s7jnD, &sIXgo, &sC5GM, &svnK3, &s4maT)
+var m9hF4 = l(&skYSw, &scqDf)
+var mZSCC = lh(&hZSCC, &s5D4f, &sWlPx, &sIjUI, &s889y, &s6E4m, &sZJNE, &sw0H0, &smfaZ, &sTjTh, &swfJO, &sVvmO, &sW2Yf, &s6nnT, &sSySV)
+var movud = l(&sTqvq, &sxpb1)
+var mHr6I = l(&stQtH, &sdFwE, &sIJEE)
 
-var hDisconnectReasonValue = smithy.MemberHash{Seed: 64, Slots: []uint16{
+var h2TvG = smithy.MemberHash{Seed: 64, Slots: []uint16{
 	13, 6, 0, 11, 2, 10, 0, 5, 0, 0, 0, 0, 8, 7, 0, 0, 0, 0, 0, 0, 3, 12, 14, 0,
 	0, 0, 1, 4, 9, 0, 0, 0,
 }}
-var hDiscoveredDeviceSummary = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hAVpK = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	5, 0, 0, 3, 8, 6, 0, 0, 0, 0, 7, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4,
 	0, 0, 0, 0, 0, 2, 9, 0,
 }}
-var hEventType = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hTc7z = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 2, 9, 4, 5, 0, 0, 0, 7, 11, 0, 0, 0, 0, 6, 1, 8, 0, 0, 0, 0, 0, 0, 3,
 	0, 10, 0, 0, 0, 0, 0, 0,
 }}
-var hManagedThingSummary = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hi5sf = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 10, 0, 0, 0, 7, 18, 14, 0, 0, 0, 12, 11, 0, 0, 0, 5, 19, 0, 0, 6, 0, 0, 16,
 	0, 1, 9, 0, 4, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 0,
 	0, 0, 0, 0, 15, 8, 2, 0, 17, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hMatterCapabilityReportCluster = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h5nvM = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	1, 4, 0, 0, 0, 0, 0, 8, 7, 0, 0, 2, 0, 0, 9, 0, 6, 3, 0, 0, 0, 0, 10, 0,
 	0, 5, 0, 0, 0, 11, 0, 0,
 }}
-var hTaskProcessingDetails = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h1QR4 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	6, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 1, 2, 0, 0, 0,
 	9, 0, 0, 5, 0, 4, 3, 0,
 }}
-var hCreateManagedThingRequest = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hmjV1 = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 0, 16, 9, 0, 0, 10, 0, 0, 0, 0, 0, 17, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0,
 	1, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 8, 0, 0, 0, 12, 0,
 	0, 6, 0, 3, 0, 0, 13, 0, 7, 0, 5, 0, 0, 0, 0, 11,
 }}
-var hCreateOtaTaskRequest = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hfB2w = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 10, 0, 0, 0, 0, 3, 4, 9, 0, 0, 1, 5, 0, 0, 0, 8, 0, 2, 0, 0, 0, 11, 7,
 	0, 6, 12, 0, 0, 0, 0, 0,
 }}
-var hGetAccountAssociationResponse = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var h3XEi = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	1, 0, 0, 2, 5, 0, 0, 0, 0, 0, 8, 6, 0, 0, 0, 10, 0, 0, 0, 7, 0, 0, 4, 0,
 	3, 0, 9, 0, 0, 0, 0, 0,
 }}
-var hGetDeviceDiscoveryResponse = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hnKod = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	3, 0, 0, 1, 0, 0, 0, 4, 0, 6, 0, 5, 0, 0, 0, 0, 10, 2, 0, 0, 0, 0, 0, 0,
 	8, 9, 0, 7, 0, 0, 0, 0,
 }}
-var hGetManagedThingResponse = smithy.MemberHash{Seed: 2353, Slots: []uint16{
+var hywgs = smithy.MemberHash{Seed: 2353, Slots: []uint16{
 	0, 3, 0, 21, 0, 0, 0, 14, 10, 0, 11, 22, 0, 0, 13, 24, 0, 0, 0, 17, 0, 0, 0, 26,
 	0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 7, 23, 0, 0, 0, 0, 0, 9, 18, 0, 8, 25, 16,
 	0, 0, 19, 0, 5, 0, 20, 0, 6, 0, 15, 0, 27, 4, 0, 12,
 }}
-var hGetOtaTaskResponse = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hCcFG = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 2,
 	6, 7, 8, 13, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 9, 0, 0, 0, 0,
 	17, 15, 0, 0, 1, 0, 0, 0, 0, 12, 0, 0, 0, 4, 0, 3,
 }}
-var hListManagedThingsRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hL2wf = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 8, 0, 7, 0, 10, 0, 0, 0, 0, 4, 0, 5, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 3,
 	0, 11, 1, 2, 0, 9, 0, 0,
 }}
-var hSendConnectorEventRequest = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hi1Fv = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 0, 2, 0, 0, 0, 0, 6, 0, 0, 0, 0, 9, 0, 7, 3, 0, 0, 1, 11, 4, 0,
 	0, 0, 10, 8, 0, 5, 0, 0,
 }}
-var hStartDeviceDiscoveryRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hwF4V = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	6, 9, 0, 0, 0, 11, 1, 0, 0, 0, 0, 0, 0, 10, 0, 12, 0, 0, 2, 0, 5, 3, 4, 7,
 	0, 0, 0, 0, 8, 0, 0, 0,
 }}
-var hUpdateManagedThingRequest = smithy.MemberHash{Seed: 20, Slots: []uint16{
+var hZSCC = smithy.MemberHash{Seed: 20, Slots: []uint16{
 	0, 12, 0, 0, 0, 9, 2, 0, 0, 0, 0, 0, 0, 3, 4, 0, 0, 13, 0, 0, 7, 1, 11, 14,
 	0, 10, 0, 0, 0, 6, 8, 5,
 }}
 
-var sCreateAccountAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccountAssociation, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateAccountAssociation})
-var sCreateCloudConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCloudConnector, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateCloudConnector})
-var sCreateConnectorDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConnectorDestination, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateConnectorDestination})
-var sCreateCredentialLocker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCredentialLocker, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateCredentialLocker})
-var sCreateDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDestination, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateDestination})
-var sCreateEventLogConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventLogConfiguration, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateEventLogConfiguration})
-var sCreateManagedThing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateManagedThing, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateManagedThing})
-var sCreateNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotificationConfiguration, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eCreateNotificationConfiguration})
-var sCreateOtaTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOtaTask, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eCreateOtaTask})
-var sCreateOtaTaskConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOtaTaskConfiguration, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eCreateOtaTaskConfiguration})
-var sCreateProvisioningProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProvisioningProfile, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eCreateProvisioningProfile})
-var sDeleteAccountAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccountAssociation, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAccountAssociation})
-var sDeleteCloudConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCloudConnector, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCloudConnector})
-var sDeleteConnectorDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnectorDestination, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDeleteConnectorDestination})
-var sDeleteCredentialLocker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCredentialLocker, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCredentialLocker})
-var sDeleteDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDestination, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDestination})
-var sDeleteEventLogConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventLogConfiguration, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEventLogConfiguration})
-var sDeleteManagedThing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteManagedThing, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eDeleteManagedThing})
-var sDeleteNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotificationConfiguration, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eDeleteNotificationConfiguration})
-var sDeleteOtaTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOtaTask, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eDeleteOtaTask})
-var sDeleteOtaTaskConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOtaTaskConfiguration, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eDeleteOtaTaskConfiguration})
-var sDeleteProvisioningProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProvisioningProfile, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProvisioningProfile})
-var sDeregisterAccountAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterAccountAssociation, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterAccountAssociation})
-var sGetAccountAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountAssociation, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eGetAccountAssociation})
-var sGetCloudConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCloudConnector, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eGetCloudConnector})
-var sGetConnectorDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnectorDestination, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eGetConnectorDestination})
-var sGetCredentialLocker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCredentialLocker, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eGetCredentialLocker})
-var sGetCustomEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCustomEndpoint, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eGetCustomEndpoint})
-var sGetDefaultEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDefaultEncryptionConfiguration, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eGetDefaultEncryptionConfiguration})
-var sGetDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDestination, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eGetDestination})
-var sGetDeviceDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeviceDiscovery, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eGetDeviceDiscovery})
-var sGetEventLogConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventLogConfiguration, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eGetEventLogConfiguration})
-var sGetHubConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHubConfiguration, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eGetHubConfiguration})
-var sGetManagedThing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThing, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eGetManagedThing})
-var sGetManagedThingCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingCapabilities, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eGetManagedThingCapabilities})
-var sGetManagedThingCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingCertificate, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eGetManagedThingCertificate})
-var sGetManagedThingConnectivityData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingConnectivityData, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eGetManagedThingConnectivityData})
-var sGetManagedThingMetaData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingMetaData, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eGetManagedThingMetaData})
-var sGetManagedThingState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingState, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eGetManagedThingState})
-var sGetNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotificationConfiguration, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eGetNotificationConfiguration})
-var sGetOtaTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOtaTask, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eGetOtaTask})
-var sGetOtaTaskConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOtaTaskConfiguration, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eGetOtaTaskConfiguration})
-var sGetProvisioningProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProvisioningProfile, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eGetProvisioningProfile})
-var sGetRuntimeLogConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuntimeLogConfiguration, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eGetRuntimeLogConfiguration})
-var sGetSchemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSchemaVersion, Traits: &t44, Type: smithy.ShapeTypeOperation, Ext: &eGetSchemaVersion})
-var sListAccountAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssociations, Traits: &t45, Type: smithy.ShapeTypeOperation, Ext: &eListAccountAssociations})
-var sListCloudConnectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCloudConnectors, Traits: &t46, Type: smithy.ShapeTypeOperation, Ext: &eListCloudConnectors})
-var sListConnectorDestinations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConnectorDestinations, Traits: &t47, Type: smithy.ShapeTypeOperation, Ext: &eListConnectorDestinations})
-var sListCredentialLockers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCredentialLockers, Traits: &t48, Type: smithy.ShapeTypeOperation, Ext: &eListCredentialLockers})
-var sListDestinations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDestinations, Traits: &t49, Type: smithy.ShapeTypeOperation, Ext: &eListDestinations})
-var sListDeviceDiscoveries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeviceDiscoveries, Traits: &t50, Type: smithy.ShapeTypeOperation, Ext: &eListDeviceDiscoveries})
-var sListDiscoveredDevices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDiscoveredDevices, Traits: &t51, Type: smithy.ShapeTypeOperation, Ext: &eListDiscoveredDevices})
-var sListEventLogConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventLogConfigurations, Traits: &t52, Type: smithy.ShapeTypeOperation, Ext: &eListEventLogConfigurations})
-var sListManagedThingAccountAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedThingAccountAssociations, Traits: &t53, Type: smithy.ShapeTypeOperation, Ext: &eListManagedThingAccountAssociations})
-var sListManagedThings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedThings, Traits: &t54, Type: smithy.ShapeTypeOperation, Ext: &eListManagedThings})
-var sListManagedThingSchemas = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedThingSchemas, Traits: &t55, Type: smithy.ShapeTypeOperation, Ext: &eListManagedThingSchemas})
-var sListNotificationConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationConfigurations, Traits: &t56, Type: smithy.ShapeTypeOperation, Ext: &eListNotificationConfigurations})
-var sListOtaTaskConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOtaTaskConfigurations, Traits: &t57, Type: smithy.ShapeTypeOperation, Ext: &eListOtaTaskConfigurations})
-var sListOtaTaskExecutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOtaTaskExecutions, Traits: &t58, Type: smithy.ShapeTypeOperation, Ext: &eListOtaTaskExecutions})
-var sListOtaTasks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOtaTasks, Traits: &t59, Type: smithy.ShapeTypeOperation, Ext: &eListOtaTasks})
-var sListProvisioningProfiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProvisioningProfiles, Traits: &t60, Type: smithy.ShapeTypeOperation, Ext: &eListProvisioningProfiles})
-var sListSchemaVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchemaVersions, Traits: &t61, Type: smithy.ShapeTypeOperation, Ext: &eListSchemaVersions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t62, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutDefaultEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDefaultEncryptionConfiguration, Traits: &t63, Type: smithy.ShapeTypeOperation, Ext: &ePutDefaultEncryptionConfiguration})
-var sPutHubConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutHubConfiguration, Traits: &t64, Type: smithy.ShapeTypeOperation, Ext: &ePutHubConfiguration})
-var sPutRuntimeLogConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRuntimeLogConfiguration, Traits: &t65, Type: smithy.ShapeTypeOperation, Ext: &ePutRuntimeLogConfiguration})
-var sRegisterAccountAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterAccountAssociation, Traits: &t66, Type: smithy.ShapeTypeOperation, Ext: &eRegisterAccountAssociation})
-var sRegisterCustomEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterCustomEndpoint, Traits: &t67, Type: smithy.ShapeTypeOperation, Ext: &eRegisterCustomEndpoint})
-var sResetRuntimeLogConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetRuntimeLogConfiguration, Traits: &t68, Type: smithy.ShapeTypeOperation, Ext: &eResetRuntimeLogConfiguration})
-var sSendConnectorEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendConnectorEvent, Traits: &t69, Type: smithy.ShapeTypeOperation, Ext: &eSendConnectorEvent})
-var sSendManagedThingCommand = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendManagedThingCommand, Traits: &t70, Type: smithy.ShapeTypeOperation, Ext: &eSendManagedThingCommand})
-var sStartAccountAssociationRefresh = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartAccountAssociationRefresh, Traits: &t71, Type: smithy.ShapeTypeOperation, Ext: &eStartAccountAssociationRefresh})
-var sStartDeviceDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDeviceDiscovery, Traits: &t72, Type: smithy.ShapeTypeOperation, Ext: &eStartDeviceDiscovery})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t73, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t74, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateAccountAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountAssociation, Traits: &t75, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAccountAssociation})
-var sUpdateCloudConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCloudConnector, Traits: &t76, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCloudConnector})
-var sUpdateConnectorDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConnectorDestination, Traits: &t77, Type: smithy.ShapeTypeOperation, Ext: &eUpdateConnectorDestination})
-var sUpdateDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDestination, Traits: &t78, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDestination})
-var sUpdateEventLogConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEventLogConfiguration, Traits: &t79, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEventLogConfiguration})
-var sUpdateManagedThing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateManagedThing, Traits: &t80, Type: smithy.ShapeTypeOperation, Ext: &eUpdateManagedThing})
-var sUpdateNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotificationConfiguration, Traits: &t81, Type: smithy.ShapeTypeOperation, Ext: &eUpdateNotificationConfiguration})
-var sUpdateOtaTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOtaTask, Traits: &t82, Type: smithy.ShapeTypeOperation, Ext: &eUpdateOtaTask})
-var s_IotManagedIntegrations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IotManagedIntegrations, Type: smithy.ShapeTypeService, Ext: &e_IotManagedIntegrations})
-var sAbortConfigCriteria = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAbortConfigCriteria, Members: &mAbortConfigCriteria, Type: smithy.ShapeTypeStructure, Ext: &eAbortConfigCriteria})
-var sAbortConfigCriteria_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iAbortCriteriaAction, Members: &mAbortCriteriaAction, Type: smithy.ShapeTypeEnum, Ext: &eAbortConfigCriteria_Action})
-var sAbortConfigCriteria_FailureType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureType", ID: &iAbortCriteriaFailureType, Members: &mAbortCriteriaFailureType, Type: smithy.ShapeTypeEnum, Ext: &eAbortConfigCriteria_FailureType})
-var sAbortConfigCriteria_MinNumberOfExecutedThings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinNumberOfExecutedThings", ID: &i_MinNumberOfExecutedThings, Type: smithy.ShapeTypeInteger, Ext: &eAbortConfigCriteria_MinNumberOfExecutedThings})
-var sAbortConfigCriteria_ThresholdPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ThresholdPercentage", ID: &i_ThresholdPercentage, Type: smithy.ShapeTypeDouble, Ext: &eAbortConfigCriteria_ThresholdPercentage})
-var s_AbortConfigCriteriaList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AbortConfigCriteriaList, Members: &m_AbortConfigCriteriaList, Type: smithy.ShapeTypeList, Ext: &e_AbortConfigCriteriaList})
-var s_AbortConfigCriteriaList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAbortConfigCriteria, Members: &mAbortConfigCriteria, Type: smithy.ShapeTypeStructure, Ext: &e_AbortConfigCriteriaList_member})
-var sAbortCriteriaAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAbortCriteriaAction, Members: &mAbortCriteriaAction, Type: smithy.ShapeTypeEnum, Ext: &eAbortCriteriaAction})
-var sAbortCriteriaAction_CANCEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAbortCriteriaAction_CANCEL})
-var sAbortCriteriaFailureType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAbortCriteriaFailureType, Members: &mAbortCriteriaFailureType, Type: smithy.ShapeTypeEnum, Ext: &eAbortCriteriaFailureType})
-var sAbortCriteriaFailureType_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAbortCriteriaFailureType_FAILED})
-var sAbortCriteriaFailureType_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAbortCriteriaFailureType_REJECTED})
-var sAbortCriteriaFailureType_TIMED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAbortCriteriaFailureType_TIMED_OUT})
-var sAbortCriteriaFailureType_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAbortCriteriaFailureType_ALL})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t83, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_AccountAssociationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountAssociationArn, Type: smithy.ShapeTypeString, Ext: &e_AccountAssociationArn})
-var s_AccountAssociationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountAssociationDescription, Type: smithy.ShapeTypeString, Ext: &e_AccountAssociationDescription})
-var s_AccountAssociationErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountAssociationErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_AccountAssociationErrorMessage})
-var s_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountAssociationId, Type: smithy.ShapeTypeString, Ext: &e_AccountAssociationId})
-var sAccountAssociationItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountAssociationItem, Members: &mAccountAssociationItem, Type: smithy.ShapeTypeStructure, Ext: &eAccountAssociationItem})
-var sAccountAssociationItem_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssociationId", ID: &i_AccountAssociationId, Type: smithy.ShapeTypeString, Ext: &eAccountAssociationItem_AccountAssociationId})
-var sAccountAssociationItem_AssociationState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociationState", ID: &iAssociationState, Members: &mAssociationState, Type: smithy.ShapeTypeEnum, Ext: &eAccountAssociationItem_AssociationState})
-var sAccountAssociationItem_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_AccountAssociationErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccountAssociationItem_ErrorMessage})
-var sAccountAssociationItem_ConnectorDestinationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDestinationId", ID: &i_ConnectorDestinationId, Type: smithy.ShapeTypeString, Ext: &eAccountAssociationItem_ConnectorDestinationId})
-var sAccountAssociationItem_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AccountAssociationName, Type: smithy.ShapeTypeString, Ext: &eAccountAssociationItem_Name})
-var sAccountAssociationItem_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AccountAssociationDescription, Type: smithy.ShapeTypeString, Ext: &eAccountAssociationItem_Description})
-var sAccountAssociationItem_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_AccountAssociationArn, Type: smithy.ShapeTypeString, Ext: &eAccountAssociationItem_Arn})
-var s_AccountAssociationListDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountAssociationListDefinition, Members: &m_AccountAssociationListDefinition, Type: smithy.ShapeTypeList, Ext: &e_AccountAssociationListDefinition})
-var s_AccountAssociationListDefinition_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccountAssociationItem, Members: &mAccountAssociationItem, Type: smithy.ShapeTypeStructure, Ext: &e_AccountAssociationListDefinition_member})
-var s_AccountAssociationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountAssociationName, Type: smithy.ShapeTypeString, Ext: &e_AccountAssociationName})
-var s_ActionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionName, Type: smithy.ShapeTypeString, Ext: &e_ActionName})
-var s_ActionReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionReference, Type: smithy.ShapeTypeString, Ext: &e_ActionReference})
-var s_ActionTraceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionTraceId, Type: smithy.ShapeTypeString, Ext: &e_ActionTraceId})
-var s_AdvertisedProductId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdvertisedProductId, Type: smithy.ShapeTypeString, Ext: &e_AdvertisedProductId})
-var sAssociationState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociationState, Members: &mAssociationState, Type: smithy.ShapeTypeEnum, Ext: &eAssociationState})
-var sAssociationState_ASSOCIATION_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATION_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssociationState_ASSOCIATION_IN_PROGRESS})
-var sAssociationState_ASSOCIATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssociationState_ASSOCIATION_FAILED})
-var sAssociationState_ASSOCIATION_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATION_SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssociationState_ASSOCIATION_SUCCEEDED})
-var sAssociationState_ASSOCIATION_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATION_DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssociationState_ASSOCIATION_DELETING})
-var sAssociationState_REFRESH_TOKEN_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REFRESH_TOKEN_EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssociationState_REFRESH_TOKEN_EXPIRED})
-var s_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &e_AttributeName})
-var s_AttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeValue, Type: smithy.ShapeTypeString, Ext: &e_AttributeValue})
-var sAuthConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthConfig, Members: &mAuthConfig, Type: smithy.ShapeTypeStructure, Ext: &eAuthConfig})
-var sAuthConfig_oAuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oAuth", ID: &iOAuthConfig, Members: &mOAuthConfig, Type: smithy.ShapeTypeStructure, Ext: &eAuthConfig_oAuth})
-var sAuthConfig_GeneralAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeneralAuthorization", ID: &i_AuthMaterials, Members: &m_AuthMaterials, Type: smithy.ShapeTypeList, Ext: &eAuthConfig_GeneralAuthorization})
-var sAuthConfigUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthConfigUpdate, Members: &mAuthConfigUpdate, Type: smithy.ShapeTypeStructure, Ext: &eAuthConfigUpdate})
-var sAuthConfigUpdate_oAuthUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oAuthUpdate", ID: &iOAuthUpdate, Members: &mOAuthUpdate, Type: smithy.ShapeTypeStructure, Ext: &eAuthConfigUpdate_oAuthUpdate})
-var sAuthConfigUpdate_GeneralAuthorizationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeneralAuthorizationUpdate", ID: &iGeneralAuthorizationUpdate, Members: &mGeneralAuthorizationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eAuthConfigUpdate_GeneralAuthorizationUpdate})
-var sAuthMaterial = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthMaterial, Members: &mAuthMaterial, Type: smithy.ShapeTypeStructure, Ext: &eAuthMaterial})
-var sAuthMaterial_SecretsManager = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManager", ID: &iSecretsManager, Members: &mSecretsManager, Type: smithy.ShapeTypeStructure, Ext: &eAuthMaterial_SecretsManager})
-var sAuthMaterial_AuthMaterialName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthMaterialName", ID: &i_AuthMaterialName, Type: smithy.ShapeTypeString, Ext: &eAuthMaterial_AuthMaterialName})
-var s_AuthMaterialName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthMaterialName, Type: smithy.ShapeTypeString, Ext: &e_AuthMaterialName})
-var s_AuthMaterials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthMaterials, Members: &m_AuthMaterials, Type: smithy.ShapeTypeList, Ext: &e_AuthMaterials})
-var s_AuthMaterials_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAuthMaterial, Members: &mAuthMaterial, Type: smithy.ShapeTypeStructure, Ext: &e_AuthMaterials_member})
-var s_AuthMaterialString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthMaterialString, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_AuthMaterialString})
-var sAuthMaterialType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthMaterialType, Members: &mAuthMaterialType, Type: smithy.ShapeTypeEnum, Ext: &eAuthMaterialType})
-var sAuthMaterialType_CUSTOM_PROTOCOL_QR_BAR_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM_PROTOCOL_QR_BAR_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthMaterialType_CUSTOM_PROTOCOL_QR_BAR_CODE})
-var sAuthMaterialType_WIFI_SETUP_QR_BAR_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WIFI_SETUP_QR_BAR_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthMaterialType_WIFI_SETUP_QR_BAR_CODE})
-var sAuthMaterialType_ZWAVE_QR_BAR_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZWAVE_QR_BAR_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthMaterialType_ZWAVE_QR_BAR_CODE})
-var sAuthMaterialType_ZIGBEE_QR_BAR_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZIGBEE_QR_BAR_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthMaterialType_ZIGBEE_QR_BAR_CODE})
-var sAuthMaterialType_DISCOVERED_DEVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISCOVERED_DEVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthMaterialType_DISCOVERED_DEVICE})
-var sAuthMaterialType_PRE_ONBOARDED_CLOUD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRE_ONBOARDED_CLOUD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthMaterialType_PRE_ONBOARDED_CLOUD})
-var sAuthType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eAuthType})
-var sAuthType_OAUTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAUTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthType_OAUTH})
-var s_AuthUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthUrl, Type: smithy.ShapeTypeString, Ext: &e_AuthUrl})
-var s_BaseRatePerMinute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BaseRatePerMinute, Type: smithy.ShapeTypeInteger, Ext: &e_BaseRatePerMinute})
-var s_Brand = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Brand, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_Brand})
-var s_CaCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CaCertificate, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_CaCertificate})
-var s_Capabilities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Capabilities, Type: smithy.ShapeTypeString, Ext: &e_Capabilities})
-var sCapabilityAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapabilityAction, Members: &mCapabilityAction, Type: smithy.ShapeTypeStructure, Ext: &eCapabilityAction})
-var sCapabilityAction_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CapabilityActionName, Type: smithy.ShapeTypeString, Ext: &eCapabilityAction_name})
-var sCapabilityAction_ref = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ref", ID: &i_ActionReference, Type: smithy.ShapeTypeString, Ext: &eCapabilityAction_ref})
-var sCapabilityAction_actionTraceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionTraceId", ID: &i_ActionTraceId, Type: smithy.ShapeTypeString, Ext: &eCapabilityAction_actionTraceId})
-var sCapabilityAction_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &i_CapabilityProperties, Traits: &t85, Type: smithy.ShapeTypeDocument, Ext: &eCapabilityAction_parameters})
-var s_CapabilityActionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityActionName, Type: smithy.ShapeTypeString, Ext: &e_CapabilityActionName})
-var s_CapabilityActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityActions, Members: &m_CapabilityActions, Type: smithy.ShapeTypeList, Ext: &e_CapabilityActions})
-var s_CapabilityActions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCapabilityAction, Members: &mCapabilityAction, Type: smithy.ShapeTypeStructure, Ext: &e_CapabilityActions_member})
-var s_CapabilityId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityId, Type: smithy.ShapeTypeString, Ext: &e_CapabilityId})
-var s_CapabilityName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityName, Type: smithy.ShapeTypeString, Ext: &e_CapabilityName})
-var s_CapabilityProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityProperties, Traits: &t84, Type: smithy.ShapeTypeDocument, Ext: &e_CapabilityProperties})
-var sCapabilityReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapabilityReport, Members: &mCapabilityReport, Type: smithy.ShapeTypeStructure, Ext: &eCapabilityReport})
-var sCapabilityReport_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_CapabilityReportVersion, Type: smithy.ShapeTypeString, Ext: &eCapabilityReport_version})
-var sCapabilityReport_nodeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nodeId", ID: &i_NodeId, Type: smithy.ShapeTypeString, Ext: &eCapabilityReport_nodeId})
-var sCapabilityReport_endpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoints", ID: &i_CapabilityReportEndpoints, Members: &m_CapabilityReportEndpoints, Type: smithy.ShapeTypeList, Ext: &eCapabilityReport_endpoints})
-var s_CapabilityReportActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityReportActions, Members: &m_CapabilityReportActions, Type: smithy.ShapeTypeList, Ext: &e_CapabilityReportActions})
-var s_CapabilityReportActions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ActionName, Type: smithy.ShapeTypeString, Ext: &e_CapabilityReportActions_member})
-var s_CapabilityReportCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityReportCapabilities, Members: &m_CapabilityReportCapabilities, Type: smithy.ShapeTypeList, Ext: &e_CapabilityReportCapabilities})
-var s_CapabilityReportCapabilities_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCapabilityReportCapability, Members: &mCapabilityReportCapability, Type: smithy.ShapeTypeStructure, Ext: &e_CapabilityReportCapabilities_member})
-var sCapabilityReportCapability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapabilityReportCapability, Members: &mCapabilityReportCapability, Type: smithy.ShapeTypeStructure, Ext: &eCapabilityReportCapability})
-var sCapabilityReportCapability_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_SchemaVersionedId, Type: smithy.ShapeTypeString, Ext: &eCapabilityReportCapability_id})
-var sCapabilityReportCapability_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CapabilityName, Type: smithy.ShapeTypeString, Ext: &eCapabilityReportCapability_name})
-var sCapabilityReportCapability_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_CapabilityVersion, Type: smithy.ShapeTypeString, Ext: &eCapabilityReportCapability_version})
-var sCapabilityReportCapability_properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "properties", ID: &i_CapabilityReportProperties, Members: &m_CapabilityReportProperties, Type: smithy.ShapeTypeList, Ext: &eCapabilityReportCapability_properties})
-var sCapabilityReportCapability_actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actions", ID: &i_CapabilityReportActions, Members: &m_CapabilityReportActions, Type: smithy.ShapeTypeList, Ext: &eCapabilityReportCapability_actions})
-var sCapabilityReportCapability_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_CapabilityReportEvents, Members: &m_CapabilityReportEvents, Type: smithy.ShapeTypeList, Ext: &eCapabilityReportCapability_events})
-var sCapabilityReportEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapabilityReportEndpoint, Members: &mCapabilityReportEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eCapabilityReportEndpoint})
-var sCapabilityReportEndpoint_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_EndpointId, Type: smithy.ShapeTypeString, Ext: &eCapabilityReportEndpoint_id})
-var sCapabilityReportEndpoint_deviceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceTypes", ID: &i_DeviceTypes, Members: &m_DeviceTypes, Type: smithy.ShapeTypeList, Ext: &eCapabilityReportEndpoint_deviceTypes})
-var sCapabilityReportEndpoint_capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilities", ID: &i_CapabilityReportCapabilities, Members: &m_CapabilityReportCapabilities, Type: smithy.ShapeTypeList, Ext: &eCapabilityReportEndpoint_capabilities})
-var s_CapabilityReportEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityReportEndpoints, Members: &m_CapabilityReportEndpoints, Type: smithy.ShapeTypeList, Ext: &e_CapabilityReportEndpoints})
-var s_CapabilityReportEndpoints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCapabilityReportEndpoint, Members: &mCapabilityReportEndpoint, Type: smithy.ShapeTypeStructure, Ext: &e_CapabilityReportEndpoints_member})
-var s_CapabilityReportEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityReportEvents, Members: &m_CapabilityReportEvents, Type: smithy.ShapeTypeList, Ext: &e_CapabilityReportEvents})
-var s_CapabilityReportEvents_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EventName, Type: smithy.ShapeTypeString, Ext: &e_CapabilityReportEvents_member})
-var s_CapabilityReportProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityReportProperties, Members: &m_CapabilityReportProperties, Type: smithy.ShapeTypeList, Ext: &e_CapabilityReportProperties})
-var s_CapabilityReportProperties_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PropertyName, Type: smithy.ShapeTypeString, Ext: &e_CapabilityReportProperties_member})
-var s_CapabilityReportVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityReportVersion, Type: smithy.ShapeTypeString, Ext: &e_CapabilityReportVersion})
-var sCapabilitySchemaItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapabilitySchemaItem, Members: &mCapabilitySchemaItem, Type: smithy.ShapeTypeStructure, Ext: &eCapabilitySchemaItem})
-var sCapabilitySchemaItem_Format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Format", ID: &iSchemaVersionFormat, Members: &mSchemaVersionFormat, Type: smithy.ShapeTypeEnum, Ext: &eCapabilitySchemaItem_Format})
-var sCapabilitySchemaItem_CapabilityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapabilityId", ID: &i_SchemaVersionedId, Type: smithy.ShapeTypeString, Ext: &eCapabilitySchemaItem_CapabilityId})
-var sCapabilitySchemaItem_ExtrinsicId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtrinsicId", ID: &i_ExtrinsicSchemaId, Type: smithy.ShapeTypeString, Ext: &eCapabilitySchemaItem_ExtrinsicId})
-var sCapabilitySchemaItem_ExtrinsicVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtrinsicVersion", ID: &i_MatterCapabilityReportClusterRevisionId, Type: smithy.ShapeTypeInteger, Ext: &eCapabilitySchemaItem_ExtrinsicVersion})
-var sCapabilitySchemaItem_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i_ValidationSchema, Type: smithy.ShapeTypeDocument, Ext: &eCapabilitySchemaItem_Schema})
-var s_CapabilitySchemas = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilitySchemas, Members: &m_CapabilitySchemas, Type: smithy.ShapeTypeList, Ext: &e_CapabilitySchemas})
-var s_CapabilitySchemas_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCapabilitySchemaItem, Members: &mCapabilitySchemaItem, Type: smithy.ShapeTypeStructure, Ext: &e_CapabilitySchemas_member})
-var s_CapabilityVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapabilityVersion, Type: smithy.ShapeTypeString, Ext: &e_CapabilityVersion})
-var s_CertificatePem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificatePem, Type: smithy.ShapeTypeString, Ext: &e_CertificatePem})
-var s_ClaimCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClaimCertificate, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_ClaimCertificate})
-var s_ClaimCertificatePrivateKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClaimCertificatePrivateKey, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_ClaimCertificatePrivateKey})
-var s_Classification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Classification, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_Classification})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var s_CloudConnectorDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudConnectorDescription, Type: smithy.ShapeTypeString, Ext: &e_CloudConnectorDescription})
-var s_CloudConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudConnectorId, Type: smithy.ShapeTypeString, Ext: &e_CloudConnectorId})
-var sCloudConnectorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudConnectorType, Members: &mCloudConnectorType, Type: smithy.ShapeTypeEnum, Ext: &eCloudConnectorType})
-var sCloudConnectorType_LISTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LISTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloudConnectorType_LISTED})
-var sCloudConnectorType_UNLISTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNLISTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloudConnectorType_UNLISTED})
-var s_ClusterId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClusterId, Type: smithy.ShapeTypeString, Ext: &e_ClusterId})
-var s_CommandCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommandCapabilities, Members: &m_CommandCapabilities, Type: smithy.ShapeTypeList, Ext: &e_CommandCapabilities})
-var s_CommandCapabilities_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCommandCapability, Members: &mCommandCapability, Type: smithy.ShapeTypeStructure, Ext: &e_CommandCapabilities_member})
-var sCommandCapability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommandCapability, Members: &mCommandCapability, Type: smithy.ShapeTypeStructure, Ext: &eCommandCapability})
-var sCommandCapability_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_SchemaVersionedId, Type: smithy.ShapeTypeString, Ext: &eCommandCapability_id})
-var sCommandCapability_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CapabilityName, Type: smithy.ShapeTypeString, Ext: &eCommandCapability_name})
-var sCommandCapability_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_CapabilityVersion, Type: smithy.ShapeTypeString, Ext: &eCommandCapability_version})
-var sCommandCapability_actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actions", ID: &i_CapabilityActions, Members: &m_CapabilityActions, Type: smithy.ShapeTypeList, Ext: &eCommandCapability_actions})
-var sCommandEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommandEndpoint, Members: &mCommandEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eCommandEndpoint})
-var sCommandEndpoint_endpointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointId", ID: &i_EndpointId, Type: smithy.ShapeTypeString, Ext: &eCommandEndpoint_endpointId})
-var sCommandEndpoint_capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilities", ID: &i_CommandCapabilities, Members: &m_CommandCapabilities, Type: smithy.ShapeTypeList, Ext: &eCommandEndpoint_capabilities})
-var s_CommandEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommandEndpoints, Members: &m_CommandEndpoints, Type: smithy.ShapeTypeList, Ext: &e_CommandEndpoints})
-var s_CommandEndpoints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCommandEndpoint, Members: &mCommandEndpoint, Type: smithy.ShapeTypeStructure, Ext: &e_CommandEndpoints_member})
-var sConfigurationError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurationError, Members: &mConfigurationError, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationError})
-var sConfigurationError_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ConfigurationErrorCode, Type: smithy.ShapeTypeString, Ext: &eConfigurationError_code})
-var sConfigurationError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ConfigurationErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConfigurationError_message})
-var s_ConfigurationErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationErrorCode})
-var s_ConfigurationErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationErrorMessage})
-var sConfigurationState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurationState, Members: &mConfigurationState, Type: smithy.ShapeTypeEnum, Ext: &eConfigurationState})
-var sConfigurationState_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationState_ENABLED})
-var sConfigurationState_UPDATE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationState_UPDATE_IN_PROGRESS})
-var sConfigurationState_UPDATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationState_UPDATE_FAILED})
-var sConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurationStatus, Members: &mConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationStatus})
-var sConfigurationStatus_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &iConfigurationError, Members: &mConfigurationError, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationStatus_error})
-var sConfigurationStatus_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iConfigurationState, Members: &mConfigurationState, Type: smithy.ShapeTypeEnum, Ext: &eConfigurationStatus_state})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t86, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_ConnectivityStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectivityStatus, Type: smithy.ShapeTypeBoolean, Ext: &e_ConnectivityStatus})
-var s_ConnectivityTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectivityTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_ConnectivityTimestamp})
-var s_ConnectorAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorAssociationId, Type: smithy.ShapeTypeString, Ext: &e_ConnectorAssociationId})
-var s_ConnectorDestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorDestinationDescription, Type: smithy.ShapeTypeString, Ext: &e_ConnectorDestinationDescription})
-var s_ConnectorDestinationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorDestinationId, Type: smithy.ShapeTypeString, Ext: &e_ConnectorDestinationId})
-var s_ConnectorDestinationListDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorDestinationListDefinition, Members: &m_ConnectorDestinationListDefinition, Type: smithy.ShapeTypeList, Ext: &e_ConnectorDestinationListDefinition})
-var s_ConnectorDestinationListDefinition_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iConnectorDestinationSummary, Members: &mConnectorDestinationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ConnectorDestinationListDefinition_member})
-var s_ConnectorDestinationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorDestinationName, Type: smithy.ShapeTypeString, Ext: &e_ConnectorDestinationName})
-var sConnectorDestinationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectorDestinationSummary, Members: &mConnectorDestinationSummary, Type: smithy.ShapeTypeStructure, Ext: &eConnectorDestinationSummary})
-var sConnectorDestinationSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ConnectorDestinationName, Type: smithy.ShapeTypeString, Ext: &eConnectorDestinationSummary_Name})
-var sConnectorDestinationSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ConnectorDestinationDescription, Type: smithy.ShapeTypeString, Ext: &eConnectorDestinationSummary_Description})
-var sConnectorDestinationSummary_CloudConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudConnectorId", ID: &i_CloudConnectorId, Type: smithy.ShapeTypeString, Ext: &eConnectorDestinationSummary_CloudConnectorId})
-var sConnectorDestinationSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ConnectorDestinationId, Type: smithy.ShapeTypeString, Ext: &eConnectorDestinationSummary_Id})
-var s_ConnectorDeviceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorDeviceId, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_ConnectorDeviceId})
-var s_ConnectorDeviceIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorDeviceIdList, Members: &m_ConnectorDeviceIdList, Type: smithy.ShapeTypeList, Ext: &e_ConnectorDeviceIdList})
-var s_ConnectorDeviceIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ConnectorDeviceId, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &e_ConnectorDeviceIdList_member})
-var s_ConnectorDeviceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorDeviceName, Type: smithy.ShapeTypeString, Ext: &e_ConnectorDeviceName})
-var s_ConnectorEventMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorEventMessage, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_ConnectorEventMessage})
-var sConnectorEventOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectorEventOperation, Members: &mConnectorEventOperation, Type: smithy.ShapeTypeEnum, Ext: &eConnectorEventOperation})
-var sConnectorEventOperation_DEVICE_COMMAND_RESPONSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE_COMMAND_RESPONSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorEventOperation_DEVICE_COMMAND_RESPONSE})
-var sConnectorEventOperation_DEVICE_DISCOVERY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE_DISCOVERY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorEventOperation_DEVICE_DISCOVERY})
-var sConnectorEventOperation_DEVICE_EVENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE_EVENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorEventOperation_DEVICE_EVENT})
-var sConnectorEventOperation_DEVICE_COMMAND_REQUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE_COMMAND_REQUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorEventOperation_DEVICE_COMMAND_REQUEST})
-var s_ConnectorEventOperationVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorEventOperationVersion, Type: smithy.ShapeTypeString, Ext: &e_ConnectorEventOperationVersion})
-var s_ConnectorEventStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorEventStatusCode, Type: smithy.ShapeTypeInteger, Ext: &e_ConnectorEventStatusCode})
-var s_ConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorId, Type: smithy.ShapeTypeString, Ext: &e_ConnectorId})
-var sConnectorItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectorItem, Members: &mConnectorItem, Type: smithy.ShapeTypeStructure, Ext: &eConnectorItem})
-var sConnectorItem_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &eConnectorItem_Name})
-var sConnectorItem_EndpointConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointConfig", ID: &iEndpointConfig, Members: &mEndpointConfig, Type: smithy.ShapeTypeStructure, Ext: &eConnectorItem_EndpointConfig})
-var sConnectorItem_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_CloudConnectorDescription, Type: smithy.ShapeTypeString, Ext: &eConnectorItem_Description})
-var sConnectorItem_EndpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointType", ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eConnectorItem_EndpointType})
-var sConnectorItem_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CloudConnectorId, Type: smithy.ShapeTypeString, Ext: &eConnectorItem_Id})
-var sConnectorItem_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iCloudConnectorType, Members: &mCloudConnectorType, Type: smithy.ShapeTypeEnum, Ext: &eConnectorItem_Type})
-var s_ConnectorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorList, Members: &m_ConnectorList, Type: smithy.ShapeTypeList, Ext: &e_ConnectorList})
-var s_ConnectorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iConnectorItem, Members: &mConnectorItem, Type: smithy.ShapeTypeStructure, Ext: &e_ConnectorList_member})
-var s_ConnectorPolicyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorPolicyId, Type: smithy.ShapeTypeString, Ext: &e_ConnectorPolicyId})
-var s_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_CreatedAt})
-var s_CredentialLockerArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialLockerArn, Type: smithy.ShapeTypeString, Ext: &e_CredentialLockerArn})
-var s_CredentialLockerCreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialLockerCreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_CredentialLockerCreatedAt})
-var s_CredentialLockerId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialLockerId, Type: smithy.ShapeTypeString, Ext: &e_CredentialLockerId})
-var s_CredentialLockerListDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialLockerListDefinition, Members: &m_CredentialLockerListDefinition, Type: smithy.ShapeTypeList, Ext: &e_CredentialLockerListDefinition})
-var s_CredentialLockerListDefinition_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCredentialLockerSummary, Members: &mCredentialLockerSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CredentialLockerListDefinition_member})
-var s_CredentialLockerName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialLockerName, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_CredentialLockerName})
-var sCredentialLockerSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCredentialLockerSummary, Members: &mCredentialLockerSummary, Type: smithy.ShapeTypeStructure, Ext: &eCredentialLockerSummary})
-var sCredentialLockerSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CredentialLockerId, Type: smithy.ShapeTypeString, Ext: &eCredentialLockerSummary_Id})
-var sCredentialLockerSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_CredentialLockerArn, Type: smithy.ShapeTypeString, Ext: &eCredentialLockerSummary_Arn})
-var sCredentialLockerSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CredentialLockerName, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eCredentialLockerSummary_Name})
-var sCredentialLockerSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_CredentialLockerCreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eCredentialLockerSummary_CreatedAt})
-var s_CustomProtocolDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomProtocolDetail, Members: &m_CustomProtocolDetail, Type: smithy.ShapeTypeMap, Ext: &e_CustomProtocolDetail})
-var s_CustomProtocolDetail_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_CustomProtocolDetailKey, Type: smithy.ShapeTypeString, Ext: &e_CustomProtocolDetail_key})
-var s_CustomProtocolDetail_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_CustomProtocolDetailValue, Type: smithy.ShapeTypeString, Ext: &e_CustomProtocolDetail_value})
-var s_CustomProtocolDetailKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomProtocolDetailKey, Type: smithy.ShapeTypeString, Ext: &e_CustomProtocolDetailKey})
-var s_CustomProtocolDetailValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomProtocolDetailValue, Type: smithy.ShapeTypeString, Ext: &e_CustomProtocolDetailValue})
-var s_DeleteLocalStoreAfterUpload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeleteLocalStoreAfterUpload, Type: smithy.ShapeTypeBoolean, Ext: &e_DeleteLocalStoreAfterUpload})
-var s_DeliveryDestinationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeliveryDestinationArn, Type: smithy.ShapeTypeString, Ext: &e_DeliveryDestinationArn})
-var s_DeliveryDestinationRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeliveryDestinationRoleArn, Type: smithy.ShapeTypeString, Ext: &e_DeliveryDestinationRoleArn})
-var sDeliveryDestinationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliveryDestinationType, Members: &mDeliveryDestinationType, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryDestinationType})
-var sDeliveryDestinationType_KINESIS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KINESIS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryDestinationType_KINESIS})
-var s_DestinationCreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationCreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_DestinationCreatedAt})
-var s_DestinationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationDescription, Type: smithy.ShapeTypeString, Ext: &e_DestinationDescription})
-var s_DestinationListDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationListDefinition, Members: &m_DestinationListDefinition, Type: smithy.ShapeTypeList, Ext: &e_DestinationListDefinition})
-var s_DestinationListDefinition_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDestinationSummary, Members: &mDestinationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DestinationListDefinition_member})
-var s_DestinationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationName, Type: smithy.ShapeTypeString, Ext: &e_DestinationName})
-var sDestinationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestinationSummary, Members: &mDestinationSummary, Type: smithy.ShapeTypeStructure, Ext: &eDestinationSummary})
-var sDestinationSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DestinationDescription, Type: smithy.ShapeTypeString, Ext: &eDestinationSummary_Description})
-var sDestinationSummary_DeliveryDestinationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryDestinationArn", ID: &i_DeliveryDestinationArn, Type: smithy.ShapeTypeString, Ext: &eDestinationSummary_DeliveryDestinationArn})
-var sDestinationSummary_DeliveryDestinationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryDestinationType", ID: &iDeliveryDestinationType, Members: &mDeliveryDestinationType, Type: smithy.ShapeTypeEnum, Ext: &eDestinationSummary_DeliveryDestinationType})
-var sDestinationSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DestinationName, Type: smithy.ShapeTypeString, Ext: &eDestinationSummary_Name})
-var sDestinationSummary_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_DeliveryDestinationRoleArn, Type: smithy.ShapeTypeString, Ext: &eDestinationSummary_RoleArn})
-var s_DestinationUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationUpdatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_DestinationUpdatedAt})
-var sDevice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDevice, Members: &mDevice, Type: smithy.ShapeTypeStructure, Ext: &eDevice})
-var sDevice_ConnectorDeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDeviceId", ID: &i_ConnectorDeviceId, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eDevice_ConnectorDeviceId})
-var sDevice_ConnectorDeviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDeviceName", ID: &i_ConnectorDeviceName, Type: smithy.ShapeTypeString, Ext: &eDevice_ConnectorDeviceName})
-var sDevice_CapabilityReport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapabilityReport", ID: &iMatterCapabilityReport, Members: &mMatterCapabilityReport, Type: smithy.ShapeTypeStructure, Ext: &eDevice_CapabilityReport})
-var sDevice_CapabilitySchemas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapabilitySchemas", ID: &i_CapabilitySchemas, Members: &m_CapabilitySchemas, Type: smithy.ShapeTypeList, Ext: &eDevice_CapabilitySchemas})
-var sDevice_DeviceMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceMetadata", ID: &i_DeviceMetadata, Type: smithy.ShapeTypeDocument, Ext: &eDevice_DeviceMetadata})
-var s_DeviceDiscoveryArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceDiscoveryArn, Type: smithy.ShapeTypeString, Ext: &e_DeviceDiscoveryArn})
-var s_DeviceDiscoveryId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceDiscoveryId, Type: smithy.ShapeTypeString, Ext: &e_DeviceDiscoveryId})
-var s_DeviceDiscoveryListDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceDiscoveryListDefinition, Members: &m_DeviceDiscoveryListDefinition, Type: smithy.ShapeTypeList, Ext: &e_DeviceDiscoveryListDefinition})
-var s_DeviceDiscoveryListDefinition_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDeviceDiscoverySummary, Members: &mDeviceDiscoverySummary, Type: smithy.ShapeTypeStructure, Ext: &e_DeviceDiscoveryListDefinition_member})
-var sDeviceDiscoveryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeviceDiscoveryStatus, Members: &mDeviceDiscoveryStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeviceDiscoveryStatus})
-var sDeviceDiscoveryStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeviceDiscoveryStatus_RUNNING})
-var sDeviceDiscoveryStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeviceDiscoveryStatus_SUCCEEDED})
-var sDeviceDiscoveryStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeviceDiscoveryStatus_FAILED})
-var sDeviceDiscoveryStatus_TIMED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeviceDiscoveryStatus_TIMED_OUT})
-var sDeviceDiscoverySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeviceDiscoverySummary, Members: &mDeviceDiscoverySummary, Type: smithy.ShapeTypeStructure, Ext: &eDeviceDiscoverySummary})
-var sDeviceDiscoverySummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_DeviceDiscoveryId, Type: smithy.ShapeTypeString, Ext: &eDeviceDiscoverySummary_Id})
-var sDeviceDiscoverySummary_DiscoveryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiscoveryType", ID: &iDiscoveryType, Members: &mDiscoveryType, Type: smithy.ShapeTypeEnum, Ext: &eDeviceDiscoverySummary_DiscoveryType})
-var sDeviceDiscoverySummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDeviceDiscoveryStatus, Members: &mDeviceDiscoveryStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeviceDiscoverySummary_Status})
-var s_DeviceMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceMetadata, Type: smithy.ShapeTypeDocument, Ext: &e_DeviceMetadata})
-var s_Devices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Devices, Members: &m_Devices, Type: smithy.ShapeTypeList, Ext: &e_Devices})
-var s_Devices_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDevice, Members: &mDevice, Type: smithy.ShapeTypeStructure, Ext: &e_Devices_member})
-var s_DeviceSpecificKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceSpecificKey, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_DeviceSpecificKey})
-var s_DeviceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceType, Type: smithy.ShapeTypeString, Ext: &e_DeviceType})
-var s_DeviceTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceTypeList, Members: &m_DeviceTypeList, Type: smithy.ShapeTypeList, Ext: &e_DeviceTypeList})
-var s_DeviceTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DeviceType, Type: smithy.ShapeTypeString, Ext: &e_DeviceTypeList_member})
-var s_DeviceTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceTypes, Members: &m_DeviceTypes, Type: smithy.ShapeTypeList, Ext: &e_DeviceTypes})
-var s_DeviceTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DeviceType, Type: smithy.ShapeTypeString, Ext: &e_DeviceTypes_member})
-var sDisconnectReasonValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisconnectReasonValue, Members: &mDisconnectReasonValue, Type: smithy.ShapeTypeEnum, Ext: &eDisconnectReasonValue})
-var sDisconnectReasonValue_AUTH_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTH_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectReasonValue_AUTH_ERROR})
-var sDisconnectReasonValue_CLIENT_INITIATED_DISCONNECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLIENT_INITIATED_DISCONNECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectReasonValue_CLIENT_INITIATED_DISCONNECT})
-var sDisconnectReasonValue_CLIENT_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLIENT_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectReasonValue_CLIENT_ERROR})
-var sDisconnectReasonValue_CONNECTION_LOST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONNECTION_LOST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectReasonValue_CONNECTION_LOST})
-var sDisconnectReasonValue_DUPLICATE_CLIENTID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUPLICATE_CLIENTID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectReasonValue_DUPLICATE_CLIENTID})
-var sDisconnectReasonValue_FORBIDDEN_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FORBIDDEN_ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectReasonValue_FORBIDDEN_ACCESS})
-var sDisconnectReasonValue_MQTT_KEEP_ALIVE_TIMEOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MQTT_KEEP_ALIVE_TIMEOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectReasonValue_MQTT_KEEP_ALIVE_TIMEOUT})
-var sDisconnectReasonValue_SERVER_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVER_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectReasonValue_SERVER_ERROR})
-var sDisconnectReasonValue_SERVER_INITIATED_DISCONNECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVER_INITIATED_DISCONNECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectReasonValue_SERVER_INITIATED_DISCONNECT})
-var sDisconnectReasonValue_THROTTLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THROTTLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectReasonValue_THROTTLED})
-var sDisconnectReasonValue_WEBSOCKET_TTL_EXPIRATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEBSOCKET_TTL_EXPIRATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectReasonValue_WEBSOCKET_TTL_EXPIRATION})
-var sDisconnectReasonValue_CUSTOMAUTH_TTL_EXPIRATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMAUTH_TTL_EXPIRATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectReasonValue_CUSTOMAUTH_TTL_EXPIRATION})
-var sDisconnectReasonValue_UNKNOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectReasonValue_UNKNOWN})
-var sDisconnectReasonValue_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectReasonValue_NONE})
-var s_DiscoveredAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiscoveredAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_DiscoveredAt})
-var s_DiscoveredDeviceListDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiscoveredDeviceListDefinition, Members: &m_DiscoveredDeviceListDefinition, Type: smithy.ShapeTypeList, Ext: &e_DiscoveredDeviceListDefinition})
-var s_DiscoveredDeviceListDefinition_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDiscoveredDeviceSummary, Members: &mDiscoveredDeviceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DiscoveredDeviceListDefinition_member})
-var sDiscoveredDeviceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoveredDeviceSummary, Members: &mDiscoveredDeviceSummary, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveredDeviceSummary})
-var sDiscoveredDeviceSummary_ConnectorDeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDeviceId", ID: &i_ConnectorDeviceId, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eDiscoveredDeviceSummary_ConnectorDeviceId})
-var sDiscoveredDeviceSummary_ConnectorDeviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDeviceName", ID: &i_ConnectorDeviceName, Type: smithy.ShapeTypeString, Ext: &eDiscoveredDeviceSummary_ConnectorDeviceName})
-var sDiscoveredDeviceSummary_DeviceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceTypes", ID: &i_DeviceTypeList, Members: &m_DeviceTypeList, Type: smithy.ShapeTypeList, Ext: &eDiscoveredDeviceSummary_DeviceTypes})
-var sDiscoveredDeviceSummary_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eDiscoveredDeviceSummary_ManagedThingId})
-var sDiscoveredDeviceSummary_Modification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Modification", ID: &iDiscoveryModification, Members: &mDiscoveryModification, Type: smithy.ShapeTypeEnum, Ext: &eDiscoveredDeviceSummary_Modification})
-var sDiscoveredDeviceSummary_DiscoveredAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiscoveredAt", ID: &i_DiscoveredAt, Type: smithy.ShapeTypeTimestamp, Ext: &eDiscoveredDeviceSummary_DiscoveredAt})
-var sDiscoveredDeviceSummary_Brand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Brand", ID: &i_Brand, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eDiscoveredDeviceSummary_Brand})
-var sDiscoveredDeviceSummary_Model = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Model", ID: &i_Model, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eDiscoveredDeviceSummary_Model})
-var sDiscoveredDeviceSummary_AuthenticationMaterial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationMaterial", ID: &i_AuthMaterialString, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eDiscoveredDeviceSummary_AuthenticationMaterial})
-var s_DiscoveryAuthMaterialString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiscoveryAuthMaterialString, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_DiscoveryAuthMaterialString})
-var sDiscoveryAuthMaterialType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoveryAuthMaterialType, Members: &mDiscoveryAuthMaterialType, Type: smithy.ShapeTypeEnum, Ext: &eDiscoveryAuthMaterialType})
-var sDiscoveryAuthMaterialType_ZWAVE_INSTALL_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZWAVE_INSTALL_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryAuthMaterialType_ZWAVE_INSTALL_CODE})
-var s_DiscoveryFinishedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiscoveryFinishedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_DiscoveryFinishedAt})
-var sDiscoveryModification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoveryModification, Members: &mDiscoveryModification, Type: smithy.ShapeTypeEnum, Ext: &eDiscoveryModification})
-var sDiscoveryModification_DISCOVERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISCOVERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryModification_DISCOVERED})
-var sDiscoveryModification_UPDATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryModification_UPDATED})
-var sDiscoveryModification_NO_CHANGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_CHANGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryModification_NO_CHANGE})
-var s_DiscoveryStartedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiscoveryStartedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_DiscoveryStartedAt})
-var sDiscoveryType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoveryType, Members: &mDiscoveryType, Type: smithy.ShapeTypeEnum, Ext: &eDiscoveryType})
-var sDiscoveryType_ZWAVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZWAVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryType_ZWAVE})
-var sDiscoveryType_ZIGBEE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZIGBEE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryType_ZIGBEE})
-var sDiscoveryType_CLOUD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOUD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryType_CLOUD})
-var sDiscoveryType_CUSTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryType_CUSTOM})
-var sDiscoveryType_CONTROLLER_CAPABILITY_REDISCOVERY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTROLLER_CAPABILITY_REDISCOVERY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryType_CONTROLLER_CAPABILITY_REDISCOVERY})
-var s_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &e_DisplayName})
-var s_DurationInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DurationInMinutes, Type: smithy.ShapeTypeInteger, Ext: &e_DurationInMinutes})
-var s_EnableAsProvisionee = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnableAsProvisionee, Type: smithy.ShapeTypeBoolean, Ext: &e_EnableAsProvisionee})
-var s_EnableAsProvisioner = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnableAsProvisioner, Type: smithy.ShapeTypeBoolean, Ext: &e_EnableAsProvisioner})
-var sEncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionType})
-var sEncryptionType_MANAGED_INTEGRATIONS_DEFAULT_ENCRYPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED_INTEGRATIONS_DEFAULT_ENCRYPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionType_MANAGED_INTEGRATIONS_DEFAULT_ENCRYPTION})
-var sEncryptionType_CUSTOMER_KEY_ENCRYPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_KEY_ENCRYPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionType_CUSTOMER_KEY_ENCRYPTION})
-var s_EndpointAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndpointAddress, Type: smithy.ShapeTypeString, Ext: &e_EndpointAddress})
-var sEndpointConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointConfig, Members: &mEndpointConfig, Type: smithy.ShapeTypeStructure, Ext: &eEndpointConfig})
-var sEndpointConfig_lambda = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambda", ID: &iLambdaConfig, Members: &mLambdaConfig, Type: smithy.ShapeTypeStructure, Ext: &eEndpointConfig_lambda})
-var s_EndpointId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndpointId, Type: smithy.ShapeTypeString, Ext: &e_EndpointId})
-var s_EndpointSemanticTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndpointSemanticTag, Type: smithy.ShapeTypeString, Ext: &e_EndpointSemanticTag})
-var sEndpointType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eEndpointType})
-var sEndpointType_LAMBDA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAMBDA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointType_LAMBDA})
-var s_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndTime, Type: smithy.ShapeTypeString, Ext: &e_EndTime})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_ErrorResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorResourceId, Type: smithy.ShapeTypeString, Ext: &e_ErrorResourceId})
-var s_ErrorResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorResourceType, Type: smithy.ShapeTypeString, Ext: &e_ErrorResourceType})
-var s_EventLogConfigurationListDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventLogConfigurationListDefinition, Members: &m_EventLogConfigurationListDefinition, Type: smithy.ShapeTypeList, Ext: &e_EventLogConfigurationListDefinition})
-var s_EventLogConfigurationListDefinition_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventLogConfigurationSummary, Members: &mEventLogConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EventLogConfigurationListDefinition_member})
-var sEventLogConfigurationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventLogConfigurationSummary, Members: &mEventLogConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &eEventLogConfigurationSummary})
-var sEventLogConfigurationSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_LogConfigurationId, Type: smithy.ShapeTypeString, Ext: &eEventLogConfigurationSummary_Id})
-var sEventLogConfigurationSummary_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_SmartHomeResourceType, Type: smithy.ShapeTypeString, Ext: &eEventLogConfigurationSummary_ResourceType})
-var sEventLogConfigurationSummary_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_SmartHomeResourceId, Type: smithy.ShapeTypeString, Ext: &eEventLogConfigurationSummary_ResourceId})
-var sEventLogConfigurationSummary_EventLogLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventLogLevel", ID: &iLogLevel, Members: &mLogLevel, Type: smithy.ShapeTypeEnum, Ext: &eEventLogConfigurationSummary_EventLogLevel})
-var s_EventName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventName, Type: smithy.ShapeTypeString, Ext: &e_EventName})
-var sEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &eEventType})
-var sEventType_DEVICE_COMMAND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE_COMMAND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_DEVICE_COMMAND})
-var sEventType_DEVICE_COMMAND_REQUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE_COMMAND_REQUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_DEVICE_COMMAND_REQUEST})
-var sEventType_DEVICE_DISCOVERY_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE_DISCOVERY_STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_DEVICE_DISCOVERY_STATUS})
-var sEventType_DEVICE_EVENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE_EVENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_DEVICE_EVENT})
-var sEventType_DEVICE_LIFE_CYCLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE_LIFE_CYCLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_DEVICE_LIFE_CYCLE})
-var sEventType_DEVICE_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE_STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_DEVICE_STATE})
-var sEventType_DEVICE_OTA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE_OTA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_DEVICE_OTA})
-var sEventType_DEVICE_WSS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE_WSS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_DEVICE_WSS})
-var sEventType_CONNECTOR_ASSOCIATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONNECTOR_ASSOCIATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_CONNECTOR_ASSOCIATION})
-var sEventType_ACCOUNT_ASSOCIATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_ASSOCIATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ACCOUNT_ASSOCIATION})
-var sEventType_CONNECTOR_ERROR_REPORT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONNECTOR_ERROR_REPORT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_CONNECTOR_ERROR_REPORT})
-var s_ExecutionNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExecutionNumber, Type: smithy.ShapeTypeLong, Ext: &e_ExecutionNumber})
-var sExponentialRolloutRate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExponentialRolloutRate, Members: &mExponentialRolloutRate, Type: smithy.ShapeTypeStructure, Ext: &eExponentialRolloutRate})
-var sExponentialRolloutRate_BaseRatePerMinute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BaseRatePerMinute", ID: &i_BaseRatePerMinute, Type: smithy.ShapeTypeInteger, Ext: &eExponentialRolloutRate_BaseRatePerMinute})
-var sExponentialRolloutRate_IncrementFactor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncrementFactor", ID: &i_IncrementFactor, Type: smithy.ShapeTypeDouble, Ext: &eExponentialRolloutRate_IncrementFactor})
-var sExponentialRolloutRate_RateIncreaseCriteria = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RateIncreaseCriteria", ID: &iRolloutRateIncreaseCriteria, Members: &mRolloutRateIncreaseCriteria, Type: smithy.ShapeTypeStructure, Ext: &eExponentialRolloutRate_RateIncreaseCriteria})
-var s_ExtrinsicSchemaId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtrinsicSchemaId, Type: smithy.ShapeTypeString, Ext: &e_ExtrinsicSchemaId})
-var sGeneralAuthorizationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeneralAuthorizationName, Members: &mGeneralAuthorizationName, Type: smithy.ShapeTypeStructure, Ext: &eGeneralAuthorizationName})
-var sGeneralAuthorizationName_AuthMaterialName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthMaterialName", ID: &i_AuthMaterialName, Type: smithy.ShapeTypeString, Ext: &eGeneralAuthorizationName_AuthMaterialName})
-var sGeneralAuthorizationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeneralAuthorizationUpdate, Members: &mGeneralAuthorizationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eGeneralAuthorizationUpdate})
-var sGeneralAuthorizationUpdate_AuthMaterialsToAdd = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthMaterialsToAdd", ID: &i_AuthMaterials, Members: &m_AuthMaterials, Type: smithy.ShapeTypeList, Ext: &eGeneralAuthorizationUpdate_AuthMaterialsToAdd})
-var sGeneralAuthorizationUpdate_AuthMaterialsToUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthMaterialsToUpdate", ID: &i_AuthMaterials, Members: &m_AuthMaterials, Type: smithy.ShapeTypeList, Ext: &eGeneralAuthorizationUpdate_AuthMaterialsToUpdate})
-var s_HubConfigurationUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HubConfigurationUpdatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_HubConfigurationUpdatedAt})
-var sHubNetworkMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHubNetworkMode, Members: &mHubNetworkMode, Type: smithy.ShapeTypeEnum, Ext: &eHubNetworkMode})
-var sHubNetworkMode_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHubNetworkMode_STANDARD})
-var sHubNetworkMode_NETWORK_WIDE_EXCLUSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NETWORK_WIDE_EXCLUSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHubNetworkMode_NETWORK_WIDE_EXCLUSION})
-var s_HubTokenTimerExpirySettingInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HubTokenTimerExpirySettingInSeconds, Type: smithy.ShapeTypeLong, Ext: &e_HubTokenTimerExpirySettingInSeconds})
-var s_IncrementFactor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncrementFactor, Type: smithy.ShapeTypeDouble, Ext: &e_IncrementFactor})
-var s_InProgressTimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InProgressTimeoutInMinutes, Type: smithy.ShapeTypeLong, Ext: &e_InProgressTimeoutInMinutes})
-var sInternalFailureException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalFailureException, Members: &mInternalFailureException, Traits: &t87, Type: smithy.ShapeTypeStructure, Ext: &eInternalFailureException})
-var sInternalFailureException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalFailureException_Message})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t87, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var s_InternationalArticleNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InternationalArticleNumber, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_InternationalArticleNumber})
-var sInvalidRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidRequestException, Members: &mInvalidRequestException, Traits: &t88, Type: smithy.ShapeTypeStructure, Ext: &eInvalidRequestException})
-var sInvalidRequestException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_Message})
-var s_IoTManagedIntegrationsResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IoTManagedIntegrationsResourceARN, Type: smithy.ShapeTypeString, Ext: &e_IoTManagedIntegrationsResourceARN})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var s_LambdaArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &e_LambdaArn})
-var sLambdaConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLambdaConfig, Members: &mLambdaConfig, Type: smithy.ShapeTypeStructure, Ext: &eLambdaConfig})
-var sLambdaConfig_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &eLambdaConfig_arn})
-var s_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastUpdatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_LastUpdatedAt})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t89, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
-var s_LocalStoreFileRotationMaxBytes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocalStoreFileRotationMaxBytes, Type: smithy.ShapeTypeInteger, Ext: &e_LocalStoreFileRotationMaxBytes})
-var s_LocalStoreFileRotationMaxFiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocalStoreFileRotationMaxFiles, Type: smithy.ShapeTypeInteger, Ext: &e_LocalStoreFileRotationMaxFiles})
-var s_LocalStoreLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocalStoreLocation, Type: smithy.ShapeTypeString, Ext: &e_LocalStoreLocation})
-var s_LogConfigurationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogConfigurationId, Type: smithy.ShapeTypeString, Ext: &e_LogConfigurationId})
-var sLogLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogLevel, Members: &mLogLevel, Type: smithy.ShapeTypeEnum, Ext: &eLogLevel})
-var sLogLevel_DEBUG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEBUG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogLevel_DEBUG})
-var sLogLevel_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogLevel_ERROR})
-var sLogLevel_INFO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogLevel_INFO})
-var sLogLevel_WARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogLevel_WARN})
-var s_MacAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MacAddress, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_MacAddress})
-var s_ManagedThingArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedThingArn, Type: smithy.ShapeTypeString, Ext: &e_ManagedThingArn})
-var sManagedThingAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedThingAssociation, Members: &mManagedThingAssociation, Type: smithy.ShapeTypeStructure, Ext: &eManagedThingAssociation})
-var sManagedThingAssociation_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eManagedThingAssociation_ManagedThingId})
-var sManagedThingAssociation_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssociationId", ID: &i_AccountAssociationId, Type: smithy.ShapeTypeString, Ext: &eManagedThingAssociation_AccountAssociationId})
-var sManagedThingAssociation_ManagedThingAssociationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingAssociationStatus", ID: &iManagedThingAssociationStatus, Members: &mManagedThingAssociationStatus, Type: smithy.ShapeTypeEnum, Ext: &eManagedThingAssociation_ManagedThingAssociationStatus})
-var s_ManagedThingAssociationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedThingAssociationList, Members: &m_ManagedThingAssociationList, Type: smithy.ShapeTypeList, Ext: &e_ManagedThingAssociationList})
-var s_ManagedThingAssociationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedThingAssociation, Members: &mManagedThingAssociation, Type: smithy.ShapeTypeStructure, Ext: &e_ManagedThingAssociationList_member})
-var sManagedThingAssociationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedThingAssociationStatus, Members: &mManagedThingAssociationStatus, Type: smithy.ShapeTypeEnum, Ext: &eManagedThingAssociationStatus})
-var sManagedThingAssociationStatus_PRE_ASSOCIATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRE_ASSOCIATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedThingAssociationStatus_PRE_ASSOCIATED})
-var sManagedThingAssociationStatus_ASSOCIATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedThingAssociationStatus_ASSOCIATED})
-var s_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &e_ManagedThingId})
-var s_ManagedThingListDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedThingListDefinition, Members: &m_ManagedThingListDefinition, Type: smithy.ShapeTypeList, Ext: &e_ManagedThingListDefinition})
-var s_ManagedThingListDefinition_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedThingSummary, Members: &mManagedThingSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ManagedThingListDefinition_member})
-var s_ManagedThingSchemaListDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedThingSchemaListDefinition, Members: &m_ManagedThingSchemaListDefinition, Type: smithy.ShapeTypeList, Ext: &e_ManagedThingSchemaListDefinition})
-var s_ManagedThingSchemaListDefinition_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedThingSchemaListItem, Members: &mManagedThingSchemaListItem, Type: smithy.ShapeTypeStructure, Ext: &e_ManagedThingSchemaListDefinition_member})
-var sManagedThingSchemaListItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedThingSchemaListItem, Members: &mManagedThingSchemaListItem, Type: smithy.ShapeTypeStructure, Ext: &eManagedThingSchemaListItem})
-var sManagedThingSchemaListItem_EndpointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointId", ID: &i_EndpointId, Type: smithy.ShapeTypeString, Ext: &eManagedThingSchemaListItem_EndpointId})
-var sManagedThingSchemaListItem_CapabilityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapabilityId", ID: &i_CapabilityId, Type: smithy.ShapeTypeString, Ext: &eManagedThingSchemaListItem_CapabilityId})
-var sManagedThingSchemaListItem_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i_ValidationSchema, Type: smithy.ShapeTypeDocument, Ext: &eManagedThingSchemaListItem_Schema})
-var sManagedThingSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedThingSummary, Members: &mManagedThingSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedThingSummary})
-var sManagedThingSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eManagedThingSummary_Id})
-var sManagedThingSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ManagedThingArn, Type: smithy.ShapeTypeString, Ext: &eManagedThingSummary_Arn})
-var sManagedThingSummary_AdvertisedProductId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdvertisedProductId", ID: &i_AdvertisedProductId, Type: smithy.ShapeTypeString, Ext: &eManagedThingSummary_AdvertisedProductId})
-var sManagedThingSummary_Brand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Brand", ID: &i_Brand, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eManagedThingSummary_Brand})
-var sManagedThingSummary_Classification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Classification", ID: &i_Classification, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eManagedThingSummary_Classification})
-var sManagedThingSummary_ConnectorDeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDeviceId", ID: &i_ConnectorDeviceId, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eManagedThingSummary_ConnectorDeviceId})
-var sManagedThingSummary_ConnectorPolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorPolicyId", ID: &i_ConnectorPolicyId, Type: smithy.ShapeTypeString, Ext: &eManagedThingSummary_ConnectorPolicyId})
-var sManagedThingSummary_ConnectorDestinationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDestinationId", ID: &i_ConnectorDestinationId, Type: smithy.ShapeTypeString, Ext: &eManagedThingSummary_ConnectorDestinationId})
-var sManagedThingSummary_Model = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Model", ID: &i_Model, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eManagedThingSummary_Model})
-var sManagedThingSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eManagedThingSummary_Name})
-var sManagedThingSummary_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i_Owner, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eManagedThingSummary_Owner})
-var sManagedThingSummary_CredentialLockerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CredentialLockerId", ID: &i_CredentialLockerId, Type: smithy.ShapeTypeString, Ext: &eManagedThingSummary_CredentialLockerId})
-var sManagedThingSummary_ParentControllerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentControllerId", ID: &i_ParentControllerId, Type: smithy.ShapeTypeString, Ext: &eManagedThingSummary_ParentControllerId})
-var sManagedThingSummary_ProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisioningStatus", ID: &iProvisioningStatus, Members: &mProvisioningStatus, Type: smithy.ShapeTypeEnum, Ext: &eManagedThingSummary_ProvisioningStatus})
-var sManagedThingSummary_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &iRole, Members: &mRole, Type: smithy.ShapeTypeEnum, Ext: &eManagedThingSummary_Role})
-var sManagedThingSummary_SerialNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SerialNumber", ID: &i_SerialNumber, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eManagedThingSummary_SerialNumber})
-var sManagedThingSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_CreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedThingSummary_CreatedAt})
-var sManagedThingSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_CreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedThingSummary_UpdatedAt})
-var sManagedThingSummary_ActivatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivatedAt", ID: &i_SetupAt, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedThingSummary_ActivatedAt})
-var s_MatterAttributeId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterAttributeId, Type: smithy.ShapeTypeString, Ext: &e_MatterAttributeId})
-var s_MatterAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterAttributes, Traits: &t84, Type: smithy.ShapeTypeDocument, Ext: &e_MatterAttributes})
-var sMatterCapabilityReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatterCapabilityReport, Members: &mMatterCapabilityReport, Type: smithy.ShapeTypeStructure, Ext: &eMatterCapabilityReport})
-var sMatterCapabilityReport_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_CapabilityReportVersion, Type: smithy.ShapeTypeString, Ext: &eMatterCapabilityReport_version})
-var sMatterCapabilityReport_nodeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nodeId", ID: &i_NodeId, Type: smithy.ShapeTypeString, Ext: &eMatterCapabilityReport_nodeId})
-var sMatterCapabilityReport_endpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoints", ID: &i_MatterCapabilityReportEndpoints, Members: &m_MatterCapabilityReportEndpoints, Type: smithy.ShapeTypeList, Ext: &eMatterCapabilityReport_endpoints})
-var sMatterCapabilityReportAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatterCapabilityReportAttribute, Members: &mMatterCapabilityReportAttribute, Type: smithy.ShapeTypeStructure, Ext: &eMatterCapabilityReportAttribute})
-var sMatterCapabilityReportAttribute_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_MatterAttributeId, Type: smithy.ShapeTypeString, Ext: &eMatterCapabilityReportAttribute_id})
-var sMatterCapabilityReportAttribute_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ActionName, Type: smithy.ShapeTypeString, Ext: &eMatterCapabilityReportAttribute_name})
-var sMatterCapabilityReportAttribute_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_MatterCapabilityReportAttributeValue, Type: smithy.ShapeTypeDocument, Ext: &eMatterCapabilityReportAttribute_value})
-var s_MatterCapabilityReportAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterCapabilityReportAttributes, Members: &m_MatterCapabilityReportAttributes, Type: smithy.ShapeTypeList, Ext: &e_MatterCapabilityReportAttributes})
-var s_MatterCapabilityReportAttributes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMatterCapabilityReportAttribute, Members: &mMatterCapabilityReportAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_MatterCapabilityReportAttributes_member})
-var s_MatterCapabilityReportAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterCapabilityReportAttributeValue, Type: smithy.ShapeTypeDocument, Ext: &e_MatterCapabilityReportAttributeValue})
-var sMatterCapabilityReportCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatterCapabilityReportCluster, Members: &mMatterCapabilityReportCluster, Type: smithy.ShapeTypeStructure, Ext: &eMatterCapabilityReportCluster})
-var sMatterCapabilityReportCluster_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ClusterId, Type: smithy.ShapeTypeString, Ext: &eMatterCapabilityReportCluster_id})
-var sMatterCapabilityReportCluster_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &i_MatterCapabilityReportClusterRevisionId, Type: smithy.ShapeTypeInteger, Ext: &eMatterCapabilityReportCluster_revision})
-var sMatterCapabilityReportCluster_publicId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publicId", ID: &i_SchemaVersionedId, Type: smithy.ShapeTypeString, Ext: &eMatterCapabilityReportCluster_publicId})
-var sMatterCapabilityReportCluster_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CapabilityName, Type: smithy.ShapeTypeString, Ext: &eMatterCapabilityReportCluster_name})
-var sMatterCapabilityReportCluster_specVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specVersion", ID: &i_SpecVersion, Type: smithy.ShapeTypeString, Ext: &eMatterCapabilityReportCluster_specVersion})
-var sMatterCapabilityReportCluster_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_MatterCapabilityReportAttributes, Members: &m_MatterCapabilityReportAttributes, Type: smithy.ShapeTypeList, Ext: &eMatterCapabilityReportCluster_attributes})
-var sMatterCapabilityReportCluster_commands = smithy.NewStaticSchema(smithy.StaticSchema{Member: "commands", ID: &i_MatterCapabilityReportCommands, Members: &m_MatterCapabilityReportCommands, Type: smithy.ShapeTypeList, Ext: &eMatterCapabilityReportCluster_commands})
-var sMatterCapabilityReportCluster_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_MatterCapabilityReportEvents, Members: &m_MatterCapabilityReportEvents, Type: smithy.ShapeTypeList, Ext: &eMatterCapabilityReportCluster_events})
-var sMatterCapabilityReportCluster_featureMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "featureMap", ID: &i_MatterCapabilityReportFeatureMap, Type: smithy.ShapeTypeLong, Ext: &eMatterCapabilityReportCluster_featureMap})
-var sMatterCapabilityReportCluster_generatedCommands = smithy.NewStaticSchema(smithy.StaticSchema{Member: "generatedCommands", ID: &i_MatterCapabilityReportGeneratedCommands, Members: &m_MatterCapabilityReportGeneratedCommands, Type: smithy.ShapeTypeList, Ext: &eMatterCapabilityReportCluster_generatedCommands})
-var sMatterCapabilityReportCluster_fabricIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fabricIndex", ID: &i_MatterCapabilityReportFabricIndex, Type: smithy.ShapeTypeInteger, Ext: &eMatterCapabilityReportCluster_fabricIndex})
-var s_MatterCapabilityReportClusterRevisionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterCapabilityReportClusterRevisionId, Type: smithy.ShapeTypeInteger, Ext: &e_MatterCapabilityReportClusterRevisionId})
-var s_MatterCapabilityReportClusters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterCapabilityReportClusters, Members: &m_MatterCapabilityReportClusters, Type: smithy.ShapeTypeList, Ext: &e_MatterCapabilityReportClusters})
-var s_MatterCapabilityReportClusters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMatterCapabilityReportCluster, Members: &mMatterCapabilityReportCluster, Type: smithy.ShapeTypeStructure, Ext: &e_MatterCapabilityReportClusters_member})
-var s_MatterCapabilityReportCommands = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterCapabilityReportCommands, Members: &m_MatterCapabilityReportCommands, Type: smithy.ShapeTypeList, Ext: &e_MatterCapabilityReportCommands})
-var s_MatterCapabilityReportCommands_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MatterCommandId, Type: smithy.ShapeTypeString, Ext: &e_MatterCapabilityReportCommands_member})
-var sMatterCapabilityReportEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatterCapabilityReportEndpoint, Members: &mMatterCapabilityReportEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eMatterCapabilityReportEndpoint})
-var sMatterCapabilityReportEndpoint_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_EndpointId, Type: smithy.ShapeTypeString, Ext: &eMatterCapabilityReportEndpoint_id})
-var sMatterCapabilityReportEndpoint_deviceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deviceTypes", ID: &i_DeviceTypes, Members: &m_DeviceTypes, Type: smithy.ShapeTypeList, Ext: &eMatterCapabilityReportEndpoint_deviceTypes})
-var sMatterCapabilityReportEndpoint_clusters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusters", ID: &i_MatterCapabilityReportClusters, Members: &m_MatterCapabilityReportClusters, Type: smithy.ShapeTypeList, Ext: &eMatterCapabilityReportEndpoint_clusters})
-var sMatterCapabilityReportEndpoint_parts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parts", ID: &i_MatterCapabilityReportEndpointParts, Members: &m_MatterCapabilityReportEndpointParts, Type: smithy.ShapeTypeList, Ext: &eMatterCapabilityReportEndpoint_parts})
-var sMatterCapabilityReportEndpoint_semanticTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "semanticTags", ID: &i_MatterCapabilityReportEndpointSemanticTags, Members: &m_MatterCapabilityReportEndpointSemanticTags, Type: smithy.ShapeTypeList, Ext: &eMatterCapabilityReportEndpoint_semanticTags})
-var sMatterCapabilityReportEndpoint_clientClusters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientClusters", ID: &i_MatterCapabilityReportEndpointClientClusters, Members: &m_MatterCapabilityReportEndpointClientClusters, Type: smithy.ShapeTypeList, Ext: &eMatterCapabilityReportEndpoint_clientClusters})
-var s_MatterCapabilityReportEndpointClientClusters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterCapabilityReportEndpointClientClusters, Members: &m_MatterCapabilityReportEndpointClientClusters, Type: smithy.ShapeTypeList, Ext: &e_MatterCapabilityReportEndpointClientClusters})
-var s_MatterCapabilityReportEndpointClientClusters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ClusterId, Type: smithy.ShapeTypeString, Ext: &e_MatterCapabilityReportEndpointClientClusters_member})
-var s_MatterCapabilityReportEndpointParts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterCapabilityReportEndpointParts, Members: &m_MatterCapabilityReportEndpointParts, Type: smithy.ShapeTypeList, Ext: &e_MatterCapabilityReportEndpointParts})
-var s_MatterCapabilityReportEndpointParts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EndpointId, Type: smithy.ShapeTypeString, Ext: &e_MatterCapabilityReportEndpointParts_member})
-var s_MatterCapabilityReportEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterCapabilityReportEndpoints, Members: &m_MatterCapabilityReportEndpoints, Type: smithy.ShapeTypeList, Ext: &e_MatterCapabilityReportEndpoints})
-var s_MatterCapabilityReportEndpoints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMatterCapabilityReportEndpoint, Members: &mMatterCapabilityReportEndpoint, Type: smithy.ShapeTypeStructure, Ext: &e_MatterCapabilityReportEndpoints_member})
-var s_MatterCapabilityReportEndpointSemanticTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterCapabilityReportEndpointSemanticTags, Members: &m_MatterCapabilityReportEndpointSemanticTags, Type: smithy.ShapeTypeList, Ext: &e_MatterCapabilityReportEndpointSemanticTags})
-var s_MatterCapabilityReportEndpointSemanticTags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EndpointSemanticTag, Type: smithy.ShapeTypeString, Ext: &e_MatterCapabilityReportEndpointSemanticTags_member})
-var s_MatterCapabilityReportEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterCapabilityReportEvents, Members: &m_MatterCapabilityReportEvents, Type: smithy.ShapeTypeList, Ext: &e_MatterCapabilityReportEvents})
-var s_MatterCapabilityReportEvents_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MatterEventId, Type: smithy.ShapeTypeString, Ext: &e_MatterCapabilityReportEvents_member})
-var s_MatterCapabilityReportFabricIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterCapabilityReportFabricIndex, Type: smithy.ShapeTypeInteger, Ext: &e_MatterCapabilityReportFabricIndex})
-var s_MatterCapabilityReportFeatureMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterCapabilityReportFeatureMap, Type: smithy.ShapeTypeLong, Ext: &e_MatterCapabilityReportFeatureMap})
-var s_MatterCapabilityReportGeneratedCommands = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterCapabilityReportGeneratedCommands, Members: &m_MatterCapabilityReportGeneratedCommands, Type: smithy.ShapeTypeList, Ext: &e_MatterCapabilityReportGeneratedCommands})
-var s_MatterCapabilityReportGeneratedCommands_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MatterCommandId, Type: smithy.ShapeTypeString, Ext: &e_MatterCapabilityReportGeneratedCommands_member})
-var sMatterCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatterCluster, Members: &mMatterCluster, Type: smithy.ShapeTypeStructure, Ext: &eMatterCluster})
-var sMatterCluster_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ClusterId, Type: smithy.ShapeTypeString, Ext: &eMatterCluster_id})
-var sMatterCluster_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_MatterAttributes, Traits: &t85, Type: smithy.ShapeTypeDocument, Ext: &eMatterCluster_attributes})
-var sMatterCluster_commands = smithy.NewStaticSchema(smithy.StaticSchema{Member: "commands", ID: &i_MatterCommands, Members: &m_MatterCommands, Type: smithy.ShapeTypeMap, Ext: &eMatterCluster_commands})
-var sMatterCluster_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_MatterEvents, Members: &m_MatterEvents, Type: smithy.ShapeTypeMap, Ext: &eMatterCluster_events})
-var s_MatterClusters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterClusters, Members: &m_MatterClusters, Type: smithy.ShapeTypeList, Ext: &e_MatterClusters})
-var s_MatterClusters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMatterCluster, Members: &mMatterCluster, Type: smithy.ShapeTypeStructure, Ext: &e_MatterClusters_member})
-var s_MatterCommandId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterCommandId, Type: smithy.ShapeTypeString, Ext: &e_MatterCommandId})
-var s_MatterCommands = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterCommands, Members: &m_MatterCommands, Type: smithy.ShapeTypeMap, Ext: &e_MatterCommands})
-var s_MatterCommands_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_MatterCommandId, Type: smithy.ShapeTypeString, Ext: &e_MatterCommands_key})
-var s_MatterCommands_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_MatterFields, Traits: &t85, Type: smithy.ShapeTypeDocument, Ext: &e_MatterCommands_value})
-var sMatterEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatterEndpoint, Members: &mMatterEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eMatterEndpoint})
-var sMatterEndpoint_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_EndpointId, Type: smithy.ShapeTypeString, Ext: &eMatterEndpoint_id})
-var sMatterEndpoint_clusters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusters", ID: &i_MatterClusters, Members: &m_MatterClusters, Type: smithy.ShapeTypeList, Ext: &eMatterEndpoint_clusters})
-var s_MatterEventId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterEventId, Type: smithy.ShapeTypeString, Ext: &e_MatterEventId})
-var s_MatterEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterEvents, Members: &m_MatterEvents, Type: smithy.ShapeTypeMap, Ext: &e_MatterEvents})
-var s_MatterEvents_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_MatterEventId, Type: smithy.ShapeTypeString, Ext: &e_MatterEvents_key})
-var s_MatterEvents_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_MatterFields, Traits: &t85, Type: smithy.ShapeTypeDocument, Ext: &e_MatterEvents_value})
-var s_MatterFields = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatterFields, Traits: &t84, Type: smithy.ShapeTypeDocument, Ext: &e_MatterFields})
-var s_MaximumPerMinute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaximumPerMinute, Type: smithy.ShapeTypeInteger, Ext: &e_MaximumPerMinute})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MetaData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetaData, Members: &m_MetaData, Type: smithy.ShapeTypeMap, Ext: &e_MetaData})
-var s_MetaData_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &e_MetaData_key})
-var s_MetaData_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_AttributeValue, Type: smithy.ShapeTypeString, Ext: &e_MetaData_value})
-var s_MinNumberOfExecutedThings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MinNumberOfExecutedThings, Type: smithy.ShapeTypeInteger, Ext: &e_MinNumberOfExecutedThings})
-var s_MinNumberOfRetries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MinNumberOfRetries, Type: smithy.ShapeTypeInteger, Ext: &e_MinNumberOfRetries})
-var s_Model = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Model, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_Model})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_NodeId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NodeId, Type: smithy.ShapeTypeString, Ext: &e_NodeId})
-var s_NotificationConfigurationCreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationConfigurationCreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_NotificationConfigurationCreatedAt})
-var s_NotificationConfigurationListDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationConfigurationListDefinition, Members: &m_NotificationConfigurationListDefinition, Type: smithy.ShapeTypeList, Ext: &e_NotificationConfigurationListDefinition})
-var s_NotificationConfigurationListDefinition_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotificationConfigurationSummary, Members: &mNotificationConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_NotificationConfigurationListDefinition_member})
-var sNotificationConfigurationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationConfigurationSummary, Members: &mNotificationConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &eNotificationConfigurationSummary})
-var sNotificationConfigurationSummary_EventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventType", ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &eNotificationConfigurationSummary_EventType})
-var sNotificationConfigurationSummary_DestinationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationName", ID: &i_DestinationName, Type: smithy.ShapeTypeString, Ext: &eNotificationConfigurationSummary_DestinationName})
-var s_NotificationConfigurationUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationConfigurationUpdatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_NotificationConfigurationUpdatedAt})
-var s_NumberOfNotifiedThings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumberOfNotifiedThings, Type: smithy.ShapeTypeInteger, Ext: &e_NumberOfNotifiedThings})
-var s_NumberOfSucceededThings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumberOfSucceededThings, Type: smithy.ShapeTypeInteger, Ext: &e_NumberOfSucceededThings})
-var s_OAuthAuthorizationUrlOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OAuthAuthorizationUrlOutput, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_OAuthAuthorizationUrlOutput})
-var s_OAuthCompleteRedirectUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OAuthCompleteRedirectUrl, Type: smithy.ShapeTypeString, Ext: &e_OAuthCompleteRedirectUrl})
-var sOAuthConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOAuthConfig, Members: &mOAuthConfig, Type: smithy.ShapeTypeStructure, Ext: &eOAuthConfig})
-var sOAuthConfig_authUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authUrl", ID: &i_AuthUrl, Type: smithy.ShapeTypeString, Ext: &eOAuthConfig_authUrl})
-var sOAuthConfig_tokenUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenUrl", ID: &i_TokenUrl, Type: smithy.ShapeTypeString, Ext: &eOAuthConfig_tokenUrl})
-var sOAuthConfig_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOAuthConfig_scope})
-var sOAuthConfig_tokenEndpointAuthenticationScheme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenEndpointAuthenticationScheme", ID: &iTokenEndpointAuthenticationScheme, Members: &mTokenEndpointAuthenticationScheme, Type: smithy.ShapeTypeEnum, Ext: &eOAuthConfig_tokenEndpointAuthenticationScheme})
-var sOAuthConfig_oAuthCompleteRedirectUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oAuthCompleteRedirectUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOAuthConfig_oAuthCompleteRedirectUrl})
-var sOAuthConfig_proactiveRefreshTokenRenewal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proactiveRefreshTokenRenewal", ID: &iProactiveRefreshTokenRenewal, Members: &mProactiveRefreshTokenRenewal, Type: smithy.ShapeTypeStructure, Ext: &eOAuthConfig_proactiveRefreshTokenRenewal})
-var sOAuthUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOAuthUpdate, Members: &mOAuthUpdate, Type: smithy.ShapeTypeStructure, Ext: &eOAuthUpdate})
-var sOAuthUpdate_oAuthCompleteRedirectUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oAuthCompleteRedirectUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOAuthUpdate_oAuthCompleteRedirectUrl})
-var sOAuthUpdate_proactiveRefreshTokenRenewal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proactiveRefreshTokenRenewal", ID: &iProactiveRefreshTokenRenewal, Members: &mProactiveRefreshTokenRenewal, Type: smithy.ShapeTypeStructure, Ext: &eOAuthUpdate_proactiveRefreshTokenRenewal})
-var s_OtaDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OtaDescription, Type: smithy.ShapeTypeString, Ext: &e_OtaDescription})
-var sOtaMechanism = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOtaMechanism, Members: &mOtaMechanism, Type: smithy.ShapeTypeEnum, Ext: &eOtaMechanism})
-var sOtaMechanism_PUSH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUSH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaMechanism_PUSH})
-var s_OtaNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OtaNextToken, Type: smithy.ShapeTypeString, Ext: &e_OtaNextToken})
-var sOtaProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOtaProtocol, Members: &mOtaProtocol, Type: smithy.ShapeTypeEnum, Ext: &eOtaProtocol})
-var sOtaProtocol_HTTP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaProtocol_HTTP})
-var sOtaStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOtaStatus, Members: &mOtaStatus, Type: smithy.ShapeTypeEnum, Ext: &eOtaStatus})
-var sOtaStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaStatus_IN_PROGRESS})
-var sOtaStatus_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaStatus_CANCELED})
-var sOtaStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaStatus_COMPLETED})
-var sOtaStatus_DELETION_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETION_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaStatus_DELETION_IN_PROGRESS})
-var sOtaStatus_SCHEDULED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCHEDULED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaStatus_SCHEDULED})
-var s_OtaTargetQueryString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OtaTargetQueryString, Type: smithy.ShapeTypeString, Ext: &e_OtaTargetQueryString})
-var sOtaTaskAbortConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOtaTaskAbortConfig, Members: &mOtaTaskAbortConfig, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskAbortConfig})
-var sOtaTaskAbortConfig_AbortConfigCriteriaList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AbortConfigCriteriaList", ID: &i_AbortConfigCriteriaList, Members: &m_AbortConfigCriteriaList, Type: smithy.ShapeTypeList, Ext: &eOtaTaskAbortConfig_AbortConfigCriteriaList})
-var s_OtaTaskArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OtaTaskArn, Type: smithy.ShapeTypeString, Ext: &e_OtaTaskArn})
-var s_OtaTaskConfigurationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OtaTaskConfigurationId, Type: smithy.ShapeTypeString, Ext: &e_OtaTaskConfigurationId})
-var s_OtaTaskConfigurationListDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OtaTaskConfigurationListDefinition, Members: &m_OtaTaskConfigurationListDefinition, Type: smithy.ShapeTypeList, Ext: &e_OtaTaskConfigurationListDefinition})
-var s_OtaTaskConfigurationListDefinition_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOtaTaskConfigurationSummary, Members: &mOtaTaskConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_OtaTaskConfigurationListDefinition_member})
-var s_OtaTaskConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OtaTaskConfigurationName, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_OtaTaskConfigurationName})
-var sOtaTaskConfigurationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOtaTaskConfigurationSummary, Members: &mOtaTaskConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskConfigurationSummary})
-var sOtaTaskConfigurationSummary_TaskConfigurationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskConfigurationId", ID: &i_OtaTaskConfigurationId, Type: smithy.ShapeTypeString, Ext: &eOtaTaskConfigurationSummary_TaskConfigurationId})
-var sOtaTaskConfigurationSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_OtaTaskConfigurationName, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eOtaTaskConfigurationSummary_Name})
-var sOtaTaskConfigurationSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_CreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eOtaTaskConfigurationSummary_CreatedAt})
-var sOtaTaskExecutionRetryConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOtaTaskExecutionRetryConfig, Members: &mOtaTaskExecutionRetryConfig, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskExecutionRetryConfig})
-var sOtaTaskExecutionRetryConfig_RetryConfigCriteria = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryConfigCriteria", ID: &i_RetryConfigCriteriaList, Members: &m_RetryConfigCriteriaList, Type: smithy.ShapeTypeList, Ext: &eOtaTaskExecutionRetryConfig_RetryConfigCriteria})
-var sOtaTaskExecutionRolloutConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOtaTaskExecutionRolloutConfig, Members: &mOtaTaskExecutionRolloutConfig, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskExecutionRolloutConfig})
-var sOtaTaskExecutionRolloutConfig_ExponentialRolloutRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExponentialRolloutRate", ID: &iExponentialRolloutRate, Members: &mExponentialRolloutRate, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskExecutionRolloutConfig_ExponentialRolloutRate})
-var sOtaTaskExecutionRolloutConfig_MaximumPerMinute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaximumPerMinute", ID: &i_MaximumPerMinute, Type: smithy.ShapeTypeInteger, Ext: &eOtaTaskExecutionRolloutConfig_MaximumPerMinute})
-var sOtaTaskExecutionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOtaTaskExecutionStatus, Members: &mOtaTaskExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eOtaTaskExecutionStatus})
-var sOtaTaskExecutionStatus_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskExecutionStatus_QUEUED})
-var sOtaTaskExecutionStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskExecutionStatus_IN_PROGRESS})
-var sOtaTaskExecutionStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskExecutionStatus_SUCCEEDED})
-var sOtaTaskExecutionStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskExecutionStatus_FAILED})
-var sOtaTaskExecutionStatus_TIMED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskExecutionStatus_TIMED_OUT})
-var sOtaTaskExecutionStatus_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskExecutionStatus_REJECTED})
-var sOtaTaskExecutionStatus_REMOVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskExecutionStatus_REMOVED})
-var sOtaTaskExecutionStatus_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskExecutionStatus_CANCELED})
-var sOtaTaskExecutionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOtaTaskExecutionSummaries, Members: &mOtaTaskExecutionSummaries, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskExecutionSummaries})
-var sOtaTaskExecutionSummaries_TaskExecutionSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskExecutionSummary", ID: &iOtaTaskExecutionSummary, Members: &mOtaTaskExecutionSummary, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskExecutionSummaries_TaskExecutionSummary})
-var sOtaTaskExecutionSummaries_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eOtaTaskExecutionSummaries_ManagedThingId})
-var s_OtaTaskExecutionSummariesListDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OtaTaskExecutionSummariesListDefinition, Members: &m_OtaTaskExecutionSummariesListDefinition, Type: smithy.ShapeTypeList, Ext: &e_OtaTaskExecutionSummariesListDefinition})
-var s_OtaTaskExecutionSummariesListDefinition_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOtaTaskExecutionSummaries, Members: &mOtaTaskExecutionSummaries, Type: smithy.ShapeTypeStructure, Ext: &e_OtaTaskExecutionSummariesListDefinition_member})
-var sOtaTaskExecutionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOtaTaskExecutionSummary, Members: &mOtaTaskExecutionSummary, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskExecutionSummary})
-var sOtaTaskExecutionSummary_ExecutionNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionNumber", ID: &i_ExecutionNumber, Type: smithy.ShapeTypeLong, Ext: &eOtaTaskExecutionSummary_ExecutionNumber})
-var sOtaTaskExecutionSummary_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_LastUpdatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eOtaTaskExecutionSummary_LastUpdatedAt})
-var sOtaTaskExecutionSummary_QueuedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueuedAt", ID: &i_QueuedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eOtaTaskExecutionSummary_QueuedAt})
-var sOtaTaskExecutionSummary_RetryAttempt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryAttempt", ID: &i_RetryAttempt, Type: smithy.ShapeTypeInteger, Ext: &eOtaTaskExecutionSummary_RetryAttempt})
-var sOtaTaskExecutionSummary_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &i_StartedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eOtaTaskExecutionSummary_StartedAt})
-var sOtaTaskExecutionSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOtaTaskExecutionStatus, Members: &mOtaTaskExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eOtaTaskExecutionSummary_Status})
-var s_OtaTaskId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OtaTaskId, Type: smithy.ShapeTypeString, Ext: &e_OtaTaskId})
-var s_OtaTaskListDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OtaTaskListDefinition, Members: &m_OtaTaskListDefinition, Type: smithy.ShapeTypeList, Ext: &e_OtaTaskListDefinition})
-var s_OtaTaskListDefinition_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOtaTaskSummary, Members: &mOtaTaskSummary, Type: smithy.ShapeTypeStructure, Ext: &e_OtaTaskListDefinition_member})
-var sOtaTaskSchedulingConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOtaTaskSchedulingConfig, Members: &mOtaTaskSchedulingConfig, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskSchedulingConfig})
-var sOtaTaskSchedulingConfig_EndBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndBehavior", ID: &iSchedulingConfigEndBehavior, Members: &mSchedulingConfigEndBehavior, Type: smithy.ShapeTypeEnum, Ext: &eOtaTaskSchedulingConfig_EndBehavior})
-var sOtaTaskSchedulingConfig_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_EndTime, Type: smithy.ShapeTypeString, Ext: &eOtaTaskSchedulingConfig_EndTime})
-var sOtaTaskSchedulingConfig_MaintenanceWindows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaintenanceWindows", ID: &i_ScheduleMaintenanceWindowList, Members: &m_ScheduleMaintenanceWindowList, Type: smithy.ShapeTypeList, Ext: &eOtaTaskSchedulingConfig_MaintenanceWindows})
-var sOtaTaskSchedulingConfig_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_ScheduleStartTime, Type: smithy.ShapeTypeString, Ext: &eOtaTaskSchedulingConfig_StartTime})
-var sOtaTaskSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOtaTaskSummary, Members: &mOtaTaskSummary, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskSummary})
-var sOtaTaskSummary_TaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskId", ID: &i_OtaTaskId, Type: smithy.ShapeTypeString, Ext: &eOtaTaskSummary_TaskId})
-var sOtaTaskSummary_TaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskArn", ID: &i_OtaTaskArn, Type: smithy.ShapeTypeString, Ext: &eOtaTaskSummary_TaskArn})
-var sOtaTaskSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_CreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eOtaTaskSummary_CreatedAt})
-var sOtaTaskSummary_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_LastUpdatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eOtaTaskSummary_LastUpdatedAt})
-var sOtaTaskSummary_TaskConfigurationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskConfigurationId", ID: &i_OtaTaskConfigurationId, Type: smithy.ShapeTypeString, Ext: &eOtaTaskSummary_TaskConfigurationId})
-var sOtaTaskSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOtaStatus, Members: &mOtaStatus, Type: smithy.ShapeTypeEnum, Ext: &eOtaTaskSummary_Status})
-var sOtaTaskTimeoutConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOtaTaskTimeoutConfig, Members: &mOtaTaskTimeoutConfig, Type: smithy.ShapeTypeStructure, Ext: &eOtaTaskTimeoutConfig})
-var sOtaTaskTimeoutConfig_InProgressTimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InProgressTimeoutInMinutes", ID: &i_InProgressTimeoutInMinutes, Type: smithy.ShapeTypeLong, Ext: &eOtaTaskTimeoutConfig_InProgressTimeoutInMinutes})
-var sOtaType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOtaType, Members: &mOtaType, Type: smithy.ShapeTypeEnum, Ext: &eOtaType})
-var sOtaType_ONE_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaType_ONE_TIME})
-var sOtaType_CONTINUOUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTINUOUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOtaType_CONTINUOUS})
-var s_Owner = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Owner, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_Owner})
-var s_ParentControllerId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParentControllerId, Type: smithy.ShapeTypeString, Ext: &e_ParentControllerId})
-var sProactiveRefreshTokenRenewal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProactiveRefreshTokenRenewal, Members: &mProactiveRefreshTokenRenewal, Type: smithy.ShapeTypeStructure, Ext: &eProactiveRefreshTokenRenewal})
-var sProactiveRefreshTokenRenewal_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eProactiveRefreshTokenRenewal_enabled})
-var sProactiveRefreshTokenRenewal_DaysBeforeRenewal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DaysBeforeRenewal", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eProactiveRefreshTokenRenewal_DaysBeforeRenewal})
-var s_PropertyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PropertyName, Type: smithy.ShapeTypeString, Ext: &e_PropertyName})
-var sProtocolType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProtocolType, Members: &mProtocolType, Type: smithy.ShapeTypeEnum, Ext: &eProtocolType})
-var sProtocolType_ZWAVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZWAVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtocolType_ZWAVE})
-var sProtocolType_ZIGBEE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZIGBEE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtocolType_ZIGBEE})
-var sProtocolType_CUSTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtocolType_CUSTOM})
-var s_ProvisioningProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProvisioningProfileArn, Type: smithy.ShapeTypeString, Ext: &e_ProvisioningProfileArn})
-var s_ProvisioningProfileId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProvisioningProfileId, Type: smithy.ShapeTypeString, Ext: &e_ProvisioningProfileId})
-var s_ProvisioningProfileListDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProvisioningProfileListDefinition, Members: &m_ProvisioningProfileListDefinition, Type: smithy.ShapeTypeList, Ext: &e_ProvisioningProfileListDefinition})
-var s_ProvisioningProfileListDefinition_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProvisioningProfileSummary, Members: &mProvisioningProfileSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ProvisioningProfileListDefinition_member})
-var s_ProvisioningProfileName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProvisioningProfileName, Type: smithy.ShapeTypeString, Ext: &e_ProvisioningProfileName})
-var sProvisioningProfileStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisioningProfileStatus, Members: &mProvisioningProfileStatus, Type: smithy.ShapeTypeEnum, Ext: &eProvisioningProfileStatus})
-var sProvisioningProfileStatus_CREATE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningProfileStatus_CREATE_IN_PROGRESS})
-var sProvisioningProfileStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningProfileStatus_CREATE_FAILED})
-var sProvisioningProfileStatus_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningProfileStatus_CREATED})
-var sProvisioningProfileStatus_DELETE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningProfileStatus_DELETE_IN_PROGRESS})
-var sProvisioningProfileStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningProfileStatus_DELETE_FAILED})
-var sProvisioningProfileSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisioningProfileSummary, Members: &mProvisioningProfileSummary, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningProfileSummary})
-var sProvisioningProfileSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ProvisioningProfileName, Type: smithy.ShapeTypeString, Ext: &eProvisioningProfileSummary_Name})
-var sProvisioningProfileSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ProvisioningProfileId, Type: smithy.ShapeTypeString, Ext: &eProvisioningProfileSummary_Id})
-var sProvisioningProfileSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ProvisioningProfileArn, Type: smithy.ShapeTypeString, Ext: &eProvisioningProfileSummary_Arn})
-var sProvisioningProfileSummary_ProvisioningType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisioningType", ID: &iProvisioningType, Members: &mProvisioningType, Type: smithy.ShapeTypeEnum, Ext: &eProvisioningProfileSummary_ProvisioningType})
-var sProvisioningProfileSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iProvisioningProfileStatus, Members: &mProvisioningProfileStatus, Type: smithy.ShapeTypeEnum, Ext: &eProvisioningProfileSummary_Status})
-var sProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisioningStatus, Members: &mProvisioningStatus, Type: smithy.ShapeTypeEnum, Ext: &eProvisioningStatus})
-var sProvisioningStatus_UNASSOCIATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNASSOCIATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatus_UNASSOCIATED})
-var sProvisioningStatus_PRE_ASSOCIATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRE_ASSOCIATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatus_PRE_ASSOCIATED})
-var sProvisioningStatus_DISCOVERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISCOVERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatus_DISCOVERED})
-var sProvisioningStatus_ACTIVATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatus_ACTIVATED})
-var sProvisioningStatus_DELETION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatus_DELETION_FAILED})
-var sProvisioningStatus_DELETE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatus_DELETE_IN_PROGRESS})
-var sProvisioningStatus_ISOLATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISOLATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatus_ISOLATED})
-var sProvisioningStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatus_DELETED})
-var sProvisioningType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisioningType, Members: &mProvisioningType, Type: smithy.ShapeTypeEnum, Ext: &eProvisioningType})
-var sProvisioningType_FLEET_PROVISIONING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FLEET_PROVISIONING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningType_FLEET_PROVISIONING})
-var sProvisioningType_JITR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JITR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningType_JITR})
-var sPushConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPushConfig, Members: &mPushConfig, Type: smithy.ShapeTypeStructure, Ext: &ePushConfig})
-var sPushConfig_AbortConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AbortConfig", ID: &iOtaTaskAbortConfig, Members: &mOtaTaskAbortConfig, Type: smithy.ShapeTypeStructure, Ext: &ePushConfig_AbortConfig})
-var sPushConfig_RolloutConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RolloutConfig", ID: &iOtaTaskExecutionRolloutConfig, Members: &mOtaTaskExecutionRolloutConfig, Type: smithy.ShapeTypeStructure, Ext: &ePushConfig_RolloutConfig})
-var sPushConfig_TimeoutConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeoutConfig", ID: &iOtaTaskTimeoutConfig, Members: &mOtaTaskTimeoutConfig, Type: smithy.ShapeTypeStructure, Ext: &ePushConfig_TimeoutConfig})
-var s_QueuedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueuedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_QueuedAt})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t90, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ErrorResourceId, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceId})
-var sResourceNotFoundException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_ErrorResourceType, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceType})
-var s_RetryAttempt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetryAttempt, Type: smithy.ShapeTypeInteger, Ext: &e_RetryAttempt})
-var sRetryConfigCriteria = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryConfigCriteria, Members: &mRetryConfigCriteria, Type: smithy.ShapeTypeStructure, Ext: &eRetryConfigCriteria})
-var sRetryConfigCriteria_FailureType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureType", ID: &iRetryCriteriaFailureType, Members: &mRetryCriteriaFailureType, Type: smithy.ShapeTypeEnum, Ext: &eRetryConfigCriteria_FailureType})
-var sRetryConfigCriteria_MinNumberOfRetries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinNumberOfRetries", ID: &i_MinNumberOfRetries, Type: smithy.ShapeTypeInteger, Ext: &eRetryConfigCriteria_MinNumberOfRetries})
-var s_RetryConfigCriteriaList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetryConfigCriteriaList, Members: &m_RetryConfigCriteriaList, Type: smithy.ShapeTypeList, Ext: &e_RetryConfigCriteriaList})
-var s_RetryConfigCriteriaList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRetryConfigCriteria, Members: &mRetryConfigCriteria, Type: smithy.ShapeTypeStructure, Ext: &e_RetryConfigCriteriaList_member})
-var sRetryCriteriaFailureType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryCriteriaFailureType, Members: &mRetryCriteriaFailureType, Type: smithy.ShapeTypeEnum, Ext: &eRetryCriteriaFailureType})
-var sRetryCriteriaFailureType_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetryCriteriaFailureType_FAILED})
-var sRetryCriteriaFailureType_TIMED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetryCriteriaFailureType_TIMED_OUT})
-var sRetryCriteriaFailureType_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetryCriteriaFailureType_ALL})
-var sRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRole, Members: &mRole, Type: smithy.ShapeTypeEnum, Ext: &eRole})
-var sRole_CONTROLLER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTROLLER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRole_CONTROLLER})
-var sRole_DEVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRole_DEVICE})
-var sRolloutRateIncreaseCriteria = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRolloutRateIncreaseCriteria, Members: &mRolloutRateIncreaseCriteria, Type: smithy.ShapeTypeStructure, Ext: &eRolloutRateIncreaseCriteria})
-var sRolloutRateIncreaseCriteria_numberOfNotifiedThings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfNotifiedThings", ID: &i_NumberOfNotifiedThings, Type: smithy.ShapeTypeInteger, Ext: &eRolloutRateIncreaseCriteria_numberOfNotifiedThings})
-var sRolloutRateIncreaseCriteria_numberOfSucceededThings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfSucceededThings", ID: &i_NumberOfSucceededThings, Type: smithy.ShapeTypeInteger, Ext: &eRolloutRateIncreaseCriteria_numberOfSucceededThings})
-var sRuntimeLogConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuntimeLogConfigurations, Members: &mRuntimeLogConfigurations, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeLogConfigurations})
-var sRuntimeLogConfigurations_LogLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogLevel", ID: &iLogLevel, Members: &mLogLevel, Type: smithy.ShapeTypeEnum, Ext: &eRuntimeLogConfigurations_LogLevel})
-var sRuntimeLogConfigurations_LogFlushLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogFlushLevel", ID: &iLogLevel, Members: &mLogLevel, Type: smithy.ShapeTypeEnum, Ext: &eRuntimeLogConfigurations_LogFlushLevel})
-var sRuntimeLogConfigurations_LocalStoreLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocalStoreLocation", ID: &i_LocalStoreLocation, Type: smithy.ShapeTypeString, Ext: &eRuntimeLogConfigurations_LocalStoreLocation})
-var sRuntimeLogConfigurations_LocalStoreFileRotationMaxFiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocalStoreFileRotationMaxFiles", ID: &i_LocalStoreFileRotationMaxFiles, Type: smithy.ShapeTypeInteger, Ext: &eRuntimeLogConfigurations_LocalStoreFileRotationMaxFiles})
-var sRuntimeLogConfigurations_LocalStoreFileRotationMaxBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocalStoreFileRotationMaxBytes", ID: &i_LocalStoreFileRotationMaxBytes, Type: smithy.ShapeTypeInteger, Ext: &eRuntimeLogConfigurations_LocalStoreFileRotationMaxBytes})
-var sRuntimeLogConfigurations_UploadLog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UploadLog", ID: &i_UploadLog, Type: smithy.ShapeTypeBoolean, Ext: &eRuntimeLogConfigurations_UploadLog})
-var sRuntimeLogConfigurations_UploadPeriodMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UploadPeriodMinutes", ID: &i_UploadPeriodMinutes, Type: smithy.ShapeTypeInteger, Ext: &eRuntimeLogConfigurations_UploadPeriodMinutes})
-var sRuntimeLogConfigurations_DeleteLocalStoreAfterUpload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteLocalStoreAfterUpload", ID: &i_DeleteLocalStoreAfterUpload, Type: smithy.ShapeTypeBoolean, Ext: &eRuntimeLogConfigurations_DeleteLocalStoreAfterUpload})
-var s_S3Url = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &e_S3Url})
-var sScheduleMaintenanceWindow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleMaintenanceWindow, Members: &mScheduleMaintenanceWindow, Type: smithy.ShapeTypeStructure, Ext: &eScheduleMaintenanceWindow})
-var sScheduleMaintenanceWindow_DurationInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInMinutes", ID: &i_DurationInMinutes, Type: smithy.ShapeTypeInteger, Ext: &eScheduleMaintenanceWindow_DurationInMinutes})
-var sScheduleMaintenanceWindow_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_StartTime, Type: smithy.ShapeTypeString, Ext: &eScheduleMaintenanceWindow_StartTime})
-var s_ScheduleMaintenanceWindowList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleMaintenanceWindowList, Members: &m_ScheduleMaintenanceWindowList, Type: smithy.ShapeTypeList, Ext: &e_ScheduleMaintenanceWindowList})
-var s_ScheduleMaintenanceWindowList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScheduleMaintenanceWindow, Members: &mScheduleMaintenanceWindow, Type: smithy.ShapeTypeStructure, Ext: &e_ScheduleMaintenanceWindowList_member})
-var s_ScheduleStartTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleStartTime, Type: smithy.ShapeTypeString, Ext: &e_ScheduleStartTime})
-var sSchedulingConfigEndBehavior = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchedulingConfigEndBehavior, Members: &mSchedulingConfigEndBehavior, Type: smithy.ShapeTypeEnum, Ext: &eSchedulingConfigEndBehavior})
-var sSchedulingConfigEndBehavior_STOP_ROLLOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOP_ROLLOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchedulingConfigEndBehavior_STOP_ROLLOUT})
-var sSchedulingConfigEndBehavior_CANCEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchedulingConfigEndBehavior_CANCEL})
-var sSchedulingConfigEndBehavior_FORCE_CANCEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FORCE_CANCEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchedulingConfigEndBehavior_FORCE_CANCEL})
-var s_SchemaId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaId, Type: smithy.ShapeTypeString, Ext: &e_SchemaId})
-var s_SchemaVersionDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaVersionDescription, Type: smithy.ShapeTypeString, Ext: &e_SchemaVersionDescription})
-var s_SchemaVersionedId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaVersionedId, Type: smithy.ShapeTypeString, Ext: &e_SchemaVersionedId})
-var sSchemaVersionFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaVersionFormat, Members: &mSchemaVersionFormat, Type: smithy.ShapeTypeEnum, Ext: &eSchemaVersionFormat})
-var sSchemaVersionFormat_AWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaVersionFormat_AWS})
-var sSchemaVersionFormat_ZCL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZCL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaVersionFormat_ZCL})
-var sSchemaVersionFormat_CONNECTOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONNECTOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaVersionFormat_CONNECTOR})
-var s_SchemaVersionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaVersionList, Members: &m_SchemaVersionList, Type: smithy.ShapeTypeList, Ext: &e_SchemaVersionList})
-var s_SchemaVersionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSchemaVersionListItem, Members: &mSchemaVersionListItem, Type: smithy.ShapeTypeStructure, Ext: &e_SchemaVersionList_member})
-var sSchemaVersionListItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaVersionListItem, Members: &mSchemaVersionListItem, Type: smithy.ShapeTypeStructure, Ext: &eSchemaVersionListItem})
-var sSchemaVersionListItem_SchemaId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaId", ID: &i_SchemaId, Type: smithy.ShapeTypeString, Ext: &eSchemaVersionListItem_SchemaId})
-var sSchemaVersionListItem_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iSchemaVersionType, Members: &mSchemaVersionType, Type: smithy.ShapeTypeEnum, Ext: &eSchemaVersionListItem_Type})
-var sSchemaVersionListItem_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_SchemaVersionDescription, Type: smithy.ShapeTypeString, Ext: &eSchemaVersionListItem_Description})
-var sSchemaVersionListItem_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_SchemaVersionNamespaceName, Type: smithy.ShapeTypeString, Ext: &eSchemaVersionListItem_Namespace})
-var sSchemaVersionListItem_SemanticVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SemanticVersion", ID: &i_SchemaVersionVersion, Type: smithy.ShapeTypeString, Ext: &eSchemaVersionListItem_SemanticVersion})
-var sSchemaVersionListItem_Visibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Visibility", ID: &iSchemaVersionVisibility, Members: &mSchemaVersionVisibility, Type: smithy.ShapeTypeEnum, Ext: &eSchemaVersionListItem_Visibility})
-var s_SchemaVersionNamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaVersionNamespaceName, Type: smithy.ShapeTypeString, Ext: &e_SchemaVersionNamespaceName})
-var s_SchemaVersionSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaVersionSchema, Type: smithy.ShapeTypeDocument, Ext: &e_SchemaVersionSchema})
-var sSchemaVersionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaVersionType, Members: &mSchemaVersionType, Type: smithy.ShapeTypeEnum, Ext: &eSchemaVersionType})
-var sSchemaVersionType_CAPABILITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAPABILITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaVersionType_CAPABILITY})
-var sSchemaVersionType_DEFINITION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFINITION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaVersionType_DEFINITION})
-var s_SchemaVersionVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaVersionVersion, Type: smithy.ShapeTypeString, Ext: &e_SchemaVersionVersion})
-var sSchemaVersionVisibility = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaVersionVisibility, Members: &mSchemaVersionVisibility, Type: smithy.ShapeTypeEnum, Ext: &eSchemaVersionVisibility})
-var sSchemaVersionVisibility_PUBLIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaVersionVisibility_PUBLIC})
-var sSchemaVersionVisibility_PRIVATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaVersionVisibility_PRIVATE})
-var sSecretsManager = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecretsManager, Members: &mSecretsManager, Type: smithy.ShapeTypeStructure, Ext: &eSecretsManager})
-var sSecretsManager_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_SecretsManagerArn, Type: smithy.ShapeTypeString, Ext: &eSecretsManager_arn})
-var sSecretsManager_versionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionId", ID: &i_SecretsManagerVersionId, Type: smithy.ShapeTypeString, Ext: &eSecretsManager_versionId})
-var s_SecretsManagerArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecretsManagerArn, Type: smithy.ShapeTypeString, Ext: &e_SecretsManagerArn})
-var s_SecretsManagerVersionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecretsManagerVersionId, Type: smithy.ShapeTypeString, Ext: &e_SecretsManagerVersionId})
-var s_SerialNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SerialNumber, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_SerialNumber})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t91, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t92, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_Message})
-var s_SetupAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SetupAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_SetupAt})
-var s_SmartHomeResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SmartHomeResourceId, Type: smithy.ShapeTypeString, Ext: &e_SmartHomeResourceId})
-var s_SmartHomeResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SmartHomeResourceType, Type: smithy.ShapeTypeString, Ext: &e_SmartHomeResourceType})
-var s_SpecVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpecVersion, Type: smithy.ShapeTypeString, Ext: &e_SpecVersion})
-var s_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_StartedAt})
-var s_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartTime, Type: smithy.ShapeTypeString, Ext: &e_StartTime})
-var s_StateCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StateCapabilities, Members: &m_StateCapabilities, Type: smithy.ShapeTypeList, Ext: &e_StateCapabilities})
-var s_StateCapabilities_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStateCapability, Members: &mStateCapability, Type: smithy.ShapeTypeStructure, Ext: &e_StateCapabilities_member})
-var sStateCapability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStateCapability, Members: &mStateCapability, Type: smithy.ShapeTypeStructure, Ext: &eStateCapability})
-var sStateCapability_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_SchemaVersionedId, Type: smithy.ShapeTypeString, Ext: &eStateCapability_id})
-var sStateCapability_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CapabilityName, Type: smithy.ShapeTypeString, Ext: &eStateCapability_name})
-var sStateCapability_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_CapabilityVersion, Type: smithy.ShapeTypeString, Ext: &eStateCapability_version})
-var sStateCapability_properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "properties", ID: &i_CapabilityProperties, Traits: &t85, Type: smithy.ShapeTypeDocument, Ext: &eStateCapability_properties})
-var sStateEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStateEndpoint, Members: &mStateEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eStateEndpoint})
-var sStateEndpoint_endpointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointId", ID: &i_EndpointId, Type: smithy.ShapeTypeString, Ext: &eStateEndpoint_endpointId})
-var sStateEndpoint_capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilities", ID: &i_StateCapabilities, Members: &m_StateCapabilities, Type: smithy.ShapeTypeList, Ext: &eStateEndpoint_capabilities})
-var s_StateEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StateEndpoints, Members: &m_StateEndpoints, Type: smithy.ShapeTypeList, Ext: &e_StateEndpoints})
-var s_StateEndpoints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStateEndpoint, Members: &mStateEndpoint, Type: smithy.ShapeTypeStructure, Ext: &e_StateEndpoints_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t84, Type: smithy.ShapeTypeMap, Ext: &e_TagsMap})
-var s_TagsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_key})
-var s_TagsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_Target = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Target, Members: &m_Target, Type: smithy.ShapeTypeList, Ext: &e_Target})
-var s_Target_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Target_member})
-var sTaskProcessingDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskProcessingDetails, Members: &mTaskProcessingDetails, Type: smithy.ShapeTypeStructure, Ext: &eTaskProcessingDetails})
-var sTaskProcessingDetails_NumberOfCanceledThings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfCanceledThings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTaskProcessingDetails_NumberOfCanceledThings})
-var sTaskProcessingDetails_NumberOfFailedThings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfFailedThings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTaskProcessingDetails_NumberOfFailedThings})
-var sTaskProcessingDetails_NumberOfInProgressThings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfInProgressThings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTaskProcessingDetails_NumberOfInProgressThings})
-var sTaskProcessingDetails_numberOfQueuedThings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfQueuedThings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTaskProcessingDetails_numberOfQueuedThings})
-var sTaskProcessingDetails_numberOfRejectedThings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfRejectedThings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTaskProcessingDetails_numberOfRejectedThings})
-var sTaskProcessingDetails_numberOfRemovedThings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfRemovedThings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTaskProcessingDetails_numberOfRemovedThings})
-var sTaskProcessingDetails_numberOfSucceededThings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfSucceededThings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTaskProcessingDetails_numberOfSucceededThings})
-var sTaskProcessingDetails_numberOfTimedOutThings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfTimedOutThings", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTaskProcessingDetails_numberOfTimedOutThings})
-var sTaskProcessingDetails_processingTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "processingTargets", ID: &i_Target, Members: &m_Target, Type: smithy.ShapeTypeList, Ext: &eTaskProcessingDetails_processingTargets})
-var s_ThirdPartyUserId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThirdPartyUserId, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_ThirdPartyUserId})
-var s_ThresholdPercentage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThresholdPercentage, Type: smithy.ShapeTypeDouble, Ext: &e_ThresholdPercentage})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t93, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var s_TimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeoutInMinutes, Type: smithy.ShapeTypeInteger, Ext: &e_TimeoutInMinutes})
-var sTokenEndpointAuthenticationScheme = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTokenEndpointAuthenticationScheme, Members: &mTokenEndpointAuthenticationScheme, Type: smithy.ShapeTypeEnum, Ext: &eTokenEndpointAuthenticationScheme})
-var sTokenEndpointAuthenticationScheme_HTTP_BASIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP_BASIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTokenEndpointAuthenticationScheme_HTTP_BASIC})
-var sTokenEndpointAuthenticationScheme_REQUEST_BODY_CREDENTIALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUEST_BODY_CREDENTIALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTokenEndpointAuthenticationScheme_REQUEST_BODY_CREDENTIALS})
-var s_TokenUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TokenUrl, Type: smithy.ShapeTypeString, Ext: &e_TokenUrl})
-var s_TraceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TraceId, Type: smithy.ShapeTypeString, Ext: &e_TraceId})
-var sUnauthorizedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnauthorizedException, Members: &mUnauthorizedException, Traits: &t94, Type: smithy.ShapeTypeStructure, Ext: &eUnauthorizedException})
-var sUnauthorizedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUnauthorizedException_Message})
-var s_UniversalProductCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UniversalProductCode, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &e_UniversalProductCode})
-var s_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_UpdatedAt})
-var s_UploadLog = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UploadLog, Type: smithy.ShapeTypeBoolean, Ext: &e_UploadLog})
-var s_UploadPeriodMinutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UploadPeriodMinutes, Type: smithy.ShapeTypeInteger, Ext: &e_UploadPeriodMinutes})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t88, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var s_ValidationSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationSchema, Type: smithy.ShapeTypeDocument, Ext: &e_ValidationSchema})
-var sWiFiSimpleSetupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWiFiSimpleSetupConfiguration, Members: &mWiFiSimpleSetupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWiFiSimpleSetupConfiguration})
-var sWiFiSimpleSetupConfiguration_EnableAsProvisioner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableAsProvisioner", ID: &i_EnableAsProvisioner, Type: smithy.ShapeTypeBoolean, Ext: &eWiFiSimpleSetupConfiguration_EnableAsProvisioner})
-var sWiFiSimpleSetupConfiguration_EnableAsProvisionee = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableAsProvisionee", ID: &i_EnableAsProvisionee, Type: smithy.ShapeTypeBoolean, Ext: &eWiFiSimpleSetupConfiguration_EnableAsProvisionee})
-var sWiFiSimpleSetupConfiguration_TimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeoutInMinutes", ID: &i_TimeoutInMinutes, Type: smithy.ShapeTypeInteger, Ext: &eWiFiSimpleSetupConfiguration_TimeoutInMinutes})
-var sCreateAccountAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccountAssociationRequest, Members: &mCreateAccountAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountAssociationRequest})
-var sCreateAccountAssociationRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateAccountAssociationRequest_ClientToken})
-var sCreateAccountAssociationRequest_ConnectorDestinationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDestinationId", ID: &i_ConnectorDestinationId, Type: smithy.ShapeTypeString, Ext: &eCreateAccountAssociationRequest_ConnectorDestinationId})
-var sCreateAccountAssociationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AccountAssociationName, Type: smithy.ShapeTypeString, Ext: &eCreateAccountAssociationRequest_Name})
-var sCreateAccountAssociationRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AccountAssociationDescription, Type: smithy.ShapeTypeString, Ext: &eCreateAccountAssociationRequest_Description})
-var sCreateAccountAssociationRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eCreateAccountAssociationRequest_Tags})
-var sCreateAccountAssociationRequest_GeneralAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeneralAuthorization", ID: &iGeneralAuthorizationName, Members: &mGeneralAuthorizationName, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountAssociationRequest_GeneralAuthorization})
-var sCreateAccountAssociationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccountAssociationResponse, Members: &mCreateAccountAssociationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountAssociationResponse})
-var sCreateAccountAssociationResponse_OAuthAuthorizationUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAuthAuthorizationUrl", ID: &i_OAuthAuthorizationUrlOutput, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eCreateAccountAssociationResponse_OAuthAuthorizationUrl})
-var sCreateAccountAssociationResponse_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssociationId", ID: &i_AccountAssociationId, Type: smithy.ShapeTypeString, Ext: &eCreateAccountAssociationResponse_AccountAssociationId})
-var sCreateAccountAssociationResponse_AssociationState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociationState", ID: &iAssociationState, Members: &mAssociationState, Type: smithy.ShapeTypeEnum, Ext: &eCreateAccountAssociationResponse_AssociationState})
-var sCreateAccountAssociationResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_AccountAssociationArn, Type: smithy.ShapeTypeString, Ext: &eCreateAccountAssociationResponse_Arn})
-var sCreateCloudConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCloudConnectorRequest, Members: &mCreateCloudConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCloudConnectorRequest})
-var sCreateCloudConnectorRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &eCreateCloudConnectorRequest_Name})
-var sCreateCloudConnectorRequest_EndpointConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointConfig", ID: &iEndpointConfig, Members: &mEndpointConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateCloudConnectorRequest_EndpointConfig})
-var sCreateCloudConnectorRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_CloudConnectorDescription, Type: smithy.ShapeTypeString, Ext: &eCreateCloudConnectorRequest_Description})
-var sCreateCloudConnectorRequest_EndpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointType", ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eCreateCloudConnectorRequest_EndpointType})
-var sCreateCloudConnectorRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateCloudConnectorRequest_ClientToken})
-var sCreateCloudConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCloudConnectorResponse, Members: &mCreateCloudConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCloudConnectorResponse})
-var sCreateCloudConnectorResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CloudConnectorId, Type: smithy.ShapeTypeString, Ext: &eCreateCloudConnectorResponse_Id})
-var sCreateConnectorDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConnectorDestinationRequest, Members: &mCreateConnectorDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateConnectorDestinationRequest})
-var sCreateConnectorDestinationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ConnectorDestinationName, Type: smithy.ShapeTypeString, Ext: &eCreateConnectorDestinationRequest_Name})
-var sCreateConnectorDestinationRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ConnectorDestinationDescription, Type: smithy.ShapeTypeString, Ext: &eCreateConnectorDestinationRequest_Description})
-var sCreateConnectorDestinationRequest_CloudConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudConnectorId", ID: &i_CloudConnectorId, Type: smithy.ShapeTypeString, Ext: &eCreateConnectorDestinationRequest_CloudConnectorId})
-var sCreateConnectorDestinationRequest_AuthType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthType", ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eCreateConnectorDestinationRequest_AuthType})
-var sCreateConnectorDestinationRequest_AuthConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthConfig", ID: &iAuthConfig, Members: &mAuthConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateConnectorDestinationRequest_AuthConfig})
-var sCreateConnectorDestinationRequest_SecretsManager = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManager", ID: &iSecretsManager, Members: &mSecretsManager, Type: smithy.ShapeTypeStructure, Ext: &eCreateConnectorDestinationRequest_SecretsManager})
-var sCreateConnectorDestinationRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateConnectorDestinationRequest_ClientToken})
-var sCreateConnectorDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConnectorDestinationResponse, Members: &mCreateConnectorDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateConnectorDestinationResponse})
-var sCreateConnectorDestinationResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ConnectorDestinationId, Type: smithy.ShapeTypeString, Ext: &eCreateConnectorDestinationResponse_Id})
-var sCreateCredentialLockerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCredentialLockerRequest, Members: &mCreateCredentialLockerRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCredentialLockerRequest})
-var sCreateCredentialLockerRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CredentialLockerName, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialLockerRequest_Name})
-var sCreateCredentialLockerRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialLockerRequest_ClientToken})
-var sCreateCredentialLockerRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eCreateCredentialLockerRequest_Tags})
-var sCreateCredentialLockerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCredentialLockerResponse, Members: &mCreateCredentialLockerResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCredentialLockerResponse})
-var sCreateCredentialLockerResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CredentialLockerId, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialLockerResponse_Id})
-var sCreateCredentialLockerResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_CredentialLockerArn, Type: smithy.ShapeTypeString, Ext: &eCreateCredentialLockerResponse_Arn})
-var sCreateCredentialLockerResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_CredentialLockerCreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateCredentialLockerResponse_CreatedAt})
-var sCreateDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDestinationRequest, Members: &mCreateDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDestinationRequest})
-var sCreateDestinationRequest_DeliveryDestinationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryDestinationArn", ID: &i_DeliveryDestinationArn, Type: smithy.ShapeTypeString, Ext: &eCreateDestinationRequest_DeliveryDestinationArn})
-var sCreateDestinationRequest_DeliveryDestinationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryDestinationType", ID: &iDeliveryDestinationType, Members: &mDeliveryDestinationType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDestinationRequest_DeliveryDestinationType})
-var sCreateDestinationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DestinationName, Type: smithy.ShapeTypeString, Ext: &eCreateDestinationRequest_Name})
-var sCreateDestinationRequest_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_DeliveryDestinationRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateDestinationRequest_RoleArn})
-var sCreateDestinationRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateDestinationRequest_ClientToken})
-var sCreateDestinationRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DestinationDescription, Type: smithy.ShapeTypeString, Ext: &eCreateDestinationRequest_Description})
-var sCreateDestinationRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eCreateDestinationRequest_Tags})
-var sCreateDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDestinationResponse, Members: &mCreateDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDestinationResponse})
-var sCreateDestinationResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DestinationName, Type: smithy.ShapeTypeString, Ext: &eCreateDestinationResponse_Name})
-var sCreateEventLogConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventLogConfigurationRequest, Members: &mCreateEventLogConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventLogConfigurationRequest})
-var sCreateEventLogConfigurationRequest_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_SmartHomeResourceType, Type: smithy.ShapeTypeString, Ext: &eCreateEventLogConfigurationRequest_ResourceType})
-var sCreateEventLogConfigurationRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_SmartHomeResourceId, Type: smithy.ShapeTypeString, Ext: &eCreateEventLogConfigurationRequest_ResourceId})
-var sCreateEventLogConfigurationRequest_EventLogLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventLogLevel", ID: &iLogLevel, Members: &mLogLevel, Type: smithy.ShapeTypeEnum, Ext: &eCreateEventLogConfigurationRequest_EventLogLevel})
-var sCreateEventLogConfigurationRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateEventLogConfigurationRequest_ClientToken})
-var sCreateEventLogConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventLogConfigurationResponse, Members: &mCreateEventLogConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventLogConfigurationResponse})
-var sCreateEventLogConfigurationResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_LogConfigurationId, Type: smithy.ShapeTypeString, Ext: &eCreateEventLogConfigurationResponse_Id})
-var sCreateManagedThingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateManagedThingRequest, Members: &mCreateManagedThingRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateManagedThingRequest})
-var sCreateManagedThingRequest_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &iRole, Members: &mRole, Type: smithy.ShapeTypeEnum, Ext: &eCreateManagedThingRequest_Role})
-var sCreateManagedThingRequest_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i_Owner, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eCreateManagedThingRequest_Owner})
-var sCreateManagedThingRequest_CredentialLockerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CredentialLockerId", ID: &i_CredentialLockerId, Type: smithy.ShapeTypeString, Ext: &eCreateManagedThingRequest_CredentialLockerId})
-var sCreateManagedThingRequest_AuthenticationMaterial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationMaterial", ID: &i_AuthMaterialString, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eCreateManagedThingRequest_AuthenticationMaterial})
-var sCreateManagedThingRequest_AuthenticationMaterialType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationMaterialType", ID: &iAuthMaterialType, Members: &mAuthMaterialType, Type: smithy.ShapeTypeEnum, Ext: &eCreateManagedThingRequest_AuthenticationMaterialType})
-var sCreateManagedThingRequest_WiFiSimpleSetupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WiFiSimpleSetupConfiguration", ID: &iWiFiSimpleSetupConfiguration, Members: &mWiFiSimpleSetupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateManagedThingRequest_WiFiSimpleSetupConfiguration})
-var sCreateManagedThingRequest_SerialNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SerialNumber", ID: &i_SerialNumber, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eCreateManagedThingRequest_SerialNumber})
-var sCreateManagedThingRequest_Brand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Brand", ID: &i_Brand, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eCreateManagedThingRequest_Brand})
-var sCreateManagedThingRequest_Model = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Model", ID: &i_Model, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eCreateManagedThingRequest_Model})
-var sCreateManagedThingRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateManagedThingRequest_Name})
-var sCreateManagedThingRequest_CapabilityReport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapabilityReport", ID: &iCapabilityReport, Members: &mCapabilityReport, Type: smithy.ShapeTypeStructure, Ext: &eCreateManagedThingRequest_CapabilityReport})
-var sCreateManagedThingRequest_CapabilitySchemas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapabilitySchemas", ID: &i_CapabilitySchemas, Members: &m_CapabilitySchemas, Type: smithy.ShapeTypeList, Ext: &eCreateManagedThingRequest_CapabilitySchemas})
-var sCreateManagedThingRequest_Capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Capabilities", ID: &i_Capabilities, Type: smithy.ShapeTypeString, Ext: &eCreateManagedThingRequest_Capabilities})
-var sCreateManagedThingRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateManagedThingRequest_ClientToken})
-var sCreateManagedThingRequest_Classification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Classification", ID: &i_Classification, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eCreateManagedThingRequest_Classification})
-var sCreateManagedThingRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eCreateManagedThingRequest_Tags})
-var sCreateManagedThingRequest_MetaData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetaData", ID: &i_MetaData, Members: &m_MetaData, Type: smithy.ShapeTypeMap, Ext: &eCreateManagedThingRequest_MetaData})
-var sCreateManagedThingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateManagedThingResponse, Members: &mCreateManagedThingResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateManagedThingResponse})
-var sCreateManagedThingResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eCreateManagedThingResponse_Id})
-var sCreateManagedThingResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ManagedThingArn, Type: smithy.ShapeTypeString, Ext: &eCreateManagedThingResponse_Arn})
-var sCreateManagedThingResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_CreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateManagedThingResponse_CreatedAt})
-var sCreateNotificationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotificationConfigurationRequest, Members: &mCreateNotificationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotificationConfigurationRequest})
-var sCreateNotificationConfigurationRequest_EventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventType", ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &eCreateNotificationConfigurationRequest_EventType})
-var sCreateNotificationConfigurationRequest_DestinationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationName", ID: &i_DestinationName, Type: smithy.ShapeTypeString, Ext: &eCreateNotificationConfigurationRequest_DestinationName})
-var sCreateNotificationConfigurationRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateNotificationConfigurationRequest_ClientToken})
-var sCreateNotificationConfigurationRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eCreateNotificationConfigurationRequest_Tags})
-var sCreateNotificationConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotificationConfigurationResponse, Members: &mCreateNotificationConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotificationConfigurationResponse})
-var sCreateNotificationConfigurationResponse_EventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventType", ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &eCreateNotificationConfigurationResponse_EventType})
-var sCreateOtaTaskConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOtaTaskConfigurationRequest, Members: &mCreateOtaTaskConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateOtaTaskConfigurationRequest})
-var sCreateOtaTaskConfigurationRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_OtaDescription, Type: smithy.ShapeTypeString, Ext: &eCreateOtaTaskConfigurationRequest_Description})
-var sCreateOtaTaskConfigurationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_OtaTaskConfigurationName, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eCreateOtaTaskConfigurationRequest_Name})
-var sCreateOtaTaskConfigurationRequest_PushConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PushConfig", ID: &iPushConfig, Members: &mPushConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateOtaTaskConfigurationRequest_PushConfig})
-var sCreateOtaTaskConfigurationRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateOtaTaskConfigurationRequest_ClientToken})
-var sCreateOtaTaskConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOtaTaskConfigurationResponse, Members: &mCreateOtaTaskConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateOtaTaskConfigurationResponse})
-var sCreateOtaTaskConfigurationResponse_TaskConfigurationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskConfigurationId", ID: &i_OtaTaskConfigurationId, Type: smithy.ShapeTypeString, Ext: &eCreateOtaTaskConfigurationResponse_TaskConfigurationId})
-var sCreateOtaTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOtaTaskRequest, Members: &mCreateOtaTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateOtaTaskRequest})
-var sCreateOtaTaskRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_OtaDescription, Type: smithy.ShapeTypeString, Ext: &eCreateOtaTaskRequest_Description})
-var sCreateOtaTaskRequest_S3Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Url", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eCreateOtaTaskRequest_S3Url})
-var sCreateOtaTaskRequest_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iOtaProtocol, Members: &mOtaProtocol, Type: smithy.ShapeTypeEnum, Ext: &eCreateOtaTaskRequest_Protocol})
-var sCreateOtaTaskRequest_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &i_Target, Members: &m_Target, Type: smithy.ShapeTypeList, Ext: &eCreateOtaTaskRequest_Target})
-var sCreateOtaTaskRequest_TaskConfigurationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskConfigurationId", ID: &i_OtaTaskConfigurationId, Type: smithy.ShapeTypeString, Ext: &eCreateOtaTaskRequest_TaskConfigurationId})
-var sCreateOtaTaskRequest_OtaMechanism = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtaMechanism", ID: &iOtaMechanism, Members: &mOtaMechanism, Type: smithy.ShapeTypeEnum, Ext: &eCreateOtaTaskRequest_OtaMechanism})
-var sCreateOtaTaskRequest_OtaType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtaType", ID: &iOtaType, Members: &mOtaType, Type: smithy.ShapeTypeEnum, Ext: &eCreateOtaTaskRequest_OtaType})
-var sCreateOtaTaskRequest_OtaTargetQueryString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtaTargetQueryString", ID: &i_OtaTargetQueryString, Type: smithy.ShapeTypeString, Ext: &eCreateOtaTaskRequest_OtaTargetQueryString})
-var sCreateOtaTaskRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateOtaTaskRequest_ClientToken})
-var sCreateOtaTaskRequest_OtaSchedulingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtaSchedulingConfig", ID: &iOtaTaskSchedulingConfig, Members: &mOtaTaskSchedulingConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateOtaTaskRequest_OtaSchedulingConfig})
-var sCreateOtaTaskRequest_OtaTaskExecutionRetryConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtaTaskExecutionRetryConfig", ID: &iOtaTaskExecutionRetryConfig, Members: &mOtaTaskExecutionRetryConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateOtaTaskRequest_OtaTaskExecutionRetryConfig})
-var sCreateOtaTaskRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eCreateOtaTaskRequest_Tags})
-var sCreateOtaTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOtaTaskResponse, Members: &mCreateOtaTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateOtaTaskResponse})
-var sCreateOtaTaskResponse_TaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskId", ID: &i_OtaTaskId, Type: smithy.ShapeTypeString, Ext: &eCreateOtaTaskResponse_TaskId})
-var sCreateOtaTaskResponse_TaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskArn", ID: &i_OtaTaskArn, Type: smithy.ShapeTypeString, Ext: &eCreateOtaTaskResponse_TaskArn})
-var sCreateOtaTaskResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_OtaDescription, Type: smithy.ShapeTypeString, Ext: &eCreateOtaTaskResponse_Description})
-var sCreateProvisioningProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProvisioningProfileRequest, Members: &mCreateProvisioningProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateProvisioningProfileRequest})
-var sCreateProvisioningProfileRequest_ProvisioningType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisioningType", ID: &iProvisioningType, Members: &mProvisioningType, Type: smithy.ShapeTypeEnum, Ext: &eCreateProvisioningProfileRequest_ProvisioningType})
-var sCreateProvisioningProfileRequest_CaCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CaCertificate", ID: &i_CaCertificate, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eCreateProvisioningProfileRequest_CaCertificate})
-var sCreateProvisioningProfileRequest_ClaimCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClaimCertificate", ID: &i_ClaimCertificate, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eCreateProvisioningProfileRequest_ClaimCertificate})
-var sCreateProvisioningProfileRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ProvisioningProfileName, Type: smithy.ShapeTypeString, Ext: &eCreateProvisioningProfileRequest_Name})
-var sCreateProvisioningProfileRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateProvisioningProfileRequest_ClientToken})
-var sCreateProvisioningProfileRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eCreateProvisioningProfileRequest_Tags})
-var sCreateProvisioningProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProvisioningProfileResponse, Members: &mCreateProvisioningProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateProvisioningProfileResponse})
-var sCreateProvisioningProfileResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ProvisioningProfileArn, Type: smithy.ShapeTypeString, Ext: &eCreateProvisioningProfileResponse_Arn})
-var sCreateProvisioningProfileResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ProvisioningProfileName, Type: smithy.ShapeTypeString, Ext: &eCreateProvisioningProfileResponse_Name})
-var sCreateProvisioningProfileResponse_ProvisioningType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisioningType", ID: &iProvisioningType, Members: &mProvisioningType, Type: smithy.ShapeTypeEnum, Ext: &eCreateProvisioningProfileResponse_ProvisioningType})
-var sCreateProvisioningProfileResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ProvisioningProfileId, Type: smithy.ShapeTypeString, Ext: &eCreateProvisioningProfileResponse_Id})
-var sCreateProvisioningProfileResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iProvisioningProfileStatus, Members: &mProvisioningProfileStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateProvisioningProfileResponse_Status})
-var sCreateProvisioningProfileResponse_ClaimCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClaimCertificate", ID: &i_ClaimCertificate, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eCreateProvisioningProfileResponse_ClaimCertificate})
-var sCreateProvisioningProfileResponse_ClaimCertificatePrivateKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClaimCertificatePrivateKey", ID: &i_ClaimCertificatePrivateKey, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eCreateProvisioningProfileResponse_ClaimCertificatePrivateKey})
-var sDeleteAccountAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccountAssociationRequest, Members: &mDeleteAccountAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAccountAssociationRequest})
-var sDeleteAccountAssociationRequest_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssociationId", ID: &i_AccountAssociationId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eDeleteAccountAssociationRequest_AccountAssociationId})
-var sDeleteCloudConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCloudConnectorRequest, Members: &mDeleteCloudConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCloudConnectorRequest})
-var sDeleteCloudConnectorRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_CloudConnectorId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eDeleteCloudConnectorRequest_Identifier})
-var sDeleteConnectorDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnectorDestinationRequest, Members: &mDeleteConnectorDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConnectorDestinationRequest})
-var sDeleteConnectorDestinationRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ConnectorDestinationId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eDeleteConnectorDestinationRequest_Identifier})
-var sDeleteCredentialLockerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCredentialLockerRequest, Members: &mDeleteCredentialLockerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCredentialLockerRequest})
-var sDeleteCredentialLockerRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_CredentialLockerId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eDeleteCredentialLockerRequest_Identifier})
-var sDeleteDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDestinationRequest, Members: &mDeleteDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDestinationRequest})
-var sDeleteDestinationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DestinationName, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eDeleteDestinationRequest_Name})
-var sDeleteEventLogConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventLogConfigurationRequest, Members: &mDeleteEventLogConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEventLogConfigurationRequest})
-var sDeleteEventLogConfigurationRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_LogConfigurationId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eDeleteEventLogConfigurationRequest_Id})
-var sDeleteManagedThingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteManagedThingRequest, Members: &mDeleteManagedThingRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteManagedThingRequest})
-var sDeleteManagedThingRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ManagedThingId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eDeleteManagedThingRequest_Identifier})
-var sDeleteManagedThingRequest_Force = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Force", ID: &pBoolean, Traits: &t96, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteManagedThingRequest_Force})
-var sDeleteNotificationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotificationConfigurationRequest, Members: &mDeleteNotificationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNotificationConfigurationRequest})
-var sDeleteNotificationConfigurationRequest_EventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventType", ID: &iEventType, Members: &mEventType, Traits: &t95, Type: smithy.ShapeTypeEnum, Ext: &eDeleteNotificationConfigurationRequest_EventType})
-var sDeleteOtaTaskConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOtaTaskConfigurationRequest, Members: &mDeleteOtaTaskConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteOtaTaskConfigurationRequest})
-var sDeleteOtaTaskConfigurationRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_OtaTaskConfigurationId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eDeleteOtaTaskConfigurationRequest_Identifier})
-var sDeleteOtaTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOtaTaskRequest, Members: &mDeleteOtaTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteOtaTaskRequest})
-var sDeleteOtaTaskRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_OtaTaskId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eDeleteOtaTaskRequest_Identifier})
-var sDeleteProvisioningProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProvisioningProfileRequest, Members: &mDeleteProvisioningProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProvisioningProfileRequest})
-var sDeleteProvisioningProfileRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ProvisioningProfileId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eDeleteProvisioningProfileRequest_Identifier})
-var sDeregisterAccountAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterAccountAssociationRequest, Members: &mDeregisterAccountAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterAccountAssociationRequest})
-var sDeregisterAccountAssociationRequest_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eDeregisterAccountAssociationRequest_ManagedThingId})
-var sDeregisterAccountAssociationRequest_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssociationId", ID: &i_AccountAssociationId, Type: smithy.ShapeTypeString, Ext: &eDeregisterAccountAssociationRequest_AccountAssociationId})
-var sGetAccountAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountAssociationRequest, Members: &mGetAccountAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountAssociationRequest})
-var sGetAccountAssociationRequest_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssociationId", ID: &i_AccountAssociationId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetAccountAssociationRequest_AccountAssociationId})
-var sGetAccountAssociationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountAssociationResponse, Members: &mGetAccountAssociationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountAssociationResponse})
-var sGetAccountAssociationResponse_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssociationId", ID: &i_AccountAssociationId, Type: smithy.ShapeTypeString, Ext: &eGetAccountAssociationResponse_AccountAssociationId})
-var sGetAccountAssociationResponse_AssociationState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociationState", ID: &iAssociationState, Members: &mAssociationState, Type: smithy.ShapeTypeEnum, Ext: &eGetAccountAssociationResponse_AssociationState})
-var sGetAccountAssociationResponse_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_AccountAssociationErrorMessage, Type: smithy.ShapeTypeString, Ext: &eGetAccountAssociationResponse_ErrorMessage})
-var sGetAccountAssociationResponse_ConnectorDestinationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDestinationId", ID: &i_ConnectorDestinationId, Type: smithy.ShapeTypeString, Ext: &eGetAccountAssociationResponse_ConnectorDestinationId})
-var sGetAccountAssociationResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AccountAssociationName, Type: smithy.ShapeTypeString, Ext: &eGetAccountAssociationResponse_Name})
-var sGetAccountAssociationResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AccountAssociationDescription, Type: smithy.ShapeTypeString, Ext: &eGetAccountAssociationResponse_Description})
-var sGetAccountAssociationResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_AccountAssociationArn, Type: smithy.ShapeTypeString, Ext: &eGetAccountAssociationResponse_Arn})
-var sGetAccountAssociationResponse_OAuthAuthorizationUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAuthAuthorizationUrl", ID: &i_OAuthAuthorizationUrlOutput, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetAccountAssociationResponse_OAuthAuthorizationUrl})
-var sGetAccountAssociationResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eGetAccountAssociationResponse_Tags})
-var sGetAccountAssociationResponse_GeneralAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeneralAuthorization", ID: &iGeneralAuthorizationName, Members: &mGeneralAuthorizationName, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountAssociationResponse_GeneralAuthorization})
-var sGetCloudConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCloudConnectorRequest, Members: &mGetCloudConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCloudConnectorRequest})
-var sGetCloudConnectorRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_CloudConnectorId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetCloudConnectorRequest_Identifier})
-var sGetCloudConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCloudConnectorResponse, Members: &mGetCloudConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCloudConnectorResponse})
-var sGetCloudConnectorResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &eGetCloudConnectorResponse_Name})
-var sGetCloudConnectorResponse_EndpointConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointConfig", ID: &iEndpointConfig, Members: &mEndpointConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetCloudConnectorResponse_EndpointConfig})
-var sGetCloudConnectorResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_CloudConnectorDescription, Type: smithy.ShapeTypeString, Ext: &eGetCloudConnectorResponse_Description})
-var sGetCloudConnectorResponse_EndpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointType", ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eGetCloudConnectorResponse_EndpointType})
-var sGetCloudConnectorResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CloudConnectorId, Type: smithy.ShapeTypeString, Ext: &eGetCloudConnectorResponse_Id})
-var sGetCloudConnectorResponse_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iCloudConnectorType, Members: &mCloudConnectorType, Type: smithy.ShapeTypeEnum, Ext: &eGetCloudConnectorResponse_Type})
-var sGetConnectorDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnectorDestinationRequest, Members: &mGetConnectorDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectorDestinationRequest})
-var sGetConnectorDestinationRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ConnectorDestinationId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetConnectorDestinationRequest_Identifier})
-var sGetConnectorDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnectorDestinationResponse, Members: &mGetConnectorDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectorDestinationResponse})
-var sGetConnectorDestinationResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ConnectorDestinationName, Type: smithy.ShapeTypeString, Ext: &eGetConnectorDestinationResponse_Name})
-var sGetConnectorDestinationResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ConnectorDestinationDescription, Type: smithy.ShapeTypeString, Ext: &eGetConnectorDestinationResponse_Description})
-var sGetConnectorDestinationResponse_CloudConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudConnectorId", ID: &i_CloudConnectorId, Type: smithy.ShapeTypeString, Ext: &eGetConnectorDestinationResponse_CloudConnectorId})
-var sGetConnectorDestinationResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ConnectorDestinationId, Type: smithy.ShapeTypeString, Ext: &eGetConnectorDestinationResponse_Id})
-var sGetConnectorDestinationResponse_AuthType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthType", ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eGetConnectorDestinationResponse_AuthType})
-var sGetConnectorDestinationResponse_AuthConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthConfig", ID: &iAuthConfig, Members: &mAuthConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectorDestinationResponse_AuthConfig})
-var sGetConnectorDestinationResponse_SecretsManager = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManager", ID: &iSecretsManager, Members: &mSecretsManager, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectorDestinationResponse_SecretsManager})
-var sGetConnectorDestinationResponse_OAuthCompleteRedirectUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAuthCompleteRedirectUrl", ID: &i_OAuthCompleteRedirectUrl, Type: smithy.ShapeTypeString, Ext: &eGetConnectorDestinationResponse_OAuthCompleteRedirectUrl})
-var sGetCredentialLockerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCredentialLockerRequest, Members: &mGetCredentialLockerRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCredentialLockerRequest})
-var sGetCredentialLockerRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_CredentialLockerId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetCredentialLockerRequest_Identifier})
-var sGetCredentialLockerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCredentialLockerResponse, Members: &mGetCredentialLockerResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCredentialLockerResponse})
-var sGetCredentialLockerResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CredentialLockerId, Type: smithy.ShapeTypeString, Ext: &eGetCredentialLockerResponse_Id})
-var sGetCredentialLockerResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_CredentialLockerArn, Type: smithy.ShapeTypeString, Ext: &eGetCredentialLockerResponse_Arn})
-var sGetCredentialLockerResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CredentialLockerName, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetCredentialLockerResponse_Name})
-var sGetCredentialLockerResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_CredentialLockerCreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eGetCredentialLockerResponse_CreatedAt})
-var sGetCredentialLockerResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eGetCredentialLockerResponse_Tags})
-var sGetCustomEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCustomEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCustomEndpointRequest})
-var sGetCustomEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCustomEndpointResponse, Members: &mGetCustomEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCustomEndpointResponse})
-var sGetCustomEndpointResponse_EndpointAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointAddress", ID: &i_EndpointAddress, Type: smithy.ShapeTypeString, Ext: &eGetCustomEndpointResponse_EndpointAddress})
-var sGetDefaultEncryptionConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDefaultEncryptionConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDefaultEncryptionConfigurationRequest})
-var sGetDefaultEncryptionConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDefaultEncryptionConfigurationResponse, Members: &mGetDefaultEncryptionConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDefaultEncryptionConfigurationResponse})
-var sGetDefaultEncryptionConfigurationResponse_configurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationStatus", ID: &iConfigurationStatus, Members: &mConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eGetDefaultEncryptionConfigurationResponse_configurationStatus})
-var sGetDefaultEncryptionConfigurationResponse_encryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionType", ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eGetDefaultEncryptionConfigurationResponse_encryptionType})
-var sGetDefaultEncryptionConfigurationResponse_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eGetDefaultEncryptionConfigurationResponse_kmsKeyArn})
-var sGetDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDestinationRequest, Members: &mGetDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDestinationRequest})
-var sGetDestinationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DestinationName, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetDestinationRequest_Name})
-var sGetDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDestinationResponse, Members: &mGetDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDestinationResponse})
-var sGetDestinationResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DestinationDescription, Type: smithy.ShapeTypeString, Ext: &eGetDestinationResponse_Description})
-var sGetDestinationResponse_DeliveryDestinationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryDestinationArn", ID: &i_DeliveryDestinationArn, Type: smithy.ShapeTypeString, Ext: &eGetDestinationResponse_DeliveryDestinationArn})
-var sGetDestinationResponse_DeliveryDestinationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryDestinationType", ID: &iDeliveryDestinationType, Members: &mDeliveryDestinationType, Type: smithy.ShapeTypeEnum, Ext: &eGetDestinationResponse_DeliveryDestinationType})
-var sGetDestinationResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DestinationName, Type: smithy.ShapeTypeString, Ext: &eGetDestinationResponse_Name})
-var sGetDestinationResponse_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_DeliveryDestinationRoleArn, Type: smithy.ShapeTypeString, Ext: &eGetDestinationResponse_RoleArn})
-var sGetDestinationResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_DestinationCreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDestinationResponse_CreatedAt})
-var sGetDestinationResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_DestinationUpdatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDestinationResponse_UpdatedAt})
-var sGetDestinationResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eGetDestinationResponse_Tags})
-var sGetDeviceDiscoveryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeviceDiscoveryRequest, Members: &mGetDeviceDiscoveryRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDeviceDiscoveryRequest})
-var sGetDeviceDiscoveryRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_DeviceDiscoveryId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetDeviceDiscoveryRequest_Identifier})
-var sGetDeviceDiscoveryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeviceDiscoveryResponse, Members: &mGetDeviceDiscoveryResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDeviceDiscoveryResponse})
-var sGetDeviceDiscoveryResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_DeviceDiscoveryId, Type: smithy.ShapeTypeString, Ext: &eGetDeviceDiscoveryResponse_Id})
-var sGetDeviceDiscoveryResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_DeviceDiscoveryArn, Type: smithy.ShapeTypeString, Ext: &eGetDeviceDiscoveryResponse_Arn})
-var sGetDeviceDiscoveryResponse_DiscoveryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiscoveryType", ID: &iDiscoveryType, Members: &mDiscoveryType, Type: smithy.ShapeTypeEnum, Ext: &eGetDeviceDiscoveryResponse_DiscoveryType})
-var sGetDeviceDiscoveryResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDeviceDiscoveryStatus, Members: &mDeviceDiscoveryStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDeviceDiscoveryResponse_Status})
-var sGetDeviceDiscoveryResponse_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &i_DiscoveryStartedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDeviceDiscoveryResponse_StartedAt})
-var sGetDeviceDiscoveryResponse_ControllerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControllerId", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eGetDeviceDiscoveryResponse_ControllerId})
-var sGetDeviceDiscoveryResponse_ConnectorAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorAssociationId", ID: &i_ConnectorAssociationId, Type: smithy.ShapeTypeString, Ext: &eGetDeviceDiscoveryResponse_ConnectorAssociationId})
-var sGetDeviceDiscoveryResponse_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssociationId", ID: &i_AccountAssociationId, Type: smithy.ShapeTypeString, Ext: &eGetDeviceDiscoveryResponse_AccountAssociationId})
-var sGetDeviceDiscoveryResponse_FinishedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FinishedAt", ID: &i_DiscoveryFinishedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDeviceDiscoveryResponse_FinishedAt})
-var sGetDeviceDiscoveryResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eGetDeviceDiscoveryResponse_Tags})
-var sGetEventLogConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventLogConfigurationRequest, Members: &mGetEventLogConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEventLogConfigurationRequest})
-var sGetEventLogConfigurationRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_LogConfigurationId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetEventLogConfigurationRequest_Id})
-var sGetEventLogConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventLogConfigurationResponse, Members: &mGetEventLogConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEventLogConfigurationResponse})
-var sGetEventLogConfigurationResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_LogConfigurationId, Type: smithy.ShapeTypeString, Ext: &eGetEventLogConfigurationResponse_Id})
-var sGetEventLogConfigurationResponse_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_SmartHomeResourceType, Type: smithy.ShapeTypeString, Ext: &eGetEventLogConfigurationResponse_ResourceType})
-var sGetEventLogConfigurationResponse_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_SmartHomeResourceId, Type: smithy.ShapeTypeString, Ext: &eGetEventLogConfigurationResponse_ResourceId})
-var sGetEventLogConfigurationResponse_EventLogLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventLogLevel", ID: &iLogLevel, Members: &mLogLevel, Type: smithy.ShapeTypeEnum, Ext: &eGetEventLogConfigurationResponse_EventLogLevel})
-var sGetHubConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHubConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetHubConfigurationRequest})
-var sGetHubConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHubConfigurationResponse, Members: &mGetHubConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetHubConfigurationResponse})
-var sGetHubConfigurationResponse_HubTokenTimerExpirySettingInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HubTokenTimerExpirySettingInSeconds", ID: &i_HubTokenTimerExpirySettingInSeconds, Type: smithy.ShapeTypeLong, Ext: &eGetHubConfigurationResponse_HubTokenTimerExpirySettingInSeconds})
-var sGetHubConfigurationResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_HubConfigurationUpdatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eGetHubConfigurationResponse_UpdatedAt})
-var sGetManagedThingCapabilitiesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingCapabilitiesRequest, Members: &mGetManagedThingCapabilitiesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedThingCapabilitiesRequest})
-var sGetManagedThingCapabilitiesRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ManagedThingId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingCapabilitiesRequest_Identifier})
-var sGetManagedThingCapabilitiesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingCapabilitiesResponse, Members: &mGetManagedThingCapabilitiesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedThingCapabilitiesResponse})
-var sGetManagedThingCapabilitiesResponse_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingCapabilitiesResponse_ManagedThingId})
-var sGetManagedThingCapabilitiesResponse_Capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Capabilities", ID: &i_Capabilities, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingCapabilitiesResponse_Capabilities})
-var sGetManagedThingCapabilitiesResponse_CapabilityReport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapabilityReport", ID: &iCapabilityReport, Members: &mCapabilityReport, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedThingCapabilitiesResponse_CapabilityReport})
-var sGetManagedThingCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingCertificateRequest, Members: &mGetManagedThingCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedThingCertificateRequest})
-var sGetManagedThingCertificateRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ManagedThingId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingCertificateRequest_Identifier})
-var sGetManagedThingCertificateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingCertificateResponse, Members: &mGetManagedThingCertificateResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedThingCertificateResponse})
-var sGetManagedThingCertificateResponse_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingCertificateResponse_ManagedThingId})
-var sGetManagedThingCertificateResponse_CertificatePem = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificatePem", ID: &i_CertificatePem, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingCertificateResponse_CertificatePem})
-var sGetManagedThingConnectivityDataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingConnectivityDataRequest, Members: &mGetManagedThingConnectivityDataRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedThingConnectivityDataRequest})
-var sGetManagedThingConnectivityDataRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ManagedThingId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingConnectivityDataRequest_Identifier})
-var sGetManagedThingConnectivityDataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingConnectivityDataResponse, Members: &mGetManagedThingConnectivityDataResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedThingConnectivityDataResponse})
-var sGetManagedThingConnectivityDataResponse_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingConnectivityDataResponse_ManagedThingId})
-var sGetManagedThingConnectivityDataResponse_Connected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Connected", ID: &i_ConnectivityStatus, Type: smithy.ShapeTypeBoolean, Ext: &eGetManagedThingConnectivityDataResponse_Connected})
-var sGetManagedThingConnectivityDataResponse_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &i_ConnectivityTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetManagedThingConnectivityDataResponse_Timestamp})
-var sGetManagedThingConnectivityDataResponse_DisconnectReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisconnectReason", ID: &iDisconnectReasonValue, Members: &mDisconnectReasonValue, Type: smithy.ShapeTypeEnum, Ext: &eGetManagedThingConnectivityDataResponse_DisconnectReason})
-var sGetManagedThingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingRequest, Members: &mGetManagedThingRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedThingRequest})
-var sGetManagedThingRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ManagedThingId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingRequest_Identifier})
-var sGetManagedThingMetaDataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingMetaDataRequest, Members: &mGetManagedThingMetaDataRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedThingMetaDataRequest})
-var sGetManagedThingMetaDataRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ManagedThingId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingMetaDataRequest_Identifier})
-var sGetManagedThingMetaDataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingMetaDataResponse, Members: &mGetManagedThingMetaDataResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedThingMetaDataResponse})
-var sGetManagedThingMetaDataResponse_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingMetaDataResponse_ManagedThingId})
-var sGetManagedThingMetaDataResponse_MetaData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetaData", ID: &i_MetaData, Members: &m_MetaData, Type: smithy.ShapeTypeMap, Ext: &eGetManagedThingMetaDataResponse_MetaData})
-var sGetManagedThingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingResponse, Members: &mGetManagedThingResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedThingResponse})
-var sGetManagedThingResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_Id})
-var sGetManagedThingResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ManagedThingArn, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_Arn})
-var sGetManagedThingResponse_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i_Owner, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_Owner})
-var sGetManagedThingResponse_CredentialLockerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CredentialLockerId", ID: &i_CredentialLockerId, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_CredentialLockerId})
-var sGetManagedThingResponse_AdvertisedProductId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdvertisedProductId", ID: &i_AdvertisedProductId, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_AdvertisedProductId})
-var sGetManagedThingResponse_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &iRole, Members: &mRole, Type: smithy.ShapeTypeEnum, Ext: &eGetManagedThingResponse_Role})
-var sGetManagedThingResponse_ProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisioningStatus", ID: &iProvisioningStatus, Members: &mProvisioningStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetManagedThingResponse_ProvisioningStatus})
-var sGetManagedThingResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_Name})
-var sGetManagedThingResponse_Model = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Model", ID: &i_Model, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_Model})
-var sGetManagedThingResponse_Brand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Brand", ID: &i_Brand, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_Brand})
-var sGetManagedThingResponse_SerialNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SerialNumber", ID: &i_SerialNumber, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_SerialNumber})
-var sGetManagedThingResponse_UniversalProductCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UniversalProductCode", ID: &i_UniversalProductCode, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_UniversalProductCode})
-var sGetManagedThingResponse_InternationalArticleNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternationalArticleNumber", ID: &i_InternationalArticleNumber, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_InternationalArticleNumber})
-var sGetManagedThingResponse_ConnectorPolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorPolicyId", ID: &i_ConnectorPolicyId, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_ConnectorPolicyId})
-var sGetManagedThingResponse_ConnectorDestinationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDestinationId", ID: &i_ConnectorDestinationId, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_ConnectorDestinationId})
-var sGetManagedThingResponse_ConnectorDeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDeviceId", ID: &i_ConnectorDeviceId, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_ConnectorDeviceId})
-var sGetManagedThingResponse_DeviceSpecificKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceSpecificKey", ID: &i_DeviceSpecificKey, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_DeviceSpecificKey})
-var sGetManagedThingResponse_MacAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MacAddress", ID: &i_MacAddress, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_MacAddress})
-var sGetManagedThingResponse_ParentControllerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentControllerId", ID: &i_ParentControllerId, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_ParentControllerId})
-var sGetManagedThingResponse_Classification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Classification", ID: &i_Classification, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingResponse_Classification})
-var sGetManagedThingResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_CreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eGetManagedThingResponse_CreatedAt})
-var sGetManagedThingResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_UpdatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eGetManagedThingResponse_UpdatedAt})
-var sGetManagedThingResponse_ActivatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivatedAt", ID: &i_SetupAt, Type: smithy.ShapeTypeTimestamp, Ext: &eGetManagedThingResponse_ActivatedAt})
-var sGetManagedThingResponse_HubNetworkMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HubNetworkMode", ID: &iHubNetworkMode, Members: &mHubNetworkMode, Type: smithy.ShapeTypeEnum, Ext: &eGetManagedThingResponse_HubNetworkMode})
-var sGetManagedThingResponse_MetaData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetaData", ID: &i_MetaData, Members: &m_MetaData, Type: smithy.ShapeTypeMap, Ext: &eGetManagedThingResponse_MetaData})
-var sGetManagedThingResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eGetManagedThingResponse_Tags})
-var sGetManagedThingResponse_WiFiSimpleSetupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WiFiSimpleSetupConfiguration", ID: &iWiFiSimpleSetupConfiguration, Members: &mWiFiSimpleSetupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedThingResponse_WiFiSimpleSetupConfiguration})
-var sGetManagedThingStateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingStateRequest, Members: &mGetManagedThingStateRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedThingStateRequest})
-var sGetManagedThingStateRequest_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetManagedThingStateRequest_ManagedThingId})
-var sGetManagedThingStateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedThingStateResponse, Members: &mGetManagedThingStateResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedThingStateResponse})
-var sGetManagedThingStateResponse_Endpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoints", ID: &i_StateEndpoints, Members: &m_StateEndpoints, Type: smithy.ShapeTypeList, Ext: &eGetManagedThingStateResponse_Endpoints})
-var sGetNotificationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotificationConfigurationRequest, Members: &mGetNotificationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetNotificationConfigurationRequest})
-var sGetNotificationConfigurationRequest_EventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventType", ID: &iEventType, Members: &mEventType, Traits: &t95, Type: smithy.ShapeTypeEnum, Ext: &eGetNotificationConfigurationRequest_EventType})
-var sGetNotificationConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotificationConfigurationResponse, Members: &mGetNotificationConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetNotificationConfigurationResponse})
-var sGetNotificationConfigurationResponse_EventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventType", ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &eGetNotificationConfigurationResponse_EventType})
-var sGetNotificationConfigurationResponse_DestinationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationName", ID: &i_DestinationName, Type: smithy.ShapeTypeString, Ext: &eGetNotificationConfigurationResponse_DestinationName})
-var sGetNotificationConfigurationResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_NotificationConfigurationCreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eGetNotificationConfigurationResponse_CreatedAt})
-var sGetNotificationConfigurationResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_NotificationConfigurationUpdatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eGetNotificationConfigurationResponse_UpdatedAt})
-var sGetNotificationConfigurationResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eGetNotificationConfigurationResponse_Tags})
-var sGetOtaTaskConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOtaTaskConfigurationRequest, Members: &mGetOtaTaskConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetOtaTaskConfigurationRequest})
-var sGetOtaTaskConfigurationRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_OtaTaskConfigurationId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetOtaTaskConfigurationRequest_Identifier})
-var sGetOtaTaskConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOtaTaskConfigurationResponse, Members: &mGetOtaTaskConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetOtaTaskConfigurationResponse})
-var sGetOtaTaskConfigurationResponse_TaskConfigurationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskConfigurationId", ID: &i_OtaTaskConfigurationId, Type: smithy.ShapeTypeString, Ext: &eGetOtaTaskConfigurationResponse_TaskConfigurationId})
-var sGetOtaTaskConfigurationResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_OtaTaskConfigurationName, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetOtaTaskConfigurationResponse_Name})
-var sGetOtaTaskConfigurationResponse_PushConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PushConfig", ID: &iPushConfig, Members: &mPushConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetOtaTaskConfigurationResponse_PushConfig})
-var sGetOtaTaskConfigurationResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_OtaDescription, Type: smithy.ShapeTypeString, Ext: &eGetOtaTaskConfigurationResponse_Description})
-var sGetOtaTaskConfigurationResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_CreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOtaTaskConfigurationResponse_CreatedAt})
-var sGetOtaTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOtaTaskRequest, Members: &mGetOtaTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetOtaTaskRequest})
-var sGetOtaTaskRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_OtaTaskId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetOtaTaskRequest_Identifier})
-var sGetOtaTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOtaTaskResponse, Members: &mGetOtaTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetOtaTaskResponse})
-var sGetOtaTaskResponse_TaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskId", ID: &i_OtaTaskId, Type: smithy.ShapeTypeString, Ext: &eGetOtaTaskResponse_TaskId})
-var sGetOtaTaskResponse_TaskArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskArn", ID: &i_OtaTaskArn, Type: smithy.ShapeTypeString, Ext: &eGetOtaTaskResponse_TaskArn})
-var sGetOtaTaskResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_OtaDescription, Type: smithy.ShapeTypeString, Ext: &eGetOtaTaskResponse_Description})
-var sGetOtaTaskResponse_S3Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Url", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eGetOtaTaskResponse_S3Url})
-var sGetOtaTaskResponse_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iOtaProtocol, Members: &mOtaProtocol, Type: smithy.ShapeTypeEnum, Ext: &eGetOtaTaskResponse_Protocol})
-var sGetOtaTaskResponse_OtaType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtaType", ID: &iOtaType, Members: &mOtaType, Type: smithy.ShapeTypeEnum, Ext: &eGetOtaTaskResponse_OtaType})
-var sGetOtaTaskResponse_OtaTargetQueryString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtaTargetQueryString", ID: &i_OtaTargetQueryString, Type: smithy.ShapeTypeString, Ext: &eGetOtaTaskResponse_OtaTargetQueryString})
-var sGetOtaTaskResponse_OtaMechanism = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtaMechanism", ID: &iOtaMechanism, Members: &mOtaMechanism, Type: smithy.ShapeTypeEnum, Ext: &eGetOtaTaskResponse_OtaMechanism})
-var sGetOtaTaskResponse_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &i_Target, Members: &m_Target, Type: smithy.ShapeTypeList, Ext: &eGetOtaTaskResponse_Target})
-var sGetOtaTaskResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_CreatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOtaTaskResponse_CreatedAt})
-var sGetOtaTaskResponse_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_LastUpdatedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOtaTaskResponse_LastUpdatedAt})
-var sGetOtaTaskResponse_TaskConfigurationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskConfigurationId", ID: &i_OtaTaskConfigurationId, Type: smithy.ShapeTypeString, Ext: &eGetOtaTaskResponse_TaskConfigurationId})
-var sGetOtaTaskResponse_TaskProcessingDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskProcessingDetails", ID: &iTaskProcessingDetails, Members: &mTaskProcessingDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetOtaTaskResponse_TaskProcessingDetails})
-var sGetOtaTaskResponse_OtaSchedulingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtaSchedulingConfig", ID: &iOtaTaskSchedulingConfig, Members: &mOtaTaskSchedulingConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetOtaTaskResponse_OtaSchedulingConfig})
-var sGetOtaTaskResponse_OtaTaskExecutionRetryConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtaTaskExecutionRetryConfig", ID: &iOtaTaskExecutionRetryConfig, Members: &mOtaTaskExecutionRetryConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetOtaTaskResponse_OtaTaskExecutionRetryConfig})
-var sGetOtaTaskResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOtaStatus, Members: &mOtaStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetOtaTaskResponse_Status})
-var sGetOtaTaskResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eGetOtaTaskResponse_Tags})
-var sGetProvisioningProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProvisioningProfileRequest, Members: &mGetProvisioningProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProvisioningProfileRequest})
-var sGetProvisioningProfileRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ProvisioningProfileId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetProvisioningProfileRequest_Identifier})
-var sGetProvisioningProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProvisioningProfileResponse, Members: &mGetProvisioningProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProvisioningProfileResponse})
-var sGetProvisioningProfileResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ProvisioningProfileArn, Type: smithy.ShapeTypeString, Ext: &eGetProvisioningProfileResponse_Arn})
-var sGetProvisioningProfileResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ProvisioningProfileName, Type: smithy.ShapeTypeString, Ext: &eGetProvisioningProfileResponse_Name})
-var sGetProvisioningProfileResponse_ProvisioningType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisioningType", ID: &iProvisioningType, Members: &mProvisioningType, Type: smithy.ShapeTypeEnum, Ext: &eGetProvisioningProfileResponse_ProvisioningType})
-var sGetProvisioningProfileResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ProvisioningProfileId, Type: smithy.ShapeTypeString, Ext: &eGetProvisioningProfileResponse_Id})
-var sGetProvisioningProfileResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iProvisioningProfileStatus, Members: &mProvisioningProfileStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetProvisioningProfileResponse_Status})
-var sGetProvisioningProfileResponse_ClaimCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClaimCertificate", ID: &i_ClaimCertificate, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetProvisioningProfileResponse_ClaimCertificate})
-var sGetProvisioningProfileResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eGetProvisioningProfileResponse_Tags})
-var sGetRuntimeLogConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuntimeLogConfigurationRequest, Members: &mGetRuntimeLogConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRuntimeLogConfigurationRequest})
-var sGetRuntimeLogConfigurationRequest_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeLogConfigurationRequest_ManagedThingId})
-var sGetRuntimeLogConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuntimeLogConfigurationResponse, Members: &mGetRuntimeLogConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRuntimeLogConfigurationResponse})
-var sGetRuntimeLogConfigurationResponse_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeLogConfigurationResponse_ManagedThingId})
-var sGetRuntimeLogConfigurationResponse_RuntimeLogConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeLogConfigurations", ID: &iRuntimeLogConfigurations, Members: &mRuntimeLogConfigurations, Type: smithy.ShapeTypeStructure, Ext: &eGetRuntimeLogConfigurationResponse_RuntimeLogConfigurations})
-var sGetSchemaVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSchemaVersionRequest, Members: &mGetSchemaVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSchemaVersionRequest})
-var sGetSchemaVersionRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iSchemaVersionType, Members: &mSchemaVersionType, Traits: &t95, Type: smithy.ShapeTypeEnum, Ext: &eGetSchemaVersionRequest_Type})
-var sGetSchemaVersionRequest_SchemaVersionedId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaVersionedId", ID: &i_SchemaVersionedId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eGetSchemaVersionRequest_SchemaVersionedId})
-var sGetSchemaVersionRequest_Format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Format", ID: &iSchemaVersionFormat, Members: &mSchemaVersionFormat, Traits: &t97, Type: smithy.ShapeTypeEnum, Ext: &eGetSchemaVersionRequest_Format})
-var sGetSchemaVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSchemaVersionResponse, Members: &mGetSchemaVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSchemaVersionResponse})
-var sGetSchemaVersionResponse_SchemaId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaId", ID: &i_SchemaId, Type: smithy.ShapeTypeString, Ext: &eGetSchemaVersionResponse_SchemaId})
-var sGetSchemaVersionResponse_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iSchemaVersionType, Members: &mSchemaVersionType, Type: smithy.ShapeTypeEnum, Ext: &eGetSchemaVersionResponse_Type})
-var sGetSchemaVersionResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_SchemaVersionDescription, Type: smithy.ShapeTypeString, Ext: &eGetSchemaVersionResponse_Description})
-var sGetSchemaVersionResponse_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_SchemaVersionNamespaceName, Type: smithy.ShapeTypeString, Ext: &eGetSchemaVersionResponse_Namespace})
-var sGetSchemaVersionResponse_SemanticVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SemanticVersion", ID: &i_SchemaVersionVersion, Type: smithy.ShapeTypeString, Ext: &eGetSchemaVersionResponse_SemanticVersion})
-var sGetSchemaVersionResponse_Visibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Visibility", ID: &iSchemaVersionVisibility, Members: &mSchemaVersionVisibility, Type: smithy.ShapeTypeEnum, Ext: &eGetSchemaVersionResponse_Visibility})
-var sGetSchemaVersionResponse_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i_SchemaVersionSchema, Type: smithy.ShapeTypeDocument, Ext: &eGetSchemaVersionResponse_Schema})
-var sListAccountAssociationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssociationsRequest, Members: &mListAccountAssociationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAccountAssociationsRequest})
-var sListAccountAssociationsRequest_ConnectorDestinationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDestinationId", ID: &i_ConnectorDestinationId, Traits: &t98, Type: smithy.ShapeTypeString, Ext: &eListAccountAssociationsRequest_ConnectorDestinationId})
-var sListAccountAssociationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListAccountAssociationsRequest_MaxResults})
-var sListAccountAssociationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListAccountAssociationsRequest_NextToken})
-var sListAccountAssociationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssociationsResponse, Members: &mListAccountAssociationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAccountAssociationsResponse})
-var sListAccountAssociationsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_AccountAssociationListDefinition, Members: &m_AccountAssociationListDefinition, Type: smithy.ShapeTypeList, Ext: &eListAccountAssociationsResponse_Items})
-var sListAccountAssociationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAccountAssociationsResponse_NextToken})
-var sListCloudConnectorsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCloudConnectorsRequest, Members: &mListCloudConnectorsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCloudConnectorsRequest})
-var sListCloudConnectorsRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iCloudConnectorType, Members: &mCloudConnectorType, Traits: &t101, Type: smithy.ShapeTypeEnum, Ext: &eListCloudConnectorsRequest_Type})
-var sListCloudConnectorsRequest_LambdaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaArn", ID: &i_LambdaArn, Traits: &t102, Type: smithy.ShapeTypeString, Ext: &eListCloudConnectorsRequest_LambdaArn})
-var sListCloudConnectorsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListCloudConnectorsRequest_MaxResults})
-var sListCloudConnectorsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListCloudConnectorsRequest_NextToken})
-var sListCloudConnectorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCloudConnectorsResponse, Members: &mListCloudConnectorsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCloudConnectorsResponse})
-var sListCloudConnectorsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ConnectorList, Members: &m_ConnectorList, Type: smithy.ShapeTypeList, Ext: &eListCloudConnectorsResponse_Items})
-var sListCloudConnectorsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCloudConnectorsResponse_NextToken})
-var sListConnectorDestinationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConnectorDestinationsRequest, Members: &mListConnectorDestinationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListConnectorDestinationsRequest})
-var sListConnectorDestinationsRequest_CloudConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudConnectorId", ID: &i_CloudConnectorId, Traits: &t103, Type: smithy.ShapeTypeString, Ext: &eListConnectorDestinationsRequest_CloudConnectorId})
-var sListConnectorDestinationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListConnectorDestinationsRequest_NextToken})
-var sListConnectorDestinationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListConnectorDestinationsRequest_MaxResults})
-var sListConnectorDestinationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConnectorDestinationsResponse, Members: &mListConnectorDestinationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListConnectorDestinationsResponse})
-var sListConnectorDestinationsResponse_ConnectorDestinationList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDestinationList", ID: &i_ConnectorDestinationListDefinition, Members: &m_ConnectorDestinationListDefinition, Type: smithy.ShapeTypeList, Ext: &eListConnectorDestinationsResponse_ConnectorDestinationList})
-var sListConnectorDestinationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListConnectorDestinationsResponse_NextToken})
-var sListCredentialLockersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCredentialLockersRequest, Members: &mListCredentialLockersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCredentialLockersRequest})
-var sListCredentialLockersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListCredentialLockersRequest_NextToken})
-var sListCredentialLockersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListCredentialLockersRequest_MaxResults})
-var sListCredentialLockersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCredentialLockersResponse, Members: &mListCredentialLockersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCredentialLockersResponse})
-var sListCredentialLockersResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_CredentialLockerListDefinition, Members: &m_CredentialLockerListDefinition, Type: smithy.ShapeTypeList, Ext: &eListCredentialLockersResponse_Items})
-var sListCredentialLockersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCredentialLockersResponse_NextToken})
-var sListDestinationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDestinationsRequest, Members: &mListDestinationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDestinationsRequest})
-var sListDestinationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListDestinationsRequest_NextToken})
-var sListDestinationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListDestinationsRequest_MaxResults})
-var sListDestinationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDestinationsResponse, Members: &mListDestinationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDestinationsResponse})
-var sListDestinationsResponse_DestinationList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationList", ID: &i_DestinationListDefinition, Members: &m_DestinationListDefinition, Type: smithy.ShapeTypeList, Ext: &eListDestinationsResponse_DestinationList})
-var sListDestinationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDestinationsResponse_NextToken})
-var sListDeviceDiscoveriesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeviceDiscoveriesRequest, Members: &mListDeviceDiscoveriesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDeviceDiscoveriesRequest})
-var sListDeviceDiscoveriesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListDeviceDiscoveriesRequest_NextToken})
-var sListDeviceDiscoveriesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListDeviceDiscoveriesRequest_MaxResults})
-var sListDeviceDiscoveriesRequest_TypeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypeFilter", ID: &iDiscoveryType, Members: &mDiscoveryType, Traits: &t104, Type: smithy.ShapeTypeEnum, Ext: &eListDeviceDiscoveriesRequest_TypeFilter})
-var sListDeviceDiscoveriesRequest_StatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusFilter", ID: &iDeviceDiscoveryStatus, Members: &mDeviceDiscoveryStatus, Traits: &t105, Type: smithy.ShapeTypeEnum, Ext: &eListDeviceDiscoveriesRequest_StatusFilter})
-var sListDeviceDiscoveriesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeviceDiscoveriesResponse, Members: &mListDeviceDiscoveriesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDeviceDiscoveriesResponse})
-var sListDeviceDiscoveriesResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_DeviceDiscoveryListDefinition, Members: &m_DeviceDiscoveryListDefinition, Type: smithy.ShapeTypeList, Ext: &eListDeviceDiscoveriesResponse_Items})
-var sListDeviceDiscoveriesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDeviceDiscoveriesResponse_NextToken})
-var sListDiscoveredDevicesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDiscoveredDevicesRequest, Members: &mListDiscoveredDevicesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDiscoveredDevicesRequest})
-var sListDiscoveredDevicesRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_DeviceDiscoveryId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eListDiscoveredDevicesRequest_Identifier})
-var sListDiscoveredDevicesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListDiscoveredDevicesRequest_NextToken})
-var sListDiscoveredDevicesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListDiscoveredDevicesRequest_MaxResults})
-var sListDiscoveredDevicesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDiscoveredDevicesResponse, Members: &mListDiscoveredDevicesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDiscoveredDevicesResponse})
-var sListDiscoveredDevicesResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_DiscoveredDeviceListDefinition, Members: &m_DiscoveredDeviceListDefinition, Type: smithy.ShapeTypeList, Ext: &eListDiscoveredDevicesResponse_Items})
-var sListDiscoveredDevicesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDiscoveredDevicesResponse_NextToken})
-var sListEventLogConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventLogConfigurationsRequest, Members: &mListEventLogConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEventLogConfigurationsRequest})
-var sListEventLogConfigurationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListEventLogConfigurationsRequest_NextToken})
-var sListEventLogConfigurationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListEventLogConfigurationsRequest_MaxResults})
-var sListEventLogConfigurationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventLogConfigurationsResponse, Members: &mListEventLogConfigurationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEventLogConfigurationsResponse})
-var sListEventLogConfigurationsResponse_EventLogConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventLogConfigurationList", ID: &i_EventLogConfigurationListDefinition, Members: &m_EventLogConfigurationListDefinition, Type: smithy.ShapeTypeList, Ext: &eListEventLogConfigurationsResponse_EventLogConfigurationList})
-var sListEventLogConfigurationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEventLogConfigurationsResponse_NextToken})
-var sListManagedThingAccountAssociationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedThingAccountAssociationsRequest, Members: &mListManagedThingAccountAssociationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListManagedThingAccountAssociationsRequest})
-var sListManagedThingAccountAssociationsRequest_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Traits: &t106, Type: smithy.ShapeTypeString, Ext: &eListManagedThingAccountAssociationsRequest_ManagedThingId})
-var sListManagedThingAccountAssociationsRequest_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssociationId", ID: &i_AccountAssociationId, Traits: &t107, Type: smithy.ShapeTypeString, Ext: &eListManagedThingAccountAssociationsRequest_AccountAssociationId})
-var sListManagedThingAccountAssociationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListManagedThingAccountAssociationsRequest_MaxResults})
-var sListManagedThingAccountAssociationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListManagedThingAccountAssociationsRequest_NextToken})
-var sListManagedThingAccountAssociationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedThingAccountAssociationsResponse, Members: &mListManagedThingAccountAssociationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListManagedThingAccountAssociationsResponse})
-var sListManagedThingAccountAssociationsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ManagedThingAssociationList, Members: &m_ManagedThingAssociationList, Type: smithy.ShapeTypeList, Ext: &eListManagedThingAccountAssociationsResponse_Items})
-var sListManagedThingAccountAssociationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListManagedThingAccountAssociationsResponse_NextToken})
-var sListManagedThingSchemasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedThingSchemasRequest, Members: &mListManagedThingSchemasRequest, Type: smithy.ShapeTypeStructure, Ext: &eListManagedThingSchemasRequest})
-var sListManagedThingSchemasRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ManagedThingId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eListManagedThingSchemasRequest_Identifier})
-var sListManagedThingSchemasRequest_EndpointIdFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointIdFilter", ID: &i_EndpointId, Traits: &t108, Type: smithy.ShapeTypeString, Ext: &eListManagedThingSchemasRequest_EndpointIdFilter})
-var sListManagedThingSchemasRequest_CapabilityIdFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapabilityIdFilter", ID: &i_CapabilityId, Traits: &t109, Type: smithy.ShapeTypeString, Ext: &eListManagedThingSchemasRequest_CapabilityIdFilter})
-var sListManagedThingSchemasRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListManagedThingSchemasRequest_NextToken})
-var sListManagedThingSchemasRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListManagedThingSchemasRequest_MaxResults})
-var sListManagedThingSchemasResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedThingSchemasResponse, Members: &mListManagedThingSchemasResponse, Type: smithy.ShapeTypeStructure, Ext: &eListManagedThingSchemasResponse})
-var sListManagedThingSchemasResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ManagedThingSchemaListDefinition, Members: &m_ManagedThingSchemaListDefinition, Type: smithy.ShapeTypeList, Ext: &eListManagedThingSchemasResponse_Items})
-var sListManagedThingSchemasResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListManagedThingSchemasResponse_NextToken})
-var sListManagedThingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedThingsRequest, Members: &mListManagedThingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListManagedThingsRequest})
-var sListManagedThingsRequest_OwnerFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerFilter", ID: &i_Owner, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eListManagedThingsRequest_OwnerFilter})
-var sListManagedThingsRequest_CredentialLockerFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CredentialLockerFilter", ID: &i_CredentialLockerId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eListManagedThingsRequest_CredentialLockerFilter})
-var sListManagedThingsRequest_RoleFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleFilter", ID: &iRole, Members: &mRole, Traits: &t112, Type: smithy.ShapeTypeEnum, Ext: &eListManagedThingsRequest_RoleFilter})
-var sListManagedThingsRequest_ParentControllerIdentifierFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentControllerIdentifierFilter", ID: &i_ParentControllerId, Traits: &t113, Type: smithy.ShapeTypeString, Ext: &eListManagedThingsRequest_ParentControllerIdentifierFilter})
-var sListManagedThingsRequest_ConnectorPolicyIdFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorPolicyIdFilter", ID: &i_ConnectorPolicyId, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListManagedThingsRequest_ConnectorPolicyIdFilter})
-var sListManagedThingsRequest_ConnectorDestinationIdFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDestinationIdFilter", ID: &i_ConnectorDestinationId, Traits: &t115, Type: smithy.ShapeTypeString, Ext: &eListManagedThingsRequest_ConnectorDestinationIdFilter})
-var sListManagedThingsRequest_ConnectorDeviceIdFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDeviceIdFilter", ID: &i_ConnectorDeviceId, Traits: &t116, Type: smithy.ShapeTypeString, Ext: &eListManagedThingsRequest_ConnectorDeviceIdFilter})
-var sListManagedThingsRequest_SerialNumberFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SerialNumberFilter", ID: &i_SerialNumber, Traits: &t117, Type: smithy.ShapeTypeString, Ext: &eListManagedThingsRequest_SerialNumberFilter})
-var sListManagedThingsRequest_ProvisioningStatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisioningStatusFilter", ID: &iProvisioningStatus, Members: &mProvisioningStatus, Traits: &t118, Type: smithy.ShapeTypeEnum, Ext: &eListManagedThingsRequest_ProvisioningStatusFilter})
-var sListManagedThingsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListManagedThingsRequest_NextToken})
-var sListManagedThingsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListManagedThingsRequest_MaxResults})
-var sListManagedThingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedThingsResponse, Members: &mListManagedThingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListManagedThingsResponse})
-var sListManagedThingsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ManagedThingListDefinition, Members: &m_ManagedThingListDefinition, Type: smithy.ShapeTypeList, Ext: &eListManagedThingsResponse_Items})
-var sListManagedThingsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListManagedThingsResponse_NextToken})
-var sListNotificationConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationConfigurationsRequest, Members: &mListNotificationConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationConfigurationsRequest})
-var sListNotificationConfigurationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListNotificationConfigurationsRequest_MaxResults})
-var sListNotificationConfigurationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListNotificationConfigurationsRequest_NextToken})
-var sListNotificationConfigurationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationConfigurationsResponse, Members: &mListNotificationConfigurationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationConfigurationsResponse})
-var sListNotificationConfigurationsResponse_NotificationConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationConfigurationList", ID: &i_NotificationConfigurationListDefinition, Members: &m_NotificationConfigurationListDefinition, Type: smithy.ShapeTypeList, Ext: &eListNotificationConfigurationsResponse_NotificationConfigurationList})
-var sListNotificationConfigurationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListNotificationConfigurationsResponse_NextToken})
-var sListOtaTaskConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOtaTaskConfigurationsRequest, Members: &mListOtaTaskConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOtaTaskConfigurationsRequest})
-var sListOtaTaskConfigurationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListOtaTaskConfigurationsRequest_NextToken})
-var sListOtaTaskConfigurationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListOtaTaskConfigurationsRequest_MaxResults})
-var sListOtaTaskConfigurationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOtaTaskConfigurationsResponse, Members: &mListOtaTaskConfigurationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOtaTaskConfigurationsResponse})
-var sListOtaTaskConfigurationsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_OtaTaskConfigurationListDefinition, Members: &m_OtaTaskConfigurationListDefinition, Type: smithy.ShapeTypeList, Ext: &eListOtaTaskConfigurationsResponse_Items})
-var sListOtaTaskConfigurationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListOtaTaskConfigurationsResponse_NextToken})
-var sListOtaTaskExecutionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOtaTaskExecutionsRequest, Members: &mListOtaTaskExecutionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOtaTaskExecutionsRequest})
-var sListOtaTaskExecutionsRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_OtaTaskId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eListOtaTaskExecutionsRequest_Identifier})
-var sListOtaTaskExecutionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_OtaNextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListOtaTaskExecutionsRequest_NextToken})
-var sListOtaTaskExecutionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListOtaTaskExecutionsRequest_MaxResults})
-var sListOtaTaskExecutionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOtaTaskExecutionsResponse, Members: &mListOtaTaskExecutionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOtaTaskExecutionsResponse})
-var sListOtaTaskExecutionsResponse_ExecutionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionSummaries", ID: &i_OtaTaskExecutionSummariesListDefinition, Members: &m_OtaTaskExecutionSummariesListDefinition, Type: smithy.ShapeTypeList, Ext: &eListOtaTaskExecutionsResponse_ExecutionSummaries})
-var sListOtaTaskExecutionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_OtaNextToken, Type: smithy.ShapeTypeString, Ext: &eListOtaTaskExecutionsResponse_NextToken})
-var sListOtaTasksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOtaTasksRequest, Members: &mListOtaTasksRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOtaTasksRequest})
-var sListOtaTasksRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_OtaNextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListOtaTasksRequest_NextToken})
-var sListOtaTasksRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListOtaTasksRequest_MaxResults})
-var sListOtaTasksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOtaTasksResponse, Members: &mListOtaTasksResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOtaTasksResponse})
-var sListOtaTasksResponse_Tasks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tasks", ID: &i_OtaTaskListDefinition, Members: &m_OtaTaskListDefinition, Type: smithy.ShapeTypeList, Ext: &eListOtaTasksResponse_Tasks})
-var sListOtaTasksResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_OtaNextToken, Type: smithy.ShapeTypeString, Ext: &eListOtaTasksResponse_NextToken})
-var sListProvisioningProfilesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProvisioningProfilesRequest, Members: &mListProvisioningProfilesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProvisioningProfilesRequest})
-var sListProvisioningProfilesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListProvisioningProfilesRequest_NextToken})
-var sListProvisioningProfilesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListProvisioningProfilesRequest_MaxResults})
-var sListProvisioningProfilesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProvisioningProfilesResponse, Members: &mListProvisioningProfilesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProvisioningProfilesResponse})
-var sListProvisioningProfilesResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ProvisioningProfileListDefinition, Members: &m_ProvisioningProfileListDefinition, Type: smithy.ShapeTypeList, Ext: &eListProvisioningProfilesResponse_Items})
-var sListProvisioningProfilesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProvisioningProfilesResponse_NextToken})
-var sListSchemaVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchemaVersionsRequest, Members: &mListSchemaVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSchemaVersionsRequest})
-var sListSchemaVersionsRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iSchemaVersionType, Members: &mSchemaVersionType, Traits: &t95, Type: smithy.ShapeTypeEnum, Ext: &eListSchemaVersionsRequest_Type})
-var sListSchemaVersionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t99, Type: smithy.ShapeTypeInteger, Ext: &eListSchemaVersionsRequest_MaxResults})
-var sListSchemaVersionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t100, Type: smithy.ShapeTypeString, Ext: &eListSchemaVersionsRequest_NextToken})
-var sListSchemaVersionsRequest_SchemaId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaId", ID: &i_SchemaId, Traits: &t119, Type: smithy.ShapeTypeString, Ext: &eListSchemaVersionsRequest_SchemaId})
-var sListSchemaVersionsRequest_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_SchemaVersionNamespaceName, Traits: &t120, Type: smithy.ShapeTypeString, Ext: &eListSchemaVersionsRequest_Namespace})
-var sListSchemaVersionsRequest_Visibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Visibility", ID: &iSchemaVersionVisibility, Members: &mSchemaVersionVisibility, Traits: &t121, Type: smithy.ShapeTypeEnum, Ext: &eListSchemaVersionsRequest_Visibility})
-var sListSchemaVersionsRequest_SemanticVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SemanticVersion", ID: &i_SchemaVersionVersion, Traits: &t122, Type: smithy.ShapeTypeString, Ext: &eListSchemaVersionsRequest_SemanticVersion})
-var sListSchemaVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchemaVersionsResponse, Members: &mListSchemaVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSchemaVersionsResponse})
-var sListSchemaVersionsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_SchemaVersionList, Members: &m_SchemaVersionList, Type: smithy.ShapeTypeList, Ext: &eListSchemaVersionsResponse_Items})
-var sListSchemaVersionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSchemaVersionsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_IoTManagedIntegrationsResourceARN, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sPutDefaultEncryptionConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDefaultEncryptionConfigurationRequest, Members: &mPutDefaultEncryptionConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutDefaultEncryptionConfigurationRequest})
-var sPutDefaultEncryptionConfigurationRequest_encryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionType", ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &ePutDefaultEncryptionConfigurationRequest_encryptionType})
-var sPutDefaultEncryptionConfigurationRequest_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &ePutDefaultEncryptionConfigurationRequest_kmsKeyArn})
-var sPutDefaultEncryptionConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDefaultEncryptionConfigurationResponse, Members: &mPutDefaultEncryptionConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutDefaultEncryptionConfigurationResponse})
-var sPutDefaultEncryptionConfigurationResponse_configurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationStatus", ID: &iConfigurationStatus, Members: &mConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &ePutDefaultEncryptionConfigurationResponse_configurationStatus})
-var sPutDefaultEncryptionConfigurationResponse_encryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionType", ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &ePutDefaultEncryptionConfigurationResponse_encryptionType})
-var sPutDefaultEncryptionConfigurationResponse_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &ePutDefaultEncryptionConfigurationResponse_kmsKeyArn})
-var sPutHubConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutHubConfigurationRequest, Members: &mPutHubConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutHubConfigurationRequest})
-var sPutHubConfigurationRequest_HubTokenTimerExpirySettingInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HubTokenTimerExpirySettingInSeconds", ID: &i_HubTokenTimerExpirySettingInSeconds, Type: smithy.ShapeTypeLong, Ext: &ePutHubConfigurationRequest_HubTokenTimerExpirySettingInSeconds})
-var sPutHubConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutHubConfigurationResponse, Members: &mPutHubConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutHubConfigurationResponse})
-var sPutHubConfigurationResponse_HubTokenTimerExpirySettingInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HubTokenTimerExpirySettingInSeconds", ID: &i_HubTokenTimerExpirySettingInSeconds, Type: smithy.ShapeTypeLong, Ext: &ePutHubConfigurationResponse_HubTokenTimerExpirySettingInSeconds})
-var sPutRuntimeLogConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRuntimeLogConfigurationRequest, Members: &mPutRuntimeLogConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutRuntimeLogConfigurationRequest})
-var sPutRuntimeLogConfigurationRequest_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &ePutRuntimeLogConfigurationRequest_ManagedThingId})
-var sPutRuntimeLogConfigurationRequest_RuntimeLogConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeLogConfigurations", ID: &iRuntimeLogConfigurations, Members: &mRuntimeLogConfigurations, Type: smithy.ShapeTypeStructure, Ext: &ePutRuntimeLogConfigurationRequest_RuntimeLogConfigurations})
-var sRegisterAccountAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterAccountAssociationRequest, Members: &mRegisterAccountAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterAccountAssociationRequest})
-var sRegisterAccountAssociationRequest_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eRegisterAccountAssociationRequest_ManagedThingId})
-var sRegisterAccountAssociationRequest_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssociationId", ID: &i_AccountAssociationId, Type: smithy.ShapeTypeString, Ext: &eRegisterAccountAssociationRequest_AccountAssociationId})
-var sRegisterAccountAssociationRequest_DeviceDiscoveryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceDiscoveryId", ID: &i_DeviceDiscoveryId, Type: smithy.ShapeTypeString, Ext: &eRegisterAccountAssociationRequest_DeviceDiscoveryId})
-var sRegisterAccountAssociationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterAccountAssociationResponse, Members: &mRegisterAccountAssociationResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegisterAccountAssociationResponse})
-var sRegisterAccountAssociationResponse_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssociationId", ID: &i_AccountAssociationId, Type: smithy.ShapeTypeString, Ext: &eRegisterAccountAssociationResponse_AccountAssociationId})
-var sRegisterAccountAssociationResponse_DeviceDiscoveryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceDiscoveryId", ID: &i_DeviceDiscoveryId, Type: smithy.ShapeTypeString, Ext: &eRegisterAccountAssociationResponse_DeviceDiscoveryId})
-var sRegisterAccountAssociationResponse_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eRegisterAccountAssociationResponse_ManagedThingId})
-var sRegisterCustomEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterCustomEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterCustomEndpointRequest})
-var sRegisterCustomEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterCustomEndpointResponse, Members: &mRegisterCustomEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegisterCustomEndpointResponse})
-var sRegisterCustomEndpointResponse_EndpointAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointAddress", ID: &i_EndpointAddress, Type: smithy.ShapeTypeString, Ext: &eRegisterCustomEndpointResponse_EndpointAddress})
-var sResetRuntimeLogConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetRuntimeLogConfigurationRequest, Members: &mResetRuntimeLogConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eResetRuntimeLogConfigurationRequest})
-var sResetRuntimeLogConfigurationRequest_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eResetRuntimeLogConfigurationRequest_ManagedThingId})
-var sSendConnectorEventRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendConnectorEventRequest, Members: &mSendConnectorEventRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendConnectorEventRequest})
-var sSendConnectorEventRequest_ConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorId", ID: &i_ConnectorId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eSendConnectorEventRequest_ConnectorId})
-var sSendConnectorEventRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_ThirdPartyUserId, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eSendConnectorEventRequest_UserId})
-var sSendConnectorEventRequest_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &iConnectorEventOperation, Members: &mConnectorEventOperation, Type: smithy.ShapeTypeEnum, Ext: &eSendConnectorEventRequest_Operation})
-var sSendConnectorEventRequest_OperationVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationVersion", ID: &i_ConnectorEventOperationVersion, Type: smithy.ShapeTypeString, Ext: &eSendConnectorEventRequest_OperationVersion})
-var sSendConnectorEventRequest_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &i_ConnectorEventStatusCode, Type: smithy.ShapeTypeInteger, Ext: &eSendConnectorEventRequest_StatusCode})
-var sSendConnectorEventRequest_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ConnectorEventMessage, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eSendConnectorEventRequest_Message})
-var sSendConnectorEventRequest_DeviceDiscoveryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceDiscoveryId", ID: &i_DeviceDiscoveryId, Type: smithy.ShapeTypeString, Ext: &eSendConnectorEventRequest_DeviceDiscoveryId})
-var sSendConnectorEventRequest_ConnectorDeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDeviceId", ID: &i_ConnectorDeviceId, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eSendConnectorEventRequest_ConnectorDeviceId})
-var sSendConnectorEventRequest_TraceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TraceId", ID: &i_TraceId, Type: smithy.ShapeTypeString, Ext: &eSendConnectorEventRequest_TraceId})
-var sSendConnectorEventRequest_Devices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Devices", ID: &i_Devices, Members: &m_Devices, Type: smithy.ShapeTypeList, Ext: &eSendConnectorEventRequest_Devices})
-var sSendConnectorEventRequest_MatterEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MatterEndpoint", ID: &iMatterEndpoint, Members: &mMatterEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eSendConnectorEventRequest_MatterEndpoint})
-var sSendConnectorEventResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendConnectorEventResponse, Members: &mSendConnectorEventResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendConnectorEventResponse})
-var sSendConnectorEventResponse_ConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorId", ID: &i_ConnectorId, Type: smithy.ShapeTypeString, Ext: &eSendConnectorEventResponse_ConnectorId})
-var sSendManagedThingCommandRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendManagedThingCommandRequest, Members: &mSendManagedThingCommandRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendManagedThingCommandRequest})
-var sSendManagedThingCommandRequest_ManagedThingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedThingId", ID: &i_ManagedThingId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eSendManagedThingCommandRequest_ManagedThingId})
-var sSendManagedThingCommandRequest_Endpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoints", ID: &i_CommandEndpoints, Members: &m_CommandEndpoints, Type: smithy.ShapeTypeList, Ext: &eSendManagedThingCommandRequest_Endpoints})
-var sSendManagedThingCommandRequest_ConnectorAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorAssociationId", ID: &i_ConnectorAssociationId, Type: smithy.ShapeTypeString, Ext: &eSendManagedThingCommandRequest_ConnectorAssociationId})
-var sSendManagedThingCommandRequest_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssociationId", ID: &i_AccountAssociationId, Type: smithy.ShapeTypeString, Ext: &eSendManagedThingCommandRequest_AccountAssociationId})
-var sSendManagedThingCommandResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendManagedThingCommandResponse, Members: &mSendManagedThingCommandResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendManagedThingCommandResponse})
-var sSendManagedThingCommandResponse_TraceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TraceId", ID: &i_TraceId, Type: smithy.ShapeTypeString, Ext: &eSendManagedThingCommandResponse_TraceId})
-var sStartAccountAssociationRefreshRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartAccountAssociationRefreshRequest, Members: &mStartAccountAssociationRefreshRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartAccountAssociationRefreshRequest})
-var sStartAccountAssociationRefreshRequest_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssociationId", ID: &i_AccountAssociationId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eStartAccountAssociationRefreshRequest_AccountAssociationId})
-var sStartAccountAssociationRefreshResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartAccountAssociationRefreshResponse, Members: &mStartAccountAssociationRefreshResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartAccountAssociationRefreshResponse})
-var sStartAccountAssociationRefreshResponse_OAuthAuthorizationUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAuthAuthorizationUrl", ID: &i_OAuthAuthorizationUrlOutput, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eStartAccountAssociationRefreshResponse_OAuthAuthorizationUrl})
-var sStartDeviceDiscoveryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDeviceDiscoveryRequest, Members: &mStartDeviceDiscoveryRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartDeviceDiscoveryRequest})
-var sStartDeviceDiscoveryRequest_DiscoveryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiscoveryType", ID: &iDiscoveryType, Members: &mDiscoveryType, Type: smithy.ShapeTypeEnum, Ext: &eStartDeviceDiscoveryRequest_DiscoveryType})
-var sStartDeviceDiscoveryRequest_CustomProtocolDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomProtocolDetail", ID: &i_CustomProtocolDetail, Members: &m_CustomProtocolDetail, Type: smithy.ShapeTypeMap, Ext: &eStartDeviceDiscoveryRequest_CustomProtocolDetail})
-var sStartDeviceDiscoveryRequest_ControllerIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControllerIdentifier", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eStartDeviceDiscoveryRequest_ControllerIdentifier})
-var sStartDeviceDiscoveryRequest_ConnectorAssociationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorAssociationIdentifier", ID: &i_ConnectorAssociationId, Type: smithy.ShapeTypeString, Ext: &eStartDeviceDiscoveryRequest_ConnectorAssociationIdentifier})
-var sStartDeviceDiscoveryRequest_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssociationId", ID: &i_AccountAssociationId, Type: smithy.ShapeTypeString, Ext: &eStartDeviceDiscoveryRequest_AccountAssociationId})
-var sStartDeviceDiscoveryRequest_AuthenticationMaterial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationMaterial", ID: &i_DiscoveryAuthMaterialString, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eStartDeviceDiscoveryRequest_AuthenticationMaterial})
-var sStartDeviceDiscoveryRequest_AuthenticationMaterialType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationMaterialType", ID: &iDiscoveryAuthMaterialType, Members: &mDiscoveryAuthMaterialType, Type: smithy.ShapeTypeEnum, Ext: &eStartDeviceDiscoveryRequest_AuthenticationMaterialType})
-var sStartDeviceDiscoveryRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eStartDeviceDiscoveryRequest_ClientToken})
-var sStartDeviceDiscoveryRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eStartDeviceDiscoveryRequest_Tags})
-var sStartDeviceDiscoveryRequest_ConnectorDeviceIdList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorDeviceIdList", ID: &i_ConnectorDeviceIdList, Members: &m_ConnectorDeviceIdList, Type: smithy.ShapeTypeList, Ext: &eStartDeviceDiscoveryRequest_ConnectorDeviceIdList})
-var sStartDeviceDiscoveryRequest_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iProtocolType, Members: &mProtocolType, Type: smithy.ShapeTypeEnum, Ext: &eStartDeviceDiscoveryRequest_Protocol})
-var sStartDeviceDiscoveryRequest_EndDeviceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndDeviceIdentifier", ID: &i_ManagedThingId, Type: smithy.ShapeTypeString, Ext: &eStartDeviceDiscoveryRequest_EndDeviceIdentifier})
-var sStartDeviceDiscoveryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDeviceDiscoveryResponse, Members: &mStartDeviceDiscoveryResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartDeviceDiscoveryResponse})
-var sStartDeviceDiscoveryResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_DeviceDiscoveryId, Type: smithy.ShapeTypeString, Ext: &eStartDeviceDiscoveryResponse_Id})
-var sStartDeviceDiscoveryResponse_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &i_DiscoveryStartedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eStartDeviceDiscoveryResponse_StartedAt})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_IoTManagedIntegrationsResourceARN, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsMap, Members: &m_TagsMap, Traits: &t85, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_IoTManagedIntegrationsResourceARN, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t123, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateAccountAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountAssociationRequest, Members: &mUpdateAccountAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountAssociationRequest})
-var sUpdateAccountAssociationRequest_AccountAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssociationId", ID: &i_AccountAssociationId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eUpdateAccountAssociationRequest_AccountAssociationId})
-var sUpdateAccountAssociationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AccountAssociationName, Type: smithy.ShapeTypeString, Ext: &eUpdateAccountAssociationRequest_Name})
-var sUpdateAccountAssociationRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AccountAssociationDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateAccountAssociationRequest_Description})
-var sUpdateCloudConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCloudConnectorRequest, Members: &mUpdateCloudConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCloudConnectorRequest})
-var sUpdateCloudConnectorRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_CloudConnectorId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eUpdateCloudConnectorRequest_Identifier})
-var sUpdateCloudConnectorRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &eUpdateCloudConnectorRequest_Name})
-var sUpdateCloudConnectorRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_CloudConnectorDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateCloudConnectorRequest_Description})
-var sUpdateConnectorDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConnectorDestinationRequest, Members: &mUpdateConnectorDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConnectorDestinationRequest})
-var sUpdateConnectorDestinationRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ConnectorDestinationId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eUpdateConnectorDestinationRequest_Identifier})
-var sUpdateConnectorDestinationRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ConnectorDestinationDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateConnectorDestinationRequest_Description})
-var sUpdateConnectorDestinationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ConnectorDestinationName, Type: smithy.ShapeTypeString, Ext: &eUpdateConnectorDestinationRequest_Name})
-var sUpdateConnectorDestinationRequest_AuthType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthType", ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateConnectorDestinationRequest_AuthType})
-var sUpdateConnectorDestinationRequest_AuthConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthConfig", ID: &iAuthConfigUpdate, Members: &mAuthConfigUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConnectorDestinationRequest_AuthConfig})
-var sUpdateConnectorDestinationRequest_SecretsManager = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretsManager", ID: &iSecretsManager, Members: &mSecretsManager, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConnectorDestinationRequest_SecretsManager})
-var sUpdateDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDestinationRequest, Members: &mUpdateDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDestinationRequest})
-var sUpdateDestinationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DestinationName, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eUpdateDestinationRequest_Name})
-var sUpdateDestinationRequest_DeliveryDestinationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryDestinationArn", ID: &i_DeliveryDestinationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateDestinationRequest_DeliveryDestinationArn})
-var sUpdateDestinationRequest_DeliveryDestinationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryDestinationType", ID: &iDeliveryDestinationType, Members: &mDeliveryDestinationType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDestinationRequest_DeliveryDestinationType})
-var sUpdateDestinationRequest_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_DeliveryDestinationRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateDestinationRequest_RoleArn})
-var sUpdateDestinationRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DestinationDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateDestinationRequest_Description})
-var sUpdateEventLogConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEventLogConfigurationRequest, Members: &mUpdateEventLogConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEventLogConfigurationRequest})
-var sUpdateEventLogConfigurationRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_LogConfigurationId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eUpdateEventLogConfigurationRequest_Id})
-var sUpdateEventLogConfigurationRequest_EventLogLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventLogLevel", ID: &iLogLevel, Members: &mLogLevel, Type: smithy.ShapeTypeEnum, Ext: &eUpdateEventLogConfigurationRequest_EventLogLevel})
-var sUpdateManagedThingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateManagedThingRequest, Members: &mUpdateManagedThingRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateManagedThingRequest})
-var sUpdateManagedThingRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ManagedThingId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eUpdateManagedThingRequest_Identifier})
-var sUpdateManagedThingRequest_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i_Owner, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eUpdateManagedThingRequest_Owner})
-var sUpdateManagedThingRequest_CredentialLockerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CredentialLockerId", ID: &i_CredentialLockerId, Type: smithy.ShapeTypeString, Ext: &eUpdateManagedThingRequest_CredentialLockerId})
-var sUpdateManagedThingRequest_SerialNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SerialNumber", ID: &i_SerialNumber, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eUpdateManagedThingRequest_SerialNumber})
-var sUpdateManagedThingRequest_WiFiSimpleSetupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WiFiSimpleSetupConfiguration", ID: &iWiFiSimpleSetupConfiguration, Members: &mWiFiSimpleSetupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateManagedThingRequest_WiFiSimpleSetupConfiguration})
-var sUpdateManagedThingRequest_Brand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Brand", ID: &i_Brand, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eUpdateManagedThingRequest_Brand})
-var sUpdateManagedThingRequest_Model = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Model", ID: &i_Model, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eUpdateManagedThingRequest_Model})
-var sUpdateManagedThingRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eUpdateManagedThingRequest_Name})
-var sUpdateManagedThingRequest_CapabilityReport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapabilityReport", ID: &iCapabilityReport, Members: &mCapabilityReport, Type: smithy.ShapeTypeStructure, Ext: &eUpdateManagedThingRequest_CapabilityReport})
-var sUpdateManagedThingRequest_CapabilitySchemas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapabilitySchemas", ID: &i_CapabilitySchemas, Members: &m_CapabilitySchemas, Type: smithy.ShapeTypeList, Ext: &eUpdateManagedThingRequest_CapabilitySchemas})
-var sUpdateManagedThingRequest_Capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Capabilities", ID: &i_Capabilities, Type: smithy.ShapeTypeString, Ext: &eUpdateManagedThingRequest_Capabilities})
-var sUpdateManagedThingRequest_Classification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Classification", ID: &i_Classification, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eUpdateManagedThingRequest_Classification})
-var sUpdateManagedThingRequest_HubNetworkMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HubNetworkMode", ID: &iHubNetworkMode, Members: &mHubNetworkMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateManagedThingRequest_HubNetworkMode})
-var sUpdateManagedThingRequest_MetaData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetaData", ID: &i_MetaData, Members: &m_MetaData, Type: smithy.ShapeTypeMap, Ext: &eUpdateManagedThingRequest_MetaData})
-var sUpdateNotificationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotificationConfigurationRequest, Members: &mUpdateNotificationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotificationConfigurationRequest})
-var sUpdateNotificationConfigurationRequest_EventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventType", ID: &iEventType, Members: &mEventType, Traits: &t95, Type: smithy.ShapeTypeEnum, Ext: &eUpdateNotificationConfigurationRequest_EventType})
-var sUpdateNotificationConfigurationRequest_DestinationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationName", ID: &i_DestinationName, Type: smithy.ShapeTypeString, Ext: &eUpdateNotificationConfigurationRequest_DestinationName})
-var sUpdateOtaTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOtaTaskRequest, Members: &mUpdateOtaTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOtaTaskRequest})
-var sUpdateOtaTaskRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_OtaTaskId, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eUpdateOtaTaskRequest_Identifier})
-var sUpdateOtaTaskRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_OtaDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateOtaTaskRequest_Description})
-var sUpdateOtaTaskRequest_TaskConfigurationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskConfigurationId", ID: &i_OtaTaskConfigurationId, Type: smithy.ShapeTypeString, Ext: &eUpdateOtaTaskRequest_TaskConfigurationId})
-
-var CreateAccountAssociation = &sCreateAccountAssociation
-
-var CreateCloudConnector = &sCreateCloudConnector
-
-var CreateConnectorDestination = &sCreateConnectorDestination
-
-var CreateCredentialLocker = &sCreateCredentialLocker
-
-var CreateDestination = &sCreateDestination
-
-var CreateEventLogConfiguration = &sCreateEventLogConfiguration
-
-var CreateManagedThing = &sCreateManagedThing
-
-var CreateNotificationConfiguration = &sCreateNotificationConfiguration
-
-var CreateOtaTask = &sCreateOtaTask
-
-var CreateOtaTaskConfiguration = &sCreateOtaTaskConfiguration
-
-var CreateProvisioningProfile = &sCreateProvisioningProfile
-
-var DeleteAccountAssociation = &sDeleteAccountAssociation
-
-var DeleteCloudConnector = &sDeleteCloudConnector
-
-var DeleteConnectorDestination = &sDeleteConnectorDestination
-
-var DeleteCredentialLocker = &sDeleteCredentialLocker
-
-var DeleteDestination = &sDeleteDestination
-
-var DeleteEventLogConfiguration = &sDeleteEventLogConfiguration
-
-var DeleteManagedThing = &sDeleteManagedThing
-
-var DeleteNotificationConfiguration = &sDeleteNotificationConfiguration
-
-var DeleteOtaTask = &sDeleteOtaTask
-
-var DeleteOtaTaskConfiguration = &sDeleteOtaTaskConfiguration
-
-var DeleteProvisioningProfile = &sDeleteProvisioningProfile
-
-var DeregisterAccountAssociation = &sDeregisterAccountAssociation
-
-var GetAccountAssociation = &sGetAccountAssociation
-
-var GetCloudConnector = &sGetCloudConnector
-
-var GetConnectorDestination = &sGetConnectorDestination
-
-var GetCredentialLocker = &sGetCredentialLocker
-
-var GetCustomEndpoint = &sGetCustomEndpoint
-
-var GetDefaultEncryptionConfiguration = &sGetDefaultEncryptionConfiguration
-
-var GetDestination = &sGetDestination
-
-var GetDeviceDiscovery = &sGetDeviceDiscovery
-
-var GetEventLogConfiguration = &sGetEventLogConfiguration
-
-var GetHubConfiguration = &sGetHubConfiguration
-
-var GetManagedThing = &sGetManagedThing
-
-var GetManagedThingCapabilities = &sGetManagedThingCapabilities
-
-var GetManagedThingCertificate = &sGetManagedThingCertificate
-
-var GetManagedThingConnectivityData = &sGetManagedThingConnectivityData
-
-var GetManagedThingMetaData = &sGetManagedThingMetaData
-
-var GetManagedThingState = &sGetManagedThingState
-
-var GetNotificationConfiguration = &sGetNotificationConfiguration
-
-var GetOtaTask = &sGetOtaTask
-
-var GetOtaTaskConfiguration = &sGetOtaTaskConfiguration
-
-var GetProvisioningProfile = &sGetProvisioningProfile
-
-var GetRuntimeLogConfiguration = &sGetRuntimeLogConfiguration
-
-var GetSchemaVersion = &sGetSchemaVersion
-
-var ListAccountAssociations = &sListAccountAssociations
-
-var ListCloudConnectors = &sListCloudConnectors
-
-var ListConnectorDestinations = &sListConnectorDestinations
-
-var ListCredentialLockers = &sListCredentialLockers
-
-var ListDestinations = &sListDestinations
-
-var ListDeviceDiscoveries = &sListDeviceDiscoveries
-
-var ListDiscoveredDevices = &sListDiscoveredDevices
-
-var ListEventLogConfigurations = &sListEventLogConfigurations
-
-var ListManagedThingAccountAssociations = &sListManagedThingAccountAssociations
-
-var ListManagedThings = &sListManagedThings
-
-var ListManagedThingSchemas = &sListManagedThingSchemas
-
-var ListNotificationConfigurations = &sListNotificationConfigurations
-
-var ListOtaTaskConfigurations = &sListOtaTaskConfigurations
-
-var ListOtaTaskExecutions = &sListOtaTaskExecutions
-
-var ListOtaTasks = &sListOtaTasks
-
-var ListProvisioningProfiles = &sListProvisioningProfiles
-
-var ListSchemaVersions = &sListSchemaVersions
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutDefaultEncryptionConfiguration = &sPutDefaultEncryptionConfiguration
-
-var PutHubConfiguration = &sPutHubConfiguration
-
-var PutRuntimeLogConfiguration = &sPutRuntimeLogConfiguration
-
-var RegisterAccountAssociation = &sRegisterAccountAssociation
-
-var RegisterCustomEndpoint = &sRegisterCustomEndpoint
-
-var ResetRuntimeLogConfiguration = &sResetRuntimeLogConfiguration
-
-var SendConnectorEvent = &sSendConnectorEvent
-
-var SendManagedThingCommand = &sSendManagedThingCommand
-
-var StartAccountAssociationRefresh = &sStartAccountAssociationRefresh
-
-var StartDeviceDiscovery = &sStartDeviceDiscovery
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateAccountAssociation = &sUpdateAccountAssociation
-
-var UpdateCloudConnector = &sUpdateCloudConnector
-
-var UpdateConnectorDestination = &sUpdateConnectorDestination
-
-var UpdateDestination = &sUpdateDestination
-
-var UpdateEventLogConfiguration = &sUpdateEventLogConfiguration
-
-var UpdateManagedThing = &sUpdateManagedThing
-
-var UpdateNotificationConfiguration = &sUpdateNotificationConfiguration
-
-var UpdateOtaTask = &sUpdateOtaTask
-
-var _IotManagedIntegrations = &s_IotManagedIntegrations
-
-var AbortConfigCriteria = &sAbortConfigCriteria
-var AbortConfigCriteria_Action = &sAbortConfigCriteria_Action
-var AbortConfigCriteria_FailureType = &sAbortConfigCriteria_FailureType
-var AbortConfigCriteria_MinNumberOfExecutedThings = &sAbortConfigCriteria_MinNumberOfExecutedThings
-var AbortConfigCriteria_ThresholdPercentage = &sAbortConfigCriteria_ThresholdPercentage
-
-var _AbortConfigCriteriaList = &s_AbortConfigCriteriaList
-var _AbortConfigCriteriaList_member = &s_AbortConfigCriteriaList_member
-
-var AbortCriteriaAction = &sAbortCriteriaAction
-var AbortCriteriaAction_CANCEL = &sAbortCriteriaAction_CANCEL
-
-var AbortCriteriaFailureType = &sAbortCriteriaFailureType
-var AbortCriteriaFailureType_FAILED = &sAbortCriteriaFailureType_FAILED
-var AbortCriteriaFailureType_REJECTED = &sAbortCriteriaFailureType_REJECTED
-var AbortCriteriaFailureType_TIMED_OUT = &sAbortCriteriaFailureType_TIMED_OUT
-var AbortCriteriaFailureType_ALL = &sAbortCriteriaFailureType_ALL
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var _AccountAssociationArn = &s_AccountAssociationArn
-
-var _AccountAssociationDescription = &s_AccountAssociationDescription
-
-var _AccountAssociationErrorMessage = &s_AccountAssociationErrorMessage
-
-var _AccountAssociationId = &s_AccountAssociationId
-
-var AccountAssociationItem = &sAccountAssociationItem
-var AccountAssociationItem_AccountAssociationId = &sAccountAssociationItem_AccountAssociationId
-var AccountAssociationItem_AssociationState = &sAccountAssociationItem_AssociationState
-var AccountAssociationItem_ErrorMessage = &sAccountAssociationItem_ErrorMessage
-var AccountAssociationItem_ConnectorDestinationId = &sAccountAssociationItem_ConnectorDestinationId
-var AccountAssociationItem_Name = &sAccountAssociationItem_Name
-var AccountAssociationItem_Description = &sAccountAssociationItem_Description
-var AccountAssociationItem_Arn = &sAccountAssociationItem_Arn
-
-var _AccountAssociationListDefinition = &s_AccountAssociationListDefinition
-var _AccountAssociationListDefinition_member = &s_AccountAssociationListDefinition_member
-
-var _AccountAssociationName = &s_AccountAssociationName
-
-var _ActionName = &s_ActionName
-
-var _ActionReference = &s_ActionReference
-
-var _ActionTraceId = &s_ActionTraceId
-
-var _AdvertisedProductId = &s_AdvertisedProductId
-
-var AssociationState = &sAssociationState
-var AssociationState_ASSOCIATION_IN_PROGRESS = &sAssociationState_ASSOCIATION_IN_PROGRESS
-var AssociationState_ASSOCIATION_FAILED = &sAssociationState_ASSOCIATION_FAILED
-var AssociationState_ASSOCIATION_SUCCEEDED = &sAssociationState_ASSOCIATION_SUCCEEDED
-var AssociationState_ASSOCIATION_DELETING = &sAssociationState_ASSOCIATION_DELETING
-var AssociationState_REFRESH_TOKEN_EXPIRED = &sAssociationState_REFRESH_TOKEN_EXPIRED
-
-var _AttributeName = &s_AttributeName
-
-var _AttributeValue = &s_AttributeValue
-
-var AuthConfig = &sAuthConfig
-var AuthConfig_oAuth = &sAuthConfig_oAuth
-var AuthConfig_GeneralAuthorization = &sAuthConfig_GeneralAuthorization
-
-var AuthConfigUpdate = &sAuthConfigUpdate
-var AuthConfigUpdate_oAuthUpdate = &sAuthConfigUpdate_oAuthUpdate
-var AuthConfigUpdate_GeneralAuthorizationUpdate = &sAuthConfigUpdate_GeneralAuthorizationUpdate
-
-var AuthMaterial = &sAuthMaterial
-var AuthMaterial_SecretsManager = &sAuthMaterial_SecretsManager
-var AuthMaterial_AuthMaterialName = &sAuthMaterial_AuthMaterialName
-
-var _AuthMaterialName = &s_AuthMaterialName
-
-var _AuthMaterials = &s_AuthMaterials
-var _AuthMaterials_member = &s_AuthMaterials_member
-
-var _AuthMaterialString = &s_AuthMaterialString
-
-var AuthMaterialType = &sAuthMaterialType
-var AuthMaterialType_CUSTOM_PROTOCOL_QR_BAR_CODE = &sAuthMaterialType_CUSTOM_PROTOCOL_QR_BAR_CODE
-var AuthMaterialType_WIFI_SETUP_QR_BAR_CODE = &sAuthMaterialType_WIFI_SETUP_QR_BAR_CODE
-var AuthMaterialType_ZWAVE_QR_BAR_CODE = &sAuthMaterialType_ZWAVE_QR_BAR_CODE
-var AuthMaterialType_ZIGBEE_QR_BAR_CODE = &sAuthMaterialType_ZIGBEE_QR_BAR_CODE
-var AuthMaterialType_DISCOVERED_DEVICE = &sAuthMaterialType_DISCOVERED_DEVICE
-var AuthMaterialType_PRE_ONBOARDED_CLOUD = &sAuthMaterialType_PRE_ONBOARDED_CLOUD
-
-var AuthType = &sAuthType
-var AuthType_OAUTH = &sAuthType_OAUTH
-
-var _AuthUrl = &s_AuthUrl
-
-var _BaseRatePerMinute = &s_BaseRatePerMinute
-
-var _Brand = &s_Brand
-
-var _CaCertificate = &s_CaCertificate
-
-var _Capabilities = &s_Capabilities
-
-var CapabilityAction = &sCapabilityAction
-var CapabilityAction_name = &sCapabilityAction_name
-var CapabilityAction_ref = &sCapabilityAction_ref
-var CapabilityAction_actionTraceId = &sCapabilityAction_actionTraceId
-var CapabilityAction_parameters = &sCapabilityAction_parameters
-
-var _CapabilityActionName = &s_CapabilityActionName
-
-var _CapabilityActions = &s_CapabilityActions
-var _CapabilityActions_member = &s_CapabilityActions_member
-
-var _CapabilityId = &s_CapabilityId
-
-var _CapabilityName = &s_CapabilityName
-
-var _CapabilityProperties = &s_CapabilityProperties
-
-var CapabilityReport = &sCapabilityReport
-var CapabilityReport_version = &sCapabilityReport_version
-var CapabilityReport_nodeId = &sCapabilityReport_nodeId
-var CapabilityReport_endpoints = &sCapabilityReport_endpoints
-
-var _CapabilityReportActions = &s_CapabilityReportActions
-var _CapabilityReportActions_member = &s_CapabilityReportActions_member
-
-var _CapabilityReportCapabilities = &s_CapabilityReportCapabilities
-var _CapabilityReportCapabilities_member = &s_CapabilityReportCapabilities_member
-
-var CapabilityReportCapability = &sCapabilityReportCapability
-var CapabilityReportCapability_id = &sCapabilityReportCapability_id
-var CapabilityReportCapability_name = &sCapabilityReportCapability_name
-var CapabilityReportCapability_version = &sCapabilityReportCapability_version
-var CapabilityReportCapability_properties = &sCapabilityReportCapability_properties
-var CapabilityReportCapability_actions = &sCapabilityReportCapability_actions
-var CapabilityReportCapability_events = &sCapabilityReportCapability_events
-
-var CapabilityReportEndpoint = &sCapabilityReportEndpoint
-var CapabilityReportEndpoint_id = &sCapabilityReportEndpoint_id
-var CapabilityReportEndpoint_deviceTypes = &sCapabilityReportEndpoint_deviceTypes
-var CapabilityReportEndpoint_capabilities = &sCapabilityReportEndpoint_capabilities
-
-var _CapabilityReportEndpoints = &s_CapabilityReportEndpoints
-var _CapabilityReportEndpoints_member = &s_CapabilityReportEndpoints_member
-
-var _CapabilityReportEvents = &s_CapabilityReportEvents
-var _CapabilityReportEvents_member = &s_CapabilityReportEvents_member
-
-var _CapabilityReportProperties = &s_CapabilityReportProperties
-var _CapabilityReportProperties_member = &s_CapabilityReportProperties_member
-
-var _CapabilityReportVersion = &s_CapabilityReportVersion
-
-var CapabilitySchemaItem = &sCapabilitySchemaItem
-var CapabilitySchemaItem_Format = &sCapabilitySchemaItem_Format
-var CapabilitySchemaItem_CapabilityId = &sCapabilitySchemaItem_CapabilityId
-var CapabilitySchemaItem_ExtrinsicId = &sCapabilitySchemaItem_ExtrinsicId
-var CapabilitySchemaItem_ExtrinsicVersion = &sCapabilitySchemaItem_ExtrinsicVersion
-var CapabilitySchemaItem_Schema = &sCapabilitySchemaItem_Schema
-
-var _CapabilitySchemas = &s_CapabilitySchemas
-var _CapabilitySchemas_member = &s_CapabilitySchemas_member
-
-var _CapabilityVersion = &s_CapabilityVersion
-
-var _CertificatePem = &s_CertificatePem
-
-var _ClaimCertificate = &s_ClaimCertificate
-
-var _ClaimCertificatePrivateKey = &s_ClaimCertificatePrivateKey
-
-var _Classification = &s_Classification
-
-var _ClientToken = &s_ClientToken
-
-var _CloudConnectorDescription = &s_CloudConnectorDescription
-
-var _CloudConnectorId = &s_CloudConnectorId
-
-var CloudConnectorType = &sCloudConnectorType
-var CloudConnectorType_LISTED = &sCloudConnectorType_LISTED
-var CloudConnectorType_UNLISTED = &sCloudConnectorType_UNLISTED
-
-var _ClusterId = &s_ClusterId
-
-var _CommandCapabilities = &s_CommandCapabilities
-var _CommandCapabilities_member = &s_CommandCapabilities_member
-
-var CommandCapability = &sCommandCapability
-var CommandCapability_id = &sCommandCapability_id
-var CommandCapability_name = &sCommandCapability_name
-var CommandCapability_version = &sCommandCapability_version
-var CommandCapability_actions = &sCommandCapability_actions
-
-var CommandEndpoint = &sCommandEndpoint
-var CommandEndpoint_endpointId = &sCommandEndpoint_endpointId
-var CommandEndpoint_capabilities = &sCommandEndpoint_capabilities
-
-var _CommandEndpoints = &s_CommandEndpoints
-var _CommandEndpoints_member = &s_CommandEndpoints_member
-
-var ConfigurationError = &sConfigurationError
-var ConfigurationError_code = &sConfigurationError_code
-var ConfigurationError_message = &sConfigurationError_message
-
-var _ConfigurationErrorCode = &s_ConfigurationErrorCode
-
-var _ConfigurationErrorMessage = &s_ConfigurationErrorMessage
-
-var ConfigurationState = &sConfigurationState
-var ConfigurationState_ENABLED = &sConfigurationState_ENABLED
-var ConfigurationState_UPDATE_IN_PROGRESS = &sConfigurationState_UPDATE_IN_PROGRESS
-var ConfigurationState_UPDATE_FAILED = &sConfigurationState_UPDATE_FAILED
-
-var ConfigurationStatus = &sConfigurationStatus
-var ConfigurationStatus_error = &sConfigurationStatus_error
-var ConfigurationStatus_state = &sConfigurationStatus_state
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var _ConnectivityStatus = &s_ConnectivityStatus
-
-var _ConnectivityTimestamp = &s_ConnectivityTimestamp
-
-var _ConnectorAssociationId = &s_ConnectorAssociationId
-
-var _ConnectorDestinationDescription = &s_ConnectorDestinationDescription
-
-var _ConnectorDestinationId = &s_ConnectorDestinationId
-
-var _ConnectorDestinationListDefinition = &s_ConnectorDestinationListDefinition
-var _ConnectorDestinationListDefinition_member = &s_ConnectorDestinationListDefinition_member
-
-var _ConnectorDestinationName = &s_ConnectorDestinationName
-
-var ConnectorDestinationSummary = &sConnectorDestinationSummary
-var ConnectorDestinationSummary_Name = &sConnectorDestinationSummary_Name
-var ConnectorDestinationSummary_Description = &sConnectorDestinationSummary_Description
-var ConnectorDestinationSummary_CloudConnectorId = &sConnectorDestinationSummary_CloudConnectorId
-var ConnectorDestinationSummary_Id = &sConnectorDestinationSummary_Id
-
-var _ConnectorDeviceId = &s_ConnectorDeviceId
-
-var _ConnectorDeviceIdList = &s_ConnectorDeviceIdList
-var _ConnectorDeviceIdList_member = &s_ConnectorDeviceIdList_member
-
-var _ConnectorDeviceName = &s_ConnectorDeviceName
-
-var _ConnectorEventMessage = &s_ConnectorEventMessage
-
-var ConnectorEventOperation = &sConnectorEventOperation
-var ConnectorEventOperation_DEVICE_COMMAND_RESPONSE = &sConnectorEventOperation_DEVICE_COMMAND_RESPONSE
-var ConnectorEventOperation_DEVICE_DISCOVERY = &sConnectorEventOperation_DEVICE_DISCOVERY
-var ConnectorEventOperation_DEVICE_EVENT = &sConnectorEventOperation_DEVICE_EVENT
-var ConnectorEventOperation_DEVICE_COMMAND_REQUEST = &sConnectorEventOperation_DEVICE_COMMAND_REQUEST
-
-var _ConnectorEventOperationVersion = &s_ConnectorEventOperationVersion
-
-var _ConnectorEventStatusCode = &s_ConnectorEventStatusCode
-
-var _ConnectorId = &s_ConnectorId
-
-var ConnectorItem = &sConnectorItem
-var ConnectorItem_Name = &sConnectorItem_Name
-var ConnectorItem_EndpointConfig = &sConnectorItem_EndpointConfig
-var ConnectorItem_Description = &sConnectorItem_Description
-var ConnectorItem_EndpointType = &sConnectorItem_EndpointType
-var ConnectorItem_Id = &sConnectorItem_Id
-var ConnectorItem_Type = &sConnectorItem_Type
-
-var _ConnectorList = &s_ConnectorList
-var _ConnectorList_member = &s_ConnectorList_member
-
-var _ConnectorPolicyId = &s_ConnectorPolicyId
-
-var _CreatedAt = &s_CreatedAt
-
-var _CredentialLockerArn = &s_CredentialLockerArn
-
-var _CredentialLockerCreatedAt = &s_CredentialLockerCreatedAt
-
-var _CredentialLockerId = &s_CredentialLockerId
-
-var _CredentialLockerListDefinition = &s_CredentialLockerListDefinition
-var _CredentialLockerListDefinition_member = &s_CredentialLockerListDefinition_member
-
-var _CredentialLockerName = &s_CredentialLockerName
-
-var CredentialLockerSummary = &sCredentialLockerSummary
-var CredentialLockerSummary_Id = &sCredentialLockerSummary_Id
-var CredentialLockerSummary_Arn = &sCredentialLockerSummary_Arn
-var CredentialLockerSummary_Name = &sCredentialLockerSummary_Name
-var CredentialLockerSummary_CreatedAt = &sCredentialLockerSummary_CreatedAt
-
-var _CustomProtocolDetail = &s_CustomProtocolDetail
-var _CustomProtocolDetail_key = &s_CustomProtocolDetail_key
-var _CustomProtocolDetail_value = &s_CustomProtocolDetail_value
-
-var _CustomProtocolDetailKey = &s_CustomProtocolDetailKey
-
-var _CustomProtocolDetailValue = &s_CustomProtocolDetailValue
-
-var _DeleteLocalStoreAfterUpload = &s_DeleteLocalStoreAfterUpload
-
-var _DeliveryDestinationArn = &s_DeliveryDestinationArn
-
-var _DeliveryDestinationRoleArn = &s_DeliveryDestinationRoleArn
-
-var DeliveryDestinationType = &sDeliveryDestinationType
-var DeliveryDestinationType_KINESIS = &sDeliveryDestinationType_KINESIS
-
-var _DestinationCreatedAt = &s_DestinationCreatedAt
-
-var _DestinationDescription = &s_DestinationDescription
-
-var _DestinationListDefinition = &s_DestinationListDefinition
-var _DestinationListDefinition_member = &s_DestinationListDefinition_member
-
-var _DestinationName = &s_DestinationName
-
-var DestinationSummary = &sDestinationSummary
-var DestinationSummary_Description = &sDestinationSummary_Description
-var DestinationSummary_DeliveryDestinationArn = &sDestinationSummary_DeliveryDestinationArn
-var DestinationSummary_DeliveryDestinationType = &sDestinationSummary_DeliveryDestinationType
-var DestinationSummary_Name = &sDestinationSummary_Name
-var DestinationSummary_RoleArn = &sDestinationSummary_RoleArn
-
-var _DestinationUpdatedAt = &s_DestinationUpdatedAt
-
-var Device = &sDevice
-var Device_ConnectorDeviceId = &sDevice_ConnectorDeviceId
-var Device_ConnectorDeviceName = &sDevice_ConnectorDeviceName
-var Device_CapabilityReport = &sDevice_CapabilityReport
-var Device_CapabilitySchemas = &sDevice_CapabilitySchemas
-var Device_DeviceMetadata = &sDevice_DeviceMetadata
-
-var _DeviceDiscoveryArn = &s_DeviceDiscoveryArn
-
-var _DeviceDiscoveryId = &s_DeviceDiscoveryId
-
-var _DeviceDiscoveryListDefinition = &s_DeviceDiscoveryListDefinition
-var _DeviceDiscoveryListDefinition_member = &s_DeviceDiscoveryListDefinition_member
-
-var DeviceDiscoveryStatus = &sDeviceDiscoveryStatus
-var DeviceDiscoveryStatus_RUNNING = &sDeviceDiscoveryStatus_RUNNING
-var DeviceDiscoveryStatus_SUCCEEDED = &sDeviceDiscoveryStatus_SUCCEEDED
-var DeviceDiscoveryStatus_FAILED = &sDeviceDiscoveryStatus_FAILED
-var DeviceDiscoveryStatus_TIMED_OUT = &sDeviceDiscoveryStatus_TIMED_OUT
-
-var DeviceDiscoverySummary = &sDeviceDiscoverySummary
-var DeviceDiscoverySummary_Id = &sDeviceDiscoverySummary_Id
-var DeviceDiscoverySummary_DiscoveryType = &sDeviceDiscoverySummary_DiscoveryType
-var DeviceDiscoverySummary_Status = &sDeviceDiscoverySummary_Status
-
-var _DeviceMetadata = &s_DeviceMetadata
-
-var _Devices = &s_Devices
-var _Devices_member = &s_Devices_member
-
-var _DeviceSpecificKey = &s_DeviceSpecificKey
-
-var _DeviceType = &s_DeviceType
-
-var _DeviceTypeList = &s_DeviceTypeList
-var _DeviceTypeList_member = &s_DeviceTypeList_member
-
-var _DeviceTypes = &s_DeviceTypes
-var _DeviceTypes_member = &s_DeviceTypes_member
-
-var DisconnectReasonValue = &sDisconnectReasonValue
-var DisconnectReasonValue_AUTH_ERROR = &sDisconnectReasonValue_AUTH_ERROR
-var DisconnectReasonValue_CLIENT_INITIATED_DISCONNECT = &sDisconnectReasonValue_CLIENT_INITIATED_DISCONNECT
-var DisconnectReasonValue_CLIENT_ERROR = &sDisconnectReasonValue_CLIENT_ERROR
-var DisconnectReasonValue_CONNECTION_LOST = &sDisconnectReasonValue_CONNECTION_LOST
-var DisconnectReasonValue_DUPLICATE_CLIENTID = &sDisconnectReasonValue_DUPLICATE_CLIENTID
-var DisconnectReasonValue_FORBIDDEN_ACCESS = &sDisconnectReasonValue_FORBIDDEN_ACCESS
-var DisconnectReasonValue_MQTT_KEEP_ALIVE_TIMEOUT = &sDisconnectReasonValue_MQTT_KEEP_ALIVE_TIMEOUT
-var DisconnectReasonValue_SERVER_ERROR = &sDisconnectReasonValue_SERVER_ERROR
-var DisconnectReasonValue_SERVER_INITIATED_DISCONNECT = &sDisconnectReasonValue_SERVER_INITIATED_DISCONNECT
-var DisconnectReasonValue_THROTTLED = &sDisconnectReasonValue_THROTTLED
-var DisconnectReasonValue_WEBSOCKET_TTL_EXPIRATION = &sDisconnectReasonValue_WEBSOCKET_TTL_EXPIRATION
-var DisconnectReasonValue_CUSTOMAUTH_TTL_EXPIRATION = &sDisconnectReasonValue_CUSTOMAUTH_TTL_EXPIRATION
-var DisconnectReasonValue_UNKNOWN = &sDisconnectReasonValue_UNKNOWN
-var DisconnectReasonValue_NONE = &sDisconnectReasonValue_NONE
-
-var _DiscoveredAt = &s_DiscoveredAt
-
-var _DiscoveredDeviceListDefinition = &s_DiscoveredDeviceListDefinition
-var _DiscoveredDeviceListDefinition_member = &s_DiscoveredDeviceListDefinition_member
-
-var DiscoveredDeviceSummary = &sDiscoveredDeviceSummary
-var DiscoveredDeviceSummary_ConnectorDeviceId = &sDiscoveredDeviceSummary_ConnectorDeviceId
-var DiscoveredDeviceSummary_ConnectorDeviceName = &sDiscoveredDeviceSummary_ConnectorDeviceName
-var DiscoveredDeviceSummary_DeviceTypes = &sDiscoveredDeviceSummary_DeviceTypes
-var DiscoveredDeviceSummary_ManagedThingId = &sDiscoveredDeviceSummary_ManagedThingId
-var DiscoveredDeviceSummary_Modification = &sDiscoveredDeviceSummary_Modification
-var DiscoveredDeviceSummary_DiscoveredAt = &sDiscoveredDeviceSummary_DiscoveredAt
-var DiscoveredDeviceSummary_Brand = &sDiscoveredDeviceSummary_Brand
-var DiscoveredDeviceSummary_Model = &sDiscoveredDeviceSummary_Model
-var DiscoveredDeviceSummary_AuthenticationMaterial = &sDiscoveredDeviceSummary_AuthenticationMaterial
-
-var _DiscoveryAuthMaterialString = &s_DiscoveryAuthMaterialString
-
-var DiscoveryAuthMaterialType = &sDiscoveryAuthMaterialType
-var DiscoveryAuthMaterialType_ZWAVE_INSTALL_CODE = &sDiscoveryAuthMaterialType_ZWAVE_INSTALL_CODE
-
-var _DiscoveryFinishedAt = &s_DiscoveryFinishedAt
-
-var DiscoveryModification = &sDiscoveryModification
-var DiscoveryModification_DISCOVERED = &sDiscoveryModification_DISCOVERED
-var DiscoveryModification_UPDATED = &sDiscoveryModification_UPDATED
-var DiscoveryModification_NO_CHANGE = &sDiscoveryModification_NO_CHANGE
-
-var _DiscoveryStartedAt = &s_DiscoveryStartedAt
-
-var DiscoveryType = &sDiscoveryType
-var DiscoveryType_ZWAVE = &sDiscoveryType_ZWAVE
-var DiscoveryType_ZIGBEE = &sDiscoveryType_ZIGBEE
-var DiscoveryType_CLOUD = &sDiscoveryType_CLOUD
-var DiscoveryType_CUSTOM = &sDiscoveryType_CUSTOM
-var DiscoveryType_CONTROLLER_CAPABILITY_REDISCOVERY = &sDiscoveryType_CONTROLLER_CAPABILITY_REDISCOVERY
-
-var _DisplayName = &s_DisplayName
-
-var _DurationInMinutes = &s_DurationInMinutes
-
-var _EnableAsProvisionee = &s_EnableAsProvisionee
-
-var _EnableAsProvisioner = &s_EnableAsProvisioner
-
-var EncryptionType = &sEncryptionType
-var EncryptionType_MANAGED_INTEGRATIONS_DEFAULT_ENCRYPTION = &sEncryptionType_MANAGED_INTEGRATIONS_DEFAULT_ENCRYPTION
-var EncryptionType_CUSTOMER_KEY_ENCRYPTION = &sEncryptionType_CUSTOMER_KEY_ENCRYPTION
-
-var _EndpointAddress = &s_EndpointAddress
-
-var EndpointConfig = &sEndpointConfig
-var EndpointConfig_lambda = &sEndpointConfig_lambda
-
-var _EndpointId = &s_EndpointId
-
-var _EndpointSemanticTag = &s_EndpointSemanticTag
-
-var EndpointType = &sEndpointType
-var EndpointType_LAMBDA = &sEndpointType_LAMBDA
-
-var _EndTime = &s_EndTime
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _ErrorResourceId = &s_ErrorResourceId
-
-var _ErrorResourceType = &s_ErrorResourceType
-
-var _EventLogConfigurationListDefinition = &s_EventLogConfigurationListDefinition
-var _EventLogConfigurationListDefinition_member = &s_EventLogConfigurationListDefinition_member
-
-var EventLogConfigurationSummary = &sEventLogConfigurationSummary
-var EventLogConfigurationSummary_Id = &sEventLogConfigurationSummary_Id
-var EventLogConfigurationSummary_ResourceType = &sEventLogConfigurationSummary_ResourceType
-var EventLogConfigurationSummary_ResourceId = &sEventLogConfigurationSummary_ResourceId
-var EventLogConfigurationSummary_EventLogLevel = &sEventLogConfigurationSummary_EventLogLevel
-
-var _EventName = &s_EventName
-
-var EventType = &sEventType
-var EventType_DEVICE_COMMAND = &sEventType_DEVICE_COMMAND
-var EventType_DEVICE_COMMAND_REQUEST = &sEventType_DEVICE_COMMAND_REQUEST
-var EventType_DEVICE_DISCOVERY_STATUS = &sEventType_DEVICE_DISCOVERY_STATUS
-var EventType_DEVICE_EVENT = &sEventType_DEVICE_EVENT
-var EventType_DEVICE_LIFE_CYCLE = &sEventType_DEVICE_LIFE_CYCLE
-var EventType_DEVICE_STATE = &sEventType_DEVICE_STATE
-var EventType_DEVICE_OTA = &sEventType_DEVICE_OTA
-var EventType_DEVICE_WSS = &sEventType_DEVICE_WSS
-var EventType_CONNECTOR_ASSOCIATION = &sEventType_CONNECTOR_ASSOCIATION
-var EventType_ACCOUNT_ASSOCIATION = &sEventType_ACCOUNT_ASSOCIATION
-var EventType_CONNECTOR_ERROR_REPORT = &sEventType_CONNECTOR_ERROR_REPORT
-
-var _ExecutionNumber = &s_ExecutionNumber
-
-var ExponentialRolloutRate = &sExponentialRolloutRate
-var ExponentialRolloutRate_BaseRatePerMinute = &sExponentialRolloutRate_BaseRatePerMinute
-var ExponentialRolloutRate_IncrementFactor = &sExponentialRolloutRate_IncrementFactor
-var ExponentialRolloutRate_RateIncreaseCriteria = &sExponentialRolloutRate_RateIncreaseCriteria
-
-var _ExtrinsicSchemaId = &s_ExtrinsicSchemaId
-
-var GeneralAuthorizationName = &sGeneralAuthorizationName
-var GeneralAuthorizationName_AuthMaterialName = &sGeneralAuthorizationName_AuthMaterialName
-
-var GeneralAuthorizationUpdate = &sGeneralAuthorizationUpdate
-var GeneralAuthorizationUpdate_AuthMaterialsToAdd = &sGeneralAuthorizationUpdate_AuthMaterialsToAdd
-var GeneralAuthorizationUpdate_AuthMaterialsToUpdate = &sGeneralAuthorizationUpdate_AuthMaterialsToUpdate
-
-var _HubConfigurationUpdatedAt = &s_HubConfigurationUpdatedAt
-
-var HubNetworkMode = &sHubNetworkMode
-var HubNetworkMode_STANDARD = &sHubNetworkMode_STANDARD
-var HubNetworkMode_NETWORK_WIDE_EXCLUSION = &sHubNetworkMode_NETWORK_WIDE_EXCLUSION
-
-var _HubTokenTimerExpirySettingInSeconds = &s_HubTokenTimerExpirySettingInSeconds
-
-var _IncrementFactor = &s_IncrementFactor
-
-var _InProgressTimeoutInMinutes = &s_InProgressTimeoutInMinutes
-
-var InternalFailureException = &sInternalFailureException
-var InternalFailureException_Message = &sInternalFailureException_Message
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var _InternationalArticleNumber = &s_InternationalArticleNumber
-
-var InvalidRequestException = &sInvalidRequestException
-var InvalidRequestException_Message = &sInvalidRequestException_Message
-
-var _IoTManagedIntegrationsResourceARN = &s_IoTManagedIntegrationsResourceARN
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var _LambdaArn = &s_LambdaArn
-
-var LambdaConfig = &sLambdaConfig
-var LambdaConfig_arn = &sLambdaConfig_arn
-
-var _LastUpdatedAt = &s_LastUpdatedAt
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_Message = &sLimitExceededException_Message
-
-var _LocalStoreFileRotationMaxBytes = &s_LocalStoreFileRotationMaxBytes
-
-var _LocalStoreFileRotationMaxFiles = &s_LocalStoreFileRotationMaxFiles
-
-var _LocalStoreLocation = &s_LocalStoreLocation
-
-var _LogConfigurationId = &s_LogConfigurationId
-
-var LogLevel = &sLogLevel
-var LogLevel_DEBUG = &sLogLevel_DEBUG
-var LogLevel_ERROR = &sLogLevel_ERROR
-var LogLevel_INFO = &sLogLevel_INFO
-var LogLevel_WARN = &sLogLevel_WARN
-
-var _MacAddress = &s_MacAddress
-
-var _ManagedThingArn = &s_ManagedThingArn
-
-var ManagedThingAssociation = &sManagedThingAssociation
-var ManagedThingAssociation_ManagedThingId = &sManagedThingAssociation_ManagedThingId
-var ManagedThingAssociation_AccountAssociationId = &sManagedThingAssociation_AccountAssociationId
-var ManagedThingAssociation_ManagedThingAssociationStatus = &sManagedThingAssociation_ManagedThingAssociationStatus
-
-var _ManagedThingAssociationList = &s_ManagedThingAssociationList
-var _ManagedThingAssociationList_member = &s_ManagedThingAssociationList_member
-
-var ManagedThingAssociationStatus = &sManagedThingAssociationStatus
-var ManagedThingAssociationStatus_PRE_ASSOCIATED = &sManagedThingAssociationStatus_PRE_ASSOCIATED
-var ManagedThingAssociationStatus_ASSOCIATED = &sManagedThingAssociationStatus_ASSOCIATED
-
-var _ManagedThingId = &s_ManagedThingId
-
-var _ManagedThingListDefinition = &s_ManagedThingListDefinition
-var _ManagedThingListDefinition_member = &s_ManagedThingListDefinition_member
-
-var _ManagedThingSchemaListDefinition = &s_ManagedThingSchemaListDefinition
-var _ManagedThingSchemaListDefinition_member = &s_ManagedThingSchemaListDefinition_member
-
-var ManagedThingSchemaListItem = &sManagedThingSchemaListItem
-var ManagedThingSchemaListItem_EndpointId = &sManagedThingSchemaListItem_EndpointId
-var ManagedThingSchemaListItem_CapabilityId = &sManagedThingSchemaListItem_CapabilityId
-var ManagedThingSchemaListItem_Schema = &sManagedThingSchemaListItem_Schema
-
-var ManagedThingSummary = &sManagedThingSummary
-var ManagedThingSummary_Id = &sManagedThingSummary_Id
-var ManagedThingSummary_Arn = &sManagedThingSummary_Arn
-var ManagedThingSummary_AdvertisedProductId = &sManagedThingSummary_AdvertisedProductId
-var ManagedThingSummary_Brand = &sManagedThingSummary_Brand
-var ManagedThingSummary_Classification = &sManagedThingSummary_Classification
-var ManagedThingSummary_ConnectorDeviceId = &sManagedThingSummary_ConnectorDeviceId
-var ManagedThingSummary_ConnectorPolicyId = &sManagedThingSummary_ConnectorPolicyId
-var ManagedThingSummary_ConnectorDestinationId = &sManagedThingSummary_ConnectorDestinationId
-var ManagedThingSummary_Model = &sManagedThingSummary_Model
-var ManagedThingSummary_Name = &sManagedThingSummary_Name
-var ManagedThingSummary_Owner = &sManagedThingSummary_Owner
-var ManagedThingSummary_CredentialLockerId = &sManagedThingSummary_CredentialLockerId
-var ManagedThingSummary_ParentControllerId = &sManagedThingSummary_ParentControllerId
-var ManagedThingSummary_ProvisioningStatus = &sManagedThingSummary_ProvisioningStatus
-var ManagedThingSummary_Role = &sManagedThingSummary_Role
-var ManagedThingSummary_SerialNumber = &sManagedThingSummary_SerialNumber
-var ManagedThingSummary_CreatedAt = &sManagedThingSummary_CreatedAt
-var ManagedThingSummary_UpdatedAt = &sManagedThingSummary_UpdatedAt
-var ManagedThingSummary_ActivatedAt = &sManagedThingSummary_ActivatedAt
-
-var _MatterAttributeId = &s_MatterAttributeId
-
-var _MatterAttributes = &s_MatterAttributes
-
-var MatterCapabilityReport = &sMatterCapabilityReport
-var MatterCapabilityReport_version = &sMatterCapabilityReport_version
-var MatterCapabilityReport_nodeId = &sMatterCapabilityReport_nodeId
-var MatterCapabilityReport_endpoints = &sMatterCapabilityReport_endpoints
-
-var MatterCapabilityReportAttribute = &sMatterCapabilityReportAttribute
-var MatterCapabilityReportAttribute_id = &sMatterCapabilityReportAttribute_id
-var MatterCapabilityReportAttribute_name = &sMatterCapabilityReportAttribute_name
-var MatterCapabilityReportAttribute_value = &sMatterCapabilityReportAttribute_value
-
-var _MatterCapabilityReportAttributes = &s_MatterCapabilityReportAttributes
-var _MatterCapabilityReportAttributes_member = &s_MatterCapabilityReportAttributes_member
-
-var _MatterCapabilityReportAttributeValue = &s_MatterCapabilityReportAttributeValue
-
-var MatterCapabilityReportCluster = &sMatterCapabilityReportCluster
-var MatterCapabilityReportCluster_id = &sMatterCapabilityReportCluster_id
-var MatterCapabilityReportCluster_revision = &sMatterCapabilityReportCluster_revision
-var MatterCapabilityReportCluster_publicId = &sMatterCapabilityReportCluster_publicId
-var MatterCapabilityReportCluster_name = &sMatterCapabilityReportCluster_name
-var MatterCapabilityReportCluster_specVersion = &sMatterCapabilityReportCluster_specVersion
-var MatterCapabilityReportCluster_attributes = &sMatterCapabilityReportCluster_attributes
-var MatterCapabilityReportCluster_commands = &sMatterCapabilityReportCluster_commands
-var MatterCapabilityReportCluster_events = &sMatterCapabilityReportCluster_events
-var MatterCapabilityReportCluster_featureMap = &sMatterCapabilityReportCluster_featureMap
-var MatterCapabilityReportCluster_generatedCommands = &sMatterCapabilityReportCluster_generatedCommands
-var MatterCapabilityReportCluster_fabricIndex = &sMatterCapabilityReportCluster_fabricIndex
-
-var _MatterCapabilityReportClusterRevisionId = &s_MatterCapabilityReportClusterRevisionId
-
-var _MatterCapabilityReportClusters = &s_MatterCapabilityReportClusters
-var _MatterCapabilityReportClusters_member = &s_MatterCapabilityReportClusters_member
-
-var _MatterCapabilityReportCommands = &s_MatterCapabilityReportCommands
-var _MatterCapabilityReportCommands_member = &s_MatterCapabilityReportCommands_member
-
-var MatterCapabilityReportEndpoint = &sMatterCapabilityReportEndpoint
-var MatterCapabilityReportEndpoint_id = &sMatterCapabilityReportEndpoint_id
-var MatterCapabilityReportEndpoint_deviceTypes = &sMatterCapabilityReportEndpoint_deviceTypes
-var MatterCapabilityReportEndpoint_clusters = &sMatterCapabilityReportEndpoint_clusters
-var MatterCapabilityReportEndpoint_parts = &sMatterCapabilityReportEndpoint_parts
-var MatterCapabilityReportEndpoint_semanticTags = &sMatterCapabilityReportEndpoint_semanticTags
-var MatterCapabilityReportEndpoint_clientClusters = &sMatterCapabilityReportEndpoint_clientClusters
-
-var _MatterCapabilityReportEndpointClientClusters = &s_MatterCapabilityReportEndpointClientClusters
-var _MatterCapabilityReportEndpointClientClusters_member = &s_MatterCapabilityReportEndpointClientClusters_member
-
-var _MatterCapabilityReportEndpointParts = &s_MatterCapabilityReportEndpointParts
-var _MatterCapabilityReportEndpointParts_member = &s_MatterCapabilityReportEndpointParts_member
-
-var _MatterCapabilityReportEndpoints = &s_MatterCapabilityReportEndpoints
-var _MatterCapabilityReportEndpoints_member = &s_MatterCapabilityReportEndpoints_member
-
-var _MatterCapabilityReportEndpointSemanticTags = &s_MatterCapabilityReportEndpointSemanticTags
-var _MatterCapabilityReportEndpointSemanticTags_member = &s_MatterCapabilityReportEndpointSemanticTags_member
-
-var _MatterCapabilityReportEvents = &s_MatterCapabilityReportEvents
-var _MatterCapabilityReportEvents_member = &s_MatterCapabilityReportEvents_member
-
-var _MatterCapabilityReportFabricIndex = &s_MatterCapabilityReportFabricIndex
-
-var _MatterCapabilityReportFeatureMap = &s_MatterCapabilityReportFeatureMap
-
-var _MatterCapabilityReportGeneratedCommands = &s_MatterCapabilityReportGeneratedCommands
-var _MatterCapabilityReportGeneratedCommands_member = &s_MatterCapabilityReportGeneratedCommands_member
-
-var MatterCluster = &sMatterCluster
-var MatterCluster_id = &sMatterCluster_id
-var MatterCluster_attributes = &sMatterCluster_attributes
-var MatterCluster_commands = &sMatterCluster_commands
-var MatterCluster_events = &sMatterCluster_events
-
-var _MatterClusters = &s_MatterClusters
-var _MatterClusters_member = &s_MatterClusters_member
-
-var _MatterCommandId = &s_MatterCommandId
-
-var _MatterCommands = &s_MatterCommands
-var _MatterCommands_key = &s_MatterCommands_key
-var _MatterCommands_value = &s_MatterCommands_value
-
-var MatterEndpoint = &sMatterEndpoint
-var MatterEndpoint_id = &sMatterEndpoint_id
-var MatterEndpoint_clusters = &sMatterEndpoint_clusters
-
-var _MatterEventId = &s_MatterEventId
-
-var _MatterEvents = &s_MatterEvents
-var _MatterEvents_key = &s_MatterEvents_key
-var _MatterEvents_value = &s_MatterEvents_value
-
-var _MatterFields = &s_MatterFields
-
-var _MaximumPerMinute = &s_MaximumPerMinute
-
-var _MaxResults = &s_MaxResults
-
-var _MetaData = &s_MetaData
-var _MetaData_key = &s_MetaData_key
-var _MetaData_value = &s_MetaData_value
-
-var _MinNumberOfExecutedThings = &s_MinNumberOfExecutedThings
-
-var _MinNumberOfRetries = &s_MinNumberOfRetries
-
-var _Model = &s_Model
-
-var _Name = &s_Name
-
-var _NextToken = &s_NextToken
-
-var _NodeId = &s_NodeId
-
-var _NotificationConfigurationCreatedAt = &s_NotificationConfigurationCreatedAt
-
-var _NotificationConfigurationListDefinition = &s_NotificationConfigurationListDefinition
-var _NotificationConfigurationListDefinition_member = &s_NotificationConfigurationListDefinition_member
-
-var NotificationConfigurationSummary = &sNotificationConfigurationSummary
-var NotificationConfigurationSummary_EventType = &sNotificationConfigurationSummary_EventType
-var NotificationConfigurationSummary_DestinationName = &sNotificationConfigurationSummary_DestinationName
-
-var _NotificationConfigurationUpdatedAt = &s_NotificationConfigurationUpdatedAt
-
-var _NumberOfNotifiedThings = &s_NumberOfNotifiedThings
-
-var _NumberOfSucceededThings = &s_NumberOfSucceededThings
-
-var _OAuthAuthorizationUrlOutput = &s_OAuthAuthorizationUrlOutput
-
-var _OAuthCompleteRedirectUrl = &s_OAuthCompleteRedirectUrl
-
-var OAuthConfig = &sOAuthConfig
-var OAuthConfig_authUrl = &sOAuthConfig_authUrl
-var OAuthConfig_tokenUrl = &sOAuthConfig_tokenUrl
-var OAuthConfig_scope = &sOAuthConfig_scope
-var OAuthConfig_tokenEndpointAuthenticationScheme = &sOAuthConfig_tokenEndpointAuthenticationScheme
-var OAuthConfig_oAuthCompleteRedirectUrl = &sOAuthConfig_oAuthCompleteRedirectUrl
-var OAuthConfig_proactiveRefreshTokenRenewal = &sOAuthConfig_proactiveRefreshTokenRenewal
-
-var OAuthUpdate = &sOAuthUpdate
-var OAuthUpdate_oAuthCompleteRedirectUrl = &sOAuthUpdate_oAuthCompleteRedirectUrl
-var OAuthUpdate_proactiveRefreshTokenRenewal = &sOAuthUpdate_proactiveRefreshTokenRenewal
-
-var _OtaDescription = &s_OtaDescription
-
-var OtaMechanism = &sOtaMechanism
-var OtaMechanism_PUSH = &sOtaMechanism_PUSH
-
-var _OtaNextToken = &s_OtaNextToken
-
-var OtaProtocol = &sOtaProtocol
-var OtaProtocol_HTTP = &sOtaProtocol_HTTP
-
-var OtaStatus = &sOtaStatus
-var OtaStatus_IN_PROGRESS = &sOtaStatus_IN_PROGRESS
-var OtaStatus_CANCELED = &sOtaStatus_CANCELED
-var OtaStatus_COMPLETED = &sOtaStatus_COMPLETED
-var OtaStatus_DELETION_IN_PROGRESS = &sOtaStatus_DELETION_IN_PROGRESS
-var OtaStatus_SCHEDULED = &sOtaStatus_SCHEDULED
-
-var _OtaTargetQueryString = &s_OtaTargetQueryString
-
-var OtaTaskAbortConfig = &sOtaTaskAbortConfig
-var OtaTaskAbortConfig_AbortConfigCriteriaList = &sOtaTaskAbortConfig_AbortConfigCriteriaList
-
-var _OtaTaskArn = &s_OtaTaskArn
-
-var _OtaTaskConfigurationId = &s_OtaTaskConfigurationId
-
-var _OtaTaskConfigurationListDefinition = &s_OtaTaskConfigurationListDefinition
-var _OtaTaskConfigurationListDefinition_member = &s_OtaTaskConfigurationListDefinition_member
-
-var _OtaTaskConfigurationName = &s_OtaTaskConfigurationName
-
-var OtaTaskConfigurationSummary = &sOtaTaskConfigurationSummary
-var OtaTaskConfigurationSummary_TaskConfigurationId = &sOtaTaskConfigurationSummary_TaskConfigurationId
-var OtaTaskConfigurationSummary_Name = &sOtaTaskConfigurationSummary_Name
-var OtaTaskConfigurationSummary_CreatedAt = &sOtaTaskConfigurationSummary_CreatedAt
-
-var OtaTaskExecutionRetryConfig = &sOtaTaskExecutionRetryConfig
-var OtaTaskExecutionRetryConfig_RetryConfigCriteria = &sOtaTaskExecutionRetryConfig_RetryConfigCriteria
-
-var OtaTaskExecutionRolloutConfig = &sOtaTaskExecutionRolloutConfig
-var OtaTaskExecutionRolloutConfig_ExponentialRolloutRate = &sOtaTaskExecutionRolloutConfig_ExponentialRolloutRate
-var OtaTaskExecutionRolloutConfig_MaximumPerMinute = &sOtaTaskExecutionRolloutConfig_MaximumPerMinute
-
-var OtaTaskExecutionStatus = &sOtaTaskExecutionStatus
-var OtaTaskExecutionStatus_QUEUED = &sOtaTaskExecutionStatus_QUEUED
-var OtaTaskExecutionStatus_IN_PROGRESS = &sOtaTaskExecutionStatus_IN_PROGRESS
-var OtaTaskExecutionStatus_SUCCEEDED = &sOtaTaskExecutionStatus_SUCCEEDED
-var OtaTaskExecutionStatus_FAILED = &sOtaTaskExecutionStatus_FAILED
-var OtaTaskExecutionStatus_TIMED_OUT = &sOtaTaskExecutionStatus_TIMED_OUT
-var OtaTaskExecutionStatus_REJECTED = &sOtaTaskExecutionStatus_REJECTED
-var OtaTaskExecutionStatus_REMOVED = &sOtaTaskExecutionStatus_REMOVED
-var OtaTaskExecutionStatus_CANCELED = &sOtaTaskExecutionStatus_CANCELED
-
-var OtaTaskExecutionSummaries = &sOtaTaskExecutionSummaries
-var OtaTaskExecutionSummaries_TaskExecutionSummary = &sOtaTaskExecutionSummaries_TaskExecutionSummary
-var OtaTaskExecutionSummaries_ManagedThingId = &sOtaTaskExecutionSummaries_ManagedThingId
-
-var _OtaTaskExecutionSummariesListDefinition = &s_OtaTaskExecutionSummariesListDefinition
-var _OtaTaskExecutionSummariesListDefinition_member = &s_OtaTaskExecutionSummariesListDefinition_member
-
-var OtaTaskExecutionSummary = &sOtaTaskExecutionSummary
-var OtaTaskExecutionSummary_ExecutionNumber = &sOtaTaskExecutionSummary_ExecutionNumber
-var OtaTaskExecutionSummary_LastUpdatedAt = &sOtaTaskExecutionSummary_LastUpdatedAt
-var OtaTaskExecutionSummary_QueuedAt = &sOtaTaskExecutionSummary_QueuedAt
-var OtaTaskExecutionSummary_RetryAttempt = &sOtaTaskExecutionSummary_RetryAttempt
-var OtaTaskExecutionSummary_StartedAt = &sOtaTaskExecutionSummary_StartedAt
-var OtaTaskExecutionSummary_Status = &sOtaTaskExecutionSummary_Status
-
-var _OtaTaskId = &s_OtaTaskId
-
-var _OtaTaskListDefinition = &s_OtaTaskListDefinition
-var _OtaTaskListDefinition_member = &s_OtaTaskListDefinition_member
-
-var OtaTaskSchedulingConfig = &sOtaTaskSchedulingConfig
-var OtaTaskSchedulingConfig_EndBehavior = &sOtaTaskSchedulingConfig_EndBehavior
-var OtaTaskSchedulingConfig_EndTime = &sOtaTaskSchedulingConfig_EndTime
-var OtaTaskSchedulingConfig_MaintenanceWindows = &sOtaTaskSchedulingConfig_MaintenanceWindows
-var OtaTaskSchedulingConfig_StartTime = &sOtaTaskSchedulingConfig_StartTime
-
-var OtaTaskSummary = &sOtaTaskSummary
-var OtaTaskSummary_TaskId = &sOtaTaskSummary_TaskId
-var OtaTaskSummary_TaskArn = &sOtaTaskSummary_TaskArn
-var OtaTaskSummary_CreatedAt = &sOtaTaskSummary_CreatedAt
-var OtaTaskSummary_LastUpdatedAt = &sOtaTaskSummary_LastUpdatedAt
-var OtaTaskSummary_TaskConfigurationId = &sOtaTaskSummary_TaskConfigurationId
-var OtaTaskSummary_Status = &sOtaTaskSummary_Status
-
-var OtaTaskTimeoutConfig = &sOtaTaskTimeoutConfig
-var OtaTaskTimeoutConfig_InProgressTimeoutInMinutes = &sOtaTaskTimeoutConfig_InProgressTimeoutInMinutes
-
-var OtaType = &sOtaType
-var OtaType_ONE_TIME = &sOtaType_ONE_TIME
-var OtaType_CONTINUOUS = &sOtaType_CONTINUOUS
-
-var _Owner = &s_Owner
-
-var _ParentControllerId = &s_ParentControllerId
-
-var ProactiveRefreshTokenRenewal = &sProactiveRefreshTokenRenewal
-var ProactiveRefreshTokenRenewal_enabled = &sProactiveRefreshTokenRenewal_enabled
-var ProactiveRefreshTokenRenewal_DaysBeforeRenewal = &sProactiveRefreshTokenRenewal_DaysBeforeRenewal
-
-var _PropertyName = &s_PropertyName
-
-var ProtocolType = &sProtocolType
-var ProtocolType_ZWAVE = &sProtocolType_ZWAVE
-var ProtocolType_ZIGBEE = &sProtocolType_ZIGBEE
-var ProtocolType_CUSTOM = &sProtocolType_CUSTOM
-
-var _ProvisioningProfileArn = &s_ProvisioningProfileArn
-
-var _ProvisioningProfileId = &s_ProvisioningProfileId
-
-var _ProvisioningProfileListDefinition = &s_ProvisioningProfileListDefinition
-var _ProvisioningProfileListDefinition_member = &s_ProvisioningProfileListDefinition_member
-
-var _ProvisioningProfileName = &s_ProvisioningProfileName
-
-var ProvisioningProfileStatus = &sProvisioningProfileStatus
-var ProvisioningProfileStatus_CREATE_IN_PROGRESS = &sProvisioningProfileStatus_CREATE_IN_PROGRESS
-var ProvisioningProfileStatus_CREATE_FAILED = &sProvisioningProfileStatus_CREATE_FAILED
-var ProvisioningProfileStatus_CREATED = &sProvisioningProfileStatus_CREATED
-var ProvisioningProfileStatus_DELETE_IN_PROGRESS = &sProvisioningProfileStatus_DELETE_IN_PROGRESS
-var ProvisioningProfileStatus_DELETE_FAILED = &sProvisioningProfileStatus_DELETE_FAILED
-
-var ProvisioningProfileSummary = &sProvisioningProfileSummary
-var ProvisioningProfileSummary_Name = &sProvisioningProfileSummary_Name
-var ProvisioningProfileSummary_Id = &sProvisioningProfileSummary_Id
-var ProvisioningProfileSummary_Arn = &sProvisioningProfileSummary_Arn
-var ProvisioningProfileSummary_ProvisioningType = &sProvisioningProfileSummary_ProvisioningType
-var ProvisioningProfileSummary_Status = &sProvisioningProfileSummary_Status
-
-var ProvisioningStatus = &sProvisioningStatus
-var ProvisioningStatus_UNASSOCIATED = &sProvisioningStatus_UNASSOCIATED
-var ProvisioningStatus_PRE_ASSOCIATED = &sProvisioningStatus_PRE_ASSOCIATED
-var ProvisioningStatus_DISCOVERED = &sProvisioningStatus_DISCOVERED
-var ProvisioningStatus_ACTIVATED = &sProvisioningStatus_ACTIVATED
-var ProvisioningStatus_DELETION_FAILED = &sProvisioningStatus_DELETION_FAILED
-var ProvisioningStatus_DELETE_IN_PROGRESS = &sProvisioningStatus_DELETE_IN_PROGRESS
-var ProvisioningStatus_ISOLATED = &sProvisioningStatus_ISOLATED
-var ProvisioningStatus_DELETED = &sProvisioningStatus_DELETED
-
-var ProvisioningType = &sProvisioningType
-var ProvisioningType_FLEET_PROVISIONING = &sProvisioningType_FLEET_PROVISIONING
-var ProvisioningType_JITR = &sProvisioningType_JITR
-
-var PushConfig = &sPushConfig
-var PushConfig_AbortConfig = &sPushConfig_AbortConfig
-var PushConfig_RolloutConfig = &sPushConfig_RolloutConfig
-var PushConfig_TimeoutConfig = &sPushConfig_TimeoutConfig
-
-var _QueuedAt = &s_QueuedAt
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_ResourceId = &sResourceNotFoundException_ResourceId
-var ResourceNotFoundException_ResourceType = &sResourceNotFoundException_ResourceType
-
-var _RetryAttempt = &s_RetryAttempt
-
-var RetryConfigCriteria = &sRetryConfigCriteria
-var RetryConfigCriteria_FailureType = &sRetryConfigCriteria_FailureType
-var RetryConfigCriteria_MinNumberOfRetries = &sRetryConfigCriteria_MinNumberOfRetries
-
-var _RetryConfigCriteriaList = &s_RetryConfigCriteriaList
-var _RetryConfigCriteriaList_member = &s_RetryConfigCriteriaList_member
-
-var RetryCriteriaFailureType = &sRetryCriteriaFailureType
-var RetryCriteriaFailureType_FAILED = &sRetryCriteriaFailureType_FAILED
-var RetryCriteriaFailureType_TIMED_OUT = &sRetryCriteriaFailureType_TIMED_OUT
-var RetryCriteriaFailureType_ALL = &sRetryCriteriaFailureType_ALL
-
-var Role = &sRole
-var Role_CONTROLLER = &sRole_CONTROLLER
-var Role_DEVICE = &sRole_DEVICE
-
-var RolloutRateIncreaseCriteria = &sRolloutRateIncreaseCriteria
-var RolloutRateIncreaseCriteria_numberOfNotifiedThings = &sRolloutRateIncreaseCriteria_numberOfNotifiedThings
-var RolloutRateIncreaseCriteria_numberOfSucceededThings = &sRolloutRateIncreaseCriteria_numberOfSucceededThings
-
-var RuntimeLogConfigurations = &sRuntimeLogConfigurations
-var RuntimeLogConfigurations_LogLevel = &sRuntimeLogConfigurations_LogLevel
-var RuntimeLogConfigurations_LogFlushLevel = &sRuntimeLogConfigurations_LogFlushLevel
-var RuntimeLogConfigurations_LocalStoreLocation = &sRuntimeLogConfigurations_LocalStoreLocation
-var RuntimeLogConfigurations_LocalStoreFileRotationMaxFiles = &sRuntimeLogConfigurations_LocalStoreFileRotationMaxFiles
-var RuntimeLogConfigurations_LocalStoreFileRotationMaxBytes = &sRuntimeLogConfigurations_LocalStoreFileRotationMaxBytes
-var RuntimeLogConfigurations_UploadLog = &sRuntimeLogConfigurations_UploadLog
-var RuntimeLogConfigurations_UploadPeriodMinutes = &sRuntimeLogConfigurations_UploadPeriodMinutes
-var RuntimeLogConfigurations_DeleteLocalStoreAfterUpload = &sRuntimeLogConfigurations_DeleteLocalStoreAfterUpload
-
-var _S3Url = &s_S3Url
-
-var ScheduleMaintenanceWindow = &sScheduleMaintenanceWindow
-var ScheduleMaintenanceWindow_DurationInMinutes = &sScheduleMaintenanceWindow_DurationInMinutes
-var ScheduleMaintenanceWindow_StartTime = &sScheduleMaintenanceWindow_StartTime
-
-var _ScheduleMaintenanceWindowList = &s_ScheduleMaintenanceWindowList
-var _ScheduleMaintenanceWindowList_member = &s_ScheduleMaintenanceWindowList_member
-
-var _ScheduleStartTime = &s_ScheduleStartTime
-
-var SchedulingConfigEndBehavior = &sSchedulingConfigEndBehavior
-var SchedulingConfigEndBehavior_STOP_ROLLOUT = &sSchedulingConfigEndBehavior_STOP_ROLLOUT
-var SchedulingConfigEndBehavior_CANCEL = &sSchedulingConfigEndBehavior_CANCEL
-var SchedulingConfigEndBehavior_FORCE_CANCEL = &sSchedulingConfigEndBehavior_FORCE_CANCEL
-
-var _SchemaId = &s_SchemaId
-
-var _SchemaVersionDescription = &s_SchemaVersionDescription
-
-var _SchemaVersionedId = &s_SchemaVersionedId
-
-var SchemaVersionFormat = &sSchemaVersionFormat
-var SchemaVersionFormat_AWS = &sSchemaVersionFormat_AWS
-var SchemaVersionFormat_ZCL = &sSchemaVersionFormat_ZCL
-var SchemaVersionFormat_CONNECTOR = &sSchemaVersionFormat_CONNECTOR
-
-var _SchemaVersionList = &s_SchemaVersionList
-var _SchemaVersionList_member = &s_SchemaVersionList_member
-
-var SchemaVersionListItem = &sSchemaVersionListItem
-var SchemaVersionListItem_SchemaId = &sSchemaVersionListItem_SchemaId
-var SchemaVersionListItem_Type = &sSchemaVersionListItem_Type
-var SchemaVersionListItem_Description = &sSchemaVersionListItem_Description
-var SchemaVersionListItem_Namespace = &sSchemaVersionListItem_Namespace
-var SchemaVersionListItem_SemanticVersion = &sSchemaVersionListItem_SemanticVersion
-var SchemaVersionListItem_Visibility = &sSchemaVersionListItem_Visibility
-
-var _SchemaVersionNamespaceName = &s_SchemaVersionNamespaceName
-
-var _SchemaVersionSchema = &s_SchemaVersionSchema
-
-var SchemaVersionType = &sSchemaVersionType
-var SchemaVersionType_CAPABILITY = &sSchemaVersionType_CAPABILITY
-var SchemaVersionType_DEFINITION = &sSchemaVersionType_DEFINITION
-
-var _SchemaVersionVersion = &s_SchemaVersionVersion
-
-var SchemaVersionVisibility = &sSchemaVersionVisibility
-var SchemaVersionVisibility_PUBLIC = &sSchemaVersionVisibility_PUBLIC
-var SchemaVersionVisibility_PRIVATE = &sSchemaVersionVisibility_PRIVATE
-
-var SecretsManager = &sSecretsManager
-var SecretsManager_arn = &sSecretsManager_arn
-var SecretsManager_versionId = &sSecretsManager_versionId
-
-var _SecretsManagerArn = &s_SecretsManagerArn
-
-var _SecretsManagerVersionId = &s_SecretsManagerVersionId
-
-var _SerialNumber = &s_SerialNumber
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_Message = &sServiceUnavailableException_Message
-
-var _SetupAt = &s_SetupAt
-
-var _SmartHomeResourceId = &s_SmartHomeResourceId
-
-var _SmartHomeResourceType = &s_SmartHomeResourceType
-
-var _SpecVersion = &s_SpecVersion
-
-var _StartedAt = &s_StartedAt
-
-var _StartTime = &s_StartTime
-
-var _StateCapabilities = &s_StateCapabilities
-var _StateCapabilities_member = &s_StateCapabilities_member
-
-var StateCapability = &sStateCapability
-var StateCapability_id = &sStateCapability_id
-var StateCapability_name = &sStateCapability_name
-var StateCapability_version = &sStateCapability_version
-var StateCapability_properties = &sStateCapability_properties
-
-var StateEndpoint = &sStateEndpoint
-var StateEndpoint_endpointId = &sStateEndpoint_endpointId
-var StateEndpoint_capabilities = &sStateEndpoint_capabilities
-
-var _StateEndpoints = &s_StateEndpoints
-var _StateEndpoints_member = &s_StateEndpoints_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagsMap = &s_TagsMap
-var _TagsMap_key = &s_TagsMap_key
-var _TagsMap_value = &s_TagsMap_value
-
-var _TagValue = &s_TagValue
-
-var _Target = &s_Target
-var _Target_member = &s_Target_member
-
-var TaskProcessingDetails = &sTaskProcessingDetails
-var TaskProcessingDetails_NumberOfCanceledThings = &sTaskProcessingDetails_NumberOfCanceledThings
-var TaskProcessingDetails_NumberOfFailedThings = &sTaskProcessingDetails_NumberOfFailedThings
-var TaskProcessingDetails_NumberOfInProgressThings = &sTaskProcessingDetails_NumberOfInProgressThings
-var TaskProcessingDetails_numberOfQueuedThings = &sTaskProcessingDetails_numberOfQueuedThings
-var TaskProcessingDetails_numberOfRejectedThings = &sTaskProcessingDetails_numberOfRejectedThings
-var TaskProcessingDetails_numberOfRemovedThings = &sTaskProcessingDetails_numberOfRemovedThings
-var TaskProcessingDetails_numberOfSucceededThings = &sTaskProcessingDetails_numberOfSucceededThings
-var TaskProcessingDetails_numberOfTimedOutThings = &sTaskProcessingDetails_numberOfTimedOutThings
-var TaskProcessingDetails_processingTargets = &sTaskProcessingDetails_processingTargets
-
-var _ThirdPartyUserId = &s_ThirdPartyUserId
-
-var _ThresholdPercentage = &s_ThresholdPercentage
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var _TimeoutInMinutes = &s_TimeoutInMinutes
-
-var TokenEndpointAuthenticationScheme = &sTokenEndpointAuthenticationScheme
-var TokenEndpointAuthenticationScheme_HTTP_BASIC = &sTokenEndpointAuthenticationScheme_HTTP_BASIC
-var TokenEndpointAuthenticationScheme_REQUEST_BODY_CREDENTIALS = &sTokenEndpointAuthenticationScheme_REQUEST_BODY_CREDENTIALS
-
-var _TokenUrl = &s_TokenUrl
-
-var _TraceId = &s_TraceId
-
-var UnauthorizedException = &sUnauthorizedException
-var UnauthorizedException_Message = &sUnauthorizedException_Message
-
-var _UniversalProductCode = &s_UniversalProductCode
-
-var _UpdatedAt = &s_UpdatedAt
-
-var _UploadLog = &s_UploadLog
-
-var _UploadPeriodMinutes = &s_UploadPeriodMinutes
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var _ValidationSchema = &s_ValidationSchema
-
-var WiFiSimpleSetupConfiguration = &sWiFiSimpleSetupConfiguration
-var WiFiSimpleSetupConfiguration_EnableAsProvisioner = &sWiFiSimpleSetupConfiguration_EnableAsProvisioner
-var WiFiSimpleSetupConfiguration_EnableAsProvisionee = &sWiFiSimpleSetupConfiguration_EnableAsProvisionee
-var WiFiSimpleSetupConfiguration_TimeoutInMinutes = &sWiFiSimpleSetupConfiguration_TimeoutInMinutes
-
-var CreateAccountAssociationRequest = &sCreateAccountAssociationRequest
-var CreateAccountAssociationRequest_ClientToken = &sCreateAccountAssociationRequest_ClientToken
-var CreateAccountAssociationRequest_ConnectorDestinationId = &sCreateAccountAssociationRequest_ConnectorDestinationId
-var CreateAccountAssociationRequest_Name = &sCreateAccountAssociationRequest_Name
-var CreateAccountAssociationRequest_Description = &sCreateAccountAssociationRequest_Description
-var CreateAccountAssociationRequest_Tags = &sCreateAccountAssociationRequest_Tags
-var CreateAccountAssociationRequest_GeneralAuthorization = &sCreateAccountAssociationRequest_GeneralAuthorization
-
-var CreateAccountAssociationResponse = &sCreateAccountAssociationResponse
-var CreateAccountAssociationResponse_OAuthAuthorizationUrl = &sCreateAccountAssociationResponse_OAuthAuthorizationUrl
-var CreateAccountAssociationResponse_AccountAssociationId = &sCreateAccountAssociationResponse_AccountAssociationId
-var CreateAccountAssociationResponse_AssociationState = &sCreateAccountAssociationResponse_AssociationState
-var CreateAccountAssociationResponse_Arn = &sCreateAccountAssociationResponse_Arn
-
-var CreateCloudConnectorRequest = &sCreateCloudConnectorRequest
-var CreateCloudConnectorRequest_Name = &sCreateCloudConnectorRequest_Name
-var CreateCloudConnectorRequest_EndpointConfig = &sCreateCloudConnectorRequest_EndpointConfig
-var CreateCloudConnectorRequest_Description = &sCreateCloudConnectorRequest_Description
-var CreateCloudConnectorRequest_EndpointType = &sCreateCloudConnectorRequest_EndpointType
-var CreateCloudConnectorRequest_ClientToken = &sCreateCloudConnectorRequest_ClientToken
-
-var CreateCloudConnectorResponse = &sCreateCloudConnectorResponse
-var CreateCloudConnectorResponse_Id = &sCreateCloudConnectorResponse_Id
-
-var CreateConnectorDestinationRequest = &sCreateConnectorDestinationRequest
-var CreateConnectorDestinationRequest_Name = &sCreateConnectorDestinationRequest_Name
-var CreateConnectorDestinationRequest_Description = &sCreateConnectorDestinationRequest_Description
-var CreateConnectorDestinationRequest_CloudConnectorId = &sCreateConnectorDestinationRequest_CloudConnectorId
-var CreateConnectorDestinationRequest_AuthType = &sCreateConnectorDestinationRequest_AuthType
-var CreateConnectorDestinationRequest_AuthConfig = &sCreateConnectorDestinationRequest_AuthConfig
-var CreateConnectorDestinationRequest_SecretsManager = &sCreateConnectorDestinationRequest_SecretsManager
-var CreateConnectorDestinationRequest_ClientToken = &sCreateConnectorDestinationRequest_ClientToken
-
-var CreateConnectorDestinationResponse = &sCreateConnectorDestinationResponse
-var CreateConnectorDestinationResponse_Id = &sCreateConnectorDestinationResponse_Id
-
-var CreateCredentialLockerRequest = &sCreateCredentialLockerRequest
-var CreateCredentialLockerRequest_Name = &sCreateCredentialLockerRequest_Name
-var CreateCredentialLockerRequest_ClientToken = &sCreateCredentialLockerRequest_ClientToken
-var CreateCredentialLockerRequest_Tags = &sCreateCredentialLockerRequest_Tags
-
-var CreateCredentialLockerResponse = &sCreateCredentialLockerResponse
-var CreateCredentialLockerResponse_Id = &sCreateCredentialLockerResponse_Id
-var CreateCredentialLockerResponse_Arn = &sCreateCredentialLockerResponse_Arn
-var CreateCredentialLockerResponse_CreatedAt = &sCreateCredentialLockerResponse_CreatedAt
-
-var CreateDestinationRequest = &sCreateDestinationRequest
-var CreateDestinationRequest_DeliveryDestinationArn = &sCreateDestinationRequest_DeliveryDestinationArn
-var CreateDestinationRequest_DeliveryDestinationType = &sCreateDestinationRequest_DeliveryDestinationType
-var CreateDestinationRequest_Name = &sCreateDestinationRequest_Name
-var CreateDestinationRequest_RoleArn = &sCreateDestinationRequest_RoleArn
-var CreateDestinationRequest_ClientToken = &sCreateDestinationRequest_ClientToken
-var CreateDestinationRequest_Description = &sCreateDestinationRequest_Description
-var CreateDestinationRequest_Tags = &sCreateDestinationRequest_Tags
-
-var CreateDestinationResponse = &sCreateDestinationResponse
-var CreateDestinationResponse_Name = &sCreateDestinationResponse_Name
-
-var CreateEventLogConfigurationRequest = &sCreateEventLogConfigurationRequest
-var CreateEventLogConfigurationRequest_ResourceType = &sCreateEventLogConfigurationRequest_ResourceType
-var CreateEventLogConfigurationRequest_ResourceId = &sCreateEventLogConfigurationRequest_ResourceId
-var CreateEventLogConfigurationRequest_EventLogLevel = &sCreateEventLogConfigurationRequest_EventLogLevel
-var CreateEventLogConfigurationRequest_ClientToken = &sCreateEventLogConfigurationRequest_ClientToken
-
-var CreateEventLogConfigurationResponse = &sCreateEventLogConfigurationResponse
-var CreateEventLogConfigurationResponse_Id = &sCreateEventLogConfigurationResponse_Id
-
-var CreateManagedThingRequest = &sCreateManagedThingRequest
-var CreateManagedThingRequest_Role = &sCreateManagedThingRequest_Role
-var CreateManagedThingRequest_Owner = &sCreateManagedThingRequest_Owner
-var CreateManagedThingRequest_CredentialLockerId = &sCreateManagedThingRequest_CredentialLockerId
-var CreateManagedThingRequest_AuthenticationMaterial = &sCreateManagedThingRequest_AuthenticationMaterial
-var CreateManagedThingRequest_AuthenticationMaterialType = &sCreateManagedThingRequest_AuthenticationMaterialType
-var CreateManagedThingRequest_WiFiSimpleSetupConfiguration = &sCreateManagedThingRequest_WiFiSimpleSetupConfiguration
-var CreateManagedThingRequest_SerialNumber = &sCreateManagedThingRequest_SerialNumber
-var CreateManagedThingRequest_Brand = &sCreateManagedThingRequest_Brand
-var CreateManagedThingRequest_Model = &sCreateManagedThingRequest_Model
-var CreateManagedThingRequest_Name = &sCreateManagedThingRequest_Name
-var CreateManagedThingRequest_CapabilityReport = &sCreateManagedThingRequest_CapabilityReport
-var CreateManagedThingRequest_CapabilitySchemas = &sCreateManagedThingRequest_CapabilitySchemas
-var CreateManagedThingRequest_Capabilities = &sCreateManagedThingRequest_Capabilities
-var CreateManagedThingRequest_ClientToken = &sCreateManagedThingRequest_ClientToken
-var CreateManagedThingRequest_Classification = &sCreateManagedThingRequest_Classification
-var CreateManagedThingRequest_Tags = &sCreateManagedThingRequest_Tags
-var CreateManagedThingRequest_MetaData = &sCreateManagedThingRequest_MetaData
-
-var CreateManagedThingResponse = &sCreateManagedThingResponse
-var CreateManagedThingResponse_Id = &sCreateManagedThingResponse_Id
-var CreateManagedThingResponse_Arn = &sCreateManagedThingResponse_Arn
-var CreateManagedThingResponse_CreatedAt = &sCreateManagedThingResponse_CreatedAt
-
-var CreateNotificationConfigurationRequest = &sCreateNotificationConfigurationRequest
-var CreateNotificationConfigurationRequest_EventType = &sCreateNotificationConfigurationRequest_EventType
-var CreateNotificationConfigurationRequest_DestinationName = &sCreateNotificationConfigurationRequest_DestinationName
-var CreateNotificationConfigurationRequest_ClientToken = &sCreateNotificationConfigurationRequest_ClientToken
-var CreateNotificationConfigurationRequest_Tags = &sCreateNotificationConfigurationRequest_Tags
-
-var CreateNotificationConfigurationResponse = &sCreateNotificationConfigurationResponse
-var CreateNotificationConfigurationResponse_EventType = &sCreateNotificationConfigurationResponse_EventType
-
-var CreateOtaTaskConfigurationRequest = &sCreateOtaTaskConfigurationRequest
-var CreateOtaTaskConfigurationRequest_Description = &sCreateOtaTaskConfigurationRequest_Description
-var CreateOtaTaskConfigurationRequest_Name = &sCreateOtaTaskConfigurationRequest_Name
-var CreateOtaTaskConfigurationRequest_PushConfig = &sCreateOtaTaskConfigurationRequest_PushConfig
-var CreateOtaTaskConfigurationRequest_ClientToken = &sCreateOtaTaskConfigurationRequest_ClientToken
-
-var CreateOtaTaskConfigurationResponse = &sCreateOtaTaskConfigurationResponse
-var CreateOtaTaskConfigurationResponse_TaskConfigurationId = &sCreateOtaTaskConfigurationResponse_TaskConfigurationId
-
-var CreateOtaTaskRequest = &sCreateOtaTaskRequest
-var CreateOtaTaskRequest_Description = &sCreateOtaTaskRequest_Description
-var CreateOtaTaskRequest_S3Url = &sCreateOtaTaskRequest_S3Url
-var CreateOtaTaskRequest_Protocol = &sCreateOtaTaskRequest_Protocol
-var CreateOtaTaskRequest_Target = &sCreateOtaTaskRequest_Target
-var CreateOtaTaskRequest_TaskConfigurationId = &sCreateOtaTaskRequest_TaskConfigurationId
-var CreateOtaTaskRequest_OtaMechanism = &sCreateOtaTaskRequest_OtaMechanism
-var CreateOtaTaskRequest_OtaType = &sCreateOtaTaskRequest_OtaType
-var CreateOtaTaskRequest_OtaTargetQueryString = &sCreateOtaTaskRequest_OtaTargetQueryString
-var CreateOtaTaskRequest_ClientToken = &sCreateOtaTaskRequest_ClientToken
-var CreateOtaTaskRequest_OtaSchedulingConfig = &sCreateOtaTaskRequest_OtaSchedulingConfig
-var CreateOtaTaskRequest_OtaTaskExecutionRetryConfig = &sCreateOtaTaskRequest_OtaTaskExecutionRetryConfig
-var CreateOtaTaskRequest_Tags = &sCreateOtaTaskRequest_Tags
-
-var CreateOtaTaskResponse = &sCreateOtaTaskResponse
-var CreateOtaTaskResponse_TaskId = &sCreateOtaTaskResponse_TaskId
-var CreateOtaTaskResponse_TaskArn = &sCreateOtaTaskResponse_TaskArn
-var CreateOtaTaskResponse_Description = &sCreateOtaTaskResponse_Description
-
-var CreateProvisioningProfileRequest = &sCreateProvisioningProfileRequest
-var CreateProvisioningProfileRequest_ProvisioningType = &sCreateProvisioningProfileRequest_ProvisioningType
-var CreateProvisioningProfileRequest_CaCertificate = &sCreateProvisioningProfileRequest_CaCertificate
-var CreateProvisioningProfileRequest_ClaimCertificate = &sCreateProvisioningProfileRequest_ClaimCertificate
-var CreateProvisioningProfileRequest_Name = &sCreateProvisioningProfileRequest_Name
-var CreateProvisioningProfileRequest_ClientToken = &sCreateProvisioningProfileRequest_ClientToken
-var CreateProvisioningProfileRequest_Tags = &sCreateProvisioningProfileRequest_Tags
-
-var CreateProvisioningProfileResponse = &sCreateProvisioningProfileResponse
-var CreateProvisioningProfileResponse_Arn = &sCreateProvisioningProfileResponse_Arn
-var CreateProvisioningProfileResponse_Name = &sCreateProvisioningProfileResponse_Name
-var CreateProvisioningProfileResponse_ProvisioningType = &sCreateProvisioningProfileResponse_ProvisioningType
-var CreateProvisioningProfileResponse_Id = &sCreateProvisioningProfileResponse_Id
-var CreateProvisioningProfileResponse_Status = &sCreateProvisioningProfileResponse_Status
-var CreateProvisioningProfileResponse_ClaimCertificate = &sCreateProvisioningProfileResponse_ClaimCertificate
-var CreateProvisioningProfileResponse_ClaimCertificatePrivateKey = &sCreateProvisioningProfileResponse_ClaimCertificatePrivateKey
-
-var DeleteAccountAssociationRequest = &sDeleteAccountAssociationRequest
-var DeleteAccountAssociationRequest_AccountAssociationId = &sDeleteAccountAssociationRequest_AccountAssociationId
-
-var DeleteCloudConnectorRequest = &sDeleteCloudConnectorRequest
-var DeleteCloudConnectorRequest_Identifier = &sDeleteCloudConnectorRequest_Identifier
-
-var DeleteConnectorDestinationRequest = &sDeleteConnectorDestinationRequest
-var DeleteConnectorDestinationRequest_Identifier = &sDeleteConnectorDestinationRequest_Identifier
-
-var DeleteCredentialLockerRequest = &sDeleteCredentialLockerRequest
-var DeleteCredentialLockerRequest_Identifier = &sDeleteCredentialLockerRequest_Identifier
-
-var DeleteDestinationRequest = &sDeleteDestinationRequest
-var DeleteDestinationRequest_Name = &sDeleteDestinationRequest_Name
-
-var DeleteEventLogConfigurationRequest = &sDeleteEventLogConfigurationRequest
-var DeleteEventLogConfigurationRequest_Id = &sDeleteEventLogConfigurationRequest_Id
-
-var DeleteManagedThingRequest = &sDeleteManagedThingRequest
-var DeleteManagedThingRequest_Identifier = &sDeleteManagedThingRequest_Identifier
-var DeleteManagedThingRequest_Force = &sDeleteManagedThingRequest_Force
-
-var DeleteNotificationConfigurationRequest = &sDeleteNotificationConfigurationRequest
-var DeleteNotificationConfigurationRequest_EventType = &sDeleteNotificationConfigurationRequest_EventType
-
-var DeleteOtaTaskConfigurationRequest = &sDeleteOtaTaskConfigurationRequest
-var DeleteOtaTaskConfigurationRequest_Identifier = &sDeleteOtaTaskConfigurationRequest_Identifier
-
-var DeleteOtaTaskRequest = &sDeleteOtaTaskRequest
-var DeleteOtaTaskRequest_Identifier = &sDeleteOtaTaskRequest_Identifier
-
-var DeleteProvisioningProfileRequest = &sDeleteProvisioningProfileRequest
-var DeleteProvisioningProfileRequest_Identifier = &sDeleteProvisioningProfileRequest_Identifier
-
-var DeregisterAccountAssociationRequest = &sDeregisterAccountAssociationRequest
-var DeregisterAccountAssociationRequest_ManagedThingId = &sDeregisterAccountAssociationRequest_ManagedThingId
-var DeregisterAccountAssociationRequest_AccountAssociationId = &sDeregisterAccountAssociationRequest_AccountAssociationId
-
-var GetAccountAssociationRequest = &sGetAccountAssociationRequest
-var GetAccountAssociationRequest_AccountAssociationId = &sGetAccountAssociationRequest_AccountAssociationId
-
-var GetAccountAssociationResponse = &sGetAccountAssociationResponse
-var GetAccountAssociationResponse_AccountAssociationId = &sGetAccountAssociationResponse_AccountAssociationId
-var GetAccountAssociationResponse_AssociationState = &sGetAccountAssociationResponse_AssociationState
-var GetAccountAssociationResponse_ErrorMessage = &sGetAccountAssociationResponse_ErrorMessage
-var GetAccountAssociationResponse_ConnectorDestinationId = &sGetAccountAssociationResponse_ConnectorDestinationId
-var GetAccountAssociationResponse_Name = &sGetAccountAssociationResponse_Name
-var GetAccountAssociationResponse_Description = &sGetAccountAssociationResponse_Description
-var GetAccountAssociationResponse_Arn = &sGetAccountAssociationResponse_Arn
-var GetAccountAssociationResponse_OAuthAuthorizationUrl = &sGetAccountAssociationResponse_OAuthAuthorizationUrl
-var GetAccountAssociationResponse_Tags = &sGetAccountAssociationResponse_Tags
-var GetAccountAssociationResponse_GeneralAuthorization = &sGetAccountAssociationResponse_GeneralAuthorization
-
-var GetCloudConnectorRequest = &sGetCloudConnectorRequest
-var GetCloudConnectorRequest_Identifier = &sGetCloudConnectorRequest_Identifier
-
-var GetCloudConnectorResponse = &sGetCloudConnectorResponse
-var GetCloudConnectorResponse_Name = &sGetCloudConnectorResponse_Name
-var GetCloudConnectorResponse_EndpointConfig = &sGetCloudConnectorResponse_EndpointConfig
-var GetCloudConnectorResponse_Description = &sGetCloudConnectorResponse_Description
-var GetCloudConnectorResponse_EndpointType = &sGetCloudConnectorResponse_EndpointType
-var GetCloudConnectorResponse_Id = &sGetCloudConnectorResponse_Id
-var GetCloudConnectorResponse_Type = &sGetCloudConnectorResponse_Type
-
-var GetConnectorDestinationRequest = &sGetConnectorDestinationRequest
-var GetConnectorDestinationRequest_Identifier = &sGetConnectorDestinationRequest_Identifier
-
-var GetConnectorDestinationResponse = &sGetConnectorDestinationResponse
-var GetConnectorDestinationResponse_Name = &sGetConnectorDestinationResponse_Name
-var GetConnectorDestinationResponse_Description = &sGetConnectorDestinationResponse_Description
-var GetConnectorDestinationResponse_CloudConnectorId = &sGetConnectorDestinationResponse_CloudConnectorId
-var GetConnectorDestinationResponse_Id = &sGetConnectorDestinationResponse_Id
-var GetConnectorDestinationResponse_AuthType = &sGetConnectorDestinationResponse_AuthType
-var GetConnectorDestinationResponse_AuthConfig = &sGetConnectorDestinationResponse_AuthConfig
-var GetConnectorDestinationResponse_SecretsManager = &sGetConnectorDestinationResponse_SecretsManager
-var GetConnectorDestinationResponse_OAuthCompleteRedirectUrl = &sGetConnectorDestinationResponse_OAuthCompleteRedirectUrl
-
-var GetCredentialLockerRequest = &sGetCredentialLockerRequest
-var GetCredentialLockerRequest_Identifier = &sGetCredentialLockerRequest_Identifier
-
-var GetCredentialLockerResponse = &sGetCredentialLockerResponse
-var GetCredentialLockerResponse_Id = &sGetCredentialLockerResponse_Id
-var GetCredentialLockerResponse_Arn = &sGetCredentialLockerResponse_Arn
-var GetCredentialLockerResponse_Name = &sGetCredentialLockerResponse_Name
-var GetCredentialLockerResponse_CreatedAt = &sGetCredentialLockerResponse_CreatedAt
-var GetCredentialLockerResponse_Tags = &sGetCredentialLockerResponse_Tags
-
-var GetCustomEndpointRequest = &sGetCustomEndpointRequest
-
-var GetCustomEndpointResponse = &sGetCustomEndpointResponse
-var GetCustomEndpointResponse_EndpointAddress = &sGetCustomEndpointResponse_EndpointAddress
-
-var GetDefaultEncryptionConfigurationRequest = &sGetDefaultEncryptionConfigurationRequest
-
-var GetDefaultEncryptionConfigurationResponse = &sGetDefaultEncryptionConfigurationResponse
-var GetDefaultEncryptionConfigurationResponse_configurationStatus = &sGetDefaultEncryptionConfigurationResponse_configurationStatus
-var GetDefaultEncryptionConfigurationResponse_encryptionType = &sGetDefaultEncryptionConfigurationResponse_encryptionType
-var GetDefaultEncryptionConfigurationResponse_kmsKeyArn = &sGetDefaultEncryptionConfigurationResponse_kmsKeyArn
-
-var GetDestinationRequest = &sGetDestinationRequest
-var GetDestinationRequest_Name = &sGetDestinationRequest_Name
-
-var GetDestinationResponse = &sGetDestinationResponse
-var GetDestinationResponse_Description = &sGetDestinationResponse_Description
-var GetDestinationResponse_DeliveryDestinationArn = &sGetDestinationResponse_DeliveryDestinationArn
-var GetDestinationResponse_DeliveryDestinationType = &sGetDestinationResponse_DeliveryDestinationType
-var GetDestinationResponse_Name = &sGetDestinationResponse_Name
-var GetDestinationResponse_RoleArn = &sGetDestinationResponse_RoleArn
-var GetDestinationResponse_CreatedAt = &sGetDestinationResponse_CreatedAt
-var GetDestinationResponse_UpdatedAt = &sGetDestinationResponse_UpdatedAt
-var GetDestinationResponse_Tags = &sGetDestinationResponse_Tags
-
-var GetDeviceDiscoveryRequest = &sGetDeviceDiscoveryRequest
-var GetDeviceDiscoveryRequest_Identifier = &sGetDeviceDiscoveryRequest_Identifier
-
-var GetDeviceDiscoveryResponse = &sGetDeviceDiscoveryResponse
-var GetDeviceDiscoveryResponse_Id = &sGetDeviceDiscoveryResponse_Id
-var GetDeviceDiscoveryResponse_Arn = &sGetDeviceDiscoveryResponse_Arn
-var GetDeviceDiscoveryResponse_DiscoveryType = &sGetDeviceDiscoveryResponse_DiscoveryType
-var GetDeviceDiscoveryResponse_Status = &sGetDeviceDiscoveryResponse_Status
-var GetDeviceDiscoveryResponse_StartedAt = &sGetDeviceDiscoveryResponse_StartedAt
-var GetDeviceDiscoveryResponse_ControllerId = &sGetDeviceDiscoveryResponse_ControllerId
-var GetDeviceDiscoveryResponse_ConnectorAssociationId = &sGetDeviceDiscoveryResponse_ConnectorAssociationId
-var GetDeviceDiscoveryResponse_AccountAssociationId = &sGetDeviceDiscoveryResponse_AccountAssociationId
-var GetDeviceDiscoveryResponse_FinishedAt = &sGetDeviceDiscoveryResponse_FinishedAt
-var GetDeviceDiscoveryResponse_Tags = &sGetDeviceDiscoveryResponse_Tags
-
-var GetEventLogConfigurationRequest = &sGetEventLogConfigurationRequest
-var GetEventLogConfigurationRequest_Id = &sGetEventLogConfigurationRequest_Id
-
-var GetEventLogConfigurationResponse = &sGetEventLogConfigurationResponse
-var GetEventLogConfigurationResponse_Id = &sGetEventLogConfigurationResponse_Id
-var GetEventLogConfigurationResponse_ResourceType = &sGetEventLogConfigurationResponse_ResourceType
-var GetEventLogConfigurationResponse_ResourceId = &sGetEventLogConfigurationResponse_ResourceId
-var GetEventLogConfigurationResponse_EventLogLevel = &sGetEventLogConfigurationResponse_EventLogLevel
-
-var GetHubConfigurationRequest = &sGetHubConfigurationRequest
-
-var GetHubConfigurationResponse = &sGetHubConfigurationResponse
-var GetHubConfigurationResponse_HubTokenTimerExpirySettingInSeconds = &sGetHubConfigurationResponse_HubTokenTimerExpirySettingInSeconds
-var GetHubConfigurationResponse_UpdatedAt = &sGetHubConfigurationResponse_UpdatedAt
-
-var GetManagedThingCapabilitiesRequest = &sGetManagedThingCapabilitiesRequest
-var GetManagedThingCapabilitiesRequest_Identifier = &sGetManagedThingCapabilitiesRequest_Identifier
-
-var GetManagedThingCapabilitiesResponse = &sGetManagedThingCapabilitiesResponse
-var GetManagedThingCapabilitiesResponse_ManagedThingId = &sGetManagedThingCapabilitiesResponse_ManagedThingId
-var GetManagedThingCapabilitiesResponse_Capabilities = &sGetManagedThingCapabilitiesResponse_Capabilities
-var GetManagedThingCapabilitiesResponse_CapabilityReport = &sGetManagedThingCapabilitiesResponse_CapabilityReport
-
-var GetManagedThingCertificateRequest = &sGetManagedThingCertificateRequest
-var GetManagedThingCertificateRequest_Identifier = &sGetManagedThingCertificateRequest_Identifier
-
-var GetManagedThingCertificateResponse = &sGetManagedThingCertificateResponse
-var GetManagedThingCertificateResponse_ManagedThingId = &sGetManagedThingCertificateResponse_ManagedThingId
-var GetManagedThingCertificateResponse_CertificatePem = &sGetManagedThingCertificateResponse_CertificatePem
-
-var GetManagedThingConnectivityDataRequest = &sGetManagedThingConnectivityDataRequest
-var GetManagedThingConnectivityDataRequest_Identifier = &sGetManagedThingConnectivityDataRequest_Identifier
-
-var GetManagedThingConnectivityDataResponse = &sGetManagedThingConnectivityDataResponse
-var GetManagedThingConnectivityDataResponse_ManagedThingId = &sGetManagedThingConnectivityDataResponse_ManagedThingId
-var GetManagedThingConnectivityDataResponse_Connected = &sGetManagedThingConnectivityDataResponse_Connected
-var GetManagedThingConnectivityDataResponse_Timestamp = &sGetManagedThingConnectivityDataResponse_Timestamp
-var GetManagedThingConnectivityDataResponse_DisconnectReason = &sGetManagedThingConnectivityDataResponse_DisconnectReason
-
-var GetManagedThingRequest = &sGetManagedThingRequest
-var GetManagedThingRequest_Identifier = &sGetManagedThingRequest_Identifier
-
-var GetManagedThingMetaDataRequest = &sGetManagedThingMetaDataRequest
-var GetManagedThingMetaDataRequest_Identifier = &sGetManagedThingMetaDataRequest_Identifier
-
-var GetManagedThingMetaDataResponse = &sGetManagedThingMetaDataResponse
-var GetManagedThingMetaDataResponse_ManagedThingId = &sGetManagedThingMetaDataResponse_ManagedThingId
-var GetManagedThingMetaDataResponse_MetaData = &sGetManagedThingMetaDataResponse_MetaData
-
-var GetManagedThingResponse = &sGetManagedThingResponse
-var GetManagedThingResponse_Id = &sGetManagedThingResponse_Id
-var GetManagedThingResponse_Arn = &sGetManagedThingResponse_Arn
-var GetManagedThingResponse_Owner = &sGetManagedThingResponse_Owner
-var GetManagedThingResponse_CredentialLockerId = &sGetManagedThingResponse_CredentialLockerId
-var GetManagedThingResponse_AdvertisedProductId = &sGetManagedThingResponse_AdvertisedProductId
-var GetManagedThingResponse_Role = &sGetManagedThingResponse_Role
-var GetManagedThingResponse_ProvisioningStatus = &sGetManagedThingResponse_ProvisioningStatus
-var GetManagedThingResponse_Name = &sGetManagedThingResponse_Name
-var GetManagedThingResponse_Model = &sGetManagedThingResponse_Model
-var GetManagedThingResponse_Brand = &sGetManagedThingResponse_Brand
-var GetManagedThingResponse_SerialNumber = &sGetManagedThingResponse_SerialNumber
-var GetManagedThingResponse_UniversalProductCode = &sGetManagedThingResponse_UniversalProductCode
-var GetManagedThingResponse_InternationalArticleNumber = &sGetManagedThingResponse_InternationalArticleNumber
-var GetManagedThingResponse_ConnectorPolicyId = &sGetManagedThingResponse_ConnectorPolicyId
-var GetManagedThingResponse_ConnectorDestinationId = &sGetManagedThingResponse_ConnectorDestinationId
-var GetManagedThingResponse_ConnectorDeviceId = &sGetManagedThingResponse_ConnectorDeviceId
-var GetManagedThingResponse_DeviceSpecificKey = &sGetManagedThingResponse_DeviceSpecificKey
-var GetManagedThingResponse_MacAddress = &sGetManagedThingResponse_MacAddress
-var GetManagedThingResponse_ParentControllerId = &sGetManagedThingResponse_ParentControllerId
-var GetManagedThingResponse_Classification = &sGetManagedThingResponse_Classification
-var GetManagedThingResponse_CreatedAt = &sGetManagedThingResponse_CreatedAt
-var GetManagedThingResponse_UpdatedAt = &sGetManagedThingResponse_UpdatedAt
-var GetManagedThingResponse_ActivatedAt = &sGetManagedThingResponse_ActivatedAt
-var GetManagedThingResponse_HubNetworkMode = &sGetManagedThingResponse_HubNetworkMode
-var GetManagedThingResponse_MetaData = &sGetManagedThingResponse_MetaData
-var GetManagedThingResponse_Tags = &sGetManagedThingResponse_Tags
-var GetManagedThingResponse_WiFiSimpleSetupConfiguration = &sGetManagedThingResponse_WiFiSimpleSetupConfiguration
-
-var GetManagedThingStateRequest = &sGetManagedThingStateRequest
-var GetManagedThingStateRequest_ManagedThingId = &sGetManagedThingStateRequest_ManagedThingId
-
-var GetManagedThingStateResponse = &sGetManagedThingStateResponse
-var GetManagedThingStateResponse_Endpoints = &sGetManagedThingStateResponse_Endpoints
-
-var GetNotificationConfigurationRequest = &sGetNotificationConfigurationRequest
-var GetNotificationConfigurationRequest_EventType = &sGetNotificationConfigurationRequest_EventType
-
-var GetNotificationConfigurationResponse = &sGetNotificationConfigurationResponse
-var GetNotificationConfigurationResponse_EventType = &sGetNotificationConfigurationResponse_EventType
-var GetNotificationConfigurationResponse_DestinationName = &sGetNotificationConfigurationResponse_DestinationName
-var GetNotificationConfigurationResponse_CreatedAt = &sGetNotificationConfigurationResponse_CreatedAt
-var GetNotificationConfigurationResponse_UpdatedAt = &sGetNotificationConfigurationResponse_UpdatedAt
-var GetNotificationConfigurationResponse_Tags = &sGetNotificationConfigurationResponse_Tags
-
-var GetOtaTaskConfigurationRequest = &sGetOtaTaskConfigurationRequest
-var GetOtaTaskConfigurationRequest_Identifier = &sGetOtaTaskConfigurationRequest_Identifier
-
-var GetOtaTaskConfigurationResponse = &sGetOtaTaskConfigurationResponse
-var GetOtaTaskConfigurationResponse_TaskConfigurationId = &sGetOtaTaskConfigurationResponse_TaskConfigurationId
-var GetOtaTaskConfigurationResponse_Name = &sGetOtaTaskConfigurationResponse_Name
-var GetOtaTaskConfigurationResponse_PushConfig = &sGetOtaTaskConfigurationResponse_PushConfig
-var GetOtaTaskConfigurationResponse_Description = &sGetOtaTaskConfigurationResponse_Description
-var GetOtaTaskConfigurationResponse_CreatedAt = &sGetOtaTaskConfigurationResponse_CreatedAt
-
-var GetOtaTaskRequest = &sGetOtaTaskRequest
-var GetOtaTaskRequest_Identifier = &sGetOtaTaskRequest_Identifier
-
-var GetOtaTaskResponse = &sGetOtaTaskResponse
-var GetOtaTaskResponse_TaskId = &sGetOtaTaskResponse_TaskId
-var GetOtaTaskResponse_TaskArn = &sGetOtaTaskResponse_TaskArn
-var GetOtaTaskResponse_Description = &sGetOtaTaskResponse_Description
-var GetOtaTaskResponse_S3Url = &sGetOtaTaskResponse_S3Url
-var GetOtaTaskResponse_Protocol = &sGetOtaTaskResponse_Protocol
-var GetOtaTaskResponse_OtaType = &sGetOtaTaskResponse_OtaType
-var GetOtaTaskResponse_OtaTargetQueryString = &sGetOtaTaskResponse_OtaTargetQueryString
-var GetOtaTaskResponse_OtaMechanism = &sGetOtaTaskResponse_OtaMechanism
-var GetOtaTaskResponse_Target = &sGetOtaTaskResponse_Target
-var GetOtaTaskResponse_CreatedAt = &sGetOtaTaskResponse_CreatedAt
-var GetOtaTaskResponse_LastUpdatedAt = &sGetOtaTaskResponse_LastUpdatedAt
-var GetOtaTaskResponse_TaskConfigurationId = &sGetOtaTaskResponse_TaskConfigurationId
-var GetOtaTaskResponse_TaskProcessingDetails = &sGetOtaTaskResponse_TaskProcessingDetails
-var GetOtaTaskResponse_OtaSchedulingConfig = &sGetOtaTaskResponse_OtaSchedulingConfig
-var GetOtaTaskResponse_OtaTaskExecutionRetryConfig = &sGetOtaTaskResponse_OtaTaskExecutionRetryConfig
-var GetOtaTaskResponse_Status = &sGetOtaTaskResponse_Status
-var GetOtaTaskResponse_Tags = &sGetOtaTaskResponse_Tags
-
-var GetProvisioningProfileRequest = &sGetProvisioningProfileRequest
-var GetProvisioningProfileRequest_Identifier = &sGetProvisioningProfileRequest_Identifier
-
-var GetProvisioningProfileResponse = &sGetProvisioningProfileResponse
-var GetProvisioningProfileResponse_Arn = &sGetProvisioningProfileResponse_Arn
-var GetProvisioningProfileResponse_Name = &sGetProvisioningProfileResponse_Name
-var GetProvisioningProfileResponse_ProvisioningType = &sGetProvisioningProfileResponse_ProvisioningType
-var GetProvisioningProfileResponse_Id = &sGetProvisioningProfileResponse_Id
-var GetProvisioningProfileResponse_Status = &sGetProvisioningProfileResponse_Status
-var GetProvisioningProfileResponse_ClaimCertificate = &sGetProvisioningProfileResponse_ClaimCertificate
-var GetProvisioningProfileResponse_Tags = &sGetProvisioningProfileResponse_Tags
-
-var GetRuntimeLogConfigurationRequest = &sGetRuntimeLogConfigurationRequest
-var GetRuntimeLogConfigurationRequest_ManagedThingId = &sGetRuntimeLogConfigurationRequest_ManagedThingId
-
-var GetRuntimeLogConfigurationResponse = &sGetRuntimeLogConfigurationResponse
-var GetRuntimeLogConfigurationResponse_ManagedThingId = &sGetRuntimeLogConfigurationResponse_ManagedThingId
-var GetRuntimeLogConfigurationResponse_RuntimeLogConfigurations = &sGetRuntimeLogConfigurationResponse_RuntimeLogConfigurations
-
-var GetSchemaVersionRequest = &sGetSchemaVersionRequest
-var GetSchemaVersionRequest_Type = &sGetSchemaVersionRequest_Type
-var GetSchemaVersionRequest_SchemaVersionedId = &sGetSchemaVersionRequest_SchemaVersionedId
-var GetSchemaVersionRequest_Format = &sGetSchemaVersionRequest_Format
-
-var GetSchemaVersionResponse = &sGetSchemaVersionResponse
-var GetSchemaVersionResponse_SchemaId = &sGetSchemaVersionResponse_SchemaId
-var GetSchemaVersionResponse_Type = &sGetSchemaVersionResponse_Type
-var GetSchemaVersionResponse_Description = &sGetSchemaVersionResponse_Description
-var GetSchemaVersionResponse_Namespace = &sGetSchemaVersionResponse_Namespace
-var GetSchemaVersionResponse_SemanticVersion = &sGetSchemaVersionResponse_SemanticVersion
-var GetSchemaVersionResponse_Visibility = &sGetSchemaVersionResponse_Visibility
-var GetSchemaVersionResponse_Schema = &sGetSchemaVersionResponse_Schema
-
-var ListAccountAssociationsRequest = &sListAccountAssociationsRequest
-var ListAccountAssociationsRequest_ConnectorDestinationId = &sListAccountAssociationsRequest_ConnectorDestinationId
-var ListAccountAssociationsRequest_MaxResults = &sListAccountAssociationsRequest_MaxResults
-var ListAccountAssociationsRequest_NextToken = &sListAccountAssociationsRequest_NextToken
-
-var ListAccountAssociationsResponse = &sListAccountAssociationsResponse
-var ListAccountAssociationsResponse_Items = &sListAccountAssociationsResponse_Items
-var ListAccountAssociationsResponse_NextToken = &sListAccountAssociationsResponse_NextToken
-
-var ListCloudConnectorsRequest = &sListCloudConnectorsRequest
-var ListCloudConnectorsRequest_Type = &sListCloudConnectorsRequest_Type
-var ListCloudConnectorsRequest_LambdaArn = &sListCloudConnectorsRequest_LambdaArn
-var ListCloudConnectorsRequest_MaxResults = &sListCloudConnectorsRequest_MaxResults
-var ListCloudConnectorsRequest_NextToken = &sListCloudConnectorsRequest_NextToken
-
-var ListCloudConnectorsResponse = &sListCloudConnectorsResponse
-var ListCloudConnectorsResponse_Items = &sListCloudConnectorsResponse_Items
-var ListCloudConnectorsResponse_NextToken = &sListCloudConnectorsResponse_NextToken
-
-var ListConnectorDestinationsRequest = &sListConnectorDestinationsRequest
-var ListConnectorDestinationsRequest_CloudConnectorId = &sListConnectorDestinationsRequest_CloudConnectorId
-var ListConnectorDestinationsRequest_NextToken = &sListConnectorDestinationsRequest_NextToken
-var ListConnectorDestinationsRequest_MaxResults = &sListConnectorDestinationsRequest_MaxResults
-
-var ListConnectorDestinationsResponse = &sListConnectorDestinationsResponse
-var ListConnectorDestinationsResponse_ConnectorDestinationList = &sListConnectorDestinationsResponse_ConnectorDestinationList
-var ListConnectorDestinationsResponse_NextToken = &sListConnectorDestinationsResponse_NextToken
-
-var ListCredentialLockersRequest = &sListCredentialLockersRequest
-var ListCredentialLockersRequest_NextToken = &sListCredentialLockersRequest_NextToken
-var ListCredentialLockersRequest_MaxResults = &sListCredentialLockersRequest_MaxResults
-
-var ListCredentialLockersResponse = &sListCredentialLockersResponse
-var ListCredentialLockersResponse_Items = &sListCredentialLockersResponse_Items
-var ListCredentialLockersResponse_NextToken = &sListCredentialLockersResponse_NextToken
-
-var ListDestinationsRequest = &sListDestinationsRequest
-var ListDestinationsRequest_NextToken = &sListDestinationsRequest_NextToken
-var ListDestinationsRequest_MaxResults = &sListDestinationsRequest_MaxResults
-
-var ListDestinationsResponse = &sListDestinationsResponse
-var ListDestinationsResponse_DestinationList = &sListDestinationsResponse_DestinationList
-var ListDestinationsResponse_NextToken = &sListDestinationsResponse_NextToken
-
-var ListDeviceDiscoveriesRequest = &sListDeviceDiscoveriesRequest
-var ListDeviceDiscoveriesRequest_NextToken = &sListDeviceDiscoveriesRequest_NextToken
-var ListDeviceDiscoveriesRequest_MaxResults = &sListDeviceDiscoveriesRequest_MaxResults
-var ListDeviceDiscoveriesRequest_TypeFilter = &sListDeviceDiscoveriesRequest_TypeFilter
-var ListDeviceDiscoveriesRequest_StatusFilter = &sListDeviceDiscoveriesRequest_StatusFilter
-
-var ListDeviceDiscoveriesResponse = &sListDeviceDiscoveriesResponse
-var ListDeviceDiscoveriesResponse_Items = &sListDeviceDiscoveriesResponse_Items
-var ListDeviceDiscoveriesResponse_NextToken = &sListDeviceDiscoveriesResponse_NextToken
-
-var ListDiscoveredDevicesRequest = &sListDiscoveredDevicesRequest
-var ListDiscoveredDevicesRequest_Identifier = &sListDiscoveredDevicesRequest_Identifier
-var ListDiscoveredDevicesRequest_NextToken = &sListDiscoveredDevicesRequest_NextToken
-var ListDiscoveredDevicesRequest_MaxResults = &sListDiscoveredDevicesRequest_MaxResults
-
-var ListDiscoveredDevicesResponse = &sListDiscoveredDevicesResponse
-var ListDiscoveredDevicesResponse_Items = &sListDiscoveredDevicesResponse_Items
-var ListDiscoveredDevicesResponse_NextToken = &sListDiscoveredDevicesResponse_NextToken
-
-var ListEventLogConfigurationsRequest = &sListEventLogConfigurationsRequest
-var ListEventLogConfigurationsRequest_NextToken = &sListEventLogConfigurationsRequest_NextToken
-var ListEventLogConfigurationsRequest_MaxResults = &sListEventLogConfigurationsRequest_MaxResults
-
-var ListEventLogConfigurationsResponse = &sListEventLogConfigurationsResponse
-var ListEventLogConfigurationsResponse_EventLogConfigurationList = &sListEventLogConfigurationsResponse_EventLogConfigurationList
-var ListEventLogConfigurationsResponse_NextToken = &sListEventLogConfigurationsResponse_NextToken
-
-var ListManagedThingAccountAssociationsRequest = &sListManagedThingAccountAssociationsRequest
-var ListManagedThingAccountAssociationsRequest_ManagedThingId = &sListManagedThingAccountAssociationsRequest_ManagedThingId
-var ListManagedThingAccountAssociationsRequest_AccountAssociationId = &sListManagedThingAccountAssociationsRequest_AccountAssociationId
-var ListManagedThingAccountAssociationsRequest_MaxResults = &sListManagedThingAccountAssociationsRequest_MaxResults
-var ListManagedThingAccountAssociationsRequest_NextToken = &sListManagedThingAccountAssociationsRequest_NextToken
-
-var ListManagedThingAccountAssociationsResponse = &sListManagedThingAccountAssociationsResponse
-var ListManagedThingAccountAssociationsResponse_Items = &sListManagedThingAccountAssociationsResponse_Items
-var ListManagedThingAccountAssociationsResponse_NextToken = &sListManagedThingAccountAssociationsResponse_NextToken
-
-var ListManagedThingSchemasRequest = &sListManagedThingSchemasRequest
-var ListManagedThingSchemasRequest_Identifier = &sListManagedThingSchemasRequest_Identifier
-var ListManagedThingSchemasRequest_EndpointIdFilter = &sListManagedThingSchemasRequest_EndpointIdFilter
-var ListManagedThingSchemasRequest_CapabilityIdFilter = &sListManagedThingSchemasRequest_CapabilityIdFilter
-var ListManagedThingSchemasRequest_NextToken = &sListManagedThingSchemasRequest_NextToken
-var ListManagedThingSchemasRequest_MaxResults = &sListManagedThingSchemasRequest_MaxResults
-
-var ListManagedThingSchemasResponse = &sListManagedThingSchemasResponse
-var ListManagedThingSchemasResponse_Items = &sListManagedThingSchemasResponse_Items
-var ListManagedThingSchemasResponse_NextToken = &sListManagedThingSchemasResponse_NextToken
-
-var ListManagedThingsRequest = &sListManagedThingsRequest
-var ListManagedThingsRequest_OwnerFilter = &sListManagedThingsRequest_OwnerFilter
-var ListManagedThingsRequest_CredentialLockerFilter = &sListManagedThingsRequest_CredentialLockerFilter
-var ListManagedThingsRequest_RoleFilter = &sListManagedThingsRequest_RoleFilter
-var ListManagedThingsRequest_ParentControllerIdentifierFilter = &sListManagedThingsRequest_ParentControllerIdentifierFilter
-var ListManagedThingsRequest_ConnectorPolicyIdFilter = &sListManagedThingsRequest_ConnectorPolicyIdFilter
-var ListManagedThingsRequest_ConnectorDestinationIdFilter = &sListManagedThingsRequest_ConnectorDestinationIdFilter
-var ListManagedThingsRequest_ConnectorDeviceIdFilter = &sListManagedThingsRequest_ConnectorDeviceIdFilter
-var ListManagedThingsRequest_SerialNumberFilter = &sListManagedThingsRequest_SerialNumberFilter
-var ListManagedThingsRequest_ProvisioningStatusFilter = &sListManagedThingsRequest_ProvisioningStatusFilter
-var ListManagedThingsRequest_NextToken = &sListManagedThingsRequest_NextToken
-var ListManagedThingsRequest_MaxResults = &sListManagedThingsRequest_MaxResults
-
-var ListManagedThingsResponse = &sListManagedThingsResponse
-var ListManagedThingsResponse_Items = &sListManagedThingsResponse_Items
-var ListManagedThingsResponse_NextToken = &sListManagedThingsResponse_NextToken
-
-var ListNotificationConfigurationsRequest = &sListNotificationConfigurationsRequest
-var ListNotificationConfigurationsRequest_MaxResults = &sListNotificationConfigurationsRequest_MaxResults
-var ListNotificationConfigurationsRequest_NextToken = &sListNotificationConfigurationsRequest_NextToken
-
-var ListNotificationConfigurationsResponse = &sListNotificationConfigurationsResponse
-var ListNotificationConfigurationsResponse_NotificationConfigurationList = &sListNotificationConfigurationsResponse_NotificationConfigurationList
-var ListNotificationConfigurationsResponse_NextToken = &sListNotificationConfigurationsResponse_NextToken
-
-var ListOtaTaskConfigurationsRequest = &sListOtaTaskConfigurationsRequest
-var ListOtaTaskConfigurationsRequest_NextToken = &sListOtaTaskConfigurationsRequest_NextToken
-var ListOtaTaskConfigurationsRequest_MaxResults = &sListOtaTaskConfigurationsRequest_MaxResults
-
-var ListOtaTaskConfigurationsResponse = &sListOtaTaskConfigurationsResponse
-var ListOtaTaskConfigurationsResponse_Items = &sListOtaTaskConfigurationsResponse_Items
-var ListOtaTaskConfigurationsResponse_NextToken = &sListOtaTaskConfigurationsResponse_NextToken
-
-var ListOtaTaskExecutionsRequest = &sListOtaTaskExecutionsRequest
-var ListOtaTaskExecutionsRequest_Identifier = &sListOtaTaskExecutionsRequest_Identifier
-var ListOtaTaskExecutionsRequest_NextToken = &sListOtaTaskExecutionsRequest_NextToken
-var ListOtaTaskExecutionsRequest_MaxResults = &sListOtaTaskExecutionsRequest_MaxResults
-
-var ListOtaTaskExecutionsResponse = &sListOtaTaskExecutionsResponse
-var ListOtaTaskExecutionsResponse_ExecutionSummaries = &sListOtaTaskExecutionsResponse_ExecutionSummaries
-var ListOtaTaskExecutionsResponse_NextToken = &sListOtaTaskExecutionsResponse_NextToken
-
-var ListOtaTasksRequest = &sListOtaTasksRequest
-var ListOtaTasksRequest_NextToken = &sListOtaTasksRequest_NextToken
-var ListOtaTasksRequest_MaxResults = &sListOtaTasksRequest_MaxResults
-
-var ListOtaTasksResponse = &sListOtaTasksResponse
-var ListOtaTasksResponse_Tasks = &sListOtaTasksResponse_Tasks
-var ListOtaTasksResponse_NextToken = &sListOtaTasksResponse_NextToken
-
-var ListProvisioningProfilesRequest = &sListProvisioningProfilesRequest
-var ListProvisioningProfilesRequest_NextToken = &sListProvisioningProfilesRequest_NextToken
-var ListProvisioningProfilesRequest_MaxResults = &sListProvisioningProfilesRequest_MaxResults
-
-var ListProvisioningProfilesResponse = &sListProvisioningProfilesResponse
-var ListProvisioningProfilesResponse_Items = &sListProvisioningProfilesResponse_Items
-var ListProvisioningProfilesResponse_NextToken = &sListProvisioningProfilesResponse_NextToken
-
-var ListSchemaVersionsRequest = &sListSchemaVersionsRequest
-var ListSchemaVersionsRequest_Type = &sListSchemaVersionsRequest_Type
-var ListSchemaVersionsRequest_MaxResults = &sListSchemaVersionsRequest_MaxResults
-var ListSchemaVersionsRequest_NextToken = &sListSchemaVersionsRequest_NextToken
-var ListSchemaVersionsRequest_SchemaId = &sListSchemaVersionsRequest_SchemaId
-var ListSchemaVersionsRequest_Namespace = &sListSchemaVersionsRequest_Namespace
-var ListSchemaVersionsRequest_Visibility = &sListSchemaVersionsRequest_Visibility
-var ListSchemaVersionsRequest_SemanticVersion = &sListSchemaVersionsRequest_SemanticVersion
-
-var ListSchemaVersionsResponse = &sListSchemaVersionsResponse
-var ListSchemaVersionsResponse_Items = &sListSchemaVersionsResponse_Items
-var ListSchemaVersionsResponse_NextToken = &sListSchemaVersionsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var PutDefaultEncryptionConfigurationRequest = &sPutDefaultEncryptionConfigurationRequest
-var PutDefaultEncryptionConfigurationRequest_encryptionType = &sPutDefaultEncryptionConfigurationRequest_encryptionType
-var PutDefaultEncryptionConfigurationRequest_kmsKeyArn = &sPutDefaultEncryptionConfigurationRequest_kmsKeyArn
-
-var PutDefaultEncryptionConfigurationResponse = &sPutDefaultEncryptionConfigurationResponse
-var PutDefaultEncryptionConfigurationResponse_configurationStatus = &sPutDefaultEncryptionConfigurationResponse_configurationStatus
-var PutDefaultEncryptionConfigurationResponse_encryptionType = &sPutDefaultEncryptionConfigurationResponse_encryptionType
-var PutDefaultEncryptionConfigurationResponse_kmsKeyArn = &sPutDefaultEncryptionConfigurationResponse_kmsKeyArn
-
-var PutHubConfigurationRequest = &sPutHubConfigurationRequest
-var PutHubConfigurationRequest_HubTokenTimerExpirySettingInSeconds = &sPutHubConfigurationRequest_HubTokenTimerExpirySettingInSeconds
-
-var PutHubConfigurationResponse = &sPutHubConfigurationResponse
-var PutHubConfigurationResponse_HubTokenTimerExpirySettingInSeconds = &sPutHubConfigurationResponse_HubTokenTimerExpirySettingInSeconds
-
-var PutRuntimeLogConfigurationRequest = &sPutRuntimeLogConfigurationRequest
-var PutRuntimeLogConfigurationRequest_ManagedThingId = &sPutRuntimeLogConfigurationRequest_ManagedThingId
-var PutRuntimeLogConfigurationRequest_RuntimeLogConfigurations = &sPutRuntimeLogConfigurationRequest_RuntimeLogConfigurations
-
-var RegisterAccountAssociationRequest = &sRegisterAccountAssociationRequest
-var RegisterAccountAssociationRequest_ManagedThingId = &sRegisterAccountAssociationRequest_ManagedThingId
-var RegisterAccountAssociationRequest_AccountAssociationId = &sRegisterAccountAssociationRequest_AccountAssociationId
-var RegisterAccountAssociationRequest_DeviceDiscoveryId = &sRegisterAccountAssociationRequest_DeviceDiscoveryId
-
-var RegisterAccountAssociationResponse = &sRegisterAccountAssociationResponse
-var RegisterAccountAssociationResponse_AccountAssociationId = &sRegisterAccountAssociationResponse_AccountAssociationId
-var RegisterAccountAssociationResponse_DeviceDiscoveryId = &sRegisterAccountAssociationResponse_DeviceDiscoveryId
-var RegisterAccountAssociationResponse_ManagedThingId = &sRegisterAccountAssociationResponse_ManagedThingId
-
-var RegisterCustomEndpointRequest = &sRegisterCustomEndpointRequest
-
-var RegisterCustomEndpointResponse = &sRegisterCustomEndpointResponse
-var RegisterCustomEndpointResponse_EndpointAddress = &sRegisterCustomEndpointResponse_EndpointAddress
-
-var ResetRuntimeLogConfigurationRequest = &sResetRuntimeLogConfigurationRequest
-var ResetRuntimeLogConfigurationRequest_ManagedThingId = &sResetRuntimeLogConfigurationRequest_ManagedThingId
-
-var SendConnectorEventRequest = &sSendConnectorEventRequest
-var SendConnectorEventRequest_ConnectorId = &sSendConnectorEventRequest_ConnectorId
-var SendConnectorEventRequest_UserId = &sSendConnectorEventRequest_UserId
-var SendConnectorEventRequest_Operation = &sSendConnectorEventRequest_Operation
-var SendConnectorEventRequest_OperationVersion = &sSendConnectorEventRequest_OperationVersion
-var SendConnectorEventRequest_StatusCode = &sSendConnectorEventRequest_StatusCode
-var SendConnectorEventRequest_Message = &sSendConnectorEventRequest_Message
-var SendConnectorEventRequest_DeviceDiscoveryId = &sSendConnectorEventRequest_DeviceDiscoveryId
-var SendConnectorEventRequest_ConnectorDeviceId = &sSendConnectorEventRequest_ConnectorDeviceId
-var SendConnectorEventRequest_TraceId = &sSendConnectorEventRequest_TraceId
-var SendConnectorEventRequest_Devices = &sSendConnectorEventRequest_Devices
-var SendConnectorEventRequest_MatterEndpoint = &sSendConnectorEventRequest_MatterEndpoint
-
-var SendConnectorEventResponse = &sSendConnectorEventResponse
-var SendConnectorEventResponse_ConnectorId = &sSendConnectorEventResponse_ConnectorId
-
-var SendManagedThingCommandRequest = &sSendManagedThingCommandRequest
-var SendManagedThingCommandRequest_ManagedThingId = &sSendManagedThingCommandRequest_ManagedThingId
-var SendManagedThingCommandRequest_Endpoints = &sSendManagedThingCommandRequest_Endpoints
-var SendManagedThingCommandRequest_ConnectorAssociationId = &sSendManagedThingCommandRequest_ConnectorAssociationId
-var SendManagedThingCommandRequest_AccountAssociationId = &sSendManagedThingCommandRequest_AccountAssociationId
-
-var SendManagedThingCommandResponse = &sSendManagedThingCommandResponse
-var SendManagedThingCommandResponse_TraceId = &sSendManagedThingCommandResponse_TraceId
-
-var StartAccountAssociationRefreshRequest = &sStartAccountAssociationRefreshRequest
-var StartAccountAssociationRefreshRequest_AccountAssociationId = &sStartAccountAssociationRefreshRequest_AccountAssociationId
-
-var StartAccountAssociationRefreshResponse = &sStartAccountAssociationRefreshResponse
-var StartAccountAssociationRefreshResponse_OAuthAuthorizationUrl = &sStartAccountAssociationRefreshResponse_OAuthAuthorizationUrl
-
-var StartDeviceDiscoveryRequest = &sStartDeviceDiscoveryRequest
-var StartDeviceDiscoveryRequest_DiscoveryType = &sStartDeviceDiscoveryRequest_DiscoveryType
-var StartDeviceDiscoveryRequest_CustomProtocolDetail = &sStartDeviceDiscoveryRequest_CustomProtocolDetail
-var StartDeviceDiscoveryRequest_ControllerIdentifier = &sStartDeviceDiscoveryRequest_ControllerIdentifier
-var StartDeviceDiscoveryRequest_ConnectorAssociationIdentifier = &sStartDeviceDiscoveryRequest_ConnectorAssociationIdentifier
-var StartDeviceDiscoveryRequest_AccountAssociationId = &sStartDeviceDiscoveryRequest_AccountAssociationId
-var StartDeviceDiscoveryRequest_AuthenticationMaterial = &sStartDeviceDiscoveryRequest_AuthenticationMaterial
-var StartDeviceDiscoveryRequest_AuthenticationMaterialType = &sStartDeviceDiscoveryRequest_AuthenticationMaterialType
-var StartDeviceDiscoveryRequest_ClientToken = &sStartDeviceDiscoveryRequest_ClientToken
-var StartDeviceDiscoveryRequest_Tags = &sStartDeviceDiscoveryRequest_Tags
-var StartDeviceDiscoveryRequest_ConnectorDeviceIdList = &sStartDeviceDiscoveryRequest_ConnectorDeviceIdList
-var StartDeviceDiscoveryRequest_Protocol = &sStartDeviceDiscoveryRequest_Protocol
-var StartDeviceDiscoveryRequest_EndDeviceIdentifier = &sStartDeviceDiscoveryRequest_EndDeviceIdentifier
-
-var StartDeviceDiscoveryResponse = &sStartDeviceDiscoveryResponse
-var StartDeviceDiscoveryResponse_Id = &sStartDeviceDiscoveryResponse_Id
-var StartDeviceDiscoveryResponse_StartedAt = &sStartDeviceDiscoveryResponse_StartedAt
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateAccountAssociationRequest = &sUpdateAccountAssociationRequest
-var UpdateAccountAssociationRequest_AccountAssociationId = &sUpdateAccountAssociationRequest_AccountAssociationId
-var UpdateAccountAssociationRequest_Name = &sUpdateAccountAssociationRequest_Name
-var UpdateAccountAssociationRequest_Description = &sUpdateAccountAssociationRequest_Description
-
-var UpdateCloudConnectorRequest = &sUpdateCloudConnectorRequest
-var UpdateCloudConnectorRequest_Identifier = &sUpdateCloudConnectorRequest_Identifier
-var UpdateCloudConnectorRequest_Name = &sUpdateCloudConnectorRequest_Name
-var UpdateCloudConnectorRequest_Description = &sUpdateCloudConnectorRequest_Description
-
-var UpdateConnectorDestinationRequest = &sUpdateConnectorDestinationRequest
-var UpdateConnectorDestinationRequest_Identifier = &sUpdateConnectorDestinationRequest_Identifier
-var UpdateConnectorDestinationRequest_Description = &sUpdateConnectorDestinationRequest_Description
-var UpdateConnectorDestinationRequest_Name = &sUpdateConnectorDestinationRequest_Name
-var UpdateConnectorDestinationRequest_AuthType = &sUpdateConnectorDestinationRequest_AuthType
-var UpdateConnectorDestinationRequest_AuthConfig = &sUpdateConnectorDestinationRequest_AuthConfig
-var UpdateConnectorDestinationRequest_SecretsManager = &sUpdateConnectorDestinationRequest_SecretsManager
-
-var UpdateDestinationRequest = &sUpdateDestinationRequest
-var UpdateDestinationRequest_Name = &sUpdateDestinationRequest_Name
-var UpdateDestinationRequest_DeliveryDestinationArn = &sUpdateDestinationRequest_DeliveryDestinationArn
-var UpdateDestinationRequest_DeliveryDestinationType = &sUpdateDestinationRequest_DeliveryDestinationType
-var UpdateDestinationRequest_RoleArn = &sUpdateDestinationRequest_RoleArn
-var UpdateDestinationRequest_Description = &sUpdateDestinationRequest_Description
-
-var UpdateEventLogConfigurationRequest = &sUpdateEventLogConfigurationRequest
-var UpdateEventLogConfigurationRequest_Id = &sUpdateEventLogConfigurationRequest_Id
-var UpdateEventLogConfigurationRequest_EventLogLevel = &sUpdateEventLogConfigurationRequest_EventLogLevel
-
-var UpdateManagedThingRequest = &sUpdateManagedThingRequest
-var UpdateManagedThingRequest_Identifier = &sUpdateManagedThingRequest_Identifier
-var UpdateManagedThingRequest_Owner = &sUpdateManagedThingRequest_Owner
-var UpdateManagedThingRequest_CredentialLockerId = &sUpdateManagedThingRequest_CredentialLockerId
-var UpdateManagedThingRequest_SerialNumber = &sUpdateManagedThingRequest_SerialNumber
-var UpdateManagedThingRequest_WiFiSimpleSetupConfiguration = &sUpdateManagedThingRequest_WiFiSimpleSetupConfiguration
-var UpdateManagedThingRequest_Brand = &sUpdateManagedThingRequest_Brand
-var UpdateManagedThingRequest_Model = &sUpdateManagedThingRequest_Model
-var UpdateManagedThingRequest_Name = &sUpdateManagedThingRequest_Name
-var UpdateManagedThingRequest_CapabilityReport = &sUpdateManagedThingRequest_CapabilityReport
-var UpdateManagedThingRequest_CapabilitySchemas = &sUpdateManagedThingRequest_CapabilitySchemas
-var UpdateManagedThingRequest_Capabilities = &sUpdateManagedThingRequest_Capabilities
-var UpdateManagedThingRequest_Classification = &sUpdateManagedThingRequest_Classification
-var UpdateManagedThingRequest_HubNetworkMode = &sUpdateManagedThingRequest_HubNetworkMode
-var UpdateManagedThingRequest_MetaData = &sUpdateManagedThingRequest_MetaData
-
-var UpdateNotificationConfigurationRequest = &sUpdateNotificationConfigurationRequest
-var UpdateNotificationConfigurationRequest_EventType = &sUpdateNotificationConfigurationRequest_EventType
-var UpdateNotificationConfigurationRequest_DestinationName = &sUpdateNotificationConfigurationRequest_DestinationName
-
-var UpdateOtaTaskRequest = &sUpdateOtaTaskRequest
-var UpdateOtaTaskRequest_Identifier = &sUpdateOtaTaskRequest_Identifier
-var UpdateOtaTaskRequest_Description = &sUpdateOtaTaskRequest_Description
-var UpdateOtaTaskRequest_TaskConfigurationId = &sUpdateOtaTaskRequest_TaskConfigurationId
-
-var IotManagedIntegrations = &smithy.ServiceSchema{Schema: &s_IotManagedIntegrations, Version: "2025-03-03"}
+var sth8Z = s(&ith8Z, nil, &t1, kO, &eth8Z)
+var soRGm = s(&ioRGm, nil, &t2, kO, &eoRGm)
+var srt2p = s(&irt2p, nil, &t3, kO, &ert2p)
+var sfPRN = s(&ifPRN, nil, &t4, kO, &efPRN)
+var s5kdU = s(&i5kdU, nil, &t5, kO, &e5kdU)
+var sZkhZ = s(&iZkhZ, nil, &t6, kO, &eZkhZ)
+var s8g4o = s(&i8g4o, nil, &t7, kO, &e8g4o)
+var s3oRz = s(&i3oRz, nil, &t8, kO, &e3oRz)
+var sjHH3 = s(&ijHH3, nil, &t9, kO, &ejHH3)
+var sSXLt = s(&iSXLt, nil, &t10, kO, &eSXLt)
+var sDc5x = s(&iDc5x, nil, &t11, kO, &eDc5x)
+var saEcv = s(&iaEcv, nil, &t12, kO, &eaEcv)
+var srflS = s(&irflS, nil, &t13, kO, &erflS)
+var sDyiU = s(&iDyiU, nil, &t14, kO, &eDyiU)
+var sGKnZ = s(&iGKnZ, nil, &t15, kO, &eGKnZ)
+var sB3qM = s(&iB3qM, nil, &t16, kO, &eB3qM)
+var sbIgx = s(&ibIgx, nil, &t17, kO, &ebIgx)
+var sa4cU = s(&ia4cU, nil, &t18, kO, &ea4cU)
+var slx7L = s(&ilx7L, nil, &t19, kO, &elx7L)
+var sM3EP = s(&iM3EP, nil, &t20, kO, &eM3EP)
+var s7bcs = s(&i7bcs, nil, &t21, kO, &e7bcs)
+var sgi9f = s(&igi9f, nil, &t22, kO, &egi9f)
+var slm6a = s(&ilm6a, nil, &t23, kO, &elm6a)
+var svNdR = s(&ivNdR, nil, &t24, kO, &evNdR)
+var sjYup = s(&ijYup, nil, &t25, kO, &ejYup)
+var sgQ9b = s(&igQ9b, nil, &t26, kO, &egQ9b)
+var szf4j = s(&izf4j, nil, &t27, kO, &ezf4j)
+var sUIGi = s(&iUIGi, nil, &t28, kO, &eUIGi)
+var sJNpQ = s(&iJNpQ, nil, &t29, kO, &eJNpQ)
+var sBqKd = s(&iBqKd, nil, &t30, kO, &eBqKd)
+var s2ng6 = s(&i2ng6, nil, &t31, kO, &e2ng6)
+var sO1i0 = s(&iO1i0, nil, &t32, kO, &eO1i0)
+var se7G9 = s(&ie7G9, nil, &t33, kO, &ee7G9)
+var stsSW = s(&itsSW, nil, &t34, kO, &etsSW)
+var s5qFQ = s(&i5qFQ, nil, &t35, kO, &e5qFQ)
+var sOrLB = s(&iOrLB, nil, &t36, kO, &eOrLB)
+var s8lAf = s(&i8lAf, nil, &t37, kO, &e8lAf)
+var sIkKz = s(&iIkKz, nil, &t38, kO, &eIkKz)
+var sCtwd = s(&iCtwd, nil, &t39, kO, &eCtwd)
+var sSH97 = s(&iSH97, nil, &t40, kO, &eSH97)
+var sgzJr = s(&igzJr, nil, &t41, kO, &egzJr)
+var spRI6 = s(&ipRI6, nil, &t42, kO, &epRI6)
+var sak60 = s(&iak60, nil, &t43, kO, &eak60)
+var s9wTZ = s(&i9wTZ, nil, &t44, kO, &e9wTZ)
+var sgUeX = s(&igUeX, nil, &t45, kO, &egUeX)
+var s2XFE = s(&i2XFE, nil, &t46, kO, &e2XFE)
+var s6BH0 = s(&i6BH0, nil, &t47, kO, &e6BH0)
+var sD9xg = s(&iD9xg, nil, &t48, kO, &eD9xg)
+var st1Q6 = s(&it1Q6, nil, &t49, kO, &et1Q6)
+var sEObQ = s(&iEObQ, nil, &t50, kO, &eEObQ)
+var s3jbJ = s(&i3jbJ, nil, &t51, kO, &e3jbJ)
+var sD4GG = s(&iD4GG, nil, &t52, kO, &eD4GG)
+var sInFV = s(&iInFV, nil, &t53, kO, &eInFV)
+var sndx0 = s(&indx0, nil, &t54, kO, &endx0)
+var sOZ51 = s(&iOZ51, nil, &t55, kO, &eOZ51)
+var seHAQ = s(&ieHAQ, nil, &t56, kO, &eeHAQ)
+var svJCG = s(&ivJCG, nil, &t57, kO, &evJCG)
+var sJVAM = s(&iJVAM, nil, &t58, kO, &eJVAM)
+var sUapi = s(&iUapi, nil, &t59, kO, &eUapi)
+var sDeN6 = s(&iDeN6, nil, &t60, kO, &eDeN6)
+var sX9BV = s(&iX9BV, nil, &t61, kO, &eX9BV)
+var sZKya = s(&iZKya, nil, &t62, kO, &eZKya)
+var sM9Sf = s(&iM9Sf, nil, &t63, kO, &eM9Sf)
+var sZu5n = s(&iZu5n, nil, &t64, kO, &eZu5n)
+var sPVEy = s(&iPVEy, nil, &t65, kO, &ePVEy)
+var sfCUR = s(&ifCUR, nil, &t66, kO, &efCUR)
+var sQHEh = s(&iQHEh, nil, &t67, kO, &eQHEh)
+var sPOvg = s(&iPOvg, nil, &t68, kO, &ePOvg)
+var stsjn = s(&itsjn, nil, &t69, kO, &etsjn)
+var sLFyZ = s(&iLFyZ, nil, &t70, kO, &eLFyZ)
+var sqjQN = s(&iqjQN, nil, &t71, kO, &eqjQN)
+var s8ko9 = s(&i8ko9, nil, &t72, kO, &e8ko9)
+var sedY1 = s(&iedY1, nil, &t73, kO, &eedY1)
+var sTF9d = s(&iTF9d, nil, &t74, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t75, kO, &edZFM)
+var sgaaY = s(&igaaY, nil, &t76, kO, &egaaY)
+var sBSXA = s(&iBSXA, nil, &t77, kO, &eBSXA)
+var stigL = s(&itigL, nil, &t78, kO, &etigL)
+var soCj5 = s(&ioCj5, nil, &t79, kO, &eoCj5)
+var srVDG = s(&irVDG, nil, &t80, kO, &erVDG)
+var sYtrM = s(&iYtrM, nil, &t81, kO, &eYtrM)
+var skgkQ = s(&ikgkQ, nil, &t82, kO, &ekgkQ)
+var sWaMH = s(&iWaMH, nil, &t83, kO, &eWaMH)
+var saFUE = s(&iaFUE, nil, nil, kV, &eaFUE)
+var sHczt = s(&iHczt, &mHczt, nil, kT, &eHczt)
+var sa6Lp = f("Action", &iKP5Q, &mKP5Q, nil, ke, &ea6Lp)
+var sbY7h = f("FailureType", &iz84r, &mz84r, nil, ke, &ebY7h)
+var s0YzA = f("MinNumberOfExecutedThings", &iql4Y, nil, nil, ki, &e0YzA)
+var s9fYF = f("ThresholdPercentage", &iElsC, nil, nil, kx, &e9fYF)
+var sxTmr = s(&ixTmr, &mxTmr, nil, kL, &exTmr)
+var sLexo = f("member", &iHczt, &mHczt, nil, kT, &eLexo)
+var sKP5Q = s(&iKP5Q, &mKP5Q, nil, ke, &eKP5Q)
+var sRTyy = f("CANCEL", &pUnit, nil, nil, kT, &eRTyy)
+var sz84r = s(&iz84r, &mz84r, nil, ke, &ez84r)
+var smL5Z = f("FAILED", &pUnit, nil, nil, kT, &emL5Z)
+var sh8MF = f("REJECTED", &pUnit, nil, nil, kT, &eh8MF)
+var ssMoK = f("TIMED_OUT", &pUnit, nil, nil, kT, &esMoK)
+var s5Kp1 = f("ALL", &pUnit, nil, nil, kT, &e5Kp1)
+var srhKV = s(&irhKV, &mrhKV, &t84, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var sAGiP = s(&iAGiP, nil, nil, ks, &eAGiP)
+var slzuA = s(&ilzuA, nil, nil, ks, &elzuA)
+var srsvv = s(&irsvv, nil, nil, ks, &ersvv)
+var syFJb = s(&iyFJb, nil, nil, ks, &eyFJb)
+var smcqO = s(&imcqO, &mmcqO, nil, kT, &emcqO)
+var s6Ws1 = f("AccountAssociationId", &iyFJb, nil, nil, ks, &e6Ws1)
+var suGaG = f("AssociationState", &iKGmc, &mKGmc, nil, ke, &euGaG)
+var sBZDd = f("ErrorMessage", &irsvv, nil, nil, ks, &eBZDd)
+var sn3U7 = f("ConnectorDestinationId", &ianjr, nil, nil, ks, &en3U7)
+var sDN5R = f("Name", &i88Tl, nil, nil, ks, &eDN5R)
+var shpKs = f("Description", &ilzuA, nil, nil, ks, &ehpKs)
+var sSIjf = f("Arn", &iAGiP, nil, nil, ks, &eSIjf)
+var s6coW = s(&i6coW, &m6coW, nil, kL, &e6coW)
+var s7dr6 = f("member", &imcqO, &mmcqO, nil, kT, &e7dr6)
+var s88Tl = s(&i88Tl, nil, nil, ks, &e88Tl)
+var sLBcq = s(&iLBcq, nil, nil, ks, &eLBcq)
+var sJRDJ = s(&iJRDJ, nil, nil, ks, &eJRDJ)
+var s94mI = s(&i94mI, nil, nil, ks, &e94mI)
+var sA0dt = s(&iA0dt, nil, nil, ks, &eA0dt)
+var sKGmc = s(&iKGmc, &mKGmc, nil, ke, &eKGmc)
+var sToI6 = f("ASSOCIATION_IN_PROGRESS", &pUnit, nil, nil, kT, &eToI6)
+var sumd3 = f("ASSOCIATION_FAILED", &pUnit, nil, nil, kT, &eumd3)
+var st5ql = f("ASSOCIATION_SUCCEEDED", &pUnit, nil, nil, kT, &et5ql)
+var sqFqf = f("ASSOCIATION_DELETING", &pUnit, nil, nil, kT, &eqFqf)
+var sXiUt = f("REFRESH_TOKEN_EXPIRED", &pUnit, nil, nil, kT, &eXiUt)
+var sZPlI = s(&iZPlI, nil, nil, ks, &eZPlI)
+var se00n = s(&ie00n, nil, nil, ks, &ee00n)
+var sGyU0 = s(&iGyU0, &mGyU0, nil, kT, &eGyU0)
+var sNtEe = f("oAuth", &ilUJ8, &mlUJ8, nil, kT, &eNtEe)
+var syiSx = f("GeneralAuthorization", &igel2, &mgel2, nil, kL, &eyiSx)
+var sPuyN = s(&iPuyN, &mPuyN, nil, kT, &ePuyN)
+var s1gdf = f("oAuthUpdate", &ilODV, &mlODV, nil, kT, &e1gdf)
+var sCqFT = f("GeneralAuthorizationUpdate", &iQgJq, &mQgJq, nil, kT, &eCqFT)
+var shwjm = s(&ihwjm, &mhwjm, nil, kT, &ehwjm)
+var sucFm = f("SecretsManager", &ih3aE, &mh3aE, nil, kT, &eucFm)
+var sVtUO = f("AuthMaterialName", &iOBxP, nil, nil, ks, &eVtUO)
+var sOBxP = s(&iOBxP, nil, nil, ks, &eOBxP)
+var sgel2 = s(&igel2, &mgel2, nil, kL, &egel2)
+var s1u4O = f("member", &ihwjm, &mhwjm, nil, kT, &e1u4O)
+var sJY25 = s(&iJY25, nil, &t85, ks, &eJY25)
+var sTgoj = s(&iTgoj, &mTgoj, nil, ke, &eTgoj)
+var srPCJ = f("CUSTOM_PROTOCOL_QR_BAR_CODE", &pUnit, nil, nil, kT, &erPCJ)
+var sFLfc = f("WIFI_SETUP_QR_BAR_CODE", &pUnit, nil, nil, kT, &eFLfc)
+var sjg0a = f("ZWAVE_QR_BAR_CODE", &pUnit, nil, nil, kT, &ejg0a)
+var sIuWH = f("ZIGBEE_QR_BAR_CODE", &pUnit, nil, nil, kT, &eIuWH)
+var sBzrw = f("DISCOVERED_DEVICE", &pUnit, nil, nil, kT, &eBzrw)
+var scOJa = f("PRE_ONBOARDED_CLOUD", &pUnit, nil, nil, kT, &ecOJa)
+var soJTG = s(&ioJTG, &moJTG, nil, ke, &eoJTG)
+var sc7VJ = f("OAUTH", &pUnit, nil, nil, kT, &ec7VJ)
+var s4DJr = s(&i4DJr, nil, nil, ks, &e4DJr)
+var soCUN = s(&ioCUN, nil, nil, ki, &eoCUN)
+var sOgQs = s(&iOgQs, nil, &t85, ks, &eOgQs)
+var s42qs = s(&i42qs, nil, &t85, ks, &e42qs)
+var sp1dz = s(&ip1dz, nil, nil, ks, &ep1dz)
+var s2EUb = s(&i2EUb, &m2EUb, nil, kT, &e2EUb)
+var s7WUV = f("name", &iGkde, nil, nil, ks, &e7WUV)
+var sG4Eb = f("ref", &iJRDJ, nil, nil, ks, &eG4Eb)
+var sDYKv = f("actionTraceId", &i94mI, nil, nil, ks, &eDYKv)
+var sa83L = f("parameters", &iQGfG, nil, &t86, kd, &ea83L)
+var sGkde = s(&iGkde, nil, nil, ks, &eGkde)
+var s3jPG = s(&i3jPG, &m3jPG, nil, kL, &e3jPG)
+var s1k8Q = f("member", &i2EUb, &m2EUb, nil, kT, &e1k8Q)
+var sLrWF = s(&iLrWF, nil, nil, ks, &eLrWF)
+var sVBIA = s(&iVBIA, nil, nil, ks, &eVBIA)
+var sQGfG = s(&iQGfG, nil, &t85, kd, &eQGfG)
+var s0aWa = s(&i0aWa, &m0aWa, nil, kT, &e0aWa)
+var ssWbh = f("version", &i5nOA, nil, nil, ks, &esWbh)
+var st1H3 = f("nodeId", &icHY2, nil, nil, ks, &et1H3)
+var sgAim = f("endpoints", &iLmx1, &mLmx1, nil, kL, &egAim)
+var sgPCs = s(&igPCs, &mgPCs, nil, kL, &egPCs)
+var sce4x = f("member", &iLBcq, nil, nil, ks, &ece4x)
+var sdvkQ = s(&idvkQ, &mdvkQ, nil, kL, &edvkQ)
+var se0U9 = f("member", &itwBp, &mtwBp, nil, kT, &ee0U9)
+var stwBp = s(&itwBp, &mtwBp, nil, kT, &etwBp)
+var scQaQ = f("id", &iGOgL, nil, nil, ks, &ecQaQ)
+var s5Tbm = f("name", &iVBIA, nil, nil, ks, &e5Tbm)
+var s53RC = f("version", &im9aw, nil, nil, ks, &e53RC)
+var syjsX = f("properties", &iQdes, &mQdes, nil, kL, &eyjsX)
+var sZNM7 = f("actions", &igPCs, &mgPCs, nil, kL, &eZNM7)
+var sv9Av = f("events", &iWFs7, &mWFs7, nil, kL, &ev9Av)
+var sfndz = s(&ifndz, &mfndz, nil, kT, &efndz)
+var sm8Eu = f("id", &iGn3Q, nil, nil, ks, &em8Eu)
+var sGotp = f("deviceTypes", &iZwkI, &mZwkI, nil, kL, &eGotp)
+var syR0t = f("capabilities", &idvkQ, &mdvkQ, nil, kL, &eyR0t)
+var sLmx1 = s(&iLmx1, &mLmx1, nil, kL, &eLmx1)
+var sHFQj = f("member", &ifndz, &mfndz, nil, kT, &eHFQj)
+var sWFs7 = s(&iWFs7, &mWFs7, nil, kL, &eWFs7)
+var sBef0 = f("member", &i4AmB, nil, nil, ks, &eBef0)
+var sQdes = s(&iQdes, &mQdes, nil, kL, &eQdes)
+var sg6yJ = f("member", &iwvJQ, nil, nil, ks, &eg6yJ)
+var s5nOA = s(&i5nOA, nil, nil, ks, &e5nOA)
+var s6dYs = s(&i6dYs, &m6dYs, nil, kT, &e6dYs)
+var soXnA = f("Format", &iNoP1, &mNoP1, nil, ke, &eoXnA)
+var s9XVC = f("CapabilityId", &iGOgL, nil, nil, ks, &e9XVC)
+var sHG80 = f("ExtrinsicId", &i0oL3, nil, nil, ks, &eHG80)
+var s8or5 = f("ExtrinsicVersion", &imWin, nil, nil, ki, &e8or5)
+var sk0dt = f("Schema", &ioLoI, nil, nil, kd, &ek0dt)
+var sfWdQ = s(&ifWdQ, &mfWdQ, nil, kL, &efWdQ)
+var sAoC6 = f("member", &i6dYs, &m6dYs, nil, kT, &eAoC6)
+var sm9aw = s(&im9aw, nil, nil, ks, &em9aw)
+var sq9i1 = s(&iq9i1, nil, nil, ks, &eq9i1)
+var stT51 = s(&itT51, nil, &t85, ks, &etT51)
+var s3XS3 = s(&i3XS3, nil, &t85, ks, &e3XS3)
+var sPzSf = s(&iPzSf, nil, &t85, ks, &ePzSf)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var s8Wtj = s(&i8Wtj, nil, nil, ks, &e8Wtj)
+var svnRI = s(&ivnRI, nil, nil, ks, &evnRI)
+var sWEK6 = s(&iWEK6, &mWEK6, nil, ke, &eWEK6)
+var s9bvB = f("LISTED", &pUnit, nil, nil, kT, &e9bvB)
+var sWrFb = f("UNLISTED", &pUnit, nil, nil, kT, &eWrFb)
+var sccpY = s(&iccpY, nil, nil, ks, &eccpY)
+var sLzrH = s(&iLzrH, &mLzrH, nil, kL, &eLzrH)
+var s4w02 = f("member", &ijoIR, &mjoIR, nil, kT, &e4w02)
+var sjoIR = s(&ijoIR, &mjoIR, nil, kT, &ejoIR)
+var sO0lY = f("id", &iGOgL, nil, nil, ks, &eO0lY)
+var sjXrz = f("name", &iVBIA, nil, nil, ks, &ejXrz)
+var soF5q = f("version", &im9aw, nil, nil, ks, &eoF5q)
+var sZK65 = f("actions", &i3jPG, &m3jPG, nil, kL, &eZK65)
+var s5Aes = s(&i5Aes, &m5Aes, nil, kT, &e5Aes)
+var sMxlQ = f("endpointId", &iGn3Q, nil, nil, ks, &eMxlQ)
+var s2aps = f("capabilities", &iLzrH, &mLzrH, nil, kL, &e2aps)
+var s6YWF = s(&i6YWF, &m6YWF, nil, kL, &e6YWF)
+var s9Z5T = f("member", &i5Aes, &m5Aes, nil, kT, &e9Z5T)
+var sVdDK = s(&iVdDK, &mVdDK, nil, kT, &eVdDK)
+var sNl2n = f("code", &iG4tV, nil, nil, ks, &eNl2n)
+var s7KjM = f("message", &ixfdl, nil, nil, ks, &e7KjM)
+var sG4tV = s(&iG4tV, nil, nil, ks, &eG4tV)
+var sxfdl = s(&ixfdl, nil, nil, ks, &exfdl)
+var s1MQZ = s(&i1MQZ, &m1MQZ, nil, ke, &e1MQZ)
+var sFFz7 = f("ENABLED", &pUnit, nil, nil, kT, &eFFz7)
+var slWyF = f("UPDATE_IN_PROGRESS", &pUnit, nil, nil, kT, &elWyF)
+var swCgV = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &ewCgV)
+var sgt6R = s(&igt6R, &mgt6R, nil, kT, &egt6R)
+var s6SSx = f("error", &iVdDK, &mVdDK, nil, kT, &e6SSx)
+var s00aV = f("state", &i1MQZ, &m1MQZ, nil, ke, &e00aV)
+var srXRE = s(&irXRE, &mrXRE, &t87, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var scuYT = s(&icuYT, nil, nil, kz, &ecuYT)
+var sEUYs = s(&iEUYs, nil, nil, kt, &eEUYs)
+var sV4HA = s(&iV4HA, nil, nil, ks, &eV4HA)
+var spW86 = s(&ipW86, nil, nil, ks, &epW86)
+var sanjr = s(&ianjr, nil, nil, ks, &eanjr)
+var sstvS = s(&istvS, &mstvS, nil, kL, &estvS)
+var s9ZuZ = f("member", &i4tsc, &m4tsc, nil, kT, &e9ZuZ)
+var sQS5d = s(&iQS5d, nil, nil, ks, &eQS5d)
+var s4tsc = s(&i4tsc, &m4tsc, nil, kT, &e4tsc)
+var sDiZi = f("Name", &iQS5d, nil, nil, ks, &eDiZi)
+var ssIP6 = f("Description", &ipW86, nil, nil, ks, &esIP6)
+var sEOCe = f("CloudConnectorId", &ivnRI, nil, nil, ks, &eEOCe)
+var s5ih5 = f("Id", &ianjr, nil, nil, ks, &e5ih5)
+var szkFX = s(&izkFX, nil, &t85, ks, &ezkFX)
+var sC4cR = s(&iC4cR, &mC4cR, nil, kL, &eC4cR)
+var sqb4A = f("member", &izkFX, nil, &t86, ks, &eqb4A)
+var sxNKs = s(&ixNKs, nil, nil, ks, &exNKs)
+var s72ga = s(&i72ga, nil, &t85, ks, &e72ga)
+var sBJED = s(&iBJED, &mBJED, nil, ke, &eBJED)
+var sAkGV = f("DEVICE_COMMAND_RESPONSE", &pUnit, nil, nil, kT, &eAkGV)
+var sCH2A = f("DEVICE_DISCOVERY", &pUnit, nil, nil, kT, &eCH2A)
+var saUqz = f("DEVICE_EVENT", &pUnit, nil, nil, kT, &eaUqz)
+var sC9Di = f("DEVICE_COMMAND_REQUEST", &pUnit, nil, nil, kT, &eC9Di)
+var s5MJF = s(&i5MJF, nil, nil, ks, &e5MJF)
+var sifeb = s(&iifeb, nil, nil, ki, &eifeb)
+var sMPhT = s(&iMPhT, nil, nil, ks, &eMPhT)
+var swu7q = s(&iwu7q, &mwu7q, nil, kT, &ewu7q)
+var shHNr = f("Name", &iKtJd, nil, nil, ks, &ehHNr)
+var s6JTV = f("EndpointConfig", &iD4Je, &mD4Je, nil, kT, &e6JTV)
+var s74pU = f("Description", &i8Wtj, nil, nil, ks, &e74pU)
+var slUmr = f("EndpointType", &iRWh6, &mRWh6, nil, ke, &elUmr)
+var sZzOp = f("Id", &ivnRI, nil, nil, ks, &eZzOp)
+var syfRU = f("Type", &iWEK6, &mWEK6, nil, ke, &eyfRU)
+var s7G5D = s(&i7G5D, &m7G5D, nil, kL, &e7G5D)
+var stxuD = f("member", &iwu7q, &mwu7q, nil, kT, &etxuD)
+var sZITA = s(&iZITA, nil, nil, ks, &eZITA)
+var s03K6 = s(&i03K6, nil, nil, kt, &e03K6)
+var s3INK = s(&i3INK, nil, nil, ks, &e3INK)
+var sw6NR = s(&iw6NR, nil, nil, kt, &ew6NR)
+var sPXc5 = s(&iPXc5, nil, nil, ks, &ePXc5)
+var sJKWH = s(&iJKWH, &mJKWH, nil, kL, &eJKWH)
+var smkKN = f("member", &iZpDJ, &mZpDJ, nil, kT, &emkKN)
+var sjJup = s(&ijJup, nil, &t85, ks, &ejJup)
+var sZpDJ = s(&iZpDJ, &mZpDJ, nil, kT, &eZpDJ)
+var sfdTk = f("Id", &iPXc5, nil, nil, ks, &efdTk)
+var s555X = f("Arn", &i3INK, nil, nil, ks, &e555X)
+var se4Cc = f("Name", &ijJup, nil, &t86, ks, &ee4Cc)
+var s4GQL = f("CreatedAt", &iw6NR, nil, nil, kt, &e4GQL)
+var sZxog = s(&iZxog, &mZxog, nil, kM, &eZxog)
+var sNMqn = f("key", &i1A8I, nil, nil, ks, &eNMqn)
+var syeLf = f("value", &iLWNE, nil, nil, ks, &eyeLf)
+var s1A8I = s(&i1A8I, nil, nil, ks, &e1A8I)
+var sLWNE = s(&iLWNE, nil, nil, ks, &eLWNE)
+var sMkj1 = s(&iMkj1, nil, nil, kz, &eMkj1)
+var scy23 = s(&icy23, nil, nil, ks, &ecy23)
+var sEjhU = s(&iEjhU, nil, nil, ks, &eEjhU)
+var sFQ9c = s(&iFQ9c, &mFQ9c, nil, ke, &eFQ9c)
+var sR6oX = f("KINESIS", &pUnit, nil, nil, kT, &eR6oX)
+var sWeoy = s(&iWeoy, nil, nil, kt, &eWeoy)
+var st6zS = s(&it6zS, nil, nil, ks, &et6zS)
+var snnKk = s(&innKk, &mnnKk, nil, kL, &ennKk)
+var seOP6 = f("member", &isuUV, &msuUV, nil, kT, &eeOP6)
+var ssJ7e = s(&isJ7e, nil, nil, ks, &esJ7e)
+var ssuUV = s(&isuUV, &msuUV, nil, kT, &esuUV)
+var sEXTf = f("Description", &it6zS, nil, nil, ks, &eEXTf)
+var sFSMy = f("DeliveryDestinationArn", &icy23, nil, nil, ks, &eFSMy)
+var sAOFK = f("DeliveryDestinationType", &iFQ9c, &mFQ9c, nil, ke, &eAOFK)
+var sW7fo = f("Name", &isJ7e, nil, nil, ks, &eW7fo)
+var sGqvG = f("RoleArn", &iEjhU, nil, nil, ks, &eGqvG)
+var sRhgh = s(&iRhgh, nil, nil, kt, &eRhgh)
+var sESkr = s(&iESkr, &mESkr, nil, kT, &eESkr)
+var sJzFo = f("ConnectorDeviceId", &izkFX, nil, &t86, ks, &eJzFo)
+var s9uUI = f("ConnectorDeviceName", &ixNKs, nil, nil, ks, &e9uUI)
+var sjn2T = f("CapabilityReport", &iSWm6, &mSWm6, nil, kT, &ejn2T)
+var sFKFt = f("CapabilitySchemas", &ifWdQ, &mfWdQ, nil, kL, &eFKFt)
+var se2fU = f("DeviceMetadata", &iY63O, nil, nil, kd, &ee2fU)
+var sJQqt = s(&iJQqt, nil, nil, ks, &eJQqt)
+var sN7t6 = s(&iN7t6, nil, nil, ks, &eN7t6)
+var sUkCc = s(&iUkCc, &mUkCc, nil, kL, &eUkCc)
+var sETcI = f("member", &iSkfN, &mSkfN, nil, kT, &eETcI)
+var sNqiF = s(&iNqiF, &mNqiF, nil, ke, &eNqiF)
+var sVZFw = f("RUNNING", &pUnit, nil, nil, kT, &eVZFw)
+var someI = f("SUCCEEDED", &pUnit, nil, nil, kT, &eomeI)
+var s47XK = f("FAILED", &pUnit, nil, nil, kT, &e47XK)
+var swhb9 = f("TIMED_OUT", &pUnit, nil, nil, kT, &ewhb9)
+var sSkfN = s(&iSkfN, &mSkfN, nil, kT, &eSkfN)
+var sZTft = f("Id", &iN7t6, nil, nil, ks, &eZTft)
+var sghxv = f("DiscoveryType", &ijiDV, &mjiDV, nil, ke, &eghxv)
+var sEfXv = f("Status", &iNqiF, &mNqiF, nil, ke, &eEfXv)
+var sY63O = s(&iY63O, nil, nil, kd, &eY63O)
+var sJKSq = s(&iJKSq, &mJKSq, nil, kL, &eJKSq)
+var snipu = f("member", &iESkr, &mESkr, nil, kT, &enipu)
+var s8R8e = s(&i8R8e, nil, &t85, ks, &e8R8e)
+var sXXs2 = s(&iXXs2, nil, nil, ks, &eXXs2)
+var seA9u = s(&ieA9u, &meA9u, nil, kL, &eeA9u)
+var sJp7b = f("member", &iXXs2, nil, nil, ks, &eJp7b)
+var sZwkI = s(&iZwkI, &mZwkI, nil, kL, &eZwkI)
+var s7JoZ = f("member", &iXXs2, nil, nil, ks, &e7JoZ)
+var s2TvG = s(&i2TvG, &m2TvG, nil, ke, &e2TvG)
+var sXlps = f("AUTH_ERROR", &pUnit, nil, nil, kT, &eXlps)
+var sxVYy = f("CLIENT_INITIATED_DISCONNECT", &pUnit, nil, nil, kT, &exVYy)
+var sGVQj = f("CLIENT_ERROR", &pUnit, nil, nil, kT, &eGVQj)
+var s9nhB = f("CONNECTION_LOST", &pUnit, nil, nil, kT, &e9nhB)
+var s546P = f("DUPLICATE_CLIENTID", &pUnit, nil, nil, kT, &e546P)
+var s2EHS = f("FORBIDDEN_ACCESS", &pUnit, nil, nil, kT, &e2EHS)
+var sNNTW = f("MQTT_KEEP_ALIVE_TIMEOUT", &pUnit, nil, nil, kT, &eNNTW)
+var s8KJs = f("SERVER_ERROR", &pUnit, nil, nil, kT, &e8KJs)
+var swz0O = f("SERVER_INITIATED_DISCONNECT", &pUnit, nil, nil, kT, &ewz0O)
+var sqUIB = f("THROTTLED", &pUnit, nil, nil, kT, &eqUIB)
+var sZhc1 = f("WEBSOCKET_TTL_EXPIRATION", &pUnit, nil, nil, kT, &eZhc1)
+var skrCZ = f("CUSTOMAUTH_TTL_EXPIRATION", &pUnit, nil, nil, kT, &ekrCZ)
+var sZNpj = f("UNKNOWN", &pUnit, nil, nil, kT, &eZNpj)
+var si9TS = f("NONE", &pUnit, nil, nil, kT, &ei9TS)
+var sBZvX = s(&iBZvX, nil, nil, kt, &eBZvX)
+var sIdFo = s(&iIdFo, &mIdFo, nil, kL, &eIdFo)
+var sRtvV = f("member", &iAVpK, &mAVpK, nil, kT, &eRtvV)
+var sAVpK = s(&iAVpK, &mAVpK, nil, kT, &eAVpK)
+var s975c = f("ConnectorDeviceId", &izkFX, nil, &t86, ks, &e975c)
+var sBeGu = f("ConnectorDeviceName", &ixNKs, nil, nil, ks, &eBeGu)
+var s55Xw = f("DeviceTypes", &ieA9u, &meA9u, nil, kL, &e55Xw)
+var sQI0X = f("ManagedThingId", &ilZYA, nil, nil, ks, &eQI0X)
+var sWeE6 = f("Modification", &i5Lkz, &m5Lkz, nil, ke, &eWeE6)
+var sA7t4 = f("DiscoveredAt", &iBZvX, nil, nil, kt, &eA7t4)
+var sgKha = f("Brand", &iOgQs, nil, &t86, ks, &egKha)
+var sTOJ6 = f("Model", &inZkT, nil, &t86, ks, &eTOJ6)
+var sjczl = f("AuthenticationMaterial", &iJY25, nil, &t86, ks, &ejczl)
+var sHUdI = s(&iHUdI, nil, &t85, ks, &eHUdI)
+var smiBD = s(&imiBD, &mmiBD, nil, ke, &emiBD)
+var swBf0 = f("ZWAVE_INSTALL_CODE", &pUnit, nil, nil, kT, &ewBf0)
+var sKKUs = s(&iKKUs, nil, nil, kt, &eKKUs)
+var s5Lkz = s(&i5Lkz, &m5Lkz, nil, ke, &e5Lkz)
+var sTzYZ = f("DISCOVERED", &pUnit, nil, nil, kT, &eTzYZ)
+var sMRSy = f("UPDATED", &pUnit, nil, nil, kT, &eMRSy)
+var sCDxW = f("NO_CHANGE", &pUnit, nil, nil, kT, &eCDxW)
+var sinTZ = s(&iinTZ, nil, nil, kt, &einTZ)
+var sjiDV = s(&ijiDV, &mjiDV, nil, ke, &ejiDV)
+var sb0XE = f("ZWAVE", &pUnit, nil, nil, kT, &eb0XE)
+var s8KZD = f("ZIGBEE", &pUnit, nil, nil, kT, &e8KZD)
+var so2cM = f("CLOUD", &pUnit, nil, nil, kT, &eo2cM)
+var skYQv = f("CUSTOM", &pUnit, nil, nil, kT, &ekYQv)
+var sPsZ7 = f("CONTROLLER_CAPABILITY_REDISCOVERY", &pUnit, nil, nil, kT, &ePsZ7)
+var sKtJd = s(&iKtJd, nil, nil, ks, &eKtJd)
+var sHiVd = s(&iHiVd, nil, nil, ki, &eHiVd)
+var sYoTW = s(&iYoTW, nil, nil, kz, &eYoTW)
+var sl397 = s(&il397, nil, nil, kz, &el397)
+var sg8Uk = s(&ig8Uk, &mg8Uk, nil, ke, &eg8Uk)
+var sjdgS = f("MANAGED_INTEGRATIONS_DEFAULT_ENCRYPTION", &pUnit, nil, nil, kT, &ejdgS)
+var sm1fM = f("CUSTOMER_KEY_ENCRYPTION", &pUnit, nil, nil, kT, &em1fM)
+var sxUZR = s(&ixUZR, nil, nil, ks, &exUZR)
+var sD4Je = s(&iD4Je, &mD4Je, nil, kT, &eD4Je)
+var sWTps = f("lambda", &i8myq, &m8myq, nil, kT, &eWTps)
+var sGn3Q = s(&iGn3Q, nil, nil, ks, &eGn3Q)
+var ss2OH = s(&is2OH, nil, nil, ks, &es2OH)
+var sRWh6 = s(&iRWh6, &mRWh6, nil, ke, &eRWh6)
+var syTpY = f("LAMBDA", &pUnit, nil, nil, kT, &eyTpY)
+var sq966 = s(&iq966, nil, nil, ks, &eq966)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sltqf = s(&iltqf, nil, nil, ks, &eltqf)
+var swzbU = s(&iwzbU, nil, nil, ks, &ewzbU)
+var snZ5z = s(&inZ5z, &mnZ5z, nil, kL, &enZ5z)
+var sOSZF = f("member", &isGrQ, &msGrQ, nil, kT, &eOSZF)
+var ssGrQ = s(&isGrQ, &msGrQ, nil, kT, &esGrQ)
+var sRes7 = f("Id", &ikeyq, nil, nil, ks, &eRes7)
+var ssnh8 = f("ResourceType", &iHGVi, nil, nil, ks, &esnh8)
+var sGRjA = f("ResourceId", &iXixK, nil, nil, ks, &eGRjA)
+var sZSkb = f("EventLogLevel", &iEq02, &mEq02, nil, ke, &eZSkb)
+var s4AmB = s(&i4AmB, nil, nil, ks, &e4AmB)
+var sTc7z = s(&iTc7z, &mTc7z, nil, ke, &eTc7z)
+var siOYx = f("DEVICE_COMMAND", &pUnit, nil, nil, kT, &eiOYx)
+var stbL1 = f("DEVICE_COMMAND_REQUEST", &pUnit, nil, nil, kT, &etbL1)
+var sth63 = f("DEVICE_DISCOVERY_STATUS", &pUnit, nil, nil, kT, &eth63)
+var sR8mC = f("DEVICE_EVENT", &pUnit, nil, nil, kT, &eR8mC)
+var sHPUq = f("DEVICE_LIFE_CYCLE", &pUnit, nil, nil, kT, &eHPUq)
+var sYrse = f("DEVICE_STATE", &pUnit, nil, nil, kT, &eYrse)
+var sarS8 = f("DEVICE_OTA", &pUnit, nil, nil, kT, &earS8)
+var sUWjp = f("DEVICE_WSS", &pUnit, nil, nil, kT, &eUWjp)
+var sY1rJ = f("CONNECTOR_ASSOCIATION", &pUnit, nil, nil, kT, &eY1rJ)
+var smMAv = f("ACCOUNT_ASSOCIATION", &pUnit, nil, nil, kT, &emMAv)
+var scr4g = f("CONNECTOR_ERROR_REPORT", &pUnit, nil, nil, kT, &ecr4g)
+var s5XOx = s(&i5XOx, nil, nil, kl, &e5XOx)
+var shimM = s(&ihimM, &mhimM, nil, kT, &ehimM)
+var sedjA = f("BaseRatePerMinute", &ioCUN, nil, nil, ki, &eedjA)
+var sbwPD = f("IncrementFactor", &ihFzj, nil, nil, kx, &ebwPD)
+var szDjE = f("RateIncreaseCriteria", &i4bEq, &m4bEq, nil, kT, &ezDjE)
+var s0oL3 = s(&i0oL3, nil, nil, ks, &e0oL3)
+var seZTm = s(&ieZTm, &meZTm, nil, kT, &eeZTm)
+var sZjIa = f("AuthMaterialName", &iOBxP, nil, nil, ks, &eZjIa)
+var sQgJq = s(&iQgJq, &mQgJq, nil, kT, &eQgJq)
+var sPU1E = f("AuthMaterialsToAdd", &igel2, &mgel2, nil, kL, &ePU1E)
+var sdO7t = f("AuthMaterialsToUpdate", &igel2, &mgel2, nil, kL, &edO7t)
+var sBD01 = s(&iBD01, nil, nil, kt, &eBD01)
+var soPcd = s(&ioPcd, &moPcd, nil, ke, &eoPcd)
+var sA4rQ = f("STANDARD", &pUnit, nil, nil, kT, &eA4rQ)
+var sAqTY = f("NETWORK_WIDE_EXCLUSION", &pUnit, nil, nil, kT, &eAqTY)
+var sFONO = s(&iFONO, nil, nil, kl, &eFONO)
+var shFzj = s(&ihFzj, nil, nil, kx, &ehFzj)
+var su22j = s(&iu22j, nil, nil, kl, &eu22j)
+var sOYX5 = s(&iOYX5, &mOYX5, &t88, kT, &eOYX5)
+var sPDHb = f("Message", &iuPT3, nil, nil, ks, &ePDHb)
+var sw1MU = s(&iw1MU, &mw1MU, &t88, kT, &ew1MU)
+var svx6u = f("Message", &iuPT3, nil, nil, ks, &evx6u)
+var sWL9X = s(&iWL9X, nil, &t85, ks, &eWL9X)
+var sZR0K = s(&iZR0K, &mZR0K, &t89, kT, &eZR0K)
+var siqIo = f("Message", &iuPT3, nil, nil, ks, &eiqIo)
+var s0Raq = s(&i0Raq, nil, nil, ks, &e0Raq)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sFToF = s(&iFToF, nil, nil, ks, &eFToF)
+var s8myq = s(&i8myq, &m8myq, nil, kT, &e8myq)
+var sutWQ = f("arn", &iFToF, nil, nil, ks, &eutWQ)
+var sLfrx = s(&iLfrx, nil, nil, kt, &eLfrx)
+var seC8n = s(&ieC8n, &meC8n, &t90, kT, &eeC8n)
+var sSrIW = f("Message", &iuPT3, nil, nil, ks, &eSrIW)
+var sVSfO = s(&iVSfO, nil, nil, ki, &eVSfO)
+var sJncc = s(&iJncc, nil, nil, ki, &eJncc)
+var sUBwj = s(&iUBwj, nil, nil, ks, &eUBwj)
+var skeyq = s(&ikeyq, nil, nil, ks, &ekeyq)
+var sEq02 = s(&iEq02, &mEq02, nil, ke, &eEq02)
+var sNeR2 = f("DEBUG", &pUnit, nil, nil, kT, &eNeR2)
+var spGBv = f("ERROR", &pUnit, nil, nil, kT, &epGBv)
+var sPEIy = f("INFO", &pUnit, nil, nil, kT, &ePEIy)
+var sB75m = f("WARN", &pUnit, nil, nil, kT, &eB75m)
+var sE3mp = s(&iE3mp, nil, &t85, ks, &eE3mp)
+var snCSJ = s(&inCSJ, nil, nil, ks, &enCSJ)
+var sEKn1 = s(&iEKn1, &mEKn1, nil, kT, &eEKn1)
+var sKblS = f("ManagedThingId", &ilZYA, nil, nil, ks, &eKblS)
+var skvdu = f("AccountAssociationId", &iyFJb, nil, nil, ks, &ekvdu)
+var s4qCU = f("ManagedThingAssociationStatus", &iROap, &mROap, nil, ke, &e4qCU)
+var s4m5M = s(&i4m5M, &m4m5M, nil, kL, &e4m5M)
+var sJapx = f("member", &iEKn1, &mEKn1, nil, kT, &eJapx)
+var sROap = s(&iROap, &mROap, nil, ke, &eROap)
+var s1MKd = f("PRE_ASSOCIATED", &pUnit, nil, nil, kT, &e1MKd)
+var sljaa = f("ASSOCIATED", &pUnit, nil, nil, kT, &eljaa)
+var slZYA = s(&ilZYA, nil, nil, ks, &elZYA)
+var sDO5x = s(&iDO5x, &mDO5x, nil, kL, &eDO5x)
+var sO7Ct = f("member", &ii5sf, &mi5sf, nil, kT, &eO7Ct)
+var s82yW = s(&i82yW, &m82yW, nil, kL, &e82yW)
+var sPNcH = f("member", &iHXQD, &mHXQD, nil, kT, &ePNcH)
+var sHXQD = s(&iHXQD, &mHXQD, nil, kT, &eHXQD)
+var sJAYy = f("EndpointId", &iGn3Q, nil, nil, ks, &eJAYy)
+var sDcn2 = f("CapabilityId", &iLrWF, nil, nil, ks, &eDcn2)
+var suTUa = f("Schema", &ioLoI, nil, nil, kd, &euTUa)
+var si5sf = s(&ii5sf, &mi5sf, nil, kT, &ei5sf)
+var sm8XH = f("Id", &ilZYA, nil, nil, ks, &em8XH)
+var sQxQK = f("Arn", &inCSJ, nil, nil, ks, &eQxQK)
+var sguVd = f("AdvertisedProductId", &iA0dt, nil, nil, ks, &eguVd)
+var sIiFb = f("Brand", &iOgQs, nil, &t86, ks, &eIiFb)
+var svkWH = f("Classification", &iPzSf, nil, &t86, ks, &evkWH)
+var sm5Zn = f("ConnectorDeviceId", &izkFX, nil, &t86, ks, &em5Zn)
+var s4qn9 = f("ConnectorPolicyId", &iZITA, nil, nil, ks, &e4qn9)
+var sF5Re = f("ConnectorDestinationId", &ianjr, nil, nil, ks, &eF5Re)
+var s8DbJ = f("Model", &inZkT, nil, &t86, ks, &e8DbJ)
+var sf04T = f("Name", &iLDAO, nil, nil, ks, &ef04T)
+var sLEkm = f("Owner", &i4STZ, nil, &t86, ks, &eLEkm)
+var sVOCe = f("CredentialLockerId", &iPXc5, nil, nil, ks, &eVOCe)
+var slpQB = f("ParentControllerId", &iff1t, nil, nil, ks, &elpQB)
+var svW0P = f("ProvisioningStatus", &ial0p, &mal0p, nil, ke, &evW0P)
+var s7Pgs = f("Role", &icrw3, &mcrw3, nil, ke, &e7Pgs)
+var slZzv = f("SerialNumber", &i8Ix6, nil, &t86, ks, &elZzv)
+var sHcdz = f("CreatedAt", &i03K6, nil, nil, kt, &eHcdz)
+var sAgSd = f("UpdatedAt", &i03K6, nil, nil, kt, &eAgSd)
+var sj6CA = f("ActivatedAt", &it1yW, nil, nil, kt, &ej6CA)
+var sOPlv = s(&iOPlv, nil, nil, ks, &eOPlv)
+var sYxdC = s(&iYxdC, nil, &t85, kd, &eYxdC)
+var sSWm6 = s(&iSWm6, &mSWm6, nil, kT, &eSWm6)
+var sAqT1 = f("version", &i5nOA, nil, nil, ks, &eAqT1)
+var sqtQB = f("nodeId", &icHY2, nil, nil, ks, &eqtQB)
+var shXOz = f("endpoints", &iSJG3, &mSJG3, nil, kL, &ehXOz)
+var sglx6 = s(&iglx6, &mglx6, nil, kT, &eglx6)
+var sA9l8 = f("id", &iOPlv, nil, nil, ks, &eA9l8)
+var sGSAv = f("name", &iLBcq, nil, nil, ks, &eGSAv)
+var s7OMg = f("value", &i1evB, nil, nil, kd, &e7OMg)
+var sWJrj = s(&iWJrj, &mWJrj, nil, kL, &eWJrj)
+var s9tfA = f("member", &iglx6, &mglx6, nil, kT, &e9tfA)
+var s1evB = s(&i1evB, nil, nil, kd, &e1evB)
+var s5nvM = s(&i5nvM, &m5nvM, nil, kT, &e5nvM)
+var sm4KL = f("id", &iccpY, nil, nil, ks, &em4KL)
+var svex8 = f("revision", &imWin, nil, nil, ki, &evex8)
+var s9arv = f("publicId", &iGOgL, nil, nil, ks, &e9arv)
+var stmis = f("name", &iVBIA, nil, nil, ks, &etmis)
+var s3c8M = f("specVersion", &ia3My, nil, nil, ks, &e3c8M)
+var s5ZBC = f("attributes", &iWJrj, &mWJrj, nil, kL, &e5ZBC)
+var suMfC = f("commands", &iGqST, &mGqST, nil, kL, &euMfC)
+var s8kBQ = f("events", &i0U2Q, &m0U2Q, nil, kL, &e8kBQ)
+var srqco = f("featureMap", &iGMkX, nil, nil, kl, &erqco)
+var sKH0B = f("generatedCommands", &iQs1I, &mQs1I, nil, kL, &eKH0B)
+var sRFfY = f("fabricIndex", &iHvTs, nil, nil, ki, &eRFfY)
+var smWin = s(&imWin, nil, nil, ki, &emWin)
+var sF6Kj = s(&iF6Kj, &mF6Kj, nil, kL, &eF6Kj)
+var sKuVM = f("member", &i5nvM, &m5nvM, nil, kT, &eKuVM)
+var sGqST = s(&iGqST, &mGqST, nil, kL, &eGqST)
+var sqtD8 = f("member", &ipF2Z, nil, nil, ks, &eqtD8)
+var sxkHO = s(&ixkHO, &mxkHO, nil, kT, &exkHO)
+var sm9vf = f("id", &iGn3Q, nil, nil, ks, &em9vf)
+var sRW0C = f("deviceTypes", &iZwkI, &mZwkI, nil, kL, &eRW0C)
+var s9HY0 = f("clusters", &iF6Kj, &mF6Kj, nil, kL, &e9HY0)
+var s0k4j = f("parts", &izAWA, &mzAWA, nil, kL, &e0k4j)
+var s0PQ0 = f("semanticTags", &iBH6Q, &mBH6Q, nil, kL, &e0PQ0)
+var sU6IE = f("clientClusters", &iOab7, &mOab7, nil, kL, &eU6IE)
+var sOab7 = s(&iOab7, &mOab7, nil, kL, &eOab7)
+var sLkV3 = f("member", &iccpY, nil, nil, ks, &eLkV3)
+var szAWA = s(&izAWA, &mzAWA, nil, kL, &ezAWA)
+var spGej = f("member", &iGn3Q, nil, nil, ks, &epGej)
+var sSJG3 = s(&iSJG3, &mSJG3, nil, kL, &eSJG3)
+var s3btL = f("member", &ixkHO, &mxkHO, nil, kT, &e3btL)
+var sBH6Q = s(&iBH6Q, &mBH6Q, nil, kL, &eBH6Q)
+var s4ALz = f("member", &is2OH, nil, nil, ks, &e4ALz)
+var s0U2Q = s(&i0U2Q, &m0U2Q, nil, kL, &e0U2Q)
+var sDkQp = f("member", &iL9ld, nil, nil, ks, &eDkQp)
+var sHvTs = s(&iHvTs, nil, nil, ki, &eHvTs)
+var sGMkX = s(&iGMkX, nil, nil, kl, &eGMkX)
+var sQs1I = s(&iQs1I, &mQs1I, nil, kL, &eQs1I)
+var sNdZ1 = f("member", &ipF2Z, nil, nil, ks, &eNdZ1)
+var sF8Cn = s(&iF8Cn, &mF8Cn, nil, kT, &eF8Cn)
+var sDbny = f("id", &iccpY, nil, nil, ks, &eDbny)
+var sYIfQ = f("attributes", &iYxdC, nil, &t86, kd, &eYIfQ)
+var sGC33 = f("commands", &i2u5M, &m2u5M, nil, kM, &eGC33)
+var sn2if = f("events", &i4izM, &m4izM, nil, kM, &en2if)
+var sNUOO = s(&iNUOO, &mNUOO, nil, kL, &eNUOO)
+var sorNa = f("member", &iF8Cn, &mF8Cn, nil, kT, &eorNa)
+var spF2Z = s(&ipF2Z, nil, nil, ks, &epF2Z)
+var s2u5M = s(&i2u5M, &m2u5M, nil, kM, &e2u5M)
+var sOkkw = f("key", &ipF2Z, nil, nil, ks, &eOkkw)
+var sfsNm = f("value", &iNOvi, nil, &t86, kd, &efsNm)
+var sQLW1 = s(&iQLW1, &mQLW1, nil, kT, &eQLW1)
+var sgzbe = f("id", &iGn3Q, nil, nil, ks, &egzbe)
+var sWWIF = f("clusters", &iNUOO, &mNUOO, nil, kL, &eWWIF)
+var sL9ld = s(&iL9ld, nil, nil, ks, &eL9ld)
+var s4izM = s(&i4izM, &m4izM, nil, kM, &e4izM)
+var saPF9 = f("key", &iL9ld, nil, nil, ks, &eaPF9)
+var suIBp = f("value", &iNOvi, nil, &t86, kd, &euIBp)
+var sNOvi = s(&iNOvi, nil, &t85, kd, &eNOvi)
+var sHTPy = s(&iHTPy, nil, nil, ki, &eHTPy)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sTcb0 = s(&iTcb0, &mTcb0, nil, kM, &eTcb0)
+var srdw3 = f("key", &iZPlI, nil, nil, ks, &erdw3)
+var ss8WS = f("value", &ie00n, nil, nil, ks, &es8WS)
+var sql4Y = s(&iql4Y, nil, nil, ki, &eql4Y)
+var s1tiq = s(&i1tiq, nil, nil, ki, &e1tiq)
+var snZkT = s(&inZkT, nil, &t85, ks, &enZkT)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var scHY2 = s(&icHY2, nil, nil, ks, &ecHY2)
+var s6yHV = s(&i6yHV, nil, nil, kt, &e6yHV)
+var suBhM = s(&iuBhM, &muBhM, nil, kL, &euBhM)
+var seHE8 = f("member", &inAF7, &mnAF7, nil, kT, &eeHE8)
+var snAF7 = s(&inAF7, &mnAF7, nil, kT, &enAF7)
+var sz9UV = f("EventType", &iTc7z, &mTc7z, nil, ke, &ez9UV)
+var sxypc = f("DestinationName", &isJ7e, nil, nil, ks, &exypc)
+var saydN = s(&iaydN, nil, nil, kt, &eaydN)
+var sy3ow = s(&iy3ow, nil, nil, ki, &ey3ow)
+var s0CVL = s(&i0CVL, nil, nil, ki, &e0CVL)
+var sJgF6 = s(&iJgF6, nil, &t85, ks, &eJgF6)
+var syKq3 = s(&iyKq3, nil, nil, ks, &eyKq3)
+var slUJ8 = s(&ilUJ8, &mlUJ8, nil, kT, &elUJ8)
+var sVkKB = f("authUrl", &i4DJr, nil, nil, ks, &eVkKB)
+var sgaLV = f("tokenUrl", &iC3nH, nil, nil, ks, &egaLV)
+var sAgPC = f("scope", &pString, nil, nil, ks, &eAgPC)
+var s5rtm = f("tokenEndpointAuthenticationScheme", &i8Ud5, &m8Ud5, nil, ke, &e5rtm)
+var sSHPS = f("oAuthCompleteRedirectUrl", &pString, nil, nil, ks, &eSHPS)
+var sNAcP = f("proactiveRefreshTokenRenewal", &i13r5, &m13r5, nil, kT, &eNAcP)
+var slODV = s(&ilODV, &mlODV, nil, kT, &elODV)
+var sA8YM = f("oAuthCompleteRedirectUrl", &pString, nil, nil, ks, &eA8YM)
+var svnG0 = f("proactiveRefreshTokenRenewal", &i13r5, &m13r5, nil, kT, &evnG0)
+var sed3W = s(&ied3W, nil, nil, ks, &eed3W)
+var sWppH = s(&iWppH, &mWppH, nil, ke, &eWppH)
+var s42JJ = f("PUSH", &pUnit, nil, nil, kT, &e42JJ)
+var sqqFK = s(&iqqFK, nil, nil, ks, &eqqFK)
+var sjaZt = s(&ijaZt, &mjaZt, nil, ke, &ejaZt)
+var sH01g = f("HTTP", &pUnit, nil, nil, kT, &eH01g)
+var s7yl3 = s(&i7yl3, &m7yl3, nil, ke, &e7yl3)
+var slwal = f("IN_PROGRESS", &pUnit, nil, nil, kT, &elwal)
+var shg9q = f("CANCELED", &pUnit, nil, nil, kT, &ehg9q)
+var s2vOi = f("COMPLETED", &pUnit, nil, nil, kT, &e2vOi)
+var s3tiM = f("DELETION_IN_PROGRESS", &pUnit, nil, nil, kT, &e3tiM)
+var s2nRI = f("SCHEDULED", &pUnit, nil, nil, kT, &e2nRI)
+var sa3yA = s(&ia3yA, nil, nil, ks, &ea3yA)
+var sP3dv = s(&iP3dv, &mP3dv, nil, kT, &eP3dv)
+var sVBEh = f("AbortConfigCriteriaList", &ixTmr, &mxTmr, nil, kL, &eVBEh)
+var sJbjS = s(&iJbjS, nil, nil, ks, &eJbjS)
+var sDNk7 = s(&iDNk7, nil, nil, ks, &eDNk7)
+var ssC5V = s(&isC5V, &msC5V, nil, kL, &esC5V)
+var sdrUx = f("member", &ifSzT, &mfSzT, nil, kT, &edrUx)
+var sIwT3 = s(&iIwT3, nil, &t85, ks, &eIwT3)
+var sfSzT = s(&ifSzT, &mfSzT, nil, kT, &efSzT)
+var sKm6K = f("TaskConfigurationId", &iDNk7, nil, nil, ks, &eKm6K)
+var s11Pu = f("Name", &iIwT3, nil, &t86, ks, &e11Pu)
+var swhJQ = f("CreatedAt", &i03K6, nil, nil, kt, &ewhJQ)
+var sl8Mq = s(&il8Mq, &ml8Mq, nil, kT, &el8Mq)
+var sSTXV = f("RetryConfigCriteria", &iCT9P, &mCT9P, nil, kL, &eSTXV)
+var sUYiy = s(&iUYiy, &mUYiy, nil, kT, &eUYiy)
+var sdnGb = f("ExponentialRolloutRate", &ihimM, &mhimM, nil, kT, &ednGb)
+var szRze = f("MaximumPerMinute", &iHTPy, nil, nil, ki, &ezRze)
+var sqe5N = s(&iqe5N, &mqe5N, nil, ke, &eqe5N)
+var s9Y6k = f("QUEUED", &pUnit, nil, nil, kT, &e9Y6k)
+var slIAh = f("IN_PROGRESS", &pUnit, nil, nil, kT, &elIAh)
+var sAzle = f("SUCCEEDED", &pUnit, nil, nil, kT, &eAzle)
+var sPh9P = f("FAILED", &pUnit, nil, nil, kT, &ePh9P)
+var sbe2V = f("TIMED_OUT", &pUnit, nil, nil, kT, &ebe2V)
+var s631K = f("REJECTED", &pUnit, nil, nil, kT, &e631K)
+var sCRDA = f("REMOVED", &pUnit, nil, nil, kT, &eCRDA)
+var s9gKS = f("CANCELED", &pUnit, nil, nil, kT, &e9gKS)
+var soaxt = s(&ioaxt, &moaxt, nil, kT, &eoaxt)
+var sgSnJ = f("TaskExecutionSummary", &ify6W, &mfy6W, nil, kT, &egSnJ)
+var swMlG = f("ManagedThingId", &ilZYA, nil, nil, ks, &ewMlG)
+var s6ngT = s(&i6ngT, &m6ngT, nil, kL, &e6ngT)
+var sZMJP = f("member", &ioaxt, &moaxt, nil, kT, &eZMJP)
+var sfy6W = s(&ify6W, &mfy6W, nil, kT, &efy6W)
+var s12hp = f("ExecutionNumber", &i5XOx, nil, nil, kl, &e12hp)
+var szEzf = f("LastUpdatedAt", &iLfrx, nil, nil, kt, &ezEzf)
+var sdK5O = f("QueuedAt", &iKudp, nil, nil, kt, &edK5O)
+var swXuT = f("RetryAttempt", &ivJ79, nil, nil, ki, &ewXuT)
+var sMBdj = f("StartedAt", &i3YzQ, nil, nil, kt, &eMBdj)
+var shSne = f("Status", &iqe5N, &mqe5N, nil, ke, &ehSne)
+var sOQus = s(&iOQus, nil, nil, ks, &eOQus)
+var shpAG = s(&ihpAG, &mhpAG, nil, kL, &ehpAG)
+var sr7V8 = f("member", &inCZy, &mnCZy, nil, kT, &er7V8)
+var svOkY = s(&ivOkY, &mvOkY, nil, kT, &evOkY)
+var sPL73 = f("EndBehavior", &i8QMl, &m8QMl, nil, ke, &ePL73)
+var sjwoi = f("EndTime", &iq966, nil, nil, ks, &ejwoi)
+var sc0Xu = f("MaintenanceWindows", &irVPu, &mrVPu, nil, kL, &ec0Xu)
+var ssqnb = f("StartTime", &iiJN0, nil, nil, ks, &esqnb)
+var snCZy = s(&inCZy, &mnCZy, nil, kT, &enCZy)
+var sPkOI = f("TaskId", &iOQus, nil, nil, ks, &ePkOI)
+var shMR8 = f("TaskArn", &iJbjS, nil, nil, ks, &ehMR8)
+var sKGgV = f("CreatedAt", &i03K6, nil, nil, kt, &eKGgV)
+var sXzS8 = f("LastUpdatedAt", &iLfrx, nil, nil, kt, &eXzS8)
+var sdjeS = f("TaskConfigurationId", &iDNk7, nil, nil, ks, &edjeS)
+var sqIYU = f("Status", &i7yl3, &m7yl3, nil, ke, &eqIYU)
+var s5C7Y = s(&i5C7Y, &m5C7Y, nil, kT, &e5C7Y)
+var sRWrs = f("InProgressTimeoutInMinutes", &iu22j, nil, nil, kl, &eRWrs)
+var sKo7E = s(&iKo7E, &mKo7E, nil, ke, &eKo7E)
+var stWDl = f("ONE_TIME", &pUnit, nil, nil, kT, &etWDl)
+var sKGEe = f("CONTINUOUS", &pUnit, nil, nil, kT, &eKGEe)
+var s4STZ = s(&i4STZ, nil, &t85, ks, &e4STZ)
+var sff1t = s(&iff1t, nil, nil, ks, &eff1t)
+var s13r5 = s(&i13r5, &m13r5, nil, kT, &e13r5)
+var sIoYr = f("enabled", &pBoolean, nil, nil, kz, &eIoYr)
+var sGhso = f("DaysBeforeRenewal", &pInteger, nil, nil, ki, &eGhso)
+var swvJQ = s(&iwvJQ, nil, nil, ks, &ewvJQ)
+var sJ6dN = s(&iJ6dN, &mJ6dN, nil, ke, &eJ6dN)
+var s0W6N = f("ZWAVE", &pUnit, nil, nil, kT, &e0W6N)
+var suHcS = f("ZIGBEE", &pUnit, nil, nil, kT, &euHcS)
+var sBZzS = f("CUSTOM", &pUnit, nil, nil, kT, &eBZzS)
+var sXtWV = s(&iXtWV, nil, nil, ks, &eXtWV)
+var scaia = s(&icaia, nil, nil, ks, &ecaia)
+var sWJ3s = s(&iWJ3s, &mWJ3s, nil, kL, &eWJ3s)
+var sP1Au = f("member", &ijIfl, &mjIfl, nil, kT, &eP1Au)
+var sbCZO = s(&ibCZO, nil, nil, ks, &ebCZO)
+var sNfI4 = s(&iNfI4, &mNfI4, nil, ke, &eNfI4)
+var sx7hu = f("CREATE_IN_PROGRESS", &pUnit, nil, nil, kT, &ex7hu)
+var s4QKx = f("CREATE_FAILED", &pUnit, nil, nil, kT, &e4QKx)
+var sPxjn = f("CREATED", &pUnit, nil, nil, kT, &ePxjn)
+var sjnQz = f("DELETE_IN_PROGRESS", &pUnit, nil, nil, kT, &ejnQz)
+var ssfeM = f("DELETE_FAILED", &pUnit, nil, nil, kT, &esfeM)
+var sjIfl = s(&ijIfl, &mjIfl, nil, kT, &ejIfl)
+var sS6pQ = f("Name", &ibCZO, nil, nil, ks, &eS6pQ)
+var sqqdh = f("Id", &icaia, nil, nil, ks, &eqqdh)
+var sTs08 = f("Arn", &iXtWV, nil, nil, ks, &eTs08)
+var sdyIe = f("ProvisioningType", &iK1h4, &mK1h4, nil, ke, &edyIe)
+var so2WT = f("Status", &iNfI4, &mNfI4, nil, ke, &eo2WT)
+var sal0p = s(&ial0p, &mal0p, nil, ke, &eal0p)
+var scMga = f("UNASSOCIATED", &pUnit, nil, nil, kT, &ecMga)
+var sCSOB = f("PRE_ASSOCIATED", &pUnit, nil, nil, kT, &eCSOB)
+var sjClW = f("DISCOVERED", &pUnit, nil, nil, kT, &ejClW)
+var sigIL = f("ACTIVATED", &pUnit, nil, nil, kT, &eigIL)
+var sIDiX = f("DELETION_FAILED", &pUnit, nil, nil, kT, &eIDiX)
+var sIFWW = f("DELETE_IN_PROGRESS", &pUnit, nil, nil, kT, &eIFWW)
+var sDPvv = f("ISOLATED", &pUnit, nil, nil, kT, &eDPvv)
+var snit9 = f("DELETED", &pUnit, nil, nil, kT, &enit9)
+var sK1h4 = s(&iK1h4, &mK1h4, nil, ke, &eK1h4)
+var sl2LJ = f("FLEET_PROVISIONING", &pUnit, nil, nil, kT, &el2LJ)
+var sfJNj = f("JITR", &pUnit, nil, nil, kT, &efJNj)
+var sHnWj = s(&iHnWj, &mHnWj, nil, kT, &eHnWj)
+var speHe = f("AbortConfig", &iP3dv, &mP3dv, nil, kT, &epeHe)
+var skaRv = f("RolloutConfig", &iUYiy, &mUYiy, nil, kT, &ekaRv)
+var sljTm = f("TimeoutConfig", &i5C7Y, &m5C7Y, nil, kT, &eljTm)
+var sKudp = s(&iKudp, nil, nil, kt, &eKudp)
+var svunP = s(&ivunP, &mvunP, &t91, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sPVt0 = f("ResourceId", &iltqf, nil, nil, ks, &ePVt0)
+var szgDS = f("ResourceType", &iwzbU, nil, nil, ks, &ezgDS)
+var svJ79 = s(&ivJ79, nil, nil, ki, &evJ79)
+var snEbL = s(&inEbL, &mnEbL, nil, kT, &enEbL)
+var s8OS0 = f("FailureType", &iL6Ug, &mL6Ug, nil, ke, &e8OS0)
+var s0Vei = f("MinNumberOfRetries", &i1tiq, nil, nil, ki, &e0Vei)
+var sCT9P = s(&iCT9P, &mCT9P, nil, kL, &eCT9P)
+var svdDN = f("member", &inEbL, &mnEbL, nil, kT, &evdDN)
+var sL6Ug = s(&iL6Ug, &mL6Ug, nil, ke, &eL6Ug)
+var sKNEk = f("FAILED", &pUnit, nil, nil, kT, &eKNEk)
+var suGGb = f("TIMED_OUT", &pUnit, nil, nil, kT, &euGGb)
+var smzSi = f("ALL", &pUnit, nil, nil, kT, &emzSi)
+var scrw3 = s(&icrw3, &mcrw3, nil, ke, &ecrw3)
+var svMS5 = f("CONTROLLER", &pUnit, nil, nil, kT, &evMS5)
+var srTu1 = f("DEVICE", &pUnit, nil, nil, kT, &erTu1)
+var s4bEq = s(&i4bEq, &m4bEq, nil, kT, &e4bEq)
+var sn4Mc = f("numberOfNotifiedThings", &iy3ow, nil, nil, ki, &en4Mc)
+var sbc7l = f("numberOfSucceededThings", &i0CVL, nil, nil, ki, &ebc7l)
+var s87r9 = s(&i87r9, &m87r9, nil, kT, &e87r9)
+var sNl9M = f("LogLevel", &iEq02, &mEq02, nil, ke, &eNl9M)
+var swYTg = f("LogFlushLevel", &iEq02, &mEq02, nil, ke, &ewYTg)
+var s6G6O = f("LocalStoreLocation", &iUBwj, nil, nil, ks, &e6G6O)
+var sB1Kz = f("LocalStoreFileRotationMaxFiles", &iJncc, nil, nil, ki, &eB1Kz)
+var sUSjn = f("LocalStoreFileRotationMaxBytes", &iVSfO, nil, nil, ki, &eUSjn)
+var snYpX = f("UploadLog", &ipJsh, nil, nil, kz, &enYpX)
+var slvgg = f("UploadPeriodMinutes", &ipncY, nil, nil, ki, &elvgg)
+var sLwas = f("DeleteLocalStoreAfterUpload", &iMkj1, nil, nil, kz, &eLwas)
+var s3UjR = s(&i3UjR, nil, nil, ks, &e3UjR)
+var sWMZB = s(&iWMZB, &mWMZB, nil, kT, &eWMZB)
+var sJDl7 = f("DurationInMinutes", &iHiVd, nil, nil, ki, &eJDl7)
+var sgUlg = f("StartTime", &iGYCb, nil, nil, ks, &egUlg)
+var srVPu = s(&irVPu, &mrVPu, nil, kL, &erVPu)
+var sYVpT = f("member", &iWMZB, &mWMZB, nil, kT, &eYVpT)
+var siJN0 = s(&iiJN0, nil, nil, ks, &eiJN0)
+var s8QMl = s(&i8QMl, &m8QMl, nil, ke, &e8QMl)
+var szUOw = f("STOP_ROLLOUT", &pUnit, nil, nil, kT, &ezUOw)
+var sPMP1 = f("CANCEL", &pUnit, nil, nil, kT, &ePMP1)
+var s7pSm = f("FORCE_CANCEL", &pUnit, nil, nil, kT, &e7pSm)
+var sMWZl = s(&iMWZl, nil, nil, ks, &eMWZl)
+var sDiUw = s(&iDiUw, nil, nil, ks, &eDiUw)
+var sGOgL = s(&iGOgL, nil, nil, ks, &eGOgL)
+var sNoP1 = s(&iNoP1, &mNoP1, nil, ke, &eNoP1)
+var seg7W = f("AWS", &pUnit, nil, nil, kT, &eeg7W)
+var sSYlM = f("ZCL", &pUnit, nil, nil, kT, &eSYlM)
+var spRXb = f("CONNECTOR", &pUnit, nil, nil, kT, &epRXb)
+var s9Yc0 = s(&i9Yc0, &m9Yc0, nil, kL, &e9Yc0)
+var sIDZr = f("member", &icV1j, &mcV1j, nil, kT, &eIDZr)
+var scV1j = s(&icV1j, &mcV1j, nil, kT, &ecV1j)
+var sywH9 = f("SchemaId", &iMWZl, nil, nil, ks, &eywH9)
+var sG8rg = f("Type", &iF3Xt, &mF3Xt, nil, ke, &eG8rg)
+var sCY2I = f("Description", &iDiUw, nil, nil, ks, &eCY2I)
+var stW3n = f("Namespace", &iSP17, nil, nil, ks, &etW3n)
+var s10pp = f("SemanticVersion", &ideyY, nil, nil, ks, &e10pp)
+var sAFy2 = f("Visibility", &ikYbV, &mkYbV, nil, ke, &eAFy2)
+var sSP17 = s(&iSP17, nil, nil, ks, &eSP17)
+var sVPFR = s(&iVPFR, nil, nil, kd, &eVPFR)
+var sF3Xt = s(&iF3Xt, &mF3Xt, nil, ke, &eF3Xt)
+var s5Xh8 = f("CAPABILITY", &pUnit, nil, nil, kT, &e5Xh8)
+var s5xVl = f("DEFINITION", &pUnit, nil, nil, kT, &e5xVl)
+var sdeyY = s(&ideyY, nil, nil, ks, &edeyY)
+var skYbV = s(&ikYbV, &mkYbV, nil, ke, &ekYbV)
+var sHn6G = f("PUBLIC", &pUnit, nil, nil, kT, &eHn6G)
+var s9B3J = f("PRIVATE", &pUnit, nil, nil, kT, &e9B3J)
+var sh3aE = s(&ih3aE, &mh3aE, nil, kT, &eh3aE)
+var snBMY = f("arn", &iAW6P, nil, nil, ks, &enBMY)
+var sP32S = f("versionId", &iHEhA, nil, nil, ks, &eP32S)
+var sAW6P = s(&iAW6P, nil, nil, ks, &eAW6P)
+var sHEhA = s(&iHEhA, nil, nil, ks, &eHEhA)
+var s8Ix6 = s(&i8Ix6, nil, &t85, ks, &e8Ix6)
+var s0a0b = s(&i0a0b, &m0a0b, &t92, kT, &e0a0b)
+var sCqnO = f("Message", &iuPT3, nil, nil, ks, &eCqnO)
+var sywKk = s(&iywKk, &mywKk, &t93, kT, &eywKk)
+var sdz7I = f("Message", &iuPT3, nil, nil, ks, &edz7I)
+var st1yW = s(&it1yW, nil, nil, kt, &et1yW)
+var sXixK = s(&iXixK, nil, nil, ks, &eXixK)
+var sHGVi = s(&iHGVi, nil, nil, ks, &eHGVi)
+var sa3My = s(&ia3My, nil, nil, ks, &ea3My)
+var s3YzQ = s(&i3YzQ, nil, nil, kt, &e3YzQ)
+var sGYCb = s(&iGYCb, nil, nil, ks, &eGYCb)
+var s26IH = s(&i26IH, &m26IH, nil, kL, &e26IH)
+var sPgGF = f("member", &i9QvR, &m9QvR, nil, kT, &ePgGF)
+var s9QvR = s(&i9QvR, &m9QvR, nil, kT, &e9QvR)
+var sP43F = f("id", &iGOgL, nil, nil, ks, &eP43F)
+var s4c7j = f("name", &iVBIA, nil, nil, ks, &e4c7j)
+var s0qSI = f("version", &im9aw, nil, nil, ks, &e0qSI)
+var sjjeI = f("properties", &iQGfG, nil, &t86, kd, &ejjeI)
+var s63bP = s(&i63bP, &m63bP, nil, kT, &e63bP)
+var sSWPj = f("endpointId", &iGn3Q, nil, nil, ks, &eSWPj)
+var sHw61 = f("capabilities", &i26IH, &m26IH, nil, kL, &eHw61)
+var s45xw = s(&i45xw, &m45xw, nil, kL, &e45xw)
+var s61Fc = f("member", &i63bP, &m63bP, nil, kT, &e61Fc)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var sKRKN = s(&iKRKN, &mKRKN, &t85, kM, &eKRKN)
+var sH8Qe = f("key", &inU9A, nil, nil, ks, &eH8Qe)
+var sr0GT = f("value", &iH8rv, nil, nil, ks, &er0GT)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sh94q = s(&ih94q, &mh94q, nil, kL, &eh94q)
+var sbp0B = f("member", &pString, nil, nil, ks, &ebp0B)
+var s1QR4 = s(&i1QR4, &m1QR4, nil, kT, &e1QR4)
+var swzfE = f("NumberOfCanceledThings", &pInteger, nil, nil, ki, &ewzfE)
+var sjB1b = f("NumberOfFailedThings", &pInteger, nil, nil, ki, &ejB1b)
+var sqPyF = f("NumberOfInProgressThings", &pInteger, nil, nil, ki, &eqPyF)
+var sXprp = f("numberOfQueuedThings", &pInteger, nil, nil, ki, &eXprp)
+var s4um8 = f("numberOfRejectedThings", &pInteger, nil, nil, ki, &e4um8)
+var sMZji = f("numberOfRemovedThings", &pInteger, nil, nil, ki, &eMZji)
+var sPzG9 = f("numberOfSucceededThings", &pInteger, nil, nil, ki, &ePzG9)
+var sq9QR = f("numberOfTimedOutThings", &pInteger, nil, nil, ki, &eq9QR)
+var sivuO = f("processingTargets", &ih94q, &mh94q, nil, kL, &eivuO)
+var sD7LF = s(&iD7LF, nil, &t85, ks, &eD7LF)
+var sElsC = s(&iElsC, nil, nil, kx, &eElsC)
+var sOkKV = s(&iOkKV, &mOkKV, &t94, kT, &eOkKV)
+var smGb8 = f("Message", &iuPT3, nil, nil, ks, &emGb8)
+var sUWMG = s(&iUWMG, nil, nil, ki, &eUWMG)
+var s8Ud5 = s(&i8Ud5, &m8Ud5, nil, ke, &e8Ud5)
+var sNgZi = f("HTTP_BASIC", &pUnit, nil, nil, kT, &eNgZi)
+var srwoR = f("REQUEST_BODY_CREDENTIALS", &pUnit, nil, nil, kT, &erwoR)
+var sC3nH = s(&iC3nH, nil, nil, ks, &eC3nH)
+var sR7TL = s(&iR7TL, nil, nil, ks, &eR7TL)
+var sZNCy = s(&iZNCy, &mZNCy, &t95, kT, &eZNCy)
+var sPGSX = f("Message", &iuPT3, nil, nil, ks, &ePGSX)
+var sFw2G = s(&iFw2G, nil, &t85, ks, &eFw2G)
+var sN0WB = s(&iN0WB, nil, nil, kt, &eN0WB)
+var spJsh = s(&ipJsh, nil, nil, kz, &epJsh)
+var spncY = s(&ipncY, nil, nil, ki, &epncY)
+var sOfYK = s(&iOfYK, &mOfYK, &t89, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var soLoI = s(&ioLoI, nil, nil, kd, &eoLoI)
+var sQsTi = s(&iQsTi, &mQsTi, nil, kT, &eQsTi)
+var srDKH = f("EnableAsProvisioner", &il397, nil, nil, kz, &erDKH)
+var sgNqL = f("EnableAsProvisionee", &iYoTW, nil, nil, kz, &egNqL)
+var sLyuE = f("TimeoutInMinutes", &iUWMG, nil, nil, ki, &eLyuE)
+var s5DAp = s(&i5DAp, &m5DAp, nil, kT, &e5DAp)
+var shZQE = f("ClientToken", &iMQq9, nil, nil, ks, &ehZQE)
+var sZ2IP = f("ConnectorDestinationId", &ianjr, nil, nil, ks, &eZ2IP)
+var sqKsy = f("Name", &i88Tl, nil, nil, ks, &eqKsy)
+var sFsXC = f("Description", &ilzuA, nil, nil, ks, &eFsXC)
+var sbmZt = f("Tags", &iKRKN, &mKRKN, &t86, kM, &ebmZt)
+var sSLJD = f("GeneralAuthorization", &ieZTm, &meZTm, nil, kT, &eSLJD)
+var s0F5X = s(&i0F5X, &m0F5X, nil, kT, &e0F5X)
+var sDjB4 = f("OAuthAuthorizationUrl", &iJgF6, nil, &t86, ks, &eDjB4)
+var scZ0l = f("AccountAssociationId", &iyFJb, nil, nil, ks, &ecZ0l)
+var s9VxS = f("AssociationState", &iKGmc, &mKGmc, nil, ke, &e9VxS)
+var sVPJj = f("Arn", &iAGiP, nil, nil, ks, &eVPJj)
+var sKI80 = s(&iKI80, &mKI80, nil, kT, &eKI80)
+var sfBbf = f("Name", &iKtJd, nil, nil, ks, &efBbf)
+var sBxGd = f("EndpointConfig", &iD4Je, &mD4Je, nil, kT, &eBxGd)
+var sl8oO = f("Description", &i8Wtj, nil, nil, ks, &el8oO)
+var sAPL5 = f("EndpointType", &iRWh6, &mRWh6, nil, ke, &eAPL5)
+var sBKyM = f("ClientToken", &iMQq9, nil, nil, ks, &eBKyM)
+var sOAP5 = s(&iOAP5, &mOAP5, nil, kT, &eOAP5)
+var soi61 = f("Id", &ivnRI, nil, nil, ks, &eoi61)
+var spvwa = s(&ipvwa, &mpvwa, nil, kT, &epvwa)
+var sWZ04 = f("Name", &iQS5d, nil, nil, ks, &eWZ04)
+var shUAO = f("Description", &ipW86, nil, nil, ks, &ehUAO)
+var sLQTQ = f("CloudConnectorId", &ivnRI, nil, nil, ks, &eLQTQ)
+var spUuO = f("AuthType", &ioJTG, &moJTG, nil, ke, &epUuO)
+var sO6l4 = f("AuthConfig", &iGyU0, &mGyU0, nil, kT, &eO6l4)
+var sVMNN = f("SecretsManager", &ih3aE, &mh3aE, nil, kT, &eVMNN)
+var syXhp = f("ClientToken", &iMQq9, nil, nil, ks, &eyXhp)
+var suI3R = s(&iuI3R, &muI3R, nil, kT, &euI3R)
+var sqezS = f("Id", &ianjr, nil, nil, ks, &eqezS)
+var sT2Wd = s(&iT2Wd, &mT2Wd, nil, kT, &eT2Wd)
+var sfO0K = f("Name", &ijJup, nil, &t86, ks, &efO0K)
+var saJ9w = f("ClientToken", &iMQq9, nil, nil, ks, &eaJ9w)
+var stLSc = f("Tags", &iKRKN, &mKRKN, &t86, kM, &etLSc)
+var snG9k = s(&inG9k, &mnG9k, nil, kT, &enG9k)
+var sL6AL = f("Id", &iPXc5, nil, nil, ks, &eL6AL)
+var sILBf = f("Arn", &i3INK, nil, nil, ks, &eILBf)
+var s7h6E = f("CreatedAt", &iw6NR, nil, nil, kt, &e7h6E)
+var s9XZm = s(&i9XZm, &m9XZm, nil, kT, &e9XZm)
+var sWNes = f("DeliveryDestinationArn", &icy23, nil, nil, ks, &eWNes)
+var s473V = f("DeliveryDestinationType", &iFQ9c, &mFQ9c, nil, ke, &e473V)
+var szhbG = f("Name", &isJ7e, nil, nil, ks, &ezhbG)
+var sgJiq = f("RoleArn", &iEjhU, nil, nil, ks, &egJiq)
+var spTjr = f("ClientToken", &iMQq9, nil, nil, ks, &epTjr)
+var srrUm = f("Description", &it6zS, nil, nil, ks, &errUm)
+var sIMc7 = f("Tags", &iKRKN, &mKRKN, &t86, kM, &eIMc7)
+var swi1D = s(&iwi1D, &mwi1D, nil, kT, &ewi1D)
+var snqqC = f("Name", &isJ7e, nil, nil, ks, &enqqC)
+var sNSlq = s(&iNSlq, &mNSlq, nil, kT, &eNSlq)
+var ssmAz = f("ResourceType", &iHGVi, nil, nil, ks, &esmAz)
+var srr6Q = f("ResourceId", &iXixK, nil, nil, ks, &err6Q)
+var swL4B = f("EventLogLevel", &iEq02, &mEq02, nil, ke, &ewL4B)
+var sw9XR = f("ClientToken", &iMQq9, nil, nil, ks, &ew9XR)
+var sxfoV = s(&ixfoV, &mxfoV, nil, kT, &exfoV)
+var skDkk = f("Id", &ikeyq, nil, nil, ks, &ekDkk)
+var smjV1 = s(&imjV1, &mmjV1, nil, kT, &emjV1)
+var sgXqs = f("Role", &icrw3, &mcrw3, nil, ke, &egXqs)
+var srCOU = f("Owner", &i4STZ, nil, &t86, ks, &erCOU)
+var su9ox = f("CredentialLockerId", &iPXc5, nil, nil, ks, &eu9ox)
+var sEMTS = f("AuthenticationMaterial", &iJY25, nil, &t86, ks, &eEMTS)
+var sK8Q6 = f("AuthenticationMaterialType", &iTgoj, &mTgoj, nil, ke, &eK8Q6)
+var s8n1Y = f("WiFiSimpleSetupConfiguration", &iQsTi, &mQsTi, nil, kT, &e8n1Y)
+var sk9pn = f("SerialNumber", &i8Ix6, nil, &t86, ks, &ek9pn)
+var sdaKE = f("Brand", &iOgQs, nil, &t86, ks, &edaKE)
+var sYe5w = f("Model", &inZkT, nil, &t86, ks, &eYe5w)
+var s5UPC = f("Name", &iLDAO, nil, nil, ks, &e5UPC)
+var smrwi = f("CapabilityReport", &i0aWa, &m0aWa, nil, kT, &emrwi)
+var sOsEd = f("CapabilitySchemas", &ifWdQ, &mfWdQ, nil, kL, &eOsEd)
+var s30Pq = f("Capabilities", &ip1dz, nil, nil, ks, &e30Pq)
+var sSkvD = f("ClientToken", &iMQq9, nil, nil, ks, &eSkvD)
+var svNKF = f("Classification", &iPzSf, nil, &t86, ks, &evNKF)
+var sYIme = f("Tags", &iKRKN, &mKRKN, &t86, kM, &eYIme)
+var sSRT8 = f("MetaData", &iTcb0, &mTcb0, nil, kM, &eSRT8)
+var s8krf = s(&i8krf, &m8krf, nil, kT, &e8krf)
+var skaA5 = f("Id", &ilZYA, nil, nil, ks, &ekaA5)
+var sPaEe = f("Arn", &inCSJ, nil, nil, ks, &ePaEe)
+var skzNJ = f("CreatedAt", &i03K6, nil, nil, kt, &ekzNJ)
+var sZMfg = s(&iZMfg, &mZMfg, nil, kT, &eZMfg)
+var s3fJO = f("EventType", &iTc7z, &mTc7z, nil, ke, &e3fJO)
+var sPGfT = f("DestinationName", &isJ7e, nil, nil, ks, &ePGfT)
+var slKEf = f("ClientToken", &iMQq9, nil, nil, ks, &elKEf)
+var sA7lS = f("Tags", &iKRKN, &mKRKN, &t86, kM, &eA7lS)
+var sxaNs = s(&ixaNs, &mxaNs, nil, kT, &exaNs)
+var sw9UC = f("EventType", &iTc7z, &mTc7z, nil, ke, &ew9UC)
+var sNyQW = s(&iNyQW, &mNyQW, nil, kT, &eNyQW)
+var s8DJH = f("Description", &ied3W, nil, nil, ks, &e8DJH)
+var sTqOh = f("Name", &iIwT3, nil, &t86, ks, &eTqOh)
+var sJYin = f("PushConfig", &iHnWj, &mHnWj, nil, kT, &eJYin)
+var sjKGz = f("ClientToken", &iMQq9, nil, nil, ks, &ejKGz)
+var sWWYC = s(&iWWYC, &mWWYC, nil, kT, &eWWYC)
+var sC9eH = f("TaskConfigurationId", &iDNk7, nil, nil, ks, &eC9eH)
+var sfB2w = s(&ifB2w, &mfB2w, nil, kT, &efB2w)
+var sk1f6 = f("Description", &ied3W, nil, nil, ks, &ek1f6)
+var sQiNq = f("S3Url", &i3UjR, nil, nil, ks, &eQiNq)
+var s8Xfm = f("Protocol", &ijaZt, &mjaZt, nil, ke, &e8Xfm)
+var sSTKQ = f("Target", &ih94q, &mh94q, nil, kL, &eSTKQ)
+var sK9Ci = f("TaskConfigurationId", &iDNk7, nil, nil, ks, &eK9Ci)
+var sDmiA = f("OtaMechanism", &iWppH, &mWppH, nil, ke, &eDmiA)
+var szLkv = f("OtaType", &iKo7E, &mKo7E, nil, ke, &ezLkv)
+var sFQnr = f("OtaTargetQueryString", &ia3yA, nil, nil, ks, &eFQnr)
+var sd7iV = f("ClientToken", &iMQq9, nil, nil, ks, &ed7iV)
+var sxd26 = f("OtaSchedulingConfig", &ivOkY, &mvOkY, nil, kT, &exd26)
+var s0aOH = f("OtaTaskExecutionRetryConfig", &il8Mq, &ml8Mq, nil, kT, &e0aOH)
+var skT6j = f("Tags", &iKRKN, &mKRKN, &t86, kM, &ekT6j)
+var sZD07 = s(&iZD07, &mZD07, nil, kT, &eZD07)
+var shCAl = f("TaskId", &iOQus, nil, nil, ks, &ehCAl)
+var sloh8 = f("TaskArn", &iJbjS, nil, nil, ks, &eloh8)
+var sLcUS = f("Description", &ied3W, nil, nil, ks, &eLcUS)
+var sSgnq = s(&iSgnq, &mSgnq, nil, kT, &eSgnq)
+var sKWZj = f("ProvisioningType", &iK1h4, &mK1h4, nil, ke, &eKWZj)
+var s99x8 = f("CaCertificate", &i42qs, nil, &t86, ks, &e99x8)
+var sDqB0 = f("ClaimCertificate", &itT51, nil, &t86, ks, &eDqB0)
+var svk1z = f("Name", &ibCZO, nil, nil, ks, &evk1z)
+var sXQGd = f("ClientToken", &iMQq9, nil, nil, ks, &eXQGd)
+var sZ30e = f("Tags", &iKRKN, &mKRKN, &t86, kM, &eZ30e)
+var s52Er = s(&i52Er, &m52Er, nil, kT, &e52Er)
+var sAjWl = f("Arn", &iXtWV, nil, nil, ks, &eAjWl)
+var sO510 = f("Name", &ibCZO, nil, nil, ks, &eO510)
+var scPGA = f("ProvisioningType", &iK1h4, &mK1h4, nil, ke, &ecPGA)
+var sZFJ8 = f("Id", &icaia, nil, nil, ks, &eZFJ8)
+var sHepK = f("Status", &iNfI4, &mNfI4, nil, ke, &eHepK)
+var spqgz = f("ClaimCertificate", &itT51, nil, &t86, ks, &epqgz)
+var sTqTa = f("ClaimCertificatePrivateKey", &i3XS3, nil, &t86, ks, &eTqTa)
+var swAeS = s(&iwAeS, &mwAeS, nil, kT, &ewAeS)
+var sM2Iw = f("AccountAssociationId", &iyFJb, nil, &t96, ks, &eM2Iw)
+var seTFv = s(&ieTFv, &meTFv, nil, kT, &eeTFv)
+var skpRs = f("Identifier", &ivnRI, nil, &t96, ks, &ekpRs)
+var sjnXc = s(&ijnXc, &mjnXc, nil, kT, &ejnXc)
+var sLbIy = f("Identifier", &ianjr, nil, &t96, ks, &eLbIy)
+var s0PI7 = s(&i0PI7, &m0PI7, nil, kT, &e0PI7)
+var sFckQ = f("Identifier", &iPXc5, nil, &t96, ks, &eFckQ)
+var sD1xd = s(&iD1xd, &mD1xd, nil, kT, &eD1xd)
+var s4fXQ = f("Name", &isJ7e, nil, &t96, ks, &e4fXQ)
+var sTnXF = s(&iTnXF, &mTnXF, nil, kT, &eTnXF)
+var s0qig = f("Id", &ikeyq, nil, &t96, ks, &e0qig)
+var sFBh6 = s(&iFBh6, &mFBh6, nil, kT, &eFBh6)
+var sm6SZ = f("Identifier", &ilZYA, nil, &t96, ks, &em6SZ)
+var s4DNU = f("Force", &pBoolean, nil, &t97, kz, &e4DNU)
+var s5Jpu = s(&i5Jpu, &m5Jpu, nil, kT, &e5Jpu)
+var soUr8 = f("EventType", &iTc7z, &mTc7z, &t96, ke, &eoUr8)
+var sL6Cj = s(&iL6Cj, &mL6Cj, nil, kT, &eL6Cj)
+var sve2A = f("Identifier", &iDNk7, nil, &t96, ks, &eve2A)
+var sg4ro = s(&ig4ro, &mg4ro, nil, kT, &eg4ro)
+var se4xT = f("Identifier", &iOQus, nil, &t96, ks, &ee4xT)
+var siqGf = s(&iiqGf, &miqGf, nil, kT, &eiqGf)
+var sCs64 = f("Identifier", &icaia, nil, &t96, ks, &eCs64)
+var sVeF1 = s(&iVeF1, &mVeF1, nil, kT, &eVeF1)
+var sfCAU = f("ManagedThingId", &ilZYA, nil, nil, ks, &efCAU)
+var sC1yN = f("AccountAssociationId", &iyFJb, nil, nil, ks, &eC1yN)
+var sHwfu = s(&iHwfu, &mHwfu, nil, kT, &eHwfu)
+var sQlIP = f("AccountAssociationId", &iyFJb, nil, &t96, ks, &eQlIP)
+var s3XEi = s(&i3XEi, &m3XEi, nil, kT, &e3XEi)
+var sCLZL = f("AccountAssociationId", &iyFJb, nil, nil, ks, &eCLZL)
+var sodAZ = f("AssociationState", &iKGmc, &mKGmc, nil, ke, &eodAZ)
+var sVeJS = f("ErrorMessage", &irsvv, nil, nil, ks, &eVeJS)
+var s3KEK = f("ConnectorDestinationId", &ianjr, nil, nil, ks, &e3KEK)
+var skgrN = f("Name", &i88Tl, nil, nil, ks, &ekgrN)
+var sYq3J = f("Description", &ilzuA, nil, nil, ks, &eYq3J)
+var sHO4W = f("Arn", &iAGiP, nil, nil, ks, &eHO4W)
+var stQvl = f("OAuthAuthorizationUrl", &iJgF6, nil, &t86, ks, &etQvl)
+var sScDt = f("Tags", &iKRKN, &mKRKN, &t86, kM, &eScDt)
+var s85Fc = f("GeneralAuthorization", &ieZTm, &meZTm, nil, kT, &e85Fc)
+var sTU58 = s(&iTU58, &mTU58, nil, kT, &eTU58)
+var s39gO = f("Identifier", &ivnRI, nil, &t96, ks, &e39gO)
+var sHTVP = s(&iHTVP, &mHTVP, nil, kT, &eHTVP)
+var stxa2 = f("Name", &iKtJd, nil, nil, ks, &etxa2)
+var sFhZb = f("EndpointConfig", &iD4Je, &mD4Je, nil, kT, &eFhZb)
+var s50L1 = f("Description", &i8Wtj, nil, nil, ks, &e50L1)
+var sXF2V = f("EndpointType", &iRWh6, &mRWh6, nil, ke, &eXF2V)
+var sUP3C = f("Id", &ivnRI, nil, nil, ks, &eUP3C)
+var sNKg4 = f("Type", &iWEK6, &mWEK6, nil, ke, &eNKg4)
+var s6CzU = s(&i6CzU, &m6CzU, nil, kT, &e6CzU)
+var sD7Af = f("Identifier", &ianjr, nil, &t96, ks, &eD7Af)
+var sJi30 = s(&iJi30, &mJi30, nil, kT, &eJi30)
+var shhW6 = f("Name", &iQS5d, nil, nil, ks, &ehhW6)
+var sWzfk = f("Description", &ipW86, nil, nil, ks, &eWzfk)
+var sJGsG = f("CloudConnectorId", &ivnRI, nil, nil, ks, &eJGsG)
+var sPIQz = f("Id", &ianjr, nil, nil, ks, &ePIQz)
+var sFmjY = f("AuthType", &ioJTG, &moJTG, nil, ke, &eFmjY)
+var skhBW = f("AuthConfig", &iGyU0, &mGyU0, nil, kT, &ekhBW)
+var s2k9u = f("SecretsManager", &ih3aE, &mh3aE, nil, kT, &e2k9u)
+var sSvZi = f("OAuthCompleteRedirectUrl", &iyKq3, nil, nil, ks, &eSvZi)
+var sLViy = s(&iLViy, &mLViy, nil, kT, &eLViy)
+var sPMgF = f("Identifier", &iPXc5, nil, &t96, ks, &ePMgF)
+var sWY02 = s(&iWY02, &mWY02, nil, kT, &eWY02)
+var sjR5N = f("Id", &iPXc5, nil, nil, ks, &ejR5N)
+var soLaj = f("Arn", &i3INK, nil, nil, ks, &eoLaj)
+var s3x2Z = f("Name", &ijJup, nil, &t86, ks, &e3x2Z)
+var s3e9G = f("CreatedAt", &iw6NR, nil, nil, kt, &e3e9G)
+var sxama = f("Tags", &iKRKN, &mKRKN, &t86, kM, &exama)
+var sn1Th = s(&in1Th, nil, nil, kT, &en1Th)
+var spOGh = s(&ipOGh, &mpOGh, nil, kT, &epOGh)
+var soVqh = f("EndpointAddress", &ixUZR, nil, nil, ks, &eoVqh)
+var sGyHd = s(&iGyHd, nil, nil, kT, &eGyHd)
+var s45JD = s(&i45JD, &m45JD, nil, kT, &e45JD)
+var sM9p9 = f("configurationStatus", &igt6R, &mgt6R, nil, kT, &eM9p9)
+var s2Ody = f("encryptionType", &ig8Uk, &mg8Uk, nil, ke, &e2Ody)
+var sNEts = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eNEts)
+var slzcu = s(&ilzcu, &mlzcu, nil, kT, &elzcu)
+var sgIfu = f("Name", &isJ7e, nil, &t96, ks, &egIfu)
+var sTY0d = s(&iTY0d, &mTY0d, nil, kT, &eTY0d)
+var shpmy = f("Description", &it6zS, nil, nil, ks, &ehpmy)
+var shqxu = f("DeliveryDestinationArn", &icy23, nil, nil, ks, &ehqxu)
+var sMSlS = f("DeliveryDestinationType", &iFQ9c, &mFQ9c, nil, ke, &eMSlS)
+var s2Fyn = f("Name", &isJ7e, nil, nil, ks, &e2Fyn)
+var sHmK4 = f("RoleArn", &iEjhU, nil, nil, ks, &eHmK4)
+var sXTDu = f("CreatedAt", &iWeoy, nil, nil, kt, &eXTDu)
+var s61zW = f("UpdatedAt", &iRhgh, nil, nil, kt, &e61zW)
+var sybbR = f("Tags", &iKRKN, &mKRKN, &t86, kM, &eybbR)
+var syy4R = s(&iyy4R, &myy4R, nil, kT, &eyy4R)
+var sm7Xc = f("Identifier", &iN7t6, nil, &t96, ks, &em7Xc)
+var snKod = s(&inKod, &mnKod, nil, kT, &enKod)
+var s0pQc = f("Id", &iN7t6, nil, nil, ks, &e0pQc)
+var skCbR = f("Arn", &iJQqt, nil, nil, ks, &ekCbR)
+var sH1Nv = f("DiscoveryType", &ijiDV, &mjiDV, nil, ke, &eH1Nv)
+var s5vVY = f("Status", &iNqiF, &mNqiF, nil, ke, &e5vVY)
+var s5sTc = f("StartedAt", &iinTZ, nil, nil, kt, &e5sTc)
+var svWcw = f("ControllerId", &ilZYA, nil, nil, ks, &evWcw)
+var sd1Ul = f("ConnectorAssociationId", &iV4HA, nil, nil, ks, &ed1Ul)
+var sINvD = f("AccountAssociationId", &iyFJb, nil, nil, ks, &eINvD)
+var suHjM = f("FinishedAt", &iKKUs, nil, nil, kt, &euHjM)
+var sACcq = f("Tags", &iKRKN, &mKRKN, &t86, kM, &eACcq)
+var sLkuf = s(&iLkuf, &mLkuf, nil, kT, &eLkuf)
+var scYTi = f("Id", &ikeyq, nil, &t96, ks, &ecYTi)
+var sNCsj = s(&iNCsj, &mNCsj, nil, kT, &eNCsj)
+var sGBSz = f("Id", &ikeyq, nil, nil, ks, &eGBSz)
+var s1O0d = f("ResourceType", &iHGVi, nil, nil, ks, &e1O0d)
+var sqKBP = f("ResourceId", &iXixK, nil, nil, ks, &eqKBP)
+var s8UU1 = f("EventLogLevel", &iEq02, &mEq02, nil, ke, &e8UU1)
+var sqqyo = s(&iqqyo, nil, nil, kT, &eqqyo)
+var sgEs9 = s(&igEs9, &mgEs9, nil, kT, &egEs9)
+var sVhC7 = f("HubTokenTimerExpirySettingInSeconds", &iFONO, nil, nil, kl, &eVhC7)
+var sZYAf = f("UpdatedAt", &iBD01, nil, nil, kt, &eZYAf)
+var sMl0w = s(&iMl0w, &mMl0w, nil, kT, &eMl0w)
+var sFap3 = f("Identifier", &ilZYA, nil, &t96, ks, &eFap3)
+var sjhLh = s(&ijhLh, &mjhLh, nil, kT, &ejhLh)
+var sODot = f("ManagedThingId", &ilZYA, nil, nil, ks, &eODot)
+var sCtpI = f("Capabilities", &ip1dz, nil, nil, ks, &eCtpI)
+var ssMrB = f("CapabilityReport", &i0aWa, &m0aWa, nil, kT, &esMrB)
+var sHFDU = s(&iHFDU, &mHFDU, nil, kT, &eHFDU)
+var slycW = f("Identifier", &ilZYA, nil, &t96, ks, &elycW)
+var skqjl = s(&ikqjl, &mkqjl, nil, kT, &ekqjl)
+var s7xvd = f("ManagedThingId", &ilZYA, nil, nil, ks, &e7xvd)
+var suVxN = f("CertificatePem", &iq9i1, nil, nil, ks, &euVxN)
+var soTa1 = s(&ioTa1, &moTa1, nil, kT, &eoTa1)
+var sLZUW = f("Identifier", &ilZYA, nil, &t96, ks, &eLZUW)
+var s2uMm = s(&i2uMm, &m2uMm, nil, kT, &e2uMm)
+var svW94 = f("ManagedThingId", &ilZYA, nil, nil, ks, &evW94)
+var si1zf = f("Connected", &icuYT, nil, nil, kz, &ei1zf)
+var sIAmy = f("Timestamp", &iEUYs, nil, nil, kt, &eIAmy)
+var sKpAe = f("DisconnectReason", &i2TvG, &m2TvG, nil, ke, &eKpAe)
+var syEhS = s(&iyEhS, &myEhS, nil, kT, &eyEhS)
+var sk5Iv = f("Identifier", &ilZYA, nil, &t96, ks, &ek5Iv)
+var seKJQ = s(&ieKJQ, &meKJQ, nil, kT, &eeKJQ)
+var sdFaK = f("Identifier", &ilZYA, nil, &t96, ks, &edFaK)
+var swcRw = s(&iwcRw, &mwcRw, nil, kT, &ewcRw)
+var shVKo = f("ManagedThingId", &ilZYA, nil, nil, ks, &ehVKo)
+var sWJmp = f("MetaData", &iTcb0, &mTcb0, nil, kM, &eWJmp)
+var sywgs = s(&iywgs, &mywgs, nil, kT, &eywgs)
+var sL3cU = f("Id", &ilZYA, nil, nil, ks, &eL3cU)
+var sI6Wl = f("Arn", &inCSJ, nil, nil, ks, &eI6Wl)
+var swvmS = f("Owner", &i4STZ, nil, &t86, ks, &ewvmS)
+var srreP = f("CredentialLockerId", &iPXc5, nil, nil, ks, &erreP)
+var sF3SM = f("AdvertisedProductId", &iA0dt, nil, nil, ks, &eF3SM)
+var se0v9 = f("Role", &icrw3, &mcrw3, nil, ke, &ee0v9)
+var s5NQt = f("ProvisioningStatus", &ial0p, &mal0p, nil, ke, &e5NQt)
+var slopE = f("Name", &iLDAO, nil, nil, ks, &elopE)
+var sBiBQ = f("Model", &inZkT, nil, &t86, ks, &eBiBQ)
+var sjrHA = f("Brand", &iOgQs, nil, &t86, ks, &ejrHA)
+var sgy08 = f("SerialNumber", &i8Ix6, nil, &t86, ks, &egy08)
+var sAfkx = f("UniversalProductCode", &iFw2G, nil, &t86, ks, &eAfkx)
+var sPtpQ = f("InternationalArticleNumber", &iWL9X, nil, &t86, ks, &ePtpQ)
+var sZ3wt = f("ConnectorPolicyId", &iZITA, nil, nil, ks, &eZ3wt)
+var seY0p = f("ConnectorDestinationId", &ianjr, nil, nil, ks, &eeY0p)
+var sD4gZ = f("ConnectorDeviceId", &izkFX, nil, &t86, ks, &eD4gZ)
+var sqfVO = f("DeviceSpecificKey", &i8R8e, nil, &t86, ks, &eqfVO)
+var sTZCR = f("MacAddress", &iE3mp, nil, &t86, ks, &eTZCR)
+var srQZw = f("ParentControllerId", &iff1t, nil, nil, ks, &erQZw)
+var sqnYS = f("Classification", &iPzSf, nil, &t86, ks, &eqnYS)
+var snbND = f("CreatedAt", &i03K6, nil, nil, kt, &enbND)
+var sVKlK = f("UpdatedAt", &iN0WB, nil, nil, kt, &eVKlK)
+var s8wmk = f("ActivatedAt", &it1yW, nil, nil, kt, &e8wmk)
+var sjT2Y = f("HubNetworkMode", &ioPcd, &moPcd, nil, ke, &ejT2Y)
+var sL75b = f("MetaData", &iTcb0, &mTcb0, nil, kM, &eL75b)
+var scrlY = f("Tags", &iKRKN, &mKRKN, &t86, kM, &ecrlY)
+var sRMXF = f("WiFiSimpleSetupConfiguration", &iQsTi, &mQsTi, nil, kT, &eRMXF)
+var sJGei = s(&iJGei, &mJGei, nil, kT, &eJGei)
+var sA1Cn = f("ManagedThingId", &ilZYA, nil, &t96, ks, &eA1Cn)
+var sxmyZ = s(&ixmyZ, &mxmyZ, nil, kT, &exmyZ)
+var sMU8m = f("Endpoints", &i45xw, &m45xw, nil, kL, &eMU8m)
+var sw7HZ = s(&iw7HZ, &mw7HZ, nil, kT, &ew7HZ)
+var s59D4 = f("EventType", &iTc7z, &mTc7z, &t96, ke, &e59D4)
+var slZqw = s(&ilZqw, &mlZqw, nil, kT, &elZqw)
+var sP1Kd = f("EventType", &iTc7z, &mTc7z, nil, ke, &eP1Kd)
+var s2S6c = f("DestinationName", &isJ7e, nil, nil, ks, &e2S6c)
+var smmz7 = f("CreatedAt", &i6yHV, nil, nil, kt, &emmz7)
+var sguj0 = f("UpdatedAt", &iaydN, nil, nil, kt, &eguj0)
+var sCdqv = f("Tags", &iKRKN, &mKRKN, &t86, kM, &eCdqv)
+var sKQOs = s(&iKQOs, &mKQOs, nil, kT, &eKQOs)
+var sQh74 = f("Identifier", &iDNk7, nil, &t96, ks, &eQh74)
+var ss6lC = s(&is6lC, &ms6lC, nil, kT, &es6lC)
+var sdDL3 = f("TaskConfigurationId", &iDNk7, nil, nil, ks, &edDL3)
+var sO4DB = f("Name", &iIwT3, nil, &t86, ks, &eO4DB)
+var sQyNE = f("PushConfig", &iHnWj, &mHnWj, nil, kT, &eQyNE)
+var suHsP = f("Description", &ied3W, nil, nil, ks, &euHsP)
+var sE3FK = f("CreatedAt", &i03K6, nil, nil, kt, &eE3FK)
+var skA1E = s(&ikA1E, &mkA1E, nil, kT, &ekA1E)
+var smoP5 = f("Identifier", &iOQus, nil, &t96, ks, &emoP5)
+var sCcFG = s(&iCcFG, &mCcFG, nil, kT, &eCcFG)
+var sgunG = f("TaskId", &iOQus, nil, nil, ks, &egunG)
+var sQQKv = f("TaskArn", &iJbjS, nil, nil, ks, &eQQKv)
+var s6hPI = f("Description", &ied3W, nil, nil, ks, &e6hPI)
+var sLIUp = f("S3Url", &i3UjR, nil, nil, ks, &eLIUp)
+var sa7OO = f("Protocol", &ijaZt, &mjaZt, nil, ke, &ea7OO)
+var scbEq = f("OtaType", &iKo7E, &mKo7E, nil, ke, &ecbEq)
+var sGoXS = f("OtaTargetQueryString", &ia3yA, nil, nil, ks, &eGoXS)
+var s4ecW = f("OtaMechanism", &iWppH, &mWppH, nil, ke, &e4ecW)
+var sokcu = f("Target", &ih94q, &mh94q, nil, kL, &eokcu)
+var sT5qk = f("CreatedAt", &i03K6, nil, nil, kt, &eT5qk)
+var sp3Yg = f("LastUpdatedAt", &iLfrx, nil, nil, kt, &ep3Yg)
+var s4Ijn = f("TaskConfigurationId", &iDNk7, nil, nil, ks, &e4Ijn)
+var sOi4j = f("TaskProcessingDetails", &i1QR4, &m1QR4, nil, kT, &eOi4j)
+var s7lvM = f("OtaSchedulingConfig", &ivOkY, &mvOkY, nil, kT, &e7lvM)
+var sN1HU = f("OtaTaskExecutionRetryConfig", &il8Mq, &ml8Mq, nil, kT, &eN1HU)
+var ssohl = f("Status", &i7yl3, &m7yl3, nil, ke, &esohl)
+var sTed2 = f("Tags", &iKRKN, &mKRKN, &t86, kM, &eTed2)
+var sYM7h = s(&iYM7h, &mYM7h, nil, kT, &eYM7h)
+var sHFnJ = f("Identifier", &icaia, nil, &t96, ks, &eHFnJ)
+var s2lEg = s(&i2lEg, &m2lEg, nil, kT, &e2lEg)
+var sXpEA = f("Arn", &iXtWV, nil, nil, ks, &eXpEA)
+var s2HsI = f("Name", &ibCZO, nil, nil, ks, &e2HsI)
+var s9Q3l = f("ProvisioningType", &iK1h4, &mK1h4, nil, ke, &e9Q3l)
+var stSRC = f("Id", &icaia, nil, nil, ks, &etSRC)
+var sbnn2 = f("Status", &iNfI4, &mNfI4, nil, ke, &ebnn2)
+var sC7fl = f("ClaimCertificate", &itT51, nil, &t86, ks, &eC7fl)
+var si8du = f("Tags", &iKRKN, &mKRKN, &t86, kM, &ei8du)
+var s7oux = s(&i7oux, &m7oux, nil, kT, &e7oux)
+var sbgjR = f("ManagedThingId", &ilZYA, nil, &t96, ks, &ebgjR)
+var sUnfH = s(&iUnfH, &mUnfH, nil, kT, &eUnfH)
+var sQEs0 = f("ManagedThingId", &ilZYA, nil, nil, ks, &eQEs0)
+var sry8n = f("RuntimeLogConfigurations", &i87r9, &m87r9, nil, kT, &ery8n)
+var s3zY2 = s(&i3zY2, &m3zY2, nil, kT, &e3zY2)
+var s6KBX = f("Type", &iF3Xt, &mF3Xt, &t96, ke, &e6KBX)
+var sxD5G = f("SchemaVersionedId", &iGOgL, nil, &t96, ks, &exD5G)
+var svax3 = f("Format", &iNoP1, &mNoP1, &t98, ke, &evax3)
+var sJskP = s(&iJskP, &mJskP, nil, kT, &eJskP)
+var siDmS = f("SchemaId", &iMWZl, nil, nil, ks, &eiDmS)
+var s5mPS = f("Type", &iF3Xt, &mF3Xt, nil, ke, &e5mPS)
+var sIt9s = f("Description", &iDiUw, nil, nil, ks, &eIt9s)
+var sEYTQ = f("Namespace", &iSP17, nil, nil, ks, &eEYTQ)
+var s9W92 = f("SemanticVersion", &ideyY, nil, nil, ks, &e9W92)
+var sfk9T = f("Visibility", &ikYbV, &mkYbV, nil, ke, &efk9T)
+var suC6O = f("Schema", &iVPFR, nil, nil, kd, &euC6O)
+var sydim = s(&iydim, &mydim, nil, kT, &eydim)
+var syd1p = f("ConnectorDestinationId", &ianjr, nil, &t99, ks, &eyd1p)
+var smSuJ = f("MaxResults", &iXYwW, nil, &t100, ki, &emSuJ)
+var soHzi = f("NextToken", &iEW8R, nil, &t101, ks, &eoHzi)
+var sGm5n = s(&iGm5n, &mGm5n, nil, kT, &eGm5n)
+var ssGN6 = f("Items", &i6coW, &m6coW, nil, kL, &esGN6)
+var sHd5U = f("NextToken", &iEW8R, nil, nil, ks, &eHd5U)
+var svqbD = s(&ivqbD, &mvqbD, nil, kT, &evqbD)
+var s41Ep = f("Type", &iWEK6, &mWEK6, &t102, ke, &e41Ep)
+var sBo6L = f("LambdaArn", &iFToF, nil, &t103, ks, &eBo6L)
+var smGqY = f("MaxResults", &iXYwW, nil, &t100, ki, &emGqY)
+var sSVpG = f("NextToken", &iEW8R, nil, &t101, ks, &eSVpG)
+var sMjJW = s(&iMjJW, &mMjJW, nil, kT, &eMjJW)
+var sqi9X = f("Items", &i7G5D, &m7G5D, nil, kL, &eqi9X)
+var sEMyJ = f("NextToken", &iEW8R, nil, nil, ks, &eEMyJ)
+var sxnQV = s(&ixnQV, &mxnQV, nil, kT, &exnQV)
+var swAkL = f("CloudConnectorId", &ivnRI, nil, &t104, ks, &ewAkL)
+var sCHEt = f("NextToken", &iEW8R, nil, &t101, ks, &eCHEt)
+var s158k = f("MaxResults", &iXYwW, nil, &t100, ki, &e158k)
+var slT4u = s(&ilT4u, &mlT4u, nil, kT, &elT4u)
+var spjyi = f("ConnectorDestinationList", &istvS, &mstvS, nil, kL, &epjyi)
+var swWeQ = f("NextToken", &iEW8R, nil, nil, ks, &ewWeQ)
+var stNrU = s(&itNrU, &mtNrU, nil, kT, &etNrU)
+var s3AsA = f("NextToken", &iEW8R, nil, &t101, ks, &e3AsA)
+var s1Rwx = f("MaxResults", &iXYwW, nil, &t100, ki, &e1Rwx)
+var stckI = s(&itckI, &mtckI, nil, kT, &etckI)
+var s5nMw = f("Items", &iJKWH, &mJKWH, nil, kL, &e5nMw)
+var sSquO = f("NextToken", &iEW8R, nil, nil, ks, &eSquO)
+var s2QrM = s(&i2QrM, &m2QrM, nil, kT, &e2QrM)
+var suAaC = f("NextToken", &iEW8R, nil, &t101, ks, &euAaC)
+var sNqVS = f("MaxResults", &iXYwW, nil, &t100, ki, &eNqVS)
+var sKp6I = s(&iKp6I, &mKp6I, nil, kT, &eKp6I)
+var saLCH = f("DestinationList", &innKk, &mnnKk, nil, kL, &eaLCH)
+var sV1Oh = f("NextToken", &iEW8R, nil, nil, ks, &eV1Oh)
+var suT7t = s(&iuT7t, &muT7t, nil, kT, &euT7t)
+var sAuRI = f("NextToken", &iEW8R, nil, &t101, ks, &eAuRI)
+var s1sLC = f("MaxResults", &iXYwW, nil, &t100, ki, &e1sLC)
+var sZCWg = f("TypeFilter", &ijiDV, &mjiDV, &t105, ke, &eZCWg)
+var sG9Pl = f("StatusFilter", &iNqiF, &mNqiF, &t106, ke, &eG9Pl)
+var syfcC = s(&iyfcC, &myfcC, nil, kT, &eyfcC)
+var sfQVg = f("Items", &iUkCc, &mUkCc, nil, kL, &efQVg)
+var sJNe3 = f("NextToken", &iEW8R, nil, nil, ks, &eJNe3)
+var siRYx = s(&iiRYx, &miRYx, nil, kT, &eiRYx)
+var sshne = f("Identifier", &iN7t6, nil, &t96, ks, &eshne)
+var spGhk = f("NextToken", &iEW8R, nil, &t101, ks, &epGhk)
+var sDVep = f("MaxResults", &iXYwW, nil, &t100, ki, &eDVep)
+var sxNP1 = s(&ixNP1, &mxNP1, nil, kT, &exNP1)
+var s3ydz = f("Items", &iIdFo, &mIdFo, nil, kL, &e3ydz)
+var skNLd = f("NextToken", &iEW8R, nil, nil, ks, &ekNLd)
+var s2yDR = s(&i2yDR, &m2yDR, nil, kT, &e2yDR)
+var sx4WE = f("NextToken", &iEW8R, nil, &t101, ks, &ex4WE)
+var sfCE4 = f("MaxResults", &iXYwW, nil, &t100, ki, &efCE4)
+var sXjKR = s(&iXjKR, &mXjKR, nil, kT, &eXjKR)
+var swa4f = f("EventLogConfigurationList", &inZ5z, &mnZ5z, nil, kL, &ewa4f)
+var sxlTW = f("NextToken", &iEW8R, nil, nil, ks, &exlTW)
+var sspSN = s(&ispSN, &mspSN, nil, kT, &espSN)
+var sbvLt = f("ManagedThingId", &ilZYA, nil, &t107, ks, &ebvLt)
+var szKrm = f("AccountAssociationId", &iyFJb, nil, &t108, ks, &ezKrm)
+var sCJ8b = f("MaxResults", &iXYwW, nil, &t100, ki, &eCJ8b)
+var sqX6a = f("NextToken", &iEW8R, nil, &t101, ks, &eqX6a)
+var sdM2B = s(&idM2B, &mdM2B, nil, kT, &edM2B)
+var sNb12 = f("Items", &i4m5M, &m4m5M, nil, kL, &eNb12)
+var sIRsY = f("NextToken", &pString, nil, nil, ks, &eIRsY)
+var sojxM = s(&iojxM, &mojxM, nil, kT, &eojxM)
+var sdDyH = f("Identifier", &ilZYA, nil, &t96, ks, &edDyH)
+var sywaU = f("EndpointIdFilter", &iGn3Q, nil, &t109, ks, &eywaU)
+var sJemZ = f("CapabilityIdFilter", &iLrWF, nil, &t110, ks, &eJemZ)
+var sFXeR = f("NextToken", &iEW8R, nil, &t101, ks, &eFXeR)
+var sfeic = f("MaxResults", &iXYwW, nil, &t100, ki, &efeic)
+var sBSDp = s(&iBSDp, &mBSDp, nil, kT, &eBSDp)
+var sxTrT = f("Items", &i82yW, &m82yW, nil, kL, &exTrT)
+var szgj8 = f("NextToken", &iEW8R, nil, nil, ks, &ezgj8)
+var sL2wf = s(&iL2wf, &mL2wf, nil, kT, &eL2wf)
+var sSUtO = f("OwnerFilter", &i4STZ, nil, &t111, ks, &eSUtO)
+var sIQlM = f("CredentialLockerFilter", &iPXc5, nil, &t112, ks, &eIQlM)
+var sXUqL = f("RoleFilter", &icrw3, &mcrw3, &t113, ke, &eXUqL)
+var sf9Ny = f("ParentControllerIdentifierFilter", &iff1t, nil, &t114, ks, &ef9Ny)
+var sh0XZ = f("ConnectorPolicyIdFilter", &iZITA, nil, &t115, ks, &eh0XZ)
+var sYr9B = f("ConnectorDestinationIdFilter", &ianjr, nil, &t116, ks, &eYr9B)
+var s3R3s = f("ConnectorDeviceIdFilter", &izkFX, nil, &t117, ks, &e3R3s)
+var sNDhw = f("SerialNumberFilter", &i8Ix6, nil, &t118, ks, &eNDhw)
+var smxmz = f("ProvisioningStatusFilter", &ial0p, &mal0p, &t119, ke, &emxmz)
+var s47L5 = f("NextToken", &iEW8R, nil, &t101, ks, &e47L5)
+var suaan = f("MaxResults", &iXYwW, nil, &t100, ki, &euaan)
+var sUfnT = s(&iUfnT, &mUfnT, nil, kT, &eUfnT)
+var sje5h = f("Items", &iDO5x, &mDO5x, nil, kL, &eje5h)
+var sQZle = f("NextToken", &iEW8R, nil, nil, ks, &eQZle)
+var shzUn = s(&ihzUn, &mhzUn, nil, kT, &ehzUn)
+var sr8Qo = f("MaxResults", &iXYwW, nil, &t100, ki, &er8Qo)
+var sLHTS = f("NextToken", &iEW8R, nil, &t101, ks, &eLHTS)
+var sPKeY = s(&iPKeY, &mPKeY, nil, kT, &ePKeY)
+var sjMYo = f("NotificationConfigurationList", &iuBhM, &muBhM, nil, kL, &ejMYo)
+var sRFL8 = f("NextToken", &iEW8R, nil, nil, ks, &eRFL8)
+var sakGS = s(&iakGS, &makGS, nil, kT, &eakGS)
+var stdN7 = f("NextToken", &iEW8R, nil, &t101, ks, &etdN7)
+var sl502 = f("MaxResults", &iXYwW, nil, &t100, ki, &el502)
+var sCGhS = s(&iCGhS, &mCGhS, nil, kT, &eCGhS)
+var sobGz = f("Items", &isC5V, &msC5V, nil, kL, &eobGz)
+var sxdcy = f("NextToken", &iEW8R, nil, nil, ks, &exdcy)
+var sLgT6 = s(&iLgT6, &mLgT6, nil, kT, &eLgT6)
+var sqEc1 = f("Identifier", &iOQus, nil, &t96, ks, &eqEc1)
+var sSGtI = f("NextToken", &iqqFK, nil, &t101, ks, &eSGtI)
+var seUPB = f("MaxResults", &iXYwW, nil, &t100, ki, &eeUPB)
+var sF9Py = s(&iF9Py, &mF9Py, nil, kT, &eF9Py)
+var sNn4z = f("ExecutionSummaries", &i6ngT, &m6ngT, nil, kL, &eNn4z)
+var s4WLk = f("NextToken", &iqqFK, nil, nil, ks, &e4WLk)
+var sNSpJ = s(&iNSpJ, &mNSpJ, nil, kT, &eNSpJ)
+var s6ati = f("NextToken", &iqqFK, nil, &t101, ks, &e6ati)
+var sor9N = f("MaxResults", &iXYwW, nil, &t100, ki, &eor9N)
+var sbeup = s(&ibeup, &mbeup, nil, kT, &ebeup)
+var sOXze = f("Tasks", &ihpAG, &mhpAG, nil, kL, &eOXze)
+var s5yK7 = f("NextToken", &iqqFK, nil, nil, ks, &e5yK7)
+var sWmkU = s(&iWmkU, &mWmkU, nil, kT, &eWmkU)
+var sFQPB = f("NextToken", &iEW8R, nil, &t101, ks, &eFQPB)
+var sQcAS = f("MaxResults", &iXYwW, nil, &t100, ki, &eQcAS)
+var sEovL = s(&iEovL, &mEovL, nil, kT, &eEovL)
+var sHvvH = f("Items", &iWJ3s, &mWJ3s, nil, kL, &eHvvH)
+var stNjB = f("NextToken", &iEW8R, nil, nil, ks, &etNjB)
+var ss7gO = s(&is7gO, &ms7gO, nil, kT, &es7gO)
+var sGeZc = f("Type", &iF3Xt, &mF3Xt, &t96, ke, &eGeZc)
+var sjO3V = f("MaxResults", &iXYwW, nil, &t100, ki, &ejO3V)
+var sh6pq = f("NextToken", &iEW8R, nil, &t101, ks, &eh6pq)
+var s6Z7A = f("SchemaId", &iMWZl, nil, &t120, ks, &e6Z7A)
+var sl8Gd = f("Namespace", &iSP17, nil, &t121, ks, &el8Gd)
+var sOvCL = f("Visibility", &ikYbV, &mkYbV, &t122, ke, &eOvCL)
+var s1Y6I = f("SemanticVersion", &ideyY, nil, &t123, ks, &e1Y6I)
+var sjzGy = s(&ijzGy, &mjzGy, nil, kT, &ejzGy)
+var sAWlp = f("Items", &i9Yc0, &m9Yc0, nil, kL, &eAWlp)
+var sHDyX = f("NextToken", &iEW8R, nil, nil, ks, &eHDyX)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &i0Raq, nil, &t96, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &iKRKN, &mKRKN, &t86, kM, &eHWdi)
+var shG5C = s(&ihG5C, &mhG5C, nil, kT, &ehG5C)
+var sb9eX = f("encryptionType", &ig8Uk, &mg8Uk, nil, ke, &eb9eX)
+var sx4qZ = f("kmsKeyArn", &iNyb9, nil, nil, ks, &ex4qZ)
+var sHM8d = s(&iHM8d, &mHM8d, nil, kT, &eHM8d)
+var sXSbI = f("configurationStatus", &igt6R, &mgt6R, nil, kT, &eXSbI)
+var soyOL = f("encryptionType", &ig8Uk, &mg8Uk, nil, ke, &eoyOL)
+var skHiM = f("kmsKeyArn", &iNyb9, nil, nil, ks, &ekHiM)
+var sKkos = s(&iKkos, &mKkos, nil, kT, &eKkos)
+var s4fwP = f("HubTokenTimerExpirySettingInSeconds", &iFONO, nil, nil, kl, &e4fwP)
+var sXoy2 = s(&iXoy2, &mXoy2, nil, kT, &eXoy2)
+var sCmil = f("HubTokenTimerExpirySettingInSeconds", &iFONO, nil, nil, kl, &eCmil)
+var sxkVi = s(&ixkVi, &mxkVi, nil, kT, &exkVi)
+var s0pZU = f("ManagedThingId", &ilZYA, nil, &t96, ks, &e0pZU)
+var sXVe9 = f("RuntimeLogConfigurations", &i87r9, &m87r9, nil, kT, &eXVe9)
+var siuRs = s(&iiuRs, &miuRs, nil, kT, &eiuRs)
+var s5P3Z = f("ManagedThingId", &ilZYA, nil, nil, ks, &e5P3Z)
+var shiZx = f("AccountAssociationId", &iyFJb, nil, nil, ks, &ehiZx)
+var sOfBn = f("DeviceDiscoveryId", &iN7t6, nil, nil, ks, &eOfBn)
+var sQhF3 = s(&iQhF3, &mQhF3, nil, kT, &eQhF3)
+var sDytf = f("AccountAssociationId", &iyFJb, nil, nil, ks, &eDytf)
+var sNkH5 = f("DeviceDiscoveryId", &iN7t6, nil, nil, ks, &eNkH5)
+var sy6Im = f("ManagedThingId", &ilZYA, nil, nil, ks, &ey6Im)
+var sXpD1 = s(&iXpD1, nil, nil, kT, &eXpD1)
+var sWZxy = s(&iWZxy, &mWZxy, nil, kT, &eWZxy)
+var s7ZRm = f("EndpointAddress", &ixUZR, nil, nil, ks, &e7ZRm)
+var s3Qje = s(&i3Qje, &m3Qje, nil, kT, &e3Qje)
+var sbEBF = f("ManagedThingId", &ilZYA, nil, &t96, ks, &ebEBF)
+var si1Fv = s(&ii1Fv, &mi1Fv, nil, kT, &ei1Fv)
+var s91Vx = f("ConnectorId", &iMPhT, nil, &t96, ks, &e91Vx)
+var swdqq = f("UserId", &iD7LF, nil, &t86, ks, &ewdqq)
+var svE4x = f("Operation", &iBJED, &mBJED, nil, ke, &evE4x)
+var sJVre = f("OperationVersion", &i5MJF, nil, nil, ks, &eJVre)
+var saFKO = f("StatusCode", &iifeb, nil, nil, ki, &eaFKO)
+var s5JFw = f("Message", &i72ga, nil, &t86, ks, &e5JFw)
+var sMru1 = f("DeviceDiscoveryId", &iN7t6, nil, nil, ks, &eMru1)
+var sHLeN = f("ConnectorDeviceId", &izkFX, nil, &t86, ks, &eHLeN)
+var shUX4 = f("TraceId", &iR7TL, nil, nil, ks, &ehUX4)
+var sUTSA = f("Devices", &iJKSq, &mJKSq, nil, kL, &eUTSA)
+var sMO4X = f("MatterEndpoint", &iQLW1, &mQLW1, nil, kT, &eMO4X)
+var sf2Ha = s(&if2Ha, &mf2Ha, nil, kT, &ef2Ha)
+var sMuiv = f("ConnectorId", &iMPhT, nil, nil, ks, &eMuiv)
+var sCvRs = s(&iCvRs, &mCvRs, nil, kT, &eCvRs)
+var sPaHU = f("ManagedThingId", &ilZYA, nil, &t96, ks, &ePaHU)
+var siQd7 = f("Endpoints", &i6YWF, &m6YWF, nil, kL, &eiQd7)
+var s9ju0 = f("ConnectorAssociationId", &iV4HA, nil, nil, ks, &e9ju0)
+var sXXuW = f("AccountAssociationId", &iyFJb, nil, nil, ks, &eXXuW)
+var sE3Tb = s(&iE3Tb, &mE3Tb, nil, kT, &eE3Tb)
+var sWI2y = f("TraceId", &iR7TL, nil, nil, ks, &eWI2y)
+var syJ7g = s(&iyJ7g, &myJ7g, nil, kT, &eyJ7g)
+var sgWo4 = f("AccountAssociationId", &iyFJb, nil, &t96, ks, &egWo4)
+var s3aDK = s(&i3aDK, &m3aDK, nil, kT, &e3aDK)
+var szfoU = f("OAuthAuthorizationUrl", &iJgF6, nil, &t86, ks, &ezfoU)
+var swF4V = s(&iwF4V, &mwF4V, nil, kT, &ewF4V)
+var sgZgv = f("DiscoveryType", &ijiDV, &mjiDV, nil, ke, &egZgv)
+var seSyi = f("CustomProtocolDetail", &iZxog, &mZxog, nil, kM, &eeSyi)
+var sBVCi = f("ControllerIdentifier", &ilZYA, nil, nil, ks, &eBVCi)
+var sabr7 = f("ConnectorAssociationIdentifier", &iV4HA, nil, nil, ks, &eabr7)
+var sYPOG = f("AccountAssociationId", &iyFJb, nil, nil, ks, &eYPOG)
+var sjG7t = f("AuthenticationMaterial", &iHUdI, nil, &t86, ks, &ejG7t)
+var s9jtI = f("AuthenticationMaterialType", &imiBD, &mmiBD, nil, ke, &e9jtI)
+var sN4yP = f("ClientToken", &iMQq9, nil, nil, ks, &eN4yP)
+var sKGNy = f("Tags", &iKRKN, &mKRKN, &t86, kM, &eKGNy)
+var ss0vb = f("ConnectorDeviceIdList", &iC4cR, &mC4cR, nil, kL, &es0vb)
+var sx3sQ = f("Protocol", &iJ6dN, &mJ6dN, nil, ke, &ex3sQ)
+var sCscE = f("EndDeviceIdentifier", &ilZYA, nil, nil, ks, &eCscE)
+var sBHmn = s(&iBHmn, &mBHmn, nil, kT, &eBHmn)
+var sLikt = f("Id", &iN7t6, nil, nil, ks, &eLikt)
+var smgbI = f("StartedAt", &iinTZ, nil, nil, kt, &emgbI)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &i0Raq, nil, &t96, ks, &eRXzc)
+var seLaW = f("Tags", &iKRKN, &mKRKN, &t86, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &i0Raq, nil, &t96, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t124, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var spB7H = s(&ipB7H, &mpB7H, nil, kT, &epB7H)
+var sPrig = f("AccountAssociationId", &iyFJb, nil, &t96, ks, &ePrig)
+var sTgrw = f("Name", &i88Tl, nil, nil, ks, &eTgrw)
+var sFpAv = f("Description", &ilzuA, nil, nil, ks, &eFpAv)
+var sR6ZC = s(&iR6ZC, &mR6ZC, nil, kT, &eR6ZC)
+var sQum5 = f("Identifier", &ivnRI, nil, &t96, ks, &eQum5)
+var snD4q = f("Name", &iKtJd, nil, nil, ks, &enD4q)
+var sS7Nt = f("Description", &i8Wtj, nil, nil, ks, &eS7Nt)
+var stcft = s(&itcft, &mtcft, nil, kT, &etcft)
+var szziS = f("Identifier", &ianjr, nil, &t96, ks, &ezziS)
+var sBh4Y = f("Description", &ipW86, nil, nil, ks, &eBh4Y)
+var sD0kd = f("Name", &iQS5d, nil, nil, ks, &eD0kd)
+var s3TnN = f("AuthType", &ioJTG, &moJTG, nil, ke, &e3TnN)
+var susMf = f("AuthConfig", &iPuyN, &mPuyN, nil, kT, &eusMf)
+var snQjG = f("SecretsManager", &ih3aE, &mh3aE, nil, kT, &enQjG)
+var sQ5c9 = s(&iQ5c9, &mQ5c9, nil, kT, &eQ5c9)
+var s7jnD = f("Name", &isJ7e, nil, &t96, ks, &e7jnD)
+var sIXgo = f("DeliveryDestinationArn", &icy23, nil, nil, ks, &eIXgo)
+var sC5GM = f("DeliveryDestinationType", &iFQ9c, &mFQ9c, nil, ke, &eC5GM)
+var svnK3 = f("RoleArn", &iEjhU, nil, nil, ks, &evnK3)
+var s4maT = f("Description", &it6zS, nil, nil, ks, &e4maT)
+var s9hF4 = s(&i9hF4, &m9hF4, nil, kT, &e9hF4)
+var skYSw = f("Id", &ikeyq, nil, &t96, ks, &ekYSw)
+var scqDf = f("EventLogLevel", &iEq02, &mEq02, nil, ke, &ecqDf)
+var sZSCC = s(&iZSCC, &mZSCC, nil, kT, &eZSCC)
+var s5D4f = f("Identifier", &ilZYA, nil, &t96, ks, &e5D4f)
+var sWlPx = f("Owner", &i4STZ, nil, &t86, ks, &eWlPx)
+var sIjUI = f("CredentialLockerId", &iPXc5, nil, nil, ks, &eIjUI)
+var s889y = f("SerialNumber", &i8Ix6, nil, &t86, ks, &e889y)
+var s6E4m = f("WiFiSimpleSetupConfiguration", &iQsTi, &mQsTi, nil, kT, &e6E4m)
+var sZJNE = f("Brand", &iOgQs, nil, &t86, ks, &eZJNE)
+var sw0H0 = f("Model", &inZkT, nil, &t86, ks, &ew0H0)
+var smfaZ = f("Name", &iLDAO, nil, nil, ks, &emfaZ)
+var sTjTh = f("CapabilityReport", &i0aWa, &m0aWa, nil, kT, &eTjTh)
+var swfJO = f("CapabilitySchemas", &ifWdQ, &mfWdQ, nil, kL, &ewfJO)
+var sVvmO = f("Capabilities", &ip1dz, nil, nil, ks, &eVvmO)
+var sW2Yf = f("Classification", &iPzSf, nil, &t86, ks, &eW2Yf)
+var s6nnT = f("HubNetworkMode", &ioPcd, &moPcd, nil, ke, &e6nnT)
+var sSySV = f("MetaData", &iTcb0, &mTcb0, nil, kM, &eSySV)
+var sovud = s(&iovud, &movud, nil, kT, &eovud)
+var sTqvq = f("EventType", &iTc7z, &mTc7z, &t96, ke, &eTqvq)
+var sxpb1 = f("DestinationName", &isJ7e, nil, nil, ks, &expb1)
+var sHr6I = s(&iHr6I, &mHr6I, nil, kT, &eHr6I)
+var stQtH = f("Identifier", &iOQus, nil, &t96, ks, &etQtH)
+var sdFwE = f("Description", &ied3W, nil, nil, ks, &edFwE)
+var sIJEE = f("TaskConfigurationId", &iDNk7, nil, nil, ks, &eIJEE)
+
+var CreateAccountAssociation = &sth8Z
+
+var CreateCloudConnector = &soRGm
+
+var CreateConnectorDestination = &srt2p
+
+var CreateCredentialLocker = &sfPRN
+
+var CreateDestination = &s5kdU
+
+var CreateEventLogConfiguration = &sZkhZ
+
+var CreateManagedThing = &s8g4o
+
+var CreateNotificationConfiguration = &s3oRz
+
+var CreateOtaTask = &sjHH3
+
+var CreateOtaTaskConfiguration = &sSXLt
+
+var CreateProvisioningProfile = &sDc5x
+
+var DeleteAccountAssociation = &saEcv
+
+var DeleteCloudConnector = &srflS
+
+var DeleteConnectorDestination = &sDyiU
+
+var DeleteCredentialLocker = &sGKnZ
+
+var DeleteDestination = &sB3qM
+
+var DeleteEventLogConfiguration = &sbIgx
+
+var DeleteManagedThing = &sa4cU
+
+var DeleteNotificationConfiguration = &slx7L
+
+var DeleteOtaTask = &sM3EP
+
+var DeleteOtaTaskConfiguration = &s7bcs
+
+var DeleteProvisioningProfile = &sgi9f
+
+var DeregisterAccountAssociation = &slm6a
+
+var GetAccountAssociation = &svNdR
+
+var GetCloudConnector = &sjYup
+
+var GetConnectorDestination = &sgQ9b
+
+var GetCredentialLocker = &szf4j
+
+var GetCustomEndpoint = &sUIGi
+
+var GetDefaultEncryptionConfiguration = &sJNpQ
+
+var GetDestination = &sBqKd
+
+var GetDeviceDiscovery = &s2ng6
+
+var GetEventLogConfiguration = &sO1i0
+
+var GetHubConfiguration = &se7G9
+
+var GetManagedThing = &stsSW
+
+var GetManagedThingCapabilities = &s5qFQ
+
+var GetManagedThingCertificate = &sOrLB
+
+var GetManagedThingConnectivityData = &s8lAf
+
+var GetManagedThingMetaData = &sIkKz
+
+var GetManagedThingState = &sCtwd
+
+var GetNotificationConfiguration = &sSH97
+
+var GetOtaTask = &sgzJr
+
+var GetOtaTaskConfiguration = &spRI6
+
+var GetProvisioningProfile = &sak60
+
+var GetRuntimeLogConfiguration = &s9wTZ
+
+var GetSchemaVersion = &sgUeX
+
+var ListAccountAssociations = &s2XFE
+
+var ListCloudConnectors = &s6BH0
+
+var ListConnectorDestinations = &sD9xg
+
+var ListCredentialLockers = &st1Q6
+
+var ListDestinations = &sEObQ
+
+var ListDeviceDiscoveries = &s3jbJ
+
+var ListDiscoveredDevices = &sD4GG
+
+var ListEventLogConfigurations = &sInFV
+
+var ListManagedThingAccountAssociations = &sndx0
+
+var ListManagedThings = &sOZ51
+
+var ListManagedThingSchemas = &seHAQ
+
+var ListNotificationConfigurations = &svJCG
+
+var ListOtaTaskConfigurations = &sJVAM
+
+var ListOtaTaskExecutions = &sUapi
+
+var ListOtaTasks = &sDeN6
+
+var ListProvisioningProfiles = &sX9BV
+
+var ListSchemaVersions = &sZKya
+
+var ListTagsForResource = &sM9Sf
+
+var PutDefaultEncryptionConfiguration = &sZu5n
+
+var PutHubConfiguration = &sPVEy
+
+var PutRuntimeLogConfiguration = &sfCUR
+
+var RegisterAccountAssociation = &sQHEh
+
+var RegisterCustomEndpoint = &sPOvg
+
+var ResetRuntimeLogConfiguration = &stsjn
+
+var SendConnectorEvent = &sLFyZ
+
+var SendManagedThingCommand = &sqjQN
+
+var StartAccountAssociationRefresh = &s8ko9
+
+var StartDeviceDiscovery = &sedY1
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAccountAssociation = &sgaaY
+
+var UpdateCloudConnector = &sBSXA
+
+var UpdateConnectorDestination = &stigL
+
+var UpdateDestination = &soCj5
+
+var UpdateEventLogConfiguration = &srVDG
+
+var UpdateManagedThing = &sYtrM
+
+var UpdateNotificationConfiguration = &skgkQ
+
+var UpdateOtaTask = &sWaMH
+
+var _IotManagedIntegrations = &saFUE
+
+var AbortConfigCriteria = &sHczt
+var AbortConfigCriteria_Action = &sa6Lp
+var AbortConfigCriteria_FailureType = &sbY7h
+var AbortConfigCriteria_MinNumberOfExecutedThings = &s0YzA
+var AbortConfigCriteria_ThresholdPercentage = &s9fYF
+
+var _AbortConfigCriteriaList = &sxTmr
+var _AbortConfigCriteriaList_member = &sLexo
+
+var AbortCriteriaAction = &sKP5Q
+var AbortCriteriaAction_CANCEL = &sRTyy
+
+var AbortCriteriaFailureType = &sz84r
+var AbortCriteriaFailureType_FAILED = &smL5Z
+var AbortCriteriaFailureType_REJECTED = &sh8MF
+var AbortCriteriaFailureType_TIMED_OUT = &ssMoK
+var AbortCriteriaFailureType_ALL = &s5Kp1
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AccountAssociationArn = &sAGiP
+
+var _AccountAssociationDescription = &slzuA
+
+var _AccountAssociationErrorMessage = &srsvv
+
+var _AccountAssociationId = &syFJb
+
+var AccountAssociationItem = &smcqO
+var AccountAssociationItem_AccountAssociationId = &s6Ws1
+var AccountAssociationItem_AssociationState = &suGaG
+var AccountAssociationItem_ErrorMessage = &sBZDd
+var AccountAssociationItem_ConnectorDestinationId = &sn3U7
+var AccountAssociationItem_Name = &sDN5R
+var AccountAssociationItem_Description = &shpKs
+var AccountAssociationItem_Arn = &sSIjf
+
+var _AccountAssociationListDefinition = &s6coW
+var _AccountAssociationListDefinition_member = &s7dr6
+
+var _AccountAssociationName = &s88Tl
+
+var _ActionName = &sLBcq
+
+var _ActionReference = &sJRDJ
+
+var _ActionTraceId = &s94mI
+
+var _AdvertisedProductId = &sA0dt
+
+var AssociationState = &sKGmc
+var AssociationState_ASSOCIATION_IN_PROGRESS = &sToI6
+var AssociationState_ASSOCIATION_FAILED = &sumd3
+var AssociationState_ASSOCIATION_SUCCEEDED = &st5ql
+var AssociationState_ASSOCIATION_DELETING = &sqFqf
+var AssociationState_REFRESH_TOKEN_EXPIRED = &sXiUt
+
+var _AttributeName = &sZPlI
+
+var _AttributeValue = &se00n
+
+var AuthConfig = &sGyU0
+var AuthConfig_oAuth = &sNtEe
+var AuthConfig_GeneralAuthorization = &syiSx
+
+var AuthConfigUpdate = &sPuyN
+var AuthConfigUpdate_oAuthUpdate = &s1gdf
+var AuthConfigUpdate_GeneralAuthorizationUpdate = &sCqFT
+
+var AuthMaterial = &shwjm
+var AuthMaterial_SecretsManager = &sucFm
+var AuthMaterial_AuthMaterialName = &sVtUO
+
+var _AuthMaterialName = &sOBxP
+
+var _AuthMaterials = &sgel2
+var _AuthMaterials_member = &s1u4O
+
+var _AuthMaterialString = &sJY25
+
+var AuthMaterialType = &sTgoj
+var AuthMaterialType_CUSTOM_PROTOCOL_QR_BAR_CODE = &srPCJ
+var AuthMaterialType_WIFI_SETUP_QR_BAR_CODE = &sFLfc
+var AuthMaterialType_ZWAVE_QR_BAR_CODE = &sjg0a
+var AuthMaterialType_ZIGBEE_QR_BAR_CODE = &sIuWH
+var AuthMaterialType_DISCOVERED_DEVICE = &sBzrw
+var AuthMaterialType_PRE_ONBOARDED_CLOUD = &scOJa
+
+var AuthType = &soJTG
+var AuthType_OAUTH = &sc7VJ
+
+var _AuthUrl = &s4DJr
+
+var _BaseRatePerMinute = &soCUN
+
+var _Brand = &sOgQs
+
+var _CaCertificate = &s42qs
+
+var _Capabilities = &sp1dz
+
+var CapabilityAction = &s2EUb
+var CapabilityAction_name = &s7WUV
+var CapabilityAction_ref = &sG4Eb
+var CapabilityAction_actionTraceId = &sDYKv
+var CapabilityAction_parameters = &sa83L
+
+var _CapabilityActionName = &sGkde
+
+var _CapabilityActions = &s3jPG
+var _CapabilityActions_member = &s1k8Q
+
+var _CapabilityId = &sLrWF
+
+var _CapabilityName = &sVBIA
+
+var _CapabilityProperties = &sQGfG
+
+var CapabilityReport = &s0aWa
+var CapabilityReport_version = &ssWbh
+var CapabilityReport_nodeId = &st1H3
+var CapabilityReport_endpoints = &sgAim
+
+var _CapabilityReportActions = &sgPCs
+var _CapabilityReportActions_member = &sce4x
+
+var _CapabilityReportCapabilities = &sdvkQ
+var _CapabilityReportCapabilities_member = &se0U9
+
+var CapabilityReportCapability = &stwBp
+var CapabilityReportCapability_id = &scQaQ
+var CapabilityReportCapability_name = &s5Tbm
+var CapabilityReportCapability_version = &s53RC
+var CapabilityReportCapability_properties = &syjsX
+var CapabilityReportCapability_actions = &sZNM7
+var CapabilityReportCapability_events = &sv9Av
+
+var CapabilityReportEndpoint = &sfndz
+var CapabilityReportEndpoint_id = &sm8Eu
+var CapabilityReportEndpoint_deviceTypes = &sGotp
+var CapabilityReportEndpoint_capabilities = &syR0t
+
+var _CapabilityReportEndpoints = &sLmx1
+var _CapabilityReportEndpoints_member = &sHFQj
+
+var _CapabilityReportEvents = &sWFs7
+var _CapabilityReportEvents_member = &sBef0
+
+var _CapabilityReportProperties = &sQdes
+var _CapabilityReportProperties_member = &sg6yJ
+
+var _CapabilityReportVersion = &s5nOA
+
+var CapabilitySchemaItem = &s6dYs
+var CapabilitySchemaItem_Format = &soXnA
+var CapabilitySchemaItem_CapabilityId = &s9XVC
+var CapabilitySchemaItem_ExtrinsicId = &sHG80
+var CapabilitySchemaItem_ExtrinsicVersion = &s8or5
+var CapabilitySchemaItem_Schema = &sk0dt
+
+var _CapabilitySchemas = &sfWdQ
+var _CapabilitySchemas_member = &sAoC6
+
+var _CapabilityVersion = &sm9aw
+
+var _CertificatePem = &sq9i1
+
+var _ClaimCertificate = &stT51
+
+var _ClaimCertificatePrivateKey = &s3XS3
+
+var _Classification = &sPzSf
+
+var _ClientToken = &sMQq9
+
+var _CloudConnectorDescription = &s8Wtj
+
+var _CloudConnectorId = &svnRI
+
+var CloudConnectorType = &sWEK6
+var CloudConnectorType_LISTED = &s9bvB
+var CloudConnectorType_UNLISTED = &sWrFb
+
+var _ClusterId = &sccpY
+
+var _CommandCapabilities = &sLzrH
+var _CommandCapabilities_member = &s4w02
+
+var CommandCapability = &sjoIR
+var CommandCapability_id = &sO0lY
+var CommandCapability_name = &sjXrz
+var CommandCapability_version = &soF5q
+var CommandCapability_actions = &sZK65
+
+var CommandEndpoint = &s5Aes
+var CommandEndpoint_endpointId = &sMxlQ
+var CommandEndpoint_capabilities = &s2aps
+
+var _CommandEndpoints = &s6YWF
+var _CommandEndpoints_member = &s9Z5T
+
+var ConfigurationError = &sVdDK
+var ConfigurationError_code = &sNl2n
+var ConfigurationError_message = &s7KjM
+
+var _ConfigurationErrorCode = &sG4tV
+
+var _ConfigurationErrorMessage = &sxfdl
+
+var ConfigurationState = &s1MQZ
+var ConfigurationState_ENABLED = &sFFz7
+var ConfigurationState_UPDATE_IN_PROGRESS = &slWyF
+var ConfigurationState_UPDATE_FAILED = &swCgV
+
+var ConfigurationStatus = &sgt6R
+var ConfigurationStatus_error = &s6SSx
+var ConfigurationStatus_state = &s00aV
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _ConnectivityStatus = &scuYT
+
+var _ConnectivityTimestamp = &sEUYs
+
+var _ConnectorAssociationId = &sV4HA
+
+var _ConnectorDestinationDescription = &spW86
+
+var _ConnectorDestinationId = &sanjr
+
+var _ConnectorDestinationListDefinition = &sstvS
+var _ConnectorDestinationListDefinition_member = &s9ZuZ
+
+var _ConnectorDestinationName = &sQS5d
+
+var ConnectorDestinationSummary = &s4tsc
+var ConnectorDestinationSummary_Name = &sDiZi
+var ConnectorDestinationSummary_Description = &ssIP6
+var ConnectorDestinationSummary_CloudConnectorId = &sEOCe
+var ConnectorDestinationSummary_Id = &s5ih5
+
+var _ConnectorDeviceId = &szkFX
+
+var _ConnectorDeviceIdList = &sC4cR
+var _ConnectorDeviceIdList_member = &sqb4A
+
+var _ConnectorDeviceName = &sxNKs
+
+var _ConnectorEventMessage = &s72ga
+
+var ConnectorEventOperation = &sBJED
+var ConnectorEventOperation_DEVICE_COMMAND_RESPONSE = &sAkGV
+var ConnectorEventOperation_DEVICE_DISCOVERY = &sCH2A
+var ConnectorEventOperation_DEVICE_EVENT = &saUqz
+var ConnectorEventOperation_DEVICE_COMMAND_REQUEST = &sC9Di
+
+var _ConnectorEventOperationVersion = &s5MJF
+
+var _ConnectorEventStatusCode = &sifeb
+
+var _ConnectorId = &sMPhT
+
+var ConnectorItem = &swu7q
+var ConnectorItem_Name = &shHNr
+var ConnectorItem_EndpointConfig = &s6JTV
+var ConnectorItem_Description = &s74pU
+var ConnectorItem_EndpointType = &slUmr
+var ConnectorItem_Id = &sZzOp
+var ConnectorItem_Type = &syfRU
+
+var _ConnectorList = &s7G5D
+var _ConnectorList_member = &stxuD
+
+var _ConnectorPolicyId = &sZITA
+
+var _CreatedAt = &s03K6
+
+var _CredentialLockerArn = &s3INK
+
+var _CredentialLockerCreatedAt = &sw6NR
+
+var _CredentialLockerId = &sPXc5
+
+var _CredentialLockerListDefinition = &sJKWH
+var _CredentialLockerListDefinition_member = &smkKN
+
+var _CredentialLockerName = &sjJup
+
+var CredentialLockerSummary = &sZpDJ
+var CredentialLockerSummary_Id = &sfdTk
+var CredentialLockerSummary_Arn = &s555X
+var CredentialLockerSummary_Name = &se4Cc
+var CredentialLockerSummary_CreatedAt = &s4GQL
+
+var _CustomProtocolDetail = &sZxog
+var _CustomProtocolDetail_key = &sNMqn
+var _CustomProtocolDetail_value = &syeLf
+
+var _CustomProtocolDetailKey = &s1A8I
+
+var _CustomProtocolDetailValue = &sLWNE
+
+var _DeleteLocalStoreAfterUpload = &sMkj1
+
+var _DeliveryDestinationArn = &scy23
+
+var _DeliveryDestinationRoleArn = &sEjhU
+
+var DeliveryDestinationType = &sFQ9c
+var DeliveryDestinationType_KINESIS = &sR6oX
+
+var _DestinationCreatedAt = &sWeoy
+
+var _DestinationDescription = &st6zS
+
+var _DestinationListDefinition = &snnKk
+var _DestinationListDefinition_member = &seOP6
+
+var _DestinationName = &ssJ7e
+
+var DestinationSummary = &ssuUV
+var DestinationSummary_Description = &sEXTf
+var DestinationSummary_DeliveryDestinationArn = &sFSMy
+var DestinationSummary_DeliveryDestinationType = &sAOFK
+var DestinationSummary_Name = &sW7fo
+var DestinationSummary_RoleArn = &sGqvG
+
+var _DestinationUpdatedAt = &sRhgh
+
+var Device = &sESkr
+var Device_ConnectorDeviceId = &sJzFo
+var Device_ConnectorDeviceName = &s9uUI
+var Device_CapabilityReport = &sjn2T
+var Device_CapabilitySchemas = &sFKFt
+var Device_DeviceMetadata = &se2fU
+
+var _DeviceDiscoveryArn = &sJQqt
+
+var _DeviceDiscoveryId = &sN7t6
+
+var _DeviceDiscoveryListDefinition = &sUkCc
+var _DeviceDiscoveryListDefinition_member = &sETcI
+
+var DeviceDiscoveryStatus = &sNqiF
+var DeviceDiscoveryStatus_RUNNING = &sVZFw
+var DeviceDiscoveryStatus_SUCCEEDED = &someI
+var DeviceDiscoveryStatus_FAILED = &s47XK
+var DeviceDiscoveryStatus_TIMED_OUT = &swhb9
+
+var DeviceDiscoverySummary = &sSkfN
+var DeviceDiscoverySummary_Id = &sZTft
+var DeviceDiscoverySummary_DiscoveryType = &sghxv
+var DeviceDiscoverySummary_Status = &sEfXv
+
+var _DeviceMetadata = &sY63O
+
+var _Devices = &sJKSq
+var _Devices_member = &snipu
+
+var _DeviceSpecificKey = &s8R8e
+
+var _DeviceType = &sXXs2
+
+var _DeviceTypeList = &seA9u
+var _DeviceTypeList_member = &sJp7b
+
+var _DeviceTypes = &sZwkI
+var _DeviceTypes_member = &s7JoZ
+
+var DisconnectReasonValue = &s2TvG
+var DisconnectReasonValue_AUTH_ERROR = &sXlps
+var DisconnectReasonValue_CLIENT_INITIATED_DISCONNECT = &sxVYy
+var DisconnectReasonValue_CLIENT_ERROR = &sGVQj
+var DisconnectReasonValue_CONNECTION_LOST = &s9nhB
+var DisconnectReasonValue_DUPLICATE_CLIENTID = &s546P
+var DisconnectReasonValue_FORBIDDEN_ACCESS = &s2EHS
+var DisconnectReasonValue_MQTT_KEEP_ALIVE_TIMEOUT = &sNNTW
+var DisconnectReasonValue_SERVER_ERROR = &s8KJs
+var DisconnectReasonValue_SERVER_INITIATED_DISCONNECT = &swz0O
+var DisconnectReasonValue_THROTTLED = &sqUIB
+var DisconnectReasonValue_WEBSOCKET_TTL_EXPIRATION = &sZhc1
+var DisconnectReasonValue_CUSTOMAUTH_TTL_EXPIRATION = &skrCZ
+var DisconnectReasonValue_UNKNOWN = &sZNpj
+var DisconnectReasonValue_NONE = &si9TS
+
+var _DiscoveredAt = &sBZvX
+
+var _DiscoveredDeviceListDefinition = &sIdFo
+var _DiscoveredDeviceListDefinition_member = &sRtvV
+
+var DiscoveredDeviceSummary = &sAVpK
+var DiscoveredDeviceSummary_ConnectorDeviceId = &s975c
+var DiscoveredDeviceSummary_ConnectorDeviceName = &sBeGu
+var DiscoveredDeviceSummary_DeviceTypes = &s55Xw
+var DiscoveredDeviceSummary_ManagedThingId = &sQI0X
+var DiscoveredDeviceSummary_Modification = &sWeE6
+var DiscoveredDeviceSummary_DiscoveredAt = &sA7t4
+var DiscoveredDeviceSummary_Brand = &sgKha
+var DiscoveredDeviceSummary_Model = &sTOJ6
+var DiscoveredDeviceSummary_AuthenticationMaterial = &sjczl
+
+var _DiscoveryAuthMaterialString = &sHUdI
+
+var DiscoveryAuthMaterialType = &smiBD
+var DiscoveryAuthMaterialType_ZWAVE_INSTALL_CODE = &swBf0
+
+var _DiscoveryFinishedAt = &sKKUs
+
+var DiscoveryModification = &s5Lkz
+var DiscoveryModification_DISCOVERED = &sTzYZ
+var DiscoveryModification_UPDATED = &sMRSy
+var DiscoveryModification_NO_CHANGE = &sCDxW
+
+var _DiscoveryStartedAt = &sinTZ
+
+var DiscoveryType = &sjiDV
+var DiscoveryType_ZWAVE = &sb0XE
+var DiscoveryType_ZIGBEE = &s8KZD
+var DiscoveryType_CLOUD = &so2cM
+var DiscoveryType_CUSTOM = &skYQv
+var DiscoveryType_CONTROLLER_CAPABILITY_REDISCOVERY = &sPsZ7
+
+var _DisplayName = &sKtJd
+
+var _DurationInMinutes = &sHiVd
+
+var _EnableAsProvisionee = &sYoTW
+
+var _EnableAsProvisioner = &sl397
+
+var EncryptionType = &sg8Uk
+var EncryptionType_MANAGED_INTEGRATIONS_DEFAULT_ENCRYPTION = &sjdgS
+var EncryptionType_CUSTOMER_KEY_ENCRYPTION = &sm1fM
+
+var _EndpointAddress = &sxUZR
+
+var EndpointConfig = &sD4Je
+var EndpointConfig_lambda = &sWTps
+
+var _EndpointId = &sGn3Q
+
+var _EndpointSemanticTag = &ss2OH
+
+var EndpointType = &sRWh6
+var EndpointType_LAMBDA = &syTpY
+
+var _EndTime = &sq966
+
+var _ErrorMessage = &suPT3
+
+var _ErrorResourceId = &sltqf
+
+var _ErrorResourceType = &swzbU
+
+var _EventLogConfigurationListDefinition = &snZ5z
+var _EventLogConfigurationListDefinition_member = &sOSZF
+
+var EventLogConfigurationSummary = &ssGrQ
+var EventLogConfigurationSummary_Id = &sRes7
+var EventLogConfigurationSummary_ResourceType = &ssnh8
+var EventLogConfigurationSummary_ResourceId = &sGRjA
+var EventLogConfigurationSummary_EventLogLevel = &sZSkb
+
+var _EventName = &s4AmB
+
+var EventType = &sTc7z
+var EventType_DEVICE_COMMAND = &siOYx
+var EventType_DEVICE_COMMAND_REQUEST = &stbL1
+var EventType_DEVICE_DISCOVERY_STATUS = &sth63
+var EventType_DEVICE_EVENT = &sR8mC
+var EventType_DEVICE_LIFE_CYCLE = &sHPUq
+var EventType_DEVICE_STATE = &sYrse
+var EventType_DEVICE_OTA = &sarS8
+var EventType_DEVICE_WSS = &sUWjp
+var EventType_CONNECTOR_ASSOCIATION = &sY1rJ
+var EventType_ACCOUNT_ASSOCIATION = &smMAv
+var EventType_CONNECTOR_ERROR_REPORT = &scr4g
+
+var _ExecutionNumber = &s5XOx
+
+var ExponentialRolloutRate = &shimM
+var ExponentialRolloutRate_BaseRatePerMinute = &sedjA
+var ExponentialRolloutRate_IncrementFactor = &sbwPD
+var ExponentialRolloutRate_RateIncreaseCriteria = &szDjE
+
+var _ExtrinsicSchemaId = &s0oL3
+
+var GeneralAuthorizationName = &seZTm
+var GeneralAuthorizationName_AuthMaterialName = &sZjIa
+
+var GeneralAuthorizationUpdate = &sQgJq
+var GeneralAuthorizationUpdate_AuthMaterialsToAdd = &sPU1E
+var GeneralAuthorizationUpdate_AuthMaterialsToUpdate = &sdO7t
+
+var _HubConfigurationUpdatedAt = &sBD01
+
+var HubNetworkMode = &soPcd
+var HubNetworkMode_STANDARD = &sA4rQ
+var HubNetworkMode_NETWORK_WIDE_EXCLUSION = &sAqTY
+
+var _HubTokenTimerExpirySettingInSeconds = &sFONO
+
+var _IncrementFactor = &shFzj
+
+var _InProgressTimeoutInMinutes = &su22j
+
+var InternalFailureException = &sOYX5
+var InternalFailureException_Message = &sPDHb
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _InternationalArticleNumber = &sWL9X
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+
+var _IoTManagedIntegrationsResourceARN = &s0Raq
+
+var _KmsKeyArn = &sNyb9
+
+var _LambdaArn = &sFToF
+
+var LambdaConfig = &s8myq
+var LambdaConfig_arn = &sutWQ
+
+var _LastUpdatedAt = &sLfrx
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var _LocalStoreFileRotationMaxBytes = &sVSfO
+
+var _LocalStoreFileRotationMaxFiles = &sJncc
+
+var _LocalStoreLocation = &sUBwj
+
+var _LogConfigurationId = &skeyq
+
+var LogLevel = &sEq02
+var LogLevel_DEBUG = &sNeR2
+var LogLevel_ERROR = &spGBv
+var LogLevel_INFO = &sPEIy
+var LogLevel_WARN = &sB75m
+
+var _MacAddress = &sE3mp
+
+var _ManagedThingArn = &snCSJ
+
+var ManagedThingAssociation = &sEKn1
+var ManagedThingAssociation_ManagedThingId = &sKblS
+var ManagedThingAssociation_AccountAssociationId = &skvdu
+var ManagedThingAssociation_ManagedThingAssociationStatus = &s4qCU
+
+var _ManagedThingAssociationList = &s4m5M
+var _ManagedThingAssociationList_member = &sJapx
+
+var ManagedThingAssociationStatus = &sROap
+var ManagedThingAssociationStatus_PRE_ASSOCIATED = &s1MKd
+var ManagedThingAssociationStatus_ASSOCIATED = &sljaa
+
+var _ManagedThingId = &slZYA
+
+var _ManagedThingListDefinition = &sDO5x
+var _ManagedThingListDefinition_member = &sO7Ct
+
+var _ManagedThingSchemaListDefinition = &s82yW
+var _ManagedThingSchemaListDefinition_member = &sPNcH
+
+var ManagedThingSchemaListItem = &sHXQD
+var ManagedThingSchemaListItem_EndpointId = &sJAYy
+var ManagedThingSchemaListItem_CapabilityId = &sDcn2
+var ManagedThingSchemaListItem_Schema = &suTUa
+
+var ManagedThingSummary = &si5sf
+var ManagedThingSummary_Id = &sm8XH
+var ManagedThingSummary_Arn = &sQxQK
+var ManagedThingSummary_AdvertisedProductId = &sguVd
+var ManagedThingSummary_Brand = &sIiFb
+var ManagedThingSummary_Classification = &svkWH
+var ManagedThingSummary_ConnectorDeviceId = &sm5Zn
+var ManagedThingSummary_ConnectorPolicyId = &s4qn9
+var ManagedThingSummary_ConnectorDestinationId = &sF5Re
+var ManagedThingSummary_Model = &s8DbJ
+var ManagedThingSummary_Name = &sf04T
+var ManagedThingSummary_Owner = &sLEkm
+var ManagedThingSummary_CredentialLockerId = &sVOCe
+var ManagedThingSummary_ParentControllerId = &slpQB
+var ManagedThingSummary_ProvisioningStatus = &svW0P
+var ManagedThingSummary_Role = &s7Pgs
+var ManagedThingSummary_SerialNumber = &slZzv
+var ManagedThingSummary_CreatedAt = &sHcdz
+var ManagedThingSummary_UpdatedAt = &sAgSd
+var ManagedThingSummary_ActivatedAt = &sj6CA
+
+var _MatterAttributeId = &sOPlv
+
+var _MatterAttributes = &sYxdC
+
+var MatterCapabilityReport = &sSWm6
+var MatterCapabilityReport_version = &sAqT1
+var MatterCapabilityReport_nodeId = &sqtQB
+var MatterCapabilityReport_endpoints = &shXOz
+
+var MatterCapabilityReportAttribute = &sglx6
+var MatterCapabilityReportAttribute_id = &sA9l8
+var MatterCapabilityReportAttribute_name = &sGSAv
+var MatterCapabilityReportAttribute_value = &s7OMg
+
+var _MatterCapabilityReportAttributes = &sWJrj
+var _MatterCapabilityReportAttributes_member = &s9tfA
+
+var _MatterCapabilityReportAttributeValue = &s1evB
+
+var MatterCapabilityReportCluster = &s5nvM
+var MatterCapabilityReportCluster_id = &sm4KL
+var MatterCapabilityReportCluster_revision = &svex8
+var MatterCapabilityReportCluster_publicId = &s9arv
+var MatterCapabilityReportCluster_name = &stmis
+var MatterCapabilityReportCluster_specVersion = &s3c8M
+var MatterCapabilityReportCluster_attributes = &s5ZBC
+var MatterCapabilityReportCluster_commands = &suMfC
+var MatterCapabilityReportCluster_events = &s8kBQ
+var MatterCapabilityReportCluster_featureMap = &srqco
+var MatterCapabilityReportCluster_generatedCommands = &sKH0B
+var MatterCapabilityReportCluster_fabricIndex = &sRFfY
+
+var _MatterCapabilityReportClusterRevisionId = &smWin
+
+var _MatterCapabilityReportClusters = &sF6Kj
+var _MatterCapabilityReportClusters_member = &sKuVM
+
+var _MatterCapabilityReportCommands = &sGqST
+var _MatterCapabilityReportCommands_member = &sqtD8
+
+var MatterCapabilityReportEndpoint = &sxkHO
+var MatterCapabilityReportEndpoint_id = &sm9vf
+var MatterCapabilityReportEndpoint_deviceTypes = &sRW0C
+var MatterCapabilityReportEndpoint_clusters = &s9HY0
+var MatterCapabilityReportEndpoint_parts = &s0k4j
+var MatterCapabilityReportEndpoint_semanticTags = &s0PQ0
+var MatterCapabilityReportEndpoint_clientClusters = &sU6IE
+
+var _MatterCapabilityReportEndpointClientClusters = &sOab7
+var _MatterCapabilityReportEndpointClientClusters_member = &sLkV3
+
+var _MatterCapabilityReportEndpointParts = &szAWA
+var _MatterCapabilityReportEndpointParts_member = &spGej
+
+var _MatterCapabilityReportEndpoints = &sSJG3
+var _MatterCapabilityReportEndpoints_member = &s3btL
+
+var _MatterCapabilityReportEndpointSemanticTags = &sBH6Q
+var _MatterCapabilityReportEndpointSemanticTags_member = &s4ALz
+
+var _MatterCapabilityReportEvents = &s0U2Q
+var _MatterCapabilityReportEvents_member = &sDkQp
+
+var _MatterCapabilityReportFabricIndex = &sHvTs
+
+var _MatterCapabilityReportFeatureMap = &sGMkX
+
+var _MatterCapabilityReportGeneratedCommands = &sQs1I
+var _MatterCapabilityReportGeneratedCommands_member = &sNdZ1
+
+var MatterCluster = &sF8Cn
+var MatterCluster_id = &sDbny
+var MatterCluster_attributes = &sYIfQ
+var MatterCluster_commands = &sGC33
+var MatterCluster_events = &sn2if
+
+var _MatterClusters = &sNUOO
+var _MatterClusters_member = &sorNa
+
+var _MatterCommandId = &spF2Z
+
+var _MatterCommands = &s2u5M
+var _MatterCommands_key = &sOkkw
+var _MatterCommands_value = &sfsNm
+
+var MatterEndpoint = &sQLW1
+var MatterEndpoint_id = &sgzbe
+var MatterEndpoint_clusters = &sWWIF
+
+var _MatterEventId = &sL9ld
+
+var _MatterEvents = &s4izM
+var _MatterEvents_key = &saPF9
+var _MatterEvents_value = &suIBp
+
+var _MatterFields = &sNOvi
+
+var _MaximumPerMinute = &sHTPy
+
+var _MaxResults = &sXYwW
+
+var _MetaData = &sTcb0
+var _MetaData_key = &srdw3
+var _MetaData_value = &ss8WS
+
+var _MinNumberOfExecutedThings = &sql4Y
+
+var _MinNumberOfRetries = &s1tiq
+
+var _Model = &snZkT
+
+var _Name = &sLDAO
+
+var _NextToken = &sEW8R
+
+var _NodeId = &scHY2
+
+var _NotificationConfigurationCreatedAt = &s6yHV
+
+var _NotificationConfigurationListDefinition = &suBhM
+var _NotificationConfigurationListDefinition_member = &seHE8
+
+var NotificationConfigurationSummary = &snAF7
+var NotificationConfigurationSummary_EventType = &sz9UV
+var NotificationConfigurationSummary_DestinationName = &sxypc
+
+var _NotificationConfigurationUpdatedAt = &saydN
+
+var _NumberOfNotifiedThings = &sy3ow
+
+var _NumberOfSucceededThings = &s0CVL
+
+var _OAuthAuthorizationUrlOutput = &sJgF6
+
+var _OAuthCompleteRedirectUrl = &syKq3
+
+var OAuthConfig = &slUJ8
+var OAuthConfig_authUrl = &sVkKB
+var OAuthConfig_tokenUrl = &sgaLV
+var OAuthConfig_scope = &sAgPC
+var OAuthConfig_tokenEndpointAuthenticationScheme = &s5rtm
+var OAuthConfig_oAuthCompleteRedirectUrl = &sSHPS
+var OAuthConfig_proactiveRefreshTokenRenewal = &sNAcP
+
+var OAuthUpdate = &slODV
+var OAuthUpdate_oAuthCompleteRedirectUrl = &sA8YM
+var OAuthUpdate_proactiveRefreshTokenRenewal = &svnG0
+
+var _OtaDescription = &sed3W
+
+var OtaMechanism = &sWppH
+var OtaMechanism_PUSH = &s42JJ
+
+var _OtaNextToken = &sqqFK
+
+var OtaProtocol = &sjaZt
+var OtaProtocol_HTTP = &sH01g
+
+var OtaStatus = &s7yl3
+var OtaStatus_IN_PROGRESS = &slwal
+var OtaStatus_CANCELED = &shg9q
+var OtaStatus_COMPLETED = &s2vOi
+var OtaStatus_DELETION_IN_PROGRESS = &s3tiM
+var OtaStatus_SCHEDULED = &s2nRI
+
+var _OtaTargetQueryString = &sa3yA
+
+var OtaTaskAbortConfig = &sP3dv
+var OtaTaskAbortConfig_AbortConfigCriteriaList = &sVBEh
+
+var _OtaTaskArn = &sJbjS
+
+var _OtaTaskConfigurationId = &sDNk7
+
+var _OtaTaskConfigurationListDefinition = &ssC5V
+var _OtaTaskConfigurationListDefinition_member = &sdrUx
+
+var _OtaTaskConfigurationName = &sIwT3
+
+var OtaTaskConfigurationSummary = &sfSzT
+var OtaTaskConfigurationSummary_TaskConfigurationId = &sKm6K
+var OtaTaskConfigurationSummary_Name = &s11Pu
+var OtaTaskConfigurationSummary_CreatedAt = &swhJQ
+
+var OtaTaskExecutionRetryConfig = &sl8Mq
+var OtaTaskExecutionRetryConfig_RetryConfigCriteria = &sSTXV
+
+var OtaTaskExecutionRolloutConfig = &sUYiy
+var OtaTaskExecutionRolloutConfig_ExponentialRolloutRate = &sdnGb
+var OtaTaskExecutionRolloutConfig_MaximumPerMinute = &szRze
+
+var OtaTaskExecutionStatus = &sqe5N
+var OtaTaskExecutionStatus_QUEUED = &s9Y6k
+var OtaTaskExecutionStatus_IN_PROGRESS = &slIAh
+var OtaTaskExecutionStatus_SUCCEEDED = &sAzle
+var OtaTaskExecutionStatus_FAILED = &sPh9P
+var OtaTaskExecutionStatus_TIMED_OUT = &sbe2V
+var OtaTaskExecutionStatus_REJECTED = &s631K
+var OtaTaskExecutionStatus_REMOVED = &sCRDA
+var OtaTaskExecutionStatus_CANCELED = &s9gKS
+
+var OtaTaskExecutionSummaries = &soaxt
+var OtaTaskExecutionSummaries_TaskExecutionSummary = &sgSnJ
+var OtaTaskExecutionSummaries_ManagedThingId = &swMlG
+
+var _OtaTaskExecutionSummariesListDefinition = &s6ngT
+var _OtaTaskExecutionSummariesListDefinition_member = &sZMJP
+
+var OtaTaskExecutionSummary = &sfy6W
+var OtaTaskExecutionSummary_ExecutionNumber = &s12hp
+var OtaTaskExecutionSummary_LastUpdatedAt = &szEzf
+var OtaTaskExecutionSummary_QueuedAt = &sdK5O
+var OtaTaskExecutionSummary_RetryAttempt = &swXuT
+var OtaTaskExecutionSummary_StartedAt = &sMBdj
+var OtaTaskExecutionSummary_Status = &shSne
+
+var _OtaTaskId = &sOQus
+
+var _OtaTaskListDefinition = &shpAG
+var _OtaTaskListDefinition_member = &sr7V8
+
+var OtaTaskSchedulingConfig = &svOkY
+var OtaTaskSchedulingConfig_EndBehavior = &sPL73
+var OtaTaskSchedulingConfig_EndTime = &sjwoi
+var OtaTaskSchedulingConfig_MaintenanceWindows = &sc0Xu
+var OtaTaskSchedulingConfig_StartTime = &ssqnb
+
+var OtaTaskSummary = &snCZy
+var OtaTaskSummary_TaskId = &sPkOI
+var OtaTaskSummary_TaskArn = &shMR8
+var OtaTaskSummary_CreatedAt = &sKGgV
+var OtaTaskSummary_LastUpdatedAt = &sXzS8
+var OtaTaskSummary_TaskConfigurationId = &sdjeS
+var OtaTaskSummary_Status = &sqIYU
+
+var OtaTaskTimeoutConfig = &s5C7Y
+var OtaTaskTimeoutConfig_InProgressTimeoutInMinutes = &sRWrs
+
+var OtaType = &sKo7E
+var OtaType_ONE_TIME = &stWDl
+var OtaType_CONTINUOUS = &sKGEe
+
+var _Owner = &s4STZ
+
+var _ParentControllerId = &sff1t
+
+var ProactiveRefreshTokenRenewal = &s13r5
+var ProactiveRefreshTokenRenewal_enabled = &sIoYr
+var ProactiveRefreshTokenRenewal_DaysBeforeRenewal = &sGhso
+
+var _PropertyName = &swvJQ
+
+var ProtocolType = &sJ6dN
+var ProtocolType_ZWAVE = &s0W6N
+var ProtocolType_ZIGBEE = &suHcS
+var ProtocolType_CUSTOM = &sBZzS
+
+var _ProvisioningProfileArn = &sXtWV
+
+var _ProvisioningProfileId = &scaia
+
+var _ProvisioningProfileListDefinition = &sWJ3s
+var _ProvisioningProfileListDefinition_member = &sP1Au
+
+var _ProvisioningProfileName = &sbCZO
+
+var ProvisioningProfileStatus = &sNfI4
+var ProvisioningProfileStatus_CREATE_IN_PROGRESS = &sx7hu
+var ProvisioningProfileStatus_CREATE_FAILED = &s4QKx
+var ProvisioningProfileStatus_CREATED = &sPxjn
+var ProvisioningProfileStatus_DELETE_IN_PROGRESS = &sjnQz
+var ProvisioningProfileStatus_DELETE_FAILED = &ssfeM
+
+var ProvisioningProfileSummary = &sjIfl
+var ProvisioningProfileSummary_Name = &sS6pQ
+var ProvisioningProfileSummary_Id = &sqqdh
+var ProvisioningProfileSummary_Arn = &sTs08
+var ProvisioningProfileSummary_ProvisioningType = &sdyIe
+var ProvisioningProfileSummary_Status = &so2WT
+
+var ProvisioningStatus = &sal0p
+var ProvisioningStatus_UNASSOCIATED = &scMga
+var ProvisioningStatus_PRE_ASSOCIATED = &sCSOB
+var ProvisioningStatus_DISCOVERED = &sjClW
+var ProvisioningStatus_ACTIVATED = &sigIL
+var ProvisioningStatus_DELETION_FAILED = &sIDiX
+var ProvisioningStatus_DELETE_IN_PROGRESS = &sIFWW
+var ProvisioningStatus_ISOLATED = &sDPvv
+var ProvisioningStatus_DELETED = &snit9
+
+var ProvisioningType = &sK1h4
+var ProvisioningType_FLEET_PROVISIONING = &sl2LJ
+var ProvisioningType_JITR = &sfJNj
+
+var PushConfig = &sHnWj
+var PushConfig_AbortConfig = &speHe
+var PushConfig_RolloutConfig = &skaRv
+var PushConfig_TimeoutConfig = &sljTm
+
+var _QueuedAt = &sKudp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceId = &sPVt0
+var ResourceNotFoundException_ResourceType = &szgDS
+
+var _RetryAttempt = &svJ79
+
+var RetryConfigCriteria = &snEbL
+var RetryConfigCriteria_FailureType = &s8OS0
+var RetryConfigCriteria_MinNumberOfRetries = &s0Vei
+
+var _RetryConfigCriteriaList = &sCT9P
+var _RetryConfigCriteriaList_member = &svdDN
+
+var RetryCriteriaFailureType = &sL6Ug
+var RetryCriteriaFailureType_FAILED = &sKNEk
+var RetryCriteriaFailureType_TIMED_OUT = &suGGb
+var RetryCriteriaFailureType_ALL = &smzSi
+
+var Role = &scrw3
+var Role_CONTROLLER = &svMS5
+var Role_DEVICE = &srTu1
+
+var RolloutRateIncreaseCriteria = &s4bEq
+var RolloutRateIncreaseCriteria_numberOfNotifiedThings = &sn4Mc
+var RolloutRateIncreaseCriteria_numberOfSucceededThings = &sbc7l
+
+var RuntimeLogConfigurations = &s87r9
+var RuntimeLogConfigurations_LogLevel = &sNl9M
+var RuntimeLogConfigurations_LogFlushLevel = &swYTg
+var RuntimeLogConfigurations_LocalStoreLocation = &s6G6O
+var RuntimeLogConfigurations_LocalStoreFileRotationMaxFiles = &sB1Kz
+var RuntimeLogConfigurations_LocalStoreFileRotationMaxBytes = &sUSjn
+var RuntimeLogConfigurations_UploadLog = &snYpX
+var RuntimeLogConfigurations_UploadPeriodMinutes = &slvgg
+var RuntimeLogConfigurations_DeleteLocalStoreAfterUpload = &sLwas
+
+var _S3Url = &s3UjR
+
+var ScheduleMaintenanceWindow = &sWMZB
+var ScheduleMaintenanceWindow_DurationInMinutes = &sJDl7
+var ScheduleMaintenanceWindow_StartTime = &sgUlg
+
+var _ScheduleMaintenanceWindowList = &srVPu
+var _ScheduleMaintenanceWindowList_member = &sYVpT
+
+var _ScheduleStartTime = &siJN0
+
+var SchedulingConfigEndBehavior = &s8QMl
+var SchedulingConfigEndBehavior_STOP_ROLLOUT = &szUOw
+var SchedulingConfigEndBehavior_CANCEL = &sPMP1
+var SchedulingConfigEndBehavior_FORCE_CANCEL = &s7pSm
+
+var _SchemaId = &sMWZl
+
+var _SchemaVersionDescription = &sDiUw
+
+var _SchemaVersionedId = &sGOgL
+
+var SchemaVersionFormat = &sNoP1
+var SchemaVersionFormat_AWS = &seg7W
+var SchemaVersionFormat_ZCL = &sSYlM
+var SchemaVersionFormat_CONNECTOR = &spRXb
+
+var _SchemaVersionList = &s9Yc0
+var _SchemaVersionList_member = &sIDZr
+
+var SchemaVersionListItem = &scV1j
+var SchemaVersionListItem_SchemaId = &sywH9
+var SchemaVersionListItem_Type = &sG8rg
+var SchemaVersionListItem_Description = &sCY2I
+var SchemaVersionListItem_Namespace = &stW3n
+var SchemaVersionListItem_SemanticVersion = &s10pp
+var SchemaVersionListItem_Visibility = &sAFy2
+
+var _SchemaVersionNamespaceName = &sSP17
+
+var _SchemaVersionSchema = &sVPFR
+
+var SchemaVersionType = &sF3Xt
+var SchemaVersionType_CAPABILITY = &s5Xh8
+var SchemaVersionType_DEFINITION = &s5xVl
+
+var _SchemaVersionVersion = &sdeyY
+
+var SchemaVersionVisibility = &skYbV
+var SchemaVersionVisibility_PUBLIC = &sHn6G
+var SchemaVersionVisibility_PRIVATE = &s9B3J
+
+var SecretsManager = &sh3aE
+var SecretsManager_arn = &snBMY
+var SecretsManager_versionId = &sP32S
+
+var _SecretsManagerArn = &sAW6P
+
+var _SecretsManagerVersionId = &sHEhA
+
+var _SerialNumber = &s8Ix6
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_Message = &sdz7I
+
+var _SetupAt = &st1yW
+
+var _SmartHomeResourceId = &sXixK
+
+var _SmartHomeResourceType = &sHGVi
+
+var _SpecVersion = &sa3My
+
+var _StartedAt = &s3YzQ
+
+var _StartTime = &sGYCb
+
+var _StateCapabilities = &s26IH
+var _StateCapabilities_member = &sPgGF
+
+var StateCapability = &s9QvR
+var StateCapability_id = &sP43F
+var StateCapability_name = &s4c7j
+var StateCapability_version = &s0qSI
+var StateCapability_properties = &sjjeI
+
+var StateEndpoint = &s63bP
+var StateEndpoint_endpointId = &sSWPj
+var StateEndpoint_capabilities = &sHw61
+
+var _StateEndpoints = &s45xw
+var _StateEndpoints_member = &s61Fc
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagsMap = &sKRKN
+var _TagsMap_key = &sH8Qe
+var _TagsMap_value = &sr0GT
+
+var _TagValue = &sH8rv
+
+var _Target = &sh94q
+var _Target_member = &sbp0B
+
+var TaskProcessingDetails = &s1QR4
+var TaskProcessingDetails_NumberOfCanceledThings = &swzfE
+var TaskProcessingDetails_NumberOfFailedThings = &sjB1b
+var TaskProcessingDetails_NumberOfInProgressThings = &sqPyF
+var TaskProcessingDetails_numberOfQueuedThings = &sXprp
+var TaskProcessingDetails_numberOfRejectedThings = &s4um8
+var TaskProcessingDetails_numberOfRemovedThings = &sMZji
+var TaskProcessingDetails_numberOfSucceededThings = &sPzG9
+var TaskProcessingDetails_numberOfTimedOutThings = &sq9QR
+var TaskProcessingDetails_processingTargets = &sivuO
+
+var _ThirdPartyUserId = &sD7LF
+
+var _ThresholdPercentage = &sElsC
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _TimeoutInMinutes = &sUWMG
+
+var TokenEndpointAuthenticationScheme = &s8Ud5
+var TokenEndpointAuthenticationScheme_HTTP_BASIC = &sNgZi
+var TokenEndpointAuthenticationScheme_REQUEST_BODY_CREDENTIALS = &srwoR
+
+var _TokenUrl = &sC3nH
+
+var _TraceId = &sR7TL
+
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_Message = &sPGSX
+
+var _UniversalProductCode = &sFw2G
+
+var _UpdatedAt = &sN0WB
+
+var _UploadLog = &spJsh
+
+var _UploadPeriodMinutes = &spncY
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var _ValidationSchema = &soLoI
+
+var WiFiSimpleSetupConfiguration = &sQsTi
+var WiFiSimpleSetupConfiguration_EnableAsProvisioner = &srDKH
+var WiFiSimpleSetupConfiguration_EnableAsProvisionee = &sgNqL
+var WiFiSimpleSetupConfiguration_TimeoutInMinutes = &sLyuE
+
+var CreateAccountAssociationRequest = &s5DAp
+var CreateAccountAssociationRequest_ClientToken = &shZQE
+var CreateAccountAssociationRequest_ConnectorDestinationId = &sZ2IP
+var CreateAccountAssociationRequest_Name = &sqKsy
+var CreateAccountAssociationRequest_Description = &sFsXC
+var CreateAccountAssociationRequest_Tags = &sbmZt
+var CreateAccountAssociationRequest_GeneralAuthorization = &sSLJD
+
+var CreateAccountAssociationResponse = &s0F5X
+var CreateAccountAssociationResponse_OAuthAuthorizationUrl = &sDjB4
+var CreateAccountAssociationResponse_AccountAssociationId = &scZ0l
+var CreateAccountAssociationResponse_AssociationState = &s9VxS
+var CreateAccountAssociationResponse_Arn = &sVPJj
+
+var CreateCloudConnectorRequest = &sKI80
+var CreateCloudConnectorRequest_Name = &sfBbf
+var CreateCloudConnectorRequest_EndpointConfig = &sBxGd
+var CreateCloudConnectorRequest_Description = &sl8oO
+var CreateCloudConnectorRequest_EndpointType = &sAPL5
+var CreateCloudConnectorRequest_ClientToken = &sBKyM
+
+var CreateCloudConnectorResponse = &sOAP5
+var CreateCloudConnectorResponse_Id = &soi61
+
+var CreateConnectorDestinationRequest = &spvwa
+var CreateConnectorDestinationRequest_Name = &sWZ04
+var CreateConnectorDestinationRequest_Description = &shUAO
+var CreateConnectorDestinationRequest_CloudConnectorId = &sLQTQ
+var CreateConnectorDestinationRequest_AuthType = &spUuO
+var CreateConnectorDestinationRequest_AuthConfig = &sO6l4
+var CreateConnectorDestinationRequest_SecretsManager = &sVMNN
+var CreateConnectorDestinationRequest_ClientToken = &syXhp
+
+var CreateConnectorDestinationResponse = &suI3R
+var CreateConnectorDestinationResponse_Id = &sqezS
+
+var CreateCredentialLockerRequest = &sT2Wd
+var CreateCredentialLockerRequest_Name = &sfO0K
+var CreateCredentialLockerRequest_ClientToken = &saJ9w
+var CreateCredentialLockerRequest_Tags = &stLSc
+
+var CreateCredentialLockerResponse = &snG9k
+var CreateCredentialLockerResponse_Id = &sL6AL
+var CreateCredentialLockerResponse_Arn = &sILBf
+var CreateCredentialLockerResponse_CreatedAt = &s7h6E
+
+var CreateDestinationRequest = &s9XZm
+var CreateDestinationRequest_DeliveryDestinationArn = &sWNes
+var CreateDestinationRequest_DeliveryDestinationType = &s473V
+var CreateDestinationRequest_Name = &szhbG
+var CreateDestinationRequest_RoleArn = &sgJiq
+var CreateDestinationRequest_ClientToken = &spTjr
+var CreateDestinationRequest_Description = &srrUm
+var CreateDestinationRequest_Tags = &sIMc7
+
+var CreateDestinationResponse = &swi1D
+var CreateDestinationResponse_Name = &snqqC
+
+var CreateEventLogConfigurationRequest = &sNSlq
+var CreateEventLogConfigurationRequest_ResourceType = &ssmAz
+var CreateEventLogConfigurationRequest_ResourceId = &srr6Q
+var CreateEventLogConfigurationRequest_EventLogLevel = &swL4B
+var CreateEventLogConfigurationRequest_ClientToken = &sw9XR
+
+var CreateEventLogConfigurationResponse = &sxfoV
+var CreateEventLogConfigurationResponse_Id = &skDkk
+
+var CreateManagedThingRequest = &smjV1
+var CreateManagedThingRequest_Role = &sgXqs
+var CreateManagedThingRequest_Owner = &srCOU
+var CreateManagedThingRequest_CredentialLockerId = &su9ox
+var CreateManagedThingRequest_AuthenticationMaterial = &sEMTS
+var CreateManagedThingRequest_AuthenticationMaterialType = &sK8Q6
+var CreateManagedThingRequest_WiFiSimpleSetupConfiguration = &s8n1Y
+var CreateManagedThingRequest_SerialNumber = &sk9pn
+var CreateManagedThingRequest_Brand = &sdaKE
+var CreateManagedThingRequest_Model = &sYe5w
+var CreateManagedThingRequest_Name = &s5UPC
+var CreateManagedThingRequest_CapabilityReport = &smrwi
+var CreateManagedThingRequest_CapabilitySchemas = &sOsEd
+var CreateManagedThingRequest_Capabilities = &s30Pq
+var CreateManagedThingRequest_ClientToken = &sSkvD
+var CreateManagedThingRequest_Classification = &svNKF
+var CreateManagedThingRequest_Tags = &sYIme
+var CreateManagedThingRequest_MetaData = &sSRT8
+
+var CreateManagedThingResponse = &s8krf
+var CreateManagedThingResponse_Id = &skaA5
+var CreateManagedThingResponse_Arn = &sPaEe
+var CreateManagedThingResponse_CreatedAt = &skzNJ
+
+var CreateNotificationConfigurationRequest = &sZMfg
+var CreateNotificationConfigurationRequest_EventType = &s3fJO
+var CreateNotificationConfigurationRequest_DestinationName = &sPGfT
+var CreateNotificationConfigurationRequest_ClientToken = &slKEf
+var CreateNotificationConfigurationRequest_Tags = &sA7lS
+
+var CreateNotificationConfigurationResponse = &sxaNs
+var CreateNotificationConfigurationResponse_EventType = &sw9UC
+
+var CreateOtaTaskConfigurationRequest = &sNyQW
+var CreateOtaTaskConfigurationRequest_Description = &s8DJH
+var CreateOtaTaskConfigurationRequest_Name = &sTqOh
+var CreateOtaTaskConfigurationRequest_PushConfig = &sJYin
+var CreateOtaTaskConfigurationRequest_ClientToken = &sjKGz
+
+var CreateOtaTaskConfigurationResponse = &sWWYC
+var CreateOtaTaskConfigurationResponse_TaskConfigurationId = &sC9eH
+
+var CreateOtaTaskRequest = &sfB2w
+var CreateOtaTaskRequest_Description = &sk1f6
+var CreateOtaTaskRequest_S3Url = &sQiNq
+var CreateOtaTaskRequest_Protocol = &s8Xfm
+var CreateOtaTaskRequest_Target = &sSTKQ
+var CreateOtaTaskRequest_TaskConfigurationId = &sK9Ci
+var CreateOtaTaskRequest_OtaMechanism = &sDmiA
+var CreateOtaTaskRequest_OtaType = &szLkv
+var CreateOtaTaskRequest_OtaTargetQueryString = &sFQnr
+var CreateOtaTaskRequest_ClientToken = &sd7iV
+var CreateOtaTaskRequest_OtaSchedulingConfig = &sxd26
+var CreateOtaTaskRequest_OtaTaskExecutionRetryConfig = &s0aOH
+var CreateOtaTaskRequest_Tags = &skT6j
+
+var CreateOtaTaskResponse = &sZD07
+var CreateOtaTaskResponse_TaskId = &shCAl
+var CreateOtaTaskResponse_TaskArn = &sloh8
+var CreateOtaTaskResponse_Description = &sLcUS
+
+var CreateProvisioningProfileRequest = &sSgnq
+var CreateProvisioningProfileRequest_ProvisioningType = &sKWZj
+var CreateProvisioningProfileRequest_CaCertificate = &s99x8
+var CreateProvisioningProfileRequest_ClaimCertificate = &sDqB0
+var CreateProvisioningProfileRequest_Name = &svk1z
+var CreateProvisioningProfileRequest_ClientToken = &sXQGd
+var CreateProvisioningProfileRequest_Tags = &sZ30e
+
+var CreateProvisioningProfileResponse = &s52Er
+var CreateProvisioningProfileResponse_Arn = &sAjWl
+var CreateProvisioningProfileResponse_Name = &sO510
+var CreateProvisioningProfileResponse_ProvisioningType = &scPGA
+var CreateProvisioningProfileResponse_Id = &sZFJ8
+var CreateProvisioningProfileResponse_Status = &sHepK
+var CreateProvisioningProfileResponse_ClaimCertificate = &spqgz
+var CreateProvisioningProfileResponse_ClaimCertificatePrivateKey = &sTqTa
+
+var DeleteAccountAssociationRequest = &swAeS
+var DeleteAccountAssociationRequest_AccountAssociationId = &sM2Iw
+
+var DeleteCloudConnectorRequest = &seTFv
+var DeleteCloudConnectorRequest_Identifier = &skpRs
+
+var DeleteConnectorDestinationRequest = &sjnXc
+var DeleteConnectorDestinationRequest_Identifier = &sLbIy
+
+var DeleteCredentialLockerRequest = &s0PI7
+var DeleteCredentialLockerRequest_Identifier = &sFckQ
+
+var DeleteDestinationRequest = &sD1xd
+var DeleteDestinationRequest_Name = &s4fXQ
+
+var DeleteEventLogConfigurationRequest = &sTnXF
+var DeleteEventLogConfigurationRequest_Id = &s0qig
+
+var DeleteManagedThingRequest = &sFBh6
+var DeleteManagedThingRequest_Identifier = &sm6SZ
+var DeleteManagedThingRequest_Force = &s4DNU
+
+var DeleteNotificationConfigurationRequest = &s5Jpu
+var DeleteNotificationConfigurationRequest_EventType = &soUr8
+
+var DeleteOtaTaskConfigurationRequest = &sL6Cj
+var DeleteOtaTaskConfigurationRequest_Identifier = &sve2A
+
+var DeleteOtaTaskRequest = &sg4ro
+var DeleteOtaTaskRequest_Identifier = &se4xT
+
+var DeleteProvisioningProfileRequest = &siqGf
+var DeleteProvisioningProfileRequest_Identifier = &sCs64
+
+var DeregisterAccountAssociationRequest = &sVeF1
+var DeregisterAccountAssociationRequest_ManagedThingId = &sfCAU
+var DeregisterAccountAssociationRequest_AccountAssociationId = &sC1yN
+
+var GetAccountAssociationRequest = &sHwfu
+var GetAccountAssociationRequest_AccountAssociationId = &sQlIP
+
+var GetAccountAssociationResponse = &s3XEi
+var GetAccountAssociationResponse_AccountAssociationId = &sCLZL
+var GetAccountAssociationResponse_AssociationState = &sodAZ
+var GetAccountAssociationResponse_ErrorMessage = &sVeJS
+var GetAccountAssociationResponse_ConnectorDestinationId = &s3KEK
+var GetAccountAssociationResponse_Name = &skgrN
+var GetAccountAssociationResponse_Description = &sYq3J
+var GetAccountAssociationResponse_Arn = &sHO4W
+var GetAccountAssociationResponse_OAuthAuthorizationUrl = &stQvl
+var GetAccountAssociationResponse_Tags = &sScDt
+var GetAccountAssociationResponse_GeneralAuthorization = &s85Fc
+
+var GetCloudConnectorRequest = &sTU58
+var GetCloudConnectorRequest_Identifier = &s39gO
+
+var GetCloudConnectorResponse = &sHTVP
+var GetCloudConnectorResponse_Name = &stxa2
+var GetCloudConnectorResponse_EndpointConfig = &sFhZb
+var GetCloudConnectorResponse_Description = &s50L1
+var GetCloudConnectorResponse_EndpointType = &sXF2V
+var GetCloudConnectorResponse_Id = &sUP3C
+var GetCloudConnectorResponse_Type = &sNKg4
+
+var GetConnectorDestinationRequest = &s6CzU
+var GetConnectorDestinationRequest_Identifier = &sD7Af
+
+var GetConnectorDestinationResponse = &sJi30
+var GetConnectorDestinationResponse_Name = &shhW6
+var GetConnectorDestinationResponse_Description = &sWzfk
+var GetConnectorDestinationResponse_CloudConnectorId = &sJGsG
+var GetConnectorDestinationResponse_Id = &sPIQz
+var GetConnectorDestinationResponse_AuthType = &sFmjY
+var GetConnectorDestinationResponse_AuthConfig = &skhBW
+var GetConnectorDestinationResponse_SecretsManager = &s2k9u
+var GetConnectorDestinationResponse_OAuthCompleteRedirectUrl = &sSvZi
+
+var GetCredentialLockerRequest = &sLViy
+var GetCredentialLockerRequest_Identifier = &sPMgF
+
+var GetCredentialLockerResponse = &sWY02
+var GetCredentialLockerResponse_Id = &sjR5N
+var GetCredentialLockerResponse_Arn = &soLaj
+var GetCredentialLockerResponse_Name = &s3x2Z
+var GetCredentialLockerResponse_CreatedAt = &s3e9G
+var GetCredentialLockerResponse_Tags = &sxama
+
+var GetCustomEndpointRequest = &sn1Th
+
+var GetCustomEndpointResponse = &spOGh
+var GetCustomEndpointResponse_EndpointAddress = &soVqh
+
+var GetDefaultEncryptionConfigurationRequest = &sGyHd
+
+var GetDefaultEncryptionConfigurationResponse = &s45JD
+var GetDefaultEncryptionConfigurationResponse_configurationStatus = &sM9p9
+var GetDefaultEncryptionConfigurationResponse_encryptionType = &s2Ody
+var GetDefaultEncryptionConfigurationResponse_kmsKeyArn = &sNEts
+
+var GetDestinationRequest = &slzcu
+var GetDestinationRequest_Name = &sgIfu
+
+var GetDestinationResponse = &sTY0d
+var GetDestinationResponse_Description = &shpmy
+var GetDestinationResponse_DeliveryDestinationArn = &shqxu
+var GetDestinationResponse_DeliveryDestinationType = &sMSlS
+var GetDestinationResponse_Name = &s2Fyn
+var GetDestinationResponse_RoleArn = &sHmK4
+var GetDestinationResponse_CreatedAt = &sXTDu
+var GetDestinationResponse_UpdatedAt = &s61zW
+var GetDestinationResponse_Tags = &sybbR
+
+var GetDeviceDiscoveryRequest = &syy4R
+var GetDeviceDiscoveryRequest_Identifier = &sm7Xc
+
+var GetDeviceDiscoveryResponse = &snKod
+var GetDeviceDiscoveryResponse_Id = &s0pQc
+var GetDeviceDiscoveryResponse_Arn = &skCbR
+var GetDeviceDiscoveryResponse_DiscoveryType = &sH1Nv
+var GetDeviceDiscoveryResponse_Status = &s5vVY
+var GetDeviceDiscoveryResponse_StartedAt = &s5sTc
+var GetDeviceDiscoveryResponse_ControllerId = &svWcw
+var GetDeviceDiscoveryResponse_ConnectorAssociationId = &sd1Ul
+var GetDeviceDiscoveryResponse_AccountAssociationId = &sINvD
+var GetDeviceDiscoveryResponse_FinishedAt = &suHjM
+var GetDeviceDiscoveryResponse_Tags = &sACcq
+
+var GetEventLogConfigurationRequest = &sLkuf
+var GetEventLogConfigurationRequest_Id = &scYTi
+
+var GetEventLogConfigurationResponse = &sNCsj
+var GetEventLogConfigurationResponse_Id = &sGBSz
+var GetEventLogConfigurationResponse_ResourceType = &s1O0d
+var GetEventLogConfigurationResponse_ResourceId = &sqKBP
+var GetEventLogConfigurationResponse_EventLogLevel = &s8UU1
+
+var GetHubConfigurationRequest = &sqqyo
+
+var GetHubConfigurationResponse = &sgEs9
+var GetHubConfigurationResponse_HubTokenTimerExpirySettingInSeconds = &sVhC7
+var GetHubConfigurationResponse_UpdatedAt = &sZYAf
+
+var GetManagedThingCapabilitiesRequest = &sMl0w
+var GetManagedThingCapabilitiesRequest_Identifier = &sFap3
+
+var GetManagedThingCapabilitiesResponse = &sjhLh
+var GetManagedThingCapabilitiesResponse_ManagedThingId = &sODot
+var GetManagedThingCapabilitiesResponse_Capabilities = &sCtpI
+var GetManagedThingCapabilitiesResponse_CapabilityReport = &ssMrB
+
+var GetManagedThingCertificateRequest = &sHFDU
+var GetManagedThingCertificateRequest_Identifier = &slycW
+
+var GetManagedThingCertificateResponse = &skqjl
+var GetManagedThingCertificateResponse_ManagedThingId = &s7xvd
+var GetManagedThingCertificateResponse_CertificatePem = &suVxN
+
+var GetManagedThingConnectivityDataRequest = &soTa1
+var GetManagedThingConnectivityDataRequest_Identifier = &sLZUW
+
+var GetManagedThingConnectivityDataResponse = &s2uMm
+var GetManagedThingConnectivityDataResponse_ManagedThingId = &svW94
+var GetManagedThingConnectivityDataResponse_Connected = &si1zf
+var GetManagedThingConnectivityDataResponse_Timestamp = &sIAmy
+var GetManagedThingConnectivityDataResponse_DisconnectReason = &sKpAe
+
+var GetManagedThingRequest = &syEhS
+var GetManagedThingRequest_Identifier = &sk5Iv
+
+var GetManagedThingMetaDataRequest = &seKJQ
+var GetManagedThingMetaDataRequest_Identifier = &sdFaK
+
+var GetManagedThingMetaDataResponse = &swcRw
+var GetManagedThingMetaDataResponse_ManagedThingId = &shVKo
+var GetManagedThingMetaDataResponse_MetaData = &sWJmp
+
+var GetManagedThingResponse = &sywgs
+var GetManagedThingResponse_Id = &sL3cU
+var GetManagedThingResponse_Arn = &sI6Wl
+var GetManagedThingResponse_Owner = &swvmS
+var GetManagedThingResponse_CredentialLockerId = &srreP
+var GetManagedThingResponse_AdvertisedProductId = &sF3SM
+var GetManagedThingResponse_Role = &se0v9
+var GetManagedThingResponse_ProvisioningStatus = &s5NQt
+var GetManagedThingResponse_Name = &slopE
+var GetManagedThingResponse_Model = &sBiBQ
+var GetManagedThingResponse_Brand = &sjrHA
+var GetManagedThingResponse_SerialNumber = &sgy08
+var GetManagedThingResponse_UniversalProductCode = &sAfkx
+var GetManagedThingResponse_InternationalArticleNumber = &sPtpQ
+var GetManagedThingResponse_ConnectorPolicyId = &sZ3wt
+var GetManagedThingResponse_ConnectorDestinationId = &seY0p
+var GetManagedThingResponse_ConnectorDeviceId = &sD4gZ
+var GetManagedThingResponse_DeviceSpecificKey = &sqfVO
+var GetManagedThingResponse_MacAddress = &sTZCR
+var GetManagedThingResponse_ParentControllerId = &srQZw
+var GetManagedThingResponse_Classification = &sqnYS
+var GetManagedThingResponse_CreatedAt = &snbND
+var GetManagedThingResponse_UpdatedAt = &sVKlK
+var GetManagedThingResponse_ActivatedAt = &s8wmk
+var GetManagedThingResponse_HubNetworkMode = &sjT2Y
+var GetManagedThingResponse_MetaData = &sL75b
+var GetManagedThingResponse_Tags = &scrlY
+var GetManagedThingResponse_WiFiSimpleSetupConfiguration = &sRMXF
+
+var GetManagedThingStateRequest = &sJGei
+var GetManagedThingStateRequest_ManagedThingId = &sA1Cn
+
+var GetManagedThingStateResponse = &sxmyZ
+var GetManagedThingStateResponse_Endpoints = &sMU8m
+
+var GetNotificationConfigurationRequest = &sw7HZ
+var GetNotificationConfigurationRequest_EventType = &s59D4
+
+var GetNotificationConfigurationResponse = &slZqw
+var GetNotificationConfigurationResponse_EventType = &sP1Kd
+var GetNotificationConfigurationResponse_DestinationName = &s2S6c
+var GetNotificationConfigurationResponse_CreatedAt = &smmz7
+var GetNotificationConfigurationResponse_UpdatedAt = &sguj0
+var GetNotificationConfigurationResponse_Tags = &sCdqv
+
+var GetOtaTaskConfigurationRequest = &sKQOs
+var GetOtaTaskConfigurationRequest_Identifier = &sQh74
+
+var GetOtaTaskConfigurationResponse = &ss6lC
+var GetOtaTaskConfigurationResponse_TaskConfigurationId = &sdDL3
+var GetOtaTaskConfigurationResponse_Name = &sO4DB
+var GetOtaTaskConfigurationResponse_PushConfig = &sQyNE
+var GetOtaTaskConfigurationResponse_Description = &suHsP
+var GetOtaTaskConfigurationResponse_CreatedAt = &sE3FK
+
+var GetOtaTaskRequest = &skA1E
+var GetOtaTaskRequest_Identifier = &smoP5
+
+var GetOtaTaskResponse = &sCcFG
+var GetOtaTaskResponse_TaskId = &sgunG
+var GetOtaTaskResponse_TaskArn = &sQQKv
+var GetOtaTaskResponse_Description = &s6hPI
+var GetOtaTaskResponse_S3Url = &sLIUp
+var GetOtaTaskResponse_Protocol = &sa7OO
+var GetOtaTaskResponse_OtaType = &scbEq
+var GetOtaTaskResponse_OtaTargetQueryString = &sGoXS
+var GetOtaTaskResponse_OtaMechanism = &s4ecW
+var GetOtaTaskResponse_Target = &sokcu
+var GetOtaTaskResponse_CreatedAt = &sT5qk
+var GetOtaTaskResponse_LastUpdatedAt = &sp3Yg
+var GetOtaTaskResponse_TaskConfigurationId = &s4Ijn
+var GetOtaTaskResponse_TaskProcessingDetails = &sOi4j
+var GetOtaTaskResponse_OtaSchedulingConfig = &s7lvM
+var GetOtaTaskResponse_OtaTaskExecutionRetryConfig = &sN1HU
+var GetOtaTaskResponse_Status = &ssohl
+var GetOtaTaskResponse_Tags = &sTed2
+
+var GetProvisioningProfileRequest = &sYM7h
+var GetProvisioningProfileRequest_Identifier = &sHFnJ
+
+var GetProvisioningProfileResponse = &s2lEg
+var GetProvisioningProfileResponse_Arn = &sXpEA
+var GetProvisioningProfileResponse_Name = &s2HsI
+var GetProvisioningProfileResponse_ProvisioningType = &s9Q3l
+var GetProvisioningProfileResponse_Id = &stSRC
+var GetProvisioningProfileResponse_Status = &sbnn2
+var GetProvisioningProfileResponse_ClaimCertificate = &sC7fl
+var GetProvisioningProfileResponse_Tags = &si8du
+
+var GetRuntimeLogConfigurationRequest = &s7oux
+var GetRuntimeLogConfigurationRequest_ManagedThingId = &sbgjR
+
+var GetRuntimeLogConfigurationResponse = &sUnfH
+var GetRuntimeLogConfigurationResponse_ManagedThingId = &sQEs0
+var GetRuntimeLogConfigurationResponse_RuntimeLogConfigurations = &sry8n
+
+var GetSchemaVersionRequest = &s3zY2
+var GetSchemaVersionRequest_Type = &s6KBX
+var GetSchemaVersionRequest_SchemaVersionedId = &sxD5G
+var GetSchemaVersionRequest_Format = &svax3
+
+var GetSchemaVersionResponse = &sJskP
+var GetSchemaVersionResponse_SchemaId = &siDmS
+var GetSchemaVersionResponse_Type = &s5mPS
+var GetSchemaVersionResponse_Description = &sIt9s
+var GetSchemaVersionResponse_Namespace = &sEYTQ
+var GetSchemaVersionResponse_SemanticVersion = &s9W92
+var GetSchemaVersionResponse_Visibility = &sfk9T
+var GetSchemaVersionResponse_Schema = &suC6O
+
+var ListAccountAssociationsRequest = &sydim
+var ListAccountAssociationsRequest_ConnectorDestinationId = &syd1p
+var ListAccountAssociationsRequest_MaxResults = &smSuJ
+var ListAccountAssociationsRequest_NextToken = &soHzi
+
+var ListAccountAssociationsResponse = &sGm5n
+var ListAccountAssociationsResponse_Items = &ssGN6
+var ListAccountAssociationsResponse_NextToken = &sHd5U
+
+var ListCloudConnectorsRequest = &svqbD
+var ListCloudConnectorsRequest_Type = &s41Ep
+var ListCloudConnectorsRequest_LambdaArn = &sBo6L
+var ListCloudConnectorsRequest_MaxResults = &smGqY
+var ListCloudConnectorsRequest_NextToken = &sSVpG
+
+var ListCloudConnectorsResponse = &sMjJW
+var ListCloudConnectorsResponse_Items = &sqi9X
+var ListCloudConnectorsResponse_NextToken = &sEMyJ
+
+var ListConnectorDestinationsRequest = &sxnQV
+var ListConnectorDestinationsRequest_CloudConnectorId = &swAkL
+var ListConnectorDestinationsRequest_NextToken = &sCHEt
+var ListConnectorDestinationsRequest_MaxResults = &s158k
+
+var ListConnectorDestinationsResponse = &slT4u
+var ListConnectorDestinationsResponse_ConnectorDestinationList = &spjyi
+var ListConnectorDestinationsResponse_NextToken = &swWeQ
+
+var ListCredentialLockersRequest = &stNrU
+var ListCredentialLockersRequest_NextToken = &s3AsA
+var ListCredentialLockersRequest_MaxResults = &s1Rwx
+
+var ListCredentialLockersResponse = &stckI
+var ListCredentialLockersResponse_Items = &s5nMw
+var ListCredentialLockersResponse_NextToken = &sSquO
+
+var ListDestinationsRequest = &s2QrM
+var ListDestinationsRequest_NextToken = &suAaC
+var ListDestinationsRequest_MaxResults = &sNqVS
+
+var ListDestinationsResponse = &sKp6I
+var ListDestinationsResponse_DestinationList = &saLCH
+var ListDestinationsResponse_NextToken = &sV1Oh
+
+var ListDeviceDiscoveriesRequest = &suT7t
+var ListDeviceDiscoveriesRequest_NextToken = &sAuRI
+var ListDeviceDiscoveriesRequest_MaxResults = &s1sLC
+var ListDeviceDiscoveriesRequest_TypeFilter = &sZCWg
+var ListDeviceDiscoveriesRequest_StatusFilter = &sG9Pl
+
+var ListDeviceDiscoveriesResponse = &syfcC
+var ListDeviceDiscoveriesResponse_Items = &sfQVg
+var ListDeviceDiscoveriesResponse_NextToken = &sJNe3
+
+var ListDiscoveredDevicesRequest = &siRYx
+var ListDiscoveredDevicesRequest_Identifier = &sshne
+var ListDiscoveredDevicesRequest_NextToken = &spGhk
+var ListDiscoveredDevicesRequest_MaxResults = &sDVep
+
+var ListDiscoveredDevicesResponse = &sxNP1
+var ListDiscoveredDevicesResponse_Items = &s3ydz
+var ListDiscoveredDevicesResponse_NextToken = &skNLd
+
+var ListEventLogConfigurationsRequest = &s2yDR
+var ListEventLogConfigurationsRequest_NextToken = &sx4WE
+var ListEventLogConfigurationsRequest_MaxResults = &sfCE4
+
+var ListEventLogConfigurationsResponse = &sXjKR
+var ListEventLogConfigurationsResponse_EventLogConfigurationList = &swa4f
+var ListEventLogConfigurationsResponse_NextToken = &sxlTW
+
+var ListManagedThingAccountAssociationsRequest = &sspSN
+var ListManagedThingAccountAssociationsRequest_ManagedThingId = &sbvLt
+var ListManagedThingAccountAssociationsRequest_AccountAssociationId = &szKrm
+var ListManagedThingAccountAssociationsRequest_MaxResults = &sCJ8b
+var ListManagedThingAccountAssociationsRequest_NextToken = &sqX6a
+
+var ListManagedThingAccountAssociationsResponse = &sdM2B
+var ListManagedThingAccountAssociationsResponse_Items = &sNb12
+var ListManagedThingAccountAssociationsResponse_NextToken = &sIRsY
+
+var ListManagedThingSchemasRequest = &sojxM
+var ListManagedThingSchemasRequest_Identifier = &sdDyH
+var ListManagedThingSchemasRequest_EndpointIdFilter = &sywaU
+var ListManagedThingSchemasRequest_CapabilityIdFilter = &sJemZ
+var ListManagedThingSchemasRequest_NextToken = &sFXeR
+var ListManagedThingSchemasRequest_MaxResults = &sfeic
+
+var ListManagedThingSchemasResponse = &sBSDp
+var ListManagedThingSchemasResponse_Items = &sxTrT
+var ListManagedThingSchemasResponse_NextToken = &szgj8
+
+var ListManagedThingsRequest = &sL2wf
+var ListManagedThingsRequest_OwnerFilter = &sSUtO
+var ListManagedThingsRequest_CredentialLockerFilter = &sIQlM
+var ListManagedThingsRequest_RoleFilter = &sXUqL
+var ListManagedThingsRequest_ParentControllerIdentifierFilter = &sf9Ny
+var ListManagedThingsRequest_ConnectorPolicyIdFilter = &sh0XZ
+var ListManagedThingsRequest_ConnectorDestinationIdFilter = &sYr9B
+var ListManagedThingsRequest_ConnectorDeviceIdFilter = &s3R3s
+var ListManagedThingsRequest_SerialNumberFilter = &sNDhw
+var ListManagedThingsRequest_ProvisioningStatusFilter = &smxmz
+var ListManagedThingsRequest_NextToken = &s47L5
+var ListManagedThingsRequest_MaxResults = &suaan
+
+var ListManagedThingsResponse = &sUfnT
+var ListManagedThingsResponse_Items = &sje5h
+var ListManagedThingsResponse_NextToken = &sQZle
+
+var ListNotificationConfigurationsRequest = &shzUn
+var ListNotificationConfigurationsRequest_MaxResults = &sr8Qo
+var ListNotificationConfigurationsRequest_NextToken = &sLHTS
+
+var ListNotificationConfigurationsResponse = &sPKeY
+var ListNotificationConfigurationsResponse_NotificationConfigurationList = &sjMYo
+var ListNotificationConfigurationsResponse_NextToken = &sRFL8
+
+var ListOtaTaskConfigurationsRequest = &sakGS
+var ListOtaTaskConfigurationsRequest_NextToken = &stdN7
+var ListOtaTaskConfigurationsRequest_MaxResults = &sl502
+
+var ListOtaTaskConfigurationsResponse = &sCGhS
+var ListOtaTaskConfigurationsResponse_Items = &sobGz
+var ListOtaTaskConfigurationsResponse_NextToken = &sxdcy
+
+var ListOtaTaskExecutionsRequest = &sLgT6
+var ListOtaTaskExecutionsRequest_Identifier = &sqEc1
+var ListOtaTaskExecutionsRequest_NextToken = &sSGtI
+var ListOtaTaskExecutionsRequest_MaxResults = &seUPB
+
+var ListOtaTaskExecutionsResponse = &sF9Py
+var ListOtaTaskExecutionsResponse_ExecutionSummaries = &sNn4z
+var ListOtaTaskExecutionsResponse_NextToken = &s4WLk
+
+var ListOtaTasksRequest = &sNSpJ
+var ListOtaTasksRequest_NextToken = &s6ati
+var ListOtaTasksRequest_MaxResults = &sor9N
+
+var ListOtaTasksResponse = &sbeup
+var ListOtaTasksResponse_Tasks = &sOXze
+var ListOtaTasksResponse_NextToken = &s5yK7
+
+var ListProvisioningProfilesRequest = &sWmkU
+var ListProvisioningProfilesRequest_NextToken = &sFQPB
+var ListProvisioningProfilesRequest_MaxResults = &sQcAS
+
+var ListProvisioningProfilesResponse = &sEovL
+var ListProvisioningProfilesResponse_Items = &sHvvH
+var ListProvisioningProfilesResponse_NextToken = &stNjB
+
+var ListSchemaVersionsRequest = &ss7gO
+var ListSchemaVersionsRequest_Type = &sGeZc
+var ListSchemaVersionsRequest_MaxResults = &sjO3V
+var ListSchemaVersionsRequest_NextToken = &sh6pq
+var ListSchemaVersionsRequest_SchemaId = &s6Z7A
+var ListSchemaVersionsRequest_Namespace = &sl8Gd
+var ListSchemaVersionsRequest_Visibility = &sOvCL
+var ListSchemaVersionsRequest_SemanticVersion = &s1Y6I
+
+var ListSchemaVersionsResponse = &sjzGy
+var ListSchemaVersionsResponse_Items = &sAWlp
+var ListSchemaVersionsResponse_NextToken = &sHDyX
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var PutDefaultEncryptionConfigurationRequest = &shG5C
+var PutDefaultEncryptionConfigurationRequest_encryptionType = &sb9eX
+var PutDefaultEncryptionConfigurationRequest_kmsKeyArn = &sx4qZ
+
+var PutDefaultEncryptionConfigurationResponse = &sHM8d
+var PutDefaultEncryptionConfigurationResponse_configurationStatus = &sXSbI
+var PutDefaultEncryptionConfigurationResponse_encryptionType = &soyOL
+var PutDefaultEncryptionConfigurationResponse_kmsKeyArn = &skHiM
+
+var PutHubConfigurationRequest = &sKkos
+var PutHubConfigurationRequest_HubTokenTimerExpirySettingInSeconds = &s4fwP
+
+var PutHubConfigurationResponse = &sXoy2
+var PutHubConfigurationResponse_HubTokenTimerExpirySettingInSeconds = &sCmil
+
+var PutRuntimeLogConfigurationRequest = &sxkVi
+var PutRuntimeLogConfigurationRequest_ManagedThingId = &s0pZU
+var PutRuntimeLogConfigurationRequest_RuntimeLogConfigurations = &sXVe9
+
+var RegisterAccountAssociationRequest = &siuRs
+var RegisterAccountAssociationRequest_ManagedThingId = &s5P3Z
+var RegisterAccountAssociationRequest_AccountAssociationId = &shiZx
+var RegisterAccountAssociationRequest_DeviceDiscoveryId = &sOfBn
+
+var RegisterAccountAssociationResponse = &sQhF3
+var RegisterAccountAssociationResponse_AccountAssociationId = &sDytf
+var RegisterAccountAssociationResponse_DeviceDiscoveryId = &sNkH5
+var RegisterAccountAssociationResponse_ManagedThingId = &sy6Im
+
+var RegisterCustomEndpointRequest = &sXpD1
+
+var RegisterCustomEndpointResponse = &sWZxy
+var RegisterCustomEndpointResponse_EndpointAddress = &s7ZRm
+
+var ResetRuntimeLogConfigurationRequest = &s3Qje
+var ResetRuntimeLogConfigurationRequest_ManagedThingId = &sbEBF
+
+var SendConnectorEventRequest = &si1Fv
+var SendConnectorEventRequest_ConnectorId = &s91Vx
+var SendConnectorEventRequest_UserId = &swdqq
+var SendConnectorEventRequest_Operation = &svE4x
+var SendConnectorEventRequest_OperationVersion = &sJVre
+var SendConnectorEventRequest_StatusCode = &saFKO
+var SendConnectorEventRequest_Message = &s5JFw
+var SendConnectorEventRequest_DeviceDiscoveryId = &sMru1
+var SendConnectorEventRequest_ConnectorDeviceId = &sHLeN
+var SendConnectorEventRequest_TraceId = &shUX4
+var SendConnectorEventRequest_Devices = &sUTSA
+var SendConnectorEventRequest_MatterEndpoint = &sMO4X
+
+var SendConnectorEventResponse = &sf2Ha
+var SendConnectorEventResponse_ConnectorId = &sMuiv
+
+var SendManagedThingCommandRequest = &sCvRs
+var SendManagedThingCommandRequest_ManagedThingId = &sPaHU
+var SendManagedThingCommandRequest_Endpoints = &siQd7
+var SendManagedThingCommandRequest_ConnectorAssociationId = &s9ju0
+var SendManagedThingCommandRequest_AccountAssociationId = &sXXuW
+
+var SendManagedThingCommandResponse = &sE3Tb
+var SendManagedThingCommandResponse_TraceId = &sWI2y
+
+var StartAccountAssociationRefreshRequest = &syJ7g
+var StartAccountAssociationRefreshRequest_AccountAssociationId = &sgWo4
+
+var StartAccountAssociationRefreshResponse = &s3aDK
+var StartAccountAssociationRefreshResponse_OAuthAuthorizationUrl = &szfoU
+
+var StartDeviceDiscoveryRequest = &swF4V
+var StartDeviceDiscoveryRequest_DiscoveryType = &sgZgv
+var StartDeviceDiscoveryRequest_CustomProtocolDetail = &seSyi
+var StartDeviceDiscoveryRequest_ControllerIdentifier = &sBVCi
+var StartDeviceDiscoveryRequest_ConnectorAssociationIdentifier = &sabr7
+var StartDeviceDiscoveryRequest_AccountAssociationId = &sYPOG
+var StartDeviceDiscoveryRequest_AuthenticationMaterial = &sjG7t
+var StartDeviceDiscoveryRequest_AuthenticationMaterialType = &s9jtI
+var StartDeviceDiscoveryRequest_ClientToken = &sN4yP
+var StartDeviceDiscoveryRequest_Tags = &sKGNy
+var StartDeviceDiscoveryRequest_ConnectorDeviceIdList = &ss0vb
+var StartDeviceDiscoveryRequest_Protocol = &sx3sQ
+var StartDeviceDiscoveryRequest_EndDeviceIdentifier = &sCscE
+
+var StartDeviceDiscoveryResponse = &sBHmn
+var StartDeviceDiscoveryResponse_Id = &sLikt
+var StartDeviceDiscoveryResponse_StartedAt = &smgbI
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAccountAssociationRequest = &spB7H
+var UpdateAccountAssociationRequest_AccountAssociationId = &sPrig
+var UpdateAccountAssociationRequest_Name = &sTgrw
+var UpdateAccountAssociationRequest_Description = &sFpAv
+
+var UpdateCloudConnectorRequest = &sR6ZC
+var UpdateCloudConnectorRequest_Identifier = &sQum5
+var UpdateCloudConnectorRequest_Name = &snD4q
+var UpdateCloudConnectorRequest_Description = &sS7Nt
+
+var UpdateConnectorDestinationRequest = &stcft
+var UpdateConnectorDestinationRequest_Identifier = &szziS
+var UpdateConnectorDestinationRequest_Description = &sBh4Y
+var UpdateConnectorDestinationRequest_Name = &sD0kd
+var UpdateConnectorDestinationRequest_AuthType = &s3TnN
+var UpdateConnectorDestinationRequest_AuthConfig = &susMf
+var UpdateConnectorDestinationRequest_SecretsManager = &snQjG
+
+var UpdateDestinationRequest = &sQ5c9
+var UpdateDestinationRequest_Name = &s7jnD
+var UpdateDestinationRequest_DeliveryDestinationArn = &sIXgo
+var UpdateDestinationRequest_DeliveryDestinationType = &sC5GM
+var UpdateDestinationRequest_RoleArn = &svnK3
+var UpdateDestinationRequest_Description = &s4maT
+
+var UpdateEventLogConfigurationRequest = &s9hF4
+var UpdateEventLogConfigurationRequest_Id = &skYSw
+var UpdateEventLogConfigurationRequest_EventLogLevel = &scqDf
+
+var UpdateManagedThingRequest = &sZSCC
+var UpdateManagedThingRequest_Identifier = &s5D4f
+var UpdateManagedThingRequest_Owner = &sWlPx
+var UpdateManagedThingRequest_CredentialLockerId = &sIjUI
+var UpdateManagedThingRequest_SerialNumber = &s889y
+var UpdateManagedThingRequest_WiFiSimpleSetupConfiguration = &s6E4m
+var UpdateManagedThingRequest_Brand = &sZJNE
+var UpdateManagedThingRequest_Model = &sw0H0
+var UpdateManagedThingRequest_Name = &smfaZ
+var UpdateManagedThingRequest_CapabilityReport = &sTjTh
+var UpdateManagedThingRequest_CapabilitySchemas = &swfJO
+var UpdateManagedThingRequest_Capabilities = &sVvmO
+var UpdateManagedThingRequest_Classification = &sW2Yf
+var UpdateManagedThingRequest_HubNetworkMode = &s6nnT
+var UpdateManagedThingRequest_MetaData = &sSySV
+
+var UpdateNotificationConfigurationRequest = &sovud
+var UpdateNotificationConfigurationRequest_EventType = &sTqvq
+var UpdateNotificationConfigurationRequest_DestinationName = &sxpb1
+
+var UpdateOtaTaskRequest = &sHr6I
+var UpdateOtaTaskRequest_Identifier = &stQtH
+var UpdateOtaTaskRequest_Description = &sdFwE
+var UpdateOtaTaskRequest_TaskConfigurationId = &sIJEE
+
+var IotManagedIntegrations = &smithy.ServiceSchema{Schema: &saFUE, Version: "2025-03-03"}

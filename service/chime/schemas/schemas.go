@@ -7,3181 +7,2760 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociatePhoneNumberWithUser                                         smithy.SchemaExtensions
-	eAssociateSigninDelegateGroupsWithAccount                             smithy.SchemaExtensions
-	eBatchCreateRoomMembership                                            smithy.SchemaExtensions
-	eBatchDeletePhoneNumber                                               smithy.SchemaExtensions
-	eBatchSuspendUser                                                     smithy.SchemaExtensions
-	eBatchUnsuspendUser                                                   smithy.SchemaExtensions
-	eBatchUpdatePhoneNumber                                               smithy.SchemaExtensions
-	eBatchUpdateUser                                                      smithy.SchemaExtensions
-	eCreateAccount                                                        smithy.SchemaExtensions
-	eCreateBot                                                            smithy.SchemaExtensions
-	eCreateMeetingDialOut                                                 smithy.SchemaExtensions
-	eCreatePhoneNumberOrder                                               smithy.SchemaExtensions
-	eCreateRoom                                                           smithy.SchemaExtensions
-	eCreateRoomMembership                                                 smithy.SchemaExtensions
-	eCreateUser                                                           smithy.SchemaExtensions
-	eDeleteAccount                                                        smithy.SchemaExtensions
-	eDeleteEventsConfiguration                                            smithy.SchemaExtensions
-	eDeletePhoneNumber                                                    smithy.SchemaExtensions
-	eDeleteRoom                                                           smithy.SchemaExtensions
-	eDeleteRoomMembership                                                 smithy.SchemaExtensions
-	eDisassociatePhoneNumberFromUser                                      smithy.SchemaExtensions
-	eDisassociateSigninDelegateGroupsFromAccount                          smithy.SchemaExtensions
-	eGetAccount                                                           smithy.SchemaExtensions
-	eGetAccountSettings                                                   smithy.SchemaExtensions
-	eGetBot                                                               smithy.SchemaExtensions
-	eGetEventsConfiguration                                               smithy.SchemaExtensions
-	eGetGlobalSettings                                                    smithy.SchemaExtensions
-	eGetPhoneNumber                                                       smithy.SchemaExtensions
-	eGetPhoneNumberOrder                                                  smithy.SchemaExtensions
-	eGetPhoneNumberSettings                                               smithy.SchemaExtensions
-	eGetRetentionSettings                                                 smithy.SchemaExtensions
-	eGetRoom                                                              smithy.SchemaExtensions
-	eGetUser                                                              smithy.SchemaExtensions
-	eGetUserSettings                                                      smithy.SchemaExtensions
-	eInviteUsers                                                          smithy.SchemaExtensions
-	eListAccounts                                                         smithy.SchemaExtensions
-	eListBots                                                             smithy.SchemaExtensions
-	eListPhoneNumberOrders                                                smithy.SchemaExtensions
-	eListPhoneNumbers                                                     smithy.SchemaExtensions
-	eListRoomMemberships                                                  smithy.SchemaExtensions
-	eListRooms                                                            smithy.SchemaExtensions
-	eListSupportedPhoneNumberCountries                                    smithy.SchemaExtensions
-	eListUsers                                                            smithy.SchemaExtensions
-	eLogoutUser                                                           smithy.SchemaExtensions
-	ePutEventsConfiguration                                               smithy.SchemaExtensions
-	ePutRetentionSettings                                                 smithy.SchemaExtensions
-	eRedactConversationMessage                                            smithy.SchemaExtensions
-	eRedactRoomMessage                                                    smithy.SchemaExtensions
-	eRegenerateSecurityToken                                              smithy.SchemaExtensions
-	eResetPersonalPIN                                                     smithy.SchemaExtensions
-	eRestorePhoneNumber                                                   smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbers                                          smithy.SchemaExtensions
-	eUpdateAccount                                                        smithy.SchemaExtensions
-	eUpdateAccountSettings                                                smithy.SchemaExtensions
-	eUpdateBot                                                            smithy.SchemaExtensions
-	eUpdateGlobalSettings                                                 smithy.SchemaExtensions
-	eUpdatePhoneNumber                                                    smithy.SchemaExtensions
-	eUpdatePhoneNumberSettings                                            smithy.SchemaExtensions
-	eUpdateRoom                                                           smithy.SchemaExtensions
-	eUpdateRoomMembership                                                 smithy.SchemaExtensions
-	eUpdateUser                                                           smithy.SchemaExtensions
-	eUpdateUserSettings                                                   smithy.SchemaExtensions
-	e_UCBuzzConsoleService                                                smithy.SchemaExtensions
-	eAccessDeniedException                                                smithy.SchemaExtensions
-	eAccessDeniedException_Code                                           smithy.SchemaExtensions
-	eAccessDeniedException_Message                                        smithy.SchemaExtensions
-	eAccount                                                              smithy.SchemaExtensions
-	eAccount_AwsAccountId                                                 smithy.SchemaExtensions
-	eAccount_AccountId                                                    smithy.SchemaExtensions
-	eAccount_Name                                                         smithy.SchemaExtensions
-	eAccount_AccountType                                                  smithy.SchemaExtensions
-	eAccount_CreatedTimestamp                                             smithy.SchemaExtensions
-	eAccount_DefaultLicense                                               smithy.SchemaExtensions
-	eAccount_SupportedLicenses                                            smithy.SchemaExtensions
-	eAccount_AccountStatus                                                smithy.SchemaExtensions
-	eAccount_SigninDelegateGroups                                         smithy.SchemaExtensions
-	e_AccountList                                                         smithy.SchemaExtensions
-	e_AccountList_member                                                  smithy.SchemaExtensions
-	e_AccountName                                                         smithy.SchemaExtensions
-	eAccountSettings                                                      smithy.SchemaExtensions
-	eAccountSettings_DisableRemoteControl                                 smithy.SchemaExtensions
-	eAccountSettings_EnableDialOut                                        smithy.SchemaExtensions
-	eAccountStatus                                                        smithy.SchemaExtensions
-	eAccountStatus_Suspended                                              smithy.SchemaExtensions
-	eAccountStatus_Active                                                 smithy.SchemaExtensions
-	eAccountType                                                          smithy.SchemaExtensions
-	eAccountType_Team                                                     smithy.SchemaExtensions
-	eAccountType_EnterpriseDirectory                                      smithy.SchemaExtensions
-	eAccountType_EnterpriseLWA                                            smithy.SchemaExtensions
-	eAccountType_EnterpriseOIDC                                           smithy.SchemaExtensions
-	eAlexaForBusinessMetadata                                             smithy.SchemaExtensions
-	eAlexaForBusinessMetadata_IsAlexaForBusinessEnabled                   smithy.SchemaExtensions
-	eAlexaForBusinessMetadata_AlexaForBusinessRoomArn                     smithy.SchemaExtensions
-	e_Alpha2CountryCode                                                   smithy.SchemaExtensions
-	eBadRequestException                                                  smithy.SchemaExtensions
-	eBadRequestException_Code                                             smithy.SchemaExtensions
-	eBadRequestException_Message                                          smithy.SchemaExtensions
-	e_Boolean                                                             smithy.SchemaExtensions
-	eBot                                                                  smithy.SchemaExtensions
-	eBot_BotId                                                            smithy.SchemaExtensions
-	eBot_UserId                                                           smithy.SchemaExtensions
-	eBot_DisplayName                                                      smithy.SchemaExtensions
-	eBot_BotType                                                          smithy.SchemaExtensions
-	eBot_Disabled                                                         smithy.SchemaExtensions
-	eBot_CreatedTimestamp                                                 smithy.SchemaExtensions
-	eBot_UpdatedTimestamp                                                 smithy.SchemaExtensions
-	eBot_BotEmail                                                         smithy.SchemaExtensions
-	eBot_SecurityToken                                                    smithy.SchemaExtensions
-	e_BotList                                                             smithy.SchemaExtensions
-	e_BotList_member                                                      smithy.SchemaExtensions
-	eBotType                                                              smithy.SchemaExtensions
-	eBotType_ChatBot                                                      smithy.SchemaExtensions
-	eBusinessCallingSettings                                              smithy.SchemaExtensions
-	eBusinessCallingSettings_CdrBucket                                    smithy.SchemaExtensions
-	e_CallingName                                                         smithy.SchemaExtensions
-	eCallingNameStatus                                                    smithy.SchemaExtensions
-	eCallingNameStatus_Unassigned                                         smithy.SchemaExtensions
-	eCallingNameStatus_UpdateInProgress                                   smithy.SchemaExtensions
-	eCallingNameStatus_UpdateSucceeded                                    smithy.SchemaExtensions
-	eCallingNameStatus_UpdateFailed                                       smithy.SchemaExtensions
-	e_ClientRequestToken                                                  smithy.SchemaExtensions
-	eConflictException                                                    smithy.SchemaExtensions
-	eConflictException_Code                                               smithy.SchemaExtensions
-	eConflictException_Message                                            smithy.SchemaExtensions
-	eConversationRetentionSettings                                        smithy.SchemaExtensions
-	eConversationRetentionSettings_RetentionDays                          smithy.SchemaExtensions
-	e_E164PhoneNumber                                                     smithy.SchemaExtensions
-	e_E164PhoneNumberList                                                 smithy.SchemaExtensions
-	e_E164PhoneNumberList_member                                          smithy.SchemaExtensions
-	e_EmailAddress                                                        smithy.SchemaExtensions
-	eEmailStatus                                                          smithy.SchemaExtensions
-	eEmailStatus_NotSent                                                  smithy.SchemaExtensions
-	eEmailStatus_Sent                                                     smithy.SchemaExtensions
-	eEmailStatus_Failed                                                   smithy.SchemaExtensions
-	eErrorCode                                                            smithy.SchemaExtensions
-	eErrorCode_BadRequest                                                 smithy.SchemaExtensions
-	eErrorCode_Conflict                                                   smithy.SchemaExtensions
-	eErrorCode_Forbidden                                                  smithy.SchemaExtensions
-	eErrorCode_NotFound                                                   smithy.SchemaExtensions
-	eErrorCode_PreconditionFailed                                         smithy.SchemaExtensions
-	eErrorCode_ResourceLimitExceeded                                      smithy.SchemaExtensions
-	eErrorCode_ServiceFailure                                             smithy.SchemaExtensions
-	eErrorCode_AccessDenied                                               smithy.SchemaExtensions
-	eErrorCode_ServiceUnavailable                                         smithy.SchemaExtensions
-	eErrorCode_Throttled                                                  smithy.SchemaExtensions
-	eErrorCode_Throttling                                                 smithy.SchemaExtensions
-	eErrorCode_Unauthorized                                               smithy.SchemaExtensions
-	eErrorCode_Unprocessable                                              smithy.SchemaExtensions
-	eErrorCode_VoiceConnectorGroupAssociationsExist                       smithy.SchemaExtensions
-	eErrorCode_PhoneNumberAssociationsExist                               smithy.SchemaExtensions
-	eEventsConfiguration                                                  smithy.SchemaExtensions
-	eEventsConfiguration_BotId                                            smithy.SchemaExtensions
-	eEventsConfiguration_OutboundEventsHTTPSEndpoint                      smithy.SchemaExtensions
-	eEventsConfiguration_LambdaFunctionArn                                smithy.SchemaExtensions
-	eForbiddenException                                                   smithy.SchemaExtensions
-	eForbiddenException_Code                                              smithy.SchemaExtensions
-	eForbiddenException_Message                                           smithy.SchemaExtensions
-	e_GuidString                                                          smithy.SchemaExtensions
-	eInvite                                                               smithy.SchemaExtensions
-	eInvite_InviteId                                                      smithy.SchemaExtensions
-	eInvite_Status                                                        smithy.SchemaExtensions
-	eInvite_EmailAddress                                                  smithy.SchemaExtensions
-	eInvite_EmailStatus                                                   smithy.SchemaExtensions
-	e_InviteList                                                          smithy.SchemaExtensions
-	e_InviteList_member                                                   smithy.SchemaExtensions
-	eInviteStatus                                                         smithy.SchemaExtensions
-	eInviteStatus_Pending                                                 smithy.SchemaExtensions
-	eInviteStatus_Accepted                                                smithy.SchemaExtensions
-	eInviteStatus_Failed                                                  smithy.SchemaExtensions
-	e_Iso8601Timestamp                                                    smithy.SchemaExtensions
-	e_JoinTokenString                                                     smithy.SchemaExtensions
-	eLicense                                                              smithy.SchemaExtensions
-	eLicense_Basic                                                        smithy.SchemaExtensions
-	eLicense_Plus                                                         smithy.SchemaExtensions
-	eLicense_Pro                                                          smithy.SchemaExtensions
-	eLicense_ProTrial                                                     smithy.SchemaExtensions
-	e_LicenseList                                                         smithy.SchemaExtensions
-	e_LicenseList_member                                                  smithy.SchemaExtensions
-	eMember                                                               smithy.SchemaExtensions
-	eMember_MemberId                                                      smithy.SchemaExtensions
-	eMember_MemberType                                                    smithy.SchemaExtensions
-	eMember_Email                                                         smithy.SchemaExtensions
-	eMember_FullName                                                      smithy.SchemaExtensions
-	eMember_AccountId                                                     smithy.SchemaExtensions
-	eMemberError                                                          smithy.SchemaExtensions
-	eMemberError_MemberId                                                 smithy.SchemaExtensions
-	eMemberError_ErrorCode                                                smithy.SchemaExtensions
-	eMemberError_ErrorMessage                                             smithy.SchemaExtensions
-	e_MemberErrorList                                                     smithy.SchemaExtensions
-	e_MemberErrorList_member                                              smithy.SchemaExtensions
-	eMembershipItem                                                       smithy.SchemaExtensions
-	eMembershipItem_MemberId                                              smithy.SchemaExtensions
-	eMembershipItem_Role                                                  smithy.SchemaExtensions
-	e_MembershipItemList                                                  smithy.SchemaExtensions
-	e_MembershipItemList_member                                           smithy.SchemaExtensions
-	eMemberType                                                           smithy.SchemaExtensions
-	eMemberType_User                                                      smithy.SchemaExtensions
-	eMemberType_Bot                                                       smithy.SchemaExtensions
-	eMemberType_Webhook                                                   smithy.SchemaExtensions
-	e_NonEmptyString                                                      smithy.SchemaExtensions
-	e_NonEmptyStringList                                                  smithy.SchemaExtensions
-	e_NonEmptyStringList_member                                           smithy.SchemaExtensions
-	eNotFoundException                                                    smithy.SchemaExtensions
-	eNotFoundException_Code                                               smithy.SchemaExtensions
-	eNotFoundException_Message                                            smithy.SchemaExtensions
-	e_NullableBoolean                                                     smithy.SchemaExtensions
-	eOrderedPhoneNumber                                                   smithy.SchemaExtensions
-	eOrderedPhoneNumber_E164PhoneNumber                                   smithy.SchemaExtensions
-	eOrderedPhoneNumber_Status                                            smithy.SchemaExtensions
-	e_OrderedPhoneNumberList                                              smithy.SchemaExtensions
-	e_OrderedPhoneNumberList_member                                       smithy.SchemaExtensions
-	eOrderedPhoneNumberStatus                                             smithy.SchemaExtensions
-	eOrderedPhoneNumberStatus_Processing                                  smithy.SchemaExtensions
-	eOrderedPhoneNumberStatus_Acquired                                    smithy.SchemaExtensions
-	eOrderedPhoneNumberStatus_Failed                                      smithy.SchemaExtensions
-	ePhoneNumber                                                          smithy.SchemaExtensions
-	ePhoneNumber_PhoneNumberId                                            smithy.SchemaExtensions
-	ePhoneNumber_E164PhoneNumber                                          smithy.SchemaExtensions
-	ePhoneNumber_Country                                                  smithy.SchemaExtensions
-	ePhoneNumber_Type                                                     smithy.SchemaExtensions
-	ePhoneNumber_ProductType                                              smithy.SchemaExtensions
-	ePhoneNumber_Status                                                   smithy.SchemaExtensions
-	ePhoneNumber_Capabilities                                             smithy.SchemaExtensions
-	ePhoneNumber_Associations                                             smithy.SchemaExtensions
-	ePhoneNumber_CallingName                                              smithy.SchemaExtensions
-	ePhoneNumber_CallingNameStatus                                        smithy.SchemaExtensions
-	ePhoneNumber_CreatedTimestamp                                         smithy.SchemaExtensions
-	ePhoneNumber_UpdatedTimestamp                                         smithy.SchemaExtensions
-	ePhoneNumber_DeletionTimestamp                                        smithy.SchemaExtensions
-	ePhoneNumberAssociation                                               smithy.SchemaExtensions
-	ePhoneNumberAssociation_Value                                         smithy.SchemaExtensions
-	ePhoneNumberAssociation_Name                                          smithy.SchemaExtensions
-	ePhoneNumberAssociation_AssociatedTimestamp                           smithy.SchemaExtensions
-	e_PhoneNumberAssociationList                                          smithy.SchemaExtensions
-	e_PhoneNumberAssociationList_member                                   smithy.SchemaExtensions
-	ePhoneNumberAssociationName                                           smithy.SchemaExtensions
-	ePhoneNumberAssociationName_AccountId                                 smithy.SchemaExtensions
-	ePhoneNumberAssociationName_UserId                                    smithy.SchemaExtensions
-	ePhoneNumberAssociationName_VoiceConnectorId                          smithy.SchemaExtensions
-	ePhoneNumberAssociationName_VoiceConnectorGroupId                     smithy.SchemaExtensions
-	ePhoneNumberAssociationName_SipRuleId                                 smithy.SchemaExtensions
-	ePhoneNumberCapabilities                                              smithy.SchemaExtensions
-	ePhoneNumberCapabilities_InboundCall                                  smithy.SchemaExtensions
-	ePhoneNumberCapabilities_OutboundCall                                 smithy.SchemaExtensions
-	ePhoneNumberCapabilities_InboundSMS                                   smithy.SchemaExtensions
-	ePhoneNumberCapabilities_OutboundSMS                                  smithy.SchemaExtensions
-	ePhoneNumberCapabilities_InboundMMS                                   smithy.SchemaExtensions
-	ePhoneNumberCapabilities_OutboundMMS                                  smithy.SchemaExtensions
-	e_PhoneNumberCountriesList                                            smithy.SchemaExtensions
-	e_PhoneNumberCountriesList_member                                     smithy.SchemaExtensions
-	ePhoneNumberCountry                                                   smithy.SchemaExtensions
-	ePhoneNumberCountry_CountryCode                                       smithy.SchemaExtensions
-	ePhoneNumberCountry_SupportedPhoneNumberTypes                         smithy.SchemaExtensions
-	ePhoneNumberError                                                     smithy.SchemaExtensions
-	ePhoneNumberError_PhoneNumberId                                       smithy.SchemaExtensions
-	ePhoneNumberError_ErrorCode                                           smithy.SchemaExtensions
-	ePhoneNumberError_ErrorMessage                                        smithy.SchemaExtensions
-	e_PhoneNumberErrorList                                                smithy.SchemaExtensions
-	e_PhoneNumberErrorList_member                                         smithy.SchemaExtensions
-	e_PhoneNumberList                                                     smithy.SchemaExtensions
-	e_PhoneNumberList_member                                              smithy.SchemaExtensions
-	e_PhoneNumberMaxResults                                               smithy.SchemaExtensions
-	ePhoneNumberOrder                                                     smithy.SchemaExtensions
-	ePhoneNumberOrder_PhoneNumberOrderId                                  smithy.SchemaExtensions
-	ePhoneNumberOrder_ProductType                                         smithy.SchemaExtensions
-	ePhoneNumberOrder_Status                                              smithy.SchemaExtensions
-	ePhoneNumberOrder_OrderedPhoneNumbers                                 smithy.SchemaExtensions
-	ePhoneNumberOrder_CreatedTimestamp                                    smithy.SchemaExtensions
-	ePhoneNumberOrder_UpdatedTimestamp                                    smithy.SchemaExtensions
-	e_PhoneNumberOrderList                                                smithy.SchemaExtensions
-	e_PhoneNumberOrderList_member                                         smithy.SchemaExtensions
-	ePhoneNumberOrderStatus                                               smithy.SchemaExtensions
-	ePhoneNumberOrderStatus_Processing                                    smithy.SchemaExtensions
-	ePhoneNumberOrderStatus_Successful                                    smithy.SchemaExtensions
-	ePhoneNumberOrderStatus_Failed                                        smithy.SchemaExtensions
-	ePhoneNumberOrderStatus_Partial                                       smithy.SchemaExtensions
-	ePhoneNumberProductType                                               smithy.SchemaExtensions
-	ePhoneNumberProductType_BusinessCalling                               smithy.SchemaExtensions
-	ePhoneNumberProductType_VoiceConnector                                smithy.SchemaExtensions
-	ePhoneNumberProductType_SipMediaApplicationDialIn                     smithy.SchemaExtensions
-	ePhoneNumberStatus                                                    smithy.SchemaExtensions
-	ePhoneNumberStatus_AcquireInProgress                                  smithy.SchemaExtensions
-	ePhoneNumberStatus_AcquireFailed                                      smithy.SchemaExtensions
-	ePhoneNumberStatus_Unassigned                                         smithy.SchemaExtensions
-	ePhoneNumberStatus_Assigned                                           smithy.SchemaExtensions
-	ePhoneNumberStatus_ReleaseInProgress                                  smithy.SchemaExtensions
-	ePhoneNumberStatus_DeleteInProgress                                   smithy.SchemaExtensions
-	ePhoneNumberStatus_ReleaseFailed                                      smithy.SchemaExtensions
-	ePhoneNumberStatus_DeleteFailed                                       smithy.SchemaExtensions
-	ePhoneNumberType                                                      smithy.SchemaExtensions
-	ePhoneNumberType_Local                                                smithy.SchemaExtensions
-	ePhoneNumberType_TollFree                                             smithy.SchemaExtensions
-	e_PhoneNumberTypeList                                                 smithy.SchemaExtensions
-	e_PhoneNumberTypeList_member                                          smithy.SchemaExtensions
-	e_ProfileServiceMaxResults                                            smithy.SchemaExtensions
-	eRegistrationStatus                                                   smithy.SchemaExtensions
-	eRegistrationStatus_Unregistered                                      smithy.SchemaExtensions
-	eRegistrationStatus_Registered                                        smithy.SchemaExtensions
-	eRegistrationStatus_Suspended                                         smithy.SchemaExtensions
-	eResourceLimitExceededException                                       smithy.SchemaExtensions
-	eResourceLimitExceededException_Code                                  smithy.SchemaExtensions
-	eResourceLimitExceededException_Message                               smithy.SchemaExtensions
-	e_ResultMax                                                           smithy.SchemaExtensions
-	e_RetentionDays                                                       smithy.SchemaExtensions
-	eRetentionSettings                                                    smithy.SchemaExtensions
-	eRetentionSettings_RoomRetentionSettings                              smithy.SchemaExtensions
-	eRetentionSettings_ConversationRetentionSettings                      smithy.SchemaExtensions
-	eRoom                                                                 smithy.SchemaExtensions
-	eRoom_RoomId                                                          smithy.SchemaExtensions
-	eRoom_Name                                                            smithy.SchemaExtensions
-	eRoom_AccountId                                                       smithy.SchemaExtensions
-	eRoom_CreatedBy                                                       smithy.SchemaExtensions
-	eRoom_CreatedTimestamp                                                smithy.SchemaExtensions
-	eRoom_UpdatedTimestamp                                                smithy.SchemaExtensions
-	e_RoomList                                                            smithy.SchemaExtensions
-	e_RoomList_member                                                     smithy.SchemaExtensions
-	eRoomMembership                                                       smithy.SchemaExtensions
-	eRoomMembership_RoomId                                                smithy.SchemaExtensions
-	eRoomMembership_Member                                                smithy.SchemaExtensions
-	eRoomMembership_Role                                                  smithy.SchemaExtensions
-	eRoomMembership_InvitedBy                                             smithy.SchemaExtensions
-	eRoomMembership_UpdatedTimestamp                                      smithy.SchemaExtensions
-	e_RoomMembershipList                                                  smithy.SchemaExtensions
-	e_RoomMembershipList_member                                           smithy.SchemaExtensions
-	eRoomMembershipRole                                                   smithy.SchemaExtensions
-	eRoomMembershipRole_Administrator                                     smithy.SchemaExtensions
-	eRoomMembershipRole_Member                                            smithy.SchemaExtensions
-	eRoomRetentionSettings                                                smithy.SchemaExtensions
-	eRoomRetentionSettings_RetentionDays                                  smithy.SchemaExtensions
-	e_SensitiveString                                                     smithy.SchemaExtensions
-	eServiceFailureException                                              smithy.SchemaExtensions
-	eServiceFailureException_Code                                         smithy.SchemaExtensions
-	eServiceFailureException_Message                                      smithy.SchemaExtensions
-	eServiceUnavailableException                                          smithy.SchemaExtensions
-	eServiceUnavailableException_Code                                     smithy.SchemaExtensions
-	eServiceUnavailableException_Message                                  smithy.SchemaExtensions
-	eSigninDelegateGroup                                                  smithy.SchemaExtensions
-	eSigninDelegateGroup_GroupName                                        smithy.SchemaExtensions
-	e_SigninDelegateGroupList                                             smithy.SchemaExtensions
-	e_SigninDelegateGroupList_member                                      smithy.SchemaExtensions
-	e_String                                                              smithy.SchemaExtensions
-	eTelephonySettings                                                    smithy.SchemaExtensions
-	eTelephonySettings_InboundCalling                                     smithy.SchemaExtensions
-	eTelephonySettings_OutboundCalling                                    smithy.SchemaExtensions
-	eTelephonySettings_SMS                                                smithy.SchemaExtensions
-	eThrottledClientException                                             smithy.SchemaExtensions
-	eThrottledClientException_Code                                        smithy.SchemaExtensions
-	eThrottledClientException_Message                                     smithy.SchemaExtensions
-	e_TollFreePrefix                                                      smithy.SchemaExtensions
-	eUnauthorizedClientException                                          smithy.SchemaExtensions
-	eUnauthorizedClientException_Code                                     smithy.SchemaExtensions
-	eUnauthorizedClientException_Message                                  smithy.SchemaExtensions
-	eUnprocessableEntityException                                         smithy.SchemaExtensions
-	eUnprocessableEntityException_Code                                    smithy.SchemaExtensions
-	eUnprocessableEntityException_Message                                 smithy.SchemaExtensions
-	eUpdatePhoneNumberRequestItem                                         smithy.SchemaExtensions
-	eUpdatePhoneNumberRequestItem_PhoneNumberId                           smithy.SchemaExtensions
-	eUpdatePhoneNumberRequestItem_ProductType                             smithy.SchemaExtensions
-	eUpdatePhoneNumberRequestItem_CallingName                             smithy.SchemaExtensions
-	e_UpdatePhoneNumberRequestItemList                                    smithy.SchemaExtensions
-	e_UpdatePhoneNumberRequestItemList_member                             smithy.SchemaExtensions
-	eUpdateUserRequestItem                                                smithy.SchemaExtensions
-	eUpdateUserRequestItem_UserId                                         smithy.SchemaExtensions
-	eUpdateUserRequestItem_LicenseType                                    smithy.SchemaExtensions
-	eUpdateUserRequestItem_UserType                                       smithy.SchemaExtensions
-	eUpdateUserRequestItem_AlexaForBusinessMetadata                       smithy.SchemaExtensions
-	e_UpdateUserRequestItemList                                           smithy.SchemaExtensions
-	e_UpdateUserRequestItemList_member                                    smithy.SchemaExtensions
-	eUser                                                                 smithy.SchemaExtensions
-	eUser_UserId                                                          smithy.SchemaExtensions
-	eUser_AccountId                                                       smithy.SchemaExtensions
-	eUser_PrimaryEmail                                                    smithy.SchemaExtensions
-	eUser_PrimaryProvisionedNumber                                        smithy.SchemaExtensions
-	eUser_DisplayName                                                     smithy.SchemaExtensions
-	eUser_LicenseType                                                     smithy.SchemaExtensions
-	eUser_UserType                                                        smithy.SchemaExtensions
-	eUser_UserRegistrationStatus                                          smithy.SchemaExtensions
-	eUser_UserInvitationStatus                                            smithy.SchemaExtensions
-	eUser_RegisteredOn                                                    smithy.SchemaExtensions
-	eUser_InvitedOn                                                       smithy.SchemaExtensions
-	eUser_AlexaForBusinessMetadata                                        smithy.SchemaExtensions
-	eUser_PersonalPIN                                                     smithy.SchemaExtensions
-	e_UserEmailList                                                       smithy.SchemaExtensions
-	e_UserEmailList_member                                                smithy.SchemaExtensions
-	eUserError                                                            smithy.SchemaExtensions
-	eUserError_UserId                                                     smithy.SchemaExtensions
-	eUserError_ErrorCode                                                  smithy.SchemaExtensions
-	eUserError_ErrorMessage                                               smithy.SchemaExtensions
-	e_UserErrorList                                                       smithy.SchemaExtensions
-	e_UserErrorList_member                                                smithy.SchemaExtensions
-	e_UserIdList                                                          smithy.SchemaExtensions
-	e_UserIdList_member                                                   smithy.SchemaExtensions
-	e_UserList                                                            smithy.SchemaExtensions
-	e_UserList_member                                                     smithy.SchemaExtensions
-	eUserSettings                                                         smithy.SchemaExtensions
-	eUserSettings_Telephony                                               smithy.SchemaExtensions
-	eUserType                                                             smithy.SchemaExtensions
-	eUserType_PrivateUser                                                 smithy.SchemaExtensions
-	eUserType_SharedDevice                                                smithy.SchemaExtensions
-	eVoiceConnectorSettings                                               smithy.SchemaExtensions
-	eVoiceConnectorSettings_CdrBucket                                     smithy.SchemaExtensions
-	eAssociatePhoneNumberWithUserRequest                                  smithy.SchemaExtensions
-	eAssociatePhoneNumberWithUserRequest_AccountId                        smithy.SchemaExtensions
-	eAssociatePhoneNumberWithUserRequest_UserId                           smithy.SchemaExtensions
-	eAssociatePhoneNumberWithUserRequest_E164PhoneNumber                  smithy.SchemaExtensions
-	eAssociatePhoneNumberWithUserResponse                                 smithy.SchemaExtensions
-	eAssociateSigninDelegateGroupsWithAccountRequest                      smithy.SchemaExtensions
-	eAssociateSigninDelegateGroupsWithAccountRequest_AccountId            smithy.SchemaExtensions
-	eAssociateSigninDelegateGroupsWithAccountRequest_SigninDelegateGroups smithy.SchemaExtensions
-	eAssociateSigninDelegateGroupsWithAccountResponse                     smithy.SchemaExtensions
-	eBatchCreateRoomMembershipRequest                                     smithy.SchemaExtensions
-	eBatchCreateRoomMembershipRequest_AccountId                           smithy.SchemaExtensions
-	eBatchCreateRoomMembershipRequest_RoomId                              smithy.SchemaExtensions
-	eBatchCreateRoomMembershipRequest_MembershipItemList                  smithy.SchemaExtensions
-	eBatchCreateRoomMembershipResponse                                    smithy.SchemaExtensions
-	eBatchCreateRoomMembershipResponse_Errors                             smithy.SchemaExtensions
-	eBatchDeletePhoneNumberRequest                                        smithy.SchemaExtensions
-	eBatchDeletePhoneNumberRequest_PhoneNumberIds                         smithy.SchemaExtensions
-	eBatchDeletePhoneNumberResponse                                       smithy.SchemaExtensions
-	eBatchDeletePhoneNumberResponse_PhoneNumberErrors                     smithy.SchemaExtensions
-	eBatchSuspendUserRequest                                              smithy.SchemaExtensions
-	eBatchSuspendUserRequest_AccountId                                    smithy.SchemaExtensions
-	eBatchSuspendUserRequest_UserIdList                                   smithy.SchemaExtensions
-	eBatchSuspendUserResponse                                             smithy.SchemaExtensions
-	eBatchSuspendUserResponse_UserErrors                                  smithy.SchemaExtensions
-	eBatchUnsuspendUserRequest                                            smithy.SchemaExtensions
-	eBatchUnsuspendUserRequest_AccountId                                  smithy.SchemaExtensions
-	eBatchUnsuspendUserRequest_UserIdList                                 smithy.SchemaExtensions
-	eBatchUnsuspendUserResponse                                           smithy.SchemaExtensions
-	eBatchUnsuspendUserResponse_UserErrors                                smithy.SchemaExtensions
-	eBatchUpdatePhoneNumberRequest                                        smithy.SchemaExtensions
-	eBatchUpdatePhoneNumberRequest_UpdatePhoneNumberRequestItems          smithy.SchemaExtensions
-	eBatchUpdatePhoneNumberResponse                                       smithy.SchemaExtensions
-	eBatchUpdatePhoneNumberResponse_PhoneNumberErrors                     smithy.SchemaExtensions
-	eBatchUpdateUserRequest                                               smithy.SchemaExtensions
-	eBatchUpdateUserRequest_AccountId                                     smithy.SchemaExtensions
-	eBatchUpdateUserRequest_UpdateUserRequestItems                        smithy.SchemaExtensions
-	eBatchUpdateUserResponse                                              smithy.SchemaExtensions
-	eBatchUpdateUserResponse_UserErrors                                   smithy.SchemaExtensions
-	eCreateAccountRequest                                                 smithy.SchemaExtensions
-	eCreateAccountRequest_Name                                            smithy.SchemaExtensions
-	eCreateAccountResponse                                                smithy.SchemaExtensions
-	eCreateAccountResponse_Account                                        smithy.SchemaExtensions
-	eCreateBotRequest                                                     smithy.SchemaExtensions
-	eCreateBotRequest_AccountId                                           smithy.SchemaExtensions
-	eCreateBotRequest_DisplayName                                         smithy.SchemaExtensions
-	eCreateBotRequest_Domain                                              smithy.SchemaExtensions
-	eCreateBotResponse                                                    smithy.SchemaExtensions
-	eCreateBotResponse_Bot                                                smithy.SchemaExtensions
-	eCreateMeetingDialOutRequest                                          smithy.SchemaExtensions
-	eCreateMeetingDialOutRequest_MeetingId                                smithy.SchemaExtensions
-	eCreateMeetingDialOutRequest_FromPhoneNumber                          smithy.SchemaExtensions
-	eCreateMeetingDialOutRequest_ToPhoneNumber                            smithy.SchemaExtensions
-	eCreateMeetingDialOutRequest_JoinToken                                smithy.SchemaExtensions
-	eCreateMeetingDialOutResponse                                         smithy.SchemaExtensions
-	eCreateMeetingDialOutResponse_TransactionId                           smithy.SchemaExtensions
-	eCreatePhoneNumberOrderRequest                                        smithy.SchemaExtensions
-	eCreatePhoneNumberOrderRequest_ProductType                            smithy.SchemaExtensions
-	eCreatePhoneNumberOrderRequest_E164PhoneNumbers                       smithy.SchemaExtensions
-	eCreatePhoneNumberOrderResponse                                       smithy.SchemaExtensions
-	eCreatePhoneNumberOrderResponse_PhoneNumberOrder                      smithy.SchemaExtensions
-	eCreateRoomRequest                                                    smithy.SchemaExtensions
-	eCreateRoomRequest_AccountId                                          smithy.SchemaExtensions
-	eCreateRoomRequest_Name                                               smithy.SchemaExtensions
-	eCreateRoomRequest_ClientRequestToken                                 smithy.SchemaExtensions
-	eCreateRoomMembershipRequest                                          smithy.SchemaExtensions
-	eCreateRoomMembershipRequest_AccountId                                smithy.SchemaExtensions
-	eCreateRoomMembershipRequest_RoomId                                   smithy.SchemaExtensions
-	eCreateRoomMembershipRequest_MemberId                                 smithy.SchemaExtensions
-	eCreateRoomMembershipRequest_Role                                     smithy.SchemaExtensions
-	eCreateRoomMembershipResponse                                         smithy.SchemaExtensions
-	eCreateRoomMembershipResponse_RoomMembership                          smithy.SchemaExtensions
-	eCreateRoomResponse                                                   smithy.SchemaExtensions
-	eCreateRoomResponse_Room                                              smithy.SchemaExtensions
-	eCreateUserRequest                                                    smithy.SchemaExtensions
-	eCreateUserRequest_AccountId                                          smithy.SchemaExtensions
-	eCreateUserRequest_Username                                           smithy.SchemaExtensions
-	eCreateUserRequest_Email                                              smithy.SchemaExtensions
-	eCreateUserRequest_UserType                                           smithy.SchemaExtensions
-	eCreateUserResponse                                                   smithy.SchemaExtensions
-	eCreateUserResponse_User                                              smithy.SchemaExtensions
-	eDeleteAccountRequest                                                 smithy.SchemaExtensions
-	eDeleteAccountRequest_AccountId                                       smithy.SchemaExtensions
-	eDeleteAccountResponse                                                smithy.SchemaExtensions
-	eDeleteEventsConfigurationRequest                                     smithy.SchemaExtensions
-	eDeleteEventsConfigurationRequest_AccountId                           smithy.SchemaExtensions
-	eDeleteEventsConfigurationRequest_BotId                               smithy.SchemaExtensions
-	eDeletePhoneNumberRequest                                             smithy.SchemaExtensions
-	eDeletePhoneNumberRequest_PhoneNumberId                               smithy.SchemaExtensions
-	eDeleteRoomRequest                                                    smithy.SchemaExtensions
-	eDeleteRoomRequest_AccountId                                          smithy.SchemaExtensions
-	eDeleteRoomRequest_RoomId                                             smithy.SchemaExtensions
-	eDeleteRoomMembershipRequest                                          smithy.SchemaExtensions
-	eDeleteRoomMembershipRequest_AccountId                                smithy.SchemaExtensions
-	eDeleteRoomMembershipRequest_RoomId                                   smithy.SchemaExtensions
-	eDeleteRoomMembershipRequest_MemberId                                 smithy.SchemaExtensions
-	eDisassociatePhoneNumberFromUserRequest                               smithy.SchemaExtensions
-	eDisassociatePhoneNumberFromUserRequest_AccountId                     smithy.SchemaExtensions
-	eDisassociatePhoneNumberFromUserRequest_UserId                        smithy.SchemaExtensions
-	eDisassociatePhoneNumberFromUserResponse                              smithy.SchemaExtensions
-	eDisassociateSigninDelegateGroupsFromAccountRequest                   smithy.SchemaExtensions
-	eDisassociateSigninDelegateGroupsFromAccountRequest_AccountId         smithy.SchemaExtensions
-	eDisassociateSigninDelegateGroupsFromAccountRequest_GroupNames        smithy.SchemaExtensions
-	eDisassociateSigninDelegateGroupsFromAccountResponse                  smithy.SchemaExtensions
-	eGetAccountRequest                                                    smithy.SchemaExtensions
-	eGetAccountRequest_AccountId                                          smithy.SchemaExtensions
-	eGetAccountResponse                                                   smithy.SchemaExtensions
-	eGetAccountResponse_Account                                           smithy.SchemaExtensions
-	eGetAccountSettingsRequest                                            smithy.SchemaExtensions
-	eGetAccountSettingsRequest_AccountId                                  smithy.SchemaExtensions
-	eGetAccountSettingsResponse                                           smithy.SchemaExtensions
-	eGetAccountSettingsResponse_AccountSettings                           smithy.SchemaExtensions
-	eGetBotRequest                                                        smithy.SchemaExtensions
-	eGetBotRequest_AccountId                                              smithy.SchemaExtensions
-	eGetBotRequest_BotId                                                  smithy.SchemaExtensions
-	eGetBotResponse                                                       smithy.SchemaExtensions
-	eGetBotResponse_Bot                                                   smithy.SchemaExtensions
-	eGetEventsConfigurationRequest                                        smithy.SchemaExtensions
-	eGetEventsConfigurationRequest_AccountId                              smithy.SchemaExtensions
-	eGetEventsConfigurationRequest_BotId                                  smithy.SchemaExtensions
-	eGetEventsConfigurationResponse                                       smithy.SchemaExtensions
-	eGetEventsConfigurationResponse_EventsConfiguration                   smithy.SchemaExtensions
-	eGetGlobalSettingsResponse                                            smithy.SchemaExtensions
-	eGetGlobalSettingsResponse_BusinessCalling                            smithy.SchemaExtensions
-	eGetGlobalSettingsResponse_VoiceConnector                             smithy.SchemaExtensions
-	eGetPhoneNumberRequest                                                smithy.SchemaExtensions
-	eGetPhoneNumberRequest_PhoneNumberId                                  smithy.SchemaExtensions
-	eGetPhoneNumberOrderRequest                                           smithy.SchemaExtensions
-	eGetPhoneNumberOrderRequest_PhoneNumberOrderId                        smithy.SchemaExtensions
-	eGetPhoneNumberOrderResponse                                          smithy.SchemaExtensions
-	eGetPhoneNumberOrderResponse_PhoneNumberOrder                         smithy.SchemaExtensions
-	eGetPhoneNumberResponse                                               smithy.SchemaExtensions
-	eGetPhoneNumberResponse_PhoneNumber                                   smithy.SchemaExtensions
-	eGetPhoneNumberSettingsResponse                                       smithy.SchemaExtensions
-	eGetPhoneNumberSettingsResponse_CallingName                           smithy.SchemaExtensions
-	eGetPhoneNumberSettingsResponse_CallingNameUpdatedTimestamp           smithy.SchemaExtensions
-	eGetRetentionSettingsRequest                                          smithy.SchemaExtensions
-	eGetRetentionSettingsRequest_AccountId                                smithy.SchemaExtensions
-	eGetRetentionSettingsResponse                                         smithy.SchemaExtensions
-	eGetRetentionSettingsResponse_RetentionSettings                       smithy.SchemaExtensions
-	eGetRetentionSettingsResponse_InitiateDeletionTimestamp               smithy.SchemaExtensions
-	eGetRoomRequest                                                       smithy.SchemaExtensions
-	eGetRoomRequest_AccountId                                             smithy.SchemaExtensions
-	eGetRoomRequest_RoomId                                                smithy.SchemaExtensions
-	eGetRoomResponse                                                      smithy.SchemaExtensions
-	eGetRoomResponse_Room                                                 smithy.SchemaExtensions
-	eGetUserRequest                                                       smithy.SchemaExtensions
-	eGetUserRequest_AccountId                                             smithy.SchemaExtensions
-	eGetUserRequest_UserId                                                smithy.SchemaExtensions
-	eGetUserResponse                                                      smithy.SchemaExtensions
-	eGetUserResponse_User                                                 smithy.SchemaExtensions
-	eGetUserSettingsRequest                                               smithy.SchemaExtensions
-	eGetUserSettingsRequest_AccountId                                     smithy.SchemaExtensions
-	eGetUserSettingsRequest_UserId                                        smithy.SchemaExtensions
-	eGetUserSettingsResponse                                              smithy.SchemaExtensions
-	eGetUserSettingsResponse_UserSettings                                 smithy.SchemaExtensions
-	eInviteUsersRequest                                                   smithy.SchemaExtensions
-	eInviteUsersRequest_AccountId                                         smithy.SchemaExtensions
-	eInviteUsersRequest_UserEmailList                                     smithy.SchemaExtensions
-	eInviteUsersRequest_UserType                                          smithy.SchemaExtensions
-	eInviteUsersResponse                                                  smithy.SchemaExtensions
-	eInviteUsersResponse_Invites                                          smithy.SchemaExtensions
-	eListAccountsRequest                                                  smithy.SchemaExtensions
-	eListAccountsRequest_Name                                             smithy.SchemaExtensions
-	eListAccountsRequest_UserEmail                                        smithy.SchemaExtensions
-	eListAccountsRequest_NextToken                                        smithy.SchemaExtensions
-	eListAccountsRequest_MaxResults                                       smithy.SchemaExtensions
-	eListAccountsResponse                                                 smithy.SchemaExtensions
-	eListAccountsResponse_Accounts                                        smithy.SchemaExtensions
-	eListAccountsResponse_NextToken                                       smithy.SchemaExtensions
-	eListBotsRequest                                                      smithy.SchemaExtensions
-	eListBotsRequest_AccountId                                            smithy.SchemaExtensions
-	eListBotsRequest_MaxResults                                           smithy.SchemaExtensions
-	eListBotsRequest_NextToken                                            smithy.SchemaExtensions
-	eListBotsResponse                                                     smithy.SchemaExtensions
-	eListBotsResponse_Bots                                                smithy.SchemaExtensions
-	eListBotsResponse_NextToken                                           smithy.SchemaExtensions
-	eListPhoneNumberOrdersRequest                                         smithy.SchemaExtensions
-	eListPhoneNumberOrdersRequest_NextToken                               smithy.SchemaExtensions
-	eListPhoneNumberOrdersRequest_MaxResults                              smithy.SchemaExtensions
-	eListPhoneNumberOrdersResponse                                        smithy.SchemaExtensions
-	eListPhoneNumberOrdersResponse_PhoneNumberOrders                      smithy.SchemaExtensions
-	eListPhoneNumberOrdersResponse_NextToken                              smithy.SchemaExtensions
-	eListPhoneNumbersRequest                                              smithy.SchemaExtensions
-	eListPhoneNumbersRequest_Status                                       smithy.SchemaExtensions
-	eListPhoneNumbersRequest_ProductType                                  smithy.SchemaExtensions
-	eListPhoneNumbersRequest_FilterName                                   smithy.SchemaExtensions
-	eListPhoneNumbersRequest_FilterValue                                  smithy.SchemaExtensions
-	eListPhoneNumbersRequest_MaxResults                                   smithy.SchemaExtensions
-	eListPhoneNumbersRequest_NextToken                                    smithy.SchemaExtensions
-	eListPhoneNumbersResponse                                             smithy.SchemaExtensions
-	eListPhoneNumbersResponse_PhoneNumbers                                smithy.SchemaExtensions
-	eListPhoneNumbersResponse_NextToken                                   smithy.SchemaExtensions
-	eListRoomMembershipsRequest                                           smithy.SchemaExtensions
-	eListRoomMembershipsRequest_AccountId                                 smithy.SchemaExtensions
-	eListRoomMembershipsRequest_RoomId                                    smithy.SchemaExtensions
-	eListRoomMembershipsRequest_MaxResults                                smithy.SchemaExtensions
-	eListRoomMembershipsRequest_NextToken                                 smithy.SchemaExtensions
-	eListRoomMembershipsResponse                                          smithy.SchemaExtensions
-	eListRoomMembershipsResponse_RoomMemberships                          smithy.SchemaExtensions
-	eListRoomMembershipsResponse_NextToken                                smithy.SchemaExtensions
-	eListRoomsRequest                                                     smithy.SchemaExtensions
-	eListRoomsRequest_AccountId                                           smithy.SchemaExtensions
-	eListRoomsRequest_MemberId                                            smithy.SchemaExtensions
-	eListRoomsRequest_MaxResults                                          smithy.SchemaExtensions
-	eListRoomsRequest_NextToken                                           smithy.SchemaExtensions
-	eListRoomsResponse                                                    smithy.SchemaExtensions
-	eListRoomsResponse_Rooms                                              smithy.SchemaExtensions
-	eListRoomsResponse_NextToken                                          smithy.SchemaExtensions
-	eListSupportedPhoneNumberCountriesRequest                             smithy.SchemaExtensions
-	eListSupportedPhoneNumberCountriesRequest_ProductType                 smithy.SchemaExtensions
-	eListSupportedPhoneNumberCountriesResponse                            smithy.SchemaExtensions
-	eListSupportedPhoneNumberCountriesResponse_PhoneNumberCountries       smithy.SchemaExtensions
-	eListUsersRequest                                                     smithy.SchemaExtensions
-	eListUsersRequest_AccountId                                           smithy.SchemaExtensions
-	eListUsersRequest_UserEmail                                           smithy.SchemaExtensions
-	eListUsersRequest_UserType                                            smithy.SchemaExtensions
-	eListUsersRequest_MaxResults                                          smithy.SchemaExtensions
-	eListUsersRequest_NextToken                                           smithy.SchemaExtensions
-	eListUsersResponse                                                    smithy.SchemaExtensions
-	eListUsersResponse_Users                                              smithy.SchemaExtensions
-	eListUsersResponse_NextToken                                          smithy.SchemaExtensions
-	eLogoutUserRequest                                                    smithy.SchemaExtensions
-	eLogoutUserRequest_AccountId                                          smithy.SchemaExtensions
-	eLogoutUserRequest_UserId                                             smithy.SchemaExtensions
-	eLogoutUserResponse                                                   smithy.SchemaExtensions
-	ePutEventsConfigurationRequest                                        smithy.SchemaExtensions
-	ePutEventsConfigurationRequest_AccountId                              smithy.SchemaExtensions
-	ePutEventsConfigurationRequest_BotId                                  smithy.SchemaExtensions
-	ePutEventsConfigurationRequest_OutboundEventsHTTPSEndpoint            smithy.SchemaExtensions
-	ePutEventsConfigurationRequest_LambdaFunctionArn                      smithy.SchemaExtensions
-	ePutEventsConfigurationResponse                                       smithy.SchemaExtensions
-	ePutEventsConfigurationResponse_EventsConfiguration                   smithy.SchemaExtensions
-	ePutRetentionSettingsRequest                                          smithy.SchemaExtensions
-	ePutRetentionSettingsRequest_AccountId                                smithy.SchemaExtensions
-	ePutRetentionSettingsRequest_RetentionSettings                        smithy.SchemaExtensions
-	ePutRetentionSettingsResponse                                         smithy.SchemaExtensions
-	ePutRetentionSettingsResponse_RetentionSettings                       smithy.SchemaExtensions
-	ePutRetentionSettingsResponse_InitiateDeletionTimestamp               smithy.SchemaExtensions
-	eRedactConversationMessageRequest                                     smithy.SchemaExtensions
-	eRedactConversationMessageRequest_AccountId                           smithy.SchemaExtensions
-	eRedactConversationMessageRequest_ConversationId                      smithy.SchemaExtensions
-	eRedactConversationMessageRequest_MessageId                           smithy.SchemaExtensions
-	eRedactConversationMessageResponse                                    smithy.SchemaExtensions
-	eRedactRoomMessageRequest                                             smithy.SchemaExtensions
-	eRedactRoomMessageRequest_AccountId                                   smithy.SchemaExtensions
-	eRedactRoomMessageRequest_RoomId                                      smithy.SchemaExtensions
-	eRedactRoomMessageRequest_MessageId                                   smithy.SchemaExtensions
-	eRedactRoomMessageResponse                                            smithy.SchemaExtensions
-	eRegenerateSecurityTokenRequest                                       smithy.SchemaExtensions
-	eRegenerateSecurityTokenRequest_AccountId                             smithy.SchemaExtensions
-	eRegenerateSecurityTokenRequest_BotId                                 smithy.SchemaExtensions
-	eRegenerateSecurityTokenResponse                                      smithy.SchemaExtensions
-	eRegenerateSecurityTokenResponse_Bot                                  smithy.SchemaExtensions
-	eResetPersonalPINRequest                                              smithy.SchemaExtensions
-	eResetPersonalPINRequest_AccountId                                    smithy.SchemaExtensions
-	eResetPersonalPINRequest_UserId                                       smithy.SchemaExtensions
-	eResetPersonalPINResponse                                             smithy.SchemaExtensions
-	eResetPersonalPINResponse_User                                        smithy.SchemaExtensions
-	eRestorePhoneNumberRequest                                            smithy.SchemaExtensions
-	eRestorePhoneNumberRequest_PhoneNumberId                              smithy.SchemaExtensions
-	eRestorePhoneNumberResponse                                           smithy.SchemaExtensions
-	eRestorePhoneNumberResponse_PhoneNumber                               smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest                                   smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_AreaCode                          smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_City                              smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_Country                           smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_State                             smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_TollFreePrefix                    smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_PhoneNumberType                   smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_MaxResults                        smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersRequest_NextToken                         smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersResponse                                  smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersResponse_E164PhoneNumbers                 smithy.SchemaExtensions
-	eSearchAvailablePhoneNumbersResponse_NextToken                        smithy.SchemaExtensions
-	eUpdateAccountRequest                                                 smithy.SchemaExtensions
-	eUpdateAccountRequest_AccountId                                       smithy.SchemaExtensions
-	eUpdateAccountRequest_Name                                            smithy.SchemaExtensions
-	eUpdateAccountRequest_DefaultLicense                                  smithy.SchemaExtensions
-	eUpdateAccountResponse                                                smithy.SchemaExtensions
-	eUpdateAccountResponse_Account                                        smithy.SchemaExtensions
-	eUpdateAccountSettingsRequest                                         smithy.SchemaExtensions
-	eUpdateAccountSettingsRequest_AccountId                               smithy.SchemaExtensions
-	eUpdateAccountSettingsRequest_AccountSettings                         smithy.SchemaExtensions
-	eUpdateAccountSettingsResponse                                        smithy.SchemaExtensions
-	eUpdateBotRequest                                                     smithy.SchemaExtensions
-	eUpdateBotRequest_AccountId                                           smithy.SchemaExtensions
-	eUpdateBotRequest_BotId                                               smithy.SchemaExtensions
-	eUpdateBotRequest_Disabled                                            smithy.SchemaExtensions
-	eUpdateBotResponse                                                    smithy.SchemaExtensions
-	eUpdateBotResponse_Bot                                                smithy.SchemaExtensions
-	eUpdateGlobalSettingsRequest                                          smithy.SchemaExtensions
-	eUpdateGlobalSettingsRequest_BusinessCalling                          smithy.SchemaExtensions
-	eUpdateGlobalSettingsRequest_VoiceConnector                           smithy.SchemaExtensions
-	eUpdatePhoneNumberRequest                                             smithy.SchemaExtensions
-	eUpdatePhoneNumberRequest_PhoneNumberId                               smithy.SchemaExtensions
-	eUpdatePhoneNumberRequest_ProductType                                 smithy.SchemaExtensions
-	eUpdatePhoneNumberRequest_CallingName                                 smithy.SchemaExtensions
-	eUpdatePhoneNumberResponse                                            smithy.SchemaExtensions
-	eUpdatePhoneNumberResponse_PhoneNumber                                smithy.SchemaExtensions
-	eUpdatePhoneNumberSettingsRequest                                     smithy.SchemaExtensions
-	eUpdatePhoneNumberSettingsRequest_CallingName                         smithy.SchemaExtensions
-	eUpdateRoomRequest                                                    smithy.SchemaExtensions
-	eUpdateRoomRequest_AccountId                                          smithy.SchemaExtensions
-	eUpdateRoomRequest_RoomId                                             smithy.SchemaExtensions
-	eUpdateRoomRequest_Name                                               smithy.SchemaExtensions
-	eUpdateRoomMembershipRequest                                          smithy.SchemaExtensions
-	eUpdateRoomMembershipRequest_AccountId                                smithy.SchemaExtensions
-	eUpdateRoomMembershipRequest_RoomId                                   smithy.SchemaExtensions
-	eUpdateRoomMembershipRequest_MemberId                                 smithy.SchemaExtensions
-	eUpdateRoomMembershipRequest_Role                                     smithy.SchemaExtensions
-	eUpdateRoomMembershipResponse                                         smithy.SchemaExtensions
-	eUpdateRoomMembershipResponse_RoomMembership                          smithy.SchemaExtensions
-	eUpdateRoomResponse                                                   smithy.SchemaExtensions
-	eUpdateRoomResponse_Room                                              smithy.SchemaExtensions
-	eUpdateUserRequest                                                    smithy.SchemaExtensions
-	eUpdateUserRequest_AccountId                                          smithy.SchemaExtensions
-	eUpdateUserRequest_UserId                                             smithy.SchemaExtensions
-	eUpdateUserRequest_LicenseType                                        smithy.SchemaExtensions
-	eUpdateUserRequest_UserType                                           smithy.SchemaExtensions
-	eUpdateUserRequest_AlexaForBusinessMetadata                           smithy.SchemaExtensions
-	eUpdateUserResponse                                                   smithy.SchemaExtensions
-	eUpdateUserResponse_User                                              smithy.SchemaExtensions
-	eUpdateUserSettingsRequest                                            smithy.SchemaExtensions
-	eUpdateUserSettingsRequest_AccountId                                  smithy.SchemaExtensions
-	eUpdateUserSettingsRequest_UserId                                     smithy.SchemaExtensions
-	eUpdateUserSettingsRequest_UserSettings                               smithy.SchemaExtensions
+const ns = "com.amazonaws.chime"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAssociatePhoneNumberWithUser                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "AssociatePhoneNumberWithUser"}
-	iAssociateSigninDelegateGroupsWithAccount            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "AssociateSigninDelegateGroupsWithAccount"}
-	iBatchCreateRoomMembership                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchCreateRoomMembership"}
-	iBatchDeletePhoneNumber                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchDeletePhoneNumber"}
-	iBatchSuspendUser                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchSuspendUser"}
-	iBatchUnsuspendUser                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchUnsuspendUser"}
-	iBatchUpdatePhoneNumber                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchUpdatePhoneNumber"}
-	iBatchUpdateUser                                     = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchUpdateUser"}
-	iCreateAccount                                       = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateAccount"}
-	iCreateBot                                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateBot"}
-	iCreateMeetingDialOut                                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateMeetingDialOut"}
-	iCreatePhoneNumberOrder                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreatePhoneNumberOrder"}
-	iCreateRoom                                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateRoom"}
-	iCreateRoomMembership                                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateRoomMembership"}
-	iCreateUser                                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateUser"}
-	iDeleteAccount                                       = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DeleteAccount"}
-	iDeleteEventsConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DeleteEventsConfiguration"}
-	iDeletePhoneNumber                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DeletePhoneNumber"}
-	iDeleteRoom                                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DeleteRoom"}
-	iDeleteRoomMembership                                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DeleteRoomMembership"}
-	iDisassociatePhoneNumberFromUser                     = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DisassociatePhoneNumberFromUser"}
-	iDisassociateSigninDelegateGroupsFromAccount         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DisassociateSigninDelegateGroupsFromAccount"}
-	iGetAccount                                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetAccount"}
-	iGetAccountSettings                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetAccountSettings"}
-	iGetBot                                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetBot"}
-	iGetEventsConfiguration                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetEventsConfiguration"}
-	iGetGlobalSettings                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetGlobalSettings"}
-	iGetPhoneNumber                                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetPhoneNumber"}
-	iGetPhoneNumberOrder                                 = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetPhoneNumberOrder"}
-	iGetPhoneNumberSettings                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetPhoneNumberSettings"}
-	iGetRetentionSettings                                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetRetentionSettings"}
-	iGetRoom                                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetRoom"}
-	iGetUser                                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetUser"}
-	iGetUserSettings                                     = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetUserSettings"}
-	iInviteUsers                                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "InviteUsers"}
-	iListAccounts                                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListAccounts"}
-	iListBots                                            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListBots"}
-	iListPhoneNumberOrders                               = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListPhoneNumberOrders"}
-	iListPhoneNumbers                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListPhoneNumbers"}
-	iListRoomMemberships                                 = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListRoomMemberships"}
-	iListRooms                                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListRooms"}
-	iListSupportedPhoneNumberCountries                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListSupportedPhoneNumberCountries"}
-	iListUsers                                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListUsers"}
-	iLogoutUser                                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "LogoutUser"}
-	iPutEventsConfiguration                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PutEventsConfiguration"}
-	iPutRetentionSettings                                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PutRetentionSettings"}
-	iRedactConversationMessage                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RedactConversationMessage"}
-	iRedactRoomMessage                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RedactRoomMessage"}
-	iRegenerateSecurityToken                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RegenerateSecurityToken"}
-	iResetPersonalPIN                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ResetPersonalPIN"}
-	iRestorePhoneNumber                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RestorePhoneNumber"}
-	iSearchAvailablePhoneNumbers                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "SearchAvailablePhoneNumbers"}
-	iUpdateAccount                                       = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateAccount"}
-	iUpdateAccountSettings                               = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateAccountSettings"}
-	iUpdateBot                                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateBot"}
-	iUpdateGlobalSettings                                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateGlobalSettings"}
-	iUpdatePhoneNumber                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdatePhoneNumber"}
-	iUpdatePhoneNumberSettings                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdatePhoneNumberSettings"}
-	iUpdateRoom                                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateRoom"}
-	iUpdateRoomMembership                                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateRoomMembership"}
-	iUpdateUser                                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateUser"}
-	iUpdateUserSettings                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateUserSettings"}
-	i_UCBuzzConsoleService                               = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UCBuzzConsoleService"}
-	iAccessDeniedException                               = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "AccessDeniedException"}
-	iAccount                                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "Account"}
-	i_AccountList                                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "AccountList"}
-	i_AccountName                                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "AccountName"}
-	iAccountSettings                                     = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "AccountSettings"}
-	iAccountStatus                                       = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "AccountStatus"}
-	iAccountType                                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "AccountType"}
-	iAlexaForBusinessMetadata                            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "AlexaForBusinessMetadata"}
-	i_Alpha2CountryCode                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "Alpha2CountryCode"}
-	iBadRequestException                                 = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BadRequestException"}
-	i_Boolean                                            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "Boolean"}
-	iBot                                                 = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "Bot"}
-	i_BotList                                            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BotList"}
-	iBotType                                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BotType"}
-	iBusinessCallingSettings                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BusinessCallingSettings"}
-	i_CallingName                                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CallingName"}
-	iCallingNameStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CallingNameStatus"}
-	i_ClientRequestToken                                 = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ClientRequestToken"}
-	iConflictException                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ConflictException"}
-	iConversationRetentionSettings                       = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ConversationRetentionSettings"}
-	i_E164PhoneNumber                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "E164PhoneNumber"}
-	i_E164PhoneNumberList                                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "E164PhoneNumberList"}
-	i_EmailAddress                                       = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "EmailAddress"}
-	iEmailStatus                                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "EmailStatus"}
-	iErrorCode                                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ErrorCode"}
-	iEventsConfiguration                                 = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "EventsConfiguration"}
-	iForbiddenException                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ForbiddenException"}
-	i_GuidString                                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GuidString"}
-	iInvite                                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "Invite"}
-	i_InviteList                                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "InviteList"}
-	iInviteStatus                                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "InviteStatus"}
-	i_Iso8601Timestamp                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "Iso8601Timestamp"}
-	i_JoinTokenString                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "JoinTokenString"}
-	iLicense                                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "License"}
-	i_LicenseList                                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "LicenseList"}
-	iMember                                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "Member"}
-	iMemberError                                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "MemberError"}
-	i_MemberErrorList                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "MemberErrorList"}
-	iMembershipItem                                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "MembershipItem"}
-	i_MembershipItemList                                 = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "MembershipItemList"}
-	iMemberType                                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "MemberType"}
-	i_NonEmptyString                                     = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "NonEmptyString"}
-	i_NonEmptyStringList                                 = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "NonEmptyStringList"}
-	iNotFoundException                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "NotFoundException"}
-	i_NullableBoolean                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "NullableBoolean"}
-	iOrderedPhoneNumber                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "OrderedPhoneNumber"}
-	i_OrderedPhoneNumberList                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "OrderedPhoneNumberList"}
-	iOrderedPhoneNumberStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "OrderedPhoneNumberStatus"}
-	iPhoneNumber                                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumber"}
-	iPhoneNumberAssociation                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberAssociation"}
-	i_PhoneNumberAssociationList                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberAssociationList"}
-	iPhoneNumberAssociationName                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberAssociationName"}
-	iPhoneNumberCapabilities                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberCapabilities"}
-	i_PhoneNumberCountriesList                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberCountriesList"}
-	iPhoneNumberCountry                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberCountry"}
-	iPhoneNumberError                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberError"}
-	i_PhoneNumberErrorList                               = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberErrorList"}
-	i_PhoneNumberList                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberList"}
-	i_PhoneNumberMaxResults                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberMaxResults"}
-	iPhoneNumberOrder                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberOrder"}
-	i_PhoneNumberOrderList                               = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberOrderList"}
-	iPhoneNumberOrderStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberOrderStatus"}
-	iPhoneNumberProductType                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberProductType"}
-	iPhoneNumberStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberStatus"}
-	iPhoneNumberType                                     = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberType"}
-	i_PhoneNumberTypeList                                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PhoneNumberTypeList"}
-	i_ProfileServiceMaxResults                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ProfileServiceMaxResults"}
-	iRegistrationStatus                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RegistrationStatus"}
-	iResourceLimitExceededException                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ResourceLimitExceededException"}
-	i_ResultMax                                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ResultMax"}
-	i_RetentionDays                                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RetentionDays"}
-	iRetentionSettings                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RetentionSettings"}
-	iRoom                                                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "Room"}
-	i_RoomList                                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RoomList"}
-	iRoomMembership                                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RoomMembership"}
-	i_RoomMembershipList                                 = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RoomMembershipList"}
-	iRoomMembershipRole                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RoomMembershipRole"}
-	iRoomRetentionSettings                               = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RoomRetentionSettings"}
-	i_SensitiveString                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "SensitiveString"}
-	iServiceFailureException                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ServiceFailureException"}
-	iServiceUnavailableException                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ServiceUnavailableException"}
-	iSigninDelegateGroup                                 = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "SigninDelegateGroup"}
-	i_SigninDelegateGroupList                            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "SigninDelegateGroupList"}
-	i_String                                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "String"}
-	iTelephonySettings                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "TelephonySettings"}
-	iThrottledClientException                            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ThrottledClientException"}
-	i_TollFreePrefix                                     = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "TollFreePrefix"}
-	iUnauthorizedClientException                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UnauthorizedClientException"}
-	iUnprocessableEntityException                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UnprocessableEntityException"}
-	iUpdatePhoneNumberRequestItem                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdatePhoneNumberRequestItem"}
-	i_UpdatePhoneNumberRequestItemList                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdatePhoneNumberRequestItemList"}
-	iUpdateUserRequestItem                               = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateUserRequestItem"}
-	i_UpdateUserRequestItemList                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateUserRequestItemList"}
-	iUser                                                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "User"}
-	i_UserEmailList                                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UserEmailList"}
-	iUserError                                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UserError"}
-	i_UserErrorList                                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UserErrorList"}
-	i_UserIdList                                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UserIdList"}
-	i_UserList                                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UserList"}
-	iUserSettings                                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UserSettings"}
-	iUserType                                            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UserType"}
-	iVoiceConnectorSettings                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "VoiceConnectorSettings"}
-	iAssociatePhoneNumberWithUserRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "AssociatePhoneNumberWithUserRequest"}
-	iAssociatePhoneNumberWithUserResponse                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "AssociatePhoneNumberWithUserResponse"}
-	iAssociateSigninDelegateGroupsWithAccountRequest     = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "AssociateSigninDelegateGroupsWithAccountRequest"}
-	iAssociateSigninDelegateGroupsWithAccountResponse    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "AssociateSigninDelegateGroupsWithAccountResponse"}
-	iBatchCreateRoomMembershipRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchCreateRoomMembershipRequest"}
-	iBatchCreateRoomMembershipResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchCreateRoomMembershipResponse"}
-	iBatchDeletePhoneNumberRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchDeletePhoneNumberRequest"}
-	iBatchDeletePhoneNumberResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchDeletePhoneNumberResponse"}
-	iBatchSuspendUserRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchSuspendUserRequest"}
-	iBatchSuspendUserResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchSuspendUserResponse"}
-	iBatchUnsuspendUserRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchUnsuspendUserRequest"}
-	iBatchUnsuspendUserResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchUnsuspendUserResponse"}
-	iBatchUpdatePhoneNumberRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchUpdatePhoneNumberRequest"}
-	iBatchUpdatePhoneNumberResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchUpdatePhoneNumberResponse"}
-	iBatchUpdateUserRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchUpdateUserRequest"}
-	iBatchUpdateUserResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "BatchUpdateUserResponse"}
-	iCreateAccountRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateAccountRequest"}
-	iCreateAccountResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateAccountResponse"}
-	iCreateBotRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateBotRequest"}
-	iCreateBotResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateBotResponse"}
-	iCreateMeetingDialOutRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateMeetingDialOutRequest"}
-	iCreateMeetingDialOutResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateMeetingDialOutResponse"}
-	iCreatePhoneNumberOrderRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreatePhoneNumberOrderRequest"}
-	iCreatePhoneNumberOrderResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreatePhoneNumberOrderResponse"}
-	iCreateRoomRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateRoomRequest"}
-	iCreateRoomMembershipRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateRoomMembershipRequest"}
-	iCreateRoomMembershipResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateRoomMembershipResponse"}
-	iCreateRoomResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateRoomResponse"}
-	iCreateUserRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateUserRequest"}
-	iCreateUserResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "CreateUserResponse"}
-	iDeleteAccountRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DeleteAccountRequest"}
-	iDeleteAccountResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DeleteAccountResponse"}
-	iDeleteEventsConfigurationRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DeleteEventsConfigurationRequest"}
-	iDeletePhoneNumberRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DeletePhoneNumberRequest"}
-	iDeleteRoomRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DeleteRoomRequest"}
-	iDeleteRoomMembershipRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DeleteRoomMembershipRequest"}
-	iDisassociatePhoneNumberFromUserRequest              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DisassociatePhoneNumberFromUserRequest"}
-	iDisassociatePhoneNumberFromUserResponse             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DisassociatePhoneNumberFromUserResponse"}
-	iDisassociateSigninDelegateGroupsFromAccountRequest  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DisassociateSigninDelegateGroupsFromAccountRequest"}
-	iDisassociateSigninDelegateGroupsFromAccountResponse = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "DisassociateSigninDelegateGroupsFromAccountResponse"}
-	iGetAccountRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetAccountRequest"}
-	iGetAccountResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetAccountResponse"}
-	iGetAccountSettingsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetAccountSettingsRequest"}
-	iGetAccountSettingsResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetAccountSettingsResponse"}
-	iGetBotRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetBotRequest"}
-	iGetBotResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetBotResponse"}
-	iGetEventsConfigurationRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetEventsConfigurationRequest"}
-	iGetEventsConfigurationResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetEventsConfigurationResponse"}
-	iGetGlobalSettingsResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetGlobalSettingsResponse"}
-	iGetPhoneNumberRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetPhoneNumberRequest"}
-	iGetPhoneNumberOrderRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetPhoneNumberOrderRequest"}
-	iGetPhoneNumberOrderResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetPhoneNumberOrderResponse"}
-	iGetPhoneNumberResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetPhoneNumberResponse"}
-	iGetPhoneNumberSettingsResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetPhoneNumberSettingsResponse"}
-	iGetRetentionSettingsRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetRetentionSettingsRequest"}
-	iGetRetentionSettingsResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetRetentionSettingsResponse"}
-	iGetRoomRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetRoomRequest"}
-	iGetRoomResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetRoomResponse"}
-	iGetUserRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetUserRequest"}
-	iGetUserResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetUserResponse"}
-	iGetUserSettingsRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetUserSettingsRequest"}
-	iGetUserSettingsResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "GetUserSettingsResponse"}
-	iInviteUsersRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "InviteUsersRequest"}
-	iInviteUsersResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "InviteUsersResponse"}
-	iListAccountsRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListAccountsRequest"}
-	iListAccountsResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListAccountsResponse"}
-	iListBotsRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListBotsRequest"}
-	iListBotsResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListBotsResponse"}
-	iListPhoneNumberOrdersRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListPhoneNumberOrdersRequest"}
-	iListPhoneNumberOrdersResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListPhoneNumberOrdersResponse"}
-	iListPhoneNumbersRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListPhoneNumbersRequest"}
-	iListPhoneNumbersResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListPhoneNumbersResponse"}
-	iListRoomMembershipsRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListRoomMembershipsRequest"}
-	iListRoomMembershipsResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListRoomMembershipsResponse"}
-	iListRoomsRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListRoomsRequest"}
-	iListRoomsResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListRoomsResponse"}
-	iListSupportedPhoneNumberCountriesRequest            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListSupportedPhoneNumberCountriesRequest"}
-	iListSupportedPhoneNumberCountriesResponse           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListSupportedPhoneNumberCountriesResponse"}
-	iListUsersRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListUsersRequest"}
-	iListUsersResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ListUsersResponse"}
-	iLogoutUserRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "LogoutUserRequest"}
-	iLogoutUserResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "LogoutUserResponse"}
-	iPutEventsConfigurationRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PutEventsConfigurationRequest"}
-	iPutEventsConfigurationResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PutEventsConfigurationResponse"}
-	iPutRetentionSettingsRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PutRetentionSettingsRequest"}
-	iPutRetentionSettingsResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "PutRetentionSettingsResponse"}
-	iRedactConversationMessageRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RedactConversationMessageRequest"}
-	iRedactConversationMessageResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RedactConversationMessageResponse"}
-	iRedactRoomMessageRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RedactRoomMessageRequest"}
-	iRedactRoomMessageResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RedactRoomMessageResponse"}
-	iRegenerateSecurityTokenRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RegenerateSecurityTokenRequest"}
-	iRegenerateSecurityTokenResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RegenerateSecurityTokenResponse"}
-	iResetPersonalPINRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ResetPersonalPINRequest"}
-	iResetPersonalPINResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "ResetPersonalPINResponse"}
-	iRestorePhoneNumberRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RestorePhoneNumberRequest"}
-	iRestorePhoneNumberResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "RestorePhoneNumberResponse"}
-	iSearchAvailablePhoneNumbersRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "SearchAvailablePhoneNumbersRequest"}
-	iSearchAvailablePhoneNumbersResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "SearchAvailablePhoneNumbersResponse"}
-	iUpdateAccountRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateAccountRequest"}
-	iUpdateAccountResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateAccountResponse"}
-	iUpdateAccountSettingsRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateAccountSettingsRequest"}
-	iUpdateAccountSettingsResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateAccountSettingsResponse"}
-	iUpdateBotRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateBotRequest"}
-	iUpdateBotResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateBotResponse"}
-	iUpdateGlobalSettingsRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateGlobalSettingsRequest"}
-	iUpdatePhoneNumberRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdatePhoneNumberRequest"}
-	iUpdatePhoneNumberResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdatePhoneNumberResponse"}
-	iUpdatePhoneNumberSettingsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdatePhoneNumberSettingsRequest"}
-	iUpdateRoomRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateRoomRequest"}
-	iUpdateRoomMembershipRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateRoomMembershipRequest"}
-	iUpdateRoomMembershipResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateRoomMembershipResponse"}
-	iUpdateRoomResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateRoomResponse"}
-	iUpdateUserRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateUserRequest"}
-	iUpdateUserResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateUserResponse"}
-	iUpdateUserSettingsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.chime", Name: "UpdateUserSettingsRequest"}
-	pUnit                                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eQdpk,
+	eBZ1Q,
+	eRLD4,
+	e9mH2,
+	eMuku,
+	eE7Xw,
+	eihm7,
+	emiLy,
+	eHsqn,
+	e3FKu,
+	eGfo1,
+	e9fbd,
+	evbX4,
+	elj0M,
+	easjA,
+	eLOUW,
+	eTLyK,
+	e8LMT,
+	exJYe,
+	euxpD,
+	eQh4b,
+	ehKuM,
+	e8vzU,
+	e8p2r,
+	e4pgw,
+	exoM7,
+	eWtDa,
+	ebYxL,
+	eeKqz,
+	e1OnW,
+	elLIh,
+	emWoj,
+	eTZxp,
+	eC5UG,
+	eJiXs,
+	ee7g0,
+	eaErG,
+	eqZ2B,
+	eQTTq,
+	eywTR,
+	eWw3c,
+	eWuSY,
+	eTUME,
+	epG0y,
+	eSEth,
+	e7IwQ,
+	erEWI,
+	eLeOr,
+	e5BM8,
+	eHAP5,
+	e61V7,
+	ev8Vi,
+	erB65,
+	eUNRB,
+	eqnuT,
+	erYJH,
+	eEKYz,
+	eBMk9,
+	edtcu,
+	eyKqh,
+	eI4rJ,
+	euhLV,
+	eEloM,
+	erhKV, e9HDR, exSnA,
+	eQoNu, eqxS9, ef6nY, ewluN, eQRL2, etPru, eQQsG, eDgsX, ee7Vx, eYcSZ,
+	e7V3s, ecZuf,
+	ejeT1,
+	e56yS, eabo6, eTCbT,
+	eyHvt, ellgD, e7yxU,
+	ekj9h, enodA, exXSM, eX7N2, e8yUx,
+	eSN5W, ezhLS, e9Dsz,
+	e0Ti5,
+	efMKj, ej1zz, eAEtf,
+	eQ92R,
+	e56JC, edI4A, esAs8, eIJ95, eykMO, ecgBM, eOHjS, e95h7, eXZ4b, eynhN,
+	eKmRm, e9RNX,
+	e0Dq0, eyqig,
+	etJaq, erVMb,
+	eDeCh,
+	endHr, ep9DI, eKe91, eLDJx, e89xa,
+	edzfO,
+	erXRE, ec5iI, eNc7w,
+	enPHh, e31kH,
+	e2xuB,
+	eQQMZ, eQJ8B,
+	ejfig,
+	ewLAH, eysU7, ePBNg, eHcQZ,
+	eqfQd, emEX4, eLPuM, eC1GH, eRC3z, etBIt, egsN3, ekQwl, ewWiL, ezvx5, eq8Ab, efbtG, esHkg, eYrOI, e5QDY, e9Mqg,
+	ePj8u, er9lS, enYzA, eSh5w,
+	ejwP3, eGhqy, eoMT2,
+	eyMuy,
+	eSb4s, eyGE2, ecbbc, ea6I5, eaYym,
+	eOqHA, eODhk,
+	exYiU, eVdiW, ebFd2, eg9Be,
+	eerLV,
+	e3gkA,
+	eUPPP, eKvhq, eRjMg, erDxi, epVli,
+	evMdF, eilep,
+	eXYLH, esAt7, eFdaU, ewkgY, eM7OL, e3tAZ,
+	eEJpi, epNHX, e3q8g, eIaZX,
+	eSYGj, eWxOU,
+	evEnq, eWvTo, eQLTa,
+	eIwah, eGefi,
+	euztJ, eUNwh, ex5Pa, eP7yA,
+	e5PaG,
+	esEGq, ewjyp,
+	eoXX2, eOIS2, eXmQ2,
+	eZMQT,
+	eS5uL, eOa3U, eincu,
+	eUdh3, engTK,
+	e5oNU, eFeuN, eQ6df, eAs74,
+	eW119, eCUSH, euez6, eFkl4, ebyaI, eaOqz, ejBEm, eJwXc, eezL0, ewXVV, e70O5, eLq6C, eZDSQ, ekZRf,
+	eczKz, eUGRD, edCez, eTDcw,
+	evJQ8, eRZyJ,
+	e1uK8, eGBRW, eF6tt, eOhyO, ewWxF, eWEvh,
+	eap52, e5tLM, eJMAp, eeC9i, eGeRa, ep4UK, ePJF7,
+	ekNMW, eGkxN,
+	eW4nO, eKk5Z, eiaUL,
+	e4oqo, eLw0p, eyaAH, eSqLi,
+	ezaEw, eHgMm,
+	eM3BN, eQhkg,
+	emI1l,
+	eg92S, e3P1G, eAP12, eACkf, eh3iZ, e0eIi, e4y02,
+	eEoTm, epdn3,
+	eAR5W, eH55o, ea2uT, ep5PS, eH92M,
+	efHm8, eJS4r, edoMW, evfn8,
+	ehq20, eSnWj, eMuJA, ekFPp, evzD2, ef95i, er8kh, eaTZT, eeVO9,
+	ejmIy, eIfMd, ergiR,
+	emPdU, e0cea,
+	eiUna,
+	ebhVw, eMFe9, e9VuF, eVwQS,
+	ervnm, ercDH, eEM4s,
+	eV0Re,
+	eie14,
+	eVq4p, eXwEt, ebZJy,
+	ejSCQ, eLGRg, eJ9yJ, eX7Bn, eqp5P, efn9z, eSFXZ,
+	eznSz, e6XRh,
+	ePb8k, eLbHU, eJAOr, eSXzu, eXxQK, ebjUr,
+	eITGG, enWQO,
+	ezZkM, edmOy, eWY56,
+	edAiI, ee2tV,
+	eoSOf,
+	eIBXE, eipMz, eakln,
+	eywKk, eiIOT, edz7I,
+	eYXYy, eS68T,
+	exKAB, e6PZs,
+	eLdlk,
+	eSDZ9, ePcaB, e7Ea0, eVTH0,
+	ea63L, eaAx9, eUpUB,
+	eW0gs,
+	eQAZw, e9xDa, eTxLh,
+	eiLZG, ePPhs, e5WXG,
+	e1mSe, etxTc, e4nRj, efTfK,
+	eAM7p, e9YHU,
+	eOFXG, eshkB, eeAET, eYGx1, eCmmA,
+	eQ81I, eKyZ8,
+	ev4Z4, eyxQ3, e3CrL, eQDFs, ez7y8, eMzWI, ecZJr, eopiB, e3x2A, e56in, e4Q72, e68SS, eCQnj, eZApA,
+	eyCvC, ebIw9,
+	ec7EP, eR5mJ, edtsP, eGRyf,
+	eV8FC, eFRVE,
+	eVJUs, e71fc,
+	ePeUI, eqH6q,
+	eakzH, edZFx,
+	eZB06, ejT3L, ecDyk,
+	eg37I, exRU7,
+	ewwmt, eTTvz, e6BIP, ePU5b,
+	exuMi,
+	eW5Ie, eVbV0, eQQCi,
+	eyAto,
+	eDgWJ, eVb3v, emPGC, eST8D,
+	ePrz6, e7kJN,
+	ehjIp, eDOnu,
+	eDk5u, eUZRK,
+	eLLo5, eADYg, eo1fp,
+	ejK1R, eT0Tw,
+	eOvCg, edjRm, ewRvy,
+	e3u3j, e5rV1,
+	euIVk, eiu19,
+	ePiA2, e4YPv,
+	e4epV, eYF5o, ef90r,
+	ewfei, eXhvS,
+	e03u4, ezQro,
+	ee4Fw, e6jsI,
+	eoW1Z, eubMy, eBHK6, eE3tt,
+	e1IYW, e9eQg,
+	eCFtz, e9Okv, exkyA, ev6F8, eOWYu,
+	e9Cep, ehIo6,
+	eKwVL, enjpX, eAVRy,
+	ereDr, eyu9p,
+	el56D, eHC4j, eOm8I, ehIpQ,
+	eOy26, eNWJo, ep4Fx, evvud, eOlsh,
+	e2q5B, eBOAJ,
+	er0HG, eWI9I,
+	e76RU, etPMy, eJ5rR, eaOOJ, eKC35,
+	exypG, ehHFH,
+	ehEIp, eZWp8,
+	eCOtj,
+	efLf0, eyZuJ, ew0Sh,
+	empYK, eVX93,
+	eq6Pc, emSOE, evlgB,
+	ezLQy, emewl, eRazQ, erV68,
+	ev0Bu, e9W8p, eCfz8,
+	ePVxq,
+	e4EvA, ei8EH, eQtPE,
+	eREjf,
+	eLZBP, eVrsA,
+	eSCAG, eW6sr,
+	eYi5d, eo0cP,
+	eSNyc, epUVu,
+	eB7om, e90aB, eApWm,
+	eXxIj, e5wPF,
+	eLYZ4, emNQm, eBKNI,
+	egx51, eez5s,
+	eani0, eO2J3, eokbD,
+	e3GV1, eTSvp,
+	e3nGu, ega8D,
+	e8HTB, e656Z,
+	eNx5B, ehcnG,
+	eqTWM, eBt5N, eBq6S,
+	eWQvj, eRScL,
+	e8vbz, eQLRx, e5FZq,
+	ezDCa, e7Utp, eRIuT,
+	efYff, e3bZ5,
+	eLYdM, e2Q7i, e5zII,
+	ewjOh, eAigG,
+	ewqLq, edc3i, eYehM,
+	eLOM7, eyCpv,
+	eB8QY, em7Pe, egOCu, e6CSC,
+	ew55S, eW9Wk,
+	e1yIz, ejP70, e94HA, eIWAt, epXU0,
+	eiXS7, eDuNQ, egPjV,
+	edIN2, eI7xH, e0VV4, eYWoC,
+	eGXaI, eFfDF, eNiFH,
+	e9Kpi, eVFYM, eGDRV,
+	ez9PR, ePm9P, eqXmv,
+	eSemQ, ef0TV, ehStH, eeV0e, e7LoP, e6sOG, eRPo3,
+	exlmv, ee097, edWhR,
+	ewOkX, eS4BP, eVild, eLZEU, egJfz,
+	eNYca, e4kaw, evIfE,
+	eOcah, e34hD, eqipE, e1UCf, eGePT,
+	ezdYq, eWd5c, eyiTR,
+	eVxU9, euTjB,
+	ekSSY, ec8SN,
+	eSB9s, eLhxk, ej2bo, ejPEP, eCXLK, eajtk,
+	e8GFG, eXsaM, ef8JU,
+	e7UIo, edK6K, edVkX,
+	eIZDD,
+	eCikx, emqE6, eMWTV, efDYp, euSe7,
+	egxyp, eIuji,
+	ehACV, ew5Si, eK3Ci,
+	eu8bq, e71vv, e9CNn,
+	e1oiC, eFdhj, eXpeX, e7Ozl,
+	eHybk,
+	eqCA9, ep8Mp, eLKJ4, eoMxw,
+	epngB,
+	eOhbs, eJxeF, e6RBc,
+	ernSx, emiYL,
+	eN2PI, eeUiq, ebSBj,
+	emKg9, enUsX,
+	e69Ip, eOvkp,
+	ekQYz, efXfO,
+	e1tN9, ej14i, enRxq, e3XY3, eL9t0, eI8N5, eBsQM, eTtPE, eU2ve,
+	eJJyI, el62B, eY27O,
+	eiG46, eXdIi, epqTD, eOGYF,
+	ecwoF, e7LdW,
+	eLzh3, evTEB, e2Trj,
+	eXhXD,
+	eX4aS, euML1, eZ5I8, emn23,
+	eS6qH, eaMrQ,
+	edbyT, eucJ9, e4jAK,
+	eGUDL, e7kl5, edaaO, esU2i,
+	eq6fG, e8I4Z,
+	eHPMV, e5HiE,
+	eLjd1, epmkI, eIbP3, ec8ag,
+	e6p1k, ersOo, e5yr7, eQcYS, e1gCo,
+	eqHzJ, eorbl,
+	eyi08, eLMd7,
+	e5WOX, eU1xq, e2qfY, eDgyM, edvEp, esmdM,
+	efKX3, eog4N,
+	e9Zfl, eaYjp, e6wF4, eaURQ smithy.SchemaExtensions
+
+var iQdpk = n("AssociatePhoneNumberWithUser")
+var iBZ1Q = n("AssociateSigninDelegateGroupsWithAccount")
+var iRLD4 = n("BatchCreateRoomMembership")
+var i9mH2 = n("BatchDeletePhoneNumber")
+var iMuku = n("BatchSuspendUser")
+var iE7Xw = n("BatchUnsuspendUser")
+var iihm7 = n("BatchUpdatePhoneNumber")
+var imiLy = n("BatchUpdateUser")
+var iHsqn = n("CreateAccount")
+var i3FKu = n("CreateBot")
+var iGfo1 = n("CreateMeetingDialOut")
+var i9fbd = n("CreatePhoneNumberOrder")
+var ivbX4 = n("CreateRoom")
+var ilj0M = n("CreateRoomMembership")
+var iasjA = n("CreateUser")
+var iLOUW = n("DeleteAccount")
+var iTLyK = n("DeleteEventsConfiguration")
+var i8LMT = n("DeletePhoneNumber")
+var ixJYe = n("DeleteRoom")
+var iuxpD = n("DeleteRoomMembership")
+var iQh4b = n("DisassociatePhoneNumberFromUser")
+var ihKuM = n("DisassociateSigninDelegateGroupsFromAccount")
+var i8vzU = n("GetAccount")
+var i8p2r = n("GetAccountSettings")
+var i4pgw = n("GetBot")
+var ixoM7 = n("GetEventsConfiguration")
+var iWtDa = n("GetGlobalSettings")
+var ibYxL = n("GetPhoneNumber")
+var ieKqz = n("GetPhoneNumberOrder")
+var i1OnW = n("GetPhoneNumberSettings")
+var ilLIh = n("GetRetentionSettings")
+var imWoj = n("GetRoom")
+var iTZxp = n("GetUser")
+var iC5UG = n("GetUserSettings")
+var iJiXs = n("InviteUsers")
+var ie7g0 = n("ListAccounts")
+var iaErG = n("ListBots")
+var iqZ2B = n("ListPhoneNumberOrders")
+var iQTTq = n("ListPhoneNumbers")
+var iywTR = n("ListRoomMemberships")
+var iWw3c = n("ListRooms")
+var iWuSY = n("ListSupportedPhoneNumberCountries")
+var iTUME = n("ListUsers")
+var ipG0y = n("LogoutUser")
+var iSEth = n("PutEventsConfiguration")
+var i7IwQ = n("PutRetentionSettings")
+var irEWI = n("RedactConversationMessage")
+var iLeOr = n("RedactRoomMessage")
+var i5BM8 = n("RegenerateSecurityToken")
+var iHAP5 = n("ResetPersonalPIN")
+var i61V7 = n("RestorePhoneNumber")
+var iv8Vi = n("SearchAvailablePhoneNumbers")
+var irB65 = n("UpdateAccount")
+var iUNRB = n("UpdateAccountSettings")
+var iqnuT = n("UpdateBot")
+var irYJH = n("UpdateGlobalSettings")
+var iEKYz = n("UpdatePhoneNumber")
+var iBMk9 = n("UpdatePhoneNumberSettings")
+var idtcu = n("UpdateRoom")
+var iyKqh = n("UpdateRoomMembership")
+var iI4rJ = n("UpdateUser")
+var iuhLV = n("UpdateUserSettings")
+var iEloM = n("UCBuzzConsoleService")
+var irhKV = n("AccessDeniedException")
+var iQoNu = n("Account")
+var i7V3s = n("AccountList")
+var ijeT1 = n("AccountName")
+var i56yS = n("AccountSettings")
+var iyHvt = n("AccountStatus")
+var ikj9h = n("AccountType")
+var iSN5W = n("AlexaForBusinessMetadata")
+var i0Ti5 = n("Alpha2CountryCode")
+var ifMKj = n("BadRequestException")
+var iQ92R = n("Boolean")
+var i56JC = n("Bot")
+var iKmRm = n("BotList")
+var i0Dq0 = n("BotType")
+var itJaq = n("BusinessCallingSettings")
+var iDeCh = n("CallingName")
+var indHr = n("CallingNameStatus")
+var idzfO = n("ClientRequestToken")
+var irXRE = n("ConflictException")
+var inPHh = n("ConversationRetentionSettings")
+var i2xuB = n("E164PhoneNumber")
+var iQQMZ = n("E164PhoneNumberList")
+var ijfig = n("EmailAddress")
+var iwLAH = n("EmailStatus")
+var iqfQd = n("ErrorCode")
+var iPj8u = n("EventsConfiguration")
+var ijwP3 = n("ForbiddenException")
+var iyMuy = n("GuidString")
+var iSb4s = n("Invite")
+var iOqHA = n("InviteList")
+var ixYiU = n("InviteStatus")
+var ierLV = n("Iso8601Timestamp")
+var i3gkA = n("JoinTokenString")
+var iUPPP = n("License")
+var ivMdF = n("LicenseList")
+var iXYLH = n("Member")
+var iEJpi = n("MemberError")
+var iSYGj = n("MemberErrorList")
+var ivEnq = n("MembershipItem")
+var iIwah = n("MembershipItemList")
+var iuztJ = n("MemberType")
+var i5PaG = n("NonEmptyString")
+var isEGq = n("NonEmptyStringList")
+var ioXX2 = n("NotFoundException")
+var iZMQT = n("NullableBoolean")
+var iS5uL = n("OrderedPhoneNumber")
+var iUdh3 = n("OrderedPhoneNumberList")
+var i5oNU = n("OrderedPhoneNumberStatus")
+var iW119 = n("PhoneNumber")
+var iczKz = n("PhoneNumberAssociation")
+var ivJQ8 = n("PhoneNumberAssociationList")
+var i1uK8 = n("PhoneNumberAssociationName")
+var iap52 = n("PhoneNumberCapabilities")
+var ikNMW = n("PhoneNumberCountriesList")
+var iW4nO = n("PhoneNumberCountry")
+var i4oqo = n("PhoneNumberError")
+var izaEw = n("PhoneNumberErrorList")
+var iM3BN = n("PhoneNumberList")
+var imI1l = n("PhoneNumberMaxResults")
+var ig92S = n("PhoneNumberOrder")
+var iEoTm = n("PhoneNumberOrderList")
+var iAR5W = n("PhoneNumberOrderStatus")
+var ifHm8 = n("PhoneNumberProductType")
+var ihq20 = n("PhoneNumberStatus")
+var ijmIy = n("PhoneNumberType")
+var imPdU = n("PhoneNumberTypeList")
+var iiUna = n("ProfileServiceMaxResults")
+var ibhVw = n("RegistrationStatus")
+var irvnm = n("ResourceLimitExceededException")
+var iV0Re = n("ResultMax")
+var iie14 = n("RetentionDays")
+var iVq4p = n("RetentionSettings")
+var ijSCQ = n("Room")
+var iznSz = n("RoomList")
+var iPb8k = n("RoomMembership")
+var iITGG = n("RoomMembershipList")
+var izZkM = n("RoomMembershipRole")
+var idAiI = n("RoomRetentionSettings")
+var ioSOf = n("SensitiveString")
+var iIBXE = n("ServiceFailureException")
+var iywKk = n("ServiceUnavailableException")
+var iYXYy = n("SigninDelegateGroup")
+var ixKAB = n("SigninDelegateGroupList")
+var iLdlk = n("String")
+var iSDZ9 = n("TelephonySettings")
+var ia63L = n("ThrottledClientException")
+var iW0gs = n("TollFreePrefix")
+var iQAZw = n("UnauthorizedClientException")
+var iiLZG = n("UnprocessableEntityException")
+var i1mSe = n("UpdatePhoneNumberRequestItem")
+var iAM7p = n("UpdatePhoneNumberRequestItemList")
+var iOFXG = n("UpdateUserRequestItem")
+var iQ81I = n("UpdateUserRequestItemList")
+var iv4Z4 = n("User")
+var iyCvC = n("UserEmailList")
+var ic7EP = n("UserError")
+var iV8FC = n("UserErrorList")
+var iVJUs = n("UserIdList")
+var iPeUI = n("UserList")
+var iakzH = n("UserSettings")
+var iZB06 = n("UserType")
+var ig37I = n("VoiceConnectorSettings")
+var iwwmt = n("AssociatePhoneNumberWithUserRequest")
+var ixuMi = n("AssociatePhoneNumberWithUserResponse")
+var iW5Ie = n("AssociateSigninDelegateGroupsWithAccountRequest")
+var iyAto = n("AssociateSigninDelegateGroupsWithAccountResponse")
+var iDgWJ = n("BatchCreateRoomMembershipRequest")
+var iPrz6 = n("BatchCreateRoomMembershipResponse")
+var ihjIp = n("BatchDeletePhoneNumberRequest")
+var iDk5u = n("BatchDeletePhoneNumberResponse")
+var iLLo5 = n("BatchSuspendUserRequest")
+var ijK1R = n("BatchSuspendUserResponse")
+var iOvCg = n("BatchUnsuspendUserRequest")
+var i3u3j = n("BatchUnsuspendUserResponse")
+var iuIVk = n("BatchUpdatePhoneNumberRequest")
+var iPiA2 = n("BatchUpdatePhoneNumberResponse")
+var i4epV = n("BatchUpdateUserRequest")
+var iwfei = n("BatchUpdateUserResponse")
+var i03u4 = n("CreateAccountRequest")
+var ie4Fw = n("CreateAccountResponse")
+var ioW1Z = n("CreateBotRequest")
+var i1IYW = n("CreateBotResponse")
+var iCFtz = n("CreateMeetingDialOutRequest")
+var i9Cep = n("CreateMeetingDialOutResponse")
+var iKwVL = n("CreatePhoneNumberOrderRequest")
+var ireDr = n("CreatePhoneNumberOrderResponse")
+var il56D = n("CreateRoomRequest")
+var iOy26 = n("CreateRoomMembershipRequest")
+var i2q5B = n("CreateRoomMembershipResponse")
+var ir0HG = n("CreateRoomResponse")
+var i76RU = n("CreateUserRequest")
+var ixypG = n("CreateUserResponse")
+var ihEIp = n("DeleteAccountRequest")
+var iCOtj = n("DeleteAccountResponse")
+var ifLf0 = n("DeleteEventsConfigurationRequest")
+var impYK = n("DeletePhoneNumberRequest")
+var iq6Pc = n("DeleteRoomRequest")
+var izLQy = n("DeleteRoomMembershipRequest")
+var iv0Bu = n("DisassociatePhoneNumberFromUserRequest")
+var iPVxq = n("DisassociatePhoneNumberFromUserResponse")
+var i4EvA = n("DisassociateSigninDelegateGroupsFromAccountRequest")
+var iREjf = n("DisassociateSigninDelegateGroupsFromAccountResponse")
+var iLZBP = n("GetAccountRequest")
+var iSCAG = n("GetAccountResponse")
+var iYi5d = n("GetAccountSettingsRequest")
+var iSNyc = n("GetAccountSettingsResponse")
+var iB7om = n("GetBotRequest")
+var iXxIj = n("GetBotResponse")
+var iLYZ4 = n("GetEventsConfigurationRequest")
+var igx51 = n("GetEventsConfigurationResponse")
+var iani0 = n("GetGlobalSettingsResponse")
+var i3GV1 = n("GetPhoneNumberRequest")
+var i3nGu = n("GetPhoneNumberOrderRequest")
+var i8HTB = n("GetPhoneNumberOrderResponse")
+var iNx5B = n("GetPhoneNumberResponse")
+var iqTWM = n("GetPhoneNumberSettingsResponse")
+var iWQvj = n("GetRetentionSettingsRequest")
+var i8vbz = n("GetRetentionSettingsResponse")
+var izDCa = n("GetRoomRequest")
+var ifYff = n("GetRoomResponse")
+var iLYdM = n("GetUserRequest")
+var iwjOh = n("GetUserResponse")
+var iwqLq = n("GetUserSettingsRequest")
+var iLOM7 = n("GetUserSettingsResponse")
+var iB8QY = n("InviteUsersRequest")
+var iw55S = n("InviteUsersResponse")
+var i1yIz = n("ListAccountsRequest")
+var iiXS7 = n("ListAccountsResponse")
+var idIN2 = n("ListBotsRequest")
+var iGXaI = n("ListBotsResponse")
+var i9Kpi = n("ListPhoneNumberOrdersRequest")
+var iz9PR = n("ListPhoneNumberOrdersResponse")
+var iSemQ = n("ListPhoneNumbersRequest")
+var ixlmv = n("ListPhoneNumbersResponse")
+var iwOkX = n("ListRoomMembershipsRequest")
+var iNYca = n("ListRoomMembershipsResponse")
+var iOcah = n("ListRoomsRequest")
+var izdYq = n("ListRoomsResponse")
+var iVxU9 = n("ListSupportedPhoneNumberCountriesRequest")
+var ikSSY = n("ListSupportedPhoneNumberCountriesResponse")
+var iSB9s = n("ListUsersRequest")
+var i8GFG = n("ListUsersResponse")
+var i7UIo = n("LogoutUserRequest")
+var iIZDD = n("LogoutUserResponse")
+var iCikx = n("PutEventsConfigurationRequest")
+var igxyp = n("PutEventsConfigurationResponse")
+var ihACV = n("PutRetentionSettingsRequest")
+var iu8bq = n("PutRetentionSettingsResponse")
+var i1oiC = n("RedactConversationMessageRequest")
+var iHybk = n("RedactConversationMessageResponse")
+var iqCA9 = n("RedactRoomMessageRequest")
+var ipngB = n("RedactRoomMessageResponse")
+var iOhbs = n("RegenerateSecurityTokenRequest")
+var irnSx = n("RegenerateSecurityTokenResponse")
+var iN2PI = n("ResetPersonalPINRequest")
+var imKg9 = n("ResetPersonalPINResponse")
+var i69Ip = n("RestorePhoneNumberRequest")
+var ikQYz = n("RestorePhoneNumberResponse")
+var i1tN9 = n("SearchAvailablePhoneNumbersRequest")
+var iJJyI = n("SearchAvailablePhoneNumbersResponse")
+var iiG46 = n("UpdateAccountRequest")
+var icwoF = n("UpdateAccountResponse")
+var iLzh3 = n("UpdateAccountSettingsRequest")
+var iXhXD = n("UpdateAccountSettingsResponse")
+var iX4aS = n("UpdateBotRequest")
+var iS6qH = n("UpdateBotResponse")
+var idbyT = n("UpdateGlobalSettingsRequest")
+var iGUDL = n("UpdatePhoneNumberRequest")
+var iq6fG = n("UpdatePhoneNumberResponse")
+var iHPMV = n("UpdatePhoneNumberSettingsRequest")
+var iLjd1 = n("UpdateRoomRequest")
+var i6p1k = n("UpdateRoomMembershipRequest")
+var iqHzJ = n("UpdateRoomMembershipResponse")
+var iyi08 = n("UpdateRoomResponse")
+var i5WOX = n("UpdateUserRequest")
+var ifKX3 = n("UpdateUserResponse")
+var i9Zfl = n("UpdateUserSettingsRequest")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/accounts/{AccountId}/users/{UserId}?operation=associate-phone-number",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/accounts/{AccountId}?operation=associate-signin-delegate-groups",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/accounts/{AccountId}/rooms/{RoomId}/memberships?operation=batch-create",
 	Code: 201}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/phone-numbers?operation=batch-delete",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/accounts/{AccountId}/users?operation=suspend",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/accounts/{AccountId}/users?operation=unsuspend",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/phone-numbers?operation=batch-update",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/accounts/{AccountId}/users",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/accounts",
-	Code: 201}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/accounts/{AccountId}/bots",
+	URI:  "/accounts",
 	Code: 201}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/meetings/{MeetingId}/dial-outs",
+	URI:  "/accounts/{AccountId}/bots",
 	Code: 201}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/phone-number-orders",
+	URI:  "/meetings/{MeetingId}/dial-outs",
 	Code: 201}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/accounts/{AccountId}/rooms",
+	URI:  "/phone-number-orders",
 	Code: 201}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/accounts/{AccountId}/rooms/{RoomId}/memberships",
+	URI:  "/accounts/{AccountId}/rooms",
 	Code: 201}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/accounts/{AccountId}/rooms/{RoomId}/memberships",
+	Code: 201}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/accounts/{AccountId}/users?operation=create",
 	Code: 201}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/accounts/{AccountId}",
-	Code: 204}}, DirectMask: 0x2}
 var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/accounts/{AccountId}/bots/{BotId}/events-configuration",
+	URI:  "/accounts/{AccountId}",
 	Code: 204}}, DirectMask: 0x2}
 var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/phone-numbers/{PhoneNumberId}",
+	URI:  "/accounts/{AccountId}/bots/{BotId}/events-configuration",
 	Code: 204}}, DirectMask: 0x2}
 var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/accounts/{AccountId}/rooms/{RoomId}",
+	URI:  "/phone-numbers/{PhoneNumberId}",
 	Code: 204}}, DirectMask: 0x2}
 var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/accounts/{AccountId}/rooms/{RoomId}",
+	Code: 204}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/accounts/{AccountId}/rooms/{RoomId}/memberships/{MemberId}",
 	Code: 204}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/accounts/{AccountId}/users/{UserId}?operation=disassociate-phone-number",
 	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/accounts/{AccountId}?operation=disassociate-signin-delegate-groups",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/accounts/{AccountId}",
-	Code: 200}}, DirectMask: 0x2}
 var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/accounts/{AccountId}/settings",
+	URI:  "/accounts/{AccountId}",
 	Code: 200}}, DirectMask: 0x2}
 var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/accounts/{AccountId}/bots/{BotId}",
+	URI:  "/accounts/{AccountId}/settings",
 	Code: 200}}, DirectMask: 0x2}
 var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/accounts/{AccountId}/bots/{BotId}/events-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/settings",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/phone-numbers/{PhoneNumberId}",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/phone-number-orders/{PhoneNumberOrderId}",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/settings/phone-number",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/accounts/{AccountId}/retention-settings",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/accounts/{AccountId}/rooms/{RoomId}",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/accounts/{AccountId}/users/{UserId}",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/accounts/{AccountId}/users/{UserId}/settings",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/accounts/{AccountId}/users?operation=add",
-	Code: 201}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/accounts",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/accounts/{AccountId}/bots",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/phone-number-orders",
-	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/phone-numbers",
-	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/accounts/{AccountId}/rooms/{RoomId}/memberships",
-	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/accounts/{AccountId}/rooms",
-	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/phone-number-countries",
-	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/accounts/{AccountId}/users",
-	Code: 200}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/accounts/{AccountId}/users/{UserId}?operation=logout",
-	Code: 204}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/accounts/{AccountId}/bots/{BotId}/events-configuration",
-	Code: 201}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/accounts/{AccountId}/retention-settings",
-	Code: 204}}, DirectMask: 0x2}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/accounts/{AccountId}/conversations/{ConversationId}/messages/{MessageId}?operation=redact",
-	Code: 200}}, DirectMask: 0x2}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/accounts/{AccountId}/rooms/{RoomId}/messages/{MessageId}?operation=redact",
-	Code: 200}}, DirectMask: 0x2}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/accounts/{AccountId}/bots/{BotId}?operation=regenerate-security-token",
-	Code: 200}}, DirectMask: 0x2}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/accounts/{AccountId}/users/{UserId}?operation=reset-personal-pin",
-	Code: 200}}, DirectMask: 0x2}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/phone-numbers/{PhoneNumberId}?operation=restore",
-	Code: 200}}, DirectMask: 0x2}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/search?type=phone-numbers",
-	Code: 200}}, DirectMask: 0x2}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/accounts/{AccountId}",
-	Code: 200}}, DirectMask: 0x2}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/accounts/{AccountId}/settings",
-	Code: 204}}, DirectMask: 0x2}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/accounts/{AccountId}/bots/{BotId}",
 	Code: 200}}, DirectMask: 0x2}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/accounts/{AccountId}/bots/{BotId}/events-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/settings",
-	Code: 204}}, DirectMask: 0x2}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/phone-numbers/{PhoneNumberId}",
 	Code: 200}}, DirectMask: 0x2}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/phone-number-orders/{PhoneNumberOrderId}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/settings/phone-number",
-	Code: 204}}, DirectMask: 0x2}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/accounts/{AccountId}/retention-settings",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/accounts/{AccountId}/rooms/{RoomId}",
 	Code: 200}}, DirectMask: 0x2}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/accounts/{AccountId}/rooms/{RoomId}/memberships/{MemberId}",
-	Code: 200}}, DirectMask: 0x2}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/accounts/{AccountId}/users/{UserId}",
 	Code: 200}}, DirectMask: 0x2}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/accounts/{AccountId}/users/{UserId}/settings",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/accounts/{AccountId}/users?operation=add",
+	Code: 201}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/accounts",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/accounts/{AccountId}/bots",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/phone-number-orders",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/phone-numbers",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/accounts/{AccountId}/rooms/{RoomId}/memberships",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/accounts/{AccountId}/rooms",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/phone-number-countries",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/accounts/{AccountId}/users",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/accounts/{AccountId}/users/{UserId}?operation=logout",
+	Code: 204}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/accounts/{AccountId}/bots/{BotId}/events-configuration",
+	Code: 201}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/accounts/{AccountId}/retention-settings",
+	Code: 204}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/accounts/{AccountId}/conversations/{ConversationId}/messages/{MessageId}?operation=redact",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/accounts/{AccountId}/rooms/{RoomId}/messages/{MessageId}?operation=redact",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/accounts/{AccountId}/bots/{BotId}?operation=regenerate-security-token",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/accounts/{AccountId}/users/{UserId}?operation=reset-personal-pin",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/phone-numbers/{PhoneNumberId}?operation=restore",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/search?type=phone-numbers",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/accounts/{AccountId}",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/accounts/{AccountId}/settings",
+	Code: 204}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/accounts/{AccountId}/bots/{BotId}",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/settings",
+	Code: 204}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/phone-numbers/{PhoneNumberId}",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/settings/phone-number",
+	Code: 204}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/accounts/{AccountId}/rooms/{RoomId}",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/accounts/{AccountId}/rooms/{RoomId}/memberships/{MemberId}",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/accounts/{AccountId}/users/{UserId}",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/accounts/{AccountId}/users/{UserId}/settings",
 	Code: 204}}, DirectMask: 0x2}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 422}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "name"}}, DirectMask: 0x10}
-var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "user-email"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "next-token"}}, DirectMask: 0x10}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "max-results"}}, DirectMask: 0x10}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "product-type"}}, DirectMask: 0x10}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "filter-name"}}, DirectMask: 0x10}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "filter-value"}}, DirectMask: 0x10}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "member-id"}}, DirectMask: 0x10}
-var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "user-type"}}, DirectMask: 0x10}
-var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "area-code"}}, DirectMask: 0x10}
-var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "city"}}, DirectMask: 0x10}
-var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "country"}}, DirectMask: 0x10}
-var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "state"}}, DirectMask: 0x10}
-var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "toll-free-prefix"}}, DirectMask: 0x10}
-var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "phone-number-type"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 422}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "name"}}, DirectMask: 0x10}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "user-email"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "next-token"}}, DirectMask: 0x10}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "max-results"}}, DirectMask: 0x10}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "product-type"}}, DirectMask: 0x10}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "filter-name"}}, DirectMask: 0x10}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "filter-value"}}, DirectMask: 0x10}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "member-id"}}, DirectMask: 0x10}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "user-type"}}, DirectMask: 0x10}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "area-code"}}, DirectMask: 0x10}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "city"}}, DirectMask: 0x10}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "country"}}, DirectMask: 0x10}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "state"}}, DirectMask: 0x10}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "toll-free-prefix"}}, DirectMask: 0x10}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "phone-number-type"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Code, &sAccessDeniedException_Message}}
-var mAccount = smithy.SchemaMembers{List: []*smithy.Schema{&sAccount_AwsAccountId, &sAccount_AccountId, &sAccount_Name, &sAccount_AccountType, &sAccount_CreatedTimestamp, &sAccount_DefaultLicense, &sAccount_SupportedLicenses, &sAccount_AccountStatus, &sAccount_SigninDelegateGroups}, Hash: &hAccount}
-var m_AccountList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountList_member}}
-var mAccountSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountSettings_DisableRemoteControl, &sAccountSettings_EnableDialOut}}
-var mAccountStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountStatus_Suspended, &sAccountStatus_Active}}
-var mAccountType = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountType_Team, &sAccountType_EnterpriseDirectory, &sAccountType_EnterpriseLWA, &sAccountType_EnterpriseOIDC}}
-var mAlexaForBusinessMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sAlexaForBusinessMetadata_IsAlexaForBusinessEnabled, &sAlexaForBusinessMetadata_AlexaForBusinessRoomArn}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_Code, &sBadRequestException_Message}}
-var mBot = smithy.SchemaMembers{List: []*smithy.Schema{&sBot_BotId, &sBot_UserId, &sBot_DisplayName, &sBot_BotType, &sBot_Disabled, &sBot_CreatedTimestamp, &sBot_UpdatedTimestamp, &sBot_BotEmail, &sBot_SecurityToken}, Hash: &hBot}
-var m_BotList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BotList_member}}
-var mBotType = smithy.SchemaMembers{List: []*smithy.Schema{&sBotType_ChatBot}}
-var mBusinessCallingSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sBusinessCallingSettings_CdrBucket}}
-var mCallingNameStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCallingNameStatus_Unassigned, &sCallingNameStatus_UpdateInProgress, &sCallingNameStatus_UpdateSucceeded, &sCallingNameStatus_UpdateFailed}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Code, &sConflictException_Message}}
-var mConversationRetentionSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sConversationRetentionSettings_RetentionDays}}
-var m_E164PhoneNumberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_E164PhoneNumberList_member}}
-var mEmailStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sEmailStatus_NotSent, &sEmailStatus_Sent, &sEmailStatus_Failed}}
-var mErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorCode_BadRequest, &sErrorCode_Conflict, &sErrorCode_Forbidden, &sErrorCode_NotFound, &sErrorCode_PreconditionFailed, &sErrorCode_ResourceLimitExceeded, &sErrorCode_ServiceFailure, &sErrorCode_AccessDenied, &sErrorCode_ServiceUnavailable, &sErrorCode_Throttled, &sErrorCode_Throttling, &sErrorCode_Unauthorized, &sErrorCode_Unprocessable, &sErrorCode_VoiceConnectorGroupAssociationsExist, &sErrorCode_PhoneNumberAssociationsExist}, Hash: &hErrorCode}
-var mEventsConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEventsConfiguration_BotId, &sEventsConfiguration_OutboundEventsHTTPSEndpoint, &sEventsConfiguration_LambdaFunctionArn}}
-var mForbiddenException = smithy.SchemaMembers{List: []*smithy.Schema{&sForbiddenException_Code, &sForbiddenException_Message}}
-var mInvite = smithy.SchemaMembers{List: []*smithy.Schema{&sInvite_InviteId, &sInvite_Status, &sInvite_EmailAddress, &sInvite_EmailStatus}}
-var m_InviteList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InviteList_member}}
-var mInviteStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sInviteStatus_Pending, &sInviteStatus_Accepted, &sInviteStatus_Failed}}
-var mLicense = smithy.SchemaMembers{List: []*smithy.Schema{&sLicense_Basic, &sLicense_Plus, &sLicense_Pro, &sLicense_ProTrial}}
-var m_LicenseList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LicenseList_member}}
-var mMember = smithy.SchemaMembers{List: []*smithy.Schema{&sMember_MemberId, &sMember_MemberType, &sMember_Email, &sMember_FullName, &sMember_AccountId}}
-var mMemberError = smithy.SchemaMembers{List: []*smithy.Schema{&sMemberError_MemberId, &sMemberError_ErrorCode, &sMemberError_ErrorMessage}}
-var m_MemberErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MemberErrorList_member}}
-var mMembershipItem = smithy.SchemaMembers{List: []*smithy.Schema{&sMembershipItem_MemberId, &sMembershipItem_Role}}
-var m_MembershipItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MembershipItemList_member}}
-var mMemberType = smithy.SchemaMembers{List: []*smithy.Schema{&sMemberType_User, &sMemberType_Bot, &sMemberType_Webhook}}
-var m_NonEmptyStringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NonEmptyStringList_member}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_Code, &sNotFoundException_Message}}
-var mOrderedPhoneNumber = smithy.SchemaMembers{List: []*smithy.Schema{&sOrderedPhoneNumber_E164PhoneNumber, &sOrderedPhoneNumber_Status}}
-var m_OrderedPhoneNumberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrderedPhoneNumberList_member}}
-var mOrderedPhoneNumberStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sOrderedPhoneNumberStatus_Processing, &sOrderedPhoneNumberStatus_Acquired, &sOrderedPhoneNumberStatus_Failed}}
-var mPhoneNumber = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumber_PhoneNumberId, &sPhoneNumber_E164PhoneNumber, &sPhoneNumber_Country, &sPhoneNumber_Type, &sPhoneNumber_ProductType, &sPhoneNumber_Status, &sPhoneNumber_Capabilities, &sPhoneNumber_Associations, &sPhoneNumber_CallingName, &sPhoneNumber_CallingNameStatus, &sPhoneNumber_CreatedTimestamp, &sPhoneNumber_UpdatedTimestamp, &sPhoneNumber_DeletionTimestamp}, Hash: &hPhoneNumber}
-var mPhoneNumberAssociation = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberAssociation_Value, &sPhoneNumberAssociation_Name, &sPhoneNumberAssociation_AssociatedTimestamp}}
-var m_PhoneNumberAssociationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhoneNumberAssociationList_member}}
-var mPhoneNumberAssociationName = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberAssociationName_AccountId, &sPhoneNumberAssociationName_UserId, &sPhoneNumberAssociationName_VoiceConnectorId, &sPhoneNumberAssociationName_VoiceConnectorGroupId, &sPhoneNumberAssociationName_SipRuleId}}
-var mPhoneNumberCapabilities = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberCapabilities_InboundCall, &sPhoneNumberCapabilities_OutboundCall, &sPhoneNumberCapabilities_InboundSMS, &sPhoneNumberCapabilities_OutboundSMS, &sPhoneNumberCapabilities_InboundMMS, &sPhoneNumberCapabilities_OutboundMMS}}
-var m_PhoneNumberCountriesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhoneNumberCountriesList_member}}
-var mPhoneNumberCountry = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberCountry_CountryCode, &sPhoneNumberCountry_SupportedPhoneNumberTypes}}
-var mPhoneNumberError = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberError_PhoneNumberId, &sPhoneNumberError_ErrorCode, &sPhoneNumberError_ErrorMessage}}
-var m_PhoneNumberErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhoneNumberErrorList_member}}
-var m_PhoneNumberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhoneNumberList_member}}
-var mPhoneNumberOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberOrder_PhoneNumberOrderId, &sPhoneNumberOrder_ProductType, &sPhoneNumberOrder_Status, &sPhoneNumberOrder_OrderedPhoneNumbers, &sPhoneNumberOrder_CreatedTimestamp, &sPhoneNumberOrder_UpdatedTimestamp}}
-var m_PhoneNumberOrderList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhoneNumberOrderList_member}}
-var mPhoneNumberOrderStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberOrderStatus_Processing, &sPhoneNumberOrderStatus_Successful, &sPhoneNumberOrderStatus_Failed, &sPhoneNumberOrderStatus_Partial}}
-var mPhoneNumberProductType = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberProductType_BusinessCalling, &sPhoneNumberProductType_VoiceConnector, &sPhoneNumberProductType_SipMediaApplicationDialIn}}
-var mPhoneNumberStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberStatus_AcquireInProgress, &sPhoneNumberStatus_AcquireFailed, &sPhoneNumberStatus_Unassigned, &sPhoneNumberStatus_Assigned, &sPhoneNumberStatus_ReleaseInProgress, &sPhoneNumberStatus_DeleteInProgress, &sPhoneNumberStatus_ReleaseFailed, &sPhoneNumberStatus_DeleteFailed}}
-var mPhoneNumberType = smithy.SchemaMembers{List: []*smithy.Schema{&sPhoneNumberType_Local, &sPhoneNumberType_TollFree}}
-var m_PhoneNumberTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhoneNumberTypeList_member}}
-var mRegistrationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRegistrationStatus_Unregistered, &sRegistrationStatus_Registered, &sRegistrationStatus_Suspended}}
-var mResourceLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceLimitExceededException_Code, &sResourceLimitExceededException_Message}}
-var mRetentionSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sRetentionSettings_RoomRetentionSettings, &sRetentionSettings_ConversationRetentionSettings}}
-var mRoom = smithy.SchemaMembers{List: []*smithy.Schema{&sRoom_RoomId, &sRoom_Name, &sRoom_AccountId, &sRoom_CreatedBy, &sRoom_CreatedTimestamp, &sRoom_UpdatedTimestamp}}
-var m_RoomList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RoomList_member}}
-var mRoomMembership = smithy.SchemaMembers{List: []*smithy.Schema{&sRoomMembership_RoomId, &sRoomMembership_Member, &sRoomMembership_Role, &sRoomMembership_InvitedBy, &sRoomMembership_UpdatedTimestamp}}
-var m_RoomMembershipList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RoomMembershipList_member}}
-var mRoomMembershipRole = smithy.SchemaMembers{List: []*smithy.Schema{&sRoomMembershipRole_Administrator, &sRoomMembershipRole_Member}}
-var mRoomRetentionSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sRoomRetentionSettings_RetentionDays}}
-var mServiceFailureException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceFailureException_Code, &sServiceFailureException_Message}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_Code, &sServiceUnavailableException_Message}}
-var mSigninDelegateGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sSigninDelegateGroup_GroupName}}
-var m_SigninDelegateGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SigninDelegateGroupList_member}}
-var mTelephonySettings = smithy.SchemaMembers{List: []*smithy.Schema{&sTelephonySettings_InboundCalling, &sTelephonySettings_OutboundCalling, &sTelephonySettings_SMS}}
-var mThrottledClientException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottledClientException_Code, &sThrottledClientException_Message}}
-var mUnauthorizedClientException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnauthorizedClientException_Code, &sUnauthorizedClientException_Message}}
-var mUnprocessableEntityException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnprocessableEntityException_Code, &sUnprocessableEntityException_Message}}
-var mUpdatePhoneNumberRequestItem = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePhoneNumberRequestItem_PhoneNumberId, &sUpdatePhoneNumberRequestItem_ProductType, &sUpdatePhoneNumberRequestItem_CallingName}}
-var m_UpdatePhoneNumberRequestItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdatePhoneNumberRequestItemList_member}}
-var mUpdateUserRequestItem = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateUserRequestItem_UserId, &sUpdateUserRequestItem_LicenseType, &sUpdateUserRequestItem_UserType, &sUpdateUserRequestItem_AlexaForBusinessMetadata}}
-var m_UpdateUserRequestItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdateUserRequestItemList_member}}
-var mUser = smithy.SchemaMembers{List: []*smithy.Schema{&sUser_UserId, &sUser_AccountId, &sUser_PrimaryEmail, &sUser_PrimaryProvisionedNumber, &sUser_DisplayName, &sUser_LicenseType, &sUser_UserType, &sUser_UserRegistrationStatus, &sUser_UserInvitationStatus, &sUser_RegisteredOn, &sUser_InvitedOn, &sUser_AlexaForBusinessMetadata, &sUser_PersonalPIN}, Hash: &hUser}
-var m_UserEmailList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserEmailList_member}}
-var mUserError = smithy.SchemaMembers{List: []*smithy.Schema{&sUserError_UserId, &sUserError_ErrorCode, &sUserError_ErrorMessage}}
-var m_UserErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserErrorList_member}}
-var m_UserIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserIdList_member}}
-var m_UserList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserList_member}}
-var mUserSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sUserSettings_Telephony}}
-var mUserType = smithy.SchemaMembers{List: []*smithy.Schema{&sUserType_PrivateUser, &sUserType_SharedDevice}}
-var mVoiceConnectorSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceConnectorSettings_CdrBucket}}
-var mAssociatePhoneNumberWithUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociatePhoneNumberWithUserRequest_AccountId, &sAssociatePhoneNumberWithUserRequest_UserId, &sAssociatePhoneNumberWithUserRequest_E164PhoneNumber}}
-var mAssociateSigninDelegateGroupsWithAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateSigninDelegateGroupsWithAccountRequest_AccountId, &sAssociateSigninDelegateGroupsWithAccountRequest_SigninDelegateGroups}}
-var mBatchCreateRoomMembershipRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateRoomMembershipRequest_AccountId, &sBatchCreateRoomMembershipRequest_RoomId, &sBatchCreateRoomMembershipRequest_MembershipItemList}}
-var mBatchCreateRoomMembershipResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateRoomMembershipResponse_Errors}}
-var mBatchDeletePhoneNumberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeletePhoneNumberRequest_PhoneNumberIds}}
-var mBatchDeletePhoneNumberResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeletePhoneNumberResponse_PhoneNumberErrors}}
-var mBatchSuspendUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchSuspendUserRequest_AccountId, &sBatchSuspendUserRequest_UserIdList}}
-var mBatchSuspendUserResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchSuspendUserResponse_UserErrors}}
-var mBatchUnsuspendUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUnsuspendUserRequest_AccountId, &sBatchUnsuspendUserRequest_UserIdList}}
-var mBatchUnsuspendUserResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUnsuspendUserResponse_UserErrors}}
-var mBatchUpdatePhoneNumberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUpdatePhoneNumberRequest_UpdatePhoneNumberRequestItems}}
-var mBatchUpdatePhoneNumberResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUpdatePhoneNumberResponse_PhoneNumberErrors}}
-var mBatchUpdateUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUpdateUserRequest_AccountId, &sBatchUpdateUserRequest_UpdateUserRequestItems}}
-var mBatchUpdateUserResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUpdateUserResponse_UserErrors}}
-var mCreateAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccountRequest_Name}}
-var mCreateAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccountResponse_Account}}
-var mCreateBotRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBotRequest_AccountId, &sCreateBotRequest_DisplayName, &sCreateBotRequest_Domain}}
-var mCreateBotResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBotResponse_Bot}}
-var mCreateMeetingDialOutRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMeetingDialOutRequest_MeetingId, &sCreateMeetingDialOutRequest_FromPhoneNumber, &sCreateMeetingDialOutRequest_ToPhoneNumber, &sCreateMeetingDialOutRequest_JoinToken}}
-var mCreateMeetingDialOutResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMeetingDialOutResponse_TransactionId}}
-var mCreatePhoneNumberOrderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePhoneNumberOrderRequest_ProductType, &sCreatePhoneNumberOrderRequest_E164PhoneNumbers}}
-var mCreatePhoneNumberOrderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePhoneNumberOrderResponse_PhoneNumberOrder}}
-var mCreateRoomRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRoomRequest_AccountId, &sCreateRoomRequest_Name, &sCreateRoomRequest_ClientRequestToken}}
-var mCreateRoomMembershipRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRoomMembershipRequest_AccountId, &sCreateRoomMembershipRequest_RoomId, &sCreateRoomMembershipRequest_MemberId, &sCreateRoomMembershipRequest_Role}}
-var mCreateRoomMembershipResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRoomMembershipResponse_RoomMembership}}
-var mCreateRoomResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRoomResponse_Room}}
-var mCreateUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateUserRequest_AccountId, &sCreateUserRequest_Username, &sCreateUserRequest_Email, &sCreateUserRequest_UserType}}
-var mCreateUserResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateUserResponse_User}}
-var mDeleteAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAccountRequest_AccountId}}
-var mDeleteEventsConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEventsConfigurationRequest_AccountId, &sDeleteEventsConfigurationRequest_BotId}}
-var mDeletePhoneNumberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePhoneNumberRequest_PhoneNumberId}}
-var mDeleteRoomRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRoomRequest_AccountId, &sDeleteRoomRequest_RoomId}}
-var mDeleteRoomMembershipRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRoomMembershipRequest_AccountId, &sDeleteRoomMembershipRequest_RoomId, &sDeleteRoomMembershipRequest_MemberId}}
-var mDisassociatePhoneNumberFromUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociatePhoneNumberFromUserRequest_AccountId, &sDisassociatePhoneNumberFromUserRequest_UserId}}
-var mDisassociateSigninDelegateGroupsFromAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateSigninDelegateGroupsFromAccountRequest_AccountId, &sDisassociateSigninDelegateGroupsFromAccountRequest_GroupNames}}
-var mGetAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountRequest_AccountId}}
-var mGetAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountResponse_Account}}
-var mGetAccountSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountSettingsRequest_AccountId}}
-var mGetAccountSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountSettingsResponse_AccountSettings}}
-var mGetBotRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotRequest_AccountId, &sGetBotRequest_BotId}}
-var mGetBotResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotResponse_Bot}}
-var mGetEventsConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventsConfigurationRequest_AccountId, &sGetEventsConfigurationRequest_BotId}}
-var mGetEventsConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventsConfigurationResponse_EventsConfiguration}}
-var mGetGlobalSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetGlobalSettingsResponse_BusinessCalling, &sGetGlobalSettingsResponse_VoiceConnector}}
-var mGetPhoneNumberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPhoneNumberRequest_PhoneNumberId}}
-var mGetPhoneNumberOrderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPhoneNumberOrderRequest_PhoneNumberOrderId}}
-var mGetPhoneNumberOrderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPhoneNumberOrderResponse_PhoneNumberOrder}}
-var mGetPhoneNumberResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPhoneNumberResponse_PhoneNumber}}
-var mGetPhoneNumberSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPhoneNumberSettingsResponse_CallingName, &sGetPhoneNumberSettingsResponse_CallingNameUpdatedTimestamp}}
-var mGetRetentionSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRetentionSettingsRequest_AccountId}}
-var mGetRetentionSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRetentionSettingsResponse_RetentionSettings, &sGetRetentionSettingsResponse_InitiateDeletionTimestamp}}
-var mGetRoomRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRoomRequest_AccountId, &sGetRoomRequest_RoomId}}
-var mGetRoomResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRoomResponse_Room}}
-var mGetUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetUserRequest_AccountId, &sGetUserRequest_UserId}}
-var mGetUserResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetUserResponse_User}}
-var mGetUserSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetUserSettingsRequest_AccountId, &sGetUserSettingsRequest_UserId}}
-var mGetUserSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetUserSettingsResponse_UserSettings}}
-var mInviteUsersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInviteUsersRequest_AccountId, &sInviteUsersRequest_UserEmailList, &sInviteUsersRequest_UserType}}
-var mInviteUsersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sInviteUsersResponse_Invites}}
-var mListAccountsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountsRequest_Name, &sListAccountsRequest_UserEmail, &sListAccountsRequest_NextToken, &sListAccountsRequest_MaxResults}}
-var mListAccountsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountsResponse_Accounts, &sListAccountsResponse_NextToken}}
-var mListBotsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListBotsRequest_AccountId, &sListBotsRequest_MaxResults, &sListBotsRequest_NextToken}}
-var mListBotsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListBotsResponse_Bots, &sListBotsResponse_NextToken}}
-var mListPhoneNumberOrdersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPhoneNumberOrdersRequest_NextToken, &sListPhoneNumberOrdersRequest_MaxResults}}
-var mListPhoneNumberOrdersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPhoneNumberOrdersResponse_PhoneNumberOrders, &sListPhoneNumberOrdersResponse_NextToken}}
-var mListPhoneNumbersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPhoneNumbersRequest_Status, &sListPhoneNumbersRequest_ProductType, &sListPhoneNumbersRequest_FilterName, &sListPhoneNumbersRequest_FilterValue, &sListPhoneNumbersRequest_MaxResults, &sListPhoneNumbersRequest_NextToken}}
-var mListPhoneNumbersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPhoneNumbersResponse_PhoneNumbers, &sListPhoneNumbersResponse_NextToken}}
-var mListRoomMembershipsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRoomMembershipsRequest_AccountId, &sListRoomMembershipsRequest_RoomId, &sListRoomMembershipsRequest_MaxResults, &sListRoomMembershipsRequest_NextToken}}
-var mListRoomMembershipsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRoomMembershipsResponse_RoomMemberships, &sListRoomMembershipsResponse_NextToken}}
-var mListRoomsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRoomsRequest_AccountId, &sListRoomsRequest_MemberId, &sListRoomsRequest_MaxResults, &sListRoomsRequest_NextToken}}
-var mListRoomsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRoomsResponse_Rooms, &sListRoomsResponse_NextToken}}
-var mListSupportedPhoneNumberCountriesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSupportedPhoneNumberCountriesRequest_ProductType}}
-var mListSupportedPhoneNumberCountriesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSupportedPhoneNumberCountriesResponse_PhoneNumberCountries}}
-var mListUsersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListUsersRequest_AccountId, &sListUsersRequest_UserEmail, &sListUsersRequest_UserType, &sListUsersRequest_MaxResults, &sListUsersRequest_NextToken}}
-var mListUsersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListUsersResponse_Users, &sListUsersResponse_NextToken}}
-var mLogoutUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sLogoutUserRequest_AccountId, &sLogoutUserRequest_UserId}}
-var mPutEventsConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutEventsConfigurationRequest_AccountId, &sPutEventsConfigurationRequest_BotId, &sPutEventsConfigurationRequest_OutboundEventsHTTPSEndpoint, &sPutEventsConfigurationRequest_LambdaFunctionArn}}
-var mPutEventsConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutEventsConfigurationResponse_EventsConfiguration}}
-var mPutRetentionSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRetentionSettingsRequest_AccountId, &sPutRetentionSettingsRequest_RetentionSettings}}
-var mPutRetentionSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRetentionSettingsResponse_RetentionSettings, &sPutRetentionSettingsResponse_InitiateDeletionTimestamp}}
-var mRedactConversationMessageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRedactConversationMessageRequest_AccountId, &sRedactConversationMessageRequest_ConversationId, &sRedactConversationMessageRequest_MessageId}}
-var mRedactRoomMessageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRedactRoomMessageRequest_AccountId, &sRedactRoomMessageRequest_RoomId, &sRedactRoomMessageRequest_MessageId}}
-var mRegenerateSecurityTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegenerateSecurityTokenRequest_AccountId, &sRegenerateSecurityTokenRequest_BotId}}
-var mRegenerateSecurityTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRegenerateSecurityTokenResponse_Bot}}
-var mResetPersonalPINRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResetPersonalPINRequest_AccountId, &sResetPersonalPINRequest_UserId}}
-var mResetPersonalPINResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sResetPersonalPINResponse_User}}
-var mRestorePhoneNumberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRestorePhoneNumberRequest_PhoneNumberId}}
-var mRestorePhoneNumberResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRestorePhoneNumberResponse_PhoneNumber}}
-var mSearchAvailablePhoneNumbersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchAvailablePhoneNumbersRequest_AreaCode, &sSearchAvailablePhoneNumbersRequest_City, &sSearchAvailablePhoneNumbersRequest_Country, &sSearchAvailablePhoneNumbersRequest_State, &sSearchAvailablePhoneNumbersRequest_TollFreePrefix, &sSearchAvailablePhoneNumbersRequest_PhoneNumberType, &sSearchAvailablePhoneNumbersRequest_MaxResults, &sSearchAvailablePhoneNumbersRequest_NextToken}}
-var mSearchAvailablePhoneNumbersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchAvailablePhoneNumbersResponse_E164PhoneNumbers, &sSearchAvailablePhoneNumbersResponse_NextToken}}
-var mUpdateAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccountRequest_AccountId, &sUpdateAccountRequest_Name, &sUpdateAccountRequest_DefaultLicense}}
-var mUpdateAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccountResponse_Account}}
-var mUpdateAccountSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccountSettingsRequest_AccountId, &sUpdateAccountSettingsRequest_AccountSettings}}
-var mUpdateBotRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBotRequest_AccountId, &sUpdateBotRequest_BotId, &sUpdateBotRequest_Disabled}}
-var mUpdateBotResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBotResponse_Bot}}
-var mUpdateGlobalSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGlobalSettingsRequest_BusinessCalling, &sUpdateGlobalSettingsRequest_VoiceConnector}}
-var mUpdatePhoneNumberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePhoneNumberRequest_PhoneNumberId, &sUpdatePhoneNumberRequest_ProductType, &sUpdatePhoneNumberRequest_CallingName}}
-var mUpdatePhoneNumberResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePhoneNumberResponse_PhoneNumber}}
-var mUpdatePhoneNumberSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePhoneNumberSettingsRequest_CallingName}}
-var mUpdateRoomRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRoomRequest_AccountId, &sUpdateRoomRequest_RoomId, &sUpdateRoomRequest_Name}}
-var mUpdateRoomMembershipRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRoomMembershipRequest_AccountId, &sUpdateRoomMembershipRequest_RoomId, &sUpdateRoomMembershipRequest_MemberId, &sUpdateRoomMembershipRequest_Role}}
-var mUpdateRoomMembershipResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRoomMembershipResponse_RoomMembership}}
-var mUpdateRoomResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRoomResponse_Room}}
-var mUpdateUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateUserRequest_AccountId, &sUpdateUserRequest_UserId, &sUpdateUserRequest_LicenseType, &sUpdateUserRequest_UserType, &sUpdateUserRequest_AlexaForBusinessMetadata}}
-var mUpdateUserResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateUserResponse_User}}
-var mUpdateUserSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateUserSettingsRequest_AccountId, &sUpdateUserSettingsRequest_UserId, &sUpdateUserSettingsRequest_UserSettings}}
+var mrhKV = l(&s9HDR, &sxSnA)
+var mQoNu = lh(&hQoNu, &sqxS9, &sf6nY, &swluN, &sQRL2, &stPru, &sQQsG, &sDgsX, &se7Vx, &sYcSZ)
+var m7V3s = l(&scZuf)
+var m56yS = l(&sabo6, &sTCbT)
+var myHvt = l(&sllgD, &s7yxU)
+var mkj9h = l(&snodA, &sxXSM, &sX7N2, &s8yUx)
+var mSN5W = l(&szhLS, &s9Dsz)
+var mfMKj = l(&sj1zz, &sAEtf)
+var m56JC = lh(&h56JC, &sdI4A, &ssAs8, &sIJ95, &sykMO, &scgBM, &sOHjS, &s95h7, &sXZ4b, &synhN)
+var mKmRm = l(&s9RNX)
+var m0Dq0 = l(&syqig)
+var mtJaq = l(&srVMb)
+var mndHr = l(&sp9DI, &sKe91, &sLDJx, &s89xa)
+var mrXRE = l(&sc5iI, &sNc7w)
+var mnPHh = l(&s31kH)
+var mQQMZ = l(&sQJ8B)
+var mwLAH = l(&sysU7, &sPBNg, &sHcQZ)
+var mqfQd = lh(&hqfQd, &smEX4, &sLPuM, &sC1GH, &sRC3z, &stBIt, &sgsN3, &skQwl, &swWiL, &szvx5, &sq8Ab, &sfbtG, &ssHkg, &sYrOI, &s5QDY, &s9Mqg)
+var mPj8u = l(&sr9lS, &snYzA, &sSh5w)
+var mjwP3 = l(&sGhqy, &soMT2)
+var mSb4s = l(&syGE2, &scbbc, &sa6I5, &saYym)
+var mOqHA = l(&sODhk)
+var mxYiU = l(&sVdiW, &sbFd2, &sg9Be)
+var mUPPP = l(&sKvhq, &sRjMg, &srDxi, &spVli)
+var mvMdF = l(&silep)
+var mXYLH = l(&ssAt7, &sFdaU, &swkgY, &sM7OL, &s3tAZ)
+var mEJpi = l(&spNHX, &s3q8g, &sIaZX)
+var mSYGj = l(&sWxOU)
+var mvEnq = l(&sWvTo, &sQLTa)
+var mIwah = l(&sGefi)
+var muztJ = l(&sUNwh, &sx5Pa, &sP7yA)
+var msEGq = l(&swjyp)
+var moXX2 = l(&sOIS2, &sXmQ2)
+var mS5uL = l(&sOa3U, &sincu)
+var mUdh3 = l(&sngTK)
+var m5oNU = l(&sFeuN, &sQ6df, &sAs74)
+var mW119 = lh(&hW119, &sCUSH, &suez6, &sFkl4, &sbyaI, &saOqz, &sjBEm, &sJwXc, &sezL0, &swXVV, &s70O5, &sLq6C, &sZDSQ, &skZRf)
+var mczKz = l(&sUGRD, &sdCez, &sTDcw)
+var mvJQ8 = l(&sRZyJ)
+var m1uK8 = l(&sGBRW, &sF6tt, &sOhyO, &swWxF, &sWEvh)
+var map52 = l(&s5tLM, &sJMAp, &seC9i, &sGeRa, &sp4UK, &sPJF7)
+var mkNMW = l(&sGkxN)
+var mW4nO = l(&sKk5Z, &siaUL)
+var m4oqo = l(&sLw0p, &syaAH, &sSqLi)
+var mzaEw = l(&sHgMm)
+var mM3BN = l(&sQhkg)
+var mg92S = l(&s3P1G, &sAP12, &sACkf, &sh3iZ, &s0eIi, &s4y02)
+var mEoTm = l(&spdn3)
+var mAR5W = l(&sH55o, &sa2uT, &sp5PS, &sH92M)
+var mfHm8 = l(&sJS4r, &sdoMW, &svfn8)
+var mhq20 = l(&sSnWj, &sMuJA, &skFPp, &svzD2, &sf95i, &sr8kh, &saTZT, &seVO9)
+var mjmIy = l(&sIfMd, &srgiR)
+var mmPdU = l(&s0cea)
+var mbhVw = l(&sMFe9, &s9VuF, &sVwQS)
+var mrvnm = l(&srcDH, &sEM4s)
+var mVq4p = l(&sXwEt, &sbZJy)
+var mjSCQ = l(&sLGRg, &sJ9yJ, &sX7Bn, &sqp5P, &sfn9z, &sSFXZ)
+var mznSz = l(&s6XRh)
+var mPb8k = l(&sLbHU, &sJAOr, &sSXzu, &sXxQK, &sbjUr)
+var mITGG = l(&snWQO)
+var mzZkM = l(&sdmOy, &sWY56)
+var mdAiI = l(&se2tV)
+var mIBXE = l(&sipMz, &sakln)
+var mywKk = l(&siIOT, &sdz7I)
+var mYXYy = l(&sS68T)
+var mxKAB = l(&s6PZs)
+var mSDZ9 = l(&sPcaB, &s7Ea0, &sVTH0)
+var ma63L = l(&saAx9, &sUpUB)
+var mQAZw = l(&s9xDa, &sTxLh)
+var miLZG = l(&sPPhs, &s5WXG)
+var m1mSe = l(&stxTc, &s4nRj, &sfTfK)
+var mAM7p = l(&s9YHU)
+var mOFXG = l(&sshkB, &seAET, &sYGx1, &sCmmA)
+var mQ81I = l(&sKyZ8)
+var mv4Z4 = lh(&hv4Z4, &syxQ3, &s3CrL, &sQDFs, &sz7y8, &sMzWI, &scZJr, &sopiB, &s3x2A, &s56in, &s4Q72, &s68SS, &sCQnj, &sZApA)
+var myCvC = l(&sbIw9)
+var mc7EP = l(&sR5mJ, &sdtsP, &sGRyf)
+var mV8FC = l(&sFRVE)
+var mVJUs = l(&s71fc)
+var mPeUI = l(&sqH6q)
+var makzH = l(&sdZFx)
+var mZB06 = l(&sjT3L, &scDyk)
+var mg37I = l(&sxRU7)
+var mwwmt = l(&sTTvz, &s6BIP, &sPU5b)
+var mW5Ie = l(&sVbV0, &sQQCi)
+var mDgWJ = l(&sVb3v, &smPGC, &sST8D)
+var mPrz6 = l(&s7kJN)
+var mhjIp = l(&sDOnu)
+var mDk5u = l(&sUZRK)
+var mLLo5 = l(&sADYg, &so1fp)
+var mjK1R = l(&sT0Tw)
+var mOvCg = l(&sdjRm, &swRvy)
+var m3u3j = l(&s5rV1)
+var muIVk = l(&siu19)
+var mPiA2 = l(&s4YPv)
+var m4epV = l(&sYF5o, &sf90r)
+var mwfei = l(&sXhvS)
+var m03u4 = l(&szQro)
+var me4Fw = l(&s6jsI)
+var moW1Z = l(&subMy, &sBHK6, &sE3tt)
+var m1IYW = l(&s9eQg)
+var mCFtz = l(&s9Okv, &sxkyA, &sv6F8, &sOWYu)
+var m9Cep = l(&shIo6)
+var mKwVL = l(&snjpX, &sAVRy)
+var mreDr = l(&syu9p)
+var ml56D = l(&sHC4j, &sOm8I, &shIpQ)
+var mOy26 = l(&sNWJo, &sp4Fx, &svvud, &sOlsh)
+var m2q5B = l(&sBOAJ)
+var mr0HG = l(&sWI9I)
+var m76RU = l(&stPMy, &sJ5rR, &saOOJ, &sKC35)
+var mxypG = l(&shHFH)
+var mhEIp = l(&sZWp8)
+var mfLf0 = l(&syZuJ, &sw0Sh)
+var mmpYK = l(&sVX93)
+var mq6Pc = l(&smSOE, &svlgB)
+var mzLQy = l(&smewl, &sRazQ, &srV68)
+var mv0Bu = l(&s9W8p, &sCfz8)
+var m4EvA = l(&si8EH, &sQtPE)
+var mLZBP = l(&sVrsA)
+var mSCAG = l(&sW6sr)
+var mYi5d = l(&so0cP)
+var mSNyc = l(&spUVu)
+var mB7om = l(&s90aB, &sApWm)
+var mXxIj = l(&s5wPF)
+var mLYZ4 = l(&smNQm, &sBKNI)
+var mgx51 = l(&sez5s)
+var mani0 = l(&sO2J3, &sokbD)
+var m3GV1 = l(&sTSvp)
+var m3nGu = l(&sga8D)
+var m8HTB = l(&s656Z)
+var mNx5B = l(&shcnG)
+var mqTWM = l(&sBt5N, &sBq6S)
+var mWQvj = l(&sRScL)
+var m8vbz = l(&sQLRx, &s5FZq)
+var mzDCa = l(&s7Utp, &sRIuT)
+var mfYff = l(&s3bZ5)
+var mLYdM = l(&s2Q7i, &s5zII)
+var mwjOh = l(&sAigG)
+var mwqLq = l(&sdc3i, &sYehM)
+var mLOM7 = l(&syCpv)
+var mB8QY = l(&sm7Pe, &sgOCu, &s6CSC)
+var mw55S = l(&sW9Wk)
+var m1yIz = l(&sjP70, &s94HA, &sIWAt, &spXU0)
+var miXS7 = l(&sDuNQ, &sgPjV)
+var mdIN2 = l(&sI7xH, &s0VV4, &sYWoC)
+var mGXaI = l(&sFfDF, &sNiFH)
+var m9Kpi = l(&sVFYM, &sGDRV)
+var mz9PR = l(&sPm9P, &sqXmv)
+var mSemQ = l(&sf0TV, &shStH, &seV0e, &s7LoP, &s6sOG, &sRPo3)
+var mxlmv = l(&se097, &sdWhR)
+var mwOkX = l(&sS4BP, &sVild, &sLZEU, &sgJfz)
+var mNYca = l(&s4kaw, &svIfE)
+var mOcah = l(&s34hD, &sqipE, &s1UCf, &sGePT)
+var mzdYq = l(&sWd5c, &syiTR)
+var mVxU9 = l(&suTjB)
+var mkSSY = l(&sc8SN)
+var mSB9s = l(&sLhxk, &sj2bo, &sjPEP, &sCXLK, &sajtk)
+var m8GFG = l(&sXsaM, &sf8JU)
+var m7UIo = l(&sdK6K, &sdVkX)
+var mCikx = l(&smqE6, &sMWTV, &sfDYp, &suSe7)
+var mgxyp = l(&sIuji)
+var mhACV = l(&sw5Si, &sK3Ci)
+var mu8bq = l(&s71vv, &s9CNn)
+var m1oiC = l(&sFdhj, &sXpeX, &s7Ozl)
+var mqCA9 = l(&sp8Mp, &sLKJ4, &soMxw)
+var mOhbs = l(&sJxeF, &s6RBc)
+var mrnSx = l(&smiYL)
+var mN2PI = l(&seUiq, &sbSBj)
+var mmKg9 = l(&snUsX)
+var m69Ip = l(&sOvkp)
+var mkQYz = l(&sfXfO)
+var m1tN9 = l(&sj14i, &snRxq, &s3XY3, &sL9t0, &sI8N5, &sBsQM, &sTtPE, &sU2ve)
+var mJJyI = l(&sl62B, &sY27O)
+var miG46 = l(&sXdIi, &spqTD, &sOGYF)
+var mcwoF = l(&s7LdW)
+var mLzh3 = l(&svTEB, &s2Trj)
+var mX4aS = l(&suML1, &sZ5I8, &smn23)
+var mS6qH = l(&saMrQ)
+var mdbyT = l(&sucJ9, &s4jAK)
+var mGUDL = l(&s7kl5, &sdaaO, &ssU2i)
+var mq6fG = l(&s8I4Z)
+var mHPMV = l(&s5HiE)
+var mLjd1 = l(&spmkI, &sIbP3, &sc8ag)
+var m6p1k = l(&srsOo, &s5yr7, &sQcYS, &s1gCo)
+var mqHzJ = l(&sorbl)
+var myi08 = l(&sLMd7)
+var m5WOX = l(&sU1xq, &s2qfY, &sDgyM, &sdvEp, &ssmdM)
+var mfKX3 = l(&sog4N)
+var m9Zfl = l(&saYjp, &s6wF4, &saURQ)
 
-var hAccount = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hQoNu = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	5, 0, 0, 0, 3, 0, 0, 0, 1, 4, 2, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 8, 0, 0,
 	7, 6, 0, 0, 0, 0, 0, 0,
 }}
-var hBot = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h56JC = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	6, 0, 3, 0, 0, 5, 0, 1, 0, 0, 0, 7, 0, 9, 0, 4, 0, 0, 0, 0, 0, 0, 0, 2,
 	0, 0, 0, 0, 0, 0, 8, 0,
 }}
-var hErrorCode = smithy.MemberHash{Seed: 35, Slots: []uint16{
+var hqfQd = smithy.MemberHash{Seed: 35, Slots: []uint16{
 	6, 0, 7, 0, 0, 0, 5, 0, 0, 0, 1, 0, 0, 0, 14, 15, 3, 13, 8, 0, 9, 10, 0, 12,
 	0, 0, 11, 2, 0, 0, 4, 0,
 }}
-var hPhoneNumber = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hW119 = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 11, 0, 0, 0, 6, 0, 0, 8, 0, 0, 13, 9, 5, 0,
 	3, 7, 10, 0, 12, 4, 2, 0,
 }}
-var hUser = smithy.MemberHash{Seed: 17, Slots: []uint16{
+var hv4Z4 = smithy.MemberHash{Seed: 17, Slots: []uint16{
 	1, 0, 6, 0, 0, 5, 10, 0, 0, 0, 0, 0, 0, 0, 2, 0, 3, 12, 0, 4, 0, 0, 7, 9,
 	0, 13, 11, 0, 0, 8, 0, 0,
 }}
 
-var sAssociatePhoneNumberWithUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatePhoneNumberWithUser, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssociatePhoneNumberWithUser})
-var sAssociateSigninDelegateGroupsWithAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateSigninDelegateGroupsWithAccount, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eAssociateSigninDelegateGroupsWithAccount})
-var sBatchCreateRoomMembership = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateRoomMembership, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eBatchCreateRoomMembership})
-var sBatchDeletePhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeletePhoneNumber, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eBatchDeletePhoneNumber})
-var sBatchSuspendUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchSuspendUser, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eBatchSuspendUser})
-var sBatchUnsuspendUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUnsuspendUser, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eBatchUnsuspendUser})
-var sBatchUpdatePhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdatePhoneNumber, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eBatchUpdatePhoneNumber})
-var sBatchUpdateUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateUser, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eBatchUpdateUser})
-var sCreateAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccount, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eCreateAccount})
-var sCreateBot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBot, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eCreateBot})
-var sCreateMeetingDialOut = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMeetingDialOut, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eCreateMeetingDialOut})
-var sCreatePhoneNumberOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePhoneNumberOrder, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eCreatePhoneNumberOrder})
-var sCreateRoom = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRoom, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eCreateRoom})
-var sCreateRoomMembership = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRoomMembership, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eCreateRoomMembership})
-var sCreateUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateUser, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eCreateUser})
-var sDeleteAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccount, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAccount})
-var sDeleteEventsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventsConfiguration, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEventsConfiguration})
-var sDeletePhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePhoneNumber, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eDeletePhoneNumber})
-var sDeleteRoom = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRoom, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRoom})
-var sDeleteRoomMembership = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRoomMembership, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRoomMembership})
-var sDisassociatePhoneNumberFromUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociatePhoneNumberFromUser, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eDisassociatePhoneNumberFromUser})
-var sDisassociateSigninDelegateGroupsFromAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateSigninDelegateGroupsFromAccount, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateSigninDelegateGroupsFromAccount})
-var sGetAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccount, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eGetAccount})
-var sGetAccountSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountSettings, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eGetAccountSettings})
-var sGetBot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBot, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eGetBot})
-var sGetEventsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventsConfiguration, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eGetEventsConfiguration})
-var sGetGlobalSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGlobalSettings, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eGetGlobalSettings})
-var sGetPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumber, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eGetPhoneNumber})
-var sGetPhoneNumberOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumberOrder, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eGetPhoneNumberOrder})
-var sGetPhoneNumberSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumberSettings, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eGetPhoneNumberSettings})
-var sGetRetentionSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRetentionSettings, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eGetRetentionSettings})
-var sGetRoom = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRoom, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eGetRoom})
-var sGetUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUser, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eGetUser})
-var sGetUserSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUserSettings, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eGetUserSettings})
-var sInviteUsers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInviteUsers, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eInviteUsers})
-var sListAccounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccounts, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eListAccounts})
-var sListBots = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBots, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eListBots})
-var sListPhoneNumberOrders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPhoneNumberOrders, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eListPhoneNumberOrders})
-var sListPhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPhoneNumbers, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eListPhoneNumbers})
-var sListRoomMemberships = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoomMemberships, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eListRoomMemberships})
-var sListRooms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRooms, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eListRooms})
-var sListSupportedPhoneNumberCountries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSupportedPhoneNumberCountries, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eListSupportedPhoneNumberCountries})
-var sListUsers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUsers, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eListUsers})
-var sLogoutUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogoutUser, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eLogoutUser})
-var sPutEventsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEventsConfiguration, Traits: &t44, Type: smithy.ShapeTypeOperation, Ext: &ePutEventsConfiguration})
-var sPutRetentionSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRetentionSettings, Traits: &t45, Type: smithy.ShapeTypeOperation, Ext: &ePutRetentionSettings})
-var sRedactConversationMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedactConversationMessage, Traits: &t46, Type: smithy.ShapeTypeOperation, Ext: &eRedactConversationMessage})
-var sRedactRoomMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedactRoomMessage, Traits: &t47, Type: smithy.ShapeTypeOperation, Ext: &eRedactRoomMessage})
-var sRegenerateSecurityToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegenerateSecurityToken, Traits: &t48, Type: smithy.ShapeTypeOperation, Ext: &eRegenerateSecurityToken})
-var sResetPersonalPIN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetPersonalPIN, Traits: &t49, Type: smithy.ShapeTypeOperation, Ext: &eResetPersonalPIN})
-var sRestorePhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestorePhoneNumber, Traits: &t50, Type: smithy.ShapeTypeOperation, Ext: &eRestorePhoneNumber})
-var sSearchAvailablePhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchAvailablePhoneNumbers, Traits: &t51, Type: smithy.ShapeTypeOperation, Ext: &eSearchAvailablePhoneNumbers})
-var sUpdateAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccount, Traits: &t52, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAccount})
-var sUpdateAccountSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountSettings, Traits: &t53, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAccountSettings})
-var sUpdateBot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBot, Traits: &t54, Type: smithy.ShapeTypeOperation, Ext: &eUpdateBot})
-var sUpdateGlobalSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGlobalSettings, Traits: &t55, Type: smithy.ShapeTypeOperation, Ext: &eUpdateGlobalSettings})
-var sUpdatePhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePhoneNumber, Traits: &t56, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePhoneNumber})
-var sUpdatePhoneNumberSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePhoneNumberSettings, Traits: &t57, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePhoneNumberSettings})
-var sUpdateRoom = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoom, Traits: &t58, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRoom})
-var sUpdateRoomMembership = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoomMembership, Traits: &t59, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRoomMembership})
-var sUpdateUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUser, Traits: &t60, Type: smithy.ShapeTypeOperation, Ext: &eUpdateUser})
-var sUpdateUserSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUserSettings, Traits: &t61, Type: smithy.ShapeTypeOperation, Ext: &eUpdateUserSettings})
-var s_UCBuzzConsoleService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UCBuzzConsoleService, Type: smithy.ShapeTypeService, Ext: &e_UCBuzzConsoleService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t62, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedException_Code})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccount, Members: &mAccount, Type: smithy.ShapeTypeStructure, Ext: &eAccount})
-var sAccount_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsAccountId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAccount_AwsAccountId})
-var sAccount_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAccount_AccountId})
-var sAccount_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAccount_Name})
-var sAccount_AccountType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountType", ID: &iAccountType, Members: &mAccountType, Type: smithy.ShapeTypeEnum, Ext: &eAccount_AccountType})
-var sAccount_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &eAccount_CreatedTimestamp})
-var sAccount_DefaultLicense = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultLicense", ID: &iLicense, Members: &mLicense, Type: smithy.ShapeTypeEnum, Ext: &eAccount_DefaultLicense})
-var sAccount_SupportedLicenses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SupportedLicenses", ID: &i_LicenseList, Members: &m_LicenseList, Type: smithy.ShapeTypeList, Ext: &eAccount_SupportedLicenses})
-var sAccount_AccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountStatus", ID: &iAccountStatus, Members: &mAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eAccount_AccountStatus})
-var sAccount_SigninDelegateGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SigninDelegateGroups", ID: &i_SigninDelegateGroupList, Members: &m_SigninDelegateGroupList, Type: smithy.ShapeTypeList, Ext: &eAccount_SigninDelegateGroups})
-var s_AccountList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountList, Members: &m_AccountList, Type: smithy.ShapeTypeList, Ext: &e_AccountList})
-var s_AccountList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccount, Members: &mAccount, Type: smithy.ShapeTypeStructure, Ext: &e_AccountList_member})
-var s_AccountName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountName, Type: smithy.ShapeTypeString, Ext: &e_AccountName})
-var sAccountSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountSettings, Members: &mAccountSettings, Type: smithy.ShapeTypeStructure, Ext: &eAccountSettings})
-var sAccountSettings_DisableRemoteControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisableRemoteControl", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eAccountSettings_DisableRemoteControl})
-var sAccountSettings_EnableDialOut = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableDialOut", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eAccountSettings_EnableDialOut})
-var sAccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountStatus, Members: &mAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eAccountStatus})
-var sAccountStatus_Suspended = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Suspended", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountStatus_Suspended})
-var sAccountStatus_Active = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Active", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountStatus_Active})
-var sAccountType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountType, Members: &mAccountType, Type: smithy.ShapeTypeEnum, Ext: &eAccountType})
-var sAccountType_Team = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Team", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountType_Team})
-var sAccountType_EnterpriseDirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnterpriseDirectory", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountType_EnterpriseDirectory})
-var sAccountType_EnterpriseLWA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnterpriseLWA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountType_EnterpriseLWA})
-var sAccountType_EnterpriseOIDC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnterpriseOIDC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountType_EnterpriseOIDC})
-var sAlexaForBusinessMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlexaForBusinessMetadata, Members: &mAlexaForBusinessMetadata, Type: smithy.ShapeTypeStructure, Ext: &eAlexaForBusinessMetadata})
-var sAlexaForBusinessMetadata_IsAlexaForBusinessEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsAlexaForBusinessEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eAlexaForBusinessMetadata_IsAlexaForBusinessEnabled})
-var sAlexaForBusinessMetadata_AlexaForBusinessRoomArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlexaForBusinessRoomArn", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eAlexaForBusinessMetadata_AlexaForBusinessRoomArn})
-var s_Alpha2CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Alpha2CountryCode, Type: smithy.ShapeTypeString, Ext: &e_Alpha2CountryCode})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t65, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eBadRequestException_Code})
-var sBadRequestException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_Message})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var sBot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBot, Members: &mBot, Type: smithy.ShapeTypeStructure, Ext: &eBot})
-var sBot_BotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BotId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBot_BotId})
-var sBot_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBot_UserId})
-var sBot_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayName", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eBot_DisplayName})
-var sBot_BotType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BotType", ID: &iBotType, Members: &mBotType, Type: smithy.ShapeTypeEnum, Ext: &eBot_BotType})
-var sBot_Disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disabled", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eBot_Disabled})
-var sBot_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &eBot_CreatedTimestamp})
-var sBot_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &eBot_UpdatedTimestamp})
-var sBot_BotEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BotEmail", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eBot_BotEmail})
-var sBot_SecurityToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityToken", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eBot_SecurityToken})
-var s_BotList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BotList, Members: &m_BotList, Type: smithy.ShapeTypeList, Ext: &e_BotList})
-var s_BotList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBot, Members: &mBot, Type: smithy.ShapeTypeStructure, Ext: &e_BotList_member})
-var sBotType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBotType, Members: &mBotType, Type: smithy.ShapeTypeEnum, Ext: &eBotType})
-var sBotType_ChatBot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatBot", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotType_ChatBot})
-var sBusinessCallingSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBusinessCallingSettings, Members: &mBusinessCallingSettings, Type: smithy.ShapeTypeStructure, Ext: &eBusinessCallingSettings})
-var sBusinessCallingSettings_CdrBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CdrBucket", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBusinessCallingSettings_CdrBucket})
-var s_CallingName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CallingName, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &e_CallingName})
-var sCallingNameStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallingNameStatus, Members: &mCallingNameStatus, Type: smithy.ShapeTypeEnum, Ext: &eCallingNameStatus})
-var sCallingNameStatus_Unassigned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unassigned", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallingNameStatus_Unassigned})
-var sCallingNameStatus_UpdateInProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateInProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallingNameStatus_UpdateInProgress})
-var sCallingNameStatus_UpdateSucceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateSucceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallingNameStatus_UpdateSucceeded})
-var sCallingNameStatus_UpdateFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallingNameStatus_UpdateFailed})
-var s_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientRequestToken, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &e_ClientRequestToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t67, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eConflictException_Code})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sConversationRetentionSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConversationRetentionSettings, Members: &mConversationRetentionSettings, Type: smithy.ShapeTypeStructure, Ext: &eConversationRetentionSettings})
-var sConversationRetentionSettings_RetentionDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionDays", ID: &i_RetentionDays, Type: smithy.ShapeTypeInteger, Ext: &eConversationRetentionSettings_RetentionDays})
-var s_E164PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_E164PhoneNumber, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &e_E164PhoneNumber})
-var s_E164PhoneNumberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_E164PhoneNumberList, Members: &m_E164PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &e_E164PhoneNumberList})
-var s_E164PhoneNumberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_E164PhoneNumber, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &e_E164PhoneNumberList_member})
-var s_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailAddress, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &e_EmailAddress})
-var sEmailStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmailStatus, Members: &mEmailStatus, Type: smithy.ShapeTypeEnum, Ext: &eEmailStatus})
-var sEmailStatus_NotSent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotSent", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEmailStatus_NotSent})
-var sEmailStatus_Sent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sent", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEmailStatus_Sent})
-var sEmailStatus_Failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEmailStatus_Failed})
-var sErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eErrorCode})
-var sErrorCode_BadRequest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BadRequest", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_BadRequest})
-var sErrorCode_Conflict = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Conflict", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_Conflict})
-var sErrorCode_Forbidden = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Forbidden", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_Forbidden})
-var sErrorCode_NotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotFound", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_NotFound})
-var sErrorCode_PreconditionFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreconditionFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_PreconditionFailed})
-var sErrorCode_ResourceLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceLimitExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_ResourceLimitExceeded})
-var sErrorCode_ServiceFailure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceFailure", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_ServiceFailure})
-var sErrorCode_AccessDenied = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessDenied", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_AccessDenied})
-var sErrorCode_ServiceUnavailable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceUnavailable", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_ServiceUnavailable})
-var sErrorCode_Throttled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Throttled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_Throttled})
-var sErrorCode_Throttling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Throttling", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_Throttling})
-var sErrorCode_Unauthorized = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unauthorized", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_Unauthorized})
-var sErrorCode_Unprocessable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unprocessable", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_Unprocessable})
-var sErrorCode_VoiceConnectorGroupAssociationsExist = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorGroupAssociationsExist", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_VoiceConnectorGroupAssociationsExist})
-var sErrorCode_PhoneNumberAssociationsExist = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberAssociationsExist", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_PhoneNumberAssociationsExist})
-var sEventsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventsConfiguration, Members: &mEventsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEventsConfiguration})
-var sEventsConfiguration_BotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BotId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEventsConfiguration_BotId})
-var sEventsConfiguration_OutboundEventsHTTPSEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutboundEventsHTTPSEndpoint", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eEventsConfiguration_OutboundEventsHTTPSEndpoint})
-var sEventsConfiguration_LambdaFunctionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaFunctionArn", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eEventsConfiguration_LambdaFunctionArn})
-var sForbiddenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForbiddenException, Members: &mForbiddenException, Traits: &t62, Type: smithy.ShapeTypeStructure, Ext: &eForbiddenException})
-var sForbiddenException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eForbiddenException_Code})
-var sForbiddenException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eForbiddenException_Message})
-var s_GuidString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuidString, Type: smithy.ShapeTypeString, Ext: &e_GuidString})
-var sInvite = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvite, Members: &mInvite, Type: smithy.ShapeTypeStructure, Ext: &eInvite})
-var sInvite_InviteId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InviteId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvite_InviteId})
-var sInvite_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInviteStatus, Members: &mInviteStatus, Type: smithy.ShapeTypeEnum, Ext: &eInvite_Status})
-var sInvite_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailAddress", ID: &i_EmailAddress, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eInvite_EmailAddress})
-var sInvite_EmailStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailStatus", ID: &iEmailStatus, Members: &mEmailStatus, Type: smithy.ShapeTypeEnum, Ext: &eInvite_EmailStatus})
-var s_InviteList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InviteList, Members: &m_InviteList, Type: smithy.ShapeTypeList, Ext: &e_InviteList})
-var s_InviteList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInvite, Members: &mInvite, Type: smithy.ShapeTypeStructure, Ext: &e_InviteList_member})
-var sInviteStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInviteStatus, Members: &mInviteStatus, Type: smithy.ShapeTypeEnum, Ext: &eInviteStatus})
-var sInviteStatus_Pending = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pending", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInviteStatus_Pending})
-var sInviteStatus_Accepted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accepted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInviteStatus_Accepted})
-var sInviteStatus_Failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInviteStatus_Failed})
-var s_Iso8601Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Iso8601Timestamp, Traits: &t68, Type: smithy.ShapeTypeTimestamp, Ext: &e_Iso8601Timestamp})
-var s_JoinTokenString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JoinTokenString, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &e_JoinTokenString})
-var sLicense = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLicense, Members: &mLicense, Type: smithy.ShapeTypeEnum, Ext: &eLicense})
-var sLicense_Basic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Basic", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLicense_Basic})
-var sLicense_Plus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Plus", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLicense_Plus})
-var sLicense_Pro = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pro", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLicense_Pro})
-var sLicense_ProTrial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProTrial", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLicense_ProTrial})
-var s_LicenseList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LicenseList, Members: &m_LicenseList, Type: smithy.ShapeTypeList, Ext: &e_LicenseList})
-var s_LicenseList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLicense, Members: &mLicense, Type: smithy.ShapeTypeEnum, Ext: &e_LicenseList_member})
-var sMember = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMember, Members: &mMember, Type: smithy.ShapeTypeStructure, Ext: &eMember})
-var sMember_MemberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eMember_MemberId})
-var sMember_MemberType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberType", ID: &iMemberType, Members: &mMemberType, Type: smithy.ShapeTypeEnum, Ext: &eMember_MemberType})
-var sMember_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eMember_Email})
-var sMember_FullName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FullName", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eMember_FullName})
-var sMember_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eMember_AccountId})
-var sMemberError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemberError, Members: &mMemberError, Type: smithy.ShapeTypeStructure, Ext: &eMemberError})
-var sMemberError_MemberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eMemberError_MemberId})
-var sMemberError_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eMemberError_ErrorCode})
-var sMemberError_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eMemberError_ErrorMessage})
-var s_MemberErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemberErrorList, Members: &m_MemberErrorList, Type: smithy.ShapeTypeList, Ext: &e_MemberErrorList})
-var s_MemberErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMemberError, Members: &mMemberError, Type: smithy.ShapeTypeStructure, Ext: &e_MemberErrorList_member})
-var sMembershipItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMembershipItem, Members: &mMembershipItem, Type: smithy.ShapeTypeStructure, Ext: &eMembershipItem})
-var sMembershipItem_MemberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eMembershipItem_MemberId})
-var sMembershipItem_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &iRoomMembershipRole, Members: &mRoomMembershipRole, Type: smithy.ShapeTypeEnum, Ext: &eMembershipItem_Role})
-var s_MembershipItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MembershipItemList, Members: &m_MembershipItemList, Type: smithy.ShapeTypeList, Ext: &e_MembershipItemList})
-var s_MembershipItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMembershipItem, Members: &mMembershipItem, Type: smithy.ShapeTypeStructure, Ext: &e_MembershipItemList_member})
-var sMemberType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemberType, Members: &mMemberType, Type: smithy.ShapeTypeEnum, Ext: &eMemberType})
-var sMemberType_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemberType_User})
-var sMemberType_Bot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bot", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemberType_Bot})
-var sMemberType_Webhook = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Webhook", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemberType_Webhook})
-var s_NonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyString})
-var s_NonEmptyStringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyStringList, Members: &m_NonEmptyStringList, Type: smithy.ShapeTypeList, Ext: &e_NonEmptyStringList})
-var s_NonEmptyStringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyStringList_member})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t69, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eNotFoundException_Code})
-var sNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_Message})
-var s_NullableBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_NullableBoolean})
-var sOrderedPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrderedPhoneNumber, Members: &mOrderedPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &eOrderedPhoneNumber})
-var sOrderedPhoneNumber_E164PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "E164PhoneNumber", ID: &i_E164PhoneNumber, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eOrderedPhoneNumber_E164PhoneNumber})
-var sOrderedPhoneNumber_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOrderedPhoneNumberStatus, Members: &mOrderedPhoneNumberStatus, Type: smithy.ShapeTypeEnum, Ext: &eOrderedPhoneNumber_Status})
-var s_OrderedPhoneNumberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrderedPhoneNumberList, Members: &m_OrderedPhoneNumberList, Type: smithy.ShapeTypeList, Ext: &e_OrderedPhoneNumberList})
-var s_OrderedPhoneNumberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrderedPhoneNumber, Members: &mOrderedPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &e_OrderedPhoneNumberList_member})
-var sOrderedPhoneNumberStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrderedPhoneNumberStatus, Members: &mOrderedPhoneNumberStatus, Type: smithy.ShapeTypeEnum, Ext: &eOrderedPhoneNumberStatus})
-var sOrderedPhoneNumberStatus_Processing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Processing", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrderedPhoneNumberStatus_Processing})
-var sOrderedPhoneNumberStatus_Acquired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Acquired", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrderedPhoneNumberStatus_Acquired})
-var sOrderedPhoneNumberStatus_Failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrderedPhoneNumberStatus_Failed})
-var sPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumber, Members: &mPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumber})
-var sPhoneNumber_PhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePhoneNumber_PhoneNumberId})
-var sPhoneNumber_E164PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "E164PhoneNumber", ID: &i_E164PhoneNumber, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &ePhoneNumber_E164PhoneNumber})
-var sPhoneNumber_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_Alpha2CountryCode, Type: smithy.ShapeTypeString, Ext: &ePhoneNumber_Country})
-var sPhoneNumber_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iPhoneNumberType, Members: &mPhoneNumberType, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumber_Type})
-var sPhoneNumber_ProductType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductType", ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumber_ProductType})
-var sPhoneNumber_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iPhoneNumberStatus, Members: &mPhoneNumberStatus, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumber_Status})
-var sPhoneNumber_Capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Capabilities", ID: &iPhoneNumberCapabilities, Members: &mPhoneNumberCapabilities, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumber_Capabilities})
-var sPhoneNumber_Associations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Associations", ID: &i_PhoneNumberAssociationList, Members: &m_PhoneNumberAssociationList, Type: smithy.ShapeTypeList, Ext: &ePhoneNumber_Associations})
-var sPhoneNumber_CallingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingName", ID: &i_CallingName, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &ePhoneNumber_CallingName})
-var sPhoneNumber_CallingNameStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingNameStatus", ID: &iCallingNameStatus, Members: &mCallingNameStatus, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumber_CallingNameStatus})
-var sPhoneNumber_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &ePhoneNumber_CreatedTimestamp})
-var sPhoneNumber_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &ePhoneNumber_UpdatedTimestamp})
-var sPhoneNumber_DeletionTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletionTimestamp", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &ePhoneNumber_DeletionTimestamp})
-var sPhoneNumberAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberAssociation, Members: &mPhoneNumberAssociation, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberAssociation})
-var sPhoneNumberAssociation_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePhoneNumberAssociation_Value})
-var sPhoneNumberAssociation_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iPhoneNumberAssociationName, Members: &mPhoneNumberAssociationName, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberAssociation_Name})
-var sPhoneNumberAssociation_AssociatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &ePhoneNumberAssociation_AssociatedTimestamp})
-var s_PhoneNumberAssociationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberAssociationList, Members: &m_PhoneNumberAssociationList, Type: smithy.ShapeTypeList, Ext: &e_PhoneNumberAssociationList})
-var s_PhoneNumberAssociationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPhoneNumberAssociation, Members: &mPhoneNumberAssociation, Type: smithy.ShapeTypeStructure, Ext: &e_PhoneNumberAssociationList_member})
-var sPhoneNumberAssociationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberAssociationName, Members: &mPhoneNumberAssociationName, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberAssociationName})
-var sPhoneNumberAssociationName_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberAssociationName_AccountId})
-var sPhoneNumberAssociationName_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberAssociationName_UserId})
-var sPhoneNumberAssociationName_VoiceConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorId", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberAssociationName_VoiceConnectorId})
-var sPhoneNumberAssociationName_VoiceConnectorGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnectorGroupId", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberAssociationName_VoiceConnectorGroupId})
-var sPhoneNumberAssociationName_SipRuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipRuleId", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberAssociationName_SipRuleId})
-var sPhoneNumberCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberCapabilities, Members: &mPhoneNumberCapabilities, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberCapabilities})
-var sPhoneNumberCapabilities_InboundCall = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InboundCall", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePhoneNumberCapabilities_InboundCall})
-var sPhoneNumberCapabilities_OutboundCall = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutboundCall", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePhoneNumberCapabilities_OutboundCall})
-var sPhoneNumberCapabilities_InboundSMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InboundSMS", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePhoneNumberCapabilities_InboundSMS})
-var sPhoneNumberCapabilities_OutboundSMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutboundSMS", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePhoneNumberCapabilities_OutboundSMS})
-var sPhoneNumberCapabilities_InboundMMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InboundMMS", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePhoneNumberCapabilities_InboundMMS})
-var sPhoneNumberCapabilities_OutboundMMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutboundMMS", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePhoneNumberCapabilities_OutboundMMS})
-var s_PhoneNumberCountriesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberCountriesList, Members: &m_PhoneNumberCountriesList, Type: smithy.ShapeTypeList, Ext: &e_PhoneNumberCountriesList})
-var s_PhoneNumberCountriesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPhoneNumberCountry, Members: &mPhoneNumberCountry, Type: smithy.ShapeTypeStructure, Ext: &e_PhoneNumberCountriesList_member})
-var sPhoneNumberCountry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberCountry, Members: &mPhoneNumberCountry, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberCountry})
-var sPhoneNumberCountry_CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CountryCode", ID: &i_Alpha2CountryCode, Type: smithy.ShapeTypeString, Ext: &ePhoneNumberCountry_CountryCode})
-var sPhoneNumberCountry_SupportedPhoneNumberTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SupportedPhoneNumberTypes", ID: &i_PhoneNumberTypeList, Members: &m_PhoneNumberTypeList, Type: smithy.ShapeTypeList, Ext: &ePhoneNumberCountry_SupportedPhoneNumberTypes})
-var sPhoneNumberError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberError, Members: &mPhoneNumberError, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberError})
-var sPhoneNumberError_PhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &ePhoneNumberError_PhoneNumberId})
-var sPhoneNumberError_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberError_ErrorCode})
-var sPhoneNumberError_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePhoneNumberError_ErrorMessage})
-var s_PhoneNumberErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberErrorList, Members: &m_PhoneNumberErrorList, Type: smithy.ShapeTypeList, Ext: &e_PhoneNumberErrorList})
-var s_PhoneNumberErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPhoneNumberError, Members: &mPhoneNumberError, Type: smithy.ShapeTypeStructure, Ext: &e_PhoneNumberErrorList_member})
-var s_PhoneNumberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberList, Members: &m_PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &e_PhoneNumberList})
-var s_PhoneNumberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPhoneNumber, Members: &mPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &e_PhoneNumberList_member})
-var s_PhoneNumberMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_PhoneNumberMaxResults})
-var sPhoneNumberOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberOrder, Members: &mPhoneNumberOrder, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrder})
-var sPhoneNumberOrder_PhoneNumberOrderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberOrderId", ID: &i_GuidString, Type: smithy.ShapeTypeString, Ext: &ePhoneNumberOrder_PhoneNumberOrderId})
-var sPhoneNumberOrder_ProductType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductType", ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberOrder_ProductType})
-var sPhoneNumberOrder_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iPhoneNumberOrderStatus, Members: &mPhoneNumberOrderStatus, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberOrder_Status})
-var sPhoneNumberOrder_OrderedPhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrderedPhoneNumbers", ID: &i_OrderedPhoneNumberList, Members: &m_OrderedPhoneNumberList, Type: smithy.ShapeTypeList, Ext: &ePhoneNumberOrder_OrderedPhoneNumbers})
-var sPhoneNumberOrder_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &ePhoneNumberOrder_CreatedTimestamp})
-var sPhoneNumberOrder_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &ePhoneNumberOrder_UpdatedTimestamp})
-var s_PhoneNumberOrderList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberOrderList, Members: &m_PhoneNumberOrderList, Type: smithy.ShapeTypeList, Ext: &e_PhoneNumberOrderList})
-var s_PhoneNumberOrderList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPhoneNumberOrder, Members: &mPhoneNumberOrder, Type: smithy.ShapeTypeStructure, Ext: &e_PhoneNumberOrderList_member})
-var sPhoneNumberOrderStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberOrderStatus, Members: &mPhoneNumberOrderStatus, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberOrderStatus})
-var sPhoneNumberOrderStatus_Processing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Processing", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderStatus_Processing})
-var sPhoneNumberOrderStatus_Successful = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Successful", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderStatus_Successful})
-var sPhoneNumberOrderStatus_Failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderStatus_Failed})
-var sPhoneNumberOrderStatus_Partial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Partial", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberOrderStatus_Partial})
-var sPhoneNumberProductType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberProductType})
-var sPhoneNumberProductType_BusinessCalling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BusinessCalling", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberProductType_BusinessCalling})
-var sPhoneNumberProductType_VoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnector", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberProductType_VoiceConnector})
-var sPhoneNumberProductType_SipMediaApplicationDialIn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SipMediaApplicationDialIn", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberProductType_SipMediaApplicationDialIn})
-var sPhoneNumberStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberStatus, Members: &mPhoneNumberStatus, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberStatus})
-var sPhoneNumberStatus_AcquireInProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcquireInProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_AcquireInProgress})
-var sPhoneNumberStatus_AcquireFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcquireFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_AcquireFailed})
-var sPhoneNumberStatus_Unassigned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unassigned", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_Unassigned})
-var sPhoneNumberStatus_Assigned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Assigned", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_Assigned})
-var sPhoneNumberStatus_ReleaseInProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseInProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_ReleaseInProgress})
-var sPhoneNumberStatus_DeleteInProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteInProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_DeleteInProgress})
-var sPhoneNumberStatus_ReleaseFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_ReleaseFailed})
-var sPhoneNumberStatus_DeleteFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberStatus_DeleteFailed})
-var sPhoneNumberType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhoneNumberType, Members: &mPhoneNumberType, Type: smithy.ShapeTypeEnum, Ext: &ePhoneNumberType})
-var sPhoneNumberType_Local = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Local", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberType_Local})
-var sPhoneNumberType_TollFree = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TollFree", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePhoneNumberType_TollFree})
-var s_PhoneNumberTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberTypeList, Members: &m_PhoneNumberTypeList, Type: smithy.ShapeTypeList, Ext: &e_PhoneNumberTypeList})
-var s_PhoneNumberTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPhoneNumberType, Members: &mPhoneNumberType, Type: smithy.ShapeTypeEnum, Ext: &e_PhoneNumberTypeList_member})
-var s_ProfileServiceMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileServiceMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ProfileServiceMaxResults})
-var sRegistrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegistrationStatus, Members: &mRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eRegistrationStatus})
-var sRegistrationStatus_Unregistered = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unregistered", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistrationStatus_Unregistered})
-var sRegistrationStatus_Registered = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Registered", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistrationStatus_Registered})
-var sRegistrationStatus_Suspended = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Suspended", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistrationStatus_Suspended})
-var sResourceLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceLimitExceededException, Members: &mResourceLimitExceededException, Traits: &t65, Type: smithy.ShapeTypeStructure, Ext: &eResourceLimitExceededException})
-var sResourceLimitExceededException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eResourceLimitExceededException_Code})
-var sResourceLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceLimitExceededException_Message})
-var s_ResultMax = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResultMax, Type: smithy.ShapeTypeInteger, Ext: &e_ResultMax})
-var s_RetentionDays = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetentionDays, Type: smithy.ShapeTypeInteger, Ext: &e_RetentionDays})
-var sRetentionSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetentionSettings, Members: &mRetentionSettings, Type: smithy.ShapeTypeStructure, Ext: &eRetentionSettings})
-var sRetentionSettings_RoomRetentionSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoomRetentionSettings", ID: &iRoomRetentionSettings, Members: &mRoomRetentionSettings, Type: smithy.ShapeTypeStructure, Ext: &eRetentionSettings_RoomRetentionSettings})
-var sRetentionSettings_ConversationRetentionSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConversationRetentionSettings", ID: &iConversationRetentionSettings, Members: &mConversationRetentionSettings, Type: smithy.ShapeTypeStructure, Ext: &eRetentionSettings_ConversationRetentionSettings})
-var sRoom = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoom, Members: &mRoom, Type: smithy.ShapeTypeStructure, Ext: &eRoom})
-var sRoom_RoomId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoomId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eRoom_RoomId})
-var sRoom_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eRoom_Name})
-var sRoom_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eRoom_AccountId})
-var sRoom_CreatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedBy", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eRoom_CreatedBy})
-var sRoom_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &eRoom_CreatedTimestamp})
-var sRoom_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &eRoom_UpdatedTimestamp})
-var s_RoomList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoomList, Members: &m_RoomList, Type: smithy.ShapeTypeList, Ext: &e_RoomList})
-var s_RoomList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRoom, Members: &mRoom, Type: smithy.ShapeTypeStructure, Ext: &e_RoomList_member})
-var sRoomMembership = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoomMembership, Members: &mRoomMembership, Type: smithy.ShapeTypeStructure, Ext: &eRoomMembership})
-var sRoomMembership_RoomId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoomId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eRoomMembership_RoomId})
-var sRoomMembership_Member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Member", ID: &iMember, Members: &mMember, Type: smithy.ShapeTypeStructure, Ext: &eRoomMembership_Member})
-var sRoomMembership_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &iRoomMembershipRole, Members: &mRoomMembershipRole, Type: smithy.ShapeTypeEnum, Ext: &eRoomMembership_Role})
-var sRoomMembership_InvitedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvitedBy", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eRoomMembership_InvitedBy})
-var sRoomMembership_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &eRoomMembership_UpdatedTimestamp})
-var s_RoomMembershipList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoomMembershipList, Members: &m_RoomMembershipList, Type: smithy.ShapeTypeList, Ext: &e_RoomMembershipList})
-var s_RoomMembershipList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRoomMembership, Members: &mRoomMembership, Type: smithy.ShapeTypeStructure, Ext: &e_RoomMembershipList_member})
-var sRoomMembershipRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoomMembershipRole, Members: &mRoomMembershipRole, Type: smithy.ShapeTypeEnum, Ext: &eRoomMembershipRole})
-var sRoomMembershipRole_Administrator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Administrator", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRoomMembershipRole_Administrator})
-var sRoomMembershipRole_Member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Member", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRoomMembershipRole_Member})
-var sRoomRetentionSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoomRetentionSettings, Members: &mRoomRetentionSettings, Type: smithy.ShapeTypeStructure, Ext: &eRoomRetentionSettings})
-var sRoomRetentionSettings_RetentionDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionDays", ID: &i_RetentionDays, Type: smithy.ShapeTypeInteger, Ext: &eRoomRetentionSettings_RetentionDays})
-var s_SensitiveString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveString, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &e_SensitiveString})
-var sServiceFailureException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceFailureException, Members: &mServiceFailureException, Traits: &t70, Type: smithy.ShapeTypeStructure, Ext: &eServiceFailureException})
-var sServiceFailureException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eServiceFailureException_Code})
-var sServiceFailureException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceFailureException_Message})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t71, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eServiceUnavailableException_Code})
-var sServiceUnavailableException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_Message})
-var sSigninDelegateGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigninDelegateGroup, Members: &mSigninDelegateGroup, Type: smithy.ShapeTypeStructure, Ext: &eSigninDelegateGroup})
-var sSigninDelegateGroup_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSigninDelegateGroup_GroupName})
-var s_SigninDelegateGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SigninDelegateGroupList, Members: &m_SigninDelegateGroupList, Type: smithy.ShapeTypeList, Ext: &e_SigninDelegateGroupList})
-var s_SigninDelegateGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSigninDelegateGroup, Members: &mSigninDelegateGroup, Type: smithy.ShapeTypeStructure, Ext: &e_SigninDelegateGroupList_member})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sTelephonySettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTelephonySettings, Members: &mTelephonySettings, Type: smithy.ShapeTypeStructure, Ext: &eTelephonySettings})
-var sTelephonySettings_InboundCalling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InboundCalling", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTelephonySettings_InboundCalling})
-var sTelephonySettings_OutboundCalling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutboundCalling", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTelephonySettings_OutboundCalling})
-var sTelephonySettings_SMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMS", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTelephonySettings_SMS})
-var sThrottledClientException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottledClientException, Members: &mThrottledClientException, Traits: &t72, Type: smithy.ShapeTypeStructure, Ext: &eThrottledClientException})
-var sThrottledClientException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eThrottledClientException_Code})
-var sThrottledClientException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eThrottledClientException_Message})
-var s_TollFreePrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TollFreePrefix, Type: smithy.ShapeTypeString, Ext: &e_TollFreePrefix})
-var sUnauthorizedClientException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnauthorizedClientException, Members: &mUnauthorizedClientException, Traits: &t73, Type: smithy.ShapeTypeStructure, Ext: &eUnauthorizedClientException})
-var sUnauthorizedClientException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eUnauthorizedClientException_Code})
-var sUnauthorizedClientException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUnauthorizedClientException_Message})
-var sUnprocessableEntityException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnprocessableEntityException, Members: &mUnprocessableEntityException, Traits: &t74, Type: smithy.ShapeTypeStructure, Ext: &eUnprocessableEntityException})
-var sUnprocessableEntityException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eUnprocessableEntityException_Code})
-var sUnprocessableEntityException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUnprocessableEntityException_Message})
-var sUpdatePhoneNumberRequestItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePhoneNumberRequestItem, Members: &mUpdatePhoneNumberRequestItem, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePhoneNumberRequestItem})
-var sUpdatePhoneNumberRequestItem_PhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUpdatePhoneNumberRequestItem_PhoneNumberId})
-var sUpdatePhoneNumberRequestItem_ProductType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductType", ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePhoneNumberRequestItem_ProductType})
-var sUpdatePhoneNumberRequestItem_CallingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingName", ID: &i_CallingName, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eUpdatePhoneNumberRequestItem_CallingName})
-var s_UpdatePhoneNumberRequestItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdatePhoneNumberRequestItemList, Members: &m_UpdatePhoneNumberRequestItemList, Type: smithy.ShapeTypeList, Ext: &e_UpdatePhoneNumberRequestItemList})
-var s_UpdatePhoneNumberRequestItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUpdatePhoneNumberRequestItem, Members: &mUpdatePhoneNumberRequestItem, Type: smithy.ShapeTypeStructure, Ext: &e_UpdatePhoneNumberRequestItemList_member})
-var sUpdateUserRequestItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUserRequestItem, Members: &mUpdateUserRequestItem, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserRequestItem})
-var sUpdateUserRequestItem_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequestItem_UserId})
-var sUpdateUserRequestItem_LicenseType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseType", ID: &iLicense, Members: &mLicense, Type: smithy.ShapeTypeEnum, Ext: &eUpdateUserRequestItem_LicenseType})
-var sUpdateUserRequestItem_UserType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserType", ID: &iUserType, Members: &mUserType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateUserRequestItem_UserType})
-var sUpdateUserRequestItem_AlexaForBusinessMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlexaForBusinessMetadata", ID: &iAlexaForBusinessMetadata, Members: &mAlexaForBusinessMetadata, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserRequestItem_AlexaForBusinessMetadata})
-var s_UpdateUserRequestItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateUserRequestItemList, Members: &m_UpdateUserRequestItemList, Type: smithy.ShapeTypeList, Ext: &e_UpdateUserRequestItemList})
-var s_UpdateUserRequestItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUpdateUserRequestItem, Members: &mUpdateUserRequestItem, Type: smithy.ShapeTypeStructure, Ext: &e_UpdateUserRequestItemList_member})
-var sUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eUser})
-var sUser_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUser_UserId})
-var sUser_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUser_AccountId})
-var sUser_PrimaryEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryEmail", ID: &i_EmailAddress, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eUser_PrimaryEmail})
-var sUser_PrimaryProvisionedNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryProvisionedNumber", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eUser_PrimaryProvisionedNumber})
-var sUser_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayName", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eUser_DisplayName})
-var sUser_LicenseType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseType", ID: &iLicense, Members: &mLicense, Type: smithy.ShapeTypeEnum, Ext: &eUser_LicenseType})
-var sUser_UserType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserType", ID: &iUserType, Members: &mUserType, Type: smithy.ShapeTypeEnum, Ext: &eUser_UserType})
-var sUser_UserRegistrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserRegistrationStatus", ID: &iRegistrationStatus, Members: &mRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eUser_UserRegistrationStatus})
-var sUser_UserInvitationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserInvitationStatus", ID: &iInviteStatus, Members: &mInviteStatus, Type: smithy.ShapeTypeEnum, Ext: &eUser_UserInvitationStatus})
-var sUser_RegisteredOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegisteredOn", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &eUser_RegisteredOn})
-var sUser_InvitedOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvitedOn", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &eUser_InvitedOn})
-var sUser_AlexaForBusinessMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlexaForBusinessMetadata", ID: &iAlexaForBusinessMetadata, Members: &mAlexaForBusinessMetadata, Type: smithy.ShapeTypeStructure, Ext: &eUser_AlexaForBusinessMetadata})
-var sUser_PersonalPIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PersonalPIN", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUser_PersonalPIN})
-var s_UserEmailList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserEmailList, Members: &m_UserEmailList, Type: smithy.ShapeTypeList, Ext: &e_UserEmailList})
-var s_UserEmailList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EmailAddress, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &e_UserEmailList_member})
-var sUserError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserError, Members: &mUserError, Type: smithy.ShapeTypeStructure, Ext: &eUserError})
-var sUserError_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUserError_UserId})
-var sUserError_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eUserError_ErrorCode})
-var sUserError_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUserError_ErrorMessage})
-var s_UserErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserErrorList, Members: &m_UserErrorList, Type: smithy.ShapeTypeList, Ext: &e_UserErrorList})
-var s_UserErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUserError, Members: &mUserError, Type: smithy.ShapeTypeStructure, Ext: &e_UserErrorList_member})
-var s_UserIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserIdList, Members: &m_UserIdList, Type: smithy.ShapeTypeList, Ext: &e_UserIdList})
-var s_UserIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_UserIdList_member})
-var s_UserList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &e_UserList})
-var s_UserList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &e_UserList_member})
-var sUserSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserSettings, Members: &mUserSettings, Type: smithy.ShapeTypeStructure, Ext: &eUserSettings})
-var sUserSettings_Telephony = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Telephony", ID: &iTelephonySettings, Members: &mTelephonySettings, Type: smithy.ShapeTypeStructure, Ext: &eUserSettings_Telephony})
-var sUserType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserType, Members: &mUserType, Type: smithy.ShapeTypeEnum, Ext: &eUserType})
-var sUserType_PrivateUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateUser", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserType_PrivateUser})
-var sUserType_SharedDevice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedDevice", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserType_SharedDevice})
-var sVoiceConnectorSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceConnectorSettings, Members: &mVoiceConnectorSettings, Type: smithy.ShapeTypeStructure, Ext: &eVoiceConnectorSettings})
-var sVoiceConnectorSettings_CdrBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CdrBucket", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eVoiceConnectorSettings_CdrBucket})
-var sAssociatePhoneNumberWithUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatePhoneNumberWithUserRequest, Members: &mAssociatePhoneNumberWithUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociatePhoneNumberWithUserRequest})
-var sAssociatePhoneNumberWithUserRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_String, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eAssociatePhoneNumberWithUserRequest_AccountId})
-var sAssociatePhoneNumberWithUserRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_String, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eAssociatePhoneNumberWithUserRequest_UserId})
-var sAssociatePhoneNumberWithUserRequest_E164PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "E164PhoneNumber", ID: &i_E164PhoneNumber, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eAssociatePhoneNumberWithUserRequest_E164PhoneNumber})
-var sAssociatePhoneNumberWithUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatePhoneNumberWithUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociatePhoneNumberWithUserResponse})
-var sAssociateSigninDelegateGroupsWithAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateSigninDelegateGroupsWithAccountRequest, Members: &mAssociateSigninDelegateGroupsWithAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateSigninDelegateGroupsWithAccountRequest})
-var sAssociateSigninDelegateGroupsWithAccountRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eAssociateSigninDelegateGroupsWithAccountRequest_AccountId})
-var sAssociateSigninDelegateGroupsWithAccountRequest_SigninDelegateGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SigninDelegateGroups", ID: &i_SigninDelegateGroupList, Members: &m_SigninDelegateGroupList, Type: smithy.ShapeTypeList, Ext: &eAssociateSigninDelegateGroupsWithAccountRequest_SigninDelegateGroups})
-var sAssociateSigninDelegateGroupsWithAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateSigninDelegateGroupsWithAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateSigninDelegateGroupsWithAccountResponse})
-var sBatchCreateRoomMembershipRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateRoomMembershipRequest, Members: &mBatchCreateRoomMembershipRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateRoomMembershipRequest})
-var sBatchCreateRoomMembershipRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eBatchCreateRoomMembershipRequest_AccountId})
-var sBatchCreateRoomMembershipRequest_RoomId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoomId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eBatchCreateRoomMembershipRequest_RoomId})
-var sBatchCreateRoomMembershipRequest_MembershipItemList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MembershipItemList", ID: &i_MembershipItemList, Members: &m_MembershipItemList, Type: smithy.ShapeTypeList, Ext: &eBatchCreateRoomMembershipRequest_MembershipItemList})
-var sBatchCreateRoomMembershipResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateRoomMembershipResponse, Members: &mBatchCreateRoomMembershipResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateRoomMembershipResponse})
-var sBatchCreateRoomMembershipResponse_Errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Errors", ID: &i_MemberErrorList, Members: &m_MemberErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchCreateRoomMembershipResponse_Errors})
-var sBatchDeletePhoneNumberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeletePhoneNumberRequest, Members: &mBatchDeletePhoneNumberRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeletePhoneNumberRequest})
-var sBatchDeletePhoneNumberRequest_PhoneNumberIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberIds", ID: &i_NonEmptyStringList, Members: &m_NonEmptyStringList, Type: smithy.ShapeTypeList, Ext: &eBatchDeletePhoneNumberRequest_PhoneNumberIds})
-var sBatchDeletePhoneNumberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeletePhoneNumberResponse, Members: &mBatchDeletePhoneNumberResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeletePhoneNumberResponse})
-var sBatchDeletePhoneNumberResponse_PhoneNumberErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberErrors", ID: &i_PhoneNumberErrorList, Members: &m_PhoneNumberErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchDeletePhoneNumberResponse_PhoneNumberErrors})
-var sBatchSuspendUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchSuspendUserRequest, Members: &mBatchSuspendUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchSuspendUserRequest})
-var sBatchSuspendUserRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eBatchSuspendUserRequest_AccountId})
-var sBatchSuspendUserRequest_UserIdList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserIdList", ID: &i_UserIdList, Members: &m_UserIdList, Type: smithy.ShapeTypeList, Ext: &eBatchSuspendUserRequest_UserIdList})
-var sBatchSuspendUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchSuspendUserResponse, Members: &mBatchSuspendUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchSuspendUserResponse})
-var sBatchSuspendUserResponse_UserErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserErrors", ID: &i_UserErrorList, Members: &m_UserErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchSuspendUserResponse_UserErrors})
-var sBatchUnsuspendUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUnsuspendUserRequest, Members: &mBatchUnsuspendUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchUnsuspendUserRequest})
-var sBatchUnsuspendUserRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eBatchUnsuspendUserRequest_AccountId})
-var sBatchUnsuspendUserRequest_UserIdList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserIdList", ID: &i_UserIdList, Members: &m_UserIdList, Type: smithy.ShapeTypeList, Ext: &eBatchUnsuspendUserRequest_UserIdList})
-var sBatchUnsuspendUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUnsuspendUserResponse, Members: &mBatchUnsuspendUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchUnsuspendUserResponse})
-var sBatchUnsuspendUserResponse_UserErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserErrors", ID: &i_UserErrorList, Members: &m_UserErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchUnsuspendUserResponse_UserErrors})
-var sBatchUpdatePhoneNumberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdatePhoneNumberRequest, Members: &mBatchUpdatePhoneNumberRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdatePhoneNumberRequest})
-var sBatchUpdatePhoneNumberRequest_UpdatePhoneNumberRequestItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatePhoneNumberRequestItems", ID: &i_UpdatePhoneNumberRequestItemList, Members: &m_UpdatePhoneNumberRequestItemList, Type: smithy.ShapeTypeList, Ext: &eBatchUpdatePhoneNumberRequest_UpdatePhoneNumberRequestItems})
-var sBatchUpdatePhoneNumberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdatePhoneNumberResponse, Members: &mBatchUpdatePhoneNumberResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdatePhoneNumberResponse})
-var sBatchUpdatePhoneNumberResponse_PhoneNumberErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberErrors", ID: &i_PhoneNumberErrorList, Members: &m_PhoneNumberErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchUpdatePhoneNumberResponse_PhoneNumberErrors})
-var sBatchUpdateUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateUserRequest, Members: &mBatchUpdateUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdateUserRequest})
-var sBatchUpdateUserRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eBatchUpdateUserRequest_AccountId})
-var sBatchUpdateUserRequest_UpdateUserRequestItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateUserRequestItems", ID: &i_UpdateUserRequestItemList, Members: &m_UpdateUserRequestItemList, Type: smithy.ShapeTypeList, Ext: &eBatchUpdateUserRequest_UpdateUserRequestItems})
-var sBatchUpdateUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateUserResponse, Members: &mBatchUpdateUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdateUserResponse})
-var sBatchUpdateUserResponse_UserErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserErrors", ID: &i_UserErrorList, Members: &m_UserErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchUpdateUserResponse_UserErrors})
-var sCreateAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccountRequest, Members: &mCreateAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountRequest})
-var sCreateAccountRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AccountName, Type: smithy.ShapeTypeString, Ext: &eCreateAccountRequest_Name})
-var sCreateAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccountResponse, Members: &mCreateAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountResponse})
-var sCreateAccountResponse_Account = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Account", ID: &iAccount, Members: &mAccount, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountResponse_Account})
-var sCreateBotRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBotRequest, Members: &mCreateBotRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateBotRequest})
-var sCreateBotRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eCreateBotRequest_AccountId})
-var sCreateBotRequest_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayName", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eCreateBotRequest_DisplayName})
-var sCreateBotRequest_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCreateBotRequest_Domain})
-var sCreateBotResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBotResponse, Members: &mCreateBotResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateBotResponse})
-var sCreateBotResponse_Bot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bot", ID: &iBot, Members: &mBot, Type: smithy.ShapeTypeStructure, Ext: &eCreateBotResponse_Bot})
-var sCreateMeetingDialOutRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMeetingDialOutRequest, Members: &mCreateMeetingDialOutRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateMeetingDialOutRequest})
-var sCreateMeetingDialOutRequest_MeetingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MeetingId", ID: &i_GuidString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eCreateMeetingDialOutRequest_MeetingId})
-var sCreateMeetingDialOutRequest_FromPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromPhoneNumber", ID: &i_E164PhoneNumber, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eCreateMeetingDialOutRequest_FromPhoneNumber})
-var sCreateMeetingDialOutRequest_ToPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToPhoneNumber", ID: &i_E164PhoneNumber, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eCreateMeetingDialOutRequest_ToPhoneNumber})
-var sCreateMeetingDialOutRequest_JoinToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JoinToken", ID: &i_JoinTokenString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eCreateMeetingDialOutRequest_JoinToken})
-var sCreateMeetingDialOutResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMeetingDialOutResponse, Members: &mCreateMeetingDialOutResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateMeetingDialOutResponse})
-var sCreateMeetingDialOutResponse_TransactionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransactionId", ID: &i_GuidString, Type: smithy.ShapeTypeString, Ext: &eCreateMeetingDialOutResponse_TransactionId})
-var sCreatePhoneNumberOrderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePhoneNumberOrderRequest, Members: &mCreatePhoneNumberOrderRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePhoneNumberOrderRequest})
-var sCreatePhoneNumberOrderRequest_ProductType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductType", ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Type: smithy.ShapeTypeEnum, Ext: &eCreatePhoneNumberOrderRequest_ProductType})
-var sCreatePhoneNumberOrderRequest_E164PhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "E164PhoneNumbers", ID: &i_E164PhoneNumberList, Members: &m_E164PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &eCreatePhoneNumberOrderRequest_E164PhoneNumbers})
-var sCreatePhoneNumberOrderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePhoneNumberOrderResponse, Members: &mCreatePhoneNumberOrderResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePhoneNumberOrderResponse})
-var sCreatePhoneNumberOrderResponse_PhoneNumberOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberOrder", ID: &iPhoneNumberOrder, Members: &mPhoneNumberOrder, Type: smithy.ShapeTypeStructure, Ext: &eCreatePhoneNumberOrderResponse_PhoneNumberOrder})
-var sCreateRoomRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRoomRequest, Members: &mCreateRoomRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRoomRequest})
-var sCreateRoomRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eCreateRoomRequest_AccountId})
-var sCreateRoomRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eCreateRoomRequest_Name})
-var sCreateRoomRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eCreateRoomRequest_ClientRequestToken})
-var sCreateRoomMembershipRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRoomMembershipRequest, Members: &mCreateRoomMembershipRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRoomMembershipRequest})
-var sCreateRoomMembershipRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eCreateRoomMembershipRequest_AccountId})
-var sCreateRoomMembershipRequest_RoomId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoomId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eCreateRoomMembershipRequest_RoomId})
-var sCreateRoomMembershipRequest_MemberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCreateRoomMembershipRequest_MemberId})
-var sCreateRoomMembershipRequest_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &iRoomMembershipRole, Members: &mRoomMembershipRole, Type: smithy.ShapeTypeEnum, Ext: &eCreateRoomMembershipRequest_Role})
-var sCreateRoomMembershipResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRoomMembershipResponse, Members: &mCreateRoomMembershipResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRoomMembershipResponse})
-var sCreateRoomMembershipResponse_RoomMembership = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoomMembership", ID: &iRoomMembership, Members: &mRoomMembership, Type: smithy.ShapeTypeStructure, Ext: &eCreateRoomMembershipResponse_RoomMembership})
-var sCreateRoomResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRoomResponse, Members: &mCreateRoomResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRoomResponse})
-var sCreateRoomResponse_Room = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Room", ID: &iRoom, Members: &mRoom, Type: smithy.ShapeTypeStructure, Ext: &eCreateRoomResponse_Room})
-var sCreateUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateUserRequest, Members: &mCreateUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateUserRequest})
-var sCreateUserRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_AccountId})
-var sCreateUserRequest_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_Username})
-var sCreateUserRequest_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_EmailAddress, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_Email})
-var sCreateUserRequest_UserType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserType", ID: &iUserType, Members: &mUserType, Type: smithy.ShapeTypeEnum, Ext: &eCreateUserRequest_UserType})
-var sCreateUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateUserResponse, Members: &mCreateUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateUserResponse})
-var sCreateUserResponse_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eCreateUserResponse_User})
-var sDeleteAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccountRequest, Members: &mDeleteAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAccountRequest})
-var sDeleteAccountRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDeleteAccountRequest_AccountId})
-var sDeleteAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAccountResponse})
-var sDeleteEventsConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventsConfigurationRequest, Members: &mDeleteEventsConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEventsConfigurationRequest})
-var sDeleteEventsConfigurationRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDeleteEventsConfigurationRequest_AccountId})
-var sDeleteEventsConfigurationRequest_BotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BotId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDeleteEventsConfigurationRequest_BotId})
-var sDeletePhoneNumberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePhoneNumberRequest, Members: &mDeletePhoneNumberRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePhoneNumberRequest})
-var sDeletePhoneNumberRequest_PhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberId", ID: &i_String, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDeletePhoneNumberRequest_PhoneNumberId})
-var sDeleteRoomRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRoomRequest, Members: &mDeleteRoomRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRoomRequest})
-var sDeleteRoomRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDeleteRoomRequest_AccountId})
-var sDeleteRoomRequest_RoomId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoomId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDeleteRoomRequest_RoomId})
-var sDeleteRoomMembershipRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRoomMembershipRequest, Members: &mDeleteRoomMembershipRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRoomMembershipRequest})
-var sDeleteRoomMembershipRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDeleteRoomMembershipRequest_AccountId})
-var sDeleteRoomMembershipRequest_RoomId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoomId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDeleteRoomMembershipRequest_RoomId})
-var sDeleteRoomMembershipRequest_MemberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDeleteRoomMembershipRequest_MemberId})
-var sDisassociatePhoneNumberFromUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociatePhoneNumberFromUserRequest, Members: &mDisassociatePhoneNumberFromUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociatePhoneNumberFromUserRequest})
-var sDisassociatePhoneNumberFromUserRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_String, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDisassociatePhoneNumberFromUserRequest_AccountId})
-var sDisassociatePhoneNumberFromUserRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_String, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDisassociatePhoneNumberFromUserRequest_UserId})
-var sDisassociatePhoneNumberFromUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociatePhoneNumberFromUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociatePhoneNumberFromUserResponse})
-var sDisassociateSigninDelegateGroupsFromAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateSigninDelegateGroupsFromAccountRequest, Members: &mDisassociateSigninDelegateGroupsFromAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateSigninDelegateGroupsFromAccountRequest})
-var sDisassociateSigninDelegateGroupsFromAccountRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDisassociateSigninDelegateGroupsFromAccountRequest_AccountId})
-var sDisassociateSigninDelegateGroupsFromAccountRequest_GroupNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupNames", ID: &i_NonEmptyStringList, Members: &m_NonEmptyStringList, Type: smithy.ShapeTypeList, Ext: &eDisassociateSigninDelegateGroupsFromAccountRequest_GroupNames})
-var sDisassociateSigninDelegateGroupsFromAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateSigninDelegateGroupsFromAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateSigninDelegateGroupsFromAccountResponse})
-var sGetAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountRequest, Members: &mGetAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountRequest})
-var sGetAccountRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetAccountRequest_AccountId})
-var sGetAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountResponse, Members: &mGetAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountResponse})
-var sGetAccountResponse_Account = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Account", ID: &iAccount, Members: &mAccount, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountResponse_Account})
-var sGetAccountSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountSettingsRequest, Members: &mGetAccountSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountSettingsRequest})
-var sGetAccountSettingsRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetAccountSettingsRequest_AccountId})
-var sGetAccountSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountSettingsResponse, Members: &mGetAccountSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountSettingsResponse})
-var sGetAccountSettingsResponse_AccountSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountSettings", ID: &iAccountSettings, Members: &mAccountSettings, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountSettingsResponse_AccountSettings})
-var sGetBotRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotRequest, Members: &mGetBotRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBotRequest})
-var sGetBotRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetBotRequest_AccountId})
-var sGetBotRequest_BotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BotId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetBotRequest_BotId})
-var sGetBotResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotResponse, Members: &mGetBotResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBotResponse})
-var sGetBotResponse_Bot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bot", ID: &iBot, Members: &mBot, Type: smithy.ShapeTypeStructure, Ext: &eGetBotResponse_Bot})
-var sGetEventsConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventsConfigurationRequest, Members: &mGetEventsConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEventsConfigurationRequest})
-var sGetEventsConfigurationRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetEventsConfigurationRequest_AccountId})
-var sGetEventsConfigurationRequest_BotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BotId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetEventsConfigurationRequest_BotId})
-var sGetEventsConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventsConfigurationResponse, Members: &mGetEventsConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEventsConfigurationResponse})
-var sGetEventsConfigurationResponse_EventsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventsConfiguration", ID: &iEventsConfiguration, Members: &mEventsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetEventsConfigurationResponse_EventsConfiguration})
-var sGetGlobalSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGlobalSettingsResponse, Members: &mGetGlobalSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetGlobalSettingsResponse})
-var sGetGlobalSettingsResponse_BusinessCalling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BusinessCalling", ID: &iBusinessCallingSettings, Members: &mBusinessCallingSettings, Type: smithy.ShapeTypeStructure, Ext: &eGetGlobalSettingsResponse_BusinessCalling})
-var sGetGlobalSettingsResponse_VoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnector", ID: &iVoiceConnectorSettings, Members: &mVoiceConnectorSettings, Type: smithy.ShapeTypeStructure, Ext: &eGetGlobalSettingsResponse_VoiceConnector})
-var sGetPhoneNumberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumberRequest, Members: &mGetPhoneNumberRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPhoneNumberRequest})
-var sGetPhoneNumberRequest_PhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberId", ID: &i_String, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetPhoneNumberRequest_PhoneNumberId})
-var sGetPhoneNumberOrderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumberOrderRequest, Members: &mGetPhoneNumberOrderRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPhoneNumberOrderRequest})
-var sGetPhoneNumberOrderRequest_PhoneNumberOrderId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberOrderId", ID: &i_GuidString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetPhoneNumberOrderRequest_PhoneNumberOrderId})
-var sGetPhoneNumberOrderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumberOrderResponse, Members: &mGetPhoneNumberOrderResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPhoneNumberOrderResponse})
-var sGetPhoneNumberOrderResponse_PhoneNumberOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberOrder", ID: &iPhoneNumberOrder, Members: &mPhoneNumberOrder, Type: smithy.ShapeTypeStructure, Ext: &eGetPhoneNumberOrderResponse_PhoneNumberOrder})
-var sGetPhoneNumberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumberResponse, Members: &mGetPhoneNumberResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPhoneNumberResponse})
-var sGetPhoneNumberResponse_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &iPhoneNumber, Members: &mPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &eGetPhoneNumberResponse_PhoneNumber})
-var sGetPhoneNumberSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPhoneNumberSettingsResponse, Members: &mGetPhoneNumberSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPhoneNumberSettingsResponse})
-var sGetPhoneNumberSettingsResponse_CallingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingName", ID: &i_CallingName, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eGetPhoneNumberSettingsResponse_CallingName})
-var sGetPhoneNumberSettingsResponse_CallingNameUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingNameUpdatedTimestamp", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &eGetPhoneNumberSettingsResponse_CallingNameUpdatedTimestamp})
-var sGetRetentionSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRetentionSettingsRequest, Members: &mGetRetentionSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRetentionSettingsRequest})
-var sGetRetentionSettingsRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetRetentionSettingsRequest_AccountId})
-var sGetRetentionSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRetentionSettingsResponse, Members: &mGetRetentionSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRetentionSettingsResponse})
-var sGetRetentionSettingsResponse_RetentionSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionSettings", ID: &iRetentionSettings, Members: &mRetentionSettings, Type: smithy.ShapeTypeStructure, Ext: &eGetRetentionSettingsResponse_RetentionSettings})
-var sGetRetentionSettingsResponse_InitiateDeletionTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitiateDeletionTimestamp", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRetentionSettingsResponse_InitiateDeletionTimestamp})
-var sGetRoomRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRoomRequest, Members: &mGetRoomRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRoomRequest})
-var sGetRoomRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetRoomRequest_AccountId})
-var sGetRoomRequest_RoomId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoomId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetRoomRequest_RoomId})
-var sGetRoomResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRoomResponse, Members: &mGetRoomResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRoomResponse})
-var sGetRoomResponse_Room = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Room", ID: &iRoom, Members: &mRoom, Type: smithy.ShapeTypeStructure, Ext: &eGetRoomResponse_Room})
-var sGetUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUserRequest, Members: &mGetUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetUserRequest})
-var sGetUserRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetUserRequest_AccountId})
-var sGetUserRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetUserRequest_UserId})
-var sGetUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUserResponse, Members: &mGetUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetUserResponse})
-var sGetUserResponse_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eGetUserResponse_User})
-var sGetUserSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUserSettingsRequest, Members: &mGetUserSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetUserSettingsRequest})
-var sGetUserSettingsRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_String, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetUserSettingsRequest_AccountId})
-var sGetUserSettingsRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_String, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetUserSettingsRequest_UserId})
-var sGetUserSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUserSettingsResponse, Members: &mGetUserSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetUserSettingsResponse})
-var sGetUserSettingsResponse_UserSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserSettings", ID: &iUserSettings, Members: &mUserSettings, Type: smithy.ShapeTypeStructure, Ext: &eGetUserSettingsResponse_UserSettings})
-var sInviteUsersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInviteUsersRequest, Members: &mInviteUsersRequest, Type: smithy.ShapeTypeStructure, Ext: &eInviteUsersRequest})
-var sInviteUsersRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eInviteUsersRequest_AccountId})
-var sInviteUsersRequest_UserEmailList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserEmailList", ID: &i_UserEmailList, Members: &m_UserEmailList, Type: smithy.ShapeTypeList, Ext: &eInviteUsersRequest_UserEmailList})
-var sInviteUsersRequest_UserType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserType", ID: &iUserType, Members: &mUserType, Type: smithy.ShapeTypeEnum, Ext: &eInviteUsersRequest_UserType})
-var sInviteUsersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInviteUsersResponse, Members: &mInviteUsersResponse, Type: smithy.ShapeTypeStructure, Ext: &eInviteUsersResponse})
-var sInviteUsersResponse_Invites = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Invites", ID: &i_InviteList, Members: &m_InviteList, Type: smithy.ShapeTypeList, Ext: &eInviteUsersResponse_Invites})
-var sListAccountsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountsRequest, Members: &mListAccountsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAccountsRequest})
-var sListAccountsRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AccountName, Traits: &t76, Type: smithy.ShapeTypeString, Ext: &eListAccountsRequest_Name})
-var sListAccountsRequest_UserEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserEmail", ID: &i_EmailAddress, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &eListAccountsRequest_UserEmail})
-var sListAccountsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t78, Type: smithy.ShapeTypeString, Ext: &eListAccountsRequest_NextToken})
-var sListAccountsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ProfileServiceMaxResults, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListAccountsRequest_MaxResults})
-var sListAccountsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountsResponse, Members: &mListAccountsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAccountsResponse})
-var sListAccountsResponse_Accounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accounts", ID: &i_AccountList, Members: &m_AccountList, Type: smithy.ShapeTypeList, Ext: &eListAccountsResponse_Accounts})
-var sListAccountsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListAccountsResponse_NextToken})
-var sListBotsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBotsRequest, Members: &mListBotsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListBotsRequest})
-var sListBotsRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eListBotsRequest_AccountId})
-var sListBotsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultMax, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListBotsRequest_MaxResults})
-var sListBotsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t78, Type: smithy.ShapeTypeString, Ext: &eListBotsRequest_NextToken})
-var sListBotsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBotsResponse, Members: &mListBotsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListBotsResponse})
-var sListBotsResponse_Bots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bots", ID: &i_BotList, Members: &m_BotList, Type: smithy.ShapeTypeList, Ext: &eListBotsResponse_Bots})
-var sListBotsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListBotsResponse_NextToken})
-var sListPhoneNumberOrdersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPhoneNumberOrdersRequest, Members: &mListPhoneNumberOrdersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPhoneNumberOrdersRequest})
-var sListPhoneNumberOrdersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t78, Type: smithy.ShapeTypeString, Ext: &eListPhoneNumberOrdersRequest_NextToken})
-var sListPhoneNumberOrdersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultMax, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListPhoneNumberOrdersRequest_MaxResults})
-var sListPhoneNumberOrdersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPhoneNumberOrdersResponse, Members: &mListPhoneNumberOrdersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPhoneNumberOrdersResponse})
-var sListPhoneNumberOrdersResponse_PhoneNumberOrders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberOrders", ID: &i_PhoneNumberOrderList, Members: &m_PhoneNumberOrderList, Type: smithy.ShapeTypeList, Ext: &eListPhoneNumberOrdersResponse_PhoneNumberOrders})
-var sListPhoneNumberOrdersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListPhoneNumberOrdersResponse_NextToken})
-var sListPhoneNumbersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPhoneNumbersRequest, Members: &mListPhoneNumbersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPhoneNumbersRequest})
-var sListPhoneNumbersRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iPhoneNumberStatus, Members: &mPhoneNumberStatus, Traits: &t80, Type: smithy.ShapeTypeEnum, Ext: &eListPhoneNumbersRequest_Status})
-var sListPhoneNumbersRequest_ProductType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductType", ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Traits: &t81, Type: smithy.ShapeTypeEnum, Ext: &eListPhoneNumbersRequest_ProductType})
-var sListPhoneNumbersRequest_FilterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterName", ID: &iPhoneNumberAssociationName, Members: &mPhoneNumberAssociationName, Traits: &t82, Type: smithy.ShapeTypeEnum, Ext: &eListPhoneNumbersRequest_FilterName})
-var sListPhoneNumbersRequest_FilterValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterValue", ID: &i_String, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eListPhoneNumbersRequest_FilterValue})
-var sListPhoneNumbersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultMax, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListPhoneNumbersRequest_MaxResults})
-var sListPhoneNumbersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t78, Type: smithy.ShapeTypeString, Ext: &eListPhoneNumbersRequest_NextToken})
-var sListPhoneNumbersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPhoneNumbersResponse, Members: &mListPhoneNumbersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPhoneNumbersResponse})
-var sListPhoneNumbersResponse_PhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumbers", ID: &i_PhoneNumberList, Members: &m_PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &eListPhoneNumbersResponse_PhoneNumbers})
-var sListPhoneNumbersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListPhoneNumbersResponse_NextToken})
-var sListRoomMembershipsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoomMembershipsRequest, Members: &mListRoomMembershipsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRoomMembershipsRequest})
-var sListRoomMembershipsRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eListRoomMembershipsRequest_AccountId})
-var sListRoomMembershipsRequest_RoomId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoomId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eListRoomMembershipsRequest_RoomId})
-var sListRoomMembershipsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultMax, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListRoomMembershipsRequest_MaxResults})
-var sListRoomMembershipsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t78, Type: smithy.ShapeTypeString, Ext: &eListRoomMembershipsRequest_NextToken})
-var sListRoomMembershipsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoomMembershipsResponse, Members: &mListRoomMembershipsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRoomMembershipsResponse})
-var sListRoomMembershipsResponse_RoomMemberships = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoomMemberships", ID: &i_RoomMembershipList, Members: &m_RoomMembershipList, Type: smithy.ShapeTypeList, Ext: &eListRoomMembershipsResponse_RoomMemberships})
-var sListRoomMembershipsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListRoomMembershipsResponse_NextToken})
-var sListRoomsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoomsRequest, Members: &mListRoomsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRoomsRequest})
-var sListRoomsRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eListRoomsRequest_AccountId})
-var sListRoomsRequest_MemberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberId", ID: &i_String, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListRoomsRequest_MemberId})
-var sListRoomsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultMax, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListRoomsRequest_MaxResults})
-var sListRoomsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t78, Type: smithy.ShapeTypeString, Ext: &eListRoomsRequest_NextToken})
-var sListRoomsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoomsResponse, Members: &mListRoomsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRoomsResponse})
-var sListRoomsResponse_Rooms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rooms", ID: &i_RoomList, Members: &m_RoomList, Type: smithy.ShapeTypeList, Ext: &eListRoomsResponse_Rooms})
-var sListRoomsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListRoomsResponse_NextToken})
-var sListSupportedPhoneNumberCountriesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSupportedPhoneNumberCountriesRequest, Members: &mListSupportedPhoneNumberCountriesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSupportedPhoneNumberCountriesRequest})
-var sListSupportedPhoneNumberCountriesRequest_ProductType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductType", ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Traits: &t81, Type: smithy.ShapeTypeEnum, Ext: &eListSupportedPhoneNumberCountriesRequest_ProductType})
-var sListSupportedPhoneNumberCountriesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSupportedPhoneNumberCountriesResponse, Members: &mListSupportedPhoneNumberCountriesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSupportedPhoneNumberCountriesResponse})
-var sListSupportedPhoneNumberCountriesResponse_PhoneNumberCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberCountries", ID: &i_PhoneNumberCountriesList, Members: &m_PhoneNumberCountriesList, Type: smithy.ShapeTypeList, Ext: &eListSupportedPhoneNumberCountriesResponse_PhoneNumberCountries})
-var sListUsersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUsersRequest, Members: &mListUsersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListUsersRequest})
-var sListUsersRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eListUsersRequest_AccountId})
-var sListUsersRequest_UserEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserEmail", ID: &i_EmailAddress, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &eListUsersRequest_UserEmail})
-var sListUsersRequest_UserType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserType", ID: &iUserType, Members: &mUserType, Traits: &t85, Type: smithy.ShapeTypeEnum, Ext: &eListUsersRequest_UserType})
-var sListUsersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ProfileServiceMaxResults, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListUsersRequest_MaxResults})
-var sListUsersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t78, Type: smithy.ShapeTypeString, Ext: &eListUsersRequest_NextToken})
-var sListUsersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUsersResponse, Members: &mListUsersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListUsersResponse})
-var sListUsersResponse_Users = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Users", ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &eListUsersResponse_Users})
-var sListUsersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListUsersResponse_NextToken})
-var sLogoutUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogoutUserRequest, Members: &mLogoutUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eLogoutUserRequest})
-var sLogoutUserRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eLogoutUserRequest_AccountId})
-var sLogoutUserRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eLogoutUserRequest_UserId})
-var sLogoutUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogoutUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eLogoutUserResponse})
-var sPutEventsConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEventsConfigurationRequest, Members: &mPutEventsConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutEventsConfigurationRequest})
-var sPutEventsConfigurationRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &ePutEventsConfigurationRequest_AccountId})
-var sPutEventsConfigurationRequest_BotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BotId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &ePutEventsConfigurationRequest_BotId})
-var sPutEventsConfigurationRequest_OutboundEventsHTTPSEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutboundEventsHTTPSEndpoint", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &ePutEventsConfigurationRequest_OutboundEventsHTTPSEndpoint})
-var sPutEventsConfigurationRequest_LambdaFunctionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaFunctionArn", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &ePutEventsConfigurationRequest_LambdaFunctionArn})
-var sPutEventsConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEventsConfigurationResponse, Members: &mPutEventsConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutEventsConfigurationResponse})
-var sPutEventsConfigurationResponse_EventsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventsConfiguration", ID: &iEventsConfiguration, Members: &mEventsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutEventsConfigurationResponse_EventsConfiguration})
-var sPutRetentionSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRetentionSettingsRequest, Members: &mPutRetentionSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutRetentionSettingsRequest})
-var sPutRetentionSettingsRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &ePutRetentionSettingsRequest_AccountId})
-var sPutRetentionSettingsRequest_RetentionSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionSettings", ID: &iRetentionSettings, Members: &mRetentionSettings, Type: smithy.ShapeTypeStructure, Ext: &ePutRetentionSettingsRequest_RetentionSettings})
-var sPutRetentionSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRetentionSettingsResponse, Members: &mPutRetentionSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutRetentionSettingsResponse})
-var sPutRetentionSettingsResponse_RetentionSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionSettings", ID: &iRetentionSettings, Members: &mRetentionSettings, Type: smithy.ShapeTypeStructure, Ext: &ePutRetentionSettingsResponse_RetentionSettings})
-var sPutRetentionSettingsResponse_InitiateDeletionTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitiateDeletionTimestamp", ID: &i_Iso8601Timestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &ePutRetentionSettingsResponse_InitiateDeletionTimestamp})
-var sRedactConversationMessageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedactConversationMessageRequest, Members: &mRedactConversationMessageRequest, Type: smithy.ShapeTypeStructure, Ext: &eRedactConversationMessageRequest})
-var sRedactConversationMessageRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eRedactConversationMessageRequest_AccountId})
-var sRedactConversationMessageRequest_ConversationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConversationId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eRedactConversationMessageRequest_ConversationId})
-var sRedactConversationMessageRequest_MessageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eRedactConversationMessageRequest_MessageId})
-var sRedactConversationMessageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedactConversationMessageResponse, Type: smithy.ShapeTypeStructure, Ext: &eRedactConversationMessageResponse})
-var sRedactRoomMessageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedactRoomMessageRequest, Members: &mRedactRoomMessageRequest, Type: smithy.ShapeTypeStructure, Ext: &eRedactRoomMessageRequest})
-var sRedactRoomMessageRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eRedactRoomMessageRequest_AccountId})
-var sRedactRoomMessageRequest_RoomId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoomId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eRedactRoomMessageRequest_RoomId})
-var sRedactRoomMessageRequest_MessageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eRedactRoomMessageRequest_MessageId})
-var sRedactRoomMessageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedactRoomMessageResponse, Type: smithy.ShapeTypeStructure, Ext: &eRedactRoomMessageResponse})
-var sRegenerateSecurityTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegenerateSecurityTokenRequest, Members: &mRegenerateSecurityTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegenerateSecurityTokenRequest})
-var sRegenerateSecurityTokenRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eRegenerateSecurityTokenRequest_AccountId})
-var sRegenerateSecurityTokenRequest_BotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BotId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eRegenerateSecurityTokenRequest_BotId})
-var sRegenerateSecurityTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegenerateSecurityTokenResponse, Members: &mRegenerateSecurityTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegenerateSecurityTokenResponse})
-var sRegenerateSecurityTokenResponse_Bot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bot", ID: &iBot, Members: &mBot, Type: smithy.ShapeTypeStructure, Ext: &eRegenerateSecurityTokenResponse_Bot})
-var sResetPersonalPINRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetPersonalPINRequest, Members: &mResetPersonalPINRequest, Type: smithy.ShapeTypeStructure, Ext: &eResetPersonalPINRequest})
-var sResetPersonalPINRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eResetPersonalPINRequest_AccountId})
-var sResetPersonalPINRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eResetPersonalPINRequest_UserId})
-var sResetPersonalPINResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetPersonalPINResponse, Members: &mResetPersonalPINResponse, Type: smithy.ShapeTypeStructure, Ext: &eResetPersonalPINResponse})
-var sResetPersonalPINResponse_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eResetPersonalPINResponse_User})
-var sRestorePhoneNumberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestorePhoneNumberRequest, Members: &mRestorePhoneNumberRequest, Type: smithy.ShapeTypeStructure, Ext: &eRestorePhoneNumberRequest})
-var sRestorePhoneNumberRequest_PhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eRestorePhoneNumberRequest_PhoneNumberId})
-var sRestorePhoneNumberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestorePhoneNumberResponse, Members: &mRestorePhoneNumberResponse, Type: smithy.ShapeTypeStructure, Ext: &eRestorePhoneNumberResponse})
-var sRestorePhoneNumberResponse_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &iPhoneNumber, Members: &mPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &eRestorePhoneNumberResponse_PhoneNumber})
-var sSearchAvailablePhoneNumbersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchAvailablePhoneNumbersRequest, Members: &mSearchAvailablePhoneNumbersRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchAvailablePhoneNumbersRequest})
-var sSearchAvailablePhoneNumbersRequest_AreaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AreaCode", ID: &i_String, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eSearchAvailablePhoneNumbersRequest_AreaCode})
-var sSearchAvailablePhoneNumbersRequest_City = smithy.NewStaticSchema(smithy.StaticSchema{Member: "City", ID: &i_String, Traits: &t87, Type: smithy.ShapeTypeString, Ext: &eSearchAvailablePhoneNumbersRequest_City})
-var sSearchAvailablePhoneNumbersRequest_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_Alpha2CountryCode, Traits: &t88, Type: smithy.ShapeTypeString, Ext: &eSearchAvailablePhoneNumbersRequest_Country})
-var sSearchAvailablePhoneNumbersRequest_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_String, Traits: &t89, Type: smithy.ShapeTypeString, Ext: &eSearchAvailablePhoneNumbersRequest_State})
-var sSearchAvailablePhoneNumbersRequest_TollFreePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TollFreePrefix", ID: &i_TollFreePrefix, Traits: &t90, Type: smithy.ShapeTypeString, Ext: &eSearchAvailablePhoneNumbersRequest_TollFreePrefix})
-var sSearchAvailablePhoneNumbersRequest_PhoneNumberType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberType", ID: &iPhoneNumberType, Members: &mPhoneNumberType, Traits: &t91, Type: smithy.ShapeTypeEnum, Ext: &eSearchAvailablePhoneNumbersRequest_PhoneNumberType})
-var sSearchAvailablePhoneNumbersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_PhoneNumberMaxResults, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eSearchAvailablePhoneNumbersRequest_MaxResults})
-var sSearchAvailablePhoneNumbersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t78, Type: smithy.ShapeTypeString, Ext: &eSearchAvailablePhoneNumbersRequest_NextToken})
-var sSearchAvailablePhoneNumbersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchAvailablePhoneNumbersResponse, Members: &mSearchAvailablePhoneNumbersResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchAvailablePhoneNumbersResponse})
-var sSearchAvailablePhoneNumbersResponse_E164PhoneNumbers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "E164PhoneNumbers", ID: &i_E164PhoneNumberList, Members: &m_E164PhoneNumberList, Type: smithy.ShapeTypeList, Ext: &eSearchAvailablePhoneNumbersResponse_E164PhoneNumbers})
-var sSearchAvailablePhoneNumbersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSearchAvailablePhoneNumbersResponse_NextToken})
-var sUpdateAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountRequest, Members: &mUpdateAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountRequest})
-var sUpdateAccountRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateAccountRequest_AccountId})
-var sUpdateAccountRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AccountName, Type: smithy.ShapeTypeString, Ext: &eUpdateAccountRequest_Name})
-var sUpdateAccountRequest_DefaultLicense = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultLicense", ID: &iLicense, Members: &mLicense, Type: smithy.ShapeTypeEnum, Ext: &eUpdateAccountRequest_DefaultLicense})
-var sUpdateAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountResponse, Members: &mUpdateAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountResponse})
-var sUpdateAccountResponse_Account = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Account", ID: &iAccount, Members: &mAccount, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountResponse_Account})
-var sUpdateAccountSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountSettingsRequest, Members: &mUpdateAccountSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountSettingsRequest})
-var sUpdateAccountSettingsRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateAccountSettingsRequest_AccountId})
-var sUpdateAccountSettingsRequest_AccountSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountSettings", ID: &iAccountSettings, Members: &mAccountSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountSettingsRequest_AccountSettings})
-var sUpdateAccountSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountSettingsResponse})
-var sUpdateBotRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBotRequest, Members: &mUpdateBotRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBotRequest})
-var sUpdateBotRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateBotRequest_AccountId})
-var sUpdateBotRequest_BotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BotId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateBotRequest_BotId})
-var sUpdateBotRequest_Disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disabled", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateBotRequest_Disabled})
-var sUpdateBotResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBotResponse, Members: &mUpdateBotResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBotResponse})
-var sUpdateBotResponse_Bot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bot", ID: &iBot, Members: &mBot, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBotResponse_Bot})
-var sUpdateGlobalSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGlobalSettingsRequest, Members: &mUpdateGlobalSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGlobalSettingsRequest})
-var sUpdateGlobalSettingsRequest_BusinessCalling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BusinessCalling", ID: &iBusinessCallingSettings, Members: &mBusinessCallingSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGlobalSettingsRequest_BusinessCalling})
-var sUpdateGlobalSettingsRequest_VoiceConnector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceConnector", ID: &iVoiceConnectorSettings, Members: &mVoiceConnectorSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGlobalSettingsRequest_VoiceConnector})
-var sUpdatePhoneNumberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePhoneNumberRequest, Members: &mUpdatePhoneNumberRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePhoneNumberRequest})
-var sUpdatePhoneNumberRequest_PhoneNumberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumberId", ID: &i_String, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdatePhoneNumberRequest_PhoneNumberId})
-var sUpdatePhoneNumberRequest_ProductType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductType", ID: &iPhoneNumberProductType, Members: &mPhoneNumberProductType, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePhoneNumberRequest_ProductType})
-var sUpdatePhoneNumberRequest_CallingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingName", ID: &i_CallingName, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eUpdatePhoneNumberRequest_CallingName})
-var sUpdatePhoneNumberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePhoneNumberResponse, Members: &mUpdatePhoneNumberResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePhoneNumberResponse})
-var sUpdatePhoneNumberResponse_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &iPhoneNumber, Members: &mPhoneNumber, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePhoneNumberResponse_PhoneNumber})
-var sUpdatePhoneNumberSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePhoneNumberSettingsRequest, Members: &mUpdatePhoneNumberSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePhoneNumberSettingsRequest})
-var sUpdatePhoneNumberSettingsRequest_CallingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallingName", ID: &i_CallingName, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eUpdatePhoneNumberSettingsRequest_CallingName})
-var sUpdateRoomRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoomRequest, Members: &mUpdateRoomRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoomRequest})
-var sUpdateRoomRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateRoomRequest_AccountId})
-var sUpdateRoomRequest_RoomId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoomId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateRoomRequest_RoomId})
-var sUpdateRoomRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SensitiveString, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eUpdateRoomRequest_Name})
-var sUpdateRoomMembershipRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoomMembershipRequest, Members: &mUpdateRoomMembershipRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoomMembershipRequest})
-var sUpdateRoomMembershipRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateRoomMembershipRequest_AccountId})
-var sUpdateRoomMembershipRequest_RoomId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoomId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateRoomMembershipRequest_RoomId})
-var sUpdateRoomMembershipRequest_MemberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateRoomMembershipRequest_MemberId})
-var sUpdateRoomMembershipRequest_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &iRoomMembershipRole, Members: &mRoomMembershipRole, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRoomMembershipRequest_Role})
-var sUpdateRoomMembershipResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoomMembershipResponse, Members: &mUpdateRoomMembershipResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoomMembershipResponse})
-var sUpdateRoomMembershipResponse_RoomMembership = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoomMembership", ID: &iRoomMembership, Members: &mRoomMembership, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoomMembershipResponse_RoomMembership})
-var sUpdateRoomResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoomResponse, Members: &mUpdateRoomResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoomResponse})
-var sUpdateRoomResponse_Room = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Room", ID: &iRoom, Members: &mRoom, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoomResponse_Room})
-var sUpdateUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUserRequest, Members: &mUpdateUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserRequest})
-var sUpdateUserRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_AccountId})
-var sUpdateUserRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_NonEmptyString, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_UserId})
-var sUpdateUserRequest_LicenseType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseType", ID: &iLicense, Members: &mLicense, Type: smithy.ShapeTypeEnum, Ext: &eUpdateUserRequest_LicenseType})
-var sUpdateUserRequest_UserType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserType", ID: &iUserType, Members: &mUserType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateUserRequest_UserType})
-var sUpdateUserRequest_AlexaForBusinessMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlexaForBusinessMetadata", ID: &iAlexaForBusinessMetadata, Members: &mAlexaForBusinessMetadata, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserRequest_AlexaForBusinessMetadata})
-var sUpdateUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUserResponse, Members: &mUpdateUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserResponse})
-var sUpdateUserResponse_User = smithy.NewStaticSchema(smithy.StaticSchema{Member: "User", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserResponse_User})
-var sUpdateUserSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUserSettingsRequest, Members: &mUpdateUserSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserSettingsRequest})
-var sUpdateUserSettingsRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_String, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateUserSettingsRequest_AccountId})
-var sUpdateUserSettingsRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_String, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateUserSettingsRequest_UserId})
-var sUpdateUserSettingsRequest_UserSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserSettings", ID: &iUserSettings, Members: &mUserSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserSettingsRequest_UserSettings})
-
-var AssociatePhoneNumberWithUser = &sAssociatePhoneNumberWithUser
-
-var AssociateSigninDelegateGroupsWithAccount = &sAssociateSigninDelegateGroupsWithAccount
-
-var BatchCreateRoomMembership = &sBatchCreateRoomMembership
-
-var BatchDeletePhoneNumber = &sBatchDeletePhoneNumber
-
-var BatchSuspendUser = &sBatchSuspendUser
-
-var BatchUnsuspendUser = &sBatchUnsuspendUser
-
-var BatchUpdatePhoneNumber = &sBatchUpdatePhoneNumber
-
-var BatchUpdateUser = &sBatchUpdateUser
-
-var CreateAccount = &sCreateAccount
-
-var CreateBot = &sCreateBot
-
-var CreateMeetingDialOut = &sCreateMeetingDialOut
-
-var CreatePhoneNumberOrder = &sCreatePhoneNumberOrder
-
-var CreateRoom = &sCreateRoom
-
-var CreateRoomMembership = &sCreateRoomMembership
-
-var CreateUser = &sCreateUser
-
-var DeleteAccount = &sDeleteAccount
-
-var DeleteEventsConfiguration = &sDeleteEventsConfiguration
-
-var DeletePhoneNumber = &sDeletePhoneNumber
-
-var DeleteRoom = &sDeleteRoom
-
-var DeleteRoomMembership = &sDeleteRoomMembership
-
-var DisassociatePhoneNumberFromUser = &sDisassociatePhoneNumberFromUser
-
-var DisassociateSigninDelegateGroupsFromAccount = &sDisassociateSigninDelegateGroupsFromAccount
-
-var GetAccount = &sGetAccount
-
-var GetAccountSettings = &sGetAccountSettings
-
-var GetBot = &sGetBot
-
-var GetEventsConfiguration = &sGetEventsConfiguration
-
-var GetGlobalSettings = &sGetGlobalSettings
-
-var GetPhoneNumber = &sGetPhoneNumber
-
-var GetPhoneNumberOrder = &sGetPhoneNumberOrder
-
-var GetPhoneNumberSettings = &sGetPhoneNumberSettings
-
-var GetRetentionSettings = &sGetRetentionSettings
-
-var GetRoom = &sGetRoom
-
-var GetUser = &sGetUser
-
-var GetUserSettings = &sGetUserSettings
-
-var InviteUsers = &sInviteUsers
-
-var ListAccounts = &sListAccounts
-
-var ListBots = &sListBots
-
-var ListPhoneNumberOrders = &sListPhoneNumberOrders
-
-var ListPhoneNumbers = &sListPhoneNumbers
-
-var ListRoomMemberships = &sListRoomMemberships
-
-var ListRooms = &sListRooms
-
-var ListSupportedPhoneNumberCountries = &sListSupportedPhoneNumberCountries
-
-var ListUsers = &sListUsers
-
-var LogoutUser = &sLogoutUser
-
-var PutEventsConfiguration = &sPutEventsConfiguration
-
-var PutRetentionSettings = &sPutRetentionSettings
-
-var RedactConversationMessage = &sRedactConversationMessage
-
-var RedactRoomMessage = &sRedactRoomMessage
-
-var RegenerateSecurityToken = &sRegenerateSecurityToken
-
-var ResetPersonalPIN = &sResetPersonalPIN
-
-var RestorePhoneNumber = &sRestorePhoneNumber
-
-var SearchAvailablePhoneNumbers = &sSearchAvailablePhoneNumbers
-
-var UpdateAccount = &sUpdateAccount
-
-var UpdateAccountSettings = &sUpdateAccountSettings
-
-var UpdateBot = &sUpdateBot
-
-var UpdateGlobalSettings = &sUpdateGlobalSettings
-
-var UpdatePhoneNumber = &sUpdatePhoneNumber
-
-var UpdatePhoneNumberSettings = &sUpdatePhoneNumberSettings
-
-var UpdateRoom = &sUpdateRoom
-
-var UpdateRoomMembership = &sUpdateRoomMembership
-
-var UpdateUser = &sUpdateUser
-
-var UpdateUserSettings = &sUpdateUserSettings
-
-var _UCBuzzConsoleService = &s_UCBuzzConsoleService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Code = &sAccessDeniedException_Code
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var Account = &sAccount
-var Account_AwsAccountId = &sAccount_AwsAccountId
-var Account_AccountId = &sAccount_AccountId
-var Account_Name = &sAccount_Name
-var Account_AccountType = &sAccount_AccountType
-var Account_CreatedTimestamp = &sAccount_CreatedTimestamp
-var Account_DefaultLicense = &sAccount_DefaultLicense
-var Account_SupportedLicenses = &sAccount_SupportedLicenses
-var Account_AccountStatus = &sAccount_AccountStatus
-var Account_SigninDelegateGroups = &sAccount_SigninDelegateGroups
-
-var _AccountList = &s_AccountList
-var _AccountList_member = &s_AccountList_member
-
-var _AccountName = &s_AccountName
-
-var AccountSettings = &sAccountSettings
-var AccountSettings_DisableRemoteControl = &sAccountSettings_DisableRemoteControl
-var AccountSettings_EnableDialOut = &sAccountSettings_EnableDialOut
-
-var AccountStatus = &sAccountStatus
-var AccountStatus_Suspended = &sAccountStatus_Suspended
-var AccountStatus_Active = &sAccountStatus_Active
-
-var AccountType = &sAccountType
-var AccountType_Team = &sAccountType_Team
-var AccountType_EnterpriseDirectory = &sAccountType_EnterpriseDirectory
-var AccountType_EnterpriseLWA = &sAccountType_EnterpriseLWA
-var AccountType_EnterpriseOIDC = &sAccountType_EnterpriseOIDC
-
-var AlexaForBusinessMetadata = &sAlexaForBusinessMetadata
-var AlexaForBusinessMetadata_IsAlexaForBusinessEnabled = &sAlexaForBusinessMetadata_IsAlexaForBusinessEnabled
-var AlexaForBusinessMetadata_AlexaForBusinessRoomArn = &sAlexaForBusinessMetadata_AlexaForBusinessRoomArn
-
-var _Alpha2CountryCode = &s_Alpha2CountryCode
-
-var BadRequestException = &sBadRequestException
-var BadRequestException_Code = &sBadRequestException_Code
-var BadRequestException_Message = &sBadRequestException_Message
-
-var _Boolean = &s_Boolean
-
-var Bot = &sBot
-var Bot_BotId = &sBot_BotId
-var Bot_UserId = &sBot_UserId
-var Bot_DisplayName = &sBot_DisplayName
-var Bot_BotType = &sBot_BotType
-var Bot_Disabled = &sBot_Disabled
-var Bot_CreatedTimestamp = &sBot_CreatedTimestamp
-var Bot_UpdatedTimestamp = &sBot_UpdatedTimestamp
-var Bot_BotEmail = &sBot_BotEmail
-var Bot_SecurityToken = &sBot_SecurityToken
-
-var _BotList = &s_BotList
-var _BotList_member = &s_BotList_member
-
-var BotType = &sBotType
-var BotType_ChatBot = &sBotType_ChatBot
-
-var BusinessCallingSettings = &sBusinessCallingSettings
-var BusinessCallingSettings_CdrBucket = &sBusinessCallingSettings_CdrBucket
-
-var _CallingName = &s_CallingName
-
-var CallingNameStatus = &sCallingNameStatus
-var CallingNameStatus_Unassigned = &sCallingNameStatus_Unassigned
-var CallingNameStatus_UpdateInProgress = &sCallingNameStatus_UpdateInProgress
-var CallingNameStatus_UpdateSucceeded = &sCallingNameStatus_UpdateSucceeded
-var CallingNameStatus_UpdateFailed = &sCallingNameStatus_UpdateFailed
-
-var _ClientRequestToken = &s_ClientRequestToken
-
-var ConflictException = &sConflictException
-var ConflictException_Code = &sConflictException_Code
-var ConflictException_Message = &sConflictException_Message
-
-var ConversationRetentionSettings = &sConversationRetentionSettings
-var ConversationRetentionSettings_RetentionDays = &sConversationRetentionSettings_RetentionDays
-
-var _E164PhoneNumber = &s_E164PhoneNumber
-
-var _E164PhoneNumberList = &s_E164PhoneNumberList
-var _E164PhoneNumberList_member = &s_E164PhoneNumberList_member
-
-var _EmailAddress = &s_EmailAddress
-
-var EmailStatus = &sEmailStatus
-var EmailStatus_NotSent = &sEmailStatus_NotSent
-var EmailStatus_Sent = &sEmailStatus_Sent
-var EmailStatus_Failed = &sEmailStatus_Failed
-
-var ErrorCode = &sErrorCode
-var ErrorCode_BadRequest = &sErrorCode_BadRequest
-var ErrorCode_Conflict = &sErrorCode_Conflict
-var ErrorCode_Forbidden = &sErrorCode_Forbidden
-var ErrorCode_NotFound = &sErrorCode_NotFound
-var ErrorCode_PreconditionFailed = &sErrorCode_PreconditionFailed
-var ErrorCode_ResourceLimitExceeded = &sErrorCode_ResourceLimitExceeded
-var ErrorCode_ServiceFailure = &sErrorCode_ServiceFailure
-var ErrorCode_AccessDenied = &sErrorCode_AccessDenied
-var ErrorCode_ServiceUnavailable = &sErrorCode_ServiceUnavailable
-var ErrorCode_Throttled = &sErrorCode_Throttled
-var ErrorCode_Throttling = &sErrorCode_Throttling
-var ErrorCode_Unauthorized = &sErrorCode_Unauthorized
-var ErrorCode_Unprocessable = &sErrorCode_Unprocessable
-var ErrorCode_VoiceConnectorGroupAssociationsExist = &sErrorCode_VoiceConnectorGroupAssociationsExist
-var ErrorCode_PhoneNumberAssociationsExist = &sErrorCode_PhoneNumberAssociationsExist
-
-var EventsConfiguration = &sEventsConfiguration
-var EventsConfiguration_BotId = &sEventsConfiguration_BotId
-var EventsConfiguration_OutboundEventsHTTPSEndpoint = &sEventsConfiguration_OutboundEventsHTTPSEndpoint
-var EventsConfiguration_LambdaFunctionArn = &sEventsConfiguration_LambdaFunctionArn
-
-var ForbiddenException = &sForbiddenException
-var ForbiddenException_Code = &sForbiddenException_Code
-var ForbiddenException_Message = &sForbiddenException_Message
-
-var _GuidString = &s_GuidString
-
-var Invite = &sInvite
-var Invite_InviteId = &sInvite_InviteId
-var Invite_Status = &sInvite_Status
-var Invite_EmailAddress = &sInvite_EmailAddress
-var Invite_EmailStatus = &sInvite_EmailStatus
-
-var _InviteList = &s_InviteList
-var _InviteList_member = &s_InviteList_member
-
-var InviteStatus = &sInviteStatus
-var InviteStatus_Pending = &sInviteStatus_Pending
-var InviteStatus_Accepted = &sInviteStatus_Accepted
-var InviteStatus_Failed = &sInviteStatus_Failed
-
-var _Iso8601Timestamp = &s_Iso8601Timestamp
-
-var _JoinTokenString = &s_JoinTokenString
-
-var License = &sLicense
-var License_Basic = &sLicense_Basic
-var License_Plus = &sLicense_Plus
-var License_Pro = &sLicense_Pro
-var License_ProTrial = &sLicense_ProTrial
-
-var _LicenseList = &s_LicenseList
-var _LicenseList_member = &s_LicenseList_member
-
-var Member = &sMember
-var Member_MemberId = &sMember_MemberId
-var Member_MemberType = &sMember_MemberType
-var Member_Email = &sMember_Email
-var Member_FullName = &sMember_FullName
-var Member_AccountId = &sMember_AccountId
-
-var MemberError = &sMemberError
-var MemberError_MemberId = &sMemberError_MemberId
-var MemberError_ErrorCode = &sMemberError_ErrorCode
-var MemberError_ErrorMessage = &sMemberError_ErrorMessage
-
-var _MemberErrorList = &s_MemberErrorList
-var _MemberErrorList_member = &s_MemberErrorList_member
-
-var MembershipItem = &sMembershipItem
-var MembershipItem_MemberId = &sMembershipItem_MemberId
-var MembershipItem_Role = &sMembershipItem_Role
-
-var _MembershipItemList = &s_MembershipItemList
-var _MembershipItemList_member = &s_MembershipItemList_member
-
-var MemberType = &sMemberType
-var MemberType_User = &sMemberType_User
-var MemberType_Bot = &sMemberType_Bot
-var MemberType_Webhook = &sMemberType_Webhook
-
-var _NonEmptyString = &s_NonEmptyString
-
-var _NonEmptyStringList = &s_NonEmptyStringList
-var _NonEmptyStringList_member = &s_NonEmptyStringList_member
-
-var NotFoundException = &sNotFoundException
-var NotFoundException_Code = &sNotFoundException_Code
-var NotFoundException_Message = &sNotFoundException_Message
-
-var _NullableBoolean = &s_NullableBoolean
-
-var OrderedPhoneNumber = &sOrderedPhoneNumber
-var OrderedPhoneNumber_E164PhoneNumber = &sOrderedPhoneNumber_E164PhoneNumber
-var OrderedPhoneNumber_Status = &sOrderedPhoneNumber_Status
-
-var _OrderedPhoneNumberList = &s_OrderedPhoneNumberList
-var _OrderedPhoneNumberList_member = &s_OrderedPhoneNumberList_member
-
-var OrderedPhoneNumberStatus = &sOrderedPhoneNumberStatus
-var OrderedPhoneNumberStatus_Processing = &sOrderedPhoneNumberStatus_Processing
-var OrderedPhoneNumberStatus_Acquired = &sOrderedPhoneNumberStatus_Acquired
-var OrderedPhoneNumberStatus_Failed = &sOrderedPhoneNumberStatus_Failed
-
-var PhoneNumber = &sPhoneNumber
-var PhoneNumber_PhoneNumberId = &sPhoneNumber_PhoneNumberId
-var PhoneNumber_E164PhoneNumber = &sPhoneNumber_E164PhoneNumber
-var PhoneNumber_Country = &sPhoneNumber_Country
-var PhoneNumber_Type = &sPhoneNumber_Type
-var PhoneNumber_ProductType = &sPhoneNumber_ProductType
-var PhoneNumber_Status = &sPhoneNumber_Status
-var PhoneNumber_Capabilities = &sPhoneNumber_Capabilities
-var PhoneNumber_Associations = &sPhoneNumber_Associations
-var PhoneNumber_CallingName = &sPhoneNumber_CallingName
-var PhoneNumber_CallingNameStatus = &sPhoneNumber_CallingNameStatus
-var PhoneNumber_CreatedTimestamp = &sPhoneNumber_CreatedTimestamp
-var PhoneNumber_UpdatedTimestamp = &sPhoneNumber_UpdatedTimestamp
-var PhoneNumber_DeletionTimestamp = &sPhoneNumber_DeletionTimestamp
-
-var PhoneNumberAssociation = &sPhoneNumberAssociation
-var PhoneNumberAssociation_Value = &sPhoneNumberAssociation_Value
-var PhoneNumberAssociation_Name = &sPhoneNumberAssociation_Name
-var PhoneNumberAssociation_AssociatedTimestamp = &sPhoneNumberAssociation_AssociatedTimestamp
-
-var _PhoneNumberAssociationList = &s_PhoneNumberAssociationList
-var _PhoneNumberAssociationList_member = &s_PhoneNumberAssociationList_member
-
-var PhoneNumberAssociationName = &sPhoneNumberAssociationName
-var PhoneNumberAssociationName_AccountId = &sPhoneNumberAssociationName_AccountId
-var PhoneNumberAssociationName_UserId = &sPhoneNumberAssociationName_UserId
-var PhoneNumberAssociationName_VoiceConnectorId = &sPhoneNumberAssociationName_VoiceConnectorId
-var PhoneNumberAssociationName_VoiceConnectorGroupId = &sPhoneNumberAssociationName_VoiceConnectorGroupId
-var PhoneNumberAssociationName_SipRuleId = &sPhoneNumberAssociationName_SipRuleId
-
-var PhoneNumberCapabilities = &sPhoneNumberCapabilities
-var PhoneNumberCapabilities_InboundCall = &sPhoneNumberCapabilities_InboundCall
-var PhoneNumberCapabilities_OutboundCall = &sPhoneNumberCapabilities_OutboundCall
-var PhoneNumberCapabilities_InboundSMS = &sPhoneNumberCapabilities_InboundSMS
-var PhoneNumberCapabilities_OutboundSMS = &sPhoneNumberCapabilities_OutboundSMS
-var PhoneNumberCapabilities_InboundMMS = &sPhoneNumberCapabilities_InboundMMS
-var PhoneNumberCapabilities_OutboundMMS = &sPhoneNumberCapabilities_OutboundMMS
-
-var _PhoneNumberCountriesList = &s_PhoneNumberCountriesList
-var _PhoneNumberCountriesList_member = &s_PhoneNumberCountriesList_member
-
-var PhoneNumberCountry = &sPhoneNumberCountry
-var PhoneNumberCountry_CountryCode = &sPhoneNumberCountry_CountryCode
-var PhoneNumberCountry_SupportedPhoneNumberTypes = &sPhoneNumberCountry_SupportedPhoneNumberTypes
-
-var PhoneNumberError = &sPhoneNumberError
-var PhoneNumberError_PhoneNumberId = &sPhoneNumberError_PhoneNumberId
-var PhoneNumberError_ErrorCode = &sPhoneNumberError_ErrorCode
-var PhoneNumberError_ErrorMessage = &sPhoneNumberError_ErrorMessage
-
-var _PhoneNumberErrorList = &s_PhoneNumberErrorList
-var _PhoneNumberErrorList_member = &s_PhoneNumberErrorList_member
-
-var _PhoneNumberList = &s_PhoneNumberList
-var _PhoneNumberList_member = &s_PhoneNumberList_member
-
-var _PhoneNumberMaxResults = &s_PhoneNumberMaxResults
-
-var PhoneNumberOrder = &sPhoneNumberOrder
-var PhoneNumberOrder_PhoneNumberOrderId = &sPhoneNumberOrder_PhoneNumberOrderId
-var PhoneNumberOrder_ProductType = &sPhoneNumberOrder_ProductType
-var PhoneNumberOrder_Status = &sPhoneNumberOrder_Status
-var PhoneNumberOrder_OrderedPhoneNumbers = &sPhoneNumberOrder_OrderedPhoneNumbers
-var PhoneNumberOrder_CreatedTimestamp = &sPhoneNumberOrder_CreatedTimestamp
-var PhoneNumberOrder_UpdatedTimestamp = &sPhoneNumberOrder_UpdatedTimestamp
-
-var _PhoneNumberOrderList = &s_PhoneNumberOrderList
-var _PhoneNumberOrderList_member = &s_PhoneNumberOrderList_member
-
-var PhoneNumberOrderStatus = &sPhoneNumberOrderStatus
-var PhoneNumberOrderStatus_Processing = &sPhoneNumberOrderStatus_Processing
-var PhoneNumberOrderStatus_Successful = &sPhoneNumberOrderStatus_Successful
-var PhoneNumberOrderStatus_Failed = &sPhoneNumberOrderStatus_Failed
-var PhoneNumberOrderStatus_Partial = &sPhoneNumberOrderStatus_Partial
-
-var PhoneNumberProductType = &sPhoneNumberProductType
-var PhoneNumberProductType_BusinessCalling = &sPhoneNumberProductType_BusinessCalling
-var PhoneNumberProductType_VoiceConnector = &sPhoneNumberProductType_VoiceConnector
-var PhoneNumberProductType_SipMediaApplicationDialIn = &sPhoneNumberProductType_SipMediaApplicationDialIn
-
-var PhoneNumberStatus = &sPhoneNumberStatus
-var PhoneNumberStatus_AcquireInProgress = &sPhoneNumberStatus_AcquireInProgress
-var PhoneNumberStatus_AcquireFailed = &sPhoneNumberStatus_AcquireFailed
-var PhoneNumberStatus_Unassigned = &sPhoneNumberStatus_Unassigned
-var PhoneNumberStatus_Assigned = &sPhoneNumberStatus_Assigned
-var PhoneNumberStatus_ReleaseInProgress = &sPhoneNumberStatus_ReleaseInProgress
-var PhoneNumberStatus_DeleteInProgress = &sPhoneNumberStatus_DeleteInProgress
-var PhoneNumberStatus_ReleaseFailed = &sPhoneNumberStatus_ReleaseFailed
-var PhoneNumberStatus_DeleteFailed = &sPhoneNumberStatus_DeleteFailed
-
-var PhoneNumberType = &sPhoneNumberType
-var PhoneNumberType_Local = &sPhoneNumberType_Local
-var PhoneNumberType_TollFree = &sPhoneNumberType_TollFree
-
-var _PhoneNumberTypeList = &s_PhoneNumberTypeList
-var _PhoneNumberTypeList_member = &s_PhoneNumberTypeList_member
-
-var _ProfileServiceMaxResults = &s_ProfileServiceMaxResults
-
-var RegistrationStatus = &sRegistrationStatus
-var RegistrationStatus_Unregistered = &sRegistrationStatus_Unregistered
-var RegistrationStatus_Registered = &sRegistrationStatus_Registered
-var RegistrationStatus_Suspended = &sRegistrationStatus_Suspended
-
-var ResourceLimitExceededException = &sResourceLimitExceededException
-var ResourceLimitExceededException_Code = &sResourceLimitExceededException_Code
-var ResourceLimitExceededException_Message = &sResourceLimitExceededException_Message
-
-var _ResultMax = &s_ResultMax
-
-var _RetentionDays = &s_RetentionDays
-
-var RetentionSettings = &sRetentionSettings
-var RetentionSettings_RoomRetentionSettings = &sRetentionSettings_RoomRetentionSettings
-var RetentionSettings_ConversationRetentionSettings = &sRetentionSettings_ConversationRetentionSettings
-
-var Room = &sRoom
-var Room_RoomId = &sRoom_RoomId
-var Room_Name = &sRoom_Name
-var Room_AccountId = &sRoom_AccountId
-var Room_CreatedBy = &sRoom_CreatedBy
-var Room_CreatedTimestamp = &sRoom_CreatedTimestamp
-var Room_UpdatedTimestamp = &sRoom_UpdatedTimestamp
-
-var _RoomList = &s_RoomList
-var _RoomList_member = &s_RoomList_member
-
-var RoomMembership = &sRoomMembership
-var RoomMembership_RoomId = &sRoomMembership_RoomId
-var RoomMembership_Member = &sRoomMembership_Member
-var RoomMembership_Role = &sRoomMembership_Role
-var RoomMembership_InvitedBy = &sRoomMembership_InvitedBy
-var RoomMembership_UpdatedTimestamp = &sRoomMembership_UpdatedTimestamp
-
-var _RoomMembershipList = &s_RoomMembershipList
-var _RoomMembershipList_member = &s_RoomMembershipList_member
-
-var RoomMembershipRole = &sRoomMembershipRole
-var RoomMembershipRole_Administrator = &sRoomMembershipRole_Administrator
-var RoomMembershipRole_Member = &sRoomMembershipRole_Member
-
-var RoomRetentionSettings = &sRoomRetentionSettings
-var RoomRetentionSettings_RetentionDays = &sRoomRetentionSettings_RetentionDays
-
-var _SensitiveString = &s_SensitiveString
-
-var ServiceFailureException = &sServiceFailureException
-var ServiceFailureException_Code = &sServiceFailureException_Code
-var ServiceFailureException_Message = &sServiceFailureException_Message
-
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_Code = &sServiceUnavailableException_Code
-var ServiceUnavailableException_Message = &sServiceUnavailableException_Message
-
-var SigninDelegateGroup = &sSigninDelegateGroup
-var SigninDelegateGroup_GroupName = &sSigninDelegateGroup_GroupName
-
-var _SigninDelegateGroupList = &s_SigninDelegateGroupList
-var _SigninDelegateGroupList_member = &s_SigninDelegateGroupList_member
-
-var _String = &s_String
-
-var TelephonySettings = &sTelephonySettings
-var TelephonySettings_InboundCalling = &sTelephonySettings_InboundCalling
-var TelephonySettings_OutboundCalling = &sTelephonySettings_OutboundCalling
-var TelephonySettings_SMS = &sTelephonySettings_SMS
-
-var ThrottledClientException = &sThrottledClientException
-var ThrottledClientException_Code = &sThrottledClientException_Code
-var ThrottledClientException_Message = &sThrottledClientException_Message
-
-var _TollFreePrefix = &s_TollFreePrefix
-
-var UnauthorizedClientException = &sUnauthorizedClientException
-var UnauthorizedClientException_Code = &sUnauthorizedClientException_Code
-var UnauthorizedClientException_Message = &sUnauthorizedClientException_Message
-
-var UnprocessableEntityException = &sUnprocessableEntityException
-var UnprocessableEntityException_Code = &sUnprocessableEntityException_Code
-var UnprocessableEntityException_Message = &sUnprocessableEntityException_Message
-
-var UpdatePhoneNumberRequestItem = &sUpdatePhoneNumberRequestItem
-var UpdatePhoneNumberRequestItem_PhoneNumberId = &sUpdatePhoneNumberRequestItem_PhoneNumberId
-var UpdatePhoneNumberRequestItem_ProductType = &sUpdatePhoneNumberRequestItem_ProductType
-var UpdatePhoneNumberRequestItem_CallingName = &sUpdatePhoneNumberRequestItem_CallingName
-
-var _UpdatePhoneNumberRequestItemList = &s_UpdatePhoneNumberRequestItemList
-var _UpdatePhoneNumberRequestItemList_member = &s_UpdatePhoneNumberRequestItemList_member
-
-var UpdateUserRequestItem = &sUpdateUserRequestItem
-var UpdateUserRequestItem_UserId = &sUpdateUserRequestItem_UserId
-var UpdateUserRequestItem_LicenseType = &sUpdateUserRequestItem_LicenseType
-var UpdateUserRequestItem_UserType = &sUpdateUserRequestItem_UserType
-var UpdateUserRequestItem_AlexaForBusinessMetadata = &sUpdateUserRequestItem_AlexaForBusinessMetadata
-
-var _UpdateUserRequestItemList = &s_UpdateUserRequestItemList
-var _UpdateUserRequestItemList_member = &s_UpdateUserRequestItemList_member
-
-var User = &sUser
-var User_UserId = &sUser_UserId
-var User_AccountId = &sUser_AccountId
-var User_PrimaryEmail = &sUser_PrimaryEmail
-var User_PrimaryProvisionedNumber = &sUser_PrimaryProvisionedNumber
-var User_DisplayName = &sUser_DisplayName
-var User_LicenseType = &sUser_LicenseType
-var User_UserType = &sUser_UserType
-var User_UserRegistrationStatus = &sUser_UserRegistrationStatus
-var User_UserInvitationStatus = &sUser_UserInvitationStatus
-var User_RegisteredOn = &sUser_RegisteredOn
-var User_InvitedOn = &sUser_InvitedOn
-var User_AlexaForBusinessMetadata = &sUser_AlexaForBusinessMetadata
-var User_PersonalPIN = &sUser_PersonalPIN
-
-var _UserEmailList = &s_UserEmailList
-var _UserEmailList_member = &s_UserEmailList_member
-
-var UserError = &sUserError
-var UserError_UserId = &sUserError_UserId
-var UserError_ErrorCode = &sUserError_ErrorCode
-var UserError_ErrorMessage = &sUserError_ErrorMessage
-
-var _UserErrorList = &s_UserErrorList
-var _UserErrorList_member = &s_UserErrorList_member
-
-var _UserIdList = &s_UserIdList
-var _UserIdList_member = &s_UserIdList_member
-
-var _UserList = &s_UserList
-var _UserList_member = &s_UserList_member
-
-var UserSettings = &sUserSettings
-var UserSettings_Telephony = &sUserSettings_Telephony
-
-var UserType = &sUserType
-var UserType_PrivateUser = &sUserType_PrivateUser
-var UserType_SharedDevice = &sUserType_SharedDevice
-
-var VoiceConnectorSettings = &sVoiceConnectorSettings
-var VoiceConnectorSettings_CdrBucket = &sVoiceConnectorSettings_CdrBucket
-
-var AssociatePhoneNumberWithUserRequest = &sAssociatePhoneNumberWithUserRequest
-var AssociatePhoneNumberWithUserRequest_AccountId = &sAssociatePhoneNumberWithUserRequest_AccountId
-var AssociatePhoneNumberWithUserRequest_UserId = &sAssociatePhoneNumberWithUserRequest_UserId
-var AssociatePhoneNumberWithUserRequest_E164PhoneNumber = &sAssociatePhoneNumberWithUserRequest_E164PhoneNumber
-
-var AssociatePhoneNumberWithUserResponse = &sAssociatePhoneNumberWithUserResponse
-
-var AssociateSigninDelegateGroupsWithAccountRequest = &sAssociateSigninDelegateGroupsWithAccountRequest
-var AssociateSigninDelegateGroupsWithAccountRequest_AccountId = &sAssociateSigninDelegateGroupsWithAccountRequest_AccountId
-var AssociateSigninDelegateGroupsWithAccountRequest_SigninDelegateGroups = &sAssociateSigninDelegateGroupsWithAccountRequest_SigninDelegateGroups
-
-var AssociateSigninDelegateGroupsWithAccountResponse = &sAssociateSigninDelegateGroupsWithAccountResponse
-
-var BatchCreateRoomMembershipRequest = &sBatchCreateRoomMembershipRequest
-var BatchCreateRoomMembershipRequest_AccountId = &sBatchCreateRoomMembershipRequest_AccountId
-var BatchCreateRoomMembershipRequest_RoomId = &sBatchCreateRoomMembershipRequest_RoomId
-var BatchCreateRoomMembershipRequest_MembershipItemList = &sBatchCreateRoomMembershipRequest_MembershipItemList
-
-var BatchCreateRoomMembershipResponse = &sBatchCreateRoomMembershipResponse
-var BatchCreateRoomMembershipResponse_Errors = &sBatchCreateRoomMembershipResponse_Errors
-
-var BatchDeletePhoneNumberRequest = &sBatchDeletePhoneNumberRequest
-var BatchDeletePhoneNumberRequest_PhoneNumberIds = &sBatchDeletePhoneNumberRequest_PhoneNumberIds
-
-var BatchDeletePhoneNumberResponse = &sBatchDeletePhoneNumberResponse
-var BatchDeletePhoneNumberResponse_PhoneNumberErrors = &sBatchDeletePhoneNumberResponse_PhoneNumberErrors
-
-var BatchSuspendUserRequest = &sBatchSuspendUserRequest
-var BatchSuspendUserRequest_AccountId = &sBatchSuspendUserRequest_AccountId
-var BatchSuspendUserRequest_UserIdList = &sBatchSuspendUserRequest_UserIdList
-
-var BatchSuspendUserResponse = &sBatchSuspendUserResponse
-var BatchSuspendUserResponse_UserErrors = &sBatchSuspendUserResponse_UserErrors
-
-var BatchUnsuspendUserRequest = &sBatchUnsuspendUserRequest
-var BatchUnsuspendUserRequest_AccountId = &sBatchUnsuspendUserRequest_AccountId
-var BatchUnsuspendUserRequest_UserIdList = &sBatchUnsuspendUserRequest_UserIdList
-
-var BatchUnsuspendUserResponse = &sBatchUnsuspendUserResponse
-var BatchUnsuspendUserResponse_UserErrors = &sBatchUnsuspendUserResponse_UserErrors
-
-var BatchUpdatePhoneNumberRequest = &sBatchUpdatePhoneNumberRequest
-var BatchUpdatePhoneNumberRequest_UpdatePhoneNumberRequestItems = &sBatchUpdatePhoneNumberRequest_UpdatePhoneNumberRequestItems
-
-var BatchUpdatePhoneNumberResponse = &sBatchUpdatePhoneNumberResponse
-var BatchUpdatePhoneNumberResponse_PhoneNumberErrors = &sBatchUpdatePhoneNumberResponse_PhoneNumberErrors
-
-var BatchUpdateUserRequest = &sBatchUpdateUserRequest
-var BatchUpdateUserRequest_AccountId = &sBatchUpdateUserRequest_AccountId
-var BatchUpdateUserRequest_UpdateUserRequestItems = &sBatchUpdateUserRequest_UpdateUserRequestItems
-
-var BatchUpdateUserResponse = &sBatchUpdateUserResponse
-var BatchUpdateUserResponse_UserErrors = &sBatchUpdateUserResponse_UserErrors
-
-var CreateAccountRequest = &sCreateAccountRequest
-var CreateAccountRequest_Name = &sCreateAccountRequest_Name
-
-var CreateAccountResponse = &sCreateAccountResponse
-var CreateAccountResponse_Account = &sCreateAccountResponse_Account
-
-var CreateBotRequest = &sCreateBotRequest
-var CreateBotRequest_AccountId = &sCreateBotRequest_AccountId
-var CreateBotRequest_DisplayName = &sCreateBotRequest_DisplayName
-var CreateBotRequest_Domain = &sCreateBotRequest_Domain
-
-var CreateBotResponse = &sCreateBotResponse
-var CreateBotResponse_Bot = &sCreateBotResponse_Bot
-
-var CreateMeetingDialOutRequest = &sCreateMeetingDialOutRequest
-var CreateMeetingDialOutRequest_MeetingId = &sCreateMeetingDialOutRequest_MeetingId
-var CreateMeetingDialOutRequest_FromPhoneNumber = &sCreateMeetingDialOutRequest_FromPhoneNumber
-var CreateMeetingDialOutRequest_ToPhoneNumber = &sCreateMeetingDialOutRequest_ToPhoneNumber
-var CreateMeetingDialOutRequest_JoinToken = &sCreateMeetingDialOutRequest_JoinToken
-
-var CreateMeetingDialOutResponse = &sCreateMeetingDialOutResponse
-var CreateMeetingDialOutResponse_TransactionId = &sCreateMeetingDialOutResponse_TransactionId
-
-var CreatePhoneNumberOrderRequest = &sCreatePhoneNumberOrderRequest
-var CreatePhoneNumberOrderRequest_ProductType = &sCreatePhoneNumberOrderRequest_ProductType
-var CreatePhoneNumberOrderRequest_E164PhoneNumbers = &sCreatePhoneNumberOrderRequest_E164PhoneNumbers
-
-var CreatePhoneNumberOrderResponse = &sCreatePhoneNumberOrderResponse
-var CreatePhoneNumberOrderResponse_PhoneNumberOrder = &sCreatePhoneNumberOrderResponse_PhoneNumberOrder
-
-var CreateRoomRequest = &sCreateRoomRequest
-var CreateRoomRequest_AccountId = &sCreateRoomRequest_AccountId
-var CreateRoomRequest_Name = &sCreateRoomRequest_Name
-var CreateRoomRequest_ClientRequestToken = &sCreateRoomRequest_ClientRequestToken
-
-var CreateRoomMembershipRequest = &sCreateRoomMembershipRequest
-var CreateRoomMembershipRequest_AccountId = &sCreateRoomMembershipRequest_AccountId
-var CreateRoomMembershipRequest_RoomId = &sCreateRoomMembershipRequest_RoomId
-var CreateRoomMembershipRequest_MemberId = &sCreateRoomMembershipRequest_MemberId
-var CreateRoomMembershipRequest_Role = &sCreateRoomMembershipRequest_Role
-
-var CreateRoomMembershipResponse = &sCreateRoomMembershipResponse
-var CreateRoomMembershipResponse_RoomMembership = &sCreateRoomMembershipResponse_RoomMembership
-
-var CreateRoomResponse = &sCreateRoomResponse
-var CreateRoomResponse_Room = &sCreateRoomResponse_Room
-
-var CreateUserRequest = &sCreateUserRequest
-var CreateUserRequest_AccountId = &sCreateUserRequest_AccountId
-var CreateUserRequest_Username = &sCreateUserRequest_Username
-var CreateUserRequest_Email = &sCreateUserRequest_Email
-var CreateUserRequest_UserType = &sCreateUserRequest_UserType
-
-var CreateUserResponse = &sCreateUserResponse
-var CreateUserResponse_User = &sCreateUserResponse_User
-
-var DeleteAccountRequest = &sDeleteAccountRequest
-var DeleteAccountRequest_AccountId = &sDeleteAccountRequest_AccountId
-
-var DeleteAccountResponse = &sDeleteAccountResponse
-
-var DeleteEventsConfigurationRequest = &sDeleteEventsConfigurationRequest
-var DeleteEventsConfigurationRequest_AccountId = &sDeleteEventsConfigurationRequest_AccountId
-var DeleteEventsConfigurationRequest_BotId = &sDeleteEventsConfigurationRequest_BotId
-
-var DeletePhoneNumberRequest = &sDeletePhoneNumberRequest
-var DeletePhoneNumberRequest_PhoneNumberId = &sDeletePhoneNumberRequest_PhoneNumberId
-
-var DeleteRoomRequest = &sDeleteRoomRequest
-var DeleteRoomRequest_AccountId = &sDeleteRoomRequest_AccountId
-var DeleteRoomRequest_RoomId = &sDeleteRoomRequest_RoomId
-
-var DeleteRoomMembershipRequest = &sDeleteRoomMembershipRequest
-var DeleteRoomMembershipRequest_AccountId = &sDeleteRoomMembershipRequest_AccountId
-var DeleteRoomMembershipRequest_RoomId = &sDeleteRoomMembershipRequest_RoomId
-var DeleteRoomMembershipRequest_MemberId = &sDeleteRoomMembershipRequest_MemberId
-
-var DisassociatePhoneNumberFromUserRequest = &sDisassociatePhoneNumberFromUserRequest
-var DisassociatePhoneNumberFromUserRequest_AccountId = &sDisassociatePhoneNumberFromUserRequest_AccountId
-var DisassociatePhoneNumberFromUserRequest_UserId = &sDisassociatePhoneNumberFromUserRequest_UserId
-
-var DisassociatePhoneNumberFromUserResponse = &sDisassociatePhoneNumberFromUserResponse
-
-var DisassociateSigninDelegateGroupsFromAccountRequest = &sDisassociateSigninDelegateGroupsFromAccountRequest
-var DisassociateSigninDelegateGroupsFromAccountRequest_AccountId = &sDisassociateSigninDelegateGroupsFromAccountRequest_AccountId
-var DisassociateSigninDelegateGroupsFromAccountRequest_GroupNames = &sDisassociateSigninDelegateGroupsFromAccountRequest_GroupNames
-
-var DisassociateSigninDelegateGroupsFromAccountResponse = &sDisassociateSigninDelegateGroupsFromAccountResponse
-
-var GetAccountRequest = &sGetAccountRequest
-var GetAccountRequest_AccountId = &sGetAccountRequest_AccountId
-
-var GetAccountResponse = &sGetAccountResponse
-var GetAccountResponse_Account = &sGetAccountResponse_Account
-
-var GetAccountSettingsRequest = &sGetAccountSettingsRequest
-var GetAccountSettingsRequest_AccountId = &sGetAccountSettingsRequest_AccountId
-
-var GetAccountSettingsResponse = &sGetAccountSettingsResponse
-var GetAccountSettingsResponse_AccountSettings = &sGetAccountSettingsResponse_AccountSettings
-
-var GetBotRequest = &sGetBotRequest
-var GetBotRequest_AccountId = &sGetBotRequest_AccountId
-var GetBotRequest_BotId = &sGetBotRequest_BotId
-
-var GetBotResponse = &sGetBotResponse
-var GetBotResponse_Bot = &sGetBotResponse_Bot
-
-var GetEventsConfigurationRequest = &sGetEventsConfigurationRequest
-var GetEventsConfigurationRequest_AccountId = &sGetEventsConfigurationRequest_AccountId
-var GetEventsConfigurationRequest_BotId = &sGetEventsConfigurationRequest_BotId
-
-var GetEventsConfigurationResponse = &sGetEventsConfigurationResponse
-var GetEventsConfigurationResponse_EventsConfiguration = &sGetEventsConfigurationResponse_EventsConfiguration
-
-var GetGlobalSettingsResponse = &sGetGlobalSettingsResponse
-var GetGlobalSettingsResponse_BusinessCalling = &sGetGlobalSettingsResponse_BusinessCalling
-var GetGlobalSettingsResponse_VoiceConnector = &sGetGlobalSettingsResponse_VoiceConnector
-
-var GetPhoneNumberRequest = &sGetPhoneNumberRequest
-var GetPhoneNumberRequest_PhoneNumberId = &sGetPhoneNumberRequest_PhoneNumberId
-
-var GetPhoneNumberOrderRequest = &sGetPhoneNumberOrderRequest
-var GetPhoneNumberOrderRequest_PhoneNumberOrderId = &sGetPhoneNumberOrderRequest_PhoneNumberOrderId
-
-var GetPhoneNumberOrderResponse = &sGetPhoneNumberOrderResponse
-var GetPhoneNumberOrderResponse_PhoneNumberOrder = &sGetPhoneNumberOrderResponse_PhoneNumberOrder
-
-var GetPhoneNumberResponse = &sGetPhoneNumberResponse
-var GetPhoneNumberResponse_PhoneNumber = &sGetPhoneNumberResponse_PhoneNumber
-
-var GetPhoneNumberSettingsResponse = &sGetPhoneNumberSettingsResponse
-var GetPhoneNumberSettingsResponse_CallingName = &sGetPhoneNumberSettingsResponse_CallingName
-var GetPhoneNumberSettingsResponse_CallingNameUpdatedTimestamp = &sGetPhoneNumberSettingsResponse_CallingNameUpdatedTimestamp
-
-var GetRetentionSettingsRequest = &sGetRetentionSettingsRequest
-var GetRetentionSettingsRequest_AccountId = &sGetRetentionSettingsRequest_AccountId
-
-var GetRetentionSettingsResponse = &sGetRetentionSettingsResponse
-var GetRetentionSettingsResponse_RetentionSettings = &sGetRetentionSettingsResponse_RetentionSettings
-var GetRetentionSettingsResponse_InitiateDeletionTimestamp = &sGetRetentionSettingsResponse_InitiateDeletionTimestamp
-
-var GetRoomRequest = &sGetRoomRequest
-var GetRoomRequest_AccountId = &sGetRoomRequest_AccountId
-var GetRoomRequest_RoomId = &sGetRoomRequest_RoomId
-
-var GetRoomResponse = &sGetRoomResponse
-var GetRoomResponse_Room = &sGetRoomResponse_Room
-
-var GetUserRequest = &sGetUserRequest
-var GetUserRequest_AccountId = &sGetUserRequest_AccountId
-var GetUserRequest_UserId = &sGetUserRequest_UserId
-
-var GetUserResponse = &sGetUserResponse
-var GetUserResponse_User = &sGetUserResponse_User
-
-var GetUserSettingsRequest = &sGetUserSettingsRequest
-var GetUserSettingsRequest_AccountId = &sGetUserSettingsRequest_AccountId
-var GetUserSettingsRequest_UserId = &sGetUserSettingsRequest_UserId
-
-var GetUserSettingsResponse = &sGetUserSettingsResponse
-var GetUserSettingsResponse_UserSettings = &sGetUserSettingsResponse_UserSettings
-
-var InviteUsersRequest = &sInviteUsersRequest
-var InviteUsersRequest_AccountId = &sInviteUsersRequest_AccountId
-var InviteUsersRequest_UserEmailList = &sInviteUsersRequest_UserEmailList
-var InviteUsersRequest_UserType = &sInviteUsersRequest_UserType
-
-var InviteUsersResponse = &sInviteUsersResponse
-var InviteUsersResponse_Invites = &sInviteUsersResponse_Invites
-
-var ListAccountsRequest = &sListAccountsRequest
-var ListAccountsRequest_Name = &sListAccountsRequest_Name
-var ListAccountsRequest_UserEmail = &sListAccountsRequest_UserEmail
-var ListAccountsRequest_NextToken = &sListAccountsRequest_NextToken
-var ListAccountsRequest_MaxResults = &sListAccountsRequest_MaxResults
-
-var ListAccountsResponse = &sListAccountsResponse
-var ListAccountsResponse_Accounts = &sListAccountsResponse_Accounts
-var ListAccountsResponse_NextToken = &sListAccountsResponse_NextToken
-
-var ListBotsRequest = &sListBotsRequest
-var ListBotsRequest_AccountId = &sListBotsRequest_AccountId
-var ListBotsRequest_MaxResults = &sListBotsRequest_MaxResults
-var ListBotsRequest_NextToken = &sListBotsRequest_NextToken
-
-var ListBotsResponse = &sListBotsResponse
-var ListBotsResponse_Bots = &sListBotsResponse_Bots
-var ListBotsResponse_NextToken = &sListBotsResponse_NextToken
-
-var ListPhoneNumberOrdersRequest = &sListPhoneNumberOrdersRequest
-var ListPhoneNumberOrdersRequest_NextToken = &sListPhoneNumberOrdersRequest_NextToken
-var ListPhoneNumberOrdersRequest_MaxResults = &sListPhoneNumberOrdersRequest_MaxResults
-
-var ListPhoneNumberOrdersResponse = &sListPhoneNumberOrdersResponse
-var ListPhoneNumberOrdersResponse_PhoneNumberOrders = &sListPhoneNumberOrdersResponse_PhoneNumberOrders
-var ListPhoneNumberOrdersResponse_NextToken = &sListPhoneNumberOrdersResponse_NextToken
-
-var ListPhoneNumbersRequest = &sListPhoneNumbersRequest
-var ListPhoneNumbersRequest_Status = &sListPhoneNumbersRequest_Status
-var ListPhoneNumbersRequest_ProductType = &sListPhoneNumbersRequest_ProductType
-var ListPhoneNumbersRequest_FilterName = &sListPhoneNumbersRequest_FilterName
-var ListPhoneNumbersRequest_FilterValue = &sListPhoneNumbersRequest_FilterValue
-var ListPhoneNumbersRequest_MaxResults = &sListPhoneNumbersRequest_MaxResults
-var ListPhoneNumbersRequest_NextToken = &sListPhoneNumbersRequest_NextToken
-
-var ListPhoneNumbersResponse = &sListPhoneNumbersResponse
-var ListPhoneNumbersResponse_PhoneNumbers = &sListPhoneNumbersResponse_PhoneNumbers
-var ListPhoneNumbersResponse_NextToken = &sListPhoneNumbersResponse_NextToken
-
-var ListRoomMembershipsRequest = &sListRoomMembershipsRequest
-var ListRoomMembershipsRequest_AccountId = &sListRoomMembershipsRequest_AccountId
-var ListRoomMembershipsRequest_RoomId = &sListRoomMembershipsRequest_RoomId
-var ListRoomMembershipsRequest_MaxResults = &sListRoomMembershipsRequest_MaxResults
-var ListRoomMembershipsRequest_NextToken = &sListRoomMembershipsRequest_NextToken
-
-var ListRoomMembershipsResponse = &sListRoomMembershipsResponse
-var ListRoomMembershipsResponse_RoomMemberships = &sListRoomMembershipsResponse_RoomMemberships
-var ListRoomMembershipsResponse_NextToken = &sListRoomMembershipsResponse_NextToken
-
-var ListRoomsRequest = &sListRoomsRequest
-var ListRoomsRequest_AccountId = &sListRoomsRequest_AccountId
-var ListRoomsRequest_MemberId = &sListRoomsRequest_MemberId
-var ListRoomsRequest_MaxResults = &sListRoomsRequest_MaxResults
-var ListRoomsRequest_NextToken = &sListRoomsRequest_NextToken
-
-var ListRoomsResponse = &sListRoomsResponse
-var ListRoomsResponse_Rooms = &sListRoomsResponse_Rooms
-var ListRoomsResponse_NextToken = &sListRoomsResponse_NextToken
-
-var ListSupportedPhoneNumberCountriesRequest = &sListSupportedPhoneNumberCountriesRequest
-var ListSupportedPhoneNumberCountriesRequest_ProductType = &sListSupportedPhoneNumberCountriesRequest_ProductType
-
-var ListSupportedPhoneNumberCountriesResponse = &sListSupportedPhoneNumberCountriesResponse
-var ListSupportedPhoneNumberCountriesResponse_PhoneNumberCountries = &sListSupportedPhoneNumberCountriesResponse_PhoneNumberCountries
-
-var ListUsersRequest = &sListUsersRequest
-var ListUsersRequest_AccountId = &sListUsersRequest_AccountId
-var ListUsersRequest_UserEmail = &sListUsersRequest_UserEmail
-var ListUsersRequest_UserType = &sListUsersRequest_UserType
-var ListUsersRequest_MaxResults = &sListUsersRequest_MaxResults
-var ListUsersRequest_NextToken = &sListUsersRequest_NextToken
-
-var ListUsersResponse = &sListUsersResponse
-var ListUsersResponse_Users = &sListUsersResponse_Users
-var ListUsersResponse_NextToken = &sListUsersResponse_NextToken
-
-var LogoutUserRequest = &sLogoutUserRequest
-var LogoutUserRequest_AccountId = &sLogoutUserRequest_AccountId
-var LogoutUserRequest_UserId = &sLogoutUserRequest_UserId
-
-var LogoutUserResponse = &sLogoutUserResponse
-
-var PutEventsConfigurationRequest = &sPutEventsConfigurationRequest
-var PutEventsConfigurationRequest_AccountId = &sPutEventsConfigurationRequest_AccountId
-var PutEventsConfigurationRequest_BotId = &sPutEventsConfigurationRequest_BotId
-var PutEventsConfigurationRequest_OutboundEventsHTTPSEndpoint = &sPutEventsConfigurationRequest_OutboundEventsHTTPSEndpoint
-var PutEventsConfigurationRequest_LambdaFunctionArn = &sPutEventsConfigurationRequest_LambdaFunctionArn
-
-var PutEventsConfigurationResponse = &sPutEventsConfigurationResponse
-var PutEventsConfigurationResponse_EventsConfiguration = &sPutEventsConfigurationResponse_EventsConfiguration
-
-var PutRetentionSettingsRequest = &sPutRetentionSettingsRequest
-var PutRetentionSettingsRequest_AccountId = &sPutRetentionSettingsRequest_AccountId
-var PutRetentionSettingsRequest_RetentionSettings = &sPutRetentionSettingsRequest_RetentionSettings
-
-var PutRetentionSettingsResponse = &sPutRetentionSettingsResponse
-var PutRetentionSettingsResponse_RetentionSettings = &sPutRetentionSettingsResponse_RetentionSettings
-var PutRetentionSettingsResponse_InitiateDeletionTimestamp = &sPutRetentionSettingsResponse_InitiateDeletionTimestamp
-
-var RedactConversationMessageRequest = &sRedactConversationMessageRequest
-var RedactConversationMessageRequest_AccountId = &sRedactConversationMessageRequest_AccountId
-var RedactConversationMessageRequest_ConversationId = &sRedactConversationMessageRequest_ConversationId
-var RedactConversationMessageRequest_MessageId = &sRedactConversationMessageRequest_MessageId
-
-var RedactConversationMessageResponse = &sRedactConversationMessageResponse
-
-var RedactRoomMessageRequest = &sRedactRoomMessageRequest
-var RedactRoomMessageRequest_AccountId = &sRedactRoomMessageRequest_AccountId
-var RedactRoomMessageRequest_RoomId = &sRedactRoomMessageRequest_RoomId
-var RedactRoomMessageRequest_MessageId = &sRedactRoomMessageRequest_MessageId
-
-var RedactRoomMessageResponse = &sRedactRoomMessageResponse
-
-var RegenerateSecurityTokenRequest = &sRegenerateSecurityTokenRequest
-var RegenerateSecurityTokenRequest_AccountId = &sRegenerateSecurityTokenRequest_AccountId
-var RegenerateSecurityTokenRequest_BotId = &sRegenerateSecurityTokenRequest_BotId
-
-var RegenerateSecurityTokenResponse = &sRegenerateSecurityTokenResponse
-var RegenerateSecurityTokenResponse_Bot = &sRegenerateSecurityTokenResponse_Bot
-
-var ResetPersonalPINRequest = &sResetPersonalPINRequest
-var ResetPersonalPINRequest_AccountId = &sResetPersonalPINRequest_AccountId
-var ResetPersonalPINRequest_UserId = &sResetPersonalPINRequest_UserId
-
-var ResetPersonalPINResponse = &sResetPersonalPINResponse
-var ResetPersonalPINResponse_User = &sResetPersonalPINResponse_User
-
-var RestorePhoneNumberRequest = &sRestorePhoneNumberRequest
-var RestorePhoneNumberRequest_PhoneNumberId = &sRestorePhoneNumberRequest_PhoneNumberId
-
-var RestorePhoneNumberResponse = &sRestorePhoneNumberResponse
-var RestorePhoneNumberResponse_PhoneNumber = &sRestorePhoneNumberResponse_PhoneNumber
-
-var SearchAvailablePhoneNumbersRequest = &sSearchAvailablePhoneNumbersRequest
-var SearchAvailablePhoneNumbersRequest_AreaCode = &sSearchAvailablePhoneNumbersRequest_AreaCode
-var SearchAvailablePhoneNumbersRequest_City = &sSearchAvailablePhoneNumbersRequest_City
-var SearchAvailablePhoneNumbersRequest_Country = &sSearchAvailablePhoneNumbersRequest_Country
-var SearchAvailablePhoneNumbersRequest_State = &sSearchAvailablePhoneNumbersRequest_State
-var SearchAvailablePhoneNumbersRequest_TollFreePrefix = &sSearchAvailablePhoneNumbersRequest_TollFreePrefix
-var SearchAvailablePhoneNumbersRequest_PhoneNumberType = &sSearchAvailablePhoneNumbersRequest_PhoneNumberType
-var SearchAvailablePhoneNumbersRequest_MaxResults = &sSearchAvailablePhoneNumbersRequest_MaxResults
-var SearchAvailablePhoneNumbersRequest_NextToken = &sSearchAvailablePhoneNumbersRequest_NextToken
-
-var SearchAvailablePhoneNumbersResponse = &sSearchAvailablePhoneNumbersResponse
-var SearchAvailablePhoneNumbersResponse_E164PhoneNumbers = &sSearchAvailablePhoneNumbersResponse_E164PhoneNumbers
-var SearchAvailablePhoneNumbersResponse_NextToken = &sSearchAvailablePhoneNumbersResponse_NextToken
-
-var UpdateAccountRequest = &sUpdateAccountRequest
-var UpdateAccountRequest_AccountId = &sUpdateAccountRequest_AccountId
-var UpdateAccountRequest_Name = &sUpdateAccountRequest_Name
-var UpdateAccountRequest_DefaultLicense = &sUpdateAccountRequest_DefaultLicense
-
-var UpdateAccountResponse = &sUpdateAccountResponse
-var UpdateAccountResponse_Account = &sUpdateAccountResponse_Account
-
-var UpdateAccountSettingsRequest = &sUpdateAccountSettingsRequest
-var UpdateAccountSettingsRequest_AccountId = &sUpdateAccountSettingsRequest_AccountId
-var UpdateAccountSettingsRequest_AccountSettings = &sUpdateAccountSettingsRequest_AccountSettings
-
-var UpdateAccountSettingsResponse = &sUpdateAccountSettingsResponse
-
-var UpdateBotRequest = &sUpdateBotRequest
-var UpdateBotRequest_AccountId = &sUpdateBotRequest_AccountId
-var UpdateBotRequest_BotId = &sUpdateBotRequest_BotId
-var UpdateBotRequest_Disabled = &sUpdateBotRequest_Disabled
-
-var UpdateBotResponse = &sUpdateBotResponse
-var UpdateBotResponse_Bot = &sUpdateBotResponse_Bot
-
-var UpdateGlobalSettingsRequest = &sUpdateGlobalSettingsRequest
-var UpdateGlobalSettingsRequest_BusinessCalling = &sUpdateGlobalSettingsRequest_BusinessCalling
-var UpdateGlobalSettingsRequest_VoiceConnector = &sUpdateGlobalSettingsRequest_VoiceConnector
-
-var UpdatePhoneNumberRequest = &sUpdatePhoneNumberRequest
-var UpdatePhoneNumberRequest_PhoneNumberId = &sUpdatePhoneNumberRequest_PhoneNumberId
-var UpdatePhoneNumberRequest_ProductType = &sUpdatePhoneNumberRequest_ProductType
-var UpdatePhoneNumberRequest_CallingName = &sUpdatePhoneNumberRequest_CallingName
-
-var UpdatePhoneNumberResponse = &sUpdatePhoneNumberResponse
-var UpdatePhoneNumberResponse_PhoneNumber = &sUpdatePhoneNumberResponse_PhoneNumber
-
-var UpdatePhoneNumberSettingsRequest = &sUpdatePhoneNumberSettingsRequest
-var UpdatePhoneNumberSettingsRequest_CallingName = &sUpdatePhoneNumberSettingsRequest_CallingName
-
-var UpdateRoomRequest = &sUpdateRoomRequest
-var UpdateRoomRequest_AccountId = &sUpdateRoomRequest_AccountId
-var UpdateRoomRequest_RoomId = &sUpdateRoomRequest_RoomId
-var UpdateRoomRequest_Name = &sUpdateRoomRequest_Name
-
-var UpdateRoomMembershipRequest = &sUpdateRoomMembershipRequest
-var UpdateRoomMembershipRequest_AccountId = &sUpdateRoomMembershipRequest_AccountId
-var UpdateRoomMembershipRequest_RoomId = &sUpdateRoomMembershipRequest_RoomId
-var UpdateRoomMembershipRequest_MemberId = &sUpdateRoomMembershipRequest_MemberId
-var UpdateRoomMembershipRequest_Role = &sUpdateRoomMembershipRequest_Role
-
-var UpdateRoomMembershipResponse = &sUpdateRoomMembershipResponse
-var UpdateRoomMembershipResponse_RoomMembership = &sUpdateRoomMembershipResponse_RoomMembership
-
-var UpdateRoomResponse = &sUpdateRoomResponse
-var UpdateRoomResponse_Room = &sUpdateRoomResponse_Room
-
-var UpdateUserRequest = &sUpdateUserRequest
-var UpdateUserRequest_AccountId = &sUpdateUserRequest_AccountId
-var UpdateUserRequest_UserId = &sUpdateUserRequest_UserId
-var UpdateUserRequest_LicenseType = &sUpdateUserRequest_LicenseType
-var UpdateUserRequest_UserType = &sUpdateUserRequest_UserType
-var UpdateUserRequest_AlexaForBusinessMetadata = &sUpdateUserRequest_AlexaForBusinessMetadata
-
-var UpdateUserResponse = &sUpdateUserResponse
-var UpdateUserResponse_User = &sUpdateUserResponse_User
-
-var UpdateUserSettingsRequest = &sUpdateUserSettingsRequest
-var UpdateUserSettingsRequest_AccountId = &sUpdateUserSettingsRequest_AccountId
-var UpdateUserSettingsRequest_UserId = &sUpdateUserSettingsRequest_UserId
-var UpdateUserSettingsRequest_UserSettings = &sUpdateUserSettingsRequest_UserSettings
-
-var UCBuzzConsoleService = &smithy.ServiceSchema{Schema: &s_UCBuzzConsoleService, Version: "2018-05-01"}
+var sQdpk = s(&iQdpk, nil, &t1, kO, &eQdpk)
+var sBZ1Q = s(&iBZ1Q, nil, &t2, kO, &eBZ1Q)
+var sRLD4 = s(&iRLD4, nil, &t3, kO, &eRLD4)
+var s9mH2 = s(&i9mH2, nil, &t4, kO, &e9mH2)
+var sMuku = s(&iMuku, nil, &t5, kO, &eMuku)
+var sE7Xw = s(&iE7Xw, nil, &t6, kO, &eE7Xw)
+var sihm7 = s(&iihm7, nil, &t7, kO, &eihm7)
+var smiLy = s(&imiLy, nil, &t8, kO, &emiLy)
+var sHsqn = s(&iHsqn, nil, &t9, kO, &eHsqn)
+var s3FKu = s(&i3FKu, nil, &t10, kO, &e3FKu)
+var sGfo1 = s(&iGfo1, nil, &t11, kO, &eGfo1)
+var s9fbd = s(&i9fbd, nil, &t12, kO, &e9fbd)
+var svbX4 = s(&ivbX4, nil, &t13, kO, &evbX4)
+var slj0M = s(&ilj0M, nil, &t14, kO, &elj0M)
+var sasjA = s(&iasjA, nil, &t15, kO, &easjA)
+var sLOUW = s(&iLOUW, nil, &t16, kO, &eLOUW)
+var sTLyK = s(&iTLyK, nil, &t17, kO, &eTLyK)
+var s8LMT = s(&i8LMT, nil, &t18, kO, &e8LMT)
+var sxJYe = s(&ixJYe, nil, &t19, kO, &exJYe)
+var suxpD = s(&iuxpD, nil, &t20, kO, &euxpD)
+var sQh4b = s(&iQh4b, nil, &t21, kO, &eQh4b)
+var shKuM = s(&ihKuM, nil, &t22, kO, &ehKuM)
+var s8vzU = s(&i8vzU, nil, &t23, kO, &e8vzU)
+var s8p2r = s(&i8p2r, nil, &t24, kO, &e8p2r)
+var s4pgw = s(&i4pgw, nil, &t25, kO, &e4pgw)
+var sxoM7 = s(&ixoM7, nil, &t26, kO, &exoM7)
+var sWtDa = s(&iWtDa, nil, &t27, kO, &eWtDa)
+var sbYxL = s(&ibYxL, nil, &t28, kO, &ebYxL)
+var seKqz = s(&ieKqz, nil, &t29, kO, &eeKqz)
+var s1OnW = s(&i1OnW, nil, &t30, kO, &e1OnW)
+var slLIh = s(&ilLIh, nil, &t31, kO, &elLIh)
+var smWoj = s(&imWoj, nil, &t32, kO, &emWoj)
+var sTZxp = s(&iTZxp, nil, &t33, kO, &eTZxp)
+var sC5UG = s(&iC5UG, nil, &t34, kO, &eC5UG)
+var sJiXs = s(&iJiXs, nil, &t35, kO, &eJiXs)
+var se7g0 = s(&ie7g0, nil, &t36, kO, &ee7g0)
+var saErG = s(&iaErG, nil, &t37, kO, &eaErG)
+var sqZ2B = s(&iqZ2B, nil, &t38, kO, &eqZ2B)
+var sQTTq = s(&iQTTq, nil, &t39, kO, &eQTTq)
+var sywTR = s(&iywTR, nil, &t40, kO, &eywTR)
+var sWw3c = s(&iWw3c, nil, &t41, kO, &eWw3c)
+var sWuSY = s(&iWuSY, nil, &t42, kO, &eWuSY)
+var sTUME = s(&iTUME, nil, &t43, kO, &eTUME)
+var spG0y = s(&ipG0y, nil, &t44, kO, &epG0y)
+var sSEth = s(&iSEth, nil, &t45, kO, &eSEth)
+var s7IwQ = s(&i7IwQ, nil, &t46, kO, &e7IwQ)
+var srEWI = s(&irEWI, nil, &t47, kO, &erEWI)
+var sLeOr = s(&iLeOr, nil, &t48, kO, &eLeOr)
+var s5BM8 = s(&i5BM8, nil, &t49, kO, &e5BM8)
+var sHAP5 = s(&iHAP5, nil, &t50, kO, &eHAP5)
+var s61V7 = s(&i61V7, nil, &t51, kO, &e61V7)
+var sv8Vi = s(&iv8Vi, nil, &t52, kO, &ev8Vi)
+var srB65 = s(&irB65, nil, &t53, kO, &erB65)
+var sUNRB = s(&iUNRB, nil, &t54, kO, &eUNRB)
+var sqnuT = s(&iqnuT, nil, &t55, kO, &eqnuT)
+var srYJH = s(&irYJH, nil, &t56, kO, &erYJH)
+var sEKYz = s(&iEKYz, nil, &t57, kO, &eEKYz)
+var sBMk9 = s(&iBMk9, nil, &t58, kO, &eBMk9)
+var sdtcu = s(&idtcu, nil, &t59, kO, &edtcu)
+var syKqh = s(&iyKqh, nil, &t60, kO, &eyKqh)
+var sI4rJ = s(&iI4rJ, nil, &t61, kO, &eI4rJ)
+var suhLV = s(&iuhLV, nil, &t62, kO, &euhLV)
+var sEloM = s(&iEloM, nil, nil, kV, &eEloM)
+var srhKV = s(&irhKV, &mrhKV, &t63, kT, &erhKV)
+var s9HDR = f("Code", &iqfQd, &mqfQd, nil, ke, &e9HDR)
+var sxSnA = f("Message", &iLdlk, nil, nil, ks, &exSnA)
+var sQoNu = s(&iQoNu, &mQoNu, nil, kT, &eQoNu)
+var sqxS9 = f("AwsAccountId", &iLdlk, nil, nil, ks, &eqxS9)
+var sf6nY = f("AccountId", &iLdlk, nil, nil, ks, &ef6nY)
+var swluN = f("Name", &iLdlk, nil, nil, ks, &ewluN)
+var sQRL2 = f("AccountType", &ikj9h, &mkj9h, nil, ke, &eQRL2)
+var stPru = f("CreatedTimestamp", &ierLV, nil, &t64, kt, &etPru)
+var sQQsG = f("DefaultLicense", &iUPPP, &mUPPP, nil, ke, &eQQsG)
+var sDgsX = f("SupportedLicenses", &ivMdF, &mvMdF, nil, kL, &eDgsX)
+var se7Vx = f("AccountStatus", &iyHvt, &myHvt, nil, ke, &ee7Vx)
+var sYcSZ = f("SigninDelegateGroups", &ixKAB, &mxKAB, nil, kL, &eYcSZ)
+var s7V3s = s(&i7V3s, &m7V3s, nil, kL, &e7V3s)
+var scZuf = f("member", &iQoNu, &mQoNu, nil, kT, &ecZuf)
+var sjeT1 = s(&ijeT1, nil, nil, ks, &ejeT1)
+var s56yS = s(&i56yS, &m56yS, nil, kT, &e56yS)
+var sabo6 = f("DisableRemoteControl", &iQ92R, nil, nil, kz, &eabo6)
+var sTCbT = f("EnableDialOut", &iQ92R, nil, nil, kz, &eTCbT)
+var syHvt = s(&iyHvt, &myHvt, nil, ke, &eyHvt)
+var sllgD = f("Suspended", &pUnit, nil, nil, kT, &ellgD)
+var s7yxU = f("Active", &pUnit, nil, nil, kT, &e7yxU)
+var skj9h = s(&ikj9h, &mkj9h, nil, ke, &ekj9h)
+var snodA = f("Team", &pUnit, nil, nil, kT, &enodA)
+var sxXSM = f("EnterpriseDirectory", &pUnit, nil, nil, kT, &exXSM)
+var sX7N2 = f("EnterpriseLWA", &pUnit, nil, nil, kT, &eX7N2)
+var s8yUx = f("EnterpriseOIDC", &pUnit, nil, nil, kT, &e8yUx)
+var sSN5W = s(&iSN5W, &mSN5W, nil, kT, &eSN5W)
+var szhLS = f("IsAlexaForBusinessEnabled", &iQ92R, nil, nil, kz, &ezhLS)
+var s9Dsz = f("AlexaForBusinessRoomArn", &ioSOf, nil, &t65, ks, &e9Dsz)
+var s0Ti5 = s(&i0Ti5, nil, nil, ks, &e0Ti5)
+var sfMKj = s(&ifMKj, &mfMKj, &t66, kT, &efMKj)
+var sj1zz = f("Code", &iqfQd, &mqfQd, nil, ke, &ej1zz)
+var sAEtf = f("Message", &iLdlk, nil, nil, ks, &eAEtf)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var s56JC = s(&i56JC, &m56JC, nil, kT, &e56JC)
+var sdI4A = f("BotId", &iLdlk, nil, nil, ks, &edI4A)
+var ssAs8 = f("UserId", &iLdlk, nil, nil, ks, &esAs8)
+var sIJ95 = f("DisplayName", &ioSOf, nil, &t65, ks, &eIJ95)
+var sykMO = f("BotType", &i0Dq0, &m0Dq0, nil, ke, &eykMO)
+var scgBM = f("Disabled", &iZMQT, nil, nil, kz, &ecgBM)
+var sOHjS = f("CreatedTimestamp", &ierLV, nil, &t64, kt, &eOHjS)
+var s95h7 = f("UpdatedTimestamp", &ierLV, nil, &t64, kt, &e95h7)
+var sXZ4b = f("BotEmail", &ioSOf, nil, &t65, ks, &eXZ4b)
+var synhN = f("SecurityToken", &ioSOf, nil, &t65, ks, &eynhN)
+var sKmRm = s(&iKmRm, &mKmRm, nil, kL, &eKmRm)
+var s9RNX = f("member", &i56JC, &m56JC, nil, kT, &e9RNX)
+var s0Dq0 = s(&i0Dq0, &m0Dq0, nil, ke, &e0Dq0)
+var syqig = f("ChatBot", &pUnit, nil, nil, kT, &eyqig)
+var stJaq = s(&itJaq, &mtJaq, nil, kT, &etJaq)
+var srVMb = f("CdrBucket", &iLdlk, nil, nil, ks, &erVMb)
+var sDeCh = s(&iDeCh, nil, &t67, ks, &eDeCh)
+var sndHr = s(&indHr, &mndHr, nil, ke, &endHr)
+var sp9DI = f("Unassigned", &pUnit, nil, nil, kT, &ep9DI)
+var sKe91 = f("UpdateInProgress", &pUnit, nil, nil, kT, &eKe91)
+var sLDJx = f("UpdateSucceeded", &pUnit, nil, nil, kT, &eLDJx)
+var s89xa = f("UpdateFailed", &pUnit, nil, nil, kT, &e89xa)
+var sdzfO = s(&idzfO, nil, &t67, ks, &edzfO)
+var srXRE = s(&irXRE, &mrXRE, &t68, kT, &erXRE)
+var sc5iI = f("Code", &iqfQd, &mqfQd, nil, ke, &ec5iI)
+var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var snPHh = s(&inPHh, &mnPHh, nil, kT, &enPHh)
+var s31kH = f("RetentionDays", &iie14, nil, nil, ki, &e31kH)
+var s2xuB = s(&i2xuB, nil, &t67, ks, &e2xuB)
+var sQQMZ = s(&iQQMZ, &mQQMZ, nil, kL, &eQQMZ)
+var sQJ8B = f("member", &i2xuB, nil, &t65, ks, &eQJ8B)
+var sjfig = s(&ijfig, nil, &t67, ks, &ejfig)
+var swLAH = s(&iwLAH, &mwLAH, nil, ke, &ewLAH)
+var sysU7 = f("NotSent", &pUnit, nil, nil, kT, &eysU7)
+var sPBNg = f("Sent", &pUnit, nil, nil, kT, &ePBNg)
+var sHcQZ = f("Failed", &pUnit, nil, nil, kT, &eHcQZ)
+var sqfQd = s(&iqfQd, &mqfQd, nil, ke, &eqfQd)
+var smEX4 = f("BadRequest", &pUnit, nil, nil, kT, &emEX4)
+var sLPuM = f("Conflict", &pUnit, nil, nil, kT, &eLPuM)
+var sC1GH = f("Forbidden", &pUnit, nil, nil, kT, &eC1GH)
+var sRC3z = f("NotFound", &pUnit, nil, nil, kT, &eRC3z)
+var stBIt = f("PreconditionFailed", &pUnit, nil, nil, kT, &etBIt)
+var sgsN3 = f("ResourceLimitExceeded", &pUnit, nil, nil, kT, &egsN3)
+var skQwl = f("ServiceFailure", &pUnit, nil, nil, kT, &ekQwl)
+var swWiL = f("AccessDenied", &pUnit, nil, nil, kT, &ewWiL)
+var szvx5 = f("ServiceUnavailable", &pUnit, nil, nil, kT, &ezvx5)
+var sq8Ab = f("Throttled", &pUnit, nil, nil, kT, &eq8Ab)
+var sfbtG = f("Throttling", &pUnit, nil, nil, kT, &efbtG)
+var ssHkg = f("Unauthorized", &pUnit, nil, nil, kT, &esHkg)
+var sYrOI = f("Unprocessable", &pUnit, nil, nil, kT, &eYrOI)
+var s5QDY = f("VoiceConnectorGroupAssociationsExist", &pUnit, nil, nil, kT, &e5QDY)
+var s9Mqg = f("PhoneNumberAssociationsExist", &pUnit, nil, nil, kT, &e9Mqg)
+var sPj8u = s(&iPj8u, &mPj8u, nil, kT, &ePj8u)
+var sr9lS = f("BotId", &iLdlk, nil, nil, ks, &er9lS)
+var snYzA = f("OutboundEventsHTTPSEndpoint", &ioSOf, nil, &t65, ks, &enYzA)
+var sSh5w = f("LambdaFunctionArn", &ioSOf, nil, &t65, ks, &eSh5w)
+var sjwP3 = s(&ijwP3, &mjwP3, &t63, kT, &ejwP3)
+var sGhqy = f("Code", &iqfQd, &mqfQd, nil, ke, &eGhqy)
+var soMT2 = f("Message", &iLdlk, nil, nil, ks, &eoMT2)
+var syMuy = s(&iyMuy, nil, nil, ks, &eyMuy)
+var sSb4s = s(&iSb4s, &mSb4s, nil, kT, &eSb4s)
+var syGE2 = f("InviteId", &iLdlk, nil, nil, ks, &eyGE2)
+var scbbc = f("Status", &ixYiU, &mxYiU, nil, ke, &ecbbc)
+var sa6I5 = f("EmailAddress", &ijfig, nil, &t65, ks, &ea6I5)
+var saYym = f("EmailStatus", &iwLAH, &mwLAH, nil, ke, &eaYym)
+var sOqHA = s(&iOqHA, &mOqHA, nil, kL, &eOqHA)
+var sODhk = f("member", &iSb4s, &mSb4s, nil, kT, &eODhk)
+var sxYiU = s(&ixYiU, &mxYiU, nil, ke, &exYiU)
+var sVdiW = f("Pending", &pUnit, nil, nil, kT, &eVdiW)
+var sbFd2 = f("Accepted", &pUnit, nil, nil, kT, &ebFd2)
+var sg9Be = f("Failed", &pUnit, nil, nil, kT, &eg9Be)
+var serLV = s(&ierLV, nil, &t69, kt, &eerLV)
+var s3gkA = s(&i3gkA, nil, &t67, ks, &e3gkA)
+var sUPPP = s(&iUPPP, &mUPPP, nil, ke, &eUPPP)
+var sKvhq = f("Basic", &pUnit, nil, nil, kT, &eKvhq)
+var sRjMg = f("Plus", &pUnit, nil, nil, kT, &eRjMg)
+var srDxi = f("Pro", &pUnit, nil, nil, kT, &erDxi)
+var spVli = f("ProTrial", &pUnit, nil, nil, kT, &epVli)
+var svMdF = s(&ivMdF, &mvMdF, nil, kL, &evMdF)
+var silep = f("member", &iUPPP, &mUPPP, nil, ke, &eilep)
+var sXYLH = s(&iXYLH, &mXYLH, nil, kT, &eXYLH)
+var ssAt7 = f("MemberId", &i5PaG, nil, nil, ks, &esAt7)
+var sFdaU = f("MemberType", &iuztJ, &muztJ, nil, ke, &eFdaU)
+var swkgY = f("Email", &ioSOf, nil, &t65, ks, &ewkgY)
+var sM7OL = f("FullName", &ioSOf, nil, &t65, ks, &eM7OL)
+var s3tAZ = f("AccountId", &i5PaG, nil, nil, ks, &e3tAZ)
+var sEJpi = s(&iEJpi, &mEJpi, nil, kT, &eEJpi)
+var spNHX = f("MemberId", &i5PaG, nil, nil, ks, &epNHX)
+var s3q8g = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &e3q8g)
+var sIaZX = f("ErrorMessage", &iLdlk, nil, nil, ks, &eIaZX)
+var sSYGj = s(&iSYGj, &mSYGj, nil, kL, &eSYGj)
+var sWxOU = f("member", &iEJpi, &mEJpi, nil, kT, &eWxOU)
+var svEnq = s(&ivEnq, &mvEnq, nil, kT, &evEnq)
+var sWvTo = f("MemberId", &i5PaG, nil, nil, ks, &eWvTo)
+var sQLTa = f("Role", &izZkM, &mzZkM, nil, ke, &eQLTa)
+var sIwah = s(&iIwah, &mIwah, nil, kL, &eIwah)
+var sGefi = f("member", &ivEnq, &mvEnq, nil, kT, &eGefi)
+var suztJ = s(&iuztJ, &muztJ, nil, ke, &euztJ)
+var sUNwh = f("User", &pUnit, nil, nil, kT, &eUNwh)
+var sx5Pa = f("Bot", &pUnit, nil, nil, kT, &ex5Pa)
+var sP7yA = f("Webhook", &pUnit, nil, nil, kT, &eP7yA)
+var s5PaG = s(&i5PaG, nil, nil, ks, &e5PaG)
+var ssEGq = s(&isEGq, &msEGq, nil, kL, &esEGq)
+var swjyp = f("member", &iLdlk, nil, nil, ks, &ewjyp)
+var soXX2 = s(&ioXX2, &moXX2, &t70, kT, &eoXX2)
+var sOIS2 = f("Code", &iqfQd, &mqfQd, nil, ke, &eOIS2)
+var sXmQ2 = f("Message", &iLdlk, nil, nil, ks, &eXmQ2)
+var sZMQT = s(&iZMQT, nil, nil, kz, &eZMQT)
+var sS5uL = s(&iS5uL, &mS5uL, nil, kT, &eS5uL)
+var sOa3U = f("E164PhoneNumber", &i2xuB, nil, &t65, ks, &eOa3U)
+var sincu = f("Status", &i5oNU, &m5oNU, nil, ke, &eincu)
+var sUdh3 = s(&iUdh3, &mUdh3, nil, kL, &eUdh3)
+var sngTK = f("member", &iS5uL, &mS5uL, nil, kT, &engTK)
+var s5oNU = s(&i5oNU, &m5oNU, nil, ke, &e5oNU)
+var sFeuN = f("Processing", &pUnit, nil, nil, kT, &eFeuN)
+var sQ6df = f("Acquired", &pUnit, nil, nil, kT, &eQ6df)
+var sAs74 = f("Failed", &pUnit, nil, nil, kT, &eAs74)
+var sW119 = s(&iW119, &mW119, nil, kT, &eW119)
+var sCUSH = f("PhoneNumberId", &iLdlk, nil, nil, ks, &eCUSH)
+var suez6 = f("E164PhoneNumber", &i2xuB, nil, &t65, ks, &euez6)
+var sFkl4 = f("Country", &i0Ti5, nil, nil, ks, &eFkl4)
+var sbyaI = f("Type", &ijmIy, &mjmIy, nil, ke, &ebyaI)
+var saOqz = f("ProductType", &ifHm8, &mfHm8, nil, ke, &eaOqz)
+var sjBEm = f("Status", &ihq20, &mhq20, nil, ke, &ejBEm)
+var sJwXc = f("Capabilities", &iap52, &map52, nil, kT, &eJwXc)
+var sezL0 = f("Associations", &ivJQ8, &mvJQ8, nil, kL, &eezL0)
+var swXVV = f("CallingName", &iDeCh, nil, &t65, ks, &ewXVV)
+var s70O5 = f("CallingNameStatus", &indHr, &mndHr, nil, ke, &e70O5)
+var sLq6C = f("CreatedTimestamp", &ierLV, nil, &t64, kt, &eLq6C)
+var sZDSQ = f("UpdatedTimestamp", &ierLV, nil, &t64, kt, &eZDSQ)
+var skZRf = f("DeletionTimestamp", &ierLV, nil, &t64, kt, &ekZRf)
+var sczKz = s(&iczKz, &mczKz, nil, kT, &eczKz)
+var sUGRD = f("Value", &iLdlk, nil, nil, ks, &eUGRD)
+var sdCez = f("Name", &i1uK8, &m1uK8, nil, ke, &edCez)
+var sTDcw = f("AssociatedTimestamp", &ierLV, nil, &t64, kt, &eTDcw)
+var svJQ8 = s(&ivJQ8, &mvJQ8, nil, kL, &evJQ8)
+var sRZyJ = f("member", &iczKz, &mczKz, nil, kT, &eRZyJ)
+var s1uK8 = s(&i1uK8, &m1uK8, nil, ke, &e1uK8)
+var sGBRW = f("AccountId", &pUnit, nil, nil, kT, &eGBRW)
+var sF6tt = f("UserId", &pUnit, nil, nil, kT, &eF6tt)
+var sOhyO = f("VoiceConnectorId", &pUnit, nil, nil, kT, &eOhyO)
+var swWxF = f("VoiceConnectorGroupId", &pUnit, nil, nil, kT, &ewWxF)
+var sWEvh = f("SipRuleId", &pUnit, nil, nil, kT, &eWEvh)
+var sap52 = s(&iap52, &map52, nil, kT, &eap52)
+var s5tLM = f("InboundCall", &iZMQT, nil, nil, kz, &e5tLM)
+var sJMAp = f("OutboundCall", &iZMQT, nil, nil, kz, &eJMAp)
+var seC9i = f("InboundSMS", &iZMQT, nil, nil, kz, &eeC9i)
+var sGeRa = f("OutboundSMS", &iZMQT, nil, nil, kz, &eGeRa)
+var sp4UK = f("InboundMMS", &iZMQT, nil, nil, kz, &ep4UK)
+var sPJF7 = f("OutboundMMS", &iZMQT, nil, nil, kz, &ePJF7)
+var skNMW = s(&ikNMW, &mkNMW, nil, kL, &ekNMW)
+var sGkxN = f("member", &iW4nO, &mW4nO, nil, kT, &eGkxN)
+var sW4nO = s(&iW4nO, &mW4nO, nil, kT, &eW4nO)
+var sKk5Z = f("CountryCode", &i0Ti5, nil, nil, ks, &eKk5Z)
+var siaUL = f("SupportedPhoneNumberTypes", &imPdU, &mmPdU, nil, kL, &eiaUL)
+var s4oqo = s(&i4oqo, &m4oqo, nil, kT, &e4oqo)
+var sLw0p = f("PhoneNumberId", &i5PaG, nil, nil, ks, &eLw0p)
+var syaAH = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &eyaAH)
+var sSqLi = f("ErrorMessage", &iLdlk, nil, nil, ks, &eSqLi)
+var szaEw = s(&izaEw, &mzaEw, nil, kL, &ezaEw)
+var sHgMm = f("member", &i4oqo, &m4oqo, nil, kT, &eHgMm)
+var sM3BN = s(&iM3BN, &mM3BN, nil, kL, &eM3BN)
+var sQhkg = f("member", &iW119, &mW119, nil, kT, &eQhkg)
+var smI1l = s(&imI1l, nil, nil, ki, &emI1l)
+var sg92S = s(&ig92S, &mg92S, nil, kT, &eg92S)
+var s3P1G = f("PhoneNumberOrderId", &iyMuy, nil, nil, ks, &e3P1G)
+var sAP12 = f("ProductType", &ifHm8, &mfHm8, nil, ke, &eAP12)
+var sACkf = f("Status", &iAR5W, &mAR5W, nil, ke, &eACkf)
+var sh3iZ = f("OrderedPhoneNumbers", &iUdh3, &mUdh3, nil, kL, &eh3iZ)
+var s0eIi = f("CreatedTimestamp", &ierLV, nil, &t64, kt, &e0eIi)
+var s4y02 = f("UpdatedTimestamp", &ierLV, nil, &t64, kt, &e4y02)
+var sEoTm = s(&iEoTm, &mEoTm, nil, kL, &eEoTm)
+var spdn3 = f("member", &ig92S, &mg92S, nil, kT, &epdn3)
+var sAR5W = s(&iAR5W, &mAR5W, nil, ke, &eAR5W)
+var sH55o = f("Processing", &pUnit, nil, nil, kT, &eH55o)
+var sa2uT = f("Successful", &pUnit, nil, nil, kT, &ea2uT)
+var sp5PS = f("Failed", &pUnit, nil, nil, kT, &ep5PS)
+var sH92M = f("Partial", &pUnit, nil, nil, kT, &eH92M)
+var sfHm8 = s(&ifHm8, &mfHm8, nil, ke, &efHm8)
+var sJS4r = f("BusinessCalling", &pUnit, nil, nil, kT, &eJS4r)
+var sdoMW = f("VoiceConnector", &pUnit, nil, nil, kT, &edoMW)
+var svfn8 = f("SipMediaApplicationDialIn", &pUnit, nil, nil, kT, &evfn8)
+var shq20 = s(&ihq20, &mhq20, nil, ke, &ehq20)
+var sSnWj = f("AcquireInProgress", &pUnit, nil, nil, kT, &eSnWj)
+var sMuJA = f("AcquireFailed", &pUnit, nil, nil, kT, &eMuJA)
+var skFPp = f("Unassigned", &pUnit, nil, nil, kT, &ekFPp)
+var svzD2 = f("Assigned", &pUnit, nil, nil, kT, &evzD2)
+var sf95i = f("ReleaseInProgress", &pUnit, nil, nil, kT, &ef95i)
+var sr8kh = f("DeleteInProgress", &pUnit, nil, nil, kT, &er8kh)
+var saTZT = f("ReleaseFailed", &pUnit, nil, nil, kT, &eaTZT)
+var seVO9 = f("DeleteFailed", &pUnit, nil, nil, kT, &eeVO9)
+var sjmIy = s(&ijmIy, &mjmIy, nil, ke, &ejmIy)
+var sIfMd = f("Local", &pUnit, nil, nil, kT, &eIfMd)
+var srgiR = f("TollFree", &pUnit, nil, nil, kT, &ergiR)
+var smPdU = s(&imPdU, &mmPdU, nil, kL, &emPdU)
+var s0cea = f("member", &ijmIy, &mjmIy, nil, ke, &e0cea)
+var siUna = s(&iiUna, nil, nil, ki, &eiUna)
+var sbhVw = s(&ibhVw, &mbhVw, nil, ke, &ebhVw)
+var sMFe9 = f("Unregistered", &pUnit, nil, nil, kT, &eMFe9)
+var s9VuF = f("Registered", &pUnit, nil, nil, kT, &e9VuF)
+var sVwQS = f("Suspended", &pUnit, nil, nil, kT, &eVwQS)
+var srvnm = s(&irvnm, &mrvnm, &t66, kT, &ervnm)
+var srcDH = f("Code", &iqfQd, &mqfQd, nil, ke, &ercDH)
+var sEM4s = f("Message", &iLdlk, nil, nil, ks, &eEM4s)
+var sV0Re = s(&iV0Re, nil, nil, ki, &eV0Re)
+var sie14 = s(&iie14, nil, nil, ki, &eie14)
+var sVq4p = s(&iVq4p, &mVq4p, nil, kT, &eVq4p)
+var sXwEt = f("RoomRetentionSettings", &idAiI, &mdAiI, nil, kT, &eXwEt)
+var sbZJy = f("ConversationRetentionSettings", &inPHh, &mnPHh, nil, kT, &ebZJy)
+var sjSCQ = s(&ijSCQ, &mjSCQ, nil, kT, &ejSCQ)
+var sLGRg = f("RoomId", &i5PaG, nil, nil, ks, &eLGRg)
+var sJ9yJ = f("Name", &ioSOf, nil, &t65, ks, &eJ9yJ)
+var sX7Bn = f("AccountId", &i5PaG, nil, nil, ks, &eX7Bn)
+var sqp5P = f("CreatedBy", &i5PaG, nil, nil, ks, &eqp5P)
+var sfn9z = f("CreatedTimestamp", &ierLV, nil, &t64, kt, &efn9z)
+var sSFXZ = f("UpdatedTimestamp", &ierLV, nil, &t64, kt, &eSFXZ)
+var sznSz = s(&iznSz, &mznSz, nil, kL, &eznSz)
+var s6XRh = f("member", &ijSCQ, &mjSCQ, nil, kT, &e6XRh)
+var sPb8k = s(&iPb8k, &mPb8k, nil, kT, &ePb8k)
+var sLbHU = f("RoomId", &i5PaG, nil, nil, ks, &eLbHU)
+var sJAOr = f("Member", &iXYLH, &mXYLH, nil, kT, &eJAOr)
+var sSXzu = f("Role", &izZkM, &mzZkM, nil, ke, &eSXzu)
+var sXxQK = f("InvitedBy", &i5PaG, nil, nil, ks, &eXxQK)
+var sbjUr = f("UpdatedTimestamp", &ierLV, nil, &t64, kt, &ebjUr)
+var sITGG = s(&iITGG, &mITGG, nil, kL, &eITGG)
+var snWQO = f("member", &iPb8k, &mPb8k, nil, kT, &enWQO)
+var szZkM = s(&izZkM, &mzZkM, nil, ke, &ezZkM)
+var sdmOy = f("Administrator", &pUnit, nil, nil, kT, &edmOy)
+var sWY56 = f("Member", &pUnit, nil, nil, kT, &eWY56)
+var sdAiI = s(&idAiI, &mdAiI, nil, kT, &edAiI)
+var se2tV = f("RetentionDays", &iie14, nil, nil, ki, &ee2tV)
+var soSOf = s(&ioSOf, nil, &t67, ks, &eoSOf)
+var sIBXE = s(&iIBXE, &mIBXE, &t71, kT, &eIBXE)
+var sipMz = f("Code", &iqfQd, &mqfQd, nil, ke, &eipMz)
+var sakln = f("Message", &iLdlk, nil, nil, ks, &eakln)
+var sywKk = s(&iywKk, &mywKk, &t72, kT, &eywKk)
+var siIOT = f("Code", &iqfQd, &mqfQd, nil, ke, &eiIOT)
+var sdz7I = f("Message", &iLdlk, nil, nil, ks, &edz7I)
+var sYXYy = s(&iYXYy, &mYXYy, nil, kT, &eYXYy)
+var sS68T = f("GroupName", &i5PaG, nil, nil, ks, &eS68T)
+var sxKAB = s(&ixKAB, &mxKAB, nil, kL, &exKAB)
+var s6PZs = f("member", &iYXYy, &mYXYy, nil, kT, &e6PZs)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sSDZ9 = s(&iSDZ9, &mSDZ9, nil, kT, &eSDZ9)
+var sPcaB = f("InboundCalling", &iQ92R, nil, nil, kz, &ePcaB)
+var s7Ea0 = f("OutboundCalling", &iQ92R, nil, nil, kz, &e7Ea0)
+var sVTH0 = f("SMS", &iQ92R, nil, nil, kz, &eVTH0)
+var sa63L = s(&ia63L, &ma63L, &t73, kT, &ea63L)
+var saAx9 = f("Code", &iqfQd, &mqfQd, nil, ke, &eaAx9)
+var sUpUB = f("Message", &iLdlk, nil, nil, ks, &eUpUB)
+var sW0gs = s(&iW0gs, nil, nil, ks, &eW0gs)
+var sQAZw = s(&iQAZw, &mQAZw, &t74, kT, &eQAZw)
+var s9xDa = f("Code", &iqfQd, &mqfQd, nil, ke, &e9xDa)
+var sTxLh = f("Message", &iLdlk, nil, nil, ks, &eTxLh)
+var siLZG = s(&iiLZG, &miLZG, &t75, kT, &eiLZG)
+var sPPhs = f("Code", &iqfQd, &mqfQd, nil, ke, &ePPhs)
+var s5WXG = f("Message", &iLdlk, nil, nil, ks, &e5WXG)
+var s1mSe = s(&i1mSe, &m1mSe, nil, kT, &e1mSe)
+var stxTc = f("PhoneNumberId", &i5PaG, nil, nil, ks, &etxTc)
+var s4nRj = f("ProductType", &ifHm8, &mfHm8, nil, ke, &e4nRj)
+var sfTfK = f("CallingName", &iDeCh, nil, &t65, ks, &efTfK)
+var sAM7p = s(&iAM7p, &mAM7p, nil, kL, &eAM7p)
+var s9YHU = f("member", &i1mSe, &m1mSe, nil, kT, &e9YHU)
+var sOFXG = s(&iOFXG, &mOFXG, nil, kT, &eOFXG)
+var sshkB = f("UserId", &i5PaG, nil, nil, ks, &eshkB)
+var seAET = f("LicenseType", &iUPPP, &mUPPP, nil, ke, &eeAET)
+var sYGx1 = f("UserType", &iZB06, &mZB06, nil, ke, &eYGx1)
+var sCmmA = f("AlexaForBusinessMetadata", &iSN5W, &mSN5W, nil, kT, &eCmmA)
+var sQ81I = s(&iQ81I, &mQ81I, nil, kL, &eQ81I)
+var sKyZ8 = f("member", &iOFXG, &mOFXG, nil, kT, &eKyZ8)
+var sv4Z4 = s(&iv4Z4, &mv4Z4, nil, kT, &ev4Z4)
+var syxQ3 = f("UserId", &iLdlk, nil, nil, ks, &eyxQ3)
+var s3CrL = f("AccountId", &iLdlk, nil, nil, ks, &e3CrL)
+var sQDFs = f("PrimaryEmail", &ijfig, nil, &t65, ks, &eQDFs)
+var sz7y8 = f("PrimaryProvisionedNumber", &ioSOf, nil, &t65, ks, &ez7y8)
+var sMzWI = f("DisplayName", &ioSOf, nil, &t65, ks, &eMzWI)
+var scZJr = f("LicenseType", &iUPPP, &mUPPP, nil, ke, &ecZJr)
+var sopiB = f("UserType", &iZB06, &mZB06, nil, ke, &eopiB)
+var s3x2A = f("UserRegistrationStatus", &ibhVw, &mbhVw, nil, ke, &e3x2A)
+var s56in = f("UserInvitationStatus", &ixYiU, &mxYiU, nil, ke, &e56in)
+var s4Q72 = f("RegisteredOn", &ierLV, nil, &t64, kt, &e4Q72)
+var s68SS = f("InvitedOn", &ierLV, nil, &t64, kt, &e68SS)
+var sCQnj = f("AlexaForBusinessMetadata", &iSN5W, &mSN5W, nil, kT, &eCQnj)
+var sZApA = f("PersonalPIN", &iLdlk, nil, nil, ks, &eZApA)
+var syCvC = s(&iyCvC, &myCvC, nil, kL, &eyCvC)
+var sbIw9 = f("member", &ijfig, nil, &t65, ks, &ebIw9)
+var sc7EP = s(&ic7EP, &mc7EP, nil, kT, &ec7EP)
+var sR5mJ = f("UserId", &i5PaG, nil, nil, ks, &eR5mJ)
+var sdtsP = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &edtsP)
+var sGRyf = f("ErrorMessage", &iLdlk, nil, nil, ks, &eGRyf)
+var sV8FC = s(&iV8FC, &mV8FC, nil, kL, &eV8FC)
+var sFRVE = f("member", &ic7EP, &mc7EP, nil, kT, &eFRVE)
+var sVJUs = s(&iVJUs, &mVJUs, nil, kL, &eVJUs)
+var s71fc = f("member", &i5PaG, nil, nil, ks, &e71fc)
+var sPeUI = s(&iPeUI, &mPeUI, nil, kL, &ePeUI)
+var sqH6q = f("member", &iv4Z4, &mv4Z4, nil, kT, &eqH6q)
+var sakzH = s(&iakzH, &makzH, nil, kT, &eakzH)
+var sdZFx = f("Telephony", &iSDZ9, &mSDZ9, nil, kT, &edZFx)
+var sZB06 = s(&iZB06, &mZB06, nil, ke, &eZB06)
+var sjT3L = f("PrivateUser", &pUnit, nil, nil, kT, &ejT3L)
+var scDyk = f("SharedDevice", &pUnit, nil, nil, kT, &ecDyk)
+var sg37I = s(&ig37I, &mg37I, nil, kT, &eg37I)
+var sxRU7 = f("CdrBucket", &iLdlk, nil, nil, ks, &exRU7)
+var swwmt = s(&iwwmt, &mwwmt, nil, kT, &ewwmt)
+var sTTvz = f("AccountId", &iLdlk, nil, &t76, ks, &eTTvz)
+var s6BIP = f("UserId", &iLdlk, nil, &t76, ks, &e6BIP)
+var sPU5b = f("E164PhoneNumber", &i2xuB, nil, &t65, ks, &ePU5b)
+var sxuMi = s(&ixuMi, nil, nil, kT, &exuMi)
+var sW5Ie = s(&iW5Ie, &mW5Ie, nil, kT, &eW5Ie)
+var sVbV0 = f("AccountId", &i5PaG, nil, &t76, ks, &eVbV0)
+var sQQCi = f("SigninDelegateGroups", &ixKAB, &mxKAB, nil, kL, &eQQCi)
+var syAto = s(&iyAto, nil, nil, kT, &eyAto)
+var sDgWJ = s(&iDgWJ, &mDgWJ, nil, kT, &eDgWJ)
+var sVb3v = f("AccountId", &i5PaG, nil, &t76, ks, &eVb3v)
+var smPGC = f("RoomId", &i5PaG, nil, &t76, ks, &emPGC)
+var sST8D = f("MembershipItemList", &iIwah, &mIwah, nil, kL, &eST8D)
+var sPrz6 = s(&iPrz6, &mPrz6, nil, kT, &ePrz6)
+var s7kJN = f("Errors", &iSYGj, &mSYGj, nil, kL, &e7kJN)
+var shjIp = s(&ihjIp, &mhjIp, nil, kT, &ehjIp)
+var sDOnu = f("PhoneNumberIds", &isEGq, &msEGq, nil, kL, &eDOnu)
+var sDk5u = s(&iDk5u, &mDk5u, nil, kT, &eDk5u)
+var sUZRK = f("PhoneNumberErrors", &izaEw, &mzaEw, nil, kL, &eUZRK)
+var sLLo5 = s(&iLLo5, &mLLo5, nil, kT, &eLLo5)
+var sADYg = f("AccountId", &i5PaG, nil, &t76, ks, &eADYg)
+var so1fp = f("UserIdList", &iVJUs, &mVJUs, nil, kL, &eo1fp)
+var sjK1R = s(&ijK1R, &mjK1R, nil, kT, &ejK1R)
+var sT0Tw = f("UserErrors", &iV8FC, &mV8FC, nil, kL, &eT0Tw)
+var sOvCg = s(&iOvCg, &mOvCg, nil, kT, &eOvCg)
+var sdjRm = f("AccountId", &i5PaG, nil, &t76, ks, &edjRm)
+var swRvy = f("UserIdList", &iVJUs, &mVJUs, nil, kL, &ewRvy)
+var s3u3j = s(&i3u3j, &m3u3j, nil, kT, &e3u3j)
+var s5rV1 = f("UserErrors", &iV8FC, &mV8FC, nil, kL, &e5rV1)
+var suIVk = s(&iuIVk, &muIVk, nil, kT, &euIVk)
+var siu19 = f("UpdatePhoneNumberRequestItems", &iAM7p, &mAM7p, nil, kL, &eiu19)
+var sPiA2 = s(&iPiA2, &mPiA2, nil, kT, &ePiA2)
+var s4YPv = f("PhoneNumberErrors", &izaEw, &mzaEw, nil, kL, &e4YPv)
+var s4epV = s(&i4epV, &m4epV, nil, kT, &e4epV)
+var sYF5o = f("AccountId", &i5PaG, nil, &t76, ks, &eYF5o)
+var sf90r = f("UpdateUserRequestItems", &iQ81I, &mQ81I, nil, kL, &ef90r)
+var swfei = s(&iwfei, &mwfei, nil, kT, &ewfei)
+var sXhvS = f("UserErrors", &iV8FC, &mV8FC, nil, kL, &eXhvS)
+var s03u4 = s(&i03u4, &m03u4, nil, kT, &e03u4)
+var szQro = f("Name", &ijeT1, nil, nil, ks, &ezQro)
+var se4Fw = s(&ie4Fw, &me4Fw, nil, kT, &ee4Fw)
+var s6jsI = f("Account", &iQoNu, &mQoNu, nil, kT, &e6jsI)
+var soW1Z = s(&ioW1Z, &moW1Z, nil, kT, &eoW1Z)
+var subMy = f("AccountId", &i5PaG, nil, &t76, ks, &eubMy)
+var sBHK6 = f("DisplayName", &ioSOf, nil, &t65, ks, &eBHK6)
+var sE3tt = f("Domain", &i5PaG, nil, nil, ks, &eE3tt)
+var s1IYW = s(&i1IYW, &m1IYW, nil, kT, &e1IYW)
+var s9eQg = f("Bot", &i56JC, &m56JC, nil, kT, &e9eQg)
+var sCFtz = s(&iCFtz, &mCFtz, nil, kT, &eCFtz)
+var s9Okv = f("MeetingId", &iyMuy, nil, &t76, ks, &e9Okv)
+var sxkyA = f("FromPhoneNumber", &i2xuB, nil, &t65, ks, &exkyA)
+var sv6F8 = f("ToPhoneNumber", &i2xuB, nil, &t65, ks, &ev6F8)
+var sOWYu = f("JoinToken", &i3gkA, nil, &t65, ks, &eOWYu)
+var s9Cep = s(&i9Cep, &m9Cep, nil, kT, &e9Cep)
+var shIo6 = f("TransactionId", &iyMuy, nil, nil, ks, &ehIo6)
+var sKwVL = s(&iKwVL, &mKwVL, nil, kT, &eKwVL)
+var snjpX = f("ProductType", &ifHm8, &mfHm8, nil, ke, &enjpX)
+var sAVRy = f("E164PhoneNumbers", &iQQMZ, &mQQMZ, nil, kL, &eAVRy)
+var sreDr = s(&ireDr, &mreDr, nil, kT, &ereDr)
+var syu9p = f("PhoneNumberOrder", &ig92S, &mg92S, nil, kT, &eyu9p)
+var sl56D = s(&il56D, &ml56D, nil, kT, &el56D)
+var sHC4j = f("AccountId", &i5PaG, nil, &t76, ks, &eHC4j)
+var sOm8I = f("Name", &ioSOf, nil, &t65, ks, &eOm8I)
+var shIpQ = f("ClientRequestToken", &idzfO, nil, &t65, ks, &ehIpQ)
+var sOy26 = s(&iOy26, &mOy26, nil, kT, &eOy26)
+var sNWJo = f("AccountId", &i5PaG, nil, &t76, ks, &eNWJo)
+var sp4Fx = f("RoomId", &i5PaG, nil, &t76, ks, &ep4Fx)
+var svvud = f("MemberId", &i5PaG, nil, nil, ks, &evvud)
+var sOlsh = f("Role", &izZkM, &mzZkM, nil, ke, &eOlsh)
+var s2q5B = s(&i2q5B, &m2q5B, nil, kT, &e2q5B)
+var sBOAJ = f("RoomMembership", &iPb8k, &mPb8k, nil, kT, &eBOAJ)
+var sr0HG = s(&ir0HG, &mr0HG, nil, kT, &er0HG)
+var sWI9I = f("Room", &ijSCQ, &mjSCQ, nil, kT, &eWI9I)
+var s76RU = s(&i76RU, &m76RU, nil, kT, &e76RU)
+var stPMy = f("AccountId", &i5PaG, nil, &t76, ks, &etPMy)
+var sJ5rR = f("Username", &iLdlk, nil, nil, ks, &eJ5rR)
+var saOOJ = f("Email", &ijfig, nil, &t65, ks, &eaOOJ)
+var sKC35 = f("UserType", &iZB06, &mZB06, nil, ke, &eKC35)
+var sxypG = s(&ixypG, &mxypG, nil, kT, &exypG)
+var shHFH = f("User", &iv4Z4, &mv4Z4, nil, kT, &ehHFH)
+var shEIp = s(&ihEIp, &mhEIp, nil, kT, &ehEIp)
+var sZWp8 = f("AccountId", &i5PaG, nil, &t76, ks, &eZWp8)
+var sCOtj = s(&iCOtj, nil, nil, kT, &eCOtj)
+var sfLf0 = s(&ifLf0, &mfLf0, nil, kT, &efLf0)
+var syZuJ = f("AccountId", &i5PaG, nil, &t76, ks, &eyZuJ)
+var sw0Sh = f("BotId", &i5PaG, nil, &t76, ks, &ew0Sh)
+var smpYK = s(&impYK, &mmpYK, nil, kT, &empYK)
+var sVX93 = f("PhoneNumberId", &iLdlk, nil, &t76, ks, &eVX93)
+var sq6Pc = s(&iq6Pc, &mq6Pc, nil, kT, &eq6Pc)
+var smSOE = f("AccountId", &i5PaG, nil, &t76, ks, &emSOE)
+var svlgB = f("RoomId", &i5PaG, nil, &t76, ks, &evlgB)
+var szLQy = s(&izLQy, &mzLQy, nil, kT, &ezLQy)
+var smewl = f("AccountId", &i5PaG, nil, &t76, ks, &emewl)
+var sRazQ = f("RoomId", &i5PaG, nil, &t76, ks, &eRazQ)
+var srV68 = f("MemberId", &i5PaG, nil, &t76, ks, &erV68)
+var sv0Bu = s(&iv0Bu, &mv0Bu, nil, kT, &ev0Bu)
+var s9W8p = f("AccountId", &iLdlk, nil, &t76, ks, &e9W8p)
+var sCfz8 = f("UserId", &iLdlk, nil, &t76, ks, &eCfz8)
+var sPVxq = s(&iPVxq, nil, nil, kT, &ePVxq)
+var s4EvA = s(&i4EvA, &m4EvA, nil, kT, &e4EvA)
+var si8EH = f("AccountId", &i5PaG, nil, &t76, ks, &ei8EH)
+var sQtPE = f("GroupNames", &isEGq, &msEGq, nil, kL, &eQtPE)
+var sREjf = s(&iREjf, nil, nil, kT, &eREjf)
+var sLZBP = s(&iLZBP, &mLZBP, nil, kT, &eLZBP)
+var sVrsA = f("AccountId", &i5PaG, nil, &t76, ks, &eVrsA)
+var sSCAG = s(&iSCAG, &mSCAG, nil, kT, &eSCAG)
+var sW6sr = f("Account", &iQoNu, &mQoNu, nil, kT, &eW6sr)
+var sYi5d = s(&iYi5d, &mYi5d, nil, kT, &eYi5d)
+var so0cP = f("AccountId", &i5PaG, nil, &t76, ks, &eo0cP)
+var sSNyc = s(&iSNyc, &mSNyc, nil, kT, &eSNyc)
+var spUVu = f("AccountSettings", &i56yS, &m56yS, nil, kT, &epUVu)
+var sB7om = s(&iB7om, &mB7om, nil, kT, &eB7om)
+var s90aB = f("AccountId", &i5PaG, nil, &t76, ks, &e90aB)
+var sApWm = f("BotId", &i5PaG, nil, &t76, ks, &eApWm)
+var sXxIj = s(&iXxIj, &mXxIj, nil, kT, &eXxIj)
+var s5wPF = f("Bot", &i56JC, &m56JC, nil, kT, &e5wPF)
+var sLYZ4 = s(&iLYZ4, &mLYZ4, nil, kT, &eLYZ4)
+var smNQm = f("AccountId", &i5PaG, nil, &t76, ks, &emNQm)
+var sBKNI = f("BotId", &i5PaG, nil, &t76, ks, &eBKNI)
+var sgx51 = s(&igx51, &mgx51, nil, kT, &egx51)
+var sez5s = f("EventsConfiguration", &iPj8u, &mPj8u, nil, kT, &eez5s)
+var sani0 = s(&iani0, &mani0, nil, kT, &eani0)
+var sO2J3 = f("BusinessCalling", &itJaq, &mtJaq, nil, kT, &eO2J3)
+var sokbD = f("VoiceConnector", &ig37I, &mg37I, nil, kT, &eokbD)
+var s3GV1 = s(&i3GV1, &m3GV1, nil, kT, &e3GV1)
+var sTSvp = f("PhoneNumberId", &iLdlk, nil, &t76, ks, &eTSvp)
+var s3nGu = s(&i3nGu, &m3nGu, nil, kT, &e3nGu)
+var sga8D = f("PhoneNumberOrderId", &iyMuy, nil, &t76, ks, &ega8D)
+var s8HTB = s(&i8HTB, &m8HTB, nil, kT, &e8HTB)
+var s656Z = f("PhoneNumberOrder", &ig92S, &mg92S, nil, kT, &e656Z)
+var sNx5B = s(&iNx5B, &mNx5B, nil, kT, &eNx5B)
+var shcnG = f("PhoneNumber", &iW119, &mW119, nil, kT, &ehcnG)
+var sqTWM = s(&iqTWM, &mqTWM, nil, kT, &eqTWM)
+var sBt5N = f("CallingName", &iDeCh, nil, &t65, ks, &eBt5N)
+var sBq6S = f("CallingNameUpdatedTimestamp", &ierLV, nil, &t64, kt, &eBq6S)
+var sWQvj = s(&iWQvj, &mWQvj, nil, kT, &eWQvj)
+var sRScL = f("AccountId", &i5PaG, nil, &t76, ks, &eRScL)
+var s8vbz = s(&i8vbz, &m8vbz, nil, kT, &e8vbz)
+var sQLRx = f("RetentionSettings", &iVq4p, &mVq4p, nil, kT, &eQLRx)
+var s5FZq = f("InitiateDeletionTimestamp", &ierLV, nil, &t64, kt, &e5FZq)
+var szDCa = s(&izDCa, &mzDCa, nil, kT, &ezDCa)
+var s7Utp = f("AccountId", &i5PaG, nil, &t76, ks, &e7Utp)
+var sRIuT = f("RoomId", &i5PaG, nil, &t76, ks, &eRIuT)
+var sfYff = s(&ifYff, &mfYff, nil, kT, &efYff)
+var s3bZ5 = f("Room", &ijSCQ, &mjSCQ, nil, kT, &e3bZ5)
+var sLYdM = s(&iLYdM, &mLYdM, nil, kT, &eLYdM)
+var s2Q7i = f("AccountId", &i5PaG, nil, &t76, ks, &e2Q7i)
+var s5zII = f("UserId", &i5PaG, nil, &t76, ks, &e5zII)
+var swjOh = s(&iwjOh, &mwjOh, nil, kT, &ewjOh)
+var sAigG = f("User", &iv4Z4, &mv4Z4, nil, kT, &eAigG)
+var swqLq = s(&iwqLq, &mwqLq, nil, kT, &ewqLq)
+var sdc3i = f("AccountId", &iLdlk, nil, &t76, ks, &edc3i)
+var sYehM = f("UserId", &iLdlk, nil, &t76, ks, &eYehM)
+var sLOM7 = s(&iLOM7, &mLOM7, nil, kT, &eLOM7)
+var syCpv = f("UserSettings", &iakzH, &makzH, nil, kT, &eyCpv)
+var sB8QY = s(&iB8QY, &mB8QY, nil, kT, &eB8QY)
+var sm7Pe = f("AccountId", &i5PaG, nil, &t76, ks, &em7Pe)
+var sgOCu = f("UserEmailList", &iyCvC, &myCvC, nil, kL, &egOCu)
+var s6CSC = f("UserType", &iZB06, &mZB06, nil, ke, &e6CSC)
+var sw55S = s(&iw55S, &mw55S, nil, kT, &ew55S)
+var sW9Wk = f("Invites", &iOqHA, &mOqHA, nil, kL, &eW9Wk)
+var s1yIz = s(&i1yIz, &m1yIz, nil, kT, &e1yIz)
+var sjP70 = f("Name", &ijeT1, nil, &t77, ks, &ejP70)
+var s94HA = f("UserEmail", &ijfig, nil, &t78, ks, &e94HA)
+var sIWAt = f("NextToken", &iLdlk, nil, &t79, ks, &eIWAt)
+var spXU0 = f("MaxResults", &iiUna, nil, &t80, ki, &epXU0)
+var siXS7 = s(&iiXS7, &miXS7, nil, kT, &eiXS7)
+var sDuNQ = f("Accounts", &i7V3s, &m7V3s, nil, kL, &eDuNQ)
+var sgPjV = f("NextToken", &iLdlk, nil, nil, ks, &egPjV)
+var sdIN2 = s(&idIN2, &mdIN2, nil, kT, &edIN2)
+var sI7xH = f("AccountId", &i5PaG, nil, &t76, ks, &eI7xH)
+var s0VV4 = f("MaxResults", &iV0Re, nil, &t80, ki, &e0VV4)
+var sYWoC = f("NextToken", &iLdlk, nil, &t79, ks, &eYWoC)
+var sGXaI = s(&iGXaI, &mGXaI, nil, kT, &eGXaI)
+var sFfDF = f("Bots", &iKmRm, &mKmRm, nil, kL, &eFfDF)
+var sNiFH = f("NextToken", &iLdlk, nil, nil, ks, &eNiFH)
+var s9Kpi = s(&i9Kpi, &m9Kpi, nil, kT, &e9Kpi)
+var sVFYM = f("NextToken", &iLdlk, nil, &t79, ks, &eVFYM)
+var sGDRV = f("MaxResults", &iV0Re, nil, &t80, ki, &eGDRV)
+var sz9PR = s(&iz9PR, &mz9PR, nil, kT, &ez9PR)
+var sPm9P = f("PhoneNumberOrders", &iEoTm, &mEoTm, nil, kL, &ePm9P)
+var sqXmv = f("NextToken", &iLdlk, nil, nil, ks, &eqXmv)
+var sSemQ = s(&iSemQ, &mSemQ, nil, kT, &eSemQ)
+var sf0TV = f("Status", &ihq20, &mhq20, &t81, ke, &ef0TV)
+var shStH = f("ProductType", &ifHm8, &mfHm8, &t82, ke, &ehStH)
+var seV0e = f("FilterName", &i1uK8, &m1uK8, &t83, ke, &eeV0e)
+var s7LoP = f("FilterValue", &iLdlk, nil, &t84, ks, &e7LoP)
+var s6sOG = f("MaxResults", &iV0Re, nil, &t80, ki, &e6sOG)
+var sRPo3 = f("NextToken", &iLdlk, nil, &t79, ks, &eRPo3)
+var sxlmv = s(&ixlmv, &mxlmv, nil, kT, &exlmv)
+var se097 = f("PhoneNumbers", &iM3BN, &mM3BN, nil, kL, &ee097)
+var sdWhR = f("NextToken", &iLdlk, nil, nil, ks, &edWhR)
+var swOkX = s(&iwOkX, &mwOkX, nil, kT, &ewOkX)
+var sS4BP = f("AccountId", &i5PaG, nil, &t76, ks, &eS4BP)
+var sVild = f("RoomId", &i5PaG, nil, &t76, ks, &eVild)
+var sLZEU = f("MaxResults", &iV0Re, nil, &t80, ki, &eLZEU)
+var sgJfz = f("NextToken", &iLdlk, nil, &t79, ks, &egJfz)
+var sNYca = s(&iNYca, &mNYca, nil, kT, &eNYca)
+var s4kaw = f("RoomMemberships", &iITGG, &mITGG, nil, kL, &e4kaw)
+var svIfE = f("NextToken", &iLdlk, nil, nil, ks, &evIfE)
+var sOcah = s(&iOcah, &mOcah, nil, kT, &eOcah)
+var s34hD = f("AccountId", &i5PaG, nil, &t76, ks, &e34hD)
+var sqipE = f("MemberId", &iLdlk, nil, &t85, ks, &eqipE)
+var s1UCf = f("MaxResults", &iV0Re, nil, &t80, ki, &e1UCf)
+var sGePT = f("NextToken", &iLdlk, nil, &t79, ks, &eGePT)
+var szdYq = s(&izdYq, &mzdYq, nil, kT, &ezdYq)
+var sWd5c = f("Rooms", &iznSz, &mznSz, nil, kL, &eWd5c)
+var syiTR = f("NextToken", &iLdlk, nil, nil, ks, &eyiTR)
+var sVxU9 = s(&iVxU9, &mVxU9, nil, kT, &eVxU9)
+var suTjB = f("ProductType", &ifHm8, &mfHm8, &t82, ke, &euTjB)
+var skSSY = s(&ikSSY, &mkSSY, nil, kT, &ekSSY)
+var sc8SN = f("PhoneNumberCountries", &ikNMW, &mkNMW, nil, kL, &ec8SN)
+var sSB9s = s(&iSB9s, &mSB9s, nil, kT, &eSB9s)
+var sLhxk = f("AccountId", &i5PaG, nil, &t76, ks, &eLhxk)
+var sj2bo = f("UserEmail", &ijfig, nil, &t78, ks, &ej2bo)
+var sjPEP = f("UserType", &iZB06, &mZB06, &t86, ke, &ejPEP)
+var sCXLK = f("MaxResults", &iiUna, nil, &t80, ki, &eCXLK)
+var sajtk = f("NextToken", &iLdlk, nil, &t79, ks, &eajtk)
+var s8GFG = s(&i8GFG, &m8GFG, nil, kT, &e8GFG)
+var sXsaM = f("Users", &iPeUI, &mPeUI, nil, kL, &eXsaM)
+var sf8JU = f("NextToken", &iLdlk, nil, nil, ks, &ef8JU)
+var s7UIo = s(&i7UIo, &m7UIo, nil, kT, &e7UIo)
+var sdK6K = f("AccountId", &i5PaG, nil, &t76, ks, &edK6K)
+var sdVkX = f("UserId", &i5PaG, nil, &t76, ks, &edVkX)
+var sIZDD = s(&iIZDD, nil, nil, kT, &eIZDD)
+var sCikx = s(&iCikx, &mCikx, nil, kT, &eCikx)
+var smqE6 = f("AccountId", &i5PaG, nil, &t76, ks, &emqE6)
+var sMWTV = f("BotId", &i5PaG, nil, &t76, ks, &eMWTV)
+var sfDYp = f("OutboundEventsHTTPSEndpoint", &ioSOf, nil, &t65, ks, &efDYp)
+var suSe7 = f("LambdaFunctionArn", &ioSOf, nil, &t65, ks, &euSe7)
+var sgxyp = s(&igxyp, &mgxyp, nil, kT, &egxyp)
+var sIuji = f("EventsConfiguration", &iPj8u, &mPj8u, nil, kT, &eIuji)
+var shACV = s(&ihACV, &mhACV, nil, kT, &ehACV)
+var sw5Si = f("AccountId", &i5PaG, nil, &t76, ks, &ew5Si)
+var sK3Ci = f("RetentionSettings", &iVq4p, &mVq4p, nil, kT, &eK3Ci)
+var su8bq = s(&iu8bq, &mu8bq, nil, kT, &eu8bq)
+var s71vv = f("RetentionSettings", &iVq4p, &mVq4p, nil, kT, &e71vv)
+var s9CNn = f("InitiateDeletionTimestamp", &ierLV, nil, &t64, kt, &e9CNn)
+var s1oiC = s(&i1oiC, &m1oiC, nil, kT, &e1oiC)
+var sFdhj = f("AccountId", &i5PaG, nil, &t76, ks, &eFdhj)
+var sXpeX = f("ConversationId", &i5PaG, nil, &t76, ks, &eXpeX)
+var s7Ozl = f("MessageId", &i5PaG, nil, &t76, ks, &e7Ozl)
+var sHybk = s(&iHybk, nil, nil, kT, &eHybk)
+var sqCA9 = s(&iqCA9, &mqCA9, nil, kT, &eqCA9)
+var sp8Mp = f("AccountId", &i5PaG, nil, &t76, ks, &ep8Mp)
+var sLKJ4 = f("RoomId", &i5PaG, nil, &t76, ks, &eLKJ4)
+var soMxw = f("MessageId", &i5PaG, nil, &t76, ks, &eoMxw)
+var spngB = s(&ipngB, nil, nil, kT, &epngB)
+var sOhbs = s(&iOhbs, &mOhbs, nil, kT, &eOhbs)
+var sJxeF = f("AccountId", &i5PaG, nil, &t76, ks, &eJxeF)
+var s6RBc = f("BotId", &i5PaG, nil, &t76, ks, &e6RBc)
+var srnSx = s(&irnSx, &mrnSx, nil, kT, &ernSx)
+var smiYL = f("Bot", &i56JC, &m56JC, nil, kT, &emiYL)
+var sN2PI = s(&iN2PI, &mN2PI, nil, kT, &eN2PI)
+var seUiq = f("AccountId", &i5PaG, nil, &t76, ks, &eeUiq)
+var sbSBj = f("UserId", &i5PaG, nil, &t76, ks, &ebSBj)
+var smKg9 = s(&imKg9, &mmKg9, nil, kT, &emKg9)
+var snUsX = f("User", &iv4Z4, &mv4Z4, nil, kT, &enUsX)
+var s69Ip = s(&i69Ip, &m69Ip, nil, kT, &e69Ip)
+var sOvkp = f("PhoneNumberId", &i5PaG, nil, &t76, ks, &eOvkp)
+var skQYz = s(&ikQYz, &mkQYz, nil, kT, &ekQYz)
+var sfXfO = f("PhoneNumber", &iW119, &mW119, nil, kT, &efXfO)
+var s1tN9 = s(&i1tN9, &m1tN9, nil, kT, &e1tN9)
+var sj14i = f("AreaCode", &iLdlk, nil, &t87, ks, &ej14i)
+var snRxq = f("City", &iLdlk, nil, &t88, ks, &enRxq)
+var s3XY3 = f("Country", &i0Ti5, nil, &t89, ks, &e3XY3)
+var sL9t0 = f("State", &iLdlk, nil, &t90, ks, &eL9t0)
+var sI8N5 = f("TollFreePrefix", &iW0gs, nil, &t91, ks, &eI8N5)
+var sBsQM = f("PhoneNumberType", &ijmIy, &mjmIy, &t92, ke, &eBsQM)
+var sTtPE = f("MaxResults", &imI1l, nil, &t80, ki, &eTtPE)
+var sU2ve = f("NextToken", &iLdlk, nil, &t79, ks, &eU2ve)
+var sJJyI = s(&iJJyI, &mJJyI, nil, kT, &eJJyI)
+var sl62B = f("E164PhoneNumbers", &iQQMZ, &mQQMZ, nil, kL, &el62B)
+var sY27O = f("NextToken", &iLdlk, nil, nil, ks, &eY27O)
+var siG46 = s(&iiG46, &miG46, nil, kT, &eiG46)
+var sXdIi = f("AccountId", &i5PaG, nil, &t76, ks, &eXdIi)
+var spqTD = f("Name", &ijeT1, nil, nil, ks, &epqTD)
+var sOGYF = f("DefaultLicense", &iUPPP, &mUPPP, nil, ke, &eOGYF)
+var scwoF = s(&icwoF, &mcwoF, nil, kT, &ecwoF)
+var s7LdW = f("Account", &iQoNu, &mQoNu, nil, kT, &e7LdW)
+var sLzh3 = s(&iLzh3, &mLzh3, nil, kT, &eLzh3)
+var svTEB = f("AccountId", &i5PaG, nil, &t76, ks, &evTEB)
+var s2Trj = f("AccountSettings", &i56yS, &m56yS, nil, kT, &e2Trj)
+var sXhXD = s(&iXhXD, nil, nil, kT, &eXhXD)
+var sX4aS = s(&iX4aS, &mX4aS, nil, kT, &eX4aS)
+var suML1 = f("AccountId", &i5PaG, nil, &t76, ks, &euML1)
+var sZ5I8 = f("BotId", &i5PaG, nil, &t76, ks, &eZ5I8)
+var smn23 = f("Disabled", &iZMQT, nil, nil, kz, &emn23)
+var sS6qH = s(&iS6qH, &mS6qH, nil, kT, &eS6qH)
+var saMrQ = f("Bot", &i56JC, &m56JC, nil, kT, &eaMrQ)
+var sdbyT = s(&idbyT, &mdbyT, nil, kT, &edbyT)
+var sucJ9 = f("BusinessCalling", &itJaq, &mtJaq, nil, kT, &eucJ9)
+var s4jAK = f("VoiceConnector", &ig37I, &mg37I, nil, kT, &e4jAK)
+var sGUDL = s(&iGUDL, &mGUDL, nil, kT, &eGUDL)
+var s7kl5 = f("PhoneNumberId", &iLdlk, nil, &t76, ks, &e7kl5)
+var sdaaO = f("ProductType", &ifHm8, &mfHm8, nil, ke, &edaaO)
+var ssU2i = f("CallingName", &iDeCh, nil, &t65, ks, &esU2i)
+var sq6fG = s(&iq6fG, &mq6fG, nil, kT, &eq6fG)
+var s8I4Z = f("PhoneNumber", &iW119, &mW119, nil, kT, &e8I4Z)
+var sHPMV = s(&iHPMV, &mHPMV, nil, kT, &eHPMV)
+var s5HiE = f("CallingName", &iDeCh, nil, &t65, ks, &e5HiE)
+var sLjd1 = s(&iLjd1, &mLjd1, nil, kT, &eLjd1)
+var spmkI = f("AccountId", &i5PaG, nil, &t76, ks, &epmkI)
+var sIbP3 = f("RoomId", &i5PaG, nil, &t76, ks, &eIbP3)
+var sc8ag = f("Name", &ioSOf, nil, &t65, ks, &ec8ag)
+var s6p1k = s(&i6p1k, &m6p1k, nil, kT, &e6p1k)
+var srsOo = f("AccountId", &i5PaG, nil, &t76, ks, &ersOo)
+var s5yr7 = f("RoomId", &i5PaG, nil, &t76, ks, &e5yr7)
+var sQcYS = f("MemberId", &i5PaG, nil, &t76, ks, &eQcYS)
+var s1gCo = f("Role", &izZkM, &mzZkM, nil, ke, &e1gCo)
+var sqHzJ = s(&iqHzJ, &mqHzJ, nil, kT, &eqHzJ)
+var sorbl = f("RoomMembership", &iPb8k, &mPb8k, nil, kT, &eorbl)
+var syi08 = s(&iyi08, &myi08, nil, kT, &eyi08)
+var sLMd7 = f("Room", &ijSCQ, &mjSCQ, nil, kT, &eLMd7)
+var s5WOX = s(&i5WOX, &m5WOX, nil, kT, &e5WOX)
+var sU1xq = f("AccountId", &i5PaG, nil, &t76, ks, &eU1xq)
+var s2qfY = f("UserId", &i5PaG, nil, &t76, ks, &e2qfY)
+var sDgyM = f("LicenseType", &iUPPP, &mUPPP, nil, ke, &eDgyM)
+var sdvEp = f("UserType", &iZB06, &mZB06, nil, ke, &edvEp)
+var ssmdM = f("AlexaForBusinessMetadata", &iSN5W, &mSN5W, nil, kT, &esmdM)
+var sfKX3 = s(&ifKX3, &mfKX3, nil, kT, &efKX3)
+var sog4N = f("User", &iv4Z4, &mv4Z4, nil, kT, &eog4N)
+var s9Zfl = s(&i9Zfl, &m9Zfl, nil, kT, &e9Zfl)
+var saYjp = f("AccountId", &iLdlk, nil, &t76, ks, &eaYjp)
+var s6wF4 = f("UserId", &iLdlk, nil, &t76, ks, &e6wF4)
+var saURQ = f("UserSettings", &iakzH, &makzH, nil, kT, &eaURQ)
+
+var AssociatePhoneNumberWithUser = &sQdpk
+
+var AssociateSigninDelegateGroupsWithAccount = &sBZ1Q
+
+var BatchCreateRoomMembership = &sRLD4
+
+var BatchDeletePhoneNumber = &s9mH2
+
+var BatchSuspendUser = &sMuku
+
+var BatchUnsuspendUser = &sE7Xw
+
+var BatchUpdatePhoneNumber = &sihm7
+
+var BatchUpdateUser = &smiLy
+
+var CreateAccount = &sHsqn
+
+var CreateBot = &s3FKu
+
+var CreateMeetingDialOut = &sGfo1
+
+var CreatePhoneNumberOrder = &s9fbd
+
+var CreateRoom = &svbX4
+
+var CreateRoomMembership = &slj0M
+
+var CreateUser = &sasjA
+
+var DeleteAccount = &sLOUW
+
+var DeleteEventsConfiguration = &sTLyK
+
+var DeletePhoneNumber = &s8LMT
+
+var DeleteRoom = &sxJYe
+
+var DeleteRoomMembership = &suxpD
+
+var DisassociatePhoneNumberFromUser = &sQh4b
+
+var DisassociateSigninDelegateGroupsFromAccount = &shKuM
+
+var GetAccount = &s8vzU
+
+var GetAccountSettings = &s8p2r
+
+var GetBot = &s4pgw
+
+var GetEventsConfiguration = &sxoM7
+
+var GetGlobalSettings = &sWtDa
+
+var GetPhoneNumber = &sbYxL
+
+var GetPhoneNumberOrder = &seKqz
+
+var GetPhoneNumberSettings = &s1OnW
+
+var GetRetentionSettings = &slLIh
+
+var GetRoom = &smWoj
+
+var GetUser = &sTZxp
+
+var GetUserSettings = &sC5UG
+
+var InviteUsers = &sJiXs
+
+var ListAccounts = &se7g0
+
+var ListBots = &saErG
+
+var ListPhoneNumberOrders = &sqZ2B
+
+var ListPhoneNumbers = &sQTTq
+
+var ListRoomMemberships = &sywTR
+
+var ListRooms = &sWw3c
+
+var ListSupportedPhoneNumberCountries = &sWuSY
+
+var ListUsers = &sTUME
+
+var LogoutUser = &spG0y
+
+var PutEventsConfiguration = &sSEth
+
+var PutRetentionSettings = &s7IwQ
+
+var RedactConversationMessage = &srEWI
+
+var RedactRoomMessage = &sLeOr
+
+var RegenerateSecurityToken = &s5BM8
+
+var ResetPersonalPIN = &sHAP5
+
+var RestorePhoneNumber = &s61V7
+
+var SearchAvailablePhoneNumbers = &sv8Vi
+
+var UpdateAccount = &srB65
+
+var UpdateAccountSettings = &sUNRB
+
+var UpdateBot = &sqnuT
+
+var UpdateGlobalSettings = &srYJH
+
+var UpdatePhoneNumber = &sEKYz
+
+var UpdatePhoneNumberSettings = &sBMk9
+
+var UpdateRoom = &sdtcu
+
+var UpdateRoomMembership = &syKqh
+
+var UpdateUser = &sI4rJ
+
+var UpdateUserSettings = &suhLV
+
+var _UCBuzzConsoleService = &sEloM
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Code = &s9HDR
+var AccessDeniedException_Message = &sxSnA
+
+var Account = &sQoNu
+var Account_AwsAccountId = &sqxS9
+var Account_AccountId = &sf6nY
+var Account_Name = &swluN
+var Account_AccountType = &sQRL2
+var Account_CreatedTimestamp = &stPru
+var Account_DefaultLicense = &sQQsG
+var Account_SupportedLicenses = &sDgsX
+var Account_AccountStatus = &se7Vx
+var Account_SigninDelegateGroups = &sYcSZ
+
+var _AccountList = &s7V3s
+var _AccountList_member = &scZuf
+
+var _AccountName = &sjeT1
+
+var AccountSettings = &s56yS
+var AccountSettings_DisableRemoteControl = &sabo6
+var AccountSettings_EnableDialOut = &sTCbT
+
+var AccountStatus = &syHvt
+var AccountStatus_Suspended = &sllgD
+var AccountStatus_Active = &s7yxU
+
+var AccountType = &skj9h
+var AccountType_Team = &snodA
+var AccountType_EnterpriseDirectory = &sxXSM
+var AccountType_EnterpriseLWA = &sX7N2
+var AccountType_EnterpriseOIDC = &s8yUx
+
+var AlexaForBusinessMetadata = &sSN5W
+var AlexaForBusinessMetadata_IsAlexaForBusinessEnabled = &szhLS
+var AlexaForBusinessMetadata_AlexaForBusinessRoomArn = &s9Dsz
+
+var _Alpha2CountryCode = &s0Ti5
+
+var BadRequestException = &sfMKj
+var BadRequestException_Code = &sj1zz
+var BadRequestException_Message = &sAEtf
+
+var _Boolean = &sQ92R
+
+var Bot = &s56JC
+var Bot_BotId = &sdI4A
+var Bot_UserId = &ssAs8
+var Bot_DisplayName = &sIJ95
+var Bot_BotType = &sykMO
+var Bot_Disabled = &scgBM
+var Bot_CreatedTimestamp = &sOHjS
+var Bot_UpdatedTimestamp = &s95h7
+var Bot_BotEmail = &sXZ4b
+var Bot_SecurityToken = &synhN
+
+var _BotList = &sKmRm
+var _BotList_member = &s9RNX
+
+var BotType = &s0Dq0
+var BotType_ChatBot = &syqig
+
+var BusinessCallingSettings = &stJaq
+var BusinessCallingSettings_CdrBucket = &srVMb
+
+var _CallingName = &sDeCh
+
+var CallingNameStatus = &sndHr
+var CallingNameStatus_Unassigned = &sp9DI
+var CallingNameStatus_UpdateInProgress = &sKe91
+var CallingNameStatus_UpdateSucceeded = &sLDJx
+var CallingNameStatus_UpdateFailed = &s89xa
+
+var _ClientRequestToken = &sdzfO
+
+var ConflictException = &srXRE
+var ConflictException_Code = &sc5iI
+var ConflictException_Message = &sNc7w
+
+var ConversationRetentionSettings = &snPHh
+var ConversationRetentionSettings_RetentionDays = &s31kH
+
+var _E164PhoneNumber = &s2xuB
+
+var _E164PhoneNumberList = &sQQMZ
+var _E164PhoneNumberList_member = &sQJ8B
+
+var _EmailAddress = &sjfig
+
+var EmailStatus = &swLAH
+var EmailStatus_NotSent = &sysU7
+var EmailStatus_Sent = &sPBNg
+var EmailStatus_Failed = &sHcQZ
+
+var ErrorCode = &sqfQd
+var ErrorCode_BadRequest = &smEX4
+var ErrorCode_Conflict = &sLPuM
+var ErrorCode_Forbidden = &sC1GH
+var ErrorCode_NotFound = &sRC3z
+var ErrorCode_PreconditionFailed = &stBIt
+var ErrorCode_ResourceLimitExceeded = &sgsN3
+var ErrorCode_ServiceFailure = &skQwl
+var ErrorCode_AccessDenied = &swWiL
+var ErrorCode_ServiceUnavailable = &szvx5
+var ErrorCode_Throttled = &sq8Ab
+var ErrorCode_Throttling = &sfbtG
+var ErrorCode_Unauthorized = &ssHkg
+var ErrorCode_Unprocessable = &sYrOI
+var ErrorCode_VoiceConnectorGroupAssociationsExist = &s5QDY
+var ErrorCode_PhoneNumberAssociationsExist = &s9Mqg
+
+var EventsConfiguration = &sPj8u
+var EventsConfiguration_BotId = &sr9lS
+var EventsConfiguration_OutboundEventsHTTPSEndpoint = &snYzA
+var EventsConfiguration_LambdaFunctionArn = &sSh5w
+
+var ForbiddenException = &sjwP3
+var ForbiddenException_Code = &sGhqy
+var ForbiddenException_Message = &soMT2
+
+var _GuidString = &syMuy
+
+var Invite = &sSb4s
+var Invite_InviteId = &syGE2
+var Invite_Status = &scbbc
+var Invite_EmailAddress = &sa6I5
+var Invite_EmailStatus = &saYym
+
+var _InviteList = &sOqHA
+var _InviteList_member = &sODhk
+
+var InviteStatus = &sxYiU
+var InviteStatus_Pending = &sVdiW
+var InviteStatus_Accepted = &sbFd2
+var InviteStatus_Failed = &sg9Be
+
+var _Iso8601Timestamp = &serLV
+
+var _JoinTokenString = &s3gkA
+
+var License = &sUPPP
+var License_Basic = &sKvhq
+var License_Plus = &sRjMg
+var License_Pro = &srDxi
+var License_ProTrial = &spVli
+
+var _LicenseList = &svMdF
+var _LicenseList_member = &silep
+
+var Member = &sXYLH
+var Member_MemberId = &ssAt7
+var Member_MemberType = &sFdaU
+var Member_Email = &swkgY
+var Member_FullName = &sM7OL
+var Member_AccountId = &s3tAZ
+
+var MemberError = &sEJpi
+var MemberError_MemberId = &spNHX
+var MemberError_ErrorCode = &s3q8g
+var MemberError_ErrorMessage = &sIaZX
+
+var _MemberErrorList = &sSYGj
+var _MemberErrorList_member = &sWxOU
+
+var MembershipItem = &svEnq
+var MembershipItem_MemberId = &sWvTo
+var MembershipItem_Role = &sQLTa
+
+var _MembershipItemList = &sIwah
+var _MembershipItemList_member = &sGefi
+
+var MemberType = &suztJ
+var MemberType_User = &sUNwh
+var MemberType_Bot = &sx5Pa
+var MemberType_Webhook = &sP7yA
+
+var _NonEmptyString = &s5PaG
+
+var _NonEmptyStringList = &ssEGq
+var _NonEmptyStringList_member = &swjyp
+
+var NotFoundException = &soXX2
+var NotFoundException_Code = &sOIS2
+var NotFoundException_Message = &sXmQ2
+
+var _NullableBoolean = &sZMQT
+
+var OrderedPhoneNumber = &sS5uL
+var OrderedPhoneNumber_E164PhoneNumber = &sOa3U
+var OrderedPhoneNumber_Status = &sincu
+
+var _OrderedPhoneNumberList = &sUdh3
+var _OrderedPhoneNumberList_member = &sngTK
+
+var OrderedPhoneNumberStatus = &s5oNU
+var OrderedPhoneNumberStatus_Processing = &sFeuN
+var OrderedPhoneNumberStatus_Acquired = &sQ6df
+var OrderedPhoneNumberStatus_Failed = &sAs74
+
+var PhoneNumber = &sW119
+var PhoneNumber_PhoneNumberId = &sCUSH
+var PhoneNumber_E164PhoneNumber = &suez6
+var PhoneNumber_Country = &sFkl4
+var PhoneNumber_Type = &sbyaI
+var PhoneNumber_ProductType = &saOqz
+var PhoneNumber_Status = &sjBEm
+var PhoneNumber_Capabilities = &sJwXc
+var PhoneNumber_Associations = &sezL0
+var PhoneNumber_CallingName = &swXVV
+var PhoneNumber_CallingNameStatus = &s70O5
+var PhoneNumber_CreatedTimestamp = &sLq6C
+var PhoneNumber_UpdatedTimestamp = &sZDSQ
+var PhoneNumber_DeletionTimestamp = &skZRf
+
+var PhoneNumberAssociation = &sczKz
+var PhoneNumberAssociation_Value = &sUGRD
+var PhoneNumberAssociation_Name = &sdCez
+var PhoneNumberAssociation_AssociatedTimestamp = &sTDcw
+
+var _PhoneNumberAssociationList = &svJQ8
+var _PhoneNumberAssociationList_member = &sRZyJ
+
+var PhoneNumberAssociationName = &s1uK8
+var PhoneNumberAssociationName_AccountId = &sGBRW
+var PhoneNumberAssociationName_UserId = &sF6tt
+var PhoneNumberAssociationName_VoiceConnectorId = &sOhyO
+var PhoneNumberAssociationName_VoiceConnectorGroupId = &swWxF
+var PhoneNumberAssociationName_SipRuleId = &sWEvh
+
+var PhoneNumberCapabilities = &sap52
+var PhoneNumberCapabilities_InboundCall = &s5tLM
+var PhoneNumberCapabilities_OutboundCall = &sJMAp
+var PhoneNumberCapabilities_InboundSMS = &seC9i
+var PhoneNumberCapabilities_OutboundSMS = &sGeRa
+var PhoneNumberCapabilities_InboundMMS = &sp4UK
+var PhoneNumberCapabilities_OutboundMMS = &sPJF7
+
+var _PhoneNumberCountriesList = &skNMW
+var _PhoneNumberCountriesList_member = &sGkxN
+
+var PhoneNumberCountry = &sW4nO
+var PhoneNumberCountry_CountryCode = &sKk5Z
+var PhoneNumberCountry_SupportedPhoneNumberTypes = &siaUL
+
+var PhoneNumberError = &s4oqo
+var PhoneNumberError_PhoneNumberId = &sLw0p
+var PhoneNumberError_ErrorCode = &syaAH
+var PhoneNumberError_ErrorMessage = &sSqLi
+
+var _PhoneNumberErrorList = &szaEw
+var _PhoneNumberErrorList_member = &sHgMm
+
+var _PhoneNumberList = &sM3BN
+var _PhoneNumberList_member = &sQhkg
+
+var _PhoneNumberMaxResults = &smI1l
+
+var PhoneNumberOrder = &sg92S
+var PhoneNumberOrder_PhoneNumberOrderId = &s3P1G
+var PhoneNumberOrder_ProductType = &sAP12
+var PhoneNumberOrder_Status = &sACkf
+var PhoneNumberOrder_OrderedPhoneNumbers = &sh3iZ
+var PhoneNumberOrder_CreatedTimestamp = &s0eIi
+var PhoneNumberOrder_UpdatedTimestamp = &s4y02
+
+var _PhoneNumberOrderList = &sEoTm
+var _PhoneNumberOrderList_member = &spdn3
+
+var PhoneNumberOrderStatus = &sAR5W
+var PhoneNumberOrderStatus_Processing = &sH55o
+var PhoneNumberOrderStatus_Successful = &sa2uT
+var PhoneNumberOrderStatus_Failed = &sp5PS
+var PhoneNumberOrderStatus_Partial = &sH92M
+
+var PhoneNumberProductType = &sfHm8
+var PhoneNumberProductType_BusinessCalling = &sJS4r
+var PhoneNumberProductType_VoiceConnector = &sdoMW
+var PhoneNumberProductType_SipMediaApplicationDialIn = &svfn8
+
+var PhoneNumberStatus = &shq20
+var PhoneNumberStatus_AcquireInProgress = &sSnWj
+var PhoneNumberStatus_AcquireFailed = &sMuJA
+var PhoneNumberStatus_Unassigned = &skFPp
+var PhoneNumberStatus_Assigned = &svzD2
+var PhoneNumberStatus_ReleaseInProgress = &sf95i
+var PhoneNumberStatus_DeleteInProgress = &sr8kh
+var PhoneNumberStatus_ReleaseFailed = &saTZT
+var PhoneNumberStatus_DeleteFailed = &seVO9
+
+var PhoneNumberType = &sjmIy
+var PhoneNumberType_Local = &sIfMd
+var PhoneNumberType_TollFree = &srgiR
+
+var _PhoneNumberTypeList = &smPdU
+var _PhoneNumberTypeList_member = &s0cea
+
+var _ProfileServiceMaxResults = &siUna
+
+var RegistrationStatus = &sbhVw
+var RegistrationStatus_Unregistered = &sMFe9
+var RegistrationStatus_Registered = &s9VuF
+var RegistrationStatus_Suspended = &sVwQS
+
+var ResourceLimitExceededException = &srvnm
+var ResourceLimitExceededException_Code = &srcDH
+var ResourceLimitExceededException_Message = &sEM4s
+
+var _ResultMax = &sV0Re
+
+var _RetentionDays = &sie14
+
+var RetentionSettings = &sVq4p
+var RetentionSettings_RoomRetentionSettings = &sXwEt
+var RetentionSettings_ConversationRetentionSettings = &sbZJy
+
+var Room = &sjSCQ
+var Room_RoomId = &sLGRg
+var Room_Name = &sJ9yJ
+var Room_AccountId = &sX7Bn
+var Room_CreatedBy = &sqp5P
+var Room_CreatedTimestamp = &sfn9z
+var Room_UpdatedTimestamp = &sSFXZ
+
+var _RoomList = &sznSz
+var _RoomList_member = &s6XRh
+
+var RoomMembership = &sPb8k
+var RoomMembership_RoomId = &sLbHU
+var RoomMembership_Member = &sJAOr
+var RoomMembership_Role = &sSXzu
+var RoomMembership_InvitedBy = &sXxQK
+var RoomMembership_UpdatedTimestamp = &sbjUr
+
+var _RoomMembershipList = &sITGG
+var _RoomMembershipList_member = &snWQO
+
+var RoomMembershipRole = &szZkM
+var RoomMembershipRole_Administrator = &sdmOy
+var RoomMembershipRole_Member = &sWY56
+
+var RoomRetentionSettings = &sdAiI
+var RoomRetentionSettings_RetentionDays = &se2tV
+
+var _SensitiveString = &soSOf
+
+var ServiceFailureException = &sIBXE
+var ServiceFailureException_Code = &sipMz
+var ServiceFailureException_Message = &sakln
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_Code = &siIOT
+var ServiceUnavailableException_Message = &sdz7I
+
+var SigninDelegateGroup = &sYXYy
+var SigninDelegateGroup_GroupName = &sS68T
+
+var _SigninDelegateGroupList = &sxKAB
+var _SigninDelegateGroupList_member = &s6PZs
+
+var _String = &sLdlk
+
+var TelephonySettings = &sSDZ9
+var TelephonySettings_InboundCalling = &sPcaB
+var TelephonySettings_OutboundCalling = &s7Ea0
+var TelephonySettings_SMS = &sVTH0
+
+var ThrottledClientException = &sa63L
+var ThrottledClientException_Code = &saAx9
+var ThrottledClientException_Message = &sUpUB
+
+var _TollFreePrefix = &sW0gs
+
+var UnauthorizedClientException = &sQAZw
+var UnauthorizedClientException_Code = &s9xDa
+var UnauthorizedClientException_Message = &sTxLh
+
+var UnprocessableEntityException = &siLZG
+var UnprocessableEntityException_Code = &sPPhs
+var UnprocessableEntityException_Message = &s5WXG
+
+var UpdatePhoneNumberRequestItem = &s1mSe
+var UpdatePhoneNumberRequestItem_PhoneNumberId = &stxTc
+var UpdatePhoneNumberRequestItem_ProductType = &s4nRj
+var UpdatePhoneNumberRequestItem_CallingName = &sfTfK
+
+var _UpdatePhoneNumberRequestItemList = &sAM7p
+var _UpdatePhoneNumberRequestItemList_member = &s9YHU
+
+var UpdateUserRequestItem = &sOFXG
+var UpdateUserRequestItem_UserId = &sshkB
+var UpdateUserRequestItem_LicenseType = &seAET
+var UpdateUserRequestItem_UserType = &sYGx1
+var UpdateUserRequestItem_AlexaForBusinessMetadata = &sCmmA
+
+var _UpdateUserRequestItemList = &sQ81I
+var _UpdateUserRequestItemList_member = &sKyZ8
+
+var User = &sv4Z4
+var User_UserId = &syxQ3
+var User_AccountId = &s3CrL
+var User_PrimaryEmail = &sQDFs
+var User_PrimaryProvisionedNumber = &sz7y8
+var User_DisplayName = &sMzWI
+var User_LicenseType = &scZJr
+var User_UserType = &sopiB
+var User_UserRegistrationStatus = &s3x2A
+var User_UserInvitationStatus = &s56in
+var User_RegisteredOn = &s4Q72
+var User_InvitedOn = &s68SS
+var User_AlexaForBusinessMetadata = &sCQnj
+var User_PersonalPIN = &sZApA
+
+var _UserEmailList = &syCvC
+var _UserEmailList_member = &sbIw9
+
+var UserError = &sc7EP
+var UserError_UserId = &sR5mJ
+var UserError_ErrorCode = &sdtsP
+var UserError_ErrorMessage = &sGRyf
+
+var _UserErrorList = &sV8FC
+var _UserErrorList_member = &sFRVE
+
+var _UserIdList = &sVJUs
+var _UserIdList_member = &s71fc
+
+var _UserList = &sPeUI
+var _UserList_member = &sqH6q
+
+var UserSettings = &sakzH
+var UserSettings_Telephony = &sdZFx
+
+var UserType = &sZB06
+var UserType_PrivateUser = &sjT3L
+var UserType_SharedDevice = &scDyk
+
+var VoiceConnectorSettings = &sg37I
+var VoiceConnectorSettings_CdrBucket = &sxRU7
+
+var AssociatePhoneNumberWithUserRequest = &swwmt
+var AssociatePhoneNumberWithUserRequest_AccountId = &sTTvz
+var AssociatePhoneNumberWithUserRequest_UserId = &s6BIP
+var AssociatePhoneNumberWithUserRequest_E164PhoneNumber = &sPU5b
+
+var AssociatePhoneNumberWithUserResponse = &sxuMi
+
+var AssociateSigninDelegateGroupsWithAccountRequest = &sW5Ie
+var AssociateSigninDelegateGroupsWithAccountRequest_AccountId = &sVbV0
+var AssociateSigninDelegateGroupsWithAccountRequest_SigninDelegateGroups = &sQQCi
+
+var AssociateSigninDelegateGroupsWithAccountResponse = &syAto
+
+var BatchCreateRoomMembershipRequest = &sDgWJ
+var BatchCreateRoomMembershipRequest_AccountId = &sVb3v
+var BatchCreateRoomMembershipRequest_RoomId = &smPGC
+var BatchCreateRoomMembershipRequest_MembershipItemList = &sST8D
+
+var BatchCreateRoomMembershipResponse = &sPrz6
+var BatchCreateRoomMembershipResponse_Errors = &s7kJN
+
+var BatchDeletePhoneNumberRequest = &shjIp
+var BatchDeletePhoneNumberRequest_PhoneNumberIds = &sDOnu
+
+var BatchDeletePhoneNumberResponse = &sDk5u
+var BatchDeletePhoneNumberResponse_PhoneNumberErrors = &sUZRK
+
+var BatchSuspendUserRequest = &sLLo5
+var BatchSuspendUserRequest_AccountId = &sADYg
+var BatchSuspendUserRequest_UserIdList = &so1fp
+
+var BatchSuspendUserResponse = &sjK1R
+var BatchSuspendUserResponse_UserErrors = &sT0Tw
+
+var BatchUnsuspendUserRequest = &sOvCg
+var BatchUnsuspendUserRequest_AccountId = &sdjRm
+var BatchUnsuspendUserRequest_UserIdList = &swRvy
+
+var BatchUnsuspendUserResponse = &s3u3j
+var BatchUnsuspendUserResponse_UserErrors = &s5rV1
+
+var BatchUpdatePhoneNumberRequest = &suIVk
+var BatchUpdatePhoneNumberRequest_UpdatePhoneNumberRequestItems = &siu19
+
+var BatchUpdatePhoneNumberResponse = &sPiA2
+var BatchUpdatePhoneNumberResponse_PhoneNumberErrors = &s4YPv
+
+var BatchUpdateUserRequest = &s4epV
+var BatchUpdateUserRequest_AccountId = &sYF5o
+var BatchUpdateUserRequest_UpdateUserRequestItems = &sf90r
+
+var BatchUpdateUserResponse = &swfei
+var BatchUpdateUserResponse_UserErrors = &sXhvS
+
+var CreateAccountRequest = &s03u4
+var CreateAccountRequest_Name = &szQro
+
+var CreateAccountResponse = &se4Fw
+var CreateAccountResponse_Account = &s6jsI
+
+var CreateBotRequest = &soW1Z
+var CreateBotRequest_AccountId = &subMy
+var CreateBotRequest_DisplayName = &sBHK6
+var CreateBotRequest_Domain = &sE3tt
+
+var CreateBotResponse = &s1IYW
+var CreateBotResponse_Bot = &s9eQg
+
+var CreateMeetingDialOutRequest = &sCFtz
+var CreateMeetingDialOutRequest_MeetingId = &s9Okv
+var CreateMeetingDialOutRequest_FromPhoneNumber = &sxkyA
+var CreateMeetingDialOutRequest_ToPhoneNumber = &sv6F8
+var CreateMeetingDialOutRequest_JoinToken = &sOWYu
+
+var CreateMeetingDialOutResponse = &s9Cep
+var CreateMeetingDialOutResponse_TransactionId = &shIo6
+
+var CreatePhoneNumberOrderRequest = &sKwVL
+var CreatePhoneNumberOrderRequest_ProductType = &snjpX
+var CreatePhoneNumberOrderRequest_E164PhoneNumbers = &sAVRy
+
+var CreatePhoneNumberOrderResponse = &sreDr
+var CreatePhoneNumberOrderResponse_PhoneNumberOrder = &syu9p
+
+var CreateRoomRequest = &sl56D
+var CreateRoomRequest_AccountId = &sHC4j
+var CreateRoomRequest_Name = &sOm8I
+var CreateRoomRequest_ClientRequestToken = &shIpQ
+
+var CreateRoomMembershipRequest = &sOy26
+var CreateRoomMembershipRequest_AccountId = &sNWJo
+var CreateRoomMembershipRequest_RoomId = &sp4Fx
+var CreateRoomMembershipRequest_MemberId = &svvud
+var CreateRoomMembershipRequest_Role = &sOlsh
+
+var CreateRoomMembershipResponse = &s2q5B
+var CreateRoomMembershipResponse_RoomMembership = &sBOAJ
+
+var CreateRoomResponse = &sr0HG
+var CreateRoomResponse_Room = &sWI9I
+
+var CreateUserRequest = &s76RU
+var CreateUserRequest_AccountId = &stPMy
+var CreateUserRequest_Username = &sJ5rR
+var CreateUserRequest_Email = &saOOJ
+var CreateUserRequest_UserType = &sKC35
+
+var CreateUserResponse = &sxypG
+var CreateUserResponse_User = &shHFH
+
+var DeleteAccountRequest = &shEIp
+var DeleteAccountRequest_AccountId = &sZWp8
+
+var DeleteAccountResponse = &sCOtj
+
+var DeleteEventsConfigurationRequest = &sfLf0
+var DeleteEventsConfigurationRequest_AccountId = &syZuJ
+var DeleteEventsConfigurationRequest_BotId = &sw0Sh
+
+var DeletePhoneNumberRequest = &smpYK
+var DeletePhoneNumberRequest_PhoneNumberId = &sVX93
+
+var DeleteRoomRequest = &sq6Pc
+var DeleteRoomRequest_AccountId = &smSOE
+var DeleteRoomRequest_RoomId = &svlgB
+
+var DeleteRoomMembershipRequest = &szLQy
+var DeleteRoomMembershipRequest_AccountId = &smewl
+var DeleteRoomMembershipRequest_RoomId = &sRazQ
+var DeleteRoomMembershipRequest_MemberId = &srV68
+
+var DisassociatePhoneNumberFromUserRequest = &sv0Bu
+var DisassociatePhoneNumberFromUserRequest_AccountId = &s9W8p
+var DisassociatePhoneNumberFromUserRequest_UserId = &sCfz8
+
+var DisassociatePhoneNumberFromUserResponse = &sPVxq
+
+var DisassociateSigninDelegateGroupsFromAccountRequest = &s4EvA
+var DisassociateSigninDelegateGroupsFromAccountRequest_AccountId = &si8EH
+var DisassociateSigninDelegateGroupsFromAccountRequest_GroupNames = &sQtPE
+
+var DisassociateSigninDelegateGroupsFromAccountResponse = &sREjf
+
+var GetAccountRequest = &sLZBP
+var GetAccountRequest_AccountId = &sVrsA
+
+var GetAccountResponse = &sSCAG
+var GetAccountResponse_Account = &sW6sr
+
+var GetAccountSettingsRequest = &sYi5d
+var GetAccountSettingsRequest_AccountId = &so0cP
+
+var GetAccountSettingsResponse = &sSNyc
+var GetAccountSettingsResponse_AccountSettings = &spUVu
+
+var GetBotRequest = &sB7om
+var GetBotRequest_AccountId = &s90aB
+var GetBotRequest_BotId = &sApWm
+
+var GetBotResponse = &sXxIj
+var GetBotResponse_Bot = &s5wPF
+
+var GetEventsConfigurationRequest = &sLYZ4
+var GetEventsConfigurationRequest_AccountId = &smNQm
+var GetEventsConfigurationRequest_BotId = &sBKNI
+
+var GetEventsConfigurationResponse = &sgx51
+var GetEventsConfigurationResponse_EventsConfiguration = &sez5s
+
+var GetGlobalSettingsResponse = &sani0
+var GetGlobalSettingsResponse_BusinessCalling = &sO2J3
+var GetGlobalSettingsResponse_VoiceConnector = &sokbD
+
+var GetPhoneNumberRequest = &s3GV1
+var GetPhoneNumberRequest_PhoneNumberId = &sTSvp
+
+var GetPhoneNumberOrderRequest = &s3nGu
+var GetPhoneNumberOrderRequest_PhoneNumberOrderId = &sga8D
+
+var GetPhoneNumberOrderResponse = &s8HTB
+var GetPhoneNumberOrderResponse_PhoneNumberOrder = &s656Z
+
+var GetPhoneNumberResponse = &sNx5B
+var GetPhoneNumberResponse_PhoneNumber = &shcnG
+
+var GetPhoneNumberSettingsResponse = &sqTWM
+var GetPhoneNumberSettingsResponse_CallingName = &sBt5N
+var GetPhoneNumberSettingsResponse_CallingNameUpdatedTimestamp = &sBq6S
+
+var GetRetentionSettingsRequest = &sWQvj
+var GetRetentionSettingsRequest_AccountId = &sRScL
+
+var GetRetentionSettingsResponse = &s8vbz
+var GetRetentionSettingsResponse_RetentionSettings = &sQLRx
+var GetRetentionSettingsResponse_InitiateDeletionTimestamp = &s5FZq
+
+var GetRoomRequest = &szDCa
+var GetRoomRequest_AccountId = &s7Utp
+var GetRoomRequest_RoomId = &sRIuT
+
+var GetRoomResponse = &sfYff
+var GetRoomResponse_Room = &s3bZ5
+
+var GetUserRequest = &sLYdM
+var GetUserRequest_AccountId = &s2Q7i
+var GetUserRequest_UserId = &s5zII
+
+var GetUserResponse = &swjOh
+var GetUserResponse_User = &sAigG
+
+var GetUserSettingsRequest = &swqLq
+var GetUserSettingsRequest_AccountId = &sdc3i
+var GetUserSettingsRequest_UserId = &sYehM
+
+var GetUserSettingsResponse = &sLOM7
+var GetUserSettingsResponse_UserSettings = &syCpv
+
+var InviteUsersRequest = &sB8QY
+var InviteUsersRequest_AccountId = &sm7Pe
+var InviteUsersRequest_UserEmailList = &sgOCu
+var InviteUsersRequest_UserType = &s6CSC
+
+var InviteUsersResponse = &sw55S
+var InviteUsersResponse_Invites = &sW9Wk
+
+var ListAccountsRequest = &s1yIz
+var ListAccountsRequest_Name = &sjP70
+var ListAccountsRequest_UserEmail = &s94HA
+var ListAccountsRequest_NextToken = &sIWAt
+var ListAccountsRequest_MaxResults = &spXU0
+
+var ListAccountsResponse = &siXS7
+var ListAccountsResponse_Accounts = &sDuNQ
+var ListAccountsResponse_NextToken = &sgPjV
+
+var ListBotsRequest = &sdIN2
+var ListBotsRequest_AccountId = &sI7xH
+var ListBotsRequest_MaxResults = &s0VV4
+var ListBotsRequest_NextToken = &sYWoC
+
+var ListBotsResponse = &sGXaI
+var ListBotsResponse_Bots = &sFfDF
+var ListBotsResponse_NextToken = &sNiFH
+
+var ListPhoneNumberOrdersRequest = &s9Kpi
+var ListPhoneNumberOrdersRequest_NextToken = &sVFYM
+var ListPhoneNumberOrdersRequest_MaxResults = &sGDRV
+
+var ListPhoneNumberOrdersResponse = &sz9PR
+var ListPhoneNumberOrdersResponse_PhoneNumberOrders = &sPm9P
+var ListPhoneNumberOrdersResponse_NextToken = &sqXmv
+
+var ListPhoneNumbersRequest = &sSemQ
+var ListPhoneNumbersRequest_Status = &sf0TV
+var ListPhoneNumbersRequest_ProductType = &shStH
+var ListPhoneNumbersRequest_FilterName = &seV0e
+var ListPhoneNumbersRequest_FilterValue = &s7LoP
+var ListPhoneNumbersRequest_MaxResults = &s6sOG
+var ListPhoneNumbersRequest_NextToken = &sRPo3
+
+var ListPhoneNumbersResponse = &sxlmv
+var ListPhoneNumbersResponse_PhoneNumbers = &se097
+var ListPhoneNumbersResponse_NextToken = &sdWhR
+
+var ListRoomMembershipsRequest = &swOkX
+var ListRoomMembershipsRequest_AccountId = &sS4BP
+var ListRoomMembershipsRequest_RoomId = &sVild
+var ListRoomMembershipsRequest_MaxResults = &sLZEU
+var ListRoomMembershipsRequest_NextToken = &sgJfz
+
+var ListRoomMembershipsResponse = &sNYca
+var ListRoomMembershipsResponse_RoomMemberships = &s4kaw
+var ListRoomMembershipsResponse_NextToken = &svIfE
+
+var ListRoomsRequest = &sOcah
+var ListRoomsRequest_AccountId = &s34hD
+var ListRoomsRequest_MemberId = &sqipE
+var ListRoomsRequest_MaxResults = &s1UCf
+var ListRoomsRequest_NextToken = &sGePT
+
+var ListRoomsResponse = &szdYq
+var ListRoomsResponse_Rooms = &sWd5c
+var ListRoomsResponse_NextToken = &syiTR
+
+var ListSupportedPhoneNumberCountriesRequest = &sVxU9
+var ListSupportedPhoneNumberCountriesRequest_ProductType = &suTjB
+
+var ListSupportedPhoneNumberCountriesResponse = &skSSY
+var ListSupportedPhoneNumberCountriesResponse_PhoneNumberCountries = &sc8SN
+
+var ListUsersRequest = &sSB9s
+var ListUsersRequest_AccountId = &sLhxk
+var ListUsersRequest_UserEmail = &sj2bo
+var ListUsersRequest_UserType = &sjPEP
+var ListUsersRequest_MaxResults = &sCXLK
+var ListUsersRequest_NextToken = &sajtk
+
+var ListUsersResponse = &s8GFG
+var ListUsersResponse_Users = &sXsaM
+var ListUsersResponse_NextToken = &sf8JU
+
+var LogoutUserRequest = &s7UIo
+var LogoutUserRequest_AccountId = &sdK6K
+var LogoutUserRequest_UserId = &sdVkX
+
+var LogoutUserResponse = &sIZDD
+
+var PutEventsConfigurationRequest = &sCikx
+var PutEventsConfigurationRequest_AccountId = &smqE6
+var PutEventsConfigurationRequest_BotId = &sMWTV
+var PutEventsConfigurationRequest_OutboundEventsHTTPSEndpoint = &sfDYp
+var PutEventsConfigurationRequest_LambdaFunctionArn = &suSe7
+
+var PutEventsConfigurationResponse = &sgxyp
+var PutEventsConfigurationResponse_EventsConfiguration = &sIuji
+
+var PutRetentionSettingsRequest = &shACV
+var PutRetentionSettingsRequest_AccountId = &sw5Si
+var PutRetentionSettingsRequest_RetentionSettings = &sK3Ci
+
+var PutRetentionSettingsResponse = &su8bq
+var PutRetentionSettingsResponse_RetentionSettings = &s71vv
+var PutRetentionSettingsResponse_InitiateDeletionTimestamp = &s9CNn
+
+var RedactConversationMessageRequest = &s1oiC
+var RedactConversationMessageRequest_AccountId = &sFdhj
+var RedactConversationMessageRequest_ConversationId = &sXpeX
+var RedactConversationMessageRequest_MessageId = &s7Ozl
+
+var RedactConversationMessageResponse = &sHybk
+
+var RedactRoomMessageRequest = &sqCA9
+var RedactRoomMessageRequest_AccountId = &sp8Mp
+var RedactRoomMessageRequest_RoomId = &sLKJ4
+var RedactRoomMessageRequest_MessageId = &soMxw
+
+var RedactRoomMessageResponse = &spngB
+
+var RegenerateSecurityTokenRequest = &sOhbs
+var RegenerateSecurityTokenRequest_AccountId = &sJxeF
+var RegenerateSecurityTokenRequest_BotId = &s6RBc
+
+var RegenerateSecurityTokenResponse = &srnSx
+var RegenerateSecurityTokenResponse_Bot = &smiYL
+
+var ResetPersonalPINRequest = &sN2PI
+var ResetPersonalPINRequest_AccountId = &seUiq
+var ResetPersonalPINRequest_UserId = &sbSBj
+
+var ResetPersonalPINResponse = &smKg9
+var ResetPersonalPINResponse_User = &snUsX
+
+var RestorePhoneNumberRequest = &s69Ip
+var RestorePhoneNumberRequest_PhoneNumberId = &sOvkp
+
+var RestorePhoneNumberResponse = &skQYz
+var RestorePhoneNumberResponse_PhoneNumber = &sfXfO
+
+var SearchAvailablePhoneNumbersRequest = &s1tN9
+var SearchAvailablePhoneNumbersRequest_AreaCode = &sj14i
+var SearchAvailablePhoneNumbersRequest_City = &snRxq
+var SearchAvailablePhoneNumbersRequest_Country = &s3XY3
+var SearchAvailablePhoneNumbersRequest_State = &sL9t0
+var SearchAvailablePhoneNumbersRequest_TollFreePrefix = &sI8N5
+var SearchAvailablePhoneNumbersRequest_PhoneNumberType = &sBsQM
+var SearchAvailablePhoneNumbersRequest_MaxResults = &sTtPE
+var SearchAvailablePhoneNumbersRequest_NextToken = &sU2ve
+
+var SearchAvailablePhoneNumbersResponse = &sJJyI
+var SearchAvailablePhoneNumbersResponse_E164PhoneNumbers = &sl62B
+var SearchAvailablePhoneNumbersResponse_NextToken = &sY27O
+
+var UpdateAccountRequest = &siG46
+var UpdateAccountRequest_AccountId = &sXdIi
+var UpdateAccountRequest_Name = &spqTD
+var UpdateAccountRequest_DefaultLicense = &sOGYF
+
+var UpdateAccountResponse = &scwoF
+var UpdateAccountResponse_Account = &s7LdW
+
+var UpdateAccountSettingsRequest = &sLzh3
+var UpdateAccountSettingsRequest_AccountId = &svTEB
+var UpdateAccountSettingsRequest_AccountSettings = &s2Trj
+
+var UpdateAccountSettingsResponse = &sXhXD
+
+var UpdateBotRequest = &sX4aS
+var UpdateBotRequest_AccountId = &suML1
+var UpdateBotRequest_BotId = &sZ5I8
+var UpdateBotRequest_Disabled = &smn23
+
+var UpdateBotResponse = &sS6qH
+var UpdateBotResponse_Bot = &saMrQ
+
+var UpdateGlobalSettingsRequest = &sdbyT
+var UpdateGlobalSettingsRequest_BusinessCalling = &sucJ9
+var UpdateGlobalSettingsRequest_VoiceConnector = &s4jAK
+
+var UpdatePhoneNumberRequest = &sGUDL
+var UpdatePhoneNumberRequest_PhoneNumberId = &s7kl5
+var UpdatePhoneNumberRequest_ProductType = &sdaaO
+var UpdatePhoneNumberRequest_CallingName = &ssU2i
+
+var UpdatePhoneNumberResponse = &sq6fG
+var UpdatePhoneNumberResponse_PhoneNumber = &s8I4Z
+
+var UpdatePhoneNumberSettingsRequest = &sHPMV
+var UpdatePhoneNumberSettingsRequest_CallingName = &s5HiE
+
+var UpdateRoomRequest = &sLjd1
+var UpdateRoomRequest_AccountId = &spmkI
+var UpdateRoomRequest_RoomId = &sIbP3
+var UpdateRoomRequest_Name = &sc8ag
+
+var UpdateRoomMembershipRequest = &s6p1k
+var UpdateRoomMembershipRequest_AccountId = &srsOo
+var UpdateRoomMembershipRequest_RoomId = &s5yr7
+var UpdateRoomMembershipRequest_MemberId = &sQcYS
+var UpdateRoomMembershipRequest_Role = &s1gCo
+
+var UpdateRoomMembershipResponse = &sqHzJ
+var UpdateRoomMembershipResponse_RoomMembership = &sorbl
+
+var UpdateRoomResponse = &syi08
+var UpdateRoomResponse_Room = &sLMd7
+
+var UpdateUserRequest = &s5WOX
+var UpdateUserRequest_AccountId = &sU1xq
+var UpdateUserRequest_UserId = &s2qfY
+var UpdateUserRequest_LicenseType = &sDgyM
+var UpdateUserRequest_UserType = &sdvEp
+var UpdateUserRequest_AlexaForBusinessMetadata = &ssmdM
+
+var UpdateUserResponse = &sfKX3
+var UpdateUserResponse_User = &sog4N
+
+var UpdateUserSettingsRequest = &s9Zfl
+var UpdateUserSettingsRequest_AccountId = &saYjp
+var UpdateUserSettingsRequest_UserId = &s6wF4
+var UpdateUserSettingsRequest_UserSettings = &saURQ
+
+var UCBuzzConsoleService = &smithy.ServiceSchema{Schema: &sEloM, Version: "2018-05-01"}

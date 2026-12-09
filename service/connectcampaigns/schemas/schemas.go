@@ -7,1178 +7,1070 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateCampaign                                                            smithy.SchemaExtensions
-	eDeleteCampaign                                                            smithy.SchemaExtensions
-	eDeleteConnectInstanceConfig                                               smithy.SchemaExtensions
-	eDeleteInstanceOnboardingJob                                               smithy.SchemaExtensions
-	eDescribeCampaign                                                          smithy.SchemaExtensions
-	eGetCampaignState                                                          smithy.SchemaExtensions
-	eGetCampaignStateBatch                                                     smithy.SchemaExtensions
-	eGetConnectInstanceConfig                                                  smithy.SchemaExtensions
-	eGetInstanceOnboardingJobStatus                                            smithy.SchemaExtensions
-	eListCampaigns                                                             smithy.SchemaExtensions
-	eListTagsForResource                                                       smithy.SchemaExtensions
-	ePauseCampaign                                                             smithy.SchemaExtensions
-	ePutDialRequestBatch                                                       smithy.SchemaExtensions
-	eResumeCampaign                                                            smithy.SchemaExtensions
-	eStartCampaign                                                             smithy.SchemaExtensions
-	eStartInstanceOnboardingJob                                                smithy.SchemaExtensions
-	eStopCampaign                                                              smithy.SchemaExtensions
-	eTagResource                                                               smithy.SchemaExtensions
-	eUntagResource                                                             smithy.SchemaExtensions
-	eUpdateCampaignDialerConfig                                                smithy.SchemaExtensions
-	eUpdateCampaignName                                                        smithy.SchemaExtensions
-	eUpdateCampaignOutboundCallConfig                                          smithy.SchemaExtensions
-	e_AmazonConnectCampaignService                                             smithy.SchemaExtensions
-	eAccessDeniedException                                                     smithy.SchemaExtensions
-	eAccessDeniedException_message                                             smithy.SchemaExtensions
-	eAccessDeniedException_xAmzErrorType                                       smithy.SchemaExtensions
-	eAgentlessDialerConfig                                                     smithy.SchemaExtensions
-	eAgentlessDialerConfig_dialingCapacity                                     smithy.SchemaExtensions
-	eAnswerMachineDetectionConfig                                              smithy.SchemaExtensions
-	eAnswerMachineDetectionConfig_enableAnswerMachineDetection                 smithy.SchemaExtensions
-	eAnswerMachineDetectionConfig_awaitAnswerMachinePrompt                     smithy.SchemaExtensions
-	e_Arn                                                                      smithy.SchemaExtensions
-	e_AttributeName                                                            smithy.SchemaExtensions
-	e_Attributes                                                               smithy.SchemaExtensions
-	e_Attributes_key                                                           smithy.SchemaExtensions
-	e_Attributes_value                                                         smithy.SchemaExtensions
-	e_AttributeValue                                                           smithy.SchemaExtensions
-	e_BandwidthAllocation                                                      smithy.SchemaExtensions
-	eCampaign                                                                  smithy.SchemaExtensions
-	eCampaign_id                                                               smithy.SchemaExtensions
-	eCampaign_arn                                                              smithy.SchemaExtensions
-	eCampaign_name                                                             smithy.SchemaExtensions
-	eCampaign_connectInstanceId                                                smithy.SchemaExtensions
-	eCampaign_dialerConfig                                                     smithy.SchemaExtensions
-	eCampaign_outboundCallConfig                                               smithy.SchemaExtensions
-	eCampaign_tags                                                             smithy.SchemaExtensions
-	e_CampaignArn                                                              smithy.SchemaExtensions
-	eCampaignFilters                                                           smithy.SchemaExtensions
-	eCampaignFilters_instanceIdFilter                                          smithy.SchemaExtensions
-	e_CampaignId                                                               smithy.SchemaExtensions
-	e_CampaignIdList                                                           smithy.SchemaExtensions
-	e_CampaignIdList_member                                                    smithy.SchemaExtensions
-	e_CampaignName                                                             smithy.SchemaExtensions
-	e_CampaignState                                                            smithy.SchemaExtensions
-	eCampaignSummary                                                           smithy.SchemaExtensions
-	eCampaignSummary_id                                                        smithy.SchemaExtensions
-	eCampaignSummary_arn                                                       smithy.SchemaExtensions
-	eCampaignSummary_name                                                      smithy.SchemaExtensions
-	eCampaignSummary_connectInstanceId                                         smithy.SchemaExtensions
-	e_CampaignSummaryList                                                      smithy.SchemaExtensions
-	e_CampaignSummaryList_member                                               smithy.SchemaExtensions
-	e_ClientToken                                                              smithy.SchemaExtensions
-	eConflictException                                                         smithy.SchemaExtensions
-	eConflictException_message                                                 smithy.SchemaExtensions
-	eConflictException_xAmzErrorType                                           smithy.SchemaExtensions
-	e_ContactFlowId                                                            smithy.SchemaExtensions
-	e_DestinationPhoneNumber                                                   smithy.SchemaExtensions
-	eDialerConfig                                                              smithy.SchemaExtensions
-	eDialerConfig_progressiveDialerConfig                                      smithy.SchemaExtensions
-	eDialerConfig_predictiveDialerConfig                                       smithy.SchemaExtensions
-	eDialerConfig_agentlessDialerConfig                                        smithy.SchemaExtensions
-	e_DialingCapacity                                                          smithy.SchemaExtensions
-	eDialRequest                                                               smithy.SchemaExtensions
-	eDialRequest_clientToken                                                   smithy.SchemaExtensions
-	eDialRequest_phoneNumber                                                   smithy.SchemaExtensions
-	eDialRequest_expirationTime                                                smithy.SchemaExtensions
-	eDialRequest_attributes                                                    smithy.SchemaExtensions
-	e_DialRequestId                                                            smithy.SchemaExtensions
-	e_DialRequestList                                                          smithy.SchemaExtensions
-	e_DialRequestList_member                                                   smithy.SchemaExtensions
-	e_Enabled                                                                  smithy.SchemaExtensions
-	eEncryptionConfig                                                          smithy.SchemaExtensions
-	eEncryptionConfig_enabled                                                  smithy.SchemaExtensions
-	eEncryptionConfig_encryptionType                                           smithy.SchemaExtensions
-	eEncryptionConfig_keyArn                                                   smithy.SchemaExtensions
-	e_EncryptionKey                                                            smithy.SchemaExtensions
-	e_EncryptionType                                                           smithy.SchemaExtensions
-	eFailedCampaignStateResponse                                               smithy.SchemaExtensions
-	eFailedCampaignStateResponse_campaignId                                    smithy.SchemaExtensions
-	eFailedCampaignStateResponse_failureCode                                   smithy.SchemaExtensions
-	e_FailedCampaignStateResponseList                                          smithy.SchemaExtensions
-	e_FailedCampaignStateResponseList_member                                   smithy.SchemaExtensions
-	eFailedRequest                                                             smithy.SchemaExtensions
-	eFailedRequest_clientToken                                                 smithy.SchemaExtensions
-	eFailedRequest_id                                                          smithy.SchemaExtensions
-	eFailedRequest_failureCode                                                 smithy.SchemaExtensions
-	e_FailedRequestList                                                        smithy.SchemaExtensions
-	e_FailedRequestList_member                                                 smithy.SchemaExtensions
-	e_FailureCode                                                              smithy.SchemaExtensions
-	e_GetCampaignStateBatchFailureCode                                         smithy.SchemaExtensions
-	eInstanceConfig                                                            smithy.SchemaExtensions
-	eInstanceConfig_connectInstanceId                                          smithy.SchemaExtensions
-	eInstanceConfig_serviceLinkedRoleArn                                       smithy.SchemaExtensions
-	eInstanceConfig_encryptionConfig                                           smithy.SchemaExtensions
-	e_InstanceId                                                               smithy.SchemaExtensions
-	eInstanceIdFilter                                                          smithy.SchemaExtensions
-	eInstanceIdFilter_value                                                    smithy.SchemaExtensions
-	eInstanceIdFilter_operator                                                 smithy.SchemaExtensions
-	e_InstanceIdFilterOperator                                                 smithy.SchemaExtensions
-	e_InstanceOnboardingJobFailureCode                                         smithy.SchemaExtensions
-	eInstanceOnboardingJobStatus                                               smithy.SchemaExtensions
-	eInstanceOnboardingJobStatus_connectInstanceId                             smithy.SchemaExtensions
-	eInstanceOnboardingJobStatus_status                                        smithy.SchemaExtensions
-	eInstanceOnboardingJobStatus_failureCode                                   smithy.SchemaExtensions
-	e_InstanceOnboardingJobStatusCode                                          smithy.SchemaExtensions
-	eInternalServerException                                                   smithy.SchemaExtensions
-	eInternalServerException_message                                           smithy.SchemaExtensions
-	eInternalServerException_xAmzErrorType                                     smithy.SchemaExtensions
-	eInvalidCampaignStateException                                             smithy.SchemaExtensions
-	eInvalidCampaignStateException_state                                       smithy.SchemaExtensions
-	eInvalidCampaignStateException_message                                     smithy.SchemaExtensions
-	eInvalidCampaignStateException_xAmzErrorType                               smithy.SchemaExtensions
-	eInvalidStateException                                                     smithy.SchemaExtensions
-	eInvalidStateException_message                                             smithy.SchemaExtensions
-	eInvalidStateException_xAmzErrorType                                       smithy.SchemaExtensions
-	e_MaxResults                                                               smithy.SchemaExtensions
-	e_NextToken                                                                smithy.SchemaExtensions
-	eOutboundCallConfig                                                        smithy.SchemaExtensions
-	eOutboundCallConfig_connectContactFlowId                                   smithy.SchemaExtensions
-	eOutboundCallConfig_connectSourcePhoneNumber                               smithy.SchemaExtensions
-	eOutboundCallConfig_connectQueueId                                         smithy.SchemaExtensions
-	eOutboundCallConfig_answerMachineDetectionConfig                           smithy.SchemaExtensions
-	ePredictiveDialerConfig                                                    smithy.SchemaExtensions
-	ePredictiveDialerConfig_bandwidthAllocation                                smithy.SchemaExtensions
-	ePredictiveDialerConfig_dialingCapacity                                    smithy.SchemaExtensions
-	eProgressiveDialerConfig                                                   smithy.SchemaExtensions
-	eProgressiveDialerConfig_bandwidthAllocation                               smithy.SchemaExtensions
-	eProgressiveDialerConfig_dialingCapacity                                   smithy.SchemaExtensions
-	e_QueueId                                                                  smithy.SchemaExtensions
-	eResourceNotFoundException                                                 smithy.SchemaExtensions
-	eResourceNotFoundException_message                                         smithy.SchemaExtensions
-	eResourceNotFoundException_xAmzErrorType                                   smithy.SchemaExtensions
-	e_ServiceLinkedRoleArn                                                     smithy.SchemaExtensions
-	eServiceQuotaExceededException                                             smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                     smithy.SchemaExtensions
-	eServiceQuotaExceededException_xAmzErrorType                               smithy.SchemaExtensions
-	e_SourcePhoneNumber                                                        smithy.SchemaExtensions
-	eSuccessfulCampaignStateResponse                                           smithy.SchemaExtensions
-	eSuccessfulCampaignStateResponse_campaignId                                smithy.SchemaExtensions
-	eSuccessfulCampaignStateResponse_state                                     smithy.SchemaExtensions
-	e_SuccessfulCampaignStateResponseList                                      smithy.SchemaExtensions
-	e_SuccessfulCampaignStateResponseList_member                               smithy.SchemaExtensions
-	eSuccessfulRequest                                                         smithy.SchemaExtensions
-	eSuccessfulRequest_clientToken                                             smithy.SchemaExtensions
-	eSuccessfulRequest_id                                                      smithy.SchemaExtensions
-	e_SuccessfulRequestList                                                    smithy.SchemaExtensions
-	e_SuccessfulRequestList_member                                             smithy.SchemaExtensions
-	e_TagKey                                                                   smithy.SchemaExtensions
-	e_TagKeyList                                                               smithy.SchemaExtensions
-	e_TagKeyList_member                                                        smithy.SchemaExtensions
-	e_TagMap                                                                   smithy.SchemaExtensions
-	e_TagMap_key                                                               smithy.SchemaExtensions
-	e_TagMap_value                                                             smithy.SchemaExtensions
-	e_TagValue                                                                 smithy.SchemaExtensions
-	eThrottlingException                                                       smithy.SchemaExtensions
-	eThrottlingException_message                                               smithy.SchemaExtensions
-	eThrottlingException_xAmzErrorType                                         smithy.SchemaExtensions
-	e_TimeStamp                                                                smithy.SchemaExtensions
-	eValidationException                                                       smithy.SchemaExtensions
-	eValidationException_message                                               smithy.SchemaExtensions
-	eValidationException_xAmzErrorType                                         smithy.SchemaExtensions
-	e_XAmazonErrorType                                                         smithy.SchemaExtensions
-	eCreateCampaignRequest                                                     smithy.SchemaExtensions
-	eCreateCampaignRequest_name                                                smithy.SchemaExtensions
-	eCreateCampaignRequest_connectInstanceId                                   smithy.SchemaExtensions
-	eCreateCampaignRequest_dialerConfig                                        smithy.SchemaExtensions
-	eCreateCampaignRequest_outboundCallConfig                                  smithy.SchemaExtensions
-	eCreateCampaignRequest_tags                                                smithy.SchemaExtensions
-	eCreateCampaignResponse                                                    smithy.SchemaExtensions
-	eCreateCampaignResponse_id                                                 smithy.SchemaExtensions
-	eCreateCampaignResponse_arn                                                smithy.SchemaExtensions
-	eCreateCampaignResponse_tags                                               smithy.SchemaExtensions
-	eDeleteCampaignRequest                                                     smithy.SchemaExtensions
-	eDeleteCampaignRequest_id                                                  smithy.SchemaExtensions
-	eDeleteConnectInstanceConfigRequest                                        smithy.SchemaExtensions
-	eDeleteConnectInstanceConfigRequest_connectInstanceId                      smithy.SchemaExtensions
-	eDeleteInstanceOnboardingJobRequest                                        smithy.SchemaExtensions
-	eDeleteInstanceOnboardingJobRequest_connectInstanceId                      smithy.SchemaExtensions
-	eDescribeCampaignRequest                                                   smithy.SchemaExtensions
-	eDescribeCampaignRequest_id                                                smithy.SchemaExtensions
-	eDescribeCampaignResponse                                                  smithy.SchemaExtensions
-	eDescribeCampaignResponse_campaign                                         smithy.SchemaExtensions
-	eGetCampaignStateBatchRequest                                              smithy.SchemaExtensions
-	eGetCampaignStateBatchRequest_campaignIds                                  smithy.SchemaExtensions
-	eGetCampaignStateBatchResponse                                             smithy.SchemaExtensions
-	eGetCampaignStateBatchResponse_successfulRequests                          smithy.SchemaExtensions
-	eGetCampaignStateBatchResponse_failedRequests                              smithy.SchemaExtensions
-	eGetCampaignStateRequest                                                   smithy.SchemaExtensions
-	eGetCampaignStateRequest_id                                                smithy.SchemaExtensions
-	eGetCampaignStateResponse                                                  smithy.SchemaExtensions
-	eGetCampaignStateResponse_state                                            smithy.SchemaExtensions
-	eGetConnectInstanceConfigRequest                                           smithy.SchemaExtensions
-	eGetConnectInstanceConfigRequest_connectInstanceId                         smithy.SchemaExtensions
-	eGetConnectInstanceConfigResponse                                          smithy.SchemaExtensions
-	eGetConnectInstanceConfigResponse_connectInstanceConfig                    smithy.SchemaExtensions
-	eGetInstanceOnboardingJobStatusRequest                                     smithy.SchemaExtensions
-	eGetInstanceOnboardingJobStatusRequest_connectInstanceId                   smithy.SchemaExtensions
-	eGetInstanceOnboardingJobStatusResponse                                    smithy.SchemaExtensions
-	eGetInstanceOnboardingJobStatusResponse_connectInstanceOnboardingJobStatus smithy.SchemaExtensions
-	eListCampaignsRequest                                                      smithy.SchemaExtensions
-	eListCampaignsRequest_maxResults                                           smithy.SchemaExtensions
-	eListCampaignsRequest_nextToken                                            smithy.SchemaExtensions
-	eListCampaignsRequest_filters                                              smithy.SchemaExtensions
-	eListCampaignsResponse                                                     smithy.SchemaExtensions
-	eListCampaignsResponse_nextToken                                           smithy.SchemaExtensions
-	eListCampaignsResponse_campaignSummaryList                                 smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                smithy.SchemaExtensions
-	eListTagsForResourceRequest_arn                                            smithy.SchemaExtensions
-	eListTagsForResourceResponse                                               smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                          smithy.SchemaExtensions
-	ePauseCampaignRequest                                                      smithy.SchemaExtensions
-	ePauseCampaignRequest_id                                                   smithy.SchemaExtensions
-	ePutDialRequestBatchRequest                                                smithy.SchemaExtensions
-	ePutDialRequestBatchRequest_id                                             smithy.SchemaExtensions
-	ePutDialRequestBatchRequest_dialRequests                                   smithy.SchemaExtensions
-	ePutDialRequestBatchResponse                                               smithy.SchemaExtensions
-	ePutDialRequestBatchResponse_successfulRequests                            smithy.SchemaExtensions
-	ePutDialRequestBatchResponse_failedRequests                                smithy.SchemaExtensions
-	eResumeCampaignRequest                                                     smithy.SchemaExtensions
-	eResumeCampaignRequest_id                                                  smithy.SchemaExtensions
-	eStartCampaignRequest                                                      smithy.SchemaExtensions
-	eStartCampaignRequest_id                                                   smithy.SchemaExtensions
-	eStartInstanceOnboardingJobRequest                                         smithy.SchemaExtensions
-	eStartInstanceOnboardingJobRequest_connectInstanceId                       smithy.SchemaExtensions
-	eStartInstanceOnboardingJobRequest_encryptionConfig                        smithy.SchemaExtensions
-	eStartInstanceOnboardingJobResponse                                        smithy.SchemaExtensions
-	eStartInstanceOnboardingJobResponse_connectInstanceOnboardingJobStatus     smithy.SchemaExtensions
-	eStopCampaignRequest                                                       smithy.SchemaExtensions
-	eStopCampaignRequest_id                                                    smithy.SchemaExtensions
-	eTagResourceRequest                                                        smithy.SchemaExtensions
-	eTagResourceRequest_arn                                                    smithy.SchemaExtensions
-	eTagResourceRequest_tags                                                   smithy.SchemaExtensions
-	eUntagResourceRequest                                                      smithy.SchemaExtensions
-	eUntagResourceRequest_arn                                                  smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                              smithy.SchemaExtensions
-	eUpdateCampaignDialerConfigRequest                                         smithy.SchemaExtensions
-	eUpdateCampaignDialerConfigRequest_id                                      smithy.SchemaExtensions
-	eUpdateCampaignDialerConfigRequest_dialerConfig                            smithy.SchemaExtensions
-	eUpdateCampaignNameRequest                                                 smithy.SchemaExtensions
-	eUpdateCampaignNameRequest_id                                              smithy.SchemaExtensions
-	eUpdateCampaignNameRequest_name                                            smithy.SchemaExtensions
-	eUpdateCampaignOutboundCallConfigRequest                                   smithy.SchemaExtensions
-	eUpdateCampaignOutboundCallConfigRequest_id                                smithy.SchemaExtensions
-	eUpdateCampaignOutboundCallConfigRequest_connectContactFlowId              smithy.SchemaExtensions
-	eUpdateCampaignOutboundCallConfigRequest_connectSourcePhoneNumber          smithy.SchemaExtensions
-	eUpdateCampaignOutboundCallConfigRequest_answerMachineDetectionConfig      smithy.SchemaExtensions
+const ns = "com.amazonaws.connectcampaigns"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateCampaign                          = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "CreateCampaign"}
-	iDeleteCampaign                          = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "DeleteCampaign"}
-	iDeleteConnectInstanceConfig             = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "DeleteConnectInstanceConfig"}
-	iDeleteInstanceOnboardingJob             = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "DeleteInstanceOnboardingJob"}
-	iDescribeCampaign                        = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "DescribeCampaign"}
-	iGetCampaignState                        = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "GetCampaignState"}
-	iGetCampaignStateBatch                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "GetCampaignStateBatch"}
-	iGetConnectInstanceConfig                = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "GetConnectInstanceConfig"}
-	iGetInstanceOnboardingJobStatus          = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "GetInstanceOnboardingJobStatus"}
-	iListCampaigns                           = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ListCampaigns"}
-	iListTagsForResource                     = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ListTagsForResource"}
-	iPauseCampaign                           = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "PauseCampaign"}
-	iPutDialRequestBatch                     = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "PutDialRequestBatch"}
-	iResumeCampaign                          = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ResumeCampaign"}
-	iStartCampaign                           = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "StartCampaign"}
-	iStartInstanceOnboardingJob              = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "StartInstanceOnboardingJob"}
-	iStopCampaign                            = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "StopCampaign"}
-	iTagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "TagResource"}
-	iUntagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "UntagResource"}
-	iUpdateCampaignDialerConfig              = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "UpdateCampaignDialerConfig"}
-	iUpdateCampaignName                      = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "UpdateCampaignName"}
-	iUpdateCampaignOutboundCallConfig        = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "UpdateCampaignOutboundCallConfig"}
-	i_AmazonConnectCampaignService           = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "AmazonConnectCampaignService"}
-	iAccessDeniedException                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "AccessDeniedException"}
-	iAgentlessDialerConfig                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "AgentlessDialerConfig"}
-	iAnswerMachineDetectionConfig            = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "AnswerMachineDetectionConfig"}
-	i_Arn                                    = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "Arn"}
-	i_AttributeName                          = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "AttributeName"}
-	i_Attributes                             = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "Attributes"}
-	i_AttributeValue                         = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "AttributeValue"}
-	i_BandwidthAllocation                    = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "BandwidthAllocation"}
-	iCampaign                                = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "Campaign"}
-	i_CampaignArn                            = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "CampaignArn"}
-	iCampaignFilters                         = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "CampaignFilters"}
-	i_CampaignId                             = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "CampaignId"}
-	i_CampaignIdList                         = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "CampaignIdList"}
-	i_CampaignName                           = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "CampaignName"}
-	i_CampaignState                          = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "CampaignState"}
-	iCampaignSummary                         = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "CampaignSummary"}
-	i_CampaignSummaryList                    = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "CampaignSummaryList"}
-	i_ClientToken                            = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ClientToken"}
-	iConflictException                       = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ConflictException"}
-	i_ContactFlowId                          = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ContactFlowId"}
-	i_DestinationPhoneNumber                 = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "DestinationPhoneNumber"}
-	iDialerConfig                            = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "DialerConfig"}
-	i_DialingCapacity                        = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "DialingCapacity"}
-	iDialRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "DialRequest"}
-	i_DialRequestId                          = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "DialRequestId"}
-	i_DialRequestList                        = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "DialRequestList"}
-	i_Enabled                                = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "Enabled"}
-	iEncryptionConfig                        = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "EncryptionConfig"}
-	i_EncryptionKey                          = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "EncryptionKey"}
-	i_EncryptionType                         = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "EncryptionType"}
-	iFailedCampaignStateResponse             = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "FailedCampaignStateResponse"}
-	i_FailedCampaignStateResponseList        = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "FailedCampaignStateResponseList"}
-	iFailedRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "FailedRequest"}
-	i_FailedRequestList                      = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "FailedRequestList"}
-	i_FailureCode                            = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "FailureCode"}
-	i_GetCampaignStateBatchFailureCode       = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "GetCampaignStateBatchFailureCode"}
-	iInstanceConfig                          = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "InstanceConfig"}
-	i_InstanceId                             = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "InstanceId"}
-	iInstanceIdFilter                        = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "InstanceIdFilter"}
-	i_InstanceIdFilterOperator               = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "InstanceIdFilterOperator"}
-	i_InstanceOnboardingJobFailureCode       = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "InstanceOnboardingJobFailureCode"}
-	iInstanceOnboardingJobStatus             = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "InstanceOnboardingJobStatus"}
-	i_InstanceOnboardingJobStatusCode        = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "InstanceOnboardingJobStatusCode"}
-	iInternalServerException                 = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "InternalServerException"}
-	iInvalidCampaignStateException           = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "InvalidCampaignStateException"}
-	iInvalidStateException                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "InvalidStateException"}
-	i_MaxResults                             = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "MaxResults"}
-	i_NextToken                              = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "NextToken"}
-	iOutboundCallConfig                      = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "OutboundCallConfig"}
-	iPredictiveDialerConfig                  = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "PredictiveDialerConfig"}
-	iProgressiveDialerConfig                 = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ProgressiveDialerConfig"}
-	i_QueueId                                = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "QueueId"}
-	iResourceNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ResourceNotFoundException"}
-	i_ServiceLinkedRoleArn                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ServiceLinkedRoleArn"}
-	iServiceQuotaExceededException           = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ServiceQuotaExceededException"}
-	i_SourcePhoneNumber                      = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "SourcePhoneNumber"}
-	iSuccessfulCampaignStateResponse         = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "SuccessfulCampaignStateResponse"}
-	i_SuccessfulCampaignStateResponseList    = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "SuccessfulCampaignStateResponseList"}
-	iSuccessfulRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "SuccessfulRequest"}
-	i_SuccessfulRequestList                  = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "SuccessfulRequestList"}
-	i_TagKey                                 = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "TagKey"}
-	i_TagKeyList                             = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "TagKeyList"}
-	i_TagMap                                 = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "TagMap"}
-	i_TagValue                               = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "TagValue"}
-	iThrottlingException                     = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ThrottlingException"}
-	i_TimeStamp                              = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "TimeStamp"}
-	iValidationException                     = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ValidationException"}
-	i_XAmazonErrorType                       = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "XAmazonErrorType"}
-	iCreateCampaignRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "CreateCampaignRequest"}
-	iCreateCampaignResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "CreateCampaignResponse"}
-	iDeleteCampaignRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "DeleteCampaignRequest"}
-	iDeleteConnectInstanceConfigRequest      = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "DeleteConnectInstanceConfigRequest"}
-	iDeleteInstanceOnboardingJobRequest      = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "DeleteInstanceOnboardingJobRequest"}
-	iDescribeCampaignRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "DescribeCampaignRequest"}
-	iDescribeCampaignResponse                = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "DescribeCampaignResponse"}
-	iGetCampaignStateBatchRequest            = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "GetCampaignStateBatchRequest"}
-	iGetCampaignStateBatchResponse           = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "GetCampaignStateBatchResponse"}
-	iGetCampaignStateRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "GetCampaignStateRequest"}
-	iGetCampaignStateResponse                = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "GetCampaignStateResponse"}
-	iGetConnectInstanceConfigRequest         = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "GetConnectInstanceConfigRequest"}
-	iGetConnectInstanceConfigResponse        = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "GetConnectInstanceConfigResponse"}
-	iGetInstanceOnboardingJobStatusRequest   = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "GetInstanceOnboardingJobStatusRequest"}
-	iGetInstanceOnboardingJobStatusResponse  = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "GetInstanceOnboardingJobStatusResponse"}
-	iListCampaignsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ListCampaignsRequest"}
-	iListCampaignsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ListCampaignsResponse"}
-	iListTagsForResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ListTagsForResourceResponse"}
-	iPauseCampaignRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "PauseCampaignRequest"}
-	iPutDialRequestBatchRequest              = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "PutDialRequestBatchRequest"}
-	iPutDialRequestBatchResponse             = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "PutDialRequestBatchResponse"}
-	iResumeCampaignRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "ResumeCampaignRequest"}
-	iStartCampaignRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "StartCampaignRequest"}
-	iStartInstanceOnboardingJobRequest       = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "StartInstanceOnboardingJobRequest"}
-	iStartInstanceOnboardingJobResponse      = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "StartInstanceOnboardingJobResponse"}
-	iStopCampaignRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "StopCampaignRequest"}
-	iTagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "TagResourceRequest"}
-	iUntagResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "UntagResourceRequest"}
-	iUpdateCampaignDialerConfigRequest       = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "UpdateCampaignDialerConfigRequest"}
-	iUpdateCampaignNameRequest               = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "UpdateCampaignNameRequest"}
-	iUpdateCampaignOutboundCallConfigRequest = smithy.ShapeName{Namespace: "com.amazonaws.connectcampaigns", Name: "UpdateCampaignOutboundCallConfigRequest"}
-	pString                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pBoolean                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eQ6MD,
+	eHJce,
+	eFLN2,
+	eJEAE,
+	eZ8jI,
+	eUHim,
+	e8IeU,
+	eZIyC,
+	eo4V0,
+	e5Wa2,
+	eM9Sf,
+	eKsu1,
+	eSgr9,
+	ebwgC,
+	elV8u,
+	eB8V8,
+	exwBC,
+	eTF9d,
+	edZFM,
+	es2Uq,
+	eMCyP,
+	eJMDR,
+	e88hF,
+	erhKV, eeVOu, eVMKq,
+	e3qLZ, ehNFg,
+	e3SAl, eyVDq, e2K4l,
+	ec9eP,
+	eZPlI,
+	eOwgy, e33l8, eIOXc,
+	ee00n,
+	eQLwP,
+	edXlC, e39Lf, e8i7G, eH3K5, evltD, epfA7, eIqOs, e3zxT,
+	eKiS3,
+	eMlz1, eRYE6,
+	eb1Eg,
+	eluue, eiyxN,
+	eBfOo,
+	eKyk5,
+	eQ7Et, erVZR, ep2LE, eAiBU, eGxIM,
+	eGzwV, eSKv9,
+	eMQq9,
+	erXRE, eXdI4, e8lf7,
+	e5ujT,
+	eqVF6,
+	eaAKJ, ekEPA, eSupJ, etNP5,
+	eVGp4,
+	ef3sd, eZFO8, elvKS, eFGcs, etxWp,
+	eUuFI,
+	eTp9a, eHKvb,
+	eQWC1,
+	e1Y4n, e4u1o, e3NXD, eXUe3,
+	eWtrE,
+	eW71I,
+	ej9oa, eGTyz, eIMN4,
+	eaWYo, e2Puw,
+	ez4b8, eTz4J, eNtQm, ewDDo,
+	ennNC, eA7eZ,
+	eMrN8,
+	e6mOL,
+	eO2wU, er8Al, eIaRV, e5R0F,
+	eIBhK,
+	e9U07, emsiz, e19jt,
+	e6yqR,
+	ewB2V,
+	elKFj, eTKSg, eQyPU, e78wJ,
+	eSXr1,
+	ew1MU, eFXmQ, egrtr,
+	eOa1d, et2VN, eBCSk, e001v,
+	ekhQe, eFZ8G, eAck6,
+	eXYwW,
+	eEW8R,
+	eiAwi, epfUI, eeknA, eOMy8, eRAKH,
+	ee4C5, eYIh1, eitcJ,
+	eVZFO, eBGBN, eZPrl,
+	e5V0Q,
+	evunP, ezfzD, ek1JG,
+	eYtqx,
+	e0a0b, eqpX5, eENDs,
+	eBUUA,
+	erREd, e60uG, e0B1R,
+	eq8G3, elL3Y,
+	euZkK, ek0Pg, ecF9D,
+	eDppf, eObmJ,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b, e56zR,
+	ePtMB,
+	eOfYK, eCVAt, eKueD,
+	eBcvO,
+	eiurF, eczlR, eMO8m, eM2rG, erpsx, es97l,
+	eIopV, en9Yh, eO2nv, eMIvV,
+	e7dvi, eARPu,
+	egfLz, eQH11,
+	eP0JQ, eAim6,
+	eX15o, eJPj2,
+	e0G8y, eRdQU,
+	eFCyS, ej9WU,
+	en5MF, ehnwS, ee4eh,
+	eW9s6, enXM1,
+	eIe8c, etVFu,
+	edIB1, eXrot,
+	elw4O, ex70h,
+	elko7, eo1uJ,
+	e8gP1, eEwMx,
+	eyr8T, ePhQC, e63Bg, eTmbp,
+	ecaMa, ePNF7, etfVK,
+	ehTxW, e7hRG,
+	eafXZ, eHWdi,
+	eXfnI, eq14F,
+	ety2T, eva40, eyMBy,
+	efgQj, eiGE5, eImAi,
+	eaj1Y, edPD3,
+	eYdcQ, eKWxn,
+	eZRNl, eFuuu, eps6N,
+	eP5H5, epF2E,
+	ewVBO, e5JuU,
+	eHpCO, elf6x, eTwZT,
+	eHL0K, eAU1C, e38Ee,
+	erbex, eOsiQ, ee0lK,
+	eJ6W6, euLNJ, exf4j,
+	eSAQp, eHzwI, emgB4, eZNbJ, encF2 smithy.SchemaExtensions
+
+var iQ6MD = n("CreateCampaign")
+var iHJce = n("DeleteCampaign")
+var iFLN2 = n("DeleteConnectInstanceConfig")
+var iJEAE = n("DeleteInstanceOnboardingJob")
+var iZ8jI = n("DescribeCampaign")
+var iUHim = n("GetCampaignState")
+var i8IeU = n("GetCampaignStateBatch")
+var iZIyC = n("GetConnectInstanceConfig")
+var io4V0 = n("GetInstanceOnboardingJobStatus")
+var i5Wa2 = n("ListCampaigns")
+var iM9Sf = n("ListTagsForResource")
+var iKsu1 = n("PauseCampaign")
+var iSgr9 = n("PutDialRequestBatch")
+var ibwgC = n("ResumeCampaign")
+var ilV8u = n("StartCampaign")
+var iB8V8 = n("StartInstanceOnboardingJob")
+var ixwBC = n("StopCampaign")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var is2Uq = n("UpdateCampaignDialerConfig")
+var iMCyP = n("UpdateCampaignName")
+var iJMDR = n("UpdateCampaignOutboundCallConfig")
+var i88hF = n("AmazonConnectCampaignService")
+var irhKV = n("AccessDeniedException")
+var i3qLZ = n("AgentlessDialerConfig")
+var i3SAl = n("AnswerMachineDetectionConfig")
+var ic9eP = n("Arn")
+var iZPlI = n("AttributeName")
+var iOwgy = n("Attributes")
+var ie00n = n("AttributeValue")
+var iQLwP = n("BandwidthAllocation")
+var idXlC = n("Campaign")
+var iKiS3 = n("CampaignArn")
+var iMlz1 = n("CampaignFilters")
+var ib1Eg = n("CampaignId")
+var iluue = n("CampaignIdList")
+var iBfOo = n("CampaignName")
+var iKyk5 = n("CampaignState")
+var iQ7Et = n("CampaignSummary")
+var iGzwV = n("CampaignSummaryList")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var i5ujT = n("ContactFlowId")
+var iqVF6 = n("DestinationPhoneNumber")
+var iaAKJ = n("DialerConfig")
+var iVGp4 = n("DialingCapacity")
+var if3sd = n("DialRequest")
+var iUuFI = n("DialRequestId")
+var iTp9a = n("DialRequestList")
+var iQWC1 = n("Enabled")
+var i1Y4n = n("EncryptionConfig")
+var iWtrE = n("EncryptionKey")
+var iW71I = n("EncryptionType")
+var ij9oa = n("FailedCampaignStateResponse")
+var iaWYo = n("FailedCampaignStateResponseList")
+var iz4b8 = n("FailedRequest")
+var innNC = n("FailedRequestList")
+var iMrN8 = n("FailureCode")
+var i6mOL = n("GetCampaignStateBatchFailureCode")
+var iO2wU = n("InstanceConfig")
+var iIBhK = n("InstanceId")
+var i9U07 = n("InstanceIdFilter")
+var i6yqR = n("InstanceIdFilterOperator")
+var iwB2V = n("InstanceOnboardingJobFailureCode")
+var ilKFj = n("InstanceOnboardingJobStatus")
+var iSXr1 = n("InstanceOnboardingJobStatusCode")
+var iw1MU = n("InternalServerException")
+var iOa1d = n("InvalidCampaignStateException")
+var ikhQe = n("InvalidStateException")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var iiAwi = n("OutboundCallConfig")
+var ie4C5 = n("PredictiveDialerConfig")
+var iVZFO = n("ProgressiveDialerConfig")
+var i5V0Q = n("QueueId")
+var ivunP = n("ResourceNotFoundException")
+var iYtqx = n("ServiceLinkedRoleArn")
+var i0a0b = n("ServiceQuotaExceededException")
+var iBUUA = n("SourcePhoneNumber")
+var irREd = n("SuccessfulCampaignStateResponse")
+var iq8G3 = n("SuccessfulCampaignStateResponseList")
+var iuZkK = n("SuccessfulRequest")
+var iDppf = n("SuccessfulRequestList")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iPtMB = n("TimeStamp")
+var iOfYK = n("ValidationException")
+var iBcvO = n("XAmazonErrorType")
+var iiurF = n("CreateCampaignRequest")
+var iIopV = n("CreateCampaignResponse")
+var i7dvi = n("DeleteCampaignRequest")
+var igfLz = n("DeleteConnectInstanceConfigRequest")
+var iP0JQ = n("DeleteInstanceOnboardingJobRequest")
+var iX15o = n("DescribeCampaignRequest")
+var i0G8y = n("DescribeCampaignResponse")
+var iFCyS = n("GetCampaignStateBatchRequest")
+var in5MF = n("GetCampaignStateBatchResponse")
+var iW9s6 = n("GetCampaignStateRequest")
+var iIe8c = n("GetCampaignStateResponse")
+var idIB1 = n("GetConnectInstanceConfigRequest")
+var ilw4O = n("GetConnectInstanceConfigResponse")
+var ilko7 = n("GetInstanceOnboardingJobStatusRequest")
+var i8gP1 = n("GetInstanceOnboardingJobStatusResponse")
+var iyr8T = n("ListCampaignsRequest")
+var icaMa = n("ListCampaignsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iXfnI = n("PauseCampaignRequest")
+var ity2T = n("PutDialRequestBatchRequest")
+var ifgQj = n("PutDialRequestBatchResponse")
+var iaj1Y = n("ResumeCampaignRequest")
+var iYdcQ = n("StartCampaignRequest")
+var iZRNl = n("StartInstanceOnboardingJobRequest")
+var iP5H5 = n("StartInstanceOnboardingJobResponse")
+var iwVBO = n("StopCampaignRequest")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var irbex = n("UpdateCampaignDialerConfigRequest")
+var iJ6W6 = n("UpdateCampaignNameRequest")
+var iSAQp = n("UpdateCampaignOutboundCallConfigRequest")
+var pString = p("String")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/campaigns",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/campaigns/{id}",
-	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/connect-instance/{connectInstanceId}/config",
+	URI:  "/campaigns/{id}",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/connect-instance/{connectInstanceId}/onboarding",
-	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/campaigns/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/campaigns/{id}/state",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/campaigns-state",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/connect-instance/{connectInstanceId}/config",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/connect-instance/{connectInstanceId}/onboarding",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/campaigns/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/campaigns/{id}/state",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/campaigns-state",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/connect-instance/{connectInstanceId}/config",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/connect-instance/{connectInstanceId}/onboarding",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/campaigns-summary",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{arn}",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/campaigns/{id}/pause",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/campaigns/{id}/dial-requests",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/campaigns/{id}/resume",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/campaigns/{id}/start",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/connect-instance/{connectInstanceId}/onboarding",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/campaigns/{id}/stop",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{arn}",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{arn}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/campaigns/{id}/dialer-config",
 	Code: 200}}, DirectMask: 0x2}
 var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/campaigns/{id}/name",
+	URI:  "/campaigns/{id}/dialer-config",
 	Code: 200}}, DirectMask: 0x2}
 var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/campaigns/{id}/name",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/campaigns/{id}/outbound-call-config",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"}}, DirectMask: 0x80}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
-
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message, &sAccessDeniedException_xAmzErrorType}}
-var mAgentlessDialerConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAgentlessDialerConfig_dialingCapacity}}
-var mAnswerMachineDetectionConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAnswerMachineDetectionConfig_enableAnswerMachineDetection, &sAnswerMachineDetectionConfig_awaitAnswerMachinePrompt}}
-var m_Attributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_Attributes_key, &s_Attributes_value}}
-var mCampaign = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaign_id, &sCampaign_arn, &sCampaign_name, &sCampaign_connectInstanceId, &sCampaign_dialerConfig, &sCampaign_outboundCallConfig, &sCampaign_tags}}
-var mCampaignFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignFilters_instanceIdFilter}}
-var m_CampaignIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignIdList_member}}
-var mCampaignSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignSummary_id, &sCampaignSummary_arn, &sCampaignSummary_name, &sCampaignSummary_connectInstanceId}}
-var m_CampaignSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignSummaryList_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_xAmzErrorType}}
-var mDialerConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sDialerConfig_progressiveDialerConfig, &sDialerConfig_predictiveDialerConfig, &sDialerConfig_agentlessDialerConfig}}
-var mDialRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDialRequest_clientToken, &sDialRequest_phoneNumber, &sDialRequest_expirationTime, &sDialRequest_attributes}}
-var m_DialRequestList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DialRequestList_member}}
-var mEncryptionConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfig_enabled, &sEncryptionConfig_encryptionType, &sEncryptionConfig_keyArn}}
-var mFailedCampaignStateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sFailedCampaignStateResponse_campaignId, &sFailedCampaignStateResponse_failureCode}}
-var m_FailedCampaignStateResponseList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FailedCampaignStateResponseList_member}}
-var mFailedRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sFailedRequest_clientToken, &sFailedRequest_id, &sFailedRequest_failureCode}}
-var m_FailedRequestList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FailedRequestList_member}}
-var mInstanceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceConfig_connectInstanceId, &sInstanceConfig_serviceLinkedRoleArn, &sInstanceConfig_encryptionConfig}}
-var mInstanceIdFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceIdFilter_value, &sInstanceIdFilter_operator}}
-var mInstanceOnboardingJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceOnboardingJobStatus_connectInstanceId, &sInstanceOnboardingJobStatus_status, &sInstanceOnboardingJobStatus_failureCode}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_xAmzErrorType}}
-var mInvalidCampaignStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidCampaignStateException_state, &sInvalidCampaignStateException_message, &sInvalidCampaignStateException_xAmzErrorType}}
-var mInvalidStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidStateException_message, &sInvalidStateException_xAmzErrorType}}
-var mOutboundCallConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOutboundCallConfig_connectContactFlowId, &sOutboundCallConfig_connectSourcePhoneNumber, &sOutboundCallConfig_connectQueueId, &sOutboundCallConfig_answerMachineDetectionConfig}}
-var mPredictiveDialerConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sPredictiveDialerConfig_bandwidthAllocation, &sPredictiveDialerConfig_dialingCapacity}}
-var mProgressiveDialerConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sProgressiveDialerConfig_bandwidthAllocation, &sProgressiveDialerConfig_dialingCapacity}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_xAmzErrorType}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_xAmzErrorType}}
-var mSuccessfulCampaignStateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSuccessfulCampaignStateResponse_campaignId, &sSuccessfulCampaignStateResponse_state}}
-var m_SuccessfulCampaignStateResponseList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SuccessfulCampaignStateResponseList_member}}
-var mSuccessfulRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSuccessfulRequest_clientToken, &sSuccessfulRequest_id}}
-var m_SuccessfulRequestList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SuccessfulRequestList_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_xAmzErrorType}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_xAmzErrorType}}
-var mCreateCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCampaignRequest_name, &sCreateCampaignRequest_connectInstanceId, &sCreateCampaignRequest_dialerConfig, &sCreateCampaignRequest_outboundCallConfig, &sCreateCampaignRequest_tags}}
-var mCreateCampaignResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCampaignResponse_id, &sCreateCampaignResponse_arn, &sCreateCampaignResponse_tags}}
-var mDeleteCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCampaignRequest_id}}
-var mDeleteConnectInstanceConfigRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteConnectInstanceConfigRequest_connectInstanceId}}
-var mDeleteInstanceOnboardingJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteInstanceOnboardingJobRequest_connectInstanceId}}
-var mDescribeCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCampaignRequest_id}}
-var mDescribeCampaignResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCampaignResponse_campaign}}
-var mGetCampaignStateBatchRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCampaignStateBatchRequest_campaignIds}}
-var mGetCampaignStateBatchResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCampaignStateBatchResponse_successfulRequests, &sGetCampaignStateBatchResponse_failedRequests}}
-var mGetCampaignStateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCampaignStateRequest_id}}
-var mGetCampaignStateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCampaignStateResponse_state}}
-var mGetConnectInstanceConfigRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConnectInstanceConfigRequest_connectInstanceId}}
-var mGetConnectInstanceConfigResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConnectInstanceConfigResponse_connectInstanceConfig}}
-var mGetInstanceOnboardingJobStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInstanceOnboardingJobStatusRequest_connectInstanceId}}
-var mGetInstanceOnboardingJobStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInstanceOnboardingJobStatusResponse_connectInstanceOnboardingJobStatus}}
-var mListCampaignsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCampaignsRequest_maxResults, &sListCampaignsRequest_nextToken, &sListCampaignsRequest_filters}}
-var mListCampaignsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCampaignsResponse_nextToken, &sListCampaignsResponse_campaignSummaryList}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_arn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mPauseCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPauseCampaignRequest_id}}
-var mPutDialRequestBatchRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDialRequestBatchRequest_id, &sPutDialRequestBatchRequest_dialRequests}}
-var mPutDialRequestBatchResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDialRequestBatchResponse_successfulRequests, &sPutDialRequestBatchResponse_failedRequests}}
-var mResumeCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResumeCampaignRequest_id}}
-var mStartCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCampaignRequest_id}}
-var mStartInstanceOnboardingJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartInstanceOnboardingJobRequest_connectInstanceId, &sStartInstanceOnboardingJobRequest_encryptionConfig}}
-var mStartInstanceOnboardingJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartInstanceOnboardingJobResponse_connectInstanceOnboardingJobStatus}}
-var mStopCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopCampaignRequest_id}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_arn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_arn, &sUntagResourceRequest_tagKeys}}
-var mUpdateCampaignDialerConfigRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCampaignDialerConfigRequest_id, &sUpdateCampaignDialerConfigRequest_dialerConfig}}
-var mUpdateCampaignNameRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCampaignNameRequest_id, &sUpdateCampaignNameRequest_name}}
-var mUpdateCampaignOutboundCallConfigRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCampaignOutboundCallConfigRequest_id, &sUpdateCampaignOutboundCallConfigRequest_connectContactFlowId, &sUpdateCampaignOutboundCallConfigRequest_connectSourcePhoneNumber, &sUpdateCampaignOutboundCallConfigRequest_answerMachineDetectionConfig}}
-
-var sCreateCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCampaign, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateCampaign})
-var sDeleteCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCampaign, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCampaign})
-var sDeleteConnectInstanceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnectInstanceConfig, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteConnectInstanceConfig})
-var sDeleteInstanceOnboardingJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInstanceOnboardingJob, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteInstanceOnboardingJob})
-var sDescribeCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCampaign, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCampaign})
-var sGetCampaignState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignState, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetCampaignState})
-var sGetCampaignStateBatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignStateBatch, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetCampaignStateBatch})
-var sGetConnectInstanceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnectInstanceConfig, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetConnectInstanceConfig})
-var sGetInstanceOnboardingJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInstanceOnboardingJobStatus, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetInstanceOnboardingJobStatus})
-var sListCampaigns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCampaigns, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListCampaigns})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPauseCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPauseCampaign, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &ePauseCampaign})
-var sPutDialRequestBatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDialRequestBatch, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &ePutDialRequestBatch})
-var sResumeCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResumeCampaign, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eResumeCampaign})
-var sStartCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCampaign, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eStartCampaign})
-var sStartInstanceOnboardingJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartInstanceOnboardingJob, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eStartInstanceOnboardingJob})
-var sStopCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopCampaign, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eStopCampaign})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateCampaignDialerConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCampaignDialerConfig, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCampaignDialerConfig})
-var sUpdateCampaignName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCampaignName, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCampaignName})
-var sUpdateCampaignOutboundCallConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCampaignOutboundCallConfig, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCampaignOutboundCallConfig})
-var s_AmazonConnectCampaignService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonConnectCampaignService, Type: smithy.ShapeTypeService, Ext: &e_AmazonConnectCampaignService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccessDeniedException_xAmzErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmzErrorType", ID: &i_XAmazonErrorType, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_xAmzErrorType})
-var sAgentlessDialerConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAgentlessDialerConfig, Members: &mAgentlessDialerConfig, Type: smithy.ShapeTypeStructure, Ext: &eAgentlessDialerConfig})
-var sAgentlessDialerConfig_dialingCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialingCapacity", ID: &i_DialingCapacity, Type: smithy.ShapeTypeDouble, Ext: &eAgentlessDialerConfig_dialingCapacity})
-var sAnswerMachineDetectionConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnswerMachineDetectionConfig, Members: &mAnswerMachineDetectionConfig, Type: smithy.ShapeTypeStructure, Ext: &eAnswerMachineDetectionConfig})
-var sAnswerMachineDetectionConfig_enableAnswerMachineDetection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableAnswerMachineDetection", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAnswerMachineDetectionConfig_enableAnswerMachineDetection})
-var sAnswerMachineDetectionConfig_awaitAnswerMachinePrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awaitAnswerMachinePrompt", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAnswerMachineDetectionConfig_awaitAnswerMachinePrompt})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &e_AttributeName})
-var s_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Attributes, Members: &m_Attributes, Traits: &t24, Type: smithy.ShapeTypeMap, Ext: &e_Attributes})
-var s_Attributes_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &e_Attributes_key})
-var s_Attributes_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_AttributeValue, Type: smithy.ShapeTypeString, Ext: &e_Attributes_value})
-var s_AttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeValue, Type: smithy.ShapeTypeString, Ext: &e_AttributeValue})
-var s_BandwidthAllocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BandwidthAllocation, Type: smithy.ShapeTypeDouble, Ext: &e_BandwidthAllocation})
-var sCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaign, Members: &mCampaign, Type: smithy.ShapeTypeStructure, Ext: &eCampaign})
-var sCampaign_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &eCampaign_id})
-var sCampaign_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_CampaignArn, Type: smithy.ShapeTypeString, Ext: &eCampaign_arn})
-var sCampaign_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CampaignName, Type: smithy.ShapeTypeString, Ext: &eCampaign_name})
-var sCampaign_connectInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectInstanceId", ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &eCampaign_connectInstanceId})
-var sCampaign_dialerConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialerConfig", ID: &iDialerConfig, Members: &mDialerConfig, Type: smithy.ShapeTypeUnion, Ext: &eCampaign_dialerConfig})
-var sCampaign_outboundCallConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outboundCallConfig", ID: &iOutboundCallConfig, Members: &mOutboundCallConfig, Type: smithy.ShapeTypeStructure, Ext: &eCampaign_outboundCallConfig})
-var sCampaign_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCampaign_tags})
-var s_CampaignArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignArn, Type: smithy.ShapeTypeString, Ext: &e_CampaignArn})
-var sCampaignFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignFilters, Members: &mCampaignFilters, Type: smithy.ShapeTypeStructure, Ext: &eCampaignFilters})
-var sCampaignFilters_instanceIdFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceIdFilter", ID: &iInstanceIdFilter, Members: &mInstanceIdFilter, Type: smithy.ShapeTypeStructure, Ext: &eCampaignFilters_instanceIdFilter})
-var s_CampaignId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &e_CampaignId})
-var s_CampaignIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignIdList, Members: &m_CampaignIdList, Type: smithy.ShapeTypeList, Ext: &e_CampaignIdList})
-var s_CampaignIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &e_CampaignIdList_member})
-var s_CampaignName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignName, Type: smithy.ShapeTypeString, Ext: &e_CampaignName})
-var s_CampaignState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignState, Type: smithy.ShapeTypeString, Ext: &e_CampaignState})
-var sCampaignSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignSummary, Members: &mCampaignSummary, Type: smithy.ShapeTypeStructure, Ext: &eCampaignSummary})
-var sCampaignSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &eCampaignSummary_id})
-var sCampaignSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_CampaignArn, Type: smithy.ShapeTypeString, Ext: &eCampaignSummary_arn})
-var sCampaignSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CampaignName, Type: smithy.ShapeTypeString, Ext: &eCampaignSummary_name})
-var sCampaignSummary_connectInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectInstanceId", ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &eCampaignSummary_connectInstanceId})
-var s_CampaignSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignSummaryList, Members: &m_CampaignSummaryList, Type: smithy.ShapeTypeList, Ext: &e_CampaignSummaryList})
-var s_CampaignSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCampaignSummary, Members: &mCampaignSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CampaignSummaryList_member})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_xAmzErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmzErrorType", ID: &i_XAmazonErrorType, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eConflictException_xAmzErrorType})
-var s_ContactFlowId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactFlowId, Type: smithy.ShapeTypeString, Ext: &e_ContactFlowId})
-var s_DestinationPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationPhoneNumber, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_DestinationPhoneNumber})
-var sDialerConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDialerConfig, Members: &mDialerConfig, Type: smithy.ShapeTypeUnion, Ext: &eDialerConfig})
-var sDialerConfig_progressiveDialerConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "progressiveDialerConfig", ID: &iProgressiveDialerConfig, Members: &mProgressiveDialerConfig, Type: smithy.ShapeTypeStructure, Ext: &eDialerConfig_progressiveDialerConfig})
-var sDialerConfig_predictiveDialerConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "predictiveDialerConfig", ID: &iPredictiveDialerConfig, Members: &mPredictiveDialerConfig, Type: smithy.ShapeTypeStructure, Ext: &eDialerConfig_predictiveDialerConfig})
-var sDialerConfig_agentlessDialerConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "agentlessDialerConfig", ID: &iAgentlessDialerConfig, Members: &mAgentlessDialerConfig, Type: smithy.ShapeTypeStructure, Ext: &eDialerConfig_agentlessDialerConfig})
-var s_DialingCapacity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DialingCapacity, Type: smithy.ShapeTypeDouble, Ext: &e_DialingCapacity})
-var sDialRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDialRequest, Members: &mDialRequest, Type: smithy.ShapeTypeStructure, Ext: &eDialRequest})
-var sDialRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDialRequest_clientToken})
-var sDialRequest_phoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phoneNumber", ID: &i_DestinationPhoneNumber, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eDialRequest_phoneNumber})
-var sDialRequest_expirationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expirationTime", ID: &i_TimeStamp, Traits: &t27, Type: smithy.ShapeTypeTimestamp, Ext: &eDialRequest_expirationTime})
-var sDialRequest_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_Attributes, Members: &m_Attributes, Traits: &t26, Type: smithy.ShapeTypeMap, Ext: &eDialRequest_attributes})
-var s_DialRequestId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DialRequestId, Type: smithy.ShapeTypeString, Ext: &e_DialRequestId})
-var s_DialRequestList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DialRequestList, Members: &m_DialRequestList, Type: smithy.ShapeTypeList, Ext: &e_DialRequestList})
-var s_DialRequestList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDialRequest, Members: &mDialRequest, Type: smithy.ShapeTypeStructure, Ext: &e_DialRequestList_member})
-var s_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &e_Enabled})
-var sEncryptionConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfig, Members: &mEncryptionConfig, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfig})
-var sEncryptionConfig_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eEncryptionConfig_enabled})
-var sEncryptionConfig_encryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionType", ID: &i_EncryptionType, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfig_encryptionType})
-var sEncryptionConfig_keyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyArn", ID: &i_EncryptionKey, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfig_keyArn})
-var s_EncryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionKey, Type: smithy.ShapeTypeString, Ext: &e_EncryptionKey})
-var s_EncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionType, Type: smithy.ShapeTypeString, Ext: &e_EncryptionType})
-var sFailedCampaignStateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailedCampaignStateResponse, Members: &mFailedCampaignStateResponse, Type: smithy.ShapeTypeStructure, Ext: &eFailedCampaignStateResponse})
-var sFailedCampaignStateResponse_campaignId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaignId", ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &eFailedCampaignStateResponse_campaignId})
-var sFailedCampaignStateResponse_failureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCode", ID: &i_GetCampaignStateBatchFailureCode, Type: smithy.ShapeTypeString, Ext: &eFailedCampaignStateResponse_failureCode})
-var s_FailedCampaignStateResponseList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailedCampaignStateResponseList, Members: &m_FailedCampaignStateResponseList, Type: smithy.ShapeTypeList, Ext: &e_FailedCampaignStateResponseList})
-var s_FailedCampaignStateResponseList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFailedCampaignStateResponse, Members: &mFailedCampaignStateResponse, Type: smithy.ShapeTypeStructure, Ext: &e_FailedCampaignStateResponseList_member})
-var sFailedRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailedRequest, Members: &mFailedRequest, Type: smithy.ShapeTypeStructure, Ext: &eFailedRequest})
-var sFailedRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eFailedRequest_clientToken})
-var sFailedRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DialRequestId, Type: smithy.ShapeTypeString, Ext: &eFailedRequest_id})
-var sFailedRequest_failureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCode", ID: &i_FailureCode, Type: smithy.ShapeTypeString, Ext: &eFailedRequest_failureCode})
-var s_FailedRequestList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailedRequestList, Members: &m_FailedRequestList, Type: smithy.ShapeTypeList, Ext: &e_FailedRequestList})
-var s_FailedRequestList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFailedRequest, Members: &mFailedRequest, Type: smithy.ShapeTypeStructure, Ext: &e_FailedRequestList_member})
-var s_FailureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailureCode, Type: smithy.ShapeTypeString, Ext: &e_FailureCode})
-var s_GetCampaignStateBatchFailureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetCampaignStateBatchFailureCode, Type: smithy.ShapeTypeString, Ext: &e_GetCampaignStateBatchFailureCode})
-var sInstanceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceConfig, Members: &mInstanceConfig, Type: smithy.ShapeTypeStructure, Ext: &eInstanceConfig})
-var sInstanceConfig_connectInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectInstanceId", ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &eInstanceConfig_connectInstanceId})
-var sInstanceConfig_serviceLinkedRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceLinkedRoleArn", ID: &i_ServiceLinkedRoleArn, Type: smithy.ShapeTypeString, Ext: &eInstanceConfig_serviceLinkedRoleArn})
-var sInstanceConfig_encryptionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfig", ID: &iEncryptionConfig, Members: &mEncryptionConfig, Type: smithy.ShapeTypeStructure, Ext: &eInstanceConfig_encryptionConfig})
-var s_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &e_InstanceId})
-var sInstanceIdFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceIdFilter, Members: &mInstanceIdFilter, Type: smithy.ShapeTypeStructure, Ext: &eInstanceIdFilter})
-var sInstanceIdFilter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &eInstanceIdFilter_value})
-var sInstanceIdFilter_operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operator", ID: &i_InstanceIdFilterOperator, Type: smithy.ShapeTypeString, Ext: &eInstanceIdFilter_operator})
-var s_InstanceIdFilterOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceIdFilterOperator, Type: smithy.ShapeTypeString, Ext: &e_InstanceIdFilterOperator})
-var s_InstanceOnboardingJobFailureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceOnboardingJobFailureCode, Type: smithy.ShapeTypeString, Ext: &e_InstanceOnboardingJobFailureCode})
-var sInstanceOnboardingJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceOnboardingJobStatus, Members: &mInstanceOnboardingJobStatus, Type: smithy.ShapeTypeStructure, Ext: &eInstanceOnboardingJobStatus})
-var sInstanceOnboardingJobStatus_connectInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectInstanceId", ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &eInstanceOnboardingJobStatus_connectInstanceId})
-var sInstanceOnboardingJobStatus_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_InstanceOnboardingJobStatusCode, Type: smithy.ShapeTypeString, Ext: &eInstanceOnboardingJobStatus_status})
-var sInstanceOnboardingJobStatus_failureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCode", ID: &i_InstanceOnboardingJobFailureCode, Type: smithy.ShapeTypeString, Ext: &eInstanceOnboardingJobStatus_failureCode})
-var s_InstanceOnboardingJobStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceOnboardingJobStatusCode, Type: smithy.ShapeTypeString, Ext: &e_InstanceOnboardingJobStatusCode})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_xAmzErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmzErrorType", ID: &i_XAmazonErrorType, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_xAmzErrorType})
-var sInvalidCampaignStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidCampaignStateException, Members: &mInvalidCampaignStateException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eInvalidCampaignStateException})
-var sInvalidCampaignStateException_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_CampaignState, Type: smithy.ShapeTypeString, Ext: &eInvalidCampaignStateException_state})
-var sInvalidCampaignStateException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidCampaignStateException_message})
-var sInvalidCampaignStateException_xAmzErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmzErrorType", ID: &i_XAmazonErrorType, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eInvalidCampaignStateException_xAmzErrorType})
-var sInvalidStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidStateException, Members: &mInvalidStateException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eInvalidStateException})
-var sInvalidStateException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidStateException_message})
-var sInvalidStateException_xAmzErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmzErrorType", ID: &i_XAmazonErrorType, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eInvalidStateException_xAmzErrorType})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sOutboundCallConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutboundCallConfig, Members: &mOutboundCallConfig, Type: smithy.ShapeTypeStructure, Ext: &eOutboundCallConfig})
-var sOutboundCallConfig_connectContactFlowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectContactFlowId", ID: &i_ContactFlowId, Type: smithy.ShapeTypeString, Ext: &eOutboundCallConfig_connectContactFlowId})
-var sOutboundCallConfig_connectSourcePhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectSourcePhoneNumber", ID: &i_SourcePhoneNumber, Type: smithy.ShapeTypeString, Ext: &eOutboundCallConfig_connectSourcePhoneNumber})
-var sOutboundCallConfig_connectQueueId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectQueueId", ID: &i_QueueId, Type: smithy.ShapeTypeString, Ext: &eOutboundCallConfig_connectQueueId})
-var sOutboundCallConfig_answerMachineDetectionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "answerMachineDetectionConfig", ID: &iAnswerMachineDetectionConfig, Members: &mAnswerMachineDetectionConfig, Type: smithy.ShapeTypeStructure, Ext: &eOutboundCallConfig_answerMachineDetectionConfig})
-var sPredictiveDialerConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredictiveDialerConfig, Members: &mPredictiveDialerConfig, Type: smithy.ShapeTypeStructure, Ext: &ePredictiveDialerConfig})
-var sPredictiveDialerConfig_bandwidthAllocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bandwidthAllocation", ID: &i_BandwidthAllocation, Type: smithy.ShapeTypeDouble, Ext: &ePredictiveDialerConfig_bandwidthAllocation})
-var sPredictiveDialerConfig_dialingCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialingCapacity", ID: &i_DialingCapacity, Type: smithy.ShapeTypeDouble, Ext: &ePredictiveDialerConfig_dialingCapacity})
-var sProgressiveDialerConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProgressiveDialerConfig, Members: &mProgressiveDialerConfig, Type: smithy.ShapeTypeStructure, Ext: &eProgressiveDialerConfig})
-var sProgressiveDialerConfig_bandwidthAllocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bandwidthAllocation", ID: &i_BandwidthAllocation, Type: smithy.ShapeTypeDouble, Ext: &eProgressiveDialerConfig_bandwidthAllocation})
-var sProgressiveDialerConfig_dialingCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialingCapacity", ID: &i_DialingCapacity, Type: smithy.ShapeTypeDouble, Ext: &eProgressiveDialerConfig_dialingCapacity})
-var s_QueueId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueueId, Type: smithy.ShapeTypeString, Ext: &e_QueueId})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_xAmzErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmzErrorType", ID: &i_XAmazonErrorType, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_xAmzErrorType})
-var s_ServiceLinkedRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceLinkedRoleArn, Type: smithy.ShapeTypeString, Ext: &e_ServiceLinkedRoleArn})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_xAmzErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmzErrorType", ID: &i_XAmazonErrorType, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_xAmzErrorType})
-var s_SourcePhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourcePhoneNumber, Type: smithy.ShapeTypeString, Ext: &e_SourcePhoneNumber})
-var sSuccessfulCampaignStateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuccessfulCampaignStateResponse, Members: &mSuccessfulCampaignStateResponse, Type: smithy.ShapeTypeStructure, Ext: &eSuccessfulCampaignStateResponse})
-var sSuccessfulCampaignStateResponse_campaignId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaignId", ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &eSuccessfulCampaignStateResponse_campaignId})
-var sSuccessfulCampaignStateResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_CampaignState, Type: smithy.ShapeTypeString, Ext: &eSuccessfulCampaignStateResponse_state})
-var s_SuccessfulCampaignStateResponseList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SuccessfulCampaignStateResponseList, Members: &m_SuccessfulCampaignStateResponseList, Type: smithy.ShapeTypeList, Ext: &e_SuccessfulCampaignStateResponseList})
-var s_SuccessfulCampaignStateResponseList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSuccessfulCampaignStateResponse, Members: &mSuccessfulCampaignStateResponse, Type: smithy.ShapeTypeStructure, Ext: &e_SuccessfulCampaignStateResponseList_member})
-var sSuccessfulRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuccessfulRequest, Members: &mSuccessfulRequest, Type: smithy.ShapeTypeStructure, Ext: &eSuccessfulRequest})
-var sSuccessfulRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eSuccessfulRequest_clientToken})
-var sSuccessfulRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DialRequestId, Type: smithy.ShapeTypeString, Ext: &eSuccessfulRequest_id})
-var s_SuccessfulRequestList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SuccessfulRequestList, Members: &m_SuccessfulRequestList, Type: smithy.ShapeTypeList, Ext: &e_SuccessfulRequestList})
-var s_SuccessfulRequestList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSuccessfulRequest, Members: &mSuccessfulRequest, Type: smithy.ShapeTypeStructure, Ext: &e_SuccessfulRequestList_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_xAmzErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmzErrorType", ID: &i_XAmazonErrorType, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_xAmzErrorType})
-var s_TimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeStamp, Traits: &t32, Type: smithy.ShapeTypeTimestamp, Ext: &e_TimeStamp})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_xAmzErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmzErrorType", ID: &i_XAmazonErrorType, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eValidationException_xAmzErrorType})
-var s_XAmazonErrorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_XAmazonErrorType, Type: smithy.ShapeTypeString, Ext: &e_XAmazonErrorType})
-var sCreateCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCampaignRequest, Members: &mCreateCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCampaignRequest})
-var sCreateCampaignRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CampaignName, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignRequest_name})
-var sCreateCampaignRequest_connectInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectInstanceId", ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignRequest_connectInstanceId})
-var sCreateCampaignRequest_dialerConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialerConfig", ID: &iDialerConfig, Members: &mDialerConfig, Type: smithy.ShapeTypeUnion, Ext: &eCreateCampaignRequest_dialerConfig})
-var sCreateCampaignRequest_outboundCallConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outboundCallConfig", ID: &iOutboundCallConfig, Members: &mOutboundCallConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateCampaignRequest_outboundCallConfig})
-var sCreateCampaignRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateCampaignRequest_tags})
-var sCreateCampaignResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCampaignResponse, Members: &mCreateCampaignResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCampaignResponse})
-var sCreateCampaignResponse_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignResponse_id})
-var sCreateCampaignResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_CampaignArn, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignResponse_arn})
-var sCreateCampaignResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateCampaignResponse_tags})
-var sDeleteCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCampaignRequest, Members: &mDeleteCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCampaignRequest})
-var sDeleteCampaignRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CampaignId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eDeleteCampaignRequest_id})
-var sDeleteConnectInstanceConfigRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnectInstanceConfigRequest, Members: &mDeleteConnectInstanceConfigRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConnectInstanceConfigRequest})
-var sDeleteConnectInstanceConfigRequest_connectInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectInstanceId", ID: &i_InstanceId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eDeleteConnectInstanceConfigRequest_connectInstanceId})
-var sDeleteInstanceOnboardingJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInstanceOnboardingJobRequest, Members: &mDeleteInstanceOnboardingJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInstanceOnboardingJobRequest})
-var sDeleteInstanceOnboardingJobRequest_connectInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectInstanceId", ID: &i_InstanceId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eDeleteInstanceOnboardingJobRequest_connectInstanceId})
-var sDescribeCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCampaignRequest, Members: &mDescribeCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCampaignRequest})
-var sDescribeCampaignRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CampaignId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eDescribeCampaignRequest_id})
-var sDescribeCampaignResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCampaignResponse, Members: &mDescribeCampaignResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCampaignResponse})
-var sDescribeCampaignResponse_campaign = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaign", ID: &iCampaign, Members: &mCampaign, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCampaignResponse_campaign})
-var sGetCampaignStateBatchRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignStateBatchRequest, Members: &mGetCampaignStateBatchRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignStateBatchRequest})
-var sGetCampaignStateBatchRequest_campaignIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaignIds", ID: &i_CampaignIdList, Members: &m_CampaignIdList, Type: smithy.ShapeTypeList, Ext: &eGetCampaignStateBatchRequest_campaignIds})
-var sGetCampaignStateBatchResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignStateBatchResponse, Members: &mGetCampaignStateBatchResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignStateBatchResponse})
-var sGetCampaignStateBatchResponse_successfulRequests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "successfulRequests", ID: &i_SuccessfulCampaignStateResponseList, Members: &m_SuccessfulCampaignStateResponseList, Type: smithy.ShapeTypeList, Ext: &eGetCampaignStateBatchResponse_successfulRequests})
-var sGetCampaignStateBatchResponse_failedRequests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failedRequests", ID: &i_FailedCampaignStateResponseList, Members: &m_FailedCampaignStateResponseList, Type: smithy.ShapeTypeList, Ext: &eGetCampaignStateBatchResponse_failedRequests})
-var sGetCampaignStateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignStateRequest, Members: &mGetCampaignStateRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignStateRequest})
-var sGetCampaignStateRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CampaignId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetCampaignStateRequest_id})
-var sGetCampaignStateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignStateResponse, Members: &mGetCampaignStateResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignStateResponse})
-var sGetCampaignStateResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_CampaignState, Type: smithy.ShapeTypeString, Ext: &eGetCampaignStateResponse_state})
-var sGetConnectInstanceConfigRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnectInstanceConfigRequest, Members: &mGetConnectInstanceConfigRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectInstanceConfigRequest})
-var sGetConnectInstanceConfigRequest_connectInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectInstanceId", ID: &i_InstanceId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetConnectInstanceConfigRequest_connectInstanceId})
-var sGetConnectInstanceConfigResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnectInstanceConfigResponse, Members: &mGetConnectInstanceConfigResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectInstanceConfigResponse})
-var sGetConnectInstanceConfigResponse_connectInstanceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectInstanceConfig", ID: &iInstanceConfig, Members: &mInstanceConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectInstanceConfigResponse_connectInstanceConfig})
-var sGetInstanceOnboardingJobStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInstanceOnboardingJobStatusRequest, Members: &mGetInstanceOnboardingJobStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetInstanceOnboardingJobStatusRequest})
-var sGetInstanceOnboardingJobStatusRequest_connectInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectInstanceId", ID: &i_InstanceId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetInstanceOnboardingJobStatusRequest_connectInstanceId})
-var sGetInstanceOnboardingJobStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInstanceOnboardingJobStatusResponse, Members: &mGetInstanceOnboardingJobStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetInstanceOnboardingJobStatusResponse})
-var sGetInstanceOnboardingJobStatusResponse_connectInstanceOnboardingJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectInstanceOnboardingJobStatus", ID: &iInstanceOnboardingJobStatus, Members: &mInstanceOnboardingJobStatus, Type: smithy.ShapeTypeStructure, Ext: &eGetInstanceOnboardingJobStatusResponse_connectInstanceOnboardingJobStatus})
-var sListCampaignsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCampaignsRequest, Members: &mListCampaignsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCampaignsRequest})
-var sListCampaignsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListCampaignsRequest_maxResults})
-var sListCampaignsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCampaignsRequest_nextToken})
-var sListCampaignsRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &iCampaignFilters, Members: &mCampaignFilters, Type: smithy.ShapeTypeStructure, Ext: &eListCampaignsRequest_filters})
-var sListCampaignsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCampaignsResponse, Members: &mListCampaignsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCampaignsResponse})
-var sListCampaignsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCampaignsResponse_nextToken})
-var sListCampaignsResponse_campaignSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaignSummaryList", ID: &i_CampaignSummaryList, Members: &m_CampaignSummaryList, Type: smithy.ShapeTypeList, Ext: &eListCampaignsResponse_campaignSummaryList})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_arn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sPauseCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPauseCampaignRequest, Members: &mPauseCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &ePauseCampaignRequest})
-var sPauseCampaignRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CampaignId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &ePauseCampaignRequest_id})
-var sPutDialRequestBatchRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDialRequestBatchRequest, Members: &mPutDialRequestBatchRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutDialRequestBatchRequest})
-var sPutDialRequestBatchRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CampaignId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &ePutDialRequestBatchRequest_id})
-var sPutDialRequestBatchRequest_dialRequests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialRequests", ID: &i_DialRequestList, Members: &m_DialRequestList, Type: smithy.ShapeTypeList, Ext: &ePutDialRequestBatchRequest_dialRequests})
-var sPutDialRequestBatchResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDialRequestBatchResponse, Members: &mPutDialRequestBatchResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutDialRequestBatchResponse})
-var sPutDialRequestBatchResponse_successfulRequests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "successfulRequests", ID: &i_SuccessfulRequestList, Members: &m_SuccessfulRequestList, Type: smithy.ShapeTypeList, Ext: &ePutDialRequestBatchResponse_successfulRequests})
-var sPutDialRequestBatchResponse_failedRequests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failedRequests", ID: &i_FailedRequestList, Members: &m_FailedRequestList, Type: smithy.ShapeTypeList, Ext: &ePutDialRequestBatchResponse_failedRequests})
-var sResumeCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResumeCampaignRequest, Members: &mResumeCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &eResumeCampaignRequest})
-var sResumeCampaignRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CampaignId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eResumeCampaignRequest_id})
-var sStartCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCampaignRequest, Members: &mStartCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartCampaignRequest})
-var sStartCampaignRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CampaignId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eStartCampaignRequest_id})
-var sStartInstanceOnboardingJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartInstanceOnboardingJobRequest, Members: &mStartInstanceOnboardingJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartInstanceOnboardingJobRequest})
-var sStartInstanceOnboardingJobRequest_connectInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectInstanceId", ID: &i_InstanceId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eStartInstanceOnboardingJobRequest_connectInstanceId})
-var sStartInstanceOnboardingJobRequest_encryptionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfig", ID: &iEncryptionConfig, Members: &mEncryptionConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartInstanceOnboardingJobRequest_encryptionConfig})
-var sStartInstanceOnboardingJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartInstanceOnboardingJobResponse, Members: &mStartInstanceOnboardingJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartInstanceOnboardingJobResponse})
-var sStartInstanceOnboardingJobResponse_connectInstanceOnboardingJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectInstanceOnboardingJobStatus", ID: &iInstanceOnboardingJobStatus, Members: &mInstanceOnboardingJobStatus, Type: smithy.ShapeTypeStructure, Ext: &eStartInstanceOnboardingJobResponse_connectInstanceOnboardingJobStatus})
-var sStopCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopCampaignRequest, Members: &mStopCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopCampaignRequest})
-var sStopCampaignRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CampaignId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eStopCampaignRequest_id})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_arn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_arn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t35, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUpdateCampaignDialerConfigRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCampaignDialerConfigRequest, Members: &mUpdateCampaignDialerConfigRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignDialerConfigRequest})
-var sUpdateCampaignDialerConfigRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CampaignId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignDialerConfigRequest_id})
-var sUpdateCampaignDialerConfigRequest_dialerConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialerConfig", ID: &iDialerConfig, Members: &mDialerConfig, Type: smithy.ShapeTypeUnion, Ext: &eUpdateCampaignDialerConfigRequest_dialerConfig})
-var sUpdateCampaignNameRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCampaignNameRequest, Members: &mUpdateCampaignNameRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignNameRequest})
-var sUpdateCampaignNameRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CampaignId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignNameRequest_id})
-var sUpdateCampaignNameRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CampaignName, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignNameRequest_name})
-var sUpdateCampaignOutboundCallConfigRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCampaignOutboundCallConfigRequest, Members: &mUpdateCampaignOutboundCallConfigRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignOutboundCallConfigRequest})
-var sUpdateCampaignOutboundCallConfigRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_CampaignId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignOutboundCallConfigRequest_id})
-var sUpdateCampaignOutboundCallConfigRequest_connectContactFlowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectContactFlowId", ID: &i_ContactFlowId, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignOutboundCallConfigRequest_connectContactFlowId})
-var sUpdateCampaignOutboundCallConfigRequest_connectSourcePhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectSourcePhoneNumber", ID: &i_SourcePhoneNumber, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignOutboundCallConfigRequest_connectSourcePhoneNumber})
-var sUpdateCampaignOutboundCallConfigRequest_answerMachineDetectionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "answerMachineDetectionConfig", ID: &iAnswerMachineDetectionConfig, Members: &mAnswerMachineDetectionConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignOutboundCallConfigRequest_answerMachineDetectionConfig})
-
-var CreateCampaign = &sCreateCampaign
-
-var DeleteCampaign = &sDeleteCampaign
-
-var DeleteConnectInstanceConfig = &sDeleteConnectInstanceConfig
-
-var DeleteInstanceOnboardingJob = &sDeleteInstanceOnboardingJob
-
-var DescribeCampaign = &sDescribeCampaign
-
-var GetCampaignState = &sGetCampaignState
-
-var GetCampaignStateBatch = &sGetCampaignStateBatch
-
-var GetConnectInstanceConfig = &sGetConnectInstanceConfig
-
-var GetInstanceOnboardingJobStatus = &sGetInstanceOnboardingJobStatus
-
-var ListCampaigns = &sListCampaigns
-
-var ListTagsForResource = &sListTagsForResource
-
-var PauseCampaign = &sPauseCampaign
-
-var PutDialRequestBatch = &sPutDialRequestBatch
-
-var ResumeCampaign = &sResumeCampaign
-
-var StartCampaign = &sStartCampaign
-
-var StartInstanceOnboardingJob = &sStartInstanceOnboardingJob
-
-var StopCampaign = &sStopCampaign
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateCampaignDialerConfig = &sUpdateCampaignDialerConfig
-
-var UpdateCampaignName = &sUpdateCampaignName
-
-var UpdateCampaignOutboundCallConfig = &sUpdateCampaignOutboundCallConfig
-
-var _AmazonConnectCampaignService = &s_AmazonConnectCampaignService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-var AccessDeniedException_xAmzErrorType = &sAccessDeniedException_xAmzErrorType
-
-var AgentlessDialerConfig = &sAgentlessDialerConfig
-var AgentlessDialerConfig_dialingCapacity = &sAgentlessDialerConfig_dialingCapacity
-
-var AnswerMachineDetectionConfig = &sAnswerMachineDetectionConfig
-var AnswerMachineDetectionConfig_enableAnswerMachineDetection = &sAnswerMachineDetectionConfig_enableAnswerMachineDetection
-var AnswerMachineDetectionConfig_awaitAnswerMachinePrompt = &sAnswerMachineDetectionConfig_awaitAnswerMachinePrompt
-
-var _Arn = &s_Arn
-
-var _AttributeName = &s_AttributeName
-
-var _Attributes = &s_Attributes
-var _Attributes_key = &s_Attributes_key
-var _Attributes_value = &s_Attributes_value
-
-var _AttributeValue = &s_AttributeValue
-
-var _BandwidthAllocation = &s_BandwidthAllocation
-
-var Campaign = &sCampaign
-var Campaign_id = &sCampaign_id
-var Campaign_arn = &sCampaign_arn
-var Campaign_name = &sCampaign_name
-var Campaign_connectInstanceId = &sCampaign_connectInstanceId
-var Campaign_dialerConfig = &sCampaign_dialerConfig
-var Campaign_outboundCallConfig = &sCampaign_outboundCallConfig
-var Campaign_tags = &sCampaign_tags
-
-var _CampaignArn = &s_CampaignArn
-
-var CampaignFilters = &sCampaignFilters
-var CampaignFilters_instanceIdFilter = &sCampaignFilters_instanceIdFilter
-
-var _CampaignId = &s_CampaignId
-
-var _CampaignIdList = &s_CampaignIdList
-var _CampaignIdList_member = &s_CampaignIdList_member
-
-var _CampaignName = &s_CampaignName
-
-var _CampaignState = &s_CampaignState
-
-var CampaignSummary = &sCampaignSummary
-var CampaignSummary_id = &sCampaignSummary_id
-var CampaignSummary_arn = &sCampaignSummary_arn
-var CampaignSummary_name = &sCampaignSummary_name
-var CampaignSummary_connectInstanceId = &sCampaignSummary_connectInstanceId
-
-var _CampaignSummaryList = &s_CampaignSummaryList
-var _CampaignSummaryList_member = &s_CampaignSummaryList_member
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_xAmzErrorType = &sConflictException_xAmzErrorType
-
-var _ContactFlowId = &s_ContactFlowId
-
-var _DestinationPhoneNumber = &s_DestinationPhoneNumber
-
-var DialerConfig = &sDialerConfig
-var DialerConfig_progressiveDialerConfig = &sDialerConfig_progressiveDialerConfig
-var DialerConfig_predictiveDialerConfig = &sDialerConfig_predictiveDialerConfig
-var DialerConfig_agentlessDialerConfig = &sDialerConfig_agentlessDialerConfig
-
-var _DialingCapacity = &s_DialingCapacity
-
-var DialRequest = &sDialRequest
-var DialRequest_clientToken = &sDialRequest_clientToken
-var DialRequest_phoneNumber = &sDialRequest_phoneNumber
-var DialRequest_expirationTime = &sDialRequest_expirationTime
-var DialRequest_attributes = &sDialRequest_attributes
-
-var _DialRequestId = &s_DialRequestId
-
-var _DialRequestList = &s_DialRequestList
-var _DialRequestList_member = &s_DialRequestList_member
-
-var _Enabled = &s_Enabled
-
-var EncryptionConfig = &sEncryptionConfig
-var EncryptionConfig_enabled = &sEncryptionConfig_enabled
-var EncryptionConfig_encryptionType = &sEncryptionConfig_encryptionType
-var EncryptionConfig_keyArn = &sEncryptionConfig_keyArn
-
-var _EncryptionKey = &s_EncryptionKey
-
-var _EncryptionType = &s_EncryptionType
-
-var FailedCampaignStateResponse = &sFailedCampaignStateResponse
-var FailedCampaignStateResponse_campaignId = &sFailedCampaignStateResponse_campaignId
-var FailedCampaignStateResponse_failureCode = &sFailedCampaignStateResponse_failureCode
-
-var _FailedCampaignStateResponseList = &s_FailedCampaignStateResponseList
-var _FailedCampaignStateResponseList_member = &s_FailedCampaignStateResponseList_member
-
-var FailedRequest = &sFailedRequest
-var FailedRequest_clientToken = &sFailedRequest_clientToken
-var FailedRequest_id = &sFailedRequest_id
-var FailedRequest_failureCode = &sFailedRequest_failureCode
-
-var _FailedRequestList = &s_FailedRequestList
-var _FailedRequestList_member = &s_FailedRequestList_member
-
-var _FailureCode = &s_FailureCode
-
-var _GetCampaignStateBatchFailureCode = &s_GetCampaignStateBatchFailureCode
-
-var InstanceConfig = &sInstanceConfig
-var InstanceConfig_connectInstanceId = &sInstanceConfig_connectInstanceId
-var InstanceConfig_serviceLinkedRoleArn = &sInstanceConfig_serviceLinkedRoleArn
-var InstanceConfig_encryptionConfig = &sInstanceConfig_encryptionConfig
-
-var _InstanceId = &s_InstanceId
-
-var InstanceIdFilter = &sInstanceIdFilter
-var InstanceIdFilter_value = &sInstanceIdFilter_value
-var InstanceIdFilter_operator = &sInstanceIdFilter_operator
-
-var _InstanceIdFilterOperator = &s_InstanceIdFilterOperator
-
-var _InstanceOnboardingJobFailureCode = &s_InstanceOnboardingJobFailureCode
-
-var InstanceOnboardingJobStatus = &sInstanceOnboardingJobStatus
-var InstanceOnboardingJobStatus_connectInstanceId = &sInstanceOnboardingJobStatus_connectInstanceId
-var InstanceOnboardingJobStatus_status = &sInstanceOnboardingJobStatus_status
-var InstanceOnboardingJobStatus_failureCode = &sInstanceOnboardingJobStatus_failureCode
-
-var _InstanceOnboardingJobStatusCode = &s_InstanceOnboardingJobStatusCode
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_xAmzErrorType = &sInternalServerException_xAmzErrorType
-
-var InvalidCampaignStateException = &sInvalidCampaignStateException
-var InvalidCampaignStateException_state = &sInvalidCampaignStateException_state
-var InvalidCampaignStateException_message = &sInvalidCampaignStateException_message
-var InvalidCampaignStateException_xAmzErrorType = &sInvalidCampaignStateException_xAmzErrorType
-
-var InvalidStateException = &sInvalidStateException
-var InvalidStateException_message = &sInvalidStateException_message
-var InvalidStateException_xAmzErrorType = &sInvalidStateException_xAmzErrorType
-
-var _MaxResults = &s_MaxResults
-
-var _NextToken = &s_NextToken
-
-var OutboundCallConfig = &sOutboundCallConfig
-var OutboundCallConfig_connectContactFlowId = &sOutboundCallConfig_connectContactFlowId
-var OutboundCallConfig_connectSourcePhoneNumber = &sOutboundCallConfig_connectSourcePhoneNumber
-var OutboundCallConfig_connectQueueId = &sOutboundCallConfig_connectQueueId
-var OutboundCallConfig_answerMachineDetectionConfig = &sOutboundCallConfig_answerMachineDetectionConfig
-
-var PredictiveDialerConfig = &sPredictiveDialerConfig
-var PredictiveDialerConfig_bandwidthAllocation = &sPredictiveDialerConfig_bandwidthAllocation
-var PredictiveDialerConfig_dialingCapacity = &sPredictiveDialerConfig_dialingCapacity
-
-var ProgressiveDialerConfig = &sProgressiveDialerConfig
-var ProgressiveDialerConfig_bandwidthAllocation = &sProgressiveDialerConfig_bandwidthAllocation
-var ProgressiveDialerConfig_dialingCapacity = &sProgressiveDialerConfig_dialingCapacity
-
-var _QueueId = &s_QueueId
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_xAmzErrorType = &sResourceNotFoundException_xAmzErrorType
-
-var _ServiceLinkedRoleArn = &s_ServiceLinkedRoleArn
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_xAmzErrorType = &sServiceQuotaExceededException_xAmzErrorType
-
-var _SourcePhoneNumber = &s_SourcePhoneNumber
-
-var SuccessfulCampaignStateResponse = &sSuccessfulCampaignStateResponse
-var SuccessfulCampaignStateResponse_campaignId = &sSuccessfulCampaignStateResponse_campaignId
-var SuccessfulCampaignStateResponse_state = &sSuccessfulCampaignStateResponse_state
-
-var _SuccessfulCampaignStateResponseList = &s_SuccessfulCampaignStateResponseList
-var _SuccessfulCampaignStateResponseList_member = &s_SuccessfulCampaignStateResponseList_member
-
-var SuccessfulRequest = &sSuccessfulRequest
-var SuccessfulRequest_clientToken = &sSuccessfulRequest_clientToken
-var SuccessfulRequest_id = &sSuccessfulRequest_id
-
-var _SuccessfulRequestList = &s_SuccessfulRequestList
-var _SuccessfulRequestList_member = &s_SuccessfulRequestList_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_xAmzErrorType = &sThrottlingException_xAmzErrorType
-
-var _TimeStamp = &s_TimeStamp
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_xAmzErrorType = &sValidationException_xAmzErrorType
-
-var _XAmazonErrorType = &s_XAmazonErrorType
-
-var CreateCampaignRequest = &sCreateCampaignRequest
-var CreateCampaignRequest_name = &sCreateCampaignRequest_name
-var CreateCampaignRequest_connectInstanceId = &sCreateCampaignRequest_connectInstanceId
-var CreateCampaignRequest_dialerConfig = &sCreateCampaignRequest_dialerConfig
-var CreateCampaignRequest_outboundCallConfig = &sCreateCampaignRequest_outboundCallConfig
-var CreateCampaignRequest_tags = &sCreateCampaignRequest_tags
-
-var CreateCampaignResponse = &sCreateCampaignResponse
-var CreateCampaignResponse_id = &sCreateCampaignResponse_id
-var CreateCampaignResponse_arn = &sCreateCampaignResponse_arn
-var CreateCampaignResponse_tags = &sCreateCampaignResponse_tags
-
-var DeleteCampaignRequest = &sDeleteCampaignRequest
-var DeleteCampaignRequest_id = &sDeleteCampaignRequest_id
-
-var DeleteConnectInstanceConfigRequest = &sDeleteConnectInstanceConfigRequest
-var DeleteConnectInstanceConfigRequest_connectInstanceId = &sDeleteConnectInstanceConfigRequest_connectInstanceId
-
-var DeleteInstanceOnboardingJobRequest = &sDeleteInstanceOnboardingJobRequest
-var DeleteInstanceOnboardingJobRequest_connectInstanceId = &sDeleteInstanceOnboardingJobRequest_connectInstanceId
-
-var DescribeCampaignRequest = &sDescribeCampaignRequest
-var DescribeCampaignRequest_id = &sDescribeCampaignRequest_id
-
-var DescribeCampaignResponse = &sDescribeCampaignResponse
-var DescribeCampaignResponse_campaign = &sDescribeCampaignResponse_campaign
-
-var GetCampaignStateBatchRequest = &sGetCampaignStateBatchRequest
-var GetCampaignStateBatchRequest_campaignIds = &sGetCampaignStateBatchRequest_campaignIds
-
-var GetCampaignStateBatchResponse = &sGetCampaignStateBatchResponse
-var GetCampaignStateBatchResponse_successfulRequests = &sGetCampaignStateBatchResponse_successfulRequests
-var GetCampaignStateBatchResponse_failedRequests = &sGetCampaignStateBatchResponse_failedRequests
-
-var GetCampaignStateRequest = &sGetCampaignStateRequest
-var GetCampaignStateRequest_id = &sGetCampaignStateRequest_id
-
-var GetCampaignStateResponse = &sGetCampaignStateResponse
-var GetCampaignStateResponse_state = &sGetCampaignStateResponse_state
-
-var GetConnectInstanceConfigRequest = &sGetConnectInstanceConfigRequest
-var GetConnectInstanceConfigRequest_connectInstanceId = &sGetConnectInstanceConfigRequest_connectInstanceId
-
-var GetConnectInstanceConfigResponse = &sGetConnectInstanceConfigResponse
-var GetConnectInstanceConfigResponse_connectInstanceConfig = &sGetConnectInstanceConfigResponse_connectInstanceConfig
-
-var GetInstanceOnboardingJobStatusRequest = &sGetInstanceOnboardingJobStatusRequest
-var GetInstanceOnboardingJobStatusRequest_connectInstanceId = &sGetInstanceOnboardingJobStatusRequest_connectInstanceId
-
-var GetInstanceOnboardingJobStatusResponse = &sGetInstanceOnboardingJobStatusResponse
-var GetInstanceOnboardingJobStatusResponse_connectInstanceOnboardingJobStatus = &sGetInstanceOnboardingJobStatusResponse_connectInstanceOnboardingJobStatus
-
-var ListCampaignsRequest = &sListCampaignsRequest
-var ListCampaignsRequest_maxResults = &sListCampaignsRequest_maxResults
-var ListCampaignsRequest_nextToken = &sListCampaignsRequest_nextToken
-var ListCampaignsRequest_filters = &sListCampaignsRequest_filters
-
-var ListCampaignsResponse = &sListCampaignsResponse
-var ListCampaignsResponse_nextToken = &sListCampaignsResponse_nextToken
-var ListCampaignsResponse_campaignSummaryList = &sListCampaignsResponse_campaignSummaryList
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_arn = &sListTagsForResourceRequest_arn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var PauseCampaignRequest = &sPauseCampaignRequest
-var PauseCampaignRequest_id = &sPauseCampaignRequest_id
-
-var PutDialRequestBatchRequest = &sPutDialRequestBatchRequest
-var PutDialRequestBatchRequest_id = &sPutDialRequestBatchRequest_id
-var PutDialRequestBatchRequest_dialRequests = &sPutDialRequestBatchRequest_dialRequests
-
-var PutDialRequestBatchResponse = &sPutDialRequestBatchResponse
-var PutDialRequestBatchResponse_successfulRequests = &sPutDialRequestBatchResponse_successfulRequests
-var PutDialRequestBatchResponse_failedRequests = &sPutDialRequestBatchResponse_failedRequests
-
-var ResumeCampaignRequest = &sResumeCampaignRequest
-var ResumeCampaignRequest_id = &sResumeCampaignRequest_id
-
-var StartCampaignRequest = &sStartCampaignRequest
-var StartCampaignRequest_id = &sStartCampaignRequest_id
-
-var StartInstanceOnboardingJobRequest = &sStartInstanceOnboardingJobRequest
-var StartInstanceOnboardingJobRequest_connectInstanceId = &sStartInstanceOnboardingJobRequest_connectInstanceId
-var StartInstanceOnboardingJobRequest_encryptionConfig = &sStartInstanceOnboardingJobRequest_encryptionConfig
-
-var StartInstanceOnboardingJobResponse = &sStartInstanceOnboardingJobResponse
-var StartInstanceOnboardingJobResponse_connectInstanceOnboardingJobStatus = &sStartInstanceOnboardingJobResponse_connectInstanceOnboardingJobStatus
-
-var StopCampaignRequest = &sStopCampaignRequest
-var StopCampaignRequest_id = &sStopCampaignRequest_id
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_arn = &sTagResourceRequest_arn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_arn = &sUntagResourceRequest_arn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UpdateCampaignDialerConfigRequest = &sUpdateCampaignDialerConfigRequest
-var UpdateCampaignDialerConfigRequest_id = &sUpdateCampaignDialerConfigRequest_id
-var UpdateCampaignDialerConfigRequest_dialerConfig = &sUpdateCampaignDialerConfigRequest_dialerConfig
-
-var UpdateCampaignNameRequest = &sUpdateCampaignNameRequest
-var UpdateCampaignNameRequest_id = &sUpdateCampaignNameRequest_id
-var UpdateCampaignNameRequest_name = &sUpdateCampaignNameRequest_name
-
-var UpdateCampaignOutboundCallConfigRequest = &sUpdateCampaignOutboundCallConfigRequest
-var UpdateCampaignOutboundCallConfigRequest_id = &sUpdateCampaignOutboundCallConfigRequest_id
-var UpdateCampaignOutboundCallConfigRequest_connectContactFlowId = &sUpdateCampaignOutboundCallConfigRequest_connectContactFlowId
-var UpdateCampaignOutboundCallConfigRequest_connectSourcePhoneNumber = &sUpdateCampaignOutboundCallConfigRequest_connectSourcePhoneNumber
-var UpdateCampaignOutboundCallConfigRequest_answerMachineDetectionConfig = &sUpdateCampaignOutboundCallConfigRequest_answerMachineDetectionConfig
-
-var AmazonConnectCampaignService = &smithy.ServiceSchema{Schema: &s_AmazonConnectCampaignService, Version: "2021-01-30"}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"}}, DirectMask: 0x80}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&seVOu, &sVMKq)
+var m3qLZ = l(&shNFg)
+var m3SAl = l(&syVDq, &s2K4l)
+var mOwgy = l(&s33l8, &sIOXc)
+var mdXlC = l(&s39Lf, &s8i7G, &sH3K5, &svltD, &spfA7, &sIqOs, &s3zxT)
+var mMlz1 = l(&sRYE6)
+var mluue = l(&siyxN)
+var mQ7Et = l(&srVZR, &sp2LE, &sAiBU, &sGxIM)
+var mGzwV = l(&sSKv9)
+var mrXRE = l(&sXdI4, &s8lf7)
+var maAKJ = l(&skEPA, &sSupJ, &stNP5)
+var mf3sd = l(&sZFO8, &slvKS, &sFGcs, &stxWp)
+var mTp9a = l(&sHKvb)
+var m1Y4n = l(&s4u1o, &s3NXD, &sXUe3)
+var mj9oa = l(&sGTyz, &sIMN4)
+var maWYo = l(&s2Puw)
+var mz4b8 = l(&sTz4J, &sNtQm, &swDDo)
+var mnnNC = l(&sA7eZ)
+var mO2wU = l(&sr8Al, &sIaRV, &s5R0F)
+var m9U07 = l(&smsiz, &s19jt)
+var mlKFj = l(&sTKSg, &sQyPU, &s78wJ)
+var mw1MU = l(&sFXmQ, &sgrtr)
+var mOa1d = l(&st2VN, &sBCSk, &s001v)
+var mkhQe = l(&sFZ8G, &sAck6)
+var miAwi = l(&spfUI, &seknA, &sOMy8, &sRAKH)
+var me4C5 = l(&sYIh1, &sitcJ)
+var mVZFO = l(&sBGBN, &sZPrl)
+var mvunP = l(&szfzD, &sk1JG)
+var m0a0b = l(&sqpX5, &sENDs)
+var mrREd = l(&s60uG, &s0B1R)
+var mq8G3 = l(&slL3Y)
+var muZkK = l(&sk0Pg, &scF9D)
+var mDppf = l(&sObmJ)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b, &s56zR)
+var mOfYK = l(&sCVAt, &sKueD)
+var miurF = l(&sczlR, &sMO8m, &sM2rG, &srpsx, &ss97l)
+var mIopV = l(&sn9Yh, &sO2nv, &sMIvV)
+var m7dvi = l(&sARPu)
+var mgfLz = l(&sQH11)
+var mP0JQ = l(&sAim6)
+var mX15o = l(&sJPj2)
+var m0G8y = l(&sRdQU)
+var mFCyS = l(&sj9WU)
+var mn5MF = l(&shnwS, &se4eh)
+var mW9s6 = l(&snXM1)
+var mIe8c = l(&stVFu)
+var mdIB1 = l(&sXrot)
+var mlw4O = l(&sx70h)
+var mlko7 = l(&so1uJ)
+var m8gP1 = l(&sEwMx)
+var myr8T = l(&sPhQC, &s63Bg, &sTmbp)
+var mcaMa = l(&sPNF7, &stfVK)
+var mhTxW = l(&s7hRG)
+var mafXZ = l(&sHWdi)
+var mXfnI = l(&sq14F)
+var mty2T = l(&sva40, &syMBy)
+var mfgQj = l(&siGE5, &sImAi)
+var maj1Y = l(&sdPD3)
+var mYdcQ = l(&sKWxn)
+var mZRNl = l(&sFuuu, &sps6N)
+var mP5H5 = l(&spF2E)
+var mwVBO = l(&s5JuU)
+var mHpCO = l(&slf6x, &sTwZT)
+var mHL0K = l(&sAU1C, &s38Ee)
+var mrbex = l(&sOsiQ, &se0lK)
+var mJ6W6 = l(&suLNJ, &sxf4j)
+var mSAQp = l(&sHzwI, &smgB4, &sZNbJ, &sncF2)
+
+var sQ6MD = s(&iQ6MD, nil, &t1, kO, &eQ6MD)
+var sHJce = s(&iHJce, nil, &t2, kO, &eHJce)
+var sFLN2 = s(&iFLN2, nil, &t3, kO, &eFLN2)
+var sJEAE = s(&iJEAE, nil, &t4, kO, &eJEAE)
+var sZ8jI = s(&iZ8jI, nil, &t5, kO, &eZ8jI)
+var sUHim = s(&iUHim, nil, &t6, kO, &eUHim)
+var s8IeU = s(&i8IeU, nil, &t7, kO, &e8IeU)
+var sZIyC = s(&iZIyC, nil, &t8, kO, &eZIyC)
+var so4V0 = s(&io4V0, nil, &t9, kO, &eo4V0)
+var s5Wa2 = s(&i5Wa2, nil, &t10, kO, &e5Wa2)
+var sM9Sf = s(&iM9Sf, nil, &t11, kO, &eM9Sf)
+var sKsu1 = s(&iKsu1, nil, &t12, kO, &eKsu1)
+var sSgr9 = s(&iSgr9, nil, &t13, kO, &eSgr9)
+var sbwgC = s(&ibwgC, nil, &t14, kO, &ebwgC)
+var slV8u = s(&ilV8u, nil, &t15, kO, &elV8u)
+var sB8V8 = s(&iB8V8, nil, &t16, kO, &eB8V8)
+var sxwBC = s(&ixwBC, nil, &t17, kO, &exwBC)
+var sTF9d = s(&iTF9d, nil, &t18, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t19, kO, &edZFM)
+var ss2Uq = s(&is2Uq, nil, &t20, kO, &es2Uq)
+var sMCyP = s(&iMCyP, nil, &t21, kO, &eMCyP)
+var sJMDR = s(&iJMDR, nil, &t22, kO, &eJMDR)
+var s88hF = s(&i88hF, nil, nil, kV, &e88hF)
+var srhKV = s(&irhKV, &mrhKV, &t23, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sVMKq = f("xAmzErrorType", &iBcvO, nil, &t24, ks, &eVMKq)
+var s3qLZ = s(&i3qLZ, &m3qLZ, nil, kT, &e3qLZ)
+var shNFg = f("dialingCapacity", &iVGp4, nil, nil, kx, &ehNFg)
+var s3SAl = s(&i3SAl, &m3SAl, nil, kT, &e3SAl)
+var syVDq = f("enableAnswerMachineDetection", &pBoolean, nil, nil, kz, &eyVDq)
+var s2K4l = f("awaitAnswerMachinePrompt", &pBoolean, nil, nil, kz, &e2K4l)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sZPlI = s(&iZPlI, nil, nil, ks, &eZPlI)
+var sOwgy = s(&iOwgy, &mOwgy, &t25, kM, &eOwgy)
+var s33l8 = f("key", &iZPlI, nil, nil, ks, &e33l8)
+var sIOXc = f("value", &ie00n, nil, nil, ks, &eIOXc)
+var se00n = s(&ie00n, nil, nil, ks, &ee00n)
+var sQLwP = s(&iQLwP, nil, nil, kx, &eQLwP)
+var sdXlC = s(&idXlC, &mdXlC, nil, kT, &edXlC)
+var s39Lf = f("id", &ib1Eg, nil, nil, ks, &e39Lf)
+var s8i7G = f("arn", &iKiS3, nil, nil, ks, &e8i7G)
+var sH3K5 = f("name", &iBfOo, nil, nil, ks, &eH3K5)
+var svltD = f("connectInstanceId", &iIBhK, nil, nil, ks, &evltD)
+var spfA7 = f("dialerConfig", &iaAKJ, &maAKJ, nil, kU, &epfA7)
+var sIqOs = f("outboundCallConfig", &iiAwi, &miAwi, nil, kT, &eIqOs)
+var s3zxT = f("tags", &i3suJ, &m3suJ, nil, kM, &e3zxT)
+var sKiS3 = s(&iKiS3, nil, nil, ks, &eKiS3)
+var sMlz1 = s(&iMlz1, &mMlz1, nil, kT, &eMlz1)
+var sRYE6 = f("instanceIdFilter", &i9U07, &m9U07, nil, kT, &eRYE6)
+var sb1Eg = s(&ib1Eg, nil, nil, ks, &eb1Eg)
+var sluue = s(&iluue, &mluue, nil, kL, &eluue)
+var siyxN = f("member", &ib1Eg, nil, nil, ks, &eiyxN)
+var sBfOo = s(&iBfOo, nil, nil, ks, &eBfOo)
+var sKyk5 = s(&iKyk5, nil, nil, ks, &eKyk5)
+var sQ7Et = s(&iQ7Et, &mQ7Et, nil, kT, &eQ7Et)
+var srVZR = f("id", &ib1Eg, nil, nil, ks, &erVZR)
+var sp2LE = f("arn", &iKiS3, nil, nil, ks, &ep2LE)
+var sAiBU = f("name", &iBfOo, nil, nil, ks, &eAiBU)
+var sGxIM = f("connectInstanceId", &iIBhK, nil, nil, ks, &eGxIM)
+var sGzwV = s(&iGzwV, &mGzwV, nil, kL, &eGzwV)
+var sSKv9 = f("member", &iQ7Et, &mQ7Et, nil, kT, &eSKv9)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t26, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var s8lf7 = f("xAmzErrorType", &iBcvO, nil, &t24, ks, &e8lf7)
+var s5ujT = s(&i5ujT, nil, nil, ks, &e5ujT)
+var sqVF6 = s(&iqVF6, nil, &t25, ks, &eqVF6)
+var saAKJ = s(&iaAKJ, &maAKJ, nil, kU, &eaAKJ)
+var skEPA = f("progressiveDialerConfig", &iVZFO, &mVZFO, nil, kT, &ekEPA)
+var sSupJ = f("predictiveDialerConfig", &ie4C5, &me4C5, nil, kT, &eSupJ)
+var stNP5 = f("agentlessDialerConfig", &i3qLZ, &m3qLZ, nil, kT, &etNP5)
+var sVGp4 = s(&iVGp4, nil, nil, kx, &eVGp4)
+var sf3sd = s(&if3sd, &mf3sd, nil, kT, &ef3sd)
+var sZFO8 = f("clientToken", &iMQq9, nil, nil, ks, &eZFO8)
+var slvKS = f("phoneNumber", &iqVF6, nil, &t27, ks, &elvKS)
+var sFGcs = f("expirationTime", &iPtMB, nil, &t28, kt, &eFGcs)
+var stxWp = f("attributes", &iOwgy, &mOwgy, &t27, kM, &etxWp)
+var sUuFI = s(&iUuFI, nil, nil, ks, &eUuFI)
+var sTp9a = s(&iTp9a, &mTp9a, nil, kL, &eTp9a)
+var sHKvb = f("member", &if3sd, &mf3sd, nil, kT, &eHKvb)
+var sQWC1 = s(&iQWC1, nil, nil, kz, &eQWC1)
+var s1Y4n = s(&i1Y4n, &m1Y4n, nil, kT, &e1Y4n)
+var s4u1o = f("enabled", &iQWC1, nil, nil, kz, &e4u1o)
+var s3NXD = f("encryptionType", &iW71I, nil, nil, ks, &e3NXD)
+var sXUe3 = f("keyArn", &iWtrE, nil, nil, ks, &eXUe3)
+var sWtrE = s(&iWtrE, nil, nil, ks, &eWtrE)
+var sW71I = s(&iW71I, nil, nil, ks, &eW71I)
+var sj9oa = s(&ij9oa, &mj9oa, nil, kT, &ej9oa)
+var sGTyz = f("campaignId", &ib1Eg, nil, nil, ks, &eGTyz)
+var sIMN4 = f("failureCode", &i6mOL, nil, nil, ks, &eIMN4)
+var saWYo = s(&iaWYo, &maWYo, nil, kL, &eaWYo)
+var s2Puw = f("member", &ij9oa, &mj9oa, nil, kT, &e2Puw)
+var sz4b8 = s(&iz4b8, &mz4b8, nil, kT, &ez4b8)
+var sTz4J = f("clientToken", &iMQq9, nil, nil, ks, &eTz4J)
+var sNtQm = f("id", &iUuFI, nil, nil, ks, &eNtQm)
+var swDDo = f("failureCode", &iMrN8, nil, nil, ks, &ewDDo)
+var snnNC = s(&innNC, &mnnNC, nil, kL, &ennNC)
+var sA7eZ = f("member", &iz4b8, &mz4b8, nil, kT, &eA7eZ)
+var sMrN8 = s(&iMrN8, nil, nil, ks, &eMrN8)
+var s6mOL = s(&i6mOL, nil, nil, ks, &e6mOL)
+var sO2wU = s(&iO2wU, &mO2wU, nil, kT, &eO2wU)
+var sr8Al = f("connectInstanceId", &iIBhK, nil, nil, ks, &er8Al)
+var sIaRV = f("serviceLinkedRoleArn", &iYtqx, nil, nil, ks, &eIaRV)
+var s5R0F = f("encryptionConfig", &i1Y4n, &m1Y4n, nil, kT, &e5R0F)
+var sIBhK = s(&iIBhK, nil, nil, ks, &eIBhK)
+var s9U07 = s(&i9U07, &m9U07, nil, kT, &e9U07)
+var smsiz = f("value", &iIBhK, nil, nil, ks, &emsiz)
+var s19jt = f("operator", &i6yqR, nil, nil, ks, &e19jt)
+var s6yqR = s(&i6yqR, nil, nil, ks, &e6yqR)
+var swB2V = s(&iwB2V, nil, nil, ks, &ewB2V)
+var slKFj = s(&ilKFj, &mlKFj, nil, kT, &elKFj)
+var sTKSg = f("connectInstanceId", &iIBhK, nil, nil, ks, &eTKSg)
+var sQyPU = f("status", &iSXr1, nil, nil, ks, &eQyPU)
+var s78wJ = f("failureCode", &iwB2V, nil, nil, ks, &e78wJ)
+var sSXr1 = s(&iSXr1, nil, nil, ks, &eSXr1)
+var sw1MU = s(&iw1MU, &mw1MU, &t29, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sgrtr = f("xAmzErrorType", &iBcvO, nil, &t24, ks, &egrtr)
+var sOa1d = s(&iOa1d, &mOa1d, &t26, kT, &eOa1d)
+var st2VN = f("state", &iKyk5, nil, nil, ks, &et2VN)
+var sBCSk = f("message", &pString, nil, nil, ks, &eBCSk)
+var s001v = f("xAmzErrorType", &iBcvO, nil, &t24, ks, &e001v)
+var skhQe = s(&ikhQe, &mkhQe, &t26, kT, &ekhQe)
+var sFZ8G = f("message", &pString, nil, nil, ks, &eFZ8G)
+var sAck6 = f("xAmzErrorType", &iBcvO, nil, &t24, ks, &eAck6)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var siAwi = s(&iiAwi, &miAwi, nil, kT, &eiAwi)
+var spfUI = f("connectContactFlowId", &i5ujT, nil, nil, ks, &epfUI)
+var seknA = f("connectSourcePhoneNumber", &iBUUA, nil, nil, ks, &eeknA)
+var sOMy8 = f("connectQueueId", &i5V0Q, nil, nil, ks, &eOMy8)
+var sRAKH = f("answerMachineDetectionConfig", &i3SAl, &m3SAl, nil, kT, &eRAKH)
+var se4C5 = s(&ie4C5, &me4C5, nil, kT, &ee4C5)
+var sYIh1 = f("bandwidthAllocation", &iQLwP, nil, nil, kx, &eYIh1)
+var sitcJ = f("dialingCapacity", &iVGp4, nil, nil, kx, &eitcJ)
+var sVZFO = s(&iVZFO, &mVZFO, nil, kT, &eVZFO)
+var sBGBN = f("bandwidthAllocation", &iQLwP, nil, nil, kx, &eBGBN)
+var sZPrl = f("dialingCapacity", &iVGp4, nil, nil, kx, &eZPrl)
+var s5V0Q = s(&i5V0Q, nil, nil, ks, &e5V0Q)
+var svunP = s(&ivunP, &mvunP, &t30, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sk1JG = f("xAmzErrorType", &iBcvO, nil, &t24, ks, &ek1JG)
+var sYtqx = s(&iYtqx, nil, nil, ks, &eYtqx)
+var s0a0b = s(&i0a0b, &m0a0b, &t31, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sENDs = f("xAmzErrorType", &iBcvO, nil, &t24, ks, &eENDs)
+var sBUUA = s(&iBUUA, nil, nil, ks, &eBUUA)
+var srREd = s(&irREd, &mrREd, nil, kT, &erREd)
+var s60uG = f("campaignId", &ib1Eg, nil, nil, ks, &e60uG)
+var s0B1R = f("state", &iKyk5, nil, nil, ks, &e0B1R)
+var sq8G3 = s(&iq8G3, &mq8G3, nil, kL, &eq8G3)
+var slL3Y = f("member", &irREd, &mrREd, nil, kT, &elL3Y)
+var suZkK = s(&iuZkK, &muZkK, nil, kT, &euZkK)
+var sk0Pg = f("clientToken", &iMQq9, nil, nil, ks, &ek0Pg)
+var scF9D = f("id", &iUuFI, nil, nil, ks, &ecF9D)
+var sDppf = s(&iDppf, &mDppf, nil, kL, &eDppf)
+var sObmJ = f("member", &iuZkK, &muZkK, nil, kT, &eObmJ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t32, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s56zR = f("xAmzErrorType", &iBcvO, nil, &t24, ks, &e56zR)
+var sPtMB = s(&iPtMB, nil, &t33, kt, &ePtMB)
+var sOfYK = s(&iOfYK, &mOfYK, &t34, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sKueD = f("xAmzErrorType", &iBcvO, nil, &t24, ks, &eKueD)
+var sBcvO = s(&iBcvO, nil, nil, ks, &eBcvO)
+var siurF = s(&iiurF, &miurF, nil, kT, &eiurF)
+var sczlR = f("name", &iBfOo, nil, nil, ks, &eczlR)
+var sMO8m = f("connectInstanceId", &iIBhK, nil, nil, ks, &eMO8m)
+var sM2rG = f("dialerConfig", &iaAKJ, &maAKJ, nil, kU, &eM2rG)
+var srpsx = f("outboundCallConfig", &iiAwi, &miAwi, nil, kT, &erpsx)
+var ss97l = f("tags", &i3suJ, &m3suJ, nil, kM, &es97l)
+var sIopV = s(&iIopV, &mIopV, nil, kT, &eIopV)
+var sn9Yh = f("id", &ib1Eg, nil, nil, ks, &en9Yh)
+var sO2nv = f("arn", &iKiS3, nil, nil, ks, &eO2nv)
+var sMIvV = f("tags", &i3suJ, &m3suJ, nil, kM, &eMIvV)
+var s7dvi = s(&i7dvi, &m7dvi, nil, kT, &e7dvi)
+var sARPu = f("id", &ib1Eg, nil, &t35, ks, &eARPu)
+var sgfLz = s(&igfLz, &mgfLz, nil, kT, &egfLz)
+var sQH11 = f("connectInstanceId", &iIBhK, nil, &t35, ks, &eQH11)
+var sP0JQ = s(&iP0JQ, &mP0JQ, nil, kT, &eP0JQ)
+var sAim6 = f("connectInstanceId", &iIBhK, nil, &t35, ks, &eAim6)
+var sX15o = s(&iX15o, &mX15o, nil, kT, &eX15o)
+var sJPj2 = f("id", &ib1Eg, nil, &t35, ks, &eJPj2)
+var s0G8y = s(&i0G8y, &m0G8y, nil, kT, &e0G8y)
+var sRdQU = f("campaign", &idXlC, &mdXlC, nil, kT, &eRdQU)
+var sFCyS = s(&iFCyS, &mFCyS, nil, kT, &eFCyS)
+var sj9WU = f("campaignIds", &iluue, &mluue, nil, kL, &ej9WU)
+var sn5MF = s(&in5MF, &mn5MF, nil, kT, &en5MF)
+var shnwS = f("successfulRequests", &iq8G3, &mq8G3, nil, kL, &ehnwS)
+var se4eh = f("failedRequests", &iaWYo, &maWYo, nil, kL, &ee4eh)
+var sW9s6 = s(&iW9s6, &mW9s6, nil, kT, &eW9s6)
+var snXM1 = f("id", &ib1Eg, nil, &t35, ks, &enXM1)
+var sIe8c = s(&iIe8c, &mIe8c, nil, kT, &eIe8c)
+var stVFu = f("state", &iKyk5, nil, nil, ks, &etVFu)
+var sdIB1 = s(&idIB1, &mdIB1, nil, kT, &edIB1)
+var sXrot = f("connectInstanceId", &iIBhK, nil, &t35, ks, &eXrot)
+var slw4O = s(&ilw4O, &mlw4O, nil, kT, &elw4O)
+var sx70h = f("connectInstanceConfig", &iO2wU, &mO2wU, nil, kT, &ex70h)
+var slko7 = s(&ilko7, &mlko7, nil, kT, &elko7)
+var so1uJ = f("connectInstanceId", &iIBhK, nil, &t35, ks, &eo1uJ)
+var s8gP1 = s(&i8gP1, &m8gP1, nil, kT, &e8gP1)
+var sEwMx = f("connectInstanceOnboardingJobStatus", &ilKFj, &mlKFj, nil, kT, &eEwMx)
+var syr8T = s(&iyr8T, &myr8T, nil, kT, &eyr8T)
+var sPhQC = f("maxResults", &iXYwW, nil, nil, ki, &ePhQC)
+var s63Bg = f("nextToken", &iEW8R, nil, nil, ks, &e63Bg)
+var sTmbp = f("filters", &iMlz1, &mMlz1, nil, kT, &eTmbp)
+var scaMa = s(&icaMa, &mcaMa, nil, kT, &ecaMa)
+var sPNF7 = f("nextToken", &iEW8R, nil, nil, ks, &ePNF7)
+var stfVK = f("campaignSummaryList", &iGzwV, &mGzwV, nil, kL, &etfVK)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var s7hRG = f("arn", &ic9eP, nil, &t35, ks, &e7hRG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var sXfnI = s(&iXfnI, &mXfnI, nil, kT, &eXfnI)
+var sq14F = f("id", &ib1Eg, nil, &t35, ks, &eq14F)
+var sty2T = s(&ity2T, &mty2T, nil, kT, &ety2T)
+var sva40 = f("id", &ib1Eg, nil, &t35, ks, &eva40)
+var syMBy = f("dialRequests", &iTp9a, &mTp9a, nil, kL, &eyMBy)
+var sfgQj = s(&ifgQj, &mfgQj, nil, kT, &efgQj)
+var siGE5 = f("successfulRequests", &iDppf, &mDppf, nil, kL, &eiGE5)
+var sImAi = f("failedRequests", &innNC, &mnnNC, nil, kL, &eImAi)
+var saj1Y = s(&iaj1Y, &maj1Y, nil, kT, &eaj1Y)
+var sdPD3 = f("id", &ib1Eg, nil, &t35, ks, &edPD3)
+var sYdcQ = s(&iYdcQ, &mYdcQ, nil, kT, &eYdcQ)
+var sKWxn = f("id", &ib1Eg, nil, &t35, ks, &eKWxn)
+var sZRNl = s(&iZRNl, &mZRNl, nil, kT, &eZRNl)
+var sFuuu = f("connectInstanceId", &iIBhK, nil, &t35, ks, &eFuuu)
+var sps6N = f("encryptionConfig", &i1Y4n, &m1Y4n, nil, kT, &eps6N)
+var sP5H5 = s(&iP5H5, &mP5H5, nil, kT, &eP5H5)
+var spF2E = f("connectInstanceOnboardingJobStatus", &ilKFj, &mlKFj, nil, kT, &epF2E)
+var swVBO = s(&iwVBO, &mwVBO, nil, kT, &ewVBO)
+var s5JuU = f("id", &ib1Eg, nil, &t35, ks, &e5JuU)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var slf6x = f("arn", &ic9eP, nil, &t35, ks, &elf6x)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sAU1C = f("arn", &ic9eP, nil, &t35, ks, &eAU1C)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t36, kL, &e38Ee)
+var srbex = s(&irbex, &mrbex, nil, kT, &erbex)
+var sOsiQ = f("id", &ib1Eg, nil, &t35, ks, &eOsiQ)
+var se0lK = f("dialerConfig", &iaAKJ, &maAKJ, nil, kU, &ee0lK)
+var sJ6W6 = s(&iJ6W6, &mJ6W6, nil, kT, &eJ6W6)
+var suLNJ = f("id", &ib1Eg, nil, &t35, ks, &euLNJ)
+var sxf4j = f("name", &iBfOo, nil, nil, ks, &exf4j)
+var sSAQp = s(&iSAQp, &mSAQp, nil, kT, &eSAQp)
+var sHzwI = f("id", &ib1Eg, nil, &t35, ks, &eHzwI)
+var smgB4 = f("connectContactFlowId", &i5ujT, nil, nil, ks, &emgB4)
+var sZNbJ = f("connectSourcePhoneNumber", &iBUUA, nil, nil, ks, &eZNbJ)
+var sncF2 = f("answerMachineDetectionConfig", &i3SAl, &m3SAl, nil, kT, &encF2)
+
+var CreateCampaign = &sQ6MD
+
+var DeleteCampaign = &sHJce
+
+var DeleteConnectInstanceConfig = &sFLN2
+
+var DeleteInstanceOnboardingJob = &sJEAE
+
+var DescribeCampaign = &sZ8jI
+
+var GetCampaignState = &sUHim
+
+var GetCampaignStateBatch = &s8IeU
+
+var GetConnectInstanceConfig = &sZIyC
+
+var GetInstanceOnboardingJobStatus = &so4V0
+
+var ListCampaigns = &s5Wa2
+
+var ListTagsForResource = &sM9Sf
+
+var PauseCampaign = &sKsu1
+
+var PutDialRequestBatch = &sSgr9
+
+var ResumeCampaign = &sbwgC
+
+var StartCampaign = &slV8u
+
+var StartInstanceOnboardingJob = &sB8V8
+
+var StopCampaign = &sxwBC
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateCampaignDialerConfig = &ss2Uq
+
+var UpdateCampaignName = &sMCyP
+
+var UpdateCampaignOutboundCallConfig = &sJMDR
+
+var _AmazonConnectCampaignService = &s88hF
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+var AccessDeniedException_xAmzErrorType = &sVMKq
+
+var AgentlessDialerConfig = &s3qLZ
+var AgentlessDialerConfig_dialingCapacity = &shNFg
+
+var AnswerMachineDetectionConfig = &s3SAl
+var AnswerMachineDetectionConfig_enableAnswerMachineDetection = &syVDq
+var AnswerMachineDetectionConfig_awaitAnswerMachinePrompt = &s2K4l
+
+var _Arn = &sc9eP
+
+var _AttributeName = &sZPlI
+
+var _Attributes = &sOwgy
+var _Attributes_key = &s33l8
+var _Attributes_value = &sIOXc
+
+var _AttributeValue = &se00n
+
+var _BandwidthAllocation = &sQLwP
+
+var Campaign = &sdXlC
+var Campaign_id = &s39Lf
+var Campaign_arn = &s8i7G
+var Campaign_name = &sH3K5
+var Campaign_connectInstanceId = &svltD
+var Campaign_dialerConfig = &spfA7
+var Campaign_outboundCallConfig = &sIqOs
+var Campaign_tags = &s3zxT
+
+var _CampaignArn = &sKiS3
+
+var CampaignFilters = &sMlz1
+var CampaignFilters_instanceIdFilter = &sRYE6
+
+var _CampaignId = &sb1Eg
+
+var _CampaignIdList = &sluue
+var _CampaignIdList_member = &siyxN
+
+var _CampaignName = &sBfOo
+
+var _CampaignState = &sKyk5
+
+var CampaignSummary = &sQ7Et
+var CampaignSummary_id = &srVZR
+var CampaignSummary_arn = &sp2LE
+var CampaignSummary_name = &sAiBU
+var CampaignSummary_connectInstanceId = &sGxIM
+
+var _CampaignSummaryList = &sGzwV
+var _CampaignSummaryList_member = &sSKv9
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_xAmzErrorType = &s8lf7
+
+var _ContactFlowId = &s5ujT
+
+var _DestinationPhoneNumber = &sqVF6
+
+var DialerConfig = &saAKJ
+var DialerConfig_progressiveDialerConfig = &skEPA
+var DialerConfig_predictiveDialerConfig = &sSupJ
+var DialerConfig_agentlessDialerConfig = &stNP5
+
+var _DialingCapacity = &sVGp4
+
+var DialRequest = &sf3sd
+var DialRequest_clientToken = &sZFO8
+var DialRequest_phoneNumber = &slvKS
+var DialRequest_expirationTime = &sFGcs
+var DialRequest_attributes = &stxWp
+
+var _DialRequestId = &sUuFI
+
+var _DialRequestList = &sTp9a
+var _DialRequestList_member = &sHKvb
+
+var _Enabled = &sQWC1
+
+var EncryptionConfig = &s1Y4n
+var EncryptionConfig_enabled = &s4u1o
+var EncryptionConfig_encryptionType = &s3NXD
+var EncryptionConfig_keyArn = &sXUe3
+
+var _EncryptionKey = &sWtrE
+
+var _EncryptionType = &sW71I
+
+var FailedCampaignStateResponse = &sj9oa
+var FailedCampaignStateResponse_campaignId = &sGTyz
+var FailedCampaignStateResponse_failureCode = &sIMN4
+
+var _FailedCampaignStateResponseList = &saWYo
+var _FailedCampaignStateResponseList_member = &s2Puw
+
+var FailedRequest = &sz4b8
+var FailedRequest_clientToken = &sTz4J
+var FailedRequest_id = &sNtQm
+var FailedRequest_failureCode = &swDDo
+
+var _FailedRequestList = &snnNC
+var _FailedRequestList_member = &sA7eZ
+
+var _FailureCode = &sMrN8
+
+var _GetCampaignStateBatchFailureCode = &s6mOL
+
+var InstanceConfig = &sO2wU
+var InstanceConfig_connectInstanceId = &sr8Al
+var InstanceConfig_serviceLinkedRoleArn = &sIaRV
+var InstanceConfig_encryptionConfig = &s5R0F
+
+var _InstanceId = &sIBhK
+
+var InstanceIdFilter = &s9U07
+var InstanceIdFilter_value = &smsiz
+var InstanceIdFilter_operator = &s19jt
+
+var _InstanceIdFilterOperator = &s6yqR
+
+var _InstanceOnboardingJobFailureCode = &swB2V
+
+var InstanceOnboardingJobStatus = &slKFj
+var InstanceOnboardingJobStatus_connectInstanceId = &sTKSg
+var InstanceOnboardingJobStatus_status = &sQyPU
+var InstanceOnboardingJobStatus_failureCode = &s78wJ
+
+var _InstanceOnboardingJobStatusCode = &sSXr1
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_xAmzErrorType = &sgrtr
+
+var InvalidCampaignStateException = &sOa1d
+var InvalidCampaignStateException_state = &st2VN
+var InvalidCampaignStateException_message = &sBCSk
+var InvalidCampaignStateException_xAmzErrorType = &s001v
+
+var InvalidStateException = &skhQe
+var InvalidStateException_message = &sFZ8G
+var InvalidStateException_xAmzErrorType = &sAck6
+
+var _MaxResults = &sXYwW
+
+var _NextToken = &sEW8R
+
+var OutboundCallConfig = &siAwi
+var OutboundCallConfig_connectContactFlowId = &spfUI
+var OutboundCallConfig_connectSourcePhoneNumber = &seknA
+var OutboundCallConfig_connectQueueId = &sOMy8
+var OutboundCallConfig_answerMachineDetectionConfig = &sRAKH
+
+var PredictiveDialerConfig = &se4C5
+var PredictiveDialerConfig_bandwidthAllocation = &sYIh1
+var PredictiveDialerConfig_dialingCapacity = &sitcJ
+
+var ProgressiveDialerConfig = &sVZFO
+var ProgressiveDialerConfig_bandwidthAllocation = &sBGBN
+var ProgressiveDialerConfig_dialingCapacity = &sZPrl
+
+var _QueueId = &s5V0Q
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_xAmzErrorType = &sk1JG
+
+var _ServiceLinkedRoleArn = &sYtqx
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_xAmzErrorType = &sENDs
+
+var _SourcePhoneNumber = &sBUUA
+
+var SuccessfulCampaignStateResponse = &srREd
+var SuccessfulCampaignStateResponse_campaignId = &s60uG
+var SuccessfulCampaignStateResponse_state = &s0B1R
+
+var _SuccessfulCampaignStateResponseList = &sq8G3
+var _SuccessfulCampaignStateResponseList_member = &slL3Y
+
+var SuccessfulRequest = &suZkK
+var SuccessfulRequest_clientToken = &sk0Pg
+var SuccessfulRequest_id = &scF9D
+
+var _SuccessfulRequestList = &sDppf
+var _SuccessfulRequestList_member = &sObmJ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_xAmzErrorType = &s56zR
+
+var _TimeStamp = &sPtMB
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_xAmzErrorType = &sKueD
+
+var _XAmazonErrorType = &sBcvO
+
+var CreateCampaignRequest = &siurF
+var CreateCampaignRequest_name = &sczlR
+var CreateCampaignRequest_connectInstanceId = &sMO8m
+var CreateCampaignRequest_dialerConfig = &sM2rG
+var CreateCampaignRequest_outboundCallConfig = &srpsx
+var CreateCampaignRequest_tags = &ss97l
+
+var CreateCampaignResponse = &sIopV
+var CreateCampaignResponse_id = &sn9Yh
+var CreateCampaignResponse_arn = &sO2nv
+var CreateCampaignResponse_tags = &sMIvV
+
+var DeleteCampaignRequest = &s7dvi
+var DeleteCampaignRequest_id = &sARPu
+
+var DeleteConnectInstanceConfigRequest = &sgfLz
+var DeleteConnectInstanceConfigRequest_connectInstanceId = &sQH11
+
+var DeleteInstanceOnboardingJobRequest = &sP0JQ
+var DeleteInstanceOnboardingJobRequest_connectInstanceId = &sAim6
+
+var DescribeCampaignRequest = &sX15o
+var DescribeCampaignRequest_id = &sJPj2
+
+var DescribeCampaignResponse = &s0G8y
+var DescribeCampaignResponse_campaign = &sRdQU
+
+var GetCampaignStateBatchRequest = &sFCyS
+var GetCampaignStateBatchRequest_campaignIds = &sj9WU
+
+var GetCampaignStateBatchResponse = &sn5MF
+var GetCampaignStateBatchResponse_successfulRequests = &shnwS
+var GetCampaignStateBatchResponse_failedRequests = &se4eh
+
+var GetCampaignStateRequest = &sW9s6
+var GetCampaignStateRequest_id = &snXM1
+
+var GetCampaignStateResponse = &sIe8c
+var GetCampaignStateResponse_state = &stVFu
+
+var GetConnectInstanceConfigRequest = &sdIB1
+var GetConnectInstanceConfigRequest_connectInstanceId = &sXrot
+
+var GetConnectInstanceConfigResponse = &slw4O
+var GetConnectInstanceConfigResponse_connectInstanceConfig = &sx70h
+
+var GetInstanceOnboardingJobStatusRequest = &slko7
+var GetInstanceOnboardingJobStatusRequest_connectInstanceId = &so1uJ
+
+var GetInstanceOnboardingJobStatusResponse = &s8gP1
+var GetInstanceOnboardingJobStatusResponse_connectInstanceOnboardingJobStatus = &sEwMx
+
+var ListCampaignsRequest = &syr8T
+var ListCampaignsRequest_maxResults = &sPhQC
+var ListCampaignsRequest_nextToken = &s63Bg
+var ListCampaignsRequest_filters = &sTmbp
+
+var ListCampaignsResponse = &scaMa
+var ListCampaignsResponse_nextToken = &sPNF7
+var ListCampaignsResponse_campaignSummaryList = &stfVK
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_arn = &s7hRG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var PauseCampaignRequest = &sXfnI
+var PauseCampaignRequest_id = &sq14F
+
+var PutDialRequestBatchRequest = &sty2T
+var PutDialRequestBatchRequest_id = &sva40
+var PutDialRequestBatchRequest_dialRequests = &syMBy
+
+var PutDialRequestBatchResponse = &sfgQj
+var PutDialRequestBatchResponse_successfulRequests = &siGE5
+var PutDialRequestBatchResponse_failedRequests = &sImAi
+
+var ResumeCampaignRequest = &saj1Y
+var ResumeCampaignRequest_id = &sdPD3
+
+var StartCampaignRequest = &sYdcQ
+var StartCampaignRequest_id = &sKWxn
+
+var StartInstanceOnboardingJobRequest = &sZRNl
+var StartInstanceOnboardingJobRequest_connectInstanceId = &sFuuu
+var StartInstanceOnboardingJobRequest_encryptionConfig = &sps6N
+
+var StartInstanceOnboardingJobResponse = &sP5H5
+var StartInstanceOnboardingJobResponse_connectInstanceOnboardingJobStatus = &spF2E
+
+var StopCampaignRequest = &swVBO
+var StopCampaignRequest_id = &s5JuU
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_arn = &slf6x
+var TagResourceRequest_tags = &sTwZT
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_arn = &sAU1C
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UpdateCampaignDialerConfigRequest = &srbex
+var UpdateCampaignDialerConfigRequest_id = &sOsiQ
+var UpdateCampaignDialerConfigRequest_dialerConfig = &se0lK
+
+var UpdateCampaignNameRequest = &sJ6W6
+var UpdateCampaignNameRequest_id = &suLNJ
+var UpdateCampaignNameRequest_name = &sxf4j
+
+var UpdateCampaignOutboundCallConfigRequest = &sSAQp
+var UpdateCampaignOutboundCallConfigRequest_id = &sHzwI
+var UpdateCampaignOutboundCallConfigRequest_connectContactFlowId = &smgB4
+var UpdateCampaignOutboundCallConfigRequest_connectSourcePhoneNumber = &sZNbJ
+var UpdateCampaignOutboundCallConfigRequest_answerMachineDetectionConfig = &sncF2
+
+var AmazonConnectCampaignService = &smithy.ServiceSchema{Schema: &s88hF, Version: "2021-01-30"}

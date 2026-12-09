@@ -7,5274 +7,4528 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchGetNamedQuery                                                         smithy.SchemaExtensions
-	eBatchGetPreparedStatement                                                  smithy.SchemaExtensions
-	eBatchGetQueryExecution                                                     smithy.SchemaExtensions
-	eCancelCapacityReservation                                                  smithy.SchemaExtensions
-	eCreateCapacityReservation                                                  smithy.SchemaExtensions
-	eCreateDataCatalog                                                          smithy.SchemaExtensions
-	eCreateNamedQuery                                                           smithy.SchemaExtensions
-	eCreateNotebook                                                             smithy.SchemaExtensions
-	eCreatePreparedStatement                                                    smithy.SchemaExtensions
-	eCreatePresignedNotebookUrl                                                 smithy.SchemaExtensions
-	eCreateSystemTableConfiguration                                             smithy.SchemaExtensions
-	eCreateWorkGroup                                                            smithy.SchemaExtensions
-	eDeleteCapacityReservation                                                  smithy.SchemaExtensions
-	eDeleteDataCatalog                                                          smithy.SchemaExtensions
-	eDeleteNamedQuery                                                           smithy.SchemaExtensions
-	eDeleteNotebook                                                             smithy.SchemaExtensions
-	eDeletePreparedStatement                                                    smithy.SchemaExtensions
-	eDeleteSystemTableConfiguration                                             smithy.SchemaExtensions
-	eDeleteWorkGroup                                                            smithy.SchemaExtensions
-	eExportNotebook                                                             smithy.SchemaExtensions
-	eGetCalculationExecution                                                    smithy.SchemaExtensions
-	eGetCalculationExecutionCode                                                smithy.SchemaExtensions
-	eGetCalculationExecutionStatus                                              smithy.SchemaExtensions
-	eGetCapacityAssignmentConfiguration                                         smithy.SchemaExtensions
-	eGetCapacityReservation                                                     smithy.SchemaExtensions
-	eGetDatabase                                                                smithy.SchemaExtensions
-	eGetDataCatalog                                                             smithy.SchemaExtensions
-	eGetNamedQuery                                                              smithy.SchemaExtensions
-	eGetNotebookMetadata                                                        smithy.SchemaExtensions
-	eGetPreparedStatement                                                       smithy.SchemaExtensions
-	eGetQueryExecution                                                          smithy.SchemaExtensions
-	eGetQueryResults                                                            smithy.SchemaExtensions
-	eGetQueryResultStream                                                       smithy.SchemaExtensions
-	eGetQueryRuntimeStatistics                                                  smithy.SchemaExtensions
-	eGetResourceDashboard                                                       smithy.SchemaExtensions
-	eGetSession                                                                 smithy.SchemaExtensions
-	eGetSessionEndpoint                                                         smithy.SchemaExtensions
-	eGetSessionStatus                                                           smithy.SchemaExtensions
-	eGetSystemTableConfiguration                                                smithy.SchemaExtensions
-	eGetTableMetadata                                                           smithy.SchemaExtensions
-	eGetWorkGroup                                                               smithy.SchemaExtensions
-	eImportNotebook                                                             smithy.SchemaExtensions
-	eListApplicationDPUSizes                                                    smithy.SchemaExtensions
-	eListCalculationExecutions                                                  smithy.SchemaExtensions
-	eListCapacityReservations                                                   smithy.SchemaExtensions
-	eListDatabases                                                              smithy.SchemaExtensions
-	eListDataCatalogs                                                           smithy.SchemaExtensions
-	eListEngineVersions                                                         smithy.SchemaExtensions
-	eListExecutors                                                              smithy.SchemaExtensions
-	eListNamedQueries                                                           smithy.SchemaExtensions
-	eListNotebookMetadata                                                       smithy.SchemaExtensions
-	eListNotebookSessions                                                       smithy.SchemaExtensions
-	eListPreparedStatements                                                     smithy.SchemaExtensions
-	eListQueryExecutions                                                        smithy.SchemaExtensions
-	eListSessions                                                               smithy.SchemaExtensions
-	eListSystemTableStatuses                                                    smithy.SchemaExtensions
-	eListTableMetadata                                                          smithy.SchemaExtensions
-	eListTagsForResource                                                        smithy.SchemaExtensions
-	eListWorkGroups                                                             smithy.SchemaExtensions
-	ePutCapacityAssignmentConfiguration                                         smithy.SchemaExtensions
-	eStartCalculationExecution                                                  smithy.SchemaExtensions
-	eStartQueryExecution                                                        smithy.SchemaExtensions
-	eStartSession                                                               smithy.SchemaExtensions
-	eStopCalculationExecution                                                   smithy.SchemaExtensions
-	eStopQueryExecution                                                         smithy.SchemaExtensions
-	eTagResource                                                                smithy.SchemaExtensions
-	eTerminateSession                                                           smithy.SchemaExtensions
-	eUntagResource                                                              smithy.SchemaExtensions
-	eUpdateCapacityReservation                                                  smithy.SchemaExtensions
-	eUpdateDataCatalog                                                          smithy.SchemaExtensions
-	eUpdateNamedQuery                                                           smithy.SchemaExtensions
-	eUpdateNotebook                                                             smithy.SchemaExtensions
-	eUpdateNotebookMetadata                                                     smithy.SchemaExtensions
-	eUpdatePreparedStatement                                                    smithy.SchemaExtensions
-	eUpdateSystemTableConfiguration                                             smithy.SchemaExtensions
-	eUpdateWorkGroup                                                            smithy.SchemaExtensions
-	e_AmazonAthena                                                              smithy.SchemaExtensions
-	e_AcceptRangesString                                                        smithy.SchemaExtensions
-	eAclConfiguration                                                           smithy.SchemaExtensions
-	eAclConfiguration_S3AclOption                                               smithy.SchemaExtensions
-	e_Age                                                                       smithy.SchemaExtensions
-	e_AllocatedDpusInteger                                                      smithy.SchemaExtensions
-	e_AmazonResourceName                                                        smithy.SchemaExtensions
-	eApplicationDPUSizes                                                        smithy.SchemaExtensions
-	eApplicationDPUSizes_ApplicationRuntimeId                                   smithy.SchemaExtensions
-	eApplicationDPUSizes_SupportedDPUSizes                                      smithy.SchemaExtensions
-	e_ApplicationDPUSizesList                                                   smithy.SchemaExtensions
-	e_ApplicationDPUSizesList_member                                            smithy.SchemaExtensions
-	eAthenaError                                                                smithy.SchemaExtensions
-	eAthenaError_ErrorCategory                                                  smithy.SchemaExtensions
-	eAthenaError_ErrorType                                                      smithy.SchemaExtensions
-	eAthenaError_Retryable                                                      smithy.SchemaExtensions
-	eAthenaError_ErrorMessage                                                   smithy.SchemaExtensions
-	eAuthenticationType                                                         smithy.SchemaExtensions
-	eAuthenticationType_DIRECTORY_IDENTITY                                      smithy.SchemaExtensions
-	e_AuthToken                                                                 smithy.SchemaExtensions
-	e_AwsAccountId                                                              smithy.SchemaExtensions
-	e_Boolean                                                                   smithy.SchemaExtensions
-	e_BoxedBoolean                                                              smithy.SchemaExtensions
-	e_BytesScannedCutoffValue                                                   smithy.SchemaExtensions
-	eCalculationConfiguration                                                   smithy.SchemaExtensions
-	eCalculationConfiguration_CodeBlock                                         smithy.SchemaExtensions
-	e_CalculationExecutionId                                                    smithy.SchemaExtensions
-	eCalculationExecutionState                                                  smithy.SchemaExtensions
-	eCalculationExecutionState_CREATING                                         smithy.SchemaExtensions
-	eCalculationExecutionState_CREATED                                          smithy.SchemaExtensions
-	eCalculationExecutionState_QUEUED                                           smithy.SchemaExtensions
-	eCalculationExecutionState_RUNNING                                          smithy.SchemaExtensions
-	eCalculationExecutionState_CANCELING                                        smithy.SchemaExtensions
-	eCalculationExecutionState_CANCELED                                         smithy.SchemaExtensions
-	eCalculationExecutionState_COMPLETED                                        smithy.SchemaExtensions
-	eCalculationExecutionState_FAILED                                           smithy.SchemaExtensions
-	eCalculationResult                                                          smithy.SchemaExtensions
-	eCalculationResult_StdOutS3Uri                                              smithy.SchemaExtensions
-	eCalculationResult_StdErrorS3Uri                                            smithy.SchemaExtensions
-	eCalculationResult_ResultS3Uri                                              smithy.SchemaExtensions
-	eCalculationResult_ResultType                                               smithy.SchemaExtensions
-	e_CalculationResultType                                                     smithy.SchemaExtensions
-	e_CalculationsList                                                          smithy.SchemaExtensions
-	e_CalculationsList_member                                                   smithy.SchemaExtensions
-	eCalculationStatistics                                                      smithy.SchemaExtensions
-	eCalculationStatistics_DpuExecutionInMillis                                 smithy.SchemaExtensions
-	eCalculationStatistics_Progress                                             smithy.SchemaExtensions
-	eCalculationStatus                                                          smithy.SchemaExtensions
-	eCalculationStatus_SubmissionDateTime                                       smithy.SchemaExtensions
-	eCalculationStatus_CompletionDateTime                                       smithy.SchemaExtensions
-	eCalculationStatus_State                                                    smithy.SchemaExtensions
-	eCalculationStatus_StateChangeReason                                        smithy.SchemaExtensions
-	eCalculationSummary                                                         smithy.SchemaExtensions
-	eCalculationSummary_CalculationExecutionId                                  smithy.SchemaExtensions
-	eCalculationSummary_Description                                             smithy.SchemaExtensions
-	eCalculationSummary_Status                                                  smithy.SchemaExtensions
-	eCapacityAllocation                                                         smithy.SchemaExtensions
-	eCapacityAllocation_Status                                                  smithy.SchemaExtensions
-	eCapacityAllocation_StatusMessage                                           smithy.SchemaExtensions
-	eCapacityAllocation_RequestTime                                             smithy.SchemaExtensions
-	eCapacityAllocation_RequestCompletionTime                                   smithy.SchemaExtensions
-	eCapacityAllocationStatus                                                   smithy.SchemaExtensions
-	eCapacityAllocationStatus_PENDING                                           smithy.SchemaExtensions
-	eCapacityAllocationStatus_SUCCEEDED                                         smithy.SchemaExtensions
-	eCapacityAllocationStatus_FAILED                                            smithy.SchemaExtensions
-	eCapacityAssignment                                                         smithy.SchemaExtensions
-	eCapacityAssignment_WorkGroupNames                                          smithy.SchemaExtensions
-	eCapacityAssignmentConfiguration                                            smithy.SchemaExtensions
-	eCapacityAssignmentConfiguration_CapacityReservationName                    smithy.SchemaExtensions
-	eCapacityAssignmentConfiguration_CapacityAssignments                        smithy.SchemaExtensions
-	e_CapacityAssignmentsList                                                   smithy.SchemaExtensions
-	e_CapacityAssignmentsList_member                                            smithy.SchemaExtensions
-	eCapacityReservation                                                        smithy.SchemaExtensions
-	eCapacityReservation_Name                                                   smithy.SchemaExtensions
-	eCapacityReservation_Status                                                 smithy.SchemaExtensions
-	eCapacityReservation_TargetDpus                                             smithy.SchemaExtensions
-	eCapacityReservation_AllocatedDpus                                          smithy.SchemaExtensions
-	eCapacityReservation_LastAllocation                                         smithy.SchemaExtensions
-	eCapacityReservation_LastSuccessfulAllocationTime                           smithy.SchemaExtensions
-	eCapacityReservation_CreationTime                                           smithy.SchemaExtensions
-	e_CapacityReservationName                                                   smithy.SchemaExtensions
-	e_CapacityReservationsList                                                  smithy.SchemaExtensions
-	e_CapacityReservationsList_member                                           smithy.SchemaExtensions
-	eCapacityReservationStatus                                                  smithy.SchemaExtensions
-	eCapacityReservationStatus_PENDING                                          smithy.SchemaExtensions
-	eCapacityReservationStatus_ACTIVE                                           smithy.SchemaExtensions
-	eCapacityReservationStatus_CANCELLING                                       smithy.SchemaExtensions
-	eCapacityReservationStatus_CANCELLED                                        smithy.SchemaExtensions
-	eCapacityReservationStatus_FAILED                                           smithy.SchemaExtensions
-	eCapacityReservationStatus_UPDATE_PENDING                                   smithy.SchemaExtensions
-	e_CatalogNameString                                                         smithy.SchemaExtensions
-	eClassification                                                             smithy.SchemaExtensions
-	eClassification_Name                                                        smithy.SchemaExtensions
-	eClassification_Properties                                                  smithy.SchemaExtensions
-	e_ClassificationList                                                        smithy.SchemaExtensions
-	e_ClassificationList_member                                                 smithy.SchemaExtensions
-	e_ClientRequestToken                                                        smithy.SchemaExtensions
-	eCloudWatchLoggingConfiguration                                             smithy.SchemaExtensions
-	eCloudWatchLoggingConfiguration_Enabled                                     smithy.SchemaExtensions
-	eCloudWatchLoggingConfiguration_LogGroup                                    smithy.SchemaExtensions
-	eCloudWatchLoggingConfiguration_LogStreamNamePrefix                         smithy.SchemaExtensions
-	eCloudWatchLoggingConfiguration_LogTypes                                    smithy.SchemaExtensions
-	e_CodeBlock                                                                 smithy.SchemaExtensions
-	eColumn                                                                     smithy.SchemaExtensions
-	eColumn_Name                                                                smithy.SchemaExtensions
-	eColumn_Type                                                                smithy.SchemaExtensions
-	eColumn_Comment                                                             smithy.SchemaExtensions
-	eColumnInfo                                                                 smithy.SchemaExtensions
-	eColumnInfo_CatalogName                                                     smithy.SchemaExtensions
-	eColumnInfo_SchemaName                                                      smithy.SchemaExtensions
-	eColumnInfo_TableName                                                       smithy.SchemaExtensions
-	eColumnInfo_Name                                                            smithy.SchemaExtensions
-	eColumnInfo_Label                                                           smithy.SchemaExtensions
-	eColumnInfo_Type                                                            smithy.SchemaExtensions
-	eColumnInfo_Precision                                                       smithy.SchemaExtensions
-	eColumnInfo_Scale                                                           smithy.SchemaExtensions
-	eColumnInfo_Nullable                                                        smithy.SchemaExtensions
-	eColumnInfo_CaseSensitive                                                   smithy.SchemaExtensions
-	e_ColumnInfoList                                                            smithy.SchemaExtensions
-	e_ColumnInfoList_member                                                     smithy.SchemaExtensions
-	e_ColumnList                                                                smithy.SchemaExtensions
-	e_ColumnList_member                                                         smithy.SchemaExtensions
-	eColumnNullable                                                             smithy.SchemaExtensions
-	eColumnNullable_NOT_NULL                                                    smithy.SchemaExtensions
-	eColumnNullable_NULLABLE                                                    smithy.SchemaExtensions
-	eColumnNullable_UNKNOWN                                                     smithy.SchemaExtensions
-	e_CommentString                                                             smithy.SchemaExtensions
-	eCompatibilityConfidence                                                    smithy.SchemaExtensions
-	eCompatibilityConfidence_NO_TRANSLATION_NEEDED                              smithy.SchemaExtensions
-	eCompatibilityConfidence_TRANSLATED_TO_TARGET_DIALECT                       smithy.SchemaExtensions
-	eCompatibilityConfidence_TRANSLATION_NEEDS_HUMAN_REVIEW                     smithy.SchemaExtensions
-	eCompatibilityContext                                                       smithy.SchemaExtensions
-	eCompatibilityContext_Id                                                    smithy.SchemaExtensions
-	eCompatibilityContext_SourceQueryExecutionId                                smithy.SchemaExtensions
-	eCompatibilityContext_SourceWorkGroup                                       smithy.SchemaExtensions
-	e_CompatibilityId                                                           smithy.SchemaExtensions
-	eCompatibilityResult                                                        smithy.SchemaExtensions
-	eCompatibilityResult_Id                                                     smithy.SchemaExtensions
-	eCompatibilityResult_TargetQuery                                            smithy.SchemaExtensions
-	eCompatibilityResult_Status                                                 smithy.SchemaExtensions
-	eCompatibilityResult_Confidence                                             smithy.SchemaExtensions
-	eCompatibilityResult_SourceQueryExecutionId                                 smithy.SchemaExtensions
-	eCompatibilityResult_TargetQueryExecutionId                                 smithy.SchemaExtensions
-	eCompatibilityResult_TargetQueryExecutionAttempts                           smithy.SchemaExtensions
-	eCompatibilityResult_ResultSummary                                          smithy.SchemaExtensions
-	eCompatibilityStatus                                                        smithy.SchemaExtensions
-	eCompatibilityStatus_SUCCEEDED                                              smithy.SchemaExtensions
-	eCompatibilityStatus_FAILED                                                 smithy.SchemaExtensions
-	e_CompatibilitySummaryString                                                smithy.SchemaExtensions
-	eConnectionType                                                             smithy.SchemaExtensions
-	eConnectionType_DYNAMODB                                                    smithy.SchemaExtensions
-	eConnectionType_MYSQL                                                       smithy.SchemaExtensions
-	eConnectionType_POSTGRESQL                                                  smithy.SchemaExtensions
-	eConnectionType_REDSHIFT                                                    smithy.SchemaExtensions
-	eConnectionType_ORACLE                                                      smithy.SchemaExtensions
-	eConnectionType_SYNAPSE                                                     smithy.SchemaExtensions
-	eConnectionType_SQLSERVER                                                   smithy.SchemaExtensions
-	eConnectionType_DB2                                                         smithy.SchemaExtensions
-	eConnectionType_OPENSEARCH                                                  smithy.SchemaExtensions
-	eConnectionType_BIGQUERY                                                    smithy.SchemaExtensions
-	eConnectionType_GOOGLECLOUDSTORAGE                                          smithy.SchemaExtensions
-	eConnectionType_HBASE                                                       smithy.SchemaExtensions
-	eConnectionType_DOCUMENTDB                                                  smithy.SchemaExtensions
-	eConnectionType_CMDB                                                        smithy.SchemaExtensions
-	eConnectionType_TPCDS                                                       smithy.SchemaExtensions
-	eConnectionType_TIMESTREAM                                                  smithy.SchemaExtensions
-	eConnectionType_SAPHANA                                                     smithy.SchemaExtensions
-	eConnectionType_SNOWFLAKE                                                   smithy.SchemaExtensions
-	eConnectionType_DATALAKEGEN2                                                smithy.SchemaExtensions
-	eConnectionType_DB2AS400                                                    smithy.SchemaExtensions
-	e_ContentRangeString                                                        smithy.SchemaExtensions
-	e_ContentTypeString                                                         smithy.SchemaExtensions
-	e_CoordinatorDpuSize                                                        smithy.SchemaExtensions
-	eCustomerContentEncryptionConfiguration                                     smithy.SchemaExtensions
-	eCustomerContentEncryptionConfiguration_KmsKey                              smithy.SchemaExtensions
-	eDatabase                                                                   smithy.SchemaExtensions
-	eDatabase_Name                                                              smithy.SchemaExtensions
-	eDatabase_Description                                                       smithy.SchemaExtensions
-	eDatabase_Parameters                                                        smithy.SchemaExtensions
-	eDatabaseAttributes                                                         smithy.SchemaExtensions
-	eDatabaseAttributes_NAME                                                    smithy.SchemaExtensions
-	e_DatabaseAttributesList                                                    smithy.SchemaExtensions
-	e_DatabaseAttributesList_member                                             smithy.SchemaExtensions
-	e_DatabaseList                                                              smithy.SchemaExtensions
-	e_DatabaseList_member                                                       smithy.SchemaExtensions
-	e_DatabaseString                                                            smithy.SchemaExtensions
-	eDataCatalog                                                                smithy.SchemaExtensions
-	eDataCatalog_Name                                                           smithy.SchemaExtensions
-	eDataCatalog_Description                                                    smithy.SchemaExtensions
-	eDataCatalog_Type                                                           smithy.SchemaExtensions
-	eDataCatalog_Parameters                                                     smithy.SchemaExtensions
-	eDataCatalog_Status                                                         smithy.SchemaExtensions
-	eDataCatalog_ConnectionType                                                 smithy.SchemaExtensions
-	eDataCatalog_Error                                                          smithy.SchemaExtensions
-	eDataCatalogStatus                                                          smithy.SchemaExtensions
-	eDataCatalogStatus_CREATE_IN_PROGRESS                                       smithy.SchemaExtensions
-	eDataCatalogStatus_CREATE_COMPLETE                                          smithy.SchemaExtensions
-	eDataCatalogStatus_CREATE_FAILED                                            smithy.SchemaExtensions
-	eDataCatalogStatus_CREATE_FAILED_CLEANUP_IN_PROGRESS                        smithy.SchemaExtensions
-	eDataCatalogStatus_CREATE_FAILED_CLEANUP_COMPLETE                           smithy.SchemaExtensions
-	eDataCatalogStatus_CREATE_FAILED_CLEANUP_FAILED                             smithy.SchemaExtensions
-	eDataCatalogStatus_DELETE_IN_PROGRESS                                       smithy.SchemaExtensions
-	eDataCatalogStatus_DELETE_COMPLETE                                          smithy.SchemaExtensions
-	eDataCatalogStatus_DELETE_FAILED                                            smithy.SchemaExtensions
-	eDataCatalogSummary                                                         smithy.SchemaExtensions
-	eDataCatalogSummary_CatalogName                                             smithy.SchemaExtensions
-	eDataCatalogSummary_Type                                                    smithy.SchemaExtensions
-	eDataCatalogSummary_Status                                                  smithy.SchemaExtensions
-	eDataCatalogSummary_ConnectionType                                          smithy.SchemaExtensions
-	eDataCatalogSummary_Error                                                   smithy.SchemaExtensions
-	e_DataCatalogSummaryList                                                    smithy.SchemaExtensions
-	e_DataCatalogSummaryList_member                                             smithy.SchemaExtensions
-	eDataCatalogType                                                            smithy.SchemaExtensions
-	eDataCatalogType_LAMBDA                                                     smithy.SchemaExtensions
-	eDataCatalogType_GLUE                                                       smithy.SchemaExtensions
-	eDataCatalogType_HIVE                                                       smithy.SchemaExtensions
-	eDataCatalogType_FEDERATED                                                  smithy.SchemaExtensions
-	e_Date                                                                      smithy.SchemaExtensions
-	eDatum                                                                      smithy.SchemaExtensions
-	eDatum_VarCharValue                                                         smithy.SchemaExtensions
-	e_datumList                                                                 smithy.SchemaExtensions
-	e_datumList_member                                                          smithy.SchemaExtensions
-	e_datumString                                                               smithy.SchemaExtensions
-	e_DefaultExecutorDpuSize                                                    smithy.SchemaExtensions
-	e_DescriptionString                                                         smithy.SchemaExtensions
-	e_DpuCount                                                                  smithy.SchemaExtensions
-	eEncryptionConfiguration                                                    smithy.SchemaExtensions
-	eEncryptionConfiguration_EncryptionOption                                   smithy.SchemaExtensions
-	eEncryptionConfiguration_KmsKey                                             smithy.SchemaExtensions
-	eEncryptionOption                                                           smithy.SchemaExtensions
-	eEncryptionOption_SSE_S3                                                    smithy.SchemaExtensions
-	eEncryptionOption_SSE_KMS                                                   smithy.SchemaExtensions
-	eEncryptionOption_CSE_KMS                                                   smithy.SchemaExtensions
-	eEngineConfiguration                                                        smithy.SchemaExtensions
-	eEngineConfiguration_CoordinatorDpuSize                                     smithy.SchemaExtensions
-	eEngineConfiguration_MaxConcurrentDpus                                      smithy.SchemaExtensions
-	eEngineConfiguration_DefaultExecutorDpuSize                                 smithy.SchemaExtensions
-	eEngineConfiguration_AdditionalConfigs                                      smithy.SchemaExtensions
-	eEngineConfiguration_SparkProperties                                        smithy.SchemaExtensions
-	eEngineConfiguration_Classifications                                        smithy.SchemaExtensions
-	eEngineVersion                                                              smithy.SchemaExtensions
-	eEngineVersion_SelectedEngineVersion                                        smithy.SchemaExtensions
-	eEngineVersion_EffectiveEngineVersion                                       smithy.SchemaExtensions
-	e_EngineVersionsList                                                        smithy.SchemaExtensions
-	e_EngineVersionsList_member                                                 smithy.SchemaExtensions
-	e_ErrorCategory                                                             smithy.SchemaExtensions
-	e_ErrorCode                                                                 smithy.SchemaExtensions
-	e_ErrorMessage                                                              smithy.SchemaExtensions
-	e_ErrorType                                                                 smithy.SchemaExtensions
-	e_ExecutionParameter                                                        smithy.SchemaExtensions
-	e_ExecutionParameters                                                       smithy.SchemaExtensions
-	e_ExecutionParameters_member                                                smithy.SchemaExtensions
-	e_ExecutorId                                                                smithy.SchemaExtensions
-	eExecutorsSummary                                                           smithy.SchemaExtensions
-	eExecutorsSummary_ExecutorId                                                smithy.SchemaExtensions
-	eExecutorsSummary_ExecutorType                                              smithy.SchemaExtensions
-	eExecutorsSummary_StartDateTime                                             smithy.SchemaExtensions
-	eExecutorsSummary_TerminationDateTime                                       smithy.SchemaExtensions
-	eExecutorsSummary_ExecutorState                                             smithy.SchemaExtensions
-	eExecutorsSummary_ExecutorSize                                              smithy.SchemaExtensions
-	e_ExecutorsSummaryList                                                      smithy.SchemaExtensions
-	e_ExecutorsSummaryList_member                                               smithy.SchemaExtensions
-	eExecutorState                                                              smithy.SchemaExtensions
-	eExecutorState_CREATING                                                     smithy.SchemaExtensions
-	eExecutorState_CREATED                                                      smithy.SchemaExtensions
-	eExecutorState_REGISTERED                                                   smithy.SchemaExtensions
-	eExecutorState_TERMINATING                                                  smithy.SchemaExtensions
-	eExecutorState_TERMINATED                                                   smithy.SchemaExtensions
-	eExecutorState_FAILED                                                       smithy.SchemaExtensions
-	eExecutorType                                                               smithy.SchemaExtensions
-	eExecutorType_COORDINATOR                                                   smithy.SchemaExtensions
-	eExecutorType_GATEWAY                                                       smithy.SchemaExtensions
-	eExecutorType_WORKER                                                        smithy.SchemaExtensions
-	e_ExpressionString                                                          smithy.SchemaExtensions
-	eFilterDefinition                                                           smithy.SchemaExtensions
-	eFilterDefinition_Name                                                      smithy.SchemaExtensions
-	e_IdempotencyToken                                                          smithy.SchemaExtensions
-	e_IdentityCenterApplicationArn                                              smithy.SchemaExtensions
-	eIdentityCenterConfiguration                                                smithy.SchemaExtensions
-	eIdentityCenterConfiguration_EnableIdentityCenter                           smithy.SchemaExtensions
-	eIdentityCenterConfiguration_IdentityCenterInstanceArn                      smithy.SchemaExtensions
-	e_IdentityCenterInstanceArn                                                 smithy.SchemaExtensions
-	e_Integer                                                                   smithy.SchemaExtensions
-	eInternalServerException                                                    smithy.SchemaExtensions
-	eInternalServerException_Message                                            smithy.SchemaExtensions
-	eInvalidRequestException                                                    smithy.SchemaExtensions
-	eInvalidRequestException_AthenaErrorCode                                    smithy.SchemaExtensions
-	eInvalidRequestException_Message                                            smithy.SchemaExtensions
-	e_KeyString                                                                 smithy.SchemaExtensions
-	e_KmsKey                                                                    smithy.SchemaExtensions
-	e_KmsKeyArn                                                                 smithy.SchemaExtensions
-	e_LogGroupName                                                              smithy.SchemaExtensions
-	e_LogStreamNamePrefix                                                       smithy.SchemaExtensions
-	e_LogTypeKey                                                                smithy.SchemaExtensions
-	e_LogTypesMap                                                               smithy.SchemaExtensions
-	e_LogTypesMap_key                                                           smithy.SchemaExtensions
-	e_LogTypesMap_value                                                         smithy.SchemaExtensions
-	e_LogTypeValue                                                              smithy.SchemaExtensions
-	e_LogTypeValuesList                                                         smithy.SchemaExtensions
-	e_LogTypeValuesList_member                                                  smithy.SchemaExtensions
-	e_Long                                                                      smithy.SchemaExtensions
-	eManagedLoggingConfiguration                                                smithy.SchemaExtensions
-	eManagedLoggingConfiguration_Enabled                                        smithy.SchemaExtensions
-	eManagedLoggingConfiguration_KmsKey                                         smithy.SchemaExtensions
-	eManagedQueryResultsConfiguration                                           smithy.SchemaExtensions
-	eManagedQueryResultsConfiguration_Enabled                                   smithy.SchemaExtensions
-	eManagedQueryResultsConfiguration_EncryptionConfiguration                   smithy.SchemaExtensions
-	eManagedQueryResultsConfigurationUpdates                                    smithy.SchemaExtensions
-	eManagedQueryResultsConfigurationUpdates_Enabled                            smithy.SchemaExtensions
-	eManagedQueryResultsConfigurationUpdates_EncryptionConfiguration            smithy.SchemaExtensions
-	eManagedQueryResultsConfigurationUpdates_RemoveEncryptionConfiguration      smithy.SchemaExtensions
-	eManagedQueryResultsEncryptionConfiguration                                 smithy.SchemaExtensions
-	eManagedQueryResultsEncryptionConfiguration_KmsKey                          smithy.SchemaExtensions
-	e_MaxApplicationDPUSizesCount                                               smithy.SchemaExtensions
-	e_MaxCalculationsCount                                                      smithy.SchemaExtensions
-	e_MaxCapacityReservationsCount                                              smithy.SchemaExtensions
-	e_MaxConcurrentDpus                                                         smithy.SchemaExtensions
-	e_MaxDatabasesCount                                                         smithy.SchemaExtensions
-	e_MaxDataCatalogsCount                                                      smithy.SchemaExtensions
-	e_MaxEngineVersionsCount                                                    smithy.SchemaExtensions
-	e_MaxListExecutorsCount                                                     smithy.SchemaExtensions
-	e_MaxNamedQueriesCount                                                      smithy.SchemaExtensions
-	e_MaxNotebooksCount                                                         smithy.SchemaExtensions
-	e_MaxPreparedStatementsCount                                                smithy.SchemaExtensions
-	e_MaxQueryExecutionsCount                                                   smithy.SchemaExtensions
-	e_MaxQueryResults                                                           smithy.SchemaExtensions
-	e_MaxSessionsCount                                                          smithy.SchemaExtensions
-	e_MaxSystemTableStatusesCount                                               smithy.SchemaExtensions
-	e_MaxTableMetadataCount                                                     smithy.SchemaExtensions
-	e_MaxTagsCount                                                              smithy.SchemaExtensions
-	e_MaxWorkGroupsCount                                                        smithy.SchemaExtensions
-	eMetadataException                                                          smithy.SchemaExtensions
-	eMetadataException_Message                                                  smithy.SchemaExtensions
-	eMonitoringConfiguration                                                    smithy.SchemaExtensions
-	eMonitoringConfiguration_CloudWatchLoggingConfiguration                     smithy.SchemaExtensions
-	eMonitoringConfiguration_ManagedLoggingConfiguration                        smithy.SchemaExtensions
-	eMonitoringConfiguration_S3LoggingConfiguration                             smithy.SchemaExtensions
-	eNamedQuery                                                                 smithy.SchemaExtensions
-	eNamedQuery_Name                                                            smithy.SchemaExtensions
-	eNamedQuery_Description                                                     smithy.SchemaExtensions
-	eNamedQuery_Database                                                        smithy.SchemaExtensions
-	eNamedQuery_QueryString                                                     smithy.SchemaExtensions
-	eNamedQuery_NamedQueryId                                                    smithy.SchemaExtensions
-	eNamedQuery_WorkGroup                                                       smithy.SchemaExtensions
-	eNamedQuery_CompatibilityResult                                             smithy.SchemaExtensions
-	eNamedQueryCompatibilityResult                                              smithy.SchemaExtensions
-	eNamedQueryCompatibilityResult_Id                                           smithy.SchemaExtensions
-	eNamedQueryCompatibilityResult_TargetQuery                                  smithy.SchemaExtensions
-	eNamedQueryCompatibilityResult_Status                                       smithy.SchemaExtensions
-	eNamedQueryCompatibilityResult_Confidence                                   smithy.SchemaExtensions
-	eNamedQueryCompatibilityResult_ResultSummary                                smithy.SchemaExtensions
-	e_NamedQueryDescriptionString                                               smithy.SchemaExtensions
-	e_NamedQueryId                                                              smithy.SchemaExtensions
-	e_NamedQueryIdList                                                          smithy.SchemaExtensions
-	e_NamedQueryIdList_member                                                   smithy.SchemaExtensions
-	e_NamedQueryList                                                            smithy.SchemaExtensions
-	e_NamedQueryList_member                                                     smithy.SchemaExtensions
-	e_NameString                                                                smithy.SchemaExtensions
-	e_NotebookId                                                                smithy.SchemaExtensions
-	eNotebookMetadata                                                           smithy.SchemaExtensions
-	eNotebookMetadata_NotebookId                                                smithy.SchemaExtensions
-	eNotebookMetadata_Name                                                      smithy.SchemaExtensions
-	eNotebookMetadata_WorkGroup                                                 smithy.SchemaExtensions
-	eNotebookMetadata_CreationTime                                              smithy.SchemaExtensions
-	eNotebookMetadata_Type                                                      smithy.SchemaExtensions
-	eNotebookMetadata_LastModifiedTime                                          smithy.SchemaExtensions
-	e_NotebookMetadataArray                                                     smithy.SchemaExtensions
-	e_NotebookMetadataArray_member                                              smithy.SchemaExtensions
-	e_NotebookName                                                              smithy.SchemaExtensions
-	e_NotebookSessionsList                                                      smithy.SchemaExtensions
-	e_NotebookSessionsList_member                                               smithy.SchemaExtensions
-	eNotebookSessionSummary                                                     smithy.SchemaExtensions
-	eNotebookSessionSummary_SessionId                                           smithy.SchemaExtensions
-	eNotebookSessionSummary_CreationTime                                        smithy.SchemaExtensions
-	eNotebookType                                                               smithy.SchemaExtensions
-	eNotebookType_IPYNB                                                         smithy.SchemaExtensions
-	e_ParametersMap                                                             smithy.SchemaExtensions
-	e_ParametersMap_key                                                         smithy.SchemaExtensions
-	e_ParametersMap_value                                                       smithy.SchemaExtensions
-	e_ParametersMapValue                                                        smithy.SchemaExtensions
-	e_Payload                                                                   smithy.SchemaExtensions
-	ePreparedStatement                                                          smithy.SchemaExtensions
-	ePreparedStatement_StatementName                                            smithy.SchemaExtensions
-	ePreparedStatement_QueryStatement                                           smithy.SchemaExtensions
-	ePreparedStatement_WorkGroupName                                            smithy.SchemaExtensions
-	ePreparedStatement_Description                                              smithy.SchemaExtensions
-	ePreparedStatement_LastModifiedTime                                         smithy.SchemaExtensions
-	e_PreparedStatementDetailsList                                              smithy.SchemaExtensions
-	e_PreparedStatementDetailsList_member                                       smithy.SchemaExtensions
-	e_PreparedStatementNameList                                                 smithy.SchemaExtensions
-	e_PreparedStatementNameList_member                                          smithy.SchemaExtensions
-	e_PreparedStatementsList                                                    smithy.SchemaExtensions
-	e_PreparedStatementsList_member                                             smithy.SchemaExtensions
-	ePreparedStatementSummary                                                   smithy.SchemaExtensions
-	ePreparedStatementSummary_StatementName                                     smithy.SchemaExtensions
-	ePreparedStatementSummary_LastModifiedTime                                  smithy.SchemaExtensions
-	eQueryExecution                                                             smithy.SchemaExtensions
-	eQueryExecution_QueryExecutionId                                            smithy.SchemaExtensions
-	eQueryExecution_Query                                                       smithy.SchemaExtensions
-	eQueryExecution_StatementType                                               smithy.SchemaExtensions
-	eQueryExecution_ManagedQueryResultsConfiguration                            smithy.SchemaExtensions
-	eQueryExecution_ResultConfiguration                                         smithy.SchemaExtensions
-	eQueryExecution_ResultReuseConfiguration                                    smithy.SchemaExtensions
-	eQueryExecution_QueryExecutionContext                                       smithy.SchemaExtensions
-	eQueryExecution_Status                                                      smithy.SchemaExtensions
-	eQueryExecution_Statistics                                                  smithy.SchemaExtensions
-	eQueryExecution_WorkGroup                                                   smithy.SchemaExtensions
-	eQueryExecution_EngineVersion                                               smithy.SchemaExtensions
-	eQueryExecution_ExecutionParameters                                         smithy.SchemaExtensions
-	eQueryExecution_SubstatementType                                            smithy.SchemaExtensions
-	eQueryExecution_QueryResultsS3AccessGrantsConfiguration                     smithy.SchemaExtensions
-	eQueryExecution_EngineConfiguration                                         smithy.SchemaExtensions
-	eQueryExecution_CompatibilityResult                                         smithy.SchemaExtensions
-	eQueryExecution_CompatibilityContext                                        smithy.SchemaExtensions
-	eQueryExecutionContext                                                      smithy.SchemaExtensions
-	eQueryExecutionContext_Database                                             smithy.SchemaExtensions
-	eQueryExecutionContext_Catalog                                              smithy.SchemaExtensions
-	e_QueryExecutionId                                                          smithy.SchemaExtensions
-	e_QueryExecutionIdList                                                      smithy.SchemaExtensions
-	e_QueryExecutionIdList_member                                               smithy.SchemaExtensions
-	e_QueryExecutionList                                                        smithy.SchemaExtensions
-	e_QueryExecutionList_member                                                 smithy.SchemaExtensions
-	eQueryExecutionState                                                        smithy.SchemaExtensions
-	eQueryExecutionState_QUEUED                                                 smithy.SchemaExtensions
-	eQueryExecutionState_RUNNING                                                smithy.SchemaExtensions
-	eQueryExecutionState_SUCCEEDED                                              smithy.SchemaExtensions
-	eQueryExecutionState_FAILED                                                 smithy.SchemaExtensions
-	eQueryExecutionState_CANCELLED                                              smithy.SchemaExtensions
-	eQueryExecutionStatistics                                                   smithy.SchemaExtensions
-	eQueryExecutionStatistics_EngineExecutionTimeInMillis                       smithy.SchemaExtensions
-	eQueryExecutionStatistics_DataScannedInBytes                                smithy.SchemaExtensions
-	eQueryExecutionStatistics_DataManifestLocation                              smithy.SchemaExtensions
-	eQueryExecutionStatistics_TotalExecutionTimeInMillis                        smithy.SchemaExtensions
-	eQueryExecutionStatistics_QueryQueueTimeInMillis                            smithy.SchemaExtensions
-	eQueryExecutionStatistics_ServicePreProcessingTimeInMillis                  smithy.SchemaExtensions
-	eQueryExecutionStatistics_QueryPlanningTimeInMillis                         smithy.SchemaExtensions
-	eQueryExecutionStatistics_ServiceProcessingTimeInMillis                     smithy.SchemaExtensions
-	eQueryExecutionStatistics_ResultReuseInformation                            smithy.SchemaExtensions
-	eQueryExecutionStatistics_DpuCount                                          smithy.SchemaExtensions
-	eQueryExecutionStatistics_DpuConsumedInMillis                               smithy.SchemaExtensions
-	eQueryExecutionStatus                                                       smithy.SchemaExtensions
-	eQueryExecutionStatus_State                                                 smithy.SchemaExtensions
-	eQueryExecutionStatus_StateChangeReason                                     smithy.SchemaExtensions
-	eQueryExecutionStatus_SubmissionDateTime                                    smithy.SchemaExtensions
-	eQueryExecutionStatus_CompletionDateTime                                    smithy.SchemaExtensions
-	eQueryExecutionStatus_AthenaError                                           smithy.SchemaExtensions
-	eQueryResultsS3AccessGrantsConfiguration                                    smithy.SchemaExtensions
-	eQueryResultsS3AccessGrantsConfiguration_EnableS3AccessGrants               smithy.SchemaExtensions
-	eQueryResultsS3AccessGrantsConfiguration_CreateUserLevelPrefix              smithy.SchemaExtensions
-	eQueryResultsS3AccessGrantsConfiguration_AuthenticationType                 smithy.SchemaExtensions
-	eQueryResultType                                                            smithy.SchemaExtensions
-	eQueryResultType_DATA_MANIFEST                                              smithy.SchemaExtensions
-	eQueryResultType_DATA_ROWS                                                  smithy.SchemaExtensions
-	eQueryRuntimeStatistics                                                     smithy.SchemaExtensions
-	eQueryRuntimeStatistics_Timeline                                            smithy.SchemaExtensions
-	eQueryRuntimeStatistics_Rows                                                smithy.SchemaExtensions
-	eQueryRuntimeStatistics_OutputStage                                         smithy.SchemaExtensions
-	eQueryRuntimeStatisticsRows                                                 smithy.SchemaExtensions
-	eQueryRuntimeStatisticsRows_InputRows                                       smithy.SchemaExtensions
-	eQueryRuntimeStatisticsRows_InputBytes                                      smithy.SchemaExtensions
-	eQueryRuntimeStatisticsRows_OutputBytes                                     smithy.SchemaExtensions
-	eQueryRuntimeStatisticsRows_OutputRows                                      smithy.SchemaExtensions
-	eQueryRuntimeStatisticsTimeline                                             smithy.SchemaExtensions
-	eQueryRuntimeStatisticsTimeline_QueryQueueTimeInMillis                      smithy.SchemaExtensions
-	eQueryRuntimeStatisticsTimeline_ServicePreProcessingTimeInMillis            smithy.SchemaExtensions
-	eQueryRuntimeStatisticsTimeline_QueryPlanningTimeInMillis                   smithy.SchemaExtensions
-	eQueryRuntimeStatisticsTimeline_EngineExecutionTimeInMillis                 smithy.SchemaExtensions
-	eQueryRuntimeStatisticsTimeline_ServiceProcessingTimeInMillis               smithy.SchemaExtensions
-	eQueryRuntimeStatisticsTimeline_TotalExecutionTimeInMillis                  smithy.SchemaExtensions
-	eQueryStage                                                                 smithy.SchemaExtensions
-	eQueryStage_StageId                                                         smithy.SchemaExtensions
-	eQueryStage_State                                                           smithy.SchemaExtensions
-	eQueryStage_OutputBytes                                                     smithy.SchemaExtensions
-	eQueryStage_OutputRows                                                      smithy.SchemaExtensions
-	eQueryStage_InputBytes                                                      smithy.SchemaExtensions
-	eQueryStage_InputRows                                                       smithy.SchemaExtensions
-	eQueryStage_ExecutionTime                                                   smithy.SchemaExtensions
-	eQueryStage_QueryStagePlan                                                  smithy.SchemaExtensions
-	eQueryStage_SubStages                                                       smithy.SchemaExtensions
-	eQueryStagePlanNode                                                         smithy.SchemaExtensions
-	eQueryStagePlanNode_Name                                                    smithy.SchemaExtensions
-	eQueryStagePlanNode_Identifier                                              smithy.SchemaExtensions
-	eQueryStagePlanNode_Children                                                smithy.SchemaExtensions
-	eQueryStagePlanNode_RemoteSources                                           smithy.SchemaExtensions
-	e_QueryStagePlanNodes                                                       smithy.SchemaExtensions
-	e_QueryStagePlanNodes_member                                                smithy.SchemaExtensions
-	e_QueryStages                                                               smithy.SchemaExtensions
-	e_QueryStages_member                                                        smithy.SchemaExtensions
-	e_QueryString                                                               smithy.SchemaExtensions
-	e_RangeHeaderString                                                         smithy.SchemaExtensions
-	eRangeNotSatisfiableException                                               smithy.SchemaExtensions
-	eRangeNotSatisfiableException_Message                                       smithy.SchemaExtensions
-	eResourceNotFoundException                                                  smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                          smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceName                                     smithy.SchemaExtensions
-	eResultConfiguration                                                        smithy.SchemaExtensions
-	eResultConfiguration_OutputLocation                                         smithy.SchemaExtensions
-	eResultConfiguration_EncryptionConfiguration                                smithy.SchemaExtensions
-	eResultConfiguration_ExpectedBucketOwner                                    smithy.SchemaExtensions
-	eResultConfiguration_AclConfiguration                                       smithy.SchemaExtensions
-	eResultConfigurationUpdates                                                 smithy.SchemaExtensions
-	eResultConfigurationUpdates_OutputLocation                                  smithy.SchemaExtensions
-	eResultConfigurationUpdates_RemoveOutputLocation                            smithy.SchemaExtensions
-	eResultConfigurationUpdates_EncryptionConfiguration                         smithy.SchemaExtensions
-	eResultConfigurationUpdates_RemoveEncryptionConfiguration                   smithy.SchemaExtensions
-	eResultConfigurationUpdates_ExpectedBucketOwner                             smithy.SchemaExtensions
-	eResultConfigurationUpdates_RemoveExpectedBucketOwner                       smithy.SchemaExtensions
-	eResultConfigurationUpdates_AclConfiguration                                smithy.SchemaExtensions
-	eResultConfigurationUpdates_RemoveAclConfiguration                          smithy.SchemaExtensions
-	e_ResultOutputLocation                                                      smithy.SchemaExtensions
-	eResultReuseByAgeConfiguration                                              smithy.SchemaExtensions
-	eResultReuseByAgeConfiguration_Enabled                                      smithy.SchemaExtensions
-	eResultReuseByAgeConfiguration_MaxAgeInMinutes                              smithy.SchemaExtensions
-	eResultReuseConfiguration                                                   smithy.SchemaExtensions
-	eResultReuseConfiguration_ResultReuseByAgeConfiguration                     smithy.SchemaExtensions
-	eResultReuseInformation                                                     smithy.SchemaExtensions
-	eResultReuseInformation_ReusedPreviousResult                                smithy.SchemaExtensions
-	e_ResultsBlob                                                               smithy.SchemaExtensions
-	eResultSet                                                                  smithy.SchemaExtensions
-	eResultSet_Rows                                                             smithy.SchemaExtensions
-	eResultSet_ResultSetMetadata                                                smithy.SchemaExtensions
-	eResultSetMetadata                                                          smithy.SchemaExtensions
-	eResultSetMetadata_ColumnInfo                                               smithy.SchemaExtensions
-	e_RoleArn                                                                   smithy.SchemaExtensions
-	eRow                                                                        smithy.SchemaExtensions
-	eRow_Data                                                                   smithy.SchemaExtensions
-	e_RowList                                                                   smithy.SchemaExtensions
-	e_RowList_member                                                            smithy.SchemaExtensions
-	eS3AclOption                                                                smithy.SchemaExtensions
-	eS3AclOption_BUCKET_OWNER_FULL_CONTROL                                      smithy.SchemaExtensions
-	eS3LoggingConfiguration                                                     smithy.SchemaExtensions
-	eS3LoggingConfiguration_Enabled                                             smithy.SchemaExtensions
-	eS3LoggingConfiguration_KmsKey                                              smithy.SchemaExtensions
-	eS3LoggingConfiguration_LogLocation                                         smithy.SchemaExtensions
-	e_S3OutputLocation                                                          smithy.SchemaExtensions
-	e_S3Uri                                                                     smithy.SchemaExtensions
-	eSessionAlreadyExistsException                                              smithy.SchemaExtensions
-	eSessionAlreadyExistsException_Message                                      smithy.SchemaExtensions
-	eSessionConfiguration                                                       smithy.SchemaExtensions
-	eSessionConfiguration_ExecutionRole                                         smithy.SchemaExtensions
-	eSessionConfiguration_WorkingDirectory                                      smithy.SchemaExtensions
-	eSessionConfiguration_IdleTimeoutSeconds                                    smithy.SchemaExtensions
-	eSessionConfiguration_SessionIdleTimeoutInMinutes                           smithy.SchemaExtensions
-	eSessionConfiguration_EncryptionConfiguration                               smithy.SchemaExtensions
-	e_SessionId                                                                 smithy.SchemaExtensions
-	e_SessionIdleTimeoutInMinutes                                               smithy.SchemaExtensions
-	e_SessionManagerToken                                                       smithy.SchemaExtensions
-	e_SessionsList                                                              smithy.SchemaExtensions
-	e_SessionsList_member                                                       smithy.SchemaExtensions
-	eSessionState                                                               smithy.SchemaExtensions
-	eSessionState_CREATING                                                      smithy.SchemaExtensions
-	eSessionState_CREATED                                                       smithy.SchemaExtensions
-	eSessionState_IDLE                                                          smithy.SchemaExtensions
-	eSessionState_BUSY                                                          smithy.SchemaExtensions
-	eSessionState_TERMINATING                                                   smithy.SchemaExtensions
-	eSessionState_TERMINATED                                                    smithy.SchemaExtensions
-	eSessionState_DEGRADED                                                      smithy.SchemaExtensions
-	eSessionState_FAILED                                                        smithy.SchemaExtensions
-	eSessionStatistics                                                          smithy.SchemaExtensions
-	eSessionStatistics_DpuExecutionInMillis                                     smithy.SchemaExtensions
-	eSessionStatus                                                              smithy.SchemaExtensions
-	eSessionStatus_StartDateTime                                                smithy.SchemaExtensions
-	eSessionStatus_LastModifiedDateTime                                         smithy.SchemaExtensions
-	eSessionStatus_EndDateTime                                                  smithy.SchemaExtensions
-	eSessionStatus_IdleSinceDateTime                                            smithy.SchemaExtensions
-	eSessionStatus_State                                                        smithy.SchemaExtensions
-	eSessionStatus_StateChangeReason                                            smithy.SchemaExtensions
-	eSessionSummary                                                             smithy.SchemaExtensions
-	eSessionSummary_SessionId                                                   smithy.SchemaExtensions
-	eSessionSummary_Description                                                 smithy.SchemaExtensions
-	eSessionSummary_EngineVersion                                               smithy.SchemaExtensions
-	eSessionSummary_NotebookVersion                                             smithy.SchemaExtensions
-	eSessionSummary_Status                                                      smithy.SchemaExtensions
-	e_StatementName                                                             smithy.SchemaExtensions
-	eStatementType                                                              smithy.SchemaExtensions
-	eStatementType_DDL                                                          smithy.SchemaExtensions
-	eStatementType_DML                                                          smithy.SchemaExtensions
-	eStatementType_UTILITY                                                      smithy.SchemaExtensions
-	e_String                                                                    smithy.SchemaExtensions
-	e_StringList                                                                smithy.SchemaExtensions
-	e_StringList_member                                                         smithy.SchemaExtensions
-	e_SupportedDPUSizeList                                                      smithy.SchemaExtensions
-	e_SupportedDPUSizeList_member                                               smithy.SchemaExtensions
-	eSystemTableName                                                            smithy.SchemaExtensions
-	eSystemTableName_ALL                                                        smithy.SchemaExtensions
-	eSystemTableStatus                                                          smithy.SchemaExtensions
-	eSystemTableStatus_TableName                                                smithy.SchemaExtensions
-	eSystemTableStatus_Enabled                                                  smithy.SchemaExtensions
-	e_SystemTableStatusList                                                     smithy.SchemaExtensions
-	e_SystemTableStatusList_member                                              smithy.SchemaExtensions
-	eSystemTableType                                                            smithy.SchemaExtensions
-	eSystemTableType_QUERY_EXECUTIONS                                           smithy.SchemaExtensions
-	eTableAttributes                                                            smithy.SchemaExtensions
-	eTableAttributes_NAME                                                       smithy.SchemaExtensions
-	eTableAttributes_TABLE_TYPE                                                 smithy.SchemaExtensions
-	e_TableAttributesList                                                       smithy.SchemaExtensions
-	e_TableAttributesList_member                                                smithy.SchemaExtensions
-	eTableMetadata                                                              smithy.SchemaExtensions
-	eTableMetadata_Name                                                         smithy.SchemaExtensions
-	eTableMetadata_CreateTime                                                   smithy.SchemaExtensions
-	eTableMetadata_LastAccessTime                                               smithy.SchemaExtensions
-	eTableMetadata_TableType                                                    smithy.SchemaExtensions
-	eTableMetadata_Columns                                                      smithy.SchemaExtensions
-	eTableMetadata_PartitionKeys                                                smithy.SchemaExtensions
-	eTableMetadata_Parameters                                                   smithy.SchemaExtensions
-	e_TableMetadataList                                                         smithy.SchemaExtensions
-	e_TableMetadataList_member                                                  smithy.SchemaExtensions
-	e_TableTypeString                                                           smithy.SchemaExtensions
-	eTag                                                                        smithy.SchemaExtensions
-	eTag_Key                                                                    smithy.SchemaExtensions
-	eTag_Value                                                                  smithy.SchemaExtensions
-	e_TagKey                                                                    smithy.SchemaExtensions
-	e_TagKeyList                                                                smithy.SchemaExtensions
-	e_TagKeyList_member                                                         smithy.SchemaExtensions
-	e_TagList                                                                   smithy.SchemaExtensions
-	e_TagList_member                                                            smithy.SchemaExtensions
-	e_TagValue                                                                  smithy.SchemaExtensions
-	e_TargetDpusInteger                                                         smithy.SchemaExtensions
-	e_TargetQueryAttemptsList                                                   smithy.SchemaExtensions
-	e_TargetQueryAttemptsList_member                                            smithy.SchemaExtensions
-	eThrottleReason                                                             smithy.SchemaExtensions
-	eThrottleReason_CONCURRENT_QUERY_LIMIT_EXCEEDED                             smithy.SchemaExtensions
-	e_Timestamp                                                                 smithy.SchemaExtensions
-	e_Token                                                                     smithy.SchemaExtensions
-	eTooManyRequestsException                                                   smithy.SchemaExtensions
-	eTooManyRequestsException_Message                                           smithy.SchemaExtensions
-	eTooManyRequestsException_Reason                                            smithy.SchemaExtensions
-	e_TypeString                                                                smithy.SchemaExtensions
-	eUnprocessedNamedQueryId                                                    smithy.SchemaExtensions
-	eUnprocessedNamedQueryId_NamedQueryId                                       smithy.SchemaExtensions
-	eUnprocessedNamedQueryId_ErrorCode                                          smithy.SchemaExtensions
-	eUnprocessedNamedQueryId_ErrorMessage                                       smithy.SchemaExtensions
-	e_UnprocessedNamedQueryIdList                                               smithy.SchemaExtensions
-	e_UnprocessedNamedQueryIdList_member                                        smithy.SchemaExtensions
-	eUnprocessedPreparedStatementName                                           smithy.SchemaExtensions
-	eUnprocessedPreparedStatementName_StatementName                             smithy.SchemaExtensions
-	eUnprocessedPreparedStatementName_ErrorCode                                 smithy.SchemaExtensions
-	eUnprocessedPreparedStatementName_ErrorMessage                              smithy.SchemaExtensions
-	e_UnprocessedPreparedStatementNameList                                      smithy.SchemaExtensions
-	e_UnprocessedPreparedStatementNameList_member                               smithy.SchemaExtensions
-	eUnprocessedQueryExecutionId                                                smithy.SchemaExtensions
-	eUnprocessedQueryExecutionId_QueryExecutionId                               smithy.SchemaExtensions
-	eUnprocessedQueryExecutionId_ErrorCode                                      smithy.SchemaExtensions
-	eUnprocessedQueryExecutionId_ErrorMessage                                   smithy.SchemaExtensions
-	e_UnprocessedQueryExecutionIdList                                           smithy.SchemaExtensions
-	e_UnprocessedQueryExecutionIdList_member                                    smithy.SchemaExtensions
-	eWorkGroup                                                                  smithy.SchemaExtensions
-	eWorkGroup_Name                                                             smithy.SchemaExtensions
-	eWorkGroup_State                                                            smithy.SchemaExtensions
-	eWorkGroup_Configuration                                                    smithy.SchemaExtensions
-	eWorkGroup_Description                                                      smithy.SchemaExtensions
-	eWorkGroup_CreationTime                                                     smithy.SchemaExtensions
-	eWorkGroup_IdentityCenterApplicationArn                                     smithy.SchemaExtensions
-	eWorkGroupConfiguration                                                     smithy.SchemaExtensions
-	eWorkGroupConfiguration_ResultConfiguration                                 smithy.SchemaExtensions
-	eWorkGroupConfiguration_ManagedQueryResultsConfiguration                    smithy.SchemaExtensions
-	eWorkGroupConfiguration_EnforceWorkGroupConfiguration                       smithy.SchemaExtensions
-	eWorkGroupConfiguration_PublishCloudWatchMetricsEnabled                     smithy.SchemaExtensions
-	eWorkGroupConfiguration_BytesScannedCutoffPerQuery                          smithy.SchemaExtensions
-	eWorkGroupConfiguration_RequesterPaysEnabled                                smithy.SchemaExtensions
-	eWorkGroupConfiguration_EngineVersion                                       smithy.SchemaExtensions
-	eWorkGroupConfiguration_AdditionalConfiguration                             smithy.SchemaExtensions
-	eWorkGroupConfiguration_ExecutionRole                                       smithy.SchemaExtensions
-	eWorkGroupConfiguration_MonitoringConfiguration                             smithy.SchemaExtensions
-	eWorkGroupConfiguration_EngineConfiguration                                 smithy.SchemaExtensions
-	eWorkGroupConfiguration_CustomerContentEncryptionConfiguration              smithy.SchemaExtensions
-	eWorkGroupConfiguration_EnableMinimumEncryptionConfiguration                smithy.SchemaExtensions
-	eWorkGroupConfiguration_IdentityCenterConfiguration                         smithy.SchemaExtensions
-	eWorkGroupConfiguration_QueryResultsS3AccessGrantsConfiguration             smithy.SchemaExtensions
-	eWorkGroupConfiguration_SystemTableStatuses                                 smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates                                              smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_EnforceWorkGroupConfiguration                smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_ResultConfigurationUpdates                   smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_ManagedQueryResultsConfigurationUpdates      smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_PublishCloudWatchMetricsEnabled              smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_BytesScannedCutoffPerQuery                   smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_RemoveBytesScannedCutoffPerQuery             smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_RequesterPaysEnabled                         smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_EngineVersion                                smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_RemoveCustomerContentEncryptionConfiguration smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_AdditionalConfiguration                      smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_ExecutionRole                                smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_CustomerContentEncryptionConfiguration       smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_EnableMinimumEncryptionConfiguration         smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_QueryResultsS3AccessGrantsConfiguration      smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_MonitoringConfiguration                      smithy.SchemaExtensions
-	eWorkGroupConfigurationUpdates_EngineConfiguration                          smithy.SchemaExtensions
-	e_WorkGroupDescriptionString                                                smithy.SchemaExtensions
-	e_WorkGroupName                                                             smithy.SchemaExtensions
-	e_WorkGroupNamesList                                                        smithy.SchemaExtensions
-	e_WorkGroupNamesList_member                                                 smithy.SchemaExtensions
-	e_WorkGroupsList                                                            smithy.SchemaExtensions
-	e_WorkGroupsList_member                                                     smithy.SchemaExtensions
-	eWorkGroupState                                                             smithy.SchemaExtensions
-	eWorkGroupState_ENABLED                                                     smithy.SchemaExtensions
-	eWorkGroupState_DISABLED                                                    smithy.SchemaExtensions
-	eWorkGroupSummary                                                           smithy.SchemaExtensions
-	eWorkGroupSummary_Name                                                      smithy.SchemaExtensions
-	eWorkGroupSummary_State                                                     smithy.SchemaExtensions
-	eWorkGroupSummary_Description                                               smithy.SchemaExtensions
-	eWorkGroupSummary_CreationTime                                              smithy.SchemaExtensions
-	eWorkGroupSummary_EngineVersion                                             smithy.SchemaExtensions
-	eWorkGroupSummary_IdentityCenterApplicationArn                              smithy.SchemaExtensions
-	eBatchGetNamedQueryInput                                                    smithy.SchemaExtensions
-	eBatchGetNamedQueryInput_NamedQueryIds                                      smithy.SchemaExtensions
-	eBatchGetNamedQueryOutput                                                   smithy.SchemaExtensions
-	eBatchGetNamedQueryOutput_NamedQueries                                      smithy.SchemaExtensions
-	eBatchGetNamedQueryOutput_UnprocessedNamedQueryIds                          smithy.SchemaExtensions
-	eBatchGetPreparedStatementInput                                             smithy.SchemaExtensions
-	eBatchGetPreparedStatementInput_PreparedStatementNames                      smithy.SchemaExtensions
-	eBatchGetPreparedStatementInput_WorkGroup                                   smithy.SchemaExtensions
-	eBatchGetPreparedStatementOutput                                            smithy.SchemaExtensions
-	eBatchGetPreparedStatementOutput_PreparedStatements                         smithy.SchemaExtensions
-	eBatchGetPreparedStatementOutput_UnprocessedPreparedStatementNames          smithy.SchemaExtensions
-	eBatchGetQueryExecutionInput                                                smithy.SchemaExtensions
-	eBatchGetQueryExecutionInput_QueryExecutionIds                              smithy.SchemaExtensions
-	eBatchGetQueryExecutionOutput                                               smithy.SchemaExtensions
-	eBatchGetQueryExecutionOutput_QueryExecutions                               smithy.SchemaExtensions
-	eBatchGetQueryExecutionOutput_UnprocessedQueryExecutionIds                  smithy.SchemaExtensions
-	eCancelCapacityReservationInput                                             smithy.SchemaExtensions
-	eCancelCapacityReservationInput_Name                                        smithy.SchemaExtensions
-	eCancelCapacityReservationOutput                                            smithy.SchemaExtensions
-	eCreateCapacityReservationInput                                             smithy.SchemaExtensions
-	eCreateCapacityReservationInput_TargetDpus                                  smithy.SchemaExtensions
-	eCreateCapacityReservationInput_Name                                        smithy.SchemaExtensions
-	eCreateCapacityReservationInput_Tags                                        smithy.SchemaExtensions
-	eCreateCapacityReservationOutput                                            smithy.SchemaExtensions
-	eCreateDataCatalogInput                                                     smithy.SchemaExtensions
-	eCreateDataCatalogInput_Name                                                smithy.SchemaExtensions
-	eCreateDataCatalogInput_Type                                                smithy.SchemaExtensions
-	eCreateDataCatalogInput_Description                                         smithy.SchemaExtensions
-	eCreateDataCatalogInput_Parameters                                          smithy.SchemaExtensions
-	eCreateDataCatalogInput_Tags                                                smithy.SchemaExtensions
-	eCreateDataCatalogOutput                                                    smithy.SchemaExtensions
-	eCreateDataCatalogOutput_DataCatalog                                        smithy.SchemaExtensions
-	eCreateNamedQueryInput                                                      smithy.SchemaExtensions
-	eCreateNamedQueryInput_Name                                                 smithy.SchemaExtensions
-	eCreateNamedQueryInput_Description                                          smithy.SchemaExtensions
-	eCreateNamedQueryInput_Database                                             smithy.SchemaExtensions
-	eCreateNamedQueryInput_QueryString                                          smithy.SchemaExtensions
-	eCreateNamedQueryInput_ClientRequestToken                                   smithy.SchemaExtensions
-	eCreateNamedQueryInput_WorkGroup                                            smithy.SchemaExtensions
-	eCreateNamedQueryOutput                                                     smithy.SchemaExtensions
-	eCreateNamedQueryOutput_NamedQueryId                                        smithy.SchemaExtensions
-	eCreateNotebookInput                                                        smithy.SchemaExtensions
-	eCreateNotebookInput_WorkGroup                                              smithy.SchemaExtensions
-	eCreateNotebookInput_Name                                                   smithy.SchemaExtensions
-	eCreateNotebookInput_ClientRequestToken                                     smithy.SchemaExtensions
-	eCreateNotebookOutput                                                       smithy.SchemaExtensions
-	eCreateNotebookOutput_NotebookId                                            smithy.SchemaExtensions
-	eCreatePreparedStatementInput                                               smithy.SchemaExtensions
-	eCreatePreparedStatementInput_StatementName                                 smithy.SchemaExtensions
-	eCreatePreparedStatementInput_WorkGroup                                     smithy.SchemaExtensions
-	eCreatePreparedStatementInput_QueryStatement                                smithy.SchemaExtensions
-	eCreatePreparedStatementInput_Description                                   smithy.SchemaExtensions
-	eCreatePreparedStatementOutput                                              smithy.SchemaExtensions
-	eCreatePresignedNotebookUrlRequest                                          smithy.SchemaExtensions
-	eCreatePresignedNotebookUrlRequest_SessionId                                smithy.SchemaExtensions
-	eCreatePresignedNotebookUrlResponse                                         smithy.SchemaExtensions
-	eCreatePresignedNotebookUrlResponse_NotebookUrl                             smithy.SchemaExtensions
-	eCreatePresignedNotebookUrlResponse_AuthToken                               smithy.SchemaExtensions
-	eCreatePresignedNotebookUrlResponse_AuthTokenExpirationTime                 smithy.SchemaExtensions
-	eCreateSystemTableConfigurationInput                                        smithy.SchemaExtensions
-	eCreateSystemTableConfigurationInput_ClientRequestToken                     smithy.SchemaExtensions
-	eCreateSystemTableConfigurationInput_TableName                              smithy.SchemaExtensions
-	eCreateSystemTableConfigurationInput_KmsKeyArn                              smithy.SchemaExtensions
-	eCreateSystemTableConfigurationInput_Tags                                   smithy.SchemaExtensions
-	eCreateSystemTableConfigurationOutput                                       smithy.SchemaExtensions
-	eCreateSystemTableConfigurationOutput_TableName                             smithy.SchemaExtensions
-	eCreateSystemTableConfigurationOutput_KmsKeyArn                             smithy.SchemaExtensions
-	eCreateSystemTableConfigurationOutput_CreatedAt                             smithy.SchemaExtensions
-	eCreateSystemTableConfigurationOutput_LastModifiedAt                        smithy.SchemaExtensions
-	eCreateWorkGroupInput                                                       smithy.SchemaExtensions
-	eCreateWorkGroupInput_Name                                                  smithy.SchemaExtensions
-	eCreateWorkGroupInput_Configuration                                         smithy.SchemaExtensions
-	eCreateWorkGroupInput_Description                                           smithy.SchemaExtensions
-	eCreateWorkGroupInput_Tags                                                  smithy.SchemaExtensions
-	eCreateWorkGroupOutput                                                      smithy.SchemaExtensions
-	eDeleteCapacityReservationInput                                             smithy.SchemaExtensions
-	eDeleteCapacityReservationInput_Name                                        smithy.SchemaExtensions
-	eDeleteCapacityReservationOutput                                            smithy.SchemaExtensions
-	eDeleteDataCatalogInput                                                     smithy.SchemaExtensions
-	eDeleteDataCatalogInput_Name                                                smithy.SchemaExtensions
-	eDeleteDataCatalogInput_DeleteCatalogOnly                                   smithy.SchemaExtensions
-	eDeleteDataCatalogOutput                                                    smithy.SchemaExtensions
-	eDeleteDataCatalogOutput_DataCatalog                                        smithy.SchemaExtensions
-	eDeleteNamedQueryInput                                                      smithy.SchemaExtensions
-	eDeleteNamedQueryInput_NamedQueryId                                         smithy.SchemaExtensions
-	eDeleteNamedQueryOutput                                                     smithy.SchemaExtensions
-	eDeleteNotebookInput                                                        smithy.SchemaExtensions
-	eDeleteNotebookInput_NotebookId                                             smithy.SchemaExtensions
-	eDeleteNotebookOutput                                                       smithy.SchemaExtensions
-	eDeletePreparedStatementInput                                               smithy.SchemaExtensions
-	eDeletePreparedStatementInput_StatementName                                 smithy.SchemaExtensions
-	eDeletePreparedStatementInput_WorkGroup                                     smithy.SchemaExtensions
-	eDeletePreparedStatementOutput                                              smithy.SchemaExtensions
-	eDeleteSystemTableConfigurationInput                                        smithy.SchemaExtensions
-	eDeleteSystemTableConfigurationInput_TableName                              smithy.SchemaExtensions
-	eDeleteSystemTableConfigurationOutput                                       smithy.SchemaExtensions
-	eDeleteWorkGroupInput                                                       smithy.SchemaExtensions
-	eDeleteWorkGroupInput_WorkGroup                                             smithy.SchemaExtensions
-	eDeleteWorkGroupInput_RecursiveDeleteOption                                 smithy.SchemaExtensions
-	eDeleteWorkGroupOutput                                                      smithy.SchemaExtensions
-	eExportNotebookInput                                                        smithy.SchemaExtensions
-	eExportNotebookInput_NotebookId                                             smithy.SchemaExtensions
-	eExportNotebookOutput                                                       smithy.SchemaExtensions
-	eExportNotebookOutput_NotebookMetadata                                      smithy.SchemaExtensions
-	eExportNotebookOutput_Payload                                               smithy.SchemaExtensions
-	eGetCalculationExecutionCodeRequest                                         smithy.SchemaExtensions
-	eGetCalculationExecutionCodeRequest_CalculationExecutionId                  smithy.SchemaExtensions
-	eGetCalculationExecutionCodeResponse                                        smithy.SchemaExtensions
-	eGetCalculationExecutionCodeResponse_CodeBlock                              smithy.SchemaExtensions
-	eGetCalculationExecutionRequest                                             smithy.SchemaExtensions
-	eGetCalculationExecutionRequest_CalculationExecutionId                      smithy.SchemaExtensions
-	eGetCalculationExecutionResponse                                            smithy.SchemaExtensions
-	eGetCalculationExecutionResponse_CalculationExecutionId                     smithy.SchemaExtensions
-	eGetCalculationExecutionResponse_SessionId                                  smithy.SchemaExtensions
-	eGetCalculationExecutionResponse_Description                                smithy.SchemaExtensions
-	eGetCalculationExecutionResponse_WorkingDirectory                           smithy.SchemaExtensions
-	eGetCalculationExecutionResponse_Status                                     smithy.SchemaExtensions
-	eGetCalculationExecutionResponse_Statistics                                 smithy.SchemaExtensions
-	eGetCalculationExecutionResponse_Result                                     smithy.SchemaExtensions
-	eGetCalculationExecutionStatusRequest                                       smithy.SchemaExtensions
-	eGetCalculationExecutionStatusRequest_CalculationExecutionId                smithy.SchemaExtensions
-	eGetCalculationExecutionStatusResponse                                      smithy.SchemaExtensions
-	eGetCalculationExecutionStatusResponse_Status                               smithy.SchemaExtensions
-	eGetCalculationExecutionStatusResponse_Statistics                           smithy.SchemaExtensions
-	eGetCapacityAssignmentConfigurationInput                                    smithy.SchemaExtensions
-	eGetCapacityAssignmentConfigurationInput_CapacityReservationName            smithy.SchemaExtensions
-	eGetCapacityAssignmentConfigurationOutput                                   smithy.SchemaExtensions
-	eGetCapacityAssignmentConfigurationOutput_CapacityAssignmentConfiguration   smithy.SchemaExtensions
-	eGetCapacityReservationInput                                                smithy.SchemaExtensions
-	eGetCapacityReservationInput_Name                                           smithy.SchemaExtensions
-	eGetCapacityReservationOutput                                               smithy.SchemaExtensions
-	eGetCapacityReservationOutput_CapacityReservation                           smithy.SchemaExtensions
-	eGetDatabaseInput                                                           smithy.SchemaExtensions
-	eGetDatabaseInput_CatalogName                                               smithy.SchemaExtensions
-	eGetDatabaseInput_DatabaseName                                              smithy.SchemaExtensions
-	eGetDatabaseInput_WorkGroup                                                 smithy.SchemaExtensions
-	eGetDatabaseOutput                                                          smithy.SchemaExtensions
-	eGetDatabaseOutput_Database                                                 smithy.SchemaExtensions
-	eGetDataCatalogInput                                                        smithy.SchemaExtensions
-	eGetDataCatalogInput_Name                                                   smithy.SchemaExtensions
-	eGetDataCatalogInput_WorkGroup                                              smithy.SchemaExtensions
-	eGetDataCatalogOutput                                                       smithy.SchemaExtensions
-	eGetDataCatalogOutput_DataCatalog                                           smithy.SchemaExtensions
-	eGetNamedQueryInput                                                         smithy.SchemaExtensions
-	eGetNamedQueryInput_NamedQueryId                                            smithy.SchemaExtensions
-	eGetNamedQueryOutput                                                        smithy.SchemaExtensions
-	eGetNamedQueryOutput_NamedQuery                                             smithy.SchemaExtensions
-	eGetNotebookMetadataInput                                                   smithy.SchemaExtensions
-	eGetNotebookMetadataInput_NotebookId                                        smithy.SchemaExtensions
-	eGetNotebookMetadataOutput                                                  smithy.SchemaExtensions
-	eGetNotebookMetadataOutput_NotebookMetadata                                 smithy.SchemaExtensions
-	eGetPreparedStatementInput                                                  smithy.SchemaExtensions
-	eGetPreparedStatementInput_StatementName                                    smithy.SchemaExtensions
-	eGetPreparedStatementInput_WorkGroup                                        smithy.SchemaExtensions
-	eGetPreparedStatementOutput                                                 smithy.SchemaExtensions
-	eGetPreparedStatementOutput_PreparedStatement                               smithy.SchemaExtensions
-	eGetQueryExecutionInput                                                     smithy.SchemaExtensions
-	eGetQueryExecutionInput_QueryExecutionId                                    smithy.SchemaExtensions
-	eGetQueryExecutionOutput                                                    smithy.SchemaExtensions
-	eGetQueryExecutionOutput_QueryExecution                                     smithy.SchemaExtensions
-	eGetQueryResultsInput                                                       smithy.SchemaExtensions
-	eGetQueryResultsInput_QueryExecutionId                                      smithy.SchemaExtensions
-	eGetQueryResultsInput_NextToken                                             smithy.SchemaExtensions
-	eGetQueryResultsInput_MaxResults                                            smithy.SchemaExtensions
-	eGetQueryResultsInput_QueryResultType                                       smithy.SchemaExtensions
-	eGetQueryResultsOutput                                                      smithy.SchemaExtensions
-	eGetQueryResultsOutput_UpdateCount                                          smithy.SchemaExtensions
-	eGetQueryResultsOutput_ResultSet                                            smithy.SchemaExtensions
-	eGetQueryResultsOutput_NextToken                                            smithy.SchemaExtensions
-	eGetQueryResultStreamInput                                                  smithy.SchemaExtensions
-	eGetQueryResultStreamInput_QueryExecutionId                                 smithy.SchemaExtensions
-	eGetQueryResultStreamInput_Range                                            smithy.SchemaExtensions
-	eGetQueryResultStreamOutput                                                 smithy.SchemaExtensions
-	eGetQueryResultStreamOutput_Body                                            smithy.SchemaExtensions
-	eGetQueryResultStreamOutput_ContentType                                     smithy.SchemaExtensions
-	eGetQueryResultStreamOutput_ContentRange                                    smithy.SchemaExtensions
-	eGetQueryResultStreamOutput_AcceptRanges                                    smithy.SchemaExtensions
-	eGetQueryRuntimeStatisticsInput                                             smithy.SchemaExtensions
-	eGetQueryRuntimeStatisticsInput_QueryExecutionId                            smithy.SchemaExtensions
-	eGetQueryRuntimeStatisticsOutput                                            smithy.SchemaExtensions
-	eGetQueryRuntimeStatisticsOutput_QueryRuntimeStatistics                     smithy.SchemaExtensions
-	eGetResourceDashboardRequest                                                smithy.SchemaExtensions
-	eGetResourceDashboardRequest_ResourceARN                                    smithy.SchemaExtensions
-	eGetResourceDashboardResponse                                               smithy.SchemaExtensions
-	eGetResourceDashboardResponse_Url                                           smithy.SchemaExtensions
-	eGetSessionEndpointRequest                                                  smithy.SchemaExtensions
-	eGetSessionEndpointRequest_SessionId                                        smithy.SchemaExtensions
-	eGetSessionEndpointResponse                                                 smithy.SchemaExtensions
-	eGetSessionEndpointResponse_EndpointUrl                                     smithy.SchemaExtensions
-	eGetSessionEndpointResponse_AuthToken                                       smithy.SchemaExtensions
-	eGetSessionEndpointResponse_AuthTokenExpirationTime                         smithy.SchemaExtensions
-	eGetSessionRequest                                                          smithy.SchemaExtensions
-	eGetSessionRequest_SessionId                                                smithy.SchemaExtensions
-	eGetSessionResponse                                                         smithy.SchemaExtensions
-	eGetSessionResponse_SessionId                                               smithy.SchemaExtensions
-	eGetSessionResponse_Description                                             smithy.SchemaExtensions
-	eGetSessionResponse_WorkGroup                                               smithy.SchemaExtensions
-	eGetSessionResponse_EngineVersion                                           smithy.SchemaExtensions
-	eGetSessionResponse_EngineConfiguration                                     smithy.SchemaExtensions
-	eGetSessionResponse_NotebookVersion                                         smithy.SchemaExtensions
-	eGetSessionResponse_MonitoringConfiguration                                 smithy.SchemaExtensions
-	eGetSessionResponse_SessionConfiguration                                    smithy.SchemaExtensions
-	eGetSessionResponse_Status                                                  smithy.SchemaExtensions
-	eGetSessionResponse_Statistics                                              smithy.SchemaExtensions
-	eGetSessionStatusRequest                                                    smithy.SchemaExtensions
-	eGetSessionStatusRequest_SessionId                                          smithy.SchemaExtensions
-	eGetSessionStatusResponse                                                   smithy.SchemaExtensions
-	eGetSessionStatusResponse_SessionId                                         smithy.SchemaExtensions
-	eGetSessionStatusResponse_Status                                            smithy.SchemaExtensions
-	eGetSystemTableConfigurationInput                                           smithy.SchemaExtensions
-	eGetSystemTableConfigurationInput_TableName                                 smithy.SchemaExtensions
-	eGetSystemTableConfigurationOutput                                          smithy.SchemaExtensions
-	eGetSystemTableConfigurationOutput_TableName                                smithy.SchemaExtensions
-	eGetSystemTableConfigurationOutput_KmsKeyArn                                smithy.SchemaExtensions
-	eGetSystemTableConfigurationOutput_CreatedAt                                smithy.SchemaExtensions
-	eGetSystemTableConfigurationOutput_LastModifiedAt                           smithy.SchemaExtensions
-	eGetTableMetadataInput                                                      smithy.SchemaExtensions
-	eGetTableMetadataInput_CatalogName                                          smithy.SchemaExtensions
-	eGetTableMetadataInput_DatabaseName                                         smithy.SchemaExtensions
-	eGetTableMetadataInput_TableName                                            smithy.SchemaExtensions
-	eGetTableMetadataInput_WorkGroup                                            smithy.SchemaExtensions
-	eGetTableMetadataOutput                                                     smithy.SchemaExtensions
-	eGetTableMetadataOutput_TableMetadata                                       smithy.SchemaExtensions
-	eGetWorkGroupInput                                                          smithy.SchemaExtensions
-	eGetWorkGroupInput_WorkGroup                                                smithy.SchemaExtensions
-	eGetWorkGroupOutput                                                         smithy.SchemaExtensions
-	eGetWorkGroupOutput_WorkGroup                                               smithy.SchemaExtensions
-	eImportNotebookInput                                                        smithy.SchemaExtensions
-	eImportNotebookInput_WorkGroup                                              smithy.SchemaExtensions
-	eImportNotebookInput_Name                                                   smithy.SchemaExtensions
-	eImportNotebookInput_Payload                                                smithy.SchemaExtensions
-	eImportNotebookInput_Type                                                   smithy.SchemaExtensions
-	eImportNotebookInput_NotebookS3LocationUri                                  smithy.SchemaExtensions
-	eImportNotebookInput_ClientRequestToken                                     smithy.SchemaExtensions
-	eImportNotebookOutput                                                       smithy.SchemaExtensions
-	eImportNotebookOutput_NotebookId                                            smithy.SchemaExtensions
-	eListApplicationDPUSizesInput                                               smithy.SchemaExtensions
-	eListApplicationDPUSizesInput_MaxResults                                    smithy.SchemaExtensions
-	eListApplicationDPUSizesInput_NextToken                                     smithy.SchemaExtensions
-	eListApplicationDPUSizesOutput                                              smithy.SchemaExtensions
-	eListApplicationDPUSizesOutput_ApplicationDPUSizes                          smithy.SchemaExtensions
-	eListApplicationDPUSizesOutput_NextToken                                    smithy.SchemaExtensions
-	eListCalculationExecutionsRequest                                           smithy.SchemaExtensions
-	eListCalculationExecutionsRequest_SessionId                                 smithy.SchemaExtensions
-	eListCalculationExecutionsRequest_StateFilter                               smithy.SchemaExtensions
-	eListCalculationExecutionsRequest_MaxResults                                smithy.SchemaExtensions
-	eListCalculationExecutionsRequest_NextToken                                 smithy.SchemaExtensions
-	eListCalculationExecutionsResponse                                          smithy.SchemaExtensions
-	eListCalculationExecutionsResponse_NextToken                                smithy.SchemaExtensions
-	eListCalculationExecutionsResponse_Calculations                             smithy.SchemaExtensions
-	eListCapacityReservationsInput                                              smithy.SchemaExtensions
-	eListCapacityReservationsInput_NextToken                                    smithy.SchemaExtensions
-	eListCapacityReservationsInput_MaxResults                                   smithy.SchemaExtensions
-	eListCapacityReservationsOutput                                             smithy.SchemaExtensions
-	eListCapacityReservationsOutput_NextToken                                   smithy.SchemaExtensions
-	eListCapacityReservationsOutput_CapacityReservations                        smithy.SchemaExtensions
-	eListDatabasesInput                                                         smithy.SchemaExtensions
-	eListDatabasesInput_CatalogName                                             smithy.SchemaExtensions
-	eListDatabasesInput_NextToken                                               smithy.SchemaExtensions
-	eListDatabasesInput_MaxResults                                              smithy.SchemaExtensions
-	eListDatabasesInput_WorkGroup                                               smithy.SchemaExtensions
-	eListDatabasesInput_AttributesToGet                                         smithy.SchemaExtensions
-	eListDatabasesOutput                                                        smithy.SchemaExtensions
-	eListDatabasesOutput_DatabaseList                                           smithy.SchemaExtensions
-	eListDatabasesOutput_NextToken                                              smithy.SchemaExtensions
-	eListDataCatalogsInput                                                      smithy.SchemaExtensions
-	eListDataCatalogsInput_NextToken                                            smithy.SchemaExtensions
-	eListDataCatalogsInput_MaxResults                                           smithy.SchemaExtensions
-	eListDataCatalogsInput_WorkGroup                                            smithy.SchemaExtensions
-	eListDataCatalogsOutput                                                     smithy.SchemaExtensions
-	eListDataCatalogsOutput_DataCatalogsSummary                                 smithy.SchemaExtensions
-	eListDataCatalogsOutput_NextToken                                           smithy.SchemaExtensions
-	eListEngineVersionsInput                                                    smithy.SchemaExtensions
-	eListEngineVersionsInput_NextToken                                          smithy.SchemaExtensions
-	eListEngineVersionsInput_MaxResults                                         smithy.SchemaExtensions
-	eListEngineVersionsOutput                                                   smithy.SchemaExtensions
-	eListEngineVersionsOutput_EngineVersions                                    smithy.SchemaExtensions
-	eListEngineVersionsOutput_NextToken                                         smithy.SchemaExtensions
-	eListExecutorsRequest                                                       smithy.SchemaExtensions
-	eListExecutorsRequest_SessionId                                             smithy.SchemaExtensions
-	eListExecutorsRequest_ExecutorStateFilter                                   smithy.SchemaExtensions
-	eListExecutorsRequest_MaxResults                                            smithy.SchemaExtensions
-	eListExecutorsRequest_NextToken                                             smithy.SchemaExtensions
-	eListExecutorsResponse                                                      smithy.SchemaExtensions
-	eListExecutorsResponse_SessionId                                            smithy.SchemaExtensions
-	eListExecutorsResponse_NextToken                                            smithy.SchemaExtensions
-	eListExecutorsResponse_ExecutorsSummary                                     smithy.SchemaExtensions
-	eListNamedQueriesInput                                                      smithy.SchemaExtensions
-	eListNamedQueriesInput_NextToken                                            smithy.SchemaExtensions
-	eListNamedQueriesInput_MaxResults                                           smithy.SchemaExtensions
-	eListNamedQueriesInput_WorkGroup                                            smithy.SchemaExtensions
-	eListNamedQueriesOutput                                                     smithy.SchemaExtensions
-	eListNamedQueriesOutput_NamedQueryIds                                       smithy.SchemaExtensions
-	eListNamedQueriesOutput_NextToken                                           smithy.SchemaExtensions
-	eListNotebookMetadataInput                                                  smithy.SchemaExtensions
-	eListNotebookMetadataInput_Filters                                          smithy.SchemaExtensions
-	eListNotebookMetadataInput_NextToken                                        smithy.SchemaExtensions
-	eListNotebookMetadataInput_MaxResults                                       smithy.SchemaExtensions
-	eListNotebookMetadataInput_WorkGroup                                        smithy.SchemaExtensions
-	eListNotebookMetadataOutput                                                 smithy.SchemaExtensions
-	eListNotebookMetadataOutput_NextToken                                       smithy.SchemaExtensions
-	eListNotebookMetadataOutput_NotebookMetadataList                            smithy.SchemaExtensions
-	eListNotebookSessionsRequest                                                smithy.SchemaExtensions
-	eListNotebookSessionsRequest_NotebookId                                     smithy.SchemaExtensions
-	eListNotebookSessionsRequest_MaxResults                                     smithy.SchemaExtensions
-	eListNotebookSessionsRequest_NextToken                                      smithy.SchemaExtensions
-	eListNotebookSessionsResponse                                               smithy.SchemaExtensions
-	eListNotebookSessionsResponse_NotebookSessionsList                          smithy.SchemaExtensions
-	eListNotebookSessionsResponse_NextToken                                     smithy.SchemaExtensions
-	eListPreparedStatementsInput                                                smithy.SchemaExtensions
-	eListPreparedStatementsInput_WorkGroup                                      smithy.SchemaExtensions
-	eListPreparedStatementsInput_NextToken                                      smithy.SchemaExtensions
-	eListPreparedStatementsInput_MaxResults                                     smithy.SchemaExtensions
-	eListPreparedStatementsOutput                                               smithy.SchemaExtensions
-	eListPreparedStatementsOutput_PreparedStatements                            smithy.SchemaExtensions
-	eListPreparedStatementsOutput_NextToken                                     smithy.SchemaExtensions
-	eListQueryExecutionsInput                                                   smithy.SchemaExtensions
-	eListQueryExecutionsInput_NextToken                                         smithy.SchemaExtensions
-	eListQueryExecutionsInput_MaxResults                                        smithy.SchemaExtensions
-	eListQueryExecutionsInput_WorkGroup                                         smithy.SchemaExtensions
-	eListQueryExecutionsOutput                                                  smithy.SchemaExtensions
-	eListQueryExecutionsOutput_QueryExecutionIds                                smithy.SchemaExtensions
-	eListQueryExecutionsOutput_NextToken                                        smithy.SchemaExtensions
-	eListSessionsRequest                                                        smithy.SchemaExtensions
-	eListSessionsRequest_WorkGroup                                              smithy.SchemaExtensions
-	eListSessionsRequest_StateFilter                                            smithy.SchemaExtensions
-	eListSessionsRequest_MaxResults                                             smithy.SchemaExtensions
-	eListSessionsRequest_NextToken                                              smithy.SchemaExtensions
-	eListSessionsResponse                                                       smithy.SchemaExtensions
-	eListSessionsResponse_NextToken                                             smithy.SchemaExtensions
-	eListSessionsResponse_Sessions                                              smithy.SchemaExtensions
-	eListSystemTableStatusesInput                                               smithy.SchemaExtensions
-	eListSystemTableStatusesInput_NextToken                                     smithy.SchemaExtensions
-	eListSystemTableStatusesInput_MaxResults                                    smithy.SchemaExtensions
-	eListSystemTableStatusesOutput                                              smithy.SchemaExtensions
-	eListSystemTableStatusesOutput_Items                                        smithy.SchemaExtensions
-	eListSystemTableStatusesOutput_NextToken                                    smithy.SchemaExtensions
-	eListTableMetadataInput                                                     smithy.SchemaExtensions
-	eListTableMetadataInput_CatalogName                                         smithy.SchemaExtensions
-	eListTableMetadataInput_DatabaseName                                        smithy.SchemaExtensions
-	eListTableMetadataInput_Expression                                          smithy.SchemaExtensions
-	eListTableMetadataInput_NextToken                                           smithy.SchemaExtensions
-	eListTableMetadataInput_MaxResults                                          smithy.SchemaExtensions
-	eListTableMetadataInput_WorkGroup                                           smithy.SchemaExtensions
-	eListTableMetadataInput_AttributesToGet                                     smithy.SchemaExtensions
-	eListTableMetadataOutput                                                    smithy.SchemaExtensions
-	eListTableMetadataOutput_TableMetadataList                                  smithy.SchemaExtensions
-	eListTableMetadataOutput_NextToken                                          smithy.SchemaExtensions
-	eListTagsForResourceInput                                                   smithy.SchemaExtensions
-	eListTagsForResourceInput_ResourceARN                                       smithy.SchemaExtensions
-	eListTagsForResourceInput_NextToken                                         smithy.SchemaExtensions
-	eListTagsForResourceInput_MaxResults                                        smithy.SchemaExtensions
-	eListTagsForResourceOutput                                                  smithy.SchemaExtensions
-	eListTagsForResourceOutput_Tags                                             smithy.SchemaExtensions
-	eListTagsForResourceOutput_NextToken                                        smithy.SchemaExtensions
-	eListWorkGroupsInput                                                        smithy.SchemaExtensions
-	eListWorkGroupsInput_NextToken                                              smithy.SchemaExtensions
-	eListWorkGroupsInput_MaxResults                                             smithy.SchemaExtensions
-	eListWorkGroupsOutput                                                       smithy.SchemaExtensions
-	eListWorkGroupsOutput_WorkGroups                                            smithy.SchemaExtensions
-	eListWorkGroupsOutput_NextToken                                             smithy.SchemaExtensions
-	ePutCapacityAssignmentConfigurationInput                                    smithy.SchemaExtensions
-	ePutCapacityAssignmentConfigurationInput_CapacityReservationName            smithy.SchemaExtensions
-	ePutCapacityAssignmentConfigurationInput_CapacityAssignments                smithy.SchemaExtensions
-	ePutCapacityAssignmentConfigurationOutput                                   smithy.SchemaExtensions
-	eStartCalculationExecutionRequest                                           smithy.SchemaExtensions
-	eStartCalculationExecutionRequest_SessionId                                 smithy.SchemaExtensions
-	eStartCalculationExecutionRequest_Description                               smithy.SchemaExtensions
-	eStartCalculationExecutionRequest_CalculationConfiguration                  smithy.SchemaExtensions
-	eStartCalculationExecutionRequest_CodeBlock                                 smithy.SchemaExtensions
-	eStartCalculationExecutionRequest_ClientRequestToken                        smithy.SchemaExtensions
-	eStartCalculationExecutionResponse                                          smithy.SchemaExtensions
-	eStartCalculationExecutionResponse_CalculationExecutionId                   smithy.SchemaExtensions
-	eStartCalculationExecutionResponse_State                                    smithy.SchemaExtensions
-	eStartQueryExecutionInput                                                   smithy.SchemaExtensions
-	eStartQueryExecutionInput_QueryString                                       smithy.SchemaExtensions
-	eStartQueryExecutionInput_ClientRequestToken                                smithy.SchemaExtensions
-	eStartQueryExecutionInput_QueryExecutionContext                             smithy.SchemaExtensions
-	eStartQueryExecutionInput_ResultConfiguration                               smithy.SchemaExtensions
-	eStartQueryExecutionInput_WorkGroup                                         smithy.SchemaExtensions
-	eStartQueryExecutionInput_ExecutionParameters                               smithy.SchemaExtensions
-	eStartQueryExecutionInput_ResultReuseConfiguration                          smithy.SchemaExtensions
-	eStartQueryExecutionInput_EngineConfiguration                               smithy.SchemaExtensions
-	eStartQueryExecutionInput_EngineVersion                                     smithy.SchemaExtensions
-	eStartQueryExecutionOutput                                                  smithy.SchemaExtensions
-	eStartQueryExecutionOutput_QueryExecutionId                                 smithy.SchemaExtensions
-	eStartSessionRequest                                                        smithy.SchemaExtensions
-	eStartSessionRequest_Description                                            smithy.SchemaExtensions
-	eStartSessionRequest_WorkGroup                                              smithy.SchemaExtensions
-	eStartSessionRequest_EngineConfiguration                                    smithy.SchemaExtensions
-	eStartSessionRequest_ExecutionRole                                          smithy.SchemaExtensions
-	eStartSessionRequest_MonitoringConfiguration                                smithy.SchemaExtensions
-	eStartSessionRequest_NotebookVersion                                        smithy.SchemaExtensions
-	eStartSessionRequest_SessionIdleTimeoutInMinutes                            smithy.SchemaExtensions
-	eStartSessionRequest_ClientRequestToken                                     smithy.SchemaExtensions
-	eStartSessionRequest_Tags                                                   smithy.SchemaExtensions
-	eStartSessionRequest_CopyWorkGroupTags                                      smithy.SchemaExtensions
-	eStartSessionResponse                                                       smithy.SchemaExtensions
-	eStartSessionResponse_SessionId                                             smithy.SchemaExtensions
-	eStartSessionResponse_State                                                 smithy.SchemaExtensions
-	eStopCalculationExecutionRequest                                            smithy.SchemaExtensions
-	eStopCalculationExecutionRequest_CalculationExecutionId                     smithy.SchemaExtensions
-	eStopCalculationExecutionResponse                                           smithy.SchemaExtensions
-	eStopCalculationExecutionResponse_State                                     smithy.SchemaExtensions
-	eStopQueryExecutionInput                                                    smithy.SchemaExtensions
-	eStopQueryExecutionInput_QueryExecutionId                                   smithy.SchemaExtensions
-	eStopQueryExecutionOutput                                                   smithy.SchemaExtensions
-	eTagResourceInput                                                           smithy.SchemaExtensions
-	eTagResourceInput_ResourceARN                                               smithy.SchemaExtensions
-	eTagResourceInput_Tags                                                      smithy.SchemaExtensions
-	eTagResourceOutput                                                          smithy.SchemaExtensions
-	eTerminateSessionRequest                                                    smithy.SchemaExtensions
-	eTerminateSessionRequest_SessionId                                          smithy.SchemaExtensions
-	eTerminateSessionResponse                                                   smithy.SchemaExtensions
-	eTerminateSessionResponse_State                                             smithy.SchemaExtensions
-	eUntagResourceInput                                                         smithy.SchemaExtensions
-	eUntagResourceInput_ResourceARN                                             smithy.SchemaExtensions
-	eUntagResourceInput_TagKeys                                                 smithy.SchemaExtensions
-	eUntagResourceOutput                                                        smithy.SchemaExtensions
-	eUpdateCapacityReservationInput                                             smithy.SchemaExtensions
-	eUpdateCapacityReservationInput_TargetDpus                                  smithy.SchemaExtensions
-	eUpdateCapacityReservationInput_Name                                        smithy.SchemaExtensions
-	eUpdateCapacityReservationOutput                                            smithy.SchemaExtensions
-	eUpdateDataCatalogInput                                                     smithy.SchemaExtensions
-	eUpdateDataCatalogInput_Name                                                smithy.SchemaExtensions
-	eUpdateDataCatalogInput_Type                                                smithy.SchemaExtensions
-	eUpdateDataCatalogInput_Description                                         smithy.SchemaExtensions
-	eUpdateDataCatalogInput_Parameters                                          smithy.SchemaExtensions
-	eUpdateDataCatalogOutput                                                    smithy.SchemaExtensions
-	eUpdateNamedQueryInput                                                      smithy.SchemaExtensions
-	eUpdateNamedQueryInput_NamedQueryId                                         smithy.SchemaExtensions
-	eUpdateNamedQueryInput_Name                                                 smithy.SchemaExtensions
-	eUpdateNamedQueryInput_Description                                          smithy.SchemaExtensions
-	eUpdateNamedQueryInput_QueryString                                          smithy.SchemaExtensions
-	eUpdateNamedQueryOutput                                                     smithy.SchemaExtensions
-	eUpdateNotebookInput                                                        smithy.SchemaExtensions
-	eUpdateNotebookInput_NotebookId                                             smithy.SchemaExtensions
-	eUpdateNotebookInput_Payload                                                smithy.SchemaExtensions
-	eUpdateNotebookInput_Type                                                   smithy.SchemaExtensions
-	eUpdateNotebookInput_SessionId                                              smithy.SchemaExtensions
-	eUpdateNotebookInput_ClientRequestToken                                     smithy.SchemaExtensions
-	eUpdateNotebookMetadataInput                                                smithy.SchemaExtensions
-	eUpdateNotebookMetadataInput_NotebookId                                     smithy.SchemaExtensions
-	eUpdateNotebookMetadataInput_ClientRequestToken                             smithy.SchemaExtensions
-	eUpdateNotebookMetadataInput_Name                                           smithy.SchemaExtensions
-	eUpdateNotebookMetadataOutput                                               smithy.SchemaExtensions
-	eUpdateNotebookOutput                                                       smithy.SchemaExtensions
-	eUpdatePreparedStatementInput                                               smithy.SchemaExtensions
-	eUpdatePreparedStatementInput_StatementName                                 smithy.SchemaExtensions
-	eUpdatePreparedStatementInput_WorkGroup                                     smithy.SchemaExtensions
-	eUpdatePreparedStatementInput_QueryStatement                                smithy.SchemaExtensions
-	eUpdatePreparedStatementInput_Description                                   smithy.SchemaExtensions
-	eUpdatePreparedStatementOutput                                              smithy.SchemaExtensions
-	eUpdateSystemTableConfigurationInput                                        smithy.SchemaExtensions
-	eUpdateSystemTableConfigurationInput_TableName                              smithy.SchemaExtensions
-	eUpdateSystemTableConfigurationInput_KmsKeyArn                              smithy.SchemaExtensions
-	eUpdateSystemTableConfigurationOutput                                       smithy.SchemaExtensions
-	eUpdateSystemTableConfigurationOutput_TableName                             smithy.SchemaExtensions
-	eUpdateSystemTableConfigurationOutput_KmsKeyArn                             smithy.SchemaExtensions
-	eUpdateSystemTableConfigurationOutput_CreatedAt                             smithy.SchemaExtensions
-	eUpdateSystemTableConfigurationOutput_LastModifiedAt                        smithy.SchemaExtensions
-	eUpdateWorkGroupInput                                                       smithy.SchemaExtensions
-	eUpdateWorkGroupInput_WorkGroup                                             smithy.SchemaExtensions
-	eUpdateWorkGroupInput_Description                                           smithy.SchemaExtensions
-	eUpdateWorkGroupInput_ConfigurationUpdates                                  smithy.SchemaExtensions
-	eUpdateWorkGroupInput_State                                                 smithy.SchemaExtensions
-	eUpdateWorkGroupOutput                                                      smithy.SchemaExtensions
+const ns = "com.amazonaws.athena"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iBatchGetNamedQuery                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "BatchGetNamedQuery"}
-	iBatchGetPreparedStatement                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "BatchGetPreparedStatement"}
-	iBatchGetQueryExecution                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "BatchGetQueryExecution"}
-	iCancelCapacityReservation                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CancelCapacityReservation"}
-	iCreateCapacityReservation                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateCapacityReservation"}
-	iCreateDataCatalog                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateDataCatalog"}
-	iCreateNamedQuery                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateNamedQuery"}
-	iCreateNotebook                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateNotebook"}
-	iCreatePreparedStatement                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreatePreparedStatement"}
-	iCreatePresignedNotebookUrl                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreatePresignedNotebookUrl"}
-	iCreateSystemTableConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateSystemTableConfiguration"}
-	iCreateWorkGroup                            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateWorkGroup"}
-	iDeleteCapacityReservation                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteCapacityReservation"}
-	iDeleteDataCatalog                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteDataCatalog"}
-	iDeleteNamedQuery                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteNamedQuery"}
-	iDeleteNotebook                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteNotebook"}
-	iDeletePreparedStatement                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeletePreparedStatement"}
-	iDeleteSystemTableConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteSystemTableConfiguration"}
-	iDeleteWorkGroup                            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteWorkGroup"}
-	iExportNotebook                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ExportNotebook"}
-	iGetCalculationExecution                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetCalculationExecution"}
-	iGetCalculationExecutionCode                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetCalculationExecutionCode"}
-	iGetCalculationExecutionStatus              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetCalculationExecutionStatus"}
-	iGetCapacityAssignmentConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetCapacityAssignmentConfiguration"}
-	iGetCapacityReservation                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetCapacityReservation"}
-	iGetDatabase                                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetDatabase"}
-	iGetDataCatalog                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetDataCatalog"}
-	iGetNamedQuery                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetNamedQuery"}
-	iGetNotebookMetadata                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetNotebookMetadata"}
-	iGetPreparedStatement                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetPreparedStatement"}
-	iGetQueryExecution                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetQueryExecution"}
-	iGetQueryResults                            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetQueryResults"}
-	iGetQueryResultStream                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetQueryResultStream"}
-	iGetQueryRuntimeStatistics                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetQueryRuntimeStatistics"}
-	iGetResourceDashboard                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetResourceDashboard"}
-	iGetSession                                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetSession"}
-	iGetSessionEndpoint                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetSessionEndpoint"}
-	iGetSessionStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetSessionStatus"}
-	iGetSystemTableConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetSystemTableConfiguration"}
-	iGetTableMetadata                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetTableMetadata"}
-	iGetWorkGroup                               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetWorkGroup"}
-	iImportNotebook                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ImportNotebook"}
-	iListApplicationDPUSizes                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListApplicationDPUSizes"}
-	iListCalculationExecutions                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListCalculationExecutions"}
-	iListCapacityReservations                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListCapacityReservations"}
-	iListDatabases                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListDatabases"}
-	iListDataCatalogs                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListDataCatalogs"}
-	iListEngineVersions                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListEngineVersions"}
-	iListExecutors                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListExecutors"}
-	iListNamedQueries                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListNamedQueries"}
-	iListNotebookMetadata                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListNotebookMetadata"}
-	iListNotebookSessions                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListNotebookSessions"}
-	iListPreparedStatements                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListPreparedStatements"}
-	iListQueryExecutions                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListQueryExecutions"}
-	iListSessions                               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListSessions"}
-	iListSystemTableStatuses                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListSystemTableStatuses"}
-	iListTableMetadata                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListTableMetadata"}
-	iListTagsForResource                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListTagsForResource"}
-	iListWorkGroups                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListWorkGroups"}
-	iPutCapacityAssignmentConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "PutCapacityAssignmentConfiguration"}
-	iStartCalculationExecution                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StartCalculationExecution"}
-	iStartQueryExecution                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StartQueryExecution"}
-	iStartSession                               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StartSession"}
-	iStopCalculationExecution                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StopCalculationExecution"}
-	iStopQueryExecution                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StopQueryExecution"}
-	iTagResource                                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TagResource"}
-	iTerminateSession                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TerminateSession"}
-	iUntagResource                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UntagResource"}
-	iUpdateCapacityReservation                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateCapacityReservation"}
-	iUpdateDataCatalog                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateDataCatalog"}
-	iUpdateNamedQuery                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateNamedQuery"}
-	iUpdateNotebook                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateNotebook"}
-	iUpdateNotebookMetadata                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateNotebookMetadata"}
-	iUpdatePreparedStatement                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdatePreparedStatement"}
-	iUpdateSystemTableConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateSystemTableConfiguration"}
-	iUpdateWorkGroup                            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateWorkGroup"}
-	i_AmazonAthena                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "AmazonAthena"}
-	i_AcceptRangesString                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "AcceptRangesString"}
-	iAclConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "AclConfiguration"}
-	i_Age                                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "Age"}
-	i_AllocatedDpusInteger                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "AllocatedDpusInteger"}
-	i_AmazonResourceName                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "AmazonResourceName"}
-	iApplicationDPUSizes                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ApplicationDPUSizes"}
-	i_ApplicationDPUSizesList                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ApplicationDPUSizesList"}
-	iAthenaError                                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "AthenaError"}
-	iAuthenticationType                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "AuthenticationType"}
-	i_AuthToken                                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "AuthToken"}
-	i_AwsAccountId                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "AwsAccountId"}
-	i_Boolean                                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "Boolean"}
-	i_BoxedBoolean                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "BoxedBoolean"}
-	i_BytesScannedCutoffValue                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "BytesScannedCutoffValue"}
-	iCalculationConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CalculationConfiguration"}
-	i_CalculationExecutionId                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CalculationExecutionId"}
-	iCalculationExecutionState                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CalculationExecutionState"}
-	iCalculationResult                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CalculationResult"}
-	i_CalculationResultType                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CalculationResultType"}
-	i_CalculationsList                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CalculationsList"}
-	iCalculationStatistics                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CalculationStatistics"}
-	iCalculationStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CalculationStatus"}
-	iCalculationSummary                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CalculationSummary"}
-	iCapacityAllocation                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CapacityAllocation"}
-	iCapacityAllocationStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CapacityAllocationStatus"}
-	iCapacityAssignment                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CapacityAssignment"}
-	iCapacityAssignmentConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CapacityAssignmentConfiguration"}
-	i_CapacityAssignmentsList                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CapacityAssignmentsList"}
-	iCapacityReservation                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CapacityReservation"}
-	i_CapacityReservationName                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CapacityReservationName"}
-	i_CapacityReservationsList                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CapacityReservationsList"}
-	iCapacityReservationStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CapacityReservationStatus"}
-	i_CatalogNameString                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CatalogNameString"}
-	iClassification                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "Classification"}
-	i_ClassificationList                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ClassificationList"}
-	i_ClientRequestToken                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ClientRequestToken"}
-	iCloudWatchLoggingConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CloudWatchLoggingConfiguration"}
-	i_CodeBlock                                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CodeBlock"}
-	iColumn                                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "Column"}
-	iColumnInfo                                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ColumnInfo"}
-	i_ColumnInfoList                            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ColumnInfoList"}
-	i_ColumnList                                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ColumnList"}
-	iColumnNullable                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ColumnNullable"}
-	i_CommentString                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CommentString"}
-	iCompatibilityConfidence                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CompatibilityConfidence"}
-	iCompatibilityContext                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CompatibilityContext"}
-	i_CompatibilityId                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CompatibilityId"}
-	iCompatibilityResult                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CompatibilityResult"}
-	iCompatibilityStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CompatibilityStatus"}
-	i_CompatibilitySummaryString                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CompatibilitySummaryString"}
-	iConnectionType                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ConnectionType"}
-	i_ContentRangeString                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ContentRangeString"}
-	i_ContentTypeString                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ContentTypeString"}
-	i_CoordinatorDpuSize                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CoordinatorDpuSize"}
-	iCustomerContentEncryptionConfiguration     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CustomerContentEncryptionConfiguration"}
-	iDatabase                                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "Database"}
-	iDatabaseAttributes                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DatabaseAttributes"}
-	i_DatabaseAttributesList                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DatabaseAttributesList"}
-	i_DatabaseList                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DatabaseList"}
-	i_DatabaseString                            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DatabaseString"}
-	iDataCatalog                                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DataCatalog"}
-	iDataCatalogStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DataCatalogStatus"}
-	iDataCatalogSummary                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DataCatalogSummary"}
-	i_DataCatalogSummaryList                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DataCatalogSummaryList"}
-	iDataCatalogType                            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DataCatalogType"}
-	i_Date                                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "Date"}
-	iDatum                                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "Datum"}
-	i_datumList                                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "datumList"}
-	i_datumString                               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "datumString"}
-	i_DefaultExecutorDpuSize                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DefaultExecutorDpuSize"}
-	i_DescriptionString                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DescriptionString"}
-	i_DpuCount                                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DpuCount"}
-	iEncryptionConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "EncryptionConfiguration"}
-	iEncryptionOption                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "EncryptionOption"}
-	iEngineConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "EngineConfiguration"}
-	iEngineVersion                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "EngineVersion"}
-	i_EngineVersionsList                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "EngineVersionsList"}
-	i_ErrorCategory                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ErrorCategory"}
-	i_ErrorCode                                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ErrorCode"}
-	i_ErrorMessage                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ErrorMessage"}
-	i_ErrorType                                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ErrorType"}
-	i_ExecutionParameter                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ExecutionParameter"}
-	i_ExecutionParameters                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ExecutionParameters"}
-	i_ExecutorId                                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ExecutorId"}
-	iExecutorsSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ExecutorsSummary"}
-	i_ExecutorsSummaryList                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ExecutorsSummaryList"}
-	iExecutorState                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ExecutorState"}
-	iExecutorType                               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ExecutorType"}
-	i_ExpressionString                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ExpressionString"}
-	iFilterDefinition                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "FilterDefinition"}
-	i_IdempotencyToken                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "IdempotencyToken"}
-	i_IdentityCenterApplicationArn              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "IdentityCenterApplicationArn"}
-	iIdentityCenterConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "IdentityCenterConfiguration"}
-	i_IdentityCenterInstanceArn                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "IdentityCenterInstanceArn"}
-	i_Integer                                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "Integer"}
-	iInternalServerException                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "InternalServerException"}
-	iInvalidRequestException                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "InvalidRequestException"}
-	i_KeyString                                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "KeyString"}
-	i_KmsKey                                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "KmsKey"}
-	i_KmsKeyArn                                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "KmsKeyArn"}
-	i_LogGroupName                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "LogGroupName"}
-	i_LogStreamNamePrefix                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "LogStreamNamePrefix"}
-	i_LogTypeKey                                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "LogTypeKey"}
-	i_LogTypesMap                               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "LogTypesMap"}
-	i_LogTypeValue                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "LogTypeValue"}
-	i_LogTypeValuesList                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "LogTypeValuesList"}
-	i_Long                                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "Long"}
-	iManagedLoggingConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ManagedLoggingConfiguration"}
-	iManagedQueryResultsConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ManagedQueryResultsConfiguration"}
-	iManagedQueryResultsConfigurationUpdates    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ManagedQueryResultsConfigurationUpdates"}
-	iManagedQueryResultsEncryptionConfiguration = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ManagedQueryResultsEncryptionConfiguration"}
-	i_MaxApplicationDPUSizesCount               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxApplicationDPUSizesCount"}
-	i_MaxCalculationsCount                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxCalculationsCount"}
-	i_MaxCapacityReservationsCount              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxCapacityReservationsCount"}
-	i_MaxConcurrentDpus                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxConcurrentDpus"}
-	i_MaxDatabasesCount                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxDatabasesCount"}
-	i_MaxDataCatalogsCount                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxDataCatalogsCount"}
-	i_MaxEngineVersionsCount                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxEngineVersionsCount"}
-	i_MaxListExecutorsCount                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxListExecutorsCount"}
-	i_MaxNamedQueriesCount                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxNamedQueriesCount"}
-	i_MaxNotebooksCount                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxNotebooksCount"}
-	i_MaxPreparedStatementsCount                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxPreparedStatementsCount"}
-	i_MaxQueryExecutionsCount                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxQueryExecutionsCount"}
-	i_MaxQueryResults                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxQueryResults"}
-	i_MaxSessionsCount                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxSessionsCount"}
-	i_MaxSystemTableStatusesCount               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxSystemTableStatusesCount"}
-	i_MaxTableMetadataCount                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxTableMetadataCount"}
-	i_MaxTagsCount                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxTagsCount"}
-	i_MaxWorkGroupsCount                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MaxWorkGroupsCount"}
-	iMetadataException                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MetadataException"}
-	iMonitoringConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "MonitoringConfiguration"}
-	iNamedQuery                                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "NamedQuery"}
-	iNamedQueryCompatibilityResult              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "NamedQueryCompatibilityResult"}
-	i_NamedQueryDescriptionString               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "NamedQueryDescriptionString"}
-	i_NamedQueryId                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "NamedQueryId"}
-	i_NamedQueryIdList                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "NamedQueryIdList"}
-	i_NamedQueryList                            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "NamedQueryList"}
-	i_NameString                                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "NameString"}
-	i_NotebookId                                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "NotebookId"}
-	iNotebookMetadata                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "NotebookMetadata"}
-	i_NotebookMetadataArray                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "NotebookMetadataArray"}
-	i_NotebookName                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "NotebookName"}
-	i_NotebookSessionsList                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "NotebookSessionsList"}
-	iNotebookSessionSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "NotebookSessionSummary"}
-	iNotebookType                               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "NotebookType"}
-	i_ParametersMap                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ParametersMap"}
-	i_ParametersMapValue                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ParametersMapValue"}
-	i_Payload                                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "Payload"}
-	iPreparedStatement                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "PreparedStatement"}
-	i_PreparedStatementDetailsList              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "PreparedStatementDetailsList"}
-	i_PreparedStatementNameList                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "PreparedStatementNameList"}
-	i_PreparedStatementsList                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "PreparedStatementsList"}
-	iPreparedStatementSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "PreparedStatementSummary"}
-	iQueryExecution                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryExecution"}
-	iQueryExecutionContext                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryExecutionContext"}
-	i_QueryExecutionId                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryExecutionId"}
-	i_QueryExecutionIdList                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryExecutionIdList"}
-	i_QueryExecutionList                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryExecutionList"}
-	iQueryExecutionState                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryExecutionState"}
-	iQueryExecutionStatistics                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryExecutionStatistics"}
-	iQueryExecutionStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryExecutionStatus"}
-	iQueryResultsS3AccessGrantsConfiguration    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryResultsS3AccessGrantsConfiguration"}
-	iQueryResultType                            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryResultType"}
-	iQueryRuntimeStatistics                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryRuntimeStatistics"}
-	iQueryRuntimeStatisticsRows                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryRuntimeStatisticsRows"}
-	iQueryRuntimeStatisticsTimeline             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryRuntimeStatisticsTimeline"}
-	iQueryStage                                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryStage"}
-	iQueryStagePlanNode                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryStagePlanNode"}
-	i_QueryStagePlanNodes                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryStagePlanNodes"}
-	i_QueryStages                               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryStages"}
-	i_QueryString                               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "QueryString"}
-	i_RangeHeaderString                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "RangeHeaderString"}
-	iRangeNotSatisfiableException               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "RangeNotSatisfiableException"}
-	iResourceNotFoundException                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ResourceNotFoundException"}
-	iResultConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ResultConfiguration"}
-	iResultConfigurationUpdates                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ResultConfigurationUpdates"}
-	i_ResultOutputLocation                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ResultOutputLocation"}
-	iResultReuseByAgeConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ResultReuseByAgeConfiguration"}
-	iResultReuseConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ResultReuseConfiguration"}
-	iResultReuseInformation                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ResultReuseInformation"}
-	i_ResultsBlob                               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ResultsBlob"}
-	iResultSet                                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ResultSet"}
-	iResultSetMetadata                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ResultSetMetadata"}
-	i_RoleArn                                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "RoleArn"}
-	iRow                                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "Row"}
-	i_RowList                                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "RowList"}
-	iS3AclOption                                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "S3AclOption"}
-	iS3LoggingConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "S3LoggingConfiguration"}
-	i_S3OutputLocation                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "S3OutputLocation"}
-	i_S3Uri                                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "S3Uri"}
-	iSessionAlreadyExistsException              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "SessionAlreadyExistsException"}
-	iSessionConfiguration                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "SessionConfiguration"}
-	i_SessionId                                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "SessionId"}
-	i_SessionIdleTimeoutInMinutes               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "SessionIdleTimeoutInMinutes"}
-	i_SessionManagerToken                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "SessionManagerToken"}
-	i_SessionsList                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "SessionsList"}
-	iSessionState                               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "SessionState"}
-	iSessionStatistics                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "SessionStatistics"}
-	iSessionStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "SessionStatus"}
-	iSessionSummary                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "SessionSummary"}
-	i_StatementName                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StatementName"}
-	iStatementType                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StatementType"}
-	i_String                                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "String"}
-	i_StringList                                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StringList"}
-	i_SupportedDPUSizeList                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "SupportedDPUSizeList"}
-	iSystemTableName                            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "SystemTableName"}
-	iSystemTableStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "SystemTableStatus"}
-	i_SystemTableStatusList                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "SystemTableStatusList"}
-	iSystemTableType                            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "SystemTableType"}
-	iTableAttributes                            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TableAttributes"}
-	i_TableAttributesList                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TableAttributesList"}
-	iTableMetadata                              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TableMetadata"}
-	i_TableMetadataList                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TableMetadataList"}
-	i_TableTypeString                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TableTypeString"}
-	iTag                                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "Tag"}
-	i_TagKey                                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TagKey"}
-	i_TagKeyList                                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TagKeyList"}
-	i_TagList                                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TagList"}
-	i_TagValue                                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TagValue"}
-	i_TargetDpusInteger                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TargetDpusInteger"}
-	i_TargetQueryAttemptsList                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TargetQueryAttemptsList"}
-	iThrottleReason                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ThrottleReason"}
-	i_Timestamp                                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "Timestamp"}
-	i_Token                                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "Token"}
-	iTooManyRequestsException                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TooManyRequestsException"}
-	i_TypeString                                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TypeString"}
-	iUnprocessedNamedQueryId                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UnprocessedNamedQueryId"}
-	i_UnprocessedNamedQueryIdList               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UnprocessedNamedQueryIdList"}
-	iUnprocessedPreparedStatementName           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UnprocessedPreparedStatementName"}
-	i_UnprocessedPreparedStatementNameList      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UnprocessedPreparedStatementNameList"}
-	iUnprocessedQueryExecutionId                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UnprocessedQueryExecutionId"}
-	i_UnprocessedQueryExecutionIdList           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UnprocessedQueryExecutionIdList"}
-	iWorkGroup                                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "WorkGroup"}
-	iWorkGroupConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "WorkGroupConfiguration"}
-	iWorkGroupConfigurationUpdates              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "WorkGroupConfigurationUpdates"}
-	i_WorkGroupDescriptionString                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "WorkGroupDescriptionString"}
-	i_WorkGroupName                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "WorkGroupName"}
-	i_WorkGroupNamesList                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "WorkGroupNamesList"}
-	i_WorkGroupsList                            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "WorkGroupsList"}
-	iWorkGroupState                             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "WorkGroupState"}
-	iWorkGroupSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "WorkGroupSummary"}
-	iBatchGetNamedQueryInput                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "BatchGetNamedQueryInput"}
-	iBatchGetNamedQueryOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "BatchGetNamedQueryOutput"}
-	iBatchGetPreparedStatementInput             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "BatchGetPreparedStatementInput"}
-	iBatchGetPreparedStatementOutput            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "BatchGetPreparedStatementOutput"}
-	iBatchGetQueryExecutionInput                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "BatchGetQueryExecutionInput"}
-	iBatchGetQueryExecutionOutput               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "BatchGetQueryExecutionOutput"}
-	iCancelCapacityReservationInput             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CancelCapacityReservationInput"}
-	iCancelCapacityReservationOutput            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CancelCapacityReservationOutput"}
-	iCreateCapacityReservationInput             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateCapacityReservationInput"}
-	iCreateCapacityReservationOutput            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateCapacityReservationOutput"}
-	iCreateDataCatalogInput                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateDataCatalogInput"}
-	iCreateDataCatalogOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateDataCatalogOutput"}
-	iCreateNamedQueryInput                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateNamedQueryInput"}
-	iCreateNamedQueryOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateNamedQueryOutput"}
-	iCreateNotebookInput                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateNotebookInput"}
-	iCreateNotebookOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateNotebookOutput"}
-	iCreatePreparedStatementInput               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreatePreparedStatementInput"}
-	iCreatePreparedStatementOutput              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreatePreparedStatementOutput"}
-	iCreatePresignedNotebookUrlRequest          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreatePresignedNotebookUrlRequest"}
-	iCreatePresignedNotebookUrlResponse         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreatePresignedNotebookUrlResponse"}
-	iCreateSystemTableConfigurationInput        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateSystemTableConfigurationInput"}
-	iCreateSystemTableConfigurationOutput       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateSystemTableConfigurationOutput"}
-	iCreateWorkGroupInput                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateWorkGroupInput"}
-	iCreateWorkGroupOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "CreateWorkGroupOutput"}
-	iDeleteCapacityReservationInput             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteCapacityReservationInput"}
-	iDeleteCapacityReservationOutput            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteCapacityReservationOutput"}
-	iDeleteDataCatalogInput                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteDataCatalogInput"}
-	iDeleteDataCatalogOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteDataCatalogOutput"}
-	iDeleteNamedQueryInput                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteNamedQueryInput"}
-	iDeleteNamedQueryOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteNamedQueryOutput"}
-	iDeleteNotebookInput                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteNotebookInput"}
-	iDeleteNotebookOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteNotebookOutput"}
-	iDeletePreparedStatementInput               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeletePreparedStatementInput"}
-	iDeletePreparedStatementOutput              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeletePreparedStatementOutput"}
-	iDeleteSystemTableConfigurationInput        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteSystemTableConfigurationInput"}
-	iDeleteSystemTableConfigurationOutput       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteSystemTableConfigurationOutput"}
-	iDeleteWorkGroupInput                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteWorkGroupInput"}
-	iDeleteWorkGroupOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "DeleteWorkGroupOutput"}
-	iExportNotebookInput                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ExportNotebookInput"}
-	iExportNotebookOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ExportNotebookOutput"}
-	iGetCalculationExecutionCodeRequest         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetCalculationExecutionCodeRequest"}
-	iGetCalculationExecutionCodeResponse        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetCalculationExecutionCodeResponse"}
-	iGetCalculationExecutionRequest             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetCalculationExecutionRequest"}
-	iGetCalculationExecutionResponse            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetCalculationExecutionResponse"}
-	iGetCalculationExecutionStatusRequest       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetCalculationExecutionStatusRequest"}
-	iGetCalculationExecutionStatusResponse      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetCalculationExecutionStatusResponse"}
-	iGetCapacityAssignmentConfigurationInput    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetCapacityAssignmentConfigurationInput"}
-	iGetCapacityAssignmentConfigurationOutput   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetCapacityAssignmentConfigurationOutput"}
-	iGetCapacityReservationInput                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetCapacityReservationInput"}
-	iGetCapacityReservationOutput               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetCapacityReservationOutput"}
-	iGetDatabaseInput                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetDatabaseInput"}
-	iGetDatabaseOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetDatabaseOutput"}
-	iGetDataCatalogInput                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetDataCatalogInput"}
-	iGetDataCatalogOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetDataCatalogOutput"}
-	iGetNamedQueryInput                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetNamedQueryInput"}
-	iGetNamedQueryOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetNamedQueryOutput"}
-	iGetNotebookMetadataInput                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetNotebookMetadataInput"}
-	iGetNotebookMetadataOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetNotebookMetadataOutput"}
-	iGetPreparedStatementInput                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetPreparedStatementInput"}
-	iGetPreparedStatementOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetPreparedStatementOutput"}
-	iGetQueryExecutionInput                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetQueryExecutionInput"}
-	iGetQueryExecutionOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetQueryExecutionOutput"}
-	iGetQueryResultsInput                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetQueryResultsInput"}
-	iGetQueryResultsOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetQueryResultsOutput"}
-	iGetQueryResultStreamInput                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetQueryResultStreamInput"}
-	iGetQueryResultStreamOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetQueryResultStreamOutput"}
-	iGetQueryRuntimeStatisticsInput             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetQueryRuntimeStatisticsInput"}
-	iGetQueryRuntimeStatisticsOutput            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetQueryRuntimeStatisticsOutput"}
-	iGetResourceDashboardRequest                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetResourceDashboardRequest"}
-	iGetResourceDashboardResponse               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetResourceDashboardResponse"}
-	iGetSessionEndpointRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetSessionEndpointRequest"}
-	iGetSessionEndpointResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetSessionEndpointResponse"}
-	iGetSessionRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetSessionRequest"}
-	iGetSessionResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetSessionResponse"}
-	iGetSessionStatusRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetSessionStatusRequest"}
-	iGetSessionStatusResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetSessionStatusResponse"}
-	iGetSystemTableConfigurationInput           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetSystemTableConfigurationInput"}
-	iGetSystemTableConfigurationOutput          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetSystemTableConfigurationOutput"}
-	iGetTableMetadataInput                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetTableMetadataInput"}
-	iGetTableMetadataOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetTableMetadataOutput"}
-	iGetWorkGroupInput                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetWorkGroupInput"}
-	iGetWorkGroupOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "GetWorkGroupOutput"}
-	iImportNotebookInput                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ImportNotebookInput"}
-	iImportNotebookOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ImportNotebookOutput"}
-	iListApplicationDPUSizesInput               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListApplicationDPUSizesInput"}
-	iListApplicationDPUSizesOutput              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListApplicationDPUSizesOutput"}
-	iListCalculationExecutionsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListCalculationExecutionsRequest"}
-	iListCalculationExecutionsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListCalculationExecutionsResponse"}
-	iListCapacityReservationsInput              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListCapacityReservationsInput"}
-	iListCapacityReservationsOutput             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListCapacityReservationsOutput"}
-	iListDatabasesInput                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListDatabasesInput"}
-	iListDatabasesOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListDatabasesOutput"}
-	iListDataCatalogsInput                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListDataCatalogsInput"}
-	iListDataCatalogsOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListDataCatalogsOutput"}
-	iListEngineVersionsInput                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListEngineVersionsInput"}
-	iListEngineVersionsOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListEngineVersionsOutput"}
-	iListExecutorsRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListExecutorsRequest"}
-	iListExecutorsResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListExecutorsResponse"}
-	iListNamedQueriesInput                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListNamedQueriesInput"}
-	iListNamedQueriesOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListNamedQueriesOutput"}
-	iListNotebookMetadataInput                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListNotebookMetadataInput"}
-	iListNotebookMetadataOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListNotebookMetadataOutput"}
-	iListNotebookSessionsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListNotebookSessionsRequest"}
-	iListNotebookSessionsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListNotebookSessionsResponse"}
-	iListPreparedStatementsInput                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListPreparedStatementsInput"}
-	iListPreparedStatementsOutput               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListPreparedStatementsOutput"}
-	iListQueryExecutionsInput                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListQueryExecutionsInput"}
-	iListQueryExecutionsOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListQueryExecutionsOutput"}
-	iListSessionsRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListSessionsRequest"}
-	iListSessionsResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListSessionsResponse"}
-	iListSystemTableStatusesInput               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListSystemTableStatusesInput"}
-	iListSystemTableStatusesOutput              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListSystemTableStatusesOutput"}
-	iListTableMetadataInput                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListTableMetadataInput"}
-	iListTableMetadataOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListTableMetadataOutput"}
-	iListTagsForResourceInput                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListTagsForResourceOutput"}
-	iListWorkGroupsInput                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListWorkGroupsInput"}
-	iListWorkGroupsOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "ListWorkGroupsOutput"}
-	iPutCapacityAssignmentConfigurationInput    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "PutCapacityAssignmentConfigurationInput"}
-	iPutCapacityAssignmentConfigurationOutput   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "PutCapacityAssignmentConfigurationOutput"}
-	iStartCalculationExecutionRequest           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StartCalculationExecutionRequest"}
-	iStartCalculationExecutionResponse          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StartCalculationExecutionResponse"}
-	iStartQueryExecutionInput                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StartQueryExecutionInput"}
-	iStartQueryExecutionOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StartQueryExecutionOutput"}
-	iStartSessionRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StartSessionRequest"}
-	iStartSessionResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StartSessionResponse"}
-	iStopCalculationExecutionRequest            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StopCalculationExecutionRequest"}
-	iStopCalculationExecutionResponse           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StopCalculationExecutionResponse"}
-	iStopQueryExecutionInput                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StopQueryExecutionInput"}
-	iStopQueryExecutionOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "StopQueryExecutionOutput"}
-	iTagResourceInput                           = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TagResourceInput"}
-	iTagResourceOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TagResourceOutput"}
-	iTerminateSessionRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TerminateSessionRequest"}
-	iTerminateSessionResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "TerminateSessionResponse"}
-	iUntagResourceInput                         = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UntagResourceInput"}
-	iUntagResourceOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UntagResourceOutput"}
-	iUpdateCapacityReservationInput             = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateCapacityReservationInput"}
-	iUpdateCapacityReservationOutput            = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateCapacityReservationOutput"}
-	iUpdateDataCatalogInput                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateDataCatalogInput"}
-	iUpdateDataCatalogOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateDataCatalogOutput"}
-	iUpdateNamedQueryInput                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateNamedQueryInput"}
-	iUpdateNamedQueryOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateNamedQueryOutput"}
-	iUpdateNotebookInput                        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateNotebookInput"}
-	iUpdateNotebookMetadataInput                = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateNotebookMetadataInput"}
-	iUpdateNotebookMetadataOutput               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateNotebookMetadataOutput"}
-	iUpdateNotebookOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateNotebookOutput"}
-	iUpdatePreparedStatementInput               = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdatePreparedStatementInput"}
-	iUpdatePreparedStatementOutput              = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdatePreparedStatementOutput"}
-	iUpdateSystemTableConfigurationInput        = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateSystemTableConfigurationInput"}
-	iUpdateSystemTableConfigurationOutput       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateSystemTableConfigurationOutput"}
-	iUpdateWorkGroupInput                       = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateWorkGroupInput"}
-	iUpdateWorkGroupOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.athena", Name: "UpdateWorkGroupOutput"}
-	pUnit                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eHpIv,
+	eC06c,
+	exteo,
+	eYhiS,
+	ex6Uv,
+	eA2OU,
+	eXJax,
+	e4u9z,
+	e3OIh,
+	e8MMO,
+	e4zP6,
+	e5kXQ,
+	eVHfY,
+	e5JzE,
+	eiFzm,
+	eldgn,
+	ezhld,
+	eU9Fo,
+	euebD,
+	eDdNL,
+	erffu,
+	ezTrS,
+	emA0L,
+	e6U8j,
+	ebcdR,
+	e5mAI,
+	earwK,
+	eaWkm,
+	eGYQ9,
+	ei55U,
+	ebsAR,
+	eECv4,
+	e9W62,
+	eRX6o,
+	exAHT,
+	edSlP,
+	elwZ4,
+	e6DEe,
+	eMUA9,
+	enkOt,
+	eff8j,
+	e9OP3,
+	ecUa4,
+	eJtD5,
+	eePsR,
+	e8BAR,
+	eyWQr,
+	erZem,
+	ezKiW,
+	ex8dQ,
+	eP2bd,
+	eJo3M,
+	e7byz,
+	e70by,
+	eR5oh,
+	egOVi,
+	erSZf,
+	eM9Sf,
+	etk4n,
+	e7v7j,
+	euSrA,
+	ePPoO,
+	eOvqJ,
+	erF07,
+	e6mHw,
+	eTF9d,
+	e5LxE,
+	edZFM,
+	ermfL,
+	eauRk,
+	evGNf,
+	e4o1Z,
+	e7gFO,
+	enONu,
+	eRpI9,
+	eMjGz,
+	ejj2m,
+	eBWNF,
+	eQEsL, ejz0m,
+	e0VvX,
+	e7KSo,
+	e5dau,
+	ec6yX, elLrE, ebIxj,
+	eBCln, eGz2y,
+	egAXr, eWreK, enL7K, eKgOO, e0RCv,
+	eqSaN, e9WLH,
+	e4N5I,
+	e4vtH,
+	eQ92R,
+	ez1xU,
+	eyg6T,
+	evAzI, eLQ3n,
+	esZqc,
+	eALMg, eV2S3, e1JsK, epj0c, eTPfV, e6Uck, eBai8, eU4Pb, eWAPJ,
+	ezhaw, eq8n7, e6HYZ, eTBSI, e1KJG,
+	egj6K,
+	el1Tp, ekfDg,
+	e5OKq, eZXg0, e9X6s,
+	eShM2, eO70I, eggY3, exZzH, eBYrR,
+	eXsV3, edx0A, eTCz6, erS7K,
+	eUwL0, esvSc, eqBDl, ekKRk, elkqL,
+	e2yn3, eCVdo, enhvK, eE5kv,
+	ebIcr, eJ5ym,
+	ejyiD, epH4L, ep9ev,
+	eh8mb, ene94,
+	euo6N, eB6a5, etmhf, e4LuV, e4CXK, eJUO9, eWZXK, eoYiT,
+	ekXhX,
+	e9mhs, ehMYT,
+	eqF0t, eaHAC, eVJpw, eEMB5, empQa, exb2t, erqdG,
+	eoLTx,
+	edPYs, egxoS, eUcBf,
+	e5rw3, eD10T,
+	edzfO,
+	e5RWJ, e9Cgz, epFqv, erwEG, edOwt,
+	eArgt,
+	ej9eC, eBuf6, erbYN, eA4ah,
+	ew33C, e6FYV, e8UCw, eJNsP, ev2v6, eQbPp, exaeB, eDs7J, eQnDg, ewI33, eUzyB,
+	eIwNC, eI8HX,
+	edqvG, e1OC7,
+	ezGHZ, enbks, exrvi, esdvU,
+	eny4e,
+	eaRJ0, eOsVm, eLUzD, efBWE,
+	e2fjj, e6MVS, euccH, e6vkf,
+	epCiy,
+	e4U2I, e2uuC, e3ywU, e5XB3, exsFd, eKEYc, e9RVQ, e0b3j, eto31,
+	ezSl8, ejmb4, eD8Vs,
+	eoyib,
+	eaPAp, eYMB6, eLtJw, eGG3D, ee2Xu, enmBX, eWnot, eB78l, e4bGb, emjbm, en7cP, eL8ZM, ehmRF, elmeb, eesJq, eAdSW, ecHdA, erYU9, eXuEc, eWfzZ, ezBzf,
+	eteyJ,
+	efPEm,
+	eIUrj,
+	ewhO0, e0A4g,
+	ebOuN, eIYsK, eYgey, e7K75,
+	eKL8q, eR1dt,
+	eXFyc, ezChA,
+	eACHw, e4dRx,
+	e5hl9,
+	eGIBQ, elD1y, eAgjY, ef59H, eDdag, efEnr, emzBN, epOaV,
+	eRrRY, eq7sg, e9xkn, eR6EL, eB0q1, eGIGG, eYkKp, eK5x7, ei7Ci, e3xHP,
+	e9AIW, ebVWL, eUt6C, eATAF, e7RQO, eGQ5n,
+	eHA33, e1PNF,
+	eylLL, ecZZ5, eCokw, eS8Xh, efu4S,
+	eLagr,
+	ep3Bf, eLtqr,
+	ehYtK, eoVen,
+	e7lEO,
+	ecGMH,
+	e3uUt,
+	eTp4o,
+	eNS4F, enZCe, eeg3N,
+	eYdQp, eJPdX, ecWd5, eilF5,
+	eKDWS, etc7m, e3Izv, ej4hz, eX4Pe, et0cT, eECtL,
+	ei3Qv, eFuVE, ewYNA,
+	eImpQ, ex5jC,
+	eB7qE,
+	ew8IN,
+	euPT3,
+	eCaIG,
+	exot9,
+	e1voD, eghOz,
+	eTzp9,
+	eskQJ, eLwrU, eBqA7, e5okp, e7WBa, en7Eq, eeXkL,
+	ey3oW, e3M9U,
+	esoTT, eDE8w, epTvm, ei7HA, egHWx, e9fRO, enH2p,
+	epQDX, eGUuJ, eit1K, e1JDz,
+	eaazg,
+	eKJoF, etIn3,
+	eeXvk,
+	eKj5w,
+	eHks5, ecmjH, eGz83,
+	ev5Zx,
+	eaffA,
+	ew1MU, evx6u,
+	eZR0K, e6LPZ, eiqIo,
+	eB5nR,
+	eyG8G,
+	eNyb9,
+	eVpG3,
+	ediCU,
+	e7rXk,
+	eCv8J, ems4q, ejrd2,
+	ejCs7,
+	emkyL, ehxta,
+	ehAv0,
+	etOrj, eaqxY, eXwz3,
+	e9VVG, euQxd, eyoEQ,
+	enqN0, emaua, elAwj, eO2N9,
+	eLQ0b, ehBeu,
+	ea4Ml,
+	eJVLj,
+	egtXX,
+	e5GHL,
+	eXHeJ,
+	eoLCM,
+	ezb0F,
+	eHs5R,
+	ePkHQ,
+	e5twT,
+	eVi4p,
+	e2lU8,
+	epfm6,
+	e8027,
+	eDaYH,
+	eYQGU,
+	eQXKI,
+	eRad2,
+	esxhV, efW6u,
+	et5pA, eFduJ, eC4cr, e2sPP,
+	ebS55, e9Bcp, ekMkQ, eTPol, emlA8, eOYSz, eK2et, eZarU,
+	e1UWx, exuyZ, e9NZ3, eiN8U, eL1Fz, eCwPR,
+	eqne2,
+	ewqIt,
+	ewoDV, ewSxI,
+	eG9uY, esjTP,
+	eOt6l,
+	eyY8o,
+	e6h6V, elt7C, e1UnF, ecKq1, e975y, ehuPY, eJcIJ,
+	ebA3f, e3LNR,
+	e0SaM,
+	eNQFZ, eqACj,
+	edT8y, eibs6, ekbNk,
+	eE3Xt, e5pm4,
+	eWFVl, eIYnC, eg8EH,
+	eA7kM,
+	eG5ZU,
+	evP5M, e0Q3A, eqkey, eGiS0, eFvBA, eqIeh,
+	eLaFs, e9eNx,
+	ex0rW, eXfbq,
+	ehA4Q, epETM,
+	euDu1, eTJr4, eee7R,
+	eZ581, ewfG2, enMvx, eTCt1, eRptx, eudAq, eGysO, erNlL, erzrD, e91pD, eI5Sb, erxit, eOO2L, e0LCa, ed9yG, eDiaY, eJdbL, emsa1,
+	e23fr, eYEKd, eGizj,
+	epLga,
+	e4yvf, eReBG,
+	eD12L, emnnU,
+	e2AAX, ezI4O, eUNw8, entdf, e4gAE, egiYe,
+	eXpqV, eliH4, en9N9, e7lXK, e9Zzn, e981M, eyXYd, e1ywf, eREzS, e8Ltc, ehXKW, eqASo,
+	eBCMr, e6TYJ, eTkil, ejH3e, eiKTD, edkoV,
+	el7cI, ebfwJ, e1MIu, ezwpk,
+	ePpXN, evE4e, eNXhA,
+	eVm9D, eXqvQ, ejBHm, ef9pe,
+	e0b9h, ezQgm, eoOdC, e9LJD, eWcbY,
+	eQluN, ezoE7, emyEg, e0BIO, ejFAy, e0lQj, eyewF,
+	eVICw, eUTRK, er4JI, exIpP, eZgdu, e0YY4, ea0Ze, eODba, eUggV, eg3Ju,
+	eKyoT, eX1xk, eCBP8, e4KlR, eEcnG,
+	eH5ci, emmLz,
+	exFQ1, eznZd,
+	e83MO,
+	eWm87,
+	eRQf7, eHd5d,
+	evunP, eYgrR, eke6S,
+	e2EvA, eiuBS, eDBkC, edH8x, ejYsh,
+	eqgeH, em408, eOc0R, ekwoE, eW8LN, eyOAs, eXWS8, eczRP, eNhN8,
+	eDjpj,
+	elzuM, e8SXS, eyEdt,
+	eSRrv, eIoyk,
+	e51oL, eDafO,
+	etfOs,
+	ed1X2, eiwVd, eTqFY,
+	eZNfA, eXbfO,
+	eRsV6,
+	e31yq, ewMpu,
+	eAghb, eEZny,
+	eJWBQ, eMsrX,
+	eTa6U, eZnbq, e5ghW, eMsXq,
+	eXiKF,
+	eo8vO,
+	ef8Lj, eNljd,
+	ek4ea, eTRQm, eQQtz, exrPp, exO2Q, eypQ7,
+	em8VT,
+	ePpMC,
+	eWKa8,
+	epq6q, eac6e,
+	eTjZQ, ekQzx, eZPyh, ecetx, e7lnr, eRruW, eQza3, e66Ru, ehscd,
+	ejHVU, elyVD,
+	e9xxh, e2ExF, e1PTI, eraLl, e5zZB, e4bCr, enTTZ,
+	eusPe, ePLvF, ef1Ek, eIo0V, eDXQc, egxsX,
+	eB59A,
+	ewZ6c, e5ljQ, ep0DT, eGrHn,
+	eLdlk,
+	e8AwC, eC1Gl,
+	ehoaD, e5E5t,
+	e2MoF, eTtPf,
+	eSd3C, ePR0u, eMxoY,
+	eE20Q, eNfJD,
+	ePK1b, eTuxK,
+	elkP8, eDndX, e7Mml,
+	e9lA6, eAjAG,
+	eyv0T, eOmmQ, eHDRL, evAth, eJCps, eLQaI, eXuoH, etEXx,
+	edqq4, eLiLL,
+	evQxr,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eaNLe,
+	eddl3, ehcVr,
+	eun80, entZ5,
+	enIVj,
+	eu3R1,
+	erBxz, euCcj, egjK5,
+	eEqSx,
+	e6ojA, eWmE8, eMN4u, ePYhL,
+	eJaib, eARsI,
+	ej9Wb, en17X, ePzSL, eKxI1,
+	eXjhm, e9giy,
+	eUbbR, eW1cg, eguYD, ewLFB,
+	eSMRk, eRqaJ,
+	eVAt9, eZ4j4, ebRR5, eRKZH, engnj, epsbt, e0QCI,
+	eoxNb, eArKx, eOt5W, etlAu, e2uSL, e4iYG, eq9Ui, eXE3d, eJtOu, e47uR, eaQLK, esI5B, e6qej, elcH2, edjEv, eUcde, eHYIZ,
+	ek5dU, eGFUa, e6Pcp, evkEy, eaWPM, emAbQ, eXNc0, ehb7c, eSeXb, egefx, etMrT, eHelv, eBjve, eU4Jp, eNIVz, eaySR, eEG8J,
+	e3KWC,
+	efEoo,
+	ewfvC, eAUJp,
+	eGWFZ, eFuqp,
+	e2xEc, elqn3, edavz,
+	eqAdG, eDxID, eNhQT, e5EPI, e3i0v, ecmpD, eDczC,
+	e9lFc, eeowy,
+	eKR5S, eGhd6, ecFpP,
+	eIMqV, e43Un, eF90b,
+	evgTR, essjU, eSUI7,
+	e336s, eWfGy,
+	ecG5m, eMrUS, eMGMi,
+	eYr3L, eTHar,
+	eeijW,
+	eF0Ee, e5koK, emJzH, eqYpL,
+	euuRZ,
+	exO2p, erSAh, egxKI, evrqm, eSYOA, elV8Y,
+	eg2nx, eSaZY,
+	eEV1V, eJHom, eNWdd, egDgU, eHKqx, eodUU, eKbNa,
+	e6Mia, ebvlW,
+	e8J0Z, e1iq8, enWkh, eLVc6,
+	erJaI, eI9jq,
+	e6lvf, eNG2P, eic1n, egI5t, eRsVZ,
+	eYKAj,
+	eOPOf, e2pwA,
+	eIMsA, e6myi, euHky, eARpE,
+	ee1In, eAV4O, e0ijD, eafBY, eqFDc,
+	eIRRY, e1wRf, eCQWm, eItBA, eDyJd,
+	eRBSq, eHcoZ, e5zZV, etcmz, erqVq,
+	eY6Es,
+	enLsl, eICBC,
+	epBrt,
+	eCbUv, eUmL1, eriSu,
+	e135P, eGO3z,
+	eXz8v, e4PhR,
+	eXLwR,
+	eKNut, etYf4,
+	edq6Y,
+	ezq9U, eXytM, eCqgI,
+	eePfP,
+	eCdbR, eJp0d,
+	eret6,
+	es85v, eIqSh, eNQBD,
+	eonlJ,
+	eItRd, ekIjn,
+	ezxIK, edCv4, ev4Ua,
+	eQ9Zh, eseZy,
+	eiDxO, e0TZR,
+	eyAKX, e4RI9,
+	eM41A, evoLw, eujzq, e1Nkp, e9pZd, e19Jn, eQCT4, e619D,
+	eH4Ez, eUiTO,
+	eBbeS, evJ8y, eBhIA,
+	ebB8n, eWO6t,
+	eefUF, e6v8o,
+	eY0Cu, eXyw2,
+	eQkKt, ea5th,
+	ewqu8, eT8Kr, efEHZ, eRBBR,
+	eSqtf, ezBKT,
+	eRnHA, eY677, e5625,
+	eOcMA, eXHlV,
+	eoXI0, eSNMD,
+	e3FHa, etXPK,
+	enBFs, eM1f5,
+	eemzd, esv40,
+	eKH6B, eO0qd, eGpjx,
+	eK2xx, eA6mK,
+	eRyln, eum9f,
+	e3GiC, emxPu,
+	eV0pi, e1IsZ, eAP7B, e5Wxs, eBNeH,
+	e8998, e4NJe, eUabo, eG6T2,
+	ehozE, erKSv, eex2I,
+	ezgnz, eMhqv, eJbRB, eCD82, ePLJM,
+	edVzJ, eAlYV,
+	e5HjN, eNU8a,
+	e28xu, ezNfM,
+	eteXV, e3NGl,
+	etsmH, etEAf,
+	eBYnc, eIpXk, eTHcI, eYUcU,
+	eNEXQ, exEt0,
+	e1wt8, ehmAm, emiXZ, eFxPg, eZq1L, e5R7c, eY8ac, eoVBM, eD06W, e4Y2r, ej5Ev,
+	eKrkO, evzuA,
+	eoB6K, eMwdC, ePdbc,
+	ediXF, euQ3a,
+	evITE, evuAO, eNRXq, eVHeb, ennCp,
+	e1BVt, em7tf, ebhRv, el7Ti, efOas,
+	eIHtL, egFKX,
+	e2mZQ, ei2s4,
+	eHOon, eqOgZ,
+	e4Nh8, e2Eur, eMsBc, emjYS, egrjJ, eNoHZ, ez4rF,
+	eNV6g, e89zG,
+	eBko6, eUk15, eyskT,
+	eoizn, eatx7, e3fsG,
+	ezV0O, e0iI7, ewZy6, eNmhr, ewMuu,
+	eezFI, eNMgV, eqEzD,
+	epk7U, eAURs, eZQ0f,
+	eEPcI, e6hHD, erZBx,
+	ePKCE, eUp7C, exEir, esULs, eYqya, eUF64,
+	etxNr, e9wdO, eW4uQ,
+	eqvvG, eERr8, eBAEh, eNbZ1,
+	eh9Sf, epgEx, esFrE,
+	euOfc, e2fUN, eulgG,
+	elMJa, eMYR4, eDmCx,
+	e3bUm, eZU0p, eDMgf, es0yy, eX6N3,
+	eFM3k, eXGox, eSOqw, expJf,
+	eclwZ, eR28A, erHLS, etfBU,
+	eQIOp, eMuJt, ec2L0,
+	el4AY, eupNw, eGG4S, e6f1w, e9B6V,
+	ehg2h, eAr3H, eLF2O,
+	e3xOU, eGgTS, eFe43, eouoo,
+	emzyh, eHBWN, eRSEr,
+	e7Zq5, eynz9, e5oPd, eTrZX,
+	esJSQ, ewVjb, e9W8Z,
+	e5fON, efN5I, ePjzL, eNHN7,
+	eePZA, eaQAF, eRoZI,
+	eKRoi, eG3VE, euLOH, ewhvw, e2Rch,
+	eB541, eXU8c, eZpbW,
+	eGqDu, eme3F, eXgG5,
+	edse4, exIXF, esKNv,
+	eUGYd, eUbPG, eVd9G, ewp1C, e14HZ, ewpYs, e02uT, eEmmX,
+	eA05l, eWyuB, eNXPG,
+	eICp0, eILc1, eHXFg, eO5v2,
+	e1Zyj, ei1yv, ebkjO,
+	ecIe6, ecclm, e0HRO,
+	e9fDe, ek8yD, eFrI5,
+	eFxQN, egnJ7, e5A1z,
+	e2VNn,
+	e6UuP, evKNr, ecGq3, eFxvS, e31l6, ey1i5,
+	eSHmb, efLJV, eD0Ho,
+	eFDON, eLKQJ, e9yqY, e78vt, eRbWl, en5dc, eJDPw, eBavm, estBa, eACPi,
+	e4xNb, eDSj2,
+	ezx6H, eCkUW, e6xxZ, e5BGE, e7vvr, eGyK3, eXP0y, ec8Qf, ezm0j, ePCuq, eeWcI,
+	eVHzt, exkLS, e7bQq,
+	euLNT, eQSH9,
+	eyZnB, eNpKD,
+	eqa9L, emhYL,
+	eBKSl,
+	eC116, exoZ0, eKSNS,
+	eSplO,
+	eid73, e39gK,
+	e223s, er2PX,
+	esgWv, edsPV, e6zNB,
+	eXYR6,
+	eaFd4, eVuHq, e6YpJ,
+	ebENM,
+	edA1V, ehFvm, e2DfM, ellgS, egtDz,
+	eY45l,
+	eP0AY, eRALO, eVTET, eooE1, eigp1,
+	er0XK,
+	eAkXn, ecRqA, eWlAP, e1Sn2, evsmZ, e7qve,
+	elft5, eXe3t, eLZz3, eesJY,
+	eGuOi,
+	ejGcd,
+	eE46T, ef339, e1bb8, eFfYo, eSXCi,
+	eH9df,
+	et3GG, esJbO, eFlqx,
+	efk1x, egqyU, eEFLl, eNUw4, e8oW7,
+	e9o7Z, elAOK, eKYDB, eMd5f, ei9rW,
+	eHlOI smithy.SchemaExtensions
+
+var iHpIv = n("BatchGetNamedQuery")
+var iC06c = n("BatchGetPreparedStatement")
+var ixteo = n("BatchGetQueryExecution")
+var iYhiS = n("CancelCapacityReservation")
+var ix6Uv = n("CreateCapacityReservation")
+var iA2OU = n("CreateDataCatalog")
+var iXJax = n("CreateNamedQuery")
+var i4u9z = n("CreateNotebook")
+var i3OIh = n("CreatePreparedStatement")
+var i8MMO = n("CreatePresignedNotebookUrl")
+var i4zP6 = n("CreateSystemTableConfiguration")
+var i5kXQ = n("CreateWorkGroup")
+var iVHfY = n("DeleteCapacityReservation")
+var i5JzE = n("DeleteDataCatalog")
+var iiFzm = n("DeleteNamedQuery")
+var ildgn = n("DeleteNotebook")
+var izhld = n("DeletePreparedStatement")
+var iU9Fo = n("DeleteSystemTableConfiguration")
+var iuebD = n("DeleteWorkGroup")
+var iDdNL = n("ExportNotebook")
+var irffu = n("GetCalculationExecution")
+var izTrS = n("GetCalculationExecutionCode")
+var imA0L = n("GetCalculationExecutionStatus")
+var i6U8j = n("GetCapacityAssignmentConfiguration")
+var ibcdR = n("GetCapacityReservation")
+var i5mAI = n("GetDatabase")
+var iarwK = n("GetDataCatalog")
+var iaWkm = n("GetNamedQuery")
+var iGYQ9 = n("GetNotebookMetadata")
+var ii55U = n("GetPreparedStatement")
+var ibsAR = n("GetQueryExecution")
+var iECv4 = n("GetQueryResults")
+var i9W62 = n("GetQueryResultStream")
+var iRX6o = n("GetQueryRuntimeStatistics")
+var ixAHT = n("GetResourceDashboard")
+var idSlP = n("GetSession")
+var ilwZ4 = n("GetSessionEndpoint")
+var i6DEe = n("GetSessionStatus")
+var iMUA9 = n("GetSystemTableConfiguration")
+var inkOt = n("GetTableMetadata")
+var iff8j = n("GetWorkGroup")
+var i9OP3 = n("ImportNotebook")
+var icUa4 = n("ListApplicationDPUSizes")
+var iJtD5 = n("ListCalculationExecutions")
+var iePsR = n("ListCapacityReservations")
+var i8BAR = n("ListDatabases")
+var iyWQr = n("ListDataCatalogs")
+var irZem = n("ListEngineVersions")
+var izKiW = n("ListExecutors")
+var ix8dQ = n("ListNamedQueries")
+var iP2bd = n("ListNotebookMetadata")
+var iJo3M = n("ListNotebookSessions")
+var i7byz = n("ListPreparedStatements")
+var i70by = n("ListQueryExecutions")
+var iR5oh = n("ListSessions")
+var igOVi = n("ListSystemTableStatuses")
+var irSZf = n("ListTableMetadata")
+var iM9Sf = n("ListTagsForResource")
+var itk4n = n("ListWorkGroups")
+var i7v7j = n("PutCapacityAssignmentConfiguration")
+var iuSrA = n("StartCalculationExecution")
+var iPPoO = n("StartQueryExecution")
+var iOvqJ = n("StartSession")
+var irF07 = n("StopCalculationExecution")
+var i6mHw = n("StopQueryExecution")
+var iTF9d = n("TagResource")
+var i5LxE = n("TerminateSession")
+var idZFM = n("UntagResource")
+var irmfL = n("UpdateCapacityReservation")
+var iauRk = n("UpdateDataCatalog")
+var ivGNf = n("UpdateNamedQuery")
+var i4o1Z = n("UpdateNotebook")
+var i7gFO = n("UpdateNotebookMetadata")
+var inONu = n("UpdatePreparedStatement")
+var iRpI9 = n("UpdateSystemTableConfiguration")
+var iMjGz = n("UpdateWorkGroup")
+var ijj2m = n("AmazonAthena")
+var iBWNF = n("AcceptRangesString")
+var iQEsL = n("AclConfiguration")
+var i0VvX = n("Age")
+var i7KSo = n("AllocatedDpusInteger")
+var i5dau = n("AmazonResourceName")
+var ic6yX = n("ApplicationDPUSizes")
+var iBCln = n("ApplicationDPUSizesList")
+var igAXr = n("AthenaError")
+var iqSaN = n("AuthenticationType")
+var i4N5I = n("AuthToken")
+var i4vtH = n("AwsAccountId")
+var iQ92R = n("Boolean")
+var iz1xU = n("BoxedBoolean")
+var iyg6T = n("BytesScannedCutoffValue")
+var ivAzI = n("CalculationConfiguration")
+var isZqc = n("CalculationExecutionId")
+var iALMg = n("CalculationExecutionState")
+var izhaw = n("CalculationResult")
+var igj6K = n("CalculationResultType")
+var il1Tp = n("CalculationsList")
+var i5OKq = n("CalculationStatistics")
+var iShM2 = n("CalculationStatus")
+var iXsV3 = n("CalculationSummary")
+var iUwL0 = n("CapacityAllocation")
+var i2yn3 = n("CapacityAllocationStatus")
+var ibIcr = n("CapacityAssignment")
+var ijyiD = n("CapacityAssignmentConfiguration")
+var ih8mb = n("CapacityAssignmentsList")
+var iuo6N = n("CapacityReservation")
+var ikXhX = n("CapacityReservationName")
+var i9mhs = n("CapacityReservationsList")
+var iqF0t = n("CapacityReservationStatus")
+var ioLTx = n("CatalogNameString")
+var idPYs = n("Classification")
+var i5rw3 = n("ClassificationList")
+var idzfO = n("ClientRequestToken")
+var i5RWJ = n("CloudWatchLoggingConfiguration")
+var iArgt = n("CodeBlock")
+var ij9eC = n("Column")
+var iw33C = n("ColumnInfo")
+var iIwNC = n("ColumnInfoList")
+var idqvG = n("ColumnList")
+var izGHZ = n("ColumnNullable")
+var iny4e = n("CommentString")
+var iaRJ0 = n("CompatibilityConfidence")
+var i2fjj = n("CompatibilityContext")
+var ipCiy = n("CompatibilityId")
+var i4U2I = n("CompatibilityResult")
+var izSl8 = n("CompatibilityStatus")
+var ioyib = n("CompatibilitySummaryString")
+var iaPAp = n("ConnectionType")
+var iteyJ = n("ContentRangeString")
+var ifPEm = n("ContentTypeString")
+var iIUrj = n("CoordinatorDpuSize")
+var iwhO0 = n("CustomerContentEncryptionConfiguration")
+var ibOuN = n("Database")
+var iKL8q = n("DatabaseAttributes")
+var iXFyc = n("DatabaseAttributesList")
+var iACHw = n("DatabaseList")
+var i5hl9 = n("DatabaseString")
+var iGIBQ = n("DataCatalog")
+var iRrRY = n("DataCatalogStatus")
+var i9AIW = n("DataCatalogSummary")
+var iHA33 = n("DataCatalogSummaryList")
+var iylLL = n("DataCatalogType")
+var iLagr = n("Date")
+var ip3Bf = n("Datum")
+var ihYtK = n("datumList")
+var i7lEO = n("datumString")
+var icGMH = n("DefaultExecutorDpuSize")
+var i3uUt = n("DescriptionString")
+var iTp4o = n("DpuCount")
+var iNS4F = n("EncryptionConfiguration")
+var iYdQp = n("EncryptionOption")
+var iKDWS = n("EngineConfiguration")
+var ii3Qv = n("EngineVersion")
+var iImpQ = n("EngineVersionsList")
+var iB7qE = n("ErrorCategory")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var iCaIG = n("ErrorType")
+var ixot9 = n("ExecutionParameter")
+var i1voD = n("ExecutionParameters")
+var iTzp9 = n("ExecutorId")
+var iskQJ = n("ExecutorsSummary")
+var iy3oW = n("ExecutorsSummaryList")
+var isoTT = n("ExecutorState")
+var ipQDX = n("ExecutorType")
+var iaazg = n("ExpressionString")
+var iKJoF = n("FilterDefinition")
+var ieXvk = n("IdempotencyToken")
+var iKj5w = n("IdentityCenterApplicationArn")
+var iHks5 = n("IdentityCenterConfiguration")
+var iv5Zx = n("IdentityCenterInstanceArn")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var iZR0K = n("InvalidRequestException")
+var iB5nR = n("KeyString")
+var iyG8G = n("KmsKey")
+var iNyb9 = n("KmsKeyArn")
+var iVpG3 = n("LogGroupName")
+var idiCU = n("LogStreamNamePrefix")
+var i7rXk = n("LogTypeKey")
+var iCv8J = n("LogTypesMap")
+var ijCs7 = n("LogTypeValue")
+var imkyL = n("LogTypeValuesList")
+var ihAv0 = n("Long")
+var itOrj = n("ManagedLoggingConfiguration")
+var i9VVG = n("ManagedQueryResultsConfiguration")
+var inqN0 = n("ManagedQueryResultsConfigurationUpdates")
+var iLQ0b = n("ManagedQueryResultsEncryptionConfiguration")
+var ia4Ml = n("MaxApplicationDPUSizesCount")
+var iJVLj = n("MaxCalculationsCount")
+var igtXX = n("MaxCapacityReservationsCount")
+var i5GHL = n("MaxConcurrentDpus")
+var iXHeJ = n("MaxDatabasesCount")
+var ioLCM = n("MaxDataCatalogsCount")
+var izb0F = n("MaxEngineVersionsCount")
+var iHs5R = n("MaxListExecutorsCount")
+var iPkHQ = n("MaxNamedQueriesCount")
+var i5twT = n("MaxNotebooksCount")
+var iVi4p = n("MaxPreparedStatementsCount")
+var i2lU8 = n("MaxQueryExecutionsCount")
+var ipfm6 = n("MaxQueryResults")
+var i8027 = n("MaxSessionsCount")
+var iDaYH = n("MaxSystemTableStatusesCount")
+var iYQGU = n("MaxTableMetadataCount")
+var iQXKI = n("MaxTagsCount")
+var iRad2 = n("MaxWorkGroupsCount")
+var isxhV = n("MetadataException")
+var it5pA = n("MonitoringConfiguration")
+var ibS55 = n("NamedQuery")
+var i1UWx = n("NamedQueryCompatibilityResult")
+var iqne2 = n("NamedQueryDescriptionString")
+var iwqIt = n("NamedQueryId")
+var iwoDV = n("NamedQueryIdList")
+var iG9uY = n("NamedQueryList")
+var iOt6l = n("NameString")
+var iyY8o = n("NotebookId")
+var i6h6V = n("NotebookMetadata")
+var ibA3f = n("NotebookMetadataArray")
+var i0SaM = n("NotebookName")
+var iNQFZ = n("NotebookSessionsList")
+var idT8y = n("NotebookSessionSummary")
+var iE3Xt = n("NotebookType")
+var iWFVl = n("ParametersMap")
+var iA7kM = n("ParametersMapValue")
+var iG5ZU = n("Payload")
+var ivP5M = n("PreparedStatement")
+var iLaFs = n("PreparedStatementDetailsList")
+var ix0rW = n("PreparedStatementNameList")
+var ihA4Q = n("PreparedStatementsList")
+var iuDu1 = n("PreparedStatementSummary")
+var iZ581 = n("QueryExecution")
+var i23fr = n("QueryExecutionContext")
+var ipLga = n("QueryExecutionId")
+var i4yvf = n("QueryExecutionIdList")
+var iD12L = n("QueryExecutionList")
+var i2AAX = n("QueryExecutionState")
+var iXpqV = n("QueryExecutionStatistics")
+var iBCMr = n("QueryExecutionStatus")
+var il7cI = n("QueryResultsS3AccessGrantsConfiguration")
+var iPpXN = n("QueryResultType")
+var iVm9D = n("QueryRuntimeStatistics")
+var i0b9h = n("QueryRuntimeStatisticsRows")
+var iQluN = n("QueryRuntimeStatisticsTimeline")
+var iVICw = n("QueryStage")
+var iKyoT = n("QueryStagePlanNode")
+var iH5ci = n("QueryStagePlanNodes")
+var ixFQ1 = n("QueryStages")
+var i83MO = n("QueryString")
+var iWm87 = n("RangeHeaderString")
+var iRQf7 = n("RangeNotSatisfiableException")
+var ivunP = n("ResourceNotFoundException")
+var i2EvA = n("ResultConfiguration")
+var iqgeH = n("ResultConfigurationUpdates")
+var iDjpj = n("ResultOutputLocation")
+var ilzuM = n("ResultReuseByAgeConfiguration")
+var iSRrv = n("ResultReuseConfiguration")
+var i51oL = n("ResultReuseInformation")
+var itfOs = n("ResultsBlob")
+var id1X2 = n("ResultSet")
+var iZNfA = n("ResultSetMetadata")
+var iRsV6 = n("RoleArn")
+var i31yq = n("Row")
+var iAghb = n("RowList")
+var iJWBQ = n("S3AclOption")
+var iTa6U = n("S3LoggingConfiguration")
+var iXiKF = n("S3OutputLocation")
+var io8vO = n("S3Uri")
+var if8Lj = n("SessionAlreadyExistsException")
+var ik4ea = n("SessionConfiguration")
+var im8VT = n("SessionId")
+var iPpMC = n("SessionIdleTimeoutInMinutes")
+var iWKa8 = n("SessionManagerToken")
+var ipq6q = n("SessionsList")
+var iTjZQ = n("SessionState")
+var ijHVU = n("SessionStatistics")
+var i9xxh = n("SessionStatus")
+var iusPe = n("SessionSummary")
+var iB59A = n("StatementName")
+var iwZ6c = n("StatementType")
+var iLdlk = n("String")
+var i8AwC = n("StringList")
+var ihoaD = n("SupportedDPUSizeList")
+var i2MoF = n("SystemTableName")
+var iSd3C = n("SystemTableStatus")
+var iE20Q = n("SystemTableStatusList")
+var iPK1b = n("SystemTableType")
+var ilkP8 = n("TableAttributes")
+var i9lA6 = n("TableAttributesList")
+var iyv0T = n("TableMetadata")
+var idqq4 = n("TableMetadataList")
+var ivQxr = n("TableTypeString")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iaNLe = n("TargetDpusInteger")
+var iddl3 = n("TargetQueryAttemptsList")
+var iun80 = n("ThrottleReason")
+var inIVj = n("Timestamp")
+var iu3R1 = n("Token")
+var irBxz = n("TooManyRequestsException")
+var iEqSx = n("TypeString")
+var i6ojA = n("UnprocessedNamedQueryId")
+var iJaib = n("UnprocessedNamedQueryIdList")
+var ij9Wb = n("UnprocessedPreparedStatementName")
+var iXjhm = n("UnprocessedPreparedStatementNameList")
+var iUbbR = n("UnprocessedQueryExecutionId")
+var iSMRk = n("UnprocessedQueryExecutionIdList")
+var iVAt9 = n("WorkGroup")
+var ioxNb = n("WorkGroupConfiguration")
+var ik5dU = n("WorkGroupConfigurationUpdates")
+var i3KWC = n("WorkGroupDescriptionString")
+var ifEoo = n("WorkGroupName")
+var iwfvC = n("WorkGroupNamesList")
+var iGWFZ = n("WorkGroupsList")
+var i2xEc = n("WorkGroupState")
+var iqAdG = n("WorkGroupSummary")
+var i9lFc = n("BatchGetNamedQueryInput")
+var iKR5S = n("BatchGetNamedQueryOutput")
+var iIMqV = n("BatchGetPreparedStatementInput")
+var ivgTR = n("BatchGetPreparedStatementOutput")
+var i336s = n("BatchGetQueryExecutionInput")
+var icG5m = n("BatchGetQueryExecutionOutput")
+var iYr3L = n("CancelCapacityReservationInput")
+var ieijW = n("CancelCapacityReservationOutput")
+var iF0Ee = n("CreateCapacityReservationInput")
+var iuuRZ = n("CreateCapacityReservationOutput")
+var ixO2p = n("CreateDataCatalogInput")
+var ig2nx = n("CreateDataCatalogOutput")
+var iEV1V = n("CreateNamedQueryInput")
+var i6Mia = n("CreateNamedQueryOutput")
+var i8J0Z = n("CreateNotebookInput")
+var irJaI = n("CreateNotebookOutput")
+var i6lvf = n("CreatePreparedStatementInput")
+var iYKAj = n("CreatePreparedStatementOutput")
+var iOPOf = n("CreatePresignedNotebookUrlRequest")
+var iIMsA = n("CreatePresignedNotebookUrlResponse")
+var ie1In = n("CreateSystemTableConfigurationInput")
+var iIRRY = n("CreateSystemTableConfigurationOutput")
+var iRBSq = n("CreateWorkGroupInput")
+var iY6Es = n("CreateWorkGroupOutput")
+var inLsl = n("DeleteCapacityReservationInput")
+var ipBrt = n("DeleteCapacityReservationOutput")
+var iCbUv = n("DeleteDataCatalogInput")
+var i135P = n("DeleteDataCatalogOutput")
+var iXz8v = n("DeleteNamedQueryInput")
+var iXLwR = n("DeleteNamedQueryOutput")
+var iKNut = n("DeleteNotebookInput")
+var idq6Y = n("DeleteNotebookOutput")
+var izq9U = n("DeletePreparedStatementInput")
+var iePfP = n("DeletePreparedStatementOutput")
+var iCdbR = n("DeleteSystemTableConfigurationInput")
+var iret6 = n("DeleteSystemTableConfigurationOutput")
+var is85v = n("DeleteWorkGroupInput")
+var ionlJ = n("DeleteWorkGroupOutput")
+var iItRd = n("ExportNotebookInput")
+var izxIK = n("ExportNotebookOutput")
+var iQ9Zh = n("GetCalculationExecutionCodeRequest")
+var iiDxO = n("GetCalculationExecutionCodeResponse")
+var iyAKX = n("GetCalculationExecutionRequest")
+var iM41A = n("GetCalculationExecutionResponse")
+var iH4Ez = n("GetCalculationExecutionStatusRequest")
+var iBbeS = n("GetCalculationExecutionStatusResponse")
+var ibB8n = n("GetCapacityAssignmentConfigurationInput")
+var iefUF = n("GetCapacityAssignmentConfigurationOutput")
+var iY0Cu = n("GetCapacityReservationInput")
+var iQkKt = n("GetCapacityReservationOutput")
+var iwqu8 = n("GetDatabaseInput")
+var iSqtf = n("GetDatabaseOutput")
+var iRnHA = n("GetDataCatalogInput")
+var iOcMA = n("GetDataCatalogOutput")
+var ioXI0 = n("GetNamedQueryInput")
+var i3FHa = n("GetNamedQueryOutput")
+var inBFs = n("GetNotebookMetadataInput")
+var iemzd = n("GetNotebookMetadataOutput")
+var iKH6B = n("GetPreparedStatementInput")
+var iK2xx = n("GetPreparedStatementOutput")
+var iRyln = n("GetQueryExecutionInput")
+var i3GiC = n("GetQueryExecutionOutput")
+var iV0pi = n("GetQueryResultsInput")
+var i8998 = n("GetQueryResultsOutput")
+var ihozE = n("GetQueryResultStreamInput")
+var izgnz = n("GetQueryResultStreamOutput")
+var idVzJ = n("GetQueryRuntimeStatisticsInput")
+var i5HjN = n("GetQueryRuntimeStatisticsOutput")
+var i28xu = n("GetResourceDashboardRequest")
+var iteXV = n("GetResourceDashboardResponse")
+var itsmH = n("GetSessionEndpointRequest")
+var iBYnc = n("GetSessionEndpointResponse")
+var iNEXQ = n("GetSessionRequest")
+var i1wt8 = n("GetSessionResponse")
+var iKrkO = n("GetSessionStatusRequest")
+var ioB6K = n("GetSessionStatusResponse")
+var idiXF = n("GetSystemTableConfigurationInput")
+var ivITE = n("GetSystemTableConfigurationOutput")
+var i1BVt = n("GetTableMetadataInput")
+var iIHtL = n("GetTableMetadataOutput")
+var i2mZQ = n("GetWorkGroupInput")
+var iHOon = n("GetWorkGroupOutput")
+var i4Nh8 = n("ImportNotebookInput")
+var iNV6g = n("ImportNotebookOutput")
+var iBko6 = n("ListApplicationDPUSizesInput")
+var ioizn = n("ListApplicationDPUSizesOutput")
+var izV0O = n("ListCalculationExecutionsRequest")
+var iezFI = n("ListCalculationExecutionsResponse")
+var ipk7U = n("ListCapacityReservationsInput")
+var iEPcI = n("ListCapacityReservationsOutput")
+var iPKCE = n("ListDatabasesInput")
+var itxNr = n("ListDatabasesOutput")
+var iqvvG = n("ListDataCatalogsInput")
+var ih9Sf = n("ListDataCatalogsOutput")
+var iuOfc = n("ListEngineVersionsInput")
+var ilMJa = n("ListEngineVersionsOutput")
+var i3bUm = n("ListExecutorsRequest")
+var iFM3k = n("ListExecutorsResponse")
+var iclwZ = n("ListNamedQueriesInput")
+var iQIOp = n("ListNamedQueriesOutput")
+var il4AY = n("ListNotebookMetadataInput")
+var ihg2h = n("ListNotebookMetadataOutput")
+var i3xOU = n("ListNotebookSessionsRequest")
+var imzyh = n("ListNotebookSessionsResponse")
+var i7Zq5 = n("ListPreparedStatementsInput")
+var isJSQ = n("ListPreparedStatementsOutput")
+var i5fON = n("ListQueryExecutionsInput")
+var iePZA = n("ListQueryExecutionsOutput")
+var iKRoi = n("ListSessionsRequest")
+var iB541 = n("ListSessionsResponse")
+var iGqDu = n("ListSystemTableStatusesInput")
+var idse4 = n("ListSystemTableStatusesOutput")
+var iUGYd = n("ListTableMetadataInput")
+var iA05l = n("ListTableMetadataOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var icIe6 = n("ListWorkGroupsInput")
+var i9fDe = n("ListWorkGroupsOutput")
+var iFxQN = n("PutCapacityAssignmentConfigurationInput")
+var i2VNn = n("PutCapacityAssignmentConfigurationOutput")
+var i6UuP = n("StartCalculationExecutionRequest")
+var iSHmb = n("StartCalculationExecutionResponse")
+var iFDON = n("StartQueryExecutionInput")
+var i4xNb = n("StartQueryExecutionOutput")
+var izx6H = n("StartSessionRequest")
+var iVHzt = n("StartSessionResponse")
+var iuLNT = n("StopCalculationExecutionRequest")
+var iyZnB = n("StopCalculationExecutionResponse")
+var iqa9L = n("StopQueryExecutionInput")
+var iBKSl = n("StopQueryExecutionOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var iid73 = n("TerminateSessionRequest")
+var i223s = n("TerminateSessionResponse")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iaFd4 = n("UpdateCapacityReservationInput")
+var ibENM = n("UpdateCapacityReservationOutput")
+var idA1V = n("UpdateDataCatalogInput")
+var iY45l = n("UpdateDataCatalogOutput")
+var iP0AY = n("UpdateNamedQueryInput")
+var ir0XK = n("UpdateNamedQueryOutput")
+var iAkXn = n("UpdateNotebookInput")
+var ilft5 = n("UpdateNotebookMetadataInput")
+var iGuOi = n("UpdateNotebookMetadataOutput")
+var ijGcd = n("UpdateNotebookOutput")
+var iE46T = n("UpdatePreparedStatementInput")
+var iH9df = n("UpdatePreparedStatementOutput")
+var it3GG = n("UpdateSystemTableConfigurationInput")
+var ifk1x = n("UpdateSystemTableConfigurationOutput")
+var i9o7Z = n("UpdateWorkGroupInput")
+var iHlOI = n("UpdateWorkGroupOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/batch-get-named-queries",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/workgroups/{WorkGroup}/batch-get-prepared-statements",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/batch-get-query-executions",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/capacity-reservations/{Name}/cancel",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/capacity-reservations",
-	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/data-catalogs",
+	URI:  "/capacity-reservations",
 	Code: 200}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/named-queries",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workgroups/{WorkGroup}/notebooks",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workgroups/{WorkGroup}/prepared-statements",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sessions/{SessionId}/presigned-notebook-url",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/system-tables/configurations",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workgroups",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/capacity-reservations/{Name}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/data-catalogs/{Name}",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/named-queries/{NamedQueryId}",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/notebooks/{NotebookId}",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workgroups/{WorkGroup}/prepared-statements/{StatementName}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/system-tables/configurations/{TableName}",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workgroups/{WorkGroup}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/notebooks/{NotebookId}/export",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/calculations/{CalculationExecutionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/calculations/{CalculationExecutionId}/code",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/calculations/{CalculationExecutionId}/status",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/capacity-reservations/{CapacityReservationName}/assignment-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/capacity-reservations/{Name}",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/data-catalogs/{CatalogName}/databases/{DatabaseName}",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/data-catalogs/{Name}",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/named-queries/{NamedQueryId}",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/notebooks/{NotebookId}/metadata",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workgroups/{WorkGroup}/prepared-statements/{StatementName}",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/query-executions/{QueryExecutionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/query-executions/{QueryExecutionId}/results",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/query-executions/{QueryExecutionId}/result-stream",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/query-executions/{QueryExecutionId}/runtime-statistics",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resource-dashboard/{ResourceARN}",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sessions/{SessionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sessions/{SessionId}/endpoint",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sessions/{SessionId}/status",
-	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/system-tables/configurations/{TableName}",
-	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables/{TableName}",
-	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workgroups/{WorkGroup}",
-	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workgroups/{WorkGroup}/notebooks/import",
-	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/application-dpu-sizes",
-	Code: 200}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sessions/{SessionId}/calculations",
-	Code: 200}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/capacity-reservations",
-	Code: 200}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/data-catalogs/{CatalogName}/databases",
-	Code: 200}}, DirectMask: 0x2}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/data-catalogs",
 	Code: 200}}, DirectMask: 0x2}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/engine-versions",
-	Code: 200}}, DirectMask: 0x2}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sessions/{SessionId}/executors",
-	Code: 200}}, DirectMask: 0x2}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/named-queries",
 	Code: 200}}, DirectMask: 0x2}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workgroups/{WorkGroup}/notebooks/list",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workgroups/{WorkGroup}/notebooks",
 	Code: 200}}, DirectMask: 0x2}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/notebooks/{NotebookId}/sessions",
-	Code: 200}}, DirectMask: 0x2}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/workgroups/{WorkGroup}/prepared-statements",
 	Code: 200}}, DirectMask: 0x2}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/query-executions",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sessions/{SessionId}/presigned-notebook-url",
 	Code: 200}}, DirectMask: 0x2}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workgroups/{WorkGroup}/sessions",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/system-tables/configurations",
 	Code: 200}}, DirectMask: 0x2}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/system-tables/statuses",
-	Code: 200}}, DirectMask: 0x2}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables",
-	Code: 200}}, DirectMask: 0x2}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceARN}",
-	Code: 200}}, DirectMask: 0x2}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/workgroups",
 	Code: 200}}, DirectMask: 0x2}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/capacity-reservations/{CapacityReservationName}/assignment-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sessions/{SessionId}/calculations",
-	Code: 200}}, DirectMask: 0x2}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/query-executions",
-	Code: 200}}, DirectMask: 0x2}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workgroups/{WorkGroup}/sessions",
-	Code: 200}}, DirectMask: 0x2}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/calculations/{CalculationExecutionId}/stop",
-	Code: 200}}, DirectMask: 0x2}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/query-executions/{QueryExecutionId}/stop",
-	Code: 200}}, DirectMask: 0x2}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceARN}",
-	Code: 200}}, DirectMask: 0x2}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sessions/{SessionId}/terminate",
-	Code: 200}}, DirectMask: 0x2}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceARN}",
-	Code: 200}}, DirectMask: 0x2}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/capacity-reservations/{Name}",
 	Code: 200}}, DirectMask: 0x2}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/data-catalogs/{Name}",
 	Code: 200}}, DirectMask: 0x2}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/named-queries/{NamedQueryId}",
 	Code: 200}}, DirectMask: 0x2}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/notebooks/{NotebookId}",
 	Code: 200}}, DirectMask: 0x2}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/notebooks/{NotebookId}/metadata",
-	Code: 200}}, DirectMask: 0x2}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/workgroups/{WorkGroup}/prepared-statements/{StatementName}",
 	Code: 200}}, DirectMask: 0x2}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/system-tables/configurations/{TableName}",
 	Code: 200}}, DirectMask: 0x2}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/workgroups/{WorkGroup}",
 	Code: 200}}, DirectMask: 0x2}
-var t76 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t77 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 416}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "DeleteCatalogOnly"}}, DirectMask: 0x10}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RecursiveDeleteOption"}}, DirectMask: 0x10}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "WorkGroup"}}, DirectMask: 0x10}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
-var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "QueryResultType"}}, DirectMask: 0x10}
-var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Range"}}, DirectMask: 0x80}
-var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
-var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
-var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Range"}}, DirectMask: 0x80}
-var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Accept-Ranges"}}, DirectMask: 0x80}
-var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StateFilter"}}, DirectMask: 0x10}
-var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AttributesToGet"}}, DirectMask: 0x10}
-var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ExecutorStateFilter"}}, DirectMask: 0x10}
-var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Expression"}}, DirectMask: 0x10}
-var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TagKeys"}}, DirectMask: 0x10}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/notebooks/{NotebookId}/export",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/calculations/{CalculationExecutionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/calculations/{CalculationExecutionId}/code",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/calculations/{CalculationExecutionId}/status",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/capacity-reservations/{CapacityReservationName}/assignment-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/capacity-reservations/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/data-catalogs/{CatalogName}/databases/{DatabaseName}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/data-catalogs/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/named-queries/{NamedQueryId}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/notebooks/{NotebookId}/metadata",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workgroups/{WorkGroup}/prepared-statements/{StatementName}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/query-executions/{QueryExecutionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/query-executions/{QueryExecutionId}/results",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/query-executions/{QueryExecutionId}/result-stream",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/query-executions/{QueryExecutionId}/runtime-statistics",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resource-dashboard/{ResourceARN}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sessions/{SessionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sessions/{SessionId}/endpoint",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sessions/{SessionId}/status",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/system-tables/configurations/{TableName}",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables/{TableName}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workgroups/{WorkGroup}",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workgroups/{WorkGroup}/notebooks/import",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/application-dpu-sizes",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sessions/{SessionId}/calculations",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/capacity-reservations",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/data-catalogs/{CatalogName}/databases",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/data-catalogs",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/engine-versions",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sessions/{SessionId}/executors",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/named-queries",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workgroups/{WorkGroup}/notebooks/list",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/notebooks/{NotebookId}/sessions",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workgroups/{WorkGroup}/prepared-statements",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/query-executions",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workgroups/{WorkGroup}/sessions",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/system-tables/statuses",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceARN}",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workgroups",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/capacity-reservations/{CapacityReservationName}/assignment-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sessions/{SessionId}/calculations",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/query-executions",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workgroups/{WorkGroup}/sessions",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/calculations/{CalculationExecutionId}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/query-executions/{QueryExecutionId}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceARN}",
+	Code: 200}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sessions/{SessionId}/terminate",
+	Code: 200}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceARN}",
+	Code: 200}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/capacity-reservations/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/data-catalogs/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/named-queries/{NamedQueryId}",
+	Code: 200}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/notebooks/{NotebookId}",
+	Code: 200}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/notebooks/{NotebookId}/metadata",
+	Code: 200}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/workgroups/{WorkGroup}/prepared-statements/{StatementName}",
+	Code: 200}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/system-tables/configurations/{TableName}",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/workgroups/{WorkGroup}",
+	Code: 200}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t78 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 416}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "DeleteCatalogOnly"}}, DirectMask: 0x10}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RecursiveDeleteOption"}}, DirectMask: 0x10}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "WorkGroup"}}, DirectMask: 0x10}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "QueryResultType"}}, DirectMask: 0x10}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Range"}}, DirectMask: 0x80}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Range"}}, DirectMask: 0x80}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Accept-Ranges"}}, DirectMask: 0x80}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StateFilter"}}, DirectMask: 0x10}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AttributesToGet"}}, DirectMask: 0x10}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ExecutorStateFilter"}}, DirectMask: 0x10}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Expression"}}, DirectMask: 0x10}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TagKeys"}}, DirectMask: 0x10}
 
-var mAclConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAclConfiguration_S3AclOption}}
-var mApplicationDPUSizes = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationDPUSizes_ApplicationRuntimeId, &sApplicationDPUSizes_SupportedDPUSizes}}
-var m_ApplicationDPUSizesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplicationDPUSizesList_member}}
-var mAthenaError = smithy.SchemaMembers{List: []*smithy.Schema{&sAthenaError_ErrorCategory, &sAthenaError_ErrorType, &sAthenaError_Retryable, &sAthenaError_ErrorMessage}}
-var mAuthenticationType = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthenticationType_DIRECTORY_IDENTITY}}
-var mCalculationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCalculationConfiguration_CodeBlock}}
-var mCalculationExecutionState = smithy.SchemaMembers{List: []*smithy.Schema{&sCalculationExecutionState_CREATING, &sCalculationExecutionState_CREATED, &sCalculationExecutionState_QUEUED, &sCalculationExecutionState_RUNNING, &sCalculationExecutionState_CANCELING, &sCalculationExecutionState_CANCELED, &sCalculationExecutionState_COMPLETED, &sCalculationExecutionState_FAILED}}
-var mCalculationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCalculationResult_StdOutS3Uri, &sCalculationResult_StdErrorS3Uri, &sCalculationResult_ResultS3Uri, &sCalculationResult_ResultType}}
-var m_CalculationsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CalculationsList_member}}
-var mCalculationStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&sCalculationStatistics_DpuExecutionInMillis, &sCalculationStatistics_Progress}}
-var mCalculationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCalculationStatus_SubmissionDateTime, &sCalculationStatus_CompletionDateTime, &sCalculationStatus_State, &sCalculationStatus_StateChangeReason}}
-var mCalculationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCalculationSummary_CalculationExecutionId, &sCalculationSummary_Description, &sCalculationSummary_Status}}
-var mCapacityAllocation = smithy.SchemaMembers{List: []*smithy.Schema{&sCapacityAllocation_Status, &sCapacityAllocation_StatusMessage, &sCapacityAllocation_RequestTime, &sCapacityAllocation_RequestCompletionTime}}
-var mCapacityAllocationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCapacityAllocationStatus_PENDING, &sCapacityAllocationStatus_SUCCEEDED, &sCapacityAllocationStatus_FAILED}}
-var mCapacityAssignment = smithy.SchemaMembers{List: []*smithy.Schema{&sCapacityAssignment_WorkGroupNames}}
-var mCapacityAssignmentConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCapacityAssignmentConfiguration_CapacityReservationName, &sCapacityAssignmentConfiguration_CapacityAssignments}}
-var m_CapacityAssignmentsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CapacityAssignmentsList_member}}
-var mCapacityReservation = smithy.SchemaMembers{List: []*smithy.Schema{&sCapacityReservation_Name, &sCapacityReservation_Status, &sCapacityReservation_TargetDpus, &sCapacityReservation_AllocatedDpus, &sCapacityReservation_LastAllocation, &sCapacityReservation_LastSuccessfulAllocationTime, &sCapacityReservation_CreationTime}}
-var m_CapacityReservationsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CapacityReservationsList_member}}
-var mCapacityReservationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCapacityReservationStatus_PENDING, &sCapacityReservationStatus_ACTIVE, &sCapacityReservationStatus_CANCELLING, &sCapacityReservationStatus_CANCELLED, &sCapacityReservationStatus_FAILED, &sCapacityReservationStatus_UPDATE_PENDING}}
-var mClassification = smithy.SchemaMembers{List: []*smithy.Schema{&sClassification_Name, &sClassification_Properties}}
-var m_ClassificationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ClassificationList_member}}
-var mCloudWatchLoggingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchLoggingConfiguration_Enabled, &sCloudWatchLoggingConfiguration_LogGroup, &sCloudWatchLoggingConfiguration_LogStreamNamePrefix, &sCloudWatchLoggingConfiguration_LogTypes}}
-var mColumn = smithy.SchemaMembers{List: []*smithy.Schema{&sColumn_Name, &sColumn_Type, &sColumn_Comment}}
-var mColumnInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sColumnInfo_CatalogName, &sColumnInfo_SchemaName, &sColumnInfo_TableName, &sColumnInfo_Name, &sColumnInfo_Label, &sColumnInfo_Type, &sColumnInfo_Precision, &sColumnInfo_Scale, &sColumnInfo_Nullable, &sColumnInfo_CaseSensitive}, Hash: &hColumnInfo}
-var m_ColumnInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ColumnInfoList_member}}
-var m_ColumnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ColumnList_member}}
-var mColumnNullable = smithy.SchemaMembers{List: []*smithy.Schema{&sColumnNullable_NOT_NULL, &sColumnNullable_NULLABLE, &sColumnNullable_UNKNOWN}}
-var mCompatibilityConfidence = smithy.SchemaMembers{List: []*smithy.Schema{&sCompatibilityConfidence_NO_TRANSLATION_NEEDED, &sCompatibilityConfidence_TRANSLATED_TO_TARGET_DIALECT, &sCompatibilityConfidence_TRANSLATION_NEEDS_HUMAN_REVIEW}}
-var mCompatibilityContext = smithy.SchemaMembers{List: []*smithy.Schema{&sCompatibilityContext_Id, &sCompatibilityContext_SourceQueryExecutionId, &sCompatibilityContext_SourceWorkGroup}}
-var mCompatibilityResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCompatibilityResult_Id, &sCompatibilityResult_TargetQuery, &sCompatibilityResult_Status, &sCompatibilityResult_Confidence, &sCompatibilityResult_SourceQueryExecutionId, &sCompatibilityResult_TargetQueryExecutionId, &sCompatibilityResult_TargetQueryExecutionAttempts, &sCompatibilityResult_ResultSummary}}
-var mCompatibilityStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCompatibilityStatus_SUCCEEDED, &sCompatibilityStatus_FAILED}}
-var mConnectionType = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectionType_DYNAMODB, &sConnectionType_MYSQL, &sConnectionType_POSTGRESQL, &sConnectionType_REDSHIFT, &sConnectionType_ORACLE, &sConnectionType_SYNAPSE, &sConnectionType_SQLSERVER, &sConnectionType_DB2, &sConnectionType_OPENSEARCH, &sConnectionType_BIGQUERY, &sConnectionType_GOOGLECLOUDSTORAGE, &sConnectionType_HBASE, &sConnectionType_DOCUMENTDB, &sConnectionType_CMDB, &sConnectionType_TPCDS, &sConnectionType_TIMESTREAM, &sConnectionType_SAPHANA, &sConnectionType_SNOWFLAKE, &sConnectionType_DATALAKEGEN2, &sConnectionType_DB2AS400}, Hash: &hConnectionType}
-var mCustomerContentEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomerContentEncryptionConfiguration_KmsKey}}
-var mDatabase = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabase_Name, &sDatabase_Description, &sDatabase_Parameters}}
-var mDatabaseAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseAttributes_NAME}}
-var m_DatabaseAttributesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatabaseAttributesList_member}}
-var m_DatabaseList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatabaseList_member}}
-var mDataCatalog = smithy.SchemaMembers{List: []*smithy.Schema{&sDataCatalog_Name, &sDataCatalog_Description, &sDataCatalog_Type, &sDataCatalog_Parameters, &sDataCatalog_Status, &sDataCatalog_ConnectionType, &sDataCatalog_Error}}
-var mDataCatalogStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDataCatalogStatus_CREATE_IN_PROGRESS, &sDataCatalogStatus_CREATE_COMPLETE, &sDataCatalogStatus_CREATE_FAILED, &sDataCatalogStatus_CREATE_FAILED_CLEANUP_IN_PROGRESS, &sDataCatalogStatus_CREATE_FAILED_CLEANUP_COMPLETE, &sDataCatalogStatus_CREATE_FAILED_CLEANUP_FAILED, &sDataCatalogStatus_DELETE_IN_PROGRESS, &sDataCatalogStatus_DELETE_COMPLETE, &sDataCatalogStatus_DELETE_FAILED}, Hash: &hDataCatalogStatus}
-var mDataCatalogSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDataCatalogSummary_CatalogName, &sDataCatalogSummary_Type, &sDataCatalogSummary_Status, &sDataCatalogSummary_ConnectionType, &sDataCatalogSummary_Error}}
-var m_DataCatalogSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataCatalogSummaryList_member}}
-var mDataCatalogType = smithy.SchemaMembers{List: []*smithy.Schema{&sDataCatalogType_LAMBDA, &sDataCatalogType_GLUE, &sDataCatalogType_HIVE, &sDataCatalogType_FEDERATED}}
-var mDatum = smithy.SchemaMembers{List: []*smithy.Schema{&sDatum_VarCharValue}}
-var m_datumList = smithy.SchemaMembers{List: []*smithy.Schema{&s_datumList_member}}
-var mEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfiguration_EncryptionOption, &sEncryptionConfiguration_KmsKey}}
-var mEncryptionOption = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionOption_SSE_S3, &sEncryptionOption_SSE_KMS, &sEncryptionOption_CSE_KMS}}
-var mEngineConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEngineConfiguration_CoordinatorDpuSize, &sEngineConfiguration_MaxConcurrentDpus, &sEngineConfiguration_DefaultExecutorDpuSize, &sEngineConfiguration_AdditionalConfigs, &sEngineConfiguration_SparkProperties, &sEngineConfiguration_Classifications}}
-var mEngineVersion = smithy.SchemaMembers{List: []*smithy.Schema{&sEngineVersion_SelectedEngineVersion, &sEngineVersion_EffectiveEngineVersion}}
-var m_EngineVersionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EngineVersionsList_member}}
-var m_ExecutionParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExecutionParameters_member}}
-var mExecutorsSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sExecutorsSummary_ExecutorId, &sExecutorsSummary_ExecutorType, &sExecutorsSummary_StartDateTime, &sExecutorsSummary_TerminationDateTime, &sExecutorsSummary_ExecutorState, &sExecutorsSummary_ExecutorSize}}
-var m_ExecutorsSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExecutorsSummaryList_member}}
-var mExecutorState = smithy.SchemaMembers{List: []*smithy.Schema{&sExecutorState_CREATING, &sExecutorState_CREATED, &sExecutorState_REGISTERED, &sExecutorState_TERMINATING, &sExecutorState_TERMINATED, &sExecutorState_FAILED}}
-var mExecutorType = smithy.SchemaMembers{List: []*smithy.Schema{&sExecutorType_COORDINATOR, &sExecutorType_GATEWAY, &sExecutorType_WORKER}}
-var mFilterDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterDefinition_Name}}
-var mIdentityCenterConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityCenterConfiguration_EnableIdentityCenter, &sIdentityCenterConfiguration_IdentityCenterInstanceArn}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mInvalidRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidRequestException_AthenaErrorCode, &sInvalidRequestException_Message}}
-var m_LogTypesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogTypesMap_key, &s_LogTypesMap_value}}
-var m_LogTypeValuesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogTypeValuesList_member}}
-var mManagedLoggingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedLoggingConfiguration_Enabled, &sManagedLoggingConfiguration_KmsKey}}
-var mManagedQueryResultsConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedQueryResultsConfiguration_Enabled, &sManagedQueryResultsConfiguration_EncryptionConfiguration}}
-var mManagedQueryResultsConfigurationUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedQueryResultsConfigurationUpdates_Enabled, &sManagedQueryResultsConfigurationUpdates_EncryptionConfiguration, &sManagedQueryResultsConfigurationUpdates_RemoveEncryptionConfiguration}}
-var mManagedQueryResultsEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedQueryResultsEncryptionConfiguration_KmsKey}}
-var mMetadataException = smithy.SchemaMembers{List: []*smithy.Schema{&sMetadataException_Message}}
-var mMonitoringConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMonitoringConfiguration_CloudWatchLoggingConfiguration, &sMonitoringConfiguration_ManagedLoggingConfiguration, &sMonitoringConfiguration_S3LoggingConfiguration}}
-var mNamedQuery = smithy.SchemaMembers{List: []*smithy.Schema{&sNamedQuery_Name, &sNamedQuery_Description, &sNamedQuery_Database, &sNamedQuery_QueryString, &sNamedQuery_NamedQueryId, &sNamedQuery_WorkGroup, &sNamedQuery_CompatibilityResult}}
-var mNamedQueryCompatibilityResult = smithy.SchemaMembers{List: []*smithy.Schema{&sNamedQueryCompatibilityResult_Id, &sNamedQueryCompatibilityResult_TargetQuery, &sNamedQueryCompatibilityResult_Status, &sNamedQueryCompatibilityResult_Confidence, &sNamedQueryCompatibilityResult_ResultSummary}}
-var m_NamedQueryIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NamedQueryIdList_member}}
-var m_NamedQueryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NamedQueryList_member}}
-var mNotebookMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sNotebookMetadata_NotebookId, &sNotebookMetadata_Name, &sNotebookMetadata_WorkGroup, &sNotebookMetadata_CreationTime, &sNotebookMetadata_Type, &sNotebookMetadata_LastModifiedTime}}
-var m_NotebookMetadataArray = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotebookMetadataArray_member}}
-var m_NotebookSessionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotebookSessionsList_member}}
-var mNotebookSessionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sNotebookSessionSummary_SessionId, &sNotebookSessionSummary_CreationTime}}
-var mNotebookType = smithy.SchemaMembers{List: []*smithy.Schema{&sNotebookType_IPYNB}}
-var m_ParametersMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParametersMap_key, &s_ParametersMap_value}}
-var mPreparedStatement = smithy.SchemaMembers{List: []*smithy.Schema{&sPreparedStatement_StatementName, &sPreparedStatement_QueryStatement, &sPreparedStatement_WorkGroupName, &sPreparedStatement_Description, &sPreparedStatement_LastModifiedTime}}
-var m_PreparedStatementDetailsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PreparedStatementDetailsList_member}}
-var m_PreparedStatementNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PreparedStatementNameList_member}}
-var m_PreparedStatementsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PreparedStatementsList_member}}
-var mPreparedStatementSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPreparedStatementSummary_StatementName, &sPreparedStatementSummary_LastModifiedTime}}
-var mQueryExecution = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryExecution_QueryExecutionId, &sQueryExecution_Query, &sQueryExecution_StatementType, &sQueryExecution_ManagedQueryResultsConfiguration, &sQueryExecution_ResultConfiguration, &sQueryExecution_ResultReuseConfiguration, &sQueryExecution_QueryExecutionContext, &sQueryExecution_Status, &sQueryExecution_Statistics, &sQueryExecution_WorkGroup, &sQueryExecution_EngineVersion, &sQueryExecution_ExecutionParameters, &sQueryExecution_SubstatementType, &sQueryExecution_QueryResultsS3AccessGrantsConfiguration, &sQueryExecution_EngineConfiguration, &sQueryExecution_CompatibilityResult, &sQueryExecution_CompatibilityContext}, Hash: &hQueryExecution}
-var mQueryExecutionContext = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryExecutionContext_Database, &sQueryExecutionContext_Catalog}}
-var m_QueryExecutionIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryExecutionIdList_member}}
-var m_QueryExecutionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryExecutionList_member}}
-var mQueryExecutionState = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryExecutionState_QUEUED, &sQueryExecutionState_RUNNING, &sQueryExecutionState_SUCCEEDED, &sQueryExecutionState_FAILED, &sQueryExecutionState_CANCELLED}}
-var mQueryExecutionStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryExecutionStatistics_EngineExecutionTimeInMillis, &sQueryExecutionStatistics_DataScannedInBytes, &sQueryExecutionStatistics_DataManifestLocation, &sQueryExecutionStatistics_TotalExecutionTimeInMillis, &sQueryExecutionStatistics_QueryQueueTimeInMillis, &sQueryExecutionStatistics_ServicePreProcessingTimeInMillis, &sQueryExecutionStatistics_QueryPlanningTimeInMillis, &sQueryExecutionStatistics_ServiceProcessingTimeInMillis, &sQueryExecutionStatistics_ResultReuseInformation, &sQueryExecutionStatistics_DpuCount, &sQueryExecutionStatistics_DpuConsumedInMillis}, Hash: &hQueryExecutionStatistics}
-var mQueryExecutionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryExecutionStatus_State, &sQueryExecutionStatus_StateChangeReason, &sQueryExecutionStatus_SubmissionDateTime, &sQueryExecutionStatus_CompletionDateTime, &sQueryExecutionStatus_AthenaError}}
-var mQueryResultsS3AccessGrantsConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryResultsS3AccessGrantsConfiguration_EnableS3AccessGrants, &sQueryResultsS3AccessGrantsConfiguration_CreateUserLevelPrefix, &sQueryResultsS3AccessGrantsConfiguration_AuthenticationType}}
-var mQueryResultType = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryResultType_DATA_MANIFEST, &sQueryResultType_DATA_ROWS}}
-var mQueryRuntimeStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryRuntimeStatistics_Timeline, &sQueryRuntimeStatistics_Rows, &sQueryRuntimeStatistics_OutputStage}}
-var mQueryRuntimeStatisticsRows = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryRuntimeStatisticsRows_InputRows, &sQueryRuntimeStatisticsRows_InputBytes, &sQueryRuntimeStatisticsRows_OutputBytes, &sQueryRuntimeStatisticsRows_OutputRows}}
-var mQueryRuntimeStatisticsTimeline = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryRuntimeStatisticsTimeline_QueryQueueTimeInMillis, &sQueryRuntimeStatisticsTimeline_ServicePreProcessingTimeInMillis, &sQueryRuntimeStatisticsTimeline_QueryPlanningTimeInMillis, &sQueryRuntimeStatisticsTimeline_EngineExecutionTimeInMillis, &sQueryRuntimeStatisticsTimeline_ServiceProcessingTimeInMillis, &sQueryRuntimeStatisticsTimeline_TotalExecutionTimeInMillis}}
-var mQueryStage = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryStage_StageId, &sQueryStage_State, &sQueryStage_OutputBytes, &sQueryStage_OutputRows, &sQueryStage_InputBytes, &sQueryStage_InputRows, &sQueryStage_ExecutionTime, &sQueryStage_QueryStagePlan, &sQueryStage_SubStages}, Hash: &hQueryStage}
-var mQueryStagePlanNode = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryStagePlanNode_Name, &sQueryStagePlanNode_Identifier, &sQueryStagePlanNode_Children, &sQueryStagePlanNode_RemoteSources}}
-var m_QueryStagePlanNodes = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryStagePlanNodes_member}}
-var m_QueryStages = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryStages_member}}
-var mRangeNotSatisfiableException = smithy.SchemaMembers{List: []*smithy.Schema{&sRangeNotSatisfiableException_Message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_ResourceName}}
-var mResultConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sResultConfiguration_OutputLocation, &sResultConfiguration_EncryptionConfiguration, &sResultConfiguration_ExpectedBucketOwner, &sResultConfiguration_AclConfiguration}}
-var mResultConfigurationUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&sResultConfigurationUpdates_OutputLocation, &sResultConfigurationUpdates_RemoveOutputLocation, &sResultConfigurationUpdates_EncryptionConfiguration, &sResultConfigurationUpdates_RemoveEncryptionConfiguration, &sResultConfigurationUpdates_ExpectedBucketOwner, &sResultConfigurationUpdates_RemoveExpectedBucketOwner, &sResultConfigurationUpdates_AclConfiguration, &sResultConfigurationUpdates_RemoveAclConfiguration}}
-var mResultReuseByAgeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sResultReuseByAgeConfiguration_Enabled, &sResultReuseByAgeConfiguration_MaxAgeInMinutes}}
-var mResultReuseConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sResultReuseConfiguration_ResultReuseByAgeConfiguration}}
-var mResultReuseInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sResultReuseInformation_ReusedPreviousResult}}
-var mResultSet = smithy.SchemaMembers{List: []*smithy.Schema{&sResultSet_Rows, &sResultSet_ResultSetMetadata}}
-var mResultSetMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sResultSetMetadata_ColumnInfo}}
-var mRow = smithy.SchemaMembers{List: []*smithy.Schema{&sRow_Data}}
-var m_RowList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RowList_member}}
-var mS3AclOption = smithy.SchemaMembers{List: []*smithy.Schema{&sS3AclOption_BUCKET_OWNER_FULL_CONTROL}}
-var mS3LoggingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sS3LoggingConfiguration_Enabled, &sS3LoggingConfiguration_KmsKey, &sS3LoggingConfiguration_LogLocation}}
-var mSessionAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionAlreadyExistsException_Message}}
-var mSessionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionConfiguration_ExecutionRole, &sSessionConfiguration_WorkingDirectory, &sSessionConfiguration_IdleTimeoutSeconds, &sSessionConfiguration_SessionIdleTimeoutInMinutes, &sSessionConfiguration_EncryptionConfiguration}}
-var m_SessionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SessionsList_member}}
-var mSessionState = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionState_CREATING, &sSessionState_CREATED, &sSessionState_IDLE, &sSessionState_BUSY, &sSessionState_TERMINATING, &sSessionState_TERMINATED, &sSessionState_DEGRADED, &sSessionState_FAILED}}
-var mSessionStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionStatistics_DpuExecutionInMillis}}
-var mSessionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionStatus_StartDateTime, &sSessionStatus_LastModifiedDateTime, &sSessionStatus_EndDateTime, &sSessionStatus_IdleSinceDateTime, &sSessionStatus_State, &sSessionStatus_StateChangeReason}}
-var mSessionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionSummary_SessionId, &sSessionSummary_Description, &sSessionSummary_EngineVersion, &sSessionSummary_NotebookVersion, &sSessionSummary_Status}}
-var mStatementType = smithy.SchemaMembers{List: []*smithy.Schema{&sStatementType_DDL, &sStatementType_DML, &sStatementType_UTILITY}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var m_SupportedDPUSizeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SupportedDPUSizeList_member}}
-var mSystemTableName = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemTableName_ALL}}
-var mSystemTableStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemTableStatus_TableName, &sSystemTableStatus_Enabled}}
-var m_SystemTableStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SystemTableStatusList_member}}
-var mSystemTableType = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemTableType_QUERY_EXECUTIONS}}
-var mTableAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sTableAttributes_NAME, &sTableAttributes_TABLE_TYPE}}
-var m_TableAttributesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TableAttributesList_member}}
-var mTableMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sTableMetadata_Name, &sTableMetadata_CreateTime, &sTableMetadata_LastAccessTime, &sTableMetadata_TableType, &sTableMetadata_Columns, &sTableMetadata_PartitionKeys, &sTableMetadata_Parameters}}
-var m_TableMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TableMetadataList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var m_TargetQueryAttemptsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TargetQueryAttemptsList_member}}
-var mThrottleReason = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottleReason_CONCURRENT_QUERY_LIMIT_EXCEEDED}}
-var mTooManyRequestsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyRequestsException_Message, &sTooManyRequestsException_Reason}}
-var mUnprocessedNamedQueryId = smithy.SchemaMembers{List: []*smithy.Schema{&sUnprocessedNamedQueryId_NamedQueryId, &sUnprocessedNamedQueryId_ErrorCode, &sUnprocessedNamedQueryId_ErrorMessage}}
-var m_UnprocessedNamedQueryIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UnprocessedNamedQueryIdList_member}}
-var mUnprocessedPreparedStatementName = smithy.SchemaMembers{List: []*smithy.Schema{&sUnprocessedPreparedStatementName_StatementName, &sUnprocessedPreparedStatementName_ErrorCode, &sUnprocessedPreparedStatementName_ErrorMessage}}
-var m_UnprocessedPreparedStatementNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UnprocessedPreparedStatementNameList_member}}
-var mUnprocessedQueryExecutionId = smithy.SchemaMembers{List: []*smithy.Schema{&sUnprocessedQueryExecutionId_QueryExecutionId, &sUnprocessedQueryExecutionId_ErrorCode, &sUnprocessedQueryExecutionId_ErrorMessage}}
-var m_UnprocessedQueryExecutionIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UnprocessedQueryExecutionIdList_member}}
-var mWorkGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkGroup_Name, &sWorkGroup_State, &sWorkGroup_Configuration, &sWorkGroup_Description, &sWorkGroup_CreationTime, &sWorkGroup_IdentityCenterApplicationArn}}
-var mWorkGroupConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkGroupConfiguration_ResultConfiguration, &sWorkGroupConfiguration_ManagedQueryResultsConfiguration, &sWorkGroupConfiguration_EnforceWorkGroupConfiguration, &sWorkGroupConfiguration_PublishCloudWatchMetricsEnabled, &sWorkGroupConfiguration_BytesScannedCutoffPerQuery, &sWorkGroupConfiguration_RequesterPaysEnabled, &sWorkGroupConfiguration_EngineVersion, &sWorkGroupConfiguration_AdditionalConfiguration, &sWorkGroupConfiguration_ExecutionRole, &sWorkGroupConfiguration_MonitoringConfiguration, &sWorkGroupConfiguration_EngineConfiguration, &sWorkGroupConfiguration_CustomerContentEncryptionConfiguration, &sWorkGroupConfiguration_EnableMinimumEncryptionConfiguration, &sWorkGroupConfiguration_IdentityCenterConfiguration, &sWorkGroupConfiguration_QueryResultsS3AccessGrantsConfiguration, &sWorkGroupConfiguration_SystemTableStatuses}, Hash: &hWorkGroupConfiguration}
-var mWorkGroupConfigurationUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkGroupConfigurationUpdates_EnforceWorkGroupConfiguration, &sWorkGroupConfigurationUpdates_ResultConfigurationUpdates, &sWorkGroupConfigurationUpdates_ManagedQueryResultsConfigurationUpdates, &sWorkGroupConfigurationUpdates_PublishCloudWatchMetricsEnabled, &sWorkGroupConfigurationUpdates_BytesScannedCutoffPerQuery, &sWorkGroupConfigurationUpdates_RemoveBytesScannedCutoffPerQuery, &sWorkGroupConfigurationUpdates_RequesterPaysEnabled, &sWorkGroupConfigurationUpdates_EngineVersion, &sWorkGroupConfigurationUpdates_RemoveCustomerContentEncryptionConfiguration, &sWorkGroupConfigurationUpdates_AdditionalConfiguration, &sWorkGroupConfigurationUpdates_ExecutionRole, &sWorkGroupConfigurationUpdates_CustomerContentEncryptionConfiguration, &sWorkGroupConfigurationUpdates_EnableMinimumEncryptionConfiguration, &sWorkGroupConfigurationUpdates_QueryResultsS3AccessGrantsConfiguration, &sWorkGroupConfigurationUpdates_MonitoringConfiguration, &sWorkGroupConfigurationUpdates_EngineConfiguration}, Hash: &hWorkGroupConfigurationUpdates}
-var m_WorkGroupNamesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkGroupNamesList_member}}
-var m_WorkGroupsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkGroupsList_member}}
-var mWorkGroupState = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkGroupState_ENABLED, &sWorkGroupState_DISABLED}}
-var mWorkGroupSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkGroupSummary_Name, &sWorkGroupSummary_State, &sWorkGroupSummary_Description, &sWorkGroupSummary_CreationTime, &sWorkGroupSummary_EngineVersion, &sWorkGroupSummary_IdentityCenterApplicationArn}}
-var mBatchGetNamedQueryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetNamedQueryInput_NamedQueryIds}}
-var mBatchGetNamedQueryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetNamedQueryOutput_NamedQueries, &sBatchGetNamedQueryOutput_UnprocessedNamedQueryIds}}
-var mBatchGetPreparedStatementInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetPreparedStatementInput_PreparedStatementNames, &sBatchGetPreparedStatementInput_WorkGroup}}
-var mBatchGetPreparedStatementOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetPreparedStatementOutput_PreparedStatements, &sBatchGetPreparedStatementOutput_UnprocessedPreparedStatementNames}}
-var mBatchGetQueryExecutionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetQueryExecutionInput_QueryExecutionIds}}
-var mBatchGetQueryExecutionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetQueryExecutionOutput_QueryExecutions, &sBatchGetQueryExecutionOutput_UnprocessedQueryExecutionIds}}
-var mCancelCapacityReservationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelCapacityReservationInput_Name}}
-var mCreateCapacityReservationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCapacityReservationInput_TargetDpus, &sCreateCapacityReservationInput_Name, &sCreateCapacityReservationInput_Tags}}
-var mCreateDataCatalogInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataCatalogInput_Name, &sCreateDataCatalogInput_Type, &sCreateDataCatalogInput_Description, &sCreateDataCatalogInput_Parameters, &sCreateDataCatalogInput_Tags}}
-var mCreateDataCatalogOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataCatalogOutput_DataCatalog}}
-var mCreateNamedQueryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNamedQueryInput_Name, &sCreateNamedQueryInput_Description, &sCreateNamedQueryInput_Database, &sCreateNamedQueryInput_QueryString, &sCreateNamedQueryInput_ClientRequestToken, &sCreateNamedQueryInput_WorkGroup}}
-var mCreateNamedQueryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNamedQueryOutput_NamedQueryId}}
-var mCreateNotebookInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNotebookInput_WorkGroup, &sCreateNotebookInput_Name, &sCreateNotebookInput_ClientRequestToken}}
-var mCreateNotebookOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNotebookOutput_NotebookId}}
-var mCreatePreparedStatementInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePreparedStatementInput_StatementName, &sCreatePreparedStatementInput_WorkGroup, &sCreatePreparedStatementInput_QueryStatement, &sCreatePreparedStatementInput_Description}}
-var mCreatePresignedNotebookUrlRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePresignedNotebookUrlRequest_SessionId}}
-var mCreatePresignedNotebookUrlResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePresignedNotebookUrlResponse_NotebookUrl, &sCreatePresignedNotebookUrlResponse_AuthToken, &sCreatePresignedNotebookUrlResponse_AuthTokenExpirationTime}}
-var mCreateSystemTableConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSystemTableConfigurationInput_ClientRequestToken, &sCreateSystemTableConfigurationInput_TableName, &sCreateSystemTableConfigurationInput_KmsKeyArn, &sCreateSystemTableConfigurationInput_Tags}}
-var mCreateSystemTableConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSystemTableConfigurationOutput_TableName, &sCreateSystemTableConfigurationOutput_KmsKeyArn, &sCreateSystemTableConfigurationOutput_CreatedAt, &sCreateSystemTableConfigurationOutput_LastModifiedAt}}
-var mCreateWorkGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkGroupInput_Name, &sCreateWorkGroupInput_Configuration, &sCreateWorkGroupInput_Description, &sCreateWorkGroupInput_Tags}}
-var mDeleteCapacityReservationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCapacityReservationInput_Name}}
-var mDeleteDataCatalogInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataCatalogInput_Name, &sDeleteDataCatalogInput_DeleteCatalogOnly}}
-var mDeleteDataCatalogOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataCatalogOutput_DataCatalog}}
-var mDeleteNamedQueryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteNamedQueryInput_NamedQueryId}}
-var mDeleteNotebookInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteNotebookInput_NotebookId}}
-var mDeletePreparedStatementInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePreparedStatementInput_StatementName, &sDeletePreparedStatementInput_WorkGroup}}
-var mDeleteSystemTableConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSystemTableConfigurationInput_TableName}}
-var mDeleteWorkGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkGroupInput_WorkGroup, &sDeleteWorkGroupInput_RecursiveDeleteOption}}
-var mExportNotebookInput = smithy.SchemaMembers{List: []*smithy.Schema{&sExportNotebookInput_NotebookId}}
-var mExportNotebookOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sExportNotebookOutput_NotebookMetadata, &sExportNotebookOutput_Payload}}
-var mGetCalculationExecutionCodeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCalculationExecutionCodeRequest_CalculationExecutionId}}
-var mGetCalculationExecutionCodeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCalculationExecutionCodeResponse_CodeBlock}}
-var mGetCalculationExecutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCalculationExecutionRequest_CalculationExecutionId}}
-var mGetCalculationExecutionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCalculationExecutionResponse_CalculationExecutionId, &sGetCalculationExecutionResponse_SessionId, &sGetCalculationExecutionResponse_Description, &sGetCalculationExecutionResponse_WorkingDirectory, &sGetCalculationExecutionResponse_Status, &sGetCalculationExecutionResponse_Statistics, &sGetCalculationExecutionResponse_Result}}
-var mGetCalculationExecutionStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCalculationExecutionStatusRequest_CalculationExecutionId}}
-var mGetCalculationExecutionStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCalculationExecutionStatusResponse_Status, &sGetCalculationExecutionStatusResponse_Statistics}}
-var mGetCapacityAssignmentConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCapacityAssignmentConfigurationInput_CapacityReservationName}}
-var mGetCapacityAssignmentConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCapacityAssignmentConfigurationOutput_CapacityAssignmentConfiguration}}
-var mGetCapacityReservationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCapacityReservationInput_Name}}
-var mGetCapacityReservationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCapacityReservationOutput_CapacityReservation}}
-var mGetDatabaseInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDatabaseInput_CatalogName, &sGetDatabaseInput_DatabaseName, &sGetDatabaseInput_WorkGroup}}
-var mGetDatabaseOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDatabaseOutput_Database}}
-var mGetDataCatalogInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataCatalogInput_Name, &sGetDataCatalogInput_WorkGroup}}
-var mGetDataCatalogOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataCatalogOutput_DataCatalog}}
-var mGetNamedQueryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNamedQueryInput_NamedQueryId}}
-var mGetNamedQueryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNamedQueryOutput_NamedQuery}}
-var mGetNotebookMetadataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNotebookMetadataInput_NotebookId}}
-var mGetNotebookMetadataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNotebookMetadataOutput_NotebookMetadata}}
-var mGetPreparedStatementInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPreparedStatementInput_StatementName, &sGetPreparedStatementInput_WorkGroup}}
-var mGetPreparedStatementOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPreparedStatementOutput_PreparedStatement}}
-var mGetQueryExecutionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryExecutionInput_QueryExecutionId}}
-var mGetQueryExecutionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryExecutionOutput_QueryExecution}}
-var mGetQueryResultsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultsInput_QueryExecutionId, &sGetQueryResultsInput_NextToken, &sGetQueryResultsInput_MaxResults, &sGetQueryResultsInput_QueryResultType}}
-var mGetQueryResultsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultsOutput_UpdateCount, &sGetQueryResultsOutput_ResultSet, &sGetQueryResultsOutput_NextToken}}
-var mGetQueryResultStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultStreamInput_QueryExecutionId, &sGetQueryResultStreamInput_Range}}
-var mGetQueryResultStreamOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultStreamOutput_Body, &sGetQueryResultStreamOutput_ContentType, &sGetQueryResultStreamOutput_ContentRange, &sGetQueryResultStreamOutput_AcceptRanges}}
-var mGetQueryRuntimeStatisticsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryRuntimeStatisticsInput_QueryExecutionId}}
-var mGetQueryRuntimeStatisticsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryRuntimeStatisticsOutput_QueryRuntimeStatistics}}
-var mGetResourceDashboardRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceDashboardRequest_ResourceARN}}
-var mGetResourceDashboardResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceDashboardResponse_Url}}
-var mGetSessionEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSessionEndpointRequest_SessionId}}
-var mGetSessionEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSessionEndpointResponse_EndpointUrl, &sGetSessionEndpointResponse_AuthToken, &sGetSessionEndpointResponse_AuthTokenExpirationTime}}
-var mGetSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSessionRequest_SessionId}}
-var mGetSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSessionResponse_SessionId, &sGetSessionResponse_Description, &sGetSessionResponse_WorkGroup, &sGetSessionResponse_EngineVersion, &sGetSessionResponse_EngineConfiguration, &sGetSessionResponse_NotebookVersion, &sGetSessionResponse_MonitoringConfiguration, &sGetSessionResponse_SessionConfiguration, &sGetSessionResponse_Status, &sGetSessionResponse_Statistics}, Hash: &hGetSessionResponse}
-var mGetSessionStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSessionStatusRequest_SessionId}}
-var mGetSessionStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSessionStatusResponse_SessionId, &sGetSessionStatusResponse_Status}}
-var mGetSystemTableConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSystemTableConfigurationInput_TableName}}
-var mGetSystemTableConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSystemTableConfigurationOutput_TableName, &sGetSystemTableConfigurationOutput_KmsKeyArn, &sGetSystemTableConfigurationOutput_CreatedAt, &sGetSystemTableConfigurationOutput_LastModifiedAt}}
-var mGetTableMetadataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTableMetadataInput_CatalogName, &sGetTableMetadataInput_DatabaseName, &sGetTableMetadataInput_TableName, &sGetTableMetadataInput_WorkGroup}}
-var mGetTableMetadataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTableMetadataOutput_TableMetadata}}
-var mGetWorkGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWorkGroupInput_WorkGroup}}
-var mGetWorkGroupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWorkGroupOutput_WorkGroup}}
-var mImportNotebookInput = smithy.SchemaMembers{List: []*smithy.Schema{&sImportNotebookInput_WorkGroup, &sImportNotebookInput_Name, &sImportNotebookInput_Payload, &sImportNotebookInput_Type, &sImportNotebookInput_NotebookS3LocationUri, &sImportNotebookInput_ClientRequestToken}}
-var mImportNotebookOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sImportNotebookOutput_NotebookId}}
-var mListApplicationDPUSizesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationDPUSizesInput_MaxResults, &sListApplicationDPUSizesInput_NextToken}}
-var mListApplicationDPUSizesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationDPUSizesOutput_ApplicationDPUSizes, &sListApplicationDPUSizesOutput_NextToken}}
-var mListCalculationExecutionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCalculationExecutionsRequest_SessionId, &sListCalculationExecutionsRequest_StateFilter, &sListCalculationExecutionsRequest_MaxResults, &sListCalculationExecutionsRequest_NextToken}}
-var mListCalculationExecutionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCalculationExecutionsResponse_NextToken, &sListCalculationExecutionsResponse_Calculations}}
-var mListCapacityReservationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListCapacityReservationsInput_NextToken, &sListCapacityReservationsInput_MaxResults}}
-var mListCapacityReservationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListCapacityReservationsOutput_NextToken, &sListCapacityReservationsOutput_CapacityReservations}}
-var mListDatabasesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatabasesInput_CatalogName, &sListDatabasesInput_NextToken, &sListDatabasesInput_MaxResults, &sListDatabasesInput_WorkGroup, &sListDatabasesInput_AttributesToGet}}
-var mListDatabasesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatabasesOutput_DatabaseList, &sListDatabasesOutput_NextToken}}
-var mListDataCatalogsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataCatalogsInput_NextToken, &sListDataCatalogsInput_MaxResults, &sListDataCatalogsInput_WorkGroup}}
-var mListDataCatalogsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataCatalogsOutput_DataCatalogsSummary, &sListDataCatalogsOutput_NextToken}}
-var mListEngineVersionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEngineVersionsInput_NextToken, &sListEngineVersionsInput_MaxResults}}
-var mListEngineVersionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEngineVersionsOutput_EngineVersions, &sListEngineVersionsOutput_NextToken}}
-var mListExecutorsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListExecutorsRequest_SessionId, &sListExecutorsRequest_ExecutorStateFilter, &sListExecutorsRequest_MaxResults, &sListExecutorsRequest_NextToken}}
-var mListExecutorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListExecutorsResponse_SessionId, &sListExecutorsResponse_NextToken, &sListExecutorsResponse_ExecutorsSummary}}
-var mListNamedQueriesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListNamedQueriesInput_NextToken, &sListNamedQueriesInput_MaxResults, &sListNamedQueriesInput_WorkGroup}}
-var mListNamedQueriesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListNamedQueriesOutput_NamedQueryIds, &sListNamedQueriesOutput_NextToken}}
-var mListNotebookMetadataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotebookMetadataInput_Filters, &sListNotebookMetadataInput_NextToken, &sListNotebookMetadataInput_MaxResults, &sListNotebookMetadataInput_WorkGroup}}
-var mListNotebookMetadataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotebookMetadataOutput_NextToken, &sListNotebookMetadataOutput_NotebookMetadataList}}
-var mListNotebookSessionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotebookSessionsRequest_NotebookId, &sListNotebookSessionsRequest_MaxResults, &sListNotebookSessionsRequest_NextToken}}
-var mListNotebookSessionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotebookSessionsResponse_NotebookSessionsList, &sListNotebookSessionsResponse_NextToken}}
-var mListPreparedStatementsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPreparedStatementsInput_WorkGroup, &sListPreparedStatementsInput_NextToken, &sListPreparedStatementsInput_MaxResults}}
-var mListPreparedStatementsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPreparedStatementsOutput_PreparedStatements, &sListPreparedStatementsOutput_NextToken}}
-var mListQueryExecutionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListQueryExecutionsInput_NextToken, &sListQueryExecutionsInput_MaxResults, &sListQueryExecutionsInput_WorkGroup}}
-var mListQueryExecutionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListQueryExecutionsOutput_QueryExecutionIds, &sListQueryExecutionsOutput_NextToken}}
-var mListSessionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSessionsRequest_WorkGroup, &sListSessionsRequest_StateFilter, &sListSessionsRequest_MaxResults, &sListSessionsRequest_NextToken}}
-var mListSessionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSessionsResponse_NextToken, &sListSessionsResponse_Sessions}}
-var mListSystemTableStatusesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSystemTableStatusesInput_NextToken, &sListSystemTableStatusesInput_MaxResults}}
-var mListSystemTableStatusesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSystemTableStatusesOutput_Items, &sListSystemTableStatusesOutput_NextToken}}
-var mListTableMetadataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTableMetadataInput_CatalogName, &sListTableMetadataInput_DatabaseName, &sListTableMetadataInput_Expression, &sListTableMetadataInput_NextToken, &sListTableMetadataInput_MaxResults, &sListTableMetadataInput_WorkGroup, &sListTableMetadataInput_AttributesToGet}}
-var mListTableMetadataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTableMetadataOutput_TableMetadataList, &sListTableMetadataOutput_NextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_ResourceARN, &sListTagsForResourceInput_NextToken, &sListTagsForResourceInput_MaxResults}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_Tags, &sListTagsForResourceOutput_NextToken}}
-var mListWorkGroupsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkGroupsInput_NextToken, &sListWorkGroupsInput_MaxResults}}
-var mListWorkGroupsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkGroupsOutput_WorkGroups, &sListWorkGroupsOutput_NextToken}}
-var mPutCapacityAssignmentConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutCapacityAssignmentConfigurationInput_CapacityReservationName, &sPutCapacityAssignmentConfigurationInput_CapacityAssignments}}
-var mStartCalculationExecutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCalculationExecutionRequest_SessionId, &sStartCalculationExecutionRequest_Description, &sStartCalculationExecutionRequest_CalculationConfiguration, &sStartCalculationExecutionRequest_CodeBlock, &sStartCalculationExecutionRequest_ClientRequestToken}}
-var mStartCalculationExecutionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCalculationExecutionResponse_CalculationExecutionId, &sStartCalculationExecutionResponse_State}}
-var mStartQueryExecutionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQueryExecutionInput_QueryString, &sStartQueryExecutionInput_ClientRequestToken, &sStartQueryExecutionInput_QueryExecutionContext, &sStartQueryExecutionInput_ResultConfiguration, &sStartQueryExecutionInput_WorkGroup, &sStartQueryExecutionInput_ExecutionParameters, &sStartQueryExecutionInput_ResultReuseConfiguration, &sStartQueryExecutionInput_EngineConfiguration, &sStartQueryExecutionInput_EngineVersion}, Hash: &hStartQueryExecutionInput}
-var mStartQueryExecutionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQueryExecutionOutput_QueryExecutionId}}
-var mStartSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSessionRequest_Description, &sStartSessionRequest_WorkGroup, &sStartSessionRequest_EngineConfiguration, &sStartSessionRequest_ExecutionRole, &sStartSessionRequest_MonitoringConfiguration, &sStartSessionRequest_NotebookVersion, &sStartSessionRequest_SessionIdleTimeoutInMinutes, &sStartSessionRequest_ClientRequestToken, &sStartSessionRequest_Tags, &sStartSessionRequest_CopyWorkGroupTags}, Hash: &hStartSessionRequest}
-var mStartSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSessionResponse_SessionId, &sStartSessionResponse_State}}
-var mStopCalculationExecutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopCalculationExecutionRequest_CalculationExecutionId}}
-var mStopCalculationExecutionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStopCalculationExecutionResponse_State}}
-var mStopQueryExecutionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopQueryExecutionInput_QueryExecutionId}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_ResourceARN, &sTagResourceInput_Tags}}
-var mTerminateSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminateSessionRequest_SessionId}}
-var mTerminateSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminateSessionResponse_State}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_ResourceARN, &sUntagResourceInput_TagKeys}}
-var mUpdateCapacityReservationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCapacityReservationInput_TargetDpus, &sUpdateCapacityReservationInput_Name}}
-var mUpdateDataCatalogInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataCatalogInput_Name, &sUpdateDataCatalogInput_Type, &sUpdateDataCatalogInput_Description, &sUpdateDataCatalogInput_Parameters}}
-var mUpdateNamedQueryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNamedQueryInput_NamedQueryId, &sUpdateNamedQueryInput_Name, &sUpdateNamedQueryInput_Description, &sUpdateNamedQueryInput_QueryString}}
-var mUpdateNotebookInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNotebookInput_NotebookId, &sUpdateNotebookInput_Payload, &sUpdateNotebookInput_Type, &sUpdateNotebookInput_SessionId, &sUpdateNotebookInput_ClientRequestToken}}
-var mUpdateNotebookMetadataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNotebookMetadataInput_NotebookId, &sUpdateNotebookMetadataInput_ClientRequestToken, &sUpdateNotebookMetadataInput_Name}}
-var mUpdatePreparedStatementInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePreparedStatementInput_StatementName, &sUpdatePreparedStatementInput_WorkGroup, &sUpdatePreparedStatementInput_QueryStatement, &sUpdatePreparedStatementInput_Description}}
-var mUpdateSystemTableConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSystemTableConfigurationInput_TableName, &sUpdateSystemTableConfigurationInput_KmsKeyArn}}
-var mUpdateSystemTableConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSystemTableConfigurationOutput_TableName, &sUpdateSystemTableConfigurationOutput_KmsKeyArn, &sUpdateSystemTableConfigurationOutput_CreatedAt, &sUpdateSystemTableConfigurationOutput_LastModifiedAt}}
-var mUpdateWorkGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWorkGroupInput_WorkGroup, &sUpdateWorkGroupInput_Description, &sUpdateWorkGroupInput_ConfigurationUpdates, &sUpdateWorkGroupInput_State}}
+var mQEsL = l(&sjz0m)
+var mc6yX = l(&slLrE, &sbIxj)
+var mBCln = l(&sGz2y)
+var mgAXr = l(&sWreK, &snL7K, &sKgOO, &s0RCv)
+var mqSaN = l(&s9WLH)
+var mvAzI = l(&sLQ3n)
+var mALMg = l(&sV2S3, &s1JsK, &spj0c, &sTPfV, &s6Uck, &sBai8, &sU4Pb, &sWAPJ)
+var mzhaw = l(&sq8n7, &s6HYZ, &sTBSI, &s1KJG)
+var ml1Tp = l(&skfDg)
+var m5OKq = l(&sZXg0, &s9X6s)
+var mShM2 = l(&sO70I, &sggY3, &sxZzH, &sBYrR)
+var mXsV3 = l(&sdx0A, &sTCz6, &srS7K)
+var mUwL0 = l(&ssvSc, &sqBDl, &skKRk, &slkqL)
+var m2yn3 = l(&sCVdo, &snhvK, &sE5kv)
+var mbIcr = l(&sJ5ym)
+var mjyiD = l(&spH4L, &sp9ev)
+var mh8mb = l(&sne94)
+var muo6N = l(&sB6a5, &stmhf, &s4LuV, &s4CXK, &sJUO9, &sWZXK, &soYiT)
+var m9mhs = l(&shMYT)
+var mqF0t = l(&saHAC, &sVJpw, &sEMB5, &smpQa, &sxb2t, &srqdG)
+var mdPYs = l(&sgxoS, &sUcBf)
+var m5rw3 = l(&sD10T)
+var m5RWJ = l(&s9Cgz, &spFqv, &srwEG, &sdOwt)
+var mj9eC = l(&sBuf6, &srbYN, &sA4ah)
+var mw33C = lh(&hw33C, &s6FYV, &s8UCw, &sJNsP, &sv2v6, &sQbPp, &sxaeB, &sDs7J, &sQnDg, &swI33, &sUzyB)
+var mIwNC = l(&sI8HX)
+var mdqvG = l(&s1OC7)
+var mzGHZ = l(&snbks, &sxrvi, &ssdvU)
+var maRJ0 = l(&sOsVm, &sLUzD, &sfBWE)
+var m2fjj = l(&s6MVS, &succH, &s6vkf)
+var m4U2I = l(&s2uuC, &s3ywU, &s5XB3, &sxsFd, &sKEYc, &s9RVQ, &s0b3j, &sto31)
+var mzSl8 = l(&sjmb4, &sD8Vs)
+var maPAp = lh(&haPAp, &sYMB6, &sLtJw, &sGG3D, &se2Xu, &snmBX, &sWnot, &sB78l, &s4bGb, &smjbm, &sn7cP, &sL8ZM, &shmRF, &slmeb, &sesJq, &sAdSW, &scHdA, &srYU9, &sXuEc, &sWfzZ, &szBzf)
+var mwhO0 = l(&s0A4g)
+var mbOuN = l(&sIYsK, &sYgey, &s7K75)
+var mKL8q = l(&sR1dt)
+var mXFyc = l(&szChA)
+var mACHw = l(&s4dRx)
+var mGIBQ = l(&slD1y, &sAgjY, &sf59H, &sDdag, &sfEnr, &smzBN, &spOaV)
+var mRrRY = lh(&hRrRY, &sq7sg, &s9xkn, &sR6EL, &sB0q1, &sGIGG, &sYkKp, &sK5x7, &si7Ci, &s3xHP)
+var m9AIW = l(&sbVWL, &sUt6C, &sATAF, &s7RQO, &sGQ5n)
+var mHA33 = l(&s1PNF)
+var mylLL = l(&scZZ5, &sCokw, &sS8Xh, &sfu4S)
+var mp3Bf = l(&sLtqr)
+var mhYtK = l(&soVen)
+var mNS4F = l(&snZCe, &seg3N)
+var mYdQp = l(&sJPdX, &scWd5, &silF5)
+var mKDWS = l(&stc7m, &s3Izv, &sj4hz, &sX4Pe, &st0cT, &sECtL)
+var mi3Qv = l(&sFuVE, &swYNA)
+var mImpQ = l(&sx5jC)
+var m1voD = l(&sghOz)
+var mskQJ = l(&sLwrU, &sBqA7, &s5okp, &s7WBa, &sn7Eq, &seXkL)
+var my3oW = l(&s3M9U)
+var msoTT = l(&sDE8w, &spTvm, &si7HA, &sgHWx, &s9fRO, &snH2p)
+var mpQDX = l(&sGUuJ, &sit1K, &s1JDz)
+var mKJoF = l(&stIn3)
+var mHks5 = l(&scmjH, &sGz83)
+var mw1MU = l(&svx6u)
+var mZR0K = l(&s6LPZ, &siqIo)
+var mCv8J = l(&sms4q, &sjrd2)
+var mmkyL = l(&shxta)
+var mtOrj = l(&saqxY, &sXwz3)
+var m9VVG = l(&suQxd, &syoEQ)
+var mnqN0 = l(&smaua, &slAwj, &sO2N9)
+var mLQ0b = l(&shBeu)
+var msxhV = l(&sfW6u)
+var mt5pA = l(&sFduJ, &sC4cr, &s2sPP)
+var mbS55 = l(&s9Bcp, &skMkQ, &sTPol, &smlA8, &sOYSz, &sK2et, &sZarU)
+var m1UWx = l(&sxuyZ, &s9NZ3, &siN8U, &sL1Fz, &sCwPR)
+var mwoDV = l(&swSxI)
+var mG9uY = l(&ssjTP)
+var m6h6V = l(&slt7C, &s1UnF, &scKq1, &s975y, &shuPY, &sJcIJ)
+var mbA3f = l(&s3LNR)
+var mNQFZ = l(&sqACj)
+var mdT8y = l(&sibs6, &skbNk)
+var mE3Xt = l(&s5pm4)
+var mWFVl = l(&sIYnC, &sg8EH)
+var mvP5M = l(&s0Q3A, &sqkey, &sGiS0, &sFvBA, &sqIeh)
+var mLaFs = l(&s9eNx)
+var mx0rW = l(&sXfbq)
+var mhA4Q = l(&spETM)
+var muDu1 = l(&sTJr4, &see7R)
+var mZ581 = lh(&hZ581, &swfG2, &snMvx, &sTCt1, &sRptx, &sudAq, &sGysO, &srNlL, &srzrD, &s91pD, &sI5Sb, &srxit, &sOO2L, &s0LCa, &sd9yG, &sDiaY, &sJdbL, &smsa1)
+var m23fr = l(&sYEKd, &sGizj)
+var m4yvf = l(&sReBG)
+var mD12L = l(&smnnU)
+var m2AAX = l(&szI4O, &sUNw8, &sntdf, &s4gAE, &sgiYe)
+var mXpqV = lh(&hXpqV, &sliH4, &sn9N9, &s7lXK, &s9Zzn, &s981M, &syXYd, &s1ywf, &sREzS, &s8Ltc, &shXKW, &sqASo)
+var mBCMr = l(&s6TYJ, &sTkil, &sjH3e, &siKTD, &sdkoV)
+var ml7cI = l(&sbfwJ, &s1MIu, &szwpk)
+var mPpXN = l(&svE4e, &sNXhA)
+var mVm9D = l(&sXqvQ, &sjBHm, &sf9pe)
+var m0b9h = l(&szQgm, &soOdC, &s9LJD, &sWcbY)
+var mQluN = l(&szoE7, &smyEg, &s0BIO, &sjFAy, &s0lQj, &syewF)
+var mVICw = lh(&hVICw, &sUTRK, &sr4JI, &sxIpP, &sZgdu, &s0YY4, &sa0Ze, &sODba, &sUggV, &sg3Ju)
+var mKyoT = l(&sX1xk, &sCBP8, &s4KlR, &sEcnG)
+var mH5ci = l(&smmLz)
+var mxFQ1 = l(&sznZd)
+var mRQf7 = l(&sHd5d)
+var mvunP = l(&sYgrR, &ske6S)
+var m2EvA = l(&siuBS, &sDBkC, &sdH8x, &sjYsh)
+var mqgeH = l(&sm408, &sOc0R, &skwoE, &sW8LN, &syOAs, &sXWS8, &sczRP, &sNhN8)
+var mlzuM = l(&s8SXS, &syEdt)
+var mSRrv = l(&sIoyk)
+var m51oL = l(&sDafO)
+var md1X2 = l(&siwVd, &sTqFY)
+var mZNfA = l(&sXbfO)
+var m31yq = l(&swMpu)
+var mAghb = l(&sEZny)
+var mJWBQ = l(&sMsrX)
+var mTa6U = l(&sZnbq, &s5ghW, &sMsXq)
+var mf8Lj = l(&sNljd)
+var mk4ea = l(&sTRQm, &sQQtz, &sxrPp, &sxO2Q, &sypQ7)
+var mpq6q = l(&sac6e)
+var mTjZQ = l(&skQzx, &sZPyh, &scetx, &s7lnr, &sRruW, &sQza3, &s66Ru, &shscd)
+var mjHVU = l(&slyVD)
+var m9xxh = l(&s2ExF, &s1PTI, &sraLl, &s5zZB, &s4bCr, &snTTZ)
+var musPe = l(&sPLvF, &sf1Ek, &sIo0V, &sDXQc, &sgxsX)
+var mwZ6c = l(&s5ljQ, &sp0DT, &sGrHn)
+var m8AwC = l(&sC1Gl)
+var mhoaD = l(&s5E5t)
+var m2MoF = l(&sTtPf)
+var mSd3C = l(&sPR0u, &sMxoY)
+var mE20Q = l(&sNfJD)
+var mPK1b = l(&sTuxK)
+var mlkP8 = l(&sDndX, &s7Mml)
+var m9lA6 = l(&sAjAG)
+var myv0T = l(&sOmmQ, &sHDRL, &svAth, &sJCps, &sLQaI, &sXuoH, &stEXx)
+var mdqq4 = l(&sLiLL)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mddl3 = l(&shcVr)
+var mun80 = l(&sntZ5)
+var mrBxz = l(&suCcj, &sgjK5)
+var m6ojA = l(&sWmE8, &sMN4u, &sPYhL)
+var mJaib = l(&sARsI)
+var mj9Wb = l(&sn17X, &sPzSL, &sKxI1)
+var mXjhm = l(&s9giy)
+var mUbbR = l(&sW1cg, &sguYD, &swLFB)
+var mSMRk = l(&sRqaJ)
+var mVAt9 = l(&sZ4j4, &sbRR5, &sRKZH, &sngnj, &spsbt, &s0QCI)
+var moxNb = lh(&hoxNb, &sArKx, &sOt5W, &stlAu, &s2uSL, &s4iYG, &sq9Ui, &sXE3d, &sJtOu, &s47uR, &saQLK, &ssI5B, &s6qej, &slcH2, &sdjEv, &sUcde, &sHYIZ)
+var mk5dU = lh(&hk5dU, &sGFUa, &s6Pcp, &svkEy, &saWPM, &smAbQ, &sXNc0, &shb7c, &sSeXb, &sgefx, &stMrT, &sHelv, &sBjve, &sU4Jp, &sNIVz, &saySR, &sEG8J)
+var mwfvC = l(&sAUJp)
+var mGWFZ = l(&sFuqp)
+var m2xEc = l(&slqn3, &sdavz)
+var mqAdG = l(&sDxID, &sNhQT, &s5EPI, &s3i0v, &scmpD, &sDczC)
+var m9lFc = l(&seowy)
+var mKR5S = l(&sGhd6, &scFpP)
+var mIMqV = l(&s43Un, &sF90b)
+var mvgTR = l(&sssjU, &sSUI7)
+var m336s = l(&sWfGy)
+var mcG5m = l(&sMrUS, &sMGMi)
+var mYr3L = l(&sTHar)
+var mF0Ee = l(&s5koK, &smJzH, &sqYpL)
+var mxO2p = l(&srSAh, &sgxKI, &svrqm, &sSYOA, &slV8Y)
+var mg2nx = l(&sSaZY)
+var mEV1V = l(&sJHom, &sNWdd, &sgDgU, &sHKqx, &sodUU, &sKbNa)
+var m6Mia = l(&sbvlW)
+var m8J0Z = l(&s1iq8, &snWkh, &sLVc6)
+var mrJaI = l(&sI9jq)
+var m6lvf = l(&sNG2P, &sic1n, &sgI5t, &sRsVZ)
+var mOPOf = l(&s2pwA)
+var mIMsA = l(&s6myi, &suHky, &sARpE)
+var me1In = l(&sAV4O, &s0ijD, &safBY, &sqFDc)
+var mIRRY = l(&s1wRf, &sCQWm, &sItBA, &sDyJd)
+var mRBSq = l(&sHcoZ, &s5zZV, &stcmz, &srqVq)
+var mnLsl = l(&sICBC)
+var mCbUv = l(&sUmL1, &sriSu)
+var m135P = l(&sGO3z)
+var mXz8v = l(&s4PhR)
+var mKNut = l(&stYf4)
+var mzq9U = l(&sXytM, &sCqgI)
+var mCdbR = l(&sJp0d)
+var ms85v = l(&sIqSh, &sNQBD)
+var mItRd = l(&skIjn)
+var mzxIK = l(&sdCv4, &sv4Ua)
+var mQ9Zh = l(&sseZy)
+var miDxO = l(&s0TZR)
+var myAKX = l(&s4RI9)
+var mM41A = l(&svoLw, &sujzq, &s1Nkp, &s9pZd, &s19Jn, &sQCT4, &s619D)
+var mH4Ez = l(&sUiTO)
+var mBbeS = l(&svJ8y, &sBhIA)
+var mbB8n = l(&sWO6t)
+var mefUF = l(&s6v8o)
+var mY0Cu = l(&sXyw2)
+var mQkKt = l(&sa5th)
+var mwqu8 = l(&sT8Kr, &sfEHZ, &sRBBR)
+var mSqtf = l(&szBKT)
+var mRnHA = l(&sY677, &s5625)
+var mOcMA = l(&sXHlV)
+var moXI0 = l(&sSNMD)
+var m3FHa = l(&stXPK)
+var mnBFs = l(&sM1f5)
+var memzd = l(&ssv40)
+var mKH6B = l(&sO0qd, &sGpjx)
+var mK2xx = l(&sA6mK)
+var mRyln = l(&sum9f)
+var m3GiC = l(&smxPu)
+var mV0pi = l(&s1IsZ, &sAP7B, &s5Wxs, &sBNeH)
+var m8998 = l(&s4NJe, &sUabo, &sG6T2)
+var mhozE = l(&srKSv, &sex2I)
+var mzgnz = l(&sMhqv, &sJbRB, &sCD82, &sPLJM)
+var mdVzJ = l(&sAlYV)
+var m5HjN = l(&sNU8a)
+var m28xu = l(&szNfM)
+var mteXV = l(&s3NGl)
+var mtsmH = l(&stEAf)
+var mBYnc = l(&sIpXk, &sTHcI, &sYUcU)
+var mNEXQ = l(&sxEt0)
+var m1wt8 = lh(&h1wt8, &shmAm, &smiXZ, &sFxPg, &sZq1L, &s5R7c, &sY8ac, &soVBM, &sD06W, &s4Y2r, &sj5Ev)
+var mKrkO = l(&svzuA)
+var moB6K = l(&sMwdC, &sPdbc)
+var mdiXF = l(&suQ3a)
+var mvITE = l(&svuAO, &sNRXq, &sVHeb, &snnCp)
+var m1BVt = l(&sm7tf, &sbhRv, &sl7Ti, &sfOas)
+var mIHtL = l(&sgFKX)
+var m2mZQ = l(&si2s4)
+var mHOon = l(&sqOgZ)
+var m4Nh8 = l(&s2Eur, &sMsBc, &smjYS, &sgrjJ, &sNoHZ, &sz4rF)
+var mNV6g = l(&s89zG)
+var mBko6 = l(&sUk15, &syskT)
+var moizn = l(&satx7, &s3fsG)
+var mzV0O = l(&s0iI7, &swZy6, &sNmhr, &swMuu)
+var mezFI = l(&sNMgV, &sqEzD)
+var mpk7U = l(&sAURs, &sZQ0f)
+var mEPcI = l(&s6hHD, &srZBx)
+var mPKCE = l(&sUp7C, &sxEir, &ssULs, &sYqya, &sUF64)
+var mtxNr = l(&s9wdO, &sW4uQ)
+var mqvvG = l(&sERr8, &sBAEh, &sNbZ1)
+var mh9Sf = l(&spgEx, &ssFrE)
+var muOfc = l(&s2fUN, &sulgG)
+var mlMJa = l(&sMYR4, &sDmCx)
+var m3bUm = l(&sZU0p, &sDMgf, &ss0yy, &sX6N3)
+var mFM3k = l(&sXGox, &sSOqw, &sxpJf)
+var mclwZ = l(&sR28A, &srHLS, &stfBU)
+var mQIOp = l(&sMuJt, &sc2L0)
+var ml4AY = l(&supNw, &sGG4S, &s6f1w, &s9B6V)
+var mhg2h = l(&sAr3H, &sLF2O)
+var m3xOU = l(&sGgTS, &sFe43, &souoo)
+var mmzyh = l(&sHBWN, &sRSEr)
+var m7Zq5 = l(&synz9, &s5oPd, &sTrZX)
+var msJSQ = l(&swVjb, &s9W8Z)
+var m5fON = l(&sfN5I, &sPjzL, &sNHN7)
+var mePZA = l(&saQAF, &sRoZI)
+var mKRoi = l(&sG3VE, &suLOH, &swhvw, &s2Rch)
+var mB541 = l(&sXU8c, &sZpbW)
+var mGqDu = l(&sme3F, &sXgG5)
+var mdse4 = l(&sxIXF, &ssKNv)
+var mUGYd = l(&sUbPG, &sVd9G, &swp1C, &s14HZ, &swpYs, &s02uT, &sEmmX)
+var mA05l = l(&sWyuB, &sNXPG)
+var mICp0 = l(&sILc1, &sHXFg, &sO5v2)
+var m1Zyj = l(&si1yv, &sbkjO)
+var mcIe6 = l(&scclm, &s0HRO)
+var m9fDe = l(&sk8yD, &sFrI5)
+var mFxQN = l(&sgnJ7, &s5A1z)
+var m6UuP = l(&svKNr, &scGq3, &sFxvS, &s31l6, &sy1i5)
+var mSHmb = l(&sfLJV, &sD0Ho)
+var mFDON = lh(&hFDON, &sLKQJ, &s9yqY, &s78vt, &sRbWl, &sn5dc, &sJDPw, &sBavm, &sstBa, &sACPi)
+var m4xNb = l(&sDSj2)
+var mzx6H = lh(&hzx6H, &sCkUW, &s6xxZ, &s5BGE, &s7vvr, &sGyK3, &sXP0y, &sc8Qf, &szm0j, &sPCuq, &seWcI)
+var mVHzt = l(&sxkLS, &s7bQq)
+var muLNT = l(&sQSH9)
+var myZnB = l(&sNpKD)
+var mqa9L = l(&smhYL)
+var mC116 = l(&sxoZ0, &sKSNS)
+var mid73 = l(&s39gK)
+var m223s = l(&sr2PX)
+var msgWv = l(&sdsPV, &s6zNB)
+var maFd4 = l(&sVuHq, &s6YpJ)
+var mdA1V = l(&shFvm, &s2DfM, &sllgS, &sgtDz)
+var mP0AY = l(&sRALO, &sVTET, &sooE1, &sigp1)
+var mAkXn = l(&scRqA, &sWlAP, &s1Sn2, &svsmZ, &s7qve)
+var mlft5 = l(&sXe3t, &sLZz3, &sesJY)
+var mE46T = l(&sf339, &s1bb8, &sFfYo, &sSXCi)
+var mt3GG = l(&ssJbO, &sFlqx)
+var mfk1x = l(&sgqyU, &sEFLl, &sNUw4, &s8oW7)
+var m9o7Z = l(&slAOK, &sKYDB, &sMd5f, &si9rW)
 
-var hColumnInfo = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hw33C = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 2, 4, 0, 0, 8, 6, 0, 0, 0, 0, 10, 0, 0, 0, 7, 0, 0, 0, 0, 0, 3, 0,
 	5, 1, 0, 0, 0, 0, 0, 9,
 }}
-var hConnectionType = smithy.MemberHash{Seed: 42, Slots: []uint16{
+var haPAp = smithy.MemberHash{Seed: 42, Slots: []uint16{
 	0, 14, 0, 0, 13, 0, 17, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
 	1, 0, 0, 10, 0, 0, 15, 0, 19, 20, 6, 0, 16, 0, 0, 0, 0, 0, 0, 8, 0, 9, 0, 5,
 	12, 0, 18, 0, 4, 7, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0,
 }}
-var hDataCatalogStatus = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hRrRY = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 8, 7, 0, 0, 0, 5, 3, 6, 0, 9, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0,
 	0, 0, 4, 0, 0, 0, 0, 0,
 }}
-var hQueryExecution = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hZ581 = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 0, 0, 6, 7, 2, 0, 3, 0, 13, 0, 0, 11, 12, 0, 0, 8, 0, 0, 0, 0, 0, 0,
 	0, 17, 0, 5, 0, 0, 0, 0, 0, 14, 10, 0, 0, 0, 0, 0, 4, 0, 0, 15, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 1, 0, 0, 16, 0,
 }}
-var hQueryExecutionStatistics = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hXpqV = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	2, 6, 8, 0, 5, 9, 0, 0, 0, 0, 11, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 7,
 	1, 0, 3, 10, 0, 0, 0, 0,
 }}
-var hQueryStage = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hVICw = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 1, 0, 0, 0, 6, 9, 0, 3, 8, 2, 0,
 	7, 0, 0, 0, 5, 0, 0, 0,
 }}
-var hWorkGroupConfiguration = smithy.MemberHash{Seed: 275, Slots: []uint16{
+var hoxNb = smithy.MemberHash{Seed: 275, Slots: []uint16{
 	0, 0, 7, 0, 1, 0, 0, 16, 12, 13, 0, 14, 0, 3, 4, 0, 0, 9, 0, 0, 2, 5, 8, 6,
 	11, 0, 0, 15, 0, 0, 0, 10,
 }}
-var hWorkGroupConfigurationUpdates = smithy.MemberHash{Seed: 37, Slots: []uint16{
+var hk5dU = smithy.MemberHash{Seed: 37, Slots: []uint16{
 	0, 0, 0, 7, 0, 0, 0, 12, 0, 5, 1, 6, 3, 16, 0, 13, 10, 0, 11, 8, 0, 9, 0, 15,
 	0, 4, 0, 14, 2, 0, 0, 0,
 }}
-var hGetSessionResponse = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h1wt8 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 8, 0, 0, 0, 2, 0, 0, 4, 6, 0, 0, 0, 7, 0, 5, 0, 0, 0, 0, 0, 3, 1,
 	9, 0, 0, 10, 0, 0, 0, 0,
 }}
-var hStartQueryExecutionInput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hFDON = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 7, 0, 0, 3, 0, 6, 0, 0, 9, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 5, 2,
 	0, 4, 1, 0, 0, 0, 0, 0,
 }}
-var hStartSessionRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hzx6H = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 10, 0, 0, 1, 7, 0, 0, 6, 0, 0, 9, 5, 0, 3, 0, 0, 0, 4, 0, 2, 8,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
 
-var sBatchGetNamedQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetNamedQuery, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetNamedQuery})
-var sBatchGetPreparedStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetPreparedStatement, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetPreparedStatement})
-var sBatchGetQueryExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetQueryExecution, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetQueryExecution})
-var sCancelCapacityReservation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelCapacityReservation, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCancelCapacityReservation})
-var sCreateCapacityReservation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCapacityReservation, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateCapacityReservation})
-var sCreateDataCatalog = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataCatalog, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataCatalog})
-var sCreateNamedQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNamedQuery, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateNamedQuery})
-var sCreateNotebook = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotebook, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eCreateNotebook})
-var sCreatePreparedStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePreparedStatement, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eCreatePreparedStatement})
-var sCreatePresignedNotebookUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePresignedNotebookUrl, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eCreatePresignedNotebookUrl})
-var sCreateSystemTableConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSystemTableConfiguration, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eCreateSystemTableConfiguration})
-var sCreateWorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkGroup, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eCreateWorkGroup})
-var sDeleteCapacityReservation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCapacityReservation, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCapacityReservation})
-var sDeleteDataCatalog = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataCatalog, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataCatalog})
-var sDeleteNamedQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNamedQuery, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eDeleteNamedQuery})
-var sDeleteNotebook = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotebook, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eDeleteNotebook})
-var sDeletePreparedStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePreparedStatement, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eDeletePreparedStatement})
-var sDeleteSystemTableConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSystemTableConfiguration, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSystemTableConfiguration})
-var sDeleteWorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkGroup, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWorkGroup})
-var sExportNotebook = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportNotebook, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eExportNotebook})
-var sGetCalculationExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCalculationExecution, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eGetCalculationExecution})
-var sGetCalculationExecutionCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCalculationExecutionCode, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eGetCalculationExecutionCode})
-var sGetCalculationExecutionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCalculationExecutionStatus, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eGetCalculationExecutionStatus})
-var sGetCapacityAssignmentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCapacityAssignmentConfiguration, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eGetCapacityAssignmentConfiguration})
-var sGetCapacityReservation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCapacityReservation, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eGetCapacityReservation})
-var sGetDatabase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDatabase, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eGetDatabase})
-var sGetDataCatalog = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataCatalog, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eGetDataCatalog})
-var sGetNamedQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNamedQuery, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eGetNamedQuery})
-var sGetNotebookMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotebookMetadata, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eGetNotebookMetadata})
-var sGetPreparedStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPreparedStatement, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eGetPreparedStatement})
-var sGetQueryExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryExecution, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eGetQueryExecution})
-var sGetQueryResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResults, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eGetQueryResults})
-var sGetQueryResultStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultStream, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eGetQueryResultStream})
-var sGetQueryRuntimeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryRuntimeStatistics, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eGetQueryRuntimeStatistics})
-var sGetResourceDashboard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceDashboard, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eGetResourceDashboard})
-var sGetSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSession, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eGetSession})
-var sGetSessionEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionEndpoint, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eGetSessionEndpoint})
-var sGetSessionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionStatus, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eGetSessionStatus})
-var sGetSystemTableConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystemTableConfiguration, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eGetSystemTableConfiguration})
-var sGetTableMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTableMetadata, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eGetTableMetadata})
-var sGetWorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWorkGroup, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eGetWorkGroup})
-var sImportNotebook = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportNotebook, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eImportNotebook})
-var sListApplicationDPUSizes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationDPUSizes, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eListApplicationDPUSizes})
-var sListCalculationExecutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCalculationExecutions, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eListCalculationExecutions})
-var sListCapacityReservations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCapacityReservations, Traits: &t44, Type: smithy.ShapeTypeOperation, Ext: &eListCapacityReservations})
-var sListDatabases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatabases, Traits: &t45, Type: smithy.ShapeTypeOperation, Ext: &eListDatabases})
-var sListDataCatalogs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataCatalogs, Traits: &t46, Type: smithy.ShapeTypeOperation, Ext: &eListDataCatalogs})
-var sListEngineVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEngineVersions, Traits: &t47, Type: smithy.ShapeTypeOperation, Ext: &eListEngineVersions})
-var sListExecutors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListExecutors, Traits: &t48, Type: smithy.ShapeTypeOperation, Ext: &eListExecutors})
-var sListNamedQueries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNamedQueries, Traits: &t49, Type: smithy.ShapeTypeOperation, Ext: &eListNamedQueries})
-var sListNotebookMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotebookMetadata, Traits: &t50, Type: smithy.ShapeTypeOperation, Ext: &eListNotebookMetadata})
-var sListNotebookSessions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotebookSessions, Traits: &t51, Type: smithy.ShapeTypeOperation, Ext: &eListNotebookSessions})
-var sListPreparedStatements = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPreparedStatements, Traits: &t52, Type: smithy.ShapeTypeOperation, Ext: &eListPreparedStatements})
-var sListQueryExecutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQueryExecutions, Traits: &t53, Type: smithy.ShapeTypeOperation, Ext: &eListQueryExecutions})
-var sListSessions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessions, Traits: &t54, Type: smithy.ShapeTypeOperation, Ext: &eListSessions})
-var sListSystemTableStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSystemTableStatuses, Traits: &t55, Type: smithy.ShapeTypeOperation, Ext: &eListSystemTableStatuses})
-var sListTableMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTableMetadata, Traits: &t56, Type: smithy.ShapeTypeOperation, Ext: &eListTableMetadata})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t57, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListWorkGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkGroups, Traits: &t58, Type: smithy.ShapeTypeOperation, Ext: &eListWorkGroups})
-var sPutCapacityAssignmentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCapacityAssignmentConfiguration, Traits: &t59, Type: smithy.ShapeTypeOperation, Ext: &ePutCapacityAssignmentConfiguration})
-var sStartCalculationExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCalculationExecution, Traits: &t60, Type: smithy.ShapeTypeOperation, Ext: &eStartCalculationExecution})
-var sStartQueryExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryExecution, Traits: &t61, Type: smithy.ShapeTypeOperation, Ext: &eStartQueryExecution})
-var sStartSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSession, Traits: &t62, Type: smithy.ShapeTypeOperation, Ext: &eStartSession})
-var sStopCalculationExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopCalculationExecution, Traits: &t63, Type: smithy.ShapeTypeOperation, Ext: &eStopCalculationExecution})
-var sStopQueryExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryExecution, Traits: &t64, Type: smithy.ShapeTypeOperation, Ext: &eStopQueryExecution})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t65, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sTerminateSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateSession, Traits: &t66, Type: smithy.ShapeTypeOperation, Ext: &eTerminateSession})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t67, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateCapacityReservation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCapacityReservation, Traits: &t68, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCapacityReservation})
-var sUpdateDataCatalog = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataCatalog, Traits: &t69, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDataCatalog})
-var sUpdateNamedQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNamedQuery, Traits: &t70, Type: smithy.ShapeTypeOperation, Ext: &eUpdateNamedQuery})
-var sUpdateNotebook = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotebook, Traits: &t71, Type: smithy.ShapeTypeOperation, Ext: &eUpdateNotebook})
-var sUpdateNotebookMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotebookMetadata, Traits: &t72, Type: smithy.ShapeTypeOperation, Ext: &eUpdateNotebookMetadata})
-var sUpdatePreparedStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePreparedStatement, Traits: &t73, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePreparedStatement})
-var sUpdateSystemTableConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSystemTableConfiguration, Traits: &t74, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSystemTableConfiguration})
-var sUpdateWorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkGroup, Traits: &t75, Type: smithy.ShapeTypeOperation, Ext: &eUpdateWorkGroup})
-var s_AmazonAthena = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonAthena, Type: smithy.ShapeTypeService, Ext: &e_AmazonAthena})
-var s_AcceptRangesString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AcceptRangesString, Type: smithy.ShapeTypeString, Ext: &e_AcceptRangesString})
-var sAclConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAclConfiguration, Members: &mAclConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAclConfiguration})
-var sAclConfiguration_S3AclOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3AclOption", ID: &iS3AclOption, Members: &mS3AclOption, Type: smithy.ShapeTypeEnum, Ext: &eAclConfiguration_S3AclOption})
-var s_Age = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Age, Type: smithy.ShapeTypeInteger, Ext: &e_Age})
-var s_AllocatedDpusInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllocatedDpusInteger, Type: smithy.ShapeTypeInteger, Ext: &e_AllocatedDpusInteger})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var sApplicationDPUSizes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationDPUSizes, Members: &mApplicationDPUSizes, Type: smithy.ShapeTypeStructure, Ext: &eApplicationDPUSizes})
-var sApplicationDPUSizes_ApplicationRuntimeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationRuntimeId", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eApplicationDPUSizes_ApplicationRuntimeId})
-var sApplicationDPUSizes_SupportedDPUSizes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SupportedDPUSizes", ID: &i_SupportedDPUSizeList, Members: &m_SupportedDPUSizeList, Type: smithy.ShapeTypeList, Ext: &eApplicationDPUSizes_SupportedDPUSizes})
-var s_ApplicationDPUSizesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationDPUSizesList, Members: &m_ApplicationDPUSizesList, Type: smithy.ShapeTypeList, Ext: &e_ApplicationDPUSizesList})
-var s_ApplicationDPUSizesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApplicationDPUSizes, Members: &mApplicationDPUSizes, Type: smithy.ShapeTypeStructure, Ext: &e_ApplicationDPUSizesList_member})
-var sAthenaError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAthenaError, Members: &mAthenaError, Type: smithy.ShapeTypeStructure, Ext: &eAthenaError})
-var sAthenaError_ErrorCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCategory", ID: &i_ErrorCategory, Type: smithy.ShapeTypeInteger, Ext: &eAthenaError_ErrorCategory})
-var sAthenaError_ErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorType", ID: &i_ErrorType, Type: smithy.ShapeTypeInteger, Ext: &eAthenaError_ErrorType})
-var sAthenaError_Retryable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Retryable", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eAthenaError_Retryable})
-var sAthenaError_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAthenaError_ErrorMessage})
-var sAuthenticationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthenticationType, Members: &mAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eAuthenticationType})
-var sAuthenticationType_DIRECTORY_IDENTITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DIRECTORY_IDENTITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticationType_DIRECTORY_IDENTITY})
-var s_AuthToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthToken, Type: smithy.ShapeTypeString, Ext: &e_AuthToken})
-var s_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_AwsAccountId})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var s_BoxedBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_BoxedBoolean})
-var s_BytesScannedCutoffValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BytesScannedCutoffValue, Type: smithy.ShapeTypeLong, Ext: &e_BytesScannedCutoffValue})
-var sCalculationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculationConfiguration, Members: &mCalculationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCalculationConfiguration})
-var sCalculationConfiguration_CodeBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeBlock", ID: &i_CodeBlock, Type: smithy.ShapeTypeString, Ext: &eCalculationConfiguration_CodeBlock})
-var s_CalculationExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CalculationExecutionId, Type: smithy.ShapeTypeString, Ext: &e_CalculationExecutionId})
-var sCalculationExecutionState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculationExecutionState, Members: &mCalculationExecutionState, Type: smithy.ShapeTypeEnum, Ext: &eCalculationExecutionState})
-var sCalculationExecutionState_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCalculationExecutionState_CREATING})
-var sCalculationExecutionState_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCalculationExecutionState_CREATED})
-var sCalculationExecutionState_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCalculationExecutionState_QUEUED})
-var sCalculationExecutionState_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCalculationExecutionState_RUNNING})
-var sCalculationExecutionState_CANCELING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCalculationExecutionState_CANCELING})
-var sCalculationExecutionState_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCalculationExecutionState_CANCELED})
-var sCalculationExecutionState_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCalculationExecutionState_COMPLETED})
-var sCalculationExecutionState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCalculationExecutionState_FAILED})
-var sCalculationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculationResult, Members: &mCalculationResult, Type: smithy.ShapeTypeStructure, Ext: &eCalculationResult})
-var sCalculationResult_StdOutS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StdOutS3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eCalculationResult_StdOutS3Uri})
-var sCalculationResult_StdErrorS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StdErrorS3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eCalculationResult_StdErrorS3Uri})
-var sCalculationResult_ResultS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultS3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eCalculationResult_ResultS3Uri})
-var sCalculationResult_ResultType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultType", ID: &i_CalculationResultType, Type: smithy.ShapeTypeString, Ext: &eCalculationResult_ResultType})
-var s_CalculationResultType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CalculationResultType, Type: smithy.ShapeTypeString, Ext: &e_CalculationResultType})
-var s_CalculationsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CalculationsList, Members: &m_CalculationsList, Type: smithy.ShapeTypeList, Ext: &e_CalculationsList})
-var s_CalculationsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCalculationSummary, Members: &mCalculationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CalculationsList_member})
-var sCalculationStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculationStatistics, Members: &mCalculationStatistics, Type: smithy.ShapeTypeStructure, Ext: &eCalculationStatistics})
-var sCalculationStatistics_DpuExecutionInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DpuExecutionInMillis", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eCalculationStatistics_DpuExecutionInMillis})
-var sCalculationStatistics_Progress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Progress", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eCalculationStatistics_Progress})
-var sCalculationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculationStatus, Members: &mCalculationStatus, Type: smithy.ShapeTypeStructure, Ext: &eCalculationStatus})
-var sCalculationStatus_SubmissionDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmissionDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eCalculationStatus_SubmissionDateTime})
-var sCalculationStatus_CompletionDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eCalculationStatus_CompletionDateTime})
-var sCalculationStatus_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iCalculationExecutionState, Members: &mCalculationExecutionState, Type: smithy.ShapeTypeEnum, Ext: &eCalculationStatus_State})
-var sCalculationStatus_StateChangeReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateChangeReason", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eCalculationStatus_StateChangeReason})
-var sCalculationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculationSummary, Members: &mCalculationSummary, Type: smithy.ShapeTypeStructure, Ext: &eCalculationSummary})
-var sCalculationSummary_CalculationExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculationExecutionId", ID: &i_CalculationExecutionId, Type: smithy.ShapeTypeString, Ext: &eCalculationSummary_CalculationExecutionId})
-var sCalculationSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eCalculationSummary_Description})
-var sCalculationSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCalculationStatus, Members: &mCalculationStatus, Type: smithy.ShapeTypeStructure, Ext: &eCalculationSummary_Status})
-var sCapacityAllocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapacityAllocation, Members: &mCapacityAllocation, Type: smithy.ShapeTypeStructure, Ext: &eCapacityAllocation})
-var sCapacityAllocation_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCapacityAllocationStatus, Members: &mCapacityAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eCapacityAllocation_Status})
-var sCapacityAllocation_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCapacityAllocation_StatusMessage})
-var sCapacityAllocation_RequestTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCapacityAllocation_RequestTime})
-var sCapacityAllocation_RequestCompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestCompletionTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCapacityAllocation_RequestCompletionTime})
-var sCapacityAllocationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapacityAllocationStatus, Members: &mCapacityAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eCapacityAllocationStatus})
-var sCapacityAllocationStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapacityAllocationStatus_PENDING})
-var sCapacityAllocationStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapacityAllocationStatus_SUCCEEDED})
-var sCapacityAllocationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapacityAllocationStatus_FAILED})
-var sCapacityAssignment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapacityAssignment, Members: &mCapacityAssignment, Type: smithy.ShapeTypeStructure, Ext: &eCapacityAssignment})
-var sCapacityAssignment_WorkGroupNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroupNames", ID: &i_WorkGroupNamesList, Members: &m_WorkGroupNamesList, Type: smithy.ShapeTypeList, Ext: &eCapacityAssignment_WorkGroupNames})
-var sCapacityAssignmentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapacityAssignmentConfiguration, Members: &mCapacityAssignmentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCapacityAssignmentConfiguration})
-var sCapacityAssignmentConfiguration_CapacityReservationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityReservationName", ID: &i_CapacityReservationName, Type: smithy.ShapeTypeString, Ext: &eCapacityAssignmentConfiguration_CapacityReservationName})
-var sCapacityAssignmentConfiguration_CapacityAssignments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityAssignments", ID: &i_CapacityAssignmentsList, Members: &m_CapacityAssignmentsList, Type: smithy.ShapeTypeList, Ext: &eCapacityAssignmentConfiguration_CapacityAssignments})
-var s_CapacityAssignmentsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapacityAssignmentsList, Members: &m_CapacityAssignmentsList, Type: smithy.ShapeTypeList, Ext: &e_CapacityAssignmentsList})
-var s_CapacityAssignmentsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCapacityAssignment, Members: &mCapacityAssignment, Type: smithy.ShapeTypeStructure, Ext: &e_CapacityAssignmentsList_member})
-var sCapacityReservation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapacityReservation, Members: &mCapacityReservation, Type: smithy.ShapeTypeStructure, Ext: &eCapacityReservation})
-var sCapacityReservation_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CapacityReservationName, Type: smithy.ShapeTypeString, Ext: &eCapacityReservation_Name})
-var sCapacityReservation_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCapacityReservationStatus, Members: &mCapacityReservationStatus, Type: smithy.ShapeTypeEnum, Ext: &eCapacityReservation_Status})
-var sCapacityReservation_TargetDpus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetDpus", ID: &i_TargetDpusInteger, Type: smithy.ShapeTypeInteger, Ext: &eCapacityReservation_TargetDpus})
-var sCapacityReservation_AllocatedDpus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllocatedDpus", ID: &i_AllocatedDpusInteger, Type: smithy.ShapeTypeInteger, Ext: &eCapacityReservation_AllocatedDpus})
-var sCapacityReservation_LastAllocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastAllocation", ID: &iCapacityAllocation, Members: &mCapacityAllocation, Type: smithy.ShapeTypeStructure, Ext: &eCapacityReservation_LastAllocation})
-var sCapacityReservation_LastSuccessfulAllocationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastSuccessfulAllocationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCapacityReservation_LastSuccessfulAllocationTime})
-var sCapacityReservation_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCapacityReservation_CreationTime})
-var s_CapacityReservationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapacityReservationName, Type: smithy.ShapeTypeString, Ext: &e_CapacityReservationName})
-var s_CapacityReservationsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CapacityReservationsList, Members: &m_CapacityReservationsList, Type: smithy.ShapeTypeList, Ext: &e_CapacityReservationsList})
-var s_CapacityReservationsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCapacityReservation, Members: &mCapacityReservation, Type: smithy.ShapeTypeStructure, Ext: &e_CapacityReservationsList_member})
-var sCapacityReservationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapacityReservationStatus, Members: &mCapacityReservationStatus, Type: smithy.ShapeTypeEnum, Ext: &eCapacityReservationStatus})
-var sCapacityReservationStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapacityReservationStatus_PENDING})
-var sCapacityReservationStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapacityReservationStatus_ACTIVE})
-var sCapacityReservationStatus_CANCELLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapacityReservationStatus_CANCELLING})
-var sCapacityReservationStatus_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapacityReservationStatus_CANCELLED})
-var sCapacityReservationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapacityReservationStatus_FAILED})
-var sCapacityReservationStatus_UPDATE_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapacityReservationStatus_UPDATE_PENDING})
-var s_CatalogNameString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CatalogNameString, Type: smithy.ShapeTypeString, Ext: &e_CatalogNameString})
-var sClassification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClassification, Members: &mClassification, Type: smithy.ShapeTypeStructure, Ext: &eClassification})
-var sClassification_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eClassification_Name})
-var sClassification_Properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Properties", ID: &i_ParametersMap, Members: &m_ParametersMap, Type: smithy.ShapeTypeMap, Ext: &eClassification_Properties})
-var s_ClassificationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClassificationList, Members: &m_ClassificationList, Type: smithy.ShapeTypeList, Ext: &e_ClassificationList})
-var s_ClassificationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iClassification, Members: &mClassification, Type: smithy.ShapeTypeStructure, Ext: &e_ClassificationList_member})
-var s_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &e_ClientRequestToken})
-var sCloudWatchLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchLoggingConfiguration, Members: &mCloudWatchLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchLoggingConfiguration})
-var sCloudWatchLoggingConfiguration_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCloudWatchLoggingConfiguration_Enabled})
-var sCloudWatchLoggingConfiguration_LogGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogGroup", ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLoggingConfiguration_LogGroup})
-var sCloudWatchLoggingConfiguration_LogStreamNamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogStreamNamePrefix", ID: &i_LogStreamNamePrefix, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLoggingConfiguration_LogStreamNamePrefix})
-var sCloudWatchLoggingConfiguration_LogTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogTypes", ID: &i_LogTypesMap, Members: &m_LogTypesMap, Type: smithy.ShapeTypeMap, Ext: &eCloudWatchLoggingConfiguration_LogTypes})
-var s_CodeBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodeBlock, Type: smithy.ShapeTypeString, Ext: &e_CodeBlock})
-var sColumn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iColumn, Members: &mColumn, Type: smithy.ShapeTypeStructure, Ext: &eColumn})
-var sColumn_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eColumn_Name})
-var sColumn_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_TypeString, Type: smithy.ShapeTypeString, Ext: &eColumn_Type})
-var sColumn_Comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Comment", ID: &i_CommentString, Type: smithy.ShapeTypeString, Ext: &eColumn_Comment})
-var sColumnInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iColumnInfo, Members: &mColumnInfo, Type: smithy.ShapeTypeStructure, Ext: &eColumnInfo})
-var sColumnInfo_CatalogName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CatalogName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnInfo_CatalogName})
-var sColumnInfo_SchemaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnInfo_SchemaName})
-var sColumnInfo_TableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnInfo_TableName})
-var sColumnInfo_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnInfo_Name})
-var sColumnInfo_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnInfo_Label})
-var sColumnInfo_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnInfo_Type})
-var sColumnInfo_Precision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Precision", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eColumnInfo_Precision})
-var sColumnInfo_Scale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scale", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eColumnInfo_Scale})
-var sColumnInfo_Nullable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Nullable", ID: &iColumnNullable, Members: &mColumnNullable, Type: smithy.ShapeTypeEnum, Ext: &eColumnInfo_Nullable})
-var sColumnInfo_CaseSensitive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CaseSensitive", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eColumnInfo_CaseSensitive})
-var s_ColumnInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ColumnInfoList, Members: &m_ColumnInfoList, Type: smithy.ShapeTypeList, Ext: &e_ColumnInfoList})
-var s_ColumnInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iColumnInfo, Members: &mColumnInfo, Type: smithy.ShapeTypeStructure, Ext: &e_ColumnInfoList_member})
-var s_ColumnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ColumnList, Members: &m_ColumnList, Type: smithy.ShapeTypeList, Ext: &e_ColumnList})
-var s_ColumnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iColumn, Members: &mColumn, Type: smithy.ShapeTypeStructure, Ext: &e_ColumnList_member})
-var sColumnNullable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iColumnNullable, Members: &mColumnNullable, Type: smithy.ShapeTypeEnum, Ext: &eColumnNullable})
-var sColumnNullable_NOT_NULL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_NULL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eColumnNullable_NOT_NULL})
-var sColumnNullable_NULLABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NULLABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eColumnNullable_NULLABLE})
-var sColumnNullable_UNKNOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eColumnNullable_UNKNOWN})
-var s_CommentString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommentString, Type: smithy.ShapeTypeString, Ext: &e_CommentString})
-var sCompatibilityConfidence = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompatibilityConfidence, Members: &mCompatibilityConfidence, Type: smithy.ShapeTypeEnum, Ext: &eCompatibilityConfidence})
-var sCompatibilityConfidence_NO_TRANSLATION_NEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_TRANSLATION_NEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompatibilityConfidence_NO_TRANSLATION_NEEDED})
-var sCompatibilityConfidence_TRANSLATED_TO_TARGET_DIALECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSLATED_TO_TARGET_DIALECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompatibilityConfidence_TRANSLATED_TO_TARGET_DIALECT})
-var sCompatibilityConfidence_TRANSLATION_NEEDS_HUMAN_REVIEW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSLATION_NEEDS_HUMAN_REVIEW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompatibilityConfidence_TRANSLATION_NEEDS_HUMAN_REVIEW})
-var sCompatibilityContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompatibilityContext, Members: &mCompatibilityContext, Type: smithy.ShapeTypeStructure, Ext: &eCompatibilityContext})
-var sCompatibilityContext_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CompatibilityId, Type: smithy.ShapeTypeString, Ext: &eCompatibilityContext_Id})
-var sCompatibilityContext_SourceQueryExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceQueryExecutionId", ID: &i_QueryExecutionId, Type: smithy.ShapeTypeString, Ext: &eCompatibilityContext_SourceQueryExecutionId})
-var sCompatibilityContext_SourceWorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceWorkGroup", ID: &i_WorkGroupName, Type: smithy.ShapeTypeString, Ext: &eCompatibilityContext_SourceWorkGroup})
-var s_CompatibilityId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CompatibilityId, Type: smithy.ShapeTypeString, Ext: &e_CompatibilityId})
-var sCompatibilityResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompatibilityResult, Members: &mCompatibilityResult, Type: smithy.ShapeTypeStructure, Ext: &eCompatibilityResult})
-var sCompatibilityResult_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CompatibilityId, Type: smithy.ShapeTypeString, Ext: &eCompatibilityResult_Id})
-var sCompatibilityResult_TargetQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetQuery", ID: &i_QueryString, Type: smithy.ShapeTypeString, Ext: &eCompatibilityResult_TargetQuery})
-var sCompatibilityResult_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCompatibilityStatus, Members: &mCompatibilityStatus, Type: smithy.ShapeTypeEnum, Ext: &eCompatibilityResult_Status})
-var sCompatibilityResult_Confidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Confidence", ID: &iCompatibilityConfidence, Members: &mCompatibilityConfidence, Type: smithy.ShapeTypeEnum, Ext: &eCompatibilityResult_Confidence})
-var sCompatibilityResult_SourceQueryExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceQueryExecutionId", ID: &i_QueryExecutionId, Type: smithy.ShapeTypeString, Ext: &eCompatibilityResult_SourceQueryExecutionId})
-var sCompatibilityResult_TargetQueryExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetQueryExecutionId", ID: &i_QueryExecutionId, Type: smithy.ShapeTypeString, Ext: &eCompatibilityResult_TargetQueryExecutionId})
-var sCompatibilityResult_TargetQueryExecutionAttempts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetQueryExecutionAttempts", ID: &i_TargetQueryAttemptsList, Members: &m_TargetQueryAttemptsList, Type: smithy.ShapeTypeList, Ext: &eCompatibilityResult_TargetQueryExecutionAttempts})
-var sCompatibilityResult_ResultSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultSummary", ID: &i_CompatibilitySummaryString, Type: smithy.ShapeTypeString, Ext: &eCompatibilityResult_ResultSummary})
-var sCompatibilityStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompatibilityStatus, Members: &mCompatibilityStatus, Type: smithy.ShapeTypeEnum, Ext: &eCompatibilityStatus})
-var sCompatibilityStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompatibilityStatus_SUCCEEDED})
-var sCompatibilityStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompatibilityStatus_FAILED})
-var s_CompatibilitySummaryString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CompatibilitySummaryString, Type: smithy.ShapeTypeString, Ext: &e_CompatibilitySummaryString})
-var sConnectionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectionType, Members: &mConnectionType, Type: smithy.ShapeTypeEnum, Ext: &eConnectionType})
-var sConnectionType_DYNAMODB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DYNAMODB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_DYNAMODB})
-var sConnectionType_MYSQL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MYSQL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_MYSQL})
-var sConnectionType_POSTGRESQL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POSTGRESQL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_POSTGRESQL})
-var sConnectionType_REDSHIFT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REDSHIFT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_REDSHIFT})
-var sConnectionType_ORACLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORACLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_ORACLE})
-var sConnectionType_SYNAPSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYNAPSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_SYNAPSE})
-var sConnectionType_SQLSERVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SQLSERVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_SQLSERVER})
-var sConnectionType_DB2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DB2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_DB2})
-var sConnectionType_OPENSEARCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPENSEARCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_OPENSEARCH})
-var sConnectionType_BIGQUERY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BIGQUERY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_BIGQUERY})
-var sConnectionType_GOOGLECLOUDSTORAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GOOGLECLOUDSTORAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_GOOGLECLOUDSTORAGE})
-var sConnectionType_HBASE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HBASE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_HBASE})
-var sConnectionType_DOCUMENTDB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENTDB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_DOCUMENTDB})
-var sConnectionType_CMDB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CMDB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_CMDB})
-var sConnectionType_TPCDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TPCDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_TPCDS})
-var sConnectionType_TIMESTREAM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMESTREAM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_TIMESTREAM})
-var sConnectionType_SAPHANA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAPHANA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_SAPHANA})
-var sConnectionType_SNOWFLAKE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SNOWFLAKE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_SNOWFLAKE})
-var sConnectionType_DATALAKEGEN2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATALAKEGEN2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_DATALAKEGEN2})
-var sConnectionType_DB2AS400 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DB2AS400", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionType_DB2AS400})
-var s_ContentRangeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContentRangeString, Type: smithy.ShapeTypeString, Ext: &e_ContentRangeString})
-var s_ContentTypeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContentTypeString, Type: smithy.ShapeTypeString, Ext: &e_ContentTypeString})
-var s_CoordinatorDpuSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CoordinatorDpuSize, Type: smithy.ShapeTypeInteger, Ext: &e_CoordinatorDpuSize})
-var sCustomerContentEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomerContentEncryptionConfiguration, Members: &mCustomerContentEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCustomerContentEncryptionConfiguration})
-var sCustomerContentEncryptionConfiguration_KmsKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKey", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eCustomerContentEncryptionConfiguration_KmsKey})
-var sDatabase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabase, Members: &mDatabase, Type: smithy.ShapeTypeStructure, Ext: &eDatabase})
-var sDatabase_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eDatabase_Name})
-var sDatabase_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eDatabase_Description})
-var sDatabase_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &i_ParametersMap, Members: &m_ParametersMap, Type: smithy.ShapeTypeMap, Ext: &eDatabase_Parameters})
-var sDatabaseAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseAttributes, Members: &mDatabaseAttributes, Type: smithy.ShapeTypeEnum, Ext: &eDatabaseAttributes})
-var sDatabaseAttributes_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseAttributes_NAME})
-var s_DatabaseAttributesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatabaseAttributesList, Members: &m_DatabaseAttributesList, Type: smithy.ShapeTypeList, Ext: &e_DatabaseAttributesList})
-var s_DatabaseAttributesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatabaseAttributes, Members: &mDatabaseAttributes, Type: smithy.ShapeTypeEnum, Ext: &e_DatabaseAttributesList_member})
-var s_DatabaseList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatabaseList, Members: &m_DatabaseList, Type: smithy.ShapeTypeList, Ext: &e_DatabaseList})
-var s_DatabaseList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatabase, Members: &mDatabase, Type: smithy.ShapeTypeStructure, Ext: &e_DatabaseList_member})
-var s_DatabaseString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatabaseString, Type: smithy.ShapeTypeString, Ext: &e_DatabaseString})
-var sDataCatalog = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataCatalog, Members: &mDataCatalog, Type: smithy.ShapeTypeStructure, Ext: &eDataCatalog})
-var sDataCatalog_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CatalogNameString, Type: smithy.ShapeTypeString, Ext: &eDataCatalog_Name})
-var sDataCatalog_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eDataCatalog_Description})
-var sDataCatalog_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iDataCatalogType, Members: &mDataCatalogType, Type: smithy.ShapeTypeEnum, Ext: &eDataCatalog_Type})
-var sDataCatalog_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &i_ParametersMap, Members: &m_ParametersMap, Type: smithy.ShapeTypeMap, Ext: &eDataCatalog_Parameters})
-var sDataCatalog_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDataCatalogStatus, Members: &mDataCatalogStatus, Type: smithy.ShapeTypeEnum, Ext: &eDataCatalog_Status})
-var sDataCatalog_ConnectionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionType", ID: &iConnectionType, Members: &mConnectionType, Type: smithy.ShapeTypeEnum, Ext: &eDataCatalog_ConnectionType})
-var sDataCatalog_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDataCatalog_Error})
-var sDataCatalogStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataCatalogStatus, Members: &mDataCatalogStatus, Type: smithy.ShapeTypeEnum, Ext: &eDataCatalogStatus})
-var sDataCatalogStatus_CREATE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataCatalogStatus_CREATE_IN_PROGRESS})
-var sDataCatalogStatus_CREATE_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataCatalogStatus_CREATE_COMPLETE})
-var sDataCatalogStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataCatalogStatus_CREATE_FAILED})
-var sDataCatalogStatus_CREATE_FAILED_CLEANUP_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED_CLEANUP_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataCatalogStatus_CREATE_FAILED_CLEANUP_IN_PROGRESS})
-var sDataCatalogStatus_CREATE_FAILED_CLEANUP_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED_CLEANUP_COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataCatalogStatus_CREATE_FAILED_CLEANUP_COMPLETE})
-var sDataCatalogStatus_CREATE_FAILED_CLEANUP_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED_CLEANUP_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataCatalogStatus_CREATE_FAILED_CLEANUP_FAILED})
-var sDataCatalogStatus_DELETE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataCatalogStatus_DELETE_IN_PROGRESS})
-var sDataCatalogStatus_DELETE_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataCatalogStatus_DELETE_COMPLETE})
-var sDataCatalogStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataCatalogStatus_DELETE_FAILED})
-var sDataCatalogSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataCatalogSummary, Members: &mDataCatalogSummary, Type: smithy.ShapeTypeStructure, Ext: &eDataCatalogSummary})
-var sDataCatalogSummary_CatalogName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CatalogName", ID: &i_CatalogNameString, Type: smithy.ShapeTypeString, Ext: &eDataCatalogSummary_CatalogName})
-var sDataCatalogSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iDataCatalogType, Members: &mDataCatalogType, Type: smithy.ShapeTypeEnum, Ext: &eDataCatalogSummary_Type})
-var sDataCatalogSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDataCatalogStatus, Members: &mDataCatalogStatus, Type: smithy.ShapeTypeEnum, Ext: &eDataCatalogSummary_Status})
-var sDataCatalogSummary_ConnectionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionType", ID: &iConnectionType, Members: &mConnectionType, Type: smithy.ShapeTypeEnum, Ext: &eDataCatalogSummary_ConnectionType})
-var sDataCatalogSummary_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDataCatalogSummary_Error})
-var s_DataCatalogSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataCatalogSummaryList, Members: &m_DataCatalogSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DataCatalogSummaryList})
-var s_DataCatalogSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataCatalogSummary, Members: &mDataCatalogSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DataCatalogSummaryList_member})
-var sDataCatalogType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataCatalogType, Members: &mDataCatalogType, Type: smithy.ShapeTypeEnum, Ext: &eDataCatalogType})
-var sDataCatalogType_LAMBDA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAMBDA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataCatalogType_LAMBDA})
-var sDataCatalogType_GLUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GLUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataCatalogType_GLUE})
-var sDataCatalogType_HIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataCatalogType_HIVE})
-var sDataCatalogType_FEDERATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FEDERATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataCatalogType_FEDERATED})
-var s_Date = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &e_Date})
-var sDatum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatum, Members: &mDatum, Type: smithy.ShapeTypeStructure, Ext: &eDatum})
-var sDatum_VarCharValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VarCharValue", ID: &i_datumString, Type: smithy.ShapeTypeString, Ext: &eDatum_VarCharValue})
-var s_datumList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_datumList, Members: &m_datumList, Type: smithy.ShapeTypeList, Ext: &e_datumList})
-var s_datumList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatum, Members: &mDatum, Type: smithy.ShapeTypeStructure, Ext: &e_datumList_member})
-var s_datumString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_datumString, Type: smithy.ShapeTypeString, Ext: &e_datumString})
-var s_DefaultExecutorDpuSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DefaultExecutorDpuSize, Type: smithy.ShapeTypeInteger, Ext: &e_DefaultExecutorDpuSize})
-var s_DescriptionString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &e_DescriptionString})
-var s_DpuCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DpuCount, Type: smithy.ShapeTypeDouble, Ext: &e_DpuCount})
-var sEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfiguration})
-var sEncryptionConfiguration_EncryptionOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionOption", ID: &iEncryptionOption, Members: &mEncryptionOption, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionConfiguration_EncryptionOption})
-var sEncryptionConfiguration_KmsKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKey", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfiguration_KmsKey})
-var sEncryptionOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionOption, Members: &mEncryptionOption, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionOption})
-var sEncryptionOption_SSE_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSE_S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionOption_SSE_S3})
-var sEncryptionOption_SSE_KMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSE_KMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionOption_SSE_KMS})
-var sEncryptionOption_CSE_KMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CSE_KMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionOption_CSE_KMS})
-var sEngineConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEngineConfiguration, Members: &mEngineConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEngineConfiguration})
-var sEngineConfiguration_CoordinatorDpuSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CoordinatorDpuSize", ID: &i_CoordinatorDpuSize, Type: smithy.ShapeTypeInteger, Ext: &eEngineConfiguration_CoordinatorDpuSize})
-var sEngineConfiguration_MaxConcurrentDpus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxConcurrentDpus", ID: &i_MaxConcurrentDpus, Type: smithy.ShapeTypeInteger, Ext: &eEngineConfiguration_MaxConcurrentDpus})
-var sEngineConfiguration_DefaultExecutorDpuSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultExecutorDpuSize", ID: &i_DefaultExecutorDpuSize, Type: smithy.ShapeTypeInteger, Ext: &eEngineConfiguration_DefaultExecutorDpuSize})
-var sEngineConfiguration_AdditionalConfigs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalConfigs", ID: &i_ParametersMap, Members: &m_ParametersMap, Type: smithy.ShapeTypeMap, Ext: &eEngineConfiguration_AdditionalConfigs})
-var sEngineConfiguration_SparkProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SparkProperties", ID: &i_ParametersMap, Members: &m_ParametersMap, Type: smithy.ShapeTypeMap, Ext: &eEngineConfiguration_SparkProperties})
-var sEngineConfiguration_Classifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Classifications", ID: &i_ClassificationList, Members: &m_ClassificationList, Type: smithy.ShapeTypeList, Ext: &eEngineConfiguration_Classifications})
-var sEngineVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEngineVersion, Members: &mEngineVersion, Type: smithy.ShapeTypeStructure, Ext: &eEngineVersion})
-var sEngineVersion_SelectedEngineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelectedEngineVersion", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eEngineVersion_SelectedEngineVersion})
-var sEngineVersion_EffectiveEngineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveEngineVersion", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eEngineVersion_EffectiveEngineVersion})
-var s_EngineVersionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EngineVersionsList, Members: &m_EngineVersionsList, Type: smithy.ShapeTypeList, Ext: &e_EngineVersionsList})
-var s_EngineVersionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEngineVersion, Members: &mEngineVersion, Type: smithy.ShapeTypeStructure, Ext: &e_EngineVersionsList_member})
-var s_ErrorCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCategory, Type: smithy.ShapeTypeInteger, Ext: &e_ErrorCategory})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ErrorCode})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_ErrorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorType, Type: smithy.ShapeTypeInteger, Ext: &e_ErrorType})
-var s_ExecutionParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExecutionParameter, Type: smithy.ShapeTypeString, Ext: &e_ExecutionParameter})
-var s_ExecutionParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExecutionParameters, Members: &m_ExecutionParameters, Type: smithy.ShapeTypeList, Ext: &e_ExecutionParameters})
-var s_ExecutionParameters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ExecutionParameter, Type: smithy.ShapeTypeString, Ext: &e_ExecutionParameters_member})
-var s_ExecutorId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExecutorId, Type: smithy.ShapeTypeString, Ext: &e_ExecutorId})
-var sExecutorsSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecutorsSummary, Members: &mExecutorsSummary, Type: smithy.ShapeTypeStructure, Ext: &eExecutorsSummary})
-var sExecutorsSummary_ExecutorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutorId", ID: &i_ExecutorId, Type: smithy.ShapeTypeString, Ext: &eExecutorsSummary_ExecutorId})
-var sExecutorsSummary_ExecutorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutorType", ID: &iExecutorType, Members: &mExecutorType, Type: smithy.ShapeTypeEnum, Ext: &eExecutorsSummary_ExecutorType})
-var sExecutorsSummary_StartDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDateTime", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eExecutorsSummary_StartDateTime})
-var sExecutorsSummary_TerminationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminationDateTime", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eExecutorsSummary_TerminationDateTime})
-var sExecutorsSummary_ExecutorState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutorState", ID: &iExecutorState, Members: &mExecutorState, Type: smithy.ShapeTypeEnum, Ext: &eExecutorsSummary_ExecutorState})
-var sExecutorsSummary_ExecutorSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutorSize", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eExecutorsSummary_ExecutorSize})
-var s_ExecutorsSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExecutorsSummaryList, Members: &m_ExecutorsSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ExecutorsSummaryList})
-var s_ExecutorsSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExecutorsSummary, Members: &mExecutorsSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ExecutorsSummaryList_member})
-var sExecutorState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecutorState, Members: &mExecutorState, Type: smithy.ShapeTypeEnum, Ext: &eExecutorState})
-var sExecutorState_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutorState_CREATING})
-var sExecutorState_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutorState_CREATED})
-var sExecutorState_REGISTERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGISTERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutorState_REGISTERED})
-var sExecutorState_TERMINATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERMINATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutorState_TERMINATING})
-var sExecutorState_TERMINATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERMINATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutorState_TERMINATED})
-var sExecutorState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutorState_FAILED})
-var sExecutorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecutorType, Members: &mExecutorType, Type: smithy.ShapeTypeEnum, Ext: &eExecutorType})
-var sExecutorType_COORDINATOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COORDINATOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutorType_COORDINATOR})
-var sExecutorType_GATEWAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GATEWAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutorType_GATEWAY})
-var sExecutorType_WORKER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WORKER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutorType_WORKER})
-var s_ExpressionString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExpressionString, Type: smithy.ShapeTypeString, Ext: &e_ExpressionString})
-var sFilterDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterDefinition, Members: &mFilterDefinition, Type: smithy.ShapeTypeStructure, Ext: &eFilterDefinition})
-var sFilterDefinition_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NotebookName, Type: smithy.ShapeTypeString, Ext: &eFilterDefinition_Name})
-var s_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &e_IdempotencyToken})
-var s_IdentityCenterApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityCenterApplicationArn, Type: smithy.ShapeTypeString, Ext: &e_IdentityCenterApplicationArn})
-var sIdentityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIdentityCenterConfiguration})
-var sIdentityCenterConfiguration_EnableIdentityCenter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableIdentityCenter", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eIdentityCenterConfiguration_EnableIdentityCenter})
-var sIdentityCenterConfiguration_IdentityCenterInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityCenterInstanceArn", ID: &i_IdentityCenterInstanceArn, Type: smithy.ShapeTypeString, Ext: &eIdentityCenterConfiguration_IdentityCenterInstanceArn})
-var s_IdentityCenterInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityCenterInstanceArn, Type: smithy.ShapeTypeString, Ext: &e_IdentityCenterInstanceArn})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t76, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sInvalidRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidRequestException, Members: &mInvalidRequestException, Traits: &t77, Type: smithy.ShapeTypeStructure, Ext: &eInvalidRequestException})
-var sInvalidRequestException_AthenaErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AthenaErrorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_AthenaErrorCode})
-var sInvalidRequestException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_Message})
-var s_KeyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyString, Type: smithy.ShapeTypeString, Ext: &e_KeyString})
-var s_KmsKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &e_KmsKey})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var s_LogGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &e_LogGroupName})
-var s_LogStreamNamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogStreamNamePrefix, Type: smithy.ShapeTypeString, Ext: &e_LogStreamNamePrefix})
-var s_LogTypeKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogTypeKey, Type: smithy.ShapeTypeString, Ext: &e_LogTypeKey})
-var s_LogTypesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogTypesMap, Members: &m_LogTypesMap, Type: smithy.ShapeTypeMap, Ext: &e_LogTypesMap})
-var s_LogTypesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_LogTypeKey, Type: smithy.ShapeTypeString, Ext: &e_LogTypesMap_key})
-var s_LogTypesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_LogTypeValuesList, Members: &m_LogTypeValuesList, Type: smithy.ShapeTypeList, Ext: &e_LogTypesMap_value})
-var s_LogTypeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogTypeValue, Type: smithy.ShapeTypeString, Ext: &e_LogTypeValue})
-var s_LogTypeValuesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogTypeValuesList, Members: &m_LogTypeValuesList, Type: smithy.ShapeTypeList, Ext: &e_LogTypeValuesList})
-var s_LogTypeValuesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LogTypeValue, Type: smithy.ShapeTypeString, Ext: &e_LogTypeValuesList_member})
-var s_Long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &e_Long})
-var sManagedLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedLoggingConfiguration, Members: &mManagedLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eManagedLoggingConfiguration})
-var sManagedLoggingConfiguration_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eManagedLoggingConfiguration_Enabled})
-var sManagedLoggingConfiguration_KmsKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKey", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eManagedLoggingConfiguration_KmsKey})
-var sManagedQueryResultsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedQueryResultsConfiguration, Members: &mManagedQueryResultsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eManagedQueryResultsConfiguration})
-var sManagedQueryResultsConfiguration_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eManagedQueryResultsConfiguration_Enabled})
-var sManagedQueryResultsConfiguration_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iManagedQueryResultsEncryptionConfiguration, Members: &mManagedQueryResultsEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eManagedQueryResultsConfiguration_EncryptionConfiguration})
-var sManagedQueryResultsConfigurationUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedQueryResultsConfigurationUpdates, Members: &mManagedQueryResultsConfigurationUpdates, Type: smithy.ShapeTypeStructure, Ext: &eManagedQueryResultsConfigurationUpdates})
-var sManagedQueryResultsConfigurationUpdates_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eManagedQueryResultsConfigurationUpdates_Enabled})
-var sManagedQueryResultsConfigurationUpdates_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iManagedQueryResultsEncryptionConfiguration, Members: &mManagedQueryResultsEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eManagedQueryResultsConfigurationUpdates_EncryptionConfiguration})
-var sManagedQueryResultsConfigurationUpdates_RemoveEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoveEncryptionConfiguration", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eManagedQueryResultsConfigurationUpdates_RemoveEncryptionConfiguration})
-var sManagedQueryResultsEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedQueryResultsEncryptionConfiguration, Members: &mManagedQueryResultsEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eManagedQueryResultsEncryptionConfiguration})
-var sManagedQueryResultsEncryptionConfiguration_KmsKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKey", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eManagedQueryResultsEncryptionConfiguration_KmsKey})
-var s_MaxApplicationDPUSizesCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxApplicationDPUSizesCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxApplicationDPUSizesCount})
-var s_MaxCalculationsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxCalculationsCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxCalculationsCount})
-var s_MaxCapacityReservationsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxCapacityReservationsCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxCapacityReservationsCount})
-var s_MaxConcurrentDpus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxConcurrentDpus, Type: smithy.ShapeTypeInteger, Ext: &e_MaxConcurrentDpus})
-var s_MaxDatabasesCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxDatabasesCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxDatabasesCount})
-var s_MaxDataCatalogsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxDataCatalogsCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxDataCatalogsCount})
-var s_MaxEngineVersionsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxEngineVersionsCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxEngineVersionsCount})
-var s_MaxListExecutorsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxListExecutorsCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxListExecutorsCount})
-var s_MaxNamedQueriesCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxNamedQueriesCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxNamedQueriesCount})
-var s_MaxNotebooksCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxNotebooksCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxNotebooksCount})
-var s_MaxPreparedStatementsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxPreparedStatementsCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxPreparedStatementsCount})
-var s_MaxQueryExecutionsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxQueryExecutionsCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxQueryExecutionsCount})
-var s_MaxQueryResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxQueryResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxQueryResults})
-var s_MaxSessionsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxSessionsCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxSessionsCount})
-var s_MaxSystemTableStatusesCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxSystemTableStatusesCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxSystemTableStatusesCount})
-var s_MaxTableMetadataCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxTableMetadataCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxTableMetadataCount})
-var s_MaxTagsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxTagsCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxTagsCount})
-var s_MaxWorkGroupsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxWorkGroupsCount, Type: smithy.ShapeTypeInteger, Ext: &e_MaxWorkGroupsCount})
-var sMetadataException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetadataException, Members: &mMetadataException, Traits: &t77, Type: smithy.ShapeTypeStructure, Ext: &eMetadataException})
-var sMetadataException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eMetadataException_Message})
-var sMonitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonitoringConfiguration, Members: &mMonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMonitoringConfiguration})
-var sMonitoringConfiguration_CloudWatchLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLoggingConfiguration", ID: &iCloudWatchLoggingConfiguration, Members: &mCloudWatchLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMonitoringConfiguration_CloudWatchLoggingConfiguration})
-var sMonitoringConfiguration_ManagedLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedLoggingConfiguration", ID: &iManagedLoggingConfiguration, Members: &mManagedLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMonitoringConfiguration_ManagedLoggingConfiguration})
-var sMonitoringConfiguration_S3LoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3LoggingConfiguration", ID: &iS3LoggingConfiguration, Members: &mS3LoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMonitoringConfiguration_S3LoggingConfiguration})
-var sNamedQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNamedQuery, Members: &mNamedQuery, Type: smithy.ShapeTypeStructure, Ext: &eNamedQuery})
-var sNamedQuery_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eNamedQuery_Name})
-var sNamedQuery_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eNamedQuery_Description})
-var sNamedQuery_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_DatabaseString, Type: smithy.ShapeTypeString, Ext: &eNamedQuery_Database})
-var sNamedQuery_QueryString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryString", ID: &i_QueryString, Type: smithy.ShapeTypeString, Ext: &eNamedQuery_QueryString})
-var sNamedQuery_NamedQueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamedQueryId", ID: &i_NamedQueryId, Type: smithy.ShapeTypeString, Ext: &eNamedQuery_NamedQueryId})
-var sNamedQuery_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Type: smithy.ShapeTypeString, Ext: &eNamedQuery_WorkGroup})
-var sNamedQuery_CompatibilityResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompatibilityResult", ID: &iNamedQueryCompatibilityResult, Members: &mNamedQueryCompatibilityResult, Type: smithy.ShapeTypeStructure, Ext: &eNamedQuery_CompatibilityResult})
-var sNamedQueryCompatibilityResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNamedQueryCompatibilityResult, Members: &mNamedQueryCompatibilityResult, Type: smithy.ShapeTypeStructure, Ext: &eNamedQueryCompatibilityResult})
-var sNamedQueryCompatibilityResult_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CompatibilityId, Type: smithy.ShapeTypeString, Ext: &eNamedQueryCompatibilityResult_Id})
-var sNamedQueryCompatibilityResult_TargetQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetQuery", ID: &i_QueryString, Type: smithy.ShapeTypeString, Ext: &eNamedQueryCompatibilityResult_TargetQuery})
-var sNamedQueryCompatibilityResult_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCompatibilityStatus, Members: &mCompatibilityStatus, Type: smithy.ShapeTypeEnum, Ext: &eNamedQueryCompatibilityResult_Status})
-var sNamedQueryCompatibilityResult_Confidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Confidence", ID: &iCompatibilityConfidence, Members: &mCompatibilityConfidence, Type: smithy.ShapeTypeEnum, Ext: &eNamedQueryCompatibilityResult_Confidence})
-var sNamedQueryCompatibilityResult_ResultSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultSummary", ID: &i_CompatibilitySummaryString, Type: smithy.ShapeTypeString, Ext: &eNamedQueryCompatibilityResult_ResultSummary})
-var s_NamedQueryDescriptionString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NamedQueryDescriptionString, Type: smithy.ShapeTypeString, Ext: &e_NamedQueryDescriptionString})
-var s_NamedQueryId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NamedQueryId, Type: smithy.ShapeTypeString, Ext: &e_NamedQueryId})
-var s_NamedQueryIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NamedQueryIdList, Members: &m_NamedQueryIdList, Type: smithy.ShapeTypeList, Ext: &e_NamedQueryIdList})
-var s_NamedQueryIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NamedQueryId, Type: smithy.ShapeTypeString, Ext: &e_NamedQueryIdList_member})
-var s_NamedQueryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NamedQueryList, Members: &m_NamedQueryList, Type: smithy.ShapeTypeList, Ext: &e_NamedQueryList})
-var s_NamedQueryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNamedQuery, Members: &mNamedQuery, Type: smithy.ShapeTypeStructure, Ext: &e_NamedQueryList_member})
-var s_NameString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &e_NameString})
-var s_NotebookId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotebookId, Type: smithy.ShapeTypeString, Ext: &e_NotebookId})
-var sNotebookMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotebookMetadata, Members: &mNotebookMetadata, Type: smithy.ShapeTypeStructure, Ext: &eNotebookMetadata})
-var sNotebookMetadata_NotebookId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookId", ID: &i_NotebookId, Type: smithy.ShapeTypeString, Ext: &eNotebookMetadata_NotebookId})
-var sNotebookMetadata_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NotebookName, Type: smithy.ShapeTypeString, Ext: &eNotebookMetadata_Name})
-var sNotebookMetadata_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Type: smithy.ShapeTypeString, Ext: &eNotebookMetadata_WorkGroup})
-var sNotebookMetadata_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eNotebookMetadata_CreationTime})
-var sNotebookMetadata_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iNotebookType, Members: &mNotebookType, Type: smithy.ShapeTypeEnum, Ext: &eNotebookMetadata_Type})
-var sNotebookMetadata_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eNotebookMetadata_LastModifiedTime})
-var s_NotebookMetadataArray = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotebookMetadataArray, Members: &m_NotebookMetadataArray, Type: smithy.ShapeTypeList, Ext: &e_NotebookMetadataArray})
-var s_NotebookMetadataArray_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotebookMetadata, Members: &mNotebookMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_NotebookMetadataArray_member})
-var s_NotebookName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotebookName, Type: smithy.ShapeTypeString, Ext: &e_NotebookName})
-var s_NotebookSessionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotebookSessionsList, Members: &m_NotebookSessionsList, Type: smithy.ShapeTypeList, Ext: &e_NotebookSessionsList})
-var s_NotebookSessionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotebookSessionSummary, Members: &mNotebookSessionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_NotebookSessionsList_member})
-var sNotebookSessionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotebookSessionSummary, Members: &mNotebookSessionSummary, Type: smithy.ShapeTypeStructure, Ext: &eNotebookSessionSummary})
-var sNotebookSessionSummary_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eNotebookSessionSummary_SessionId})
-var sNotebookSessionSummary_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eNotebookSessionSummary_CreationTime})
-var sNotebookType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotebookType, Members: &mNotebookType, Type: smithy.ShapeTypeEnum, Ext: &eNotebookType})
-var sNotebookType_IPYNB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPYNB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotebookType_IPYNB})
-var s_ParametersMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParametersMap, Members: &m_ParametersMap, Type: smithy.ShapeTypeMap, Ext: &e_ParametersMap})
-var s_ParametersMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_KeyString, Type: smithy.ShapeTypeString, Ext: &e_ParametersMap_key})
-var s_ParametersMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ParametersMapValue, Type: smithy.ShapeTypeString, Ext: &e_ParametersMap_value})
-var s_ParametersMapValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParametersMapValue, Type: smithy.ShapeTypeString, Ext: &e_ParametersMapValue})
-var s_Payload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Payload, Type: smithy.ShapeTypeString, Ext: &e_Payload})
-var sPreparedStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPreparedStatement, Members: &mPreparedStatement, Type: smithy.ShapeTypeStructure, Ext: &ePreparedStatement})
-var sPreparedStatement_StatementName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatementName", ID: &i_StatementName, Type: smithy.ShapeTypeString, Ext: &ePreparedStatement_StatementName})
-var sPreparedStatement_QueryStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStatement", ID: &i_QueryString, Type: smithy.ShapeTypeString, Ext: &ePreparedStatement_QueryStatement})
-var sPreparedStatement_WorkGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroupName", ID: &i_WorkGroupName, Type: smithy.ShapeTypeString, Ext: &ePreparedStatement_WorkGroupName})
-var sPreparedStatement_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &ePreparedStatement_Description})
-var sPreparedStatement_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &ePreparedStatement_LastModifiedTime})
-var s_PreparedStatementDetailsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PreparedStatementDetailsList, Members: &m_PreparedStatementDetailsList, Type: smithy.ShapeTypeList, Ext: &e_PreparedStatementDetailsList})
-var s_PreparedStatementDetailsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPreparedStatement, Members: &mPreparedStatement, Type: smithy.ShapeTypeStructure, Ext: &e_PreparedStatementDetailsList_member})
-var s_PreparedStatementNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PreparedStatementNameList, Members: &m_PreparedStatementNameList, Type: smithy.ShapeTypeList, Ext: &e_PreparedStatementNameList})
-var s_PreparedStatementNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_StatementName, Type: smithy.ShapeTypeString, Ext: &e_PreparedStatementNameList_member})
-var s_PreparedStatementsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PreparedStatementsList, Members: &m_PreparedStatementsList, Type: smithy.ShapeTypeList, Ext: &e_PreparedStatementsList})
-var s_PreparedStatementsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPreparedStatementSummary, Members: &mPreparedStatementSummary, Type: smithy.ShapeTypeStructure, Ext: &e_PreparedStatementsList_member})
-var sPreparedStatementSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPreparedStatementSummary, Members: &mPreparedStatementSummary, Type: smithy.ShapeTypeStructure, Ext: &ePreparedStatementSummary})
-var sPreparedStatementSummary_StatementName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatementName", ID: &i_StatementName, Type: smithy.ShapeTypeString, Ext: &ePreparedStatementSummary_StatementName})
-var sPreparedStatementSummary_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &ePreparedStatementSummary_LastModifiedTime})
-var sQueryExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryExecution, Members: &mQueryExecution, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecution})
-var sQueryExecution_QueryExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryExecutionId", ID: &i_QueryExecutionId, Type: smithy.ShapeTypeString, Ext: &eQueryExecution_QueryExecutionId})
-var sQueryExecution_Query = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Query", ID: &i_QueryString, Type: smithy.ShapeTypeString, Ext: &eQueryExecution_Query})
-var sQueryExecution_StatementType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatementType", ID: &iStatementType, Members: &mStatementType, Type: smithy.ShapeTypeEnum, Ext: &eQueryExecution_StatementType})
-var sQueryExecution_ManagedQueryResultsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedQueryResultsConfiguration", ID: &iManagedQueryResultsConfiguration, Members: &mManagedQueryResultsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecution_ManagedQueryResultsConfiguration})
-var sQueryExecution_ResultConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultConfiguration", ID: &iResultConfiguration, Members: &mResultConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecution_ResultConfiguration})
-var sQueryExecution_ResultReuseConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultReuseConfiguration", ID: &iResultReuseConfiguration, Members: &mResultReuseConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecution_ResultReuseConfiguration})
-var sQueryExecution_QueryExecutionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryExecutionContext", ID: &iQueryExecutionContext, Members: &mQueryExecutionContext, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecution_QueryExecutionContext})
-var sQueryExecution_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iQueryExecutionStatus, Members: &mQueryExecutionStatus, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecution_Status})
-var sQueryExecution_Statistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statistics", ID: &iQueryExecutionStatistics, Members: &mQueryExecutionStatistics, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecution_Statistics})
-var sQueryExecution_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Type: smithy.ShapeTypeString, Ext: &eQueryExecution_WorkGroup})
-var sQueryExecution_EngineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineVersion", ID: &iEngineVersion, Members: &mEngineVersion, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecution_EngineVersion})
-var sQueryExecution_ExecutionParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionParameters", ID: &i_ExecutionParameters, Members: &m_ExecutionParameters, Type: smithy.ShapeTypeList, Ext: &eQueryExecution_ExecutionParameters})
-var sQueryExecution_SubstatementType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubstatementType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQueryExecution_SubstatementType})
-var sQueryExecution_QueryResultsS3AccessGrantsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryResultsS3AccessGrantsConfiguration", ID: &iQueryResultsS3AccessGrantsConfiguration, Members: &mQueryResultsS3AccessGrantsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecution_QueryResultsS3AccessGrantsConfiguration})
-var sQueryExecution_EngineConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineConfiguration", ID: &iEngineConfiguration, Members: &mEngineConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecution_EngineConfiguration})
-var sQueryExecution_CompatibilityResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompatibilityResult", ID: &iCompatibilityResult, Members: &mCompatibilityResult, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecution_CompatibilityResult})
-var sQueryExecution_CompatibilityContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompatibilityContext", ID: &iCompatibilityContext, Members: &mCompatibilityContext, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecution_CompatibilityContext})
-var sQueryExecutionContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryExecutionContext, Members: &mQueryExecutionContext, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecutionContext})
-var sQueryExecutionContext_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_DatabaseString, Type: smithy.ShapeTypeString, Ext: &eQueryExecutionContext_Database})
-var sQueryExecutionContext_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogNameString, Type: smithy.ShapeTypeString, Ext: &eQueryExecutionContext_Catalog})
-var s_QueryExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryExecutionId, Type: smithy.ShapeTypeString, Ext: &e_QueryExecutionId})
-var s_QueryExecutionIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryExecutionIdList, Members: &m_QueryExecutionIdList, Type: smithy.ShapeTypeList, Ext: &e_QueryExecutionIdList})
-var s_QueryExecutionIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_QueryExecutionId, Type: smithy.ShapeTypeString, Ext: &e_QueryExecutionIdList_member})
-var s_QueryExecutionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryExecutionList, Members: &m_QueryExecutionList, Type: smithy.ShapeTypeList, Ext: &e_QueryExecutionList})
-var s_QueryExecutionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQueryExecution, Members: &mQueryExecution, Type: smithy.ShapeTypeStructure, Ext: &e_QueryExecutionList_member})
-var sQueryExecutionState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryExecutionState, Members: &mQueryExecutionState, Type: smithy.ShapeTypeEnum, Ext: &eQueryExecutionState})
-var sQueryExecutionState_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecutionState_QUEUED})
-var sQueryExecutionState_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecutionState_RUNNING})
-var sQueryExecutionState_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecutionState_SUCCEEDED})
-var sQueryExecutionState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecutionState_FAILED})
-var sQueryExecutionState_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecutionState_CANCELLED})
-var sQueryExecutionStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryExecutionStatistics, Members: &mQueryExecutionStatistics, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecutionStatistics})
-var sQueryExecutionStatistics_EngineExecutionTimeInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineExecutionTimeInMillis", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryExecutionStatistics_EngineExecutionTimeInMillis})
-var sQueryExecutionStatistics_DataScannedInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataScannedInBytes", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryExecutionStatistics_DataScannedInBytes})
-var sQueryExecutionStatistics_DataManifestLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataManifestLocation", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQueryExecutionStatistics_DataManifestLocation})
-var sQueryExecutionStatistics_TotalExecutionTimeInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalExecutionTimeInMillis", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryExecutionStatistics_TotalExecutionTimeInMillis})
-var sQueryExecutionStatistics_QueryQueueTimeInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryQueueTimeInMillis", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryExecutionStatistics_QueryQueueTimeInMillis})
-var sQueryExecutionStatistics_ServicePreProcessingTimeInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServicePreProcessingTimeInMillis", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryExecutionStatistics_ServicePreProcessingTimeInMillis})
-var sQueryExecutionStatistics_QueryPlanningTimeInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryPlanningTimeInMillis", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryExecutionStatistics_QueryPlanningTimeInMillis})
-var sQueryExecutionStatistics_ServiceProcessingTimeInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceProcessingTimeInMillis", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryExecutionStatistics_ServiceProcessingTimeInMillis})
-var sQueryExecutionStatistics_ResultReuseInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultReuseInformation", ID: &iResultReuseInformation, Members: &mResultReuseInformation, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecutionStatistics_ResultReuseInformation})
-var sQueryExecutionStatistics_DpuCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DpuCount", ID: &i_DpuCount, Type: smithy.ShapeTypeDouble, Ext: &eQueryExecutionStatistics_DpuCount})
-var sQueryExecutionStatistics_DpuConsumedInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DpuConsumedInMillis", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryExecutionStatistics_DpuConsumedInMillis})
-var sQueryExecutionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryExecutionStatus, Members: &mQueryExecutionStatus, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecutionStatus})
-var sQueryExecutionStatus_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iQueryExecutionState, Members: &mQueryExecutionState, Type: smithy.ShapeTypeEnum, Ext: &eQueryExecutionStatus_State})
-var sQueryExecutionStatus_StateChangeReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateChangeReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQueryExecutionStatus_StateChangeReason})
-var sQueryExecutionStatus_SubmissionDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmissionDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eQueryExecutionStatus_SubmissionDateTime})
-var sQueryExecutionStatus_CompletionDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eQueryExecutionStatus_CompletionDateTime})
-var sQueryExecutionStatus_AthenaError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AthenaError", ID: &iAthenaError, Members: &mAthenaError, Type: smithy.ShapeTypeStructure, Ext: &eQueryExecutionStatus_AthenaError})
-var sQueryResultsS3AccessGrantsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryResultsS3AccessGrantsConfiguration, Members: &mQueryResultsS3AccessGrantsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eQueryResultsS3AccessGrantsConfiguration})
-var sQueryResultsS3AccessGrantsConfiguration_EnableS3AccessGrants = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableS3AccessGrants", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eQueryResultsS3AccessGrantsConfiguration_EnableS3AccessGrants})
-var sQueryResultsS3AccessGrantsConfiguration_CreateUserLevelPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateUserLevelPrefix", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eQueryResultsS3AccessGrantsConfiguration_CreateUserLevelPrefix})
-var sQueryResultsS3AccessGrantsConfiguration_AuthenticationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationType", ID: &iAuthenticationType, Members: &mAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eQueryResultsS3AccessGrantsConfiguration_AuthenticationType})
-var sQueryResultType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryResultType, Members: &mQueryResultType, Type: smithy.ShapeTypeEnum, Ext: &eQueryResultType})
-var sQueryResultType_DATA_MANIFEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_MANIFEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryResultType_DATA_MANIFEST})
-var sQueryResultType_DATA_ROWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_ROWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryResultType_DATA_ROWS})
-var sQueryRuntimeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryRuntimeStatistics, Members: &mQueryRuntimeStatistics, Type: smithy.ShapeTypeStructure, Ext: &eQueryRuntimeStatistics})
-var sQueryRuntimeStatistics_Timeline = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timeline", ID: &iQueryRuntimeStatisticsTimeline, Members: &mQueryRuntimeStatisticsTimeline, Type: smithy.ShapeTypeStructure, Ext: &eQueryRuntimeStatistics_Timeline})
-var sQueryRuntimeStatistics_Rows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rows", ID: &iQueryRuntimeStatisticsRows, Members: &mQueryRuntimeStatisticsRows, Type: smithy.ShapeTypeStructure, Ext: &eQueryRuntimeStatistics_Rows})
-var sQueryRuntimeStatistics_OutputStage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputStage", ID: &iQueryStage, Members: &mQueryStage, Type: smithy.ShapeTypeStructure, Ext: &eQueryRuntimeStatistics_OutputStage})
-var sQueryRuntimeStatisticsRows = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryRuntimeStatisticsRows, Members: &mQueryRuntimeStatisticsRows, Type: smithy.ShapeTypeStructure, Ext: &eQueryRuntimeStatisticsRows})
-var sQueryRuntimeStatisticsRows_InputRows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputRows", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryRuntimeStatisticsRows_InputRows})
-var sQueryRuntimeStatisticsRows_InputBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputBytes", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryRuntimeStatisticsRows_InputBytes})
-var sQueryRuntimeStatisticsRows_OutputBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputBytes", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryRuntimeStatisticsRows_OutputBytes})
-var sQueryRuntimeStatisticsRows_OutputRows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputRows", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryRuntimeStatisticsRows_OutputRows})
-var sQueryRuntimeStatisticsTimeline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryRuntimeStatisticsTimeline, Members: &mQueryRuntimeStatisticsTimeline, Type: smithy.ShapeTypeStructure, Ext: &eQueryRuntimeStatisticsTimeline})
-var sQueryRuntimeStatisticsTimeline_QueryQueueTimeInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryQueueTimeInMillis", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryRuntimeStatisticsTimeline_QueryQueueTimeInMillis})
-var sQueryRuntimeStatisticsTimeline_ServicePreProcessingTimeInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServicePreProcessingTimeInMillis", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryRuntimeStatisticsTimeline_ServicePreProcessingTimeInMillis})
-var sQueryRuntimeStatisticsTimeline_QueryPlanningTimeInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryPlanningTimeInMillis", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryRuntimeStatisticsTimeline_QueryPlanningTimeInMillis})
-var sQueryRuntimeStatisticsTimeline_EngineExecutionTimeInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineExecutionTimeInMillis", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryRuntimeStatisticsTimeline_EngineExecutionTimeInMillis})
-var sQueryRuntimeStatisticsTimeline_ServiceProcessingTimeInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceProcessingTimeInMillis", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryRuntimeStatisticsTimeline_ServiceProcessingTimeInMillis})
-var sQueryRuntimeStatisticsTimeline_TotalExecutionTimeInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalExecutionTimeInMillis", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryRuntimeStatisticsTimeline_TotalExecutionTimeInMillis})
-var sQueryStage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryStage, Members: &mQueryStage, Type: smithy.ShapeTypeStructure, Ext: &eQueryStage})
-var sQueryStage_StageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StageId", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryStage_StageId})
-var sQueryStage_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQueryStage_State})
-var sQueryStage_OutputBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputBytes", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryStage_OutputBytes})
-var sQueryStage_OutputRows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputRows", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryStage_OutputRows})
-var sQueryStage_InputBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputBytes", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryStage_InputBytes})
-var sQueryStage_InputRows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputRows", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryStage_InputRows})
-var sQueryStage_ExecutionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionTime", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryStage_ExecutionTime})
-var sQueryStage_QueryStagePlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStagePlan", ID: &iQueryStagePlanNode, Members: &mQueryStagePlanNode, Type: smithy.ShapeTypeStructure, Ext: &eQueryStage_QueryStagePlan})
-var sQueryStage_SubStages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubStages", ID: &i_QueryStages, Members: &m_QueryStages, Type: smithy.ShapeTypeList, Ext: &eQueryStage_SubStages})
-var sQueryStagePlanNode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryStagePlanNode, Members: &mQueryStagePlanNode, Type: smithy.ShapeTypeStructure, Ext: &eQueryStagePlanNode})
-var sQueryStagePlanNode_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQueryStagePlanNode_Name})
-var sQueryStagePlanNode_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQueryStagePlanNode_Identifier})
-var sQueryStagePlanNode_Children = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Children", ID: &i_QueryStagePlanNodes, Members: &m_QueryStagePlanNodes, Type: smithy.ShapeTypeList, Ext: &eQueryStagePlanNode_Children})
-var sQueryStagePlanNode_RemoteSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoteSources", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eQueryStagePlanNode_RemoteSources})
-var s_QueryStagePlanNodes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryStagePlanNodes, Members: &m_QueryStagePlanNodes, Type: smithy.ShapeTypeList, Ext: &e_QueryStagePlanNodes})
-var s_QueryStagePlanNodes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQueryStagePlanNode, Type: smithy.ShapeTypeStructure, Ext: &e_QueryStagePlanNodes_member})
-var s_QueryStages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryStages, Members: &m_QueryStages, Type: smithy.ShapeTypeList, Ext: &e_QueryStages})
-var s_QueryStages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQueryStage, Type: smithy.ShapeTypeStructure, Ext: &e_QueryStages_member})
-var s_QueryString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryString, Type: smithy.ShapeTypeString, Ext: &e_QueryString})
-var s_RangeHeaderString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RangeHeaderString, Type: smithy.ShapeTypeString, Ext: &e_RangeHeaderString})
-var sRangeNotSatisfiableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRangeNotSatisfiableException, Members: &mRangeNotSatisfiableException, Traits: &t78, Type: smithy.ShapeTypeStructure, Ext: &eRangeNotSatisfiableException})
-var sRangeNotSatisfiableException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eRangeNotSatisfiableException_Message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t77, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceName})
-var sResultConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResultConfiguration, Members: &mResultConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eResultConfiguration})
-var sResultConfiguration_OutputLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputLocation", ID: &i_ResultOutputLocation, Type: smithy.ShapeTypeString, Ext: &eResultConfiguration_OutputLocation})
-var sResultConfiguration_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eResultConfiguration_EncryptionConfiguration})
-var sResultConfiguration_ExpectedBucketOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpectedBucketOwner", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eResultConfiguration_ExpectedBucketOwner})
-var sResultConfiguration_AclConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AclConfiguration", ID: &iAclConfiguration, Members: &mAclConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eResultConfiguration_AclConfiguration})
-var sResultConfigurationUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResultConfigurationUpdates, Members: &mResultConfigurationUpdates, Type: smithy.ShapeTypeStructure, Ext: &eResultConfigurationUpdates})
-var sResultConfigurationUpdates_OutputLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputLocation", ID: &i_ResultOutputLocation, Type: smithy.ShapeTypeString, Ext: &eResultConfigurationUpdates_OutputLocation})
-var sResultConfigurationUpdates_RemoveOutputLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoveOutputLocation", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eResultConfigurationUpdates_RemoveOutputLocation})
-var sResultConfigurationUpdates_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eResultConfigurationUpdates_EncryptionConfiguration})
-var sResultConfigurationUpdates_RemoveEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoveEncryptionConfiguration", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eResultConfigurationUpdates_RemoveEncryptionConfiguration})
-var sResultConfigurationUpdates_ExpectedBucketOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpectedBucketOwner", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eResultConfigurationUpdates_ExpectedBucketOwner})
-var sResultConfigurationUpdates_RemoveExpectedBucketOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoveExpectedBucketOwner", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eResultConfigurationUpdates_RemoveExpectedBucketOwner})
-var sResultConfigurationUpdates_AclConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AclConfiguration", ID: &iAclConfiguration, Members: &mAclConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eResultConfigurationUpdates_AclConfiguration})
-var sResultConfigurationUpdates_RemoveAclConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoveAclConfiguration", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eResultConfigurationUpdates_RemoveAclConfiguration})
-var s_ResultOutputLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResultOutputLocation, Type: smithy.ShapeTypeString, Ext: &e_ResultOutputLocation})
-var sResultReuseByAgeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResultReuseByAgeConfiguration, Members: &mResultReuseByAgeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eResultReuseByAgeConfiguration})
-var sResultReuseByAgeConfiguration_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eResultReuseByAgeConfiguration_Enabled})
-var sResultReuseByAgeConfiguration_MaxAgeInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxAgeInMinutes", ID: &i_Age, Type: smithy.ShapeTypeInteger, Ext: &eResultReuseByAgeConfiguration_MaxAgeInMinutes})
-var sResultReuseConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResultReuseConfiguration, Members: &mResultReuseConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eResultReuseConfiguration})
-var sResultReuseConfiguration_ResultReuseByAgeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultReuseByAgeConfiguration", ID: &iResultReuseByAgeConfiguration, Members: &mResultReuseByAgeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eResultReuseConfiguration_ResultReuseByAgeConfiguration})
-var sResultReuseInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResultReuseInformation, Members: &mResultReuseInformation, Type: smithy.ShapeTypeStructure, Ext: &eResultReuseInformation})
-var sResultReuseInformation_ReusedPreviousResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReusedPreviousResult", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eResultReuseInformation_ReusedPreviousResult})
-var s_ResultsBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResultsBlob, Traits: &t79, Type: smithy.ShapeTypeBlob, Ext: &e_ResultsBlob})
-var sResultSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResultSet, Members: &mResultSet, Type: smithy.ShapeTypeStructure, Ext: &eResultSet})
-var sResultSet_Rows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rows", ID: &i_RowList, Members: &m_RowList, Type: smithy.ShapeTypeList, Ext: &eResultSet_Rows})
-var sResultSet_ResultSetMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultSetMetadata", ID: &iResultSetMetadata, Members: &mResultSetMetadata, Type: smithy.ShapeTypeStructure, Ext: &eResultSet_ResultSetMetadata})
-var sResultSetMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResultSetMetadata, Members: &mResultSetMetadata, Type: smithy.ShapeTypeStructure, Ext: &eResultSetMetadata})
-var sResultSetMetadata_ColumnInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ColumnInfo", ID: &i_ColumnInfoList, Members: &m_ColumnInfoList, Type: smithy.ShapeTypeList, Ext: &eResultSetMetadata_ColumnInfo})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var sRow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRow, Members: &mRow, Type: smithy.ShapeTypeStructure, Ext: &eRow})
-var sRow_Data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Data", ID: &i_datumList, Members: &m_datumList, Type: smithy.ShapeTypeList, Ext: &eRow_Data})
-var s_RowList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RowList, Members: &m_RowList, Type: smithy.ShapeTypeList, Ext: &e_RowList})
-var s_RowList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRow, Members: &mRow, Type: smithy.ShapeTypeStructure, Ext: &e_RowList_member})
-var sS3AclOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3AclOption, Members: &mS3AclOption, Type: smithy.ShapeTypeEnum, Ext: &eS3AclOption})
-var sS3AclOption_BUCKET_OWNER_FULL_CONTROL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUCKET_OWNER_FULL_CONTROL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3AclOption_BUCKET_OWNER_FULL_CONTROL})
-var sS3LoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3LoggingConfiguration, Members: &mS3LoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3LoggingConfiguration})
-var sS3LoggingConfiguration_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eS3LoggingConfiguration_Enabled})
-var sS3LoggingConfiguration_KmsKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKey", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eS3LoggingConfiguration_KmsKey})
-var sS3LoggingConfiguration_LogLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogLocation", ID: &i_S3OutputLocation, Type: smithy.ShapeTypeString, Ext: &eS3LoggingConfiguration_LogLocation})
-var s_S3OutputLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3OutputLocation, Type: smithy.ShapeTypeString, Ext: &e_S3OutputLocation})
-var s_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &e_S3Uri})
-var sSessionAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionAlreadyExistsException, Members: &mSessionAlreadyExistsException, Traits: &t77, Type: smithy.ShapeTypeStructure, Ext: &eSessionAlreadyExistsException})
-var sSessionAlreadyExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eSessionAlreadyExistsException_Message})
-var sSessionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionConfiguration, Members: &mSessionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSessionConfiguration})
-var sSessionConfiguration_ExecutionRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRole", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eSessionConfiguration_ExecutionRole})
-var sSessionConfiguration_WorkingDirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkingDirectory", ID: &i_ResultOutputLocation, Type: smithy.ShapeTypeString, Ext: &eSessionConfiguration_WorkingDirectory})
-var sSessionConfiguration_IdleTimeoutSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdleTimeoutSeconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eSessionConfiguration_IdleTimeoutSeconds})
-var sSessionConfiguration_SessionIdleTimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionIdleTimeoutInMinutes", ID: &i_SessionIdleTimeoutInMinutes, Type: smithy.ShapeTypeInteger, Ext: &eSessionConfiguration_SessionIdleTimeoutInMinutes})
-var sSessionConfiguration_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSessionConfiguration_EncryptionConfiguration})
-var s_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &e_SessionId})
-var s_SessionIdleTimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionIdleTimeoutInMinutes, Type: smithy.ShapeTypeInteger, Ext: &e_SessionIdleTimeoutInMinutes})
-var s_SessionManagerToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionManagerToken, Type: smithy.ShapeTypeString, Ext: &e_SessionManagerToken})
-var s_SessionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionsList, Members: &m_SessionsList, Type: smithy.ShapeTypeList, Ext: &e_SessionsList})
-var s_SessionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSessionSummary, Members: &mSessionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SessionsList_member})
-var sSessionState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionState, Members: &mSessionState, Type: smithy.ShapeTypeEnum, Ext: &eSessionState})
-var sSessionState_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionState_CREATING})
-var sSessionState_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionState_CREATED})
-var sSessionState_IDLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionState_IDLE})
-var sSessionState_BUSY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUSY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionState_BUSY})
-var sSessionState_TERMINATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERMINATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionState_TERMINATING})
-var sSessionState_TERMINATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERMINATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionState_TERMINATED})
-var sSessionState_DEGRADED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEGRADED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionState_DEGRADED})
-var sSessionState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionState_FAILED})
-var sSessionStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionStatistics, Members: &mSessionStatistics, Type: smithy.ShapeTypeStructure, Ext: &eSessionStatistics})
-var sSessionStatistics_DpuExecutionInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DpuExecutionInMillis", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eSessionStatistics_DpuExecutionInMillis})
-var sSessionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionStatus, Members: &mSessionStatus, Type: smithy.ShapeTypeStructure, Ext: &eSessionStatus})
-var sSessionStatus_StartDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSessionStatus_StartDateTime})
-var sSessionStatus_LastModifiedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSessionStatus_LastModifiedDateTime})
-var sSessionStatus_EndDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSessionStatus_EndDateTime})
-var sSessionStatus_IdleSinceDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdleSinceDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSessionStatus_IdleSinceDateTime})
-var sSessionStatus_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iSessionState, Members: &mSessionState, Type: smithy.ShapeTypeEnum, Ext: &eSessionStatus_State})
-var sSessionStatus_StateChangeReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateChangeReason", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eSessionStatus_StateChangeReason})
-var sSessionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionSummary, Members: &mSessionSummary, Type: smithy.ShapeTypeStructure, Ext: &eSessionSummary})
-var sSessionSummary_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eSessionSummary_SessionId})
-var sSessionSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eSessionSummary_Description})
-var sSessionSummary_EngineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineVersion", ID: &iEngineVersion, Members: &mEngineVersion, Type: smithy.ShapeTypeStructure, Ext: &eSessionSummary_EngineVersion})
-var sSessionSummary_NotebookVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookVersion", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eSessionSummary_NotebookVersion})
-var sSessionSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iSessionStatus, Members: &mSessionStatus, Type: smithy.ShapeTypeStructure, Ext: &eSessionSummary_Status})
-var s_StatementName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatementName, Type: smithy.ShapeTypeString, Ext: &e_StatementName})
-var sStatementType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatementType, Members: &mStatementType, Type: smithy.ShapeTypeEnum, Ext: &eStatementType})
-var sStatementType_DDL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DDL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatementType_DDL})
-var sStatementType_DML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatementType_DML})
-var sStatementType_UTILITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UTILITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatementType_UTILITY})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var s_SupportedDPUSizeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupportedDPUSizeList, Members: &m_SupportedDPUSizeList, Type: smithy.ShapeTypeList, Ext: &e_SupportedDPUSizeList})
-var s_SupportedDPUSizeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_SupportedDPUSizeList_member})
-var sSystemTableName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemTableName, Members: &mSystemTableName, Type: smithy.ShapeTypeEnum, Ext: &eSystemTableName})
-var sSystemTableName_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemTableName_ALL})
-var sSystemTableStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemTableStatus, Members: &mSystemTableStatus, Type: smithy.ShapeTypeStructure, Ext: &eSystemTableStatus})
-var sSystemTableStatus_TableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableName", ID: &iSystemTableType, Members: &mSystemTableType, Type: smithy.ShapeTypeEnum, Ext: &eSystemTableStatus_TableName})
-var sSystemTableStatus_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSystemTableStatus_Enabled})
-var s_SystemTableStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SystemTableStatusList, Members: &m_SystemTableStatusList, Type: smithy.ShapeTypeList, Ext: &e_SystemTableStatusList})
-var s_SystemTableStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSystemTableStatus, Members: &mSystemTableStatus, Type: smithy.ShapeTypeStructure, Ext: &e_SystemTableStatusList_member})
-var sSystemTableType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemTableType, Members: &mSystemTableType, Type: smithy.ShapeTypeEnum, Ext: &eSystemTableType})
-var sSystemTableType_QUERY_EXECUTIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUERY_EXECUTIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemTableType_QUERY_EXECUTIONS})
-var sTableAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTableAttributes, Members: &mTableAttributes, Type: smithy.ShapeTypeEnum, Ext: &eTableAttributes})
-var sTableAttributes_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTableAttributes_NAME})
-var sTableAttributes_TABLE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TABLE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTableAttributes_TABLE_TYPE})
-var s_TableAttributesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TableAttributesList, Members: &m_TableAttributesList, Type: smithy.ShapeTypeList, Ext: &e_TableAttributesList})
-var s_TableAttributesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTableAttributes, Members: &mTableAttributes, Type: smithy.ShapeTypeEnum, Ext: &e_TableAttributesList_member})
-var sTableMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTableMetadata, Members: &mTableMetadata, Type: smithy.ShapeTypeStructure, Ext: &eTableMetadata})
-var sTableMetadata_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eTableMetadata_Name})
-var sTableMetadata_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTableMetadata_CreateTime})
-var sTableMetadata_LastAccessTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastAccessTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTableMetadata_LastAccessTime})
-var sTableMetadata_TableType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableType", ID: &i_TableTypeString, Type: smithy.ShapeTypeString, Ext: &eTableMetadata_TableType})
-var sTableMetadata_Columns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Columns", ID: &i_ColumnList, Members: &m_ColumnList, Type: smithy.ShapeTypeList, Ext: &eTableMetadata_Columns})
-var sTableMetadata_PartitionKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartitionKeys", ID: &i_ColumnList, Members: &m_ColumnList, Type: smithy.ShapeTypeList, Ext: &eTableMetadata_PartitionKeys})
-var sTableMetadata_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &i_ParametersMap, Members: &m_ParametersMap, Type: smithy.ShapeTypeMap, Ext: &eTableMetadata_Parameters})
-var s_TableMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TableMetadataList, Members: &m_TableMetadataList, Type: smithy.ShapeTypeList, Ext: &e_TableMetadataList})
-var s_TableMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTableMetadata, Members: &mTableMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_TableMetadataList_member})
-var s_TableTypeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TableTypeString, Type: smithy.ShapeTypeString, Ext: &e_TableTypeString})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TargetDpusInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetDpusInteger, Type: smithy.ShapeTypeInteger, Ext: &e_TargetDpusInteger})
-var s_TargetQueryAttemptsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetQueryAttemptsList, Members: &m_TargetQueryAttemptsList, Type: smithy.ShapeTypeList, Ext: &e_TargetQueryAttemptsList})
-var s_TargetQueryAttemptsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_QueryExecutionId, Type: smithy.ShapeTypeString, Ext: &e_TargetQueryAttemptsList_member})
-var sThrottleReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottleReason, Members: &mThrottleReason, Type: smithy.ShapeTypeEnum, Ext: &eThrottleReason})
-var sThrottleReason_CONCURRENT_QUERY_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONCURRENT_QUERY_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eThrottleReason_CONCURRENT_QUERY_LIMIT_EXCEEDED})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_Token = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &e_Token})
-var sTooManyRequestsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyRequestsException, Members: &mTooManyRequestsException, Traits: &t77, Type: smithy.ShapeTypeStructure, Ext: &eTooManyRequestsException})
-var sTooManyRequestsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_Message})
-var sTooManyRequestsException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iThrottleReason, Members: &mThrottleReason, Type: smithy.ShapeTypeEnum, Ext: &eTooManyRequestsException_Reason})
-var s_TypeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TypeString, Type: smithy.ShapeTypeString, Ext: &e_TypeString})
-var sUnprocessedNamedQueryId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnprocessedNamedQueryId, Members: &mUnprocessedNamedQueryId, Type: smithy.ShapeTypeStructure, Ext: &eUnprocessedNamedQueryId})
-var sUnprocessedNamedQueryId_NamedQueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamedQueryId", ID: &i_NamedQueryId, Type: smithy.ShapeTypeString, Ext: &eUnprocessedNamedQueryId_NamedQueryId})
-var sUnprocessedNamedQueryId_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eUnprocessedNamedQueryId_ErrorCode})
-var sUnprocessedNamedQueryId_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUnprocessedNamedQueryId_ErrorMessage})
-var s_UnprocessedNamedQueryIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UnprocessedNamedQueryIdList, Members: &m_UnprocessedNamedQueryIdList, Type: smithy.ShapeTypeList, Ext: &e_UnprocessedNamedQueryIdList})
-var s_UnprocessedNamedQueryIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUnprocessedNamedQueryId, Members: &mUnprocessedNamedQueryId, Type: smithy.ShapeTypeStructure, Ext: &e_UnprocessedNamedQueryIdList_member})
-var sUnprocessedPreparedStatementName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnprocessedPreparedStatementName, Members: &mUnprocessedPreparedStatementName, Type: smithy.ShapeTypeStructure, Ext: &eUnprocessedPreparedStatementName})
-var sUnprocessedPreparedStatementName_StatementName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatementName", ID: &i_StatementName, Type: smithy.ShapeTypeString, Ext: &eUnprocessedPreparedStatementName_StatementName})
-var sUnprocessedPreparedStatementName_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eUnprocessedPreparedStatementName_ErrorCode})
-var sUnprocessedPreparedStatementName_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUnprocessedPreparedStatementName_ErrorMessage})
-var s_UnprocessedPreparedStatementNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UnprocessedPreparedStatementNameList, Members: &m_UnprocessedPreparedStatementNameList, Type: smithy.ShapeTypeList, Ext: &e_UnprocessedPreparedStatementNameList})
-var s_UnprocessedPreparedStatementNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUnprocessedPreparedStatementName, Members: &mUnprocessedPreparedStatementName, Type: smithy.ShapeTypeStructure, Ext: &e_UnprocessedPreparedStatementNameList_member})
-var sUnprocessedQueryExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnprocessedQueryExecutionId, Members: &mUnprocessedQueryExecutionId, Type: smithy.ShapeTypeStructure, Ext: &eUnprocessedQueryExecutionId})
-var sUnprocessedQueryExecutionId_QueryExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryExecutionId", ID: &i_QueryExecutionId, Type: smithy.ShapeTypeString, Ext: &eUnprocessedQueryExecutionId_QueryExecutionId})
-var sUnprocessedQueryExecutionId_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eUnprocessedQueryExecutionId_ErrorCode})
-var sUnprocessedQueryExecutionId_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUnprocessedQueryExecutionId_ErrorMessage})
-var s_UnprocessedQueryExecutionIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UnprocessedQueryExecutionIdList, Members: &m_UnprocessedQueryExecutionIdList, Type: smithy.ShapeTypeList, Ext: &e_UnprocessedQueryExecutionIdList})
-var s_UnprocessedQueryExecutionIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUnprocessedQueryExecutionId, Members: &mUnprocessedQueryExecutionId, Type: smithy.ShapeTypeStructure, Ext: &e_UnprocessedQueryExecutionIdList_member})
-var sWorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkGroup, Members: &mWorkGroup, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroup})
-var sWorkGroup_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_WorkGroupName, Type: smithy.ShapeTypeString, Ext: &eWorkGroup_Name})
-var sWorkGroup_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iWorkGroupState, Members: &mWorkGroupState, Type: smithy.ShapeTypeEnum, Ext: &eWorkGroup_State})
-var sWorkGroup_Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configuration", ID: &iWorkGroupConfiguration, Members: &mWorkGroupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroup_Configuration})
-var sWorkGroup_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_WorkGroupDescriptionString, Type: smithy.ShapeTypeString, Ext: &eWorkGroup_Description})
-var sWorkGroup_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkGroup_CreationTime})
-var sWorkGroup_IdentityCenterApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityCenterApplicationArn", ID: &i_IdentityCenterApplicationArn, Type: smithy.ShapeTypeString, Ext: &eWorkGroup_IdentityCenterApplicationArn})
-var sWorkGroupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkGroupConfiguration, Members: &mWorkGroupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfiguration})
-var sWorkGroupConfiguration_ResultConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultConfiguration", ID: &iResultConfiguration, Members: &mResultConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfiguration_ResultConfiguration})
-var sWorkGroupConfiguration_ManagedQueryResultsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedQueryResultsConfiguration", ID: &iManagedQueryResultsConfiguration, Members: &mManagedQueryResultsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfiguration_ManagedQueryResultsConfiguration})
-var sWorkGroupConfiguration_EnforceWorkGroupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnforceWorkGroupConfiguration", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWorkGroupConfiguration_EnforceWorkGroupConfiguration})
-var sWorkGroupConfiguration_PublishCloudWatchMetricsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublishCloudWatchMetricsEnabled", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWorkGroupConfiguration_PublishCloudWatchMetricsEnabled})
-var sWorkGroupConfiguration_BytesScannedCutoffPerQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BytesScannedCutoffPerQuery", ID: &i_BytesScannedCutoffValue, Type: smithy.ShapeTypeLong, Ext: &eWorkGroupConfiguration_BytesScannedCutoffPerQuery})
-var sWorkGroupConfiguration_RequesterPaysEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterPaysEnabled", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWorkGroupConfiguration_RequesterPaysEnabled})
-var sWorkGroupConfiguration_EngineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineVersion", ID: &iEngineVersion, Members: &mEngineVersion, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfiguration_EngineVersion})
-var sWorkGroupConfiguration_AdditionalConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalConfiguration", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eWorkGroupConfiguration_AdditionalConfiguration})
-var sWorkGroupConfiguration_ExecutionRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRole", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eWorkGroupConfiguration_ExecutionRole})
-var sWorkGroupConfiguration_MonitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitoringConfiguration", ID: &iMonitoringConfiguration, Members: &mMonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfiguration_MonitoringConfiguration})
-var sWorkGroupConfiguration_EngineConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineConfiguration", ID: &iEngineConfiguration, Members: &mEngineConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfiguration_EngineConfiguration})
-var sWorkGroupConfiguration_CustomerContentEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerContentEncryptionConfiguration", ID: &iCustomerContentEncryptionConfiguration, Members: &mCustomerContentEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfiguration_CustomerContentEncryptionConfiguration})
-var sWorkGroupConfiguration_EnableMinimumEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableMinimumEncryptionConfiguration", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWorkGroupConfiguration_EnableMinimumEncryptionConfiguration})
-var sWorkGroupConfiguration_IdentityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityCenterConfiguration", ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfiguration_IdentityCenterConfiguration})
-var sWorkGroupConfiguration_QueryResultsS3AccessGrantsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryResultsS3AccessGrantsConfiguration", ID: &iQueryResultsS3AccessGrantsConfiguration, Members: &mQueryResultsS3AccessGrantsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfiguration_QueryResultsS3AccessGrantsConfiguration})
-var sWorkGroupConfiguration_SystemTableStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SystemTableStatuses", ID: &i_SystemTableStatusList, Members: &m_SystemTableStatusList, Type: smithy.ShapeTypeList, Ext: &eWorkGroupConfiguration_SystemTableStatuses})
-var sWorkGroupConfigurationUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkGroupConfigurationUpdates, Members: &mWorkGroupConfigurationUpdates, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfigurationUpdates})
-var sWorkGroupConfigurationUpdates_EnforceWorkGroupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnforceWorkGroupConfiguration", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWorkGroupConfigurationUpdates_EnforceWorkGroupConfiguration})
-var sWorkGroupConfigurationUpdates_ResultConfigurationUpdates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultConfigurationUpdates", ID: &iResultConfigurationUpdates, Members: &mResultConfigurationUpdates, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfigurationUpdates_ResultConfigurationUpdates})
-var sWorkGroupConfigurationUpdates_ManagedQueryResultsConfigurationUpdates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedQueryResultsConfigurationUpdates", ID: &iManagedQueryResultsConfigurationUpdates, Members: &mManagedQueryResultsConfigurationUpdates, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfigurationUpdates_ManagedQueryResultsConfigurationUpdates})
-var sWorkGroupConfigurationUpdates_PublishCloudWatchMetricsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublishCloudWatchMetricsEnabled", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWorkGroupConfigurationUpdates_PublishCloudWatchMetricsEnabled})
-var sWorkGroupConfigurationUpdates_BytesScannedCutoffPerQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BytesScannedCutoffPerQuery", ID: &i_BytesScannedCutoffValue, Type: smithy.ShapeTypeLong, Ext: &eWorkGroupConfigurationUpdates_BytesScannedCutoffPerQuery})
-var sWorkGroupConfigurationUpdates_RemoveBytesScannedCutoffPerQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoveBytesScannedCutoffPerQuery", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWorkGroupConfigurationUpdates_RemoveBytesScannedCutoffPerQuery})
-var sWorkGroupConfigurationUpdates_RequesterPaysEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterPaysEnabled", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWorkGroupConfigurationUpdates_RequesterPaysEnabled})
-var sWorkGroupConfigurationUpdates_EngineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineVersion", ID: &iEngineVersion, Members: &mEngineVersion, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfigurationUpdates_EngineVersion})
-var sWorkGroupConfigurationUpdates_RemoveCustomerContentEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoveCustomerContentEncryptionConfiguration", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWorkGroupConfigurationUpdates_RemoveCustomerContentEncryptionConfiguration})
-var sWorkGroupConfigurationUpdates_AdditionalConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalConfiguration", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eWorkGroupConfigurationUpdates_AdditionalConfiguration})
-var sWorkGroupConfigurationUpdates_ExecutionRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRole", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eWorkGroupConfigurationUpdates_ExecutionRole})
-var sWorkGroupConfigurationUpdates_CustomerContentEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerContentEncryptionConfiguration", ID: &iCustomerContentEncryptionConfiguration, Members: &mCustomerContentEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfigurationUpdates_CustomerContentEncryptionConfiguration})
-var sWorkGroupConfigurationUpdates_EnableMinimumEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableMinimumEncryptionConfiguration", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWorkGroupConfigurationUpdates_EnableMinimumEncryptionConfiguration})
-var sWorkGroupConfigurationUpdates_QueryResultsS3AccessGrantsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryResultsS3AccessGrantsConfiguration", ID: &iQueryResultsS3AccessGrantsConfiguration, Members: &mQueryResultsS3AccessGrantsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfigurationUpdates_QueryResultsS3AccessGrantsConfiguration})
-var sWorkGroupConfigurationUpdates_MonitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitoringConfiguration", ID: &iMonitoringConfiguration, Members: &mMonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfigurationUpdates_MonitoringConfiguration})
-var sWorkGroupConfigurationUpdates_EngineConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineConfiguration", ID: &iEngineConfiguration, Members: &mEngineConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupConfigurationUpdates_EngineConfiguration})
-var s_WorkGroupDescriptionString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkGroupDescriptionString, Type: smithy.ShapeTypeString, Ext: &e_WorkGroupDescriptionString})
-var s_WorkGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkGroupName, Type: smithy.ShapeTypeString, Ext: &e_WorkGroupName})
-var s_WorkGroupNamesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkGroupNamesList, Members: &m_WorkGroupNamesList, Type: smithy.ShapeTypeList, Ext: &e_WorkGroupNamesList})
-var s_WorkGroupNamesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_WorkGroupName, Type: smithy.ShapeTypeString, Ext: &e_WorkGroupNamesList_member})
-var s_WorkGroupsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkGroupsList, Members: &m_WorkGroupsList, Type: smithy.ShapeTypeList, Ext: &e_WorkGroupsList})
-var s_WorkGroupsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWorkGroupSummary, Members: &mWorkGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &e_WorkGroupsList_member})
-var sWorkGroupState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkGroupState, Members: &mWorkGroupState, Type: smithy.ShapeTypeEnum, Ext: &eWorkGroupState})
-var sWorkGroupState_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupState_ENABLED})
-var sWorkGroupState_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupState_DISABLED})
-var sWorkGroupSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkGroupSummary, Members: &mWorkGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupSummary})
-var sWorkGroupSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_WorkGroupName, Type: smithy.ShapeTypeString, Ext: &eWorkGroupSummary_Name})
-var sWorkGroupSummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iWorkGroupState, Members: &mWorkGroupState, Type: smithy.ShapeTypeEnum, Ext: &eWorkGroupSummary_State})
-var sWorkGroupSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_WorkGroupDescriptionString, Type: smithy.ShapeTypeString, Ext: &eWorkGroupSummary_Description})
-var sWorkGroupSummary_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkGroupSummary_CreationTime})
-var sWorkGroupSummary_EngineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineVersion", ID: &iEngineVersion, Members: &mEngineVersion, Type: smithy.ShapeTypeStructure, Ext: &eWorkGroupSummary_EngineVersion})
-var sWorkGroupSummary_IdentityCenterApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityCenterApplicationArn", ID: &i_IdentityCenterApplicationArn, Type: smithy.ShapeTypeString, Ext: &eWorkGroupSummary_IdentityCenterApplicationArn})
-var sBatchGetNamedQueryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetNamedQueryInput, Members: &mBatchGetNamedQueryInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetNamedQueryInput})
-var sBatchGetNamedQueryInput_NamedQueryIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamedQueryIds", ID: &i_NamedQueryIdList, Members: &m_NamedQueryIdList, Type: smithy.ShapeTypeList, Ext: &eBatchGetNamedQueryInput_NamedQueryIds})
-var sBatchGetNamedQueryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetNamedQueryOutput, Members: &mBatchGetNamedQueryOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetNamedQueryOutput})
-var sBatchGetNamedQueryOutput_NamedQueries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamedQueries", ID: &i_NamedQueryList, Members: &m_NamedQueryList, Type: smithy.ShapeTypeList, Ext: &eBatchGetNamedQueryOutput_NamedQueries})
-var sBatchGetNamedQueryOutput_UnprocessedNamedQueryIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnprocessedNamedQueryIds", ID: &i_UnprocessedNamedQueryIdList, Members: &m_UnprocessedNamedQueryIdList, Type: smithy.ShapeTypeList, Ext: &eBatchGetNamedQueryOutput_UnprocessedNamedQueryIds})
-var sBatchGetPreparedStatementInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetPreparedStatementInput, Members: &mBatchGetPreparedStatementInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetPreparedStatementInput})
-var sBatchGetPreparedStatementInput_PreparedStatementNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreparedStatementNames", ID: &i_PreparedStatementNameList, Members: &m_PreparedStatementNameList, Type: smithy.ShapeTypeList, Ext: &eBatchGetPreparedStatementInput_PreparedStatementNames})
-var sBatchGetPreparedStatementInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eBatchGetPreparedStatementInput_WorkGroup})
-var sBatchGetPreparedStatementOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetPreparedStatementOutput, Members: &mBatchGetPreparedStatementOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetPreparedStatementOutput})
-var sBatchGetPreparedStatementOutput_PreparedStatements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreparedStatements", ID: &i_PreparedStatementDetailsList, Members: &m_PreparedStatementDetailsList, Type: smithy.ShapeTypeList, Ext: &eBatchGetPreparedStatementOutput_PreparedStatements})
-var sBatchGetPreparedStatementOutput_UnprocessedPreparedStatementNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnprocessedPreparedStatementNames", ID: &i_UnprocessedPreparedStatementNameList, Members: &m_UnprocessedPreparedStatementNameList, Type: smithy.ShapeTypeList, Ext: &eBatchGetPreparedStatementOutput_UnprocessedPreparedStatementNames})
-var sBatchGetQueryExecutionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetQueryExecutionInput, Members: &mBatchGetQueryExecutionInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetQueryExecutionInput})
-var sBatchGetQueryExecutionInput_QueryExecutionIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryExecutionIds", ID: &i_QueryExecutionIdList, Members: &m_QueryExecutionIdList, Type: smithy.ShapeTypeList, Ext: &eBatchGetQueryExecutionInput_QueryExecutionIds})
-var sBatchGetQueryExecutionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetQueryExecutionOutput, Members: &mBatchGetQueryExecutionOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetQueryExecutionOutput})
-var sBatchGetQueryExecutionOutput_QueryExecutions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryExecutions", ID: &i_QueryExecutionList, Members: &m_QueryExecutionList, Type: smithy.ShapeTypeList, Ext: &eBatchGetQueryExecutionOutput_QueryExecutions})
-var sBatchGetQueryExecutionOutput_UnprocessedQueryExecutionIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnprocessedQueryExecutionIds", ID: &i_UnprocessedQueryExecutionIdList, Members: &m_UnprocessedQueryExecutionIdList, Type: smithy.ShapeTypeList, Ext: &eBatchGetQueryExecutionOutput_UnprocessedQueryExecutionIds})
-var sCancelCapacityReservationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelCapacityReservationInput, Members: &mCancelCapacityReservationInput, Type: smithy.ShapeTypeStructure, Ext: &eCancelCapacityReservationInput})
-var sCancelCapacityReservationInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CapacityReservationName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eCancelCapacityReservationInput_Name})
-var sCancelCapacityReservationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelCapacityReservationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCancelCapacityReservationOutput})
-var sCreateCapacityReservationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCapacityReservationInput, Members: &mCreateCapacityReservationInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateCapacityReservationInput})
-var sCreateCapacityReservationInput_TargetDpus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetDpus", ID: &i_TargetDpusInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateCapacityReservationInput_TargetDpus})
-var sCreateCapacityReservationInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CapacityReservationName, Type: smithy.ShapeTypeString, Ext: &eCreateCapacityReservationInput_Name})
-var sCreateCapacityReservationInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateCapacityReservationInput_Tags})
-var sCreateCapacityReservationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCapacityReservationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateCapacityReservationOutput})
-var sCreateDataCatalogInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataCatalogInput, Members: &mCreateDataCatalogInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataCatalogInput})
-var sCreateDataCatalogInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CatalogNameString, Type: smithy.ShapeTypeString, Ext: &eCreateDataCatalogInput_Name})
-var sCreateDataCatalogInput_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iDataCatalogType, Members: &mDataCatalogType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDataCatalogInput_Type})
-var sCreateDataCatalogInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eCreateDataCatalogInput_Description})
-var sCreateDataCatalogInput_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &i_ParametersMap, Members: &m_ParametersMap, Type: smithy.ShapeTypeMap, Ext: &eCreateDataCatalogInput_Parameters})
-var sCreateDataCatalogInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateDataCatalogInput_Tags})
-var sCreateDataCatalogOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataCatalogOutput, Members: &mCreateDataCatalogOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataCatalogOutput})
-var sCreateDataCatalogOutput_DataCatalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataCatalog", ID: &iDataCatalog, Members: &mDataCatalog, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataCatalogOutput_DataCatalog})
-var sCreateNamedQueryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNamedQueryInput, Members: &mCreateNamedQueryInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateNamedQueryInput})
-var sCreateNamedQueryInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eCreateNamedQueryInput_Name})
-var sCreateNamedQueryInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eCreateNamedQueryInput_Description})
-var sCreateNamedQueryInput_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_DatabaseString, Type: smithy.ShapeTypeString, Ext: &eCreateNamedQueryInput_Database})
-var sCreateNamedQueryInput_QueryString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryString", ID: &i_QueryString, Type: smithy.ShapeTypeString, Ext: &eCreateNamedQueryInput_QueryString})
-var sCreateNamedQueryInput_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateNamedQueryInput_ClientRequestToken})
-var sCreateNamedQueryInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateNamedQueryInput_WorkGroup})
-var sCreateNamedQueryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNamedQueryOutput, Members: &mCreateNamedQueryOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateNamedQueryOutput})
-var sCreateNamedQueryOutput_NamedQueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamedQueryId", ID: &i_NamedQueryId, Type: smithy.ShapeTypeString, Ext: &eCreateNamedQueryOutput_NamedQueryId})
-var sCreateNotebookInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotebookInput, Members: &mCreateNotebookInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotebookInput})
-var sCreateNotebookInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eCreateNotebookInput_WorkGroup})
-var sCreateNotebookInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NotebookName, Type: smithy.ShapeTypeString, Ext: &eCreateNotebookInput_Name})
-var sCreateNotebookInput_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eCreateNotebookInput_ClientRequestToken})
-var sCreateNotebookOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotebookOutput, Members: &mCreateNotebookOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotebookOutput})
-var sCreateNotebookOutput_NotebookId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookId", ID: &i_NotebookId, Type: smithy.ShapeTypeString, Ext: &eCreateNotebookOutput_NotebookId})
-var sCreatePreparedStatementInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePreparedStatementInput, Members: &mCreatePreparedStatementInput, Type: smithy.ShapeTypeStructure, Ext: &eCreatePreparedStatementInput})
-var sCreatePreparedStatementInput_StatementName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatementName", ID: &i_StatementName, Type: smithy.ShapeTypeString, Ext: &eCreatePreparedStatementInput_StatementName})
-var sCreatePreparedStatementInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eCreatePreparedStatementInput_WorkGroup})
-var sCreatePreparedStatementInput_QueryStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStatement", ID: &i_QueryString, Type: smithy.ShapeTypeString, Ext: &eCreatePreparedStatementInput_QueryStatement})
-var sCreatePreparedStatementInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eCreatePreparedStatementInput_Description})
-var sCreatePreparedStatementOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePreparedStatementOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreatePreparedStatementOutput})
-var sCreatePresignedNotebookUrlRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePresignedNotebookUrlRequest, Members: &mCreatePresignedNotebookUrlRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePresignedNotebookUrlRequest})
-var sCreatePresignedNotebookUrlRequest_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eCreatePresignedNotebookUrlRequest_SessionId})
-var sCreatePresignedNotebookUrlResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePresignedNotebookUrlResponse, Members: &mCreatePresignedNotebookUrlResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePresignedNotebookUrlResponse})
-var sCreatePresignedNotebookUrlResponse_NotebookUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookUrl", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreatePresignedNotebookUrlResponse_NotebookUrl})
-var sCreatePresignedNotebookUrlResponse_AuthToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthToken", ID: &i_AuthToken, Type: smithy.ShapeTypeString, Ext: &eCreatePresignedNotebookUrlResponse_AuthToken})
-var sCreatePresignedNotebookUrlResponse_AuthTokenExpirationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthTokenExpirationTime", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eCreatePresignedNotebookUrlResponse_AuthTokenExpirationTime})
-var sCreateSystemTableConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSystemTableConfigurationInput, Members: &mCreateSystemTableConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSystemTableConfigurationInput})
-var sCreateSystemTableConfigurationInput_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateSystemTableConfigurationInput_ClientRequestToken})
-var sCreateSystemTableConfigurationInput_TableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableName", ID: &iSystemTableName, Members: &mSystemTableName, Type: smithy.ShapeTypeEnum, Ext: &eCreateSystemTableConfigurationInput_TableName})
-var sCreateSystemTableConfigurationInput_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateSystemTableConfigurationInput_KmsKeyArn})
-var sCreateSystemTableConfigurationInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateSystemTableConfigurationInput_Tags})
-var sCreateSystemTableConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSystemTableConfigurationOutput, Members: &mCreateSystemTableConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSystemTableConfigurationOutput})
-var sCreateSystemTableConfigurationOutput_TableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableName", ID: &iSystemTableName, Members: &mSystemTableName, Type: smithy.ShapeTypeEnum, Ext: &eCreateSystemTableConfigurationOutput_TableName})
-var sCreateSystemTableConfigurationOutput_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateSystemTableConfigurationOutput_KmsKeyArn})
-var sCreateSystemTableConfigurationOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateSystemTableConfigurationOutput_CreatedAt})
-var sCreateSystemTableConfigurationOutput_LastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateSystemTableConfigurationOutput_LastModifiedAt})
-var sCreateWorkGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkGroupInput, Members: &mCreateWorkGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkGroupInput})
-var sCreateWorkGroupInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_WorkGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateWorkGroupInput_Name})
-var sCreateWorkGroupInput_Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configuration", ID: &iWorkGroupConfiguration, Members: &mWorkGroupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkGroupInput_Configuration})
-var sCreateWorkGroupInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_WorkGroupDescriptionString, Type: smithy.ShapeTypeString, Ext: &eCreateWorkGroupInput_Description})
-var sCreateWorkGroupInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateWorkGroupInput_Tags})
-var sCreateWorkGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkGroupOutput})
-var sDeleteCapacityReservationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCapacityReservationInput, Members: &mDeleteCapacityReservationInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCapacityReservationInput})
-var sDeleteCapacityReservationInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CapacityReservationName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eDeleteCapacityReservationInput_Name})
-var sDeleteCapacityReservationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCapacityReservationOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCapacityReservationOutput})
-var sDeleteDataCatalogInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataCatalogInput, Members: &mDeleteDataCatalogInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataCatalogInput})
-var sDeleteDataCatalogInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CatalogNameString, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eDeleteDataCatalogInput_Name})
-var sDeleteDataCatalogInput_DeleteCatalogOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteCatalogOnly", ID: &i_Boolean, Traits: &t81, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteDataCatalogInput_DeleteCatalogOnly})
-var sDeleteDataCatalogOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataCatalogOutput, Members: &mDeleteDataCatalogOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataCatalogOutput})
-var sDeleteDataCatalogOutput_DataCatalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataCatalog", ID: &iDataCatalog, Members: &mDataCatalog, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataCatalogOutput_DataCatalog})
-var sDeleteNamedQueryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNamedQueryInput, Members: &mDeleteNamedQueryInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNamedQueryInput})
-var sDeleteNamedQueryInput_NamedQueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamedQueryId", ID: &i_NamedQueryId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eDeleteNamedQueryInput_NamedQueryId})
-var sDeleteNamedQueryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNamedQueryOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNamedQueryOutput})
-var sDeleteNotebookInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotebookInput, Members: &mDeleteNotebookInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNotebookInput})
-var sDeleteNotebookInput_NotebookId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookId", ID: &i_NotebookId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eDeleteNotebookInput_NotebookId})
-var sDeleteNotebookOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotebookOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNotebookOutput})
-var sDeletePreparedStatementInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePreparedStatementInput, Members: &mDeletePreparedStatementInput, Type: smithy.ShapeTypeStructure, Ext: &eDeletePreparedStatementInput})
-var sDeletePreparedStatementInput_StatementName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatementName", ID: &i_StatementName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eDeletePreparedStatementInput_StatementName})
-var sDeletePreparedStatementInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eDeletePreparedStatementInput_WorkGroup})
-var sDeletePreparedStatementOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePreparedStatementOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeletePreparedStatementOutput})
-var sDeleteSystemTableConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSystemTableConfigurationInput, Members: &mDeleteSystemTableConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSystemTableConfigurationInput})
-var sDeleteSystemTableConfigurationInput_TableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableName", ID: &iSystemTableName, Members: &mSystemTableName, Traits: &t80, Type: smithy.ShapeTypeEnum, Ext: &eDeleteSystemTableConfigurationInput_TableName})
-var sDeleteSystemTableConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSystemTableConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSystemTableConfigurationOutput})
-var sDeleteWorkGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkGroupInput, Members: &mDeleteWorkGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkGroupInput})
-var sDeleteWorkGroupInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkGroupInput_WorkGroup})
-var sDeleteWorkGroupInput_RecursiveDeleteOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecursiveDeleteOption", ID: &i_BoxedBoolean, Traits: &t82, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteWorkGroupInput_RecursiveDeleteOption})
-var sDeleteWorkGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkGroupOutput})
-var sExportNotebookInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportNotebookInput, Members: &mExportNotebookInput, Type: smithy.ShapeTypeStructure, Ext: &eExportNotebookInput})
-var sExportNotebookInput_NotebookId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookId", ID: &i_NotebookId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eExportNotebookInput_NotebookId})
-var sExportNotebookOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportNotebookOutput, Members: &mExportNotebookOutput, Type: smithy.ShapeTypeStructure, Ext: &eExportNotebookOutput})
-var sExportNotebookOutput_NotebookMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookMetadata", ID: &iNotebookMetadata, Members: &mNotebookMetadata, Type: smithy.ShapeTypeStructure, Ext: &eExportNotebookOutput_NotebookMetadata})
-var sExportNotebookOutput_Payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Payload", ID: &i_Payload, Type: smithy.ShapeTypeString, Ext: &eExportNotebookOutput_Payload})
-var sGetCalculationExecutionCodeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCalculationExecutionCodeRequest, Members: &mGetCalculationExecutionCodeRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCalculationExecutionCodeRequest})
-var sGetCalculationExecutionCodeRequest_CalculationExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculationExecutionId", ID: &i_CalculationExecutionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetCalculationExecutionCodeRequest_CalculationExecutionId})
-var sGetCalculationExecutionCodeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCalculationExecutionCodeResponse, Members: &mGetCalculationExecutionCodeResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCalculationExecutionCodeResponse})
-var sGetCalculationExecutionCodeResponse_CodeBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeBlock", ID: &i_CodeBlock, Type: smithy.ShapeTypeString, Ext: &eGetCalculationExecutionCodeResponse_CodeBlock})
-var sGetCalculationExecutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCalculationExecutionRequest, Members: &mGetCalculationExecutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCalculationExecutionRequest})
-var sGetCalculationExecutionRequest_CalculationExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculationExecutionId", ID: &i_CalculationExecutionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetCalculationExecutionRequest_CalculationExecutionId})
-var sGetCalculationExecutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCalculationExecutionResponse, Members: &mGetCalculationExecutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCalculationExecutionResponse})
-var sGetCalculationExecutionResponse_CalculationExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculationExecutionId", ID: &i_CalculationExecutionId, Type: smithy.ShapeTypeString, Ext: &eGetCalculationExecutionResponse_CalculationExecutionId})
-var sGetCalculationExecutionResponse_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eGetCalculationExecutionResponse_SessionId})
-var sGetCalculationExecutionResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eGetCalculationExecutionResponse_Description})
-var sGetCalculationExecutionResponse_WorkingDirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkingDirectory", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eGetCalculationExecutionResponse_WorkingDirectory})
-var sGetCalculationExecutionResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCalculationStatus, Members: &mCalculationStatus, Type: smithy.ShapeTypeStructure, Ext: &eGetCalculationExecutionResponse_Status})
-var sGetCalculationExecutionResponse_Statistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statistics", ID: &iCalculationStatistics, Members: &mCalculationStatistics, Type: smithy.ShapeTypeStructure, Ext: &eGetCalculationExecutionResponse_Statistics})
-var sGetCalculationExecutionResponse_Result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Result", ID: &iCalculationResult, Members: &mCalculationResult, Type: smithy.ShapeTypeStructure, Ext: &eGetCalculationExecutionResponse_Result})
-var sGetCalculationExecutionStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCalculationExecutionStatusRequest, Members: &mGetCalculationExecutionStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCalculationExecutionStatusRequest})
-var sGetCalculationExecutionStatusRequest_CalculationExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculationExecutionId", ID: &i_CalculationExecutionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetCalculationExecutionStatusRequest_CalculationExecutionId})
-var sGetCalculationExecutionStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCalculationExecutionStatusResponse, Members: &mGetCalculationExecutionStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCalculationExecutionStatusResponse})
-var sGetCalculationExecutionStatusResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCalculationStatus, Members: &mCalculationStatus, Type: smithy.ShapeTypeStructure, Ext: &eGetCalculationExecutionStatusResponse_Status})
-var sGetCalculationExecutionStatusResponse_Statistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statistics", ID: &iCalculationStatistics, Members: &mCalculationStatistics, Type: smithy.ShapeTypeStructure, Ext: &eGetCalculationExecutionStatusResponse_Statistics})
-var sGetCapacityAssignmentConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCapacityAssignmentConfigurationInput, Members: &mGetCapacityAssignmentConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetCapacityAssignmentConfigurationInput})
-var sGetCapacityAssignmentConfigurationInput_CapacityReservationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityReservationName", ID: &i_CapacityReservationName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetCapacityAssignmentConfigurationInput_CapacityReservationName})
-var sGetCapacityAssignmentConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCapacityAssignmentConfigurationOutput, Members: &mGetCapacityAssignmentConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetCapacityAssignmentConfigurationOutput})
-var sGetCapacityAssignmentConfigurationOutput_CapacityAssignmentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityAssignmentConfiguration", ID: &iCapacityAssignmentConfiguration, Members: &mCapacityAssignmentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetCapacityAssignmentConfigurationOutput_CapacityAssignmentConfiguration})
-var sGetCapacityReservationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCapacityReservationInput, Members: &mGetCapacityReservationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetCapacityReservationInput})
-var sGetCapacityReservationInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CapacityReservationName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetCapacityReservationInput_Name})
-var sGetCapacityReservationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCapacityReservationOutput, Members: &mGetCapacityReservationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetCapacityReservationOutput})
-var sGetCapacityReservationOutput_CapacityReservation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityReservation", ID: &iCapacityReservation, Members: &mCapacityReservation, Type: smithy.ShapeTypeStructure, Ext: &eGetCapacityReservationOutput_CapacityReservation})
-var sGetDatabaseInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDatabaseInput, Members: &mGetDatabaseInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDatabaseInput})
-var sGetDatabaseInput_CatalogName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CatalogName", ID: &i_CatalogNameString, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetDatabaseInput_CatalogName})
-var sGetDatabaseInput_DatabaseName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseName", ID: &i_NameString, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetDatabaseInput_DatabaseName})
-var sGetDatabaseInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eGetDatabaseInput_WorkGroup})
-var sGetDatabaseOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDatabaseOutput, Members: &mGetDatabaseOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDatabaseOutput})
-var sGetDatabaseOutput_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &iDatabase, Members: &mDatabase, Type: smithy.ShapeTypeStructure, Ext: &eGetDatabaseOutput_Database})
-var sGetDataCatalogInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataCatalogInput, Members: &mGetDataCatalogInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDataCatalogInput})
-var sGetDataCatalogInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CatalogNameString, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetDataCatalogInput_Name})
-var sGetDataCatalogInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eGetDataCatalogInput_WorkGroup})
-var sGetDataCatalogOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataCatalogOutput, Members: &mGetDataCatalogOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDataCatalogOutput})
-var sGetDataCatalogOutput_DataCatalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataCatalog", ID: &iDataCatalog, Members: &mDataCatalog, Type: smithy.ShapeTypeStructure, Ext: &eGetDataCatalogOutput_DataCatalog})
-var sGetNamedQueryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNamedQueryInput, Members: &mGetNamedQueryInput, Type: smithy.ShapeTypeStructure, Ext: &eGetNamedQueryInput})
-var sGetNamedQueryInput_NamedQueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamedQueryId", ID: &i_NamedQueryId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetNamedQueryInput_NamedQueryId})
-var sGetNamedQueryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNamedQueryOutput, Members: &mGetNamedQueryOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetNamedQueryOutput})
-var sGetNamedQueryOutput_NamedQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamedQuery", ID: &iNamedQuery, Members: &mNamedQuery, Type: smithy.ShapeTypeStructure, Ext: &eGetNamedQueryOutput_NamedQuery})
-var sGetNotebookMetadataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotebookMetadataInput, Members: &mGetNotebookMetadataInput, Type: smithy.ShapeTypeStructure, Ext: &eGetNotebookMetadataInput})
-var sGetNotebookMetadataInput_NotebookId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookId", ID: &i_NotebookId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetNotebookMetadataInput_NotebookId})
-var sGetNotebookMetadataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotebookMetadataOutput, Members: &mGetNotebookMetadataOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetNotebookMetadataOutput})
-var sGetNotebookMetadataOutput_NotebookMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookMetadata", ID: &iNotebookMetadata, Members: &mNotebookMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetNotebookMetadataOutput_NotebookMetadata})
-var sGetPreparedStatementInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPreparedStatementInput, Members: &mGetPreparedStatementInput, Type: smithy.ShapeTypeStructure, Ext: &eGetPreparedStatementInput})
-var sGetPreparedStatementInput_StatementName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatementName", ID: &i_StatementName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetPreparedStatementInput_StatementName})
-var sGetPreparedStatementInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetPreparedStatementInput_WorkGroup})
-var sGetPreparedStatementOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPreparedStatementOutput, Members: &mGetPreparedStatementOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetPreparedStatementOutput})
-var sGetPreparedStatementOutput_PreparedStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreparedStatement", ID: &iPreparedStatement, Members: &mPreparedStatement, Type: smithy.ShapeTypeStructure, Ext: &eGetPreparedStatementOutput_PreparedStatement})
-var sGetQueryExecutionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryExecutionInput, Members: &mGetQueryExecutionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryExecutionInput})
-var sGetQueryExecutionInput_QueryExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryExecutionId", ID: &i_QueryExecutionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetQueryExecutionInput_QueryExecutionId})
-var sGetQueryExecutionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryExecutionOutput, Members: &mGetQueryExecutionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryExecutionOutput})
-var sGetQueryExecutionOutput_QueryExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryExecution", ID: &iQueryExecution, Members: &mQueryExecution, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryExecutionOutput_QueryExecution})
-var sGetQueryResultsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsInput, Members: &mGetQueryResultsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsInput})
-var sGetQueryResultsInput_QueryExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryExecutionId", ID: &i_QueryExecutionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsInput_QueryExecutionId})
-var sGetQueryResultsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsInput_NextToken})
-var sGetQueryResultsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxQueryResults, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eGetQueryResultsInput_MaxResults})
-var sGetQueryResultsInput_QueryResultType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryResultType", ID: &iQueryResultType, Members: &mQueryResultType, Traits: &t86, Type: smithy.ShapeTypeEnum, Ext: &eGetQueryResultsInput_QueryResultType})
-var sGetQueryResultsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsOutput, Members: &mGetQueryResultsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsOutput})
-var sGetQueryResultsOutput_UpdateCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateCount", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eGetQueryResultsOutput_UpdateCount})
-var sGetQueryResultsOutput_ResultSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultSet", ID: &iResultSet, Members: &mResultSet, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsOutput_ResultSet})
-var sGetQueryResultsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsOutput_NextToken})
-var sGetQueryResultStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultStreamInput, Members: &mGetQueryResultStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultStreamInput})
-var sGetQueryResultStreamInput_QueryExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryExecutionId", ID: &i_QueryExecutionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultStreamInput_QueryExecutionId})
-var sGetQueryResultStreamInput_Range = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Range", ID: &i_RangeHeaderString, Traits: &t87, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultStreamInput_Range})
-var sGetQueryResultStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultStreamOutput, Members: &mGetQueryResultStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultStreamOutput})
-var sGetQueryResultStreamOutput_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_ResultsBlob, Traits: &t88, Type: smithy.ShapeTypeBlob, Ext: &eGetQueryResultStreamOutput_Body})
-var sGetQueryResultStreamOutput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_ContentTypeString, Traits: &t89, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultStreamOutput_ContentType})
-var sGetQueryResultStreamOutput_ContentRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentRange", ID: &i_ContentRangeString, Traits: &t90, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultStreamOutput_ContentRange})
-var sGetQueryResultStreamOutput_AcceptRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptRanges", ID: &i_AcceptRangesString, Traits: &t91, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultStreamOutput_AcceptRanges})
-var sGetQueryRuntimeStatisticsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryRuntimeStatisticsInput, Members: &mGetQueryRuntimeStatisticsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryRuntimeStatisticsInput})
-var sGetQueryRuntimeStatisticsInput_QueryExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryExecutionId", ID: &i_QueryExecutionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetQueryRuntimeStatisticsInput_QueryExecutionId})
-var sGetQueryRuntimeStatisticsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryRuntimeStatisticsOutput, Members: &mGetQueryRuntimeStatisticsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryRuntimeStatisticsOutput})
-var sGetQueryRuntimeStatisticsOutput_QueryRuntimeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryRuntimeStatistics", ID: &iQueryRuntimeStatistics, Members: &mQueryRuntimeStatistics, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryRuntimeStatisticsOutput_QueryRuntimeStatistics})
-var sGetResourceDashboardRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceDashboardRequest, Members: &mGetResourceDashboardRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceDashboardRequest})
-var sGetResourceDashboardRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetResourceDashboardRequest_ResourceARN})
-var sGetResourceDashboardResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceDashboardResponse, Members: &mGetResourceDashboardResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceDashboardResponse})
-var sGetResourceDashboardResponse_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetResourceDashboardResponse_Url})
-var sGetSessionEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionEndpointRequest, Members: &mGetSessionEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionEndpointRequest})
-var sGetSessionEndpointRequest_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetSessionEndpointRequest_SessionId})
-var sGetSessionEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionEndpointResponse, Members: &mGetSessionEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionEndpointResponse})
-var sGetSessionEndpointResponse_EndpointUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointUrl", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetSessionEndpointResponse_EndpointUrl})
-var sGetSessionEndpointResponse_AuthToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetSessionEndpointResponse_AuthToken})
-var sGetSessionEndpointResponse_AuthTokenExpirationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthTokenExpirationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSessionEndpointResponse_AuthTokenExpirationTime})
-var sGetSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionRequest, Members: &mGetSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionRequest})
-var sGetSessionRequest_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetSessionRequest_SessionId})
-var sGetSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionResponse, Members: &mGetSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionResponse})
-var sGetSessionResponse_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_SessionId})
-var sGetSessionResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_Description})
-var sGetSessionResponse_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_WorkGroup})
-var sGetSessionResponse_EngineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineVersion", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_EngineVersion})
-var sGetSessionResponse_EngineConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineConfiguration", ID: &iEngineConfiguration, Members: &mEngineConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionResponse_EngineConfiguration})
-var sGetSessionResponse_NotebookVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookVersion", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_NotebookVersion})
-var sGetSessionResponse_MonitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitoringConfiguration", ID: &iMonitoringConfiguration, Members: &mMonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionResponse_MonitoringConfiguration})
-var sGetSessionResponse_SessionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionConfiguration", ID: &iSessionConfiguration, Members: &mSessionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionResponse_SessionConfiguration})
-var sGetSessionResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iSessionStatus, Members: &mSessionStatus, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionResponse_Status})
-var sGetSessionResponse_Statistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statistics", ID: &iSessionStatistics, Members: &mSessionStatistics, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionResponse_Statistics})
-var sGetSessionStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionStatusRequest, Members: &mGetSessionStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionStatusRequest})
-var sGetSessionStatusRequest_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetSessionStatusRequest_SessionId})
-var sGetSessionStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionStatusResponse, Members: &mGetSessionStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionStatusResponse})
-var sGetSessionStatusResponse_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eGetSessionStatusResponse_SessionId})
-var sGetSessionStatusResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iSessionStatus, Members: &mSessionStatus, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionStatusResponse_Status})
-var sGetSystemTableConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystemTableConfigurationInput, Members: &mGetSystemTableConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetSystemTableConfigurationInput})
-var sGetSystemTableConfigurationInput_TableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableName", ID: &iSystemTableName, Members: &mSystemTableName, Traits: &t80, Type: smithy.ShapeTypeEnum, Ext: &eGetSystemTableConfigurationInput_TableName})
-var sGetSystemTableConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystemTableConfigurationOutput, Members: &mGetSystemTableConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetSystemTableConfigurationOutput})
-var sGetSystemTableConfigurationOutput_TableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableName", ID: &iSystemTableName, Members: &mSystemTableName, Type: smithy.ShapeTypeEnum, Ext: &eGetSystemTableConfigurationOutput_TableName})
-var sGetSystemTableConfigurationOutput_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eGetSystemTableConfigurationOutput_KmsKeyArn})
-var sGetSystemTableConfigurationOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSystemTableConfigurationOutput_CreatedAt})
-var sGetSystemTableConfigurationOutput_LastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSystemTableConfigurationOutput_LastModifiedAt})
-var sGetTableMetadataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTableMetadataInput, Members: &mGetTableMetadataInput, Type: smithy.ShapeTypeStructure, Ext: &eGetTableMetadataInput})
-var sGetTableMetadataInput_CatalogName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CatalogName", ID: &i_CatalogNameString, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetTableMetadataInput_CatalogName})
-var sGetTableMetadataInput_DatabaseName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseName", ID: &i_NameString, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetTableMetadataInput_DatabaseName})
-var sGetTableMetadataInput_TableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableName", ID: &i_NameString, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetTableMetadataInput_TableName})
-var sGetTableMetadataInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eGetTableMetadataInput_WorkGroup})
-var sGetTableMetadataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTableMetadataOutput, Members: &mGetTableMetadataOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetTableMetadataOutput})
-var sGetTableMetadataOutput_TableMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableMetadata", ID: &iTableMetadata, Members: &mTableMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetTableMetadataOutput_TableMetadata})
-var sGetWorkGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWorkGroupInput, Members: &mGetWorkGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eGetWorkGroupInput})
-var sGetWorkGroupInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetWorkGroupInput_WorkGroup})
-var sGetWorkGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWorkGroupOutput, Members: &mGetWorkGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetWorkGroupOutput})
-var sGetWorkGroupOutput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &iWorkGroup, Members: &mWorkGroup, Type: smithy.ShapeTypeStructure, Ext: &eGetWorkGroupOutput_WorkGroup})
-var sImportNotebookInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportNotebookInput, Members: &mImportNotebookInput, Type: smithy.ShapeTypeStructure, Ext: &eImportNotebookInput})
-var sImportNotebookInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eImportNotebookInput_WorkGroup})
-var sImportNotebookInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NotebookName, Type: smithy.ShapeTypeString, Ext: &eImportNotebookInput_Name})
-var sImportNotebookInput_Payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Payload", ID: &i_Payload, Type: smithy.ShapeTypeString, Ext: &eImportNotebookInput_Payload})
-var sImportNotebookInput_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iNotebookType, Members: &mNotebookType, Type: smithy.ShapeTypeEnum, Ext: &eImportNotebookInput_Type})
-var sImportNotebookInput_NotebookS3LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookS3LocationUri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eImportNotebookInput_NotebookS3LocationUri})
-var sImportNotebookInput_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eImportNotebookInput_ClientRequestToken})
-var sImportNotebookOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportNotebookOutput, Members: &mImportNotebookOutput, Type: smithy.ShapeTypeStructure, Ext: &eImportNotebookOutput})
-var sImportNotebookOutput_NotebookId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookId", ID: &i_NotebookId, Type: smithy.ShapeTypeString, Ext: &eImportNotebookOutput_NotebookId})
-var sListApplicationDPUSizesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationDPUSizesInput, Members: &mListApplicationDPUSizesInput, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationDPUSizesInput})
-var sListApplicationDPUSizesInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxApplicationDPUSizesCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListApplicationDPUSizesInput_MaxResults})
-var sListApplicationDPUSizesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListApplicationDPUSizesInput_NextToken})
-var sListApplicationDPUSizesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationDPUSizesOutput, Members: &mListApplicationDPUSizesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationDPUSizesOutput})
-var sListApplicationDPUSizesOutput_ApplicationDPUSizes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationDPUSizes", ID: &i_ApplicationDPUSizesList, Members: &m_ApplicationDPUSizesList, Type: smithy.ShapeTypeList, Ext: &eListApplicationDPUSizesOutput_ApplicationDPUSizes})
-var sListApplicationDPUSizesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApplicationDPUSizesOutput_NextToken})
-var sListCalculationExecutionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCalculationExecutionsRequest, Members: &mListCalculationExecutionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCalculationExecutionsRequest})
-var sListCalculationExecutionsRequest_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListCalculationExecutionsRequest_SessionId})
-var sListCalculationExecutionsRequest_StateFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateFilter", ID: &iCalculationExecutionState, Members: &mCalculationExecutionState, Traits: &t92, Type: smithy.ShapeTypeEnum, Ext: &eListCalculationExecutionsRequest_StateFilter})
-var sListCalculationExecutionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxCalculationsCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListCalculationExecutionsRequest_MaxResults})
-var sListCalculationExecutionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_SessionManagerToken, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListCalculationExecutionsRequest_NextToken})
-var sListCalculationExecutionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCalculationExecutionsResponse, Members: &mListCalculationExecutionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCalculationExecutionsResponse})
-var sListCalculationExecutionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_SessionManagerToken, Type: smithy.ShapeTypeString, Ext: &eListCalculationExecutionsResponse_NextToken})
-var sListCalculationExecutionsResponse_Calculations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Calculations", ID: &i_CalculationsList, Members: &m_CalculationsList, Type: smithy.ShapeTypeList, Ext: &eListCalculationExecutionsResponse_Calculations})
-var sListCapacityReservationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCapacityReservationsInput, Members: &mListCapacityReservationsInput, Type: smithy.ShapeTypeStructure, Ext: &eListCapacityReservationsInput})
-var sListCapacityReservationsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListCapacityReservationsInput_NextToken})
-var sListCapacityReservationsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxCapacityReservationsCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListCapacityReservationsInput_MaxResults})
-var sListCapacityReservationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCapacityReservationsOutput, Members: &mListCapacityReservationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListCapacityReservationsOutput})
-var sListCapacityReservationsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListCapacityReservationsOutput_NextToken})
-var sListCapacityReservationsOutput_CapacityReservations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityReservations", ID: &i_CapacityReservationsList, Members: &m_CapacityReservationsList, Type: smithy.ShapeTypeList, Ext: &eListCapacityReservationsOutput_CapacityReservations})
-var sListDatabasesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatabasesInput, Members: &mListDatabasesInput, Type: smithy.ShapeTypeStructure, Ext: &eListDatabasesInput})
-var sListDatabasesInput_CatalogName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CatalogName", ID: &i_CatalogNameString, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListDatabasesInput_CatalogName})
-var sListDatabasesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListDatabasesInput_NextToken})
-var sListDatabasesInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxDatabasesCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListDatabasesInput_MaxResults})
-var sListDatabasesInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eListDatabasesInput_WorkGroup})
-var sListDatabasesInput_AttributesToGet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributesToGet", ID: &i_DatabaseAttributesList, Members: &m_DatabaseAttributesList, Traits: &t93, Type: smithy.ShapeTypeList, Ext: &eListDatabasesInput_AttributesToGet})
-var sListDatabasesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatabasesOutput, Members: &mListDatabasesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDatabasesOutput})
-var sListDatabasesOutput_DatabaseList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseList", ID: &i_DatabaseList, Members: &m_DatabaseList, Type: smithy.ShapeTypeList, Ext: &eListDatabasesOutput_DatabaseList})
-var sListDatabasesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListDatabasesOutput_NextToken})
-var sListDataCatalogsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataCatalogsInput, Members: &mListDataCatalogsInput, Type: smithy.ShapeTypeStructure, Ext: &eListDataCatalogsInput})
-var sListDataCatalogsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListDataCatalogsInput_NextToken})
-var sListDataCatalogsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxDataCatalogsCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListDataCatalogsInput_MaxResults})
-var sListDataCatalogsInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eListDataCatalogsInput_WorkGroup})
-var sListDataCatalogsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataCatalogsOutput, Members: &mListDataCatalogsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDataCatalogsOutput})
-var sListDataCatalogsOutput_DataCatalogsSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataCatalogsSummary", ID: &i_DataCatalogSummaryList, Members: &m_DataCatalogSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDataCatalogsOutput_DataCatalogsSummary})
-var sListDataCatalogsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListDataCatalogsOutput_NextToken})
-var sListEngineVersionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEngineVersionsInput, Members: &mListEngineVersionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListEngineVersionsInput})
-var sListEngineVersionsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListEngineVersionsInput_NextToken})
-var sListEngineVersionsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxEngineVersionsCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListEngineVersionsInput_MaxResults})
-var sListEngineVersionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEngineVersionsOutput, Members: &mListEngineVersionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListEngineVersionsOutput})
-var sListEngineVersionsOutput_EngineVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineVersions", ID: &i_EngineVersionsList, Members: &m_EngineVersionsList, Type: smithy.ShapeTypeList, Ext: &eListEngineVersionsOutput_EngineVersions})
-var sListEngineVersionsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListEngineVersionsOutput_NextToken})
-var sListExecutorsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListExecutorsRequest, Members: &mListExecutorsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListExecutorsRequest})
-var sListExecutorsRequest_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListExecutorsRequest_SessionId})
-var sListExecutorsRequest_ExecutorStateFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutorStateFilter", ID: &iExecutorState, Members: &mExecutorState, Traits: &t94, Type: smithy.ShapeTypeEnum, Ext: &eListExecutorsRequest_ExecutorStateFilter})
-var sListExecutorsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxListExecutorsCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListExecutorsRequest_MaxResults})
-var sListExecutorsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_SessionManagerToken, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListExecutorsRequest_NextToken})
-var sListExecutorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListExecutorsResponse, Members: &mListExecutorsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListExecutorsResponse})
-var sListExecutorsResponse_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eListExecutorsResponse_SessionId})
-var sListExecutorsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_SessionManagerToken, Type: smithy.ShapeTypeString, Ext: &eListExecutorsResponse_NextToken})
-var sListExecutorsResponse_ExecutorsSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutorsSummary", ID: &i_ExecutorsSummaryList, Members: &m_ExecutorsSummaryList, Type: smithy.ShapeTypeList, Ext: &eListExecutorsResponse_ExecutorsSummary})
-var sListNamedQueriesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNamedQueriesInput, Members: &mListNamedQueriesInput, Type: smithy.ShapeTypeStructure, Ext: &eListNamedQueriesInput})
-var sListNamedQueriesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListNamedQueriesInput_NextToken})
-var sListNamedQueriesInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxNamedQueriesCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListNamedQueriesInput_MaxResults})
-var sListNamedQueriesInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eListNamedQueriesInput_WorkGroup})
-var sListNamedQueriesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNamedQueriesOutput, Members: &mListNamedQueriesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListNamedQueriesOutput})
-var sListNamedQueriesOutput_NamedQueryIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamedQueryIds", ID: &i_NamedQueryIdList, Members: &m_NamedQueryIdList, Type: smithy.ShapeTypeList, Ext: &eListNamedQueriesOutput_NamedQueryIds})
-var sListNamedQueriesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListNamedQueriesOutput_NextToken})
-var sListNotebookMetadataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotebookMetadataInput, Members: &mListNotebookMetadataInput, Type: smithy.ShapeTypeStructure, Ext: &eListNotebookMetadataInput})
-var sListNotebookMetadataInput_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iFilterDefinition, Members: &mFilterDefinition, Type: smithy.ShapeTypeStructure, Ext: &eListNotebookMetadataInput_Filters})
-var sListNotebookMetadataInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListNotebookMetadataInput_NextToken})
-var sListNotebookMetadataInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxNotebooksCount, Type: smithy.ShapeTypeInteger, Ext: &eListNotebookMetadataInput_MaxResults})
-var sListNotebookMetadataInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListNotebookMetadataInput_WorkGroup})
-var sListNotebookMetadataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotebookMetadataOutput, Members: &mListNotebookMetadataOutput, Type: smithy.ShapeTypeStructure, Ext: &eListNotebookMetadataOutput})
-var sListNotebookMetadataOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListNotebookMetadataOutput_NextToken})
-var sListNotebookMetadataOutput_NotebookMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookMetadataList", ID: &i_NotebookMetadataArray, Members: &m_NotebookMetadataArray, Type: smithy.ShapeTypeList, Ext: &eListNotebookMetadataOutput_NotebookMetadataList})
-var sListNotebookSessionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotebookSessionsRequest, Members: &mListNotebookSessionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListNotebookSessionsRequest})
-var sListNotebookSessionsRequest_NotebookId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookId", ID: &i_NotebookId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListNotebookSessionsRequest_NotebookId})
-var sListNotebookSessionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxSessionsCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListNotebookSessionsRequest_MaxResults})
-var sListNotebookSessionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListNotebookSessionsRequest_NextToken})
-var sListNotebookSessionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotebookSessionsResponse, Members: &mListNotebookSessionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListNotebookSessionsResponse})
-var sListNotebookSessionsResponse_NotebookSessionsList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookSessionsList", ID: &i_NotebookSessionsList, Members: &m_NotebookSessionsList, Type: smithy.ShapeTypeList, Ext: &eListNotebookSessionsResponse_NotebookSessionsList})
-var sListNotebookSessionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListNotebookSessionsResponse_NextToken})
-var sListPreparedStatementsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPreparedStatementsInput, Members: &mListPreparedStatementsInput, Type: smithy.ShapeTypeStructure, Ext: &eListPreparedStatementsInput})
-var sListPreparedStatementsInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListPreparedStatementsInput_WorkGroup})
-var sListPreparedStatementsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListPreparedStatementsInput_NextToken})
-var sListPreparedStatementsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxPreparedStatementsCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListPreparedStatementsInput_MaxResults})
-var sListPreparedStatementsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPreparedStatementsOutput, Members: &mListPreparedStatementsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListPreparedStatementsOutput})
-var sListPreparedStatementsOutput_PreparedStatements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreparedStatements", ID: &i_PreparedStatementsList, Members: &m_PreparedStatementsList, Type: smithy.ShapeTypeList, Ext: &eListPreparedStatementsOutput_PreparedStatements})
-var sListPreparedStatementsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListPreparedStatementsOutput_NextToken})
-var sListQueryExecutionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQueryExecutionsInput, Members: &mListQueryExecutionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListQueryExecutionsInput})
-var sListQueryExecutionsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListQueryExecutionsInput_NextToken})
-var sListQueryExecutionsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxQueryExecutionsCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListQueryExecutionsInput_MaxResults})
-var sListQueryExecutionsInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eListQueryExecutionsInput_WorkGroup})
-var sListQueryExecutionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQueryExecutionsOutput, Members: &mListQueryExecutionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListQueryExecutionsOutput})
-var sListQueryExecutionsOutput_QueryExecutionIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryExecutionIds", ID: &i_QueryExecutionIdList, Members: &m_QueryExecutionIdList, Type: smithy.ShapeTypeList, Ext: &eListQueryExecutionsOutput_QueryExecutionIds})
-var sListQueryExecutionsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListQueryExecutionsOutput_NextToken})
-var sListSessionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessionsRequest, Members: &mListSessionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSessionsRequest})
-var sListSessionsRequest_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListSessionsRequest_WorkGroup})
-var sListSessionsRequest_StateFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateFilter", ID: &iSessionState, Members: &mSessionState, Traits: &t92, Type: smithy.ShapeTypeEnum, Ext: &eListSessionsRequest_StateFilter})
-var sListSessionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxSessionsCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListSessionsRequest_MaxResults})
-var sListSessionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_SessionManagerToken, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListSessionsRequest_NextToken})
-var sListSessionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessionsResponse, Members: &mListSessionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSessionsResponse})
-var sListSessionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_SessionManagerToken, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponse_NextToken})
-var sListSessionsResponse_Sessions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sessions", ID: &i_SessionsList, Members: &m_SessionsList, Type: smithy.ShapeTypeList, Ext: &eListSessionsResponse_Sessions})
-var sListSystemTableStatusesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSystemTableStatusesInput, Members: &mListSystemTableStatusesInput, Type: smithy.ShapeTypeStructure, Ext: &eListSystemTableStatusesInput})
-var sListSystemTableStatusesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListSystemTableStatusesInput_NextToken})
-var sListSystemTableStatusesInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxSystemTableStatusesCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListSystemTableStatusesInput_MaxResults})
-var sListSystemTableStatusesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSystemTableStatusesOutput, Members: &mListSystemTableStatusesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSystemTableStatusesOutput})
-var sListSystemTableStatusesOutput_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_SystemTableStatusList, Members: &m_SystemTableStatusList, Type: smithy.ShapeTypeList, Ext: &eListSystemTableStatusesOutput_Items})
-var sListSystemTableStatusesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListSystemTableStatusesOutput_NextToken})
-var sListTableMetadataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTableMetadataInput, Members: &mListTableMetadataInput, Type: smithy.ShapeTypeStructure, Ext: &eListTableMetadataInput})
-var sListTableMetadataInput_CatalogName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CatalogName", ID: &i_CatalogNameString, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListTableMetadataInput_CatalogName})
-var sListTableMetadataInput_DatabaseName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseName", ID: &i_NameString, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListTableMetadataInput_DatabaseName})
-var sListTableMetadataInput_Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expression", ID: &i_ExpressionString, Traits: &t95, Type: smithy.ShapeTypeString, Ext: &eListTableMetadataInput_Expression})
-var sListTableMetadataInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListTableMetadataInput_NextToken})
-var sListTableMetadataInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxTableMetadataCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListTableMetadataInput_MaxResults})
-var sListTableMetadataInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eListTableMetadataInput_WorkGroup})
-var sListTableMetadataInput_AttributesToGet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributesToGet", ID: &i_TableAttributesList, Members: &m_TableAttributesList, Traits: &t93, Type: smithy.ShapeTypeList, Ext: &eListTableMetadataInput_AttributesToGet})
-var sListTableMetadataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTableMetadataOutput, Members: &mListTableMetadataOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTableMetadataOutput})
-var sListTableMetadataOutput_TableMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableMetadataList", ID: &i_TableMetadataList, Members: &m_TableMetadataList, Type: smithy.ShapeTypeList, Ext: &eListTableMetadataOutput_TableMetadataList})
-var sListTableMetadataOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListTableMetadataOutput_NextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_ResourceARN})
-var sListTagsForResourceInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_NextToken})
-var sListTagsForResourceInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxTagsCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListTagsForResourceInput_MaxResults})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceOutput_Tags})
-var sListTagsForResourceOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceOutput_NextToken})
-var sListWorkGroupsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkGroupsInput, Members: &mListWorkGroupsInput, Type: smithy.ShapeTypeStructure, Ext: &eListWorkGroupsInput})
-var sListWorkGroupsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListWorkGroupsInput_NextToken})
-var sListWorkGroupsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxWorkGroupsCount, Traits: &t85, Type: smithy.ShapeTypeInteger, Ext: &eListWorkGroupsInput_MaxResults})
-var sListWorkGroupsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkGroupsOutput, Members: &mListWorkGroupsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListWorkGroupsOutput})
-var sListWorkGroupsOutput_WorkGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroups", ID: &i_WorkGroupsList, Members: &m_WorkGroupsList, Type: smithy.ShapeTypeList, Ext: &eListWorkGroupsOutput_WorkGroups})
-var sListWorkGroupsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListWorkGroupsOutput_NextToken})
-var sPutCapacityAssignmentConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCapacityAssignmentConfigurationInput, Members: &mPutCapacityAssignmentConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &ePutCapacityAssignmentConfigurationInput})
-var sPutCapacityAssignmentConfigurationInput_CapacityReservationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityReservationName", ID: &i_CapacityReservationName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &ePutCapacityAssignmentConfigurationInput_CapacityReservationName})
-var sPutCapacityAssignmentConfigurationInput_CapacityAssignments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityAssignments", ID: &i_CapacityAssignmentsList, Members: &m_CapacityAssignmentsList, Type: smithy.ShapeTypeList, Ext: &ePutCapacityAssignmentConfigurationInput_CapacityAssignments})
-var sPutCapacityAssignmentConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCapacityAssignmentConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutCapacityAssignmentConfigurationOutput})
-var sStartCalculationExecutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCalculationExecutionRequest, Members: &mStartCalculationExecutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartCalculationExecutionRequest})
-var sStartCalculationExecutionRequest_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eStartCalculationExecutionRequest_SessionId})
-var sStartCalculationExecutionRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eStartCalculationExecutionRequest_Description})
-var sStartCalculationExecutionRequest_CalculationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculationConfiguration", ID: &iCalculationConfiguration, Members: &mCalculationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartCalculationExecutionRequest_CalculationConfiguration})
-var sStartCalculationExecutionRequest_CodeBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeBlock", ID: &i_CodeBlock, Type: smithy.ShapeTypeString, Ext: &eStartCalculationExecutionRequest_CodeBlock})
-var sStartCalculationExecutionRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eStartCalculationExecutionRequest_ClientRequestToken})
-var sStartCalculationExecutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCalculationExecutionResponse, Members: &mStartCalculationExecutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartCalculationExecutionResponse})
-var sStartCalculationExecutionResponse_CalculationExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculationExecutionId", ID: &i_CalculationExecutionId, Type: smithy.ShapeTypeString, Ext: &eStartCalculationExecutionResponse_CalculationExecutionId})
-var sStartCalculationExecutionResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iCalculationExecutionState, Members: &mCalculationExecutionState, Type: smithy.ShapeTypeEnum, Ext: &eStartCalculationExecutionResponse_State})
-var sStartQueryExecutionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryExecutionInput, Members: &mStartQueryExecutionInput, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryExecutionInput})
-var sStartQueryExecutionInput_QueryString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryString", ID: &i_QueryString, Type: smithy.ShapeTypeString, Ext: &eStartQueryExecutionInput_QueryString})
-var sStartQueryExecutionInput_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eStartQueryExecutionInput_ClientRequestToken})
-var sStartQueryExecutionInput_QueryExecutionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryExecutionContext", ID: &iQueryExecutionContext, Members: &mQueryExecutionContext, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryExecutionInput_QueryExecutionContext})
-var sStartQueryExecutionInput_ResultConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultConfiguration", ID: &iResultConfiguration, Members: &mResultConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryExecutionInput_ResultConfiguration})
-var sStartQueryExecutionInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Type: smithy.ShapeTypeString, Ext: &eStartQueryExecutionInput_WorkGroup})
-var sStartQueryExecutionInput_ExecutionParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionParameters", ID: &i_ExecutionParameters, Members: &m_ExecutionParameters, Type: smithy.ShapeTypeList, Ext: &eStartQueryExecutionInput_ExecutionParameters})
-var sStartQueryExecutionInput_ResultReuseConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultReuseConfiguration", ID: &iResultReuseConfiguration, Members: &mResultReuseConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryExecutionInput_ResultReuseConfiguration})
-var sStartQueryExecutionInput_EngineConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineConfiguration", ID: &iEngineConfiguration, Members: &mEngineConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryExecutionInput_EngineConfiguration})
-var sStartQueryExecutionInput_EngineVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineVersion", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eStartQueryExecutionInput_EngineVersion})
-var sStartQueryExecutionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryExecutionOutput, Members: &mStartQueryExecutionOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryExecutionOutput})
-var sStartQueryExecutionOutput_QueryExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryExecutionId", ID: &i_QueryExecutionId, Type: smithy.ShapeTypeString, Ext: &eStartQueryExecutionOutput_QueryExecutionId})
-var sStartSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSessionRequest, Members: &mStartSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartSessionRequest})
-var sStartSessionRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eStartSessionRequest_Description})
-var sStartSessionRequest_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eStartSessionRequest_WorkGroup})
-var sStartSessionRequest_EngineConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngineConfiguration", ID: &iEngineConfiguration, Members: &mEngineConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartSessionRequest_EngineConfiguration})
-var sStartSessionRequest_ExecutionRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRole", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eStartSessionRequest_ExecutionRole})
-var sStartSessionRequest_MonitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitoringConfiguration", ID: &iMonitoringConfiguration, Members: &mMonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartSessionRequest_MonitoringConfiguration})
-var sStartSessionRequest_NotebookVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookVersion", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eStartSessionRequest_NotebookVersion})
-var sStartSessionRequest_SessionIdleTimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionIdleTimeoutInMinutes", ID: &i_SessionIdleTimeoutInMinutes, Type: smithy.ShapeTypeInteger, Ext: &eStartSessionRequest_SessionIdleTimeoutInMinutes})
-var sStartSessionRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eStartSessionRequest_ClientRequestToken})
-var sStartSessionRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eStartSessionRequest_Tags})
-var sStartSessionRequest_CopyWorkGroupTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopyWorkGroupTags", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartSessionRequest_CopyWorkGroupTags})
-var sStartSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSessionResponse, Members: &mStartSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartSessionResponse})
-var sStartSessionResponse_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eStartSessionResponse_SessionId})
-var sStartSessionResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iSessionState, Members: &mSessionState, Type: smithy.ShapeTypeEnum, Ext: &eStartSessionResponse_State})
-var sStopCalculationExecutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopCalculationExecutionRequest, Members: &mStopCalculationExecutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopCalculationExecutionRequest})
-var sStopCalculationExecutionRequest_CalculationExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculationExecutionId", ID: &i_CalculationExecutionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eStopCalculationExecutionRequest_CalculationExecutionId})
-var sStopCalculationExecutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopCalculationExecutionResponse, Members: &mStopCalculationExecutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopCalculationExecutionResponse})
-var sStopCalculationExecutionResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iCalculationExecutionState, Members: &mCalculationExecutionState, Type: smithy.ShapeTypeEnum, Ext: &eStopCalculationExecutionResponse_State})
-var sStopQueryExecutionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryExecutionInput, Members: &mStopQueryExecutionInput, Type: smithy.ShapeTypeStructure, Ext: &eStopQueryExecutionInput})
-var sStopQueryExecutionInput_QueryExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryExecutionId", ID: &i_QueryExecutionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eStopQueryExecutionInput_QueryExecutionId})
-var sStopQueryExecutionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryExecutionOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopQueryExecutionOutput})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_ResourceARN})
-var sTagResourceInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceInput_Tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sTerminateSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateSessionRequest, Members: &mTerminateSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eTerminateSessionRequest})
-var sTerminateSessionRequest_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eTerminateSessionRequest_SessionId})
-var sTerminateSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateSessionResponse, Members: &mTerminateSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eTerminateSessionResponse})
-var sTerminateSessionResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iSessionState, Members: &mSessionState, Type: smithy.ShapeTypeEnum, Ext: &eTerminateSessionResponse_State})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_ResourceARN})
-var sUntagResourceInput_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t96, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_TagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUpdateCapacityReservationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCapacityReservationInput, Members: &mUpdateCapacityReservationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCapacityReservationInput})
-var sUpdateCapacityReservationInput_TargetDpus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetDpus", ID: &i_TargetDpusInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateCapacityReservationInput_TargetDpus})
-var sUpdateCapacityReservationInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CapacityReservationName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eUpdateCapacityReservationInput_Name})
-var sUpdateCapacityReservationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCapacityReservationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCapacityReservationOutput})
-var sUpdateDataCatalogInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataCatalogInput, Members: &mUpdateDataCatalogInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataCatalogInput})
-var sUpdateDataCatalogInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CatalogNameString, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eUpdateDataCatalogInput_Name})
-var sUpdateDataCatalogInput_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iDataCatalogType, Members: &mDataCatalogType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDataCatalogInput_Type})
-var sUpdateDataCatalogInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eUpdateDataCatalogInput_Description})
-var sUpdateDataCatalogInput_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &i_ParametersMap, Members: &m_ParametersMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateDataCatalogInput_Parameters})
-var sUpdateDataCatalogOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataCatalogOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataCatalogOutput})
-var sUpdateNamedQueryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNamedQueryInput, Members: &mUpdateNamedQueryInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNamedQueryInput})
-var sUpdateNamedQueryInput_NamedQueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamedQueryId", ID: &i_NamedQueryId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eUpdateNamedQueryInput_NamedQueryId})
-var sUpdateNamedQueryInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NameString, Type: smithy.ShapeTypeString, Ext: &eUpdateNamedQueryInput_Name})
-var sUpdateNamedQueryInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_NamedQueryDescriptionString, Type: smithy.ShapeTypeString, Ext: &eUpdateNamedQueryInput_Description})
-var sUpdateNamedQueryInput_QueryString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryString", ID: &i_QueryString, Type: smithy.ShapeTypeString, Ext: &eUpdateNamedQueryInput_QueryString})
-var sUpdateNamedQueryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNamedQueryOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNamedQueryOutput})
-var sUpdateNotebookInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotebookInput, Members: &mUpdateNotebookInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotebookInput})
-var sUpdateNotebookInput_NotebookId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookId", ID: &i_NotebookId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eUpdateNotebookInput_NotebookId})
-var sUpdateNotebookInput_Payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Payload", ID: &i_Payload, Type: smithy.ShapeTypeString, Ext: &eUpdateNotebookInput_Payload})
-var sUpdateNotebookInput_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iNotebookType, Members: &mNotebookType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateNotebookInput_Type})
-var sUpdateNotebookInput_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eUpdateNotebookInput_SessionId})
-var sUpdateNotebookInput_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eUpdateNotebookInput_ClientRequestToken})
-var sUpdateNotebookMetadataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotebookMetadataInput, Members: &mUpdateNotebookMetadataInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotebookMetadataInput})
-var sUpdateNotebookMetadataInput_NotebookId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotebookId", ID: &i_NotebookId, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eUpdateNotebookMetadataInput_NotebookId})
-var sUpdateNotebookMetadataInput_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eUpdateNotebookMetadataInput_ClientRequestToken})
-var sUpdateNotebookMetadataInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NotebookName, Type: smithy.ShapeTypeString, Ext: &eUpdateNotebookMetadataInput_Name})
-var sUpdateNotebookMetadataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotebookMetadataOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotebookMetadataOutput})
-var sUpdateNotebookOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotebookOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotebookOutput})
-var sUpdatePreparedStatementInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePreparedStatementInput, Members: &mUpdatePreparedStatementInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePreparedStatementInput})
-var sUpdatePreparedStatementInput_StatementName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatementName", ID: &i_StatementName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eUpdatePreparedStatementInput_StatementName})
-var sUpdatePreparedStatementInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eUpdatePreparedStatementInput_WorkGroup})
-var sUpdatePreparedStatementInput_QueryStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStatement", ID: &i_QueryString, Type: smithy.ShapeTypeString, Ext: &eUpdatePreparedStatementInput_QueryStatement})
-var sUpdatePreparedStatementInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eUpdatePreparedStatementInput_Description})
-var sUpdatePreparedStatementOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePreparedStatementOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePreparedStatementOutput})
-var sUpdateSystemTableConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSystemTableConfigurationInput, Members: &mUpdateSystemTableConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSystemTableConfigurationInput})
-var sUpdateSystemTableConfigurationInput_TableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableName", ID: &iSystemTableName, Members: &mSystemTableName, Traits: &t80, Type: smithy.ShapeTypeEnum, Ext: &eUpdateSystemTableConfigurationInput_TableName})
-var sUpdateSystemTableConfigurationInput_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eUpdateSystemTableConfigurationInput_KmsKeyArn})
-var sUpdateSystemTableConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSystemTableConfigurationOutput, Members: &mUpdateSystemTableConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSystemTableConfigurationOutput})
-var sUpdateSystemTableConfigurationOutput_TableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableName", ID: &iSystemTableName, Members: &mSystemTableName, Type: smithy.ShapeTypeEnum, Ext: &eUpdateSystemTableConfigurationOutput_TableName})
-var sUpdateSystemTableConfigurationOutput_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eUpdateSystemTableConfigurationOutput_KmsKeyArn})
-var sUpdateSystemTableConfigurationOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateSystemTableConfigurationOutput_CreatedAt})
-var sUpdateSystemTableConfigurationOutput_LastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateSystemTableConfigurationOutput_LastModifiedAt})
-var sUpdateWorkGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkGroupInput, Members: &mUpdateWorkGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkGroupInput})
-var sUpdateWorkGroupInput_WorkGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkGroup", ID: &i_WorkGroupName, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkGroupInput_WorkGroup})
-var sUpdateWorkGroupInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_WorkGroupDescriptionString, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkGroupInput_Description})
-var sUpdateWorkGroupInput_ConfigurationUpdates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationUpdates", ID: &iWorkGroupConfigurationUpdates, Members: &mWorkGroupConfigurationUpdates, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkGroupInput_ConfigurationUpdates})
-var sUpdateWorkGroupInput_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iWorkGroupState, Members: &mWorkGroupState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateWorkGroupInput_State})
-var sUpdateWorkGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkGroupOutput})
+var sHpIv = s(&iHpIv, nil, &t1, kO, &eHpIv)
+var sC06c = s(&iC06c, nil, &t2, kO, &eC06c)
+var sxteo = s(&ixteo, nil, &t3, kO, &exteo)
+var sYhiS = s(&iYhiS, nil, &t4, kO, &eYhiS)
+var sx6Uv = s(&ix6Uv, nil, &t5, kO, &ex6Uv)
+var sA2OU = s(&iA2OU, nil, &t6, kO, &eA2OU)
+var sXJax = s(&iXJax, nil, &t7, kO, &eXJax)
+var s4u9z = s(&i4u9z, nil, &t8, kO, &e4u9z)
+var s3OIh = s(&i3OIh, nil, &t9, kO, &e3OIh)
+var s8MMO = s(&i8MMO, nil, &t10, kO, &e8MMO)
+var s4zP6 = s(&i4zP6, nil, &t11, kO, &e4zP6)
+var s5kXQ = s(&i5kXQ, nil, &t12, kO, &e5kXQ)
+var sVHfY = s(&iVHfY, nil, &t13, kO, &eVHfY)
+var s5JzE = s(&i5JzE, nil, &t14, kO, &e5JzE)
+var siFzm = s(&iiFzm, nil, &t15, kO, &eiFzm)
+var sldgn = s(&ildgn, nil, &t16, kO, &eldgn)
+var szhld = s(&izhld, nil, &t17, kO, &ezhld)
+var sU9Fo = s(&iU9Fo, nil, &t18, kO, &eU9Fo)
+var suebD = s(&iuebD, nil, &t19, kO, &euebD)
+var sDdNL = s(&iDdNL, nil, &t20, kO, &eDdNL)
+var srffu = s(&irffu, nil, &t21, kO, &erffu)
+var szTrS = s(&izTrS, nil, &t22, kO, &ezTrS)
+var smA0L = s(&imA0L, nil, &t23, kO, &emA0L)
+var s6U8j = s(&i6U8j, nil, &t24, kO, &e6U8j)
+var sbcdR = s(&ibcdR, nil, &t25, kO, &ebcdR)
+var s5mAI = s(&i5mAI, nil, &t26, kO, &e5mAI)
+var sarwK = s(&iarwK, nil, &t27, kO, &earwK)
+var saWkm = s(&iaWkm, nil, &t28, kO, &eaWkm)
+var sGYQ9 = s(&iGYQ9, nil, &t29, kO, &eGYQ9)
+var si55U = s(&ii55U, nil, &t30, kO, &ei55U)
+var sbsAR = s(&ibsAR, nil, &t31, kO, &ebsAR)
+var sECv4 = s(&iECv4, nil, &t32, kO, &eECv4)
+var s9W62 = s(&i9W62, nil, &t33, kO, &e9W62)
+var sRX6o = s(&iRX6o, nil, &t34, kO, &eRX6o)
+var sxAHT = s(&ixAHT, nil, &t35, kO, &exAHT)
+var sdSlP = s(&idSlP, nil, &t36, kO, &edSlP)
+var slwZ4 = s(&ilwZ4, nil, &t37, kO, &elwZ4)
+var s6DEe = s(&i6DEe, nil, &t38, kO, &e6DEe)
+var sMUA9 = s(&iMUA9, nil, &t39, kO, &eMUA9)
+var snkOt = s(&inkOt, nil, &t40, kO, &enkOt)
+var sff8j = s(&iff8j, nil, &t41, kO, &eff8j)
+var s9OP3 = s(&i9OP3, nil, &t42, kO, &e9OP3)
+var scUa4 = s(&icUa4, nil, &t43, kO, &ecUa4)
+var sJtD5 = s(&iJtD5, nil, &t44, kO, &eJtD5)
+var sePsR = s(&iePsR, nil, &t45, kO, &eePsR)
+var s8BAR = s(&i8BAR, nil, &t46, kO, &e8BAR)
+var syWQr = s(&iyWQr, nil, &t47, kO, &eyWQr)
+var srZem = s(&irZem, nil, &t48, kO, &erZem)
+var szKiW = s(&izKiW, nil, &t49, kO, &ezKiW)
+var sx8dQ = s(&ix8dQ, nil, &t50, kO, &ex8dQ)
+var sP2bd = s(&iP2bd, nil, &t51, kO, &eP2bd)
+var sJo3M = s(&iJo3M, nil, &t52, kO, &eJo3M)
+var s7byz = s(&i7byz, nil, &t53, kO, &e7byz)
+var s70by = s(&i70by, nil, &t54, kO, &e70by)
+var sR5oh = s(&iR5oh, nil, &t55, kO, &eR5oh)
+var sgOVi = s(&igOVi, nil, &t56, kO, &egOVi)
+var srSZf = s(&irSZf, nil, &t57, kO, &erSZf)
+var sM9Sf = s(&iM9Sf, nil, &t58, kO, &eM9Sf)
+var stk4n = s(&itk4n, nil, &t59, kO, &etk4n)
+var s7v7j = s(&i7v7j, nil, &t60, kO, &e7v7j)
+var suSrA = s(&iuSrA, nil, &t61, kO, &euSrA)
+var sPPoO = s(&iPPoO, nil, &t62, kO, &ePPoO)
+var sOvqJ = s(&iOvqJ, nil, &t63, kO, &eOvqJ)
+var srF07 = s(&irF07, nil, &t64, kO, &erF07)
+var s6mHw = s(&i6mHw, nil, &t65, kO, &e6mHw)
+var sTF9d = s(&iTF9d, nil, &t66, kO, &eTF9d)
+var s5LxE = s(&i5LxE, nil, &t67, kO, &e5LxE)
+var sdZFM = s(&idZFM, nil, &t68, kO, &edZFM)
+var srmfL = s(&irmfL, nil, &t69, kO, &ermfL)
+var sauRk = s(&iauRk, nil, &t70, kO, &eauRk)
+var svGNf = s(&ivGNf, nil, &t71, kO, &evGNf)
+var s4o1Z = s(&i4o1Z, nil, &t72, kO, &e4o1Z)
+var s7gFO = s(&i7gFO, nil, &t73, kO, &e7gFO)
+var snONu = s(&inONu, nil, &t74, kO, &enONu)
+var sRpI9 = s(&iRpI9, nil, &t75, kO, &eRpI9)
+var sMjGz = s(&iMjGz, nil, &t76, kO, &eMjGz)
+var sjj2m = s(&ijj2m, nil, nil, kV, &ejj2m)
+var sBWNF = s(&iBWNF, nil, nil, ks, &eBWNF)
+var sQEsL = s(&iQEsL, &mQEsL, nil, kT, &eQEsL)
+var sjz0m = f("S3AclOption", &iJWBQ, &mJWBQ, nil, ke, &ejz0m)
+var s0VvX = s(&i0VvX, nil, nil, ki, &e0VvX)
+var s7KSo = s(&i7KSo, nil, nil, ki, &e7KSo)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sc6yX = s(&ic6yX, &mc6yX, nil, kT, &ec6yX)
+var slLrE = f("ApplicationRuntimeId", &iOt6l, nil, nil, ks, &elLrE)
+var sbIxj = f("SupportedDPUSizes", &ihoaD, &mhoaD, nil, kL, &ebIxj)
+var sBCln = s(&iBCln, &mBCln, nil, kL, &eBCln)
+var sGz2y = f("member", &ic6yX, &mc6yX, nil, kT, &eGz2y)
+var sgAXr = s(&igAXr, &mgAXr, nil, kT, &egAXr)
+var sWreK = f("ErrorCategory", &iB7qE, nil, nil, ki, &eWreK)
+var snL7K = f("ErrorType", &iCaIG, nil, nil, ki, &enL7K)
+var sKgOO = f("Retryable", &iQ92R, nil, nil, kz, &eKgOO)
+var s0RCv = f("ErrorMessage", &iLdlk, nil, nil, ks, &e0RCv)
+var sqSaN = s(&iqSaN, &mqSaN, nil, ke, &eqSaN)
+var s9WLH = f("DIRECTORY_IDENTITY", &pUnit, nil, nil, kT, &e9WLH)
+var s4N5I = s(&i4N5I, nil, nil, ks, &e4N5I)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sz1xU = s(&iz1xU, nil, nil, kz, &ez1xU)
+var syg6T = s(&iyg6T, nil, nil, kl, &eyg6T)
+var svAzI = s(&ivAzI, &mvAzI, nil, kT, &evAzI)
+var sLQ3n = f("CodeBlock", &iArgt, nil, nil, ks, &eLQ3n)
+var ssZqc = s(&isZqc, nil, nil, ks, &esZqc)
+var sALMg = s(&iALMg, &mALMg, nil, ke, &eALMg)
+var sV2S3 = f("CREATING", &pUnit, nil, nil, kT, &eV2S3)
+var s1JsK = f("CREATED", &pUnit, nil, nil, kT, &e1JsK)
+var spj0c = f("QUEUED", &pUnit, nil, nil, kT, &epj0c)
+var sTPfV = f("RUNNING", &pUnit, nil, nil, kT, &eTPfV)
+var s6Uck = f("CANCELING", &pUnit, nil, nil, kT, &e6Uck)
+var sBai8 = f("CANCELED", &pUnit, nil, nil, kT, &eBai8)
+var sU4Pb = f("COMPLETED", &pUnit, nil, nil, kT, &eU4Pb)
+var sWAPJ = f("FAILED", &pUnit, nil, nil, kT, &eWAPJ)
+var szhaw = s(&izhaw, &mzhaw, nil, kT, &ezhaw)
+var sq8n7 = f("StdOutS3Uri", &io8vO, nil, nil, ks, &eq8n7)
+var s6HYZ = f("StdErrorS3Uri", &io8vO, nil, nil, ks, &e6HYZ)
+var sTBSI = f("ResultS3Uri", &io8vO, nil, nil, ks, &eTBSI)
+var s1KJG = f("ResultType", &igj6K, nil, nil, ks, &e1KJG)
+var sgj6K = s(&igj6K, nil, nil, ks, &egj6K)
+var sl1Tp = s(&il1Tp, &ml1Tp, nil, kL, &el1Tp)
+var skfDg = f("member", &iXsV3, &mXsV3, nil, kT, &ekfDg)
+var s5OKq = s(&i5OKq, &m5OKq, nil, kT, &e5OKq)
+var sZXg0 = f("DpuExecutionInMillis", &ihAv0, nil, nil, kl, &eZXg0)
+var s9X6s = f("Progress", &i3uUt, nil, nil, ks, &e9X6s)
+var sShM2 = s(&iShM2, &mShM2, nil, kT, &eShM2)
+var sO70I = f("SubmissionDateTime", &iLagr, nil, nil, kt, &eO70I)
+var sggY3 = f("CompletionDateTime", &iLagr, nil, nil, kt, &eggY3)
+var sxZzH = f("State", &iALMg, &mALMg, nil, ke, &exZzH)
+var sBYrR = f("StateChangeReason", &i3uUt, nil, nil, ks, &eBYrR)
+var sXsV3 = s(&iXsV3, &mXsV3, nil, kT, &eXsV3)
+var sdx0A = f("CalculationExecutionId", &isZqc, nil, nil, ks, &edx0A)
+var sTCz6 = f("Description", &i3uUt, nil, nil, ks, &eTCz6)
+var srS7K = f("Status", &iShM2, &mShM2, nil, kT, &erS7K)
+var sUwL0 = s(&iUwL0, &mUwL0, nil, kT, &eUwL0)
+var ssvSc = f("Status", &i2yn3, &m2yn3, nil, ke, &esvSc)
+var sqBDl = f("StatusMessage", &iLdlk, nil, nil, ks, &eqBDl)
+var skKRk = f("RequestTime", &inIVj, nil, nil, kt, &ekKRk)
+var slkqL = f("RequestCompletionTime", &inIVj, nil, nil, kt, &elkqL)
+var s2yn3 = s(&i2yn3, &m2yn3, nil, ke, &e2yn3)
+var sCVdo = f("PENDING", &pUnit, nil, nil, kT, &eCVdo)
+var snhvK = f("SUCCEEDED", &pUnit, nil, nil, kT, &enhvK)
+var sE5kv = f("FAILED", &pUnit, nil, nil, kT, &eE5kv)
+var sbIcr = s(&ibIcr, &mbIcr, nil, kT, &ebIcr)
+var sJ5ym = f("WorkGroupNames", &iwfvC, &mwfvC, nil, kL, &eJ5ym)
+var sjyiD = s(&ijyiD, &mjyiD, nil, kT, &ejyiD)
+var spH4L = f("CapacityReservationName", &ikXhX, nil, nil, ks, &epH4L)
+var sp9ev = f("CapacityAssignments", &ih8mb, &mh8mb, nil, kL, &ep9ev)
+var sh8mb = s(&ih8mb, &mh8mb, nil, kL, &eh8mb)
+var sne94 = f("member", &ibIcr, &mbIcr, nil, kT, &ene94)
+var suo6N = s(&iuo6N, &muo6N, nil, kT, &euo6N)
+var sB6a5 = f("Name", &ikXhX, nil, nil, ks, &eB6a5)
+var stmhf = f("Status", &iqF0t, &mqF0t, nil, ke, &etmhf)
+var s4LuV = f("TargetDpus", &iaNLe, nil, nil, ki, &e4LuV)
+var s4CXK = f("AllocatedDpus", &i7KSo, nil, nil, ki, &e4CXK)
+var sJUO9 = f("LastAllocation", &iUwL0, &mUwL0, nil, kT, &eJUO9)
+var sWZXK = f("LastSuccessfulAllocationTime", &inIVj, nil, nil, kt, &eWZXK)
+var soYiT = f("CreationTime", &inIVj, nil, nil, kt, &eoYiT)
+var skXhX = s(&ikXhX, nil, nil, ks, &ekXhX)
+var s9mhs = s(&i9mhs, &m9mhs, nil, kL, &e9mhs)
+var shMYT = f("member", &iuo6N, &muo6N, nil, kT, &ehMYT)
+var sqF0t = s(&iqF0t, &mqF0t, nil, ke, &eqF0t)
+var saHAC = f("PENDING", &pUnit, nil, nil, kT, &eaHAC)
+var sVJpw = f("ACTIVE", &pUnit, nil, nil, kT, &eVJpw)
+var sEMB5 = f("CANCELLING", &pUnit, nil, nil, kT, &eEMB5)
+var smpQa = f("CANCELLED", &pUnit, nil, nil, kT, &empQa)
+var sxb2t = f("FAILED", &pUnit, nil, nil, kT, &exb2t)
+var srqdG = f("UPDATE_PENDING", &pUnit, nil, nil, kT, &erqdG)
+var soLTx = s(&ioLTx, nil, nil, ks, &eoLTx)
+var sdPYs = s(&idPYs, &mdPYs, nil, kT, &edPYs)
+var sgxoS = f("Name", &iOt6l, nil, nil, ks, &egxoS)
+var sUcBf = f("Properties", &iWFVl, &mWFVl, nil, kM, &eUcBf)
+var s5rw3 = s(&i5rw3, &m5rw3, nil, kL, &e5rw3)
+var sD10T = f("member", &idPYs, &mdPYs, nil, kT, &eD10T)
+var sdzfO = s(&idzfO, nil, nil, ks, &edzfO)
+var s5RWJ = s(&i5RWJ, &m5RWJ, nil, kT, &e5RWJ)
+var s9Cgz = f("Enabled", &iz1xU, nil, nil, kz, &e9Cgz)
+var spFqv = f("LogGroup", &iVpG3, nil, nil, ks, &epFqv)
+var srwEG = f("LogStreamNamePrefix", &idiCU, nil, nil, ks, &erwEG)
+var sdOwt = f("LogTypes", &iCv8J, &mCv8J, nil, kM, &edOwt)
+var sArgt = s(&iArgt, nil, nil, ks, &eArgt)
+var sj9eC = s(&ij9eC, &mj9eC, nil, kT, &ej9eC)
+var sBuf6 = f("Name", &iOt6l, nil, nil, ks, &eBuf6)
+var srbYN = f("Type", &iEqSx, nil, nil, ks, &erbYN)
+var sA4ah = f("Comment", &iny4e, nil, nil, ks, &eA4ah)
+var sw33C = s(&iw33C, &mw33C, nil, kT, &ew33C)
+var s6FYV = f("CatalogName", &iLdlk, nil, nil, ks, &e6FYV)
+var s8UCw = f("SchemaName", &iLdlk, nil, nil, ks, &e8UCw)
+var sJNsP = f("TableName", &iLdlk, nil, nil, ks, &eJNsP)
+var sv2v6 = f("Name", &iLdlk, nil, nil, ks, &ev2v6)
+var sQbPp = f("Label", &iLdlk, nil, nil, ks, &eQbPp)
+var sxaeB = f("Type", &iLdlk, nil, nil, ks, &exaeB)
+var sDs7J = f("Precision", &iaffA, nil, nil, ki, &eDs7J)
+var sQnDg = f("Scale", &iaffA, nil, nil, ki, &eQnDg)
+var swI33 = f("Nullable", &izGHZ, &mzGHZ, nil, ke, &ewI33)
+var sUzyB = f("CaseSensitive", &iQ92R, nil, nil, kz, &eUzyB)
+var sIwNC = s(&iIwNC, &mIwNC, nil, kL, &eIwNC)
+var sI8HX = f("member", &iw33C, &mw33C, nil, kT, &eI8HX)
+var sdqvG = s(&idqvG, &mdqvG, nil, kL, &edqvG)
+var s1OC7 = f("member", &ij9eC, &mj9eC, nil, kT, &e1OC7)
+var szGHZ = s(&izGHZ, &mzGHZ, nil, ke, &ezGHZ)
+var snbks = f("NOT_NULL", &pUnit, nil, nil, kT, &enbks)
+var sxrvi = f("NULLABLE", &pUnit, nil, nil, kT, &exrvi)
+var ssdvU = f("UNKNOWN", &pUnit, nil, nil, kT, &esdvU)
+var sny4e = s(&iny4e, nil, nil, ks, &eny4e)
+var saRJ0 = s(&iaRJ0, &maRJ0, nil, ke, &eaRJ0)
+var sOsVm = f("NO_TRANSLATION_NEEDED", &pUnit, nil, nil, kT, &eOsVm)
+var sLUzD = f("TRANSLATED_TO_TARGET_DIALECT", &pUnit, nil, nil, kT, &eLUzD)
+var sfBWE = f("TRANSLATION_NEEDS_HUMAN_REVIEW", &pUnit, nil, nil, kT, &efBWE)
+var s2fjj = s(&i2fjj, &m2fjj, nil, kT, &e2fjj)
+var s6MVS = f("Id", &ipCiy, nil, nil, ks, &e6MVS)
+var succH = f("SourceQueryExecutionId", &ipLga, nil, nil, ks, &euccH)
+var s6vkf = f("SourceWorkGroup", &ifEoo, nil, nil, ks, &e6vkf)
+var spCiy = s(&ipCiy, nil, nil, ks, &epCiy)
+var s4U2I = s(&i4U2I, &m4U2I, nil, kT, &e4U2I)
+var s2uuC = f("Id", &ipCiy, nil, nil, ks, &e2uuC)
+var s3ywU = f("TargetQuery", &i83MO, nil, nil, ks, &e3ywU)
+var s5XB3 = f("Status", &izSl8, &mzSl8, nil, ke, &e5XB3)
+var sxsFd = f("Confidence", &iaRJ0, &maRJ0, nil, ke, &exsFd)
+var sKEYc = f("SourceQueryExecutionId", &ipLga, nil, nil, ks, &eKEYc)
+var s9RVQ = f("TargetQueryExecutionId", &ipLga, nil, nil, ks, &e9RVQ)
+var s0b3j = f("TargetQueryExecutionAttempts", &iddl3, &mddl3, nil, kL, &e0b3j)
+var sto31 = f("ResultSummary", &ioyib, nil, nil, ks, &eto31)
+var szSl8 = s(&izSl8, &mzSl8, nil, ke, &ezSl8)
+var sjmb4 = f("SUCCEEDED", &pUnit, nil, nil, kT, &ejmb4)
+var sD8Vs = f("FAILED", &pUnit, nil, nil, kT, &eD8Vs)
+var soyib = s(&ioyib, nil, nil, ks, &eoyib)
+var saPAp = s(&iaPAp, &maPAp, nil, ke, &eaPAp)
+var sYMB6 = f("DYNAMODB", &pUnit, nil, nil, kT, &eYMB6)
+var sLtJw = f("MYSQL", &pUnit, nil, nil, kT, &eLtJw)
+var sGG3D = f("POSTGRESQL", &pUnit, nil, nil, kT, &eGG3D)
+var se2Xu = f("REDSHIFT", &pUnit, nil, nil, kT, &ee2Xu)
+var snmBX = f("ORACLE", &pUnit, nil, nil, kT, &enmBX)
+var sWnot = f("SYNAPSE", &pUnit, nil, nil, kT, &eWnot)
+var sB78l = f("SQLSERVER", &pUnit, nil, nil, kT, &eB78l)
+var s4bGb = f("DB2", &pUnit, nil, nil, kT, &e4bGb)
+var smjbm = f("OPENSEARCH", &pUnit, nil, nil, kT, &emjbm)
+var sn7cP = f("BIGQUERY", &pUnit, nil, nil, kT, &en7cP)
+var sL8ZM = f("GOOGLECLOUDSTORAGE", &pUnit, nil, nil, kT, &eL8ZM)
+var shmRF = f("HBASE", &pUnit, nil, nil, kT, &ehmRF)
+var slmeb = f("DOCUMENTDB", &pUnit, nil, nil, kT, &elmeb)
+var sesJq = f("CMDB", &pUnit, nil, nil, kT, &eesJq)
+var sAdSW = f("TPCDS", &pUnit, nil, nil, kT, &eAdSW)
+var scHdA = f("TIMESTREAM", &pUnit, nil, nil, kT, &ecHdA)
+var srYU9 = f("SAPHANA", &pUnit, nil, nil, kT, &erYU9)
+var sXuEc = f("SNOWFLAKE", &pUnit, nil, nil, kT, &eXuEc)
+var sWfzZ = f("DATALAKEGEN2", &pUnit, nil, nil, kT, &eWfzZ)
+var szBzf = f("DB2AS400", &pUnit, nil, nil, kT, &ezBzf)
+var steyJ = s(&iteyJ, nil, nil, ks, &eteyJ)
+var sfPEm = s(&ifPEm, nil, nil, ks, &efPEm)
+var sIUrj = s(&iIUrj, nil, nil, ki, &eIUrj)
+var swhO0 = s(&iwhO0, &mwhO0, nil, kT, &ewhO0)
+var s0A4g = f("KmsKey", &iyG8G, nil, nil, ks, &e0A4g)
+var sbOuN = s(&ibOuN, &mbOuN, nil, kT, &ebOuN)
+var sIYsK = f("Name", &iOt6l, nil, nil, ks, &eIYsK)
+var sYgey = f("Description", &i3uUt, nil, nil, ks, &eYgey)
+var s7K75 = f("Parameters", &iWFVl, &mWFVl, nil, kM, &e7K75)
+var sKL8q = s(&iKL8q, &mKL8q, nil, ke, &eKL8q)
+var sR1dt = f("NAME", &pUnit, nil, nil, kT, &eR1dt)
+var sXFyc = s(&iXFyc, &mXFyc, nil, kL, &eXFyc)
+var szChA = f("member", &iKL8q, &mKL8q, nil, ke, &ezChA)
+var sACHw = s(&iACHw, &mACHw, nil, kL, &eACHw)
+var s4dRx = f("member", &ibOuN, &mbOuN, nil, kT, &e4dRx)
+var s5hl9 = s(&i5hl9, nil, nil, ks, &e5hl9)
+var sGIBQ = s(&iGIBQ, &mGIBQ, nil, kT, &eGIBQ)
+var slD1y = f("Name", &ioLTx, nil, nil, ks, &elD1y)
+var sAgjY = f("Description", &i3uUt, nil, nil, ks, &eAgjY)
+var sf59H = f("Type", &iylLL, &mylLL, nil, ke, &ef59H)
+var sDdag = f("Parameters", &iWFVl, &mWFVl, nil, kM, &eDdag)
+var sfEnr = f("Status", &iRrRY, &mRrRY, nil, ke, &efEnr)
+var smzBN = f("ConnectionType", &iaPAp, &maPAp, nil, ke, &emzBN)
+var spOaV = f("Error", &iuPT3, nil, nil, ks, &epOaV)
+var sRrRY = s(&iRrRY, &mRrRY, nil, ke, &eRrRY)
+var sq7sg = f("CREATE_IN_PROGRESS", &pUnit, nil, nil, kT, &eq7sg)
+var s9xkn = f("CREATE_COMPLETE", &pUnit, nil, nil, kT, &e9xkn)
+var sR6EL = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eR6EL)
+var sB0q1 = f("CREATE_FAILED_CLEANUP_IN_PROGRESS", &pUnit, nil, nil, kT, &eB0q1)
+var sGIGG = f("CREATE_FAILED_CLEANUP_COMPLETE", &pUnit, nil, nil, kT, &eGIGG)
+var sYkKp = f("CREATE_FAILED_CLEANUP_FAILED", &pUnit, nil, nil, kT, &eYkKp)
+var sK5x7 = f("DELETE_IN_PROGRESS", &pUnit, nil, nil, kT, &eK5x7)
+var si7Ci = f("DELETE_COMPLETE", &pUnit, nil, nil, kT, &ei7Ci)
+var s3xHP = f("DELETE_FAILED", &pUnit, nil, nil, kT, &e3xHP)
+var s9AIW = s(&i9AIW, &m9AIW, nil, kT, &e9AIW)
+var sbVWL = f("CatalogName", &ioLTx, nil, nil, ks, &ebVWL)
+var sUt6C = f("Type", &iylLL, &mylLL, nil, ke, &eUt6C)
+var sATAF = f("Status", &iRrRY, &mRrRY, nil, ke, &eATAF)
+var s7RQO = f("ConnectionType", &iaPAp, &maPAp, nil, ke, &e7RQO)
+var sGQ5n = f("Error", &iuPT3, nil, nil, ks, &eGQ5n)
+var sHA33 = s(&iHA33, &mHA33, nil, kL, &eHA33)
+var s1PNF = f("member", &i9AIW, &m9AIW, nil, kT, &e1PNF)
+var sylLL = s(&iylLL, &mylLL, nil, ke, &eylLL)
+var scZZ5 = f("LAMBDA", &pUnit, nil, nil, kT, &ecZZ5)
+var sCokw = f("GLUE", &pUnit, nil, nil, kT, &eCokw)
+var sS8Xh = f("HIVE", &pUnit, nil, nil, kT, &eS8Xh)
+var sfu4S = f("FEDERATED", &pUnit, nil, nil, kT, &efu4S)
+var sLagr = s(&iLagr, nil, nil, kt, &eLagr)
+var sp3Bf = s(&ip3Bf, &mp3Bf, nil, kT, &ep3Bf)
+var sLtqr = f("VarCharValue", &i7lEO, nil, nil, ks, &eLtqr)
+var shYtK = s(&ihYtK, &mhYtK, nil, kL, &ehYtK)
+var soVen = f("member", &ip3Bf, &mp3Bf, nil, kT, &eoVen)
+var s7lEO = s(&i7lEO, nil, nil, ks, &e7lEO)
+var scGMH = s(&icGMH, nil, nil, ki, &ecGMH)
+var s3uUt = s(&i3uUt, nil, nil, ks, &e3uUt)
+var sTp4o = s(&iTp4o, nil, nil, kx, &eTp4o)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kT, &eNS4F)
+var snZCe = f("EncryptionOption", &iYdQp, &mYdQp, nil, ke, &enZCe)
+var seg3N = f("KmsKey", &iLdlk, nil, nil, ks, &eeg3N)
+var sYdQp = s(&iYdQp, &mYdQp, nil, ke, &eYdQp)
+var sJPdX = f("SSE_S3", &pUnit, nil, nil, kT, &eJPdX)
+var scWd5 = f("SSE_KMS", &pUnit, nil, nil, kT, &ecWd5)
+var silF5 = f("CSE_KMS", &pUnit, nil, nil, kT, &eilF5)
+var sKDWS = s(&iKDWS, &mKDWS, nil, kT, &eKDWS)
+var stc7m = f("CoordinatorDpuSize", &iIUrj, nil, nil, ki, &etc7m)
+var s3Izv = f("MaxConcurrentDpus", &i5GHL, nil, nil, ki, &e3Izv)
+var sj4hz = f("DefaultExecutorDpuSize", &icGMH, nil, nil, ki, &ej4hz)
+var sX4Pe = f("AdditionalConfigs", &iWFVl, &mWFVl, nil, kM, &eX4Pe)
+var st0cT = f("SparkProperties", &iWFVl, &mWFVl, nil, kM, &et0cT)
+var sECtL = f("Classifications", &i5rw3, &m5rw3, nil, kL, &eECtL)
+var si3Qv = s(&ii3Qv, &mi3Qv, nil, kT, &ei3Qv)
+var sFuVE = f("SelectedEngineVersion", &iOt6l, nil, nil, ks, &eFuVE)
+var swYNA = f("EffectiveEngineVersion", &iOt6l, nil, nil, ks, &ewYNA)
+var sImpQ = s(&iImpQ, &mImpQ, nil, kL, &eImpQ)
+var sx5jC = f("member", &ii3Qv, &mi3Qv, nil, kT, &ex5jC)
+var sB7qE = s(&iB7qE, nil, nil, ki, &eB7qE)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sCaIG = s(&iCaIG, nil, nil, ki, &eCaIG)
+var sxot9 = s(&ixot9, nil, nil, ks, &exot9)
+var s1voD = s(&i1voD, &m1voD, nil, kL, &e1voD)
+var sghOz = f("member", &ixot9, nil, nil, ks, &eghOz)
+var sTzp9 = s(&iTzp9, nil, nil, ks, &eTzp9)
+var sskQJ = s(&iskQJ, &mskQJ, nil, kT, &eskQJ)
+var sLwrU = f("ExecutorId", &iTzp9, nil, nil, ks, &eLwrU)
+var sBqA7 = f("ExecutorType", &ipQDX, &mpQDX, nil, ke, &eBqA7)
+var s5okp = f("StartDateTime", &ihAv0, nil, nil, kl, &e5okp)
+var s7WBa = f("TerminationDateTime", &ihAv0, nil, nil, kl, &e7WBa)
+var sn7Eq = f("ExecutorState", &isoTT, &msoTT, nil, ke, &en7Eq)
+var seXkL = f("ExecutorSize", &ihAv0, nil, nil, kl, &eeXkL)
+var sy3oW = s(&iy3oW, &my3oW, nil, kL, &ey3oW)
+var s3M9U = f("member", &iskQJ, &mskQJ, nil, kT, &e3M9U)
+var ssoTT = s(&isoTT, &msoTT, nil, ke, &esoTT)
+var sDE8w = f("CREATING", &pUnit, nil, nil, kT, &eDE8w)
+var spTvm = f("CREATED", &pUnit, nil, nil, kT, &epTvm)
+var si7HA = f("REGISTERED", &pUnit, nil, nil, kT, &ei7HA)
+var sgHWx = f("TERMINATING", &pUnit, nil, nil, kT, &egHWx)
+var s9fRO = f("TERMINATED", &pUnit, nil, nil, kT, &e9fRO)
+var snH2p = f("FAILED", &pUnit, nil, nil, kT, &enH2p)
+var spQDX = s(&ipQDX, &mpQDX, nil, ke, &epQDX)
+var sGUuJ = f("COORDINATOR", &pUnit, nil, nil, kT, &eGUuJ)
+var sit1K = f("GATEWAY", &pUnit, nil, nil, kT, &eit1K)
+var s1JDz = f("WORKER", &pUnit, nil, nil, kT, &e1JDz)
+var saazg = s(&iaazg, nil, nil, ks, &eaazg)
+var sKJoF = s(&iKJoF, &mKJoF, nil, kT, &eKJoF)
+var stIn3 = f("Name", &i0SaM, nil, nil, ks, &etIn3)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var sKj5w = s(&iKj5w, nil, nil, ks, &eKj5w)
+var sHks5 = s(&iHks5, &mHks5, nil, kT, &eHks5)
+var scmjH = f("EnableIdentityCenter", &iz1xU, nil, nil, kz, &ecmjH)
+var sGz83 = f("IdentityCenterInstanceArn", &iv5Zx, nil, nil, ks, &eGz83)
+var sv5Zx = s(&iv5Zx, nil, nil, ks, &ev5Zx)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t77, kT, &ew1MU)
+var svx6u = f("Message", &iuPT3, nil, nil, ks, &evx6u)
+var sZR0K = s(&iZR0K, &mZR0K, &t78, kT, &eZR0K)
+var s6LPZ = f("AthenaErrorCode", &iw8IN, nil, nil, ks, &e6LPZ)
+var siqIo = f("Message", &iuPT3, nil, nil, ks, &eiqIo)
+var sB5nR = s(&iB5nR, nil, nil, ks, &eB5nR)
+var syG8G = s(&iyG8G, nil, nil, ks, &eyG8G)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sVpG3 = s(&iVpG3, nil, nil, ks, &eVpG3)
+var sdiCU = s(&idiCU, nil, nil, ks, &ediCU)
+var s7rXk = s(&i7rXk, nil, nil, ks, &e7rXk)
+var sCv8J = s(&iCv8J, &mCv8J, nil, kM, &eCv8J)
+var sms4q = f("key", &i7rXk, nil, nil, ks, &ems4q)
+var sjrd2 = f("value", &imkyL, &mmkyL, nil, kL, &ejrd2)
+var sjCs7 = s(&ijCs7, nil, nil, ks, &ejCs7)
+var smkyL = s(&imkyL, &mmkyL, nil, kL, &emkyL)
+var shxta = f("member", &ijCs7, nil, nil, ks, &ehxta)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var stOrj = s(&itOrj, &mtOrj, nil, kT, &etOrj)
+var saqxY = f("Enabled", &iz1xU, nil, nil, kz, &eaqxY)
+var sXwz3 = f("KmsKey", &iyG8G, nil, nil, ks, &eXwz3)
+var s9VVG = s(&i9VVG, &m9VVG, nil, kT, &e9VVG)
+var suQxd = f("Enabled", &iQ92R, nil, nil, kz, &euQxd)
+var syoEQ = f("EncryptionConfiguration", &iLQ0b, &mLQ0b, nil, kT, &eyoEQ)
+var snqN0 = s(&inqN0, &mnqN0, nil, kT, &enqN0)
+var smaua = f("Enabled", &iz1xU, nil, nil, kz, &emaua)
+var slAwj = f("EncryptionConfiguration", &iLQ0b, &mLQ0b, nil, kT, &elAwj)
+var sO2N9 = f("RemoveEncryptionConfiguration", &iz1xU, nil, nil, kz, &eO2N9)
+var sLQ0b = s(&iLQ0b, &mLQ0b, nil, kT, &eLQ0b)
+var shBeu = f("KmsKey", &iyG8G, nil, nil, ks, &ehBeu)
+var sa4Ml = s(&ia4Ml, nil, nil, ki, &ea4Ml)
+var sJVLj = s(&iJVLj, nil, nil, ki, &eJVLj)
+var sgtXX = s(&igtXX, nil, nil, ki, &egtXX)
+var s5GHL = s(&i5GHL, nil, nil, ki, &e5GHL)
+var sXHeJ = s(&iXHeJ, nil, nil, ki, &eXHeJ)
+var soLCM = s(&ioLCM, nil, nil, ki, &eoLCM)
+var szb0F = s(&izb0F, nil, nil, ki, &ezb0F)
+var sHs5R = s(&iHs5R, nil, nil, ki, &eHs5R)
+var sPkHQ = s(&iPkHQ, nil, nil, ki, &ePkHQ)
+var s5twT = s(&i5twT, nil, nil, ki, &e5twT)
+var sVi4p = s(&iVi4p, nil, nil, ki, &eVi4p)
+var s2lU8 = s(&i2lU8, nil, nil, ki, &e2lU8)
+var spfm6 = s(&ipfm6, nil, nil, ki, &epfm6)
+var s8027 = s(&i8027, nil, nil, ki, &e8027)
+var sDaYH = s(&iDaYH, nil, nil, ki, &eDaYH)
+var sYQGU = s(&iYQGU, nil, nil, ki, &eYQGU)
+var sQXKI = s(&iQXKI, nil, nil, ki, &eQXKI)
+var sRad2 = s(&iRad2, nil, nil, ki, &eRad2)
+var ssxhV = s(&isxhV, &msxhV, &t78, kT, &esxhV)
+var sfW6u = f("Message", &iuPT3, nil, nil, ks, &efW6u)
+var st5pA = s(&it5pA, &mt5pA, nil, kT, &et5pA)
+var sFduJ = f("CloudWatchLoggingConfiguration", &i5RWJ, &m5RWJ, nil, kT, &eFduJ)
+var sC4cr = f("ManagedLoggingConfiguration", &itOrj, &mtOrj, nil, kT, &eC4cr)
+var s2sPP = f("S3LoggingConfiguration", &iTa6U, &mTa6U, nil, kT, &e2sPP)
+var sbS55 = s(&ibS55, &mbS55, nil, kT, &ebS55)
+var s9Bcp = f("Name", &iOt6l, nil, nil, ks, &e9Bcp)
+var skMkQ = f("Description", &i3uUt, nil, nil, ks, &ekMkQ)
+var sTPol = f("Database", &i5hl9, nil, nil, ks, &eTPol)
+var smlA8 = f("QueryString", &i83MO, nil, nil, ks, &emlA8)
+var sOYSz = f("NamedQueryId", &iwqIt, nil, nil, ks, &eOYSz)
+var sK2et = f("WorkGroup", &ifEoo, nil, nil, ks, &eK2et)
+var sZarU = f("CompatibilityResult", &i1UWx, &m1UWx, nil, kT, &eZarU)
+var s1UWx = s(&i1UWx, &m1UWx, nil, kT, &e1UWx)
+var sxuyZ = f("Id", &ipCiy, nil, nil, ks, &exuyZ)
+var s9NZ3 = f("TargetQuery", &i83MO, nil, nil, ks, &e9NZ3)
+var siN8U = f("Status", &izSl8, &mzSl8, nil, ke, &eiN8U)
+var sL1Fz = f("Confidence", &iaRJ0, &maRJ0, nil, ke, &eL1Fz)
+var sCwPR = f("ResultSummary", &ioyib, nil, nil, ks, &eCwPR)
+var sqne2 = s(&iqne2, nil, nil, ks, &eqne2)
+var swqIt = s(&iwqIt, nil, nil, ks, &ewqIt)
+var swoDV = s(&iwoDV, &mwoDV, nil, kL, &ewoDV)
+var swSxI = f("member", &iwqIt, nil, nil, ks, &ewSxI)
+var sG9uY = s(&iG9uY, &mG9uY, nil, kL, &eG9uY)
+var ssjTP = f("member", &ibS55, &mbS55, nil, kT, &esjTP)
+var sOt6l = s(&iOt6l, nil, nil, ks, &eOt6l)
+var syY8o = s(&iyY8o, nil, nil, ks, &eyY8o)
+var s6h6V = s(&i6h6V, &m6h6V, nil, kT, &e6h6V)
+var slt7C = f("NotebookId", &iyY8o, nil, nil, ks, &elt7C)
+var s1UnF = f("Name", &i0SaM, nil, nil, ks, &e1UnF)
+var scKq1 = f("WorkGroup", &ifEoo, nil, nil, ks, &ecKq1)
+var s975y = f("CreationTime", &iLagr, nil, nil, kt, &e975y)
+var shuPY = f("Type", &iE3Xt, &mE3Xt, nil, ke, &ehuPY)
+var sJcIJ = f("LastModifiedTime", &iLagr, nil, nil, kt, &eJcIJ)
+var sbA3f = s(&ibA3f, &mbA3f, nil, kL, &ebA3f)
+var s3LNR = f("member", &i6h6V, &m6h6V, nil, kT, &e3LNR)
+var s0SaM = s(&i0SaM, nil, nil, ks, &e0SaM)
+var sNQFZ = s(&iNQFZ, &mNQFZ, nil, kL, &eNQFZ)
+var sqACj = f("member", &idT8y, &mdT8y, nil, kT, &eqACj)
+var sdT8y = s(&idT8y, &mdT8y, nil, kT, &edT8y)
+var sibs6 = f("SessionId", &im8VT, nil, nil, ks, &eibs6)
+var skbNk = f("CreationTime", &iLagr, nil, nil, kt, &ekbNk)
+var sE3Xt = s(&iE3Xt, &mE3Xt, nil, ke, &eE3Xt)
+var s5pm4 = f("IPYNB", &pUnit, nil, nil, kT, &e5pm4)
+var sWFVl = s(&iWFVl, &mWFVl, nil, kM, &eWFVl)
+var sIYnC = f("key", &iB5nR, nil, nil, ks, &eIYnC)
+var sg8EH = f("value", &iA7kM, nil, nil, ks, &eg8EH)
+var sA7kM = s(&iA7kM, nil, nil, ks, &eA7kM)
+var sG5ZU = s(&iG5ZU, nil, nil, ks, &eG5ZU)
+var svP5M = s(&ivP5M, &mvP5M, nil, kT, &evP5M)
+var s0Q3A = f("StatementName", &iB59A, nil, nil, ks, &e0Q3A)
+var sqkey = f("QueryStatement", &i83MO, nil, nil, ks, &eqkey)
+var sGiS0 = f("WorkGroupName", &ifEoo, nil, nil, ks, &eGiS0)
+var sFvBA = f("Description", &i3uUt, nil, nil, ks, &eFvBA)
+var sqIeh = f("LastModifiedTime", &iLagr, nil, nil, kt, &eqIeh)
+var sLaFs = s(&iLaFs, &mLaFs, nil, kL, &eLaFs)
+var s9eNx = f("member", &ivP5M, &mvP5M, nil, kT, &e9eNx)
+var sx0rW = s(&ix0rW, &mx0rW, nil, kL, &ex0rW)
+var sXfbq = f("member", &iB59A, nil, nil, ks, &eXfbq)
+var shA4Q = s(&ihA4Q, &mhA4Q, nil, kL, &ehA4Q)
+var spETM = f("member", &iuDu1, &muDu1, nil, kT, &epETM)
+var suDu1 = s(&iuDu1, &muDu1, nil, kT, &euDu1)
+var sTJr4 = f("StatementName", &iB59A, nil, nil, ks, &eTJr4)
+var see7R = f("LastModifiedTime", &iLagr, nil, nil, kt, &eee7R)
+var sZ581 = s(&iZ581, &mZ581, nil, kT, &eZ581)
+var swfG2 = f("QueryExecutionId", &ipLga, nil, nil, ks, &ewfG2)
+var snMvx = f("Query", &i83MO, nil, nil, ks, &enMvx)
+var sTCt1 = f("StatementType", &iwZ6c, &mwZ6c, nil, ke, &eTCt1)
+var sRptx = f("ManagedQueryResultsConfiguration", &i9VVG, &m9VVG, nil, kT, &eRptx)
+var sudAq = f("ResultConfiguration", &i2EvA, &m2EvA, nil, kT, &eudAq)
+var sGysO = f("ResultReuseConfiguration", &iSRrv, &mSRrv, nil, kT, &eGysO)
+var srNlL = f("QueryExecutionContext", &i23fr, &m23fr, nil, kT, &erNlL)
+var srzrD = f("Status", &iBCMr, &mBCMr, nil, kT, &erzrD)
+var s91pD = f("Statistics", &iXpqV, &mXpqV, nil, kT, &e91pD)
+var sI5Sb = f("WorkGroup", &ifEoo, nil, nil, ks, &eI5Sb)
+var srxit = f("EngineVersion", &ii3Qv, &mi3Qv, nil, kT, &erxit)
+var sOO2L = f("ExecutionParameters", &i1voD, &m1voD, nil, kL, &eOO2L)
+var s0LCa = f("SubstatementType", &iLdlk, nil, nil, ks, &e0LCa)
+var sd9yG = f("QueryResultsS3AccessGrantsConfiguration", &il7cI, &ml7cI, nil, kT, &ed9yG)
+var sDiaY = f("EngineConfiguration", &iKDWS, &mKDWS, nil, kT, &eDiaY)
+var sJdbL = f("CompatibilityResult", &i4U2I, &m4U2I, nil, kT, &eJdbL)
+var smsa1 = f("CompatibilityContext", &i2fjj, &m2fjj, nil, kT, &emsa1)
+var s23fr = s(&i23fr, &m23fr, nil, kT, &e23fr)
+var sYEKd = f("Database", &i5hl9, nil, nil, ks, &eYEKd)
+var sGizj = f("Catalog", &ioLTx, nil, nil, ks, &eGizj)
+var spLga = s(&ipLga, nil, nil, ks, &epLga)
+var s4yvf = s(&i4yvf, &m4yvf, nil, kL, &e4yvf)
+var sReBG = f("member", &ipLga, nil, nil, ks, &eReBG)
+var sD12L = s(&iD12L, &mD12L, nil, kL, &eD12L)
+var smnnU = f("member", &iZ581, &mZ581, nil, kT, &emnnU)
+var s2AAX = s(&i2AAX, &m2AAX, nil, ke, &e2AAX)
+var szI4O = f("QUEUED", &pUnit, nil, nil, kT, &ezI4O)
+var sUNw8 = f("RUNNING", &pUnit, nil, nil, kT, &eUNw8)
+var sntdf = f("SUCCEEDED", &pUnit, nil, nil, kT, &entdf)
+var s4gAE = f("FAILED", &pUnit, nil, nil, kT, &e4gAE)
+var sgiYe = f("CANCELLED", &pUnit, nil, nil, kT, &egiYe)
+var sXpqV = s(&iXpqV, &mXpqV, nil, kT, &eXpqV)
+var sliH4 = f("EngineExecutionTimeInMillis", &ihAv0, nil, nil, kl, &eliH4)
+var sn9N9 = f("DataScannedInBytes", &ihAv0, nil, nil, kl, &en9N9)
+var s7lXK = f("DataManifestLocation", &iLdlk, nil, nil, ks, &e7lXK)
+var s9Zzn = f("TotalExecutionTimeInMillis", &ihAv0, nil, nil, kl, &e9Zzn)
+var s981M = f("QueryQueueTimeInMillis", &ihAv0, nil, nil, kl, &e981M)
+var syXYd = f("ServicePreProcessingTimeInMillis", &ihAv0, nil, nil, kl, &eyXYd)
+var s1ywf = f("QueryPlanningTimeInMillis", &ihAv0, nil, nil, kl, &e1ywf)
+var sREzS = f("ServiceProcessingTimeInMillis", &ihAv0, nil, nil, kl, &eREzS)
+var s8Ltc = f("ResultReuseInformation", &i51oL, &m51oL, nil, kT, &e8Ltc)
+var shXKW = f("DpuCount", &iTp4o, nil, nil, kx, &ehXKW)
+var sqASo = f("DpuConsumedInMillis", &ihAv0, nil, nil, kl, &eqASo)
+var sBCMr = s(&iBCMr, &mBCMr, nil, kT, &eBCMr)
+var s6TYJ = f("State", &i2AAX, &m2AAX, nil, ke, &e6TYJ)
+var sTkil = f("StateChangeReason", &iLdlk, nil, nil, ks, &eTkil)
+var sjH3e = f("SubmissionDateTime", &iLagr, nil, nil, kt, &ejH3e)
+var siKTD = f("CompletionDateTime", &iLagr, nil, nil, kt, &eiKTD)
+var sdkoV = f("AthenaError", &igAXr, &mgAXr, nil, kT, &edkoV)
+var sl7cI = s(&il7cI, &ml7cI, nil, kT, &el7cI)
+var sbfwJ = f("EnableS3AccessGrants", &iz1xU, nil, nil, kz, &ebfwJ)
+var s1MIu = f("CreateUserLevelPrefix", &iz1xU, nil, nil, kz, &e1MIu)
+var szwpk = f("AuthenticationType", &iqSaN, &mqSaN, nil, ke, &ezwpk)
+var sPpXN = s(&iPpXN, &mPpXN, nil, ke, &ePpXN)
+var svE4e = f("DATA_MANIFEST", &pUnit, nil, nil, kT, &evE4e)
+var sNXhA = f("DATA_ROWS", &pUnit, nil, nil, kT, &eNXhA)
+var sVm9D = s(&iVm9D, &mVm9D, nil, kT, &eVm9D)
+var sXqvQ = f("Timeline", &iQluN, &mQluN, nil, kT, &eXqvQ)
+var sjBHm = f("Rows", &i0b9h, &m0b9h, nil, kT, &ejBHm)
+var sf9pe = f("OutputStage", &iVICw, &mVICw, nil, kT, &ef9pe)
+var s0b9h = s(&i0b9h, &m0b9h, nil, kT, &e0b9h)
+var szQgm = f("InputRows", &ihAv0, nil, nil, kl, &ezQgm)
+var soOdC = f("InputBytes", &ihAv0, nil, nil, kl, &eoOdC)
+var s9LJD = f("OutputBytes", &ihAv0, nil, nil, kl, &e9LJD)
+var sWcbY = f("OutputRows", &ihAv0, nil, nil, kl, &eWcbY)
+var sQluN = s(&iQluN, &mQluN, nil, kT, &eQluN)
+var szoE7 = f("QueryQueueTimeInMillis", &ihAv0, nil, nil, kl, &ezoE7)
+var smyEg = f("ServicePreProcessingTimeInMillis", &ihAv0, nil, nil, kl, &emyEg)
+var s0BIO = f("QueryPlanningTimeInMillis", &ihAv0, nil, nil, kl, &e0BIO)
+var sjFAy = f("EngineExecutionTimeInMillis", &ihAv0, nil, nil, kl, &ejFAy)
+var s0lQj = f("ServiceProcessingTimeInMillis", &ihAv0, nil, nil, kl, &e0lQj)
+var syewF = f("TotalExecutionTimeInMillis", &ihAv0, nil, nil, kl, &eyewF)
+var sVICw = s(&iVICw, &mVICw, nil, kT, &eVICw)
+var sUTRK = f("StageId", &ihAv0, nil, nil, kl, &eUTRK)
+var sr4JI = f("State", &iLdlk, nil, nil, ks, &er4JI)
+var sxIpP = f("OutputBytes", &ihAv0, nil, nil, kl, &exIpP)
+var sZgdu = f("OutputRows", &ihAv0, nil, nil, kl, &eZgdu)
+var s0YY4 = f("InputBytes", &ihAv0, nil, nil, kl, &e0YY4)
+var sa0Ze = f("InputRows", &ihAv0, nil, nil, kl, &ea0Ze)
+var sODba = f("ExecutionTime", &ihAv0, nil, nil, kl, &eODba)
+var sUggV = f("QueryStagePlan", &iKyoT, &mKyoT, nil, kT, &eUggV)
+var sg3Ju = f("SubStages", &ixFQ1, &mxFQ1, nil, kL, &eg3Ju)
+var sKyoT = s(&iKyoT, &mKyoT, nil, kT, &eKyoT)
+var sX1xk = f("Name", &iLdlk, nil, nil, ks, &eX1xk)
+var sCBP8 = f("Identifier", &iLdlk, nil, nil, ks, &eCBP8)
+var s4KlR = f("Children", &iH5ci, &mH5ci, nil, kL, &e4KlR)
+var sEcnG = f("RemoteSources", &i8AwC, &m8AwC, nil, kL, &eEcnG)
+var sH5ci = s(&iH5ci, &mH5ci, nil, kL, &eH5ci)
+var smmLz = f("member", &iKyoT, nil, nil, kT, &emmLz)
+var sxFQ1 = s(&ixFQ1, &mxFQ1, nil, kL, &exFQ1)
+var sznZd = f("member", &iVICw, nil, nil, kT, &eznZd)
+var s83MO = s(&i83MO, nil, nil, ks, &e83MO)
+var sWm87 = s(&iWm87, nil, nil, ks, &eWm87)
+var sRQf7 = s(&iRQf7, &mRQf7, &t79, kT, &eRQf7)
+var sHd5d = f("Message", &iuPT3, nil, nil, ks, &eHd5d)
+var svunP = s(&ivunP, &mvunP, &t78, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var ske6S = f("ResourceName", &i5dau, nil, nil, ks, &eke6S)
+var s2EvA = s(&i2EvA, &m2EvA, nil, kT, &e2EvA)
+var siuBS = f("OutputLocation", &iDjpj, nil, nil, ks, &eiuBS)
+var sDBkC = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eDBkC)
+var sdH8x = f("ExpectedBucketOwner", &i4vtH, nil, nil, ks, &edH8x)
+var sjYsh = f("AclConfiguration", &iQEsL, &mQEsL, nil, kT, &ejYsh)
+var sqgeH = s(&iqgeH, &mqgeH, nil, kT, &eqgeH)
+var sm408 = f("OutputLocation", &iDjpj, nil, nil, ks, &em408)
+var sOc0R = f("RemoveOutputLocation", &iz1xU, nil, nil, kz, &eOc0R)
+var skwoE = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &ekwoE)
+var sW8LN = f("RemoveEncryptionConfiguration", &iz1xU, nil, nil, kz, &eW8LN)
+var syOAs = f("ExpectedBucketOwner", &i4vtH, nil, nil, ks, &eyOAs)
+var sXWS8 = f("RemoveExpectedBucketOwner", &iz1xU, nil, nil, kz, &eXWS8)
+var sczRP = f("AclConfiguration", &iQEsL, &mQEsL, nil, kT, &eczRP)
+var sNhN8 = f("RemoveAclConfiguration", &iz1xU, nil, nil, kz, &eNhN8)
+var sDjpj = s(&iDjpj, nil, nil, ks, &eDjpj)
+var slzuM = s(&ilzuM, &mlzuM, nil, kT, &elzuM)
+var s8SXS = f("Enabled", &iQ92R, nil, nil, kz, &e8SXS)
+var syEdt = f("MaxAgeInMinutes", &i0VvX, nil, nil, ki, &eyEdt)
+var sSRrv = s(&iSRrv, &mSRrv, nil, kT, &eSRrv)
+var sIoyk = f("ResultReuseByAgeConfiguration", &ilzuM, &mlzuM, nil, kT, &eIoyk)
+var s51oL = s(&i51oL, &m51oL, nil, kT, &e51oL)
+var sDafO = f("ReusedPreviousResult", &iQ92R, nil, nil, kz, &eDafO)
+var stfOs = s(&itfOs, nil, &t80, kb, &etfOs)
+var sd1X2 = s(&id1X2, &md1X2, nil, kT, &ed1X2)
+var siwVd = f("Rows", &iAghb, &mAghb, nil, kL, &eiwVd)
+var sTqFY = f("ResultSetMetadata", &iZNfA, &mZNfA, nil, kT, &eTqFY)
+var sZNfA = s(&iZNfA, &mZNfA, nil, kT, &eZNfA)
+var sXbfO = f("ColumnInfo", &iIwNC, &mIwNC, nil, kL, &eXbfO)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var s31yq = s(&i31yq, &m31yq, nil, kT, &e31yq)
+var swMpu = f("Data", &ihYtK, &mhYtK, nil, kL, &ewMpu)
+var sAghb = s(&iAghb, &mAghb, nil, kL, &eAghb)
+var sEZny = f("member", &i31yq, &m31yq, nil, kT, &eEZny)
+var sJWBQ = s(&iJWBQ, &mJWBQ, nil, ke, &eJWBQ)
+var sMsrX = f("BUCKET_OWNER_FULL_CONTROL", &pUnit, nil, nil, kT, &eMsrX)
+var sTa6U = s(&iTa6U, &mTa6U, nil, kT, &eTa6U)
+var sZnbq = f("Enabled", &iz1xU, nil, nil, kz, &eZnbq)
+var s5ghW = f("KmsKey", &iyG8G, nil, nil, ks, &e5ghW)
+var sMsXq = f("LogLocation", &iXiKF, nil, nil, ks, &eMsXq)
+var sXiKF = s(&iXiKF, nil, nil, ks, &eXiKF)
+var so8vO = s(&io8vO, nil, nil, ks, &eo8vO)
+var sf8Lj = s(&if8Lj, &mf8Lj, &t78, kT, &ef8Lj)
+var sNljd = f("Message", &iuPT3, nil, nil, ks, &eNljd)
+var sk4ea = s(&ik4ea, &mk4ea, nil, kT, &ek4ea)
+var sTRQm = f("ExecutionRole", &iRsV6, nil, nil, ks, &eTRQm)
+var sQQtz = f("WorkingDirectory", &iDjpj, nil, nil, ks, &eQQtz)
+var sxrPp = f("IdleTimeoutSeconds", &ihAv0, nil, nil, kl, &exrPp)
+var sxO2Q = f("SessionIdleTimeoutInMinutes", &iPpMC, nil, nil, ki, &exO2Q)
+var sypQ7 = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eypQ7)
+var sm8VT = s(&im8VT, nil, nil, ks, &em8VT)
+var sPpMC = s(&iPpMC, nil, nil, ki, &ePpMC)
+var sWKa8 = s(&iWKa8, nil, nil, ks, &eWKa8)
+var spq6q = s(&ipq6q, &mpq6q, nil, kL, &epq6q)
+var sac6e = f("member", &iusPe, &musPe, nil, kT, &eac6e)
+var sTjZQ = s(&iTjZQ, &mTjZQ, nil, ke, &eTjZQ)
+var skQzx = f("CREATING", &pUnit, nil, nil, kT, &ekQzx)
+var sZPyh = f("CREATED", &pUnit, nil, nil, kT, &eZPyh)
+var scetx = f("IDLE", &pUnit, nil, nil, kT, &ecetx)
+var s7lnr = f("BUSY", &pUnit, nil, nil, kT, &e7lnr)
+var sRruW = f("TERMINATING", &pUnit, nil, nil, kT, &eRruW)
+var sQza3 = f("TERMINATED", &pUnit, nil, nil, kT, &eQza3)
+var s66Ru = f("DEGRADED", &pUnit, nil, nil, kT, &e66Ru)
+var shscd = f("FAILED", &pUnit, nil, nil, kT, &ehscd)
+var sjHVU = s(&ijHVU, &mjHVU, nil, kT, &ejHVU)
+var slyVD = f("DpuExecutionInMillis", &ihAv0, nil, nil, kl, &elyVD)
+var s9xxh = s(&i9xxh, &m9xxh, nil, kT, &e9xxh)
+var s2ExF = f("StartDateTime", &iLagr, nil, nil, kt, &e2ExF)
+var s1PTI = f("LastModifiedDateTime", &iLagr, nil, nil, kt, &e1PTI)
+var sraLl = f("EndDateTime", &iLagr, nil, nil, kt, &eraLl)
+var s5zZB = f("IdleSinceDateTime", &iLagr, nil, nil, kt, &e5zZB)
+var s4bCr = f("State", &iTjZQ, &mTjZQ, nil, ke, &e4bCr)
+var snTTZ = f("StateChangeReason", &i3uUt, nil, nil, ks, &enTTZ)
+var susPe = s(&iusPe, &musPe, nil, kT, &eusPe)
+var sPLvF = f("SessionId", &im8VT, nil, nil, ks, &ePLvF)
+var sf1Ek = f("Description", &i3uUt, nil, nil, ks, &ef1Ek)
+var sIo0V = f("EngineVersion", &ii3Qv, &mi3Qv, nil, kT, &eIo0V)
+var sDXQc = f("NotebookVersion", &iOt6l, nil, nil, ks, &eDXQc)
+var sgxsX = f("Status", &i9xxh, &m9xxh, nil, kT, &egxsX)
+var sB59A = s(&iB59A, nil, nil, ks, &eB59A)
+var swZ6c = s(&iwZ6c, &mwZ6c, nil, ke, &ewZ6c)
+var s5ljQ = f("DDL", &pUnit, nil, nil, kT, &e5ljQ)
+var sp0DT = f("DML", &pUnit, nil, nil, kT, &ep0DT)
+var sGrHn = f("UTILITY", &pUnit, nil, nil, kT, &eGrHn)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
+var shoaD = s(&ihoaD, &mhoaD, nil, kL, &ehoaD)
+var s5E5t = f("member", &iaffA, nil, nil, ki, &e5E5t)
+var s2MoF = s(&i2MoF, &m2MoF, nil, ke, &e2MoF)
+var sTtPf = f("ALL", &pUnit, nil, nil, kT, &eTtPf)
+var sSd3C = s(&iSd3C, &mSd3C, nil, kT, &eSd3C)
+var sPR0u = f("TableName", &iPK1b, &mPK1b, nil, ke, &ePR0u)
+var sMxoY = f("Enabled", &iz1xU, nil, nil, kz, &eMxoY)
+var sE20Q = s(&iE20Q, &mE20Q, nil, kL, &eE20Q)
+var sNfJD = f("member", &iSd3C, &mSd3C, nil, kT, &eNfJD)
+var sPK1b = s(&iPK1b, &mPK1b, nil, ke, &ePK1b)
+var sTuxK = f("QUERY_EXECUTIONS", &pUnit, nil, nil, kT, &eTuxK)
+var slkP8 = s(&ilkP8, &mlkP8, nil, ke, &elkP8)
+var sDndX = f("NAME", &pUnit, nil, nil, kT, &eDndX)
+var s7Mml = f("TABLE_TYPE", &pUnit, nil, nil, kT, &e7Mml)
+var s9lA6 = s(&i9lA6, &m9lA6, nil, kL, &e9lA6)
+var sAjAG = f("member", &ilkP8, &mlkP8, nil, ke, &eAjAG)
+var syv0T = s(&iyv0T, &myv0T, nil, kT, &eyv0T)
+var sOmmQ = f("Name", &iOt6l, nil, nil, ks, &eOmmQ)
+var sHDRL = f("CreateTime", &inIVj, nil, nil, kt, &eHDRL)
+var svAth = f("LastAccessTime", &inIVj, nil, nil, kt, &evAth)
+var sJCps = f("TableType", &ivQxr, nil, nil, ks, &eJCps)
+var sLQaI = f("Columns", &idqvG, &mdqvG, nil, kL, &eLQaI)
+var sXuoH = f("PartitionKeys", &idqvG, &mdqvG, nil, kL, &eXuoH)
+var stEXx = f("Parameters", &iWFVl, &mWFVl, nil, kM, &etEXx)
+var sdqq4 = s(&idqq4, &mdqq4, nil, kL, &edqq4)
+var sLiLL = f("member", &iyv0T, &myv0T, nil, kT, &eLiLL)
+var svQxr = s(&ivQxr, nil, nil, ks, &evQxr)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var saNLe = s(&iaNLe, nil, nil, ki, &eaNLe)
+var sddl3 = s(&iddl3, &mddl3, nil, kL, &eddl3)
+var shcVr = f("member", &ipLga, nil, nil, ks, &ehcVr)
+var sun80 = s(&iun80, &mun80, nil, ke, &eun80)
+var sntZ5 = f("CONCURRENT_QUERY_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &entZ5)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var srBxz = s(&irBxz, &mrBxz, &t78, kT, &erBxz)
+var suCcj = f("Message", &iuPT3, nil, nil, ks, &euCcj)
+var sgjK5 = f("Reason", &iun80, &mun80, nil, ke, &egjK5)
+var sEqSx = s(&iEqSx, nil, nil, ks, &eEqSx)
+var s6ojA = s(&i6ojA, &m6ojA, nil, kT, &e6ojA)
+var sWmE8 = f("NamedQueryId", &iwqIt, nil, nil, ks, &eWmE8)
+var sMN4u = f("ErrorCode", &iw8IN, nil, nil, ks, &eMN4u)
+var sPYhL = f("ErrorMessage", &iuPT3, nil, nil, ks, &ePYhL)
+var sJaib = s(&iJaib, &mJaib, nil, kL, &eJaib)
+var sARsI = f("member", &i6ojA, &m6ojA, nil, kT, &eARsI)
+var sj9Wb = s(&ij9Wb, &mj9Wb, nil, kT, &ej9Wb)
+var sn17X = f("StatementName", &iB59A, nil, nil, ks, &en17X)
+var sPzSL = f("ErrorCode", &iw8IN, nil, nil, ks, &ePzSL)
+var sKxI1 = f("ErrorMessage", &iuPT3, nil, nil, ks, &eKxI1)
+var sXjhm = s(&iXjhm, &mXjhm, nil, kL, &eXjhm)
+var s9giy = f("member", &ij9Wb, &mj9Wb, nil, kT, &e9giy)
+var sUbbR = s(&iUbbR, &mUbbR, nil, kT, &eUbbR)
+var sW1cg = f("QueryExecutionId", &ipLga, nil, nil, ks, &eW1cg)
+var sguYD = f("ErrorCode", &iw8IN, nil, nil, ks, &eguYD)
+var swLFB = f("ErrorMessage", &iuPT3, nil, nil, ks, &ewLFB)
+var sSMRk = s(&iSMRk, &mSMRk, nil, kL, &eSMRk)
+var sRqaJ = f("member", &iUbbR, &mUbbR, nil, kT, &eRqaJ)
+var sVAt9 = s(&iVAt9, &mVAt9, nil, kT, &eVAt9)
+var sZ4j4 = f("Name", &ifEoo, nil, nil, ks, &eZ4j4)
+var sbRR5 = f("State", &i2xEc, &m2xEc, nil, ke, &ebRR5)
+var sRKZH = f("Configuration", &ioxNb, &moxNb, nil, kT, &eRKZH)
+var sngnj = f("Description", &i3KWC, nil, nil, ks, &engnj)
+var spsbt = f("CreationTime", &iLagr, nil, nil, kt, &epsbt)
+var s0QCI = f("IdentityCenterApplicationArn", &iKj5w, nil, nil, ks, &e0QCI)
+var soxNb = s(&ioxNb, &moxNb, nil, kT, &eoxNb)
+var sArKx = f("ResultConfiguration", &i2EvA, &m2EvA, nil, kT, &eArKx)
+var sOt5W = f("ManagedQueryResultsConfiguration", &i9VVG, &m9VVG, nil, kT, &eOt5W)
+var stlAu = f("EnforceWorkGroupConfiguration", &iz1xU, nil, nil, kz, &etlAu)
+var s2uSL = f("PublishCloudWatchMetricsEnabled", &iz1xU, nil, nil, kz, &e2uSL)
+var s4iYG = f("BytesScannedCutoffPerQuery", &iyg6T, nil, nil, kl, &e4iYG)
+var sq9Ui = f("RequesterPaysEnabled", &iz1xU, nil, nil, kz, &eq9Ui)
+var sXE3d = f("EngineVersion", &ii3Qv, &mi3Qv, nil, kT, &eXE3d)
+var sJtOu = f("AdditionalConfiguration", &iOt6l, nil, nil, ks, &eJtOu)
+var s47uR = f("ExecutionRole", &iRsV6, nil, nil, ks, &e47uR)
+var saQLK = f("MonitoringConfiguration", &it5pA, &mt5pA, nil, kT, &eaQLK)
+var ssI5B = f("EngineConfiguration", &iKDWS, &mKDWS, nil, kT, &esI5B)
+var s6qej = f("CustomerContentEncryptionConfiguration", &iwhO0, &mwhO0, nil, kT, &e6qej)
+var slcH2 = f("EnableMinimumEncryptionConfiguration", &iz1xU, nil, nil, kz, &elcH2)
+var sdjEv = f("IdentityCenterConfiguration", &iHks5, &mHks5, nil, kT, &edjEv)
+var sUcde = f("QueryResultsS3AccessGrantsConfiguration", &il7cI, &ml7cI, nil, kT, &eUcde)
+var sHYIZ = f("SystemTableStatuses", &iE20Q, &mE20Q, nil, kL, &eHYIZ)
+var sk5dU = s(&ik5dU, &mk5dU, nil, kT, &ek5dU)
+var sGFUa = f("EnforceWorkGroupConfiguration", &iz1xU, nil, nil, kz, &eGFUa)
+var s6Pcp = f("ResultConfigurationUpdates", &iqgeH, &mqgeH, nil, kT, &e6Pcp)
+var svkEy = f("ManagedQueryResultsConfigurationUpdates", &inqN0, &mnqN0, nil, kT, &evkEy)
+var saWPM = f("PublishCloudWatchMetricsEnabled", &iz1xU, nil, nil, kz, &eaWPM)
+var smAbQ = f("BytesScannedCutoffPerQuery", &iyg6T, nil, nil, kl, &emAbQ)
+var sXNc0 = f("RemoveBytesScannedCutoffPerQuery", &iz1xU, nil, nil, kz, &eXNc0)
+var shb7c = f("RequesterPaysEnabled", &iz1xU, nil, nil, kz, &ehb7c)
+var sSeXb = f("EngineVersion", &ii3Qv, &mi3Qv, nil, kT, &eSeXb)
+var sgefx = f("RemoveCustomerContentEncryptionConfiguration", &iz1xU, nil, nil, kz, &egefx)
+var stMrT = f("AdditionalConfiguration", &iOt6l, nil, nil, ks, &etMrT)
+var sHelv = f("ExecutionRole", &iRsV6, nil, nil, ks, &eHelv)
+var sBjve = f("CustomerContentEncryptionConfiguration", &iwhO0, &mwhO0, nil, kT, &eBjve)
+var sU4Jp = f("EnableMinimumEncryptionConfiguration", &iz1xU, nil, nil, kz, &eU4Jp)
+var sNIVz = f("QueryResultsS3AccessGrantsConfiguration", &il7cI, &ml7cI, nil, kT, &eNIVz)
+var saySR = f("MonitoringConfiguration", &it5pA, &mt5pA, nil, kT, &eaySR)
+var sEG8J = f("EngineConfiguration", &iKDWS, &mKDWS, nil, kT, &eEG8J)
+var s3KWC = s(&i3KWC, nil, nil, ks, &e3KWC)
+var sfEoo = s(&ifEoo, nil, nil, ks, &efEoo)
+var swfvC = s(&iwfvC, &mwfvC, nil, kL, &ewfvC)
+var sAUJp = f("member", &ifEoo, nil, nil, ks, &eAUJp)
+var sGWFZ = s(&iGWFZ, &mGWFZ, nil, kL, &eGWFZ)
+var sFuqp = f("member", &iqAdG, &mqAdG, nil, kT, &eFuqp)
+var s2xEc = s(&i2xEc, &m2xEc, nil, ke, &e2xEc)
+var slqn3 = f("ENABLED", &pUnit, nil, nil, kT, &elqn3)
+var sdavz = f("DISABLED", &pUnit, nil, nil, kT, &edavz)
+var sqAdG = s(&iqAdG, &mqAdG, nil, kT, &eqAdG)
+var sDxID = f("Name", &ifEoo, nil, nil, ks, &eDxID)
+var sNhQT = f("State", &i2xEc, &m2xEc, nil, ke, &eNhQT)
+var s5EPI = f("Description", &i3KWC, nil, nil, ks, &e5EPI)
+var s3i0v = f("CreationTime", &iLagr, nil, nil, kt, &e3i0v)
+var scmpD = f("EngineVersion", &ii3Qv, &mi3Qv, nil, kT, &ecmpD)
+var sDczC = f("IdentityCenterApplicationArn", &iKj5w, nil, nil, ks, &eDczC)
+var s9lFc = s(&i9lFc, &m9lFc, nil, kT, &e9lFc)
+var seowy = f("NamedQueryIds", &iwoDV, &mwoDV, nil, kL, &eeowy)
+var sKR5S = s(&iKR5S, &mKR5S, nil, kT, &eKR5S)
+var sGhd6 = f("NamedQueries", &iG9uY, &mG9uY, nil, kL, &eGhd6)
+var scFpP = f("UnprocessedNamedQueryIds", &iJaib, &mJaib, nil, kL, &ecFpP)
+var sIMqV = s(&iIMqV, &mIMqV, nil, kT, &eIMqV)
+var s43Un = f("PreparedStatementNames", &ix0rW, &mx0rW, nil, kL, &e43Un)
+var sF90b = f("WorkGroup", &ifEoo, nil, &t81, ks, &eF90b)
+var svgTR = s(&ivgTR, &mvgTR, nil, kT, &evgTR)
+var sssjU = f("PreparedStatements", &iLaFs, &mLaFs, nil, kL, &essjU)
+var sSUI7 = f("UnprocessedPreparedStatementNames", &iXjhm, &mXjhm, nil, kL, &eSUI7)
+var s336s = s(&i336s, &m336s, nil, kT, &e336s)
+var sWfGy = f("QueryExecutionIds", &i4yvf, &m4yvf, nil, kL, &eWfGy)
+var scG5m = s(&icG5m, &mcG5m, nil, kT, &ecG5m)
+var sMrUS = f("QueryExecutions", &iD12L, &mD12L, nil, kL, &eMrUS)
+var sMGMi = f("UnprocessedQueryExecutionIds", &iSMRk, &mSMRk, nil, kL, &eMGMi)
+var sYr3L = s(&iYr3L, &mYr3L, nil, kT, &eYr3L)
+var sTHar = f("Name", &ikXhX, nil, &t81, ks, &eTHar)
+var seijW = s(&ieijW, nil, nil, kT, &eeijW)
+var sF0Ee = s(&iF0Ee, &mF0Ee, nil, kT, &eF0Ee)
+var s5koK = f("TargetDpus", &iaNLe, nil, nil, ki, &e5koK)
+var smJzH = f("Name", &ikXhX, nil, nil, ks, &emJzH)
+var sqYpL = f("Tags", &ivT8A, &mvT8A, nil, kL, &eqYpL)
+var suuRZ = s(&iuuRZ, nil, nil, kT, &euuRZ)
+var sxO2p = s(&ixO2p, &mxO2p, nil, kT, &exO2p)
+var srSAh = f("Name", &ioLTx, nil, nil, ks, &erSAh)
+var sgxKI = f("Type", &iylLL, &mylLL, nil, ke, &egxKI)
+var svrqm = f("Description", &i3uUt, nil, nil, ks, &evrqm)
+var sSYOA = f("Parameters", &iWFVl, &mWFVl, nil, kM, &eSYOA)
+var slV8Y = f("Tags", &ivT8A, &mvT8A, nil, kL, &elV8Y)
+var sg2nx = s(&ig2nx, &mg2nx, nil, kT, &eg2nx)
+var sSaZY = f("DataCatalog", &iGIBQ, &mGIBQ, nil, kT, &eSaZY)
+var sEV1V = s(&iEV1V, &mEV1V, nil, kT, &eEV1V)
+var sJHom = f("Name", &iOt6l, nil, nil, ks, &eJHom)
+var sNWdd = f("Description", &i3uUt, nil, nil, ks, &eNWdd)
+var sgDgU = f("Database", &i5hl9, nil, nil, ks, &egDgU)
+var sHKqx = f("QueryString", &i83MO, nil, nil, ks, &eHKqx)
+var sodUU = f("ClientRequestToken", &ieXvk, nil, nil, ks, &eodUU)
+var sKbNa = f("WorkGroup", &ifEoo, nil, nil, ks, &eKbNa)
+var s6Mia = s(&i6Mia, &m6Mia, nil, kT, &e6Mia)
+var sbvlW = f("NamedQueryId", &iwqIt, nil, nil, ks, &ebvlW)
+var s8J0Z = s(&i8J0Z, &m8J0Z, nil, kT, &e8J0Z)
+var s1iq8 = f("WorkGroup", &ifEoo, nil, &t81, ks, &e1iq8)
+var snWkh = f("Name", &i0SaM, nil, nil, ks, &enWkh)
+var sLVc6 = f("ClientRequestToken", &idzfO, nil, nil, ks, &eLVc6)
+var srJaI = s(&irJaI, &mrJaI, nil, kT, &erJaI)
+var sI9jq = f("NotebookId", &iyY8o, nil, nil, ks, &eI9jq)
+var s6lvf = s(&i6lvf, &m6lvf, nil, kT, &e6lvf)
+var sNG2P = f("StatementName", &iB59A, nil, nil, ks, &eNG2P)
+var sic1n = f("WorkGroup", &ifEoo, nil, &t81, ks, &eic1n)
+var sgI5t = f("QueryStatement", &i83MO, nil, nil, ks, &egI5t)
+var sRsVZ = f("Description", &i3uUt, nil, nil, ks, &eRsVZ)
+var sYKAj = s(&iYKAj, nil, nil, kT, &eYKAj)
+var sOPOf = s(&iOPOf, &mOPOf, nil, kT, &eOPOf)
+var s2pwA = f("SessionId", &im8VT, nil, &t81, ks, &e2pwA)
+var sIMsA = s(&iIMsA, &mIMsA, nil, kT, &eIMsA)
+var s6myi = f("NotebookUrl", &iLdlk, nil, nil, ks, &e6myi)
+var suHky = f("AuthToken", &i4N5I, nil, nil, ks, &euHky)
+var sARpE = f("AuthTokenExpirationTime", &ihAv0, nil, nil, kl, &eARpE)
+var se1In = s(&ie1In, &me1In, nil, kT, &ee1In)
+var sAV4O = f("ClientRequestToken", &ieXvk, nil, nil, ks, &eAV4O)
+var s0ijD = f("TableName", &i2MoF, &m2MoF, nil, ke, &e0ijD)
+var safBY = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eafBY)
+var sqFDc = f("Tags", &ivT8A, &mvT8A, nil, kL, &eqFDc)
+var sIRRY = s(&iIRRY, &mIRRY, nil, kT, &eIRRY)
+var s1wRf = f("TableName", &i2MoF, &m2MoF, nil, ke, &e1wRf)
+var sCQWm = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eCQWm)
+var sItBA = f("CreatedAt", &inIVj, nil, nil, kt, &eItBA)
+var sDyJd = f("LastModifiedAt", &inIVj, nil, nil, kt, &eDyJd)
+var sRBSq = s(&iRBSq, &mRBSq, nil, kT, &eRBSq)
+var sHcoZ = f("Name", &ifEoo, nil, nil, ks, &eHcoZ)
+var s5zZV = f("Configuration", &ioxNb, &moxNb, nil, kT, &e5zZV)
+var stcmz = f("Description", &i3KWC, nil, nil, ks, &etcmz)
+var srqVq = f("Tags", &ivT8A, &mvT8A, nil, kL, &erqVq)
+var sY6Es = s(&iY6Es, nil, nil, kT, &eY6Es)
+var snLsl = s(&inLsl, &mnLsl, nil, kT, &enLsl)
+var sICBC = f("Name", &ikXhX, nil, &t81, ks, &eICBC)
+var spBrt = s(&ipBrt, nil, nil, kT, &epBrt)
+var sCbUv = s(&iCbUv, &mCbUv, nil, kT, &eCbUv)
+var sUmL1 = f("Name", &ioLTx, nil, &t81, ks, &eUmL1)
+var sriSu = f("DeleteCatalogOnly", &iQ92R, nil, &t82, kz, &eriSu)
+var s135P = s(&i135P, &m135P, nil, kT, &e135P)
+var sGO3z = f("DataCatalog", &iGIBQ, &mGIBQ, nil, kT, &eGO3z)
+var sXz8v = s(&iXz8v, &mXz8v, nil, kT, &eXz8v)
+var s4PhR = f("NamedQueryId", &iwqIt, nil, &t81, ks, &e4PhR)
+var sXLwR = s(&iXLwR, nil, nil, kT, &eXLwR)
+var sKNut = s(&iKNut, &mKNut, nil, kT, &eKNut)
+var stYf4 = f("NotebookId", &iyY8o, nil, &t81, ks, &etYf4)
+var sdq6Y = s(&idq6Y, nil, nil, kT, &edq6Y)
+var szq9U = s(&izq9U, &mzq9U, nil, kT, &ezq9U)
+var sXytM = f("StatementName", &iB59A, nil, &t81, ks, &eXytM)
+var sCqgI = f("WorkGroup", &ifEoo, nil, &t81, ks, &eCqgI)
+var sePfP = s(&iePfP, nil, nil, kT, &eePfP)
+var sCdbR = s(&iCdbR, &mCdbR, nil, kT, &eCdbR)
+var sJp0d = f("TableName", &i2MoF, &m2MoF, &t81, ke, &eJp0d)
+var sret6 = s(&iret6, nil, nil, kT, &eret6)
+var ss85v = s(&is85v, &ms85v, nil, kT, &es85v)
+var sIqSh = f("WorkGroup", &ifEoo, nil, &t81, ks, &eIqSh)
+var sNQBD = f("RecursiveDeleteOption", &iz1xU, nil, &t83, kz, &eNQBD)
+var sonlJ = s(&ionlJ, nil, nil, kT, &eonlJ)
+var sItRd = s(&iItRd, &mItRd, nil, kT, &eItRd)
+var skIjn = f("NotebookId", &iyY8o, nil, &t81, ks, &ekIjn)
+var szxIK = s(&izxIK, &mzxIK, nil, kT, &ezxIK)
+var sdCv4 = f("NotebookMetadata", &i6h6V, &m6h6V, nil, kT, &edCv4)
+var sv4Ua = f("Payload", &iG5ZU, nil, nil, ks, &ev4Ua)
+var sQ9Zh = s(&iQ9Zh, &mQ9Zh, nil, kT, &eQ9Zh)
+var sseZy = f("CalculationExecutionId", &isZqc, nil, &t81, ks, &eseZy)
+var siDxO = s(&iiDxO, &miDxO, nil, kT, &eiDxO)
+var s0TZR = f("CodeBlock", &iArgt, nil, nil, ks, &e0TZR)
+var syAKX = s(&iyAKX, &myAKX, nil, kT, &eyAKX)
+var s4RI9 = f("CalculationExecutionId", &isZqc, nil, &t81, ks, &e4RI9)
+var sM41A = s(&iM41A, &mM41A, nil, kT, &eM41A)
+var svoLw = f("CalculationExecutionId", &isZqc, nil, nil, ks, &evoLw)
+var sujzq = f("SessionId", &im8VT, nil, nil, ks, &eujzq)
+var s1Nkp = f("Description", &i3uUt, nil, nil, ks, &e1Nkp)
+var s9pZd = f("WorkingDirectory", &io8vO, nil, nil, ks, &e9pZd)
+var s19Jn = f("Status", &iShM2, &mShM2, nil, kT, &e19Jn)
+var sQCT4 = f("Statistics", &i5OKq, &m5OKq, nil, kT, &eQCT4)
+var s619D = f("Result", &izhaw, &mzhaw, nil, kT, &e619D)
+var sH4Ez = s(&iH4Ez, &mH4Ez, nil, kT, &eH4Ez)
+var sUiTO = f("CalculationExecutionId", &isZqc, nil, &t81, ks, &eUiTO)
+var sBbeS = s(&iBbeS, &mBbeS, nil, kT, &eBbeS)
+var svJ8y = f("Status", &iShM2, &mShM2, nil, kT, &evJ8y)
+var sBhIA = f("Statistics", &i5OKq, &m5OKq, nil, kT, &eBhIA)
+var sbB8n = s(&ibB8n, &mbB8n, nil, kT, &ebB8n)
+var sWO6t = f("CapacityReservationName", &ikXhX, nil, &t81, ks, &eWO6t)
+var sefUF = s(&iefUF, &mefUF, nil, kT, &eefUF)
+var s6v8o = f("CapacityAssignmentConfiguration", &ijyiD, &mjyiD, nil, kT, &e6v8o)
+var sY0Cu = s(&iY0Cu, &mY0Cu, nil, kT, &eY0Cu)
+var sXyw2 = f("Name", &ikXhX, nil, &t81, ks, &eXyw2)
+var sQkKt = s(&iQkKt, &mQkKt, nil, kT, &eQkKt)
+var sa5th = f("CapacityReservation", &iuo6N, &muo6N, nil, kT, &ea5th)
+var swqu8 = s(&iwqu8, &mwqu8, nil, kT, &ewqu8)
+var sT8Kr = f("CatalogName", &ioLTx, nil, &t81, ks, &eT8Kr)
+var sfEHZ = f("DatabaseName", &iOt6l, nil, &t81, ks, &efEHZ)
+var sRBBR = f("WorkGroup", &ifEoo, nil, &t84, ks, &eRBBR)
+var sSqtf = s(&iSqtf, &mSqtf, nil, kT, &eSqtf)
+var szBKT = f("Database", &ibOuN, &mbOuN, nil, kT, &ezBKT)
+var sRnHA = s(&iRnHA, &mRnHA, nil, kT, &eRnHA)
+var sY677 = f("Name", &ioLTx, nil, &t81, ks, &eY677)
+var s5625 = f("WorkGroup", &ifEoo, nil, &t84, ks, &e5625)
+var sOcMA = s(&iOcMA, &mOcMA, nil, kT, &eOcMA)
+var sXHlV = f("DataCatalog", &iGIBQ, &mGIBQ, nil, kT, &eXHlV)
+var soXI0 = s(&ioXI0, &moXI0, nil, kT, &eoXI0)
+var sSNMD = f("NamedQueryId", &iwqIt, nil, &t81, ks, &eSNMD)
+var s3FHa = s(&i3FHa, &m3FHa, nil, kT, &e3FHa)
+var stXPK = f("NamedQuery", &ibS55, &mbS55, nil, kT, &etXPK)
+var snBFs = s(&inBFs, &mnBFs, nil, kT, &enBFs)
+var sM1f5 = f("NotebookId", &iyY8o, nil, &t81, ks, &eM1f5)
+var semzd = s(&iemzd, &memzd, nil, kT, &eemzd)
+var ssv40 = f("NotebookMetadata", &i6h6V, &m6h6V, nil, kT, &esv40)
+var sKH6B = s(&iKH6B, &mKH6B, nil, kT, &eKH6B)
+var sO0qd = f("StatementName", &iB59A, nil, &t81, ks, &eO0qd)
+var sGpjx = f("WorkGroup", &ifEoo, nil, &t81, ks, &eGpjx)
+var sK2xx = s(&iK2xx, &mK2xx, nil, kT, &eK2xx)
+var sA6mK = f("PreparedStatement", &ivP5M, &mvP5M, nil, kT, &eA6mK)
+var sRyln = s(&iRyln, &mRyln, nil, kT, &eRyln)
+var sum9f = f("QueryExecutionId", &ipLga, nil, &t81, ks, &eum9f)
+var s3GiC = s(&i3GiC, &m3GiC, nil, kT, &e3GiC)
+var smxPu = f("QueryExecution", &iZ581, &mZ581, nil, kT, &emxPu)
+var sV0pi = s(&iV0pi, &mV0pi, nil, kT, &eV0pi)
+var s1IsZ = f("QueryExecutionId", &ipLga, nil, &t81, ks, &e1IsZ)
+var sAP7B = f("NextToken", &iu3R1, nil, &t85, ks, &eAP7B)
+var s5Wxs = f("MaxResults", &ipfm6, nil, &t86, ki, &e5Wxs)
+var sBNeH = f("QueryResultType", &iPpXN, &mPpXN, &t87, ke, &eBNeH)
+var s8998 = s(&i8998, &m8998, nil, kT, &e8998)
+var s4NJe = f("UpdateCount", &ihAv0, nil, nil, kl, &e4NJe)
+var sUabo = f("ResultSet", &id1X2, &md1X2, nil, kT, &eUabo)
+var sG6T2 = f("NextToken", &iu3R1, nil, nil, ks, &eG6T2)
+var shozE = s(&ihozE, &mhozE, nil, kT, &ehozE)
+var srKSv = f("QueryExecutionId", &ipLga, nil, &t81, ks, &erKSv)
+var sex2I = f("Range", &iWm87, nil, &t88, ks, &eex2I)
+var szgnz = s(&izgnz, &mzgnz, nil, kT, &ezgnz)
+var sMhqv = f("Body", &itfOs, nil, &t89, kb, &eMhqv)
+var sJbRB = f("ContentType", &ifPEm, nil, &t90, ks, &eJbRB)
+var sCD82 = f("ContentRange", &iteyJ, nil, &t91, ks, &eCD82)
+var sPLJM = f("AcceptRanges", &iBWNF, nil, &t92, ks, &ePLJM)
+var sdVzJ = s(&idVzJ, &mdVzJ, nil, kT, &edVzJ)
+var sAlYV = f("QueryExecutionId", &ipLga, nil, &t81, ks, &eAlYV)
+var s5HjN = s(&i5HjN, &m5HjN, nil, kT, &e5HjN)
+var sNU8a = f("QueryRuntimeStatistics", &iVm9D, &mVm9D, nil, kT, &eNU8a)
+var s28xu = s(&i28xu, &m28xu, nil, kT, &e28xu)
+var szNfM = f("ResourceARN", &i5dau, nil, &t81, ks, &ezNfM)
+var steXV = s(&iteXV, &mteXV, nil, kT, &eteXV)
+var s3NGl = f("Url", &iLdlk, nil, nil, ks, &e3NGl)
+var stsmH = s(&itsmH, &mtsmH, nil, kT, &etsmH)
+var stEAf = f("SessionId", &im8VT, nil, &t81, ks, &etEAf)
+var sBYnc = s(&iBYnc, &mBYnc, nil, kT, &eBYnc)
+var sIpXk = f("EndpointUrl", &iLdlk, nil, nil, ks, &eIpXk)
+var sTHcI = f("AuthToken", &iLdlk, nil, nil, ks, &eTHcI)
+var sYUcU = f("AuthTokenExpirationTime", &inIVj, nil, nil, kt, &eYUcU)
+var sNEXQ = s(&iNEXQ, &mNEXQ, nil, kT, &eNEXQ)
+var sxEt0 = f("SessionId", &im8VT, nil, &t81, ks, &exEt0)
+var s1wt8 = s(&i1wt8, &m1wt8, nil, kT, &e1wt8)
+var shmAm = f("SessionId", &im8VT, nil, nil, ks, &ehmAm)
+var smiXZ = f("Description", &i3uUt, nil, nil, ks, &emiXZ)
+var sFxPg = f("WorkGroup", &ifEoo, nil, nil, ks, &eFxPg)
+var sZq1L = f("EngineVersion", &iOt6l, nil, nil, ks, &eZq1L)
+var s5R7c = f("EngineConfiguration", &iKDWS, &mKDWS, nil, kT, &e5R7c)
+var sY8ac = f("NotebookVersion", &iOt6l, nil, nil, ks, &eY8ac)
+var soVBM = f("MonitoringConfiguration", &it5pA, &mt5pA, nil, kT, &eoVBM)
+var sD06W = f("SessionConfiguration", &ik4ea, &mk4ea, nil, kT, &eD06W)
+var s4Y2r = f("Status", &i9xxh, &m9xxh, nil, kT, &e4Y2r)
+var sj5Ev = f("Statistics", &ijHVU, &mjHVU, nil, kT, &ej5Ev)
+var sKrkO = s(&iKrkO, &mKrkO, nil, kT, &eKrkO)
+var svzuA = f("SessionId", &im8VT, nil, &t81, ks, &evzuA)
+var soB6K = s(&ioB6K, &moB6K, nil, kT, &eoB6K)
+var sMwdC = f("SessionId", &im8VT, nil, nil, ks, &eMwdC)
+var sPdbc = f("Status", &i9xxh, &m9xxh, nil, kT, &ePdbc)
+var sdiXF = s(&idiXF, &mdiXF, nil, kT, &ediXF)
+var suQ3a = f("TableName", &i2MoF, &m2MoF, &t81, ke, &euQ3a)
+var svITE = s(&ivITE, &mvITE, nil, kT, &evITE)
+var svuAO = f("TableName", &i2MoF, &m2MoF, nil, ke, &evuAO)
+var sNRXq = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eNRXq)
+var sVHeb = f("CreatedAt", &inIVj, nil, nil, kt, &eVHeb)
+var snnCp = f("LastModifiedAt", &inIVj, nil, nil, kt, &ennCp)
+var s1BVt = s(&i1BVt, &m1BVt, nil, kT, &e1BVt)
+var sm7tf = f("CatalogName", &ioLTx, nil, &t81, ks, &em7tf)
+var sbhRv = f("DatabaseName", &iOt6l, nil, &t81, ks, &ebhRv)
+var sl7Ti = f("TableName", &iOt6l, nil, &t81, ks, &el7Ti)
+var sfOas = f("WorkGroup", &ifEoo, nil, &t84, ks, &efOas)
+var sIHtL = s(&iIHtL, &mIHtL, nil, kT, &eIHtL)
+var sgFKX = f("TableMetadata", &iyv0T, &myv0T, nil, kT, &egFKX)
+var s2mZQ = s(&i2mZQ, &m2mZQ, nil, kT, &e2mZQ)
+var si2s4 = f("WorkGroup", &ifEoo, nil, &t81, ks, &ei2s4)
+var sHOon = s(&iHOon, &mHOon, nil, kT, &eHOon)
+var sqOgZ = f("WorkGroup", &iVAt9, &mVAt9, nil, kT, &eqOgZ)
+var s4Nh8 = s(&i4Nh8, &m4Nh8, nil, kT, &e4Nh8)
+var s2Eur = f("WorkGroup", &ifEoo, nil, &t81, ks, &e2Eur)
+var sMsBc = f("Name", &i0SaM, nil, nil, ks, &eMsBc)
+var smjYS = f("Payload", &iG5ZU, nil, nil, ks, &emjYS)
+var sgrjJ = f("Type", &iE3Xt, &mE3Xt, nil, ke, &egrjJ)
+var sNoHZ = f("NotebookS3LocationUri", &io8vO, nil, nil, ks, &eNoHZ)
+var sz4rF = f("ClientRequestToken", &idzfO, nil, nil, ks, &ez4rF)
+var sNV6g = s(&iNV6g, &mNV6g, nil, kT, &eNV6g)
+var s89zG = f("NotebookId", &iyY8o, nil, nil, ks, &e89zG)
+var sBko6 = s(&iBko6, &mBko6, nil, kT, &eBko6)
+var sUk15 = f("MaxResults", &ia4Ml, nil, &t86, ki, &eUk15)
+var syskT = f("NextToken", &iu3R1, nil, &t85, ks, &eyskT)
+var soizn = s(&ioizn, &moizn, nil, kT, &eoizn)
+var satx7 = f("ApplicationDPUSizes", &iBCln, &mBCln, nil, kL, &eatx7)
+var s3fsG = f("NextToken", &iu3R1, nil, nil, ks, &e3fsG)
+var szV0O = s(&izV0O, &mzV0O, nil, kT, &ezV0O)
+var s0iI7 = f("SessionId", &im8VT, nil, &t81, ks, &e0iI7)
+var swZy6 = f("StateFilter", &iALMg, &mALMg, &t93, ke, &ewZy6)
+var sNmhr = f("MaxResults", &iJVLj, nil, &t86, ki, &eNmhr)
+var swMuu = f("NextToken", &iWKa8, nil, &t85, ks, &ewMuu)
+var sezFI = s(&iezFI, &mezFI, nil, kT, &eezFI)
+var sNMgV = f("NextToken", &iWKa8, nil, nil, ks, &eNMgV)
+var sqEzD = f("Calculations", &il1Tp, &ml1Tp, nil, kL, &eqEzD)
+var spk7U = s(&ipk7U, &mpk7U, nil, kT, &epk7U)
+var sAURs = f("NextToken", &iu3R1, nil, &t85, ks, &eAURs)
+var sZQ0f = f("MaxResults", &igtXX, nil, &t86, ki, &eZQ0f)
+var sEPcI = s(&iEPcI, &mEPcI, nil, kT, &eEPcI)
+var s6hHD = f("NextToken", &iu3R1, nil, nil, ks, &e6hHD)
+var srZBx = f("CapacityReservations", &i9mhs, &m9mhs, nil, kL, &erZBx)
+var sPKCE = s(&iPKCE, &mPKCE, nil, kT, &ePKCE)
+var sUp7C = f("CatalogName", &ioLTx, nil, &t81, ks, &eUp7C)
+var sxEir = f("NextToken", &iu3R1, nil, &t85, ks, &exEir)
+var ssULs = f("MaxResults", &iXHeJ, nil, &t86, ki, &esULs)
+var sYqya = f("WorkGroup", &ifEoo, nil, &t84, ks, &eYqya)
+var sUF64 = f("AttributesToGet", &iXFyc, &mXFyc, &t94, kL, &eUF64)
+var stxNr = s(&itxNr, &mtxNr, nil, kT, &etxNr)
+var s9wdO = f("DatabaseList", &iACHw, &mACHw, nil, kL, &e9wdO)
+var sW4uQ = f("NextToken", &iu3R1, nil, nil, ks, &eW4uQ)
+var sqvvG = s(&iqvvG, &mqvvG, nil, kT, &eqvvG)
+var sERr8 = f("NextToken", &iu3R1, nil, &t85, ks, &eERr8)
+var sBAEh = f("MaxResults", &ioLCM, nil, &t86, ki, &eBAEh)
+var sNbZ1 = f("WorkGroup", &ifEoo, nil, &t84, ks, &eNbZ1)
+var sh9Sf = s(&ih9Sf, &mh9Sf, nil, kT, &eh9Sf)
+var spgEx = f("DataCatalogsSummary", &iHA33, &mHA33, nil, kL, &epgEx)
+var ssFrE = f("NextToken", &iu3R1, nil, nil, ks, &esFrE)
+var suOfc = s(&iuOfc, &muOfc, nil, kT, &euOfc)
+var s2fUN = f("NextToken", &iu3R1, nil, &t85, ks, &e2fUN)
+var sulgG = f("MaxResults", &izb0F, nil, &t86, ki, &eulgG)
+var slMJa = s(&ilMJa, &mlMJa, nil, kT, &elMJa)
+var sMYR4 = f("EngineVersions", &iImpQ, &mImpQ, nil, kL, &eMYR4)
+var sDmCx = f("NextToken", &iu3R1, nil, nil, ks, &eDmCx)
+var s3bUm = s(&i3bUm, &m3bUm, nil, kT, &e3bUm)
+var sZU0p = f("SessionId", &im8VT, nil, &t81, ks, &eZU0p)
+var sDMgf = f("ExecutorStateFilter", &isoTT, &msoTT, &t95, ke, &eDMgf)
+var ss0yy = f("MaxResults", &iHs5R, nil, &t86, ki, &es0yy)
+var sX6N3 = f("NextToken", &iWKa8, nil, &t85, ks, &eX6N3)
+var sFM3k = s(&iFM3k, &mFM3k, nil, kT, &eFM3k)
+var sXGox = f("SessionId", &im8VT, nil, nil, ks, &eXGox)
+var sSOqw = f("NextToken", &iWKa8, nil, nil, ks, &eSOqw)
+var sxpJf = f("ExecutorsSummary", &iy3oW, &my3oW, nil, kL, &expJf)
+var sclwZ = s(&iclwZ, &mclwZ, nil, kT, &eclwZ)
+var sR28A = f("NextToken", &iu3R1, nil, &t85, ks, &eR28A)
+var srHLS = f("MaxResults", &iPkHQ, nil, &t86, ki, &erHLS)
+var stfBU = f("WorkGroup", &ifEoo, nil, &t84, ks, &etfBU)
+var sQIOp = s(&iQIOp, &mQIOp, nil, kT, &eQIOp)
+var sMuJt = f("NamedQueryIds", &iwoDV, &mwoDV, nil, kL, &eMuJt)
+var sc2L0 = f("NextToken", &iu3R1, nil, nil, ks, &ec2L0)
+var sl4AY = s(&il4AY, &ml4AY, nil, kT, &el4AY)
+var supNw = f("Filters", &iKJoF, &mKJoF, nil, kT, &eupNw)
+var sGG4S = f("NextToken", &iu3R1, nil, nil, ks, &eGG4S)
+var s6f1w = f("MaxResults", &i5twT, nil, nil, ki, &e6f1w)
+var s9B6V = f("WorkGroup", &ifEoo, nil, &t81, ks, &e9B6V)
+var shg2h = s(&ihg2h, &mhg2h, nil, kT, &ehg2h)
+var sAr3H = f("NextToken", &iu3R1, nil, nil, ks, &eAr3H)
+var sLF2O = f("NotebookMetadataList", &ibA3f, &mbA3f, nil, kL, &eLF2O)
+var s3xOU = s(&i3xOU, &m3xOU, nil, kT, &e3xOU)
+var sGgTS = f("NotebookId", &iyY8o, nil, &t81, ks, &eGgTS)
+var sFe43 = f("MaxResults", &i8027, nil, &t86, ki, &eFe43)
+var souoo = f("NextToken", &iu3R1, nil, &t85, ks, &eouoo)
+var smzyh = s(&imzyh, &mmzyh, nil, kT, &emzyh)
+var sHBWN = f("NotebookSessionsList", &iNQFZ, &mNQFZ, nil, kL, &eHBWN)
+var sRSEr = f("NextToken", &iu3R1, nil, nil, ks, &eRSEr)
+var s7Zq5 = s(&i7Zq5, &m7Zq5, nil, kT, &e7Zq5)
+var synz9 = f("WorkGroup", &ifEoo, nil, &t81, ks, &eynz9)
+var s5oPd = f("NextToken", &iu3R1, nil, &t85, ks, &e5oPd)
+var sTrZX = f("MaxResults", &iVi4p, nil, &t86, ki, &eTrZX)
+var ssJSQ = s(&isJSQ, &msJSQ, nil, kT, &esJSQ)
+var swVjb = f("PreparedStatements", &ihA4Q, &mhA4Q, nil, kL, &ewVjb)
+var s9W8Z = f("NextToken", &iu3R1, nil, nil, ks, &e9W8Z)
+var s5fON = s(&i5fON, &m5fON, nil, kT, &e5fON)
+var sfN5I = f("NextToken", &iu3R1, nil, &t85, ks, &efN5I)
+var sPjzL = f("MaxResults", &i2lU8, nil, &t86, ki, &ePjzL)
+var sNHN7 = f("WorkGroup", &ifEoo, nil, &t84, ks, &eNHN7)
+var sePZA = s(&iePZA, &mePZA, nil, kT, &eePZA)
+var saQAF = f("QueryExecutionIds", &i4yvf, &m4yvf, nil, kL, &eaQAF)
+var sRoZI = f("NextToken", &iu3R1, nil, nil, ks, &eRoZI)
+var sKRoi = s(&iKRoi, &mKRoi, nil, kT, &eKRoi)
+var sG3VE = f("WorkGroup", &ifEoo, nil, &t81, ks, &eG3VE)
+var suLOH = f("StateFilter", &iTjZQ, &mTjZQ, &t93, ke, &euLOH)
+var swhvw = f("MaxResults", &i8027, nil, &t86, ki, &ewhvw)
+var s2Rch = f("NextToken", &iWKa8, nil, &t85, ks, &e2Rch)
+var sB541 = s(&iB541, &mB541, nil, kT, &eB541)
+var sXU8c = f("NextToken", &iWKa8, nil, nil, ks, &eXU8c)
+var sZpbW = f("Sessions", &ipq6q, &mpq6q, nil, kL, &eZpbW)
+var sGqDu = s(&iGqDu, &mGqDu, nil, kT, &eGqDu)
+var sme3F = f("NextToken", &iu3R1, nil, &t85, ks, &eme3F)
+var sXgG5 = f("MaxResults", &iDaYH, nil, &t86, ki, &eXgG5)
+var sdse4 = s(&idse4, &mdse4, nil, kT, &edse4)
+var sxIXF = f("Items", &iE20Q, &mE20Q, nil, kL, &exIXF)
+var ssKNv = f("NextToken", &iu3R1, nil, nil, ks, &esKNv)
+var sUGYd = s(&iUGYd, &mUGYd, nil, kT, &eUGYd)
+var sUbPG = f("CatalogName", &ioLTx, nil, &t81, ks, &eUbPG)
+var sVd9G = f("DatabaseName", &iOt6l, nil, &t81, ks, &eVd9G)
+var swp1C = f("Expression", &iaazg, nil, &t96, ks, &ewp1C)
+var s14HZ = f("NextToken", &iu3R1, nil, &t85, ks, &e14HZ)
+var swpYs = f("MaxResults", &iYQGU, nil, &t86, ki, &ewpYs)
+var s02uT = f("WorkGroup", &ifEoo, nil, &t84, ks, &e02uT)
+var sEmmX = f("AttributesToGet", &i9lA6, &m9lA6, &t94, kL, &eEmmX)
+var sA05l = s(&iA05l, &mA05l, nil, kT, &eA05l)
+var sWyuB = f("TableMetadataList", &idqq4, &mdqq4, nil, kL, &eWyuB)
+var sNXPG = f("NextToken", &iu3R1, nil, nil, ks, &eNXPG)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sILc1 = f("ResourceARN", &i5dau, nil, &t81, ks, &eILc1)
+var sHXFg = f("NextToken", &iu3R1, nil, &t85, ks, &eHXFg)
+var sO5v2 = f("MaxResults", &iQXKI, nil, &t86, ki, &eO5v2)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var si1yv = f("Tags", &ivT8A, &mvT8A, nil, kL, &ei1yv)
+var sbkjO = f("NextToken", &iu3R1, nil, nil, ks, &ebkjO)
+var scIe6 = s(&icIe6, &mcIe6, nil, kT, &ecIe6)
+var scclm = f("NextToken", &iu3R1, nil, &t85, ks, &ecclm)
+var s0HRO = f("MaxResults", &iRad2, nil, &t86, ki, &e0HRO)
+var s9fDe = s(&i9fDe, &m9fDe, nil, kT, &e9fDe)
+var sk8yD = f("WorkGroups", &iGWFZ, &mGWFZ, nil, kL, &ek8yD)
+var sFrI5 = f("NextToken", &iu3R1, nil, nil, ks, &eFrI5)
+var sFxQN = s(&iFxQN, &mFxQN, nil, kT, &eFxQN)
+var sgnJ7 = f("CapacityReservationName", &ikXhX, nil, &t81, ks, &egnJ7)
+var s5A1z = f("CapacityAssignments", &ih8mb, &mh8mb, nil, kL, &e5A1z)
+var s2VNn = s(&i2VNn, nil, nil, kT, &e2VNn)
+var s6UuP = s(&i6UuP, &m6UuP, nil, kT, &e6UuP)
+var svKNr = f("SessionId", &im8VT, nil, &t81, ks, &evKNr)
+var scGq3 = f("Description", &i3uUt, nil, nil, ks, &ecGq3)
+var sFxvS = f("CalculationConfiguration", &ivAzI, &mvAzI, nil, kT, &eFxvS)
+var s31l6 = f("CodeBlock", &iArgt, nil, nil, ks, &e31l6)
+var sy1i5 = f("ClientRequestToken", &ieXvk, nil, nil, ks, &ey1i5)
+var sSHmb = s(&iSHmb, &mSHmb, nil, kT, &eSHmb)
+var sfLJV = f("CalculationExecutionId", &isZqc, nil, nil, ks, &efLJV)
+var sD0Ho = f("State", &iALMg, &mALMg, nil, ke, &eD0Ho)
+var sFDON = s(&iFDON, &mFDON, nil, kT, &eFDON)
+var sLKQJ = f("QueryString", &i83MO, nil, nil, ks, &eLKQJ)
+var s9yqY = f("ClientRequestToken", &ieXvk, nil, nil, ks, &e9yqY)
+var s78vt = f("QueryExecutionContext", &i23fr, &m23fr, nil, kT, &e78vt)
+var sRbWl = f("ResultConfiguration", &i2EvA, &m2EvA, nil, kT, &eRbWl)
+var sn5dc = f("WorkGroup", &ifEoo, nil, nil, ks, &en5dc)
+var sJDPw = f("ExecutionParameters", &i1voD, &m1voD, nil, kL, &eJDPw)
+var sBavm = f("ResultReuseConfiguration", &iSRrv, &mSRrv, nil, kT, &eBavm)
+var sstBa = f("EngineConfiguration", &iKDWS, &mKDWS, nil, kT, &estBa)
+var sACPi = f("EngineVersion", &iOt6l, nil, nil, ks, &eACPi)
+var s4xNb = s(&i4xNb, &m4xNb, nil, kT, &e4xNb)
+var sDSj2 = f("QueryExecutionId", &ipLga, nil, nil, ks, &eDSj2)
+var szx6H = s(&izx6H, &mzx6H, nil, kT, &ezx6H)
+var sCkUW = f("Description", &i3uUt, nil, nil, ks, &eCkUW)
+var s6xxZ = f("WorkGroup", &ifEoo, nil, &t81, ks, &e6xxZ)
+var s5BGE = f("EngineConfiguration", &iKDWS, &mKDWS, nil, kT, &e5BGE)
+var s7vvr = f("ExecutionRole", &iRsV6, nil, nil, ks, &e7vvr)
+var sGyK3 = f("MonitoringConfiguration", &it5pA, &mt5pA, nil, kT, &eGyK3)
+var sXP0y = f("NotebookVersion", &iOt6l, nil, nil, ks, &eXP0y)
+var sc8Qf = f("SessionIdleTimeoutInMinutes", &iPpMC, nil, nil, ki, &ec8Qf)
+var szm0j = f("ClientRequestToken", &ieXvk, nil, nil, ks, &ezm0j)
+var sPCuq = f("Tags", &ivT8A, &mvT8A, nil, kL, &ePCuq)
+var seWcI = f("CopyWorkGroupTags", &iz1xU, nil, nil, kz, &eeWcI)
+var sVHzt = s(&iVHzt, &mVHzt, nil, kT, &eVHzt)
+var sxkLS = f("SessionId", &im8VT, nil, nil, ks, &exkLS)
+var s7bQq = f("State", &iTjZQ, &mTjZQ, nil, ke, &e7bQq)
+var suLNT = s(&iuLNT, &muLNT, nil, kT, &euLNT)
+var sQSH9 = f("CalculationExecutionId", &isZqc, nil, &t81, ks, &eQSH9)
+var syZnB = s(&iyZnB, &myZnB, nil, kT, &eyZnB)
+var sNpKD = f("State", &iALMg, &mALMg, nil, ke, &eNpKD)
+var sqa9L = s(&iqa9L, &mqa9L, nil, kT, &eqa9L)
+var smhYL = f("QueryExecutionId", &ipLga, nil, &t81, ks, &emhYL)
+var sBKSl = s(&iBKSl, nil, nil, kT, &eBKSl)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var sxoZ0 = f("ResourceARN", &i5dau, nil, &t81, ks, &exoZ0)
+var sKSNS = f("Tags", &ivT8A, &mvT8A, nil, kL, &eKSNS)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var sid73 = s(&iid73, &mid73, nil, kT, &eid73)
+var s39gK = f("SessionId", &im8VT, nil, &t81, ks, &e39gK)
+var s223s = s(&i223s, &m223s, nil, kT, &e223s)
+var sr2PX = f("State", &iTjZQ, &mTjZQ, nil, ke, &er2PX)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sdsPV = f("ResourceARN", &i5dau, nil, &t81, ks, &edsPV)
+var s6zNB = f("TagKeys", &iB7IJ, &mB7IJ, &t97, kL, &e6zNB)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var saFd4 = s(&iaFd4, &maFd4, nil, kT, &eaFd4)
+var sVuHq = f("TargetDpus", &iaNLe, nil, nil, ki, &eVuHq)
+var s6YpJ = f("Name", &ikXhX, nil, &t81, ks, &e6YpJ)
+var sbENM = s(&ibENM, nil, nil, kT, &ebENM)
+var sdA1V = s(&idA1V, &mdA1V, nil, kT, &edA1V)
+var shFvm = f("Name", &ioLTx, nil, &t81, ks, &ehFvm)
+var s2DfM = f("Type", &iylLL, &mylLL, nil, ke, &e2DfM)
+var sllgS = f("Description", &i3uUt, nil, nil, ks, &ellgS)
+var sgtDz = f("Parameters", &iWFVl, &mWFVl, nil, kM, &egtDz)
+var sY45l = s(&iY45l, nil, nil, kT, &eY45l)
+var sP0AY = s(&iP0AY, &mP0AY, nil, kT, &eP0AY)
+var sRALO = f("NamedQueryId", &iwqIt, nil, &t81, ks, &eRALO)
+var sVTET = f("Name", &iOt6l, nil, nil, ks, &eVTET)
+var sooE1 = f("Description", &iqne2, nil, nil, ks, &eooE1)
+var sigp1 = f("QueryString", &i83MO, nil, nil, ks, &eigp1)
+var sr0XK = s(&ir0XK, nil, nil, kT, &er0XK)
+var sAkXn = s(&iAkXn, &mAkXn, nil, kT, &eAkXn)
+var scRqA = f("NotebookId", &iyY8o, nil, &t81, ks, &ecRqA)
+var sWlAP = f("Payload", &iG5ZU, nil, nil, ks, &eWlAP)
+var s1Sn2 = f("Type", &iE3Xt, &mE3Xt, nil, ke, &e1Sn2)
+var svsmZ = f("SessionId", &im8VT, nil, nil, ks, &evsmZ)
+var s7qve = f("ClientRequestToken", &idzfO, nil, nil, ks, &e7qve)
+var slft5 = s(&ilft5, &mlft5, nil, kT, &elft5)
+var sXe3t = f("NotebookId", &iyY8o, nil, &t81, ks, &eXe3t)
+var sLZz3 = f("ClientRequestToken", &idzfO, nil, nil, ks, &eLZz3)
+var sesJY = f("Name", &i0SaM, nil, nil, ks, &eesJY)
+var sGuOi = s(&iGuOi, nil, nil, kT, &eGuOi)
+var sjGcd = s(&ijGcd, nil, nil, kT, &ejGcd)
+var sE46T = s(&iE46T, &mE46T, nil, kT, &eE46T)
+var sf339 = f("StatementName", &iB59A, nil, &t81, ks, &ef339)
+var s1bb8 = f("WorkGroup", &ifEoo, nil, &t81, ks, &e1bb8)
+var sFfYo = f("QueryStatement", &i83MO, nil, nil, ks, &eFfYo)
+var sSXCi = f("Description", &i3uUt, nil, nil, ks, &eSXCi)
+var sH9df = s(&iH9df, nil, nil, kT, &eH9df)
+var st3GG = s(&it3GG, &mt3GG, nil, kT, &et3GG)
+var ssJbO = f("TableName", &i2MoF, &m2MoF, &t81, ke, &esJbO)
+var sFlqx = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eFlqx)
+var sfk1x = s(&ifk1x, &mfk1x, nil, kT, &efk1x)
+var sgqyU = f("TableName", &i2MoF, &m2MoF, nil, ke, &egqyU)
+var sEFLl = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eEFLl)
+var sNUw4 = f("CreatedAt", &inIVj, nil, nil, kt, &eNUw4)
+var s8oW7 = f("LastModifiedAt", &inIVj, nil, nil, kt, &e8oW7)
+var s9o7Z = s(&i9o7Z, &m9o7Z, nil, kT, &e9o7Z)
+var slAOK = f("WorkGroup", &ifEoo, nil, &t81, ks, &elAOK)
+var sKYDB = f("Description", &i3KWC, nil, nil, ks, &eKYDB)
+var sMd5f = f("ConfigurationUpdates", &ik5dU, &mk5dU, nil, kT, &eMd5f)
+var si9rW = f("State", &i2xEc, &m2xEc, nil, ke, &ei9rW)
+var sHlOI = s(&iHlOI, nil, nil, kT, &eHlOI)
 
 // Members of recursive shapes would make the variables' initializers refer to
 // each other in a cycle, which Go rejects, so they are completed here.
 func init() {
-	s_QueryStagePlanNodes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQueryStagePlanNode, Members: &mQueryStagePlanNode, Type: smithy.ShapeTypeStructure, Ext: &e_QueryStagePlanNodes_member})
-	s_QueryStages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQueryStage, Members: &mQueryStage, Type: smithy.ShapeTypeStructure, Ext: &e_QueryStages_member})
+	smmLz = f("member", &iKyoT, &mKyoT, nil, kT, &emmLz)
+	sznZd = f("member", &iVICw, &mVICw, nil, kT, &eznZd)
 }
 
-var BatchGetNamedQuery = &sBatchGetNamedQuery
+var BatchGetNamedQuery = &sHpIv
 
-var BatchGetPreparedStatement = &sBatchGetPreparedStatement
+var BatchGetPreparedStatement = &sC06c
 
-var BatchGetQueryExecution = &sBatchGetQueryExecution
+var BatchGetQueryExecution = &sxteo
 
-var CancelCapacityReservation = &sCancelCapacityReservation
+var CancelCapacityReservation = &sYhiS
 
-var CreateCapacityReservation = &sCreateCapacityReservation
+var CreateCapacityReservation = &sx6Uv
 
-var CreateDataCatalog = &sCreateDataCatalog
+var CreateDataCatalog = &sA2OU
 
-var CreateNamedQuery = &sCreateNamedQuery
+var CreateNamedQuery = &sXJax
 
-var CreateNotebook = &sCreateNotebook
+var CreateNotebook = &s4u9z
 
-var CreatePreparedStatement = &sCreatePreparedStatement
+var CreatePreparedStatement = &s3OIh
 
-var CreatePresignedNotebookUrl = &sCreatePresignedNotebookUrl
+var CreatePresignedNotebookUrl = &s8MMO
 
-var CreateSystemTableConfiguration = &sCreateSystemTableConfiguration
+var CreateSystemTableConfiguration = &s4zP6
 
-var CreateWorkGroup = &sCreateWorkGroup
+var CreateWorkGroup = &s5kXQ
 
-var DeleteCapacityReservation = &sDeleteCapacityReservation
+var DeleteCapacityReservation = &sVHfY
 
-var DeleteDataCatalog = &sDeleteDataCatalog
+var DeleteDataCatalog = &s5JzE
 
-var DeleteNamedQuery = &sDeleteNamedQuery
+var DeleteNamedQuery = &siFzm
 
-var DeleteNotebook = &sDeleteNotebook
+var DeleteNotebook = &sldgn
 
-var DeletePreparedStatement = &sDeletePreparedStatement
+var DeletePreparedStatement = &szhld
 
-var DeleteSystemTableConfiguration = &sDeleteSystemTableConfiguration
+var DeleteSystemTableConfiguration = &sU9Fo
 
-var DeleteWorkGroup = &sDeleteWorkGroup
+var DeleteWorkGroup = &suebD
 
-var ExportNotebook = &sExportNotebook
+var ExportNotebook = &sDdNL
 
-var GetCalculationExecution = &sGetCalculationExecution
+var GetCalculationExecution = &srffu
 
-var GetCalculationExecutionCode = &sGetCalculationExecutionCode
+var GetCalculationExecutionCode = &szTrS
 
-var GetCalculationExecutionStatus = &sGetCalculationExecutionStatus
+var GetCalculationExecutionStatus = &smA0L
 
-var GetCapacityAssignmentConfiguration = &sGetCapacityAssignmentConfiguration
+var GetCapacityAssignmentConfiguration = &s6U8j
 
-var GetCapacityReservation = &sGetCapacityReservation
+var GetCapacityReservation = &sbcdR
 
-var GetDatabase = &sGetDatabase
+var GetDatabase = &s5mAI
 
-var GetDataCatalog = &sGetDataCatalog
+var GetDataCatalog = &sarwK
 
-var GetNamedQuery = &sGetNamedQuery
+var GetNamedQuery = &saWkm
 
-var GetNotebookMetadata = &sGetNotebookMetadata
+var GetNotebookMetadata = &sGYQ9
 
-var GetPreparedStatement = &sGetPreparedStatement
+var GetPreparedStatement = &si55U
 
-var GetQueryExecution = &sGetQueryExecution
+var GetQueryExecution = &sbsAR
 
-var GetQueryResults = &sGetQueryResults
+var GetQueryResults = &sECv4
 
-var GetQueryResultStream = &sGetQueryResultStream
+var GetQueryResultStream = &s9W62
 
-var GetQueryRuntimeStatistics = &sGetQueryRuntimeStatistics
+var GetQueryRuntimeStatistics = &sRX6o
 
-var GetResourceDashboard = &sGetResourceDashboard
+var GetResourceDashboard = &sxAHT
 
-var GetSession = &sGetSession
+var GetSession = &sdSlP
 
-var GetSessionEndpoint = &sGetSessionEndpoint
+var GetSessionEndpoint = &slwZ4
 
-var GetSessionStatus = &sGetSessionStatus
+var GetSessionStatus = &s6DEe
 
-var GetSystemTableConfiguration = &sGetSystemTableConfiguration
+var GetSystemTableConfiguration = &sMUA9
 
-var GetTableMetadata = &sGetTableMetadata
+var GetTableMetadata = &snkOt
 
-var GetWorkGroup = &sGetWorkGroup
+var GetWorkGroup = &sff8j
 
-var ImportNotebook = &sImportNotebook
+var ImportNotebook = &s9OP3
 
-var ListApplicationDPUSizes = &sListApplicationDPUSizes
+var ListApplicationDPUSizes = &scUa4
 
-var ListCalculationExecutions = &sListCalculationExecutions
+var ListCalculationExecutions = &sJtD5
 
-var ListCapacityReservations = &sListCapacityReservations
+var ListCapacityReservations = &sePsR
 
-var ListDatabases = &sListDatabases
+var ListDatabases = &s8BAR
 
-var ListDataCatalogs = &sListDataCatalogs
+var ListDataCatalogs = &syWQr
 
-var ListEngineVersions = &sListEngineVersions
+var ListEngineVersions = &srZem
 
-var ListExecutors = &sListExecutors
+var ListExecutors = &szKiW
 
-var ListNamedQueries = &sListNamedQueries
+var ListNamedQueries = &sx8dQ
 
-var ListNotebookMetadata = &sListNotebookMetadata
+var ListNotebookMetadata = &sP2bd
 
-var ListNotebookSessions = &sListNotebookSessions
+var ListNotebookSessions = &sJo3M
 
-var ListPreparedStatements = &sListPreparedStatements
+var ListPreparedStatements = &s7byz
 
-var ListQueryExecutions = &sListQueryExecutions
+var ListQueryExecutions = &s70by
 
-var ListSessions = &sListSessions
+var ListSessions = &sR5oh
 
-var ListSystemTableStatuses = &sListSystemTableStatuses
+var ListSystemTableStatuses = &sgOVi
 
-var ListTableMetadata = &sListTableMetadata
+var ListTableMetadata = &srSZf
 
-var ListTagsForResource = &sListTagsForResource
+var ListTagsForResource = &sM9Sf
 
-var ListWorkGroups = &sListWorkGroups
+var ListWorkGroups = &stk4n
 
-var PutCapacityAssignmentConfiguration = &sPutCapacityAssignmentConfiguration
+var PutCapacityAssignmentConfiguration = &s7v7j
 
-var StartCalculationExecution = &sStartCalculationExecution
+var StartCalculationExecution = &suSrA
 
-var StartQueryExecution = &sStartQueryExecution
+var StartQueryExecution = &sPPoO
 
-var StartSession = &sStartSession
+var StartSession = &sOvqJ
 
-var StopCalculationExecution = &sStopCalculationExecution
+var StopCalculationExecution = &srF07
 
-var StopQueryExecution = &sStopQueryExecution
+var StopQueryExecution = &s6mHw
 
-var TagResource = &sTagResource
+var TagResource = &sTF9d
 
-var TerminateSession = &sTerminateSession
+var TerminateSession = &s5LxE
 
-var UntagResource = &sUntagResource
+var UntagResource = &sdZFM
 
-var UpdateCapacityReservation = &sUpdateCapacityReservation
+var UpdateCapacityReservation = &srmfL
 
-var UpdateDataCatalog = &sUpdateDataCatalog
+var UpdateDataCatalog = &sauRk
 
-var UpdateNamedQuery = &sUpdateNamedQuery
+var UpdateNamedQuery = &svGNf
 
-var UpdateNotebook = &sUpdateNotebook
+var UpdateNotebook = &s4o1Z
 
-var UpdateNotebookMetadata = &sUpdateNotebookMetadata
+var UpdateNotebookMetadata = &s7gFO
 
-var UpdatePreparedStatement = &sUpdatePreparedStatement
+var UpdatePreparedStatement = &snONu
 
-var UpdateSystemTableConfiguration = &sUpdateSystemTableConfiguration
+var UpdateSystemTableConfiguration = &sRpI9
 
-var UpdateWorkGroup = &sUpdateWorkGroup
+var UpdateWorkGroup = &sMjGz
 
-var _AmazonAthena = &s_AmazonAthena
+var _AmazonAthena = &sjj2m
 
-var _AcceptRangesString = &s_AcceptRangesString
+var _AcceptRangesString = &sBWNF
 
-var AclConfiguration = &sAclConfiguration
-var AclConfiguration_S3AclOption = &sAclConfiguration_S3AclOption
+var AclConfiguration = &sQEsL
+var AclConfiguration_S3AclOption = &sjz0m
 
-var _Age = &s_Age
+var _Age = &s0VvX
 
-var _AllocatedDpusInteger = &s_AllocatedDpusInteger
+var _AllocatedDpusInteger = &s7KSo
 
-var _AmazonResourceName = &s_AmazonResourceName
+var _AmazonResourceName = &s5dau
 
-var ApplicationDPUSizes = &sApplicationDPUSizes
-var ApplicationDPUSizes_ApplicationRuntimeId = &sApplicationDPUSizes_ApplicationRuntimeId
-var ApplicationDPUSizes_SupportedDPUSizes = &sApplicationDPUSizes_SupportedDPUSizes
+var ApplicationDPUSizes = &sc6yX
+var ApplicationDPUSizes_ApplicationRuntimeId = &slLrE
+var ApplicationDPUSizes_SupportedDPUSizes = &sbIxj
 
-var _ApplicationDPUSizesList = &s_ApplicationDPUSizesList
-var _ApplicationDPUSizesList_member = &s_ApplicationDPUSizesList_member
+var _ApplicationDPUSizesList = &sBCln
+var _ApplicationDPUSizesList_member = &sGz2y
 
-var AthenaError = &sAthenaError
-var AthenaError_ErrorCategory = &sAthenaError_ErrorCategory
-var AthenaError_ErrorType = &sAthenaError_ErrorType
-var AthenaError_Retryable = &sAthenaError_Retryable
-var AthenaError_ErrorMessage = &sAthenaError_ErrorMessage
+var AthenaError = &sgAXr
+var AthenaError_ErrorCategory = &sWreK
+var AthenaError_ErrorType = &snL7K
+var AthenaError_Retryable = &sKgOO
+var AthenaError_ErrorMessage = &s0RCv
 
-var AuthenticationType = &sAuthenticationType
-var AuthenticationType_DIRECTORY_IDENTITY = &sAuthenticationType_DIRECTORY_IDENTITY
+var AuthenticationType = &sqSaN
+var AuthenticationType_DIRECTORY_IDENTITY = &s9WLH
 
-var _AuthToken = &s_AuthToken
+var _AuthToken = &s4N5I
 
-var _AwsAccountId = &s_AwsAccountId
+var _AwsAccountId = &s4vtH
 
-var _Boolean = &s_Boolean
+var _Boolean = &sQ92R
 
-var _BoxedBoolean = &s_BoxedBoolean
+var _BoxedBoolean = &sz1xU
 
-var _BytesScannedCutoffValue = &s_BytesScannedCutoffValue
+var _BytesScannedCutoffValue = &syg6T
 
-var CalculationConfiguration = &sCalculationConfiguration
-var CalculationConfiguration_CodeBlock = &sCalculationConfiguration_CodeBlock
+var CalculationConfiguration = &svAzI
+var CalculationConfiguration_CodeBlock = &sLQ3n
 
-var _CalculationExecutionId = &s_CalculationExecutionId
+var _CalculationExecutionId = &ssZqc
 
-var CalculationExecutionState = &sCalculationExecutionState
-var CalculationExecutionState_CREATING = &sCalculationExecutionState_CREATING
-var CalculationExecutionState_CREATED = &sCalculationExecutionState_CREATED
-var CalculationExecutionState_QUEUED = &sCalculationExecutionState_QUEUED
-var CalculationExecutionState_RUNNING = &sCalculationExecutionState_RUNNING
-var CalculationExecutionState_CANCELING = &sCalculationExecutionState_CANCELING
-var CalculationExecutionState_CANCELED = &sCalculationExecutionState_CANCELED
-var CalculationExecutionState_COMPLETED = &sCalculationExecutionState_COMPLETED
-var CalculationExecutionState_FAILED = &sCalculationExecutionState_FAILED
+var CalculationExecutionState = &sALMg
+var CalculationExecutionState_CREATING = &sV2S3
+var CalculationExecutionState_CREATED = &s1JsK
+var CalculationExecutionState_QUEUED = &spj0c
+var CalculationExecutionState_RUNNING = &sTPfV
+var CalculationExecutionState_CANCELING = &s6Uck
+var CalculationExecutionState_CANCELED = &sBai8
+var CalculationExecutionState_COMPLETED = &sU4Pb
+var CalculationExecutionState_FAILED = &sWAPJ
 
-var CalculationResult = &sCalculationResult
-var CalculationResult_StdOutS3Uri = &sCalculationResult_StdOutS3Uri
-var CalculationResult_StdErrorS3Uri = &sCalculationResult_StdErrorS3Uri
-var CalculationResult_ResultS3Uri = &sCalculationResult_ResultS3Uri
-var CalculationResult_ResultType = &sCalculationResult_ResultType
+var CalculationResult = &szhaw
+var CalculationResult_StdOutS3Uri = &sq8n7
+var CalculationResult_StdErrorS3Uri = &s6HYZ
+var CalculationResult_ResultS3Uri = &sTBSI
+var CalculationResult_ResultType = &s1KJG
 
-var _CalculationResultType = &s_CalculationResultType
+var _CalculationResultType = &sgj6K
 
-var _CalculationsList = &s_CalculationsList
-var _CalculationsList_member = &s_CalculationsList_member
+var _CalculationsList = &sl1Tp
+var _CalculationsList_member = &skfDg
 
-var CalculationStatistics = &sCalculationStatistics
-var CalculationStatistics_DpuExecutionInMillis = &sCalculationStatistics_DpuExecutionInMillis
-var CalculationStatistics_Progress = &sCalculationStatistics_Progress
+var CalculationStatistics = &s5OKq
+var CalculationStatistics_DpuExecutionInMillis = &sZXg0
+var CalculationStatistics_Progress = &s9X6s
 
-var CalculationStatus = &sCalculationStatus
-var CalculationStatus_SubmissionDateTime = &sCalculationStatus_SubmissionDateTime
-var CalculationStatus_CompletionDateTime = &sCalculationStatus_CompletionDateTime
-var CalculationStatus_State = &sCalculationStatus_State
-var CalculationStatus_StateChangeReason = &sCalculationStatus_StateChangeReason
+var CalculationStatus = &sShM2
+var CalculationStatus_SubmissionDateTime = &sO70I
+var CalculationStatus_CompletionDateTime = &sggY3
+var CalculationStatus_State = &sxZzH
+var CalculationStatus_StateChangeReason = &sBYrR
 
-var CalculationSummary = &sCalculationSummary
-var CalculationSummary_CalculationExecutionId = &sCalculationSummary_CalculationExecutionId
-var CalculationSummary_Description = &sCalculationSummary_Description
-var CalculationSummary_Status = &sCalculationSummary_Status
+var CalculationSummary = &sXsV3
+var CalculationSummary_CalculationExecutionId = &sdx0A
+var CalculationSummary_Description = &sTCz6
+var CalculationSummary_Status = &srS7K
 
-var CapacityAllocation = &sCapacityAllocation
-var CapacityAllocation_Status = &sCapacityAllocation_Status
-var CapacityAllocation_StatusMessage = &sCapacityAllocation_StatusMessage
-var CapacityAllocation_RequestTime = &sCapacityAllocation_RequestTime
-var CapacityAllocation_RequestCompletionTime = &sCapacityAllocation_RequestCompletionTime
+var CapacityAllocation = &sUwL0
+var CapacityAllocation_Status = &ssvSc
+var CapacityAllocation_StatusMessage = &sqBDl
+var CapacityAllocation_RequestTime = &skKRk
+var CapacityAllocation_RequestCompletionTime = &slkqL
 
-var CapacityAllocationStatus = &sCapacityAllocationStatus
-var CapacityAllocationStatus_PENDING = &sCapacityAllocationStatus_PENDING
-var CapacityAllocationStatus_SUCCEEDED = &sCapacityAllocationStatus_SUCCEEDED
-var CapacityAllocationStatus_FAILED = &sCapacityAllocationStatus_FAILED
+var CapacityAllocationStatus = &s2yn3
+var CapacityAllocationStatus_PENDING = &sCVdo
+var CapacityAllocationStatus_SUCCEEDED = &snhvK
+var CapacityAllocationStatus_FAILED = &sE5kv
 
-var CapacityAssignment = &sCapacityAssignment
-var CapacityAssignment_WorkGroupNames = &sCapacityAssignment_WorkGroupNames
+var CapacityAssignment = &sbIcr
+var CapacityAssignment_WorkGroupNames = &sJ5ym
 
-var CapacityAssignmentConfiguration = &sCapacityAssignmentConfiguration
-var CapacityAssignmentConfiguration_CapacityReservationName = &sCapacityAssignmentConfiguration_CapacityReservationName
-var CapacityAssignmentConfiguration_CapacityAssignments = &sCapacityAssignmentConfiguration_CapacityAssignments
+var CapacityAssignmentConfiguration = &sjyiD
+var CapacityAssignmentConfiguration_CapacityReservationName = &spH4L
+var CapacityAssignmentConfiguration_CapacityAssignments = &sp9ev
 
-var _CapacityAssignmentsList = &s_CapacityAssignmentsList
-var _CapacityAssignmentsList_member = &s_CapacityAssignmentsList_member
+var _CapacityAssignmentsList = &sh8mb
+var _CapacityAssignmentsList_member = &sne94
 
-var CapacityReservation = &sCapacityReservation
-var CapacityReservation_Name = &sCapacityReservation_Name
-var CapacityReservation_Status = &sCapacityReservation_Status
-var CapacityReservation_TargetDpus = &sCapacityReservation_TargetDpus
-var CapacityReservation_AllocatedDpus = &sCapacityReservation_AllocatedDpus
-var CapacityReservation_LastAllocation = &sCapacityReservation_LastAllocation
-var CapacityReservation_LastSuccessfulAllocationTime = &sCapacityReservation_LastSuccessfulAllocationTime
-var CapacityReservation_CreationTime = &sCapacityReservation_CreationTime
+var CapacityReservation = &suo6N
+var CapacityReservation_Name = &sB6a5
+var CapacityReservation_Status = &stmhf
+var CapacityReservation_TargetDpus = &s4LuV
+var CapacityReservation_AllocatedDpus = &s4CXK
+var CapacityReservation_LastAllocation = &sJUO9
+var CapacityReservation_LastSuccessfulAllocationTime = &sWZXK
+var CapacityReservation_CreationTime = &soYiT
 
-var _CapacityReservationName = &s_CapacityReservationName
+var _CapacityReservationName = &skXhX
 
-var _CapacityReservationsList = &s_CapacityReservationsList
-var _CapacityReservationsList_member = &s_CapacityReservationsList_member
+var _CapacityReservationsList = &s9mhs
+var _CapacityReservationsList_member = &shMYT
 
-var CapacityReservationStatus = &sCapacityReservationStatus
-var CapacityReservationStatus_PENDING = &sCapacityReservationStatus_PENDING
-var CapacityReservationStatus_ACTIVE = &sCapacityReservationStatus_ACTIVE
-var CapacityReservationStatus_CANCELLING = &sCapacityReservationStatus_CANCELLING
-var CapacityReservationStatus_CANCELLED = &sCapacityReservationStatus_CANCELLED
-var CapacityReservationStatus_FAILED = &sCapacityReservationStatus_FAILED
-var CapacityReservationStatus_UPDATE_PENDING = &sCapacityReservationStatus_UPDATE_PENDING
+var CapacityReservationStatus = &sqF0t
+var CapacityReservationStatus_PENDING = &saHAC
+var CapacityReservationStatus_ACTIVE = &sVJpw
+var CapacityReservationStatus_CANCELLING = &sEMB5
+var CapacityReservationStatus_CANCELLED = &smpQa
+var CapacityReservationStatus_FAILED = &sxb2t
+var CapacityReservationStatus_UPDATE_PENDING = &srqdG
 
-var _CatalogNameString = &s_CatalogNameString
+var _CatalogNameString = &soLTx
 
-var Classification = &sClassification
-var Classification_Name = &sClassification_Name
-var Classification_Properties = &sClassification_Properties
+var Classification = &sdPYs
+var Classification_Name = &sgxoS
+var Classification_Properties = &sUcBf
 
-var _ClassificationList = &s_ClassificationList
-var _ClassificationList_member = &s_ClassificationList_member
+var _ClassificationList = &s5rw3
+var _ClassificationList_member = &sD10T
 
-var _ClientRequestToken = &s_ClientRequestToken
+var _ClientRequestToken = &sdzfO
 
-var CloudWatchLoggingConfiguration = &sCloudWatchLoggingConfiguration
-var CloudWatchLoggingConfiguration_Enabled = &sCloudWatchLoggingConfiguration_Enabled
-var CloudWatchLoggingConfiguration_LogGroup = &sCloudWatchLoggingConfiguration_LogGroup
-var CloudWatchLoggingConfiguration_LogStreamNamePrefix = &sCloudWatchLoggingConfiguration_LogStreamNamePrefix
-var CloudWatchLoggingConfiguration_LogTypes = &sCloudWatchLoggingConfiguration_LogTypes
+var CloudWatchLoggingConfiguration = &s5RWJ
+var CloudWatchLoggingConfiguration_Enabled = &s9Cgz
+var CloudWatchLoggingConfiguration_LogGroup = &spFqv
+var CloudWatchLoggingConfiguration_LogStreamNamePrefix = &srwEG
+var CloudWatchLoggingConfiguration_LogTypes = &sdOwt
 
-var _CodeBlock = &s_CodeBlock
+var _CodeBlock = &sArgt
 
-var Column = &sColumn
-var Column_Name = &sColumn_Name
-var Column_Type = &sColumn_Type
-var Column_Comment = &sColumn_Comment
+var Column = &sj9eC
+var Column_Name = &sBuf6
+var Column_Type = &srbYN
+var Column_Comment = &sA4ah
 
-var ColumnInfo = &sColumnInfo
-var ColumnInfo_CatalogName = &sColumnInfo_CatalogName
-var ColumnInfo_SchemaName = &sColumnInfo_SchemaName
-var ColumnInfo_TableName = &sColumnInfo_TableName
-var ColumnInfo_Name = &sColumnInfo_Name
-var ColumnInfo_Label = &sColumnInfo_Label
-var ColumnInfo_Type = &sColumnInfo_Type
-var ColumnInfo_Precision = &sColumnInfo_Precision
-var ColumnInfo_Scale = &sColumnInfo_Scale
-var ColumnInfo_Nullable = &sColumnInfo_Nullable
-var ColumnInfo_CaseSensitive = &sColumnInfo_CaseSensitive
+var ColumnInfo = &sw33C
+var ColumnInfo_CatalogName = &s6FYV
+var ColumnInfo_SchemaName = &s8UCw
+var ColumnInfo_TableName = &sJNsP
+var ColumnInfo_Name = &sv2v6
+var ColumnInfo_Label = &sQbPp
+var ColumnInfo_Type = &sxaeB
+var ColumnInfo_Precision = &sDs7J
+var ColumnInfo_Scale = &sQnDg
+var ColumnInfo_Nullable = &swI33
+var ColumnInfo_CaseSensitive = &sUzyB
 
-var _ColumnInfoList = &s_ColumnInfoList
-var _ColumnInfoList_member = &s_ColumnInfoList_member
+var _ColumnInfoList = &sIwNC
+var _ColumnInfoList_member = &sI8HX
 
-var _ColumnList = &s_ColumnList
-var _ColumnList_member = &s_ColumnList_member
+var _ColumnList = &sdqvG
+var _ColumnList_member = &s1OC7
 
-var ColumnNullable = &sColumnNullable
-var ColumnNullable_NOT_NULL = &sColumnNullable_NOT_NULL
-var ColumnNullable_NULLABLE = &sColumnNullable_NULLABLE
-var ColumnNullable_UNKNOWN = &sColumnNullable_UNKNOWN
+var ColumnNullable = &szGHZ
+var ColumnNullable_NOT_NULL = &snbks
+var ColumnNullable_NULLABLE = &sxrvi
+var ColumnNullable_UNKNOWN = &ssdvU
 
-var _CommentString = &s_CommentString
+var _CommentString = &sny4e
 
-var CompatibilityConfidence = &sCompatibilityConfidence
-var CompatibilityConfidence_NO_TRANSLATION_NEEDED = &sCompatibilityConfidence_NO_TRANSLATION_NEEDED
-var CompatibilityConfidence_TRANSLATED_TO_TARGET_DIALECT = &sCompatibilityConfidence_TRANSLATED_TO_TARGET_DIALECT
-var CompatibilityConfidence_TRANSLATION_NEEDS_HUMAN_REVIEW = &sCompatibilityConfidence_TRANSLATION_NEEDS_HUMAN_REVIEW
+var CompatibilityConfidence = &saRJ0
+var CompatibilityConfidence_NO_TRANSLATION_NEEDED = &sOsVm
+var CompatibilityConfidence_TRANSLATED_TO_TARGET_DIALECT = &sLUzD
+var CompatibilityConfidence_TRANSLATION_NEEDS_HUMAN_REVIEW = &sfBWE
 
-var CompatibilityContext = &sCompatibilityContext
-var CompatibilityContext_Id = &sCompatibilityContext_Id
-var CompatibilityContext_SourceQueryExecutionId = &sCompatibilityContext_SourceQueryExecutionId
-var CompatibilityContext_SourceWorkGroup = &sCompatibilityContext_SourceWorkGroup
+var CompatibilityContext = &s2fjj
+var CompatibilityContext_Id = &s6MVS
+var CompatibilityContext_SourceQueryExecutionId = &succH
+var CompatibilityContext_SourceWorkGroup = &s6vkf
 
-var _CompatibilityId = &s_CompatibilityId
+var _CompatibilityId = &spCiy
 
-var CompatibilityResult = &sCompatibilityResult
-var CompatibilityResult_Id = &sCompatibilityResult_Id
-var CompatibilityResult_TargetQuery = &sCompatibilityResult_TargetQuery
-var CompatibilityResult_Status = &sCompatibilityResult_Status
-var CompatibilityResult_Confidence = &sCompatibilityResult_Confidence
-var CompatibilityResult_SourceQueryExecutionId = &sCompatibilityResult_SourceQueryExecutionId
-var CompatibilityResult_TargetQueryExecutionId = &sCompatibilityResult_TargetQueryExecutionId
-var CompatibilityResult_TargetQueryExecutionAttempts = &sCompatibilityResult_TargetQueryExecutionAttempts
-var CompatibilityResult_ResultSummary = &sCompatibilityResult_ResultSummary
+var CompatibilityResult = &s4U2I
+var CompatibilityResult_Id = &s2uuC
+var CompatibilityResult_TargetQuery = &s3ywU
+var CompatibilityResult_Status = &s5XB3
+var CompatibilityResult_Confidence = &sxsFd
+var CompatibilityResult_SourceQueryExecutionId = &sKEYc
+var CompatibilityResult_TargetQueryExecutionId = &s9RVQ
+var CompatibilityResult_TargetQueryExecutionAttempts = &s0b3j
+var CompatibilityResult_ResultSummary = &sto31
 
-var CompatibilityStatus = &sCompatibilityStatus
-var CompatibilityStatus_SUCCEEDED = &sCompatibilityStatus_SUCCEEDED
-var CompatibilityStatus_FAILED = &sCompatibilityStatus_FAILED
+var CompatibilityStatus = &szSl8
+var CompatibilityStatus_SUCCEEDED = &sjmb4
+var CompatibilityStatus_FAILED = &sD8Vs
 
-var _CompatibilitySummaryString = &s_CompatibilitySummaryString
+var _CompatibilitySummaryString = &soyib
 
-var ConnectionType = &sConnectionType
-var ConnectionType_DYNAMODB = &sConnectionType_DYNAMODB
-var ConnectionType_MYSQL = &sConnectionType_MYSQL
-var ConnectionType_POSTGRESQL = &sConnectionType_POSTGRESQL
-var ConnectionType_REDSHIFT = &sConnectionType_REDSHIFT
-var ConnectionType_ORACLE = &sConnectionType_ORACLE
-var ConnectionType_SYNAPSE = &sConnectionType_SYNAPSE
-var ConnectionType_SQLSERVER = &sConnectionType_SQLSERVER
-var ConnectionType_DB2 = &sConnectionType_DB2
-var ConnectionType_OPENSEARCH = &sConnectionType_OPENSEARCH
-var ConnectionType_BIGQUERY = &sConnectionType_BIGQUERY
-var ConnectionType_GOOGLECLOUDSTORAGE = &sConnectionType_GOOGLECLOUDSTORAGE
-var ConnectionType_HBASE = &sConnectionType_HBASE
-var ConnectionType_DOCUMENTDB = &sConnectionType_DOCUMENTDB
-var ConnectionType_CMDB = &sConnectionType_CMDB
-var ConnectionType_TPCDS = &sConnectionType_TPCDS
-var ConnectionType_TIMESTREAM = &sConnectionType_TIMESTREAM
-var ConnectionType_SAPHANA = &sConnectionType_SAPHANA
-var ConnectionType_SNOWFLAKE = &sConnectionType_SNOWFLAKE
-var ConnectionType_DATALAKEGEN2 = &sConnectionType_DATALAKEGEN2
-var ConnectionType_DB2AS400 = &sConnectionType_DB2AS400
+var ConnectionType = &saPAp
+var ConnectionType_DYNAMODB = &sYMB6
+var ConnectionType_MYSQL = &sLtJw
+var ConnectionType_POSTGRESQL = &sGG3D
+var ConnectionType_REDSHIFT = &se2Xu
+var ConnectionType_ORACLE = &snmBX
+var ConnectionType_SYNAPSE = &sWnot
+var ConnectionType_SQLSERVER = &sB78l
+var ConnectionType_DB2 = &s4bGb
+var ConnectionType_OPENSEARCH = &smjbm
+var ConnectionType_BIGQUERY = &sn7cP
+var ConnectionType_GOOGLECLOUDSTORAGE = &sL8ZM
+var ConnectionType_HBASE = &shmRF
+var ConnectionType_DOCUMENTDB = &slmeb
+var ConnectionType_CMDB = &sesJq
+var ConnectionType_TPCDS = &sAdSW
+var ConnectionType_TIMESTREAM = &scHdA
+var ConnectionType_SAPHANA = &srYU9
+var ConnectionType_SNOWFLAKE = &sXuEc
+var ConnectionType_DATALAKEGEN2 = &sWfzZ
+var ConnectionType_DB2AS400 = &szBzf
 
-var _ContentRangeString = &s_ContentRangeString
+var _ContentRangeString = &steyJ
 
-var _ContentTypeString = &s_ContentTypeString
+var _ContentTypeString = &sfPEm
 
-var _CoordinatorDpuSize = &s_CoordinatorDpuSize
+var _CoordinatorDpuSize = &sIUrj
 
-var CustomerContentEncryptionConfiguration = &sCustomerContentEncryptionConfiguration
-var CustomerContentEncryptionConfiguration_KmsKey = &sCustomerContentEncryptionConfiguration_KmsKey
+var CustomerContentEncryptionConfiguration = &swhO0
+var CustomerContentEncryptionConfiguration_KmsKey = &s0A4g
 
-var Database = &sDatabase
-var Database_Name = &sDatabase_Name
-var Database_Description = &sDatabase_Description
-var Database_Parameters = &sDatabase_Parameters
+var Database = &sbOuN
+var Database_Name = &sIYsK
+var Database_Description = &sYgey
+var Database_Parameters = &s7K75
 
-var DatabaseAttributes = &sDatabaseAttributes
-var DatabaseAttributes_NAME = &sDatabaseAttributes_NAME
+var DatabaseAttributes = &sKL8q
+var DatabaseAttributes_NAME = &sR1dt
 
-var _DatabaseAttributesList = &s_DatabaseAttributesList
-var _DatabaseAttributesList_member = &s_DatabaseAttributesList_member
+var _DatabaseAttributesList = &sXFyc
+var _DatabaseAttributesList_member = &szChA
 
-var _DatabaseList = &s_DatabaseList
-var _DatabaseList_member = &s_DatabaseList_member
+var _DatabaseList = &sACHw
+var _DatabaseList_member = &s4dRx
 
-var _DatabaseString = &s_DatabaseString
+var _DatabaseString = &s5hl9
 
-var DataCatalog = &sDataCatalog
-var DataCatalog_Name = &sDataCatalog_Name
-var DataCatalog_Description = &sDataCatalog_Description
-var DataCatalog_Type = &sDataCatalog_Type
-var DataCatalog_Parameters = &sDataCatalog_Parameters
-var DataCatalog_Status = &sDataCatalog_Status
-var DataCatalog_ConnectionType = &sDataCatalog_ConnectionType
-var DataCatalog_Error = &sDataCatalog_Error
+var DataCatalog = &sGIBQ
+var DataCatalog_Name = &slD1y
+var DataCatalog_Description = &sAgjY
+var DataCatalog_Type = &sf59H
+var DataCatalog_Parameters = &sDdag
+var DataCatalog_Status = &sfEnr
+var DataCatalog_ConnectionType = &smzBN
+var DataCatalog_Error = &spOaV
 
-var DataCatalogStatus = &sDataCatalogStatus
-var DataCatalogStatus_CREATE_IN_PROGRESS = &sDataCatalogStatus_CREATE_IN_PROGRESS
-var DataCatalogStatus_CREATE_COMPLETE = &sDataCatalogStatus_CREATE_COMPLETE
-var DataCatalogStatus_CREATE_FAILED = &sDataCatalogStatus_CREATE_FAILED
-var DataCatalogStatus_CREATE_FAILED_CLEANUP_IN_PROGRESS = &sDataCatalogStatus_CREATE_FAILED_CLEANUP_IN_PROGRESS
-var DataCatalogStatus_CREATE_FAILED_CLEANUP_COMPLETE = &sDataCatalogStatus_CREATE_FAILED_CLEANUP_COMPLETE
-var DataCatalogStatus_CREATE_FAILED_CLEANUP_FAILED = &sDataCatalogStatus_CREATE_FAILED_CLEANUP_FAILED
-var DataCatalogStatus_DELETE_IN_PROGRESS = &sDataCatalogStatus_DELETE_IN_PROGRESS
-var DataCatalogStatus_DELETE_COMPLETE = &sDataCatalogStatus_DELETE_COMPLETE
-var DataCatalogStatus_DELETE_FAILED = &sDataCatalogStatus_DELETE_FAILED
+var DataCatalogStatus = &sRrRY
+var DataCatalogStatus_CREATE_IN_PROGRESS = &sq7sg
+var DataCatalogStatus_CREATE_COMPLETE = &s9xkn
+var DataCatalogStatus_CREATE_FAILED = &sR6EL
+var DataCatalogStatus_CREATE_FAILED_CLEANUP_IN_PROGRESS = &sB0q1
+var DataCatalogStatus_CREATE_FAILED_CLEANUP_COMPLETE = &sGIGG
+var DataCatalogStatus_CREATE_FAILED_CLEANUP_FAILED = &sYkKp
+var DataCatalogStatus_DELETE_IN_PROGRESS = &sK5x7
+var DataCatalogStatus_DELETE_COMPLETE = &si7Ci
+var DataCatalogStatus_DELETE_FAILED = &s3xHP
 
-var DataCatalogSummary = &sDataCatalogSummary
-var DataCatalogSummary_CatalogName = &sDataCatalogSummary_CatalogName
-var DataCatalogSummary_Type = &sDataCatalogSummary_Type
-var DataCatalogSummary_Status = &sDataCatalogSummary_Status
-var DataCatalogSummary_ConnectionType = &sDataCatalogSummary_ConnectionType
-var DataCatalogSummary_Error = &sDataCatalogSummary_Error
+var DataCatalogSummary = &s9AIW
+var DataCatalogSummary_CatalogName = &sbVWL
+var DataCatalogSummary_Type = &sUt6C
+var DataCatalogSummary_Status = &sATAF
+var DataCatalogSummary_ConnectionType = &s7RQO
+var DataCatalogSummary_Error = &sGQ5n
 
-var _DataCatalogSummaryList = &s_DataCatalogSummaryList
-var _DataCatalogSummaryList_member = &s_DataCatalogSummaryList_member
+var _DataCatalogSummaryList = &sHA33
+var _DataCatalogSummaryList_member = &s1PNF
 
-var DataCatalogType = &sDataCatalogType
-var DataCatalogType_LAMBDA = &sDataCatalogType_LAMBDA
-var DataCatalogType_GLUE = &sDataCatalogType_GLUE
-var DataCatalogType_HIVE = &sDataCatalogType_HIVE
-var DataCatalogType_FEDERATED = &sDataCatalogType_FEDERATED
+var DataCatalogType = &sylLL
+var DataCatalogType_LAMBDA = &scZZ5
+var DataCatalogType_GLUE = &sCokw
+var DataCatalogType_HIVE = &sS8Xh
+var DataCatalogType_FEDERATED = &sfu4S
 
-var _Date = &s_Date
+var _Date = &sLagr
 
-var Datum = &sDatum
-var Datum_VarCharValue = &sDatum_VarCharValue
+var Datum = &sp3Bf
+var Datum_VarCharValue = &sLtqr
 
-var _datumList = &s_datumList
-var _datumList_member = &s_datumList_member
+var _datumList = &shYtK
+var _datumList_member = &soVen
 
-var _datumString = &s_datumString
+var _datumString = &s7lEO
 
-var _DefaultExecutorDpuSize = &s_DefaultExecutorDpuSize
+var _DefaultExecutorDpuSize = &scGMH
 
-var _DescriptionString = &s_DescriptionString
+var _DescriptionString = &s3uUt
 
-var _DpuCount = &s_DpuCount
+var _DpuCount = &sTp4o
 
-var EncryptionConfiguration = &sEncryptionConfiguration
-var EncryptionConfiguration_EncryptionOption = &sEncryptionConfiguration_EncryptionOption
-var EncryptionConfiguration_KmsKey = &sEncryptionConfiguration_KmsKey
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_EncryptionOption = &snZCe
+var EncryptionConfiguration_KmsKey = &seg3N
 
-var EncryptionOption = &sEncryptionOption
-var EncryptionOption_SSE_S3 = &sEncryptionOption_SSE_S3
-var EncryptionOption_SSE_KMS = &sEncryptionOption_SSE_KMS
-var EncryptionOption_CSE_KMS = &sEncryptionOption_CSE_KMS
+var EncryptionOption = &sYdQp
+var EncryptionOption_SSE_S3 = &sJPdX
+var EncryptionOption_SSE_KMS = &scWd5
+var EncryptionOption_CSE_KMS = &silF5
 
-var EngineConfiguration = &sEngineConfiguration
-var EngineConfiguration_CoordinatorDpuSize = &sEngineConfiguration_CoordinatorDpuSize
-var EngineConfiguration_MaxConcurrentDpus = &sEngineConfiguration_MaxConcurrentDpus
-var EngineConfiguration_DefaultExecutorDpuSize = &sEngineConfiguration_DefaultExecutorDpuSize
-var EngineConfiguration_AdditionalConfigs = &sEngineConfiguration_AdditionalConfigs
-var EngineConfiguration_SparkProperties = &sEngineConfiguration_SparkProperties
-var EngineConfiguration_Classifications = &sEngineConfiguration_Classifications
+var EngineConfiguration = &sKDWS
+var EngineConfiguration_CoordinatorDpuSize = &stc7m
+var EngineConfiguration_MaxConcurrentDpus = &s3Izv
+var EngineConfiguration_DefaultExecutorDpuSize = &sj4hz
+var EngineConfiguration_AdditionalConfigs = &sX4Pe
+var EngineConfiguration_SparkProperties = &st0cT
+var EngineConfiguration_Classifications = &sECtL
 
-var EngineVersion = &sEngineVersion
-var EngineVersion_SelectedEngineVersion = &sEngineVersion_SelectedEngineVersion
-var EngineVersion_EffectiveEngineVersion = &sEngineVersion_EffectiveEngineVersion
+var EngineVersion = &si3Qv
+var EngineVersion_SelectedEngineVersion = &sFuVE
+var EngineVersion_EffectiveEngineVersion = &swYNA
 
-var _EngineVersionsList = &s_EngineVersionsList
-var _EngineVersionsList_member = &s_EngineVersionsList_member
+var _EngineVersionsList = &sImpQ
+var _EngineVersionsList_member = &sx5jC
 
-var _ErrorCategory = &s_ErrorCategory
+var _ErrorCategory = &sB7qE
 
-var _ErrorCode = &s_ErrorCode
+var _ErrorCode = &sw8IN
 
-var _ErrorMessage = &s_ErrorMessage
+var _ErrorMessage = &suPT3
 
-var _ErrorType = &s_ErrorType
+var _ErrorType = &sCaIG
 
-var _ExecutionParameter = &s_ExecutionParameter
+var _ExecutionParameter = &sxot9
 
-var _ExecutionParameters = &s_ExecutionParameters
-var _ExecutionParameters_member = &s_ExecutionParameters_member
+var _ExecutionParameters = &s1voD
+var _ExecutionParameters_member = &sghOz
 
-var _ExecutorId = &s_ExecutorId
+var _ExecutorId = &sTzp9
 
-var ExecutorsSummary = &sExecutorsSummary
-var ExecutorsSummary_ExecutorId = &sExecutorsSummary_ExecutorId
-var ExecutorsSummary_ExecutorType = &sExecutorsSummary_ExecutorType
-var ExecutorsSummary_StartDateTime = &sExecutorsSummary_StartDateTime
-var ExecutorsSummary_TerminationDateTime = &sExecutorsSummary_TerminationDateTime
-var ExecutorsSummary_ExecutorState = &sExecutorsSummary_ExecutorState
-var ExecutorsSummary_ExecutorSize = &sExecutorsSummary_ExecutorSize
+var ExecutorsSummary = &sskQJ
+var ExecutorsSummary_ExecutorId = &sLwrU
+var ExecutorsSummary_ExecutorType = &sBqA7
+var ExecutorsSummary_StartDateTime = &s5okp
+var ExecutorsSummary_TerminationDateTime = &s7WBa
+var ExecutorsSummary_ExecutorState = &sn7Eq
+var ExecutorsSummary_ExecutorSize = &seXkL
 
-var _ExecutorsSummaryList = &s_ExecutorsSummaryList
-var _ExecutorsSummaryList_member = &s_ExecutorsSummaryList_member
+var _ExecutorsSummaryList = &sy3oW
+var _ExecutorsSummaryList_member = &s3M9U
 
-var ExecutorState = &sExecutorState
-var ExecutorState_CREATING = &sExecutorState_CREATING
-var ExecutorState_CREATED = &sExecutorState_CREATED
-var ExecutorState_REGISTERED = &sExecutorState_REGISTERED
-var ExecutorState_TERMINATING = &sExecutorState_TERMINATING
-var ExecutorState_TERMINATED = &sExecutorState_TERMINATED
-var ExecutorState_FAILED = &sExecutorState_FAILED
+var ExecutorState = &ssoTT
+var ExecutorState_CREATING = &sDE8w
+var ExecutorState_CREATED = &spTvm
+var ExecutorState_REGISTERED = &si7HA
+var ExecutorState_TERMINATING = &sgHWx
+var ExecutorState_TERMINATED = &s9fRO
+var ExecutorState_FAILED = &snH2p
 
-var ExecutorType = &sExecutorType
-var ExecutorType_COORDINATOR = &sExecutorType_COORDINATOR
-var ExecutorType_GATEWAY = &sExecutorType_GATEWAY
-var ExecutorType_WORKER = &sExecutorType_WORKER
+var ExecutorType = &spQDX
+var ExecutorType_COORDINATOR = &sGUuJ
+var ExecutorType_GATEWAY = &sit1K
+var ExecutorType_WORKER = &s1JDz
 
-var _ExpressionString = &s_ExpressionString
+var _ExpressionString = &saazg
 
-var FilterDefinition = &sFilterDefinition
-var FilterDefinition_Name = &sFilterDefinition_Name
+var FilterDefinition = &sKJoF
+var FilterDefinition_Name = &stIn3
 
-var _IdempotencyToken = &s_IdempotencyToken
+var _IdempotencyToken = &seXvk
 
-var _IdentityCenterApplicationArn = &s_IdentityCenterApplicationArn
+var _IdentityCenterApplicationArn = &sKj5w
 
-var IdentityCenterConfiguration = &sIdentityCenterConfiguration
-var IdentityCenterConfiguration_EnableIdentityCenter = &sIdentityCenterConfiguration_EnableIdentityCenter
-var IdentityCenterConfiguration_IdentityCenterInstanceArn = &sIdentityCenterConfiguration_IdentityCenterInstanceArn
+var IdentityCenterConfiguration = &sHks5
+var IdentityCenterConfiguration_EnableIdentityCenter = &scmjH
+var IdentityCenterConfiguration_IdentityCenterInstanceArn = &sGz83
 
-var _IdentityCenterInstanceArn = &s_IdentityCenterInstanceArn
+var _IdentityCenterInstanceArn = &sv5Zx
 
-var _Integer = &s_Integer
+var _Integer = &saffA
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
 
-var InvalidRequestException = &sInvalidRequestException
-var InvalidRequestException_AthenaErrorCode = &sInvalidRequestException_AthenaErrorCode
-var InvalidRequestException_Message = &sInvalidRequestException_Message
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_AthenaErrorCode = &s6LPZ
+var InvalidRequestException_Message = &siqIo
 
-var _KeyString = &s_KeyString
+var _KeyString = &sB5nR
 
-var _KmsKey = &s_KmsKey
+var _KmsKey = &syG8G
 
-var _KmsKeyArn = &s_KmsKeyArn
+var _KmsKeyArn = &sNyb9
 
-var _LogGroupName = &s_LogGroupName
+var _LogGroupName = &sVpG3
 
-var _LogStreamNamePrefix = &s_LogStreamNamePrefix
+var _LogStreamNamePrefix = &sdiCU
 
-var _LogTypeKey = &s_LogTypeKey
+var _LogTypeKey = &s7rXk
 
-var _LogTypesMap = &s_LogTypesMap
-var _LogTypesMap_key = &s_LogTypesMap_key
-var _LogTypesMap_value = &s_LogTypesMap_value
+var _LogTypesMap = &sCv8J
+var _LogTypesMap_key = &sms4q
+var _LogTypesMap_value = &sjrd2
 
-var _LogTypeValue = &s_LogTypeValue
+var _LogTypeValue = &sjCs7
 
-var _LogTypeValuesList = &s_LogTypeValuesList
-var _LogTypeValuesList_member = &s_LogTypeValuesList_member
+var _LogTypeValuesList = &smkyL
+var _LogTypeValuesList_member = &shxta
 
-var _Long = &s_Long
+var _Long = &shAv0
 
-var ManagedLoggingConfiguration = &sManagedLoggingConfiguration
-var ManagedLoggingConfiguration_Enabled = &sManagedLoggingConfiguration_Enabled
-var ManagedLoggingConfiguration_KmsKey = &sManagedLoggingConfiguration_KmsKey
+var ManagedLoggingConfiguration = &stOrj
+var ManagedLoggingConfiguration_Enabled = &saqxY
+var ManagedLoggingConfiguration_KmsKey = &sXwz3
 
-var ManagedQueryResultsConfiguration = &sManagedQueryResultsConfiguration
-var ManagedQueryResultsConfiguration_Enabled = &sManagedQueryResultsConfiguration_Enabled
-var ManagedQueryResultsConfiguration_EncryptionConfiguration = &sManagedQueryResultsConfiguration_EncryptionConfiguration
+var ManagedQueryResultsConfiguration = &s9VVG
+var ManagedQueryResultsConfiguration_Enabled = &suQxd
+var ManagedQueryResultsConfiguration_EncryptionConfiguration = &syoEQ
 
-var ManagedQueryResultsConfigurationUpdates = &sManagedQueryResultsConfigurationUpdates
-var ManagedQueryResultsConfigurationUpdates_Enabled = &sManagedQueryResultsConfigurationUpdates_Enabled
-var ManagedQueryResultsConfigurationUpdates_EncryptionConfiguration = &sManagedQueryResultsConfigurationUpdates_EncryptionConfiguration
-var ManagedQueryResultsConfigurationUpdates_RemoveEncryptionConfiguration = &sManagedQueryResultsConfigurationUpdates_RemoveEncryptionConfiguration
+var ManagedQueryResultsConfigurationUpdates = &snqN0
+var ManagedQueryResultsConfigurationUpdates_Enabled = &smaua
+var ManagedQueryResultsConfigurationUpdates_EncryptionConfiguration = &slAwj
+var ManagedQueryResultsConfigurationUpdates_RemoveEncryptionConfiguration = &sO2N9
 
-var ManagedQueryResultsEncryptionConfiguration = &sManagedQueryResultsEncryptionConfiguration
-var ManagedQueryResultsEncryptionConfiguration_KmsKey = &sManagedQueryResultsEncryptionConfiguration_KmsKey
+var ManagedQueryResultsEncryptionConfiguration = &sLQ0b
+var ManagedQueryResultsEncryptionConfiguration_KmsKey = &shBeu
 
-var _MaxApplicationDPUSizesCount = &s_MaxApplicationDPUSizesCount
+var _MaxApplicationDPUSizesCount = &sa4Ml
 
-var _MaxCalculationsCount = &s_MaxCalculationsCount
+var _MaxCalculationsCount = &sJVLj
 
-var _MaxCapacityReservationsCount = &s_MaxCapacityReservationsCount
+var _MaxCapacityReservationsCount = &sgtXX
 
-var _MaxConcurrentDpus = &s_MaxConcurrentDpus
+var _MaxConcurrentDpus = &s5GHL
 
-var _MaxDatabasesCount = &s_MaxDatabasesCount
+var _MaxDatabasesCount = &sXHeJ
 
-var _MaxDataCatalogsCount = &s_MaxDataCatalogsCount
+var _MaxDataCatalogsCount = &soLCM
 
-var _MaxEngineVersionsCount = &s_MaxEngineVersionsCount
+var _MaxEngineVersionsCount = &szb0F
 
-var _MaxListExecutorsCount = &s_MaxListExecutorsCount
+var _MaxListExecutorsCount = &sHs5R
 
-var _MaxNamedQueriesCount = &s_MaxNamedQueriesCount
+var _MaxNamedQueriesCount = &sPkHQ
 
-var _MaxNotebooksCount = &s_MaxNotebooksCount
+var _MaxNotebooksCount = &s5twT
 
-var _MaxPreparedStatementsCount = &s_MaxPreparedStatementsCount
+var _MaxPreparedStatementsCount = &sVi4p
 
-var _MaxQueryExecutionsCount = &s_MaxQueryExecutionsCount
+var _MaxQueryExecutionsCount = &s2lU8
 
-var _MaxQueryResults = &s_MaxQueryResults
+var _MaxQueryResults = &spfm6
 
-var _MaxSessionsCount = &s_MaxSessionsCount
+var _MaxSessionsCount = &s8027
 
-var _MaxSystemTableStatusesCount = &s_MaxSystemTableStatusesCount
+var _MaxSystemTableStatusesCount = &sDaYH
 
-var _MaxTableMetadataCount = &s_MaxTableMetadataCount
+var _MaxTableMetadataCount = &sYQGU
 
-var _MaxTagsCount = &s_MaxTagsCount
+var _MaxTagsCount = &sQXKI
 
-var _MaxWorkGroupsCount = &s_MaxWorkGroupsCount
+var _MaxWorkGroupsCount = &sRad2
 
-var MetadataException = &sMetadataException
-var MetadataException_Message = &sMetadataException_Message
+var MetadataException = &ssxhV
+var MetadataException_Message = &sfW6u
 
-var MonitoringConfiguration = &sMonitoringConfiguration
-var MonitoringConfiguration_CloudWatchLoggingConfiguration = &sMonitoringConfiguration_CloudWatchLoggingConfiguration
-var MonitoringConfiguration_ManagedLoggingConfiguration = &sMonitoringConfiguration_ManagedLoggingConfiguration
-var MonitoringConfiguration_S3LoggingConfiguration = &sMonitoringConfiguration_S3LoggingConfiguration
+var MonitoringConfiguration = &st5pA
+var MonitoringConfiguration_CloudWatchLoggingConfiguration = &sFduJ
+var MonitoringConfiguration_ManagedLoggingConfiguration = &sC4cr
+var MonitoringConfiguration_S3LoggingConfiguration = &s2sPP
 
-var NamedQuery = &sNamedQuery
-var NamedQuery_Name = &sNamedQuery_Name
-var NamedQuery_Description = &sNamedQuery_Description
-var NamedQuery_Database = &sNamedQuery_Database
-var NamedQuery_QueryString = &sNamedQuery_QueryString
-var NamedQuery_NamedQueryId = &sNamedQuery_NamedQueryId
-var NamedQuery_WorkGroup = &sNamedQuery_WorkGroup
-var NamedQuery_CompatibilityResult = &sNamedQuery_CompatibilityResult
+var NamedQuery = &sbS55
+var NamedQuery_Name = &s9Bcp
+var NamedQuery_Description = &skMkQ
+var NamedQuery_Database = &sTPol
+var NamedQuery_QueryString = &smlA8
+var NamedQuery_NamedQueryId = &sOYSz
+var NamedQuery_WorkGroup = &sK2et
+var NamedQuery_CompatibilityResult = &sZarU
 
-var NamedQueryCompatibilityResult = &sNamedQueryCompatibilityResult
-var NamedQueryCompatibilityResult_Id = &sNamedQueryCompatibilityResult_Id
-var NamedQueryCompatibilityResult_TargetQuery = &sNamedQueryCompatibilityResult_TargetQuery
-var NamedQueryCompatibilityResult_Status = &sNamedQueryCompatibilityResult_Status
-var NamedQueryCompatibilityResult_Confidence = &sNamedQueryCompatibilityResult_Confidence
-var NamedQueryCompatibilityResult_ResultSummary = &sNamedQueryCompatibilityResult_ResultSummary
+var NamedQueryCompatibilityResult = &s1UWx
+var NamedQueryCompatibilityResult_Id = &sxuyZ
+var NamedQueryCompatibilityResult_TargetQuery = &s9NZ3
+var NamedQueryCompatibilityResult_Status = &siN8U
+var NamedQueryCompatibilityResult_Confidence = &sL1Fz
+var NamedQueryCompatibilityResult_ResultSummary = &sCwPR
 
-var _NamedQueryDescriptionString = &s_NamedQueryDescriptionString
+var _NamedQueryDescriptionString = &sqne2
 
-var _NamedQueryId = &s_NamedQueryId
+var _NamedQueryId = &swqIt
 
-var _NamedQueryIdList = &s_NamedQueryIdList
-var _NamedQueryIdList_member = &s_NamedQueryIdList_member
+var _NamedQueryIdList = &swoDV
+var _NamedQueryIdList_member = &swSxI
 
-var _NamedQueryList = &s_NamedQueryList
-var _NamedQueryList_member = &s_NamedQueryList_member
+var _NamedQueryList = &sG9uY
+var _NamedQueryList_member = &ssjTP
 
-var _NameString = &s_NameString
+var _NameString = &sOt6l
 
-var _NotebookId = &s_NotebookId
+var _NotebookId = &syY8o
 
-var NotebookMetadata = &sNotebookMetadata
-var NotebookMetadata_NotebookId = &sNotebookMetadata_NotebookId
-var NotebookMetadata_Name = &sNotebookMetadata_Name
-var NotebookMetadata_WorkGroup = &sNotebookMetadata_WorkGroup
-var NotebookMetadata_CreationTime = &sNotebookMetadata_CreationTime
-var NotebookMetadata_Type = &sNotebookMetadata_Type
-var NotebookMetadata_LastModifiedTime = &sNotebookMetadata_LastModifiedTime
+var NotebookMetadata = &s6h6V
+var NotebookMetadata_NotebookId = &slt7C
+var NotebookMetadata_Name = &s1UnF
+var NotebookMetadata_WorkGroup = &scKq1
+var NotebookMetadata_CreationTime = &s975y
+var NotebookMetadata_Type = &shuPY
+var NotebookMetadata_LastModifiedTime = &sJcIJ
 
-var _NotebookMetadataArray = &s_NotebookMetadataArray
-var _NotebookMetadataArray_member = &s_NotebookMetadataArray_member
+var _NotebookMetadataArray = &sbA3f
+var _NotebookMetadataArray_member = &s3LNR
 
-var _NotebookName = &s_NotebookName
+var _NotebookName = &s0SaM
 
-var _NotebookSessionsList = &s_NotebookSessionsList
-var _NotebookSessionsList_member = &s_NotebookSessionsList_member
+var _NotebookSessionsList = &sNQFZ
+var _NotebookSessionsList_member = &sqACj
 
-var NotebookSessionSummary = &sNotebookSessionSummary
-var NotebookSessionSummary_SessionId = &sNotebookSessionSummary_SessionId
-var NotebookSessionSummary_CreationTime = &sNotebookSessionSummary_CreationTime
+var NotebookSessionSummary = &sdT8y
+var NotebookSessionSummary_SessionId = &sibs6
+var NotebookSessionSummary_CreationTime = &skbNk
 
-var NotebookType = &sNotebookType
-var NotebookType_IPYNB = &sNotebookType_IPYNB
+var NotebookType = &sE3Xt
+var NotebookType_IPYNB = &s5pm4
 
-var _ParametersMap = &s_ParametersMap
-var _ParametersMap_key = &s_ParametersMap_key
-var _ParametersMap_value = &s_ParametersMap_value
+var _ParametersMap = &sWFVl
+var _ParametersMap_key = &sIYnC
+var _ParametersMap_value = &sg8EH
 
-var _ParametersMapValue = &s_ParametersMapValue
+var _ParametersMapValue = &sA7kM
 
-var _Payload = &s_Payload
+var _Payload = &sG5ZU
 
-var PreparedStatement = &sPreparedStatement
-var PreparedStatement_StatementName = &sPreparedStatement_StatementName
-var PreparedStatement_QueryStatement = &sPreparedStatement_QueryStatement
-var PreparedStatement_WorkGroupName = &sPreparedStatement_WorkGroupName
-var PreparedStatement_Description = &sPreparedStatement_Description
-var PreparedStatement_LastModifiedTime = &sPreparedStatement_LastModifiedTime
+var PreparedStatement = &svP5M
+var PreparedStatement_StatementName = &s0Q3A
+var PreparedStatement_QueryStatement = &sqkey
+var PreparedStatement_WorkGroupName = &sGiS0
+var PreparedStatement_Description = &sFvBA
+var PreparedStatement_LastModifiedTime = &sqIeh
 
-var _PreparedStatementDetailsList = &s_PreparedStatementDetailsList
-var _PreparedStatementDetailsList_member = &s_PreparedStatementDetailsList_member
+var _PreparedStatementDetailsList = &sLaFs
+var _PreparedStatementDetailsList_member = &s9eNx
 
-var _PreparedStatementNameList = &s_PreparedStatementNameList
-var _PreparedStatementNameList_member = &s_PreparedStatementNameList_member
+var _PreparedStatementNameList = &sx0rW
+var _PreparedStatementNameList_member = &sXfbq
 
-var _PreparedStatementsList = &s_PreparedStatementsList
-var _PreparedStatementsList_member = &s_PreparedStatementsList_member
+var _PreparedStatementsList = &shA4Q
+var _PreparedStatementsList_member = &spETM
 
-var PreparedStatementSummary = &sPreparedStatementSummary
-var PreparedStatementSummary_StatementName = &sPreparedStatementSummary_StatementName
-var PreparedStatementSummary_LastModifiedTime = &sPreparedStatementSummary_LastModifiedTime
+var PreparedStatementSummary = &suDu1
+var PreparedStatementSummary_StatementName = &sTJr4
+var PreparedStatementSummary_LastModifiedTime = &see7R
 
-var QueryExecution = &sQueryExecution
-var QueryExecution_QueryExecutionId = &sQueryExecution_QueryExecutionId
-var QueryExecution_Query = &sQueryExecution_Query
-var QueryExecution_StatementType = &sQueryExecution_StatementType
-var QueryExecution_ManagedQueryResultsConfiguration = &sQueryExecution_ManagedQueryResultsConfiguration
-var QueryExecution_ResultConfiguration = &sQueryExecution_ResultConfiguration
-var QueryExecution_ResultReuseConfiguration = &sQueryExecution_ResultReuseConfiguration
-var QueryExecution_QueryExecutionContext = &sQueryExecution_QueryExecutionContext
-var QueryExecution_Status = &sQueryExecution_Status
-var QueryExecution_Statistics = &sQueryExecution_Statistics
-var QueryExecution_WorkGroup = &sQueryExecution_WorkGroup
-var QueryExecution_EngineVersion = &sQueryExecution_EngineVersion
-var QueryExecution_ExecutionParameters = &sQueryExecution_ExecutionParameters
-var QueryExecution_SubstatementType = &sQueryExecution_SubstatementType
-var QueryExecution_QueryResultsS3AccessGrantsConfiguration = &sQueryExecution_QueryResultsS3AccessGrantsConfiguration
-var QueryExecution_EngineConfiguration = &sQueryExecution_EngineConfiguration
-var QueryExecution_CompatibilityResult = &sQueryExecution_CompatibilityResult
-var QueryExecution_CompatibilityContext = &sQueryExecution_CompatibilityContext
+var QueryExecution = &sZ581
+var QueryExecution_QueryExecutionId = &swfG2
+var QueryExecution_Query = &snMvx
+var QueryExecution_StatementType = &sTCt1
+var QueryExecution_ManagedQueryResultsConfiguration = &sRptx
+var QueryExecution_ResultConfiguration = &sudAq
+var QueryExecution_ResultReuseConfiguration = &sGysO
+var QueryExecution_QueryExecutionContext = &srNlL
+var QueryExecution_Status = &srzrD
+var QueryExecution_Statistics = &s91pD
+var QueryExecution_WorkGroup = &sI5Sb
+var QueryExecution_EngineVersion = &srxit
+var QueryExecution_ExecutionParameters = &sOO2L
+var QueryExecution_SubstatementType = &s0LCa
+var QueryExecution_QueryResultsS3AccessGrantsConfiguration = &sd9yG
+var QueryExecution_EngineConfiguration = &sDiaY
+var QueryExecution_CompatibilityResult = &sJdbL
+var QueryExecution_CompatibilityContext = &smsa1
 
-var QueryExecutionContext = &sQueryExecutionContext
-var QueryExecutionContext_Database = &sQueryExecutionContext_Database
-var QueryExecutionContext_Catalog = &sQueryExecutionContext_Catalog
+var QueryExecutionContext = &s23fr
+var QueryExecutionContext_Database = &sYEKd
+var QueryExecutionContext_Catalog = &sGizj
 
-var _QueryExecutionId = &s_QueryExecutionId
+var _QueryExecutionId = &spLga
 
-var _QueryExecutionIdList = &s_QueryExecutionIdList
-var _QueryExecutionIdList_member = &s_QueryExecutionIdList_member
+var _QueryExecutionIdList = &s4yvf
+var _QueryExecutionIdList_member = &sReBG
 
-var _QueryExecutionList = &s_QueryExecutionList
-var _QueryExecutionList_member = &s_QueryExecutionList_member
+var _QueryExecutionList = &sD12L
+var _QueryExecutionList_member = &smnnU
 
-var QueryExecutionState = &sQueryExecutionState
-var QueryExecutionState_QUEUED = &sQueryExecutionState_QUEUED
-var QueryExecutionState_RUNNING = &sQueryExecutionState_RUNNING
-var QueryExecutionState_SUCCEEDED = &sQueryExecutionState_SUCCEEDED
-var QueryExecutionState_FAILED = &sQueryExecutionState_FAILED
-var QueryExecutionState_CANCELLED = &sQueryExecutionState_CANCELLED
+var QueryExecutionState = &s2AAX
+var QueryExecutionState_QUEUED = &szI4O
+var QueryExecutionState_RUNNING = &sUNw8
+var QueryExecutionState_SUCCEEDED = &sntdf
+var QueryExecutionState_FAILED = &s4gAE
+var QueryExecutionState_CANCELLED = &sgiYe
 
-var QueryExecutionStatistics = &sQueryExecutionStatistics
-var QueryExecutionStatistics_EngineExecutionTimeInMillis = &sQueryExecutionStatistics_EngineExecutionTimeInMillis
-var QueryExecutionStatistics_DataScannedInBytes = &sQueryExecutionStatistics_DataScannedInBytes
-var QueryExecutionStatistics_DataManifestLocation = &sQueryExecutionStatistics_DataManifestLocation
-var QueryExecutionStatistics_TotalExecutionTimeInMillis = &sQueryExecutionStatistics_TotalExecutionTimeInMillis
-var QueryExecutionStatistics_QueryQueueTimeInMillis = &sQueryExecutionStatistics_QueryQueueTimeInMillis
-var QueryExecutionStatistics_ServicePreProcessingTimeInMillis = &sQueryExecutionStatistics_ServicePreProcessingTimeInMillis
-var QueryExecutionStatistics_QueryPlanningTimeInMillis = &sQueryExecutionStatistics_QueryPlanningTimeInMillis
-var QueryExecutionStatistics_ServiceProcessingTimeInMillis = &sQueryExecutionStatistics_ServiceProcessingTimeInMillis
-var QueryExecutionStatistics_ResultReuseInformation = &sQueryExecutionStatistics_ResultReuseInformation
-var QueryExecutionStatistics_DpuCount = &sQueryExecutionStatistics_DpuCount
-var QueryExecutionStatistics_DpuConsumedInMillis = &sQueryExecutionStatistics_DpuConsumedInMillis
+var QueryExecutionStatistics = &sXpqV
+var QueryExecutionStatistics_EngineExecutionTimeInMillis = &sliH4
+var QueryExecutionStatistics_DataScannedInBytes = &sn9N9
+var QueryExecutionStatistics_DataManifestLocation = &s7lXK
+var QueryExecutionStatistics_TotalExecutionTimeInMillis = &s9Zzn
+var QueryExecutionStatistics_QueryQueueTimeInMillis = &s981M
+var QueryExecutionStatistics_ServicePreProcessingTimeInMillis = &syXYd
+var QueryExecutionStatistics_QueryPlanningTimeInMillis = &s1ywf
+var QueryExecutionStatistics_ServiceProcessingTimeInMillis = &sREzS
+var QueryExecutionStatistics_ResultReuseInformation = &s8Ltc
+var QueryExecutionStatistics_DpuCount = &shXKW
+var QueryExecutionStatistics_DpuConsumedInMillis = &sqASo
 
-var QueryExecutionStatus = &sQueryExecutionStatus
-var QueryExecutionStatus_State = &sQueryExecutionStatus_State
-var QueryExecutionStatus_StateChangeReason = &sQueryExecutionStatus_StateChangeReason
-var QueryExecutionStatus_SubmissionDateTime = &sQueryExecutionStatus_SubmissionDateTime
-var QueryExecutionStatus_CompletionDateTime = &sQueryExecutionStatus_CompletionDateTime
-var QueryExecutionStatus_AthenaError = &sQueryExecutionStatus_AthenaError
+var QueryExecutionStatus = &sBCMr
+var QueryExecutionStatus_State = &s6TYJ
+var QueryExecutionStatus_StateChangeReason = &sTkil
+var QueryExecutionStatus_SubmissionDateTime = &sjH3e
+var QueryExecutionStatus_CompletionDateTime = &siKTD
+var QueryExecutionStatus_AthenaError = &sdkoV
 
-var QueryResultsS3AccessGrantsConfiguration = &sQueryResultsS3AccessGrantsConfiguration
-var QueryResultsS3AccessGrantsConfiguration_EnableS3AccessGrants = &sQueryResultsS3AccessGrantsConfiguration_EnableS3AccessGrants
-var QueryResultsS3AccessGrantsConfiguration_CreateUserLevelPrefix = &sQueryResultsS3AccessGrantsConfiguration_CreateUserLevelPrefix
-var QueryResultsS3AccessGrantsConfiguration_AuthenticationType = &sQueryResultsS3AccessGrantsConfiguration_AuthenticationType
+var QueryResultsS3AccessGrantsConfiguration = &sl7cI
+var QueryResultsS3AccessGrantsConfiguration_EnableS3AccessGrants = &sbfwJ
+var QueryResultsS3AccessGrantsConfiguration_CreateUserLevelPrefix = &s1MIu
+var QueryResultsS3AccessGrantsConfiguration_AuthenticationType = &szwpk
 
-var QueryResultType = &sQueryResultType
-var QueryResultType_DATA_MANIFEST = &sQueryResultType_DATA_MANIFEST
-var QueryResultType_DATA_ROWS = &sQueryResultType_DATA_ROWS
+var QueryResultType = &sPpXN
+var QueryResultType_DATA_MANIFEST = &svE4e
+var QueryResultType_DATA_ROWS = &sNXhA
 
-var QueryRuntimeStatistics = &sQueryRuntimeStatistics
-var QueryRuntimeStatistics_Timeline = &sQueryRuntimeStatistics_Timeline
-var QueryRuntimeStatistics_Rows = &sQueryRuntimeStatistics_Rows
-var QueryRuntimeStatistics_OutputStage = &sQueryRuntimeStatistics_OutputStage
+var QueryRuntimeStatistics = &sVm9D
+var QueryRuntimeStatistics_Timeline = &sXqvQ
+var QueryRuntimeStatistics_Rows = &sjBHm
+var QueryRuntimeStatistics_OutputStage = &sf9pe
 
-var QueryRuntimeStatisticsRows = &sQueryRuntimeStatisticsRows
-var QueryRuntimeStatisticsRows_InputRows = &sQueryRuntimeStatisticsRows_InputRows
-var QueryRuntimeStatisticsRows_InputBytes = &sQueryRuntimeStatisticsRows_InputBytes
-var QueryRuntimeStatisticsRows_OutputBytes = &sQueryRuntimeStatisticsRows_OutputBytes
-var QueryRuntimeStatisticsRows_OutputRows = &sQueryRuntimeStatisticsRows_OutputRows
+var QueryRuntimeStatisticsRows = &s0b9h
+var QueryRuntimeStatisticsRows_InputRows = &szQgm
+var QueryRuntimeStatisticsRows_InputBytes = &soOdC
+var QueryRuntimeStatisticsRows_OutputBytes = &s9LJD
+var QueryRuntimeStatisticsRows_OutputRows = &sWcbY
 
-var QueryRuntimeStatisticsTimeline = &sQueryRuntimeStatisticsTimeline
-var QueryRuntimeStatisticsTimeline_QueryQueueTimeInMillis = &sQueryRuntimeStatisticsTimeline_QueryQueueTimeInMillis
-var QueryRuntimeStatisticsTimeline_ServicePreProcessingTimeInMillis = &sQueryRuntimeStatisticsTimeline_ServicePreProcessingTimeInMillis
-var QueryRuntimeStatisticsTimeline_QueryPlanningTimeInMillis = &sQueryRuntimeStatisticsTimeline_QueryPlanningTimeInMillis
-var QueryRuntimeStatisticsTimeline_EngineExecutionTimeInMillis = &sQueryRuntimeStatisticsTimeline_EngineExecutionTimeInMillis
-var QueryRuntimeStatisticsTimeline_ServiceProcessingTimeInMillis = &sQueryRuntimeStatisticsTimeline_ServiceProcessingTimeInMillis
-var QueryRuntimeStatisticsTimeline_TotalExecutionTimeInMillis = &sQueryRuntimeStatisticsTimeline_TotalExecutionTimeInMillis
+var QueryRuntimeStatisticsTimeline = &sQluN
+var QueryRuntimeStatisticsTimeline_QueryQueueTimeInMillis = &szoE7
+var QueryRuntimeStatisticsTimeline_ServicePreProcessingTimeInMillis = &smyEg
+var QueryRuntimeStatisticsTimeline_QueryPlanningTimeInMillis = &s0BIO
+var QueryRuntimeStatisticsTimeline_EngineExecutionTimeInMillis = &sjFAy
+var QueryRuntimeStatisticsTimeline_ServiceProcessingTimeInMillis = &s0lQj
+var QueryRuntimeStatisticsTimeline_TotalExecutionTimeInMillis = &syewF
 
-var QueryStage = &sQueryStage
-var QueryStage_StageId = &sQueryStage_StageId
-var QueryStage_State = &sQueryStage_State
-var QueryStage_OutputBytes = &sQueryStage_OutputBytes
-var QueryStage_OutputRows = &sQueryStage_OutputRows
-var QueryStage_InputBytes = &sQueryStage_InputBytes
-var QueryStage_InputRows = &sQueryStage_InputRows
-var QueryStage_ExecutionTime = &sQueryStage_ExecutionTime
-var QueryStage_QueryStagePlan = &sQueryStage_QueryStagePlan
-var QueryStage_SubStages = &sQueryStage_SubStages
+var QueryStage = &sVICw
+var QueryStage_StageId = &sUTRK
+var QueryStage_State = &sr4JI
+var QueryStage_OutputBytes = &sxIpP
+var QueryStage_OutputRows = &sZgdu
+var QueryStage_InputBytes = &s0YY4
+var QueryStage_InputRows = &sa0Ze
+var QueryStage_ExecutionTime = &sODba
+var QueryStage_QueryStagePlan = &sUggV
+var QueryStage_SubStages = &sg3Ju
 
-var QueryStagePlanNode = &sQueryStagePlanNode
-var QueryStagePlanNode_Name = &sQueryStagePlanNode_Name
-var QueryStagePlanNode_Identifier = &sQueryStagePlanNode_Identifier
-var QueryStagePlanNode_Children = &sQueryStagePlanNode_Children
-var QueryStagePlanNode_RemoteSources = &sQueryStagePlanNode_RemoteSources
+var QueryStagePlanNode = &sKyoT
+var QueryStagePlanNode_Name = &sX1xk
+var QueryStagePlanNode_Identifier = &sCBP8
+var QueryStagePlanNode_Children = &s4KlR
+var QueryStagePlanNode_RemoteSources = &sEcnG
 
-var _QueryStagePlanNodes = &s_QueryStagePlanNodes
-var _QueryStagePlanNodes_member = &s_QueryStagePlanNodes_member
+var _QueryStagePlanNodes = &sH5ci
+var _QueryStagePlanNodes_member = &smmLz
 
-var _QueryStages = &s_QueryStages
-var _QueryStages_member = &s_QueryStages_member
+var _QueryStages = &sxFQ1
+var _QueryStages_member = &sznZd
 
-var _QueryString = &s_QueryString
+var _QueryString = &s83MO
 
-var _RangeHeaderString = &s_RangeHeaderString
+var _RangeHeaderString = &sWm87
 
-var RangeNotSatisfiableException = &sRangeNotSatisfiableException
-var RangeNotSatisfiableException_Message = &sRangeNotSatisfiableException_Message
+var RangeNotSatisfiableException = &sRQf7
+var RangeNotSatisfiableException_Message = &sHd5d
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_ResourceName = &sResourceNotFoundException_ResourceName
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceName = &ske6S
 
-var ResultConfiguration = &sResultConfiguration
-var ResultConfiguration_OutputLocation = &sResultConfiguration_OutputLocation
-var ResultConfiguration_EncryptionConfiguration = &sResultConfiguration_EncryptionConfiguration
-var ResultConfiguration_ExpectedBucketOwner = &sResultConfiguration_ExpectedBucketOwner
-var ResultConfiguration_AclConfiguration = &sResultConfiguration_AclConfiguration
+var ResultConfiguration = &s2EvA
+var ResultConfiguration_OutputLocation = &siuBS
+var ResultConfiguration_EncryptionConfiguration = &sDBkC
+var ResultConfiguration_ExpectedBucketOwner = &sdH8x
+var ResultConfiguration_AclConfiguration = &sjYsh
 
-var ResultConfigurationUpdates = &sResultConfigurationUpdates
-var ResultConfigurationUpdates_OutputLocation = &sResultConfigurationUpdates_OutputLocation
-var ResultConfigurationUpdates_RemoveOutputLocation = &sResultConfigurationUpdates_RemoveOutputLocation
-var ResultConfigurationUpdates_EncryptionConfiguration = &sResultConfigurationUpdates_EncryptionConfiguration
-var ResultConfigurationUpdates_RemoveEncryptionConfiguration = &sResultConfigurationUpdates_RemoveEncryptionConfiguration
-var ResultConfigurationUpdates_ExpectedBucketOwner = &sResultConfigurationUpdates_ExpectedBucketOwner
-var ResultConfigurationUpdates_RemoveExpectedBucketOwner = &sResultConfigurationUpdates_RemoveExpectedBucketOwner
-var ResultConfigurationUpdates_AclConfiguration = &sResultConfigurationUpdates_AclConfiguration
-var ResultConfigurationUpdates_RemoveAclConfiguration = &sResultConfigurationUpdates_RemoveAclConfiguration
+var ResultConfigurationUpdates = &sqgeH
+var ResultConfigurationUpdates_OutputLocation = &sm408
+var ResultConfigurationUpdates_RemoveOutputLocation = &sOc0R
+var ResultConfigurationUpdates_EncryptionConfiguration = &skwoE
+var ResultConfigurationUpdates_RemoveEncryptionConfiguration = &sW8LN
+var ResultConfigurationUpdates_ExpectedBucketOwner = &syOAs
+var ResultConfigurationUpdates_RemoveExpectedBucketOwner = &sXWS8
+var ResultConfigurationUpdates_AclConfiguration = &sczRP
+var ResultConfigurationUpdates_RemoveAclConfiguration = &sNhN8
 
-var _ResultOutputLocation = &s_ResultOutputLocation
+var _ResultOutputLocation = &sDjpj
 
-var ResultReuseByAgeConfiguration = &sResultReuseByAgeConfiguration
-var ResultReuseByAgeConfiguration_Enabled = &sResultReuseByAgeConfiguration_Enabled
-var ResultReuseByAgeConfiguration_MaxAgeInMinutes = &sResultReuseByAgeConfiguration_MaxAgeInMinutes
+var ResultReuseByAgeConfiguration = &slzuM
+var ResultReuseByAgeConfiguration_Enabled = &s8SXS
+var ResultReuseByAgeConfiguration_MaxAgeInMinutes = &syEdt
 
-var ResultReuseConfiguration = &sResultReuseConfiguration
-var ResultReuseConfiguration_ResultReuseByAgeConfiguration = &sResultReuseConfiguration_ResultReuseByAgeConfiguration
+var ResultReuseConfiguration = &sSRrv
+var ResultReuseConfiguration_ResultReuseByAgeConfiguration = &sIoyk
 
-var ResultReuseInformation = &sResultReuseInformation
-var ResultReuseInformation_ReusedPreviousResult = &sResultReuseInformation_ReusedPreviousResult
+var ResultReuseInformation = &s51oL
+var ResultReuseInformation_ReusedPreviousResult = &sDafO
 
-var _ResultsBlob = &s_ResultsBlob
+var _ResultsBlob = &stfOs
 
-var ResultSet = &sResultSet
-var ResultSet_Rows = &sResultSet_Rows
-var ResultSet_ResultSetMetadata = &sResultSet_ResultSetMetadata
+var ResultSet = &sd1X2
+var ResultSet_Rows = &siwVd
+var ResultSet_ResultSetMetadata = &sTqFY
 
-var ResultSetMetadata = &sResultSetMetadata
-var ResultSetMetadata_ColumnInfo = &sResultSetMetadata_ColumnInfo
+var ResultSetMetadata = &sZNfA
+var ResultSetMetadata_ColumnInfo = &sXbfO
 
-var _RoleArn = &s_RoleArn
+var _RoleArn = &sRsV6
 
-var Row = &sRow
-var Row_Data = &sRow_Data
+var Row = &s31yq
+var Row_Data = &swMpu
 
-var _RowList = &s_RowList
-var _RowList_member = &s_RowList_member
+var _RowList = &sAghb
+var _RowList_member = &sEZny
 
-var S3AclOption = &sS3AclOption
-var S3AclOption_BUCKET_OWNER_FULL_CONTROL = &sS3AclOption_BUCKET_OWNER_FULL_CONTROL
+var S3AclOption = &sJWBQ
+var S3AclOption_BUCKET_OWNER_FULL_CONTROL = &sMsrX
 
-var S3LoggingConfiguration = &sS3LoggingConfiguration
-var S3LoggingConfiguration_Enabled = &sS3LoggingConfiguration_Enabled
-var S3LoggingConfiguration_KmsKey = &sS3LoggingConfiguration_KmsKey
-var S3LoggingConfiguration_LogLocation = &sS3LoggingConfiguration_LogLocation
+var S3LoggingConfiguration = &sTa6U
+var S3LoggingConfiguration_Enabled = &sZnbq
+var S3LoggingConfiguration_KmsKey = &s5ghW
+var S3LoggingConfiguration_LogLocation = &sMsXq
 
-var _S3OutputLocation = &s_S3OutputLocation
+var _S3OutputLocation = &sXiKF
 
-var _S3Uri = &s_S3Uri
+var _S3Uri = &so8vO
 
-var SessionAlreadyExistsException = &sSessionAlreadyExistsException
-var SessionAlreadyExistsException_Message = &sSessionAlreadyExistsException_Message
+var SessionAlreadyExistsException = &sf8Lj
+var SessionAlreadyExistsException_Message = &sNljd
 
-var SessionConfiguration = &sSessionConfiguration
-var SessionConfiguration_ExecutionRole = &sSessionConfiguration_ExecutionRole
-var SessionConfiguration_WorkingDirectory = &sSessionConfiguration_WorkingDirectory
-var SessionConfiguration_IdleTimeoutSeconds = &sSessionConfiguration_IdleTimeoutSeconds
-var SessionConfiguration_SessionIdleTimeoutInMinutes = &sSessionConfiguration_SessionIdleTimeoutInMinutes
-var SessionConfiguration_EncryptionConfiguration = &sSessionConfiguration_EncryptionConfiguration
+var SessionConfiguration = &sk4ea
+var SessionConfiguration_ExecutionRole = &sTRQm
+var SessionConfiguration_WorkingDirectory = &sQQtz
+var SessionConfiguration_IdleTimeoutSeconds = &sxrPp
+var SessionConfiguration_SessionIdleTimeoutInMinutes = &sxO2Q
+var SessionConfiguration_EncryptionConfiguration = &sypQ7
 
-var _SessionId = &s_SessionId
+var _SessionId = &sm8VT
 
-var _SessionIdleTimeoutInMinutes = &s_SessionIdleTimeoutInMinutes
+var _SessionIdleTimeoutInMinutes = &sPpMC
 
-var _SessionManagerToken = &s_SessionManagerToken
+var _SessionManagerToken = &sWKa8
 
-var _SessionsList = &s_SessionsList
-var _SessionsList_member = &s_SessionsList_member
+var _SessionsList = &spq6q
+var _SessionsList_member = &sac6e
 
-var SessionState = &sSessionState
-var SessionState_CREATING = &sSessionState_CREATING
-var SessionState_CREATED = &sSessionState_CREATED
-var SessionState_IDLE = &sSessionState_IDLE
-var SessionState_BUSY = &sSessionState_BUSY
-var SessionState_TERMINATING = &sSessionState_TERMINATING
-var SessionState_TERMINATED = &sSessionState_TERMINATED
-var SessionState_DEGRADED = &sSessionState_DEGRADED
-var SessionState_FAILED = &sSessionState_FAILED
+var SessionState = &sTjZQ
+var SessionState_CREATING = &skQzx
+var SessionState_CREATED = &sZPyh
+var SessionState_IDLE = &scetx
+var SessionState_BUSY = &s7lnr
+var SessionState_TERMINATING = &sRruW
+var SessionState_TERMINATED = &sQza3
+var SessionState_DEGRADED = &s66Ru
+var SessionState_FAILED = &shscd
 
-var SessionStatistics = &sSessionStatistics
-var SessionStatistics_DpuExecutionInMillis = &sSessionStatistics_DpuExecutionInMillis
+var SessionStatistics = &sjHVU
+var SessionStatistics_DpuExecutionInMillis = &slyVD
 
-var SessionStatus = &sSessionStatus
-var SessionStatus_StartDateTime = &sSessionStatus_StartDateTime
-var SessionStatus_LastModifiedDateTime = &sSessionStatus_LastModifiedDateTime
-var SessionStatus_EndDateTime = &sSessionStatus_EndDateTime
-var SessionStatus_IdleSinceDateTime = &sSessionStatus_IdleSinceDateTime
-var SessionStatus_State = &sSessionStatus_State
-var SessionStatus_StateChangeReason = &sSessionStatus_StateChangeReason
+var SessionStatus = &s9xxh
+var SessionStatus_StartDateTime = &s2ExF
+var SessionStatus_LastModifiedDateTime = &s1PTI
+var SessionStatus_EndDateTime = &sraLl
+var SessionStatus_IdleSinceDateTime = &s5zZB
+var SessionStatus_State = &s4bCr
+var SessionStatus_StateChangeReason = &snTTZ
 
-var SessionSummary = &sSessionSummary
-var SessionSummary_SessionId = &sSessionSummary_SessionId
-var SessionSummary_Description = &sSessionSummary_Description
-var SessionSummary_EngineVersion = &sSessionSummary_EngineVersion
-var SessionSummary_NotebookVersion = &sSessionSummary_NotebookVersion
-var SessionSummary_Status = &sSessionSummary_Status
+var SessionSummary = &susPe
+var SessionSummary_SessionId = &sPLvF
+var SessionSummary_Description = &sf1Ek
+var SessionSummary_EngineVersion = &sIo0V
+var SessionSummary_NotebookVersion = &sDXQc
+var SessionSummary_Status = &sgxsX
 
-var _StatementName = &s_StatementName
+var _StatementName = &sB59A
 
-var StatementType = &sStatementType
-var StatementType_DDL = &sStatementType_DDL
-var StatementType_DML = &sStatementType_DML
-var StatementType_UTILITY = &sStatementType_UTILITY
+var StatementType = &swZ6c
+var StatementType_DDL = &s5ljQ
+var StatementType_DML = &sp0DT
+var StatementType_UTILITY = &sGrHn
 
-var _String = &s_String
+var _String = &sLdlk
 
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
 
-var _SupportedDPUSizeList = &s_SupportedDPUSizeList
-var _SupportedDPUSizeList_member = &s_SupportedDPUSizeList_member
+var _SupportedDPUSizeList = &shoaD
+var _SupportedDPUSizeList_member = &s5E5t
 
-var SystemTableName = &sSystemTableName
-var SystemTableName_ALL = &sSystemTableName_ALL
+var SystemTableName = &s2MoF
+var SystemTableName_ALL = &sTtPf
 
-var SystemTableStatus = &sSystemTableStatus
-var SystemTableStatus_TableName = &sSystemTableStatus_TableName
-var SystemTableStatus_Enabled = &sSystemTableStatus_Enabled
+var SystemTableStatus = &sSd3C
+var SystemTableStatus_TableName = &sPR0u
+var SystemTableStatus_Enabled = &sMxoY
 
-var _SystemTableStatusList = &s_SystemTableStatusList
-var _SystemTableStatusList_member = &s_SystemTableStatusList_member
+var _SystemTableStatusList = &sE20Q
+var _SystemTableStatusList_member = &sNfJD
 
-var SystemTableType = &sSystemTableType
-var SystemTableType_QUERY_EXECUTIONS = &sSystemTableType_QUERY_EXECUTIONS
+var SystemTableType = &sPK1b
+var SystemTableType_QUERY_EXECUTIONS = &sTuxK
 
-var TableAttributes = &sTableAttributes
-var TableAttributes_NAME = &sTableAttributes_NAME
-var TableAttributes_TABLE_TYPE = &sTableAttributes_TABLE_TYPE
+var TableAttributes = &slkP8
+var TableAttributes_NAME = &sDndX
+var TableAttributes_TABLE_TYPE = &s7Mml
 
-var _TableAttributesList = &s_TableAttributesList
-var _TableAttributesList_member = &s_TableAttributesList_member
+var _TableAttributesList = &s9lA6
+var _TableAttributesList_member = &sAjAG
 
-var TableMetadata = &sTableMetadata
-var TableMetadata_Name = &sTableMetadata_Name
-var TableMetadata_CreateTime = &sTableMetadata_CreateTime
-var TableMetadata_LastAccessTime = &sTableMetadata_LastAccessTime
-var TableMetadata_TableType = &sTableMetadata_TableType
-var TableMetadata_Columns = &sTableMetadata_Columns
-var TableMetadata_PartitionKeys = &sTableMetadata_PartitionKeys
-var TableMetadata_Parameters = &sTableMetadata_Parameters
+var TableMetadata = &syv0T
+var TableMetadata_Name = &sOmmQ
+var TableMetadata_CreateTime = &sHDRL
+var TableMetadata_LastAccessTime = &svAth
+var TableMetadata_TableType = &sJCps
+var TableMetadata_Columns = &sLQaI
+var TableMetadata_PartitionKeys = &sXuoH
+var TableMetadata_Parameters = &stEXx
 
-var _TableMetadataList = &s_TableMetadataList
-var _TableMetadataList_member = &s_TableMetadataList_member
+var _TableMetadataList = &sdqq4
+var _TableMetadataList_member = &sLiLL
 
-var _TableTypeString = &s_TableTypeString
+var _TableTypeString = &svQxr
 
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
 
-var _TagKey = &s_TagKey
+var _TagKey = &snU9A
 
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
 
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
+var _TagList = &svT8A
+var _TagList_member = &suvtv
 
-var _TagValue = &s_TagValue
+var _TagValue = &sH8rv
 
-var _TargetDpusInteger = &s_TargetDpusInteger
+var _TargetDpusInteger = &saNLe
 
-var _TargetQueryAttemptsList = &s_TargetQueryAttemptsList
-var _TargetQueryAttemptsList_member = &s_TargetQueryAttemptsList_member
+var _TargetQueryAttemptsList = &sddl3
+var _TargetQueryAttemptsList_member = &shcVr
 
-var ThrottleReason = &sThrottleReason
-var ThrottleReason_CONCURRENT_QUERY_LIMIT_EXCEEDED = &sThrottleReason_CONCURRENT_QUERY_LIMIT_EXCEEDED
+var ThrottleReason = &sun80
+var ThrottleReason_CONCURRENT_QUERY_LIMIT_EXCEEDED = &sntZ5
 
-var _Timestamp = &s_Timestamp
+var _Timestamp = &snIVj
 
-var _Token = &s_Token
+var _Token = &su3R1
 
-var TooManyRequestsException = &sTooManyRequestsException
-var TooManyRequestsException_Message = &sTooManyRequestsException_Message
-var TooManyRequestsException_Reason = &sTooManyRequestsException_Reason
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_Message = &suCcj
+var TooManyRequestsException_Reason = &sgjK5
 
-var _TypeString = &s_TypeString
+var _TypeString = &sEqSx
 
-var UnprocessedNamedQueryId = &sUnprocessedNamedQueryId
-var UnprocessedNamedQueryId_NamedQueryId = &sUnprocessedNamedQueryId_NamedQueryId
-var UnprocessedNamedQueryId_ErrorCode = &sUnprocessedNamedQueryId_ErrorCode
-var UnprocessedNamedQueryId_ErrorMessage = &sUnprocessedNamedQueryId_ErrorMessage
+var UnprocessedNamedQueryId = &s6ojA
+var UnprocessedNamedQueryId_NamedQueryId = &sWmE8
+var UnprocessedNamedQueryId_ErrorCode = &sMN4u
+var UnprocessedNamedQueryId_ErrorMessage = &sPYhL
 
-var _UnprocessedNamedQueryIdList = &s_UnprocessedNamedQueryIdList
-var _UnprocessedNamedQueryIdList_member = &s_UnprocessedNamedQueryIdList_member
+var _UnprocessedNamedQueryIdList = &sJaib
+var _UnprocessedNamedQueryIdList_member = &sARsI
 
-var UnprocessedPreparedStatementName = &sUnprocessedPreparedStatementName
-var UnprocessedPreparedStatementName_StatementName = &sUnprocessedPreparedStatementName_StatementName
-var UnprocessedPreparedStatementName_ErrorCode = &sUnprocessedPreparedStatementName_ErrorCode
-var UnprocessedPreparedStatementName_ErrorMessage = &sUnprocessedPreparedStatementName_ErrorMessage
+var UnprocessedPreparedStatementName = &sj9Wb
+var UnprocessedPreparedStatementName_StatementName = &sn17X
+var UnprocessedPreparedStatementName_ErrorCode = &sPzSL
+var UnprocessedPreparedStatementName_ErrorMessage = &sKxI1
 
-var _UnprocessedPreparedStatementNameList = &s_UnprocessedPreparedStatementNameList
-var _UnprocessedPreparedStatementNameList_member = &s_UnprocessedPreparedStatementNameList_member
+var _UnprocessedPreparedStatementNameList = &sXjhm
+var _UnprocessedPreparedStatementNameList_member = &s9giy
 
-var UnprocessedQueryExecutionId = &sUnprocessedQueryExecutionId
-var UnprocessedQueryExecutionId_QueryExecutionId = &sUnprocessedQueryExecutionId_QueryExecutionId
-var UnprocessedQueryExecutionId_ErrorCode = &sUnprocessedQueryExecutionId_ErrorCode
-var UnprocessedQueryExecutionId_ErrorMessage = &sUnprocessedQueryExecutionId_ErrorMessage
+var UnprocessedQueryExecutionId = &sUbbR
+var UnprocessedQueryExecutionId_QueryExecutionId = &sW1cg
+var UnprocessedQueryExecutionId_ErrorCode = &sguYD
+var UnprocessedQueryExecutionId_ErrorMessage = &swLFB
 
-var _UnprocessedQueryExecutionIdList = &s_UnprocessedQueryExecutionIdList
-var _UnprocessedQueryExecutionIdList_member = &s_UnprocessedQueryExecutionIdList_member
+var _UnprocessedQueryExecutionIdList = &sSMRk
+var _UnprocessedQueryExecutionIdList_member = &sRqaJ
 
-var WorkGroup = &sWorkGroup
-var WorkGroup_Name = &sWorkGroup_Name
-var WorkGroup_State = &sWorkGroup_State
-var WorkGroup_Configuration = &sWorkGroup_Configuration
-var WorkGroup_Description = &sWorkGroup_Description
-var WorkGroup_CreationTime = &sWorkGroup_CreationTime
-var WorkGroup_IdentityCenterApplicationArn = &sWorkGroup_IdentityCenterApplicationArn
+var WorkGroup = &sVAt9
+var WorkGroup_Name = &sZ4j4
+var WorkGroup_State = &sbRR5
+var WorkGroup_Configuration = &sRKZH
+var WorkGroup_Description = &sngnj
+var WorkGroup_CreationTime = &spsbt
+var WorkGroup_IdentityCenterApplicationArn = &s0QCI
 
-var WorkGroupConfiguration = &sWorkGroupConfiguration
-var WorkGroupConfiguration_ResultConfiguration = &sWorkGroupConfiguration_ResultConfiguration
-var WorkGroupConfiguration_ManagedQueryResultsConfiguration = &sWorkGroupConfiguration_ManagedQueryResultsConfiguration
-var WorkGroupConfiguration_EnforceWorkGroupConfiguration = &sWorkGroupConfiguration_EnforceWorkGroupConfiguration
-var WorkGroupConfiguration_PublishCloudWatchMetricsEnabled = &sWorkGroupConfiguration_PublishCloudWatchMetricsEnabled
-var WorkGroupConfiguration_BytesScannedCutoffPerQuery = &sWorkGroupConfiguration_BytesScannedCutoffPerQuery
-var WorkGroupConfiguration_RequesterPaysEnabled = &sWorkGroupConfiguration_RequesterPaysEnabled
-var WorkGroupConfiguration_EngineVersion = &sWorkGroupConfiguration_EngineVersion
-var WorkGroupConfiguration_AdditionalConfiguration = &sWorkGroupConfiguration_AdditionalConfiguration
-var WorkGroupConfiguration_ExecutionRole = &sWorkGroupConfiguration_ExecutionRole
-var WorkGroupConfiguration_MonitoringConfiguration = &sWorkGroupConfiguration_MonitoringConfiguration
-var WorkGroupConfiguration_EngineConfiguration = &sWorkGroupConfiguration_EngineConfiguration
-var WorkGroupConfiguration_CustomerContentEncryptionConfiguration = &sWorkGroupConfiguration_CustomerContentEncryptionConfiguration
-var WorkGroupConfiguration_EnableMinimumEncryptionConfiguration = &sWorkGroupConfiguration_EnableMinimumEncryptionConfiguration
-var WorkGroupConfiguration_IdentityCenterConfiguration = &sWorkGroupConfiguration_IdentityCenterConfiguration
-var WorkGroupConfiguration_QueryResultsS3AccessGrantsConfiguration = &sWorkGroupConfiguration_QueryResultsS3AccessGrantsConfiguration
-var WorkGroupConfiguration_SystemTableStatuses = &sWorkGroupConfiguration_SystemTableStatuses
+var WorkGroupConfiguration = &soxNb
+var WorkGroupConfiguration_ResultConfiguration = &sArKx
+var WorkGroupConfiguration_ManagedQueryResultsConfiguration = &sOt5W
+var WorkGroupConfiguration_EnforceWorkGroupConfiguration = &stlAu
+var WorkGroupConfiguration_PublishCloudWatchMetricsEnabled = &s2uSL
+var WorkGroupConfiguration_BytesScannedCutoffPerQuery = &s4iYG
+var WorkGroupConfiguration_RequesterPaysEnabled = &sq9Ui
+var WorkGroupConfiguration_EngineVersion = &sXE3d
+var WorkGroupConfiguration_AdditionalConfiguration = &sJtOu
+var WorkGroupConfiguration_ExecutionRole = &s47uR
+var WorkGroupConfiguration_MonitoringConfiguration = &saQLK
+var WorkGroupConfiguration_EngineConfiguration = &ssI5B
+var WorkGroupConfiguration_CustomerContentEncryptionConfiguration = &s6qej
+var WorkGroupConfiguration_EnableMinimumEncryptionConfiguration = &slcH2
+var WorkGroupConfiguration_IdentityCenterConfiguration = &sdjEv
+var WorkGroupConfiguration_QueryResultsS3AccessGrantsConfiguration = &sUcde
+var WorkGroupConfiguration_SystemTableStatuses = &sHYIZ
 
-var WorkGroupConfigurationUpdates = &sWorkGroupConfigurationUpdates
-var WorkGroupConfigurationUpdates_EnforceWorkGroupConfiguration = &sWorkGroupConfigurationUpdates_EnforceWorkGroupConfiguration
-var WorkGroupConfigurationUpdates_ResultConfigurationUpdates = &sWorkGroupConfigurationUpdates_ResultConfigurationUpdates
-var WorkGroupConfigurationUpdates_ManagedQueryResultsConfigurationUpdates = &sWorkGroupConfigurationUpdates_ManagedQueryResultsConfigurationUpdates
-var WorkGroupConfigurationUpdates_PublishCloudWatchMetricsEnabled = &sWorkGroupConfigurationUpdates_PublishCloudWatchMetricsEnabled
-var WorkGroupConfigurationUpdates_BytesScannedCutoffPerQuery = &sWorkGroupConfigurationUpdates_BytesScannedCutoffPerQuery
-var WorkGroupConfigurationUpdates_RemoveBytesScannedCutoffPerQuery = &sWorkGroupConfigurationUpdates_RemoveBytesScannedCutoffPerQuery
-var WorkGroupConfigurationUpdates_RequesterPaysEnabled = &sWorkGroupConfigurationUpdates_RequesterPaysEnabled
-var WorkGroupConfigurationUpdates_EngineVersion = &sWorkGroupConfigurationUpdates_EngineVersion
-var WorkGroupConfigurationUpdates_RemoveCustomerContentEncryptionConfiguration = &sWorkGroupConfigurationUpdates_RemoveCustomerContentEncryptionConfiguration
-var WorkGroupConfigurationUpdates_AdditionalConfiguration = &sWorkGroupConfigurationUpdates_AdditionalConfiguration
-var WorkGroupConfigurationUpdates_ExecutionRole = &sWorkGroupConfigurationUpdates_ExecutionRole
-var WorkGroupConfigurationUpdates_CustomerContentEncryptionConfiguration = &sWorkGroupConfigurationUpdates_CustomerContentEncryptionConfiguration
-var WorkGroupConfigurationUpdates_EnableMinimumEncryptionConfiguration = &sWorkGroupConfigurationUpdates_EnableMinimumEncryptionConfiguration
-var WorkGroupConfigurationUpdates_QueryResultsS3AccessGrantsConfiguration = &sWorkGroupConfigurationUpdates_QueryResultsS3AccessGrantsConfiguration
-var WorkGroupConfigurationUpdates_MonitoringConfiguration = &sWorkGroupConfigurationUpdates_MonitoringConfiguration
-var WorkGroupConfigurationUpdates_EngineConfiguration = &sWorkGroupConfigurationUpdates_EngineConfiguration
+var WorkGroupConfigurationUpdates = &sk5dU
+var WorkGroupConfigurationUpdates_EnforceWorkGroupConfiguration = &sGFUa
+var WorkGroupConfigurationUpdates_ResultConfigurationUpdates = &s6Pcp
+var WorkGroupConfigurationUpdates_ManagedQueryResultsConfigurationUpdates = &svkEy
+var WorkGroupConfigurationUpdates_PublishCloudWatchMetricsEnabled = &saWPM
+var WorkGroupConfigurationUpdates_BytesScannedCutoffPerQuery = &smAbQ
+var WorkGroupConfigurationUpdates_RemoveBytesScannedCutoffPerQuery = &sXNc0
+var WorkGroupConfigurationUpdates_RequesterPaysEnabled = &shb7c
+var WorkGroupConfigurationUpdates_EngineVersion = &sSeXb
+var WorkGroupConfigurationUpdates_RemoveCustomerContentEncryptionConfiguration = &sgefx
+var WorkGroupConfigurationUpdates_AdditionalConfiguration = &stMrT
+var WorkGroupConfigurationUpdates_ExecutionRole = &sHelv
+var WorkGroupConfigurationUpdates_CustomerContentEncryptionConfiguration = &sBjve
+var WorkGroupConfigurationUpdates_EnableMinimumEncryptionConfiguration = &sU4Jp
+var WorkGroupConfigurationUpdates_QueryResultsS3AccessGrantsConfiguration = &sNIVz
+var WorkGroupConfigurationUpdates_MonitoringConfiguration = &saySR
+var WorkGroupConfigurationUpdates_EngineConfiguration = &sEG8J
 
-var _WorkGroupDescriptionString = &s_WorkGroupDescriptionString
+var _WorkGroupDescriptionString = &s3KWC
 
-var _WorkGroupName = &s_WorkGroupName
+var _WorkGroupName = &sfEoo
 
-var _WorkGroupNamesList = &s_WorkGroupNamesList
-var _WorkGroupNamesList_member = &s_WorkGroupNamesList_member
+var _WorkGroupNamesList = &swfvC
+var _WorkGroupNamesList_member = &sAUJp
 
-var _WorkGroupsList = &s_WorkGroupsList
-var _WorkGroupsList_member = &s_WorkGroupsList_member
+var _WorkGroupsList = &sGWFZ
+var _WorkGroupsList_member = &sFuqp
 
-var WorkGroupState = &sWorkGroupState
-var WorkGroupState_ENABLED = &sWorkGroupState_ENABLED
-var WorkGroupState_DISABLED = &sWorkGroupState_DISABLED
+var WorkGroupState = &s2xEc
+var WorkGroupState_ENABLED = &slqn3
+var WorkGroupState_DISABLED = &sdavz
 
-var WorkGroupSummary = &sWorkGroupSummary
-var WorkGroupSummary_Name = &sWorkGroupSummary_Name
-var WorkGroupSummary_State = &sWorkGroupSummary_State
-var WorkGroupSummary_Description = &sWorkGroupSummary_Description
-var WorkGroupSummary_CreationTime = &sWorkGroupSummary_CreationTime
-var WorkGroupSummary_EngineVersion = &sWorkGroupSummary_EngineVersion
-var WorkGroupSummary_IdentityCenterApplicationArn = &sWorkGroupSummary_IdentityCenterApplicationArn
+var WorkGroupSummary = &sqAdG
+var WorkGroupSummary_Name = &sDxID
+var WorkGroupSummary_State = &sNhQT
+var WorkGroupSummary_Description = &s5EPI
+var WorkGroupSummary_CreationTime = &s3i0v
+var WorkGroupSummary_EngineVersion = &scmpD
+var WorkGroupSummary_IdentityCenterApplicationArn = &sDczC
 
-var BatchGetNamedQueryInput = &sBatchGetNamedQueryInput
-var BatchGetNamedQueryInput_NamedQueryIds = &sBatchGetNamedQueryInput_NamedQueryIds
+var BatchGetNamedQueryInput = &s9lFc
+var BatchGetNamedQueryInput_NamedQueryIds = &seowy
 
-var BatchGetNamedQueryOutput = &sBatchGetNamedQueryOutput
-var BatchGetNamedQueryOutput_NamedQueries = &sBatchGetNamedQueryOutput_NamedQueries
-var BatchGetNamedQueryOutput_UnprocessedNamedQueryIds = &sBatchGetNamedQueryOutput_UnprocessedNamedQueryIds
+var BatchGetNamedQueryOutput = &sKR5S
+var BatchGetNamedQueryOutput_NamedQueries = &sGhd6
+var BatchGetNamedQueryOutput_UnprocessedNamedQueryIds = &scFpP
 
-var BatchGetPreparedStatementInput = &sBatchGetPreparedStatementInput
-var BatchGetPreparedStatementInput_PreparedStatementNames = &sBatchGetPreparedStatementInput_PreparedStatementNames
-var BatchGetPreparedStatementInput_WorkGroup = &sBatchGetPreparedStatementInput_WorkGroup
+var BatchGetPreparedStatementInput = &sIMqV
+var BatchGetPreparedStatementInput_PreparedStatementNames = &s43Un
+var BatchGetPreparedStatementInput_WorkGroup = &sF90b
 
-var BatchGetPreparedStatementOutput = &sBatchGetPreparedStatementOutput
-var BatchGetPreparedStatementOutput_PreparedStatements = &sBatchGetPreparedStatementOutput_PreparedStatements
-var BatchGetPreparedStatementOutput_UnprocessedPreparedStatementNames = &sBatchGetPreparedStatementOutput_UnprocessedPreparedStatementNames
+var BatchGetPreparedStatementOutput = &svgTR
+var BatchGetPreparedStatementOutput_PreparedStatements = &sssjU
+var BatchGetPreparedStatementOutput_UnprocessedPreparedStatementNames = &sSUI7
 
-var BatchGetQueryExecutionInput = &sBatchGetQueryExecutionInput
-var BatchGetQueryExecutionInput_QueryExecutionIds = &sBatchGetQueryExecutionInput_QueryExecutionIds
+var BatchGetQueryExecutionInput = &s336s
+var BatchGetQueryExecutionInput_QueryExecutionIds = &sWfGy
 
-var BatchGetQueryExecutionOutput = &sBatchGetQueryExecutionOutput
-var BatchGetQueryExecutionOutput_QueryExecutions = &sBatchGetQueryExecutionOutput_QueryExecutions
-var BatchGetQueryExecutionOutput_UnprocessedQueryExecutionIds = &sBatchGetQueryExecutionOutput_UnprocessedQueryExecutionIds
+var BatchGetQueryExecutionOutput = &scG5m
+var BatchGetQueryExecutionOutput_QueryExecutions = &sMrUS
+var BatchGetQueryExecutionOutput_UnprocessedQueryExecutionIds = &sMGMi
 
-var CancelCapacityReservationInput = &sCancelCapacityReservationInput
-var CancelCapacityReservationInput_Name = &sCancelCapacityReservationInput_Name
+var CancelCapacityReservationInput = &sYr3L
+var CancelCapacityReservationInput_Name = &sTHar
 
-var CancelCapacityReservationOutput = &sCancelCapacityReservationOutput
+var CancelCapacityReservationOutput = &seijW
 
-var CreateCapacityReservationInput = &sCreateCapacityReservationInput
-var CreateCapacityReservationInput_TargetDpus = &sCreateCapacityReservationInput_TargetDpus
-var CreateCapacityReservationInput_Name = &sCreateCapacityReservationInput_Name
-var CreateCapacityReservationInput_Tags = &sCreateCapacityReservationInput_Tags
+var CreateCapacityReservationInput = &sF0Ee
+var CreateCapacityReservationInput_TargetDpus = &s5koK
+var CreateCapacityReservationInput_Name = &smJzH
+var CreateCapacityReservationInput_Tags = &sqYpL
 
-var CreateCapacityReservationOutput = &sCreateCapacityReservationOutput
+var CreateCapacityReservationOutput = &suuRZ
 
-var CreateDataCatalogInput = &sCreateDataCatalogInput
-var CreateDataCatalogInput_Name = &sCreateDataCatalogInput_Name
-var CreateDataCatalogInput_Type = &sCreateDataCatalogInput_Type
-var CreateDataCatalogInput_Description = &sCreateDataCatalogInput_Description
-var CreateDataCatalogInput_Parameters = &sCreateDataCatalogInput_Parameters
-var CreateDataCatalogInput_Tags = &sCreateDataCatalogInput_Tags
+var CreateDataCatalogInput = &sxO2p
+var CreateDataCatalogInput_Name = &srSAh
+var CreateDataCatalogInput_Type = &sgxKI
+var CreateDataCatalogInput_Description = &svrqm
+var CreateDataCatalogInput_Parameters = &sSYOA
+var CreateDataCatalogInput_Tags = &slV8Y
 
-var CreateDataCatalogOutput = &sCreateDataCatalogOutput
-var CreateDataCatalogOutput_DataCatalog = &sCreateDataCatalogOutput_DataCatalog
+var CreateDataCatalogOutput = &sg2nx
+var CreateDataCatalogOutput_DataCatalog = &sSaZY
 
-var CreateNamedQueryInput = &sCreateNamedQueryInput
-var CreateNamedQueryInput_Name = &sCreateNamedQueryInput_Name
-var CreateNamedQueryInput_Description = &sCreateNamedQueryInput_Description
-var CreateNamedQueryInput_Database = &sCreateNamedQueryInput_Database
-var CreateNamedQueryInput_QueryString = &sCreateNamedQueryInput_QueryString
-var CreateNamedQueryInput_ClientRequestToken = &sCreateNamedQueryInput_ClientRequestToken
-var CreateNamedQueryInput_WorkGroup = &sCreateNamedQueryInput_WorkGroup
+var CreateNamedQueryInput = &sEV1V
+var CreateNamedQueryInput_Name = &sJHom
+var CreateNamedQueryInput_Description = &sNWdd
+var CreateNamedQueryInput_Database = &sgDgU
+var CreateNamedQueryInput_QueryString = &sHKqx
+var CreateNamedQueryInput_ClientRequestToken = &sodUU
+var CreateNamedQueryInput_WorkGroup = &sKbNa
 
-var CreateNamedQueryOutput = &sCreateNamedQueryOutput
-var CreateNamedQueryOutput_NamedQueryId = &sCreateNamedQueryOutput_NamedQueryId
+var CreateNamedQueryOutput = &s6Mia
+var CreateNamedQueryOutput_NamedQueryId = &sbvlW
 
-var CreateNotebookInput = &sCreateNotebookInput
-var CreateNotebookInput_WorkGroup = &sCreateNotebookInput_WorkGroup
-var CreateNotebookInput_Name = &sCreateNotebookInput_Name
-var CreateNotebookInput_ClientRequestToken = &sCreateNotebookInput_ClientRequestToken
+var CreateNotebookInput = &s8J0Z
+var CreateNotebookInput_WorkGroup = &s1iq8
+var CreateNotebookInput_Name = &snWkh
+var CreateNotebookInput_ClientRequestToken = &sLVc6
 
-var CreateNotebookOutput = &sCreateNotebookOutput
-var CreateNotebookOutput_NotebookId = &sCreateNotebookOutput_NotebookId
+var CreateNotebookOutput = &srJaI
+var CreateNotebookOutput_NotebookId = &sI9jq
 
-var CreatePreparedStatementInput = &sCreatePreparedStatementInput
-var CreatePreparedStatementInput_StatementName = &sCreatePreparedStatementInput_StatementName
-var CreatePreparedStatementInput_WorkGroup = &sCreatePreparedStatementInput_WorkGroup
-var CreatePreparedStatementInput_QueryStatement = &sCreatePreparedStatementInput_QueryStatement
-var CreatePreparedStatementInput_Description = &sCreatePreparedStatementInput_Description
+var CreatePreparedStatementInput = &s6lvf
+var CreatePreparedStatementInput_StatementName = &sNG2P
+var CreatePreparedStatementInput_WorkGroup = &sic1n
+var CreatePreparedStatementInput_QueryStatement = &sgI5t
+var CreatePreparedStatementInput_Description = &sRsVZ
 
-var CreatePreparedStatementOutput = &sCreatePreparedStatementOutput
+var CreatePreparedStatementOutput = &sYKAj
 
-var CreatePresignedNotebookUrlRequest = &sCreatePresignedNotebookUrlRequest
-var CreatePresignedNotebookUrlRequest_SessionId = &sCreatePresignedNotebookUrlRequest_SessionId
+var CreatePresignedNotebookUrlRequest = &sOPOf
+var CreatePresignedNotebookUrlRequest_SessionId = &s2pwA
 
-var CreatePresignedNotebookUrlResponse = &sCreatePresignedNotebookUrlResponse
-var CreatePresignedNotebookUrlResponse_NotebookUrl = &sCreatePresignedNotebookUrlResponse_NotebookUrl
-var CreatePresignedNotebookUrlResponse_AuthToken = &sCreatePresignedNotebookUrlResponse_AuthToken
-var CreatePresignedNotebookUrlResponse_AuthTokenExpirationTime = &sCreatePresignedNotebookUrlResponse_AuthTokenExpirationTime
+var CreatePresignedNotebookUrlResponse = &sIMsA
+var CreatePresignedNotebookUrlResponse_NotebookUrl = &s6myi
+var CreatePresignedNotebookUrlResponse_AuthToken = &suHky
+var CreatePresignedNotebookUrlResponse_AuthTokenExpirationTime = &sARpE
 
-var CreateSystemTableConfigurationInput = &sCreateSystemTableConfigurationInput
-var CreateSystemTableConfigurationInput_ClientRequestToken = &sCreateSystemTableConfigurationInput_ClientRequestToken
-var CreateSystemTableConfigurationInput_TableName = &sCreateSystemTableConfigurationInput_TableName
-var CreateSystemTableConfigurationInput_KmsKeyArn = &sCreateSystemTableConfigurationInput_KmsKeyArn
-var CreateSystemTableConfigurationInput_Tags = &sCreateSystemTableConfigurationInput_Tags
+var CreateSystemTableConfigurationInput = &se1In
+var CreateSystemTableConfigurationInput_ClientRequestToken = &sAV4O
+var CreateSystemTableConfigurationInput_TableName = &s0ijD
+var CreateSystemTableConfigurationInput_KmsKeyArn = &safBY
+var CreateSystemTableConfigurationInput_Tags = &sqFDc
 
-var CreateSystemTableConfigurationOutput = &sCreateSystemTableConfigurationOutput
-var CreateSystemTableConfigurationOutput_TableName = &sCreateSystemTableConfigurationOutput_TableName
-var CreateSystemTableConfigurationOutput_KmsKeyArn = &sCreateSystemTableConfigurationOutput_KmsKeyArn
-var CreateSystemTableConfigurationOutput_CreatedAt = &sCreateSystemTableConfigurationOutput_CreatedAt
-var CreateSystemTableConfigurationOutput_LastModifiedAt = &sCreateSystemTableConfigurationOutput_LastModifiedAt
+var CreateSystemTableConfigurationOutput = &sIRRY
+var CreateSystemTableConfigurationOutput_TableName = &s1wRf
+var CreateSystemTableConfigurationOutput_KmsKeyArn = &sCQWm
+var CreateSystemTableConfigurationOutput_CreatedAt = &sItBA
+var CreateSystemTableConfigurationOutput_LastModifiedAt = &sDyJd
 
-var CreateWorkGroupInput = &sCreateWorkGroupInput
-var CreateWorkGroupInput_Name = &sCreateWorkGroupInput_Name
-var CreateWorkGroupInput_Configuration = &sCreateWorkGroupInput_Configuration
-var CreateWorkGroupInput_Description = &sCreateWorkGroupInput_Description
-var CreateWorkGroupInput_Tags = &sCreateWorkGroupInput_Tags
+var CreateWorkGroupInput = &sRBSq
+var CreateWorkGroupInput_Name = &sHcoZ
+var CreateWorkGroupInput_Configuration = &s5zZV
+var CreateWorkGroupInput_Description = &stcmz
+var CreateWorkGroupInput_Tags = &srqVq
 
-var CreateWorkGroupOutput = &sCreateWorkGroupOutput
+var CreateWorkGroupOutput = &sY6Es
 
-var DeleteCapacityReservationInput = &sDeleteCapacityReservationInput
-var DeleteCapacityReservationInput_Name = &sDeleteCapacityReservationInput_Name
+var DeleteCapacityReservationInput = &snLsl
+var DeleteCapacityReservationInput_Name = &sICBC
 
-var DeleteCapacityReservationOutput = &sDeleteCapacityReservationOutput
+var DeleteCapacityReservationOutput = &spBrt
 
-var DeleteDataCatalogInput = &sDeleteDataCatalogInput
-var DeleteDataCatalogInput_Name = &sDeleteDataCatalogInput_Name
-var DeleteDataCatalogInput_DeleteCatalogOnly = &sDeleteDataCatalogInput_DeleteCatalogOnly
+var DeleteDataCatalogInput = &sCbUv
+var DeleteDataCatalogInput_Name = &sUmL1
+var DeleteDataCatalogInput_DeleteCatalogOnly = &sriSu
 
-var DeleteDataCatalogOutput = &sDeleteDataCatalogOutput
-var DeleteDataCatalogOutput_DataCatalog = &sDeleteDataCatalogOutput_DataCatalog
+var DeleteDataCatalogOutput = &s135P
+var DeleteDataCatalogOutput_DataCatalog = &sGO3z
 
-var DeleteNamedQueryInput = &sDeleteNamedQueryInput
-var DeleteNamedQueryInput_NamedQueryId = &sDeleteNamedQueryInput_NamedQueryId
+var DeleteNamedQueryInput = &sXz8v
+var DeleteNamedQueryInput_NamedQueryId = &s4PhR
 
-var DeleteNamedQueryOutput = &sDeleteNamedQueryOutput
+var DeleteNamedQueryOutput = &sXLwR
 
-var DeleteNotebookInput = &sDeleteNotebookInput
-var DeleteNotebookInput_NotebookId = &sDeleteNotebookInput_NotebookId
+var DeleteNotebookInput = &sKNut
+var DeleteNotebookInput_NotebookId = &stYf4
 
-var DeleteNotebookOutput = &sDeleteNotebookOutput
+var DeleteNotebookOutput = &sdq6Y
 
-var DeletePreparedStatementInput = &sDeletePreparedStatementInput
-var DeletePreparedStatementInput_StatementName = &sDeletePreparedStatementInput_StatementName
-var DeletePreparedStatementInput_WorkGroup = &sDeletePreparedStatementInput_WorkGroup
+var DeletePreparedStatementInput = &szq9U
+var DeletePreparedStatementInput_StatementName = &sXytM
+var DeletePreparedStatementInput_WorkGroup = &sCqgI
 
-var DeletePreparedStatementOutput = &sDeletePreparedStatementOutput
+var DeletePreparedStatementOutput = &sePfP
 
-var DeleteSystemTableConfigurationInput = &sDeleteSystemTableConfigurationInput
-var DeleteSystemTableConfigurationInput_TableName = &sDeleteSystemTableConfigurationInput_TableName
+var DeleteSystemTableConfigurationInput = &sCdbR
+var DeleteSystemTableConfigurationInput_TableName = &sJp0d
 
-var DeleteSystemTableConfigurationOutput = &sDeleteSystemTableConfigurationOutput
+var DeleteSystemTableConfigurationOutput = &sret6
 
-var DeleteWorkGroupInput = &sDeleteWorkGroupInput
-var DeleteWorkGroupInput_WorkGroup = &sDeleteWorkGroupInput_WorkGroup
-var DeleteWorkGroupInput_RecursiveDeleteOption = &sDeleteWorkGroupInput_RecursiveDeleteOption
+var DeleteWorkGroupInput = &ss85v
+var DeleteWorkGroupInput_WorkGroup = &sIqSh
+var DeleteWorkGroupInput_RecursiveDeleteOption = &sNQBD
 
-var DeleteWorkGroupOutput = &sDeleteWorkGroupOutput
+var DeleteWorkGroupOutput = &sonlJ
 
-var ExportNotebookInput = &sExportNotebookInput
-var ExportNotebookInput_NotebookId = &sExportNotebookInput_NotebookId
+var ExportNotebookInput = &sItRd
+var ExportNotebookInput_NotebookId = &skIjn
 
-var ExportNotebookOutput = &sExportNotebookOutput
-var ExportNotebookOutput_NotebookMetadata = &sExportNotebookOutput_NotebookMetadata
-var ExportNotebookOutput_Payload = &sExportNotebookOutput_Payload
+var ExportNotebookOutput = &szxIK
+var ExportNotebookOutput_NotebookMetadata = &sdCv4
+var ExportNotebookOutput_Payload = &sv4Ua
 
-var GetCalculationExecutionCodeRequest = &sGetCalculationExecutionCodeRequest
-var GetCalculationExecutionCodeRequest_CalculationExecutionId = &sGetCalculationExecutionCodeRequest_CalculationExecutionId
+var GetCalculationExecutionCodeRequest = &sQ9Zh
+var GetCalculationExecutionCodeRequest_CalculationExecutionId = &sseZy
 
-var GetCalculationExecutionCodeResponse = &sGetCalculationExecutionCodeResponse
-var GetCalculationExecutionCodeResponse_CodeBlock = &sGetCalculationExecutionCodeResponse_CodeBlock
+var GetCalculationExecutionCodeResponse = &siDxO
+var GetCalculationExecutionCodeResponse_CodeBlock = &s0TZR
 
-var GetCalculationExecutionRequest = &sGetCalculationExecutionRequest
-var GetCalculationExecutionRequest_CalculationExecutionId = &sGetCalculationExecutionRequest_CalculationExecutionId
+var GetCalculationExecutionRequest = &syAKX
+var GetCalculationExecutionRequest_CalculationExecutionId = &s4RI9
 
-var GetCalculationExecutionResponse = &sGetCalculationExecutionResponse
-var GetCalculationExecutionResponse_CalculationExecutionId = &sGetCalculationExecutionResponse_CalculationExecutionId
-var GetCalculationExecutionResponse_SessionId = &sGetCalculationExecutionResponse_SessionId
-var GetCalculationExecutionResponse_Description = &sGetCalculationExecutionResponse_Description
-var GetCalculationExecutionResponse_WorkingDirectory = &sGetCalculationExecutionResponse_WorkingDirectory
-var GetCalculationExecutionResponse_Status = &sGetCalculationExecutionResponse_Status
-var GetCalculationExecutionResponse_Statistics = &sGetCalculationExecutionResponse_Statistics
-var GetCalculationExecutionResponse_Result = &sGetCalculationExecutionResponse_Result
+var GetCalculationExecutionResponse = &sM41A
+var GetCalculationExecutionResponse_CalculationExecutionId = &svoLw
+var GetCalculationExecutionResponse_SessionId = &sujzq
+var GetCalculationExecutionResponse_Description = &s1Nkp
+var GetCalculationExecutionResponse_WorkingDirectory = &s9pZd
+var GetCalculationExecutionResponse_Status = &s19Jn
+var GetCalculationExecutionResponse_Statistics = &sQCT4
+var GetCalculationExecutionResponse_Result = &s619D
 
-var GetCalculationExecutionStatusRequest = &sGetCalculationExecutionStatusRequest
-var GetCalculationExecutionStatusRequest_CalculationExecutionId = &sGetCalculationExecutionStatusRequest_CalculationExecutionId
+var GetCalculationExecutionStatusRequest = &sH4Ez
+var GetCalculationExecutionStatusRequest_CalculationExecutionId = &sUiTO
 
-var GetCalculationExecutionStatusResponse = &sGetCalculationExecutionStatusResponse
-var GetCalculationExecutionStatusResponse_Status = &sGetCalculationExecutionStatusResponse_Status
-var GetCalculationExecutionStatusResponse_Statistics = &sGetCalculationExecutionStatusResponse_Statistics
+var GetCalculationExecutionStatusResponse = &sBbeS
+var GetCalculationExecutionStatusResponse_Status = &svJ8y
+var GetCalculationExecutionStatusResponse_Statistics = &sBhIA
 
-var GetCapacityAssignmentConfigurationInput = &sGetCapacityAssignmentConfigurationInput
-var GetCapacityAssignmentConfigurationInput_CapacityReservationName = &sGetCapacityAssignmentConfigurationInput_CapacityReservationName
+var GetCapacityAssignmentConfigurationInput = &sbB8n
+var GetCapacityAssignmentConfigurationInput_CapacityReservationName = &sWO6t
 
-var GetCapacityAssignmentConfigurationOutput = &sGetCapacityAssignmentConfigurationOutput
-var GetCapacityAssignmentConfigurationOutput_CapacityAssignmentConfiguration = &sGetCapacityAssignmentConfigurationOutput_CapacityAssignmentConfiguration
+var GetCapacityAssignmentConfigurationOutput = &sefUF
+var GetCapacityAssignmentConfigurationOutput_CapacityAssignmentConfiguration = &s6v8o
 
-var GetCapacityReservationInput = &sGetCapacityReservationInput
-var GetCapacityReservationInput_Name = &sGetCapacityReservationInput_Name
+var GetCapacityReservationInput = &sY0Cu
+var GetCapacityReservationInput_Name = &sXyw2
 
-var GetCapacityReservationOutput = &sGetCapacityReservationOutput
-var GetCapacityReservationOutput_CapacityReservation = &sGetCapacityReservationOutput_CapacityReservation
+var GetCapacityReservationOutput = &sQkKt
+var GetCapacityReservationOutput_CapacityReservation = &sa5th
 
-var GetDatabaseInput = &sGetDatabaseInput
-var GetDatabaseInput_CatalogName = &sGetDatabaseInput_CatalogName
-var GetDatabaseInput_DatabaseName = &sGetDatabaseInput_DatabaseName
-var GetDatabaseInput_WorkGroup = &sGetDatabaseInput_WorkGroup
+var GetDatabaseInput = &swqu8
+var GetDatabaseInput_CatalogName = &sT8Kr
+var GetDatabaseInput_DatabaseName = &sfEHZ
+var GetDatabaseInput_WorkGroup = &sRBBR
 
-var GetDatabaseOutput = &sGetDatabaseOutput
-var GetDatabaseOutput_Database = &sGetDatabaseOutput_Database
+var GetDatabaseOutput = &sSqtf
+var GetDatabaseOutput_Database = &szBKT
 
-var GetDataCatalogInput = &sGetDataCatalogInput
-var GetDataCatalogInput_Name = &sGetDataCatalogInput_Name
-var GetDataCatalogInput_WorkGroup = &sGetDataCatalogInput_WorkGroup
+var GetDataCatalogInput = &sRnHA
+var GetDataCatalogInput_Name = &sY677
+var GetDataCatalogInput_WorkGroup = &s5625
 
-var GetDataCatalogOutput = &sGetDataCatalogOutput
-var GetDataCatalogOutput_DataCatalog = &sGetDataCatalogOutput_DataCatalog
+var GetDataCatalogOutput = &sOcMA
+var GetDataCatalogOutput_DataCatalog = &sXHlV
 
-var GetNamedQueryInput = &sGetNamedQueryInput
-var GetNamedQueryInput_NamedQueryId = &sGetNamedQueryInput_NamedQueryId
+var GetNamedQueryInput = &soXI0
+var GetNamedQueryInput_NamedQueryId = &sSNMD
 
-var GetNamedQueryOutput = &sGetNamedQueryOutput
-var GetNamedQueryOutput_NamedQuery = &sGetNamedQueryOutput_NamedQuery
+var GetNamedQueryOutput = &s3FHa
+var GetNamedQueryOutput_NamedQuery = &stXPK
 
-var GetNotebookMetadataInput = &sGetNotebookMetadataInput
-var GetNotebookMetadataInput_NotebookId = &sGetNotebookMetadataInput_NotebookId
+var GetNotebookMetadataInput = &snBFs
+var GetNotebookMetadataInput_NotebookId = &sM1f5
 
-var GetNotebookMetadataOutput = &sGetNotebookMetadataOutput
-var GetNotebookMetadataOutput_NotebookMetadata = &sGetNotebookMetadataOutput_NotebookMetadata
+var GetNotebookMetadataOutput = &semzd
+var GetNotebookMetadataOutput_NotebookMetadata = &ssv40
 
-var GetPreparedStatementInput = &sGetPreparedStatementInput
-var GetPreparedStatementInput_StatementName = &sGetPreparedStatementInput_StatementName
-var GetPreparedStatementInput_WorkGroup = &sGetPreparedStatementInput_WorkGroup
+var GetPreparedStatementInput = &sKH6B
+var GetPreparedStatementInput_StatementName = &sO0qd
+var GetPreparedStatementInput_WorkGroup = &sGpjx
 
-var GetPreparedStatementOutput = &sGetPreparedStatementOutput
-var GetPreparedStatementOutput_PreparedStatement = &sGetPreparedStatementOutput_PreparedStatement
+var GetPreparedStatementOutput = &sK2xx
+var GetPreparedStatementOutput_PreparedStatement = &sA6mK
 
-var GetQueryExecutionInput = &sGetQueryExecutionInput
-var GetQueryExecutionInput_QueryExecutionId = &sGetQueryExecutionInput_QueryExecutionId
+var GetQueryExecutionInput = &sRyln
+var GetQueryExecutionInput_QueryExecutionId = &sum9f
 
-var GetQueryExecutionOutput = &sGetQueryExecutionOutput
-var GetQueryExecutionOutput_QueryExecution = &sGetQueryExecutionOutput_QueryExecution
+var GetQueryExecutionOutput = &s3GiC
+var GetQueryExecutionOutput_QueryExecution = &smxPu
 
-var GetQueryResultsInput = &sGetQueryResultsInput
-var GetQueryResultsInput_QueryExecutionId = &sGetQueryResultsInput_QueryExecutionId
-var GetQueryResultsInput_NextToken = &sGetQueryResultsInput_NextToken
-var GetQueryResultsInput_MaxResults = &sGetQueryResultsInput_MaxResults
-var GetQueryResultsInput_QueryResultType = &sGetQueryResultsInput_QueryResultType
+var GetQueryResultsInput = &sV0pi
+var GetQueryResultsInput_QueryExecutionId = &s1IsZ
+var GetQueryResultsInput_NextToken = &sAP7B
+var GetQueryResultsInput_MaxResults = &s5Wxs
+var GetQueryResultsInput_QueryResultType = &sBNeH
 
-var GetQueryResultsOutput = &sGetQueryResultsOutput
-var GetQueryResultsOutput_UpdateCount = &sGetQueryResultsOutput_UpdateCount
-var GetQueryResultsOutput_ResultSet = &sGetQueryResultsOutput_ResultSet
-var GetQueryResultsOutput_NextToken = &sGetQueryResultsOutput_NextToken
+var GetQueryResultsOutput = &s8998
+var GetQueryResultsOutput_UpdateCount = &s4NJe
+var GetQueryResultsOutput_ResultSet = &sUabo
+var GetQueryResultsOutput_NextToken = &sG6T2
 
-var GetQueryResultStreamInput = &sGetQueryResultStreamInput
-var GetQueryResultStreamInput_QueryExecutionId = &sGetQueryResultStreamInput_QueryExecutionId
-var GetQueryResultStreamInput_Range = &sGetQueryResultStreamInput_Range
+var GetQueryResultStreamInput = &shozE
+var GetQueryResultStreamInput_QueryExecutionId = &srKSv
+var GetQueryResultStreamInput_Range = &sex2I
 
-var GetQueryResultStreamOutput = &sGetQueryResultStreamOutput
-var GetQueryResultStreamOutput_Body = &sGetQueryResultStreamOutput_Body
-var GetQueryResultStreamOutput_ContentType = &sGetQueryResultStreamOutput_ContentType
-var GetQueryResultStreamOutput_ContentRange = &sGetQueryResultStreamOutput_ContentRange
-var GetQueryResultStreamOutput_AcceptRanges = &sGetQueryResultStreamOutput_AcceptRanges
+var GetQueryResultStreamOutput = &szgnz
+var GetQueryResultStreamOutput_Body = &sMhqv
+var GetQueryResultStreamOutput_ContentType = &sJbRB
+var GetQueryResultStreamOutput_ContentRange = &sCD82
+var GetQueryResultStreamOutput_AcceptRanges = &sPLJM
 
-var GetQueryRuntimeStatisticsInput = &sGetQueryRuntimeStatisticsInput
-var GetQueryRuntimeStatisticsInput_QueryExecutionId = &sGetQueryRuntimeStatisticsInput_QueryExecutionId
+var GetQueryRuntimeStatisticsInput = &sdVzJ
+var GetQueryRuntimeStatisticsInput_QueryExecutionId = &sAlYV
 
-var GetQueryRuntimeStatisticsOutput = &sGetQueryRuntimeStatisticsOutput
-var GetQueryRuntimeStatisticsOutput_QueryRuntimeStatistics = &sGetQueryRuntimeStatisticsOutput_QueryRuntimeStatistics
+var GetQueryRuntimeStatisticsOutput = &s5HjN
+var GetQueryRuntimeStatisticsOutput_QueryRuntimeStatistics = &sNU8a
 
-var GetResourceDashboardRequest = &sGetResourceDashboardRequest
-var GetResourceDashboardRequest_ResourceARN = &sGetResourceDashboardRequest_ResourceARN
+var GetResourceDashboardRequest = &s28xu
+var GetResourceDashboardRequest_ResourceARN = &szNfM
 
-var GetResourceDashboardResponse = &sGetResourceDashboardResponse
-var GetResourceDashboardResponse_Url = &sGetResourceDashboardResponse_Url
+var GetResourceDashboardResponse = &steXV
+var GetResourceDashboardResponse_Url = &s3NGl
 
-var GetSessionEndpointRequest = &sGetSessionEndpointRequest
-var GetSessionEndpointRequest_SessionId = &sGetSessionEndpointRequest_SessionId
+var GetSessionEndpointRequest = &stsmH
+var GetSessionEndpointRequest_SessionId = &stEAf
 
-var GetSessionEndpointResponse = &sGetSessionEndpointResponse
-var GetSessionEndpointResponse_EndpointUrl = &sGetSessionEndpointResponse_EndpointUrl
-var GetSessionEndpointResponse_AuthToken = &sGetSessionEndpointResponse_AuthToken
-var GetSessionEndpointResponse_AuthTokenExpirationTime = &sGetSessionEndpointResponse_AuthTokenExpirationTime
+var GetSessionEndpointResponse = &sBYnc
+var GetSessionEndpointResponse_EndpointUrl = &sIpXk
+var GetSessionEndpointResponse_AuthToken = &sTHcI
+var GetSessionEndpointResponse_AuthTokenExpirationTime = &sYUcU
 
-var GetSessionRequest = &sGetSessionRequest
-var GetSessionRequest_SessionId = &sGetSessionRequest_SessionId
+var GetSessionRequest = &sNEXQ
+var GetSessionRequest_SessionId = &sxEt0
 
-var GetSessionResponse = &sGetSessionResponse
-var GetSessionResponse_SessionId = &sGetSessionResponse_SessionId
-var GetSessionResponse_Description = &sGetSessionResponse_Description
-var GetSessionResponse_WorkGroup = &sGetSessionResponse_WorkGroup
-var GetSessionResponse_EngineVersion = &sGetSessionResponse_EngineVersion
-var GetSessionResponse_EngineConfiguration = &sGetSessionResponse_EngineConfiguration
-var GetSessionResponse_NotebookVersion = &sGetSessionResponse_NotebookVersion
-var GetSessionResponse_MonitoringConfiguration = &sGetSessionResponse_MonitoringConfiguration
-var GetSessionResponse_SessionConfiguration = &sGetSessionResponse_SessionConfiguration
-var GetSessionResponse_Status = &sGetSessionResponse_Status
-var GetSessionResponse_Statistics = &sGetSessionResponse_Statistics
+var GetSessionResponse = &s1wt8
+var GetSessionResponse_SessionId = &shmAm
+var GetSessionResponse_Description = &smiXZ
+var GetSessionResponse_WorkGroup = &sFxPg
+var GetSessionResponse_EngineVersion = &sZq1L
+var GetSessionResponse_EngineConfiguration = &s5R7c
+var GetSessionResponse_NotebookVersion = &sY8ac
+var GetSessionResponse_MonitoringConfiguration = &soVBM
+var GetSessionResponse_SessionConfiguration = &sD06W
+var GetSessionResponse_Status = &s4Y2r
+var GetSessionResponse_Statistics = &sj5Ev
 
-var GetSessionStatusRequest = &sGetSessionStatusRequest
-var GetSessionStatusRequest_SessionId = &sGetSessionStatusRequest_SessionId
+var GetSessionStatusRequest = &sKrkO
+var GetSessionStatusRequest_SessionId = &svzuA
 
-var GetSessionStatusResponse = &sGetSessionStatusResponse
-var GetSessionStatusResponse_SessionId = &sGetSessionStatusResponse_SessionId
-var GetSessionStatusResponse_Status = &sGetSessionStatusResponse_Status
+var GetSessionStatusResponse = &soB6K
+var GetSessionStatusResponse_SessionId = &sMwdC
+var GetSessionStatusResponse_Status = &sPdbc
 
-var GetSystemTableConfigurationInput = &sGetSystemTableConfigurationInput
-var GetSystemTableConfigurationInput_TableName = &sGetSystemTableConfigurationInput_TableName
+var GetSystemTableConfigurationInput = &sdiXF
+var GetSystemTableConfigurationInput_TableName = &suQ3a
 
-var GetSystemTableConfigurationOutput = &sGetSystemTableConfigurationOutput
-var GetSystemTableConfigurationOutput_TableName = &sGetSystemTableConfigurationOutput_TableName
-var GetSystemTableConfigurationOutput_KmsKeyArn = &sGetSystemTableConfigurationOutput_KmsKeyArn
-var GetSystemTableConfigurationOutput_CreatedAt = &sGetSystemTableConfigurationOutput_CreatedAt
-var GetSystemTableConfigurationOutput_LastModifiedAt = &sGetSystemTableConfigurationOutput_LastModifiedAt
+var GetSystemTableConfigurationOutput = &svITE
+var GetSystemTableConfigurationOutput_TableName = &svuAO
+var GetSystemTableConfigurationOutput_KmsKeyArn = &sNRXq
+var GetSystemTableConfigurationOutput_CreatedAt = &sVHeb
+var GetSystemTableConfigurationOutput_LastModifiedAt = &snnCp
 
-var GetTableMetadataInput = &sGetTableMetadataInput
-var GetTableMetadataInput_CatalogName = &sGetTableMetadataInput_CatalogName
-var GetTableMetadataInput_DatabaseName = &sGetTableMetadataInput_DatabaseName
-var GetTableMetadataInput_TableName = &sGetTableMetadataInput_TableName
-var GetTableMetadataInput_WorkGroup = &sGetTableMetadataInput_WorkGroup
+var GetTableMetadataInput = &s1BVt
+var GetTableMetadataInput_CatalogName = &sm7tf
+var GetTableMetadataInput_DatabaseName = &sbhRv
+var GetTableMetadataInput_TableName = &sl7Ti
+var GetTableMetadataInput_WorkGroup = &sfOas
 
-var GetTableMetadataOutput = &sGetTableMetadataOutput
-var GetTableMetadataOutput_TableMetadata = &sGetTableMetadataOutput_TableMetadata
+var GetTableMetadataOutput = &sIHtL
+var GetTableMetadataOutput_TableMetadata = &sgFKX
 
-var GetWorkGroupInput = &sGetWorkGroupInput
-var GetWorkGroupInput_WorkGroup = &sGetWorkGroupInput_WorkGroup
+var GetWorkGroupInput = &s2mZQ
+var GetWorkGroupInput_WorkGroup = &si2s4
 
-var GetWorkGroupOutput = &sGetWorkGroupOutput
-var GetWorkGroupOutput_WorkGroup = &sGetWorkGroupOutput_WorkGroup
+var GetWorkGroupOutput = &sHOon
+var GetWorkGroupOutput_WorkGroup = &sqOgZ
 
-var ImportNotebookInput = &sImportNotebookInput
-var ImportNotebookInput_WorkGroup = &sImportNotebookInput_WorkGroup
-var ImportNotebookInput_Name = &sImportNotebookInput_Name
-var ImportNotebookInput_Payload = &sImportNotebookInput_Payload
-var ImportNotebookInput_Type = &sImportNotebookInput_Type
-var ImportNotebookInput_NotebookS3LocationUri = &sImportNotebookInput_NotebookS3LocationUri
-var ImportNotebookInput_ClientRequestToken = &sImportNotebookInput_ClientRequestToken
+var ImportNotebookInput = &s4Nh8
+var ImportNotebookInput_WorkGroup = &s2Eur
+var ImportNotebookInput_Name = &sMsBc
+var ImportNotebookInput_Payload = &smjYS
+var ImportNotebookInput_Type = &sgrjJ
+var ImportNotebookInput_NotebookS3LocationUri = &sNoHZ
+var ImportNotebookInput_ClientRequestToken = &sz4rF
 
-var ImportNotebookOutput = &sImportNotebookOutput
-var ImportNotebookOutput_NotebookId = &sImportNotebookOutput_NotebookId
+var ImportNotebookOutput = &sNV6g
+var ImportNotebookOutput_NotebookId = &s89zG
 
-var ListApplicationDPUSizesInput = &sListApplicationDPUSizesInput
-var ListApplicationDPUSizesInput_MaxResults = &sListApplicationDPUSizesInput_MaxResults
-var ListApplicationDPUSizesInput_NextToken = &sListApplicationDPUSizesInput_NextToken
+var ListApplicationDPUSizesInput = &sBko6
+var ListApplicationDPUSizesInput_MaxResults = &sUk15
+var ListApplicationDPUSizesInput_NextToken = &syskT
 
-var ListApplicationDPUSizesOutput = &sListApplicationDPUSizesOutput
-var ListApplicationDPUSizesOutput_ApplicationDPUSizes = &sListApplicationDPUSizesOutput_ApplicationDPUSizes
-var ListApplicationDPUSizesOutput_NextToken = &sListApplicationDPUSizesOutput_NextToken
+var ListApplicationDPUSizesOutput = &soizn
+var ListApplicationDPUSizesOutput_ApplicationDPUSizes = &satx7
+var ListApplicationDPUSizesOutput_NextToken = &s3fsG
 
-var ListCalculationExecutionsRequest = &sListCalculationExecutionsRequest
-var ListCalculationExecutionsRequest_SessionId = &sListCalculationExecutionsRequest_SessionId
-var ListCalculationExecutionsRequest_StateFilter = &sListCalculationExecutionsRequest_StateFilter
-var ListCalculationExecutionsRequest_MaxResults = &sListCalculationExecutionsRequest_MaxResults
-var ListCalculationExecutionsRequest_NextToken = &sListCalculationExecutionsRequest_NextToken
+var ListCalculationExecutionsRequest = &szV0O
+var ListCalculationExecutionsRequest_SessionId = &s0iI7
+var ListCalculationExecutionsRequest_StateFilter = &swZy6
+var ListCalculationExecutionsRequest_MaxResults = &sNmhr
+var ListCalculationExecutionsRequest_NextToken = &swMuu
 
-var ListCalculationExecutionsResponse = &sListCalculationExecutionsResponse
-var ListCalculationExecutionsResponse_NextToken = &sListCalculationExecutionsResponse_NextToken
-var ListCalculationExecutionsResponse_Calculations = &sListCalculationExecutionsResponse_Calculations
+var ListCalculationExecutionsResponse = &sezFI
+var ListCalculationExecutionsResponse_NextToken = &sNMgV
+var ListCalculationExecutionsResponse_Calculations = &sqEzD
 
-var ListCapacityReservationsInput = &sListCapacityReservationsInput
-var ListCapacityReservationsInput_NextToken = &sListCapacityReservationsInput_NextToken
-var ListCapacityReservationsInput_MaxResults = &sListCapacityReservationsInput_MaxResults
+var ListCapacityReservationsInput = &spk7U
+var ListCapacityReservationsInput_NextToken = &sAURs
+var ListCapacityReservationsInput_MaxResults = &sZQ0f
 
-var ListCapacityReservationsOutput = &sListCapacityReservationsOutput
-var ListCapacityReservationsOutput_NextToken = &sListCapacityReservationsOutput_NextToken
-var ListCapacityReservationsOutput_CapacityReservations = &sListCapacityReservationsOutput_CapacityReservations
+var ListCapacityReservationsOutput = &sEPcI
+var ListCapacityReservationsOutput_NextToken = &s6hHD
+var ListCapacityReservationsOutput_CapacityReservations = &srZBx
 
-var ListDatabasesInput = &sListDatabasesInput
-var ListDatabasesInput_CatalogName = &sListDatabasesInput_CatalogName
-var ListDatabasesInput_NextToken = &sListDatabasesInput_NextToken
-var ListDatabasesInput_MaxResults = &sListDatabasesInput_MaxResults
-var ListDatabasesInput_WorkGroup = &sListDatabasesInput_WorkGroup
-var ListDatabasesInput_AttributesToGet = &sListDatabasesInput_AttributesToGet
+var ListDatabasesInput = &sPKCE
+var ListDatabasesInput_CatalogName = &sUp7C
+var ListDatabasesInput_NextToken = &sxEir
+var ListDatabasesInput_MaxResults = &ssULs
+var ListDatabasesInput_WorkGroup = &sYqya
+var ListDatabasesInput_AttributesToGet = &sUF64
 
-var ListDatabasesOutput = &sListDatabasesOutput
-var ListDatabasesOutput_DatabaseList = &sListDatabasesOutput_DatabaseList
-var ListDatabasesOutput_NextToken = &sListDatabasesOutput_NextToken
+var ListDatabasesOutput = &stxNr
+var ListDatabasesOutput_DatabaseList = &s9wdO
+var ListDatabasesOutput_NextToken = &sW4uQ
 
-var ListDataCatalogsInput = &sListDataCatalogsInput
-var ListDataCatalogsInput_NextToken = &sListDataCatalogsInput_NextToken
-var ListDataCatalogsInput_MaxResults = &sListDataCatalogsInput_MaxResults
-var ListDataCatalogsInput_WorkGroup = &sListDataCatalogsInput_WorkGroup
+var ListDataCatalogsInput = &sqvvG
+var ListDataCatalogsInput_NextToken = &sERr8
+var ListDataCatalogsInput_MaxResults = &sBAEh
+var ListDataCatalogsInput_WorkGroup = &sNbZ1
 
-var ListDataCatalogsOutput = &sListDataCatalogsOutput
-var ListDataCatalogsOutput_DataCatalogsSummary = &sListDataCatalogsOutput_DataCatalogsSummary
-var ListDataCatalogsOutput_NextToken = &sListDataCatalogsOutput_NextToken
+var ListDataCatalogsOutput = &sh9Sf
+var ListDataCatalogsOutput_DataCatalogsSummary = &spgEx
+var ListDataCatalogsOutput_NextToken = &ssFrE
 
-var ListEngineVersionsInput = &sListEngineVersionsInput
-var ListEngineVersionsInput_NextToken = &sListEngineVersionsInput_NextToken
-var ListEngineVersionsInput_MaxResults = &sListEngineVersionsInput_MaxResults
+var ListEngineVersionsInput = &suOfc
+var ListEngineVersionsInput_NextToken = &s2fUN
+var ListEngineVersionsInput_MaxResults = &sulgG
 
-var ListEngineVersionsOutput = &sListEngineVersionsOutput
-var ListEngineVersionsOutput_EngineVersions = &sListEngineVersionsOutput_EngineVersions
-var ListEngineVersionsOutput_NextToken = &sListEngineVersionsOutput_NextToken
+var ListEngineVersionsOutput = &slMJa
+var ListEngineVersionsOutput_EngineVersions = &sMYR4
+var ListEngineVersionsOutput_NextToken = &sDmCx
 
-var ListExecutorsRequest = &sListExecutorsRequest
-var ListExecutorsRequest_SessionId = &sListExecutorsRequest_SessionId
-var ListExecutorsRequest_ExecutorStateFilter = &sListExecutorsRequest_ExecutorStateFilter
-var ListExecutorsRequest_MaxResults = &sListExecutorsRequest_MaxResults
-var ListExecutorsRequest_NextToken = &sListExecutorsRequest_NextToken
+var ListExecutorsRequest = &s3bUm
+var ListExecutorsRequest_SessionId = &sZU0p
+var ListExecutorsRequest_ExecutorStateFilter = &sDMgf
+var ListExecutorsRequest_MaxResults = &ss0yy
+var ListExecutorsRequest_NextToken = &sX6N3
 
-var ListExecutorsResponse = &sListExecutorsResponse
-var ListExecutorsResponse_SessionId = &sListExecutorsResponse_SessionId
-var ListExecutorsResponse_NextToken = &sListExecutorsResponse_NextToken
-var ListExecutorsResponse_ExecutorsSummary = &sListExecutorsResponse_ExecutorsSummary
+var ListExecutorsResponse = &sFM3k
+var ListExecutorsResponse_SessionId = &sXGox
+var ListExecutorsResponse_NextToken = &sSOqw
+var ListExecutorsResponse_ExecutorsSummary = &sxpJf
 
-var ListNamedQueriesInput = &sListNamedQueriesInput
-var ListNamedQueriesInput_NextToken = &sListNamedQueriesInput_NextToken
-var ListNamedQueriesInput_MaxResults = &sListNamedQueriesInput_MaxResults
-var ListNamedQueriesInput_WorkGroup = &sListNamedQueriesInput_WorkGroup
+var ListNamedQueriesInput = &sclwZ
+var ListNamedQueriesInput_NextToken = &sR28A
+var ListNamedQueriesInput_MaxResults = &srHLS
+var ListNamedQueriesInput_WorkGroup = &stfBU
 
-var ListNamedQueriesOutput = &sListNamedQueriesOutput
-var ListNamedQueriesOutput_NamedQueryIds = &sListNamedQueriesOutput_NamedQueryIds
-var ListNamedQueriesOutput_NextToken = &sListNamedQueriesOutput_NextToken
+var ListNamedQueriesOutput = &sQIOp
+var ListNamedQueriesOutput_NamedQueryIds = &sMuJt
+var ListNamedQueriesOutput_NextToken = &sc2L0
 
-var ListNotebookMetadataInput = &sListNotebookMetadataInput
-var ListNotebookMetadataInput_Filters = &sListNotebookMetadataInput_Filters
-var ListNotebookMetadataInput_NextToken = &sListNotebookMetadataInput_NextToken
-var ListNotebookMetadataInput_MaxResults = &sListNotebookMetadataInput_MaxResults
-var ListNotebookMetadataInput_WorkGroup = &sListNotebookMetadataInput_WorkGroup
+var ListNotebookMetadataInput = &sl4AY
+var ListNotebookMetadataInput_Filters = &supNw
+var ListNotebookMetadataInput_NextToken = &sGG4S
+var ListNotebookMetadataInput_MaxResults = &s6f1w
+var ListNotebookMetadataInput_WorkGroup = &s9B6V
 
-var ListNotebookMetadataOutput = &sListNotebookMetadataOutput
-var ListNotebookMetadataOutput_NextToken = &sListNotebookMetadataOutput_NextToken
-var ListNotebookMetadataOutput_NotebookMetadataList = &sListNotebookMetadataOutput_NotebookMetadataList
+var ListNotebookMetadataOutput = &shg2h
+var ListNotebookMetadataOutput_NextToken = &sAr3H
+var ListNotebookMetadataOutput_NotebookMetadataList = &sLF2O
 
-var ListNotebookSessionsRequest = &sListNotebookSessionsRequest
-var ListNotebookSessionsRequest_NotebookId = &sListNotebookSessionsRequest_NotebookId
-var ListNotebookSessionsRequest_MaxResults = &sListNotebookSessionsRequest_MaxResults
-var ListNotebookSessionsRequest_NextToken = &sListNotebookSessionsRequest_NextToken
+var ListNotebookSessionsRequest = &s3xOU
+var ListNotebookSessionsRequest_NotebookId = &sGgTS
+var ListNotebookSessionsRequest_MaxResults = &sFe43
+var ListNotebookSessionsRequest_NextToken = &souoo
 
-var ListNotebookSessionsResponse = &sListNotebookSessionsResponse
-var ListNotebookSessionsResponse_NotebookSessionsList = &sListNotebookSessionsResponse_NotebookSessionsList
-var ListNotebookSessionsResponse_NextToken = &sListNotebookSessionsResponse_NextToken
+var ListNotebookSessionsResponse = &smzyh
+var ListNotebookSessionsResponse_NotebookSessionsList = &sHBWN
+var ListNotebookSessionsResponse_NextToken = &sRSEr
 
-var ListPreparedStatementsInput = &sListPreparedStatementsInput
-var ListPreparedStatementsInput_WorkGroup = &sListPreparedStatementsInput_WorkGroup
-var ListPreparedStatementsInput_NextToken = &sListPreparedStatementsInput_NextToken
-var ListPreparedStatementsInput_MaxResults = &sListPreparedStatementsInput_MaxResults
+var ListPreparedStatementsInput = &s7Zq5
+var ListPreparedStatementsInput_WorkGroup = &synz9
+var ListPreparedStatementsInput_NextToken = &s5oPd
+var ListPreparedStatementsInput_MaxResults = &sTrZX
 
-var ListPreparedStatementsOutput = &sListPreparedStatementsOutput
-var ListPreparedStatementsOutput_PreparedStatements = &sListPreparedStatementsOutput_PreparedStatements
-var ListPreparedStatementsOutput_NextToken = &sListPreparedStatementsOutput_NextToken
+var ListPreparedStatementsOutput = &ssJSQ
+var ListPreparedStatementsOutput_PreparedStatements = &swVjb
+var ListPreparedStatementsOutput_NextToken = &s9W8Z
 
-var ListQueryExecutionsInput = &sListQueryExecutionsInput
-var ListQueryExecutionsInput_NextToken = &sListQueryExecutionsInput_NextToken
-var ListQueryExecutionsInput_MaxResults = &sListQueryExecutionsInput_MaxResults
-var ListQueryExecutionsInput_WorkGroup = &sListQueryExecutionsInput_WorkGroup
+var ListQueryExecutionsInput = &s5fON
+var ListQueryExecutionsInput_NextToken = &sfN5I
+var ListQueryExecutionsInput_MaxResults = &sPjzL
+var ListQueryExecutionsInput_WorkGroup = &sNHN7
 
-var ListQueryExecutionsOutput = &sListQueryExecutionsOutput
-var ListQueryExecutionsOutput_QueryExecutionIds = &sListQueryExecutionsOutput_QueryExecutionIds
-var ListQueryExecutionsOutput_NextToken = &sListQueryExecutionsOutput_NextToken
+var ListQueryExecutionsOutput = &sePZA
+var ListQueryExecutionsOutput_QueryExecutionIds = &saQAF
+var ListQueryExecutionsOutput_NextToken = &sRoZI
 
-var ListSessionsRequest = &sListSessionsRequest
-var ListSessionsRequest_WorkGroup = &sListSessionsRequest_WorkGroup
-var ListSessionsRequest_StateFilter = &sListSessionsRequest_StateFilter
-var ListSessionsRequest_MaxResults = &sListSessionsRequest_MaxResults
-var ListSessionsRequest_NextToken = &sListSessionsRequest_NextToken
+var ListSessionsRequest = &sKRoi
+var ListSessionsRequest_WorkGroup = &sG3VE
+var ListSessionsRequest_StateFilter = &suLOH
+var ListSessionsRequest_MaxResults = &swhvw
+var ListSessionsRequest_NextToken = &s2Rch
 
-var ListSessionsResponse = &sListSessionsResponse
-var ListSessionsResponse_NextToken = &sListSessionsResponse_NextToken
-var ListSessionsResponse_Sessions = &sListSessionsResponse_Sessions
+var ListSessionsResponse = &sB541
+var ListSessionsResponse_NextToken = &sXU8c
+var ListSessionsResponse_Sessions = &sZpbW
 
-var ListSystemTableStatusesInput = &sListSystemTableStatusesInput
-var ListSystemTableStatusesInput_NextToken = &sListSystemTableStatusesInput_NextToken
-var ListSystemTableStatusesInput_MaxResults = &sListSystemTableStatusesInput_MaxResults
+var ListSystemTableStatusesInput = &sGqDu
+var ListSystemTableStatusesInput_NextToken = &sme3F
+var ListSystemTableStatusesInput_MaxResults = &sXgG5
 
-var ListSystemTableStatusesOutput = &sListSystemTableStatusesOutput
-var ListSystemTableStatusesOutput_Items = &sListSystemTableStatusesOutput_Items
-var ListSystemTableStatusesOutput_NextToken = &sListSystemTableStatusesOutput_NextToken
+var ListSystemTableStatusesOutput = &sdse4
+var ListSystemTableStatusesOutput_Items = &sxIXF
+var ListSystemTableStatusesOutput_NextToken = &ssKNv
 
-var ListTableMetadataInput = &sListTableMetadataInput
-var ListTableMetadataInput_CatalogName = &sListTableMetadataInput_CatalogName
-var ListTableMetadataInput_DatabaseName = &sListTableMetadataInput_DatabaseName
-var ListTableMetadataInput_Expression = &sListTableMetadataInput_Expression
-var ListTableMetadataInput_NextToken = &sListTableMetadataInput_NextToken
-var ListTableMetadataInput_MaxResults = &sListTableMetadataInput_MaxResults
-var ListTableMetadataInput_WorkGroup = &sListTableMetadataInput_WorkGroup
-var ListTableMetadataInput_AttributesToGet = &sListTableMetadataInput_AttributesToGet
+var ListTableMetadataInput = &sUGYd
+var ListTableMetadataInput_CatalogName = &sUbPG
+var ListTableMetadataInput_DatabaseName = &sVd9G
+var ListTableMetadataInput_Expression = &swp1C
+var ListTableMetadataInput_NextToken = &s14HZ
+var ListTableMetadataInput_MaxResults = &swpYs
+var ListTableMetadataInput_WorkGroup = &s02uT
+var ListTableMetadataInput_AttributesToGet = &sEmmX
 
-var ListTableMetadataOutput = &sListTableMetadataOutput
-var ListTableMetadataOutput_TableMetadataList = &sListTableMetadataOutput_TableMetadataList
-var ListTableMetadataOutput_NextToken = &sListTableMetadataOutput_NextToken
+var ListTableMetadataOutput = &sA05l
+var ListTableMetadataOutput_TableMetadataList = &sWyuB
+var ListTableMetadataOutput_NextToken = &sNXPG
 
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_ResourceARN = &sListTagsForResourceInput_ResourceARN
-var ListTagsForResourceInput_NextToken = &sListTagsForResourceInput_NextToken
-var ListTagsForResourceInput_MaxResults = &sListTagsForResourceInput_MaxResults
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_ResourceARN = &sILc1
+var ListTagsForResourceInput_NextToken = &sHXFg
+var ListTagsForResourceInput_MaxResults = &sO5v2
 
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_Tags = &sListTagsForResourceOutput_Tags
-var ListTagsForResourceOutput_NextToken = &sListTagsForResourceOutput_NextToken
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_Tags = &si1yv
+var ListTagsForResourceOutput_NextToken = &sbkjO
 
-var ListWorkGroupsInput = &sListWorkGroupsInput
-var ListWorkGroupsInput_NextToken = &sListWorkGroupsInput_NextToken
-var ListWorkGroupsInput_MaxResults = &sListWorkGroupsInput_MaxResults
+var ListWorkGroupsInput = &scIe6
+var ListWorkGroupsInput_NextToken = &scclm
+var ListWorkGroupsInput_MaxResults = &s0HRO
 
-var ListWorkGroupsOutput = &sListWorkGroupsOutput
-var ListWorkGroupsOutput_WorkGroups = &sListWorkGroupsOutput_WorkGroups
-var ListWorkGroupsOutput_NextToken = &sListWorkGroupsOutput_NextToken
+var ListWorkGroupsOutput = &s9fDe
+var ListWorkGroupsOutput_WorkGroups = &sk8yD
+var ListWorkGroupsOutput_NextToken = &sFrI5
 
-var PutCapacityAssignmentConfigurationInput = &sPutCapacityAssignmentConfigurationInput
-var PutCapacityAssignmentConfigurationInput_CapacityReservationName = &sPutCapacityAssignmentConfigurationInput_CapacityReservationName
-var PutCapacityAssignmentConfigurationInput_CapacityAssignments = &sPutCapacityAssignmentConfigurationInput_CapacityAssignments
+var PutCapacityAssignmentConfigurationInput = &sFxQN
+var PutCapacityAssignmentConfigurationInput_CapacityReservationName = &sgnJ7
+var PutCapacityAssignmentConfigurationInput_CapacityAssignments = &s5A1z
 
-var PutCapacityAssignmentConfigurationOutput = &sPutCapacityAssignmentConfigurationOutput
+var PutCapacityAssignmentConfigurationOutput = &s2VNn
 
-var StartCalculationExecutionRequest = &sStartCalculationExecutionRequest
-var StartCalculationExecutionRequest_SessionId = &sStartCalculationExecutionRequest_SessionId
-var StartCalculationExecutionRequest_Description = &sStartCalculationExecutionRequest_Description
-var StartCalculationExecutionRequest_CalculationConfiguration = &sStartCalculationExecutionRequest_CalculationConfiguration
-var StartCalculationExecutionRequest_CodeBlock = &sStartCalculationExecutionRequest_CodeBlock
-var StartCalculationExecutionRequest_ClientRequestToken = &sStartCalculationExecutionRequest_ClientRequestToken
+var StartCalculationExecutionRequest = &s6UuP
+var StartCalculationExecutionRequest_SessionId = &svKNr
+var StartCalculationExecutionRequest_Description = &scGq3
+var StartCalculationExecutionRequest_CalculationConfiguration = &sFxvS
+var StartCalculationExecutionRequest_CodeBlock = &s31l6
+var StartCalculationExecutionRequest_ClientRequestToken = &sy1i5
 
-var StartCalculationExecutionResponse = &sStartCalculationExecutionResponse
-var StartCalculationExecutionResponse_CalculationExecutionId = &sStartCalculationExecutionResponse_CalculationExecutionId
-var StartCalculationExecutionResponse_State = &sStartCalculationExecutionResponse_State
+var StartCalculationExecutionResponse = &sSHmb
+var StartCalculationExecutionResponse_CalculationExecutionId = &sfLJV
+var StartCalculationExecutionResponse_State = &sD0Ho
 
-var StartQueryExecutionInput = &sStartQueryExecutionInput
-var StartQueryExecutionInput_QueryString = &sStartQueryExecutionInput_QueryString
-var StartQueryExecutionInput_ClientRequestToken = &sStartQueryExecutionInput_ClientRequestToken
-var StartQueryExecutionInput_QueryExecutionContext = &sStartQueryExecutionInput_QueryExecutionContext
-var StartQueryExecutionInput_ResultConfiguration = &sStartQueryExecutionInput_ResultConfiguration
-var StartQueryExecutionInput_WorkGroup = &sStartQueryExecutionInput_WorkGroup
-var StartQueryExecutionInput_ExecutionParameters = &sStartQueryExecutionInput_ExecutionParameters
-var StartQueryExecutionInput_ResultReuseConfiguration = &sStartQueryExecutionInput_ResultReuseConfiguration
-var StartQueryExecutionInput_EngineConfiguration = &sStartQueryExecutionInput_EngineConfiguration
-var StartQueryExecutionInput_EngineVersion = &sStartQueryExecutionInput_EngineVersion
+var StartQueryExecutionInput = &sFDON
+var StartQueryExecutionInput_QueryString = &sLKQJ
+var StartQueryExecutionInput_ClientRequestToken = &s9yqY
+var StartQueryExecutionInput_QueryExecutionContext = &s78vt
+var StartQueryExecutionInput_ResultConfiguration = &sRbWl
+var StartQueryExecutionInput_WorkGroup = &sn5dc
+var StartQueryExecutionInput_ExecutionParameters = &sJDPw
+var StartQueryExecutionInput_ResultReuseConfiguration = &sBavm
+var StartQueryExecutionInput_EngineConfiguration = &sstBa
+var StartQueryExecutionInput_EngineVersion = &sACPi
 
-var StartQueryExecutionOutput = &sStartQueryExecutionOutput
-var StartQueryExecutionOutput_QueryExecutionId = &sStartQueryExecutionOutput_QueryExecutionId
+var StartQueryExecutionOutput = &s4xNb
+var StartQueryExecutionOutput_QueryExecutionId = &sDSj2
 
-var StartSessionRequest = &sStartSessionRequest
-var StartSessionRequest_Description = &sStartSessionRequest_Description
-var StartSessionRequest_WorkGroup = &sStartSessionRequest_WorkGroup
-var StartSessionRequest_EngineConfiguration = &sStartSessionRequest_EngineConfiguration
-var StartSessionRequest_ExecutionRole = &sStartSessionRequest_ExecutionRole
-var StartSessionRequest_MonitoringConfiguration = &sStartSessionRequest_MonitoringConfiguration
-var StartSessionRequest_NotebookVersion = &sStartSessionRequest_NotebookVersion
-var StartSessionRequest_SessionIdleTimeoutInMinutes = &sStartSessionRequest_SessionIdleTimeoutInMinutes
-var StartSessionRequest_ClientRequestToken = &sStartSessionRequest_ClientRequestToken
-var StartSessionRequest_Tags = &sStartSessionRequest_Tags
-var StartSessionRequest_CopyWorkGroupTags = &sStartSessionRequest_CopyWorkGroupTags
+var StartSessionRequest = &szx6H
+var StartSessionRequest_Description = &sCkUW
+var StartSessionRequest_WorkGroup = &s6xxZ
+var StartSessionRequest_EngineConfiguration = &s5BGE
+var StartSessionRequest_ExecutionRole = &s7vvr
+var StartSessionRequest_MonitoringConfiguration = &sGyK3
+var StartSessionRequest_NotebookVersion = &sXP0y
+var StartSessionRequest_SessionIdleTimeoutInMinutes = &sc8Qf
+var StartSessionRequest_ClientRequestToken = &szm0j
+var StartSessionRequest_Tags = &sPCuq
+var StartSessionRequest_CopyWorkGroupTags = &seWcI
 
-var StartSessionResponse = &sStartSessionResponse
-var StartSessionResponse_SessionId = &sStartSessionResponse_SessionId
-var StartSessionResponse_State = &sStartSessionResponse_State
+var StartSessionResponse = &sVHzt
+var StartSessionResponse_SessionId = &sxkLS
+var StartSessionResponse_State = &s7bQq
 
-var StopCalculationExecutionRequest = &sStopCalculationExecutionRequest
-var StopCalculationExecutionRequest_CalculationExecutionId = &sStopCalculationExecutionRequest_CalculationExecutionId
+var StopCalculationExecutionRequest = &suLNT
+var StopCalculationExecutionRequest_CalculationExecutionId = &sQSH9
 
-var StopCalculationExecutionResponse = &sStopCalculationExecutionResponse
-var StopCalculationExecutionResponse_State = &sStopCalculationExecutionResponse_State
+var StopCalculationExecutionResponse = &syZnB
+var StopCalculationExecutionResponse_State = &sNpKD
 
-var StopQueryExecutionInput = &sStopQueryExecutionInput
-var StopQueryExecutionInput_QueryExecutionId = &sStopQueryExecutionInput_QueryExecutionId
+var StopQueryExecutionInput = &sqa9L
+var StopQueryExecutionInput_QueryExecutionId = &smhYL
 
-var StopQueryExecutionOutput = &sStopQueryExecutionOutput
+var StopQueryExecutionOutput = &sBKSl
 
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_ResourceARN = &sTagResourceInput_ResourceARN
-var TagResourceInput_Tags = &sTagResourceInput_Tags
+var TagResourceInput = &sC116
+var TagResourceInput_ResourceARN = &sxoZ0
+var TagResourceInput_Tags = &sKSNS
 
-var TagResourceOutput = &sTagResourceOutput
+var TagResourceOutput = &sSplO
 
-var TerminateSessionRequest = &sTerminateSessionRequest
-var TerminateSessionRequest_SessionId = &sTerminateSessionRequest_SessionId
+var TerminateSessionRequest = &sid73
+var TerminateSessionRequest_SessionId = &s39gK
 
-var TerminateSessionResponse = &sTerminateSessionResponse
-var TerminateSessionResponse_State = &sTerminateSessionResponse_State
+var TerminateSessionResponse = &s223s
+var TerminateSessionResponse_State = &sr2PX
 
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_ResourceARN = &sUntagResourceInput_ResourceARN
-var UntagResourceInput_TagKeys = &sUntagResourceInput_TagKeys
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_ResourceARN = &sdsPV
+var UntagResourceInput_TagKeys = &s6zNB
 
-var UntagResourceOutput = &sUntagResourceOutput
+var UntagResourceOutput = &sXYR6
 
-var UpdateCapacityReservationInput = &sUpdateCapacityReservationInput
-var UpdateCapacityReservationInput_TargetDpus = &sUpdateCapacityReservationInput_TargetDpus
-var UpdateCapacityReservationInput_Name = &sUpdateCapacityReservationInput_Name
+var UpdateCapacityReservationInput = &saFd4
+var UpdateCapacityReservationInput_TargetDpus = &sVuHq
+var UpdateCapacityReservationInput_Name = &s6YpJ
 
-var UpdateCapacityReservationOutput = &sUpdateCapacityReservationOutput
+var UpdateCapacityReservationOutput = &sbENM
 
-var UpdateDataCatalogInput = &sUpdateDataCatalogInput
-var UpdateDataCatalogInput_Name = &sUpdateDataCatalogInput_Name
-var UpdateDataCatalogInput_Type = &sUpdateDataCatalogInput_Type
-var UpdateDataCatalogInput_Description = &sUpdateDataCatalogInput_Description
-var UpdateDataCatalogInput_Parameters = &sUpdateDataCatalogInput_Parameters
+var UpdateDataCatalogInput = &sdA1V
+var UpdateDataCatalogInput_Name = &shFvm
+var UpdateDataCatalogInput_Type = &s2DfM
+var UpdateDataCatalogInput_Description = &sllgS
+var UpdateDataCatalogInput_Parameters = &sgtDz
 
-var UpdateDataCatalogOutput = &sUpdateDataCatalogOutput
+var UpdateDataCatalogOutput = &sY45l
 
-var UpdateNamedQueryInput = &sUpdateNamedQueryInput
-var UpdateNamedQueryInput_NamedQueryId = &sUpdateNamedQueryInput_NamedQueryId
-var UpdateNamedQueryInput_Name = &sUpdateNamedQueryInput_Name
-var UpdateNamedQueryInput_Description = &sUpdateNamedQueryInput_Description
-var UpdateNamedQueryInput_QueryString = &sUpdateNamedQueryInput_QueryString
+var UpdateNamedQueryInput = &sP0AY
+var UpdateNamedQueryInput_NamedQueryId = &sRALO
+var UpdateNamedQueryInput_Name = &sVTET
+var UpdateNamedQueryInput_Description = &sooE1
+var UpdateNamedQueryInput_QueryString = &sigp1
 
-var UpdateNamedQueryOutput = &sUpdateNamedQueryOutput
+var UpdateNamedQueryOutput = &sr0XK
 
-var UpdateNotebookInput = &sUpdateNotebookInput
-var UpdateNotebookInput_NotebookId = &sUpdateNotebookInput_NotebookId
-var UpdateNotebookInput_Payload = &sUpdateNotebookInput_Payload
-var UpdateNotebookInput_Type = &sUpdateNotebookInput_Type
-var UpdateNotebookInput_SessionId = &sUpdateNotebookInput_SessionId
-var UpdateNotebookInput_ClientRequestToken = &sUpdateNotebookInput_ClientRequestToken
+var UpdateNotebookInput = &sAkXn
+var UpdateNotebookInput_NotebookId = &scRqA
+var UpdateNotebookInput_Payload = &sWlAP
+var UpdateNotebookInput_Type = &s1Sn2
+var UpdateNotebookInput_SessionId = &svsmZ
+var UpdateNotebookInput_ClientRequestToken = &s7qve
 
-var UpdateNotebookMetadataInput = &sUpdateNotebookMetadataInput
-var UpdateNotebookMetadataInput_NotebookId = &sUpdateNotebookMetadataInput_NotebookId
-var UpdateNotebookMetadataInput_ClientRequestToken = &sUpdateNotebookMetadataInput_ClientRequestToken
-var UpdateNotebookMetadataInput_Name = &sUpdateNotebookMetadataInput_Name
+var UpdateNotebookMetadataInput = &slft5
+var UpdateNotebookMetadataInput_NotebookId = &sXe3t
+var UpdateNotebookMetadataInput_ClientRequestToken = &sLZz3
+var UpdateNotebookMetadataInput_Name = &sesJY
 
-var UpdateNotebookMetadataOutput = &sUpdateNotebookMetadataOutput
+var UpdateNotebookMetadataOutput = &sGuOi
 
-var UpdateNotebookOutput = &sUpdateNotebookOutput
+var UpdateNotebookOutput = &sjGcd
 
-var UpdatePreparedStatementInput = &sUpdatePreparedStatementInput
-var UpdatePreparedStatementInput_StatementName = &sUpdatePreparedStatementInput_StatementName
-var UpdatePreparedStatementInput_WorkGroup = &sUpdatePreparedStatementInput_WorkGroup
-var UpdatePreparedStatementInput_QueryStatement = &sUpdatePreparedStatementInput_QueryStatement
-var UpdatePreparedStatementInput_Description = &sUpdatePreparedStatementInput_Description
+var UpdatePreparedStatementInput = &sE46T
+var UpdatePreparedStatementInput_StatementName = &sf339
+var UpdatePreparedStatementInput_WorkGroup = &s1bb8
+var UpdatePreparedStatementInput_QueryStatement = &sFfYo
+var UpdatePreparedStatementInput_Description = &sSXCi
 
-var UpdatePreparedStatementOutput = &sUpdatePreparedStatementOutput
+var UpdatePreparedStatementOutput = &sH9df
 
-var UpdateSystemTableConfigurationInput = &sUpdateSystemTableConfigurationInput
-var UpdateSystemTableConfigurationInput_TableName = &sUpdateSystemTableConfigurationInput_TableName
-var UpdateSystemTableConfigurationInput_KmsKeyArn = &sUpdateSystemTableConfigurationInput_KmsKeyArn
+var UpdateSystemTableConfigurationInput = &st3GG
+var UpdateSystemTableConfigurationInput_TableName = &ssJbO
+var UpdateSystemTableConfigurationInput_KmsKeyArn = &sFlqx
 
-var UpdateSystemTableConfigurationOutput = &sUpdateSystemTableConfigurationOutput
-var UpdateSystemTableConfigurationOutput_TableName = &sUpdateSystemTableConfigurationOutput_TableName
-var UpdateSystemTableConfigurationOutput_KmsKeyArn = &sUpdateSystemTableConfigurationOutput_KmsKeyArn
-var UpdateSystemTableConfigurationOutput_CreatedAt = &sUpdateSystemTableConfigurationOutput_CreatedAt
-var UpdateSystemTableConfigurationOutput_LastModifiedAt = &sUpdateSystemTableConfigurationOutput_LastModifiedAt
+var UpdateSystemTableConfigurationOutput = &sfk1x
+var UpdateSystemTableConfigurationOutput_TableName = &sgqyU
+var UpdateSystemTableConfigurationOutput_KmsKeyArn = &sEFLl
+var UpdateSystemTableConfigurationOutput_CreatedAt = &sNUw4
+var UpdateSystemTableConfigurationOutput_LastModifiedAt = &s8oW7
 
-var UpdateWorkGroupInput = &sUpdateWorkGroupInput
-var UpdateWorkGroupInput_WorkGroup = &sUpdateWorkGroupInput_WorkGroup
-var UpdateWorkGroupInput_Description = &sUpdateWorkGroupInput_Description
-var UpdateWorkGroupInput_ConfigurationUpdates = &sUpdateWorkGroupInput_ConfigurationUpdates
-var UpdateWorkGroupInput_State = &sUpdateWorkGroupInput_State
+var UpdateWorkGroupInput = &s9o7Z
+var UpdateWorkGroupInput_WorkGroup = &slAOK
+var UpdateWorkGroupInput_Description = &sKYDB
+var UpdateWorkGroupInput_ConfigurationUpdates = &sMd5f
+var UpdateWorkGroupInput_State = &si9rW
 
-var UpdateWorkGroupOutput = &sUpdateWorkGroupOutput
+var UpdateWorkGroupOutput = &sHlOI
 
-var AmazonAthena = &smithy.ServiceSchema{Schema: &s_AmazonAthena, Version: "2017-05-18"}
+var AmazonAthena = &smithy.ServiceSchema{Schema: &sjj2m, Version: "2017-05-18"}

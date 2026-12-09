@@ -7,4398 +7,3654 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateDeployment                                                                   smithy.SchemaExtensions
-	eCreateDeploymentSnapshot                                                           smithy.SchemaExtensions
-	eCreatePolicy                                                                       smithy.SchemaExtensions
-	eCreatePolicySnapshot                                                               smithy.SchemaExtensions
-	eCreateRule                                                                         smithy.SchemaExtensions
-	eCreateRuleSnapshot                                                                 smithy.SchemaExtensions
-	eCreateScope                                                                        smithy.SchemaExtensions
-	eCreateScopeSnapshot                                                                smithy.SchemaExtensions
-	eCreateTemplate                                                                     smithy.SchemaExtensions
-	eCreateTemplateSnapshot                                                             smithy.SchemaExtensions
-	eDeleteAdminAccount                                                                 smithy.SchemaExtensions
-	eDeleteDeployment                                                                   smithy.SchemaExtensions
-	eDeletePolicy                                                                       smithy.SchemaExtensions
-	eDeleteRule                                                                         smithy.SchemaExtensions
-	eDeleteScope                                                                        smithy.SchemaExtensions
-	eDeleteTemplate                                                                     smithy.SchemaExtensions
-	eGenerateRuleConfiguration                                                          smithy.SchemaExtensions
-	eGetAdminAccount                                                                    smithy.SchemaExtensions
-	eGetDeployment                                                                      smithy.SchemaExtensions
-	eGetPolicy                                                                          smithy.SchemaExtensions
-	eGetRule                                                                            smithy.SchemaExtensions
-	eGetScope                                                                           smithy.SchemaExtensions
-	eGetTemplate                                                                        smithy.SchemaExtensions
-	eListAdminAccounts                                                                  smithy.SchemaExtensions
-	eListAggregateResourceSynchronizationStatuses                                       smithy.SchemaExtensions
-	eListDeployments                                                                    smithy.SchemaExtensions
-	eListDeploymentSnapshots                                                            smithy.SchemaExtensions
-	eListEntityCoverages                                                                smithy.SchemaExtensions
-	eListPolicies                                                                       smithy.SchemaExtensions
-	eListPolicySnapshots                                                                smithy.SchemaExtensions
-	eListProtectedResourceCoverages                                                     smithy.SchemaExtensions
-	eListResourceAssociations                                                           smithy.SchemaExtensions
-	eListResourceSynchronizationStatuses                                                smithy.SchemaExtensions
-	eListRules                                                                          smithy.SchemaExtensions
-	eListRuleSnapshots                                                                  smithy.SchemaExtensions
-	eListScopes                                                                         smithy.SchemaExtensions
-	eListScopeSnapshots                                                                 smithy.SchemaExtensions
-	eListTagsForResource                                                                smithy.SchemaExtensions
-	eListTemplates                                                                      smithy.SchemaExtensions
-	eListTemplateSnapshots                                                              smithy.SchemaExtensions
-	ePutAdminAccount                                                                    smithy.SchemaExtensions
-	eTagResource                                                                        smithy.SchemaExtensions
-	eUntagResource                                                                      smithy.SchemaExtensions
-	eUpdateDeployment                                                                   smithy.SchemaExtensions
-	eUpdatePolicy                                                                       smithy.SchemaExtensions
-	eUpdateRule                                                                         smithy.SchemaExtensions
-	eUpdateScope                                                                        smithy.SchemaExtensions
-	eUpdateTemplate                                                                     smithy.SchemaExtensions
-	e_PiccoloCustomerAPIService                                                         smithy.SchemaExtensions
-	eAccessDeniedException                                                              smithy.SchemaExtensions
-	eAccessDeniedException_message                                                      smithy.SchemaExtensions
-	eAccountFilter                                                                      smithy.SchemaExtensions
-	eAccountFilter_includeAll                                                           smithy.SchemaExtensions
-	eAccountFilter_include                                                              smithy.SchemaExtensions
-	eAccountFilter_exclude                                                              smithy.SchemaExtensions
-	e_AccountId                                                                         smithy.SchemaExtensions
-	e_AccountIdList                                                                     smithy.SchemaExtensions
-	e_AccountIdList_member                                                              smithy.SchemaExtensions
-	e_AccountList                                                                       smithy.SchemaExtensions
-	e_AccountList_member                                                                smithy.SchemaExtensions
-	eAccountReference                                                                   smithy.SchemaExtensions
-	eAccountReference_accountId                                                         smithy.SchemaExtensions
-	eAccountReference_name                                                              smithy.SchemaExtensions
-	eAccountReference_email                                                             smithy.SchemaExtensions
-	e_AccountReferenceList                                                              smithy.SchemaExtensions
-	e_AccountReferenceList_member                                                       smithy.SchemaExtensions
-	eAccountSet                                                                         smithy.SchemaExtensions
-	eAccountSet_accountIds                                                              smithy.SchemaExtensions
-	eAccountSet_organizationalUnits                                                     smithy.SchemaExtensions
-	eAdminAccountDetails                                                                smithy.SchemaExtensions
-	eAdminAccountDetails_adminAccount                                                   smithy.SchemaExtensions
-	eAdminAccountDetails_priority                                                       smithy.SchemaExtensions
-	eAdminAccountDetails_adminScope                                                     smithy.SchemaExtensions
-	eAdminAccountDetails_status                                                         smithy.SchemaExtensions
-	eAdminAccountStatus                                                                 smithy.SchemaExtensions
-	eAdminAccountStatus_ONBOARDED                                                       smithy.SchemaExtensions
-	eAdminAccountStatus_OFFBOARDED                                                      smithy.SchemaExtensions
-	eAdminAccountSummary                                                                smithy.SchemaExtensions
-	eAdminAccountSummary_accountId                                                      smithy.SchemaExtensions
-	eAdminAccountSummary_priority                                                       smithy.SchemaExtensions
-	eAdminAccountSummary_name                                                           smithy.SchemaExtensions
-	eAdminAccountSummary_email                                                          smithy.SchemaExtensions
-	e_AdminAccountSummaryList                                                           smithy.SchemaExtensions
-	e_AdminAccountSummaryList_member                                                    smithy.SchemaExtensions
-	eAdminFirewallTypeScope                                                             smithy.SchemaExtensions
-	eAdminFirewallTypeScope_allFirewallTypesEnabled                                     smithy.SchemaExtensions
-	eAdminFirewallTypeScope_firewallTypes                                               smithy.SchemaExtensions
-	e_AdminPriority                                                                     smithy.SchemaExtensions
-	eAdminScope                                                                         smithy.SchemaExtensions
-	eAdminScope_scopeFilter                                                             smithy.SchemaExtensions
-	eAdminScope_firewallTypeScope                                                       smithy.SchemaExtensions
-	eAdminScopeFilter                                                                   smithy.SchemaExtensions
-	eAdminScopeFilter_includeAll                                                        smithy.SchemaExtensions
-	eAdminScopeFilter_includeOnly                                                       smithy.SchemaExtensions
-	eAdminScopeFilter_excludeOnly                                                       smithy.SchemaExtensions
-	eAdminScopeFilterInput                                                              smithy.SchemaExtensions
-	eAdminScopeFilterInput_includeAll                                                   smithy.SchemaExtensions
-	eAdminScopeFilterInput_includeOnly                                                  smithy.SchemaExtensions
-	eAdminScopeFilterInput_excludeOnly                                                  smithy.SchemaExtensions
-	eAdminScopeInput                                                                    smithy.SchemaExtensions
-	eAdminScopeInput_scopeFilter                                                        smithy.SchemaExtensions
-	eAdminScopeInput_firewallTypeScope                                                  smithy.SchemaExtensions
-	eAdminScopeSelection                                                                smithy.SchemaExtensions
-	eAdminScopeSelection_accounts                                                       smithy.SchemaExtensions
-	eAdminScopeSelection_organizationalUnits                                            smithy.SchemaExtensions
-	eAdminScopeSelectionInput                                                           smithy.SchemaExtensions
-	eAdminScopeSelectionInput_accounts                                                  smithy.SchemaExtensions
-	eAdminScopeSelectionInput_organizationalUnits                                       smithy.SchemaExtensions
-	eAlbConfiguration                                                                   smithy.SchemaExtensions
-	eAlbConfiguration_scheme                                                            smithy.SchemaExtensions
-	eAlbConfiguration_ipAddressType                                                     smithy.SchemaExtensions
-	e_Arn                                                                               smithy.SchemaExtensions
-	eAssociatedPolicy                                                                   smithy.SchemaExtensions
-	eAssociatedPolicy_policyArn                                                         smithy.SchemaExtensions
-	e_AssociatedPolicyList                                                              smithy.SchemaExtensions
-	e_AssociatedPolicyList_member                                                       smithy.SchemaExtensions
-	eAssociatedRule                                                                     smithy.SchemaExtensions
-	eAssociatedRule_ruleArn                                                             smithy.SchemaExtensions
-	e_AssociatedRuleList                                                                smithy.SchemaExtensions
-	e_AssociatedRuleList_member                                                         smithy.SchemaExtensions
-	eAssociatedScope                                                                    smithy.SchemaExtensions
-	eAssociatedScope_scopeArn                                                           smithy.SchemaExtensions
-	e_AssociatedScopeList                                                               smithy.SchemaExtensions
-	e_AssociatedScopeList_member                                                        smithy.SchemaExtensions
-	e_AssociatedTemplateAndRuleList                                                     smithy.SchemaExtensions
-	e_AssociatedTemplateAndRuleList_member                                              smithy.SchemaExtensions
-	eAssociatedTemplateOrRule                                                           smithy.SchemaExtensions
-	eAssociatedTemplateOrRule_templateArn                                               smithy.SchemaExtensions
-	eAssociatedTemplateOrRule_ruleArn                                                   smithy.SchemaExtensions
-	eConfigurationIssue                                                                 smithy.SchemaExtensions
-	eConfigurationIssue_configurationName                                               smithy.SchemaExtensions
-	eConfigurationIssue_expectedValue                                                   smithy.SchemaExtensions
-	eConfigurationIssue_actualValue                                                     smithy.SchemaExtensions
-	e_ConfigurationIssueList                                                            smithy.SchemaExtensions
-	e_ConfigurationIssueList_member                                                     smithy.SchemaExtensions
-	eConflictException                                                                  smithy.SchemaExtensions
-	eConflictException_message                                                          smithy.SchemaExtensions
-	eConflictException_resourceId                                                       smithy.SchemaExtensions
-	eConflictException_resourceType                                                     smithy.SchemaExtensions
-	eCoverageStatus                                                                     smithy.SchemaExtensions
-	eCoverageStatus_IN_EFFECT                                                           smithy.SchemaExtensions
-	eCoverageStatus_SUPERSEDED                                                          smithy.SchemaExtensions
-	e_DateTimestamp                                                                     smithy.SchemaExtensions
-	eDefaultSubnetConnectivity                                                          smithy.SchemaExtensions
-	eDefaultSubnetConnectivity_FLEXIBLE                                                 smithy.SchemaExtensions
-	eDefaultSubnetConnectivity_BIDIRECTIONAL                                            smithy.SchemaExtensions
-	eDefaultSubnetConnectivity_OUTBOUND_ONLY                                            smithy.SchemaExtensions
-	e_DeploymentArn                                                                     smithy.SchemaExtensions
-	e_DeploymentArnSet                                                                  smithy.SchemaExtensions
-	e_DeploymentArnSet_member                                                           smithy.SchemaExtensions
-	eDeploymentConfiguration                                                            smithy.SchemaExtensions
-	eDeploymentConfiguration_enableCrossAccountVisibility                               smithy.SchemaExtensions
-	eDeploymentCoverageEntry                                                            smithy.SchemaExtensions
-	eDeploymentCoverageEntry_firewallType                                               smithy.SchemaExtensions
-	eDeploymentCoverageEntry_policyArns                                                 smithy.SchemaExtensions
-	eDeploymentCoverageEntry_inScopeResourceTypes                                       smithy.SchemaExtensions
-	e_DeploymentCoverageList                                                            smithy.SchemaExtensions
-	e_DeploymentCoverageList_member                                                     smithy.SchemaExtensions
-	e_DeploymentId                                                                      smithy.SchemaExtensions
-	e_DeploymentIdentifier                                                              smithy.SchemaExtensions
-	e_DeploymentName                                                                    smithy.SchemaExtensions
-	e_DeploymentPolicyArnList                                                           smithy.SchemaExtensions
-	e_DeploymentPolicyArnList_member                                                    smithy.SchemaExtensions
-	e_DeploymentResourceTypeList                                                        smithy.SchemaExtensions
-	e_DeploymentResourceTypeList_member                                                 smithy.SchemaExtensions
-	eDeploymentSummary                                                                  smithy.SchemaExtensions
-	eDeploymentSummary_deploymentId                                                     smithy.SchemaExtensions
-	eDeploymentSummary_deploymentArn                                                    smithy.SchemaExtensions
-	eDeploymentSummary_deploymentName                                                   smithy.SchemaExtensions
-	eDeploymentSummary_status                                                           smithy.SchemaExtensions
-	eDeploymentSummary_version                                                          smithy.SchemaExtensions
-	eDeploymentSummary_hasPublishedVersion                                              smithy.SchemaExtensions
-	eDeploymentSummary_updatedAt                                                        smithy.SchemaExtensions
-	e_DeploymentSummaryList                                                             smithy.SchemaExtensions
-	e_DeploymentSummaryList_member                                                      smithy.SchemaExtensions
-	eDeploymentWarningEntry                                                             smithy.SchemaExtensions
-	eDeploymentWarningEntry_code                                                        smithy.SchemaExtensions
-	eDeploymentWarningEntry_policyArn                                                   smithy.SchemaExtensions
-	eDeploymentWarningEntry_message                                                     smithy.SchemaExtensions
-	e_DeploymentWarningList                                                             smithy.SchemaExtensions
-	e_DeploymentWarningList_member                                                      smithy.SchemaExtensions
-	e_Description                                                                       smithy.SchemaExtensions
-	e_EnableCrossAccountVisibility                                                      smithy.SchemaExtensions
-	eEntityStatus                                                                       smithy.SchemaExtensions
-	eEntityStatus_DRAFT                                                                 smithy.SchemaExtensions
-	eEntityStatus_ACTIVE                                                                smithy.SchemaExtensions
-	eEntityStatus_DISABLED                                                              smithy.SchemaExtensions
-	eEntityStatusFilter                                                                 smithy.SchemaExtensions
-	eEntityStatusFilter_ACTIVE                                                          smithy.SchemaExtensions
-	eEntityStatusFilter_DRAFT                                                           smithy.SchemaExtensions
-	eEntityStatusFilter_DISABLED                                                        smithy.SchemaExtensions
-	e_EntityVersion                                                                     smithy.SchemaExtensions
-	eExistingCustomerWebACLResolution                                                   smithy.SchemaExtensions
-	eExistingCustomerWebACLResolution_RETROFIT                                          smithy.SchemaExtensions
-	eExistingCustomerWebACLResolution_OVERRIDE_ASSOCIATION                              smithy.SchemaExtensions
-	eExistingCustomerWebACLResolution_NO_REMEDIATION                                    smithy.SchemaExtensions
-	eFirewallSyncReason                                                                 smithy.SchemaExtensions
-	eFirewallSyncReason_missingFirewall                                                 smithy.SchemaExtensions
-	eFirewallSyncReason_invalidFirewall                                                 smithy.SchemaExtensions
-	eFirewallSyncReason_invalidResource                                                 smithy.SchemaExtensions
-	e_FirewallTypeList                                                                  smithy.SchemaExtensions
-	e_FirewallTypeList_member                                                           smithy.SchemaExtensions
-	e_HasPublishedVersion                                                               smithy.SchemaExtensions
-	e_IdempotencyToken                                                                  smithy.SchemaExtensions
-	eIgwFirewallConfig                                                                  smithy.SchemaExtensions
-	eIgwFirewallConfig_defaultSubnetConnectivity                                        smithy.SchemaExtensions
-	eIgwFirewallConfig_subnetConnectivityOverrides                                      smithy.SchemaExtensions
-	eInternalServerException                                                            smithy.SchemaExtensions
-	eInternalServerException_message                                                    smithy.SchemaExtensions
-	eInvalidFirewallReasons                                                             smithy.SchemaExtensions
-	eInvalidFirewallReasons_incorrectSingleValueConfigurations                          smithy.SchemaExtensions
-	eInvalidFirewallReasons_missingAppendableConfigurationValues                        smithy.SchemaExtensions
-	eInvalidFirewallReasons_unexpectedAppendableConfigurationValues                     smithy.SchemaExtensions
-	eInvalidFirewallReasons_incorrectAppendableConfigurationOrder                       smithy.SchemaExtensions
-	eInvalidFirewallReasons_missingMergeableConfigurationValues                         smithy.SchemaExtensions
-	eInvalidFirewallReasons_unexpectedMergeableConfigurationValues                      smithy.SchemaExtensions
-	eInvalidResourceIssue                                                               smithy.SchemaExtensions
-	eInvalidResourceIssue_resourceId                                                    smithy.SchemaExtensions
-	eInvalidResourceIssue_expectedValue                                                 smithy.SchemaExtensions
-	eInvalidResourceIssue_actualValue                                                   smithy.SchemaExtensions
-	e_InvalidResourceIssueList                                                          smithy.SchemaExtensions
-	e_InvalidResourceIssueList_member                                                   smithy.SchemaExtensions
-	e_InvalidResourcesByType                                                            smithy.SchemaExtensions
-	e_InvalidResourcesByType_key                                                        smithy.SchemaExtensions
-	e_InvalidResourcesByType_value                                                      smithy.SchemaExtensions
-	eIpAddressType                                                                      smithy.SchemaExtensions
-	eIpAddressType_IPV4                                                                 smithy.SchemaExtensions
-	eIpAddressType_DUALSTACK                                                            smithy.SchemaExtensions
-	eIpAddressType_DUALSTACK_WITHOUT_PUBLIC_IPV4                                        smithy.SchemaExtensions
-	e_IsPublished                                                                       smithy.SchemaExtensions
-	e_IsSnapshot                                                                        smithy.SchemaExtensions
-	e_JsonDocument                                                                      smithy.SchemaExtensions
-	e_MaxResults                                                                        smithy.SchemaExtensions
-	e_NextToken                                                                         smithy.SchemaExtensions
-	eNotVisibleMarker                                                                   smithy.SchemaExtensions
-	eNotVisibleMarker_reason                                                            smithy.SchemaExtensions
-	e_OrganizationalUnit                                                                smithy.SchemaExtensions
-	e_OrganizationalUnitId                                                              smithy.SchemaExtensions
-	e_OrganizationalUnitIdList                                                          smithy.SchemaExtensions
-	e_OrganizationalUnitIdList_member                                                   smithy.SchemaExtensions
-	e_OrganizationalUnitList                                                            smithy.SchemaExtensions
-	e_OrganizationalUnitList_member                                                     smithy.SchemaExtensions
-	eOrganizationalUnitReference                                                        smithy.SchemaExtensions
-	eOrganizationalUnitReference_ouId                                                   smithy.SchemaExtensions
-	eOrganizationalUnitReference_name                                                   smithy.SchemaExtensions
-	e_OrganizationalUnitReferenceList                                                   smithy.SchemaExtensions
-	e_OrganizationalUnitReferenceList_member                                            smithy.SchemaExtensions
-	e_OutOfSyncReasons                                                                  smithy.SchemaExtensions
-	e_OutOfSyncReasons_key                                                              smithy.SchemaExtensions
-	e_OutOfSyncReasons_value                                                            smithy.SchemaExtensions
-	eOutOfSyncReasonsView                                                               smithy.SchemaExtensions
-	eOutOfSyncReasonsView_reasons                                                       smithy.SchemaExtensions
-	eOutOfSyncReasonsView_notVisible                                                    smithy.SchemaExtensions
-	e_PolicyArn                                                                         smithy.SchemaExtensions
-	ePolicyConfiguration                                                                smithy.SchemaExtensions
-	ePolicyConfiguration_remediationEnabled                                             smithy.SchemaExtensions
-	ePolicyConfiguration_resourcesCleanUp                                               smithy.SchemaExtensions
-	ePolicyConfiguration_wafConfig                                                      smithy.SchemaExtensions
-	ePolicyConfiguration_igwFirewallConfig                                              smithy.SchemaExtensions
-	ePolicyFirewallType                                                                 smithy.SchemaExtensions
-	ePolicyFirewallType_WAF                                                             smithy.SchemaExtensions
-	ePolicyFirewallType_SHIELD_ADVANCED                                                 smithy.SchemaExtensions
-	ePolicyFirewallType_IGW_FIREWALL                                                    smithy.SchemaExtensions
-	e_PolicyId                                                                          smithy.SchemaExtensions
-	e_PolicyIdentifier                                                                  smithy.SchemaExtensions
-	e_PolicyName                                                                        smithy.SchemaExtensions
-	ePolicyReference                                                                    smithy.SchemaExtensions
-	ePolicyReference_policyIdentifier                                                   smithy.SchemaExtensions
-	e_PolicyReferenceList                                                               smithy.SchemaExtensions
-	e_PolicyReferenceList_member                                                        smithy.SchemaExtensions
-	ePolicySummary                                                                      smithy.SchemaExtensions
-	ePolicySummary_policyId                                                             smithy.SchemaExtensions
-	ePolicySummary_policyArn                                                            smithy.SchemaExtensions
-	ePolicySummary_policyName                                                           smithy.SchemaExtensions
-	ePolicySummary_status                                                               smithy.SchemaExtensions
-	ePolicySummary_version                                                              smithy.SchemaExtensions
-	ePolicySummary_hasPublishedVersion                                                  smithy.SchemaExtensions
-	ePolicySummary_firewallType                                                         smithy.SchemaExtensions
-	ePolicySummary_priority                                                             smithy.SchemaExtensions
-	ePolicySummary_updatedAt                                                            smithy.SchemaExtensions
-	e_PolicySummaryList                                                                 smithy.SchemaExtensions
-	e_PolicySummaryList_member                                                          smithy.SchemaExtensions
-	e_Priority                                                                          smithy.SchemaExtensions
-	e_RemediationEnabled                                                                smithy.SchemaExtensions
-	eRemediationIssueDetails                                                            smithy.SchemaExtensions
-	eRemediationIssueDetails_issueType                                                  smithy.SchemaExtensions
-	eRemediationIssueDetails_message                                                    smithy.SchemaExtensions
-	eRemediationIssueDetails_correctiveAction                                           smithy.SchemaExtensions
-	e_RemediationIssues                                                                 smithy.SchemaExtensions
-	e_RemediationIssues_key                                                             smithy.SchemaExtensions
-	e_RemediationIssues_value                                                           smithy.SchemaExtensions
-	eRemediationIssuesView                                                              smithy.SchemaExtensions
-	eRemediationIssuesView_issues                                                       smithy.SchemaExtensions
-	eRemediationIssuesView_notVisible                                                   smithy.SchemaExtensions
-	e_ResourceArnList                                                                   smithy.SchemaExtensions
-	e_ResourceArnList_member                                                            smithy.SchemaExtensions
-	eResourceAssociation                                                                smithy.SchemaExtensions
-	eResourceAssociation_arn                                                            smithy.SchemaExtensions
-	eResourceAssociation_resourceType                                                   smithy.SchemaExtensions
-	e_ResourceAssociationList                                                           smithy.SchemaExtensions
-	e_ResourceAssociationList_member                                                    smithy.SchemaExtensions
-	eResourceCoverageSummary                                                            smithy.SchemaExtensions
-	eResourceCoverageSummary_resourceArn                                                smithy.SchemaExtensions
-	eResourceCoverageSummary_entityType                                                 smithy.SchemaExtensions
-	eResourceCoverageSummary_entityArn                                                  smithy.SchemaExtensions
-	eResourceCoverageSummary_resourceOwnerAccountId                                     smithy.SchemaExtensions
-	eResourceCoverageSummary_resourceType                                               smithy.SchemaExtensions
-	eResourceCoverageSummary_firewallType                                               smithy.SchemaExtensions
-	eResourceCoverageSummary_coverageStatus                                             smithy.SchemaExtensions
-	eResourceCoverageSummary_deploymentArns                                             smithy.SchemaExtensions
-	eResourceCoverageSummary_updatedAt                                                  smithy.SchemaExtensions
-	e_ResourceCoverageSummaryList                                                       smithy.SchemaExtensions
-	e_ResourceCoverageSummaryList_member                                                smithy.SchemaExtensions
-	eResourceCriteria                                                                   smithy.SchemaExtensions
-	eResourceCriteria_tags                                                              smithy.SchemaExtensions
-	eResourceCriteria_albConfig                                                         smithy.SchemaExtensions
-	e_ResourceIdentifier                                                                smithy.SchemaExtensions
-	eResourceLogicalExpression                                                          smithy.SchemaExtensions
-	eResourceLogicalExpression_criteria                                                 smithy.SchemaExtensions
-	eResourceLogicalExpression_and                                                      smithy.SchemaExtensions
-	eResourceLogicalExpression_or                                                       smithy.SchemaExtensions
-	eResourceLogicalExpression_not                                                      smithy.SchemaExtensions
-	e_ResourceLogicalExpressionList                                                     smithy.SchemaExtensions
-	e_ResourceLogicalExpressionList_member                                              smithy.SchemaExtensions
-	eResourceNotFoundException                                                          smithy.SchemaExtensions
-	eResourceNotFoundException_message                                                  smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                                               smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                                             smithy.SchemaExtensions
-	e_ResourcesCleanUp                                                                  smithy.SchemaExtensions
-	eResourceScope                                                                      smithy.SchemaExtensions
-	eResourceScope_includeAll                                                           smithy.SchemaExtensions
-	eResourceScope_include                                                              smithy.SchemaExtensions
-	eResourceScope_exclude                                                              smithy.SchemaExtensions
-	e_ResourceScopeMap                                                                  smithy.SchemaExtensions
-	e_ResourceScopeMap_key                                                              smithy.SchemaExtensions
-	e_ResourceScopeMap_value                                                            smithy.SchemaExtensions
-	eResourceSet                                                                        smithy.SchemaExtensions
-	eResourceSet_explicitArns                                                           smithy.SchemaExtensions
-	eResourceSet_expression                                                             smithy.SchemaExtensions
-	eResourceSynchronizationStatusSummary                                               smithy.SchemaExtensions
-	eResourceSynchronizationStatusSummary_synchronizationStatus                         smithy.SchemaExtensions
-	eResourceSynchronizationStatusSummary_accountId                                     smithy.SchemaExtensions
-	eResourceSynchronizationStatusSummary_resourceArn                                   smithy.SchemaExtensions
-	eResourceSynchronizationStatusSummary_deploymentArn                                 smithy.SchemaExtensions
-	eResourceSynchronizationStatusSummary_resourceType                                  smithy.SchemaExtensions
-	eResourceSynchronizationStatusSummary_updatedAt                                     smithy.SchemaExtensions
-	eResourceSynchronizationStatusSummary_outOfSyncReasons                              smithy.SchemaExtensions
-	eResourceSynchronizationStatusSummary_remediationIssues                             smithy.SchemaExtensions
-	eResourceSynchronizationStatusSummary_evaluatedAt                                   smithy.SchemaExtensions
-	e_ResourceSynchronizationStatusSummaryList                                          smithy.SchemaExtensions
-	e_ResourceSynchronizationStatusSummaryList_member                                   smithy.SchemaExtensions
-	eResourceType                                                                       smithy.SchemaExtensions
-	eResourceType_APIGW                                                                 smithy.SchemaExtensions
-	eResourceType_CFD                                                                   smithy.SchemaExtensions
-	eResourceType_EIP                                                                   smithy.SchemaExtensions
-	eResourceType_ALB                                                                   smithy.SchemaExtensions
-	eResourceType_CLB                                                                   smithy.SchemaExtensions
-	eResourceType_WAF_V2_WEBACL                                                         smithy.SchemaExtensions
-	eResourceType_SHIELD_PROTECTION                                                     smithy.SchemaExtensions
-	eResourceType_SHIELDREGIONAL_PROTECTION                                             smithy.SchemaExtensions
-	eResourceType_VPC                                                                   smithy.SchemaExtensions
-	e_RuleArn                                                                           smithy.SchemaExtensions
-	eRuleFirewallType                                                                   smithy.SchemaExtensions
-	eRuleFirewallType_WAF                                                               smithy.SchemaExtensions
-	eRuleFirewallType_IGW_FIREWALL                                                      smithy.SchemaExtensions
-	e_RuleId                                                                            smithy.SchemaExtensions
-	e_RuleIdentifier                                                                    smithy.SchemaExtensions
-	e_RuleName                                                                          smithy.SchemaExtensions
-	eRuleReference                                                                      smithy.SchemaExtensions
-	eRuleReference_ruleIdentifier                                                       smithy.SchemaExtensions
-	e_RuleReferenceList                                                                 smithy.SchemaExtensions
-	e_RuleReferenceList_member                                                          smithy.SchemaExtensions
-	eRuleSummary                                                                        smithy.SchemaExtensions
-	eRuleSummary_ruleId                                                                 smithy.SchemaExtensions
-	eRuleSummary_ruleArn                                                                smithy.SchemaExtensions
-	eRuleSummary_ruleName                                                               smithy.SchemaExtensions
-	eRuleSummary_firewallType                                                           smithy.SchemaExtensions
-	eRuleSummary_ruleType                                                               smithy.SchemaExtensions
-	eRuleSummary_status                                                                 smithy.SchemaExtensions
-	eRuleSummary_version                                                                smithy.SchemaExtensions
-	eRuleSummary_hasPublishedVersion                                                    smithy.SchemaExtensions
-	eRuleSummary_updatedAt                                                              smithy.SchemaExtensions
-	e_RuleSummaryList                                                                   smithy.SchemaExtensions
-	e_RuleSummaryList_member                                                            smithy.SchemaExtensions
-	eRuleType                                                                           smithy.SchemaExtensions
-	eRuleType_CONFIGURATION                                                             smithy.SchemaExtensions
-	eRuleType_INSPECTION                                                                smithy.SchemaExtensions
-	eScheme                                                                             smithy.SchemaExtensions
-	eScheme_INTERNET_FACING                                                             smithy.SchemaExtensions
-	eScheme_INTERNAL                                                                    smithy.SchemaExtensions
-	e_ScopeArn                                                                          smithy.SchemaExtensions
-	eScopeConfiguration                                                                 smithy.SchemaExtensions
-	eScopeConfiguration_accountFilter                                                   smithy.SchemaExtensions
-	eScopeConfiguration_resourceScopes                                                  smithy.SchemaExtensions
-	e_ScopeId                                                                           smithy.SchemaExtensions
-	e_ScopeIdentifier                                                                   smithy.SchemaExtensions
-	e_ScopeName                                                                         smithy.SchemaExtensions
-	eScopeReference                                                                     smithy.SchemaExtensions
-	eScopeReference_scopeIdentifier                                                     smithy.SchemaExtensions
-	e_ScopeReferenceList                                                                smithy.SchemaExtensions
-	e_ScopeReferenceList_member                                                         smithy.SchemaExtensions
-	eScopeResourceType                                                                  smithy.SchemaExtensions
-	eScopeResourceType_APIGW                                                            smithy.SchemaExtensions
-	eScopeResourceType_CFD                                                              smithy.SchemaExtensions
-	eScopeResourceType_EIP                                                              smithy.SchemaExtensions
-	eScopeResourceType_ALB                                                              smithy.SchemaExtensions
-	eScopeResourceType_CLB                                                              smithy.SchemaExtensions
-	eScopeResourceType_VPC                                                              smithy.SchemaExtensions
-	eScopeResourceType_SUBNET                                                           smithy.SchemaExtensions
-	eScopeSummary                                                                       smithy.SchemaExtensions
-	eScopeSummary_scopeId                                                               smithy.SchemaExtensions
-	eScopeSummary_scopeArn                                                              smithy.SchemaExtensions
-	eScopeSummary_scopeName                                                             smithy.SchemaExtensions
-	eScopeSummary_specializedScopeType                                                  smithy.SchemaExtensions
-	eScopeSummary_status                                                                smithy.SchemaExtensions
-	eScopeSummary_version                                                               smithy.SchemaExtensions
-	eScopeSummary_hasPublishedVersion                                                   smithy.SchemaExtensions
-	eScopeSummary_updatedAt                                                             smithy.SchemaExtensions
-	e_ScopeSummaryList                                                                  smithy.SchemaExtensions
-	e_ScopeSummaryList_member                                                           smithy.SchemaExtensions
-	e_SensitiveAccountEmail                                                             smithy.SchemaExtensions
-	e_SensitiveAccountName                                                              smithy.SchemaExtensions
-	e_SensitiveEmail                                                                    smithy.SchemaExtensions
-	e_SensitiveName                                                                     smithy.SchemaExtensions
-	e_SensitiveString                                                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException                                                      smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                              smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                                            smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                                          smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                                           smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                                         smithy.SchemaExtensions
-	eServiceResourceType                                                                smithy.SchemaExtensions
-	eServiceResourceType_RULE                                                           smithy.SchemaExtensions
-	eServiceResourceType_TEMPLATE                                                       smithy.SchemaExtensions
-	eServiceResourceType_POLICY                                                         smithy.SchemaExtensions
-	eServiceResourceType_DEPLOYMENT                                                     smithy.SchemaExtensions
-	eServiceResourceType_SCOPE                                                          smithy.SchemaExtensions
-	eServiceUnavailableException                                                        smithy.SchemaExtensions
-	eServiceUnavailableException_message                                                smithy.SchemaExtensions
-	eServiceUnavailableException_retryAfterSeconds                                      smithy.SchemaExtensions
-	eSpecializedScopeType                                                               smithy.SchemaExtensions
-	eSpecializedScopeType_IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE                     smithy.SchemaExtensions
-	e_StringMap                                                                         smithy.SchemaExtensions
-	e_StringMap_key                                                                     smithy.SchemaExtensions
-	e_StringMap_value                                                                   smithy.SchemaExtensions
-	eSubnetConnectivity                                                                 smithy.SchemaExtensions
-	eSubnetConnectivity_FLEXIBLE                                                        smithy.SchemaExtensions
-	eSubnetConnectivity_BIDIRECTIONAL                                                   smithy.SchemaExtensions
-	eSubnetConnectivity_OUTBOUND_ONLY                                                   smithy.SchemaExtensions
-	eSubnetConnectivity_EXCLUDE                                                         smithy.SchemaExtensions
-	eSubnetConnectivityOverride                                                         smithy.SchemaExtensions
-	eSubnetConnectivityOverride_connectivityType                                        smithy.SchemaExtensions
-	eSubnetConnectivityOverride_scopes                                                  smithy.SchemaExtensions
-	e_SubnetConnectivityOverrideList                                                    smithy.SchemaExtensions
-	e_SubnetConnectivityOverrideList_member                                             smithy.SchemaExtensions
-	e_SubnetConnectivityScopeArnList                                                    smithy.SchemaExtensions
-	e_SubnetConnectivityScopeArnList_member                                             smithy.SchemaExtensions
-	eSynchronizationStatus                                                              smithy.SchemaExtensions
-	eSynchronizationStatus_IN_SYNC                                                      smithy.SchemaExtensions
-	eSynchronizationStatus_OUT_OF_SYNC                                                  smithy.SchemaExtensions
-	eSynchronizationStatus_NOT_APPLICABLE                                               smithy.SchemaExtensions
-	e_TagKey                                                                            smithy.SchemaExtensions
-	e_TagKeyList                                                                        smithy.SchemaExtensions
-	e_TagKeyList_member                                                                 smithy.SchemaExtensions
-	e_TagMap                                                                            smithy.SchemaExtensions
-	e_TagMap_key                                                                        smithy.SchemaExtensions
-	e_TagMap_value                                                                      smithy.SchemaExtensions
-	eTagPolicyViolationException                                                        smithy.SchemaExtensions
-	eTagPolicyViolationException_message                                                smithy.SchemaExtensions
-	e_TagValue                                                                          smithy.SchemaExtensions
-	e_TemplateAndRuleReferenceList                                                      smithy.SchemaExtensions
-	e_TemplateAndRuleReferenceList_member                                               smithy.SchemaExtensions
-	e_TemplateArn                                                                       smithy.SchemaExtensions
-	eTemplateFirewallType                                                               smithy.SchemaExtensions
-	eTemplateFirewallType_WAF                                                           smithy.SchemaExtensions
-	eTemplateFirewallType_IGW_FIREWALL                                                  smithy.SchemaExtensions
-	e_TemplateId                                                                        smithy.SchemaExtensions
-	e_TemplateIdentifier                                                                smithy.SchemaExtensions
-	e_TemplateName                                                                      smithy.SchemaExtensions
-	eTemplateOrRuleReference                                                            smithy.SchemaExtensions
-	eTemplateOrRuleReference_templateIdentifier                                         smithy.SchemaExtensions
-	eTemplateOrRuleReference_ruleIdentifier                                             smithy.SchemaExtensions
-	eTemplateOwner                                                                      smithy.SchemaExtensions
-	eTemplateOwner_CUSTOMER                                                             smithy.SchemaExtensions
-	eTemplateOwner_AWS                                                                  smithy.SchemaExtensions
-	eTemplateSummary                                                                    smithy.SchemaExtensions
-	eTemplateSummary_templateId                                                         smithy.SchemaExtensions
-	eTemplateSummary_templateArn                                                        smithy.SchemaExtensions
-	eTemplateSummary_templateName                                                       smithy.SchemaExtensions
-	eTemplateSummary_templateOwner                                                      smithy.SchemaExtensions
-	eTemplateSummary_status                                                             smithy.SchemaExtensions
-	eTemplateSummary_version                                                            smithy.SchemaExtensions
-	eTemplateSummary_hasPublishedVersion                                                smithy.SchemaExtensions
-	eTemplateSummary_firewallType                                                       smithy.SchemaExtensions
-	eTemplateSummary_updatedAt                                                          smithy.SchemaExtensions
-	e_TemplateSummaryList                                                               smithy.SchemaExtensions
-	e_TemplateSummaryList_member                                                        smithy.SchemaExtensions
-	eThrottlingException                                                                smithy.SchemaExtensions
-	eThrottlingException_message                                                        smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                                              smithy.SchemaExtensions
-	e_UpdateToken                                                                       smithy.SchemaExtensions
-	eValidationException                                                                smithy.SchemaExtensions
-	eValidationException_message                                                        smithy.SchemaExtensions
-	eValidationException_reason                                                         smithy.SchemaExtensions
-	eValidationException_fieldList                                                      smithy.SchemaExtensions
-	eValidationExceptionField                                                           smithy.SchemaExtensions
-	eValidationExceptionField_name                                                      smithy.SchemaExtensions
-	eValidationExceptionField_message                                                   smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                                      smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                                               smithy.SchemaExtensions
-	eValidationExceptionReason                                                          smithy.SchemaExtensions
-	eValidationExceptionReason_ACCOUNT_NOT_ONBOARDED                                    smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED                                  smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                                                    smithy.SchemaExtensions
-	eWafConfig                                                                          smithy.SchemaExtensions
-	eWafConfig_existingCustomerWebACLResolution                                         smithy.SchemaExtensions
-	eWafConfig_conflictResolution                                                       smithy.SchemaExtensions
-	eWAFConfigDataType                                                                  smithy.SchemaExtensions
-	eWAFConfigDataType_DEFAULT_ACTION                                                   smithy.SchemaExtensions
-	eWAFConfigDataType_VISIBILITY_CONFIG                                                smithy.SchemaExtensions
-	eWAFConfigDataType_CAPTCHA_CONFIG                                                   smithy.SchemaExtensions
-	eWAFConfigDataType_CHALLENGE_CONFIG                                                 smithy.SchemaExtensions
-	eWAFConfigDataType_CUSTOM_RESPONSE_BODIES                                           smithy.SchemaExtensions
-	eWAFConfigDataType_LOGGING_CONFIGURATION                                            smithy.SchemaExtensions
-	eWAFConfigDataType_DATA_PROTECTION_CONFIG                                           smithy.SchemaExtensions
-	eWAFConfigDataType_ASSOCIATION_CONFIG                                               smithy.SchemaExtensions
-	eWAFConfigDataType_ON_SOURCE_DDOS_PROTECTION_CONFIG                                 smithy.SchemaExtensions
-	eWAFConfigDataType_TOKEN_DOMAINS                                                    smithy.SchemaExtensions
-	eWAFConflictResolutionOptions                                                       smithy.SchemaExtensions
-	eWAFConflictResolutionOptions_MERGE_WHERE_APPLICABLE                                smithy.SchemaExtensions
-	eCreateDeploymentInput                                                              smithy.SchemaExtensions
-	eCreateDeploymentInput_clientToken                                                  smithy.SchemaExtensions
-	eCreateDeploymentInput_deploymentName                                               smithy.SchemaExtensions
-	eCreateDeploymentInput_deploymentDescription                                        smithy.SchemaExtensions
-	eCreateDeploymentInput_deploymentConfiguration                                      smithy.SchemaExtensions
-	eCreateDeploymentInput_associatedPolicyList                                         smithy.SchemaExtensions
-	eCreateDeploymentInput_associatedScopeList                                          smithy.SchemaExtensions
-	eCreateDeploymentInput_isPublished                                                  smithy.SchemaExtensions
-	eCreateDeploymentInput_tags                                                         smithy.SchemaExtensions
-	eCreateDeploymentOutput                                                             smithy.SchemaExtensions
-	eCreateDeploymentOutput_deploymentId                                                smithy.SchemaExtensions
-	eCreateDeploymentOutput_deploymentArn                                               smithy.SchemaExtensions
-	eCreateDeploymentOutput_deploymentName                                              smithy.SchemaExtensions
-	eCreateDeploymentOutput_deploymentDescription                                       smithy.SchemaExtensions
-	eCreateDeploymentOutput_status                                                      smithy.SchemaExtensions
-	eCreateDeploymentOutput_deploymentConfiguration                                     smithy.SchemaExtensions
-	eCreateDeploymentOutput_associatedPolicyList                                        smithy.SchemaExtensions
-	eCreateDeploymentOutput_associatedScopeList                                         smithy.SchemaExtensions
-	eCreateDeploymentOutput_version                                                     smithy.SchemaExtensions
-	eCreateDeploymentOutput_updateToken                                                 smithy.SchemaExtensions
-	eCreateDeploymentOutput_isSnapshot                                                  smithy.SchemaExtensions
-	eCreateDeploymentOutput_hasPublishedVersion                                         smithy.SchemaExtensions
-	eCreateDeploymentOutput_deploymentCoverage                                          smithy.SchemaExtensions
-	eCreateDeploymentOutput_warnings                                                    smithy.SchemaExtensions
-	eCreateDeploymentOutput_updatedAt                                                   smithy.SchemaExtensions
-	eCreateDeploymentSnapshotInput                                                      smithy.SchemaExtensions
-	eCreateDeploymentSnapshotInput_deploymentIdentifier                                 smithy.SchemaExtensions
-	eCreateDeploymentSnapshotInput_clientToken                                          smithy.SchemaExtensions
-	eCreateDeploymentSnapshotInput_tags                                                 smithy.SchemaExtensions
-	eCreateDeploymentSnapshotOutput                                                     smithy.SchemaExtensions
-	eCreateDeploymentSnapshotOutput_deploymentId                                        smithy.SchemaExtensions
-	eCreateDeploymentSnapshotOutput_deploymentArn                                       smithy.SchemaExtensions
-	eCreateDeploymentSnapshotOutput_deploymentName                                      smithy.SchemaExtensions
-	eCreateDeploymentSnapshotOutput_deploymentDescription                               smithy.SchemaExtensions
-	eCreateDeploymentSnapshotOutput_status                                              smithy.SchemaExtensions
-	eCreateDeploymentSnapshotOutput_deploymentConfiguration                             smithy.SchemaExtensions
-	eCreateDeploymentSnapshotOutput_associatedPolicyList                                smithy.SchemaExtensions
-	eCreateDeploymentSnapshotOutput_associatedScopeList                                 smithy.SchemaExtensions
-	eCreateDeploymentSnapshotOutput_version                                             smithy.SchemaExtensions
-	eCreateDeploymentSnapshotOutput_updateToken                                         smithy.SchemaExtensions
-	eCreateDeploymentSnapshotOutput_isSnapshot                                          smithy.SchemaExtensions
-	eCreateDeploymentSnapshotOutput_hasPublishedVersion                                 smithy.SchemaExtensions
-	eCreateDeploymentSnapshotOutput_updatedAt                                           smithy.SchemaExtensions
-	eCreatePolicyInput                                                                  smithy.SchemaExtensions
-	eCreatePolicyInput_clientToken                                                      smithy.SchemaExtensions
-	eCreatePolicyInput_policyName                                                       smithy.SchemaExtensions
-	eCreatePolicyInput_policyDescription                                                smithy.SchemaExtensions
-	eCreatePolicyInput_priority                                                         smithy.SchemaExtensions
-	eCreatePolicyInput_associatedTemplateAndRuleList                                    smithy.SchemaExtensions
-	eCreatePolicyInput_firewallType                                                     smithy.SchemaExtensions
-	eCreatePolicyInput_policyConfiguration                                              smithy.SchemaExtensions
-	eCreatePolicyInput_isPublished                                                      smithy.SchemaExtensions
-	eCreatePolicyInput_tags                                                             smithy.SchemaExtensions
-	eCreatePolicyOutput                                                                 smithy.SchemaExtensions
-	eCreatePolicyOutput_policyId                                                        smithy.SchemaExtensions
-	eCreatePolicyOutput_policyArn                                                       smithy.SchemaExtensions
-	eCreatePolicyOutput_policyName                                                      smithy.SchemaExtensions
-	eCreatePolicyOutput_policyDescription                                               smithy.SchemaExtensions
-	eCreatePolicyOutput_status                                                          smithy.SchemaExtensions
-	eCreatePolicyOutput_priority                                                        smithy.SchemaExtensions
-	eCreatePolicyOutput_associatedTemplateAndRuleList                                   smithy.SchemaExtensions
-	eCreatePolicyOutput_version                                                         smithy.SchemaExtensions
-	eCreatePolicyOutput_updateToken                                                     smithy.SchemaExtensions
-	eCreatePolicyOutput_isSnapshot                                                      smithy.SchemaExtensions
-	eCreatePolicyOutput_hasPublishedVersion                                             smithy.SchemaExtensions
-	eCreatePolicyOutput_firewallType                                                    smithy.SchemaExtensions
-	eCreatePolicyOutput_policyConfiguration                                             smithy.SchemaExtensions
-	eCreatePolicyOutput_updatedAt                                                       smithy.SchemaExtensions
-	eCreatePolicySnapshotInput                                                          smithy.SchemaExtensions
-	eCreatePolicySnapshotInput_policyIdentifier                                         smithy.SchemaExtensions
-	eCreatePolicySnapshotInput_clientToken                                              smithy.SchemaExtensions
-	eCreatePolicySnapshotInput_tags                                                     smithy.SchemaExtensions
-	eCreatePolicySnapshotOutput                                                         smithy.SchemaExtensions
-	eCreatePolicySnapshotOutput_policyId                                                smithy.SchemaExtensions
-	eCreatePolicySnapshotOutput_policyArn                                               smithy.SchemaExtensions
-	eCreatePolicySnapshotOutput_policyName                                              smithy.SchemaExtensions
-	eCreatePolicySnapshotOutput_policyDescription                                       smithy.SchemaExtensions
-	eCreatePolicySnapshotOutput_status                                                  smithy.SchemaExtensions
-	eCreatePolicySnapshotOutput_priority                                                smithy.SchemaExtensions
-	eCreatePolicySnapshotOutput_associatedTemplateAndRuleList                           smithy.SchemaExtensions
-	eCreatePolicySnapshotOutput_version                                                 smithy.SchemaExtensions
-	eCreatePolicySnapshotOutput_updateToken                                             smithy.SchemaExtensions
-	eCreatePolicySnapshotOutput_isSnapshot                                              smithy.SchemaExtensions
-	eCreatePolicySnapshotOutput_hasPublishedVersion                                     smithy.SchemaExtensions
-	eCreatePolicySnapshotOutput_firewallType                                            smithy.SchemaExtensions
-	eCreatePolicySnapshotOutput_policyConfiguration                                     smithy.SchemaExtensions
-	eCreatePolicySnapshotOutput_updatedAt                                               smithy.SchemaExtensions
-	eCreateRuleInput                                                                    smithy.SchemaExtensions
-	eCreateRuleInput_clientToken                                                        smithy.SchemaExtensions
-	eCreateRuleInput_ruleName                                                           smithy.SchemaExtensions
-	eCreateRuleInput_firewallType                                                       smithy.SchemaExtensions
-	eCreateRuleInput_ruleType                                                           smithy.SchemaExtensions
-	eCreateRuleInput_ruleDescription                                                    smithy.SchemaExtensions
-	eCreateRuleInput_configuration                                                      smithy.SchemaExtensions
-	eCreateRuleInput_isPublished                                                        smithy.SchemaExtensions
-	eCreateRuleInput_tags                                                               smithy.SchemaExtensions
-	eCreateRuleOutput                                                                   smithy.SchemaExtensions
-	eCreateRuleOutput_ruleId                                                            smithy.SchemaExtensions
-	eCreateRuleOutput_ruleArn                                                           smithy.SchemaExtensions
-	eCreateRuleOutput_ruleName                                                          smithy.SchemaExtensions
-	eCreateRuleOutput_firewallType                                                      smithy.SchemaExtensions
-	eCreateRuleOutput_ruleType                                                          smithy.SchemaExtensions
-	eCreateRuleOutput_ruleDescription                                                   smithy.SchemaExtensions
-	eCreateRuleOutput_configuration                                                     smithy.SchemaExtensions
-	eCreateRuleOutput_status                                                            smithy.SchemaExtensions
-	eCreateRuleOutput_version                                                           smithy.SchemaExtensions
-	eCreateRuleOutput_updateToken                                                       smithy.SchemaExtensions
-	eCreateRuleOutput_isSnapshot                                                        smithy.SchemaExtensions
-	eCreateRuleOutput_hasPublishedVersion                                               smithy.SchemaExtensions
-	eCreateRuleOutput_updatedAt                                                         smithy.SchemaExtensions
-	eCreateRuleSnapshotInput                                                            smithy.SchemaExtensions
-	eCreateRuleSnapshotInput_ruleIdentifier                                             smithy.SchemaExtensions
-	eCreateRuleSnapshotInput_clientToken                                                smithy.SchemaExtensions
-	eCreateRuleSnapshotInput_tags                                                       smithy.SchemaExtensions
-	eCreateRuleSnapshotOutput                                                           smithy.SchemaExtensions
-	eCreateRuleSnapshotOutput_ruleId                                                    smithy.SchemaExtensions
-	eCreateRuleSnapshotOutput_ruleArn                                                   smithy.SchemaExtensions
-	eCreateRuleSnapshotOutput_ruleName                                                  smithy.SchemaExtensions
-	eCreateRuleSnapshotOutput_firewallType                                              smithy.SchemaExtensions
-	eCreateRuleSnapshotOutput_ruleType                                                  smithy.SchemaExtensions
-	eCreateRuleSnapshotOutput_ruleDescription                                           smithy.SchemaExtensions
-	eCreateRuleSnapshotOutput_configuration                                             smithy.SchemaExtensions
-	eCreateRuleSnapshotOutput_status                                                    smithy.SchemaExtensions
-	eCreateRuleSnapshotOutput_version                                                   smithy.SchemaExtensions
-	eCreateRuleSnapshotOutput_updateToken                                               smithy.SchemaExtensions
-	eCreateRuleSnapshotOutput_isSnapshot                                                smithy.SchemaExtensions
-	eCreateRuleSnapshotOutput_hasPublishedVersion                                       smithy.SchemaExtensions
-	eCreateRuleSnapshotOutput_updatedAt                                                 smithy.SchemaExtensions
-	eCreateScopeInput                                                                   smithy.SchemaExtensions
-	eCreateScopeInput_clientToken                                                       smithy.SchemaExtensions
-	eCreateScopeInput_scopeName                                                         smithy.SchemaExtensions
-	eCreateScopeInput_scopeDescription                                                  smithy.SchemaExtensions
-	eCreateScopeInput_scopeConfiguration                                                smithy.SchemaExtensions
-	eCreateScopeInput_specializedScopeType                                              smithy.SchemaExtensions
-	eCreateScopeInput_isPublished                                                       smithy.SchemaExtensions
-	eCreateScopeInput_tags                                                              smithy.SchemaExtensions
-	eCreateScopeOutput                                                                  smithy.SchemaExtensions
-	eCreateScopeOutput_scopeId                                                          smithy.SchemaExtensions
-	eCreateScopeOutput_scopeArn                                                         smithy.SchemaExtensions
-	eCreateScopeOutput_scopeName                                                        smithy.SchemaExtensions
-	eCreateScopeOutput_scopeDescription                                                 smithy.SchemaExtensions
-	eCreateScopeOutput_scopeConfiguration                                               smithy.SchemaExtensions
-	eCreateScopeOutput_specializedScopeType                                             smithy.SchemaExtensions
-	eCreateScopeOutput_status                                                           smithy.SchemaExtensions
-	eCreateScopeOutput_version                                                          smithy.SchemaExtensions
-	eCreateScopeOutput_updateToken                                                      smithy.SchemaExtensions
-	eCreateScopeOutput_isSnapshot                                                       smithy.SchemaExtensions
-	eCreateScopeOutput_hasPublishedVersion                                              smithy.SchemaExtensions
-	eCreateScopeOutput_updatedAt                                                        smithy.SchemaExtensions
-	eCreateScopeSnapshotInput                                                           smithy.SchemaExtensions
-	eCreateScopeSnapshotInput_scopeIdentifier                                           smithy.SchemaExtensions
-	eCreateScopeSnapshotInput_clientToken                                               smithy.SchemaExtensions
-	eCreateScopeSnapshotInput_tags                                                      smithy.SchemaExtensions
-	eCreateScopeSnapshotOutput                                                          smithy.SchemaExtensions
-	eCreateScopeSnapshotOutput_scopeId                                                  smithy.SchemaExtensions
-	eCreateScopeSnapshotOutput_scopeArn                                                 smithy.SchemaExtensions
-	eCreateScopeSnapshotOutput_scopeName                                                smithy.SchemaExtensions
-	eCreateScopeSnapshotOutput_scopeDescription                                         smithy.SchemaExtensions
-	eCreateScopeSnapshotOutput_scopeConfiguration                                       smithy.SchemaExtensions
-	eCreateScopeSnapshotOutput_specializedScopeType                                     smithy.SchemaExtensions
-	eCreateScopeSnapshotOutput_status                                                   smithy.SchemaExtensions
-	eCreateScopeSnapshotOutput_version                                                  smithy.SchemaExtensions
-	eCreateScopeSnapshotOutput_updateToken                                              smithy.SchemaExtensions
-	eCreateScopeSnapshotOutput_isSnapshot                                               smithy.SchemaExtensions
-	eCreateScopeSnapshotOutput_hasPublishedVersion                                      smithy.SchemaExtensions
-	eCreateScopeSnapshotOutput_updatedAt                                                smithy.SchemaExtensions
-	eCreateTemplateInput                                                                smithy.SchemaExtensions
-	eCreateTemplateInput_clientToken                                                    smithy.SchemaExtensions
-	eCreateTemplateInput_templateName                                                   smithy.SchemaExtensions
-	eCreateTemplateInput_templateDescription                                            smithy.SchemaExtensions
-	eCreateTemplateInput_associatedRuleList                                             smithy.SchemaExtensions
-	eCreateTemplateInput_firewallType                                                   smithy.SchemaExtensions
-	eCreateTemplateInput_isPublished                                                    smithy.SchemaExtensions
-	eCreateTemplateInput_tags                                                           smithy.SchemaExtensions
-	eCreateTemplateOutput                                                               smithy.SchemaExtensions
-	eCreateTemplateOutput_templateId                                                    smithy.SchemaExtensions
-	eCreateTemplateOutput_templateArn                                                   smithy.SchemaExtensions
-	eCreateTemplateOutput_templateName                                                  smithy.SchemaExtensions
-	eCreateTemplateOutput_templateDescription                                           smithy.SchemaExtensions
-	eCreateTemplateOutput_status                                                        smithy.SchemaExtensions
-	eCreateTemplateOutput_version                                                       smithy.SchemaExtensions
-	eCreateTemplateOutput_associatedRuleList                                            smithy.SchemaExtensions
-	eCreateTemplateOutput_updateToken                                                   smithy.SchemaExtensions
-	eCreateTemplateOutput_isSnapshot                                                    smithy.SchemaExtensions
-	eCreateTemplateOutput_hasPublishedVersion                                           smithy.SchemaExtensions
-	eCreateTemplateOutput_firewallType                                                  smithy.SchemaExtensions
-	eCreateTemplateOutput_updatedAt                                                     smithy.SchemaExtensions
-	eCreateTemplateSnapshotInput                                                        smithy.SchemaExtensions
-	eCreateTemplateSnapshotInput_templateIdentifier                                     smithy.SchemaExtensions
-	eCreateTemplateSnapshotInput_clientToken                                            smithy.SchemaExtensions
-	eCreateTemplateSnapshotInput_tags                                                   smithy.SchemaExtensions
-	eCreateTemplateSnapshotOutput                                                       smithy.SchemaExtensions
-	eCreateTemplateSnapshotOutput_templateId                                            smithy.SchemaExtensions
-	eCreateTemplateSnapshotOutput_templateArn                                           smithy.SchemaExtensions
-	eCreateTemplateSnapshotOutput_templateName                                          smithy.SchemaExtensions
-	eCreateTemplateSnapshotOutput_templateDescription                                   smithy.SchemaExtensions
-	eCreateTemplateSnapshotOutput_status                                                smithy.SchemaExtensions
-	eCreateTemplateSnapshotOutput_version                                               smithy.SchemaExtensions
-	eCreateTemplateSnapshotOutput_associatedRuleList                                    smithy.SchemaExtensions
-	eCreateTemplateSnapshotOutput_updateToken                                           smithy.SchemaExtensions
-	eCreateTemplateSnapshotOutput_isSnapshot                                            smithy.SchemaExtensions
-	eCreateTemplateSnapshotOutput_hasPublishedVersion                                   smithy.SchemaExtensions
-	eCreateTemplateSnapshotOutput_firewallType                                          smithy.SchemaExtensions
-	eCreateTemplateSnapshotOutput_updatedAt                                             smithy.SchemaExtensions
-	eDeleteAdminAccountRequest                                                          smithy.SchemaExtensions
-	eDeleteAdminAccountRequest_accountId                                                smithy.SchemaExtensions
-	eDeleteDeploymentInput                                                              smithy.SchemaExtensions
-	eDeleteDeploymentInput_deploymentIdentifier                                         smithy.SchemaExtensions
-	eDeletePolicyInput                                                                  smithy.SchemaExtensions
-	eDeletePolicyInput_policyIdentifier                                                 smithy.SchemaExtensions
-	eDeleteRuleInput                                                                    smithy.SchemaExtensions
-	eDeleteRuleInput_ruleIdentifier                                                     smithy.SchemaExtensions
-	eDeleteScopeInput                                                                   smithy.SchemaExtensions
-	eDeleteScopeInput_scopeIdentifier                                                   smithy.SchemaExtensions
-	eDeleteTemplateInput                                                                smithy.SchemaExtensions
-	eDeleteTemplateInput_templateIdentifier                                             smithy.SchemaExtensions
-	eGenerateRuleConfigurationRequest                                                   smithy.SchemaExtensions
-	eGenerateRuleConfigurationRequest_prompt                                            smithy.SchemaExtensions
-	eGenerateRuleConfigurationRequest_ruleFirewallType                                  smithy.SchemaExtensions
-	eGenerateRuleConfigurationRequest_ruleType                                          smithy.SchemaExtensions
-	eGenerateRuleConfigurationRequest_wafConfigDataType                                 smithy.SchemaExtensions
-	eGenerateRuleConfigurationRequest_currentConfiguration                              smithy.SchemaExtensions
-	eGenerateRuleConfigurationRequest_clientToken                                       smithy.SchemaExtensions
-	eGenerateRuleConfigurationResponse                                                  smithy.SchemaExtensions
-	eGenerateRuleConfigurationResponse_configuration                                    smithy.SchemaExtensions
-	eGenerateRuleConfigurationResponse_description                                      smithy.SchemaExtensions
-	eGetAdminAccountRequest                                                             smithy.SchemaExtensions
-	eGetAdminAccountRequest_accountId                                                   smithy.SchemaExtensions
-	eGetAdminAccountResponse                                                            smithy.SchemaExtensions
-	eGetAdminAccountResponse_adminAccountDetails                                        smithy.SchemaExtensions
-	eGetDeploymentInput                                                                 smithy.SchemaExtensions
-	eGetDeploymentInput_deploymentIdentifier                                            smithy.SchemaExtensions
-	eGetDeploymentOutput                                                                smithy.SchemaExtensions
-	eGetDeploymentOutput_deploymentId                                                   smithy.SchemaExtensions
-	eGetDeploymentOutput_deploymentArn                                                  smithy.SchemaExtensions
-	eGetDeploymentOutput_deploymentName                                                 smithy.SchemaExtensions
-	eGetDeploymentOutput_deploymentDescription                                          smithy.SchemaExtensions
-	eGetDeploymentOutput_status                                                         smithy.SchemaExtensions
-	eGetDeploymentOutput_deploymentConfiguration                                        smithy.SchemaExtensions
-	eGetDeploymentOutput_associatedPolicyList                                           smithy.SchemaExtensions
-	eGetDeploymentOutput_associatedScopeList                                            smithy.SchemaExtensions
-	eGetDeploymentOutput_version                                                        smithy.SchemaExtensions
-	eGetDeploymentOutput_updateToken                                                    smithy.SchemaExtensions
-	eGetDeploymentOutput_isSnapshot                                                     smithy.SchemaExtensions
-	eGetDeploymentOutput_hasPublishedVersion                                            smithy.SchemaExtensions
-	eGetDeploymentOutput_updatedAt                                                      smithy.SchemaExtensions
-	eGetDeploymentOutput_deploymentCoverage                                             smithy.SchemaExtensions
-	eGetDeploymentOutput_warnings                                                       smithy.SchemaExtensions
-	eGetPolicyInput                                                                     smithy.SchemaExtensions
-	eGetPolicyInput_policyIdentifier                                                    smithy.SchemaExtensions
-	eGetPolicyOutput                                                                    smithy.SchemaExtensions
-	eGetPolicyOutput_policyId                                                           smithy.SchemaExtensions
-	eGetPolicyOutput_policyArn                                                          smithy.SchemaExtensions
-	eGetPolicyOutput_policyName                                                         smithy.SchemaExtensions
-	eGetPolicyOutput_policyDescription                                                  smithy.SchemaExtensions
-	eGetPolicyOutput_status                                                             smithy.SchemaExtensions
-	eGetPolicyOutput_priority                                                           smithy.SchemaExtensions
-	eGetPolicyOutput_associatedTemplateAndRuleList                                      smithy.SchemaExtensions
-	eGetPolicyOutput_version                                                            smithy.SchemaExtensions
-	eGetPolicyOutput_updateToken                                                        smithy.SchemaExtensions
-	eGetPolicyOutput_isSnapshot                                                         smithy.SchemaExtensions
-	eGetPolicyOutput_hasPublishedVersion                                                smithy.SchemaExtensions
-	eGetPolicyOutput_firewallType                                                       smithy.SchemaExtensions
-	eGetPolicyOutput_policyConfiguration                                                smithy.SchemaExtensions
-	eGetPolicyOutput_updatedAt                                                          smithy.SchemaExtensions
-	eGetRuleInput                                                                       smithy.SchemaExtensions
-	eGetRuleInput_ruleIdentifier                                                        smithy.SchemaExtensions
-	eGetRuleOutput                                                                      smithy.SchemaExtensions
-	eGetRuleOutput_ruleId                                                               smithy.SchemaExtensions
-	eGetRuleOutput_ruleArn                                                              smithy.SchemaExtensions
-	eGetRuleOutput_ruleName                                                             smithy.SchemaExtensions
-	eGetRuleOutput_firewallType                                                         smithy.SchemaExtensions
-	eGetRuleOutput_ruleType                                                             smithy.SchemaExtensions
-	eGetRuleOutput_ruleDescription                                                      smithy.SchemaExtensions
-	eGetRuleOutput_configuration                                                        smithy.SchemaExtensions
-	eGetRuleOutput_status                                                               smithy.SchemaExtensions
-	eGetRuleOutput_version                                                              smithy.SchemaExtensions
-	eGetRuleOutput_updateToken                                                          smithy.SchemaExtensions
-	eGetRuleOutput_isSnapshot                                                           smithy.SchemaExtensions
-	eGetRuleOutput_hasPublishedVersion                                                  smithy.SchemaExtensions
-	eGetRuleOutput_updatedAt                                                            smithy.SchemaExtensions
-	eGetScopeInput                                                                      smithy.SchemaExtensions
-	eGetScopeInput_scopeIdentifier                                                      smithy.SchemaExtensions
-	eGetScopeOutput                                                                     smithy.SchemaExtensions
-	eGetScopeOutput_scopeId                                                             smithy.SchemaExtensions
-	eGetScopeOutput_scopeArn                                                            smithy.SchemaExtensions
-	eGetScopeOutput_scopeName                                                           smithy.SchemaExtensions
-	eGetScopeOutput_scopeDescription                                                    smithy.SchemaExtensions
-	eGetScopeOutput_scopeConfiguration                                                  smithy.SchemaExtensions
-	eGetScopeOutput_specializedScopeType                                                smithy.SchemaExtensions
-	eGetScopeOutput_status                                                              smithy.SchemaExtensions
-	eGetScopeOutput_version                                                             smithy.SchemaExtensions
-	eGetScopeOutput_updateToken                                                         smithy.SchemaExtensions
-	eGetScopeOutput_isSnapshot                                                          smithy.SchemaExtensions
-	eGetScopeOutput_hasPublishedVersion                                                 smithy.SchemaExtensions
-	eGetScopeOutput_updatedAt                                                           smithy.SchemaExtensions
-	eGetTemplateInput                                                                   smithy.SchemaExtensions
-	eGetTemplateInput_templateIdentifier                                                smithy.SchemaExtensions
-	eGetTemplateOutput                                                                  smithy.SchemaExtensions
-	eGetTemplateOutput_templateId                                                       smithy.SchemaExtensions
-	eGetTemplateOutput_templateArn                                                      smithy.SchemaExtensions
-	eGetTemplateOutput_templateName                                                     smithy.SchemaExtensions
-	eGetTemplateOutput_templateDescription                                              smithy.SchemaExtensions
-	eGetTemplateOutput_status                                                           smithy.SchemaExtensions
-	eGetTemplateOutput_version                                                          smithy.SchemaExtensions
-	eGetTemplateOutput_associatedRuleList                                               smithy.SchemaExtensions
-	eGetTemplateOutput_updateToken                                                      smithy.SchemaExtensions
-	eGetTemplateOutput_isSnapshot                                                       smithy.SchemaExtensions
-	eGetTemplateOutput_hasPublishedVersion                                              smithy.SchemaExtensions
-	eGetTemplateOutput_firewallType                                                     smithy.SchemaExtensions
-	eGetTemplateOutput_updatedAt                                                        smithy.SchemaExtensions
-	eListAdminAccountsRequest                                                           smithy.SchemaExtensions
-	eListAdminAccountsRequest_maxResults                                                smithy.SchemaExtensions
-	eListAdminAccountsRequest_nextToken                                                 smithy.SchemaExtensions
-	eListAdminAccountsResponse                                                          smithy.SchemaExtensions
-	eListAdminAccountsResponse_nextToken                                                smithy.SchemaExtensions
-	eListAdminAccountsResponse_adminAccounts                                            smithy.SchemaExtensions
-	eListAggregateResourceSynchronizationStatusesInput                                  smithy.SchemaExtensions
-	eListAggregateResourceSynchronizationStatusesInput_synchronizationStatus            smithy.SchemaExtensions
-	eListAggregateResourceSynchronizationStatusesInput_maxResults                       smithy.SchemaExtensions
-	eListAggregateResourceSynchronizationStatusesInput_nextToken                        smithy.SchemaExtensions
-	eListAggregateResourceSynchronizationStatusesOutput                                 smithy.SchemaExtensions
-	eListAggregateResourceSynchronizationStatusesOutput_nextToken                       smithy.SchemaExtensions
-	eListAggregateResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses smithy.SchemaExtensions
-	eListDeploymentsInput                                                               smithy.SchemaExtensions
-	eListDeploymentsInput_maxResults                                                    smithy.SchemaExtensions
-	eListDeploymentsInput_nextToken                                                     smithy.SchemaExtensions
-	eListDeploymentsInput_status                                                        smithy.SchemaExtensions
-	eListDeploymentSnapshotsInput                                                       smithy.SchemaExtensions
-	eListDeploymentSnapshotsInput_deploymentIdentifier                                  smithy.SchemaExtensions
-	eListDeploymentSnapshotsInput_maxResults                                            smithy.SchemaExtensions
-	eListDeploymentSnapshotsInput_nextToken                                             smithy.SchemaExtensions
-	eListDeploymentSnapshotsOutput                                                      smithy.SchemaExtensions
-	eListDeploymentSnapshotsOutput_nextToken                                            smithy.SchemaExtensions
-	eListDeploymentSnapshotsOutput_snapshots                                            smithy.SchemaExtensions
-	eListDeploymentsOutput                                                              smithy.SchemaExtensions
-	eListDeploymentsOutput_nextToken                                                    smithy.SchemaExtensions
-	eListDeploymentsOutput_deployments                                                  smithy.SchemaExtensions
-	eListEntityCoveragesInput                                                           smithy.SchemaExtensions
-	eListEntityCoveragesInput_entityArn                                                 smithy.SchemaExtensions
-	eListEntityCoveragesInput_resourceOwnerAccountId                                    smithy.SchemaExtensions
-	eListEntityCoveragesInput_maxResults                                                smithy.SchemaExtensions
-	eListEntityCoveragesInput_nextToken                                                 smithy.SchemaExtensions
-	eListEntityCoveragesOutput                                                          smithy.SchemaExtensions
-	eListEntityCoveragesOutput_nextToken                                                smithy.SchemaExtensions
-	eListEntityCoveragesOutput_resourceCoverages                                        smithy.SchemaExtensions
-	eListPoliciesInput                                                                  smithy.SchemaExtensions
-	eListPoliciesInput_maxResults                                                       smithy.SchemaExtensions
-	eListPoliciesInput_nextToken                                                        smithy.SchemaExtensions
-	eListPoliciesInput_status                                                           smithy.SchemaExtensions
-	eListPoliciesOutput                                                                 smithy.SchemaExtensions
-	eListPoliciesOutput_nextToken                                                       smithy.SchemaExtensions
-	eListPoliciesOutput_policies                                                        smithy.SchemaExtensions
-	eListPolicySnapshotsInput                                                           smithy.SchemaExtensions
-	eListPolicySnapshotsInput_policyIdentifier                                          smithy.SchemaExtensions
-	eListPolicySnapshotsInput_maxResults                                                smithy.SchemaExtensions
-	eListPolicySnapshotsInput_nextToken                                                 smithy.SchemaExtensions
-	eListPolicySnapshotsOutput                                                          smithy.SchemaExtensions
-	eListPolicySnapshotsOutput_nextToken                                                smithy.SchemaExtensions
-	eListPolicySnapshotsOutput_snapshots                                                smithy.SchemaExtensions
-	eListProtectedResourceCoveragesInput                                                smithy.SchemaExtensions
-	eListProtectedResourceCoveragesInput_resourceArn                                    smithy.SchemaExtensions
-	eListProtectedResourceCoveragesInput_entityType                                     smithy.SchemaExtensions
-	eListProtectedResourceCoveragesInput_maxResults                                     smithy.SchemaExtensions
-	eListProtectedResourceCoveragesInput_nextToken                                      smithy.SchemaExtensions
-	eListProtectedResourceCoveragesOutput                                               smithy.SchemaExtensions
-	eListProtectedResourceCoveragesOutput_nextToken                                     smithy.SchemaExtensions
-	eListProtectedResourceCoveragesOutput_resourceCoverages                             smithy.SchemaExtensions
-	eListResourceAssociationsInput                                                      smithy.SchemaExtensions
-	eListResourceAssociationsInput_resourceIdentifier                                   smithy.SchemaExtensions
-	eListResourceAssociationsInput_maxResults                                           smithy.SchemaExtensions
-	eListResourceAssociationsInput_nextToken                                            smithy.SchemaExtensions
-	eListResourceAssociationsOutput                                                     smithy.SchemaExtensions
-	eListResourceAssociationsOutput_nextToken                                           smithy.SchemaExtensions
-	eListResourceAssociationsOutput_resourceAssociations                                smithy.SchemaExtensions
-	eListResourceSynchronizationStatusesInput                                           smithy.SchemaExtensions
-	eListResourceSynchronizationStatusesInput_deploymentIdentifier                      smithy.SchemaExtensions
-	eListResourceSynchronizationStatusesInput_synchronizationStatus                     smithy.SchemaExtensions
-	eListResourceSynchronizationStatusesInput_maxResults                                smithy.SchemaExtensions
-	eListResourceSynchronizationStatusesInput_nextToken                                 smithy.SchemaExtensions
-	eListResourceSynchronizationStatusesOutput                                          smithy.SchemaExtensions
-	eListResourceSynchronizationStatusesOutput_nextToken                                smithy.SchemaExtensions
-	eListResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses          smithy.SchemaExtensions
-	eListRulesInput                                                                     smithy.SchemaExtensions
-	eListRulesInput_maxResults                                                          smithy.SchemaExtensions
-	eListRulesInput_nextToken                                                           smithy.SchemaExtensions
-	eListRulesInput_status                                                              smithy.SchemaExtensions
-	eListRuleSnapshotsInput                                                             smithy.SchemaExtensions
-	eListRuleSnapshotsInput_ruleIdentifier                                              smithy.SchemaExtensions
-	eListRuleSnapshotsInput_maxResults                                                  smithy.SchemaExtensions
-	eListRuleSnapshotsInput_nextToken                                                   smithy.SchemaExtensions
-	eListRuleSnapshotsOutput                                                            smithy.SchemaExtensions
-	eListRuleSnapshotsOutput_nextToken                                                  smithy.SchemaExtensions
-	eListRuleSnapshotsOutput_snapshots                                                  smithy.SchemaExtensions
-	eListRulesOutput                                                                    smithy.SchemaExtensions
-	eListRulesOutput_nextToken                                                          smithy.SchemaExtensions
-	eListRulesOutput_rules                                                              smithy.SchemaExtensions
-	eListScopesInput                                                                    smithy.SchemaExtensions
-	eListScopesInput_maxResults                                                         smithy.SchemaExtensions
-	eListScopesInput_nextToken                                                          smithy.SchemaExtensions
-	eListScopesInput_status                                                             smithy.SchemaExtensions
-	eListScopeSnapshotsInput                                                            smithy.SchemaExtensions
-	eListScopeSnapshotsInput_scopeIdentifier                                            smithy.SchemaExtensions
-	eListScopeSnapshotsInput_maxResults                                                 smithy.SchemaExtensions
-	eListScopeSnapshotsInput_nextToken                                                  smithy.SchemaExtensions
-	eListScopeSnapshotsOutput                                                           smithy.SchemaExtensions
-	eListScopeSnapshotsOutput_nextToken                                                 smithy.SchemaExtensions
-	eListScopeSnapshotsOutput_snapshots                                                 smithy.SchemaExtensions
-	eListScopesOutput                                                                   smithy.SchemaExtensions
-	eListScopesOutput_nextToken                                                         smithy.SchemaExtensions
-	eListScopesOutput_scopes                                                            smithy.SchemaExtensions
-	eListTagsForResourceInput                                                           smithy.SchemaExtensions
-	eListTagsForResourceInput_resourceArn                                               smithy.SchemaExtensions
-	eListTagsForResourceOutput                                                          smithy.SchemaExtensions
-	eListTagsForResourceOutput_tags                                                     smithy.SchemaExtensions
-	eListTemplatesInput                                                                 smithy.SchemaExtensions
-	eListTemplatesInput_maxResults                                                      smithy.SchemaExtensions
-	eListTemplatesInput_nextToken                                                       smithy.SchemaExtensions
-	eListTemplatesInput_status                                                          smithy.SchemaExtensions
-	eListTemplatesInput_templateOwner                                                   smithy.SchemaExtensions
-	eListTemplateSnapshotsInput                                                         smithy.SchemaExtensions
-	eListTemplateSnapshotsInput_templateIdentifier                                      smithy.SchemaExtensions
-	eListTemplateSnapshotsInput_maxResults                                              smithy.SchemaExtensions
-	eListTemplateSnapshotsInput_nextToken                                               smithy.SchemaExtensions
-	eListTemplateSnapshotsOutput                                                        smithy.SchemaExtensions
-	eListTemplateSnapshotsOutput_nextToken                                              smithy.SchemaExtensions
-	eListTemplateSnapshotsOutput_snapshots                                              smithy.SchemaExtensions
-	eListTemplatesOutput                                                                smithy.SchemaExtensions
-	eListTemplatesOutput_nextToken                                                      smithy.SchemaExtensions
-	eListTemplatesOutput_templates                                                      smithy.SchemaExtensions
-	ePutAdminAccountRequest                                                             smithy.SchemaExtensions
-	ePutAdminAccountRequest_accountId                                                   smithy.SchemaExtensions
-	ePutAdminAccountRequest_priority                                                    smithy.SchemaExtensions
-	ePutAdminAccountRequest_adminScope                                                  smithy.SchemaExtensions
-	ePutAdminAccountResponse                                                            smithy.SchemaExtensions
-	ePutAdminAccountResponse_adminAccountDetails                                        smithy.SchemaExtensions
-	eTagResourceInput                                                                   smithy.SchemaExtensions
-	eTagResourceInput_resourceArn                                                       smithy.SchemaExtensions
-	eTagResourceInput_tags                                                              smithy.SchemaExtensions
-	eTagResourceOutput                                                                  smithy.SchemaExtensions
-	eUntagResourceInput                                                                 smithy.SchemaExtensions
-	eUntagResourceInput_resourceArn                                                     smithy.SchemaExtensions
-	eUntagResourceInput_tagKeys                                                         smithy.SchemaExtensions
-	eUntagResourceOutput                                                                smithy.SchemaExtensions
-	eUpdateDeploymentInput                                                              smithy.SchemaExtensions
-	eUpdateDeploymentInput_deploymentIdentifier                                         smithy.SchemaExtensions
-	eUpdateDeploymentInput_updateToken                                                  smithy.SchemaExtensions
-	eUpdateDeploymentInput_deploymentDescription                                        smithy.SchemaExtensions
-	eUpdateDeploymentInput_deploymentConfiguration                                      smithy.SchemaExtensions
-	eUpdateDeploymentInput_associatedPolicyList                                         smithy.SchemaExtensions
-	eUpdateDeploymentInput_associatedScopeList                                          smithy.SchemaExtensions
-	eUpdateDeploymentInput_isPublished                                                  smithy.SchemaExtensions
-	eUpdateDeploymentInput_clientToken                                                  smithy.SchemaExtensions
-	eUpdateDeploymentOutput                                                             smithy.SchemaExtensions
-	eUpdateDeploymentOutput_deploymentId                                                smithy.SchemaExtensions
-	eUpdateDeploymentOutput_deploymentArn                                               smithy.SchemaExtensions
-	eUpdateDeploymentOutput_deploymentName                                              smithy.SchemaExtensions
-	eUpdateDeploymentOutput_deploymentDescription                                       smithy.SchemaExtensions
-	eUpdateDeploymentOutput_status                                                      smithy.SchemaExtensions
-	eUpdateDeploymentOutput_deploymentConfiguration                                     smithy.SchemaExtensions
-	eUpdateDeploymentOutput_associatedPolicyList                                        smithy.SchemaExtensions
-	eUpdateDeploymentOutput_associatedScopeList                                         smithy.SchemaExtensions
-	eUpdateDeploymentOutput_version                                                     smithy.SchemaExtensions
-	eUpdateDeploymentOutput_updateToken                                                 smithy.SchemaExtensions
-	eUpdateDeploymentOutput_isSnapshot                                                  smithy.SchemaExtensions
-	eUpdateDeploymentOutput_hasPublishedVersion                                         smithy.SchemaExtensions
-	eUpdateDeploymentOutput_deploymentCoverage                                          smithy.SchemaExtensions
-	eUpdateDeploymentOutput_warnings                                                    smithy.SchemaExtensions
-	eUpdateDeploymentOutput_updatedAt                                                   smithy.SchemaExtensions
-	eUpdatePolicyInput                                                                  smithy.SchemaExtensions
-	eUpdatePolicyInput_policyIdentifier                                                 smithy.SchemaExtensions
-	eUpdatePolicyInput_updateToken                                                      smithy.SchemaExtensions
-	eUpdatePolicyInput_policyDescription                                                smithy.SchemaExtensions
-	eUpdatePolicyInput_priority                                                         smithy.SchemaExtensions
-	eUpdatePolicyInput_associatedTemplateAndRuleList                                    smithy.SchemaExtensions
-	eUpdatePolicyInput_policyConfiguration                                              smithy.SchemaExtensions
-	eUpdatePolicyInput_isPublished                                                      smithy.SchemaExtensions
-	eUpdatePolicyInput_clientToken                                                      smithy.SchemaExtensions
-	eUpdatePolicyOutput                                                                 smithy.SchemaExtensions
-	eUpdatePolicyOutput_policyId                                                        smithy.SchemaExtensions
-	eUpdatePolicyOutput_policyArn                                                       smithy.SchemaExtensions
-	eUpdatePolicyOutput_policyName                                                      smithy.SchemaExtensions
-	eUpdatePolicyOutput_policyDescription                                               smithy.SchemaExtensions
-	eUpdatePolicyOutput_status                                                          smithy.SchemaExtensions
-	eUpdatePolicyOutput_priority                                                        smithy.SchemaExtensions
-	eUpdatePolicyOutput_associatedTemplateAndRuleList                                   smithy.SchemaExtensions
-	eUpdatePolicyOutput_version                                                         smithy.SchemaExtensions
-	eUpdatePolicyOutput_updateToken                                                     smithy.SchemaExtensions
-	eUpdatePolicyOutput_isSnapshot                                                      smithy.SchemaExtensions
-	eUpdatePolicyOutput_hasPublishedVersion                                             smithy.SchemaExtensions
-	eUpdatePolicyOutput_firewallType                                                    smithy.SchemaExtensions
-	eUpdatePolicyOutput_policyConfiguration                                             smithy.SchemaExtensions
-	eUpdatePolicyOutput_updatedAt                                                       smithy.SchemaExtensions
-	eUpdateRuleInput                                                                    smithy.SchemaExtensions
-	eUpdateRuleInput_ruleIdentifier                                                     smithy.SchemaExtensions
-	eUpdateRuleInput_updateToken                                                        smithy.SchemaExtensions
-	eUpdateRuleInput_ruleType                                                           smithy.SchemaExtensions
-	eUpdateRuleInput_ruleDescription                                                    smithy.SchemaExtensions
-	eUpdateRuleInput_configuration                                                      smithy.SchemaExtensions
-	eUpdateRuleInput_isPublished                                                        smithy.SchemaExtensions
-	eUpdateRuleInput_clientToken                                                        smithy.SchemaExtensions
-	eUpdateRuleOutput                                                                   smithy.SchemaExtensions
-	eUpdateRuleOutput_ruleId                                                            smithy.SchemaExtensions
-	eUpdateRuleOutput_ruleArn                                                           smithy.SchemaExtensions
-	eUpdateRuleOutput_ruleName                                                          smithy.SchemaExtensions
-	eUpdateRuleOutput_firewallType                                                      smithy.SchemaExtensions
-	eUpdateRuleOutput_ruleType                                                          smithy.SchemaExtensions
-	eUpdateRuleOutput_ruleDescription                                                   smithy.SchemaExtensions
-	eUpdateRuleOutput_configuration                                                     smithy.SchemaExtensions
-	eUpdateRuleOutput_status                                                            smithy.SchemaExtensions
-	eUpdateRuleOutput_version                                                           smithy.SchemaExtensions
-	eUpdateRuleOutput_updateToken                                                       smithy.SchemaExtensions
-	eUpdateRuleOutput_isSnapshot                                                        smithy.SchemaExtensions
-	eUpdateRuleOutput_hasPublishedVersion                                               smithy.SchemaExtensions
-	eUpdateRuleOutput_updatedAt                                                         smithy.SchemaExtensions
-	eUpdateScopeInput                                                                   smithy.SchemaExtensions
-	eUpdateScopeInput_scopeIdentifier                                                   smithy.SchemaExtensions
-	eUpdateScopeInput_updateToken                                                       smithy.SchemaExtensions
-	eUpdateScopeInput_scopeDescription                                                  smithy.SchemaExtensions
-	eUpdateScopeInput_scopeConfiguration                                                smithy.SchemaExtensions
-	eUpdateScopeInput_isPublished                                                       smithy.SchemaExtensions
-	eUpdateScopeInput_clientToken                                                       smithy.SchemaExtensions
-	eUpdateScopeOutput                                                                  smithy.SchemaExtensions
-	eUpdateScopeOutput_scopeId                                                          smithy.SchemaExtensions
-	eUpdateScopeOutput_scopeArn                                                         smithy.SchemaExtensions
-	eUpdateScopeOutput_scopeName                                                        smithy.SchemaExtensions
-	eUpdateScopeOutput_scopeDescription                                                 smithy.SchemaExtensions
-	eUpdateScopeOutput_scopeConfiguration                                               smithy.SchemaExtensions
-	eUpdateScopeOutput_specializedScopeType                                             smithy.SchemaExtensions
-	eUpdateScopeOutput_status                                                           smithy.SchemaExtensions
-	eUpdateScopeOutput_version                                                          smithy.SchemaExtensions
-	eUpdateScopeOutput_updateToken                                                      smithy.SchemaExtensions
-	eUpdateScopeOutput_isSnapshot                                                       smithy.SchemaExtensions
-	eUpdateScopeOutput_hasPublishedVersion                                              smithy.SchemaExtensions
-	eUpdateScopeOutput_updatedAt                                                        smithy.SchemaExtensions
-	eUpdateTemplateInput                                                                smithy.SchemaExtensions
-	eUpdateTemplateInput_templateIdentifier                                             smithy.SchemaExtensions
-	eUpdateTemplateInput_updateToken                                                    smithy.SchemaExtensions
-	eUpdateTemplateInput_templateDescription                                            smithy.SchemaExtensions
-	eUpdateTemplateInput_associatedRuleList                                             smithy.SchemaExtensions
-	eUpdateTemplateInput_isPublished                                                    smithy.SchemaExtensions
-	eUpdateTemplateInput_clientToken                                                    smithy.SchemaExtensions
-	eUpdateTemplateOutput                                                               smithy.SchemaExtensions
-	eUpdateTemplateOutput_templateId                                                    smithy.SchemaExtensions
-	eUpdateTemplateOutput_templateArn                                                   smithy.SchemaExtensions
-	eUpdateTemplateOutput_templateName                                                  smithy.SchemaExtensions
-	eUpdateTemplateOutput_templateDescription                                           smithy.SchemaExtensions
-	eUpdateTemplateOutput_status                                                        smithy.SchemaExtensions
-	eUpdateTemplateOutput_version                                                       smithy.SchemaExtensions
-	eUpdateTemplateOutput_associatedRuleList                                            smithy.SchemaExtensions
-	eUpdateTemplateOutput_updateToken                                                   smithy.SchemaExtensions
-	eUpdateTemplateOutput_isSnapshot                                                    smithy.SchemaExtensions
-	eUpdateTemplateOutput_hasPublishedVersion                                           smithy.SchemaExtensions
-	eUpdateTemplateOutput_firewallType                                                  smithy.SchemaExtensions
-	eUpdateTemplateOutput_updatedAt                                                     smithy.SchemaExtensions
+const ns = "com.amazonaws.networksecuritymanager"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateDeployment                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateDeployment"}
-	iCreateDeploymentSnapshot                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateDeploymentSnapshot"}
-	iCreatePolicy                                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreatePolicy"}
-	iCreatePolicySnapshot                               = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreatePolicySnapshot"}
-	iCreateRule                                         = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateRule"}
-	iCreateRuleSnapshot                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateRuleSnapshot"}
-	iCreateScope                                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateScope"}
-	iCreateScopeSnapshot                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateScopeSnapshot"}
-	iCreateTemplate                                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateTemplate"}
-	iCreateTemplateSnapshot                             = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateTemplateSnapshot"}
-	iDeleteAdminAccount                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeleteAdminAccount"}
-	iDeleteDeployment                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeleteDeployment"}
-	iDeletePolicy                                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeletePolicy"}
-	iDeleteRule                                         = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeleteRule"}
-	iDeleteScope                                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeleteScope"}
-	iDeleteTemplate                                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeleteTemplate"}
-	iGenerateRuleConfiguration                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GenerateRuleConfiguration"}
-	iGetAdminAccount                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetAdminAccount"}
-	iGetDeployment                                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetDeployment"}
-	iGetPolicy                                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetPolicy"}
-	iGetRule                                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetRule"}
-	iGetScope                                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetScope"}
-	iGetTemplate                                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetTemplate"}
-	iListAdminAccounts                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListAdminAccounts"}
-	iListAggregateResourceSynchronizationStatuses       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListAggregateResourceSynchronizationStatuses"}
-	iListDeployments                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListDeployments"}
-	iListDeploymentSnapshots                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListDeploymentSnapshots"}
-	iListEntityCoverages                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListEntityCoverages"}
-	iListPolicies                                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListPolicies"}
-	iListPolicySnapshots                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListPolicySnapshots"}
-	iListProtectedResourceCoverages                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListProtectedResourceCoverages"}
-	iListResourceAssociations                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListResourceAssociations"}
-	iListResourceSynchronizationStatuses                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListResourceSynchronizationStatuses"}
-	iListRules                                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListRules"}
-	iListRuleSnapshots                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListRuleSnapshots"}
-	iListScopes                                         = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListScopes"}
-	iListScopeSnapshots                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListScopeSnapshots"}
-	iListTagsForResource                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListTagsForResource"}
-	iListTemplates                                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListTemplates"}
-	iListTemplateSnapshots                              = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListTemplateSnapshots"}
-	iPutAdminAccount                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "PutAdminAccount"}
-	iTagResource                                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TagResource"}
-	iUntagResource                                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UntagResource"}
-	iUpdateDeployment                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdateDeployment"}
-	iUpdatePolicy                                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdatePolicy"}
-	iUpdateRule                                         = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdateRule"}
-	iUpdateScope                                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdateScope"}
-	iUpdateTemplate                                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdateTemplate"}
-	i_PiccoloCustomerAPIService                         = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "PiccoloCustomerAPIService"}
-	iAccessDeniedException                              = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AccessDeniedException"}
-	iAccountFilter                                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AccountFilter"}
-	i_AccountId                                         = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AccountId"}
-	i_AccountIdList                                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AccountIdList"}
-	i_AccountList                                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AccountList"}
-	iAccountReference                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AccountReference"}
-	i_AccountReferenceList                              = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AccountReferenceList"}
-	iAccountSet                                         = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AccountSet"}
-	iAdminAccountDetails                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AdminAccountDetails"}
-	iAdminAccountStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AdminAccountStatus"}
-	iAdminAccountSummary                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AdminAccountSummary"}
-	i_AdminAccountSummaryList                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AdminAccountSummaryList"}
-	iAdminFirewallTypeScope                             = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AdminFirewallTypeScope"}
-	i_AdminPriority                                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AdminPriority"}
-	iAdminScope                                         = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AdminScope"}
-	iAdminScopeFilter                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AdminScopeFilter"}
-	iAdminScopeFilterInput                              = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AdminScopeFilterInput"}
-	iAdminScopeInput                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AdminScopeInput"}
-	iAdminScopeSelection                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AdminScopeSelection"}
-	iAdminScopeSelectionInput                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AdminScopeSelectionInput"}
-	iAlbConfiguration                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AlbConfiguration"}
-	i_Arn                                               = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "Arn"}
-	iAssociatedPolicy                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AssociatedPolicy"}
-	i_AssociatedPolicyList                              = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AssociatedPolicyList"}
-	iAssociatedRule                                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AssociatedRule"}
-	i_AssociatedRuleList                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AssociatedRuleList"}
-	iAssociatedScope                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AssociatedScope"}
-	i_AssociatedScopeList                               = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AssociatedScopeList"}
-	i_AssociatedTemplateAndRuleList                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AssociatedTemplateAndRuleList"}
-	iAssociatedTemplateOrRule                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "AssociatedTemplateOrRule"}
-	iConfigurationIssue                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ConfigurationIssue"}
-	i_ConfigurationIssueList                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ConfigurationIssueList"}
-	iConflictException                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ConflictException"}
-	iCoverageStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CoverageStatus"}
-	i_DateTimestamp                                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DateTimestamp"}
-	iDefaultSubnetConnectivity                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DefaultSubnetConnectivity"}
-	i_DeploymentArn                                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeploymentArn"}
-	i_DeploymentArnSet                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeploymentArnSet"}
-	iDeploymentConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeploymentConfiguration"}
-	iDeploymentCoverageEntry                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeploymentCoverageEntry"}
-	i_DeploymentCoverageList                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeploymentCoverageList"}
-	i_DeploymentId                                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeploymentId"}
-	i_DeploymentIdentifier                              = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeploymentIdentifier"}
-	i_DeploymentName                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeploymentName"}
-	i_DeploymentPolicyArnList                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeploymentPolicyArnList"}
-	i_DeploymentResourceTypeList                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeploymentResourceTypeList"}
-	iDeploymentSummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeploymentSummary"}
-	i_DeploymentSummaryList                             = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeploymentSummaryList"}
-	iDeploymentWarningEntry                             = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeploymentWarningEntry"}
-	i_DeploymentWarningList                             = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeploymentWarningList"}
-	i_Description                                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "Description"}
-	i_EnableCrossAccountVisibility                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "EnableCrossAccountVisibility"}
-	iEntityStatus                                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "EntityStatus"}
-	iEntityStatusFilter                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "EntityStatusFilter"}
-	i_EntityVersion                                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "EntityVersion"}
-	iExistingCustomerWebACLResolution                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ExistingCustomerWebACLResolution"}
-	iFirewallSyncReason                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "FirewallSyncReason"}
-	i_FirewallTypeList                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "FirewallTypeList"}
-	i_HasPublishedVersion                               = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "HasPublishedVersion"}
-	i_IdempotencyToken                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "IdempotencyToken"}
-	iIgwFirewallConfig                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "IgwFirewallConfig"}
-	iInternalServerException                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "InternalServerException"}
-	iInvalidFirewallReasons                             = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "InvalidFirewallReasons"}
-	iInvalidResourceIssue                               = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "InvalidResourceIssue"}
-	i_InvalidResourceIssueList                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "InvalidResourceIssueList"}
-	i_InvalidResourcesByType                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "InvalidResourcesByType"}
-	iIpAddressType                                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "IpAddressType"}
-	i_IsPublished                                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "IsPublished"}
-	i_IsSnapshot                                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "IsSnapshot"}
-	i_JsonDocument                                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "JsonDocument"}
-	i_MaxResults                                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "MaxResults"}
-	i_NextToken                                         = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "NextToken"}
-	iNotVisibleMarker                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "NotVisibleMarker"}
-	i_OrganizationalUnit                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "OrganizationalUnit"}
-	i_OrganizationalUnitId                              = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "OrganizationalUnitId"}
-	i_OrganizationalUnitIdList                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "OrganizationalUnitIdList"}
-	i_OrganizationalUnitList                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "OrganizationalUnitList"}
-	iOrganizationalUnitReference                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "OrganizationalUnitReference"}
-	i_OrganizationalUnitReferenceList                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "OrganizationalUnitReferenceList"}
-	i_OutOfSyncReasons                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "OutOfSyncReasons"}
-	iOutOfSyncReasonsView                               = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "OutOfSyncReasonsView"}
-	i_PolicyArn                                         = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "PolicyArn"}
-	iPolicyConfiguration                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "PolicyConfiguration"}
-	iPolicyFirewallType                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "PolicyFirewallType"}
-	i_PolicyId                                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "PolicyId"}
-	i_PolicyIdentifier                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "PolicyIdentifier"}
-	i_PolicyName                                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "PolicyName"}
-	iPolicyReference                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "PolicyReference"}
-	i_PolicyReferenceList                               = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "PolicyReferenceList"}
-	iPolicySummary                                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "PolicySummary"}
-	i_PolicySummaryList                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "PolicySummaryList"}
-	i_Priority                                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "Priority"}
-	i_RemediationEnabled                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "RemediationEnabled"}
-	iRemediationIssueDetails                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "RemediationIssueDetails"}
-	i_RemediationIssues                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "RemediationIssues"}
-	iRemediationIssuesView                              = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "RemediationIssuesView"}
-	i_ResourceArnList                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceArnList"}
-	iResourceAssociation                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceAssociation"}
-	i_ResourceAssociationList                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceAssociationList"}
-	iResourceCoverageSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceCoverageSummary"}
-	i_ResourceCoverageSummaryList                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceCoverageSummaryList"}
-	iResourceCriteria                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceCriteria"}
-	i_ResourceIdentifier                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceIdentifier"}
-	iResourceLogicalExpression                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceLogicalExpression"}
-	i_ResourceLogicalExpressionList                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceLogicalExpressionList"}
-	iResourceNotFoundException                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceNotFoundException"}
-	i_ResourcesCleanUp                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourcesCleanUp"}
-	iResourceScope                                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceScope"}
-	i_ResourceScopeMap                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceScopeMap"}
-	iResourceSet                                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceSet"}
-	iResourceSynchronizationStatusSummary               = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceSynchronizationStatusSummary"}
-	i_ResourceSynchronizationStatusSummaryList          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceSynchronizationStatusSummaryList"}
-	iResourceType                                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ResourceType"}
-	i_RuleArn                                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "RuleArn"}
-	iRuleFirewallType                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "RuleFirewallType"}
-	i_RuleId                                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "RuleId"}
-	i_RuleIdentifier                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "RuleIdentifier"}
-	i_RuleName                                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "RuleName"}
-	iRuleReference                                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "RuleReference"}
-	i_RuleReferenceList                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "RuleReferenceList"}
-	iRuleSummary                                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "RuleSummary"}
-	i_RuleSummaryList                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "RuleSummaryList"}
-	iRuleType                                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "RuleType"}
-	iScheme                                             = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "Scheme"}
-	i_ScopeArn                                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ScopeArn"}
-	iScopeConfiguration                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ScopeConfiguration"}
-	i_ScopeId                                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ScopeId"}
-	i_ScopeIdentifier                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ScopeIdentifier"}
-	i_ScopeName                                         = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ScopeName"}
-	iScopeReference                                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ScopeReference"}
-	i_ScopeReferenceList                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ScopeReferenceList"}
-	iScopeResourceType                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ScopeResourceType"}
-	iScopeSummary                                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ScopeSummary"}
-	i_ScopeSummaryList                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ScopeSummaryList"}
-	i_SensitiveAccountEmail                             = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "SensitiveAccountEmail"}
-	i_SensitiveAccountName                              = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "SensitiveAccountName"}
-	i_SensitiveEmail                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "SensitiveEmail"}
-	i_SensitiveName                                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "SensitiveName"}
-	i_SensitiveString                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "SensitiveString"}
-	iServiceQuotaExceededException                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ServiceQuotaExceededException"}
-	iServiceResourceType                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ServiceResourceType"}
-	iServiceUnavailableException                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ServiceUnavailableException"}
-	iSpecializedScopeType                               = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "SpecializedScopeType"}
-	i_StringMap                                         = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "StringMap"}
-	iSubnetConnectivity                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "SubnetConnectivity"}
-	iSubnetConnectivityOverride                         = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "SubnetConnectivityOverride"}
-	i_SubnetConnectivityOverrideList                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "SubnetConnectivityOverrideList"}
-	i_SubnetConnectivityScopeArnList                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "SubnetConnectivityScopeArnList"}
-	iSynchronizationStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "SynchronizationStatus"}
-	i_TagKey                                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TagKey"}
-	i_TagKeyList                                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TagKeyList"}
-	i_TagMap                                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TagMap"}
-	iTagPolicyViolationException                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TagPolicyViolationException"}
-	i_TagValue                                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TagValue"}
-	i_TemplateAndRuleReferenceList                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TemplateAndRuleReferenceList"}
-	i_TemplateArn                                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TemplateArn"}
-	iTemplateFirewallType                               = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TemplateFirewallType"}
-	i_TemplateId                                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TemplateId"}
-	i_TemplateIdentifier                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TemplateIdentifier"}
-	i_TemplateName                                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TemplateName"}
-	iTemplateOrRuleReference                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TemplateOrRuleReference"}
-	iTemplateOwner                                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TemplateOwner"}
-	iTemplateSummary                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TemplateSummary"}
-	i_TemplateSummaryList                               = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TemplateSummaryList"}
-	iThrottlingException                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ThrottlingException"}
-	i_UpdateToken                                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdateToken"}
-	iValidationException                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ValidationException"}
-	iValidationExceptionField                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ValidationExceptionReason"}
-	iWafConfig                                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "WafConfig"}
-	iWAFConfigDataType                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "WAFConfigDataType"}
-	iWAFConflictResolutionOptions                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "WAFConflictResolutionOptions"}
-	iCreateDeploymentInput                              = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateDeploymentInput"}
-	iCreateDeploymentOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateDeploymentOutput"}
-	iCreateDeploymentSnapshotInput                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateDeploymentSnapshotInput"}
-	iCreateDeploymentSnapshotOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateDeploymentSnapshotOutput"}
-	iCreatePolicyInput                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreatePolicyInput"}
-	iCreatePolicyOutput                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreatePolicyOutput"}
-	iCreatePolicySnapshotInput                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreatePolicySnapshotInput"}
-	iCreatePolicySnapshotOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreatePolicySnapshotOutput"}
-	iCreateRuleInput                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateRuleInput"}
-	iCreateRuleOutput                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateRuleOutput"}
-	iCreateRuleSnapshotInput                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateRuleSnapshotInput"}
-	iCreateRuleSnapshotOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateRuleSnapshotOutput"}
-	iCreateScopeInput                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateScopeInput"}
-	iCreateScopeOutput                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateScopeOutput"}
-	iCreateScopeSnapshotInput                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateScopeSnapshotInput"}
-	iCreateScopeSnapshotOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateScopeSnapshotOutput"}
-	iCreateTemplateInput                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateTemplateInput"}
-	iCreateTemplateOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateTemplateOutput"}
-	iCreateTemplateSnapshotInput                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateTemplateSnapshotInput"}
-	iCreateTemplateSnapshotOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "CreateTemplateSnapshotOutput"}
-	iDeleteAdminAccountRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeleteAdminAccountRequest"}
-	iDeleteDeploymentInput                              = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeleteDeploymentInput"}
-	iDeletePolicyInput                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeletePolicyInput"}
-	iDeleteRuleInput                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeleteRuleInput"}
-	iDeleteScopeInput                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeleteScopeInput"}
-	iDeleteTemplateInput                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "DeleteTemplateInput"}
-	iGenerateRuleConfigurationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GenerateRuleConfigurationRequest"}
-	iGenerateRuleConfigurationResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GenerateRuleConfigurationResponse"}
-	iGetAdminAccountRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetAdminAccountRequest"}
-	iGetAdminAccountResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetAdminAccountResponse"}
-	iGetDeploymentInput                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetDeploymentInput"}
-	iGetDeploymentOutput                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetDeploymentOutput"}
-	iGetPolicyInput                                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetPolicyInput"}
-	iGetPolicyOutput                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetPolicyOutput"}
-	iGetRuleInput                                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetRuleInput"}
-	iGetRuleOutput                                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetRuleOutput"}
-	iGetScopeInput                                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetScopeInput"}
-	iGetScopeOutput                                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetScopeOutput"}
-	iGetTemplateInput                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetTemplateInput"}
-	iGetTemplateOutput                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "GetTemplateOutput"}
-	iListAdminAccountsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListAdminAccountsRequest"}
-	iListAdminAccountsResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListAdminAccountsResponse"}
-	iListAggregateResourceSynchronizationStatusesInput  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListAggregateResourceSynchronizationStatusesInput"}
-	iListAggregateResourceSynchronizationStatusesOutput = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListAggregateResourceSynchronizationStatusesOutput"}
-	iListDeploymentsInput                               = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListDeploymentsInput"}
-	iListDeploymentSnapshotsInput                       = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListDeploymentSnapshotsInput"}
-	iListDeploymentSnapshotsOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListDeploymentSnapshotsOutput"}
-	iListDeploymentsOutput                              = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListDeploymentsOutput"}
-	iListEntityCoveragesInput                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListEntityCoveragesInput"}
-	iListEntityCoveragesOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListEntityCoveragesOutput"}
-	iListPoliciesInput                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListPoliciesInput"}
-	iListPoliciesOutput                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListPoliciesOutput"}
-	iListPolicySnapshotsInput                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListPolicySnapshotsInput"}
-	iListPolicySnapshotsOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListPolicySnapshotsOutput"}
-	iListProtectedResourceCoveragesInput                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListProtectedResourceCoveragesInput"}
-	iListProtectedResourceCoveragesOutput               = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListProtectedResourceCoveragesOutput"}
-	iListResourceAssociationsInput                      = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListResourceAssociationsInput"}
-	iListResourceAssociationsOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListResourceAssociationsOutput"}
-	iListResourceSynchronizationStatusesInput           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListResourceSynchronizationStatusesInput"}
-	iListResourceSynchronizationStatusesOutput          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListResourceSynchronizationStatusesOutput"}
-	iListRulesInput                                     = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListRulesInput"}
-	iListRuleSnapshotsInput                             = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListRuleSnapshotsInput"}
-	iListRuleSnapshotsOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListRuleSnapshotsOutput"}
-	iListRulesOutput                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListRulesOutput"}
-	iListScopesInput                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListScopesInput"}
-	iListScopeSnapshotsInput                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListScopeSnapshotsInput"}
-	iListScopeSnapshotsOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListScopeSnapshotsOutput"}
-	iListScopesOutput                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListScopesOutput"}
-	iListTagsForResourceInput                           = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListTagsForResourceOutput"}
-	iListTemplatesInput                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListTemplatesInput"}
-	iListTemplateSnapshotsInput                         = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListTemplateSnapshotsInput"}
-	iListTemplateSnapshotsOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListTemplateSnapshotsOutput"}
-	iListTemplatesOutput                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "ListTemplatesOutput"}
-	iPutAdminAccountRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "PutAdminAccountRequest"}
-	iPutAdminAccountResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "PutAdminAccountResponse"}
-	iTagResourceInput                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TagResourceInput"}
-	iTagResourceOutput                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "TagResourceOutput"}
-	iUntagResourceInput                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UntagResourceInput"}
-	iUntagResourceOutput                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UntagResourceOutput"}
-	iUpdateDeploymentInput                              = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdateDeploymentInput"}
-	iUpdateDeploymentOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdateDeploymentOutput"}
-	iUpdatePolicyInput                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdatePolicyInput"}
-	iUpdatePolicyOutput                                 = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdatePolicyOutput"}
-	iUpdateRuleInput                                    = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdateRuleInput"}
-	iUpdateRuleOutput                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdateRuleOutput"}
-	iUpdateScopeInput                                   = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdateScopeInput"}
-	iUpdateScopeOutput                                  = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdateScopeOutput"}
-	iUpdateTemplateInput                                = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdateTemplateInput"}
-	iUpdateTemplateOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.networksecuritymanager", Name: "UpdateTemplateOutput"}
-	pString                                             = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pBoolean                                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pInteger                                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/deployments",
-	Code: 201}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eDay4,
+	eMPst,
+	eszvs,
+	ejUB4,
+	ebkne,
+	eCGCX,
+	eGowF,
+	eehCu,
+	ewjq2,
+	eUMPu,
+	eF488,
+	eocYy,
+	esmFW,
+	elJYD,
+	ePc73,
+	eQq9W,
+	e5weS,
+	eBAAf,
+	eE2Gq,
+	ej9F0,
+	elBfn,
+	eqpgv,
+	eo39m,
+	eqHbm,
+	ehYc3,
+	eFl4J,
+	eSth9,
+	edixY,
+	eA37y,
+	eyHNm,
+	epOmh,
+	enUAg,
+	eJQ7G,
+	eFPIb,
+	evzg0,
+	e72lC,
+	ej63W,
+	eM9Sf,
+	eTT5D,
+	ezo9M,
+	eL8J2,
+	eTF9d,
+	edZFM,
+	ezbpW,
+	ehW3G,
+	eHjA7,
+	eGh6z,
+	eSWRT,
+	eMpDo,
+	erhKV, eeVOu,
+	eMQWz, eSiUb, e8Qiq, eonDx,
+	eB6R6,
+	ee5n1, e9Uku,
+	e7V3s, ecZuf,
+	egqQa, eZiFB, e1wIB, e6cRn,
+	e8e9U, e8u1e,
+	eQtvW, e26BK, eq2Wo,
+	e0gW0, exOVv, efcnl, eMCmD, eDyaL,
+	emJ5k, eWRFV, eGVZl,
+	e7OXh, eQWh8, eWxsz, eGFgh, e0u3d,
+	eNaN6, ebvCH,
+	eA3KC, e61qv, eQbPv,
+	enES0,
+	eVJRS, ehLfS, eEnee,
+	eMxJz, ewAOb, eM9rM, eVZ5y,
+	ecClP, emHEO, ezSgY, er4xi,
+	eh075, eiEXH, eQMVw,
+	e693l, eOwMC, e0DMH,
+	eRDY6, ebt5T, embWN,
+	eK0KK, emBf7, ezpbr,
+	ec9eP,
+	eqDJv, egJoZ,
+	ee88B, eltPf,
+	evhq9, e2IgY,
+	e1REb, ekah3,
+	e4SnZ, eR1Ty,
+	ez8P4, edAX0,
+	eNE7J, eycuV,
+	eEtiT, eAIcM, eeepD,
+	eqT8Y, eZMCp, edF1i, eEbzm,
+	ew6d2, euofO,
+	erXRE, eXdI4, euFRI, erLQn,
+	eYWVz, eorxw, eczYb,
+	e3KHP,
+	e9MUv, eeau6, eAIMV, eIWnW,
+	e0wPH,
+	ej6ur, eQWeC,
+	e6RCV, ebQbZ,
+	eGYTA, eryy9, eItjQ, eEXwm,
+	eNMfk, euEF0,
+	e0tVl,
+	ekEu1,
+	el7SW,
+	eIfJI, eCeXF,
+	eFEvA, eFna6,
+	eEAG6, exuUa, er9X0, einip, eNCB3, eKdwJ, eC08A, eFp49,
+	eUuvp, eAmhW,
+	ezJ7b, eyGKb, e6lt9, eYopw,
+	ef5lM, efeaS,
+	eaKgY,
+	eca18,
+	eB6xH, etllW, eGGm1, e1wcU,
+	ekBl0, eIaSl, emmCo, easnt,
+	etqDY,
+	eLRjZ, eYf4i, eRgHM, eCQmJ,
+	eghNI, esgZ0, egUOC, e8B1Z,
+	egJkG, edHzD,
+	eWxYO,
+	eeXvk,
+	eiveH, efCob, eHc5m,
+	ew1MU, eFXmQ,
+	eVU4c, eqpPy, e4TnR, eimbQ, eam5a, eR780, e2y9T,
+	eWRfA, eRmNS, eFGPa, e2ydZ,
+	e3rLx, entve,
+	eHOlr, eTeoY, eGerj,
+	e13cx, el5bP, eJk9K, ene7a,
+	eDttQ,
+	eLwCB,
+	ey0H2,
+	eXYwW,
+	eEW8R,
+	eBnvg, e0eMZ,
+	eoxxJ,
+	e7sZe,
+	eKc4p, ebevF,
+	e1gjB, eARIP,
+	ezCWr, eiTWl, ereux,
+	eTMve, exOst,
+	eTij4, ee7CO, eLnTu,
+	eB7wm, ebPsF, euW61,
+	eE8uE,
+	ePkMm, eoHyr, etxfo, eWVwb, e5kOz,
+	eg8Qd, etSJe, esUk9, eS4Je,
+	eIkLb,
+	evnhA,
+	e6xO3,
+	eYgwU, eGcqb,
+	eeb35, edj7w,
+	ez3El, eXzLW, era2t, ewHfE, e8WIg, eImw8, ebt3T, esR5H, eV9Ps, eVs0d,
+	eVYWU, eEgPk,
+	e4Jsi,
+	eS9rV,
+	eCxtS, elbh8, eW36F, e8VAq,
+	erEj2, eqent, eYhtD,
+	e0NZF, e9ZTm, ekl0R,
+	e2wrj, el0QT,
+	eVljc, e3mQQ, eeH6w,
+	eCly4, egnsa,
+	ebkpm, errIJ, emAou, e0ga0, eA6Rm, eihco, eUzrQ, eRIdc, eS4bQ, eMXFo,
+	eptGu, eCroG,
+	eTJRK, epu5P, epWTP,
+	ePXC9,
+	ejfcX, e3x4n, emQaV, eHY2I, eClhd,
+	eJiab, eMR1J,
+	evunP, ezfzD, eZmpz, eG52Y,
+	ee2tk,
+	eqzqr, eUrgo, eYA1F, e9F3A,
+	esGBd, eg4ox, erifF,
+	er0AV, e6nPg, epzyw,
+	eT7Vz, eS0Tl, ecP55, er5u6, elsKC, eUUhK, ey0PD, eoikH, eJgoS, eAHda,
+	enMDL, egEo7,
+	e7i0o, eletW, exY5Z, eA0rZ, e9y1O, eiWGj, ebqAv, eICJV, e7z6E, eeYk8,
+	eT5Y6,
+	eTs3C, eZTui, eIf66,
+	e64TD,
+	elcnI,
+	eTzsn,
+	exrYB, eNeDd,
+	eoiFh, eEYi6,
+	e0uSj, eb014, ewrJu, eE4uK, ecEj2, eUZ7o, erIBS, eC2yw, eaBQi, eYad1,
+	eSXzu, eeRq2,
+	eHlDO, eawm3, eG8nl,
+	eo9Op, epmoq, eSkCx,
+	e37Jd,
+	eOdPl, eNnNF, enfU9,
+	e7uEO,
+	eogCX,
+	eWlAH,
+	etDlI, eGBeF,
+	eKr0G, evFCe,
+	eZPaF, e8rSZ, eoQtW, eB5Uf, e8Mht, ephjh, eCU4E, eq3cO,
+	erNiW, edzaR, embBh, eTww8, eSVmG, eMoFa, ede9l, epXRJ, eZCcS,
+	ecLRk, eQzKc,
+	erCZ3,
+	esR7g,
+	eBE5R,
+	ecsYl,
+	eoSOf,
+	e0a0b, eqpX5, eIfFT, ecihz, ee4zS, es6ug,
+	eHHFt, ev3Nx, emzCC, eHNZZ, egiRZ, euv3i,
+	eywKk, elNco, eqDxi,
+	eKS5N, eLrF6,
+	e5fqj, eitSt, eSF18,
+	e6iPM, ea3Dc, edWdf, e1GJm, eTiKe,
+	efcN9, erXvR, eHOp4,
+	eItvE, eb50j,
+	eQy3t, etYoj,
+	eMg2r, eoqe4, eM82Q, ePDBo,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eC7qp, eebA9,
+	eH8rv,
+	ePpRm, eAvGq,
+	eLgdn,
+	eruBJ, ePtpn, euf0j,
+	eMpzX,
+	epzNS,
+	ekExS,
+	eiXs4, eViGK, e1Sti,
+	eWZrf, e08Iw, eMzI9,
+	e9t5S, eNm2G, eSzoJ, eW6n1, esuyG, eW3bb, e2a3f, eqVV7, eSXV6, emJH8,
+	efOWT, edrgl,
+	eOkKV, eJb8b, ezMF9,
+	e1AuW,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, ekWR2, eY0BF, eaUct,
+	exIak, ek9Jw, eoLsL,
+	eWNGa, eD6fG, eyTkO, eKiXe, et60u, e6PMO, e5CPQ, eHAYh, eSSTD, eD7Lv, eMXsx,
+	eJsEZ, ewIpZ,
+	eRJcQ, exUyM, ee4By, eZ7Td, eR0W8, eQxWG, erovw, eS8yW, e8enh,
+	eWtjP, ej6KQ, e4Nl7, exIUp, e8roQ, e9PK4, etEGu, eVPvr, es2CC, en0N7, eD0Ev, e0W1T, engur, eIrvS, ea7f6, ewtov,
+	eqsLr, er4kA, eD4M7, egYFg,
+	e9bQx, eK1XZ, erGsg, elc02, eWfTm, egKy6, ebV89, eTUFs, eA1s7, eU8qF, edO6j, e1LlU, eI0N5, ePdNj,
+	ez6wq, elSUr, ebTSw, eEdgJ, er2mX, eJRb0, eQXKN, efppC, eO2uK, e4JOy,
+	e1V8o, e6PvY, ezGRg, eSBGf, e5l1G, eUBNG, eRF2H, eqf6G, emei6, ey4zt, eRaKy, ebXZC, enTnx, eUQzC, ej0B8,
+	egPjx, eKzpL, eQ0qM, enkHT,
+	etquK, eX6aI, ej74q, er5Dt, eTepY, eSg8Q, e2h8q, egcb4, e0xhn, erv0I, emX6h, eA3yX, ecb8X, e11Ly, eKr45,
+	eAHoD, ew9rZ, ePkbj, eCmFX, ebOOw, eu672, eUFGP, eJ3fQ, ekzVw,
+	ep7ZC, eDEUe, eQzXw, eDEEY, e6qLv, eoiDN, eUnY5, ewFXv, eyBrC, eYagy, e3wyA, egKii, eepzS, em9Zh,
+	eAlRu, e1YHR, eIRjG, e4MGb,
+	e5koY, eZreG, eiNBX, ehl3x, e2F9h, ewUoW, eZGX5, eLffz, eZcwP, eMBei, ehKbB, eg8X7, eYP4m, eLwUx,
+	e9X5Q, ekOHP, eUh5z, e8c1w, eXE6F, eJvpO, eOH59, eethH,
+	eApco, eArFV, ep0KY, eVdFS, ehzMm, eFwwV, eU9J1, ecSE0, epd62, eVXaZ, e73uX, e2mKK, eWva7,
+	eeNNn, e77KL, e4KLi, e6Lge,
+	ec2N3, ekEFL, eiiWu, enrxq, eS38H, eGuj2, eNsQe, eH9xf, eadhA, ePxlH, eLFhY, eEqpX, eNWGQ,
+	eDDJv, eg0dd, e4RIr, e8nRC, eN04U, ePLSv, e6eBq, eHZgi,
+	eqWAS, eRPdf, ecaVr, eKyfW, eWD4C, ePT4M, eFECF, e5HxH, emPdF, espDv, eXUSg, esm8q, ehBgJ,
+	e1o09, e2Lwk, eulw7, etqqK,
+	etsPq, etcUX, euUL0, eivsP, eX0El, eLbLT, eALTd, e9ctK, ek48X, eyeW0, enZTH, eVPvC, evqlx,
+	e23SK, eKdo1,
+	eKWU9, erOX9,
+	ehm39, eQ5Ea,
+	euKUp, emhCv,
+	e4kXn, eU45R,
+	eI4iA, e62N3,
+	eRAG1, eo1ay, eMS4k, emeQm, e04j0, evjqc, elojw,
+	eAQod, epGHn, ep18y,
+	eb7Vb, eFzk1,
+	eWrh6, eNvMw,
+	ej3dT, ecewo,
+	erGqI, eMVBG, eFULg, ezWRn, ebmsL, ekeEX, e0WJy, ebY6a, eHFTO, e8CT1, eSJ73, eMhCW, e1pxn, ewqpE, eqvWt, e5Fwa,
+	elpzs, euy2T,
+	eC1Vr, eIg6h, eGVQD, eAabE, e1FzU, eacy1, eoh1v, eUO4V, eQoHM, ebvjw, erbk9, eJOKx, ePX4p, eFSOr, eSAUb,
+	euOph, eCrQw,
+	eVr2t, eNg6r, eIomB, exY3t, exyrL, eoQ65, e7hE0, eBNmK, eNfBh, eKCoD, e52Ol, eBLXa, eBByl, eIFFo,
+	eg2xk, eZEOA,
+	elVhf, enjDs, epNvQ, ehS1j, ezPWd, efJIF, eJarg, eDvRt, erOl8, eMwqU, eXPD4, eGyIi, eExba,
+	exPPk, emSkO,
+	eS5QH, ex50O, eOzDu, exrnY, ewbdu, eWyGL, eMU10, eWdf7, eqATL, eM32P, eqVrY, eHvoP, e8Kud,
+	erfZN, eRYKe, eZT8M,
+	eJiOQ, eRU9O, e2DqQ,
+	eOKqe, eIIGz, eFXD6, eZJpf,
+	eaj2R, ewmAb, eIgWk,
+	e93YD, effij, eKwpZ, ewqtp,
+	eHdij, eIM4t, eSXPX, eQPib,
+	efNVq, eY8M3, elBgm,
+	eWBAd, enhy9, eXv4G,
+	eIMpd, eucic, eEjh5, eYd6S, e55Xv,
+	enN8T, eKJxg, eLYmX,
+	e7D4f, eLKhx, e6U74, ePuuy,
+	e7R88, eSATd, eISht,
+	elCr2, ebU8E, eQGAQ, en0im,
+	eGonE, erE1g, etp4B,
+	eMZv1, ee1Lf, eFLtQ, eQvoq, e3Qwg,
+	eXi4H, eznLR, eqzMC,
+	edXL1, ehV51, eOsfZ, eb9XY,
+	eTJ6g, eElpc, e7Oy8,
+	eSXWd, eXmH4, emq11, elUzF, eb04m,
+	e6F3Y, efrFj, eO3Wb,
+	eUhFz, ej0Uz, eEn20, e79Hj,
+	es8Uk, eqZkj, eJmo1, eH0yC,
+	eiUWo, eoqka, e0WrS,
+	egufS, e03yZ, eTRrb,
+	eyyJS, eg94E, eob2Q, eenL3,
+	eDXML, eTesA, eyB2H, e4Jbp,
+	eMkoW, e6GtU, e4cGO,
+	e09m2, eMDUN, e5cQk,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	ejhfl, eQBg8, efQmb, ebDtH, ecRee,
+	e1SQq, e35u6, eY8af, ee9rx,
+	ePTr7, efcCt, eu0PF,
+	eE6G9, eHvFK, e6pAK,
+	ekhyL, eJ3AP, eP4oz, eoEC9,
+	eWmBc, eO7oA,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6,
+	ek2aF, eFfVQ, eLJvL, ezzqj, eXcXD, e8ggO, epToQ, eA0uK, eaqhl,
+	eqOuH, ee6tn, eLNkO, eFyoR, eLzjN, erWXk, e5YLy, emLwT, ekBet, eOtmQ, eO49K, eytWx, eYaXN, e7L8n, ehV2R, eSHMl,
+	ex5rR, eKwpp, eIHin, eOZBX, e8SZP, eVzuj, eOWvX, eHR1y, eXpKI,
+	eOqbs, e01Yk, ekFPu, eaVPd, eNDqB, eODHW, epPT8, eHojb, eU0Kx, e3Kz6, e0Ngl, eWS2J, eq8nL, eqHaR, e0a7Y,
+	ehtCu, e96ZN, e89Bn, ejb8Q, eoGpY, esNOY, e4d1t, eaiOD,
+	e0G29, e94f3, eEVMs, eMNiX, eblFZ, e1doO, eK06V, efi5c, eTFsp, edbyL, edxvw, e6gZo, edZpM, esU9k,
+	enfGm, e9Lo2, ek8jI, eiEwY, ejd71, evIas, eNNLr,
+	e9ms2, eGJ8x, emCGg, eu9s4, enAvL, etBAE, eXclR, ewSeY, eiujO, eh6ef, eLNJM, ejFUM, eOHV1,
+	e3x0U, ehS3Y, e1nHW, e1y1J, ebGGB, eIOnm, e1Gcn,
+	eu4Zg, enMca, eD2P1, eCZA0, etSZs, ez1JE, eDYbx, enJd7, eC9AT, egcLf, eiGay, edu66, eUy4Y smithy.SchemaExtensions
+
+var iDay4 = n("CreateDeployment")
+var iMPst = n("CreateDeploymentSnapshot")
+var iszvs = n("CreatePolicy")
+var ijUB4 = n("CreatePolicySnapshot")
+var ibkne = n("CreateRule")
+var iCGCX = n("CreateRuleSnapshot")
+var iGowF = n("CreateScope")
+var iehCu = n("CreateScopeSnapshot")
+var iwjq2 = n("CreateTemplate")
+var iUMPu = n("CreateTemplateSnapshot")
+var iF488 = n("DeleteAdminAccount")
+var iocYy = n("DeleteDeployment")
+var ismFW = n("DeletePolicy")
+var ilJYD = n("DeleteRule")
+var iPc73 = n("DeleteScope")
+var iQq9W = n("DeleteTemplate")
+var i5weS = n("GenerateRuleConfiguration")
+var iBAAf = n("GetAdminAccount")
+var iE2Gq = n("GetDeployment")
+var ij9F0 = n("GetPolicy")
+var ilBfn = n("GetRule")
+var iqpgv = n("GetScope")
+var io39m = n("GetTemplate")
+var iqHbm = n("ListAdminAccounts")
+var ihYc3 = n("ListAggregateResourceSynchronizationStatuses")
+var iFl4J = n("ListDeployments")
+var iSth9 = n("ListDeploymentSnapshots")
+var idixY = n("ListEntityCoverages")
+var iA37y = n("ListPolicies")
+var iyHNm = n("ListPolicySnapshots")
+var ipOmh = n("ListProtectedResourceCoverages")
+var inUAg = n("ListResourceAssociations")
+var iJQ7G = n("ListResourceSynchronizationStatuses")
+var iFPIb = n("ListRules")
+var ivzg0 = n("ListRuleSnapshots")
+var i72lC = n("ListScopes")
+var ij63W = n("ListScopeSnapshots")
+var iM9Sf = n("ListTagsForResource")
+var iTT5D = n("ListTemplates")
+var izo9M = n("ListTemplateSnapshots")
+var iL8J2 = n("PutAdminAccount")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var izbpW = n("UpdateDeployment")
+var ihW3G = n("UpdatePolicy")
+var iHjA7 = n("UpdateRule")
+var iGh6z = n("UpdateScope")
+var iSWRT = n("UpdateTemplate")
+var iMpDo = n("PiccoloCustomerAPIService")
+var irhKV = n("AccessDeniedException")
+var iMQWz = n("AccountFilter")
+var iB6R6 = n("AccountId")
+var ie5n1 = n("AccountIdList")
+var i7V3s = n("AccountList")
+var igqQa = n("AccountReference")
+var i8e9U = n("AccountReferenceList")
+var iQtvW = n("AccountSet")
+var i0gW0 = n("AdminAccountDetails")
+var imJ5k = n("AdminAccountStatus")
+var i7OXh = n("AdminAccountSummary")
+var iNaN6 = n("AdminAccountSummaryList")
+var iA3KC = n("AdminFirewallTypeScope")
+var inES0 = n("AdminPriority")
+var iVJRS = n("AdminScope")
+var iMxJz = n("AdminScopeFilter")
+var icClP = n("AdminScopeFilterInput")
+var ih075 = n("AdminScopeInput")
+var i693l = n("AdminScopeSelection")
+var iRDY6 = n("AdminScopeSelectionInput")
+var iK0KK = n("AlbConfiguration")
+var ic9eP = n("Arn")
+var iqDJv = n("AssociatedPolicy")
+var ie88B = n("AssociatedPolicyList")
+var ivhq9 = n("AssociatedRule")
+var i1REb = n("AssociatedRuleList")
+var i4SnZ = n("AssociatedScope")
+var iz8P4 = n("AssociatedScopeList")
+var iNE7J = n("AssociatedTemplateAndRuleList")
+var iEtiT = n("AssociatedTemplateOrRule")
+var iqT8Y = n("ConfigurationIssue")
+var iw6d2 = n("ConfigurationIssueList")
+var irXRE = n("ConflictException")
+var iYWVz = n("CoverageStatus")
+var i3KHP = n("DateTimestamp")
+var i9MUv = n("DefaultSubnetConnectivity")
+var i0wPH = n("DeploymentArn")
+var ij6ur = n("DeploymentArnSet")
+var i6RCV = n("DeploymentConfiguration")
+var iGYTA = n("DeploymentCoverageEntry")
+var iNMfk = n("DeploymentCoverageList")
+var i0tVl = n("DeploymentId")
+var ikEu1 = n("DeploymentIdentifier")
+var il7SW = n("DeploymentName")
+var iIfJI = n("DeploymentPolicyArnList")
+var iFEvA = n("DeploymentResourceTypeList")
+var iEAG6 = n("DeploymentSummary")
+var iUuvp = n("DeploymentSummaryList")
+var izJ7b = n("DeploymentWarningEntry")
+var if5lM = n("DeploymentWarningList")
+var iaKgY = n("Description")
+var ica18 = n("EnableCrossAccountVisibility")
+var iB6xH = n("EntityStatus")
+var ikBl0 = n("EntityStatusFilter")
+var itqDY = n("EntityVersion")
+var iLRjZ = n("ExistingCustomerWebACLResolution")
+var ighNI = n("FirewallSyncReason")
+var igJkG = n("FirewallTypeList")
+var iWxYO = n("HasPublishedVersion")
+var ieXvk = n("IdempotencyToken")
+var iiveH = n("IgwFirewallConfig")
+var iw1MU = n("InternalServerException")
+var iVU4c = n("InvalidFirewallReasons")
+var iWRfA = n("InvalidResourceIssue")
+var i3rLx = n("InvalidResourceIssueList")
+var iHOlr = n("InvalidResourcesByType")
+var i13cx = n("IpAddressType")
+var iDttQ = n("IsPublished")
+var iLwCB = n("IsSnapshot")
+var iy0H2 = n("JsonDocument")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var iBnvg = n("NotVisibleMarker")
+var ioxxJ = n("OrganizationalUnit")
+var i7sZe = n("OrganizationalUnitId")
+var iKc4p = n("OrganizationalUnitIdList")
+var i1gjB = n("OrganizationalUnitList")
+var izCWr = n("OrganizationalUnitReference")
+var iTMve = n("OrganizationalUnitReferenceList")
+var iTij4 = n("OutOfSyncReasons")
+var iB7wm = n("OutOfSyncReasonsView")
+var iE8uE = n("PolicyArn")
+var iPkMm = n("PolicyConfiguration")
+var ig8Qd = n("PolicyFirewallType")
+var iIkLb = n("PolicyId")
+var ivnhA = n("PolicyIdentifier")
+var i6xO3 = n("PolicyName")
+var iYgwU = n("PolicyReference")
+var ieb35 = n("PolicyReferenceList")
+var iz3El = n("PolicySummary")
+var iVYWU = n("PolicySummaryList")
+var i4Jsi = n("Priority")
+var iS9rV = n("RemediationEnabled")
+var iCxtS = n("RemediationIssueDetails")
+var irEj2 = n("RemediationIssues")
+var i0NZF = n("RemediationIssuesView")
+var i2wrj = n("ResourceArnList")
+var iVljc = n("ResourceAssociation")
+var iCly4 = n("ResourceAssociationList")
+var ibkpm = n("ResourceCoverageSummary")
+var iptGu = n("ResourceCoverageSummaryList")
+var iTJRK = n("ResourceCriteria")
+var iPXC9 = n("ResourceIdentifier")
+var ijfcX = n("ResourceLogicalExpression")
+var iJiab = n("ResourceLogicalExpressionList")
+var ivunP = n("ResourceNotFoundException")
+var ie2tk = n("ResourcesCleanUp")
+var iqzqr = n("ResourceScope")
+var isGBd = n("ResourceScopeMap")
+var ir0AV = n("ResourceSet")
+var iT7Vz = n("ResourceSynchronizationStatusSummary")
+var inMDL = n("ResourceSynchronizationStatusSummaryList")
+var i7i0o = n("ResourceType")
+var iT5Y6 = n("RuleArn")
+var iTs3C = n("RuleFirewallType")
+var i64TD = n("RuleId")
+var ilcnI = n("RuleIdentifier")
+var iTzsn = n("RuleName")
+var ixrYB = n("RuleReference")
+var ioiFh = n("RuleReferenceList")
+var i0uSj = n("RuleSummary")
+var iSXzu = n("RuleSummaryList")
+var iHlDO = n("RuleType")
+var io9Op = n("Scheme")
+var i37Jd = n("ScopeArn")
+var iOdPl = n("ScopeConfiguration")
+var i7uEO = n("ScopeId")
+var iogCX = n("ScopeIdentifier")
+var iWlAH = n("ScopeName")
+var itDlI = n("ScopeReference")
+var iKr0G = n("ScopeReferenceList")
+var iZPaF = n("ScopeResourceType")
+var irNiW = n("ScopeSummary")
+var icLRk = n("ScopeSummaryList")
+var irCZ3 = n("SensitiveAccountEmail")
+var isR7g = n("SensitiveAccountName")
+var iBE5R = n("SensitiveEmail")
+var icsYl = n("SensitiveName")
+var ioSOf = n("SensitiveString")
+var i0a0b = n("ServiceQuotaExceededException")
+var iHHFt = n("ServiceResourceType")
+var iywKk = n("ServiceUnavailableException")
+var iKS5N = n("SpecializedScopeType")
+var i5fqj = n("StringMap")
+var i6iPM = n("SubnetConnectivity")
+var ifcN9 = n("SubnetConnectivityOverride")
+var iItvE = n("SubnetConnectivityOverrideList")
+var iQy3t = n("SubnetConnectivityScopeArnList")
+var iMg2r = n("SynchronizationStatus")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iC7qp = n("TagPolicyViolationException")
+var iH8rv = n("TagValue")
+var iPpRm = n("TemplateAndRuleReferenceList")
+var iLgdn = n("TemplateArn")
+var iruBJ = n("TemplateFirewallType")
+var iMpzX = n("TemplateId")
+var ipzNS = n("TemplateIdentifier")
+var ikExS = n("TemplateName")
+var iiXs4 = n("TemplateOrRuleReference")
+var iWZrf = n("TemplateOwner")
+var i9t5S = n("TemplateSummary")
+var ifOWT = n("TemplateSummaryList")
+var iOkKV = n("ThrottlingException")
+var i1AuW = n("UpdateToken")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var ixIak = n("WafConfig")
+var iWNGa = n("WAFConfigDataType")
+var iJsEZ = n("WAFConflictResolutionOptions")
+var iRJcQ = n("CreateDeploymentInput")
+var iWtjP = n("CreateDeploymentOutput")
+var iqsLr = n("CreateDeploymentSnapshotInput")
+var i9bQx = n("CreateDeploymentSnapshotOutput")
+var iz6wq = n("CreatePolicyInput")
+var i1V8o = n("CreatePolicyOutput")
+var igPjx = n("CreatePolicySnapshotInput")
+var itquK = n("CreatePolicySnapshotOutput")
+var iAHoD = n("CreateRuleInput")
+var ip7ZC = n("CreateRuleOutput")
+var iAlRu = n("CreateRuleSnapshotInput")
+var i5koY = n("CreateRuleSnapshotOutput")
+var i9X5Q = n("CreateScopeInput")
+var iApco = n("CreateScopeOutput")
+var ieNNn = n("CreateScopeSnapshotInput")
+var ic2N3 = n("CreateScopeSnapshotOutput")
+var iDDJv = n("CreateTemplateInput")
+var iqWAS = n("CreateTemplateOutput")
+var i1o09 = n("CreateTemplateSnapshotInput")
+var itsPq = n("CreateTemplateSnapshotOutput")
+var i23SK = n("DeleteAdminAccountRequest")
+var iKWU9 = n("DeleteDeploymentInput")
+var ihm39 = n("DeletePolicyInput")
+var iuKUp = n("DeleteRuleInput")
+var i4kXn = n("DeleteScopeInput")
+var iI4iA = n("DeleteTemplateInput")
+var iRAG1 = n("GenerateRuleConfigurationRequest")
+var iAQod = n("GenerateRuleConfigurationResponse")
+var ib7Vb = n("GetAdminAccountRequest")
+var iWrh6 = n("GetAdminAccountResponse")
+var ij3dT = n("GetDeploymentInput")
+var irGqI = n("GetDeploymentOutput")
+var ilpzs = n("GetPolicyInput")
+var iC1Vr = n("GetPolicyOutput")
+var iuOph = n("GetRuleInput")
+var iVr2t = n("GetRuleOutput")
+var ig2xk = n("GetScopeInput")
+var ilVhf = n("GetScopeOutput")
+var ixPPk = n("GetTemplateInput")
+var iS5QH = n("GetTemplateOutput")
+var irfZN = n("ListAdminAccountsRequest")
+var iJiOQ = n("ListAdminAccountsResponse")
+var iOKqe = n("ListAggregateResourceSynchronizationStatusesInput")
+var iaj2R = n("ListAggregateResourceSynchronizationStatusesOutput")
+var i93YD = n("ListDeploymentsInput")
+var iHdij = n("ListDeploymentSnapshotsInput")
+var ifNVq = n("ListDeploymentSnapshotsOutput")
+var iWBAd = n("ListDeploymentsOutput")
+var iIMpd = n("ListEntityCoveragesInput")
+var inN8T = n("ListEntityCoveragesOutput")
+var i7D4f = n("ListPoliciesInput")
+var i7R88 = n("ListPoliciesOutput")
+var ilCr2 = n("ListPolicySnapshotsInput")
+var iGonE = n("ListPolicySnapshotsOutput")
+var iMZv1 = n("ListProtectedResourceCoveragesInput")
+var iXi4H = n("ListProtectedResourceCoveragesOutput")
+var idXL1 = n("ListResourceAssociationsInput")
+var iTJ6g = n("ListResourceAssociationsOutput")
+var iSXWd = n("ListResourceSynchronizationStatusesInput")
+var i6F3Y = n("ListResourceSynchronizationStatusesOutput")
+var iUhFz = n("ListRulesInput")
+var is8Uk = n("ListRuleSnapshotsInput")
+var iiUWo = n("ListRuleSnapshotsOutput")
+var igufS = n("ListRulesOutput")
+var iyyJS = n("ListScopesInput")
+var iDXML = n("ListScopeSnapshotsInput")
+var iMkoW = n("ListScopeSnapshotsOutput")
+var i09m2 = n("ListScopesOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var ijhfl = n("ListTemplatesInput")
+var i1SQq = n("ListTemplateSnapshotsInput")
+var iPTr7 = n("ListTemplateSnapshotsOutput")
+var iE6G9 = n("ListTemplatesOutput")
+var ikhyL = n("PutAdminAccountRequest")
+var iWmBc = n("PutAdminAccountResponse")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var ik2aF = n("UpdateDeploymentInput")
+var iqOuH = n("UpdateDeploymentOutput")
+var ix5rR = n("UpdatePolicyInput")
+var iOqbs = n("UpdatePolicyOutput")
+var ihtCu = n("UpdateRuleInput")
+var i0G29 = n("UpdateRuleOutput")
+var infGm = n("UpdateScopeInput")
+var i9ms2 = n("UpdateScopeOutput")
+var i3x0U = n("UpdateTemplateInput")
+var iu4Zg = n("UpdateTemplateOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/deployments/{deploymentIdentifier}/snapshots",
+	URI:  "/deployments",
 	Code: 201}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/policies",
+	URI:  "/deployments/{deploymentIdentifier}/snapshots",
 	Code: 201}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/policies/{policyIdentifier}/snapshots",
+	URI:  "/policies",
 	Code: 201}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/rules",
+	URI:  "/policies/{policyIdentifier}/snapshots",
 	Code: 201}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/rules/{ruleIdentifier}/snapshots",
+	URI:  "/rules",
 	Code: 201}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/scopes",
+	URI:  "/rules/{ruleIdentifier}/snapshots",
 	Code: 201}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/scopes/{scopeIdentifier}/snapshots",
+	URI:  "/scopes",
 	Code: 201}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/templates",
+	URI:  "/scopes/{scopeIdentifier}/snapshots",
 	Code: 201}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/templates",
+	Code: 201}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/templates/{templateIdentifier}/snapshots",
 	Code: 201}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/admin-account/{accountId}",
-	Code: 204}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/deployments/{deploymentIdentifier}",
+	URI:  "/admin-account/{accountId}",
 	Code: 204}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/policies/{policyIdentifier}",
+	URI:  "/deployments/{deploymentIdentifier}",
 	Code: 204}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/rules/{ruleIdentifier}",
+	URI:  "/policies/{policyIdentifier}",
 	Code: 204}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/scopes/{scopeIdentifier}",
+	URI:  "/rules/{ruleIdentifier}",
 	Code: 204}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/scopes/{scopeIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/templates/{templateIdentifier}",
 	Code: 204}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GenerateRuleConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/admin-account/{accountId}",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/deployments/{deploymentIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
 var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/policies/{policyIdentifier}",
+	URI:  "/deployments/{deploymentIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
 var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/rules/{ruleIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/scopes/{scopeIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/templates/{templateIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/admin-accounts",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/aggregate-sync-statuses",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/deployments",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/deployments/{deploymentIdentifier}/snapshots",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resource-coverage/entities",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/policies",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/policies/{policyIdentifier}/snapshots",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resource-coverage/protected-resources",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resource-associations",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resource-sync-statuses",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/rules",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/rules/{ruleIdentifier}/snapshots",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/scopes",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/scopes/{scopeIdentifier}/snapshots",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/templates",
-	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/templates/{templateIdentifier}/snapshots",
-	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/admin-account",
-	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/deployments/{deploymentIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/policies/{policyIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/rules/{ruleIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/scopes/{scopeIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/templates/{templateIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "synchronizationStatus"}}, DirectMask: 0x10}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "entityArn"}}, DirectMask: 0x10}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceOwnerAccountId"}}, DirectMask: 0x10}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "entityType"}}, DirectMask: 0x10}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceIdentifier"}}, DirectMask: 0x10}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "deploymentIdentifier"}}, DirectMask: 0x10}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "templateOwner"}}, DirectMask: 0x10}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/admin-accounts",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/aggregate-sync-statuses",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/deployments",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/deployments/{deploymentIdentifier}/snapshots",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resource-coverage/entities",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/policies",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/policies/{policyIdentifier}/snapshots",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resource-coverage/protected-resources",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resource-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resource-sync-statuses",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/rules",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/rules/{ruleIdentifier}/snapshots",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/scopes",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/scopes/{scopeIdentifier}/snapshots",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/templates",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/templates/{templateIdentifier}/snapshots",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/admin-account",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/deployments/{deploymentIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/policies/{policyIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/rules/{ruleIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/scopes/{scopeIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/templates/{templateIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "synchronizationStatus"}}, DirectMask: 0x10}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "entityArn"}}, DirectMask: 0x10}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceOwnerAccountId"}}, DirectMask: 0x10}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "entityType"}}, DirectMask: 0x10}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceIdentifier"}}, DirectMask: 0x10}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "deploymentIdentifier"}}, DirectMask: 0x10}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "templateOwner"}}, DirectMask: 0x10}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAccountFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountFilter_includeAll, &sAccountFilter_include, &sAccountFilter_exclude}}
-var m_AccountIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountIdList_member}}
-var m_AccountList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountList_member}}
-var mAccountReference = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountReference_accountId, &sAccountReference_name, &sAccountReference_email}}
-var m_AccountReferenceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountReferenceList_member}}
-var mAccountSet = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountSet_accountIds, &sAccountSet_organizationalUnits}}
-var mAdminAccountDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sAdminAccountDetails_adminAccount, &sAdminAccountDetails_priority, &sAdminAccountDetails_adminScope, &sAdminAccountDetails_status}}
-var mAdminAccountStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAdminAccountStatus_ONBOARDED, &sAdminAccountStatus_OFFBOARDED}}
-var mAdminAccountSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAdminAccountSummary_accountId, &sAdminAccountSummary_priority, &sAdminAccountSummary_name, &sAdminAccountSummary_email}}
-var m_AdminAccountSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdminAccountSummaryList_member}}
-var mAdminFirewallTypeScope = smithy.SchemaMembers{List: []*smithy.Schema{&sAdminFirewallTypeScope_allFirewallTypesEnabled, &sAdminFirewallTypeScope_firewallTypes}}
-var mAdminScope = smithy.SchemaMembers{List: []*smithy.Schema{&sAdminScope_scopeFilter, &sAdminScope_firewallTypeScope}}
-var mAdminScopeFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sAdminScopeFilter_includeAll, &sAdminScopeFilter_includeOnly, &sAdminScopeFilter_excludeOnly}}
-var mAdminScopeFilterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAdminScopeFilterInput_includeAll, &sAdminScopeFilterInput_includeOnly, &sAdminScopeFilterInput_excludeOnly}}
-var mAdminScopeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAdminScopeInput_scopeFilter, &sAdminScopeInput_firewallTypeScope}}
-var mAdminScopeSelection = smithy.SchemaMembers{List: []*smithy.Schema{&sAdminScopeSelection_accounts, &sAdminScopeSelection_organizationalUnits}}
-var mAdminScopeSelectionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAdminScopeSelectionInput_accounts, &sAdminScopeSelectionInput_organizationalUnits}}
-var mAlbConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAlbConfiguration_scheme, &sAlbConfiguration_ipAddressType}}
-var mAssociatedPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociatedPolicy_policyArn}}
-var m_AssociatedPolicyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssociatedPolicyList_member}}
-var mAssociatedRule = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociatedRule_ruleArn}}
-var m_AssociatedRuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssociatedRuleList_member}}
-var mAssociatedScope = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociatedScope_scopeArn}}
-var m_AssociatedScopeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssociatedScopeList_member}}
-var m_AssociatedTemplateAndRuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssociatedTemplateAndRuleList_member}}
-var mAssociatedTemplateOrRule = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociatedTemplateOrRule_templateArn, &sAssociatedTemplateOrRule_ruleArn}}
-var mConfigurationIssue = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurationIssue_configurationName, &sConfigurationIssue_expectedValue, &sConfigurationIssue_actualValue}}
-var m_ConfigurationIssueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConfigurationIssueList_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mCoverageStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCoverageStatus_IN_EFFECT, &sCoverageStatus_SUPERSEDED}}
-var mDefaultSubnetConnectivity = smithy.SchemaMembers{List: []*smithy.Schema{&sDefaultSubnetConnectivity_FLEXIBLE, &sDefaultSubnetConnectivity_BIDIRECTIONAL, &sDefaultSubnetConnectivity_OUTBOUND_ONLY}}
-var m_DeploymentArnSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeploymentArnSet_member}}
-var mDeploymentConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentConfiguration_enableCrossAccountVisibility}}
-var mDeploymentCoverageEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentCoverageEntry_firewallType, &sDeploymentCoverageEntry_policyArns, &sDeploymentCoverageEntry_inScopeResourceTypes}}
-var m_DeploymentCoverageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeploymentCoverageList_member}}
-var m_DeploymentPolicyArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeploymentPolicyArnList_member}}
-var m_DeploymentResourceTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeploymentResourceTypeList_member}}
-var mDeploymentSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentSummary_deploymentId, &sDeploymentSummary_deploymentArn, &sDeploymentSummary_deploymentName, &sDeploymentSummary_status, &sDeploymentSummary_version, &sDeploymentSummary_hasPublishedVersion, &sDeploymentSummary_updatedAt}}
-var m_DeploymentSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeploymentSummaryList_member}}
-var mDeploymentWarningEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentWarningEntry_code, &sDeploymentWarningEntry_policyArn, &sDeploymentWarningEntry_message}}
-var m_DeploymentWarningList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeploymentWarningList_member}}
-var mEntityStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityStatus_DRAFT, &sEntityStatus_ACTIVE, &sEntityStatus_DISABLED}}
-var mEntityStatusFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityStatusFilter_ACTIVE, &sEntityStatusFilter_DRAFT, &sEntityStatusFilter_DISABLED}}
-var mExistingCustomerWebACLResolution = smithy.SchemaMembers{List: []*smithy.Schema{&sExistingCustomerWebACLResolution_RETROFIT, &sExistingCustomerWebACLResolution_OVERRIDE_ASSOCIATION, &sExistingCustomerWebACLResolution_NO_REMEDIATION}}
-var mFirewallSyncReason = smithy.SchemaMembers{List: []*smithy.Schema{&sFirewallSyncReason_missingFirewall, &sFirewallSyncReason_invalidFirewall, &sFirewallSyncReason_invalidResource}}
-var m_FirewallTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FirewallTypeList_member}}
-var mIgwFirewallConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sIgwFirewallConfig_defaultSubnetConnectivity, &sIgwFirewallConfig_subnetConnectivityOverrides}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mInvalidFirewallReasons = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidFirewallReasons_incorrectSingleValueConfigurations, &sInvalidFirewallReasons_missingAppendableConfigurationValues, &sInvalidFirewallReasons_unexpectedAppendableConfigurationValues, &sInvalidFirewallReasons_incorrectAppendableConfigurationOrder, &sInvalidFirewallReasons_missingMergeableConfigurationValues, &sInvalidFirewallReasons_unexpectedMergeableConfigurationValues}}
-var mInvalidResourceIssue = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidResourceIssue_resourceId, &sInvalidResourceIssue_expectedValue, &sInvalidResourceIssue_actualValue}}
-var m_InvalidResourceIssueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InvalidResourceIssueList_member}}
-var m_InvalidResourcesByType = smithy.SchemaMembers{List: []*smithy.Schema{&s_InvalidResourcesByType_key, &s_InvalidResourcesByType_value}}
-var mIpAddressType = smithy.SchemaMembers{List: []*smithy.Schema{&sIpAddressType_IPV4, &sIpAddressType_DUALSTACK, &sIpAddressType_DUALSTACK_WITHOUT_PUBLIC_IPV4}}
-var mNotVisibleMarker = smithy.SchemaMembers{List: []*smithy.Schema{&sNotVisibleMarker_reason}}
-var m_OrganizationalUnitIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationalUnitIdList_member}}
-var m_OrganizationalUnitList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationalUnitList_member}}
-var mOrganizationalUnitReference = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationalUnitReference_ouId, &sOrganizationalUnitReference_name}}
-var m_OrganizationalUnitReferenceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationalUnitReferenceList_member}}
-var m_OutOfSyncReasons = smithy.SchemaMembers{List: []*smithy.Schema{&s_OutOfSyncReasons_key, &s_OutOfSyncReasons_value}}
-var mOutOfSyncReasonsView = smithy.SchemaMembers{List: []*smithy.Schema{&sOutOfSyncReasonsView_reasons, &sOutOfSyncReasonsView_notVisible}}
-var mPolicyConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyConfiguration_remediationEnabled, &sPolicyConfiguration_resourcesCleanUp, &sPolicyConfiguration_wafConfig, &sPolicyConfiguration_igwFirewallConfig}}
-var mPolicyFirewallType = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyFirewallType_WAF, &sPolicyFirewallType_SHIELD_ADVANCED, &sPolicyFirewallType_IGW_FIREWALL}}
-var mPolicyReference = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyReference_policyIdentifier}}
-var m_PolicyReferenceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyReferenceList_member}}
-var mPolicySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicySummary_policyId, &sPolicySummary_policyArn, &sPolicySummary_policyName, &sPolicySummary_status, &sPolicySummary_version, &sPolicySummary_hasPublishedVersion, &sPolicySummary_firewallType, &sPolicySummary_priority, &sPolicySummary_updatedAt}, Hash: &hPolicySummary}
-var m_PolicySummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicySummaryList_member}}
-var mRemediationIssueDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sRemediationIssueDetails_issueType, &sRemediationIssueDetails_message, &sRemediationIssueDetails_correctiveAction}}
-var m_RemediationIssues = smithy.SchemaMembers{List: []*smithy.Schema{&s_RemediationIssues_key, &s_RemediationIssues_value}}
-var mRemediationIssuesView = smithy.SchemaMembers{List: []*smithy.Schema{&sRemediationIssuesView_issues, &sRemediationIssuesView_notVisible}}
-var m_ResourceArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceArnList_member}}
-var mResourceAssociation = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceAssociation_arn, &sResourceAssociation_resourceType}}
-var m_ResourceAssociationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceAssociationList_member}}
-var mResourceCoverageSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceCoverageSummary_resourceArn, &sResourceCoverageSummary_entityType, &sResourceCoverageSummary_entityArn, &sResourceCoverageSummary_resourceOwnerAccountId, &sResourceCoverageSummary_resourceType, &sResourceCoverageSummary_firewallType, &sResourceCoverageSummary_coverageStatus, &sResourceCoverageSummary_deploymentArns, &sResourceCoverageSummary_updatedAt}, Hash: &hResourceCoverageSummary}
-var m_ResourceCoverageSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceCoverageSummaryList_member}}
-var mResourceCriteria = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceCriteria_tags, &sResourceCriteria_albConfig}}
-var mResourceLogicalExpression = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceLogicalExpression_criteria, &sResourceLogicalExpression_and, &sResourceLogicalExpression_or, &sResourceLogicalExpression_not}}
-var m_ResourceLogicalExpressionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceLogicalExpressionList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mResourceScope = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceScope_includeAll, &sResourceScope_include, &sResourceScope_exclude}}
-var m_ResourceScopeMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceScopeMap_key, &s_ResourceScopeMap_value}}
-var mResourceSet = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceSet_explicitArns, &sResourceSet_expression}}
-var mResourceSynchronizationStatusSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceSynchronizationStatusSummary_synchronizationStatus, &sResourceSynchronizationStatusSummary_accountId, &sResourceSynchronizationStatusSummary_resourceArn, &sResourceSynchronizationStatusSummary_deploymentArn, &sResourceSynchronizationStatusSummary_resourceType, &sResourceSynchronizationStatusSummary_updatedAt, &sResourceSynchronizationStatusSummary_outOfSyncReasons, &sResourceSynchronizationStatusSummary_remediationIssues, &sResourceSynchronizationStatusSummary_evaluatedAt}, Hash: &hResourceSynchronizationStatusSummary}
-var m_ResourceSynchronizationStatusSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceSynchronizationStatusSummaryList_member}}
-var mResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceType_APIGW, &sResourceType_CFD, &sResourceType_EIP, &sResourceType_ALB, &sResourceType_CLB, &sResourceType_WAF_V2_WEBACL, &sResourceType_SHIELD_PROTECTION, &sResourceType_SHIELDREGIONAL_PROTECTION, &sResourceType_VPC}, Hash: &hResourceType}
-var mRuleFirewallType = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleFirewallType_WAF, &sRuleFirewallType_IGW_FIREWALL}}
-var mRuleReference = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleReference_ruleIdentifier}}
-var m_RuleReferenceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleReferenceList_member}}
-var mRuleSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleSummary_ruleId, &sRuleSummary_ruleArn, &sRuleSummary_ruleName, &sRuleSummary_firewallType, &sRuleSummary_ruleType, &sRuleSummary_status, &sRuleSummary_version, &sRuleSummary_hasPublishedVersion, &sRuleSummary_updatedAt}, Hash: &hRuleSummary}
-var m_RuleSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleSummaryList_member}}
-var mRuleType = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleType_CONFIGURATION, &sRuleType_INSPECTION}}
-var mScheme = smithy.SchemaMembers{List: []*smithy.Schema{&sScheme_INTERNET_FACING, &sScheme_INTERNAL}}
-var mScopeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sScopeConfiguration_accountFilter, &sScopeConfiguration_resourceScopes}}
-var mScopeReference = smithy.SchemaMembers{List: []*smithy.Schema{&sScopeReference_scopeIdentifier}}
-var m_ScopeReferenceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScopeReferenceList_member}}
-var mScopeResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sScopeResourceType_APIGW, &sScopeResourceType_CFD, &sScopeResourceType_EIP, &sScopeResourceType_ALB, &sScopeResourceType_CLB, &sScopeResourceType_VPC, &sScopeResourceType_SUBNET}}
-var mScopeSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sScopeSummary_scopeId, &sScopeSummary_scopeArn, &sScopeSummary_scopeName, &sScopeSummary_specializedScopeType, &sScopeSummary_status, &sScopeSummary_version, &sScopeSummary_hasPublishedVersion, &sScopeSummary_updatedAt}}
-var m_ScopeSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScopeSummaryList_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_quotaCode, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType}}
-var mServiceResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceResourceType_RULE, &sServiceResourceType_TEMPLATE, &sServiceResourceType_POLICY, &sServiceResourceType_DEPLOYMENT, &sServiceResourceType_SCOPE}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_message, &sServiceUnavailableException_retryAfterSeconds}}
-var mSpecializedScopeType = smithy.SchemaMembers{List: []*smithy.Schema{&sSpecializedScopeType_IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE}}
-var m_StringMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringMap_key, &s_StringMap_value}}
-var mSubnetConnectivity = smithy.SchemaMembers{List: []*smithy.Schema{&sSubnetConnectivity_FLEXIBLE, &sSubnetConnectivity_BIDIRECTIONAL, &sSubnetConnectivity_OUTBOUND_ONLY, &sSubnetConnectivity_EXCLUDE}}
-var mSubnetConnectivityOverride = smithy.SchemaMembers{List: []*smithy.Schema{&sSubnetConnectivityOverride_connectivityType, &sSubnetConnectivityOverride_scopes}}
-var m_SubnetConnectivityOverrideList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetConnectivityOverrideList_member}}
-var m_SubnetConnectivityScopeArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetConnectivityScopeArnList_member}}
-var mSynchronizationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSynchronizationStatus_IN_SYNC, &sSynchronizationStatus_OUT_OF_SYNC, &sSynchronizationStatus_NOT_APPLICABLE}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mTagPolicyViolationException = smithy.SchemaMembers{List: []*smithy.Schema{&sTagPolicyViolationException_message}}
-var m_TemplateAndRuleReferenceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TemplateAndRuleReferenceList_member}}
-var mTemplateFirewallType = smithy.SchemaMembers{List: []*smithy.Schema{&sTemplateFirewallType_WAF, &sTemplateFirewallType_IGW_FIREWALL}}
-var mTemplateOrRuleReference = smithy.SchemaMembers{List: []*smithy.Schema{&sTemplateOrRuleReference_templateIdentifier, &sTemplateOrRuleReference_ruleIdentifier}}
-var mTemplateOwner = smithy.SchemaMembers{List: []*smithy.Schema{&sTemplateOwner_CUSTOMER, &sTemplateOwner_AWS}}
-var mTemplateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTemplateSummary_templateId, &sTemplateSummary_templateArn, &sTemplateSummary_templateName, &sTemplateSummary_templateOwner, &sTemplateSummary_status, &sTemplateSummary_version, &sTemplateSummary_hasPublishedVersion, &sTemplateSummary_firewallType, &sTemplateSummary_updatedAt}, Hash: &hTemplateSummary}
-var m_TemplateSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TemplateSummaryList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_retryAfterSeconds}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_ACCOUNT_NOT_ONBOARDED, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER}}
-var mWafConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sWafConfig_existingCustomerWebACLResolution, &sWafConfig_conflictResolution}}
-var mWAFConfigDataType = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFConfigDataType_DEFAULT_ACTION, &sWAFConfigDataType_VISIBILITY_CONFIG, &sWAFConfigDataType_CAPTCHA_CONFIG, &sWAFConfigDataType_CHALLENGE_CONFIG, &sWAFConfigDataType_CUSTOM_RESPONSE_BODIES, &sWAFConfigDataType_LOGGING_CONFIGURATION, &sWAFConfigDataType_DATA_PROTECTION_CONFIG, &sWAFConfigDataType_ASSOCIATION_CONFIG, &sWAFConfigDataType_ON_SOURCE_DDOS_PROTECTION_CONFIG, &sWAFConfigDataType_TOKEN_DOMAINS}, Hash: &hWAFConfigDataType}
-var mWAFConflictResolutionOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sWAFConflictResolutionOptions_MERGE_WHERE_APPLICABLE}}
-var mCreateDeploymentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDeploymentInput_clientToken, &sCreateDeploymentInput_deploymentName, &sCreateDeploymentInput_deploymentDescription, &sCreateDeploymentInput_deploymentConfiguration, &sCreateDeploymentInput_associatedPolicyList, &sCreateDeploymentInput_associatedScopeList, &sCreateDeploymentInput_isPublished, &sCreateDeploymentInput_tags}}
-var mCreateDeploymentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDeploymentOutput_deploymentId, &sCreateDeploymentOutput_deploymentArn, &sCreateDeploymentOutput_deploymentName, &sCreateDeploymentOutput_deploymentDescription, &sCreateDeploymentOutput_status, &sCreateDeploymentOutput_deploymentConfiguration, &sCreateDeploymentOutput_associatedPolicyList, &sCreateDeploymentOutput_associatedScopeList, &sCreateDeploymentOutput_version, &sCreateDeploymentOutput_updateToken, &sCreateDeploymentOutput_isSnapshot, &sCreateDeploymentOutput_hasPublishedVersion, &sCreateDeploymentOutput_deploymentCoverage, &sCreateDeploymentOutput_warnings, &sCreateDeploymentOutput_updatedAt}, Hash: &hCreateDeploymentOutput}
-var mCreateDeploymentSnapshotInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDeploymentSnapshotInput_deploymentIdentifier, &sCreateDeploymentSnapshotInput_clientToken, &sCreateDeploymentSnapshotInput_tags}}
-var mCreateDeploymentSnapshotOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDeploymentSnapshotOutput_deploymentId, &sCreateDeploymentSnapshotOutput_deploymentArn, &sCreateDeploymentSnapshotOutput_deploymentName, &sCreateDeploymentSnapshotOutput_deploymentDescription, &sCreateDeploymentSnapshotOutput_status, &sCreateDeploymentSnapshotOutput_deploymentConfiguration, &sCreateDeploymentSnapshotOutput_associatedPolicyList, &sCreateDeploymentSnapshotOutput_associatedScopeList, &sCreateDeploymentSnapshotOutput_version, &sCreateDeploymentSnapshotOutput_updateToken, &sCreateDeploymentSnapshotOutput_isSnapshot, &sCreateDeploymentSnapshotOutput_hasPublishedVersion, &sCreateDeploymentSnapshotOutput_updatedAt}, Hash: &hCreateDeploymentSnapshotOutput}
-var mCreatePolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePolicyInput_clientToken, &sCreatePolicyInput_policyName, &sCreatePolicyInput_policyDescription, &sCreatePolicyInput_priority, &sCreatePolicyInput_associatedTemplateAndRuleList, &sCreatePolicyInput_firewallType, &sCreatePolicyInput_policyConfiguration, &sCreatePolicyInput_isPublished, &sCreatePolicyInput_tags}, Hash: &hCreatePolicyInput}
-var mCreatePolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePolicyOutput_policyId, &sCreatePolicyOutput_policyArn, &sCreatePolicyOutput_policyName, &sCreatePolicyOutput_policyDescription, &sCreatePolicyOutput_status, &sCreatePolicyOutput_priority, &sCreatePolicyOutput_associatedTemplateAndRuleList, &sCreatePolicyOutput_version, &sCreatePolicyOutput_updateToken, &sCreatePolicyOutput_isSnapshot, &sCreatePolicyOutput_hasPublishedVersion, &sCreatePolicyOutput_firewallType, &sCreatePolicyOutput_policyConfiguration, &sCreatePolicyOutput_updatedAt}, Hash: &hCreatePolicyOutput}
-var mCreatePolicySnapshotInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePolicySnapshotInput_policyIdentifier, &sCreatePolicySnapshotInput_clientToken, &sCreatePolicySnapshotInput_tags}}
-var mCreatePolicySnapshotOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePolicySnapshotOutput_policyId, &sCreatePolicySnapshotOutput_policyArn, &sCreatePolicySnapshotOutput_policyName, &sCreatePolicySnapshotOutput_policyDescription, &sCreatePolicySnapshotOutput_status, &sCreatePolicySnapshotOutput_priority, &sCreatePolicySnapshotOutput_associatedTemplateAndRuleList, &sCreatePolicySnapshotOutput_version, &sCreatePolicySnapshotOutput_updateToken, &sCreatePolicySnapshotOutput_isSnapshot, &sCreatePolicySnapshotOutput_hasPublishedVersion, &sCreatePolicySnapshotOutput_firewallType, &sCreatePolicySnapshotOutput_policyConfiguration, &sCreatePolicySnapshotOutput_updatedAt}, Hash: &hCreatePolicySnapshotOutput}
-var mCreateRuleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuleInput_clientToken, &sCreateRuleInput_ruleName, &sCreateRuleInput_firewallType, &sCreateRuleInput_ruleType, &sCreateRuleInput_ruleDescription, &sCreateRuleInput_configuration, &sCreateRuleInput_isPublished, &sCreateRuleInput_tags}}
-var mCreateRuleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuleOutput_ruleId, &sCreateRuleOutput_ruleArn, &sCreateRuleOutput_ruleName, &sCreateRuleOutput_firewallType, &sCreateRuleOutput_ruleType, &sCreateRuleOutput_ruleDescription, &sCreateRuleOutput_configuration, &sCreateRuleOutput_status, &sCreateRuleOutput_version, &sCreateRuleOutput_updateToken, &sCreateRuleOutput_isSnapshot, &sCreateRuleOutput_hasPublishedVersion, &sCreateRuleOutput_updatedAt}, Hash: &hCreateRuleOutput}
-var mCreateRuleSnapshotInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuleSnapshotInput_ruleIdentifier, &sCreateRuleSnapshotInput_clientToken, &sCreateRuleSnapshotInput_tags}}
-var mCreateRuleSnapshotOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuleSnapshotOutput_ruleId, &sCreateRuleSnapshotOutput_ruleArn, &sCreateRuleSnapshotOutput_ruleName, &sCreateRuleSnapshotOutput_firewallType, &sCreateRuleSnapshotOutput_ruleType, &sCreateRuleSnapshotOutput_ruleDescription, &sCreateRuleSnapshotOutput_configuration, &sCreateRuleSnapshotOutput_status, &sCreateRuleSnapshotOutput_version, &sCreateRuleSnapshotOutput_updateToken, &sCreateRuleSnapshotOutput_isSnapshot, &sCreateRuleSnapshotOutput_hasPublishedVersion, &sCreateRuleSnapshotOutput_updatedAt}, Hash: &hCreateRuleSnapshotOutput}
-var mCreateScopeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateScopeInput_clientToken, &sCreateScopeInput_scopeName, &sCreateScopeInput_scopeDescription, &sCreateScopeInput_scopeConfiguration, &sCreateScopeInput_specializedScopeType, &sCreateScopeInput_isPublished, &sCreateScopeInput_tags}}
-var mCreateScopeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateScopeOutput_scopeId, &sCreateScopeOutput_scopeArn, &sCreateScopeOutput_scopeName, &sCreateScopeOutput_scopeDescription, &sCreateScopeOutput_scopeConfiguration, &sCreateScopeOutput_specializedScopeType, &sCreateScopeOutput_status, &sCreateScopeOutput_version, &sCreateScopeOutput_updateToken, &sCreateScopeOutput_isSnapshot, &sCreateScopeOutput_hasPublishedVersion, &sCreateScopeOutput_updatedAt}, Hash: &hCreateScopeOutput}
-var mCreateScopeSnapshotInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateScopeSnapshotInput_scopeIdentifier, &sCreateScopeSnapshotInput_clientToken, &sCreateScopeSnapshotInput_tags}}
-var mCreateScopeSnapshotOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateScopeSnapshotOutput_scopeId, &sCreateScopeSnapshotOutput_scopeArn, &sCreateScopeSnapshotOutput_scopeName, &sCreateScopeSnapshotOutput_scopeDescription, &sCreateScopeSnapshotOutput_scopeConfiguration, &sCreateScopeSnapshotOutput_specializedScopeType, &sCreateScopeSnapshotOutput_status, &sCreateScopeSnapshotOutput_version, &sCreateScopeSnapshotOutput_updateToken, &sCreateScopeSnapshotOutput_isSnapshot, &sCreateScopeSnapshotOutput_hasPublishedVersion, &sCreateScopeSnapshotOutput_updatedAt}, Hash: &hCreateScopeSnapshotOutput}
-var mCreateTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTemplateInput_clientToken, &sCreateTemplateInput_templateName, &sCreateTemplateInput_templateDescription, &sCreateTemplateInput_associatedRuleList, &sCreateTemplateInput_firewallType, &sCreateTemplateInput_isPublished, &sCreateTemplateInput_tags}}
-var mCreateTemplateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTemplateOutput_templateId, &sCreateTemplateOutput_templateArn, &sCreateTemplateOutput_templateName, &sCreateTemplateOutput_templateDescription, &sCreateTemplateOutput_status, &sCreateTemplateOutput_version, &sCreateTemplateOutput_associatedRuleList, &sCreateTemplateOutput_updateToken, &sCreateTemplateOutput_isSnapshot, &sCreateTemplateOutput_hasPublishedVersion, &sCreateTemplateOutput_firewallType, &sCreateTemplateOutput_updatedAt}, Hash: &hCreateTemplateOutput}
-var mCreateTemplateSnapshotInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTemplateSnapshotInput_templateIdentifier, &sCreateTemplateSnapshotInput_clientToken, &sCreateTemplateSnapshotInput_tags}}
-var mCreateTemplateSnapshotOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTemplateSnapshotOutput_templateId, &sCreateTemplateSnapshotOutput_templateArn, &sCreateTemplateSnapshotOutput_templateName, &sCreateTemplateSnapshotOutput_templateDescription, &sCreateTemplateSnapshotOutput_status, &sCreateTemplateSnapshotOutput_version, &sCreateTemplateSnapshotOutput_associatedRuleList, &sCreateTemplateSnapshotOutput_updateToken, &sCreateTemplateSnapshotOutput_isSnapshot, &sCreateTemplateSnapshotOutput_hasPublishedVersion, &sCreateTemplateSnapshotOutput_firewallType, &sCreateTemplateSnapshotOutput_updatedAt}, Hash: &hCreateTemplateSnapshotOutput}
-var mDeleteAdminAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAdminAccountRequest_accountId}}
-var mDeleteDeploymentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDeploymentInput_deploymentIdentifier}}
-var mDeletePolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePolicyInput_policyIdentifier}}
-var mDeleteRuleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRuleInput_ruleIdentifier}}
-var mDeleteScopeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteScopeInput_scopeIdentifier}}
-var mDeleteTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTemplateInput_templateIdentifier}}
-var mGenerateRuleConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateRuleConfigurationRequest_prompt, &sGenerateRuleConfigurationRequest_ruleFirewallType, &sGenerateRuleConfigurationRequest_ruleType, &sGenerateRuleConfigurationRequest_wafConfigDataType, &sGenerateRuleConfigurationRequest_currentConfiguration, &sGenerateRuleConfigurationRequest_clientToken}}
-var mGenerateRuleConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateRuleConfigurationResponse_configuration, &sGenerateRuleConfigurationResponse_description}}
-var mGetAdminAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAdminAccountRequest_accountId}}
-var mGetAdminAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAdminAccountResponse_adminAccountDetails}}
-var mGetDeploymentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeploymentInput_deploymentIdentifier}}
-var mGetDeploymentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeploymentOutput_deploymentId, &sGetDeploymentOutput_deploymentArn, &sGetDeploymentOutput_deploymentName, &sGetDeploymentOutput_deploymentDescription, &sGetDeploymentOutput_status, &sGetDeploymentOutput_deploymentConfiguration, &sGetDeploymentOutput_associatedPolicyList, &sGetDeploymentOutput_associatedScopeList, &sGetDeploymentOutput_version, &sGetDeploymentOutput_updateToken, &sGetDeploymentOutput_isSnapshot, &sGetDeploymentOutput_hasPublishedVersion, &sGetDeploymentOutput_updatedAt, &sGetDeploymentOutput_deploymentCoverage, &sGetDeploymentOutput_warnings}, Hash: &hGetDeploymentOutput}
-var mGetPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPolicyInput_policyIdentifier}}
-var mGetPolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPolicyOutput_policyId, &sGetPolicyOutput_policyArn, &sGetPolicyOutput_policyName, &sGetPolicyOutput_policyDescription, &sGetPolicyOutput_status, &sGetPolicyOutput_priority, &sGetPolicyOutput_associatedTemplateAndRuleList, &sGetPolicyOutput_version, &sGetPolicyOutput_updateToken, &sGetPolicyOutput_isSnapshot, &sGetPolicyOutput_hasPublishedVersion, &sGetPolicyOutput_firewallType, &sGetPolicyOutput_policyConfiguration, &sGetPolicyOutput_updatedAt}, Hash: &hGetPolicyOutput}
-var mGetRuleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuleInput_ruleIdentifier}}
-var mGetRuleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuleOutput_ruleId, &sGetRuleOutput_ruleArn, &sGetRuleOutput_ruleName, &sGetRuleOutput_firewallType, &sGetRuleOutput_ruleType, &sGetRuleOutput_ruleDescription, &sGetRuleOutput_configuration, &sGetRuleOutput_status, &sGetRuleOutput_version, &sGetRuleOutput_updateToken, &sGetRuleOutput_isSnapshot, &sGetRuleOutput_hasPublishedVersion, &sGetRuleOutput_updatedAt}, Hash: &hGetRuleOutput}
-var mGetScopeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetScopeInput_scopeIdentifier}}
-var mGetScopeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetScopeOutput_scopeId, &sGetScopeOutput_scopeArn, &sGetScopeOutput_scopeName, &sGetScopeOutput_scopeDescription, &sGetScopeOutput_scopeConfiguration, &sGetScopeOutput_specializedScopeType, &sGetScopeOutput_status, &sGetScopeOutput_version, &sGetScopeOutput_updateToken, &sGetScopeOutput_isSnapshot, &sGetScopeOutput_hasPublishedVersion, &sGetScopeOutput_updatedAt}, Hash: &hGetScopeOutput}
-var mGetTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTemplateInput_templateIdentifier}}
-var mGetTemplateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTemplateOutput_templateId, &sGetTemplateOutput_templateArn, &sGetTemplateOutput_templateName, &sGetTemplateOutput_templateDescription, &sGetTemplateOutput_status, &sGetTemplateOutput_version, &sGetTemplateOutput_associatedRuleList, &sGetTemplateOutput_updateToken, &sGetTemplateOutput_isSnapshot, &sGetTemplateOutput_hasPublishedVersion, &sGetTemplateOutput_firewallType, &sGetTemplateOutput_updatedAt}, Hash: &hGetTemplateOutput}
-var mListAdminAccountsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAdminAccountsRequest_maxResults, &sListAdminAccountsRequest_nextToken}}
-var mListAdminAccountsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAdminAccountsResponse_nextToken, &sListAdminAccountsResponse_adminAccounts}}
-var mListAggregateResourceSynchronizationStatusesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListAggregateResourceSynchronizationStatusesInput_synchronizationStatus, &sListAggregateResourceSynchronizationStatusesInput_maxResults, &sListAggregateResourceSynchronizationStatusesInput_nextToken}}
-var mListAggregateResourceSynchronizationStatusesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListAggregateResourceSynchronizationStatusesOutput_nextToken, &sListAggregateResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses}}
-var mListDeploymentsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeploymentsInput_maxResults, &sListDeploymentsInput_nextToken, &sListDeploymentsInput_status}}
-var mListDeploymentSnapshotsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeploymentSnapshotsInput_deploymentIdentifier, &sListDeploymentSnapshotsInput_maxResults, &sListDeploymentSnapshotsInput_nextToken}}
-var mListDeploymentSnapshotsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeploymentSnapshotsOutput_nextToken, &sListDeploymentSnapshotsOutput_snapshots}}
-var mListDeploymentsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeploymentsOutput_nextToken, &sListDeploymentsOutput_deployments}}
-var mListEntityCoveragesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEntityCoveragesInput_entityArn, &sListEntityCoveragesInput_resourceOwnerAccountId, &sListEntityCoveragesInput_maxResults, &sListEntityCoveragesInput_nextToken}}
-var mListEntityCoveragesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEntityCoveragesOutput_nextToken, &sListEntityCoveragesOutput_resourceCoverages}}
-var mListPoliciesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPoliciesInput_maxResults, &sListPoliciesInput_nextToken, &sListPoliciesInput_status}}
-var mListPoliciesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPoliciesOutput_nextToken, &sListPoliciesOutput_policies}}
-var mListPolicySnapshotsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPolicySnapshotsInput_policyIdentifier, &sListPolicySnapshotsInput_maxResults, &sListPolicySnapshotsInput_nextToken}}
-var mListPolicySnapshotsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPolicySnapshotsOutput_nextToken, &sListPolicySnapshotsOutput_snapshots}}
-var mListProtectedResourceCoveragesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListProtectedResourceCoveragesInput_resourceArn, &sListProtectedResourceCoveragesInput_entityType, &sListProtectedResourceCoveragesInput_maxResults, &sListProtectedResourceCoveragesInput_nextToken}}
-var mListProtectedResourceCoveragesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListProtectedResourceCoveragesOutput_nextToken, &sListProtectedResourceCoveragesOutput_resourceCoverages}}
-var mListResourceAssociationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourceAssociationsInput_resourceIdentifier, &sListResourceAssociationsInput_maxResults, &sListResourceAssociationsInput_nextToken}}
-var mListResourceAssociationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourceAssociationsOutput_nextToken, &sListResourceAssociationsOutput_resourceAssociations}}
-var mListResourceSynchronizationStatusesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourceSynchronizationStatusesInput_deploymentIdentifier, &sListResourceSynchronizationStatusesInput_synchronizationStatus, &sListResourceSynchronizationStatusesInput_maxResults, &sListResourceSynchronizationStatusesInput_nextToken}}
-var mListResourceSynchronizationStatusesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourceSynchronizationStatusesOutput_nextToken, &sListResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses}}
-var mListRulesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRulesInput_maxResults, &sListRulesInput_nextToken, &sListRulesInput_status}}
-var mListRuleSnapshotsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRuleSnapshotsInput_ruleIdentifier, &sListRuleSnapshotsInput_maxResults, &sListRuleSnapshotsInput_nextToken}}
-var mListRuleSnapshotsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRuleSnapshotsOutput_nextToken, &sListRuleSnapshotsOutput_snapshots}}
-var mListRulesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRulesOutput_nextToken, &sListRulesOutput_rules}}
-var mListScopesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListScopesInput_maxResults, &sListScopesInput_nextToken, &sListScopesInput_status}}
-var mListScopeSnapshotsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListScopeSnapshotsInput_scopeIdentifier, &sListScopeSnapshotsInput_maxResults, &sListScopeSnapshotsInput_nextToken}}
-var mListScopeSnapshotsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListScopeSnapshotsOutput_nextToken, &sListScopeSnapshotsOutput_snapshots}}
-var mListScopesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListScopesOutput_nextToken, &sListScopesOutput_scopes}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_resourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_tags}}
-var mListTemplatesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTemplatesInput_maxResults, &sListTemplatesInput_nextToken, &sListTemplatesInput_status, &sListTemplatesInput_templateOwner}}
-var mListTemplateSnapshotsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTemplateSnapshotsInput_templateIdentifier, &sListTemplateSnapshotsInput_maxResults, &sListTemplateSnapshotsInput_nextToken}}
-var mListTemplateSnapshotsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTemplateSnapshotsOutput_nextToken, &sListTemplateSnapshotsOutput_snapshots}}
-var mListTemplatesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTemplatesOutput_nextToken, &sListTemplatesOutput_templates}}
-var mPutAdminAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAdminAccountRequest_accountId, &sPutAdminAccountRequest_priority, &sPutAdminAccountRequest_adminScope}}
-var mPutAdminAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAdminAccountResponse_adminAccountDetails}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_resourceArn, &sTagResourceInput_tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_resourceArn, &sUntagResourceInput_tagKeys}}
-var mUpdateDeploymentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDeploymentInput_deploymentIdentifier, &sUpdateDeploymentInput_updateToken, &sUpdateDeploymentInput_deploymentDescription, &sUpdateDeploymentInput_deploymentConfiguration, &sUpdateDeploymentInput_associatedPolicyList, &sUpdateDeploymentInput_associatedScopeList, &sUpdateDeploymentInput_isPublished, &sUpdateDeploymentInput_clientToken}}
-var mUpdateDeploymentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDeploymentOutput_deploymentId, &sUpdateDeploymentOutput_deploymentArn, &sUpdateDeploymentOutput_deploymentName, &sUpdateDeploymentOutput_deploymentDescription, &sUpdateDeploymentOutput_status, &sUpdateDeploymentOutput_deploymentConfiguration, &sUpdateDeploymentOutput_associatedPolicyList, &sUpdateDeploymentOutput_associatedScopeList, &sUpdateDeploymentOutput_version, &sUpdateDeploymentOutput_updateToken, &sUpdateDeploymentOutput_isSnapshot, &sUpdateDeploymentOutput_hasPublishedVersion, &sUpdateDeploymentOutput_deploymentCoverage, &sUpdateDeploymentOutput_warnings, &sUpdateDeploymentOutput_updatedAt}, Hash: &hUpdateDeploymentOutput}
-var mUpdatePolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePolicyInput_policyIdentifier, &sUpdatePolicyInput_updateToken, &sUpdatePolicyInput_policyDescription, &sUpdatePolicyInput_priority, &sUpdatePolicyInput_associatedTemplateAndRuleList, &sUpdatePolicyInput_policyConfiguration, &sUpdatePolicyInput_isPublished, &sUpdatePolicyInput_clientToken}}
-var mUpdatePolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePolicyOutput_policyId, &sUpdatePolicyOutput_policyArn, &sUpdatePolicyOutput_policyName, &sUpdatePolicyOutput_policyDescription, &sUpdatePolicyOutput_status, &sUpdatePolicyOutput_priority, &sUpdatePolicyOutput_associatedTemplateAndRuleList, &sUpdatePolicyOutput_version, &sUpdatePolicyOutput_updateToken, &sUpdatePolicyOutput_isSnapshot, &sUpdatePolicyOutput_hasPublishedVersion, &sUpdatePolicyOutput_firewallType, &sUpdatePolicyOutput_policyConfiguration, &sUpdatePolicyOutput_updatedAt}, Hash: &hUpdatePolicyOutput}
-var mUpdateRuleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRuleInput_ruleIdentifier, &sUpdateRuleInput_updateToken, &sUpdateRuleInput_ruleType, &sUpdateRuleInput_ruleDescription, &sUpdateRuleInput_configuration, &sUpdateRuleInput_isPublished, &sUpdateRuleInput_clientToken}}
-var mUpdateRuleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRuleOutput_ruleId, &sUpdateRuleOutput_ruleArn, &sUpdateRuleOutput_ruleName, &sUpdateRuleOutput_firewallType, &sUpdateRuleOutput_ruleType, &sUpdateRuleOutput_ruleDescription, &sUpdateRuleOutput_configuration, &sUpdateRuleOutput_status, &sUpdateRuleOutput_version, &sUpdateRuleOutput_updateToken, &sUpdateRuleOutput_isSnapshot, &sUpdateRuleOutput_hasPublishedVersion, &sUpdateRuleOutput_updatedAt}, Hash: &hUpdateRuleOutput}
-var mUpdateScopeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateScopeInput_scopeIdentifier, &sUpdateScopeInput_updateToken, &sUpdateScopeInput_scopeDescription, &sUpdateScopeInput_scopeConfiguration, &sUpdateScopeInput_isPublished, &sUpdateScopeInput_clientToken}}
-var mUpdateScopeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateScopeOutput_scopeId, &sUpdateScopeOutput_scopeArn, &sUpdateScopeOutput_scopeName, &sUpdateScopeOutput_scopeDescription, &sUpdateScopeOutput_scopeConfiguration, &sUpdateScopeOutput_specializedScopeType, &sUpdateScopeOutput_status, &sUpdateScopeOutput_version, &sUpdateScopeOutput_updateToken, &sUpdateScopeOutput_isSnapshot, &sUpdateScopeOutput_hasPublishedVersion, &sUpdateScopeOutput_updatedAt}, Hash: &hUpdateScopeOutput}
-var mUpdateTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTemplateInput_templateIdentifier, &sUpdateTemplateInput_updateToken, &sUpdateTemplateInput_templateDescription, &sUpdateTemplateInput_associatedRuleList, &sUpdateTemplateInput_isPublished, &sUpdateTemplateInput_clientToken}}
-var mUpdateTemplateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTemplateOutput_templateId, &sUpdateTemplateOutput_templateArn, &sUpdateTemplateOutput_templateName, &sUpdateTemplateOutput_templateDescription, &sUpdateTemplateOutput_status, &sUpdateTemplateOutput_version, &sUpdateTemplateOutput_associatedRuleList, &sUpdateTemplateOutput_updateToken, &sUpdateTemplateOutput_isSnapshot, &sUpdateTemplateOutput_hasPublishedVersion, &sUpdateTemplateOutput_firewallType, &sUpdateTemplateOutput_updatedAt}, Hash: &hUpdateTemplateOutput}
+var mrhKV = l(&seVOu)
+var mMQWz = l(&sSiUb, &s8Qiq, &sonDx)
+var me5n1 = l(&s9Uku)
+var m7V3s = l(&scZuf)
+var mgqQa = l(&sZiFB, &s1wIB, &s6cRn)
+var m8e9U = l(&s8u1e)
+var mQtvW = l(&s26BK, &sq2Wo)
+var m0gW0 = l(&sxOVv, &sfcnl, &sMCmD, &sDyaL)
+var mmJ5k = l(&sWRFV, &sGVZl)
+var m7OXh = l(&sQWh8, &sWxsz, &sGFgh, &s0u3d)
+var mNaN6 = l(&sbvCH)
+var mA3KC = l(&s61qv, &sQbPv)
+var mVJRS = l(&shLfS, &sEnee)
+var mMxJz = l(&swAOb, &sM9rM, &sVZ5y)
+var mcClP = l(&smHEO, &szSgY, &sr4xi)
+var mh075 = l(&siEXH, &sQMVw)
+var m693l = l(&sOwMC, &s0DMH)
+var mRDY6 = l(&sbt5T, &smbWN)
+var mK0KK = l(&smBf7, &szpbr)
+var mqDJv = l(&sgJoZ)
+var me88B = l(&sltPf)
+var mvhq9 = l(&s2IgY)
+var m1REb = l(&skah3)
+var m4SnZ = l(&sR1Ty)
+var mz8P4 = l(&sdAX0)
+var mNE7J = l(&sycuV)
+var mEtiT = l(&sAIcM, &seepD)
+var mqT8Y = l(&sZMCp, &sdF1i, &sEbzm)
+var mw6d2 = l(&suofO)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mYWVz = l(&sorxw, &sczYb)
+var m9MUv = l(&seau6, &sAIMV, &sIWnW)
+var mj6ur = l(&sQWeC)
+var m6RCV = l(&sbQbZ)
+var mGYTA = l(&sryy9, &sItjQ, &sEXwm)
+var mNMfk = l(&suEF0)
+var mIfJI = l(&sCeXF)
+var mFEvA = l(&sFna6)
+var mEAG6 = l(&sxuUa, &sr9X0, &sinip, &sNCB3, &sKdwJ, &sC08A, &sFp49)
+var mUuvp = l(&sAmhW)
+var mzJ7b = l(&syGKb, &s6lt9, &sYopw)
+var mf5lM = l(&sfeaS)
+var mB6xH = l(&stllW, &sGGm1, &s1wcU)
+var mkBl0 = l(&sIaSl, &smmCo, &sasnt)
+var mLRjZ = l(&sYf4i, &sRgHM, &sCQmJ)
+var mghNI = l(&ssgZ0, &sgUOC, &s8B1Z)
+var mgJkG = l(&sdHzD)
+var miveH = l(&sfCob, &sHc5m)
+var mw1MU = l(&sFXmQ)
+var mVU4c = l(&sqpPy, &s4TnR, &simbQ, &sam5a, &sR780, &s2y9T)
+var mWRfA = l(&sRmNS, &sFGPa, &s2ydZ)
+var m3rLx = l(&sntve)
+var mHOlr = l(&sTeoY, &sGerj)
+var m13cx = l(&sl5bP, &sJk9K, &sne7a)
+var mBnvg = l(&s0eMZ)
+var mKc4p = l(&sbevF)
+var m1gjB = l(&sARIP)
+var mzCWr = l(&siTWl, &sreux)
+var mTMve = l(&sxOst)
+var mTij4 = l(&se7CO, &sLnTu)
+var mB7wm = l(&sbPsF, &suW61)
+var mPkMm = l(&soHyr, &stxfo, &sWVwb, &s5kOz)
+var mg8Qd = l(&stSJe, &ssUk9, &sS4Je)
+var mYgwU = l(&sGcqb)
+var meb35 = l(&sdj7w)
+var mz3El = lh(&hz3El, &sXzLW, &sra2t, &swHfE, &s8WIg, &sImw8, &sbt3T, &ssR5H, &sV9Ps, &sVs0d)
+var mVYWU = l(&sEgPk)
+var mCxtS = l(&slbh8, &sW36F, &s8VAq)
+var mrEj2 = l(&sqent, &sYhtD)
+var m0NZF = l(&s9ZTm, &skl0R)
+var m2wrj = l(&sl0QT)
+var mVljc = l(&s3mQQ, &seH6w)
+var mCly4 = l(&sgnsa)
+var mbkpm = lh(&hbkpm, &srrIJ, &smAou, &s0ga0, &sA6Rm, &sihco, &sUzrQ, &sRIdc, &sS4bQ, &sMXFo)
+var mptGu = l(&sCroG)
+var mTJRK = l(&spu5P, &spWTP)
+var mjfcX = l(&s3x4n, &smQaV, &sHY2I, &sClhd)
+var mJiab = l(&sMR1J)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mqzqr = l(&sUrgo, &sYA1F, &s9F3A)
+var msGBd = l(&sg4ox, &srifF)
+var mr0AV = l(&s6nPg, &spzyw)
+var mT7Vz = lh(&hT7Vz, &sS0Tl, &scP55, &sr5u6, &slsKC, &sUUhK, &sy0PD, &soikH, &sJgoS, &sAHda)
+var mnMDL = l(&sgEo7)
+var m7i0o = lh(&h7i0o, &sletW, &sxY5Z, &sA0rZ, &s9y1O, &siWGj, &sbqAv, &sICJV, &s7z6E, &seYk8)
+var mTs3C = l(&sZTui, &sIf66)
+var mxrYB = l(&sNeDd)
+var moiFh = l(&sEYi6)
+var m0uSj = lh(&h0uSj, &sb014, &swrJu, &sE4uK, &scEj2, &sUZ7o, &srIBS, &sC2yw, &saBQi, &sYad1)
+var mSXzu = l(&seRq2)
+var mHlDO = l(&sawm3, &sG8nl)
+var mo9Op = l(&spmoq, &sSkCx)
+var mOdPl = l(&sNnNF, &snfU9)
+var mtDlI = l(&sGBeF)
+var mKr0G = l(&svFCe)
+var mZPaF = l(&s8rSZ, &soQtW, &sB5Uf, &s8Mht, &sphjh, &sCU4E, &sq3cO)
+var mrNiW = l(&sdzaR, &smbBh, &sTww8, &sSVmG, &sMoFa, &sde9l, &spXRJ, &sZCcS)
+var mcLRk = l(&sQzKc)
+var m0a0b = l(&sqpX5, &sIfFT, &scihz, &se4zS, &ss6ug)
+var mHHFt = l(&sv3Nx, &smzCC, &sHNZZ, &sgiRZ, &suv3i)
+var mywKk = l(&slNco, &sqDxi)
+var mKS5N = l(&sLrF6)
+var m5fqj = l(&sitSt, &sSF18)
+var m6iPM = l(&sa3Dc, &sdWdf, &s1GJm, &sTiKe)
+var mfcN9 = l(&srXvR, &sHOp4)
+var mItvE = l(&sb50j)
+var mQy3t = l(&stYoj)
+var mMg2r = l(&soqe4, &sM82Q, &sPDBo)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mC7qp = l(&sebA9)
+var mPpRm = l(&sAvGq)
+var mruBJ = l(&sPtpn, &suf0j)
+var miXs4 = l(&sViGK, &s1Sti)
+var mWZrf = l(&s08Iw, &sMzI9)
+var m9t5S = lh(&h9t5S, &sNm2G, &sSzoJ, &sW6n1, &ssuyG, &sW3bb, &s2a3f, &sqVV7, &sSXV6, &smJH8)
+var mfOWT = l(&sdrgl)
+var mOkKV = l(&sJb8b, &szMF9)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&skWR2, &sY0BF, &saUct)
+var mxIak = l(&sk9Jw, &soLsL)
+var mWNGa = lh(&hWNGa, &sD6fG, &syTkO, &sKiXe, &st60u, &s6PMO, &s5CPQ, &sHAYh, &sSSTD, &sD7Lv, &sMXsx)
+var mJsEZ = l(&swIpZ)
+var mRJcQ = l(&sxUyM, &se4By, &sZ7Td, &sR0W8, &sQxWG, &srovw, &sS8yW, &s8enh)
+var mWtjP = lh(&hWtjP, &sj6KQ, &s4Nl7, &sxIUp, &s8roQ, &s9PK4, &stEGu, &sVPvr, &ss2CC, &sn0N7, &sD0Ev, &s0W1T, &sngur, &sIrvS, &sa7f6, &swtov)
+var mqsLr = l(&sr4kA, &sD4M7, &sgYFg)
+var m9bQx = lh(&h9bQx, &sK1XZ, &srGsg, &slc02, &sWfTm, &sgKy6, &sbV89, &sTUFs, &sA1s7, &sU8qF, &sdO6j, &s1LlU, &sI0N5, &sPdNj)
+var mz6wq = lh(&hz6wq, &slSUr, &sbTSw, &sEdgJ, &sr2mX, &sJRb0, &sQXKN, &sfppC, &sO2uK, &s4JOy)
+var m1V8o = lh(&h1V8o, &s6PvY, &szGRg, &sSBGf, &s5l1G, &sUBNG, &sRF2H, &sqf6G, &smei6, &sy4zt, &sRaKy, &sbXZC, &snTnx, &sUQzC, &sj0B8)
+var mgPjx = l(&sKzpL, &sQ0qM, &snkHT)
+var mtquK = lh(&htquK, &sX6aI, &sj74q, &sr5Dt, &sTepY, &sSg8Q, &s2h8q, &sgcb4, &s0xhn, &srv0I, &smX6h, &sA3yX, &scb8X, &s11Ly, &sKr45)
+var mAHoD = l(&sw9rZ, &sPkbj, &sCmFX, &sbOOw, &su672, &sUFGP, &sJ3fQ, &skzVw)
+var mp7ZC = lh(&hp7ZC, &sDEUe, &sQzXw, &sDEEY, &s6qLv, &soiDN, &sUnY5, &swFXv, &syBrC, &sYagy, &s3wyA, &sgKii, &sepzS, &sm9Zh)
+var mAlRu = l(&s1YHR, &sIRjG, &s4MGb)
+var m5koY = lh(&h5koY, &sZreG, &siNBX, &shl3x, &s2F9h, &swUoW, &sZGX5, &sLffz, &sZcwP, &sMBei, &shKbB, &sg8X7, &sYP4m, &sLwUx)
+var m9X5Q = l(&skOHP, &sUh5z, &s8c1w, &sXE6F, &sJvpO, &sOH59, &sethH)
+var mApco = lh(&hApco, &sArFV, &sp0KY, &sVdFS, &shzMm, &sFwwV, &sU9J1, &scSE0, &spd62, &sVXaZ, &s73uX, &s2mKK, &sWva7)
+var meNNn = l(&s77KL, &s4KLi, &s6Lge)
+var mc2N3 = lh(&hc2N3, &skEFL, &siiWu, &snrxq, &sS38H, &sGuj2, &sNsQe, &sH9xf, &sadhA, &sPxlH, &sLFhY, &sEqpX, &sNWGQ)
+var mDDJv = l(&sg0dd, &s4RIr, &s8nRC, &sN04U, &sPLSv, &s6eBq, &sHZgi)
+var mqWAS = lh(&hqWAS, &sRPdf, &scaVr, &sKyfW, &sWD4C, &sPT4M, &sFECF, &s5HxH, &smPdF, &sspDv, &sXUSg, &ssm8q, &shBgJ)
+var m1o09 = l(&s2Lwk, &sulw7, &stqqK)
+var mtsPq = lh(&htsPq, &stcUX, &suUL0, &sivsP, &sX0El, &sLbLT, &sALTd, &s9ctK, &sk48X, &syeW0, &snZTH, &sVPvC, &svqlx)
+var m23SK = l(&sKdo1)
+var mKWU9 = l(&srOX9)
+var mhm39 = l(&sQ5Ea)
+var muKUp = l(&smhCv)
+var m4kXn = l(&sU45R)
+var mI4iA = l(&s62N3)
+var mRAG1 = l(&so1ay, &sMS4k, &smeQm, &s04j0, &svjqc, &slojw)
+var mAQod = l(&spGHn, &sp18y)
+var mb7Vb = l(&sFzk1)
+var mWrh6 = l(&sNvMw)
+var mj3dT = l(&scewo)
+var mrGqI = lh(&hrGqI, &sMVBG, &sFULg, &szWRn, &sbmsL, &skeEX, &s0WJy, &sbY6a, &sHFTO, &s8CT1, &sSJ73, &sMhCW, &s1pxn, &swqpE, &sqvWt, &s5Fwa)
+var mlpzs = l(&suy2T)
+var mC1Vr = lh(&hC1Vr, &sIg6h, &sGVQD, &sAabE, &s1FzU, &sacy1, &soh1v, &sUO4V, &sQoHM, &sbvjw, &srbk9, &sJOKx, &sPX4p, &sFSOr, &sSAUb)
+var muOph = l(&sCrQw)
+var mVr2t = lh(&hVr2t, &sNg6r, &sIomB, &sxY3t, &sxyrL, &soQ65, &s7hE0, &sBNmK, &sNfBh, &sKCoD, &s52Ol, &sBLXa, &sBByl, &sIFFo)
+var mg2xk = l(&sZEOA)
+var mlVhf = lh(&hlVhf, &snjDs, &spNvQ, &shS1j, &szPWd, &sfJIF, &sJarg, &sDvRt, &srOl8, &sMwqU, &sXPD4, &sGyIi, &sExba)
+var mxPPk = l(&smSkO)
+var mS5QH = lh(&hS5QH, &sx50O, &sOzDu, &sxrnY, &swbdu, &sWyGL, &sMU10, &sWdf7, &sqATL, &sM32P, &sqVrY, &sHvoP, &s8Kud)
+var mrfZN = l(&sRYKe, &sZT8M)
+var mJiOQ = l(&sRU9O, &s2DqQ)
+var mOKqe = l(&sIIGz, &sFXD6, &sZJpf)
+var maj2R = l(&swmAb, &sIgWk)
+var m93YD = l(&sffij, &sKwpZ, &swqtp)
+var mHdij = l(&sIM4t, &sSXPX, &sQPib)
+var mfNVq = l(&sY8M3, &slBgm)
+var mWBAd = l(&snhy9, &sXv4G)
+var mIMpd = l(&sucic, &sEjh5, &sYd6S, &s55Xv)
+var mnN8T = l(&sKJxg, &sLYmX)
+var m7D4f = l(&sLKhx, &s6U74, &sPuuy)
+var m7R88 = l(&sSATd, &sISht)
+var mlCr2 = l(&sbU8E, &sQGAQ, &sn0im)
+var mGonE = l(&srE1g, &stp4B)
+var mMZv1 = l(&se1Lf, &sFLtQ, &sQvoq, &s3Qwg)
+var mXi4H = l(&sznLR, &sqzMC)
+var mdXL1 = l(&shV51, &sOsfZ, &sb9XY)
+var mTJ6g = l(&sElpc, &s7Oy8)
+var mSXWd = l(&sXmH4, &smq11, &slUzF, &sb04m)
+var m6F3Y = l(&sfrFj, &sO3Wb)
+var mUhFz = l(&sj0Uz, &sEn20, &s79Hj)
+var ms8Uk = l(&sqZkj, &sJmo1, &sH0yC)
+var miUWo = l(&soqka, &s0WrS)
+var mgufS = l(&s03yZ, &sTRrb)
+var myyJS = l(&sg94E, &sob2Q, &senL3)
+var mDXML = l(&sTesA, &syB2H, &s4Jbp)
+var mMkoW = l(&s6GtU, &s4cGO)
+var m09m2 = l(&sMDUN, &s5cQk)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var mjhfl = l(&sQBg8, &sfQmb, &sbDtH, &scRee)
+var m1SQq = l(&s35u6, &sY8af, &se9rx)
+var mPTr7 = l(&sfcCt, &su0PF)
+var mE6G9 = l(&sHvFK, &s6pAK)
+var mkhyL = l(&sJ3AP, &sP4oz, &soEC9)
+var mWmBc = l(&sO7oA)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
+var mk2aF = l(&sFfVQ, &sLJvL, &szzqj, &sXcXD, &s8ggO, &spToQ, &sA0uK, &saqhl)
+var mqOuH = lh(&hqOuH, &se6tn, &sLNkO, &sFyoR, &sLzjN, &srWXk, &s5YLy, &smLwT, &skBet, &sOtmQ, &sO49K, &sytWx, &sYaXN, &s7L8n, &shV2R, &sSHMl)
+var mx5rR = l(&sKwpp, &sIHin, &sOZBX, &s8SZP, &sVzuj, &sOWvX, &sHR1y, &sXpKI)
+var mOqbs = lh(&hOqbs, &s01Yk, &skFPu, &saVPd, &sNDqB, &sODHW, &spPT8, &sHojb, &sU0Kx, &s3Kz6, &s0Ngl, &sWS2J, &sq8nL, &sqHaR, &s0a7Y)
+var mhtCu = l(&s96ZN, &s89Bn, &sjb8Q, &soGpY, &ssNOY, &s4d1t, &saiOD)
+var m0G29 = lh(&h0G29, &s94f3, &sEVMs, &sMNiX, &sblFZ, &s1doO, &sK06V, &sfi5c, &sTFsp, &sdbyL, &sdxvw, &s6gZo, &sdZpM, &ssU9k)
+var mnfGm = l(&s9Lo2, &sk8jI, &siEwY, &sjd71, &svIas, &sNNLr)
+var m9ms2 = lh(&h9ms2, &sGJ8x, &smCGg, &su9s4, &snAvL, &stBAE, &sXclR, &swSeY, &siujO, &sh6ef, &sLNJM, &sjFUM, &sOHV1)
+var m3x0U = l(&shS3Y, &s1nHW, &s1y1J, &sbGGB, &sIOnm, &s1Gcn)
+var mu4Zg = lh(&hu4Zg, &snMca, &sD2P1, &sCZA0, &stSZs, &sz1JE, &sDYbx, &snJd7, &sC9AT, &sgcLf, &siGay, &sdu66, &sUy4Y)
 
-var hPolicySummary = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hz3El = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 2, 0, 0, 4, 0, 0, 0, 0, 8, 1, 0, 0, 3, 7,
 	6, 0, 0, 0, 0, 0, 0, 9,
 }}
-var hResourceCoverageSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hbkpm = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	5, 8, 0, 0, 1, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 3, 0, 2, 0,
 	0, 0, 6, 0, 7, 0, 0, 0,
 }}
-var hResourceSynchronizationStatusSummary = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hT7Vz = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	3, 1, 0, 2, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 6, 9, 5, 0, 7, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hResourceType = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h7i0o = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 3, 0, 0, 0, 8, 0, 0, 0, 2, 4,
 	5, 1, 6, 0, 0, 7, 0, 0,
 }}
-var hRuleSummary = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h0uSj = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 0, 0, 0, 6, 0, 3, 0, 0, 0, 0, 0, 2, 0, 4,
 	8, 5, 0, 0, 0, 0, 0, 9,
 }}
-var hTemplateSummary = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h9t5S = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 4, 0, 8, 9, 0, 0, 6, 0, 5, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
 	0, 0, 0, 3, 0, 0, 0, 7,
 }}
-var hWAFConfigDataType = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hWNGa = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 5, 0, 6, 2, 0, 0, 0, 0, 0, 10, 8, 0, 0, 3, 0, 0, 9, 0, 0, 0, 0, 0, 0,
 	0, 1, 0, 0, 0, 0, 4, 7,
 }}
-var hCreateDeploymentOutput = smithy.MemberHash{Seed: 290, Slots: []uint16{
+var hWtjP = smithy.MemberHash{Seed: 290, Slots: []uint16{
 	0, 11, 7, 2, 10, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 6, 1, 14, 0, 0, 0, 0, 15,
 	0, 0, 8, 13, 12, 3, 5, 9,
 }}
-var hCreateDeploymentSnapshotOutput = smithy.MemberHash{Seed: 83, Slots: []uint16{
+var h9bQx = smithy.MemberHash{Seed: 83, Slots: []uint16{
 	0, 0, 4, 11, 12, 13, 7, 10, 0, 0, 0, 5, 0, 0, 0, 0, 6, 0, 3, 0, 0, 2, 0, 0,
 	0, 0, 0, 1, 0, 8, 0, 9,
 }}
-var hCreatePolicyInput = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hz6wq = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 3, 0, 0, 5, 2, 0,
 	0, 7, 6, 0, 0, 8, 0, 0,
 }}
-var hCreatePolicyOutput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h1V8o = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 9, 0, 0, 8, 2, 0, 0, 5, 0, 0, 7, 0, 6, 1, 0, 4, 3, 12,
 	11, 0, 13, 0, 0, 10, 0, 14,
 }}
-var hCreatePolicySnapshotOutput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var htquK = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 9, 0, 0, 8, 2, 0, 0, 5, 0, 0, 7, 0, 6, 1, 0, 4, 3, 12,
 	11, 0, 13, 0, 0, 10, 0, 14,
 }}
-var hCreateRuleOutput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hp7ZC = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 1, 0, 10, 0, 7, 9, 0, 0, 6, 8, 0, 3, 0, 0, 0, 0, 0, 2, 0, 4,
 	12, 5, 0, 0, 0, 11, 0, 13,
 }}
-var hCreateRuleSnapshotOutput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h5koY = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 1, 0, 10, 0, 7, 9, 0, 0, 6, 8, 0, 3, 0, 0, 0, 0, 0, 2, 0, 4,
 	12, 5, 0, 0, 0, 11, 0, 13,
 }}
-var hCreateScopeOutput = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var hApco = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	0, 0, 11, 0, 0, 10, 0, 3, 0, 0, 6, 0, 0, 0, 5, 0, 8, 7, 0, 0, 9, 0, 0, 0,
 	0, 12, 4, 0, 1, 0, 0, 2,
 }}
-var hCreateScopeSnapshotOutput = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var hc2N3 = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	0, 0, 11, 0, 0, 10, 0, 3, 0, 0, 6, 0, 0, 0, 5, 0, 8, 7, 0, 0, 9, 0, 0, 0,
 	0, 12, 4, 0, 1, 0, 0, 2,
 }}
-var hCreateTemplateOutput = smithy.MemberHash{Seed: 54, Slots: []uint16{
+var hqWAS = smithy.MemberHash{Seed: 54, Slots: []uint16{
 	10, 0, 0, 0, 12, 0, 0, 8, 0, 0, 0, 7, 11, 0, 2, 0, 9, 4, 0, 0, 0, 0, 3, 0,
 	0, 5, 0, 1, 6, 0, 0, 0,
 }}
-var hCreateTemplateSnapshotOutput = smithy.MemberHash{Seed: 54, Slots: []uint16{
+var htsPq = smithy.MemberHash{Seed: 54, Slots: []uint16{
 	10, 0, 0, 0, 12, 0, 0, 8, 0, 0, 0, 7, 11, 0, 2, 0, 9, 4, 0, 0, 0, 0, 3, 0,
 	0, 5, 0, 1, 6, 0, 0, 0,
 }}
-var hGetDeploymentOutput = smithy.MemberHash{Seed: 290, Slots: []uint16{
+var hrGqI = smithy.MemberHash{Seed: 290, Slots: []uint16{
 	0, 11, 7, 2, 10, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 6, 1, 15, 0, 0, 0, 0, 13,
 	0, 0, 8, 14, 12, 3, 5, 9,
 }}
-var hGetPolicyOutput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hC1Vr = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 9, 0, 0, 8, 2, 0, 0, 5, 0, 0, 7, 0, 6, 1, 0, 4, 3, 12,
 	11, 0, 13, 0, 0, 10, 0, 14,
 }}
-var hGetRuleOutput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hVr2t = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 1, 0, 10, 0, 7, 9, 0, 0, 6, 8, 0, 3, 0, 0, 0, 0, 0, 2, 0, 4,
 	12, 5, 0, 0, 0, 11, 0, 13,
 }}
-var hGetScopeOutput = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var hlVhf = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	0, 0, 11, 0, 0, 10, 0, 3, 0, 0, 6, 0, 0, 0, 5, 0, 8, 7, 0, 0, 9, 0, 0, 0,
 	0, 12, 4, 0, 1, 0, 0, 2,
 }}
-var hGetTemplateOutput = smithy.MemberHash{Seed: 54, Slots: []uint16{
+var hS5QH = smithy.MemberHash{Seed: 54, Slots: []uint16{
 	10, 0, 0, 0, 12, 0, 0, 8, 0, 0, 0, 7, 11, 0, 2, 0, 9, 4, 0, 0, 0, 0, 3, 0,
 	0, 5, 0, 1, 6, 0, 0, 0,
 }}
-var hUpdateDeploymentOutput = smithy.MemberHash{Seed: 290, Slots: []uint16{
+var hqOuH = smithy.MemberHash{Seed: 290, Slots: []uint16{
 	0, 11, 7, 2, 10, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 6, 1, 14, 0, 0, 0, 0, 15,
 	0, 0, 8, 13, 12, 3, 5, 9,
 }}
-var hUpdatePolicyOutput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hOqbs = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 9, 0, 0, 8, 2, 0, 0, 5, 0, 0, 7, 0, 6, 1, 0, 4, 3, 12,
 	11, 0, 13, 0, 0, 10, 0, 14,
 }}
-var hUpdateRuleOutput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h0G29 = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 1, 0, 10, 0, 7, 9, 0, 0, 6, 8, 0, 3, 0, 0, 0, 0, 0, 2, 0, 4,
 	12, 5, 0, 0, 0, 11, 0, 13,
 }}
-var hUpdateScopeOutput = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var h9ms2 = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	0, 0, 11, 0, 0, 10, 0, 3, 0, 0, 6, 0, 0, 0, 5, 0, 8, 7, 0, 0, 9, 0, 0, 0,
 	0, 12, 4, 0, 1, 0, 0, 2,
 }}
-var hUpdateTemplateOutput = smithy.MemberHash{Seed: 54, Slots: []uint16{
+var hu4Zg = smithy.MemberHash{Seed: 54, Slots: []uint16{
 	10, 0, 0, 0, 12, 0, 0, 8, 0, 0, 0, 7, 11, 0, 2, 0, 9, 4, 0, 0, 0, 0, 3, 0,
 	0, 5, 0, 1, 6, 0, 0, 0,
 }}
 
-var sCreateDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeployment, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateDeployment})
-var sCreateDeploymentSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeploymentSnapshot, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateDeploymentSnapshot})
-var sCreatePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePolicy, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreatePolicy})
-var sCreatePolicySnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePolicySnapshot, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreatePolicySnapshot})
-var sCreateRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRule, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateRule})
-var sCreateRuleSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleSnapshot, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateRuleSnapshot})
-var sCreateScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScope, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateScope})
-var sCreateScopeSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScopeSnapshot, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eCreateScopeSnapshot})
-var sCreateTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTemplate, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eCreateTemplate})
-var sCreateTemplateSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTemplateSnapshot, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eCreateTemplateSnapshot})
-var sDeleteAdminAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAdminAccount, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAdminAccount})
-var sDeleteDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDeployment, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDeployment})
-var sDeletePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePolicy, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDeletePolicy})
-var sDeleteRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRule, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRule})
-var sDeleteScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScope, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eDeleteScope})
-var sDeleteTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTemplate, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTemplate})
-var sGenerateRuleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateRuleConfiguration, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGenerateRuleConfiguration})
-var sGetAdminAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAdminAccount, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetAdminAccount})
-var sGetDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeployment, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetDeployment})
-var sGetPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPolicy, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eGetPolicy})
-var sGetRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRule, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eGetRule})
-var sGetScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScope, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eGetScope})
-var sGetTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTemplate, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eGetTemplate})
-var sListAdminAccounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAdminAccounts, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListAdminAccounts})
-var sListAggregateResourceSynchronizationStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAggregateResourceSynchronizationStatuses, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eListAggregateResourceSynchronizationStatuses})
-var sListDeployments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeployments, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eListDeployments})
-var sListDeploymentSnapshots = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeploymentSnapshots, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eListDeploymentSnapshots})
-var sListEntityCoverages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEntityCoverages, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eListEntityCoverages})
-var sListPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicies, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eListPolicies})
-var sListPolicySnapshots = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicySnapshots, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eListPolicySnapshots})
-var sListProtectedResourceCoverages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProtectedResourceCoverages, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eListProtectedResourceCoverages})
-var sListResourceAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceAssociations, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eListResourceAssociations})
-var sListResourceSynchronizationStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceSynchronizationStatuses, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eListResourceSynchronizationStatuses})
-var sListRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRules, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eListRules})
-var sListRuleSnapshots = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuleSnapshots, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eListRuleSnapshots})
-var sListScopes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListScopes, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eListScopes})
-var sListScopeSnapshots = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListScopeSnapshots, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eListScopeSnapshots})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTemplates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTemplates, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eListTemplates})
-var sListTemplateSnapshots = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTemplateSnapshots, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eListTemplateSnapshots})
-var sPutAdminAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAdminAccount, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &ePutAdminAccount})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDeployment, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDeployment})
-var sUpdatePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePolicy, Traits: &t44, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePolicy})
-var sUpdateRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRule, Traits: &t45, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRule})
-var sUpdateScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScope, Traits: &t46, Type: smithy.ShapeTypeOperation, Ext: &eUpdateScope})
-var sUpdateTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTemplate, Traits: &t47, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTemplate})
-var s_PiccoloCustomerAPIService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PiccoloCustomerAPIService, Type: smithy.ShapeTypeService, Ext: &e_PiccoloCustomerAPIService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccountFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountFilter, Members: &mAccountFilter, Type: smithy.ShapeTypeUnion, Ext: &eAccountFilter})
-var sAccountFilter_includeAll = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeAll", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountFilter_includeAll})
-var sAccountFilter_include = smithy.NewStaticSchema(smithy.StaticSchema{Member: "include", ID: &iAccountSet, Members: &mAccountSet, Type: smithy.ShapeTypeStructure, Ext: &eAccountFilter_include})
-var sAccountFilter_exclude = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exclude", ID: &iAccountSet, Members: &mAccountSet, Type: smithy.ShapeTypeStructure, Ext: &eAccountFilter_exclude})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_AccountIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &e_AccountIdList})
-var s_AccountIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountIdList_member})
-var s_AccountList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountList, Members: &m_AccountList, Type: smithy.ShapeTypeList, Ext: &e_AccountList})
-var s_AccountList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountList_member})
-var sAccountReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountReference, Members: &mAccountReference, Type: smithy.ShapeTypeStructure, Ext: &eAccountReference})
-var sAccountReference_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eAccountReference_accountId})
-var sAccountReference_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SensitiveAccountName, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eAccountReference_name})
-var sAccountReference_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_SensitiveAccountEmail, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eAccountReference_email})
-var s_AccountReferenceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountReferenceList, Members: &m_AccountReferenceList, Type: smithy.ShapeTypeList, Ext: &e_AccountReferenceList})
-var s_AccountReferenceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccountReference, Members: &mAccountReference, Type: smithy.ShapeTypeStructure, Ext: &e_AccountReferenceList_member})
-var sAccountSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountSet, Members: &mAccountSet, Type: smithy.ShapeTypeStructure, Ext: &eAccountSet})
-var sAccountSet_accountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountIds", ID: &i_AccountList, Members: &m_AccountList, Type: smithy.ShapeTypeList, Ext: &eAccountSet_accountIds})
-var sAccountSet_organizationalUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnits", ID: &i_OrganizationalUnitList, Members: &m_OrganizationalUnitList, Type: smithy.ShapeTypeList, Ext: &eAccountSet_organizationalUnits})
-var sAdminAccountDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdminAccountDetails, Members: &mAdminAccountDetails, Type: smithy.ShapeTypeStructure, Ext: &eAdminAccountDetails})
-var sAdminAccountDetails_adminAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adminAccount", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eAdminAccountDetails_adminAccount})
-var sAdminAccountDetails_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_AdminPriority, Type: smithy.ShapeTypeInteger, Ext: &eAdminAccountDetails_priority})
-var sAdminAccountDetails_adminScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adminScope", ID: &iAdminScope, Members: &mAdminScope, Type: smithy.ShapeTypeStructure, Ext: &eAdminAccountDetails_adminScope})
-var sAdminAccountDetails_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAdminAccountStatus, Members: &mAdminAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eAdminAccountDetails_status})
-var sAdminAccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdminAccountStatus, Members: &mAdminAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eAdminAccountStatus})
-var sAdminAccountStatus_ONBOARDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONBOARDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdminAccountStatus_ONBOARDED})
-var sAdminAccountStatus_OFFBOARDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OFFBOARDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdminAccountStatus_OFFBOARDED})
-var sAdminAccountSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdminAccountSummary, Members: &mAdminAccountSummary, Type: smithy.ShapeTypeStructure, Ext: &eAdminAccountSummary})
-var sAdminAccountSummary_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eAdminAccountSummary_accountId})
-var sAdminAccountSummary_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_AdminPriority, Type: smithy.ShapeTypeInteger, Ext: &eAdminAccountSummary_priority})
-var sAdminAccountSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SensitiveName, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eAdminAccountSummary_name})
-var sAdminAccountSummary_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_SensitiveEmail, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eAdminAccountSummary_email})
-var s_AdminAccountSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdminAccountSummaryList, Members: &m_AdminAccountSummaryList, Type: smithy.ShapeTypeList, Ext: &e_AdminAccountSummaryList})
-var s_AdminAccountSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAdminAccountSummary, Members: &mAdminAccountSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AdminAccountSummaryList_member})
-var sAdminFirewallTypeScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdminFirewallTypeScope, Members: &mAdminFirewallTypeScope, Type: smithy.ShapeTypeStructure, Ext: &eAdminFirewallTypeScope})
-var sAdminFirewallTypeScope_allFirewallTypesEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allFirewallTypesEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAdminFirewallTypeScope_allFirewallTypesEnabled})
-var sAdminFirewallTypeScope_firewallTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallTypes", ID: &i_FirewallTypeList, Members: &m_FirewallTypeList, Type: smithy.ShapeTypeList, Ext: &eAdminFirewallTypeScope_firewallTypes})
-var s_AdminPriority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdminPriority, Type: smithy.ShapeTypeInteger, Ext: &e_AdminPriority})
-var sAdminScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdminScope, Members: &mAdminScope, Type: smithy.ShapeTypeStructure, Ext: &eAdminScope})
-var sAdminScope_scopeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeFilter", ID: &iAdminScopeFilter, Members: &mAdminScopeFilter, Type: smithy.ShapeTypeUnion, Ext: &eAdminScope_scopeFilter})
-var sAdminScope_firewallTypeScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallTypeScope", ID: &iAdminFirewallTypeScope, Members: &mAdminFirewallTypeScope, Type: smithy.ShapeTypeStructure, Ext: &eAdminScope_firewallTypeScope})
-var sAdminScopeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdminScopeFilter, Members: &mAdminScopeFilter, Type: smithy.ShapeTypeUnion, Ext: &eAdminScopeFilter})
-var sAdminScopeFilter_includeAll = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeAll", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdminScopeFilter_includeAll})
-var sAdminScopeFilter_includeOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeOnly", ID: &iAdminScopeSelection, Members: &mAdminScopeSelection, Type: smithy.ShapeTypeStructure, Ext: &eAdminScopeFilter_includeOnly})
-var sAdminScopeFilter_excludeOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "excludeOnly", ID: &iAdminScopeSelection, Members: &mAdminScopeSelection, Type: smithy.ShapeTypeStructure, Ext: &eAdminScopeFilter_excludeOnly})
-var sAdminScopeFilterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdminScopeFilterInput, Members: &mAdminScopeFilterInput, Type: smithy.ShapeTypeUnion, Ext: &eAdminScopeFilterInput})
-var sAdminScopeFilterInput_includeAll = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeAll", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdminScopeFilterInput_includeAll})
-var sAdminScopeFilterInput_includeOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeOnly", ID: &iAdminScopeSelectionInput, Members: &mAdminScopeSelectionInput, Type: smithy.ShapeTypeStructure, Ext: &eAdminScopeFilterInput_includeOnly})
-var sAdminScopeFilterInput_excludeOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "excludeOnly", ID: &iAdminScopeSelectionInput, Members: &mAdminScopeSelectionInput, Type: smithy.ShapeTypeStructure, Ext: &eAdminScopeFilterInput_excludeOnly})
-var sAdminScopeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdminScopeInput, Members: &mAdminScopeInput, Type: smithy.ShapeTypeStructure, Ext: &eAdminScopeInput})
-var sAdminScopeInput_scopeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeFilter", ID: &iAdminScopeFilterInput, Members: &mAdminScopeFilterInput, Type: smithy.ShapeTypeUnion, Ext: &eAdminScopeInput_scopeFilter})
-var sAdminScopeInput_firewallTypeScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallTypeScope", ID: &iAdminFirewallTypeScope, Members: &mAdminFirewallTypeScope, Type: smithy.ShapeTypeStructure, Ext: &eAdminScopeInput_firewallTypeScope})
-var sAdminScopeSelection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdminScopeSelection, Members: &mAdminScopeSelection, Type: smithy.ShapeTypeStructure, Ext: &eAdminScopeSelection})
-var sAdminScopeSelection_accounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accounts", ID: &i_AccountReferenceList, Members: &m_AccountReferenceList, Type: smithy.ShapeTypeList, Ext: &eAdminScopeSelection_accounts})
-var sAdminScopeSelection_organizationalUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnits", ID: &i_OrganizationalUnitReferenceList, Members: &m_OrganizationalUnitReferenceList, Type: smithy.ShapeTypeList, Ext: &eAdminScopeSelection_organizationalUnits})
-var sAdminScopeSelectionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdminScopeSelectionInput, Members: &mAdminScopeSelectionInput, Type: smithy.ShapeTypeStructure, Ext: &eAdminScopeSelectionInput})
-var sAdminScopeSelectionInput_accounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accounts", ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &eAdminScopeSelectionInput_accounts})
-var sAdminScopeSelectionInput_organizationalUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnits", ID: &i_OrganizationalUnitIdList, Members: &m_OrganizationalUnitIdList, Type: smithy.ShapeTypeList, Ext: &eAdminScopeSelectionInput_organizationalUnits})
-var sAlbConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlbConfiguration, Members: &mAlbConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAlbConfiguration})
-var sAlbConfiguration_scheme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheme", ID: &iScheme, Members: &mScheme, Type: smithy.ShapeTypeEnum, Ext: &eAlbConfiguration_scheme})
-var sAlbConfiguration_ipAddressType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipAddressType", ID: &iIpAddressType, Members: &mIpAddressType, Type: smithy.ShapeTypeEnum, Ext: &eAlbConfiguration_ipAddressType})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var sAssociatedPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatedPolicy, Members: &mAssociatedPolicy, Type: smithy.ShapeTypeStructure, Ext: &eAssociatedPolicy})
-var sAssociatedPolicy_policyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyArn", ID: &i_PolicyArn, Type: smithy.ShapeTypeString, Ext: &eAssociatedPolicy_policyArn})
-var s_AssociatedPolicyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociatedPolicyList, Members: &m_AssociatedPolicyList, Type: smithy.ShapeTypeList, Ext: &e_AssociatedPolicyList})
-var s_AssociatedPolicyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssociatedPolicy, Members: &mAssociatedPolicy, Type: smithy.ShapeTypeStructure, Ext: &e_AssociatedPolicyList_member})
-var sAssociatedRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatedRule, Members: &mAssociatedRule, Type: smithy.ShapeTypeStructure, Ext: &eAssociatedRule})
-var sAssociatedRule_ruleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleArn", ID: &i_RuleArn, Type: smithy.ShapeTypeString, Ext: &eAssociatedRule_ruleArn})
-var s_AssociatedRuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociatedRuleList, Members: &m_AssociatedRuleList, Type: smithy.ShapeTypeList, Ext: &e_AssociatedRuleList})
-var s_AssociatedRuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssociatedRule, Members: &mAssociatedRule, Type: smithy.ShapeTypeStructure, Ext: &e_AssociatedRuleList_member})
-var sAssociatedScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatedScope, Members: &mAssociatedScope, Type: smithy.ShapeTypeStructure, Ext: &eAssociatedScope})
-var sAssociatedScope_scopeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeArn", ID: &i_ScopeArn, Type: smithy.ShapeTypeString, Ext: &eAssociatedScope_scopeArn})
-var s_AssociatedScopeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociatedScopeList, Members: &m_AssociatedScopeList, Type: smithy.ShapeTypeList, Ext: &e_AssociatedScopeList})
-var s_AssociatedScopeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssociatedScope, Members: &mAssociatedScope, Type: smithy.ShapeTypeStructure, Ext: &e_AssociatedScopeList_member})
-var s_AssociatedTemplateAndRuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociatedTemplateAndRuleList, Members: &m_AssociatedTemplateAndRuleList, Type: smithy.ShapeTypeList, Ext: &e_AssociatedTemplateAndRuleList})
-var s_AssociatedTemplateAndRuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssociatedTemplateOrRule, Members: &mAssociatedTemplateOrRule, Type: smithy.ShapeTypeUnion, Ext: &e_AssociatedTemplateAndRuleList_member})
-var sAssociatedTemplateOrRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatedTemplateOrRule, Members: &mAssociatedTemplateOrRule, Type: smithy.ShapeTypeUnion, Ext: &eAssociatedTemplateOrRule})
-var sAssociatedTemplateOrRule_templateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateArn", ID: &i_TemplateArn, Type: smithy.ShapeTypeString, Ext: &eAssociatedTemplateOrRule_templateArn})
-var sAssociatedTemplateOrRule_ruleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleArn", ID: &i_RuleArn, Type: smithy.ShapeTypeString, Ext: &eAssociatedTemplateOrRule_ruleArn})
-var sConfigurationIssue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurationIssue, Members: &mConfigurationIssue, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationIssue})
-var sConfigurationIssue_configurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConfigurationIssue_configurationName})
-var sConfigurationIssue_expectedValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expectedValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConfigurationIssue_expectedValue})
-var sConfigurationIssue_actualValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actualValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConfigurationIssue_actualValue})
-var s_ConfigurationIssueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationIssueList, Members: &m_ConfigurationIssueList, Type: smithy.ShapeTypeList, Ext: &e_ConfigurationIssueList})
-var s_ConfigurationIssueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iConfigurationIssue, Members: &mConfigurationIssue, Type: smithy.ShapeTypeStructure, Ext: &e_ConfigurationIssueList_member})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sCoverageStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCoverageStatus, Members: &mCoverageStatus, Type: smithy.ShapeTypeEnum, Ext: &eCoverageStatus})
-var sCoverageStatus_IN_EFFECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_EFFECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCoverageStatus_IN_EFFECT})
-var sCoverageStatus_SUPERSEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUPERSEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCoverageStatus_SUPERSEDED})
-var s_DateTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateTimestamp, Traits: &t51, Type: smithy.ShapeTypeTimestamp, Ext: &e_DateTimestamp})
-var sDefaultSubnetConnectivity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefaultSubnetConnectivity, Members: &mDefaultSubnetConnectivity, Type: smithy.ShapeTypeEnum, Ext: &eDefaultSubnetConnectivity})
-var sDefaultSubnetConnectivity_FLEXIBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FLEXIBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDefaultSubnetConnectivity_FLEXIBLE})
-var sDefaultSubnetConnectivity_BIDIRECTIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BIDIRECTIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDefaultSubnetConnectivity_BIDIRECTIONAL})
-var sDefaultSubnetConnectivity_OUTBOUND_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OUTBOUND_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDefaultSubnetConnectivity_OUTBOUND_ONLY})
-var s_DeploymentArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentArn, Type: smithy.ShapeTypeString, Ext: &e_DeploymentArn})
-var s_DeploymentArnSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentArnSet, Members: &m_DeploymentArnSet, Type: smithy.ShapeTypeList, Ext: &e_DeploymentArnSet})
-var s_DeploymentArnSet_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_DeploymentArnSet_member})
-var sDeploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentConfiguration, Members: &mDeploymentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentConfiguration})
-var sDeploymentConfiguration_enableCrossAccountVisibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableCrossAccountVisibility", ID: &i_EnableCrossAccountVisibility, Type: smithy.ShapeTypeBoolean, Ext: &eDeploymentConfiguration_enableCrossAccountVisibility})
-var sDeploymentCoverageEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentCoverageEntry, Members: &mDeploymentCoverageEntry, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentCoverageEntry})
-var sDeploymentCoverageEntry_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iPolicyFirewallType, Members: &mPolicyFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eDeploymentCoverageEntry_firewallType})
-var sDeploymentCoverageEntry_policyArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyArns", ID: &i_DeploymentPolicyArnList, Members: &m_DeploymentPolicyArnList, Type: smithy.ShapeTypeList, Ext: &eDeploymentCoverageEntry_policyArns})
-var sDeploymentCoverageEntry_inScopeResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inScopeResourceTypes", ID: &i_DeploymentResourceTypeList, Members: &m_DeploymentResourceTypeList, Type: smithy.ShapeTypeList, Ext: &eDeploymentCoverageEntry_inScopeResourceTypes})
-var s_DeploymentCoverageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentCoverageList, Members: &m_DeploymentCoverageList, Type: smithy.ShapeTypeList, Ext: &e_DeploymentCoverageList})
-var s_DeploymentCoverageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDeploymentCoverageEntry, Members: &mDeploymentCoverageEntry, Type: smithy.ShapeTypeStructure, Ext: &e_DeploymentCoverageList_member})
-var s_DeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &e_DeploymentId})
-var s_DeploymentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentIdentifier, Type: smithy.ShapeTypeString, Ext: &e_DeploymentIdentifier})
-var s_DeploymentName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentName, Type: smithy.ShapeTypeString, Ext: &e_DeploymentName})
-var s_DeploymentPolicyArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentPolicyArnList, Members: &m_DeploymentPolicyArnList, Type: smithy.ShapeTypeList, Ext: &e_DeploymentPolicyArnList})
-var s_DeploymentPolicyArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PolicyArn, Type: smithy.ShapeTypeString, Ext: &e_DeploymentPolicyArnList_member})
-var s_DeploymentResourceTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentResourceTypeList, Members: &m_DeploymentResourceTypeList, Type: smithy.ShapeTypeList, Ext: &e_DeploymentResourceTypeList})
-var s_DeploymentResourceTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScopeResourceType, Members: &mScopeResourceType, Type: smithy.ShapeTypeEnum, Ext: &e_DeploymentResourceTypeList_member})
-var sDeploymentSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentSummary, Members: &mDeploymentSummary, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentSummary})
-var sDeploymentSummary_deploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_deploymentId})
-var sDeploymentSummary_deploymentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentArn", ID: &i_DeploymentArn, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_deploymentArn})
-var sDeploymentSummary_deploymentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentName", ID: &i_DeploymentName, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_deploymentName})
-var sDeploymentSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeploymentSummary_status})
-var sDeploymentSummary_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_version})
-var sDeploymentSummary_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eDeploymentSummary_hasPublishedVersion})
-var sDeploymentSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eDeploymentSummary_updatedAt})
-var s_DeploymentSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentSummaryList, Members: &m_DeploymentSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DeploymentSummaryList})
-var s_DeploymentSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDeploymentSummary, Members: &mDeploymentSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DeploymentSummaryList_member})
-var sDeploymentWarningEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentWarningEntry, Members: &mDeploymentWarningEntry, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentWarningEntry})
-var sDeploymentWarningEntry_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeploymentWarningEntry_code})
-var sDeploymentWarningEntry_policyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyArn", ID: &i_PolicyArn, Type: smithy.ShapeTypeString, Ext: &eDeploymentWarningEntry_policyArn})
-var sDeploymentWarningEntry_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeploymentWarningEntry_message})
-var s_DeploymentWarningList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentWarningList, Members: &m_DeploymentWarningList, Type: smithy.ShapeTypeList, Ext: &e_DeploymentWarningList})
-var s_DeploymentWarningList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDeploymentWarningEntry, Members: &mDeploymentWarningEntry, Type: smithy.ShapeTypeStructure, Ext: &e_DeploymentWarningList_member})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_EnableCrossAccountVisibility = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnableCrossAccountVisibility, Type: smithy.ShapeTypeBoolean, Ext: &e_EnableCrossAccountVisibility})
-var sEntityStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eEntityStatus})
-var sEntityStatus_DRAFT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRAFT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityStatus_DRAFT})
-var sEntityStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityStatus_ACTIVE})
-var sEntityStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityStatus_DISABLED})
-var sEntityStatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityStatusFilter, Members: &mEntityStatusFilter, Type: smithy.ShapeTypeEnum, Ext: &eEntityStatusFilter})
-var sEntityStatusFilter_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityStatusFilter_ACTIVE})
-var sEntityStatusFilter_DRAFT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRAFT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityStatusFilter_DRAFT})
-var sEntityStatusFilter_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityStatusFilter_DISABLED})
-var s_EntityVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &e_EntityVersion})
-var sExistingCustomerWebACLResolution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExistingCustomerWebACLResolution, Members: &mExistingCustomerWebACLResolution, Type: smithy.ShapeTypeEnum, Ext: &eExistingCustomerWebACLResolution})
-var sExistingCustomerWebACLResolution_RETROFIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETROFIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExistingCustomerWebACLResolution_RETROFIT})
-var sExistingCustomerWebACLResolution_OVERRIDE_ASSOCIATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OVERRIDE_ASSOCIATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExistingCustomerWebACLResolution_OVERRIDE_ASSOCIATION})
-var sExistingCustomerWebACLResolution_NO_REMEDIATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_REMEDIATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExistingCustomerWebACLResolution_NO_REMEDIATION})
-var sFirewallSyncReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFirewallSyncReason, Members: &mFirewallSyncReason, Type: smithy.ShapeTypeUnion, Ext: &eFirewallSyncReason})
-var sFirewallSyncReason_missingFirewall = smithy.NewStaticSchema(smithy.StaticSchema{Member: "missingFirewall", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFirewallSyncReason_missingFirewall})
-var sFirewallSyncReason_invalidFirewall = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invalidFirewall", ID: &iInvalidFirewallReasons, Members: &mInvalidFirewallReasons, Type: smithy.ShapeTypeStructure, Ext: &eFirewallSyncReason_invalidFirewall})
-var sFirewallSyncReason_invalidResource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invalidResource", ID: &i_InvalidResourcesByType, Members: &m_InvalidResourcesByType, Type: smithy.ShapeTypeMap, Ext: &eFirewallSyncReason_invalidResource})
-var s_FirewallTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FirewallTypeList, Members: &m_FirewallTypeList, Type: smithy.ShapeTypeList, Ext: &e_FirewallTypeList})
-var s_FirewallTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyFirewallType, Members: &mPolicyFirewallType, Type: smithy.ShapeTypeEnum, Ext: &e_FirewallTypeList_member})
-var s_HasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &e_HasPublishedVersion})
-var s_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &e_IdempotencyToken})
-var sIgwFirewallConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIgwFirewallConfig, Members: &mIgwFirewallConfig, Type: smithy.ShapeTypeStructure, Ext: &eIgwFirewallConfig})
-var sIgwFirewallConfig_defaultSubnetConnectivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultSubnetConnectivity", ID: &iDefaultSubnetConnectivity, Members: &mDefaultSubnetConnectivity, Type: smithy.ShapeTypeEnum, Ext: &eIgwFirewallConfig_defaultSubnetConnectivity})
-var sIgwFirewallConfig_subnetConnectivityOverrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetConnectivityOverrides", ID: &i_SubnetConnectivityOverrideList, Members: &m_SubnetConnectivityOverrideList, Type: smithy.ShapeTypeList, Ext: &eIgwFirewallConfig_subnetConnectivityOverrides})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t53, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInvalidFirewallReasons = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidFirewallReasons, Members: &mInvalidFirewallReasons, Type: smithy.ShapeTypeStructure, Ext: &eInvalidFirewallReasons})
-var sInvalidFirewallReasons_incorrectSingleValueConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incorrectSingleValueConfigurations", ID: &i_ConfigurationIssueList, Members: &m_ConfigurationIssueList, Type: smithy.ShapeTypeList, Ext: &eInvalidFirewallReasons_incorrectSingleValueConfigurations})
-var sInvalidFirewallReasons_missingAppendableConfigurationValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "missingAppendableConfigurationValues", ID: &i_ConfigurationIssueList, Members: &m_ConfigurationIssueList, Type: smithy.ShapeTypeList, Ext: &eInvalidFirewallReasons_missingAppendableConfigurationValues})
-var sInvalidFirewallReasons_unexpectedAppendableConfigurationValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unexpectedAppendableConfigurationValues", ID: &i_ConfigurationIssueList, Members: &m_ConfigurationIssueList, Type: smithy.ShapeTypeList, Ext: &eInvalidFirewallReasons_unexpectedAppendableConfigurationValues})
-var sInvalidFirewallReasons_incorrectAppendableConfigurationOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incorrectAppendableConfigurationOrder", ID: &i_ConfigurationIssueList, Members: &m_ConfigurationIssueList, Type: smithy.ShapeTypeList, Ext: &eInvalidFirewallReasons_incorrectAppendableConfigurationOrder})
-var sInvalidFirewallReasons_missingMergeableConfigurationValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "missingMergeableConfigurationValues", ID: &i_ConfigurationIssueList, Members: &m_ConfigurationIssueList, Type: smithy.ShapeTypeList, Ext: &eInvalidFirewallReasons_missingMergeableConfigurationValues})
-var sInvalidFirewallReasons_unexpectedMergeableConfigurationValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unexpectedMergeableConfigurationValues", ID: &i_ConfigurationIssueList, Members: &m_ConfigurationIssueList, Type: smithy.ShapeTypeList, Ext: &eInvalidFirewallReasons_unexpectedMergeableConfigurationValues})
-var sInvalidResourceIssue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidResourceIssue, Members: &mInvalidResourceIssue, Type: smithy.ShapeTypeStructure, Ext: &eInvalidResourceIssue})
-var sInvalidResourceIssue_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidResourceIssue_resourceId})
-var sInvalidResourceIssue_expectedValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expectedValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidResourceIssue_expectedValue})
-var sInvalidResourceIssue_actualValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actualValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidResourceIssue_actualValue})
-var s_InvalidResourceIssueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InvalidResourceIssueList, Members: &m_InvalidResourceIssueList, Type: smithy.ShapeTypeList, Ext: &e_InvalidResourceIssueList})
-var s_InvalidResourceIssueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInvalidResourceIssue, Members: &mInvalidResourceIssue, Type: smithy.ShapeTypeStructure, Ext: &e_InvalidResourceIssueList_member})
-var s_InvalidResourcesByType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InvalidResourcesByType, Members: &m_InvalidResourcesByType, Type: smithy.ShapeTypeMap, Ext: &e_InvalidResourcesByType})
-var s_InvalidResourcesByType_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iScopeResourceType, Members: &mScopeResourceType, Type: smithy.ShapeTypeEnum, Ext: &e_InvalidResourcesByType_key})
-var s_InvalidResourcesByType_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_InvalidResourceIssueList, Members: &m_InvalidResourceIssueList, Type: smithy.ShapeTypeList, Ext: &e_InvalidResourcesByType_value})
-var sIpAddressType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIpAddressType, Members: &mIpAddressType, Type: smithy.ShapeTypeEnum, Ext: &eIpAddressType})
-var sIpAddressType_IPV4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpAddressType_IPV4})
-var sIpAddressType_DUALSTACK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUALSTACK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpAddressType_DUALSTACK})
-var sIpAddressType_DUALSTACK_WITHOUT_PUBLIC_IPV4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUALSTACK_WITHOUT_PUBLIC_IPV4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpAddressType_DUALSTACK_WITHOUT_PUBLIC_IPV4})
-var s_IsPublished = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IsPublished, Type: smithy.ShapeTypeBoolean, Ext: &e_IsPublished})
-var s_IsSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &e_IsSnapshot})
-var s_JsonDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JsonDocument, Type: smithy.ShapeTypeDocument, Ext: &e_JsonDocument})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNotVisibleMarker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotVisibleMarker, Members: &mNotVisibleMarker, Type: smithy.ShapeTypeStructure, Ext: &eNotVisibleMarker})
-var sNotVisibleMarker_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eNotVisibleMarker_reason})
-var s_OrganizationalUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnit, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnit})
-var s_OrganizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnitId})
-var s_OrganizationalUnitIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitIdList, Members: &m_OrganizationalUnitIdList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationalUnitIdList})
-var s_OrganizationalUnitIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnitIdList_member})
-var s_OrganizationalUnitList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitList, Members: &m_OrganizationalUnitList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationalUnitList})
-var s_OrganizationalUnitList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_OrganizationalUnit, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnitList_member})
-var sOrganizationalUnitReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationalUnitReference, Members: &mOrganizationalUnitReference, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationalUnitReference})
-var sOrganizationalUnitReference_ouId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ouId", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &eOrganizationalUnitReference_ouId})
-var sOrganizationalUnitReference_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOrganizationalUnitReference_name})
-var s_OrganizationalUnitReferenceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitReferenceList, Members: &m_OrganizationalUnitReferenceList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationalUnitReferenceList})
-var s_OrganizationalUnitReferenceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrganizationalUnitReference, Members: &mOrganizationalUnitReference, Type: smithy.ShapeTypeStructure, Ext: &e_OrganizationalUnitReferenceList_member})
-var s_OutOfSyncReasons = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutOfSyncReasons, Members: &m_OutOfSyncReasons, Type: smithy.ShapeTypeMap, Ext: &e_OutOfSyncReasons})
-var s_OutOfSyncReasons_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iPolicyFirewallType, Members: &mPolicyFirewallType, Type: smithy.ShapeTypeEnum, Ext: &e_OutOfSyncReasons_key})
-var s_OutOfSyncReasons_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iFirewallSyncReason, Members: &mFirewallSyncReason, Type: smithy.ShapeTypeUnion, Ext: &e_OutOfSyncReasons_value})
-var sOutOfSyncReasonsView = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutOfSyncReasonsView, Members: &mOutOfSyncReasonsView, Type: smithy.ShapeTypeUnion, Ext: &eOutOfSyncReasonsView})
-var sOutOfSyncReasonsView_reasons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reasons", ID: &i_OutOfSyncReasons, Members: &m_OutOfSyncReasons, Type: smithy.ShapeTypeMap, Ext: &eOutOfSyncReasonsView_reasons})
-var sOutOfSyncReasonsView_notVisible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notVisible", ID: &iNotVisibleMarker, Members: &mNotVisibleMarker, Type: smithy.ShapeTypeStructure, Ext: &eOutOfSyncReasonsView_notVisible})
-var s_PolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyArn, Type: smithy.ShapeTypeString, Ext: &e_PolicyArn})
-var sPolicyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyConfiguration, Members: &mPolicyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePolicyConfiguration})
-var sPolicyConfiguration_remediationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remediationEnabled", ID: &i_RemediationEnabled, Type: smithy.ShapeTypeBoolean, Ext: &ePolicyConfiguration_remediationEnabled})
-var sPolicyConfiguration_resourcesCleanUp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcesCleanUp", ID: &i_ResourcesCleanUp, Type: smithy.ShapeTypeBoolean, Ext: &ePolicyConfiguration_resourcesCleanUp})
-var sPolicyConfiguration_wafConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wafConfig", ID: &iWafConfig, Members: &mWafConfig, Type: smithy.ShapeTypeStructure, Ext: &ePolicyConfiguration_wafConfig})
-var sPolicyConfiguration_igwFirewallConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "igwFirewallConfig", ID: &iIgwFirewallConfig, Members: &mIgwFirewallConfig, Type: smithy.ShapeTypeStructure, Ext: &ePolicyConfiguration_igwFirewallConfig})
-var sPolicyFirewallType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyFirewallType, Members: &mPolicyFirewallType, Type: smithy.ShapeTypeEnum, Ext: &ePolicyFirewallType})
-var sPolicyFirewallType_WAF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WAF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyFirewallType_WAF})
-var sPolicyFirewallType_SHIELD_ADVANCED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHIELD_ADVANCED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyFirewallType_SHIELD_ADVANCED})
-var sPolicyFirewallType_IGW_FIREWALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IGW_FIREWALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyFirewallType_IGW_FIREWALL})
-var s_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &e_PolicyId})
-var s_PolicyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyIdentifier, Type: smithy.ShapeTypeString, Ext: &e_PolicyIdentifier})
-var s_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &e_PolicyName})
-var sPolicyReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyReference, Members: &mPolicyReference, Type: smithy.ShapeTypeStructure, Ext: &ePolicyReference})
-var sPolicyReference_policyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyIdentifier", ID: &i_PolicyIdentifier, Type: smithy.ShapeTypeString, Ext: &ePolicyReference_policyIdentifier})
-var s_PolicyReferenceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyReferenceList, Members: &m_PolicyReferenceList, Type: smithy.ShapeTypeList, Ext: &e_PolicyReferenceList})
-var s_PolicyReferenceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyReference, Members: &mPolicyReference, Type: smithy.ShapeTypeStructure, Ext: &e_PolicyReferenceList_member})
-var sPolicySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicySummary, Members: &mPolicySummary, Type: smithy.ShapeTypeStructure, Ext: &ePolicySummary})
-var sPolicySummary_policyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &ePolicySummary_policyId})
-var sPolicySummary_policyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyArn", ID: &i_PolicyArn, Type: smithy.ShapeTypeString, Ext: &ePolicySummary_policyArn})
-var sPolicySummary_policyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &ePolicySummary_policyName})
-var sPolicySummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &ePolicySummary_status})
-var sPolicySummary_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &ePolicySummary_version})
-var sPolicySummary_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &ePolicySummary_hasPublishedVersion})
-var sPolicySummary_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iPolicyFirewallType, Members: &mPolicyFirewallType, Type: smithy.ShapeTypeEnum, Ext: &ePolicySummary_firewallType})
-var sPolicySummary_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_Priority, Type: smithy.ShapeTypeInteger, Ext: &ePolicySummary_priority})
-var sPolicySummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &ePolicySummary_updatedAt})
-var s_PolicySummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicySummaryList, Members: &m_PolicySummaryList, Type: smithy.ShapeTypeList, Ext: &e_PolicySummaryList})
-var s_PolicySummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicySummary, Members: &mPolicySummary, Type: smithy.ShapeTypeStructure, Ext: &e_PolicySummaryList_member})
-var s_Priority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Priority, Type: smithy.ShapeTypeInteger, Ext: &e_Priority})
-var s_RemediationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RemediationEnabled, Type: smithy.ShapeTypeBoolean, Ext: &e_RemediationEnabled})
-var sRemediationIssueDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemediationIssueDetails, Members: &mRemediationIssueDetails, Type: smithy.ShapeTypeStructure, Ext: &eRemediationIssueDetails})
-var sRemediationIssueDetails_issueType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issueType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRemediationIssueDetails_issueType})
-var sRemediationIssueDetails_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRemediationIssueDetails_message})
-var sRemediationIssueDetails_correctiveAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "correctiveAction", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRemediationIssueDetails_correctiveAction})
-var s_RemediationIssues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RemediationIssues, Members: &m_RemediationIssues, Type: smithy.ShapeTypeMap, Ext: &e_RemediationIssues})
-var s_RemediationIssues_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iPolicyFirewallType, Members: &mPolicyFirewallType, Type: smithy.ShapeTypeEnum, Ext: &e_RemediationIssues_key})
-var s_RemediationIssues_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iRemediationIssueDetails, Members: &mRemediationIssueDetails, Type: smithy.ShapeTypeStructure, Ext: &e_RemediationIssues_value})
-var sRemediationIssuesView = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemediationIssuesView, Members: &mRemediationIssuesView, Type: smithy.ShapeTypeUnion, Ext: &eRemediationIssuesView})
-var sRemediationIssuesView_issues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issues", ID: &i_RemediationIssues, Members: &m_RemediationIssues, Type: smithy.ShapeTypeMap, Ext: &eRemediationIssuesView_issues})
-var sRemediationIssuesView_notVisible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notVisible", ID: &iNotVisibleMarker, Members: &mNotVisibleMarker, Type: smithy.ShapeTypeStructure, Ext: &eRemediationIssuesView_notVisible})
-var s_ResourceArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArnList, Members: &m_ResourceArnList, Type: smithy.ShapeTypeList, Ext: &e_ResourceArnList})
-var s_ResourceArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArnList_member})
-var sResourceAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceAssociation, Members: &mResourceAssociation, Type: smithy.ShapeTypeStructure, Ext: &eResourceAssociation})
-var sResourceAssociation_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eResourceAssociation_arn})
-var sResourceAssociation_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iServiceResourceType, Members: &mServiceResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceAssociation_resourceType})
-var s_ResourceAssociationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceAssociationList, Members: &m_ResourceAssociationList, Type: smithy.ShapeTypeList, Ext: &e_ResourceAssociationList})
-var s_ResourceAssociationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceAssociation, Members: &mResourceAssociation, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceAssociationList_member})
-var sResourceCoverageSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceCoverageSummary, Members: &mResourceCoverageSummary, Type: smithy.ShapeTypeStructure, Ext: &eResourceCoverageSummary})
-var sResourceCoverageSummary_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eResourceCoverageSummary_resourceArn})
-var sResourceCoverageSummary_entityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityType", ID: &iServiceResourceType, Members: &mServiceResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceCoverageSummary_entityType})
-var sResourceCoverageSummary_entityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eResourceCoverageSummary_entityArn})
-var sResourceCoverageSummary_resourceOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eResourceCoverageSummary_resourceOwnerAccountId})
-var sResourceCoverageSummary_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iScopeResourceType, Members: &mScopeResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceCoverageSummary_resourceType})
-var sResourceCoverageSummary_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iPolicyFirewallType, Members: &mPolicyFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eResourceCoverageSummary_firewallType})
-var sResourceCoverageSummary_coverageStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "coverageStatus", ID: &iCoverageStatus, Members: &mCoverageStatus, Type: smithy.ShapeTypeEnum, Ext: &eResourceCoverageSummary_coverageStatus})
-var sResourceCoverageSummary_deploymentArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentArns", ID: &i_DeploymentArnSet, Members: &m_DeploymentArnSet, Type: smithy.ShapeTypeList, Ext: &eResourceCoverageSummary_deploymentArns})
-var sResourceCoverageSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eResourceCoverageSummary_updatedAt})
-var s_ResourceCoverageSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceCoverageSummaryList, Members: &m_ResourceCoverageSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ResourceCoverageSummaryList})
-var s_ResourceCoverageSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceCoverageSummary, Members: &mResourceCoverageSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceCoverageSummaryList_member})
-var sResourceCriteria = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceCriteria, Members: &mResourceCriteria, Type: smithy.ShapeTypeUnion, Ext: &eResourceCriteria})
-var sResourceCriteria_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &eResourceCriteria_tags})
-var sResourceCriteria_albConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "albConfig", ID: &iAlbConfiguration, Members: &mAlbConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eResourceCriteria_albConfig})
-var s_ResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ResourceIdentifier})
-var sResourceLogicalExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceLogicalExpression, Members: &mResourceLogicalExpression, Type: smithy.ShapeTypeUnion, Ext: &eResourceLogicalExpression})
-var sResourceLogicalExpression_criteria = smithy.NewStaticSchema(smithy.StaticSchema{Member: "criteria", ID: &iResourceCriteria, Members: &mResourceCriteria, Type: smithy.ShapeTypeUnion, Ext: &eResourceLogicalExpression_criteria})
-var sResourceLogicalExpression_and = smithy.NewStaticSchema(smithy.StaticSchema{Member: "and", ID: &i_ResourceLogicalExpressionList, Members: &m_ResourceLogicalExpressionList, Type: smithy.ShapeTypeList, Ext: &eResourceLogicalExpression_and})
-var sResourceLogicalExpression_or = smithy.NewStaticSchema(smithy.StaticSchema{Member: "or", ID: &i_ResourceLogicalExpressionList, Members: &m_ResourceLogicalExpressionList, Type: smithy.ShapeTypeList, Ext: &eResourceLogicalExpression_or})
-var sResourceLogicalExpression_not = smithy.NewStaticSchema(smithy.StaticSchema{Member: "not", ID: &iResourceLogicalExpression, Type: smithy.ShapeTypeUnion, Ext: &eResourceLogicalExpression_not})
-var s_ResourceLogicalExpressionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceLogicalExpressionList, Members: &m_ResourceLogicalExpressionList, Type: smithy.ShapeTypeList, Ext: &e_ResourceLogicalExpressionList})
-var s_ResourceLogicalExpressionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceLogicalExpression, Type: smithy.ShapeTypeUnion, Ext: &e_ResourceLogicalExpressionList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t54, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var s_ResourcesCleanUp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcesCleanUp, Type: smithy.ShapeTypeBoolean, Ext: &e_ResourcesCleanUp})
-var sResourceScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceScope, Members: &mResourceScope, Type: smithy.ShapeTypeStructure, Ext: &eResourceScope})
-var sResourceScope_includeAll = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeAll", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eResourceScope_includeAll})
-var sResourceScope_include = smithy.NewStaticSchema(smithy.StaticSchema{Member: "include", ID: &iResourceSet, Members: &mResourceSet, Type: smithy.ShapeTypeStructure, Ext: &eResourceScope_include})
-var sResourceScope_exclude = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exclude", ID: &iResourceSet, Members: &mResourceSet, Type: smithy.ShapeTypeStructure, Ext: &eResourceScope_exclude})
-var s_ResourceScopeMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceScopeMap, Members: &m_ResourceScopeMap, Type: smithy.ShapeTypeMap, Ext: &e_ResourceScopeMap})
-var s_ResourceScopeMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iScopeResourceType, Members: &mScopeResourceType, Type: smithy.ShapeTypeEnum, Ext: &e_ResourceScopeMap_key})
-var s_ResourceScopeMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iResourceScope, Members: &mResourceScope, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceScopeMap_value})
-var sResourceSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceSet, Members: &mResourceSet, Type: smithy.ShapeTypeStructure, Ext: &eResourceSet})
-var sResourceSet_explicitArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "explicitArns", ID: &i_ResourceArnList, Members: &m_ResourceArnList, Type: smithy.ShapeTypeList, Ext: &eResourceSet_explicitArns})
-var sResourceSet_expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expression", ID: &iResourceLogicalExpression, Members: &mResourceLogicalExpression, Type: smithy.ShapeTypeUnion, Ext: &eResourceSet_expression})
-var sResourceSynchronizationStatusSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceSynchronizationStatusSummary, Members: &mResourceSynchronizationStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eResourceSynchronizationStatusSummary})
-var sResourceSynchronizationStatusSummary_synchronizationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "synchronizationStatus", ID: &iSynchronizationStatus, Members: &mSynchronizationStatus, Type: smithy.ShapeTypeEnum, Ext: &eResourceSynchronizationStatusSummary_synchronizationStatus})
-var sResourceSynchronizationStatusSummary_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eResourceSynchronizationStatusSummary_accountId})
-var sResourceSynchronizationStatusSummary_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eResourceSynchronizationStatusSummary_resourceArn})
-var sResourceSynchronizationStatusSummary_deploymentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentArn", ID: &i_DeploymentArn, Type: smithy.ShapeTypeString, Ext: &eResourceSynchronizationStatusSummary_deploymentArn})
-var sResourceSynchronizationStatusSummary_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceSynchronizationStatusSummary_resourceType})
-var sResourceSynchronizationStatusSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eResourceSynchronizationStatusSummary_updatedAt})
-var sResourceSynchronizationStatusSummary_outOfSyncReasons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outOfSyncReasons", ID: &iOutOfSyncReasonsView, Members: &mOutOfSyncReasonsView, Type: smithy.ShapeTypeUnion, Ext: &eResourceSynchronizationStatusSummary_outOfSyncReasons})
-var sResourceSynchronizationStatusSummary_remediationIssues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remediationIssues", ID: &iRemediationIssuesView, Members: &mRemediationIssuesView, Type: smithy.ShapeTypeUnion, Ext: &eResourceSynchronizationStatusSummary_remediationIssues})
-var sResourceSynchronizationStatusSummary_evaluatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "evaluatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eResourceSynchronizationStatusSummary_evaluatedAt})
-var s_ResourceSynchronizationStatusSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceSynchronizationStatusSummaryList, Members: &m_ResourceSynchronizationStatusSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ResourceSynchronizationStatusSummaryList})
-var s_ResourceSynchronizationStatusSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceSynchronizationStatusSummary, Members: &mResourceSynchronizationStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceSynchronizationStatusSummaryList_member})
-var sResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceType})
-var sResourceType_APIGW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APIGW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_APIGW})
-var sResourceType_CFD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CFD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_CFD})
-var sResourceType_EIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_EIP})
-var sResourceType_ALB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_ALB})
-var sResourceType_CLB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_CLB})
-var sResourceType_WAF_V2_WEBACL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WAF_V2_WEBACL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_WAF_V2_WEBACL})
-var sResourceType_SHIELD_PROTECTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHIELD_PROTECTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_SHIELD_PROTECTION})
-var sResourceType_SHIELDREGIONAL_PROTECTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHIELDREGIONAL_PROTECTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_SHIELDREGIONAL_PROTECTION})
-var sResourceType_VPC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_VPC})
-var s_RuleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleArn, Type: smithy.ShapeTypeString, Ext: &e_RuleArn})
-var sRuleFirewallType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleFirewallType, Members: &mRuleFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eRuleFirewallType})
-var sRuleFirewallType_WAF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WAF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleFirewallType_WAF})
-var sRuleFirewallType_IGW_FIREWALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IGW_FIREWALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleFirewallType_IGW_FIREWALL})
-var s_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &e_RuleId})
-var s_RuleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleIdentifier, Type: smithy.ShapeTypeString, Ext: &e_RuleIdentifier})
-var s_RuleName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleName, Type: smithy.ShapeTypeString, Ext: &e_RuleName})
-var sRuleReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleReference, Members: &mRuleReference, Type: smithy.ShapeTypeStructure, Ext: &eRuleReference})
-var sRuleReference_ruleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleIdentifier", ID: &i_RuleIdentifier, Type: smithy.ShapeTypeString, Ext: &eRuleReference_ruleIdentifier})
-var s_RuleReferenceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleReferenceList, Members: &m_RuleReferenceList, Type: smithy.ShapeTypeList, Ext: &e_RuleReferenceList})
-var s_RuleReferenceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleReference, Members: &mRuleReference, Type: smithy.ShapeTypeStructure, Ext: &e_RuleReferenceList_member})
-var sRuleSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleSummary, Members: &mRuleSummary, Type: smithy.ShapeTypeStructure, Ext: &eRuleSummary})
-var sRuleSummary_ruleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleId", ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &eRuleSummary_ruleId})
-var sRuleSummary_ruleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleArn", ID: &i_RuleArn, Type: smithy.ShapeTypeString, Ext: &eRuleSummary_ruleArn})
-var sRuleSummary_ruleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleName", ID: &i_RuleName, Type: smithy.ShapeTypeString, Ext: &eRuleSummary_ruleName})
-var sRuleSummary_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iRuleFirewallType, Members: &mRuleFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eRuleSummary_firewallType})
-var sRuleSummary_ruleType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleType", ID: &iRuleType, Members: &mRuleType, Type: smithy.ShapeTypeEnum, Ext: &eRuleSummary_ruleType})
-var sRuleSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eRuleSummary_status})
-var sRuleSummary_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eRuleSummary_version})
-var sRuleSummary_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eRuleSummary_hasPublishedVersion})
-var sRuleSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eRuleSummary_updatedAt})
-var s_RuleSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleSummaryList, Members: &m_RuleSummaryList, Type: smithy.ShapeTypeList, Ext: &e_RuleSummaryList})
-var s_RuleSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleSummary, Members: &mRuleSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RuleSummaryList_member})
-var sRuleType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleType, Members: &mRuleType, Type: smithy.ShapeTypeEnum, Ext: &eRuleType})
-var sRuleType_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleType_CONFIGURATION})
-var sRuleType_INSPECTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSPECTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleType_INSPECTION})
-var sScheme = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheme, Members: &mScheme, Type: smithy.ShapeTypeEnum, Ext: &eScheme})
-var sScheme_INTERNET_FACING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNET_FACING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheme_INTERNET_FACING})
-var sScheme_INTERNAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheme_INTERNAL})
-var s_ScopeArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScopeArn, Type: smithy.ShapeTypeString, Ext: &e_ScopeArn})
-var sScopeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScopeConfiguration, Members: &mScopeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eScopeConfiguration})
-var sScopeConfiguration_accountFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountFilter", ID: &iAccountFilter, Members: &mAccountFilter, Type: smithy.ShapeTypeUnion, Ext: &eScopeConfiguration_accountFilter})
-var sScopeConfiguration_resourceScopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceScopes", ID: &i_ResourceScopeMap, Members: &m_ResourceScopeMap, Type: smithy.ShapeTypeMap, Ext: &eScopeConfiguration_resourceScopes})
-var s_ScopeId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScopeId, Type: smithy.ShapeTypeString, Ext: &e_ScopeId})
-var s_ScopeIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScopeIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ScopeIdentifier})
-var s_ScopeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScopeName, Type: smithy.ShapeTypeString, Ext: &e_ScopeName})
-var sScopeReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScopeReference, Members: &mScopeReference, Type: smithy.ShapeTypeStructure, Ext: &eScopeReference})
-var sScopeReference_scopeIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeIdentifier", ID: &i_ScopeIdentifier, Type: smithy.ShapeTypeString, Ext: &eScopeReference_scopeIdentifier})
-var s_ScopeReferenceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScopeReferenceList, Members: &m_ScopeReferenceList, Type: smithy.ShapeTypeList, Ext: &e_ScopeReferenceList})
-var s_ScopeReferenceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScopeReference, Members: &mScopeReference, Type: smithy.ShapeTypeStructure, Ext: &e_ScopeReferenceList_member})
-var sScopeResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScopeResourceType, Members: &mScopeResourceType, Type: smithy.ShapeTypeEnum, Ext: &eScopeResourceType})
-var sScopeResourceType_APIGW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APIGW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeResourceType_APIGW})
-var sScopeResourceType_CFD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CFD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeResourceType_CFD})
-var sScopeResourceType_EIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeResourceType_EIP})
-var sScopeResourceType_ALB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeResourceType_ALB})
-var sScopeResourceType_CLB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeResourceType_CLB})
-var sScopeResourceType_VPC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeResourceType_VPC})
-var sScopeResourceType_SUBNET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBNET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeResourceType_SUBNET})
-var sScopeSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScopeSummary, Members: &mScopeSummary, Type: smithy.ShapeTypeStructure, Ext: &eScopeSummary})
-var sScopeSummary_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Type: smithy.ShapeTypeString, Ext: &eScopeSummary_scopeId})
-var sScopeSummary_scopeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeArn", ID: &i_ScopeArn, Type: smithy.ShapeTypeString, Ext: &eScopeSummary_scopeArn})
-var sScopeSummary_scopeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeName", ID: &i_ScopeName, Type: smithy.ShapeTypeString, Ext: &eScopeSummary_scopeName})
-var sScopeSummary_specializedScopeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specializedScopeType", ID: &iSpecializedScopeType, Members: &mSpecializedScopeType, Type: smithy.ShapeTypeEnum, Ext: &eScopeSummary_specializedScopeType})
-var sScopeSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eScopeSummary_status})
-var sScopeSummary_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eScopeSummary_version})
-var sScopeSummary_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eScopeSummary_hasPublishedVersion})
-var sScopeSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eScopeSummary_updatedAt})
-var s_ScopeSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScopeSummaryList, Members: &m_ScopeSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ScopeSummaryList})
-var s_ScopeSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScopeSummary, Members: &mScopeSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ScopeSummaryList_member})
-var s_SensitiveAccountEmail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveAccountEmail, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &e_SensitiveAccountEmail})
-var s_SensitiveAccountName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveAccountName, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &e_SensitiveAccountName})
-var s_SensitiveEmail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveEmail, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &e_SensitiveEmail})
-var s_SensitiveName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveName, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &e_SensitiveName})
-var s_SensitiveString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveString, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &e_SensitiveString})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t56, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceResourceType, Members: &mServiceResourceType, Type: smithy.ShapeTypeEnum, Ext: &eServiceResourceType})
-var sServiceResourceType_RULE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RULE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceResourceType_RULE})
-var sServiceResourceType_TEMPLATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEMPLATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceResourceType_TEMPLATE})
-var sServiceResourceType_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceResourceType_POLICY})
-var sServiceResourceType_DEPLOYMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPLOYMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceResourceType_DEPLOYMENT})
-var sServiceResourceType_SCOPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCOPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceResourceType_SCOPE})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t57, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_message})
-var sServiceUnavailableException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eServiceUnavailableException_retryAfterSeconds})
-var sSpecializedScopeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpecializedScopeType, Members: &mSpecializedScopeType, Type: smithy.ShapeTypeEnum, Ext: &eSpecializedScopeType})
-var sSpecializedScopeType_IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpecializedScopeType_IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE})
-var s_StringMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &e_StringMap})
-var s_StringMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringMap_key})
-var s_StringMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringMap_value})
-var sSubnetConnectivity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubnetConnectivity, Members: &mSubnetConnectivity, Type: smithy.ShapeTypeEnum, Ext: &eSubnetConnectivity})
-var sSubnetConnectivity_FLEXIBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FLEXIBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubnetConnectivity_FLEXIBLE})
-var sSubnetConnectivity_BIDIRECTIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BIDIRECTIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubnetConnectivity_BIDIRECTIONAL})
-var sSubnetConnectivity_OUTBOUND_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OUTBOUND_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubnetConnectivity_OUTBOUND_ONLY})
-var sSubnetConnectivity_EXCLUDE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXCLUDE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubnetConnectivity_EXCLUDE})
-var sSubnetConnectivityOverride = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubnetConnectivityOverride, Members: &mSubnetConnectivityOverride, Type: smithy.ShapeTypeStructure, Ext: &eSubnetConnectivityOverride})
-var sSubnetConnectivityOverride_connectivityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectivityType", ID: &iSubnetConnectivity, Members: &mSubnetConnectivity, Type: smithy.ShapeTypeEnum, Ext: &eSubnetConnectivityOverride_connectivityType})
-var sSubnetConnectivityOverride_scopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopes", ID: &i_SubnetConnectivityScopeArnList, Members: &m_SubnetConnectivityScopeArnList, Type: smithy.ShapeTypeList, Ext: &eSubnetConnectivityOverride_scopes})
-var s_SubnetConnectivityOverrideList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetConnectivityOverrideList, Members: &m_SubnetConnectivityOverrideList, Type: smithy.ShapeTypeList, Ext: &e_SubnetConnectivityOverrideList})
-var s_SubnetConnectivityOverrideList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubnetConnectivityOverride, Members: &mSubnetConnectivityOverride, Type: smithy.ShapeTypeStructure, Ext: &e_SubnetConnectivityOverrideList_member})
-var s_SubnetConnectivityScopeArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetConnectivityScopeArnList, Members: &m_SubnetConnectivityScopeArnList, Type: smithy.ShapeTypeList, Ext: &e_SubnetConnectivityScopeArnList})
-var s_SubnetConnectivityScopeArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_SubnetConnectivityScopeArnList_member})
-var sSynchronizationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSynchronizationStatus, Members: &mSynchronizationStatus, Type: smithy.ShapeTypeEnum, Ext: &eSynchronizationStatus})
-var sSynchronizationStatus_IN_SYNC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_SYNC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSynchronizationStatus_IN_SYNC})
-var sSynchronizationStatus_OUT_OF_SYNC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OUT_OF_SYNC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSynchronizationStatus_OUT_OF_SYNC})
-var sSynchronizationStatus_NOT_APPLICABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_APPLICABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSynchronizationStatus_NOT_APPLICABLE})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var sTagPolicyViolationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagPolicyViolationException, Members: &mTagPolicyViolationException, Traits: &t58, Type: smithy.ShapeTypeStructure, Ext: &eTagPolicyViolationException})
-var sTagPolicyViolationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTagPolicyViolationException_message})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TemplateAndRuleReferenceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateAndRuleReferenceList, Members: &m_TemplateAndRuleReferenceList, Type: smithy.ShapeTypeList, Ext: &e_TemplateAndRuleReferenceList})
-var s_TemplateAndRuleReferenceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTemplateOrRuleReference, Members: &mTemplateOrRuleReference, Type: smithy.ShapeTypeUnion, Ext: &e_TemplateAndRuleReferenceList_member})
-var s_TemplateArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateArn, Type: smithy.ShapeTypeString, Ext: &e_TemplateArn})
-var sTemplateFirewallType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemplateFirewallType, Members: &mTemplateFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eTemplateFirewallType})
-var sTemplateFirewallType_WAF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WAF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTemplateFirewallType_WAF})
-var sTemplateFirewallType_IGW_FIREWALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IGW_FIREWALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTemplateFirewallType_IGW_FIREWALL})
-var s_TemplateId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateId, Type: smithy.ShapeTypeString, Ext: &e_TemplateId})
-var s_TemplateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateIdentifier, Type: smithy.ShapeTypeString, Ext: &e_TemplateIdentifier})
-var s_TemplateName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateName, Type: smithy.ShapeTypeString, Ext: &e_TemplateName})
-var sTemplateOrRuleReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemplateOrRuleReference, Members: &mTemplateOrRuleReference, Type: smithy.ShapeTypeUnion, Ext: &eTemplateOrRuleReference})
-var sTemplateOrRuleReference_templateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateIdentifier", ID: &i_TemplateIdentifier, Type: smithy.ShapeTypeString, Ext: &eTemplateOrRuleReference_templateIdentifier})
-var sTemplateOrRuleReference_ruleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleIdentifier", ID: &i_RuleIdentifier, Type: smithy.ShapeTypeString, Ext: &eTemplateOrRuleReference_ruleIdentifier})
-var sTemplateOwner = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemplateOwner, Members: &mTemplateOwner, Type: smithy.ShapeTypeEnum, Ext: &eTemplateOwner})
-var sTemplateOwner_CUSTOMER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTemplateOwner_CUSTOMER})
-var sTemplateOwner_AWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTemplateOwner_AWS})
-var sTemplateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemplateSummary, Members: &mTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &eTemplateSummary})
-var sTemplateSummary_templateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateId", ID: &i_TemplateId, Type: smithy.ShapeTypeString, Ext: &eTemplateSummary_templateId})
-var sTemplateSummary_templateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateArn", ID: &i_TemplateArn, Type: smithy.ShapeTypeString, Ext: &eTemplateSummary_templateArn})
-var sTemplateSummary_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_TemplateName, Type: smithy.ShapeTypeString, Ext: &eTemplateSummary_templateName})
-var sTemplateSummary_templateOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateOwner", ID: &iTemplateOwner, Members: &mTemplateOwner, Type: smithy.ShapeTypeEnum, Ext: &eTemplateSummary_templateOwner})
-var sTemplateSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eTemplateSummary_status})
-var sTemplateSummary_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eTemplateSummary_version})
-var sTemplateSummary_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eTemplateSummary_hasPublishedVersion})
-var sTemplateSummary_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iTemplateFirewallType, Members: &mTemplateFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eTemplateSummary_firewallType})
-var sTemplateSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eTemplateSummary_updatedAt})
-var s_TemplateSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateSummaryList, Members: &m_TemplateSummaryList, Type: smithy.ShapeTypeList, Ext: &e_TemplateSummaryList})
-var s_TemplateSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTemplateSummary, Members: &mTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &e_TemplateSummaryList_member})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t59, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var s_UpdateToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &e_UpdateToken})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t58, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_ACCOUNT_NOT_ONBOARDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_NOT_ONBOARDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_ACCOUNT_NOT_ONBOARDED})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sWafConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWafConfig, Members: &mWafConfig, Type: smithy.ShapeTypeStructure, Ext: &eWafConfig})
-var sWafConfig_existingCustomerWebACLResolution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "existingCustomerWebACLResolution", ID: &iExistingCustomerWebACLResolution, Members: &mExistingCustomerWebACLResolution, Type: smithy.ShapeTypeEnum, Ext: &eWafConfig_existingCustomerWebACLResolution})
-var sWafConfig_conflictResolution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conflictResolution", ID: &iWAFConflictResolutionOptions, Members: &mWAFConflictResolutionOptions, Type: smithy.ShapeTypeEnum, Ext: &eWafConfig_conflictResolution})
-var sWAFConfigDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFConfigDataType, Members: &mWAFConfigDataType, Type: smithy.ShapeTypeEnum, Ext: &eWAFConfigDataType})
-var sWAFConfigDataType_DEFAULT_ACTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT_ACTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWAFConfigDataType_DEFAULT_ACTION})
-var sWAFConfigDataType_VISIBILITY_CONFIG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VISIBILITY_CONFIG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWAFConfigDataType_VISIBILITY_CONFIG})
-var sWAFConfigDataType_CAPTCHA_CONFIG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAPTCHA_CONFIG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWAFConfigDataType_CAPTCHA_CONFIG})
-var sWAFConfigDataType_CHALLENGE_CONFIG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHALLENGE_CONFIG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWAFConfigDataType_CHALLENGE_CONFIG})
-var sWAFConfigDataType_CUSTOM_RESPONSE_BODIES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM_RESPONSE_BODIES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWAFConfigDataType_CUSTOM_RESPONSE_BODIES})
-var sWAFConfigDataType_LOGGING_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOGGING_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWAFConfigDataType_LOGGING_CONFIGURATION})
-var sWAFConfigDataType_DATA_PROTECTION_CONFIG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_PROTECTION_CONFIG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWAFConfigDataType_DATA_PROTECTION_CONFIG})
-var sWAFConfigDataType_ASSOCIATION_CONFIG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATION_CONFIG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWAFConfigDataType_ASSOCIATION_CONFIG})
-var sWAFConfigDataType_ON_SOURCE_DDOS_PROTECTION_CONFIG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ON_SOURCE_DDOS_PROTECTION_CONFIG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWAFConfigDataType_ON_SOURCE_DDOS_PROTECTION_CONFIG})
-var sWAFConfigDataType_TOKEN_DOMAINS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOKEN_DOMAINS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWAFConfigDataType_TOKEN_DOMAINS})
-var sWAFConflictResolutionOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWAFConflictResolutionOptions, Members: &mWAFConflictResolutionOptions, Type: smithy.ShapeTypeEnum, Ext: &eWAFConflictResolutionOptions})
-var sWAFConflictResolutionOptions_MERGE_WHERE_APPLICABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MERGE_WHERE_APPLICABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWAFConflictResolutionOptions_MERGE_WHERE_APPLICABLE})
-var sCreateDeploymentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeploymentInput, Members: &mCreateDeploymentInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeploymentInput})
-var sCreateDeploymentInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentInput_clientToken})
-var sCreateDeploymentInput_deploymentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentName", ID: &i_DeploymentName, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentInput_deploymentName})
-var sCreateDeploymentInput_deploymentDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentInput_deploymentDescription})
-var sCreateDeploymentInput_deploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentConfiguration", ID: &iDeploymentConfiguration, Members: &mDeploymentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeploymentInput_deploymentConfiguration})
-var sCreateDeploymentInput_associatedPolicyList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedPolicyList", ID: &i_PolicyReferenceList, Members: &m_PolicyReferenceList, Type: smithy.ShapeTypeList, Ext: &eCreateDeploymentInput_associatedPolicyList})
-var sCreateDeploymentInput_associatedScopeList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedScopeList", ID: &i_ScopeReferenceList, Members: &m_ScopeReferenceList, Type: smithy.ShapeTypeList, Ext: &eCreateDeploymentInput_associatedScopeList})
-var sCreateDeploymentInput_isPublished = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPublished", ID: &i_IsPublished, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDeploymentInput_isPublished})
-var sCreateDeploymentInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateDeploymentInput_tags})
-var sCreateDeploymentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeploymentOutput, Members: &mCreateDeploymentOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeploymentOutput})
-var sCreateDeploymentOutput_deploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentOutput_deploymentId})
-var sCreateDeploymentOutput_deploymentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentArn", ID: &i_DeploymentArn, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentOutput_deploymentArn})
-var sCreateDeploymentOutput_deploymentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentName", ID: &i_DeploymentName, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentOutput_deploymentName})
-var sCreateDeploymentOutput_deploymentDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentOutput_deploymentDescription})
-var sCreateDeploymentOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateDeploymentOutput_status})
-var sCreateDeploymentOutput_deploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentConfiguration", ID: &iDeploymentConfiguration, Members: &mDeploymentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeploymentOutput_deploymentConfiguration})
-var sCreateDeploymentOutput_associatedPolicyList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedPolicyList", ID: &i_AssociatedPolicyList, Members: &m_AssociatedPolicyList, Type: smithy.ShapeTypeList, Ext: &eCreateDeploymentOutput_associatedPolicyList})
-var sCreateDeploymentOutput_associatedScopeList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedScopeList", ID: &i_AssociatedScopeList, Members: &m_AssociatedScopeList, Type: smithy.ShapeTypeList, Ext: &eCreateDeploymentOutput_associatedScopeList})
-var sCreateDeploymentOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentOutput_version})
-var sCreateDeploymentOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentOutput_updateToken})
-var sCreateDeploymentOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDeploymentOutput_isSnapshot})
-var sCreateDeploymentOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDeploymentOutput_hasPublishedVersion})
-var sCreateDeploymentOutput_deploymentCoverage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentCoverage", ID: &i_DeploymentCoverageList, Members: &m_DeploymentCoverageList, Type: smithy.ShapeTypeList, Ext: &eCreateDeploymentOutput_deploymentCoverage})
-var sCreateDeploymentOutput_warnings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "warnings", ID: &i_DeploymentWarningList, Members: &m_DeploymentWarningList, Type: smithy.ShapeTypeList, Ext: &eCreateDeploymentOutput_warnings})
-var sCreateDeploymentOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateDeploymentOutput_updatedAt})
-var sCreateDeploymentSnapshotInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeploymentSnapshotInput, Members: &mCreateDeploymentSnapshotInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeploymentSnapshotInput})
-var sCreateDeploymentSnapshotInput_deploymentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentIdentifier", ID: &i_DeploymentIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentSnapshotInput_deploymentIdentifier})
-var sCreateDeploymentSnapshotInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentSnapshotInput_clientToken})
-var sCreateDeploymentSnapshotInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateDeploymentSnapshotInput_tags})
-var sCreateDeploymentSnapshotOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeploymentSnapshotOutput, Members: &mCreateDeploymentSnapshotOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeploymentSnapshotOutput})
-var sCreateDeploymentSnapshotOutput_deploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentSnapshotOutput_deploymentId})
-var sCreateDeploymentSnapshotOutput_deploymentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentArn", ID: &i_DeploymentArn, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentSnapshotOutput_deploymentArn})
-var sCreateDeploymentSnapshotOutput_deploymentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentName", ID: &i_DeploymentName, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentSnapshotOutput_deploymentName})
-var sCreateDeploymentSnapshotOutput_deploymentDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentSnapshotOutput_deploymentDescription})
-var sCreateDeploymentSnapshotOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateDeploymentSnapshotOutput_status})
-var sCreateDeploymentSnapshotOutput_deploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentConfiguration", ID: &iDeploymentConfiguration, Members: &mDeploymentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeploymentSnapshotOutput_deploymentConfiguration})
-var sCreateDeploymentSnapshotOutput_associatedPolicyList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedPolicyList", ID: &i_AssociatedPolicyList, Members: &m_AssociatedPolicyList, Type: smithy.ShapeTypeList, Ext: &eCreateDeploymentSnapshotOutput_associatedPolicyList})
-var sCreateDeploymentSnapshotOutput_associatedScopeList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedScopeList", ID: &i_AssociatedScopeList, Members: &m_AssociatedScopeList, Type: smithy.ShapeTypeList, Ext: &eCreateDeploymentSnapshotOutput_associatedScopeList})
-var sCreateDeploymentSnapshotOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentSnapshotOutput_version})
-var sCreateDeploymentSnapshotOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentSnapshotOutput_updateToken})
-var sCreateDeploymentSnapshotOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDeploymentSnapshotOutput_isSnapshot})
-var sCreateDeploymentSnapshotOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDeploymentSnapshotOutput_hasPublishedVersion})
-var sCreateDeploymentSnapshotOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateDeploymentSnapshotOutput_updatedAt})
-var sCreatePolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePolicyInput, Members: &mCreatePolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eCreatePolicyInput})
-var sCreatePolicyInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreatePolicyInput_clientToken})
-var sCreatePolicyInput_policyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eCreatePolicyInput_policyName})
-var sCreatePolicyInput_policyDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreatePolicyInput_policyDescription})
-var sCreatePolicyInput_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_Priority, Type: smithy.ShapeTypeInteger, Ext: &eCreatePolicyInput_priority})
-var sCreatePolicyInput_associatedTemplateAndRuleList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedTemplateAndRuleList", ID: &i_TemplateAndRuleReferenceList, Members: &m_TemplateAndRuleReferenceList, Type: smithy.ShapeTypeList, Ext: &eCreatePolicyInput_associatedTemplateAndRuleList})
-var sCreatePolicyInput_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iPolicyFirewallType, Members: &mPolicyFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eCreatePolicyInput_firewallType})
-var sCreatePolicyInput_policyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyConfiguration", ID: &iPolicyConfiguration, Members: &mPolicyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreatePolicyInput_policyConfiguration})
-var sCreatePolicyInput_isPublished = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPublished", ID: &i_IsPublished, Type: smithy.ShapeTypeBoolean, Ext: &eCreatePolicyInput_isPublished})
-var sCreatePolicyInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreatePolicyInput_tags})
-var sCreatePolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePolicyOutput, Members: &mCreatePolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreatePolicyOutput})
-var sCreatePolicyOutput_policyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &eCreatePolicyOutput_policyId})
-var sCreatePolicyOutput_policyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyArn", ID: &i_PolicyArn, Type: smithy.ShapeTypeString, Ext: &eCreatePolicyOutput_policyArn})
-var sCreatePolicyOutput_policyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eCreatePolicyOutput_policyName})
-var sCreatePolicyOutput_policyDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreatePolicyOutput_policyDescription})
-var sCreatePolicyOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreatePolicyOutput_status})
-var sCreatePolicyOutput_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_Priority, Type: smithy.ShapeTypeInteger, Ext: &eCreatePolicyOutput_priority})
-var sCreatePolicyOutput_associatedTemplateAndRuleList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedTemplateAndRuleList", ID: &i_AssociatedTemplateAndRuleList, Members: &m_AssociatedTemplateAndRuleList, Type: smithy.ShapeTypeList, Ext: &eCreatePolicyOutput_associatedTemplateAndRuleList})
-var sCreatePolicyOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eCreatePolicyOutput_version})
-var sCreatePolicyOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eCreatePolicyOutput_updateToken})
-var sCreatePolicyOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eCreatePolicyOutput_isSnapshot})
-var sCreatePolicyOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eCreatePolicyOutput_hasPublishedVersion})
-var sCreatePolicyOutput_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iPolicyFirewallType, Members: &mPolicyFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eCreatePolicyOutput_firewallType})
-var sCreatePolicyOutput_policyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyConfiguration", ID: &iPolicyConfiguration, Members: &mPolicyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreatePolicyOutput_policyConfiguration})
-var sCreatePolicyOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eCreatePolicyOutput_updatedAt})
-var sCreatePolicySnapshotInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePolicySnapshotInput, Members: &mCreatePolicySnapshotInput, Type: smithy.ShapeTypeStructure, Ext: &eCreatePolicySnapshotInput})
-var sCreatePolicySnapshotInput_policyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyIdentifier", ID: &i_PolicyIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreatePolicySnapshotInput_policyIdentifier})
-var sCreatePolicySnapshotInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreatePolicySnapshotInput_clientToken})
-var sCreatePolicySnapshotInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreatePolicySnapshotInput_tags})
-var sCreatePolicySnapshotOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePolicySnapshotOutput, Members: &mCreatePolicySnapshotOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreatePolicySnapshotOutput})
-var sCreatePolicySnapshotOutput_policyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &eCreatePolicySnapshotOutput_policyId})
-var sCreatePolicySnapshotOutput_policyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyArn", ID: &i_PolicyArn, Type: smithy.ShapeTypeString, Ext: &eCreatePolicySnapshotOutput_policyArn})
-var sCreatePolicySnapshotOutput_policyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eCreatePolicySnapshotOutput_policyName})
-var sCreatePolicySnapshotOutput_policyDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreatePolicySnapshotOutput_policyDescription})
-var sCreatePolicySnapshotOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreatePolicySnapshotOutput_status})
-var sCreatePolicySnapshotOutput_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_Priority, Type: smithy.ShapeTypeInteger, Ext: &eCreatePolicySnapshotOutput_priority})
-var sCreatePolicySnapshotOutput_associatedTemplateAndRuleList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedTemplateAndRuleList", ID: &i_AssociatedTemplateAndRuleList, Members: &m_AssociatedTemplateAndRuleList, Type: smithy.ShapeTypeList, Ext: &eCreatePolicySnapshotOutput_associatedTemplateAndRuleList})
-var sCreatePolicySnapshotOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eCreatePolicySnapshotOutput_version})
-var sCreatePolicySnapshotOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eCreatePolicySnapshotOutput_updateToken})
-var sCreatePolicySnapshotOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eCreatePolicySnapshotOutput_isSnapshot})
-var sCreatePolicySnapshotOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eCreatePolicySnapshotOutput_hasPublishedVersion})
-var sCreatePolicySnapshotOutput_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iPolicyFirewallType, Members: &mPolicyFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eCreatePolicySnapshotOutput_firewallType})
-var sCreatePolicySnapshotOutput_policyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyConfiguration", ID: &iPolicyConfiguration, Members: &mPolicyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreatePolicySnapshotOutput_policyConfiguration})
-var sCreatePolicySnapshotOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eCreatePolicySnapshotOutput_updatedAt})
-var sCreateRuleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleInput, Members: &mCreateRuleInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleInput})
-var sCreateRuleInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateRuleInput_clientToken})
-var sCreateRuleInput_ruleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleName", ID: &i_RuleName, Type: smithy.ShapeTypeString, Ext: &eCreateRuleInput_ruleName})
-var sCreateRuleInput_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iRuleFirewallType, Members: &mRuleFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eCreateRuleInput_firewallType})
-var sCreateRuleInput_ruleType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleType", ID: &iRuleType, Members: &mRuleType, Type: smithy.ShapeTypeEnum, Ext: &eCreateRuleInput_ruleType})
-var sCreateRuleInput_ruleDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateRuleInput_ruleDescription})
-var sCreateRuleInput_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &i_JsonDocument, Type: smithy.ShapeTypeDocument, Ext: &eCreateRuleInput_configuration})
-var sCreateRuleInput_isPublished = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPublished", ID: &i_IsPublished, Type: smithy.ShapeTypeBoolean, Ext: &eCreateRuleInput_isPublished})
-var sCreateRuleInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateRuleInput_tags})
-var sCreateRuleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleOutput, Members: &mCreateRuleOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleOutput})
-var sCreateRuleOutput_ruleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleId", ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &eCreateRuleOutput_ruleId})
-var sCreateRuleOutput_ruleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleArn", ID: &i_RuleArn, Type: smithy.ShapeTypeString, Ext: &eCreateRuleOutput_ruleArn})
-var sCreateRuleOutput_ruleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleName", ID: &i_RuleName, Type: smithy.ShapeTypeString, Ext: &eCreateRuleOutput_ruleName})
-var sCreateRuleOutput_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iRuleFirewallType, Members: &mRuleFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eCreateRuleOutput_firewallType})
-var sCreateRuleOutput_ruleType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleType", ID: &iRuleType, Members: &mRuleType, Type: smithy.ShapeTypeEnum, Ext: &eCreateRuleOutput_ruleType})
-var sCreateRuleOutput_ruleDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateRuleOutput_ruleDescription})
-var sCreateRuleOutput_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &i_JsonDocument, Type: smithy.ShapeTypeDocument, Ext: &eCreateRuleOutput_configuration})
-var sCreateRuleOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateRuleOutput_status})
-var sCreateRuleOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eCreateRuleOutput_version})
-var sCreateRuleOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eCreateRuleOutput_updateToken})
-var sCreateRuleOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eCreateRuleOutput_isSnapshot})
-var sCreateRuleOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eCreateRuleOutput_hasPublishedVersion})
-var sCreateRuleOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateRuleOutput_updatedAt})
-var sCreateRuleSnapshotInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleSnapshotInput, Members: &mCreateRuleSnapshotInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleSnapshotInput})
-var sCreateRuleSnapshotInput_ruleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleIdentifier", ID: &i_RuleIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateRuleSnapshotInput_ruleIdentifier})
-var sCreateRuleSnapshotInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateRuleSnapshotInput_clientToken})
-var sCreateRuleSnapshotInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateRuleSnapshotInput_tags})
-var sCreateRuleSnapshotOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleSnapshotOutput, Members: &mCreateRuleSnapshotOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleSnapshotOutput})
-var sCreateRuleSnapshotOutput_ruleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleId", ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &eCreateRuleSnapshotOutput_ruleId})
-var sCreateRuleSnapshotOutput_ruleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleArn", ID: &i_RuleArn, Type: smithy.ShapeTypeString, Ext: &eCreateRuleSnapshotOutput_ruleArn})
-var sCreateRuleSnapshotOutput_ruleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleName", ID: &i_RuleName, Type: smithy.ShapeTypeString, Ext: &eCreateRuleSnapshotOutput_ruleName})
-var sCreateRuleSnapshotOutput_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iRuleFirewallType, Members: &mRuleFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eCreateRuleSnapshotOutput_firewallType})
-var sCreateRuleSnapshotOutput_ruleType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleType", ID: &iRuleType, Members: &mRuleType, Type: smithy.ShapeTypeEnum, Ext: &eCreateRuleSnapshotOutput_ruleType})
-var sCreateRuleSnapshotOutput_ruleDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateRuleSnapshotOutput_ruleDescription})
-var sCreateRuleSnapshotOutput_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &i_JsonDocument, Type: smithy.ShapeTypeDocument, Ext: &eCreateRuleSnapshotOutput_configuration})
-var sCreateRuleSnapshotOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateRuleSnapshotOutput_status})
-var sCreateRuleSnapshotOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eCreateRuleSnapshotOutput_version})
-var sCreateRuleSnapshotOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eCreateRuleSnapshotOutput_updateToken})
-var sCreateRuleSnapshotOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eCreateRuleSnapshotOutput_isSnapshot})
-var sCreateRuleSnapshotOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eCreateRuleSnapshotOutput_hasPublishedVersion})
-var sCreateRuleSnapshotOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateRuleSnapshotOutput_updatedAt})
-var sCreateScopeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScopeInput, Members: &mCreateScopeInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateScopeInput})
-var sCreateScopeInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateScopeInput_clientToken})
-var sCreateScopeInput_scopeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeName", ID: &i_ScopeName, Type: smithy.ShapeTypeString, Ext: &eCreateScopeInput_scopeName})
-var sCreateScopeInput_scopeDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateScopeInput_scopeDescription})
-var sCreateScopeInput_scopeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeConfiguration", ID: &iScopeConfiguration, Members: &mScopeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateScopeInput_scopeConfiguration})
-var sCreateScopeInput_specializedScopeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specializedScopeType", ID: &iSpecializedScopeType, Members: &mSpecializedScopeType, Type: smithy.ShapeTypeEnum, Ext: &eCreateScopeInput_specializedScopeType})
-var sCreateScopeInput_isPublished = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPublished", ID: &i_IsPublished, Type: smithy.ShapeTypeBoolean, Ext: &eCreateScopeInput_isPublished})
-var sCreateScopeInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateScopeInput_tags})
-var sCreateScopeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScopeOutput, Members: &mCreateScopeOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateScopeOutput})
-var sCreateScopeOutput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Type: smithy.ShapeTypeString, Ext: &eCreateScopeOutput_scopeId})
-var sCreateScopeOutput_scopeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeArn", ID: &i_ScopeArn, Type: smithy.ShapeTypeString, Ext: &eCreateScopeOutput_scopeArn})
-var sCreateScopeOutput_scopeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeName", ID: &i_ScopeName, Type: smithy.ShapeTypeString, Ext: &eCreateScopeOutput_scopeName})
-var sCreateScopeOutput_scopeDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateScopeOutput_scopeDescription})
-var sCreateScopeOutput_scopeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeConfiguration", ID: &iScopeConfiguration, Members: &mScopeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateScopeOutput_scopeConfiguration})
-var sCreateScopeOutput_specializedScopeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specializedScopeType", ID: &iSpecializedScopeType, Members: &mSpecializedScopeType, Type: smithy.ShapeTypeEnum, Ext: &eCreateScopeOutput_specializedScopeType})
-var sCreateScopeOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateScopeOutput_status})
-var sCreateScopeOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eCreateScopeOutput_version})
-var sCreateScopeOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eCreateScopeOutput_updateToken})
-var sCreateScopeOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eCreateScopeOutput_isSnapshot})
-var sCreateScopeOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eCreateScopeOutput_hasPublishedVersion})
-var sCreateScopeOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateScopeOutput_updatedAt})
-var sCreateScopeSnapshotInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScopeSnapshotInput, Members: &mCreateScopeSnapshotInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateScopeSnapshotInput})
-var sCreateScopeSnapshotInput_scopeIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeIdentifier", ID: &i_ScopeIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateScopeSnapshotInput_scopeIdentifier})
-var sCreateScopeSnapshotInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateScopeSnapshotInput_clientToken})
-var sCreateScopeSnapshotInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateScopeSnapshotInput_tags})
-var sCreateScopeSnapshotOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScopeSnapshotOutput, Members: &mCreateScopeSnapshotOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateScopeSnapshotOutput})
-var sCreateScopeSnapshotOutput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Type: smithy.ShapeTypeString, Ext: &eCreateScopeSnapshotOutput_scopeId})
-var sCreateScopeSnapshotOutput_scopeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeArn", ID: &i_ScopeArn, Type: smithy.ShapeTypeString, Ext: &eCreateScopeSnapshotOutput_scopeArn})
-var sCreateScopeSnapshotOutput_scopeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeName", ID: &i_ScopeName, Type: smithy.ShapeTypeString, Ext: &eCreateScopeSnapshotOutput_scopeName})
-var sCreateScopeSnapshotOutput_scopeDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateScopeSnapshotOutput_scopeDescription})
-var sCreateScopeSnapshotOutput_scopeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeConfiguration", ID: &iScopeConfiguration, Members: &mScopeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateScopeSnapshotOutput_scopeConfiguration})
-var sCreateScopeSnapshotOutput_specializedScopeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specializedScopeType", ID: &iSpecializedScopeType, Members: &mSpecializedScopeType, Type: smithy.ShapeTypeEnum, Ext: &eCreateScopeSnapshotOutput_specializedScopeType})
-var sCreateScopeSnapshotOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateScopeSnapshotOutput_status})
-var sCreateScopeSnapshotOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eCreateScopeSnapshotOutput_version})
-var sCreateScopeSnapshotOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eCreateScopeSnapshotOutput_updateToken})
-var sCreateScopeSnapshotOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eCreateScopeSnapshotOutput_isSnapshot})
-var sCreateScopeSnapshotOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eCreateScopeSnapshotOutput_hasPublishedVersion})
-var sCreateScopeSnapshotOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateScopeSnapshotOutput_updatedAt})
-var sCreateTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTemplateInput, Members: &mCreateTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateTemplateInput})
-var sCreateTemplateInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateInput_clientToken})
-var sCreateTemplateInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_TemplateName, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateInput_templateName})
-var sCreateTemplateInput_templateDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateInput_templateDescription})
-var sCreateTemplateInput_associatedRuleList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedRuleList", ID: &i_RuleReferenceList, Members: &m_RuleReferenceList, Type: smithy.ShapeTypeList, Ext: &eCreateTemplateInput_associatedRuleList})
-var sCreateTemplateInput_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iTemplateFirewallType, Members: &mTemplateFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eCreateTemplateInput_firewallType})
-var sCreateTemplateInput_isPublished = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPublished", ID: &i_IsPublished, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTemplateInput_isPublished})
-var sCreateTemplateInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateTemplateInput_tags})
-var sCreateTemplateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTemplateOutput, Members: &mCreateTemplateOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateTemplateOutput})
-var sCreateTemplateOutput_templateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateId", ID: &i_TemplateId, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateOutput_templateId})
-var sCreateTemplateOutput_templateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateArn", ID: &i_TemplateArn, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateOutput_templateArn})
-var sCreateTemplateOutput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_TemplateName, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateOutput_templateName})
-var sCreateTemplateOutput_templateDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateOutput_templateDescription})
-var sCreateTemplateOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateTemplateOutput_status})
-var sCreateTemplateOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateOutput_version})
-var sCreateTemplateOutput_associatedRuleList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedRuleList", ID: &i_AssociatedRuleList, Members: &m_AssociatedRuleList, Type: smithy.ShapeTypeList, Ext: &eCreateTemplateOutput_associatedRuleList})
-var sCreateTemplateOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateOutput_updateToken})
-var sCreateTemplateOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTemplateOutput_isSnapshot})
-var sCreateTemplateOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTemplateOutput_hasPublishedVersion})
-var sCreateTemplateOutput_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iTemplateFirewallType, Members: &mTemplateFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eCreateTemplateOutput_firewallType})
-var sCreateTemplateOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateTemplateOutput_updatedAt})
-var sCreateTemplateSnapshotInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTemplateSnapshotInput, Members: &mCreateTemplateSnapshotInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateTemplateSnapshotInput})
-var sCreateTemplateSnapshotInput_templateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateIdentifier", ID: &i_TemplateIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateSnapshotInput_templateIdentifier})
-var sCreateTemplateSnapshotInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateSnapshotInput_clientToken})
-var sCreateTemplateSnapshotInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateTemplateSnapshotInput_tags})
-var sCreateTemplateSnapshotOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTemplateSnapshotOutput, Members: &mCreateTemplateSnapshotOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateTemplateSnapshotOutput})
-var sCreateTemplateSnapshotOutput_templateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateId", ID: &i_TemplateId, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateSnapshotOutput_templateId})
-var sCreateTemplateSnapshotOutput_templateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateArn", ID: &i_TemplateArn, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateSnapshotOutput_templateArn})
-var sCreateTemplateSnapshotOutput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_TemplateName, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateSnapshotOutput_templateName})
-var sCreateTemplateSnapshotOutput_templateDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateSnapshotOutput_templateDescription})
-var sCreateTemplateSnapshotOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateTemplateSnapshotOutput_status})
-var sCreateTemplateSnapshotOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateSnapshotOutput_version})
-var sCreateTemplateSnapshotOutput_associatedRuleList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedRuleList", ID: &i_AssociatedRuleList, Members: &m_AssociatedRuleList, Type: smithy.ShapeTypeList, Ext: &eCreateTemplateSnapshotOutput_associatedRuleList})
-var sCreateTemplateSnapshotOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateSnapshotOutput_updateToken})
-var sCreateTemplateSnapshotOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTemplateSnapshotOutput_isSnapshot})
-var sCreateTemplateSnapshotOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTemplateSnapshotOutput_hasPublishedVersion})
-var sCreateTemplateSnapshotOutput_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iTemplateFirewallType, Members: &mTemplateFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eCreateTemplateSnapshotOutput_firewallType})
-var sCreateTemplateSnapshotOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateTemplateSnapshotOutput_updatedAt})
-var sDeleteAdminAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAdminAccountRequest, Members: &mDeleteAdminAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAdminAccountRequest})
-var sDeleteAdminAccountRequest_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeleteAdminAccountRequest_accountId})
-var sDeleteDeploymentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDeploymentInput, Members: &mDeleteDeploymentInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDeploymentInput})
-var sDeleteDeploymentInput_deploymentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentIdentifier", ID: &i_DeploymentIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeleteDeploymentInput_deploymentIdentifier})
-var sDeletePolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePolicyInput, Members: &mDeletePolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eDeletePolicyInput})
-var sDeletePolicyInput_policyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyIdentifier", ID: &i_PolicyIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeletePolicyInput_policyIdentifier})
-var sDeleteRuleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuleInput, Members: &mDeleteRuleInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuleInput})
-var sDeleteRuleInput_ruleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleIdentifier", ID: &i_RuleIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeleteRuleInput_ruleIdentifier})
-var sDeleteScopeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScopeInput, Members: &mDeleteScopeInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteScopeInput})
-var sDeleteScopeInput_scopeIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeIdentifier", ID: &i_ScopeIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeleteScopeInput_scopeIdentifier})
-var sDeleteTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTemplateInput, Members: &mDeleteTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTemplateInput})
-var sDeleteTemplateInput_templateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateIdentifier", ID: &i_TemplateIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeleteTemplateInput_templateIdentifier})
-var sGenerateRuleConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateRuleConfigurationRequest, Members: &mGenerateRuleConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGenerateRuleConfigurationRequest})
-var sGenerateRuleConfigurationRequest_prompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prompt", ID: &i_SensitiveString, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGenerateRuleConfigurationRequest_prompt})
-var sGenerateRuleConfigurationRequest_ruleFirewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleFirewallType", ID: &iRuleFirewallType, Members: &mRuleFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eGenerateRuleConfigurationRequest_ruleFirewallType})
-var sGenerateRuleConfigurationRequest_ruleType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleType", ID: &iRuleType, Members: &mRuleType, Type: smithy.ShapeTypeEnum, Ext: &eGenerateRuleConfigurationRequest_ruleType})
-var sGenerateRuleConfigurationRequest_wafConfigDataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wafConfigDataType", ID: &iWAFConfigDataType, Members: &mWAFConfigDataType, Type: smithy.ShapeTypeEnum, Ext: &eGenerateRuleConfigurationRequest_wafConfigDataType})
-var sGenerateRuleConfigurationRequest_currentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentConfiguration", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGenerateRuleConfigurationRequest_currentConfiguration})
-var sGenerateRuleConfigurationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eGenerateRuleConfigurationRequest_clientToken})
-var sGenerateRuleConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateRuleConfigurationResponse, Members: &mGenerateRuleConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGenerateRuleConfigurationResponse})
-var sGenerateRuleConfigurationResponse_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGenerateRuleConfigurationResponse_configuration})
-var sGenerateRuleConfigurationResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGenerateRuleConfigurationResponse_description})
-var sGetAdminAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAdminAccountRequest, Members: &mGetAdminAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAdminAccountRequest})
-var sGetAdminAccountRequest_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetAdminAccountRequest_accountId})
-var sGetAdminAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAdminAccountResponse, Members: &mGetAdminAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAdminAccountResponse})
-var sGetAdminAccountResponse_adminAccountDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adminAccountDetails", ID: &iAdminAccountDetails, Members: &mAdminAccountDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetAdminAccountResponse_adminAccountDetails})
-var sGetDeploymentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeploymentInput, Members: &mGetDeploymentInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDeploymentInput})
-var sGetDeploymentInput_deploymentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentIdentifier", ID: &i_DeploymentIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentInput_deploymentIdentifier})
-var sGetDeploymentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeploymentOutput, Members: &mGetDeploymentOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDeploymentOutput})
-var sGetDeploymentOutput_deploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentOutput_deploymentId})
-var sGetDeploymentOutput_deploymentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentArn", ID: &i_DeploymentArn, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentOutput_deploymentArn})
-var sGetDeploymentOutput_deploymentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentName", ID: &i_DeploymentName, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentOutput_deploymentName})
-var sGetDeploymentOutput_deploymentDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentOutput_deploymentDescription})
-var sGetDeploymentOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDeploymentOutput_status})
-var sGetDeploymentOutput_deploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentConfiguration", ID: &iDeploymentConfiguration, Members: &mDeploymentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetDeploymentOutput_deploymentConfiguration})
-var sGetDeploymentOutput_associatedPolicyList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedPolicyList", ID: &i_AssociatedPolicyList, Members: &m_AssociatedPolicyList, Type: smithy.ShapeTypeList, Ext: &eGetDeploymentOutput_associatedPolicyList})
-var sGetDeploymentOutput_associatedScopeList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedScopeList", ID: &i_AssociatedScopeList, Members: &m_AssociatedScopeList, Type: smithy.ShapeTypeList, Ext: &eGetDeploymentOutput_associatedScopeList})
-var sGetDeploymentOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentOutput_version})
-var sGetDeploymentOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentOutput_updateToken})
-var sGetDeploymentOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eGetDeploymentOutput_isSnapshot})
-var sGetDeploymentOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eGetDeploymentOutput_hasPublishedVersion})
-var sGetDeploymentOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDeploymentOutput_updatedAt})
-var sGetDeploymentOutput_deploymentCoverage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentCoverage", ID: &i_DeploymentCoverageList, Members: &m_DeploymentCoverageList, Type: smithy.ShapeTypeList, Ext: &eGetDeploymentOutput_deploymentCoverage})
-var sGetDeploymentOutput_warnings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "warnings", ID: &i_DeploymentWarningList, Members: &m_DeploymentWarningList, Type: smithy.ShapeTypeList, Ext: &eGetDeploymentOutput_warnings})
-var sGetPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPolicyInput, Members: &mGetPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eGetPolicyInput})
-var sGetPolicyInput_policyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyIdentifier", ID: &i_PolicyIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetPolicyInput_policyIdentifier})
-var sGetPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPolicyOutput, Members: &mGetPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetPolicyOutput})
-var sGetPolicyOutput_policyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &eGetPolicyOutput_policyId})
-var sGetPolicyOutput_policyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyArn", ID: &i_PolicyArn, Type: smithy.ShapeTypeString, Ext: &eGetPolicyOutput_policyArn})
-var sGetPolicyOutput_policyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eGetPolicyOutput_policyName})
-var sGetPolicyOutput_policyDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetPolicyOutput_policyDescription})
-var sGetPolicyOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetPolicyOutput_status})
-var sGetPolicyOutput_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_Priority, Type: smithy.ShapeTypeInteger, Ext: &eGetPolicyOutput_priority})
-var sGetPolicyOutput_associatedTemplateAndRuleList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedTemplateAndRuleList", ID: &i_AssociatedTemplateAndRuleList, Members: &m_AssociatedTemplateAndRuleList, Type: smithy.ShapeTypeList, Ext: &eGetPolicyOutput_associatedTemplateAndRuleList})
-var sGetPolicyOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eGetPolicyOutput_version})
-var sGetPolicyOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eGetPolicyOutput_updateToken})
-var sGetPolicyOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eGetPolicyOutput_isSnapshot})
-var sGetPolicyOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eGetPolicyOutput_hasPublishedVersion})
-var sGetPolicyOutput_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iPolicyFirewallType, Members: &mPolicyFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eGetPolicyOutput_firewallType})
-var sGetPolicyOutput_policyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyConfiguration", ID: &iPolicyConfiguration, Members: &mPolicyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetPolicyOutput_policyConfiguration})
-var sGetPolicyOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eGetPolicyOutput_updatedAt})
-var sGetRuleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuleInput, Members: &mGetRuleInput, Type: smithy.ShapeTypeStructure, Ext: &eGetRuleInput})
-var sGetRuleInput_ruleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleIdentifier", ID: &i_RuleIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetRuleInput_ruleIdentifier})
-var sGetRuleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuleOutput, Members: &mGetRuleOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetRuleOutput})
-var sGetRuleOutput_ruleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleId", ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &eGetRuleOutput_ruleId})
-var sGetRuleOutput_ruleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleArn", ID: &i_RuleArn, Type: smithy.ShapeTypeString, Ext: &eGetRuleOutput_ruleArn})
-var sGetRuleOutput_ruleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleName", ID: &i_RuleName, Type: smithy.ShapeTypeString, Ext: &eGetRuleOutput_ruleName})
-var sGetRuleOutput_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iRuleFirewallType, Members: &mRuleFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eGetRuleOutput_firewallType})
-var sGetRuleOutput_ruleType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleType", ID: &iRuleType, Members: &mRuleType, Type: smithy.ShapeTypeEnum, Ext: &eGetRuleOutput_ruleType})
-var sGetRuleOutput_ruleDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetRuleOutput_ruleDescription})
-var sGetRuleOutput_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &i_JsonDocument, Type: smithy.ShapeTypeDocument, Ext: &eGetRuleOutput_configuration})
-var sGetRuleOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetRuleOutput_status})
-var sGetRuleOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eGetRuleOutput_version})
-var sGetRuleOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eGetRuleOutput_updateToken})
-var sGetRuleOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eGetRuleOutput_isSnapshot})
-var sGetRuleOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eGetRuleOutput_hasPublishedVersion})
-var sGetRuleOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRuleOutput_updatedAt})
-var sGetScopeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScopeInput, Members: &mGetScopeInput, Type: smithy.ShapeTypeStructure, Ext: &eGetScopeInput})
-var sGetScopeInput_scopeIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeIdentifier", ID: &i_ScopeIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetScopeInput_scopeIdentifier})
-var sGetScopeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScopeOutput, Members: &mGetScopeOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetScopeOutput})
-var sGetScopeOutput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Type: smithy.ShapeTypeString, Ext: &eGetScopeOutput_scopeId})
-var sGetScopeOutput_scopeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeArn", ID: &i_ScopeArn, Type: smithy.ShapeTypeString, Ext: &eGetScopeOutput_scopeArn})
-var sGetScopeOutput_scopeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeName", ID: &i_ScopeName, Type: smithy.ShapeTypeString, Ext: &eGetScopeOutput_scopeName})
-var sGetScopeOutput_scopeDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetScopeOutput_scopeDescription})
-var sGetScopeOutput_scopeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeConfiguration", ID: &iScopeConfiguration, Members: &mScopeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetScopeOutput_scopeConfiguration})
-var sGetScopeOutput_specializedScopeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specializedScopeType", ID: &iSpecializedScopeType, Members: &mSpecializedScopeType, Type: smithy.ShapeTypeEnum, Ext: &eGetScopeOutput_specializedScopeType})
-var sGetScopeOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetScopeOutput_status})
-var sGetScopeOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eGetScopeOutput_version})
-var sGetScopeOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eGetScopeOutput_updateToken})
-var sGetScopeOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eGetScopeOutput_isSnapshot})
-var sGetScopeOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eGetScopeOutput_hasPublishedVersion})
-var sGetScopeOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eGetScopeOutput_updatedAt})
-var sGetTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTemplateInput, Members: &mGetTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eGetTemplateInput})
-var sGetTemplateInput_templateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateIdentifier", ID: &i_TemplateIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetTemplateInput_templateIdentifier})
-var sGetTemplateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTemplateOutput, Members: &mGetTemplateOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetTemplateOutput})
-var sGetTemplateOutput_templateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateId", ID: &i_TemplateId, Type: smithy.ShapeTypeString, Ext: &eGetTemplateOutput_templateId})
-var sGetTemplateOutput_templateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateArn", ID: &i_TemplateArn, Type: smithy.ShapeTypeString, Ext: &eGetTemplateOutput_templateArn})
-var sGetTemplateOutput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_TemplateName, Type: smithy.ShapeTypeString, Ext: &eGetTemplateOutput_templateName})
-var sGetTemplateOutput_templateDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetTemplateOutput_templateDescription})
-var sGetTemplateOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetTemplateOutput_status})
-var sGetTemplateOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eGetTemplateOutput_version})
-var sGetTemplateOutput_associatedRuleList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedRuleList", ID: &i_AssociatedRuleList, Members: &m_AssociatedRuleList, Type: smithy.ShapeTypeList, Ext: &eGetTemplateOutput_associatedRuleList})
-var sGetTemplateOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eGetTemplateOutput_updateToken})
-var sGetTemplateOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eGetTemplateOutput_isSnapshot})
-var sGetTemplateOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eGetTemplateOutput_hasPublishedVersion})
-var sGetTemplateOutput_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iTemplateFirewallType, Members: &mTemplateFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eGetTemplateOutput_firewallType})
-var sGetTemplateOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTemplateOutput_updatedAt})
-var sListAdminAccountsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAdminAccountsRequest, Members: &mListAdminAccountsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAdminAccountsRequest})
-var sListAdminAccountsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListAdminAccountsRequest_maxResults})
-var sListAdminAccountsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListAdminAccountsRequest_nextToken})
-var sListAdminAccountsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAdminAccountsResponse, Members: &mListAdminAccountsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAdminAccountsResponse})
-var sListAdminAccountsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAdminAccountsResponse_nextToken})
-var sListAdminAccountsResponse_adminAccounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adminAccounts", ID: &i_AdminAccountSummaryList, Members: &m_AdminAccountSummaryList, Type: smithy.ShapeTypeList, Ext: &eListAdminAccountsResponse_adminAccounts})
-var sListAggregateResourceSynchronizationStatusesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAggregateResourceSynchronizationStatusesInput, Members: &mListAggregateResourceSynchronizationStatusesInput, Type: smithy.ShapeTypeStructure, Ext: &eListAggregateResourceSynchronizationStatusesInput})
-var sListAggregateResourceSynchronizationStatusesInput_synchronizationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "synchronizationStatus", ID: &iSynchronizationStatus, Members: &mSynchronizationStatus, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eListAggregateResourceSynchronizationStatusesInput_synchronizationStatus})
-var sListAggregateResourceSynchronizationStatusesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListAggregateResourceSynchronizationStatusesInput_maxResults})
-var sListAggregateResourceSynchronizationStatusesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListAggregateResourceSynchronizationStatusesInput_nextToken})
-var sListAggregateResourceSynchronizationStatusesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAggregateResourceSynchronizationStatusesOutput, Members: &mListAggregateResourceSynchronizationStatusesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListAggregateResourceSynchronizationStatusesOutput})
-var sListAggregateResourceSynchronizationStatusesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAggregateResourceSynchronizationStatusesOutput_nextToken})
-var sListAggregateResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceSynchronizationStatuses", ID: &i_ResourceSynchronizationStatusSummaryList, Members: &m_ResourceSynchronizationStatusSummaryList, Type: smithy.ShapeTypeList, Ext: &eListAggregateResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses})
-var sListDeploymentsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeploymentsInput, Members: &mListDeploymentsInput, Type: smithy.ShapeTypeStructure, Ext: &eListDeploymentsInput})
-var sListDeploymentsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListDeploymentsInput_maxResults})
-var sListDeploymentsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListDeploymentsInput_nextToken})
-var sListDeploymentsInput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatusFilter, Members: &mEntityStatusFilter, Traits: &t64, Type: smithy.ShapeTypeEnum, Ext: &eListDeploymentsInput_status})
-var sListDeploymentSnapshotsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeploymentSnapshotsInput, Members: &mListDeploymentSnapshotsInput, Type: smithy.ShapeTypeStructure, Ext: &eListDeploymentSnapshotsInput})
-var sListDeploymentSnapshotsInput_deploymentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentIdentifier", ID: &i_DeploymentIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListDeploymentSnapshotsInput_deploymentIdentifier})
-var sListDeploymentSnapshotsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListDeploymentSnapshotsInput_maxResults})
-var sListDeploymentSnapshotsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListDeploymentSnapshotsInput_nextToken})
-var sListDeploymentSnapshotsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeploymentSnapshotsOutput, Members: &mListDeploymentSnapshotsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDeploymentSnapshotsOutput})
-var sListDeploymentSnapshotsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDeploymentSnapshotsOutput_nextToken})
-var sListDeploymentSnapshotsOutput_snapshots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshots", ID: &i_DeploymentSummaryList, Members: &m_DeploymentSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDeploymentSnapshotsOutput_snapshots})
-var sListDeploymentsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeploymentsOutput, Members: &mListDeploymentsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDeploymentsOutput})
-var sListDeploymentsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDeploymentsOutput_nextToken})
-var sListDeploymentsOutput_deployments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deployments", ID: &i_DeploymentSummaryList, Members: &m_DeploymentSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDeploymentsOutput_deployments})
-var sListEntityCoveragesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEntityCoveragesInput, Members: &mListEntityCoveragesInput, Type: smithy.ShapeTypeStructure, Ext: &eListEntityCoveragesInput})
-var sListEntityCoveragesInput_entityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityArn", ID: &i_Arn, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eListEntityCoveragesInput_entityArn})
-var sListEntityCoveragesInput_resourceOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwnerAccountId", ID: &i_AccountId, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &eListEntityCoveragesInput_resourceOwnerAccountId})
-var sListEntityCoveragesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListEntityCoveragesInput_maxResults})
-var sListEntityCoveragesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListEntityCoveragesInput_nextToken})
-var sListEntityCoveragesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEntityCoveragesOutput, Members: &mListEntityCoveragesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListEntityCoveragesOutput})
-var sListEntityCoveragesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEntityCoveragesOutput_nextToken})
-var sListEntityCoveragesOutput_resourceCoverages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceCoverages", ID: &i_ResourceCoverageSummaryList, Members: &m_ResourceCoverageSummaryList, Type: smithy.ShapeTypeList, Ext: &eListEntityCoveragesOutput_resourceCoverages})
-var sListPoliciesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPoliciesInput, Members: &mListPoliciesInput, Type: smithy.ShapeTypeStructure, Ext: &eListPoliciesInput})
-var sListPoliciesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListPoliciesInput_maxResults})
-var sListPoliciesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListPoliciesInput_nextToken})
-var sListPoliciesInput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatusFilter, Members: &mEntityStatusFilter, Traits: &t64, Type: smithy.ShapeTypeEnum, Ext: &eListPoliciesInput_status})
-var sListPoliciesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPoliciesOutput, Members: &mListPoliciesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListPoliciesOutput})
-var sListPoliciesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPoliciesOutput_nextToken})
-var sListPoliciesOutput_policies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policies", ID: &i_PolicySummaryList, Members: &m_PolicySummaryList, Type: smithy.ShapeTypeList, Ext: &eListPoliciesOutput_policies})
-var sListPolicySnapshotsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicySnapshotsInput, Members: &mListPolicySnapshotsInput, Type: smithy.ShapeTypeStructure, Ext: &eListPolicySnapshotsInput})
-var sListPolicySnapshotsInput_policyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyIdentifier", ID: &i_PolicyIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListPolicySnapshotsInput_policyIdentifier})
-var sListPolicySnapshotsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListPolicySnapshotsInput_maxResults})
-var sListPolicySnapshotsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListPolicySnapshotsInput_nextToken})
-var sListPolicySnapshotsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicySnapshotsOutput, Members: &mListPolicySnapshotsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListPolicySnapshotsOutput})
-var sListPolicySnapshotsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPolicySnapshotsOutput_nextToken})
-var sListPolicySnapshotsOutput_snapshots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshots", ID: &i_PolicySummaryList, Members: &m_PolicySummaryList, Type: smithy.ShapeTypeList, Ext: &eListPolicySnapshotsOutput_snapshots})
-var sListProtectedResourceCoveragesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProtectedResourceCoveragesInput, Members: &mListProtectedResourceCoveragesInput, Type: smithy.ShapeTypeStructure, Ext: &eListProtectedResourceCoveragesInput})
-var sListProtectedResourceCoveragesInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eListProtectedResourceCoveragesInput_resourceArn})
-var sListProtectedResourceCoveragesInput_entityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityType", ID: &iServiceResourceType, Members: &mServiceResourceType, Traits: &t68, Type: smithy.ShapeTypeEnum, Ext: &eListProtectedResourceCoveragesInput_entityType})
-var sListProtectedResourceCoveragesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListProtectedResourceCoveragesInput_maxResults})
-var sListProtectedResourceCoveragesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListProtectedResourceCoveragesInput_nextToken})
-var sListProtectedResourceCoveragesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProtectedResourceCoveragesOutput, Members: &mListProtectedResourceCoveragesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListProtectedResourceCoveragesOutput})
-var sListProtectedResourceCoveragesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProtectedResourceCoveragesOutput_nextToken})
-var sListProtectedResourceCoveragesOutput_resourceCoverages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceCoverages", ID: &i_ResourceCoverageSummaryList, Members: &m_ResourceCoverageSummaryList, Type: smithy.ShapeTypeList, Ext: &eListProtectedResourceCoveragesOutput_resourceCoverages})
-var sListResourceAssociationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceAssociationsInput, Members: &mListResourceAssociationsInput, Type: smithy.ShapeTypeStructure, Ext: &eListResourceAssociationsInput})
-var sListResourceAssociationsInput_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &i_ResourceIdentifier, Traits: &t69, Type: smithy.ShapeTypeString, Ext: &eListResourceAssociationsInput_resourceIdentifier})
-var sListResourceAssociationsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListResourceAssociationsInput_maxResults})
-var sListResourceAssociationsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListResourceAssociationsInput_nextToken})
-var sListResourceAssociationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceAssociationsOutput, Members: &mListResourceAssociationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListResourceAssociationsOutput})
-var sListResourceAssociationsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListResourceAssociationsOutput_nextToken})
-var sListResourceAssociationsOutput_resourceAssociations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceAssociations", ID: &i_ResourceAssociationList, Members: &m_ResourceAssociationList, Type: smithy.ShapeTypeList, Ext: &eListResourceAssociationsOutput_resourceAssociations})
-var sListResourceSynchronizationStatusesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceSynchronizationStatusesInput, Members: &mListResourceSynchronizationStatusesInput, Type: smithy.ShapeTypeStructure, Ext: &eListResourceSynchronizationStatusesInput})
-var sListResourceSynchronizationStatusesInput_deploymentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentIdentifier", ID: &i_DeploymentIdentifier, Traits: &t70, Type: smithy.ShapeTypeString, Ext: &eListResourceSynchronizationStatusesInput_deploymentIdentifier})
-var sListResourceSynchronizationStatusesInput_synchronizationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "synchronizationStatus", ID: &iSynchronizationStatus, Members: &mSynchronizationStatus, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eListResourceSynchronizationStatusesInput_synchronizationStatus})
-var sListResourceSynchronizationStatusesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListResourceSynchronizationStatusesInput_maxResults})
-var sListResourceSynchronizationStatusesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListResourceSynchronizationStatusesInput_nextToken})
-var sListResourceSynchronizationStatusesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceSynchronizationStatusesOutput, Members: &mListResourceSynchronizationStatusesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListResourceSynchronizationStatusesOutput})
-var sListResourceSynchronizationStatusesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListResourceSynchronizationStatusesOutput_nextToken})
-var sListResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceSynchronizationStatuses", ID: &i_ResourceSynchronizationStatusSummaryList, Members: &m_ResourceSynchronizationStatusSummaryList, Type: smithy.ShapeTypeList, Ext: &eListResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses})
-var sListRulesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRulesInput, Members: &mListRulesInput, Type: smithy.ShapeTypeStructure, Ext: &eListRulesInput})
-var sListRulesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListRulesInput_maxResults})
-var sListRulesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListRulesInput_nextToken})
-var sListRulesInput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatusFilter, Members: &mEntityStatusFilter, Traits: &t64, Type: smithy.ShapeTypeEnum, Ext: &eListRulesInput_status})
-var sListRuleSnapshotsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuleSnapshotsInput, Members: &mListRuleSnapshotsInput, Type: smithy.ShapeTypeStructure, Ext: &eListRuleSnapshotsInput})
-var sListRuleSnapshotsInput_ruleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleIdentifier", ID: &i_RuleIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListRuleSnapshotsInput_ruleIdentifier})
-var sListRuleSnapshotsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListRuleSnapshotsInput_maxResults})
-var sListRuleSnapshotsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListRuleSnapshotsInput_nextToken})
-var sListRuleSnapshotsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuleSnapshotsOutput, Members: &mListRuleSnapshotsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListRuleSnapshotsOutput})
-var sListRuleSnapshotsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRuleSnapshotsOutput_nextToken})
-var sListRuleSnapshotsOutput_snapshots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshots", ID: &i_RuleSummaryList, Members: &m_RuleSummaryList, Type: smithy.ShapeTypeList, Ext: &eListRuleSnapshotsOutput_snapshots})
-var sListRulesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRulesOutput, Members: &mListRulesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListRulesOutput})
-var sListRulesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRulesOutput_nextToken})
-var sListRulesOutput_rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rules", ID: &i_RuleSummaryList, Members: &m_RuleSummaryList, Type: smithy.ShapeTypeList, Ext: &eListRulesOutput_rules})
-var sListScopesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListScopesInput, Members: &mListScopesInput, Type: smithy.ShapeTypeStructure, Ext: &eListScopesInput})
-var sListScopesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListScopesInput_maxResults})
-var sListScopesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListScopesInput_nextToken})
-var sListScopesInput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatusFilter, Members: &mEntityStatusFilter, Traits: &t64, Type: smithy.ShapeTypeEnum, Ext: &eListScopesInput_status})
-var sListScopeSnapshotsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListScopeSnapshotsInput, Members: &mListScopeSnapshotsInput, Type: smithy.ShapeTypeStructure, Ext: &eListScopeSnapshotsInput})
-var sListScopeSnapshotsInput_scopeIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeIdentifier", ID: &i_ScopeIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListScopeSnapshotsInput_scopeIdentifier})
-var sListScopeSnapshotsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListScopeSnapshotsInput_maxResults})
-var sListScopeSnapshotsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListScopeSnapshotsInput_nextToken})
-var sListScopeSnapshotsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListScopeSnapshotsOutput, Members: &mListScopeSnapshotsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListScopeSnapshotsOutput})
-var sListScopeSnapshotsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListScopeSnapshotsOutput_nextToken})
-var sListScopeSnapshotsOutput_snapshots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshots", ID: &i_ScopeSummaryList, Members: &m_ScopeSummaryList, Type: smithy.ShapeTypeList, Ext: &eListScopeSnapshotsOutput_snapshots})
-var sListScopesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListScopesOutput, Members: &mListScopesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListScopesOutput})
-var sListScopesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListScopesOutput_nextToken})
-var sListScopesOutput_scopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopes", ID: &i_ScopeSummaryList, Members: &m_ScopeSummaryList, Type: smithy.ShapeTypeList, Ext: &eListScopesOutput_scopes})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_resourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceOutput_tags})
-var sListTemplatesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTemplatesInput, Members: &mListTemplatesInput, Type: smithy.ShapeTypeStructure, Ext: &eListTemplatesInput})
-var sListTemplatesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListTemplatesInput_maxResults})
-var sListTemplatesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListTemplatesInput_nextToken})
-var sListTemplatesInput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatusFilter, Members: &mEntityStatusFilter, Traits: &t64, Type: smithy.ShapeTypeEnum, Ext: &eListTemplatesInput_status})
-var sListTemplatesInput_templateOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateOwner", ID: &iTemplateOwner, Members: &mTemplateOwner, Traits: &t71, Type: smithy.ShapeTypeEnum, Ext: &eListTemplatesInput_templateOwner})
-var sListTemplateSnapshotsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTemplateSnapshotsInput, Members: &mListTemplateSnapshotsInput, Type: smithy.ShapeTypeStructure, Ext: &eListTemplateSnapshotsInput})
-var sListTemplateSnapshotsInput_templateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateIdentifier", ID: &i_TemplateIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListTemplateSnapshotsInput_templateIdentifier})
-var sListTemplateSnapshotsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListTemplateSnapshotsInput_maxResults})
-var sListTemplateSnapshotsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListTemplateSnapshotsInput_nextToken})
-var sListTemplateSnapshotsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTemplateSnapshotsOutput, Members: &mListTemplateSnapshotsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTemplateSnapshotsOutput})
-var sListTemplateSnapshotsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTemplateSnapshotsOutput_nextToken})
-var sListTemplateSnapshotsOutput_snapshots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshots", ID: &i_TemplateSummaryList, Members: &m_TemplateSummaryList, Type: smithy.ShapeTypeList, Ext: &eListTemplateSnapshotsOutput_snapshots})
-var sListTemplatesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTemplatesOutput, Members: &mListTemplatesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTemplatesOutput})
-var sListTemplatesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTemplatesOutput_nextToken})
-var sListTemplatesOutput_templates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templates", ID: &i_TemplateSummaryList, Members: &m_TemplateSummaryList, Type: smithy.ShapeTypeList, Ext: &eListTemplatesOutput_templates})
-var sPutAdminAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAdminAccountRequest, Members: &mPutAdminAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutAdminAccountRequest})
-var sPutAdminAccountRequest_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &ePutAdminAccountRequest_accountId})
-var sPutAdminAccountRequest_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_AdminPriority, Type: smithy.ShapeTypeInteger, Ext: &ePutAdminAccountRequest_priority})
-var sPutAdminAccountRequest_adminScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adminScope", ID: &iAdminScopeInput, Members: &mAdminScopeInput, Type: smithy.ShapeTypeStructure, Ext: &ePutAdminAccountRequest_adminScope})
-var sPutAdminAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAdminAccountResponse, Members: &mPutAdminAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutAdminAccountResponse})
-var sPutAdminAccountResponse_adminAccountDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adminAccountDetails", ID: &iAdminAccountDetails, Members: &mAdminAccountDetails, Type: smithy.ShapeTypeStructure, Ext: &ePutAdminAccountResponse_adminAccountDetails})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_resourceArn})
-var sTagResourceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceInput_tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_resourceArn})
-var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t72, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUpdateDeploymentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDeploymentInput, Members: &mUpdateDeploymentInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDeploymentInput})
-var sUpdateDeploymentInput_deploymentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentIdentifier", ID: &i_DeploymentIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdateDeploymentInput_deploymentIdentifier})
-var sUpdateDeploymentInput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eUpdateDeploymentInput_updateToken})
-var sUpdateDeploymentInput_deploymentDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateDeploymentInput_deploymentDescription})
-var sUpdateDeploymentInput_deploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentConfiguration", ID: &iDeploymentConfiguration, Members: &mDeploymentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDeploymentInput_deploymentConfiguration})
-var sUpdateDeploymentInput_associatedPolicyList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedPolicyList", ID: &i_PolicyReferenceList, Members: &m_PolicyReferenceList, Type: smithy.ShapeTypeList, Ext: &eUpdateDeploymentInput_associatedPolicyList})
-var sUpdateDeploymentInput_associatedScopeList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedScopeList", ID: &i_ScopeReferenceList, Members: &m_ScopeReferenceList, Type: smithy.ShapeTypeList, Ext: &eUpdateDeploymentInput_associatedScopeList})
-var sUpdateDeploymentInput_isPublished = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPublished", ID: &i_IsPublished, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateDeploymentInput_isPublished})
-var sUpdateDeploymentInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eUpdateDeploymentInput_clientToken})
-var sUpdateDeploymentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDeploymentOutput, Members: &mUpdateDeploymentOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDeploymentOutput})
-var sUpdateDeploymentOutput_deploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eUpdateDeploymentOutput_deploymentId})
-var sUpdateDeploymentOutput_deploymentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentArn", ID: &i_DeploymentArn, Type: smithy.ShapeTypeString, Ext: &eUpdateDeploymentOutput_deploymentArn})
-var sUpdateDeploymentOutput_deploymentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentName", ID: &i_DeploymentName, Type: smithy.ShapeTypeString, Ext: &eUpdateDeploymentOutput_deploymentName})
-var sUpdateDeploymentOutput_deploymentDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateDeploymentOutput_deploymentDescription})
-var sUpdateDeploymentOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDeploymentOutput_status})
-var sUpdateDeploymentOutput_deploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentConfiguration", ID: &iDeploymentConfiguration, Members: &mDeploymentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDeploymentOutput_deploymentConfiguration})
-var sUpdateDeploymentOutput_associatedPolicyList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedPolicyList", ID: &i_AssociatedPolicyList, Members: &m_AssociatedPolicyList, Type: smithy.ShapeTypeList, Ext: &eUpdateDeploymentOutput_associatedPolicyList})
-var sUpdateDeploymentOutput_associatedScopeList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedScopeList", ID: &i_AssociatedScopeList, Members: &m_AssociatedScopeList, Type: smithy.ShapeTypeList, Ext: &eUpdateDeploymentOutput_associatedScopeList})
-var sUpdateDeploymentOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateDeploymentOutput_version})
-var sUpdateDeploymentOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eUpdateDeploymentOutput_updateToken})
-var sUpdateDeploymentOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateDeploymentOutput_isSnapshot})
-var sUpdateDeploymentOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateDeploymentOutput_hasPublishedVersion})
-var sUpdateDeploymentOutput_deploymentCoverage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentCoverage", ID: &i_DeploymentCoverageList, Members: &m_DeploymentCoverageList, Type: smithy.ShapeTypeList, Ext: &eUpdateDeploymentOutput_deploymentCoverage})
-var sUpdateDeploymentOutput_warnings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "warnings", ID: &i_DeploymentWarningList, Members: &m_DeploymentWarningList, Type: smithy.ShapeTypeList, Ext: &eUpdateDeploymentOutput_warnings})
-var sUpdateDeploymentOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateDeploymentOutput_updatedAt})
-var sUpdatePolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePolicyInput, Members: &mUpdatePolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePolicyInput})
-var sUpdatePolicyInput_policyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyIdentifier", ID: &i_PolicyIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdatePolicyInput_policyIdentifier})
-var sUpdatePolicyInput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eUpdatePolicyInput_updateToken})
-var sUpdatePolicyInput_policyDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdatePolicyInput_policyDescription})
-var sUpdatePolicyInput_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_Priority, Type: smithy.ShapeTypeInteger, Ext: &eUpdatePolicyInput_priority})
-var sUpdatePolicyInput_associatedTemplateAndRuleList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedTemplateAndRuleList", ID: &i_TemplateAndRuleReferenceList, Members: &m_TemplateAndRuleReferenceList, Type: smithy.ShapeTypeList, Ext: &eUpdatePolicyInput_associatedTemplateAndRuleList})
-var sUpdatePolicyInput_policyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyConfiguration", ID: &iPolicyConfiguration, Members: &mPolicyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePolicyInput_policyConfiguration})
-var sUpdatePolicyInput_isPublished = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPublished", ID: &i_IsPublished, Type: smithy.ShapeTypeBoolean, Ext: &eUpdatePolicyInput_isPublished})
-var sUpdatePolicyInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eUpdatePolicyInput_clientToken})
-var sUpdatePolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePolicyOutput, Members: &mUpdatePolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePolicyOutput})
-var sUpdatePolicyOutput_policyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &eUpdatePolicyOutput_policyId})
-var sUpdatePolicyOutput_policyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyArn", ID: &i_PolicyArn, Type: smithy.ShapeTypeString, Ext: &eUpdatePolicyOutput_policyArn})
-var sUpdatePolicyOutput_policyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eUpdatePolicyOutput_policyName})
-var sUpdatePolicyOutput_policyDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdatePolicyOutput_policyDescription})
-var sUpdatePolicyOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePolicyOutput_status})
-var sUpdatePolicyOutput_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_Priority, Type: smithy.ShapeTypeInteger, Ext: &eUpdatePolicyOutput_priority})
-var sUpdatePolicyOutput_associatedTemplateAndRuleList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedTemplateAndRuleList", ID: &i_AssociatedTemplateAndRuleList, Members: &m_AssociatedTemplateAndRuleList, Type: smithy.ShapeTypeList, Ext: &eUpdatePolicyOutput_associatedTemplateAndRuleList})
-var sUpdatePolicyOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eUpdatePolicyOutput_version})
-var sUpdatePolicyOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eUpdatePolicyOutput_updateToken})
-var sUpdatePolicyOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eUpdatePolicyOutput_isSnapshot})
-var sUpdatePolicyOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eUpdatePolicyOutput_hasPublishedVersion})
-var sUpdatePolicyOutput_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iPolicyFirewallType, Members: &mPolicyFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePolicyOutput_firewallType})
-var sUpdatePolicyOutput_policyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyConfiguration", ID: &iPolicyConfiguration, Members: &mPolicyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePolicyOutput_policyConfiguration})
-var sUpdatePolicyOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdatePolicyOutput_updatedAt})
-var sUpdateRuleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuleInput, Members: &mUpdateRuleInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuleInput})
-var sUpdateRuleInput_ruleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleIdentifier", ID: &i_RuleIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleInput_ruleIdentifier})
-var sUpdateRuleInput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleInput_updateToken})
-var sUpdateRuleInput_ruleType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleType", ID: &iRuleType, Members: &mRuleType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRuleInput_ruleType})
-var sUpdateRuleInput_ruleDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleInput_ruleDescription})
-var sUpdateRuleInput_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &i_JsonDocument, Type: smithy.ShapeTypeDocument, Ext: &eUpdateRuleInput_configuration})
-var sUpdateRuleInput_isPublished = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPublished", ID: &i_IsPublished, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateRuleInput_isPublished})
-var sUpdateRuleInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleInput_clientToken})
-var sUpdateRuleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuleOutput, Members: &mUpdateRuleOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuleOutput})
-var sUpdateRuleOutput_ruleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleId", ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleOutput_ruleId})
-var sUpdateRuleOutput_ruleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleArn", ID: &i_RuleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleOutput_ruleArn})
-var sUpdateRuleOutput_ruleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleName", ID: &i_RuleName, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleOutput_ruleName})
-var sUpdateRuleOutput_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iRuleFirewallType, Members: &mRuleFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRuleOutput_firewallType})
-var sUpdateRuleOutput_ruleType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleType", ID: &iRuleType, Members: &mRuleType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRuleOutput_ruleType})
-var sUpdateRuleOutput_ruleDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleOutput_ruleDescription})
-var sUpdateRuleOutput_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &i_JsonDocument, Type: smithy.ShapeTypeDocument, Ext: &eUpdateRuleOutput_configuration})
-var sUpdateRuleOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRuleOutput_status})
-var sUpdateRuleOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleOutput_version})
-var sUpdateRuleOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleOutput_updateToken})
-var sUpdateRuleOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateRuleOutput_isSnapshot})
-var sUpdateRuleOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateRuleOutput_hasPublishedVersion})
-var sUpdateRuleOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateRuleOutput_updatedAt})
-var sUpdateScopeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScopeInput, Members: &mUpdateScopeInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScopeInput})
-var sUpdateScopeInput_scopeIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeIdentifier", ID: &i_ScopeIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdateScopeInput_scopeIdentifier})
-var sUpdateScopeInput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eUpdateScopeInput_updateToken})
-var sUpdateScopeInput_scopeDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateScopeInput_scopeDescription})
-var sUpdateScopeInput_scopeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeConfiguration", ID: &iScopeConfiguration, Members: &mScopeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScopeInput_scopeConfiguration})
-var sUpdateScopeInput_isPublished = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPublished", ID: &i_IsPublished, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateScopeInput_isPublished})
-var sUpdateScopeInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eUpdateScopeInput_clientToken})
-var sUpdateScopeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScopeOutput, Members: &mUpdateScopeOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScopeOutput})
-var sUpdateScopeOutput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Type: smithy.ShapeTypeString, Ext: &eUpdateScopeOutput_scopeId})
-var sUpdateScopeOutput_scopeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeArn", ID: &i_ScopeArn, Type: smithy.ShapeTypeString, Ext: &eUpdateScopeOutput_scopeArn})
-var sUpdateScopeOutput_scopeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeName", ID: &i_ScopeName, Type: smithy.ShapeTypeString, Ext: &eUpdateScopeOutput_scopeName})
-var sUpdateScopeOutput_scopeDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateScopeOutput_scopeDescription})
-var sUpdateScopeOutput_scopeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeConfiguration", ID: &iScopeConfiguration, Members: &mScopeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScopeOutput_scopeConfiguration})
-var sUpdateScopeOutput_specializedScopeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "specializedScopeType", ID: &iSpecializedScopeType, Members: &mSpecializedScopeType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateScopeOutput_specializedScopeType})
-var sUpdateScopeOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateScopeOutput_status})
-var sUpdateScopeOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateScopeOutput_version})
-var sUpdateScopeOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eUpdateScopeOutput_updateToken})
-var sUpdateScopeOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateScopeOutput_isSnapshot})
-var sUpdateScopeOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateScopeOutput_hasPublishedVersion})
-var sUpdateScopeOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateScopeOutput_updatedAt})
-var sUpdateTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTemplateInput, Members: &mUpdateTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTemplateInput})
-var sUpdateTemplateInput_templateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateIdentifier", ID: &i_TemplateIdentifier, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateInput_templateIdentifier})
-var sUpdateTemplateInput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateInput_updateToken})
-var sUpdateTemplateInput_templateDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateInput_templateDescription})
-var sUpdateTemplateInput_associatedRuleList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedRuleList", ID: &i_RuleReferenceList, Members: &m_RuleReferenceList, Type: smithy.ShapeTypeList, Ext: &eUpdateTemplateInput_associatedRuleList})
-var sUpdateTemplateInput_isPublished = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPublished", ID: &i_IsPublished, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTemplateInput_isPublished})
-var sUpdateTemplateInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateInput_clientToken})
-var sUpdateTemplateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTemplateOutput, Members: &mUpdateTemplateOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTemplateOutput})
-var sUpdateTemplateOutput_templateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateId", ID: &i_TemplateId, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateOutput_templateId})
-var sUpdateTemplateOutput_templateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateArn", ID: &i_TemplateArn, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateOutput_templateArn})
-var sUpdateTemplateOutput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_TemplateName, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateOutput_templateName})
-var sUpdateTemplateOutput_templateDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateOutput_templateDescription})
-var sUpdateTemplateOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateTemplateOutput_status})
-var sUpdateTemplateOutput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_EntityVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateOutput_version})
-var sUpdateTemplateOutput_associatedRuleList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedRuleList", ID: &i_AssociatedRuleList, Members: &m_AssociatedRuleList, Type: smithy.ShapeTypeList, Ext: &eUpdateTemplateOutput_associatedRuleList})
-var sUpdateTemplateOutput_updateToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateToken", ID: &i_UpdateToken, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateOutput_updateToken})
-var sUpdateTemplateOutput_isSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSnapshot", ID: &i_IsSnapshot, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTemplateOutput_isSnapshot})
-var sUpdateTemplateOutput_hasPublishedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasPublishedVersion", ID: &i_HasPublishedVersion, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTemplateOutput_hasPublishedVersion})
-var sUpdateTemplateOutput_firewallType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firewallType", ID: &iTemplateFirewallType, Members: &mTemplateFirewallType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateTemplateOutput_firewallType})
-var sUpdateTemplateOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateTemplateOutput_updatedAt})
+var sDay4 = s(&iDay4, nil, &t1, kO, &eDay4)
+var sMPst = s(&iMPst, nil, &t2, kO, &eMPst)
+var sszvs = s(&iszvs, nil, &t3, kO, &eszvs)
+var sjUB4 = s(&ijUB4, nil, &t4, kO, &ejUB4)
+var sbkne = s(&ibkne, nil, &t5, kO, &ebkne)
+var sCGCX = s(&iCGCX, nil, &t6, kO, &eCGCX)
+var sGowF = s(&iGowF, nil, &t7, kO, &eGowF)
+var sehCu = s(&iehCu, nil, &t8, kO, &eehCu)
+var swjq2 = s(&iwjq2, nil, &t9, kO, &ewjq2)
+var sUMPu = s(&iUMPu, nil, &t10, kO, &eUMPu)
+var sF488 = s(&iF488, nil, &t11, kO, &eF488)
+var socYy = s(&iocYy, nil, &t12, kO, &eocYy)
+var ssmFW = s(&ismFW, nil, &t13, kO, &esmFW)
+var slJYD = s(&ilJYD, nil, &t14, kO, &elJYD)
+var sPc73 = s(&iPc73, nil, &t15, kO, &ePc73)
+var sQq9W = s(&iQq9W, nil, &t16, kO, &eQq9W)
+var s5weS = s(&i5weS, nil, &t17, kO, &e5weS)
+var sBAAf = s(&iBAAf, nil, &t18, kO, &eBAAf)
+var sE2Gq = s(&iE2Gq, nil, &t19, kO, &eE2Gq)
+var sj9F0 = s(&ij9F0, nil, &t20, kO, &ej9F0)
+var slBfn = s(&ilBfn, nil, &t21, kO, &elBfn)
+var sqpgv = s(&iqpgv, nil, &t22, kO, &eqpgv)
+var so39m = s(&io39m, nil, &t23, kO, &eo39m)
+var sqHbm = s(&iqHbm, nil, &t24, kO, &eqHbm)
+var shYc3 = s(&ihYc3, nil, &t25, kO, &ehYc3)
+var sFl4J = s(&iFl4J, nil, &t26, kO, &eFl4J)
+var sSth9 = s(&iSth9, nil, &t27, kO, &eSth9)
+var sdixY = s(&idixY, nil, &t28, kO, &edixY)
+var sA37y = s(&iA37y, nil, &t29, kO, &eA37y)
+var syHNm = s(&iyHNm, nil, &t30, kO, &eyHNm)
+var spOmh = s(&ipOmh, nil, &t31, kO, &epOmh)
+var snUAg = s(&inUAg, nil, &t32, kO, &enUAg)
+var sJQ7G = s(&iJQ7G, nil, &t33, kO, &eJQ7G)
+var sFPIb = s(&iFPIb, nil, &t34, kO, &eFPIb)
+var svzg0 = s(&ivzg0, nil, &t35, kO, &evzg0)
+var s72lC = s(&i72lC, nil, &t36, kO, &e72lC)
+var sj63W = s(&ij63W, nil, &t37, kO, &ej63W)
+var sM9Sf = s(&iM9Sf, nil, &t38, kO, &eM9Sf)
+var sTT5D = s(&iTT5D, nil, &t39, kO, &eTT5D)
+var szo9M = s(&izo9M, nil, &t40, kO, &ezo9M)
+var sL8J2 = s(&iL8J2, nil, &t41, kO, &eL8J2)
+var sTF9d = s(&iTF9d, nil, &t42, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t43, kO, &edZFM)
+var szbpW = s(&izbpW, nil, &t44, kO, &ezbpW)
+var shW3G = s(&ihW3G, nil, &t45, kO, &ehW3G)
+var sHjA7 = s(&iHjA7, nil, &t46, kO, &eHjA7)
+var sGh6z = s(&iGh6z, nil, &t47, kO, &eGh6z)
+var sSWRT = s(&iSWRT, nil, &t48, kO, &eSWRT)
+var sMpDo = s(&iMpDo, nil, nil, kV, &eMpDo)
+var srhKV = s(&irhKV, &mrhKV, &t49, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sMQWz = s(&iMQWz, &mMQWz, nil, kU, &eMQWz)
+var sSiUb = f("includeAll", &pUnit, nil, nil, kT, &eSiUb)
+var s8Qiq = f("include", &iQtvW, &mQtvW, nil, kT, &e8Qiq)
+var sonDx = f("exclude", &iQtvW, &mQtvW, nil, kT, &eonDx)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var se5n1 = s(&ie5n1, &me5n1, nil, kL, &ee5n1)
+var s9Uku = f("member", &iB6R6, nil, nil, ks, &e9Uku)
+var s7V3s = s(&i7V3s, &m7V3s, nil, kL, &e7V3s)
+var scZuf = f("member", &iB6R6, nil, nil, ks, &ecZuf)
+var sgqQa = s(&igqQa, &mgqQa, nil, kT, &egqQa)
+var sZiFB = f("accountId", &iB6R6, nil, nil, ks, &eZiFB)
+var s1wIB = f("name", &isR7g, nil, &t50, ks, &e1wIB)
+var s6cRn = f("email", &irCZ3, nil, &t50, ks, &e6cRn)
+var s8e9U = s(&i8e9U, &m8e9U, nil, kL, &e8e9U)
+var s8u1e = f("member", &igqQa, &mgqQa, nil, kT, &e8u1e)
+var sQtvW = s(&iQtvW, &mQtvW, nil, kT, &eQtvW)
+var s26BK = f("accountIds", &i7V3s, &m7V3s, nil, kL, &e26BK)
+var sq2Wo = f("organizationalUnits", &i1gjB, &m1gjB, nil, kL, &eq2Wo)
+var s0gW0 = s(&i0gW0, &m0gW0, nil, kT, &e0gW0)
+var sxOVv = f("adminAccount", &iB6R6, nil, nil, ks, &exOVv)
+var sfcnl = f("priority", &inES0, nil, nil, ki, &efcnl)
+var sMCmD = f("adminScope", &iVJRS, &mVJRS, nil, kT, &eMCmD)
+var sDyaL = f("status", &imJ5k, &mmJ5k, nil, ke, &eDyaL)
+var smJ5k = s(&imJ5k, &mmJ5k, nil, ke, &emJ5k)
+var sWRFV = f("ONBOARDED", &pUnit, nil, nil, kT, &eWRFV)
+var sGVZl = f("OFFBOARDED", &pUnit, nil, nil, kT, &eGVZl)
+var s7OXh = s(&i7OXh, &m7OXh, nil, kT, &e7OXh)
+var sQWh8 = f("accountId", &iB6R6, nil, nil, ks, &eQWh8)
+var sWxsz = f("priority", &inES0, nil, nil, ki, &eWxsz)
+var sGFgh = f("name", &icsYl, nil, &t50, ks, &eGFgh)
+var s0u3d = f("email", &iBE5R, nil, &t50, ks, &e0u3d)
+var sNaN6 = s(&iNaN6, &mNaN6, nil, kL, &eNaN6)
+var sbvCH = f("member", &i7OXh, &m7OXh, nil, kT, &ebvCH)
+var sA3KC = s(&iA3KC, &mA3KC, nil, kT, &eA3KC)
+var s61qv = f("allFirewallTypesEnabled", &pBoolean, nil, nil, kz, &e61qv)
+var sQbPv = f("firewallTypes", &igJkG, &mgJkG, nil, kL, &eQbPv)
+var snES0 = s(&inES0, nil, nil, ki, &enES0)
+var sVJRS = s(&iVJRS, &mVJRS, nil, kT, &eVJRS)
+var shLfS = f("scopeFilter", &iMxJz, &mMxJz, nil, kU, &ehLfS)
+var sEnee = f("firewallTypeScope", &iA3KC, &mA3KC, nil, kT, &eEnee)
+var sMxJz = s(&iMxJz, &mMxJz, nil, kU, &eMxJz)
+var swAOb = f("includeAll", &pUnit, nil, nil, kT, &ewAOb)
+var sM9rM = f("includeOnly", &i693l, &m693l, nil, kT, &eM9rM)
+var sVZ5y = f("excludeOnly", &i693l, &m693l, nil, kT, &eVZ5y)
+var scClP = s(&icClP, &mcClP, nil, kU, &ecClP)
+var smHEO = f("includeAll", &pUnit, nil, nil, kT, &emHEO)
+var szSgY = f("includeOnly", &iRDY6, &mRDY6, nil, kT, &ezSgY)
+var sr4xi = f("excludeOnly", &iRDY6, &mRDY6, nil, kT, &er4xi)
+var sh075 = s(&ih075, &mh075, nil, kT, &eh075)
+var siEXH = f("scopeFilter", &icClP, &mcClP, nil, kU, &eiEXH)
+var sQMVw = f("firewallTypeScope", &iA3KC, &mA3KC, nil, kT, &eQMVw)
+var s693l = s(&i693l, &m693l, nil, kT, &e693l)
+var sOwMC = f("accounts", &i8e9U, &m8e9U, nil, kL, &eOwMC)
+var s0DMH = f("organizationalUnits", &iTMve, &mTMve, nil, kL, &e0DMH)
+var sRDY6 = s(&iRDY6, &mRDY6, nil, kT, &eRDY6)
+var sbt5T = f("accounts", &ie5n1, &me5n1, nil, kL, &ebt5T)
+var smbWN = f("organizationalUnits", &iKc4p, &mKc4p, nil, kL, &embWN)
+var sK0KK = s(&iK0KK, &mK0KK, nil, kT, &eK0KK)
+var smBf7 = f("scheme", &io9Op, &mo9Op, nil, ke, &emBf7)
+var szpbr = f("ipAddressType", &i13cx, &m13cx, nil, ke, &ezpbr)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sqDJv = s(&iqDJv, &mqDJv, nil, kT, &eqDJv)
+var sgJoZ = f("policyArn", &iE8uE, nil, nil, ks, &egJoZ)
+var se88B = s(&ie88B, &me88B, nil, kL, &ee88B)
+var sltPf = f("member", &iqDJv, &mqDJv, nil, kT, &eltPf)
+var svhq9 = s(&ivhq9, &mvhq9, nil, kT, &evhq9)
+var s2IgY = f("ruleArn", &iT5Y6, nil, nil, ks, &e2IgY)
+var s1REb = s(&i1REb, &m1REb, nil, kL, &e1REb)
+var skah3 = f("member", &ivhq9, &mvhq9, nil, kT, &ekah3)
+var s4SnZ = s(&i4SnZ, &m4SnZ, nil, kT, &e4SnZ)
+var sR1Ty = f("scopeArn", &i37Jd, nil, nil, ks, &eR1Ty)
+var sz8P4 = s(&iz8P4, &mz8P4, nil, kL, &ez8P4)
+var sdAX0 = f("member", &i4SnZ, &m4SnZ, nil, kT, &edAX0)
+var sNE7J = s(&iNE7J, &mNE7J, nil, kL, &eNE7J)
+var sycuV = f("member", &iEtiT, &mEtiT, nil, kU, &eycuV)
+var sEtiT = s(&iEtiT, &mEtiT, nil, kU, &eEtiT)
+var sAIcM = f("templateArn", &iLgdn, nil, nil, ks, &eAIcM)
+var seepD = f("ruleArn", &iT5Y6, nil, nil, ks, &eeepD)
+var sqT8Y = s(&iqT8Y, &mqT8Y, nil, kT, &eqT8Y)
+var sZMCp = f("configurationName", &pString, nil, nil, ks, &eZMCp)
+var sdF1i = f("expectedValue", &pString, nil, nil, ks, &edF1i)
+var sEbzm = f("actualValue", &pString, nil, nil, ks, &eEbzm)
+var sw6d2 = s(&iw6d2, &mw6d2, nil, kL, &ew6d2)
+var suofO = f("member", &iqT8Y, &mqT8Y, nil, kT, &euofO)
+var srXRE = s(&irXRE, &mrXRE, &t51, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sYWVz = s(&iYWVz, &mYWVz, nil, ke, &eYWVz)
+var sorxw = f("IN_EFFECT", &pUnit, nil, nil, kT, &eorxw)
+var sczYb = f("SUPERSEDED", &pUnit, nil, nil, kT, &eczYb)
+var s3KHP = s(&i3KHP, nil, &t52, kt, &e3KHP)
+var s9MUv = s(&i9MUv, &m9MUv, nil, ke, &e9MUv)
+var seau6 = f("FLEXIBLE", &pUnit, nil, nil, kT, &eeau6)
+var sAIMV = f("BIDIRECTIONAL", &pUnit, nil, nil, kT, &eAIMV)
+var sIWnW = f("OUTBOUND_ONLY", &pUnit, nil, nil, kT, &eIWnW)
+var s0wPH = s(&i0wPH, nil, nil, ks, &e0wPH)
+var sj6ur = s(&ij6ur, &mj6ur, nil, kL, &ej6ur)
+var sQWeC = f("member", &ic9eP, nil, nil, ks, &eQWeC)
+var s6RCV = s(&i6RCV, &m6RCV, nil, kT, &e6RCV)
+var sbQbZ = f("enableCrossAccountVisibility", &ica18, nil, nil, kz, &ebQbZ)
+var sGYTA = s(&iGYTA, &mGYTA, nil, kT, &eGYTA)
+var sryy9 = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &eryy9)
+var sItjQ = f("policyArns", &iIfJI, &mIfJI, nil, kL, &eItjQ)
+var sEXwm = f("inScopeResourceTypes", &iFEvA, &mFEvA, nil, kL, &eEXwm)
+var sNMfk = s(&iNMfk, &mNMfk, nil, kL, &eNMfk)
+var suEF0 = f("member", &iGYTA, &mGYTA, nil, kT, &euEF0)
+var s0tVl = s(&i0tVl, nil, nil, ks, &e0tVl)
+var skEu1 = s(&ikEu1, nil, nil, ks, &ekEu1)
+var sl7SW = s(&il7SW, nil, nil, ks, &el7SW)
+var sIfJI = s(&iIfJI, &mIfJI, nil, kL, &eIfJI)
+var sCeXF = f("member", &iE8uE, nil, nil, ks, &eCeXF)
+var sFEvA = s(&iFEvA, &mFEvA, nil, kL, &eFEvA)
+var sFna6 = f("member", &iZPaF, &mZPaF, nil, ke, &eFna6)
+var sEAG6 = s(&iEAG6, &mEAG6, nil, kT, &eEAG6)
+var sxuUa = f("deploymentId", &i0tVl, nil, nil, ks, &exuUa)
+var sr9X0 = f("deploymentArn", &i0wPH, nil, nil, ks, &er9X0)
+var sinip = f("deploymentName", &il7SW, nil, nil, ks, &einip)
+var sNCB3 = f("status", &iB6xH, &mB6xH, nil, ke, &eNCB3)
+var sKdwJ = f("version", &itqDY, nil, nil, ks, &eKdwJ)
+var sC08A = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eC08A)
+var sFp49 = f("updatedAt", &i3KHP, nil, &t53, kt, &eFp49)
+var sUuvp = s(&iUuvp, &mUuvp, nil, kL, &eUuvp)
+var sAmhW = f("member", &iEAG6, &mEAG6, nil, kT, &eAmhW)
+var szJ7b = s(&izJ7b, &mzJ7b, nil, kT, &ezJ7b)
+var syGKb = f("code", &pString, nil, nil, ks, &eyGKb)
+var s6lt9 = f("policyArn", &iE8uE, nil, nil, ks, &e6lt9)
+var sYopw = f("message", &pString, nil, nil, ks, &eYopw)
+var sf5lM = s(&if5lM, &mf5lM, nil, kL, &ef5lM)
+var sfeaS = f("member", &izJ7b, &mzJ7b, nil, kT, &efeaS)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sca18 = s(&ica18, nil, nil, kz, &eca18)
+var sB6xH = s(&iB6xH, &mB6xH, nil, ke, &eB6xH)
+var stllW = f("DRAFT", &pUnit, nil, nil, kT, &etllW)
+var sGGm1 = f("ACTIVE", &pUnit, nil, nil, kT, &eGGm1)
+var s1wcU = f("DISABLED", &pUnit, nil, nil, kT, &e1wcU)
+var skBl0 = s(&ikBl0, &mkBl0, nil, ke, &ekBl0)
+var sIaSl = f("ACTIVE", &pUnit, nil, nil, kT, &eIaSl)
+var smmCo = f("DRAFT", &pUnit, nil, nil, kT, &emmCo)
+var sasnt = f("DISABLED", &pUnit, nil, nil, kT, &easnt)
+var stqDY = s(&itqDY, nil, nil, ks, &etqDY)
+var sLRjZ = s(&iLRjZ, &mLRjZ, nil, ke, &eLRjZ)
+var sYf4i = f("RETROFIT", &pUnit, nil, nil, kT, &eYf4i)
+var sRgHM = f("OVERRIDE_ASSOCIATION", &pUnit, nil, nil, kT, &eRgHM)
+var sCQmJ = f("NO_REMEDIATION", &pUnit, nil, nil, kT, &eCQmJ)
+var sghNI = s(&ighNI, &mghNI, nil, kU, &eghNI)
+var ssgZ0 = f("missingFirewall", &pString, nil, nil, ks, &esgZ0)
+var sgUOC = f("invalidFirewall", &iVU4c, &mVU4c, nil, kT, &egUOC)
+var s8B1Z = f("invalidResource", &iHOlr, &mHOlr, nil, kM, &e8B1Z)
+var sgJkG = s(&igJkG, &mgJkG, nil, kL, &egJkG)
+var sdHzD = f("member", &ig8Qd, &mg8Qd, nil, ke, &edHzD)
+var sWxYO = s(&iWxYO, nil, nil, kz, &eWxYO)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var siveH = s(&iiveH, &miveH, nil, kT, &eiveH)
+var sfCob = f("defaultSubnetConnectivity", &i9MUv, &m9MUv, nil, ke, &efCob)
+var sHc5m = f("subnetConnectivityOverrides", &iItvE, &mItvE, nil, kL, &eHc5m)
+var sw1MU = s(&iw1MU, &mw1MU, &t54, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sVU4c = s(&iVU4c, &mVU4c, nil, kT, &eVU4c)
+var sqpPy = f("incorrectSingleValueConfigurations", &iw6d2, &mw6d2, nil, kL, &eqpPy)
+var s4TnR = f("missingAppendableConfigurationValues", &iw6d2, &mw6d2, nil, kL, &e4TnR)
+var simbQ = f("unexpectedAppendableConfigurationValues", &iw6d2, &mw6d2, nil, kL, &eimbQ)
+var sam5a = f("incorrectAppendableConfigurationOrder", &iw6d2, &mw6d2, nil, kL, &eam5a)
+var sR780 = f("missingMergeableConfigurationValues", &iw6d2, &mw6d2, nil, kL, &eR780)
+var s2y9T = f("unexpectedMergeableConfigurationValues", &iw6d2, &mw6d2, nil, kL, &e2y9T)
+var sWRfA = s(&iWRfA, &mWRfA, nil, kT, &eWRfA)
+var sRmNS = f("resourceId", &pString, nil, nil, ks, &eRmNS)
+var sFGPa = f("expectedValue", &pString, nil, nil, ks, &eFGPa)
+var s2ydZ = f("actualValue", &pString, nil, nil, ks, &e2ydZ)
+var s3rLx = s(&i3rLx, &m3rLx, nil, kL, &e3rLx)
+var sntve = f("member", &iWRfA, &mWRfA, nil, kT, &entve)
+var sHOlr = s(&iHOlr, &mHOlr, nil, kM, &eHOlr)
+var sTeoY = f("key", &iZPaF, &mZPaF, nil, ke, &eTeoY)
+var sGerj = f("value", &i3rLx, &m3rLx, nil, kL, &eGerj)
+var s13cx = s(&i13cx, &m13cx, nil, ke, &e13cx)
+var sl5bP = f("IPV4", &pUnit, nil, nil, kT, &el5bP)
+var sJk9K = f("DUALSTACK", &pUnit, nil, nil, kT, &eJk9K)
+var sne7a = f("DUALSTACK_WITHOUT_PUBLIC_IPV4", &pUnit, nil, nil, kT, &ene7a)
+var sDttQ = s(&iDttQ, nil, nil, kz, &eDttQ)
+var sLwCB = s(&iLwCB, nil, nil, kz, &eLwCB)
+var sy0H2 = s(&iy0H2, nil, nil, kd, &ey0H2)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sBnvg = s(&iBnvg, &mBnvg, nil, kT, &eBnvg)
+var s0eMZ = f("reason", &pString, nil, nil, ks, &e0eMZ)
+var soxxJ = s(&ioxxJ, nil, nil, ks, &eoxxJ)
+var s7sZe = s(&i7sZe, nil, nil, ks, &e7sZe)
+var sKc4p = s(&iKc4p, &mKc4p, nil, kL, &eKc4p)
+var sbevF = f("member", &i7sZe, nil, nil, ks, &ebevF)
+var s1gjB = s(&i1gjB, &m1gjB, nil, kL, &e1gjB)
+var sARIP = f("member", &ioxxJ, nil, nil, ks, &eARIP)
+var szCWr = s(&izCWr, &mzCWr, nil, kT, &ezCWr)
+var siTWl = f("ouId", &i7sZe, nil, nil, ks, &eiTWl)
+var sreux = f("name", &pString, nil, nil, ks, &ereux)
+var sTMve = s(&iTMve, &mTMve, nil, kL, &eTMve)
+var sxOst = f("member", &izCWr, &mzCWr, nil, kT, &exOst)
+var sTij4 = s(&iTij4, &mTij4, nil, kM, &eTij4)
+var se7CO = f("key", &ig8Qd, &mg8Qd, nil, ke, &ee7CO)
+var sLnTu = f("value", &ighNI, &mghNI, nil, kU, &eLnTu)
+var sB7wm = s(&iB7wm, &mB7wm, nil, kU, &eB7wm)
+var sbPsF = f("reasons", &iTij4, &mTij4, nil, kM, &ebPsF)
+var suW61 = f("notVisible", &iBnvg, &mBnvg, nil, kT, &euW61)
+var sE8uE = s(&iE8uE, nil, nil, ks, &eE8uE)
+var sPkMm = s(&iPkMm, &mPkMm, nil, kT, &ePkMm)
+var soHyr = f("remediationEnabled", &iS9rV, nil, nil, kz, &eoHyr)
+var stxfo = f("resourcesCleanUp", &ie2tk, nil, nil, kz, &etxfo)
+var sWVwb = f("wafConfig", &ixIak, &mxIak, nil, kT, &eWVwb)
+var s5kOz = f("igwFirewallConfig", &iiveH, &miveH, nil, kT, &e5kOz)
+var sg8Qd = s(&ig8Qd, &mg8Qd, nil, ke, &eg8Qd)
+var stSJe = f("WAF", &pUnit, nil, nil, kT, &etSJe)
+var ssUk9 = f("SHIELD_ADVANCED", &pUnit, nil, nil, kT, &esUk9)
+var sS4Je = f("IGW_FIREWALL", &pUnit, nil, nil, kT, &eS4Je)
+var sIkLb = s(&iIkLb, nil, nil, ks, &eIkLb)
+var svnhA = s(&ivnhA, nil, nil, ks, &evnhA)
+var s6xO3 = s(&i6xO3, nil, nil, ks, &e6xO3)
+var sYgwU = s(&iYgwU, &mYgwU, nil, kT, &eYgwU)
+var sGcqb = f("policyIdentifier", &ivnhA, nil, nil, ks, &eGcqb)
+var seb35 = s(&ieb35, &meb35, nil, kL, &eeb35)
+var sdj7w = f("member", &iYgwU, &mYgwU, nil, kT, &edj7w)
+var sz3El = s(&iz3El, &mz3El, nil, kT, &ez3El)
+var sXzLW = f("policyId", &iIkLb, nil, nil, ks, &eXzLW)
+var sra2t = f("policyArn", &iE8uE, nil, nil, ks, &era2t)
+var swHfE = f("policyName", &i6xO3, nil, nil, ks, &ewHfE)
+var s8WIg = f("status", &iB6xH, &mB6xH, nil, ke, &e8WIg)
+var sImw8 = f("version", &itqDY, nil, nil, ks, &eImw8)
+var sbt3T = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &ebt3T)
+var ssR5H = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &esR5H)
+var sV9Ps = f("priority", &i4Jsi, nil, nil, ki, &eV9Ps)
+var sVs0d = f("updatedAt", &i3KHP, nil, &t53, kt, &eVs0d)
+var sVYWU = s(&iVYWU, &mVYWU, nil, kL, &eVYWU)
+var sEgPk = f("member", &iz3El, &mz3El, nil, kT, &eEgPk)
+var s4Jsi = s(&i4Jsi, nil, nil, ki, &e4Jsi)
+var sS9rV = s(&iS9rV, nil, nil, kz, &eS9rV)
+var sCxtS = s(&iCxtS, &mCxtS, nil, kT, &eCxtS)
+var slbh8 = f("issueType", &pString, nil, nil, ks, &elbh8)
+var sW36F = f("message", &pString, nil, nil, ks, &eW36F)
+var s8VAq = f("correctiveAction", &pString, nil, nil, ks, &e8VAq)
+var srEj2 = s(&irEj2, &mrEj2, nil, kM, &erEj2)
+var sqent = f("key", &ig8Qd, &mg8Qd, nil, ke, &eqent)
+var sYhtD = f("value", &iCxtS, &mCxtS, nil, kT, &eYhtD)
+var s0NZF = s(&i0NZF, &m0NZF, nil, kU, &e0NZF)
+var s9ZTm = f("issues", &irEj2, &mrEj2, nil, kM, &e9ZTm)
+var skl0R = f("notVisible", &iBnvg, &mBnvg, nil, kT, &ekl0R)
+var s2wrj = s(&i2wrj, &m2wrj, nil, kL, &e2wrj)
+var sl0QT = f("member", &ic9eP, nil, nil, ks, &el0QT)
+var sVljc = s(&iVljc, &mVljc, nil, kT, &eVljc)
+var s3mQQ = f("arn", &ic9eP, nil, nil, ks, &e3mQQ)
+var seH6w = f("resourceType", &iHHFt, &mHHFt, nil, ke, &eeH6w)
+var sCly4 = s(&iCly4, &mCly4, nil, kL, &eCly4)
+var sgnsa = f("member", &iVljc, &mVljc, nil, kT, &egnsa)
+var sbkpm = s(&ibkpm, &mbkpm, nil, kT, &ebkpm)
+var srrIJ = f("resourceArn", &ic9eP, nil, nil, ks, &errIJ)
+var smAou = f("entityType", &iHHFt, &mHHFt, nil, ke, &emAou)
+var s0ga0 = f("entityArn", &ic9eP, nil, nil, ks, &e0ga0)
+var sA6Rm = f("resourceOwnerAccountId", &iB6R6, nil, nil, ks, &eA6Rm)
+var sihco = f("resourceType", &iZPaF, &mZPaF, nil, ke, &eihco)
+var sUzrQ = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &eUzrQ)
+var sRIdc = f("coverageStatus", &iYWVz, &mYWVz, nil, ke, &eRIdc)
+var sS4bQ = f("deploymentArns", &ij6ur, &mj6ur, nil, kL, &eS4bQ)
+var sMXFo = f("updatedAt", &i3KHP, nil, &t53, kt, &eMXFo)
+var sptGu = s(&iptGu, &mptGu, nil, kL, &eptGu)
+var sCroG = f("member", &ibkpm, &mbkpm, nil, kT, &eCroG)
+var sTJRK = s(&iTJRK, &mTJRK, nil, kU, &eTJRK)
+var spu5P = f("tags", &i5fqj, &m5fqj, nil, kM, &epu5P)
+var spWTP = f("albConfig", &iK0KK, &mK0KK, nil, kT, &epWTP)
+var sPXC9 = s(&iPXC9, nil, nil, ks, &ePXC9)
+var sjfcX = s(&ijfcX, &mjfcX, nil, kU, &ejfcX)
+var s3x4n = f("criteria", &iTJRK, &mTJRK, nil, kU, &e3x4n)
+var smQaV = f("and", &iJiab, &mJiab, nil, kL, &emQaV)
+var sHY2I = f("or", &iJiab, &mJiab, nil, kL, &eHY2I)
+var sClhd = f("not", &ijfcX, nil, nil, kU, &eClhd)
+var sJiab = s(&iJiab, &mJiab, nil, kL, &eJiab)
+var sMR1J = f("member", &ijfcX, nil, nil, kU, &eMR1J)
+var svunP = s(&ivunP, &mvunP, &t55, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var se2tk = s(&ie2tk, nil, nil, kz, &ee2tk)
+var sqzqr = s(&iqzqr, &mqzqr, nil, kT, &eqzqr)
+var sUrgo = f("includeAll", &pBoolean, nil, nil, kz, &eUrgo)
+var sYA1F = f("include", &ir0AV, &mr0AV, nil, kT, &eYA1F)
+var s9F3A = f("exclude", &ir0AV, &mr0AV, nil, kT, &e9F3A)
+var ssGBd = s(&isGBd, &msGBd, nil, kM, &esGBd)
+var sg4ox = f("key", &iZPaF, &mZPaF, nil, ke, &eg4ox)
+var srifF = f("value", &iqzqr, &mqzqr, nil, kT, &erifF)
+var sr0AV = s(&ir0AV, &mr0AV, nil, kT, &er0AV)
+var s6nPg = f("explicitArns", &i2wrj, &m2wrj, nil, kL, &e6nPg)
+var spzyw = f("expression", &ijfcX, &mjfcX, nil, kU, &epzyw)
+var sT7Vz = s(&iT7Vz, &mT7Vz, nil, kT, &eT7Vz)
+var sS0Tl = f("synchronizationStatus", &iMg2r, &mMg2r, nil, ke, &eS0Tl)
+var scP55 = f("accountId", &iB6R6, nil, nil, ks, &ecP55)
+var sr5u6 = f("resourceArn", &ic9eP, nil, nil, ks, &er5u6)
+var slsKC = f("deploymentArn", &i0wPH, nil, nil, ks, &elsKC)
+var sUUhK = f("resourceType", &i7i0o, &m7i0o, nil, ke, &eUUhK)
+var sy0PD = f("updatedAt", &i3KHP, nil, &t53, kt, &ey0PD)
+var soikH = f("outOfSyncReasons", &iB7wm, &mB7wm, nil, kU, &eoikH)
+var sJgoS = f("remediationIssues", &i0NZF, &m0NZF, nil, kU, &eJgoS)
+var sAHda = f("evaluatedAt", &i3KHP, nil, &t53, kt, &eAHda)
+var snMDL = s(&inMDL, &mnMDL, nil, kL, &enMDL)
+var sgEo7 = f("member", &iT7Vz, &mT7Vz, nil, kT, &egEo7)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sletW = f("APIGW", &pUnit, nil, nil, kT, &eletW)
+var sxY5Z = f("CFD", &pUnit, nil, nil, kT, &exY5Z)
+var sA0rZ = f("EIP", &pUnit, nil, nil, kT, &eA0rZ)
+var s9y1O = f("ALB", &pUnit, nil, nil, kT, &e9y1O)
+var siWGj = f("CLB", &pUnit, nil, nil, kT, &eiWGj)
+var sbqAv = f("WAF_V2_WEBACL", &pUnit, nil, nil, kT, &ebqAv)
+var sICJV = f("SHIELD_PROTECTION", &pUnit, nil, nil, kT, &eICJV)
+var s7z6E = f("SHIELDREGIONAL_PROTECTION", &pUnit, nil, nil, kT, &e7z6E)
+var seYk8 = f("VPC", &pUnit, nil, nil, kT, &eeYk8)
+var sT5Y6 = s(&iT5Y6, nil, nil, ks, &eT5Y6)
+var sTs3C = s(&iTs3C, &mTs3C, nil, ke, &eTs3C)
+var sZTui = f("WAF", &pUnit, nil, nil, kT, &eZTui)
+var sIf66 = f("IGW_FIREWALL", &pUnit, nil, nil, kT, &eIf66)
+var s64TD = s(&i64TD, nil, nil, ks, &e64TD)
+var slcnI = s(&ilcnI, nil, nil, ks, &elcnI)
+var sTzsn = s(&iTzsn, nil, nil, ks, &eTzsn)
+var sxrYB = s(&ixrYB, &mxrYB, nil, kT, &exrYB)
+var sNeDd = f("ruleIdentifier", &ilcnI, nil, nil, ks, &eNeDd)
+var soiFh = s(&ioiFh, &moiFh, nil, kL, &eoiFh)
+var sEYi6 = f("member", &ixrYB, &mxrYB, nil, kT, &eEYi6)
+var s0uSj = s(&i0uSj, &m0uSj, nil, kT, &e0uSj)
+var sb014 = f("ruleId", &i64TD, nil, nil, ks, &eb014)
+var swrJu = f("ruleArn", &iT5Y6, nil, nil, ks, &ewrJu)
+var sE4uK = f("ruleName", &iTzsn, nil, nil, ks, &eE4uK)
+var scEj2 = f("firewallType", &iTs3C, &mTs3C, nil, ke, &ecEj2)
+var sUZ7o = f("ruleType", &iHlDO, &mHlDO, nil, ke, &eUZ7o)
+var srIBS = f("status", &iB6xH, &mB6xH, nil, ke, &erIBS)
+var sC2yw = f("version", &itqDY, nil, nil, ks, &eC2yw)
+var saBQi = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eaBQi)
+var sYad1 = f("updatedAt", &i3KHP, nil, &t53, kt, &eYad1)
+var sSXzu = s(&iSXzu, &mSXzu, nil, kL, &eSXzu)
+var seRq2 = f("member", &i0uSj, &m0uSj, nil, kT, &eeRq2)
+var sHlDO = s(&iHlDO, &mHlDO, nil, ke, &eHlDO)
+var sawm3 = f("CONFIGURATION", &pUnit, nil, nil, kT, &eawm3)
+var sG8nl = f("INSPECTION", &pUnit, nil, nil, kT, &eG8nl)
+var so9Op = s(&io9Op, &mo9Op, nil, ke, &eo9Op)
+var spmoq = f("INTERNET_FACING", &pUnit, nil, nil, kT, &epmoq)
+var sSkCx = f("INTERNAL", &pUnit, nil, nil, kT, &eSkCx)
+var s37Jd = s(&i37Jd, nil, nil, ks, &e37Jd)
+var sOdPl = s(&iOdPl, &mOdPl, nil, kT, &eOdPl)
+var sNnNF = f("accountFilter", &iMQWz, &mMQWz, nil, kU, &eNnNF)
+var snfU9 = f("resourceScopes", &isGBd, &msGBd, nil, kM, &enfU9)
+var s7uEO = s(&i7uEO, nil, nil, ks, &e7uEO)
+var sogCX = s(&iogCX, nil, nil, ks, &eogCX)
+var sWlAH = s(&iWlAH, nil, nil, ks, &eWlAH)
+var stDlI = s(&itDlI, &mtDlI, nil, kT, &etDlI)
+var sGBeF = f("scopeIdentifier", &iogCX, nil, nil, ks, &eGBeF)
+var sKr0G = s(&iKr0G, &mKr0G, nil, kL, &eKr0G)
+var svFCe = f("member", &itDlI, &mtDlI, nil, kT, &evFCe)
+var sZPaF = s(&iZPaF, &mZPaF, nil, ke, &eZPaF)
+var s8rSZ = f("APIGW", &pUnit, nil, nil, kT, &e8rSZ)
+var soQtW = f("CFD", &pUnit, nil, nil, kT, &eoQtW)
+var sB5Uf = f("EIP", &pUnit, nil, nil, kT, &eB5Uf)
+var s8Mht = f("ALB", &pUnit, nil, nil, kT, &e8Mht)
+var sphjh = f("CLB", &pUnit, nil, nil, kT, &ephjh)
+var sCU4E = f("VPC", &pUnit, nil, nil, kT, &eCU4E)
+var sq3cO = f("SUBNET", &pUnit, nil, nil, kT, &eq3cO)
+var srNiW = s(&irNiW, &mrNiW, nil, kT, &erNiW)
+var sdzaR = f("scopeId", &i7uEO, nil, nil, ks, &edzaR)
+var smbBh = f("scopeArn", &i37Jd, nil, nil, ks, &embBh)
+var sTww8 = f("scopeName", &iWlAH, nil, nil, ks, &eTww8)
+var sSVmG = f("specializedScopeType", &iKS5N, &mKS5N, nil, ke, &eSVmG)
+var sMoFa = f("status", &iB6xH, &mB6xH, nil, ke, &eMoFa)
+var sde9l = f("version", &itqDY, nil, nil, ks, &ede9l)
+var spXRJ = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &epXRJ)
+var sZCcS = f("updatedAt", &i3KHP, nil, &t53, kt, &eZCcS)
+var scLRk = s(&icLRk, &mcLRk, nil, kL, &ecLRk)
+var sQzKc = f("member", &irNiW, &mrNiW, nil, kT, &eQzKc)
+var srCZ3 = s(&irCZ3, nil, &t56, ks, &erCZ3)
+var ssR7g = s(&isR7g, nil, &t56, ks, &esR7g)
+var sBE5R = s(&iBE5R, nil, &t56, ks, &eBE5R)
+var scsYl = s(&icsYl, nil, &t56, ks, &ecsYl)
+var soSOf = s(&ioSOf, nil, &t56, ks, &eoSOf)
+var s0a0b = s(&i0a0b, &m0a0b, &t57, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var sHHFt = s(&iHHFt, &mHHFt, nil, ke, &eHHFt)
+var sv3Nx = f("RULE", &pUnit, nil, nil, kT, &ev3Nx)
+var smzCC = f("TEMPLATE", &pUnit, nil, nil, kT, &emzCC)
+var sHNZZ = f("POLICY", &pUnit, nil, nil, kT, &eHNZZ)
+var sgiRZ = f("DEPLOYMENT", &pUnit, nil, nil, kT, &egiRZ)
+var suv3i = f("SCOPE", &pUnit, nil, nil, kT, &euv3i)
+var sywKk = s(&iywKk, &mywKk, &t58, kT, &eywKk)
+var slNco = f("message", &pString, nil, nil, ks, &elNco)
+var sqDxi = f("retryAfterSeconds", &pInteger, nil, nil, ki, &eqDxi)
+var sKS5N = s(&iKS5N, &mKS5N, nil, ke, &eKS5N)
+var sLrF6 = f("IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE", &pUnit, nil, nil, kT, &eLrF6)
+var s5fqj = s(&i5fqj, &m5fqj, nil, kM, &e5fqj)
+var sitSt = f("key", &pString, nil, nil, ks, &eitSt)
+var sSF18 = f("value", &pString, nil, nil, ks, &eSF18)
+var s6iPM = s(&i6iPM, &m6iPM, nil, ke, &e6iPM)
+var sa3Dc = f("FLEXIBLE", &pUnit, nil, nil, kT, &ea3Dc)
+var sdWdf = f("BIDIRECTIONAL", &pUnit, nil, nil, kT, &edWdf)
+var s1GJm = f("OUTBOUND_ONLY", &pUnit, nil, nil, kT, &e1GJm)
+var sTiKe = f("EXCLUDE", &pUnit, nil, nil, kT, &eTiKe)
+var sfcN9 = s(&ifcN9, &mfcN9, nil, kT, &efcN9)
+var srXvR = f("connectivityType", &i6iPM, &m6iPM, nil, ke, &erXvR)
+var sHOp4 = f("scopes", &iQy3t, &mQy3t, nil, kL, &eHOp4)
+var sItvE = s(&iItvE, &mItvE, nil, kL, &eItvE)
+var sb50j = f("member", &ifcN9, &mfcN9, nil, kT, &eb50j)
+var sQy3t = s(&iQy3t, &mQy3t, nil, kL, &eQy3t)
+var stYoj = f("member", &ic9eP, nil, nil, ks, &etYoj)
+var sMg2r = s(&iMg2r, &mMg2r, nil, ke, &eMg2r)
+var soqe4 = f("IN_SYNC", &pUnit, nil, nil, kT, &eoqe4)
+var sM82Q = f("OUT_OF_SYNC", &pUnit, nil, nil, kT, &eM82Q)
+var sPDBo = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &ePDBo)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sC7qp = s(&iC7qp, &mC7qp, &t59, kT, &eC7qp)
+var sebA9 = f("message", &pString, nil, nil, ks, &eebA9)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sPpRm = s(&iPpRm, &mPpRm, nil, kL, &ePpRm)
+var sAvGq = f("member", &iiXs4, &miXs4, nil, kU, &eAvGq)
+var sLgdn = s(&iLgdn, nil, nil, ks, &eLgdn)
+var sruBJ = s(&iruBJ, &mruBJ, nil, ke, &eruBJ)
+var sPtpn = f("WAF", &pUnit, nil, nil, kT, &ePtpn)
+var suf0j = f("IGW_FIREWALL", &pUnit, nil, nil, kT, &euf0j)
+var sMpzX = s(&iMpzX, nil, nil, ks, &eMpzX)
+var spzNS = s(&ipzNS, nil, nil, ks, &epzNS)
+var skExS = s(&ikExS, nil, nil, ks, &ekExS)
+var siXs4 = s(&iiXs4, &miXs4, nil, kU, &eiXs4)
+var sViGK = f("templateIdentifier", &ipzNS, nil, nil, ks, &eViGK)
+var s1Sti = f("ruleIdentifier", &ilcnI, nil, nil, ks, &e1Sti)
+var sWZrf = s(&iWZrf, &mWZrf, nil, ke, &eWZrf)
+var s08Iw = f("CUSTOMER", &pUnit, nil, nil, kT, &e08Iw)
+var sMzI9 = f("AWS", &pUnit, nil, nil, kT, &eMzI9)
+var s9t5S = s(&i9t5S, &m9t5S, nil, kT, &e9t5S)
+var sNm2G = f("templateId", &iMpzX, nil, nil, ks, &eNm2G)
+var sSzoJ = f("templateArn", &iLgdn, nil, nil, ks, &eSzoJ)
+var sW6n1 = f("templateName", &ikExS, nil, nil, ks, &eW6n1)
+var ssuyG = f("templateOwner", &iWZrf, &mWZrf, nil, ke, &esuyG)
+var sW3bb = f("status", &iB6xH, &mB6xH, nil, ke, &eW3bb)
+var s2a3f = f("version", &itqDY, nil, nil, ks, &e2a3f)
+var sqVV7 = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eqVV7)
+var sSXV6 = f("firewallType", &iruBJ, &mruBJ, nil, ke, &eSXV6)
+var smJH8 = f("updatedAt", &i3KHP, nil, &t53, kt, &emJH8)
+var sfOWT = s(&ifOWT, &mfOWT, nil, kL, &efOWT)
+var sdrgl = f("member", &i9t5S, &m9t5S, nil, kT, &edrgl)
+var sOkKV = s(&iOkKV, &mOkKV, &t60, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, nil, ki, &ezMF9)
+var s1AuW = s(&i1AuW, nil, nil, ks, &e1AuW)
+var sOfYK = s(&iOfYK, &mOfYK, &t59, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var skWR2 = f("ACCOUNT_NOT_ONBOARDED", &pUnit, nil, nil, kT, &ekWR2)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sxIak = s(&ixIak, &mxIak, nil, kT, &exIak)
+var sk9Jw = f("existingCustomerWebACLResolution", &iLRjZ, &mLRjZ, nil, ke, &ek9Jw)
+var soLsL = f("conflictResolution", &iJsEZ, &mJsEZ, nil, ke, &eoLsL)
+var sWNGa = s(&iWNGa, &mWNGa, nil, ke, &eWNGa)
+var sD6fG = f("DEFAULT_ACTION", &pUnit, nil, nil, kT, &eD6fG)
+var syTkO = f("VISIBILITY_CONFIG", &pUnit, nil, nil, kT, &eyTkO)
+var sKiXe = f("CAPTCHA_CONFIG", &pUnit, nil, nil, kT, &eKiXe)
+var st60u = f("CHALLENGE_CONFIG", &pUnit, nil, nil, kT, &et60u)
+var s6PMO = f("CUSTOM_RESPONSE_BODIES", &pUnit, nil, nil, kT, &e6PMO)
+var s5CPQ = f("LOGGING_CONFIGURATION", &pUnit, nil, nil, kT, &e5CPQ)
+var sHAYh = f("DATA_PROTECTION_CONFIG", &pUnit, nil, nil, kT, &eHAYh)
+var sSSTD = f("ASSOCIATION_CONFIG", &pUnit, nil, nil, kT, &eSSTD)
+var sD7Lv = f("ON_SOURCE_DDOS_PROTECTION_CONFIG", &pUnit, nil, nil, kT, &eD7Lv)
+var sMXsx = f("TOKEN_DOMAINS", &pUnit, nil, nil, kT, &eMXsx)
+var sJsEZ = s(&iJsEZ, &mJsEZ, nil, ke, &eJsEZ)
+var swIpZ = f("MERGE_WHERE_APPLICABLE", &pUnit, nil, nil, kT, &ewIpZ)
+var sRJcQ = s(&iRJcQ, &mRJcQ, nil, kT, &eRJcQ)
+var sxUyM = f("clientToken", &ieXvk, nil, nil, ks, &exUyM)
+var se4By = f("deploymentName", &il7SW, nil, nil, ks, &ee4By)
+var sZ7Td = f("deploymentDescription", &iaKgY, nil, nil, ks, &eZ7Td)
+var sR0W8 = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kT, &eR0W8)
+var sQxWG = f("associatedPolicyList", &ieb35, &meb35, nil, kL, &eQxWG)
+var srovw = f("associatedScopeList", &iKr0G, &mKr0G, nil, kL, &erovw)
+var sS8yW = f("isPublished", &iDttQ, nil, nil, kz, &eS8yW)
+var s8enh = f("tags", &i3suJ, &m3suJ, nil, kM, &e8enh)
+var sWtjP = s(&iWtjP, &mWtjP, nil, kT, &eWtjP)
+var sj6KQ = f("deploymentId", &i0tVl, nil, nil, ks, &ej6KQ)
+var s4Nl7 = f("deploymentArn", &i0wPH, nil, nil, ks, &e4Nl7)
+var sxIUp = f("deploymentName", &il7SW, nil, nil, ks, &exIUp)
+var s8roQ = f("deploymentDescription", &iaKgY, nil, nil, ks, &e8roQ)
+var s9PK4 = f("status", &iB6xH, &mB6xH, nil, ke, &e9PK4)
+var stEGu = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kT, &etEGu)
+var sVPvr = f("associatedPolicyList", &ie88B, &me88B, nil, kL, &eVPvr)
+var ss2CC = f("associatedScopeList", &iz8P4, &mz8P4, nil, kL, &es2CC)
+var sn0N7 = f("version", &itqDY, nil, nil, ks, &en0N7)
+var sD0Ev = f("updateToken", &i1AuW, nil, nil, ks, &eD0Ev)
+var s0W1T = f("isSnapshot", &iLwCB, nil, nil, kz, &e0W1T)
+var sngur = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &engur)
+var sIrvS = f("deploymentCoverage", &iNMfk, &mNMfk, nil, kL, &eIrvS)
+var sa7f6 = f("warnings", &if5lM, &mf5lM, nil, kL, &ea7f6)
+var swtov = f("updatedAt", &i3KHP, nil, &t53, kt, &ewtov)
+var sqsLr = s(&iqsLr, &mqsLr, nil, kT, &eqsLr)
+var sr4kA = f("deploymentIdentifier", &ikEu1, nil, &t61, ks, &er4kA)
+var sD4M7 = f("clientToken", &ieXvk, nil, nil, ks, &eD4M7)
+var sgYFg = f("tags", &i3suJ, &m3suJ, nil, kM, &egYFg)
+var s9bQx = s(&i9bQx, &m9bQx, nil, kT, &e9bQx)
+var sK1XZ = f("deploymentId", &i0tVl, nil, nil, ks, &eK1XZ)
+var srGsg = f("deploymentArn", &i0wPH, nil, nil, ks, &erGsg)
+var slc02 = f("deploymentName", &il7SW, nil, nil, ks, &elc02)
+var sWfTm = f("deploymentDescription", &iaKgY, nil, nil, ks, &eWfTm)
+var sgKy6 = f("status", &iB6xH, &mB6xH, nil, ke, &egKy6)
+var sbV89 = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kT, &ebV89)
+var sTUFs = f("associatedPolicyList", &ie88B, &me88B, nil, kL, &eTUFs)
+var sA1s7 = f("associatedScopeList", &iz8P4, &mz8P4, nil, kL, &eA1s7)
+var sU8qF = f("version", &itqDY, nil, nil, ks, &eU8qF)
+var sdO6j = f("updateToken", &i1AuW, nil, nil, ks, &edO6j)
+var s1LlU = f("isSnapshot", &iLwCB, nil, nil, kz, &e1LlU)
+var sI0N5 = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eI0N5)
+var sPdNj = f("updatedAt", &i3KHP, nil, &t53, kt, &ePdNj)
+var sz6wq = s(&iz6wq, &mz6wq, nil, kT, &ez6wq)
+var slSUr = f("clientToken", &ieXvk, nil, nil, ks, &elSUr)
+var sbTSw = f("policyName", &i6xO3, nil, nil, ks, &ebTSw)
+var sEdgJ = f("policyDescription", &iaKgY, nil, nil, ks, &eEdgJ)
+var sr2mX = f("priority", &i4Jsi, nil, nil, ki, &er2mX)
+var sJRb0 = f("associatedTemplateAndRuleList", &iPpRm, &mPpRm, nil, kL, &eJRb0)
+var sQXKN = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &eQXKN)
+var sfppC = f("policyConfiguration", &iPkMm, &mPkMm, nil, kT, &efppC)
+var sO2uK = f("isPublished", &iDttQ, nil, nil, kz, &eO2uK)
+var s4JOy = f("tags", &i3suJ, &m3suJ, nil, kM, &e4JOy)
+var s1V8o = s(&i1V8o, &m1V8o, nil, kT, &e1V8o)
+var s6PvY = f("policyId", &iIkLb, nil, nil, ks, &e6PvY)
+var szGRg = f("policyArn", &iE8uE, nil, nil, ks, &ezGRg)
+var sSBGf = f("policyName", &i6xO3, nil, nil, ks, &eSBGf)
+var s5l1G = f("policyDescription", &iaKgY, nil, nil, ks, &e5l1G)
+var sUBNG = f("status", &iB6xH, &mB6xH, nil, ke, &eUBNG)
+var sRF2H = f("priority", &i4Jsi, nil, nil, ki, &eRF2H)
+var sqf6G = f("associatedTemplateAndRuleList", &iNE7J, &mNE7J, nil, kL, &eqf6G)
+var smei6 = f("version", &itqDY, nil, nil, ks, &emei6)
+var sy4zt = f("updateToken", &i1AuW, nil, nil, ks, &ey4zt)
+var sRaKy = f("isSnapshot", &iLwCB, nil, nil, kz, &eRaKy)
+var sbXZC = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &ebXZC)
+var snTnx = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &enTnx)
+var sUQzC = f("policyConfiguration", &iPkMm, &mPkMm, nil, kT, &eUQzC)
+var sj0B8 = f("updatedAt", &i3KHP, nil, &t53, kt, &ej0B8)
+var sgPjx = s(&igPjx, &mgPjx, nil, kT, &egPjx)
+var sKzpL = f("policyIdentifier", &ivnhA, nil, &t61, ks, &eKzpL)
+var sQ0qM = f("clientToken", &ieXvk, nil, nil, ks, &eQ0qM)
+var snkHT = f("tags", &i3suJ, &m3suJ, nil, kM, &enkHT)
+var stquK = s(&itquK, &mtquK, nil, kT, &etquK)
+var sX6aI = f("policyId", &iIkLb, nil, nil, ks, &eX6aI)
+var sj74q = f("policyArn", &iE8uE, nil, nil, ks, &ej74q)
+var sr5Dt = f("policyName", &i6xO3, nil, nil, ks, &er5Dt)
+var sTepY = f("policyDescription", &iaKgY, nil, nil, ks, &eTepY)
+var sSg8Q = f("status", &iB6xH, &mB6xH, nil, ke, &eSg8Q)
+var s2h8q = f("priority", &i4Jsi, nil, nil, ki, &e2h8q)
+var sgcb4 = f("associatedTemplateAndRuleList", &iNE7J, &mNE7J, nil, kL, &egcb4)
+var s0xhn = f("version", &itqDY, nil, nil, ks, &e0xhn)
+var srv0I = f("updateToken", &i1AuW, nil, nil, ks, &erv0I)
+var smX6h = f("isSnapshot", &iLwCB, nil, nil, kz, &emX6h)
+var sA3yX = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eA3yX)
+var scb8X = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &ecb8X)
+var s11Ly = f("policyConfiguration", &iPkMm, &mPkMm, nil, kT, &e11Ly)
+var sKr45 = f("updatedAt", &i3KHP, nil, &t53, kt, &eKr45)
+var sAHoD = s(&iAHoD, &mAHoD, nil, kT, &eAHoD)
+var sw9rZ = f("clientToken", &ieXvk, nil, nil, ks, &ew9rZ)
+var sPkbj = f("ruleName", &iTzsn, nil, nil, ks, &ePkbj)
+var sCmFX = f("firewallType", &iTs3C, &mTs3C, nil, ke, &eCmFX)
+var sbOOw = f("ruleType", &iHlDO, &mHlDO, nil, ke, &ebOOw)
+var su672 = f("ruleDescription", &iaKgY, nil, nil, ks, &eu672)
+var sUFGP = f("configuration", &iy0H2, nil, nil, kd, &eUFGP)
+var sJ3fQ = f("isPublished", &iDttQ, nil, nil, kz, &eJ3fQ)
+var skzVw = f("tags", &i3suJ, &m3suJ, nil, kM, &ekzVw)
+var sp7ZC = s(&ip7ZC, &mp7ZC, nil, kT, &ep7ZC)
+var sDEUe = f("ruleId", &i64TD, nil, nil, ks, &eDEUe)
+var sQzXw = f("ruleArn", &iT5Y6, nil, nil, ks, &eQzXw)
+var sDEEY = f("ruleName", &iTzsn, nil, nil, ks, &eDEEY)
+var s6qLv = f("firewallType", &iTs3C, &mTs3C, nil, ke, &e6qLv)
+var soiDN = f("ruleType", &iHlDO, &mHlDO, nil, ke, &eoiDN)
+var sUnY5 = f("ruleDescription", &iaKgY, nil, nil, ks, &eUnY5)
+var swFXv = f("configuration", &iy0H2, nil, nil, kd, &ewFXv)
+var syBrC = f("status", &iB6xH, &mB6xH, nil, ke, &eyBrC)
+var sYagy = f("version", &itqDY, nil, nil, ks, &eYagy)
+var s3wyA = f("updateToken", &i1AuW, nil, nil, ks, &e3wyA)
+var sgKii = f("isSnapshot", &iLwCB, nil, nil, kz, &egKii)
+var sepzS = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eepzS)
+var sm9Zh = f("updatedAt", &i3KHP, nil, &t53, kt, &em9Zh)
+var sAlRu = s(&iAlRu, &mAlRu, nil, kT, &eAlRu)
+var s1YHR = f("ruleIdentifier", &ilcnI, nil, &t61, ks, &e1YHR)
+var sIRjG = f("clientToken", &ieXvk, nil, nil, ks, &eIRjG)
+var s4MGb = f("tags", &i3suJ, &m3suJ, nil, kM, &e4MGb)
+var s5koY = s(&i5koY, &m5koY, nil, kT, &e5koY)
+var sZreG = f("ruleId", &i64TD, nil, nil, ks, &eZreG)
+var siNBX = f("ruleArn", &iT5Y6, nil, nil, ks, &eiNBX)
+var shl3x = f("ruleName", &iTzsn, nil, nil, ks, &ehl3x)
+var s2F9h = f("firewallType", &iTs3C, &mTs3C, nil, ke, &e2F9h)
+var swUoW = f("ruleType", &iHlDO, &mHlDO, nil, ke, &ewUoW)
+var sZGX5 = f("ruleDescription", &iaKgY, nil, nil, ks, &eZGX5)
+var sLffz = f("configuration", &iy0H2, nil, nil, kd, &eLffz)
+var sZcwP = f("status", &iB6xH, &mB6xH, nil, ke, &eZcwP)
+var sMBei = f("version", &itqDY, nil, nil, ks, &eMBei)
+var shKbB = f("updateToken", &i1AuW, nil, nil, ks, &ehKbB)
+var sg8X7 = f("isSnapshot", &iLwCB, nil, nil, kz, &eg8X7)
+var sYP4m = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eYP4m)
+var sLwUx = f("updatedAt", &i3KHP, nil, &t53, kt, &eLwUx)
+var s9X5Q = s(&i9X5Q, &m9X5Q, nil, kT, &e9X5Q)
+var skOHP = f("clientToken", &ieXvk, nil, nil, ks, &ekOHP)
+var sUh5z = f("scopeName", &iWlAH, nil, nil, ks, &eUh5z)
+var s8c1w = f("scopeDescription", &iaKgY, nil, nil, ks, &e8c1w)
+var sXE6F = f("scopeConfiguration", &iOdPl, &mOdPl, nil, kT, &eXE6F)
+var sJvpO = f("specializedScopeType", &iKS5N, &mKS5N, nil, ke, &eJvpO)
+var sOH59 = f("isPublished", &iDttQ, nil, nil, kz, &eOH59)
+var sethH = f("tags", &i3suJ, &m3suJ, nil, kM, &eethH)
+var sApco = s(&iApco, &mApco, nil, kT, &eApco)
+var sArFV = f("scopeId", &i7uEO, nil, nil, ks, &eArFV)
+var sp0KY = f("scopeArn", &i37Jd, nil, nil, ks, &ep0KY)
+var sVdFS = f("scopeName", &iWlAH, nil, nil, ks, &eVdFS)
+var shzMm = f("scopeDescription", &iaKgY, nil, nil, ks, &ehzMm)
+var sFwwV = f("scopeConfiguration", &iOdPl, &mOdPl, nil, kT, &eFwwV)
+var sU9J1 = f("specializedScopeType", &iKS5N, &mKS5N, nil, ke, &eU9J1)
+var scSE0 = f("status", &iB6xH, &mB6xH, nil, ke, &ecSE0)
+var spd62 = f("version", &itqDY, nil, nil, ks, &epd62)
+var sVXaZ = f("updateToken", &i1AuW, nil, nil, ks, &eVXaZ)
+var s73uX = f("isSnapshot", &iLwCB, nil, nil, kz, &e73uX)
+var s2mKK = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &e2mKK)
+var sWva7 = f("updatedAt", &i3KHP, nil, &t53, kt, &eWva7)
+var seNNn = s(&ieNNn, &meNNn, nil, kT, &eeNNn)
+var s77KL = f("scopeIdentifier", &iogCX, nil, &t61, ks, &e77KL)
+var s4KLi = f("clientToken", &ieXvk, nil, nil, ks, &e4KLi)
+var s6Lge = f("tags", &i3suJ, &m3suJ, nil, kM, &e6Lge)
+var sc2N3 = s(&ic2N3, &mc2N3, nil, kT, &ec2N3)
+var skEFL = f("scopeId", &i7uEO, nil, nil, ks, &ekEFL)
+var siiWu = f("scopeArn", &i37Jd, nil, nil, ks, &eiiWu)
+var snrxq = f("scopeName", &iWlAH, nil, nil, ks, &enrxq)
+var sS38H = f("scopeDescription", &iaKgY, nil, nil, ks, &eS38H)
+var sGuj2 = f("scopeConfiguration", &iOdPl, &mOdPl, nil, kT, &eGuj2)
+var sNsQe = f("specializedScopeType", &iKS5N, &mKS5N, nil, ke, &eNsQe)
+var sH9xf = f("status", &iB6xH, &mB6xH, nil, ke, &eH9xf)
+var sadhA = f("version", &itqDY, nil, nil, ks, &eadhA)
+var sPxlH = f("updateToken", &i1AuW, nil, nil, ks, &ePxlH)
+var sLFhY = f("isSnapshot", &iLwCB, nil, nil, kz, &eLFhY)
+var sEqpX = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eEqpX)
+var sNWGQ = f("updatedAt", &i3KHP, nil, &t53, kt, &eNWGQ)
+var sDDJv = s(&iDDJv, &mDDJv, nil, kT, &eDDJv)
+var sg0dd = f("clientToken", &ieXvk, nil, nil, ks, &eg0dd)
+var s4RIr = f("templateName", &ikExS, nil, nil, ks, &e4RIr)
+var s8nRC = f("templateDescription", &iaKgY, nil, nil, ks, &e8nRC)
+var sN04U = f("associatedRuleList", &ioiFh, &moiFh, nil, kL, &eN04U)
+var sPLSv = f("firewallType", &iruBJ, &mruBJ, nil, ke, &ePLSv)
+var s6eBq = f("isPublished", &iDttQ, nil, nil, kz, &e6eBq)
+var sHZgi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHZgi)
+var sqWAS = s(&iqWAS, &mqWAS, nil, kT, &eqWAS)
+var sRPdf = f("templateId", &iMpzX, nil, nil, ks, &eRPdf)
+var scaVr = f("templateArn", &iLgdn, nil, nil, ks, &ecaVr)
+var sKyfW = f("templateName", &ikExS, nil, nil, ks, &eKyfW)
+var sWD4C = f("templateDescription", &iaKgY, nil, nil, ks, &eWD4C)
+var sPT4M = f("status", &iB6xH, &mB6xH, nil, ke, &ePT4M)
+var sFECF = f("version", &itqDY, nil, nil, ks, &eFECF)
+var s5HxH = f("associatedRuleList", &i1REb, &m1REb, nil, kL, &e5HxH)
+var smPdF = f("updateToken", &i1AuW, nil, nil, ks, &emPdF)
+var sspDv = f("isSnapshot", &iLwCB, nil, nil, kz, &espDv)
+var sXUSg = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eXUSg)
+var ssm8q = f("firewallType", &iruBJ, &mruBJ, nil, ke, &esm8q)
+var shBgJ = f("updatedAt", &i3KHP, nil, &t53, kt, &ehBgJ)
+var s1o09 = s(&i1o09, &m1o09, nil, kT, &e1o09)
+var s2Lwk = f("templateIdentifier", &ipzNS, nil, &t61, ks, &e2Lwk)
+var sulw7 = f("clientToken", &ieXvk, nil, nil, ks, &eulw7)
+var stqqK = f("tags", &i3suJ, &m3suJ, nil, kM, &etqqK)
+var stsPq = s(&itsPq, &mtsPq, nil, kT, &etsPq)
+var stcUX = f("templateId", &iMpzX, nil, nil, ks, &etcUX)
+var suUL0 = f("templateArn", &iLgdn, nil, nil, ks, &euUL0)
+var sivsP = f("templateName", &ikExS, nil, nil, ks, &eivsP)
+var sX0El = f("templateDescription", &iaKgY, nil, nil, ks, &eX0El)
+var sLbLT = f("status", &iB6xH, &mB6xH, nil, ke, &eLbLT)
+var sALTd = f("version", &itqDY, nil, nil, ks, &eALTd)
+var s9ctK = f("associatedRuleList", &i1REb, &m1REb, nil, kL, &e9ctK)
+var sk48X = f("updateToken", &i1AuW, nil, nil, ks, &ek48X)
+var syeW0 = f("isSnapshot", &iLwCB, nil, nil, kz, &eyeW0)
+var snZTH = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &enZTH)
+var sVPvC = f("firewallType", &iruBJ, &mruBJ, nil, ke, &eVPvC)
+var svqlx = f("updatedAt", &i3KHP, nil, &t53, kt, &evqlx)
+var s23SK = s(&i23SK, &m23SK, nil, kT, &e23SK)
+var sKdo1 = f("accountId", &iB6R6, nil, &t61, ks, &eKdo1)
+var sKWU9 = s(&iKWU9, &mKWU9, nil, kT, &eKWU9)
+var srOX9 = f("deploymentIdentifier", &ikEu1, nil, &t61, ks, &erOX9)
+var shm39 = s(&ihm39, &mhm39, nil, kT, &ehm39)
+var sQ5Ea = f("policyIdentifier", &ivnhA, nil, &t61, ks, &eQ5Ea)
+var suKUp = s(&iuKUp, &muKUp, nil, kT, &euKUp)
+var smhCv = f("ruleIdentifier", &ilcnI, nil, &t61, ks, &emhCv)
+var s4kXn = s(&i4kXn, &m4kXn, nil, kT, &e4kXn)
+var sU45R = f("scopeIdentifier", &iogCX, nil, &t61, ks, &eU45R)
+var sI4iA = s(&iI4iA, &mI4iA, nil, kT, &eI4iA)
+var s62N3 = f("templateIdentifier", &ipzNS, nil, &t61, ks, &e62N3)
+var sRAG1 = s(&iRAG1, &mRAG1, nil, kT, &eRAG1)
+var so1ay = f("prompt", &ioSOf, nil, &t50, ks, &eo1ay)
+var sMS4k = f("ruleFirewallType", &iTs3C, &mTs3C, nil, ke, &eMS4k)
+var smeQm = f("ruleType", &iHlDO, &mHlDO, nil, ke, &emeQm)
+var s04j0 = f("wafConfigDataType", &iWNGa, &mWNGa, nil, ke, &e04j0)
+var svjqc = f("currentConfiguration", &pString, nil, nil, ks, &evjqc)
+var slojw = f("clientToken", &ieXvk, nil, nil, ks, &elojw)
+var sAQod = s(&iAQod, &mAQod, nil, kT, &eAQod)
+var spGHn = f("configuration", &pString, nil, nil, ks, &epGHn)
+var sp18y = f("description", &pString, nil, nil, ks, &ep18y)
+var sb7Vb = s(&ib7Vb, &mb7Vb, nil, kT, &eb7Vb)
+var sFzk1 = f("accountId", &iB6R6, nil, &t61, ks, &eFzk1)
+var sWrh6 = s(&iWrh6, &mWrh6, nil, kT, &eWrh6)
+var sNvMw = f("adminAccountDetails", &i0gW0, &m0gW0, nil, kT, &eNvMw)
+var sj3dT = s(&ij3dT, &mj3dT, nil, kT, &ej3dT)
+var scewo = f("deploymentIdentifier", &ikEu1, nil, &t61, ks, &ecewo)
+var srGqI = s(&irGqI, &mrGqI, nil, kT, &erGqI)
+var sMVBG = f("deploymentId", &i0tVl, nil, nil, ks, &eMVBG)
+var sFULg = f("deploymentArn", &i0wPH, nil, nil, ks, &eFULg)
+var szWRn = f("deploymentName", &il7SW, nil, nil, ks, &ezWRn)
+var sbmsL = f("deploymentDescription", &iaKgY, nil, nil, ks, &ebmsL)
+var skeEX = f("status", &iB6xH, &mB6xH, nil, ke, &ekeEX)
+var s0WJy = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kT, &e0WJy)
+var sbY6a = f("associatedPolicyList", &ie88B, &me88B, nil, kL, &ebY6a)
+var sHFTO = f("associatedScopeList", &iz8P4, &mz8P4, nil, kL, &eHFTO)
+var s8CT1 = f("version", &itqDY, nil, nil, ks, &e8CT1)
+var sSJ73 = f("updateToken", &i1AuW, nil, nil, ks, &eSJ73)
+var sMhCW = f("isSnapshot", &iLwCB, nil, nil, kz, &eMhCW)
+var s1pxn = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &e1pxn)
+var swqpE = f("updatedAt", &i3KHP, nil, &t53, kt, &ewqpE)
+var sqvWt = f("deploymentCoverage", &iNMfk, &mNMfk, nil, kL, &eqvWt)
+var s5Fwa = f("warnings", &if5lM, &mf5lM, nil, kL, &e5Fwa)
+var slpzs = s(&ilpzs, &mlpzs, nil, kT, &elpzs)
+var suy2T = f("policyIdentifier", &ivnhA, nil, &t61, ks, &euy2T)
+var sC1Vr = s(&iC1Vr, &mC1Vr, nil, kT, &eC1Vr)
+var sIg6h = f("policyId", &iIkLb, nil, nil, ks, &eIg6h)
+var sGVQD = f("policyArn", &iE8uE, nil, nil, ks, &eGVQD)
+var sAabE = f("policyName", &i6xO3, nil, nil, ks, &eAabE)
+var s1FzU = f("policyDescription", &iaKgY, nil, nil, ks, &e1FzU)
+var sacy1 = f("status", &iB6xH, &mB6xH, nil, ke, &eacy1)
+var soh1v = f("priority", &i4Jsi, nil, nil, ki, &eoh1v)
+var sUO4V = f("associatedTemplateAndRuleList", &iNE7J, &mNE7J, nil, kL, &eUO4V)
+var sQoHM = f("version", &itqDY, nil, nil, ks, &eQoHM)
+var sbvjw = f("updateToken", &i1AuW, nil, nil, ks, &ebvjw)
+var srbk9 = f("isSnapshot", &iLwCB, nil, nil, kz, &erbk9)
+var sJOKx = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eJOKx)
+var sPX4p = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &ePX4p)
+var sFSOr = f("policyConfiguration", &iPkMm, &mPkMm, nil, kT, &eFSOr)
+var sSAUb = f("updatedAt", &i3KHP, nil, &t53, kt, &eSAUb)
+var suOph = s(&iuOph, &muOph, nil, kT, &euOph)
+var sCrQw = f("ruleIdentifier", &ilcnI, nil, &t61, ks, &eCrQw)
+var sVr2t = s(&iVr2t, &mVr2t, nil, kT, &eVr2t)
+var sNg6r = f("ruleId", &i64TD, nil, nil, ks, &eNg6r)
+var sIomB = f("ruleArn", &iT5Y6, nil, nil, ks, &eIomB)
+var sxY3t = f("ruleName", &iTzsn, nil, nil, ks, &exY3t)
+var sxyrL = f("firewallType", &iTs3C, &mTs3C, nil, ke, &exyrL)
+var soQ65 = f("ruleType", &iHlDO, &mHlDO, nil, ke, &eoQ65)
+var s7hE0 = f("ruleDescription", &iaKgY, nil, nil, ks, &e7hE0)
+var sBNmK = f("configuration", &iy0H2, nil, nil, kd, &eBNmK)
+var sNfBh = f("status", &iB6xH, &mB6xH, nil, ke, &eNfBh)
+var sKCoD = f("version", &itqDY, nil, nil, ks, &eKCoD)
+var s52Ol = f("updateToken", &i1AuW, nil, nil, ks, &e52Ol)
+var sBLXa = f("isSnapshot", &iLwCB, nil, nil, kz, &eBLXa)
+var sBByl = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eBByl)
+var sIFFo = f("updatedAt", &i3KHP, nil, &t53, kt, &eIFFo)
+var sg2xk = s(&ig2xk, &mg2xk, nil, kT, &eg2xk)
+var sZEOA = f("scopeIdentifier", &iogCX, nil, &t61, ks, &eZEOA)
+var slVhf = s(&ilVhf, &mlVhf, nil, kT, &elVhf)
+var snjDs = f("scopeId", &i7uEO, nil, nil, ks, &enjDs)
+var spNvQ = f("scopeArn", &i37Jd, nil, nil, ks, &epNvQ)
+var shS1j = f("scopeName", &iWlAH, nil, nil, ks, &ehS1j)
+var szPWd = f("scopeDescription", &iaKgY, nil, nil, ks, &ezPWd)
+var sfJIF = f("scopeConfiguration", &iOdPl, &mOdPl, nil, kT, &efJIF)
+var sJarg = f("specializedScopeType", &iKS5N, &mKS5N, nil, ke, &eJarg)
+var sDvRt = f("status", &iB6xH, &mB6xH, nil, ke, &eDvRt)
+var srOl8 = f("version", &itqDY, nil, nil, ks, &erOl8)
+var sMwqU = f("updateToken", &i1AuW, nil, nil, ks, &eMwqU)
+var sXPD4 = f("isSnapshot", &iLwCB, nil, nil, kz, &eXPD4)
+var sGyIi = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eGyIi)
+var sExba = f("updatedAt", &i3KHP, nil, &t53, kt, &eExba)
+var sxPPk = s(&ixPPk, &mxPPk, nil, kT, &exPPk)
+var smSkO = f("templateIdentifier", &ipzNS, nil, &t61, ks, &emSkO)
+var sS5QH = s(&iS5QH, &mS5QH, nil, kT, &eS5QH)
+var sx50O = f("templateId", &iMpzX, nil, nil, ks, &ex50O)
+var sOzDu = f("templateArn", &iLgdn, nil, nil, ks, &eOzDu)
+var sxrnY = f("templateName", &ikExS, nil, nil, ks, &exrnY)
+var swbdu = f("templateDescription", &iaKgY, nil, nil, ks, &ewbdu)
+var sWyGL = f("status", &iB6xH, &mB6xH, nil, ke, &eWyGL)
+var sMU10 = f("version", &itqDY, nil, nil, ks, &eMU10)
+var sWdf7 = f("associatedRuleList", &i1REb, &m1REb, nil, kL, &eWdf7)
+var sqATL = f("updateToken", &i1AuW, nil, nil, ks, &eqATL)
+var sM32P = f("isSnapshot", &iLwCB, nil, nil, kz, &eM32P)
+var sqVrY = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eqVrY)
+var sHvoP = f("firewallType", &iruBJ, &mruBJ, nil, ke, &eHvoP)
+var s8Kud = f("updatedAt", &i3KHP, nil, &t53, kt, &e8Kud)
+var srfZN = s(&irfZN, &mrfZN, nil, kT, &erfZN)
+var sRYKe = f("maxResults", &iXYwW, nil, &t62, ki, &eRYKe)
+var sZT8M = f("nextToken", &iEW8R, nil, &t63, ks, &eZT8M)
+var sJiOQ = s(&iJiOQ, &mJiOQ, nil, kT, &eJiOQ)
+var sRU9O = f("nextToken", &iEW8R, nil, nil, ks, &eRU9O)
+var s2DqQ = f("adminAccounts", &iNaN6, &mNaN6, nil, kL, &e2DqQ)
+var sOKqe = s(&iOKqe, &mOKqe, nil, kT, &eOKqe)
+var sIIGz = f("synchronizationStatus", &iMg2r, &mMg2r, &t64, ke, &eIIGz)
+var sFXD6 = f("maxResults", &iXYwW, nil, &t62, ki, &eFXD6)
+var sZJpf = f("nextToken", &iEW8R, nil, &t63, ks, &eZJpf)
+var saj2R = s(&iaj2R, &maj2R, nil, kT, &eaj2R)
+var swmAb = f("nextToken", &iEW8R, nil, nil, ks, &ewmAb)
+var sIgWk = f("resourceSynchronizationStatuses", &inMDL, &mnMDL, nil, kL, &eIgWk)
+var s93YD = s(&i93YD, &m93YD, nil, kT, &e93YD)
+var sffij = f("maxResults", &iXYwW, nil, &t62, ki, &effij)
+var sKwpZ = f("nextToken", &iEW8R, nil, &t63, ks, &eKwpZ)
+var swqtp = f("status", &ikBl0, &mkBl0, &t65, ke, &ewqtp)
+var sHdij = s(&iHdij, &mHdij, nil, kT, &eHdij)
+var sIM4t = f("deploymentIdentifier", &ikEu1, nil, &t61, ks, &eIM4t)
+var sSXPX = f("maxResults", &iXYwW, nil, &t62, ki, &eSXPX)
+var sQPib = f("nextToken", &iEW8R, nil, &t63, ks, &eQPib)
+var sfNVq = s(&ifNVq, &mfNVq, nil, kT, &efNVq)
+var sY8M3 = f("nextToken", &iEW8R, nil, nil, ks, &eY8M3)
+var slBgm = f("snapshots", &iUuvp, &mUuvp, nil, kL, &elBgm)
+var sWBAd = s(&iWBAd, &mWBAd, nil, kT, &eWBAd)
+var snhy9 = f("nextToken", &iEW8R, nil, nil, ks, &enhy9)
+var sXv4G = f("deployments", &iUuvp, &mUuvp, nil, kL, &eXv4G)
+var sIMpd = s(&iIMpd, &mIMpd, nil, kT, &eIMpd)
+var sucic = f("entityArn", &ic9eP, nil, &t66, ks, &eucic)
+var sEjh5 = f("resourceOwnerAccountId", &iB6R6, nil, &t67, ks, &eEjh5)
+var sYd6S = f("maxResults", &iXYwW, nil, &t62, ki, &eYd6S)
+var s55Xv = f("nextToken", &iEW8R, nil, &t63, ks, &e55Xv)
+var snN8T = s(&inN8T, &mnN8T, nil, kT, &enN8T)
+var sKJxg = f("nextToken", &iEW8R, nil, nil, ks, &eKJxg)
+var sLYmX = f("resourceCoverages", &iptGu, &mptGu, nil, kL, &eLYmX)
+var s7D4f = s(&i7D4f, &m7D4f, nil, kT, &e7D4f)
+var sLKhx = f("maxResults", &iXYwW, nil, &t62, ki, &eLKhx)
+var s6U74 = f("nextToken", &iEW8R, nil, &t63, ks, &e6U74)
+var sPuuy = f("status", &ikBl0, &mkBl0, &t65, ke, &ePuuy)
+var s7R88 = s(&i7R88, &m7R88, nil, kT, &e7R88)
+var sSATd = f("nextToken", &iEW8R, nil, nil, ks, &eSATd)
+var sISht = f("policies", &iVYWU, &mVYWU, nil, kL, &eISht)
+var slCr2 = s(&ilCr2, &mlCr2, nil, kT, &elCr2)
+var sbU8E = f("policyIdentifier", &ivnhA, nil, &t61, ks, &ebU8E)
+var sQGAQ = f("maxResults", &iXYwW, nil, &t62, ki, &eQGAQ)
+var sn0im = f("nextToken", &iEW8R, nil, &t63, ks, &en0im)
+var sGonE = s(&iGonE, &mGonE, nil, kT, &eGonE)
+var srE1g = f("nextToken", &iEW8R, nil, nil, ks, &erE1g)
+var stp4B = f("snapshots", &iVYWU, &mVYWU, nil, kL, &etp4B)
+var sMZv1 = s(&iMZv1, &mMZv1, nil, kT, &eMZv1)
+var se1Lf = f("resourceArn", &ic9eP, nil, &t68, ks, &ee1Lf)
+var sFLtQ = f("entityType", &iHHFt, &mHHFt, &t69, ke, &eFLtQ)
+var sQvoq = f("maxResults", &iXYwW, nil, &t62, ki, &eQvoq)
+var s3Qwg = f("nextToken", &iEW8R, nil, &t63, ks, &e3Qwg)
+var sXi4H = s(&iXi4H, &mXi4H, nil, kT, &eXi4H)
+var sznLR = f("nextToken", &iEW8R, nil, nil, ks, &eznLR)
+var sqzMC = f("resourceCoverages", &iptGu, &mptGu, nil, kL, &eqzMC)
+var sdXL1 = s(&idXL1, &mdXL1, nil, kT, &edXL1)
+var shV51 = f("resourceIdentifier", &iPXC9, nil, &t70, ks, &ehV51)
+var sOsfZ = f("maxResults", &iXYwW, nil, &t62, ki, &eOsfZ)
+var sb9XY = f("nextToken", &iEW8R, nil, &t63, ks, &eb9XY)
+var sTJ6g = s(&iTJ6g, &mTJ6g, nil, kT, &eTJ6g)
+var sElpc = f("nextToken", &iEW8R, nil, nil, ks, &eElpc)
+var s7Oy8 = f("resourceAssociations", &iCly4, &mCly4, nil, kL, &e7Oy8)
+var sSXWd = s(&iSXWd, &mSXWd, nil, kT, &eSXWd)
+var sXmH4 = f("deploymentIdentifier", &ikEu1, nil, &t71, ks, &eXmH4)
+var smq11 = f("synchronizationStatus", &iMg2r, &mMg2r, &t64, ke, &emq11)
+var slUzF = f("maxResults", &iXYwW, nil, &t62, ki, &elUzF)
+var sb04m = f("nextToken", &iEW8R, nil, &t63, ks, &eb04m)
+var s6F3Y = s(&i6F3Y, &m6F3Y, nil, kT, &e6F3Y)
+var sfrFj = f("nextToken", &iEW8R, nil, nil, ks, &efrFj)
+var sO3Wb = f("resourceSynchronizationStatuses", &inMDL, &mnMDL, nil, kL, &eO3Wb)
+var sUhFz = s(&iUhFz, &mUhFz, nil, kT, &eUhFz)
+var sj0Uz = f("maxResults", &iXYwW, nil, &t62, ki, &ej0Uz)
+var sEn20 = f("nextToken", &iEW8R, nil, &t63, ks, &eEn20)
+var s79Hj = f("status", &ikBl0, &mkBl0, &t65, ke, &e79Hj)
+var ss8Uk = s(&is8Uk, &ms8Uk, nil, kT, &es8Uk)
+var sqZkj = f("ruleIdentifier", &ilcnI, nil, &t61, ks, &eqZkj)
+var sJmo1 = f("maxResults", &iXYwW, nil, &t62, ki, &eJmo1)
+var sH0yC = f("nextToken", &iEW8R, nil, &t63, ks, &eH0yC)
+var siUWo = s(&iiUWo, &miUWo, nil, kT, &eiUWo)
+var soqka = f("nextToken", &iEW8R, nil, nil, ks, &eoqka)
+var s0WrS = f("snapshots", &iSXzu, &mSXzu, nil, kL, &e0WrS)
+var sgufS = s(&igufS, &mgufS, nil, kT, &egufS)
+var s03yZ = f("nextToken", &iEW8R, nil, nil, ks, &e03yZ)
+var sTRrb = f("rules", &iSXzu, &mSXzu, nil, kL, &eTRrb)
+var syyJS = s(&iyyJS, &myyJS, nil, kT, &eyyJS)
+var sg94E = f("maxResults", &iXYwW, nil, &t62, ki, &eg94E)
+var sob2Q = f("nextToken", &iEW8R, nil, &t63, ks, &eob2Q)
+var senL3 = f("status", &ikBl0, &mkBl0, &t65, ke, &eenL3)
+var sDXML = s(&iDXML, &mDXML, nil, kT, &eDXML)
+var sTesA = f("scopeIdentifier", &iogCX, nil, &t61, ks, &eTesA)
+var syB2H = f("maxResults", &iXYwW, nil, &t62, ki, &eyB2H)
+var s4Jbp = f("nextToken", &iEW8R, nil, &t63, ks, &e4Jbp)
+var sMkoW = s(&iMkoW, &mMkoW, nil, kT, &eMkoW)
+var s6GtU = f("nextToken", &iEW8R, nil, nil, ks, &e6GtU)
+var s4cGO = f("snapshots", &icLRk, &mcLRk, nil, kL, &e4cGO)
+var s09m2 = s(&i09m2, &m09m2, nil, kT, &e09m2)
+var sMDUN = f("nextToken", &iEW8R, nil, nil, ks, &eMDUN)
+var s5cQk = f("scopes", &icLRk, &mcLRk, nil, kL, &e5cQk)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &ic9eP, nil, &t61, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &i3suJ, &m3suJ, nil, kM, &e1hHY)
+var sjhfl = s(&ijhfl, &mjhfl, nil, kT, &ejhfl)
+var sQBg8 = f("maxResults", &iXYwW, nil, &t62, ki, &eQBg8)
+var sfQmb = f("nextToken", &iEW8R, nil, &t63, ks, &efQmb)
+var sbDtH = f("status", &ikBl0, &mkBl0, &t65, ke, &ebDtH)
+var scRee = f("templateOwner", &iWZrf, &mWZrf, &t72, ke, &ecRee)
+var s1SQq = s(&i1SQq, &m1SQq, nil, kT, &e1SQq)
+var s35u6 = f("templateIdentifier", &ipzNS, nil, &t61, ks, &e35u6)
+var sY8af = f("maxResults", &iXYwW, nil, &t62, ki, &eY8af)
+var se9rx = f("nextToken", &iEW8R, nil, &t63, ks, &ee9rx)
+var sPTr7 = s(&iPTr7, &mPTr7, nil, kT, &ePTr7)
+var sfcCt = f("nextToken", &iEW8R, nil, nil, ks, &efcCt)
+var su0PF = f("snapshots", &ifOWT, &mfOWT, nil, kL, &eu0PF)
+var sE6G9 = s(&iE6G9, &mE6G9, nil, kT, &eE6G9)
+var sHvFK = f("nextToken", &iEW8R, nil, nil, ks, &eHvFK)
+var s6pAK = f("templates", &ifOWT, &mfOWT, nil, kL, &e6pAK)
+var skhyL = s(&ikhyL, &mkhyL, nil, kT, &ekhyL)
+var sJ3AP = f("accountId", &iB6R6, nil, nil, ks, &eJ3AP)
+var sP4oz = f("priority", &inES0, nil, nil, ki, &eP4oz)
+var soEC9 = f("adminScope", &ih075, &mh075, nil, kT, &eoEC9)
+var sWmBc = s(&iWmBc, &mWmBc, nil, kT, &eWmBc)
+var sO7oA = f("adminAccountDetails", &i0gW0, &m0gW0, nil, kT, &eO7oA)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &ic9eP, nil, &t61, ks, &esAPj)
+var sYvO8 = f("tags", &i3suJ, &m3suJ, nil, kM, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &ic9eP, nil, &t61, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t73, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var sk2aF = s(&ik2aF, &mk2aF, nil, kT, &ek2aF)
+var sFfVQ = f("deploymentIdentifier", &ikEu1, nil, &t61, ks, &eFfVQ)
+var sLJvL = f("updateToken", &i1AuW, nil, nil, ks, &eLJvL)
+var szzqj = f("deploymentDescription", &iaKgY, nil, nil, ks, &ezzqj)
+var sXcXD = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kT, &eXcXD)
+var s8ggO = f("associatedPolicyList", &ieb35, &meb35, nil, kL, &e8ggO)
+var spToQ = f("associatedScopeList", &iKr0G, &mKr0G, nil, kL, &epToQ)
+var sA0uK = f("isPublished", &iDttQ, nil, nil, kz, &eA0uK)
+var saqhl = f("clientToken", &ieXvk, nil, nil, ks, &eaqhl)
+var sqOuH = s(&iqOuH, &mqOuH, nil, kT, &eqOuH)
+var se6tn = f("deploymentId", &i0tVl, nil, nil, ks, &ee6tn)
+var sLNkO = f("deploymentArn", &i0wPH, nil, nil, ks, &eLNkO)
+var sFyoR = f("deploymentName", &il7SW, nil, nil, ks, &eFyoR)
+var sLzjN = f("deploymentDescription", &iaKgY, nil, nil, ks, &eLzjN)
+var srWXk = f("status", &iB6xH, &mB6xH, nil, ke, &erWXk)
+var s5YLy = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kT, &e5YLy)
+var smLwT = f("associatedPolicyList", &ie88B, &me88B, nil, kL, &emLwT)
+var skBet = f("associatedScopeList", &iz8P4, &mz8P4, nil, kL, &ekBet)
+var sOtmQ = f("version", &itqDY, nil, nil, ks, &eOtmQ)
+var sO49K = f("updateToken", &i1AuW, nil, nil, ks, &eO49K)
+var sytWx = f("isSnapshot", &iLwCB, nil, nil, kz, &eytWx)
+var sYaXN = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eYaXN)
+var s7L8n = f("deploymentCoverage", &iNMfk, &mNMfk, nil, kL, &e7L8n)
+var shV2R = f("warnings", &if5lM, &mf5lM, nil, kL, &ehV2R)
+var sSHMl = f("updatedAt", &i3KHP, nil, &t53, kt, &eSHMl)
+var sx5rR = s(&ix5rR, &mx5rR, nil, kT, &ex5rR)
+var sKwpp = f("policyIdentifier", &ivnhA, nil, &t61, ks, &eKwpp)
+var sIHin = f("updateToken", &i1AuW, nil, nil, ks, &eIHin)
+var sOZBX = f("policyDescription", &iaKgY, nil, nil, ks, &eOZBX)
+var s8SZP = f("priority", &i4Jsi, nil, nil, ki, &e8SZP)
+var sVzuj = f("associatedTemplateAndRuleList", &iPpRm, &mPpRm, nil, kL, &eVzuj)
+var sOWvX = f("policyConfiguration", &iPkMm, &mPkMm, nil, kT, &eOWvX)
+var sHR1y = f("isPublished", &iDttQ, nil, nil, kz, &eHR1y)
+var sXpKI = f("clientToken", &ieXvk, nil, nil, ks, &eXpKI)
+var sOqbs = s(&iOqbs, &mOqbs, nil, kT, &eOqbs)
+var s01Yk = f("policyId", &iIkLb, nil, nil, ks, &e01Yk)
+var skFPu = f("policyArn", &iE8uE, nil, nil, ks, &ekFPu)
+var saVPd = f("policyName", &i6xO3, nil, nil, ks, &eaVPd)
+var sNDqB = f("policyDescription", &iaKgY, nil, nil, ks, &eNDqB)
+var sODHW = f("status", &iB6xH, &mB6xH, nil, ke, &eODHW)
+var spPT8 = f("priority", &i4Jsi, nil, nil, ki, &epPT8)
+var sHojb = f("associatedTemplateAndRuleList", &iNE7J, &mNE7J, nil, kL, &eHojb)
+var sU0Kx = f("version", &itqDY, nil, nil, ks, &eU0Kx)
+var s3Kz6 = f("updateToken", &i1AuW, nil, nil, ks, &e3Kz6)
+var s0Ngl = f("isSnapshot", &iLwCB, nil, nil, kz, &e0Ngl)
+var sWS2J = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eWS2J)
+var sq8nL = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &eq8nL)
+var sqHaR = f("policyConfiguration", &iPkMm, &mPkMm, nil, kT, &eqHaR)
+var s0a7Y = f("updatedAt", &i3KHP, nil, &t53, kt, &e0a7Y)
+var shtCu = s(&ihtCu, &mhtCu, nil, kT, &ehtCu)
+var s96ZN = f("ruleIdentifier", &ilcnI, nil, &t61, ks, &e96ZN)
+var s89Bn = f("updateToken", &i1AuW, nil, nil, ks, &e89Bn)
+var sjb8Q = f("ruleType", &iHlDO, &mHlDO, nil, ke, &ejb8Q)
+var soGpY = f("ruleDescription", &iaKgY, nil, nil, ks, &eoGpY)
+var ssNOY = f("configuration", &iy0H2, nil, nil, kd, &esNOY)
+var s4d1t = f("isPublished", &iDttQ, nil, nil, kz, &e4d1t)
+var saiOD = f("clientToken", &ieXvk, nil, nil, ks, &eaiOD)
+var s0G29 = s(&i0G29, &m0G29, nil, kT, &e0G29)
+var s94f3 = f("ruleId", &i64TD, nil, nil, ks, &e94f3)
+var sEVMs = f("ruleArn", &iT5Y6, nil, nil, ks, &eEVMs)
+var sMNiX = f("ruleName", &iTzsn, nil, nil, ks, &eMNiX)
+var sblFZ = f("firewallType", &iTs3C, &mTs3C, nil, ke, &eblFZ)
+var s1doO = f("ruleType", &iHlDO, &mHlDO, nil, ke, &e1doO)
+var sK06V = f("ruleDescription", &iaKgY, nil, nil, ks, &eK06V)
+var sfi5c = f("configuration", &iy0H2, nil, nil, kd, &efi5c)
+var sTFsp = f("status", &iB6xH, &mB6xH, nil, ke, &eTFsp)
+var sdbyL = f("version", &itqDY, nil, nil, ks, &edbyL)
+var sdxvw = f("updateToken", &i1AuW, nil, nil, ks, &edxvw)
+var s6gZo = f("isSnapshot", &iLwCB, nil, nil, kz, &e6gZo)
+var sdZpM = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &edZpM)
+var ssU9k = f("updatedAt", &i3KHP, nil, &t53, kt, &esU9k)
+var snfGm = s(&infGm, &mnfGm, nil, kT, &enfGm)
+var s9Lo2 = f("scopeIdentifier", &iogCX, nil, &t61, ks, &e9Lo2)
+var sk8jI = f("updateToken", &i1AuW, nil, nil, ks, &ek8jI)
+var siEwY = f("scopeDescription", &iaKgY, nil, nil, ks, &eiEwY)
+var sjd71 = f("scopeConfiguration", &iOdPl, &mOdPl, nil, kT, &ejd71)
+var svIas = f("isPublished", &iDttQ, nil, nil, kz, &evIas)
+var sNNLr = f("clientToken", &ieXvk, nil, nil, ks, &eNNLr)
+var s9ms2 = s(&i9ms2, &m9ms2, nil, kT, &e9ms2)
+var sGJ8x = f("scopeId", &i7uEO, nil, nil, ks, &eGJ8x)
+var smCGg = f("scopeArn", &i37Jd, nil, nil, ks, &emCGg)
+var su9s4 = f("scopeName", &iWlAH, nil, nil, ks, &eu9s4)
+var snAvL = f("scopeDescription", &iaKgY, nil, nil, ks, &enAvL)
+var stBAE = f("scopeConfiguration", &iOdPl, &mOdPl, nil, kT, &etBAE)
+var sXclR = f("specializedScopeType", &iKS5N, &mKS5N, nil, ke, &eXclR)
+var swSeY = f("status", &iB6xH, &mB6xH, nil, ke, &ewSeY)
+var siujO = f("version", &itqDY, nil, nil, ks, &eiujO)
+var sh6ef = f("updateToken", &i1AuW, nil, nil, ks, &eh6ef)
+var sLNJM = f("isSnapshot", &iLwCB, nil, nil, kz, &eLNJM)
+var sjFUM = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &ejFUM)
+var sOHV1 = f("updatedAt", &i3KHP, nil, &t53, kt, &eOHV1)
+var s3x0U = s(&i3x0U, &m3x0U, nil, kT, &e3x0U)
+var shS3Y = f("templateIdentifier", &ipzNS, nil, &t61, ks, &ehS3Y)
+var s1nHW = f("updateToken", &i1AuW, nil, nil, ks, &e1nHW)
+var s1y1J = f("templateDescription", &iaKgY, nil, nil, ks, &e1y1J)
+var sbGGB = f("associatedRuleList", &ioiFh, &moiFh, nil, kL, &ebGGB)
+var sIOnm = f("isPublished", &iDttQ, nil, nil, kz, &eIOnm)
+var s1Gcn = f("clientToken", &ieXvk, nil, nil, ks, &e1Gcn)
+var su4Zg = s(&iu4Zg, &mu4Zg, nil, kT, &eu4Zg)
+var snMca = f("templateId", &iMpzX, nil, nil, ks, &enMca)
+var sD2P1 = f("templateArn", &iLgdn, nil, nil, ks, &eD2P1)
+var sCZA0 = f("templateName", &ikExS, nil, nil, ks, &eCZA0)
+var stSZs = f("templateDescription", &iaKgY, nil, nil, ks, &etSZs)
+var sz1JE = f("status", &iB6xH, &mB6xH, nil, ke, &ez1JE)
+var sDYbx = f("version", &itqDY, nil, nil, ks, &eDYbx)
+var snJd7 = f("associatedRuleList", &i1REb, &m1REb, nil, kL, &enJd7)
+var sC9AT = f("updateToken", &i1AuW, nil, nil, ks, &eC9AT)
+var sgcLf = f("isSnapshot", &iLwCB, nil, nil, kz, &egcLf)
+var siGay = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eiGay)
+var sdu66 = f("firewallType", &iruBJ, &mruBJ, nil, ke, &edu66)
+var sUy4Y = f("updatedAt", &i3KHP, nil, &t53, kt, &eUy4Y)
 
 // Members of recursive shapes would make the variables' initializers refer to
 // each other in a cycle, which Go rejects, so they are completed here.
 func init() {
-	sResourceLogicalExpression_not = smithy.NewStaticSchema(smithy.StaticSchema{Member: "not", ID: &iResourceLogicalExpression, Members: &mResourceLogicalExpression, Type: smithy.ShapeTypeUnion, Ext: &eResourceLogicalExpression_not})
-	s_ResourceLogicalExpressionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceLogicalExpression, Members: &mResourceLogicalExpression, Type: smithy.ShapeTypeUnion, Ext: &e_ResourceLogicalExpressionList_member})
+	sClhd = f("not", &ijfcX, &mjfcX, nil, kU, &eClhd)
+	sMR1J = f("member", &ijfcX, &mjfcX, nil, kU, &eMR1J)
 }
 
-var CreateDeployment = &sCreateDeployment
+var CreateDeployment = &sDay4
 
-var CreateDeploymentSnapshot = &sCreateDeploymentSnapshot
+var CreateDeploymentSnapshot = &sMPst
 
-var CreatePolicy = &sCreatePolicy
+var CreatePolicy = &sszvs
 
-var CreatePolicySnapshot = &sCreatePolicySnapshot
+var CreatePolicySnapshot = &sjUB4
 
-var CreateRule = &sCreateRule
+var CreateRule = &sbkne
 
-var CreateRuleSnapshot = &sCreateRuleSnapshot
+var CreateRuleSnapshot = &sCGCX
 
-var CreateScope = &sCreateScope
+var CreateScope = &sGowF
 
-var CreateScopeSnapshot = &sCreateScopeSnapshot
+var CreateScopeSnapshot = &sehCu
 
-var CreateTemplate = &sCreateTemplate
+var CreateTemplate = &swjq2
 
-var CreateTemplateSnapshot = &sCreateTemplateSnapshot
+var CreateTemplateSnapshot = &sUMPu
 
-var DeleteAdminAccount = &sDeleteAdminAccount
+var DeleteAdminAccount = &sF488
 
-var DeleteDeployment = &sDeleteDeployment
+var DeleteDeployment = &socYy
 
-var DeletePolicy = &sDeletePolicy
+var DeletePolicy = &ssmFW
 
-var DeleteRule = &sDeleteRule
+var DeleteRule = &slJYD
 
-var DeleteScope = &sDeleteScope
+var DeleteScope = &sPc73
 
-var DeleteTemplate = &sDeleteTemplate
+var DeleteTemplate = &sQq9W
 
-var GenerateRuleConfiguration = &sGenerateRuleConfiguration
+var GenerateRuleConfiguration = &s5weS
 
-var GetAdminAccount = &sGetAdminAccount
+var GetAdminAccount = &sBAAf
 
-var GetDeployment = &sGetDeployment
+var GetDeployment = &sE2Gq
 
-var GetPolicy = &sGetPolicy
+var GetPolicy = &sj9F0
 
-var GetRule = &sGetRule
+var GetRule = &slBfn
 
-var GetScope = &sGetScope
+var GetScope = &sqpgv
 
-var GetTemplate = &sGetTemplate
+var GetTemplate = &so39m
 
-var ListAdminAccounts = &sListAdminAccounts
+var ListAdminAccounts = &sqHbm
 
-var ListAggregateResourceSynchronizationStatuses = &sListAggregateResourceSynchronizationStatuses
+var ListAggregateResourceSynchronizationStatuses = &shYc3
 
-var ListDeployments = &sListDeployments
+var ListDeployments = &sFl4J
 
-var ListDeploymentSnapshots = &sListDeploymentSnapshots
+var ListDeploymentSnapshots = &sSth9
 
-var ListEntityCoverages = &sListEntityCoverages
+var ListEntityCoverages = &sdixY
 
-var ListPolicies = &sListPolicies
+var ListPolicies = &sA37y
 
-var ListPolicySnapshots = &sListPolicySnapshots
+var ListPolicySnapshots = &syHNm
 
-var ListProtectedResourceCoverages = &sListProtectedResourceCoverages
+var ListProtectedResourceCoverages = &spOmh
 
-var ListResourceAssociations = &sListResourceAssociations
+var ListResourceAssociations = &snUAg
 
-var ListResourceSynchronizationStatuses = &sListResourceSynchronizationStatuses
+var ListResourceSynchronizationStatuses = &sJQ7G
 
-var ListRules = &sListRules
+var ListRules = &sFPIb
 
-var ListRuleSnapshots = &sListRuleSnapshots
+var ListRuleSnapshots = &svzg0
 
-var ListScopes = &sListScopes
+var ListScopes = &s72lC
 
-var ListScopeSnapshots = &sListScopeSnapshots
+var ListScopeSnapshots = &sj63W
 
-var ListTagsForResource = &sListTagsForResource
+var ListTagsForResource = &sM9Sf
 
-var ListTemplates = &sListTemplates
+var ListTemplates = &sTT5D
 
-var ListTemplateSnapshots = &sListTemplateSnapshots
+var ListTemplateSnapshots = &szo9M
 
-var PutAdminAccount = &sPutAdminAccount
+var PutAdminAccount = &sL8J2
 
-var TagResource = &sTagResource
+var TagResource = &sTF9d
 
-var UntagResource = &sUntagResource
+var UntagResource = &sdZFM
 
-var UpdateDeployment = &sUpdateDeployment
+var UpdateDeployment = &szbpW
 
-var UpdatePolicy = &sUpdatePolicy
+var UpdatePolicy = &shW3G
 
-var UpdateRule = &sUpdateRule
+var UpdateRule = &sHjA7
 
-var UpdateScope = &sUpdateScope
+var UpdateScope = &sGh6z
 
-var UpdateTemplate = &sUpdateTemplate
+var UpdateTemplate = &sSWRT
 
-var _PiccoloCustomerAPIService = &s_PiccoloCustomerAPIService
+var _PiccoloCustomerAPIService = &sMpDo
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var AccountFilter = &sAccountFilter
-var AccountFilter_includeAll = &sAccountFilter_includeAll
-var AccountFilter_include = &sAccountFilter_include
-var AccountFilter_exclude = &sAccountFilter_exclude
+var AccountFilter = &sMQWz
+var AccountFilter_includeAll = &sSiUb
+var AccountFilter_include = &s8Qiq
+var AccountFilter_exclude = &sonDx
 
-var _AccountId = &s_AccountId
+var _AccountId = &sB6R6
 
-var _AccountIdList = &s_AccountIdList
-var _AccountIdList_member = &s_AccountIdList_member
+var _AccountIdList = &se5n1
+var _AccountIdList_member = &s9Uku
 
-var _AccountList = &s_AccountList
-var _AccountList_member = &s_AccountList_member
+var _AccountList = &s7V3s
+var _AccountList_member = &scZuf
 
-var AccountReference = &sAccountReference
-var AccountReference_accountId = &sAccountReference_accountId
-var AccountReference_name = &sAccountReference_name
-var AccountReference_email = &sAccountReference_email
+var AccountReference = &sgqQa
+var AccountReference_accountId = &sZiFB
+var AccountReference_name = &s1wIB
+var AccountReference_email = &s6cRn
 
-var _AccountReferenceList = &s_AccountReferenceList
-var _AccountReferenceList_member = &s_AccountReferenceList_member
+var _AccountReferenceList = &s8e9U
+var _AccountReferenceList_member = &s8u1e
 
-var AccountSet = &sAccountSet
-var AccountSet_accountIds = &sAccountSet_accountIds
-var AccountSet_organizationalUnits = &sAccountSet_organizationalUnits
+var AccountSet = &sQtvW
+var AccountSet_accountIds = &s26BK
+var AccountSet_organizationalUnits = &sq2Wo
 
-var AdminAccountDetails = &sAdminAccountDetails
-var AdminAccountDetails_adminAccount = &sAdminAccountDetails_adminAccount
-var AdminAccountDetails_priority = &sAdminAccountDetails_priority
-var AdminAccountDetails_adminScope = &sAdminAccountDetails_adminScope
-var AdminAccountDetails_status = &sAdminAccountDetails_status
+var AdminAccountDetails = &s0gW0
+var AdminAccountDetails_adminAccount = &sxOVv
+var AdminAccountDetails_priority = &sfcnl
+var AdminAccountDetails_adminScope = &sMCmD
+var AdminAccountDetails_status = &sDyaL
 
-var AdminAccountStatus = &sAdminAccountStatus
-var AdminAccountStatus_ONBOARDED = &sAdminAccountStatus_ONBOARDED
-var AdminAccountStatus_OFFBOARDED = &sAdminAccountStatus_OFFBOARDED
+var AdminAccountStatus = &smJ5k
+var AdminAccountStatus_ONBOARDED = &sWRFV
+var AdminAccountStatus_OFFBOARDED = &sGVZl
 
-var AdminAccountSummary = &sAdminAccountSummary
-var AdminAccountSummary_accountId = &sAdminAccountSummary_accountId
-var AdminAccountSummary_priority = &sAdminAccountSummary_priority
-var AdminAccountSummary_name = &sAdminAccountSummary_name
-var AdminAccountSummary_email = &sAdminAccountSummary_email
+var AdminAccountSummary = &s7OXh
+var AdminAccountSummary_accountId = &sQWh8
+var AdminAccountSummary_priority = &sWxsz
+var AdminAccountSummary_name = &sGFgh
+var AdminAccountSummary_email = &s0u3d
 
-var _AdminAccountSummaryList = &s_AdminAccountSummaryList
-var _AdminAccountSummaryList_member = &s_AdminAccountSummaryList_member
+var _AdminAccountSummaryList = &sNaN6
+var _AdminAccountSummaryList_member = &sbvCH
 
-var AdminFirewallTypeScope = &sAdminFirewallTypeScope
-var AdminFirewallTypeScope_allFirewallTypesEnabled = &sAdminFirewallTypeScope_allFirewallTypesEnabled
-var AdminFirewallTypeScope_firewallTypes = &sAdminFirewallTypeScope_firewallTypes
+var AdminFirewallTypeScope = &sA3KC
+var AdminFirewallTypeScope_allFirewallTypesEnabled = &s61qv
+var AdminFirewallTypeScope_firewallTypes = &sQbPv
 
-var _AdminPriority = &s_AdminPriority
+var _AdminPriority = &snES0
 
-var AdminScope = &sAdminScope
-var AdminScope_scopeFilter = &sAdminScope_scopeFilter
-var AdminScope_firewallTypeScope = &sAdminScope_firewallTypeScope
+var AdminScope = &sVJRS
+var AdminScope_scopeFilter = &shLfS
+var AdminScope_firewallTypeScope = &sEnee
 
-var AdminScopeFilter = &sAdminScopeFilter
-var AdminScopeFilter_includeAll = &sAdminScopeFilter_includeAll
-var AdminScopeFilter_includeOnly = &sAdminScopeFilter_includeOnly
-var AdminScopeFilter_excludeOnly = &sAdminScopeFilter_excludeOnly
+var AdminScopeFilter = &sMxJz
+var AdminScopeFilter_includeAll = &swAOb
+var AdminScopeFilter_includeOnly = &sM9rM
+var AdminScopeFilter_excludeOnly = &sVZ5y
 
-var AdminScopeFilterInput = &sAdminScopeFilterInput
-var AdminScopeFilterInput_includeAll = &sAdminScopeFilterInput_includeAll
-var AdminScopeFilterInput_includeOnly = &sAdminScopeFilterInput_includeOnly
-var AdminScopeFilterInput_excludeOnly = &sAdminScopeFilterInput_excludeOnly
+var AdminScopeFilterInput = &scClP
+var AdminScopeFilterInput_includeAll = &smHEO
+var AdminScopeFilterInput_includeOnly = &szSgY
+var AdminScopeFilterInput_excludeOnly = &sr4xi
 
-var AdminScopeInput = &sAdminScopeInput
-var AdminScopeInput_scopeFilter = &sAdminScopeInput_scopeFilter
-var AdminScopeInput_firewallTypeScope = &sAdminScopeInput_firewallTypeScope
+var AdminScopeInput = &sh075
+var AdminScopeInput_scopeFilter = &siEXH
+var AdminScopeInput_firewallTypeScope = &sQMVw
 
-var AdminScopeSelection = &sAdminScopeSelection
-var AdminScopeSelection_accounts = &sAdminScopeSelection_accounts
-var AdminScopeSelection_organizationalUnits = &sAdminScopeSelection_organizationalUnits
+var AdminScopeSelection = &s693l
+var AdminScopeSelection_accounts = &sOwMC
+var AdminScopeSelection_organizationalUnits = &s0DMH
 
-var AdminScopeSelectionInput = &sAdminScopeSelectionInput
-var AdminScopeSelectionInput_accounts = &sAdminScopeSelectionInput_accounts
-var AdminScopeSelectionInput_organizationalUnits = &sAdminScopeSelectionInput_organizationalUnits
+var AdminScopeSelectionInput = &sRDY6
+var AdminScopeSelectionInput_accounts = &sbt5T
+var AdminScopeSelectionInput_organizationalUnits = &smbWN
 
-var AlbConfiguration = &sAlbConfiguration
-var AlbConfiguration_scheme = &sAlbConfiguration_scheme
-var AlbConfiguration_ipAddressType = &sAlbConfiguration_ipAddressType
+var AlbConfiguration = &sK0KK
+var AlbConfiguration_scheme = &smBf7
+var AlbConfiguration_ipAddressType = &szpbr
 
-var _Arn = &s_Arn
+var _Arn = &sc9eP
 
-var AssociatedPolicy = &sAssociatedPolicy
-var AssociatedPolicy_policyArn = &sAssociatedPolicy_policyArn
+var AssociatedPolicy = &sqDJv
+var AssociatedPolicy_policyArn = &sgJoZ
 
-var _AssociatedPolicyList = &s_AssociatedPolicyList
-var _AssociatedPolicyList_member = &s_AssociatedPolicyList_member
+var _AssociatedPolicyList = &se88B
+var _AssociatedPolicyList_member = &sltPf
 
-var AssociatedRule = &sAssociatedRule
-var AssociatedRule_ruleArn = &sAssociatedRule_ruleArn
+var AssociatedRule = &svhq9
+var AssociatedRule_ruleArn = &s2IgY
 
-var _AssociatedRuleList = &s_AssociatedRuleList
-var _AssociatedRuleList_member = &s_AssociatedRuleList_member
+var _AssociatedRuleList = &s1REb
+var _AssociatedRuleList_member = &skah3
 
-var AssociatedScope = &sAssociatedScope
-var AssociatedScope_scopeArn = &sAssociatedScope_scopeArn
+var AssociatedScope = &s4SnZ
+var AssociatedScope_scopeArn = &sR1Ty
 
-var _AssociatedScopeList = &s_AssociatedScopeList
-var _AssociatedScopeList_member = &s_AssociatedScopeList_member
+var _AssociatedScopeList = &sz8P4
+var _AssociatedScopeList_member = &sdAX0
 
-var _AssociatedTemplateAndRuleList = &s_AssociatedTemplateAndRuleList
-var _AssociatedTemplateAndRuleList_member = &s_AssociatedTemplateAndRuleList_member
+var _AssociatedTemplateAndRuleList = &sNE7J
+var _AssociatedTemplateAndRuleList_member = &sycuV
 
-var AssociatedTemplateOrRule = &sAssociatedTemplateOrRule
-var AssociatedTemplateOrRule_templateArn = &sAssociatedTemplateOrRule_templateArn
-var AssociatedTemplateOrRule_ruleArn = &sAssociatedTemplateOrRule_ruleArn
+var AssociatedTemplateOrRule = &sEtiT
+var AssociatedTemplateOrRule_templateArn = &sAIcM
+var AssociatedTemplateOrRule_ruleArn = &seepD
 
-var ConfigurationIssue = &sConfigurationIssue
-var ConfigurationIssue_configurationName = &sConfigurationIssue_configurationName
-var ConfigurationIssue_expectedValue = &sConfigurationIssue_expectedValue
-var ConfigurationIssue_actualValue = &sConfigurationIssue_actualValue
+var ConfigurationIssue = &sqT8Y
+var ConfigurationIssue_configurationName = &sZMCp
+var ConfigurationIssue_expectedValue = &sdF1i
+var ConfigurationIssue_actualValue = &sEbzm
 
-var _ConfigurationIssueList = &s_ConfigurationIssueList
-var _ConfigurationIssueList_member = &s_ConfigurationIssueList_member
+var _ConfigurationIssueList = &sw6d2
+var _ConfigurationIssueList_member = &suofO
 
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
 
-var CoverageStatus = &sCoverageStatus
-var CoverageStatus_IN_EFFECT = &sCoverageStatus_IN_EFFECT
-var CoverageStatus_SUPERSEDED = &sCoverageStatus_SUPERSEDED
+var CoverageStatus = &sYWVz
+var CoverageStatus_IN_EFFECT = &sorxw
+var CoverageStatus_SUPERSEDED = &sczYb
 
-var _DateTimestamp = &s_DateTimestamp
+var _DateTimestamp = &s3KHP
 
-var DefaultSubnetConnectivity = &sDefaultSubnetConnectivity
-var DefaultSubnetConnectivity_FLEXIBLE = &sDefaultSubnetConnectivity_FLEXIBLE
-var DefaultSubnetConnectivity_BIDIRECTIONAL = &sDefaultSubnetConnectivity_BIDIRECTIONAL
-var DefaultSubnetConnectivity_OUTBOUND_ONLY = &sDefaultSubnetConnectivity_OUTBOUND_ONLY
+var DefaultSubnetConnectivity = &s9MUv
+var DefaultSubnetConnectivity_FLEXIBLE = &seau6
+var DefaultSubnetConnectivity_BIDIRECTIONAL = &sAIMV
+var DefaultSubnetConnectivity_OUTBOUND_ONLY = &sIWnW
 
-var _DeploymentArn = &s_DeploymentArn
+var _DeploymentArn = &s0wPH
 
-var _DeploymentArnSet = &s_DeploymentArnSet
-var _DeploymentArnSet_member = &s_DeploymentArnSet_member
+var _DeploymentArnSet = &sj6ur
+var _DeploymentArnSet_member = &sQWeC
 
-var DeploymentConfiguration = &sDeploymentConfiguration
-var DeploymentConfiguration_enableCrossAccountVisibility = &sDeploymentConfiguration_enableCrossAccountVisibility
+var DeploymentConfiguration = &s6RCV
+var DeploymentConfiguration_enableCrossAccountVisibility = &sbQbZ
 
-var DeploymentCoverageEntry = &sDeploymentCoverageEntry
-var DeploymentCoverageEntry_firewallType = &sDeploymentCoverageEntry_firewallType
-var DeploymentCoverageEntry_policyArns = &sDeploymentCoverageEntry_policyArns
-var DeploymentCoverageEntry_inScopeResourceTypes = &sDeploymentCoverageEntry_inScopeResourceTypes
+var DeploymentCoverageEntry = &sGYTA
+var DeploymentCoverageEntry_firewallType = &sryy9
+var DeploymentCoverageEntry_policyArns = &sItjQ
+var DeploymentCoverageEntry_inScopeResourceTypes = &sEXwm
 
-var _DeploymentCoverageList = &s_DeploymentCoverageList
-var _DeploymentCoverageList_member = &s_DeploymentCoverageList_member
+var _DeploymentCoverageList = &sNMfk
+var _DeploymentCoverageList_member = &suEF0
 
-var _DeploymentId = &s_DeploymentId
+var _DeploymentId = &s0tVl
 
-var _DeploymentIdentifier = &s_DeploymentIdentifier
+var _DeploymentIdentifier = &skEu1
 
-var _DeploymentName = &s_DeploymentName
+var _DeploymentName = &sl7SW
 
-var _DeploymentPolicyArnList = &s_DeploymentPolicyArnList
-var _DeploymentPolicyArnList_member = &s_DeploymentPolicyArnList_member
+var _DeploymentPolicyArnList = &sIfJI
+var _DeploymentPolicyArnList_member = &sCeXF
 
-var _DeploymentResourceTypeList = &s_DeploymentResourceTypeList
-var _DeploymentResourceTypeList_member = &s_DeploymentResourceTypeList_member
+var _DeploymentResourceTypeList = &sFEvA
+var _DeploymentResourceTypeList_member = &sFna6
 
-var DeploymentSummary = &sDeploymentSummary
-var DeploymentSummary_deploymentId = &sDeploymentSummary_deploymentId
-var DeploymentSummary_deploymentArn = &sDeploymentSummary_deploymentArn
-var DeploymentSummary_deploymentName = &sDeploymentSummary_deploymentName
-var DeploymentSummary_status = &sDeploymentSummary_status
-var DeploymentSummary_version = &sDeploymentSummary_version
-var DeploymentSummary_hasPublishedVersion = &sDeploymentSummary_hasPublishedVersion
-var DeploymentSummary_updatedAt = &sDeploymentSummary_updatedAt
+var DeploymentSummary = &sEAG6
+var DeploymentSummary_deploymentId = &sxuUa
+var DeploymentSummary_deploymentArn = &sr9X0
+var DeploymentSummary_deploymentName = &sinip
+var DeploymentSummary_status = &sNCB3
+var DeploymentSummary_version = &sKdwJ
+var DeploymentSummary_hasPublishedVersion = &sC08A
+var DeploymentSummary_updatedAt = &sFp49
 
-var _DeploymentSummaryList = &s_DeploymentSummaryList
-var _DeploymentSummaryList_member = &s_DeploymentSummaryList_member
+var _DeploymentSummaryList = &sUuvp
+var _DeploymentSummaryList_member = &sAmhW
 
-var DeploymentWarningEntry = &sDeploymentWarningEntry
-var DeploymentWarningEntry_code = &sDeploymentWarningEntry_code
-var DeploymentWarningEntry_policyArn = &sDeploymentWarningEntry_policyArn
-var DeploymentWarningEntry_message = &sDeploymentWarningEntry_message
+var DeploymentWarningEntry = &szJ7b
+var DeploymentWarningEntry_code = &syGKb
+var DeploymentWarningEntry_policyArn = &s6lt9
+var DeploymentWarningEntry_message = &sYopw
 
-var _DeploymentWarningList = &s_DeploymentWarningList
-var _DeploymentWarningList_member = &s_DeploymentWarningList_member
+var _DeploymentWarningList = &sf5lM
+var _DeploymentWarningList_member = &sfeaS
 
-var _Description = &s_Description
+var _Description = &saKgY
 
-var _EnableCrossAccountVisibility = &s_EnableCrossAccountVisibility
+var _EnableCrossAccountVisibility = &sca18
 
-var EntityStatus = &sEntityStatus
-var EntityStatus_DRAFT = &sEntityStatus_DRAFT
-var EntityStatus_ACTIVE = &sEntityStatus_ACTIVE
-var EntityStatus_DISABLED = &sEntityStatus_DISABLED
+var EntityStatus = &sB6xH
+var EntityStatus_DRAFT = &stllW
+var EntityStatus_ACTIVE = &sGGm1
+var EntityStatus_DISABLED = &s1wcU
 
-var EntityStatusFilter = &sEntityStatusFilter
-var EntityStatusFilter_ACTIVE = &sEntityStatusFilter_ACTIVE
-var EntityStatusFilter_DRAFT = &sEntityStatusFilter_DRAFT
-var EntityStatusFilter_DISABLED = &sEntityStatusFilter_DISABLED
+var EntityStatusFilter = &skBl0
+var EntityStatusFilter_ACTIVE = &sIaSl
+var EntityStatusFilter_DRAFT = &smmCo
+var EntityStatusFilter_DISABLED = &sasnt
 
-var _EntityVersion = &s_EntityVersion
+var _EntityVersion = &stqDY
 
-var ExistingCustomerWebACLResolution = &sExistingCustomerWebACLResolution
-var ExistingCustomerWebACLResolution_RETROFIT = &sExistingCustomerWebACLResolution_RETROFIT
-var ExistingCustomerWebACLResolution_OVERRIDE_ASSOCIATION = &sExistingCustomerWebACLResolution_OVERRIDE_ASSOCIATION
-var ExistingCustomerWebACLResolution_NO_REMEDIATION = &sExistingCustomerWebACLResolution_NO_REMEDIATION
+var ExistingCustomerWebACLResolution = &sLRjZ
+var ExistingCustomerWebACLResolution_RETROFIT = &sYf4i
+var ExistingCustomerWebACLResolution_OVERRIDE_ASSOCIATION = &sRgHM
+var ExistingCustomerWebACLResolution_NO_REMEDIATION = &sCQmJ
 
-var FirewallSyncReason = &sFirewallSyncReason
-var FirewallSyncReason_missingFirewall = &sFirewallSyncReason_missingFirewall
-var FirewallSyncReason_invalidFirewall = &sFirewallSyncReason_invalidFirewall
-var FirewallSyncReason_invalidResource = &sFirewallSyncReason_invalidResource
+var FirewallSyncReason = &sghNI
+var FirewallSyncReason_missingFirewall = &ssgZ0
+var FirewallSyncReason_invalidFirewall = &sgUOC
+var FirewallSyncReason_invalidResource = &s8B1Z
 
-var _FirewallTypeList = &s_FirewallTypeList
-var _FirewallTypeList_member = &s_FirewallTypeList_member
+var _FirewallTypeList = &sgJkG
+var _FirewallTypeList_member = &sdHzD
 
-var _HasPublishedVersion = &s_HasPublishedVersion
+var _HasPublishedVersion = &sWxYO
 
-var _IdempotencyToken = &s_IdempotencyToken
+var _IdempotencyToken = &seXvk
 
-var IgwFirewallConfig = &sIgwFirewallConfig
-var IgwFirewallConfig_defaultSubnetConnectivity = &sIgwFirewallConfig_defaultSubnetConnectivity
-var IgwFirewallConfig_subnetConnectivityOverrides = &sIgwFirewallConfig_subnetConnectivityOverrides
+var IgwFirewallConfig = &siveH
+var IgwFirewallConfig_defaultSubnetConnectivity = &sfCob
+var IgwFirewallConfig_subnetConnectivityOverrides = &sHc5m
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
 
-var InvalidFirewallReasons = &sInvalidFirewallReasons
-var InvalidFirewallReasons_incorrectSingleValueConfigurations = &sInvalidFirewallReasons_incorrectSingleValueConfigurations
-var InvalidFirewallReasons_missingAppendableConfigurationValues = &sInvalidFirewallReasons_missingAppendableConfigurationValues
-var InvalidFirewallReasons_unexpectedAppendableConfigurationValues = &sInvalidFirewallReasons_unexpectedAppendableConfigurationValues
-var InvalidFirewallReasons_incorrectAppendableConfigurationOrder = &sInvalidFirewallReasons_incorrectAppendableConfigurationOrder
-var InvalidFirewallReasons_missingMergeableConfigurationValues = &sInvalidFirewallReasons_missingMergeableConfigurationValues
-var InvalidFirewallReasons_unexpectedMergeableConfigurationValues = &sInvalidFirewallReasons_unexpectedMergeableConfigurationValues
+var InvalidFirewallReasons = &sVU4c
+var InvalidFirewallReasons_incorrectSingleValueConfigurations = &sqpPy
+var InvalidFirewallReasons_missingAppendableConfigurationValues = &s4TnR
+var InvalidFirewallReasons_unexpectedAppendableConfigurationValues = &simbQ
+var InvalidFirewallReasons_incorrectAppendableConfigurationOrder = &sam5a
+var InvalidFirewallReasons_missingMergeableConfigurationValues = &sR780
+var InvalidFirewallReasons_unexpectedMergeableConfigurationValues = &s2y9T
 
-var InvalidResourceIssue = &sInvalidResourceIssue
-var InvalidResourceIssue_resourceId = &sInvalidResourceIssue_resourceId
-var InvalidResourceIssue_expectedValue = &sInvalidResourceIssue_expectedValue
-var InvalidResourceIssue_actualValue = &sInvalidResourceIssue_actualValue
+var InvalidResourceIssue = &sWRfA
+var InvalidResourceIssue_resourceId = &sRmNS
+var InvalidResourceIssue_expectedValue = &sFGPa
+var InvalidResourceIssue_actualValue = &s2ydZ
 
-var _InvalidResourceIssueList = &s_InvalidResourceIssueList
-var _InvalidResourceIssueList_member = &s_InvalidResourceIssueList_member
+var _InvalidResourceIssueList = &s3rLx
+var _InvalidResourceIssueList_member = &sntve
 
-var _InvalidResourcesByType = &s_InvalidResourcesByType
-var _InvalidResourcesByType_key = &s_InvalidResourcesByType_key
-var _InvalidResourcesByType_value = &s_InvalidResourcesByType_value
+var _InvalidResourcesByType = &sHOlr
+var _InvalidResourcesByType_key = &sTeoY
+var _InvalidResourcesByType_value = &sGerj
 
-var IpAddressType = &sIpAddressType
-var IpAddressType_IPV4 = &sIpAddressType_IPV4
-var IpAddressType_DUALSTACK = &sIpAddressType_DUALSTACK
-var IpAddressType_DUALSTACK_WITHOUT_PUBLIC_IPV4 = &sIpAddressType_DUALSTACK_WITHOUT_PUBLIC_IPV4
+var IpAddressType = &s13cx
+var IpAddressType_IPV4 = &sl5bP
+var IpAddressType_DUALSTACK = &sJk9K
+var IpAddressType_DUALSTACK_WITHOUT_PUBLIC_IPV4 = &sne7a
 
-var _IsPublished = &s_IsPublished
+var _IsPublished = &sDttQ
 
-var _IsSnapshot = &s_IsSnapshot
+var _IsSnapshot = &sLwCB
 
-var _JsonDocument = &s_JsonDocument
+var _JsonDocument = &sy0H2
 
-var _MaxResults = &s_MaxResults
+var _MaxResults = &sXYwW
 
-var _NextToken = &s_NextToken
+var _NextToken = &sEW8R
 
-var NotVisibleMarker = &sNotVisibleMarker
-var NotVisibleMarker_reason = &sNotVisibleMarker_reason
+var NotVisibleMarker = &sBnvg
+var NotVisibleMarker_reason = &s0eMZ
 
-var _OrganizationalUnit = &s_OrganizationalUnit
+var _OrganizationalUnit = &soxxJ
 
-var _OrganizationalUnitId = &s_OrganizationalUnitId
+var _OrganizationalUnitId = &s7sZe
 
-var _OrganizationalUnitIdList = &s_OrganizationalUnitIdList
-var _OrganizationalUnitIdList_member = &s_OrganizationalUnitIdList_member
+var _OrganizationalUnitIdList = &sKc4p
+var _OrganizationalUnitIdList_member = &sbevF
 
-var _OrganizationalUnitList = &s_OrganizationalUnitList
-var _OrganizationalUnitList_member = &s_OrganizationalUnitList_member
+var _OrganizationalUnitList = &s1gjB
+var _OrganizationalUnitList_member = &sARIP
 
-var OrganizationalUnitReference = &sOrganizationalUnitReference
-var OrganizationalUnitReference_ouId = &sOrganizationalUnitReference_ouId
-var OrganizationalUnitReference_name = &sOrganizationalUnitReference_name
+var OrganizationalUnitReference = &szCWr
+var OrganizationalUnitReference_ouId = &siTWl
+var OrganizationalUnitReference_name = &sreux
 
-var _OrganizationalUnitReferenceList = &s_OrganizationalUnitReferenceList
-var _OrganizationalUnitReferenceList_member = &s_OrganizationalUnitReferenceList_member
+var _OrganizationalUnitReferenceList = &sTMve
+var _OrganizationalUnitReferenceList_member = &sxOst
 
-var _OutOfSyncReasons = &s_OutOfSyncReasons
-var _OutOfSyncReasons_key = &s_OutOfSyncReasons_key
-var _OutOfSyncReasons_value = &s_OutOfSyncReasons_value
+var _OutOfSyncReasons = &sTij4
+var _OutOfSyncReasons_key = &se7CO
+var _OutOfSyncReasons_value = &sLnTu
 
-var OutOfSyncReasonsView = &sOutOfSyncReasonsView
-var OutOfSyncReasonsView_reasons = &sOutOfSyncReasonsView_reasons
-var OutOfSyncReasonsView_notVisible = &sOutOfSyncReasonsView_notVisible
+var OutOfSyncReasonsView = &sB7wm
+var OutOfSyncReasonsView_reasons = &sbPsF
+var OutOfSyncReasonsView_notVisible = &suW61
 
-var _PolicyArn = &s_PolicyArn
+var _PolicyArn = &sE8uE
 
-var PolicyConfiguration = &sPolicyConfiguration
-var PolicyConfiguration_remediationEnabled = &sPolicyConfiguration_remediationEnabled
-var PolicyConfiguration_resourcesCleanUp = &sPolicyConfiguration_resourcesCleanUp
-var PolicyConfiguration_wafConfig = &sPolicyConfiguration_wafConfig
-var PolicyConfiguration_igwFirewallConfig = &sPolicyConfiguration_igwFirewallConfig
+var PolicyConfiguration = &sPkMm
+var PolicyConfiguration_remediationEnabled = &soHyr
+var PolicyConfiguration_resourcesCleanUp = &stxfo
+var PolicyConfiguration_wafConfig = &sWVwb
+var PolicyConfiguration_igwFirewallConfig = &s5kOz
 
-var PolicyFirewallType = &sPolicyFirewallType
-var PolicyFirewallType_WAF = &sPolicyFirewallType_WAF
-var PolicyFirewallType_SHIELD_ADVANCED = &sPolicyFirewallType_SHIELD_ADVANCED
-var PolicyFirewallType_IGW_FIREWALL = &sPolicyFirewallType_IGW_FIREWALL
+var PolicyFirewallType = &sg8Qd
+var PolicyFirewallType_WAF = &stSJe
+var PolicyFirewallType_SHIELD_ADVANCED = &ssUk9
+var PolicyFirewallType_IGW_FIREWALL = &sS4Je
 
-var _PolicyId = &s_PolicyId
+var _PolicyId = &sIkLb
 
-var _PolicyIdentifier = &s_PolicyIdentifier
+var _PolicyIdentifier = &svnhA
 
-var _PolicyName = &s_PolicyName
+var _PolicyName = &s6xO3
 
-var PolicyReference = &sPolicyReference
-var PolicyReference_policyIdentifier = &sPolicyReference_policyIdentifier
+var PolicyReference = &sYgwU
+var PolicyReference_policyIdentifier = &sGcqb
 
-var _PolicyReferenceList = &s_PolicyReferenceList
-var _PolicyReferenceList_member = &s_PolicyReferenceList_member
+var _PolicyReferenceList = &seb35
+var _PolicyReferenceList_member = &sdj7w
 
-var PolicySummary = &sPolicySummary
-var PolicySummary_policyId = &sPolicySummary_policyId
-var PolicySummary_policyArn = &sPolicySummary_policyArn
-var PolicySummary_policyName = &sPolicySummary_policyName
-var PolicySummary_status = &sPolicySummary_status
-var PolicySummary_version = &sPolicySummary_version
-var PolicySummary_hasPublishedVersion = &sPolicySummary_hasPublishedVersion
-var PolicySummary_firewallType = &sPolicySummary_firewallType
-var PolicySummary_priority = &sPolicySummary_priority
-var PolicySummary_updatedAt = &sPolicySummary_updatedAt
+var PolicySummary = &sz3El
+var PolicySummary_policyId = &sXzLW
+var PolicySummary_policyArn = &sra2t
+var PolicySummary_policyName = &swHfE
+var PolicySummary_status = &s8WIg
+var PolicySummary_version = &sImw8
+var PolicySummary_hasPublishedVersion = &sbt3T
+var PolicySummary_firewallType = &ssR5H
+var PolicySummary_priority = &sV9Ps
+var PolicySummary_updatedAt = &sVs0d
 
-var _PolicySummaryList = &s_PolicySummaryList
-var _PolicySummaryList_member = &s_PolicySummaryList_member
+var _PolicySummaryList = &sVYWU
+var _PolicySummaryList_member = &sEgPk
 
-var _Priority = &s_Priority
+var _Priority = &s4Jsi
 
-var _RemediationEnabled = &s_RemediationEnabled
+var _RemediationEnabled = &sS9rV
 
-var RemediationIssueDetails = &sRemediationIssueDetails
-var RemediationIssueDetails_issueType = &sRemediationIssueDetails_issueType
-var RemediationIssueDetails_message = &sRemediationIssueDetails_message
-var RemediationIssueDetails_correctiveAction = &sRemediationIssueDetails_correctiveAction
+var RemediationIssueDetails = &sCxtS
+var RemediationIssueDetails_issueType = &slbh8
+var RemediationIssueDetails_message = &sW36F
+var RemediationIssueDetails_correctiveAction = &s8VAq
 
-var _RemediationIssues = &s_RemediationIssues
-var _RemediationIssues_key = &s_RemediationIssues_key
-var _RemediationIssues_value = &s_RemediationIssues_value
+var _RemediationIssues = &srEj2
+var _RemediationIssues_key = &sqent
+var _RemediationIssues_value = &sYhtD
 
-var RemediationIssuesView = &sRemediationIssuesView
-var RemediationIssuesView_issues = &sRemediationIssuesView_issues
-var RemediationIssuesView_notVisible = &sRemediationIssuesView_notVisible
+var RemediationIssuesView = &s0NZF
+var RemediationIssuesView_issues = &s9ZTm
+var RemediationIssuesView_notVisible = &skl0R
 
-var _ResourceArnList = &s_ResourceArnList
-var _ResourceArnList_member = &s_ResourceArnList_member
+var _ResourceArnList = &s2wrj
+var _ResourceArnList_member = &sl0QT
 
-var ResourceAssociation = &sResourceAssociation
-var ResourceAssociation_arn = &sResourceAssociation_arn
-var ResourceAssociation_resourceType = &sResourceAssociation_resourceType
+var ResourceAssociation = &sVljc
+var ResourceAssociation_arn = &s3mQQ
+var ResourceAssociation_resourceType = &seH6w
 
-var _ResourceAssociationList = &s_ResourceAssociationList
-var _ResourceAssociationList_member = &s_ResourceAssociationList_member
+var _ResourceAssociationList = &sCly4
+var _ResourceAssociationList_member = &sgnsa
 
-var ResourceCoverageSummary = &sResourceCoverageSummary
-var ResourceCoverageSummary_resourceArn = &sResourceCoverageSummary_resourceArn
-var ResourceCoverageSummary_entityType = &sResourceCoverageSummary_entityType
-var ResourceCoverageSummary_entityArn = &sResourceCoverageSummary_entityArn
-var ResourceCoverageSummary_resourceOwnerAccountId = &sResourceCoverageSummary_resourceOwnerAccountId
-var ResourceCoverageSummary_resourceType = &sResourceCoverageSummary_resourceType
-var ResourceCoverageSummary_firewallType = &sResourceCoverageSummary_firewallType
-var ResourceCoverageSummary_coverageStatus = &sResourceCoverageSummary_coverageStatus
-var ResourceCoverageSummary_deploymentArns = &sResourceCoverageSummary_deploymentArns
-var ResourceCoverageSummary_updatedAt = &sResourceCoverageSummary_updatedAt
+var ResourceCoverageSummary = &sbkpm
+var ResourceCoverageSummary_resourceArn = &srrIJ
+var ResourceCoverageSummary_entityType = &smAou
+var ResourceCoverageSummary_entityArn = &s0ga0
+var ResourceCoverageSummary_resourceOwnerAccountId = &sA6Rm
+var ResourceCoverageSummary_resourceType = &sihco
+var ResourceCoverageSummary_firewallType = &sUzrQ
+var ResourceCoverageSummary_coverageStatus = &sRIdc
+var ResourceCoverageSummary_deploymentArns = &sS4bQ
+var ResourceCoverageSummary_updatedAt = &sMXFo
 
-var _ResourceCoverageSummaryList = &s_ResourceCoverageSummaryList
-var _ResourceCoverageSummaryList_member = &s_ResourceCoverageSummaryList_member
+var _ResourceCoverageSummaryList = &sptGu
+var _ResourceCoverageSummaryList_member = &sCroG
 
-var ResourceCriteria = &sResourceCriteria
-var ResourceCriteria_tags = &sResourceCriteria_tags
-var ResourceCriteria_albConfig = &sResourceCriteria_albConfig
+var ResourceCriteria = &sTJRK
+var ResourceCriteria_tags = &spu5P
+var ResourceCriteria_albConfig = &spWTP
 
-var _ResourceIdentifier = &s_ResourceIdentifier
+var _ResourceIdentifier = &sPXC9
 
-var ResourceLogicalExpression = &sResourceLogicalExpression
-var ResourceLogicalExpression_criteria = &sResourceLogicalExpression_criteria
-var ResourceLogicalExpression_and = &sResourceLogicalExpression_and
-var ResourceLogicalExpression_or = &sResourceLogicalExpression_or
-var ResourceLogicalExpression_not = &sResourceLogicalExpression_not
+var ResourceLogicalExpression = &sjfcX
+var ResourceLogicalExpression_criteria = &s3x4n
+var ResourceLogicalExpression_and = &smQaV
+var ResourceLogicalExpression_or = &sHY2I
+var ResourceLogicalExpression_not = &sClhd
 
-var _ResourceLogicalExpressionList = &s_ResourceLogicalExpressionList
-var _ResourceLogicalExpressionList_member = &s_ResourceLogicalExpressionList_member
+var _ResourceLogicalExpressionList = &sJiab
+var _ResourceLogicalExpressionList_member = &sMR1J
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
 
-var _ResourcesCleanUp = &s_ResourcesCleanUp
+var _ResourcesCleanUp = &se2tk
 
-var ResourceScope = &sResourceScope
-var ResourceScope_includeAll = &sResourceScope_includeAll
-var ResourceScope_include = &sResourceScope_include
-var ResourceScope_exclude = &sResourceScope_exclude
+var ResourceScope = &sqzqr
+var ResourceScope_includeAll = &sUrgo
+var ResourceScope_include = &sYA1F
+var ResourceScope_exclude = &s9F3A
 
-var _ResourceScopeMap = &s_ResourceScopeMap
-var _ResourceScopeMap_key = &s_ResourceScopeMap_key
-var _ResourceScopeMap_value = &s_ResourceScopeMap_value
+var _ResourceScopeMap = &ssGBd
+var _ResourceScopeMap_key = &sg4ox
+var _ResourceScopeMap_value = &srifF
 
-var ResourceSet = &sResourceSet
-var ResourceSet_explicitArns = &sResourceSet_explicitArns
-var ResourceSet_expression = &sResourceSet_expression
+var ResourceSet = &sr0AV
+var ResourceSet_explicitArns = &s6nPg
+var ResourceSet_expression = &spzyw
 
-var ResourceSynchronizationStatusSummary = &sResourceSynchronizationStatusSummary
-var ResourceSynchronizationStatusSummary_synchronizationStatus = &sResourceSynchronizationStatusSummary_synchronizationStatus
-var ResourceSynchronizationStatusSummary_accountId = &sResourceSynchronizationStatusSummary_accountId
-var ResourceSynchronizationStatusSummary_resourceArn = &sResourceSynchronizationStatusSummary_resourceArn
-var ResourceSynchronizationStatusSummary_deploymentArn = &sResourceSynchronizationStatusSummary_deploymentArn
-var ResourceSynchronizationStatusSummary_resourceType = &sResourceSynchronizationStatusSummary_resourceType
-var ResourceSynchronizationStatusSummary_updatedAt = &sResourceSynchronizationStatusSummary_updatedAt
-var ResourceSynchronizationStatusSummary_outOfSyncReasons = &sResourceSynchronizationStatusSummary_outOfSyncReasons
-var ResourceSynchronizationStatusSummary_remediationIssues = &sResourceSynchronizationStatusSummary_remediationIssues
-var ResourceSynchronizationStatusSummary_evaluatedAt = &sResourceSynchronizationStatusSummary_evaluatedAt
+var ResourceSynchronizationStatusSummary = &sT7Vz
+var ResourceSynchronizationStatusSummary_synchronizationStatus = &sS0Tl
+var ResourceSynchronizationStatusSummary_accountId = &scP55
+var ResourceSynchronizationStatusSummary_resourceArn = &sr5u6
+var ResourceSynchronizationStatusSummary_deploymentArn = &slsKC
+var ResourceSynchronizationStatusSummary_resourceType = &sUUhK
+var ResourceSynchronizationStatusSummary_updatedAt = &sy0PD
+var ResourceSynchronizationStatusSummary_outOfSyncReasons = &soikH
+var ResourceSynchronizationStatusSummary_remediationIssues = &sJgoS
+var ResourceSynchronizationStatusSummary_evaluatedAt = &sAHda
 
-var _ResourceSynchronizationStatusSummaryList = &s_ResourceSynchronizationStatusSummaryList
-var _ResourceSynchronizationStatusSummaryList_member = &s_ResourceSynchronizationStatusSummaryList_member
+var _ResourceSynchronizationStatusSummaryList = &snMDL
+var _ResourceSynchronizationStatusSummaryList_member = &sgEo7
 
-var ResourceType = &sResourceType
-var ResourceType_APIGW = &sResourceType_APIGW
-var ResourceType_CFD = &sResourceType_CFD
-var ResourceType_EIP = &sResourceType_EIP
-var ResourceType_ALB = &sResourceType_ALB
-var ResourceType_CLB = &sResourceType_CLB
-var ResourceType_WAF_V2_WEBACL = &sResourceType_WAF_V2_WEBACL
-var ResourceType_SHIELD_PROTECTION = &sResourceType_SHIELD_PROTECTION
-var ResourceType_SHIELDREGIONAL_PROTECTION = &sResourceType_SHIELDREGIONAL_PROTECTION
-var ResourceType_VPC = &sResourceType_VPC
+var ResourceType = &s7i0o
+var ResourceType_APIGW = &sletW
+var ResourceType_CFD = &sxY5Z
+var ResourceType_EIP = &sA0rZ
+var ResourceType_ALB = &s9y1O
+var ResourceType_CLB = &siWGj
+var ResourceType_WAF_V2_WEBACL = &sbqAv
+var ResourceType_SHIELD_PROTECTION = &sICJV
+var ResourceType_SHIELDREGIONAL_PROTECTION = &s7z6E
+var ResourceType_VPC = &seYk8
 
-var _RuleArn = &s_RuleArn
+var _RuleArn = &sT5Y6
 
-var RuleFirewallType = &sRuleFirewallType
-var RuleFirewallType_WAF = &sRuleFirewallType_WAF
-var RuleFirewallType_IGW_FIREWALL = &sRuleFirewallType_IGW_FIREWALL
+var RuleFirewallType = &sTs3C
+var RuleFirewallType_WAF = &sZTui
+var RuleFirewallType_IGW_FIREWALL = &sIf66
 
-var _RuleId = &s_RuleId
+var _RuleId = &s64TD
 
-var _RuleIdentifier = &s_RuleIdentifier
+var _RuleIdentifier = &slcnI
 
-var _RuleName = &s_RuleName
+var _RuleName = &sTzsn
 
-var RuleReference = &sRuleReference
-var RuleReference_ruleIdentifier = &sRuleReference_ruleIdentifier
+var RuleReference = &sxrYB
+var RuleReference_ruleIdentifier = &sNeDd
 
-var _RuleReferenceList = &s_RuleReferenceList
-var _RuleReferenceList_member = &s_RuleReferenceList_member
+var _RuleReferenceList = &soiFh
+var _RuleReferenceList_member = &sEYi6
 
-var RuleSummary = &sRuleSummary
-var RuleSummary_ruleId = &sRuleSummary_ruleId
-var RuleSummary_ruleArn = &sRuleSummary_ruleArn
-var RuleSummary_ruleName = &sRuleSummary_ruleName
-var RuleSummary_firewallType = &sRuleSummary_firewallType
-var RuleSummary_ruleType = &sRuleSummary_ruleType
-var RuleSummary_status = &sRuleSummary_status
-var RuleSummary_version = &sRuleSummary_version
-var RuleSummary_hasPublishedVersion = &sRuleSummary_hasPublishedVersion
-var RuleSummary_updatedAt = &sRuleSummary_updatedAt
+var RuleSummary = &s0uSj
+var RuleSummary_ruleId = &sb014
+var RuleSummary_ruleArn = &swrJu
+var RuleSummary_ruleName = &sE4uK
+var RuleSummary_firewallType = &scEj2
+var RuleSummary_ruleType = &sUZ7o
+var RuleSummary_status = &srIBS
+var RuleSummary_version = &sC2yw
+var RuleSummary_hasPublishedVersion = &saBQi
+var RuleSummary_updatedAt = &sYad1
 
-var _RuleSummaryList = &s_RuleSummaryList
-var _RuleSummaryList_member = &s_RuleSummaryList_member
+var _RuleSummaryList = &sSXzu
+var _RuleSummaryList_member = &seRq2
 
-var RuleType = &sRuleType
-var RuleType_CONFIGURATION = &sRuleType_CONFIGURATION
-var RuleType_INSPECTION = &sRuleType_INSPECTION
+var RuleType = &sHlDO
+var RuleType_CONFIGURATION = &sawm3
+var RuleType_INSPECTION = &sG8nl
 
-var Scheme = &sScheme
-var Scheme_INTERNET_FACING = &sScheme_INTERNET_FACING
-var Scheme_INTERNAL = &sScheme_INTERNAL
+var Scheme = &so9Op
+var Scheme_INTERNET_FACING = &spmoq
+var Scheme_INTERNAL = &sSkCx
 
-var _ScopeArn = &s_ScopeArn
+var _ScopeArn = &s37Jd
 
-var ScopeConfiguration = &sScopeConfiguration
-var ScopeConfiguration_accountFilter = &sScopeConfiguration_accountFilter
-var ScopeConfiguration_resourceScopes = &sScopeConfiguration_resourceScopes
+var ScopeConfiguration = &sOdPl
+var ScopeConfiguration_accountFilter = &sNnNF
+var ScopeConfiguration_resourceScopes = &snfU9
 
-var _ScopeId = &s_ScopeId
+var _ScopeId = &s7uEO
 
-var _ScopeIdentifier = &s_ScopeIdentifier
+var _ScopeIdentifier = &sogCX
 
-var _ScopeName = &s_ScopeName
+var _ScopeName = &sWlAH
 
-var ScopeReference = &sScopeReference
-var ScopeReference_scopeIdentifier = &sScopeReference_scopeIdentifier
+var ScopeReference = &stDlI
+var ScopeReference_scopeIdentifier = &sGBeF
 
-var _ScopeReferenceList = &s_ScopeReferenceList
-var _ScopeReferenceList_member = &s_ScopeReferenceList_member
+var _ScopeReferenceList = &sKr0G
+var _ScopeReferenceList_member = &svFCe
 
-var ScopeResourceType = &sScopeResourceType
-var ScopeResourceType_APIGW = &sScopeResourceType_APIGW
-var ScopeResourceType_CFD = &sScopeResourceType_CFD
-var ScopeResourceType_EIP = &sScopeResourceType_EIP
-var ScopeResourceType_ALB = &sScopeResourceType_ALB
-var ScopeResourceType_CLB = &sScopeResourceType_CLB
-var ScopeResourceType_VPC = &sScopeResourceType_VPC
-var ScopeResourceType_SUBNET = &sScopeResourceType_SUBNET
+var ScopeResourceType = &sZPaF
+var ScopeResourceType_APIGW = &s8rSZ
+var ScopeResourceType_CFD = &soQtW
+var ScopeResourceType_EIP = &sB5Uf
+var ScopeResourceType_ALB = &s8Mht
+var ScopeResourceType_CLB = &sphjh
+var ScopeResourceType_VPC = &sCU4E
+var ScopeResourceType_SUBNET = &sq3cO
 
-var ScopeSummary = &sScopeSummary
-var ScopeSummary_scopeId = &sScopeSummary_scopeId
-var ScopeSummary_scopeArn = &sScopeSummary_scopeArn
-var ScopeSummary_scopeName = &sScopeSummary_scopeName
-var ScopeSummary_specializedScopeType = &sScopeSummary_specializedScopeType
-var ScopeSummary_status = &sScopeSummary_status
-var ScopeSummary_version = &sScopeSummary_version
-var ScopeSummary_hasPublishedVersion = &sScopeSummary_hasPublishedVersion
-var ScopeSummary_updatedAt = &sScopeSummary_updatedAt
+var ScopeSummary = &srNiW
+var ScopeSummary_scopeId = &sdzaR
+var ScopeSummary_scopeArn = &smbBh
+var ScopeSummary_scopeName = &sTww8
+var ScopeSummary_specializedScopeType = &sSVmG
+var ScopeSummary_status = &sMoFa
+var ScopeSummary_version = &sde9l
+var ScopeSummary_hasPublishedVersion = &spXRJ
+var ScopeSummary_updatedAt = &sZCcS
 
-var _ScopeSummaryList = &s_ScopeSummaryList
-var _ScopeSummaryList_member = &s_ScopeSummaryList_member
+var _ScopeSummaryList = &scLRk
+var _ScopeSummaryList_member = &sQzKc
 
-var _SensitiveAccountEmail = &s_SensitiveAccountEmail
+var _SensitiveAccountEmail = &srCZ3
 
-var _SensitiveAccountName = &s_SensitiveAccountName
+var _SensitiveAccountName = &ssR7g
 
-var _SensitiveEmail = &s_SensitiveEmail
+var _SensitiveEmail = &sBE5R
 
-var _SensitiveName = &s_SensitiveName
+var _SensitiveName = &scsYl
 
-var _SensitiveString = &s_SensitiveString
+var _SensitiveString = &soSOf
 
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
 
-var ServiceResourceType = &sServiceResourceType
-var ServiceResourceType_RULE = &sServiceResourceType_RULE
-var ServiceResourceType_TEMPLATE = &sServiceResourceType_TEMPLATE
-var ServiceResourceType_POLICY = &sServiceResourceType_POLICY
-var ServiceResourceType_DEPLOYMENT = &sServiceResourceType_DEPLOYMENT
-var ServiceResourceType_SCOPE = &sServiceResourceType_SCOPE
+var ServiceResourceType = &sHHFt
+var ServiceResourceType_RULE = &sv3Nx
+var ServiceResourceType_TEMPLATE = &smzCC
+var ServiceResourceType_POLICY = &sHNZZ
+var ServiceResourceType_DEPLOYMENT = &sgiRZ
+var ServiceResourceType_SCOPE = &suv3i
 
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_message = &sServiceUnavailableException_message
-var ServiceUnavailableException_retryAfterSeconds = &sServiceUnavailableException_retryAfterSeconds
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
+var ServiceUnavailableException_retryAfterSeconds = &sqDxi
 
-var SpecializedScopeType = &sSpecializedScopeType
-var SpecializedScopeType_IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE = &sSpecializedScopeType_IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE
+var SpecializedScopeType = &sKS5N
+var SpecializedScopeType_IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE = &sLrF6
 
-var _StringMap = &s_StringMap
-var _StringMap_key = &s_StringMap_key
-var _StringMap_value = &s_StringMap_value
+var _StringMap = &s5fqj
+var _StringMap_key = &sitSt
+var _StringMap_value = &sSF18
 
-var SubnetConnectivity = &sSubnetConnectivity
-var SubnetConnectivity_FLEXIBLE = &sSubnetConnectivity_FLEXIBLE
-var SubnetConnectivity_BIDIRECTIONAL = &sSubnetConnectivity_BIDIRECTIONAL
-var SubnetConnectivity_OUTBOUND_ONLY = &sSubnetConnectivity_OUTBOUND_ONLY
-var SubnetConnectivity_EXCLUDE = &sSubnetConnectivity_EXCLUDE
+var SubnetConnectivity = &s6iPM
+var SubnetConnectivity_FLEXIBLE = &sa3Dc
+var SubnetConnectivity_BIDIRECTIONAL = &sdWdf
+var SubnetConnectivity_OUTBOUND_ONLY = &s1GJm
+var SubnetConnectivity_EXCLUDE = &sTiKe
 
-var SubnetConnectivityOverride = &sSubnetConnectivityOverride
-var SubnetConnectivityOverride_connectivityType = &sSubnetConnectivityOverride_connectivityType
-var SubnetConnectivityOverride_scopes = &sSubnetConnectivityOverride_scopes
+var SubnetConnectivityOverride = &sfcN9
+var SubnetConnectivityOverride_connectivityType = &srXvR
+var SubnetConnectivityOverride_scopes = &sHOp4
 
-var _SubnetConnectivityOverrideList = &s_SubnetConnectivityOverrideList
-var _SubnetConnectivityOverrideList_member = &s_SubnetConnectivityOverrideList_member
+var _SubnetConnectivityOverrideList = &sItvE
+var _SubnetConnectivityOverrideList_member = &sb50j
 
-var _SubnetConnectivityScopeArnList = &s_SubnetConnectivityScopeArnList
-var _SubnetConnectivityScopeArnList_member = &s_SubnetConnectivityScopeArnList_member
+var _SubnetConnectivityScopeArnList = &sQy3t
+var _SubnetConnectivityScopeArnList_member = &stYoj
 
-var SynchronizationStatus = &sSynchronizationStatus
-var SynchronizationStatus_IN_SYNC = &sSynchronizationStatus_IN_SYNC
-var SynchronizationStatus_OUT_OF_SYNC = &sSynchronizationStatus_OUT_OF_SYNC
-var SynchronizationStatus_NOT_APPLICABLE = &sSynchronizationStatus_NOT_APPLICABLE
+var SynchronizationStatus = &sMg2r
+var SynchronizationStatus_IN_SYNC = &soqe4
+var SynchronizationStatus_OUT_OF_SYNC = &sM82Q
+var SynchronizationStatus_NOT_APPLICABLE = &sPDBo
 
-var _TagKey = &s_TagKey
+var _TagKey = &snU9A
 
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
 
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
 
-var TagPolicyViolationException = &sTagPolicyViolationException
-var TagPolicyViolationException_message = &sTagPolicyViolationException_message
+var TagPolicyViolationException = &sC7qp
+var TagPolicyViolationException_message = &sebA9
 
-var _TagValue = &s_TagValue
+var _TagValue = &sH8rv
 
-var _TemplateAndRuleReferenceList = &s_TemplateAndRuleReferenceList
-var _TemplateAndRuleReferenceList_member = &s_TemplateAndRuleReferenceList_member
+var _TemplateAndRuleReferenceList = &sPpRm
+var _TemplateAndRuleReferenceList_member = &sAvGq
 
-var _TemplateArn = &s_TemplateArn
+var _TemplateArn = &sLgdn
 
-var TemplateFirewallType = &sTemplateFirewallType
-var TemplateFirewallType_WAF = &sTemplateFirewallType_WAF
-var TemplateFirewallType_IGW_FIREWALL = &sTemplateFirewallType_IGW_FIREWALL
+var TemplateFirewallType = &sruBJ
+var TemplateFirewallType_WAF = &sPtpn
+var TemplateFirewallType_IGW_FIREWALL = &suf0j
 
-var _TemplateId = &s_TemplateId
+var _TemplateId = &sMpzX
 
-var _TemplateIdentifier = &s_TemplateIdentifier
+var _TemplateIdentifier = &spzNS
 
-var _TemplateName = &s_TemplateName
+var _TemplateName = &skExS
 
-var TemplateOrRuleReference = &sTemplateOrRuleReference
-var TemplateOrRuleReference_templateIdentifier = &sTemplateOrRuleReference_templateIdentifier
-var TemplateOrRuleReference_ruleIdentifier = &sTemplateOrRuleReference_ruleIdentifier
+var TemplateOrRuleReference = &siXs4
+var TemplateOrRuleReference_templateIdentifier = &sViGK
+var TemplateOrRuleReference_ruleIdentifier = &s1Sti
 
-var TemplateOwner = &sTemplateOwner
-var TemplateOwner_CUSTOMER = &sTemplateOwner_CUSTOMER
-var TemplateOwner_AWS = &sTemplateOwner_AWS
+var TemplateOwner = &sWZrf
+var TemplateOwner_CUSTOMER = &s08Iw
+var TemplateOwner_AWS = &sMzI9
 
-var TemplateSummary = &sTemplateSummary
-var TemplateSummary_templateId = &sTemplateSummary_templateId
-var TemplateSummary_templateArn = &sTemplateSummary_templateArn
-var TemplateSummary_templateName = &sTemplateSummary_templateName
-var TemplateSummary_templateOwner = &sTemplateSummary_templateOwner
-var TemplateSummary_status = &sTemplateSummary_status
-var TemplateSummary_version = &sTemplateSummary_version
-var TemplateSummary_hasPublishedVersion = &sTemplateSummary_hasPublishedVersion
-var TemplateSummary_firewallType = &sTemplateSummary_firewallType
-var TemplateSummary_updatedAt = &sTemplateSummary_updatedAt
+var TemplateSummary = &s9t5S
+var TemplateSummary_templateId = &sNm2G
+var TemplateSummary_templateArn = &sSzoJ
+var TemplateSummary_templateName = &sW6n1
+var TemplateSummary_templateOwner = &ssuyG
+var TemplateSummary_status = &sW3bb
+var TemplateSummary_version = &s2a3f
+var TemplateSummary_hasPublishedVersion = &sqVV7
+var TemplateSummary_firewallType = &sSXV6
+var TemplateSummary_updatedAt = &smJH8
 
-var _TemplateSummaryList = &s_TemplateSummaryList
-var _TemplateSummaryList_member = &s_TemplateSummaryList_member
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var _UpdateToken = &s_UpdateToken
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_ACCOUNT_NOT_ONBOARDED = &sValidationExceptionReason_ACCOUNT_NOT_ONBOARDED
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-
-var WafConfig = &sWafConfig
-var WafConfig_existingCustomerWebACLResolution = &sWafConfig_existingCustomerWebACLResolution
-var WafConfig_conflictResolution = &sWafConfig_conflictResolution
-
-var WAFConfigDataType = &sWAFConfigDataType
-var WAFConfigDataType_DEFAULT_ACTION = &sWAFConfigDataType_DEFAULT_ACTION
-var WAFConfigDataType_VISIBILITY_CONFIG = &sWAFConfigDataType_VISIBILITY_CONFIG
-var WAFConfigDataType_CAPTCHA_CONFIG = &sWAFConfigDataType_CAPTCHA_CONFIG
-var WAFConfigDataType_CHALLENGE_CONFIG = &sWAFConfigDataType_CHALLENGE_CONFIG
-var WAFConfigDataType_CUSTOM_RESPONSE_BODIES = &sWAFConfigDataType_CUSTOM_RESPONSE_BODIES
-var WAFConfigDataType_LOGGING_CONFIGURATION = &sWAFConfigDataType_LOGGING_CONFIGURATION
-var WAFConfigDataType_DATA_PROTECTION_CONFIG = &sWAFConfigDataType_DATA_PROTECTION_CONFIG
-var WAFConfigDataType_ASSOCIATION_CONFIG = &sWAFConfigDataType_ASSOCIATION_CONFIG
-var WAFConfigDataType_ON_SOURCE_DDOS_PROTECTION_CONFIG = &sWAFConfigDataType_ON_SOURCE_DDOS_PROTECTION_CONFIG
-var WAFConfigDataType_TOKEN_DOMAINS = &sWAFConfigDataType_TOKEN_DOMAINS
-
-var WAFConflictResolutionOptions = &sWAFConflictResolutionOptions
-var WAFConflictResolutionOptions_MERGE_WHERE_APPLICABLE = &sWAFConflictResolutionOptions_MERGE_WHERE_APPLICABLE
-
-var CreateDeploymentInput = &sCreateDeploymentInput
-var CreateDeploymentInput_clientToken = &sCreateDeploymentInput_clientToken
-var CreateDeploymentInput_deploymentName = &sCreateDeploymentInput_deploymentName
-var CreateDeploymentInput_deploymentDescription = &sCreateDeploymentInput_deploymentDescription
-var CreateDeploymentInput_deploymentConfiguration = &sCreateDeploymentInput_deploymentConfiguration
-var CreateDeploymentInput_associatedPolicyList = &sCreateDeploymentInput_associatedPolicyList
-var CreateDeploymentInput_associatedScopeList = &sCreateDeploymentInput_associatedScopeList
-var CreateDeploymentInput_isPublished = &sCreateDeploymentInput_isPublished
-var CreateDeploymentInput_tags = &sCreateDeploymentInput_tags
-
-var CreateDeploymentOutput = &sCreateDeploymentOutput
-var CreateDeploymentOutput_deploymentId = &sCreateDeploymentOutput_deploymentId
-var CreateDeploymentOutput_deploymentArn = &sCreateDeploymentOutput_deploymentArn
-var CreateDeploymentOutput_deploymentName = &sCreateDeploymentOutput_deploymentName
-var CreateDeploymentOutput_deploymentDescription = &sCreateDeploymentOutput_deploymentDescription
-var CreateDeploymentOutput_status = &sCreateDeploymentOutput_status
-var CreateDeploymentOutput_deploymentConfiguration = &sCreateDeploymentOutput_deploymentConfiguration
-var CreateDeploymentOutput_associatedPolicyList = &sCreateDeploymentOutput_associatedPolicyList
-var CreateDeploymentOutput_associatedScopeList = &sCreateDeploymentOutput_associatedScopeList
-var CreateDeploymentOutput_version = &sCreateDeploymentOutput_version
-var CreateDeploymentOutput_updateToken = &sCreateDeploymentOutput_updateToken
-var CreateDeploymentOutput_isSnapshot = &sCreateDeploymentOutput_isSnapshot
-var CreateDeploymentOutput_hasPublishedVersion = &sCreateDeploymentOutput_hasPublishedVersion
-var CreateDeploymentOutput_deploymentCoverage = &sCreateDeploymentOutput_deploymentCoverage
-var CreateDeploymentOutput_warnings = &sCreateDeploymentOutput_warnings
-var CreateDeploymentOutput_updatedAt = &sCreateDeploymentOutput_updatedAt
-
-var CreateDeploymentSnapshotInput = &sCreateDeploymentSnapshotInput
-var CreateDeploymentSnapshotInput_deploymentIdentifier = &sCreateDeploymentSnapshotInput_deploymentIdentifier
-var CreateDeploymentSnapshotInput_clientToken = &sCreateDeploymentSnapshotInput_clientToken
-var CreateDeploymentSnapshotInput_tags = &sCreateDeploymentSnapshotInput_tags
-
-var CreateDeploymentSnapshotOutput = &sCreateDeploymentSnapshotOutput
-var CreateDeploymentSnapshotOutput_deploymentId = &sCreateDeploymentSnapshotOutput_deploymentId
-var CreateDeploymentSnapshotOutput_deploymentArn = &sCreateDeploymentSnapshotOutput_deploymentArn
-var CreateDeploymentSnapshotOutput_deploymentName = &sCreateDeploymentSnapshotOutput_deploymentName
-var CreateDeploymentSnapshotOutput_deploymentDescription = &sCreateDeploymentSnapshotOutput_deploymentDescription
-var CreateDeploymentSnapshotOutput_status = &sCreateDeploymentSnapshotOutput_status
-var CreateDeploymentSnapshotOutput_deploymentConfiguration = &sCreateDeploymentSnapshotOutput_deploymentConfiguration
-var CreateDeploymentSnapshotOutput_associatedPolicyList = &sCreateDeploymentSnapshotOutput_associatedPolicyList
-var CreateDeploymentSnapshotOutput_associatedScopeList = &sCreateDeploymentSnapshotOutput_associatedScopeList
-var CreateDeploymentSnapshotOutput_version = &sCreateDeploymentSnapshotOutput_version
-var CreateDeploymentSnapshotOutput_updateToken = &sCreateDeploymentSnapshotOutput_updateToken
-var CreateDeploymentSnapshotOutput_isSnapshot = &sCreateDeploymentSnapshotOutput_isSnapshot
-var CreateDeploymentSnapshotOutput_hasPublishedVersion = &sCreateDeploymentSnapshotOutput_hasPublishedVersion
-var CreateDeploymentSnapshotOutput_updatedAt = &sCreateDeploymentSnapshotOutput_updatedAt
-
-var CreatePolicyInput = &sCreatePolicyInput
-var CreatePolicyInput_clientToken = &sCreatePolicyInput_clientToken
-var CreatePolicyInput_policyName = &sCreatePolicyInput_policyName
-var CreatePolicyInput_policyDescription = &sCreatePolicyInput_policyDescription
-var CreatePolicyInput_priority = &sCreatePolicyInput_priority
-var CreatePolicyInput_associatedTemplateAndRuleList = &sCreatePolicyInput_associatedTemplateAndRuleList
-var CreatePolicyInput_firewallType = &sCreatePolicyInput_firewallType
-var CreatePolicyInput_policyConfiguration = &sCreatePolicyInput_policyConfiguration
-var CreatePolicyInput_isPublished = &sCreatePolicyInput_isPublished
-var CreatePolicyInput_tags = &sCreatePolicyInput_tags
-
-var CreatePolicyOutput = &sCreatePolicyOutput
-var CreatePolicyOutput_policyId = &sCreatePolicyOutput_policyId
-var CreatePolicyOutput_policyArn = &sCreatePolicyOutput_policyArn
-var CreatePolicyOutput_policyName = &sCreatePolicyOutput_policyName
-var CreatePolicyOutput_policyDescription = &sCreatePolicyOutput_policyDescription
-var CreatePolicyOutput_status = &sCreatePolicyOutput_status
-var CreatePolicyOutput_priority = &sCreatePolicyOutput_priority
-var CreatePolicyOutput_associatedTemplateAndRuleList = &sCreatePolicyOutput_associatedTemplateAndRuleList
-var CreatePolicyOutput_version = &sCreatePolicyOutput_version
-var CreatePolicyOutput_updateToken = &sCreatePolicyOutput_updateToken
-var CreatePolicyOutput_isSnapshot = &sCreatePolicyOutput_isSnapshot
-var CreatePolicyOutput_hasPublishedVersion = &sCreatePolicyOutput_hasPublishedVersion
-var CreatePolicyOutput_firewallType = &sCreatePolicyOutput_firewallType
-var CreatePolicyOutput_policyConfiguration = &sCreatePolicyOutput_policyConfiguration
-var CreatePolicyOutput_updatedAt = &sCreatePolicyOutput_updatedAt
-
-var CreatePolicySnapshotInput = &sCreatePolicySnapshotInput
-var CreatePolicySnapshotInput_policyIdentifier = &sCreatePolicySnapshotInput_policyIdentifier
-var CreatePolicySnapshotInput_clientToken = &sCreatePolicySnapshotInput_clientToken
-var CreatePolicySnapshotInput_tags = &sCreatePolicySnapshotInput_tags
-
-var CreatePolicySnapshotOutput = &sCreatePolicySnapshotOutput
-var CreatePolicySnapshotOutput_policyId = &sCreatePolicySnapshotOutput_policyId
-var CreatePolicySnapshotOutput_policyArn = &sCreatePolicySnapshotOutput_policyArn
-var CreatePolicySnapshotOutput_policyName = &sCreatePolicySnapshotOutput_policyName
-var CreatePolicySnapshotOutput_policyDescription = &sCreatePolicySnapshotOutput_policyDescription
-var CreatePolicySnapshotOutput_status = &sCreatePolicySnapshotOutput_status
-var CreatePolicySnapshotOutput_priority = &sCreatePolicySnapshotOutput_priority
-var CreatePolicySnapshotOutput_associatedTemplateAndRuleList = &sCreatePolicySnapshotOutput_associatedTemplateAndRuleList
-var CreatePolicySnapshotOutput_version = &sCreatePolicySnapshotOutput_version
-var CreatePolicySnapshotOutput_updateToken = &sCreatePolicySnapshotOutput_updateToken
-var CreatePolicySnapshotOutput_isSnapshot = &sCreatePolicySnapshotOutput_isSnapshot
-var CreatePolicySnapshotOutput_hasPublishedVersion = &sCreatePolicySnapshotOutput_hasPublishedVersion
-var CreatePolicySnapshotOutput_firewallType = &sCreatePolicySnapshotOutput_firewallType
-var CreatePolicySnapshotOutput_policyConfiguration = &sCreatePolicySnapshotOutput_policyConfiguration
-var CreatePolicySnapshotOutput_updatedAt = &sCreatePolicySnapshotOutput_updatedAt
-
-var CreateRuleInput = &sCreateRuleInput
-var CreateRuleInput_clientToken = &sCreateRuleInput_clientToken
-var CreateRuleInput_ruleName = &sCreateRuleInput_ruleName
-var CreateRuleInput_firewallType = &sCreateRuleInput_firewallType
-var CreateRuleInput_ruleType = &sCreateRuleInput_ruleType
-var CreateRuleInput_ruleDescription = &sCreateRuleInput_ruleDescription
-var CreateRuleInput_configuration = &sCreateRuleInput_configuration
-var CreateRuleInput_isPublished = &sCreateRuleInput_isPublished
-var CreateRuleInput_tags = &sCreateRuleInput_tags
-
-var CreateRuleOutput = &sCreateRuleOutput
-var CreateRuleOutput_ruleId = &sCreateRuleOutput_ruleId
-var CreateRuleOutput_ruleArn = &sCreateRuleOutput_ruleArn
-var CreateRuleOutput_ruleName = &sCreateRuleOutput_ruleName
-var CreateRuleOutput_firewallType = &sCreateRuleOutput_firewallType
-var CreateRuleOutput_ruleType = &sCreateRuleOutput_ruleType
-var CreateRuleOutput_ruleDescription = &sCreateRuleOutput_ruleDescription
-var CreateRuleOutput_configuration = &sCreateRuleOutput_configuration
-var CreateRuleOutput_status = &sCreateRuleOutput_status
-var CreateRuleOutput_version = &sCreateRuleOutput_version
-var CreateRuleOutput_updateToken = &sCreateRuleOutput_updateToken
-var CreateRuleOutput_isSnapshot = &sCreateRuleOutput_isSnapshot
-var CreateRuleOutput_hasPublishedVersion = &sCreateRuleOutput_hasPublishedVersion
-var CreateRuleOutput_updatedAt = &sCreateRuleOutput_updatedAt
-
-var CreateRuleSnapshotInput = &sCreateRuleSnapshotInput
-var CreateRuleSnapshotInput_ruleIdentifier = &sCreateRuleSnapshotInput_ruleIdentifier
-var CreateRuleSnapshotInput_clientToken = &sCreateRuleSnapshotInput_clientToken
-var CreateRuleSnapshotInput_tags = &sCreateRuleSnapshotInput_tags
-
-var CreateRuleSnapshotOutput = &sCreateRuleSnapshotOutput
-var CreateRuleSnapshotOutput_ruleId = &sCreateRuleSnapshotOutput_ruleId
-var CreateRuleSnapshotOutput_ruleArn = &sCreateRuleSnapshotOutput_ruleArn
-var CreateRuleSnapshotOutput_ruleName = &sCreateRuleSnapshotOutput_ruleName
-var CreateRuleSnapshotOutput_firewallType = &sCreateRuleSnapshotOutput_firewallType
-var CreateRuleSnapshotOutput_ruleType = &sCreateRuleSnapshotOutput_ruleType
-var CreateRuleSnapshotOutput_ruleDescription = &sCreateRuleSnapshotOutput_ruleDescription
-var CreateRuleSnapshotOutput_configuration = &sCreateRuleSnapshotOutput_configuration
-var CreateRuleSnapshotOutput_status = &sCreateRuleSnapshotOutput_status
-var CreateRuleSnapshotOutput_version = &sCreateRuleSnapshotOutput_version
-var CreateRuleSnapshotOutput_updateToken = &sCreateRuleSnapshotOutput_updateToken
-var CreateRuleSnapshotOutput_isSnapshot = &sCreateRuleSnapshotOutput_isSnapshot
-var CreateRuleSnapshotOutput_hasPublishedVersion = &sCreateRuleSnapshotOutput_hasPublishedVersion
-var CreateRuleSnapshotOutput_updatedAt = &sCreateRuleSnapshotOutput_updatedAt
-
-var CreateScopeInput = &sCreateScopeInput
-var CreateScopeInput_clientToken = &sCreateScopeInput_clientToken
-var CreateScopeInput_scopeName = &sCreateScopeInput_scopeName
-var CreateScopeInput_scopeDescription = &sCreateScopeInput_scopeDescription
-var CreateScopeInput_scopeConfiguration = &sCreateScopeInput_scopeConfiguration
-var CreateScopeInput_specializedScopeType = &sCreateScopeInput_specializedScopeType
-var CreateScopeInput_isPublished = &sCreateScopeInput_isPublished
-var CreateScopeInput_tags = &sCreateScopeInput_tags
-
-var CreateScopeOutput = &sCreateScopeOutput
-var CreateScopeOutput_scopeId = &sCreateScopeOutput_scopeId
-var CreateScopeOutput_scopeArn = &sCreateScopeOutput_scopeArn
-var CreateScopeOutput_scopeName = &sCreateScopeOutput_scopeName
-var CreateScopeOutput_scopeDescription = &sCreateScopeOutput_scopeDescription
-var CreateScopeOutput_scopeConfiguration = &sCreateScopeOutput_scopeConfiguration
-var CreateScopeOutput_specializedScopeType = &sCreateScopeOutput_specializedScopeType
-var CreateScopeOutput_status = &sCreateScopeOutput_status
-var CreateScopeOutput_version = &sCreateScopeOutput_version
-var CreateScopeOutput_updateToken = &sCreateScopeOutput_updateToken
-var CreateScopeOutput_isSnapshot = &sCreateScopeOutput_isSnapshot
-var CreateScopeOutput_hasPublishedVersion = &sCreateScopeOutput_hasPublishedVersion
-var CreateScopeOutput_updatedAt = &sCreateScopeOutput_updatedAt
-
-var CreateScopeSnapshotInput = &sCreateScopeSnapshotInput
-var CreateScopeSnapshotInput_scopeIdentifier = &sCreateScopeSnapshotInput_scopeIdentifier
-var CreateScopeSnapshotInput_clientToken = &sCreateScopeSnapshotInput_clientToken
-var CreateScopeSnapshotInput_tags = &sCreateScopeSnapshotInput_tags
-
-var CreateScopeSnapshotOutput = &sCreateScopeSnapshotOutput
-var CreateScopeSnapshotOutput_scopeId = &sCreateScopeSnapshotOutput_scopeId
-var CreateScopeSnapshotOutput_scopeArn = &sCreateScopeSnapshotOutput_scopeArn
-var CreateScopeSnapshotOutput_scopeName = &sCreateScopeSnapshotOutput_scopeName
-var CreateScopeSnapshotOutput_scopeDescription = &sCreateScopeSnapshotOutput_scopeDescription
-var CreateScopeSnapshotOutput_scopeConfiguration = &sCreateScopeSnapshotOutput_scopeConfiguration
-var CreateScopeSnapshotOutput_specializedScopeType = &sCreateScopeSnapshotOutput_specializedScopeType
-var CreateScopeSnapshotOutput_status = &sCreateScopeSnapshotOutput_status
-var CreateScopeSnapshotOutput_version = &sCreateScopeSnapshotOutput_version
-var CreateScopeSnapshotOutput_updateToken = &sCreateScopeSnapshotOutput_updateToken
-var CreateScopeSnapshotOutput_isSnapshot = &sCreateScopeSnapshotOutput_isSnapshot
-var CreateScopeSnapshotOutput_hasPublishedVersion = &sCreateScopeSnapshotOutput_hasPublishedVersion
-var CreateScopeSnapshotOutput_updatedAt = &sCreateScopeSnapshotOutput_updatedAt
-
-var CreateTemplateInput = &sCreateTemplateInput
-var CreateTemplateInput_clientToken = &sCreateTemplateInput_clientToken
-var CreateTemplateInput_templateName = &sCreateTemplateInput_templateName
-var CreateTemplateInput_templateDescription = &sCreateTemplateInput_templateDescription
-var CreateTemplateInput_associatedRuleList = &sCreateTemplateInput_associatedRuleList
-var CreateTemplateInput_firewallType = &sCreateTemplateInput_firewallType
-var CreateTemplateInput_isPublished = &sCreateTemplateInput_isPublished
-var CreateTemplateInput_tags = &sCreateTemplateInput_tags
-
-var CreateTemplateOutput = &sCreateTemplateOutput
-var CreateTemplateOutput_templateId = &sCreateTemplateOutput_templateId
-var CreateTemplateOutput_templateArn = &sCreateTemplateOutput_templateArn
-var CreateTemplateOutput_templateName = &sCreateTemplateOutput_templateName
-var CreateTemplateOutput_templateDescription = &sCreateTemplateOutput_templateDescription
-var CreateTemplateOutput_status = &sCreateTemplateOutput_status
-var CreateTemplateOutput_version = &sCreateTemplateOutput_version
-var CreateTemplateOutput_associatedRuleList = &sCreateTemplateOutput_associatedRuleList
-var CreateTemplateOutput_updateToken = &sCreateTemplateOutput_updateToken
-var CreateTemplateOutput_isSnapshot = &sCreateTemplateOutput_isSnapshot
-var CreateTemplateOutput_hasPublishedVersion = &sCreateTemplateOutput_hasPublishedVersion
-var CreateTemplateOutput_firewallType = &sCreateTemplateOutput_firewallType
-var CreateTemplateOutput_updatedAt = &sCreateTemplateOutput_updatedAt
-
-var CreateTemplateSnapshotInput = &sCreateTemplateSnapshotInput
-var CreateTemplateSnapshotInput_templateIdentifier = &sCreateTemplateSnapshotInput_templateIdentifier
-var CreateTemplateSnapshotInput_clientToken = &sCreateTemplateSnapshotInput_clientToken
-var CreateTemplateSnapshotInput_tags = &sCreateTemplateSnapshotInput_tags
-
-var CreateTemplateSnapshotOutput = &sCreateTemplateSnapshotOutput
-var CreateTemplateSnapshotOutput_templateId = &sCreateTemplateSnapshotOutput_templateId
-var CreateTemplateSnapshotOutput_templateArn = &sCreateTemplateSnapshotOutput_templateArn
-var CreateTemplateSnapshotOutput_templateName = &sCreateTemplateSnapshotOutput_templateName
-var CreateTemplateSnapshotOutput_templateDescription = &sCreateTemplateSnapshotOutput_templateDescription
-var CreateTemplateSnapshotOutput_status = &sCreateTemplateSnapshotOutput_status
-var CreateTemplateSnapshotOutput_version = &sCreateTemplateSnapshotOutput_version
-var CreateTemplateSnapshotOutput_associatedRuleList = &sCreateTemplateSnapshotOutput_associatedRuleList
-var CreateTemplateSnapshotOutput_updateToken = &sCreateTemplateSnapshotOutput_updateToken
-var CreateTemplateSnapshotOutput_isSnapshot = &sCreateTemplateSnapshotOutput_isSnapshot
-var CreateTemplateSnapshotOutput_hasPublishedVersion = &sCreateTemplateSnapshotOutput_hasPublishedVersion
-var CreateTemplateSnapshotOutput_firewallType = &sCreateTemplateSnapshotOutput_firewallType
-var CreateTemplateSnapshotOutput_updatedAt = &sCreateTemplateSnapshotOutput_updatedAt
-
-var DeleteAdminAccountRequest = &sDeleteAdminAccountRequest
-var DeleteAdminAccountRequest_accountId = &sDeleteAdminAccountRequest_accountId
-
-var DeleteDeploymentInput = &sDeleteDeploymentInput
-var DeleteDeploymentInput_deploymentIdentifier = &sDeleteDeploymentInput_deploymentIdentifier
-
-var DeletePolicyInput = &sDeletePolicyInput
-var DeletePolicyInput_policyIdentifier = &sDeletePolicyInput_policyIdentifier
-
-var DeleteRuleInput = &sDeleteRuleInput
-var DeleteRuleInput_ruleIdentifier = &sDeleteRuleInput_ruleIdentifier
-
-var DeleteScopeInput = &sDeleteScopeInput
-var DeleteScopeInput_scopeIdentifier = &sDeleteScopeInput_scopeIdentifier
-
-var DeleteTemplateInput = &sDeleteTemplateInput
-var DeleteTemplateInput_templateIdentifier = &sDeleteTemplateInput_templateIdentifier
-
-var GenerateRuleConfigurationRequest = &sGenerateRuleConfigurationRequest
-var GenerateRuleConfigurationRequest_prompt = &sGenerateRuleConfigurationRequest_prompt
-var GenerateRuleConfigurationRequest_ruleFirewallType = &sGenerateRuleConfigurationRequest_ruleFirewallType
-var GenerateRuleConfigurationRequest_ruleType = &sGenerateRuleConfigurationRequest_ruleType
-var GenerateRuleConfigurationRequest_wafConfigDataType = &sGenerateRuleConfigurationRequest_wafConfigDataType
-var GenerateRuleConfigurationRequest_currentConfiguration = &sGenerateRuleConfigurationRequest_currentConfiguration
-var GenerateRuleConfigurationRequest_clientToken = &sGenerateRuleConfigurationRequest_clientToken
-
-var GenerateRuleConfigurationResponse = &sGenerateRuleConfigurationResponse
-var GenerateRuleConfigurationResponse_configuration = &sGenerateRuleConfigurationResponse_configuration
-var GenerateRuleConfigurationResponse_description = &sGenerateRuleConfigurationResponse_description
-
-var GetAdminAccountRequest = &sGetAdminAccountRequest
-var GetAdminAccountRequest_accountId = &sGetAdminAccountRequest_accountId
-
-var GetAdminAccountResponse = &sGetAdminAccountResponse
-var GetAdminAccountResponse_adminAccountDetails = &sGetAdminAccountResponse_adminAccountDetails
-
-var GetDeploymentInput = &sGetDeploymentInput
-var GetDeploymentInput_deploymentIdentifier = &sGetDeploymentInput_deploymentIdentifier
-
-var GetDeploymentOutput = &sGetDeploymentOutput
-var GetDeploymentOutput_deploymentId = &sGetDeploymentOutput_deploymentId
-var GetDeploymentOutput_deploymentArn = &sGetDeploymentOutput_deploymentArn
-var GetDeploymentOutput_deploymentName = &sGetDeploymentOutput_deploymentName
-var GetDeploymentOutput_deploymentDescription = &sGetDeploymentOutput_deploymentDescription
-var GetDeploymentOutput_status = &sGetDeploymentOutput_status
-var GetDeploymentOutput_deploymentConfiguration = &sGetDeploymentOutput_deploymentConfiguration
-var GetDeploymentOutput_associatedPolicyList = &sGetDeploymentOutput_associatedPolicyList
-var GetDeploymentOutput_associatedScopeList = &sGetDeploymentOutput_associatedScopeList
-var GetDeploymentOutput_version = &sGetDeploymentOutput_version
-var GetDeploymentOutput_updateToken = &sGetDeploymentOutput_updateToken
-var GetDeploymentOutput_isSnapshot = &sGetDeploymentOutput_isSnapshot
-var GetDeploymentOutput_hasPublishedVersion = &sGetDeploymentOutput_hasPublishedVersion
-var GetDeploymentOutput_updatedAt = &sGetDeploymentOutput_updatedAt
-var GetDeploymentOutput_deploymentCoverage = &sGetDeploymentOutput_deploymentCoverage
-var GetDeploymentOutput_warnings = &sGetDeploymentOutput_warnings
-
-var GetPolicyInput = &sGetPolicyInput
-var GetPolicyInput_policyIdentifier = &sGetPolicyInput_policyIdentifier
-
-var GetPolicyOutput = &sGetPolicyOutput
-var GetPolicyOutput_policyId = &sGetPolicyOutput_policyId
-var GetPolicyOutput_policyArn = &sGetPolicyOutput_policyArn
-var GetPolicyOutput_policyName = &sGetPolicyOutput_policyName
-var GetPolicyOutput_policyDescription = &sGetPolicyOutput_policyDescription
-var GetPolicyOutput_status = &sGetPolicyOutput_status
-var GetPolicyOutput_priority = &sGetPolicyOutput_priority
-var GetPolicyOutput_associatedTemplateAndRuleList = &sGetPolicyOutput_associatedTemplateAndRuleList
-var GetPolicyOutput_version = &sGetPolicyOutput_version
-var GetPolicyOutput_updateToken = &sGetPolicyOutput_updateToken
-var GetPolicyOutput_isSnapshot = &sGetPolicyOutput_isSnapshot
-var GetPolicyOutput_hasPublishedVersion = &sGetPolicyOutput_hasPublishedVersion
-var GetPolicyOutput_firewallType = &sGetPolicyOutput_firewallType
-var GetPolicyOutput_policyConfiguration = &sGetPolicyOutput_policyConfiguration
-var GetPolicyOutput_updatedAt = &sGetPolicyOutput_updatedAt
-
-var GetRuleInput = &sGetRuleInput
-var GetRuleInput_ruleIdentifier = &sGetRuleInput_ruleIdentifier
-
-var GetRuleOutput = &sGetRuleOutput
-var GetRuleOutput_ruleId = &sGetRuleOutput_ruleId
-var GetRuleOutput_ruleArn = &sGetRuleOutput_ruleArn
-var GetRuleOutput_ruleName = &sGetRuleOutput_ruleName
-var GetRuleOutput_firewallType = &sGetRuleOutput_firewallType
-var GetRuleOutput_ruleType = &sGetRuleOutput_ruleType
-var GetRuleOutput_ruleDescription = &sGetRuleOutput_ruleDescription
-var GetRuleOutput_configuration = &sGetRuleOutput_configuration
-var GetRuleOutput_status = &sGetRuleOutput_status
-var GetRuleOutput_version = &sGetRuleOutput_version
-var GetRuleOutput_updateToken = &sGetRuleOutput_updateToken
-var GetRuleOutput_isSnapshot = &sGetRuleOutput_isSnapshot
-var GetRuleOutput_hasPublishedVersion = &sGetRuleOutput_hasPublishedVersion
-var GetRuleOutput_updatedAt = &sGetRuleOutput_updatedAt
-
-var GetScopeInput = &sGetScopeInput
-var GetScopeInput_scopeIdentifier = &sGetScopeInput_scopeIdentifier
-
-var GetScopeOutput = &sGetScopeOutput
-var GetScopeOutput_scopeId = &sGetScopeOutput_scopeId
-var GetScopeOutput_scopeArn = &sGetScopeOutput_scopeArn
-var GetScopeOutput_scopeName = &sGetScopeOutput_scopeName
-var GetScopeOutput_scopeDescription = &sGetScopeOutput_scopeDescription
-var GetScopeOutput_scopeConfiguration = &sGetScopeOutput_scopeConfiguration
-var GetScopeOutput_specializedScopeType = &sGetScopeOutput_specializedScopeType
-var GetScopeOutput_status = &sGetScopeOutput_status
-var GetScopeOutput_version = &sGetScopeOutput_version
-var GetScopeOutput_updateToken = &sGetScopeOutput_updateToken
-var GetScopeOutput_isSnapshot = &sGetScopeOutput_isSnapshot
-var GetScopeOutput_hasPublishedVersion = &sGetScopeOutput_hasPublishedVersion
-var GetScopeOutput_updatedAt = &sGetScopeOutput_updatedAt
-
-var GetTemplateInput = &sGetTemplateInput
-var GetTemplateInput_templateIdentifier = &sGetTemplateInput_templateIdentifier
-
-var GetTemplateOutput = &sGetTemplateOutput
-var GetTemplateOutput_templateId = &sGetTemplateOutput_templateId
-var GetTemplateOutput_templateArn = &sGetTemplateOutput_templateArn
-var GetTemplateOutput_templateName = &sGetTemplateOutput_templateName
-var GetTemplateOutput_templateDescription = &sGetTemplateOutput_templateDescription
-var GetTemplateOutput_status = &sGetTemplateOutput_status
-var GetTemplateOutput_version = &sGetTemplateOutput_version
-var GetTemplateOutput_associatedRuleList = &sGetTemplateOutput_associatedRuleList
-var GetTemplateOutput_updateToken = &sGetTemplateOutput_updateToken
-var GetTemplateOutput_isSnapshot = &sGetTemplateOutput_isSnapshot
-var GetTemplateOutput_hasPublishedVersion = &sGetTemplateOutput_hasPublishedVersion
-var GetTemplateOutput_firewallType = &sGetTemplateOutput_firewallType
-var GetTemplateOutput_updatedAt = &sGetTemplateOutput_updatedAt
-
-var ListAdminAccountsRequest = &sListAdminAccountsRequest
-var ListAdminAccountsRequest_maxResults = &sListAdminAccountsRequest_maxResults
-var ListAdminAccountsRequest_nextToken = &sListAdminAccountsRequest_nextToken
-
-var ListAdminAccountsResponse = &sListAdminAccountsResponse
-var ListAdminAccountsResponse_nextToken = &sListAdminAccountsResponse_nextToken
-var ListAdminAccountsResponse_adminAccounts = &sListAdminAccountsResponse_adminAccounts
-
-var ListAggregateResourceSynchronizationStatusesInput = &sListAggregateResourceSynchronizationStatusesInput
-var ListAggregateResourceSynchronizationStatusesInput_synchronizationStatus = &sListAggregateResourceSynchronizationStatusesInput_synchronizationStatus
-var ListAggregateResourceSynchronizationStatusesInput_maxResults = &sListAggregateResourceSynchronizationStatusesInput_maxResults
-var ListAggregateResourceSynchronizationStatusesInput_nextToken = &sListAggregateResourceSynchronizationStatusesInput_nextToken
-
-var ListAggregateResourceSynchronizationStatusesOutput = &sListAggregateResourceSynchronizationStatusesOutput
-var ListAggregateResourceSynchronizationStatusesOutput_nextToken = &sListAggregateResourceSynchronizationStatusesOutput_nextToken
-var ListAggregateResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses = &sListAggregateResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses
-
-var ListDeploymentsInput = &sListDeploymentsInput
-var ListDeploymentsInput_maxResults = &sListDeploymentsInput_maxResults
-var ListDeploymentsInput_nextToken = &sListDeploymentsInput_nextToken
-var ListDeploymentsInput_status = &sListDeploymentsInput_status
-
-var ListDeploymentSnapshotsInput = &sListDeploymentSnapshotsInput
-var ListDeploymentSnapshotsInput_deploymentIdentifier = &sListDeploymentSnapshotsInput_deploymentIdentifier
-var ListDeploymentSnapshotsInput_maxResults = &sListDeploymentSnapshotsInput_maxResults
-var ListDeploymentSnapshotsInput_nextToken = &sListDeploymentSnapshotsInput_nextToken
-
-var ListDeploymentSnapshotsOutput = &sListDeploymentSnapshotsOutput
-var ListDeploymentSnapshotsOutput_nextToken = &sListDeploymentSnapshotsOutput_nextToken
-var ListDeploymentSnapshotsOutput_snapshots = &sListDeploymentSnapshotsOutput_snapshots
-
-var ListDeploymentsOutput = &sListDeploymentsOutput
-var ListDeploymentsOutput_nextToken = &sListDeploymentsOutput_nextToken
-var ListDeploymentsOutput_deployments = &sListDeploymentsOutput_deployments
-
-var ListEntityCoveragesInput = &sListEntityCoveragesInput
-var ListEntityCoveragesInput_entityArn = &sListEntityCoveragesInput_entityArn
-var ListEntityCoveragesInput_resourceOwnerAccountId = &sListEntityCoveragesInput_resourceOwnerAccountId
-var ListEntityCoveragesInput_maxResults = &sListEntityCoveragesInput_maxResults
-var ListEntityCoveragesInput_nextToken = &sListEntityCoveragesInput_nextToken
-
-var ListEntityCoveragesOutput = &sListEntityCoveragesOutput
-var ListEntityCoveragesOutput_nextToken = &sListEntityCoveragesOutput_nextToken
-var ListEntityCoveragesOutput_resourceCoverages = &sListEntityCoveragesOutput_resourceCoverages
-
-var ListPoliciesInput = &sListPoliciesInput
-var ListPoliciesInput_maxResults = &sListPoliciesInput_maxResults
-var ListPoliciesInput_nextToken = &sListPoliciesInput_nextToken
-var ListPoliciesInput_status = &sListPoliciesInput_status
-
-var ListPoliciesOutput = &sListPoliciesOutput
-var ListPoliciesOutput_nextToken = &sListPoliciesOutput_nextToken
-var ListPoliciesOutput_policies = &sListPoliciesOutput_policies
-
-var ListPolicySnapshotsInput = &sListPolicySnapshotsInput
-var ListPolicySnapshotsInput_policyIdentifier = &sListPolicySnapshotsInput_policyIdentifier
-var ListPolicySnapshotsInput_maxResults = &sListPolicySnapshotsInput_maxResults
-var ListPolicySnapshotsInput_nextToken = &sListPolicySnapshotsInput_nextToken
-
-var ListPolicySnapshotsOutput = &sListPolicySnapshotsOutput
-var ListPolicySnapshotsOutput_nextToken = &sListPolicySnapshotsOutput_nextToken
-var ListPolicySnapshotsOutput_snapshots = &sListPolicySnapshotsOutput_snapshots
-
-var ListProtectedResourceCoveragesInput = &sListProtectedResourceCoveragesInput
-var ListProtectedResourceCoveragesInput_resourceArn = &sListProtectedResourceCoveragesInput_resourceArn
-var ListProtectedResourceCoveragesInput_entityType = &sListProtectedResourceCoveragesInput_entityType
-var ListProtectedResourceCoveragesInput_maxResults = &sListProtectedResourceCoveragesInput_maxResults
-var ListProtectedResourceCoveragesInput_nextToken = &sListProtectedResourceCoveragesInput_nextToken
-
-var ListProtectedResourceCoveragesOutput = &sListProtectedResourceCoveragesOutput
-var ListProtectedResourceCoveragesOutput_nextToken = &sListProtectedResourceCoveragesOutput_nextToken
-var ListProtectedResourceCoveragesOutput_resourceCoverages = &sListProtectedResourceCoveragesOutput_resourceCoverages
-
-var ListResourceAssociationsInput = &sListResourceAssociationsInput
-var ListResourceAssociationsInput_resourceIdentifier = &sListResourceAssociationsInput_resourceIdentifier
-var ListResourceAssociationsInput_maxResults = &sListResourceAssociationsInput_maxResults
-var ListResourceAssociationsInput_nextToken = &sListResourceAssociationsInput_nextToken
-
-var ListResourceAssociationsOutput = &sListResourceAssociationsOutput
-var ListResourceAssociationsOutput_nextToken = &sListResourceAssociationsOutput_nextToken
-var ListResourceAssociationsOutput_resourceAssociations = &sListResourceAssociationsOutput_resourceAssociations
-
-var ListResourceSynchronizationStatusesInput = &sListResourceSynchronizationStatusesInput
-var ListResourceSynchronizationStatusesInput_deploymentIdentifier = &sListResourceSynchronizationStatusesInput_deploymentIdentifier
-var ListResourceSynchronizationStatusesInput_synchronizationStatus = &sListResourceSynchronizationStatusesInput_synchronizationStatus
-var ListResourceSynchronizationStatusesInput_maxResults = &sListResourceSynchronizationStatusesInput_maxResults
-var ListResourceSynchronizationStatusesInput_nextToken = &sListResourceSynchronizationStatusesInput_nextToken
-
-var ListResourceSynchronizationStatusesOutput = &sListResourceSynchronizationStatusesOutput
-var ListResourceSynchronizationStatusesOutput_nextToken = &sListResourceSynchronizationStatusesOutput_nextToken
-var ListResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses = &sListResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses
-
-var ListRulesInput = &sListRulesInput
-var ListRulesInput_maxResults = &sListRulesInput_maxResults
-var ListRulesInput_nextToken = &sListRulesInput_nextToken
-var ListRulesInput_status = &sListRulesInput_status
-
-var ListRuleSnapshotsInput = &sListRuleSnapshotsInput
-var ListRuleSnapshotsInput_ruleIdentifier = &sListRuleSnapshotsInput_ruleIdentifier
-var ListRuleSnapshotsInput_maxResults = &sListRuleSnapshotsInput_maxResults
-var ListRuleSnapshotsInput_nextToken = &sListRuleSnapshotsInput_nextToken
-
-var ListRuleSnapshotsOutput = &sListRuleSnapshotsOutput
-var ListRuleSnapshotsOutput_nextToken = &sListRuleSnapshotsOutput_nextToken
-var ListRuleSnapshotsOutput_snapshots = &sListRuleSnapshotsOutput_snapshots
-
-var ListRulesOutput = &sListRulesOutput
-var ListRulesOutput_nextToken = &sListRulesOutput_nextToken
-var ListRulesOutput_rules = &sListRulesOutput_rules
-
-var ListScopesInput = &sListScopesInput
-var ListScopesInput_maxResults = &sListScopesInput_maxResults
-var ListScopesInput_nextToken = &sListScopesInput_nextToken
-var ListScopesInput_status = &sListScopesInput_status
-
-var ListScopeSnapshotsInput = &sListScopeSnapshotsInput
-var ListScopeSnapshotsInput_scopeIdentifier = &sListScopeSnapshotsInput_scopeIdentifier
-var ListScopeSnapshotsInput_maxResults = &sListScopeSnapshotsInput_maxResults
-var ListScopeSnapshotsInput_nextToken = &sListScopeSnapshotsInput_nextToken
-
-var ListScopeSnapshotsOutput = &sListScopeSnapshotsOutput
-var ListScopeSnapshotsOutput_nextToken = &sListScopeSnapshotsOutput_nextToken
-var ListScopeSnapshotsOutput_snapshots = &sListScopeSnapshotsOutput_snapshots
-
-var ListScopesOutput = &sListScopesOutput
-var ListScopesOutput_nextToken = &sListScopesOutput_nextToken
-var ListScopesOutput_scopes = &sListScopesOutput_scopes
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_resourceArn = &sListTagsForResourceInput_resourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_tags = &sListTagsForResourceOutput_tags
-
-var ListTemplatesInput = &sListTemplatesInput
-var ListTemplatesInput_maxResults = &sListTemplatesInput_maxResults
-var ListTemplatesInput_nextToken = &sListTemplatesInput_nextToken
-var ListTemplatesInput_status = &sListTemplatesInput_status
-var ListTemplatesInput_templateOwner = &sListTemplatesInput_templateOwner
-
-var ListTemplateSnapshotsInput = &sListTemplateSnapshotsInput
-var ListTemplateSnapshotsInput_templateIdentifier = &sListTemplateSnapshotsInput_templateIdentifier
-var ListTemplateSnapshotsInput_maxResults = &sListTemplateSnapshotsInput_maxResults
-var ListTemplateSnapshotsInput_nextToken = &sListTemplateSnapshotsInput_nextToken
-
-var ListTemplateSnapshotsOutput = &sListTemplateSnapshotsOutput
-var ListTemplateSnapshotsOutput_nextToken = &sListTemplateSnapshotsOutput_nextToken
-var ListTemplateSnapshotsOutput_snapshots = &sListTemplateSnapshotsOutput_snapshots
-
-var ListTemplatesOutput = &sListTemplatesOutput
-var ListTemplatesOutput_nextToken = &sListTemplatesOutput_nextToken
-var ListTemplatesOutput_templates = &sListTemplatesOutput_templates
-
-var PutAdminAccountRequest = &sPutAdminAccountRequest
-var PutAdminAccountRequest_accountId = &sPutAdminAccountRequest_accountId
-var PutAdminAccountRequest_priority = &sPutAdminAccountRequest_priority
-var PutAdminAccountRequest_adminScope = &sPutAdminAccountRequest_adminScope
-
-var PutAdminAccountResponse = &sPutAdminAccountResponse
-var PutAdminAccountResponse_adminAccountDetails = &sPutAdminAccountResponse_adminAccountDetails
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_resourceArn = &sTagResourceInput_resourceArn
-var TagResourceInput_tags = &sTagResourceInput_tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_resourceArn = &sUntagResourceInput_resourceArn
-var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var UpdateDeploymentInput = &sUpdateDeploymentInput
-var UpdateDeploymentInput_deploymentIdentifier = &sUpdateDeploymentInput_deploymentIdentifier
-var UpdateDeploymentInput_updateToken = &sUpdateDeploymentInput_updateToken
-var UpdateDeploymentInput_deploymentDescription = &sUpdateDeploymentInput_deploymentDescription
-var UpdateDeploymentInput_deploymentConfiguration = &sUpdateDeploymentInput_deploymentConfiguration
-var UpdateDeploymentInput_associatedPolicyList = &sUpdateDeploymentInput_associatedPolicyList
-var UpdateDeploymentInput_associatedScopeList = &sUpdateDeploymentInput_associatedScopeList
-var UpdateDeploymentInput_isPublished = &sUpdateDeploymentInput_isPublished
-var UpdateDeploymentInput_clientToken = &sUpdateDeploymentInput_clientToken
-
-var UpdateDeploymentOutput = &sUpdateDeploymentOutput
-var UpdateDeploymentOutput_deploymentId = &sUpdateDeploymentOutput_deploymentId
-var UpdateDeploymentOutput_deploymentArn = &sUpdateDeploymentOutput_deploymentArn
-var UpdateDeploymentOutput_deploymentName = &sUpdateDeploymentOutput_deploymentName
-var UpdateDeploymentOutput_deploymentDescription = &sUpdateDeploymentOutput_deploymentDescription
-var UpdateDeploymentOutput_status = &sUpdateDeploymentOutput_status
-var UpdateDeploymentOutput_deploymentConfiguration = &sUpdateDeploymentOutput_deploymentConfiguration
-var UpdateDeploymentOutput_associatedPolicyList = &sUpdateDeploymentOutput_associatedPolicyList
-var UpdateDeploymentOutput_associatedScopeList = &sUpdateDeploymentOutput_associatedScopeList
-var UpdateDeploymentOutput_version = &sUpdateDeploymentOutput_version
-var UpdateDeploymentOutput_updateToken = &sUpdateDeploymentOutput_updateToken
-var UpdateDeploymentOutput_isSnapshot = &sUpdateDeploymentOutput_isSnapshot
-var UpdateDeploymentOutput_hasPublishedVersion = &sUpdateDeploymentOutput_hasPublishedVersion
-var UpdateDeploymentOutput_deploymentCoverage = &sUpdateDeploymentOutput_deploymentCoverage
-var UpdateDeploymentOutput_warnings = &sUpdateDeploymentOutput_warnings
-var UpdateDeploymentOutput_updatedAt = &sUpdateDeploymentOutput_updatedAt
-
-var UpdatePolicyInput = &sUpdatePolicyInput
-var UpdatePolicyInput_policyIdentifier = &sUpdatePolicyInput_policyIdentifier
-var UpdatePolicyInput_updateToken = &sUpdatePolicyInput_updateToken
-var UpdatePolicyInput_policyDescription = &sUpdatePolicyInput_policyDescription
-var UpdatePolicyInput_priority = &sUpdatePolicyInput_priority
-var UpdatePolicyInput_associatedTemplateAndRuleList = &sUpdatePolicyInput_associatedTemplateAndRuleList
-var UpdatePolicyInput_policyConfiguration = &sUpdatePolicyInput_policyConfiguration
-var UpdatePolicyInput_isPublished = &sUpdatePolicyInput_isPublished
-var UpdatePolicyInput_clientToken = &sUpdatePolicyInput_clientToken
-
-var UpdatePolicyOutput = &sUpdatePolicyOutput
-var UpdatePolicyOutput_policyId = &sUpdatePolicyOutput_policyId
-var UpdatePolicyOutput_policyArn = &sUpdatePolicyOutput_policyArn
-var UpdatePolicyOutput_policyName = &sUpdatePolicyOutput_policyName
-var UpdatePolicyOutput_policyDescription = &sUpdatePolicyOutput_policyDescription
-var UpdatePolicyOutput_status = &sUpdatePolicyOutput_status
-var UpdatePolicyOutput_priority = &sUpdatePolicyOutput_priority
-var UpdatePolicyOutput_associatedTemplateAndRuleList = &sUpdatePolicyOutput_associatedTemplateAndRuleList
-var UpdatePolicyOutput_version = &sUpdatePolicyOutput_version
-var UpdatePolicyOutput_updateToken = &sUpdatePolicyOutput_updateToken
-var UpdatePolicyOutput_isSnapshot = &sUpdatePolicyOutput_isSnapshot
-var UpdatePolicyOutput_hasPublishedVersion = &sUpdatePolicyOutput_hasPublishedVersion
-var UpdatePolicyOutput_firewallType = &sUpdatePolicyOutput_firewallType
-var UpdatePolicyOutput_policyConfiguration = &sUpdatePolicyOutput_policyConfiguration
-var UpdatePolicyOutput_updatedAt = &sUpdatePolicyOutput_updatedAt
-
-var UpdateRuleInput = &sUpdateRuleInput
-var UpdateRuleInput_ruleIdentifier = &sUpdateRuleInput_ruleIdentifier
-var UpdateRuleInput_updateToken = &sUpdateRuleInput_updateToken
-var UpdateRuleInput_ruleType = &sUpdateRuleInput_ruleType
-var UpdateRuleInput_ruleDescription = &sUpdateRuleInput_ruleDescription
-var UpdateRuleInput_configuration = &sUpdateRuleInput_configuration
-var UpdateRuleInput_isPublished = &sUpdateRuleInput_isPublished
-var UpdateRuleInput_clientToken = &sUpdateRuleInput_clientToken
-
-var UpdateRuleOutput = &sUpdateRuleOutput
-var UpdateRuleOutput_ruleId = &sUpdateRuleOutput_ruleId
-var UpdateRuleOutput_ruleArn = &sUpdateRuleOutput_ruleArn
-var UpdateRuleOutput_ruleName = &sUpdateRuleOutput_ruleName
-var UpdateRuleOutput_firewallType = &sUpdateRuleOutput_firewallType
-var UpdateRuleOutput_ruleType = &sUpdateRuleOutput_ruleType
-var UpdateRuleOutput_ruleDescription = &sUpdateRuleOutput_ruleDescription
-var UpdateRuleOutput_configuration = &sUpdateRuleOutput_configuration
-var UpdateRuleOutput_status = &sUpdateRuleOutput_status
-var UpdateRuleOutput_version = &sUpdateRuleOutput_version
-var UpdateRuleOutput_updateToken = &sUpdateRuleOutput_updateToken
-var UpdateRuleOutput_isSnapshot = &sUpdateRuleOutput_isSnapshot
-var UpdateRuleOutput_hasPublishedVersion = &sUpdateRuleOutput_hasPublishedVersion
-var UpdateRuleOutput_updatedAt = &sUpdateRuleOutput_updatedAt
-
-var UpdateScopeInput = &sUpdateScopeInput
-var UpdateScopeInput_scopeIdentifier = &sUpdateScopeInput_scopeIdentifier
-var UpdateScopeInput_updateToken = &sUpdateScopeInput_updateToken
-var UpdateScopeInput_scopeDescription = &sUpdateScopeInput_scopeDescription
-var UpdateScopeInput_scopeConfiguration = &sUpdateScopeInput_scopeConfiguration
-var UpdateScopeInput_isPublished = &sUpdateScopeInput_isPublished
-var UpdateScopeInput_clientToken = &sUpdateScopeInput_clientToken
-
-var UpdateScopeOutput = &sUpdateScopeOutput
-var UpdateScopeOutput_scopeId = &sUpdateScopeOutput_scopeId
-var UpdateScopeOutput_scopeArn = &sUpdateScopeOutput_scopeArn
-var UpdateScopeOutput_scopeName = &sUpdateScopeOutput_scopeName
-var UpdateScopeOutput_scopeDescription = &sUpdateScopeOutput_scopeDescription
-var UpdateScopeOutput_scopeConfiguration = &sUpdateScopeOutput_scopeConfiguration
-var UpdateScopeOutput_specializedScopeType = &sUpdateScopeOutput_specializedScopeType
-var UpdateScopeOutput_status = &sUpdateScopeOutput_status
-var UpdateScopeOutput_version = &sUpdateScopeOutput_version
-var UpdateScopeOutput_updateToken = &sUpdateScopeOutput_updateToken
-var UpdateScopeOutput_isSnapshot = &sUpdateScopeOutput_isSnapshot
-var UpdateScopeOutput_hasPublishedVersion = &sUpdateScopeOutput_hasPublishedVersion
-var UpdateScopeOutput_updatedAt = &sUpdateScopeOutput_updatedAt
-
-var UpdateTemplateInput = &sUpdateTemplateInput
-var UpdateTemplateInput_templateIdentifier = &sUpdateTemplateInput_templateIdentifier
-var UpdateTemplateInput_updateToken = &sUpdateTemplateInput_updateToken
-var UpdateTemplateInput_templateDescription = &sUpdateTemplateInput_templateDescription
-var UpdateTemplateInput_associatedRuleList = &sUpdateTemplateInput_associatedRuleList
-var UpdateTemplateInput_isPublished = &sUpdateTemplateInput_isPublished
-var UpdateTemplateInput_clientToken = &sUpdateTemplateInput_clientToken
-
-var UpdateTemplateOutput = &sUpdateTemplateOutput
-var UpdateTemplateOutput_templateId = &sUpdateTemplateOutput_templateId
-var UpdateTemplateOutput_templateArn = &sUpdateTemplateOutput_templateArn
-var UpdateTemplateOutput_templateName = &sUpdateTemplateOutput_templateName
-var UpdateTemplateOutput_templateDescription = &sUpdateTemplateOutput_templateDescription
-var UpdateTemplateOutput_status = &sUpdateTemplateOutput_status
-var UpdateTemplateOutput_version = &sUpdateTemplateOutput_version
-var UpdateTemplateOutput_associatedRuleList = &sUpdateTemplateOutput_associatedRuleList
-var UpdateTemplateOutput_updateToken = &sUpdateTemplateOutput_updateToken
-var UpdateTemplateOutput_isSnapshot = &sUpdateTemplateOutput_isSnapshot
-var UpdateTemplateOutput_hasPublishedVersion = &sUpdateTemplateOutput_hasPublishedVersion
-var UpdateTemplateOutput_firewallType = &sUpdateTemplateOutput_firewallType
-var UpdateTemplateOutput_updatedAt = &sUpdateTemplateOutput_updatedAt
-
-var PiccoloCustomerAPIService = &smithy.ServiceSchema{Schema: &s_PiccoloCustomerAPIService, Version: "2025-10-30"}
+var _TemplateSummaryList = &sfOWT
+var _TemplateSummaryList_member = &sdrgl
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _UpdateToken = &s1AuW
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_ACCOUNT_NOT_ONBOARDED = &skWR2
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+
+var WafConfig = &sxIak
+var WafConfig_existingCustomerWebACLResolution = &sk9Jw
+var WafConfig_conflictResolution = &soLsL
+
+var WAFConfigDataType = &sWNGa
+var WAFConfigDataType_DEFAULT_ACTION = &sD6fG
+var WAFConfigDataType_VISIBILITY_CONFIG = &syTkO
+var WAFConfigDataType_CAPTCHA_CONFIG = &sKiXe
+var WAFConfigDataType_CHALLENGE_CONFIG = &st60u
+var WAFConfigDataType_CUSTOM_RESPONSE_BODIES = &s6PMO
+var WAFConfigDataType_LOGGING_CONFIGURATION = &s5CPQ
+var WAFConfigDataType_DATA_PROTECTION_CONFIG = &sHAYh
+var WAFConfigDataType_ASSOCIATION_CONFIG = &sSSTD
+var WAFConfigDataType_ON_SOURCE_DDOS_PROTECTION_CONFIG = &sD7Lv
+var WAFConfigDataType_TOKEN_DOMAINS = &sMXsx
+
+var WAFConflictResolutionOptions = &sJsEZ
+var WAFConflictResolutionOptions_MERGE_WHERE_APPLICABLE = &swIpZ
+
+var CreateDeploymentInput = &sRJcQ
+var CreateDeploymentInput_clientToken = &sxUyM
+var CreateDeploymentInput_deploymentName = &se4By
+var CreateDeploymentInput_deploymentDescription = &sZ7Td
+var CreateDeploymentInput_deploymentConfiguration = &sR0W8
+var CreateDeploymentInput_associatedPolicyList = &sQxWG
+var CreateDeploymentInput_associatedScopeList = &srovw
+var CreateDeploymentInput_isPublished = &sS8yW
+var CreateDeploymentInput_tags = &s8enh
+
+var CreateDeploymentOutput = &sWtjP
+var CreateDeploymentOutput_deploymentId = &sj6KQ
+var CreateDeploymentOutput_deploymentArn = &s4Nl7
+var CreateDeploymentOutput_deploymentName = &sxIUp
+var CreateDeploymentOutput_deploymentDescription = &s8roQ
+var CreateDeploymentOutput_status = &s9PK4
+var CreateDeploymentOutput_deploymentConfiguration = &stEGu
+var CreateDeploymentOutput_associatedPolicyList = &sVPvr
+var CreateDeploymentOutput_associatedScopeList = &ss2CC
+var CreateDeploymentOutput_version = &sn0N7
+var CreateDeploymentOutput_updateToken = &sD0Ev
+var CreateDeploymentOutput_isSnapshot = &s0W1T
+var CreateDeploymentOutput_hasPublishedVersion = &sngur
+var CreateDeploymentOutput_deploymentCoverage = &sIrvS
+var CreateDeploymentOutput_warnings = &sa7f6
+var CreateDeploymentOutput_updatedAt = &swtov
+
+var CreateDeploymentSnapshotInput = &sqsLr
+var CreateDeploymentSnapshotInput_deploymentIdentifier = &sr4kA
+var CreateDeploymentSnapshotInput_clientToken = &sD4M7
+var CreateDeploymentSnapshotInput_tags = &sgYFg
+
+var CreateDeploymentSnapshotOutput = &s9bQx
+var CreateDeploymentSnapshotOutput_deploymentId = &sK1XZ
+var CreateDeploymentSnapshotOutput_deploymentArn = &srGsg
+var CreateDeploymentSnapshotOutput_deploymentName = &slc02
+var CreateDeploymentSnapshotOutput_deploymentDescription = &sWfTm
+var CreateDeploymentSnapshotOutput_status = &sgKy6
+var CreateDeploymentSnapshotOutput_deploymentConfiguration = &sbV89
+var CreateDeploymentSnapshotOutput_associatedPolicyList = &sTUFs
+var CreateDeploymentSnapshotOutput_associatedScopeList = &sA1s7
+var CreateDeploymentSnapshotOutput_version = &sU8qF
+var CreateDeploymentSnapshotOutput_updateToken = &sdO6j
+var CreateDeploymentSnapshotOutput_isSnapshot = &s1LlU
+var CreateDeploymentSnapshotOutput_hasPublishedVersion = &sI0N5
+var CreateDeploymentSnapshotOutput_updatedAt = &sPdNj
+
+var CreatePolicyInput = &sz6wq
+var CreatePolicyInput_clientToken = &slSUr
+var CreatePolicyInput_policyName = &sbTSw
+var CreatePolicyInput_policyDescription = &sEdgJ
+var CreatePolicyInput_priority = &sr2mX
+var CreatePolicyInput_associatedTemplateAndRuleList = &sJRb0
+var CreatePolicyInput_firewallType = &sQXKN
+var CreatePolicyInput_policyConfiguration = &sfppC
+var CreatePolicyInput_isPublished = &sO2uK
+var CreatePolicyInput_tags = &s4JOy
+
+var CreatePolicyOutput = &s1V8o
+var CreatePolicyOutput_policyId = &s6PvY
+var CreatePolicyOutput_policyArn = &szGRg
+var CreatePolicyOutput_policyName = &sSBGf
+var CreatePolicyOutput_policyDescription = &s5l1G
+var CreatePolicyOutput_status = &sUBNG
+var CreatePolicyOutput_priority = &sRF2H
+var CreatePolicyOutput_associatedTemplateAndRuleList = &sqf6G
+var CreatePolicyOutput_version = &smei6
+var CreatePolicyOutput_updateToken = &sy4zt
+var CreatePolicyOutput_isSnapshot = &sRaKy
+var CreatePolicyOutput_hasPublishedVersion = &sbXZC
+var CreatePolicyOutput_firewallType = &snTnx
+var CreatePolicyOutput_policyConfiguration = &sUQzC
+var CreatePolicyOutput_updatedAt = &sj0B8
+
+var CreatePolicySnapshotInput = &sgPjx
+var CreatePolicySnapshotInput_policyIdentifier = &sKzpL
+var CreatePolicySnapshotInput_clientToken = &sQ0qM
+var CreatePolicySnapshotInput_tags = &snkHT
+
+var CreatePolicySnapshotOutput = &stquK
+var CreatePolicySnapshotOutput_policyId = &sX6aI
+var CreatePolicySnapshotOutput_policyArn = &sj74q
+var CreatePolicySnapshotOutput_policyName = &sr5Dt
+var CreatePolicySnapshotOutput_policyDescription = &sTepY
+var CreatePolicySnapshotOutput_status = &sSg8Q
+var CreatePolicySnapshotOutput_priority = &s2h8q
+var CreatePolicySnapshotOutput_associatedTemplateAndRuleList = &sgcb4
+var CreatePolicySnapshotOutput_version = &s0xhn
+var CreatePolicySnapshotOutput_updateToken = &srv0I
+var CreatePolicySnapshotOutput_isSnapshot = &smX6h
+var CreatePolicySnapshotOutput_hasPublishedVersion = &sA3yX
+var CreatePolicySnapshotOutput_firewallType = &scb8X
+var CreatePolicySnapshotOutput_policyConfiguration = &s11Ly
+var CreatePolicySnapshotOutput_updatedAt = &sKr45
+
+var CreateRuleInput = &sAHoD
+var CreateRuleInput_clientToken = &sw9rZ
+var CreateRuleInput_ruleName = &sPkbj
+var CreateRuleInput_firewallType = &sCmFX
+var CreateRuleInput_ruleType = &sbOOw
+var CreateRuleInput_ruleDescription = &su672
+var CreateRuleInput_configuration = &sUFGP
+var CreateRuleInput_isPublished = &sJ3fQ
+var CreateRuleInput_tags = &skzVw
+
+var CreateRuleOutput = &sp7ZC
+var CreateRuleOutput_ruleId = &sDEUe
+var CreateRuleOutput_ruleArn = &sQzXw
+var CreateRuleOutput_ruleName = &sDEEY
+var CreateRuleOutput_firewallType = &s6qLv
+var CreateRuleOutput_ruleType = &soiDN
+var CreateRuleOutput_ruleDescription = &sUnY5
+var CreateRuleOutput_configuration = &swFXv
+var CreateRuleOutput_status = &syBrC
+var CreateRuleOutput_version = &sYagy
+var CreateRuleOutput_updateToken = &s3wyA
+var CreateRuleOutput_isSnapshot = &sgKii
+var CreateRuleOutput_hasPublishedVersion = &sepzS
+var CreateRuleOutput_updatedAt = &sm9Zh
+
+var CreateRuleSnapshotInput = &sAlRu
+var CreateRuleSnapshotInput_ruleIdentifier = &s1YHR
+var CreateRuleSnapshotInput_clientToken = &sIRjG
+var CreateRuleSnapshotInput_tags = &s4MGb
+
+var CreateRuleSnapshotOutput = &s5koY
+var CreateRuleSnapshotOutput_ruleId = &sZreG
+var CreateRuleSnapshotOutput_ruleArn = &siNBX
+var CreateRuleSnapshotOutput_ruleName = &shl3x
+var CreateRuleSnapshotOutput_firewallType = &s2F9h
+var CreateRuleSnapshotOutput_ruleType = &swUoW
+var CreateRuleSnapshotOutput_ruleDescription = &sZGX5
+var CreateRuleSnapshotOutput_configuration = &sLffz
+var CreateRuleSnapshotOutput_status = &sZcwP
+var CreateRuleSnapshotOutput_version = &sMBei
+var CreateRuleSnapshotOutput_updateToken = &shKbB
+var CreateRuleSnapshotOutput_isSnapshot = &sg8X7
+var CreateRuleSnapshotOutput_hasPublishedVersion = &sYP4m
+var CreateRuleSnapshotOutput_updatedAt = &sLwUx
+
+var CreateScopeInput = &s9X5Q
+var CreateScopeInput_clientToken = &skOHP
+var CreateScopeInput_scopeName = &sUh5z
+var CreateScopeInput_scopeDescription = &s8c1w
+var CreateScopeInput_scopeConfiguration = &sXE6F
+var CreateScopeInput_specializedScopeType = &sJvpO
+var CreateScopeInput_isPublished = &sOH59
+var CreateScopeInput_tags = &sethH
+
+var CreateScopeOutput = &sApco
+var CreateScopeOutput_scopeId = &sArFV
+var CreateScopeOutput_scopeArn = &sp0KY
+var CreateScopeOutput_scopeName = &sVdFS
+var CreateScopeOutput_scopeDescription = &shzMm
+var CreateScopeOutput_scopeConfiguration = &sFwwV
+var CreateScopeOutput_specializedScopeType = &sU9J1
+var CreateScopeOutput_status = &scSE0
+var CreateScopeOutput_version = &spd62
+var CreateScopeOutput_updateToken = &sVXaZ
+var CreateScopeOutput_isSnapshot = &s73uX
+var CreateScopeOutput_hasPublishedVersion = &s2mKK
+var CreateScopeOutput_updatedAt = &sWva7
+
+var CreateScopeSnapshotInput = &seNNn
+var CreateScopeSnapshotInput_scopeIdentifier = &s77KL
+var CreateScopeSnapshotInput_clientToken = &s4KLi
+var CreateScopeSnapshotInput_tags = &s6Lge
+
+var CreateScopeSnapshotOutput = &sc2N3
+var CreateScopeSnapshotOutput_scopeId = &skEFL
+var CreateScopeSnapshotOutput_scopeArn = &siiWu
+var CreateScopeSnapshotOutput_scopeName = &snrxq
+var CreateScopeSnapshotOutput_scopeDescription = &sS38H
+var CreateScopeSnapshotOutput_scopeConfiguration = &sGuj2
+var CreateScopeSnapshotOutput_specializedScopeType = &sNsQe
+var CreateScopeSnapshotOutput_status = &sH9xf
+var CreateScopeSnapshotOutput_version = &sadhA
+var CreateScopeSnapshotOutput_updateToken = &sPxlH
+var CreateScopeSnapshotOutput_isSnapshot = &sLFhY
+var CreateScopeSnapshotOutput_hasPublishedVersion = &sEqpX
+var CreateScopeSnapshotOutput_updatedAt = &sNWGQ
+
+var CreateTemplateInput = &sDDJv
+var CreateTemplateInput_clientToken = &sg0dd
+var CreateTemplateInput_templateName = &s4RIr
+var CreateTemplateInput_templateDescription = &s8nRC
+var CreateTemplateInput_associatedRuleList = &sN04U
+var CreateTemplateInput_firewallType = &sPLSv
+var CreateTemplateInput_isPublished = &s6eBq
+var CreateTemplateInput_tags = &sHZgi
+
+var CreateTemplateOutput = &sqWAS
+var CreateTemplateOutput_templateId = &sRPdf
+var CreateTemplateOutput_templateArn = &scaVr
+var CreateTemplateOutput_templateName = &sKyfW
+var CreateTemplateOutput_templateDescription = &sWD4C
+var CreateTemplateOutput_status = &sPT4M
+var CreateTemplateOutput_version = &sFECF
+var CreateTemplateOutput_associatedRuleList = &s5HxH
+var CreateTemplateOutput_updateToken = &smPdF
+var CreateTemplateOutput_isSnapshot = &sspDv
+var CreateTemplateOutput_hasPublishedVersion = &sXUSg
+var CreateTemplateOutput_firewallType = &ssm8q
+var CreateTemplateOutput_updatedAt = &shBgJ
+
+var CreateTemplateSnapshotInput = &s1o09
+var CreateTemplateSnapshotInput_templateIdentifier = &s2Lwk
+var CreateTemplateSnapshotInput_clientToken = &sulw7
+var CreateTemplateSnapshotInput_tags = &stqqK
+
+var CreateTemplateSnapshotOutput = &stsPq
+var CreateTemplateSnapshotOutput_templateId = &stcUX
+var CreateTemplateSnapshotOutput_templateArn = &suUL0
+var CreateTemplateSnapshotOutput_templateName = &sivsP
+var CreateTemplateSnapshotOutput_templateDescription = &sX0El
+var CreateTemplateSnapshotOutput_status = &sLbLT
+var CreateTemplateSnapshotOutput_version = &sALTd
+var CreateTemplateSnapshotOutput_associatedRuleList = &s9ctK
+var CreateTemplateSnapshotOutput_updateToken = &sk48X
+var CreateTemplateSnapshotOutput_isSnapshot = &syeW0
+var CreateTemplateSnapshotOutput_hasPublishedVersion = &snZTH
+var CreateTemplateSnapshotOutput_firewallType = &sVPvC
+var CreateTemplateSnapshotOutput_updatedAt = &svqlx
+
+var DeleteAdminAccountRequest = &s23SK
+var DeleteAdminAccountRequest_accountId = &sKdo1
+
+var DeleteDeploymentInput = &sKWU9
+var DeleteDeploymentInput_deploymentIdentifier = &srOX9
+
+var DeletePolicyInput = &shm39
+var DeletePolicyInput_policyIdentifier = &sQ5Ea
+
+var DeleteRuleInput = &suKUp
+var DeleteRuleInput_ruleIdentifier = &smhCv
+
+var DeleteScopeInput = &s4kXn
+var DeleteScopeInput_scopeIdentifier = &sU45R
+
+var DeleteTemplateInput = &sI4iA
+var DeleteTemplateInput_templateIdentifier = &s62N3
+
+var GenerateRuleConfigurationRequest = &sRAG1
+var GenerateRuleConfigurationRequest_prompt = &so1ay
+var GenerateRuleConfigurationRequest_ruleFirewallType = &sMS4k
+var GenerateRuleConfigurationRequest_ruleType = &smeQm
+var GenerateRuleConfigurationRequest_wafConfigDataType = &s04j0
+var GenerateRuleConfigurationRequest_currentConfiguration = &svjqc
+var GenerateRuleConfigurationRequest_clientToken = &slojw
+
+var GenerateRuleConfigurationResponse = &sAQod
+var GenerateRuleConfigurationResponse_configuration = &spGHn
+var GenerateRuleConfigurationResponse_description = &sp18y
+
+var GetAdminAccountRequest = &sb7Vb
+var GetAdminAccountRequest_accountId = &sFzk1
+
+var GetAdminAccountResponse = &sWrh6
+var GetAdminAccountResponse_adminAccountDetails = &sNvMw
+
+var GetDeploymentInput = &sj3dT
+var GetDeploymentInput_deploymentIdentifier = &scewo
+
+var GetDeploymentOutput = &srGqI
+var GetDeploymentOutput_deploymentId = &sMVBG
+var GetDeploymentOutput_deploymentArn = &sFULg
+var GetDeploymentOutput_deploymentName = &szWRn
+var GetDeploymentOutput_deploymentDescription = &sbmsL
+var GetDeploymentOutput_status = &skeEX
+var GetDeploymentOutput_deploymentConfiguration = &s0WJy
+var GetDeploymentOutput_associatedPolicyList = &sbY6a
+var GetDeploymentOutput_associatedScopeList = &sHFTO
+var GetDeploymentOutput_version = &s8CT1
+var GetDeploymentOutput_updateToken = &sSJ73
+var GetDeploymentOutput_isSnapshot = &sMhCW
+var GetDeploymentOutput_hasPublishedVersion = &s1pxn
+var GetDeploymentOutput_updatedAt = &swqpE
+var GetDeploymentOutput_deploymentCoverage = &sqvWt
+var GetDeploymentOutput_warnings = &s5Fwa
+
+var GetPolicyInput = &slpzs
+var GetPolicyInput_policyIdentifier = &suy2T
+
+var GetPolicyOutput = &sC1Vr
+var GetPolicyOutput_policyId = &sIg6h
+var GetPolicyOutput_policyArn = &sGVQD
+var GetPolicyOutput_policyName = &sAabE
+var GetPolicyOutput_policyDescription = &s1FzU
+var GetPolicyOutput_status = &sacy1
+var GetPolicyOutput_priority = &soh1v
+var GetPolicyOutput_associatedTemplateAndRuleList = &sUO4V
+var GetPolicyOutput_version = &sQoHM
+var GetPolicyOutput_updateToken = &sbvjw
+var GetPolicyOutput_isSnapshot = &srbk9
+var GetPolicyOutput_hasPublishedVersion = &sJOKx
+var GetPolicyOutput_firewallType = &sPX4p
+var GetPolicyOutput_policyConfiguration = &sFSOr
+var GetPolicyOutput_updatedAt = &sSAUb
+
+var GetRuleInput = &suOph
+var GetRuleInput_ruleIdentifier = &sCrQw
+
+var GetRuleOutput = &sVr2t
+var GetRuleOutput_ruleId = &sNg6r
+var GetRuleOutput_ruleArn = &sIomB
+var GetRuleOutput_ruleName = &sxY3t
+var GetRuleOutput_firewallType = &sxyrL
+var GetRuleOutput_ruleType = &soQ65
+var GetRuleOutput_ruleDescription = &s7hE0
+var GetRuleOutput_configuration = &sBNmK
+var GetRuleOutput_status = &sNfBh
+var GetRuleOutput_version = &sKCoD
+var GetRuleOutput_updateToken = &s52Ol
+var GetRuleOutput_isSnapshot = &sBLXa
+var GetRuleOutput_hasPublishedVersion = &sBByl
+var GetRuleOutput_updatedAt = &sIFFo
+
+var GetScopeInput = &sg2xk
+var GetScopeInput_scopeIdentifier = &sZEOA
+
+var GetScopeOutput = &slVhf
+var GetScopeOutput_scopeId = &snjDs
+var GetScopeOutput_scopeArn = &spNvQ
+var GetScopeOutput_scopeName = &shS1j
+var GetScopeOutput_scopeDescription = &szPWd
+var GetScopeOutput_scopeConfiguration = &sfJIF
+var GetScopeOutput_specializedScopeType = &sJarg
+var GetScopeOutput_status = &sDvRt
+var GetScopeOutput_version = &srOl8
+var GetScopeOutput_updateToken = &sMwqU
+var GetScopeOutput_isSnapshot = &sXPD4
+var GetScopeOutput_hasPublishedVersion = &sGyIi
+var GetScopeOutput_updatedAt = &sExba
+
+var GetTemplateInput = &sxPPk
+var GetTemplateInput_templateIdentifier = &smSkO
+
+var GetTemplateOutput = &sS5QH
+var GetTemplateOutput_templateId = &sx50O
+var GetTemplateOutput_templateArn = &sOzDu
+var GetTemplateOutput_templateName = &sxrnY
+var GetTemplateOutput_templateDescription = &swbdu
+var GetTemplateOutput_status = &sWyGL
+var GetTemplateOutput_version = &sMU10
+var GetTemplateOutput_associatedRuleList = &sWdf7
+var GetTemplateOutput_updateToken = &sqATL
+var GetTemplateOutput_isSnapshot = &sM32P
+var GetTemplateOutput_hasPublishedVersion = &sqVrY
+var GetTemplateOutput_firewallType = &sHvoP
+var GetTemplateOutput_updatedAt = &s8Kud
+
+var ListAdminAccountsRequest = &srfZN
+var ListAdminAccountsRequest_maxResults = &sRYKe
+var ListAdminAccountsRequest_nextToken = &sZT8M
+
+var ListAdminAccountsResponse = &sJiOQ
+var ListAdminAccountsResponse_nextToken = &sRU9O
+var ListAdminAccountsResponse_adminAccounts = &s2DqQ
+
+var ListAggregateResourceSynchronizationStatusesInput = &sOKqe
+var ListAggregateResourceSynchronizationStatusesInput_synchronizationStatus = &sIIGz
+var ListAggregateResourceSynchronizationStatusesInput_maxResults = &sFXD6
+var ListAggregateResourceSynchronizationStatusesInput_nextToken = &sZJpf
+
+var ListAggregateResourceSynchronizationStatusesOutput = &saj2R
+var ListAggregateResourceSynchronizationStatusesOutput_nextToken = &swmAb
+var ListAggregateResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses = &sIgWk
+
+var ListDeploymentsInput = &s93YD
+var ListDeploymentsInput_maxResults = &sffij
+var ListDeploymentsInput_nextToken = &sKwpZ
+var ListDeploymentsInput_status = &swqtp
+
+var ListDeploymentSnapshotsInput = &sHdij
+var ListDeploymentSnapshotsInput_deploymentIdentifier = &sIM4t
+var ListDeploymentSnapshotsInput_maxResults = &sSXPX
+var ListDeploymentSnapshotsInput_nextToken = &sQPib
+
+var ListDeploymentSnapshotsOutput = &sfNVq
+var ListDeploymentSnapshotsOutput_nextToken = &sY8M3
+var ListDeploymentSnapshotsOutput_snapshots = &slBgm
+
+var ListDeploymentsOutput = &sWBAd
+var ListDeploymentsOutput_nextToken = &snhy9
+var ListDeploymentsOutput_deployments = &sXv4G
+
+var ListEntityCoveragesInput = &sIMpd
+var ListEntityCoveragesInput_entityArn = &sucic
+var ListEntityCoveragesInput_resourceOwnerAccountId = &sEjh5
+var ListEntityCoveragesInput_maxResults = &sYd6S
+var ListEntityCoveragesInput_nextToken = &s55Xv
+
+var ListEntityCoveragesOutput = &snN8T
+var ListEntityCoveragesOutput_nextToken = &sKJxg
+var ListEntityCoveragesOutput_resourceCoverages = &sLYmX
+
+var ListPoliciesInput = &s7D4f
+var ListPoliciesInput_maxResults = &sLKhx
+var ListPoliciesInput_nextToken = &s6U74
+var ListPoliciesInput_status = &sPuuy
+
+var ListPoliciesOutput = &s7R88
+var ListPoliciesOutput_nextToken = &sSATd
+var ListPoliciesOutput_policies = &sISht
+
+var ListPolicySnapshotsInput = &slCr2
+var ListPolicySnapshotsInput_policyIdentifier = &sbU8E
+var ListPolicySnapshotsInput_maxResults = &sQGAQ
+var ListPolicySnapshotsInput_nextToken = &sn0im
+
+var ListPolicySnapshotsOutput = &sGonE
+var ListPolicySnapshotsOutput_nextToken = &srE1g
+var ListPolicySnapshotsOutput_snapshots = &stp4B
+
+var ListProtectedResourceCoveragesInput = &sMZv1
+var ListProtectedResourceCoveragesInput_resourceArn = &se1Lf
+var ListProtectedResourceCoveragesInput_entityType = &sFLtQ
+var ListProtectedResourceCoveragesInput_maxResults = &sQvoq
+var ListProtectedResourceCoveragesInput_nextToken = &s3Qwg
+
+var ListProtectedResourceCoveragesOutput = &sXi4H
+var ListProtectedResourceCoveragesOutput_nextToken = &sznLR
+var ListProtectedResourceCoveragesOutput_resourceCoverages = &sqzMC
+
+var ListResourceAssociationsInput = &sdXL1
+var ListResourceAssociationsInput_resourceIdentifier = &shV51
+var ListResourceAssociationsInput_maxResults = &sOsfZ
+var ListResourceAssociationsInput_nextToken = &sb9XY
+
+var ListResourceAssociationsOutput = &sTJ6g
+var ListResourceAssociationsOutput_nextToken = &sElpc
+var ListResourceAssociationsOutput_resourceAssociations = &s7Oy8
+
+var ListResourceSynchronizationStatusesInput = &sSXWd
+var ListResourceSynchronizationStatusesInput_deploymentIdentifier = &sXmH4
+var ListResourceSynchronizationStatusesInput_synchronizationStatus = &smq11
+var ListResourceSynchronizationStatusesInput_maxResults = &slUzF
+var ListResourceSynchronizationStatusesInput_nextToken = &sb04m
+
+var ListResourceSynchronizationStatusesOutput = &s6F3Y
+var ListResourceSynchronizationStatusesOutput_nextToken = &sfrFj
+var ListResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses = &sO3Wb
+
+var ListRulesInput = &sUhFz
+var ListRulesInput_maxResults = &sj0Uz
+var ListRulesInput_nextToken = &sEn20
+var ListRulesInput_status = &s79Hj
+
+var ListRuleSnapshotsInput = &ss8Uk
+var ListRuleSnapshotsInput_ruleIdentifier = &sqZkj
+var ListRuleSnapshotsInput_maxResults = &sJmo1
+var ListRuleSnapshotsInput_nextToken = &sH0yC
+
+var ListRuleSnapshotsOutput = &siUWo
+var ListRuleSnapshotsOutput_nextToken = &soqka
+var ListRuleSnapshotsOutput_snapshots = &s0WrS
+
+var ListRulesOutput = &sgufS
+var ListRulesOutput_nextToken = &s03yZ
+var ListRulesOutput_rules = &sTRrb
+
+var ListScopesInput = &syyJS
+var ListScopesInput_maxResults = &sg94E
+var ListScopesInput_nextToken = &sob2Q
+var ListScopesInput_status = &senL3
+
+var ListScopeSnapshotsInput = &sDXML
+var ListScopeSnapshotsInput_scopeIdentifier = &sTesA
+var ListScopeSnapshotsInput_maxResults = &syB2H
+var ListScopeSnapshotsInput_nextToken = &s4Jbp
+
+var ListScopeSnapshotsOutput = &sMkoW
+var ListScopeSnapshotsOutput_nextToken = &s6GtU
+var ListScopeSnapshotsOutput_snapshots = &s4cGO
+
+var ListScopesOutput = &s09m2
+var ListScopesOutput_nextToken = &sMDUN
+var ListScopesOutput_scopes = &s5cQk
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var ListTemplatesInput = &sjhfl
+var ListTemplatesInput_maxResults = &sQBg8
+var ListTemplatesInput_nextToken = &sfQmb
+var ListTemplatesInput_status = &sbDtH
+var ListTemplatesInput_templateOwner = &scRee
+
+var ListTemplateSnapshotsInput = &s1SQq
+var ListTemplateSnapshotsInput_templateIdentifier = &s35u6
+var ListTemplateSnapshotsInput_maxResults = &sY8af
+var ListTemplateSnapshotsInput_nextToken = &se9rx
+
+var ListTemplateSnapshotsOutput = &sPTr7
+var ListTemplateSnapshotsOutput_nextToken = &sfcCt
+var ListTemplateSnapshotsOutput_snapshots = &su0PF
+
+var ListTemplatesOutput = &sE6G9
+var ListTemplatesOutput_nextToken = &sHvFK
+var ListTemplatesOutput_templates = &s6pAK
+
+var PutAdminAccountRequest = &skhyL
+var PutAdminAccountRequest_accountId = &sJ3AP
+var PutAdminAccountRequest_priority = &sP4oz
+var PutAdminAccountRequest_adminScope = &soEC9
+
+var PutAdminAccountResponse = &sWmBc
+var PutAdminAccountResponse_adminAccountDetails = &sO7oA
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateDeploymentInput = &sk2aF
+var UpdateDeploymentInput_deploymentIdentifier = &sFfVQ
+var UpdateDeploymentInput_updateToken = &sLJvL
+var UpdateDeploymentInput_deploymentDescription = &szzqj
+var UpdateDeploymentInput_deploymentConfiguration = &sXcXD
+var UpdateDeploymentInput_associatedPolicyList = &s8ggO
+var UpdateDeploymentInput_associatedScopeList = &spToQ
+var UpdateDeploymentInput_isPublished = &sA0uK
+var UpdateDeploymentInput_clientToken = &saqhl
+
+var UpdateDeploymentOutput = &sqOuH
+var UpdateDeploymentOutput_deploymentId = &se6tn
+var UpdateDeploymentOutput_deploymentArn = &sLNkO
+var UpdateDeploymentOutput_deploymentName = &sFyoR
+var UpdateDeploymentOutput_deploymentDescription = &sLzjN
+var UpdateDeploymentOutput_status = &srWXk
+var UpdateDeploymentOutput_deploymentConfiguration = &s5YLy
+var UpdateDeploymentOutput_associatedPolicyList = &smLwT
+var UpdateDeploymentOutput_associatedScopeList = &skBet
+var UpdateDeploymentOutput_version = &sOtmQ
+var UpdateDeploymentOutput_updateToken = &sO49K
+var UpdateDeploymentOutput_isSnapshot = &sytWx
+var UpdateDeploymentOutput_hasPublishedVersion = &sYaXN
+var UpdateDeploymentOutput_deploymentCoverage = &s7L8n
+var UpdateDeploymentOutput_warnings = &shV2R
+var UpdateDeploymentOutput_updatedAt = &sSHMl
+
+var UpdatePolicyInput = &sx5rR
+var UpdatePolicyInput_policyIdentifier = &sKwpp
+var UpdatePolicyInput_updateToken = &sIHin
+var UpdatePolicyInput_policyDescription = &sOZBX
+var UpdatePolicyInput_priority = &s8SZP
+var UpdatePolicyInput_associatedTemplateAndRuleList = &sVzuj
+var UpdatePolicyInput_policyConfiguration = &sOWvX
+var UpdatePolicyInput_isPublished = &sHR1y
+var UpdatePolicyInput_clientToken = &sXpKI
+
+var UpdatePolicyOutput = &sOqbs
+var UpdatePolicyOutput_policyId = &s01Yk
+var UpdatePolicyOutput_policyArn = &skFPu
+var UpdatePolicyOutput_policyName = &saVPd
+var UpdatePolicyOutput_policyDescription = &sNDqB
+var UpdatePolicyOutput_status = &sODHW
+var UpdatePolicyOutput_priority = &spPT8
+var UpdatePolicyOutput_associatedTemplateAndRuleList = &sHojb
+var UpdatePolicyOutput_version = &sU0Kx
+var UpdatePolicyOutput_updateToken = &s3Kz6
+var UpdatePolicyOutput_isSnapshot = &s0Ngl
+var UpdatePolicyOutput_hasPublishedVersion = &sWS2J
+var UpdatePolicyOutput_firewallType = &sq8nL
+var UpdatePolicyOutput_policyConfiguration = &sqHaR
+var UpdatePolicyOutput_updatedAt = &s0a7Y
+
+var UpdateRuleInput = &shtCu
+var UpdateRuleInput_ruleIdentifier = &s96ZN
+var UpdateRuleInput_updateToken = &s89Bn
+var UpdateRuleInput_ruleType = &sjb8Q
+var UpdateRuleInput_ruleDescription = &soGpY
+var UpdateRuleInput_configuration = &ssNOY
+var UpdateRuleInput_isPublished = &s4d1t
+var UpdateRuleInput_clientToken = &saiOD
+
+var UpdateRuleOutput = &s0G29
+var UpdateRuleOutput_ruleId = &s94f3
+var UpdateRuleOutput_ruleArn = &sEVMs
+var UpdateRuleOutput_ruleName = &sMNiX
+var UpdateRuleOutput_firewallType = &sblFZ
+var UpdateRuleOutput_ruleType = &s1doO
+var UpdateRuleOutput_ruleDescription = &sK06V
+var UpdateRuleOutput_configuration = &sfi5c
+var UpdateRuleOutput_status = &sTFsp
+var UpdateRuleOutput_version = &sdbyL
+var UpdateRuleOutput_updateToken = &sdxvw
+var UpdateRuleOutput_isSnapshot = &s6gZo
+var UpdateRuleOutput_hasPublishedVersion = &sdZpM
+var UpdateRuleOutput_updatedAt = &ssU9k
+
+var UpdateScopeInput = &snfGm
+var UpdateScopeInput_scopeIdentifier = &s9Lo2
+var UpdateScopeInput_updateToken = &sk8jI
+var UpdateScopeInput_scopeDescription = &siEwY
+var UpdateScopeInput_scopeConfiguration = &sjd71
+var UpdateScopeInput_isPublished = &svIas
+var UpdateScopeInput_clientToken = &sNNLr
+
+var UpdateScopeOutput = &s9ms2
+var UpdateScopeOutput_scopeId = &sGJ8x
+var UpdateScopeOutput_scopeArn = &smCGg
+var UpdateScopeOutput_scopeName = &su9s4
+var UpdateScopeOutput_scopeDescription = &snAvL
+var UpdateScopeOutput_scopeConfiguration = &stBAE
+var UpdateScopeOutput_specializedScopeType = &sXclR
+var UpdateScopeOutput_status = &swSeY
+var UpdateScopeOutput_version = &siujO
+var UpdateScopeOutput_updateToken = &sh6ef
+var UpdateScopeOutput_isSnapshot = &sLNJM
+var UpdateScopeOutput_hasPublishedVersion = &sjFUM
+var UpdateScopeOutput_updatedAt = &sOHV1
+
+var UpdateTemplateInput = &s3x0U
+var UpdateTemplateInput_templateIdentifier = &shS3Y
+var UpdateTemplateInput_updateToken = &s1nHW
+var UpdateTemplateInput_templateDescription = &s1y1J
+var UpdateTemplateInput_associatedRuleList = &sbGGB
+var UpdateTemplateInput_isPublished = &sIOnm
+var UpdateTemplateInput_clientToken = &s1Gcn
+
+var UpdateTemplateOutput = &su4Zg
+var UpdateTemplateOutput_templateId = &snMca
+var UpdateTemplateOutput_templateArn = &sD2P1
+var UpdateTemplateOutput_templateName = &sCZA0
+var UpdateTemplateOutput_templateDescription = &stSZs
+var UpdateTemplateOutput_status = &sz1JE
+var UpdateTemplateOutput_version = &sDYbx
+var UpdateTemplateOutput_associatedRuleList = &snJd7
+var UpdateTemplateOutput_updateToken = &sC9AT
+var UpdateTemplateOutput_isSnapshot = &sgcLf
+var UpdateTemplateOutput_hasPublishedVersion = &siGay
+var UpdateTemplateOutput_firewallType = &sdu66
+var UpdateTemplateOutput_updatedAt = &sUy4Y
+
+var PiccoloCustomerAPIService = &smithy.ServiceSchema{Schema: &sMpDo, Version: "2025-10-30"}

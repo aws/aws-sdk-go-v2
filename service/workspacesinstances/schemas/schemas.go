@@ -7,1956 +7,1662 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateVolume                                                       smithy.SchemaExtensions
-	eCreateVolume                                                          smithy.SchemaExtensions
-	eCreateWorkspaceInstance                                               smithy.SchemaExtensions
-	eDeleteVolume                                                          smithy.SchemaExtensions
-	eDeleteWorkspaceInstance                                               smithy.SchemaExtensions
-	eDisassociateVolume                                                    smithy.SchemaExtensions
-	eGetWorkspaceInstance                                                  smithy.SchemaExtensions
-	eListInstanceTypes                                                     smithy.SchemaExtensions
-	eListRegions                                                           smithy.SchemaExtensions
-	eListTagsForResource                                                   smithy.SchemaExtensions
-	eListWorkspaceInstances                                                smithy.SchemaExtensions
-	eModifyVolume                                                          smithy.SchemaExtensions
-	eTagResource                                                           smithy.SchemaExtensions
-	eUntagResource                                                         smithy.SchemaExtensions
-	e_EUCMIFrontendAPIService                                              smithy.SchemaExtensions
-	eAccessDeniedException                                                 smithy.SchemaExtensions
-	eAccessDeniedException_Message                                         smithy.SchemaExtensions
-	eAmdSevSnpEnum                                                         smithy.SchemaExtensions
-	eAmdSevSnpEnum_ENABLED                                                 smithy.SchemaExtensions
-	eAmdSevSnpEnum_DISABLED                                                smithy.SchemaExtensions
-	e_ARN                                                                  smithy.SchemaExtensions
-	eAutoRecoveryEnum                                                      smithy.SchemaExtensions
-	eAutoRecoveryEnum_DISABLED                                             smithy.SchemaExtensions
-	eAutoRecoveryEnum_DEFAULT                                              smithy.SchemaExtensions
-	e_AvailabilityZone                                                     smithy.SchemaExtensions
-	eBandwidthWeightingEnum                                                smithy.SchemaExtensions
-	eBandwidthWeightingEnum_DEFAULT                                        smithy.SchemaExtensions
-	eBandwidthWeightingEnum_VPC_1                                          smithy.SchemaExtensions
-	eBandwidthWeightingEnum_EBS_1                                          smithy.SchemaExtensions
-	eBillingConfiguration                                                  smithy.SchemaExtensions
-	eBillingConfiguration_BillingMode                                      smithy.SchemaExtensions
-	eBillingMode                                                           smithy.SchemaExtensions
-	eBillingMode_MONTHLY                                                   smithy.SchemaExtensions
-	eBillingMode_HOURLY                                                    smithy.SchemaExtensions
-	eBlockDeviceMappingRequest                                             smithy.SchemaExtensions
-	eBlockDeviceMappingRequest_DeviceName                                  smithy.SchemaExtensions
-	eBlockDeviceMappingRequest_Ebs                                         smithy.SchemaExtensions
-	eBlockDeviceMappingRequest_NoDevice                                    smithy.SchemaExtensions
-	eBlockDeviceMappingRequest_VirtualName                                 smithy.SchemaExtensions
-	e_BlockDeviceMappings                                                  smithy.SchemaExtensions
-	e_BlockDeviceMappings_member                                           smithy.SchemaExtensions
-	eCapacityReservationPreferenceEnum                                     smithy.SchemaExtensions
-	eCapacityReservationPreferenceEnum_CAPACITY_RESERVATIONS_ONLY          smithy.SchemaExtensions
-	eCapacityReservationPreferenceEnum_OPEN                                smithy.SchemaExtensions
-	eCapacityReservationPreferenceEnum_NONE                                smithy.SchemaExtensions
-	eCapacityReservationSpecification                                      smithy.SchemaExtensions
-	eCapacityReservationSpecification_CapacityReservationPreference        smithy.SchemaExtensions
-	eCapacityReservationSpecification_CapacityReservationTarget            smithy.SchemaExtensions
-	eCapacityReservationTarget                                             smithy.SchemaExtensions
-	eCapacityReservationTarget_CapacityReservationId                       smithy.SchemaExtensions
-	eCapacityReservationTarget_CapacityReservationResourceGroupArn         smithy.SchemaExtensions
-	e_ClientToken                                                          smithy.SchemaExtensions
-	eConflictException                                                     smithy.SchemaExtensions
-	eConflictException_Message                                             smithy.SchemaExtensions
-	eConflictException_ResourceId                                          smithy.SchemaExtensions
-	eConflictException_ResourceType                                        smithy.SchemaExtensions
-	eConnectionTrackingSpecificationRequest                                smithy.SchemaExtensions
-	eConnectionTrackingSpecificationRequest_TcpEstablishedTimeout          smithy.SchemaExtensions
-	eConnectionTrackingSpecificationRequest_UdpStreamTimeout               smithy.SchemaExtensions
-	eConnectionTrackingSpecificationRequest_UdpTimeout                     smithy.SchemaExtensions
-	eCpuCreditsEnum                                                        smithy.SchemaExtensions
-	eCpuCreditsEnum_STANDARD                                               smithy.SchemaExtensions
-	eCpuCreditsEnum_UNLIMITED                                              smithy.SchemaExtensions
-	eCpuOptionsRequest                                                     smithy.SchemaExtensions
-	eCpuOptionsRequest_AmdSevSnp                                           smithy.SchemaExtensions
-	eCpuOptionsRequest_CoreCount                                           smithy.SchemaExtensions
-	eCpuOptionsRequest_ThreadsPerCore                                      smithy.SchemaExtensions
-	eCpuOptionsRequest_NestedVirtualization                                smithy.SchemaExtensions
-	eCreditSpecificationRequest                                            smithy.SchemaExtensions
-	eCreditSpecificationRequest_CpuCredits                                 smithy.SchemaExtensions
-	e_Description                                                          smithy.SchemaExtensions
-	e_DeviceName                                                           smithy.SchemaExtensions
-	eDisassociateModeEnum                                                  smithy.SchemaExtensions
-	eDisassociateModeEnum_FORCE                                            smithy.SchemaExtensions
-	eDisassociateModeEnum_NO_FORCE                                         smithy.SchemaExtensions
-	eEbsBlockDevice                                                        smithy.SchemaExtensions
-	eEbsBlockDevice_VolumeType                                             smithy.SchemaExtensions
-	eEbsBlockDevice_Encrypted                                              smithy.SchemaExtensions
-	eEbsBlockDevice_KmsKeyId                                               smithy.SchemaExtensions
-	eEbsBlockDevice_Iops                                                   smithy.SchemaExtensions
-	eEbsBlockDevice_Throughput                                             smithy.SchemaExtensions
-	eEbsBlockDevice_VolumeSize                                             smithy.SchemaExtensions
-	eEC2InstanceError                                                      smithy.SchemaExtensions
-	eEC2InstanceError_EC2ErrorCode                                         smithy.SchemaExtensions
-	eEC2InstanceError_EC2ExceptionType                                     smithy.SchemaExtensions
-	eEC2InstanceError_EC2ErrorMessage                                      smithy.SchemaExtensions
-	e_EC2InstanceErrors                                                    smithy.SchemaExtensions
-	e_EC2InstanceErrors_member                                             smithy.SchemaExtensions
-	eEC2ManagedInstance                                                    smithy.SchemaExtensions
-	eEC2ManagedInstance_InstanceId                                         smithy.SchemaExtensions
-	eEnaSrdSpecificationRequest                                            smithy.SchemaExtensions
-	eEnaSrdSpecificationRequest_EnaSrdEnabled                              smithy.SchemaExtensions
-	eEnaSrdSpecificationRequest_EnaSrdUdpSpecification                     smithy.SchemaExtensions
-	eEnaSrdUdpSpecificationRequest                                         smithy.SchemaExtensions
-	eEnaSrdUdpSpecificationRequest_EnaSrdUdpEnabled                        smithy.SchemaExtensions
-	eEnclaveOptionsRequest                                                 smithy.SchemaExtensions
-	eEnclaveOptionsRequest_Enabled                                         smithy.SchemaExtensions
-	eHibernationOptionsRequest                                             smithy.SchemaExtensions
-	eHibernationOptionsRequest_Configured                                  smithy.SchemaExtensions
-	e_HostId                                                               smithy.SchemaExtensions
-	eHostnameTypeEnum                                                      smithy.SchemaExtensions
-	eHostnameTypeEnum_IP_NAME                                              smithy.SchemaExtensions
-	eHostnameTypeEnum_RESOURCE_NAME                                        smithy.SchemaExtensions
-	eHttpEndpointEnum                                                      smithy.SchemaExtensions
-	eHttpEndpointEnum_ENABLED                                              smithy.SchemaExtensions
-	eHttpEndpointEnum_DISABLED                                             smithy.SchemaExtensions
-	eHttpProtocolIpv6Enum                                                  smithy.SchemaExtensions
-	eHttpProtocolIpv6Enum_ENABLED                                          smithy.SchemaExtensions
-	eHttpProtocolIpv6Enum_DISABLED                                         smithy.SchemaExtensions
-	e_HttpPutResponseHopLimit                                              smithy.SchemaExtensions
-	eHttpTokensEnum                                                        smithy.SchemaExtensions
-	eHttpTokensEnum_OPTIONAL                                               smithy.SchemaExtensions
-	eHttpTokensEnum_REQUIRED                                               smithy.SchemaExtensions
-	eIamInstanceProfileSpecification                                       smithy.SchemaExtensions
-	eIamInstanceProfileSpecification_Arn                                   smithy.SchemaExtensions
-	eIamInstanceProfileSpecification_Name                                  smithy.SchemaExtensions
-	e_ImageId                                                              smithy.SchemaExtensions
-	eInstanceConfigurationFilter                                           smithy.SchemaExtensions
-	eInstanceConfigurationFilter_BillingMode                               smithy.SchemaExtensions
-	eInstanceConfigurationFilter_PlatformType                              smithy.SchemaExtensions
-	eInstanceConfigurationFilter_Tenancy                                   smithy.SchemaExtensions
-	eInstanceConfigurationTenancyEnum                                      smithy.SchemaExtensions
-	eInstanceConfigurationTenancyEnum_SHARED                               smithy.SchemaExtensions
-	eInstanceConfigurationTenancyEnum_DEDICATED                            smithy.SchemaExtensions
-	eInstanceInterruptionBehaviorEnum                                      smithy.SchemaExtensions
-	eInstanceInterruptionBehaviorEnum_HIBERNATE                            smithy.SchemaExtensions
-	eInstanceInterruptionBehaviorEnum_STOP                                 smithy.SchemaExtensions
-	eInstanceIpv6Address                                                   smithy.SchemaExtensions
-	eInstanceIpv6Address_Ipv6Address                                       smithy.SchemaExtensions
-	eInstanceIpv6Address_IsPrimaryIpv6                                     smithy.SchemaExtensions
-	eInstanceMaintenanceOptionsRequest                                     smithy.SchemaExtensions
-	eInstanceMaintenanceOptionsRequest_AutoRecovery                        smithy.SchemaExtensions
-	eInstanceMarketOptionsRequest                                          smithy.SchemaExtensions
-	eInstanceMarketOptionsRequest_MarketType                               smithy.SchemaExtensions
-	eInstanceMarketOptionsRequest_SpotOptions                              smithy.SchemaExtensions
-	eInstanceMetadataOptionsRequest                                        smithy.SchemaExtensions
-	eInstanceMetadataOptionsRequest_HttpEndpoint                           smithy.SchemaExtensions
-	eInstanceMetadataOptionsRequest_HttpProtocolIpv6                       smithy.SchemaExtensions
-	eInstanceMetadataOptionsRequest_HttpPutResponseHopLimit                smithy.SchemaExtensions
-	eInstanceMetadataOptionsRequest_HttpTokens                             smithy.SchemaExtensions
-	eInstanceMetadataOptionsRequest_InstanceMetadataTags                   smithy.SchemaExtensions
-	eInstanceMetadataTagsEnum                                              smithy.SchemaExtensions
-	eInstanceMetadataTagsEnum_ENABLED                                      smithy.SchemaExtensions
-	eInstanceMetadataTagsEnum_DISABLED                                     smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification                                 smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_AssociateCarrierIpAddress       smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_AssociatePublicIpAddress        smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_ConnectionTrackingSpecification smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_Description                     smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_DeviceIndex                     smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_EnaSrdSpecification             smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_InterfaceType                   smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_Ipv4Prefixes                    smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_Ipv4PrefixCount                 smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_Ipv6AddressCount                smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_Ipv6Addresses                   smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_Ipv6Prefixes                    smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_Ipv6PrefixCount                 smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_NetworkCardIndex                smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_NetworkInterfaceId              smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_PrimaryIpv6                     smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_PrivateIpAddress                smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_PrivateIpAddresses              smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_SecondaryPrivateIpAddressCount  smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_Groups                          smithy.SchemaExtensions
-	eInstanceNetworkInterfaceSpecification_SubnetId                        smithy.SchemaExtensions
-	eInstanceNetworkPerformanceOptionsRequest                              smithy.SchemaExtensions
-	eInstanceNetworkPerformanceOptionsRequest_BandwidthWeighting           smithy.SchemaExtensions
-	e_InstanceType                                                         smithy.SchemaExtensions
-	eInstanceTypeInfo                                                      smithy.SchemaExtensions
-	eInstanceTypeInfo_InstanceType                                         smithy.SchemaExtensions
-	eInstanceTypeInfo_SupportedInstanceConfigurations                      smithy.SchemaExtensions
-	e_InstanceTypes                                                        smithy.SchemaExtensions
-	e_InstanceTypes_member                                                 smithy.SchemaExtensions
-	eInterfaceTypeEnum                                                     smithy.SchemaExtensions
-	eInterfaceTypeEnum_INTERFACE                                           smithy.SchemaExtensions
-	eInterfaceTypeEnum_EFA                                                 smithy.SchemaExtensions
-	eInterfaceTypeEnum_EFA_ONLY                                            smithy.SchemaExtensions
-	eInternalServerException                                               smithy.SchemaExtensions
-	eInternalServerException_Message                                       smithy.SchemaExtensions
-	eInternalServerException_RetryAfterSeconds                             smithy.SchemaExtensions
-	e_Ipv4Address                                                          smithy.SchemaExtensions
-	e_Ipv4Prefix                                                           smithy.SchemaExtensions
-	e_Ipv4Prefixes                                                         smithy.SchemaExtensions
-	e_Ipv4Prefixes_member                                                  smithy.SchemaExtensions
-	eIpv4PrefixSpecificationRequest                                        smithy.SchemaExtensions
-	eIpv4PrefixSpecificationRequest_Ipv4Prefix                             smithy.SchemaExtensions
-	e_Ipv6Address                                                          smithy.SchemaExtensions
-	e_Ipv6Addresses                                                        smithy.SchemaExtensions
-	e_Ipv6Addresses_member                                                 smithy.SchemaExtensions
-	e_Ipv6Prefix                                                           smithy.SchemaExtensions
-	e_Ipv6Prefixes                                                         smithy.SchemaExtensions
-	e_Ipv6Prefixes_member                                                  smithy.SchemaExtensions
-	eIpv6PrefixSpecificationRequest                                        smithy.SchemaExtensions
-	eIpv6PrefixSpecificationRequest_Ipv6Prefix                             smithy.SchemaExtensions
-	e_KmsKeyId                                                             smithy.SchemaExtensions
-	eLicenseConfigurationRequest                                           smithy.SchemaExtensions
-	eLicenseConfigurationRequest_LicenseConfigurationArn                   smithy.SchemaExtensions
-	e_LicenseSpecifications                                                smithy.SchemaExtensions
-	e_LicenseSpecifications_member                                         smithy.SchemaExtensions
-	e_ListInstanceTypesMaxResults                                          smithy.SchemaExtensions
-	eManagedInstanceRequest                                                smithy.SchemaExtensions
-	eManagedInstanceRequest_BlockDeviceMappings                            smithy.SchemaExtensions
-	eManagedInstanceRequest_CapacityReservationSpecification               smithy.SchemaExtensions
-	eManagedInstanceRequest_CpuOptions                                     smithy.SchemaExtensions
-	eManagedInstanceRequest_CreditSpecification                            smithy.SchemaExtensions
-	eManagedInstanceRequest_DisableApiStop                                 smithy.SchemaExtensions
-	eManagedInstanceRequest_EbsOptimized                                   smithy.SchemaExtensions
-	eManagedInstanceRequest_EnablePrimaryIpv6                              smithy.SchemaExtensions
-	eManagedInstanceRequest_EnclaveOptions                                 smithy.SchemaExtensions
-	eManagedInstanceRequest_HibernationOptions                             smithy.SchemaExtensions
-	eManagedInstanceRequest_IamInstanceProfile                             smithy.SchemaExtensions
-	eManagedInstanceRequest_ImageId                                        smithy.SchemaExtensions
-	eManagedInstanceRequest_InstanceMarketOptions                          smithy.SchemaExtensions
-	eManagedInstanceRequest_InstanceType                                   smithy.SchemaExtensions
-	eManagedInstanceRequest_Ipv6Addresses                                  smithy.SchemaExtensions
-	eManagedInstanceRequest_Ipv6AddressCount                               smithy.SchemaExtensions
-	eManagedInstanceRequest_KernelId                                       smithy.SchemaExtensions
-	eManagedInstanceRequest_KeyName                                        smithy.SchemaExtensions
-	eManagedInstanceRequest_LicenseSpecifications                          smithy.SchemaExtensions
-	eManagedInstanceRequest_MaintenanceOptions                             smithy.SchemaExtensions
-	eManagedInstanceRequest_MetadataOptions                                smithy.SchemaExtensions
-	eManagedInstanceRequest_Monitoring                                     smithy.SchemaExtensions
-	eManagedInstanceRequest_NetworkInterfaces                              smithy.SchemaExtensions
-	eManagedInstanceRequest_NetworkPerformanceOptions                      smithy.SchemaExtensions
-	eManagedInstanceRequest_Placement                                      smithy.SchemaExtensions
-	eManagedInstanceRequest_PrivateDnsNameOptions                          smithy.SchemaExtensions
-	eManagedInstanceRequest_PrivateIpAddress                               smithy.SchemaExtensions
-	eManagedInstanceRequest_RamdiskId                                      smithy.SchemaExtensions
-	eManagedInstanceRequest_SecurityGroupIds                               smithy.SchemaExtensions
-	eManagedInstanceRequest_SecurityGroups                                 smithy.SchemaExtensions
-	eManagedInstanceRequest_SubnetId                                       smithy.SchemaExtensions
-	eManagedInstanceRequest_TagSpecifications                              smithy.SchemaExtensions
-	eManagedInstanceRequest_UserData                                       smithy.SchemaExtensions
-	eMarketTypeEnum                                                        smithy.SchemaExtensions
-	eMarketTypeEnum_SPOT                                                   smithy.SchemaExtensions
-	eMarketTypeEnum_CAPACITY_BLOCK                                         smithy.SchemaExtensions
-	e_MaxResults                                                           smithy.SchemaExtensions
-	eNestedVirtualizationEnum                                              smithy.SchemaExtensions
-	eNestedVirtualizationEnum_ENABLED                                      smithy.SchemaExtensions
-	eNestedVirtualizationEnum_DISABLED                                     smithy.SchemaExtensions
-	e_NetworkInterfaceId                                                   smithy.SchemaExtensions
-	e_NetworkInterfaces                                                    smithy.SchemaExtensions
-	e_NetworkInterfaces_member                                             smithy.SchemaExtensions
-	e_NextToken                                                            smithy.SchemaExtensions
-	e_NonNegativeInteger                                                   smithy.SchemaExtensions
-	ePlacement                                                             smithy.SchemaExtensions
-	ePlacement_Affinity                                                    smithy.SchemaExtensions
-	ePlacement_AvailabilityZone                                            smithy.SchemaExtensions
-	ePlacement_GroupId                                                     smithy.SchemaExtensions
-	ePlacement_GroupName                                                   smithy.SchemaExtensions
-	ePlacement_HostId                                                      smithy.SchemaExtensions
-	ePlacement_HostResourceGroupArn                                        smithy.SchemaExtensions
-	ePlacement_PartitionNumber                                             smithy.SchemaExtensions
-	ePlacement_Tenancy                                                     smithy.SchemaExtensions
-	e_PlacementGroupId                                                     smithy.SchemaExtensions
-	ePlatformTypeEnum                                                      smithy.SchemaExtensions
-	ePlatformTypeEnum_WINDOWS                                              smithy.SchemaExtensions
-	ePlatformTypeEnum_WINDOWS_BYOL                                         smithy.SchemaExtensions
-	ePlatformTypeEnum_LINUX_UNIX                                           smithy.SchemaExtensions
-	ePlatformTypeEnum_UBUNTU_PRO                                           smithy.SchemaExtensions
-	ePlatformTypeEnum_RHEL                                                 smithy.SchemaExtensions
-	ePlatformTypeEnum_LINUX_BYOL                                           smithy.SchemaExtensions
-	ePlatformTypeEnum_SUSE                                                 smithy.SchemaExtensions
-	ePrivateDnsNameOptionsRequest                                          smithy.SchemaExtensions
-	ePrivateDnsNameOptionsRequest_HostnameType                             smithy.SchemaExtensions
-	ePrivateDnsNameOptionsRequest_EnableResourceNameDnsARecord             smithy.SchemaExtensions
-	ePrivateDnsNameOptionsRequest_EnableResourceNameDnsAAAARecord          smithy.SchemaExtensions
-	e_PrivateIpAddresses                                                   smithy.SchemaExtensions
-	e_PrivateIpAddresses_member                                            smithy.SchemaExtensions
-	ePrivateIpAddressSpecification                                         smithy.SchemaExtensions
-	ePrivateIpAddressSpecification_Primary                                 smithy.SchemaExtensions
-	ePrivateIpAddressSpecification_PrivateIpAddress                        smithy.SchemaExtensions
-	eProvisionStateEnum                                                    smithy.SchemaExtensions
-	eProvisionStateEnum_ALLOCATING                                         smithy.SchemaExtensions
-	eProvisionStateEnum_ALLOCATED                                          smithy.SchemaExtensions
-	eProvisionStateEnum_DEALLOCATING                                       smithy.SchemaExtensions
-	eProvisionStateEnum_DEALLOCATED                                        smithy.SchemaExtensions
-	eProvisionStateEnum_ERROR_ALLOCATING                                   smithy.SchemaExtensions
-	eProvisionStateEnum_ERROR_DEALLOCATING                                 smithy.SchemaExtensions
-	e_ProvisionStates                                                      smithy.SchemaExtensions
-	e_ProvisionStates_member                                               smithy.SchemaExtensions
-	eRegion                                                                smithy.SchemaExtensions
-	eRegion_RegionName                                                     smithy.SchemaExtensions
-	e_RegionList                                                           smithy.SchemaExtensions
-	e_RegionList_member                                                    smithy.SchemaExtensions
-	e_RegionName                                                           smithy.SchemaExtensions
-	eResourceNotFoundException                                             smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                     smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceId                                  smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceType                                smithy.SchemaExtensions
-	eResourceTypeEnum                                                      smithy.SchemaExtensions
-	eResourceTypeEnum_INSTANCE                                             smithy.SchemaExtensions
-	eResourceTypeEnum_VOLUME                                               smithy.SchemaExtensions
-	eResourceTypeEnum_SPOT_INSTANCES_REQUEST                               smithy.SchemaExtensions
-	eResourceTypeEnum_NETWORK_INTERFACE                                    smithy.SchemaExtensions
-	eRunInstancesMonitoringEnabled                                         smithy.SchemaExtensions
-	eRunInstancesMonitoringEnabled_Enabled                                 smithy.SchemaExtensions
-	e_SecurityGroupId                                                      smithy.SchemaExtensions
-	e_SecurityGroupIds                                                     smithy.SchemaExtensions
-	e_SecurityGroupIds_member                                              smithy.SchemaExtensions
-	e_SecurityGroupName                                                    smithy.SchemaExtensions
-	e_SecurityGroupNames                                                   smithy.SchemaExtensions
-	e_SecurityGroupNames_member                                            smithy.SchemaExtensions
-	eServiceQuotaExceededException                                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                                 smithy.SchemaExtensions
-	eServiceQuotaExceededException_ResourceId                              smithy.SchemaExtensions
-	eServiceQuotaExceededException_ResourceType                            smithy.SchemaExtensions
-	eServiceQuotaExceededException_ServiceCode                             smithy.SchemaExtensions
-	eServiceQuotaExceededException_QuotaCode                               smithy.SchemaExtensions
-	e_SnapshotId                                                           smithy.SchemaExtensions
-	eSpotInstanceTypeEnum                                                  smithy.SchemaExtensions
-	eSpotInstanceTypeEnum_ONE_TIME                                         smithy.SchemaExtensions
-	eSpotInstanceTypeEnum_PERSISTENT                                       smithy.SchemaExtensions
-	eSpotMarketOptions                                                     smithy.SchemaExtensions
-	eSpotMarketOptions_BlockDurationMinutes                                smithy.SchemaExtensions
-	eSpotMarketOptions_InstanceInterruptionBehavior                        smithy.SchemaExtensions
-	eSpotMarketOptions_MaxPrice                                            smithy.SchemaExtensions
-	eSpotMarketOptions_SpotInstanceType                                    smithy.SchemaExtensions
-	eSpotMarketOptions_ValidUntilUtc                                       smithy.SchemaExtensions
-	e_String128                                                            smithy.SchemaExtensions
-	e_String64                                                             smithy.SchemaExtensions
-	e_SubnetId                                                             smithy.SchemaExtensions
-	eSupportedInstanceConfiguration                                        smithy.SchemaExtensions
-	eSupportedInstanceConfiguration_BillingMode                            smithy.SchemaExtensions
-	eSupportedInstanceConfiguration_PlatformType                           smithy.SchemaExtensions
-	eSupportedInstanceConfiguration_Tenancy                                smithy.SchemaExtensions
-	e_SupportedInstanceConfigurations                                      smithy.SchemaExtensions
-	e_SupportedInstanceConfigurations_member                               smithy.SchemaExtensions
-	eTag                                                                   smithy.SchemaExtensions
-	eTag_Key                                                               smithy.SchemaExtensions
-	eTag_Value                                                             smithy.SchemaExtensions
-	e_TagKey                                                               smithy.SchemaExtensions
-	e_TagKeyList                                                           smithy.SchemaExtensions
-	e_TagKeyList_member                                                    smithy.SchemaExtensions
-	e_TagList                                                              smithy.SchemaExtensions
-	e_TagList_member                                                       smithy.SchemaExtensions
-	eTagSpecification                                                      smithy.SchemaExtensions
-	eTagSpecification_ResourceType                                         smithy.SchemaExtensions
-	eTagSpecification_Tags                                                 smithy.SchemaExtensions
-	e_TagSpecifications                                                    smithy.SchemaExtensions
-	e_TagSpecifications_member                                             smithy.SchemaExtensions
-	e_TagValue                                                             smithy.SchemaExtensions
-	eTenancyEnum                                                           smithy.SchemaExtensions
-	eTenancyEnum_DEFAULT                                                   smithy.SchemaExtensions
-	eTenancyEnum_DEDICATED                                                 smithy.SchemaExtensions
-	eTenancyEnum_HOST                                                      smithy.SchemaExtensions
-	eThrottlingException                                                   smithy.SchemaExtensions
-	eThrottlingException_Message                                           smithy.SchemaExtensions
-	eThrottlingException_ServiceCode                                       smithy.SchemaExtensions
-	eThrottlingException_QuotaCode                                         smithy.SchemaExtensions
-	eThrottlingException_RetryAfterSeconds                                 smithy.SchemaExtensions
-	e_UserData                                                             smithy.SchemaExtensions
-	eValidationException                                                   smithy.SchemaExtensions
-	eValidationException_Message                                           smithy.SchemaExtensions
-	eValidationException_Reason                                            smithy.SchemaExtensions
-	eValidationException_FieldList                                         smithy.SchemaExtensions
-	eValidationExceptionField                                              smithy.SchemaExtensions
-	eValidationExceptionField_Name                                         smithy.SchemaExtensions
-	eValidationExceptionField_Reason                                       smithy.SchemaExtensions
-	eValidationExceptionField_Message                                      smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                         smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                                  smithy.SchemaExtensions
-	eValidationExceptionReason                                             smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_OPERATION                           smithy.SchemaExtensions
-	eValidationExceptionReason_UNSUPPORTED_OPERATION                       smithy.SchemaExtensions
-	eValidationExceptionReason_CANNOT_PARSE                                smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED                     smithy.SchemaExtensions
-	eValidationExceptionReason_DEPENDENCY_FAILURE                          smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                                       smithy.SchemaExtensions
-	e_VirtualName                                                          smithy.SchemaExtensions
-	e_VolumeId                                                             smithy.SchemaExtensions
-	eVolumeModificationRateExceededException                               smithy.SchemaExtensions
-	eVolumeModificationRateExceededException_Message                       smithy.SchemaExtensions
-	eVolumeModificationRateExceededException_ResourceId                    smithy.SchemaExtensions
-	eVolumeModificationRateExceededException_ResourceType                  smithy.SchemaExtensions
-	e_VolumeSizeInGB                                                       smithy.SchemaExtensions
-	eVolumeTypeEnum                                                        smithy.SchemaExtensions
-	eVolumeTypeEnum_STANDARD                                               smithy.SchemaExtensions
-	eVolumeTypeEnum_IO1                                                    smithy.SchemaExtensions
-	eVolumeTypeEnum_IO2                                                    smithy.SchemaExtensions
-	eVolumeTypeEnum_GP2                                                    smithy.SchemaExtensions
-	eVolumeTypeEnum_SC1                                                    smithy.SchemaExtensions
-	eVolumeTypeEnum_ST1                                                    smithy.SchemaExtensions
-	eVolumeTypeEnum_GP3                                                    smithy.SchemaExtensions
-	eWorkspaceInstance                                                     smithy.SchemaExtensions
-	eWorkspaceInstance_ProvisionState                                      smithy.SchemaExtensions
-	eWorkspaceInstance_WorkspaceInstanceId                                 smithy.SchemaExtensions
-	eWorkspaceInstance_EC2ManagedInstance                                  smithy.SchemaExtensions
-	eWorkspaceInstanceError                                                smithy.SchemaExtensions
-	eWorkspaceInstanceError_ErrorCode                                      smithy.SchemaExtensions
-	eWorkspaceInstanceError_ErrorMessage                                   smithy.SchemaExtensions
-	e_WorkspaceInstanceErrors                                              smithy.SchemaExtensions
-	e_WorkspaceInstanceErrors_member                                       smithy.SchemaExtensions
-	e_WorkspaceInstanceId                                                  smithy.SchemaExtensions
-	e_WorkspaceInstances                                                   smithy.SchemaExtensions
-	e_WorkspaceInstances_member                                            smithy.SchemaExtensions
-	eAssociateVolumeRequest                                                smithy.SchemaExtensions
-	eAssociateVolumeRequest_WorkspaceInstanceId                            smithy.SchemaExtensions
-	eAssociateVolumeRequest_VolumeId                                       smithy.SchemaExtensions
-	eAssociateVolumeRequest_Device                                         smithy.SchemaExtensions
-	eAssociateVolumeResponse                                               smithy.SchemaExtensions
-	eCreateVolumeRequest                                                   smithy.SchemaExtensions
-	eCreateVolumeRequest_AvailabilityZone                                  smithy.SchemaExtensions
-	eCreateVolumeRequest_ClientToken                                       smithy.SchemaExtensions
-	eCreateVolumeRequest_Encrypted                                         smithy.SchemaExtensions
-	eCreateVolumeRequest_Iops                                              smithy.SchemaExtensions
-	eCreateVolumeRequest_KmsKeyId                                          smithy.SchemaExtensions
-	eCreateVolumeRequest_SizeInGB                                          smithy.SchemaExtensions
-	eCreateVolumeRequest_SnapshotId                                        smithy.SchemaExtensions
-	eCreateVolumeRequest_TagSpecifications                                 smithy.SchemaExtensions
-	eCreateVolumeRequest_Throughput                                        smithy.SchemaExtensions
-	eCreateVolumeRequest_VolumeType                                        smithy.SchemaExtensions
-	eCreateVolumeResponse                                                  smithy.SchemaExtensions
-	eCreateVolumeResponse_VolumeId                                         smithy.SchemaExtensions
-	eCreateWorkspaceInstanceRequest                                        smithy.SchemaExtensions
-	eCreateWorkspaceInstanceRequest_ClientToken                            smithy.SchemaExtensions
-	eCreateWorkspaceInstanceRequest_Tags                                   smithy.SchemaExtensions
-	eCreateWorkspaceInstanceRequest_ManagedInstance                        smithy.SchemaExtensions
-	eCreateWorkspaceInstanceRequest_BillingConfiguration                   smithy.SchemaExtensions
-	eCreateWorkspaceInstanceResponse                                       smithy.SchemaExtensions
-	eCreateWorkspaceInstanceResponse_WorkspaceInstanceId                   smithy.SchemaExtensions
-	eDeleteVolumeRequest                                                   smithy.SchemaExtensions
-	eDeleteVolumeRequest_VolumeId                                          smithy.SchemaExtensions
-	eDeleteVolumeResponse                                                  smithy.SchemaExtensions
-	eDeleteWorkspaceInstanceRequest                                        smithy.SchemaExtensions
-	eDeleteWorkspaceInstanceRequest_WorkspaceInstanceId                    smithy.SchemaExtensions
-	eDeleteWorkspaceInstanceResponse                                       smithy.SchemaExtensions
-	eDisassociateVolumeRequest                                             smithy.SchemaExtensions
-	eDisassociateVolumeRequest_WorkspaceInstanceId                         smithy.SchemaExtensions
-	eDisassociateVolumeRequest_VolumeId                                    smithy.SchemaExtensions
-	eDisassociateVolumeRequest_Device                                      smithy.SchemaExtensions
-	eDisassociateVolumeRequest_DisassociateMode                            smithy.SchemaExtensions
-	eDisassociateVolumeResponse                                            smithy.SchemaExtensions
-	eGetWorkspaceInstanceRequest                                           smithy.SchemaExtensions
-	eGetWorkspaceInstanceRequest_WorkspaceInstanceId                       smithy.SchemaExtensions
-	eGetWorkspaceInstanceResponse                                          smithy.SchemaExtensions
-	eGetWorkspaceInstanceResponse_WorkspaceInstanceErrors                  smithy.SchemaExtensions
-	eGetWorkspaceInstanceResponse_EC2InstanceErrors                        smithy.SchemaExtensions
-	eGetWorkspaceInstanceResponse_ProvisionState                           smithy.SchemaExtensions
-	eGetWorkspaceInstanceResponse_WorkspaceInstanceId                      smithy.SchemaExtensions
-	eGetWorkspaceInstanceResponse_EC2ManagedInstance                       smithy.SchemaExtensions
-	eGetWorkspaceInstanceResponse_BillingConfiguration                     smithy.SchemaExtensions
-	eListInstanceTypesRequest                                              smithy.SchemaExtensions
-	eListInstanceTypesRequest_MaxResults                                   smithy.SchemaExtensions
-	eListInstanceTypesRequest_NextToken                                    smithy.SchemaExtensions
-	eListInstanceTypesRequest_InstanceConfigurationFilter                  smithy.SchemaExtensions
-	eListInstanceTypesResponse                                             smithy.SchemaExtensions
-	eListInstanceTypesResponse_InstanceTypes                               smithy.SchemaExtensions
-	eListInstanceTypesResponse_NextToken                                   smithy.SchemaExtensions
-	eListRegionsRequest                                                    smithy.SchemaExtensions
-	eListRegionsRequest_MaxResults                                         smithy.SchemaExtensions
-	eListRegionsRequest_NextToken                                          smithy.SchemaExtensions
-	eListRegionsResponse                                                   smithy.SchemaExtensions
-	eListRegionsResponse_Regions                                           smithy.SchemaExtensions
-	eListRegionsResponse_NextToken                                         smithy.SchemaExtensions
-	eListTagsForResourceRequest                                            smithy.SchemaExtensions
-	eListTagsForResourceRequest_WorkspaceInstanceId                        smithy.SchemaExtensions
-	eListTagsForResourceResponse                                           smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                      smithy.SchemaExtensions
-	eListWorkspaceInstancesRequest                                         smithy.SchemaExtensions
-	eListWorkspaceInstancesRequest_ProvisionStates                         smithy.SchemaExtensions
-	eListWorkspaceInstancesRequest_MaxResults                              smithy.SchemaExtensions
-	eListWorkspaceInstancesRequest_NextToken                               smithy.SchemaExtensions
-	eListWorkspaceInstancesResponse                                        smithy.SchemaExtensions
-	eListWorkspaceInstancesResponse_WorkspaceInstances                     smithy.SchemaExtensions
-	eListWorkspaceInstancesResponse_NextToken                              smithy.SchemaExtensions
-	eModifyVolumeRequest                                                   smithy.SchemaExtensions
-	eModifyVolumeRequest_VolumeId                                          smithy.SchemaExtensions
-	eModifyVolumeRequest_SizeInGB                                          smithy.SchemaExtensions
-	eModifyVolumeRequest_VolumeType                                        smithy.SchemaExtensions
-	eModifyVolumeRequest_Iops                                              smithy.SchemaExtensions
-	eModifyVolumeRequest_Throughput                                        smithy.SchemaExtensions
-	eModifyVolumeRequest_ClientToken                                       smithy.SchemaExtensions
-	eModifyVolumeResponse                                                  smithy.SchemaExtensions
-	eModifyVolumeResponse_VolumeId                                         smithy.SchemaExtensions
-	eModifyVolumeResponse_TargetSize                                       smithy.SchemaExtensions
-	eModifyVolumeResponse_TargetVolumeType                                 smithy.SchemaExtensions
-	eModifyVolumeResponse_TargetIops                                       smithy.SchemaExtensions
-	eModifyVolumeResponse_TargetThroughput                                 smithy.SchemaExtensions
-	eTagResourceRequest                                                    smithy.SchemaExtensions
-	eTagResourceRequest_WorkspaceInstanceId                                smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                               smithy.SchemaExtensions
-	eTagResourceResponse                                                   smithy.SchemaExtensions
-	eUntagResourceRequest                                                  smithy.SchemaExtensions
-	eUntagResourceRequest_WorkspaceInstanceId                              smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                          smithy.SchemaExtensions
-	eUntagResourceResponse                                                 smithy.SchemaExtensions
+const ns = "com.amazonaws.workspacesinstances"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAssociateVolume                          = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "AssociateVolume"}
-	iCreateVolume                             = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "CreateVolume"}
-	iCreateWorkspaceInstance                  = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "CreateWorkspaceInstance"}
-	iDeleteVolume                             = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "DeleteVolume"}
-	iDeleteWorkspaceInstance                  = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "DeleteWorkspaceInstance"}
-	iDisassociateVolume                       = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "DisassociateVolume"}
-	iGetWorkspaceInstance                     = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "GetWorkspaceInstance"}
-	iListInstanceTypes                        = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ListInstanceTypes"}
-	iListRegions                              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ListRegions"}
-	iListTagsForResource                      = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ListTagsForResource"}
-	iListWorkspaceInstances                   = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ListWorkspaceInstances"}
-	iModifyVolume                             = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ModifyVolume"}
-	iTagResource                              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "TagResource"}
-	iUntagResource                            = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "UntagResource"}
-	i_EUCMIFrontendAPIService                 = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "EUCMIFrontendAPIService"}
-	iAccessDeniedException                    = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "AccessDeniedException"}
-	iAmdSevSnpEnum                            = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "AmdSevSnpEnum"}
-	i_ARN                                     = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ARN"}
-	iAutoRecoveryEnum                         = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "AutoRecoveryEnum"}
-	i_AvailabilityZone                        = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "AvailabilityZone"}
-	iBandwidthWeightingEnum                   = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "BandwidthWeightingEnum"}
-	iBillingConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "BillingConfiguration"}
-	iBillingMode                              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "BillingMode"}
-	iBlockDeviceMappingRequest                = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "BlockDeviceMappingRequest"}
-	i_BlockDeviceMappings                     = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "BlockDeviceMappings"}
-	iCapacityReservationPreferenceEnum        = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "CapacityReservationPreferenceEnum"}
-	iCapacityReservationSpecification         = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "CapacityReservationSpecification"}
-	iCapacityReservationTarget                = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "CapacityReservationTarget"}
-	i_ClientToken                             = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ClientToken"}
-	iConflictException                        = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ConflictException"}
-	iConnectionTrackingSpecificationRequest   = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ConnectionTrackingSpecificationRequest"}
-	iCpuCreditsEnum                           = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "CpuCreditsEnum"}
-	iCpuOptionsRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "CpuOptionsRequest"}
-	iCreditSpecificationRequest               = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "CreditSpecificationRequest"}
-	i_Description                             = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "Description"}
-	i_DeviceName                              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "DeviceName"}
-	iDisassociateModeEnum                     = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "DisassociateModeEnum"}
-	iEbsBlockDevice                           = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "EbsBlockDevice"}
-	iEC2InstanceError                         = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "EC2InstanceError"}
-	i_EC2InstanceErrors                       = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "EC2InstanceErrors"}
-	iEC2ManagedInstance                       = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "EC2ManagedInstance"}
-	iEnaSrdSpecificationRequest               = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "EnaSrdSpecificationRequest"}
-	iEnaSrdUdpSpecificationRequest            = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "EnaSrdUdpSpecificationRequest"}
-	iEnclaveOptionsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "EnclaveOptionsRequest"}
-	iHibernationOptionsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "HibernationOptionsRequest"}
-	i_HostId                                  = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "HostId"}
-	iHostnameTypeEnum                         = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "HostnameTypeEnum"}
-	iHttpEndpointEnum                         = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "HttpEndpointEnum"}
-	iHttpProtocolIpv6Enum                     = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "HttpProtocolIpv6Enum"}
-	i_HttpPutResponseHopLimit                 = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "HttpPutResponseHopLimit"}
-	iHttpTokensEnum                           = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "HttpTokensEnum"}
-	iIamInstanceProfileSpecification          = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "IamInstanceProfileSpecification"}
-	i_ImageId                                 = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ImageId"}
-	iInstanceConfigurationFilter              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "InstanceConfigurationFilter"}
-	iInstanceConfigurationTenancyEnum         = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "InstanceConfigurationTenancyEnum"}
-	iInstanceInterruptionBehaviorEnum         = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "InstanceInterruptionBehaviorEnum"}
-	iInstanceIpv6Address                      = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "InstanceIpv6Address"}
-	iInstanceMaintenanceOptionsRequest        = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "InstanceMaintenanceOptionsRequest"}
-	iInstanceMarketOptionsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "InstanceMarketOptionsRequest"}
-	iInstanceMetadataOptionsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "InstanceMetadataOptionsRequest"}
-	iInstanceMetadataTagsEnum                 = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "InstanceMetadataTagsEnum"}
-	iInstanceNetworkInterfaceSpecification    = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "InstanceNetworkInterfaceSpecification"}
-	iInstanceNetworkPerformanceOptionsRequest = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "InstanceNetworkPerformanceOptionsRequest"}
-	i_InstanceType                            = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "InstanceType"}
-	iInstanceTypeInfo                         = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "InstanceTypeInfo"}
-	i_InstanceTypes                           = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "InstanceTypes"}
-	iInterfaceTypeEnum                        = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "InterfaceTypeEnum"}
-	iInternalServerException                  = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "InternalServerException"}
-	i_Ipv4Address                             = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "Ipv4Address"}
-	i_Ipv4Prefix                              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "Ipv4Prefix"}
-	i_Ipv4Prefixes                            = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "Ipv4Prefixes"}
-	iIpv4PrefixSpecificationRequest           = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "Ipv4PrefixSpecificationRequest"}
-	i_Ipv6Address                             = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "Ipv6Address"}
-	i_Ipv6Addresses                           = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "Ipv6Addresses"}
-	i_Ipv6Prefix                              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "Ipv6Prefix"}
-	i_Ipv6Prefixes                            = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "Ipv6Prefixes"}
-	iIpv6PrefixSpecificationRequest           = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "Ipv6PrefixSpecificationRequest"}
-	i_KmsKeyId                                = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "KmsKeyId"}
-	iLicenseConfigurationRequest              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "LicenseConfigurationRequest"}
-	i_LicenseSpecifications                   = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "LicenseSpecifications"}
-	i_ListInstanceTypesMaxResults             = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ListInstanceTypesMaxResults"}
-	iManagedInstanceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ManagedInstanceRequest"}
-	iMarketTypeEnum                           = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "MarketTypeEnum"}
-	i_MaxResults                              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "MaxResults"}
-	iNestedVirtualizationEnum                 = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "NestedVirtualizationEnum"}
-	i_NetworkInterfaceId                      = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "NetworkInterfaceId"}
-	i_NetworkInterfaces                       = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "NetworkInterfaces"}
-	i_NextToken                               = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "NextToken"}
-	i_NonNegativeInteger                      = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "NonNegativeInteger"}
-	iPlacement                                = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "Placement"}
-	i_PlacementGroupId                        = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "PlacementGroupId"}
-	iPlatformTypeEnum                         = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "PlatformTypeEnum"}
-	iPrivateDnsNameOptionsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "PrivateDnsNameOptionsRequest"}
-	i_PrivateIpAddresses                      = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "PrivateIpAddresses"}
-	iPrivateIpAddressSpecification            = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "PrivateIpAddressSpecification"}
-	iProvisionStateEnum                       = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ProvisionStateEnum"}
-	i_ProvisionStates                         = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ProvisionStates"}
-	iRegion                                   = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "Region"}
-	i_RegionList                              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "RegionList"}
-	i_RegionName                              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "RegionName"}
-	iResourceNotFoundException                = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ResourceNotFoundException"}
-	iResourceTypeEnum                         = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ResourceTypeEnum"}
-	iRunInstancesMonitoringEnabled            = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "RunInstancesMonitoringEnabled"}
-	i_SecurityGroupId                         = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "SecurityGroupId"}
-	i_SecurityGroupIds                        = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "SecurityGroupIds"}
-	i_SecurityGroupName                       = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "SecurityGroupName"}
-	i_SecurityGroupNames                      = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "SecurityGroupNames"}
-	iServiceQuotaExceededException            = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ServiceQuotaExceededException"}
-	i_SnapshotId                              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "SnapshotId"}
-	iSpotInstanceTypeEnum                     = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "SpotInstanceTypeEnum"}
-	iSpotMarketOptions                        = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "SpotMarketOptions"}
-	i_String128                               = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "String128"}
-	i_String64                                = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "String64"}
-	i_SubnetId                                = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "SubnetId"}
-	iSupportedInstanceConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "SupportedInstanceConfiguration"}
-	i_SupportedInstanceConfigurations         = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "SupportedInstanceConfigurations"}
-	iTag                                      = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "Tag"}
-	i_TagKey                                  = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "TagKey"}
-	i_TagKeyList                              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "TagKeyList"}
-	i_TagList                                 = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "TagList"}
-	iTagSpecification                         = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "TagSpecification"}
-	i_TagSpecifications                       = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "TagSpecifications"}
-	i_TagValue                                = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "TagValue"}
-	iTenancyEnum                              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "TenancyEnum"}
-	iThrottlingException                      = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ThrottlingException"}
-	i_UserData                                = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "UserData"}
-	iValidationException                      = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ValidationException"}
-	iValidationExceptionField                 = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList            = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason                = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ValidationExceptionReason"}
-	i_VirtualName                             = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "VirtualName"}
-	i_VolumeId                                = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "VolumeId"}
-	iVolumeModificationRateExceededException  = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "VolumeModificationRateExceededException"}
-	i_VolumeSizeInGB                          = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "VolumeSizeInGB"}
-	iVolumeTypeEnum                           = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "VolumeTypeEnum"}
-	iWorkspaceInstance                        = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "WorkspaceInstance"}
-	iWorkspaceInstanceError                   = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "WorkspaceInstanceError"}
-	i_WorkspaceInstanceErrors                 = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "WorkspaceInstanceErrors"}
-	i_WorkspaceInstanceId                     = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "WorkspaceInstanceId"}
-	i_WorkspaceInstances                      = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "WorkspaceInstances"}
-	iAssociateVolumeRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "AssociateVolumeRequest"}
-	iAssociateVolumeResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "AssociateVolumeResponse"}
-	iCreateVolumeRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "CreateVolumeRequest"}
-	iCreateVolumeResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "CreateVolumeResponse"}
-	iCreateWorkspaceInstanceRequest           = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "CreateWorkspaceInstanceRequest"}
-	iCreateWorkspaceInstanceResponse          = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "CreateWorkspaceInstanceResponse"}
-	iDeleteVolumeRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "DeleteVolumeRequest"}
-	iDeleteVolumeResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "DeleteVolumeResponse"}
-	iDeleteWorkspaceInstanceRequest           = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "DeleteWorkspaceInstanceRequest"}
-	iDeleteWorkspaceInstanceResponse          = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "DeleteWorkspaceInstanceResponse"}
-	iDisassociateVolumeRequest                = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "DisassociateVolumeRequest"}
-	iDisassociateVolumeResponse               = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "DisassociateVolumeResponse"}
-	iGetWorkspaceInstanceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "GetWorkspaceInstanceRequest"}
-	iGetWorkspaceInstanceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "GetWorkspaceInstanceResponse"}
-	iListInstanceTypesRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ListInstanceTypesRequest"}
-	iListInstanceTypesResponse                = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ListInstanceTypesResponse"}
-	iListRegionsRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ListRegionsRequest"}
-	iListRegionsResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ListRegionsResponse"}
-	iListTagsForResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ListTagsForResourceResponse"}
-	iListWorkspaceInstancesRequest            = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ListWorkspaceInstancesRequest"}
-	iListWorkspaceInstancesResponse           = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ListWorkspaceInstancesResponse"}
-	iModifyVolumeRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ModifyVolumeRequest"}
-	iModifyVolumeResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "ModifyVolumeResponse"}
-	iTagResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "TagResourceRequest"}
-	iTagResourceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "TagResourceResponse"}
-	iUntagResourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.workspacesinstances", Name: "UntagResourceResponse"}
-	pString                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pBoolean                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pInteger                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pTimestamp                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAmdSevSnpEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sAmdSevSnpEnum_ENABLED, &sAmdSevSnpEnum_DISABLED}}
-var mAutoRecoveryEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoRecoveryEnum_DISABLED, &sAutoRecoveryEnum_DEFAULT}}
-var mBandwidthWeightingEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sBandwidthWeightingEnum_DEFAULT, &sBandwidthWeightingEnum_VPC_1, &sBandwidthWeightingEnum_EBS_1}}
-var mBillingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sBillingConfiguration_BillingMode}}
-var mBillingMode = smithy.SchemaMembers{List: []*smithy.Schema{&sBillingMode_MONTHLY, &sBillingMode_HOURLY}}
-var mBlockDeviceMappingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBlockDeviceMappingRequest_DeviceName, &sBlockDeviceMappingRequest_Ebs, &sBlockDeviceMappingRequest_NoDevice, &sBlockDeviceMappingRequest_VirtualName}}
-var m_BlockDeviceMappings = smithy.SchemaMembers{List: []*smithy.Schema{&s_BlockDeviceMappings_member}}
-var mCapacityReservationPreferenceEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sCapacityReservationPreferenceEnum_CAPACITY_RESERVATIONS_ONLY, &sCapacityReservationPreferenceEnum_OPEN, &sCapacityReservationPreferenceEnum_NONE}}
-var mCapacityReservationSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sCapacityReservationSpecification_CapacityReservationPreference, &sCapacityReservationSpecification_CapacityReservationTarget}}
-var mCapacityReservationTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sCapacityReservationTarget_CapacityReservationId, &sCapacityReservationTarget_CapacityReservationResourceGroupArn}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message, &sConflictException_ResourceId, &sConflictException_ResourceType}}
-var mConnectionTrackingSpecificationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectionTrackingSpecificationRequest_TcpEstablishedTimeout, &sConnectionTrackingSpecificationRequest_UdpStreamTimeout, &sConnectionTrackingSpecificationRequest_UdpTimeout}}
-var mCpuCreditsEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sCpuCreditsEnum_STANDARD, &sCpuCreditsEnum_UNLIMITED}}
-var mCpuOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCpuOptionsRequest_AmdSevSnp, &sCpuOptionsRequest_CoreCount, &sCpuOptionsRequest_ThreadsPerCore, &sCpuOptionsRequest_NestedVirtualization}}
-var mCreditSpecificationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreditSpecificationRequest_CpuCredits}}
-var mDisassociateModeEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateModeEnum_FORCE, &sDisassociateModeEnum_NO_FORCE}}
-var mEbsBlockDevice = smithy.SchemaMembers{List: []*smithy.Schema{&sEbsBlockDevice_VolumeType, &sEbsBlockDevice_Encrypted, &sEbsBlockDevice_KmsKeyId, &sEbsBlockDevice_Iops, &sEbsBlockDevice_Throughput, &sEbsBlockDevice_VolumeSize}}
-var mEC2InstanceError = smithy.SchemaMembers{List: []*smithy.Schema{&sEC2InstanceError_EC2ErrorCode, &sEC2InstanceError_EC2ExceptionType, &sEC2InstanceError_EC2ErrorMessage}}
-var m_EC2InstanceErrors = smithy.SchemaMembers{List: []*smithy.Schema{&s_EC2InstanceErrors_member}}
-var mEC2ManagedInstance = smithy.SchemaMembers{List: []*smithy.Schema{&sEC2ManagedInstance_InstanceId}}
-var mEnaSrdSpecificationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnaSrdSpecificationRequest_EnaSrdEnabled, &sEnaSrdSpecificationRequest_EnaSrdUdpSpecification}}
-var mEnaSrdUdpSpecificationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnaSrdUdpSpecificationRequest_EnaSrdUdpEnabled}}
-var mEnclaveOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnclaveOptionsRequest_Enabled}}
-var mHibernationOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sHibernationOptionsRequest_Configured}}
-var mHostnameTypeEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sHostnameTypeEnum_IP_NAME, &sHostnameTypeEnum_RESOURCE_NAME}}
-var mHttpEndpointEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpEndpointEnum_ENABLED, &sHttpEndpointEnum_DISABLED}}
-var mHttpProtocolIpv6Enum = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpProtocolIpv6Enum_ENABLED, &sHttpProtocolIpv6Enum_DISABLED}}
-var mHttpTokensEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpTokensEnum_OPTIONAL, &sHttpTokensEnum_REQUIRED}}
-var mIamInstanceProfileSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sIamInstanceProfileSpecification_Arn, &sIamInstanceProfileSpecification_Name}}
-var mInstanceConfigurationFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceConfigurationFilter_BillingMode, &sInstanceConfigurationFilter_PlatformType, &sInstanceConfigurationFilter_Tenancy}}
-var mInstanceConfigurationTenancyEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceConfigurationTenancyEnum_SHARED, &sInstanceConfigurationTenancyEnum_DEDICATED}}
-var mInstanceInterruptionBehaviorEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceInterruptionBehaviorEnum_HIBERNATE, &sInstanceInterruptionBehaviorEnum_STOP}}
-var mInstanceIpv6Address = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceIpv6Address_Ipv6Address, &sInstanceIpv6Address_IsPrimaryIpv6}}
-var mInstanceMaintenanceOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceMaintenanceOptionsRequest_AutoRecovery}}
-var mInstanceMarketOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceMarketOptionsRequest_MarketType, &sInstanceMarketOptionsRequest_SpotOptions}}
-var mInstanceMetadataOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceMetadataOptionsRequest_HttpEndpoint, &sInstanceMetadataOptionsRequest_HttpProtocolIpv6, &sInstanceMetadataOptionsRequest_HttpPutResponseHopLimit, &sInstanceMetadataOptionsRequest_HttpTokens, &sInstanceMetadataOptionsRequest_InstanceMetadataTags}}
-var mInstanceMetadataTagsEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceMetadataTagsEnum_ENABLED, &sInstanceMetadataTagsEnum_DISABLED}}
-var mInstanceNetworkInterfaceSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceNetworkInterfaceSpecification_AssociateCarrierIpAddress, &sInstanceNetworkInterfaceSpecification_AssociatePublicIpAddress, &sInstanceNetworkInterfaceSpecification_ConnectionTrackingSpecification, &sInstanceNetworkInterfaceSpecification_Description, &sInstanceNetworkInterfaceSpecification_DeviceIndex, &sInstanceNetworkInterfaceSpecification_EnaSrdSpecification, &sInstanceNetworkInterfaceSpecification_InterfaceType, &sInstanceNetworkInterfaceSpecification_Ipv4Prefixes, &sInstanceNetworkInterfaceSpecification_Ipv4PrefixCount, &sInstanceNetworkInterfaceSpecification_Ipv6AddressCount, &sInstanceNetworkInterfaceSpecification_Ipv6Addresses, &sInstanceNetworkInterfaceSpecification_Ipv6Prefixes, &sInstanceNetworkInterfaceSpecification_Ipv6PrefixCount, &sInstanceNetworkInterfaceSpecification_NetworkCardIndex, &sInstanceNetworkInterfaceSpecification_NetworkInterfaceId, &sInstanceNetworkInterfaceSpecification_PrimaryIpv6, &sInstanceNetworkInterfaceSpecification_PrivateIpAddress, &sInstanceNetworkInterfaceSpecification_PrivateIpAddresses, &sInstanceNetworkInterfaceSpecification_SecondaryPrivateIpAddressCount, &sInstanceNetworkInterfaceSpecification_Groups, &sInstanceNetworkInterfaceSpecification_SubnetId}, Hash: &hInstanceNetworkInterfaceSpecification}
-var mInstanceNetworkPerformanceOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceNetworkPerformanceOptionsRequest_BandwidthWeighting}}
-var mInstanceTypeInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceTypeInfo_InstanceType, &sInstanceTypeInfo_SupportedInstanceConfigurations}}
-var m_InstanceTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceTypes_member}}
-var mInterfaceTypeEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sInterfaceTypeEnum_INTERFACE, &sInterfaceTypeEnum_EFA, &sInterfaceTypeEnum_EFA_ONLY}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message, &sInternalServerException_RetryAfterSeconds}}
-var m_Ipv4Prefixes = smithy.SchemaMembers{List: []*smithy.Schema{&s_Ipv4Prefixes_member}}
-var mIpv4PrefixSpecificationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sIpv4PrefixSpecificationRequest_Ipv4Prefix}}
-var m_Ipv6Addresses = smithy.SchemaMembers{List: []*smithy.Schema{&s_Ipv6Addresses_member}}
-var m_Ipv6Prefixes = smithy.SchemaMembers{List: []*smithy.Schema{&s_Ipv6Prefixes_member}}
-var mIpv6PrefixSpecificationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sIpv6PrefixSpecificationRequest_Ipv6Prefix}}
-var mLicenseConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sLicenseConfigurationRequest_LicenseConfigurationArn}}
-var m_LicenseSpecifications = smithy.SchemaMembers{List: []*smithy.Schema{&s_LicenseSpecifications_member}}
-var mManagedInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedInstanceRequest_BlockDeviceMappings, &sManagedInstanceRequest_CapacityReservationSpecification, &sManagedInstanceRequest_CpuOptions, &sManagedInstanceRequest_CreditSpecification, &sManagedInstanceRequest_DisableApiStop, &sManagedInstanceRequest_EbsOptimized, &sManagedInstanceRequest_EnablePrimaryIpv6, &sManagedInstanceRequest_EnclaveOptions, &sManagedInstanceRequest_HibernationOptions, &sManagedInstanceRequest_IamInstanceProfile, &sManagedInstanceRequest_ImageId, &sManagedInstanceRequest_InstanceMarketOptions, &sManagedInstanceRequest_InstanceType, &sManagedInstanceRequest_Ipv6Addresses, &sManagedInstanceRequest_Ipv6AddressCount, &sManagedInstanceRequest_KernelId, &sManagedInstanceRequest_KeyName, &sManagedInstanceRequest_LicenseSpecifications, &sManagedInstanceRequest_MaintenanceOptions, &sManagedInstanceRequest_MetadataOptions, &sManagedInstanceRequest_Monitoring, &sManagedInstanceRequest_NetworkInterfaces, &sManagedInstanceRequest_NetworkPerformanceOptions, &sManagedInstanceRequest_Placement, &sManagedInstanceRequest_PrivateDnsNameOptions, &sManagedInstanceRequest_PrivateIpAddress, &sManagedInstanceRequest_RamdiskId, &sManagedInstanceRequest_SecurityGroupIds, &sManagedInstanceRequest_SecurityGroups, &sManagedInstanceRequest_SubnetId, &sManagedInstanceRequest_TagSpecifications, &sManagedInstanceRequest_UserData}, Hash: &hManagedInstanceRequest}
-var mMarketTypeEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sMarketTypeEnum_SPOT, &sMarketTypeEnum_CAPACITY_BLOCK}}
-var mNestedVirtualizationEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sNestedVirtualizationEnum_ENABLED, &sNestedVirtualizationEnum_DISABLED}}
-var m_NetworkInterfaces = smithy.SchemaMembers{List: []*smithy.Schema{&s_NetworkInterfaces_member}}
-var mPlacement = smithy.SchemaMembers{List: []*smithy.Schema{&sPlacement_Affinity, &sPlacement_AvailabilityZone, &sPlacement_GroupId, &sPlacement_GroupName, &sPlacement_HostId, &sPlacement_HostResourceGroupArn, &sPlacement_PartitionNumber, &sPlacement_Tenancy}}
-var mPlatformTypeEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sPlatformTypeEnum_WINDOWS, &sPlatformTypeEnum_WINDOWS_BYOL, &sPlatformTypeEnum_LINUX_UNIX, &sPlatformTypeEnum_UBUNTU_PRO, &sPlatformTypeEnum_RHEL, &sPlatformTypeEnum_LINUX_BYOL, &sPlatformTypeEnum_SUSE}}
-var mPrivateDnsNameOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateDnsNameOptionsRequest_HostnameType, &sPrivateDnsNameOptionsRequest_EnableResourceNameDnsARecord, &sPrivateDnsNameOptionsRequest_EnableResourceNameDnsAAAARecord}}
-var m_PrivateIpAddresses = smithy.SchemaMembers{List: []*smithy.Schema{&s_PrivateIpAddresses_member}}
-var mPrivateIpAddressSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateIpAddressSpecification_Primary, &sPrivateIpAddressSpecification_PrivateIpAddress}}
-var mProvisionStateEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sProvisionStateEnum_ALLOCATING, &sProvisionStateEnum_ALLOCATED, &sProvisionStateEnum_DEALLOCATING, &sProvisionStateEnum_DEALLOCATED, &sProvisionStateEnum_ERROR_ALLOCATING, &sProvisionStateEnum_ERROR_DEALLOCATING}}
-var m_ProvisionStates = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProvisionStates_member}}
-var mRegion = smithy.SchemaMembers{List: []*smithy.Schema{&sRegion_RegionName}}
-var m_RegionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_ResourceId, &sResourceNotFoundException_ResourceType}}
-var mResourceTypeEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTypeEnum_INSTANCE, &sResourceTypeEnum_VOLUME, &sResourceTypeEnum_SPOT_INSTANCES_REQUEST, &sResourceTypeEnum_NETWORK_INTERFACE}}
-var mRunInstancesMonitoringEnabled = smithy.SchemaMembers{List: []*smithy.Schema{&sRunInstancesMonitoringEnabled_Enabled}}
-var m_SecurityGroupIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupIds_member}}
-var m_SecurityGroupNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupNames_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message, &sServiceQuotaExceededException_ResourceId, &sServiceQuotaExceededException_ResourceType, &sServiceQuotaExceededException_ServiceCode, &sServiceQuotaExceededException_QuotaCode}}
-var mSpotInstanceTypeEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sSpotInstanceTypeEnum_ONE_TIME, &sSpotInstanceTypeEnum_PERSISTENT}}
-var mSpotMarketOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sSpotMarketOptions_BlockDurationMinutes, &sSpotMarketOptions_InstanceInterruptionBehavior, &sSpotMarketOptions_MaxPrice, &sSpotMarketOptions_SpotInstanceType, &sSpotMarketOptions_ValidUntilUtc}}
-var mSupportedInstanceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSupportedInstanceConfiguration_BillingMode, &sSupportedInstanceConfiguration_PlatformType, &sSupportedInstanceConfiguration_Tenancy}}
-var m_SupportedInstanceConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&s_SupportedInstanceConfigurations_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTagSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sTagSpecification_ResourceType, &sTagSpecification_Tags}}
-var m_TagSpecifications = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagSpecifications_member}}
-var mTenancyEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sTenancyEnum_DEFAULT, &sTenancyEnum_DEDICATED, &sTenancyEnum_HOST}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message, &sThrottlingException_ServiceCode, &sThrottlingException_QuotaCode, &sThrottlingException_RetryAfterSeconds}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Reason, &sValidationException_FieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_Name, &sValidationExceptionField_Reason, &sValidationExceptionField_Message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_UNSUPPORTED_OPERATION, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_DEPENDENCY_FAILURE, &sValidationExceptionReason_OTHER}}
-var mVolumeModificationRateExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sVolumeModificationRateExceededException_Message, &sVolumeModificationRateExceededException_ResourceId, &sVolumeModificationRateExceededException_ResourceType}}
-var mVolumeTypeEnum = smithy.SchemaMembers{List: []*smithy.Schema{&sVolumeTypeEnum_STANDARD, &sVolumeTypeEnum_IO1, &sVolumeTypeEnum_IO2, &sVolumeTypeEnum_GP2, &sVolumeTypeEnum_SC1, &sVolumeTypeEnum_ST1, &sVolumeTypeEnum_GP3}}
-var mWorkspaceInstance = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkspaceInstance_ProvisionState, &sWorkspaceInstance_WorkspaceInstanceId, &sWorkspaceInstance_EC2ManagedInstance}}
-var mWorkspaceInstanceError = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkspaceInstanceError_ErrorCode, &sWorkspaceInstanceError_ErrorMessage}}
-var m_WorkspaceInstanceErrors = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkspaceInstanceErrors_member}}
-var m_WorkspaceInstances = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkspaceInstances_member}}
-var mAssociateVolumeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateVolumeRequest_WorkspaceInstanceId, &sAssociateVolumeRequest_VolumeId, &sAssociateVolumeRequest_Device}}
-var mCreateVolumeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVolumeRequest_AvailabilityZone, &sCreateVolumeRequest_ClientToken, &sCreateVolumeRequest_Encrypted, &sCreateVolumeRequest_Iops, &sCreateVolumeRequest_KmsKeyId, &sCreateVolumeRequest_SizeInGB, &sCreateVolumeRequest_SnapshotId, &sCreateVolumeRequest_TagSpecifications, &sCreateVolumeRequest_Throughput, &sCreateVolumeRequest_VolumeType}, Hash: &hCreateVolumeRequest}
-var mCreateVolumeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVolumeResponse_VolumeId}}
-var mCreateWorkspaceInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkspaceInstanceRequest_ClientToken, &sCreateWorkspaceInstanceRequest_Tags, &sCreateWorkspaceInstanceRequest_ManagedInstance, &sCreateWorkspaceInstanceRequest_BillingConfiguration}}
-var mCreateWorkspaceInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkspaceInstanceResponse_WorkspaceInstanceId}}
-var mDeleteVolumeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVolumeRequest_VolumeId}}
-var mDeleteWorkspaceInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkspaceInstanceRequest_WorkspaceInstanceId}}
-var mDisassociateVolumeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateVolumeRequest_WorkspaceInstanceId, &sDisassociateVolumeRequest_VolumeId, &sDisassociateVolumeRequest_Device, &sDisassociateVolumeRequest_DisassociateMode}}
-var mGetWorkspaceInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWorkspaceInstanceRequest_WorkspaceInstanceId}}
-var mGetWorkspaceInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWorkspaceInstanceResponse_WorkspaceInstanceErrors, &sGetWorkspaceInstanceResponse_EC2InstanceErrors, &sGetWorkspaceInstanceResponse_ProvisionState, &sGetWorkspaceInstanceResponse_WorkspaceInstanceId, &sGetWorkspaceInstanceResponse_EC2ManagedInstance, &sGetWorkspaceInstanceResponse_BillingConfiguration}}
-var mListInstanceTypesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListInstanceTypesRequest_MaxResults, &sListInstanceTypesRequest_NextToken, &sListInstanceTypesRequest_InstanceConfigurationFilter}}
-var mListInstanceTypesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListInstanceTypesResponse_InstanceTypes, &sListInstanceTypesResponse_NextToken}}
-var mListRegionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRegionsRequest_MaxResults, &sListRegionsRequest_NextToken}}
-var mListRegionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRegionsResponse_Regions, &sListRegionsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_WorkspaceInstanceId}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mListWorkspaceInstancesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkspaceInstancesRequest_ProvisionStates, &sListWorkspaceInstancesRequest_MaxResults, &sListWorkspaceInstancesRequest_NextToken}}
-var mListWorkspaceInstancesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkspaceInstancesResponse_WorkspaceInstances, &sListWorkspaceInstancesResponse_NextToken}}
-var mModifyVolumeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sModifyVolumeRequest_VolumeId, &sModifyVolumeRequest_SizeInGB, &sModifyVolumeRequest_VolumeType, &sModifyVolumeRequest_Iops, &sModifyVolumeRequest_Throughput, &sModifyVolumeRequest_ClientToken}}
-var mModifyVolumeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sModifyVolumeResponse_VolumeId, &sModifyVolumeResponse_TargetSize, &sModifyVolumeResponse_TargetVolumeType, &sModifyVolumeResponse_TargetIops, &sModifyVolumeResponse_TargetThroughput}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_WorkspaceInstanceId, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_WorkspaceInstanceId, &sUntagResourceRequest_TagKeys}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hInstanceNetworkInterfaceSpecification = smithy.MemberHash{Seed: 77, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var efQz3,
+	eaK1f,
+	eoGXW,
+	ewk3N,
+	eFlcQ,
+	ePIX1,
+	eV86M,
+	e0vqh,
+	ea4rZ,
+	eM9Sf,
+	enpby,
+	epXgq,
+	eTF9d,
+	edZFM,
+	eIJ2h,
+	erhKV, exSnA,
+	e2CcC, eV4aR, e4ELE,
+	ev8pW,
+	eo9sH, e1Q0r, ewH6H,
+	e9WlG,
+	efXBz, evFsB, eJ00L, elQIN,
+	e88Ml, efPnS,
+	eOH27, evzu8, emsvQ,
+	erwEP, eLDTx, eatLW, eRQMY, eiOTh,
+	evxbS, eK5pb,
+	elVU1, eTKo1, ehnM5, etm7j,
+	e8CUZ, eOl7h, eo4v4,
+	enwmj, e8WDY, eyQxQ,
+	eMQq9,
+	erXRE, eNc7w, eq6sr, eYDjQ,
+	eRdvD, ecBcv, e2ngm, eh0Az,
+	elsfb, etdpq, eB7zN,
+	eoz39, eWKgD, eocXm, es13e, ecIyg,
+	ex9NZ, ecPnO,
+	eaKgY,
+	esalA,
+	e4Wdn, ekkQ7, ekit6,
+	eF2IA, eR79w, eQVXO, eTVCQ, e0egX, edjeY, ehpwW,
+	eNHwf, eqIk8, exQ3X, eWIK9,
+	eTerF, e20Ju,
+	eb67M, eG4nF,
+	eVIwb, eqqPw, ezmP0,
+	ePQmN, euv5b,
+	eGIcz, e0wPB,
+	e4Xpq, e98Mr,
+	etwPg,
+	eZdxK, enAnc, eWl9w,
+	eT7Ib, ewbpd, eglvP,
+	eBlEy, ebzIC, e2hYB,
+	eM51c,
+	eU8Fw, exj0K, eUMdy,
+	e5CYA, eFke5, eRbbA,
+	eoUkN,
+	e1K80, eFUGm, e2slu, eWfhQ,
+	eSb1a, eElT1, eSL9B,
+	ePUUW, eiWmR, eNoN3,
+	eyInR, esLz9, epWHS,
+	eRcIa, eXZfS,
+	e4ovh, evpkC, eCWxx,
+	eSqSb, eg9h8, e11yY, eRJ8Y, e06DK, evynP,
+	ecbxA, el5FE, edIDZ,
+	e3itP, e41ZD, eZX7b, eutRC, e1tJM, e7QGt, eCgCt, elahT, e1BeU, ebASH, eKHS9, eKGJI, eiIHi, ezHeh, eaSxy, eGFgY, eXFm9, eaNsF, ezdH0, e0Twm, eyiCG, eysIk,
+	eTiTj, eUm2u,
+	enZp0,
+	eNiET, eBckn, e4tVQ,
+	eCUYX, elpfO,
+	eNhKS, eMhCX, eYjY2, ex4Rt,
+	ew1MU, evx6u, e0cRp,
+	eot2U,
+	eIYGB,
+	eb41N, e4Kmr,
+	es4yE, e262A,
+	eEMRC,
+	eDAEc, e8b3s,
+	eMl0D,
+	ecUg0, eqPPh,
+	eAik9, elxpD,
+	eKbe2,
+	eSGjm, eZ9go,
+	e5J6n, eMNi0,
+	e1fbE,
+	eUivE, eVqbE, eLPBs, eqpEx, eQlgO, eJk8x, e5TV8, eY2mo, exy7w, eYGXA, eANQP, eVVom, euaFQ, ePYq7, er2O7, ePieX, eANJ3, e6jUj, ec8Dt, eCYXJ, e6D0g, e2iKf, eA2o0, eKjgt, e7vEH, eaaRq, eUe2Y, eidCp, e6iMs, elJyp, eMWfU, eg3H9, eulAT,
+	eMMNs, eeVoo, eKuGg,
+	eXYwW,
+	eYjUF, ebdrg, e5W7Y,
+	egh5O,
+	e2vsS, ewRmO,
+	eEW8R,
+	e1bn6,
+	e0fOY, eDJqp, eVXmX, eVhEd, eNSEl, e9s3p, evJ41, eoXjf, eQfWV,
+	eSckz,
+	euymG, efSEm, eX19K, eOaOF, eqvA4, eBQl3, eMvFF, ejOhA,
+	e5aZ3, ewKqW, ed0FX, eqQqy,
+	eXdnC, eLUNF,
+	eCDBL, eZbcd, eImOF,
+	eiYsc, eabfJ, e135H, e4FyP, eCkPA, eJIJK, eDjyP,
+	eiLvZ, eYa4a,
+	eUWhT, es5o8,
+	esdQy, eUvp0,
+	eBeaJ,
+	evunP, eYgrR, ePVt0, ezgDS,
+	e4G6g, ee9tT, ehko2, e3T8Q, epG3m,
+	eLUUL, enVih,
+	eGTa8,
+	eP7pJ, e0WCH,
+	e4KD3,
+	euReI, eRNWG,
+	e0a0b, eCqnO, eqrVz, eMaID, eXda2, ee66I,
+	eTo43,
+	eiMYZ, eAgvI, etHmJ,
+	egqqT, e0ZjL, eA4QU, exgvM, eAzOO, eITHU,
+	eSLE9,
+	elL6k,
+	epeDF,
+	eXXSk, ed7Q3, eXa9A, eVDtj,
+	epip5, eDxe3,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	egL7J, esyep, e0wtA,
+	eBqmc, eW2cI,
+	eH8rv,
+	eFFKf, eS6uA, eTpeb, er97n,
+	eOkKV, emGb8, eh3rv, esNRa, eYM1G,
+	eP3O6,
+	eOfYK, ed9Ix, eD5fK, exS1L,
+	eaupK, eOabi, ekMli, eDjRF,
+	ein10, efRly,
+	eKUWJ, eSppT, epeSz, e8IQy, eY0BF, eUmA8, eaUct,
+	eB8rX,
+	eGHAY,
+	eZOVb, eOpVc, eQfBP, eQZv4,
+	eqpoD,
+	eBfXT, eQQN3, ecVwa, e2PwR, enL3O, epoSL, e1ntz, e3H29,
+	elnJ6, eF06h, eIFsC, emVVq,
+	eLgo0, eVFel, ewwdf,
+	eWz3X, eQcOY,
+	eujyY,
+	eBcez, eT4GC,
+	evLBp, eVzlE, elG63, euODD,
+	etYj5,
+	eeNXf, eDHsz, edIqn, ewGCO, eiQjR, elTM2, e3C2A, etAXV, ezTR6, emLyI, ezvP1,
+	eTHL3, eXO7N,
+	e8yCO, ePO6y, eZGNg, ejo8g, er1dx,
+	enkKp, eIk87,
+	e20Lf, ebo8f,
+	eXW1H,
+	ecwty, eydUD,
+	eDFwM,
+	ehwER, eFo3l, eQMoD, e4mtQ, eMDZN,
+	evV7J,
+	eGXtp, eUHYh,
+	eQ5WL, eYdgv, eg9Rd, esLgL, ekvZP, elqvf, emusB,
+	e8Wfc, eJXqR, elCDa, e6Ola,
+	ew66U, e0RS2, elLfZ,
+	eyDbt, eJorm, eUvcC,
+	eHrRA, ebLTz, e4aRB,
+	ehTxW, emdvX,
+	eafXZ, eXaSM,
+	e0Oiv, eYcI3, eH2HO, ec6Dk,
+	eyN0E, ePh4E, exjxf,
+	e7Tna, eKrRD, eqanz, enAz8, eGoN5, e8ktz, eQn30,
+	ekYIx, erj4I, eY7nx, eoW0M, esZ3m, eCbcW,
+	eHpCO, ehTV8, eeLaW,
+	euaLD,
+	eHL0K, e00Z0, eK3Vp,
+	eR4oi smithy.SchemaExtensions
+
+var ifQz3 = n("AssociateVolume")
+var iaK1f = n("CreateVolume")
+var ioGXW = n("CreateWorkspaceInstance")
+var iwk3N = n("DeleteVolume")
+var iFlcQ = n("DeleteWorkspaceInstance")
+var iPIX1 = n("DisassociateVolume")
+var iV86M = n("GetWorkspaceInstance")
+var i0vqh = n("ListInstanceTypes")
+var ia4rZ = n("ListRegions")
+var iM9Sf = n("ListTagsForResource")
+var inpby = n("ListWorkspaceInstances")
+var ipXgq = n("ModifyVolume")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iIJ2h = n("EUCMIFrontendAPIService")
+var irhKV = n("AccessDeniedException")
+var i2CcC = n("AmdSevSnpEnum")
+var iv8pW = n("ARN")
+var io9sH = n("AutoRecoveryEnum")
+var i9WlG = n("AvailabilityZone")
+var ifXBz = n("BandwidthWeightingEnum")
+var i88Ml = n("BillingConfiguration")
+var iOH27 = n("BillingMode")
+var irwEP = n("BlockDeviceMappingRequest")
+var ivxbS = n("BlockDeviceMappings")
+var ilVU1 = n("CapacityReservationPreferenceEnum")
+var i8CUZ = n("CapacityReservationSpecification")
+var inwmj = n("CapacityReservationTarget")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var iRdvD = n("ConnectionTrackingSpecificationRequest")
+var ilsfb = n("CpuCreditsEnum")
+var ioz39 = n("CpuOptionsRequest")
+var ix9NZ = n("CreditSpecificationRequest")
+var iaKgY = n("Description")
+var isalA = n("DeviceName")
+var i4Wdn = n("DisassociateModeEnum")
+var iF2IA = n("EbsBlockDevice")
+var iNHwf = n("EC2InstanceError")
+var iTerF = n("EC2InstanceErrors")
+var ib67M = n("EC2ManagedInstance")
+var iVIwb = n("EnaSrdSpecificationRequest")
+var iPQmN = n("EnaSrdUdpSpecificationRequest")
+var iGIcz = n("EnclaveOptionsRequest")
+var i4Xpq = n("HibernationOptionsRequest")
+var itwPg = n("HostId")
+var iZdxK = n("HostnameTypeEnum")
+var iT7Ib = n("HttpEndpointEnum")
+var iBlEy = n("HttpProtocolIpv6Enum")
+var iM51c = n("HttpPutResponseHopLimit")
+var iU8Fw = n("HttpTokensEnum")
+var i5CYA = n("IamInstanceProfileSpecification")
+var ioUkN = n("ImageId")
+var i1K80 = n("InstanceConfigurationFilter")
+var iSb1a = n("InstanceConfigurationTenancyEnum")
+var iPUUW = n("InstanceInterruptionBehaviorEnum")
+var iyInR = n("InstanceIpv6Address")
+var iRcIa = n("InstanceMaintenanceOptionsRequest")
+var i4ovh = n("InstanceMarketOptionsRequest")
+var iSqSb = n("InstanceMetadataOptionsRequest")
+var icbxA = n("InstanceMetadataTagsEnum")
+var i3itP = n("InstanceNetworkInterfaceSpecification")
+var iTiTj = n("InstanceNetworkPerformanceOptionsRequest")
+var inZp0 = n("InstanceType")
+var iNiET = n("InstanceTypeInfo")
+var iCUYX = n("InstanceTypes")
+var iNhKS = n("InterfaceTypeEnum")
+var iw1MU = n("InternalServerException")
+var iot2U = n("Ipv4Address")
+var iIYGB = n("Ipv4Prefix")
+var ib41N = n("Ipv4Prefixes")
+var is4yE = n("Ipv4PrefixSpecificationRequest")
+var iEMRC = n("Ipv6Address")
+var iDAEc = n("Ipv6Addresses")
+var iMl0D = n("Ipv6Prefix")
+var icUg0 = n("Ipv6Prefixes")
+var iAik9 = n("Ipv6PrefixSpecificationRequest")
+var iKbe2 = n("KmsKeyId")
+var iSGjm = n("LicenseConfigurationRequest")
+var i5J6n = n("LicenseSpecifications")
+var i1fbE = n("ListInstanceTypesMaxResults")
+var iUivE = n("ManagedInstanceRequest")
+var iMMNs = n("MarketTypeEnum")
+var iXYwW = n("MaxResults")
+var iYjUF = n("NestedVirtualizationEnum")
+var igh5O = n("NetworkInterfaceId")
+var i2vsS = n("NetworkInterfaces")
+var iEW8R = n("NextToken")
+var i1bn6 = n("NonNegativeInteger")
+var i0fOY = n("Placement")
+var iSckz = n("PlacementGroupId")
+var iuymG = n("PlatformTypeEnum")
+var i5aZ3 = n("PrivateDnsNameOptionsRequest")
+var iXdnC = n("PrivateIpAddresses")
+var iCDBL = n("PrivateIpAddressSpecification")
+var iiYsc = n("ProvisionStateEnum")
+var iiLvZ = n("ProvisionStates")
+var iUWhT = n("Region")
+var isdQy = n("RegionList")
+var iBeaJ = n("RegionName")
+var ivunP = n("ResourceNotFoundException")
+var i4G6g = n("ResourceTypeEnum")
+var iLUUL = n("RunInstancesMonitoringEnabled")
+var iGTa8 = n("SecurityGroupId")
+var iP7pJ = n("SecurityGroupIds")
+var i4KD3 = n("SecurityGroupName")
+var iuReI = n("SecurityGroupNames")
+var i0a0b = n("ServiceQuotaExceededException")
+var iTo43 = n("SnapshotId")
+var iiMYZ = n("SpotInstanceTypeEnum")
+var igqqT = n("SpotMarketOptions")
+var iSLE9 = n("String128")
+var ilL6k = n("String64")
+var ipeDF = n("SubnetId")
+var iXXSk = n("SupportedInstanceConfiguration")
+var ipip5 = n("SupportedInstanceConfigurations")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var igL7J = n("TagSpecification")
+var iBqmc = n("TagSpecifications")
+var iH8rv = n("TagValue")
+var iFFKf = n("TenancyEnum")
+var iOkKV = n("ThrottlingException")
+var iP3O6 = n("UserData")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var iB8rX = n("VirtualName")
+var iGHAY = n("VolumeId")
+var iZOVb = n("VolumeModificationRateExceededException")
+var iqpoD = n("VolumeSizeInGB")
+var iBfXT = n("VolumeTypeEnum")
+var ilnJ6 = n("WorkspaceInstance")
+var iLgo0 = n("WorkspaceInstanceError")
+var iWz3X = n("WorkspaceInstanceErrors")
+var iujyY = n("WorkspaceInstanceId")
+var iBcez = n("WorkspaceInstances")
+var ivLBp = n("AssociateVolumeRequest")
+var itYj5 = n("AssociateVolumeResponse")
+var ieNXf = n("CreateVolumeRequest")
+var iTHL3 = n("CreateVolumeResponse")
+var i8yCO = n("CreateWorkspaceInstanceRequest")
+var inkKp = n("CreateWorkspaceInstanceResponse")
+var i20Lf = n("DeleteVolumeRequest")
+var iXW1H = n("DeleteVolumeResponse")
+var icwty = n("DeleteWorkspaceInstanceRequest")
+var iDFwM = n("DeleteWorkspaceInstanceResponse")
+var ihwER = n("DisassociateVolumeRequest")
+var ivV7J = n("DisassociateVolumeResponse")
+var iGXtp = n("GetWorkspaceInstanceRequest")
+var iQ5WL = n("GetWorkspaceInstanceResponse")
+var i8Wfc = n("ListInstanceTypesRequest")
+var iw66U = n("ListInstanceTypesResponse")
+var iyDbt = n("ListRegionsRequest")
+var iHrRA = n("ListRegionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i0Oiv = n("ListWorkspaceInstancesRequest")
+var iyN0E = n("ListWorkspaceInstancesResponse")
+var i7Tna = n("ModifyVolumeRequest")
+var ikYIx = n("ModifyVolumeResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&sxSnA)
+var m2CcC = l(&sV4aR, &s4ELE)
+var mo9sH = l(&s1Q0r, &swH6H)
+var mfXBz = l(&svFsB, &sJ00L, &slQIN)
+var m88Ml = l(&sfPnS)
+var mOH27 = l(&svzu8, &smsvQ)
+var mrwEP = l(&sLDTx, &satLW, &sRQMY, &siOTh)
+var mvxbS = l(&sK5pb)
+var mlVU1 = l(&sTKo1, &shnM5, &stm7j)
+var m8CUZ = l(&sOl7h, &so4v4)
+var mnwmj = l(&s8WDY, &syQxQ)
+var mrXRE = l(&sNc7w, &sq6sr, &sYDjQ)
+var mRdvD = l(&scBcv, &s2ngm, &sh0Az)
+var mlsfb = l(&stdpq, &sB7zN)
+var moz39 = l(&sWKgD, &socXm, &ss13e, &scIyg)
+var mx9NZ = l(&scPnO)
+var m4Wdn = l(&skkQ7, &skit6)
+var mF2IA = l(&sR79w, &sQVXO, &sTVCQ, &s0egX, &sdjeY, &shpwW)
+var mNHwf = l(&sqIk8, &sxQ3X, &sWIK9)
+var mTerF = l(&s20Ju)
+var mb67M = l(&sG4nF)
+var mVIwb = l(&sqqPw, &szmP0)
+var mPQmN = l(&suv5b)
+var mGIcz = l(&s0wPB)
+var m4Xpq = l(&s98Mr)
+var mZdxK = l(&snAnc, &sWl9w)
+var mT7Ib = l(&swbpd, &sglvP)
+var mBlEy = l(&sbzIC, &s2hYB)
+var mU8Fw = l(&sxj0K, &sUMdy)
+var m5CYA = l(&sFke5, &sRbbA)
+var m1K80 = l(&sFUGm, &s2slu, &sWfhQ)
+var mSb1a = l(&sElT1, &sSL9B)
+var mPUUW = l(&siWmR, &sNoN3)
+var myInR = l(&ssLz9, &spWHS)
+var mRcIa = l(&sXZfS)
+var m4ovh = l(&svpkC, &sCWxx)
+var mSqSb = l(&sg9h8, &s11yY, &sRJ8Y, &s06DK, &svynP)
+var mcbxA = l(&sl5FE, &sdIDZ)
+var m3itP = lh(&h3itP, &s41ZD, &sZX7b, &sutRC, &s1tJM, &s7QGt, &sCgCt, &slahT, &s1BeU, &sbASH, &sKHS9, &sKGJI, &siIHi, &szHeh, &saSxy, &sGFgY, &sXFm9, &saNsF, &szdH0, &s0Twm, &syiCG, &sysIk)
+var mTiTj = l(&sUm2u)
+var mNiET = l(&sBckn, &s4tVQ)
+var mCUYX = l(&slpfO)
+var mNhKS = l(&sMhCX, &sYjY2, &sx4Rt)
+var mw1MU = l(&svx6u, &s0cRp)
+var mb41N = l(&s4Kmr)
+var ms4yE = l(&s262A)
+var mDAEc = l(&s8b3s)
+var mcUg0 = l(&sqPPh)
+var mAik9 = l(&slxpD)
+var mSGjm = l(&sZ9go)
+var m5J6n = l(&sMNi0)
+var mUivE = lh(&hUivE, &sVqbE, &sLPBs, &sqpEx, &sQlgO, &sJk8x, &s5TV8, &sY2mo, &sxy7w, &sYGXA, &sANQP, &sVVom, &suaFQ, &sPYq7, &sr2O7, &sPieX, &sANJ3, &s6jUj, &sc8Dt, &sCYXJ, &s6D0g, &s2iKf, &sA2o0, &sKjgt, &s7vEH, &saaRq, &sUe2Y, &sidCp, &s6iMs, &slJyp, &sMWfU, &sg3H9, &sulAT)
+var mMMNs = l(&seVoo, &sKuGg)
+var mYjUF = l(&sbdrg, &s5W7Y)
+var m2vsS = l(&swRmO)
+var m0fOY = l(&sDJqp, &sVXmX, &sVhEd, &sNSEl, &s9s3p, &svJ41, &soXjf, &sQfWV)
+var muymG = l(&sfSEm, &sX19K, &sOaOF, &sqvA4, &sBQl3, &sMvFF, &sjOhA)
+var m5aZ3 = l(&swKqW, &sd0FX, &sqQqy)
+var mXdnC = l(&sLUNF)
+var mCDBL = l(&sZbcd, &sImOF)
+var miYsc = l(&sabfJ, &s135H, &s4FyP, &sCkPA, &sJIJK, &sDjyP)
+var miLvZ = l(&sYa4a)
+var mUWhT = l(&ss5o8)
+var msdQy = l(&sUvp0)
+var mvunP = l(&sYgrR, &sPVt0, &szgDS)
+var m4G6g = l(&se9tT, &shko2, &s3T8Q, &spG3m)
+var mLUUL = l(&snVih)
+var mP7pJ = l(&s0WCH)
+var muReI = l(&sRNWG)
+var m0a0b = l(&sCqnO, &sqrVz, &sMaID, &sXda2, &se66I)
+var miMYZ = l(&sAgvI, &stHmJ)
+var mgqqT = l(&s0ZjL, &sA4QU, &sxgvM, &sAzOO, &sITHU)
+var mXXSk = l(&sd7Q3, &sXa9A, &sVDtj)
+var mpip5 = l(&sDxe3)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mgL7J = l(&ssyep, &s0wtA)
+var mBqmc = l(&sW2cI)
+var mFFKf = l(&sS6uA, &sTpeb, &sr97n)
+var mOkKV = l(&smGb8, &sh3rv, &ssNRa, &sYM1G)
+var mOfYK = l(&sd9Ix, &sD5fK, &sxS1L)
+var maupK = l(&sOabi, &skMli, &sDjRF)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &speSz, &s8IQy, &sY0BF, &sUmA8, &saUct)
+var mZOVb = l(&sOpVc, &sQfBP, &sQZv4)
+var mBfXT = l(&sQQN3, &scVwa, &s2PwR, &snL3O, &spoSL, &s1ntz, &s3H29)
+var mlnJ6 = l(&sF06h, &sIFsC, &smVVq)
+var mLgo0 = l(&sVFel, &swwdf)
+var mWz3X = l(&sQcOY)
+var mBcez = l(&sT4GC)
+var mvLBp = l(&sVzlE, &slG63, &suODD)
+var meNXf = lh(&heNXf, &sDHsz, &sdIqn, &swGCO, &siQjR, &slTM2, &s3C2A, &stAXV, &szTR6, &smLyI, &szvP1)
+var mTHL3 = l(&sXO7N)
+var m8yCO = l(&sPO6y, &sZGNg, &sjo8g, &sr1dx)
+var mnkKp = l(&sIk87)
+var m20Lf = l(&sbo8f)
+var mcwty = l(&sydUD)
+var mhwER = l(&sFo3l, &sQMoD, &s4mtQ, &sMDZN)
+var mGXtp = l(&sUHYh)
+var mQ5WL = l(&sYdgv, &sg9Rd, &ssLgL, &skvZP, &slqvf, &smusB)
+var m8Wfc = l(&sJXqR, &slCDa, &s6Ola)
+var mw66U = l(&s0RS2, &slLfZ)
+var myDbt = l(&sJorm, &sUvcC)
+var mHrRA = l(&sbLTz, &s4aRB)
+var mhTxW = l(&smdvX)
+var mafXZ = l(&sXaSM)
+var m0Oiv = l(&sYcI3, &sH2HO, &sc6Dk)
+var myN0E = l(&sPh4E, &sxjxf)
+var m7Tna = l(&sKrRD, &sqanz, &snAz8, &sGoN5, &s8ktz, &sQn30)
+var mkYIx = l(&srj4I, &sY7nx, &soW0M, &ssZ3m, &sCbcW)
+var mHpCO = l(&shTV8, &seLaW)
+var mHL0K = l(&s00Z0, &sK3Vp)
+
+var h3itP = smithy.MemberHash{Seed: 77, Slots: []uint16{
 	0, 12, 0, 15, 21, 0, 0, 2, 0, 0, 20, 10, 0, 0, 0, 0, 0, 1, 0, 0, 0, 16, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 13, 0, 8, 14, 0, 0, 0, 0, 17, 7,
 	5, 0, 0, 0, 0, 0, 0, 3, 4, 0, 0, 18, 9, 0, 6, 19,
 }}
-var hManagedInstanceRequest = smithy.MemberHash{Seed: 14636, Slots: []uint16{
+var hUivE = smithy.MemberHash{Seed: 14636, Slots: []uint16{
 	0, 0, 0, 30, 0, 32, 18, 0, 0, 9, 3, 31, 27, 0, 0, 16, 8, 0, 19, 0, 0, 6, 22, 12,
 	0, 0, 0, 4, 0, 0, 21, 25, 0, 0, 20, 10, 0, 0, 23, 11, 0, 0, 0, 0, 0, 0, 0, 0,
 	24, 0, 0, 0, 17, 1, 5, 7, 2, 28, 15, 29, 14, 13, 26, 0,
 }}
-var hCreateVolumeRequest = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var heNXf = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 6, 0, 10, 9, 0, 2, 0, 1, 0, 0, 7, 0, 8, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0,
 	0, 4, 5, 0, 0, 0, 0, 0,
 }}
 
-var sAssociateVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateVolume, Type: smithy.ShapeTypeOperation, Ext: &eAssociateVolume})
-var sCreateVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVolume, Type: smithy.ShapeTypeOperation, Ext: &eCreateVolume})
-var sCreateWorkspaceInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceInstance, Type: smithy.ShapeTypeOperation, Ext: &eCreateWorkspaceInstance})
-var sDeleteVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVolume, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVolume})
-var sDeleteWorkspaceInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspaceInstance, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWorkspaceInstance})
-var sDisassociateVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateVolume, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateVolume})
-var sGetWorkspaceInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWorkspaceInstance, Type: smithy.ShapeTypeOperation, Ext: &eGetWorkspaceInstance})
-var sListInstanceTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInstanceTypes, Type: smithy.ShapeTypeOperation, Ext: &eListInstanceTypes})
-var sListRegions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegions, Type: smithy.ShapeTypeOperation, Ext: &eListRegions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListWorkspaceInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkspaceInstances, Type: smithy.ShapeTypeOperation, Ext: &eListWorkspaceInstances})
-var sModifyVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModifyVolume, Type: smithy.ShapeTypeOperation, Ext: &eModifyVolume})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_EUCMIFrontendAPIService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EUCMIFrontendAPIService, Type: smithy.ShapeTypeService, Ext: &e_EUCMIFrontendAPIService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAmdSevSnpEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmdSevSnpEnum, Members: &mAmdSevSnpEnum, Type: smithy.ShapeTypeEnum, Ext: &eAmdSevSnpEnum})
-var sAmdSevSnpEnum_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAmdSevSnpEnum_ENABLED})
-var sAmdSevSnpEnum_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAmdSevSnpEnum_DISABLED})
-var s_ARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &e_ARN})
-var sAutoRecoveryEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoRecoveryEnum, Members: &mAutoRecoveryEnum, Type: smithy.ShapeTypeEnum, Ext: &eAutoRecoveryEnum})
-var sAutoRecoveryEnum_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoRecoveryEnum_DISABLED})
-var sAutoRecoveryEnum_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoRecoveryEnum_DEFAULT})
-var s_AvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityZone})
-var sBandwidthWeightingEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBandwidthWeightingEnum, Members: &mBandwidthWeightingEnum, Type: smithy.ShapeTypeEnum, Ext: &eBandwidthWeightingEnum})
-var sBandwidthWeightingEnum_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBandwidthWeightingEnum_DEFAULT})
-var sBandwidthWeightingEnum_VPC_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPC_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBandwidthWeightingEnum_VPC_1})
-var sBandwidthWeightingEnum_EBS_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EBS_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBandwidthWeightingEnum_EBS_1})
-var sBillingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBillingConfiguration, Members: &mBillingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eBillingConfiguration})
-var sBillingConfiguration_BillingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingMode", ID: &iBillingMode, Members: &mBillingMode, Type: smithy.ShapeTypeEnum, Ext: &eBillingConfiguration_BillingMode})
-var sBillingMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBillingMode, Members: &mBillingMode, Type: smithy.ShapeTypeEnum, Ext: &eBillingMode})
-var sBillingMode_MONTHLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBillingMode_MONTHLY})
-var sBillingMode_HOURLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOURLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBillingMode_HOURLY})
-var sBlockDeviceMappingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlockDeviceMappingRequest, Members: &mBlockDeviceMappingRequest, Type: smithy.ShapeTypeStructure, Ext: &eBlockDeviceMappingRequest})
-var sBlockDeviceMappingRequest_DeviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceName", ID: &i_DeviceName, Type: smithy.ShapeTypeString, Ext: &eBlockDeviceMappingRequest_DeviceName})
-var sBlockDeviceMappingRequest_Ebs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ebs", ID: &iEbsBlockDevice, Members: &mEbsBlockDevice, Type: smithy.ShapeTypeStructure, Ext: &eBlockDeviceMappingRequest_Ebs})
-var sBlockDeviceMappingRequest_NoDevice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NoDevice", ID: &i_DeviceName, Type: smithy.ShapeTypeString, Ext: &eBlockDeviceMappingRequest_NoDevice})
-var sBlockDeviceMappingRequest_VirtualName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VirtualName", ID: &i_VirtualName, Type: smithy.ShapeTypeString, Ext: &eBlockDeviceMappingRequest_VirtualName})
-var s_BlockDeviceMappings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlockDeviceMappings, Members: &m_BlockDeviceMappings, Type: smithy.ShapeTypeList, Ext: &e_BlockDeviceMappings})
-var s_BlockDeviceMappings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBlockDeviceMappingRequest, Members: &mBlockDeviceMappingRequest, Type: smithy.ShapeTypeStructure, Ext: &e_BlockDeviceMappings_member})
-var sCapacityReservationPreferenceEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapacityReservationPreferenceEnum, Members: &mCapacityReservationPreferenceEnum, Type: smithy.ShapeTypeEnum, Ext: &eCapacityReservationPreferenceEnum})
-var sCapacityReservationPreferenceEnum_CAPACITY_RESERVATIONS_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAPACITY_RESERVATIONS_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapacityReservationPreferenceEnum_CAPACITY_RESERVATIONS_ONLY})
-var sCapacityReservationPreferenceEnum_OPEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapacityReservationPreferenceEnum_OPEN})
-var sCapacityReservationPreferenceEnum_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCapacityReservationPreferenceEnum_NONE})
-var sCapacityReservationSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapacityReservationSpecification, Members: &mCapacityReservationSpecification, Type: smithy.ShapeTypeStructure, Ext: &eCapacityReservationSpecification})
-var sCapacityReservationSpecification_CapacityReservationPreference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityReservationPreference", ID: &iCapacityReservationPreferenceEnum, Members: &mCapacityReservationPreferenceEnum, Type: smithy.ShapeTypeEnum, Ext: &eCapacityReservationSpecification_CapacityReservationPreference})
-var sCapacityReservationSpecification_CapacityReservationTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityReservationTarget", ID: &iCapacityReservationTarget, Members: &mCapacityReservationTarget, Type: smithy.ShapeTypeStructure, Ext: &eCapacityReservationSpecification_CapacityReservationTarget})
-var sCapacityReservationTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCapacityReservationTarget, Members: &mCapacityReservationTarget, Type: smithy.ShapeTypeStructure, Ext: &eCapacityReservationTarget})
-var sCapacityReservationTarget_CapacityReservationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityReservationId", ID: &i_String128, Type: smithy.ShapeTypeString, Ext: &eCapacityReservationTarget_CapacityReservationId})
-var sCapacityReservationTarget_CapacityReservationResourceGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityReservationResourceGroupArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eCapacityReservationTarget_CapacityReservationResourceGroupArn})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sConflictException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceId})
-var sConflictException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceType})
-var sConnectionTrackingSpecificationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectionTrackingSpecificationRequest, Members: &mConnectionTrackingSpecificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eConnectionTrackingSpecificationRequest})
-var sConnectionTrackingSpecificationRequest_TcpEstablishedTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TcpEstablishedTimeout", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eConnectionTrackingSpecificationRequest_TcpEstablishedTimeout})
-var sConnectionTrackingSpecificationRequest_UdpStreamTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UdpStreamTimeout", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eConnectionTrackingSpecificationRequest_UdpStreamTimeout})
-var sConnectionTrackingSpecificationRequest_UdpTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UdpTimeout", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eConnectionTrackingSpecificationRequest_UdpTimeout})
-var sCpuCreditsEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCpuCreditsEnum, Members: &mCpuCreditsEnum, Type: smithy.ShapeTypeEnum, Ext: &eCpuCreditsEnum})
-var sCpuCreditsEnum_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCpuCreditsEnum_STANDARD})
-var sCpuCreditsEnum_UNLIMITED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNLIMITED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCpuCreditsEnum_UNLIMITED})
-var sCpuOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCpuOptionsRequest, Members: &mCpuOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eCpuOptionsRequest})
-var sCpuOptionsRequest_AmdSevSnp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmdSevSnp", ID: &iAmdSevSnpEnum, Members: &mAmdSevSnpEnum, Type: smithy.ShapeTypeEnum, Ext: &eCpuOptionsRequest_AmdSevSnp})
-var sCpuOptionsRequest_CoreCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CoreCount", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eCpuOptionsRequest_CoreCount})
-var sCpuOptionsRequest_ThreadsPerCore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ThreadsPerCore", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eCpuOptionsRequest_ThreadsPerCore})
-var sCpuOptionsRequest_NestedVirtualization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NestedVirtualization", ID: &iNestedVirtualizationEnum, Members: &mNestedVirtualizationEnum, Type: smithy.ShapeTypeEnum, Ext: &eCpuOptionsRequest_NestedVirtualization})
-var sCreditSpecificationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreditSpecificationRequest, Members: &mCreditSpecificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreditSpecificationRequest})
-var sCreditSpecificationRequest_CpuCredits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CpuCredits", ID: &iCpuCreditsEnum, Members: &mCpuCreditsEnum, Type: smithy.ShapeTypeEnum, Ext: &eCreditSpecificationRequest_CpuCredits})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_DeviceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceName, Type: smithy.ShapeTypeString, Ext: &e_DeviceName})
-var sDisassociateModeEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateModeEnum, Members: &mDisassociateModeEnum, Type: smithy.ShapeTypeEnum, Ext: &eDisassociateModeEnum})
-var sDisassociateModeEnum_FORCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FORCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateModeEnum_FORCE})
-var sDisassociateModeEnum_NO_FORCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_FORCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateModeEnum_NO_FORCE})
-var sEbsBlockDevice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEbsBlockDevice, Members: &mEbsBlockDevice, Type: smithy.ShapeTypeStructure, Ext: &eEbsBlockDevice})
-var sEbsBlockDevice_VolumeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeType", ID: &iVolumeTypeEnum, Members: &mVolumeTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eEbsBlockDevice_VolumeType})
-var sEbsBlockDevice_Encrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encrypted", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eEbsBlockDevice_Encrypted})
-var sEbsBlockDevice_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKeyId, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eEbsBlockDevice_KmsKeyId})
-var sEbsBlockDevice_Iops = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Iops", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eEbsBlockDevice_Iops})
-var sEbsBlockDevice_Throughput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Throughput", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eEbsBlockDevice_Throughput})
-var sEbsBlockDevice_VolumeSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeSize", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eEbsBlockDevice_VolumeSize})
-var sEC2InstanceError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEC2InstanceError, Members: &mEC2InstanceError, Type: smithy.ShapeTypeStructure, Ext: &eEC2InstanceError})
-var sEC2InstanceError_EC2ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2ErrorCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEC2InstanceError_EC2ErrorCode})
-var sEC2InstanceError_EC2ExceptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2ExceptionType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEC2InstanceError_EC2ExceptionType})
-var sEC2InstanceError_EC2ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2ErrorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEC2InstanceError_EC2ErrorMessage})
-var s_EC2InstanceErrors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EC2InstanceErrors, Members: &m_EC2InstanceErrors, Type: smithy.ShapeTypeList, Ext: &e_EC2InstanceErrors})
-var s_EC2InstanceErrors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEC2InstanceError, Members: &mEC2InstanceError, Type: smithy.ShapeTypeStructure, Ext: &e_EC2InstanceErrors_member})
-var sEC2ManagedInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEC2ManagedInstance, Members: &mEC2ManagedInstance, Type: smithy.ShapeTypeStructure, Ext: &eEC2ManagedInstance})
-var sEC2ManagedInstance_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEC2ManagedInstance_InstanceId})
-var sEnaSrdSpecificationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnaSrdSpecificationRequest, Members: &mEnaSrdSpecificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnaSrdSpecificationRequest})
-var sEnaSrdSpecificationRequest_EnaSrdEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnaSrdEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eEnaSrdSpecificationRequest_EnaSrdEnabled})
-var sEnaSrdSpecificationRequest_EnaSrdUdpSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnaSrdUdpSpecification", ID: &iEnaSrdUdpSpecificationRequest, Members: &mEnaSrdUdpSpecificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnaSrdSpecificationRequest_EnaSrdUdpSpecification})
-var sEnaSrdUdpSpecificationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnaSrdUdpSpecificationRequest, Members: &mEnaSrdUdpSpecificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnaSrdUdpSpecificationRequest})
-var sEnaSrdUdpSpecificationRequest_EnaSrdUdpEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnaSrdUdpEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eEnaSrdUdpSpecificationRequest_EnaSrdUdpEnabled})
-var sEnclaveOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnclaveOptionsRequest, Members: &mEnclaveOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnclaveOptionsRequest})
-var sEnclaveOptionsRequest_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eEnclaveOptionsRequest_Enabled})
-var sHibernationOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHibernationOptionsRequest, Members: &mHibernationOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eHibernationOptionsRequest})
-var sHibernationOptionsRequest_Configured = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configured", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eHibernationOptionsRequest_Configured})
-var s_HostId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HostId, Type: smithy.ShapeTypeString, Ext: &e_HostId})
-var sHostnameTypeEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHostnameTypeEnum, Members: &mHostnameTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eHostnameTypeEnum})
-var sHostnameTypeEnum_IP_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IP_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHostnameTypeEnum_IP_NAME})
-var sHostnameTypeEnum_RESOURCE_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHostnameTypeEnum_RESOURCE_NAME})
-var sHttpEndpointEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpEndpointEnum, Members: &mHttpEndpointEnum, Type: smithy.ShapeTypeEnum, Ext: &eHttpEndpointEnum})
-var sHttpEndpointEnum_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointEnum_ENABLED})
-var sHttpEndpointEnum_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointEnum_DISABLED})
-var sHttpProtocolIpv6Enum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpProtocolIpv6Enum, Members: &mHttpProtocolIpv6Enum, Type: smithy.ShapeTypeEnum, Ext: &eHttpProtocolIpv6Enum})
-var sHttpProtocolIpv6Enum_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpProtocolIpv6Enum_ENABLED})
-var sHttpProtocolIpv6Enum_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpProtocolIpv6Enum_DISABLED})
-var s_HttpPutResponseHopLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HttpPutResponseHopLimit, Type: smithy.ShapeTypeInteger, Ext: &e_HttpPutResponseHopLimit})
-var sHttpTokensEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpTokensEnum, Members: &mHttpTokensEnum, Type: smithy.ShapeTypeEnum, Ext: &eHttpTokensEnum})
-var sHttpTokensEnum_OPTIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPTIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpTokensEnum_OPTIONAL})
-var sHttpTokensEnum_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpTokensEnum_REQUIRED})
-var sIamInstanceProfileSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIamInstanceProfileSpecification, Members: &mIamInstanceProfileSpecification, Type: smithy.ShapeTypeStructure, Ext: &eIamInstanceProfileSpecification})
-var sIamInstanceProfileSpecification_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eIamInstanceProfileSpecification_Arn})
-var sIamInstanceProfileSpecification_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &eIamInstanceProfileSpecification_Name})
-var s_ImageId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageId, Type: smithy.ShapeTypeString, Ext: &e_ImageId})
-var sInstanceConfigurationFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceConfigurationFilter, Members: &mInstanceConfigurationFilter, Type: smithy.ShapeTypeStructure, Ext: &eInstanceConfigurationFilter})
-var sInstanceConfigurationFilter_BillingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingMode", ID: &iBillingMode, Members: &mBillingMode, Type: smithy.ShapeTypeEnum, Ext: &eInstanceConfigurationFilter_BillingMode})
-var sInstanceConfigurationFilter_PlatformType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlatformType", ID: &iPlatformTypeEnum, Members: &mPlatformTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eInstanceConfigurationFilter_PlatformType})
-var sInstanceConfigurationFilter_Tenancy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tenancy", ID: &iInstanceConfigurationTenancyEnum, Members: &mInstanceConfigurationTenancyEnum, Type: smithy.ShapeTypeEnum, Ext: &eInstanceConfigurationFilter_Tenancy})
-var sInstanceConfigurationTenancyEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceConfigurationTenancyEnum, Members: &mInstanceConfigurationTenancyEnum, Type: smithy.ShapeTypeEnum, Ext: &eInstanceConfigurationTenancyEnum})
-var sInstanceConfigurationTenancyEnum_SHARED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHARED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceConfigurationTenancyEnum_SHARED})
-var sInstanceConfigurationTenancyEnum_DEDICATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEDICATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceConfigurationTenancyEnum_DEDICATED})
-var sInstanceInterruptionBehaviorEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceInterruptionBehaviorEnum, Members: &mInstanceInterruptionBehaviorEnum, Type: smithy.ShapeTypeEnum, Ext: &eInstanceInterruptionBehaviorEnum})
-var sInstanceInterruptionBehaviorEnum_HIBERNATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIBERNATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceInterruptionBehaviorEnum_HIBERNATE})
-var sInstanceInterruptionBehaviorEnum_STOP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceInterruptionBehaviorEnum_STOP})
-var sInstanceIpv6Address = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceIpv6Address, Members: &mInstanceIpv6Address, Type: smithy.ShapeTypeStructure, Ext: &eInstanceIpv6Address})
-var sInstanceIpv6Address_Ipv6Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv6Address", ID: &i_Ipv6Address, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eInstanceIpv6Address_Ipv6Address})
-var sInstanceIpv6Address_IsPrimaryIpv6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsPrimaryIpv6", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInstanceIpv6Address_IsPrimaryIpv6})
-var sInstanceMaintenanceOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceMaintenanceOptionsRequest, Members: &mInstanceMaintenanceOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eInstanceMaintenanceOptionsRequest})
-var sInstanceMaintenanceOptionsRequest_AutoRecovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoRecovery", ID: &iAutoRecoveryEnum, Members: &mAutoRecoveryEnum, Type: smithy.ShapeTypeEnum, Ext: &eInstanceMaintenanceOptionsRequest_AutoRecovery})
-var sInstanceMarketOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceMarketOptionsRequest, Members: &mInstanceMarketOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eInstanceMarketOptionsRequest})
-var sInstanceMarketOptionsRequest_MarketType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarketType", ID: &iMarketTypeEnum, Members: &mMarketTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eInstanceMarketOptionsRequest_MarketType})
-var sInstanceMarketOptionsRequest_SpotOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpotOptions", ID: &iSpotMarketOptions, Members: &mSpotMarketOptions, Type: smithy.ShapeTypeStructure, Ext: &eInstanceMarketOptionsRequest_SpotOptions})
-var sInstanceMetadataOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceMetadataOptionsRequest, Members: &mInstanceMetadataOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eInstanceMetadataOptionsRequest})
-var sInstanceMetadataOptionsRequest_HttpEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HttpEndpoint", ID: &iHttpEndpointEnum, Members: &mHttpEndpointEnum, Type: smithy.ShapeTypeEnum, Ext: &eInstanceMetadataOptionsRequest_HttpEndpoint})
-var sInstanceMetadataOptionsRequest_HttpProtocolIpv6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HttpProtocolIpv6", ID: &iHttpProtocolIpv6Enum, Members: &mHttpProtocolIpv6Enum, Type: smithy.ShapeTypeEnum, Ext: &eInstanceMetadataOptionsRequest_HttpProtocolIpv6})
-var sInstanceMetadataOptionsRequest_HttpPutResponseHopLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HttpPutResponseHopLimit", ID: &i_HttpPutResponseHopLimit, Type: smithy.ShapeTypeInteger, Ext: &eInstanceMetadataOptionsRequest_HttpPutResponseHopLimit})
-var sInstanceMetadataOptionsRequest_HttpTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HttpTokens", ID: &iHttpTokensEnum, Members: &mHttpTokensEnum, Type: smithy.ShapeTypeEnum, Ext: &eInstanceMetadataOptionsRequest_HttpTokens})
-var sInstanceMetadataOptionsRequest_InstanceMetadataTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceMetadataTags", ID: &iInstanceMetadataTagsEnum, Members: &mInstanceMetadataTagsEnum, Type: smithy.ShapeTypeEnum, Ext: &eInstanceMetadataOptionsRequest_InstanceMetadataTags})
-var sInstanceMetadataTagsEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceMetadataTagsEnum, Members: &mInstanceMetadataTagsEnum, Type: smithy.ShapeTypeEnum, Ext: &eInstanceMetadataTagsEnum})
-var sInstanceMetadataTagsEnum_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceMetadataTagsEnum_ENABLED})
-var sInstanceMetadataTagsEnum_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceMetadataTagsEnum_DISABLED})
-var sInstanceNetworkInterfaceSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceNetworkInterfaceSpecification, Members: &mInstanceNetworkInterfaceSpecification, Type: smithy.ShapeTypeStructure, Ext: &eInstanceNetworkInterfaceSpecification})
-var sInstanceNetworkInterfaceSpecification_AssociateCarrierIpAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociateCarrierIpAddress", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInstanceNetworkInterfaceSpecification_AssociateCarrierIpAddress})
-var sInstanceNetworkInterfaceSpecification_AssociatePublicIpAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatePublicIpAddress", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInstanceNetworkInterfaceSpecification_AssociatePublicIpAddress})
-var sInstanceNetworkInterfaceSpecification_ConnectionTrackingSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionTrackingSpecification", ID: &iConnectionTrackingSpecificationRequest, Members: &mConnectionTrackingSpecificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eInstanceNetworkInterfaceSpecification_ConnectionTrackingSpecification})
-var sInstanceNetworkInterfaceSpecification_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eInstanceNetworkInterfaceSpecification_Description})
-var sInstanceNetworkInterfaceSpecification_DeviceIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceIndex", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eInstanceNetworkInterfaceSpecification_DeviceIndex})
-var sInstanceNetworkInterfaceSpecification_EnaSrdSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnaSrdSpecification", ID: &iEnaSrdSpecificationRequest, Members: &mEnaSrdSpecificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eInstanceNetworkInterfaceSpecification_EnaSrdSpecification})
-var sInstanceNetworkInterfaceSpecification_InterfaceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InterfaceType", ID: &iInterfaceTypeEnum, Members: &mInterfaceTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eInstanceNetworkInterfaceSpecification_InterfaceType})
-var sInstanceNetworkInterfaceSpecification_Ipv4Prefixes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv4Prefixes", ID: &i_Ipv4Prefixes, Members: &m_Ipv4Prefixes, Type: smithy.ShapeTypeList, Ext: &eInstanceNetworkInterfaceSpecification_Ipv4Prefixes})
-var sInstanceNetworkInterfaceSpecification_Ipv4PrefixCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv4PrefixCount", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eInstanceNetworkInterfaceSpecification_Ipv4PrefixCount})
-var sInstanceNetworkInterfaceSpecification_Ipv6AddressCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv6AddressCount", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eInstanceNetworkInterfaceSpecification_Ipv6AddressCount})
-var sInstanceNetworkInterfaceSpecification_Ipv6Addresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv6Addresses", ID: &i_Ipv6Addresses, Members: &m_Ipv6Addresses, Type: smithy.ShapeTypeList, Ext: &eInstanceNetworkInterfaceSpecification_Ipv6Addresses})
-var sInstanceNetworkInterfaceSpecification_Ipv6Prefixes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv6Prefixes", ID: &i_Ipv6Prefixes, Members: &m_Ipv6Prefixes, Type: smithy.ShapeTypeList, Ext: &eInstanceNetworkInterfaceSpecification_Ipv6Prefixes})
-var sInstanceNetworkInterfaceSpecification_Ipv6PrefixCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv6PrefixCount", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eInstanceNetworkInterfaceSpecification_Ipv6PrefixCount})
-var sInstanceNetworkInterfaceSpecification_NetworkCardIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkCardIndex", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eInstanceNetworkInterfaceSpecification_NetworkCardIndex})
-var sInstanceNetworkInterfaceSpecification_NetworkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkInterfaceId", ID: &i_NetworkInterfaceId, Type: smithy.ShapeTypeString, Ext: &eInstanceNetworkInterfaceSpecification_NetworkInterfaceId})
-var sInstanceNetworkInterfaceSpecification_PrimaryIpv6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryIpv6", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInstanceNetworkInterfaceSpecification_PrimaryIpv6})
-var sInstanceNetworkInterfaceSpecification_PrivateIpAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateIpAddress", ID: &i_Ipv4Address, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eInstanceNetworkInterfaceSpecification_PrivateIpAddress})
-var sInstanceNetworkInterfaceSpecification_PrivateIpAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateIpAddresses", ID: &i_PrivateIpAddresses, Members: &m_PrivateIpAddresses, Type: smithy.ShapeTypeList, Ext: &eInstanceNetworkInterfaceSpecification_PrivateIpAddresses})
-var sInstanceNetworkInterfaceSpecification_SecondaryPrivateIpAddressCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecondaryPrivateIpAddressCount", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eInstanceNetworkInterfaceSpecification_SecondaryPrivateIpAddressCount})
-var sInstanceNetworkInterfaceSpecification_Groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Groups", ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eInstanceNetworkInterfaceSpecification_Groups})
-var sInstanceNetworkInterfaceSpecification_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eInstanceNetworkInterfaceSpecification_SubnetId})
-var sInstanceNetworkPerformanceOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceNetworkPerformanceOptionsRequest, Members: &mInstanceNetworkPerformanceOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eInstanceNetworkPerformanceOptionsRequest})
-var sInstanceNetworkPerformanceOptionsRequest_BandwidthWeighting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BandwidthWeighting", ID: &iBandwidthWeightingEnum, Members: &mBandwidthWeightingEnum, Type: smithy.ShapeTypeEnum, Ext: &eInstanceNetworkPerformanceOptionsRequest_BandwidthWeighting})
-var s_InstanceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceType, Type: smithy.ShapeTypeString, Ext: &e_InstanceType})
-var sInstanceTypeInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceTypeInfo, Members: &mInstanceTypeInfo, Type: smithy.ShapeTypeStructure, Ext: &eInstanceTypeInfo})
-var sInstanceTypeInfo_InstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceType", ID: &i_InstanceType, Type: smithy.ShapeTypeString, Ext: &eInstanceTypeInfo_InstanceType})
-var sInstanceTypeInfo_SupportedInstanceConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SupportedInstanceConfigurations", ID: &i_SupportedInstanceConfigurations, Members: &m_SupportedInstanceConfigurations, Type: smithy.ShapeTypeList, Ext: &eInstanceTypeInfo_SupportedInstanceConfigurations})
-var s_InstanceTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceTypes, Members: &m_InstanceTypes, Type: smithy.ShapeTypeList, Ext: &e_InstanceTypes})
-var s_InstanceTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInstanceTypeInfo, Members: &mInstanceTypeInfo, Type: smithy.ShapeTypeStructure, Ext: &e_InstanceTypes_member})
-var sInterfaceTypeEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInterfaceTypeEnum, Members: &mInterfaceTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eInterfaceTypeEnum})
-var sInterfaceTypeEnum_INTERFACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERFACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInterfaceTypeEnum_INTERFACE})
-var sInterfaceTypeEnum_EFA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EFA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInterfaceTypeEnum_EFA})
-var sInterfaceTypeEnum_EFA_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EFA_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInterfaceTypeEnum_EFA_ONLY})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sInternalServerException_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryAfterSeconds", ID: &pInteger, Traits: &t5, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_RetryAfterSeconds})
-var s_Ipv4Address = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv4Address, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_Ipv4Address})
-var s_Ipv4Prefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv4Prefix, Type: smithy.ShapeTypeString, Ext: &e_Ipv4Prefix})
-var s_Ipv4Prefixes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv4Prefixes, Members: &m_Ipv4Prefixes, Type: smithy.ShapeTypeList, Ext: &e_Ipv4Prefixes})
-var s_Ipv4Prefixes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIpv4PrefixSpecificationRequest, Members: &mIpv4PrefixSpecificationRequest, Type: smithy.ShapeTypeStructure, Ext: &e_Ipv4Prefixes_member})
-var sIpv4PrefixSpecificationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIpv4PrefixSpecificationRequest, Members: &mIpv4PrefixSpecificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eIpv4PrefixSpecificationRequest})
-var sIpv4PrefixSpecificationRequest_Ipv4Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv4Prefix", ID: &i_Ipv4Prefix, Type: smithy.ShapeTypeString, Ext: &eIpv4PrefixSpecificationRequest_Ipv4Prefix})
-var s_Ipv6Address = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv6Address, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_Ipv6Address})
-var s_Ipv6Addresses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv6Addresses, Members: &m_Ipv6Addresses, Type: smithy.ShapeTypeList, Ext: &e_Ipv6Addresses})
-var s_Ipv6Addresses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInstanceIpv6Address, Members: &mInstanceIpv6Address, Type: smithy.ShapeTypeStructure, Ext: &e_Ipv6Addresses_member})
-var s_Ipv6Prefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv6Prefix, Type: smithy.ShapeTypeString, Ext: &e_Ipv6Prefix})
-var s_Ipv6Prefixes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv6Prefixes, Members: &m_Ipv6Prefixes, Type: smithy.ShapeTypeList, Ext: &e_Ipv6Prefixes})
-var s_Ipv6Prefixes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIpv6PrefixSpecificationRequest, Members: &mIpv6PrefixSpecificationRequest, Type: smithy.ShapeTypeStructure, Ext: &e_Ipv6Prefixes_member})
-var sIpv6PrefixSpecificationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIpv6PrefixSpecificationRequest, Members: &mIpv6PrefixSpecificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eIpv6PrefixSpecificationRequest})
-var sIpv6PrefixSpecificationRequest_Ipv6Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv6Prefix", ID: &i_Ipv6Prefix, Type: smithy.ShapeTypeString, Ext: &eIpv6PrefixSpecificationRequest_Ipv6Prefix})
-var s_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyId, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyId})
-var sLicenseConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLicenseConfigurationRequest, Members: &mLicenseConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eLicenseConfigurationRequest})
-var sLicenseConfigurationRequest_LicenseConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseConfigurationArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eLicenseConfigurationRequest_LicenseConfigurationArn})
-var s_LicenseSpecifications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LicenseSpecifications, Members: &m_LicenseSpecifications, Type: smithy.ShapeTypeList, Ext: &e_LicenseSpecifications})
-var s_LicenseSpecifications_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLicenseConfigurationRequest, Members: &mLicenseConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &e_LicenseSpecifications_member})
-var s_ListInstanceTypesMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListInstanceTypesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListInstanceTypesMaxResults})
-var sManagedInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedInstanceRequest, Members: &mManagedInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eManagedInstanceRequest})
-var sManagedInstanceRequest_BlockDeviceMappings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockDeviceMappings", ID: &i_BlockDeviceMappings, Members: &m_BlockDeviceMappings, Type: smithy.ShapeTypeList, Ext: &eManagedInstanceRequest_BlockDeviceMappings})
-var sManagedInstanceRequest_CapacityReservationSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityReservationSpecification", ID: &iCapacityReservationSpecification, Members: &mCapacityReservationSpecification, Type: smithy.ShapeTypeStructure, Ext: &eManagedInstanceRequest_CapacityReservationSpecification})
-var sManagedInstanceRequest_CpuOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CpuOptions", ID: &iCpuOptionsRequest, Members: &mCpuOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eManagedInstanceRequest_CpuOptions})
-var sManagedInstanceRequest_CreditSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreditSpecification", ID: &iCreditSpecificationRequest, Members: &mCreditSpecificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eManagedInstanceRequest_CreditSpecification})
-var sManagedInstanceRequest_DisableApiStop = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisableApiStop", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eManagedInstanceRequest_DisableApiStop})
-var sManagedInstanceRequest_EbsOptimized = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EbsOptimized", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eManagedInstanceRequest_EbsOptimized})
-var sManagedInstanceRequest_EnablePrimaryIpv6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnablePrimaryIpv6", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eManagedInstanceRequest_EnablePrimaryIpv6})
-var sManagedInstanceRequest_EnclaveOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnclaveOptions", ID: &iEnclaveOptionsRequest, Members: &mEnclaveOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eManagedInstanceRequest_EnclaveOptions})
-var sManagedInstanceRequest_HibernationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HibernationOptions", ID: &iHibernationOptionsRequest, Members: &mHibernationOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eManagedInstanceRequest_HibernationOptions})
-var sManagedInstanceRequest_IamInstanceProfile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamInstanceProfile", ID: &iIamInstanceProfileSpecification, Members: &mIamInstanceProfileSpecification, Type: smithy.ShapeTypeStructure, Ext: &eManagedInstanceRequest_IamInstanceProfile})
-var sManagedInstanceRequest_ImageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageId", ID: &i_ImageId, Type: smithy.ShapeTypeString, Ext: &eManagedInstanceRequest_ImageId})
-var sManagedInstanceRequest_InstanceMarketOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceMarketOptions", ID: &iInstanceMarketOptionsRequest, Members: &mInstanceMarketOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eManagedInstanceRequest_InstanceMarketOptions})
-var sManagedInstanceRequest_InstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceType", ID: &i_InstanceType, Type: smithy.ShapeTypeString, Ext: &eManagedInstanceRequest_InstanceType})
-var sManagedInstanceRequest_Ipv6Addresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv6Addresses", ID: &i_Ipv6Addresses, Members: &m_Ipv6Addresses, Type: smithy.ShapeTypeList, Ext: &eManagedInstanceRequest_Ipv6Addresses})
-var sManagedInstanceRequest_Ipv6AddressCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv6AddressCount", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eManagedInstanceRequest_Ipv6AddressCount})
-var sManagedInstanceRequest_KernelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KernelId", ID: &i_String128, Type: smithy.ShapeTypeString, Ext: &eManagedInstanceRequest_KernelId})
-var sManagedInstanceRequest_KeyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyName", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &eManagedInstanceRequest_KeyName})
-var sManagedInstanceRequest_LicenseSpecifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseSpecifications", ID: &i_LicenseSpecifications, Members: &m_LicenseSpecifications, Type: smithy.ShapeTypeList, Ext: &eManagedInstanceRequest_LicenseSpecifications})
-var sManagedInstanceRequest_MaintenanceOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaintenanceOptions", ID: &iInstanceMaintenanceOptionsRequest, Members: &mInstanceMaintenanceOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eManagedInstanceRequest_MaintenanceOptions})
-var sManagedInstanceRequest_MetadataOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetadataOptions", ID: &iInstanceMetadataOptionsRequest, Members: &mInstanceMetadataOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eManagedInstanceRequest_MetadataOptions})
-var sManagedInstanceRequest_Monitoring = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Monitoring", ID: &iRunInstancesMonitoringEnabled, Members: &mRunInstancesMonitoringEnabled, Type: smithy.ShapeTypeStructure, Ext: &eManagedInstanceRequest_Monitoring})
-var sManagedInstanceRequest_NetworkInterfaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkInterfaces", ID: &i_NetworkInterfaces, Members: &m_NetworkInterfaces, Type: smithy.ShapeTypeList, Ext: &eManagedInstanceRequest_NetworkInterfaces})
-var sManagedInstanceRequest_NetworkPerformanceOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkPerformanceOptions", ID: &iInstanceNetworkPerformanceOptionsRequest, Members: &mInstanceNetworkPerformanceOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eManagedInstanceRequest_NetworkPerformanceOptions})
-var sManagedInstanceRequest_Placement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Placement", ID: &iPlacement, Members: &mPlacement, Type: smithy.ShapeTypeStructure, Ext: &eManagedInstanceRequest_Placement})
-var sManagedInstanceRequest_PrivateDnsNameOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateDnsNameOptions", ID: &iPrivateDnsNameOptionsRequest, Members: &mPrivateDnsNameOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eManagedInstanceRequest_PrivateDnsNameOptions})
-var sManagedInstanceRequest_PrivateIpAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateIpAddress", ID: &i_Ipv4Address, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eManagedInstanceRequest_PrivateIpAddress})
-var sManagedInstanceRequest_RamdiskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RamdiskId", ID: &i_String128, Type: smithy.ShapeTypeString, Ext: &eManagedInstanceRequest_RamdiskId})
-var sManagedInstanceRequest_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupIds", ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eManagedInstanceRequest_SecurityGroupIds})
-var sManagedInstanceRequest_SecurityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroups", ID: &i_SecurityGroupNames, Members: &m_SecurityGroupNames, Type: smithy.ShapeTypeList, Ext: &eManagedInstanceRequest_SecurityGroups})
-var sManagedInstanceRequest_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eManagedInstanceRequest_SubnetId})
-var sManagedInstanceRequest_TagSpecifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagSpecifications", ID: &i_TagSpecifications, Members: &m_TagSpecifications, Type: smithy.ShapeTypeList, Ext: &eManagedInstanceRequest_TagSpecifications})
-var sManagedInstanceRequest_UserData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserData", ID: &i_UserData, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eManagedInstanceRequest_UserData})
-var sMarketTypeEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMarketTypeEnum, Members: &mMarketTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eMarketTypeEnum})
-var sMarketTypeEnum_SPOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMarketTypeEnum_SPOT})
-var sMarketTypeEnum_CAPACITY_BLOCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAPACITY_BLOCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMarketTypeEnum_CAPACITY_BLOCK})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sNestedVirtualizationEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNestedVirtualizationEnum, Members: &mNestedVirtualizationEnum, Type: smithy.ShapeTypeEnum, Ext: &eNestedVirtualizationEnum})
-var sNestedVirtualizationEnum_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNestedVirtualizationEnum_ENABLED})
-var sNestedVirtualizationEnum_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNestedVirtualizationEnum_DISABLED})
-var s_NetworkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkInterfaceId, Type: smithy.ShapeTypeString, Ext: &e_NetworkInterfaceId})
-var s_NetworkInterfaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkInterfaces, Members: &m_NetworkInterfaces, Type: smithy.ShapeTypeList, Ext: &e_NetworkInterfaces})
-var s_NetworkInterfaces_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInstanceNetworkInterfaceSpecification, Members: &mInstanceNetworkInterfaceSpecification, Type: smithy.ShapeTypeStructure, Ext: &e_NetworkInterfaces_member})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_NonNegativeInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &e_NonNegativeInteger})
-var sPlacement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlacement, Members: &mPlacement, Type: smithy.ShapeTypeStructure, Ext: &ePlacement})
-var sPlacement_Affinity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Affinity", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &ePlacement_Affinity})
-var sPlacement_AvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZone", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &ePlacement_AvailabilityZone})
-var sPlacement_GroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupId", ID: &i_PlacementGroupId, Type: smithy.ShapeTypeString, Ext: &ePlacement_GroupId})
-var sPlacement_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupName", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &ePlacement_GroupName})
-var sPlacement_HostId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HostId", ID: &i_HostId, Type: smithy.ShapeTypeString, Ext: &ePlacement_HostId})
-var sPlacement_HostResourceGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HostResourceGroupArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &ePlacement_HostResourceGroupArn})
-var sPlacement_PartitionNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartitionNumber", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &ePlacement_PartitionNumber})
-var sPlacement_Tenancy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tenancy", ID: &iTenancyEnum, Members: &mTenancyEnum, Type: smithy.ShapeTypeEnum, Ext: &ePlacement_Tenancy})
-var s_PlacementGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlacementGroupId, Type: smithy.ShapeTypeString, Ext: &e_PlacementGroupId})
-var sPlatformTypeEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlatformTypeEnum, Members: &mPlatformTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &ePlatformTypeEnum})
-var sPlatformTypeEnum_WINDOWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WINDOWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatformTypeEnum_WINDOWS})
-var sPlatformTypeEnum_WINDOWS_BYOL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WINDOWS_BYOL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatformTypeEnum_WINDOWS_BYOL})
-var sPlatformTypeEnum_LINUX_UNIX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINUX_UNIX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatformTypeEnum_LINUX_UNIX})
-var sPlatformTypeEnum_UBUNTU_PRO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UBUNTU_PRO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatformTypeEnum_UBUNTU_PRO})
-var sPlatformTypeEnum_RHEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RHEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatformTypeEnum_RHEL})
-var sPlatformTypeEnum_LINUX_BYOL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINUX_BYOL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatformTypeEnum_LINUX_BYOL})
-var sPlatformTypeEnum_SUSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatformTypeEnum_SUSE})
-var sPrivateDnsNameOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateDnsNameOptionsRequest, Members: &mPrivateDnsNameOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePrivateDnsNameOptionsRequest})
-var sPrivateDnsNameOptionsRequest_HostnameType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HostnameType", ID: &iHostnameTypeEnum, Members: &mHostnameTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &ePrivateDnsNameOptionsRequest_HostnameType})
-var sPrivateDnsNameOptionsRequest_EnableResourceNameDnsARecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableResourceNameDnsARecord", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePrivateDnsNameOptionsRequest_EnableResourceNameDnsARecord})
-var sPrivateDnsNameOptionsRequest_EnableResourceNameDnsAAAARecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableResourceNameDnsAAAARecord", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePrivateDnsNameOptionsRequest_EnableResourceNameDnsAAAARecord})
-var s_PrivateIpAddresses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrivateIpAddresses, Members: &m_PrivateIpAddresses, Type: smithy.ShapeTypeList, Ext: &e_PrivateIpAddresses})
-var s_PrivateIpAddresses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPrivateIpAddressSpecification, Members: &mPrivateIpAddressSpecification, Type: smithy.ShapeTypeStructure, Ext: &e_PrivateIpAddresses_member})
-var sPrivateIpAddressSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateIpAddressSpecification, Members: &mPrivateIpAddressSpecification, Type: smithy.ShapeTypeStructure, Ext: &ePrivateIpAddressSpecification})
-var sPrivateIpAddressSpecification_Primary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Primary", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePrivateIpAddressSpecification_Primary})
-var sPrivateIpAddressSpecification_PrivateIpAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateIpAddress", ID: &i_Ipv4Address, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &ePrivateIpAddressSpecification_PrivateIpAddress})
-var sProvisionStateEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisionStateEnum, Members: &mProvisionStateEnum, Type: smithy.ShapeTypeEnum, Ext: &eProvisionStateEnum})
-var sProvisionStateEnum_ALLOCATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOCATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisionStateEnum_ALLOCATING})
-var sProvisionStateEnum_ALLOCATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOCATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisionStateEnum_ALLOCATED})
-var sProvisionStateEnum_DEALLOCATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEALLOCATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisionStateEnum_DEALLOCATING})
-var sProvisionStateEnum_DEALLOCATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEALLOCATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisionStateEnum_DEALLOCATED})
-var sProvisionStateEnum_ERROR_ALLOCATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR_ALLOCATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisionStateEnum_ERROR_ALLOCATING})
-var sProvisionStateEnum_ERROR_DEALLOCATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR_DEALLOCATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisionStateEnum_ERROR_DEALLOCATING})
-var s_ProvisionStates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProvisionStates, Members: &m_ProvisionStates, Type: smithy.ShapeTypeList, Ext: &e_ProvisionStates})
-var s_ProvisionStates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProvisionStateEnum, Members: &mProvisionStateEnum, Type: smithy.ShapeTypeEnum, Ext: &e_ProvisionStates_member})
-var sRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegion, Members: &mRegion, Type: smithy.ShapeTypeStructure, Ext: &eRegion})
-var sRegion_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eRegion_RegionName})
-var s_RegionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &e_RegionList})
-var s_RegionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegion, Members: &mRegion, Type: smithy.ShapeTypeStructure, Ext: &e_RegionList_member})
-var s_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &e_RegionName})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceId})
-var sResourceNotFoundException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceType})
-var sResourceTypeEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTypeEnum, Members: &mResourceTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eResourceTypeEnum})
-var sResourceTypeEnum_INSTANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSTANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeEnum_INSTANCE})
-var sResourceTypeEnum_VOLUME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VOLUME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeEnum_VOLUME})
-var sResourceTypeEnum_SPOT_INSTANCES_REQUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPOT_INSTANCES_REQUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeEnum_SPOT_INSTANCES_REQUEST})
-var sResourceTypeEnum_NETWORK_INTERFACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NETWORK_INTERFACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeEnum_NETWORK_INTERFACE})
-var sRunInstancesMonitoringEnabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRunInstancesMonitoringEnabled, Members: &mRunInstancesMonitoringEnabled, Type: smithy.ShapeTypeStructure, Ext: &eRunInstancesMonitoringEnabled})
-var sRunInstancesMonitoringEnabled_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eRunInstancesMonitoringEnabled_Enabled})
-var s_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupId})
-var s_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupIds})
-var s_SecurityGroupIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupIds_member})
-var s_SecurityGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupName, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupName})
-var s_SecurityGroupNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupNames, Members: &m_SecurityGroupNames, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupNames})
-var s_SecurityGroupNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SecurityGroupName, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupNames_member})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sServiceQuotaExceededException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ResourceId})
-var sServiceQuotaExceededException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ResourceType})
-var sServiceQuotaExceededException_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ServiceCode})
-var sServiceQuotaExceededException_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_QuotaCode})
-var s_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &e_SnapshotId})
-var sSpotInstanceTypeEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpotInstanceTypeEnum, Members: &mSpotInstanceTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eSpotInstanceTypeEnum})
-var sSpotInstanceTypeEnum_ONE_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpotInstanceTypeEnum_ONE_TIME})
-var sSpotInstanceTypeEnum_PERSISTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PERSISTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpotInstanceTypeEnum_PERSISTENT})
-var sSpotMarketOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpotMarketOptions, Members: &mSpotMarketOptions, Type: smithy.ShapeTypeStructure, Ext: &eSpotMarketOptions})
-var sSpotMarketOptions_BlockDurationMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockDurationMinutes", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eSpotMarketOptions_BlockDurationMinutes})
-var sSpotMarketOptions_InstanceInterruptionBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceInterruptionBehavior", ID: &iInstanceInterruptionBehaviorEnum, Members: &mInstanceInterruptionBehaviorEnum, Type: smithy.ShapeTypeEnum, Ext: &eSpotMarketOptions_InstanceInterruptionBehavior})
-var sSpotMarketOptions_MaxPrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxPrice", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &eSpotMarketOptions_MaxPrice})
-var sSpotMarketOptions_SpotInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpotInstanceType", ID: &iSpotInstanceTypeEnum, Members: &mSpotInstanceTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eSpotMarketOptions_SpotInstanceType})
-var sSpotMarketOptions_ValidUntilUtc = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidUntilUtc", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSpotMarketOptions_ValidUntilUtc})
-var s_String128 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String128, Type: smithy.ShapeTypeString, Ext: &e_String128})
-var s_String64 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &e_String64})
-var s_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetId})
-var sSupportedInstanceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSupportedInstanceConfiguration, Members: &mSupportedInstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSupportedInstanceConfiguration})
-var sSupportedInstanceConfiguration_BillingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingMode", ID: &iBillingMode, Members: &mBillingMode, Type: smithy.ShapeTypeEnum, Ext: &eSupportedInstanceConfiguration_BillingMode})
-var sSupportedInstanceConfiguration_PlatformType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlatformType", ID: &iPlatformTypeEnum, Members: &mPlatformTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eSupportedInstanceConfiguration_PlatformType})
-var sSupportedInstanceConfiguration_Tenancy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tenancy", ID: &iInstanceConfigurationTenancyEnum, Members: &mInstanceConfigurationTenancyEnum, Type: smithy.ShapeTypeEnum, Ext: &eSupportedInstanceConfiguration_Tenancy})
-var s_SupportedInstanceConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupportedInstanceConfigurations, Members: &m_SupportedInstanceConfigurations, Type: smithy.ShapeTypeList, Ext: &e_SupportedInstanceConfigurations})
-var s_SupportedInstanceConfigurations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSupportedInstanceConfiguration, Members: &mSupportedInstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_SupportedInstanceConfigurations_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var sTagSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagSpecification, Members: &mTagSpecification, Type: smithy.ShapeTypeStructure, Ext: &eTagSpecification})
-var sTagSpecification_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iResourceTypeEnum, Members: &mResourceTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eTagSpecification_ResourceType})
-var sTagSpecification_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagSpecification_Tags})
-var s_TagSpecifications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagSpecifications, Members: &m_TagSpecifications, Type: smithy.ShapeTypeList, Ext: &e_TagSpecifications})
-var s_TagSpecifications_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTagSpecification, Members: &mTagSpecification, Type: smithy.ShapeTypeStructure, Ext: &e_TagSpecifications_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTenancyEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTenancyEnum, Members: &mTenancyEnum, Type: smithy.ShapeTypeEnum, Ext: &eTenancyEnum})
-var sTenancyEnum_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTenancyEnum_DEFAULT})
-var sTenancyEnum_DEDICATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEDICATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTenancyEnum_DEDICATED})
-var sTenancyEnum_HOST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTenancyEnum_HOST})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sThrottlingException_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_ServiceCode})
-var sThrottlingException_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_QuotaCode})
-var sThrottlingException_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryAfterSeconds", ID: &pInteger, Traits: &t5, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_RetryAfterSeconds})
-var s_UserData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserData, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_UserData})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_Reason})
-var sValidationException_FieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_FieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Name})
-var sValidationExceptionField_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Reason})
-var sValidationExceptionField_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
-var sValidationExceptionReason_UNSUPPORTED_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNSUPPORTED_OPERATION})
-var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_DEPENDENCY_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPENDENCY_FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_DEPENDENCY_FAILURE})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var s_VirtualName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VirtualName, Type: smithy.ShapeTypeString, Ext: &e_VirtualName})
-var s_VolumeId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeId, Type: smithy.ShapeTypeString, Ext: &e_VolumeId})
-var sVolumeModificationRateExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVolumeModificationRateExceededException, Members: &mVolumeModificationRateExceededException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eVolumeModificationRateExceededException})
-var sVolumeModificationRateExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eVolumeModificationRateExceededException_Message})
-var sVolumeModificationRateExceededException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eVolumeModificationRateExceededException_ResourceId})
-var sVolumeModificationRateExceededException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eVolumeModificationRateExceededException_ResourceType})
-var s_VolumeSizeInGB = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeSizeInGB, Type: smithy.ShapeTypeInteger, Ext: &e_VolumeSizeInGB})
-var sVolumeTypeEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVolumeTypeEnum, Members: &mVolumeTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eVolumeTypeEnum})
-var sVolumeTypeEnum_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVolumeTypeEnum_STANDARD})
-var sVolumeTypeEnum_IO1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IO1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVolumeTypeEnum_IO1})
-var sVolumeTypeEnum_IO2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IO2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVolumeTypeEnum_IO2})
-var sVolumeTypeEnum_GP2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GP2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVolumeTypeEnum_GP2})
-var sVolumeTypeEnum_SC1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SC1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVolumeTypeEnum_SC1})
-var sVolumeTypeEnum_ST1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ST1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVolumeTypeEnum_ST1})
-var sVolumeTypeEnum_GP3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GP3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVolumeTypeEnum_GP3})
-var sWorkspaceInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkspaceInstance, Members: &mWorkspaceInstance, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceInstance})
-var sWorkspaceInstance_ProvisionState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisionState", ID: &iProvisionStateEnum, Members: &mProvisionStateEnum, Type: smithy.ShapeTypeEnum, Ext: &eWorkspaceInstance_ProvisionState})
-var sWorkspaceInstance_WorkspaceInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkspaceInstanceId", ID: &i_WorkspaceInstanceId, Type: smithy.ShapeTypeString, Ext: &eWorkspaceInstance_WorkspaceInstanceId})
-var sWorkspaceInstance_EC2ManagedInstance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2ManagedInstance", ID: &iEC2ManagedInstance, Members: &mEC2ManagedInstance, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceInstance_EC2ManagedInstance})
-var sWorkspaceInstanceError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkspaceInstanceError, Members: &mWorkspaceInstanceError, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceInstanceError})
-var sWorkspaceInstanceError_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eWorkspaceInstanceError_ErrorCode})
-var sWorkspaceInstanceError_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eWorkspaceInstanceError_ErrorMessage})
-var s_WorkspaceInstanceErrors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkspaceInstanceErrors, Members: &m_WorkspaceInstanceErrors, Type: smithy.ShapeTypeList, Ext: &e_WorkspaceInstanceErrors})
-var s_WorkspaceInstanceErrors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWorkspaceInstanceError, Members: &mWorkspaceInstanceError, Type: smithy.ShapeTypeStructure, Ext: &e_WorkspaceInstanceErrors_member})
-var s_WorkspaceInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkspaceInstanceId, Type: smithy.ShapeTypeString, Ext: &e_WorkspaceInstanceId})
-var s_WorkspaceInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkspaceInstances, Members: &m_WorkspaceInstances, Type: smithy.ShapeTypeList, Ext: &e_WorkspaceInstances})
-var s_WorkspaceInstances_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWorkspaceInstance, Members: &mWorkspaceInstance, Type: smithy.ShapeTypeStructure, Ext: &e_WorkspaceInstances_member})
-var sAssociateVolumeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateVolumeRequest, Members: &mAssociateVolumeRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateVolumeRequest})
-var sAssociateVolumeRequest_WorkspaceInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkspaceInstanceId", ID: &i_WorkspaceInstanceId, Type: smithy.ShapeTypeString, Ext: &eAssociateVolumeRequest_WorkspaceInstanceId})
-var sAssociateVolumeRequest_VolumeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeId", ID: &i_VolumeId, Type: smithy.ShapeTypeString, Ext: &eAssociateVolumeRequest_VolumeId})
-var sAssociateVolumeRequest_Device = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Device", ID: &i_DeviceName, Type: smithy.ShapeTypeString, Ext: &eAssociateVolumeRequest_Device})
-var sAssociateVolumeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateVolumeResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateVolumeResponse})
-var sCreateVolumeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVolumeRequest, Members: &mCreateVolumeRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateVolumeRequest})
-var sCreateVolumeRequest_AvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZone", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &eCreateVolumeRequest_AvailabilityZone})
-var sCreateVolumeRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eCreateVolumeRequest_ClientToken})
-var sCreateVolumeRequest_Encrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encrypted", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateVolumeRequest_Encrypted})
-var sCreateVolumeRequest_Iops = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Iops", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateVolumeRequest_Iops})
-var sCreateVolumeRequest_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKeyId, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eCreateVolumeRequest_KmsKeyId})
-var sCreateVolumeRequest_SizeInGB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeInGB", ID: &i_VolumeSizeInGB, Type: smithy.ShapeTypeInteger, Ext: &eCreateVolumeRequest_SizeInGB})
-var sCreateVolumeRequest_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotId", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &eCreateVolumeRequest_SnapshotId})
-var sCreateVolumeRequest_TagSpecifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagSpecifications", ID: &i_TagSpecifications, Members: &m_TagSpecifications, Type: smithy.ShapeTypeList, Ext: &eCreateVolumeRequest_TagSpecifications})
-var sCreateVolumeRequest_Throughput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Throughput", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateVolumeRequest_Throughput})
-var sCreateVolumeRequest_VolumeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeType", ID: &iVolumeTypeEnum, Members: &mVolumeTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eCreateVolumeRequest_VolumeType})
-var sCreateVolumeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVolumeResponse, Members: &mCreateVolumeResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateVolumeResponse})
-var sCreateVolumeResponse_VolumeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeId", ID: &i_VolumeId, Type: smithy.ShapeTypeString, Ext: &eCreateVolumeResponse_VolumeId})
-var sCreateWorkspaceInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceInstanceRequest, Members: &mCreateWorkspaceInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceInstanceRequest})
-var sCreateWorkspaceInstanceRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceInstanceRequest_ClientToken})
-var sCreateWorkspaceInstanceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateWorkspaceInstanceRequest_Tags})
-var sCreateWorkspaceInstanceRequest_ManagedInstance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedInstance", ID: &iManagedInstanceRequest, Members: &mManagedInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceInstanceRequest_ManagedInstance})
-var sCreateWorkspaceInstanceRequest_BillingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingConfiguration", ID: &iBillingConfiguration, Members: &mBillingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceInstanceRequest_BillingConfiguration})
-var sCreateWorkspaceInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceInstanceResponse, Members: &mCreateWorkspaceInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceInstanceResponse})
-var sCreateWorkspaceInstanceResponse_WorkspaceInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkspaceInstanceId", ID: &i_WorkspaceInstanceId, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceInstanceResponse_WorkspaceInstanceId})
-var sDeleteVolumeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVolumeRequest, Members: &mDeleteVolumeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVolumeRequest})
-var sDeleteVolumeRequest_VolumeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeId", ID: &i_VolumeId, Type: smithy.ShapeTypeString, Ext: &eDeleteVolumeRequest_VolumeId})
-var sDeleteVolumeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVolumeResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVolumeResponse})
-var sDeleteWorkspaceInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspaceInstanceRequest, Members: &mDeleteWorkspaceInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkspaceInstanceRequest})
-var sDeleteWorkspaceInstanceRequest_WorkspaceInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkspaceInstanceId", ID: &i_WorkspaceInstanceId, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceInstanceRequest_WorkspaceInstanceId})
-var sDeleteWorkspaceInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspaceInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkspaceInstanceResponse})
-var sDisassociateVolumeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateVolumeRequest, Members: &mDisassociateVolumeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateVolumeRequest})
-var sDisassociateVolumeRequest_WorkspaceInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkspaceInstanceId", ID: &i_WorkspaceInstanceId, Type: smithy.ShapeTypeString, Ext: &eDisassociateVolumeRequest_WorkspaceInstanceId})
-var sDisassociateVolumeRequest_VolumeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeId", ID: &i_VolumeId, Type: smithy.ShapeTypeString, Ext: &eDisassociateVolumeRequest_VolumeId})
-var sDisassociateVolumeRequest_Device = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Device", ID: &i_DeviceName, Type: smithy.ShapeTypeString, Ext: &eDisassociateVolumeRequest_Device})
-var sDisassociateVolumeRequest_DisassociateMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisassociateMode", ID: &iDisassociateModeEnum, Members: &mDisassociateModeEnum, Type: smithy.ShapeTypeEnum, Ext: &eDisassociateVolumeRequest_DisassociateMode})
-var sDisassociateVolumeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateVolumeResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateVolumeResponse})
-var sGetWorkspaceInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWorkspaceInstanceRequest, Members: &mGetWorkspaceInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetWorkspaceInstanceRequest})
-var sGetWorkspaceInstanceRequest_WorkspaceInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkspaceInstanceId", ID: &i_WorkspaceInstanceId, Type: smithy.ShapeTypeString, Ext: &eGetWorkspaceInstanceRequest_WorkspaceInstanceId})
-var sGetWorkspaceInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWorkspaceInstanceResponse, Members: &mGetWorkspaceInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetWorkspaceInstanceResponse})
-var sGetWorkspaceInstanceResponse_WorkspaceInstanceErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkspaceInstanceErrors", ID: &i_WorkspaceInstanceErrors, Members: &m_WorkspaceInstanceErrors, Type: smithy.ShapeTypeList, Ext: &eGetWorkspaceInstanceResponse_WorkspaceInstanceErrors})
-var sGetWorkspaceInstanceResponse_EC2InstanceErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2InstanceErrors", ID: &i_EC2InstanceErrors, Members: &m_EC2InstanceErrors, Type: smithy.ShapeTypeList, Ext: &eGetWorkspaceInstanceResponse_EC2InstanceErrors})
-var sGetWorkspaceInstanceResponse_ProvisionState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisionState", ID: &iProvisionStateEnum, Members: &mProvisionStateEnum, Type: smithy.ShapeTypeEnum, Ext: &eGetWorkspaceInstanceResponse_ProvisionState})
-var sGetWorkspaceInstanceResponse_WorkspaceInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkspaceInstanceId", ID: &i_WorkspaceInstanceId, Type: smithy.ShapeTypeString, Ext: &eGetWorkspaceInstanceResponse_WorkspaceInstanceId})
-var sGetWorkspaceInstanceResponse_EC2ManagedInstance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2ManagedInstance", ID: &iEC2ManagedInstance, Members: &mEC2ManagedInstance, Type: smithy.ShapeTypeStructure, Ext: &eGetWorkspaceInstanceResponse_EC2ManagedInstance})
-var sGetWorkspaceInstanceResponse_BillingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingConfiguration", ID: &iBillingConfiguration, Members: &mBillingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetWorkspaceInstanceResponse_BillingConfiguration})
-var sListInstanceTypesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInstanceTypesRequest, Members: &mListInstanceTypesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListInstanceTypesRequest})
-var sListInstanceTypesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListInstanceTypesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListInstanceTypesRequest_MaxResults})
-var sListInstanceTypesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eListInstanceTypesRequest_NextToken})
-var sListInstanceTypesRequest_InstanceConfigurationFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceConfigurationFilter", ID: &iInstanceConfigurationFilter, Members: &mInstanceConfigurationFilter, Type: smithy.ShapeTypeStructure, Ext: &eListInstanceTypesRequest_InstanceConfigurationFilter})
-var sListInstanceTypesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInstanceTypesResponse, Members: &mListInstanceTypesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListInstanceTypesResponse})
-var sListInstanceTypesResponse_InstanceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceTypes", ID: &i_InstanceTypes, Members: &m_InstanceTypes, Type: smithy.ShapeTypeList, Ext: &eListInstanceTypesResponse_InstanceTypes})
-var sListInstanceTypesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eListInstanceTypesResponse_NextToken})
-var sListRegionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegionsRequest, Members: &mListRegionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRegionsRequest})
-var sListRegionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRegionsRequest_MaxResults})
-var sListRegionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eListRegionsRequest_NextToken})
-var sListRegionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegionsResponse, Members: &mListRegionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRegionsResponse})
-var sListRegionsResponse_Regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eListRegionsResponse_Regions})
-var sListRegionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eListRegionsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_WorkspaceInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkspaceInstanceId", ID: &i_WorkspaceInstanceId, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_WorkspaceInstanceId})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sListWorkspaceInstancesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkspaceInstancesRequest, Members: &mListWorkspaceInstancesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListWorkspaceInstancesRequest})
-var sListWorkspaceInstancesRequest_ProvisionStates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisionStates", ID: &i_ProvisionStates, Members: &m_ProvisionStates, Type: smithy.ShapeTypeList, Ext: &eListWorkspaceInstancesRequest_ProvisionStates})
-var sListWorkspaceInstancesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListWorkspaceInstancesRequest_MaxResults})
-var sListWorkspaceInstancesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eListWorkspaceInstancesRequest_NextToken})
-var sListWorkspaceInstancesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkspaceInstancesResponse, Members: &mListWorkspaceInstancesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListWorkspaceInstancesResponse})
-var sListWorkspaceInstancesResponse_WorkspaceInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkspaceInstances", ID: &i_WorkspaceInstances, Members: &m_WorkspaceInstances, Type: smithy.ShapeTypeList, Ext: &eListWorkspaceInstancesResponse_WorkspaceInstances})
-var sListWorkspaceInstancesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eListWorkspaceInstancesResponse_NextToken})
-var sModifyVolumeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModifyVolumeRequest, Members: &mModifyVolumeRequest, Type: smithy.ShapeTypeStructure, Ext: &eModifyVolumeRequest})
-var sModifyVolumeRequest_VolumeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeId", ID: &i_VolumeId, Type: smithy.ShapeTypeString, Ext: &eModifyVolumeRequest_VolumeId})
-var sModifyVolumeRequest_SizeInGB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeInGB", ID: &i_VolumeSizeInGB, Type: smithy.ShapeTypeInteger, Ext: &eModifyVolumeRequest_SizeInGB})
-var sModifyVolumeRequest_VolumeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeType", ID: &iVolumeTypeEnum, Members: &mVolumeTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eModifyVolumeRequest_VolumeType})
-var sModifyVolumeRequest_Iops = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Iops", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eModifyVolumeRequest_Iops})
-var sModifyVolumeRequest_Throughput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Throughput", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eModifyVolumeRequest_Throughput})
-var sModifyVolumeRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eModifyVolumeRequest_ClientToken})
-var sModifyVolumeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModifyVolumeResponse, Members: &mModifyVolumeResponse, Type: smithy.ShapeTypeStructure, Ext: &eModifyVolumeResponse})
-var sModifyVolumeResponse_VolumeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeId", ID: &i_VolumeId, Type: smithy.ShapeTypeString, Ext: &eModifyVolumeResponse_VolumeId})
-var sModifyVolumeResponse_TargetSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetSize", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eModifyVolumeResponse_TargetSize})
-var sModifyVolumeResponse_TargetVolumeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetVolumeType", ID: &iVolumeTypeEnum, Members: &mVolumeTypeEnum, Type: smithy.ShapeTypeEnum, Ext: &eModifyVolumeResponse_TargetVolumeType})
-var sModifyVolumeResponse_TargetIops = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetIops", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eModifyVolumeResponse_TargetIops})
-var sModifyVolumeResponse_TargetThroughput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetThroughput", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eModifyVolumeResponse_TargetThroughput})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_WorkspaceInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkspaceInstanceId", ID: &i_WorkspaceInstanceId, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_WorkspaceInstanceId})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_WorkspaceInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkspaceInstanceId", ID: &i_WorkspaceInstanceId, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_WorkspaceInstanceId})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-
-var AssociateVolume = &sAssociateVolume
-
-var CreateVolume = &sCreateVolume
-
-var CreateWorkspaceInstance = &sCreateWorkspaceInstance
-
-var DeleteVolume = &sDeleteVolume
-
-var DeleteWorkspaceInstance = &sDeleteWorkspaceInstance
-
-var DisassociateVolume = &sDisassociateVolume
-
-var GetWorkspaceInstance = &sGetWorkspaceInstance
-
-var ListInstanceTypes = &sListInstanceTypes
-
-var ListRegions = &sListRegions
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListWorkspaceInstances = &sListWorkspaceInstances
-
-var ModifyVolume = &sModifyVolume
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var _EUCMIFrontendAPIService = &s_EUCMIFrontendAPIService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var AmdSevSnpEnum = &sAmdSevSnpEnum
-var AmdSevSnpEnum_ENABLED = &sAmdSevSnpEnum_ENABLED
-var AmdSevSnpEnum_DISABLED = &sAmdSevSnpEnum_DISABLED
-
-var _ARN = &s_ARN
-
-var AutoRecoveryEnum = &sAutoRecoveryEnum
-var AutoRecoveryEnum_DISABLED = &sAutoRecoveryEnum_DISABLED
-var AutoRecoveryEnum_DEFAULT = &sAutoRecoveryEnum_DEFAULT
-
-var _AvailabilityZone = &s_AvailabilityZone
-
-var BandwidthWeightingEnum = &sBandwidthWeightingEnum
-var BandwidthWeightingEnum_DEFAULT = &sBandwidthWeightingEnum_DEFAULT
-var BandwidthWeightingEnum_VPC_1 = &sBandwidthWeightingEnum_VPC_1
-var BandwidthWeightingEnum_EBS_1 = &sBandwidthWeightingEnum_EBS_1
-
-var BillingConfiguration = &sBillingConfiguration
-var BillingConfiguration_BillingMode = &sBillingConfiguration_BillingMode
-
-var BillingMode = &sBillingMode
-var BillingMode_MONTHLY = &sBillingMode_MONTHLY
-var BillingMode_HOURLY = &sBillingMode_HOURLY
-
-var BlockDeviceMappingRequest = &sBlockDeviceMappingRequest
-var BlockDeviceMappingRequest_DeviceName = &sBlockDeviceMappingRequest_DeviceName
-var BlockDeviceMappingRequest_Ebs = &sBlockDeviceMappingRequest_Ebs
-var BlockDeviceMappingRequest_NoDevice = &sBlockDeviceMappingRequest_NoDevice
-var BlockDeviceMappingRequest_VirtualName = &sBlockDeviceMappingRequest_VirtualName
-
-var _BlockDeviceMappings = &s_BlockDeviceMappings
-var _BlockDeviceMappings_member = &s_BlockDeviceMappings_member
-
-var CapacityReservationPreferenceEnum = &sCapacityReservationPreferenceEnum
-var CapacityReservationPreferenceEnum_CAPACITY_RESERVATIONS_ONLY = &sCapacityReservationPreferenceEnum_CAPACITY_RESERVATIONS_ONLY
-var CapacityReservationPreferenceEnum_OPEN = &sCapacityReservationPreferenceEnum_OPEN
-var CapacityReservationPreferenceEnum_NONE = &sCapacityReservationPreferenceEnum_NONE
-
-var CapacityReservationSpecification = &sCapacityReservationSpecification
-var CapacityReservationSpecification_CapacityReservationPreference = &sCapacityReservationSpecification_CapacityReservationPreference
-var CapacityReservationSpecification_CapacityReservationTarget = &sCapacityReservationSpecification_CapacityReservationTarget
-
-var CapacityReservationTarget = &sCapacityReservationTarget
-var CapacityReservationTarget_CapacityReservationId = &sCapacityReservationTarget_CapacityReservationId
-var CapacityReservationTarget_CapacityReservationResourceGroupArn = &sCapacityReservationTarget_CapacityReservationResourceGroupArn
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-var ConflictException_ResourceId = &sConflictException_ResourceId
-var ConflictException_ResourceType = &sConflictException_ResourceType
-
-var ConnectionTrackingSpecificationRequest = &sConnectionTrackingSpecificationRequest
-var ConnectionTrackingSpecificationRequest_TcpEstablishedTimeout = &sConnectionTrackingSpecificationRequest_TcpEstablishedTimeout
-var ConnectionTrackingSpecificationRequest_UdpStreamTimeout = &sConnectionTrackingSpecificationRequest_UdpStreamTimeout
-var ConnectionTrackingSpecificationRequest_UdpTimeout = &sConnectionTrackingSpecificationRequest_UdpTimeout
-
-var CpuCreditsEnum = &sCpuCreditsEnum
-var CpuCreditsEnum_STANDARD = &sCpuCreditsEnum_STANDARD
-var CpuCreditsEnum_UNLIMITED = &sCpuCreditsEnum_UNLIMITED
-
-var CpuOptionsRequest = &sCpuOptionsRequest
-var CpuOptionsRequest_AmdSevSnp = &sCpuOptionsRequest_AmdSevSnp
-var CpuOptionsRequest_CoreCount = &sCpuOptionsRequest_CoreCount
-var CpuOptionsRequest_ThreadsPerCore = &sCpuOptionsRequest_ThreadsPerCore
-var CpuOptionsRequest_NestedVirtualization = &sCpuOptionsRequest_NestedVirtualization
-
-var CreditSpecificationRequest = &sCreditSpecificationRequest
-var CreditSpecificationRequest_CpuCredits = &sCreditSpecificationRequest_CpuCredits
-
-var _Description = &s_Description
-
-var _DeviceName = &s_DeviceName
-
-var DisassociateModeEnum = &sDisassociateModeEnum
-var DisassociateModeEnum_FORCE = &sDisassociateModeEnum_FORCE
-var DisassociateModeEnum_NO_FORCE = &sDisassociateModeEnum_NO_FORCE
-
-var EbsBlockDevice = &sEbsBlockDevice
-var EbsBlockDevice_VolumeType = &sEbsBlockDevice_VolumeType
-var EbsBlockDevice_Encrypted = &sEbsBlockDevice_Encrypted
-var EbsBlockDevice_KmsKeyId = &sEbsBlockDevice_KmsKeyId
-var EbsBlockDevice_Iops = &sEbsBlockDevice_Iops
-var EbsBlockDevice_Throughput = &sEbsBlockDevice_Throughput
-var EbsBlockDevice_VolumeSize = &sEbsBlockDevice_VolumeSize
-
-var EC2InstanceError = &sEC2InstanceError
-var EC2InstanceError_EC2ErrorCode = &sEC2InstanceError_EC2ErrorCode
-var EC2InstanceError_EC2ExceptionType = &sEC2InstanceError_EC2ExceptionType
-var EC2InstanceError_EC2ErrorMessage = &sEC2InstanceError_EC2ErrorMessage
-
-var _EC2InstanceErrors = &s_EC2InstanceErrors
-var _EC2InstanceErrors_member = &s_EC2InstanceErrors_member
-
-var EC2ManagedInstance = &sEC2ManagedInstance
-var EC2ManagedInstance_InstanceId = &sEC2ManagedInstance_InstanceId
-
-var EnaSrdSpecificationRequest = &sEnaSrdSpecificationRequest
-var EnaSrdSpecificationRequest_EnaSrdEnabled = &sEnaSrdSpecificationRequest_EnaSrdEnabled
-var EnaSrdSpecificationRequest_EnaSrdUdpSpecification = &sEnaSrdSpecificationRequest_EnaSrdUdpSpecification
-
-var EnaSrdUdpSpecificationRequest = &sEnaSrdUdpSpecificationRequest
-var EnaSrdUdpSpecificationRequest_EnaSrdUdpEnabled = &sEnaSrdUdpSpecificationRequest_EnaSrdUdpEnabled
-
-var EnclaveOptionsRequest = &sEnclaveOptionsRequest
-var EnclaveOptionsRequest_Enabled = &sEnclaveOptionsRequest_Enabled
-
-var HibernationOptionsRequest = &sHibernationOptionsRequest
-var HibernationOptionsRequest_Configured = &sHibernationOptionsRequest_Configured
-
-var _HostId = &s_HostId
-
-var HostnameTypeEnum = &sHostnameTypeEnum
-var HostnameTypeEnum_IP_NAME = &sHostnameTypeEnum_IP_NAME
-var HostnameTypeEnum_RESOURCE_NAME = &sHostnameTypeEnum_RESOURCE_NAME
-
-var HttpEndpointEnum = &sHttpEndpointEnum
-var HttpEndpointEnum_ENABLED = &sHttpEndpointEnum_ENABLED
-var HttpEndpointEnum_DISABLED = &sHttpEndpointEnum_DISABLED
-
-var HttpProtocolIpv6Enum = &sHttpProtocolIpv6Enum
-var HttpProtocolIpv6Enum_ENABLED = &sHttpProtocolIpv6Enum_ENABLED
-var HttpProtocolIpv6Enum_DISABLED = &sHttpProtocolIpv6Enum_DISABLED
-
-var _HttpPutResponseHopLimit = &s_HttpPutResponseHopLimit
-
-var HttpTokensEnum = &sHttpTokensEnum
-var HttpTokensEnum_OPTIONAL = &sHttpTokensEnum_OPTIONAL
-var HttpTokensEnum_REQUIRED = &sHttpTokensEnum_REQUIRED
-
-var IamInstanceProfileSpecification = &sIamInstanceProfileSpecification
-var IamInstanceProfileSpecification_Arn = &sIamInstanceProfileSpecification_Arn
-var IamInstanceProfileSpecification_Name = &sIamInstanceProfileSpecification_Name
-
-var _ImageId = &s_ImageId
-
-var InstanceConfigurationFilter = &sInstanceConfigurationFilter
-var InstanceConfigurationFilter_BillingMode = &sInstanceConfigurationFilter_BillingMode
-var InstanceConfigurationFilter_PlatformType = &sInstanceConfigurationFilter_PlatformType
-var InstanceConfigurationFilter_Tenancy = &sInstanceConfigurationFilter_Tenancy
-
-var InstanceConfigurationTenancyEnum = &sInstanceConfigurationTenancyEnum
-var InstanceConfigurationTenancyEnum_SHARED = &sInstanceConfigurationTenancyEnum_SHARED
-var InstanceConfigurationTenancyEnum_DEDICATED = &sInstanceConfigurationTenancyEnum_DEDICATED
-
-var InstanceInterruptionBehaviorEnum = &sInstanceInterruptionBehaviorEnum
-var InstanceInterruptionBehaviorEnum_HIBERNATE = &sInstanceInterruptionBehaviorEnum_HIBERNATE
-var InstanceInterruptionBehaviorEnum_STOP = &sInstanceInterruptionBehaviorEnum_STOP
-
-var InstanceIpv6Address = &sInstanceIpv6Address
-var InstanceIpv6Address_Ipv6Address = &sInstanceIpv6Address_Ipv6Address
-var InstanceIpv6Address_IsPrimaryIpv6 = &sInstanceIpv6Address_IsPrimaryIpv6
-
-var InstanceMaintenanceOptionsRequest = &sInstanceMaintenanceOptionsRequest
-var InstanceMaintenanceOptionsRequest_AutoRecovery = &sInstanceMaintenanceOptionsRequest_AutoRecovery
-
-var InstanceMarketOptionsRequest = &sInstanceMarketOptionsRequest
-var InstanceMarketOptionsRequest_MarketType = &sInstanceMarketOptionsRequest_MarketType
-var InstanceMarketOptionsRequest_SpotOptions = &sInstanceMarketOptionsRequest_SpotOptions
-
-var InstanceMetadataOptionsRequest = &sInstanceMetadataOptionsRequest
-var InstanceMetadataOptionsRequest_HttpEndpoint = &sInstanceMetadataOptionsRequest_HttpEndpoint
-var InstanceMetadataOptionsRequest_HttpProtocolIpv6 = &sInstanceMetadataOptionsRequest_HttpProtocolIpv6
-var InstanceMetadataOptionsRequest_HttpPutResponseHopLimit = &sInstanceMetadataOptionsRequest_HttpPutResponseHopLimit
-var InstanceMetadataOptionsRequest_HttpTokens = &sInstanceMetadataOptionsRequest_HttpTokens
-var InstanceMetadataOptionsRequest_InstanceMetadataTags = &sInstanceMetadataOptionsRequest_InstanceMetadataTags
-
-var InstanceMetadataTagsEnum = &sInstanceMetadataTagsEnum
-var InstanceMetadataTagsEnum_ENABLED = &sInstanceMetadataTagsEnum_ENABLED
-var InstanceMetadataTagsEnum_DISABLED = &sInstanceMetadataTagsEnum_DISABLED
-
-var InstanceNetworkInterfaceSpecification = &sInstanceNetworkInterfaceSpecification
-var InstanceNetworkInterfaceSpecification_AssociateCarrierIpAddress = &sInstanceNetworkInterfaceSpecification_AssociateCarrierIpAddress
-var InstanceNetworkInterfaceSpecification_AssociatePublicIpAddress = &sInstanceNetworkInterfaceSpecification_AssociatePublicIpAddress
-var InstanceNetworkInterfaceSpecification_ConnectionTrackingSpecification = &sInstanceNetworkInterfaceSpecification_ConnectionTrackingSpecification
-var InstanceNetworkInterfaceSpecification_Description = &sInstanceNetworkInterfaceSpecification_Description
-var InstanceNetworkInterfaceSpecification_DeviceIndex = &sInstanceNetworkInterfaceSpecification_DeviceIndex
-var InstanceNetworkInterfaceSpecification_EnaSrdSpecification = &sInstanceNetworkInterfaceSpecification_EnaSrdSpecification
-var InstanceNetworkInterfaceSpecification_InterfaceType = &sInstanceNetworkInterfaceSpecification_InterfaceType
-var InstanceNetworkInterfaceSpecification_Ipv4Prefixes = &sInstanceNetworkInterfaceSpecification_Ipv4Prefixes
-var InstanceNetworkInterfaceSpecification_Ipv4PrefixCount = &sInstanceNetworkInterfaceSpecification_Ipv4PrefixCount
-var InstanceNetworkInterfaceSpecification_Ipv6AddressCount = &sInstanceNetworkInterfaceSpecification_Ipv6AddressCount
-var InstanceNetworkInterfaceSpecification_Ipv6Addresses = &sInstanceNetworkInterfaceSpecification_Ipv6Addresses
-var InstanceNetworkInterfaceSpecification_Ipv6Prefixes = &sInstanceNetworkInterfaceSpecification_Ipv6Prefixes
-var InstanceNetworkInterfaceSpecification_Ipv6PrefixCount = &sInstanceNetworkInterfaceSpecification_Ipv6PrefixCount
-var InstanceNetworkInterfaceSpecification_NetworkCardIndex = &sInstanceNetworkInterfaceSpecification_NetworkCardIndex
-var InstanceNetworkInterfaceSpecification_NetworkInterfaceId = &sInstanceNetworkInterfaceSpecification_NetworkInterfaceId
-var InstanceNetworkInterfaceSpecification_PrimaryIpv6 = &sInstanceNetworkInterfaceSpecification_PrimaryIpv6
-var InstanceNetworkInterfaceSpecification_PrivateIpAddress = &sInstanceNetworkInterfaceSpecification_PrivateIpAddress
-var InstanceNetworkInterfaceSpecification_PrivateIpAddresses = &sInstanceNetworkInterfaceSpecification_PrivateIpAddresses
-var InstanceNetworkInterfaceSpecification_SecondaryPrivateIpAddressCount = &sInstanceNetworkInterfaceSpecification_SecondaryPrivateIpAddressCount
-var InstanceNetworkInterfaceSpecification_Groups = &sInstanceNetworkInterfaceSpecification_Groups
-var InstanceNetworkInterfaceSpecification_SubnetId = &sInstanceNetworkInterfaceSpecification_SubnetId
-
-var InstanceNetworkPerformanceOptionsRequest = &sInstanceNetworkPerformanceOptionsRequest
-var InstanceNetworkPerformanceOptionsRequest_BandwidthWeighting = &sInstanceNetworkPerformanceOptionsRequest_BandwidthWeighting
-
-var _InstanceType = &s_InstanceType
-
-var InstanceTypeInfo = &sInstanceTypeInfo
-var InstanceTypeInfo_InstanceType = &sInstanceTypeInfo_InstanceType
-var InstanceTypeInfo_SupportedInstanceConfigurations = &sInstanceTypeInfo_SupportedInstanceConfigurations
-
-var _InstanceTypes = &s_InstanceTypes
-var _InstanceTypes_member = &s_InstanceTypes_member
-
-var InterfaceTypeEnum = &sInterfaceTypeEnum
-var InterfaceTypeEnum_INTERFACE = &sInterfaceTypeEnum_INTERFACE
-var InterfaceTypeEnum_EFA = &sInterfaceTypeEnum_EFA
-var InterfaceTypeEnum_EFA_ONLY = &sInterfaceTypeEnum_EFA_ONLY
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-var InternalServerException_RetryAfterSeconds = &sInternalServerException_RetryAfterSeconds
-
-var _Ipv4Address = &s_Ipv4Address
-
-var _Ipv4Prefix = &s_Ipv4Prefix
-
-var _Ipv4Prefixes = &s_Ipv4Prefixes
-var _Ipv4Prefixes_member = &s_Ipv4Prefixes_member
-
-var Ipv4PrefixSpecificationRequest = &sIpv4PrefixSpecificationRequest
-var Ipv4PrefixSpecificationRequest_Ipv4Prefix = &sIpv4PrefixSpecificationRequest_Ipv4Prefix
-
-var _Ipv6Address = &s_Ipv6Address
-
-var _Ipv6Addresses = &s_Ipv6Addresses
-var _Ipv6Addresses_member = &s_Ipv6Addresses_member
-
-var _Ipv6Prefix = &s_Ipv6Prefix
-
-var _Ipv6Prefixes = &s_Ipv6Prefixes
-var _Ipv6Prefixes_member = &s_Ipv6Prefixes_member
-
-var Ipv6PrefixSpecificationRequest = &sIpv6PrefixSpecificationRequest
-var Ipv6PrefixSpecificationRequest_Ipv6Prefix = &sIpv6PrefixSpecificationRequest_Ipv6Prefix
-
-var _KmsKeyId = &s_KmsKeyId
-
-var LicenseConfigurationRequest = &sLicenseConfigurationRequest
-var LicenseConfigurationRequest_LicenseConfigurationArn = &sLicenseConfigurationRequest_LicenseConfigurationArn
-
-var _LicenseSpecifications = &s_LicenseSpecifications
-var _LicenseSpecifications_member = &s_LicenseSpecifications_member
-
-var _ListInstanceTypesMaxResults = &s_ListInstanceTypesMaxResults
-
-var ManagedInstanceRequest = &sManagedInstanceRequest
-var ManagedInstanceRequest_BlockDeviceMappings = &sManagedInstanceRequest_BlockDeviceMappings
-var ManagedInstanceRequest_CapacityReservationSpecification = &sManagedInstanceRequest_CapacityReservationSpecification
-var ManagedInstanceRequest_CpuOptions = &sManagedInstanceRequest_CpuOptions
-var ManagedInstanceRequest_CreditSpecification = &sManagedInstanceRequest_CreditSpecification
-var ManagedInstanceRequest_DisableApiStop = &sManagedInstanceRequest_DisableApiStop
-var ManagedInstanceRequest_EbsOptimized = &sManagedInstanceRequest_EbsOptimized
-var ManagedInstanceRequest_EnablePrimaryIpv6 = &sManagedInstanceRequest_EnablePrimaryIpv6
-var ManagedInstanceRequest_EnclaveOptions = &sManagedInstanceRequest_EnclaveOptions
-var ManagedInstanceRequest_HibernationOptions = &sManagedInstanceRequest_HibernationOptions
-var ManagedInstanceRequest_IamInstanceProfile = &sManagedInstanceRequest_IamInstanceProfile
-var ManagedInstanceRequest_ImageId = &sManagedInstanceRequest_ImageId
-var ManagedInstanceRequest_InstanceMarketOptions = &sManagedInstanceRequest_InstanceMarketOptions
-var ManagedInstanceRequest_InstanceType = &sManagedInstanceRequest_InstanceType
-var ManagedInstanceRequest_Ipv6Addresses = &sManagedInstanceRequest_Ipv6Addresses
-var ManagedInstanceRequest_Ipv6AddressCount = &sManagedInstanceRequest_Ipv6AddressCount
-var ManagedInstanceRequest_KernelId = &sManagedInstanceRequest_KernelId
-var ManagedInstanceRequest_KeyName = &sManagedInstanceRequest_KeyName
-var ManagedInstanceRequest_LicenseSpecifications = &sManagedInstanceRequest_LicenseSpecifications
-var ManagedInstanceRequest_MaintenanceOptions = &sManagedInstanceRequest_MaintenanceOptions
-var ManagedInstanceRequest_MetadataOptions = &sManagedInstanceRequest_MetadataOptions
-var ManagedInstanceRequest_Monitoring = &sManagedInstanceRequest_Monitoring
-var ManagedInstanceRequest_NetworkInterfaces = &sManagedInstanceRequest_NetworkInterfaces
-var ManagedInstanceRequest_NetworkPerformanceOptions = &sManagedInstanceRequest_NetworkPerformanceOptions
-var ManagedInstanceRequest_Placement = &sManagedInstanceRequest_Placement
-var ManagedInstanceRequest_PrivateDnsNameOptions = &sManagedInstanceRequest_PrivateDnsNameOptions
-var ManagedInstanceRequest_PrivateIpAddress = &sManagedInstanceRequest_PrivateIpAddress
-var ManagedInstanceRequest_RamdiskId = &sManagedInstanceRequest_RamdiskId
-var ManagedInstanceRequest_SecurityGroupIds = &sManagedInstanceRequest_SecurityGroupIds
-var ManagedInstanceRequest_SecurityGroups = &sManagedInstanceRequest_SecurityGroups
-var ManagedInstanceRequest_SubnetId = &sManagedInstanceRequest_SubnetId
-var ManagedInstanceRequest_TagSpecifications = &sManagedInstanceRequest_TagSpecifications
-var ManagedInstanceRequest_UserData = &sManagedInstanceRequest_UserData
-
-var MarketTypeEnum = &sMarketTypeEnum
-var MarketTypeEnum_SPOT = &sMarketTypeEnum_SPOT
-var MarketTypeEnum_CAPACITY_BLOCK = &sMarketTypeEnum_CAPACITY_BLOCK
-
-var _MaxResults = &s_MaxResults
-
-var NestedVirtualizationEnum = &sNestedVirtualizationEnum
-var NestedVirtualizationEnum_ENABLED = &sNestedVirtualizationEnum_ENABLED
-var NestedVirtualizationEnum_DISABLED = &sNestedVirtualizationEnum_DISABLED
-
-var _NetworkInterfaceId = &s_NetworkInterfaceId
-
-var _NetworkInterfaces = &s_NetworkInterfaces
-var _NetworkInterfaces_member = &s_NetworkInterfaces_member
-
-var _NextToken = &s_NextToken
-
-var _NonNegativeInteger = &s_NonNegativeInteger
-
-var Placement = &sPlacement
-var Placement_Affinity = &sPlacement_Affinity
-var Placement_AvailabilityZone = &sPlacement_AvailabilityZone
-var Placement_GroupId = &sPlacement_GroupId
-var Placement_GroupName = &sPlacement_GroupName
-var Placement_HostId = &sPlacement_HostId
-var Placement_HostResourceGroupArn = &sPlacement_HostResourceGroupArn
-var Placement_PartitionNumber = &sPlacement_PartitionNumber
-var Placement_Tenancy = &sPlacement_Tenancy
-
-var _PlacementGroupId = &s_PlacementGroupId
-
-var PlatformTypeEnum = &sPlatformTypeEnum
-var PlatformTypeEnum_WINDOWS = &sPlatformTypeEnum_WINDOWS
-var PlatformTypeEnum_WINDOWS_BYOL = &sPlatformTypeEnum_WINDOWS_BYOL
-var PlatformTypeEnum_LINUX_UNIX = &sPlatformTypeEnum_LINUX_UNIX
-var PlatformTypeEnum_UBUNTU_PRO = &sPlatformTypeEnum_UBUNTU_PRO
-var PlatformTypeEnum_RHEL = &sPlatformTypeEnum_RHEL
-var PlatformTypeEnum_LINUX_BYOL = &sPlatformTypeEnum_LINUX_BYOL
-var PlatformTypeEnum_SUSE = &sPlatformTypeEnum_SUSE
-
-var PrivateDnsNameOptionsRequest = &sPrivateDnsNameOptionsRequest
-var PrivateDnsNameOptionsRequest_HostnameType = &sPrivateDnsNameOptionsRequest_HostnameType
-var PrivateDnsNameOptionsRequest_EnableResourceNameDnsARecord = &sPrivateDnsNameOptionsRequest_EnableResourceNameDnsARecord
-var PrivateDnsNameOptionsRequest_EnableResourceNameDnsAAAARecord = &sPrivateDnsNameOptionsRequest_EnableResourceNameDnsAAAARecord
-
-var _PrivateIpAddresses = &s_PrivateIpAddresses
-var _PrivateIpAddresses_member = &s_PrivateIpAddresses_member
-
-var PrivateIpAddressSpecification = &sPrivateIpAddressSpecification
-var PrivateIpAddressSpecification_Primary = &sPrivateIpAddressSpecification_Primary
-var PrivateIpAddressSpecification_PrivateIpAddress = &sPrivateIpAddressSpecification_PrivateIpAddress
-
-var ProvisionStateEnum = &sProvisionStateEnum
-var ProvisionStateEnum_ALLOCATING = &sProvisionStateEnum_ALLOCATING
-var ProvisionStateEnum_ALLOCATED = &sProvisionStateEnum_ALLOCATED
-var ProvisionStateEnum_DEALLOCATING = &sProvisionStateEnum_DEALLOCATING
-var ProvisionStateEnum_DEALLOCATED = &sProvisionStateEnum_DEALLOCATED
-var ProvisionStateEnum_ERROR_ALLOCATING = &sProvisionStateEnum_ERROR_ALLOCATING
-var ProvisionStateEnum_ERROR_DEALLOCATING = &sProvisionStateEnum_ERROR_DEALLOCATING
-
-var _ProvisionStates = &s_ProvisionStates
-var _ProvisionStates_member = &s_ProvisionStates_member
-
-var Region = &sRegion
-var Region_RegionName = &sRegion_RegionName
-
-var _RegionList = &s_RegionList
-var _RegionList_member = &s_RegionList_member
-
-var _RegionName = &s_RegionName
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_ResourceId = &sResourceNotFoundException_ResourceId
-var ResourceNotFoundException_ResourceType = &sResourceNotFoundException_ResourceType
-
-var ResourceTypeEnum = &sResourceTypeEnum
-var ResourceTypeEnum_INSTANCE = &sResourceTypeEnum_INSTANCE
-var ResourceTypeEnum_VOLUME = &sResourceTypeEnum_VOLUME
-var ResourceTypeEnum_SPOT_INSTANCES_REQUEST = &sResourceTypeEnum_SPOT_INSTANCES_REQUEST
-var ResourceTypeEnum_NETWORK_INTERFACE = &sResourceTypeEnum_NETWORK_INTERFACE
-
-var RunInstancesMonitoringEnabled = &sRunInstancesMonitoringEnabled
-var RunInstancesMonitoringEnabled_Enabled = &sRunInstancesMonitoringEnabled_Enabled
-
-var _SecurityGroupId = &s_SecurityGroupId
-
-var _SecurityGroupIds = &s_SecurityGroupIds
-var _SecurityGroupIds_member = &s_SecurityGroupIds_member
-
-var _SecurityGroupName = &s_SecurityGroupName
-
-var _SecurityGroupNames = &s_SecurityGroupNames
-var _SecurityGroupNames_member = &s_SecurityGroupNames_member
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-var ServiceQuotaExceededException_ResourceId = &sServiceQuotaExceededException_ResourceId
-var ServiceQuotaExceededException_ResourceType = &sServiceQuotaExceededException_ResourceType
-var ServiceQuotaExceededException_ServiceCode = &sServiceQuotaExceededException_ServiceCode
-var ServiceQuotaExceededException_QuotaCode = &sServiceQuotaExceededException_QuotaCode
-
-var _SnapshotId = &s_SnapshotId
-
-var SpotInstanceTypeEnum = &sSpotInstanceTypeEnum
-var SpotInstanceTypeEnum_ONE_TIME = &sSpotInstanceTypeEnum_ONE_TIME
-var SpotInstanceTypeEnum_PERSISTENT = &sSpotInstanceTypeEnum_PERSISTENT
-
-var SpotMarketOptions = &sSpotMarketOptions
-var SpotMarketOptions_BlockDurationMinutes = &sSpotMarketOptions_BlockDurationMinutes
-var SpotMarketOptions_InstanceInterruptionBehavior = &sSpotMarketOptions_InstanceInterruptionBehavior
-var SpotMarketOptions_MaxPrice = &sSpotMarketOptions_MaxPrice
-var SpotMarketOptions_SpotInstanceType = &sSpotMarketOptions_SpotInstanceType
-var SpotMarketOptions_ValidUntilUtc = &sSpotMarketOptions_ValidUntilUtc
-
-var _String128 = &s_String128
-
-var _String64 = &s_String64
-
-var _SubnetId = &s_SubnetId
-
-var SupportedInstanceConfiguration = &sSupportedInstanceConfiguration
-var SupportedInstanceConfiguration_BillingMode = &sSupportedInstanceConfiguration_BillingMode
-var SupportedInstanceConfiguration_PlatformType = &sSupportedInstanceConfiguration_PlatformType
-var SupportedInstanceConfiguration_Tenancy = &sSupportedInstanceConfiguration_Tenancy
-
-var _SupportedInstanceConfigurations = &s_SupportedInstanceConfigurations
-var _SupportedInstanceConfigurations_member = &s_SupportedInstanceConfigurations_member
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var TagSpecification = &sTagSpecification
-var TagSpecification_ResourceType = &sTagSpecification_ResourceType
-var TagSpecification_Tags = &sTagSpecification_Tags
-
-var _TagSpecifications = &s_TagSpecifications
-var _TagSpecifications_member = &s_TagSpecifications_member
-
-var _TagValue = &s_TagValue
-
-var TenancyEnum = &sTenancyEnum
-var TenancyEnum_DEFAULT = &sTenancyEnum_DEFAULT
-var TenancyEnum_DEDICATED = &sTenancyEnum_DEDICATED
-var TenancyEnum_HOST = &sTenancyEnum_HOST
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-var ThrottlingException_ServiceCode = &sThrottlingException_ServiceCode
-var ThrottlingException_QuotaCode = &sThrottlingException_QuotaCode
-var ThrottlingException_RetryAfterSeconds = &sThrottlingException_RetryAfterSeconds
-
-var _UserData = &s_UserData
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_Reason = &sValidationException_Reason
-var ValidationException_FieldList = &sValidationException_FieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_Name = &sValidationExceptionField_Name
-var ValidationExceptionField_Reason = &sValidationExceptionField_Reason
-var ValidationExceptionField_Message = &sValidationExceptionField_Message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
-var ValidationExceptionReason_UNSUPPORTED_OPERATION = &sValidationExceptionReason_UNSUPPORTED_OPERATION
-var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_DEPENDENCY_FAILURE = &sValidationExceptionReason_DEPENDENCY_FAILURE
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-
-var _VirtualName = &s_VirtualName
-
-var _VolumeId = &s_VolumeId
-
-var VolumeModificationRateExceededException = &sVolumeModificationRateExceededException
-var VolumeModificationRateExceededException_Message = &sVolumeModificationRateExceededException_Message
-var VolumeModificationRateExceededException_ResourceId = &sVolumeModificationRateExceededException_ResourceId
-var VolumeModificationRateExceededException_ResourceType = &sVolumeModificationRateExceededException_ResourceType
-
-var _VolumeSizeInGB = &s_VolumeSizeInGB
-
-var VolumeTypeEnum = &sVolumeTypeEnum
-var VolumeTypeEnum_STANDARD = &sVolumeTypeEnum_STANDARD
-var VolumeTypeEnum_IO1 = &sVolumeTypeEnum_IO1
-var VolumeTypeEnum_IO2 = &sVolumeTypeEnum_IO2
-var VolumeTypeEnum_GP2 = &sVolumeTypeEnum_GP2
-var VolumeTypeEnum_SC1 = &sVolumeTypeEnum_SC1
-var VolumeTypeEnum_ST1 = &sVolumeTypeEnum_ST1
-var VolumeTypeEnum_GP3 = &sVolumeTypeEnum_GP3
-
-var WorkspaceInstance = &sWorkspaceInstance
-var WorkspaceInstance_ProvisionState = &sWorkspaceInstance_ProvisionState
-var WorkspaceInstance_WorkspaceInstanceId = &sWorkspaceInstance_WorkspaceInstanceId
-var WorkspaceInstance_EC2ManagedInstance = &sWorkspaceInstance_EC2ManagedInstance
-
-var WorkspaceInstanceError = &sWorkspaceInstanceError
-var WorkspaceInstanceError_ErrorCode = &sWorkspaceInstanceError_ErrorCode
-var WorkspaceInstanceError_ErrorMessage = &sWorkspaceInstanceError_ErrorMessage
-
-var _WorkspaceInstanceErrors = &s_WorkspaceInstanceErrors
-var _WorkspaceInstanceErrors_member = &s_WorkspaceInstanceErrors_member
-
-var _WorkspaceInstanceId = &s_WorkspaceInstanceId
-
-var _WorkspaceInstances = &s_WorkspaceInstances
-var _WorkspaceInstances_member = &s_WorkspaceInstances_member
-
-var AssociateVolumeRequest = &sAssociateVolumeRequest
-var AssociateVolumeRequest_WorkspaceInstanceId = &sAssociateVolumeRequest_WorkspaceInstanceId
-var AssociateVolumeRequest_VolumeId = &sAssociateVolumeRequest_VolumeId
-var AssociateVolumeRequest_Device = &sAssociateVolumeRequest_Device
-
-var AssociateVolumeResponse = &sAssociateVolumeResponse
-
-var CreateVolumeRequest = &sCreateVolumeRequest
-var CreateVolumeRequest_AvailabilityZone = &sCreateVolumeRequest_AvailabilityZone
-var CreateVolumeRequest_ClientToken = &sCreateVolumeRequest_ClientToken
-var CreateVolumeRequest_Encrypted = &sCreateVolumeRequest_Encrypted
-var CreateVolumeRequest_Iops = &sCreateVolumeRequest_Iops
-var CreateVolumeRequest_KmsKeyId = &sCreateVolumeRequest_KmsKeyId
-var CreateVolumeRequest_SizeInGB = &sCreateVolumeRequest_SizeInGB
-var CreateVolumeRequest_SnapshotId = &sCreateVolumeRequest_SnapshotId
-var CreateVolumeRequest_TagSpecifications = &sCreateVolumeRequest_TagSpecifications
-var CreateVolumeRequest_Throughput = &sCreateVolumeRequest_Throughput
-var CreateVolumeRequest_VolumeType = &sCreateVolumeRequest_VolumeType
-
-var CreateVolumeResponse = &sCreateVolumeResponse
-var CreateVolumeResponse_VolumeId = &sCreateVolumeResponse_VolumeId
-
-var CreateWorkspaceInstanceRequest = &sCreateWorkspaceInstanceRequest
-var CreateWorkspaceInstanceRequest_ClientToken = &sCreateWorkspaceInstanceRequest_ClientToken
-var CreateWorkspaceInstanceRequest_Tags = &sCreateWorkspaceInstanceRequest_Tags
-var CreateWorkspaceInstanceRequest_ManagedInstance = &sCreateWorkspaceInstanceRequest_ManagedInstance
-var CreateWorkspaceInstanceRequest_BillingConfiguration = &sCreateWorkspaceInstanceRequest_BillingConfiguration
-
-var CreateWorkspaceInstanceResponse = &sCreateWorkspaceInstanceResponse
-var CreateWorkspaceInstanceResponse_WorkspaceInstanceId = &sCreateWorkspaceInstanceResponse_WorkspaceInstanceId
-
-var DeleteVolumeRequest = &sDeleteVolumeRequest
-var DeleteVolumeRequest_VolumeId = &sDeleteVolumeRequest_VolumeId
-
-var DeleteVolumeResponse = &sDeleteVolumeResponse
-
-var DeleteWorkspaceInstanceRequest = &sDeleteWorkspaceInstanceRequest
-var DeleteWorkspaceInstanceRequest_WorkspaceInstanceId = &sDeleteWorkspaceInstanceRequest_WorkspaceInstanceId
-
-var DeleteWorkspaceInstanceResponse = &sDeleteWorkspaceInstanceResponse
-
-var DisassociateVolumeRequest = &sDisassociateVolumeRequest
-var DisassociateVolumeRequest_WorkspaceInstanceId = &sDisassociateVolumeRequest_WorkspaceInstanceId
-var DisassociateVolumeRequest_VolumeId = &sDisassociateVolumeRequest_VolumeId
-var DisassociateVolumeRequest_Device = &sDisassociateVolumeRequest_Device
-var DisassociateVolumeRequest_DisassociateMode = &sDisassociateVolumeRequest_DisassociateMode
-
-var DisassociateVolumeResponse = &sDisassociateVolumeResponse
-
-var GetWorkspaceInstanceRequest = &sGetWorkspaceInstanceRequest
-var GetWorkspaceInstanceRequest_WorkspaceInstanceId = &sGetWorkspaceInstanceRequest_WorkspaceInstanceId
-
-var GetWorkspaceInstanceResponse = &sGetWorkspaceInstanceResponse
-var GetWorkspaceInstanceResponse_WorkspaceInstanceErrors = &sGetWorkspaceInstanceResponse_WorkspaceInstanceErrors
-var GetWorkspaceInstanceResponse_EC2InstanceErrors = &sGetWorkspaceInstanceResponse_EC2InstanceErrors
-var GetWorkspaceInstanceResponse_ProvisionState = &sGetWorkspaceInstanceResponse_ProvisionState
-var GetWorkspaceInstanceResponse_WorkspaceInstanceId = &sGetWorkspaceInstanceResponse_WorkspaceInstanceId
-var GetWorkspaceInstanceResponse_EC2ManagedInstance = &sGetWorkspaceInstanceResponse_EC2ManagedInstance
-var GetWorkspaceInstanceResponse_BillingConfiguration = &sGetWorkspaceInstanceResponse_BillingConfiguration
-
-var ListInstanceTypesRequest = &sListInstanceTypesRequest
-var ListInstanceTypesRequest_MaxResults = &sListInstanceTypesRequest_MaxResults
-var ListInstanceTypesRequest_NextToken = &sListInstanceTypesRequest_NextToken
-var ListInstanceTypesRequest_InstanceConfigurationFilter = &sListInstanceTypesRequest_InstanceConfigurationFilter
-
-var ListInstanceTypesResponse = &sListInstanceTypesResponse
-var ListInstanceTypesResponse_InstanceTypes = &sListInstanceTypesResponse_InstanceTypes
-var ListInstanceTypesResponse_NextToken = &sListInstanceTypesResponse_NextToken
-
-var ListRegionsRequest = &sListRegionsRequest
-var ListRegionsRequest_MaxResults = &sListRegionsRequest_MaxResults
-var ListRegionsRequest_NextToken = &sListRegionsRequest_NextToken
-
-var ListRegionsResponse = &sListRegionsResponse
-var ListRegionsResponse_Regions = &sListRegionsResponse_Regions
-var ListRegionsResponse_NextToken = &sListRegionsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_WorkspaceInstanceId = &sListTagsForResourceRequest_WorkspaceInstanceId
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var ListWorkspaceInstancesRequest = &sListWorkspaceInstancesRequest
-var ListWorkspaceInstancesRequest_ProvisionStates = &sListWorkspaceInstancesRequest_ProvisionStates
-var ListWorkspaceInstancesRequest_MaxResults = &sListWorkspaceInstancesRequest_MaxResults
-var ListWorkspaceInstancesRequest_NextToken = &sListWorkspaceInstancesRequest_NextToken
-
-var ListWorkspaceInstancesResponse = &sListWorkspaceInstancesResponse
-var ListWorkspaceInstancesResponse_WorkspaceInstances = &sListWorkspaceInstancesResponse_WorkspaceInstances
-var ListWorkspaceInstancesResponse_NextToken = &sListWorkspaceInstancesResponse_NextToken
-
-var ModifyVolumeRequest = &sModifyVolumeRequest
-var ModifyVolumeRequest_VolumeId = &sModifyVolumeRequest_VolumeId
-var ModifyVolumeRequest_SizeInGB = &sModifyVolumeRequest_SizeInGB
-var ModifyVolumeRequest_VolumeType = &sModifyVolumeRequest_VolumeType
-var ModifyVolumeRequest_Iops = &sModifyVolumeRequest_Iops
-var ModifyVolumeRequest_Throughput = &sModifyVolumeRequest_Throughput
-var ModifyVolumeRequest_ClientToken = &sModifyVolumeRequest_ClientToken
-
-var ModifyVolumeResponse = &sModifyVolumeResponse
-var ModifyVolumeResponse_VolumeId = &sModifyVolumeResponse_VolumeId
-var ModifyVolumeResponse_TargetSize = &sModifyVolumeResponse_TargetSize
-var ModifyVolumeResponse_TargetVolumeType = &sModifyVolumeResponse_TargetVolumeType
-var ModifyVolumeResponse_TargetIops = &sModifyVolumeResponse_TargetIops
-var ModifyVolumeResponse_TargetThroughput = &sModifyVolumeResponse_TargetThroughput
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_WorkspaceInstanceId = &sTagResourceRequest_WorkspaceInstanceId
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_WorkspaceInstanceId = &sUntagResourceRequest_WorkspaceInstanceId
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var EUCMIFrontendAPIService = &smithy.ServiceSchema{Schema: &s_EUCMIFrontendAPIService, Version: "2022-07-26"}
+var sfQz3 = s(&ifQz3, nil, nil, kO, &efQz3)
+var saK1f = s(&iaK1f, nil, nil, kO, &eaK1f)
+var soGXW = s(&ioGXW, nil, nil, kO, &eoGXW)
+var swk3N = s(&iwk3N, nil, nil, kO, &ewk3N)
+var sFlcQ = s(&iFlcQ, nil, nil, kO, &eFlcQ)
+var sPIX1 = s(&iPIX1, nil, nil, kO, &ePIX1)
+var sV86M = s(&iV86M, nil, nil, kO, &eV86M)
+var s0vqh = s(&i0vqh, nil, nil, kO, &e0vqh)
+var sa4rZ = s(&ia4rZ, nil, nil, kO, &ea4rZ)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var snpby = s(&inpby, nil, nil, kO, &enpby)
+var spXgq = s(&ipXgq, nil, nil, kO, &epXgq)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sIJ2h = s(&iIJ2h, nil, nil, kV, &eIJ2h)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, nil, ks, &exSnA)
+var s2CcC = s(&i2CcC, &m2CcC, nil, ke, &e2CcC)
+var sV4aR = f("ENABLED", &pUnit, nil, nil, kT, &eV4aR)
+var s4ELE = f("DISABLED", &pUnit, nil, nil, kT, &e4ELE)
+var sv8pW = s(&iv8pW, nil, nil, ks, &ev8pW)
+var so9sH = s(&io9sH, &mo9sH, nil, ke, &eo9sH)
+var s1Q0r = f("DISABLED", &pUnit, nil, nil, kT, &e1Q0r)
+var swH6H = f("DEFAULT", &pUnit, nil, nil, kT, &ewH6H)
+var s9WlG = s(&i9WlG, nil, nil, ks, &e9WlG)
+var sfXBz = s(&ifXBz, &mfXBz, nil, ke, &efXBz)
+var svFsB = f("DEFAULT", &pUnit, nil, nil, kT, &evFsB)
+var sJ00L = f("VPC_1", &pUnit, nil, nil, kT, &eJ00L)
+var slQIN = f("EBS_1", &pUnit, nil, nil, kT, &elQIN)
+var s88Ml = s(&i88Ml, &m88Ml, nil, kT, &e88Ml)
+var sfPnS = f("BillingMode", &iOH27, &mOH27, nil, ke, &efPnS)
+var sOH27 = s(&iOH27, &mOH27, nil, ke, &eOH27)
+var svzu8 = f("MONTHLY", &pUnit, nil, nil, kT, &evzu8)
+var smsvQ = f("HOURLY", &pUnit, nil, nil, kT, &emsvQ)
+var srwEP = s(&irwEP, &mrwEP, nil, kT, &erwEP)
+var sLDTx = f("DeviceName", &isalA, nil, nil, ks, &eLDTx)
+var satLW = f("Ebs", &iF2IA, &mF2IA, nil, kT, &eatLW)
+var sRQMY = f("NoDevice", &isalA, nil, nil, ks, &eRQMY)
+var siOTh = f("VirtualName", &iB8rX, nil, nil, ks, &eiOTh)
+var svxbS = s(&ivxbS, &mvxbS, nil, kL, &evxbS)
+var sK5pb = f("member", &irwEP, &mrwEP, nil, kT, &eK5pb)
+var slVU1 = s(&ilVU1, &mlVU1, nil, ke, &elVU1)
+var sTKo1 = f("CAPACITY_RESERVATIONS_ONLY", &pUnit, nil, nil, kT, &eTKo1)
+var shnM5 = f("OPEN", &pUnit, nil, nil, kT, &ehnM5)
+var stm7j = f("NONE", &pUnit, nil, nil, kT, &etm7j)
+var s8CUZ = s(&i8CUZ, &m8CUZ, nil, kT, &e8CUZ)
+var sOl7h = f("CapacityReservationPreference", &ilVU1, &mlVU1, nil, ke, &eOl7h)
+var so4v4 = f("CapacityReservationTarget", &inwmj, &mnwmj, nil, kT, &eo4v4)
+var snwmj = s(&inwmj, &mnwmj, nil, kT, &enwmj)
+var s8WDY = f("CapacityReservationId", &iSLE9, nil, nil, ks, &e8WDY)
+var syQxQ = f("CapacityReservationResourceGroupArn", &iv8pW, nil, nil, ks, &eyQxQ)
+var sMQq9 = s(&iMQq9, nil, &t2, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t3, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, nil, ks, &eNc7w)
+var sq6sr = f("ResourceId", &pString, nil, nil, ks, &eq6sr)
+var sYDjQ = f("ResourceType", &pString, nil, nil, ks, &eYDjQ)
+var sRdvD = s(&iRdvD, &mRdvD, nil, kT, &eRdvD)
+var scBcv = f("TcpEstablishedTimeout", &i1bn6, nil, nil, ki, &ecBcv)
+var s2ngm = f("UdpStreamTimeout", &i1bn6, nil, nil, ki, &e2ngm)
+var sh0Az = f("UdpTimeout", &i1bn6, nil, nil, ki, &eh0Az)
+var slsfb = s(&ilsfb, &mlsfb, nil, ke, &elsfb)
+var stdpq = f("STANDARD", &pUnit, nil, nil, kT, &etdpq)
+var sB7zN = f("UNLIMITED", &pUnit, nil, nil, kT, &eB7zN)
+var soz39 = s(&ioz39, &moz39, nil, kT, &eoz39)
+var sWKgD = f("AmdSevSnp", &i2CcC, &m2CcC, nil, ke, &eWKgD)
+var socXm = f("CoreCount", &i1bn6, nil, nil, ki, &eocXm)
+var ss13e = f("ThreadsPerCore", &i1bn6, nil, nil, ki, &es13e)
+var scIyg = f("NestedVirtualization", &iYjUF, &mYjUF, nil, ke, &ecIyg)
+var sx9NZ = s(&ix9NZ, &mx9NZ, nil, kT, &ex9NZ)
+var scPnO = f("CpuCredits", &ilsfb, &mlsfb, nil, ke, &ecPnO)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var ssalA = s(&isalA, nil, nil, ks, &esalA)
+var s4Wdn = s(&i4Wdn, &m4Wdn, nil, ke, &e4Wdn)
+var skkQ7 = f("FORCE", &pUnit, nil, nil, kT, &ekkQ7)
+var skit6 = f("NO_FORCE", &pUnit, nil, nil, kT, &ekit6)
+var sF2IA = s(&iF2IA, &mF2IA, nil, kT, &eF2IA)
+var sR79w = f("VolumeType", &iBfXT, &mBfXT, nil, ke, &eR79w)
+var sQVXO = f("Encrypted", &pBoolean, nil, nil, kz, &eQVXO)
+var sTVCQ = f("KmsKeyId", &iKbe2, nil, &t4, ks, &eTVCQ)
+var s0egX = f("Iops", &i1bn6, nil, nil, ki, &e0egX)
+var sdjeY = f("Throughput", &i1bn6, nil, nil, ki, &edjeY)
+var shpwW = f("VolumeSize", &i1bn6, nil, nil, ki, &ehpwW)
+var sNHwf = s(&iNHwf, &mNHwf, nil, kT, &eNHwf)
+var sqIk8 = f("EC2ErrorCode", &pString, nil, nil, ks, &eqIk8)
+var sxQ3X = f("EC2ExceptionType", &pString, nil, nil, ks, &exQ3X)
+var sWIK9 = f("EC2ErrorMessage", &pString, nil, nil, ks, &eWIK9)
+var sTerF = s(&iTerF, &mTerF, nil, kL, &eTerF)
+var s20Ju = f("member", &iNHwf, &mNHwf, nil, kT, &e20Ju)
+var sb67M = s(&ib67M, &mb67M, nil, kT, &eb67M)
+var sG4nF = f("InstanceId", &pString, nil, nil, ks, &eG4nF)
+var sVIwb = s(&iVIwb, &mVIwb, nil, kT, &eVIwb)
+var sqqPw = f("EnaSrdEnabled", &pBoolean, nil, nil, kz, &eqqPw)
+var szmP0 = f("EnaSrdUdpSpecification", &iPQmN, &mPQmN, nil, kT, &ezmP0)
+var sPQmN = s(&iPQmN, &mPQmN, nil, kT, &ePQmN)
+var suv5b = f("EnaSrdUdpEnabled", &pBoolean, nil, nil, kz, &euv5b)
+var sGIcz = s(&iGIcz, &mGIcz, nil, kT, &eGIcz)
+var s0wPB = f("Enabled", &pBoolean, nil, nil, kz, &e0wPB)
+var s4Xpq = s(&i4Xpq, &m4Xpq, nil, kT, &e4Xpq)
+var s98Mr = f("Configured", &pBoolean, nil, nil, kz, &e98Mr)
+var stwPg = s(&itwPg, nil, nil, ks, &etwPg)
+var sZdxK = s(&iZdxK, &mZdxK, nil, ke, &eZdxK)
+var snAnc = f("IP_NAME", &pUnit, nil, nil, kT, &enAnc)
+var sWl9w = f("RESOURCE_NAME", &pUnit, nil, nil, kT, &eWl9w)
+var sT7Ib = s(&iT7Ib, &mT7Ib, nil, ke, &eT7Ib)
+var swbpd = f("ENABLED", &pUnit, nil, nil, kT, &ewbpd)
+var sglvP = f("DISABLED", &pUnit, nil, nil, kT, &eglvP)
+var sBlEy = s(&iBlEy, &mBlEy, nil, ke, &eBlEy)
+var sbzIC = f("ENABLED", &pUnit, nil, nil, kT, &ebzIC)
+var s2hYB = f("DISABLED", &pUnit, nil, nil, kT, &e2hYB)
+var sM51c = s(&iM51c, nil, nil, ki, &eM51c)
+var sU8Fw = s(&iU8Fw, &mU8Fw, nil, ke, &eU8Fw)
+var sxj0K = f("OPTIONAL", &pUnit, nil, nil, kT, &exj0K)
+var sUMdy = f("REQUIRED", &pUnit, nil, nil, kT, &eUMdy)
+var s5CYA = s(&i5CYA, &m5CYA, nil, kT, &e5CYA)
+var sFke5 = f("Arn", &iv8pW, nil, nil, ks, &eFke5)
+var sRbbA = f("Name", &ilL6k, nil, nil, ks, &eRbbA)
+var soUkN = s(&ioUkN, nil, nil, ks, &eoUkN)
+var s1K80 = s(&i1K80, &m1K80, nil, kT, &e1K80)
+var sFUGm = f("BillingMode", &iOH27, &mOH27, nil, ke, &eFUGm)
+var s2slu = f("PlatformType", &iuymG, &muymG, nil, ke, &e2slu)
+var sWfhQ = f("Tenancy", &iSb1a, &mSb1a, nil, ke, &eWfhQ)
+var sSb1a = s(&iSb1a, &mSb1a, nil, ke, &eSb1a)
+var sElT1 = f("SHARED", &pUnit, nil, nil, kT, &eElT1)
+var sSL9B = f("DEDICATED", &pUnit, nil, nil, kT, &eSL9B)
+var sPUUW = s(&iPUUW, &mPUUW, nil, ke, &ePUUW)
+var siWmR = f("HIBERNATE", &pUnit, nil, nil, kT, &eiWmR)
+var sNoN3 = f("STOP", &pUnit, nil, nil, kT, &eNoN3)
+var syInR = s(&iyInR, &myInR, nil, kT, &eyInR)
+var ssLz9 = f("Ipv6Address", &iEMRC, nil, &t4, ks, &esLz9)
+var spWHS = f("IsPrimaryIpv6", &pBoolean, nil, nil, kz, &epWHS)
+var sRcIa = s(&iRcIa, &mRcIa, nil, kT, &eRcIa)
+var sXZfS = f("AutoRecovery", &io9sH, &mo9sH, nil, ke, &eXZfS)
+var s4ovh = s(&i4ovh, &m4ovh, nil, kT, &e4ovh)
+var svpkC = f("MarketType", &iMMNs, &mMMNs, nil, ke, &evpkC)
+var sCWxx = f("SpotOptions", &igqqT, &mgqqT, nil, kT, &eCWxx)
+var sSqSb = s(&iSqSb, &mSqSb, nil, kT, &eSqSb)
+var sg9h8 = f("HttpEndpoint", &iT7Ib, &mT7Ib, nil, ke, &eg9h8)
+var s11yY = f("HttpProtocolIpv6", &iBlEy, &mBlEy, nil, ke, &e11yY)
+var sRJ8Y = f("HttpPutResponseHopLimit", &iM51c, nil, nil, ki, &eRJ8Y)
+var s06DK = f("HttpTokens", &iU8Fw, &mU8Fw, nil, ke, &e06DK)
+var svynP = f("InstanceMetadataTags", &icbxA, &mcbxA, nil, ke, &evynP)
+var scbxA = s(&icbxA, &mcbxA, nil, ke, &ecbxA)
+var sl5FE = f("ENABLED", &pUnit, nil, nil, kT, &el5FE)
+var sdIDZ = f("DISABLED", &pUnit, nil, nil, kT, &edIDZ)
+var s3itP = s(&i3itP, &m3itP, nil, kT, &e3itP)
+var s41ZD = f("AssociateCarrierIpAddress", &pBoolean, nil, nil, kz, &e41ZD)
+var sZX7b = f("AssociatePublicIpAddress", &pBoolean, nil, nil, kz, &eZX7b)
+var sutRC = f("ConnectionTrackingSpecification", &iRdvD, &mRdvD, nil, kT, &eutRC)
+var s1tJM = f("Description", &iaKgY, nil, nil, ks, &e1tJM)
+var s7QGt = f("DeviceIndex", &i1bn6, nil, nil, ki, &e7QGt)
+var sCgCt = f("EnaSrdSpecification", &iVIwb, &mVIwb, nil, kT, &eCgCt)
+var slahT = f("InterfaceType", &iNhKS, &mNhKS, nil, ke, &elahT)
+var s1BeU = f("Ipv4Prefixes", &ib41N, &mb41N, nil, kL, &e1BeU)
+var sbASH = f("Ipv4PrefixCount", &i1bn6, nil, nil, ki, &ebASH)
+var sKHS9 = f("Ipv6AddressCount", &i1bn6, nil, nil, ki, &eKHS9)
+var sKGJI = f("Ipv6Addresses", &iDAEc, &mDAEc, nil, kL, &eKGJI)
+var siIHi = f("Ipv6Prefixes", &icUg0, &mcUg0, nil, kL, &eiIHi)
+var szHeh = f("Ipv6PrefixCount", &i1bn6, nil, nil, ki, &ezHeh)
+var saSxy = f("NetworkCardIndex", &i1bn6, nil, nil, ki, &eaSxy)
+var sGFgY = f("NetworkInterfaceId", &igh5O, nil, nil, ks, &eGFgY)
+var sXFm9 = f("PrimaryIpv6", &pBoolean, nil, nil, kz, &eXFm9)
+var saNsF = f("PrivateIpAddress", &iot2U, nil, &t4, ks, &eaNsF)
+var szdH0 = f("PrivateIpAddresses", &iXdnC, &mXdnC, nil, kL, &ezdH0)
+var s0Twm = f("SecondaryPrivateIpAddressCount", &i1bn6, nil, nil, ki, &e0Twm)
+var syiCG = f("Groups", &iP7pJ, &mP7pJ, nil, kL, &eyiCG)
+var sysIk = f("SubnetId", &ipeDF, nil, nil, ks, &eysIk)
+var sTiTj = s(&iTiTj, &mTiTj, nil, kT, &eTiTj)
+var sUm2u = f("BandwidthWeighting", &ifXBz, &mfXBz, nil, ke, &eUm2u)
+var snZp0 = s(&inZp0, nil, nil, ks, &enZp0)
+var sNiET = s(&iNiET, &mNiET, nil, kT, &eNiET)
+var sBckn = f("InstanceType", &inZp0, nil, nil, ks, &eBckn)
+var s4tVQ = f("SupportedInstanceConfigurations", &ipip5, &mpip5, nil, kL, &e4tVQ)
+var sCUYX = s(&iCUYX, &mCUYX, nil, kL, &eCUYX)
+var slpfO = f("member", &iNiET, &mNiET, nil, kT, &elpfO)
+var sNhKS = s(&iNhKS, &mNhKS, nil, ke, &eNhKS)
+var sMhCX = f("INTERFACE", &pUnit, nil, nil, kT, &eMhCX)
+var sYjY2 = f("EFA", &pUnit, nil, nil, kT, &eYjY2)
+var sx4Rt = f("EFA_ONLY", &pUnit, nil, nil, kT, &ex4Rt)
+var sw1MU = s(&iw1MU, &mw1MU, &t5, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, nil, ks, &evx6u)
+var s0cRp = f("RetryAfterSeconds", &pInteger, nil, &t6, ki, &e0cRp)
+var sot2U = s(&iot2U, nil, &t2, ks, &eot2U)
+var sIYGB = s(&iIYGB, nil, nil, ks, &eIYGB)
+var sb41N = s(&ib41N, &mb41N, nil, kL, &eb41N)
+var s4Kmr = f("member", &is4yE, &ms4yE, nil, kT, &e4Kmr)
+var ss4yE = s(&is4yE, &ms4yE, nil, kT, &es4yE)
+var s262A = f("Ipv4Prefix", &iIYGB, nil, nil, ks, &e262A)
+var sEMRC = s(&iEMRC, nil, &t2, ks, &eEMRC)
+var sDAEc = s(&iDAEc, &mDAEc, nil, kL, &eDAEc)
+var s8b3s = f("member", &iyInR, &myInR, nil, kT, &e8b3s)
+var sMl0D = s(&iMl0D, nil, nil, ks, &eMl0D)
+var scUg0 = s(&icUg0, &mcUg0, nil, kL, &ecUg0)
+var sqPPh = f("member", &iAik9, &mAik9, nil, kT, &eqPPh)
+var sAik9 = s(&iAik9, &mAik9, nil, kT, &eAik9)
+var slxpD = f("Ipv6Prefix", &iMl0D, nil, nil, ks, &elxpD)
+var sKbe2 = s(&iKbe2, nil, &t2, ks, &eKbe2)
+var sSGjm = s(&iSGjm, &mSGjm, nil, kT, &eSGjm)
+var sZ9go = f("LicenseConfigurationArn", &iv8pW, nil, nil, ks, &eZ9go)
+var s5J6n = s(&i5J6n, &m5J6n, nil, kL, &e5J6n)
+var sMNi0 = f("member", &iSGjm, &mSGjm, nil, kT, &eMNi0)
+var s1fbE = s(&i1fbE, nil, nil, ki, &e1fbE)
+var sUivE = s(&iUivE, &mUivE, nil, kT, &eUivE)
+var sVqbE = f("BlockDeviceMappings", &ivxbS, &mvxbS, nil, kL, &eVqbE)
+var sLPBs = f("CapacityReservationSpecification", &i8CUZ, &m8CUZ, nil, kT, &eLPBs)
+var sqpEx = f("CpuOptions", &ioz39, &moz39, nil, kT, &eqpEx)
+var sQlgO = f("CreditSpecification", &ix9NZ, &mx9NZ, nil, kT, &eQlgO)
+var sJk8x = f("DisableApiStop", &pBoolean, nil, nil, kz, &eJk8x)
+var s5TV8 = f("EbsOptimized", &pBoolean, nil, nil, kz, &e5TV8)
+var sY2mo = f("EnablePrimaryIpv6", &pBoolean, nil, nil, kz, &eY2mo)
+var sxy7w = f("EnclaveOptions", &iGIcz, &mGIcz, nil, kT, &exy7w)
+var sYGXA = f("HibernationOptions", &i4Xpq, &m4Xpq, nil, kT, &eYGXA)
+var sANQP = f("IamInstanceProfile", &i5CYA, &m5CYA, nil, kT, &eANQP)
+var sVVom = f("ImageId", &ioUkN, nil, nil, ks, &eVVom)
+var suaFQ = f("InstanceMarketOptions", &i4ovh, &m4ovh, nil, kT, &euaFQ)
+var sPYq7 = f("InstanceType", &inZp0, nil, nil, ks, &ePYq7)
+var sr2O7 = f("Ipv6Addresses", &iDAEc, &mDAEc, nil, kL, &er2O7)
+var sPieX = f("Ipv6AddressCount", &i1bn6, nil, nil, ki, &ePieX)
+var sANJ3 = f("KernelId", &iSLE9, nil, nil, ks, &eANJ3)
+var s6jUj = f("KeyName", &ilL6k, nil, nil, ks, &e6jUj)
+var sc8Dt = f("LicenseSpecifications", &i5J6n, &m5J6n, nil, kL, &ec8Dt)
+var sCYXJ = f("MaintenanceOptions", &iRcIa, &mRcIa, nil, kT, &eCYXJ)
+var s6D0g = f("MetadataOptions", &iSqSb, &mSqSb, nil, kT, &e6D0g)
+var s2iKf = f("Monitoring", &iLUUL, &mLUUL, nil, kT, &e2iKf)
+var sA2o0 = f("NetworkInterfaces", &i2vsS, &m2vsS, nil, kL, &eA2o0)
+var sKjgt = f("NetworkPerformanceOptions", &iTiTj, &mTiTj, nil, kT, &eKjgt)
+var s7vEH = f("Placement", &i0fOY, &m0fOY, nil, kT, &e7vEH)
+var saaRq = f("PrivateDnsNameOptions", &i5aZ3, &m5aZ3, nil, kT, &eaaRq)
+var sUe2Y = f("PrivateIpAddress", &iot2U, nil, &t4, ks, &eUe2Y)
+var sidCp = f("RamdiskId", &iSLE9, nil, nil, ks, &eidCp)
+var s6iMs = f("SecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &e6iMs)
+var slJyp = f("SecurityGroups", &iuReI, &muReI, nil, kL, &elJyp)
+var sMWfU = f("SubnetId", &ipeDF, nil, nil, ks, &eMWfU)
+var sg3H9 = f("TagSpecifications", &iBqmc, &mBqmc, nil, kL, &eg3H9)
+var sulAT = f("UserData", &iP3O6, nil, &t4, ks, &eulAT)
+var sMMNs = s(&iMMNs, &mMMNs, nil, ke, &eMMNs)
+var seVoo = f("SPOT", &pUnit, nil, nil, kT, &eeVoo)
+var sKuGg = f("CAPACITY_BLOCK", &pUnit, nil, nil, kT, &eKuGg)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sYjUF = s(&iYjUF, &mYjUF, nil, ke, &eYjUF)
+var sbdrg = f("ENABLED", &pUnit, nil, nil, kT, &ebdrg)
+var s5W7Y = f("DISABLED", &pUnit, nil, nil, kT, &e5W7Y)
+var sgh5O = s(&igh5O, nil, nil, ks, &egh5O)
+var s2vsS = s(&i2vsS, &m2vsS, nil, kL, &e2vsS)
+var swRmO = f("member", &i3itP, &m3itP, nil, kT, &ewRmO)
+var sEW8R = s(&iEW8R, nil, &t2, ks, &eEW8R)
+var s1bn6 = s(&i1bn6, nil, nil, ki, &e1bn6)
+var s0fOY = s(&i0fOY, &m0fOY, nil, kT, &e0fOY)
+var sDJqp = f("Affinity", &ilL6k, nil, nil, ks, &eDJqp)
+var sVXmX = f("AvailabilityZone", &i9WlG, nil, nil, ks, &eVXmX)
+var sVhEd = f("GroupId", &iSckz, nil, nil, ks, &eVhEd)
+var sNSEl = f("GroupName", &ilL6k, nil, nil, ks, &eNSEl)
+var s9s3p = f("HostId", &itwPg, nil, nil, ks, &e9s3p)
+var svJ41 = f("HostResourceGroupArn", &iv8pW, nil, nil, ks, &evJ41)
+var soXjf = f("PartitionNumber", &i1bn6, nil, nil, ki, &eoXjf)
+var sQfWV = f("Tenancy", &iFFKf, &mFFKf, nil, ke, &eQfWV)
+var sSckz = s(&iSckz, nil, nil, ks, &eSckz)
+var suymG = s(&iuymG, &muymG, nil, ke, &euymG)
+var sfSEm = f("WINDOWS", &pUnit, nil, nil, kT, &efSEm)
+var sX19K = f("WINDOWS_BYOL", &pUnit, nil, nil, kT, &eX19K)
+var sOaOF = f("LINUX_UNIX", &pUnit, nil, nil, kT, &eOaOF)
+var sqvA4 = f("UBUNTU_PRO", &pUnit, nil, nil, kT, &eqvA4)
+var sBQl3 = f("RHEL", &pUnit, nil, nil, kT, &eBQl3)
+var sMvFF = f("LINUX_BYOL", &pUnit, nil, nil, kT, &eMvFF)
+var sjOhA = f("SUSE", &pUnit, nil, nil, kT, &ejOhA)
+var s5aZ3 = s(&i5aZ3, &m5aZ3, nil, kT, &e5aZ3)
+var swKqW = f("HostnameType", &iZdxK, &mZdxK, nil, ke, &ewKqW)
+var sd0FX = f("EnableResourceNameDnsARecord", &pBoolean, nil, nil, kz, &ed0FX)
+var sqQqy = f("EnableResourceNameDnsAAAARecord", &pBoolean, nil, nil, kz, &eqQqy)
+var sXdnC = s(&iXdnC, &mXdnC, nil, kL, &eXdnC)
+var sLUNF = f("member", &iCDBL, &mCDBL, nil, kT, &eLUNF)
+var sCDBL = s(&iCDBL, &mCDBL, nil, kT, &eCDBL)
+var sZbcd = f("Primary", &pBoolean, nil, nil, kz, &eZbcd)
+var sImOF = f("PrivateIpAddress", &iot2U, nil, &t4, ks, &eImOF)
+var siYsc = s(&iiYsc, &miYsc, nil, ke, &eiYsc)
+var sabfJ = f("ALLOCATING", &pUnit, nil, nil, kT, &eabfJ)
+var s135H = f("ALLOCATED", &pUnit, nil, nil, kT, &e135H)
+var s4FyP = f("DEALLOCATING", &pUnit, nil, nil, kT, &e4FyP)
+var sCkPA = f("DEALLOCATED", &pUnit, nil, nil, kT, &eCkPA)
+var sJIJK = f("ERROR_ALLOCATING", &pUnit, nil, nil, kT, &eJIJK)
+var sDjyP = f("ERROR_DEALLOCATING", &pUnit, nil, nil, kT, &eDjyP)
+var siLvZ = s(&iiLvZ, &miLvZ, nil, kL, &eiLvZ)
+var sYa4a = f("member", &iiYsc, &miYsc, nil, ke, &eYa4a)
+var sUWhT = s(&iUWhT, &mUWhT, nil, kT, &eUWhT)
+var ss5o8 = f("RegionName", &iBeaJ, nil, nil, ks, &es5o8)
+var ssdQy = s(&isdQy, &msdQy, nil, kL, &esdQy)
+var sUvp0 = f("member", &iUWhT, &mUWhT, nil, kT, &eUvp0)
+var sBeaJ = s(&iBeaJ, nil, nil, ks, &eBeaJ)
+var svunP = s(&ivunP, &mvunP, &t7, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, nil, ks, &eYgrR)
+var sPVt0 = f("ResourceId", &pString, nil, nil, ks, &ePVt0)
+var szgDS = f("ResourceType", &pString, nil, nil, ks, &ezgDS)
+var s4G6g = s(&i4G6g, &m4G6g, nil, ke, &e4G6g)
+var se9tT = f("INSTANCE", &pUnit, nil, nil, kT, &ee9tT)
+var shko2 = f("VOLUME", &pUnit, nil, nil, kT, &ehko2)
+var s3T8Q = f("SPOT_INSTANCES_REQUEST", &pUnit, nil, nil, kT, &e3T8Q)
+var spG3m = f("NETWORK_INTERFACE", &pUnit, nil, nil, kT, &epG3m)
+var sLUUL = s(&iLUUL, &mLUUL, nil, kT, &eLUUL)
+var snVih = f("Enabled", &pBoolean, nil, nil, kz, &enVih)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &iGTa8, nil, nil, ks, &e0WCH)
+var s4KD3 = s(&i4KD3, nil, nil, ks, &e4KD3)
+var suReI = s(&iuReI, &muReI, nil, kL, &euReI)
+var sRNWG = f("member", &i4KD3, nil, nil, ks, &eRNWG)
+var s0a0b = s(&i0a0b, &m0a0b, &t8, kT, &e0a0b)
+var sCqnO = f("Message", &pString, nil, nil, ks, &eCqnO)
+var sqrVz = f("ResourceId", &pString, nil, nil, ks, &eqrVz)
+var sMaID = f("ResourceType", &pString, nil, nil, ks, &eMaID)
+var sXda2 = f("ServiceCode", &pString, nil, nil, ks, &eXda2)
+var se66I = f("QuotaCode", &pString, nil, nil, ks, &ee66I)
+var sTo43 = s(&iTo43, nil, nil, ks, &eTo43)
+var siMYZ = s(&iiMYZ, &miMYZ, nil, ke, &eiMYZ)
+var sAgvI = f("ONE_TIME", &pUnit, nil, nil, kT, &eAgvI)
+var stHmJ = f("PERSISTENT", &pUnit, nil, nil, kT, &etHmJ)
+var sgqqT = s(&igqqT, &mgqqT, nil, kT, &egqqT)
+var s0ZjL = f("BlockDurationMinutes", &i1bn6, nil, nil, ki, &e0ZjL)
+var sA4QU = f("InstanceInterruptionBehavior", &iPUUW, &mPUUW, nil, ke, &eA4QU)
+var sxgvM = f("MaxPrice", &ilL6k, nil, nil, ks, &exgvM)
+var sAzOO = f("SpotInstanceType", &iiMYZ, &miMYZ, nil, ke, &eAzOO)
+var sITHU = f("ValidUntilUtc", &pTimestamp, nil, nil, kt, &eITHU)
+var sSLE9 = s(&iSLE9, nil, nil, ks, &eSLE9)
+var slL6k = s(&ilL6k, nil, nil, ks, &elL6k)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sXXSk = s(&iXXSk, &mXXSk, nil, kT, &eXXSk)
+var sd7Q3 = f("BillingMode", &iOH27, &mOH27, nil, ke, &ed7Q3)
+var sXa9A = f("PlatformType", &iuymG, &muymG, nil, ke, &eXa9A)
+var sVDtj = f("Tenancy", &iSb1a, &mSb1a, nil, ke, &eVDtj)
+var spip5 = s(&ipip5, &mpip5, nil, kL, &epip5)
+var sDxe3 = f("member", &iXXSk, &mXXSk, nil, kT, &eDxe3)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sgL7J = s(&igL7J, &mgL7J, nil, kT, &egL7J)
+var ssyep = f("ResourceType", &i4G6g, &m4G6g, nil, ke, &esyep)
+var s0wtA = f("Tags", &ivT8A, &mvT8A, nil, kL, &e0wtA)
+var sBqmc = s(&iBqmc, &mBqmc, nil, kL, &eBqmc)
+var sW2cI = f("member", &igL7J, &mgL7J, nil, kT, &eW2cI)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sFFKf = s(&iFFKf, &mFFKf, nil, ke, &eFFKf)
+var sS6uA = f("DEFAULT", &pUnit, nil, nil, kT, &eS6uA)
+var sTpeb = f("DEDICATED", &pUnit, nil, nil, kT, &eTpeb)
+var sr97n = f("HOST", &pUnit, nil, nil, kT, &er97n)
+var sOkKV = s(&iOkKV, &mOkKV, &t9, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
+var sh3rv = f("ServiceCode", &pString, nil, nil, ks, &eh3rv)
+var ssNRa = f("QuotaCode", &pString, nil, nil, ks, &esNRa)
+var sYM1G = f("RetryAfterSeconds", &pInteger, nil, &t6, ki, &eYM1G)
+var sP3O6 = s(&iP3O6, nil, &t2, ks, &eP3O6)
+var sOfYK = s(&iOfYK, &mOfYK, &t10, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var sxS1L = f("FieldList", &iin10, &min10, nil, kL, &exS1L)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOabi = f("Name", &pString, nil, nil, ks, &eOabi)
+var skMli = f("Reason", &pString, nil, nil, ks, &ekMli)
+var sDjRF = f("Message", &pString, nil, nil, ks, &eDjRF)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var speSz = f("UNSUPPORTED_OPERATION", &pUnit, nil, nil, kT, &epeSz)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var sUmA8 = f("DEPENDENCY_FAILURE", &pUnit, nil, nil, kT, &eUmA8)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sB8rX = s(&iB8rX, nil, nil, ks, &eB8rX)
+var sGHAY = s(&iGHAY, nil, nil, ks, &eGHAY)
+var sZOVb = s(&iZOVb, &mZOVb, &t9, kT, &eZOVb)
+var sOpVc = f("Message", &pString, nil, nil, ks, &eOpVc)
+var sQfBP = f("ResourceId", &pString, nil, nil, ks, &eQfBP)
+var sQZv4 = f("ResourceType", &pString, nil, nil, ks, &eQZv4)
+var sqpoD = s(&iqpoD, nil, nil, ki, &eqpoD)
+var sBfXT = s(&iBfXT, &mBfXT, nil, ke, &eBfXT)
+var sQQN3 = f("STANDARD", &pUnit, nil, nil, kT, &eQQN3)
+var scVwa = f("IO1", &pUnit, nil, nil, kT, &ecVwa)
+var s2PwR = f("IO2", &pUnit, nil, nil, kT, &e2PwR)
+var snL3O = f("GP2", &pUnit, nil, nil, kT, &enL3O)
+var spoSL = f("SC1", &pUnit, nil, nil, kT, &epoSL)
+var s1ntz = f("ST1", &pUnit, nil, nil, kT, &e1ntz)
+var s3H29 = f("GP3", &pUnit, nil, nil, kT, &e3H29)
+var slnJ6 = s(&ilnJ6, &mlnJ6, nil, kT, &elnJ6)
+var sF06h = f("ProvisionState", &iiYsc, &miYsc, nil, ke, &eF06h)
+var sIFsC = f("WorkspaceInstanceId", &iujyY, nil, nil, ks, &eIFsC)
+var smVVq = f("EC2ManagedInstance", &ib67M, &mb67M, nil, kT, &emVVq)
+var sLgo0 = s(&iLgo0, &mLgo0, nil, kT, &eLgo0)
+var sVFel = f("ErrorCode", &pString, nil, nil, ks, &eVFel)
+var swwdf = f("ErrorMessage", &pString, nil, nil, ks, &ewwdf)
+var sWz3X = s(&iWz3X, &mWz3X, nil, kL, &eWz3X)
+var sQcOY = f("member", &iLgo0, &mLgo0, nil, kT, &eQcOY)
+var sujyY = s(&iujyY, nil, nil, ks, &eujyY)
+var sBcez = s(&iBcez, &mBcez, nil, kL, &eBcez)
+var sT4GC = f("member", &ilnJ6, &mlnJ6, nil, kT, &eT4GC)
+var svLBp = s(&ivLBp, &mvLBp, nil, kT, &evLBp)
+var sVzlE = f("WorkspaceInstanceId", &iujyY, nil, nil, ks, &eVzlE)
+var slG63 = f("VolumeId", &iGHAY, nil, nil, ks, &elG63)
+var suODD = f("Device", &isalA, nil, nil, ks, &euODD)
+var stYj5 = s(&itYj5, nil, nil, kT, &etYj5)
+var seNXf = s(&ieNXf, &meNXf, nil, kT, &eeNXf)
+var sDHsz = f("AvailabilityZone", &ilL6k, nil, nil, ks, &eDHsz)
+var sdIqn = f("ClientToken", &iMQq9, nil, &t4, ks, &edIqn)
+var swGCO = f("Encrypted", &pBoolean, nil, nil, kz, &ewGCO)
+var siQjR = f("Iops", &i1bn6, nil, nil, ki, &eiQjR)
+var slTM2 = f("KmsKeyId", &iKbe2, nil, &t4, ks, &elTM2)
+var s3C2A = f("SizeInGB", &iqpoD, nil, nil, ki, &e3C2A)
+var stAXV = f("SnapshotId", &iTo43, nil, nil, ks, &etAXV)
+var szTR6 = f("TagSpecifications", &iBqmc, &mBqmc, nil, kL, &ezTR6)
+var smLyI = f("Throughput", &i1bn6, nil, nil, ki, &emLyI)
+var szvP1 = f("VolumeType", &iBfXT, &mBfXT, nil, ke, &ezvP1)
+var sTHL3 = s(&iTHL3, &mTHL3, nil, kT, &eTHL3)
+var sXO7N = f("VolumeId", &iGHAY, nil, nil, ks, &eXO7N)
+var s8yCO = s(&i8yCO, &m8yCO, nil, kT, &e8yCO)
+var sPO6y = f("ClientToken", &iMQq9, nil, &t4, ks, &ePO6y)
+var sZGNg = f("Tags", &ivT8A, &mvT8A, nil, kL, &eZGNg)
+var sjo8g = f("ManagedInstance", &iUivE, &mUivE, nil, kT, &ejo8g)
+var sr1dx = f("BillingConfiguration", &i88Ml, &m88Ml, nil, kT, &er1dx)
+var snkKp = s(&inkKp, &mnkKp, nil, kT, &enkKp)
+var sIk87 = f("WorkspaceInstanceId", &iujyY, nil, nil, ks, &eIk87)
+var s20Lf = s(&i20Lf, &m20Lf, nil, kT, &e20Lf)
+var sbo8f = f("VolumeId", &iGHAY, nil, nil, ks, &ebo8f)
+var sXW1H = s(&iXW1H, nil, nil, kT, &eXW1H)
+var scwty = s(&icwty, &mcwty, nil, kT, &ecwty)
+var sydUD = f("WorkspaceInstanceId", &iujyY, nil, nil, ks, &eydUD)
+var sDFwM = s(&iDFwM, nil, nil, kT, &eDFwM)
+var shwER = s(&ihwER, &mhwER, nil, kT, &ehwER)
+var sFo3l = f("WorkspaceInstanceId", &iujyY, nil, nil, ks, &eFo3l)
+var sQMoD = f("VolumeId", &iGHAY, nil, nil, ks, &eQMoD)
+var s4mtQ = f("Device", &isalA, nil, nil, ks, &e4mtQ)
+var sMDZN = f("DisassociateMode", &i4Wdn, &m4Wdn, nil, ke, &eMDZN)
+var svV7J = s(&ivV7J, nil, nil, kT, &evV7J)
+var sGXtp = s(&iGXtp, &mGXtp, nil, kT, &eGXtp)
+var sUHYh = f("WorkspaceInstanceId", &iujyY, nil, nil, ks, &eUHYh)
+var sQ5WL = s(&iQ5WL, &mQ5WL, nil, kT, &eQ5WL)
+var sYdgv = f("WorkspaceInstanceErrors", &iWz3X, &mWz3X, nil, kL, &eYdgv)
+var sg9Rd = f("EC2InstanceErrors", &iTerF, &mTerF, nil, kL, &eg9Rd)
+var ssLgL = f("ProvisionState", &iiYsc, &miYsc, nil, ke, &esLgL)
+var skvZP = f("WorkspaceInstanceId", &iujyY, nil, nil, ks, &ekvZP)
+var slqvf = f("EC2ManagedInstance", &ib67M, &mb67M, nil, kT, &elqvf)
+var smusB = f("BillingConfiguration", &i88Ml, &m88Ml, nil, kT, &emusB)
+var s8Wfc = s(&i8Wfc, &m8Wfc, nil, kT, &e8Wfc)
+var sJXqR = f("MaxResults", &i1fbE, nil, nil, ki, &eJXqR)
+var slCDa = f("NextToken", &iEW8R, nil, &t4, ks, &elCDa)
+var s6Ola = f("InstanceConfigurationFilter", &i1K80, &m1K80, nil, kT, &e6Ola)
+var sw66U = s(&iw66U, &mw66U, nil, kT, &ew66U)
+var s0RS2 = f("InstanceTypes", &iCUYX, &mCUYX, nil, kL, &e0RS2)
+var slLfZ = f("NextToken", &iEW8R, nil, &t4, ks, &elLfZ)
+var syDbt = s(&iyDbt, &myDbt, nil, kT, &eyDbt)
+var sJorm = f("MaxResults", &iXYwW, nil, nil, ki, &eJorm)
+var sUvcC = f("NextToken", &iEW8R, nil, &t4, ks, &eUvcC)
+var sHrRA = s(&iHrRA, &mHrRA, nil, kT, &eHrRA)
+var sbLTz = f("Regions", &isdQy, &msdQy, nil, kL, &ebLTz)
+var s4aRB = f("NextToken", &iEW8R, nil, &t4, ks, &e4aRB)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var smdvX = f("WorkspaceInstanceId", &iujyY, nil, nil, ks, &emdvX)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var s0Oiv = s(&i0Oiv, &m0Oiv, nil, kT, &e0Oiv)
+var sYcI3 = f("ProvisionStates", &iiLvZ, &miLvZ, nil, kL, &eYcI3)
+var sH2HO = f("MaxResults", &iXYwW, nil, nil, ki, &eH2HO)
+var sc6Dk = f("NextToken", &iEW8R, nil, &t4, ks, &ec6Dk)
+var syN0E = s(&iyN0E, &myN0E, nil, kT, &eyN0E)
+var sPh4E = f("WorkspaceInstances", &iBcez, &mBcez, nil, kL, &ePh4E)
+var sxjxf = f("NextToken", &iEW8R, nil, &t4, ks, &exjxf)
+var s7Tna = s(&i7Tna, &m7Tna, nil, kT, &e7Tna)
+var sKrRD = f("VolumeId", &iGHAY, nil, nil, ks, &eKrRD)
+var sqanz = f("SizeInGB", &iqpoD, nil, nil, ki, &eqanz)
+var snAz8 = f("VolumeType", &iBfXT, &mBfXT, nil, ke, &enAz8)
+var sGoN5 = f("Iops", &i1bn6, nil, nil, ki, &eGoN5)
+var s8ktz = f("Throughput", &i1bn6, nil, nil, ki, &e8ktz)
+var sQn30 = f("ClientToken", &iMQq9, nil, &t4, ks, &eQn30)
+var skYIx = s(&ikYIx, &mkYIx, nil, kT, &ekYIx)
+var srj4I = f("VolumeId", &iGHAY, nil, nil, ks, &erj4I)
+var sY7nx = f("TargetSize", &i1bn6, nil, nil, ki, &eY7nx)
+var soW0M = f("TargetVolumeType", &iBfXT, &mBfXT, nil, ke, &eoW0M)
+var ssZ3m = f("TargetIops", &i1bn6, nil, nil, ki, &esZ3m)
+var sCbcW = f("TargetThroughput", &i1bn6, nil, nil, ki, &eCbcW)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var shTV8 = f("WorkspaceInstanceId", &iujyY, nil, nil, ks, &ehTV8)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s00Z0 = f("WorkspaceInstanceId", &iujyY, nil, nil, ks, &e00Z0)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+
+var AssociateVolume = &sfQz3
+
+var CreateVolume = &saK1f
+
+var CreateWorkspaceInstance = &soGXW
+
+var DeleteVolume = &swk3N
+
+var DeleteWorkspaceInstance = &sFlcQ
+
+var DisassociateVolume = &sPIX1
+
+var GetWorkspaceInstance = &sV86M
+
+var ListInstanceTypes = &s0vqh
+
+var ListRegions = &sa4rZ
+
+var ListTagsForResource = &sM9Sf
+
+var ListWorkspaceInstances = &snpby
+
+var ModifyVolume = &spXgq
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _EUCMIFrontendAPIService = &sIJ2h
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AmdSevSnpEnum = &s2CcC
+var AmdSevSnpEnum_ENABLED = &sV4aR
+var AmdSevSnpEnum_DISABLED = &s4ELE
+
+var _ARN = &sv8pW
+
+var AutoRecoveryEnum = &so9sH
+var AutoRecoveryEnum_DISABLED = &s1Q0r
+var AutoRecoveryEnum_DEFAULT = &swH6H
+
+var _AvailabilityZone = &s9WlG
+
+var BandwidthWeightingEnum = &sfXBz
+var BandwidthWeightingEnum_DEFAULT = &svFsB
+var BandwidthWeightingEnum_VPC_1 = &sJ00L
+var BandwidthWeightingEnum_EBS_1 = &slQIN
+
+var BillingConfiguration = &s88Ml
+var BillingConfiguration_BillingMode = &sfPnS
+
+var BillingMode = &sOH27
+var BillingMode_MONTHLY = &svzu8
+var BillingMode_HOURLY = &smsvQ
+
+var BlockDeviceMappingRequest = &srwEP
+var BlockDeviceMappingRequest_DeviceName = &sLDTx
+var BlockDeviceMappingRequest_Ebs = &satLW
+var BlockDeviceMappingRequest_NoDevice = &sRQMY
+var BlockDeviceMappingRequest_VirtualName = &siOTh
+
+var _BlockDeviceMappings = &svxbS
+var _BlockDeviceMappings_member = &sK5pb
+
+var CapacityReservationPreferenceEnum = &slVU1
+var CapacityReservationPreferenceEnum_CAPACITY_RESERVATIONS_ONLY = &sTKo1
+var CapacityReservationPreferenceEnum_OPEN = &shnM5
+var CapacityReservationPreferenceEnum_NONE = &stm7j
+
+var CapacityReservationSpecification = &s8CUZ
+var CapacityReservationSpecification_CapacityReservationPreference = &sOl7h
+var CapacityReservationSpecification_CapacityReservationTarget = &so4v4
+
+var CapacityReservationTarget = &snwmj
+var CapacityReservationTarget_CapacityReservationId = &s8WDY
+var CapacityReservationTarget_CapacityReservationResourceGroupArn = &syQxQ
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_ResourceId = &sq6sr
+var ConflictException_ResourceType = &sYDjQ
+
+var ConnectionTrackingSpecificationRequest = &sRdvD
+var ConnectionTrackingSpecificationRequest_TcpEstablishedTimeout = &scBcv
+var ConnectionTrackingSpecificationRequest_UdpStreamTimeout = &s2ngm
+var ConnectionTrackingSpecificationRequest_UdpTimeout = &sh0Az
+
+var CpuCreditsEnum = &slsfb
+var CpuCreditsEnum_STANDARD = &stdpq
+var CpuCreditsEnum_UNLIMITED = &sB7zN
+
+var CpuOptionsRequest = &soz39
+var CpuOptionsRequest_AmdSevSnp = &sWKgD
+var CpuOptionsRequest_CoreCount = &socXm
+var CpuOptionsRequest_ThreadsPerCore = &ss13e
+var CpuOptionsRequest_NestedVirtualization = &scIyg
+
+var CreditSpecificationRequest = &sx9NZ
+var CreditSpecificationRequest_CpuCredits = &scPnO
+
+var _Description = &saKgY
+
+var _DeviceName = &ssalA
+
+var DisassociateModeEnum = &s4Wdn
+var DisassociateModeEnum_FORCE = &skkQ7
+var DisassociateModeEnum_NO_FORCE = &skit6
+
+var EbsBlockDevice = &sF2IA
+var EbsBlockDevice_VolumeType = &sR79w
+var EbsBlockDevice_Encrypted = &sQVXO
+var EbsBlockDevice_KmsKeyId = &sTVCQ
+var EbsBlockDevice_Iops = &s0egX
+var EbsBlockDevice_Throughput = &sdjeY
+var EbsBlockDevice_VolumeSize = &shpwW
+
+var EC2InstanceError = &sNHwf
+var EC2InstanceError_EC2ErrorCode = &sqIk8
+var EC2InstanceError_EC2ExceptionType = &sxQ3X
+var EC2InstanceError_EC2ErrorMessage = &sWIK9
+
+var _EC2InstanceErrors = &sTerF
+var _EC2InstanceErrors_member = &s20Ju
+
+var EC2ManagedInstance = &sb67M
+var EC2ManagedInstance_InstanceId = &sG4nF
+
+var EnaSrdSpecificationRequest = &sVIwb
+var EnaSrdSpecificationRequest_EnaSrdEnabled = &sqqPw
+var EnaSrdSpecificationRequest_EnaSrdUdpSpecification = &szmP0
+
+var EnaSrdUdpSpecificationRequest = &sPQmN
+var EnaSrdUdpSpecificationRequest_EnaSrdUdpEnabled = &suv5b
+
+var EnclaveOptionsRequest = &sGIcz
+var EnclaveOptionsRequest_Enabled = &s0wPB
+
+var HibernationOptionsRequest = &s4Xpq
+var HibernationOptionsRequest_Configured = &s98Mr
+
+var _HostId = &stwPg
+
+var HostnameTypeEnum = &sZdxK
+var HostnameTypeEnum_IP_NAME = &snAnc
+var HostnameTypeEnum_RESOURCE_NAME = &sWl9w
+
+var HttpEndpointEnum = &sT7Ib
+var HttpEndpointEnum_ENABLED = &swbpd
+var HttpEndpointEnum_DISABLED = &sglvP
+
+var HttpProtocolIpv6Enum = &sBlEy
+var HttpProtocolIpv6Enum_ENABLED = &sbzIC
+var HttpProtocolIpv6Enum_DISABLED = &s2hYB
+
+var _HttpPutResponseHopLimit = &sM51c
+
+var HttpTokensEnum = &sU8Fw
+var HttpTokensEnum_OPTIONAL = &sxj0K
+var HttpTokensEnum_REQUIRED = &sUMdy
+
+var IamInstanceProfileSpecification = &s5CYA
+var IamInstanceProfileSpecification_Arn = &sFke5
+var IamInstanceProfileSpecification_Name = &sRbbA
+
+var _ImageId = &soUkN
+
+var InstanceConfigurationFilter = &s1K80
+var InstanceConfigurationFilter_BillingMode = &sFUGm
+var InstanceConfigurationFilter_PlatformType = &s2slu
+var InstanceConfigurationFilter_Tenancy = &sWfhQ
+
+var InstanceConfigurationTenancyEnum = &sSb1a
+var InstanceConfigurationTenancyEnum_SHARED = &sElT1
+var InstanceConfigurationTenancyEnum_DEDICATED = &sSL9B
+
+var InstanceInterruptionBehaviorEnum = &sPUUW
+var InstanceInterruptionBehaviorEnum_HIBERNATE = &siWmR
+var InstanceInterruptionBehaviorEnum_STOP = &sNoN3
+
+var InstanceIpv6Address = &syInR
+var InstanceIpv6Address_Ipv6Address = &ssLz9
+var InstanceIpv6Address_IsPrimaryIpv6 = &spWHS
+
+var InstanceMaintenanceOptionsRequest = &sRcIa
+var InstanceMaintenanceOptionsRequest_AutoRecovery = &sXZfS
+
+var InstanceMarketOptionsRequest = &s4ovh
+var InstanceMarketOptionsRequest_MarketType = &svpkC
+var InstanceMarketOptionsRequest_SpotOptions = &sCWxx
+
+var InstanceMetadataOptionsRequest = &sSqSb
+var InstanceMetadataOptionsRequest_HttpEndpoint = &sg9h8
+var InstanceMetadataOptionsRequest_HttpProtocolIpv6 = &s11yY
+var InstanceMetadataOptionsRequest_HttpPutResponseHopLimit = &sRJ8Y
+var InstanceMetadataOptionsRequest_HttpTokens = &s06DK
+var InstanceMetadataOptionsRequest_InstanceMetadataTags = &svynP
+
+var InstanceMetadataTagsEnum = &scbxA
+var InstanceMetadataTagsEnum_ENABLED = &sl5FE
+var InstanceMetadataTagsEnum_DISABLED = &sdIDZ
+
+var InstanceNetworkInterfaceSpecification = &s3itP
+var InstanceNetworkInterfaceSpecification_AssociateCarrierIpAddress = &s41ZD
+var InstanceNetworkInterfaceSpecification_AssociatePublicIpAddress = &sZX7b
+var InstanceNetworkInterfaceSpecification_ConnectionTrackingSpecification = &sutRC
+var InstanceNetworkInterfaceSpecification_Description = &s1tJM
+var InstanceNetworkInterfaceSpecification_DeviceIndex = &s7QGt
+var InstanceNetworkInterfaceSpecification_EnaSrdSpecification = &sCgCt
+var InstanceNetworkInterfaceSpecification_InterfaceType = &slahT
+var InstanceNetworkInterfaceSpecification_Ipv4Prefixes = &s1BeU
+var InstanceNetworkInterfaceSpecification_Ipv4PrefixCount = &sbASH
+var InstanceNetworkInterfaceSpecification_Ipv6AddressCount = &sKHS9
+var InstanceNetworkInterfaceSpecification_Ipv6Addresses = &sKGJI
+var InstanceNetworkInterfaceSpecification_Ipv6Prefixes = &siIHi
+var InstanceNetworkInterfaceSpecification_Ipv6PrefixCount = &szHeh
+var InstanceNetworkInterfaceSpecification_NetworkCardIndex = &saSxy
+var InstanceNetworkInterfaceSpecification_NetworkInterfaceId = &sGFgY
+var InstanceNetworkInterfaceSpecification_PrimaryIpv6 = &sXFm9
+var InstanceNetworkInterfaceSpecification_PrivateIpAddress = &saNsF
+var InstanceNetworkInterfaceSpecification_PrivateIpAddresses = &szdH0
+var InstanceNetworkInterfaceSpecification_SecondaryPrivateIpAddressCount = &s0Twm
+var InstanceNetworkInterfaceSpecification_Groups = &syiCG
+var InstanceNetworkInterfaceSpecification_SubnetId = &sysIk
+
+var InstanceNetworkPerformanceOptionsRequest = &sTiTj
+var InstanceNetworkPerformanceOptionsRequest_BandwidthWeighting = &sUm2u
+
+var _InstanceType = &snZp0
+
+var InstanceTypeInfo = &sNiET
+var InstanceTypeInfo_InstanceType = &sBckn
+var InstanceTypeInfo_SupportedInstanceConfigurations = &s4tVQ
+
+var _InstanceTypes = &sCUYX
+var _InstanceTypes_member = &slpfO
+
+var InterfaceTypeEnum = &sNhKS
+var InterfaceTypeEnum_INTERFACE = &sMhCX
+var InterfaceTypeEnum_EFA = &sYjY2
+var InterfaceTypeEnum_EFA_ONLY = &sx4Rt
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+var InternalServerException_RetryAfterSeconds = &s0cRp
+
+var _Ipv4Address = &sot2U
+
+var _Ipv4Prefix = &sIYGB
+
+var _Ipv4Prefixes = &sb41N
+var _Ipv4Prefixes_member = &s4Kmr
+
+var Ipv4PrefixSpecificationRequest = &ss4yE
+var Ipv4PrefixSpecificationRequest_Ipv4Prefix = &s262A
+
+var _Ipv6Address = &sEMRC
+
+var _Ipv6Addresses = &sDAEc
+var _Ipv6Addresses_member = &s8b3s
+
+var _Ipv6Prefix = &sMl0D
+
+var _Ipv6Prefixes = &scUg0
+var _Ipv6Prefixes_member = &sqPPh
+
+var Ipv6PrefixSpecificationRequest = &sAik9
+var Ipv6PrefixSpecificationRequest_Ipv6Prefix = &slxpD
+
+var _KmsKeyId = &sKbe2
+
+var LicenseConfigurationRequest = &sSGjm
+var LicenseConfigurationRequest_LicenseConfigurationArn = &sZ9go
+
+var _LicenseSpecifications = &s5J6n
+var _LicenseSpecifications_member = &sMNi0
+
+var _ListInstanceTypesMaxResults = &s1fbE
+
+var ManagedInstanceRequest = &sUivE
+var ManagedInstanceRequest_BlockDeviceMappings = &sVqbE
+var ManagedInstanceRequest_CapacityReservationSpecification = &sLPBs
+var ManagedInstanceRequest_CpuOptions = &sqpEx
+var ManagedInstanceRequest_CreditSpecification = &sQlgO
+var ManagedInstanceRequest_DisableApiStop = &sJk8x
+var ManagedInstanceRequest_EbsOptimized = &s5TV8
+var ManagedInstanceRequest_EnablePrimaryIpv6 = &sY2mo
+var ManagedInstanceRequest_EnclaveOptions = &sxy7w
+var ManagedInstanceRequest_HibernationOptions = &sYGXA
+var ManagedInstanceRequest_IamInstanceProfile = &sANQP
+var ManagedInstanceRequest_ImageId = &sVVom
+var ManagedInstanceRequest_InstanceMarketOptions = &suaFQ
+var ManagedInstanceRequest_InstanceType = &sPYq7
+var ManagedInstanceRequest_Ipv6Addresses = &sr2O7
+var ManagedInstanceRequest_Ipv6AddressCount = &sPieX
+var ManagedInstanceRequest_KernelId = &sANJ3
+var ManagedInstanceRequest_KeyName = &s6jUj
+var ManagedInstanceRequest_LicenseSpecifications = &sc8Dt
+var ManagedInstanceRequest_MaintenanceOptions = &sCYXJ
+var ManagedInstanceRequest_MetadataOptions = &s6D0g
+var ManagedInstanceRequest_Monitoring = &s2iKf
+var ManagedInstanceRequest_NetworkInterfaces = &sA2o0
+var ManagedInstanceRequest_NetworkPerformanceOptions = &sKjgt
+var ManagedInstanceRequest_Placement = &s7vEH
+var ManagedInstanceRequest_PrivateDnsNameOptions = &saaRq
+var ManagedInstanceRequest_PrivateIpAddress = &sUe2Y
+var ManagedInstanceRequest_RamdiskId = &sidCp
+var ManagedInstanceRequest_SecurityGroupIds = &s6iMs
+var ManagedInstanceRequest_SecurityGroups = &slJyp
+var ManagedInstanceRequest_SubnetId = &sMWfU
+var ManagedInstanceRequest_TagSpecifications = &sg3H9
+var ManagedInstanceRequest_UserData = &sulAT
+
+var MarketTypeEnum = &sMMNs
+var MarketTypeEnum_SPOT = &seVoo
+var MarketTypeEnum_CAPACITY_BLOCK = &sKuGg
+
+var _MaxResults = &sXYwW
+
+var NestedVirtualizationEnum = &sYjUF
+var NestedVirtualizationEnum_ENABLED = &sbdrg
+var NestedVirtualizationEnum_DISABLED = &s5W7Y
+
+var _NetworkInterfaceId = &sgh5O
+
+var _NetworkInterfaces = &s2vsS
+var _NetworkInterfaces_member = &swRmO
+
+var _NextToken = &sEW8R
+
+var _NonNegativeInteger = &s1bn6
+
+var Placement = &s0fOY
+var Placement_Affinity = &sDJqp
+var Placement_AvailabilityZone = &sVXmX
+var Placement_GroupId = &sVhEd
+var Placement_GroupName = &sNSEl
+var Placement_HostId = &s9s3p
+var Placement_HostResourceGroupArn = &svJ41
+var Placement_PartitionNumber = &soXjf
+var Placement_Tenancy = &sQfWV
+
+var _PlacementGroupId = &sSckz
+
+var PlatformTypeEnum = &suymG
+var PlatformTypeEnum_WINDOWS = &sfSEm
+var PlatformTypeEnum_WINDOWS_BYOL = &sX19K
+var PlatformTypeEnum_LINUX_UNIX = &sOaOF
+var PlatformTypeEnum_UBUNTU_PRO = &sqvA4
+var PlatformTypeEnum_RHEL = &sBQl3
+var PlatformTypeEnum_LINUX_BYOL = &sMvFF
+var PlatformTypeEnum_SUSE = &sjOhA
+
+var PrivateDnsNameOptionsRequest = &s5aZ3
+var PrivateDnsNameOptionsRequest_HostnameType = &swKqW
+var PrivateDnsNameOptionsRequest_EnableResourceNameDnsARecord = &sd0FX
+var PrivateDnsNameOptionsRequest_EnableResourceNameDnsAAAARecord = &sqQqy
+
+var _PrivateIpAddresses = &sXdnC
+var _PrivateIpAddresses_member = &sLUNF
+
+var PrivateIpAddressSpecification = &sCDBL
+var PrivateIpAddressSpecification_Primary = &sZbcd
+var PrivateIpAddressSpecification_PrivateIpAddress = &sImOF
+
+var ProvisionStateEnum = &siYsc
+var ProvisionStateEnum_ALLOCATING = &sabfJ
+var ProvisionStateEnum_ALLOCATED = &s135H
+var ProvisionStateEnum_DEALLOCATING = &s4FyP
+var ProvisionStateEnum_DEALLOCATED = &sCkPA
+var ProvisionStateEnum_ERROR_ALLOCATING = &sJIJK
+var ProvisionStateEnum_ERROR_DEALLOCATING = &sDjyP
+
+var _ProvisionStates = &siLvZ
+var _ProvisionStates_member = &sYa4a
+
+var Region = &sUWhT
+var Region_RegionName = &ss5o8
+
+var _RegionList = &ssdQy
+var _RegionList_member = &sUvp0
+
+var _RegionName = &sBeaJ
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceId = &sPVt0
+var ResourceNotFoundException_ResourceType = &szgDS
+
+var ResourceTypeEnum = &s4G6g
+var ResourceTypeEnum_INSTANCE = &se9tT
+var ResourceTypeEnum_VOLUME = &shko2
+var ResourceTypeEnum_SPOT_INSTANCES_REQUEST = &s3T8Q
+var ResourceTypeEnum_NETWORK_INTERFACE = &spG3m
+
+var RunInstancesMonitoringEnabled = &sLUUL
+var RunInstancesMonitoringEnabled_Enabled = &snVih
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
+
+var _SecurityGroupName = &s4KD3
+
+var _SecurityGroupNames = &suReI
+var _SecurityGroupNames_member = &sRNWG
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_ResourceId = &sqrVz
+var ServiceQuotaExceededException_ResourceType = &sMaID
+var ServiceQuotaExceededException_ServiceCode = &sXda2
+var ServiceQuotaExceededException_QuotaCode = &se66I
+
+var _SnapshotId = &sTo43
+
+var SpotInstanceTypeEnum = &siMYZ
+var SpotInstanceTypeEnum_ONE_TIME = &sAgvI
+var SpotInstanceTypeEnum_PERSISTENT = &stHmJ
+
+var SpotMarketOptions = &sgqqT
+var SpotMarketOptions_BlockDurationMinutes = &s0ZjL
+var SpotMarketOptions_InstanceInterruptionBehavior = &sA4QU
+var SpotMarketOptions_MaxPrice = &sxgvM
+var SpotMarketOptions_SpotInstanceType = &sAzOO
+var SpotMarketOptions_ValidUntilUtc = &sITHU
+
+var _String128 = &sSLE9
+
+var _String64 = &slL6k
+
+var _SubnetId = &speDF
+
+var SupportedInstanceConfiguration = &sXXSk
+var SupportedInstanceConfiguration_BillingMode = &sd7Q3
+var SupportedInstanceConfiguration_PlatformType = &sXa9A
+var SupportedInstanceConfiguration_Tenancy = &sVDtj
+
+var _SupportedInstanceConfigurations = &spip5
+var _SupportedInstanceConfigurations_member = &sDxe3
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var TagSpecification = &sgL7J
+var TagSpecification_ResourceType = &ssyep
+var TagSpecification_Tags = &s0wtA
+
+var _TagSpecifications = &sBqmc
+var _TagSpecifications_member = &sW2cI
+
+var _TagValue = &sH8rv
+
+var TenancyEnum = &sFFKf
+var TenancyEnum_DEFAULT = &sS6uA
+var TenancyEnum_DEDICATED = &sTpeb
+var TenancyEnum_HOST = &sr97n
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+var ThrottlingException_ServiceCode = &sh3rv
+var ThrottlingException_QuotaCode = &ssNRa
+var ThrottlingException_RetryAfterSeconds = &sYM1G
+
+var _UserData = &sP3O6
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+var ValidationException_FieldList = &sxS1L
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_Name = &sOabi
+var ValidationExceptionField_Reason = &skMli
+var ValidationExceptionField_Message = &sDjRF
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_UNSUPPORTED_OPERATION = &speSz
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_DEPENDENCY_FAILURE = &sUmA8
+var ValidationExceptionReason_OTHER = &saUct
+
+var _VirtualName = &sB8rX
+
+var _VolumeId = &sGHAY
+
+var VolumeModificationRateExceededException = &sZOVb
+var VolumeModificationRateExceededException_Message = &sOpVc
+var VolumeModificationRateExceededException_ResourceId = &sQfBP
+var VolumeModificationRateExceededException_ResourceType = &sQZv4
+
+var _VolumeSizeInGB = &sqpoD
+
+var VolumeTypeEnum = &sBfXT
+var VolumeTypeEnum_STANDARD = &sQQN3
+var VolumeTypeEnum_IO1 = &scVwa
+var VolumeTypeEnum_IO2 = &s2PwR
+var VolumeTypeEnum_GP2 = &snL3O
+var VolumeTypeEnum_SC1 = &spoSL
+var VolumeTypeEnum_ST1 = &s1ntz
+var VolumeTypeEnum_GP3 = &s3H29
+
+var WorkspaceInstance = &slnJ6
+var WorkspaceInstance_ProvisionState = &sF06h
+var WorkspaceInstance_WorkspaceInstanceId = &sIFsC
+var WorkspaceInstance_EC2ManagedInstance = &smVVq
+
+var WorkspaceInstanceError = &sLgo0
+var WorkspaceInstanceError_ErrorCode = &sVFel
+var WorkspaceInstanceError_ErrorMessage = &swwdf
+
+var _WorkspaceInstanceErrors = &sWz3X
+var _WorkspaceInstanceErrors_member = &sQcOY
+
+var _WorkspaceInstanceId = &sujyY
+
+var _WorkspaceInstances = &sBcez
+var _WorkspaceInstances_member = &sT4GC
+
+var AssociateVolumeRequest = &svLBp
+var AssociateVolumeRequest_WorkspaceInstanceId = &sVzlE
+var AssociateVolumeRequest_VolumeId = &slG63
+var AssociateVolumeRequest_Device = &suODD
+
+var AssociateVolumeResponse = &stYj5
+
+var CreateVolumeRequest = &seNXf
+var CreateVolumeRequest_AvailabilityZone = &sDHsz
+var CreateVolumeRequest_ClientToken = &sdIqn
+var CreateVolumeRequest_Encrypted = &swGCO
+var CreateVolumeRequest_Iops = &siQjR
+var CreateVolumeRequest_KmsKeyId = &slTM2
+var CreateVolumeRequest_SizeInGB = &s3C2A
+var CreateVolumeRequest_SnapshotId = &stAXV
+var CreateVolumeRequest_TagSpecifications = &szTR6
+var CreateVolumeRequest_Throughput = &smLyI
+var CreateVolumeRequest_VolumeType = &szvP1
+
+var CreateVolumeResponse = &sTHL3
+var CreateVolumeResponse_VolumeId = &sXO7N
+
+var CreateWorkspaceInstanceRequest = &s8yCO
+var CreateWorkspaceInstanceRequest_ClientToken = &sPO6y
+var CreateWorkspaceInstanceRequest_Tags = &sZGNg
+var CreateWorkspaceInstanceRequest_ManagedInstance = &sjo8g
+var CreateWorkspaceInstanceRequest_BillingConfiguration = &sr1dx
+
+var CreateWorkspaceInstanceResponse = &snkKp
+var CreateWorkspaceInstanceResponse_WorkspaceInstanceId = &sIk87
+
+var DeleteVolumeRequest = &s20Lf
+var DeleteVolumeRequest_VolumeId = &sbo8f
+
+var DeleteVolumeResponse = &sXW1H
+
+var DeleteWorkspaceInstanceRequest = &scwty
+var DeleteWorkspaceInstanceRequest_WorkspaceInstanceId = &sydUD
+
+var DeleteWorkspaceInstanceResponse = &sDFwM
+
+var DisassociateVolumeRequest = &shwER
+var DisassociateVolumeRequest_WorkspaceInstanceId = &sFo3l
+var DisassociateVolumeRequest_VolumeId = &sQMoD
+var DisassociateVolumeRequest_Device = &s4mtQ
+var DisassociateVolumeRequest_DisassociateMode = &sMDZN
+
+var DisassociateVolumeResponse = &svV7J
+
+var GetWorkspaceInstanceRequest = &sGXtp
+var GetWorkspaceInstanceRequest_WorkspaceInstanceId = &sUHYh
+
+var GetWorkspaceInstanceResponse = &sQ5WL
+var GetWorkspaceInstanceResponse_WorkspaceInstanceErrors = &sYdgv
+var GetWorkspaceInstanceResponse_EC2InstanceErrors = &sg9Rd
+var GetWorkspaceInstanceResponse_ProvisionState = &ssLgL
+var GetWorkspaceInstanceResponse_WorkspaceInstanceId = &skvZP
+var GetWorkspaceInstanceResponse_EC2ManagedInstance = &slqvf
+var GetWorkspaceInstanceResponse_BillingConfiguration = &smusB
+
+var ListInstanceTypesRequest = &s8Wfc
+var ListInstanceTypesRequest_MaxResults = &sJXqR
+var ListInstanceTypesRequest_NextToken = &slCDa
+var ListInstanceTypesRequest_InstanceConfigurationFilter = &s6Ola
+
+var ListInstanceTypesResponse = &sw66U
+var ListInstanceTypesResponse_InstanceTypes = &s0RS2
+var ListInstanceTypesResponse_NextToken = &slLfZ
+
+var ListRegionsRequest = &syDbt
+var ListRegionsRequest_MaxResults = &sJorm
+var ListRegionsRequest_NextToken = &sUvcC
+
+var ListRegionsResponse = &sHrRA
+var ListRegionsResponse_Regions = &sbLTz
+var ListRegionsResponse_NextToken = &s4aRB
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_WorkspaceInstanceId = &smdvX
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListWorkspaceInstancesRequest = &s0Oiv
+var ListWorkspaceInstancesRequest_ProvisionStates = &sYcI3
+var ListWorkspaceInstancesRequest_MaxResults = &sH2HO
+var ListWorkspaceInstancesRequest_NextToken = &sc6Dk
+
+var ListWorkspaceInstancesResponse = &syN0E
+var ListWorkspaceInstancesResponse_WorkspaceInstances = &sPh4E
+var ListWorkspaceInstancesResponse_NextToken = &sxjxf
+
+var ModifyVolumeRequest = &s7Tna
+var ModifyVolumeRequest_VolumeId = &sKrRD
+var ModifyVolumeRequest_SizeInGB = &sqanz
+var ModifyVolumeRequest_VolumeType = &snAz8
+var ModifyVolumeRequest_Iops = &sGoN5
+var ModifyVolumeRequest_Throughput = &s8ktz
+var ModifyVolumeRequest_ClientToken = &sQn30
+
+var ModifyVolumeResponse = &skYIx
+var ModifyVolumeResponse_VolumeId = &srj4I
+var ModifyVolumeResponse_TargetSize = &sY7nx
+var ModifyVolumeResponse_TargetVolumeType = &soW0M
+var ModifyVolumeResponse_TargetIops = &ssZ3m
+var ModifyVolumeResponse_TargetThroughput = &sCbcW
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_WorkspaceInstanceId = &shTV8
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_WorkspaceInstanceId = &s00Z0
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var EUCMIFrontendAPIService = &smithy.ServiceSchema{Schema: &sIJ2h, Version: "2022-07-26"}

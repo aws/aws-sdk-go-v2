@@ -7,1007 +7,872 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eDeleteSession                               smithy.SchemaExtensions
-	eGetSession                                  smithy.SchemaExtensions
-	ePostContent                                 smithy.SchemaExtensions
-	ePostText                                    smithy.SchemaExtensions
-	ePutSession                                  smithy.SchemaExtensions
-	e_AWSDeepSenseRunTimeService                 smithy.SchemaExtensions
-	e_Accept                                     smithy.SchemaExtensions
-	eActiveContext                               smithy.SchemaExtensions
-	eActiveContext_name                          smithy.SchemaExtensions
-	eActiveContext_timeToLive                    smithy.SchemaExtensions
-	eActiveContext_parameters                    smithy.SchemaExtensions
-	e_ActiveContextName                          smithy.SchemaExtensions
-	e_ActiveContextParametersMap                 smithy.SchemaExtensions
-	e_ActiveContextParametersMap_key             smithy.SchemaExtensions
-	e_ActiveContextParametersMap_value           smithy.SchemaExtensions
-	e_ActiveContextsList                         smithy.SchemaExtensions
-	e_ActiveContextsList_member                  smithy.SchemaExtensions
-	eActiveContextTimeToLive                     smithy.SchemaExtensions
-	eActiveContextTimeToLive_timeToLiveInSeconds smithy.SchemaExtensions
-	eActiveContextTimeToLive_turnsToLive         smithy.SchemaExtensions
-	e_ActiveContextTimeToLiveInSeconds           smithy.SchemaExtensions
-	e_ActiveContextTurnsToLive                   smithy.SchemaExtensions
-	eBadGatewayException                         smithy.SchemaExtensions
-	eBadGatewayException_Message                 smithy.SchemaExtensions
-	eBadRequestException                         smithy.SchemaExtensions
-	eBadRequestException_message                 smithy.SchemaExtensions
-	e_BlobStream                                 smithy.SchemaExtensions
-	e_BotAlias                                   smithy.SchemaExtensions
-	e_BotName                                    smithy.SchemaExtensions
-	e_BotVersion                                 smithy.SchemaExtensions
-	eButton                                      smithy.SchemaExtensions
-	eButton_text                                 smithy.SchemaExtensions
-	eButton_value                                smithy.SchemaExtensions
-	e_ButtonTextStringWithLength                 smithy.SchemaExtensions
-	e_ButtonValueStringWithLength                smithy.SchemaExtensions
-	eConfirmationStatus                          smithy.SchemaExtensions
-	eConfirmationStatus_NONE                     smithy.SchemaExtensions
-	eConfirmationStatus_CONFIRMED                smithy.SchemaExtensions
-	eConfirmationStatus_DENIED                   smithy.SchemaExtensions
-	eConflictException                           smithy.SchemaExtensions
-	eConflictException_message                   smithy.SchemaExtensions
-	eContentType                                 smithy.SchemaExtensions
-	eContentType_GENERIC                         smithy.SchemaExtensions
-	eDependencyFailedException                   smithy.SchemaExtensions
-	eDependencyFailedException_Message           smithy.SchemaExtensions
-	eDialogAction                                smithy.SchemaExtensions
-	eDialogAction_type                           smithy.SchemaExtensions
-	eDialogAction_intentName                     smithy.SchemaExtensions
-	eDialogAction_slots                          smithy.SchemaExtensions
-	eDialogAction_slotToElicit                   smithy.SchemaExtensions
-	eDialogAction_fulfillmentState               smithy.SchemaExtensions
-	eDialogAction_message                        smithy.SchemaExtensions
-	eDialogAction_messageFormat                  smithy.SchemaExtensions
-	eDialogActionType                            smithy.SchemaExtensions
-	eDialogActionType_ELICIT_INTENT              smithy.SchemaExtensions
-	eDialogActionType_CONFIRM_INTENT             smithy.SchemaExtensions
-	eDialogActionType_ELICIT_SLOT                smithy.SchemaExtensions
-	eDialogActionType_CLOSE                      smithy.SchemaExtensions
-	eDialogActionType_DELEGATE                   smithy.SchemaExtensions
-	eDialogState                                 smithy.SchemaExtensions
-	eDialogState_ELICIT_INTENT                   smithy.SchemaExtensions
-	eDialogState_CONFIRM_INTENT                  smithy.SchemaExtensions
-	eDialogState_ELICIT_SLOT                     smithy.SchemaExtensions
-	eDialogState_FULFILLED                       smithy.SchemaExtensions
-	eDialogState_READY_FOR_FULFILLMENT           smithy.SchemaExtensions
-	eDialogState_FAILED                          smithy.SchemaExtensions
-	e_Double                                     smithy.SchemaExtensions
-	e_ErrorMessage                               smithy.SchemaExtensions
-	eFulfillmentState                            smithy.SchemaExtensions
-	eFulfillmentState_FULFILLED                  smithy.SchemaExtensions
-	eFulfillmentState_FAILED                     smithy.SchemaExtensions
-	eFulfillmentState_READY_FOR_FULFILLMENT      smithy.SchemaExtensions
-	eGenericAttachment                           smithy.SchemaExtensions
-	eGenericAttachment_title                     smithy.SchemaExtensions
-	eGenericAttachment_subTitle                  smithy.SchemaExtensions
-	eGenericAttachment_attachmentLinkUrl         smithy.SchemaExtensions
-	eGenericAttachment_imageUrl                  smithy.SchemaExtensions
-	eGenericAttachment_buttons                   smithy.SchemaExtensions
-	e_genericAttachmentList                      smithy.SchemaExtensions
-	e_genericAttachmentList_member               smithy.SchemaExtensions
-	e_HttpContentType                            smithy.SchemaExtensions
-	eIntentConfidence                            smithy.SchemaExtensions
-	eIntentConfidence_score                      smithy.SchemaExtensions
-	e_IntentList                                 smithy.SchemaExtensions
-	e_IntentList_member                          smithy.SchemaExtensions
-	e_IntentName                                 smithy.SchemaExtensions
-	eIntentSummary                               smithy.SchemaExtensions
-	eIntentSummary_intentName                    smithy.SchemaExtensions
-	eIntentSummary_checkpointLabel               smithy.SchemaExtensions
-	eIntentSummary_slots                         smithy.SchemaExtensions
-	eIntentSummary_confirmationStatus            smithy.SchemaExtensions
-	eIntentSummary_dialogActionType              smithy.SchemaExtensions
-	eIntentSummary_fulfillmentState              smithy.SchemaExtensions
-	eIntentSummary_slotToElicit                  smithy.SchemaExtensions
-	e_IntentSummaryCheckpointLabel               smithy.SchemaExtensions
-	e_IntentSummaryList                          smithy.SchemaExtensions
-	e_IntentSummaryList_member                   smithy.SchemaExtensions
-	eInternalFailureException                    smithy.SchemaExtensions
-	eInternalFailureException_message            smithy.SchemaExtensions
-	eLimitExceededException                      smithy.SchemaExtensions
-	eLimitExceededException_retryAfterSeconds    smithy.SchemaExtensions
-	eLimitExceededException_message              smithy.SchemaExtensions
-	e_listOfButtons                              smithy.SchemaExtensions
-	e_listOfButtons_member                       smithy.SchemaExtensions
-	eLoopDetectedException                       smithy.SchemaExtensions
-	eLoopDetectedException_Message               smithy.SchemaExtensions
-	eMessageFormatType                           smithy.SchemaExtensions
-	eMessageFormatType_PLAIN_TEXT                smithy.SchemaExtensions
-	eMessageFormatType_CUSTOM_PAYLOAD            smithy.SchemaExtensions
-	eMessageFormatType_SSML                      smithy.SchemaExtensions
-	eMessageFormatType_COMPOSITE                 smithy.SchemaExtensions
-	eNotAcceptableException                      smithy.SchemaExtensions
-	eNotAcceptableException_message              smithy.SchemaExtensions
-	eNotFoundException                           smithy.SchemaExtensions
-	eNotFoundException_message                   smithy.SchemaExtensions
-	e_ParameterName                              smithy.SchemaExtensions
-	ePredictedIntent                             smithy.SchemaExtensions
-	ePredictedIntent_intentName                  smithy.SchemaExtensions
-	ePredictedIntent_nluIntentConfidence         smithy.SchemaExtensions
-	ePredictedIntent_slots                       smithy.SchemaExtensions
-	eRequestTimeoutException                     smithy.SchemaExtensions
-	eRequestTimeoutException_message             smithy.SchemaExtensions
-	eResponseCard                                smithy.SchemaExtensions
-	eResponseCard_version                        smithy.SchemaExtensions
-	eResponseCard_contentType                    smithy.SchemaExtensions
-	eResponseCard_genericAttachments             smithy.SchemaExtensions
-	e_SensitiveString                            smithy.SchemaExtensions
-	e_SensitiveStringUnbounded                   smithy.SchemaExtensions
-	e_SentimentLabel                             smithy.SchemaExtensions
-	eSentimentResponse                           smithy.SchemaExtensions
-	eSentimentResponse_sentimentLabel            smithy.SchemaExtensions
-	eSentimentResponse_sentimentScore            smithy.SchemaExtensions
-	e_SentimentScore                             smithy.SchemaExtensions
-	e_String                                     smithy.SchemaExtensions
-	e_StringMap                                  smithy.SchemaExtensions
-	e_StringMap_key                              smithy.SchemaExtensions
-	e_StringMap_value                            smithy.SchemaExtensions
-	e_StringUrlWithLength                        smithy.SchemaExtensions
-	e_StringWithLength                           smithy.SchemaExtensions
-	e_SynthesizedJsonActiveContextsString        smithy.SchemaExtensions
-	e_SynthesizedJsonAttributesString            smithy.SchemaExtensions
-	e_SynthesizedJsonString                      smithy.SchemaExtensions
-	e_Text                                       smithy.SchemaExtensions
-	eUnsupportedMediaTypeException               smithy.SchemaExtensions
-	eUnsupportedMediaTypeException_message       smithy.SchemaExtensions
-	e_UserId                                     smithy.SchemaExtensions
-	eDeleteSessionRequest                        smithy.SchemaExtensions
-	eDeleteSessionRequest_botName                smithy.SchemaExtensions
-	eDeleteSessionRequest_botAlias               smithy.SchemaExtensions
-	eDeleteSessionRequest_userId                 smithy.SchemaExtensions
-	eDeleteSessionResponse                       smithy.SchemaExtensions
-	eDeleteSessionResponse_botName               smithy.SchemaExtensions
-	eDeleteSessionResponse_botAlias              smithy.SchemaExtensions
-	eDeleteSessionResponse_userId                smithy.SchemaExtensions
-	eDeleteSessionResponse_sessionId             smithy.SchemaExtensions
-	eGetSessionRequest                           smithy.SchemaExtensions
-	eGetSessionRequest_botName                   smithy.SchemaExtensions
-	eGetSessionRequest_botAlias                  smithy.SchemaExtensions
-	eGetSessionRequest_userId                    smithy.SchemaExtensions
-	eGetSessionRequest_checkpointLabelFilter     smithy.SchemaExtensions
-	eGetSessionResponse                          smithy.SchemaExtensions
-	eGetSessionResponse_recentIntentSummaryView  smithy.SchemaExtensions
-	eGetSessionResponse_sessionAttributes        smithy.SchemaExtensions
-	eGetSessionResponse_sessionId                smithy.SchemaExtensions
-	eGetSessionResponse_dialogAction             smithy.SchemaExtensions
-	eGetSessionResponse_activeContexts           smithy.SchemaExtensions
-	ePostContentRequest                          smithy.SchemaExtensions
-	ePostContentRequest_botName                  smithy.SchemaExtensions
-	ePostContentRequest_botAlias                 smithy.SchemaExtensions
-	ePostContentRequest_userId                   smithy.SchemaExtensions
-	ePostContentRequest_sessionAttributes        smithy.SchemaExtensions
-	ePostContentRequest_requestAttributes        smithy.SchemaExtensions
-	ePostContentRequest_contentType              smithy.SchemaExtensions
-	ePostContentRequest_accept                   smithy.SchemaExtensions
-	ePostContentRequest_inputStream              smithy.SchemaExtensions
-	ePostContentRequest_activeContexts           smithy.SchemaExtensions
-	ePostContentResponse                         smithy.SchemaExtensions
-	ePostContentResponse_contentType             smithy.SchemaExtensions
-	ePostContentResponse_intentName              smithy.SchemaExtensions
-	ePostContentResponse_nluIntentConfidence     smithy.SchemaExtensions
-	ePostContentResponse_alternativeIntents      smithy.SchemaExtensions
-	ePostContentResponse_slots                   smithy.SchemaExtensions
-	ePostContentResponse_sessionAttributes       smithy.SchemaExtensions
-	ePostContentResponse_sentimentResponse       smithy.SchemaExtensions
-	ePostContentResponse_message                 smithy.SchemaExtensions
-	ePostContentResponse_encodedMessage          smithy.SchemaExtensions
-	ePostContentResponse_messageFormat           smithy.SchemaExtensions
-	ePostContentResponse_dialogState             smithy.SchemaExtensions
-	ePostContentResponse_slotToElicit            smithy.SchemaExtensions
-	ePostContentResponse_inputTranscript         smithy.SchemaExtensions
-	ePostContentResponse_encodedInputTranscript  smithy.SchemaExtensions
-	ePostContentResponse_audioStream             smithy.SchemaExtensions
-	ePostContentResponse_botVersion              smithy.SchemaExtensions
-	ePostContentResponse_sessionId               smithy.SchemaExtensions
-	ePostContentResponse_activeContexts          smithy.SchemaExtensions
-	ePostTextRequest                             smithy.SchemaExtensions
-	ePostTextRequest_botName                     smithy.SchemaExtensions
-	ePostTextRequest_botAlias                    smithy.SchemaExtensions
-	ePostTextRequest_userId                      smithy.SchemaExtensions
-	ePostTextRequest_sessionAttributes           smithy.SchemaExtensions
-	ePostTextRequest_requestAttributes           smithy.SchemaExtensions
-	ePostTextRequest_inputText                   smithy.SchemaExtensions
-	ePostTextRequest_activeContexts              smithy.SchemaExtensions
-	ePostTextResponse                            smithy.SchemaExtensions
-	ePostTextResponse_intentName                 smithy.SchemaExtensions
-	ePostTextResponse_nluIntentConfidence        smithy.SchemaExtensions
-	ePostTextResponse_alternativeIntents         smithy.SchemaExtensions
-	ePostTextResponse_slots                      smithy.SchemaExtensions
-	ePostTextResponse_sessionAttributes          smithy.SchemaExtensions
-	ePostTextResponse_message                    smithy.SchemaExtensions
-	ePostTextResponse_sentimentResponse          smithy.SchemaExtensions
-	ePostTextResponse_messageFormat              smithy.SchemaExtensions
-	ePostTextResponse_dialogState                smithy.SchemaExtensions
-	ePostTextResponse_slotToElicit               smithy.SchemaExtensions
-	ePostTextResponse_responseCard               smithy.SchemaExtensions
-	ePostTextResponse_sessionId                  smithy.SchemaExtensions
-	ePostTextResponse_botVersion                 smithy.SchemaExtensions
-	ePostTextResponse_activeContexts             smithy.SchemaExtensions
-	ePutSessionRequest                           smithy.SchemaExtensions
-	ePutSessionRequest_botName                   smithy.SchemaExtensions
-	ePutSessionRequest_botAlias                  smithy.SchemaExtensions
-	ePutSessionRequest_userId                    smithy.SchemaExtensions
-	ePutSessionRequest_sessionAttributes         smithy.SchemaExtensions
-	ePutSessionRequest_dialogAction              smithy.SchemaExtensions
-	ePutSessionRequest_recentIntentSummaryView   smithy.SchemaExtensions
-	ePutSessionRequest_accept                    smithy.SchemaExtensions
-	ePutSessionRequest_activeContexts            smithy.SchemaExtensions
-	ePutSessionResponse                          smithy.SchemaExtensions
-	ePutSessionResponse_contentType              smithy.SchemaExtensions
-	ePutSessionResponse_intentName               smithy.SchemaExtensions
-	ePutSessionResponse_slots                    smithy.SchemaExtensions
-	ePutSessionResponse_sessionAttributes        smithy.SchemaExtensions
-	ePutSessionResponse_message                  smithy.SchemaExtensions
-	ePutSessionResponse_encodedMessage           smithy.SchemaExtensions
-	ePutSessionResponse_messageFormat            smithy.SchemaExtensions
-	ePutSessionResponse_dialogState              smithy.SchemaExtensions
-	ePutSessionResponse_slotToElicit             smithy.SchemaExtensions
-	ePutSessionResponse_audioStream              smithy.SchemaExtensions
-	ePutSessionResponse_sessionId                smithy.SchemaExtensions
-	ePutSessionResponse_activeContexts           smithy.SchemaExtensions
+const ns = "com.amazonaws.lexruntimeservice"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iDeleteSession                        = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "DeleteSession"}
-	iGetSession                           = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "GetSession"}
-	iPostContent                          = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "PostContent"}
-	iPostText                             = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "PostText"}
-	iPutSession                           = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "PutSession"}
-	i_AWSDeepSenseRunTimeService          = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "AWSDeepSenseRunTimeService"}
-	i_Accept                              = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "Accept"}
-	iActiveContext                        = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "ActiveContext"}
-	i_ActiveContextName                   = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "ActiveContextName"}
-	i_ActiveContextParametersMap          = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "ActiveContextParametersMap"}
-	i_ActiveContextsList                  = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "ActiveContextsList"}
-	iActiveContextTimeToLive              = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "ActiveContextTimeToLive"}
-	i_ActiveContextTimeToLiveInSeconds    = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "ActiveContextTimeToLiveInSeconds"}
-	i_ActiveContextTurnsToLive            = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "ActiveContextTurnsToLive"}
-	iBadGatewayException                  = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "BadGatewayException"}
-	iBadRequestException                  = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "BadRequestException"}
-	i_BlobStream                          = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "BlobStream"}
-	i_BotAlias                            = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "BotAlias"}
-	i_BotName                             = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "BotName"}
-	i_BotVersion                          = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "BotVersion"}
-	iButton                               = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "Button"}
-	i_ButtonTextStringWithLength          = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "ButtonTextStringWithLength"}
-	i_ButtonValueStringWithLength         = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "ButtonValueStringWithLength"}
-	iConfirmationStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "ConfirmationStatus"}
-	iConflictException                    = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "ConflictException"}
-	iContentType                          = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "ContentType"}
-	iDependencyFailedException            = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "DependencyFailedException"}
-	iDialogAction                         = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "DialogAction"}
-	iDialogActionType                     = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "DialogActionType"}
-	iDialogState                          = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "DialogState"}
-	i_Double                              = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "Double"}
-	i_ErrorMessage                        = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "ErrorMessage"}
-	iFulfillmentState                     = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "FulfillmentState"}
-	iGenericAttachment                    = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "GenericAttachment"}
-	i_genericAttachmentList               = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "genericAttachmentList"}
-	i_HttpContentType                     = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "HttpContentType"}
-	iIntentConfidence                     = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "IntentConfidence"}
-	i_IntentList                          = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "IntentList"}
-	i_IntentName                          = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "IntentName"}
-	iIntentSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "IntentSummary"}
-	i_IntentSummaryCheckpointLabel        = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "IntentSummaryCheckpointLabel"}
-	i_IntentSummaryList                   = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "IntentSummaryList"}
-	iInternalFailureException             = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "InternalFailureException"}
-	iLimitExceededException               = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "LimitExceededException"}
-	i_listOfButtons                       = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "listOfButtons"}
-	iLoopDetectedException                = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "LoopDetectedException"}
-	iMessageFormatType                    = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "MessageFormatType"}
-	iNotAcceptableException               = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "NotAcceptableException"}
-	iNotFoundException                    = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "NotFoundException"}
-	i_ParameterName                       = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "ParameterName"}
-	iPredictedIntent                      = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "PredictedIntent"}
-	iRequestTimeoutException              = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "RequestTimeoutException"}
-	iResponseCard                         = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "ResponseCard"}
-	i_SensitiveString                     = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "SensitiveString"}
-	i_SensitiveStringUnbounded            = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "SensitiveStringUnbounded"}
-	i_SentimentLabel                      = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "SentimentLabel"}
-	iSentimentResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "SentimentResponse"}
-	i_SentimentScore                      = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "SentimentScore"}
-	i_String                              = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "String"}
-	i_StringMap                           = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "StringMap"}
-	i_StringUrlWithLength                 = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "StringUrlWithLength"}
-	i_StringWithLength                    = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "StringWithLength"}
-	i_SynthesizedJsonActiveContextsString = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "SynthesizedJsonActiveContextsString"}
-	i_SynthesizedJsonAttributesString     = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "SynthesizedJsonAttributesString"}
-	i_SynthesizedJsonString               = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "SynthesizedJsonString"}
-	i_Text                                = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "Text"}
-	iUnsupportedMediaTypeException        = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "UnsupportedMediaTypeException"}
-	i_UserId                              = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "UserId"}
-	iDeleteSessionRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "DeleteSessionRequest"}
-	iDeleteSessionResponse                = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "DeleteSessionResponse"}
-	iGetSessionRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "GetSessionRequest"}
-	iGetSessionResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "GetSessionResponse"}
-	iPostContentRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "PostContentRequest"}
-	iPostContentResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "PostContentResponse"}
-	iPostTextRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "PostTextRequest"}
-	iPostTextResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "PostTextResponse"}
-	iPutSessionRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "PutSessionRequest"}
-	iPutSessionResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.lexruntimeservice", Name: "PutSessionResponse"}
-	pUnit                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eSmbj,
+	edSlP,
+	eRbP5,
+	eEwdL,
+	eODGj,
+	eKtTR,
+	eFVTF,
+	eggsV, e9Hpb, ej7kf, ePOdE,
+	e93G7,
+	ea7hk, eyLg9, ec923,
+	eQlPQ, eZTpV,
+	eBFul, e8cgW, eqQ3Q,
+	epzjQ,
+	ePY7J,
+	e4w8B, e0MaF,
+	efMKj, e1v8B,
+	eHSE7,
+	eJ4eg,
+	e54Ni,
+	eYwZe,
+	eRKvY, eFwhI, eetbW,
+	ex9ty,
+	eZOKU,
+	eAJJy, el1Lb, eVJmp, epzBE,
+	erXRE, eXdI4,
+	eaCBn, e3Y6c,
+	e0hv6, e5lWR,
+	eBk5g, esYF6, eyaYT, exvqA, e9AYU, eP1vX, eDEBS, ePwRY,
+	ebkd3, eZoWw, eVfrF, eXoM6, eSFDw, eVSig,
+	ekVCu, eRavi, ektmZ, eLof0, e2FeZ, eEmLi, ecT0L,
+	ey7ad,
+	euPT3,
+	eBqOE, ehJeY, eZSC6, eEJbp,
+	edmNW, eXvnq, eyKRo, eNCJU, eGMk9, eQmyU,
+	esSVk, ez9n2,
+	eP80l,
+	et96Y, e6N4L,
+	eaVRD, eJswc,
+	e6O8r,
+	etPsp, eglXm, eYPTp, eXvOz, eCSti, ewT2D, eg2uu, etdQz,
+	e3PUl,
+	eiZHQ, egm5d,
+	eOYX5, eL8CD,
+	eeC8n, eyVI9, ejZ9s,
+	eAmxU, evK4R,
+	eGglP, eY081,
+	eq5N3, eZ0rF, eKX5n, ey3dJ, eHFII,
+	esPyY, ekleU,
+	eoXX2, eQXVR,
+	e7vPC,
+	eo6Ej, e7QiD, e08n6, ecpjy,
+	eZ02Y, eJs8n,
+	eWBLr, ePTsR, ehoCj, efCe6,
+	eoSOf,
+	e92MA,
+	eUO5z,
+	etf9b, ecvK6, exPg0,
+	eRA8L,
+	eLdlk,
+	e5fqj, eitSt, eSF18,
+	eIJmy,
+	eN9E4,
+	e3VFu,
+	e7Ezg,
+	e8xy6,
+	eCkTb,
+	eMLeR, eNPGF,
+	eS4SE,
+	exqCv, e3T1J, eXBh2, eaLtU,
+	ec8XO, eKIcl, eU6nN, eWV2B, eUiF5,
+	eNEXQ, eO9dk, e55lC, e9NRV, efjLj,
+	e1wt8, eay6p, e5HsS, eTeA3, eezQl, eeoBL,
+	ecEFg, emTMh, eHFev, eV8f1, eZ8ni, eKjiI, evwAZ, eu6t9, ekwGb, egP5m,
+	ePHNx, e2jTo, e189y, e6eB0, eIGUw, eEGlz, e2isb, e8dYl, eNSfV, ewoZC, eA2Be, enFbH, egzU0, e3zth, eL8At, eVZFz, eMPP7, eCvx2, e0r0X,
+	e8d2Q, e6IgP, e5Esv, eBdJL, eGlsQ, eWcNb, eo74C, e8E7M,
+	eN9T2, eL31p, eQ4B9, ecZBf, ehdIW, ehmZ8, e3ifB, eQTB6, eTjZq, eJCvm, elDnJ, eCHm2, eowmm, epObl, eTFot,
+	ez9Rr, e1lK3, eS4iO, e4DDH, eqk58, eECdT, efPX8, eEw1L, eMEH6,
+	ewckI, eXqYc, euuBx, eZgmB, eQHFX, eLCAe, eXp7Y, eL7Xa, ehcBa, enTDw, eTMRz, e81qy, e2L5V smithy.SchemaExtensions
+
+var iSmbj = n("DeleteSession")
+var idSlP = n("GetSession")
+var iRbP5 = n("PostContent")
+var iEwdL = n("PostText")
+var iODGj = n("PutSession")
+var iKtTR = n("AWSDeepSenseRunTimeService")
+var iFVTF = n("Accept")
+var iggsV = n("ActiveContext")
+var i93G7 = n("ActiveContextName")
+var ia7hk = n("ActiveContextParametersMap")
+var iQlPQ = n("ActiveContextsList")
+var iBFul = n("ActiveContextTimeToLive")
+var ipzjQ = n("ActiveContextTimeToLiveInSeconds")
+var iPY7J = n("ActiveContextTurnsToLive")
+var i4w8B = n("BadGatewayException")
+var ifMKj = n("BadRequestException")
+var iHSE7 = n("BlobStream")
+var iJ4eg = n("BotAlias")
+var i54Ni = n("BotName")
+var iYwZe = n("BotVersion")
+var iRKvY = n("Button")
+var ix9ty = n("ButtonTextStringWithLength")
+var iZOKU = n("ButtonValueStringWithLength")
+var iAJJy = n("ConfirmationStatus")
+var irXRE = n("ConflictException")
+var iaCBn = n("ContentType")
+var i0hv6 = n("DependencyFailedException")
+var iBk5g = n("DialogAction")
+var ibkd3 = n("DialogActionType")
+var ikVCu = n("DialogState")
+var iy7ad = n("Double")
+var iuPT3 = n("ErrorMessage")
+var iBqOE = n("FulfillmentState")
+var idmNW = n("GenericAttachment")
+var isSVk = n("genericAttachmentList")
+var iP80l = n("HttpContentType")
+var it96Y = n("IntentConfidence")
+var iaVRD = n("IntentList")
+var i6O8r = n("IntentName")
+var itPsp = n("IntentSummary")
+var i3PUl = n("IntentSummaryCheckpointLabel")
+var iiZHQ = n("IntentSummaryList")
+var iOYX5 = n("InternalFailureException")
+var ieC8n = n("LimitExceededException")
+var iAmxU = n("listOfButtons")
+var iGglP = n("LoopDetectedException")
+var iq5N3 = n("MessageFormatType")
+var isPyY = n("NotAcceptableException")
+var ioXX2 = n("NotFoundException")
+var i7vPC = n("ParameterName")
+var io6Ej = n("PredictedIntent")
+var iZ02Y = n("RequestTimeoutException")
+var iWBLr = n("ResponseCard")
+var ioSOf = n("SensitiveString")
+var i92MA = n("SensitiveStringUnbounded")
+var iUO5z = n("SentimentLabel")
+var itf9b = n("SentimentResponse")
+var iRA8L = n("SentimentScore")
+var iLdlk = n("String")
+var i5fqj = n("StringMap")
+var iIJmy = n("StringUrlWithLength")
+var iN9E4 = n("StringWithLength")
+var i3VFu = n("SynthesizedJsonActiveContextsString")
+var i7Ezg = n("SynthesizedJsonAttributesString")
+var i8xy6 = n("SynthesizedJsonString")
+var iCkTb = n("Text")
+var iMLeR = n("UnsupportedMediaTypeException")
+var iS4SE = n("UserId")
+var ixqCv = n("DeleteSessionRequest")
+var ic8XO = n("DeleteSessionResponse")
+var iNEXQ = n("GetSessionRequest")
+var i1wt8 = n("GetSessionResponse")
+var icEFg = n("PostContentRequest")
+var iPHNx = n("PostContentResponse")
+var i8d2Q = n("PostTextRequest")
+var iN9T2 = n("PostTextResponse")
+var iz9Rr = n("PutSessionRequest")
+var iwckI = n("PutSessionResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/bot/{botName}/alias/{botAlias}/user/{userId}/session",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/bot/{botName}/alias/{botAlias}/user/{userId}/session",
-	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/bot/{botName}/alias/{botAlias}/user/{userId}/content",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/bot/{botName}/alias/{botAlias}/user/{userId}/text",
+	URI:  "/bot/{botName}/alias/{botAlias}/user/{userId}/content",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/bot/{botName}/alias/{botAlias}/user/{userId}/text",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/bot/{botName}/alias/{botAlias}/user/{userId}/session",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 508}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 406}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40100}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 415}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "checkpointLabelFilter"}}, DirectMask: 0x10}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-session-attributes"}, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-request-attributes"}, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Accept"}}, DirectMask: 0x80}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-active-contexts"}, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-intent-name"}}, DirectMask: 0x80}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-nlu-intent-confidence"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-alternative-intents"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-slots"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-session-attributes"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-sentiment"}}, DirectMask: 0x80}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-message"}, &smithytraits.Sensitive{}}, DirectMask: 0x80}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-encoded-message"}, &smithytraits.Sensitive{}}, DirectMask: 0x80}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-message-format"}}, DirectMask: 0x80}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-dialog-state"}}, DirectMask: 0x80}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-slot-to-elicit"}}, DirectMask: 0x80}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-input-transcript"}}, DirectMask: 0x80}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-encoded-input-transcript"}, &smithytraits.Sensitive{}}, DirectMask: 0x80}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-bot-version"}}, DirectMask: 0x80}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-session-id"}}, DirectMask: 0x80}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 508}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 406}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40100}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 415}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "checkpointLabelFilter"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-session-attributes"}, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-request-attributes"}, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Accept"}}, DirectMask: 0x80}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-active-contexts"}, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-intent-name"}}, DirectMask: 0x80}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-nlu-intent-confidence"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-alternative-intents"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-slots"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-session-attributes"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x80}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-sentiment"}}, DirectMask: 0x80}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-message"}, &smithytraits.Sensitive{}}, DirectMask: 0x80}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-encoded-message"}, &smithytraits.Sensitive{}}, DirectMask: 0x80}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-message-format"}}, DirectMask: 0x80}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-dialog-state"}}, DirectMask: 0x80}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-slot-to-elicit"}}, DirectMask: 0x80}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-input-transcript"}}, DirectMask: 0x80}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-encoded-input-transcript"}, &smithytraits.Sensitive{}}, DirectMask: 0x80}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-bot-version"}}, DirectMask: 0x80}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lex-session-id"}}, DirectMask: 0x80}
 
-var mActiveContext = smithy.SchemaMembers{List: []*smithy.Schema{&sActiveContext_name, &sActiveContext_timeToLive, &sActiveContext_parameters}}
-var m_ActiveContextParametersMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActiveContextParametersMap_key, &s_ActiveContextParametersMap_value}}
-var m_ActiveContextsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActiveContextsList_member}}
-var mActiveContextTimeToLive = smithy.SchemaMembers{List: []*smithy.Schema{&sActiveContextTimeToLive_timeToLiveInSeconds, &sActiveContextTimeToLive_turnsToLive}}
-var mBadGatewayException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadGatewayException_Message}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_message}}
-var mButton = smithy.SchemaMembers{List: []*smithy.Schema{&sButton_text, &sButton_value}}
-var mConfirmationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sConfirmationStatus_NONE, &sConfirmationStatus_CONFIRMED, &sConfirmationStatus_DENIED}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mContentType = smithy.SchemaMembers{List: []*smithy.Schema{&sContentType_GENERIC}}
-var mDependencyFailedException = smithy.SchemaMembers{List: []*smithy.Schema{&sDependencyFailedException_Message}}
-var mDialogAction = smithy.SchemaMembers{List: []*smithy.Schema{&sDialogAction_type, &sDialogAction_intentName, &sDialogAction_slots, &sDialogAction_slotToElicit, &sDialogAction_fulfillmentState, &sDialogAction_message, &sDialogAction_messageFormat}}
-var mDialogActionType = smithy.SchemaMembers{List: []*smithy.Schema{&sDialogActionType_ELICIT_INTENT, &sDialogActionType_CONFIRM_INTENT, &sDialogActionType_ELICIT_SLOT, &sDialogActionType_CLOSE, &sDialogActionType_DELEGATE}}
-var mDialogState = smithy.SchemaMembers{List: []*smithy.Schema{&sDialogState_ELICIT_INTENT, &sDialogState_CONFIRM_INTENT, &sDialogState_ELICIT_SLOT, &sDialogState_FULFILLED, &sDialogState_READY_FOR_FULFILLMENT, &sDialogState_FAILED}}
-var mFulfillmentState = smithy.SchemaMembers{List: []*smithy.Schema{&sFulfillmentState_FULFILLED, &sFulfillmentState_FAILED, &sFulfillmentState_READY_FOR_FULFILLMENT}}
-var mGenericAttachment = smithy.SchemaMembers{List: []*smithy.Schema{&sGenericAttachment_title, &sGenericAttachment_subTitle, &sGenericAttachment_attachmentLinkUrl, &sGenericAttachment_imageUrl, &sGenericAttachment_buttons}}
-var m_genericAttachmentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_genericAttachmentList_member}}
-var mIntentConfidence = smithy.SchemaMembers{List: []*smithy.Schema{&sIntentConfidence_score}}
-var m_IntentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IntentList_member}}
-var mIntentSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sIntentSummary_intentName, &sIntentSummary_checkpointLabel, &sIntentSummary_slots, &sIntentSummary_confirmationStatus, &sIntentSummary_dialogActionType, &sIntentSummary_fulfillmentState, &sIntentSummary_slotToElicit}}
-var m_IntentSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IntentSummaryList_member}}
-var mInternalFailureException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalFailureException_message}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_retryAfterSeconds, &sLimitExceededException_message}}
-var m_listOfButtons = smithy.SchemaMembers{List: []*smithy.Schema{&s_listOfButtons_member}}
-var mLoopDetectedException = smithy.SchemaMembers{List: []*smithy.Schema{&sLoopDetectedException_Message}}
-var mMessageFormatType = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageFormatType_PLAIN_TEXT, &sMessageFormatType_CUSTOM_PAYLOAD, &sMessageFormatType_SSML, &sMessageFormatType_COMPOSITE}}
-var mNotAcceptableException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotAcceptableException_message}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_message}}
-var mPredictedIntent = smithy.SchemaMembers{List: []*smithy.Schema{&sPredictedIntent_intentName, &sPredictedIntent_nluIntentConfidence, &sPredictedIntent_slots}}
-var mRequestTimeoutException = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestTimeoutException_message}}
-var mResponseCard = smithy.SchemaMembers{List: []*smithy.Schema{&sResponseCard_version, &sResponseCard_contentType, &sResponseCard_genericAttachments}}
-var mSentimentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSentimentResponse_sentimentLabel, &sSentimentResponse_sentimentScore}}
-var m_StringMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringMap_key, &s_StringMap_value}}
-var mUnsupportedMediaTypeException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedMediaTypeException_message}}
-var mDeleteSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSessionRequest_botName, &sDeleteSessionRequest_botAlias, &sDeleteSessionRequest_userId}}
-var mDeleteSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSessionResponse_botName, &sDeleteSessionResponse_botAlias, &sDeleteSessionResponse_userId, &sDeleteSessionResponse_sessionId}}
-var mGetSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSessionRequest_botName, &sGetSessionRequest_botAlias, &sGetSessionRequest_userId, &sGetSessionRequest_checkpointLabelFilter}}
-var mGetSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSessionResponse_recentIntentSummaryView, &sGetSessionResponse_sessionAttributes, &sGetSessionResponse_sessionId, &sGetSessionResponse_dialogAction, &sGetSessionResponse_activeContexts}}
-var mPostContentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPostContentRequest_botName, &sPostContentRequest_botAlias, &sPostContentRequest_userId, &sPostContentRequest_sessionAttributes, &sPostContentRequest_requestAttributes, &sPostContentRequest_contentType, &sPostContentRequest_accept, &sPostContentRequest_inputStream, &sPostContentRequest_activeContexts}, Hash: &hPostContentRequest}
-var mPostContentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPostContentResponse_contentType, &sPostContentResponse_intentName, &sPostContentResponse_nluIntentConfidence, &sPostContentResponse_alternativeIntents, &sPostContentResponse_slots, &sPostContentResponse_sessionAttributes, &sPostContentResponse_sentimentResponse, &sPostContentResponse_message, &sPostContentResponse_encodedMessage, &sPostContentResponse_messageFormat, &sPostContentResponse_dialogState, &sPostContentResponse_slotToElicit, &sPostContentResponse_inputTranscript, &sPostContentResponse_encodedInputTranscript, &sPostContentResponse_audioStream, &sPostContentResponse_botVersion, &sPostContentResponse_sessionId, &sPostContentResponse_activeContexts}, Hash: &hPostContentResponse}
-var mPostTextRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPostTextRequest_botName, &sPostTextRequest_botAlias, &sPostTextRequest_userId, &sPostTextRequest_sessionAttributes, &sPostTextRequest_requestAttributes, &sPostTextRequest_inputText, &sPostTextRequest_activeContexts}}
-var mPostTextResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPostTextResponse_intentName, &sPostTextResponse_nluIntentConfidence, &sPostTextResponse_alternativeIntents, &sPostTextResponse_slots, &sPostTextResponse_sessionAttributes, &sPostTextResponse_message, &sPostTextResponse_sentimentResponse, &sPostTextResponse_messageFormat, &sPostTextResponse_dialogState, &sPostTextResponse_slotToElicit, &sPostTextResponse_responseCard, &sPostTextResponse_sessionId, &sPostTextResponse_botVersion, &sPostTextResponse_activeContexts}, Hash: &hPostTextResponse}
-var mPutSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSessionRequest_botName, &sPutSessionRequest_botAlias, &sPutSessionRequest_userId, &sPutSessionRequest_sessionAttributes, &sPutSessionRequest_dialogAction, &sPutSessionRequest_recentIntentSummaryView, &sPutSessionRequest_accept, &sPutSessionRequest_activeContexts}}
-var mPutSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSessionResponse_contentType, &sPutSessionResponse_intentName, &sPutSessionResponse_slots, &sPutSessionResponse_sessionAttributes, &sPutSessionResponse_message, &sPutSessionResponse_encodedMessage, &sPutSessionResponse_messageFormat, &sPutSessionResponse_dialogState, &sPutSessionResponse_slotToElicit, &sPutSessionResponse_audioStream, &sPutSessionResponse_sessionId, &sPutSessionResponse_activeContexts}, Hash: &hPutSessionResponse}
+var mggsV = l(&s9Hpb, &sj7kf, &sPOdE)
+var ma7hk = l(&syLg9, &sc923)
+var mQlPQ = l(&sZTpV)
+var mBFul = l(&s8cgW, &sqQ3Q)
+var m4w8B = l(&s0MaF)
+var mfMKj = l(&s1v8B)
+var mRKvY = l(&sFwhI, &setbW)
+var mAJJy = l(&sl1Lb, &sVJmp, &spzBE)
+var mrXRE = l(&sXdI4)
+var maCBn = l(&s3Y6c)
+var m0hv6 = l(&s5lWR)
+var mBk5g = l(&ssYF6, &syaYT, &sxvqA, &s9AYU, &sP1vX, &sDEBS, &sPwRY)
+var mbkd3 = l(&sZoWw, &sVfrF, &sXoM6, &sSFDw, &sVSig)
+var mkVCu = l(&sRavi, &sktmZ, &sLof0, &s2FeZ, &sEmLi, &scT0L)
+var mBqOE = l(&shJeY, &sZSC6, &sEJbp)
+var mdmNW = l(&sXvnq, &syKRo, &sNCJU, &sGMk9, &sQmyU)
+var msSVk = l(&sz9n2)
+var mt96Y = l(&s6N4L)
+var maVRD = l(&sJswc)
+var mtPsp = l(&sglXm, &sYPTp, &sXvOz, &sCSti, &swT2D, &sg2uu, &stdQz)
+var miZHQ = l(&sgm5d)
+var mOYX5 = l(&sL8CD)
+var meC8n = l(&syVI9, &sjZ9s)
+var mAmxU = l(&svK4R)
+var mGglP = l(&sY081)
+var mq5N3 = l(&sZ0rF, &sKX5n, &sy3dJ, &sHFII)
+var msPyY = l(&skleU)
+var moXX2 = l(&sQXVR)
+var mo6Ej = l(&s7QiD, &s08n6, &scpjy)
+var mZ02Y = l(&sJs8n)
+var mWBLr = l(&sPTsR, &shoCj, &sfCe6)
+var mtf9b = l(&scvK6, &sxPg0)
+var m5fqj = l(&sitSt, &sSF18)
+var mMLeR = l(&sNPGF)
+var mxqCv = l(&s3T1J, &sXBh2, &saLtU)
+var mc8XO = l(&sKIcl, &sU6nN, &sWV2B, &sUiF5)
+var mNEXQ = l(&sO9dk, &s55lC, &s9NRV, &sfjLj)
+var m1wt8 = l(&say6p, &s5HsS, &sTeA3, &sezQl, &seoBL)
+var mcEFg = lh(&hcEFg, &smTMh, &sHFev, &sV8f1, &sZ8ni, &sKjiI, &svwAZ, &su6t9, &skwGb, &sgP5m)
+var mPHNx = lh(&hPHNx, &s2jTo, &s189y, &s6eB0, &sIGUw, &sEGlz, &s2isb, &s8dYl, &sNSfV, &swoZC, &sA2Be, &snFbH, &sgzU0, &s3zth, &sL8At, &sVZFz, &sMPP7, &sCvx2, &s0r0X)
+var m8d2Q = l(&s6IgP, &s5Esv, &sBdJL, &sGlsQ, &sWcNb, &so74C, &s8E7M)
+var mN9T2 = lh(&hN9T2, &sL31p, &sQ4B9, &scZBf, &shdIW, &shmZ8, &s3ifB, &sQTB6, &sTjZq, &sJCvm, &slDnJ, &sCHm2, &sowmm, &spObl, &sTFot)
+var mz9Rr = l(&s1lK3, &sS4iO, &s4DDH, &sqk58, &sECdT, &sfPX8, &sEw1L, &sMEH6)
+var mwckI = lh(&hwckI, &sXqYc, &suuBx, &sZgmB, &sQHFX, &sLCAe, &sXp7Y, &sL7Xa, &shcBa, &snTDw, &sTMRz, &s81qy, &s2L5V)
 
-var hPostContentRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hcEFg = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	8, 0, 0, 0, 0, 0, 0, 9, 0, 4, 7, 0, 0, 0, 6, 1, 5, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 3, 2, 0,
 }}
-var hPostContentResponse = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hPHNx = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 4, 0, 0, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 0, 11, 0, 3, 0, 16, 10, 6, 9, 0,
 	0, 18, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 8, 15, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 17, 14, 0, 5, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hPostTextResponse = smithy.MemberHash{Seed: 21, Slots: []uint16{
+var hN9T2 = smithy.MemberHash{Seed: 21, Slots: []uint16{
 	0, 0, 0, 13, 3, 0, 0, 1, 0, 12, 0, 10, 14, 0, 0, 0, 8, 4, 0, 0, 7, 2, 9, 11,
 	0, 0, 0, 5, 0, 6, 0, 0,
 }}
-var hPutSessionResponse = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hwckI = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 12, 5, 0, 0, 0, 6, 0, 2, 4, 0, 0, 9, 0, 0, 0, 0, 7, 1, 8, 0, 11, 0, 0,
 	0, 0, 0, 0, 0, 10, 0, 3,
 }}
 
-var sDeleteSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSession, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSession})
-var sGetSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSession, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetSession})
-var sPostContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostContent, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &ePostContent})
-var sPostText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostText, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &ePostText})
-var sPutSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSession, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &ePutSession})
-var s_AWSDeepSenseRunTimeService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSDeepSenseRunTimeService, Type: smithy.ShapeTypeService, Ext: &e_AWSDeepSenseRunTimeService})
-var s_Accept = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Accept, Type: smithy.ShapeTypeString, Ext: &e_Accept})
-var sActiveContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActiveContext, Members: &mActiveContext, Type: smithy.ShapeTypeStructure, Ext: &eActiveContext})
-var sActiveContext_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ActiveContextName, Type: smithy.ShapeTypeString, Ext: &eActiveContext_name})
-var sActiveContext_timeToLive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeToLive", ID: &iActiveContextTimeToLive, Members: &mActiveContextTimeToLive, Type: smithy.ShapeTypeStructure, Ext: &eActiveContext_timeToLive})
-var sActiveContext_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &i_ActiveContextParametersMap, Members: &m_ActiveContextParametersMap, Type: smithy.ShapeTypeMap, Ext: &eActiveContext_parameters})
-var s_ActiveContextName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActiveContextName, Type: smithy.ShapeTypeString, Ext: &e_ActiveContextName})
-var s_ActiveContextParametersMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActiveContextParametersMap, Members: &m_ActiveContextParametersMap, Type: smithy.ShapeTypeMap, Ext: &e_ActiveContextParametersMap})
-var s_ActiveContextParametersMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &e_ActiveContextParametersMap_key})
-var s_ActiveContextParametersMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_Text, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &e_ActiveContextParametersMap_value})
-var s_ActiveContextsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActiveContextsList, Members: &m_ActiveContextsList, Traits: &t6, Type: smithy.ShapeTypeList, Ext: &e_ActiveContextsList})
-var s_ActiveContextsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iActiveContext, Members: &mActiveContext, Type: smithy.ShapeTypeStructure, Ext: &e_ActiveContextsList_member})
-var sActiveContextTimeToLive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActiveContextTimeToLive, Members: &mActiveContextTimeToLive, Type: smithy.ShapeTypeStructure, Ext: &eActiveContextTimeToLive})
-var sActiveContextTimeToLive_timeToLiveInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeToLiveInSeconds", ID: &i_ActiveContextTimeToLiveInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eActiveContextTimeToLive_timeToLiveInSeconds})
-var sActiveContextTimeToLive_turnsToLive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "turnsToLive", ID: &i_ActiveContextTurnsToLive, Type: smithy.ShapeTypeInteger, Ext: &eActiveContextTimeToLive_turnsToLive})
-var s_ActiveContextTimeToLiveInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActiveContextTimeToLiveInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_ActiveContextTimeToLiveInSeconds})
-var s_ActiveContextTurnsToLive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActiveContextTurnsToLive, Type: smithy.ShapeTypeInteger, Ext: &e_ActiveContextTurnsToLive})
-var sBadGatewayException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadGatewayException, Members: &mBadGatewayException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eBadGatewayException})
-var sBadGatewayException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eBadGatewayException_Message})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_message})
-var s_BlobStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlobStream, Traits: &t9, Type: smithy.ShapeTypeBlob, Ext: &e_BlobStream})
-var s_BotAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BotAlias, Type: smithy.ShapeTypeString, Ext: &e_BotAlias})
-var s_BotName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &e_BotName})
-var s_BotVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BotVersion, Type: smithy.ShapeTypeString, Ext: &e_BotVersion})
-var sButton = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iButton, Members: &mButton, Type: smithy.ShapeTypeStructure, Ext: &eButton})
-var sButton_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &i_ButtonTextStringWithLength, Type: smithy.ShapeTypeString, Ext: &eButton_text})
-var sButton_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ButtonValueStringWithLength, Type: smithy.ShapeTypeString, Ext: &eButton_value})
-var s_ButtonTextStringWithLength = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ButtonTextStringWithLength, Type: smithy.ShapeTypeString, Ext: &e_ButtonTextStringWithLength})
-var s_ButtonValueStringWithLength = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ButtonValueStringWithLength, Type: smithy.ShapeTypeString, Ext: &e_ButtonValueStringWithLength})
-var sConfirmationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfirmationStatus, Members: &mConfirmationStatus, Type: smithy.ShapeTypeEnum, Ext: &eConfirmationStatus})
-var sConfirmationStatus_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfirmationStatus_NONE})
-var sConfirmationStatus_CONFIRMED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONFIRMED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfirmationStatus_CONFIRMED})
-var sConfirmationStatus_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfirmationStatus_DENIED})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sContentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentType, Members: &mContentType, Type: smithy.ShapeTypeEnum, Ext: &eContentType})
-var sContentType_GENERIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENERIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentType_GENERIC})
-var sDependencyFailedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDependencyFailedException, Members: &mDependencyFailedException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eDependencyFailedException})
-var sDependencyFailedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDependencyFailedException_Message})
-var sDialogAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDialogAction, Members: &mDialogAction, Type: smithy.ShapeTypeStructure, Ext: &eDialogAction})
-var sDialogAction_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iDialogActionType, Members: &mDialogActionType, Type: smithy.ShapeTypeEnum, Ext: &eDialogAction_type})
-var sDialogAction_intentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intentName", ID: &i_IntentName, Type: smithy.ShapeTypeString, Ext: &eDialogAction_intentName})
-var sDialogAction_slots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slots", ID: &i_StringMap, Members: &m_StringMap, Traits: &t5, Type: smithy.ShapeTypeMap, Ext: &eDialogAction_slots})
-var sDialogAction_slotToElicit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotToElicit", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDialogAction_slotToElicit})
-var sDialogAction_fulfillmentState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentState", ID: &iFulfillmentState, Members: &mFulfillmentState, Type: smithy.ShapeTypeEnum, Ext: &eDialogAction_fulfillmentState})
-var sDialogAction_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_Text, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &eDialogAction_message})
-var sDialogAction_messageFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageFormat", ID: &iMessageFormatType, Members: &mMessageFormatType, Type: smithy.ShapeTypeEnum, Ext: &eDialogAction_messageFormat})
-var sDialogActionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDialogActionType, Members: &mDialogActionType, Type: smithy.ShapeTypeEnum, Ext: &eDialogActionType})
-var sDialogActionType_ELICIT_INTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELICIT_INTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDialogActionType_ELICIT_INTENT})
-var sDialogActionType_CONFIRM_INTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONFIRM_INTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDialogActionType_CONFIRM_INTENT})
-var sDialogActionType_ELICIT_SLOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELICIT_SLOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDialogActionType_ELICIT_SLOT})
-var sDialogActionType_CLOSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDialogActionType_CLOSE})
-var sDialogActionType_DELEGATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELEGATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDialogActionType_DELEGATE})
-var sDialogState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDialogState, Members: &mDialogState, Type: smithy.ShapeTypeEnum, Ext: &eDialogState})
-var sDialogState_ELICIT_INTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELICIT_INTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDialogState_ELICIT_INTENT})
-var sDialogState_CONFIRM_INTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONFIRM_INTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDialogState_CONFIRM_INTENT})
-var sDialogState_ELICIT_SLOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELICIT_SLOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDialogState_ELICIT_SLOT})
-var sDialogState_FULFILLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULFILLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDialogState_FULFILLED})
-var sDialogState_READY_FOR_FULFILLMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READY_FOR_FULFILLMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDialogState_READY_FOR_FULFILLMENT})
-var sDialogState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDialogState_FAILED})
-var s_Double = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &e_Double})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sFulfillmentState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFulfillmentState, Members: &mFulfillmentState, Type: smithy.ShapeTypeEnum, Ext: &eFulfillmentState})
-var sFulfillmentState_FULFILLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULFILLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentState_FULFILLED})
-var sFulfillmentState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentState_FAILED})
-var sFulfillmentState_READY_FOR_FULFILLMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READY_FOR_FULFILLMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentState_READY_FOR_FULFILLMENT})
-var sGenericAttachment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenericAttachment, Members: &mGenericAttachment, Type: smithy.ShapeTypeStructure, Ext: &eGenericAttachment})
-var sGenericAttachment_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_StringWithLength, Type: smithy.ShapeTypeString, Ext: &eGenericAttachment_title})
-var sGenericAttachment_subTitle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subTitle", ID: &i_StringWithLength, Type: smithy.ShapeTypeString, Ext: &eGenericAttachment_subTitle})
-var sGenericAttachment_attachmentLinkUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachmentLinkUrl", ID: &i_StringUrlWithLength, Type: smithy.ShapeTypeString, Ext: &eGenericAttachment_attachmentLinkUrl})
-var sGenericAttachment_imageUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageUrl", ID: &i_StringUrlWithLength, Type: smithy.ShapeTypeString, Ext: &eGenericAttachment_imageUrl})
-var sGenericAttachment_buttons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buttons", ID: &i_listOfButtons, Members: &m_listOfButtons, Type: smithy.ShapeTypeList, Ext: &eGenericAttachment_buttons})
-var s_genericAttachmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_genericAttachmentList, Members: &m_genericAttachmentList, Type: smithy.ShapeTypeList, Ext: &e_genericAttachmentList})
-var s_genericAttachmentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGenericAttachment, Members: &mGenericAttachment, Type: smithy.ShapeTypeStructure, Ext: &e_genericAttachmentList_member})
-var s_HttpContentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HttpContentType, Type: smithy.ShapeTypeString, Ext: &e_HttpContentType})
-var sIntentConfidence = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIntentConfidence, Members: &mIntentConfidence, Type: smithy.ShapeTypeStructure, Ext: &eIntentConfidence})
-var sIntentConfidence_score = smithy.NewStaticSchema(smithy.StaticSchema{Member: "score", ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &eIntentConfidence_score})
-var s_IntentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntentList, Members: &m_IntentList, Type: smithy.ShapeTypeList, Ext: &e_IntentList})
-var s_IntentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPredictedIntent, Members: &mPredictedIntent, Type: smithy.ShapeTypeStructure, Ext: &e_IntentList_member})
-var s_IntentName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntentName, Type: smithy.ShapeTypeString, Ext: &e_IntentName})
-var sIntentSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIntentSummary, Members: &mIntentSummary, Type: smithy.ShapeTypeStructure, Ext: &eIntentSummary})
-var sIntentSummary_intentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intentName", ID: &i_IntentName, Type: smithy.ShapeTypeString, Ext: &eIntentSummary_intentName})
-var sIntentSummary_checkpointLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkpointLabel", ID: &i_IntentSummaryCheckpointLabel, Type: smithy.ShapeTypeString, Ext: &eIntentSummary_checkpointLabel})
-var sIntentSummary_slots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slots", ID: &i_StringMap, Members: &m_StringMap, Traits: &t5, Type: smithy.ShapeTypeMap, Ext: &eIntentSummary_slots})
-var sIntentSummary_confirmationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "confirmationStatus", ID: &iConfirmationStatus, Members: &mConfirmationStatus, Type: smithy.ShapeTypeEnum, Ext: &eIntentSummary_confirmationStatus})
-var sIntentSummary_dialogActionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialogActionType", ID: &iDialogActionType, Members: &mDialogActionType, Type: smithy.ShapeTypeEnum, Ext: &eIntentSummary_dialogActionType})
-var sIntentSummary_fulfillmentState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentState", ID: &iFulfillmentState, Members: &mFulfillmentState, Type: smithy.ShapeTypeEnum, Ext: &eIntentSummary_fulfillmentState})
-var sIntentSummary_slotToElicit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotToElicit", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eIntentSummary_slotToElicit})
-var s_IntentSummaryCheckpointLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntentSummaryCheckpointLabel, Type: smithy.ShapeTypeString, Ext: &e_IntentSummaryCheckpointLabel})
-var s_IntentSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntentSummaryList, Members: &m_IntentSummaryList, Type: smithy.ShapeTypeList, Ext: &e_IntentSummaryList})
-var s_IntentSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIntentSummary, Members: &mIntentSummary, Type: smithy.ShapeTypeStructure, Ext: &e_IntentSummaryList_member})
-var sInternalFailureException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalFailureException, Members: &mInternalFailureException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eInternalFailureException})
-var sInternalFailureException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalFailureException_message})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &i_String, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_retryAfterSeconds})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var s_listOfButtons = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_listOfButtons, Members: &m_listOfButtons, Type: smithy.ShapeTypeList, Ext: &e_listOfButtons})
-var s_listOfButtons_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iButton, Members: &mButton, Type: smithy.ShapeTypeStructure, Ext: &e_listOfButtons_member})
-var sLoopDetectedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoopDetectedException, Members: &mLoopDetectedException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eLoopDetectedException})
-var sLoopDetectedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLoopDetectedException_Message})
-var sMessageFormatType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageFormatType, Members: &mMessageFormatType, Type: smithy.ShapeTypeEnum, Ext: &eMessageFormatType})
-var sMessageFormatType_PLAIN_TEXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PLAIN_TEXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMessageFormatType_PLAIN_TEXT})
-var sMessageFormatType_CUSTOM_PAYLOAD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM_PAYLOAD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMessageFormatType_CUSTOM_PAYLOAD})
-var sMessageFormatType_SSML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMessageFormatType_SSML})
-var sMessageFormatType_COMPOSITE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPOSITE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMessageFormatType_COMPOSITE})
-var sNotAcceptableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotAcceptableException, Members: &mNotAcceptableException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eNotAcceptableException})
-var sNotAcceptableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNotAcceptableException_message})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_message})
-var s_ParameterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &e_ParameterName})
-var sPredictedIntent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredictedIntent, Members: &mPredictedIntent, Type: smithy.ShapeTypeStructure, Ext: &ePredictedIntent})
-var sPredictedIntent_intentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intentName", ID: &i_IntentName, Type: smithy.ShapeTypeString, Ext: &ePredictedIntent_intentName})
-var sPredictedIntent_nluIntentConfidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nluIntentConfidence", ID: &iIntentConfidence, Members: &mIntentConfidence, Type: smithy.ShapeTypeStructure, Ext: &ePredictedIntent_nluIntentConfidence})
-var sPredictedIntent_slots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slots", ID: &i_StringMap, Members: &m_StringMap, Traits: &t5, Type: smithy.ShapeTypeMap, Ext: &ePredictedIntent_slots})
-var sRequestTimeoutException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestTimeoutException, Members: &mRequestTimeoutException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eRequestTimeoutException})
-var sRequestTimeoutException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eRequestTimeoutException_message})
-var sResponseCard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponseCard, Members: &mResponseCard, Type: smithy.ShapeTypeStructure, Ext: &eResponseCard})
-var sResponseCard_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResponseCard_version})
-var sResponseCard_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &iContentType, Members: &mContentType, Type: smithy.ShapeTypeEnum, Ext: &eResponseCard_contentType})
-var sResponseCard_genericAttachments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "genericAttachments", ID: &i_genericAttachmentList, Members: &m_genericAttachmentList, Type: smithy.ShapeTypeList, Ext: &eResponseCard_genericAttachments})
-var s_SensitiveString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveString, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &e_SensitiveString})
-var s_SensitiveStringUnbounded = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveStringUnbounded, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &e_SensitiveStringUnbounded})
-var s_SentimentLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SentimentLabel, Type: smithy.ShapeTypeString, Ext: &e_SentimentLabel})
-var sSentimentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSentimentResponse, Members: &mSentimentResponse, Type: smithy.ShapeTypeStructure, Ext: &eSentimentResponse})
-var sSentimentResponse_sentimentLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sentimentLabel", ID: &i_SentimentLabel, Type: smithy.ShapeTypeString, Ext: &eSentimentResponse_sentimentLabel})
-var sSentimentResponse_sentimentScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sentimentScore", ID: &i_SentimentScore, Type: smithy.ShapeTypeString, Ext: &eSentimentResponse_sentimentScore})
-var s_SentimentScore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SentimentScore, Type: smithy.ShapeTypeString, Ext: &e_SentimentScore})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_StringMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringMap, Members: &m_StringMap, Traits: &t6, Type: smithy.ShapeTypeMap, Ext: &e_StringMap})
-var s_StringMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_StringMap_key})
-var s_StringMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_StringMap_value})
-var s_StringUrlWithLength = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringUrlWithLength, Type: smithy.ShapeTypeString, Ext: &e_StringUrlWithLength})
-var s_StringWithLength = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringWithLength, Type: smithy.ShapeTypeString, Ext: &e_StringWithLength})
-var s_SynthesizedJsonActiveContextsString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SynthesizedJsonActiveContextsString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &e_SynthesizedJsonActiveContextsString})
-var s_SynthesizedJsonAttributesString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SynthesizedJsonAttributesString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &e_SynthesizedJsonAttributesString})
-var s_SynthesizedJsonString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SynthesizedJsonString, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &e_SynthesizedJsonString})
-var s_Text = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Text, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &e_Text})
-var sUnsupportedMediaTypeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedMediaTypeException, Members: &mUnsupportedMediaTypeException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedMediaTypeException})
-var sUnsupportedMediaTypeException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUnsupportedMediaTypeException_message})
-var s_UserId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &e_UserId})
-var sDeleteSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSessionRequest, Members: &mDeleteSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSessionRequest})
-var sDeleteSessionRequest_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDeleteSessionRequest_botName})
-var sDeleteSessionRequest_botAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botAlias", ID: &i_BotAlias, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDeleteSessionRequest_botAlias})
-var sDeleteSessionRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDeleteSessionRequest_userId})
-var sDeleteSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSessionResponse, Members: &mDeleteSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSessionResponse})
-var sDeleteSessionResponse_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &eDeleteSessionResponse_botName})
-var sDeleteSessionResponse_botAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botAlias", ID: &i_BotAlias, Type: smithy.ShapeTypeString, Ext: &eDeleteSessionResponse_botAlias})
-var sDeleteSessionResponse_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &eDeleteSessionResponse_userId})
-var sDeleteSessionResponse_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDeleteSessionResponse_sessionId})
-var sGetSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionRequest, Members: &mGetSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionRequest})
-var sGetSessionRequest_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eGetSessionRequest_botName})
-var sGetSessionRequest_botAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botAlias", ID: &i_BotAlias, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eGetSessionRequest_botAlias})
-var sGetSessionRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eGetSessionRequest_userId})
-var sGetSessionRequest_checkpointLabelFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkpointLabelFilter", ID: &i_IntentSummaryCheckpointLabel, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eGetSessionRequest_checkpointLabelFilter})
-var sGetSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionResponse, Members: &mGetSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionResponse})
-var sGetSessionResponse_recentIntentSummaryView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recentIntentSummaryView", ID: &i_IntentSummaryList, Members: &m_IntentSummaryList, Type: smithy.ShapeTypeList, Ext: &eGetSessionResponse_recentIntentSummaryView})
-var sGetSessionResponse_sessionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionAttributes", ID: &i_StringMap, Members: &m_StringMap, Traits: &t5, Type: smithy.ShapeTypeMap, Ext: &eGetSessionResponse_sessionAttributes})
-var sGetSessionResponse_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_sessionId})
-var sGetSessionResponse_dialogAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialogAction", ID: &iDialogAction, Members: &mDialogAction, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionResponse_dialogAction})
-var sGetSessionResponse_activeContexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activeContexts", ID: &i_ActiveContextsList, Members: &m_ActiveContextsList, Traits: &t5, Type: smithy.ShapeTypeList, Ext: &eGetSessionResponse_activeContexts})
-var sPostContentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostContentRequest, Members: &mPostContentRequest, Type: smithy.ShapeTypeStructure, Ext: &ePostContentRequest})
-var sPostContentRequest_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePostContentRequest_botName})
-var sPostContentRequest_botAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botAlias", ID: &i_BotAlias, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePostContentRequest_botAlias})
-var sPostContentRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePostContentRequest_userId})
-var sPostContentRequest_sessionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionAttributes", ID: &i_SynthesizedJsonAttributesString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &ePostContentRequest_sessionAttributes})
-var sPostContentRequest_requestAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestAttributes", ID: &i_SynthesizedJsonAttributesString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &ePostContentRequest_requestAttributes})
-var sPostContentRequest_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &i_HttpContentType, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &ePostContentRequest_contentType})
-var sPostContentRequest_accept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accept", ID: &i_Accept, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &ePostContentRequest_accept})
-var sPostContentRequest_inputStream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputStream", ID: &i_BlobStream, Traits: &t28, Type: smithy.ShapeTypeBlob, Ext: &ePostContentRequest_inputStream})
-var sPostContentRequest_activeContexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activeContexts", ID: &i_SynthesizedJsonActiveContextsString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &ePostContentRequest_activeContexts})
-var sPostContentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostContentResponse, Members: &mPostContentResponse, Type: smithy.ShapeTypeStructure, Ext: &ePostContentResponse})
-var sPostContentResponse_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &i_HttpContentType, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &ePostContentResponse_contentType})
-var sPostContentResponse_intentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intentName", ID: &i_IntentName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &ePostContentResponse_intentName})
-var sPostContentResponse_nluIntentConfidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nluIntentConfidence", ID: &i_SynthesizedJsonString, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &ePostContentResponse_nluIntentConfidence})
-var sPostContentResponse_alternativeIntents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alternativeIntents", ID: &i_SynthesizedJsonString, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &ePostContentResponse_alternativeIntents})
-var sPostContentResponse_slots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slots", ID: &i_SynthesizedJsonString, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &ePostContentResponse_slots})
-var sPostContentResponse_sessionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionAttributes", ID: &i_SynthesizedJsonString, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &ePostContentResponse_sessionAttributes})
-var sPostContentResponse_sentimentResponse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sentimentResponse", ID: &i_String, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &ePostContentResponse_sentimentResponse})
-var sPostContentResponse_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_Text, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &ePostContentResponse_message})
-var sPostContentResponse_encodedMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encodedMessage", ID: &i_SensitiveString, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &ePostContentResponse_encodedMessage})
-var sPostContentResponse_messageFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageFormat", ID: &iMessageFormatType, Members: &mMessageFormatType, Traits: &t38, Type: smithy.ShapeTypeEnum, Ext: &ePostContentResponse_messageFormat})
-var sPostContentResponse_dialogState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialogState", ID: &iDialogState, Members: &mDialogState, Traits: &t39, Type: smithy.ShapeTypeEnum, Ext: &ePostContentResponse_dialogState})
-var sPostContentResponse_slotToElicit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotToElicit", ID: &i_String, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &ePostContentResponse_slotToElicit})
-var sPostContentResponse_inputTranscript = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputTranscript", ID: &i_String, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &ePostContentResponse_inputTranscript})
-var sPostContentResponse_encodedInputTranscript = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encodedInputTranscript", ID: &i_SensitiveStringUnbounded, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &ePostContentResponse_encodedInputTranscript})
-var sPostContentResponse_audioStream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "audioStream", ID: &i_BlobStream, Traits: &t28, Type: smithy.ShapeTypeBlob, Ext: &ePostContentResponse_audioStream})
-var sPostContentResponse_botVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botVersion", ID: &i_BotVersion, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &ePostContentResponse_botVersion})
-var sPostContentResponse_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_String, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &ePostContentResponse_sessionId})
-var sPostContentResponse_activeContexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activeContexts", ID: &i_SynthesizedJsonActiveContextsString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &ePostContentResponse_activeContexts})
-var sPostTextRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostTextRequest, Members: &mPostTextRequest, Type: smithy.ShapeTypeStructure, Ext: &ePostTextRequest})
-var sPostTextRequest_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePostTextRequest_botName})
-var sPostTextRequest_botAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botAlias", ID: &i_BotAlias, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePostTextRequest_botAlias})
-var sPostTextRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePostTextRequest_userId})
-var sPostTextRequest_sessionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionAttributes", ID: &i_StringMap, Members: &m_StringMap, Traits: &t5, Type: smithy.ShapeTypeMap, Ext: &ePostTextRequest_sessionAttributes})
-var sPostTextRequest_requestAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestAttributes", ID: &i_StringMap, Members: &m_StringMap, Traits: &t5, Type: smithy.ShapeTypeMap, Ext: &ePostTextRequest_requestAttributes})
-var sPostTextRequest_inputText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputText", ID: &i_Text, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &ePostTextRequest_inputText})
-var sPostTextRequest_activeContexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activeContexts", ID: &i_ActiveContextsList, Members: &m_ActiveContextsList, Traits: &t5, Type: smithy.ShapeTypeList, Ext: &ePostTextRequest_activeContexts})
-var sPostTextResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostTextResponse, Members: &mPostTextResponse, Type: smithy.ShapeTypeStructure, Ext: &ePostTextResponse})
-var sPostTextResponse_intentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intentName", ID: &i_IntentName, Type: smithy.ShapeTypeString, Ext: &ePostTextResponse_intentName})
-var sPostTextResponse_nluIntentConfidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nluIntentConfidence", ID: &iIntentConfidence, Members: &mIntentConfidence, Type: smithy.ShapeTypeStructure, Ext: &ePostTextResponse_nluIntentConfidence})
-var sPostTextResponse_alternativeIntents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alternativeIntents", ID: &i_IntentList, Members: &m_IntentList, Type: smithy.ShapeTypeList, Ext: &ePostTextResponse_alternativeIntents})
-var sPostTextResponse_slots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slots", ID: &i_StringMap, Members: &m_StringMap, Traits: &t5, Type: smithy.ShapeTypeMap, Ext: &ePostTextResponse_slots})
-var sPostTextResponse_sessionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionAttributes", ID: &i_StringMap, Members: &m_StringMap, Traits: &t5, Type: smithy.ShapeTypeMap, Ext: &ePostTextResponse_sessionAttributes})
-var sPostTextResponse_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_Text, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &ePostTextResponse_message})
-var sPostTextResponse_sentimentResponse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sentimentResponse", ID: &iSentimentResponse, Members: &mSentimentResponse, Type: smithy.ShapeTypeStructure, Ext: &ePostTextResponse_sentimentResponse})
-var sPostTextResponse_messageFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageFormat", ID: &iMessageFormatType, Members: &mMessageFormatType, Type: smithy.ShapeTypeEnum, Ext: &ePostTextResponse_messageFormat})
-var sPostTextResponse_dialogState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialogState", ID: &iDialogState, Members: &mDialogState, Type: smithy.ShapeTypeEnum, Ext: &ePostTextResponse_dialogState})
-var sPostTextResponse_slotToElicit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotToElicit", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePostTextResponse_slotToElicit})
-var sPostTextResponse_responseCard = smithy.NewStaticSchema(smithy.StaticSchema{Member: "responseCard", ID: &iResponseCard, Members: &mResponseCard, Type: smithy.ShapeTypeStructure, Ext: &ePostTextResponse_responseCard})
-var sPostTextResponse_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePostTextResponse_sessionId})
-var sPostTextResponse_botVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botVersion", ID: &i_BotVersion, Type: smithy.ShapeTypeString, Ext: &ePostTextResponse_botVersion})
-var sPostTextResponse_activeContexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activeContexts", ID: &i_ActiveContextsList, Members: &m_ActiveContextsList, Traits: &t5, Type: smithy.ShapeTypeList, Ext: &ePostTextResponse_activeContexts})
-var sPutSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSessionRequest, Members: &mPutSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutSessionRequest})
-var sPutSessionRequest_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePutSessionRequest_botName})
-var sPutSessionRequest_botAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botAlias", ID: &i_BotAlias, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePutSessionRequest_botAlias})
-var sPutSessionRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePutSessionRequest_userId})
-var sPutSessionRequest_sessionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionAttributes", ID: &i_StringMap, Members: &m_StringMap, Traits: &t5, Type: smithy.ShapeTypeMap, Ext: &ePutSessionRequest_sessionAttributes})
-var sPutSessionRequest_dialogAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialogAction", ID: &iDialogAction, Members: &mDialogAction, Type: smithy.ShapeTypeStructure, Ext: &ePutSessionRequest_dialogAction})
-var sPutSessionRequest_recentIntentSummaryView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recentIntentSummaryView", ID: &i_IntentSummaryList, Members: &m_IntentSummaryList, Type: smithy.ShapeTypeList, Ext: &ePutSessionRequest_recentIntentSummaryView})
-var sPutSessionRequest_accept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accept", ID: &i_Accept, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &ePutSessionRequest_accept})
-var sPutSessionRequest_activeContexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activeContexts", ID: &i_ActiveContextsList, Members: &m_ActiveContextsList, Traits: &t5, Type: smithy.ShapeTypeList, Ext: &ePutSessionRequest_activeContexts})
-var sPutSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSessionResponse, Members: &mPutSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutSessionResponse})
-var sPutSessionResponse_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &i_HttpContentType, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &ePutSessionResponse_contentType})
-var sPutSessionResponse_intentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intentName", ID: &i_IntentName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &ePutSessionResponse_intentName})
-var sPutSessionResponse_slots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slots", ID: &i_SynthesizedJsonString, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &ePutSessionResponse_slots})
-var sPutSessionResponse_sessionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionAttributes", ID: &i_SynthesizedJsonString, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &ePutSessionResponse_sessionAttributes})
-var sPutSessionResponse_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_Text, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &ePutSessionResponse_message})
-var sPutSessionResponse_encodedMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encodedMessage", ID: &i_SensitiveString, Traits: &t37, Type: smithy.ShapeTypeString, Ext: &ePutSessionResponse_encodedMessage})
-var sPutSessionResponse_messageFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageFormat", ID: &iMessageFormatType, Members: &mMessageFormatType, Traits: &t38, Type: smithy.ShapeTypeEnum, Ext: &ePutSessionResponse_messageFormat})
-var sPutSessionResponse_dialogState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialogState", ID: &iDialogState, Members: &mDialogState, Traits: &t39, Type: smithy.ShapeTypeEnum, Ext: &ePutSessionResponse_dialogState})
-var sPutSessionResponse_slotToElicit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotToElicit", ID: &i_String, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &ePutSessionResponse_slotToElicit})
-var sPutSessionResponse_audioStream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "audioStream", ID: &i_BlobStream, Traits: &t28, Type: smithy.ShapeTypeBlob, Ext: &ePutSessionResponse_audioStream})
-var sPutSessionResponse_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_String, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &ePutSessionResponse_sessionId})
-var sPutSessionResponse_activeContexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activeContexts", ID: &i_SynthesizedJsonActiveContextsString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &ePutSessionResponse_activeContexts})
-
-var DeleteSession = &sDeleteSession
-
-var GetSession = &sGetSession
-
-var PostContent = &sPostContent
-
-var PostText = &sPostText
-
-var PutSession = &sPutSession
-
-var _AWSDeepSenseRunTimeService = &s_AWSDeepSenseRunTimeService
-
-var _Accept = &s_Accept
-
-var ActiveContext = &sActiveContext
-var ActiveContext_name = &sActiveContext_name
-var ActiveContext_timeToLive = &sActiveContext_timeToLive
-var ActiveContext_parameters = &sActiveContext_parameters
-
-var _ActiveContextName = &s_ActiveContextName
-
-var _ActiveContextParametersMap = &s_ActiveContextParametersMap
-var _ActiveContextParametersMap_key = &s_ActiveContextParametersMap_key
-var _ActiveContextParametersMap_value = &s_ActiveContextParametersMap_value
-
-var _ActiveContextsList = &s_ActiveContextsList
-var _ActiveContextsList_member = &s_ActiveContextsList_member
-
-var ActiveContextTimeToLive = &sActiveContextTimeToLive
-var ActiveContextTimeToLive_timeToLiveInSeconds = &sActiveContextTimeToLive_timeToLiveInSeconds
-var ActiveContextTimeToLive_turnsToLive = &sActiveContextTimeToLive_turnsToLive
-
-var _ActiveContextTimeToLiveInSeconds = &s_ActiveContextTimeToLiveInSeconds
-
-var _ActiveContextTurnsToLive = &s_ActiveContextTurnsToLive
-
-var BadGatewayException = &sBadGatewayException
-var BadGatewayException_Message = &sBadGatewayException_Message
-
-var BadRequestException = &sBadRequestException
-var BadRequestException_message = &sBadRequestException_message
-
-var _BlobStream = &s_BlobStream
-
-var _BotAlias = &s_BotAlias
-
-var _BotName = &s_BotName
-
-var _BotVersion = &s_BotVersion
-
-var Button = &sButton
-var Button_text = &sButton_text
-var Button_value = &sButton_value
-
-var _ButtonTextStringWithLength = &s_ButtonTextStringWithLength
-
-var _ButtonValueStringWithLength = &s_ButtonValueStringWithLength
-
-var ConfirmationStatus = &sConfirmationStatus
-var ConfirmationStatus_NONE = &sConfirmationStatus_NONE
-var ConfirmationStatus_CONFIRMED = &sConfirmationStatus_CONFIRMED
-var ConfirmationStatus_DENIED = &sConfirmationStatus_DENIED
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var ContentType = &sContentType
-var ContentType_GENERIC = &sContentType_GENERIC
-
-var DependencyFailedException = &sDependencyFailedException
-var DependencyFailedException_Message = &sDependencyFailedException_Message
-
-var DialogAction = &sDialogAction
-var DialogAction_type = &sDialogAction_type
-var DialogAction_intentName = &sDialogAction_intentName
-var DialogAction_slots = &sDialogAction_slots
-var DialogAction_slotToElicit = &sDialogAction_slotToElicit
-var DialogAction_fulfillmentState = &sDialogAction_fulfillmentState
-var DialogAction_message = &sDialogAction_message
-var DialogAction_messageFormat = &sDialogAction_messageFormat
-
-var DialogActionType = &sDialogActionType
-var DialogActionType_ELICIT_INTENT = &sDialogActionType_ELICIT_INTENT
-var DialogActionType_CONFIRM_INTENT = &sDialogActionType_CONFIRM_INTENT
-var DialogActionType_ELICIT_SLOT = &sDialogActionType_ELICIT_SLOT
-var DialogActionType_CLOSE = &sDialogActionType_CLOSE
-var DialogActionType_DELEGATE = &sDialogActionType_DELEGATE
-
-var DialogState = &sDialogState
-var DialogState_ELICIT_INTENT = &sDialogState_ELICIT_INTENT
-var DialogState_CONFIRM_INTENT = &sDialogState_CONFIRM_INTENT
-var DialogState_ELICIT_SLOT = &sDialogState_ELICIT_SLOT
-var DialogState_FULFILLED = &sDialogState_FULFILLED
-var DialogState_READY_FOR_FULFILLMENT = &sDialogState_READY_FOR_FULFILLMENT
-var DialogState_FAILED = &sDialogState_FAILED
-
-var _Double = &s_Double
-
-var _ErrorMessage = &s_ErrorMessage
-
-var FulfillmentState = &sFulfillmentState
-var FulfillmentState_FULFILLED = &sFulfillmentState_FULFILLED
-var FulfillmentState_FAILED = &sFulfillmentState_FAILED
-var FulfillmentState_READY_FOR_FULFILLMENT = &sFulfillmentState_READY_FOR_FULFILLMENT
-
-var GenericAttachment = &sGenericAttachment
-var GenericAttachment_title = &sGenericAttachment_title
-var GenericAttachment_subTitle = &sGenericAttachment_subTitle
-var GenericAttachment_attachmentLinkUrl = &sGenericAttachment_attachmentLinkUrl
-var GenericAttachment_imageUrl = &sGenericAttachment_imageUrl
-var GenericAttachment_buttons = &sGenericAttachment_buttons
-
-var _genericAttachmentList = &s_genericAttachmentList
-var _genericAttachmentList_member = &s_genericAttachmentList_member
-
-var _HttpContentType = &s_HttpContentType
-
-var IntentConfidence = &sIntentConfidence
-var IntentConfidence_score = &sIntentConfidence_score
-
-var _IntentList = &s_IntentList
-var _IntentList_member = &s_IntentList_member
-
-var _IntentName = &s_IntentName
-
-var IntentSummary = &sIntentSummary
-var IntentSummary_intentName = &sIntentSummary_intentName
-var IntentSummary_checkpointLabel = &sIntentSummary_checkpointLabel
-var IntentSummary_slots = &sIntentSummary_slots
-var IntentSummary_confirmationStatus = &sIntentSummary_confirmationStatus
-var IntentSummary_dialogActionType = &sIntentSummary_dialogActionType
-var IntentSummary_fulfillmentState = &sIntentSummary_fulfillmentState
-var IntentSummary_slotToElicit = &sIntentSummary_slotToElicit
-
-var _IntentSummaryCheckpointLabel = &s_IntentSummaryCheckpointLabel
-
-var _IntentSummaryList = &s_IntentSummaryList
-var _IntentSummaryList_member = &s_IntentSummaryList_member
-
-var InternalFailureException = &sInternalFailureException
-var InternalFailureException_message = &sInternalFailureException_message
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_retryAfterSeconds = &sLimitExceededException_retryAfterSeconds
-var LimitExceededException_message = &sLimitExceededException_message
-
-var _listOfButtons = &s_listOfButtons
-var _listOfButtons_member = &s_listOfButtons_member
-
-var LoopDetectedException = &sLoopDetectedException
-var LoopDetectedException_Message = &sLoopDetectedException_Message
-
-var MessageFormatType = &sMessageFormatType
-var MessageFormatType_PLAIN_TEXT = &sMessageFormatType_PLAIN_TEXT
-var MessageFormatType_CUSTOM_PAYLOAD = &sMessageFormatType_CUSTOM_PAYLOAD
-var MessageFormatType_SSML = &sMessageFormatType_SSML
-var MessageFormatType_COMPOSITE = &sMessageFormatType_COMPOSITE
-
-var NotAcceptableException = &sNotAcceptableException
-var NotAcceptableException_message = &sNotAcceptableException_message
-
-var NotFoundException = &sNotFoundException
-var NotFoundException_message = &sNotFoundException_message
-
-var _ParameterName = &s_ParameterName
-
-var PredictedIntent = &sPredictedIntent
-var PredictedIntent_intentName = &sPredictedIntent_intentName
-var PredictedIntent_nluIntentConfidence = &sPredictedIntent_nluIntentConfidence
-var PredictedIntent_slots = &sPredictedIntent_slots
-
-var RequestTimeoutException = &sRequestTimeoutException
-var RequestTimeoutException_message = &sRequestTimeoutException_message
-
-var ResponseCard = &sResponseCard
-var ResponseCard_version = &sResponseCard_version
-var ResponseCard_contentType = &sResponseCard_contentType
-var ResponseCard_genericAttachments = &sResponseCard_genericAttachments
-
-var _SensitiveString = &s_SensitiveString
-
-var _SensitiveStringUnbounded = &s_SensitiveStringUnbounded
-
-var _SentimentLabel = &s_SentimentLabel
-
-var SentimentResponse = &sSentimentResponse
-var SentimentResponse_sentimentLabel = &sSentimentResponse_sentimentLabel
-var SentimentResponse_sentimentScore = &sSentimentResponse_sentimentScore
-
-var _SentimentScore = &s_SentimentScore
-
-var _String = &s_String
-
-var _StringMap = &s_StringMap
-var _StringMap_key = &s_StringMap_key
-var _StringMap_value = &s_StringMap_value
-
-var _StringUrlWithLength = &s_StringUrlWithLength
-
-var _StringWithLength = &s_StringWithLength
-
-var _SynthesizedJsonActiveContextsString = &s_SynthesizedJsonActiveContextsString
-
-var _SynthesizedJsonAttributesString = &s_SynthesizedJsonAttributesString
-
-var _SynthesizedJsonString = &s_SynthesizedJsonString
-
-var _Text = &s_Text
-
-var UnsupportedMediaTypeException = &sUnsupportedMediaTypeException
-var UnsupportedMediaTypeException_message = &sUnsupportedMediaTypeException_message
-
-var _UserId = &s_UserId
-
-var DeleteSessionRequest = &sDeleteSessionRequest
-var DeleteSessionRequest_botName = &sDeleteSessionRequest_botName
-var DeleteSessionRequest_botAlias = &sDeleteSessionRequest_botAlias
-var DeleteSessionRequest_userId = &sDeleteSessionRequest_userId
-
-var DeleteSessionResponse = &sDeleteSessionResponse
-var DeleteSessionResponse_botName = &sDeleteSessionResponse_botName
-var DeleteSessionResponse_botAlias = &sDeleteSessionResponse_botAlias
-var DeleteSessionResponse_userId = &sDeleteSessionResponse_userId
-var DeleteSessionResponse_sessionId = &sDeleteSessionResponse_sessionId
-
-var GetSessionRequest = &sGetSessionRequest
-var GetSessionRequest_botName = &sGetSessionRequest_botName
-var GetSessionRequest_botAlias = &sGetSessionRequest_botAlias
-var GetSessionRequest_userId = &sGetSessionRequest_userId
-var GetSessionRequest_checkpointLabelFilter = &sGetSessionRequest_checkpointLabelFilter
-
-var GetSessionResponse = &sGetSessionResponse
-var GetSessionResponse_recentIntentSummaryView = &sGetSessionResponse_recentIntentSummaryView
-var GetSessionResponse_sessionAttributes = &sGetSessionResponse_sessionAttributes
-var GetSessionResponse_sessionId = &sGetSessionResponse_sessionId
-var GetSessionResponse_dialogAction = &sGetSessionResponse_dialogAction
-var GetSessionResponse_activeContexts = &sGetSessionResponse_activeContexts
-
-var PostContentRequest = &sPostContentRequest
-var PostContentRequest_botName = &sPostContentRequest_botName
-var PostContentRequest_botAlias = &sPostContentRequest_botAlias
-var PostContentRequest_userId = &sPostContentRequest_userId
-var PostContentRequest_sessionAttributes = &sPostContentRequest_sessionAttributes
-var PostContentRequest_requestAttributes = &sPostContentRequest_requestAttributes
-var PostContentRequest_contentType = &sPostContentRequest_contentType
-var PostContentRequest_accept = &sPostContentRequest_accept
-var PostContentRequest_inputStream = &sPostContentRequest_inputStream
-var PostContentRequest_activeContexts = &sPostContentRequest_activeContexts
-
-var PostContentResponse = &sPostContentResponse
-var PostContentResponse_contentType = &sPostContentResponse_contentType
-var PostContentResponse_intentName = &sPostContentResponse_intentName
-var PostContentResponse_nluIntentConfidence = &sPostContentResponse_nluIntentConfidence
-var PostContentResponse_alternativeIntents = &sPostContentResponse_alternativeIntents
-var PostContentResponse_slots = &sPostContentResponse_slots
-var PostContentResponse_sessionAttributes = &sPostContentResponse_sessionAttributes
-var PostContentResponse_sentimentResponse = &sPostContentResponse_sentimentResponse
-var PostContentResponse_message = &sPostContentResponse_message
-var PostContentResponse_encodedMessage = &sPostContentResponse_encodedMessage
-var PostContentResponse_messageFormat = &sPostContentResponse_messageFormat
-var PostContentResponse_dialogState = &sPostContentResponse_dialogState
-var PostContentResponse_slotToElicit = &sPostContentResponse_slotToElicit
-var PostContentResponse_inputTranscript = &sPostContentResponse_inputTranscript
-var PostContentResponse_encodedInputTranscript = &sPostContentResponse_encodedInputTranscript
-var PostContentResponse_audioStream = &sPostContentResponse_audioStream
-var PostContentResponse_botVersion = &sPostContentResponse_botVersion
-var PostContentResponse_sessionId = &sPostContentResponse_sessionId
-var PostContentResponse_activeContexts = &sPostContentResponse_activeContexts
-
-var PostTextRequest = &sPostTextRequest
-var PostTextRequest_botName = &sPostTextRequest_botName
-var PostTextRequest_botAlias = &sPostTextRequest_botAlias
-var PostTextRequest_userId = &sPostTextRequest_userId
-var PostTextRequest_sessionAttributes = &sPostTextRequest_sessionAttributes
-var PostTextRequest_requestAttributes = &sPostTextRequest_requestAttributes
-var PostTextRequest_inputText = &sPostTextRequest_inputText
-var PostTextRequest_activeContexts = &sPostTextRequest_activeContexts
-
-var PostTextResponse = &sPostTextResponse
-var PostTextResponse_intentName = &sPostTextResponse_intentName
-var PostTextResponse_nluIntentConfidence = &sPostTextResponse_nluIntentConfidence
-var PostTextResponse_alternativeIntents = &sPostTextResponse_alternativeIntents
-var PostTextResponse_slots = &sPostTextResponse_slots
-var PostTextResponse_sessionAttributes = &sPostTextResponse_sessionAttributes
-var PostTextResponse_message = &sPostTextResponse_message
-var PostTextResponse_sentimentResponse = &sPostTextResponse_sentimentResponse
-var PostTextResponse_messageFormat = &sPostTextResponse_messageFormat
-var PostTextResponse_dialogState = &sPostTextResponse_dialogState
-var PostTextResponse_slotToElicit = &sPostTextResponse_slotToElicit
-var PostTextResponse_responseCard = &sPostTextResponse_responseCard
-var PostTextResponse_sessionId = &sPostTextResponse_sessionId
-var PostTextResponse_botVersion = &sPostTextResponse_botVersion
-var PostTextResponse_activeContexts = &sPostTextResponse_activeContexts
-
-var PutSessionRequest = &sPutSessionRequest
-var PutSessionRequest_botName = &sPutSessionRequest_botName
-var PutSessionRequest_botAlias = &sPutSessionRequest_botAlias
-var PutSessionRequest_userId = &sPutSessionRequest_userId
-var PutSessionRequest_sessionAttributes = &sPutSessionRequest_sessionAttributes
-var PutSessionRequest_dialogAction = &sPutSessionRequest_dialogAction
-var PutSessionRequest_recentIntentSummaryView = &sPutSessionRequest_recentIntentSummaryView
-var PutSessionRequest_accept = &sPutSessionRequest_accept
-var PutSessionRequest_activeContexts = &sPutSessionRequest_activeContexts
-
-var PutSessionResponse = &sPutSessionResponse
-var PutSessionResponse_contentType = &sPutSessionResponse_contentType
-var PutSessionResponse_intentName = &sPutSessionResponse_intentName
-var PutSessionResponse_slots = &sPutSessionResponse_slots
-var PutSessionResponse_sessionAttributes = &sPutSessionResponse_sessionAttributes
-var PutSessionResponse_message = &sPutSessionResponse_message
-var PutSessionResponse_encodedMessage = &sPutSessionResponse_encodedMessage
-var PutSessionResponse_messageFormat = &sPutSessionResponse_messageFormat
-var PutSessionResponse_dialogState = &sPutSessionResponse_dialogState
-var PutSessionResponse_slotToElicit = &sPutSessionResponse_slotToElicit
-var PutSessionResponse_audioStream = &sPutSessionResponse_audioStream
-var PutSessionResponse_sessionId = &sPutSessionResponse_sessionId
-var PutSessionResponse_activeContexts = &sPutSessionResponse_activeContexts
-
-var AWSDeepSenseRunTimeService = &smithy.ServiceSchema{Schema: &s_AWSDeepSenseRunTimeService, Version: "2016-11-28"}
+var sSmbj = s(&iSmbj, nil, &t1, kO, &eSmbj)
+var sdSlP = s(&idSlP, nil, &t2, kO, &edSlP)
+var sRbP5 = s(&iRbP5, nil, &t3, kO, &eRbP5)
+var sEwdL = s(&iEwdL, nil, &t4, kO, &eEwdL)
+var sODGj = s(&iODGj, nil, &t5, kO, &eODGj)
+var sKtTR = s(&iKtTR, nil, nil, kV, &eKtTR)
+var sFVTF = s(&iFVTF, nil, nil, ks, &eFVTF)
+var sggsV = s(&iggsV, &mggsV, nil, kT, &eggsV)
+var s9Hpb = f("name", &i93G7, nil, nil, ks, &e9Hpb)
+var sj7kf = f("timeToLive", &iBFul, &mBFul, nil, kT, &ej7kf)
+var sPOdE = f("parameters", &ia7hk, &ma7hk, nil, kM, &ePOdE)
+var s93G7 = s(&i93G7, nil, nil, ks, &e93G7)
+var sa7hk = s(&ia7hk, &ma7hk, nil, kM, &ea7hk)
+var syLg9 = f("key", &i7vPC, nil, nil, ks, &eyLg9)
+var sc923 = f("value", &iCkTb, nil, &t6, ks, &ec923)
+var sQlPQ = s(&iQlPQ, &mQlPQ, &t7, kL, &eQlPQ)
+var sZTpV = f("member", &iggsV, &mggsV, nil, kT, &eZTpV)
+var sBFul = s(&iBFul, &mBFul, nil, kT, &eBFul)
+var s8cgW = f("timeToLiveInSeconds", &ipzjQ, nil, nil, ki, &e8cgW)
+var sqQ3Q = f("turnsToLive", &iPY7J, nil, nil, ki, &eqQ3Q)
+var spzjQ = s(&ipzjQ, nil, nil, ki, &epzjQ)
+var sPY7J = s(&iPY7J, nil, nil, ki, &ePY7J)
+var s4w8B = s(&i4w8B, &m4w8B, &t8, kT, &e4w8B)
+var s0MaF = f("Message", &iuPT3, nil, nil, ks, &e0MaF)
+var sfMKj = s(&ifMKj, &mfMKj, &t9, kT, &efMKj)
+var s1v8B = f("message", &iLdlk, nil, nil, ks, &e1v8B)
+var sHSE7 = s(&iHSE7, nil, &t10, kb, &eHSE7)
+var sJ4eg = s(&iJ4eg, nil, nil, ks, &eJ4eg)
+var s54Ni = s(&i54Ni, nil, nil, ks, &e54Ni)
+var sYwZe = s(&iYwZe, nil, nil, ks, &eYwZe)
+var sRKvY = s(&iRKvY, &mRKvY, nil, kT, &eRKvY)
+var sFwhI = f("text", &ix9ty, nil, nil, ks, &eFwhI)
+var setbW = f("value", &iZOKU, nil, nil, ks, &eetbW)
+var sx9ty = s(&ix9ty, nil, nil, ks, &ex9ty)
+var sZOKU = s(&iZOKU, nil, nil, ks, &eZOKU)
+var sAJJy = s(&iAJJy, &mAJJy, nil, ke, &eAJJy)
+var sl1Lb = f("NONE", &pUnit, nil, nil, kT, &el1Lb)
+var sVJmp = f("CONFIRMED", &pUnit, nil, nil, kT, &eVJmp)
+var spzBE = f("DENIED", &pUnit, nil, nil, kT, &epzBE)
+var srXRE = s(&irXRE, &mrXRE, &t11, kT, &erXRE)
+var sXdI4 = f("message", &iLdlk, nil, nil, ks, &eXdI4)
+var saCBn = s(&iaCBn, &maCBn, nil, ke, &eaCBn)
+var s3Y6c = f("GENERIC", &pUnit, nil, nil, kT, &e3Y6c)
+var s0hv6 = s(&i0hv6, &m0hv6, &t12, kT, &e0hv6)
+var s5lWR = f("Message", &iuPT3, nil, nil, ks, &e5lWR)
+var sBk5g = s(&iBk5g, &mBk5g, nil, kT, &eBk5g)
+var ssYF6 = f("type", &ibkd3, &mbkd3, nil, ke, &esYF6)
+var syaYT = f("intentName", &i6O8r, nil, nil, ks, &eyaYT)
+var sxvqA = f("slots", &i5fqj, &m5fqj, &t6, kM, &exvqA)
+var s9AYU = f("slotToElicit", &iLdlk, nil, nil, ks, &e9AYU)
+var sP1vX = f("fulfillmentState", &iBqOE, &mBqOE, nil, ke, &eP1vX)
+var sDEBS = f("message", &iCkTb, nil, &t6, ks, &eDEBS)
+var sPwRY = f("messageFormat", &iq5N3, &mq5N3, nil, ke, &ePwRY)
+var sbkd3 = s(&ibkd3, &mbkd3, nil, ke, &ebkd3)
+var sZoWw = f("ELICIT_INTENT", &pUnit, nil, nil, kT, &eZoWw)
+var sVfrF = f("CONFIRM_INTENT", &pUnit, nil, nil, kT, &eVfrF)
+var sXoM6 = f("ELICIT_SLOT", &pUnit, nil, nil, kT, &eXoM6)
+var sSFDw = f("CLOSE", &pUnit, nil, nil, kT, &eSFDw)
+var sVSig = f("DELEGATE", &pUnit, nil, nil, kT, &eVSig)
+var skVCu = s(&ikVCu, &mkVCu, nil, ke, &ekVCu)
+var sRavi = f("ELICIT_INTENT", &pUnit, nil, nil, kT, &eRavi)
+var sktmZ = f("CONFIRM_INTENT", &pUnit, nil, nil, kT, &ektmZ)
+var sLof0 = f("ELICIT_SLOT", &pUnit, nil, nil, kT, &eLof0)
+var s2FeZ = f("FULFILLED", &pUnit, nil, nil, kT, &e2FeZ)
+var sEmLi = f("READY_FOR_FULFILLMENT", &pUnit, nil, nil, kT, &eEmLi)
+var scT0L = f("FAILED", &pUnit, nil, nil, kT, &ecT0L)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sBqOE = s(&iBqOE, &mBqOE, nil, ke, &eBqOE)
+var shJeY = f("FULFILLED", &pUnit, nil, nil, kT, &ehJeY)
+var sZSC6 = f("FAILED", &pUnit, nil, nil, kT, &eZSC6)
+var sEJbp = f("READY_FOR_FULFILLMENT", &pUnit, nil, nil, kT, &eEJbp)
+var sdmNW = s(&idmNW, &mdmNW, nil, kT, &edmNW)
+var sXvnq = f("title", &iN9E4, nil, nil, ks, &eXvnq)
+var syKRo = f("subTitle", &iN9E4, nil, nil, ks, &eyKRo)
+var sNCJU = f("attachmentLinkUrl", &iIJmy, nil, nil, ks, &eNCJU)
+var sGMk9 = f("imageUrl", &iIJmy, nil, nil, ks, &eGMk9)
+var sQmyU = f("buttons", &iAmxU, &mAmxU, nil, kL, &eQmyU)
+var ssSVk = s(&isSVk, &msSVk, nil, kL, &esSVk)
+var sz9n2 = f("member", &idmNW, &mdmNW, nil, kT, &ez9n2)
+var sP80l = s(&iP80l, nil, nil, ks, &eP80l)
+var st96Y = s(&it96Y, &mt96Y, nil, kT, &et96Y)
+var s6N4L = f("score", &iy7ad, nil, nil, kx, &e6N4L)
+var saVRD = s(&iaVRD, &maVRD, nil, kL, &eaVRD)
+var sJswc = f("member", &io6Ej, &mo6Ej, nil, kT, &eJswc)
+var s6O8r = s(&i6O8r, nil, nil, ks, &e6O8r)
+var stPsp = s(&itPsp, &mtPsp, nil, kT, &etPsp)
+var sglXm = f("intentName", &i6O8r, nil, nil, ks, &eglXm)
+var sYPTp = f("checkpointLabel", &i3PUl, nil, nil, ks, &eYPTp)
+var sXvOz = f("slots", &i5fqj, &m5fqj, &t6, kM, &eXvOz)
+var sCSti = f("confirmationStatus", &iAJJy, &mAJJy, nil, ke, &eCSti)
+var swT2D = f("dialogActionType", &ibkd3, &mbkd3, nil, ke, &ewT2D)
+var sg2uu = f("fulfillmentState", &iBqOE, &mBqOE, nil, ke, &eg2uu)
+var stdQz = f("slotToElicit", &iLdlk, nil, nil, ks, &etdQz)
+var s3PUl = s(&i3PUl, nil, nil, ks, &e3PUl)
+var siZHQ = s(&iiZHQ, &miZHQ, nil, kL, &eiZHQ)
+var sgm5d = f("member", &itPsp, &mtPsp, nil, kT, &egm5d)
+var sOYX5 = s(&iOYX5, &mOYX5, &t13, kT, &eOYX5)
+var sL8CD = f("message", &iLdlk, nil, nil, ks, &eL8CD)
+var seC8n = s(&ieC8n, &meC8n, &t14, kT, &eeC8n)
+var syVI9 = f("retryAfterSeconds", &iLdlk, nil, &t15, ks, &eyVI9)
+var sjZ9s = f("message", &iLdlk, nil, nil, ks, &ejZ9s)
+var sAmxU = s(&iAmxU, &mAmxU, nil, kL, &eAmxU)
+var svK4R = f("member", &iRKvY, &mRKvY, nil, kT, &evK4R)
+var sGglP = s(&iGglP, &mGglP, &t16, kT, &eGglP)
+var sY081 = f("Message", &iuPT3, nil, nil, ks, &eY081)
+var sq5N3 = s(&iq5N3, &mq5N3, nil, ke, &eq5N3)
+var sZ0rF = f("PLAIN_TEXT", &pUnit, nil, nil, kT, &eZ0rF)
+var sKX5n = f("CUSTOM_PAYLOAD", &pUnit, nil, nil, kT, &eKX5n)
+var sy3dJ = f("SSML", &pUnit, nil, nil, kT, &ey3dJ)
+var sHFII = f("COMPOSITE", &pUnit, nil, nil, kT, &eHFII)
+var ssPyY = s(&isPyY, &msPyY, &t17, kT, &esPyY)
+var skleU = f("message", &iLdlk, nil, nil, ks, &ekleU)
+var soXX2 = s(&ioXX2, &moXX2, &t18, kT, &eoXX2)
+var sQXVR = f("message", &iLdlk, nil, nil, ks, &eQXVR)
+var s7vPC = s(&i7vPC, nil, nil, ks, &e7vPC)
+var so6Ej = s(&io6Ej, &mo6Ej, nil, kT, &eo6Ej)
+var s7QiD = f("intentName", &i6O8r, nil, nil, ks, &e7QiD)
+var s08n6 = f("nluIntentConfidence", &it96Y, &mt96Y, nil, kT, &e08n6)
+var scpjy = f("slots", &i5fqj, &m5fqj, &t6, kM, &ecpjy)
+var sZ02Y = s(&iZ02Y, &mZ02Y, &t19, kT, &eZ02Y)
+var sJs8n = f("message", &iLdlk, nil, nil, ks, &eJs8n)
+var sWBLr = s(&iWBLr, &mWBLr, nil, kT, &eWBLr)
+var sPTsR = f("version", &iLdlk, nil, nil, ks, &ePTsR)
+var shoCj = f("contentType", &iaCBn, &maCBn, nil, ke, &ehoCj)
+var sfCe6 = f("genericAttachments", &isSVk, &msSVk, nil, kL, &efCe6)
+var soSOf = s(&ioSOf, nil, &t7, ks, &eoSOf)
+var s92MA = s(&i92MA, nil, &t7, ks, &e92MA)
+var sUO5z = s(&iUO5z, nil, nil, ks, &eUO5z)
+var stf9b = s(&itf9b, &mtf9b, nil, kT, &etf9b)
+var scvK6 = f("sentimentLabel", &iUO5z, nil, nil, ks, &ecvK6)
+var sxPg0 = f("sentimentScore", &iRA8L, nil, nil, ks, &exPg0)
+var sRA8L = s(&iRA8L, nil, nil, ks, &eRA8L)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s5fqj = s(&i5fqj, &m5fqj, &t7, kM, &e5fqj)
+var sitSt = f("key", &iLdlk, nil, nil, ks, &eitSt)
+var sSF18 = f("value", &iLdlk, nil, nil, ks, &eSF18)
+var sIJmy = s(&iIJmy, nil, nil, ks, &eIJmy)
+var sN9E4 = s(&iN9E4, nil, nil, ks, &eN9E4)
+var s3VFu = s(&i3VFu, nil, &t20, ks, &e3VFu)
+var s7Ezg = s(&i7Ezg, nil, &t20, ks, &e7Ezg)
+var s8xy6 = s(&i8xy6, nil, &t21, ks, &e8xy6)
+var sCkTb = s(&iCkTb, nil, &t7, ks, &eCkTb)
+var sMLeR = s(&iMLeR, &mMLeR, &t22, kT, &eMLeR)
+var sNPGF = f("message", &iLdlk, nil, nil, ks, &eNPGF)
+var sS4SE = s(&iS4SE, nil, nil, ks, &eS4SE)
+var sxqCv = s(&ixqCv, &mxqCv, nil, kT, &exqCv)
+var s3T1J = f("botName", &i54Ni, nil, &t23, ks, &e3T1J)
+var sXBh2 = f("botAlias", &iJ4eg, nil, &t23, ks, &eXBh2)
+var saLtU = f("userId", &iS4SE, nil, &t23, ks, &eaLtU)
+var sc8XO = s(&ic8XO, &mc8XO, nil, kT, &ec8XO)
+var sKIcl = f("botName", &i54Ni, nil, nil, ks, &eKIcl)
+var sU6nN = f("botAlias", &iJ4eg, nil, nil, ks, &eU6nN)
+var sWV2B = f("userId", &iS4SE, nil, nil, ks, &eWV2B)
+var sUiF5 = f("sessionId", &iLdlk, nil, nil, ks, &eUiF5)
+var sNEXQ = s(&iNEXQ, &mNEXQ, nil, kT, &eNEXQ)
+var sO9dk = f("botName", &i54Ni, nil, &t23, ks, &eO9dk)
+var s55lC = f("botAlias", &iJ4eg, nil, &t23, ks, &e55lC)
+var s9NRV = f("userId", &iS4SE, nil, &t23, ks, &e9NRV)
+var sfjLj = f("checkpointLabelFilter", &i3PUl, nil, &t24, ks, &efjLj)
+var s1wt8 = s(&i1wt8, &m1wt8, nil, kT, &e1wt8)
+var say6p = f("recentIntentSummaryView", &iiZHQ, &miZHQ, nil, kL, &eay6p)
+var s5HsS = f("sessionAttributes", &i5fqj, &m5fqj, &t6, kM, &e5HsS)
+var sTeA3 = f("sessionId", &iLdlk, nil, nil, ks, &eTeA3)
+var sezQl = f("dialogAction", &iBk5g, &mBk5g, nil, kT, &eezQl)
+var seoBL = f("activeContexts", &iQlPQ, &mQlPQ, &t6, kL, &eeoBL)
+var scEFg = s(&icEFg, &mcEFg, nil, kT, &ecEFg)
+var smTMh = f("botName", &i54Ni, nil, &t23, ks, &emTMh)
+var sHFev = f("botAlias", &iJ4eg, nil, &t23, ks, &eHFev)
+var sV8f1 = f("userId", &iS4SE, nil, &t23, ks, &eV8f1)
+var sZ8ni = f("sessionAttributes", &i7Ezg, nil, &t25, ks, &eZ8ni)
+var sKjiI = f("requestAttributes", &i7Ezg, nil, &t26, ks, &eKjiI)
+var svwAZ = f("contentType", &iP80l, nil, &t27, ks, &evwAZ)
+var su6t9 = f("accept", &iFVTF, nil, &t28, ks, &eu6t9)
+var skwGb = f("inputStream", &iHSE7, nil, &t29, kb, &ekwGb)
+var sgP5m = f("activeContexts", &i3VFu, nil, &t30, ks, &egP5m)
+var sPHNx = s(&iPHNx, &mPHNx, nil, kT, &ePHNx)
+var s2jTo = f("contentType", &iP80l, nil, &t27, ks, &e2jTo)
+var s189y = f("intentName", &i6O8r, nil, &t31, ks, &e189y)
+var s6eB0 = f("nluIntentConfidence", &i8xy6, nil, &t32, ks, &e6eB0)
+var sIGUw = f("alternativeIntents", &i8xy6, nil, &t33, ks, &eIGUw)
+var sEGlz = f("slots", &i8xy6, nil, &t34, ks, &eEGlz)
+var s2isb = f("sessionAttributes", &i8xy6, nil, &t35, ks, &e2isb)
+var s8dYl = f("sentimentResponse", &iLdlk, nil, &t36, ks, &e8dYl)
+var sNSfV = f("message", &iCkTb, nil, &t37, ks, &eNSfV)
+var swoZC = f("encodedMessage", &ioSOf, nil, &t38, ks, &ewoZC)
+var sA2Be = f("messageFormat", &iq5N3, &mq5N3, &t39, ke, &eA2Be)
+var snFbH = f("dialogState", &ikVCu, &mkVCu, &t40, ke, &enFbH)
+var sgzU0 = f("slotToElicit", &iLdlk, nil, &t41, ks, &egzU0)
+var s3zth = f("inputTranscript", &iLdlk, nil, &t42, ks, &e3zth)
+var sL8At = f("encodedInputTranscript", &i92MA, nil, &t43, ks, &eL8At)
+var sVZFz = f("audioStream", &iHSE7, nil, &t29, kb, &eVZFz)
+var sMPP7 = f("botVersion", &iYwZe, nil, &t44, ks, &eMPP7)
+var sCvx2 = f("sessionId", &iLdlk, nil, &t45, ks, &eCvx2)
+var s0r0X = f("activeContexts", &i3VFu, nil, &t30, ks, &e0r0X)
+var s8d2Q = s(&i8d2Q, &m8d2Q, nil, kT, &e8d2Q)
+var s6IgP = f("botName", &i54Ni, nil, &t23, ks, &e6IgP)
+var s5Esv = f("botAlias", &iJ4eg, nil, &t23, ks, &e5Esv)
+var sBdJL = f("userId", &iS4SE, nil, &t23, ks, &eBdJL)
+var sGlsQ = f("sessionAttributes", &i5fqj, &m5fqj, &t6, kM, &eGlsQ)
+var sWcNb = f("requestAttributes", &i5fqj, &m5fqj, &t6, kM, &eWcNb)
+var so74C = f("inputText", &iCkTb, nil, &t6, ks, &eo74C)
+var s8E7M = f("activeContexts", &iQlPQ, &mQlPQ, &t6, kL, &e8E7M)
+var sN9T2 = s(&iN9T2, &mN9T2, nil, kT, &eN9T2)
+var sL31p = f("intentName", &i6O8r, nil, nil, ks, &eL31p)
+var sQ4B9 = f("nluIntentConfidence", &it96Y, &mt96Y, nil, kT, &eQ4B9)
+var scZBf = f("alternativeIntents", &iaVRD, &maVRD, nil, kL, &ecZBf)
+var shdIW = f("slots", &i5fqj, &m5fqj, &t6, kM, &ehdIW)
+var shmZ8 = f("sessionAttributes", &i5fqj, &m5fqj, &t6, kM, &ehmZ8)
+var s3ifB = f("message", &iCkTb, nil, &t6, ks, &e3ifB)
+var sQTB6 = f("sentimentResponse", &itf9b, &mtf9b, nil, kT, &eQTB6)
+var sTjZq = f("messageFormat", &iq5N3, &mq5N3, nil, ke, &eTjZq)
+var sJCvm = f("dialogState", &ikVCu, &mkVCu, nil, ke, &eJCvm)
+var slDnJ = f("slotToElicit", &iLdlk, nil, nil, ks, &elDnJ)
+var sCHm2 = f("responseCard", &iWBLr, &mWBLr, nil, kT, &eCHm2)
+var sowmm = f("sessionId", &iLdlk, nil, nil, ks, &eowmm)
+var spObl = f("botVersion", &iYwZe, nil, nil, ks, &epObl)
+var sTFot = f("activeContexts", &iQlPQ, &mQlPQ, &t6, kL, &eTFot)
+var sz9Rr = s(&iz9Rr, &mz9Rr, nil, kT, &ez9Rr)
+var s1lK3 = f("botName", &i54Ni, nil, &t23, ks, &e1lK3)
+var sS4iO = f("botAlias", &iJ4eg, nil, &t23, ks, &eS4iO)
+var s4DDH = f("userId", &iS4SE, nil, &t23, ks, &e4DDH)
+var sqk58 = f("sessionAttributes", &i5fqj, &m5fqj, &t6, kM, &eqk58)
+var sECdT = f("dialogAction", &iBk5g, &mBk5g, nil, kT, &eECdT)
+var sfPX8 = f("recentIntentSummaryView", &iiZHQ, &miZHQ, nil, kL, &efPX8)
+var sEw1L = f("accept", &iFVTF, nil, &t28, ks, &eEw1L)
+var sMEH6 = f("activeContexts", &iQlPQ, &mQlPQ, &t6, kL, &eMEH6)
+var swckI = s(&iwckI, &mwckI, nil, kT, &ewckI)
+var sXqYc = f("contentType", &iP80l, nil, &t27, ks, &eXqYc)
+var suuBx = f("intentName", &i6O8r, nil, &t31, ks, &euuBx)
+var sZgmB = f("slots", &i8xy6, nil, &t34, ks, &eZgmB)
+var sQHFX = f("sessionAttributes", &i8xy6, nil, &t35, ks, &eQHFX)
+var sLCAe = f("message", &iCkTb, nil, &t37, ks, &eLCAe)
+var sXp7Y = f("encodedMessage", &ioSOf, nil, &t38, ks, &eXp7Y)
+var sL7Xa = f("messageFormat", &iq5N3, &mq5N3, &t39, ke, &eL7Xa)
+var shcBa = f("dialogState", &ikVCu, &mkVCu, &t40, ke, &ehcBa)
+var snTDw = f("slotToElicit", &iLdlk, nil, &t41, ks, &enTDw)
+var sTMRz = f("audioStream", &iHSE7, nil, &t29, kb, &eTMRz)
+var s81qy = f("sessionId", &iLdlk, nil, &t45, ks, &e81qy)
+var s2L5V = f("activeContexts", &i3VFu, nil, &t30, ks, &e2L5V)
+
+var DeleteSession = &sSmbj
+
+var GetSession = &sdSlP
+
+var PostContent = &sRbP5
+
+var PostText = &sEwdL
+
+var PutSession = &sODGj
+
+var _AWSDeepSenseRunTimeService = &sKtTR
+
+var _Accept = &sFVTF
+
+var ActiveContext = &sggsV
+var ActiveContext_name = &s9Hpb
+var ActiveContext_timeToLive = &sj7kf
+var ActiveContext_parameters = &sPOdE
+
+var _ActiveContextName = &s93G7
+
+var _ActiveContextParametersMap = &sa7hk
+var _ActiveContextParametersMap_key = &syLg9
+var _ActiveContextParametersMap_value = &sc923
+
+var _ActiveContextsList = &sQlPQ
+var _ActiveContextsList_member = &sZTpV
+
+var ActiveContextTimeToLive = &sBFul
+var ActiveContextTimeToLive_timeToLiveInSeconds = &s8cgW
+var ActiveContextTimeToLive_turnsToLive = &sqQ3Q
+
+var _ActiveContextTimeToLiveInSeconds = &spzjQ
+
+var _ActiveContextTurnsToLive = &sPY7J
+
+var BadGatewayException = &s4w8B
+var BadGatewayException_Message = &s0MaF
+
+var BadRequestException = &sfMKj
+var BadRequestException_message = &s1v8B
+
+var _BlobStream = &sHSE7
+
+var _BotAlias = &sJ4eg
+
+var _BotName = &s54Ni
+
+var _BotVersion = &sYwZe
+
+var Button = &sRKvY
+var Button_text = &sFwhI
+var Button_value = &setbW
+
+var _ButtonTextStringWithLength = &sx9ty
+
+var _ButtonValueStringWithLength = &sZOKU
+
+var ConfirmationStatus = &sAJJy
+var ConfirmationStatus_NONE = &sl1Lb
+var ConfirmationStatus_CONFIRMED = &sVJmp
+var ConfirmationStatus_DENIED = &spzBE
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var ContentType = &saCBn
+var ContentType_GENERIC = &s3Y6c
+
+var DependencyFailedException = &s0hv6
+var DependencyFailedException_Message = &s5lWR
+
+var DialogAction = &sBk5g
+var DialogAction_type = &ssYF6
+var DialogAction_intentName = &syaYT
+var DialogAction_slots = &sxvqA
+var DialogAction_slotToElicit = &s9AYU
+var DialogAction_fulfillmentState = &sP1vX
+var DialogAction_message = &sDEBS
+var DialogAction_messageFormat = &sPwRY
+
+var DialogActionType = &sbkd3
+var DialogActionType_ELICIT_INTENT = &sZoWw
+var DialogActionType_CONFIRM_INTENT = &sVfrF
+var DialogActionType_ELICIT_SLOT = &sXoM6
+var DialogActionType_CLOSE = &sSFDw
+var DialogActionType_DELEGATE = &sVSig
+
+var DialogState = &skVCu
+var DialogState_ELICIT_INTENT = &sRavi
+var DialogState_CONFIRM_INTENT = &sktmZ
+var DialogState_ELICIT_SLOT = &sLof0
+var DialogState_FULFILLED = &s2FeZ
+var DialogState_READY_FOR_FULFILLMENT = &sEmLi
+var DialogState_FAILED = &scT0L
+
+var _Double = &sy7ad
+
+var _ErrorMessage = &suPT3
+
+var FulfillmentState = &sBqOE
+var FulfillmentState_FULFILLED = &shJeY
+var FulfillmentState_FAILED = &sZSC6
+var FulfillmentState_READY_FOR_FULFILLMENT = &sEJbp
+
+var GenericAttachment = &sdmNW
+var GenericAttachment_title = &sXvnq
+var GenericAttachment_subTitle = &syKRo
+var GenericAttachment_attachmentLinkUrl = &sNCJU
+var GenericAttachment_imageUrl = &sGMk9
+var GenericAttachment_buttons = &sQmyU
+
+var _genericAttachmentList = &ssSVk
+var _genericAttachmentList_member = &sz9n2
+
+var _HttpContentType = &sP80l
+
+var IntentConfidence = &st96Y
+var IntentConfidence_score = &s6N4L
+
+var _IntentList = &saVRD
+var _IntentList_member = &sJswc
+
+var _IntentName = &s6O8r
+
+var IntentSummary = &stPsp
+var IntentSummary_intentName = &sglXm
+var IntentSummary_checkpointLabel = &sYPTp
+var IntentSummary_slots = &sXvOz
+var IntentSummary_confirmationStatus = &sCSti
+var IntentSummary_dialogActionType = &swT2D
+var IntentSummary_fulfillmentState = &sg2uu
+var IntentSummary_slotToElicit = &stdQz
+
+var _IntentSummaryCheckpointLabel = &s3PUl
+
+var _IntentSummaryList = &siZHQ
+var _IntentSummaryList_member = &sgm5d
+
+var InternalFailureException = &sOYX5
+var InternalFailureException_message = &sL8CD
+
+var LimitExceededException = &seC8n
+var LimitExceededException_retryAfterSeconds = &syVI9
+var LimitExceededException_message = &sjZ9s
+
+var _listOfButtons = &sAmxU
+var _listOfButtons_member = &svK4R
+
+var LoopDetectedException = &sGglP
+var LoopDetectedException_Message = &sY081
+
+var MessageFormatType = &sq5N3
+var MessageFormatType_PLAIN_TEXT = &sZ0rF
+var MessageFormatType_CUSTOM_PAYLOAD = &sKX5n
+var MessageFormatType_SSML = &sy3dJ
+var MessageFormatType_COMPOSITE = &sHFII
+
+var NotAcceptableException = &ssPyY
+var NotAcceptableException_message = &skleU
+
+var NotFoundException = &soXX2
+var NotFoundException_message = &sQXVR
+
+var _ParameterName = &s7vPC
+
+var PredictedIntent = &so6Ej
+var PredictedIntent_intentName = &s7QiD
+var PredictedIntent_nluIntentConfidence = &s08n6
+var PredictedIntent_slots = &scpjy
+
+var RequestTimeoutException = &sZ02Y
+var RequestTimeoutException_message = &sJs8n
+
+var ResponseCard = &sWBLr
+var ResponseCard_version = &sPTsR
+var ResponseCard_contentType = &shoCj
+var ResponseCard_genericAttachments = &sfCe6
+
+var _SensitiveString = &soSOf
+
+var _SensitiveStringUnbounded = &s92MA
+
+var _SentimentLabel = &sUO5z
+
+var SentimentResponse = &stf9b
+var SentimentResponse_sentimentLabel = &scvK6
+var SentimentResponse_sentimentScore = &sxPg0
+
+var _SentimentScore = &sRA8L
+
+var _String = &sLdlk
+
+var _StringMap = &s5fqj
+var _StringMap_key = &sitSt
+var _StringMap_value = &sSF18
+
+var _StringUrlWithLength = &sIJmy
+
+var _StringWithLength = &sN9E4
+
+var _SynthesizedJsonActiveContextsString = &s3VFu
+
+var _SynthesizedJsonAttributesString = &s7Ezg
+
+var _SynthesizedJsonString = &s8xy6
+
+var _Text = &sCkTb
+
+var UnsupportedMediaTypeException = &sMLeR
+var UnsupportedMediaTypeException_message = &sNPGF
+
+var _UserId = &sS4SE
+
+var DeleteSessionRequest = &sxqCv
+var DeleteSessionRequest_botName = &s3T1J
+var DeleteSessionRequest_botAlias = &sXBh2
+var DeleteSessionRequest_userId = &saLtU
+
+var DeleteSessionResponse = &sc8XO
+var DeleteSessionResponse_botName = &sKIcl
+var DeleteSessionResponse_botAlias = &sU6nN
+var DeleteSessionResponse_userId = &sWV2B
+var DeleteSessionResponse_sessionId = &sUiF5
+
+var GetSessionRequest = &sNEXQ
+var GetSessionRequest_botName = &sO9dk
+var GetSessionRequest_botAlias = &s55lC
+var GetSessionRequest_userId = &s9NRV
+var GetSessionRequest_checkpointLabelFilter = &sfjLj
+
+var GetSessionResponse = &s1wt8
+var GetSessionResponse_recentIntentSummaryView = &say6p
+var GetSessionResponse_sessionAttributes = &s5HsS
+var GetSessionResponse_sessionId = &sTeA3
+var GetSessionResponse_dialogAction = &sezQl
+var GetSessionResponse_activeContexts = &seoBL
+
+var PostContentRequest = &scEFg
+var PostContentRequest_botName = &smTMh
+var PostContentRequest_botAlias = &sHFev
+var PostContentRequest_userId = &sV8f1
+var PostContentRequest_sessionAttributes = &sZ8ni
+var PostContentRequest_requestAttributes = &sKjiI
+var PostContentRequest_contentType = &svwAZ
+var PostContentRequest_accept = &su6t9
+var PostContentRequest_inputStream = &skwGb
+var PostContentRequest_activeContexts = &sgP5m
+
+var PostContentResponse = &sPHNx
+var PostContentResponse_contentType = &s2jTo
+var PostContentResponse_intentName = &s189y
+var PostContentResponse_nluIntentConfidence = &s6eB0
+var PostContentResponse_alternativeIntents = &sIGUw
+var PostContentResponse_slots = &sEGlz
+var PostContentResponse_sessionAttributes = &s2isb
+var PostContentResponse_sentimentResponse = &s8dYl
+var PostContentResponse_message = &sNSfV
+var PostContentResponse_encodedMessage = &swoZC
+var PostContentResponse_messageFormat = &sA2Be
+var PostContentResponse_dialogState = &snFbH
+var PostContentResponse_slotToElicit = &sgzU0
+var PostContentResponse_inputTranscript = &s3zth
+var PostContentResponse_encodedInputTranscript = &sL8At
+var PostContentResponse_audioStream = &sVZFz
+var PostContentResponse_botVersion = &sMPP7
+var PostContentResponse_sessionId = &sCvx2
+var PostContentResponse_activeContexts = &s0r0X
+
+var PostTextRequest = &s8d2Q
+var PostTextRequest_botName = &s6IgP
+var PostTextRequest_botAlias = &s5Esv
+var PostTextRequest_userId = &sBdJL
+var PostTextRequest_sessionAttributes = &sGlsQ
+var PostTextRequest_requestAttributes = &sWcNb
+var PostTextRequest_inputText = &so74C
+var PostTextRequest_activeContexts = &s8E7M
+
+var PostTextResponse = &sN9T2
+var PostTextResponse_intentName = &sL31p
+var PostTextResponse_nluIntentConfidence = &sQ4B9
+var PostTextResponse_alternativeIntents = &scZBf
+var PostTextResponse_slots = &shdIW
+var PostTextResponse_sessionAttributes = &shmZ8
+var PostTextResponse_message = &s3ifB
+var PostTextResponse_sentimentResponse = &sQTB6
+var PostTextResponse_messageFormat = &sTjZq
+var PostTextResponse_dialogState = &sJCvm
+var PostTextResponse_slotToElicit = &slDnJ
+var PostTextResponse_responseCard = &sCHm2
+var PostTextResponse_sessionId = &sowmm
+var PostTextResponse_botVersion = &spObl
+var PostTextResponse_activeContexts = &sTFot
+
+var PutSessionRequest = &sz9Rr
+var PutSessionRequest_botName = &s1lK3
+var PutSessionRequest_botAlias = &sS4iO
+var PutSessionRequest_userId = &s4DDH
+var PutSessionRequest_sessionAttributes = &sqk58
+var PutSessionRequest_dialogAction = &sECdT
+var PutSessionRequest_recentIntentSummaryView = &sfPX8
+var PutSessionRequest_accept = &sEw1L
+var PutSessionRequest_activeContexts = &sMEH6
+
+var PutSessionResponse = &swckI
+var PutSessionResponse_contentType = &sXqYc
+var PutSessionResponse_intentName = &suuBx
+var PutSessionResponse_slots = &sZgmB
+var PutSessionResponse_sessionAttributes = &sQHFX
+var PutSessionResponse_message = &sLCAe
+var PutSessionResponse_encodedMessage = &sXp7Y
+var PutSessionResponse_messageFormat = &sL7Xa
+var PutSessionResponse_dialogState = &shcBa
+var PutSessionResponse_slotToElicit = &snTDw
+var PutSessionResponse_audioStream = &sTMRz
+var PutSessionResponse_sessionId = &s81qy
+var PutSessionResponse_activeContexts = &s2L5V
+
+var AWSDeepSenseRunTimeService = &smithy.ServiceSchema{Schema: &sKtTR, Version: "2016-11-28"}

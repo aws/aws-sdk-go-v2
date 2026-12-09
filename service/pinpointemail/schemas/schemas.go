@@ -7,2538 +7,2248 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateConfigurationSet                                                       smithy.SchemaExtensions
-	eCreateConfigurationSetEventDestination                                       smithy.SchemaExtensions
-	eCreateDedicatedIpPool                                                        smithy.SchemaExtensions
-	eCreateDeliverabilityTestReport                                               smithy.SchemaExtensions
-	eCreateEmailIdentity                                                          smithy.SchemaExtensions
-	eDeleteConfigurationSet                                                       smithy.SchemaExtensions
-	eDeleteConfigurationSetEventDestination                                       smithy.SchemaExtensions
-	eDeleteDedicatedIpPool                                                        smithy.SchemaExtensions
-	eDeleteEmailIdentity                                                          smithy.SchemaExtensions
-	eGetAccount                                                                   smithy.SchemaExtensions
-	eGetBlacklistReports                                                          smithy.SchemaExtensions
-	eGetConfigurationSet                                                          smithy.SchemaExtensions
-	eGetConfigurationSetEventDestinations                                         smithy.SchemaExtensions
-	eGetDedicatedIp                                                               smithy.SchemaExtensions
-	eGetDedicatedIps                                                              smithy.SchemaExtensions
-	eGetDeliverabilityDashboardOptions                                            smithy.SchemaExtensions
-	eGetDeliverabilityTestReport                                                  smithy.SchemaExtensions
-	eGetDomainDeliverabilityCampaign                                              smithy.SchemaExtensions
-	eGetDomainStatisticsReport                                                    smithy.SchemaExtensions
-	eGetEmailIdentity                                                             smithy.SchemaExtensions
-	eListConfigurationSets                                                        smithy.SchemaExtensions
-	eListDedicatedIpPools                                                         smithy.SchemaExtensions
-	eListDeliverabilityTestReports                                                smithy.SchemaExtensions
-	eListDomainDeliverabilityCampaigns                                            smithy.SchemaExtensions
-	eListEmailIdentities                                                          smithy.SchemaExtensions
-	eListTagsForResource                                                          smithy.SchemaExtensions
-	ePutAccountDedicatedIpWarmupAttributes                                        smithy.SchemaExtensions
-	ePutAccountSendingAttributes                                                  smithy.SchemaExtensions
-	ePutConfigurationSetDeliveryOptions                                           smithy.SchemaExtensions
-	ePutConfigurationSetReputationOptions                                         smithy.SchemaExtensions
-	ePutConfigurationSetSendingOptions                                            smithy.SchemaExtensions
-	ePutConfigurationSetTrackingOptions                                           smithy.SchemaExtensions
-	ePutDedicatedIpInPool                                                         smithy.SchemaExtensions
-	ePutDedicatedIpWarmupAttributes                                               smithy.SchemaExtensions
-	ePutDeliverabilityDashboardOption                                             smithy.SchemaExtensions
-	ePutEmailIdentityDkimAttributes                                               smithy.SchemaExtensions
-	ePutEmailIdentityFeedbackAttributes                                           smithy.SchemaExtensions
-	ePutEmailIdentityMailFromAttributes                                           smithy.SchemaExtensions
-	eSendEmail                                                                    smithy.SchemaExtensions
-	eTagResource                                                                  smithy.SchemaExtensions
-	eUntagResource                                                                smithy.SchemaExtensions
-	eUpdateConfigurationSetEventDestination                                       smithy.SchemaExtensions
-	e_AmazonPinpointEmailService                                                  smithy.SchemaExtensions
-	eAccountSuspendedException                                                    smithy.SchemaExtensions
-	eAccountSuspendedException_message                                            smithy.SchemaExtensions
-	eAlreadyExistsException                                                       smithy.SchemaExtensions
-	eAlreadyExistsException_message                                               smithy.SchemaExtensions
-	e_AmazonResourceName                                                          smithy.SchemaExtensions
-	eBadRequestException                                                          smithy.SchemaExtensions
-	eBadRequestException_message                                                  smithy.SchemaExtensions
-	eBehaviorOnMxFailure                                                          smithy.SchemaExtensions
-	eBehaviorOnMxFailure_USE_DEFAULT_VALUE                                        smithy.SchemaExtensions
-	eBehaviorOnMxFailure_REJECT_MESSAGE                                           smithy.SchemaExtensions
-	e_BlacklistEntries                                                            smithy.SchemaExtensions
-	e_BlacklistEntries_member                                                     smithy.SchemaExtensions
-	eBlacklistEntry                                                               smithy.SchemaExtensions
-	eBlacklistEntry_RblName                                                       smithy.SchemaExtensions
-	eBlacklistEntry_ListingTime                                                   smithy.SchemaExtensions
-	eBlacklistEntry_Description                                                   smithy.SchemaExtensions
-	e_BlacklistingDescription                                                     smithy.SchemaExtensions
-	e_BlacklistItemName                                                           smithy.SchemaExtensions
-	e_BlacklistItemNames                                                          smithy.SchemaExtensions
-	e_BlacklistItemNames_member                                                   smithy.SchemaExtensions
-	e_BlacklistReport                                                             smithy.SchemaExtensions
-	e_BlacklistReport_key                                                         smithy.SchemaExtensions
-	e_BlacklistReport_value                                                       smithy.SchemaExtensions
-	eBody                                                                         smithy.SchemaExtensions
-	eBody_Text                                                                    smithy.SchemaExtensions
-	eBody_Html                                                                    smithy.SchemaExtensions
-	e_CampaignId                                                                  smithy.SchemaExtensions
-	e_Charset                                                                     smithy.SchemaExtensions
-	eCloudWatchDestination                                                        smithy.SchemaExtensions
-	eCloudWatchDestination_DimensionConfigurations                                smithy.SchemaExtensions
-	eCloudWatchDimensionConfiguration                                             smithy.SchemaExtensions
-	eCloudWatchDimensionConfiguration_DimensionName                               smithy.SchemaExtensions
-	eCloudWatchDimensionConfiguration_DimensionValueSource                        smithy.SchemaExtensions
-	eCloudWatchDimensionConfiguration_DefaultDimensionValue                       smithy.SchemaExtensions
-	e_CloudWatchDimensionConfigurations                                           smithy.SchemaExtensions
-	e_CloudWatchDimensionConfigurations_member                                    smithy.SchemaExtensions
-	eConcurrentModificationException                                              smithy.SchemaExtensions
-	eConcurrentModificationException_message                                      smithy.SchemaExtensions
-	e_ConfigurationSetName                                                        smithy.SchemaExtensions
-	e_ConfigurationSetNameList                                                    smithy.SchemaExtensions
-	e_ConfigurationSetNameList_member                                             smithy.SchemaExtensions
-	eContent                                                                      smithy.SchemaExtensions
-	eContent_Data                                                                 smithy.SchemaExtensions
-	eContent_Charset                                                              smithy.SchemaExtensions
-	e_CustomRedirectDomain                                                        smithy.SchemaExtensions
-	eDailyVolume                                                                  smithy.SchemaExtensions
-	eDailyVolume_StartDate                                                        smithy.SchemaExtensions
-	eDailyVolume_VolumeStatistics                                                 smithy.SchemaExtensions
-	eDailyVolume_DomainIspPlacements                                              smithy.SchemaExtensions
-	e_DailyVolumes                                                                smithy.SchemaExtensions
-	e_DailyVolumes_member                                                         smithy.SchemaExtensions
-	eDedicatedIp                                                                  smithy.SchemaExtensions
-	eDedicatedIp_Ip                                                               smithy.SchemaExtensions
-	eDedicatedIp_WarmupStatus                                                     smithy.SchemaExtensions
-	eDedicatedIp_WarmupPercentage                                                 smithy.SchemaExtensions
-	eDedicatedIp_PoolName                                                         smithy.SchemaExtensions
-	e_DedicatedIpList                                                             smithy.SchemaExtensions
-	e_DedicatedIpList_member                                                      smithy.SchemaExtensions
-	e_DefaultDimensionValue                                                       smithy.SchemaExtensions
-	eDeliverabilityDashboardAccountStatus                                         smithy.SchemaExtensions
-	eDeliverabilityDashboardAccountStatus_ACTIVE                                  smithy.SchemaExtensions
-	eDeliverabilityDashboardAccountStatus_PENDING_EXPIRATION                      smithy.SchemaExtensions
-	eDeliverabilityDashboardAccountStatus_DISABLED                                smithy.SchemaExtensions
-	eDeliverabilityTestReport                                                     smithy.SchemaExtensions
-	eDeliverabilityTestReport_ReportId                                            smithy.SchemaExtensions
-	eDeliverabilityTestReport_ReportName                                          smithy.SchemaExtensions
-	eDeliverabilityTestReport_Subject                                             smithy.SchemaExtensions
-	eDeliverabilityTestReport_FromEmailAddress                                    smithy.SchemaExtensions
-	eDeliverabilityTestReport_CreateDate                                          smithy.SchemaExtensions
-	eDeliverabilityTestReport_DeliverabilityTestStatus                            smithy.SchemaExtensions
-	e_DeliverabilityTestReports                                                   smithy.SchemaExtensions
-	e_DeliverabilityTestReports_member                                            smithy.SchemaExtensions
-	eDeliverabilityTestStatus                                                     smithy.SchemaExtensions
-	eDeliverabilityTestStatus_IN_PROGRESS                                         smithy.SchemaExtensions
-	eDeliverabilityTestStatus_COMPLETED                                           smithy.SchemaExtensions
-	e_DeliverabilityTestSubject                                                   smithy.SchemaExtensions
-	eDeliveryOptions                                                              smithy.SchemaExtensions
-	eDeliveryOptions_TlsPolicy                                                    smithy.SchemaExtensions
-	eDeliveryOptions_SendingPoolName                                              smithy.SchemaExtensions
-	eDestination                                                                  smithy.SchemaExtensions
-	eDestination_ToAddresses                                                      smithy.SchemaExtensions
-	eDestination_CcAddresses                                                      smithy.SchemaExtensions
-	eDestination_BccAddresses                                                     smithy.SchemaExtensions
-	e_DimensionName                                                               smithy.SchemaExtensions
-	eDimensionValueSource                                                         smithy.SchemaExtensions
-	eDimensionValueSource_MESSAGE_TAG                                             smithy.SchemaExtensions
-	eDimensionValueSource_EMAIL_HEADER                                            smithy.SchemaExtensions
-	eDimensionValueSource_LINK_TAG                                                smithy.SchemaExtensions
-	eDkimAttributes                                                               smithy.SchemaExtensions
-	eDkimAttributes_SigningEnabled                                                smithy.SchemaExtensions
-	eDkimAttributes_Status                                                        smithy.SchemaExtensions
-	eDkimAttributes_Tokens                                                        smithy.SchemaExtensions
-	eDkimStatus                                                                   smithy.SchemaExtensions
-	eDkimStatus_PENDING                                                           smithy.SchemaExtensions
-	eDkimStatus_SUCCESS                                                           smithy.SchemaExtensions
-	eDkimStatus_FAILED                                                            smithy.SchemaExtensions
-	eDkimStatus_TEMPORARY_FAILURE                                                 smithy.SchemaExtensions
-	eDkimStatus_NOT_STARTED                                                       smithy.SchemaExtensions
-	e_DnsToken                                                                    smithy.SchemaExtensions
-	e_DnsTokenList                                                                smithy.SchemaExtensions
-	e_DnsTokenList_member                                                         smithy.SchemaExtensions
-	e_Domain                                                                      smithy.SchemaExtensions
-	eDomainDeliverabilityCampaign                                                 smithy.SchemaExtensions
-	eDomainDeliverabilityCampaign_CampaignId                                      smithy.SchemaExtensions
-	eDomainDeliverabilityCampaign_ImageUrl                                        smithy.SchemaExtensions
-	eDomainDeliverabilityCampaign_Subject                                         smithy.SchemaExtensions
-	eDomainDeliverabilityCampaign_FromAddress                                     smithy.SchemaExtensions
-	eDomainDeliverabilityCampaign_SendingIps                                      smithy.SchemaExtensions
-	eDomainDeliverabilityCampaign_FirstSeenDateTime                               smithy.SchemaExtensions
-	eDomainDeliverabilityCampaign_LastSeenDateTime                                smithy.SchemaExtensions
-	eDomainDeliverabilityCampaign_InboxCount                                      smithy.SchemaExtensions
-	eDomainDeliverabilityCampaign_SpamCount                                       smithy.SchemaExtensions
-	eDomainDeliverabilityCampaign_ReadRate                                        smithy.SchemaExtensions
-	eDomainDeliverabilityCampaign_DeleteRate                                      smithy.SchemaExtensions
-	eDomainDeliverabilityCampaign_ReadDeleteRate                                  smithy.SchemaExtensions
-	eDomainDeliverabilityCampaign_ProjectedVolume                                 smithy.SchemaExtensions
-	eDomainDeliverabilityCampaign_Esps                                            smithy.SchemaExtensions
-	e_DomainDeliverabilityCampaignList                                            smithy.SchemaExtensions
-	e_DomainDeliverabilityCampaignList_member                                     smithy.SchemaExtensions
-	eDomainDeliverabilityTrackingOption                                           smithy.SchemaExtensions
-	eDomainDeliverabilityTrackingOption_Domain                                    smithy.SchemaExtensions
-	eDomainDeliverabilityTrackingOption_SubscriptionStartDate                     smithy.SchemaExtensions
-	eDomainDeliverabilityTrackingOption_InboxPlacementTrackingOption              smithy.SchemaExtensions
-	e_DomainDeliverabilityTrackingOptions                                         smithy.SchemaExtensions
-	e_DomainDeliverabilityTrackingOptions_member                                  smithy.SchemaExtensions
-	eDomainIspPlacement                                                           smithy.SchemaExtensions
-	eDomainIspPlacement_IspName                                                   smithy.SchemaExtensions
-	eDomainIspPlacement_InboxRawCount                                             smithy.SchemaExtensions
-	eDomainIspPlacement_SpamRawCount                                              smithy.SchemaExtensions
-	eDomainIspPlacement_InboxPercentage                                           smithy.SchemaExtensions
-	eDomainIspPlacement_SpamPercentage                                            smithy.SchemaExtensions
-	e_DomainIspPlacements                                                         smithy.SchemaExtensions
-	e_DomainIspPlacements_member                                                  smithy.SchemaExtensions
-	e_EmailAddress                                                                smithy.SchemaExtensions
-	e_EmailAddressList                                                            smithy.SchemaExtensions
-	e_EmailAddressList_member                                                     smithy.SchemaExtensions
-	eEmailContent                                                                 smithy.SchemaExtensions
-	eEmailContent_Simple                                                          smithy.SchemaExtensions
-	eEmailContent_Raw                                                             smithy.SchemaExtensions
-	eEmailContent_Template                                                        smithy.SchemaExtensions
-	e_Enabled                                                                     smithy.SchemaExtensions
-	e_ErrorMessage                                                                smithy.SchemaExtensions
-	e_Esp                                                                         smithy.SchemaExtensions
-	e_Esps                                                                        smithy.SchemaExtensions
-	e_Esps_member                                                                 smithy.SchemaExtensions
-	eEventDestination                                                             smithy.SchemaExtensions
-	eEventDestination_Name                                                        smithy.SchemaExtensions
-	eEventDestination_Enabled                                                     smithy.SchemaExtensions
-	eEventDestination_MatchingEventTypes                                          smithy.SchemaExtensions
-	eEventDestination_KinesisFirehoseDestination                                  smithy.SchemaExtensions
-	eEventDestination_CloudWatchDestination                                       smithy.SchemaExtensions
-	eEventDestination_SnsDestination                                              smithy.SchemaExtensions
-	eEventDestination_PinpointDestination                                         smithy.SchemaExtensions
-	eEventDestinationDefinition                                                   smithy.SchemaExtensions
-	eEventDestinationDefinition_Enabled                                           smithy.SchemaExtensions
-	eEventDestinationDefinition_MatchingEventTypes                                smithy.SchemaExtensions
-	eEventDestinationDefinition_KinesisFirehoseDestination                        smithy.SchemaExtensions
-	eEventDestinationDefinition_CloudWatchDestination                             smithy.SchemaExtensions
-	eEventDestinationDefinition_SnsDestination                                    smithy.SchemaExtensions
-	eEventDestinationDefinition_PinpointDestination                               smithy.SchemaExtensions
-	e_EventDestinationName                                                        smithy.SchemaExtensions
-	e_EventDestinations                                                           smithy.SchemaExtensions
-	e_EventDestinations_member                                                    smithy.SchemaExtensions
-	eEventType                                                                    smithy.SchemaExtensions
-	eEventType_SEND                                                               smithy.SchemaExtensions
-	eEventType_REJECT                                                             smithy.SchemaExtensions
-	eEventType_BOUNCE                                                             smithy.SchemaExtensions
-	eEventType_COMPLAINT                                                          smithy.SchemaExtensions
-	eEventType_DELIVERY                                                           smithy.SchemaExtensions
-	eEventType_OPEN                                                               smithy.SchemaExtensions
-	eEventType_CLICK                                                              smithy.SchemaExtensions
-	eEventType_RENDERING_FAILURE                                                  smithy.SchemaExtensions
-	e_EventTypes                                                                  smithy.SchemaExtensions
-	e_EventTypes_member                                                           smithy.SchemaExtensions
-	e_GeneralEnforcementStatus                                                    smithy.SchemaExtensions
-	e_Identity                                                                    smithy.SchemaExtensions
-	eIdentityInfo                                                                 smithy.SchemaExtensions
-	eIdentityInfo_IdentityType                                                    smithy.SchemaExtensions
-	eIdentityInfo_IdentityName                                                    smithy.SchemaExtensions
-	eIdentityInfo_SendingEnabled                                                  smithy.SchemaExtensions
-	e_IdentityInfoList                                                            smithy.SchemaExtensions
-	e_IdentityInfoList_member                                                     smithy.SchemaExtensions
-	eIdentityType                                                                 smithy.SchemaExtensions
-	eIdentityType_EMAIL_ADDRESS                                                   smithy.SchemaExtensions
-	eIdentityType_DOMAIN                                                          smithy.SchemaExtensions
-	eIdentityType_MANAGED_DOMAIN                                                  smithy.SchemaExtensions
-	e_ImageUrl                                                                    smithy.SchemaExtensions
-	eInboxPlacementTrackingOption                                                 smithy.SchemaExtensions
-	eInboxPlacementTrackingOption_Global                                          smithy.SchemaExtensions
-	eInboxPlacementTrackingOption_TrackedIsps                                     smithy.SchemaExtensions
-	e_Ip                                                                          smithy.SchemaExtensions
-	e_IpList                                                                      smithy.SchemaExtensions
-	e_IpList_member                                                               smithy.SchemaExtensions
-	e_IspName                                                                     smithy.SchemaExtensions
-	e_IspNameList                                                                 smithy.SchemaExtensions
-	e_IspNameList_member                                                          smithy.SchemaExtensions
-	eIspPlacement                                                                 smithy.SchemaExtensions
-	eIspPlacement_IspName                                                         smithy.SchemaExtensions
-	eIspPlacement_PlacementStatistics                                             smithy.SchemaExtensions
-	e_IspPlacements                                                               smithy.SchemaExtensions
-	e_IspPlacements_member                                                        smithy.SchemaExtensions
-	eKinesisFirehoseDestination                                                   smithy.SchemaExtensions
-	eKinesisFirehoseDestination_IamRoleArn                                        smithy.SchemaExtensions
-	eKinesisFirehoseDestination_DeliveryStreamArn                                 smithy.SchemaExtensions
-	e_LastFreshStart                                                              smithy.SchemaExtensions
-	eLimitExceededException                                                       smithy.SchemaExtensions
-	eLimitExceededException_message                                               smithy.SchemaExtensions
-	e_ListOfDedicatedIpPools                                                      smithy.SchemaExtensions
-	e_ListOfDedicatedIpPools_member                                               smithy.SchemaExtensions
-	eMailFromAttributes                                                           smithy.SchemaExtensions
-	eMailFromAttributes_MailFromDomain                                            smithy.SchemaExtensions
-	eMailFromAttributes_MailFromDomainStatus                                      smithy.SchemaExtensions
-	eMailFromAttributes_BehaviorOnMxFailure                                       smithy.SchemaExtensions
-	e_MailFromDomainName                                                          smithy.SchemaExtensions
-	eMailFromDomainNotVerifiedException                                           smithy.SchemaExtensions
-	eMailFromDomainNotVerifiedException_message                                   smithy.SchemaExtensions
-	eMailFromDomainStatus                                                         smithy.SchemaExtensions
-	eMailFromDomainStatus_PENDING                                                 smithy.SchemaExtensions
-	eMailFromDomainStatus_SUCCESS                                                 smithy.SchemaExtensions
-	eMailFromDomainStatus_FAILED                                                  smithy.SchemaExtensions
-	eMailFromDomainStatus_TEMPORARY_FAILURE                                       smithy.SchemaExtensions
-	e_Max24HourSend                                                               smithy.SchemaExtensions
-	e_MaxItems                                                                    smithy.SchemaExtensions
-	e_MaxSendRate                                                                 smithy.SchemaExtensions
-	eMessage                                                                      smithy.SchemaExtensions
-	eMessage_Subject                                                              smithy.SchemaExtensions
-	eMessage_Body                                                                 smithy.SchemaExtensions
-	e_MessageContent                                                              smithy.SchemaExtensions
-	e_MessageData                                                                 smithy.SchemaExtensions
-	eMessageRejected                                                              smithy.SchemaExtensions
-	eMessageRejected_message                                                      smithy.SchemaExtensions
-	eMessageTag                                                                   smithy.SchemaExtensions
-	eMessageTag_Name                                                              smithy.SchemaExtensions
-	eMessageTag_Value                                                             smithy.SchemaExtensions
-	e_MessageTagList                                                              smithy.SchemaExtensions
-	e_MessageTagList_member                                                       smithy.SchemaExtensions
-	e_MessageTagName                                                              smithy.SchemaExtensions
-	e_MessageTagValue                                                             smithy.SchemaExtensions
-	e_NextToken                                                                   smithy.SchemaExtensions
-	eNotFoundException                                                            smithy.SchemaExtensions
-	eNotFoundException_message                                                    smithy.SchemaExtensions
-	e_OutboundMessageId                                                           smithy.SchemaExtensions
-	eOverallVolume                                                                smithy.SchemaExtensions
-	eOverallVolume_VolumeStatistics                                               smithy.SchemaExtensions
-	eOverallVolume_ReadRatePercent                                                smithy.SchemaExtensions
-	eOverallVolume_DomainIspPlacements                                            smithy.SchemaExtensions
-	e_Percentage                                                                  smithy.SchemaExtensions
-	e_Percentage100Wrapper                                                        smithy.SchemaExtensions
-	ePinpointDestination                                                          smithy.SchemaExtensions
-	ePinpointDestination_ApplicationArn                                           smithy.SchemaExtensions
-	ePlacementStatistics                                                          smithy.SchemaExtensions
-	ePlacementStatistics_InboxPercentage                                          smithy.SchemaExtensions
-	ePlacementStatistics_SpamPercentage                                           smithy.SchemaExtensions
-	ePlacementStatistics_MissingPercentage                                        smithy.SchemaExtensions
-	ePlacementStatistics_SpfPercentage                                            smithy.SchemaExtensions
-	ePlacementStatistics_DkimPercentage                                           smithy.SchemaExtensions
-	e_PoolName                                                                    smithy.SchemaExtensions
-	eRawMessage                                                                   smithy.SchemaExtensions
-	eRawMessage_Data                                                              smithy.SchemaExtensions
-	e_RawMessageData                                                              smithy.SchemaExtensions
-	e_RblName                                                                     smithy.SchemaExtensions
-	e_ReportId                                                                    smithy.SchemaExtensions
-	e_ReportName                                                                  smithy.SchemaExtensions
-	eReputationOptions                                                            smithy.SchemaExtensions
-	eReputationOptions_ReputationMetricsEnabled                                   smithy.SchemaExtensions
-	eReputationOptions_LastFreshStart                                             smithy.SchemaExtensions
-	eSendingOptions                                                               smithy.SchemaExtensions
-	eSendingOptions_SendingEnabled                                                smithy.SchemaExtensions
-	eSendingPausedException                                                       smithy.SchemaExtensions
-	eSendingPausedException_message                                               smithy.SchemaExtensions
-	e_SendingPoolName                                                             smithy.SchemaExtensions
-	eSendQuota                                                                    smithy.SchemaExtensions
-	eSendQuota_Max24HourSend                                                      smithy.SchemaExtensions
-	eSendQuota_MaxSendRate                                                        smithy.SchemaExtensions
-	eSendQuota_SentLast24Hours                                                    smithy.SchemaExtensions
-	e_SentLast24Hours                                                             smithy.SchemaExtensions
-	eSnsDestination                                                               smithy.SchemaExtensions
-	eSnsDestination_TopicArn                                                      smithy.SchemaExtensions
-	e_Subject                                                                     smithy.SchemaExtensions
-	eTag                                                                          smithy.SchemaExtensions
-	eTag_Key                                                                      smithy.SchemaExtensions
-	eTag_Value                                                                    smithy.SchemaExtensions
-	e_TagKey                                                                      smithy.SchemaExtensions
-	e_TagKeyList                                                                  smithy.SchemaExtensions
-	e_TagKeyList_member                                                           smithy.SchemaExtensions
-	e_TagList                                                                     smithy.SchemaExtensions
-	e_TagList_member                                                              smithy.SchemaExtensions
-	e_TagValue                                                                    smithy.SchemaExtensions
-	eTemplate                                                                     smithy.SchemaExtensions
-	eTemplate_TemplateArn                                                         smithy.SchemaExtensions
-	eTemplate_TemplateData                                                        smithy.SchemaExtensions
-	e_TemplateArn                                                                 smithy.SchemaExtensions
-	e_TemplateData                                                                smithy.SchemaExtensions
-	e_Timestamp                                                                   smithy.SchemaExtensions
-	eTlsPolicy                                                                    smithy.SchemaExtensions
-	eTlsPolicy_REQUIRE                                                            smithy.SchemaExtensions
-	eTlsPolicy_OPTIONAL                                                           smithy.SchemaExtensions
-	eTooManyRequestsException                                                     smithy.SchemaExtensions
-	eTooManyRequestsException_message                                             smithy.SchemaExtensions
-	eTrackingOptions                                                              smithy.SchemaExtensions
-	eTrackingOptions_CustomRedirectDomain                                         smithy.SchemaExtensions
-	e_Volume                                                                      smithy.SchemaExtensions
-	eVolumeStatistics                                                             smithy.SchemaExtensions
-	eVolumeStatistics_InboxRawCount                                               smithy.SchemaExtensions
-	eVolumeStatistics_SpamRawCount                                                smithy.SchemaExtensions
-	eVolumeStatistics_ProjectedInbox                                              smithy.SchemaExtensions
-	eVolumeStatistics_ProjectedSpam                                               smithy.SchemaExtensions
-	eWarmupStatus                                                                 smithy.SchemaExtensions
-	eWarmupStatus_IN_PROGRESS                                                     smithy.SchemaExtensions
-	eWarmupStatus_DONE                                                            smithy.SchemaExtensions
-	eCreateConfigurationSetEventDestinationRequest                                smithy.SchemaExtensions
-	eCreateConfigurationSetEventDestinationRequest_ConfigurationSetName           smithy.SchemaExtensions
-	eCreateConfigurationSetEventDestinationRequest_EventDestinationName           smithy.SchemaExtensions
-	eCreateConfigurationSetEventDestinationRequest_EventDestination               smithy.SchemaExtensions
-	eCreateConfigurationSetEventDestinationResponse                               smithy.SchemaExtensions
-	eCreateConfigurationSetRequest                                                smithy.SchemaExtensions
-	eCreateConfigurationSetRequest_ConfigurationSetName                           smithy.SchemaExtensions
-	eCreateConfigurationSetRequest_TrackingOptions                                smithy.SchemaExtensions
-	eCreateConfigurationSetRequest_DeliveryOptions                                smithy.SchemaExtensions
-	eCreateConfigurationSetRequest_ReputationOptions                              smithy.SchemaExtensions
-	eCreateConfigurationSetRequest_SendingOptions                                 smithy.SchemaExtensions
-	eCreateConfigurationSetRequest_Tags                                           smithy.SchemaExtensions
-	eCreateConfigurationSetResponse                                               smithy.SchemaExtensions
-	eCreateDedicatedIpPoolRequest                                                 smithy.SchemaExtensions
-	eCreateDedicatedIpPoolRequest_PoolName                                        smithy.SchemaExtensions
-	eCreateDedicatedIpPoolRequest_Tags                                            smithy.SchemaExtensions
-	eCreateDedicatedIpPoolResponse                                                smithy.SchemaExtensions
-	eCreateDeliverabilityTestReportRequest                                        smithy.SchemaExtensions
-	eCreateDeliverabilityTestReportRequest_ReportName                             smithy.SchemaExtensions
-	eCreateDeliverabilityTestReportRequest_FromEmailAddress                       smithy.SchemaExtensions
-	eCreateDeliverabilityTestReportRequest_Content                                smithy.SchemaExtensions
-	eCreateDeliverabilityTestReportRequest_Tags                                   smithy.SchemaExtensions
-	eCreateDeliverabilityTestReportResponse                                       smithy.SchemaExtensions
-	eCreateDeliverabilityTestReportResponse_ReportId                              smithy.SchemaExtensions
-	eCreateDeliverabilityTestReportResponse_DeliverabilityTestStatus              smithy.SchemaExtensions
-	eCreateEmailIdentityRequest                                                   smithy.SchemaExtensions
-	eCreateEmailIdentityRequest_EmailIdentity                                     smithy.SchemaExtensions
-	eCreateEmailIdentityRequest_Tags                                              smithy.SchemaExtensions
-	eCreateEmailIdentityResponse                                                  smithy.SchemaExtensions
-	eCreateEmailIdentityResponse_IdentityType                                     smithy.SchemaExtensions
-	eCreateEmailIdentityResponse_VerifiedForSendingStatus                         smithy.SchemaExtensions
-	eCreateEmailIdentityResponse_DkimAttributes                                   smithy.SchemaExtensions
-	eDeleteConfigurationSetEventDestinationRequest                                smithy.SchemaExtensions
-	eDeleteConfigurationSetEventDestinationRequest_ConfigurationSetName           smithy.SchemaExtensions
-	eDeleteConfigurationSetEventDestinationRequest_EventDestinationName           smithy.SchemaExtensions
-	eDeleteConfigurationSetEventDestinationResponse                               smithy.SchemaExtensions
-	eDeleteConfigurationSetRequest                                                smithy.SchemaExtensions
-	eDeleteConfigurationSetRequest_ConfigurationSetName                           smithy.SchemaExtensions
-	eDeleteConfigurationSetResponse                                               smithy.SchemaExtensions
-	eDeleteDedicatedIpPoolRequest                                                 smithy.SchemaExtensions
-	eDeleteDedicatedIpPoolRequest_PoolName                                        smithy.SchemaExtensions
-	eDeleteDedicatedIpPoolResponse                                                smithy.SchemaExtensions
-	eDeleteEmailIdentityRequest                                                   smithy.SchemaExtensions
-	eDeleteEmailIdentityRequest_EmailIdentity                                     smithy.SchemaExtensions
-	eDeleteEmailIdentityResponse                                                  smithy.SchemaExtensions
-	eGetAccountRequest                                                            smithy.SchemaExtensions
-	eGetAccountResponse                                                           smithy.SchemaExtensions
-	eGetAccountResponse_SendQuota                                                 smithy.SchemaExtensions
-	eGetAccountResponse_SendingEnabled                                            smithy.SchemaExtensions
-	eGetAccountResponse_DedicatedIpAutoWarmupEnabled                              smithy.SchemaExtensions
-	eGetAccountResponse_EnforcementStatus                                         smithy.SchemaExtensions
-	eGetAccountResponse_ProductionAccessEnabled                                   smithy.SchemaExtensions
-	eGetBlacklistReportsRequest                                                   smithy.SchemaExtensions
-	eGetBlacklistReportsRequest_BlacklistItemNames                                smithy.SchemaExtensions
-	eGetBlacklistReportsResponse                                                  smithy.SchemaExtensions
-	eGetBlacklistReportsResponse_BlacklistReport                                  smithy.SchemaExtensions
-	eGetConfigurationSetEventDestinationsRequest                                  smithy.SchemaExtensions
-	eGetConfigurationSetEventDestinationsRequest_ConfigurationSetName             smithy.SchemaExtensions
-	eGetConfigurationSetEventDestinationsResponse                                 smithy.SchemaExtensions
-	eGetConfigurationSetEventDestinationsResponse_EventDestinations               smithy.SchemaExtensions
-	eGetConfigurationSetRequest                                                   smithy.SchemaExtensions
-	eGetConfigurationSetRequest_ConfigurationSetName                              smithy.SchemaExtensions
-	eGetConfigurationSetResponse                                                  smithy.SchemaExtensions
-	eGetConfigurationSetResponse_ConfigurationSetName                             smithy.SchemaExtensions
-	eGetConfigurationSetResponse_TrackingOptions                                  smithy.SchemaExtensions
-	eGetConfigurationSetResponse_DeliveryOptions                                  smithy.SchemaExtensions
-	eGetConfigurationSetResponse_ReputationOptions                                smithy.SchemaExtensions
-	eGetConfigurationSetResponse_SendingOptions                                   smithy.SchemaExtensions
-	eGetConfigurationSetResponse_Tags                                             smithy.SchemaExtensions
-	eGetDedicatedIpRequest                                                        smithy.SchemaExtensions
-	eGetDedicatedIpRequest_Ip                                                     smithy.SchemaExtensions
-	eGetDedicatedIpResponse                                                       smithy.SchemaExtensions
-	eGetDedicatedIpResponse_DedicatedIp                                           smithy.SchemaExtensions
-	eGetDedicatedIpsRequest                                                       smithy.SchemaExtensions
-	eGetDedicatedIpsRequest_PoolName                                              smithy.SchemaExtensions
-	eGetDedicatedIpsRequest_NextToken                                             smithy.SchemaExtensions
-	eGetDedicatedIpsRequest_PageSize                                              smithy.SchemaExtensions
-	eGetDedicatedIpsResponse                                                      smithy.SchemaExtensions
-	eGetDedicatedIpsResponse_DedicatedIps                                         smithy.SchemaExtensions
-	eGetDedicatedIpsResponse_NextToken                                            smithy.SchemaExtensions
-	eGetDeliverabilityDashboardOptionsRequest                                     smithy.SchemaExtensions
-	eGetDeliverabilityDashboardOptionsResponse                                    smithy.SchemaExtensions
-	eGetDeliverabilityDashboardOptionsResponse_DashboardEnabled                   smithy.SchemaExtensions
-	eGetDeliverabilityDashboardOptionsResponse_SubscriptionExpiryDate             smithy.SchemaExtensions
-	eGetDeliverabilityDashboardOptionsResponse_AccountStatus                      smithy.SchemaExtensions
-	eGetDeliverabilityDashboardOptionsResponse_ActiveSubscribedDomains            smithy.SchemaExtensions
-	eGetDeliverabilityDashboardOptionsResponse_PendingExpirationSubscribedDomains smithy.SchemaExtensions
-	eGetDeliverabilityTestReportRequest                                           smithy.SchemaExtensions
-	eGetDeliverabilityTestReportRequest_ReportId                                  smithy.SchemaExtensions
-	eGetDeliverabilityTestReportResponse                                          smithy.SchemaExtensions
-	eGetDeliverabilityTestReportResponse_DeliverabilityTestReport                 smithy.SchemaExtensions
-	eGetDeliverabilityTestReportResponse_OverallPlacement                         smithy.SchemaExtensions
-	eGetDeliverabilityTestReportResponse_IspPlacements                            smithy.SchemaExtensions
-	eGetDeliverabilityTestReportResponse_Message                                  smithy.SchemaExtensions
-	eGetDeliverabilityTestReportResponse_Tags                                     smithy.SchemaExtensions
-	eGetDomainDeliverabilityCampaignRequest                                       smithy.SchemaExtensions
-	eGetDomainDeliverabilityCampaignRequest_CampaignId                            smithy.SchemaExtensions
-	eGetDomainDeliverabilityCampaignResponse                                      smithy.SchemaExtensions
-	eGetDomainDeliverabilityCampaignResponse_DomainDeliverabilityCampaign         smithy.SchemaExtensions
-	eGetDomainStatisticsReportRequest                                             smithy.SchemaExtensions
-	eGetDomainStatisticsReportRequest_Domain                                      smithy.SchemaExtensions
-	eGetDomainStatisticsReportRequest_StartDate                                   smithy.SchemaExtensions
-	eGetDomainStatisticsReportRequest_EndDate                                     smithy.SchemaExtensions
-	eGetDomainStatisticsReportResponse                                            smithy.SchemaExtensions
-	eGetDomainStatisticsReportResponse_OverallVolume                              smithy.SchemaExtensions
-	eGetDomainStatisticsReportResponse_DailyVolumes                               smithy.SchemaExtensions
-	eGetEmailIdentityRequest                                                      smithy.SchemaExtensions
-	eGetEmailIdentityRequest_EmailIdentity                                        smithy.SchemaExtensions
-	eGetEmailIdentityResponse                                                     smithy.SchemaExtensions
-	eGetEmailIdentityResponse_IdentityType                                        smithy.SchemaExtensions
-	eGetEmailIdentityResponse_FeedbackForwardingStatus                            smithy.SchemaExtensions
-	eGetEmailIdentityResponse_VerifiedForSendingStatus                            smithy.SchemaExtensions
-	eGetEmailIdentityResponse_DkimAttributes                                      smithy.SchemaExtensions
-	eGetEmailIdentityResponse_MailFromAttributes                                  smithy.SchemaExtensions
-	eGetEmailIdentityResponse_Tags                                                smithy.SchemaExtensions
-	eListConfigurationSetsRequest                                                 smithy.SchemaExtensions
-	eListConfigurationSetsRequest_NextToken                                       smithy.SchemaExtensions
-	eListConfigurationSetsRequest_PageSize                                        smithy.SchemaExtensions
-	eListConfigurationSetsResponse                                                smithy.SchemaExtensions
-	eListConfigurationSetsResponse_ConfigurationSets                              smithy.SchemaExtensions
-	eListConfigurationSetsResponse_NextToken                                      smithy.SchemaExtensions
-	eListDedicatedIpPoolsRequest                                                  smithy.SchemaExtensions
-	eListDedicatedIpPoolsRequest_NextToken                                        smithy.SchemaExtensions
-	eListDedicatedIpPoolsRequest_PageSize                                         smithy.SchemaExtensions
-	eListDedicatedIpPoolsResponse                                                 smithy.SchemaExtensions
-	eListDedicatedIpPoolsResponse_DedicatedIpPools                                smithy.SchemaExtensions
-	eListDedicatedIpPoolsResponse_NextToken                                       smithy.SchemaExtensions
-	eListDeliverabilityTestReportsRequest                                         smithy.SchemaExtensions
-	eListDeliverabilityTestReportsRequest_NextToken                               smithy.SchemaExtensions
-	eListDeliverabilityTestReportsRequest_PageSize                                smithy.SchemaExtensions
-	eListDeliverabilityTestReportsResponse                                        smithy.SchemaExtensions
-	eListDeliverabilityTestReportsResponse_DeliverabilityTestReports              smithy.SchemaExtensions
-	eListDeliverabilityTestReportsResponse_NextToken                              smithy.SchemaExtensions
-	eListDomainDeliverabilityCampaignsRequest                                     smithy.SchemaExtensions
-	eListDomainDeliverabilityCampaignsRequest_StartDate                           smithy.SchemaExtensions
-	eListDomainDeliverabilityCampaignsRequest_EndDate                             smithy.SchemaExtensions
-	eListDomainDeliverabilityCampaignsRequest_SubscribedDomain                    smithy.SchemaExtensions
-	eListDomainDeliverabilityCampaignsRequest_NextToken                           smithy.SchemaExtensions
-	eListDomainDeliverabilityCampaignsRequest_PageSize                            smithy.SchemaExtensions
-	eListDomainDeliverabilityCampaignsResponse                                    smithy.SchemaExtensions
-	eListDomainDeliverabilityCampaignsResponse_DomainDeliverabilityCampaigns      smithy.SchemaExtensions
-	eListDomainDeliverabilityCampaignsResponse_NextToken                          smithy.SchemaExtensions
-	eListEmailIdentitiesRequest                                                   smithy.SchemaExtensions
-	eListEmailIdentitiesRequest_NextToken                                         smithy.SchemaExtensions
-	eListEmailIdentitiesRequest_PageSize                                          smithy.SchemaExtensions
-	eListEmailIdentitiesResponse                                                  smithy.SchemaExtensions
-	eListEmailIdentitiesResponse_EmailIdentities                                  smithy.SchemaExtensions
-	eListEmailIdentitiesResponse_NextToken                                        smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                   smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                                       smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                  smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                             smithy.SchemaExtensions
-	ePutAccountDedicatedIpWarmupAttributesRequest                                 smithy.SchemaExtensions
-	ePutAccountDedicatedIpWarmupAttributesRequest_AutoWarmupEnabled               smithy.SchemaExtensions
-	ePutAccountDedicatedIpWarmupAttributesResponse                                smithy.SchemaExtensions
-	ePutAccountSendingAttributesRequest                                           smithy.SchemaExtensions
-	ePutAccountSendingAttributesRequest_SendingEnabled                            smithy.SchemaExtensions
-	ePutAccountSendingAttributesResponse                                          smithy.SchemaExtensions
-	ePutConfigurationSetDeliveryOptionsRequest                                    smithy.SchemaExtensions
-	ePutConfigurationSetDeliveryOptionsRequest_ConfigurationSetName               smithy.SchemaExtensions
-	ePutConfigurationSetDeliveryOptionsRequest_TlsPolicy                          smithy.SchemaExtensions
-	ePutConfigurationSetDeliveryOptionsRequest_SendingPoolName                    smithy.SchemaExtensions
-	ePutConfigurationSetDeliveryOptionsResponse                                   smithy.SchemaExtensions
-	ePutConfigurationSetReputationOptionsRequest                                  smithy.SchemaExtensions
-	ePutConfigurationSetReputationOptionsRequest_ConfigurationSetName             smithy.SchemaExtensions
-	ePutConfigurationSetReputationOptionsRequest_ReputationMetricsEnabled         smithy.SchemaExtensions
-	ePutConfigurationSetReputationOptionsResponse                                 smithy.SchemaExtensions
-	ePutConfigurationSetSendingOptionsRequest                                     smithy.SchemaExtensions
-	ePutConfigurationSetSendingOptionsRequest_ConfigurationSetName                smithy.SchemaExtensions
-	ePutConfigurationSetSendingOptionsRequest_SendingEnabled                      smithy.SchemaExtensions
-	ePutConfigurationSetSendingOptionsResponse                                    smithy.SchemaExtensions
-	ePutConfigurationSetTrackingOptionsRequest                                    smithy.SchemaExtensions
-	ePutConfigurationSetTrackingOptionsRequest_ConfigurationSetName               smithy.SchemaExtensions
-	ePutConfigurationSetTrackingOptionsRequest_CustomRedirectDomain               smithy.SchemaExtensions
-	ePutConfigurationSetTrackingOptionsResponse                                   smithy.SchemaExtensions
-	ePutDedicatedIpInPoolRequest                                                  smithy.SchemaExtensions
-	ePutDedicatedIpInPoolRequest_Ip                                               smithy.SchemaExtensions
-	ePutDedicatedIpInPoolRequest_DestinationPoolName                              smithy.SchemaExtensions
-	ePutDedicatedIpInPoolResponse                                                 smithy.SchemaExtensions
-	ePutDedicatedIpWarmupAttributesRequest                                        smithy.SchemaExtensions
-	ePutDedicatedIpWarmupAttributesRequest_Ip                                     smithy.SchemaExtensions
-	ePutDedicatedIpWarmupAttributesRequest_WarmupPercentage                       smithy.SchemaExtensions
-	ePutDedicatedIpWarmupAttributesResponse                                       smithy.SchemaExtensions
-	ePutDeliverabilityDashboardOptionRequest                                      smithy.SchemaExtensions
-	ePutDeliverabilityDashboardOptionRequest_DashboardEnabled                     smithy.SchemaExtensions
-	ePutDeliverabilityDashboardOptionRequest_SubscribedDomains                    smithy.SchemaExtensions
-	ePutDeliverabilityDashboardOptionResponse                                     smithy.SchemaExtensions
-	ePutEmailIdentityDkimAttributesRequest                                        smithy.SchemaExtensions
-	ePutEmailIdentityDkimAttributesRequest_EmailIdentity                          smithy.SchemaExtensions
-	ePutEmailIdentityDkimAttributesRequest_SigningEnabled                         smithy.SchemaExtensions
-	ePutEmailIdentityDkimAttributesResponse                                       smithy.SchemaExtensions
-	ePutEmailIdentityFeedbackAttributesRequest                                    smithy.SchemaExtensions
-	ePutEmailIdentityFeedbackAttributesRequest_EmailIdentity                      smithy.SchemaExtensions
-	ePutEmailIdentityFeedbackAttributesRequest_EmailForwardingEnabled             smithy.SchemaExtensions
-	ePutEmailIdentityFeedbackAttributesResponse                                   smithy.SchemaExtensions
-	ePutEmailIdentityMailFromAttributesRequest                                    smithy.SchemaExtensions
-	ePutEmailIdentityMailFromAttributesRequest_EmailIdentity                      smithy.SchemaExtensions
-	ePutEmailIdentityMailFromAttributesRequest_MailFromDomain                     smithy.SchemaExtensions
-	ePutEmailIdentityMailFromAttributesRequest_BehaviorOnMxFailure                smithy.SchemaExtensions
-	ePutEmailIdentityMailFromAttributesResponse                                   smithy.SchemaExtensions
-	eSendEmailRequest                                                             smithy.SchemaExtensions
-	eSendEmailRequest_FromEmailAddress                                            smithy.SchemaExtensions
-	eSendEmailRequest_Destination                                                 smithy.SchemaExtensions
-	eSendEmailRequest_ReplyToAddresses                                            smithy.SchemaExtensions
-	eSendEmailRequest_FeedbackForwardingEmailAddress                              smithy.SchemaExtensions
-	eSendEmailRequest_Content                                                     smithy.SchemaExtensions
-	eSendEmailRequest_EmailTags                                                   smithy.SchemaExtensions
-	eSendEmailRequest_ConfigurationSetName                                        smithy.SchemaExtensions
-	eSendEmailResponse                                                            smithy.SchemaExtensions
-	eSendEmailResponse_MessageId                                                  smithy.SchemaExtensions
-	eTagResourceRequest                                                           smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                               smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                                      smithy.SchemaExtensions
-	eTagResourceResponse                                                          smithy.SchemaExtensions
-	eUntagResourceRequest                                                         smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                                             smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                                 smithy.SchemaExtensions
-	eUntagResourceResponse                                                        smithy.SchemaExtensions
-	eUpdateConfigurationSetEventDestinationRequest                                smithy.SchemaExtensions
-	eUpdateConfigurationSetEventDestinationRequest_ConfigurationSetName           smithy.SchemaExtensions
-	eUpdateConfigurationSetEventDestinationRequest_EventDestinationName           smithy.SchemaExtensions
-	eUpdateConfigurationSetEventDestinationRequest_EventDestination               smithy.SchemaExtensions
-	eUpdateConfigurationSetEventDestinationResponse                               smithy.SchemaExtensions
+const ns = "com.amazonaws.pinpointemail"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateConfigurationSet                         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CreateConfigurationSet"}
-	iCreateConfigurationSetEventDestination         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CreateConfigurationSetEventDestination"}
-	iCreateDedicatedIpPool                          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CreateDedicatedIpPool"}
-	iCreateDeliverabilityTestReport                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CreateDeliverabilityTestReport"}
-	iCreateEmailIdentity                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CreateEmailIdentity"}
-	iDeleteConfigurationSet                         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeleteConfigurationSet"}
-	iDeleteConfigurationSetEventDestination         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeleteConfigurationSetEventDestination"}
-	iDeleteDedicatedIpPool                          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeleteDedicatedIpPool"}
-	iDeleteEmailIdentity                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeleteEmailIdentity"}
-	iGetAccount                                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetAccount"}
-	iGetBlacklistReports                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetBlacklistReports"}
-	iGetConfigurationSet                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetConfigurationSet"}
-	iGetConfigurationSetEventDestinations           = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetConfigurationSetEventDestinations"}
-	iGetDedicatedIp                                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDedicatedIp"}
-	iGetDedicatedIps                                = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDedicatedIps"}
-	iGetDeliverabilityDashboardOptions              = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDeliverabilityDashboardOptions"}
-	iGetDeliverabilityTestReport                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDeliverabilityTestReport"}
-	iGetDomainDeliverabilityCampaign                = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDomainDeliverabilityCampaign"}
-	iGetDomainStatisticsReport                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDomainStatisticsReport"}
-	iGetEmailIdentity                               = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetEmailIdentity"}
-	iListConfigurationSets                          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListConfigurationSets"}
-	iListDedicatedIpPools                           = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListDedicatedIpPools"}
-	iListDeliverabilityTestReports                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListDeliverabilityTestReports"}
-	iListDomainDeliverabilityCampaigns              = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListDomainDeliverabilityCampaigns"}
-	iListEmailIdentities                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListEmailIdentities"}
-	iListTagsForResource                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListTagsForResource"}
-	iPutAccountDedicatedIpWarmupAttributes          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutAccountDedicatedIpWarmupAttributes"}
-	iPutAccountSendingAttributes                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutAccountSendingAttributes"}
-	iPutConfigurationSetDeliveryOptions             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutConfigurationSetDeliveryOptions"}
-	iPutConfigurationSetReputationOptions           = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutConfigurationSetReputationOptions"}
-	iPutConfigurationSetSendingOptions              = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutConfigurationSetSendingOptions"}
-	iPutConfigurationSetTrackingOptions             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutConfigurationSetTrackingOptions"}
-	iPutDedicatedIpInPool                           = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutDedicatedIpInPool"}
-	iPutDedicatedIpWarmupAttributes                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutDedicatedIpWarmupAttributes"}
-	iPutDeliverabilityDashboardOption               = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutDeliverabilityDashboardOption"}
-	iPutEmailIdentityDkimAttributes                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutEmailIdentityDkimAttributes"}
-	iPutEmailIdentityFeedbackAttributes             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutEmailIdentityFeedbackAttributes"}
-	iPutEmailIdentityMailFromAttributes             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutEmailIdentityMailFromAttributes"}
-	iSendEmail                                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "SendEmail"}
-	iTagResource                                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "TagResource"}
-	iUntagResource                                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "UntagResource"}
-	iUpdateConfigurationSetEventDestination         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "UpdateConfigurationSetEventDestination"}
-	i_AmazonPinpointEmailService                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "AmazonPinpointEmailService"}
-	iAccountSuspendedException                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "AccountSuspendedException"}
-	iAlreadyExistsException                         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "AlreadyExistsException"}
-	i_AmazonResourceName                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "AmazonResourceName"}
-	iBadRequestException                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "BadRequestException"}
-	iBehaviorOnMxFailure                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "BehaviorOnMxFailure"}
-	i_BlacklistEntries                              = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "BlacklistEntries"}
-	iBlacklistEntry                                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "BlacklistEntry"}
-	i_BlacklistingDescription                       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "BlacklistingDescription"}
-	i_BlacklistItemName                             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "BlacklistItemName"}
-	i_BlacklistItemNames                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "BlacklistItemNames"}
-	i_BlacklistReport                               = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "BlacklistReport"}
-	iBody                                           = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Body"}
-	i_CampaignId                                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CampaignId"}
-	i_Charset                                       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Charset"}
-	iCloudWatchDestination                          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CloudWatchDestination"}
-	iCloudWatchDimensionConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CloudWatchDimensionConfiguration"}
-	i_CloudWatchDimensionConfigurations             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CloudWatchDimensionConfigurations"}
-	iConcurrentModificationException                = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ConcurrentModificationException"}
-	i_ConfigurationSetName                          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ConfigurationSetName"}
-	i_ConfigurationSetNameList                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ConfigurationSetNameList"}
-	iContent                                        = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Content"}
-	i_CustomRedirectDomain                          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CustomRedirectDomain"}
-	iDailyVolume                                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DailyVolume"}
-	i_DailyVolumes                                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DailyVolumes"}
-	iDedicatedIp                                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DedicatedIp"}
-	i_DedicatedIpList                               = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DedicatedIpList"}
-	i_DefaultDimensionValue                         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DefaultDimensionValue"}
-	iDeliverabilityDashboardAccountStatus           = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeliverabilityDashboardAccountStatus"}
-	iDeliverabilityTestReport                       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeliverabilityTestReport"}
-	i_DeliverabilityTestReports                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeliverabilityTestReports"}
-	iDeliverabilityTestStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeliverabilityTestStatus"}
-	i_DeliverabilityTestSubject                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeliverabilityTestSubject"}
-	iDeliveryOptions                                = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeliveryOptions"}
-	iDestination                                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Destination"}
-	i_DimensionName                                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DimensionName"}
-	iDimensionValueSource                           = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DimensionValueSource"}
-	iDkimAttributes                                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DkimAttributes"}
-	iDkimStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DkimStatus"}
-	i_DnsToken                                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DnsToken"}
-	i_DnsTokenList                                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DnsTokenList"}
-	i_Domain                                        = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Domain"}
-	iDomainDeliverabilityCampaign                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DomainDeliverabilityCampaign"}
-	i_DomainDeliverabilityCampaignList              = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DomainDeliverabilityCampaignList"}
-	iDomainDeliverabilityTrackingOption             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DomainDeliverabilityTrackingOption"}
-	i_DomainDeliverabilityTrackingOptions           = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DomainDeliverabilityTrackingOptions"}
-	iDomainIspPlacement                             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DomainIspPlacement"}
-	i_DomainIspPlacements                           = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DomainIspPlacements"}
-	i_EmailAddress                                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "EmailAddress"}
-	i_EmailAddressList                              = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "EmailAddressList"}
-	iEmailContent                                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "EmailContent"}
-	i_Enabled                                       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Enabled"}
-	i_ErrorMessage                                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ErrorMessage"}
-	i_Esp                                           = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Esp"}
-	i_Esps                                          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Esps"}
-	iEventDestination                               = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "EventDestination"}
-	iEventDestinationDefinition                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "EventDestinationDefinition"}
-	i_EventDestinationName                          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "EventDestinationName"}
-	i_EventDestinations                             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "EventDestinations"}
-	iEventType                                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "EventType"}
-	i_EventTypes                                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "EventTypes"}
-	i_GeneralEnforcementStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GeneralEnforcementStatus"}
-	i_Identity                                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Identity"}
-	iIdentityInfo                                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "IdentityInfo"}
-	i_IdentityInfoList                              = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "IdentityInfoList"}
-	iIdentityType                                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "IdentityType"}
-	i_ImageUrl                                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ImageUrl"}
-	iInboxPlacementTrackingOption                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "InboxPlacementTrackingOption"}
-	i_Ip                                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Ip"}
-	i_IpList                                        = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "IpList"}
-	i_IspName                                       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "IspName"}
-	i_IspNameList                                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "IspNameList"}
-	iIspPlacement                                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "IspPlacement"}
-	i_IspPlacements                                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "IspPlacements"}
-	iKinesisFirehoseDestination                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "KinesisFirehoseDestination"}
-	i_LastFreshStart                                = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "LastFreshStart"}
-	iLimitExceededException                         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "LimitExceededException"}
-	i_ListOfDedicatedIpPools                        = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListOfDedicatedIpPools"}
-	iMailFromAttributes                             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "MailFromAttributes"}
-	i_MailFromDomainName                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "MailFromDomainName"}
-	iMailFromDomainNotVerifiedException             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "MailFromDomainNotVerifiedException"}
-	iMailFromDomainStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "MailFromDomainStatus"}
-	i_Max24HourSend                                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Max24HourSend"}
-	i_MaxItems                                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "MaxItems"}
-	i_MaxSendRate                                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "MaxSendRate"}
-	iMessage                                        = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Message"}
-	i_MessageContent                                = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "MessageContent"}
-	i_MessageData                                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "MessageData"}
-	iMessageRejected                                = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "MessageRejected"}
-	iMessageTag                                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "MessageTag"}
-	i_MessageTagList                                = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "MessageTagList"}
-	i_MessageTagName                                = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "MessageTagName"}
-	i_MessageTagValue                               = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "MessageTagValue"}
-	i_NextToken                                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "NextToken"}
-	iNotFoundException                              = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "NotFoundException"}
-	i_OutboundMessageId                             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "OutboundMessageId"}
-	iOverallVolume                                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "OverallVolume"}
-	i_Percentage                                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Percentage"}
-	i_Percentage100Wrapper                          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Percentage100Wrapper"}
-	iPinpointDestination                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PinpointDestination"}
-	iPlacementStatistics                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PlacementStatistics"}
-	i_PoolName                                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PoolName"}
-	iRawMessage                                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "RawMessage"}
-	i_RawMessageData                                = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "RawMessageData"}
-	i_RblName                                       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "RblName"}
-	i_ReportId                                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ReportId"}
-	i_ReportName                                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ReportName"}
-	iReputationOptions                              = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ReputationOptions"}
-	iSendingOptions                                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "SendingOptions"}
-	iSendingPausedException                         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "SendingPausedException"}
-	i_SendingPoolName                               = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "SendingPoolName"}
-	iSendQuota                                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "SendQuota"}
-	i_SentLast24Hours                               = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "SentLast24Hours"}
-	iSnsDestination                                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "SnsDestination"}
-	i_Subject                                       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Subject"}
-	iTag                                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Tag"}
-	i_TagKey                                        = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "TagKey"}
-	i_TagKeyList                                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "TagKeyList"}
-	i_TagList                                       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "TagList"}
-	i_TagValue                                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "TagValue"}
-	iTemplate                                       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Template"}
-	i_TemplateArn                                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "TemplateArn"}
-	i_TemplateData                                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "TemplateData"}
-	i_Timestamp                                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Timestamp"}
-	iTlsPolicy                                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "TlsPolicy"}
-	iTooManyRequestsException                       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "TooManyRequestsException"}
-	iTrackingOptions                                = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "TrackingOptions"}
-	i_Volume                                        = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "Volume"}
-	iVolumeStatistics                               = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "VolumeStatistics"}
-	iWarmupStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "WarmupStatus"}
-	iCreateConfigurationSetEventDestinationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CreateConfigurationSetEventDestinationRequest"}
-	iCreateConfigurationSetEventDestinationResponse = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CreateConfigurationSetEventDestinationResponse"}
-	iCreateConfigurationSetRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CreateConfigurationSetRequest"}
-	iCreateConfigurationSetResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CreateConfigurationSetResponse"}
-	iCreateDedicatedIpPoolRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CreateDedicatedIpPoolRequest"}
-	iCreateDedicatedIpPoolResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CreateDedicatedIpPoolResponse"}
-	iCreateDeliverabilityTestReportRequest          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CreateDeliverabilityTestReportRequest"}
-	iCreateDeliverabilityTestReportResponse         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CreateDeliverabilityTestReportResponse"}
-	iCreateEmailIdentityRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CreateEmailIdentityRequest"}
-	iCreateEmailIdentityResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "CreateEmailIdentityResponse"}
-	iDeleteConfigurationSetEventDestinationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeleteConfigurationSetEventDestinationRequest"}
-	iDeleteConfigurationSetEventDestinationResponse = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeleteConfigurationSetEventDestinationResponse"}
-	iDeleteConfigurationSetRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeleteConfigurationSetRequest"}
-	iDeleteConfigurationSetResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeleteConfigurationSetResponse"}
-	iDeleteDedicatedIpPoolRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeleteDedicatedIpPoolRequest"}
-	iDeleteDedicatedIpPoolResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeleteDedicatedIpPoolResponse"}
-	iDeleteEmailIdentityRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeleteEmailIdentityRequest"}
-	iDeleteEmailIdentityResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "DeleteEmailIdentityResponse"}
-	iGetAccountRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetAccountRequest"}
-	iGetAccountResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetAccountResponse"}
-	iGetBlacklistReportsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetBlacklistReportsRequest"}
-	iGetBlacklistReportsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetBlacklistReportsResponse"}
-	iGetConfigurationSetEventDestinationsRequest    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetConfigurationSetEventDestinationsRequest"}
-	iGetConfigurationSetEventDestinationsResponse   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetConfigurationSetEventDestinationsResponse"}
-	iGetConfigurationSetRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetConfigurationSetRequest"}
-	iGetConfigurationSetResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetConfigurationSetResponse"}
-	iGetDedicatedIpRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDedicatedIpRequest"}
-	iGetDedicatedIpResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDedicatedIpResponse"}
-	iGetDedicatedIpsRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDedicatedIpsRequest"}
-	iGetDedicatedIpsResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDedicatedIpsResponse"}
-	iGetDeliverabilityDashboardOptionsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDeliverabilityDashboardOptionsRequest"}
-	iGetDeliverabilityDashboardOptionsResponse      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDeliverabilityDashboardOptionsResponse"}
-	iGetDeliverabilityTestReportRequest             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDeliverabilityTestReportRequest"}
-	iGetDeliverabilityTestReportResponse            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDeliverabilityTestReportResponse"}
-	iGetDomainDeliverabilityCampaignRequest         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDomainDeliverabilityCampaignRequest"}
-	iGetDomainDeliverabilityCampaignResponse        = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDomainDeliverabilityCampaignResponse"}
-	iGetDomainStatisticsReportRequest               = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDomainStatisticsReportRequest"}
-	iGetDomainStatisticsReportResponse              = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetDomainStatisticsReportResponse"}
-	iGetEmailIdentityRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetEmailIdentityRequest"}
-	iGetEmailIdentityResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "GetEmailIdentityResponse"}
-	iListConfigurationSetsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListConfigurationSetsRequest"}
-	iListConfigurationSetsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListConfigurationSetsResponse"}
-	iListDedicatedIpPoolsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListDedicatedIpPoolsRequest"}
-	iListDedicatedIpPoolsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListDedicatedIpPoolsResponse"}
-	iListDeliverabilityTestReportsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListDeliverabilityTestReportsRequest"}
-	iListDeliverabilityTestReportsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListDeliverabilityTestReportsResponse"}
-	iListDomainDeliverabilityCampaignsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListDomainDeliverabilityCampaignsRequest"}
-	iListDomainDeliverabilityCampaignsResponse      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListDomainDeliverabilityCampaignsResponse"}
-	iListEmailIdentitiesRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListEmailIdentitiesRequest"}
-	iListEmailIdentitiesResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListEmailIdentitiesResponse"}
-	iListTagsForResourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "ListTagsForResourceResponse"}
-	iPutAccountDedicatedIpWarmupAttributesRequest   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutAccountDedicatedIpWarmupAttributesRequest"}
-	iPutAccountDedicatedIpWarmupAttributesResponse  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutAccountDedicatedIpWarmupAttributesResponse"}
-	iPutAccountSendingAttributesRequest             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutAccountSendingAttributesRequest"}
-	iPutAccountSendingAttributesResponse            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutAccountSendingAttributesResponse"}
-	iPutConfigurationSetDeliveryOptionsRequest      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutConfigurationSetDeliveryOptionsRequest"}
-	iPutConfigurationSetDeliveryOptionsResponse     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutConfigurationSetDeliveryOptionsResponse"}
-	iPutConfigurationSetReputationOptionsRequest    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutConfigurationSetReputationOptionsRequest"}
-	iPutConfigurationSetReputationOptionsResponse   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutConfigurationSetReputationOptionsResponse"}
-	iPutConfigurationSetSendingOptionsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutConfigurationSetSendingOptionsRequest"}
-	iPutConfigurationSetSendingOptionsResponse      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutConfigurationSetSendingOptionsResponse"}
-	iPutConfigurationSetTrackingOptionsRequest      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutConfigurationSetTrackingOptionsRequest"}
-	iPutConfigurationSetTrackingOptionsResponse     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutConfigurationSetTrackingOptionsResponse"}
-	iPutDedicatedIpInPoolRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutDedicatedIpInPoolRequest"}
-	iPutDedicatedIpInPoolResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutDedicatedIpInPoolResponse"}
-	iPutDedicatedIpWarmupAttributesRequest          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutDedicatedIpWarmupAttributesRequest"}
-	iPutDedicatedIpWarmupAttributesResponse         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutDedicatedIpWarmupAttributesResponse"}
-	iPutDeliverabilityDashboardOptionRequest        = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutDeliverabilityDashboardOptionRequest"}
-	iPutDeliverabilityDashboardOptionResponse       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutDeliverabilityDashboardOptionResponse"}
-	iPutEmailIdentityDkimAttributesRequest          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutEmailIdentityDkimAttributesRequest"}
-	iPutEmailIdentityDkimAttributesResponse         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutEmailIdentityDkimAttributesResponse"}
-	iPutEmailIdentityFeedbackAttributesRequest      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutEmailIdentityFeedbackAttributesRequest"}
-	iPutEmailIdentityFeedbackAttributesResponse     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutEmailIdentityFeedbackAttributesResponse"}
-	iPutEmailIdentityMailFromAttributesRequest      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutEmailIdentityMailFromAttributesRequest"}
-	iPutEmailIdentityMailFromAttributesResponse     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "PutEmailIdentityMailFromAttributesResponse"}
-	iSendEmailRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "SendEmailRequest"}
-	iSendEmailResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "SendEmailResponse"}
-	iTagResourceRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "TagResourceRequest"}
-	iTagResourceResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "TagResourceResponse"}
-	iUntagResourceRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "UntagResourceResponse"}
-	iUpdateConfigurationSetEventDestinationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "UpdateConfigurationSetEventDestinationRequest"}
-	iUpdateConfigurationSetEventDestinationResponse = smithy.ShapeName{Namespace: "com.amazonaws.pinpointemail", Name: "UpdateConfigurationSetEventDestinationResponse"}
-	pUnit                                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/email/configuration-sets",
-	Code: 200}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e7FNA,
+	eGfUn,
+	eld9G,
+	efKfV,
+	epYGp,
+	en5re,
+	eYNbL,
+	eMaEu,
+	e5oUz,
+	e8vzU,
+	eEkuV,
+	e95UI,
+	erICU,
+	ePj0m,
+	exMrv,
+	e9pVZ,
+	evVya,
+	e7tJC,
+	eLUdS,
+	exkzN,
+	eD6Wb,
+	e8vDy,
+	eIxL0,
+	eL71a,
+	edAjV,
+	eM9Sf,
+	eApdH,
+	ei2ic,
+	egqxI,
+	eXkTj,
+	ehyQV,
+	egYww,
+	eLHQf,
+	e54Tr,
+	eCmph,
+	eG9Ao,
+	eF9Re,
+	ew5zu,
+	eEqYX,
+	eTF9d,
+	edZFM,
+	e9Fv0,
+	eiUV3,
+	e2gUR, eON58,
+	ev1yG, eKdGq,
+	e5dau,
+	efMKj, e1v8B,
+	eY4TF, eLqEn, eyyTx,
+	eGY9i, ezjZJ,
+	eoTds, eSDEG, eTp9I, eBRO0,
+	enbOy,
+	eCGn4,
+	eNpLt, ehm7A,
+	etHuw, esY0F, e4Xid,
+	ehmYx, eqxG8, ekRwt,
+	eb1Eg,
+	eU8lV,
+	eE4Xr, e6GXo,
+	eavsZ, eg8vv, eGYgy, eWCyc,
+	ebzL3, eEbKj,
+	eXhbY, eUGpQ,
+	emrqU,
+	e04S3, engUv,
+	eUEid, eGtJW, e2owq,
+	enbNo,
+	eqxSa, eRRdz, ejozB, eDb9U,
+	en05Q, efFXh,
+	eTDBr, ePZju, e0J0G, eKg8e, enco3,
+	e6noB, eKebQ,
+	eERDm,
+	eD5eS, egs4B, ea6Wn, ezp1n,
+	eUS1U, eUY1W, eUgT3, eJjfc, eCLmY, e6fkZ, eeMyC,
+	eaCHj, e0D6O,
+	eCd4S, eQyF5, eYsXb,
+	eIAmN,
+	eAzk4, ePcPt, ebShJ,
+	eQg6S, eRdc0, eKjWr, eGFwT,
+	ey29z,
+	eYKpN, eoB3I, eHi9X, efJps,
+	envMa, eUmAK, eiWm1, esgqh,
+	esWnP, eJyaQ, eMYt5, eRHqV, eMzkL, eNDTp,
+	eKeZU,
+	ehTyb, eKm4H,
+	eG35W,
+	ePxZD, eO97z, eWwD5, e8lPY, einUZ, ehifj, ey9dL, ed0E7, eehIt, ea14y, eCKMv, eOJOO, ey6x4, efnGN, eYZ63,
+	e9eod, eJGvZ,
+	einG1, eInQ0, e2XVR, eRuWW,
+	exQ1P, e3uEN,
+	eR5Bc, erHwa, egi7v, eDtBS, e6bIX, eMLxy,
+	eW1Cp, eU3eL,
+	ejfig,
+	eHxdR, egNnk,
+	eoGvt, e82yX, e983X, e7wQA,
+	eQWC1,
+	euPT3,
+	eduOi,
+	eaC4d, eg3J3,
+	eYKp9, e0anH, e2SwQ, eW5bT, ezlTO, e2sge, eKGc9, e621s,
+	eqhN0, eenbA, escGM, ej93J, e7nZJ, e6tCs, eP4nv,
+	e4TDP,
+	eOQYR, eByyZ,
+	eTc7z, e2o3O, eSsIJ, e9hAS, e6K7S, edkGC, e7Pr2, eZtFS, eJOur,
+	eSzWL, eIjKU,
+	eicum,
+	ezr08,
+	ero3i, edzdk, egtWo, edyVD,
+	epNCh, ebJ2m,
+	eslOQ, eV6yf, enVmv, eXtOb,
+	ejIuK,
+	eFy8r, eFOYO, eo92i,
+	evNFS,
+	eQavK, eYWbW,
+	ebYUi,
+	eh2Z9, eZ4z3,
+	eNVVX, e5Ozn, eRwGm,
+	e2fxB, eyO8v,
+	enxab, emSLD, eKuOG,
+	ePw1g,
+	eeC8n, ejZ9s,
+	e56IJ, ebE4V,
+	eblMi, epBuX, eP8ln, edEB5,
+	e1cPY,
+	eSr5r, ewN91,
+	eW9fp, e8SED, ehXrw, eOXkV, ejq4B,
+	ePuTb,
+	eW6iw,
+	eIJBj,
+	e5Cct, exq1T, eazIC,
+	e9yPr,
+	eGUtL,
+	eNsuj, e5GN0,
+	e47JD, ectzu, eCtE3,
+	e5EzC, ejOp7,
+	eksil,
+	eytnY,
+	eEW8R,
+	eoXX2, eQXVR,
+	eF214,
+	edw3m, euzhp, etIv6, ejNYA,
+	ePEzu,
+	eOk2F,
+	eCmKg, esvzl,
+	eYnJ5, evgFS, e8HMx, eGUEx, e6kBi, e7mXj,
+	eENRl,
+	ep3zN, eMrmp,
+	ezTq6,
+	ewFkz,
+	eO798,
+	enepE,
+	e2X67, e9bxF, eDDW0,
+	eZ2Uf, eidub,
+	ep3G4, ewNvF,
+	emxZx,
+	eFWjB, eVhox, eXOGR, eTT0i,
+	e6sZC,
+	ezEZe, ejTxm,
+	e4NBK,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eRpiC, eB0B6, ejRvj,
+	eLgdn,
+	eoHLp,
+	enIVj,
+	e43IG, emKEB, eXkir,
+	erBxz, eYs1K,
+	eP3pN, ePbH4,
+	eJ2dI,
+	ed0rd, eRnh2, efGvO, eF4Ql, eb5wk,
+	e9NQS, esUDA, eAWgG,
+	esZQ9, eEra4, eVWzW, e4oX8,
+	edoXJ,
+	eQKa5, ehsEr, efbnI, ep6LX, eFUH3, em4Z1, eBlVa,
+	e2lKI,
+	eikiO, ehrBd, eZJtL,
+	e4yeX,
+	ewqwt, erhI7, eUV9u, esnvs, e7v8f,
+	ebO7H, e4POq, ekNde,
+	e1o92, eZTdq, eNRQe,
+	eppXO, ejq4z, e9foO, eEsGw,
+	e9cAc, eHBqK, ezkIL,
+	eNbh6,
+	ejooB, eRmcm,
+	e89MH,
+	eRonD, e7jtf,
+	ec5XK,
+	eiyZG, eh4AV,
+	e1V6r,
+	eLZBP,
+	eSCAG, e5u2r, ejA6C, ecSsg, e6Sb3, ercaw,
+	exYhO, e3WLJ,
+	eOleM, eZU7v,
+	eHhay, eZdOA,
+	e7zK3, eVPhA,
+	edXlm, eGcPo,
+	e0zr6, eh4E9, egmvU, eIRYd, etz7D, ekKCj, e9n3G,
+	eLRSS, e8CSu,
+	ecDsu, eumUi,
+	eStgc, ef9Ed, eU3Bu, eRjZK,
+	eAgKL, eYfKO, eaA8e,
+	e24TJ,
+	epjwg, eGy3y, ejfo0, egwDG, eBHmz, e0Zr8,
+	entzP, e6xbx,
+	eReKT, eIwew, eIayk, e5QhI, e5X10, eOqkr,
+	eE7eq, eyD6N,
+	e4sbk, ehZD2,
+	evDLu, ejOXr, eBi3D, eyx3F,
+	einGz, e9XTD, eCi5k,
+	egKYP, ednAy,
+	eONif, eVvF3, enUEQ, eDO2v, ep3lF, eHJgr, eM2eP,
+	er0gv, e4dQx, epHAe,
+	epDXN, eGoE6, eIzPq,
+	eiLrh, ekQMA, elNnv,
+	eNLtX, ePOC8, e6vg9,
+	eqJGF, eIhmI, eZmjG,
+	exb8j, eYrEv, ekjut,
+	eCRiy, eOxLm, eQ5Os, eZ54e, eOwaz, ezYQ5,
+	eUUV3, eakAW, eA6NJ,
+	eck1o, eNd6G, esb6O,
+	ePbw4, eDTNh, eYsnM,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eEUzU, eBZZT,
+	eVBft,
+	eSCM3, eeZFA,
+	e8mfj,
+	e4aJn, eTdzw, eXQaq, eaZjp,
+	eaI6v,
+	ePgTL, ejyra, eoxQO,
+	eTi8l,
+	eZDNN, eiWtp, eQpVg,
+	e1zup,
+	eUXwM, eax4O, ecIAB,
+	ezO3B,
+	eQyCs, elaUQ, eRMNp,
+	eDR3v,
+	elsnN, e2ji7, elMPZ,
+	eiFiQ,
+	eESj5, eUGXt, eVxqr,
+	eN5DB,
+	eLsAm, eqwGs, eZ2Ck,
+	eOZF3,
+	eXmlS, e3Cp4, e1jIL,
+	eMYA3,
+	eIbcQ, e5p3x, eBj4v, e6yNR,
+	e4uPz,
+	ejqG6, e4IWe, e5M9y, eCFVF, eU8Gy, eo5ui, exl6R, eodlI,
+	eqvP2, eByqv,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	ejX4F, emBM9, ewtX4, eQd4g,
+	e6oxy smithy.SchemaExtensions
+
+var i7FNA = n("CreateConfigurationSet")
+var iGfUn = n("CreateConfigurationSetEventDestination")
+var ild9G = n("CreateDedicatedIpPool")
+var ifKfV = n("CreateDeliverabilityTestReport")
+var ipYGp = n("CreateEmailIdentity")
+var in5re = n("DeleteConfigurationSet")
+var iYNbL = n("DeleteConfigurationSetEventDestination")
+var iMaEu = n("DeleteDedicatedIpPool")
+var i5oUz = n("DeleteEmailIdentity")
+var i8vzU = n("GetAccount")
+var iEkuV = n("GetBlacklistReports")
+var i95UI = n("GetConfigurationSet")
+var irICU = n("GetConfigurationSetEventDestinations")
+var iPj0m = n("GetDedicatedIp")
+var ixMrv = n("GetDedicatedIps")
+var i9pVZ = n("GetDeliverabilityDashboardOptions")
+var ivVya = n("GetDeliverabilityTestReport")
+var i7tJC = n("GetDomainDeliverabilityCampaign")
+var iLUdS = n("GetDomainStatisticsReport")
+var ixkzN = n("GetEmailIdentity")
+var iD6Wb = n("ListConfigurationSets")
+var i8vDy = n("ListDedicatedIpPools")
+var iIxL0 = n("ListDeliverabilityTestReports")
+var iL71a = n("ListDomainDeliverabilityCampaigns")
+var idAjV = n("ListEmailIdentities")
+var iM9Sf = n("ListTagsForResource")
+var iApdH = n("PutAccountDedicatedIpWarmupAttributes")
+var ii2ic = n("PutAccountSendingAttributes")
+var igqxI = n("PutConfigurationSetDeliveryOptions")
+var iXkTj = n("PutConfigurationSetReputationOptions")
+var ihyQV = n("PutConfigurationSetSendingOptions")
+var igYww = n("PutConfigurationSetTrackingOptions")
+var iLHQf = n("PutDedicatedIpInPool")
+var i54Tr = n("PutDedicatedIpWarmupAttributes")
+var iCmph = n("PutDeliverabilityDashboardOption")
+var iG9Ao = n("PutEmailIdentityDkimAttributes")
+var iF9Re = n("PutEmailIdentityFeedbackAttributes")
+var iw5zu = n("PutEmailIdentityMailFromAttributes")
+var iEqYX = n("SendEmail")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i9Fv0 = n("UpdateConfigurationSetEventDestination")
+var iiUV3 = n("AmazonPinpointEmailService")
+var i2gUR = n("AccountSuspendedException")
+var iv1yG = n("AlreadyExistsException")
+var i5dau = n("AmazonResourceName")
+var ifMKj = n("BadRequestException")
+var iY4TF = n("BehaviorOnMxFailure")
+var iGY9i = n("BlacklistEntries")
+var ioTds = n("BlacklistEntry")
+var inbOy = n("BlacklistingDescription")
+var iCGn4 = n("BlacklistItemName")
+var iNpLt = n("BlacklistItemNames")
+var itHuw = n("BlacklistReport")
+var ihmYx = n("Body")
+var ib1Eg = n("CampaignId")
+var iU8lV = n("Charset")
+var iE4Xr = n("CloudWatchDestination")
+var iavsZ = n("CloudWatchDimensionConfiguration")
+var ibzL3 = n("CloudWatchDimensionConfigurations")
+var iXhbY = n("ConcurrentModificationException")
+var imrqU = n("ConfigurationSetName")
+var i04S3 = n("ConfigurationSetNameList")
+var iUEid = n("Content")
+var inbNo = n("CustomRedirectDomain")
+var iqxSa = n("DailyVolume")
+var in05Q = n("DailyVolumes")
+var iTDBr = n("DedicatedIp")
+var i6noB = n("DedicatedIpList")
+var iERDm = n("DefaultDimensionValue")
+var iD5eS = n("DeliverabilityDashboardAccountStatus")
+var iUS1U = n("DeliverabilityTestReport")
+var iaCHj = n("DeliverabilityTestReports")
+var iCd4S = n("DeliverabilityTestStatus")
+var iIAmN = n("DeliverabilityTestSubject")
+var iAzk4 = n("DeliveryOptions")
+var iQg6S = n("Destination")
+var iy29z = n("DimensionName")
+var iYKpN = n("DimensionValueSource")
+var invMa = n("DkimAttributes")
+var isWnP = n("DkimStatus")
+var iKeZU = n("DnsToken")
+var ihTyb = n("DnsTokenList")
+var iG35W = n("Domain")
+var iPxZD = n("DomainDeliverabilityCampaign")
+var i9eod = n("DomainDeliverabilityCampaignList")
+var iinG1 = n("DomainDeliverabilityTrackingOption")
+var ixQ1P = n("DomainDeliverabilityTrackingOptions")
+var iR5Bc = n("DomainIspPlacement")
+var iW1Cp = n("DomainIspPlacements")
+var ijfig = n("EmailAddress")
+var iHxdR = n("EmailAddressList")
+var ioGvt = n("EmailContent")
+var iQWC1 = n("Enabled")
+var iuPT3 = n("ErrorMessage")
+var iduOi = n("Esp")
+var iaC4d = n("Esps")
+var iYKp9 = n("EventDestination")
+var iqhN0 = n("EventDestinationDefinition")
+var i4TDP = n("EventDestinationName")
+var iOQYR = n("EventDestinations")
+var iTc7z = n("EventType")
+var iSzWL = n("EventTypes")
+var iicum = n("GeneralEnforcementStatus")
+var izr08 = n("Identity")
+var iro3i = n("IdentityInfo")
+var ipNCh = n("IdentityInfoList")
+var islOQ = n("IdentityType")
+var ijIuK = n("ImageUrl")
+var iFy8r = n("InboxPlacementTrackingOption")
+var ivNFS = n("Ip")
+var iQavK = n("IpList")
+var ibYUi = n("IspName")
+var ih2Z9 = n("IspNameList")
+var iNVVX = n("IspPlacement")
+var i2fxB = n("IspPlacements")
+var inxab = n("KinesisFirehoseDestination")
+var iPw1g = n("LastFreshStart")
+var ieC8n = n("LimitExceededException")
+var i56IJ = n("ListOfDedicatedIpPools")
+var iblMi = n("MailFromAttributes")
+var i1cPY = n("MailFromDomainName")
+var iSr5r = n("MailFromDomainNotVerifiedException")
+var iW9fp = n("MailFromDomainStatus")
+var iPuTb = n("Max24HourSend")
+var iW6iw = n("MaxItems")
+var iIJBj = n("MaxSendRate")
+var i5Cct = n("Message")
+var i9yPr = n("MessageContent")
+var iGUtL = n("MessageData")
+var iNsuj = n("MessageRejected")
+var i47JD = n("MessageTag")
+var i5EzC = n("MessageTagList")
+var iksil = n("MessageTagName")
+var iytnY = n("MessageTagValue")
+var iEW8R = n("NextToken")
+var ioXX2 = n("NotFoundException")
+var iF214 = n("OutboundMessageId")
+var idw3m = n("OverallVolume")
+var iPEzu = n("Percentage")
+var iOk2F = n("Percentage100Wrapper")
+var iCmKg = n("PinpointDestination")
+var iYnJ5 = n("PlacementStatistics")
+var iENRl = n("PoolName")
+var ip3zN = n("RawMessage")
+var izTq6 = n("RawMessageData")
+var iwFkz = n("RblName")
+var iO798 = n("ReportId")
+var inepE = n("ReportName")
+var i2X67 = n("ReputationOptions")
+var iZ2Uf = n("SendingOptions")
+var ip3G4 = n("SendingPausedException")
+var imxZx = n("SendingPoolName")
+var iFWjB = n("SendQuota")
+var i6sZC = n("SentLast24Hours")
+var izEZe = n("SnsDestination")
+var i4NBK = n("Subject")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iRpiC = n("Template")
+var iLgdn = n("TemplateArn")
+var ioHLp = n("TemplateData")
+var inIVj = n("Timestamp")
+var i43IG = n("TlsPolicy")
+var irBxz = n("TooManyRequestsException")
+var iP3pN = n("TrackingOptions")
+var iJ2dI = n("Volume")
+var id0rd = n("VolumeStatistics")
+var i9NQS = n("WarmupStatus")
+var isZQ9 = n("CreateConfigurationSetEventDestinationRequest")
+var idoXJ = n("CreateConfigurationSetEventDestinationResponse")
+var iQKa5 = n("CreateConfigurationSetRequest")
+var i2lKI = n("CreateConfigurationSetResponse")
+var iikiO = n("CreateDedicatedIpPoolRequest")
+var i4yeX = n("CreateDedicatedIpPoolResponse")
+var iwqwt = n("CreateDeliverabilityTestReportRequest")
+var ibO7H = n("CreateDeliverabilityTestReportResponse")
+var i1o92 = n("CreateEmailIdentityRequest")
+var ippXO = n("CreateEmailIdentityResponse")
+var i9cAc = n("DeleteConfigurationSetEventDestinationRequest")
+var iNbh6 = n("DeleteConfigurationSetEventDestinationResponse")
+var ijooB = n("DeleteConfigurationSetRequest")
+var i89MH = n("DeleteConfigurationSetResponse")
+var iRonD = n("DeleteDedicatedIpPoolRequest")
+var ic5XK = n("DeleteDedicatedIpPoolResponse")
+var iiyZG = n("DeleteEmailIdentityRequest")
+var i1V6r = n("DeleteEmailIdentityResponse")
+var iLZBP = n("GetAccountRequest")
+var iSCAG = n("GetAccountResponse")
+var ixYhO = n("GetBlacklistReportsRequest")
+var iOleM = n("GetBlacklistReportsResponse")
+var iHhay = n("GetConfigurationSetEventDestinationsRequest")
+var i7zK3 = n("GetConfigurationSetEventDestinationsResponse")
+var idXlm = n("GetConfigurationSetRequest")
+var i0zr6 = n("GetConfigurationSetResponse")
+var iLRSS = n("GetDedicatedIpRequest")
+var icDsu = n("GetDedicatedIpResponse")
+var iStgc = n("GetDedicatedIpsRequest")
+var iAgKL = n("GetDedicatedIpsResponse")
+var i24TJ = n("GetDeliverabilityDashboardOptionsRequest")
+var ipjwg = n("GetDeliverabilityDashboardOptionsResponse")
+var intzP = n("GetDeliverabilityTestReportRequest")
+var iReKT = n("GetDeliverabilityTestReportResponse")
+var iE7eq = n("GetDomainDeliverabilityCampaignRequest")
+var i4sbk = n("GetDomainDeliverabilityCampaignResponse")
+var ivDLu = n("GetDomainStatisticsReportRequest")
+var iinGz = n("GetDomainStatisticsReportResponse")
+var igKYP = n("GetEmailIdentityRequest")
+var iONif = n("GetEmailIdentityResponse")
+var ir0gv = n("ListConfigurationSetsRequest")
+var ipDXN = n("ListConfigurationSetsResponse")
+var iiLrh = n("ListDedicatedIpPoolsRequest")
+var iNLtX = n("ListDedicatedIpPoolsResponse")
+var iqJGF = n("ListDeliverabilityTestReportsRequest")
+var ixb8j = n("ListDeliverabilityTestReportsResponse")
+var iCRiy = n("ListDomainDeliverabilityCampaignsRequest")
+var iUUV3 = n("ListDomainDeliverabilityCampaignsResponse")
+var ick1o = n("ListEmailIdentitiesRequest")
+var iPbw4 = n("ListEmailIdentitiesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iEUzU = n("PutAccountDedicatedIpWarmupAttributesRequest")
+var iVBft = n("PutAccountDedicatedIpWarmupAttributesResponse")
+var iSCM3 = n("PutAccountSendingAttributesRequest")
+var i8mfj = n("PutAccountSendingAttributesResponse")
+var i4aJn = n("PutConfigurationSetDeliveryOptionsRequest")
+var iaI6v = n("PutConfigurationSetDeliveryOptionsResponse")
+var iPgTL = n("PutConfigurationSetReputationOptionsRequest")
+var iTi8l = n("PutConfigurationSetReputationOptionsResponse")
+var iZDNN = n("PutConfigurationSetSendingOptionsRequest")
+var i1zup = n("PutConfigurationSetSendingOptionsResponse")
+var iUXwM = n("PutConfigurationSetTrackingOptionsRequest")
+var izO3B = n("PutConfigurationSetTrackingOptionsResponse")
+var iQyCs = n("PutDedicatedIpInPoolRequest")
+var iDR3v = n("PutDedicatedIpInPoolResponse")
+var ilsnN = n("PutDedicatedIpWarmupAttributesRequest")
+var iiFiQ = n("PutDedicatedIpWarmupAttributesResponse")
+var iESj5 = n("PutDeliverabilityDashboardOptionRequest")
+var iN5DB = n("PutDeliverabilityDashboardOptionResponse")
+var iLsAm = n("PutEmailIdentityDkimAttributesRequest")
+var iOZF3 = n("PutEmailIdentityDkimAttributesResponse")
+var iXmlS = n("PutEmailIdentityFeedbackAttributesRequest")
+var iMYA3 = n("PutEmailIdentityFeedbackAttributesResponse")
+var iIbcQ = n("PutEmailIdentityMailFromAttributesRequest")
+var i4uPz = n("PutEmailIdentityMailFromAttributesResponse")
+var ijqG6 = n("SendEmailRequest")
+var iqvP2 = n("SendEmailResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ijX4F = n("UpdateConfigurationSetEventDestinationRequest")
+var i6oxy = n("UpdateConfigurationSetEventDestinationResponse")
+var pUnit = p("Unit")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}/event-destinations",
+	URI:  "/v1/email/configuration-sets",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/email/dedicated-ip-pools",
-	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/email/deliverability-dashboard/test",
-	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/email/identities",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/email/dedicated-ip-pools/{PoolName}",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/email/identities/{EmailIdentity}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/email/account",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/email/deliverability-dashboard/blacklist-report",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}/event-destinations",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/email/dedicated-ips/{Ip}",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/email/dedicated-ips",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/email/deliverability-dashboard",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/email/deliverability-dashboard/test-reports/{ReportId}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/email/deliverability-dashboard/campaigns/{CampaignId}",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/email/deliverability-dashboard/statistics-report/{Domain}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/email/identities/{EmailIdentity}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/email/configuration-sets",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/email/dedicated-ip-pools",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/email/deliverability-dashboard/test-reports",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/email/deliverability-dashboard/test",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/email/deliverability-dashboard/domains/{SubscribedDomain}/campaigns",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/email/identities",
 	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/email/tags",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/email/account/dedicated-ips/warmup",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/email/account/sending",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}/delivery-options",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}/reputation-options",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}/sending",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}/tracking-options",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/email/dedicated-ips/{Ip}/pool",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/email/dedicated-ips/{Ip}/warmup",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/email/deliverability-dashboard",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/email/identities/{EmailIdentity}/dkim",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/email/identities/{EmailIdentity}/feedback",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/email/identities/{EmailIdentity}/mail-from",
-	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/email/outbound-emails",
-	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/email/tags",
-	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/email/tags",
-	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}",
 	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "BlacklistItemNames"}}, DirectMask: 0x10}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "PoolName"}}, DirectMask: 0x10}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "PageSize"}}, DirectMask: 0x10}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StartDate"}}, DirectMask: 0x10}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EndDate"}}, DirectMask: 0x10}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ResourceArn"}}, DirectMask: 0x10}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TagKeys"}}, DirectMask: 0x10}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/email/dedicated-ip-pools/{PoolName}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/email/identities/{EmailIdentity}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/account",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/deliverability-dashboard/blacklist-report",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}/event-destinations",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/dedicated-ips/{Ip}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/dedicated-ips",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/deliverability-dashboard",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/deliverability-dashboard/test-reports/{ReportId}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/deliverability-dashboard/campaigns/{CampaignId}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/deliverability-dashboard/statistics-report/{Domain}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/identities/{EmailIdentity}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/configuration-sets",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/dedicated-ip-pools",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/deliverability-dashboard/test-reports",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/deliverability-dashboard/domains/{SubscribedDomain}/campaigns",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/identities",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/email/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/email/account/dedicated-ips/warmup",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/email/account/sending",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}/delivery-options",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}/reputation-options",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}/sending",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}/tracking-options",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/email/dedicated-ips/{Ip}/pool",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/email/dedicated-ips/{Ip}/warmup",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/email/deliverability-dashboard",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/email/identities/{EmailIdentity}/dkim",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/email/identities/{EmailIdentity}/feedback",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/email/identities/{EmailIdentity}/mail-from",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/email/outbound-emails",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/email/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/email/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "BlacklistItemNames"}}, DirectMask: 0x10}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "PoolName"}}, DirectMask: 0x10}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "PageSize"}}, DirectMask: 0x10}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StartDate"}}, DirectMask: 0x10}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EndDate"}}, DirectMask: 0x10}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ResourceArn"}}, DirectMask: 0x10}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TagKeys"}}, DirectMask: 0x10}
 
-var mAccountSuspendedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountSuspendedException_message}}
-var mAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sAlreadyExistsException_message}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_message}}
-var mBehaviorOnMxFailure = smithy.SchemaMembers{List: []*smithy.Schema{&sBehaviorOnMxFailure_USE_DEFAULT_VALUE, &sBehaviorOnMxFailure_REJECT_MESSAGE}}
-var m_BlacklistEntries = smithy.SchemaMembers{List: []*smithy.Schema{&s_BlacklistEntries_member}}
-var mBlacklistEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sBlacklistEntry_RblName, &sBlacklistEntry_ListingTime, &sBlacklistEntry_Description}}
-var m_BlacklistItemNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_BlacklistItemNames_member}}
-var m_BlacklistReport = smithy.SchemaMembers{List: []*smithy.Schema{&s_BlacklistReport_key, &s_BlacklistReport_value}}
-var mBody = smithy.SchemaMembers{List: []*smithy.Schema{&sBody_Text, &sBody_Html}}
-var mCloudWatchDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchDestination_DimensionConfigurations}}
-var mCloudWatchDimensionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchDimensionConfiguration_DimensionName, &sCloudWatchDimensionConfiguration_DimensionValueSource, &sCloudWatchDimensionConfiguration_DefaultDimensionValue}}
-var m_CloudWatchDimensionConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&s_CloudWatchDimensionConfigurations_member}}
-var mConcurrentModificationException = smithy.SchemaMembers{List: []*smithy.Schema{&sConcurrentModificationException_message}}
-var m_ConfigurationSetNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConfigurationSetNameList_member}}
-var mContent = smithy.SchemaMembers{List: []*smithy.Schema{&sContent_Data, &sContent_Charset}}
-var mDailyVolume = smithy.SchemaMembers{List: []*smithy.Schema{&sDailyVolume_StartDate, &sDailyVolume_VolumeStatistics, &sDailyVolume_DomainIspPlacements}}
-var m_DailyVolumes = smithy.SchemaMembers{List: []*smithy.Schema{&s_DailyVolumes_member}}
-var mDedicatedIp = smithy.SchemaMembers{List: []*smithy.Schema{&sDedicatedIp_Ip, &sDedicatedIp_WarmupStatus, &sDedicatedIp_WarmupPercentage, &sDedicatedIp_PoolName}}
-var m_DedicatedIpList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DedicatedIpList_member}}
-var mDeliverabilityDashboardAccountStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliverabilityDashboardAccountStatus_ACTIVE, &sDeliverabilityDashboardAccountStatus_PENDING_EXPIRATION, &sDeliverabilityDashboardAccountStatus_DISABLED}}
-var mDeliverabilityTestReport = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliverabilityTestReport_ReportId, &sDeliverabilityTestReport_ReportName, &sDeliverabilityTestReport_Subject, &sDeliverabilityTestReport_FromEmailAddress, &sDeliverabilityTestReport_CreateDate, &sDeliverabilityTestReport_DeliverabilityTestStatus}}
-var m_DeliverabilityTestReports = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeliverabilityTestReports_member}}
-var mDeliverabilityTestStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliverabilityTestStatus_IN_PROGRESS, &sDeliverabilityTestStatus_COMPLETED}}
-var mDeliveryOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliveryOptions_TlsPolicy, &sDeliveryOptions_SendingPoolName}}
-var mDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sDestination_ToAddresses, &sDestination_CcAddresses, &sDestination_BccAddresses}}
-var mDimensionValueSource = smithy.SchemaMembers{List: []*smithy.Schema{&sDimensionValueSource_MESSAGE_TAG, &sDimensionValueSource_EMAIL_HEADER, &sDimensionValueSource_LINK_TAG}}
-var mDkimAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sDkimAttributes_SigningEnabled, &sDkimAttributes_Status, &sDkimAttributes_Tokens}}
-var mDkimStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDkimStatus_PENDING, &sDkimStatus_SUCCESS, &sDkimStatus_FAILED, &sDkimStatus_TEMPORARY_FAILURE, &sDkimStatus_NOT_STARTED}}
-var m_DnsTokenList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DnsTokenList_member}}
-var mDomainDeliverabilityCampaign = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainDeliverabilityCampaign_CampaignId, &sDomainDeliverabilityCampaign_ImageUrl, &sDomainDeliverabilityCampaign_Subject, &sDomainDeliverabilityCampaign_FromAddress, &sDomainDeliverabilityCampaign_SendingIps, &sDomainDeliverabilityCampaign_FirstSeenDateTime, &sDomainDeliverabilityCampaign_LastSeenDateTime, &sDomainDeliverabilityCampaign_InboxCount, &sDomainDeliverabilityCampaign_SpamCount, &sDomainDeliverabilityCampaign_ReadRate, &sDomainDeliverabilityCampaign_DeleteRate, &sDomainDeliverabilityCampaign_ReadDeleteRate, &sDomainDeliverabilityCampaign_ProjectedVolume, &sDomainDeliverabilityCampaign_Esps}, Hash: &hDomainDeliverabilityCampaign}
-var m_DomainDeliverabilityCampaignList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainDeliverabilityCampaignList_member}}
-var mDomainDeliverabilityTrackingOption = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainDeliverabilityTrackingOption_Domain, &sDomainDeliverabilityTrackingOption_SubscriptionStartDate, &sDomainDeliverabilityTrackingOption_InboxPlacementTrackingOption}}
-var m_DomainDeliverabilityTrackingOptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainDeliverabilityTrackingOptions_member}}
-var mDomainIspPlacement = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainIspPlacement_IspName, &sDomainIspPlacement_InboxRawCount, &sDomainIspPlacement_SpamRawCount, &sDomainIspPlacement_InboxPercentage, &sDomainIspPlacement_SpamPercentage}}
-var m_DomainIspPlacements = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainIspPlacements_member}}
-var m_EmailAddressList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EmailAddressList_member}}
-var mEmailContent = smithy.SchemaMembers{List: []*smithy.Schema{&sEmailContent_Simple, &sEmailContent_Raw, &sEmailContent_Template}}
-var m_Esps = smithy.SchemaMembers{List: []*smithy.Schema{&s_Esps_member}}
-var mEventDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDestination_Name, &sEventDestination_Enabled, &sEventDestination_MatchingEventTypes, &sEventDestination_KinesisFirehoseDestination, &sEventDestination_CloudWatchDestination, &sEventDestination_SnsDestination, &sEventDestination_PinpointDestination}}
-var mEventDestinationDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDestinationDefinition_Enabled, &sEventDestinationDefinition_MatchingEventTypes, &sEventDestinationDefinition_KinesisFirehoseDestination, &sEventDestinationDefinition_CloudWatchDestination, &sEventDestinationDefinition_SnsDestination, &sEventDestinationDefinition_PinpointDestination}}
-var m_EventDestinations = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventDestinations_member}}
-var mEventType = smithy.SchemaMembers{List: []*smithy.Schema{&sEventType_SEND, &sEventType_REJECT, &sEventType_BOUNCE, &sEventType_COMPLAINT, &sEventType_DELIVERY, &sEventType_OPEN, &sEventType_CLICK, &sEventType_RENDERING_FAILURE}}
-var m_EventTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventTypes_member}}
-var mIdentityInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityInfo_IdentityType, &sIdentityInfo_IdentityName, &sIdentityInfo_SendingEnabled}}
-var m_IdentityInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdentityInfoList_member}}
-var mIdentityType = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityType_EMAIL_ADDRESS, &sIdentityType_DOMAIN, &sIdentityType_MANAGED_DOMAIN}}
-var mInboxPlacementTrackingOption = smithy.SchemaMembers{List: []*smithy.Schema{&sInboxPlacementTrackingOption_Global, &sInboxPlacementTrackingOption_TrackedIsps}}
-var m_IpList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IpList_member}}
-var m_IspNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IspNameList_member}}
-var mIspPlacement = smithy.SchemaMembers{List: []*smithy.Schema{&sIspPlacement_IspName, &sIspPlacement_PlacementStatistics}}
-var m_IspPlacements = smithy.SchemaMembers{List: []*smithy.Schema{&s_IspPlacements_member}}
-var mKinesisFirehoseDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sKinesisFirehoseDestination_IamRoleArn, &sKinesisFirehoseDestination_DeliveryStreamArn}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_message}}
-var m_ListOfDedicatedIpPools = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfDedicatedIpPools_member}}
-var mMailFromAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sMailFromAttributes_MailFromDomain, &sMailFromAttributes_MailFromDomainStatus, &sMailFromAttributes_BehaviorOnMxFailure}}
-var mMailFromDomainNotVerifiedException = smithy.SchemaMembers{List: []*smithy.Schema{&sMailFromDomainNotVerifiedException_message}}
-var mMailFromDomainStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sMailFromDomainStatus_PENDING, &sMailFromDomainStatus_SUCCESS, &sMailFromDomainStatus_FAILED, &sMailFromDomainStatus_TEMPORARY_FAILURE}}
-var mMessage = smithy.SchemaMembers{List: []*smithy.Schema{&sMessage_Subject, &sMessage_Body}}
-var mMessageRejected = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageRejected_message}}
-var mMessageTag = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageTag_Name, &sMessageTag_Value}}
-var m_MessageTagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MessageTagList_member}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_message}}
-var mOverallVolume = smithy.SchemaMembers{List: []*smithy.Schema{&sOverallVolume_VolumeStatistics, &sOverallVolume_ReadRatePercent, &sOverallVolume_DomainIspPlacements}}
-var mPinpointDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sPinpointDestination_ApplicationArn}}
-var mPlacementStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&sPlacementStatistics_InboxPercentage, &sPlacementStatistics_SpamPercentage, &sPlacementStatistics_MissingPercentage, &sPlacementStatistics_SpfPercentage, &sPlacementStatistics_DkimPercentage}}
-var mRawMessage = smithy.SchemaMembers{List: []*smithy.Schema{&sRawMessage_Data}}
-var mReputationOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sReputationOptions_ReputationMetricsEnabled, &sReputationOptions_LastFreshStart}}
-var mSendingOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sSendingOptions_SendingEnabled}}
-var mSendingPausedException = smithy.SchemaMembers{List: []*smithy.Schema{&sSendingPausedException_message}}
-var mSendQuota = smithy.SchemaMembers{List: []*smithy.Schema{&sSendQuota_Max24HourSend, &sSendQuota_MaxSendRate, &sSendQuota_SentLast24Hours}}
-var mSnsDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sSnsDestination_TopicArn}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sTemplate_TemplateArn, &sTemplate_TemplateData}}
-var mTlsPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sTlsPolicy_REQUIRE, &sTlsPolicy_OPTIONAL}}
-var mTooManyRequestsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyRequestsException_message}}
-var mTrackingOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sTrackingOptions_CustomRedirectDomain}}
-var mVolumeStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&sVolumeStatistics_InboxRawCount, &sVolumeStatistics_SpamRawCount, &sVolumeStatistics_ProjectedInbox, &sVolumeStatistics_ProjectedSpam}}
-var mWarmupStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sWarmupStatus_IN_PROGRESS, &sWarmupStatus_DONE}}
-var mCreateConfigurationSetEventDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateConfigurationSetEventDestinationRequest_ConfigurationSetName, &sCreateConfigurationSetEventDestinationRequest_EventDestinationName, &sCreateConfigurationSetEventDestinationRequest_EventDestination}}
-var mCreateConfigurationSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateConfigurationSetRequest_ConfigurationSetName, &sCreateConfigurationSetRequest_TrackingOptions, &sCreateConfigurationSetRequest_DeliveryOptions, &sCreateConfigurationSetRequest_ReputationOptions, &sCreateConfigurationSetRequest_SendingOptions, &sCreateConfigurationSetRequest_Tags}}
-var mCreateDedicatedIpPoolRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDedicatedIpPoolRequest_PoolName, &sCreateDedicatedIpPoolRequest_Tags}}
-var mCreateDeliverabilityTestReportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDeliverabilityTestReportRequest_ReportName, &sCreateDeliverabilityTestReportRequest_FromEmailAddress, &sCreateDeliverabilityTestReportRequest_Content, &sCreateDeliverabilityTestReportRequest_Tags}}
-var mCreateDeliverabilityTestReportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDeliverabilityTestReportResponse_ReportId, &sCreateDeliverabilityTestReportResponse_DeliverabilityTestStatus}}
-var mCreateEmailIdentityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEmailIdentityRequest_EmailIdentity, &sCreateEmailIdentityRequest_Tags}}
-var mCreateEmailIdentityResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEmailIdentityResponse_IdentityType, &sCreateEmailIdentityResponse_VerifiedForSendingStatus, &sCreateEmailIdentityResponse_DkimAttributes}}
-var mDeleteConfigurationSetEventDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteConfigurationSetEventDestinationRequest_ConfigurationSetName, &sDeleteConfigurationSetEventDestinationRequest_EventDestinationName}}
-var mDeleteConfigurationSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteConfigurationSetRequest_ConfigurationSetName}}
-var mDeleteDedicatedIpPoolRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDedicatedIpPoolRequest_PoolName}}
-var mDeleteEmailIdentityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEmailIdentityRequest_EmailIdentity}}
-var mGetAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountResponse_SendQuota, &sGetAccountResponse_SendingEnabled, &sGetAccountResponse_DedicatedIpAutoWarmupEnabled, &sGetAccountResponse_EnforcementStatus, &sGetAccountResponse_ProductionAccessEnabled}}
-var mGetBlacklistReportsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBlacklistReportsRequest_BlacklistItemNames}}
-var mGetBlacklistReportsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBlacklistReportsResponse_BlacklistReport}}
-var mGetConfigurationSetEventDestinationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConfigurationSetEventDestinationsRequest_ConfigurationSetName}}
-var mGetConfigurationSetEventDestinationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConfigurationSetEventDestinationsResponse_EventDestinations}}
-var mGetConfigurationSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConfigurationSetRequest_ConfigurationSetName}}
-var mGetConfigurationSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConfigurationSetResponse_ConfigurationSetName, &sGetConfigurationSetResponse_TrackingOptions, &sGetConfigurationSetResponse_DeliveryOptions, &sGetConfigurationSetResponse_ReputationOptions, &sGetConfigurationSetResponse_SendingOptions, &sGetConfigurationSetResponse_Tags}}
-var mGetDedicatedIpRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDedicatedIpRequest_Ip}}
-var mGetDedicatedIpResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDedicatedIpResponse_DedicatedIp}}
-var mGetDedicatedIpsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDedicatedIpsRequest_PoolName, &sGetDedicatedIpsRequest_NextToken, &sGetDedicatedIpsRequest_PageSize}}
-var mGetDedicatedIpsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDedicatedIpsResponse_DedicatedIps, &sGetDedicatedIpsResponse_NextToken}}
-var mGetDeliverabilityDashboardOptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeliverabilityDashboardOptionsResponse_DashboardEnabled, &sGetDeliverabilityDashboardOptionsResponse_SubscriptionExpiryDate, &sGetDeliverabilityDashboardOptionsResponse_AccountStatus, &sGetDeliverabilityDashboardOptionsResponse_ActiveSubscribedDomains, &sGetDeliverabilityDashboardOptionsResponse_PendingExpirationSubscribedDomains}}
-var mGetDeliverabilityTestReportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeliverabilityTestReportRequest_ReportId}}
-var mGetDeliverabilityTestReportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeliverabilityTestReportResponse_DeliverabilityTestReport, &sGetDeliverabilityTestReportResponse_OverallPlacement, &sGetDeliverabilityTestReportResponse_IspPlacements, &sGetDeliverabilityTestReportResponse_Message, &sGetDeliverabilityTestReportResponse_Tags}}
-var mGetDomainDeliverabilityCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainDeliverabilityCampaignRequest_CampaignId}}
-var mGetDomainDeliverabilityCampaignResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainDeliverabilityCampaignResponse_DomainDeliverabilityCampaign}}
-var mGetDomainStatisticsReportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainStatisticsReportRequest_Domain, &sGetDomainStatisticsReportRequest_StartDate, &sGetDomainStatisticsReportRequest_EndDate}}
-var mGetDomainStatisticsReportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainStatisticsReportResponse_OverallVolume, &sGetDomainStatisticsReportResponse_DailyVolumes}}
-var mGetEmailIdentityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEmailIdentityRequest_EmailIdentity}}
-var mGetEmailIdentityResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEmailIdentityResponse_IdentityType, &sGetEmailIdentityResponse_FeedbackForwardingStatus, &sGetEmailIdentityResponse_VerifiedForSendingStatus, &sGetEmailIdentityResponse_DkimAttributes, &sGetEmailIdentityResponse_MailFromAttributes, &sGetEmailIdentityResponse_Tags}}
-var mListConfigurationSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListConfigurationSetsRequest_NextToken, &sListConfigurationSetsRequest_PageSize}}
-var mListConfigurationSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListConfigurationSetsResponse_ConfigurationSets, &sListConfigurationSetsResponse_NextToken}}
-var mListDedicatedIpPoolsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDedicatedIpPoolsRequest_NextToken, &sListDedicatedIpPoolsRequest_PageSize}}
-var mListDedicatedIpPoolsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDedicatedIpPoolsResponse_DedicatedIpPools, &sListDedicatedIpPoolsResponse_NextToken}}
-var mListDeliverabilityTestReportsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeliverabilityTestReportsRequest_NextToken, &sListDeliverabilityTestReportsRequest_PageSize}}
-var mListDeliverabilityTestReportsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeliverabilityTestReportsResponse_DeliverabilityTestReports, &sListDeliverabilityTestReportsResponse_NextToken}}
-var mListDomainDeliverabilityCampaignsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDomainDeliverabilityCampaignsRequest_StartDate, &sListDomainDeliverabilityCampaignsRequest_EndDate, &sListDomainDeliverabilityCampaignsRequest_SubscribedDomain, &sListDomainDeliverabilityCampaignsRequest_NextToken, &sListDomainDeliverabilityCampaignsRequest_PageSize}}
-var mListDomainDeliverabilityCampaignsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDomainDeliverabilityCampaignsResponse_DomainDeliverabilityCampaigns, &sListDomainDeliverabilityCampaignsResponse_NextToken}}
-var mListEmailIdentitiesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEmailIdentitiesRequest_NextToken, &sListEmailIdentitiesRequest_PageSize}}
-var mListEmailIdentitiesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEmailIdentitiesResponse_EmailIdentities, &sListEmailIdentitiesResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mPutAccountDedicatedIpWarmupAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAccountDedicatedIpWarmupAttributesRequest_AutoWarmupEnabled}}
-var mPutAccountSendingAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAccountSendingAttributesRequest_SendingEnabled}}
-var mPutConfigurationSetDeliveryOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutConfigurationSetDeliveryOptionsRequest_ConfigurationSetName, &sPutConfigurationSetDeliveryOptionsRequest_TlsPolicy, &sPutConfigurationSetDeliveryOptionsRequest_SendingPoolName}}
-var mPutConfigurationSetReputationOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutConfigurationSetReputationOptionsRequest_ConfigurationSetName, &sPutConfigurationSetReputationOptionsRequest_ReputationMetricsEnabled}}
-var mPutConfigurationSetSendingOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutConfigurationSetSendingOptionsRequest_ConfigurationSetName, &sPutConfigurationSetSendingOptionsRequest_SendingEnabled}}
-var mPutConfigurationSetTrackingOptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutConfigurationSetTrackingOptionsRequest_ConfigurationSetName, &sPutConfigurationSetTrackingOptionsRequest_CustomRedirectDomain}}
-var mPutDedicatedIpInPoolRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDedicatedIpInPoolRequest_Ip, &sPutDedicatedIpInPoolRequest_DestinationPoolName}}
-var mPutDedicatedIpWarmupAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDedicatedIpWarmupAttributesRequest_Ip, &sPutDedicatedIpWarmupAttributesRequest_WarmupPercentage}}
-var mPutDeliverabilityDashboardOptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDeliverabilityDashboardOptionRequest_DashboardEnabled, &sPutDeliverabilityDashboardOptionRequest_SubscribedDomains}}
-var mPutEmailIdentityDkimAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutEmailIdentityDkimAttributesRequest_EmailIdentity, &sPutEmailIdentityDkimAttributesRequest_SigningEnabled}}
-var mPutEmailIdentityFeedbackAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutEmailIdentityFeedbackAttributesRequest_EmailIdentity, &sPutEmailIdentityFeedbackAttributesRequest_EmailForwardingEnabled}}
-var mPutEmailIdentityMailFromAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutEmailIdentityMailFromAttributesRequest_EmailIdentity, &sPutEmailIdentityMailFromAttributesRequest_MailFromDomain, &sPutEmailIdentityMailFromAttributesRequest_BehaviorOnMxFailure}}
-var mSendEmailRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendEmailRequest_FromEmailAddress, &sSendEmailRequest_Destination, &sSendEmailRequest_ReplyToAddresses, &sSendEmailRequest_FeedbackForwardingEmailAddress, &sSendEmailRequest_Content, &sSendEmailRequest_EmailTags, &sSendEmailRequest_ConfigurationSetName}}
-var mSendEmailResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSendEmailResponse_MessageId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateConfigurationSetEventDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateConfigurationSetEventDestinationRequest_ConfigurationSetName, &sUpdateConfigurationSetEventDestinationRequest_EventDestinationName, &sUpdateConfigurationSetEventDestinationRequest_EventDestination}}
+var m2gUR = l(&sON58)
+var mv1yG = l(&sKdGq)
+var mfMKj = l(&s1v8B)
+var mY4TF = l(&sLqEn, &syyTx)
+var mGY9i = l(&szjZJ)
+var moTds = l(&sSDEG, &sTp9I, &sBRO0)
+var mNpLt = l(&shm7A)
+var mtHuw = l(&ssY0F, &s4Xid)
+var mhmYx = l(&sqxG8, &skRwt)
+var mE4Xr = l(&s6GXo)
+var mavsZ = l(&sg8vv, &sGYgy, &sWCyc)
+var mbzL3 = l(&sEbKj)
+var mXhbY = l(&sUGpQ)
+var m04S3 = l(&sngUv)
+var mUEid = l(&sGtJW, &s2owq)
+var mqxSa = l(&sRRdz, &sjozB, &sDb9U)
+var mn05Q = l(&sfFXh)
+var mTDBr = l(&sPZju, &s0J0G, &sKg8e, &snco3)
+var m6noB = l(&sKebQ)
+var mD5eS = l(&sgs4B, &sa6Wn, &szp1n)
+var mUS1U = l(&sUY1W, &sUgT3, &sJjfc, &sCLmY, &s6fkZ, &seMyC)
+var maCHj = l(&s0D6O)
+var mCd4S = l(&sQyF5, &sYsXb)
+var mAzk4 = l(&sPcPt, &sbShJ)
+var mQg6S = l(&sRdc0, &sKjWr, &sGFwT)
+var mYKpN = l(&soB3I, &sHi9X, &sfJps)
+var mnvMa = l(&sUmAK, &siWm1, &ssgqh)
+var msWnP = l(&sJyaQ, &sMYt5, &sRHqV, &sMzkL, &sNDTp)
+var mhTyb = l(&sKm4H)
+var mPxZD = lh(&hPxZD, &sO97z, &sWwD5, &s8lPY, &sinUZ, &shifj, &sy9dL, &sd0E7, &sehIt, &sa14y, &sCKMv, &sOJOO, &sy6x4, &sfnGN, &sYZ63)
+var m9eod = l(&sJGvZ)
+var minG1 = l(&sInQ0, &s2XVR, &sRuWW)
+var mxQ1P = l(&s3uEN)
+var mR5Bc = l(&srHwa, &sgi7v, &sDtBS, &s6bIX, &sMLxy)
+var mW1Cp = l(&sU3eL)
+var mHxdR = l(&sgNnk)
+var moGvt = l(&s82yX, &s983X, &s7wQA)
+var maC4d = l(&sg3J3)
+var mYKp9 = l(&s0anH, &s2SwQ, &sW5bT, &szlTO, &s2sge, &sKGc9, &s621s)
+var mqhN0 = l(&senbA, &sscGM, &sj93J, &s7nZJ, &s6tCs, &sP4nv)
+var mOQYR = l(&sByyZ)
+var mTc7z = l(&s2o3O, &sSsIJ, &s9hAS, &s6K7S, &sdkGC, &s7Pr2, &sZtFS, &sJOur)
+var mSzWL = l(&sIjKU)
+var mro3i = l(&sdzdk, &sgtWo, &sdyVD)
+var mpNCh = l(&sbJ2m)
+var mslOQ = l(&sV6yf, &snVmv, &sXtOb)
+var mFy8r = l(&sFOYO, &so92i)
+var mQavK = l(&sYWbW)
+var mh2Z9 = l(&sZ4z3)
+var mNVVX = l(&s5Ozn, &sRwGm)
+var m2fxB = l(&syO8v)
+var mnxab = l(&smSLD, &sKuOG)
+var meC8n = l(&sjZ9s)
+var m56IJ = l(&sbE4V)
+var mblMi = l(&spBuX, &sP8ln, &sdEB5)
+var mSr5r = l(&swN91)
+var mW9fp = l(&s8SED, &shXrw, &sOXkV, &sjq4B)
+var m5Cct = l(&sxq1T, &sazIC)
+var mNsuj = l(&s5GN0)
+var m47JD = l(&sctzu, &sCtE3)
+var m5EzC = l(&sjOp7)
+var moXX2 = l(&sQXVR)
+var mdw3m = l(&suzhp, &stIv6, &sjNYA)
+var mCmKg = l(&ssvzl)
+var mYnJ5 = l(&svgFS, &s8HMx, &sGUEx, &s6kBi, &s7mXj)
+var mp3zN = l(&sMrmp)
+var m2X67 = l(&s9bxF, &sDDW0)
+var mZ2Uf = l(&sidub)
+var mp3G4 = l(&swNvF)
+var mFWjB = l(&sVhox, &sXOGR, &sTT0i)
+var mzEZe = l(&sjTxm)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mRpiC = l(&sB0B6, &sjRvj)
+var m43IG = l(&smKEB, &sXkir)
+var mrBxz = l(&sYs1K)
+var mP3pN = l(&sPbH4)
+var md0rd = l(&sRnh2, &sfGvO, &sF4Ql, &sb5wk)
+var m9NQS = l(&ssUDA, &sAWgG)
+var msZQ9 = l(&sEra4, &sVWzW, &s4oX8)
+var mQKa5 = l(&shsEr, &sfbnI, &sp6LX, &sFUH3, &sm4Z1, &sBlVa)
+var mikiO = l(&shrBd, &sZJtL)
+var mwqwt = l(&srhI7, &sUV9u, &ssnvs, &s7v8f)
+var mbO7H = l(&s4POq, &skNde)
+var m1o92 = l(&sZTdq, &sNRQe)
+var mppXO = l(&sjq4z, &s9foO, &sEsGw)
+var m9cAc = l(&sHBqK, &szkIL)
+var mjooB = l(&sRmcm)
+var mRonD = l(&s7jtf)
+var miyZG = l(&sh4AV)
+var mSCAG = l(&s5u2r, &sjA6C, &scSsg, &s6Sb3, &srcaw)
+var mxYhO = l(&s3WLJ)
+var mOleM = l(&sZU7v)
+var mHhay = l(&sZdOA)
+var m7zK3 = l(&sVPhA)
+var mdXlm = l(&sGcPo)
+var m0zr6 = l(&sh4E9, &sgmvU, &sIRYd, &stz7D, &skKCj, &s9n3G)
+var mLRSS = l(&s8CSu)
+var mcDsu = l(&sumUi)
+var mStgc = l(&sf9Ed, &sU3Bu, &sRjZK)
+var mAgKL = l(&sYfKO, &saA8e)
+var mpjwg = l(&sGy3y, &sjfo0, &sgwDG, &sBHmz, &s0Zr8)
+var mntzP = l(&s6xbx)
+var mReKT = l(&sIwew, &sIayk, &s5QhI, &s5X10, &sOqkr)
+var mE7eq = l(&syD6N)
+var m4sbk = l(&shZD2)
+var mvDLu = l(&sjOXr, &sBi3D, &syx3F)
+var minGz = l(&s9XTD, &sCi5k)
+var mgKYP = l(&sdnAy)
+var mONif = l(&sVvF3, &snUEQ, &sDO2v, &sp3lF, &sHJgr, &sM2eP)
+var mr0gv = l(&s4dQx, &spHAe)
+var mpDXN = l(&sGoE6, &sIzPq)
+var miLrh = l(&skQMA, &slNnv)
+var mNLtX = l(&sPOC8, &s6vg9)
+var mqJGF = l(&sIhmI, &sZmjG)
+var mxb8j = l(&sYrEv, &skjut)
+var mCRiy = l(&sOxLm, &sQ5Os, &sZ54e, &sOwaz, &szYQ5)
+var mUUV3 = l(&sakAW, &sA6NJ)
+var mck1o = l(&sNd6G, &ssb6O)
+var mPbw4 = l(&sDTNh, &sYsnM)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mEUzU = l(&sBZZT)
+var mSCM3 = l(&seZFA)
+var m4aJn = l(&sTdzw, &sXQaq, &saZjp)
+var mPgTL = l(&sjyra, &soxQO)
+var mZDNN = l(&siWtp, &sQpVg)
+var mUXwM = l(&sax4O, &scIAB)
+var mQyCs = l(&slaUQ, &sRMNp)
+var mlsnN = l(&s2ji7, &slMPZ)
+var mESj5 = l(&sUGXt, &sVxqr)
+var mLsAm = l(&sqwGs, &sZ2Ck)
+var mXmlS = l(&s3Cp4, &s1jIL)
+var mIbcQ = l(&s5p3x, &sBj4v, &s6yNR)
+var mjqG6 = l(&s4IWe, &s5M9y, &sCFVF, &sU8Gy, &so5ui, &sxl6R, &sodlI)
+var mqvP2 = l(&sByqv)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mjX4F = l(&smBM9, &swtX4, &sQd4g)
 
-var hDomainDeliverabilityCampaign = smithy.MemberHash{Seed: 52, Slots: []uint16{
+var hPxZD = smithy.MemberHash{Seed: 52, Slots: []uint16{
 	3, 8, 2, 14, 0, 0, 1, 0, 0, 0, 0, 0, 0, 10, 0, 4, 5, 7, 9, 0, 0, 0, 0, 6,
 	0, 0, 12, 0, 0, 11, 13, 0,
 }}
 
-var sCreateConfigurationSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConfigurationSet, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateConfigurationSet})
-var sCreateConfigurationSetEventDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConfigurationSetEventDestination, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateConfigurationSetEventDestination})
-var sCreateDedicatedIpPool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDedicatedIpPool, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateDedicatedIpPool})
-var sCreateDeliverabilityTestReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeliverabilityTestReport, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateDeliverabilityTestReport})
-var sCreateEmailIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEmailIdentity, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateEmailIdentity})
-var sDeleteConfigurationSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConfigurationSet, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteConfigurationSet})
-var sDeleteConfigurationSetEventDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConfigurationSetEventDestination, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteConfigurationSetEventDestination})
-var sDeleteDedicatedIpPool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDedicatedIpPool, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDedicatedIpPool})
-var sDeleteEmailIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEmailIdentity, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEmailIdentity})
-var sGetAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccount, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetAccount})
-var sGetBlacklistReports = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBlacklistReports, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetBlacklistReports})
-var sGetConfigurationSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConfigurationSet, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetConfigurationSet})
-var sGetConfigurationSetEventDestinations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConfigurationSetEventDestinations, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetConfigurationSetEventDestinations})
-var sGetDedicatedIp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDedicatedIp, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetDedicatedIp})
-var sGetDedicatedIps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDedicatedIps, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetDedicatedIps})
-var sGetDeliverabilityDashboardOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeliverabilityDashboardOptions, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetDeliverabilityDashboardOptions})
-var sGetDeliverabilityTestReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeliverabilityTestReport, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetDeliverabilityTestReport})
-var sGetDomainDeliverabilityCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainDeliverabilityCampaign, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetDomainDeliverabilityCampaign})
-var sGetDomainStatisticsReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainStatisticsReport, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetDomainStatisticsReport})
-var sGetEmailIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEmailIdentity, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eGetEmailIdentity})
-var sListConfigurationSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConfigurationSets, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListConfigurationSets})
-var sListDedicatedIpPools = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDedicatedIpPools, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListDedicatedIpPools})
-var sListDeliverabilityTestReports = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeliverabilityTestReports, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListDeliverabilityTestReports})
-var sListDomainDeliverabilityCampaigns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainDeliverabilityCampaigns, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListDomainDeliverabilityCampaigns})
-var sListEmailIdentities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEmailIdentities, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eListEmailIdentities})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutAccountDedicatedIpWarmupAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountDedicatedIpWarmupAttributes, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &ePutAccountDedicatedIpWarmupAttributes})
-var sPutAccountSendingAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountSendingAttributes, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &ePutAccountSendingAttributes})
-var sPutConfigurationSetDeliveryOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutConfigurationSetDeliveryOptions, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &ePutConfigurationSetDeliveryOptions})
-var sPutConfigurationSetReputationOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutConfigurationSetReputationOptions, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &ePutConfigurationSetReputationOptions})
-var sPutConfigurationSetSendingOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutConfigurationSetSendingOptions, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &ePutConfigurationSetSendingOptions})
-var sPutConfigurationSetTrackingOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutConfigurationSetTrackingOptions, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &ePutConfigurationSetTrackingOptions})
-var sPutDedicatedIpInPool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDedicatedIpInPool, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &ePutDedicatedIpInPool})
-var sPutDedicatedIpWarmupAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDedicatedIpWarmupAttributes, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &ePutDedicatedIpWarmupAttributes})
-var sPutDeliverabilityDashboardOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDeliverabilityDashboardOption, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &ePutDeliverabilityDashboardOption})
-var sPutEmailIdentityDkimAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEmailIdentityDkimAttributes, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &ePutEmailIdentityDkimAttributes})
-var sPutEmailIdentityFeedbackAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEmailIdentityFeedbackAttributes, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &ePutEmailIdentityFeedbackAttributes})
-var sPutEmailIdentityMailFromAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEmailIdentityMailFromAttributes, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &ePutEmailIdentityMailFromAttributes})
-var sSendEmail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendEmail, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eSendEmail})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateConfigurationSetEventDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConfigurationSetEventDestination, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eUpdateConfigurationSetEventDestination})
-var s_AmazonPinpointEmailService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonPinpointEmailService, Type: smithy.ShapeTypeService, Ext: &e_AmazonPinpointEmailService})
-var sAccountSuspendedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountSuspendedException, Members: &mAccountSuspendedException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eAccountSuspendedException})
-var sAccountSuspendedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccountSuspendedException_message})
-var sAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlreadyExistsException, Members: &mAlreadyExistsException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eAlreadyExistsException})
-var sAlreadyExistsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAlreadyExistsException_message})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_message})
-var sBehaviorOnMxFailure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBehaviorOnMxFailure, Members: &mBehaviorOnMxFailure, Type: smithy.ShapeTypeEnum, Ext: &eBehaviorOnMxFailure})
-var sBehaviorOnMxFailure_USE_DEFAULT_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USE_DEFAULT_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBehaviorOnMxFailure_USE_DEFAULT_VALUE})
-var sBehaviorOnMxFailure_REJECT_MESSAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECT_MESSAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBehaviorOnMxFailure_REJECT_MESSAGE})
-var s_BlacklistEntries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlacklistEntries, Members: &m_BlacklistEntries, Type: smithy.ShapeTypeList, Ext: &e_BlacklistEntries})
-var s_BlacklistEntries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBlacklistEntry, Members: &mBlacklistEntry, Type: smithy.ShapeTypeStructure, Ext: &e_BlacklistEntries_member})
-var sBlacklistEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlacklistEntry, Members: &mBlacklistEntry, Type: smithy.ShapeTypeStructure, Ext: &eBlacklistEntry})
-var sBlacklistEntry_RblName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RblName", ID: &i_RblName, Type: smithy.ShapeTypeString, Ext: &eBlacklistEntry_RblName})
-var sBlacklistEntry_ListingTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListingTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBlacklistEntry_ListingTime})
-var sBlacklistEntry_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_BlacklistingDescription, Type: smithy.ShapeTypeString, Ext: &eBlacklistEntry_Description})
-var s_BlacklistingDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlacklistingDescription, Type: smithy.ShapeTypeString, Ext: &e_BlacklistingDescription})
-var s_BlacklistItemName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlacklistItemName, Type: smithy.ShapeTypeString, Ext: &e_BlacklistItemName})
-var s_BlacklistItemNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlacklistItemNames, Members: &m_BlacklistItemNames, Type: smithy.ShapeTypeList, Ext: &e_BlacklistItemNames})
-var s_BlacklistItemNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_BlacklistItemName, Type: smithy.ShapeTypeString, Ext: &e_BlacklistItemNames_member})
-var s_BlacklistReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlacklistReport, Members: &m_BlacklistReport, Type: smithy.ShapeTypeMap, Ext: &e_BlacklistReport})
-var s_BlacklistReport_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_BlacklistItemName, Type: smithy.ShapeTypeString, Ext: &e_BlacklistReport_key})
-var s_BlacklistReport_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_BlacklistEntries, Members: &m_BlacklistEntries, Type: smithy.ShapeTypeList, Ext: &e_BlacklistReport_value})
-var sBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBody, Members: &mBody, Type: smithy.ShapeTypeStructure, Ext: &eBody})
-var sBody_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &iContent, Members: &mContent, Type: smithy.ShapeTypeStructure, Ext: &eBody_Text})
-var sBody_Html = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Html", ID: &iContent, Members: &mContent, Type: smithy.ShapeTypeStructure, Ext: &eBody_Html})
-var s_CampaignId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &e_CampaignId})
-var s_Charset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Charset, Type: smithy.ShapeTypeString, Ext: &e_Charset})
-var sCloudWatchDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchDestination, Members: &mCloudWatchDestination, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchDestination})
-var sCloudWatchDestination_DimensionConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DimensionConfigurations", ID: &i_CloudWatchDimensionConfigurations, Members: &m_CloudWatchDimensionConfigurations, Type: smithy.ShapeTypeList, Ext: &eCloudWatchDestination_DimensionConfigurations})
-var sCloudWatchDimensionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchDimensionConfiguration, Members: &mCloudWatchDimensionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchDimensionConfiguration})
-var sCloudWatchDimensionConfiguration_DimensionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DimensionName", ID: &i_DimensionName, Type: smithy.ShapeTypeString, Ext: &eCloudWatchDimensionConfiguration_DimensionName})
-var sCloudWatchDimensionConfiguration_DimensionValueSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DimensionValueSource", ID: &iDimensionValueSource, Members: &mDimensionValueSource, Type: smithy.ShapeTypeEnum, Ext: &eCloudWatchDimensionConfiguration_DimensionValueSource})
-var sCloudWatchDimensionConfiguration_DefaultDimensionValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultDimensionValue", ID: &i_DefaultDimensionValue, Type: smithy.ShapeTypeString, Ext: &eCloudWatchDimensionConfiguration_DefaultDimensionValue})
-var s_CloudWatchDimensionConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudWatchDimensionConfigurations, Members: &m_CloudWatchDimensionConfigurations, Type: smithy.ShapeTypeList, Ext: &e_CloudWatchDimensionConfigurations})
-var s_CloudWatchDimensionConfigurations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCloudWatchDimensionConfiguration, Members: &mCloudWatchDimensionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_CloudWatchDimensionConfigurations_member})
-var sConcurrentModificationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConcurrentModificationException, Members: &mConcurrentModificationException, Traits: &t43, Type: smithy.ShapeTypeStructure, Ext: &eConcurrentModificationException})
-var sConcurrentModificationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConcurrentModificationException_message})
-var s_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationSetName, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationSetName})
-var s_ConfigurationSetNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationSetNameList, Members: &m_ConfigurationSetNameList, Type: smithy.ShapeTypeList, Ext: &e_ConfigurationSetNameList})
-var s_ConfigurationSetNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ConfigurationSetName, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationSetNameList_member})
-var sContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContent, Members: &mContent, Type: smithy.ShapeTypeStructure, Ext: &eContent})
-var sContent_Data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Data", ID: &i_MessageData, Type: smithy.ShapeTypeString, Ext: &eContent_Data})
-var sContent_Charset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Charset", ID: &i_Charset, Type: smithy.ShapeTypeString, Ext: &eContent_Charset})
-var s_CustomRedirectDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomRedirectDomain, Type: smithy.ShapeTypeString, Ext: &e_CustomRedirectDomain})
-var sDailyVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDailyVolume, Members: &mDailyVolume, Type: smithy.ShapeTypeStructure, Ext: &eDailyVolume})
-var sDailyVolume_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDailyVolume_StartDate})
-var sDailyVolume_VolumeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeStatistics", ID: &iVolumeStatistics, Members: &mVolumeStatistics, Type: smithy.ShapeTypeStructure, Ext: &eDailyVolume_VolumeStatistics})
-var sDailyVolume_DomainIspPlacements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainIspPlacements", ID: &i_DomainIspPlacements, Members: &m_DomainIspPlacements, Type: smithy.ShapeTypeList, Ext: &eDailyVolume_DomainIspPlacements})
-var s_DailyVolumes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DailyVolumes, Members: &m_DailyVolumes, Type: smithy.ShapeTypeList, Ext: &e_DailyVolumes})
-var s_DailyVolumes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDailyVolume, Members: &mDailyVolume, Type: smithy.ShapeTypeStructure, Ext: &e_DailyVolumes_member})
-var sDedicatedIp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDedicatedIp, Members: &mDedicatedIp, Type: smithy.ShapeTypeStructure, Ext: &eDedicatedIp})
-var sDedicatedIp_Ip = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ip", ID: &i_Ip, Type: smithy.ShapeTypeString, Ext: &eDedicatedIp_Ip})
-var sDedicatedIp_WarmupStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WarmupStatus", ID: &iWarmupStatus, Members: &mWarmupStatus, Type: smithy.ShapeTypeEnum, Ext: &eDedicatedIp_WarmupStatus})
-var sDedicatedIp_WarmupPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WarmupPercentage", ID: &i_Percentage100Wrapper, Type: smithy.ShapeTypeInteger, Ext: &eDedicatedIp_WarmupPercentage})
-var sDedicatedIp_PoolName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolName", ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &eDedicatedIp_PoolName})
-var s_DedicatedIpList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DedicatedIpList, Members: &m_DedicatedIpList, Type: smithy.ShapeTypeList, Ext: &e_DedicatedIpList})
-var s_DedicatedIpList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDedicatedIp, Members: &mDedicatedIp, Type: smithy.ShapeTypeStructure, Ext: &e_DedicatedIpList_member})
-var s_DefaultDimensionValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DefaultDimensionValue, Type: smithy.ShapeTypeString, Ext: &e_DefaultDimensionValue})
-var sDeliverabilityDashboardAccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliverabilityDashboardAccountStatus, Members: &mDeliverabilityDashboardAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeliverabilityDashboardAccountStatus})
-var sDeliverabilityDashboardAccountStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliverabilityDashboardAccountStatus_ACTIVE})
-var sDeliverabilityDashboardAccountStatus_PENDING_EXPIRATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_EXPIRATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliverabilityDashboardAccountStatus_PENDING_EXPIRATION})
-var sDeliverabilityDashboardAccountStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliverabilityDashboardAccountStatus_DISABLED})
-var sDeliverabilityTestReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliverabilityTestReport, Members: &mDeliverabilityTestReport, Type: smithy.ShapeTypeStructure, Ext: &eDeliverabilityTestReport})
-var sDeliverabilityTestReport_ReportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportId", ID: &i_ReportId, Type: smithy.ShapeTypeString, Ext: &eDeliverabilityTestReport_ReportId})
-var sDeliverabilityTestReport_ReportName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportName", ID: &i_ReportName, Type: smithy.ShapeTypeString, Ext: &eDeliverabilityTestReport_ReportName})
-var sDeliverabilityTestReport_Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subject", ID: &i_DeliverabilityTestSubject, Type: smithy.ShapeTypeString, Ext: &eDeliverabilityTestReport_Subject})
-var sDeliverabilityTestReport_FromEmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromEmailAddress", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eDeliverabilityTestReport_FromEmailAddress})
-var sDeliverabilityTestReport_CreateDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeliverabilityTestReport_CreateDate})
-var sDeliverabilityTestReport_DeliverabilityTestStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliverabilityTestStatus", ID: &iDeliverabilityTestStatus, Members: &mDeliverabilityTestStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeliverabilityTestReport_DeliverabilityTestStatus})
-var s_DeliverabilityTestReports = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeliverabilityTestReports, Members: &m_DeliverabilityTestReports, Type: smithy.ShapeTypeList, Ext: &e_DeliverabilityTestReports})
-var s_DeliverabilityTestReports_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDeliverabilityTestReport, Members: &mDeliverabilityTestReport, Type: smithy.ShapeTypeStructure, Ext: &e_DeliverabilityTestReports_member})
-var sDeliverabilityTestStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliverabilityTestStatus, Members: &mDeliverabilityTestStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeliverabilityTestStatus})
-var sDeliverabilityTestStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliverabilityTestStatus_IN_PROGRESS})
-var sDeliverabilityTestStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliverabilityTestStatus_COMPLETED})
-var s_DeliverabilityTestSubject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeliverabilityTestSubject, Type: smithy.ShapeTypeString, Ext: &e_DeliverabilityTestSubject})
-var sDeliveryOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliveryOptions, Members: &mDeliveryOptions, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryOptions})
-var sDeliveryOptions_TlsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TlsPolicy", ID: &iTlsPolicy, Members: &mTlsPolicy, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryOptions_TlsPolicy})
-var sDeliveryOptions_SendingPoolName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendingPoolName", ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &eDeliveryOptions_SendingPoolName})
-var sDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeStructure, Ext: &eDestination})
-var sDestination_ToAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToAddresses", ID: &i_EmailAddressList, Members: &m_EmailAddressList, Type: smithy.ShapeTypeList, Ext: &eDestination_ToAddresses})
-var sDestination_CcAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CcAddresses", ID: &i_EmailAddressList, Members: &m_EmailAddressList, Type: smithy.ShapeTypeList, Ext: &eDestination_CcAddresses})
-var sDestination_BccAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BccAddresses", ID: &i_EmailAddressList, Members: &m_EmailAddressList, Type: smithy.ShapeTypeList, Ext: &eDestination_BccAddresses})
-var s_DimensionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DimensionName, Type: smithy.ShapeTypeString, Ext: &e_DimensionName})
-var sDimensionValueSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDimensionValueSource, Members: &mDimensionValueSource, Type: smithy.ShapeTypeEnum, Ext: &eDimensionValueSource})
-var sDimensionValueSource_MESSAGE_TAG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MESSAGE_TAG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDimensionValueSource_MESSAGE_TAG})
-var sDimensionValueSource_EMAIL_HEADER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL_HEADER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDimensionValueSource_EMAIL_HEADER})
-var sDimensionValueSource_LINK_TAG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINK_TAG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDimensionValueSource_LINK_TAG})
-var sDkimAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDkimAttributes, Members: &mDkimAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDkimAttributes})
-var sDkimAttributes_SigningEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SigningEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eDkimAttributes_SigningEnabled})
-var sDkimAttributes_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDkimStatus, Members: &mDkimStatus, Type: smithy.ShapeTypeEnum, Ext: &eDkimAttributes_Status})
-var sDkimAttributes_Tokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tokens", ID: &i_DnsTokenList, Members: &m_DnsTokenList, Type: smithy.ShapeTypeList, Ext: &eDkimAttributes_Tokens})
-var sDkimStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDkimStatus, Members: &mDkimStatus, Type: smithy.ShapeTypeEnum, Ext: &eDkimStatus})
-var sDkimStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDkimStatus_PENDING})
-var sDkimStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDkimStatus_SUCCESS})
-var sDkimStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDkimStatus_FAILED})
-var sDkimStatus_TEMPORARY_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEMPORARY_FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDkimStatus_TEMPORARY_FAILURE})
-var sDkimStatus_NOT_STARTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_STARTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDkimStatus_NOT_STARTED})
-var s_DnsToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DnsToken, Type: smithy.ShapeTypeString, Ext: &e_DnsToken})
-var s_DnsTokenList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DnsTokenList, Members: &m_DnsTokenList, Type: smithy.ShapeTypeList, Ext: &e_DnsTokenList})
-var s_DnsTokenList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DnsToken, Type: smithy.ShapeTypeString, Ext: &e_DnsTokenList_member})
-var s_Domain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Domain, Type: smithy.ShapeTypeString, Ext: &e_Domain})
-var sDomainDeliverabilityCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainDeliverabilityCampaign, Members: &mDomainDeliverabilityCampaign, Type: smithy.ShapeTypeStructure, Ext: &eDomainDeliverabilityCampaign})
-var sDomainDeliverabilityCampaign_CampaignId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignId", ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &eDomainDeliverabilityCampaign_CampaignId})
-var sDomainDeliverabilityCampaign_ImageUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageUrl", ID: &i_ImageUrl, Type: smithy.ShapeTypeString, Ext: &eDomainDeliverabilityCampaign_ImageUrl})
-var sDomainDeliverabilityCampaign_Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subject", ID: &i_Subject, Type: smithy.ShapeTypeString, Ext: &eDomainDeliverabilityCampaign_Subject})
-var sDomainDeliverabilityCampaign_FromAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromAddress", ID: &i_Identity, Type: smithy.ShapeTypeString, Ext: &eDomainDeliverabilityCampaign_FromAddress})
-var sDomainDeliverabilityCampaign_SendingIps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendingIps", ID: &i_IpList, Members: &m_IpList, Type: smithy.ShapeTypeList, Ext: &eDomainDeliverabilityCampaign_SendingIps})
-var sDomainDeliverabilityCampaign_FirstSeenDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FirstSeenDateTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDomainDeliverabilityCampaign_FirstSeenDateTime})
-var sDomainDeliverabilityCampaign_LastSeenDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastSeenDateTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDomainDeliverabilityCampaign_LastSeenDateTime})
-var sDomainDeliverabilityCampaign_InboxCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InboxCount", ID: &i_Volume, Type: smithy.ShapeTypeLong, Ext: &eDomainDeliverabilityCampaign_InboxCount})
-var sDomainDeliverabilityCampaign_SpamCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpamCount", ID: &i_Volume, Type: smithy.ShapeTypeLong, Ext: &eDomainDeliverabilityCampaign_SpamCount})
-var sDomainDeliverabilityCampaign_ReadRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadRate", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eDomainDeliverabilityCampaign_ReadRate})
-var sDomainDeliverabilityCampaign_DeleteRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteRate", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eDomainDeliverabilityCampaign_DeleteRate})
-var sDomainDeliverabilityCampaign_ReadDeleteRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadDeleteRate", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eDomainDeliverabilityCampaign_ReadDeleteRate})
-var sDomainDeliverabilityCampaign_ProjectedVolume = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectedVolume", ID: &i_Volume, Type: smithy.ShapeTypeLong, Ext: &eDomainDeliverabilityCampaign_ProjectedVolume})
-var sDomainDeliverabilityCampaign_Esps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Esps", ID: &i_Esps, Members: &m_Esps, Type: smithy.ShapeTypeList, Ext: &eDomainDeliverabilityCampaign_Esps})
-var s_DomainDeliverabilityCampaignList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainDeliverabilityCampaignList, Members: &m_DomainDeliverabilityCampaignList, Type: smithy.ShapeTypeList, Ext: &e_DomainDeliverabilityCampaignList})
-var s_DomainDeliverabilityCampaignList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainDeliverabilityCampaign, Members: &mDomainDeliverabilityCampaign, Type: smithy.ShapeTypeStructure, Ext: &e_DomainDeliverabilityCampaignList_member})
-var sDomainDeliverabilityTrackingOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainDeliverabilityTrackingOption, Members: &mDomainDeliverabilityTrackingOption, Type: smithy.ShapeTypeStructure, Ext: &eDomainDeliverabilityTrackingOption})
-var sDomainDeliverabilityTrackingOption_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_Domain, Type: smithy.ShapeTypeString, Ext: &eDomainDeliverabilityTrackingOption_Domain})
-var sDomainDeliverabilityTrackingOption_SubscriptionStartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionStartDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDomainDeliverabilityTrackingOption_SubscriptionStartDate})
-var sDomainDeliverabilityTrackingOption_InboxPlacementTrackingOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InboxPlacementTrackingOption", ID: &iInboxPlacementTrackingOption, Members: &mInboxPlacementTrackingOption, Type: smithy.ShapeTypeStructure, Ext: &eDomainDeliverabilityTrackingOption_InboxPlacementTrackingOption})
-var s_DomainDeliverabilityTrackingOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainDeliverabilityTrackingOptions, Members: &m_DomainDeliverabilityTrackingOptions, Type: smithy.ShapeTypeList, Ext: &e_DomainDeliverabilityTrackingOptions})
-var s_DomainDeliverabilityTrackingOptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainDeliverabilityTrackingOption, Members: &mDomainDeliverabilityTrackingOption, Type: smithy.ShapeTypeStructure, Ext: &e_DomainDeliverabilityTrackingOptions_member})
-var sDomainIspPlacement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainIspPlacement, Members: &mDomainIspPlacement, Type: smithy.ShapeTypeStructure, Ext: &eDomainIspPlacement})
-var sDomainIspPlacement_IspName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IspName", ID: &i_IspName, Type: smithy.ShapeTypeString, Ext: &eDomainIspPlacement_IspName})
-var sDomainIspPlacement_InboxRawCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InboxRawCount", ID: &i_Volume, Type: smithy.ShapeTypeLong, Ext: &eDomainIspPlacement_InboxRawCount})
-var sDomainIspPlacement_SpamRawCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpamRawCount", ID: &i_Volume, Type: smithy.ShapeTypeLong, Ext: &eDomainIspPlacement_SpamRawCount})
-var sDomainIspPlacement_InboxPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InboxPercentage", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eDomainIspPlacement_InboxPercentage})
-var sDomainIspPlacement_SpamPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpamPercentage", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eDomainIspPlacement_SpamPercentage})
-var s_DomainIspPlacements = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainIspPlacements, Members: &m_DomainIspPlacements, Type: smithy.ShapeTypeList, Ext: &e_DomainIspPlacements})
-var s_DomainIspPlacements_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainIspPlacement, Members: &mDomainIspPlacement, Type: smithy.ShapeTypeStructure, Ext: &e_DomainIspPlacements_member})
-var s_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &e_EmailAddress})
-var s_EmailAddressList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailAddressList, Members: &m_EmailAddressList, Type: smithy.ShapeTypeList, Ext: &e_EmailAddressList})
-var s_EmailAddressList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &e_EmailAddressList_member})
-var sEmailContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmailContent, Members: &mEmailContent, Type: smithy.ShapeTypeStructure, Ext: &eEmailContent})
-var sEmailContent_Simple = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Simple", ID: &iMessage, Members: &mMessage, Type: smithy.ShapeTypeStructure, Ext: &eEmailContent_Simple})
-var sEmailContent_Raw = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Raw", ID: &iRawMessage, Members: &mRawMessage, Type: smithy.ShapeTypeStructure, Ext: &eEmailContent_Raw})
-var sEmailContent_Template = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Template", ID: &iTemplate, Members: &mTemplate, Type: smithy.ShapeTypeStructure, Ext: &eEmailContent_Template})
-var s_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &e_Enabled})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_Esp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Esp, Type: smithy.ShapeTypeString, Ext: &e_Esp})
-var s_Esps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Esps, Members: &m_Esps, Type: smithy.ShapeTypeList, Ext: &e_Esps})
-var s_Esps_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Esp, Type: smithy.ShapeTypeString, Ext: &e_Esps_member})
-var sEventDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDestination, Members: &mEventDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestination})
-var sEventDestination_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EventDestinationName, Type: smithy.ShapeTypeString, Ext: &eEventDestination_Name})
-var sEventDestination_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eEventDestination_Enabled})
-var sEventDestination_MatchingEventTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MatchingEventTypes", ID: &i_EventTypes, Members: &m_EventTypes, Type: smithy.ShapeTypeList, Ext: &eEventDestination_MatchingEventTypes})
-var sEventDestination_KinesisFirehoseDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KinesisFirehoseDestination", ID: &iKinesisFirehoseDestination, Members: &mKinesisFirehoseDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestination_KinesisFirehoseDestination})
-var sEventDestination_CloudWatchDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchDestination", ID: &iCloudWatchDestination, Members: &mCloudWatchDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestination_CloudWatchDestination})
-var sEventDestination_SnsDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsDestination", ID: &iSnsDestination, Members: &mSnsDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestination_SnsDestination})
-var sEventDestination_PinpointDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinpointDestination", ID: &iPinpointDestination, Members: &mPinpointDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestination_PinpointDestination})
-var sEventDestinationDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDestinationDefinition, Members: &mEventDestinationDefinition, Type: smithy.ShapeTypeStructure, Ext: &eEventDestinationDefinition})
-var sEventDestinationDefinition_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eEventDestinationDefinition_Enabled})
-var sEventDestinationDefinition_MatchingEventTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MatchingEventTypes", ID: &i_EventTypes, Members: &m_EventTypes, Type: smithy.ShapeTypeList, Ext: &eEventDestinationDefinition_MatchingEventTypes})
-var sEventDestinationDefinition_KinesisFirehoseDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KinesisFirehoseDestination", ID: &iKinesisFirehoseDestination, Members: &mKinesisFirehoseDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestinationDefinition_KinesisFirehoseDestination})
-var sEventDestinationDefinition_CloudWatchDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchDestination", ID: &iCloudWatchDestination, Members: &mCloudWatchDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestinationDefinition_CloudWatchDestination})
-var sEventDestinationDefinition_SnsDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsDestination", ID: &iSnsDestination, Members: &mSnsDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestinationDefinition_SnsDestination})
-var sEventDestinationDefinition_PinpointDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinpointDestination", ID: &iPinpointDestination, Members: &mPinpointDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestinationDefinition_PinpointDestination})
-var s_EventDestinationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventDestinationName, Type: smithy.ShapeTypeString, Ext: &e_EventDestinationName})
-var s_EventDestinations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventDestinations, Members: &m_EventDestinations, Type: smithy.ShapeTypeList, Ext: &e_EventDestinations})
-var s_EventDestinations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventDestination, Members: &mEventDestination, Type: smithy.ShapeTypeStructure, Ext: &e_EventDestinations_member})
-var sEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &eEventType})
-var sEventType_SEND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_SEND})
-var sEventType_REJECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_REJECT})
-var sEventType_BOUNCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BOUNCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_BOUNCE})
-var sEventType_COMPLAINT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLAINT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_COMPLAINT})
-var sEventType_DELIVERY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELIVERY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_DELIVERY})
-var sEventType_OPEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_OPEN})
-var sEventType_CLICK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLICK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_CLICK})
-var sEventType_RENDERING_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RENDERING_FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_RENDERING_FAILURE})
-var s_EventTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTypes, Members: &m_EventTypes, Type: smithy.ShapeTypeList, Ext: &e_EventTypes})
-var s_EventTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &e_EventTypes_member})
-var s_GeneralEnforcementStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GeneralEnforcementStatus, Type: smithy.ShapeTypeString, Ext: &e_GeneralEnforcementStatus})
-var s_Identity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Identity, Type: smithy.ShapeTypeString, Ext: &e_Identity})
-var sIdentityInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityInfo, Members: &mIdentityInfo, Type: smithy.ShapeTypeStructure, Ext: &eIdentityInfo})
-var sIdentityInfo_IdentityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityType", ID: &iIdentityType, Members: &mIdentityType, Type: smithy.ShapeTypeEnum, Ext: &eIdentityInfo_IdentityType})
-var sIdentityInfo_IdentityName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityName", ID: &i_Identity, Type: smithy.ShapeTypeString, Ext: &eIdentityInfo_IdentityName})
-var sIdentityInfo_SendingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendingEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eIdentityInfo_SendingEnabled})
-var s_IdentityInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityInfoList, Members: &m_IdentityInfoList, Type: smithy.ShapeTypeList, Ext: &e_IdentityInfoList})
-var s_IdentityInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIdentityInfo, Members: &mIdentityInfo, Type: smithy.ShapeTypeStructure, Ext: &e_IdentityInfoList_member})
-var sIdentityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityType, Members: &mIdentityType, Type: smithy.ShapeTypeEnum, Ext: &eIdentityType})
-var sIdentityType_EMAIL_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentityType_EMAIL_ADDRESS})
-var sIdentityType_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentityType_DOMAIN})
-var sIdentityType_MANAGED_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentityType_MANAGED_DOMAIN})
-var s_ImageUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageUrl, Type: smithy.ShapeTypeString, Ext: &e_ImageUrl})
-var sInboxPlacementTrackingOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInboxPlacementTrackingOption, Members: &mInboxPlacementTrackingOption, Type: smithy.ShapeTypeStructure, Ext: &eInboxPlacementTrackingOption})
-var sInboxPlacementTrackingOption_Global = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Global", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eInboxPlacementTrackingOption_Global})
-var sInboxPlacementTrackingOption_TrackedIsps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackedIsps", ID: &i_IspNameList, Members: &m_IspNameList, Type: smithy.ShapeTypeList, Ext: &eInboxPlacementTrackingOption_TrackedIsps})
-var s_Ip = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ip, Type: smithy.ShapeTypeString, Ext: &e_Ip})
-var s_IpList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpList, Members: &m_IpList, Type: smithy.ShapeTypeList, Ext: &e_IpList})
-var s_IpList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Ip, Type: smithy.ShapeTypeString, Ext: &e_IpList_member})
-var s_IspName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IspName, Type: smithy.ShapeTypeString, Ext: &e_IspName})
-var s_IspNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IspNameList, Members: &m_IspNameList, Type: smithy.ShapeTypeList, Ext: &e_IspNameList})
-var s_IspNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_IspName, Type: smithy.ShapeTypeString, Ext: &e_IspNameList_member})
-var sIspPlacement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIspPlacement, Members: &mIspPlacement, Type: smithy.ShapeTypeStructure, Ext: &eIspPlacement})
-var sIspPlacement_IspName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IspName", ID: &i_IspName, Type: smithy.ShapeTypeString, Ext: &eIspPlacement_IspName})
-var sIspPlacement_PlacementStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlacementStatistics", ID: &iPlacementStatistics, Members: &mPlacementStatistics, Type: smithy.ShapeTypeStructure, Ext: &eIspPlacement_PlacementStatistics})
-var s_IspPlacements = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IspPlacements, Members: &m_IspPlacements, Type: smithy.ShapeTypeList, Ext: &e_IspPlacements})
-var s_IspPlacements_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIspPlacement, Members: &mIspPlacement, Type: smithy.ShapeTypeStructure, Ext: &e_IspPlacements_member})
-var sKinesisFirehoseDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKinesisFirehoseDestination, Members: &mKinesisFirehoseDestination, Type: smithy.ShapeTypeStructure, Ext: &eKinesisFirehoseDestination})
-var sKinesisFirehoseDestination_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eKinesisFirehoseDestination_IamRoleArn})
-var sKinesisFirehoseDestination_DeliveryStreamArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eKinesisFirehoseDestination_DeliveryStreamArn})
-var s_LastFreshStart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastFreshStart, Type: smithy.ShapeTypeTimestamp, Ext: &e_LastFreshStart})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var s_ListOfDedicatedIpPools = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfDedicatedIpPools, Members: &m_ListOfDedicatedIpPools, Type: smithy.ShapeTypeList, Ext: &e_ListOfDedicatedIpPools})
-var s_ListOfDedicatedIpPools_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &e_ListOfDedicatedIpPools_member})
-var sMailFromAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMailFromAttributes, Members: &mMailFromAttributes, Type: smithy.ShapeTypeStructure, Ext: &eMailFromAttributes})
-var sMailFromAttributes_MailFromDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MailFromDomain", ID: &i_MailFromDomainName, Type: smithy.ShapeTypeString, Ext: &eMailFromAttributes_MailFromDomain})
-var sMailFromAttributes_MailFromDomainStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MailFromDomainStatus", ID: &iMailFromDomainStatus, Members: &mMailFromDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eMailFromAttributes_MailFromDomainStatus})
-var sMailFromAttributes_BehaviorOnMxFailure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BehaviorOnMxFailure", ID: &iBehaviorOnMxFailure, Members: &mBehaviorOnMxFailure, Type: smithy.ShapeTypeEnum, Ext: &eMailFromAttributes_BehaviorOnMxFailure})
-var s_MailFromDomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MailFromDomainName, Type: smithy.ShapeTypeString, Ext: &e_MailFromDomainName})
-var sMailFromDomainNotVerifiedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMailFromDomainNotVerifiedException, Members: &mMailFromDomainNotVerifiedException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eMailFromDomainNotVerifiedException})
-var sMailFromDomainNotVerifiedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eMailFromDomainNotVerifiedException_message})
-var sMailFromDomainStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMailFromDomainStatus, Members: &mMailFromDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eMailFromDomainStatus})
-var sMailFromDomainStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMailFromDomainStatus_PENDING})
-var sMailFromDomainStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMailFromDomainStatus_SUCCESS})
-var sMailFromDomainStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMailFromDomainStatus_FAILED})
-var sMailFromDomainStatus_TEMPORARY_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEMPORARY_FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMailFromDomainStatus_TEMPORARY_FAILURE})
-var s_Max24HourSend = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Max24HourSend, Type: smithy.ShapeTypeDouble, Ext: &e_Max24HourSend})
-var s_MaxItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxItems, Type: smithy.ShapeTypeInteger, Ext: &e_MaxItems})
-var s_MaxSendRate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxSendRate, Type: smithy.ShapeTypeDouble, Ext: &e_MaxSendRate})
-var sMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessage, Members: &mMessage, Type: smithy.ShapeTypeStructure, Ext: &eMessage})
-var sMessage_Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subject", ID: &iContent, Members: &mContent, Type: smithy.ShapeTypeStructure, Ext: &eMessage_Subject})
-var sMessage_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &iBody, Members: &mBody, Type: smithy.ShapeTypeStructure, Ext: &eMessage_Body})
-var s_MessageContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageContent, Type: smithy.ShapeTypeString, Ext: &e_MessageContent})
-var s_MessageData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageData, Type: smithy.ShapeTypeString, Ext: &e_MessageData})
-var sMessageRejected = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageRejected, Members: &mMessageRejected, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eMessageRejected})
-var sMessageRejected_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eMessageRejected_message})
-var sMessageTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageTag, Members: &mMessageTag, Type: smithy.ShapeTypeStructure, Ext: &eMessageTag})
-var sMessageTag_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_MessageTagName, Type: smithy.ShapeTypeString, Ext: &eMessageTag_Name})
-var sMessageTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_MessageTagValue, Type: smithy.ShapeTypeString, Ext: &eMessageTag_Value})
-var s_MessageTagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageTagList, Members: &m_MessageTagList, Type: smithy.ShapeTypeList, Ext: &e_MessageTagList})
-var s_MessageTagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMessageTag, Members: &mMessageTag, Type: smithy.ShapeTypeStructure, Ext: &e_MessageTagList_member})
-var s_MessageTagName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageTagName, Type: smithy.ShapeTypeString, Ext: &e_MessageTagName})
-var s_MessageTagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageTagValue, Type: smithy.ShapeTypeString, Ext: &e_MessageTagValue})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t44, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_message})
-var s_OutboundMessageId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutboundMessageId, Type: smithy.ShapeTypeString, Ext: &e_OutboundMessageId})
-var sOverallVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOverallVolume, Members: &mOverallVolume, Type: smithy.ShapeTypeStructure, Ext: &eOverallVolume})
-var sOverallVolume_VolumeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeStatistics", ID: &iVolumeStatistics, Members: &mVolumeStatistics, Type: smithy.ShapeTypeStructure, Ext: &eOverallVolume_VolumeStatistics})
-var sOverallVolume_ReadRatePercent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadRatePercent", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eOverallVolume_ReadRatePercent})
-var sOverallVolume_DomainIspPlacements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainIspPlacements", ID: &i_DomainIspPlacements, Members: &m_DomainIspPlacements, Type: smithy.ShapeTypeList, Ext: &eOverallVolume_DomainIspPlacements})
-var s_Percentage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &e_Percentage})
-var s_Percentage100Wrapper = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Percentage100Wrapper, Type: smithy.ShapeTypeInteger, Ext: &e_Percentage100Wrapper})
-var sPinpointDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPinpointDestination, Members: &mPinpointDestination, Type: smithy.ShapeTypeStructure, Ext: &ePinpointDestination})
-var sPinpointDestination_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &ePinpointDestination_ApplicationArn})
-var sPlacementStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlacementStatistics, Members: &mPlacementStatistics, Type: smithy.ShapeTypeStructure, Ext: &ePlacementStatistics})
-var sPlacementStatistics_InboxPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InboxPercentage", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &ePlacementStatistics_InboxPercentage})
-var sPlacementStatistics_SpamPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpamPercentage", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &ePlacementStatistics_SpamPercentage})
-var sPlacementStatistics_MissingPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MissingPercentage", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &ePlacementStatistics_MissingPercentage})
-var sPlacementStatistics_SpfPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpfPercentage", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &ePlacementStatistics_SpfPercentage})
-var sPlacementStatistics_DkimPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DkimPercentage", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &ePlacementStatistics_DkimPercentage})
-var s_PoolName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &e_PoolName})
-var sRawMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRawMessage, Members: &mRawMessage, Type: smithy.ShapeTypeStructure, Ext: &eRawMessage})
-var sRawMessage_Data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Data", ID: &i_RawMessageData, Type: smithy.ShapeTypeBlob, Ext: &eRawMessage_Data})
-var s_RawMessageData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RawMessageData, Type: smithy.ShapeTypeBlob, Ext: &e_RawMessageData})
-var s_RblName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RblName, Type: smithy.ShapeTypeString, Ext: &e_RblName})
-var s_ReportId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportId, Type: smithy.ShapeTypeString, Ext: &e_ReportId})
-var s_ReportName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportName, Type: smithy.ShapeTypeString, Ext: &e_ReportName})
-var sReputationOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReputationOptions, Members: &mReputationOptions, Type: smithy.ShapeTypeStructure, Ext: &eReputationOptions})
-var sReputationOptions_ReputationMetricsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReputationMetricsEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eReputationOptions_ReputationMetricsEnabled})
-var sReputationOptions_LastFreshStart = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastFreshStart", ID: &i_LastFreshStart, Type: smithy.ShapeTypeTimestamp, Ext: &eReputationOptions_LastFreshStart})
-var sSendingOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendingOptions, Members: &mSendingOptions, Type: smithy.ShapeTypeStructure, Ext: &eSendingOptions})
-var sSendingOptions_SendingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendingEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eSendingOptions_SendingEnabled})
-var sSendingPausedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendingPausedException, Members: &mSendingPausedException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eSendingPausedException})
-var sSendingPausedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eSendingPausedException_message})
-var s_SendingPoolName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SendingPoolName, Type: smithy.ShapeTypeString, Ext: &e_SendingPoolName})
-var sSendQuota = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendQuota, Members: &mSendQuota, Type: smithy.ShapeTypeStructure, Ext: &eSendQuota})
-var sSendQuota_Max24HourSend = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Max24HourSend", ID: &i_Max24HourSend, Type: smithy.ShapeTypeDouble, Ext: &eSendQuota_Max24HourSend})
-var sSendQuota_MaxSendRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxSendRate", ID: &i_MaxSendRate, Type: smithy.ShapeTypeDouble, Ext: &eSendQuota_MaxSendRate})
-var sSendQuota_SentLast24Hours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SentLast24Hours", ID: &i_SentLast24Hours, Type: smithy.ShapeTypeDouble, Ext: &eSendQuota_SentLast24Hours})
-var s_SentLast24Hours = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SentLast24Hours, Type: smithy.ShapeTypeDouble, Ext: &e_SentLast24Hours})
-var sSnsDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnsDestination, Members: &mSnsDestination, Type: smithy.ShapeTypeStructure, Ext: &eSnsDestination})
-var sSnsDestination_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eSnsDestination_TopicArn})
-var s_Subject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Subject, Type: smithy.ShapeTypeString, Ext: &e_Subject})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemplate, Members: &mTemplate, Type: smithy.ShapeTypeStructure, Ext: &eTemplate})
-var sTemplate_TemplateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TemplateArn", ID: &i_TemplateArn, Type: smithy.ShapeTypeString, Ext: &eTemplate_TemplateArn})
-var sTemplate_TemplateData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TemplateData", ID: &i_TemplateData, Type: smithy.ShapeTypeString, Ext: &eTemplate_TemplateData})
-var s_TemplateArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateArn, Type: smithy.ShapeTypeString, Ext: &e_TemplateArn})
-var s_TemplateData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateData, Type: smithy.ShapeTypeString, Ext: &e_TemplateData})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTlsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTlsPolicy, Members: &mTlsPolicy, Type: smithy.ShapeTypeEnum, Ext: &eTlsPolicy})
-var sTlsPolicy_REQUIRE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTlsPolicy_REQUIRE})
-var sTlsPolicy_OPTIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPTIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTlsPolicy_OPTIONAL})
-var sTooManyRequestsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyRequestsException, Members: &mTooManyRequestsException, Traits: &t45, Type: smithy.ShapeTypeStructure, Ext: &eTooManyRequestsException})
-var sTooManyRequestsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_message})
-var sTrackingOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrackingOptions, Members: &mTrackingOptions, Type: smithy.ShapeTypeStructure, Ext: &eTrackingOptions})
-var sTrackingOptions_CustomRedirectDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomRedirectDomain", ID: &i_CustomRedirectDomain, Type: smithy.ShapeTypeString, Ext: &eTrackingOptions_CustomRedirectDomain})
-var s_Volume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Volume, Type: smithy.ShapeTypeLong, Ext: &e_Volume})
-var sVolumeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVolumeStatistics, Members: &mVolumeStatistics, Type: smithy.ShapeTypeStructure, Ext: &eVolumeStatistics})
-var sVolumeStatistics_InboxRawCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InboxRawCount", ID: &i_Volume, Type: smithy.ShapeTypeLong, Ext: &eVolumeStatistics_InboxRawCount})
-var sVolumeStatistics_SpamRawCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpamRawCount", ID: &i_Volume, Type: smithy.ShapeTypeLong, Ext: &eVolumeStatistics_SpamRawCount})
-var sVolumeStatistics_ProjectedInbox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectedInbox", ID: &i_Volume, Type: smithy.ShapeTypeLong, Ext: &eVolumeStatistics_ProjectedInbox})
-var sVolumeStatistics_ProjectedSpam = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectedSpam", ID: &i_Volume, Type: smithy.ShapeTypeLong, Ext: &eVolumeStatistics_ProjectedSpam})
-var sWarmupStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWarmupStatus, Members: &mWarmupStatus, Type: smithy.ShapeTypeEnum, Ext: &eWarmupStatus})
-var sWarmupStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWarmupStatus_IN_PROGRESS})
-var sWarmupStatus_DONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWarmupStatus_DONE})
-var sCreateConfigurationSetEventDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConfigurationSetEventDestinationRequest, Members: &mCreateConfigurationSetEventDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateConfigurationSetEventDestinationRequest})
-var sCreateConfigurationSetEventDestinationRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i_ConfigurationSetName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCreateConfigurationSetEventDestinationRequest_ConfigurationSetName})
-var sCreateConfigurationSetEventDestinationRequest_EventDestinationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDestinationName", ID: &i_EventDestinationName, Type: smithy.ShapeTypeString, Ext: &eCreateConfigurationSetEventDestinationRequest_EventDestinationName})
-var sCreateConfigurationSetEventDestinationRequest_EventDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDestination", ID: &iEventDestinationDefinition, Members: &mEventDestinationDefinition, Type: smithy.ShapeTypeStructure, Ext: &eCreateConfigurationSetEventDestinationRequest_EventDestination})
-var sCreateConfigurationSetEventDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConfigurationSetEventDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateConfigurationSetEventDestinationResponse})
-var sCreateConfigurationSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConfigurationSetRequest, Members: &mCreateConfigurationSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateConfigurationSetRequest})
-var sCreateConfigurationSetRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i_ConfigurationSetName, Type: smithy.ShapeTypeString, Ext: &eCreateConfigurationSetRequest_ConfigurationSetName})
-var sCreateConfigurationSetRequest_TrackingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackingOptions", ID: &iTrackingOptions, Members: &mTrackingOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreateConfigurationSetRequest_TrackingOptions})
-var sCreateConfigurationSetRequest_DeliveryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryOptions", ID: &iDeliveryOptions, Members: &mDeliveryOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreateConfigurationSetRequest_DeliveryOptions})
-var sCreateConfigurationSetRequest_ReputationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReputationOptions", ID: &iReputationOptions, Members: &mReputationOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreateConfigurationSetRequest_ReputationOptions})
-var sCreateConfigurationSetRequest_SendingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendingOptions", ID: &iSendingOptions, Members: &mSendingOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreateConfigurationSetRequest_SendingOptions})
-var sCreateConfigurationSetRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateConfigurationSetRequest_Tags})
-var sCreateConfigurationSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConfigurationSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateConfigurationSetResponse})
-var sCreateDedicatedIpPoolRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDedicatedIpPoolRequest, Members: &mCreateDedicatedIpPoolRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDedicatedIpPoolRequest})
-var sCreateDedicatedIpPoolRequest_PoolName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolName", ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &eCreateDedicatedIpPoolRequest_PoolName})
-var sCreateDedicatedIpPoolRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateDedicatedIpPoolRequest_Tags})
-var sCreateDedicatedIpPoolResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDedicatedIpPoolResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDedicatedIpPoolResponse})
-var sCreateDeliverabilityTestReportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeliverabilityTestReportRequest, Members: &mCreateDeliverabilityTestReportRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliverabilityTestReportRequest})
-var sCreateDeliverabilityTestReportRequest_ReportName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportName", ID: &i_ReportName, Type: smithy.ShapeTypeString, Ext: &eCreateDeliverabilityTestReportRequest_ReportName})
-var sCreateDeliverabilityTestReportRequest_FromEmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromEmailAddress", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eCreateDeliverabilityTestReportRequest_FromEmailAddress})
-var sCreateDeliverabilityTestReportRequest_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &iEmailContent, Members: &mEmailContent, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliverabilityTestReportRequest_Content})
-var sCreateDeliverabilityTestReportRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateDeliverabilityTestReportRequest_Tags})
-var sCreateDeliverabilityTestReportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeliverabilityTestReportResponse, Members: &mCreateDeliverabilityTestReportResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeliverabilityTestReportResponse})
-var sCreateDeliverabilityTestReportResponse_ReportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportId", ID: &i_ReportId, Type: smithy.ShapeTypeString, Ext: &eCreateDeliverabilityTestReportResponse_ReportId})
-var sCreateDeliverabilityTestReportResponse_DeliverabilityTestStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliverabilityTestStatus", ID: &iDeliverabilityTestStatus, Members: &mDeliverabilityTestStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateDeliverabilityTestReportResponse_DeliverabilityTestStatus})
-var sCreateEmailIdentityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEmailIdentityRequest, Members: &mCreateEmailIdentityRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateEmailIdentityRequest})
-var sCreateEmailIdentityRequest_EmailIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailIdentity", ID: &i_Identity, Type: smithy.ShapeTypeString, Ext: &eCreateEmailIdentityRequest_EmailIdentity})
-var sCreateEmailIdentityRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateEmailIdentityRequest_Tags})
-var sCreateEmailIdentityResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEmailIdentityResponse, Members: &mCreateEmailIdentityResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateEmailIdentityResponse})
-var sCreateEmailIdentityResponse_IdentityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityType", ID: &iIdentityType, Members: &mIdentityType, Type: smithy.ShapeTypeEnum, Ext: &eCreateEmailIdentityResponse_IdentityType})
-var sCreateEmailIdentityResponse_VerifiedForSendingStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerifiedForSendingStatus", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eCreateEmailIdentityResponse_VerifiedForSendingStatus})
-var sCreateEmailIdentityResponse_DkimAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DkimAttributes", ID: &iDkimAttributes, Members: &mDkimAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCreateEmailIdentityResponse_DkimAttributes})
-var sDeleteConfigurationSetEventDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConfigurationSetEventDestinationRequest, Members: &mDeleteConfigurationSetEventDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConfigurationSetEventDestinationRequest})
-var sDeleteConfigurationSetEventDestinationRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i_ConfigurationSetName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteConfigurationSetEventDestinationRequest_ConfigurationSetName})
-var sDeleteConfigurationSetEventDestinationRequest_EventDestinationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDestinationName", ID: &i_EventDestinationName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteConfigurationSetEventDestinationRequest_EventDestinationName})
-var sDeleteConfigurationSetEventDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConfigurationSetEventDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConfigurationSetEventDestinationResponse})
-var sDeleteConfigurationSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConfigurationSetRequest, Members: &mDeleteConfigurationSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConfigurationSetRequest})
-var sDeleteConfigurationSetRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i_ConfigurationSetName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteConfigurationSetRequest_ConfigurationSetName})
-var sDeleteConfigurationSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConfigurationSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConfigurationSetResponse})
-var sDeleteDedicatedIpPoolRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDedicatedIpPoolRequest, Members: &mDeleteDedicatedIpPoolRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDedicatedIpPoolRequest})
-var sDeleteDedicatedIpPoolRequest_PoolName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolName", ID: &i_PoolName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteDedicatedIpPoolRequest_PoolName})
-var sDeleteDedicatedIpPoolResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDedicatedIpPoolResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDedicatedIpPoolResponse})
-var sDeleteEmailIdentityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEmailIdentityRequest, Members: &mDeleteEmailIdentityRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEmailIdentityRequest})
-var sDeleteEmailIdentityRequest_EmailIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailIdentity", ID: &i_Identity, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteEmailIdentityRequest_EmailIdentity})
-var sDeleteEmailIdentityResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEmailIdentityResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEmailIdentityResponse})
-var sGetAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountRequest})
-var sGetAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountResponse, Members: &mGetAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountResponse})
-var sGetAccountResponse_SendQuota = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendQuota", ID: &iSendQuota, Members: &mSendQuota, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountResponse_SendQuota})
-var sGetAccountResponse_SendingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendingEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eGetAccountResponse_SendingEnabled})
-var sGetAccountResponse_DedicatedIpAutoWarmupEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DedicatedIpAutoWarmupEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eGetAccountResponse_DedicatedIpAutoWarmupEnabled})
-var sGetAccountResponse_EnforcementStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnforcementStatus", ID: &i_GeneralEnforcementStatus, Type: smithy.ShapeTypeString, Ext: &eGetAccountResponse_EnforcementStatus})
-var sGetAccountResponse_ProductionAccessEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductionAccessEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eGetAccountResponse_ProductionAccessEnabled})
-var sGetBlacklistReportsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBlacklistReportsRequest, Members: &mGetBlacklistReportsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBlacklistReportsRequest})
-var sGetBlacklistReportsRequest_BlacklistItemNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlacklistItemNames", ID: &i_BlacklistItemNames, Members: &m_BlacklistItemNames, Traits: &t47, Type: smithy.ShapeTypeList, Ext: &eGetBlacklistReportsRequest_BlacklistItemNames})
-var sGetBlacklistReportsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBlacklistReportsResponse, Members: &mGetBlacklistReportsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBlacklistReportsResponse})
-var sGetBlacklistReportsResponse_BlacklistReport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlacklistReport", ID: &i_BlacklistReport, Members: &m_BlacklistReport, Type: smithy.ShapeTypeMap, Ext: &eGetBlacklistReportsResponse_BlacklistReport})
-var sGetConfigurationSetEventDestinationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConfigurationSetEventDestinationsRequest, Members: &mGetConfigurationSetEventDestinationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetConfigurationSetEventDestinationsRequest})
-var sGetConfigurationSetEventDestinationsRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i_ConfigurationSetName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetConfigurationSetEventDestinationsRequest_ConfigurationSetName})
-var sGetConfigurationSetEventDestinationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConfigurationSetEventDestinationsResponse, Members: &mGetConfigurationSetEventDestinationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetConfigurationSetEventDestinationsResponse})
-var sGetConfigurationSetEventDestinationsResponse_EventDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDestinations", ID: &i_EventDestinations, Members: &m_EventDestinations, Type: smithy.ShapeTypeList, Ext: &eGetConfigurationSetEventDestinationsResponse_EventDestinations})
-var sGetConfigurationSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConfigurationSetRequest, Members: &mGetConfigurationSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetConfigurationSetRequest})
-var sGetConfigurationSetRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i_ConfigurationSetName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetConfigurationSetRequest_ConfigurationSetName})
-var sGetConfigurationSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConfigurationSetResponse, Members: &mGetConfigurationSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetConfigurationSetResponse})
-var sGetConfigurationSetResponse_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i_ConfigurationSetName, Type: smithy.ShapeTypeString, Ext: &eGetConfigurationSetResponse_ConfigurationSetName})
-var sGetConfigurationSetResponse_TrackingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackingOptions", ID: &iTrackingOptions, Members: &mTrackingOptions, Type: smithy.ShapeTypeStructure, Ext: &eGetConfigurationSetResponse_TrackingOptions})
-var sGetConfigurationSetResponse_DeliveryOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryOptions", ID: &iDeliveryOptions, Members: &mDeliveryOptions, Type: smithy.ShapeTypeStructure, Ext: &eGetConfigurationSetResponse_DeliveryOptions})
-var sGetConfigurationSetResponse_ReputationOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReputationOptions", ID: &iReputationOptions, Members: &mReputationOptions, Type: smithy.ShapeTypeStructure, Ext: &eGetConfigurationSetResponse_ReputationOptions})
-var sGetConfigurationSetResponse_SendingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendingOptions", ID: &iSendingOptions, Members: &mSendingOptions, Type: smithy.ShapeTypeStructure, Ext: &eGetConfigurationSetResponse_SendingOptions})
-var sGetConfigurationSetResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eGetConfigurationSetResponse_Tags})
-var sGetDedicatedIpRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDedicatedIpRequest, Members: &mGetDedicatedIpRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDedicatedIpRequest})
-var sGetDedicatedIpRequest_Ip = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ip", ID: &i_Ip, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetDedicatedIpRequest_Ip})
-var sGetDedicatedIpResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDedicatedIpResponse, Members: &mGetDedicatedIpResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDedicatedIpResponse})
-var sGetDedicatedIpResponse_DedicatedIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DedicatedIp", ID: &iDedicatedIp, Members: &mDedicatedIp, Type: smithy.ShapeTypeStructure, Ext: &eGetDedicatedIpResponse_DedicatedIp})
-var sGetDedicatedIpsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDedicatedIpsRequest, Members: &mGetDedicatedIpsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDedicatedIpsRequest})
-var sGetDedicatedIpsRequest_PoolName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolName", ID: &i_PoolName, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eGetDedicatedIpsRequest_PoolName})
-var sGetDedicatedIpsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetDedicatedIpsRequest_NextToken})
-var sGetDedicatedIpsRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_MaxItems, Traits: &t50, Type: smithy.ShapeTypeInteger, Ext: &eGetDedicatedIpsRequest_PageSize})
-var sGetDedicatedIpsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDedicatedIpsResponse, Members: &mGetDedicatedIpsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDedicatedIpsResponse})
-var sGetDedicatedIpsResponse_DedicatedIps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DedicatedIps", ID: &i_DedicatedIpList, Members: &m_DedicatedIpList, Type: smithy.ShapeTypeList, Ext: &eGetDedicatedIpsResponse_DedicatedIps})
-var sGetDedicatedIpsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetDedicatedIpsResponse_NextToken})
-var sGetDeliverabilityDashboardOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeliverabilityDashboardOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDeliverabilityDashboardOptionsRequest})
-var sGetDeliverabilityDashboardOptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeliverabilityDashboardOptionsResponse, Members: &mGetDeliverabilityDashboardOptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDeliverabilityDashboardOptionsResponse})
-var sGetDeliverabilityDashboardOptionsResponse_DashboardEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eGetDeliverabilityDashboardOptionsResponse_DashboardEnabled})
-var sGetDeliverabilityDashboardOptionsResponse_SubscriptionExpiryDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionExpiryDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDeliverabilityDashboardOptionsResponse_SubscriptionExpiryDate})
-var sGetDeliverabilityDashboardOptionsResponse_AccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountStatus", ID: &iDeliverabilityDashboardAccountStatus, Members: &mDeliverabilityDashboardAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDeliverabilityDashboardOptionsResponse_AccountStatus})
-var sGetDeliverabilityDashboardOptionsResponse_ActiveSubscribedDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActiveSubscribedDomains", ID: &i_DomainDeliverabilityTrackingOptions, Members: &m_DomainDeliverabilityTrackingOptions, Type: smithy.ShapeTypeList, Ext: &eGetDeliverabilityDashboardOptionsResponse_ActiveSubscribedDomains})
-var sGetDeliverabilityDashboardOptionsResponse_PendingExpirationSubscribedDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingExpirationSubscribedDomains", ID: &i_DomainDeliverabilityTrackingOptions, Members: &m_DomainDeliverabilityTrackingOptions, Type: smithy.ShapeTypeList, Ext: &eGetDeliverabilityDashboardOptionsResponse_PendingExpirationSubscribedDomains})
-var sGetDeliverabilityTestReportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeliverabilityTestReportRequest, Members: &mGetDeliverabilityTestReportRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDeliverabilityTestReportRequest})
-var sGetDeliverabilityTestReportRequest_ReportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportId", ID: &i_ReportId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetDeliverabilityTestReportRequest_ReportId})
-var sGetDeliverabilityTestReportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeliverabilityTestReportResponse, Members: &mGetDeliverabilityTestReportResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDeliverabilityTestReportResponse})
-var sGetDeliverabilityTestReportResponse_DeliverabilityTestReport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliverabilityTestReport", ID: &iDeliverabilityTestReport, Members: &mDeliverabilityTestReport, Type: smithy.ShapeTypeStructure, Ext: &eGetDeliverabilityTestReportResponse_DeliverabilityTestReport})
-var sGetDeliverabilityTestReportResponse_OverallPlacement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OverallPlacement", ID: &iPlacementStatistics, Members: &mPlacementStatistics, Type: smithy.ShapeTypeStructure, Ext: &eGetDeliverabilityTestReportResponse_OverallPlacement})
-var sGetDeliverabilityTestReportResponse_IspPlacements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IspPlacements", ID: &i_IspPlacements, Members: &m_IspPlacements, Type: smithy.ShapeTypeList, Ext: &eGetDeliverabilityTestReportResponse_IspPlacements})
-var sGetDeliverabilityTestReportResponse_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_MessageContent, Type: smithy.ShapeTypeString, Ext: &eGetDeliverabilityTestReportResponse_Message})
-var sGetDeliverabilityTestReportResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eGetDeliverabilityTestReportResponse_Tags})
-var sGetDomainDeliverabilityCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainDeliverabilityCampaignRequest, Members: &mGetDomainDeliverabilityCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainDeliverabilityCampaignRequest})
-var sGetDomainDeliverabilityCampaignRequest_CampaignId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignId", ID: &i_CampaignId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetDomainDeliverabilityCampaignRequest_CampaignId})
-var sGetDomainDeliverabilityCampaignResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainDeliverabilityCampaignResponse, Members: &mGetDomainDeliverabilityCampaignResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainDeliverabilityCampaignResponse})
-var sGetDomainDeliverabilityCampaignResponse_DomainDeliverabilityCampaign = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainDeliverabilityCampaign", ID: &iDomainDeliverabilityCampaign, Members: &mDomainDeliverabilityCampaign, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainDeliverabilityCampaignResponse_DomainDeliverabilityCampaign})
-var sGetDomainStatisticsReportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainStatisticsReportRequest, Members: &mGetDomainStatisticsReportRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainStatisticsReportRequest})
-var sGetDomainStatisticsReportRequest_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_Identity, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetDomainStatisticsReportRequest_Domain})
-var sGetDomainStatisticsReportRequest_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDate", ID: &i_Timestamp, Traits: &t51, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDomainStatisticsReportRequest_StartDate})
-var sGetDomainStatisticsReportRequest_EndDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndDate", ID: &i_Timestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDomainStatisticsReportRequest_EndDate})
-var sGetDomainStatisticsReportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainStatisticsReportResponse, Members: &mGetDomainStatisticsReportResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainStatisticsReportResponse})
-var sGetDomainStatisticsReportResponse_OverallVolume = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OverallVolume", ID: &iOverallVolume, Members: &mOverallVolume, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainStatisticsReportResponse_OverallVolume})
-var sGetDomainStatisticsReportResponse_DailyVolumes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DailyVolumes", ID: &i_DailyVolumes, Members: &m_DailyVolumes, Type: smithy.ShapeTypeList, Ext: &eGetDomainStatisticsReportResponse_DailyVolumes})
-var sGetEmailIdentityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEmailIdentityRequest, Members: &mGetEmailIdentityRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEmailIdentityRequest})
-var sGetEmailIdentityRequest_EmailIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailIdentity", ID: &i_Identity, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetEmailIdentityRequest_EmailIdentity})
-var sGetEmailIdentityResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEmailIdentityResponse, Members: &mGetEmailIdentityResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEmailIdentityResponse})
-var sGetEmailIdentityResponse_IdentityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityType", ID: &iIdentityType, Members: &mIdentityType, Type: smithy.ShapeTypeEnum, Ext: &eGetEmailIdentityResponse_IdentityType})
-var sGetEmailIdentityResponse_FeedbackForwardingStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FeedbackForwardingStatus", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eGetEmailIdentityResponse_FeedbackForwardingStatus})
-var sGetEmailIdentityResponse_VerifiedForSendingStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerifiedForSendingStatus", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eGetEmailIdentityResponse_VerifiedForSendingStatus})
-var sGetEmailIdentityResponse_DkimAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DkimAttributes", ID: &iDkimAttributes, Members: &mDkimAttributes, Type: smithy.ShapeTypeStructure, Ext: &eGetEmailIdentityResponse_DkimAttributes})
-var sGetEmailIdentityResponse_MailFromAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MailFromAttributes", ID: &iMailFromAttributes, Members: &mMailFromAttributes, Type: smithy.ShapeTypeStructure, Ext: &eGetEmailIdentityResponse_MailFromAttributes})
-var sGetEmailIdentityResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eGetEmailIdentityResponse_Tags})
-var sListConfigurationSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConfigurationSetsRequest, Members: &mListConfigurationSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListConfigurationSetsRequest})
-var sListConfigurationSetsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListConfigurationSetsRequest_NextToken})
-var sListConfigurationSetsRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_MaxItems, Traits: &t50, Type: smithy.ShapeTypeInteger, Ext: &eListConfigurationSetsRequest_PageSize})
-var sListConfigurationSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConfigurationSetsResponse, Members: &mListConfigurationSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListConfigurationSetsResponse})
-var sListConfigurationSetsResponse_ConfigurationSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSets", ID: &i_ConfigurationSetNameList, Members: &m_ConfigurationSetNameList, Type: smithy.ShapeTypeList, Ext: &eListConfigurationSetsResponse_ConfigurationSets})
-var sListConfigurationSetsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListConfigurationSetsResponse_NextToken})
-var sListDedicatedIpPoolsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDedicatedIpPoolsRequest, Members: &mListDedicatedIpPoolsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDedicatedIpPoolsRequest})
-var sListDedicatedIpPoolsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListDedicatedIpPoolsRequest_NextToken})
-var sListDedicatedIpPoolsRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_MaxItems, Traits: &t50, Type: smithy.ShapeTypeInteger, Ext: &eListDedicatedIpPoolsRequest_PageSize})
-var sListDedicatedIpPoolsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDedicatedIpPoolsResponse, Members: &mListDedicatedIpPoolsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDedicatedIpPoolsResponse})
-var sListDedicatedIpPoolsResponse_DedicatedIpPools = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DedicatedIpPools", ID: &i_ListOfDedicatedIpPools, Members: &m_ListOfDedicatedIpPools, Type: smithy.ShapeTypeList, Ext: &eListDedicatedIpPoolsResponse_DedicatedIpPools})
-var sListDedicatedIpPoolsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDedicatedIpPoolsResponse_NextToken})
-var sListDeliverabilityTestReportsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeliverabilityTestReportsRequest, Members: &mListDeliverabilityTestReportsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDeliverabilityTestReportsRequest})
-var sListDeliverabilityTestReportsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListDeliverabilityTestReportsRequest_NextToken})
-var sListDeliverabilityTestReportsRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_MaxItems, Traits: &t50, Type: smithy.ShapeTypeInteger, Ext: &eListDeliverabilityTestReportsRequest_PageSize})
-var sListDeliverabilityTestReportsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeliverabilityTestReportsResponse, Members: &mListDeliverabilityTestReportsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDeliverabilityTestReportsResponse})
-var sListDeliverabilityTestReportsResponse_DeliverabilityTestReports = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliverabilityTestReports", ID: &i_DeliverabilityTestReports, Members: &m_DeliverabilityTestReports, Type: smithy.ShapeTypeList, Ext: &eListDeliverabilityTestReportsResponse_DeliverabilityTestReports})
-var sListDeliverabilityTestReportsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDeliverabilityTestReportsResponse_NextToken})
-var sListDomainDeliverabilityCampaignsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainDeliverabilityCampaignsRequest, Members: &mListDomainDeliverabilityCampaignsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDomainDeliverabilityCampaignsRequest})
-var sListDomainDeliverabilityCampaignsRequest_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDate", ID: &i_Timestamp, Traits: &t51, Type: smithy.ShapeTypeTimestamp, Ext: &eListDomainDeliverabilityCampaignsRequest_StartDate})
-var sListDomainDeliverabilityCampaignsRequest_EndDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndDate", ID: &i_Timestamp, Traits: &t52, Type: smithy.ShapeTypeTimestamp, Ext: &eListDomainDeliverabilityCampaignsRequest_EndDate})
-var sListDomainDeliverabilityCampaignsRequest_SubscribedDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscribedDomain", ID: &i_Domain, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListDomainDeliverabilityCampaignsRequest_SubscribedDomain})
-var sListDomainDeliverabilityCampaignsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListDomainDeliverabilityCampaignsRequest_NextToken})
-var sListDomainDeliverabilityCampaignsRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_MaxItems, Traits: &t50, Type: smithy.ShapeTypeInteger, Ext: &eListDomainDeliverabilityCampaignsRequest_PageSize})
-var sListDomainDeliverabilityCampaignsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainDeliverabilityCampaignsResponse, Members: &mListDomainDeliverabilityCampaignsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDomainDeliverabilityCampaignsResponse})
-var sListDomainDeliverabilityCampaignsResponse_DomainDeliverabilityCampaigns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainDeliverabilityCampaigns", ID: &i_DomainDeliverabilityCampaignList, Members: &m_DomainDeliverabilityCampaignList, Type: smithy.ShapeTypeList, Ext: &eListDomainDeliverabilityCampaignsResponse_DomainDeliverabilityCampaigns})
-var sListDomainDeliverabilityCampaignsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDomainDeliverabilityCampaignsResponse_NextToken})
-var sListEmailIdentitiesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEmailIdentitiesRequest, Members: &mListEmailIdentitiesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEmailIdentitiesRequest})
-var sListEmailIdentitiesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListEmailIdentitiesRequest_NextToken})
-var sListEmailIdentitiesRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_MaxItems, Traits: &t50, Type: smithy.ShapeTypeInteger, Ext: &eListEmailIdentitiesRequest_PageSize})
-var sListEmailIdentitiesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEmailIdentitiesResponse, Members: &mListEmailIdentitiesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEmailIdentitiesResponse})
-var sListEmailIdentitiesResponse_EmailIdentities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailIdentities", ID: &i_IdentityInfoList, Members: &m_IdentityInfoList, Type: smithy.ShapeTypeList, Ext: &eListEmailIdentitiesResponse_EmailIdentities})
-var sListEmailIdentitiesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEmailIdentitiesResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_AmazonResourceName, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sPutAccountDedicatedIpWarmupAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountDedicatedIpWarmupAttributesRequest, Members: &mPutAccountDedicatedIpWarmupAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutAccountDedicatedIpWarmupAttributesRequest})
-var sPutAccountDedicatedIpWarmupAttributesRequest_AutoWarmupEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoWarmupEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &ePutAccountDedicatedIpWarmupAttributesRequest_AutoWarmupEnabled})
-var sPutAccountDedicatedIpWarmupAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountDedicatedIpWarmupAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutAccountDedicatedIpWarmupAttributesResponse})
-var sPutAccountSendingAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountSendingAttributesRequest, Members: &mPutAccountSendingAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutAccountSendingAttributesRequest})
-var sPutAccountSendingAttributesRequest_SendingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendingEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &ePutAccountSendingAttributesRequest_SendingEnabled})
-var sPutAccountSendingAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountSendingAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutAccountSendingAttributesResponse})
-var sPutConfigurationSetDeliveryOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutConfigurationSetDeliveryOptionsRequest, Members: &mPutConfigurationSetDeliveryOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutConfigurationSetDeliveryOptionsRequest})
-var sPutConfigurationSetDeliveryOptionsRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i_ConfigurationSetName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &ePutConfigurationSetDeliveryOptionsRequest_ConfigurationSetName})
-var sPutConfigurationSetDeliveryOptionsRequest_TlsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TlsPolicy", ID: &iTlsPolicy, Members: &mTlsPolicy, Type: smithy.ShapeTypeEnum, Ext: &ePutConfigurationSetDeliveryOptionsRequest_TlsPolicy})
-var sPutConfigurationSetDeliveryOptionsRequest_SendingPoolName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendingPoolName", ID: &i_SendingPoolName, Type: smithy.ShapeTypeString, Ext: &ePutConfigurationSetDeliveryOptionsRequest_SendingPoolName})
-var sPutConfigurationSetDeliveryOptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutConfigurationSetDeliveryOptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutConfigurationSetDeliveryOptionsResponse})
-var sPutConfigurationSetReputationOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutConfigurationSetReputationOptionsRequest, Members: &mPutConfigurationSetReputationOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutConfigurationSetReputationOptionsRequest})
-var sPutConfigurationSetReputationOptionsRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i_ConfigurationSetName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &ePutConfigurationSetReputationOptionsRequest_ConfigurationSetName})
-var sPutConfigurationSetReputationOptionsRequest_ReputationMetricsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReputationMetricsEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &ePutConfigurationSetReputationOptionsRequest_ReputationMetricsEnabled})
-var sPutConfigurationSetReputationOptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutConfigurationSetReputationOptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutConfigurationSetReputationOptionsResponse})
-var sPutConfigurationSetSendingOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutConfigurationSetSendingOptionsRequest, Members: &mPutConfigurationSetSendingOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutConfigurationSetSendingOptionsRequest})
-var sPutConfigurationSetSendingOptionsRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i_ConfigurationSetName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &ePutConfigurationSetSendingOptionsRequest_ConfigurationSetName})
-var sPutConfigurationSetSendingOptionsRequest_SendingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendingEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &ePutConfigurationSetSendingOptionsRequest_SendingEnabled})
-var sPutConfigurationSetSendingOptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutConfigurationSetSendingOptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutConfigurationSetSendingOptionsResponse})
-var sPutConfigurationSetTrackingOptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutConfigurationSetTrackingOptionsRequest, Members: &mPutConfigurationSetTrackingOptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutConfigurationSetTrackingOptionsRequest})
-var sPutConfigurationSetTrackingOptionsRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i_ConfigurationSetName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &ePutConfigurationSetTrackingOptionsRequest_ConfigurationSetName})
-var sPutConfigurationSetTrackingOptionsRequest_CustomRedirectDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomRedirectDomain", ID: &i_CustomRedirectDomain, Type: smithy.ShapeTypeString, Ext: &ePutConfigurationSetTrackingOptionsRequest_CustomRedirectDomain})
-var sPutConfigurationSetTrackingOptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutConfigurationSetTrackingOptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutConfigurationSetTrackingOptionsResponse})
-var sPutDedicatedIpInPoolRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDedicatedIpInPoolRequest, Members: &mPutDedicatedIpInPoolRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutDedicatedIpInPoolRequest})
-var sPutDedicatedIpInPoolRequest_Ip = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ip", ID: &i_Ip, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &ePutDedicatedIpInPoolRequest_Ip})
-var sPutDedicatedIpInPoolRequest_DestinationPoolName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationPoolName", ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &ePutDedicatedIpInPoolRequest_DestinationPoolName})
-var sPutDedicatedIpInPoolResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDedicatedIpInPoolResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutDedicatedIpInPoolResponse})
-var sPutDedicatedIpWarmupAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDedicatedIpWarmupAttributesRequest, Members: &mPutDedicatedIpWarmupAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutDedicatedIpWarmupAttributesRequest})
-var sPutDedicatedIpWarmupAttributesRequest_Ip = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ip", ID: &i_Ip, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &ePutDedicatedIpWarmupAttributesRequest_Ip})
-var sPutDedicatedIpWarmupAttributesRequest_WarmupPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WarmupPercentage", ID: &i_Percentage100Wrapper, Type: smithy.ShapeTypeInteger, Ext: &ePutDedicatedIpWarmupAttributesRequest_WarmupPercentage})
-var sPutDedicatedIpWarmupAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDedicatedIpWarmupAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutDedicatedIpWarmupAttributesResponse})
-var sPutDeliverabilityDashboardOptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDeliverabilityDashboardOptionRequest, Members: &mPutDeliverabilityDashboardOptionRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutDeliverabilityDashboardOptionRequest})
-var sPutDeliverabilityDashboardOptionRequest_DashboardEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &ePutDeliverabilityDashboardOptionRequest_DashboardEnabled})
-var sPutDeliverabilityDashboardOptionRequest_SubscribedDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscribedDomains", ID: &i_DomainDeliverabilityTrackingOptions, Members: &m_DomainDeliverabilityTrackingOptions, Type: smithy.ShapeTypeList, Ext: &ePutDeliverabilityDashboardOptionRequest_SubscribedDomains})
-var sPutDeliverabilityDashboardOptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDeliverabilityDashboardOptionResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutDeliverabilityDashboardOptionResponse})
-var sPutEmailIdentityDkimAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEmailIdentityDkimAttributesRequest, Members: &mPutEmailIdentityDkimAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutEmailIdentityDkimAttributesRequest})
-var sPutEmailIdentityDkimAttributesRequest_EmailIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailIdentity", ID: &i_Identity, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &ePutEmailIdentityDkimAttributesRequest_EmailIdentity})
-var sPutEmailIdentityDkimAttributesRequest_SigningEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SigningEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &ePutEmailIdentityDkimAttributesRequest_SigningEnabled})
-var sPutEmailIdentityDkimAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEmailIdentityDkimAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutEmailIdentityDkimAttributesResponse})
-var sPutEmailIdentityFeedbackAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEmailIdentityFeedbackAttributesRequest, Members: &mPutEmailIdentityFeedbackAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutEmailIdentityFeedbackAttributesRequest})
-var sPutEmailIdentityFeedbackAttributesRequest_EmailIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailIdentity", ID: &i_Identity, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &ePutEmailIdentityFeedbackAttributesRequest_EmailIdentity})
-var sPutEmailIdentityFeedbackAttributesRequest_EmailForwardingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailForwardingEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &ePutEmailIdentityFeedbackAttributesRequest_EmailForwardingEnabled})
-var sPutEmailIdentityFeedbackAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEmailIdentityFeedbackAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutEmailIdentityFeedbackAttributesResponse})
-var sPutEmailIdentityMailFromAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEmailIdentityMailFromAttributesRequest, Members: &mPutEmailIdentityMailFromAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutEmailIdentityMailFromAttributesRequest})
-var sPutEmailIdentityMailFromAttributesRequest_EmailIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailIdentity", ID: &i_Identity, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &ePutEmailIdentityMailFromAttributesRequest_EmailIdentity})
-var sPutEmailIdentityMailFromAttributesRequest_MailFromDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MailFromDomain", ID: &i_MailFromDomainName, Type: smithy.ShapeTypeString, Ext: &ePutEmailIdentityMailFromAttributesRequest_MailFromDomain})
-var sPutEmailIdentityMailFromAttributesRequest_BehaviorOnMxFailure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BehaviorOnMxFailure", ID: &iBehaviorOnMxFailure, Members: &mBehaviorOnMxFailure, Type: smithy.ShapeTypeEnum, Ext: &ePutEmailIdentityMailFromAttributesRequest_BehaviorOnMxFailure})
-var sPutEmailIdentityMailFromAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEmailIdentityMailFromAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutEmailIdentityMailFromAttributesResponse})
-var sSendEmailRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendEmailRequest, Members: &mSendEmailRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendEmailRequest})
-var sSendEmailRequest_FromEmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromEmailAddress", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eSendEmailRequest_FromEmailAddress})
-var sSendEmailRequest_Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destination", ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeStructure, Ext: &eSendEmailRequest_Destination})
-var sSendEmailRequest_ReplyToAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplyToAddresses", ID: &i_EmailAddressList, Members: &m_EmailAddressList, Type: smithy.ShapeTypeList, Ext: &eSendEmailRequest_ReplyToAddresses})
-var sSendEmailRequest_FeedbackForwardingEmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FeedbackForwardingEmailAddress", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eSendEmailRequest_FeedbackForwardingEmailAddress})
-var sSendEmailRequest_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &iEmailContent, Members: &mEmailContent, Type: smithy.ShapeTypeStructure, Ext: &eSendEmailRequest_Content})
-var sSendEmailRequest_EmailTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailTags", ID: &i_MessageTagList, Members: &m_MessageTagList, Type: smithy.ShapeTypeList, Ext: &eSendEmailRequest_EmailTags})
-var sSendEmailRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i_ConfigurationSetName, Type: smithy.ShapeTypeString, Ext: &eSendEmailRequest_ConfigurationSetName})
-var sSendEmailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendEmailResponse, Members: &mSendEmailResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendEmailResponse})
-var sSendEmailResponse_MessageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageId", ID: &i_OutboundMessageId, Type: smithy.ShapeTypeString, Ext: &eSendEmailResponse_MessageId})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_AmazonResourceName, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t54, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateConfigurationSetEventDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConfigurationSetEventDestinationRequest, Members: &mUpdateConfigurationSetEventDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConfigurationSetEventDestinationRequest})
-var sUpdateConfigurationSetEventDestinationRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i_ConfigurationSetName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateConfigurationSetEventDestinationRequest_ConfigurationSetName})
-var sUpdateConfigurationSetEventDestinationRequest_EventDestinationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDestinationName", ID: &i_EventDestinationName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateConfigurationSetEventDestinationRequest_EventDestinationName})
-var sUpdateConfigurationSetEventDestinationRequest_EventDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDestination", ID: &iEventDestinationDefinition, Members: &mEventDestinationDefinition, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConfigurationSetEventDestinationRequest_EventDestination})
-var sUpdateConfigurationSetEventDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConfigurationSetEventDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConfigurationSetEventDestinationResponse})
-
-var CreateConfigurationSet = &sCreateConfigurationSet
-
-var CreateConfigurationSetEventDestination = &sCreateConfigurationSetEventDestination
-
-var CreateDedicatedIpPool = &sCreateDedicatedIpPool
-
-var CreateDeliverabilityTestReport = &sCreateDeliverabilityTestReport
-
-var CreateEmailIdentity = &sCreateEmailIdentity
-
-var DeleteConfigurationSet = &sDeleteConfigurationSet
-
-var DeleteConfigurationSetEventDestination = &sDeleteConfigurationSetEventDestination
-
-var DeleteDedicatedIpPool = &sDeleteDedicatedIpPool
-
-var DeleteEmailIdentity = &sDeleteEmailIdentity
-
-var GetAccount = &sGetAccount
-
-var GetBlacklistReports = &sGetBlacklistReports
-
-var GetConfigurationSet = &sGetConfigurationSet
-
-var GetConfigurationSetEventDestinations = &sGetConfigurationSetEventDestinations
-
-var GetDedicatedIp = &sGetDedicatedIp
-
-var GetDedicatedIps = &sGetDedicatedIps
-
-var GetDeliverabilityDashboardOptions = &sGetDeliverabilityDashboardOptions
-
-var GetDeliverabilityTestReport = &sGetDeliverabilityTestReport
-
-var GetDomainDeliverabilityCampaign = &sGetDomainDeliverabilityCampaign
-
-var GetDomainStatisticsReport = &sGetDomainStatisticsReport
-
-var GetEmailIdentity = &sGetEmailIdentity
-
-var ListConfigurationSets = &sListConfigurationSets
-
-var ListDedicatedIpPools = &sListDedicatedIpPools
-
-var ListDeliverabilityTestReports = &sListDeliverabilityTestReports
-
-var ListDomainDeliverabilityCampaigns = &sListDomainDeliverabilityCampaigns
-
-var ListEmailIdentities = &sListEmailIdentities
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutAccountDedicatedIpWarmupAttributes = &sPutAccountDedicatedIpWarmupAttributes
-
-var PutAccountSendingAttributes = &sPutAccountSendingAttributes
-
-var PutConfigurationSetDeliveryOptions = &sPutConfigurationSetDeliveryOptions
-
-var PutConfigurationSetReputationOptions = &sPutConfigurationSetReputationOptions
-
-var PutConfigurationSetSendingOptions = &sPutConfigurationSetSendingOptions
-
-var PutConfigurationSetTrackingOptions = &sPutConfigurationSetTrackingOptions
-
-var PutDedicatedIpInPool = &sPutDedicatedIpInPool
-
-var PutDedicatedIpWarmupAttributes = &sPutDedicatedIpWarmupAttributes
-
-var PutDeliverabilityDashboardOption = &sPutDeliverabilityDashboardOption
-
-var PutEmailIdentityDkimAttributes = &sPutEmailIdentityDkimAttributes
-
-var PutEmailIdentityFeedbackAttributes = &sPutEmailIdentityFeedbackAttributes
-
-var PutEmailIdentityMailFromAttributes = &sPutEmailIdentityMailFromAttributes
-
-var SendEmail = &sSendEmail
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateConfigurationSetEventDestination = &sUpdateConfigurationSetEventDestination
-
-var _AmazonPinpointEmailService = &s_AmazonPinpointEmailService
-
-var AccountSuspendedException = &sAccountSuspendedException
-var AccountSuspendedException_message = &sAccountSuspendedException_message
-
-var AlreadyExistsException = &sAlreadyExistsException
-var AlreadyExistsException_message = &sAlreadyExistsException_message
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var BadRequestException = &sBadRequestException
-var BadRequestException_message = &sBadRequestException_message
-
-var BehaviorOnMxFailure = &sBehaviorOnMxFailure
-var BehaviorOnMxFailure_USE_DEFAULT_VALUE = &sBehaviorOnMxFailure_USE_DEFAULT_VALUE
-var BehaviorOnMxFailure_REJECT_MESSAGE = &sBehaviorOnMxFailure_REJECT_MESSAGE
-
-var _BlacklistEntries = &s_BlacklistEntries
-var _BlacklistEntries_member = &s_BlacklistEntries_member
-
-var BlacklistEntry = &sBlacklistEntry
-var BlacklistEntry_RblName = &sBlacklistEntry_RblName
-var BlacklistEntry_ListingTime = &sBlacklistEntry_ListingTime
-var BlacklistEntry_Description = &sBlacklistEntry_Description
-
-var _BlacklistingDescription = &s_BlacklistingDescription
-
-var _BlacklistItemName = &s_BlacklistItemName
-
-var _BlacklistItemNames = &s_BlacklistItemNames
-var _BlacklistItemNames_member = &s_BlacklistItemNames_member
-
-var _BlacklistReport = &s_BlacklistReport
-var _BlacklistReport_key = &s_BlacklistReport_key
-var _BlacklistReport_value = &s_BlacklistReport_value
-
-var Body = &sBody
-var Body_Text = &sBody_Text
-var Body_Html = &sBody_Html
-
-var _CampaignId = &s_CampaignId
-
-var _Charset = &s_Charset
-
-var CloudWatchDestination = &sCloudWatchDestination
-var CloudWatchDestination_DimensionConfigurations = &sCloudWatchDestination_DimensionConfigurations
-
-var CloudWatchDimensionConfiguration = &sCloudWatchDimensionConfiguration
-var CloudWatchDimensionConfiguration_DimensionName = &sCloudWatchDimensionConfiguration_DimensionName
-var CloudWatchDimensionConfiguration_DimensionValueSource = &sCloudWatchDimensionConfiguration_DimensionValueSource
-var CloudWatchDimensionConfiguration_DefaultDimensionValue = &sCloudWatchDimensionConfiguration_DefaultDimensionValue
-
-var _CloudWatchDimensionConfigurations = &s_CloudWatchDimensionConfigurations
-var _CloudWatchDimensionConfigurations_member = &s_CloudWatchDimensionConfigurations_member
-
-var ConcurrentModificationException = &sConcurrentModificationException
-var ConcurrentModificationException_message = &sConcurrentModificationException_message
-
-var _ConfigurationSetName = &s_ConfigurationSetName
-
-var _ConfigurationSetNameList = &s_ConfigurationSetNameList
-var _ConfigurationSetNameList_member = &s_ConfigurationSetNameList_member
-
-var Content = &sContent
-var Content_Data = &sContent_Data
-var Content_Charset = &sContent_Charset
-
-var _CustomRedirectDomain = &s_CustomRedirectDomain
-
-var DailyVolume = &sDailyVolume
-var DailyVolume_StartDate = &sDailyVolume_StartDate
-var DailyVolume_VolumeStatistics = &sDailyVolume_VolumeStatistics
-var DailyVolume_DomainIspPlacements = &sDailyVolume_DomainIspPlacements
-
-var _DailyVolumes = &s_DailyVolumes
-var _DailyVolumes_member = &s_DailyVolumes_member
-
-var DedicatedIp = &sDedicatedIp
-var DedicatedIp_Ip = &sDedicatedIp_Ip
-var DedicatedIp_WarmupStatus = &sDedicatedIp_WarmupStatus
-var DedicatedIp_WarmupPercentage = &sDedicatedIp_WarmupPercentage
-var DedicatedIp_PoolName = &sDedicatedIp_PoolName
-
-var _DedicatedIpList = &s_DedicatedIpList
-var _DedicatedIpList_member = &s_DedicatedIpList_member
-
-var _DefaultDimensionValue = &s_DefaultDimensionValue
-
-var DeliverabilityDashboardAccountStatus = &sDeliverabilityDashboardAccountStatus
-var DeliverabilityDashboardAccountStatus_ACTIVE = &sDeliverabilityDashboardAccountStatus_ACTIVE
-var DeliverabilityDashboardAccountStatus_PENDING_EXPIRATION = &sDeliverabilityDashboardAccountStatus_PENDING_EXPIRATION
-var DeliverabilityDashboardAccountStatus_DISABLED = &sDeliverabilityDashboardAccountStatus_DISABLED
-
-var DeliverabilityTestReport = &sDeliverabilityTestReport
-var DeliverabilityTestReport_ReportId = &sDeliverabilityTestReport_ReportId
-var DeliverabilityTestReport_ReportName = &sDeliverabilityTestReport_ReportName
-var DeliverabilityTestReport_Subject = &sDeliverabilityTestReport_Subject
-var DeliverabilityTestReport_FromEmailAddress = &sDeliverabilityTestReport_FromEmailAddress
-var DeliverabilityTestReport_CreateDate = &sDeliverabilityTestReport_CreateDate
-var DeliverabilityTestReport_DeliverabilityTestStatus = &sDeliverabilityTestReport_DeliverabilityTestStatus
-
-var _DeliverabilityTestReports = &s_DeliverabilityTestReports
-var _DeliverabilityTestReports_member = &s_DeliverabilityTestReports_member
-
-var DeliverabilityTestStatus = &sDeliverabilityTestStatus
-var DeliverabilityTestStatus_IN_PROGRESS = &sDeliverabilityTestStatus_IN_PROGRESS
-var DeliverabilityTestStatus_COMPLETED = &sDeliverabilityTestStatus_COMPLETED
-
-var _DeliverabilityTestSubject = &s_DeliverabilityTestSubject
-
-var DeliveryOptions = &sDeliveryOptions
-var DeliveryOptions_TlsPolicy = &sDeliveryOptions_TlsPolicy
-var DeliveryOptions_SendingPoolName = &sDeliveryOptions_SendingPoolName
-
-var Destination = &sDestination
-var Destination_ToAddresses = &sDestination_ToAddresses
-var Destination_CcAddresses = &sDestination_CcAddresses
-var Destination_BccAddresses = &sDestination_BccAddresses
-
-var _DimensionName = &s_DimensionName
-
-var DimensionValueSource = &sDimensionValueSource
-var DimensionValueSource_MESSAGE_TAG = &sDimensionValueSource_MESSAGE_TAG
-var DimensionValueSource_EMAIL_HEADER = &sDimensionValueSource_EMAIL_HEADER
-var DimensionValueSource_LINK_TAG = &sDimensionValueSource_LINK_TAG
-
-var DkimAttributes = &sDkimAttributes
-var DkimAttributes_SigningEnabled = &sDkimAttributes_SigningEnabled
-var DkimAttributes_Status = &sDkimAttributes_Status
-var DkimAttributes_Tokens = &sDkimAttributes_Tokens
-
-var DkimStatus = &sDkimStatus
-var DkimStatus_PENDING = &sDkimStatus_PENDING
-var DkimStatus_SUCCESS = &sDkimStatus_SUCCESS
-var DkimStatus_FAILED = &sDkimStatus_FAILED
-var DkimStatus_TEMPORARY_FAILURE = &sDkimStatus_TEMPORARY_FAILURE
-var DkimStatus_NOT_STARTED = &sDkimStatus_NOT_STARTED
-
-var _DnsToken = &s_DnsToken
-
-var _DnsTokenList = &s_DnsTokenList
-var _DnsTokenList_member = &s_DnsTokenList_member
-
-var _Domain = &s_Domain
-
-var DomainDeliverabilityCampaign = &sDomainDeliverabilityCampaign
-var DomainDeliverabilityCampaign_CampaignId = &sDomainDeliverabilityCampaign_CampaignId
-var DomainDeliverabilityCampaign_ImageUrl = &sDomainDeliverabilityCampaign_ImageUrl
-var DomainDeliverabilityCampaign_Subject = &sDomainDeliverabilityCampaign_Subject
-var DomainDeliverabilityCampaign_FromAddress = &sDomainDeliverabilityCampaign_FromAddress
-var DomainDeliverabilityCampaign_SendingIps = &sDomainDeliverabilityCampaign_SendingIps
-var DomainDeliverabilityCampaign_FirstSeenDateTime = &sDomainDeliverabilityCampaign_FirstSeenDateTime
-var DomainDeliverabilityCampaign_LastSeenDateTime = &sDomainDeliverabilityCampaign_LastSeenDateTime
-var DomainDeliverabilityCampaign_InboxCount = &sDomainDeliverabilityCampaign_InboxCount
-var DomainDeliverabilityCampaign_SpamCount = &sDomainDeliverabilityCampaign_SpamCount
-var DomainDeliverabilityCampaign_ReadRate = &sDomainDeliverabilityCampaign_ReadRate
-var DomainDeliverabilityCampaign_DeleteRate = &sDomainDeliverabilityCampaign_DeleteRate
-var DomainDeliverabilityCampaign_ReadDeleteRate = &sDomainDeliverabilityCampaign_ReadDeleteRate
-var DomainDeliverabilityCampaign_ProjectedVolume = &sDomainDeliverabilityCampaign_ProjectedVolume
-var DomainDeliverabilityCampaign_Esps = &sDomainDeliverabilityCampaign_Esps
-
-var _DomainDeliverabilityCampaignList = &s_DomainDeliverabilityCampaignList
-var _DomainDeliverabilityCampaignList_member = &s_DomainDeliverabilityCampaignList_member
-
-var DomainDeliverabilityTrackingOption = &sDomainDeliverabilityTrackingOption
-var DomainDeliverabilityTrackingOption_Domain = &sDomainDeliverabilityTrackingOption_Domain
-var DomainDeliverabilityTrackingOption_SubscriptionStartDate = &sDomainDeliverabilityTrackingOption_SubscriptionStartDate
-var DomainDeliverabilityTrackingOption_InboxPlacementTrackingOption = &sDomainDeliverabilityTrackingOption_InboxPlacementTrackingOption
-
-var _DomainDeliverabilityTrackingOptions = &s_DomainDeliverabilityTrackingOptions
-var _DomainDeliverabilityTrackingOptions_member = &s_DomainDeliverabilityTrackingOptions_member
-
-var DomainIspPlacement = &sDomainIspPlacement
-var DomainIspPlacement_IspName = &sDomainIspPlacement_IspName
-var DomainIspPlacement_InboxRawCount = &sDomainIspPlacement_InboxRawCount
-var DomainIspPlacement_SpamRawCount = &sDomainIspPlacement_SpamRawCount
-var DomainIspPlacement_InboxPercentage = &sDomainIspPlacement_InboxPercentage
-var DomainIspPlacement_SpamPercentage = &sDomainIspPlacement_SpamPercentage
-
-var _DomainIspPlacements = &s_DomainIspPlacements
-var _DomainIspPlacements_member = &s_DomainIspPlacements_member
-
-var _EmailAddress = &s_EmailAddress
-
-var _EmailAddressList = &s_EmailAddressList
-var _EmailAddressList_member = &s_EmailAddressList_member
-
-var EmailContent = &sEmailContent
-var EmailContent_Simple = &sEmailContent_Simple
-var EmailContent_Raw = &sEmailContent_Raw
-var EmailContent_Template = &sEmailContent_Template
-
-var _Enabled = &s_Enabled
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _Esp = &s_Esp
-
-var _Esps = &s_Esps
-var _Esps_member = &s_Esps_member
-
-var EventDestination = &sEventDestination
-var EventDestination_Name = &sEventDestination_Name
-var EventDestination_Enabled = &sEventDestination_Enabled
-var EventDestination_MatchingEventTypes = &sEventDestination_MatchingEventTypes
-var EventDestination_KinesisFirehoseDestination = &sEventDestination_KinesisFirehoseDestination
-var EventDestination_CloudWatchDestination = &sEventDestination_CloudWatchDestination
-var EventDestination_SnsDestination = &sEventDestination_SnsDestination
-var EventDestination_PinpointDestination = &sEventDestination_PinpointDestination
-
-var EventDestinationDefinition = &sEventDestinationDefinition
-var EventDestinationDefinition_Enabled = &sEventDestinationDefinition_Enabled
-var EventDestinationDefinition_MatchingEventTypes = &sEventDestinationDefinition_MatchingEventTypes
-var EventDestinationDefinition_KinesisFirehoseDestination = &sEventDestinationDefinition_KinesisFirehoseDestination
-var EventDestinationDefinition_CloudWatchDestination = &sEventDestinationDefinition_CloudWatchDestination
-var EventDestinationDefinition_SnsDestination = &sEventDestinationDefinition_SnsDestination
-var EventDestinationDefinition_PinpointDestination = &sEventDestinationDefinition_PinpointDestination
-
-var _EventDestinationName = &s_EventDestinationName
-
-var _EventDestinations = &s_EventDestinations
-var _EventDestinations_member = &s_EventDestinations_member
-
-var EventType = &sEventType
-var EventType_SEND = &sEventType_SEND
-var EventType_REJECT = &sEventType_REJECT
-var EventType_BOUNCE = &sEventType_BOUNCE
-var EventType_COMPLAINT = &sEventType_COMPLAINT
-var EventType_DELIVERY = &sEventType_DELIVERY
-var EventType_OPEN = &sEventType_OPEN
-var EventType_CLICK = &sEventType_CLICK
-var EventType_RENDERING_FAILURE = &sEventType_RENDERING_FAILURE
-
-var _EventTypes = &s_EventTypes
-var _EventTypes_member = &s_EventTypes_member
-
-var _GeneralEnforcementStatus = &s_GeneralEnforcementStatus
-
-var _Identity = &s_Identity
-
-var IdentityInfo = &sIdentityInfo
-var IdentityInfo_IdentityType = &sIdentityInfo_IdentityType
-var IdentityInfo_IdentityName = &sIdentityInfo_IdentityName
-var IdentityInfo_SendingEnabled = &sIdentityInfo_SendingEnabled
-
-var _IdentityInfoList = &s_IdentityInfoList
-var _IdentityInfoList_member = &s_IdentityInfoList_member
-
-var IdentityType = &sIdentityType
-var IdentityType_EMAIL_ADDRESS = &sIdentityType_EMAIL_ADDRESS
-var IdentityType_DOMAIN = &sIdentityType_DOMAIN
-var IdentityType_MANAGED_DOMAIN = &sIdentityType_MANAGED_DOMAIN
-
-var _ImageUrl = &s_ImageUrl
-
-var InboxPlacementTrackingOption = &sInboxPlacementTrackingOption
-var InboxPlacementTrackingOption_Global = &sInboxPlacementTrackingOption_Global
-var InboxPlacementTrackingOption_TrackedIsps = &sInboxPlacementTrackingOption_TrackedIsps
-
-var _Ip = &s_Ip
-
-var _IpList = &s_IpList
-var _IpList_member = &s_IpList_member
-
-var _IspName = &s_IspName
-
-var _IspNameList = &s_IspNameList
-var _IspNameList_member = &s_IspNameList_member
-
-var IspPlacement = &sIspPlacement
-var IspPlacement_IspName = &sIspPlacement_IspName
-var IspPlacement_PlacementStatistics = &sIspPlacement_PlacementStatistics
-
-var _IspPlacements = &s_IspPlacements
-var _IspPlacements_member = &s_IspPlacements_member
-
-var KinesisFirehoseDestination = &sKinesisFirehoseDestination
-var KinesisFirehoseDestination_IamRoleArn = &sKinesisFirehoseDestination_IamRoleArn
-var KinesisFirehoseDestination_DeliveryStreamArn = &sKinesisFirehoseDestination_DeliveryStreamArn
-
-var _LastFreshStart = &s_LastFreshStart
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_message = &sLimitExceededException_message
-
-var _ListOfDedicatedIpPools = &s_ListOfDedicatedIpPools
-var _ListOfDedicatedIpPools_member = &s_ListOfDedicatedIpPools_member
-
-var MailFromAttributes = &sMailFromAttributes
-var MailFromAttributes_MailFromDomain = &sMailFromAttributes_MailFromDomain
-var MailFromAttributes_MailFromDomainStatus = &sMailFromAttributes_MailFromDomainStatus
-var MailFromAttributes_BehaviorOnMxFailure = &sMailFromAttributes_BehaviorOnMxFailure
-
-var _MailFromDomainName = &s_MailFromDomainName
-
-var MailFromDomainNotVerifiedException = &sMailFromDomainNotVerifiedException
-var MailFromDomainNotVerifiedException_message = &sMailFromDomainNotVerifiedException_message
-
-var MailFromDomainStatus = &sMailFromDomainStatus
-var MailFromDomainStatus_PENDING = &sMailFromDomainStatus_PENDING
-var MailFromDomainStatus_SUCCESS = &sMailFromDomainStatus_SUCCESS
-var MailFromDomainStatus_FAILED = &sMailFromDomainStatus_FAILED
-var MailFromDomainStatus_TEMPORARY_FAILURE = &sMailFromDomainStatus_TEMPORARY_FAILURE
-
-var _Max24HourSend = &s_Max24HourSend
-
-var _MaxItems = &s_MaxItems
-
-var _MaxSendRate = &s_MaxSendRate
-
-var Message = &sMessage
-var Message_Subject = &sMessage_Subject
-var Message_Body = &sMessage_Body
-
-var _MessageContent = &s_MessageContent
-
-var _MessageData = &s_MessageData
-
-var MessageRejected = &sMessageRejected
-var MessageRejected_message = &sMessageRejected_message
-
-var MessageTag = &sMessageTag
-var MessageTag_Name = &sMessageTag_Name
-var MessageTag_Value = &sMessageTag_Value
-
-var _MessageTagList = &s_MessageTagList
-var _MessageTagList_member = &s_MessageTagList_member
-
-var _MessageTagName = &s_MessageTagName
-
-var _MessageTagValue = &s_MessageTagValue
-
-var _NextToken = &s_NextToken
-
-var NotFoundException = &sNotFoundException
-var NotFoundException_message = &sNotFoundException_message
-
-var _OutboundMessageId = &s_OutboundMessageId
-
-var OverallVolume = &sOverallVolume
-var OverallVolume_VolumeStatistics = &sOverallVolume_VolumeStatistics
-var OverallVolume_ReadRatePercent = &sOverallVolume_ReadRatePercent
-var OverallVolume_DomainIspPlacements = &sOverallVolume_DomainIspPlacements
-
-var _Percentage = &s_Percentage
-
-var _Percentage100Wrapper = &s_Percentage100Wrapper
-
-var PinpointDestination = &sPinpointDestination
-var PinpointDestination_ApplicationArn = &sPinpointDestination_ApplicationArn
-
-var PlacementStatistics = &sPlacementStatistics
-var PlacementStatistics_InboxPercentage = &sPlacementStatistics_InboxPercentage
-var PlacementStatistics_SpamPercentage = &sPlacementStatistics_SpamPercentage
-var PlacementStatistics_MissingPercentage = &sPlacementStatistics_MissingPercentage
-var PlacementStatistics_SpfPercentage = &sPlacementStatistics_SpfPercentage
-var PlacementStatistics_DkimPercentage = &sPlacementStatistics_DkimPercentage
-
-var _PoolName = &s_PoolName
-
-var RawMessage = &sRawMessage
-var RawMessage_Data = &sRawMessage_Data
-
-var _RawMessageData = &s_RawMessageData
-
-var _RblName = &s_RblName
-
-var _ReportId = &s_ReportId
-
-var _ReportName = &s_ReportName
-
-var ReputationOptions = &sReputationOptions
-var ReputationOptions_ReputationMetricsEnabled = &sReputationOptions_ReputationMetricsEnabled
-var ReputationOptions_LastFreshStart = &sReputationOptions_LastFreshStart
-
-var SendingOptions = &sSendingOptions
-var SendingOptions_SendingEnabled = &sSendingOptions_SendingEnabled
-
-var SendingPausedException = &sSendingPausedException
-var SendingPausedException_message = &sSendingPausedException_message
-
-var _SendingPoolName = &s_SendingPoolName
-
-var SendQuota = &sSendQuota
-var SendQuota_Max24HourSend = &sSendQuota_Max24HourSend
-var SendQuota_MaxSendRate = &sSendQuota_MaxSendRate
-var SendQuota_SentLast24Hours = &sSendQuota_SentLast24Hours
-
-var _SentLast24Hours = &s_SentLast24Hours
-
-var SnsDestination = &sSnsDestination
-var SnsDestination_TopicArn = &sSnsDestination_TopicArn
-
-var _Subject = &s_Subject
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var Template = &sTemplate
-var Template_TemplateArn = &sTemplate_TemplateArn
-var Template_TemplateData = &sTemplate_TemplateData
-
-var _TemplateArn = &s_TemplateArn
-
-var _TemplateData = &s_TemplateData
-
-var _Timestamp = &s_Timestamp
-
-var TlsPolicy = &sTlsPolicy
-var TlsPolicy_REQUIRE = &sTlsPolicy_REQUIRE
-var TlsPolicy_OPTIONAL = &sTlsPolicy_OPTIONAL
-
-var TooManyRequestsException = &sTooManyRequestsException
-var TooManyRequestsException_message = &sTooManyRequestsException_message
-
-var TrackingOptions = &sTrackingOptions
-var TrackingOptions_CustomRedirectDomain = &sTrackingOptions_CustomRedirectDomain
-
-var _Volume = &s_Volume
-
-var VolumeStatistics = &sVolumeStatistics
-var VolumeStatistics_InboxRawCount = &sVolumeStatistics_InboxRawCount
-var VolumeStatistics_SpamRawCount = &sVolumeStatistics_SpamRawCount
-var VolumeStatistics_ProjectedInbox = &sVolumeStatistics_ProjectedInbox
-var VolumeStatistics_ProjectedSpam = &sVolumeStatistics_ProjectedSpam
-
-var WarmupStatus = &sWarmupStatus
-var WarmupStatus_IN_PROGRESS = &sWarmupStatus_IN_PROGRESS
-var WarmupStatus_DONE = &sWarmupStatus_DONE
-
-var CreateConfigurationSetEventDestinationRequest = &sCreateConfigurationSetEventDestinationRequest
-var CreateConfigurationSetEventDestinationRequest_ConfigurationSetName = &sCreateConfigurationSetEventDestinationRequest_ConfigurationSetName
-var CreateConfigurationSetEventDestinationRequest_EventDestinationName = &sCreateConfigurationSetEventDestinationRequest_EventDestinationName
-var CreateConfigurationSetEventDestinationRequest_EventDestination = &sCreateConfigurationSetEventDestinationRequest_EventDestination
-
-var CreateConfigurationSetEventDestinationResponse = &sCreateConfigurationSetEventDestinationResponse
-
-var CreateConfigurationSetRequest = &sCreateConfigurationSetRequest
-var CreateConfigurationSetRequest_ConfigurationSetName = &sCreateConfigurationSetRequest_ConfigurationSetName
-var CreateConfigurationSetRequest_TrackingOptions = &sCreateConfigurationSetRequest_TrackingOptions
-var CreateConfigurationSetRequest_DeliveryOptions = &sCreateConfigurationSetRequest_DeliveryOptions
-var CreateConfigurationSetRequest_ReputationOptions = &sCreateConfigurationSetRequest_ReputationOptions
-var CreateConfigurationSetRequest_SendingOptions = &sCreateConfigurationSetRequest_SendingOptions
-var CreateConfigurationSetRequest_Tags = &sCreateConfigurationSetRequest_Tags
-
-var CreateConfigurationSetResponse = &sCreateConfigurationSetResponse
-
-var CreateDedicatedIpPoolRequest = &sCreateDedicatedIpPoolRequest
-var CreateDedicatedIpPoolRequest_PoolName = &sCreateDedicatedIpPoolRequest_PoolName
-var CreateDedicatedIpPoolRequest_Tags = &sCreateDedicatedIpPoolRequest_Tags
-
-var CreateDedicatedIpPoolResponse = &sCreateDedicatedIpPoolResponse
-
-var CreateDeliverabilityTestReportRequest = &sCreateDeliverabilityTestReportRequest
-var CreateDeliverabilityTestReportRequest_ReportName = &sCreateDeliverabilityTestReportRequest_ReportName
-var CreateDeliverabilityTestReportRequest_FromEmailAddress = &sCreateDeliverabilityTestReportRequest_FromEmailAddress
-var CreateDeliverabilityTestReportRequest_Content = &sCreateDeliverabilityTestReportRequest_Content
-var CreateDeliverabilityTestReportRequest_Tags = &sCreateDeliverabilityTestReportRequest_Tags
-
-var CreateDeliverabilityTestReportResponse = &sCreateDeliverabilityTestReportResponse
-var CreateDeliverabilityTestReportResponse_ReportId = &sCreateDeliverabilityTestReportResponse_ReportId
-var CreateDeliverabilityTestReportResponse_DeliverabilityTestStatus = &sCreateDeliverabilityTestReportResponse_DeliverabilityTestStatus
-
-var CreateEmailIdentityRequest = &sCreateEmailIdentityRequest
-var CreateEmailIdentityRequest_EmailIdentity = &sCreateEmailIdentityRequest_EmailIdentity
-var CreateEmailIdentityRequest_Tags = &sCreateEmailIdentityRequest_Tags
-
-var CreateEmailIdentityResponse = &sCreateEmailIdentityResponse
-var CreateEmailIdentityResponse_IdentityType = &sCreateEmailIdentityResponse_IdentityType
-var CreateEmailIdentityResponse_VerifiedForSendingStatus = &sCreateEmailIdentityResponse_VerifiedForSendingStatus
-var CreateEmailIdentityResponse_DkimAttributes = &sCreateEmailIdentityResponse_DkimAttributes
-
-var DeleteConfigurationSetEventDestinationRequest = &sDeleteConfigurationSetEventDestinationRequest
-var DeleteConfigurationSetEventDestinationRequest_ConfigurationSetName = &sDeleteConfigurationSetEventDestinationRequest_ConfigurationSetName
-var DeleteConfigurationSetEventDestinationRequest_EventDestinationName = &sDeleteConfigurationSetEventDestinationRequest_EventDestinationName
-
-var DeleteConfigurationSetEventDestinationResponse = &sDeleteConfigurationSetEventDestinationResponse
-
-var DeleteConfigurationSetRequest = &sDeleteConfigurationSetRequest
-var DeleteConfigurationSetRequest_ConfigurationSetName = &sDeleteConfigurationSetRequest_ConfigurationSetName
-
-var DeleteConfigurationSetResponse = &sDeleteConfigurationSetResponse
-
-var DeleteDedicatedIpPoolRequest = &sDeleteDedicatedIpPoolRequest
-var DeleteDedicatedIpPoolRequest_PoolName = &sDeleteDedicatedIpPoolRequest_PoolName
-
-var DeleteDedicatedIpPoolResponse = &sDeleteDedicatedIpPoolResponse
-
-var DeleteEmailIdentityRequest = &sDeleteEmailIdentityRequest
-var DeleteEmailIdentityRequest_EmailIdentity = &sDeleteEmailIdentityRequest_EmailIdentity
-
-var DeleteEmailIdentityResponse = &sDeleteEmailIdentityResponse
-
-var GetAccountRequest = &sGetAccountRequest
-
-var GetAccountResponse = &sGetAccountResponse
-var GetAccountResponse_SendQuota = &sGetAccountResponse_SendQuota
-var GetAccountResponse_SendingEnabled = &sGetAccountResponse_SendingEnabled
-var GetAccountResponse_DedicatedIpAutoWarmupEnabled = &sGetAccountResponse_DedicatedIpAutoWarmupEnabled
-var GetAccountResponse_EnforcementStatus = &sGetAccountResponse_EnforcementStatus
-var GetAccountResponse_ProductionAccessEnabled = &sGetAccountResponse_ProductionAccessEnabled
-
-var GetBlacklistReportsRequest = &sGetBlacklistReportsRequest
-var GetBlacklistReportsRequest_BlacklistItemNames = &sGetBlacklistReportsRequest_BlacklistItemNames
-
-var GetBlacklistReportsResponse = &sGetBlacklistReportsResponse
-var GetBlacklistReportsResponse_BlacklistReport = &sGetBlacklistReportsResponse_BlacklistReport
-
-var GetConfigurationSetEventDestinationsRequest = &sGetConfigurationSetEventDestinationsRequest
-var GetConfigurationSetEventDestinationsRequest_ConfigurationSetName = &sGetConfigurationSetEventDestinationsRequest_ConfigurationSetName
-
-var GetConfigurationSetEventDestinationsResponse = &sGetConfigurationSetEventDestinationsResponse
-var GetConfigurationSetEventDestinationsResponse_EventDestinations = &sGetConfigurationSetEventDestinationsResponse_EventDestinations
-
-var GetConfigurationSetRequest = &sGetConfigurationSetRequest
-var GetConfigurationSetRequest_ConfigurationSetName = &sGetConfigurationSetRequest_ConfigurationSetName
-
-var GetConfigurationSetResponse = &sGetConfigurationSetResponse
-var GetConfigurationSetResponse_ConfigurationSetName = &sGetConfigurationSetResponse_ConfigurationSetName
-var GetConfigurationSetResponse_TrackingOptions = &sGetConfigurationSetResponse_TrackingOptions
-var GetConfigurationSetResponse_DeliveryOptions = &sGetConfigurationSetResponse_DeliveryOptions
-var GetConfigurationSetResponse_ReputationOptions = &sGetConfigurationSetResponse_ReputationOptions
-var GetConfigurationSetResponse_SendingOptions = &sGetConfigurationSetResponse_SendingOptions
-var GetConfigurationSetResponse_Tags = &sGetConfigurationSetResponse_Tags
-
-var GetDedicatedIpRequest = &sGetDedicatedIpRequest
-var GetDedicatedIpRequest_Ip = &sGetDedicatedIpRequest_Ip
-
-var GetDedicatedIpResponse = &sGetDedicatedIpResponse
-var GetDedicatedIpResponse_DedicatedIp = &sGetDedicatedIpResponse_DedicatedIp
-
-var GetDedicatedIpsRequest = &sGetDedicatedIpsRequest
-var GetDedicatedIpsRequest_PoolName = &sGetDedicatedIpsRequest_PoolName
-var GetDedicatedIpsRequest_NextToken = &sGetDedicatedIpsRequest_NextToken
-var GetDedicatedIpsRequest_PageSize = &sGetDedicatedIpsRequest_PageSize
-
-var GetDedicatedIpsResponse = &sGetDedicatedIpsResponse
-var GetDedicatedIpsResponse_DedicatedIps = &sGetDedicatedIpsResponse_DedicatedIps
-var GetDedicatedIpsResponse_NextToken = &sGetDedicatedIpsResponse_NextToken
-
-var GetDeliverabilityDashboardOptionsRequest = &sGetDeliverabilityDashboardOptionsRequest
-
-var GetDeliverabilityDashboardOptionsResponse = &sGetDeliverabilityDashboardOptionsResponse
-var GetDeliverabilityDashboardOptionsResponse_DashboardEnabled = &sGetDeliverabilityDashboardOptionsResponse_DashboardEnabled
-var GetDeliverabilityDashboardOptionsResponse_SubscriptionExpiryDate = &sGetDeliverabilityDashboardOptionsResponse_SubscriptionExpiryDate
-var GetDeliverabilityDashboardOptionsResponse_AccountStatus = &sGetDeliverabilityDashboardOptionsResponse_AccountStatus
-var GetDeliverabilityDashboardOptionsResponse_ActiveSubscribedDomains = &sGetDeliverabilityDashboardOptionsResponse_ActiveSubscribedDomains
-var GetDeliverabilityDashboardOptionsResponse_PendingExpirationSubscribedDomains = &sGetDeliverabilityDashboardOptionsResponse_PendingExpirationSubscribedDomains
-
-var GetDeliverabilityTestReportRequest = &sGetDeliverabilityTestReportRequest
-var GetDeliverabilityTestReportRequest_ReportId = &sGetDeliverabilityTestReportRequest_ReportId
-
-var GetDeliverabilityTestReportResponse = &sGetDeliverabilityTestReportResponse
-var GetDeliverabilityTestReportResponse_DeliverabilityTestReport = &sGetDeliverabilityTestReportResponse_DeliverabilityTestReport
-var GetDeliverabilityTestReportResponse_OverallPlacement = &sGetDeliverabilityTestReportResponse_OverallPlacement
-var GetDeliverabilityTestReportResponse_IspPlacements = &sGetDeliverabilityTestReportResponse_IspPlacements
-var GetDeliverabilityTestReportResponse_Message = &sGetDeliverabilityTestReportResponse_Message
-var GetDeliverabilityTestReportResponse_Tags = &sGetDeliverabilityTestReportResponse_Tags
-
-var GetDomainDeliverabilityCampaignRequest = &sGetDomainDeliverabilityCampaignRequest
-var GetDomainDeliverabilityCampaignRequest_CampaignId = &sGetDomainDeliverabilityCampaignRequest_CampaignId
-
-var GetDomainDeliverabilityCampaignResponse = &sGetDomainDeliverabilityCampaignResponse
-var GetDomainDeliverabilityCampaignResponse_DomainDeliverabilityCampaign = &sGetDomainDeliverabilityCampaignResponse_DomainDeliverabilityCampaign
-
-var GetDomainStatisticsReportRequest = &sGetDomainStatisticsReportRequest
-var GetDomainStatisticsReportRequest_Domain = &sGetDomainStatisticsReportRequest_Domain
-var GetDomainStatisticsReportRequest_StartDate = &sGetDomainStatisticsReportRequest_StartDate
-var GetDomainStatisticsReportRequest_EndDate = &sGetDomainStatisticsReportRequest_EndDate
-
-var GetDomainStatisticsReportResponse = &sGetDomainStatisticsReportResponse
-var GetDomainStatisticsReportResponse_OverallVolume = &sGetDomainStatisticsReportResponse_OverallVolume
-var GetDomainStatisticsReportResponse_DailyVolumes = &sGetDomainStatisticsReportResponse_DailyVolumes
-
-var GetEmailIdentityRequest = &sGetEmailIdentityRequest
-var GetEmailIdentityRequest_EmailIdentity = &sGetEmailIdentityRequest_EmailIdentity
-
-var GetEmailIdentityResponse = &sGetEmailIdentityResponse
-var GetEmailIdentityResponse_IdentityType = &sGetEmailIdentityResponse_IdentityType
-var GetEmailIdentityResponse_FeedbackForwardingStatus = &sGetEmailIdentityResponse_FeedbackForwardingStatus
-var GetEmailIdentityResponse_VerifiedForSendingStatus = &sGetEmailIdentityResponse_VerifiedForSendingStatus
-var GetEmailIdentityResponse_DkimAttributes = &sGetEmailIdentityResponse_DkimAttributes
-var GetEmailIdentityResponse_MailFromAttributes = &sGetEmailIdentityResponse_MailFromAttributes
-var GetEmailIdentityResponse_Tags = &sGetEmailIdentityResponse_Tags
-
-var ListConfigurationSetsRequest = &sListConfigurationSetsRequest
-var ListConfigurationSetsRequest_NextToken = &sListConfigurationSetsRequest_NextToken
-var ListConfigurationSetsRequest_PageSize = &sListConfigurationSetsRequest_PageSize
-
-var ListConfigurationSetsResponse = &sListConfigurationSetsResponse
-var ListConfigurationSetsResponse_ConfigurationSets = &sListConfigurationSetsResponse_ConfigurationSets
-var ListConfigurationSetsResponse_NextToken = &sListConfigurationSetsResponse_NextToken
-
-var ListDedicatedIpPoolsRequest = &sListDedicatedIpPoolsRequest
-var ListDedicatedIpPoolsRequest_NextToken = &sListDedicatedIpPoolsRequest_NextToken
-var ListDedicatedIpPoolsRequest_PageSize = &sListDedicatedIpPoolsRequest_PageSize
-
-var ListDedicatedIpPoolsResponse = &sListDedicatedIpPoolsResponse
-var ListDedicatedIpPoolsResponse_DedicatedIpPools = &sListDedicatedIpPoolsResponse_DedicatedIpPools
-var ListDedicatedIpPoolsResponse_NextToken = &sListDedicatedIpPoolsResponse_NextToken
-
-var ListDeliverabilityTestReportsRequest = &sListDeliverabilityTestReportsRequest
-var ListDeliverabilityTestReportsRequest_NextToken = &sListDeliverabilityTestReportsRequest_NextToken
-var ListDeliverabilityTestReportsRequest_PageSize = &sListDeliverabilityTestReportsRequest_PageSize
-
-var ListDeliverabilityTestReportsResponse = &sListDeliverabilityTestReportsResponse
-var ListDeliverabilityTestReportsResponse_DeliverabilityTestReports = &sListDeliverabilityTestReportsResponse_DeliverabilityTestReports
-var ListDeliverabilityTestReportsResponse_NextToken = &sListDeliverabilityTestReportsResponse_NextToken
-
-var ListDomainDeliverabilityCampaignsRequest = &sListDomainDeliverabilityCampaignsRequest
-var ListDomainDeliverabilityCampaignsRequest_StartDate = &sListDomainDeliverabilityCampaignsRequest_StartDate
-var ListDomainDeliverabilityCampaignsRequest_EndDate = &sListDomainDeliverabilityCampaignsRequest_EndDate
-var ListDomainDeliverabilityCampaignsRequest_SubscribedDomain = &sListDomainDeliverabilityCampaignsRequest_SubscribedDomain
-var ListDomainDeliverabilityCampaignsRequest_NextToken = &sListDomainDeliverabilityCampaignsRequest_NextToken
-var ListDomainDeliverabilityCampaignsRequest_PageSize = &sListDomainDeliverabilityCampaignsRequest_PageSize
-
-var ListDomainDeliverabilityCampaignsResponse = &sListDomainDeliverabilityCampaignsResponse
-var ListDomainDeliverabilityCampaignsResponse_DomainDeliverabilityCampaigns = &sListDomainDeliverabilityCampaignsResponse_DomainDeliverabilityCampaigns
-var ListDomainDeliverabilityCampaignsResponse_NextToken = &sListDomainDeliverabilityCampaignsResponse_NextToken
-
-var ListEmailIdentitiesRequest = &sListEmailIdentitiesRequest
-var ListEmailIdentitiesRequest_NextToken = &sListEmailIdentitiesRequest_NextToken
-var ListEmailIdentitiesRequest_PageSize = &sListEmailIdentitiesRequest_PageSize
-
-var ListEmailIdentitiesResponse = &sListEmailIdentitiesResponse
-var ListEmailIdentitiesResponse_EmailIdentities = &sListEmailIdentitiesResponse_EmailIdentities
-var ListEmailIdentitiesResponse_NextToken = &sListEmailIdentitiesResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var PutAccountDedicatedIpWarmupAttributesRequest = &sPutAccountDedicatedIpWarmupAttributesRequest
-var PutAccountDedicatedIpWarmupAttributesRequest_AutoWarmupEnabled = &sPutAccountDedicatedIpWarmupAttributesRequest_AutoWarmupEnabled
-
-var PutAccountDedicatedIpWarmupAttributesResponse = &sPutAccountDedicatedIpWarmupAttributesResponse
-
-var PutAccountSendingAttributesRequest = &sPutAccountSendingAttributesRequest
-var PutAccountSendingAttributesRequest_SendingEnabled = &sPutAccountSendingAttributesRequest_SendingEnabled
-
-var PutAccountSendingAttributesResponse = &sPutAccountSendingAttributesResponse
-
-var PutConfigurationSetDeliveryOptionsRequest = &sPutConfigurationSetDeliveryOptionsRequest
-var PutConfigurationSetDeliveryOptionsRequest_ConfigurationSetName = &sPutConfigurationSetDeliveryOptionsRequest_ConfigurationSetName
-var PutConfigurationSetDeliveryOptionsRequest_TlsPolicy = &sPutConfigurationSetDeliveryOptionsRequest_TlsPolicy
-var PutConfigurationSetDeliveryOptionsRequest_SendingPoolName = &sPutConfigurationSetDeliveryOptionsRequest_SendingPoolName
-
-var PutConfigurationSetDeliveryOptionsResponse = &sPutConfigurationSetDeliveryOptionsResponse
-
-var PutConfigurationSetReputationOptionsRequest = &sPutConfigurationSetReputationOptionsRequest
-var PutConfigurationSetReputationOptionsRequest_ConfigurationSetName = &sPutConfigurationSetReputationOptionsRequest_ConfigurationSetName
-var PutConfigurationSetReputationOptionsRequest_ReputationMetricsEnabled = &sPutConfigurationSetReputationOptionsRequest_ReputationMetricsEnabled
-
-var PutConfigurationSetReputationOptionsResponse = &sPutConfigurationSetReputationOptionsResponse
-
-var PutConfigurationSetSendingOptionsRequest = &sPutConfigurationSetSendingOptionsRequest
-var PutConfigurationSetSendingOptionsRequest_ConfigurationSetName = &sPutConfigurationSetSendingOptionsRequest_ConfigurationSetName
-var PutConfigurationSetSendingOptionsRequest_SendingEnabled = &sPutConfigurationSetSendingOptionsRequest_SendingEnabled
-
-var PutConfigurationSetSendingOptionsResponse = &sPutConfigurationSetSendingOptionsResponse
-
-var PutConfigurationSetTrackingOptionsRequest = &sPutConfigurationSetTrackingOptionsRequest
-var PutConfigurationSetTrackingOptionsRequest_ConfigurationSetName = &sPutConfigurationSetTrackingOptionsRequest_ConfigurationSetName
-var PutConfigurationSetTrackingOptionsRequest_CustomRedirectDomain = &sPutConfigurationSetTrackingOptionsRequest_CustomRedirectDomain
-
-var PutConfigurationSetTrackingOptionsResponse = &sPutConfigurationSetTrackingOptionsResponse
-
-var PutDedicatedIpInPoolRequest = &sPutDedicatedIpInPoolRequest
-var PutDedicatedIpInPoolRequest_Ip = &sPutDedicatedIpInPoolRequest_Ip
-var PutDedicatedIpInPoolRequest_DestinationPoolName = &sPutDedicatedIpInPoolRequest_DestinationPoolName
-
-var PutDedicatedIpInPoolResponse = &sPutDedicatedIpInPoolResponse
-
-var PutDedicatedIpWarmupAttributesRequest = &sPutDedicatedIpWarmupAttributesRequest
-var PutDedicatedIpWarmupAttributesRequest_Ip = &sPutDedicatedIpWarmupAttributesRequest_Ip
-var PutDedicatedIpWarmupAttributesRequest_WarmupPercentage = &sPutDedicatedIpWarmupAttributesRequest_WarmupPercentage
-
-var PutDedicatedIpWarmupAttributesResponse = &sPutDedicatedIpWarmupAttributesResponse
-
-var PutDeliverabilityDashboardOptionRequest = &sPutDeliverabilityDashboardOptionRequest
-var PutDeliverabilityDashboardOptionRequest_DashboardEnabled = &sPutDeliverabilityDashboardOptionRequest_DashboardEnabled
-var PutDeliverabilityDashboardOptionRequest_SubscribedDomains = &sPutDeliverabilityDashboardOptionRequest_SubscribedDomains
-
-var PutDeliverabilityDashboardOptionResponse = &sPutDeliverabilityDashboardOptionResponse
-
-var PutEmailIdentityDkimAttributesRequest = &sPutEmailIdentityDkimAttributesRequest
-var PutEmailIdentityDkimAttributesRequest_EmailIdentity = &sPutEmailIdentityDkimAttributesRequest_EmailIdentity
-var PutEmailIdentityDkimAttributesRequest_SigningEnabled = &sPutEmailIdentityDkimAttributesRequest_SigningEnabled
-
-var PutEmailIdentityDkimAttributesResponse = &sPutEmailIdentityDkimAttributesResponse
-
-var PutEmailIdentityFeedbackAttributesRequest = &sPutEmailIdentityFeedbackAttributesRequest
-var PutEmailIdentityFeedbackAttributesRequest_EmailIdentity = &sPutEmailIdentityFeedbackAttributesRequest_EmailIdentity
-var PutEmailIdentityFeedbackAttributesRequest_EmailForwardingEnabled = &sPutEmailIdentityFeedbackAttributesRequest_EmailForwardingEnabled
-
-var PutEmailIdentityFeedbackAttributesResponse = &sPutEmailIdentityFeedbackAttributesResponse
-
-var PutEmailIdentityMailFromAttributesRequest = &sPutEmailIdentityMailFromAttributesRequest
-var PutEmailIdentityMailFromAttributesRequest_EmailIdentity = &sPutEmailIdentityMailFromAttributesRequest_EmailIdentity
-var PutEmailIdentityMailFromAttributesRequest_MailFromDomain = &sPutEmailIdentityMailFromAttributesRequest_MailFromDomain
-var PutEmailIdentityMailFromAttributesRequest_BehaviorOnMxFailure = &sPutEmailIdentityMailFromAttributesRequest_BehaviorOnMxFailure
-
-var PutEmailIdentityMailFromAttributesResponse = &sPutEmailIdentityMailFromAttributesResponse
-
-var SendEmailRequest = &sSendEmailRequest
-var SendEmailRequest_FromEmailAddress = &sSendEmailRequest_FromEmailAddress
-var SendEmailRequest_Destination = &sSendEmailRequest_Destination
-var SendEmailRequest_ReplyToAddresses = &sSendEmailRequest_ReplyToAddresses
-var SendEmailRequest_FeedbackForwardingEmailAddress = &sSendEmailRequest_FeedbackForwardingEmailAddress
-var SendEmailRequest_Content = &sSendEmailRequest_Content
-var SendEmailRequest_EmailTags = &sSendEmailRequest_EmailTags
-var SendEmailRequest_ConfigurationSetName = &sSendEmailRequest_ConfigurationSetName
-
-var SendEmailResponse = &sSendEmailResponse
-var SendEmailResponse_MessageId = &sSendEmailResponse_MessageId
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateConfigurationSetEventDestinationRequest = &sUpdateConfigurationSetEventDestinationRequest
-var UpdateConfigurationSetEventDestinationRequest_ConfigurationSetName = &sUpdateConfigurationSetEventDestinationRequest_ConfigurationSetName
-var UpdateConfigurationSetEventDestinationRequest_EventDestinationName = &sUpdateConfigurationSetEventDestinationRequest_EventDestinationName
-var UpdateConfigurationSetEventDestinationRequest_EventDestination = &sUpdateConfigurationSetEventDestinationRequest_EventDestination
-
-var UpdateConfigurationSetEventDestinationResponse = &sUpdateConfigurationSetEventDestinationResponse
-
-var AmazonPinpointEmailService = &smithy.ServiceSchema{Schema: &s_AmazonPinpointEmailService, Version: "2018-07-26"}
+var s7FNA = s(&i7FNA, nil, &t1, kO, &e7FNA)
+var sGfUn = s(&iGfUn, nil, &t2, kO, &eGfUn)
+var sld9G = s(&ild9G, nil, &t3, kO, &eld9G)
+var sfKfV = s(&ifKfV, nil, &t4, kO, &efKfV)
+var spYGp = s(&ipYGp, nil, &t5, kO, &epYGp)
+var sn5re = s(&in5re, nil, &t6, kO, &en5re)
+var sYNbL = s(&iYNbL, nil, &t7, kO, &eYNbL)
+var sMaEu = s(&iMaEu, nil, &t8, kO, &eMaEu)
+var s5oUz = s(&i5oUz, nil, &t9, kO, &e5oUz)
+var s8vzU = s(&i8vzU, nil, &t10, kO, &e8vzU)
+var sEkuV = s(&iEkuV, nil, &t11, kO, &eEkuV)
+var s95UI = s(&i95UI, nil, &t12, kO, &e95UI)
+var srICU = s(&irICU, nil, &t13, kO, &erICU)
+var sPj0m = s(&iPj0m, nil, &t14, kO, &ePj0m)
+var sxMrv = s(&ixMrv, nil, &t15, kO, &exMrv)
+var s9pVZ = s(&i9pVZ, nil, &t16, kO, &e9pVZ)
+var svVya = s(&ivVya, nil, &t17, kO, &evVya)
+var s7tJC = s(&i7tJC, nil, &t18, kO, &e7tJC)
+var sLUdS = s(&iLUdS, nil, &t19, kO, &eLUdS)
+var sxkzN = s(&ixkzN, nil, &t20, kO, &exkzN)
+var sD6Wb = s(&iD6Wb, nil, &t21, kO, &eD6Wb)
+var s8vDy = s(&i8vDy, nil, &t22, kO, &e8vDy)
+var sIxL0 = s(&iIxL0, nil, &t23, kO, &eIxL0)
+var sL71a = s(&iL71a, nil, &t24, kO, &eL71a)
+var sdAjV = s(&idAjV, nil, &t25, kO, &edAjV)
+var sM9Sf = s(&iM9Sf, nil, &t26, kO, &eM9Sf)
+var sApdH = s(&iApdH, nil, &t27, kO, &eApdH)
+var si2ic = s(&ii2ic, nil, &t28, kO, &ei2ic)
+var sgqxI = s(&igqxI, nil, &t29, kO, &egqxI)
+var sXkTj = s(&iXkTj, nil, &t30, kO, &eXkTj)
+var shyQV = s(&ihyQV, nil, &t31, kO, &ehyQV)
+var sgYww = s(&igYww, nil, &t32, kO, &egYww)
+var sLHQf = s(&iLHQf, nil, &t33, kO, &eLHQf)
+var s54Tr = s(&i54Tr, nil, &t34, kO, &e54Tr)
+var sCmph = s(&iCmph, nil, &t35, kO, &eCmph)
+var sG9Ao = s(&iG9Ao, nil, &t36, kO, &eG9Ao)
+var sF9Re = s(&iF9Re, nil, &t37, kO, &eF9Re)
+var sw5zu = s(&iw5zu, nil, &t38, kO, &ew5zu)
+var sEqYX = s(&iEqYX, nil, &t39, kO, &eEqYX)
+var sTF9d = s(&iTF9d, nil, &t40, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t41, kO, &edZFM)
+var s9Fv0 = s(&i9Fv0, nil, &t42, kO, &e9Fv0)
+var siUV3 = s(&iiUV3, nil, nil, kV, &eiUV3)
+var s2gUR = s(&i2gUR, &m2gUR, &t43, kT, &e2gUR)
+var sON58 = f("message", &iuPT3, nil, nil, ks, &eON58)
+var sv1yG = s(&iv1yG, &mv1yG, &t43, kT, &ev1yG)
+var sKdGq = f("message", &iuPT3, nil, nil, ks, &eKdGq)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sfMKj = s(&ifMKj, &mfMKj, &t43, kT, &efMKj)
+var s1v8B = f("message", &iuPT3, nil, nil, ks, &e1v8B)
+var sY4TF = s(&iY4TF, &mY4TF, nil, ke, &eY4TF)
+var sLqEn = f("USE_DEFAULT_VALUE", &pUnit, nil, nil, kT, &eLqEn)
+var syyTx = f("REJECT_MESSAGE", &pUnit, nil, nil, kT, &eyyTx)
+var sGY9i = s(&iGY9i, &mGY9i, nil, kL, &eGY9i)
+var szjZJ = f("member", &ioTds, &moTds, nil, kT, &ezjZJ)
+var soTds = s(&ioTds, &moTds, nil, kT, &eoTds)
+var sSDEG = f("RblName", &iwFkz, nil, nil, ks, &eSDEG)
+var sTp9I = f("ListingTime", &inIVj, nil, nil, kt, &eTp9I)
+var sBRO0 = f("Description", &inbOy, nil, nil, ks, &eBRO0)
+var snbOy = s(&inbOy, nil, nil, ks, &enbOy)
+var sCGn4 = s(&iCGn4, nil, nil, ks, &eCGn4)
+var sNpLt = s(&iNpLt, &mNpLt, nil, kL, &eNpLt)
+var shm7A = f("member", &iCGn4, nil, nil, ks, &ehm7A)
+var stHuw = s(&itHuw, &mtHuw, nil, kM, &etHuw)
+var ssY0F = f("key", &iCGn4, nil, nil, ks, &esY0F)
+var s4Xid = f("value", &iGY9i, &mGY9i, nil, kL, &e4Xid)
+var shmYx = s(&ihmYx, &mhmYx, nil, kT, &ehmYx)
+var sqxG8 = f("Text", &iUEid, &mUEid, nil, kT, &eqxG8)
+var skRwt = f("Html", &iUEid, &mUEid, nil, kT, &ekRwt)
+var sb1Eg = s(&ib1Eg, nil, nil, ks, &eb1Eg)
+var sU8lV = s(&iU8lV, nil, nil, ks, &eU8lV)
+var sE4Xr = s(&iE4Xr, &mE4Xr, nil, kT, &eE4Xr)
+var s6GXo = f("DimensionConfigurations", &ibzL3, &mbzL3, nil, kL, &e6GXo)
+var savsZ = s(&iavsZ, &mavsZ, nil, kT, &eavsZ)
+var sg8vv = f("DimensionName", &iy29z, nil, nil, ks, &eg8vv)
+var sGYgy = f("DimensionValueSource", &iYKpN, &mYKpN, nil, ke, &eGYgy)
+var sWCyc = f("DefaultDimensionValue", &iERDm, nil, nil, ks, &eWCyc)
+var sbzL3 = s(&ibzL3, &mbzL3, nil, kL, &ebzL3)
+var sEbKj = f("member", &iavsZ, &mavsZ, nil, kT, &eEbKj)
+var sXhbY = s(&iXhbY, &mXhbY, &t44, kT, &eXhbY)
+var sUGpQ = f("message", &iuPT3, nil, nil, ks, &eUGpQ)
+var smrqU = s(&imrqU, nil, nil, ks, &emrqU)
+var s04S3 = s(&i04S3, &m04S3, nil, kL, &e04S3)
+var sngUv = f("member", &imrqU, nil, nil, ks, &engUv)
+var sUEid = s(&iUEid, &mUEid, nil, kT, &eUEid)
+var sGtJW = f("Data", &iGUtL, nil, nil, ks, &eGtJW)
+var s2owq = f("Charset", &iU8lV, nil, nil, ks, &e2owq)
+var snbNo = s(&inbNo, nil, nil, ks, &enbNo)
+var sqxSa = s(&iqxSa, &mqxSa, nil, kT, &eqxSa)
+var sRRdz = f("StartDate", &inIVj, nil, nil, kt, &eRRdz)
+var sjozB = f("VolumeStatistics", &id0rd, &md0rd, nil, kT, &ejozB)
+var sDb9U = f("DomainIspPlacements", &iW1Cp, &mW1Cp, nil, kL, &eDb9U)
+var sn05Q = s(&in05Q, &mn05Q, nil, kL, &en05Q)
+var sfFXh = f("member", &iqxSa, &mqxSa, nil, kT, &efFXh)
+var sTDBr = s(&iTDBr, &mTDBr, nil, kT, &eTDBr)
+var sPZju = f("Ip", &ivNFS, nil, nil, ks, &ePZju)
+var s0J0G = f("WarmupStatus", &i9NQS, &m9NQS, nil, ke, &e0J0G)
+var sKg8e = f("WarmupPercentage", &iOk2F, nil, nil, ki, &eKg8e)
+var snco3 = f("PoolName", &iENRl, nil, nil, ks, &enco3)
+var s6noB = s(&i6noB, &m6noB, nil, kL, &e6noB)
+var sKebQ = f("member", &iTDBr, &mTDBr, nil, kT, &eKebQ)
+var sERDm = s(&iERDm, nil, nil, ks, &eERDm)
+var sD5eS = s(&iD5eS, &mD5eS, nil, ke, &eD5eS)
+var sgs4B = f("ACTIVE", &pUnit, nil, nil, kT, &egs4B)
+var sa6Wn = f("PENDING_EXPIRATION", &pUnit, nil, nil, kT, &ea6Wn)
+var szp1n = f("DISABLED", &pUnit, nil, nil, kT, &ezp1n)
+var sUS1U = s(&iUS1U, &mUS1U, nil, kT, &eUS1U)
+var sUY1W = f("ReportId", &iO798, nil, nil, ks, &eUY1W)
+var sUgT3 = f("ReportName", &inepE, nil, nil, ks, &eUgT3)
+var sJjfc = f("Subject", &iIAmN, nil, nil, ks, &eJjfc)
+var sCLmY = f("FromEmailAddress", &ijfig, nil, nil, ks, &eCLmY)
+var s6fkZ = f("CreateDate", &inIVj, nil, nil, kt, &e6fkZ)
+var seMyC = f("DeliverabilityTestStatus", &iCd4S, &mCd4S, nil, ke, &eeMyC)
+var saCHj = s(&iaCHj, &maCHj, nil, kL, &eaCHj)
+var s0D6O = f("member", &iUS1U, &mUS1U, nil, kT, &e0D6O)
+var sCd4S = s(&iCd4S, &mCd4S, nil, ke, &eCd4S)
+var sQyF5 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eQyF5)
+var sYsXb = f("COMPLETED", &pUnit, nil, nil, kT, &eYsXb)
+var sIAmN = s(&iIAmN, nil, nil, ks, &eIAmN)
+var sAzk4 = s(&iAzk4, &mAzk4, nil, kT, &eAzk4)
+var sPcPt = f("TlsPolicy", &i43IG, &m43IG, nil, ke, &ePcPt)
+var sbShJ = f("SendingPoolName", &iENRl, nil, nil, ks, &ebShJ)
+var sQg6S = s(&iQg6S, &mQg6S, nil, kT, &eQg6S)
+var sRdc0 = f("ToAddresses", &iHxdR, &mHxdR, nil, kL, &eRdc0)
+var sKjWr = f("CcAddresses", &iHxdR, &mHxdR, nil, kL, &eKjWr)
+var sGFwT = f("BccAddresses", &iHxdR, &mHxdR, nil, kL, &eGFwT)
+var sy29z = s(&iy29z, nil, nil, ks, &ey29z)
+var sYKpN = s(&iYKpN, &mYKpN, nil, ke, &eYKpN)
+var soB3I = f("MESSAGE_TAG", &pUnit, nil, nil, kT, &eoB3I)
+var sHi9X = f("EMAIL_HEADER", &pUnit, nil, nil, kT, &eHi9X)
+var sfJps = f("LINK_TAG", &pUnit, nil, nil, kT, &efJps)
+var snvMa = s(&invMa, &mnvMa, nil, kT, &envMa)
+var sUmAK = f("SigningEnabled", &iQWC1, nil, nil, kz, &eUmAK)
+var siWm1 = f("Status", &isWnP, &msWnP, nil, ke, &eiWm1)
+var ssgqh = f("Tokens", &ihTyb, &mhTyb, nil, kL, &esgqh)
+var ssWnP = s(&isWnP, &msWnP, nil, ke, &esWnP)
+var sJyaQ = f("PENDING", &pUnit, nil, nil, kT, &eJyaQ)
+var sMYt5 = f("SUCCESS", &pUnit, nil, nil, kT, &eMYt5)
+var sRHqV = f("FAILED", &pUnit, nil, nil, kT, &eRHqV)
+var sMzkL = f("TEMPORARY_FAILURE", &pUnit, nil, nil, kT, &eMzkL)
+var sNDTp = f("NOT_STARTED", &pUnit, nil, nil, kT, &eNDTp)
+var sKeZU = s(&iKeZU, nil, nil, ks, &eKeZU)
+var shTyb = s(&ihTyb, &mhTyb, nil, kL, &ehTyb)
+var sKm4H = f("member", &iKeZU, nil, nil, ks, &eKm4H)
+var sG35W = s(&iG35W, nil, nil, ks, &eG35W)
+var sPxZD = s(&iPxZD, &mPxZD, nil, kT, &ePxZD)
+var sO97z = f("CampaignId", &ib1Eg, nil, nil, ks, &eO97z)
+var sWwD5 = f("ImageUrl", &ijIuK, nil, nil, ks, &eWwD5)
+var s8lPY = f("Subject", &i4NBK, nil, nil, ks, &e8lPY)
+var sinUZ = f("FromAddress", &izr08, nil, nil, ks, &einUZ)
+var shifj = f("SendingIps", &iQavK, &mQavK, nil, kL, &ehifj)
+var sy9dL = f("FirstSeenDateTime", &inIVj, nil, nil, kt, &ey9dL)
+var sd0E7 = f("LastSeenDateTime", &inIVj, nil, nil, kt, &ed0E7)
+var sehIt = f("InboxCount", &iJ2dI, nil, nil, kl, &eehIt)
+var sa14y = f("SpamCount", &iJ2dI, nil, nil, kl, &ea14y)
+var sCKMv = f("ReadRate", &iPEzu, nil, nil, kx, &eCKMv)
+var sOJOO = f("DeleteRate", &iPEzu, nil, nil, kx, &eOJOO)
+var sy6x4 = f("ReadDeleteRate", &iPEzu, nil, nil, kx, &ey6x4)
+var sfnGN = f("ProjectedVolume", &iJ2dI, nil, nil, kl, &efnGN)
+var sYZ63 = f("Esps", &iaC4d, &maC4d, nil, kL, &eYZ63)
+var s9eod = s(&i9eod, &m9eod, nil, kL, &e9eod)
+var sJGvZ = f("member", &iPxZD, &mPxZD, nil, kT, &eJGvZ)
+var sinG1 = s(&iinG1, &minG1, nil, kT, &einG1)
+var sInQ0 = f("Domain", &iG35W, nil, nil, ks, &eInQ0)
+var s2XVR = f("SubscriptionStartDate", &inIVj, nil, nil, kt, &e2XVR)
+var sRuWW = f("InboxPlacementTrackingOption", &iFy8r, &mFy8r, nil, kT, &eRuWW)
+var sxQ1P = s(&ixQ1P, &mxQ1P, nil, kL, &exQ1P)
+var s3uEN = f("member", &iinG1, &minG1, nil, kT, &e3uEN)
+var sR5Bc = s(&iR5Bc, &mR5Bc, nil, kT, &eR5Bc)
+var srHwa = f("IspName", &ibYUi, nil, nil, ks, &erHwa)
+var sgi7v = f("InboxRawCount", &iJ2dI, nil, nil, kl, &egi7v)
+var sDtBS = f("SpamRawCount", &iJ2dI, nil, nil, kl, &eDtBS)
+var s6bIX = f("InboxPercentage", &iPEzu, nil, nil, kx, &e6bIX)
+var sMLxy = f("SpamPercentage", &iPEzu, nil, nil, kx, &eMLxy)
+var sW1Cp = s(&iW1Cp, &mW1Cp, nil, kL, &eW1Cp)
+var sU3eL = f("member", &iR5Bc, &mR5Bc, nil, kT, &eU3eL)
+var sjfig = s(&ijfig, nil, nil, ks, &ejfig)
+var sHxdR = s(&iHxdR, &mHxdR, nil, kL, &eHxdR)
+var sgNnk = f("member", &ijfig, nil, nil, ks, &egNnk)
+var soGvt = s(&ioGvt, &moGvt, nil, kT, &eoGvt)
+var s82yX = f("Simple", &i5Cct, &m5Cct, nil, kT, &e82yX)
+var s983X = f("Raw", &ip3zN, &mp3zN, nil, kT, &e983X)
+var s7wQA = f("Template", &iRpiC, &mRpiC, nil, kT, &e7wQA)
+var sQWC1 = s(&iQWC1, nil, nil, kz, &eQWC1)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sduOi = s(&iduOi, nil, nil, ks, &eduOi)
+var saC4d = s(&iaC4d, &maC4d, nil, kL, &eaC4d)
+var sg3J3 = f("member", &iduOi, nil, nil, ks, &eg3J3)
+var sYKp9 = s(&iYKp9, &mYKp9, nil, kT, &eYKp9)
+var s0anH = f("Name", &i4TDP, nil, nil, ks, &e0anH)
+var s2SwQ = f("Enabled", &iQWC1, nil, nil, kz, &e2SwQ)
+var sW5bT = f("MatchingEventTypes", &iSzWL, &mSzWL, nil, kL, &eW5bT)
+var szlTO = f("KinesisFirehoseDestination", &inxab, &mnxab, nil, kT, &ezlTO)
+var s2sge = f("CloudWatchDestination", &iE4Xr, &mE4Xr, nil, kT, &e2sge)
+var sKGc9 = f("SnsDestination", &izEZe, &mzEZe, nil, kT, &eKGc9)
+var s621s = f("PinpointDestination", &iCmKg, &mCmKg, nil, kT, &e621s)
+var sqhN0 = s(&iqhN0, &mqhN0, nil, kT, &eqhN0)
+var senbA = f("Enabled", &iQWC1, nil, nil, kz, &eenbA)
+var sscGM = f("MatchingEventTypes", &iSzWL, &mSzWL, nil, kL, &escGM)
+var sj93J = f("KinesisFirehoseDestination", &inxab, &mnxab, nil, kT, &ej93J)
+var s7nZJ = f("CloudWatchDestination", &iE4Xr, &mE4Xr, nil, kT, &e7nZJ)
+var s6tCs = f("SnsDestination", &izEZe, &mzEZe, nil, kT, &e6tCs)
+var sP4nv = f("PinpointDestination", &iCmKg, &mCmKg, nil, kT, &eP4nv)
+var s4TDP = s(&i4TDP, nil, nil, ks, &e4TDP)
+var sOQYR = s(&iOQYR, &mOQYR, nil, kL, &eOQYR)
+var sByyZ = f("member", &iYKp9, &mYKp9, nil, kT, &eByyZ)
+var sTc7z = s(&iTc7z, &mTc7z, nil, ke, &eTc7z)
+var s2o3O = f("SEND", &pUnit, nil, nil, kT, &e2o3O)
+var sSsIJ = f("REJECT", &pUnit, nil, nil, kT, &eSsIJ)
+var s9hAS = f("BOUNCE", &pUnit, nil, nil, kT, &e9hAS)
+var s6K7S = f("COMPLAINT", &pUnit, nil, nil, kT, &e6K7S)
+var sdkGC = f("DELIVERY", &pUnit, nil, nil, kT, &edkGC)
+var s7Pr2 = f("OPEN", &pUnit, nil, nil, kT, &e7Pr2)
+var sZtFS = f("CLICK", &pUnit, nil, nil, kT, &eZtFS)
+var sJOur = f("RENDERING_FAILURE", &pUnit, nil, nil, kT, &eJOur)
+var sSzWL = s(&iSzWL, &mSzWL, nil, kL, &eSzWL)
+var sIjKU = f("member", &iTc7z, &mTc7z, nil, ke, &eIjKU)
+var sicum = s(&iicum, nil, nil, ks, &eicum)
+var szr08 = s(&izr08, nil, nil, ks, &ezr08)
+var sro3i = s(&iro3i, &mro3i, nil, kT, &ero3i)
+var sdzdk = f("IdentityType", &islOQ, &mslOQ, nil, ke, &edzdk)
+var sgtWo = f("IdentityName", &izr08, nil, nil, ks, &egtWo)
+var sdyVD = f("SendingEnabled", &iQWC1, nil, nil, kz, &edyVD)
+var spNCh = s(&ipNCh, &mpNCh, nil, kL, &epNCh)
+var sbJ2m = f("member", &iro3i, &mro3i, nil, kT, &ebJ2m)
+var sslOQ = s(&islOQ, &mslOQ, nil, ke, &eslOQ)
+var sV6yf = f("EMAIL_ADDRESS", &pUnit, nil, nil, kT, &eV6yf)
+var snVmv = f("DOMAIN", &pUnit, nil, nil, kT, &enVmv)
+var sXtOb = f("MANAGED_DOMAIN", &pUnit, nil, nil, kT, &eXtOb)
+var sjIuK = s(&ijIuK, nil, nil, ks, &ejIuK)
+var sFy8r = s(&iFy8r, &mFy8r, nil, kT, &eFy8r)
+var sFOYO = f("Global", &iQWC1, nil, nil, kz, &eFOYO)
+var so92i = f("TrackedIsps", &ih2Z9, &mh2Z9, nil, kL, &eo92i)
+var svNFS = s(&ivNFS, nil, nil, ks, &evNFS)
+var sQavK = s(&iQavK, &mQavK, nil, kL, &eQavK)
+var sYWbW = f("member", &ivNFS, nil, nil, ks, &eYWbW)
+var sbYUi = s(&ibYUi, nil, nil, ks, &ebYUi)
+var sh2Z9 = s(&ih2Z9, &mh2Z9, nil, kL, &eh2Z9)
+var sZ4z3 = f("member", &ibYUi, nil, nil, ks, &eZ4z3)
+var sNVVX = s(&iNVVX, &mNVVX, nil, kT, &eNVVX)
+var s5Ozn = f("IspName", &ibYUi, nil, nil, ks, &e5Ozn)
+var sRwGm = f("PlacementStatistics", &iYnJ5, &mYnJ5, nil, kT, &eRwGm)
+var s2fxB = s(&i2fxB, &m2fxB, nil, kL, &e2fxB)
+var syO8v = f("member", &iNVVX, &mNVVX, nil, kT, &eyO8v)
+var snxab = s(&inxab, &mnxab, nil, kT, &enxab)
+var smSLD = f("IamRoleArn", &i5dau, nil, nil, ks, &emSLD)
+var sKuOG = f("DeliveryStreamArn", &i5dau, nil, nil, ks, &eKuOG)
+var sPw1g = s(&iPw1g, nil, nil, kt, &ePw1g)
+var seC8n = s(&ieC8n, &meC8n, &t43, kT, &eeC8n)
+var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
+var s56IJ = s(&i56IJ, &m56IJ, nil, kL, &e56IJ)
+var sbE4V = f("member", &iENRl, nil, nil, ks, &ebE4V)
+var sblMi = s(&iblMi, &mblMi, nil, kT, &eblMi)
+var spBuX = f("MailFromDomain", &i1cPY, nil, nil, ks, &epBuX)
+var sP8ln = f("MailFromDomainStatus", &iW9fp, &mW9fp, nil, ke, &eP8ln)
+var sdEB5 = f("BehaviorOnMxFailure", &iY4TF, &mY4TF, nil, ke, &edEB5)
+var s1cPY = s(&i1cPY, nil, nil, ks, &e1cPY)
+var sSr5r = s(&iSr5r, &mSr5r, &t43, kT, &eSr5r)
+var swN91 = f("message", &iuPT3, nil, nil, ks, &ewN91)
+var sW9fp = s(&iW9fp, &mW9fp, nil, ke, &eW9fp)
+var s8SED = f("PENDING", &pUnit, nil, nil, kT, &e8SED)
+var shXrw = f("SUCCESS", &pUnit, nil, nil, kT, &ehXrw)
+var sOXkV = f("FAILED", &pUnit, nil, nil, kT, &eOXkV)
+var sjq4B = f("TEMPORARY_FAILURE", &pUnit, nil, nil, kT, &ejq4B)
+var sPuTb = s(&iPuTb, nil, nil, kx, &ePuTb)
+var sW6iw = s(&iW6iw, nil, nil, ki, &eW6iw)
+var sIJBj = s(&iIJBj, nil, nil, kx, &eIJBj)
+var s5Cct = s(&i5Cct, &m5Cct, nil, kT, &e5Cct)
+var sxq1T = f("Subject", &iUEid, &mUEid, nil, kT, &exq1T)
+var sazIC = f("Body", &ihmYx, &mhmYx, nil, kT, &eazIC)
+var s9yPr = s(&i9yPr, nil, nil, ks, &e9yPr)
+var sGUtL = s(&iGUtL, nil, nil, ks, &eGUtL)
+var sNsuj = s(&iNsuj, &mNsuj, &t43, kT, &eNsuj)
+var s5GN0 = f("message", &iuPT3, nil, nil, ks, &e5GN0)
+var s47JD = s(&i47JD, &m47JD, nil, kT, &e47JD)
+var sctzu = f("Name", &iksil, nil, nil, ks, &ectzu)
+var sCtE3 = f("Value", &iytnY, nil, nil, ks, &eCtE3)
+var s5EzC = s(&i5EzC, &m5EzC, nil, kL, &e5EzC)
+var sjOp7 = f("member", &i47JD, &m47JD, nil, kT, &ejOp7)
+var sksil = s(&iksil, nil, nil, ks, &eksil)
+var sytnY = s(&iytnY, nil, nil, ks, &eytnY)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var soXX2 = s(&ioXX2, &moXX2, &t45, kT, &eoXX2)
+var sQXVR = f("message", &iuPT3, nil, nil, ks, &eQXVR)
+var sF214 = s(&iF214, nil, nil, ks, &eF214)
+var sdw3m = s(&idw3m, &mdw3m, nil, kT, &edw3m)
+var suzhp = f("VolumeStatistics", &id0rd, &md0rd, nil, kT, &euzhp)
+var stIv6 = f("ReadRatePercent", &iPEzu, nil, nil, kx, &etIv6)
+var sjNYA = f("DomainIspPlacements", &iW1Cp, &mW1Cp, nil, kL, &ejNYA)
+var sPEzu = s(&iPEzu, nil, nil, kx, &ePEzu)
+var sOk2F = s(&iOk2F, nil, nil, ki, &eOk2F)
+var sCmKg = s(&iCmKg, &mCmKg, nil, kT, &eCmKg)
+var ssvzl = f("ApplicationArn", &i5dau, nil, nil, ks, &esvzl)
+var sYnJ5 = s(&iYnJ5, &mYnJ5, nil, kT, &eYnJ5)
+var svgFS = f("InboxPercentage", &iPEzu, nil, nil, kx, &evgFS)
+var s8HMx = f("SpamPercentage", &iPEzu, nil, nil, kx, &e8HMx)
+var sGUEx = f("MissingPercentage", &iPEzu, nil, nil, kx, &eGUEx)
+var s6kBi = f("SpfPercentage", &iPEzu, nil, nil, kx, &e6kBi)
+var s7mXj = f("DkimPercentage", &iPEzu, nil, nil, kx, &e7mXj)
+var sENRl = s(&iENRl, nil, nil, ks, &eENRl)
+var sp3zN = s(&ip3zN, &mp3zN, nil, kT, &ep3zN)
+var sMrmp = f("Data", &izTq6, nil, nil, kb, &eMrmp)
+var szTq6 = s(&izTq6, nil, nil, kb, &ezTq6)
+var swFkz = s(&iwFkz, nil, nil, ks, &ewFkz)
+var sO798 = s(&iO798, nil, nil, ks, &eO798)
+var snepE = s(&inepE, nil, nil, ks, &enepE)
+var s2X67 = s(&i2X67, &m2X67, nil, kT, &e2X67)
+var s9bxF = f("ReputationMetricsEnabled", &iQWC1, nil, nil, kz, &e9bxF)
+var sDDW0 = f("LastFreshStart", &iPw1g, nil, nil, kt, &eDDW0)
+var sZ2Uf = s(&iZ2Uf, &mZ2Uf, nil, kT, &eZ2Uf)
+var sidub = f("SendingEnabled", &iQWC1, nil, nil, kz, &eidub)
+var sp3G4 = s(&ip3G4, &mp3G4, &t43, kT, &ep3G4)
+var swNvF = f("message", &iuPT3, nil, nil, ks, &ewNvF)
+var smxZx = s(&imxZx, nil, nil, ks, &emxZx)
+var sFWjB = s(&iFWjB, &mFWjB, nil, kT, &eFWjB)
+var sVhox = f("Max24HourSend", &iPuTb, nil, nil, kx, &eVhox)
+var sXOGR = f("MaxSendRate", &iIJBj, nil, nil, kx, &eXOGR)
+var sTT0i = f("SentLast24Hours", &i6sZC, nil, nil, kx, &eTT0i)
+var s6sZC = s(&i6sZC, nil, nil, kx, &e6sZC)
+var szEZe = s(&izEZe, &mzEZe, nil, kT, &ezEZe)
+var sjTxm = f("TopicArn", &i5dau, nil, nil, ks, &ejTxm)
+var s4NBK = s(&i4NBK, nil, nil, ks, &e4NBK)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sRpiC = s(&iRpiC, &mRpiC, nil, kT, &eRpiC)
+var sB0B6 = f("TemplateArn", &iLgdn, nil, nil, ks, &eB0B6)
+var sjRvj = f("TemplateData", &ioHLp, nil, nil, ks, &ejRvj)
+var sLgdn = s(&iLgdn, nil, nil, ks, &eLgdn)
+var soHLp = s(&ioHLp, nil, nil, ks, &eoHLp)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var s43IG = s(&i43IG, &m43IG, nil, ke, &e43IG)
+var smKEB = f("REQUIRE", &pUnit, nil, nil, kT, &emKEB)
+var sXkir = f("OPTIONAL", &pUnit, nil, nil, kT, &eXkir)
+var srBxz = s(&irBxz, &mrBxz, &t46, kT, &erBxz)
+var sYs1K = f("message", &iuPT3, nil, nil, ks, &eYs1K)
+var sP3pN = s(&iP3pN, &mP3pN, nil, kT, &eP3pN)
+var sPbH4 = f("CustomRedirectDomain", &inbNo, nil, nil, ks, &ePbH4)
+var sJ2dI = s(&iJ2dI, nil, nil, kl, &eJ2dI)
+var sd0rd = s(&id0rd, &md0rd, nil, kT, &ed0rd)
+var sRnh2 = f("InboxRawCount", &iJ2dI, nil, nil, kl, &eRnh2)
+var sfGvO = f("SpamRawCount", &iJ2dI, nil, nil, kl, &efGvO)
+var sF4Ql = f("ProjectedInbox", &iJ2dI, nil, nil, kl, &eF4Ql)
+var sb5wk = f("ProjectedSpam", &iJ2dI, nil, nil, kl, &eb5wk)
+var s9NQS = s(&i9NQS, &m9NQS, nil, ke, &e9NQS)
+var ssUDA = f("IN_PROGRESS", &pUnit, nil, nil, kT, &esUDA)
+var sAWgG = f("DONE", &pUnit, nil, nil, kT, &eAWgG)
+var ssZQ9 = s(&isZQ9, &msZQ9, nil, kT, &esZQ9)
+var sEra4 = f("ConfigurationSetName", &imrqU, nil, &t47, ks, &eEra4)
+var sVWzW = f("EventDestinationName", &i4TDP, nil, nil, ks, &eVWzW)
+var s4oX8 = f("EventDestination", &iqhN0, &mqhN0, nil, kT, &e4oX8)
+var sdoXJ = s(&idoXJ, nil, nil, kT, &edoXJ)
+var sQKa5 = s(&iQKa5, &mQKa5, nil, kT, &eQKa5)
+var shsEr = f("ConfigurationSetName", &imrqU, nil, nil, ks, &ehsEr)
+var sfbnI = f("TrackingOptions", &iP3pN, &mP3pN, nil, kT, &efbnI)
+var sp6LX = f("DeliveryOptions", &iAzk4, &mAzk4, nil, kT, &ep6LX)
+var sFUH3 = f("ReputationOptions", &i2X67, &m2X67, nil, kT, &eFUH3)
+var sm4Z1 = f("SendingOptions", &iZ2Uf, &mZ2Uf, nil, kT, &em4Z1)
+var sBlVa = f("Tags", &ivT8A, &mvT8A, nil, kL, &eBlVa)
+var s2lKI = s(&i2lKI, nil, nil, kT, &e2lKI)
+var sikiO = s(&iikiO, &mikiO, nil, kT, &eikiO)
+var shrBd = f("PoolName", &iENRl, nil, nil, ks, &ehrBd)
+var sZJtL = f("Tags", &ivT8A, &mvT8A, nil, kL, &eZJtL)
+var s4yeX = s(&i4yeX, nil, nil, kT, &e4yeX)
+var swqwt = s(&iwqwt, &mwqwt, nil, kT, &ewqwt)
+var srhI7 = f("ReportName", &inepE, nil, nil, ks, &erhI7)
+var sUV9u = f("FromEmailAddress", &ijfig, nil, nil, ks, &eUV9u)
+var ssnvs = f("Content", &ioGvt, &moGvt, nil, kT, &esnvs)
+var s7v8f = f("Tags", &ivT8A, &mvT8A, nil, kL, &e7v8f)
+var sbO7H = s(&ibO7H, &mbO7H, nil, kT, &ebO7H)
+var s4POq = f("ReportId", &iO798, nil, nil, ks, &e4POq)
+var skNde = f("DeliverabilityTestStatus", &iCd4S, &mCd4S, nil, ke, &ekNde)
+var s1o92 = s(&i1o92, &m1o92, nil, kT, &e1o92)
+var sZTdq = f("EmailIdentity", &izr08, nil, nil, ks, &eZTdq)
+var sNRQe = f("Tags", &ivT8A, &mvT8A, nil, kL, &eNRQe)
+var sppXO = s(&ippXO, &mppXO, nil, kT, &eppXO)
+var sjq4z = f("IdentityType", &islOQ, &mslOQ, nil, ke, &ejq4z)
+var s9foO = f("VerifiedForSendingStatus", &iQWC1, nil, nil, kz, &e9foO)
+var sEsGw = f("DkimAttributes", &invMa, &mnvMa, nil, kT, &eEsGw)
+var s9cAc = s(&i9cAc, &m9cAc, nil, kT, &e9cAc)
+var sHBqK = f("ConfigurationSetName", &imrqU, nil, &t47, ks, &eHBqK)
+var szkIL = f("EventDestinationName", &i4TDP, nil, &t47, ks, &ezkIL)
+var sNbh6 = s(&iNbh6, nil, nil, kT, &eNbh6)
+var sjooB = s(&ijooB, &mjooB, nil, kT, &ejooB)
+var sRmcm = f("ConfigurationSetName", &imrqU, nil, &t47, ks, &eRmcm)
+var s89MH = s(&i89MH, nil, nil, kT, &e89MH)
+var sRonD = s(&iRonD, &mRonD, nil, kT, &eRonD)
+var s7jtf = f("PoolName", &iENRl, nil, &t47, ks, &e7jtf)
+var sc5XK = s(&ic5XK, nil, nil, kT, &ec5XK)
+var siyZG = s(&iiyZG, &miyZG, nil, kT, &eiyZG)
+var sh4AV = f("EmailIdentity", &izr08, nil, &t47, ks, &eh4AV)
+var s1V6r = s(&i1V6r, nil, nil, kT, &e1V6r)
+var sLZBP = s(&iLZBP, nil, nil, kT, &eLZBP)
+var sSCAG = s(&iSCAG, &mSCAG, nil, kT, &eSCAG)
+var s5u2r = f("SendQuota", &iFWjB, &mFWjB, nil, kT, &e5u2r)
+var sjA6C = f("SendingEnabled", &iQWC1, nil, nil, kz, &ejA6C)
+var scSsg = f("DedicatedIpAutoWarmupEnabled", &iQWC1, nil, nil, kz, &ecSsg)
+var s6Sb3 = f("EnforcementStatus", &iicum, nil, nil, ks, &e6Sb3)
+var srcaw = f("ProductionAccessEnabled", &iQWC1, nil, nil, kz, &ercaw)
+var sxYhO = s(&ixYhO, &mxYhO, nil, kT, &exYhO)
+var s3WLJ = f("BlacklistItemNames", &iNpLt, &mNpLt, &t48, kL, &e3WLJ)
+var sOleM = s(&iOleM, &mOleM, nil, kT, &eOleM)
+var sZU7v = f("BlacklistReport", &itHuw, &mtHuw, nil, kM, &eZU7v)
+var sHhay = s(&iHhay, &mHhay, nil, kT, &eHhay)
+var sZdOA = f("ConfigurationSetName", &imrqU, nil, &t47, ks, &eZdOA)
+var s7zK3 = s(&i7zK3, &m7zK3, nil, kT, &e7zK3)
+var sVPhA = f("EventDestinations", &iOQYR, &mOQYR, nil, kL, &eVPhA)
+var sdXlm = s(&idXlm, &mdXlm, nil, kT, &edXlm)
+var sGcPo = f("ConfigurationSetName", &imrqU, nil, &t47, ks, &eGcPo)
+var s0zr6 = s(&i0zr6, &m0zr6, nil, kT, &e0zr6)
+var sh4E9 = f("ConfigurationSetName", &imrqU, nil, nil, ks, &eh4E9)
+var sgmvU = f("TrackingOptions", &iP3pN, &mP3pN, nil, kT, &egmvU)
+var sIRYd = f("DeliveryOptions", &iAzk4, &mAzk4, nil, kT, &eIRYd)
+var stz7D = f("ReputationOptions", &i2X67, &m2X67, nil, kT, &etz7D)
+var skKCj = f("SendingOptions", &iZ2Uf, &mZ2Uf, nil, kT, &ekKCj)
+var s9n3G = f("Tags", &ivT8A, &mvT8A, nil, kL, &e9n3G)
+var sLRSS = s(&iLRSS, &mLRSS, nil, kT, &eLRSS)
+var s8CSu = f("Ip", &ivNFS, nil, &t47, ks, &e8CSu)
+var scDsu = s(&icDsu, &mcDsu, nil, kT, &ecDsu)
+var sumUi = f("DedicatedIp", &iTDBr, &mTDBr, nil, kT, &eumUi)
+var sStgc = s(&iStgc, &mStgc, nil, kT, &eStgc)
+var sf9Ed = f("PoolName", &iENRl, nil, &t49, ks, &ef9Ed)
+var sU3Bu = f("NextToken", &iEW8R, nil, &t50, ks, &eU3Bu)
+var sRjZK = f("PageSize", &iW6iw, nil, &t51, ki, &eRjZK)
+var sAgKL = s(&iAgKL, &mAgKL, nil, kT, &eAgKL)
+var sYfKO = f("DedicatedIps", &i6noB, &m6noB, nil, kL, &eYfKO)
+var saA8e = f("NextToken", &iEW8R, nil, nil, ks, &eaA8e)
+var s24TJ = s(&i24TJ, nil, nil, kT, &e24TJ)
+var spjwg = s(&ipjwg, &mpjwg, nil, kT, &epjwg)
+var sGy3y = f("DashboardEnabled", &iQWC1, nil, nil, kz, &eGy3y)
+var sjfo0 = f("SubscriptionExpiryDate", &inIVj, nil, nil, kt, &ejfo0)
+var sgwDG = f("AccountStatus", &iD5eS, &mD5eS, nil, ke, &egwDG)
+var sBHmz = f("ActiveSubscribedDomains", &ixQ1P, &mxQ1P, nil, kL, &eBHmz)
+var s0Zr8 = f("PendingExpirationSubscribedDomains", &ixQ1P, &mxQ1P, nil, kL, &e0Zr8)
+var sntzP = s(&intzP, &mntzP, nil, kT, &entzP)
+var s6xbx = f("ReportId", &iO798, nil, &t47, ks, &e6xbx)
+var sReKT = s(&iReKT, &mReKT, nil, kT, &eReKT)
+var sIwew = f("DeliverabilityTestReport", &iUS1U, &mUS1U, nil, kT, &eIwew)
+var sIayk = f("OverallPlacement", &iYnJ5, &mYnJ5, nil, kT, &eIayk)
+var s5QhI = f("IspPlacements", &i2fxB, &m2fxB, nil, kL, &e5QhI)
+var s5X10 = f("Message", &i9yPr, nil, nil, ks, &e5X10)
+var sOqkr = f("Tags", &ivT8A, &mvT8A, nil, kL, &eOqkr)
+var sE7eq = s(&iE7eq, &mE7eq, nil, kT, &eE7eq)
+var syD6N = f("CampaignId", &ib1Eg, nil, &t47, ks, &eyD6N)
+var s4sbk = s(&i4sbk, &m4sbk, nil, kT, &e4sbk)
+var shZD2 = f("DomainDeliverabilityCampaign", &iPxZD, &mPxZD, nil, kT, &ehZD2)
+var svDLu = s(&ivDLu, &mvDLu, nil, kT, &evDLu)
+var sjOXr = f("Domain", &izr08, nil, &t47, ks, &ejOXr)
+var sBi3D = f("StartDate", &inIVj, nil, &t52, kt, &eBi3D)
+var syx3F = f("EndDate", &inIVj, nil, &t53, kt, &eyx3F)
+var sinGz = s(&iinGz, &minGz, nil, kT, &einGz)
+var s9XTD = f("OverallVolume", &idw3m, &mdw3m, nil, kT, &e9XTD)
+var sCi5k = f("DailyVolumes", &in05Q, &mn05Q, nil, kL, &eCi5k)
+var sgKYP = s(&igKYP, &mgKYP, nil, kT, &egKYP)
+var sdnAy = f("EmailIdentity", &izr08, nil, &t47, ks, &ednAy)
+var sONif = s(&iONif, &mONif, nil, kT, &eONif)
+var sVvF3 = f("IdentityType", &islOQ, &mslOQ, nil, ke, &eVvF3)
+var snUEQ = f("FeedbackForwardingStatus", &iQWC1, nil, nil, kz, &enUEQ)
+var sDO2v = f("VerifiedForSendingStatus", &iQWC1, nil, nil, kz, &eDO2v)
+var sp3lF = f("DkimAttributes", &invMa, &mnvMa, nil, kT, &ep3lF)
+var sHJgr = f("MailFromAttributes", &iblMi, &mblMi, nil, kT, &eHJgr)
+var sM2eP = f("Tags", &ivT8A, &mvT8A, nil, kL, &eM2eP)
+var sr0gv = s(&ir0gv, &mr0gv, nil, kT, &er0gv)
+var s4dQx = f("NextToken", &iEW8R, nil, &t50, ks, &e4dQx)
+var spHAe = f("PageSize", &iW6iw, nil, &t51, ki, &epHAe)
+var spDXN = s(&ipDXN, &mpDXN, nil, kT, &epDXN)
+var sGoE6 = f("ConfigurationSets", &i04S3, &m04S3, nil, kL, &eGoE6)
+var sIzPq = f("NextToken", &iEW8R, nil, nil, ks, &eIzPq)
+var siLrh = s(&iiLrh, &miLrh, nil, kT, &eiLrh)
+var skQMA = f("NextToken", &iEW8R, nil, &t50, ks, &ekQMA)
+var slNnv = f("PageSize", &iW6iw, nil, &t51, ki, &elNnv)
+var sNLtX = s(&iNLtX, &mNLtX, nil, kT, &eNLtX)
+var sPOC8 = f("DedicatedIpPools", &i56IJ, &m56IJ, nil, kL, &ePOC8)
+var s6vg9 = f("NextToken", &iEW8R, nil, nil, ks, &e6vg9)
+var sqJGF = s(&iqJGF, &mqJGF, nil, kT, &eqJGF)
+var sIhmI = f("NextToken", &iEW8R, nil, &t50, ks, &eIhmI)
+var sZmjG = f("PageSize", &iW6iw, nil, &t51, ki, &eZmjG)
+var sxb8j = s(&ixb8j, &mxb8j, nil, kT, &exb8j)
+var sYrEv = f("DeliverabilityTestReports", &iaCHj, &maCHj, nil, kL, &eYrEv)
+var skjut = f("NextToken", &iEW8R, nil, nil, ks, &ekjut)
+var sCRiy = s(&iCRiy, &mCRiy, nil, kT, &eCRiy)
+var sOxLm = f("StartDate", &inIVj, nil, &t52, kt, &eOxLm)
+var sQ5Os = f("EndDate", &inIVj, nil, &t53, kt, &eQ5Os)
+var sZ54e = f("SubscribedDomain", &iG35W, nil, &t47, ks, &eZ54e)
+var sOwaz = f("NextToken", &iEW8R, nil, &t50, ks, &eOwaz)
+var szYQ5 = f("PageSize", &iW6iw, nil, &t51, ki, &ezYQ5)
+var sUUV3 = s(&iUUV3, &mUUV3, nil, kT, &eUUV3)
+var sakAW = f("DomainDeliverabilityCampaigns", &i9eod, &m9eod, nil, kL, &eakAW)
+var sA6NJ = f("NextToken", &iEW8R, nil, nil, ks, &eA6NJ)
+var sck1o = s(&ick1o, &mck1o, nil, kT, &eck1o)
+var sNd6G = f("NextToken", &iEW8R, nil, &t50, ks, &eNd6G)
+var ssb6O = f("PageSize", &iW6iw, nil, &t51, ki, &esb6O)
+var sPbw4 = s(&iPbw4, &mPbw4, nil, kT, &ePbw4)
+var sDTNh = f("EmailIdentities", &ipNCh, &mpNCh, nil, kL, &eDTNh)
+var sYsnM = f("NextToken", &iEW8R, nil, nil, ks, &eYsnM)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &i5dau, nil, &t54, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sEUzU = s(&iEUzU, &mEUzU, nil, kT, &eEUzU)
+var sBZZT = f("AutoWarmupEnabled", &iQWC1, nil, nil, kz, &eBZZT)
+var sVBft = s(&iVBft, nil, nil, kT, &eVBft)
+var sSCM3 = s(&iSCM3, &mSCM3, nil, kT, &eSCM3)
+var seZFA = f("SendingEnabled", &iQWC1, nil, nil, kz, &eeZFA)
+var s8mfj = s(&i8mfj, nil, nil, kT, &e8mfj)
+var s4aJn = s(&i4aJn, &m4aJn, nil, kT, &e4aJn)
+var sTdzw = f("ConfigurationSetName", &imrqU, nil, &t47, ks, &eTdzw)
+var sXQaq = f("TlsPolicy", &i43IG, &m43IG, nil, ke, &eXQaq)
+var saZjp = f("SendingPoolName", &imxZx, nil, nil, ks, &eaZjp)
+var saI6v = s(&iaI6v, nil, nil, kT, &eaI6v)
+var sPgTL = s(&iPgTL, &mPgTL, nil, kT, &ePgTL)
+var sjyra = f("ConfigurationSetName", &imrqU, nil, &t47, ks, &ejyra)
+var soxQO = f("ReputationMetricsEnabled", &iQWC1, nil, nil, kz, &eoxQO)
+var sTi8l = s(&iTi8l, nil, nil, kT, &eTi8l)
+var sZDNN = s(&iZDNN, &mZDNN, nil, kT, &eZDNN)
+var siWtp = f("ConfigurationSetName", &imrqU, nil, &t47, ks, &eiWtp)
+var sQpVg = f("SendingEnabled", &iQWC1, nil, nil, kz, &eQpVg)
+var s1zup = s(&i1zup, nil, nil, kT, &e1zup)
+var sUXwM = s(&iUXwM, &mUXwM, nil, kT, &eUXwM)
+var sax4O = f("ConfigurationSetName", &imrqU, nil, &t47, ks, &eax4O)
+var scIAB = f("CustomRedirectDomain", &inbNo, nil, nil, ks, &ecIAB)
+var szO3B = s(&izO3B, nil, nil, kT, &ezO3B)
+var sQyCs = s(&iQyCs, &mQyCs, nil, kT, &eQyCs)
+var slaUQ = f("Ip", &ivNFS, nil, &t47, ks, &elaUQ)
+var sRMNp = f("DestinationPoolName", &iENRl, nil, nil, ks, &eRMNp)
+var sDR3v = s(&iDR3v, nil, nil, kT, &eDR3v)
+var slsnN = s(&ilsnN, &mlsnN, nil, kT, &elsnN)
+var s2ji7 = f("Ip", &ivNFS, nil, &t47, ks, &e2ji7)
+var slMPZ = f("WarmupPercentage", &iOk2F, nil, nil, ki, &elMPZ)
+var siFiQ = s(&iiFiQ, nil, nil, kT, &eiFiQ)
+var sESj5 = s(&iESj5, &mESj5, nil, kT, &eESj5)
+var sUGXt = f("DashboardEnabled", &iQWC1, nil, nil, kz, &eUGXt)
+var sVxqr = f("SubscribedDomains", &ixQ1P, &mxQ1P, nil, kL, &eVxqr)
+var sN5DB = s(&iN5DB, nil, nil, kT, &eN5DB)
+var sLsAm = s(&iLsAm, &mLsAm, nil, kT, &eLsAm)
+var sqwGs = f("EmailIdentity", &izr08, nil, &t47, ks, &eqwGs)
+var sZ2Ck = f("SigningEnabled", &iQWC1, nil, nil, kz, &eZ2Ck)
+var sOZF3 = s(&iOZF3, nil, nil, kT, &eOZF3)
+var sXmlS = s(&iXmlS, &mXmlS, nil, kT, &eXmlS)
+var s3Cp4 = f("EmailIdentity", &izr08, nil, &t47, ks, &e3Cp4)
+var s1jIL = f("EmailForwardingEnabled", &iQWC1, nil, nil, kz, &e1jIL)
+var sMYA3 = s(&iMYA3, nil, nil, kT, &eMYA3)
+var sIbcQ = s(&iIbcQ, &mIbcQ, nil, kT, &eIbcQ)
+var s5p3x = f("EmailIdentity", &izr08, nil, &t47, ks, &e5p3x)
+var sBj4v = f("MailFromDomain", &i1cPY, nil, nil, ks, &eBj4v)
+var s6yNR = f("BehaviorOnMxFailure", &iY4TF, &mY4TF, nil, ke, &e6yNR)
+var s4uPz = s(&i4uPz, nil, nil, kT, &e4uPz)
+var sjqG6 = s(&ijqG6, &mjqG6, nil, kT, &ejqG6)
+var s4IWe = f("FromEmailAddress", &ijfig, nil, nil, ks, &e4IWe)
+var s5M9y = f("Destination", &iQg6S, &mQg6S, nil, kT, &e5M9y)
+var sCFVF = f("ReplyToAddresses", &iHxdR, &mHxdR, nil, kL, &eCFVF)
+var sU8Gy = f("FeedbackForwardingEmailAddress", &ijfig, nil, nil, ks, &eU8Gy)
+var so5ui = f("Content", &ioGvt, &moGvt, nil, kT, &eo5ui)
+var sxl6R = f("EmailTags", &i5EzC, &m5EzC, nil, kL, &exl6R)
+var sodlI = f("ConfigurationSetName", &imrqU, nil, nil, ks, &eodlI)
+var sqvP2 = s(&iqvP2, &mqvP2, nil, kT, &eqvP2)
+var sByqv = f("MessageId", &iF214, nil, nil, ks, &eByqv)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &i5dau, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &i5dau, nil, &t54, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t55, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sjX4F = s(&ijX4F, &mjX4F, nil, kT, &ejX4F)
+var smBM9 = f("ConfigurationSetName", &imrqU, nil, &t47, ks, &emBM9)
+var swtX4 = f("EventDestinationName", &i4TDP, nil, &t47, ks, &ewtX4)
+var sQd4g = f("EventDestination", &iqhN0, &mqhN0, nil, kT, &eQd4g)
+var s6oxy = s(&i6oxy, nil, nil, kT, &e6oxy)
+
+var CreateConfigurationSet = &s7FNA
+
+var CreateConfigurationSetEventDestination = &sGfUn
+
+var CreateDedicatedIpPool = &sld9G
+
+var CreateDeliverabilityTestReport = &sfKfV
+
+var CreateEmailIdentity = &spYGp
+
+var DeleteConfigurationSet = &sn5re
+
+var DeleteConfigurationSetEventDestination = &sYNbL
+
+var DeleteDedicatedIpPool = &sMaEu
+
+var DeleteEmailIdentity = &s5oUz
+
+var GetAccount = &s8vzU
+
+var GetBlacklistReports = &sEkuV
+
+var GetConfigurationSet = &s95UI
+
+var GetConfigurationSetEventDestinations = &srICU
+
+var GetDedicatedIp = &sPj0m
+
+var GetDedicatedIps = &sxMrv
+
+var GetDeliverabilityDashboardOptions = &s9pVZ
+
+var GetDeliverabilityTestReport = &svVya
+
+var GetDomainDeliverabilityCampaign = &s7tJC
+
+var GetDomainStatisticsReport = &sLUdS
+
+var GetEmailIdentity = &sxkzN
+
+var ListConfigurationSets = &sD6Wb
+
+var ListDedicatedIpPools = &s8vDy
+
+var ListDeliverabilityTestReports = &sIxL0
+
+var ListDomainDeliverabilityCampaigns = &sL71a
+
+var ListEmailIdentities = &sdAjV
+
+var ListTagsForResource = &sM9Sf
+
+var PutAccountDedicatedIpWarmupAttributes = &sApdH
+
+var PutAccountSendingAttributes = &si2ic
+
+var PutConfigurationSetDeliveryOptions = &sgqxI
+
+var PutConfigurationSetReputationOptions = &sXkTj
+
+var PutConfigurationSetSendingOptions = &shyQV
+
+var PutConfigurationSetTrackingOptions = &sgYww
+
+var PutDedicatedIpInPool = &sLHQf
+
+var PutDedicatedIpWarmupAttributes = &s54Tr
+
+var PutDeliverabilityDashboardOption = &sCmph
+
+var PutEmailIdentityDkimAttributes = &sG9Ao
+
+var PutEmailIdentityFeedbackAttributes = &sF9Re
+
+var PutEmailIdentityMailFromAttributes = &sw5zu
+
+var SendEmail = &sEqYX
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateConfigurationSetEventDestination = &s9Fv0
+
+var _AmazonPinpointEmailService = &siUV3
+
+var AccountSuspendedException = &s2gUR
+var AccountSuspendedException_message = &sON58
+
+var AlreadyExistsException = &sv1yG
+var AlreadyExistsException_message = &sKdGq
+
+var _AmazonResourceName = &s5dau
+
+var BadRequestException = &sfMKj
+var BadRequestException_message = &s1v8B
+
+var BehaviorOnMxFailure = &sY4TF
+var BehaviorOnMxFailure_USE_DEFAULT_VALUE = &sLqEn
+var BehaviorOnMxFailure_REJECT_MESSAGE = &syyTx
+
+var _BlacklistEntries = &sGY9i
+var _BlacklistEntries_member = &szjZJ
+
+var BlacklistEntry = &soTds
+var BlacklistEntry_RblName = &sSDEG
+var BlacklistEntry_ListingTime = &sTp9I
+var BlacklistEntry_Description = &sBRO0
+
+var _BlacklistingDescription = &snbOy
+
+var _BlacklistItemName = &sCGn4
+
+var _BlacklistItemNames = &sNpLt
+var _BlacklistItemNames_member = &shm7A
+
+var _BlacklistReport = &stHuw
+var _BlacklistReport_key = &ssY0F
+var _BlacklistReport_value = &s4Xid
+
+var Body = &shmYx
+var Body_Text = &sqxG8
+var Body_Html = &skRwt
+
+var _CampaignId = &sb1Eg
+
+var _Charset = &sU8lV
+
+var CloudWatchDestination = &sE4Xr
+var CloudWatchDestination_DimensionConfigurations = &s6GXo
+
+var CloudWatchDimensionConfiguration = &savsZ
+var CloudWatchDimensionConfiguration_DimensionName = &sg8vv
+var CloudWatchDimensionConfiguration_DimensionValueSource = &sGYgy
+var CloudWatchDimensionConfiguration_DefaultDimensionValue = &sWCyc
+
+var _CloudWatchDimensionConfigurations = &sbzL3
+var _CloudWatchDimensionConfigurations_member = &sEbKj
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_message = &sUGpQ
+
+var _ConfigurationSetName = &smrqU
+
+var _ConfigurationSetNameList = &s04S3
+var _ConfigurationSetNameList_member = &sngUv
+
+var Content = &sUEid
+var Content_Data = &sGtJW
+var Content_Charset = &s2owq
+
+var _CustomRedirectDomain = &snbNo
+
+var DailyVolume = &sqxSa
+var DailyVolume_StartDate = &sRRdz
+var DailyVolume_VolumeStatistics = &sjozB
+var DailyVolume_DomainIspPlacements = &sDb9U
+
+var _DailyVolumes = &sn05Q
+var _DailyVolumes_member = &sfFXh
+
+var DedicatedIp = &sTDBr
+var DedicatedIp_Ip = &sPZju
+var DedicatedIp_WarmupStatus = &s0J0G
+var DedicatedIp_WarmupPercentage = &sKg8e
+var DedicatedIp_PoolName = &snco3
+
+var _DedicatedIpList = &s6noB
+var _DedicatedIpList_member = &sKebQ
+
+var _DefaultDimensionValue = &sERDm
+
+var DeliverabilityDashboardAccountStatus = &sD5eS
+var DeliverabilityDashboardAccountStatus_ACTIVE = &sgs4B
+var DeliverabilityDashboardAccountStatus_PENDING_EXPIRATION = &sa6Wn
+var DeliverabilityDashboardAccountStatus_DISABLED = &szp1n
+
+var DeliverabilityTestReport = &sUS1U
+var DeliverabilityTestReport_ReportId = &sUY1W
+var DeliverabilityTestReport_ReportName = &sUgT3
+var DeliverabilityTestReport_Subject = &sJjfc
+var DeliverabilityTestReport_FromEmailAddress = &sCLmY
+var DeliverabilityTestReport_CreateDate = &s6fkZ
+var DeliverabilityTestReport_DeliverabilityTestStatus = &seMyC
+
+var _DeliverabilityTestReports = &saCHj
+var _DeliverabilityTestReports_member = &s0D6O
+
+var DeliverabilityTestStatus = &sCd4S
+var DeliverabilityTestStatus_IN_PROGRESS = &sQyF5
+var DeliverabilityTestStatus_COMPLETED = &sYsXb
+
+var _DeliverabilityTestSubject = &sIAmN
+
+var DeliveryOptions = &sAzk4
+var DeliveryOptions_TlsPolicy = &sPcPt
+var DeliveryOptions_SendingPoolName = &sbShJ
+
+var Destination = &sQg6S
+var Destination_ToAddresses = &sRdc0
+var Destination_CcAddresses = &sKjWr
+var Destination_BccAddresses = &sGFwT
+
+var _DimensionName = &sy29z
+
+var DimensionValueSource = &sYKpN
+var DimensionValueSource_MESSAGE_TAG = &soB3I
+var DimensionValueSource_EMAIL_HEADER = &sHi9X
+var DimensionValueSource_LINK_TAG = &sfJps
+
+var DkimAttributes = &snvMa
+var DkimAttributes_SigningEnabled = &sUmAK
+var DkimAttributes_Status = &siWm1
+var DkimAttributes_Tokens = &ssgqh
+
+var DkimStatus = &ssWnP
+var DkimStatus_PENDING = &sJyaQ
+var DkimStatus_SUCCESS = &sMYt5
+var DkimStatus_FAILED = &sRHqV
+var DkimStatus_TEMPORARY_FAILURE = &sMzkL
+var DkimStatus_NOT_STARTED = &sNDTp
+
+var _DnsToken = &sKeZU
+
+var _DnsTokenList = &shTyb
+var _DnsTokenList_member = &sKm4H
+
+var _Domain = &sG35W
+
+var DomainDeliverabilityCampaign = &sPxZD
+var DomainDeliverabilityCampaign_CampaignId = &sO97z
+var DomainDeliverabilityCampaign_ImageUrl = &sWwD5
+var DomainDeliverabilityCampaign_Subject = &s8lPY
+var DomainDeliverabilityCampaign_FromAddress = &sinUZ
+var DomainDeliverabilityCampaign_SendingIps = &shifj
+var DomainDeliverabilityCampaign_FirstSeenDateTime = &sy9dL
+var DomainDeliverabilityCampaign_LastSeenDateTime = &sd0E7
+var DomainDeliverabilityCampaign_InboxCount = &sehIt
+var DomainDeliverabilityCampaign_SpamCount = &sa14y
+var DomainDeliverabilityCampaign_ReadRate = &sCKMv
+var DomainDeliverabilityCampaign_DeleteRate = &sOJOO
+var DomainDeliverabilityCampaign_ReadDeleteRate = &sy6x4
+var DomainDeliverabilityCampaign_ProjectedVolume = &sfnGN
+var DomainDeliverabilityCampaign_Esps = &sYZ63
+
+var _DomainDeliverabilityCampaignList = &s9eod
+var _DomainDeliverabilityCampaignList_member = &sJGvZ
+
+var DomainDeliverabilityTrackingOption = &sinG1
+var DomainDeliverabilityTrackingOption_Domain = &sInQ0
+var DomainDeliverabilityTrackingOption_SubscriptionStartDate = &s2XVR
+var DomainDeliverabilityTrackingOption_InboxPlacementTrackingOption = &sRuWW
+
+var _DomainDeliverabilityTrackingOptions = &sxQ1P
+var _DomainDeliverabilityTrackingOptions_member = &s3uEN
+
+var DomainIspPlacement = &sR5Bc
+var DomainIspPlacement_IspName = &srHwa
+var DomainIspPlacement_InboxRawCount = &sgi7v
+var DomainIspPlacement_SpamRawCount = &sDtBS
+var DomainIspPlacement_InboxPercentage = &s6bIX
+var DomainIspPlacement_SpamPercentage = &sMLxy
+
+var _DomainIspPlacements = &sW1Cp
+var _DomainIspPlacements_member = &sU3eL
+
+var _EmailAddress = &sjfig
+
+var _EmailAddressList = &sHxdR
+var _EmailAddressList_member = &sgNnk
+
+var EmailContent = &soGvt
+var EmailContent_Simple = &s82yX
+var EmailContent_Raw = &s983X
+var EmailContent_Template = &s7wQA
+
+var _Enabled = &sQWC1
+
+var _ErrorMessage = &suPT3
+
+var _Esp = &sduOi
+
+var _Esps = &saC4d
+var _Esps_member = &sg3J3
+
+var EventDestination = &sYKp9
+var EventDestination_Name = &s0anH
+var EventDestination_Enabled = &s2SwQ
+var EventDestination_MatchingEventTypes = &sW5bT
+var EventDestination_KinesisFirehoseDestination = &szlTO
+var EventDestination_CloudWatchDestination = &s2sge
+var EventDestination_SnsDestination = &sKGc9
+var EventDestination_PinpointDestination = &s621s
+
+var EventDestinationDefinition = &sqhN0
+var EventDestinationDefinition_Enabled = &senbA
+var EventDestinationDefinition_MatchingEventTypes = &sscGM
+var EventDestinationDefinition_KinesisFirehoseDestination = &sj93J
+var EventDestinationDefinition_CloudWatchDestination = &s7nZJ
+var EventDestinationDefinition_SnsDestination = &s6tCs
+var EventDestinationDefinition_PinpointDestination = &sP4nv
+
+var _EventDestinationName = &s4TDP
+
+var _EventDestinations = &sOQYR
+var _EventDestinations_member = &sByyZ
+
+var EventType = &sTc7z
+var EventType_SEND = &s2o3O
+var EventType_REJECT = &sSsIJ
+var EventType_BOUNCE = &s9hAS
+var EventType_COMPLAINT = &s6K7S
+var EventType_DELIVERY = &sdkGC
+var EventType_OPEN = &s7Pr2
+var EventType_CLICK = &sZtFS
+var EventType_RENDERING_FAILURE = &sJOur
+
+var _EventTypes = &sSzWL
+var _EventTypes_member = &sIjKU
+
+var _GeneralEnforcementStatus = &sicum
+
+var _Identity = &szr08
+
+var IdentityInfo = &sro3i
+var IdentityInfo_IdentityType = &sdzdk
+var IdentityInfo_IdentityName = &sgtWo
+var IdentityInfo_SendingEnabled = &sdyVD
+
+var _IdentityInfoList = &spNCh
+var _IdentityInfoList_member = &sbJ2m
+
+var IdentityType = &sslOQ
+var IdentityType_EMAIL_ADDRESS = &sV6yf
+var IdentityType_DOMAIN = &snVmv
+var IdentityType_MANAGED_DOMAIN = &sXtOb
+
+var _ImageUrl = &sjIuK
+
+var InboxPlacementTrackingOption = &sFy8r
+var InboxPlacementTrackingOption_Global = &sFOYO
+var InboxPlacementTrackingOption_TrackedIsps = &so92i
+
+var _Ip = &svNFS
+
+var _IpList = &sQavK
+var _IpList_member = &sYWbW
+
+var _IspName = &sbYUi
+
+var _IspNameList = &sh2Z9
+var _IspNameList_member = &sZ4z3
+
+var IspPlacement = &sNVVX
+var IspPlacement_IspName = &s5Ozn
+var IspPlacement_PlacementStatistics = &sRwGm
+
+var _IspPlacements = &s2fxB
+var _IspPlacements_member = &syO8v
+
+var KinesisFirehoseDestination = &snxab
+var KinesisFirehoseDestination_IamRoleArn = &smSLD
+var KinesisFirehoseDestination_DeliveryStreamArn = &sKuOG
+
+var _LastFreshStart = &sPw1g
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _ListOfDedicatedIpPools = &s56IJ
+var _ListOfDedicatedIpPools_member = &sbE4V
+
+var MailFromAttributes = &sblMi
+var MailFromAttributes_MailFromDomain = &spBuX
+var MailFromAttributes_MailFromDomainStatus = &sP8ln
+var MailFromAttributes_BehaviorOnMxFailure = &sdEB5
+
+var _MailFromDomainName = &s1cPY
+
+var MailFromDomainNotVerifiedException = &sSr5r
+var MailFromDomainNotVerifiedException_message = &swN91
+
+var MailFromDomainStatus = &sW9fp
+var MailFromDomainStatus_PENDING = &s8SED
+var MailFromDomainStatus_SUCCESS = &shXrw
+var MailFromDomainStatus_FAILED = &sOXkV
+var MailFromDomainStatus_TEMPORARY_FAILURE = &sjq4B
+
+var _Max24HourSend = &sPuTb
+
+var _MaxItems = &sW6iw
+
+var _MaxSendRate = &sIJBj
+
+var Message = &s5Cct
+var Message_Subject = &sxq1T
+var Message_Body = &sazIC
+
+var _MessageContent = &s9yPr
+
+var _MessageData = &sGUtL
+
+var MessageRejected = &sNsuj
+var MessageRejected_message = &s5GN0
+
+var MessageTag = &s47JD
+var MessageTag_Name = &sctzu
+var MessageTag_Value = &sCtE3
+
+var _MessageTagList = &s5EzC
+var _MessageTagList_member = &sjOp7
+
+var _MessageTagName = &sksil
+
+var _MessageTagValue = &sytnY
+
+var _NextToken = &sEW8R
+
+var NotFoundException = &soXX2
+var NotFoundException_message = &sQXVR
+
+var _OutboundMessageId = &sF214
+
+var OverallVolume = &sdw3m
+var OverallVolume_VolumeStatistics = &suzhp
+var OverallVolume_ReadRatePercent = &stIv6
+var OverallVolume_DomainIspPlacements = &sjNYA
+
+var _Percentage = &sPEzu
+
+var _Percentage100Wrapper = &sOk2F
+
+var PinpointDestination = &sCmKg
+var PinpointDestination_ApplicationArn = &ssvzl
+
+var PlacementStatistics = &sYnJ5
+var PlacementStatistics_InboxPercentage = &svgFS
+var PlacementStatistics_SpamPercentage = &s8HMx
+var PlacementStatistics_MissingPercentage = &sGUEx
+var PlacementStatistics_SpfPercentage = &s6kBi
+var PlacementStatistics_DkimPercentage = &s7mXj
+
+var _PoolName = &sENRl
+
+var RawMessage = &sp3zN
+var RawMessage_Data = &sMrmp
+
+var _RawMessageData = &szTq6
+
+var _RblName = &swFkz
+
+var _ReportId = &sO798
+
+var _ReportName = &snepE
+
+var ReputationOptions = &s2X67
+var ReputationOptions_ReputationMetricsEnabled = &s9bxF
+var ReputationOptions_LastFreshStart = &sDDW0
+
+var SendingOptions = &sZ2Uf
+var SendingOptions_SendingEnabled = &sidub
+
+var SendingPausedException = &sp3G4
+var SendingPausedException_message = &swNvF
+
+var _SendingPoolName = &smxZx
+
+var SendQuota = &sFWjB
+var SendQuota_Max24HourSend = &sVhox
+var SendQuota_MaxSendRate = &sXOGR
+var SendQuota_SentLast24Hours = &sTT0i
+
+var _SentLast24Hours = &s6sZC
+
+var SnsDestination = &szEZe
+var SnsDestination_TopicArn = &sjTxm
+
+var _Subject = &s4NBK
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var Template = &sRpiC
+var Template_TemplateArn = &sB0B6
+var Template_TemplateData = &sjRvj
+
+var _TemplateArn = &sLgdn
+
+var _TemplateData = &soHLp
+
+var _Timestamp = &snIVj
+
+var TlsPolicy = &s43IG
+var TlsPolicy_REQUIRE = &smKEB
+var TlsPolicy_OPTIONAL = &sXkir
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_message = &sYs1K
+
+var TrackingOptions = &sP3pN
+var TrackingOptions_CustomRedirectDomain = &sPbH4
+
+var _Volume = &sJ2dI
+
+var VolumeStatistics = &sd0rd
+var VolumeStatistics_InboxRawCount = &sRnh2
+var VolumeStatistics_SpamRawCount = &sfGvO
+var VolumeStatistics_ProjectedInbox = &sF4Ql
+var VolumeStatistics_ProjectedSpam = &sb5wk
+
+var WarmupStatus = &s9NQS
+var WarmupStatus_IN_PROGRESS = &ssUDA
+var WarmupStatus_DONE = &sAWgG
+
+var CreateConfigurationSetEventDestinationRequest = &ssZQ9
+var CreateConfigurationSetEventDestinationRequest_ConfigurationSetName = &sEra4
+var CreateConfigurationSetEventDestinationRequest_EventDestinationName = &sVWzW
+var CreateConfigurationSetEventDestinationRequest_EventDestination = &s4oX8
+
+var CreateConfigurationSetEventDestinationResponse = &sdoXJ
+
+var CreateConfigurationSetRequest = &sQKa5
+var CreateConfigurationSetRequest_ConfigurationSetName = &shsEr
+var CreateConfigurationSetRequest_TrackingOptions = &sfbnI
+var CreateConfigurationSetRequest_DeliveryOptions = &sp6LX
+var CreateConfigurationSetRequest_ReputationOptions = &sFUH3
+var CreateConfigurationSetRequest_SendingOptions = &sm4Z1
+var CreateConfigurationSetRequest_Tags = &sBlVa
+
+var CreateConfigurationSetResponse = &s2lKI
+
+var CreateDedicatedIpPoolRequest = &sikiO
+var CreateDedicatedIpPoolRequest_PoolName = &shrBd
+var CreateDedicatedIpPoolRequest_Tags = &sZJtL
+
+var CreateDedicatedIpPoolResponse = &s4yeX
+
+var CreateDeliverabilityTestReportRequest = &swqwt
+var CreateDeliverabilityTestReportRequest_ReportName = &srhI7
+var CreateDeliverabilityTestReportRequest_FromEmailAddress = &sUV9u
+var CreateDeliverabilityTestReportRequest_Content = &ssnvs
+var CreateDeliverabilityTestReportRequest_Tags = &s7v8f
+
+var CreateDeliverabilityTestReportResponse = &sbO7H
+var CreateDeliverabilityTestReportResponse_ReportId = &s4POq
+var CreateDeliverabilityTestReportResponse_DeliverabilityTestStatus = &skNde
+
+var CreateEmailIdentityRequest = &s1o92
+var CreateEmailIdentityRequest_EmailIdentity = &sZTdq
+var CreateEmailIdentityRequest_Tags = &sNRQe
+
+var CreateEmailIdentityResponse = &sppXO
+var CreateEmailIdentityResponse_IdentityType = &sjq4z
+var CreateEmailIdentityResponse_VerifiedForSendingStatus = &s9foO
+var CreateEmailIdentityResponse_DkimAttributes = &sEsGw
+
+var DeleteConfigurationSetEventDestinationRequest = &s9cAc
+var DeleteConfigurationSetEventDestinationRequest_ConfigurationSetName = &sHBqK
+var DeleteConfigurationSetEventDestinationRequest_EventDestinationName = &szkIL
+
+var DeleteConfigurationSetEventDestinationResponse = &sNbh6
+
+var DeleteConfigurationSetRequest = &sjooB
+var DeleteConfigurationSetRequest_ConfigurationSetName = &sRmcm
+
+var DeleteConfigurationSetResponse = &s89MH
+
+var DeleteDedicatedIpPoolRequest = &sRonD
+var DeleteDedicatedIpPoolRequest_PoolName = &s7jtf
+
+var DeleteDedicatedIpPoolResponse = &sc5XK
+
+var DeleteEmailIdentityRequest = &siyZG
+var DeleteEmailIdentityRequest_EmailIdentity = &sh4AV
+
+var DeleteEmailIdentityResponse = &s1V6r
+
+var GetAccountRequest = &sLZBP
+
+var GetAccountResponse = &sSCAG
+var GetAccountResponse_SendQuota = &s5u2r
+var GetAccountResponse_SendingEnabled = &sjA6C
+var GetAccountResponse_DedicatedIpAutoWarmupEnabled = &scSsg
+var GetAccountResponse_EnforcementStatus = &s6Sb3
+var GetAccountResponse_ProductionAccessEnabled = &srcaw
+
+var GetBlacklistReportsRequest = &sxYhO
+var GetBlacklistReportsRequest_BlacklistItemNames = &s3WLJ
+
+var GetBlacklistReportsResponse = &sOleM
+var GetBlacklistReportsResponse_BlacklistReport = &sZU7v
+
+var GetConfigurationSetEventDestinationsRequest = &sHhay
+var GetConfigurationSetEventDestinationsRequest_ConfigurationSetName = &sZdOA
+
+var GetConfigurationSetEventDestinationsResponse = &s7zK3
+var GetConfigurationSetEventDestinationsResponse_EventDestinations = &sVPhA
+
+var GetConfigurationSetRequest = &sdXlm
+var GetConfigurationSetRequest_ConfigurationSetName = &sGcPo
+
+var GetConfigurationSetResponse = &s0zr6
+var GetConfigurationSetResponse_ConfigurationSetName = &sh4E9
+var GetConfigurationSetResponse_TrackingOptions = &sgmvU
+var GetConfigurationSetResponse_DeliveryOptions = &sIRYd
+var GetConfigurationSetResponse_ReputationOptions = &stz7D
+var GetConfigurationSetResponse_SendingOptions = &skKCj
+var GetConfigurationSetResponse_Tags = &s9n3G
+
+var GetDedicatedIpRequest = &sLRSS
+var GetDedicatedIpRequest_Ip = &s8CSu
+
+var GetDedicatedIpResponse = &scDsu
+var GetDedicatedIpResponse_DedicatedIp = &sumUi
+
+var GetDedicatedIpsRequest = &sStgc
+var GetDedicatedIpsRequest_PoolName = &sf9Ed
+var GetDedicatedIpsRequest_NextToken = &sU3Bu
+var GetDedicatedIpsRequest_PageSize = &sRjZK
+
+var GetDedicatedIpsResponse = &sAgKL
+var GetDedicatedIpsResponse_DedicatedIps = &sYfKO
+var GetDedicatedIpsResponse_NextToken = &saA8e
+
+var GetDeliverabilityDashboardOptionsRequest = &s24TJ
+
+var GetDeliverabilityDashboardOptionsResponse = &spjwg
+var GetDeliverabilityDashboardOptionsResponse_DashboardEnabled = &sGy3y
+var GetDeliverabilityDashboardOptionsResponse_SubscriptionExpiryDate = &sjfo0
+var GetDeliverabilityDashboardOptionsResponse_AccountStatus = &sgwDG
+var GetDeliverabilityDashboardOptionsResponse_ActiveSubscribedDomains = &sBHmz
+var GetDeliverabilityDashboardOptionsResponse_PendingExpirationSubscribedDomains = &s0Zr8
+
+var GetDeliverabilityTestReportRequest = &sntzP
+var GetDeliverabilityTestReportRequest_ReportId = &s6xbx
+
+var GetDeliverabilityTestReportResponse = &sReKT
+var GetDeliverabilityTestReportResponse_DeliverabilityTestReport = &sIwew
+var GetDeliverabilityTestReportResponse_OverallPlacement = &sIayk
+var GetDeliverabilityTestReportResponse_IspPlacements = &s5QhI
+var GetDeliverabilityTestReportResponse_Message = &s5X10
+var GetDeliverabilityTestReportResponse_Tags = &sOqkr
+
+var GetDomainDeliverabilityCampaignRequest = &sE7eq
+var GetDomainDeliverabilityCampaignRequest_CampaignId = &syD6N
+
+var GetDomainDeliverabilityCampaignResponse = &s4sbk
+var GetDomainDeliverabilityCampaignResponse_DomainDeliverabilityCampaign = &shZD2
+
+var GetDomainStatisticsReportRequest = &svDLu
+var GetDomainStatisticsReportRequest_Domain = &sjOXr
+var GetDomainStatisticsReportRequest_StartDate = &sBi3D
+var GetDomainStatisticsReportRequest_EndDate = &syx3F
+
+var GetDomainStatisticsReportResponse = &sinGz
+var GetDomainStatisticsReportResponse_OverallVolume = &s9XTD
+var GetDomainStatisticsReportResponse_DailyVolumes = &sCi5k
+
+var GetEmailIdentityRequest = &sgKYP
+var GetEmailIdentityRequest_EmailIdentity = &sdnAy
+
+var GetEmailIdentityResponse = &sONif
+var GetEmailIdentityResponse_IdentityType = &sVvF3
+var GetEmailIdentityResponse_FeedbackForwardingStatus = &snUEQ
+var GetEmailIdentityResponse_VerifiedForSendingStatus = &sDO2v
+var GetEmailIdentityResponse_DkimAttributes = &sp3lF
+var GetEmailIdentityResponse_MailFromAttributes = &sHJgr
+var GetEmailIdentityResponse_Tags = &sM2eP
+
+var ListConfigurationSetsRequest = &sr0gv
+var ListConfigurationSetsRequest_NextToken = &s4dQx
+var ListConfigurationSetsRequest_PageSize = &spHAe
+
+var ListConfigurationSetsResponse = &spDXN
+var ListConfigurationSetsResponse_ConfigurationSets = &sGoE6
+var ListConfigurationSetsResponse_NextToken = &sIzPq
+
+var ListDedicatedIpPoolsRequest = &siLrh
+var ListDedicatedIpPoolsRequest_NextToken = &skQMA
+var ListDedicatedIpPoolsRequest_PageSize = &slNnv
+
+var ListDedicatedIpPoolsResponse = &sNLtX
+var ListDedicatedIpPoolsResponse_DedicatedIpPools = &sPOC8
+var ListDedicatedIpPoolsResponse_NextToken = &s6vg9
+
+var ListDeliverabilityTestReportsRequest = &sqJGF
+var ListDeliverabilityTestReportsRequest_NextToken = &sIhmI
+var ListDeliverabilityTestReportsRequest_PageSize = &sZmjG
+
+var ListDeliverabilityTestReportsResponse = &sxb8j
+var ListDeliverabilityTestReportsResponse_DeliverabilityTestReports = &sYrEv
+var ListDeliverabilityTestReportsResponse_NextToken = &skjut
+
+var ListDomainDeliverabilityCampaignsRequest = &sCRiy
+var ListDomainDeliverabilityCampaignsRequest_StartDate = &sOxLm
+var ListDomainDeliverabilityCampaignsRequest_EndDate = &sQ5Os
+var ListDomainDeliverabilityCampaignsRequest_SubscribedDomain = &sZ54e
+var ListDomainDeliverabilityCampaignsRequest_NextToken = &sOwaz
+var ListDomainDeliverabilityCampaignsRequest_PageSize = &szYQ5
+
+var ListDomainDeliverabilityCampaignsResponse = &sUUV3
+var ListDomainDeliverabilityCampaignsResponse_DomainDeliverabilityCampaigns = &sakAW
+var ListDomainDeliverabilityCampaignsResponse_NextToken = &sA6NJ
+
+var ListEmailIdentitiesRequest = &sck1o
+var ListEmailIdentitiesRequest_NextToken = &sNd6G
+var ListEmailIdentitiesRequest_PageSize = &ssb6O
+
+var ListEmailIdentitiesResponse = &sPbw4
+var ListEmailIdentitiesResponse_EmailIdentities = &sDTNh
+var ListEmailIdentitiesResponse_NextToken = &sYsnM
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PutAccountDedicatedIpWarmupAttributesRequest = &sEUzU
+var PutAccountDedicatedIpWarmupAttributesRequest_AutoWarmupEnabled = &sBZZT
+
+var PutAccountDedicatedIpWarmupAttributesResponse = &sVBft
+
+var PutAccountSendingAttributesRequest = &sSCM3
+var PutAccountSendingAttributesRequest_SendingEnabled = &seZFA
+
+var PutAccountSendingAttributesResponse = &s8mfj
+
+var PutConfigurationSetDeliveryOptionsRequest = &s4aJn
+var PutConfigurationSetDeliveryOptionsRequest_ConfigurationSetName = &sTdzw
+var PutConfigurationSetDeliveryOptionsRequest_TlsPolicy = &sXQaq
+var PutConfigurationSetDeliveryOptionsRequest_SendingPoolName = &saZjp
+
+var PutConfigurationSetDeliveryOptionsResponse = &saI6v
+
+var PutConfigurationSetReputationOptionsRequest = &sPgTL
+var PutConfigurationSetReputationOptionsRequest_ConfigurationSetName = &sjyra
+var PutConfigurationSetReputationOptionsRequest_ReputationMetricsEnabled = &soxQO
+
+var PutConfigurationSetReputationOptionsResponse = &sTi8l
+
+var PutConfigurationSetSendingOptionsRequest = &sZDNN
+var PutConfigurationSetSendingOptionsRequest_ConfigurationSetName = &siWtp
+var PutConfigurationSetSendingOptionsRequest_SendingEnabled = &sQpVg
+
+var PutConfigurationSetSendingOptionsResponse = &s1zup
+
+var PutConfigurationSetTrackingOptionsRequest = &sUXwM
+var PutConfigurationSetTrackingOptionsRequest_ConfigurationSetName = &sax4O
+var PutConfigurationSetTrackingOptionsRequest_CustomRedirectDomain = &scIAB
+
+var PutConfigurationSetTrackingOptionsResponse = &szO3B
+
+var PutDedicatedIpInPoolRequest = &sQyCs
+var PutDedicatedIpInPoolRequest_Ip = &slaUQ
+var PutDedicatedIpInPoolRequest_DestinationPoolName = &sRMNp
+
+var PutDedicatedIpInPoolResponse = &sDR3v
+
+var PutDedicatedIpWarmupAttributesRequest = &slsnN
+var PutDedicatedIpWarmupAttributesRequest_Ip = &s2ji7
+var PutDedicatedIpWarmupAttributesRequest_WarmupPercentage = &slMPZ
+
+var PutDedicatedIpWarmupAttributesResponse = &siFiQ
+
+var PutDeliverabilityDashboardOptionRequest = &sESj5
+var PutDeliverabilityDashboardOptionRequest_DashboardEnabled = &sUGXt
+var PutDeliverabilityDashboardOptionRequest_SubscribedDomains = &sVxqr
+
+var PutDeliverabilityDashboardOptionResponse = &sN5DB
+
+var PutEmailIdentityDkimAttributesRequest = &sLsAm
+var PutEmailIdentityDkimAttributesRequest_EmailIdentity = &sqwGs
+var PutEmailIdentityDkimAttributesRequest_SigningEnabled = &sZ2Ck
+
+var PutEmailIdentityDkimAttributesResponse = &sOZF3
+
+var PutEmailIdentityFeedbackAttributesRequest = &sXmlS
+var PutEmailIdentityFeedbackAttributesRequest_EmailIdentity = &s3Cp4
+var PutEmailIdentityFeedbackAttributesRequest_EmailForwardingEnabled = &s1jIL
+
+var PutEmailIdentityFeedbackAttributesResponse = &sMYA3
+
+var PutEmailIdentityMailFromAttributesRequest = &sIbcQ
+var PutEmailIdentityMailFromAttributesRequest_EmailIdentity = &s5p3x
+var PutEmailIdentityMailFromAttributesRequest_MailFromDomain = &sBj4v
+var PutEmailIdentityMailFromAttributesRequest_BehaviorOnMxFailure = &s6yNR
+
+var PutEmailIdentityMailFromAttributesResponse = &s4uPz
+
+var SendEmailRequest = &sjqG6
+var SendEmailRequest_FromEmailAddress = &s4IWe
+var SendEmailRequest_Destination = &s5M9y
+var SendEmailRequest_ReplyToAddresses = &sCFVF
+var SendEmailRequest_FeedbackForwardingEmailAddress = &sU8Gy
+var SendEmailRequest_Content = &so5ui
+var SendEmailRequest_EmailTags = &sxl6R
+var SendEmailRequest_ConfigurationSetName = &sodlI
+
+var SendEmailResponse = &sqvP2
+var SendEmailResponse_MessageId = &sByqv
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateConfigurationSetEventDestinationRequest = &sjX4F
+var UpdateConfigurationSetEventDestinationRequest_ConfigurationSetName = &smBM9
+var UpdateConfigurationSetEventDestinationRequest_EventDestinationName = &swtX4
+var UpdateConfigurationSetEventDestinationRequest_EventDestination = &sQd4g
+
+var UpdateConfigurationSetEventDestinationResponse = &s6oxy
+
+var AmazonPinpointEmailService = &smithy.ServiceSchema{Schema: &siUV3, Version: "2018-07-26"}

@@ -7,1180 +7,589 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAcceptDomainTransferFromAnotherAwsAccount                     smithy.SchemaExtensions
-	eAssociateDelegationSignerToDomain                             smithy.SchemaExtensions
-	eCancelDomainTransferToAnotherAwsAccount                       smithy.SchemaExtensions
-	eCheckDomainAvailability                                       smithy.SchemaExtensions
-	eCheckDomainTransferability                                    smithy.SchemaExtensions
-	eDeleteDomain                                                  smithy.SchemaExtensions
-	eDeleteTagsForDomain                                           smithy.SchemaExtensions
-	eDisableDomainAutoRenew                                        smithy.SchemaExtensions
-	eDisableDomainTransferLock                                     smithy.SchemaExtensions
-	eDisassociateDelegationSignerFromDomain                        smithy.SchemaExtensions
-	eEnableDomainAutoRenew                                         smithy.SchemaExtensions
-	eEnableDomainTransferLock                                      smithy.SchemaExtensions
-	eGetContactReachabilityStatus                                  smithy.SchemaExtensions
-	eGetDomainDetail                                               smithy.SchemaExtensions
-	eGetDomainPrices                                               smithy.SchemaExtensions
-	eGetDomainSuggestions                                          smithy.SchemaExtensions
-	eGetOperationDetail                                            smithy.SchemaExtensions
-	eListDomains                                                   smithy.SchemaExtensions
-	eListOperations                                                smithy.SchemaExtensions
-	eListPrices                                                    smithy.SchemaExtensions
-	eListTagsForDomain                                             smithy.SchemaExtensions
-	ePushDomain                                                    smithy.SchemaExtensions
-	eRegisterDomain                                                smithy.SchemaExtensions
-	eRejectDomainTransferFromAnotherAwsAccount                     smithy.SchemaExtensions
-	eRenewDomain                                                   smithy.SchemaExtensions
-	eResendContactReachabilityEmail                                smithy.SchemaExtensions
-	eResendOperationAuthorization                                  smithy.SchemaExtensions
-	eRestoreDomain                                                 smithy.SchemaExtensions
-	eRetrieveDomainAuthCode                                        smithy.SchemaExtensions
-	eTransferDomain                                                smithy.SchemaExtensions
-	eTransferDomainToAnotherAwsAccount                             smithy.SchemaExtensions
-	eUpdateDomainContact                                           smithy.SchemaExtensions
-	eUpdateDomainContactPrivacy                                    smithy.SchemaExtensions
-	eUpdateDomainNameservers                                       smithy.SchemaExtensions
-	eUpdateTagsForDomain                                           smithy.SchemaExtensions
-	eViewBilling                                                   smithy.SchemaExtensions
-	e_Route53Domains_v20140515                                     smithy.SchemaExtensions
-	e_AccountId                                                    smithy.SchemaExtensions
-	e_AddressLine                                                  smithy.SchemaExtensions
-	eBillingRecord                                                 smithy.SchemaExtensions
-	eBillingRecord_DomainName                                      smithy.SchemaExtensions
-	eBillingRecord_Operation                                       smithy.SchemaExtensions
-	eBillingRecord_InvoiceId                                       smithy.SchemaExtensions
-	eBillingRecord_BillDate                                        smithy.SchemaExtensions
-	eBillingRecord_Price                                           smithy.SchemaExtensions
-	e_BillingRecords                                               smithy.SchemaExtensions
-	e_BillingRecords_member                                        smithy.SchemaExtensions
-	e_Boolean                                                      smithy.SchemaExtensions
-	e_City                                                         smithy.SchemaExtensions
-	eConsent                                                       smithy.SchemaExtensions
-	eConsent_MaxPrice                                              smithy.SchemaExtensions
-	eConsent_Currency                                              smithy.SchemaExtensions
-	e_ConsentPrice                                                 smithy.SchemaExtensions
-	eContactDetail                                                 smithy.SchemaExtensions
-	eContactDetail_FirstName                                       smithy.SchemaExtensions
-	eContactDetail_LastName                                        smithy.SchemaExtensions
-	eContactDetail_ContactType                                     smithy.SchemaExtensions
-	eContactDetail_OrganizationName                                smithy.SchemaExtensions
-	eContactDetail_AddressLine1                                    smithy.SchemaExtensions
-	eContactDetail_AddressLine2                                    smithy.SchemaExtensions
-	eContactDetail_City                                            smithy.SchemaExtensions
-	eContactDetail_State                                           smithy.SchemaExtensions
-	eContactDetail_CountryCode                                     smithy.SchemaExtensions
-	eContactDetail_ZipCode                                         smithy.SchemaExtensions
-	eContactDetail_PhoneNumber                                     smithy.SchemaExtensions
-	eContactDetail_Email                                           smithy.SchemaExtensions
-	eContactDetail_Fax                                             smithy.SchemaExtensions
-	eContactDetail_ExtraParams                                     smithy.SchemaExtensions
-	e_ContactName                                                  smithy.SchemaExtensions
-	e_ContactNumber                                                smithy.SchemaExtensions
-	eContactType                                                   smithy.SchemaExtensions
-	eContactType_PERSON                                            smithy.SchemaExtensions
-	eContactType_COMPANY                                           smithy.SchemaExtensions
-	eContactType_ASSOCIATION                                       smithy.SchemaExtensions
-	eContactType_PUBLIC_BODY                                       smithy.SchemaExtensions
-	eContactType_RESELLER                                          smithy.SchemaExtensions
-	eCountryCode                                                   smithy.SchemaExtensions
-	eCountryCode_AC                                                smithy.SchemaExtensions
-	eCountryCode_AD                                                smithy.SchemaExtensions
-	eCountryCode_AE                                                smithy.SchemaExtensions
-	eCountryCode_AF                                                smithy.SchemaExtensions
-	eCountryCode_AG                                                smithy.SchemaExtensions
-	eCountryCode_AI                                                smithy.SchemaExtensions
-	eCountryCode_AL                                                smithy.SchemaExtensions
-	eCountryCode_AM                                                smithy.SchemaExtensions
-	eCountryCode_AN                                                smithy.SchemaExtensions
-	eCountryCode_AO                                                smithy.SchemaExtensions
-	eCountryCode_AQ                                                smithy.SchemaExtensions
-	eCountryCode_AR                                                smithy.SchemaExtensions
-	eCountryCode_AS                                                smithy.SchemaExtensions
-	eCountryCode_AT                                                smithy.SchemaExtensions
-	eCountryCode_AU                                                smithy.SchemaExtensions
-	eCountryCode_AW                                                smithy.SchemaExtensions
-	eCountryCode_AX                                                smithy.SchemaExtensions
-	eCountryCode_AZ                                                smithy.SchemaExtensions
-	eCountryCode_BA                                                smithy.SchemaExtensions
-	eCountryCode_BB                                                smithy.SchemaExtensions
-	eCountryCode_BD                                                smithy.SchemaExtensions
-	eCountryCode_BE                                                smithy.SchemaExtensions
-	eCountryCode_BF                                                smithy.SchemaExtensions
-	eCountryCode_BG                                                smithy.SchemaExtensions
-	eCountryCode_BH                                                smithy.SchemaExtensions
-	eCountryCode_BI                                                smithy.SchemaExtensions
-	eCountryCode_BJ                                                smithy.SchemaExtensions
-	eCountryCode_BL                                                smithy.SchemaExtensions
-	eCountryCode_BM                                                smithy.SchemaExtensions
-	eCountryCode_BN                                                smithy.SchemaExtensions
-	eCountryCode_BO                                                smithy.SchemaExtensions
-	eCountryCode_BQ                                                smithy.SchemaExtensions
-	eCountryCode_BR                                                smithy.SchemaExtensions
-	eCountryCode_BS                                                smithy.SchemaExtensions
-	eCountryCode_BT                                                smithy.SchemaExtensions
-	eCountryCode_BV                                                smithy.SchemaExtensions
-	eCountryCode_BW                                                smithy.SchemaExtensions
-	eCountryCode_BY                                                smithy.SchemaExtensions
-	eCountryCode_BZ                                                smithy.SchemaExtensions
-	eCountryCode_CA                                                smithy.SchemaExtensions
-	eCountryCode_CC                                                smithy.SchemaExtensions
-	eCountryCode_CD                                                smithy.SchemaExtensions
-	eCountryCode_CF                                                smithy.SchemaExtensions
-	eCountryCode_CG                                                smithy.SchemaExtensions
-	eCountryCode_CH                                                smithy.SchemaExtensions
-	eCountryCode_CI                                                smithy.SchemaExtensions
-	eCountryCode_CK                                                smithy.SchemaExtensions
-	eCountryCode_CL                                                smithy.SchemaExtensions
-	eCountryCode_CM                                                smithy.SchemaExtensions
-	eCountryCode_CN                                                smithy.SchemaExtensions
-	eCountryCode_CO                                                smithy.SchemaExtensions
-	eCountryCode_CR                                                smithy.SchemaExtensions
-	eCountryCode_CU                                                smithy.SchemaExtensions
-	eCountryCode_CV                                                smithy.SchemaExtensions
-	eCountryCode_CW                                                smithy.SchemaExtensions
-	eCountryCode_CX                                                smithy.SchemaExtensions
-	eCountryCode_CY                                                smithy.SchemaExtensions
-	eCountryCode_CZ                                                smithy.SchemaExtensions
-	eCountryCode_DE                                                smithy.SchemaExtensions
-	eCountryCode_DJ                                                smithy.SchemaExtensions
-	eCountryCode_DK                                                smithy.SchemaExtensions
-	eCountryCode_DM                                                smithy.SchemaExtensions
-	eCountryCode_DO                                                smithy.SchemaExtensions
-	eCountryCode_DZ                                                smithy.SchemaExtensions
-	eCountryCode_EC                                                smithy.SchemaExtensions
-	eCountryCode_EE                                                smithy.SchemaExtensions
-	eCountryCode_EG                                                smithy.SchemaExtensions
-	eCountryCode_EH                                                smithy.SchemaExtensions
-	eCountryCode_ER                                                smithy.SchemaExtensions
-	eCountryCode_ES                                                smithy.SchemaExtensions
-	eCountryCode_ET                                                smithy.SchemaExtensions
-	eCountryCode_FI                                                smithy.SchemaExtensions
-	eCountryCode_FJ                                                smithy.SchemaExtensions
-	eCountryCode_FK                                                smithy.SchemaExtensions
-	eCountryCode_FM                                                smithy.SchemaExtensions
-	eCountryCode_FO                                                smithy.SchemaExtensions
-	eCountryCode_FR                                                smithy.SchemaExtensions
-	eCountryCode_GA                                                smithy.SchemaExtensions
-	eCountryCode_GB                                                smithy.SchemaExtensions
-	eCountryCode_GD                                                smithy.SchemaExtensions
-	eCountryCode_GE                                                smithy.SchemaExtensions
-	eCountryCode_GF                                                smithy.SchemaExtensions
-	eCountryCode_GG                                                smithy.SchemaExtensions
-	eCountryCode_GH                                                smithy.SchemaExtensions
-	eCountryCode_GI                                                smithy.SchemaExtensions
-	eCountryCode_GL                                                smithy.SchemaExtensions
-	eCountryCode_GM                                                smithy.SchemaExtensions
-	eCountryCode_GN                                                smithy.SchemaExtensions
-	eCountryCode_GP                                                smithy.SchemaExtensions
-	eCountryCode_GQ                                                smithy.SchemaExtensions
-	eCountryCode_GR                                                smithy.SchemaExtensions
-	eCountryCode_GS                                                smithy.SchemaExtensions
-	eCountryCode_GT                                                smithy.SchemaExtensions
-	eCountryCode_GU                                                smithy.SchemaExtensions
-	eCountryCode_GW                                                smithy.SchemaExtensions
-	eCountryCode_GY                                                smithy.SchemaExtensions
-	eCountryCode_HK                                                smithy.SchemaExtensions
-	eCountryCode_HM                                                smithy.SchemaExtensions
-	eCountryCode_HN                                                smithy.SchemaExtensions
-	eCountryCode_HR                                                smithy.SchemaExtensions
-	eCountryCode_HT                                                smithy.SchemaExtensions
-	eCountryCode_HU                                                smithy.SchemaExtensions
-	eCountryCode_ID                                                smithy.SchemaExtensions
-	eCountryCode_IE                                                smithy.SchemaExtensions
-	eCountryCode_IL                                                smithy.SchemaExtensions
-	eCountryCode_IM                                                smithy.SchemaExtensions
-	eCountryCode_IN                                                smithy.SchemaExtensions
-	eCountryCode_IO                                                smithy.SchemaExtensions
-	eCountryCode_IQ                                                smithy.SchemaExtensions
-	eCountryCode_IR                                                smithy.SchemaExtensions
-	eCountryCode_IS                                                smithy.SchemaExtensions
-	eCountryCode_IT                                                smithy.SchemaExtensions
-	eCountryCode_JE                                                smithy.SchemaExtensions
-	eCountryCode_JM                                                smithy.SchemaExtensions
-	eCountryCode_JO                                                smithy.SchemaExtensions
-	eCountryCode_JP                                                smithy.SchemaExtensions
-	eCountryCode_KE                                                smithy.SchemaExtensions
-	eCountryCode_KG                                                smithy.SchemaExtensions
-	eCountryCode_KH                                                smithy.SchemaExtensions
-	eCountryCode_KI                                                smithy.SchemaExtensions
-	eCountryCode_KM                                                smithy.SchemaExtensions
-	eCountryCode_KN                                                smithy.SchemaExtensions
-	eCountryCode_KP                                                smithy.SchemaExtensions
-	eCountryCode_KR                                                smithy.SchemaExtensions
-	eCountryCode_KW                                                smithy.SchemaExtensions
-	eCountryCode_KY                                                smithy.SchemaExtensions
-	eCountryCode_KZ                                                smithy.SchemaExtensions
-	eCountryCode_LA                                                smithy.SchemaExtensions
-	eCountryCode_LB                                                smithy.SchemaExtensions
-	eCountryCode_LC                                                smithy.SchemaExtensions
-	eCountryCode_LI                                                smithy.SchemaExtensions
-	eCountryCode_LK                                                smithy.SchemaExtensions
-	eCountryCode_LR                                                smithy.SchemaExtensions
-	eCountryCode_LS                                                smithy.SchemaExtensions
-	eCountryCode_LT                                                smithy.SchemaExtensions
-	eCountryCode_LU                                                smithy.SchemaExtensions
-	eCountryCode_LV                                                smithy.SchemaExtensions
-	eCountryCode_LY                                                smithy.SchemaExtensions
-	eCountryCode_MA                                                smithy.SchemaExtensions
-	eCountryCode_MC                                                smithy.SchemaExtensions
-	eCountryCode_MD                                                smithy.SchemaExtensions
-	eCountryCode_ME                                                smithy.SchemaExtensions
-	eCountryCode_MF                                                smithy.SchemaExtensions
-	eCountryCode_MG                                                smithy.SchemaExtensions
-	eCountryCode_MH                                                smithy.SchemaExtensions
-	eCountryCode_MK                                                smithy.SchemaExtensions
-	eCountryCode_ML                                                smithy.SchemaExtensions
-	eCountryCode_MM                                                smithy.SchemaExtensions
-	eCountryCode_MN                                                smithy.SchemaExtensions
-	eCountryCode_MO                                                smithy.SchemaExtensions
-	eCountryCode_MP                                                smithy.SchemaExtensions
-	eCountryCode_MQ                                                smithy.SchemaExtensions
-	eCountryCode_MR                                                smithy.SchemaExtensions
-	eCountryCode_MS                                                smithy.SchemaExtensions
-	eCountryCode_MT                                                smithy.SchemaExtensions
-	eCountryCode_MU                                                smithy.SchemaExtensions
-	eCountryCode_MV                                                smithy.SchemaExtensions
-	eCountryCode_MW                                                smithy.SchemaExtensions
-	eCountryCode_MX                                                smithy.SchemaExtensions
-	eCountryCode_MY                                                smithy.SchemaExtensions
-	eCountryCode_MZ                                                smithy.SchemaExtensions
-	eCountryCode_NA                                                smithy.SchemaExtensions
-	eCountryCode_NC                                                smithy.SchemaExtensions
-	eCountryCode_NE                                                smithy.SchemaExtensions
-	eCountryCode_NF                                                smithy.SchemaExtensions
-	eCountryCode_NG                                                smithy.SchemaExtensions
-	eCountryCode_NI                                                smithy.SchemaExtensions
-	eCountryCode_NL                                                smithy.SchemaExtensions
-	eCountryCode_NO                                                smithy.SchemaExtensions
-	eCountryCode_NP                                                smithy.SchemaExtensions
-	eCountryCode_NR                                                smithy.SchemaExtensions
-	eCountryCode_NU                                                smithy.SchemaExtensions
-	eCountryCode_NZ                                                smithy.SchemaExtensions
-	eCountryCode_OM                                                smithy.SchemaExtensions
-	eCountryCode_PA                                                smithy.SchemaExtensions
-	eCountryCode_PE                                                smithy.SchemaExtensions
-	eCountryCode_PF                                                smithy.SchemaExtensions
-	eCountryCode_PG                                                smithy.SchemaExtensions
-	eCountryCode_PH                                                smithy.SchemaExtensions
-	eCountryCode_PK                                                smithy.SchemaExtensions
-	eCountryCode_PL                                                smithy.SchemaExtensions
-	eCountryCode_PM                                                smithy.SchemaExtensions
-	eCountryCode_PN                                                smithy.SchemaExtensions
-	eCountryCode_PR                                                smithy.SchemaExtensions
-	eCountryCode_PS                                                smithy.SchemaExtensions
-	eCountryCode_PT                                                smithy.SchemaExtensions
-	eCountryCode_PW                                                smithy.SchemaExtensions
-	eCountryCode_PY                                                smithy.SchemaExtensions
-	eCountryCode_QA                                                smithy.SchemaExtensions
-	eCountryCode_RE                                                smithy.SchemaExtensions
-	eCountryCode_RO                                                smithy.SchemaExtensions
-	eCountryCode_RS                                                smithy.SchemaExtensions
-	eCountryCode_RU                                                smithy.SchemaExtensions
-	eCountryCode_RW                                                smithy.SchemaExtensions
-	eCountryCode_SA                                                smithy.SchemaExtensions
-	eCountryCode_SB                                                smithy.SchemaExtensions
-	eCountryCode_SC                                                smithy.SchemaExtensions
-	eCountryCode_SD                                                smithy.SchemaExtensions
-	eCountryCode_SE                                                smithy.SchemaExtensions
-	eCountryCode_SG                                                smithy.SchemaExtensions
-	eCountryCode_SH                                                smithy.SchemaExtensions
-	eCountryCode_SI                                                smithy.SchemaExtensions
-	eCountryCode_SJ                                                smithy.SchemaExtensions
-	eCountryCode_SK                                                smithy.SchemaExtensions
-	eCountryCode_SL                                                smithy.SchemaExtensions
-	eCountryCode_SM                                                smithy.SchemaExtensions
-	eCountryCode_SN                                                smithy.SchemaExtensions
-	eCountryCode_SO                                                smithy.SchemaExtensions
-	eCountryCode_SR                                                smithy.SchemaExtensions
-	eCountryCode_SS                                                smithy.SchemaExtensions
-	eCountryCode_ST                                                smithy.SchemaExtensions
-	eCountryCode_SV                                                smithy.SchemaExtensions
-	eCountryCode_SX                                                smithy.SchemaExtensions
-	eCountryCode_SY                                                smithy.SchemaExtensions
-	eCountryCode_SZ                                                smithy.SchemaExtensions
-	eCountryCode_TC                                                smithy.SchemaExtensions
-	eCountryCode_TD                                                smithy.SchemaExtensions
-	eCountryCode_TF                                                smithy.SchemaExtensions
-	eCountryCode_TG                                                smithy.SchemaExtensions
-	eCountryCode_TH                                                smithy.SchemaExtensions
-	eCountryCode_TJ                                                smithy.SchemaExtensions
-	eCountryCode_TK                                                smithy.SchemaExtensions
-	eCountryCode_TL                                                smithy.SchemaExtensions
-	eCountryCode_TM                                                smithy.SchemaExtensions
-	eCountryCode_TN                                                smithy.SchemaExtensions
-	eCountryCode_TO                                                smithy.SchemaExtensions
-	eCountryCode_TP                                                smithy.SchemaExtensions
-	eCountryCode_TR                                                smithy.SchemaExtensions
-	eCountryCode_TT                                                smithy.SchemaExtensions
-	eCountryCode_TV                                                smithy.SchemaExtensions
-	eCountryCode_TW                                                smithy.SchemaExtensions
-	eCountryCode_TZ                                                smithy.SchemaExtensions
-	eCountryCode_UA                                                smithy.SchemaExtensions
-	eCountryCode_UG                                                smithy.SchemaExtensions
-	eCountryCode_US                                                smithy.SchemaExtensions
-	eCountryCode_UY                                                smithy.SchemaExtensions
-	eCountryCode_UZ                                                smithy.SchemaExtensions
-	eCountryCode_VA                                                smithy.SchemaExtensions
-	eCountryCode_VC                                                smithy.SchemaExtensions
-	eCountryCode_VE                                                smithy.SchemaExtensions
-	eCountryCode_VG                                                smithy.SchemaExtensions
-	eCountryCode_VI                                                smithy.SchemaExtensions
-	eCountryCode_VN                                                smithy.SchemaExtensions
-	eCountryCode_VU                                                smithy.SchemaExtensions
-	eCountryCode_WF                                                smithy.SchemaExtensions
-	eCountryCode_WS                                                smithy.SchemaExtensions
-	eCountryCode_YE                                                smithy.SchemaExtensions
-	eCountryCode_YT                                                smithy.SchemaExtensions
-	eCountryCode_ZA                                                smithy.SchemaExtensions
-	eCountryCode_ZM                                                smithy.SchemaExtensions
-	eCountryCode_ZW                                                smithy.SchemaExtensions
-	e_Currency                                                     smithy.SchemaExtensions
-	e_CurrentExpiryYear                                            smithy.SchemaExtensions
-	e_DNSSec                                                       smithy.SchemaExtensions
-	eDnssecKey                                                     smithy.SchemaExtensions
-	eDnssecKey_Algorithm                                           smithy.SchemaExtensions
-	eDnssecKey_Flags                                               smithy.SchemaExtensions
-	eDnssecKey_PublicKey                                           smithy.SchemaExtensions
-	eDnssecKey_DigestType                                          smithy.SchemaExtensions
-	eDnssecKey_Digest                                              smithy.SchemaExtensions
-	eDnssecKey_KeyTag                                              smithy.SchemaExtensions
-	eDnssecKey_Id                                                  smithy.SchemaExtensions
-	e_DnssecKeyList                                                smithy.SchemaExtensions
-	e_DnssecKeyList_member                                         smithy.SchemaExtensions
-	eDnssecLimitExceeded                                           smithy.SchemaExtensions
-	eDnssecLimitExceeded_message                                   smithy.SchemaExtensions
-	e_DnssecPublicKey                                              smithy.SchemaExtensions
-	eDnssecSigningAttributes                                       smithy.SchemaExtensions
-	eDnssecSigningAttributes_Algorithm                             smithy.SchemaExtensions
-	eDnssecSigningAttributes_Flags                                 smithy.SchemaExtensions
-	eDnssecSigningAttributes_PublicKey                             smithy.SchemaExtensions
-	e_DomainAuthCode                                               smithy.SchemaExtensions
-	eDomainAvailability                                            smithy.SchemaExtensions
-	eDomainAvailability_AVAILABLE                                  smithy.SchemaExtensions
-	eDomainAvailability_AVAILABLE_RESERVED                         smithy.SchemaExtensions
-	eDomainAvailability_AVAILABLE_PREORDER                         smithy.SchemaExtensions
-	eDomainAvailability_UNAVAILABLE                                smithy.SchemaExtensions
-	eDomainAvailability_UNAVAILABLE_PREMIUM                        smithy.SchemaExtensions
-	eDomainAvailability_UNAVAILABLE_RESTRICTED                     smithy.SchemaExtensions
-	eDomainAvailability_RESERVED                                   smithy.SchemaExtensions
-	eDomainAvailability_DONT_KNOW                                  smithy.SchemaExtensions
-	eDomainAvailability_INVALID_NAME_FOR_TLD                       smithy.SchemaExtensions
-	eDomainAvailability_PENDING                                    smithy.SchemaExtensions
-	eDomainLimitExceeded                                           smithy.SchemaExtensions
-	eDomainLimitExceeded_message                                   smithy.SchemaExtensions
-	e_DomainName                                                   smithy.SchemaExtensions
-	eDomainPrice                                                   smithy.SchemaExtensions
-	eDomainPrice_Name                                              smithy.SchemaExtensions
-	eDomainPrice_RegistrationPrice                                 smithy.SchemaExtensions
-	eDomainPrice_TransferPrice                                     smithy.SchemaExtensions
-	eDomainPrice_RenewalPrice                                      smithy.SchemaExtensions
-	eDomainPrice_ChangeOwnershipPrice                              smithy.SchemaExtensions
-	eDomainPrice_RestorationPrice                                  smithy.SchemaExtensions
-	e_DomainPriceList                                              smithy.SchemaExtensions
-	e_DomainPriceList_member                                       smithy.SchemaExtensions
-	e_DomainPriceName                                              smithy.SchemaExtensions
-	e_DomainStatus                                                 smithy.SchemaExtensions
-	e_DomainStatusList                                             smithy.SchemaExtensions
-	e_DomainStatusList_member                                      smithy.SchemaExtensions
-	eDomainSuggestion                                              smithy.SchemaExtensions
-	eDomainSuggestion_DomainName                                   smithy.SchemaExtensions
-	eDomainSuggestion_Availability                                 smithy.SchemaExtensions
-	eDomainSuggestion_Price                                        smithy.SchemaExtensions
-	e_DomainSuggestionsList                                        smithy.SchemaExtensions
-	e_DomainSuggestionsList_member                                 smithy.SchemaExtensions
-	eDomainSummary                                                 smithy.SchemaExtensions
-	eDomainSummary_DomainName                                      smithy.SchemaExtensions
-	eDomainSummary_AutoRenew                                       smithy.SchemaExtensions
-	eDomainSummary_TransferLock                                    smithy.SchemaExtensions
-	eDomainSummary_Expiry                                          smithy.SchemaExtensions
-	e_DomainSummaryList                                            smithy.SchemaExtensions
-	e_DomainSummaryList_member                                     smithy.SchemaExtensions
-	eDomainTransferability                                         smithy.SchemaExtensions
-	eDomainTransferability_Transferable                            smithy.SchemaExtensions
-	eDuplicateRequest                                              smithy.SchemaExtensions
-	eDuplicateRequest_requestId                                    smithy.SchemaExtensions
-	eDuplicateRequest_message                                      smithy.SchemaExtensions
-	e_DurationInYears                                              smithy.SchemaExtensions
-	e_Email                                                        smithy.SchemaExtensions
-	e_ErrorMessage                                                 smithy.SchemaExtensions
-	eExtraParam                                                    smithy.SchemaExtensions
-	eExtraParam_Name                                               smithy.SchemaExtensions
-	eExtraParam_Value                                              smithy.SchemaExtensions
-	e_ExtraParamList                                               smithy.SchemaExtensions
-	e_ExtraParamList_member                                        smithy.SchemaExtensions
-	eExtraParamName                                                smithy.SchemaExtensions
-	eExtraParamName_DUNS_NUMBER                                    smithy.SchemaExtensions
-	eExtraParamName_BRAND_NUMBER                                   smithy.SchemaExtensions
-	eExtraParamName_BIRTH_DEPARTMENT                               smithy.SchemaExtensions
-	eExtraParamName_BIRTH_DATE_IN_YYYY_MM_DD                       smithy.SchemaExtensions
-	eExtraParamName_BIRTH_COUNTRY                                  smithy.SchemaExtensions
-	eExtraParamName_BIRTH_CITY                                     smithy.SchemaExtensions
-	eExtraParamName_DOCUMENT_NUMBER                                smithy.SchemaExtensions
-	eExtraParamName_AU_ID_NUMBER                                   smithy.SchemaExtensions
-	eExtraParamName_AU_ID_TYPE                                     smithy.SchemaExtensions
-	eExtraParamName_CA_LEGAL_TYPE                                  smithy.SchemaExtensions
-	eExtraParamName_CA_BUSINESS_ENTITY_TYPE                        smithy.SchemaExtensions
-	eExtraParamName_CA_LEGAL_REPRESENTATIVE                        smithy.SchemaExtensions
-	eExtraParamName_CA_LEGAL_REPRESENTATIVE_CAPACITY               smithy.SchemaExtensions
-	eExtraParamName_ES_IDENTIFICATION                              smithy.SchemaExtensions
-	eExtraParamName_ES_IDENTIFICATION_TYPE                         smithy.SchemaExtensions
-	eExtraParamName_ES_LEGAL_FORM                                  smithy.SchemaExtensions
-	eExtraParamName_FI_BUSINESS_NUMBER                             smithy.SchemaExtensions
-	eExtraParamName_ONWER_FI_ID_NUMBER                             smithy.SchemaExtensions
-	eExtraParamName_FI_NATIONALITY                                 smithy.SchemaExtensions
-	eExtraParamName_FI_ORGANIZATION_TYPE                           smithy.SchemaExtensions
-	eExtraParamName_IT_NATIONALITY                                 smithy.SchemaExtensions
-	eExtraParamName_IT_PIN                                         smithy.SchemaExtensions
-	eExtraParamName_IT_REGISTRANT_ENTITY_TYPE                      smithy.SchemaExtensions
-	eExtraParamName_RU_PASSPORT_DATA                               smithy.SchemaExtensions
-	eExtraParamName_SE_ID_NUMBER                                   smithy.SchemaExtensions
-	eExtraParamName_SG_ID_NUMBER                                   smithy.SchemaExtensions
-	eExtraParamName_VAT_NUMBER                                     smithy.SchemaExtensions
-	eExtraParamName_UK_CONTACT_TYPE                                smithy.SchemaExtensions
-	eExtraParamName_UK_COMPANY_NUMBER                              smithy.SchemaExtensions
-	eExtraParamName_EU_COUNTRY_OF_CITIZENSHIP                      smithy.SchemaExtensions
-	eExtraParamName_AU_PRIORITY_TOKEN                              smithy.SchemaExtensions
-	eExtraParamName_AU_ELIGIBILITY_TYPE                            smithy.SchemaExtensions
-	eExtraParamName_AU_POLICY_REASON                               smithy.SchemaExtensions
-	eExtraParamName_AU_REGISTRANT_NAME                             smithy.SchemaExtensions
-	e_ExtraParamValue                                              smithy.SchemaExtensions
-	e_FIAuthKey                                                    smithy.SchemaExtensions
-	eFilterCondition                                               smithy.SchemaExtensions
-	eFilterCondition_Name                                          smithy.SchemaExtensions
-	eFilterCondition_Operator                                      smithy.SchemaExtensions
-	eFilterCondition_Values                                        smithy.SchemaExtensions
-	e_FilterConditions                                             smithy.SchemaExtensions
-	e_FilterConditions_member                                      smithy.SchemaExtensions
-	e_GlueIp                                                       smithy.SchemaExtensions
-	e_GlueIpList                                                   smithy.SchemaExtensions
-	e_GlueIpList_member                                            smithy.SchemaExtensions
-	e_HostName                                                     smithy.SchemaExtensions
-	e_Integer                                                      smithy.SchemaExtensions
-	eInvalidInput                                                  smithy.SchemaExtensions
-	eInvalidInput_message                                          smithy.SchemaExtensions
-	e_InvoiceId                                                    smithy.SchemaExtensions
-	e_Label                                                        smithy.SchemaExtensions
-	e_LangCode                                                     smithy.SchemaExtensions
-	eListDomainsAttributeName                                      smithy.SchemaExtensions
-	eListDomainsAttributeName_DomainName                           smithy.SchemaExtensions
-	eListDomainsAttributeName_Expiry                               smithy.SchemaExtensions
-	eListOperationsSortAttributeName                               smithy.SchemaExtensions
-	eListOperationsSortAttributeName_SubmittedDate                 smithy.SchemaExtensions
-	e_ListPricesPageMaxItems                                       smithy.SchemaExtensions
-	e_Message                                                      smithy.SchemaExtensions
-	eNameserver                                                    smithy.SchemaExtensions
-	eNameserver_Name                                               smithy.SchemaExtensions
-	eNameserver_GlueIps                                            smithy.SchemaExtensions
-	e_NameserverList                                               smithy.SchemaExtensions
-	e_NameserverList_member                                        smithy.SchemaExtensions
-	e_NullableInteger                                              smithy.SchemaExtensions
-	e_OperationId                                                  smithy.SchemaExtensions
-	eOperationLimitExceeded                                        smithy.SchemaExtensions
-	eOperationLimitExceeded_message                                smithy.SchemaExtensions
-	eOperationStatus                                               smithy.SchemaExtensions
-	eOperationStatus_SUBMITTED                                     smithy.SchemaExtensions
-	eOperationStatus_IN_PROGRESS                                   smithy.SchemaExtensions
-	eOperationStatus_ERROR                                         smithy.SchemaExtensions
-	eOperationStatus_SUCCESSFUL                                    smithy.SchemaExtensions
-	eOperationStatus_FAILED                                        smithy.SchemaExtensions
-	e_OperationStatusList                                          smithy.SchemaExtensions
-	e_OperationStatusList_member                                   smithy.SchemaExtensions
-	eOperationSummary                                              smithy.SchemaExtensions
-	eOperationSummary_OperationId                                  smithy.SchemaExtensions
-	eOperationSummary_Status                                       smithy.SchemaExtensions
-	eOperationSummary_Type                                         smithy.SchemaExtensions
-	eOperationSummary_SubmittedDate                                smithy.SchemaExtensions
-	eOperationSummary_DomainName                                   smithy.SchemaExtensions
-	eOperationSummary_Message                                      smithy.SchemaExtensions
-	eOperationSummary_StatusFlag                                   smithy.SchemaExtensions
-	eOperationSummary_LastUpdatedDate                              smithy.SchemaExtensions
-	e_OperationSummaryList                                         smithy.SchemaExtensions
-	e_OperationSummaryList_member                                  smithy.SchemaExtensions
-	eOperationType                                                 smithy.SchemaExtensions
-	eOperationType_REGISTER_DOMAIN                                 smithy.SchemaExtensions
-	eOperationType_DELETE_DOMAIN                                   smithy.SchemaExtensions
-	eOperationType_TRANSFER_IN_DOMAIN                              smithy.SchemaExtensions
-	eOperationType_UPDATE_DOMAIN_CONTACT                           smithy.SchemaExtensions
-	eOperationType_UPDATE_NAMESERVER                               smithy.SchemaExtensions
-	eOperationType_CHANGE_PRIVACY_PROTECTION                       smithy.SchemaExtensions
-	eOperationType_DOMAIN_LOCK                                     smithy.SchemaExtensions
-	eOperationType_ENABLE_AUTORENEW                                smithy.SchemaExtensions
-	eOperationType_DISABLE_AUTORENEW                               smithy.SchemaExtensions
-	eOperationType_ADD_DNSSEC                                      smithy.SchemaExtensions
-	eOperationType_REMOVE_DNSSEC                                   smithy.SchemaExtensions
-	eOperationType_EXPIRE_DOMAIN                                   smithy.SchemaExtensions
-	eOperationType_TRANSFER_OUT_DOMAIN                             smithy.SchemaExtensions
-	eOperationType_CHANGE_DOMAIN_OWNER                             smithy.SchemaExtensions
-	eOperationType_RENEW_DOMAIN                                    smithy.SchemaExtensions
-	eOperationType_PUSH_DOMAIN                                     smithy.SchemaExtensions
-	eOperationType_INTERNAL_TRANSFER_OUT_DOMAIN                    smithy.SchemaExtensions
-	eOperationType_INTERNAL_TRANSFER_IN_DOMAIN                     smithy.SchemaExtensions
-	eOperationType_RELEASE_TO_GANDI                                smithy.SchemaExtensions
-	eOperationType_TRANSFER_ON_RENEW                               smithy.SchemaExtensions
-	eOperationType_RESTORE_DOMAIN                                  smithy.SchemaExtensions
-	e_OperationTypeList                                            smithy.SchemaExtensions
-	e_OperationTypeList_member                                     smithy.SchemaExtensions
-	eOperator                                                      smithy.SchemaExtensions
-	eOperator_LE                                                   smithy.SchemaExtensions
-	eOperator_GE                                                   smithy.SchemaExtensions
-	eOperator_BEGINS_WITH                                          smithy.SchemaExtensions
-	e_PageMarker                                                   smithy.SchemaExtensions
-	e_PageMaxItems                                                 smithy.SchemaExtensions
-	e_Password                                                     smithy.SchemaExtensions
-	e_Price                                                        smithy.SchemaExtensions
-	ePriceType                                                     smithy.SchemaExtensions
-	ePriceType_STANDARD                                            smithy.SchemaExtensions
-	ePriceType_REGISTRY_PREMIUM                                    smithy.SchemaExtensions
-	ePriceWithCurrency                                             smithy.SchemaExtensions
-	ePriceWithCurrency_Price                                       smithy.SchemaExtensions
-	ePriceWithCurrency_Currency                                    smithy.SchemaExtensions
-	ePriceWithCurrency_PriceType                                   smithy.SchemaExtensions
-	eReachabilityStatus                                            smithy.SchemaExtensions
-	eReachabilityStatus_PENDING                                    smithy.SchemaExtensions
-	eReachabilityStatus_DONE                                       smithy.SchemaExtensions
-	eReachabilityStatus_EXPIRED                                    smithy.SchemaExtensions
-	e_RegistrarName                                                smithy.SchemaExtensions
-	e_RegistrarUrl                                                 smithy.SchemaExtensions
-	e_RegistrarWhoIsServer                                         smithy.SchemaExtensions
-	e_RegistryDomainId                                             smithy.SchemaExtensions
-	e_RequestId                                                    smithy.SchemaExtensions
-	e_Reseller                                                     smithy.SchemaExtensions
-	eSortCondition                                                 smithy.SchemaExtensions
-	eSortCondition_Name                                            smithy.SchemaExtensions
-	eSortCondition_SortOrder                                       smithy.SchemaExtensions
-	eSortOrder                                                     smithy.SchemaExtensions
-	eSortOrder_ASC                                                 smithy.SchemaExtensions
-	eSortOrder_DESC                                                smithy.SchemaExtensions
-	e_State                                                        smithy.SchemaExtensions
-	eStatusFlag                                                    smithy.SchemaExtensions
-	eStatusFlag_PENDING_ACCEPTANCE                                 smithy.SchemaExtensions
-	eStatusFlag_PENDING_CUSTOMER_ACTION                            smithy.SchemaExtensions
-	eStatusFlag_PENDING_AUTHORIZATION                              smithy.SchemaExtensions
-	eStatusFlag_PENDING_PAYMENT_VERIFICATION                       smithy.SchemaExtensions
-	eStatusFlag_PENDING_SUPPORT_CASE                               smithy.SchemaExtensions
-	e_String                                                       smithy.SchemaExtensions
-	eTag                                                           smithy.SchemaExtensions
-	eTag_Key                                                       smithy.SchemaExtensions
-	eTag_Value                                                     smithy.SchemaExtensions
-	e_TagKey                                                       smithy.SchemaExtensions
-	e_TagKeyList                                                   smithy.SchemaExtensions
-	e_TagKeyList_member                                            smithy.SchemaExtensions
-	e_TagList                                                      smithy.SchemaExtensions
-	e_TagList_member                                               smithy.SchemaExtensions
-	e_TagValue                                                     smithy.SchemaExtensions
-	e_Timestamp                                                    smithy.SchemaExtensions
-	eTLDInMaintenance                                              smithy.SchemaExtensions
-	eTLDInMaintenance_message                                      smithy.SchemaExtensions
-	eTLDInMaintenance_tld                                          smithy.SchemaExtensions
-	e_TldName                                                      smithy.SchemaExtensions
-	eTLDRulesViolation                                             smithy.SchemaExtensions
-	eTLDRulesViolation_message                                     smithy.SchemaExtensions
-	eTransferable                                                  smithy.SchemaExtensions
-	eTransferable_TRANSFERABLE                                     smithy.SchemaExtensions
-	eTransferable_UNTRANSFERABLE                                   smithy.SchemaExtensions
-	eTransferable_DONT_KNOW                                        smithy.SchemaExtensions
-	eTransferable_DOMAIN_IN_OWN_ACCOUNT                            smithy.SchemaExtensions
-	eTransferable_DOMAIN_IN_ANOTHER_ACCOUNT                        smithy.SchemaExtensions
-	eTransferable_PREMIUM_DOMAIN                                   smithy.SchemaExtensions
-	eTransferable_PENDING                                          smithy.SchemaExtensions
-	eUnsupportedTLD                                                smithy.SchemaExtensions
-	eUnsupportedTLD_message                                        smithy.SchemaExtensions
-	e_Value                                                        smithy.SchemaExtensions
-	e_Values                                                       smithy.SchemaExtensions
-	e_Values_member                                                smithy.SchemaExtensions
-	e_ZipCode                                                      smithy.SchemaExtensions
-	eAcceptDomainTransferFromAnotherAwsAccountRequest              smithy.SchemaExtensions
-	eAcceptDomainTransferFromAnotherAwsAccountRequest_DomainName   smithy.SchemaExtensions
-	eAcceptDomainTransferFromAnotherAwsAccountRequest_Password     smithy.SchemaExtensions
-	eAcceptDomainTransferFromAnotherAwsAccountResponse             smithy.SchemaExtensions
-	eAcceptDomainTransferFromAnotherAwsAccountResponse_OperationId smithy.SchemaExtensions
-	eAssociateDelegationSignerToDomainRequest                      smithy.SchemaExtensions
-	eAssociateDelegationSignerToDomainRequest_DomainName           smithy.SchemaExtensions
-	eAssociateDelegationSignerToDomainRequest_SigningAttributes    smithy.SchemaExtensions
-	eAssociateDelegationSignerToDomainResponse                     smithy.SchemaExtensions
-	eAssociateDelegationSignerToDomainResponse_OperationId         smithy.SchemaExtensions
-	eCancelDomainTransferToAnotherAwsAccountRequest                smithy.SchemaExtensions
-	eCancelDomainTransferToAnotherAwsAccountRequest_DomainName     smithy.SchemaExtensions
-	eCancelDomainTransferToAnotherAwsAccountResponse               smithy.SchemaExtensions
-	eCancelDomainTransferToAnotherAwsAccountResponse_OperationId   smithy.SchemaExtensions
-	eCheckDomainAvailabilityRequest                                smithy.SchemaExtensions
-	eCheckDomainAvailabilityRequest_DomainName                     smithy.SchemaExtensions
-	eCheckDomainAvailabilityRequest_IdnLangCode                    smithy.SchemaExtensions
-	eCheckDomainAvailabilityResponse                               smithy.SchemaExtensions
-	eCheckDomainAvailabilityResponse_Availability                  smithy.SchemaExtensions
-	eCheckDomainAvailabilityResponse_Price                         smithy.SchemaExtensions
-	eCheckDomainTransferabilityRequest                             smithy.SchemaExtensions
-	eCheckDomainTransferabilityRequest_DomainName                  smithy.SchemaExtensions
-	eCheckDomainTransferabilityRequest_AuthCode                    smithy.SchemaExtensions
-	eCheckDomainTransferabilityResponse                            smithy.SchemaExtensions
-	eCheckDomainTransferabilityResponse_Transferability            smithy.SchemaExtensions
-	eCheckDomainTransferabilityResponse_Message                    smithy.SchemaExtensions
-	eCheckDomainTransferabilityResponse_Price                      smithy.SchemaExtensions
-	eDeleteDomainRequest                                           smithy.SchemaExtensions
-	eDeleteDomainRequest_DomainName                                smithy.SchemaExtensions
-	eDeleteDomainResponse                                          smithy.SchemaExtensions
-	eDeleteDomainResponse_OperationId                              smithy.SchemaExtensions
-	eDeleteTagsForDomainRequest                                    smithy.SchemaExtensions
-	eDeleteTagsForDomainRequest_DomainName                         smithy.SchemaExtensions
-	eDeleteTagsForDomainRequest_TagsToDelete                       smithy.SchemaExtensions
-	eDeleteTagsForDomainResponse                                   smithy.SchemaExtensions
-	eDisableDomainAutoRenewRequest                                 smithy.SchemaExtensions
-	eDisableDomainAutoRenewRequest_DomainName                      smithy.SchemaExtensions
-	eDisableDomainAutoRenewResponse                                smithy.SchemaExtensions
-	eDisableDomainTransferLockRequest                              smithy.SchemaExtensions
-	eDisableDomainTransferLockRequest_DomainName                   smithy.SchemaExtensions
-	eDisableDomainTransferLockResponse                             smithy.SchemaExtensions
-	eDisableDomainTransferLockResponse_OperationId                 smithy.SchemaExtensions
-	eDisassociateDelegationSignerFromDomainRequest                 smithy.SchemaExtensions
-	eDisassociateDelegationSignerFromDomainRequest_DomainName      smithy.SchemaExtensions
-	eDisassociateDelegationSignerFromDomainRequest_Id              smithy.SchemaExtensions
-	eDisassociateDelegationSignerFromDomainResponse                smithy.SchemaExtensions
-	eDisassociateDelegationSignerFromDomainResponse_OperationId    smithy.SchemaExtensions
-	eEnableDomainAutoRenewRequest                                  smithy.SchemaExtensions
-	eEnableDomainAutoRenewRequest_DomainName                       smithy.SchemaExtensions
-	eEnableDomainAutoRenewResponse                                 smithy.SchemaExtensions
-	eEnableDomainTransferLockRequest                               smithy.SchemaExtensions
-	eEnableDomainTransferLockRequest_DomainName                    smithy.SchemaExtensions
-	eEnableDomainTransferLockResponse                              smithy.SchemaExtensions
-	eEnableDomainTransferLockResponse_OperationId                  smithy.SchemaExtensions
-	eGetContactReachabilityStatusRequest                           smithy.SchemaExtensions
-	eGetContactReachabilityStatusRequest_domainName                smithy.SchemaExtensions
-	eGetContactReachabilityStatusResponse                          smithy.SchemaExtensions
-	eGetContactReachabilityStatusResponse_domainName               smithy.SchemaExtensions
-	eGetContactReachabilityStatusResponse_status                   smithy.SchemaExtensions
-	eGetDomainDetailRequest                                        smithy.SchemaExtensions
-	eGetDomainDetailRequest_DomainName                             smithy.SchemaExtensions
-	eGetDomainDetailResponse                                       smithy.SchemaExtensions
-	eGetDomainDetailResponse_DomainName                            smithy.SchemaExtensions
-	eGetDomainDetailResponse_Nameservers                           smithy.SchemaExtensions
-	eGetDomainDetailResponse_AutoRenew                             smithy.SchemaExtensions
-	eGetDomainDetailResponse_AdminContact                          smithy.SchemaExtensions
-	eGetDomainDetailResponse_RegistrantContact                     smithy.SchemaExtensions
-	eGetDomainDetailResponse_TechContact                           smithy.SchemaExtensions
-	eGetDomainDetailResponse_AdminPrivacy                          smithy.SchemaExtensions
-	eGetDomainDetailResponse_RegistrantPrivacy                     smithy.SchemaExtensions
-	eGetDomainDetailResponse_TechPrivacy                           smithy.SchemaExtensions
-	eGetDomainDetailResponse_RegistrarName                         smithy.SchemaExtensions
-	eGetDomainDetailResponse_WhoIsServer                           smithy.SchemaExtensions
-	eGetDomainDetailResponse_RegistrarUrl                          smithy.SchemaExtensions
-	eGetDomainDetailResponse_AbuseContactEmail                     smithy.SchemaExtensions
-	eGetDomainDetailResponse_AbuseContactPhone                     smithy.SchemaExtensions
-	eGetDomainDetailResponse_RegistryDomainId                      smithy.SchemaExtensions
-	eGetDomainDetailResponse_CreationDate                          smithy.SchemaExtensions
-	eGetDomainDetailResponse_UpdatedDate                           smithy.SchemaExtensions
-	eGetDomainDetailResponse_ExpirationDate                        smithy.SchemaExtensions
-	eGetDomainDetailResponse_Reseller                              smithy.SchemaExtensions
-	eGetDomainDetailResponse_DnsSec                                smithy.SchemaExtensions
-	eGetDomainDetailResponse_StatusList                            smithy.SchemaExtensions
-	eGetDomainDetailResponse_DnssecKeys                            smithy.SchemaExtensions
-	eGetDomainDetailResponse_BillingContact                        smithy.SchemaExtensions
-	eGetDomainDetailResponse_BillingPrivacy                        smithy.SchemaExtensions
-	eGetDomainPricesRequest                                        smithy.SchemaExtensions
-	eGetDomainPricesRequest_DomainName                             smithy.SchemaExtensions
-	eGetDomainPricesResponse                                       smithy.SchemaExtensions
-	eGetDomainPricesResponse_DomainPrice                           smithy.SchemaExtensions
-	eGetDomainSuggestionsRequest                                   smithy.SchemaExtensions
-	eGetDomainSuggestionsRequest_DomainName                        smithy.SchemaExtensions
-	eGetDomainSuggestionsRequest_SuggestionCount                   smithy.SchemaExtensions
-	eGetDomainSuggestionsRequest_OnlyAvailable                     smithy.SchemaExtensions
-	eGetDomainSuggestionsRequest_OnlyStandardPrices                smithy.SchemaExtensions
-	eGetDomainSuggestionsResponse                                  smithy.SchemaExtensions
-	eGetDomainSuggestionsResponse_SuggestionsList                  smithy.SchemaExtensions
-	eGetOperationDetailRequest                                     smithy.SchemaExtensions
-	eGetOperationDetailRequest_OperationId                         smithy.SchemaExtensions
-	eGetOperationDetailResponse                                    smithy.SchemaExtensions
-	eGetOperationDetailResponse_OperationId                        smithy.SchemaExtensions
-	eGetOperationDetailResponse_Status                             smithy.SchemaExtensions
-	eGetOperationDetailResponse_Message                            smithy.SchemaExtensions
-	eGetOperationDetailResponse_DomainName                         smithy.SchemaExtensions
-	eGetOperationDetailResponse_Type                               smithy.SchemaExtensions
-	eGetOperationDetailResponse_SubmittedDate                      smithy.SchemaExtensions
-	eGetOperationDetailResponse_LastUpdatedDate                    smithy.SchemaExtensions
-	eGetOperationDetailResponse_StatusFlag                         smithy.SchemaExtensions
-	eListDomainsRequest                                            smithy.SchemaExtensions
-	eListDomainsRequest_FilterConditions                           smithy.SchemaExtensions
-	eListDomainsRequest_SortCondition                              smithy.SchemaExtensions
-	eListDomainsRequest_Marker                                     smithy.SchemaExtensions
-	eListDomainsRequest_MaxItems                                   smithy.SchemaExtensions
-	eListDomainsResponse                                           smithy.SchemaExtensions
-	eListDomainsResponse_Domains                                   smithy.SchemaExtensions
-	eListDomainsResponse_NextPageMarker                            smithy.SchemaExtensions
-	eListOperationsRequest                                         smithy.SchemaExtensions
-	eListOperationsRequest_SubmittedSince                          smithy.SchemaExtensions
-	eListOperationsRequest_Marker                                  smithy.SchemaExtensions
-	eListOperationsRequest_MaxItems                                smithy.SchemaExtensions
-	eListOperationsRequest_Status                                  smithy.SchemaExtensions
-	eListOperationsRequest_Type                                    smithy.SchemaExtensions
-	eListOperationsRequest_SortBy                                  smithy.SchemaExtensions
-	eListOperationsRequest_SortOrder                               smithy.SchemaExtensions
-	eListOperationsResponse                                        smithy.SchemaExtensions
-	eListOperationsResponse_Operations                             smithy.SchemaExtensions
-	eListOperationsResponse_NextPageMarker                         smithy.SchemaExtensions
-	eListPricesRequest                                             smithy.SchemaExtensions
-	eListPricesRequest_Tld                                         smithy.SchemaExtensions
-	eListPricesRequest_Marker                                      smithy.SchemaExtensions
-	eListPricesRequest_MaxItems                                    smithy.SchemaExtensions
-	eListPricesResponse                                            smithy.SchemaExtensions
-	eListPricesResponse_Prices                                     smithy.SchemaExtensions
-	eListPricesResponse_NextPageMarker                             smithy.SchemaExtensions
-	eListTagsForDomainRequest                                      smithy.SchemaExtensions
-	eListTagsForDomainRequest_DomainName                           smithy.SchemaExtensions
-	eListTagsForDomainResponse                                     smithy.SchemaExtensions
-	eListTagsForDomainResponse_TagList                             smithy.SchemaExtensions
-	ePushDomainRequest                                             smithy.SchemaExtensions
-	ePushDomainRequest_DomainName                                  smithy.SchemaExtensions
-	ePushDomainRequest_Target                                      smithy.SchemaExtensions
-	eRegisterDomainRequest                                         smithy.SchemaExtensions
-	eRegisterDomainRequest_DomainName                              smithy.SchemaExtensions
-	eRegisterDomainRequest_IdnLangCode                             smithy.SchemaExtensions
-	eRegisterDomainRequest_DurationInYears                         smithy.SchemaExtensions
-	eRegisterDomainRequest_AutoRenew                               smithy.SchemaExtensions
-	eRegisterDomainRequest_AdminContact                            smithy.SchemaExtensions
-	eRegisterDomainRequest_RegistrantContact                       smithy.SchemaExtensions
-	eRegisterDomainRequest_TechContact                             smithy.SchemaExtensions
-	eRegisterDomainRequest_PrivacyProtectAdminContact              smithy.SchemaExtensions
-	eRegisterDomainRequest_PrivacyProtectRegistrantContact         smithy.SchemaExtensions
-	eRegisterDomainRequest_PrivacyProtectTechContact               smithy.SchemaExtensions
-	eRegisterDomainRequest_BillingContact                          smithy.SchemaExtensions
-	eRegisterDomainRequest_PrivacyProtectBillingContact            smithy.SchemaExtensions
-	eRegisterDomainRequest_Consent                                 smithy.SchemaExtensions
-	eRegisterDomainResponse                                        smithy.SchemaExtensions
-	eRegisterDomainResponse_OperationId                            smithy.SchemaExtensions
-	eRejectDomainTransferFromAnotherAwsAccountRequest              smithy.SchemaExtensions
-	eRejectDomainTransferFromAnotherAwsAccountRequest_DomainName   smithy.SchemaExtensions
-	eRejectDomainTransferFromAnotherAwsAccountResponse             smithy.SchemaExtensions
-	eRejectDomainTransferFromAnotherAwsAccountResponse_OperationId smithy.SchemaExtensions
-	eRenewDomainRequest                                            smithy.SchemaExtensions
-	eRenewDomainRequest_DomainName                                 smithy.SchemaExtensions
-	eRenewDomainRequest_DurationInYears                            smithy.SchemaExtensions
-	eRenewDomainRequest_CurrentExpiryYear                          smithy.SchemaExtensions
-	eRenewDomainRequest_Consent                                    smithy.SchemaExtensions
-	eRenewDomainResponse                                           smithy.SchemaExtensions
-	eRenewDomainResponse_OperationId                               smithy.SchemaExtensions
-	eResendContactReachabilityEmailRequest                         smithy.SchemaExtensions
-	eResendContactReachabilityEmailRequest_domainName              smithy.SchemaExtensions
-	eResendContactReachabilityEmailResponse                        smithy.SchemaExtensions
-	eResendContactReachabilityEmailResponse_domainName             smithy.SchemaExtensions
-	eResendContactReachabilityEmailResponse_emailAddress           smithy.SchemaExtensions
-	eResendContactReachabilityEmailResponse_isAlreadyVerified      smithy.SchemaExtensions
-	eResendOperationAuthorizationRequest                           smithy.SchemaExtensions
-	eResendOperationAuthorizationRequest_OperationId               smithy.SchemaExtensions
-	eRestoreDomainRequest                                          smithy.SchemaExtensions
-	eRestoreDomainRequest_DomainName                               smithy.SchemaExtensions
-	eRestoreDomainRequest_Consent                                  smithy.SchemaExtensions
-	eRestoreDomainResponse                                         smithy.SchemaExtensions
-	eRestoreDomainResponse_OperationId                             smithy.SchemaExtensions
-	eRetrieveDomainAuthCodeRequest                                 smithy.SchemaExtensions
-	eRetrieveDomainAuthCodeRequest_DomainName                      smithy.SchemaExtensions
-	eRetrieveDomainAuthCodeResponse                                smithy.SchemaExtensions
-	eRetrieveDomainAuthCodeResponse_AuthCode                       smithy.SchemaExtensions
-	eTransferDomainRequest                                         smithy.SchemaExtensions
-	eTransferDomainRequest_DomainName                              smithy.SchemaExtensions
-	eTransferDomainRequest_IdnLangCode                             smithy.SchemaExtensions
-	eTransferDomainRequest_DurationInYears                         smithy.SchemaExtensions
-	eTransferDomainRequest_Nameservers                             smithy.SchemaExtensions
-	eTransferDomainRequest_AuthCode                                smithy.SchemaExtensions
-	eTransferDomainRequest_AutoRenew                               smithy.SchemaExtensions
-	eTransferDomainRequest_AdminContact                            smithy.SchemaExtensions
-	eTransferDomainRequest_RegistrantContact                       smithy.SchemaExtensions
-	eTransferDomainRequest_TechContact                             smithy.SchemaExtensions
-	eTransferDomainRequest_PrivacyProtectAdminContact              smithy.SchemaExtensions
-	eTransferDomainRequest_PrivacyProtectRegistrantContact         smithy.SchemaExtensions
-	eTransferDomainRequest_PrivacyProtectTechContact               smithy.SchemaExtensions
-	eTransferDomainRequest_BillingContact                          smithy.SchemaExtensions
-	eTransferDomainRequest_PrivacyProtectBillingContact            smithy.SchemaExtensions
-	eTransferDomainRequest_Consent                                 smithy.SchemaExtensions
-	eTransferDomainResponse                                        smithy.SchemaExtensions
-	eTransferDomainResponse_OperationId                            smithy.SchemaExtensions
-	eTransferDomainToAnotherAwsAccountRequest                      smithy.SchemaExtensions
-	eTransferDomainToAnotherAwsAccountRequest_DomainName           smithy.SchemaExtensions
-	eTransferDomainToAnotherAwsAccountRequest_AccountId            smithy.SchemaExtensions
-	eTransferDomainToAnotherAwsAccountResponse                     smithy.SchemaExtensions
-	eTransferDomainToAnotherAwsAccountResponse_OperationId         smithy.SchemaExtensions
-	eTransferDomainToAnotherAwsAccountResponse_Password            smithy.SchemaExtensions
-	eUpdateDomainContactRequest                                    smithy.SchemaExtensions
-	eUpdateDomainContactRequest_DomainName                         smithy.SchemaExtensions
-	eUpdateDomainContactRequest_AdminContact                       smithy.SchemaExtensions
-	eUpdateDomainContactRequest_RegistrantContact                  smithy.SchemaExtensions
-	eUpdateDomainContactRequest_TechContact                        smithy.SchemaExtensions
-	eUpdateDomainContactRequest_Consent                            smithy.SchemaExtensions
-	eUpdateDomainContactRequest_BillingContact                     smithy.SchemaExtensions
-	eUpdateDomainContactResponse                                   smithy.SchemaExtensions
-	eUpdateDomainContactResponse_OperationId                       smithy.SchemaExtensions
-	eUpdateDomainContactPrivacyRequest                             smithy.SchemaExtensions
-	eUpdateDomainContactPrivacyRequest_DomainName                  smithy.SchemaExtensions
-	eUpdateDomainContactPrivacyRequest_AdminPrivacy                smithy.SchemaExtensions
-	eUpdateDomainContactPrivacyRequest_RegistrantPrivacy           smithy.SchemaExtensions
-	eUpdateDomainContactPrivacyRequest_TechPrivacy                 smithy.SchemaExtensions
-	eUpdateDomainContactPrivacyRequest_BillingPrivacy              smithy.SchemaExtensions
-	eUpdateDomainContactPrivacyResponse                            smithy.SchemaExtensions
-	eUpdateDomainContactPrivacyResponse_OperationId                smithy.SchemaExtensions
-	eUpdateDomainNameserversRequest                                smithy.SchemaExtensions
-	eUpdateDomainNameserversRequest_DomainName                     smithy.SchemaExtensions
-	eUpdateDomainNameserversRequest_FIAuthKey                      smithy.SchemaExtensions
-	eUpdateDomainNameserversRequest_Nameservers                    smithy.SchemaExtensions
-	eUpdateDomainNameserversResponse                               smithy.SchemaExtensions
-	eUpdateDomainNameserversResponse_OperationId                   smithy.SchemaExtensions
-	eUpdateTagsForDomainRequest                                    smithy.SchemaExtensions
-	eUpdateTagsForDomainRequest_DomainName                         smithy.SchemaExtensions
-	eUpdateTagsForDomainRequest_TagsToUpdate                       smithy.SchemaExtensions
-	eUpdateTagsForDomainResponse                                   smithy.SchemaExtensions
-	eViewBillingRequest                                            smithy.SchemaExtensions
-	eViewBillingRequest_Start                                      smithy.SchemaExtensions
-	eViewBillingRequest_End                                        smithy.SchemaExtensions
-	eViewBillingRequest_Marker                                     smithy.SchemaExtensions
-	eViewBillingRequest_MaxItems                                   smithy.SchemaExtensions
-	eViewBillingResponse                                           smithy.SchemaExtensions
-	eViewBillingResponse_NextPageMarker                            smithy.SchemaExtensions
-	eViewBillingResponse_BillingRecords                            smithy.SchemaExtensions
+const ns = "com.amazonaws.route53domains"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAcceptDomainTransferFromAnotherAwsAccount         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "AcceptDomainTransferFromAnotherAwsAccount"}
-	iAssociateDelegationSignerToDomain                 = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "AssociateDelegationSignerToDomain"}
-	iCancelDomainTransferToAnotherAwsAccount           = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "CancelDomainTransferToAnotherAwsAccount"}
-	iCheckDomainAvailability                           = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "CheckDomainAvailability"}
-	iCheckDomainTransferability                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "CheckDomainTransferability"}
-	iDeleteDomain                                      = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DeleteDomain"}
-	iDeleteTagsForDomain                               = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DeleteTagsForDomain"}
-	iDisableDomainAutoRenew                            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DisableDomainAutoRenew"}
-	iDisableDomainTransferLock                         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DisableDomainTransferLock"}
-	iDisassociateDelegationSignerFromDomain            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DisassociateDelegationSignerFromDomain"}
-	iEnableDomainAutoRenew                             = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "EnableDomainAutoRenew"}
-	iEnableDomainTransferLock                          = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "EnableDomainTransferLock"}
-	iGetContactReachabilityStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GetContactReachabilityStatus"}
-	iGetDomainDetail                                   = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GetDomainDetail"}
-	iGetDomainPrices                                   = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GetDomainPrices"}
-	iGetDomainSuggestions                              = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GetDomainSuggestions"}
-	iGetOperationDetail                                = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GetOperationDetail"}
-	iListDomains                                       = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ListDomains"}
-	iListOperations                                    = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ListOperations"}
-	iListPrices                                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ListPrices"}
-	iListTagsForDomain                                 = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ListTagsForDomain"}
-	iPushDomain                                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "PushDomain"}
-	iRegisterDomain                                    = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RegisterDomain"}
-	iRejectDomainTransferFromAnotherAwsAccount         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RejectDomainTransferFromAnotherAwsAccount"}
-	iRenewDomain                                       = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RenewDomain"}
-	iResendContactReachabilityEmail                    = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ResendContactReachabilityEmail"}
-	iResendOperationAuthorization                      = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ResendOperationAuthorization"}
-	iRestoreDomain                                     = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RestoreDomain"}
-	iRetrieveDomainAuthCode                            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RetrieveDomainAuthCode"}
-	iTransferDomain                                    = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "TransferDomain"}
-	iTransferDomainToAnotherAwsAccount                 = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "TransferDomainToAnotherAwsAccount"}
-	iUpdateDomainContact                               = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "UpdateDomainContact"}
-	iUpdateDomainContactPrivacy                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "UpdateDomainContactPrivacy"}
-	iUpdateDomainNameservers                           = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "UpdateDomainNameservers"}
-	iUpdateTagsForDomain                               = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "UpdateTagsForDomain"}
-	iViewBilling                                       = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ViewBilling"}
-	i_Route53Domains_v20140515                         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Route53Domains_v20140515"}
-	i_AccountId                                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "AccountId"}
-	i_AddressLine                                      = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "AddressLine"}
-	iBillingRecord                                     = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "BillingRecord"}
-	i_BillingRecords                                   = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "BillingRecords"}
-	i_Boolean                                          = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Boolean"}
-	i_City                                             = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "City"}
-	iConsent                                           = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Consent"}
-	i_ConsentPrice                                     = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ConsentPrice"}
-	iContactDetail                                     = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ContactDetail"}
-	i_ContactName                                      = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ContactName"}
-	i_ContactNumber                                    = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ContactNumber"}
-	iContactType                                       = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ContactType"}
-	iCountryCode                                       = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "CountryCode"}
-	i_Currency                                         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Currency"}
-	i_CurrentExpiryYear                                = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "CurrentExpiryYear"}
-	i_DNSSec                                           = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DNSSec"}
-	iDnssecKey                                         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DnssecKey"}
-	i_DnssecKeyList                                    = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DnssecKeyList"}
-	iDnssecLimitExceeded                               = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DnssecLimitExceeded"}
-	i_DnssecPublicKey                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DnssecPublicKey"}
-	iDnssecSigningAttributes                           = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DnssecSigningAttributes"}
-	i_DomainAuthCode                                   = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DomainAuthCode"}
-	iDomainAvailability                                = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DomainAvailability"}
-	iDomainLimitExceeded                               = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DomainLimitExceeded"}
-	i_DomainName                                       = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DomainName"}
-	iDomainPrice                                       = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DomainPrice"}
-	i_DomainPriceList                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DomainPriceList"}
-	i_DomainPriceName                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DomainPriceName"}
-	i_DomainStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DomainStatus"}
-	i_DomainStatusList                                 = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DomainStatusList"}
-	iDomainSuggestion                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DomainSuggestion"}
-	i_DomainSuggestionsList                            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DomainSuggestionsList"}
-	iDomainSummary                                     = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DomainSummary"}
-	i_DomainSummaryList                                = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DomainSummaryList"}
-	iDomainTransferability                             = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DomainTransferability"}
-	iDuplicateRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DuplicateRequest"}
-	i_DurationInYears                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DurationInYears"}
-	i_Email                                            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Email"}
-	i_ErrorMessage                                     = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ErrorMessage"}
-	iExtraParam                                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ExtraParam"}
-	i_ExtraParamList                                   = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ExtraParamList"}
-	iExtraParamName                                    = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ExtraParamName"}
-	i_ExtraParamValue                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ExtraParamValue"}
-	i_FIAuthKey                                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "FIAuthKey"}
-	iFilterCondition                                   = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "FilterCondition"}
-	i_FilterConditions                                 = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "FilterConditions"}
-	i_GlueIp                                           = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GlueIp"}
-	i_GlueIpList                                       = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GlueIpList"}
-	i_HostName                                         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "HostName"}
-	i_Integer                                          = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Integer"}
-	iInvalidInput                                      = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "InvalidInput"}
-	i_InvoiceId                                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "InvoiceId"}
-	i_Label                                            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Label"}
-	i_LangCode                                         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "LangCode"}
-	iListDomainsAttributeName                          = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ListDomainsAttributeName"}
-	iListOperationsSortAttributeName                   = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ListOperationsSortAttributeName"}
-	i_ListPricesPageMaxItems                           = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ListPricesPageMaxItems"}
-	i_Message                                          = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Message"}
-	iNameserver                                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Nameserver"}
-	i_NameserverList                                   = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "NameserverList"}
-	i_NullableInteger                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "NullableInteger"}
-	i_OperationId                                      = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "OperationId"}
-	iOperationLimitExceeded                            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "OperationLimitExceeded"}
-	iOperationStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "OperationStatus"}
-	i_OperationStatusList                              = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "OperationStatusList"}
-	iOperationSummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "OperationSummary"}
-	i_OperationSummaryList                             = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "OperationSummaryList"}
-	iOperationType                                     = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "OperationType"}
-	i_OperationTypeList                                = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "OperationTypeList"}
-	iOperator                                          = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Operator"}
-	i_PageMarker                                       = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "PageMarker"}
-	i_PageMaxItems                                     = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "PageMaxItems"}
-	i_Password                                         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Password"}
-	i_Price                                            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Price"}
-	iPriceType                                         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "PriceType"}
-	iPriceWithCurrency                                 = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "PriceWithCurrency"}
-	iReachabilityStatus                                = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ReachabilityStatus"}
-	i_RegistrarName                                    = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RegistrarName"}
-	i_RegistrarUrl                                     = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RegistrarUrl"}
-	i_RegistrarWhoIsServer                             = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RegistrarWhoIsServer"}
-	i_RegistryDomainId                                 = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RegistryDomainId"}
-	i_RequestId                                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RequestId"}
-	i_Reseller                                         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Reseller"}
-	iSortCondition                                     = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "SortCondition"}
-	iSortOrder                                         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "SortOrder"}
-	i_State                                            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "State"}
-	iStatusFlag                                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "StatusFlag"}
-	i_String                                           = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "String"}
-	iTag                                               = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Tag"}
-	i_TagKey                                           = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "TagKey"}
-	i_TagKeyList                                       = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "TagKeyList"}
-	i_TagList                                          = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "TagList"}
-	i_TagValue                                         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "TagValue"}
-	i_Timestamp                                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Timestamp"}
-	iTLDInMaintenance                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "TLDInMaintenance"}
-	i_TldName                                          = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "TldName"}
-	iTLDRulesViolation                                 = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "TLDRulesViolation"}
-	iTransferable                                      = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Transferable"}
-	iUnsupportedTLD                                    = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "UnsupportedTLD"}
-	i_Value                                            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Value"}
-	i_Values                                           = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "Values"}
-	i_ZipCode                                          = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ZipCode"}
-	iAcceptDomainTransferFromAnotherAwsAccountRequest  = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "AcceptDomainTransferFromAnotherAwsAccountRequest"}
-	iAcceptDomainTransferFromAnotherAwsAccountResponse = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "AcceptDomainTransferFromAnotherAwsAccountResponse"}
-	iAssociateDelegationSignerToDomainRequest          = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "AssociateDelegationSignerToDomainRequest"}
-	iAssociateDelegationSignerToDomainResponse         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "AssociateDelegationSignerToDomainResponse"}
-	iCancelDomainTransferToAnotherAwsAccountRequest    = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "CancelDomainTransferToAnotherAwsAccountRequest"}
-	iCancelDomainTransferToAnotherAwsAccountResponse   = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "CancelDomainTransferToAnotherAwsAccountResponse"}
-	iCheckDomainAvailabilityRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "CheckDomainAvailabilityRequest"}
-	iCheckDomainAvailabilityResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "CheckDomainAvailabilityResponse"}
-	iCheckDomainTransferabilityRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "CheckDomainTransferabilityRequest"}
-	iCheckDomainTransferabilityResponse                = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "CheckDomainTransferabilityResponse"}
-	iDeleteDomainRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DeleteDomainRequest"}
-	iDeleteDomainResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DeleteDomainResponse"}
-	iDeleteTagsForDomainRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DeleteTagsForDomainRequest"}
-	iDeleteTagsForDomainResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DeleteTagsForDomainResponse"}
-	iDisableDomainAutoRenewRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DisableDomainAutoRenewRequest"}
-	iDisableDomainAutoRenewResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DisableDomainAutoRenewResponse"}
-	iDisableDomainTransferLockRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DisableDomainTransferLockRequest"}
-	iDisableDomainTransferLockResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DisableDomainTransferLockResponse"}
-	iDisassociateDelegationSignerFromDomainRequest     = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DisassociateDelegationSignerFromDomainRequest"}
-	iDisassociateDelegationSignerFromDomainResponse    = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "DisassociateDelegationSignerFromDomainResponse"}
-	iEnableDomainAutoRenewRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "EnableDomainAutoRenewRequest"}
-	iEnableDomainAutoRenewResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "EnableDomainAutoRenewResponse"}
-	iEnableDomainTransferLockRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "EnableDomainTransferLockRequest"}
-	iEnableDomainTransferLockResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "EnableDomainTransferLockResponse"}
-	iGetContactReachabilityStatusRequest               = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GetContactReachabilityStatusRequest"}
-	iGetContactReachabilityStatusResponse              = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GetContactReachabilityStatusResponse"}
-	iGetDomainDetailRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GetDomainDetailRequest"}
-	iGetDomainDetailResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GetDomainDetailResponse"}
-	iGetDomainPricesRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GetDomainPricesRequest"}
-	iGetDomainPricesResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GetDomainPricesResponse"}
-	iGetDomainSuggestionsRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GetDomainSuggestionsRequest"}
-	iGetDomainSuggestionsResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GetDomainSuggestionsResponse"}
-	iGetOperationDetailRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GetOperationDetailRequest"}
-	iGetOperationDetailResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "GetOperationDetailResponse"}
-	iListDomainsRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ListDomainsRequest"}
-	iListDomainsResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ListDomainsResponse"}
-	iListOperationsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ListOperationsRequest"}
-	iListOperationsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ListOperationsResponse"}
-	iListPricesRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ListPricesRequest"}
-	iListPricesResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ListPricesResponse"}
-	iListTagsForDomainRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ListTagsForDomainRequest"}
-	iListTagsForDomainResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ListTagsForDomainResponse"}
-	iPushDomainRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "PushDomainRequest"}
-	iRegisterDomainRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RegisterDomainRequest"}
-	iRegisterDomainResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RegisterDomainResponse"}
-	iRejectDomainTransferFromAnotherAwsAccountRequest  = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RejectDomainTransferFromAnotherAwsAccountRequest"}
-	iRejectDomainTransferFromAnotherAwsAccountResponse = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RejectDomainTransferFromAnotherAwsAccountResponse"}
-	iRenewDomainRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RenewDomainRequest"}
-	iRenewDomainResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RenewDomainResponse"}
-	iResendContactReachabilityEmailRequest             = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ResendContactReachabilityEmailRequest"}
-	iResendContactReachabilityEmailResponse            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ResendContactReachabilityEmailResponse"}
-	iResendOperationAuthorizationRequest               = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ResendOperationAuthorizationRequest"}
-	iRestoreDomainRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RestoreDomainRequest"}
-	iRestoreDomainResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RestoreDomainResponse"}
-	iRetrieveDomainAuthCodeRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RetrieveDomainAuthCodeRequest"}
-	iRetrieveDomainAuthCodeResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "RetrieveDomainAuthCodeResponse"}
-	iTransferDomainRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "TransferDomainRequest"}
-	iTransferDomainResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "TransferDomainResponse"}
-	iTransferDomainToAnotherAwsAccountRequest          = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "TransferDomainToAnotherAwsAccountRequest"}
-	iTransferDomainToAnotherAwsAccountResponse         = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "TransferDomainToAnotherAwsAccountResponse"}
-	iUpdateDomainContactRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "UpdateDomainContactRequest"}
-	iUpdateDomainContactResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "UpdateDomainContactResponse"}
-	iUpdateDomainContactPrivacyRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "UpdateDomainContactPrivacyRequest"}
-	iUpdateDomainContactPrivacyResponse                = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "UpdateDomainContactPrivacyResponse"}
-	iUpdateDomainNameserversRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "UpdateDomainNameserversRequest"}
-	iUpdateDomainNameserversResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "UpdateDomainNameserversResponse"}
-	iUpdateTagsForDomainRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "UpdateTagsForDomainRequest"}
-	iUpdateTagsForDomainResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "UpdateTagsForDomainResponse"}
-	iViewBillingRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ViewBillingRequest"}
-	iViewBillingResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.route53domains", Name: "ViewBillingResponse"}
-	pUnit                                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://route53domains.amazonaws.com/doc/2014-05-15/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mBillingRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sBillingRecord_DomainName, &sBillingRecord_Operation, &sBillingRecord_InvoiceId, &sBillingRecord_BillDate, &sBillingRecord_Price}}
-var m_BillingRecords = smithy.SchemaMembers{List: []*smithy.Schema{&s_BillingRecords_member}}
-var mConsent = smithy.SchemaMembers{List: []*smithy.Schema{&sConsent_MaxPrice, &sConsent_Currency}}
-var mContactDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sContactDetail_FirstName, &sContactDetail_LastName, &sContactDetail_ContactType, &sContactDetail_OrganizationName, &sContactDetail_AddressLine1, &sContactDetail_AddressLine2, &sContactDetail_City, &sContactDetail_State, &sContactDetail_CountryCode, &sContactDetail_ZipCode, &sContactDetail_PhoneNumber, &sContactDetail_Email, &sContactDetail_Fax, &sContactDetail_ExtraParams}, Hash: &hContactDetail}
-var mContactType = smithy.SchemaMembers{List: []*smithy.Schema{&sContactType_PERSON, &sContactType_COMPANY, &sContactType_ASSOCIATION, &sContactType_PUBLIC_BODY, &sContactType_RESELLER}}
-var mCountryCode = smithy.SchemaMembers{List: []*smithy.Schema{&sCountryCode_AC, &sCountryCode_AD, &sCountryCode_AE, &sCountryCode_AF, &sCountryCode_AG, &sCountryCode_AI, &sCountryCode_AL, &sCountryCode_AM, &sCountryCode_AN, &sCountryCode_AO, &sCountryCode_AQ, &sCountryCode_AR, &sCountryCode_AS, &sCountryCode_AT, &sCountryCode_AU, &sCountryCode_AW, &sCountryCode_AX, &sCountryCode_AZ, &sCountryCode_BA, &sCountryCode_BB, &sCountryCode_BD, &sCountryCode_BE, &sCountryCode_BF, &sCountryCode_BG, &sCountryCode_BH, &sCountryCode_BI, &sCountryCode_BJ, &sCountryCode_BL, &sCountryCode_BM, &sCountryCode_BN, &sCountryCode_BO, &sCountryCode_BQ, &sCountryCode_BR, &sCountryCode_BS, &sCountryCode_BT, &sCountryCode_BV, &sCountryCode_BW, &sCountryCode_BY, &sCountryCode_BZ, &sCountryCode_CA, &sCountryCode_CC, &sCountryCode_CD, &sCountryCode_CF, &sCountryCode_CG, &sCountryCode_CH, &sCountryCode_CI, &sCountryCode_CK, &sCountryCode_CL, &sCountryCode_CM, &sCountryCode_CN, &sCountryCode_CO, &sCountryCode_CR, &sCountryCode_CU, &sCountryCode_CV, &sCountryCode_CW, &sCountryCode_CX, &sCountryCode_CY, &sCountryCode_CZ, &sCountryCode_DE, &sCountryCode_DJ, &sCountryCode_DK, &sCountryCode_DM, &sCountryCode_DO, &sCountryCode_DZ, &sCountryCode_EC, &sCountryCode_EE, &sCountryCode_EG, &sCountryCode_EH, &sCountryCode_ER, &sCountryCode_ES, &sCountryCode_ET, &sCountryCode_FI, &sCountryCode_FJ, &sCountryCode_FK, &sCountryCode_FM, &sCountryCode_FO, &sCountryCode_FR, &sCountryCode_GA, &sCountryCode_GB, &sCountryCode_GD, &sCountryCode_GE, &sCountryCode_GF, &sCountryCode_GG, &sCountryCode_GH, &sCountryCode_GI, &sCountryCode_GL, &sCountryCode_GM, &sCountryCode_GN, &sCountryCode_GP, &sCountryCode_GQ, &sCountryCode_GR, &sCountryCode_GS, &sCountryCode_GT, &sCountryCode_GU, &sCountryCode_GW, &sCountryCode_GY, &sCountryCode_HK, &sCountryCode_HM, &sCountryCode_HN, &sCountryCode_HR, &sCountryCode_HT, &sCountryCode_HU, &sCountryCode_ID, &sCountryCode_IE, &sCountryCode_IL, &sCountryCode_IM, &sCountryCode_IN, &sCountryCode_IO, &sCountryCode_IQ, &sCountryCode_IR, &sCountryCode_IS, &sCountryCode_IT, &sCountryCode_JE, &sCountryCode_JM, &sCountryCode_JO, &sCountryCode_JP, &sCountryCode_KE, &sCountryCode_KG, &sCountryCode_KH, &sCountryCode_KI, &sCountryCode_KM, &sCountryCode_KN, &sCountryCode_KP, &sCountryCode_KR, &sCountryCode_KW, &sCountryCode_KY, &sCountryCode_KZ, &sCountryCode_LA, &sCountryCode_LB, &sCountryCode_LC, &sCountryCode_LI, &sCountryCode_LK, &sCountryCode_LR, &sCountryCode_LS, &sCountryCode_LT, &sCountryCode_LU, &sCountryCode_LV, &sCountryCode_LY, &sCountryCode_MA, &sCountryCode_MC, &sCountryCode_MD, &sCountryCode_ME, &sCountryCode_MF, &sCountryCode_MG, &sCountryCode_MH, &sCountryCode_MK, &sCountryCode_ML, &sCountryCode_MM, &sCountryCode_MN, &sCountryCode_MO, &sCountryCode_MP, &sCountryCode_MQ, &sCountryCode_MR, &sCountryCode_MS, &sCountryCode_MT, &sCountryCode_MU, &sCountryCode_MV, &sCountryCode_MW, &sCountryCode_MX, &sCountryCode_MY, &sCountryCode_MZ, &sCountryCode_NA, &sCountryCode_NC, &sCountryCode_NE, &sCountryCode_NF, &sCountryCode_NG, &sCountryCode_NI, &sCountryCode_NL, &sCountryCode_NO, &sCountryCode_NP, &sCountryCode_NR, &sCountryCode_NU, &sCountryCode_NZ, &sCountryCode_OM, &sCountryCode_PA, &sCountryCode_PE, &sCountryCode_PF, &sCountryCode_PG, &sCountryCode_PH, &sCountryCode_PK, &sCountryCode_PL, &sCountryCode_PM, &sCountryCode_PN, &sCountryCode_PR, &sCountryCode_PS, &sCountryCode_PT, &sCountryCode_PW, &sCountryCode_PY, &sCountryCode_QA, &sCountryCode_RE, &sCountryCode_RO, &sCountryCode_RS, &sCountryCode_RU, &sCountryCode_RW, &sCountryCode_SA, &sCountryCode_SB, &sCountryCode_SC, &sCountryCode_SD, &sCountryCode_SE, &sCountryCode_SG, &sCountryCode_SH, &sCountryCode_SI, &sCountryCode_SJ, &sCountryCode_SK, &sCountryCode_SL, &sCountryCode_SM, &sCountryCode_SN, &sCountryCode_SO, &sCountryCode_SR, &sCountryCode_SS, &sCountryCode_ST, &sCountryCode_SV, &sCountryCode_SX, &sCountryCode_SY, &sCountryCode_SZ, &sCountryCode_TC, &sCountryCode_TD, &sCountryCode_TF, &sCountryCode_TG, &sCountryCode_TH, &sCountryCode_TJ, &sCountryCode_TK, &sCountryCode_TL, &sCountryCode_TM, &sCountryCode_TN, &sCountryCode_TO, &sCountryCode_TP, &sCountryCode_TR, &sCountryCode_TT, &sCountryCode_TV, &sCountryCode_TW, &sCountryCode_TZ, &sCountryCode_UA, &sCountryCode_UG, &sCountryCode_US, &sCountryCode_UY, &sCountryCode_UZ, &sCountryCode_VA, &sCountryCode_VC, &sCountryCode_VE, &sCountryCode_VG, &sCountryCode_VI, &sCountryCode_VN, &sCountryCode_VU, &sCountryCode_WF, &sCountryCode_WS, &sCountryCode_YE, &sCountryCode_YT, &sCountryCode_ZA, &sCountryCode_ZM, &sCountryCode_ZW}, Hash: &hCountryCode}
-var mDnssecKey = smithy.SchemaMembers{List: []*smithy.Schema{&sDnssecKey_Algorithm, &sDnssecKey_Flags, &sDnssecKey_PublicKey, &sDnssecKey_DigestType, &sDnssecKey_Digest, &sDnssecKey_KeyTag, &sDnssecKey_Id}}
-var m_DnssecKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DnssecKeyList_member}}
-var mDnssecLimitExceeded = smithy.SchemaMembers{List: []*smithy.Schema{&sDnssecLimitExceeded_message}}
-var mDnssecSigningAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sDnssecSigningAttributes_Algorithm, &sDnssecSigningAttributes_Flags, &sDnssecSigningAttributes_PublicKey}}
-var mDomainAvailability = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainAvailability_AVAILABLE, &sDomainAvailability_AVAILABLE_RESERVED, &sDomainAvailability_AVAILABLE_PREORDER, &sDomainAvailability_UNAVAILABLE, &sDomainAvailability_UNAVAILABLE_PREMIUM, &sDomainAvailability_UNAVAILABLE_RESTRICTED, &sDomainAvailability_RESERVED, &sDomainAvailability_DONT_KNOW, &sDomainAvailability_INVALID_NAME_FOR_TLD, &sDomainAvailability_PENDING}, Hash: &hDomainAvailability}
-var mDomainLimitExceeded = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainLimitExceeded_message}}
-var mDomainPrice = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainPrice_Name, &sDomainPrice_RegistrationPrice, &sDomainPrice_TransferPrice, &sDomainPrice_RenewalPrice, &sDomainPrice_ChangeOwnershipPrice, &sDomainPrice_RestorationPrice}}
-var m_DomainPriceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainPriceList_member}}
-var m_DomainStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainStatusList_member}}
-var mDomainSuggestion = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainSuggestion_DomainName, &sDomainSuggestion_Availability, &sDomainSuggestion_Price}}
-var m_DomainSuggestionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainSuggestionsList_member}}
-var mDomainSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainSummary_DomainName, &sDomainSummary_AutoRenew, &sDomainSummary_TransferLock, &sDomainSummary_Expiry}}
-var m_DomainSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainSummaryList_member}}
-var mDomainTransferability = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainTransferability_Transferable}}
-var mDuplicateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicateRequest_requestId, &sDuplicateRequest_message}}
-var mExtraParam = smithy.SchemaMembers{List: []*smithy.Schema{&sExtraParam_Name, &sExtraParam_Value}}
-var m_ExtraParamList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExtraParamList_member}}
-var mExtraParamName = smithy.SchemaMembers{List: []*smithy.Schema{&sExtraParamName_DUNS_NUMBER, &sExtraParamName_BRAND_NUMBER, &sExtraParamName_BIRTH_DEPARTMENT, &sExtraParamName_BIRTH_DATE_IN_YYYY_MM_DD, &sExtraParamName_BIRTH_COUNTRY, &sExtraParamName_BIRTH_CITY, &sExtraParamName_DOCUMENT_NUMBER, &sExtraParamName_AU_ID_NUMBER, &sExtraParamName_AU_ID_TYPE, &sExtraParamName_CA_LEGAL_TYPE, &sExtraParamName_CA_BUSINESS_ENTITY_TYPE, &sExtraParamName_CA_LEGAL_REPRESENTATIVE, &sExtraParamName_CA_LEGAL_REPRESENTATIVE_CAPACITY, &sExtraParamName_ES_IDENTIFICATION, &sExtraParamName_ES_IDENTIFICATION_TYPE, &sExtraParamName_ES_LEGAL_FORM, &sExtraParamName_FI_BUSINESS_NUMBER, &sExtraParamName_ONWER_FI_ID_NUMBER, &sExtraParamName_FI_NATIONALITY, &sExtraParamName_FI_ORGANIZATION_TYPE, &sExtraParamName_IT_NATIONALITY, &sExtraParamName_IT_PIN, &sExtraParamName_IT_REGISTRANT_ENTITY_TYPE, &sExtraParamName_RU_PASSPORT_DATA, &sExtraParamName_SE_ID_NUMBER, &sExtraParamName_SG_ID_NUMBER, &sExtraParamName_VAT_NUMBER, &sExtraParamName_UK_CONTACT_TYPE, &sExtraParamName_UK_COMPANY_NUMBER, &sExtraParamName_EU_COUNTRY_OF_CITIZENSHIP, &sExtraParamName_AU_PRIORITY_TOKEN, &sExtraParamName_AU_ELIGIBILITY_TYPE, &sExtraParamName_AU_POLICY_REASON, &sExtraParamName_AU_REGISTRANT_NAME}, Hash: &hExtraParamName}
-var mFilterCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterCondition_Name, &sFilterCondition_Operator, &sFilterCondition_Values}}
-var m_FilterConditions = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterConditions_member}}
-var m_GlueIpList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GlueIpList_member}}
-var mInvalidInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidInput_message}}
-var mListDomainsAttributeName = smithy.SchemaMembers{List: []*smithy.Schema{&sListDomainsAttributeName_DomainName, &sListDomainsAttributeName_Expiry}}
-var mListOperationsSortAttributeName = smithy.SchemaMembers{List: []*smithy.Schema{&sListOperationsSortAttributeName_SubmittedDate}}
-var mNameserver = smithy.SchemaMembers{List: []*smithy.Schema{&sNameserver_Name, &sNameserver_GlueIps}}
-var m_NameserverList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NameserverList_member}}
-var mOperationLimitExceeded = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationLimitExceeded_message}}
-var mOperationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationStatus_SUBMITTED, &sOperationStatus_IN_PROGRESS, &sOperationStatus_ERROR, &sOperationStatus_SUCCESSFUL, &sOperationStatus_FAILED}}
-var m_OperationStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OperationStatusList_member}}
-var mOperationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationSummary_OperationId, &sOperationSummary_Status, &sOperationSummary_Type, &sOperationSummary_SubmittedDate, &sOperationSummary_DomainName, &sOperationSummary_Message, &sOperationSummary_StatusFlag, &sOperationSummary_LastUpdatedDate}}
-var m_OperationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OperationSummaryList_member}}
-var mOperationType = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationType_REGISTER_DOMAIN, &sOperationType_DELETE_DOMAIN, &sOperationType_TRANSFER_IN_DOMAIN, &sOperationType_UPDATE_DOMAIN_CONTACT, &sOperationType_UPDATE_NAMESERVER, &sOperationType_CHANGE_PRIVACY_PROTECTION, &sOperationType_DOMAIN_LOCK, &sOperationType_ENABLE_AUTORENEW, &sOperationType_DISABLE_AUTORENEW, &sOperationType_ADD_DNSSEC, &sOperationType_REMOVE_DNSSEC, &sOperationType_EXPIRE_DOMAIN, &sOperationType_TRANSFER_OUT_DOMAIN, &sOperationType_CHANGE_DOMAIN_OWNER, &sOperationType_RENEW_DOMAIN, &sOperationType_PUSH_DOMAIN, &sOperationType_INTERNAL_TRANSFER_OUT_DOMAIN, &sOperationType_INTERNAL_TRANSFER_IN_DOMAIN, &sOperationType_RELEASE_TO_GANDI, &sOperationType_TRANSFER_ON_RENEW, &sOperationType_RESTORE_DOMAIN}, Hash: &hOperationType}
-var m_OperationTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OperationTypeList_member}}
-var mOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sOperator_LE, &sOperator_GE, &sOperator_BEGINS_WITH}}
-var mPriceType = smithy.SchemaMembers{List: []*smithy.Schema{&sPriceType_STANDARD, &sPriceType_REGISTRY_PREMIUM}}
-var mPriceWithCurrency = smithy.SchemaMembers{List: []*smithy.Schema{&sPriceWithCurrency_Price, &sPriceWithCurrency_Currency, &sPriceWithCurrency_PriceType}}
-var mReachabilityStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sReachabilityStatus_PENDING, &sReachabilityStatus_DONE, &sReachabilityStatus_EXPIRED}}
-var mSortCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sSortCondition_Name, &sSortCondition_SortOrder}}
-var mSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSortOrder_ASC, &sSortOrder_DESC}}
-var mStatusFlag = smithy.SchemaMembers{List: []*smithy.Schema{&sStatusFlag_PENDING_ACCEPTANCE, &sStatusFlag_PENDING_CUSTOMER_ACTION, &sStatusFlag_PENDING_AUTHORIZATION, &sStatusFlag_PENDING_PAYMENT_VERIFICATION, &sStatusFlag_PENDING_SUPPORT_CASE}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTLDInMaintenance = smithy.SchemaMembers{List: []*smithy.Schema{&sTLDInMaintenance_message, &sTLDInMaintenance_tld}}
-var mTLDRulesViolation = smithy.SchemaMembers{List: []*smithy.Schema{&sTLDRulesViolation_message}}
-var mTransferable = smithy.SchemaMembers{List: []*smithy.Schema{&sTransferable_TRANSFERABLE, &sTransferable_UNTRANSFERABLE, &sTransferable_DONT_KNOW, &sTransferable_DOMAIN_IN_OWN_ACCOUNT, &sTransferable_DOMAIN_IN_ANOTHER_ACCOUNT, &sTransferable_PREMIUM_DOMAIN, &sTransferable_PENDING}}
-var mUnsupportedTLD = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedTLD_message}}
-var m_Values = smithy.SchemaMembers{List: []*smithy.Schema{&s_Values_member}}
-var mAcceptDomainTransferFromAnotherAwsAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptDomainTransferFromAnotherAwsAccountRequest_DomainName, &sAcceptDomainTransferFromAnotherAwsAccountRequest_Password}}
-var mAcceptDomainTransferFromAnotherAwsAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptDomainTransferFromAnotherAwsAccountResponse_OperationId}}
-var mAssociateDelegationSignerToDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateDelegationSignerToDomainRequest_DomainName, &sAssociateDelegationSignerToDomainRequest_SigningAttributes}}
-var mAssociateDelegationSignerToDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateDelegationSignerToDomainResponse_OperationId}}
-var mCancelDomainTransferToAnotherAwsAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelDomainTransferToAnotherAwsAccountRequest_DomainName}}
-var mCancelDomainTransferToAnotherAwsAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelDomainTransferToAnotherAwsAccountResponse_OperationId}}
-var mCheckDomainAvailabilityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckDomainAvailabilityRequest_DomainName, &sCheckDomainAvailabilityRequest_IdnLangCode}}
-var mCheckDomainAvailabilityResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckDomainAvailabilityResponse_Availability, &sCheckDomainAvailabilityResponse_Price}}
-var mCheckDomainTransferabilityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckDomainTransferabilityRequest_DomainName, &sCheckDomainTransferabilityRequest_AuthCode}}
-var mCheckDomainTransferabilityResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckDomainTransferabilityResponse_Transferability, &sCheckDomainTransferabilityResponse_Message, &sCheckDomainTransferabilityResponse_Price}}
-var mDeleteDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDomainRequest_DomainName}}
-var mDeleteDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDomainResponse_OperationId}}
-var mDeleteTagsForDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTagsForDomainRequest_DomainName, &sDeleteTagsForDomainRequest_TagsToDelete}}
-var mDisableDomainAutoRenewRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableDomainAutoRenewRequest_DomainName}}
-var mDisableDomainTransferLockRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableDomainTransferLockRequest_DomainName}}
-var mDisableDomainTransferLockResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableDomainTransferLockResponse_OperationId}}
-var mDisassociateDelegationSignerFromDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateDelegationSignerFromDomainRequest_DomainName, &sDisassociateDelegationSignerFromDomainRequest_Id}}
-var mDisassociateDelegationSignerFromDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateDelegationSignerFromDomainResponse_OperationId}}
-var mEnableDomainAutoRenewRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableDomainAutoRenewRequest_DomainName}}
-var mEnableDomainTransferLockRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableDomainTransferLockRequest_DomainName}}
-var mEnableDomainTransferLockResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableDomainTransferLockResponse_OperationId}}
-var mGetContactReachabilityStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetContactReachabilityStatusRequest_domainName}}
-var mGetContactReachabilityStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetContactReachabilityStatusResponse_domainName, &sGetContactReachabilityStatusResponse_status}}
-var mGetDomainDetailRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainDetailRequest_DomainName}}
-var mGetDomainDetailResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainDetailResponse_DomainName, &sGetDomainDetailResponse_Nameservers, &sGetDomainDetailResponse_AutoRenew, &sGetDomainDetailResponse_AdminContact, &sGetDomainDetailResponse_RegistrantContact, &sGetDomainDetailResponse_TechContact, &sGetDomainDetailResponse_AdminPrivacy, &sGetDomainDetailResponse_RegistrantPrivacy, &sGetDomainDetailResponse_TechPrivacy, &sGetDomainDetailResponse_RegistrarName, &sGetDomainDetailResponse_WhoIsServer, &sGetDomainDetailResponse_RegistrarUrl, &sGetDomainDetailResponse_AbuseContactEmail, &sGetDomainDetailResponse_AbuseContactPhone, &sGetDomainDetailResponse_RegistryDomainId, &sGetDomainDetailResponse_CreationDate, &sGetDomainDetailResponse_UpdatedDate, &sGetDomainDetailResponse_ExpirationDate, &sGetDomainDetailResponse_Reseller, &sGetDomainDetailResponse_DnsSec, &sGetDomainDetailResponse_StatusList, &sGetDomainDetailResponse_DnssecKeys, &sGetDomainDetailResponse_BillingContact, &sGetDomainDetailResponse_BillingPrivacy}, Hash: &hGetDomainDetailResponse}
-var mGetDomainPricesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainPricesRequest_DomainName}}
-var mGetDomainPricesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainPricesResponse_DomainPrice}}
-var mGetDomainSuggestionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainSuggestionsRequest_DomainName, &sGetDomainSuggestionsRequest_SuggestionCount, &sGetDomainSuggestionsRequest_OnlyAvailable, &sGetDomainSuggestionsRequest_OnlyStandardPrices}}
-var mGetDomainSuggestionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainSuggestionsResponse_SuggestionsList}}
-var mGetOperationDetailRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOperationDetailRequest_OperationId}}
-var mGetOperationDetailResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOperationDetailResponse_OperationId, &sGetOperationDetailResponse_Status, &sGetOperationDetailResponse_Message, &sGetOperationDetailResponse_DomainName, &sGetOperationDetailResponse_Type, &sGetOperationDetailResponse_SubmittedDate, &sGetOperationDetailResponse_LastUpdatedDate, &sGetOperationDetailResponse_StatusFlag}}
-var mListDomainsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDomainsRequest_FilterConditions, &sListDomainsRequest_SortCondition, &sListDomainsRequest_Marker, &sListDomainsRequest_MaxItems}}
-var mListDomainsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDomainsResponse_Domains, &sListDomainsResponse_NextPageMarker}}
-var mListOperationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOperationsRequest_SubmittedSince, &sListOperationsRequest_Marker, &sListOperationsRequest_MaxItems, &sListOperationsRequest_Status, &sListOperationsRequest_Type, &sListOperationsRequest_SortBy, &sListOperationsRequest_SortOrder}}
-var mListOperationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOperationsResponse_Operations, &sListOperationsResponse_NextPageMarker}}
-var mListPricesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPricesRequest_Tld, &sListPricesRequest_Marker, &sListPricesRequest_MaxItems}}
-var mListPricesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPricesResponse_Prices, &sListPricesResponse_NextPageMarker}}
-var mListTagsForDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForDomainRequest_DomainName}}
-var mListTagsForDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForDomainResponse_TagList}}
-var mPushDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPushDomainRequest_DomainName, &sPushDomainRequest_Target}}
-var mRegisterDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterDomainRequest_DomainName, &sRegisterDomainRequest_IdnLangCode, &sRegisterDomainRequest_DurationInYears, &sRegisterDomainRequest_AutoRenew, &sRegisterDomainRequest_AdminContact, &sRegisterDomainRequest_RegistrantContact, &sRegisterDomainRequest_TechContact, &sRegisterDomainRequest_PrivacyProtectAdminContact, &sRegisterDomainRequest_PrivacyProtectRegistrantContact, &sRegisterDomainRequest_PrivacyProtectTechContact, &sRegisterDomainRequest_BillingContact, &sRegisterDomainRequest_PrivacyProtectBillingContact, &sRegisterDomainRequest_Consent}, Hash: &hRegisterDomainRequest}
-var mRegisterDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterDomainResponse_OperationId}}
-var mRejectDomainTransferFromAnotherAwsAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectDomainTransferFromAnotherAwsAccountRequest_DomainName}}
-var mRejectDomainTransferFromAnotherAwsAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectDomainTransferFromAnotherAwsAccountResponse_OperationId}}
-var mRenewDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRenewDomainRequest_DomainName, &sRenewDomainRequest_DurationInYears, &sRenewDomainRequest_CurrentExpiryYear, &sRenewDomainRequest_Consent}}
-var mRenewDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRenewDomainResponse_OperationId}}
-var mResendContactReachabilityEmailRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResendContactReachabilityEmailRequest_domainName}}
-var mResendContactReachabilityEmailResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sResendContactReachabilityEmailResponse_domainName, &sResendContactReachabilityEmailResponse_emailAddress, &sResendContactReachabilityEmailResponse_isAlreadyVerified}}
-var mResendOperationAuthorizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResendOperationAuthorizationRequest_OperationId}}
-var mRestoreDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreDomainRequest_DomainName, &sRestoreDomainRequest_Consent}}
-var mRestoreDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreDomainResponse_OperationId}}
-var mRetrieveDomainAuthCodeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRetrieveDomainAuthCodeRequest_DomainName}}
-var mRetrieveDomainAuthCodeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRetrieveDomainAuthCodeResponse_AuthCode}}
-var mTransferDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTransferDomainRequest_DomainName, &sTransferDomainRequest_IdnLangCode, &sTransferDomainRequest_DurationInYears, &sTransferDomainRequest_Nameservers, &sTransferDomainRequest_AuthCode, &sTransferDomainRequest_AutoRenew, &sTransferDomainRequest_AdminContact, &sTransferDomainRequest_RegistrantContact, &sTransferDomainRequest_TechContact, &sTransferDomainRequest_PrivacyProtectAdminContact, &sTransferDomainRequest_PrivacyProtectRegistrantContact, &sTransferDomainRequest_PrivacyProtectTechContact, &sTransferDomainRequest_BillingContact, &sTransferDomainRequest_PrivacyProtectBillingContact, &sTransferDomainRequest_Consent}, Hash: &hTransferDomainRequest}
-var mTransferDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTransferDomainResponse_OperationId}}
-var mTransferDomainToAnotherAwsAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTransferDomainToAnotherAwsAccountRequest_DomainName, &sTransferDomainToAnotherAwsAccountRequest_AccountId}}
-var mTransferDomainToAnotherAwsAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTransferDomainToAnotherAwsAccountResponse_OperationId, &sTransferDomainToAnotherAwsAccountResponse_Password}}
-var mUpdateDomainContactRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDomainContactRequest_DomainName, &sUpdateDomainContactRequest_AdminContact, &sUpdateDomainContactRequest_RegistrantContact, &sUpdateDomainContactRequest_TechContact, &sUpdateDomainContactRequest_Consent, &sUpdateDomainContactRequest_BillingContact}}
-var mUpdateDomainContactResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDomainContactResponse_OperationId}}
-var mUpdateDomainContactPrivacyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDomainContactPrivacyRequest_DomainName, &sUpdateDomainContactPrivacyRequest_AdminPrivacy, &sUpdateDomainContactPrivacyRequest_RegistrantPrivacy, &sUpdateDomainContactPrivacyRequest_TechPrivacy, &sUpdateDomainContactPrivacyRequest_BillingPrivacy}}
-var mUpdateDomainContactPrivacyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDomainContactPrivacyResponse_OperationId}}
-var mUpdateDomainNameserversRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDomainNameserversRequest_DomainName, &sUpdateDomainNameserversRequest_FIAuthKey, &sUpdateDomainNameserversRequest_Nameservers}}
-var mUpdateDomainNameserversResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDomainNameserversResponse_OperationId}}
-var mUpdateTagsForDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTagsForDomainRequest_DomainName, &sUpdateTagsForDomainRequest_TagsToUpdate}}
-var mViewBillingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sViewBillingRequest_Start, &sViewBillingRequest_End, &sViewBillingRequest_Marker, &sViewBillingRequest_MaxItems}}
-var mViewBillingResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sViewBillingResponse_NextPageMarker, &sViewBillingResponse_BillingRecords}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hContactDetail = smithy.MemberHash{Seed: 10, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eFfyq,
+	eOgp6,
+	e6ZBw,
+	eaNX5,
+	eGYVG,
+	eaace,
+	ebdg6,
+	eTs3n,
+	eaCTC,
+	eeWpM,
+	e3qD3,
+	e8lyX,
+	ePZQE,
+	efiMc,
+	exCg3,
+	eTlLr,
+	eInk3,
+	eHD0o,
+	ePUGN,
+	eqnx7,
+	eRdjZ,
+	eXnXW,
+	e5F3z,
+	eeLC0,
+	eoyFM,
+	eIh5S,
+	esDMC,
+	ehvAg,
+	ebUgN,
+	eSDnA,
+	erhUw,
+	eW2UG,
+	eJoXL,
+	eWfuf,
+	ex0TY,
+	eJjWi,
+	ejNIn,
+	eB6R6,
+	eoEIw,
+	eX0hl, eUc1U, eoeqA, ebHaO, eSJQv, ePre7,
+	e7z1v, elHVj,
+	eQ92R,
+	eJWCp,
+	e8050, eXeE1, e34NS,
+	eg8O4,
+	exKrs, eXO7l, ePd58, eOtOP, eAOn9, eDQDu, erBDz, eFZ5d, ehdbi, eciXl, endOL, edxHb, eVSeR, eywsE, ebeqc,
+	ex2wc,
+	eJgcT,
+	eUnLO, eYfRQ, egLpJ, eoq6l, eXIhG, eqTnX,
+	ee5P9, eXceg, e5AnL, e6bFj, efyYB, eGCHO, ehkye, eczSo, eS2HK, eSYGc, eAxdY, eJ6iw, egLtF, eVhQM, eVndE, es06y, emUmD, eRsJ4, eOkk3, eizwM, eLrnc, eQYZT, escCN, eZD6r, es6QR, eb681, e15I7, exCTz, eFSgS, ebJCO, eZA3h, e5Y3y, eKbpc, eFGYY, esApm, ePrqi, eQJE9, eQNjY, eeuCD, eqXeU, eYLns, eJ6Gm, euvKZ, eyRQ9, emfGL, ehobZ, eJGEa, eaJ4t, ekTIJ, eqyxj, eII0S, er48B, eElWR, e8FJH, e5s6J, eaF5k, eAzjA, eK8IW, edcG5, eIIDy, e8iv6, egii2, eOGTK, eAQSK, eykYp, ew8ep, eHzqz, eJdq6, eZN5Z, ej6z2, eUXJ1, ezoez, e4dpg, ezeQu, eI9Lt, et9tX, e62jy, e48K5, eOkge, eEMdx, eiUGj, eqAdw, eGOKR, ehmic, e271n, eYum5, e9zq2, eNw0T, eGyoY, e8jw4, em5Pv, eMpOQ, e4I1O, eF3BJ, eblaN, eLNm4, eYp06, eU4zp, eLClA, eM08b, eoUsI, eF3Ei, eRlnW, ezdFf, ehacs, e7JK1, eHT6h, eIcGW, e7KPq, e2Td6, eqVO5, eHGeC, eggyh, exFOD, erHtP, eU2dc, eO6hv, elyjo, e5JNC, eF4wE, ecqFf, eGghy, eDWHk, ecXUb, e5mjH, eN1bx, eSH0z, ehHJx, egq6h, eYawd, eQrFF, eQYSL, eENFt, efqCT, e7D9M, eFnag, eoBhS, eixJ8, ebSCm, emNfy, etkaa, ejKqe, eO0oM, ehY8A, eFQOL, ewaMe, ee0JK, eQNbI, eHINA, eOr6Y, egTiQ, eBKL3, eN3Z0, euJlw, eJyOu, eutmm, e2cQy, ey4lR, eE3Ql, eaNh1, ed2ad, exg37, ew9eC, eydT5, ePl3P, e2P1r, ew0TY, eFHsS, e3Kxx, eJsYW, etOHv, e8KRd, eoTET, ewNjR, ekBsR, e3ZKM, emQTs, evhO0, ejFT8, efE0G, eJ98f, e3eED, eVrOx, eexph, e9q6g, eK0RF, e3VWM, egUvg, eCbWX, ei3QQ, eMjjk, enoRY, eqobg, eT0z1, ek748, eMkST, eEMon, e1sTV, eWcAH, enxUa, eyfep, emJuP, ezK2F, eQKNa, eqMLV, ezvfi, eHPdT, envpR, enMsI, e4rj5, eb5RU, ekjf2, eXxcd, e6NNv, eynhM, ecayN, eZ7MD, eqgmQ, eoOB4, etJvT, e6Xmy, ee1kw, eHAYS, eCX8a, ehbN2, e8uKZ, eeZ0Q, ePRNc, eFRsu, eiedv, ey20o, epGFM, ev3m4, eNMyo, eg4fA, elWJu, eZzGH, ex9V3, efeve, eiEZ8, elLKH, es05K, eNIdN, e5zyd, ed9qV, e7ZUr, e1MOD, edBJ3, eimcx, erHD4, e6YtH, eZi56,
+	ekXTP,
+	etPEQ,
+	eow4J,
+	etkV0, eND0j, etB8w, eQ9dY, esmmf, ec5vV, eDJIc, ewe8O,
+	ev12k, eyFjx,
+	e8e1i, eGSSU,
+	eisLx,
+	ekvxR, e0266, eVsJb, efsNp,
+	eGRHS,
+	e1Ejy, e4rJ8, eVI8x, eGnWE, ecAcr, ejhnA, eGu4Q, eezw5, eky02, eykTq, eRDdn,
+	eGoKt, eHtTB,
+	evlIr,
+	ejTf9, elVLj, eGX0A, e2R0k, e5QyG, edRbR, enOd2,
+	eWlRC, euqwV,
+	eBFVT,
+	ecoYA,
+	erTN4, e7juY,
+	ethKn, e4E4k, eo28x, eqbF2,
+	eiqAI, eqwXu,
+	ez8lN, egvGG, ebxRY, e8xkG, eQqzi,
+	evdM4, eHBL2,
+	e3WMp, e7RHg,
+	e5Fwl, egTTz, euh4W,
+	emFJX,
+	eBLO0,
+	euPT3,
+	egJOS, eRVSP, ePHbW,
+	e6nH5, eNedx,
+	eWhmg, eHdFG, euK7k, eVyit, evOxO, eiCHz, enm9L, epYmU, evyIZ, eOxPF, e0fW9, emM4y, eaodE, e529y, eWy9n, eH8UY, e1jDU, ejGXl, e7lNd, e5ufw, eiAqU, eQqQl, eVtiJ, e2KSv, eWvNc, e4UJP, eyteo, eOg0l, ewCI8, e5cUj, ezyH4, eW06Q, eJn8e, eNToM, eJRdy,
+	eFQnX,
+	ee3kg,
+	eC9aO, eq7EM, ezKp1, eSubt,
+	e4CMX, ejpUl,
+	eLnNt,
+	eDkBn, eOgjH,
+	e9OG1,
+	eaffA,
+	eI8Cs, eISxI,
+	e7ggK,
+	eWKnc,
+	eDVjl,
+	e6ANW, eSphW, eU74z,
+	egrpA, e3d8u,
+	eqxqf,
+	eJJJN,
+	eluHu, ewoD8, euGq7,
+	eZtm0, e2e7P,
+	edvhv,
+	ePpGq,
+	emghD, ellYc,
+	egMwI, exKQV, eBpfB, eSsGb, eJeL1, eWwMP,
+	eU9ON, eIMU0,
+	eGQoE, echaO, ewAPv, ew1LU, eZLmo, eLkQE, ereLe, enAld, eRPzI,
+	eXo4z, eIoNP,
+	e4xjI, eWZBZ, ekZ2E, ewELa, eaTG9, elE66, e43rC, epVch, eE89i, eCjLq, eHOsJ, evP0R, elelS, eT2ap, eDc55, eX7iW, enuk6, eIDvf, eM6CB, eN9AZ, eNADU, e5k1o,
+	egpAH, esXjB,
+	eTQcV, eT7F9, eEOAJ, eaiuA,
+	eeoSa,
+	e8cpc,
+	ek0cx,
+	eraZh,
+	e4Fyx, eODNn, e4azu,
+	eJDjo, esiYx, eabMk, eyh1Q,
+	e89De, eOEoy, eiICm, eUwpM,
+	elrY3,
+	edcTN,
+	eSsiN,
+	edids,
+	eq0Uy,
+	e9Lwe,
+	eWU5H, e3lwQ, e09I4,
+	eUAS0, eP1y3, eaJgr,
+	e6SLx,
+	eS6uy, eNCcc, eXwUE, eU7e0, eFhJZ, e1NVZ,
+	eLdlk,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	enIVj,
+	eEaqL, eWFfY, eQVdU,
+	eDkiN,
+	eMMUE, e3o8N,
+	e4oMu, eZW6J, ewqpZ, enEoU, ecR51, ezjP7, e00fP, eDI0I,
+	eUhzy, e21CS,
+	e6R8s,
+	eWvtT, e6rpK,
+	eTAOq,
+	esZek, e0NSF, ebAMq,
+	eM1Bp, ez1YH,
+	empHY, eFGV4, eP6Yf,
+	e5NFL, e3wT6,
+	etbyi, e8S4V,
+	eHRte, e5YLp,
+	e94Ci, eRqfR, eHdLM,
+	ezJCK, e2TXm, eHsIl,
+	eArmI, ezKEc, eZFWw,
+	eQbeV, eoSuX, eIgw6, evGZA,
+	ekbba, eZol1,
+	eM4bT, eQj94,
+	emntW, e9dfZ, eR0bn,
+	eMdnV,
+	eBCuU, ew7kV,
+	efhek,
+	ejL8Q, ecwzL,
+	exQ1z, eel1b,
+	eJXca, edSOq, eOciE,
+	eokkY, ejR82,
+	eMx5z, eOXqY,
+	e20ck,
+	eUBca, e4v58,
+	eM6DE, eyuBH,
+	eoaVU, eYusN,
+	eCeqe, e43cO, eamwR,
+	esYuP, eWO04,
+	eyzIc, ezx3V, eDfRv, elQn8, eH2yF, eWGo3, eoy0i, eonGa, ezwja, eO6i7, e60cM, ee4jg, eu9gh, e56Gm, ehMhd, eeBxZ, ez5Eu, e8PSS, e7rXs, eGWH1, esjYI, ezIeu, eDx8e, esizZ, eD84Y,
+	eVJip, eBQpT,
+	ew9Cs, eyd4Y,
+	e5CqY, e0KnE, ePYyB, eBnPf, eSK7M,
+	eWMfQ, ez2Lr,
+	eq2k4, e22BI,
+	e2iDd, ey4Gm, emOyE, e0jb1, e1MAi, etfSt, eDFkd, eEhXn, e2W0x,
+	eigLE, e2tXv, eWnuU, eXaM3, esrlV,
+	eVsng, ebiFD, emYk5,
+	ev7l7, e0lkh, e6Rjj, eZ8d5, eAkpe, ekSBo, etRw2, ejJjZ,
+	e0ZbZ, e0rz7, e3UVR,
+	eeOps, eAlfZ, e5SGj, eNvvN,
+	eczOi, elaOn, e2flL,
+	epmis, exTru,
+	eJb8i, e2JEI,
+	eG6yz, eFhqH, esYsG,
+	e7aVE, eGGIJ, ejqFv, eZ1mL, eeaAB, emXkK, e4Sy8, eiBX2, eGVBM, e6nVo, ezIQK, eS626, eoXgY, eXWdS,
+	eMkiD, eyK1Y,
+	ePDDC, erT1i,
+	evb9Y, eioO0,
+	eN3yB, e51xm, e0N5O, eRR6Z, eE5lm,
+	efrlo, eez9E,
+	ei6C8, eCu9v,
+	ektOd, ezU2j, eJxLr, e6o3r,
+	ejMTW, ef8Bg,
+	eqU0U, eWYau, eiPBJ,
+	eVSTP, e7taP,
+	evvEl, eqi91,
+	eBxl5, e16mF,
+	e2BFT, eBUDw, ecX5A, eTw3L, eP6rm, eWnPt, elgZT, eymbN, eszTZ, e21te, eQ6Qi, ePamu, eqmZh, e5z6d, ePrSz, eFrGv,
+	eO4Kv, elkuS,
+	eiofr, eIU66, eYbLX,
+	e4xCs, eMOVy, e0Ibl,
+	eqOvD, euezX, eKvlc, e3dxG, eGafi, e4T7X, eL8bi,
+	eWFic, e3diS,
+	eDJr3, eQSS2, eWPPd, eoVxH, eWKLs, eWGf4,
+	e8Dkb, e9vOR,
+	eF0kg, eYccO, eYj9J, eXriV,
+	e9jd4, euSot,
+	eIj2n, ejPJY, eCrCA,
+	eOWKp,
+	eOYXT, eWDdC, eUEmG, eCEq2, erdZe,
+	eQ5sr, ee1bO, exniI smithy.SchemaExtensions
+
+var iFfyq = n("AcceptDomainTransferFromAnotherAwsAccount")
+var iOgp6 = n("AssociateDelegationSignerToDomain")
+var i6ZBw = n("CancelDomainTransferToAnotherAwsAccount")
+var iaNX5 = n("CheckDomainAvailability")
+var iGYVG = n("CheckDomainTransferability")
+var iaace = n("DeleteDomain")
+var ibdg6 = n("DeleteTagsForDomain")
+var iTs3n = n("DisableDomainAutoRenew")
+var iaCTC = n("DisableDomainTransferLock")
+var ieWpM = n("DisassociateDelegationSignerFromDomain")
+var i3qD3 = n("EnableDomainAutoRenew")
+var i8lyX = n("EnableDomainTransferLock")
+var iPZQE = n("GetContactReachabilityStatus")
+var ifiMc = n("GetDomainDetail")
+var ixCg3 = n("GetDomainPrices")
+var iTlLr = n("GetDomainSuggestions")
+var iInk3 = n("GetOperationDetail")
+var iHD0o = n("ListDomains")
+var iPUGN = n("ListOperations")
+var iqnx7 = n("ListPrices")
+var iRdjZ = n("ListTagsForDomain")
+var iXnXW = n("PushDomain")
+var i5F3z = n("RegisterDomain")
+var ieLC0 = n("RejectDomainTransferFromAnotherAwsAccount")
+var ioyFM = n("RenewDomain")
+var iIh5S = n("ResendContactReachabilityEmail")
+var isDMC = n("ResendOperationAuthorization")
+var ihvAg = n("RestoreDomain")
+var ibUgN = n("RetrieveDomainAuthCode")
+var iSDnA = n("TransferDomain")
+var irhUw = n("TransferDomainToAnotherAwsAccount")
+var iW2UG = n("UpdateDomainContact")
+var iJoXL = n("UpdateDomainContactPrivacy")
+var iWfuf = n("UpdateDomainNameservers")
+var ix0TY = n("UpdateTagsForDomain")
+var iJjWi = n("ViewBilling")
+var ijNIn = n("Route53Domains_v20140515")
+var iB6R6 = n("AccountId")
+var ioEIw = n("AddressLine")
+var iX0hl = n("BillingRecord")
+var i7z1v = n("BillingRecords")
+var iQ92R = n("Boolean")
+var iJWCp = n("City")
+var i8050 = n("Consent")
+var ig8O4 = n("ConsentPrice")
+var ixKrs = n("ContactDetail")
+var ix2wc = n("ContactName")
+var iJgcT = n("ContactNumber")
+var iUnLO = n("ContactType")
+var ie5P9 = n("CountryCode")
+var ikXTP = n("Currency")
+var itPEQ = n("CurrentExpiryYear")
+var iow4J = n("DNSSec")
+var itkV0 = n("DnssecKey")
+var iv12k = n("DnssecKeyList")
+var i8e1i = n("DnssecLimitExceeded")
+var iisLx = n("DnssecPublicKey")
+var ikvxR = n("DnssecSigningAttributes")
+var iGRHS = n("DomainAuthCode")
+var i1Ejy = n("DomainAvailability")
+var iGoKt = n("DomainLimitExceeded")
+var ivlIr = n("DomainName")
+var ijTf9 = n("DomainPrice")
+var iWlRC = n("DomainPriceList")
+var iBFVT = n("DomainPriceName")
+var icoYA = n("DomainStatus")
+var irTN4 = n("DomainStatusList")
+var ithKn = n("DomainSuggestion")
+var iiqAI = n("DomainSuggestionsList")
+var iz8lN = n("DomainSummary")
+var ivdM4 = n("DomainSummaryList")
+var i3WMp = n("DomainTransferability")
+var i5Fwl = n("DuplicateRequest")
+var imFJX = n("DurationInYears")
+var iBLO0 = n("Email")
+var iuPT3 = n("ErrorMessage")
+var igJOS = n("ExtraParam")
+var i6nH5 = n("ExtraParamList")
+var iWhmg = n("ExtraParamName")
+var iFQnX = n("ExtraParamValue")
+var ie3kg = n("FIAuthKey")
+var iC9aO = n("FilterCondition")
+var i4CMX = n("FilterConditions")
+var iLnNt = n("GlueIp")
+var iDkBn = n("GlueIpList")
+var i9OG1 = n("HostName")
+var iaffA = n("Integer")
+var iI8Cs = n("InvalidInput")
+var i7ggK = n("InvoiceId")
+var iWKnc = n("Label")
+var iDVjl = n("LangCode")
+var i6ANW = n("ListDomainsAttributeName")
+var igrpA = n("ListOperationsSortAttributeName")
+var iqxqf = n("ListPricesPageMaxItems")
+var iJJJN = n("Message")
+var iluHu = n("Nameserver")
+var iZtm0 = n("NameserverList")
+var idvhv = n("NullableInteger")
+var iPpGq = n("OperationId")
+var imghD = n("OperationLimitExceeded")
+var igMwI = n("OperationStatus")
+var iU9ON = n("OperationStatusList")
+var iGQoE = n("OperationSummary")
+var iXo4z = n("OperationSummaryList")
+var i4xjI = n("OperationType")
+var igpAH = n("OperationTypeList")
+var iTQcV = n("Operator")
+var ieoSa = n("PageMarker")
+var i8cpc = n("PageMaxItems")
+var ik0cx = n("Password")
+var iraZh = n("Price")
+var i4Fyx = n("PriceType")
+var iJDjo = n("PriceWithCurrency")
+var i89De = n("ReachabilityStatus")
+var ilrY3 = n("RegistrarName")
+var idcTN = n("RegistrarUrl")
+var iSsiN = n("RegistrarWhoIsServer")
+var idids = n("RegistryDomainId")
+var iq0Uy = n("RequestId")
+var i9Lwe = n("Reseller")
+var iWU5H = n("SortCondition")
+var iUAS0 = n("SortOrder")
+var i6SLx = n("State")
+var iS6uy = n("StatusFlag")
+var iLdlk = n("String")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var inIVj = n("Timestamp")
+var iEaqL = n("TLDInMaintenance")
+var iDkiN = n("TldName")
+var iMMUE = n("TLDRulesViolation")
+var i4oMu = n("Transferable")
+var iUhzy = n("UnsupportedTLD")
+var i6R8s = n("Value")
+var iWvtT = n("Values")
+var iTAOq = n("ZipCode")
+var isZek = n("AcceptDomainTransferFromAnotherAwsAccountRequest")
+var iM1Bp = n("AcceptDomainTransferFromAnotherAwsAccountResponse")
+var impHY = n("AssociateDelegationSignerToDomainRequest")
+var i5NFL = n("AssociateDelegationSignerToDomainResponse")
+var itbyi = n("CancelDomainTransferToAnotherAwsAccountRequest")
+var iHRte = n("CancelDomainTransferToAnotherAwsAccountResponse")
+var i94Ci = n("CheckDomainAvailabilityRequest")
+var izJCK = n("CheckDomainAvailabilityResponse")
+var iArmI = n("CheckDomainTransferabilityRequest")
+var iQbeV = n("CheckDomainTransferabilityResponse")
+var ikbba = n("DeleteDomainRequest")
+var iM4bT = n("DeleteDomainResponse")
+var imntW = n("DeleteTagsForDomainRequest")
+var iMdnV = n("DeleteTagsForDomainResponse")
+var iBCuU = n("DisableDomainAutoRenewRequest")
+var ifhek = n("DisableDomainAutoRenewResponse")
+var ijL8Q = n("DisableDomainTransferLockRequest")
+var ixQ1z = n("DisableDomainTransferLockResponse")
+var iJXca = n("DisassociateDelegationSignerFromDomainRequest")
+var iokkY = n("DisassociateDelegationSignerFromDomainResponse")
+var iMx5z = n("EnableDomainAutoRenewRequest")
+var i20ck = n("EnableDomainAutoRenewResponse")
+var iUBca = n("EnableDomainTransferLockRequest")
+var iM6DE = n("EnableDomainTransferLockResponse")
+var ioaVU = n("GetContactReachabilityStatusRequest")
+var iCeqe = n("GetContactReachabilityStatusResponse")
+var isYuP = n("GetDomainDetailRequest")
+var iyzIc = n("GetDomainDetailResponse")
+var iVJip = n("GetDomainPricesRequest")
+var iw9Cs = n("GetDomainPricesResponse")
+var i5CqY = n("GetDomainSuggestionsRequest")
+var iWMfQ = n("GetDomainSuggestionsResponse")
+var iq2k4 = n("GetOperationDetailRequest")
+var i2iDd = n("GetOperationDetailResponse")
+var iigLE = n("ListDomainsRequest")
+var iVsng = n("ListDomainsResponse")
+var iv7l7 = n("ListOperationsRequest")
+var i0ZbZ = n("ListOperationsResponse")
+var ieOps = n("ListPricesRequest")
+var iczOi = n("ListPricesResponse")
+var ipmis = n("ListTagsForDomainRequest")
+var iJb8i = n("ListTagsForDomainResponse")
+var iG6yz = n("PushDomainRequest")
+var i7aVE = n("RegisterDomainRequest")
+var iMkiD = n("RegisterDomainResponse")
+var iPDDC = n("RejectDomainTransferFromAnotherAwsAccountRequest")
+var ivb9Y = n("RejectDomainTransferFromAnotherAwsAccountResponse")
+var iN3yB = n("RenewDomainRequest")
+var ifrlo = n("RenewDomainResponse")
+var ii6C8 = n("ResendContactReachabilityEmailRequest")
+var iktOd = n("ResendContactReachabilityEmailResponse")
+var ijMTW = n("ResendOperationAuthorizationRequest")
+var iqU0U = n("RestoreDomainRequest")
+var iVSTP = n("RestoreDomainResponse")
+var ivvEl = n("RetrieveDomainAuthCodeRequest")
+var iBxl5 = n("RetrieveDomainAuthCodeResponse")
+var i2BFT = n("TransferDomainRequest")
+var iO4Kv = n("TransferDomainResponse")
+var iiofr = n("TransferDomainToAnotherAwsAccountRequest")
+var i4xCs = n("TransferDomainToAnotherAwsAccountResponse")
+var iqOvD = n("UpdateDomainContactRequest")
+var iWFic = n("UpdateDomainContactResponse")
+var iDJr3 = n("UpdateDomainContactPrivacyRequest")
+var i8Dkb = n("UpdateDomainContactPrivacyResponse")
+var iF0kg = n("UpdateDomainNameserversRequest")
+var i9jd4 = n("UpdateDomainNameserversResponse")
+var iIj2n = n("UpdateTagsForDomainRequest")
+var iOWKp = n("UpdateTagsForDomainResponse")
+var iOYXT = n("ViewBillingRequest")
+var iQ5sr = n("ViewBillingResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://route53domains.amazonaws.com/doc/2014-05-15/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mX0hl = l(&sUc1U, &soeqA, &sbHaO, &sSJQv, &sPre7)
+var m7z1v = l(&slHVj)
+var m8050 = l(&sXeE1, &s34NS)
+var mxKrs = lh(&hxKrs, &sXO7l, &sPd58, &sOtOP, &sAOn9, &sDQDu, &srBDz, &sFZ5d, &shdbi, &sciXl, &sndOL, &sdxHb, &sVSeR, &sywsE, &sbeqc)
+var mUnLO = l(&sYfRQ, &sgLpJ, &soq6l, &sXIhG, &sqTnX)
+var me5P9 = lh(&he5P9, &sXceg, &s5AnL, &s6bFj, &sfyYB, &sGCHO, &shkye, &sczSo, &sS2HK, &sSYGc, &sAxdY, &sJ6iw, &sgLtF, &sVhQM, &sVndE, &ss06y, &smUmD, &sRsJ4, &sOkk3, &sizwM, &sLrnc, &sQYZT, &sscCN, &sZD6r, &ss6QR, &sb681, &s15I7, &sxCTz, &sFSgS, &sbJCO, &sZA3h, &s5Y3y, &sKbpc, &sFGYY, &ssApm, &sPrqi, &sQJE9, &sQNjY, &seuCD, &sqXeU, &sYLns, &sJ6Gm, &suvKZ, &syRQ9, &smfGL, &shobZ, &sJGEa, &saJ4t, &skTIJ, &sqyxj, &sII0S, &sr48B, &sElWR, &s8FJH, &s5s6J, &saF5k, &sAzjA, &sK8IW, &sdcG5, &sIIDy, &s8iv6, &sgii2, &sOGTK, &sAQSK, &sykYp, &sw8ep, &sHzqz, &sJdq6, &sZN5Z, &sj6z2, &sUXJ1, &szoez, &s4dpg, &szeQu, &sI9Lt, &st9tX, &s62jy, &s48K5, &sOkge, &sEMdx, &siUGj, &sqAdw, &sGOKR, &shmic, &s271n, &sYum5, &s9zq2, &sNw0T, &sGyoY, &s8jw4, &sm5Pv, &sMpOQ, &s4I1O, &sF3BJ, &sblaN, &sLNm4, &sYp06, &sU4zp, &sLClA, &sM08b, &soUsI, &sF3Ei, &sRlnW, &szdFf, &shacs, &s7JK1, &sHT6h, &sIcGW, &s7KPq, &s2Td6, &sqVO5, &sHGeC, &sggyh, &sxFOD, &srHtP, &sU2dc, &sO6hv, &slyjo, &s5JNC, &sF4wE, &scqFf, &sGghy, &sDWHk, &scXUb, &s5mjH, &sN1bx, &sSH0z, &shHJx, &sgq6h, &sYawd, &sQrFF, &sQYSL, &sENFt, &sfqCT, &s7D9M, &sFnag, &soBhS, &sixJ8, &sbSCm, &smNfy, &stkaa, &sjKqe, &sO0oM, &shY8A, &sFQOL, &swaMe, &se0JK, &sQNbI, &sHINA, &sOr6Y, &sgTiQ, &sBKL3, &sN3Z0, &suJlw, &sJyOu, &sutmm, &s2cQy, &sy4lR, &sE3Ql, &saNh1, &sd2ad, &sxg37, &sw9eC, &sydT5, &sPl3P, &s2P1r, &sw0TY, &sFHsS, &s3Kxx, &sJsYW, &stOHv, &s8KRd, &soTET, &swNjR, &skBsR, &s3ZKM, &smQTs, &svhO0, &sjFT8, &sfE0G, &sJ98f, &s3eED, &sVrOx, &sexph, &s9q6g, &sK0RF, &s3VWM, &sgUvg, &sCbWX, &si3QQ, &sMjjk, &snoRY, &sqobg, &sT0z1, &sk748, &sMkST, &sEMon, &s1sTV, &sWcAH, &snxUa, &syfep, &smJuP, &szK2F, &sQKNa, &sqMLV, &szvfi, &sHPdT, &snvpR, &snMsI, &s4rj5, &sb5RU, &skjf2, &sXxcd, &s6NNv, &synhM, &scayN, &sZ7MD, &sqgmQ, &soOB4, &stJvT, &s6Xmy, &se1kw, &sHAYS, &sCX8a, &shbN2, &s8uKZ, &seZ0Q, &sPRNc, &sFRsu, &siedv, &sy20o, &spGFM, &sv3m4, &sNMyo, &sg4fA, &slWJu, &sZzGH, &sx9V3, &sfeve, &siEZ8, &slLKH, &ss05K, &sNIdN, &s5zyd, &sd9qV, &s7ZUr, &s1MOD, &sdBJ3, &simcx, &srHD4, &s6YtH, &sZi56)
+var mtkV0 = l(&sND0j, &stB8w, &sQ9dY, &ssmmf, &sc5vV, &sDJIc, &swe8O)
+var mv12k = l(&syFjx)
+var m8e1i = l(&sGSSU)
+var mkvxR = l(&s0266, &sVsJb, &sfsNp)
+var m1Ejy = lh(&h1Ejy, &s4rJ8, &sVI8x, &sGnWE, &scAcr, &sjhnA, &sGu4Q, &sezw5, &sky02, &sykTq, &sRDdn)
+var mGoKt = l(&sHtTB)
+var mjTf9 = l(&slVLj, &sGX0A, &s2R0k, &s5QyG, &sdRbR, &snOd2)
+var mWlRC = l(&suqwV)
+var mrTN4 = l(&s7juY)
+var mthKn = l(&s4E4k, &so28x, &sqbF2)
+var miqAI = l(&sqwXu)
+var mz8lN = l(&sgvGG, &sbxRY, &s8xkG, &sQqzi)
+var mvdM4 = l(&sHBL2)
+var m3WMp = l(&s7RHg)
+var m5Fwl = l(&sgTTz, &suh4W)
+var mgJOS = l(&sRVSP, &sPHbW)
+var m6nH5 = l(&sNedx)
+var mWhmg = lh(&hWhmg, &sHdFG, &suK7k, &sVyit, &svOxO, &siCHz, &snm9L, &spYmU, &svyIZ, &sOxPF, &s0fW9, &smM4y, &saodE, &s529y, &sWy9n, &sH8UY, &s1jDU, &sjGXl, &s7lNd, &s5ufw, &siAqU, &sQqQl, &sVtiJ, &s2KSv, &sWvNc, &s4UJP, &syteo, &sOg0l, &swCI8, &s5cUj, &szyH4, &sW06Q, &sJn8e, &sNToM, &sJRdy)
+var mC9aO = l(&sq7EM, &szKp1, &sSubt)
+var m4CMX = l(&sjpUl)
+var mDkBn = l(&sOgjH)
+var mI8Cs = l(&sISxI)
+var m6ANW = l(&sSphW, &sU74z)
+var mgrpA = l(&s3d8u)
+var mluHu = l(&swoD8, &suGq7)
+var mZtm0 = l(&s2e7P)
+var mmghD = l(&sllYc)
+var mgMwI = l(&sxKQV, &sBpfB, &sSsGb, &sJeL1, &sWwMP)
+var mU9ON = l(&sIMU0)
+var mGQoE = l(&schaO, &swAPv, &sw1LU, &sZLmo, &sLkQE, &sreLe, &snAld, &sRPzI)
+var mXo4z = l(&sIoNP)
+var m4xjI = lh(&h4xjI, &sWZBZ, &skZ2E, &swELa, &saTG9, &slE66, &s43rC, &spVch, &sE89i, &sCjLq, &sHOsJ, &svP0R, &slelS, &sT2ap, &sDc55, &sX7iW, &snuk6, &sIDvf, &sM6CB, &sN9AZ, &sNADU, &s5k1o)
+var mgpAH = l(&ssXjB)
+var mTQcV = l(&sT7F9, &sEOAJ, &saiuA)
+var m4Fyx = l(&sODNn, &s4azu)
+var mJDjo = l(&ssiYx, &sabMk, &syh1Q)
+var m89De = l(&sOEoy, &siICm, &sUwpM)
+var mWU5H = l(&s3lwQ, &s09I4)
+var mUAS0 = l(&sP1y3, &saJgr)
+var mS6uy = l(&sNCcc, &sXwUE, &sU7e0, &sFhJZ, &s1NVZ)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mEaqL = l(&sWFfY, &sQVdU)
+var mMMUE = l(&s3o8N)
+var m4oMu = l(&sZW6J, &swqpZ, &snEoU, &scR51, &szjP7, &s00fP, &sDI0I)
+var mUhzy = l(&s21CS)
+var mWvtT = l(&s6rpK)
+var msZek = l(&s0NSF, &sbAMq)
+var mM1Bp = l(&sz1YH)
+var mmpHY = l(&sFGV4, &sP6Yf)
+var m5NFL = l(&s3wT6)
+var mtbyi = l(&s8S4V)
+var mHRte = l(&s5YLp)
+var m94Ci = l(&sRqfR, &sHdLM)
+var mzJCK = l(&s2TXm, &sHsIl)
+var mArmI = l(&szKEc, &sZFWw)
+var mQbeV = l(&soSuX, &sIgw6, &svGZA)
+var mkbba = l(&sZol1)
+var mM4bT = l(&sQj94)
+var mmntW = l(&s9dfZ, &sR0bn)
+var mBCuU = l(&sw7kV)
+var mjL8Q = l(&scwzL)
+var mxQ1z = l(&sel1b)
+var mJXca = l(&sdSOq, &sOciE)
+var mokkY = l(&sjR82)
+var mMx5z = l(&sOXqY)
+var mUBca = l(&s4v58)
+var mM6DE = l(&syuBH)
+var moaVU = l(&sYusN)
+var mCeqe = l(&s43cO, &samwR)
+var msYuP = l(&sWO04)
+var myzIc = lh(&hyzIc, &szx3V, &sDfRv, &slQn8, &sH2yF, &sWGo3, &soy0i, &sonGa, &szwja, &sO6i7, &s60cM, &se4jg, &su9gh, &s56Gm, &shMhd, &seBxZ, &sz5Eu, &s8PSS, &s7rXs, &sGWH1, &ssjYI, &szIeu, &sDx8e, &ssizZ, &sD84Y)
+var mVJip = l(&sBQpT)
+var mw9Cs = l(&syd4Y)
+var m5CqY = l(&s0KnE, &sPYyB, &sBnPf, &sSK7M)
+var mWMfQ = l(&sz2Lr)
+var mq2k4 = l(&s22BI)
+var m2iDd = l(&sy4Gm, &smOyE, &s0jb1, &s1MAi, &stfSt, &sDFkd, &sEhXn, &s2W0x)
+var migLE = l(&s2tXv, &sWnuU, &sXaM3, &ssrlV)
+var mVsng = l(&sbiFD, &smYk5)
+var mv7l7 = l(&s0lkh, &s6Rjj, &sZ8d5, &sAkpe, &skSBo, &stRw2, &sjJjZ)
+var m0ZbZ = l(&s0rz7, &s3UVR)
+var meOps = l(&sAlfZ, &s5SGj, &sNvvN)
+var mczOi = l(&slaOn, &s2flL)
+var mpmis = l(&sxTru)
+var mJb8i = l(&s2JEI)
+var mG6yz = l(&sFhqH, &ssYsG)
+var m7aVE = lh(&h7aVE, &sGGIJ, &sjqFv, &sZ1mL, &seaAB, &smXkK, &s4Sy8, &siBX2, &sGVBM, &s6nVo, &szIQK, &sS626, &soXgY, &sXWdS)
+var mMkiD = l(&syK1Y)
+var mPDDC = l(&srT1i)
+var mvb9Y = l(&sioO0)
+var mN3yB = l(&s51xm, &s0N5O, &sRR6Z, &sE5lm)
+var mfrlo = l(&sez9E)
+var mi6C8 = l(&sCu9v)
+var mktOd = l(&szU2j, &sJxLr, &s6o3r)
+var mjMTW = l(&sf8Bg)
+var mqU0U = l(&sWYau, &siPBJ)
+var mVSTP = l(&s7taP)
+var mvvEl = l(&sqi91)
+var mBxl5 = l(&s16mF)
+var m2BFT = lh(&h2BFT, &sBUDw, &scX5A, &sTw3L, &sP6rm, &sWnPt, &slgZT, &symbN, &sszTZ, &s21te, &sQ6Qi, &sPamu, &sqmZh, &s5z6d, &sPrSz, &sFrGv)
+var mO4Kv = l(&slkuS)
+var miofr = l(&sIU66, &sYbLX)
+var m4xCs = l(&sMOVy, &s0Ibl)
+var mqOvD = l(&suezX, &sKvlc, &s3dxG, &sGafi, &s4T7X, &sL8bi)
+var mWFic = l(&s3diS)
+var mDJr3 = l(&sQSS2, &sWPPd, &soVxH, &sWKLs, &sWGf4)
+var m8Dkb = l(&s9vOR)
+var mF0kg = l(&sYccO, &sYj9J, &sXriV)
+var m9jd4 = l(&suSot)
+var mIj2n = l(&sjPJY, &sCrCA)
+var mOYXT = l(&sWDdC, &sUEmG, &sCEq2, &srdZe)
+var mQ5sr = l(&se1bO, &sxniI)
+
+var hxKrs = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 11, 0, 0, 14, 0, 0, 4, 7, 12, 3, 2, 1, 0, 13, 10, 0, 0, 0, 0, 0, 0, 8, 0,
 	9, 0, 0, 0, 0, 5, 0, 6,
 }}
-var hCountryCode = smithy.MemberHash{Seed: 2039, Slots: []uint16{
+var he5P9 = smithy.MemberHash{Seed: 2039, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 102, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 34, 198, 0, 0, 0, 0, 0, 0, 44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 185, 0, 0, 0,
@@ -1353,11 +762,11 @@ var hCountryCode = smithy.MemberHash{Seed: 2039, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 83, 0, 0, 0, 0, 113, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hDomainAvailability = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h1Ejy = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	7, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 10, 0, 0, 8, 1, 0, 0, 0, 5, 0, 0, 3,
 	0, 0, 2, 0, 6, 9, 0, 0,
 }}
-var hExtraParamName = smithy.MemberHash{Seed: 91, Slots: []uint16{
+var hWhmg = smithy.MemberHash{Seed: 91, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 11, 1, 9, 3, 0, 0, 0, 33, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 32, 13, 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 27, 5, 0, 0, 0, 0,
 	0, 17, 0, 2, 6, 31, 0, 0, 0, 0, 0, 0, 0, 20, 8, 0, 0, 0, 0, 7, 24, 0, 18, 12,
@@ -1365,1887 +774,1887 @@ var hExtraParamName = smithy.MemberHash{Seed: 91, Slots: []uint16{
 	22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 26, 0, 19, 0, 10, 0, 0, 0, 0,
 	0, 0, 34, 28, 0, 0, 0, 0,
 }}
-var hOperationType = smithy.MemberHash{Seed: 68, Slots: []uint16{
+var h4xjI = smithy.MemberHash{Seed: 68, Slots: []uint16{
 	0, 10, 0, 0, 0, 0, 0, 0, 0, 20, 0, 12, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 18,
 	19, 4, 0, 2, 9, 0, 0, 0, 0, 0, 0, 0, 5, 8, 21, 0, 0, 17, 6, 14, 0, 0, 0, 3,
 	0, 0, 13, 0, 0, 16, 0, 0, 0, 0, 0, 7, 0, 0, 1, 11,
 }}
-var hGetDomainDetailResponse = smithy.MemberHash{Seed: 20, Slots: []uint16{
+var hyzIc = smithy.MemberHash{Seed: 20, Slots: []uint16{
 	21, 0, 0, 0, 0, 0, 0, 0, 6, 0, 11, 0, 16, 19, 3, 0, 0, 0, 7, 0, 4, 0, 23, 0,
 	0, 0, 0, 10, 0, 17, 1, 5, 0, 0, 0, 18, 0, 0, 0, 0, 0, 24, 0, 0, 0, 13, 0, 8,
 	0, 0, 22, 12, 15, 0, 0, 0, 0, 2, 20, 9, 14, 0, 0, 0,
 }}
-var hRegisterDomainRequest = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var h7aVE = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	13, 8, 0, 0, 10, 0, 0, 0, 11, 6, 0, 0, 0, 1, 9, 0, 4, 0, 3, 0, 0, 0, 2, 0,
 	0, 0, 12, 0, 5, 7, 0, 0,
 }}
-var hTransferDomainRequest = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var h2BFT = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	15, 10, 0, 0, 12, 0, 0, 0, 13, 8, 5, 0, 0, 1, 11, 4, 6, 0, 3, 0, 0, 0, 2, 0,
 	0, 0, 14, 0, 7, 9, 0, 0,
 }}
 
-var sAcceptDomainTransferFromAnotherAwsAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptDomainTransferFromAnotherAwsAccount, Type: smithy.ShapeTypeOperation, Ext: &eAcceptDomainTransferFromAnotherAwsAccount})
-var sAssociateDelegationSignerToDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDelegationSignerToDomain, Type: smithy.ShapeTypeOperation, Ext: &eAssociateDelegationSignerToDomain})
-var sCancelDomainTransferToAnotherAwsAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelDomainTransferToAnotherAwsAccount, Type: smithy.ShapeTypeOperation, Ext: &eCancelDomainTransferToAnotherAwsAccount})
-var sCheckDomainAvailability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckDomainAvailability, Type: smithy.ShapeTypeOperation, Ext: &eCheckDomainAvailability})
-var sCheckDomainTransferability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckDomainTransferability, Type: smithy.ShapeTypeOperation, Ext: &eCheckDomainTransferability})
-var sDeleteDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomain, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDomain})
-var sDeleteTagsForDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTagsForDomain, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTagsForDomain})
-var sDisableDomainAutoRenew = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableDomainAutoRenew, Type: smithy.ShapeTypeOperation, Ext: &eDisableDomainAutoRenew})
-var sDisableDomainTransferLock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableDomainTransferLock, Type: smithy.ShapeTypeOperation, Ext: &eDisableDomainTransferLock})
-var sDisassociateDelegationSignerFromDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateDelegationSignerFromDomain, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateDelegationSignerFromDomain})
-var sEnableDomainAutoRenew = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableDomainAutoRenew, Type: smithy.ShapeTypeOperation, Ext: &eEnableDomainAutoRenew})
-var sEnableDomainTransferLock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableDomainTransferLock, Type: smithy.ShapeTypeOperation, Ext: &eEnableDomainTransferLock})
-var sGetContactReachabilityStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContactReachabilityStatus, Type: smithy.ShapeTypeOperation, Ext: &eGetContactReachabilityStatus})
-var sGetDomainDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainDetail, Type: smithy.ShapeTypeOperation, Ext: &eGetDomainDetail})
-var sGetDomainPrices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainPrices, Type: smithy.ShapeTypeOperation, Ext: &eGetDomainPrices})
-var sGetDomainSuggestions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainSuggestions, Type: smithy.ShapeTypeOperation, Ext: &eGetDomainSuggestions})
-var sGetOperationDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOperationDetail, Type: smithy.ShapeTypeOperation, Ext: &eGetOperationDetail})
-var sListDomains = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomains, Type: smithy.ShapeTypeOperation, Ext: &eListDomains})
-var sListOperations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOperations, Type: smithy.ShapeTypeOperation, Ext: &eListOperations})
-var sListPrices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPrices, Type: smithy.ShapeTypeOperation, Ext: &eListPrices})
-var sListTagsForDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForDomain, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForDomain})
-var sPushDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPushDomain, Type: smithy.ShapeTypeOperation, Ext: &ePushDomain})
-var sRegisterDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterDomain, Type: smithy.ShapeTypeOperation, Ext: &eRegisterDomain})
-var sRejectDomainTransferFromAnotherAwsAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectDomainTransferFromAnotherAwsAccount, Type: smithy.ShapeTypeOperation, Ext: &eRejectDomainTransferFromAnotherAwsAccount})
-var sRenewDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRenewDomain, Type: smithy.ShapeTypeOperation, Ext: &eRenewDomain})
-var sResendContactReachabilityEmail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResendContactReachabilityEmail, Type: smithy.ShapeTypeOperation, Ext: &eResendContactReachabilityEmail})
-var sResendOperationAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResendOperationAuthorization, Type: smithy.ShapeTypeOperation, Ext: &eResendOperationAuthorization})
-var sRestoreDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreDomain, Type: smithy.ShapeTypeOperation, Ext: &eRestoreDomain})
-var sRetrieveDomainAuthCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetrieveDomainAuthCode, Type: smithy.ShapeTypeOperation, Ext: &eRetrieveDomainAuthCode})
-var sTransferDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransferDomain, Type: smithy.ShapeTypeOperation, Ext: &eTransferDomain})
-var sTransferDomainToAnotherAwsAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransferDomainToAnotherAwsAccount, Type: smithy.ShapeTypeOperation, Ext: &eTransferDomainToAnotherAwsAccount})
-var sUpdateDomainContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDomainContact, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDomainContact})
-var sUpdateDomainContactPrivacy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDomainContactPrivacy, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDomainContactPrivacy})
-var sUpdateDomainNameservers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDomainNameservers, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDomainNameservers})
-var sUpdateTagsForDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTagsForDomain, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTagsForDomain})
-var sViewBilling = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iViewBilling, Type: smithy.ShapeTypeOperation, Ext: &eViewBilling})
-var s_Route53Domains_v20140515 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Route53Domains_v20140515, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_Route53Domains_v20140515})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_AddressLine = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressLine, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_AddressLine})
-var sBillingRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBillingRecord, Members: &mBillingRecord, Type: smithy.ShapeTypeStructure, Ext: &eBillingRecord})
-var sBillingRecord_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eBillingRecord_DomainName})
-var sBillingRecord_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &iOperationType, Members: &mOperationType, Type: smithy.ShapeTypeEnum, Ext: &eBillingRecord_Operation})
-var sBillingRecord_InvoiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvoiceId", ID: &i_InvoiceId, Type: smithy.ShapeTypeString, Ext: &eBillingRecord_InvoiceId})
-var sBillingRecord_BillDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBillingRecord_BillDate})
-var sBillingRecord_Price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Price", ID: &i_Price, Type: smithy.ShapeTypeDouble, Ext: &eBillingRecord_Price})
-var s_BillingRecords = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BillingRecords, Members: &m_BillingRecords, Type: smithy.ShapeTypeList, Ext: &e_BillingRecords})
-var s_BillingRecords_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBillingRecord, Members: &mBillingRecord, Type: smithy.ShapeTypeStructure, Ext: &e_BillingRecords_member})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var s_City = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_City, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_City})
-var sConsent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConsent, Members: &mConsent, Type: smithy.ShapeTypeStructure, Ext: &eConsent})
-var sConsent_MaxPrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxPrice", ID: &i_ConsentPrice, Type: smithy.ShapeTypeDouble, Ext: &eConsent_MaxPrice})
-var sConsent_Currency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Currency", ID: &i_Currency, Type: smithy.ShapeTypeString, Ext: &eConsent_Currency})
-var s_ConsentPrice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConsentPrice, Type: smithy.ShapeTypeDouble, Ext: &e_ConsentPrice})
-var sContactDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContactDetail, Members: &mContactDetail, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eContactDetail})
-var sContactDetail_FirstName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FirstName", ID: &i_ContactName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eContactDetail_FirstName})
-var sContactDetail_LastName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastName", ID: &i_ContactName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eContactDetail_LastName})
-var sContactDetail_ContactType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactType", ID: &iContactType, Members: &mContactType, Type: smithy.ShapeTypeEnum, Ext: &eContactDetail_ContactType})
-var sContactDetail_OrganizationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationName", ID: &i_ContactName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eContactDetail_OrganizationName})
-var sContactDetail_AddressLine1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressLine1", ID: &i_AddressLine, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eContactDetail_AddressLine1})
-var sContactDetail_AddressLine2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressLine2", ID: &i_AddressLine, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eContactDetail_AddressLine2})
-var sContactDetail_City = smithy.NewStaticSchema(smithy.StaticSchema{Member: "City", ID: &i_City, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eContactDetail_City})
-var sContactDetail_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_State, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eContactDetail_State})
-var sContactDetail_CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CountryCode", ID: &iCountryCode, Members: &mCountryCode, Traits: &t2, Type: smithy.ShapeTypeEnum, Ext: &eContactDetail_CountryCode})
-var sContactDetail_ZipCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZipCode", ID: &i_ZipCode, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eContactDetail_ZipCode})
-var sContactDetail_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &i_ContactNumber, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eContactDetail_PhoneNumber})
-var sContactDetail_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_Email, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eContactDetail_Email})
-var sContactDetail_Fax = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Fax", ID: &i_ContactNumber, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eContactDetail_Fax})
-var sContactDetail_ExtraParams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtraParams", ID: &i_ExtraParamList, Members: &m_ExtraParamList, Type: smithy.ShapeTypeList, Ext: &eContactDetail_ExtraParams})
-var s_ContactName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactName, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_ContactName})
-var s_ContactNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactNumber, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_ContactNumber})
-var sContactType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContactType, Members: &mContactType, Type: smithy.ShapeTypeEnum, Ext: &eContactType})
-var sContactType_PERSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PERSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContactType_PERSON})
-var sContactType_COMPANY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPANY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContactType_COMPANY})
-var sContactType_ASSOCIATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContactType_ASSOCIATION})
-var sContactType_PUBLIC_BODY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC_BODY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContactType_PUBLIC_BODY})
-var sContactType_RESELLER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESELLER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContactType_RESELLER})
-var sCountryCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountryCode, Members: &mCountryCode, Traits: &t1, Type: smithy.ShapeTypeEnum, Ext: &eCountryCode})
-var sCountryCode_AC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AC})
-var sCountryCode_AD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AD})
-var sCountryCode_AE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AE})
-var sCountryCode_AF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AF})
-var sCountryCode_AG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AG})
-var sCountryCode_AI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AI})
-var sCountryCode_AL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AL})
-var sCountryCode_AM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AM})
-var sCountryCode_AN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AN})
-var sCountryCode_AO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AO})
-var sCountryCode_AQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AQ})
-var sCountryCode_AR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AR})
-var sCountryCode_AS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AS})
-var sCountryCode_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AT})
-var sCountryCode_AU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AU})
-var sCountryCode_AW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AW})
-var sCountryCode_AX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AX})
-var sCountryCode_AZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_AZ})
-var sCountryCode_BA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BA})
-var sCountryCode_BB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BB})
-var sCountryCode_BD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BD})
-var sCountryCode_BE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BE})
-var sCountryCode_BF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BF})
-var sCountryCode_BG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BG})
-var sCountryCode_BH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BH})
-var sCountryCode_BI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BI})
-var sCountryCode_BJ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BJ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BJ})
-var sCountryCode_BL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BL})
-var sCountryCode_BM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BM})
-var sCountryCode_BN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BN})
-var sCountryCode_BO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BO})
-var sCountryCode_BQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BQ})
-var sCountryCode_BR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BR})
-var sCountryCode_BS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BS})
-var sCountryCode_BT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BT})
-var sCountryCode_BV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BV})
-var sCountryCode_BW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BW})
-var sCountryCode_BY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BY})
-var sCountryCode_BZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_BZ})
-var sCountryCode_CA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CA})
-var sCountryCode_CC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CC})
-var sCountryCode_CD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CD})
-var sCountryCode_CF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CF})
-var sCountryCode_CG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CG})
-var sCountryCode_CH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CH})
-var sCountryCode_CI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CI})
-var sCountryCode_CK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CK})
-var sCountryCode_CL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CL})
-var sCountryCode_CM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CM})
-var sCountryCode_CN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CN})
-var sCountryCode_CO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CO})
-var sCountryCode_CR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CR})
-var sCountryCode_CU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CU})
-var sCountryCode_CV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CV})
-var sCountryCode_CW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CW})
-var sCountryCode_CX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CX})
-var sCountryCode_CY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CY})
-var sCountryCode_CZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_CZ})
-var sCountryCode_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_DE})
-var sCountryCode_DJ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DJ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_DJ})
-var sCountryCode_DK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_DK})
-var sCountryCode_DM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_DM})
-var sCountryCode_DO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_DO})
-var sCountryCode_DZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_DZ})
-var sCountryCode_EC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_EC})
-var sCountryCode_EE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_EE})
-var sCountryCode_EG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_EG})
-var sCountryCode_EH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_EH})
-var sCountryCode_ER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_ER})
-var sCountryCode_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_ES})
-var sCountryCode_ET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_ET})
-var sCountryCode_FI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_FI})
-var sCountryCode_FJ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FJ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_FJ})
-var sCountryCode_FK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_FK})
-var sCountryCode_FM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_FM})
-var sCountryCode_FO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_FO})
-var sCountryCode_FR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_FR})
-var sCountryCode_GA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GA})
-var sCountryCode_GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GB})
-var sCountryCode_GD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GD})
-var sCountryCode_GE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GE})
-var sCountryCode_GF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GF})
-var sCountryCode_GG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GG})
-var sCountryCode_GH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GH})
-var sCountryCode_GI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GI})
-var sCountryCode_GL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GL})
-var sCountryCode_GM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GM})
-var sCountryCode_GN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GN})
-var sCountryCode_GP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GP})
-var sCountryCode_GQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GQ})
-var sCountryCode_GR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GR})
-var sCountryCode_GS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GS})
-var sCountryCode_GT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GT})
-var sCountryCode_GU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GU})
-var sCountryCode_GW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GW})
-var sCountryCode_GY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_GY})
-var sCountryCode_HK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_HK})
-var sCountryCode_HM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_HM})
-var sCountryCode_HN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_HN})
-var sCountryCode_HR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_HR})
-var sCountryCode_HT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_HT})
-var sCountryCode_HU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_HU})
-var sCountryCode_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_ID})
-var sCountryCode_IE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_IE})
-var sCountryCode_IL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_IL})
-var sCountryCode_IM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_IM})
-var sCountryCode_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_IN})
-var sCountryCode_IO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_IO})
-var sCountryCode_IQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_IQ})
-var sCountryCode_IR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_IR})
-var sCountryCode_IS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_IS})
-var sCountryCode_IT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_IT})
-var sCountryCode_JE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_JE})
-var sCountryCode_JM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_JM})
-var sCountryCode_JO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_JO})
-var sCountryCode_JP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_JP})
-var sCountryCode_KE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_KE})
-var sCountryCode_KG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_KG})
-var sCountryCode_KH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_KH})
-var sCountryCode_KI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_KI})
-var sCountryCode_KM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_KM})
-var sCountryCode_KN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_KN})
-var sCountryCode_KP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_KP})
-var sCountryCode_KR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_KR})
-var sCountryCode_KW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_KW})
-var sCountryCode_KY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_KY})
-var sCountryCode_KZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_KZ})
-var sCountryCode_LA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_LA})
-var sCountryCode_LB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_LB})
-var sCountryCode_LC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_LC})
-var sCountryCode_LI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_LI})
-var sCountryCode_LK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_LK})
-var sCountryCode_LR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_LR})
-var sCountryCode_LS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_LS})
-var sCountryCode_LT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_LT})
-var sCountryCode_LU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_LU})
-var sCountryCode_LV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_LV})
-var sCountryCode_LY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_LY})
-var sCountryCode_MA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MA})
-var sCountryCode_MC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MC})
-var sCountryCode_MD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MD})
-var sCountryCode_ME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_ME})
-var sCountryCode_MF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MF})
-var sCountryCode_MG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MG})
-var sCountryCode_MH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MH})
-var sCountryCode_MK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MK})
-var sCountryCode_ML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_ML})
-var sCountryCode_MM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MM})
-var sCountryCode_MN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MN})
-var sCountryCode_MO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MO})
-var sCountryCode_MP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MP})
-var sCountryCode_MQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MQ})
-var sCountryCode_MR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MR})
-var sCountryCode_MS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MS})
-var sCountryCode_MT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MT})
-var sCountryCode_MU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MU})
-var sCountryCode_MV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MV})
-var sCountryCode_MW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MW})
-var sCountryCode_MX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MX})
-var sCountryCode_MY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MY})
-var sCountryCode_MZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_MZ})
-var sCountryCode_NA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_NA})
-var sCountryCode_NC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_NC})
-var sCountryCode_NE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_NE})
-var sCountryCode_NF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_NF})
-var sCountryCode_NG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_NG})
-var sCountryCode_NI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_NI})
-var sCountryCode_NL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_NL})
-var sCountryCode_NO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_NO})
-var sCountryCode_NP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_NP})
-var sCountryCode_NR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_NR})
-var sCountryCode_NU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_NU})
-var sCountryCode_NZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_NZ})
-var sCountryCode_OM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_OM})
-var sCountryCode_PA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_PA})
-var sCountryCode_PE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_PE})
-var sCountryCode_PF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_PF})
-var sCountryCode_PG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_PG})
-var sCountryCode_PH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_PH})
-var sCountryCode_PK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_PK})
-var sCountryCode_PL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_PL})
-var sCountryCode_PM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_PM})
-var sCountryCode_PN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_PN})
-var sCountryCode_PR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_PR})
-var sCountryCode_PS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_PS})
-var sCountryCode_PT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_PT})
-var sCountryCode_PW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_PW})
-var sCountryCode_PY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_PY})
-var sCountryCode_QA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_QA})
-var sCountryCode_RE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_RE})
-var sCountryCode_RO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_RO})
-var sCountryCode_RS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_RS})
-var sCountryCode_RU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_RU})
-var sCountryCode_RW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_RW})
-var sCountryCode_SA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SA})
-var sCountryCode_SB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SB})
-var sCountryCode_SC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SC})
-var sCountryCode_SD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SD})
-var sCountryCode_SE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SE})
-var sCountryCode_SG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SG})
-var sCountryCode_SH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SH})
-var sCountryCode_SI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SI})
-var sCountryCode_SJ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SJ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SJ})
-var sCountryCode_SK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SK})
-var sCountryCode_SL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SL})
-var sCountryCode_SM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SM})
-var sCountryCode_SN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SN})
-var sCountryCode_SO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SO})
-var sCountryCode_SR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SR})
-var sCountryCode_SS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SS})
-var sCountryCode_ST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_ST})
-var sCountryCode_SV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SV})
-var sCountryCode_SX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SX})
-var sCountryCode_SY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SY})
-var sCountryCode_SZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_SZ})
-var sCountryCode_TC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TC})
-var sCountryCode_TD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TD})
-var sCountryCode_TF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TF})
-var sCountryCode_TG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TG})
-var sCountryCode_TH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TH})
-var sCountryCode_TJ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TJ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TJ})
-var sCountryCode_TK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TK})
-var sCountryCode_TL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TL})
-var sCountryCode_TM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TM})
-var sCountryCode_TN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TN})
-var sCountryCode_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TO})
-var sCountryCode_TP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TP})
-var sCountryCode_TR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TR})
-var sCountryCode_TT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TT})
-var sCountryCode_TV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TV})
-var sCountryCode_TW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TW})
-var sCountryCode_TZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_TZ})
-var sCountryCode_UA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_UA})
-var sCountryCode_UG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_UG})
-var sCountryCode_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_US})
-var sCountryCode_UY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_UY})
-var sCountryCode_UZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_UZ})
-var sCountryCode_VA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_VA})
-var sCountryCode_VC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_VC})
-var sCountryCode_VE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_VE})
-var sCountryCode_VG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_VG})
-var sCountryCode_VI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_VI})
-var sCountryCode_VN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_VN})
-var sCountryCode_VU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_VU})
-var sCountryCode_WF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_WF})
-var sCountryCode_WS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_WS})
-var sCountryCode_YE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "YE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_YE})
-var sCountryCode_YT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "YT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_YT})
-var sCountryCode_ZA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_ZA})
-var sCountryCode_ZM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_ZM})
-var sCountryCode_ZW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCountryCode_ZW})
-var s_Currency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Currency, Type: smithy.ShapeTypeString, Ext: &e_Currency})
-var s_CurrentExpiryYear = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CurrentExpiryYear, Type: smithy.ShapeTypeInteger, Ext: &e_CurrentExpiryYear})
-var s_DNSSec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DNSSec, Type: smithy.ShapeTypeString, Ext: &e_DNSSec})
-var sDnssecKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDnssecKey, Members: &mDnssecKey, Type: smithy.ShapeTypeStructure, Ext: &eDnssecKey})
-var sDnssecKey_Algorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Algorithm", ID: &i_NullableInteger, Type: smithy.ShapeTypeInteger, Ext: &eDnssecKey_Algorithm})
-var sDnssecKey_Flags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Flags", ID: &i_NullableInteger, Type: smithy.ShapeTypeInteger, Ext: &eDnssecKey_Flags})
-var sDnssecKey_PublicKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicKey", ID: &i_DnssecPublicKey, Type: smithy.ShapeTypeString, Ext: &eDnssecKey_PublicKey})
-var sDnssecKey_DigestType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DigestType", ID: &i_NullableInteger, Type: smithy.ShapeTypeInteger, Ext: &eDnssecKey_DigestType})
-var sDnssecKey_Digest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Digest", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDnssecKey_Digest})
-var sDnssecKey_KeyTag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyTag", ID: &i_NullableInteger, Type: smithy.ShapeTypeInteger, Ext: &eDnssecKey_KeyTag})
-var sDnssecKey_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDnssecKey_Id})
-var s_DnssecKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DnssecKeyList, Members: &m_DnssecKeyList, Type: smithy.ShapeTypeList, Ext: &e_DnssecKeyList})
-var s_DnssecKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDnssecKey, Members: &mDnssecKey, Type: smithy.ShapeTypeStructure, Ext: &e_DnssecKeyList_member})
-var sDnssecLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDnssecLimitExceeded, Members: &mDnssecLimitExceeded, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eDnssecLimitExceeded})
-var sDnssecLimitExceeded_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDnssecLimitExceeded_message})
-var s_DnssecPublicKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DnssecPublicKey, Type: smithy.ShapeTypeString, Ext: &e_DnssecPublicKey})
-var sDnssecSigningAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDnssecSigningAttributes, Members: &mDnssecSigningAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDnssecSigningAttributes})
-var sDnssecSigningAttributes_Algorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Algorithm", ID: &i_NullableInteger, Type: smithy.ShapeTypeInteger, Ext: &eDnssecSigningAttributes_Algorithm})
-var sDnssecSigningAttributes_Flags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Flags", ID: &i_NullableInteger, Type: smithy.ShapeTypeInteger, Ext: &eDnssecSigningAttributes_Flags})
-var sDnssecSigningAttributes_PublicKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicKey", ID: &i_DnssecPublicKey, Type: smithy.ShapeTypeString, Ext: &eDnssecSigningAttributes_PublicKey})
-var s_DomainAuthCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainAuthCode, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_DomainAuthCode})
-var sDomainAvailability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainAvailability, Members: &mDomainAvailability, Type: smithy.ShapeTypeEnum, Ext: &eDomainAvailability})
-var sDomainAvailability_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainAvailability_AVAILABLE})
-var sDomainAvailability_AVAILABLE_RESERVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE_RESERVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainAvailability_AVAILABLE_RESERVED})
-var sDomainAvailability_AVAILABLE_PREORDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE_PREORDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainAvailability_AVAILABLE_PREORDER})
-var sDomainAvailability_UNAVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNAVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainAvailability_UNAVAILABLE})
-var sDomainAvailability_UNAVAILABLE_PREMIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNAVAILABLE_PREMIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainAvailability_UNAVAILABLE_PREMIUM})
-var sDomainAvailability_UNAVAILABLE_RESTRICTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNAVAILABLE_RESTRICTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainAvailability_UNAVAILABLE_RESTRICTED})
-var sDomainAvailability_RESERVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESERVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainAvailability_RESERVED})
-var sDomainAvailability_DONT_KNOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DONT_KNOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainAvailability_DONT_KNOW})
-var sDomainAvailability_INVALID_NAME_FOR_TLD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_NAME_FOR_TLD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainAvailability_INVALID_NAME_FOR_TLD})
-var sDomainAvailability_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainAvailability_PENDING})
-var sDomainLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainLimitExceeded, Members: &mDomainLimitExceeded, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eDomainLimitExceeded})
-var sDomainLimitExceeded_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDomainLimitExceeded_message})
-var s_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainName})
-var sDomainPrice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainPrice, Members: &mDomainPrice, Type: smithy.ShapeTypeStructure, Ext: &eDomainPrice})
-var sDomainPrice_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DomainPriceName, Type: smithy.ShapeTypeString, Ext: &eDomainPrice_Name})
-var sDomainPrice_RegistrationPrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegistrationPrice", ID: &iPriceWithCurrency, Members: &mPriceWithCurrency, Type: smithy.ShapeTypeStructure, Ext: &eDomainPrice_RegistrationPrice})
-var sDomainPrice_TransferPrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransferPrice", ID: &iPriceWithCurrency, Members: &mPriceWithCurrency, Type: smithy.ShapeTypeStructure, Ext: &eDomainPrice_TransferPrice})
-var sDomainPrice_RenewalPrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RenewalPrice", ID: &iPriceWithCurrency, Members: &mPriceWithCurrency, Type: smithy.ShapeTypeStructure, Ext: &eDomainPrice_RenewalPrice})
-var sDomainPrice_ChangeOwnershipPrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeOwnershipPrice", ID: &iPriceWithCurrency, Members: &mPriceWithCurrency, Type: smithy.ShapeTypeStructure, Ext: &eDomainPrice_ChangeOwnershipPrice})
-var sDomainPrice_RestorationPrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RestorationPrice", ID: &iPriceWithCurrency, Members: &mPriceWithCurrency, Type: smithy.ShapeTypeStructure, Ext: &eDomainPrice_RestorationPrice})
-var s_DomainPriceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainPriceList, Members: &m_DomainPriceList, Type: smithy.ShapeTypeList, Ext: &e_DomainPriceList})
-var s_DomainPriceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainPrice, Members: &mDomainPrice, Type: smithy.ShapeTypeStructure, Ext: &e_DomainPriceList_member})
-var s_DomainPriceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainPriceName, Type: smithy.ShapeTypeString, Ext: &e_DomainPriceName})
-var s_DomainStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainStatus, Type: smithy.ShapeTypeString, Ext: &e_DomainStatus})
-var s_DomainStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainStatusList, Members: &m_DomainStatusList, Type: smithy.ShapeTypeList, Ext: &e_DomainStatusList})
-var s_DomainStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DomainStatus, Type: smithy.ShapeTypeString, Ext: &e_DomainStatusList_member})
-var sDomainSuggestion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainSuggestion, Members: &mDomainSuggestion, Type: smithy.ShapeTypeStructure, Ext: &eDomainSuggestion})
-var sDomainSuggestion_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDomainSuggestion_DomainName})
-var sDomainSuggestion_Availability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Availability", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDomainSuggestion_Availability})
-var sDomainSuggestion_Price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Price", ID: &iPriceWithCurrency, Members: &mPriceWithCurrency, Type: smithy.ShapeTypeStructure, Ext: &eDomainSuggestion_Price})
-var s_DomainSuggestionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainSuggestionsList, Members: &m_DomainSuggestionsList, Type: smithy.ShapeTypeList, Ext: &e_DomainSuggestionsList})
-var s_DomainSuggestionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainSuggestion, Members: &mDomainSuggestion, Type: smithy.ShapeTypeStructure, Ext: &e_DomainSuggestionsList_member})
-var sDomainSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainSummary, Members: &mDomainSummary, Type: smithy.ShapeTypeStructure, Ext: &eDomainSummary})
-var sDomainSummary_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDomainSummary_DomainName})
-var sDomainSummary_AutoRenew = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoRenew", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDomainSummary_AutoRenew})
-var sDomainSummary_TransferLock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransferLock", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDomainSummary_TransferLock})
-var sDomainSummary_Expiry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expiry", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDomainSummary_Expiry})
-var s_DomainSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainSummaryList, Members: &m_DomainSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DomainSummaryList})
-var s_DomainSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainSummary, Members: &mDomainSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DomainSummaryList_member})
-var sDomainTransferability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainTransferability, Members: &mDomainTransferability, Type: smithy.ShapeTypeStructure, Ext: &eDomainTransferability})
-var sDomainTransferability_Transferable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Transferable", ID: &iTransferable, Members: &mTransferable, Type: smithy.ShapeTypeEnum, Ext: &eDomainTransferability_Transferable})
-var sDuplicateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicateRequest, Members: &mDuplicateRequest, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eDuplicateRequest})
-var sDuplicateRequest_requestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eDuplicateRequest_requestId})
-var sDuplicateRequest_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDuplicateRequest_message})
-var s_DurationInYears = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DurationInYears, Type: smithy.ShapeTypeInteger, Ext: &e_DurationInYears})
-var s_Email = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Email, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_Email})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sExtraParam = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExtraParam, Members: &mExtraParam, Type: smithy.ShapeTypeStructure, Ext: &eExtraParam})
-var sExtraParam_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iExtraParamName, Members: &mExtraParamName, Type: smithy.ShapeTypeEnum, Ext: &eExtraParam_Name})
-var sExtraParam_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_ExtraParamValue, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eExtraParam_Value})
-var s_ExtraParamList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtraParamList, Members: &m_ExtraParamList, Type: smithy.ShapeTypeList, Ext: &e_ExtraParamList})
-var s_ExtraParamList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExtraParam, Members: &mExtraParam, Type: smithy.ShapeTypeStructure, Ext: &e_ExtraParamList_member})
-var sExtraParamName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExtraParamName, Members: &mExtraParamName, Type: smithy.ShapeTypeEnum, Ext: &eExtraParamName})
-var sExtraParamName_DUNS_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUNS_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_DUNS_NUMBER})
-var sExtraParamName_BRAND_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BRAND_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_BRAND_NUMBER})
-var sExtraParamName_BIRTH_DEPARTMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BIRTH_DEPARTMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_BIRTH_DEPARTMENT})
-var sExtraParamName_BIRTH_DATE_IN_YYYY_MM_DD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BIRTH_DATE_IN_YYYY_MM_DD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_BIRTH_DATE_IN_YYYY_MM_DD})
-var sExtraParamName_BIRTH_COUNTRY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BIRTH_COUNTRY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_BIRTH_COUNTRY})
-var sExtraParamName_BIRTH_CITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BIRTH_CITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_BIRTH_CITY})
-var sExtraParamName_DOCUMENT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_DOCUMENT_NUMBER})
-var sExtraParamName_AU_ID_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AU_ID_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_AU_ID_NUMBER})
-var sExtraParamName_AU_ID_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AU_ID_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_AU_ID_TYPE})
-var sExtraParamName_CA_LEGAL_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_LEGAL_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_CA_LEGAL_TYPE})
-var sExtraParamName_CA_BUSINESS_ENTITY_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_BUSINESS_ENTITY_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_CA_BUSINESS_ENTITY_TYPE})
-var sExtraParamName_CA_LEGAL_REPRESENTATIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_LEGAL_REPRESENTATIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_CA_LEGAL_REPRESENTATIVE})
-var sExtraParamName_CA_LEGAL_REPRESENTATIVE_CAPACITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_LEGAL_REPRESENTATIVE_CAPACITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_CA_LEGAL_REPRESENTATIVE_CAPACITY})
-var sExtraParamName_ES_IDENTIFICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_IDENTIFICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_ES_IDENTIFICATION})
-var sExtraParamName_ES_IDENTIFICATION_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_IDENTIFICATION_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_ES_IDENTIFICATION_TYPE})
-var sExtraParamName_ES_LEGAL_FORM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_LEGAL_FORM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_ES_LEGAL_FORM})
-var sExtraParamName_FI_BUSINESS_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FI_BUSINESS_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_FI_BUSINESS_NUMBER})
-var sExtraParamName_ONWER_FI_ID_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONWER_FI_ID_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_ONWER_FI_ID_NUMBER})
-var sExtraParamName_FI_NATIONALITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FI_NATIONALITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_FI_NATIONALITY})
-var sExtraParamName_FI_ORGANIZATION_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FI_ORGANIZATION_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_FI_ORGANIZATION_TYPE})
-var sExtraParamName_IT_NATIONALITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT_NATIONALITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_IT_NATIONALITY})
-var sExtraParamName_IT_PIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT_PIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_IT_PIN})
-var sExtraParamName_IT_REGISTRANT_ENTITY_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT_REGISTRANT_ENTITY_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_IT_REGISTRANT_ENTITY_TYPE})
-var sExtraParamName_RU_PASSPORT_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RU_PASSPORT_DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_RU_PASSPORT_DATA})
-var sExtraParamName_SE_ID_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SE_ID_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_SE_ID_NUMBER})
-var sExtraParamName_SG_ID_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SG_ID_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_SG_ID_NUMBER})
-var sExtraParamName_VAT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VAT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_VAT_NUMBER})
-var sExtraParamName_UK_CONTACT_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UK_CONTACT_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_UK_CONTACT_TYPE})
-var sExtraParamName_UK_COMPANY_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UK_COMPANY_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_UK_COMPANY_NUMBER})
-var sExtraParamName_EU_COUNTRY_OF_CITIZENSHIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EU_COUNTRY_OF_CITIZENSHIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_EU_COUNTRY_OF_CITIZENSHIP})
-var sExtraParamName_AU_PRIORITY_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AU_PRIORITY_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_AU_PRIORITY_TOKEN})
-var sExtraParamName_AU_ELIGIBILITY_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AU_ELIGIBILITY_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_AU_ELIGIBILITY_TYPE})
-var sExtraParamName_AU_POLICY_REASON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AU_POLICY_REASON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_AU_POLICY_REASON})
-var sExtraParamName_AU_REGISTRANT_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AU_REGISTRANT_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtraParamName_AU_REGISTRANT_NAME})
-var s_ExtraParamValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtraParamValue, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_ExtraParamValue})
-var s_FIAuthKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FIAuthKey, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_FIAuthKey})
-var sFilterCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterCondition, Members: &mFilterCondition, Type: smithy.ShapeTypeStructure, Ext: &eFilterCondition})
-var sFilterCondition_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iListDomainsAttributeName, Members: &mListDomainsAttributeName, Type: smithy.ShapeTypeEnum, Ext: &eFilterCondition_Name})
-var sFilterCondition_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iOperator, Members: &mOperator, Type: smithy.ShapeTypeEnum, Ext: &eFilterCondition_Operator})
-var sFilterCondition_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_Values, Members: &m_Values, Type: smithy.ShapeTypeList, Ext: &eFilterCondition_Values})
-var s_FilterConditions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterConditions, Members: &m_FilterConditions, Type: smithy.ShapeTypeList, Ext: &e_FilterConditions})
-var s_FilterConditions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFilterCondition, Members: &mFilterCondition, Type: smithy.ShapeTypeStructure, Ext: &e_FilterConditions_member})
-var s_GlueIp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GlueIp, Type: smithy.ShapeTypeString, Ext: &e_GlueIp})
-var s_GlueIpList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GlueIpList, Members: &m_GlueIpList, Type: smithy.ShapeTypeList, Ext: &e_GlueIpList})
-var s_GlueIpList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_GlueIp, Type: smithy.ShapeTypeString, Ext: &e_GlueIpList_member})
-var s_HostName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HostName, Type: smithy.ShapeTypeString, Ext: &e_HostName})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInvalidInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidInput, Members: &mInvalidInput, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInput})
-var sInvalidInput_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidInput_message})
-var s_InvoiceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InvoiceId, Type: smithy.ShapeTypeString, Ext: &e_InvoiceId})
-var s_Label = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Label, Type: smithy.ShapeTypeString, Ext: &e_Label})
-var s_LangCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LangCode, Type: smithy.ShapeTypeString, Ext: &e_LangCode})
-var sListDomainsAttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainsAttributeName, Members: &mListDomainsAttributeName, Type: smithy.ShapeTypeEnum, Ext: &eListDomainsAttributeName})
-var sListDomainsAttributeName_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListDomainsAttributeName_DomainName})
-var sListDomainsAttributeName_Expiry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expiry", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListDomainsAttributeName_Expiry})
-var sListOperationsSortAttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOperationsSortAttributeName, Members: &mListOperationsSortAttributeName, Type: smithy.ShapeTypeEnum, Ext: &eListOperationsSortAttributeName})
-var sListOperationsSortAttributeName_SubmittedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmittedDate", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListOperationsSortAttributeName_SubmittedDate})
-var s_ListPricesPageMaxItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListPricesPageMaxItems, Type: smithy.ShapeTypeInteger, Ext: &e_ListPricesPageMaxItems})
-var s_Message = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &e_Message})
-var sNameserver = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNameserver, Members: &mNameserver, Type: smithy.ShapeTypeStructure, Ext: &eNameserver})
-var sNameserver_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_HostName, Type: smithy.ShapeTypeString, Ext: &eNameserver_Name})
-var sNameserver_GlueIps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GlueIps", ID: &i_GlueIpList, Members: &m_GlueIpList, Type: smithy.ShapeTypeList, Ext: &eNameserver_GlueIps})
-var s_NameserverList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NameserverList, Members: &m_NameserverList, Type: smithy.ShapeTypeList, Ext: &e_NameserverList})
-var s_NameserverList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNameserver, Members: &mNameserver, Type: smithy.ShapeTypeStructure, Ext: &e_NameserverList_member})
-var s_NullableInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NullableInteger, Type: smithy.ShapeTypeInteger, Ext: &e_NullableInteger})
-var s_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &e_OperationId})
-var sOperationLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationLimitExceeded, Members: &mOperationLimitExceeded, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eOperationLimitExceeded})
-var sOperationLimitExceeded_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eOperationLimitExceeded_message})
-var sOperationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationStatus, Members: &mOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eOperationStatus})
-var sOperationStatus_SUBMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_SUBMITTED})
-var sOperationStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_IN_PROGRESS})
-var sOperationStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_ERROR})
-var sOperationStatus_SUCCESSFUL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESSFUL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_SUCCESSFUL})
-var sOperationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_FAILED})
-var s_OperationStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperationStatusList, Members: &m_OperationStatusList, Type: smithy.ShapeTypeList, Ext: &e_OperationStatusList})
-var s_OperationStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOperationStatus, Members: &mOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &e_OperationStatusList_member})
-var sOperationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationSummary, Members: &mOperationSummary, Type: smithy.ShapeTypeStructure, Ext: &eOperationSummary})
-var sOperationSummary_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eOperationSummary_OperationId})
-var sOperationSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOperationStatus, Members: &mOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eOperationSummary_Status})
-var sOperationSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iOperationType, Members: &mOperationType, Type: smithy.ShapeTypeEnum, Ext: &eOperationSummary_Type})
-var sOperationSummary_SubmittedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmittedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOperationSummary_SubmittedDate})
-var sOperationSummary_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eOperationSummary_DomainName})
-var sOperationSummary_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eOperationSummary_Message})
-var sOperationSummary_StatusFlag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusFlag", ID: &iStatusFlag, Members: &mStatusFlag, Type: smithy.ShapeTypeEnum, Ext: &eOperationSummary_StatusFlag})
-var sOperationSummary_LastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOperationSummary_LastUpdatedDate})
-var s_OperationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperationSummaryList, Members: &m_OperationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_OperationSummaryList})
-var s_OperationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOperationSummary, Members: &mOperationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_OperationSummaryList_member})
-var sOperationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationType, Members: &mOperationType, Type: smithy.ShapeTypeEnum, Ext: &eOperationType})
-var sOperationType_REGISTER_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGISTER_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_REGISTER_DOMAIN})
-var sOperationType_DELETE_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_DELETE_DOMAIN})
-var sOperationType_TRANSFER_IN_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSFER_IN_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_TRANSFER_IN_DOMAIN})
-var sOperationType_UPDATE_DOMAIN_CONTACT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_DOMAIN_CONTACT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_UPDATE_DOMAIN_CONTACT})
-var sOperationType_UPDATE_NAMESERVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_NAMESERVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_UPDATE_NAMESERVER})
-var sOperationType_CHANGE_PRIVACY_PROTECTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHANGE_PRIVACY_PROTECTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_CHANGE_PRIVACY_PROTECTION})
-var sOperationType_DOMAIN_LOCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOMAIN_LOCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_DOMAIN_LOCK})
-var sOperationType_ENABLE_AUTORENEW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLE_AUTORENEW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_ENABLE_AUTORENEW})
-var sOperationType_DISABLE_AUTORENEW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLE_AUTORENEW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_DISABLE_AUTORENEW})
-var sOperationType_ADD_DNSSEC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADD_DNSSEC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_ADD_DNSSEC})
-var sOperationType_REMOVE_DNSSEC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOVE_DNSSEC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_REMOVE_DNSSEC})
-var sOperationType_EXPIRE_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRE_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_EXPIRE_DOMAIN})
-var sOperationType_TRANSFER_OUT_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSFER_OUT_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_TRANSFER_OUT_DOMAIN})
-var sOperationType_CHANGE_DOMAIN_OWNER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHANGE_DOMAIN_OWNER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_CHANGE_DOMAIN_OWNER})
-var sOperationType_RENEW_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RENEW_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_RENEW_DOMAIN})
-var sOperationType_PUSH_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUSH_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_PUSH_DOMAIN})
-var sOperationType_INTERNAL_TRANSFER_OUT_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_TRANSFER_OUT_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_INTERNAL_TRANSFER_OUT_DOMAIN})
-var sOperationType_INTERNAL_TRANSFER_IN_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_TRANSFER_IN_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_INTERNAL_TRANSFER_IN_DOMAIN})
-var sOperationType_RELEASE_TO_GANDI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RELEASE_TO_GANDI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_RELEASE_TO_GANDI})
-var sOperationType_TRANSFER_ON_RENEW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSFER_ON_RENEW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_TRANSFER_ON_RENEW})
-var sOperationType_RESTORE_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESTORE_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_RESTORE_DOMAIN})
-var s_OperationTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperationTypeList, Members: &m_OperationTypeList, Type: smithy.ShapeTypeList, Ext: &e_OperationTypeList})
-var s_OperationTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOperationType, Members: &mOperationType, Type: smithy.ShapeTypeEnum, Ext: &e_OperationTypeList_member})
-var sOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperator, Members: &mOperator, Type: smithy.ShapeTypeEnum, Ext: &eOperator})
-var sOperator_LE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_LE})
-var sOperator_GE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_GE})
-var sOperator_BEGINS_WITH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BEGINS_WITH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_BEGINS_WITH})
-var s_PageMarker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageMarker, Type: smithy.ShapeTypeString, Ext: &e_PageMarker})
-var s_PageMaxItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageMaxItems, Type: smithy.ShapeTypeInteger, Ext: &e_PageMaxItems})
-var s_Password = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Password, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_Password})
-var s_Price = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Price, Type: smithy.ShapeTypeDouble, Ext: &e_Price})
-var sPriceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPriceType, Members: &mPriceType, Type: smithy.ShapeTypeEnum, Ext: &ePriceType})
-var sPriceType_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePriceType_STANDARD})
-var sPriceType_REGISTRY_PREMIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGISTRY_PREMIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePriceType_REGISTRY_PREMIUM})
-var sPriceWithCurrency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPriceWithCurrency, Members: &mPriceWithCurrency, Type: smithy.ShapeTypeStructure, Ext: &ePriceWithCurrency})
-var sPriceWithCurrency_Price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Price", ID: &i_Price, Type: smithy.ShapeTypeDouble, Ext: &ePriceWithCurrency_Price})
-var sPriceWithCurrency_Currency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Currency", ID: &i_Currency, Type: smithy.ShapeTypeString, Ext: &ePriceWithCurrency_Currency})
-var sPriceWithCurrency_PriceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PriceType", ID: &iPriceType, Members: &mPriceType, Type: smithy.ShapeTypeEnum, Ext: &ePriceWithCurrency_PriceType})
-var sReachabilityStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReachabilityStatus, Members: &mReachabilityStatus, Type: smithy.ShapeTypeEnum, Ext: &eReachabilityStatus})
-var sReachabilityStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReachabilityStatus_PENDING})
-var sReachabilityStatus_DONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReachabilityStatus_DONE})
-var sReachabilityStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReachabilityStatus_EXPIRED})
-var s_RegistrarName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistrarName, Type: smithy.ShapeTypeString, Ext: &e_RegistrarName})
-var s_RegistrarUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistrarUrl, Type: smithy.ShapeTypeString, Ext: &e_RegistrarUrl})
-var s_RegistrarWhoIsServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistrarWhoIsServer, Type: smithy.ShapeTypeString, Ext: &e_RegistrarWhoIsServer})
-var s_RegistryDomainId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryDomainId, Type: smithy.ShapeTypeString, Ext: &e_RegistryDomainId})
-var s_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &e_RequestId})
-var s_Reseller = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Reseller, Type: smithy.ShapeTypeString, Ext: &e_Reseller})
-var sSortCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortCondition, Members: &mSortCondition, Type: smithy.ShapeTypeStructure, Ext: &eSortCondition})
-var sSortCondition_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iListDomainsAttributeName, Members: &mListDomainsAttributeName, Type: smithy.ShapeTypeEnum, Ext: &eSortCondition_Name})
-var sSortCondition_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSortCondition_SortOrder})
-var sSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSortOrder})
-var sSortOrder_ASC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_ASC})
-var sSortOrder_DESC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_DESC})
-var s_State = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_State, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_State})
-var sStatusFlag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatusFlag, Members: &mStatusFlag, Type: smithy.ShapeTypeEnum, Ext: &eStatusFlag})
-var sStatusFlag_PENDING_ACCEPTANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_ACCEPTANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusFlag_PENDING_ACCEPTANCE})
-var sStatusFlag_PENDING_CUSTOMER_ACTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_CUSTOMER_ACTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusFlag_PENDING_CUSTOMER_ACTION})
-var sStatusFlag_PENDING_AUTHORIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_AUTHORIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusFlag_PENDING_AUTHORIZATION})
-var sStatusFlag_PENDING_PAYMENT_VERIFICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_PAYMENT_VERIFICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusFlag_PENDING_PAYMENT_VERIFICATION})
-var sStatusFlag_PENDING_SUPPORT_CASE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_SUPPORT_CASE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusFlag_PENDING_SUPPORT_CASE})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTLDInMaintenance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTLDInMaintenance, Members: &mTLDInMaintenance, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eTLDInMaintenance})
-var sTLDInMaintenance_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTLDInMaintenance_message})
-var sTLDInMaintenance_tld = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tld", ID: &i_TldName, Type: smithy.ShapeTypeString, Ext: &eTLDInMaintenance_tld})
-var s_TldName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TldName, Type: smithy.ShapeTypeString, Ext: &e_TldName})
-var sTLDRulesViolation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTLDRulesViolation, Members: &mTLDRulesViolation, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eTLDRulesViolation})
-var sTLDRulesViolation_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTLDRulesViolation_message})
-var sTransferable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransferable, Members: &mTransferable, Type: smithy.ShapeTypeEnum, Ext: &eTransferable})
-var sTransferable_TRANSFERABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSFERABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransferable_TRANSFERABLE})
-var sTransferable_UNTRANSFERABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNTRANSFERABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransferable_UNTRANSFERABLE})
-var sTransferable_DONT_KNOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DONT_KNOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransferable_DONT_KNOW})
-var sTransferable_DOMAIN_IN_OWN_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOMAIN_IN_OWN_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransferable_DOMAIN_IN_OWN_ACCOUNT})
-var sTransferable_DOMAIN_IN_ANOTHER_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOMAIN_IN_ANOTHER_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransferable_DOMAIN_IN_ANOTHER_ACCOUNT})
-var sTransferable_PREMIUM_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PREMIUM_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransferable_PREMIUM_DOMAIN})
-var sTransferable_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransferable_PENDING})
-var sUnsupportedTLD = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedTLD, Members: &mUnsupportedTLD, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedTLD})
-var sUnsupportedTLD_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUnsupportedTLD_message})
-var s_Value = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Value, Type: smithy.ShapeTypeString, Ext: &e_Value})
-var s_Values = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Values, Members: &m_Values, Type: smithy.ShapeTypeList, Ext: &e_Values})
-var s_Values_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Value, Type: smithy.ShapeTypeString, Ext: &e_Values_member})
-var s_ZipCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ZipCode, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_ZipCode})
-var sAcceptDomainTransferFromAnotherAwsAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptDomainTransferFromAnotherAwsAccountRequest, Members: &mAcceptDomainTransferFromAnotherAwsAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eAcceptDomainTransferFromAnotherAwsAccountRequest})
-var sAcceptDomainTransferFromAnotherAwsAccountRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eAcceptDomainTransferFromAnotherAwsAccountRequest_DomainName})
-var sAcceptDomainTransferFromAnotherAwsAccountRequest_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_Password, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eAcceptDomainTransferFromAnotherAwsAccountRequest_Password})
-var sAcceptDomainTransferFromAnotherAwsAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptDomainTransferFromAnotherAwsAccountResponse, Members: &mAcceptDomainTransferFromAnotherAwsAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eAcceptDomainTransferFromAnotherAwsAccountResponse})
-var sAcceptDomainTransferFromAnotherAwsAccountResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eAcceptDomainTransferFromAnotherAwsAccountResponse_OperationId})
-var sAssociateDelegationSignerToDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDelegationSignerToDomainRequest, Members: &mAssociateDelegationSignerToDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateDelegationSignerToDomainRequest})
-var sAssociateDelegationSignerToDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eAssociateDelegationSignerToDomainRequest_DomainName})
-var sAssociateDelegationSignerToDomainRequest_SigningAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SigningAttributes", ID: &iDnssecSigningAttributes, Members: &mDnssecSigningAttributes, Type: smithy.ShapeTypeStructure, Ext: &eAssociateDelegationSignerToDomainRequest_SigningAttributes})
-var sAssociateDelegationSignerToDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDelegationSignerToDomainResponse, Members: &mAssociateDelegationSignerToDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateDelegationSignerToDomainResponse})
-var sAssociateDelegationSignerToDomainResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eAssociateDelegationSignerToDomainResponse_OperationId})
-var sCancelDomainTransferToAnotherAwsAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelDomainTransferToAnotherAwsAccountRequest, Members: &mCancelDomainTransferToAnotherAwsAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelDomainTransferToAnotherAwsAccountRequest})
-var sCancelDomainTransferToAnotherAwsAccountRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCancelDomainTransferToAnotherAwsAccountRequest_DomainName})
-var sCancelDomainTransferToAnotherAwsAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelDomainTransferToAnotherAwsAccountResponse, Members: &mCancelDomainTransferToAnotherAwsAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelDomainTransferToAnotherAwsAccountResponse})
-var sCancelDomainTransferToAnotherAwsAccountResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eCancelDomainTransferToAnotherAwsAccountResponse_OperationId})
-var sCheckDomainAvailabilityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckDomainAvailabilityRequest, Members: &mCheckDomainAvailabilityRequest, Type: smithy.ShapeTypeStructure, Ext: &eCheckDomainAvailabilityRequest})
-var sCheckDomainAvailabilityRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCheckDomainAvailabilityRequest_DomainName})
-var sCheckDomainAvailabilityRequest_IdnLangCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdnLangCode", ID: &i_LangCode, Type: smithy.ShapeTypeString, Ext: &eCheckDomainAvailabilityRequest_IdnLangCode})
-var sCheckDomainAvailabilityResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckDomainAvailabilityResponse, Members: &mCheckDomainAvailabilityResponse, Type: smithy.ShapeTypeStructure, Ext: &eCheckDomainAvailabilityResponse})
-var sCheckDomainAvailabilityResponse_Availability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Availability", ID: &iDomainAvailability, Members: &mDomainAvailability, Type: smithy.ShapeTypeEnum, Ext: &eCheckDomainAvailabilityResponse_Availability})
-var sCheckDomainAvailabilityResponse_Price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Price", ID: &iPriceWithCurrency, Members: &mPriceWithCurrency, Type: smithy.ShapeTypeStructure, Ext: &eCheckDomainAvailabilityResponse_Price})
-var sCheckDomainTransferabilityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckDomainTransferabilityRequest, Members: &mCheckDomainTransferabilityRequest, Type: smithy.ShapeTypeStructure, Ext: &eCheckDomainTransferabilityRequest})
-var sCheckDomainTransferabilityRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCheckDomainTransferabilityRequest_DomainName})
-var sCheckDomainTransferabilityRequest_AuthCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthCode", ID: &i_DomainAuthCode, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCheckDomainTransferabilityRequest_AuthCode})
-var sCheckDomainTransferabilityResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckDomainTransferabilityResponse, Members: &mCheckDomainTransferabilityResponse, Type: smithy.ShapeTypeStructure, Ext: &eCheckDomainTransferabilityResponse})
-var sCheckDomainTransferabilityResponse_Transferability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Transferability", ID: &iDomainTransferability, Members: &mDomainTransferability, Type: smithy.ShapeTypeStructure, Ext: &eCheckDomainTransferabilityResponse_Transferability})
-var sCheckDomainTransferabilityResponse_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eCheckDomainTransferabilityResponse_Message})
-var sCheckDomainTransferabilityResponse_Price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Price", ID: &iPriceWithCurrency, Members: &mPriceWithCurrency, Type: smithy.ShapeTypeStructure, Ext: &eCheckDomainTransferabilityResponse_Price})
-var sDeleteDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomainRequest, Members: &mDeleteDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainRequest})
-var sDeleteDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDeleteDomainRequest_DomainName})
-var sDeleteDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomainResponse, Members: &mDeleteDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainResponse})
-var sDeleteDomainResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eDeleteDomainResponse_OperationId})
-var sDeleteTagsForDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTagsForDomainRequest, Members: &mDeleteTagsForDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTagsForDomainRequest})
-var sDeleteTagsForDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDeleteTagsForDomainRequest_DomainName})
-var sDeleteTagsForDomainRequest_TagsToDelete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagsToDelete", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eDeleteTagsForDomainRequest_TagsToDelete})
-var sDeleteTagsForDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTagsForDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTagsForDomainResponse})
-var sDisableDomainAutoRenewRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableDomainAutoRenewRequest, Members: &mDisableDomainAutoRenewRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableDomainAutoRenewRequest})
-var sDisableDomainAutoRenewRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDisableDomainAutoRenewRequest_DomainName})
-var sDisableDomainAutoRenewResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableDomainAutoRenewResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisableDomainAutoRenewResponse})
-var sDisableDomainTransferLockRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableDomainTransferLockRequest, Members: &mDisableDomainTransferLockRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableDomainTransferLockRequest})
-var sDisableDomainTransferLockRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDisableDomainTransferLockRequest_DomainName})
-var sDisableDomainTransferLockResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableDomainTransferLockResponse, Members: &mDisableDomainTransferLockResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisableDomainTransferLockResponse})
-var sDisableDomainTransferLockResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eDisableDomainTransferLockResponse_OperationId})
-var sDisassociateDelegationSignerFromDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateDelegationSignerFromDomainRequest, Members: &mDisassociateDelegationSignerFromDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateDelegationSignerFromDomainRequest})
-var sDisassociateDelegationSignerFromDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDisassociateDelegationSignerFromDomainRequest_DomainName})
-var sDisassociateDelegationSignerFromDomainRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDisassociateDelegationSignerFromDomainRequest_Id})
-var sDisassociateDelegationSignerFromDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateDelegationSignerFromDomainResponse, Members: &mDisassociateDelegationSignerFromDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateDelegationSignerFromDomainResponse})
-var sDisassociateDelegationSignerFromDomainResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eDisassociateDelegationSignerFromDomainResponse_OperationId})
-var sEnableDomainAutoRenewRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableDomainAutoRenewRequest, Members: &mEnableDomainAutoRenewRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableDomainAutoRenewRequest})
-var sEnableDomainAutoRenewRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eEnableDomainAutoRenewRequest_DomainName})
-var sEnableDomainAutoRenewResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableDomainAutoRenewResponse, Type: smithy.ShapeTypeStructure, Ext: &eEnableDomainAutoRenewResponse})
-var sEnableDomainTransferLockRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableDomainTransferLockRequest, Members: &mEnableDomainTransferLockRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableDomainTransferLockRequest})
-var sEnableDomainTransferLockRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eEnableDomainTransferLockRequest_DomainName})
-var sEnableDomainTransferLockResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableDomainTransferLockResponse, Members: &mEnableDomainTransferLockResponse, Type: smithy.ShapeTypeStructure, Ext: &eEnableDomainTransferLockResponse})
-var sEnableDomainTransferLockResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eEnableDomainTransferLockResponse_OperationId})
-var sGetContactReachabilityStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContactReachabilityStatusRequest, Members: &mGetContactReachabilityStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetContactReachabilityStatusRequest})
-var sGetContactReachabilityStatusRequest_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGetContactReachabilityStatusRequest_domainName})
-var sGetContactReachabilityStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContactReachabilityStatusResponse, Members: &mGetContactReachabilityStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetContactReachabilityStatusResponse})
-var sGetContactReachabilityStatusResponse_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGetContactReachabilityStatusResponse_domainName})
-var sGetContactReachabilityStatusResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iReachabilityStatus, Members: &mReachabilityStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetContactReachabilityStatusResponse_status})
-var sGetDomainDetailRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainDetailRequest, Members: &mGetDomainDetailRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainDetailRequest})
-var sGetDomainDetailRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGetDomainDetailRequest_DomainName})
-var sGetDomainDetailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainDetailResponse, Members: &mGetDomainDetailResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainDetailResponse})
-var sGetDomainDetailResponse_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGetDomainDetailResponse_DomainName})
-var sGetDomainDetailResponse_Nameservers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Nameservers", ID: &i_NameserverList, Members: &m_NameserverList, Type: smithy.ShapeTypeList, Ext: &eGetDomainDetailResponse_Nameservers})
-var sGetDomainDetailResponse_AutoRenew = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoRenew", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetDomainDetailResponse_AutoRenew})
-var sGetDomainDetailResponse_AdminContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdminContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainDetailResponse_AdminContact})
-var sGetDomainDetailResponse_RegistrantContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegistrantContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainDetailResponse_RegistrantContact})
-var sGetDomainDetailResponse_TechContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TechContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainDetailResponse_TechContact})
-var sGetDomainDetailResponse_AdminPrivacy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdminPrivacy", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetDomainDetailResponse_AdminPrivacy})
-var sGetDomainDetailResponse_RegistrantPrivacy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegistrantPrivacy", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetDomainDetailResponse_RegistrantPrivacy})
-var sGetDomainDetailResponse_TechPrivacy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TechPrivacy", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetDomainDetailResponse_TechPrivacy})
-var sGetDomainDetailResponse_RegistrarName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegistrarName", ID: &i_RegistrarName, Type: smithy.ShapeTypeString, Ext: &eGetDomainDetailResponse_RegistrarName})
-var sGetDomainDetailResponse_WhoIsServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WhoIsServer", ID: &i_RegistrarWhoIsServer, Type: smithy.ShapeTypeString, Ext: &eGetDomainDetailResponse_WhoIsServer})
-var sGetDomainDetailResponse_RegistrarUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegistrarUrl", ID: &i_RegistrarUrl, Type: smithy.ShapeTypeString, Ext: &eGetDomainDetailResponse_RegistrarUrl})
-var sGetDomainDetailResponse_AbuseContactEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AbuseContactEmail", ID: &i_Email, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eGetDomainDetailResponse_AbuseContactEmail})
-var sGetDomainDetailResponse_AbuseContactPhone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AbuseContactPhone", ID: &i_ContactNumber, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eGetDomainDetailResponse_AbuseContactPhone})
-var sGetDomainDetailResponse_RegistryDomainId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegistryDomainId", ID: &i_RegistryDomainId, Type: smithy.ShapeTypeString, Ext: &eGetDomainDetailResponse_RegistryDomainId})
-var sGetDomainDetailResponse_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDomainDetailResponse_CreationDate})
-var sGetDomainDetailResponse_UpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDomainDetailResponse_UpdatedDate})
-var sGetDomainDetailResponse_ExpirationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpirationDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDomainDetailResponse_ExpirationDate})
-var sGetDomainDetailResponse_Reseller = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reseller", ID: &i_Reseller, Type: smithy.ShapeTypeString, Ext: &eGetDomainDetailResponse_Reseller})
-var sGetDomainDetailResponse_DnsSec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsSec", ID: &i_DNSSec, Type: smithy.ShapeTypeString, Ext: &eGetDomainDetailResponse_DnsSec})
-var sGetDomainDetailResponse_StatusList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusList", ID: &i_DomainStatusList, Members: &m_DomainStatusList, Type: smithy.ShapeTypeList, Ext: &eGetDomainDetailResponse_StatusList})
-var sGetDomainDetailResponse_DnssecKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnssecKeys", ID: &i_DnssecKeyList, Members: &m_DnssecKeyList, Type: smithy.ShapeTypeList, Ext: &eGetDomainDetailResponse_DnssecKeys})
-var sGetDomainDetailResponse_BillingContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainDetailResponse_BillingContact})
-var sGetDomainDetailResponse_BillingPrivacy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingPrivacy", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetDomainDetailResponse_BillingPrivacy})
-var sGetDomainPricesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainPricesRequest, Members: &mGetDomainPricesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainPricesRequest})
-var sGetDomainPricesRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGetDomainPricesRequest_DomainName})
-var sGetDomainPricesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainPricesResponse, Members: &mGetDomainPricesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainPricesResponse})
-var sGetDomainPricesResponse_DomainPrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainPrice", ID: &iDomainPrice, Members: &mDomainPrice, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainPricesResponse_DomainPrice})
-var sGetDomainSuggestionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainSuggestionsRequest, Members: &mGetDomainSuggestionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainSuggestionsRequest})
-var sGetDomainSuggestionsRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGetDomainSuggestionsRequest_DomainName})
-var sGetDomainSuggestionsRequest_SuggestionCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SuggestionCount", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eGetDomainSuggestionsRequest_SuggestionCount})
-var sGetDomainSuggestionsRequest_OnlyAvailable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OnlyAvailable", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetDomainSuggestionsRequest_OnlyAvailable})
-var sGetDomainSuggestionsRequest_OnlyStandardPrices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OnlyStandardPrices", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetDomainSuggestionsRequest_OnlyStandardPrices})
-var sGetDomainSuggestionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainSuggestionsResponse, Members: &mGetDomainSuggestionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainSuggestionsResponse})
-var sGetDomainSuggestionsResponse_SuggestionsList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SuggestionsList", ID: &i_DomainSuggestionsList, Members: &m_DomainSuggestionsList, Type: smithy.ShapeTypeList, Ext: &eGetDomainSuggestionsResponse_SuggestionsList})
-var sGetOperationDetailRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOperationDetailRequest, Members: &mGetOperationDetailRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetOperationDetailRequest})
-var sGetOperationDetailRequest_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eGetOperationDetailRequest_OperationId})
-var sGetOperationDetailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOperationDetailResponse, Members: &mGetOperationDetailResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetOperationDetailResponse})
-var sGetOperationDetailResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eGetOperationDetailResponse_OperationId})
-var sGetOperationDetailResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOperationStatus, Members: &mOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetOperationDetailResponse_Status})
-var sGetOperationDetailResponse_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eGetOperationDetailResponse_Message})
-var sGetOperationDetailResponse_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGetOperationDetailResponse_DomainName})
-var sGetOperationDetailResponse_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iOperationType, Members: &mOperationType, Type: smithy.ShapeTypeEnum, Ext: &eGetOperationDetailResponse_Type})
-var sGetOperationDetailResponse_SubmittedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmittedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOperationDetailResponse_SubmittedDate})
-var sGetOperationDetailResponse_LastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOperationDetailResponse_LastUpdatedDate})
-var sGetOperationDetailResponse_StatusFlag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusFlag", ID: &iStatusFlag, Members: &mStatusFlag, Type: smithy.ShapeTypeEnum, Ext: &eGetOperationDetailResponse_StatusFlag})
-var sListDomainsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainsRequest, Members: &mListDomainsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDomainsRequest})
-var sListDomainsRequest_FilterConditions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterConditions", ID: &i_FilterConditions, Members: &m_FilterConditions, Type: smithy.ShapeTypeList, Ext: &eListDomainsRequest_FilterConditions})
-var sListDomainsRequest_SortCondition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortCondition", ID: &iSortCondition, Members: &mSortCondition, Type: smithy.ShapeTypeStructure, Ext: &eListDomainsRequest_SortCondition})
-var sListDomainsRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarker, Type: smithy.ShapeTypeString, Ext: &eListDomainsRequest_Marker})
-var sListDomainsRequest_MaxItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxItems", ID: &i_PageMaxItems, Type: smithy.ShapeTypeInteger, Ext: &eListDomainsRequest_MaxItems})
-var sListDomainsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainsResponse, Members: &mListDomainsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDomainsResponse})
-var sListDomainsResponse_Domains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domains", ID: &i_DomainSummaryList, Members: &m_DomainSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDomainsResponse_Domains})
-var sListDomainsResponse_NextPageMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextPageMarker", ID: &i_PageMarker, Type: smithy.ShapeTypeString, Ext: &eListDomainsResponse_NextPageMarker})
-var sListOperationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOperationsRequest, Members: &mListOperationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOperationsRequest})
-var sListOperationsRequest_SubmittedSince = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmittedSince", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListOperationsRequest_SubmittedSince})
-var sListOperationsRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarker, Type: smithy.ShapeTypeString, Ext: &eListOperationsRequest_Marker})
-var sListOperationsRequest_MaxItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxItems", ID: &i_PageMaxItems, Type: smithy.ShapeTypeInteger, Ext: &eListOperationsRequest_MaxItems})
-var sListOperationsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_OperationStatusList, Members: &m_OperationStatusList, Type: smithy.ShapeTypeList, Ext: &eListOperationsRequest_Status})
-var sListOperationsRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_OperationTypeList, Members: &m_OperationTypeList, Type: smithy.ShapeTypeList, Ext: &eListOperationsRequest_Type})
-var sListOperationsRequest_SortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortBy", ID: &iListOperationsSortAttributeName, Members: &mListOperationsSortAttributeName, Type: smithy.ShapeTypeEnum, Ext: &eListOperationsRequest_SortBy})
-var sListOperationsRequest_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eListOperationsRequest_SortOrder})
-var sListOperationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOperationsResponse, Members: &mListOperationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOperationsResponse})
-var sListOperationsResponse_Operations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operations", ID: &i_OperationSummaryList, Members: &m_OperationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListOperationsResponse_Operations})
-var sListOperationsResponse_NextPageMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextPageMarker", ID: &i_PageMarker, Type: smithy.ShapeTypeString, Ext: &eListOperationsResponse_NextPageMarker})
-var sListPricesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPricesRequest, Members: &mListPricesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPricesRequest})
-var sListPricesRequest_Tld = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tld", ID: &i_TldName, Type: smithy.ShapeTypeString, Ext: &eListPricesRequest_Tld})
-var sListPricesRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarker, Type: smithy.ShapeTypeString, Ext: &eListPricesRequest_Marker})
-var sListPricesRequest_MaxItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxItems", ID: &i_ListPricesPageMaxItems, Type: smithy.ShapeTypeInteger, Ext: &eListPricesRequest_MaxItems})
-var sListPricesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPricesResponse, Members: &mListPricesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPricesResponse})
-var sListPricesResponse_Prices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prices", ID: &i_DomainPriceList, Members: &m_DomainPriceList, Type: smithy.ShapeTypeList, Ext: &eListPricesResponse_Prices})
-var sListPricesResponse_NextPageMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextPageMarker", ID: &i_PageMarker, Type: smithy.ShapeTypeString, Ext: &eListPricesResponse_NextPageMarker})
-var sListTagsForDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForDomainRequest, Members: &mListTagsForDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForDomainRequest})
-var sListTagsForDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eListTagsForDomainRequest_DomainName})
-var sListTagsForDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForDomainResponse, Members: &mListTagsForDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForDomainResponse})
-var sListTagsForDomainResponse_TagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagList", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForDomainResponse_TagList})
-var sPushDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPushDomainRequest, Members: &mPushDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &ePushDomainRequest})
-var sPushDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &ePushDomainRequest_DomainName})
-var sPushDomainRequest_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &i_Label, Type: smithy.ShapeTypeString, Ext: &ePushDomainRequest_Target})
-var sRegisterDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterDomainRequest, Members: &mRegisterDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterDomainRequest})
-var sRegisterDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eRegisterDomainRequest_DomainName})
-var sRegisterDomainRequest_IdnLangCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdnLangCode", ID: &i_LangCode, Type: smithy.ShapeTypeString, Ext: &eRegisterDomainRequest_IdnLangCode})
-var sRegisterDomainRequest_DurationInYears = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInYears", ID: &i_DurationInYears, Type: smithy.ShapeTypeInteger, Ext: &eRegisterDomainRequest_DurationInYears})
-var sRegisterDomainRequest_AutoRenew = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoRenew", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRegisterDomainRequest_AutoRenew})
-var sRegisterDomainRequest_AdminContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdminContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eRegisterDomainRequest_AdminContact})
-var sRegisterDomainRequest_RegistrantContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegistrantContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eRegisterDomainRequest_RegistrantContact})
-var sRegisterDomainRequest_TechContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TechContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eRegisterDomainRequest_TechContact})
-var sRegisterDomainRequest_PrivacyProtectAdminContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivacyProtectAdminContact", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRegisterDomainRequest_PrivacyProtectAdminContact})
-var sRegisterDomainRequest_PrivacyProtectRegistrantContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivacyProtectRegistrantContact", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRegisterDomainRequest_PrivacyProtectRegistrantContact})
-var sRegisterDomainRequest_PrivacyProtectTechContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivacyProtectTechContact", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRegisterDomainRequest_PrivacyProtectTechContact})
-var sRegisterDomainRequest_BillingContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eRegisterDomainRequest_BillingContact})
-var sRegisterDomainRequest_PrivacyProtectBillingContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivacyProtectBillingContact", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRegisterDomainRequest_PrivacyProtectBillingContact})
-var sRegisterDomainRequest_Consent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Consent", ID: &iConsent, Members: &mConsent, Type: smithy.ShapeTypeStructure, Ext: &eRegisterDomainRequest_Consent})
-var sRegisterDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterDomainResponse, Members: &mRegisterDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegisterDomainResponse})
-var sRegisterDomainResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eRegisterDomainResponse_OperationId})
-var sRejectDomainTransferFromAnotherAwsAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectDomainTransferFromAnotherAwsAccountRequest, Members: &mRejectDomainTransferFromAnotherAwsAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eRejectDomainTransferFromAnotherAwsAccountRequest})
-var sRejectDomainTransferFromAnotherAwsAccountRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eRejectDomainTransferFromAnotherAwsAccountRequest_DomainName})
-var sRejectDomainTransferFromAnotherAwsAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectDomainTransferFromAnotherAwsAccountResponse, Members: &mRejectDomainTransferFromAnotherAwsAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eRejectDomainTransferFromAnotherAwsAccountResponse})
-var sRejectDomainTransferFromAnotherAwsAccountResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eRejectDomainTransferFromAnotherAwsAccountResponse_OperationId})
-var sRenewDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRenewDomainRequest, Members: &mRenewDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eRenewDomainRequest})
-var sRenewDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eRenewDomainRequest_DomainName})
-var sRenewDomainRequest_DurationInYears = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInYears", ID: &i_DurationInYears, Type: smithy.ShapeTypeInteger, Ext: &eRenewDomainRequest_DurationInYears})
-var sRenewDomainRequest_CurrentExpiryYear = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentExpiryYear", ID: &i_CurrentExpiryYear, Type: smithy.ShapeTypeInteger, Ext: &eRenewDomainRequest_CurrentExpiryYear})
-var sRenewDomainRequest_Consent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Consent", ID: &iConsent, Members: &mConsent, Type: smithy.ShapeTypeStructure, Ext: &eRenewDomainRequest_Consent})
-var sRenewDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRenewDomainResponse, Members: &mRenewDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eRenewDomainResponse})
-var sRenewDomainResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eRenewDomainResponse_OperationId})
-var sResendContactReachabilityEmailRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResendContactReachabilityEmailRequest, Members: &mResendContactReachabilityEmailRequest, Type: smithy.ShapeTypeStructure, Ext: &eResendContactReachabilityEmailRequest})
-var sResendContactReachabilityEmailRequest_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eResendContactReachabilityEmailRequest_domainName})
-var sResendContactReachabilityEmailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResendContactReachabilityEmailResponse, Members: &mResendContactReachabilityEmailResponse, Type: smithy.ShapeTypeStructure, Ext: &eResendContactReachabilityEmailResponse})
-var sResendContactReachabilityEmailResponse_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eResendContactReachabilityEmailResponse_domainName})
-var sResendContactReachabilityEmailResponse_emailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "emailAddress", ID: &i_Email, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eResendContactReachabilityEmailResponse_emailAddress})
-var sResendContactReachabilityEmailResponse_isAlreadyVerified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isAlreadyVerified", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eResendContactReachabilityEmailResponse_isAlreadyVerified})
-var sResendOperationAuthorizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResendOperationAuthorizationRequest, Members: &mResendOperationAuthorizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eResendOperationAuthorizationRequest})
-var sResendOperationAuthorizationRequest_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eResendOperationAuthorizationRequest_OperationId})
-var sRestoreDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreDomainRequest, Members: &mRestoreDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eRestoreDomainRequest})
-var sRestoreDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eRestoreDomainRequest_DomainName})
-var sRestoreDomainRequest_Consent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Consent", ID: &iConsent, Members: &mConsent, Type: smithy.ShapeTypeStructure, Ext: &eRestoreDomainRequest_Consent})
-var sRestoreDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreDomainResponse, Members: &mRestoreDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eRestoreDomainResponse})
-var sRestoreDomainResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eRestoreDomainResponse_OperationId})
-var sRetrieveDomainAuthCodeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetrieveDomainAuthCodeRequest, Members: &mRetrieveDomainAuthCodeRequest, Type: smithy.ShapeTypeStructure, Ext: &eRetrieveDomainAuthCodeRequest})
-var sRetrieveDomainAuthCodeRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eRetrieveDomainAuthCodeRequest_DomainName})
-var sRetrieveDomainAuthCodeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetrieveDomainAuthCodeResponse, Members: &mRetrieveDomainAuthCodeResponse, Type: smithy.ShapeTypeStructure, Ext: &eRetrieveDomainAuthCodeResponse})
-var sRetrieveDomainAuthCodeResponse_AuthCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthCode", ID: &i_DomainAuthCode, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eRetrieveDomainAuthCodeResponse_AuthCode})
-var sTransferDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransferDomainRequest, Members: &mTransferDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eTransferDomainRequest})
-var sTransferDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eTransferDomainRequest_DomainName})
-var sTransferDomainRequest_IdnLangCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdnLangCode", ID: &i_LangCode, Type: smithy.ShapeTypeString, Ext: &eTransferDomainRequest_IdnLangCode})
-var sTransferDomainRequest_DurationInYears = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInYears", ID: &i_DurationInYears, Type: smithy.ShapeTypeInteger, Ext: &eTransferDomainRequest_DurationInYears})
-var sTransferDomainRequest_Nameservers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Nameservers", ID: &i_NameserverList, Members: &m_NameserverList, Type: smithy.ShapeTypeList, Ext: &eTransferDomainRequest_Nameservers})
-var sTransferDomainRequest_AuthCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthCode", ID: &i_DomainAuthCode, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eTransferDomainRequest_AuthCode})
-var sTransferDomainRequest_AutoRenew = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoRenew", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTransferDomainRequest_AutoRenew})
-var sTransferDomainRequest_AdminContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdminContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eTransferDomainRequest_AdminContact})
-var sTransferDomainRequest_RegistrantContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegistrantContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eTransferDomainRequest_RegistrantContact})
-var sTransferDomainRequest_TechContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TechContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eTransferDomainRequest_TechContact})
-var sTransferDomainRequest_PrivacyProtectAdminContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivacyProtectAdminContact", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTransferDomainRequest_PrivacyProtectAdminContact})
-var sTransferDomainRequest_PrivacyProtectRegistrantContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivacyProtectRegistrantContact", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTransferDomainRequest_PrivacyProtectRegistrantContact})
-var sTransferDomainRequest_PrivacyProtectTechContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivacyProtectTechContact", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTransferDomainRequest_PrivacyProtectTechContact})
-var sTransferDomainRequest_BillingContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eTransferDomainRequest_BillingContact})
-var sTransferDomainRequest_PrivacyProtectBillingContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivacyProtectBillingContact", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTransferDomainRequest_PrivacyProtectBillingContact})
-var sTransferDomainRequest_Consent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Consent", ID: &iConsent, Members: &mConsent, Type: smithy.ShapeTypeStructure, Ext: &eTransferDomainRequest_Consent})
-var sTransferDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransferDomainResponse, Members: &mTransferDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eTransferDomainResponse})
-var sTransferDomainResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eTransferDomainResponse_OperationId})
-var sTransferDomainToAnotherAwsAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransferDomainToAnotherAwsAccountRequest, Members: &mTransferDomainToAnotherAwsAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eTransferDomainToAnotherAwsAccountRequest})
-var sTransferDomainToAnotherAwsAccountRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eTransferDomainToAnotherAwsAccountRequest_DomainName})
-var sTransferDomainToAnotherAwsAccountRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eTransferDomainToAnotherAwsAccountRequest_AccountId})
-var sTransferDomainToAnotherAwsAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransferDomainToAnotherAwsAccountResponse, Members: &mTransferDomainToAnotherAwsAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eTransferDomainToAnotherAwsAccountResponse})
-var sTransferDomainToAnotherAwsAccountResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eTransferDomainToAnotherAwsAccountResponse_OperationId})
-var sTransferDomainToAnotherAwsAccountResponse_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_Password, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eTransferDomainToAnotherAwsAccountResponse_Password})
-var sUpdateDomainContactRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDomainContactRequest, Members: &mUpdateDomainContactRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainContactRequest})
-var sUpdateDomainContactRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eUpdateDomainContactRequest_DomainName})
-var sUpdateDomainContactRequest_AdminContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdminContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainContactRequest_AdminContact})
-var sUpdateDomainContactRequest_RegistrantContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegistrantContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainContactRequest_RegistrantContact})
-var sUpdateDomainContactRequest_TechContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TechContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainContactRequest_TechContact})
-var sUpdateDomainContactRequest_Consent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Consent", ID: &iConsent, Members: &mConsent, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainContactRequest_Consent})
-var sUpdateDomainContactRequest_BillingContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingContact", ID: &iContactDetail, Members: &mContactDetail, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainContactRequest_BillingContact})
-var sUpdateDomainContactResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDomainContactResponse, Members: &mUpdateDomainContactResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainContactResponse})
-var sUpdateDomainContactResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eUpdateDomainContactResponse_OperationId})
-var sUpdateDomainContactPrivacyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDomainContactPrivacyRequest, Members: &mUpdateDomainContactPrivacyRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainContactPrivacyRequest})
-var sUpdateDomainContactPrivacyRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eUpdateDomainContactPrivacyRequest_DomainName})
-var sUpdateDomainContactPrivacyRequest_AdminPrivacy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdminPrivacy", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateDomainContactPrivacyRequest_AdminPrivacy})
-var sUpdateDomainContactPrivacyRequest_RegistrantPrivacy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegistrantPrivacy", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateDomainContactPrivacyRequest_RegistrantPrivacy})
-var sUpdateDomainContactPrivacyRequest_TechPrivacy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TechPrivacy", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateDomainContactPrivacyRequest_TechPrivacy})
-var sUpdateDomainContactPrivacyRequest_BillingPrivacy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingPrivacy", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateDomainContactPrivacyRequest_BillingPrivacy})
-var sUpdateDomainContactPrivacyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDomainContactPrivacyResponse, Members: &mUpdateDomainContactPrivacyResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainContactPrivacyResponse})
-var sUpdateDomainContactPrivacyResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eUpdateDomainContactPrivacyResponse_OperationId})
-var sUpdateDomainNameserversRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDomainNameserversRequest, Members: &mUpdateDomainNameserversRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainNameserversRequest})
-var sUpdateDomainNameserversRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eUpdateDomainNameserversRequest_DomainName})
-var sUpdateDomainNameserversRequest_FIAuthKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIAuthKey", ID: &i_FIAuthKey, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eUpdateDomainNameserversRequest_FIAuthKey})
-var sUpdateDomainNameserversRequest_Nameservers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Nameservers", ID: &i_NameserverList, Members: &m_NameserverList, Type: smithy.ShapeTypeList, Ext: &eUpdateDomainNameserversRequest_Nameservers})
-var sUpdateDomainNameserversResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDomainNameserversResponse, Members: &mUpdateDomainNameserversResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainNameserversResponse})
-var sUpdateDomainNameserversResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eUpdateDomainNameserversResponse_OperationId})
-var sUpdateTagsForDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTagsForDomainRequest, Members: &mUpdateTagsForDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTagsForDomainRequest})
-var sUpdateTagsForDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eUpdateTagsForDomainRequest_DomainName})
-var sUpdateTagsForDomainRequest_TagsToUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagsToUpdate", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eUpdateTagsForDomainRequest_TagsToUpdate})
-var sUpdateTagsForDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTagsForDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTagsForDomainResponse})
-var sViewBillingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iViewBillingRequest, Members: &mViewBillingRequest, Type: smithy.ShapeTypeStructure, Ext: &eViewBillingRequest})
-var sViewBillingRequest_Start = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Start", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eViewBillingRequest_Start})
-var sViewBillingRequest_End = smithy.NewStaticSchema(smithy.StaticSchema{Member: "End", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eViewBillingRequest_End})
-var sViewBillingRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_PageMarker, Type: smithy.ShapeTypeString, Ext: &eViewBillingRequest_Marker})
-var sViewBillingRequest_MaxItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxItems", ID: &i_PageMaxItems, Type: smithy.ShapeTypeInteger, Ext: &eViewBillingRequest_MaxItems})
-var sViewBillingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iViewBillingResponse, Members: &mViewBillingResponse, Type: smithy.ShapeTypeStructure, Ext: &eViewBillingResponse})
-var sViewBillingResponse_NextPageMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextPageMarker", ID: &i_PageMarker, Type: smithy.ShapeTypeString, Ext: &eViewBillingResponse_NextPageMarker})
-var sViewBillingResponse_BillingRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingRecords", ID: &i_BillingRecords, Members: &m_BillingRecords, Type: smithy.ShapeTypeList, Ext: &eViewBillingResponse_BillingRecords})
-
-var AcceptDomainTransferFromAnotherAwsAccount = &sAcceptDomainTransferFromAnotherAwsAccount
-
-var AssociateDelegationSignerToDomain = &sAssociateDelegationSignerToDomain
-
-var CancelDomainTransferToAnotherAwsAccount = &sCancelDomainTransferToAnotherAwsAccount
-
-var CheckDomainAvailability = &sCheckDomainAvailability
-
-var CheckDomainTransferability = &sCheckDomainTransferability
-
-var DeleteDomain = &sDeleteDomain
-
-var DeleteTagsForDomain = &sDeleteTagsForDomain
-
-var DisableDomainAutoRenew = &sDisableDomainAutoRenew
-
-var DisableDomainTransferLock = &sDisableDomainTransferLock
-
-var DisassociateDelegationSignerFromDomain = &sDisassociateDelegationSignerFromDomain
-
-var EnableDomainAutoRenew = &sEnableDomainAutoRenew
-
-var EnableDomainTransferLock = &sEnableDomainTransferLock
-
-var GetContactReachabilityStatus = &sGetContactReachabilityStatus
-
-var GetDomainDetail = &sGetDomainDetail
-
-var GetDomainPrices = &sGetDomainPrices
-
-var GetDomainSuggestions = &sGetDomainSuggestions
-
-var GetOperationDetail = &sGetOperationDetail
-
-var ListDomains = &sListDomains
-
-var ListOperations = &sListOperations
-
-var ListPrices = &sListPrices
-
-var ListTagsForDomain = &sListTagsForDomain
-
-var PushDomain = &sPushDomain
-
-var RegisterDomain = &sRegisterDomain
-
-var RejectDomainTransferFromAnotherAwsAccount = &sRejectDomainTransferFromAnotherAwsAccount
-
-var RenewDomain = &sRenewDomain
-
-var ResendContactReachabilityEmail = &sResendContactReachabilityEmail
-
-var ResendOperationAuthorization = &sResendOperationAuthorization
-
-var RestoreDomain = &sRestoreDomain
-
-var RetrieveDomainAuthCode = &sRetrieveDomainAuthCode
-
-var TransferDomain = &sTransferDomain
-
-var TransferDomainToAnotherAwsAccount = &sTransferDomainToAnotherAwsAccount
-
-var UpdateDomainContact = &sUpdateDomainContact
-
-var UpdateDomainContactPrivacy = &sUpdateDomainContactPrivacy
-
-var UpdateDomainNameservers = &sUpdateDomainNameservers
-
-var UpdateTagsForDomain = &sUpdateTagsForDomain
-
-var ViewBilling = &sViewBilling
-
-var _Route53Domains_v20140515 = &s_Route53Domains_v20140515
-
-var _AccountId = &s_AccountId
-
-var _AddressLine = &s_AddressLine
-
-var BillingRecord = &sBillingRecord
-var BillingRecord_DomainName = &sBillingRecord_DomainName
-var BillingRecord_Operation = &sBillingRecord_Operation
-var BillingRecord_InvoiceId = &sBillingRecord_InvoiceId
-var BillingRecord_BillDate = &sBillingRecord_BillDate
-var BillingRecord_Price = &sBillingRecord_Price
-
-var _BillingRecords = &s_BillingRecords
-var _BillingRecords_member = &s_BillingRecords_member
-
-var _Boolean = &s_Boolean
-
-var _City = &s_City
-
-var Consent = &sConsent
-var Consent_MaxPrice = &sConsent_MaxPrice
-var Consent_Currency = &sConsent_Currency
-
-var _ConsentPrice = &s_ConsentPrice
-
-var ContactDetail = &sContactDetail
-var ContactDetail_FirstName = &sContactDetail_FirstName
-var ContactDetail_LastName = &sContactDetail_LastName
-var ContactDetail_ContactType = &sContactDetail_ContactType
-var ContactDetail_OrganizationName = &sContactDetail_OrganizationName
-var ContactDetail_AddressLine1 = &sContactDetail_AddressLine1
-var ContactDetail_AddressLine2 = &sContactDetail_AddressLine2
-var ContactDetail_City = &sContactDetail_City
-var ContactDetail_State = &sContactDetail_State
-var ContactDetail_CountryCode = &sContactDetail_CountryCode
-var ContactDetail_ZipCode = &sContactDetail_ZipCode
-var ContactDetail_PhoneNumber = &sContactDetail_PhoneNumber
-var ContactDetail_Email = &sContactDetail_Email
-var ContactDetail_Fax = &sContactDetail_Fax
-var ContactDetail_ExtraParams = &sContactDetail_ExtraParams
-
-var _ContactName = &s_ContactName
-
-var _ContactNumber = &s_ContactNumber
-
-var ContactType = &sContactType
-var ContactType_PERSON = &sContactType_PERSON
-var ContactType_COMPANY = &sContactType_COMPANY
-var ContactType_ASSOCIATION = &sContactType_ASSOCIATION
-var ContactType_PUBLIC_BODY = &sContactType_PUBLIC_BODY
-var ContactType_RESELLER = &sContactType_RESELLER
-
-var CountryCode = &sCountryCode
-var CountryCode_AC = &sCountryCode_AC
-var CountryCode_AD = &sCountryCode_AD
-var CountryCode_AE = &sCountryCode_AE
-var CountryCode_AF = &sCountryCode_AF
-var CountryCode_AG = &sCountryCode_AG
-var CountryCode_AI = &sCountryCode_AI
-var CountryCode_AL = &sCountryCode_AL
-var CountryCode_AM = &sCountryCode_AM
-var CountryCode_AN = &sCountryCode_AN
-var CountryCode_AO = &sCountryCode_AO
-var CountryCode_AQ = &sCountryCode_AQ
-var CountryCode_AR = &sCountryCode_AR
-var CountryCode_AS = &sCountryCode_AS
-var CountryCode_AT = &sCountryCode_AT
-var CountryCode_AU = &sCountryCode_AU
-var CountryCode_AW = &sCountryCode_AW
-var CountryCode_AX = &sCountryCode_AX
-var CountryCode_AZ = &sCountryCode_AZ
-var CountryCode_BA = &sCountryCode_BA
-var CountryCode_BB = &sCountryCode_BB
-var CountryCode_BD = &sCountryCode_BD
-var CountryCode_BE = &sCountryCode_BE
-var CountryCode_BF = &sCountryCode_BF
-var CountryCode_BG = &sCountryCode_BG
-var CountryCode_BH = &sCountryCode_BH
-var CountryCode_BI = &sCountryCode_BI
-var CountryCode_BJ = &sCountryCode_BJ
-var CountryCode_BL = &sCountryCode_BL
-var CountryCode_BM = &sCountryCode_BM
-var CountryCode_BN = &sCountryCode_BN
-var CountryCode_BO = &sCountryCode_BO
-var CountryCode_BQ = &sCountryCode_BQ
-var CountryCode_BR = &sCountryCode_BR
-var CountryCode_BS = &sCountryCode_BS
-var CountryCode_BT = &sCountryCode_BT
-var CountryCode_BV = &sCountryCode_BV
-var CountryCode_BW = &sCountryCode_BW
-var CountryCode_BY = &sCountryCode_BY
-var CountryCode_BZ = &sCountryCode_BZ
-var CountryCode_CA = &sCountryCode_CA
-var CountryCode_CC = &sCountryCode_CC
-var CountryCode_CD = &sCountryCode_CD
-var CountryCode_CF = &sCountryCode_CF
-var CountryCode_CG = &sCountryCode_CG
-var CountryCode_CH = &sCountryCode_CH
-var CountryCode_CI = &sCountryCode_CI
-var CountryCode_CK = &sCountryCode_CK
-var CountryCode_CL = &sCountryCode_CL
-var CountryCode_CM = &sCountryCode_CM
-var CountryCode_CN = &sCountryCode_CN
-var CountryCode_CO = &sCountryCode_CO
-var CountryCode_CR = &sCountryCode_CR
-var CountryCode_CU = &sCountryCode_CU
-var CountryCode_CV = &sCountryCode_CV
-var CountryCode_CW = &sCountryCode_CW
-var CountryCode_CX = &sCountryCode_CX
-var CountryCode_CY = &sCountryCode_CY
-var CountryCode_CZ = &sCountryCode_CZ
-var CountryCode_DE = &sCountryCode_DE
-var CountryCode_DJ = &sCountryCode_DJ
-var CountryCode_DK = &sCountryCode_DK
-var CountryCode_DM = &sCountryCode_DM
-var CountryCode_DO = &sCountryCode_DO
-var CountryCode_DZ = &sCountryCode_DZ
-var CountryCode_EC = &sCountryCode_EC
-var CountryCode_EE = &sCountryCode_EE
-var CountryCode_EG = &sCountryCode_EG
-var CountryCode_EH = &sCountryCode_EH
-var CountryCode_ER = &sCountryCode_ER
-var CountryCode_ES = &sCountryCode_ES
-var CountryCode_ET = &sCountryCode_ET
-var CountryCode_FI = &sCountryCode_FI
-var CountryCode_FJ = &sCountryCode_FJ
-var CountryCode_FK = &sCountryCode_FK
-var CountryCode_FM = &sCountryCode_FM
-var CountryCode_FO = &sCountryCode_FO
-var CountryCode_FR = &sCountryCode_FR
-var CountryCode_GA = &sCountryCode_GA
-var CountryCode_GB = &sCountryCode_GB
-var CountryCode_GD = &sCountryCode_GD
-var CountryCode_GE = &sCountryCode_GE
-var CountryCode_GF = &sCountryCode_GF
-var CountryCode_GG = &sCountryCode_GG
-var CountryCode_GH = &sCountryCode_GH
-var CountryCode_GI = &sCountryCode_GI
-var CountryCode_GL = &sCountryCode_GL
-var CountryCode_GM = &sCountryCode_GM
-var CountryCode_GN = &sCountryCode_GN
-var CountryCode_GP = &sCountryCode_GP
-var CountryCode_GQ = &sCountryCode_GQ
-var CountryCode_GR = &sCountryCode_GR
-var CountryCode_GS = &sCountryCode_GS
-var CountryCode_GT = &sCountryCode_GT
-var CountryCode_GU = &sCountryCode_GU
-var CountryCode_GW = &sCountryCode_GW
-var CountryCode_GY = &sCountryCode_GY
-var CountryCode_HK = &sCountryCode_HK
-var CountryCode_HM = &sCountryCode_HM
-var CountryCode_HN = &sCountryCode_HN
-var CountryCode_HR = &sCountryCode_HR
-var CountryCode_HT = &sCountryCode_HT
-var CountryCode_HU = &sCountryCode_HU
-var CountryCode_ID = &sCountryCode_ID
-var CountryCode_IE = &sCountryCode_IE
-var CountryCode_IL = &sCountryCode_IL
-var CountryCode_IM = &sCountryCode_IM
-var CountryCode_IN = &sCountryCode_IN
-var CountryCode_IO = &sCountryCode_IO
-var CountryCode_IQ = &sCountryCode_IQ
-var CountryCode_IR = &sCountryCode_IR
-var CountryCode_IS = &sCountryCode_IS
-var CountryCode_IT = &sCountryCode_IT
-var CountryCode_JE = &sCountryCode_JE
-var CountryCode_JM = &sCountryCode_JM
-var CountryCode_JO = &sCountryCode_JO
-var CountryCode_JP = &sCountryCode_JP
-var CountryCode_KE = &sCountryCode_KE
-var CountryCode_KG = &sCountryCode_KG
-var CountryCode_KH = &sCountryCode_KH
-var CountryCode_KI = &sCountryCode_KI
-var CountryCode_KM = &sCountryCode_KM
-var CountryCode_KN = &sCountryCode_KN
-var CountryCode_KP = &sCountryCode_KP
-var CountryCode_KR = &sCountryCode_KR
-var CountryCode_KW = &sCountryCode_KW
-var CountryCode_KY = &sCountryCode_KY
-var CountryCode_KZ = &sCountryCode_KZ
-var CountryCode_LA = &sCountryCode_LA
-var CountryCode_LB = &sCountryCode_LB
-var CountryCode_LC = &sCountryCode_LC
-var CountryCode_LI = &sCountryCode_LI
-var CountryCode_LK = &sCountryCode_LK
-var CountryCode_LR = &sCountryCode_LR
-var CountryCode_LS = &sCountryCode_LS
-var CountryCode_LT = &sCountryCode_LT
-var CountryCode_LU = &sCountryCode_LU
-var CountryCode_LV = &sCountryCode_LV
-var CountryCode_LY = &sCountryCode_LY
-var CountryCode_MA = &sCountryCode_MA
-var CountryCode_MC = &sCountryCode_MC
-var CountryCode_MD = &sCountryCode_MD
-var CountryCode_ME = &sCountryCode_ME
-var CountryCode_MF = &sCountryCode_MF
-var CountryCode_MG = &sCountryCode_MG
-var CountryCode_MH = &sCountryCode_MH
-var CountryCode_MK = &sCountryCode_MK
-var CountryCode_ML = &sCountryCode_ML
-var CountryCode_MM = &sCountryCode_MM
-var CountryCode_MN = &sCountryCode_MN
-var CountryCode_MO = &sCountryCode_MO
-var CountryCode_MP = &sCountryCode_MP
-var CountryCode_MQ = &sCountryCode_MQ
-var CountryCode_MR = &sCountryCode_MR
-var CountryCode_MS = &sCountryCode_MS
-var CountryCode_MT = &sCountryCode_MT
-var CountryCode_MU = &sCountryCode_MU
-var CountryCode_MV = &sCountryCode_MV
-var CountryCode_MW = &sCountryCode_MW
-var CountryCode_MX = &sCountryCode_MX
-var CountryCode_MY = &sCountryCode_MY
-var CountryCode_MZ = &sCountryCode_MZ
-var CountryCode_NA = &sCountryCode_NA
-var CountryCode_NC = &sCountryCode_NC
-var CountryCode_NE = &sCountryCode_NE
-var CountryCode_NF = &sCountryCode_NF
-var CountryCode_NG = &sCountryCode_NG
-var CountryCode_NI = &sCountryCode_NI
-var CountryCode_NL = &sCountryCode_NL
-var CountryCode_NO = &sCountryCode_NO
-var CountryCode_NP = &sCountryCode_NP
-var CountryCode_NR = &sCountryCode_NR
-var CountryCode_NU = &sCountryCode_NU
-var CountryCode_NZ = &sCountryCode_NZ
-var CountryCode_OM = &sCountryCode_OM
-var CountryCode_PA = &sCountryCode_PA
-var CountryCode_PE = &sCountryCode_PE
-var CountryCode_PF = &sCountryCode_PF
-var CountryCode_PG = &sCountryCode_PG
-var CountryCode_PH = &sCountryCode_PH
-var CountryCode_PK = &sCountryCode_PK
-var CountryCode_PL = &sCountryCode_PL
-var CountryCode_PM = &sCountryCode_PM
-var CountryCode_PN = &sCountryCode_PN
-var CountryCode_PR = &sCountryCode_PR
-var CountryCode_PS = &sCountryCode_PS
-var CountryCode_PT = &sCountryCode_PT
-var CountryCode_PW = &sCountryCode_PW
-var CountryCode_PY = &sCountryCode_PY
-var CountryCode_QA = &sCountryCode_QA
-var CountryCode_RE = &sCountryCode_RE
-var CountryCode_RO = &sCountryCode_RO
-var CountryCode_RS = &sCountryCode_RS
-var CountryCode_RU = &sCountryCode_RU
-var CountryCode_RW = &sCountryCode_RW
-var CountryCode_SA = &sCountryCode_SA
-var CountryCode_SB = &sCountryCode_SB
-var CountryCode_SC = &sCountryCode_SC
-var CountryCode_SD = &sCountryCode_SD
-var CountryCode_SE = &sCountryCode_SE
-var CountryCode_SG = &sCountryCode_SG
-var CountryCode_SH = &sCountryCode_SH
-var CountryCode_SI = &sCountryCode_SI
-var CountryCode_SJ = &sCountryCode_SJ
-var CountryCode_SK = &sCountryCode_SK
-var CountryCode_SL = &sCountryCode_SL
-var CountryCode_SM = &sCountryCode_SM
-var CountryCode_SN = &sCountryCode_SN
-var CountryCode_SO = &sCountryCode_SO
-var CountryCode_SR = &sCountryCode_SR
-var CountryCode_SS = &sCountryCode_SS
-var CountryCode_ST = &sCountryCode_ST
-var CountryCode_SV = &sCountryCode_SV
-var CountryCode_SX = &sCountryCode_SX
-var CountryCode_SY = &sCountryCode_SY
-var CountryCode_SZ = &sCountryCode_SZ
-var CountryCode_TC = &sCountryCode_TC
-var CountryCode_TD = &sCountryCode_TD
-var CountryCode_TF = &sCountryCode_TF
-var CountryCode_TG = &sCountryCode_TG
-var CountryCode_TH = &sCountryCode_TH
-var CountryCode_TJ = &sCountryCode_TJ
-var CountryCode_TK = &sCountryCode_TK
-var CountryCode_TL = &sCountryCode_TL
-var CountryCode_TM = &sCountryCode_TM
-var CountryCode_TN = &sCountryCode_TN
-var CountryCode_TO = &sCountryCode_TO
-var CountryCode_TP = &sCountryCode_TP
-var CountryCode_TR = &sCountryCode_TR
-var CountryCode_TT = &sCountryCode_TT
-var CountryCode_TV = &sCountryCode_TV
-var CountryCode_TW = &sCountryCode_TW
-var CountryCode_TZ = &sCountryCode_TZ
-var CountryCode_UA = &sCountryCode_UA
-var CountryCode_UG = &sCountryCode_UG
-var CountryCode_US = &sCountryCode_US
-var CountryCode_UY = &sCountryCode_UY
-var CountryCode_UZ = &sCountryCode_UZ
-var CountryCode_VA = &sCountryCode_VA
-var CountryCode_VC = &sCountryCode_VC
-var CountryCode_VE = &sCountryCode_VE
-var CountryCode_VG = &sCountryCode_VG
-var CountryCode_VI = &sCountryCode_VI
-var CountryCode_VN = &sCountryCode_VN
-var CountryCode_VU = &sCountryCode_VU
-var CountryCode_WF = &sCountryCode_WF
-var CountryCode_WS = &sCountryCode_WS
-var CountryCode_YE = &sCountryCode_YE
-var CountryCode_YT = &sCountryCode_YT
-var CountryCode_ZA = &sCountryCode_ZA
-var CountryCode_ZM = &sCountryCode_ZM
-var CountryCode_ZW = &sCountryCode_ZW
-
-var _Currency = &s_Currency
-
-var _CurrentExpiryYear = &s_CurrentExpiryYear
-
-var _DNSSec = &s_DNSSec
-
-var DnssecKey = &sDnssecKey
-var DnssecKey_Algorithm = &sDnssecKey_Algorithm
-var DnssecKey_Flags = &sDnssecKey_Flags
-var DnssecKey_PublicKey = &sDnssecKey_PublicKey
-var DnssecKey_DigestType = &sDnssecKey_DigestType
-var DnssecKey_Digest = &sDnssecKey_Digest
-var DnssecKey_KeyTag = &sDnssecKey_KeyTag
-var DnssecKey_Id = &sDnssecKey_Id
-
-var _DnssecKeyList = &s_DnssecKeyList
-var _DnssecKeyList_member = &s_DnssecKeyList_member
-
-var DnssecLimitExceeded = &sDnssecLimitExceeded
-var DnssecLimitExceeded_message = &sDnssecLimitExceeded_message
-
-var _DnssecPublicKey = &s_DnssecPublicKey
-
-var DnssecSigningAttributes = &sDnssecSigningAttributes
-var DnssecSigningAttributes_Algorithm = &sDnssecSigningAttributes_Algorithm
-var DnssecSigningAttributes_Flags = &sDnssecSigningAttributes_Flags
-var DnssecSigningAttributes_PublicKey = &sDnssecSigningAttributes_PublicKey
-
-var _DomainAuthCode = &s_DomainAuthCode
-
-var DomainAvailability = &sDomainAvailability
-var DomainAvailability_AVAILABLE = &sDomainAvailability_AVAILABLE
-var DomainAvailability_AVAILABLE_RESERVED = &sDomainAvailability_AVAILABLE_RESERVED
-var DomainAvailability_AVAILABLE_PREORDER = &sDomainAvailability_AVAILABLE_PREORDER
-var DomainAvailability_UNAVAILABLE = &sDomainAvailability_UNAVAILABLE
-var DomainAvailability_UNAVAILABLE_PREMIUM = &sDomainAvailability_UNAVAILABLE_PREMIUM
-var DomainAvailability_UNAVAILABLE_RESTRICTED = &sDomainAvailability_UNAVAILABLE_RESTRICTED
-var DomainAvailability_RESERVED = &sDomainAvailability_RESERVED
-var DomainAvailability_DONT_KNOW = &sDomainAvailability_DONT_KNOW
-var DomainAvailability_INVALID_NAME_FOR_TLD = &sDomainAvailability_INVALID_NAME_FOR_TLD
-var DomainAvailability_PENDING = &sDomainAvailability_PENDING
-
-var DomainLimitExceeded = &sDomainLimitExceeded
-var DomainLimitExceeded_message = &sDomainLimitExceeded_message
-
-var _DomainName = &s_DomainName
-
-var DomainPrice = &sDomainPrice
-var DomainPrice_Name = &sDomainPrice_Name
-var DomainPrice_RegistrationPrice = &sDomainPrice_RegistrationPrice
-var DomainPrice_TransferPrice = &sDomainPrice_TransferPrice
-var DomainPrice_RenewalPrice = &sDomainPrice_RenewalPrice
-var DomainPrice_ChangeOwnershipPrice = &sDomainPrice_ChangeOwnershipPrice
-var DomainPrice_RestorationPrice = &sDomainPrice_RestorationPrice
-
-var _DomainPriceList = &s_DomainPriceList
-var _DomainPriceList_member = &s_DomainPriceList_member
-
-var _DomainPriceName = &s_DomainPriceName
-
-var _DomainStatus = &s_DomainStatus
-
-var _DomainStatusList = &s_DomainStatusList
-var _DomainStatusList_member = &s_DomainStatusList_member
-
-var DomainSuggestion = &sDomainSuggestion
-var DomainSuggestion_DomainName = &sDomainSuggestion_DomainName
-var DomainSuggestion_Availability = &sDomainSuggestion_Availability
-var DomainSuggestion_Price = &sDomainSuggestion_Price
-
-var _DomainSuggestionsList = &s_DomainSuggestionsList
-var _DomainSuggestionsList_member = &s_DomainSuggestionsList_member
-
-var DomainSummary = &sDomainSummary
-var DomainSummary_DomainName = &sDomainSummary_DomainName
-var DomainSummary_AutoRenew = &sDomainSummary_AutoRenew
-var DomainSummary_TransferLock = &sDomainSummary_TransferLock
-var DomainSummary_Expiry = &sDomainSummary_Expiry
-
-var _DomainSummaryList = &s_DomainSummaryList
-var _DomainSummaryList_member = &s_DomainSummaryList_member
-
-var DomainTransferability = &sDomainTransferability
-var DomainTransferability_Transferable = &sDomainTransferability_Transferable
-
-var DuplicateRequest = &sDuplicateRequest
-var DuplicateRequest_requestId = &sDuplicateRequest_requestId
-var DuplicateRequest_message = &sDuplicateRequest_message
-
-var _DurationInYears = &s_DurationInYears
-
-var _Email = &s_Email
-
-var _ErrorMessage = &s_ErrorMessage
-
-var ExtraParam = &sExtraParam
-var ExtraParam_Name = &sExtraParam_Name
-var ExtraParam_Value = &sExtraParam_Value
-
-var _ExtraParamList = &s_ExtraParamList
-var _ExtraParamList_member = &s_ExtraParamList_member
-
-var ExtraParamName = &sExtraParamName
-var ExtraParamName_DUNS_NUMBER = &sExtraParamName_DUNS_NUMBER
-var ExtraParamName_BRAND_NUMBER = &sExtraParamName_BRAND_NUMBER
-var ExtraParamName_BIRTH_DEPARTMENT = &sExtraParamName_BIRTH_DEPARTMENT
-var ExtraParamName_BIRTH_DATE_IN_YYYY_MM_DD = &sExtraParamName_BIRTH_DATE_IN_YYYY_MM_DD
-var ExtraParamName_BIRTH_COUNTRY = &sExtraParamName_BIRTH_COUNTRY
-var ExtraParamName_BIRTH_CITY = &sExtraParamName_BIRTH_CITY
-var ExtraParamName_DOCUMENT_NUMBER = &sExtraParamName_DOCUMENT_NUMBER
-var ExtraParamName_AU_ID_NUMBER = &sExtraParamName_AU_ID_NUMBER
-var ExtraParamName_AU_ID_TYPE = &sExtraParamName_AU_ID_TYPE
-var ExtraParamName_CA_LEGAL_TYPE = &sExtraParamName_CA_LEGAL_TYPE
-var ExtraParamName_CA_BUSINESS_ENTITY_TYPE = &sExtraParamName_CA_BUSINESS_ENTITY_TYPE
-var ExtraParamName_CA_LEGAL_REPRESENTATIVE = &sExtraParamName_CA_LEGAL_REPRESENTATIVE
-var ExtraParamName_CA_LEGAL_REPRESENTATIVE_CAPACITY = &sExtraParamName_CA_LEGAL_REPRESENTATIVE_CAPACITY
-var ExtraParamName_ES_IDENTIFICATION = &sExtraParamName_ES_IDENTIFICATION
-var ExtraParamName_ES_IDENTIFICATION_TYPE = &sExtraParamName_ES_IDENTIFICATION_TYPE
-var ExtraParamName_ES_LEGAL_FORM = &sExtraParamName_ES_LEGAL_FORM
-var ExtraParamName_FI_BUSINESS_NUMBER = &sExtraParamName_FI_BUSINESS_NUMBER
-var ExtraParamName_ONWER_FI_ID_NUMBER = &sExtraParamName_ONWER_FI_ID_NUMBER
-var ExtraParamName_FI_NATIONALITY = &sExtraParamName_FI_NATIONALITY
-var ExtraParamName_FI_ORGANIZATION_TYPE = &sExtraParamName_FI_ORGANIZATION_TYPE
-var ExtraParamName_IT_NATIONALITY = &sExtraParamName_IT_NATIONALITY
-var ExtraParamName_IT_PIN = &sExtraParamName_IT_PIN
-var ExtraParamName_IT_REGISTRANT_ENTITY_TYPE = &sExtraParamName_IT_REGISTRANT_ENTITY_TYPE
-var ExtraParamName_RU_PASSPORT_DATA = &sExtraParamName_RU_PASSPORT_DATA
-var ExtraParamName_SE_ID_NUMBER = &sExtraParamName_SE_ID_NUMBER
-var ExtraParamName_SG_ID_NUMBER = &sExtraParamName_SG_ID_NUMBER
-var ExtraParamName_VAT_NUMBER = &sExtraParamName_VAT_NUMBER
-var ExtraParamName_UK_CONTACT_TYPE = &sExtraParamName_UK_CONTACT_TYPE
-var ExtraParamName_UK_COMPANY_NUMBER = &sExtraParamName_UK_COMPANY_NUMBER
-var ExtraParamName_EU_COUNTRY_OF_CITIZENSHIP = &sExtraParamName_EU_COUNTRY_OF_CITIZENSHIP
-var ExtraParamName_AU_PRIORITY_TOKEN = &sExtraParamName_AU_PRIORITY_TOKEN
-var ExtraParamName_AU_ELIGIBILITY_TYPE = &sExtraParamName_AU_ELIGIBILITY_TYPE
-var ExtraParamName_AU_POLICY_REASON = &sExtraParamName_AU_POLICY_REASON
-var ExtraParamName_AU_REGISTRANT_NAME = &sExtraParamName_AU_REGISTRANT_NAME
-
-var _ExtraParamValue = &s_ExtraParamValue
-
-var _FIAuthKey = &s_FIAuthKey
-
-var FilterCondition = &sFilterCondition
-var FilterCondition_Name = &sFilterCondition_Name
-var FilterCondition_Operator = &sFilterCondition_Operator
-var FilterCondition_Values = &sFilterCondition_Values
-
-var _FilterConditions = &s_FilterConditions
-var _FilterConditions_member = &s_FilterConditions_member
-
-var _GlueIp = &s_GlueIp
-
-var _GlueIpList = &s_GlueIpList
-var _GlueIpList_member = &s_GlueIpList_member
-
-var _HostName = &s_HostName
-
-var _Integer = &s_Integer
-
-var InvalidInput = &sInvalidInput
-var InvalidInput_message = &sInvalidInput_message
-
-var _InvoiceId = &s_InvoiceId
-
-var _Label = &s_Label
-
-var _LangCode = &s_LangCode
-
-var ListDomainsAttributeName = &sListDomainsAttributeName
-var ListDomainsAttributeName_DomainName = &sListDomainsAttributeName_DomainName
-var ListDomainsAttributeName_Expiry = &sListDomainsAttributeName_Expiry
-
-var ListOperationsSortAttributeName = &sListOperationsSortAttributeName
-var ListOperationsSortAttributeName_SubmittedDate = &sListOperationsSortAttributeName_SubmittedDate
-
-var _ListPricesPageMaxItems = &s_ListPricesPageMaxItems
-
-var _Message = &s_Message
-
-var Nameserver = &sNameserver
-var Nameserver_Name = &sNameserver_Name
-var Nameserver_GlueIps = &sNameserver_GlueIps
-
-var _NameserverList = &s_NameserverList
-var _NameserverList_member = &s_NameserverList_member
-
-var _NullableInteger = &s_NullableInteger
-
-var _OperationId = &s_OperationId
-
-var OperationLimitExceeded = &sOperationLimitExceeded
-var OperationLimitExceeded_message = &sOperationLimitExceeded_message
-
-var OperationStatus = &sOperationStatus
-var OperationStatus_SUBMITTED = &sOperationStatus_SUBMITTED
-var OperationStatus_IN_PROGRESS = &sOperationStatus_IN_PROGRESS
-var OperationStatus_ERROR = &sOperationStatus_ERROR
-var OperationStatus_SUCCESSFUL = &sOperationStatus_SUCCESSFUL
-var OperationStatus_FAILED = &sOperationStatus_FAILED
-
-var _OperationStatusList = &s_OperationStatusList
-var _OperationStatusList_member = &s_OperationStatusList_member
-
-var OperationSummary = &sOperationSummary
-var OperationSummary_OperationId = &sOperationSummary_OperationId
-var OperationSummary_Status = &sOperationSummary_Status
-var OperationSummary_Type = &sOperationSummary_Type
-var OperationSummary_SubmittedDate = &sOperationSummary_SubmittedDate
-var OperationSummary_DomainName = &sOperationSummary_DomainName
-var OperationSummary_Message = &sOperationSummary_Message
-var OperationSummary_StatusFlag = &sOperationSummary_StatusFlag
-var OperationSummary_LastUpdatedDate = &sOperationSummary_LastUpdatedDate
-
-var _OperationSummaryList = &s_OperationSummaryList
-var _OperationSummaryList_member = &s_OperationSummaryList_member
-
-var OperationType = &sOperationType
-var OperationType_REGISTER_DOMAIN = &sOperationType_REGISTER_DOMAIN
-var OperationType_DELETE_DOMAIN = &sOperationType_DELETE_DOMAIN
-var OperationType_TRANSFER_IN_DOMAIN = &sOperationType_TRANSFER_IN_DOMAIN
-var OperationType_UPDATE_DOMAIN_CONTACT = &sOperationType_UPDATE_DOMAIN_CONTACT
-var OperationType_UPDATE_NAMESERVER = &sOperationType_UPDATE_NAMESERVER
-var OperationType_CHANGE_PRIVACY_PROTECTION = &sOperationType_CHANGE_PRIVACY_PROTECTION
-var OperationType_DOMAIN_LOCK = &sOperationType_DOMAIN_LOCK
-var OperationType_ENABLE_AUTORENEW = &sOperationType_ENABLE_AUTORENEW
-var OperationType_DISABLE_AUTORENEW = &sOperationType_DISABLE_AUTORENEW
-var OperationType_ADD_DNSSEC = &sOperationType_ADD_DNSSEC
-var OperationType_REMOVE_DNSSEC = &sOperationType_REMOVE_DNSSEC
-var OperationType_EXPIRE_DOMAIN = &sOperationType_EXPIRE_DOMAIN
-var OperationType_TRANSFER_OUT_DOMAIN = &sOperationType_TRANSFER_OUT_DOMAIN
-var OperationType_CHANGE_DOMAIN_OWNER = &sOperationType_CHANGE_DOMAIN_OWNER
-var OperationType_RENEW_DOMAIN = &sOperationType_RENEW_DOMAIN
-var OperationType_PUSH_DOMAIN = &sOperationType_PUSH_DOMAIN
-var OperationType_INTERNAL_TRANSFER_OUT_DOMAIN = &sOperationType_INTERNAL_TRANSFER_OUT_DOMAIN
-var OperationType_INTERNAL_TRANSFER_IN_DOMAIN = &sOperationType_INTERNAL_TRANSFER_IN_DOMAIN
-var OperationType_RELEASE_TO_GANDI = &sOperationType_RELEASE_TO_GANDI
-var OperationType_TRANSFER_ON_RENEW = &sOperationType_TRANSFER_ON_RENEW
-var OperationType_RESTORE_DOMAIN = &sOperationType_RESTORE_DOMAIN
-
-var _OperationTypeList = &s_OperationTypeList
-var _OperationTypeList_member = &s_OperationTypeList_member
-
-var Operator = &sOperator
-var Operator_LE = &sOperator_LE
-var Operator_GE = &sOperator_GE
-var Operator_BEGINS_WITH = &sOperator_BEGINS_WITH
-
-var _PageMarker = &s_PageMarker
-
-var _PageMaxItems = &s_PageMaxItems
-
-var _Password = &s_Password
-
-var _Price = &s_Price
-
-var PriceType = &sPriceType
-var PriceType_STANDARD = &sPriceType_STANDARD
-var PriceType_REGISTRY_PREMIUM = &sPriceType_REGISTRY_PREMIUM
-
-var PriceWithCurrency = &sPriceWithCurrency
-var PriceWithCurrency_Price = &sPriceWithCurrency_Price
-var PriceWithCurrency_Currency = &sPriceWithCurrency_Currency
-var PriceWithCurrency_PriceType = &sPriceWithCurrency_PriceType
-
-var ReachabilityStatus = &sReachabilityStatus
-var ReachabilityStatus_PENDING = &sReachabilityStatus_PENDING
-var ReachabilityStatus_DONE = &sReachabilityStatus_DONE
-var ReachabilityStatus_EXPIRED = &sReachabilityStatus_EXPIRED
-
-var _RegistrarName = &s_RegistrarName
-
-var _RegistrarUrl = &s_RegistrarUrl
-
-var _RegistrarWhoIsServer = &s_RegistrarWhoIsServer
-
-var _RegistryDomainId = &s_RegistryDomainId
-
-var _RequestId = &s_RequestId
-
-var _Reseller = &s_Reseller
-
-var SortCondition = &sSortCondition
-var SortCondition_Name = &sSortCondition_Name
-var SortCondition_SortOrder = &sSortCondition_SortOrder
-
-var SortOrder = &sSortOrder
-var SortOrder_ASC = &sSortOrder_ASC
-var SortOrder_DESC = &sSortOrder_DESC
-
-var _State = &s_State
-
-var StatusFlag = &sStatusFlag
-var StatusFlag_PENDING_ACCEPTANCE = &sStatusFlag_PENDING_ACCEPTANCE
-var StatusFlag_PENDING_CUSTOMER_ACTION = &sStatusFlag_PENDING_CUSTOMER_ACTION
-var StatusFlag_PENDING_AUTHORIZATION = &sStatusFlag_PENDING_AUTHORIZATION
-var StatusFlag_PENDING_PAYMENT_VERIFICATION = &sStatusFlag_PENDING_PAYMENT_VERIFICATION
-var StatusFlag_PENDING_SUPPORT_CASE = &sStatusFlag_PENDING_SUPPORT_CASE
-
-var _String = &s_String
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var _Timestamp = &s_Timestamp
-
-var TLDInMaintenance = &sTLDInMaintenance
-var TLDInMaintenance_message = &sTLDInMaintenance_message
-var TLDInMaintenance_tld = &sTLDInMaintenance_tld
-
-var _TldName = &s_TldName
-
-var TLDRulesViolation = &sTLDRulesViolation
-var TLDRulesViolation_message = &sTLDRulesViolation_message
-
-var Transferable = &sTransferable
-var Transferable_TRANSFERABLE = &sTransferable_TRANSFERABLE
-var Transferable_UNTRANSFERABLE = &sTransferable_UNTRANSFERABLE
-var Transferable_DONT_KNOW = &sTransferable_DONT_KNOW
-var Transferable_DOMAIN_IN_OWN_ACCOUNT = &sTransferable_DOMAIN_IN_OWN_ACCOUNT
-var Transferable_DOMAIN_IN_ANOTHER_ACCOUNT = &sTransferable_DOMAIN_IN_ANOTHER_ACCOUNT
-var Transferable_PREMIUM_DOMAIN = &sTransferable_PREMIUM_DOMAIN
-var Transferable_PENDING = &sTransferable_PENDING
-
-var UnsupportedTLD = &sUnsupportedTLD
-var UnsupportedTLD_message = &sUnsupportedTLD_message
-
-var _Value = &s_Value
-
-var _Values = &s_Values
-var _Values_member = &s_Values_member
-
-var _ZipCode = &s_ZipCode
-
-var AcceptDomainTransferFromAnotherAwsAccountRequest = &sAcceptDomainTransferFromAnotherAwsAccountRequest
-var AcceptDomainTransferFromAnotherAwsAccountRequest_DomainName = &sAcceptDomainTransferFromAnotherAwsAccountRequest_DomainName
-var AcceptDomainTransferFromAnotherAwsAccountRequest_Password = &sAcceptDomainTransferFromAnotherAwsAccountRequest_Password
-
-var AcceptDomainTransferFromAnotherAwsAccountResponse = &sAcceptDomainTransferFromAnotherAwsAccountResponse
-var AcceptDomainTransferFromAnotherAwsAccountResponse_OperationId = &sAcceptDomainTransferFromAnotherAwsAccountResponse_OperationId
-
-var AssociateDelegationSignerToDomainRequest = &sAssociateDelegationSignerToDomainRequest
-var AssociateDelegationSignerToDomainRequest_DomainName = &sAssociateDelegationSignerToDomainRequest_DomainName
-var AssociateDelegationSignerToDomainRequest_SigningAttributes = &sAssociateDelegationSignerToDomainRequest_SigningAttributes
-
-var AssociateDelegationSignerToDomainResponse = &sAssociateDelegationSignerToDomainResponse
-var AssociateDelegationSignerToDomainResponse_OperationId = &sAssociateDelegationSignerToDomainResponse_OperationId
-
-var CancelDomainTransferToAnotherAwsAccountRequest = &sCancelDomainTransferToAnotherAwsAccountRequest
-var CancelDomainTransferToAnotherAwsAccountRequest_DomainName = &sCancelDomainTransferToAnotherAwsAccountRequest_DomainName
-
-var CancelDomainTransferToAnotherAwsAccountResponse = &sCancelDomainTransferToAnotherAwsAccountResponse
-var CancelDomainTransferToAnotherAwsAccountResponse_OperationId = &sCancelDomainTransferToAnotherAwsAccountResponse_OperationId
-
-var CheckDomainAvailabilityRequest = &sCheckDomainAvailabilityRequest
-var CheckDomainAvailabilityRequest_DomainName = &sCheckDomainAvailabilityRequest_DomainName
-var CheckDomainAvailabilityRequest_IdnLangCode = &sCheckDomainAvailabilityRequest_IdnLangCode
-
-var CheckDomainAvailabilityResponse = &sCheckDomainAvailabilityResponse
-var CheckDomainAvailabilityResponse_Availability = &sCheckDomainAvailabilityResponse_Availability
-var CheckDomainAvailabilityResponse_Price = &sCheckDomainAvailabilityResponse_Price
-
-var CheckDomainTransferabilityRequest = &sCheckDomainTransferabilityRequest
-var CheckDomainTransferabilityRequest_DomainName = &sCheckDomainTransferabilityRequest_DomainName
-var CheckDomainTransferabilityRequest_AuthCode = &sCheckDomainTransferabilityRequest_AuthCode
-
-var CheckDomainTransferabilityResponse = &sCheckDomainTransferabilityResponse
-var CheckDomainTransferabilityResponse_Transferability = &sCheckDomainTransferabilityResponse_Transferability
-var CheckDomainTransferabilityResponse_Message = &sCheckDomainTransferabilityResponse_Message
-var CheckDomainTransferabilityResponse_Price = &sCheckDomainTransferabilityResponse_Price
-
-var DeleteDomainRequest = &sDeleteDomainRequest
-var DeleteDomainRequest_DomainName = &sDeleteDomainRequest_DomainName
-
-var DeleteDomainResponse = &sDeleteDomainResponse
-var DeleteDomainResponse_OperationId = &sDeleteDomainResponse_OperationId
-
-var DeleteTagsForDomainRequest = &sDeleteTagsForDomainRequest
-var DeleteTagsForDomainRequest_DomainName = &sDeleteTagsForDomainRequest_DomainName
-var DeleteTagsForDomainRequest_TagsToDelete = &sDeleteTagsForDomainRequest_TagsToDelete
-
-var DeleteTagsForDomainResponse = &sDeleteTagsForDomainResponse
-
-var DisableDomainAutoRenewRequest = &sDisableDomainAutoRenewRequest
-var DisableDomainAutoRenewRequest_DomainName = &sDisableDomainAutoRenewRequest_DomainName
-
-var DisableDomainAutoRenewResponse = &sDisableDomainAutoRenewResponse
-
-var DisableDomainTransferLockRequest = &sDisableDomainTransferLockRequest
-var DisableDomainTransferLockRequest_DomainName = &sDisableDomainTransferLockRequest_DomainName
-
-var DisableDomainTransferLockResponse = &sDisableDomainTransferLockResponse
-var DisableDomainTransferLockResponse_OperationId = &sDisableDomainTransferLockResponse_OperationId
-
-var DisassociateDelegationSignerFromDomainRequest = &sDisassociateDelegationSignerFromDomainRequest
-var DisassociateDelegationSignerFromDomainRequest_DomainName = &sDisassociateDelegationSignerFromDomainRequest_DomainName
-var DisassociateDelegationSignerFromDomainRequest_Id = &sDisassociateDelegationSignerFromDomainRequest_Id
-
-var DisassociateDelegationSignerFromDomainResponse = &sDisassociateDelegationSignerFromDomainResponse
-var DisassociateDelegationSignerFromDomainResponse_OperationId = &sDisassociateDelegationSignerFromDomainResponse_OperationId
-
-var EnableDomainAutoRenewRequest = &sEnableDomainAutoRenewRequest
-var EnableDomainAutoRenewRequest_DomainName = &sEnableDomainAutoRenewRequest_DomainName
-
-var EnableDomainAutoRenewResponse = &sEnableDomainAutoRenewResponse
-
-var EnableDomainTransferLockRequest = &sEnableDomainTransferLockRequest
-var EnableDomainTransferLockRequest_DomainName = &sEnableDomainTransferLockRequest_DomainName
-
-var EnableDomainTransferLockResponse = &sEnableDomainTransferLockResponse
-var EnableDomainTransferLockResponse_OperationId = &sEnableDomainTransferLockResponse_OperationId
-
-var GetContactReachabilityStatusRequest = &sGetContactReachabilityStatusRequest
-var GetContactReachabilityStatusRequest_domainName = &sGetContactReachabilityStatusRequest_domainName
-
-var GetContactReachabilityStatusResponse = &sGetContactReachabilityStatusResponse
-var GetContactReachabilityStatusResponse_domainName = &sGetContactReachabilityStatusResponse_domainName
-var GetContactReachabilityStatusResponse_status = &sGetContactReachabilityStatusResponse_status
-
-var GetDomainDetailRequest = &sGetDomainDetailRequest
-var GetDomainDetailRequest_DomainName = &sGetDomainDetailRequest_DomainName
-
-var GetDomainDetailResponse = &sGetDomainDetailResponse
-var GetDomainDetailResponse_DomainName = &sGetDomainDetailResponse_DomainName
-var GetDomainDetailResponse_Nameservers = &sGetDomainDetailResponse_Nameservers
-var GetDomainDetailResponse_AutoRenew = &sGetDomainDetailResponse_AutoRenew
-var GetDomainDetailResponse_AdminContact = &sGetDomainDetailResponse_AdminContact
-var GetDomainDetailResponse_RegistrantContact = &sGetDomainDetailResponse_RegistrantContact
-var GetDomainDetailResponse_TechContact = &sGetDomainDetailResponse_TechContact
-var GetDomainDetailResponse_AdminPrivacy = &sGetDomainDetailResponse_AdminPrivacy
-var GetDomainDetailResponse_RegistrantPrivacy = &sGetDomainDetailResponse_RegistrantPrivacy
-var GetDomainDetailResponse_TechPrivacy = &sGetDomainDetailResponse_TechPrivacy
-var GetDomainDetailResponse_RegistrarName = &sGetDomainDetailResponse_RegistrarName
-var GetDomainDetailResponse_WhoIsServer = &sGetDomainDetailResponse_WhoIsServer
-var GetDomainDetailResponse_RegistrarUrl = &sGetDomainDetailResponse_RegistrarUrl
-var GetDomainDetailResponse_AbuseContactEmail = &sGetDomainDetailResponse_AbuseContactEmail
-var GetDomainDetailResponse_AbuseContactPhone = &sGetDomainDetailResponse_AbuseContactPhone
-var GetDomainDetailResponse_RegistryDomainId = &sGetDomainDetailResponse_RegistryDomainId
-var GetDomainDetailResponse_CreationDate = &sGetDomainDetailResponse_CreationDate
-var GetDomainDetailResponse_UpdatedDate = &sGetDomainDetailResponse_UpdatedDate
-var GetDomainDetailResponse_ExpirationDate = &sGetDomainDetailResponse_ExpirationDate
-var GetDomainDetailResponse_Reseller = &sGetDomainDetailResponse_Reseller
-var GetDomainDetailResponse_DnsSec = &sGetDomainDetailResponse_DnsSec
-var GetDomainDetailResponse_StatusList = &sGetDomainDetailResponse_StatusList
-var GetDomainDetailResponse_DnssecKeys = &sGetDomainDetailResponse_DnssecKeys
-var GetDomainDetailResponse_BillingContact = &sGetDomainDetailResponse_BillingContact
-var GetDomainDetailResponse_BillingPrivacy = &sGetDomainDetailResponse_BillingPrivacy
-
-var GetDomainPricesRequest = &sGetDomainPricesRequest
-var GetDomainPricesRequest_DomainName = &sGetDomainPricesRequest_DomainName
-
-var GetDomainPricesResponse = &sGetDomainPricesResponse
-var GetDomainPricesResponse_DomainPrice = &sGetDomainPricesResponse_DomainPrice
-
-var GetDomainSuggestionsRequest = &sGetDomainSuggestionsRequest
-var GetDomainSuggestionsRequest_DomainName = &sGetDomainSuggestionsRequest_DomainName
-var GetDomainSuggestionsRequest_SuggestionCount = &sGetDomainSuggestionsRequest_SuggestionCount
-var GetDomainSuggestionsRequest_OnlyAvailable = &sGetDomainSuggestionsRequest_OnlyAvailable
-var GetDomainSuggestionsRequest_OnlyStandardPrices = &sGetDomainSuggestionsRequest_OnlyStandardPrices
-
-var GetDomainSuggestionsResponse = &sGetDomainSuggestionsResponse
-var GetDomainSuggestionsResponse_SuggestionsList = &sGetDomainSuggestionsResponse_SuggestionsList
-
-var GetOperationDetailRequest = &sGetOperationDetailRequest
-var GetOperationDetailRequest_OperationId = &sGetOperationDetailRequest_OperationId
-
-var GetOperationDetailResponse = &sGetOperationDetailResponse
-var GetOperationDetailResponse_OperationId = &sGetOperationDetailResponse_OperationId
-var GetOperationDetailResponse_Status = &sGetOperationDetailResponse_Status
-var GetOperationDetailResponse_Message = &sGetOperationDetailResponse_Message
-var GetOperationDetailResponse_DomainName = &sGetOperationDetailResponse_DomainName
-var GetOperationDetailResponse_Type = &sGetOperationDetailResponse_Type
-var GetOperationDetailResponse_SubmittedDate = &sGetOperationDetailResponse_SubmittedDate
-var GetOperationDetailResponse_LastUpdatedDate = &sGetOperationDetailResponse_LastUpdatedDate
-var GetOperationDetailResponse_StatusFlag = &sGetOperationDetailResponse_StatusFlag
-
-var ListDomainsRequest = &sListDomainsRequest
-var ListDomainsRequest_FilterConditions = &sListDomainsRequest_FilterConditions
-var ListDomainsRequest_SortCondition = &sListDomainsRequest_SortCondition
-var ListDomainsRequest_Marker = &sListDomainsRequest_Marker
-var ListDomainsRequest_MaxItems = &sListDomainsRequest_MaxItems
-
-var ListDomainsResponse = &sListDomainsResponse
-var ListDomainsResponse_Domains = &sListDomainsResponse_Domains
-var ListDomainsResponse_NextPageMarker = &sListDomainsResponse_NextPageMarker
-
-var ListOperationsRequest = &sListOperationsRequest
-var ListOperationsRequest_SubmittedSince = &sListOperationsRequest_SubmittedSince
-var ListOperationsRequest_Marker = &sListOperationsRequest_Marker
-var ListOperationsRequest_MaxItems = &sListOperationsRequest_MaxItems
-var ListOperationsRequest_Status = &sListOperationsRequest_Status
-var ListOperationsRequest_Type = &sListOperationsRequest_Type
-var ListOperationsRequest_SortBy = &sListOperationsRequest_SortBy
-var ListOperationsRequest_SortOrder = &sListOperationsRequest_SortOrder
-
-var ListOperationsResponse = &sListOperationsResponse
-var ListOperationsResponse_Operations = &sListOperationsResponse_Operations
-var ListOperationsResponse_NextPageMarker = &sListOperationsResponse_NextPageMarker
-
-var ListPricesRequest = &sListPricesRequest
-var ListPricesRequest_Tld = &sListPricesRequest_Tld
-var ListPricesRequest_Marker = &sListPricesRequest_Marker
-var ListPricesRequest_MaxItems = &sListPricesRequest_MaxItems
-
-var ListPricesResponse = &sListPricesResponse
-var ListPricesResponse_Prices = &sListPricesResponse_Prices
-var ListPricesResponse_NextPageMarker = &sListPricesResponse_NextPageMarker
-
-var ListTagsForDomainRequest = &sListTagsForDomainRequest
-var ListTagsForDomainRequest_DomainName = &sListTagsForDomainRequest_DomainName
-
-var ListTagsForDomainResponse = &sListTagsForDomainResponse
-var ListTagsForDomainResponse_TagList = &sListTagsForDomainResponse_TagList
-
-var PushDomainRequest = &sPushDomainRequest
-var PushDomainRequest_DomainName = &sPushDomainRequest_DomainName
-var PushDomainRequest_Target = &sPushDomainRequest_Target
-
-var RegisterDomainRequest = &sRegisterDomainRequest
-var RegisterDomainRequest_DomainName = &sRegisterDomainRequest_DomainName
-var RegisterDomainRequest_IdnLangCode = &sRegisterDomainRequest_IdnLangCode
-var RegisterDomainRequest_DurationInYears = &sRegisterDomainRequest_DurationInYears
-var RegisterDomainRequest_AutoRenew = &sRegisterDomainRequest_AutoRenew
-var RegisterDomainRequest_AdminContact = &sRegisterDomainRequest_AdminContact
-var RegisterDomainRequest_RegistrantContact = &sRegisterDomainRequest_RegistrantContact
-var RegisterDomainRequest_TechContact = &sRegisterDomainRequest_TechContact
-var RegisterDomainRequest_PrivacyProtectAdminContact = &sRegisterDomainRequest_PrivacyProtectAdminContact
-var RegisterDomainRequest_PrivacyProtectRegistrantContact = &sRegisterDomainRequest_PrivacyProtectRegistrantContact
-var RegisterDomainRequest_PrivacyProtectTechContact = &sRegisterDomainRequest_PrivacyProtectTechContact
-var RegisterDomainRequest_BillingContact = &sRegisterDomainRequest_BillingContact
-var RegisterDomainRequest_PrivacyProtectBillingContact = &sRegisterDomainRequest_PrivacyProtectBillingContact
-var RegisterDomainRequest_Consent = &sRegisterDomainRequest_Consent
-
-var RegisterDomainResponse = &sRegisterDomainResponse
-var RegisterDomainResponse_OperationId = &sRegisterDomainResponse_OperationId
-
-var RejectDomainTransferFromAnotherAwsAccountRequest = &sRejectDomainTransferFromAnotherAwsAccountRequest
-var RejectDomainTransferFromAnotherAwsAccountRequest_DomainName = &sRejectDomainTransferFromAnotherAwsAccountRequest_DomainName
-
-var RejectDomainTransferFromAnotherAwsAccountResponse = &sRejectDomainTransferFromAnotherAwsAccountResponse
-var RejectDomainTransferFromAnotherAwsAccountResponse_OperationId = &sRejectDomainTransferFromAnotherAwsAccountResponse_OperationId
-
-var RenewDomainRequest = &sRenewDomainRequest
-var RenewDomainRequest_DomainName = &sRenewDomainRequest_DomainName
-var RenewDomainRequest_DurationInYears = &sRenewDomainRequest_DurationInYears
-var RenewDomainRequest_CurrentExpiryYear = &sRenewDomainRequest_CurrentExpiryYear
-var RenewDomainRequest_Consent = &sRenewDomainRequest_Consent
-
-var RenewDomainResponse = &sRenewDomainResponse
-var RenewDomainResponse_OperationId = &sRenewDomainResponse_OperationId
-
-var ResendContactReachabilityEmailRequest = &sResendContactReachabilityEmailRequest
-var ResendContactReachabilityEmailRequest_domainName = &sResendContactReachabilityEmailRequest_domainName
-
-var ResendContactReachabilityEmailResponse = &sResendContactReachabilityEmailResponse
-var ResendContactReachabilityEmailResponse_domainName = &sResendContactReachabilityEmailResponse_domainName
-var ResendContactReachabilityEmailResponse_emailAddress = &sResendContactReachabilityEmailResponse_emailAddress
-var ResendContactReachabilityEmailResponse_isAlreadyVerified = &sResendContactReachabilityEmailResponse_isAlreadyVerified
-
-var ResendOperationAuthorizationRequest = &sResendOperationAuthorizationRequest
-var ResendOperationAuthorizationRequest_OperationId = &sResendOperationAuthorizationRequest_OperationId
-
-var RestoreDomainRequest = &sRestoreDomainRequest
-var RestoreDomainRequest_DomainName = &sRestoreDomainRequest_DomainName
-var RestoreDomainRequest_Consent = &sRestoreDomainRequest_Consent
-
-var RestoreDomainResponse = &sRestoreDomainResponse
-var RestoreDomainResponse_OperationId = &sRestoreDomainResponse_OperationId
-
-var RetrieveDomainAuthCodeRequest = &sRetrieveDomainAuthCodeRequest
-var RetrieveDomainAuthCodeRequest_DomainName = &sRetrieveDomainAuthCodeRequest_DomainName
-
-var RetrieveDomainAuthCodeResponse = &sRetrieveDomainAuthCodeResponse
-var RetrieveDomainAuthCodeResponse_AuthCode = &sRetrieveDomainAuthCodeResponse_AuthCode
-
-var TransferDomainRequest = &sTransferDomainRequest
-var TransferDomainRequest_DomainName = &sTransferDomainRequest_DomainName
-var TransferDomainRequest_IdnLangCode = &sTransferDomainRequest_IdnLangCode
-var TransferDomainRequest_DurationInYears = &sTransferDomainRequest_DurationInYears
-var TransferDomainRequest_Nameservers = &sTransferDomainRequest_Nameservers
-var TransferDomainRequest_AuthCode = &sTransferDomainRequest_AuthCode
-var TransferDomainRequest_AutoRenew = &sTransferDomainRequest_AutoRenew
-var TransferDomainRequest_AdminContact = &sTransferDomainRequest_AdminContact
-var TransferDomainRequest_RegistrantContact = &sTransferDomainRequest_RegistrantContact
-var TransferDomainRequest_TechContact = &sTransferDomainRequest_TechContact
-var TransferDomainRequest_PrivacyProtectAdminContact = &sTransferDomainRequest_PrivacyProtectAdminContact
-var TransferDomainRequest_PrivacyProtectRegistrantContact = &sTransferDomainRequest_PrivacyProtectRegistrantContact
-var TransferDomainRequest_PrivacyProtectTechContact = &sTransferDomainRequest_PrivacyProtectTechContact
-var TransferDomainRequest_BillingContact = &sTransferDomainRequest_BillingContact
-var TransferDomainRequest_PrivacyProtectBillingContact = &sTransferDomainRequest_PrivacyProtectBillingContact
-var TransferDomainRequest_Consent = &sTransferDomainRequest_Consent
-
-var TransferDomainResponse = &sTransferDomainResponse
-var TransferDomainResponse_OperationId = &sTransferDomainResponse_OperationId
-
-var TransferDomainToAnotherAwsAccountRequest = &sTransferDomainToAnotherAwsAccountRequest
-var TransferDomainToAnotherAwsAccountRequest_DomainName = &sTransferDomainToAnotherAwsAccountRequest_DomainName
-var TransferDomainToAnotherAwsAccountRequest_AccountId = &sTransferDomainToAnotherAwsAccountRequest_AccountId
-
-var TransferDomainToAnotherAwsAccountResponse = &sTransferDomainToAnotherAwsAccountResponse
-var TransferDomainToAnotherAwsAccountResponse_OperationId = &sTransferDomainToAnotherAwsAccountResponse_OperationId
-var TransferDomainToAnotherAwsAccountResponse_Password = &sTransferDomainToAnotherAwsAccountResponse_Password
-
-var UpdateDomainContactRequest = &sUpdateDomainContactRequest
-var UpdateDomainContactRequest_DomainName = &sUpdateDomainContactRequest_DomainName
-var UpdateDomainContactRequest_AdminContact = &sUpdateDomainContactRequest_AdminContact
-var UpdateDomainContactRequest_RegistrantContact = &sUpdateDomainContactRequest_RegistrantContact
-var UpdateDomainContactRequest_TechContact = &sUpdateDomainContactRequest_TechContact
-var UpdateDomainContactRequest_Consent = &sUpdateDomainContactRequest_Consent
-var UpdateDomainContactRequest_BillingContact = &sUpdateDomainContactRequest_BillingContact
-
-var UpdateDomainContactResponse = &sUpdateDomainContactResponse
-var UpdateDomainContactResponse_OperationId = &sUpdateDomainContactResponse_OperationId
-
-var UpdateDomainContactPrivacyRequest = &sUpdateDomainContactPrivacyRequest
-var UpdateDomainContactPrivacyRequest_DomainName = &sUpdateDomainContactPrivacyRequest_DomainName
-var UpdateDomainContactPrivacyRequest_AdminPrivacy = &sUpdateDomainContactPrivacyRequest_AdminPrivacy
-var UpdateDomainContactPrivacyRequest_RegistrantPrivacy = &sUpdateDomainContactPrivacyRequest_RegistrantPrivacy
-var UpdateDomainContactPrivacyRequest_TechPrivacy = &sUpdateDomainContactPrivacyRequest_TechPrivacy
-var UpdateDomainContactPrivacyRequest_BillingPrivacy = &sUpdateDomainContactPrivacyRequest_BillingPrivacy
-
-var UpdateDomainContactPrivacyResponse = &sUpdateDomainContactPrivacyResponse
-var UpdateDomainContactPrivacyResponse_OperationId = &sUpdateDomainContactPrivacyResponse_OperationId
-
-var UpdateDomainNameserversRequest = &sUpdateDomainNameserversRequest
-var UpdateDomainNameserversRequest_DomainName = &sUpdateDomainNameserversRequest_DomainName
-var UpdateDomainNameserversRequest_FIAuthKey = &sUpdateDomainNameserversRequest_FIAuthKey
-var UpdateDomainNameserversRequest_Nameservers = &sUpdateDomainNameserversRequest_Nameservers
-
-var UpdateDomainNameserversResponse = &sUpdateDomainNameserversResponse
-var UpdateDomainNameserversResponse_OperationId = &sUpdateDomainNameserversResponse_OperationId
-
-var UpdateTagsForDomainRequest = &sUpdateTagsForDomainRequest
-var UpdateTagsForDomainRequest_DomainName = &sUpdateTagsForDomainRequest_DomainName
-var UpdateTagsForDomainRequest_TagsToUpdate = &sUpdateTagsForDomainRequest_TagsToUpdate
-
-var UpdateTagsForDomainResponse = &sUpdateTagsForDomainResponse
-
-var ViewBillingRequest = &sViewBillingRequest
-var ViewBillingRequest_Start = &sViewBillingRequest_Start
-var ViewBillingRequest_End = &sViewBillingRequest_End
-var ViewBillingRequest_Marker = &sViewBillingRequest_Marker
-var ViewBillingRequest_MaxItems = &sViewBillingRequest_MaxItems
-
-var ViewBillingResponse = &sViewBillingResponse
-var ViewBillingResponse_NextPageMarker = &sViewBillingResponse_NextPageMarker
-var ViewBillingResponse_BillingRecords = &sViewBillingResponse_BillingRecords
-
-var Route53Domains_v20140515 = &smithy.ServiceSchema{Schema: &s_Route53Domains_v20140515, Version: "2014-05-15"}
+var sFfyq = s(&iFfyq, nil, nil, kO, &eFfyq)
+var sOgp6 = s(&iOgp6, nil, nil, kO, &eOgp6)
+var s6ZBw = s(&i6ZBw, nil, nil, kO, &e6ZBw)
+var saNX5 = s(&iaNX5, nil, nil, kO, &eaNX5)
+var sGYVG = s(&iGYVG, nil, nil, kO, &eGYVG)
+var saace = s(&iaace, nil, nil, kO, &eaace)
+var sbdg6 = s(&ibdg6, nil, nil, kO, &ebdg6)
+var sTs3n = s(&iTs3n, nil, nil, kO, &eTs3n)
+var saCTC = s(&iaCTC, nil, nil, kO, &eaCTC)
+var seWpM = s(&ieWpM, nil, nil, kO, &eeWpM)
+var s3qD3 = s(&i3qD3, nil, nil, kO, &e3qD3)
+var s8lyX = s(&i8lyX, nil, nil, kO, &e8lyX)
+var sPZQE = s(&iPZQE, nil, nil, kO, &ePZQE)
+var sfiMc = s(&ifiMc, nil, nil, kO, &efiMc)
+var sxCg3 = s(&ixCg3, nil, nil, kO, &exCg3)
+var sTlLr = s(&iTlLr, nil, nil, kO, &eTlLr)
+var sInk3 = s(&iInk3, nil, nil, kO, &eInk3)
+var sHD0o = s(&iHD0o, nil, nil, kO, &eHD0o)
+var sPUGN = s(&iPUGN, nil, nil, kO, &ePUGN)
+var sqnx7 = s(&iqnx7, nil, nil, kO, &eqnx7)
+var sRdjZ = s(&iRdjZ, nil, nil, kO, &eRdjZ)
+var sXnXW = s(&iXnXW, nil, nil, kO, &eXnXW)
+var s5F3z = s(&i5F3z, nil, nil, kO, &e5F3z)
+var seLC0 = s(&ieLC0, nil, nil, kO, &eeLC0)
+var soyFM = s(&ioyFM, nil, nil, kO, &eoyFM)
+var sIh5S = s(&iIh5S, nil, nil, kO, &eIh5S)
+var ssDMC = s(&isDMC, nil, nil, kO, &esDMC)
+var shvAg = s(&ihvAg, nil, nil, kO, &ehvAg)
+var sbUgN = s(&ibUgN, nil, nil, kO, &ebUgN)
+var sSDnA = s(&iSDnA, nil, nil, kO, &eSDnA)
+var srhUw = s(&irhUw, nil, nil, kO, &erhUw)
+var sW2UG = s(&iW2UG, nil, nil, kO, &eW2UG)
+var sJoXL = s(&iJoXL, nil, nil, kO, &eJoXL)
+var sWfuf = s(&iWfuf, nil, nil, kO, &eWfuf)
+var sx0TY = s(&ix0TY, nil, nil, kO, &ex0TY)
+var sJjWi = s(&iJjWi, nil, nil, kO, &eJjWi)
+var sjNIn = s(&ijNIn, nil, &t1, kV, &ejNIn)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var soEIw = s(&ioEIw, nil, &t2, ks, &eoEIw)
+var sX0hl = s(&iX0hl, &mX0hl, nil, kT, &eX0hl)
+var sUc1U = f("DomainName", &ivlIr, nil, nil, ks, &eUc1U)
+var soeqA = f("Operation", &i4xjI, &m4xjI, nil, ke, &eoeqA)
+var sbHaO = f("InvoiceId", &i7ggK, nil, nil, ks, &ebHaO)
+var sSJQv = f("BillDate", &inIVj, nil, nil, kt, &eSJQv)
+var sPre7 = f("Price", &iraZh, nil, nil, kx, &ePre7)
+var s7z1v = s(&i7z1v, &m7z1v, nil, kL, &e7z1v)
+var slHVj = f("member", &iX0hl, &mX0hl, nil, kT, &elHVj)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sJWCp = s(&iJWCp, nil, &t2, ks, &eJWCp)
+var s8050 = s(&i8050, &m8050, nil, kT, &e8050)
+var sXeE1 = f("MaxPrice", &ig8O4, nil, nil, kx, &eXeE1)
+var s34NS = f("Currency", &ikXTP, nil, nil, ks, &e34NS)
+var sg8O4 = s(&ig8O4, nil, nil, kx, &eg8O4)
+var sxKrs = s(&ixKrs, &mxKrs, &t2, kT, &exKrs)
+var sXO7l = f("FirstName", &ix2wc, nil, &t3, ks, &eXO7l)
+var sPd58 = f("LastName", &ix2wc, nil, &t3, ks, &ePd58)
+var sOtOP = f("ContactType", &iUnLO, &mUnLO, nil, ke, &eOtOP)
+var sAOn9 = f("OrganizationName", &ix2wc, nil, &t3, ks, &eAOn9)
+var sDQDu = f("AddressLine1", &ioEIw, nil, &t3, ks, &eDQDu)
+var srBDz = f("AddressLine2", &ioEIw, nil, &t3, ks, &erBDz)
+var sFZ5d = f("City", &iJWCp, nil, &t3, ks, &eFZ5d)
+var shdbi = f("State", &i6SLx, nil, &t3, ks, &ehdbi)
+var sciXl = f("CountryCode", &ie5P9, &me5P9, &t3, ke, &eciXl)
+var sndOL = f("ZipCode", &iTAOq, nil, &t3, ks, &endOL)
+var sdxHb = f("PhoneNumber", &iJgcT, nil, &t3, ks, &edxHb)
+var sVSeR = f("Email", &iBLO0, nil, &t3, ks, &eVSeR)
+var sywsE = f("Fax", &iJgcT, nil, &t3, ks, &eywsE)
+var sbeqc = f("ExtraParams", &i6nH5, &m6nH5, nil, kL, &ebeqc)
+var sx2wc = s(&ix2wc, nil, &t2, ks, &ex2wc)
+var sJgcT = s(&iJgcT, nil, &t2, ks, &eJgcT)
+var sUnLO = s(&iUnLO, &mUnLO, nil, ke, &eUnLO)
+var sYfRQ = f("PERSON", &pUnit, nil, nil, kT, &eYfRQ)
+var sgLpJ = f("COMPANY", &pUnit, nil, nil, kT, &egLpJ)
+var soq6l = f("ASSOCIATION", &pUnit, nil, nil, kT, &eoq6l)
+var sXIhG = f("PUBLIC_BODY", &pUnit, nil, nil, kT, &eXIhG)
+var sqTnX = f("RESELLER", &pUnit, nil, nil, kT, &eqTnX)
+var se5P9 = s(&ie5P9, &me5P9, &t2, ke, &ee5P9)
+var sXceg = f("AC", &pUnit, nil, nil, kT, &eXceg)
+var s5AnL = f("AD", &pUnit, nil, nil, kT, &e5AnL)
+var s6bFj = f("AE", &pUnit, nil, nil, kT, &e6bFj)
+var sfyYB = f("AF", &pUnit, nil, nil, kT, &efyYB)
+var sGCHO = f("AG", &pUnit, nil, nil, kT, &eGCHO)
+var shkye = f("AI", &pUnit, nil, nil, kT, &ehkye)
+var sczSo = f("AL", &pUnit, nil, nil, kT, &eczSo)
+var sS2HK = f("AM", &pUnit, nil, nil, kT, &eS2HK)
+var sSYGc = f("AN", &pUnit, nil, nil, kT, &eSYGc)
+var sAxdY = f("AO", &pUnit, nil, nil, kT, &eAxdY)
+var sJ6iw = f("AQ", &pUnit, nil, nil, kT, &eJ6iw)
+var sgLtF = f("AR", &pUnit, nil, nil, kT, &egLtF)
+var sVhQM = f("AS", &pUnit, nil, nil, kT, &eVhQM)
+var sVndE = f("AT", &pUnit, nil, nil, kT, &eVndE)
+var ss06y = f("AU", &pUnit, nil, nil, kT, &es06y)
+var smUmD = f("AW", &pUnit, nil, nil, kT, &emUmD)
+var sRsJ4 = f("AX", &pUnit, nil, nil, kT, &eRsJ4)
+var sOkk3 = f("AZ", &pUnit, nil, nil, kT, &eOkk3)
+var sizwM = f("BA", &pUnit, nil, nil, kT, &eizwM)
+var sLrnc = f("BB", &pUnit, nil, nil, kT, &eLrnc)
+var sQYZT = f("BD", &pUnit, nil, nil, kT, &eQYZT)
+var sscCN = f("BE", &pUnit, nil, nil, kT, &escCN)
+var sZD6r = f("BF", &pUnit, nil, nil, kT, &eZD6r)
+var ss6QR = f("BG", &pUnit, nil, nil, kT, &es6QR)
+var sb681 = f("BH", &pUnit, nil, nil, kT, &eb681)
+var s15I7 = f("BI", &pUnit, nil, nil, kT, &e15I7)
+var sxCTz = f("BJ", &pUnit, nil, nil, kT, &exCTz)
+var sFSgS = f("BL", &pUnit, nil, nil, kT, &eFSgS)
+var sbJCO = f("BM", &pUnit, nil, nil, kT, &ebJCO)
+var sZA3h = f("BN", &pUnit, nil, nil, kT, &eZA3h)
+var s5Y3y = f("BO", &pUnit, nil, nil, kT, &e5Y3y)
+var sKbpc = f("BQ", &pUnit, nil, nil, kT, &eKbpc)
+var sFGYY = f("BR", &pUnit, nil, nil, kT, &eFGYY)
+var ssApm = f("BS", &pUnit, nil, nil, kT, &esApm)
+var sPrqi = f("BT", &pUnit, nil, nil, kT, &ePrqi)
+var sQJE9 = f("BV", &pUnit, nil, nil, kT, &eQJE9)
+var sQNjY = f("BW", &pUnit, nil, nil, kT, &eQNjY)
+var seuCD = f("BY", &pUnit, nil, nil, kT, &eeuCD)
+var sqXeU = f("BZ", &pUnit, nil, nil, kT, &eqXeU)
+var sYLns = f("CA", &pUnit, nil, nil, kT, &eYLns)
+var sJ6Gm = f("CC", &pUnit, nil, nil, kT, &eJ6Gm)
+var suvKZ = f("CD", &pUnit, nil, nil, kT, &euvKZ)
+var syRQ9 = f("CF", &pUnit, nil, nil, kT, &eyRQ9)
+var smfGL = f("CG", &pUnit, nil, nil, kT, &emfGL)
+var shobZ = f("CH", &pUnit, nil, nil, kT, &ehobZ)
+var sJGEa = f("CI", &pUnit, nil, nil, kT, &eJGEa)
+var saJ4t = f("CK", &pUnit, nil, nil, kT, &eaJ4t)
+var skTIJ = f("CL", &pUnit, nil, nil, kT, &ekTIJ)
+var sqyxj = f("CM", &pUnit, nil, nil, kT, &eqyxj)
+var sII0S = f("CN", &pUnit, nil, nil, kT, &eII0S)
+var sr48B = f("CO", &pUnit, nil, nil, kT, &er48B)
+var sElWR = f("CR", &pUnit, nil, nil, kT, &eElWR)
+var s8FJH = f("CU", &pUnit, nil, nil, kT, &e8FJH)
+var s5s6J = f("CV", &pUnit, nil, nil, kT, &e5s6J)
+var saF5k = f("CW", &pUnit, nil, nil, kT, &eaF5k)
+var sAzjA = f("CX", &pUnit, nil, nil, kT, &eAzjA)
+var sK8IW = f("CY", &pUnit, nil, nil, kT, &eK8IW)
+var sdcG5 = f("CZ", &pUnit, nil, nil, kT, &edcG5)
+var sIIDy = f("DE", &pUnit, nil, nil, kT, &eIIDy)
+var s8iv6 = f("DJ", &pUnit, nil, nil, kT, &e8iv6)
+var sgii2 = f("DK", &pUnit, nil, nil, kT, &egii2)
+var sOGTK = f("DM", &pUnit, nil, nil, kT, &eOGTK)
+var sAQSK = f("DO", &pUnit, nil, nil, kT, &eAQSK)
+var sykYp = f("DZ", &pUnit, nil, nil, kT, &eykYp)
+var sw8ep = f("EC", &pUnit, nil, nil, kT, &ew8ep)
+var sHzqz = f("EE", &pUnit, nil, nil, kT, &eHzqz)
+var sJdq6 = f("EG", &pUnit, nil, nil, kT, &eJdq6)
+var sZN5Z = f("EH", &pUnit, nil, nil, kT, &eZN5Z)
+var sj6z2 = f("ER", &pUnit, nil, nil, kT, &ej6z2)
+var sUXJ1 = f("ES", &pUnit, nil, nil, kT, &eUXJ1)
+var szoez = f("ET", &pUnit, nil, nil, kT, &ezoez)
+var s4dpg = f("FI", &pUnit, nil, nil, kT, &e4dpg)
+var szeQu = f("FJ", &pUnit, nil, nil, kT, &ezeQu)
+var sI9Lt = f("FK", &pUnit, nil, nil, kT, &eI9Lt)
+var st9tX = f("FM", &pUnit, nil, nil, kT, &et9tX)
+var s62jy = f("FO", &pUnit, nil, nil, kT, &e62jy)
+var s48K5 = f("FR", &pUnit, nil, nil, kT, &e48K5)
+var sOkge = f("GA", &pUnit, nil, nil, kT, &eOkge)
+var sEMdx = f("GB", &pUnit, nil, nil, kT, &eEMdx)
+var siUGj = f("GD", &pUnit, nil, nil, kT, &eiUGj)
+var sqAdw = f("GE", &pUnit, nil, nil, kT, &eqAdw)
+var sGOKR = f("GF", &pUnit, nil, nil, kT, &eGOKR)
+var shmic = f("GG", &pUnit, nil, nil, kT, &ehmic)
+var s271n = f("GH", &pUnit, nil, nil, kT, &e271n)
+var sYum5 = f("GI", &pUnit, nil, nil, kT, &eYum5)
+var s9zq2 = f("GL", &pUnit, nil, nil, kT, &e9zq2)
+var sNw0T = f("GM", &pUnit, nil, nil, kT, &eNw0T)
+var sGyoY = f("GN", &pUnit, nil, nil, kT, &eGyoY)
+var s8jw4 = f("GP", &pUnit, nil, nil, kT, &e8jw4)
+var sm5Pv = f("GQ", &pUnit, nil, nil, kT, &em5Pv)
+var sMpOQ = f("GR", &pUnit, nil, nil, kT, &eMpOQ)
+var s4I1O = f("GS", &pUnit, nil, nil, kT, &e4I1O)
+var sF3BJ = f("GT", &pUnit, nil, nil, kT, &eF3BJ)
+var sblaN = f("GU", &pUnit, nil, nil, kT, &eblaN)
+var sLNm4 = f("GW", &pUnit, nil, nil, kT, &eLNm4)
+var sYp06 = f("GY", &pUnit, nil, nil, kT, &eYp06)
+var sU4zp = f("HK", &pUnit, nil, nil, kT, &eU4zp)
+var sLClA = f("HM", &pUnit, nil, nil, kT, &eLClA)
+var sM08b = f("HN", &pUnit, nil, nil, kT, &eM08b)
+var soUsI = f("HR", &pUnit, nil, nil, kT, &eoUsI)
+var sF3Ei = f("HT", &pUnit, nil, nil, kT, &eF3Ei)
+var sRlnW = f("HU", &pUnit, nil, nil, kT, &eRlnW)
+var szdFf = f("ID", &pUnit, nil, nil, kT, &ezdFf)
+var shacs = f("IE", &pUnit, nil, nil, kT, &ehacs)
+var s7JK1 = f("IL", &pUnit, nil, nil, kT, &e7JK1)
+var sHT6h = f("IM", &pUnit, nil, nil, kT, &eHT6h)
+var sIcGW = f("IN", &pUnit, nil, nil, kT, &eIcGW)
+var s7KPq = f("IO", &pUnit, nil, nil, kT, &e7KPq)
+var s2Td6 = f("IQ", &pUnit, nil, nil, kT, &e2Td6)
+var sqVO5 = f("IR", &pUnit, nil, nil, kT, &eqVO5)
+var sHGeC = f("IS", &pUnit, nil, nil, kT, &eHGeC)
+var sggyh = f("IT", &pUnit, nil, nil, kT, &eggyh)
+var sxFOD = f("JE", &pUnit, nil, nil, kT, &exFOD)
+var srHtP = f("JM", &pUnit, nil, nil, kT, &erHtP)
+var sU2dc = f("JO", &pUnit, nil, nil, kT, &eU2dc)
+var sO6hv = f("JP", &pUnit, nil, nil, kT, &eO6hv)
+var slyjo = f("KE", &pUnit, nil, nil, kT, &elyjo)
+var s5JNC = f("KG", &pUnit, nil, nil, kT, &e5JNC)
+var sF4wE = f("KH", &pUnit, nil, nil, kT, &eF4wE)
+var scqFf = f("KI", &pUnit, nil, nil, kT, &ecqFf)
+var sGghy = f("KM", &pUnit, nil, nil, kT, &eGghy)
+var sDWHk = f("KN", &pUnit, nil, nil, kT, &eDWHk)
+var scXUb = f("KP", &pUnit, nil, nil, kT, &ecXUb)
+var s5mjH = f("KR", &pUnit, nil, nil, kT, &e5mjH)
+var sN1bx = f("KW", &pUnit, nil, nil, kT, &eN1bx)
+var sSH0z = f("KY", &pUnit, nil, nil, kT, &eSH0z)
+var shHJx = f("KZ", &pUnit, nil, nil, kT, &ehHJx)
+var sgq6h = f("LA", &pUnit, nil, nil, kT, &egq6h)
+var sYawd = f("LB", &pUnit, nil, nil, kT, &eYawd)
+var sQrFF = f("LC", &pUnit, nil, nil, kT, &eQrFF)
+var sQYSL = f("LI", &pUnit, nil, nil, kT, &eQYSL)
+var sENFt = f("LK", &pUnit, nil, nil, kT, &eENFt)
+var sfqCT = f("LR", &pUnit, nil, nil, kT, &efqCT)
+var s7D9M = f("LS", &pUnit, nil, nil, kT, &e7D9M)
+var sFnag = f("LT", &pUnit, nil, nil, kT, &eFnag)
+var soBhS = f("LU", &pUnit, nil, nil, kT, &eoBhS)
+var sixJ8 = f("LV", &pUnit, nil, nil, kT, &eixJ8)
+var sbSCm = f("LY", &pUnit, nil, nil, kT, &ebSCm)
+var smNfy = f("MA", &pUnit, nil, nil, kT, &emNfy)
+var stkaa = f("MC", &pUnit, nil, nil, kT, &etkaa)
+var sjKqe = f("MD", &pUnit, nil, nil, kT, &ejKqe)
+var sO0oM = f("ME", &pUnit, nil, nil, kT, &eO0oM)
+var shY8A = f("MF", &pUnit, nil, nil, kT, &ehY8A)
+var sFQOL = f("MG", &pUnit, nil, nil, kT, &eFQOL)
+var swaMe = f("MH", &pUnit, nil, nil, kT, &ewaMe)
+var se0JK = f("MK", &pUnit, nil, nil, kT, &ee0JK)
+var sQNbI = f("ML", &pUnit, nil, nil, kT, &eQNbI)
+var sHINA = f("MM", &pUnit, nil, nil, kT, &eHINA)
+var sOr6Y = f("MN", &pUnit, nil, nil, kT, &eOr6Y)
+var sgTiQ = f("MO", &pUnit, nil, nil, kT, &egTiQ)
+var sBKL3 = f("MP", &pUnit, nil, nil, kT, &eBKL3)
+var sN3Z0 = f("MQ", &pUnit, nil, nil, kT, &eN3Z0)
+var suJlw = f("MR", &pUnit, nil, nil, kT, &euJlw)
+var sJyOu = f("MS", &pUnit, nil, nil, kT, &eJyOu)
+var sutmm = f("MT", &pUnit, nil, nil, kT, &eutmm)
+var s2cQy = f("MU", &pUnit, nil, nil, kT, &e2cQy)
+var sy4lR = f("MV", &pUnit, nil, nil, kT, &ey4lR)
+var sE3Ql = f("MW", &pUnit, nil, nil, kT, &eE3Ql)
+var saNh1 = f("MX", &pUnit, nil, nil, kT, &eaNh1)
+var sd2ad = f("MY", &pUnit, nil, nil, kT, &ed2ad)
+var sxg37 = f("MZ", &pUnit, nil, nil, kT, &exg37)
+var sw9eC = f("NA", &pUnit, nil, nil, kT, &ew9eC)
+var sydT5 = f("NC", &pUnit, nil, nil, kT, &eydT5)
+var sPl3P = f("NE", &pUnit, nil, nil, kT, &ePl3P)
+var s2P1r = f("NF", &pUnit, nil, nil, kT, &e2P1r)
+var sw0TY = f("NG", &pUnit, nil, nil, kT, &ew0TY)
+var sFHsS = f("NI", &pUnit, nil, nil, kT, &eFHsS)
+var s3Kxx = f("NL", &pUnit, nil, nil, kT, &e3Kxx)
+var sJsYW = f("NO", &pUnit, nil, nil, kT, &eJsYW)
+var stOHv = f("NP", &pUnit, nil, nil, kT, &etOHv)
+var s8KRd = f("NR", &pUnit, nil, nil, kT, &e8KRd)
+var soTET = f("NU", &pUnit, nil, nil, kT, &eoTET)
+var swNjR = f("NZ", &pUnit, nil, nil, kT, &ewNjR)
+var skBsR = f("OM", &pUnit, nil, nil, kT, &ekBsR)
+var s3ZKM = f("PA", &pUnit, nil, nil, kT, &e3ZKM)
+var smQTs = f("PE", &pUnit, nil, nil, kT, &emQTs)
+var svhO0 = f("PF", &pUnit, nil, nil, kT, &evhO0)
+var sjFT8 = f("PG", &pUnit, nil, nil, kT, &ejFT8)
+var sfE0G = f("PH", &pUnit, nil, nil, kT, &efE0G)
+var sJ98f = f("PK", &pUnit, nil, nil, kT, &eJ98f)
+var s3eED = f("PL", &pUnit, nil, nil, kT, &e3eED)
+var sVrOx = f("PM", &pUnit, nil, nil, kT, &eVrOx)
+var sexph = f("PN", &pUnit, nil, nil, kT, &eexph)
+var s9q6g = f("PR", &pUnit, nil, nil, kT, &e9q6g)
+var sK0RF = f("PS", &pUnit, nil, nil, kT, &eK0RF)
+var s3VWM = f("PT", &pUnit, nil, nil, kT, &e3VWM)
+var sgUvg = f("PW", &pUnit, nil, nil, kT, &egUvg)
+var sCbWX = f("PY", &pUnit, nil, nil, kT, &eCbWX)
+var si3QQ = f("QA", &pUnit, nil, nil, kT, &ei3QQ)
+var sMjjk = f("RE", &pUnit, nil, nil, kT, &eMjjk)
+var snoRY = f("RO", &pUnit, nil, nil, kT, &enoRY)
+var sqobg = f("RS", &pUnit, nil, nil, kT, &eqobg)
+var sT0z1 = f("RU", &pUnit, nil, nil, kT, &eT0z1)
+var sk748 = f("RW", &pUnit, nil, nil, kT, &ek748)
+var sMkST = f("SA", &pUnit, nil, nil, kT, &eMkST)
+var sEMon = f("SB", &pUnit, nil, nil, kT, &eEMon)
+var s1sTV = f("SC", &pUnit, nil, nil, kT, &e1sTV)
+var sWcAH = f("SD", &pUnit, nil, nil, kT, &eWcAH)
+var snxUa = f("SE", &pUnit, nil, nil, kT, &enxUa)
+var syfep = f("SG", &pUnit, nil, nil, kT, &eyfep)
+var smJuP = f("SH", &pUnit, nil, nil, kT, &emJuP)
+var szK2F = f("SI", &pUnit, nil, nil, kT, &ezK2F)
+var sQKNa = f("SJ", &pUnit, nil, nil, kT, &eQKNa)
+var sqMLV = f("SK", &pUnit, nil, nil, kT, &eqMLV)
+var szvfi = f("SL", &pUnit, nil, nil, kT, &ezvfi)
+var sHPdT = f("SM", &pUnit, nil, nil, kT, &eHPdT)
+var snvpR = f("SN", &pUnit, nil, nil, kT, &envpR)
+var snMsI = f("SO", &pUnit, nil, nil, kT, &enMsI)
+var s4rj5 = f("SR", &pUnit, nil, nil, kT, &e4rj5)
+var sb5RU = f("SS", &pUnit, nil, nil, kT, &eb5RU)
+var skjf2 = f("ST", &pUnit, nil, nil, kT, &ekjf2)
+var sXxcd = f("SV", &pUnit, nil, nil, kT, &eXxcd)
+var s6NNv = f("SX", &pUnit, nil, nil, kT, &e6NNv)
+var synhM = f("SY", &pUnit, nil, nil, kT, &eynhM)
+var scayN = f("SZ", &pUnit, nil, nil, kT, &ecayN)
+var sZ7MD = f("TC", &pUnit, nil, nil, kT, &eZ7MD)
+var sqgmQ = f("TD", &pUnit, nil, nil, kT, &eqgmQ)
+var soOB4 = f("TF", &pUnit, nil, nil, kT, &eoOB4)
+var stJvT = f("TG", &pUnit, nil, nil, kT, &etJvT)
+var s6Xmy = f("TH", &pUnit, nil, nil, kT, &e6Xmy)
+var se1kw = f("TJ", &pUnit, nil, nil, kT, &ee1kw)
+var sHAYS = f("TK", &pUnit, nil, nil, kT, &eHAYS)
+var sCX8a = f("TL", &pUnit, nil, nil, kT, &eCX8a)
+var shbN2 = f("TM", &pUnit, nil, nil, kT, &ehbN2)
+var s8uKZ = f("TN", &pUnit, nil, nil, kT, &e8uKZ)
+var seZ0Q = f("TO", &pUnit, nil, nil, kT, &eeZ0Q)
+var sPRNc = f("TP", &pUnit, nil, nil, kT, &ePRNc)
+var sFRsu = f("TR", &pUnit, nil, nil, kT, &eFRsu)
+var siedv = f("TT", &pUnit, nil, nil, kT, &eiedv)
+var sy20o = f("TV", &pUnit, nil, nil, kT, &ey20o)
+var spGFM = f("TW", &pUnit, nil, nil, kT, &epGFM)
+var sv3m4 = f("TZ", &pUnit, nil, nil, kT, &ev3m4)
+var sNMyo = f("UA", &pUnit, nil, nil, kT, &eNMyo)
+var sg4fA = f("UG", &pUnit, nil, nil, kT, &eg4fA)
+var slWJu = f("US", &pUnit, nil, nil, kT, &elWJu)
+var sZzGH = f("UY", &pUnit, nil, nil, kT, &eZzGH)
+var sx9V3 = f("UZ", &pUnit, nil, nil, kT, &ex9V3)
+var sfeve = f("VA", &pUnit, nil, nil, kT, &efeve)
+var siEZ8 = f("VC", &pUnit, nil, nil, kT, &eiEZ8)
+var slLKH = f("VE", &pUnit, nil, nil, kT, &elLKH)
+var ss05K = f("VG", &pUnit, nil, nil, kT, &es05K)
+var sNIdN = f("VI", &pUnit, nil, nil, kT, &eNIdN)
+var s5zyd = f("VN", &pUnit, nil, nil, kT, &e5zyd)
+var sd9qV = f("VU", &pUnit, nil, nil, kT, &ed9qV)
+var s7ZUr = f("WF", &pUnit, nil, nil, kT, &e7ZUr)
+var s1MOD = f("WS", &pUnit, nil, nil, kT, &e1MOD)
+var sdBJ3 = f("YE", &pUnit, nil, nil, kT, &edBJ3)
+var simcx = f("YT", &pUnit, nil, nil, kT, &eimcx)
+var srHD4 = f("ZA", &pUnit, nil, nil, kT, &erHD4)
+var s6YtH = f("ZM", &pUnit, nil, nil, kT, &e6YtH)
+var sZi56 = f("ZW", &pUnit, nil, nil, kT, &eZi56)
+var skXTP = s(&ikXTP, nil, nil, ks, &ekXTP)
+var stPEQ = s(&itPEQ, nil, nil, ki, &etPEQ)
+var sow4J = s(&iow4J, nil, nil, ks, &eow4J)
+var stkV0 = s(&itkV0, &mtkV0, nil, kT, &etkV0)
+var sND0j = f("Algorithm", &idvhv, nil, nil, ki, &eND0j)
+var stB8w = f("Flags", &idvhv, nil, nil, ki, &etB8w)
+var sQ9dY = f("PublicKey", &iisLx, nil, nil, ks, &eQ9dY)
+var ssmmf = f("DigestType", &idvhv, nil, nil, ki, &esmmf)
+var sc5vV = f("Digest", &iLdlk, nil, nil, ks, &ec5vV)
+var sDJIc = f("KeyTag", &idvhv, nil, nil, ki, &eDJIc)
+var swe8O = f("Id", &iLdlk, nil, nil, ks, &ewe8O)
+var sv12k = s(&iv12k, &mv12k, nil, kL, &ev12k)
+var syFjx = f("member", &itkV0, &mtkV0, nil, kT, &eyFjx)
+var s8e1i = s(&i8e1i, &m8e1i, &t4, kT, &e8e1i)
+var sGSSU = f("message", &iuPT3, nil, nil, ks, &eGSSU)
+var sisLx = s(&iisLx, nil, nil, ks, &eisLx)
+var skvxR = s(&ikvxR, &mkvxR, nil, kT, &ekvxR)
+var s0266 = f("Algorithm", &idvhv, nil, nil, ki, &e0266)
+var sVsJb = f("Flags", &idvhv, nil, nil, ki, &eVsJb)
+var sfsNp = f("PublicKey", &iisLx, nil, nil, ks, &efsNp)
+var sGRHS = s(&iGRHS, nil, &t2, ks, &eGRHS)
+var s1Ejy = s(&i1Ejy, &m1Ejy, nil, ke, &e1Ejy)
+var s4rJ8 = f("AVAILABLE", &pUnit, nil, nil, kT, &e4rJ8)
+var sVI8x = f("AVAILABLE_RESERVED", &pUnit, nil, nil, kT, &eVI8x)
+var sGnWE = f("AVAILABLE_PREORDER", &pUnit, nil, nil, kT, &eGnWE)
+var scAcr = f("UNAVAILABLE", &pUnit, nil, nil, kT, &ecAcr)
+var sjhnA = f("UNAVAILABLE_PREMIUM", &pUnit, nil, nil, kT, &ejhnA)
+var sGu4Q = f("UNAVAILABLE_RESTRICTED", &pUnit, nil, nil, kT, &eGu4Q)
+var sezw5 = f("RESERVED", &pUnit, nil, nil, kT, &eezw5)
+var sky02 = f("DONT_KNOW", &pUnit, nil, nil, kT, &eky02)
+var sykTq = f("INVALID_NAME_FOR_TLD", &pUnit, nil, nil, kT, &eykTq)
+var sRDdn = f("PENDING", &pUnit, nil, nil, kT, &eRDdn)
+var sGoKt = s(&iGoKt, &mGoKt, &t4, kT, &eGoKt)
+var sHtTB = f("message", &iuPT3, nil, nil, ks, &eHtTB)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var sjTf9 = s(&ijTf9, &mjTf9, nil, kT, &ejTf9)
+var slVLj = f("Name", &iBFVT, nil, nil, ks, &elVLj)
+var sGX0A = f("RegistrationPrice", &iJDjo, &mJDjo, nil, kT, &eGX0A)
+var s2R0k = f("TransferPrice", &iJDjo, &mJDjo, nil, kT, &e2R0k)
+var s5QyG = f("RenewalPrice", &iJDjo, &mJDjo, nil, kT, &e5QyG)
+var sdRbR = f("ChangeOwnershipPrice", &iJDjo, &mJDjo, nil, kT, &edRbR)
+var snOd2 = f("RestorationPrice", &iJDjo, &mJDjo, nil, kT, &enOd2)
+var sWlRC = s(&iWlRC, &mWlRC, nil, kL, &eWlRC)
+var suqwV = f("member", &ijTf9, &mjTf9, nil, kT, &euqwV)
+var sBFVT = s(&iBFVT, nil, nil, ks, &eBFVT)
+var scoYA = s(&icoYA, nil, nil, ks, &ecoYA)
+var srTN4 = s(&irTN4, &mrTN4, nil, kL, &erTN4)
+var s7juY = f("member", &icoYA, nil, nil, ks, &e7juY)
+var sthKn = s(&ithKn, &mthKn, nil, kT, &ethKn)
+var s4E4k = f("DomainName", &ivlIr, nil, nil, ks, &e4E4k)
+var so28x = f("Availability", &iLdlk, nil, nil, ks, &eo28x)
+var sqbF2 = f("Price", &iJDjo, &mJDjo, nil, kT, &eqbF2)
+var siqAI = s(&iiqAI, &miqAI, nil, kL, &eiqAI)
+var sqwXu = f("member", &ithKn, &mthKn, nil, kT, &eqwXu)
+var sz8lN = s(&iz8lN, &mz8lN, nil, kT, &ez8lN)
+var sgvGG = f("DomainName", &ivlIr, nil, nil, ks, &egvGG)
+var sbxRY = f("AutoRenew", &iQ92R, nil, nil, kz, &ebxRY)
+var s8xkG = f("TransferLock", &iQ92R, nil, nil, kz, &e8xkG)
+var sQqzi = f("Expiry", &inIVj, nil, nil, kt, &eQqzi)
+var svdM4 = s(&ivdM4, &mvdM4, nil, kL, &evdM4)
+var sHBL2 = f("member", &iz8lN, &mz8lN, nil, kT, &eHBL2)
+var s3WMp = s(&i3WMp, &m3WMp, nil, kT, &e3WMp)
+var s7RHg = f("Transferable", &i4oMu, &m4oMu, nil, ke, &e7RHg)
+var s5Fwl = s(&i5Fwl, &m5Fwl, &t4, kT, &e5Fwl)
+var sgTTz = f("requestId", &iq0Uy, nil, nil, ks, &egTTz)
+var suh4W = f("message", &iuPT3, nil, nil, ks, &euh4W)
+var smFJX = s(&imFJX, nil, nil, ki, &emFJX)
+var sBLO0 = s(&iBLO0, nil, &t2, ks, &eBLO0)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sgJOS = s(&igJOS, &mgJOS, nil, kT, &egJOS)
+var sRVSP = f("Name", &iWhmg, &mWhmg, nil, ke, &eRVSP)
+var sPHbW = f("Value", &iFQnX, nil, &t3, ks, &ePHbW)
+var s6nH5 = s(&i6nH5, &m6nH5, nil, kL, &e6nH5)
+var sNedx = f("member", &igJOS, &mgJOS, nil, kT, &eNedx)
+var sWhmg = s(&iWhmg, &mWhmg, nil, ke, &eWhmg)
+var sHdFG = f("DUNS_NUMBER", &pUnit, nil, nil, kT, &eHdFG)
+var suK7k = f("BRAND_NUMBER", &pUnit, nil, nil, kT, &euK7k)
+var sVyit = f("BIRTH_DEPARTMENT", &pUnit, nil, nil, kT, &eVyit)
+var svOxO = f("BIRTH_DATE_IN_YYYY_MM_DD", &pUnit, nil, nil, kT, &evOxO)
+var siCHz = f("BIRTH_COUNTRY", &pUnit, nil, nil, kT, &eiCHz)
+var snm9L = f("BIRTH_CITY", &pUnit, nil, nil, kT, &enm9L)
+var spYmU = f("DOCUMENT_NUMBER", &pUnit, nil, nil, kT, &epYmU)
+var svyIZ = f("AU_ID_NUMBER", &pUnit, nil, nil, kT, &evyIZ)
+var sOxPF = f("AU_ID_TYPE", &pUnit, nil, nil, kT, &eOxPF)
+var s0fW9 = f("CA_LEGAL_TYPE", &pUnit, nil, nil, kT, &e0fW9)
+var smM4y = f("CA_BUSINESS_ENTITY_TYPE", &pUnit, nil, nil, kT, &emM4y)
+var saodE = f("CA_LEGAL_REPRESENTATIVE", &pUnit, nil, nil, kT, &eaodE)
+var s529y = f("CA_LEGAL_REPRESENTATIVE_CAPACITY", &pUnit, nil, nil, kT, &e529y)
+var sWy9n = f("ES_IDENTIFICATION", &pUnit, nil, nil, kT, &eWy9n)
+var sH8UY = f("ES_IDENTIFICATION_TYPE", &pUnit, nil, nil, kT, &eH8UY)
+var s1jDU = f("ES_LEGAL_FORM", &pUnit, nil, nil, kT, &e1jDU)
+var sjGXl = f("FI_BUSINESS_NUMBER", &pUnit, nil, nil, kT, &ejGXl)
+var s7lNd = f("ONWER_FI_ID_NUMBER", &pUnit, nil, nil, kT, &e7lNd)
+var s5ufw = f("FI_NATIONALITY", &pUnit, nil, nil, kT, &e5ufw)
+var siAqU = f("FI_ORGANIZATION_TYPE", &pUnit, nil, nil, kT, &eiAqU)
+var sQqQl = f("IT_NATIONALITY", &pUnit, nil, nil, kT, &eQqQl)
+var sVtiJ = f("IT_PIN", &pUnit, nil, nil, kT, &eVtiJ)
+var s2KSv = f("IT_REGISTRANT_ENTITY_TYPE", &pUnit, nil, nil, kT, &e2KSv)
+var sWvNc = f("RU_PASSPORT_DATA", &pUnit, nil, nil, kT, &eWvNc)
+var s4UJP = f("SE_ID_NUMBER", &pUnit, nil, nil, kT, &e4UJP)
+var syteo = f("SG_ID_NUMBER", &pUnit, nil, nil, kT, &eyteo)
+var sOg0l = f("VAT_NUMBER", &pUnit, nil, nil, kT, &eOg0l)
+var swCI8 = f("UK_CONTACT_TYPE", &pUnit, nil, nil, kT, &ewCI8)
+var s5cUj = f("UK_COMPANY_NUMBER", &pUnit, nil, nil, kT, &e5cUj)
+var szyH4 = f("EU_COUNTRY_OF_CITIZENSHIP", &pUnit, nil, nil, kT, &ezyH4)
+var sW06Q = f("AU_PRIORITY_TOKEN", &pUnit, nil, nil, kT, &eW06Q)
+var sJn8e = f("AU_ELIGIBILITY_TYPE", &pUnit, nil, nil, kT, &eJn8e)
+var sNToM = f("AU_POLICY_REASON", &pUnit, nil, nil, kT, &eNToM)
+var sJRdy = f("AU_REGISTRANT_NAME", &pUnit, nil, nil, kT, &eJRdy)
+var sFQnX = s(&iFQnX, nil, &t2, ks, &eFQnX)
+var se3kg = s(&ie3kg, nil, &t2, ks, &ee3kg)
+var sC9aO = s(&iC9aO, &mC9aO, nil, kT, &eC9aO)
+var sq7EM = f("Name", &i6ANW, &m6ANW, nil, ke, &eq7EM)
+var szKp1 = f("Operator", &iTQcV, &mTQcV, nil, ke, &ezKp1)
+var sSubt = f("Values", &iWvtT, &mWvtT, nil, kL, &eSubt)
+var s4CMX = s(&i4CMX, &m4CMX, nil, kL, &e4CMX)
+var sjpUl = f("member", &iC9aO, &mC9aO, nil, kT, &ejpUl)
+var sLnNt = s(&iLnNt, nil, nil, ks, &eLnNt)
+var sDkBn = s(&iDkBn, &mDkBn, nil, kL, &eDkBn)
+var sOgjH = f("member", &iLnNt, nil, nil, ks, &eOgjH)
+var s9OG1 = s(&i9OG1, nil, nil, ks, &e9OG1)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sI8Cs = s(&iI8Cs, &mI8Cs, &t4, kT, &eI8Cs)
+var sISxI = f("message", &iuPT3, nil, nil, ks, &eISxI)
+var s7ggK = s(&i7ggK, nil, nil, ks, &e7ggK)
+var sWKnc = s(&iWKnc, nil, nil, ks, &eWKnc)
+var sDVjl = s(&iDVjl, nil, nil, ks, &eDVjl)
+var s6ANW = s(&i6ANW, &m6ANW, nil, ke, &e6ANW)
+var sSphW = f("DomainName", &pUnit, nil, nil, kT, &eSphW)
+var sU74z = f("Expiry", &pUnit, nil, nil, kT, &eU74z)
+var sgrpA = s(&igrpA, &mgrpA, nil, ke, &egrpA)
+var s3d8u = f("SubmittedDate", &pUnit, nil, nil, kT, &e3d8u)
+var sqxqf = s(&iqxqf, nil, nil, ki, &eqxqf)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sluHu = s(&iluHu, &mluHu, nil, kT, &eluHu)
+var swoD8 = f("Name", &i9OG1, nil, nil, ks, &ewoD8)
+var suGq7 = f("GlueIps", &iDkBn, &mDkBn, nil, kL, &euGq7)
+var sZtm0 = s(&iZtm0, &mZtm0, nil, kL, &eZtm0)
+var s2e7P = f("member", &iluHu, &mluHu, nil, kT, &e2e7P)
+var sdvhv = s(&idvhv, nil, nil, ki, &edvhv)
+var sPpGq = s(&iPpGq, nil, nil, ks, &ePpGq)
+var smghD = s(&imghD, &mmghD, &t4, kT, &emghD)
+var sllYc = f("message", &iuPT3, nil, nil, ks, &ellYc)
+var sgMwI = s(&igMwI, &mgMwI, nil, ke, &egMwI)
+var sxKQV = f("SUBMITTED", &pUnit, nil, nil, kT, &exKQV)
+var sBpfB = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eBpfB)
+var sSsGb = f("ERROR", &pUnit, nil, nil, kT, &eSsGb)
+var sJeL1 = f("SUCCESSFUL", &pUnit, nil, nil, kT, &eJeL1)
+var sWwMP = f("FAILED", &pUnit, nil, nil, kT, &eWwMP)
+var sU9ON = s(&iU9ON, &mU9ON, nil, kL, &eU9ON)
+var sIMU0 = f("member", &igMwI, &mgMwI, nil, ke, &eIMU0)
+var sGQoE = s(&iGQoE, &mGQoE, nil, kT, &eGQoE)
+var schaO = f("OperationId", &iPpGq, nil, nil, ks, &echaO)
+var swAPv = f("Status", &igMwI, &mgMwI, nil, ke, &ewAPv)
+var sw1LU = f("Type", &i4xjI, &m4xjI, nil, ke, &ew1LU)
+var sZLmo = f("SubmittedDate", &inIVj, nil, nil, kt, &eZLmo)
+var sLkQE = f("DomainName", &ivlIr, nil, nil, ks, &eLkQE)
+var sreLe = f("Message", &iuPT3, nil, nil, ks, &ereLe)
+var snAld = f("StatusFlag", &iS6uy, &mS6uy, nil, ke, &enAld)
+var sRPzI = f("LastUpdatedDate", &inIVj, nil, nil, kt, &eRPzI)
+var sXo4z = s(&iXo4z, &mXo4z, nil, kL, &eXo4z)
+var sIoNP = f("member", &iGQoE, &mGQoE, nil, kT, &eIoNP)
+var s4xjI = s(&i4xjI, &m4xjI, nil, ke, &e4xjI)
+var sWZBZ = f("REGISTER_DOMAIN", &pUnit, nil, nil, kT, &eWZBZ)
+var skZ2E = f("DELETE_DOMAIN", &pUnit, nil, nil, kT, &ekZ2E)
+var swELa = f("TRANSFER_IN_DOMAIN", &pUnit, nil, nil, kT, &ewELa)
+var saTG9 = f("UPDATE_DOMAIN_CONTACT", &pUnit, nil, nil, kT, &eaTG9)
+var slE66 = f("UPDATE_NAMESERVER", &pUnit, nil, nil, kT, &elE66)
+var s43rC = f("CHANGE_PRIVACY_PROTECTION", &pUnit, nil, nil, kT, &e43rC)
+var spVch = f("DOMAIN_LOCK", &pUnit, nil, nil, kT, &epVch)
+var sE89i = f("ENABLE_AUTORENEW", &pUnit, nil, nil, kT, &eE89i)
+var sCjLq = f("DISABLE_AUTORENEW", &pUnit, nil, nil, kT, &eCjLq)
+var sHOsJ = f("ADD_DNSSEC", &pUnit, nil, nil, kT, &eHOsJ)
+var svP0R = f("REMOVE_DNSSEC", &pUnit, nil, nil, kT, &evP0R)
+var slelS = f("EXPIRE_DOMAIN", &pUnit, nil, nil, kT, &elelS)
+var sT2ap = f("TRANSFER_OUT_DOMAIN", &pUnit, nil, nil, kT, &eT2ap)
+var sDc55 = f("CHANGE_DOMAIN_OWNER", &pUnit, nil, nil, kT, &eDc55)
+var sX7iW = f("RENEW_DOMAIN", &pUnit, nil, nil, kT, &eX7iW)
+var snuk6 = f("PUSH_DOMAIN", &pUnit, nil, nil, kT, &enuk6)
+var sIDvf = f("INTERNAL_TRANSFER_OUT_DOMAIN", &pUnit, nil, nil, kT, &eIDvf)
+var sM6CB = f("INTERNAL_TRANSFER_IN_DOMAIN", &pUnit, nil, nil, kT, &eM6CB)
+var sN9AZ = f("RELEASE_TO_GANDI", &pUnit, nil, nil, kT, &eN9AZ)
+var sNADU = f("TRANSFER_ON_RENEW", &pUnit, nil, nil, kT, &eNADU)
+var s5k1o = f("RESTORE_DOMAIN", &pUnit, nil, nil, kT, &e5k1o)
+var sgpAH = s(&igpAH, &mgpAH, nil, kL, &egpAH)
+var ssXjB = f("member", &i4xjI, &m4xjI, nil, ke, &esXjB)
+var sTQcV = s(&iTQcV, &mTQcV, nil, ke, &eTQcV)
+var sT7F9 = f("LE", &pUnit, nil, nil, kT, &eT7F9)
+var sEOAJ = f("GE", &pUnit, nil, nil, kT, &eEOAJ)
+var saiuA = f("BEGINS_WITH", &pUnit, nil, nil, kT, &eaiuA)
+var seoSa = s(&ieoSa, nil, nil, ks, &eeoSa)
+var s8cpc = s(&i8cpc, nil, nil, ki, &e8cpc)
+var sk0cx = s(&ik0cx, nil, &t2, ks, &ek0cx)
+var sraZh = s(&iraZh, nil, nil, kx, &eraZh)
+var s4Fyx = s(&i4Fyx, &m4Fyx, nil, ke, &e4Fyx)
+var sODNn = f("STANDARD", &pUnit, nil, nil, kT, &eODNn)
+var s4azu = f("REGISTRY_PREMIUM", &pUnit, nil, nil, kT, &e4azu)
+var sJDjo = s(&iJDjo, &mJDjo, nil, kT, &eJDjo)
+var ssiYx = f("Price", &iraZh, nil, nil, kx, &esiYx)
+var sabMk = f("Currency", &ikXTP, nil, nil, ks, &eabMk)
+var syh1Q = f("PriceType", &i4Fyx, &m4Fyx, nil, ke, &eyh1Q)
+var s89De = s(&i89De, &m89De, nil, ke, &e89De)
+var sOEoy = f("PENDING", &pUnit, nil, nil, kT, &eOEoy)
+var siICm = f("DONE", &pUnit, nil, nil, kT, &eiICm)
+var sUwpM = f("EXPIRED", &pUnit, nil, nil, kT, &eUwpM)
+var slrY3 = s(&ilrY3, nil, nil, ks, &elrY3)
+var sdcTN = s(&idcTN, nil, nil, ks, &edcTN)
+var sSsiN = s(&iSsiN, nil, nil, ks, &eSsiN)
+var sdids = s(&idids, nil, nil, ks, &edids)
+var sq0Uy = s(&iq0Uy, nil, nil, ks, &eq0Uy)
+var s9Lwe = s(&i9Lwe, nil, nil, ks, &e9Lwe)
+var sWU5H = s(&iWU5H, &mWU5H, nil, kT, &eWU5H)
+var s3lwQ = f("Name", &i6ANW, &m6ANW, nil, ke, &e3lwQ)
+var s09I4 = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &e09I4)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var sP1y3 = f("ASC", &pUnit, nil, nil, kT, &eP1y3)
+var saJgr = f("DESC", &pUnit, nil, nil, kT, &eaJgr)
+var s6SLx = s(&i6SLx, nil, &t2, ks, &e6SLx)
+var sS6uy = s(&iS6uy, &mS6uy, nil, ke, &eS6uy)
+var sNCcc = f("PENDING_ACCEPTANCE", &pUnit, nil, nil, kT, &eNCcc)
+var sXwUE = f("PENDING_CUSTOMER_ACTION", &pUnit, nil, nil, kT, &eXwUE)
+var sU7e0 = f("PENDING_AUTHORIZATION", &pUnit, nil, nil, kT, &eU7e0)
+var sFhJZ = f("PENDING_PAYMENT_VERIFICATION", &pUnit, nil, nil, kT, &eFhJZ)
+var s1NVZ = f("PENDING_SUPPORT_CASE", &pUnit, nil, nil, kT, &e1NVZ)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sEaqL = s(&iEaqL, &mEaqL, &t4, kT, &eEaqL)
+var sWFfY = f("message", &iuPT3, nil, nil, ks, &eWFfY)
+var sQVdU = f("tld", &iDkiN, nil, nil, ks, &eQVdU)
+var sDkiN = s(&iDkiN, nil, nil, ks, &eDkiN)
+var sMMUE = s(&iMMUE, &mMMUE, &t4, kT, &eMMUE)
+var s3o8N = f("message", &iuPT3, nil, nil, ks, &e3o8N)
+var s4oMu = s(&i4oMu, &m4oMu, nil, ke, &e4oMu)
+var sZW6J = f("TRANSFERABLE", &pUnit, nil, nil, kT, &eZW6J)
+var swqpZ = f("UNTRANSFERABLE", &pUnit, nil, nil, kT, &ewqpZ)
+var snEoU = f("DONT_KNOW", &pUnit, nil, nil, kT, &enEoU)
+var scR51 = f("DOMAIN_IN_OWN_ACCOUNT", &pUnit, nil, nil, kT, &ecR51)
+var szjP7 = f("DOMAIN_IN_ANOTHER_ACCOUNT", &pUnit, nil, nil, kT, &ezjP7)
+var s00fP = f("PREMIUM_DOMAIN", &pUnit, nil, nil, kT, &e00fP)
+var sDI0I = f("PENDING", &pUnit, nil, nil, kT, &eDI0I)
+var sUhzy = s(&iUhzy, &mUhzy, &t4, kT, &eUhzy)
+var s21CS = f("message", &iuPT3, nil, nil, ks, &e21CS)
+var s6R8s = s(&i6R8s, nil, nil, ks, &e6R8s)
+var sWvtT = s(&iWvtT, &mWvtT, nil, kL, &eWvtT)
+var s6rpK = f("member", &i6R8s, nil, nil, ks, &e6rpK)
+var sTAOq = s(&iTAOq, nil, &t2, ks, &eTAOq)
+var ssZek = s(&isZek, &msZek, nil, kT, &esZek)
+var s0NSF = f("DomainName", &ivlIr, nil, nil, ks, &e0NSF)
+var sbAMq = f("Password", &ik0cx, nil, &t3, ks, &ebAMq)
+var sM1Bp = s(&iM1Bp, &mM1Bp, nil, kT, &eM1Bp)
+var sz1YH = f("OperationId", &iPpGq, nil, nil, ks, &ez1YH)
+var smpHY = s(&impHY, &mmpHY, nil, kT, &empHY)
+var sFGV4 = f("DomainName", &ivlIr, nil, nil, ks, &eFGV4)
+var sP6Yf = f("SigningAttributes", &ikvxR, &mkvxR, nil, kT, &eP6Yf)
+var s5NFL = s(&i5NFL, &m5NFL, nil, kT, &e5NFL)
+var s3wT6 = f("OperationId", &iPpGq, nil, nil, ks, &e3wT6)
+var stbyi = s(&itbyi, &mtbyi, nil, kT, &etbyi)
+var s8S4V = f("DomainName", &ivlIr, nil, nil, ks, &e8S4V)
+var sHRte = s(&iHRte, &mHRte, nil, kT, &eHRte)
+var s5YLp = f("OperationId", &iPpGq, nil, nil, ks, &e5YLp)
+var s94Ci = s(&i94Ci, &m94Ci, nil, kT, &e94Ci)
+var sRqfR = f("DomainName", &ivlIr, nil, nil, ks, &eRqfR)
+var sHdLM = f("IdnLangCode", &iDVjl, nil, nil, ks, &eHdLM)
+var szJCK = s(&izJCK, &mzJCK, nil, kT, &ezJCK)
+var s2TXm = f("Availability", &i1Ejy, &m1Ejy, nil, ke, &e2TXm)
+var sHsIl = f("Price", &iJDjo, &mJDjo, nil, kT, &eHsIl)
+var sArmI = s(&iArmI, &mArmI, nil, kT, &eArmI)
+var szKEc = f("DomainName", &ivlIr, nil, nil, ks, &ezKEc)
+var sZFWw = f("AuthCode", &iGRHS, nil, &t3, ks, &eZFWw)
+var sQbeV = s(&iQbeV, &mQbeV, nil, kT, &eQbeV)
+var soSuX = f("Transferability", &i3WMp, &m3WMp, nil, kT, &eoSuX)
+var sIgw6 = f("Message", &iJJJN, nil, nil, ks, &eIgw6)
+var svGZA = f("Price", &iJDjo, &mJDjo, nil, kT, &evGZA)
+var skbba = s(&ikbba, &mkbba, nil, kT, &ekbba)
+var sZol1 = f("DomainName", &ivlIr, nil, nil, ks, &eZol1)
+var sM4bT = s(&iM4bT, &mM4bT, nil, kT, &eM4bT)
+var sQj94 = f("OperationId", &iPpGq, nil, nil, ks, &eQj94)
+var smntW = s(&imntW, &mmntW, nil, kT, &emntW)
+var s9dfZ = f("DomainName", &ivlIr, nil, nil, ks, &e9dfZ)
+var sR0bn = f("TagsToDelete", &iB7IJ, &mB7IJ, nil, kL, &eR0bn)
+var sMdnV = s(&iMdnV, nil, nil, kT, &eMdnV)
+var sBCuU = s(&iBCuU, &mBCuU, nil, kT, &eBCuU)
+var sw7kV = f("DomainName", &ivlIr, nil, nil, ks, &ew7kV)
+var sfhek = s(&ifhek, nil, nil, kT, &efhek)
+var sjL8Q = s(&ijL8Q, &mjL8Q, nil, kT, &ejL8Q)
+var scwzL = f("DomainName", &ivlIr, nil, nil, ks, &ecwzL)
+var sxQ1z = s(&ixQ1z, &mxQ1z, nil, kT, &exQ1z)
+var sel1b = f("OperationId", &iPpGq, nil, nil, ks, &eel1b)
+var sJXca = s(&iJXca, &mJXca, nil, kT, &eJXca)
+var sdSOq = f("DomainName", &ivlIr, nil, nil, ks, &edSOq)
+var sOciE = f("Id", &iLdlk, nil, nil, ks, &eOciE)
+var sokkY = s(&iokkY, &mokkY, nil, kT, &eokkY)
+var sjR82 = f("OperationId", &iPpGq, nil, nil, ks, &ejR82)
+var sMx5z = s(&iMx5z, &mMx5z, nil, kT, &eMx5z)
+var sOXqY = f("DomainName", &ivlIr, nil, nil, ks, &eOXqY)
+var s20ck = s(&i20ck, nil, nil, kT, &e20ck)
+var sUBca = s(&iUBca, &mUBca, nil, kT, &eUBca)
+var s4v58 = f("DomainName", &ivlIr, nil, nil, ks, &e4v58)
+var sM6DE = s(&iM6DE, &mM6DE, nil, kT, &eM6DE)
+var syuBH = f("OperationId", &iPpGq, nil, nil, ks, &eyuBH)
+var soaVU = s(&ioaVU, &moaVU, nil, kT, &eoaVU)
+var sYusN = f("domainName", &ivlIr, nil, nil, ks, &eYusN)
+var sCeqe = s(&iCeqe, &mCeqe, nil, kT, &eCeqe)
+var s43cO = f("domainName", &ivlIr, nil, nil, ks, &e43cO)
+var samwR = f("status", &i89De, &m89De, nil, ke, &eamwR)
+var ssYuP = s(&isYuP, &msYuP, nil, kT, &esYuP)
+var sWO04 = f("DomainName", &ivlIr, nil, nil, ks, &eWO04)
+var syzIc = s(&iyzIc, &myzIc, nil, kT, &eyzIc)
+var szx3V = f("DomainName", &ivlIr, nil, nil, ks, &ezx3V)
+var sDfRv = f("Nameservers", &iZtm0, &mZtm0, nil, kL, &eDfRv)
+var slQn8 = f("AutoRenew", &iQ92R, nil, nil, kz, &elQn8)
+var sH2yF = f("AdminContact", &ixKrs, &mxKrs, &t3, kT, &eH2yF)
+var sWGo3 = f("RegistrantContact", &ixKrs, &mxKrs, &t3, kT, &eWGo3)
+var soy0i = f("TechContact", &ixKrs, &mxKrs, &t3, kT, &eoy0i)
+var sonGa = f("AdminPrivacy", &iQ92R, nil, nil, kz, &eonGa)
+var szwja = f("RegistrantPrivacy", &iQ92R, nil, nil, kz, &ezwja)
+var sO6i7 = f("TechPrivacy", &iQ92R, nil, nil, kz, &eO6i7)
+var s60cM = f("RegistrarName", &ilrY3, nil, nil, ks, &e60cM)
+var se4jg = f("WhoIsServer", &iSsiN, nil, nil, ks, &ee4jg)
+var su9gh = f("RegistrarUrl", &idcTN, nil, nil, ks, &eu9gh)
+var s56Gm = f("AbuseContactEmail", &iBLO0, nil, &t3, ks, &e56Gm)
+var shMhd = f("AbuseContactPhone", &iJgcT, nil, &t3, ks, &ehMhd)
+var seBxZ = f("RegistryDomainId", &idids, nil, nil, ks, &eeBxZ)
+var sz5Eu = f("CreationDate", &inIVj, nil, nil, kt, &ez5Eu)
+var s8PSS = f("UpdatedDate", &inIVj, nil, nil, kt, &e8PSS)
+var s7rXs = f("ExpirationDate", &inIVj, nil, nil, kt, &e7rXs)
+var sGWH1 = f("Reseller", &i9Lwe, nil, nil, ks, &eGWH1)
+var ssjYI = f("DnsSec", &iow4J, nil, nil, ks, &esjYI)
+var szIeu = f("StatusList", &irTN4, &mrTN4, nil, kL, &ezIeu)
+var sDx8e = f("DnssecKeys", &iv12k, &mv12k, nil, kL, &eDx8e)
+var ssizZ = f("BillingContact", &ixKrs, &mxKrs, &t3, kT, &esizZ)
+var sD84Y = f("BillingPrivacy", &iQ92R, nil, nil, kz, &eD84Y)
+var sVJip = s(&iVJip, &mVJip, nil, kT, &eVJip)
+var sBQpT = f("DomainName", &ivlIr, nil, nil, ks, &eBQpT)
+var sw9Cs = s(&iw9Cs, &mw9Cs, nil, kT, &ew9Cs)
+var syd4Y = f("DomainPrice", &ijTf9, &mjTf9, nil, kT, &eyd4Y)
+var s5CqY = s(&i5CqY, &m5CqY, nil, kT, &e5CqY)
+var s0KnE = f("DomainName", &ivlIr, nil, nil, ks, &e0KnE)
+var sPYyB = f("SuggestionCount", &iaffA, nil, nil, ki, &ePYyB)
+var sBnPf = f("OnlyAvailable", &iQ92R, nil, nil, kz, &eBnPf)
+var sSK7M = f("OnlyStandardPrices", &iQ92R, nil, nil, kz, &eSK7M)
+var sWMfQ = s(&iWMfQ, &mWMfQ, nil, kT, &eWMfQ)
+var sz2Lr = f("SuggestionsList", &iiqAI, &miqAI, nil, kL, &ez2Lr)
+var sq2k4 = s(&iq2k4, &mq2k4, nil, kT, &eq2k4)
+var s22BI = f("OperationId", &iPpGq, nil, nil, ks, &e22BI)
+var s2iDd = s(&i2iDd, &m2iDd, nil, kT, &e2iDd)
+var sy4Gm = f("OperationId", &iPpGq, nil, nil, ks, &ey4Gm)
+var smOyE = f("Status", &igMwI, &mgMwI, nil, ke, &emOyE)
+var s0jb1 = f("Message", &iuPT3, nil, nil, ks, &e0jb1)
+var s1MAi = f("DomainName", &ivlIr, nil, nil, ks, &e1MAi)
+var stfSt = f("Type", &i4xjI, &m4xjI, nil, ke, &etfSt)
+var sDFkd = f("SubmittedDate", &inIVj, nil, nil, kt, &eDFkd)
+var sEhXn = f("LastUpdatedDate", &inIVj, nil, nil, kt, &eEhXn)
+var s2W0x = f("StatusFlag", &iS6uy, &mS6uy, nil, ke, &e2W0x)
+var sigLE = s(&iigLE, &migLE, nil, kT, &eigLE)
+var s2tXv = f("FilterConditions", &i4CMX, &m4CMX, nil, kL, &e2tXv)
+var sWnuU = f("SortCondition", &iWU5H, &mWU5H, nil, kT, &eWnuU)
+var sXaM3 = f("Marker", &ieoSa, nil, nil, ks, &eXaM3)
+var ssrlV = f("MaxItems", &i8cpc, nil, nil, ki, &esrlV)
+var sVsng = s(&iVsng, &mVsng, nil, kT, &eVsng)
+var sbiFD = f("Domains", &ivdM4, &mvdM4, nil, kL, &ebiFD)
+var smYk5 = f("NextPageMarker", &ieoSa, nil, nil, ks, &emYk5)
+var sv7l7 = s(&iv7l7, &mv7l7, nil, kT, &ev7l7)
+var s0lkh = f("SubmittedSince", &inIVj, nil, nil, kt, &e0lkh)
+var s6Rjj = f("Marker", &ieoSa, nil, nil, ks, &e6Rjj)
+var sZ8d5 = f("MaxItems", &i8cpc, nil, nil, ki, &eZ8d5)
+var sAkpe = f("Status", &iU9ON, &mU9ON, nil, kL, &eAkpe)
+var skSBo = f("Type", &igpAH, &mgpAH, nil, kL, &ekSBo)
+var stRw2 = f("SortBy", &igrpA, &mgrpA, nil, ke, &etRw2)
+var sjJjZ = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &ejJjZ)
+var s0ZbZ = s(&i0ZbZ, &m0ZbZ, nil, kT, &e0ZbZ)
+var s0rz7 = f("Operations", &iXo4z, &mXo4z, nil, kL, &e0rz7)
+var s3UVR = f("NextPageMarker", &ieoSa, nil, nil, ks, &e3UVR)
+var seOps = s(&ieOps, &meOps, nil, kT, &eeOps)
+var sAlfZ = f("Tld", &iDkiN, nil, nil, ks, &eAlfZ)
+var s5SGj = f("Marker", &ieoSa, nil, nil, ks, &e5SGj)
+var sNvvN = f("MaxItems", &iqxqf, nil, nil, ki, &eNvvN)
+var sczOi = s(&iczOi, &mczOi, nil, kT, &eczOi)
+var slaOn = f("Prices", &iWlRC, &mWlRC, nil, kL, &elaOn)
+var s2flL = f("NextPageMarker", &ieoSa, nil, nil, ks, &e2flL)
+var spmis = s(&ipmis, &mpmis, nil, kT, &epmis)
+var sxTru = f("DomainName", &ivlIr, nil, nil, ks, &exTru)
+var sJb8i = s(&iJb8i, &mJb8i, nil, kT, &eJb8i)
+var s2JEI = f("TagList", &ivT8A, &mvT8A, nil, kL, &e2JEI)
+var sG6yz = s(&iG6yz, &mG6yz, nil, kT, &eG6yz)
+var sFhqH = f("DomainName", &ivlIr, nil, nil, ks, &eFhqH)
+var ssYsG = f("Target", &iWKnc, nil, nil, ks, &esYsG)
+var s7aVE = s(&i7aVE, &m7aVE, nil, kT, &e7aVE)
+var sGGIJ = f("DomainName", &ivlIr, nil, nil, ks, &eGGIJ)
+var sjqFv = f("IdnLangCode", &iDVjl, nil, nil, ks, &ejqFv)
+var sZ1mL = f("DurationInYears", &imFJX, nil, nil, ki, &eZ1mL)
+var seaAB = f("AutoRenew", &iQ92R, nil, nil, kz, &eeaAB)
+var smXkK = f("AdminContact", &ixKrs, &mxKrs, &t3, kT, &emXkK)
+var s4Sy8 = f("RegistrantContact", &ixKrs, &mxKrs, &t3, kT, &e4Sy8)
+var siBX2 = f("TechContact", &ixKrs, &mxKrs, &t3, kT, &eiBX2)
+var sGVBM = f("PrivacyProtectAdminContact", &iQ92R, nil, nil, kz, &eGVBM)
+var s6nVo = f("PrivacyProtectRegistrantContact", &iQ92R, nil, nil, kz, &e6nVo)
+var szIQK = f("PrivacyProtectTechContact", &iQ92R, nil, nil, kz, &ezIQK)
+var sS626 = f("BillingContact", &ixKrs, &mxKrs, &t3, kT, &eS626)
+var soXgY = f("PrivacyProtectBillingContact", &iQ92R, nil, nil, kz, &eoXgY)
+var sXWdS = f("Consent", &i8050, &m8050, nil, kT, &eXWdS)
+var sMkiD = s(&iMkiD, &mMkiD, nil, kT, &eMkiD)
+var syK1Y = f("OperationId", &iPpGq, nil, nil, ks, &eyK1Y)
+var sPDDC = s(&iPDDC, &mPDDC, nil, kT, &ePDDC)
+var srT1i = f("DomainName", &ivlIr, nil, nil, ks, &erT1i)
+var svb9Y = s(&ivb9Y, &mvb9Y, nil, kT, &evb9Y)
+var sioO0 = f("OperationId", &iPpGq, nil, nil, ks, &eioO0)
+var sN3yB = s(&iN3yB, &mN3yB, nil, kT, &eN3yB)
+var s51xm = f("DomainName", &ivlIr, nil, nil, ks, &e51xm)
+var s0N5O = f("DurationInYears", &imFJX, nil, nil, ki, &e0N5O)
+var sRR6Z = f("CurrentExpiryYear", &itPEQ, nil, nil, ki, &eRR6Z)
+var sE5lm = f("Consent", &i8050, &m8050, nil, kT, &eE5lm)
+var sfrlo = s(&ifrlo, &mfrlo, nil, kT, &efrlo)
+var sez9E = f("OperationId", &iPpGq, nil, nil, ks, &eez9E)
+var si6C8 = s(&ii6C8, &mi6C8, nil, kT, &ei6C8)
+var sCu9v = f("domainName", &ivlIr, nil, nil, ks, &eCu9v)
+var sktOd = s(&iktOd, &mktOd, nil, kT, &ektOd)
+var szU2j = f("domainName", &ivlIr, nil, nil, ks, &ezU2j)
+var sJxLr = f("emailAddress", &iBLO0, nil, &t3, ks, &eJxLr)
+var s6o3r = f("isAlreadyVerified", &iQ92R, nil, nil, kz, &e6o3r)
+var sjMTW = s(&ijMTW, &mjMTW, nil, kT, &ejMTW)
+var sf8Bg = f("OperationId", &iPpGq, nil, nil, ks, &ef8Bg)
+var sqU0U = s(&iqU0U, &mqU0U, nil, kT, &eqU0U)
+var sWYau = f("DomainName", &ivlIr, nil, nil, ks, &eWYau)
+var siPBJ = f("Consent", &i8050, &m8050, nil, kT, &eiPBJ)
+var sVSTP = s(&iVSTP, &mVSTP, nil, kT, &eVSTP)
+var s7taP = f("OperationId", &iPpGq, nil, nil, ks, &e7taP)
+var svvEl = s(&ivvEl, &mvvEl, nil, kT, &evvEl)
+var sqi91 = f("DomainName", &ivlIr, nil, nil, ks, &eqi91)
+var sBxl5 = s(&iBxl5, &mBxl5, nil, kT, &eBxl5)
+var s16mF = f("AuthCode", &iGRHS, nil, &t3, ks, &e16mF)
+var s2BFT = s(&i2BFT, &m2BFT, nil, kT, &e2BFT)
+var sBUDw = f("DomainName", &ivlIr, nil, nil, ks, &eBUDw)
+var scX5A = f("IdnLangCode", &iDVjl, nil, nil, ks, &ecX5A)
+var sTw3L = f("DurationInYears", &imFJX, nil, nil, ki, &eTw3L)
+var sP6rm = f("Nameservers", &iZtm0, &mZtm0, nil, kL, &eP6rm)
+var sWnPt = f("AuthCode", &iGRHS, nil, &t3, ks, &eWnPt)
+var slgZT = f("AutoRenew", &iQ92R, nil, nil, kz, &elgZT)
+var symbN = f("AdminContact", &ixKrs, &mxKrs, &t3, kT, &eymbN)
+var sszTZ = f("RegistrantContact", &ixKrs, &mxKrs, &t3, kT, &eszTZ)
+var s21te = f("TechContact", &ixKrs, &mxKrs, &t3, kT, &e21te)
+var sQ6Qi = f("PrivacyProtectAdminContact", &iQ92R, nil, nil, kz, &eQ6Qi)
+var sPamu = f("PrivacyProtectRegistrantContact", &iQ92R, nil, nil, kz, &ePamu)
+var sqmZh = f("PrivacyProtectTechContact", &iQ92R, nil, nil, kz, &eqmZh)
+var s5z6d = f("BillingContact", &ixKrs, &mxKrs, &t3, kT, &e5z6d)
+var sPrSz = f("PrivacyProtectBillingContact", &iQ92R, nil, nil, kz, &ePrSz)
+var sFrGv = f("Consent", &i8050, &m8050, nil, kT, &eFrGv)
+var sO4Kv = s(&iO4Kv, &mO4Kv, nil, kT, &eO4Kv)
+var slkuS = f("OperationId", &iPpGq, nil, nil, ks, &elkuS)
+var siofr = s(&iiofr, &miofr, nil, kT, &eiofr)
+var sIU66 = f("DomainName", &ivlIr, nil, nil, ks, &eIU66)
+var sYbLX = f("AccountId", &iB6R6, nil, nil, ks, &eYbLX)
+var s4xCs = s(&i4xCs, &m4xCs, nil, kT, &e4xCs)
+var sMOVy = f("OperationId", &iPpGq, nil, nil, ks, &eMOVy)
+var s0Ibl = f("Password", &ik0cx, nil, &t3, ks, &e0Ibl)
+var sqOvD = s(&iqOvD, &mqOvD, nil, kT, &eqOvD)
+var suezX = f("DomainName", &ivlIr, nil, nil, ks, &euezX)
+var sKvlc = f("AdminContact", &ixKrs, &mxKrs, &t3, kT, &eKvlc)
+var s3dxG = f("RegistrantContact", &ixKrs, &mxKrs, &t3, kT, &e3dxG)
+var sGafi = f("TechContact", &ixKrs, &mxKrs, &t3, kT, &eGafi)
+var s4T7X = f("Consent", &i8050, &m8050, nil, kT, &e4T7X)
+var sL8bi = f("BillingContact", &ixKrs, &mxKrs, &t3, kT, &eL8bi)
+var sWFic = s(&iWFic, &mWFic, nil, kT, &eWFic)
+var s3diS = f("OperationId", &iPpGq, nil, nil, ks, &e3diS)
+var sDJr3 = s(&iDJr3, &mDJr3, nil, kT, &eDJr3)
+var sQSS2 = f("DomainName", &ivlIr, nil, nil, ks, &eQSS2)
+var sWPPd = f("AdminPrivacy", &iQ92R, nil, nil, kz, &eWPPd)
+var soVxH = f("RegistrantPrivacy", &iQ92R, nil, nil, kz, &eoVxH)
+var sWKLs = f("TechPrivacy", &iQ92R, nil, nil, kz, &eWKLs)
+var sWGf4 = f("BillingPrivacy", &iQ92R, nil, nil, kz, &eWGf4)
+var s8Dkb = s(&i8Dkb, &m8Dkb, nil, kT, &e8Dkb)
+var s9vOR = f("OperationId", &iPpGq, nil, nil, ks, &e9vOR)
+var sF0kg = s(&iF0kg, &mF0kg, nil, kT, &eF0kg)
+var sYccO = f("DomainName", &ivlIr, nil, nil, ks, &eYccO)
+var sYj9J = f("FIAuthKey", &ie3kg, nil, &t3, ks, &eYj9J)
+var sXriV = f("Nameservers", &iZtm0, &mZtm0, nil, kL, &eXriV)
+var s9jd4 = s(&i9jd4, &m9jd4, nil, kT, &e9jd4)
+var suSot = f("OperationId", &iPpGq, nil, nil, ks, &euSot)
+var sIj2n = s(&iIj2n, &mIj2n, nil, kT, &eIj2n)
+var sjPJY = f("DomainName", &ivlIr, nil, nil, ks, &ejPJY)
+var sCrCA = f("TagsToUpdate", &ivT8A, &mvT8A, nil, kL, &eCrCA)
+var sOWKp = s(&iOWKp, nil, nil, kT, &eOWKp)
+var sOYXT = s(&iOYXT, &mOYXT, nil, kT, &eOYXT)
+var sWDdC = f("Start", &inIVj, nil, nil, kt, &eWDdC)
+var sUEmG = f("End", &inIVj, nil, nil, kt, &eUEmG)
+var sCEq2 = f("Marker", &ieoSa, nil, nil, ks, &eCEq2)
+var srdZe = f("MaxItems", &i8cpc, nil, nil, ki, &erdZe)
+var sQ5sr = s(&iQ5sr, &mQ5sr, nil, kT, &eQ5sr)
+var se1bO = f("NextPageMarker", &ieoSa, nil, nil, ks, &ee1bO)
+var sxniI = f("BillingRecords", &i7z1v, &m7z1v, nil, kL, &exniI)
+
+var AcceptDomainTransferFromAnotherAwsAccount = &sFfyq
+
+var AssociateDelegationSignerToDomain = &sOgp6
+
+var CancelDomainTransferToAnotherAwsAccount = &s6ZBw
+
+var CheckDomainAvailability = &saNX5
+
+var CheckDomainTransferability = &sGYVG
+
+var DeleteDomain = &saace
+
+var DeleteTagsForDomain = &sbdg6
+
+var DisableDomainAutoRenew = &sTs3n
+
+var DisableDomainTransferLock = &saCTC
+
+var DisassociateDelegationSignerFromDomain = &seWpM
+
+var EnableDomainAutoRenew = &s3qD3
+
+var EnableDomainTransferLock = &s8lyX
+
+var GetContactReachabilityStatus = &sPZQE
+
+var GetDomainDetail = &sfiMc
+
+var GetDomainPrices = &sxCg3
+
+var GetDomainSuggestions = &sTlLr
+
+var GetOperationDetail = &sInk3
+
+var ListDomains = &sHD0o
+
+var ListOperations = &sPUGN
+
+var ListPrices = &sqnx7
+
+var ListTagsForDomain = &sRdjZ
+
+var PushDomain = &sXnXW
+
+var RegisterDomain = &s5F3z
+
+var RejectDomainTransferFromAnotherAwsAccount = &seLC0
+
+var RenewDomain = &soyFM
+
+var ResendContactReachabilityEmail = &sIh5S
+
+var ResendOperationAuthorization = &ssDMC
+
+var RestoreDomain = &shvAg
+
+var RetrieveDomainAuthCode = &sbUgN
+
+var TransferDomain = &sSDnA
+
+var TransferDomainToAnotherAwsAccount = &srhUw
+
+var UpdateDomainContact = &sW2UG
+
+var UpdateDomainContactPrivacy = &sJoXL
+
+var UpdateDomainNameservers = &sWfuf
+
+var UpdateTagsForDomain = &sx0TY
+
+var ViewBilling = &sJjWi
+
+var _Route53Domains_v20140515 = &sjNIn
+
+var _AccountId = &sB6R6
+
+var _AddressLine = &soEIw
+
+var BillingRecord = &sX0hl
+var BillingRecord_DomainName = &sUc1U
+var BillingRecord_Operation = &soeqA
+var BillingRecord_InvoiceId = &sbHaO
+var BillingRecord_BillDate = &sSJQv
+var BillingRecord_Price = &sPre7
+
+var _BillingRecords = &s7z1v
+var _BillingRecords_member = &slHVj
+
+var _Boolean = &sQ92R
+
+var _City = &sJWCp
+
+var Consent = &s8050
+var Consent_MaxPrice = &sXeE1
+var Consent_Currency = &s34NS
+
+var _ConsentPrice = &sg8O4
+
+var ContactDetail = &sxKrs
+var ContactDetail_FirstName = &sXO7l
+var ContactDetail_LastName = &sPd58
+var ContactDetail_ContactType = &sOtOP
+var ContactDetail_OrganizationName = &sAOn9
+var ContactDetail_AddressLine1 = &sDQDu
+var ContactDetail_AddressLine2 = &srBDz
+var ContactDetail_City = &sFZ5d
+var ContactDetail_State = &shdbi
+var ContactDetail_CountryCode = &sciXl
+var ContactDetail_ZipCode = &sndOL
+var ContactDetail_PhoneNumber = &sdxHb
+var ContactDetail_Email = &sVSeR
+var ContactDetail_Fax = &sywsE
+var ContactDetail_ExtraParams = &sbeqc
+
+var _ContactName = &sx2wc
+
+var _ContactNumber = &sJgcT
+
+var ContactType = &sUnLO
+var ContactType_PERSON = &sYfRQ
+var ContactType_COMPANY = &sgLpJ
+var ContactType_ASSOCIATION = &soq6l
+var ContactType_PUBLIC_BODY = &sXIhG
+var ContactType_RESELLER = &sqTnX
+
+var CountryCode = &se5P9
+var CountryCode_AC = &sXceg
+var CountryCode_AD = &s5AnL
+var CountryCode_AE = &s6bFj
+var CountryCode_AF = &sfyYB
+var CountryCode_AG = &sGCHO
+var CountryCode_AI = &shkye
+var CountryCode_AL = &sczSo
+var CountryCode_AM = &sS2HK
+var CountryCode_AN = &sSYGc
+var CountryCode_AO = &sAxdY
+var CountryCode_AQ = &sJ6iw
+var CountryCode_AR = &sgLtF
+var CountryCode_AS = &sVhQM
+var CountryCode_AT = &sVndE
+var CountryCode_AU = &ss06y
+var CountryCode_AW = &smUmD
+var CountryCode_AX = &sRsJ4
+var CountryCode_AZ = &sOkk3
+var CountryCode_BA = &sizwM
+var CountryCode_BB = &sLrnc
+var CountryCode_BD = &sQYZT
+var CountryCode_BE = &sscCN
+var CountryCode_BF = &sZD6r
+var CountryCode_BG = &ss6QR
+var CountryCode_BH = &sb681
+var CountryCode_BI = &s15I7
+var CountryCode_BJ = &sxCTz
+var CountryCode_BL = &sFSgS
+var CountryCode_BM = &sbJCO
+var CountryCode_BN = &sZA3h
+var CountryCode_BO = &s5Y3y
+var CountryCode_BQ = &sKbpc
+var CountryCode_BR = &sFGYY
+var CountryCode_BS = &ssApm
+var CountryCode_BT = &sPrqi
+var CountryCode_BV = &sQJE9
+var CountryCode_BW = &sQNjY
+var CountryCode_BY = &seuCD
+var CountryCode_BZ = &sqXeU
+var CountryCode_CA = &sYLns
+var CountryCode_CC = &sJ6Gm
+var CountryCode_CD = &suvKZ
+var CountryCode_CF = &syRQ9
+var CountryCode_CG = &smfGL
+var CountryCode_CH = &shobZ
+var CountryCode_CI = &sJGEa
+var CountryCode_CK = &saJ4t
+var CountryCode_CL = &skTIJ
+var CountryCode_CM = &sqyxj
+var CountryCode_CN = &sII0S
+var CountryCode_CO = &sr48B
+var CountryCode_CR = &sElWR
+var CountryCode_CU = &s8FJH
+var CountryCode_CV = &s5s6J
+var CountryCode_CW = &saF5k
+var CountryCode_CX = &sAzjA
+var CountryCode_CY = &sK8IW
+var CountryCode_CZ = &sdcG5
+var CountryCode_DE = &sIIDy
+var CountryCode_DJ = &s8iv6
+var CountryCode_DK = &sgii2
+var CountryCode_DM = &sOGTK
+var CountryCode_DO = &sAQSK
+var CountryCode_DZ = &sykYp
+var CountryCode_EC = &sw8ep
+var CountryCode_EE = &sHzqz
+var CountryCode_EG = &sJdq6
+var CountryCode_EH = &sZN5Z
+var CountryCode_ER = &sj6z2
+var CountryCode_ES = &sUXJ1
+var CountryCode_ET = &szoez
+var CountryCode_FI = &s4dpg
+var CountryCode_FJ = &szeQu
+var CountryCode_FK = &sI9Lt
+var CountryCode_FM = &st9tX
+var CountryCode_FO = &s62jy
+var CountryCode_FR = &s48K5
+var CountryCode_GA = &sOkge
+var CountryCode_GB = &sEMdx
+var CountryCode_GD = &siUGj
+var CountryCode_GE = &sqAdw
+var CountryCode_GF = &sGOKR
+var CountryCode_GG = &shmic
+var CountryCode_GH = &s271n
+var CountryCode_GI = &sYum5
+var CountryCode_GL = &s9zq2
+var CountryCode_GM = &sNw0T
+var CountryCode_GN = &sGyoY
+var CountryCode_GP = &s8jw4
+var CountryCode_GQ = &sm5Pv
+var CountryCode_GR = &sMpOQ
+var CountryCode_GS = &s4I1O
+var CountryCode_GT = &sF3BJ
+var CountryCode_GU = &sblaN
+var CountryCode_GW = &sLNm4
+var CountryCode_GY = &sYp06
+var CountryCode_HK = &sU4zp
+var CountryCode_HM = &sLClA
+var CountryCode_HN = &sM08b
+var CountryCode_HR = &soUsI
+var CountryCode_HT = &sF3Ei
+var CountryCode_HU = &sRlnW
+var CountryCode_ID = &szdFf
+var CountryCode_IE = &shacs
+var CountryCode_IL = &s7JK1
+var CountryCode_IM = &sHT6h
+var CountryCode_IN = &sIcGW
+var CountryCode_IO = &s7KPq
+var CountryCode_IQ = &s2Td6
+var CountryCode_IR = &sqVO5
+var CountryCode_IS = &sHGeC
+var CountryCode_IT = &sggyh
+var CountryCode_JE = &sxFOD
+var CountryCode_JM = &srHtP
+var CountryCode_JO = &sU2dc
+var CountryCode_JP = &sO6hv
+var CountryCode_KE = &slyjo
+var CountryCode_KG = &s5JNC
+var CountryCode_KH = &sF4wE
+var CountryCode_KI = &scqFf
+var CountryCode_KM = &sGghy
+var CountryCode_KN = &sDWHk
+var CountryCode_KP = &scXUb
+var CountryCode_KR = &s5mjH
+var CountryCode_KW = &sN1bx
+var CountryCode_KY = &sSH0z
+var CountryCode_KZ = &shHJx
+var CountryCode_LA = &sgq6h
+var CountryCode_LB = &sYawd
+var CountryCode_LC = &sQrFF
+var CountryCode_LI = &sQYSL
+var CountryCode_LK = &sENFt
+var CountryCode_LR = &sfqCT
+var CountryCode_LS = &s7D9M
+var CountryCode_LT = &sFnag
+var CountryCode_LU = &soBhS
+var CountryCode_LV = &sixJ8
+var CountryCode_LY = &sbSCm
+var CountryCode_MA = &smNfy
+var CountryCode_MC = &stkaa
+var CountryCode_MD = &sjKqe
+var CountryCode_ME = &sO0oM
+var CountryCode_MF = &shY8A
+var CountryCode_MG = &sFQOL
+var CountryCode_MH = &swaMe
+var CountryCode_MK = &se0JK
+var CountryCode_ML = &sQNbI
+var CountryCode_MM = &sHINA
+var CountryCode_MN = &sOr6Y
+var CountryCode_MO = &sgTiQ
+var CountryCode_MP = &sBKL3
+var CountryCode_MQ = &sN3Z0
+var CountryCode_MR = &suJlw
+var CountryCode_MS = &sJyOu
+var CountryCode_MT = &sutmm
+var CountryCode_MU = &s2cQy
+var CountryCode_MV = &sy4lR
+var CountryCode_MW = &sE3Ql
+var CountryCode_MX = &saNh1
+var CountryCode_MY = &sd2ad
+var CountryCode_MZ = &sxg37
+var CountryCode_NA = &sw9eC
+var CountryCode_NC = &sydT5
+var CountryCode_NE = &sPl3P
+var CountryCode_NF = &s2P1r
+var CountryCode_NG = &sw0TY
+var CountryCode_NI = &sFHsS
+var CountryCode_NL = &s3Kxx
+var CountryCode_NO = &sJsYW
+var CountryCode_NP = &stOHv
+var CountryCode_NR = &s8KRd
+var CountryCode_NU = &soTET
+var CountryCode_NZ = &swNjR
+var CountryCode_OM = &skBsR
+var CountryCode_PA = &s3ZKM
+var CountryCode_PE = &smQTs
+var CountryCode_PF = &svhO0
+var CountryCode_PG = &sjFT8
+var CountryCode_PH = &sfE0G
+var CountryCode_PK = &sJ98f
+var CountryCode_PL = &s3eED
+var CountryCode_PM = &sVrOx
+var CountryCode_PN = &sexph
+var CountryCode_PR = &s9q6g
+var CountryCode_PS = &sK0RF
+var CountryCode_PT = &s3VWM
+var CountryCode_PW = &sgUvg
+var CountryCode_PY = &sCbWX
+var CountryCode_QA = &si3QQ
+var CountryCode_RE = &sMjjk
+var CountryCode_RO = &snoRY
+var CountryCode_RS = &sqobg
+var CountryCode_RU = &sT0z1
+var CountryCode_RW = &sk748
+var CountryCode_SA = &sMkST
+var CountryCode_SB = &sEMon
+var CountryCode_SC = &s1sTV
+var CountryCode_SD = &sWcAH
+var CountryCode_SE = &snxUa
+var CountryCode_SG = &syfep
+var CountryCode_SH = &smJuP
+var CountryCode_SI = &szK2F
+var CountryCode_SJ = &sQKNa
+var CountryCode_SK = &sqMLV
+var CountryCode_SL = &szvfi
+var CountryCode_SM = &sHPdT
+var CountryCode_SN = &snvpR
+var CountryCode_SO = &snMsI
+var CountryCode_SR = &s4rj5
+var CountryCode_SS = &sb5RU
+var CountryCode_ST = &skjf2
+var CountryCode_SV = &sXxcd
+var CountryCode_SX = &s6NNv
+var CountryCode_SY = &synhM
+var CountryCode_SZ = &scayN
+var CountryCode_TC = &sZ7MD
+var CountryCode_TD = &sqgmQ
+var CountryCode_TF = &soOB4
+var CountryCode_TG = &stJvT
+var CountryCode_TH = &s6Xmy
+var CountryCode_TJ = &se1kw
+var CountryCode_TK = &sHAYS
+var CountryCode_TL = &sCX8a
+var CountryCode_TM = &shbN2
+var CountryCode_TN = &s8uKZ
+var CountryCode_TO = &seZ0Q
+var CountryCode_TP = &sPRNc
+var CountryCode_TR = &sFRsu
+var CountryCode_TT = &siedv
+var CountryCode_TV = &sy20o
+var CountryCode_TW = &spGFM
+var CountryCode_TZ = &sv3m4
+var CountryCode_UA = &sNMyo
+var CountryCode_UG = &sg4fA
+var CountryCode_US = &slWJu
+var CountryCode_UY = &sZzGH
+var CountryCode_UZ = &sx9V3
+var CountryCode_VA = &sfeve
+var CountryCode_VC = &siEZ8
+var CountryCode_VE = &slLKH
+var CountryCode_VG = &ss05K
+var CountryCode_VI = &sNIdN
+var CountryCode_VN = &s5zyd
+var CountryCode_VU = &sd9qV
+var CountryCode_WF = &s7ZUr
+var CountryCode_WS = &s1MOD
+var CountryCode_YE = &sdBJ3
+var CountryCode_YT = &simcx
+var CountryCode_ZA = &srHD4
+var CountryCode_ZM = &s6YtH
+var CountryCode_ZW = &sZi56
+
+var _Currency = &skXTP
+
+var _CurrentExpiryYear = &stPEQ
+
+var _DNSSec = &sow4J
+
+var DnssecKey = &stkV0
+var DnssecKey_Algorithm = &sND0j
+var DnssecKey_Flags = &stB8w
+var DnssecKey_PublicKey = &sQ9dY
+var DnssecKey_DigestType = &ssmmf
+var DnssecKey_Digest = &sc5vV
+var DnssecKey_KeyTag = &sDJIc
+var DnssecKey_Id = &swe8O
+
+var _DnssecKeyList = &sv12k
+var _DnssecKeyList_member = &syFjx
+
+var DnssecLimitExceeded = &s8e1i
+var DnssecLimitExceeded_message = &sGSSU
+
+var _DnssecPublicKey = &sisLx
+
+var DnssecSigningAttributes = &skvxR
+var DnssecSigningAttributes_Algorithm = &s0266
+var DnssecSigningAttributes_Flags = &sVsJb
+var DnssecSigningAttributes_PublicKey = &sfsNp
+
+var _DomainAuthCode = &sGRHS
+
+var DomainAvailability = &s1Ejy
+var DomainAvailability_AVAILABLE = &s4rJ8
+var DomainAvailability_AVAILABLE_RESERVED = &sVI8x
+var DomainAvailability_AVAILABLE_PREORDER = &sGnWE
+var DomainAvailability_UNAVAILABLE = &scAcr
+var DomainAvailability_UNAVAILABLE_PREMIUM = &sjhnA
+var DomainAvailability_UNAVAILABLE_RESTRICTED = &sGu4Q
+var DomainAvailability_RESERVED = &sezw5
+var DomainAvailability_DONT_KNOW = &sky02
+var DomainAvailability_INVALID_NAME_FOR_TLD = &sykTq
+var DomainAvailability_PENDING = &sRDdn
+
+var DomainLimitExceeded = &sGoKt
+var DomainLimitExceeded_message = &sHtTB
+
+var _DomainName = &svlIr
+
+var DomainPrice = &sjTf9
+var DomainPrice_Name = &slVLj
+var DomainPrice_RegistrationPrice = &sGX0A
+var DomainPrice_TransferPrice = &s2R0k
+var DomainPrice_RenewalPrice = &s5QyG
+var DomainPrice_ChangeOwnershipPrice = &sdRbR
+var DomainPrice_RestorationPrice = &snOd2
+
+var _DomainPriceList = &sWlRC
+var _DomainPriceList_member = &suqwV
+
+var _DomainPriceName = &sBFVT
+
+var _DomainStatus = &scoYA
+
+var _DomainStatusList = &srTN4
+var _DomainStatusList_member = &s7juY
+
+var DomainSuggestion = &sthKn
+var DomainSuggestion_DomainName = &s4E4k
+var DomainSuggestion_Availability = &so28x
+var DomainSuggestion_Price = &sqbF2
+
+var _DomainSuggestionsList = &siqAI
+var _DomainSuggestionsList_member = &sqwXu
+
+var DomainSummary = &sz8lN
+var DomainSummary_DomainName = &sgvGG
+var DomainSummary_AutoRenew = &sbxRY
+var DomainSummary_TransferLock = &s8xkG
+var DomainSummary_Expiry = &sQqzi
+
+var _DomainSummaryList = &svdM4
+var _DomainSummaryList_member = &sHBL2
+
+var DomainTransferability = &s3WMp
+var DomainTransferability_Transferable = &s7RHg
+
+var DuplicateRequest = &s5Fwl
+var DuplicateRequest_requestId = &sgTTz
+var DuplicateRequest_message = &suh4W
+
+var _DurationInYears = &smFJX
+
+var _Email = &sBLO0
+
+var _ErrorMessage = &suPT3
+
+var ExtraParam = &sgJOS
+var ExtraParam_Name = &sRVSP
+var ExtraParam_Value = &sPHbW
+
+var _ExtraParamList = &s6nH5
+var _ExtraParamList_member = &sNedx
+
+var ExtraParamName = &sWhmg
+var ExtraParamName_DUNS_NUMBER = &sHdFG
+var ExtraParamName_BRAND_NUMBER = &suK7k
+var ExtraParamName_BIRTH_DEPARTMENT = &sVyit
+var ExtraParamName_BIRTH_DATE_IN_YYYY_MM_DD = &svOxO
+var ExtraParamName_BIRTH_COUNTRY = &siCHz
+var ExtraParamName_BIRTH_CITY = &snm9L
+var ExtraParamName_DOCUMENT_NUMBER = &spYmU
+var ExtraParamName_AU_ID_NUMBER = &svyIZ
+var ExtraParamName_AU_ID_TYPE = &sOxPF
+var ExtraParamName_CA_LEGAL_TYPE = &s0fW9
+var ExtraParamName_CA_BUSINESS_ENTITY_TYPE = &smM4y
+var ExtraParamName_CA_LEGAL_REPRESENTATIVE = &saodE
+var ExtraParamName_CA_LEGAL_REPRESENTATIVE_CAPACITY = &s529y
+var ExtraParamName_ES_IDENTIFICATION = &sWy9n
+var ExtraParamName_ES_IDENTIFICATION_TYPE = &sH8UY
+var ExtraParamName_ES_LEGAL_FORM = &s1jDU
+var ExtraParamName_FI_BUSINESS_NUMBER = &sjGXl
+var ExtraParamName_ONWER_FI_ID_NUMBER = &s7lNd
+var ExtraParamName_FI_NATIONALITY = &s5ufw
+var ExtraParamName_FI_ORGANIZATION_TYPE = &siAqU
+var ExtraParamName_IT_NATIONALITY = &sQqQl
+var ExtraParamName_IT_PIN = &sVtiJ
+var ExtraParamName_IT_REGISTRANT_ENTITY_TYPE = &s2KSv
+var ExtraParamName_RU_PASSPORT_DATA = &sWvNc
+var ExtraParamName_SE_ID_NUMBER = &s4UJP
+var ExtraParamName_SG_ID_NUMBER = &syteo
+var ExtraParamName_VAT_NUMBER = &sOg0l
+var ExtraParamName_UK_CONTACT_TYPE = &swCI8
+var ExtraParamName_UK_COMPANY_NUMBER = &s5cUj
+var ExtraParamName_EU_COUNTRY_OF_CITIZENSHIP = &szyH4
+var ExtraParamName_AU_PRIORITY_TOKEN = &sW06Q
+var ExtraParamName_AU_ELIGIBILITY_TYPE = &sJn8e
+var ExtraParamName_AU_POLICY_REASON = &sNToM
+var ExtraParamName_AU_REGISTRANT_NAME = &sJRdy
+
+var _ExtraParamValue = &sFQnX
+
+var _FIAuthKey = &se3kg
+
+var FilterCondition = &sC9aO
+var FilterCondition_Name = &sq7EM
+var FilterCondition_Operator = &szKp1
+var FilterCondition_Values = &sSubt
+
+var _FilterConditions = &s4CMX
+var _FilterConditions_member = &sjpUl
+
+var _GlueIp = &sLnNt
+
+var _GlueIpList = &sDkBn
+var _GlueIpList_member = &sOgjH
+
+var _HostName = &s9OG1
+
+var _Integer = &saffA
+
+var InvalidInput = &sI8Cs
+var InvalidInput_message = &sISxI
+
+var _InvoiceId = &s7ggK
+
+var _Label = &sWKnc
+
+var _LangCode = &sDVjl
+
+var ListDomainsAttributeName = &s6ANW
+var ListDomainsAttributeName_DomainName = &sSphW
+var ListDomainsAttributeName_Expiry = &sU74z
+
+var ListOperationsSortAttributeName = &sgrpA
+var ListOperationsSortAttributeName_SubmittedDate = &s3d8u
+
+var _ListPricesPageMaxItems = &sqxqf
+
+var _Message = &sJJJN
+
+var Nameserver = &sluHu
+var Nameserver_Name = &swoD8
+var Nameserver_GlueIps = &suGq7
+
+var _NameserverList = &sZtm0
+var _NameserverList_member = &s2e7P
+
+var _NullableInteger = &sdvhv
+
+var _OperationId = &sPpGq
+
+var OperationLimitExceeded = &smghD
+var OperationLimitExceeded_message = &sllYc
+
+var OperationStatus = &sgMwI
+var OperationStatus_SUBMITTED = &sxKQV
+var OperationStatus_IN_PROGRESS = &sBpfB
+var OperationStatus_ERROR = &sSsGb
+var OperationStatus_SUCCESSFUL = &sJeL1
+var OperationStatus_FAILED = &sWwMP
+
+var _OperationStatusList = &sU9ON
+var _OperationStatusList_member = &sIMU0
+
+var OperationSummary = &sGQoE
+var OperationSummary_OperationId = &schaO
+var OperationSummary_Status = &swAPv
+var OperationSummary_Type = &sw1LU
+var OperationSummary_SubmittedDate = &sZLmo
+var OperationSummary_DomainName = &sLkQE
+var OperationSummary_Message = &sreLe
+var OperationSummary_StatusFlag = &snAld
+var OperationSummary_LastUpdatedDate = &sRPzI
+
+var _OperationSummaryList = &sXo4z
+var _OperationSummaryList_member = &sIoNP
+
+var OperationType = &s4xjI
+var OperationType_REGISTER_DOMAIN = &sWZBZ
+var OperationType_DELETE_DOMAIN = &skZ2E
+var OperationType_TRANSFER_IN_DOMAIN = &swELa
+var OperationType_UPDATE_DOMAIN_CONTACT = &saTG9
+var OperationType_UPDATE_NAMESERVER = &slE66
+var OperationType_CHANGE_PRIVACY_PROTECTION = &s43rC
+var OperationType_DOMAIN_LOCK = &spVch
+var OperationType_ENABLE_AUTORENEW = &sE89i
+var OperationType_DISABLE_AUTORENEW = &sCjLq
+var OperationType_ADD_DNSSEC = &sHOsJ
+var OperationType_REMOVE_DNSSEC = &svP0R
+var OperationType_EXPIRE_DOMAIN = &slelS
+var OperationType_TRANSFER_OUT_DOMAIN = &sT2ap
+var OperationType_CHANGE_DOMAIN_OWNER = &sDc55
+var OperationType_RENEW_DOMAIN = &sX7iW
+var OperationType_PUSH_DOMAIN = &snuk6
+var OperationType_INTERNAL_TRANSFER_OUT_DOMAIN = &sIDvf
+var OperationType_INTERNAL_TRANSFER_IN_DOMAIN = &sM6CB
+var OperationType_RELEASE_TO_GANDI = &sN9AZ
+var OperationType_TRANSFER_ON_RENEW = &sNADU
+var OperationType_RESTORE_DOMAIN = &s5k1o
+
+var _OperationTypeList = &sgpAH
+var _OperationTypeList_member = &ssXjB
+
+var Operator = &sTQcV
+var Operator_LE = &sT7F9
+var Operator_GE = &sEOAJ
+var Operator_BEGINS_WITH = &saiuA
+
+var _PageMarker = &seoSa
+
+var _PageMaxItems = &s8cpc
+
+var _Password = &sk0cx
+
+var _Price = &sraZh
+
+var PriceType = &s4Fyx
+var PriceType_STANDARD = &sODNn
+var PriceType_REGISTRY_PREMIUM = &s4azu
+
+var PriceWithCurrency = &sJDjo
+var PriceWithCurrency_Price = &ssiYx
+var PriceWithCurrency_Currency = &sabMk
+var PriceWithCurrency_PriceType = &syh1Q
+
+var ReachabilityStatus = &s89De
+var ReachabilityStatus_PENDING = &sOEoy
+var ReachabilityStatus_DONE = &siICm
+var ReachabilityStatus_EXPIRED = &sUwpM
+
+var _RegistrarName = &slrY3
+
+var _RegistrarUrl = &sdcTN
+
+var _RegistrarWhoIsServer = &sSsiN
+
+var _RegistryDomainId = &sdids
+
+var _RequestId = &sq0Uy
+
+var _Reseller = &s9Lwe
+
+var SortCondition = &sWU5H
+var SortCondition_Name = &s3lwQ
+var SortCondition_SortOrder = &s09I4
+
+var SortOrder = &sUAS0
+var SortOrder_ASC = &sP1y3
+var SortOrder_DESC = &saJgr
+
+var _State = &s6SLx
+
+var StatusFlag = &sS6uy
+var StatusFlag_PENDING_ACCEPTANCE = &sNCcc
+var StatusFlag_PENDING_CUSTOMER_ACTION = &sXwUE
+var StatusFlag_PENDING_AUTHORIZATION = &sU7e0
+var StatusFlag_PENDING_PAYMENT_VERIFICATION = &sFhJZ
+var StatusFlag_PENDING_SUPPORT_CASE = &s1NVZ
+
+var _String = &sLdlk
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _Timestamp = &snIVj
+
+var TLDInMaintenance = &sEaqL
+var TLDInMaintenance_message = &sWFfY
+var TLDInMaintenance_tld = &sQVdU
+
+var _TldName = &sDkiN
+
+var TLDRulesViolation = &sMMUE
+var TLDRulesViolation_message = &s3o8N
+
+var Transferable = &s4oMu
+var Transferable_TRANSFERABLE = &sZW6J
+var Transferable_UNTRANSFERABLE = &swqpZ
+var Transferable_DONT_KNOW = &snEoU
+var Transferable_DOMAIN_IN_OWN_ACCOUNT = &scR51
+var Transferable_DOMAIN_IN_ANOTHER_ACCOUNT = &szjP7
+var Transferable_PREMIUM_DOMAIN = &s00fP
+var Transferable_PENDING = &sDI0I
+
+var UnsupportedTLD = &sUhzy
+var UnsupportedTLD_message = &s21CS
+
+var _Value = &s6R8s
+
+var _Values = &sWvtT
+var _Values_member = &s6rpK
+
+var _ZipCode = &sTAOq
+
+var AcceptDomainTransferFromAnotherAwsAccountRequest = &ssZek
+var AcceptDomainTransferFromAnotherAwsAccountRequest_DomainName = &s0NSF
+var AcceptDomainTransferFromAnotherAwsAccountRequest_Password = &sbAMq
+
+var AcceptDomainTransferFromAnotherAwsAccountResponse = &sM1Bp
+var AcceptDomainTransferFromAnotherAwsAccountResponse_OperationId = &sz1YH
+
+var AssociateDelegationSignerToDomainRequest = &smpHY
+var AssociateDelegationSignerToDomainRequest_DomainName = &sFGV4
+var AssociateDelegationSignerToDomainRequest_SigningAttributes = &sP6Yf
+
+var AssociateDelegationSignerToDomainResponse = &s5NFL
+var AssociateDelegationSignerToDomainResponse_OperationId = &s3wT6
+
+var CancelDomainTransferToAnotherAwsAccountRequest = &stbyi
+var CancelDomainTransferToAnotherAwsAccountRequest_DomainName = &s8S4V
+
+var CancelDomainTransferToAnotherAwsAccountResponse = &sHRte
+var CancelDomainTransferToAnotherAwsAccountResponse_OperationId = &s5YLp
+
+var CheckDomainAvailabilityRequest = &s94Ci
+var CheckDomainAvailabilityRequest_DomainName = &sRqfR
+var CheckDomainAvailabilityRequest_IdnLangCode = &sHdLM
+
+var CheckDomainAvailabilityResponse = &szJCK
+var CheckDomainAvailabilityResponse_Availability = &s2TXm
+var CheckDomainAvailabilityResponse_Price = &sHsIl
+
+var CheckDomainTransferabilityRequest = &sArmI
+var CheckDomainTransferabilityRequest_DomainName = &szKEc
+var CheckDomainTransferabilityRequest_AuthCode = &sZFWw
+
+var CheckDomainTransferabilityResponse = &sQbeV
+var CheckDomainTransferabilityResponse_Transferability = &soSuX
+var CheckDomainTransferabilityResponse_Message = &sIgw6
+var CheckDomainTransferabilityResponse_Price = &svGZA
+
+var DeleteDomainRequest = &skbba
+var DeleteDomainRequest_DomainName = &sZol1
+
+var DeleteDomainResponse = &sM4bT
+var DeleteDomainResponse_OperationId = &sQj94
+
+var DeleteTagsForDomainRequest = &smntW
+var DeleteTagsForDomainRequest_DomainName = &s9dfZ
+var DeleteTagsForDomainRequest_TagsToDelete = &sR0bn
+
+var DeleteTagsForDomainResponse = &sMdnV
+
+var DisableDomainAutoRenewRequest = &sBCuU
+var DisableDomainAutoRenewRequest_DomainName = &sw7kV
+
+var DisableDomainAutoRenewResponse = &sfhek
+
+var DisableDomainTransferLockRequest = &sjL8Q
+var DisableDomainTransferLockRequest_DomainName = &scwzL
+
+var DisableDomainTransferLockResponse = &sxQ1z
+var DisableDomainTransferLockResponse_OperationId = &sel1b
+
+var DisassociateDelegationSignerFromDomainRequest = &sJXca
+var DisassociateDelegationSignerFromDomainRequest_DomainName = &sdSOq
+var DisassociateDelegationSignerFromDomainRequest_Id = &sOciE
+
+var DisassociateDelegationSignerFromDomainResponse = &sokkY
+var DisassociateDelegationSignerFromDomainResponse_OperationId = &sjR82
+
+var EnableDomainAutoRenewRequest = &sMx5z
+var EnableDomainAutoRenewRequest_DomainName = &sOXqY
+
+var EnableDomainAutoRenewResponse = &s20ck
+
+var EnableDomainTransferLockRequest = &sUBca
+var EnableDomainTransferLockRequest_DomainName = &s4v58
+
+var EnableDomainTransferLockResponse = &sM6DE
+var EnableDomainTransferLockResponse_OperationId = &syuBH
+
+var GetContactReachabilityStatusRequest = &soaVU
+var GetContactReachabilityStatusRequest_domainName = &sYusN
+
+var GetContactReachabilityStatusResponse = &sCeqe
+var GetContactReachabilityStatusResponse_domainName = &s43cO
+var GetContactReachabilityStatusResponse_status = &samwR
+
+var GetDomainDetailRequest = &ssYuP
+var GetDomainDetailRequest_DomainName = &sWO04
+
+var GetDomainDetailResponse = &syzIc
+var GetDomainDetailResponse_DomainName = &szx3V
+var GetDomainDetailResponse_Nameservers = &sDfRv
+var GetDomainDetailResponse_AutoRenew = &slQn8
+var GetDomainDetailResponse_AdminContact = &sH2yF
+var GetDomainDetailResponse_RegistrantContact = &sWGo3
+var GetDomainDetailResponse_TechContact = &soy0i
+var GetDomainDetailResponse_AdminPrivacy = &sonGa
+var GetDomainDetailResponse_RegistrantPrivacy = &szwja
+var GetDomainDetailResponse_TechPrivacy = &sO6i7
+var GetDomainDetailResponse_RegistrarName = &s60cM
+var GetDomainDetailResponse_WhoIsServer = &se4jg
+var GetDomainDetailResponse_RegistrarUrl = &su9gh
+var GetDomainDetailResponse_AbuseContactEmail = &s56Gm
+var GetDomainDetailResponse_AbuseContactPhone = &shMhd
+var GetDomainDetailResponse_RegistryDomainId = &seBxZ
+var GetDomainDetailResponse_CreationDate = &sz5Eu
+var GetDomainDetailResponse_UpdatedDate = &s8PSS
+var GetDomainDetailResponse_ExpirationDate = &s7rXs
+var GetDomainDetailResponse_Reseller = &sGWH1
+var GetDomainDetailResponse_DnsSec = &ssjYI
+var GetDomainDetailResponse_StatusList = &szIeu
+var GetDomainDetailResponse_DnssecKeys = &sDx8e
+var GetDomainDetailResponse_BillingContact = &ssizZ
+var GetDomainDetailResponse_BillingPrivacy = &sD84Y
+
+var GetDomainPricesRequest = &sVJip
+var GetDomainPricesRequest_DomainName = &sBQpT
+
+var GetDomainPricesResponse = &sw9Cs
+var GetDomainPricesResponse_DomainPrice = &syd4Y
+
+var GetDomainSuggestionsRequest = &s5CqY
+var GetDomainSuggestionsRequest_DomainName = &s0KnE
+var GetDomainSuggestionsRequest_SuggestionCount = &sPYyB
+var GetDomainSuggestionsRequest_OnlyAvailable = &sBnPf
+var GetDomainSuggestionsRequest_OnlyStandardPrices = &sSK7M
+
+var GetDomainSuggestionsResponse = &sWMfQ
+var GetDomainSuggestionsResponse_SuggestionsList = &sz2Lr
+
+var GetOperationDetailRequest = &sq2k4
+var GetOperationDetailRequest_OperationId = &s22BI
+
+var GetOperationDetailResponse = &s2iDd
+var GetOperationDetailResponse_OperationId = &sy4Gm
+var GetOperationDetailResponse_Status = &smOyE
+var GetOperationDetailResponse_Message = &s0jb1
+var GetOperationDetailResponse_DomainName = &s1MAi
+var GetOperationDetailResponse_Type = &stfSt
+var GetOperationDetailResponse_SubmittedDate = &sDFkd
+var GetOperationDetailResponse_LastUpdatedDate = &sEhXn
+var GetOperationDetailResponse_StatusFlag = &s2W0x
+
+var ListDomainsRequest = &sigLE
+var ListDomainsRequest_FilterConditions = &s2tXv
+var ListDomainsRequest_SortCondition = &sWnuU
+var ListDomainsRequest_Marker = &sXaM3
+var ListDomainsRequest_MaxItems = &ssrlV
+
+var ListDomainsResponse = &sVsng
+var ListDomainsResponse_Domains = &sbiFD
+var ListDomainsResponse_NextPageMarker = &smYk5
+
+var ListOperationsRequest = &sv7l7
+var ListOperationsRequest_SubmittedSince = &s0lkh
+var ListOperationsRequest_Marker = &s6Rjj
+var ListOperationsRequest_MaxItems = &sZ8d5
+var ListOperationsRequest_Status = &sAkpe
+var ListOperationsRequest_Type = &skSBo
+var ListOperationsRequest_SortBy = &stRw2
+var ListOperationsRequest_SortOrder = &sjJjZ
+
+var ListOperationsResponse = &s0ZbZ
+var ListOperationsResponse_Operations = &s0rz7
+var ListOperationsResponse_NextPageMarker = &s3UVR
+
+var ListPricesRequest = &seOps
+var ListPricesRequest_Tld = &sAlfZ
+var ListPricesRequest_Marker = &s5SGj
+var ListPricesRequest_MaxItems = &sNvvN
+
+var ListPricesResponse = &sczOi
+var ListPricesResponse_Prices = &slaOn
+var ListPricesResponse_NextPageMarker = &s2flL
+
+var ListTagsForDomainRequest = &spmis
+var ListTagsForDomainRequest_DomainName = &sxTru
+
+var ListTagsForDomainResponse = &sJb8i
+var ListTagsForDomainResponse_TagList = &s2JEI
+
+var PushDomainRequest = &sG6yz
+var PushDomainRequest_DomainName = &sFhqH
+var PushDomainRequest_Target = &ssYsG
+
+var RegisterDomainRequest = &s7aVE
+var RegisterDomainRequest_DomainName = &sGGIJ
+var RegisterDomainRequest_IdnLangCode = &sjqFv
+var RegisterDomainRequest_DurationInYears = &sZ1mL
+var RegisterDomainRequest_AutoRenew = &seaAB
+var RegisterDomainRequest_AdminContact = &smXkK
+var RegisterDomainRequest_RegistrantContact = &s4Sy8
+var RegisterDomainRequest_TechContact = &siBX2
+var RegisterDomainRequest_PrivacyProtectAdminContact = &sGVBM
+var RegisterDomainRequest_PrivacyProtectRegistrantContact = &s6nVo
+var RegisterDomainRequest_PrivacyProtectTechContact = &szIQK
+var RegisterDomainRequest_BillingContact = &sS626
+var RegisterDomainRequest_PrivacyProtectBillingContact = &soXgY
+var RegisterDomainRequest_Consent = &sXWdS
+
+var RegisterDomainResponse = &sMkiD
+var RegisterDomainResponse_OperationId = &syK1Y
+
+var RejectDomainTransferFromAnotherAwsAccountRequest = &sPDDC
+var RejectDomainTransferFromAnotherAwsAccountRequest_DomainName = &srT1i
+
+var RejectDomainTransferFromAnotherAwsAccountResponse = &svb9Y
+var RejectDomainTransferFromAnotherAwsAccountResponse_OperationId = &sioO0
+
+var RenewDomainRequest = &sN3yB
+var RenewDomainRequest_DomainName = &s51xm
+var RenewDomainRequest_DurationInYears = &s0N5O
+var RenewDomainRequest_CurrentExpiryYear = &sRR6Z
+var RenewDomainRequest_Consent = &sE5lm
+
+var RenewDomainResponse = &sfrlo
+var RenewDomainResponse_OperationId = &sez9E
+
+var ResendContactReachabilityEmailRequest = &si6C8
+var ResendContactReachabilityEmailRequest_domainName = &sCu9v
+
+var ResendContactReachabilityEmailResponse = &sktOd
+var ResendContactReachabilityEmailResponse_domainName = &szU2j
+var ResendContactReachabilityEmailResponse_emailAddress = &sJxLr
+var ResendContactReachabilityEmailResponse_isAlreadyVerified = &s6o3r
+
+var ResendOperationAuthorizationRequest = &sjMTW
+var ResendOperationAuthorizationRequest_OperationId = &sf8Bg
+
+var RestoreDomainRequest = &sqU0U
+var RestoreDomainRequest_DomainName = &sWYau
+var RestoreDomainRequest_Consent = &siPBJ
+
+var RestoreDomainResponse = &sVSTP
+var RestoreDomainResponse_OperationId = &s7taP
+
+var RetrieveDomainAuthCodeRequest = &svvEl
+var RetrieveDomainAuthCodeRequest_DomainName = &sqi91
+
+var RetrieveDomainAuthCodeResponse = &sBxl5
+var RetrieveDomainAuthCodeResponse_AuthCode = &s16mF
+
+var TransferDomainRequest = &s2BFT
+var TransferDomainRequest_DomainName = &sBUDw
+var TransferDomainRequest_IdnLangCode = &scX5A
+var TransferDomainRequest_DurationInYears = &sTw3L
+var TransferDomainRequest_Nameservers = &sP6rm
+var TransferDomainRequest_AuthCode = &sWnPt
+var TransferDomainRequest_AutoRenew = &slgZT
+var TransferDomainRequest_AdminContact = &symbN
+var TransferDomainRequest_RegistrantContact = &sszTZ
+var TransferDomainRequest_TechContact = &s21te
+var TransferDomainRequest_PrivacyProtectAdminContact = &sQ6Qi
+var TransferDomainRequest_PrivacyProtectRegistrantContact = &sPamu
+var TransferDomainRequest_PrivacyProtectTechContact = &sqmZh
+var TransferDomainRequest_BillingContact = &s5z6d
+var TransferDomainRequest_PrivacyProtectBillingContact = &sPrSz
+var TransferDomainRequest_Consent = &sFrGv
+
+var TransferDomainResponse = &sO4Kv
+var TransferDomainResponse_OperationId = &slkuS
+
+var TransferDomainToAnotherAwsAccountRequest = &siofr
+var TransferDomainToAnotherAwsAccountRequest_DomainName = &sIU66
+var TransferDomainToAnotherAwsAccountRequest_AccountId = &sYbLX
+
+var TransferDomainToAnotherAwsAccountResponse = &s4xCs
+var TransferDomainToAnotherAwsAccountResponse_OperationId = &sMOVy
+var TransferDomainToAnotherAwsAccountResponse_Password = &s0Ibl
+
+var UpdateDomainContactRequest = &sqOvD
+var UpdateDomainContactRequest_DomainName = &suezX
+var UpdateDomainContactRequest_AdminContact = &sKvlc
+var UpdateDomainContactRequest_RegistrantContact = &s3dxG
+var UpdateDomainContactRequest_TechContact = &sGafi
+var UpdateDomainContactRequest_Consent = &s4T7X
+var UpdateDomainContactRequest_BillingContact = &sL8bi
+
+var UpdateDomainContactResponse = &sWFic
+var UpdateDomainContactResponse_OperationId = &s3diS
+
+var UpdateDomainContactPrivacyRequest = &sDJr3
+var UpdateDomainContactPrivacyRequest_DomainName = &sQSS2
+var UpdateDomainContactPrivacyRequest_AdminPrivacy = &sWPPd
+var UpdateDomainContactPrivacyRequest_RegistrantPrivacy = &soVxH
+var UpdateDomainContactPrivacyRequest_TechPrivacy = &sWKLs
+var UpdateDomainContactPrivacyRequest_BillingPrivacy = &sWGf4
+
+var UpdateDomainContactPrivacyResponse = &s8Dkb
+var UpdateDomainContactPrivacyResponse_OperationId = &s9vOR
+
+var UpdateDomainNameserversRequest = &sF0kg
+var UpdateDomainNameserversRequest_DomainName = &sYccO
+var UpdateDomainNameserversRequest_FIAuthKey = &sYj9J
+var UpdateDomainNameserversRequest_Nameservers = &sXriV
+
+var UpdateDomainNameserversResponse = &s9jd4
+var UpdateDomainNameserversResponse_OperationId = &suSot
+
+var UpdateTagsForDomainRequest = &sIj2n
+var UpdateTagsForDomainRequest_DomainName = &sjPJY
+var UpdateTagsForDomainRequest_TagsToUpdate = &sCrCA
+
+var UpdateTagsForDomainResponse = &sOWKp
+
+var ViewBillingRequest = &sOYXT
+var ViewBillingRequest_Start = &sWDdC
+var ViewBillingRequest_End = &sUEmG
+var ViewBillingRequest_Marker = &sCEq2
+var ViewBillingRequest_MaxItems = &srdZe
+
+var ViewBillingResponse = &sQ5sr
+var ViewBillingResponse_NextPageMarker = &se1bO
+var ViewBillingResponse_BillingRecords = &sxniI
+
+var Route53Domains_v20140515 = &smithy.ServiceSchema{Schema: &sjNIn, Version: "2014-05-15"}

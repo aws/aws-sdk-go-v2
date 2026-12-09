@@ -7,281 +7,275 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCompleteRollout                              smithy.SchemaExtensions
-	eSample                                       smithy.SchemaExtensions
-	eSampleWithResponseStream                     smithy.SchemaExtensions
-	eUpdateReward                                 smithy.SchemaExtensions
-	e_AgenticRFTRuntimeService                    smithy.SchemaExtensions
-	eAccessDeniedException                        smithy.SchemaExtensions
-	eAccessDeniedException_Message                smithy.SchemaExtensions
-	eCompletionStatus                             smithy.SchemaExtensions
-	eCompletionStatus_READY                       smithy.SchemaExtensions
-	eCompletionStatus_FAILED                      smithy.SchemaExtensions
-	eConflictException                            smithy.SchemaExtensions
-	eConflictException_Message                    smithy.SchemaExtensions
-	e_DoubleList                                  smithy.SchemaExtensions
-	e_DoubleList_member                           smithy.SchemaExtensions
-	e_FailureReason                               smithy.SchemaExtensions
-	e_InferenceRequestBody                        smithy.SchemaExtensions
-	e_InferenceResponseBody                       smithy.SchemaExtensions
-	eInternalServiceError                         smithy.SchemaExtensions
-	eInternalServiceError_Message                 smithy.SchemaExtensions
-	e_JobArn                                      smithy.SchemaExtensions
-	eResourceNotFoundException                    smithy.SchemaExtensions
-	eResourceNotFoundException_Message            smithy.SchemaExtensions
-	e_ResponseStream                              smithy.SchemaExtensions
-	eServiceQuotaExceededException                smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message        smithy.SchemaExtensions
-	eThrottlingException                          smithy.SchemaExtensions
-	eThrottlingException_Message                  smithy.SchemaExtensions
-	e_TrajectoryId                                smithy.SchemaExtensions
-	eValidationException                          smithy.SchemaExtensions
-	eValidationException_Message                  smithy.SchemaExtensions
-	eCompleteRolloutRequest                       smithy.SchemaExtensions
-	eCompleteRolloutRequest_JobArn                smithy.SchemaExtensions
-	eCompleteRolloutRequest_TrajectoryId          smithy.SchemaExtensions
-	eCompleteRolloutRequest_Status                smithy.SchemaExtensions
-	eCompleteRolloutRequest_ClientToken           smithy.SchemaExtensions
-	eCompleteRolloutResponse                      smithy.SchemaExtensions
-	eSampleRequest                                smithy.SchemaExtensions
-	eSampleRequest_JobArn                         smithy.SchemaExtensions
-	eSampleRequest_TrajectoryId                   smithy.SchemaExtensions
-	eSampleRequest_Body                           smithy.SchemaExtensions
-	eSampleResponse                               smithy.SchemaExtensions
-	eSampleResponse_ContentType                   smithy.SchemaExtensions
-	eSampleResponse_Body                          smithy.SchemaExtensions
-	eSampleWithResponseStreamRequest              smithy.SchemaExtensions
-	eSampleWithResponseStreamRequest_JobArn       smithy.SchemaExtensions
-	eSampleWithResponseStreamRequest_TrajectoryId smithy.SchemaExtensions
-	eSampleWithResponseStreamRequest_Body         smithy.SchemaExtensions
-	eSampleWithResponseStreamResponse             smithy.SchemaExtensions
-	eSampleWithResponseStreamResponse_ContentType smithy.SchemaExtensions
-	eSampleWithResponseStreamResponse_Body        smithy.SchemaExtensions
-	eUpdateRewardRequest                          smithy.SchemaExtensions
-	eUpdateRewardRequest_JobArn                   smithy.SchemaExtensions
-	eUpdateRewardRequest_TrajectoryId             smithy.SchemaExtensions
-	eUpdateRewardRequest_Rewards                  smithy.SchemaExtensions
-	eUpdateRewardRequest_ClientToken              smithy.SchemaExtensions
-	eUpdateRewardResponse                         smithy.SchemaExtensions
+const ns = "com.amazonaws.sagemakerjobruntime"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iCompleteRollout                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "CompleteRollout"}
-	iSample                           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "Sample"}
-	iSampleWithResponseStream         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "SampleWithResponseStream"}
-	iUpdateReward                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "UpdateReward"}
-	i_AgenticRFTRuntimeService        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "AgenticRFTRuntimeService"}
-	iAccessDeniedException            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "AccessDeniedException"}
-	iCompletionStatus                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "CompletionStatus"}
-	iConflictException                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "ConflictException"}
-	i_DoubleList                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "DoubleList"}
-	i_FailureReason                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "FailureReason"}
-	i_InferenceRequestBody            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "InferenceRequestBody"}
-	i_InferenceResponseBody           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "InferenceResponseBody"}
-	iInternalServiceError             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "InternalServiceError"}
-	i_JobArn                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "JobArn"}
-	iResourceNotFoundException        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "ResourceNotFoundException"}
-	i_ResponseStream                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "ResponseStream"}
-	iServiceQuotaExceededException    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "ServiceQuotaExceededException"}
-	iThrottlingException              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "ThrottlingException"}
-	i_TrajectoryId                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "TrajectoryId"}
-	iValidationException              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "ValidationException"}
-	iCompleteRolloutRequest           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "CompleteRolloutRequest"}
-	iCompleteRolloutResponse          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "CompleteRolloutResponse"}
-	iSampleRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "SampleRequest"}
-	iSampleResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "SampleResponse"}
-	iSampleWithResponseStreamRequest  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "SampleWithResponseStreamRequest"}
-	iSampleWithResponseStreamResponse = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "SampleWithResponseStreamResponse"}
-	iUpdateRewardRequest              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "UpdateRewardRequest"}
-	iUpdateRewardResponse             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerjobruntime", Name: "UpdateRewardResponse"}
-	pUnit                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pDouble                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pString                           = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var etzT7,
+	eHgzM,
+	egUmy,
+	e4jeo,
+	eHTCY,
+	erhKV, exSnA,
+	eAU2a, eAnYO, eCmWY,
+	erXRE, eNc7w,
+	e22zs, edJfl,
+	e9PO8,
+	e4dIR,
+	eEh92,
+	eZjCX, eQ7j7,
+	eEBX0,
+	evunP, eYgrR,
+	e0lEF,
+	e0a0b, eCqnO,
+	eOkKV, emGb8,
+	eRbgw,
+	eOfYK, ed9Ix,
+	eHVmz, ew0SE, ewvRR, e3guR, esFkx,
+	evGR1,
+	eUclR, euG2s, ek0l7, e0SbE,
+	eQYK6, eKWf7, ebsRL,
+	e2z4X, eyq3E, eXcnz, exgeF,
+	evb7x, eLx4b, e931V,
+	ekIhB, eLxuo, eV68U, eCHyt, eEz3u,
+	eYgQY smithy.SchemaExtensions
+
+var itzT7 = n("CompleteRollout")
+var iHgzM = n("Sample")
+var igUmy = n("SampleWithResponseStream")
+var i4jeo = n("UpdateReward")
+var iHTCY = n("AgenticRFTRuntimeService")
+var irhKV = n("AccessDeniedException")
+var iAU2a = n("CompletionStatus")
+var irXRE = n("ConflictException")
+var i22zs = n("DoubleList")
+var i9PO8 = n("FailureReason")
+var i4dIR = n("InferenceRequestBody")
+var iEh92 = n("InferenceResponseBody")
+var iZjCX = n("InternalServiceError")
+var iEBX0 = n("JobArn")
+var ivunP = n("ResourceNotFoundException")
+var i0lEF = n("ResponseStream")
+var i0a0b = n("ServiceQuotaExceededException")
+var iOkKV = n("ThrottlingException")
+var iRbgw = n("TrajectoryId")
+var iOfYK = n("ValidationException")
+var iHVmz = n("CompleteRolloutRequest")
+var ivGR1 = n("CompleteRolloutResponse")
+var iUclR = n("SampleRequest")
+var iQYK6 = n("SampleResponse")
+var i2z4X = n("SampleWithResponseStreamRequest")
+var ivb7x = n("SampleWithResponseStreamResponse")
+var ikIhB = n("UpdateRewardRequest")
+var iYgQY = n("UpdateRewardResponse")
+var pUnit = p("Unit")
+var pDouble = p("Double")
+var pString = p("String")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/complete-rollout",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/sample",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/sample-with-response-stream",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/update-reward",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20100}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Job-Arn"}}, DirectMask: 0x80}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Trajectory-Id"}}, DirectMask: 0x80}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20100}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Job-Arn"}}, DirectMask: 0x80}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Trajectory-Id"}}, DirectMask: 0x80}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mCompletionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCompletionStatus_READY, &sCompletionStatus_FAILED}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var m_DoubleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DoubleList_member}}
-var mInternalServiceError = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceError_Message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mCompleteRolloutRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCompleteRolloutRequest_JobArn, &sCompleteRolloutRequest_TrajectoryId, &sCompleteRolloutRequest_Status, &sCompleteRolloutRequest_ClientToken}}
-var mSampleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleRequest_JobArn, &sSampleRequest_TrajectoryId, &sSampleRequest_Body}}
-var mSampleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleResponse_ContentType, &sSampleResponse_Body}}
-var mSampleWithResponseStreamRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleWithResponseStreamRequest_JobArn, &sSampleWithResponseStreamRequest_TrajectoryId, &sSampleWithResponseStreamRequest_Body}}
-var mSampleWithResponseStreamResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleWithResponseStreamResponse_ContentType, &sSampleWithResponseStreamResponse_Body}}
-var mUpdateRewardRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRewardRequest_JobArn, &sUpdateRewardRequest_TrajectoryId, &sUpdateRewardRequest_Rewards, &sUpdateRewardRequest_ClientToken}}
+var mrhKV = l(&sxSnA)
+var mAU2a = l(&sAnYO, &sCmWY)
+var mrXRE = l(&sNc7w)
+var m22zs = l(&sdJfl)
+var mZjCX = l(&sQ7j7)
+var mvunP = l(&sYgrR)
+var m0a0b = l(&sCqnO)
+var mOkKV = l(&smGb8)
+var mOfYK = l(&sd9Ix)
+var mHVmz = l(&sw0SE, &swvRR, &s3guR, &ssFkx)
+var mUclR = l(&suG2s, &sk0l7, &s0SbE)
+var mQYK6 = l(&sKWf7, &sbsRL)
+var m2z4X = l(&syq3E, &sXcnz, &sxgeF)
+var mvb7x = l(&sLx4b, &s931V)
+var mkIhB = l(&sLxuo, &sV68U, &sCHyt, &sEz3u)
 
-var sCompleteRollout = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteRollout, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCompleteRollout})
-var sSample = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSample, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eSample})
-var sSampleWithResponseStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleWithResponseStream, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eSampleWithResponseStream})
-var sUpdateReward = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReward, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eUpdateReward})
-var s_AgenticRFTRuntimeService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AgenticRFTRuntimeService, Type: smithy.ShapeTypeService, Ext: &e_AgenticRFTRuntimeService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sCompletionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompletionStatus, Members: &mCompletionStatus, Type: smithy.ShapeTypeEnum, Ext: &eCompletionStatus})
-var sCompletionStatus_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompletionStatus_READY})
-var sCompletionStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompletionStatus_FAILED})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_DoubleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DoubleList, Members: &m_DoubleList, Type: smithy.ShapeTypeList, Ext: &e_DoubleList})
-var s_DoubleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &e_DoubleList_member})
-var s_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &e_FailureReason})
-var s_InferenceRequestBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InferenceRequestBody, Traits: &t6, Type: smithy.ShapeTypeBlob, Ext: &e_InferenceRequestBody})
-var s_InferenceResponseBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InferenceResponseBody, Traits: &t6, Type: smithy.ShapeTypeBlob, Ext: &e_InferenceResponseBody})
-var sInternalServiceError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceError, Members: &mInternalServiceError, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceError})
-var sInternalServiceError_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eInternalServiceError_Message})
-var s_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &e_JobArn})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_ResponseStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponseStream, Traits: &t9, Type: smithy.ShapeTypeBlob, Ext: &e_ResponseStream})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var s_TrajectoryId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrajectoryId, Type: smithy.ShapeTypeString, Ext: &e_TrajectoryId})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sCompleteRolloutRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteRolloutRequest, Members: &mCompleteRolloutRequest, Type: smithy.ShapeTypeStructure, Ext: &eCompleteRolloutRequest})
-var sCompleteRolloutRequest_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobArn", ID: &i_JobArn, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eCompleteRolloutRequest_JobArn})
-var sCompleteRolloutRequest_TrajectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrajectoryId", ID: &i_TrajectoryId, Type: smithy.ShapeTypeString, Ext: &eCompleteRolloutRequest_TrajectoryId})
-var sCompleteRolloutRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCompletionStatus, Members: &mCompletionStatus, Type: smithy.ShapeTypeEnum, Ext: &eCompleteRolloutRequest_Status})
-var sCompleteRolloutRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCompleteRolloutRequest_ClientToken})
-var sCompleteRolloutResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteRolloutResponse, Type: smithy.ShapeTypeStructure, Ext: &eCompleteRolloutResponse})
-var sSampleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleRequest, Members: &mSampleRequest, Type: smithy.ShapeTypeStructure, Ext: &eSampleRequest})
-var sSampleRequest_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobArn", ID: &i_JobArn, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eSampleRequest_JobArn})
-var sSampleRequest_TrajectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrajectoryId", ID: &i_TrajectoryId, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eSampleRequest_TrajectoryId})
-var sSampleRequest_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_InferenceRequestBody, Traits: &t15, Type: smithy.ShapeTypeBlob, Ext: &eSampleRequest_Body})
-var sSampleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleResponse, Members: &mSampleResponse, Type: smithy.ShapeTypeStructure, Ext: &eSampleResponse})
-var sSampleResponse_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eSampleResponse_ContentType})
-var sSampleResponse_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_InferenceResponseBody, Traits: &t15, Type: smithy.ShapeTypeBlob, Ext: &eSampleResponse_Body})
-var sSampleWithResponseStreamRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleWithResponseStreamRequest, Members: &mSampleWithResponseStreamRequest, Type: smithy.ShapeTypeStructure, Ext: &eSampleWithResponseStreamRequest})
-var sSampleWithResponseStreamRequest_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobArn", ID: &i_JobArn, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eSampleWithResponseStreamRequest_JobArn})
-var sSampleWithResponseStreamRequest_TrajectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrajectoryId", ID: &i_TrajectoryId, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eSampleWithResponseStreamRequest_TrajectoryId})
-var sSampleWithResponseStreamRequest_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_InferenceRequestBody, Traits: &t15, Type: smithy.ShapeTypeBlob, Ext: &eSampleWithResponseStreamRequest_Body})
-var sSampleWithResponseStreamResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleWithResponseStreamResponse, Members: &mSampleWithResponseStreamResponse, Type: smithy.ShapeTypeStructure, Ext: &eSampleWithResponseStreamResponse})
-var sSampleWithResponseStreamResponse_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eSampleWithResponseStreamResponse_ContentType})
-var sSampleWithResponseStreamResponse_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_ResponseStream, Traits: &t17, Type: smithy.ShapeTypeBlob, Ext: &eSampleWithResponseStreamResponse_Body})
-var sUpdateRewardRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRewardRequest, Members: &mUpdateRewardRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRewardRequest})
-var sUpdateRewardRequest_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobArn", ID: &i_JobArn, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eUpdateRewardRequest_JobArn})
-var sUpdateRewardRequest_TrajectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrajectoryId", ID: &i_TrajectoryId, Type: smithy.ShapeTypeString, Ext: &eUpdateRewardRequest_TrajectoryId})
-var sUpdateRewardRequest_Rewards = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rewards", ID: &i_DoubleList, Members: &m_DoubleList, Type: smithy.ShapeTypeList, Ext: &eUpdateRewardRequest_Rewards})
-var sUpdateRewardRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateRewardRequest_ClientToken})
-var sUpdateRewardResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRewardResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRewardResponse})
+var stzT7 = s(&itzT7, nil, &t1, kO, &etzT7)
+var sHgzM = s(&iHgzM, nil, &t2, kO, &eHgzM)
+var sgUmy = s(&igUmy, nil, &t3, kO, &egUmy)
+var s4jeo = s(&i4jeo, nil, &t4, kO, &e4jeo)
+var sHTCY = s(&iHTCY, nil, nil, kV, &eHTCY)
+var srhKV = s(&irhKV, &mrhKV, &t5, kT, &erhKV)
+var sxSnA = f("Message", &i9PO8, nil, nil, ks, &exSnA)
+var sAU2a = s(&iAU2a, &mAU2a, nil, ke, &eAU2a)
+var sAnYO = f("READY", &pUnit, nil, nil, kT, &eAnYO)
+var sCmWY = f("FAILED", &pUnit, nil, nil, kT, &eCmWY)
+var srXRE = s(&irXRE, &mrXRE, &t6, kT, &erXRE)
+var sNc7w = f("Message", &i9PO8, nil, nil, ks, &eNc7w)
+var s22zs = s(&i22zs, &m22zs, nil, kL, &e22zs)
+var sdJfl = f("member", &pDouble, nil, nil, kx, &edJfl)
+var s9PO8 = s(&i9PO8, nil, nil, ks, &e9PO8)
+var s4dIR = s(&i4dIR, nil, &t7, kb, &e4dIR)
+var sEh92 = s(&iEh92, nil, &t7, kb, &eEh92)
+var sZjCX = s(&iZjCX, &mZjCX, &t8, kT, &eZjCX)
+var sQ7j7 = f("Message", &i9PO8, nil, nil, ks, &eQ7j7)
+var sEBX0 = s(&iEBX0, nil, nil, ks, &eEBX0)
+var svunP = s(&ivunP, &mvunP, &t9, kT, &evunP)
+var sYgrR = f("Message", &i9PO8, nil, nil, ks, &eYgrR)
+var s0lEF = s(&i0lEF, nil, &t10, kb, &e0lEF)
+var s0a0b = s(&i0a0b, &m0a0b, &t11, kT, &e0a0b)
+var sCqnO = f("Message", &i9PO8, nil, nil, ks, &eCqnO)
+var sOkKV = s(&iOkKV, &mOkKV, &t12, kT, &eOkKV)
+var smGb8 = f("Message", &i9PO8, nil, nil, ks, &emGb8)
+var sRbgw = s(&iRbgw, nil, nil, ks, &eRbgw)
+var sOfYK = s(&iOfYK, &mOfYK, &t13, kT, &eOfYK)
+var sd9Ix = f("Message", &i9PO8, nil, nil, ks, &ed9Ix)
+var sHVmz = s(&iHVmz, &mHVmz, nil, kT, &eHVmz)
+var sw0SE = f("JobArn", &iEBX0, nil, &t14, ks, &ew0SE)
+var swvRR = f("TrajectoryId", &iRbgw, nil, nil, ks, &ewvRR)
+var s3guR = f("Status", &iAU2a, &mAU2a, nil, ke, &e3guR)
+var ssFkx = f("ClientToken", &pString, nil, nil, ks, &esFkx)
+var svGR1 = s(&ivGR1, nil, nil, kT, &evGR1)
+var sUclR = s(&iUclR, &mUclR, nil, kT, &eUclR)
+var suG2s = f("JobArn", &iEBX0, nil, &t14, ks, &euG2s)
+var sk0l7 = f("TrajectoryId", &iRbgw, nil, &t15, ks, &ek0l7)
+var s0SbE = f("Body", &i4dIR, nil, &t16, kb, &e0SbE)
+var sQYK6 = s(&iQYK6, &mQYK6, nil, kT, &eQYK6)
+var sKWf7 = f("ContentType", &pString, nil, &t17, ks, &eKWf7)
+var sbsRL = f("Body", &iEh92, nil, &t16, kb, &ebsRL)
+var s2z4X = s(&i2z4X, &m2z4X, nil, kT, &e2z4X)
+var syq3E = f("JobArn", &iEBX0, nil, &t14, ks, &eyq3E)
+var sXcnz = f("TrajectoryId", &iRbgw, nil, &t15, ks, &eXcnz)
+var sxgeF = f("Body", &i4dIR, nil, &t16, kb, &exgeF)
+var svb7x = s(&ivb7x, &mvb7x, nil, kT, &evb7x)
+var sLx4b = f("ContentType", &pString, nil, &t17, ks, &eLx4b)
+var s931V = f("Body", &i0lEF, nil, &t18, kb, &e931V)
+var skIhB = s(&ikIhB, &mkIhB, nil, kT, &ekIhB)
+var sLxuo = f("JobArn", &iEBX0, nil, &t14, ks, &eLxuo)
+var sV68U = f("TrajectoryId", &iRbgw, nil, nil, ks, &eV68U)
+var sCHyt = f("Rewards", &i22zs, &m22zs, nil, kL, &eCHyt)
+var sEz3u = f("ClientToken", &pString, nil, nil, ks, &eEz3u)
+var sYgQY = s(&iYgQY, nil, nil, kT, &eYgQY)
 
-var CompleteRollout = &sCompleteRollout
+var CompleteRollout = &stzT7
 
-var Sample = &sSample
+var Sample = &sHgzM
 
-var SampleWithResponseStream = &sSampleWithResponseStream
+var SampleWithResponseStream = &sgUmy
 
-var UpdateReward = &sUpdateReward
+var UpdateReward = &s4jeo
 
-var _AgenticRFTRuntimeService = &s_AgenticRFTRuntimeService
+var _AgenticRFTRuntimeService = &sHTCY
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
 
-var CompletionStatus = &sCompletionStatus
-var CompletionStatus_READY = &sCompletionStatus_READY
-var CompletionStatus_FAILED = &sCompletionStatus_FAILED
+var CompletionStatus = &sAU2a
+var CompletionStatus_READY = &sAnYO
+var CompletionStatus_FAILED = &sCmWY
 
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
 
-var _DoubleList = &s_DoubleList
-var _DoubleList_member = &s_DoubleList_member
+var _DoubleList = &s22zs
+var _DoubleList_member = &sdJfl
 
-var _FailureReason = &s_FailureReason
+var _FailureReason = &s9PO8
 
-var _InferenceRequestBody = &s_InferenceRequestBody
+var _InferenceRequestBody = &s4dIR
 
-var _InferenceResponseBody = &s_InferenceResponseBody
+var _InferenceResponseBody = &sEh92
 
-var InternalServiceError = &sInternalServiceError
-var InternalServiceError_Message = &sInternalServiceError_Message
+var InternalServiceError = &sZjCX
+var InternalServiceError_Message = &sQ7j7
 
-var _JobArn = &s_JobArn
+var _JobArn = &sEBX0
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
 
-var _ResponseStream = &s_ResponseStream
+var _ResponseStream = &s0lEF
 
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
 
-var _TrajectoryId = &s_TrajectoryId
+var _TrajectoryId = &sRbgw
 
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
 
-var CompleteRolloutRequest = &sCompleteRolloutRequest
-var CompleteRolloutRequest_JobArn = &sCompleteRolloutRequest_JobArn
-var CompleteRolloutRequest_TrajectoryId = &sCompleteRolloutRequest_TrajectoryId
-var CompleteRolloutRequest_Status = &sCompleteRolloutRequest_Status
-var CompleteRolloutRequest_ClientToken = &sCompleteRolloutRequest_ClientToken
+var CompleteRolloutRequest = &sHVmz
+var CompleteRolloutRequest_JobArn = &sw0SE
+var CompleteRolloutRequest_TrajectoryId = &swvRR
+var CompleteRolloutRequest_Status = &s3guR
+var CompleteRolloutRequest_ClientToken = &ssFkx
 
-var CompleteRolloutResponse = &sCompleteRolloutResponse
+var CompleteRolloutResponse = &svGR1
 
-var SampleRequest = &sSampleRequest
-var SampleRequest_JobArn = &sSampleRequest_JobArn
-var SampleRequest_TrajectoryId = &sSampleRequest_TrajectoryId
-var SampleRequest_Body = &sSampleRequest_Body
+var SampleRequest = &sUclR
+var SampleRequest_JobArn = &suG2s
+var SampleRequest_TrajectoryId = &sk0l7
+var SampleRequest_Body = &s0SbE
 
-var SampleResponse = &sSampleResponse
-var SampleResponse_ContentType = &sSampleResponse_ContentType
-var SampleResponse_Body = &sSampleResponse_Body
+var SampleResponse = &sQYK6
+var SampleResponse_ContentType = &sKWf7
+var SampleResponse_Body = &sbsRL
 
-var SampleWithResponseStreamRequest = &sSampleWithResponseStreamRequest
-var SampleWithResponseStreamRequest_JobArn = &sSampleWithResponseStreamRequest_JobArn
-var SampleWithResponseStreamRequest_TrajectoryId = &sSampleWithResponseStreamRequest_TrajectoryId
-var SampleWithResponseStreamRequest_Body = &sSampleWithResponseStreamRequest_Body
+var SampleWithResponseStreamRequest = &s2z4X
+var SampleWithResponseStreamRequest_JobArn = &syq3E
+var SampleWithResponseStreamRequest_TrajectoryId = &sXcnz
+var SampleWithResponseStreamRequest_Body = &sxgeF
 
-var SampleWithResponseStreamResponse = &sSampleWithResponseStreamResponse
-var SampleWithResponseStreamResponse_ContentType = &sSampleWithResponseStreamResponse_ContentType
-var SampleWithResponseStreamResponse_Body = &sSampleWithResponseStreamResponse_Body
+var SampleWithResponseStreamResponse = &svb7x
+var SampleWithResponseStreamResponse_ContentType = &sLx4b
+var SampleWithResponseStreamResponse_Body = &s931V
 
-var UpdateRewardRequest = &sUpdateRewardRequest
-var UpdateRewardRequest_JobArn = &sUpdateRewardRequest_JobArn
-var UpdateRewardRequest_TrajectoryId = &sUpdateRewardRequest_TrajectoryId
-var UpdateRewardRequest_Rewards = &sUpdateRewardRequest_Rewards
-var UpdateRewardRequest_ClientToken = &sUpdateRewardRequest_ClientToken
+var UpdateRewardRequest = &skIhB
+var UpdateRewardRequest_JobArn = &sLxuo
+var UpdateRewardRequest_TrajectoryId = &sV68U
+var UpdateRewardRequest_Rewards = &sCHyt
+var UpdateRewardRequest_ClientToken = &sEz3u
 
-var UpdateRewardResponse = &sUpdateRewardResponse
+var UpdateRewardResponse = &sYgQY
 
-var AgenticRFTRuntimeService = &smithy.ServiceSchema{Schema: &s_AgenticRFTRuntimeService, Version: "2026-02-01"}
+var AgenticRFTRuntimeService = &smithy.ServiceSchema{Schema: &sHTCY, Version: "2026-02-01"}

@@ -7,3599 +7,3034 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateManagedApis                                                 smithy.SchemaExtensions
-	eCreateManagedApi                                                     smithy.SchemaExtensions
-	eCreatePortal                                                         smithy.SchemaExtensions
-	eCreatePortalPreview                                                  smithy.SchemaExtensions
-	eCreateProduct                                                        smithy.SchemaExtensions
-	eCreateProductApiPage                                                 smithy.SchemaExtensions
-	eCreateProductPage                                                    smithy.SchemaExtensions
-	eDeleteDiscoveryConfiguration                                         smithy.SchemaExtensions
-	eDeleteManagedApi                                                     smithy.SchemaExtensions
-	eDeleteOrganizationDiscoveryConfiguration                             smithy.SchemaExtensions
-	eDeletePortal                                                         smithy.SchemaExtensions
-	eDeleteProduct                                                        smithy.SchemaExtensions
-	eDeleteProductApiPage                                                 smithy.SchemaExtensions
-	eDeleteProductPage                                                    smithy.SchemaExtensions
-	eDeleteProductSharingPolicy                                           smithy.SchemaExtensions
-	eDisassociateManagedApis                                              smithy.SchemaExtensions
-	eGetApiInventoryItem                                                  smithy.SchemaExtensions
-	eGetDiscoveryConfiguration                                            smithy.SchemaExtensions
-	eGetManagedApi                                                        smithy.SchemaExtensions
-	eGetOrganizationDiscoveryConfiguration                                smithy.SchemaExtensions
-	eGetPortal                                                            smithy.SchemaExtensions
-	eGetProduct                                                           smithy.SchemaExtensions
-	eGetProductApiPage                                                    smithy.SchemaExtensions
-	eGetProductPage                                                       smithy.SchemaExtensions
-	eGetProductSharingPolicy                                              smithy.SchemaExtensions
-	eListApiInventoryItems                                                smithy.SchemaExtensions
-	eListDiscoveryStatuses                                                smithy.SchemaExtensions
-	eListManagedApiEvents                                                 smithy.SchemaExtensions
-	eListManagedApis                                                      smithy.SchemaExtensions
-	eListPortals                                                          smithy.SchemaExtensions
-	eListProductApiPages                                                  smithy.SchemaExtensions
-	eListProductPages                                                     smithy.SchemaExtensions
-	eListProducts                                                         smithy.SchemaExtensions
-	eListTagsForResource                                                  smithy.SchemaExtensions
-	ePutDiscoveryConfiguration                                            smithy.SchemaExtensions
-	ePutOrganizationDiscoveryConfiguration                                smithy.SchemaExtensions
-	ePutProductSharingPolicy                                              smithy.SchemaExtensions
-	eStartDiscovery                                                       smithy.SchemaExtensions
-	eStopDiscovery                                                        smithy.SchemaExtensions
-	eTagResource                                                          smithy.SchemaExtensions
-	eUntagResource                                                        smithy.SchemaExtensions
-	eUpdatePortal                                                         smithy.SchemaExtensions
-	eUpdatePortalPublishStatus                                            smithy.SchemaExtensions
-	eUpdateProduct                                                        smithy.SchemaExtensions
-	eUpdateProductApiPage                                                 smithy.SchemaExtensions
-	eUpdateProductPage                                                    smithy.SchemaExtensions
-	e_APIPortalControlService                                             smithy.SchemaExtensions
-	eAccessDeniedException                                                smithy.SchemaExtensions
-	eAccessDeniedException_message                                        smithy.SchemaExtensions
-	e_AccountId                                                           smithy.SchemaExtensions
-	e_AccountIdList                                                       smithy.SchemaExtensions
-	e_AccountIdList_member                                                smithy.SchemaExtensions
-	eACMManaged                                                           smithy.SchemaExtensions
-	eACMManaged_domainName                                                smithy.SchemaExtensions
-	eACMManaged_certificateArn                                            smithy.SchemaExtensions
-	e_ApiEndpoint                                                         smithy.SchemaExtensions
-	eApiId                                                                smithy.SchemaExtensions
-	eApiId_identifierParts                                                smithy.SchemaExtensions
-	eApiInventoryFilters                                                  smithy.SchemaExtensions
-	eApiInventoryFilters_discoverySource                                  smithy.SchemaExtensions
-	eApiInventoryFilters_resourceArn                                      smithy.SchemaExtensions
-	eApiInventoryItem                                                     smithy.SchemaExtensions
-	eApiInventoryItem_method                                              smithy.SchemaExtensions
-	eApiInventoryItem_host                                                smithy.SchemaExtensions
-	eApiInventoryItem_port                                                smithy.SchemaExtensions
-	eApiInventoryItem_path                                                smithy.SchemaExtensions
-	eApiInventoryItem_accountId                                           smithy.SchemaExtensions
-	eApiInventoryItem_resourceArn                                         smithy.SchemaExtensions
-	eApiInventoryItem_region                                              smithy.SchemaExtensions
-	eApiInventoryItem_discoverySource                                     smithy.SchemaExtensions
-	eApiInventoryItem_firstSeen                                           smithy.SchemaExtensions
-	eApiInventoryItem_lastSeen                                            smithy.SchemaExtensions
-	eApiInventoryItem_visibility                                          smithy.SchemaExtensions
-	eApiInventoryItem_wafStatus                                           smithy.SchemaExtensions
-	eApiInventoryItem_classification                                      smithy.SchemaExtensions
-	eApiInventoryItem_managedBy                                           smithy.SchemaExtensions
-	eApiInventoryItem_workloads                                           smithy.SchemaExtensions
-	eApiInventoryItemDetail                                               smithy.SchemaExtensions
-	eApiInventoryItemDetail_method                                        smithy.SchemaExtensions
-	eApiInventoryItemDetail_host                                          smithy.SchemaExtensions
-	eApiInventoryItemDetail_port                                          smithy.SchemaExtensions
-	eApiInventoryItemDetail_path                                          smithy.SchemaExtensions
-	eApiInventoryItemDetail_accountId                                     smithy.SchemaExtensions
-	eApiInventoryItemDetail_resourceArn                                   smithy.SchemaExtensions
-	eApiInventoryItemDetail_region                                        smithy.SchemaExtensions
-	eApiInventoryItemDetail_discoverySource                               smithy.SchemaExtensions
-	eApiInventoryItemDetail_visibility                                    smithy.SchemaExtensions
-	eApiInventoryItemDetail_wafStatus                                     smithy.SchemaExtensions
-	eApiInventoryItemDetail_classification                                smithy.SchemaExtensions
-	eApiInventoryItemDetail_managedBy                                     smithy.SchemaExtensions
-	eApiInventoryItemDetail_workloads                                     smithy.SchemaExtensions
-	eApiInventoryItemDetail_managedApiId                                  smithy.SchemaExtensions
-	e_ApiInventoryItemList                                                smithy.SchemaExtensions
-	e_ApiInventoryItemList_member                                         smithy.SchemaExtensions
-	e_ApiPageBody                                                         smithy.SchemaExtensions
-	eApiPageDisplayContent                                                smithy.SchemaExtensions
-	eApiPageDisplayContent_none                                           smithy.SchemaExtensions
-	eApiPageDisplayContent_overrides                                      smithy.SchemaExtensions
-	eApiPageDisplayContentResponse                                        smithy.SchemaExtensions
-	eApiPageDisplayContentResponse_operationName                          smithy.SchemaExtensions
-	eApiPageDisplayContentResponse_apiUrl                                 smithy.SchemaExtensions
-	eApiPageDisplayContentResponse_body                                   smithy.SchemaExtensions
-	eApiSelectionConfiguration                                            smithy.SchemaExtensions
-	eApiSelectionConfiguration_apiSelectionMode                           smithy.SchemaExtensions
-	eApiSelectionConfiguration_ruleFilters                                smithy.SchemaExtensions
-	eApiSelectionMode                                                     smithy.SchemaExtensions
-	eApiSelectionMode_CUSTOM                                              smithy.SchemaExtensions
-	eApiSelectionMode_RULE_BASED                                          smithy.SchemaExtensions
-	eApiSignature                                                         smithy.SchemaExtensions
-	eApiSignature_resourceArn                                             smithy.SchemaExtensions
-	eApiSignature_method                                                  smithy.SchemaExtensions
-	eApiSignature_hostname                                                smithy.SchemaExtensions
-	eApiSignature_port                                                    smithy.SchemaExtensions
-	eApiSignature_path                                                    smithy.SchemaExtensions
-	e_AppClientId                                                         smithy.SchemaExtensions
-	eAuthorization                                                        smithy.SchemaExtensions
-	eAuthorization_authorizationConfig                                    smithy.SchemaExtensions
-	eAuthorization_fineGrainedAccessControl                               smithy.SchemaExtensions
-	eAuthorizationConfig                                                  smithy.SchemaExtensions
-	eAuthorizationConfig_none                                             smithy.SchemaExtensions
-	eAuthorizationConfig_cognitoConfig                                    smithy.SchemaExtensions
-	eBadRequestException                                                  smithy.SchemaExtensions
-	eBadRequestException_message                                          smithy.SchemaExtensions
-	e_CertificateArn                                                      smithy.SchemaExtensions
-	eClassification                                                       smithy.SchemaExtensions
-	eClassification_SHADOW                                                smithy.SchemaExtensions
-	eClassification_MANAGED                                               smithy.SchemaExtensions
-	eClassification_MANAGED_ZOMBIE                                        smithy.SchemaExtensions
-	eClassification_MANAGED_ORPHANED                                      smithy.SchemaExtensions
-	eCognitoConfig                                                        smithy.SchemaExtensions
-	eCognitoConfig_userPoolArn                                            smithy.SchemaExtensions
-	eCognitoConfig_appClientId                                            smithy.SchemaExtensions
-	eCognitoConfig_userPoolDomain                                         smithy.SchemaExtensions
-	eCognitoConfig_identityPoolId                                         smithy.SchemaExtensions
-	e_Color                                                               smithy.SchemaExtensions
-	eConfidence                                                           smithy.SchemaExtensions
-	eConfidence_LOW                                                       smithy.SchemaExtensions
-	eConfidence_MEDIUM                                                    smithy.SchemaExtensions
-	eConfidence_HIGH                                                      smithy.SchemaExtensions
-	eConflictException                                                    smithy.SchemaExtensions
-	eConflictException_message                                            smithy.SchemaExtensions
-	e_Contents                                                            smithy.SchemaExtensions
-	e_Contents_member                                                     smithy.SchemaExtensions
-	eCustomColors                                                         smithy.SchemaExtensions
-	eCustomColors_backgroundColor                                         smithy.SchemaExtensions
-	eCustomColors_navigationColor                                         smithy.SchemaExtensions
-	eCustomColors_headerColor                                             smithy.SchemaExtensions
-	eCustomColors_textColor                                               smithy.SchemaExtensions
-	eCustomColors_accentColor                                             smithy.SchemaExtensions
-	eCustomColors_errorValidationColor                                    smithy.SchemaExtensions
-	eDesiredPublishStatus                                                 smithy.SchemaExtensions
-	eDesiredPublishStatus_PUBLISHED                                       smithy.SchemaExtensions
-	eDesiredPublishStatus_DISABLED                                        smithy.SchemaExtensions
-	e_DiscoveryConfigurationArn                                           smithy.SchemaExtensions
-	eDiscoveryConfigurationData                                           smithy.SchemaExtensions
-	eDiscoveryConfigurationData_arn                                       smithy.SchemaExtensions
-	eDiscoveryConfigurationData_status                                    smithy.SchemaExtensions
-	eDiscoveryConfigurationData_discoverySources                          smithy.SchemaExtensions
-	eDiscoveryConfigurationData_excludedResources                         smithy.SchemaExtensions
-	eDiscoveryConfigurationData_features                                  smithy.SchemaExtensions
-	eDiscoveryConfigurationData_createdAt                                 smithy.SchemaExtensions
-	eDiscoveryConfigurationData_updatedAt                                 smithy.SchemaExtensions
-	eDiscoveryConfigurationStatus                                         smithy.SchemaExtensions
-	eDiscoveryConfigurationStatus_DISABLED                                smithy.SchemaExtensions
-	eDiscoveryConfigurationStatus_ENABLED                                 smithy.SchemaExtensions
-	eDiscoveryConfigurationStatus_UPDATING                                smithy.SchemaExtensions
-	eDiscoveryExclusionFilters                                            smithy.SchemaExtensions
-	eDiscoveryExclusionFilters_organizationalUnitIds                      smithy.SchemaExtensions
-	eDiscoveryExclusionFilters_accountIds                                 smithy.SchemaExtensions
-	eDiscoveryExclusionFilters_resourceArns                               smithy.SchemaExtensions
-	eDiscoveryFailureReason                                               smithy.SchemaExtensions
-	eDiscoveryFailureReason_ACCESS_DENIED                                 smithy.SchemaExtensions
-	eDiscoveryFailureReason_DEPENDENCY_ERROR                              smithy.SchemaExtensions
-	eDiscoveryFailureReason_THROTTLED                                     smithy.SchemaExtensions
-	eDiscoveryFailureReason_INVALID_CONFIGURATION                         smithy.SchemaExtensions
-	eDiscoveryFailureReason_INTERNAL_ERROR                                smithy.SchemaExtensions
-	eDiscoveryFeature                                                     smithy.SchemaExtensions
-	eDiscoveryFeature_AI_DISCOVERY                                        smithy.SchemaExtensions
-	e_DiscoveryFeatureList                                                smithy.SchemaExtensions
-	e_DiscoveryFeatureList_member                                         smithy.SchemaExtensions
-	eDiscoveryInclusionFilters                                            smithy.SchemaExtensions
-	eDiscoveryInclusionFilters_organizationalUnitIds                      smithy.SchemaExtensions
-	eDiscoveryInclusionFilters_accountIds                                 smithy.SchemaExtensions
-	eDiscoverySource                                                      smithy.SchemaExtensions
-	eDiscoverySource_API_GATEWAY                                          smithy.SchemaExtensions
-	eDiscoverySource_ELB                                                  smithy.SchemaExtensions
-	eDiscoverySource_CLOUDFRONT                                           smithy.SchemaExtensions
-	e_DiscoverySourceList                                                 smithy.SchemaExtensions
-	e_DiscoverySourceList_member                                          smithy.SchemaExtensions
-	eDiscoveryStatus                                                      smithy.SchemaExtensions
-	eDiscoveryStatus_accountId                                            smithy.SchemaExtensions
-	eDiscoveryStatus_discoverySource                                      smithy.SchemaExtensions
-	eDiscoveryStatus_status                                               smithy.SchemaExtensions
-	eDiscoveryStatus_failureReason                                        smithy.SchemaExtensions
-	e_DiscoveryStatusList                                                 smithy.SchemaExtensions
-	e_DiscoveryStatusList_member                                          smithy.SchemaExtensions
-	eDiscoveryStatusValue                                                 smithy.SchemaExtensions
-	eDiscoveryStatusValue_STOPPED                                         smithy.SchemaExtensions
-	eDiscoveryStatusValue_PROVISIONING                                    smithy.SchemaExtensions
-	eDiscoveryStatusValue_RUNNING                                         smithy.SchemaExtensions
-	eDiscoveryStatusValue_FAILED                                          smithy.SchemaExtensions
-	eDisplayContent                                                       smithy.SchemaExtensions
-	eDisplayContent_title                                                 smithy.SchemaExtensions
-	eDisplayContent_body                                                  smithy.SchemaExtensions
-	eDisplayContentOverrides                                              smithy.SchemaExtensions
-	eDisplayContentOverrides_operationName                                smithy.SchemaExtensions
-	eDisplayContentOverrides_apiUrl                                       smithy.SchemaExtensions
-	eDisplayContentOverrides_body                                         smithy.SchemaExtensions
-	eDisplayOrder                                                         smithy.SchemaExtensions
-	eDisplayOrder_overviewPageArn                                         smithy.SchemaExtensions
-	eDisplayOrder_productPageArns                                         smithy.SchemaExtensions
-	eDisplayOrder_contents                                                smithy.SchemaExtensions
-	eEndpointConfigurationRequest                                         smithy.SchemaExtensions
-	eEndpointConfigurationRequest_none                                    smithy.SchemaExtensions
-	eEndpointConfigurationRequest_acmManaged                              smithy.SchemaExtensions
-	eEndpointConfigurationResponse                                        smithy.SchemaExtensions
-	eEndpointConfigurationResponse_domainName                             smithy.SchemaExtensions
-	eEndpointConfigurationResponse_certificateArn                         smithy.SchemaExtensions
-	eEndpointConfigurationResponse_portalDomainHostedZoneId               smithy.SchemaExtensions
-	eEndpointConfigurationResponse_portalDefaultDomainName                smithy.SchemaExtensions
-	e_EventId                                                             smithy.SchemaExtensions
-	eEventStatus                                                          smithy.SchemaExtensions
-	eEventStatus_EVENT_STARTED                                            smithy.SchemaExtensions
-	eEventStatus_EVENT_IN_PROGRESS                                        smithy.SchemaExtensions
-	eEventStatus_EVENT_ENDED                                              smithy.SchemaExtensions
-	eEventType                                                            smithy.SchemaExtensions
-	eEventType_WAF_API_SECURITY                                           smithy.SchemaExtensions
-	eFailedItemErrorCode                                                  smithy.SchemaExtensions
-	eFailedItemErrorCode_MANAGED_API_NOT_FOUND                            smithy.SchemaExtensions
-	eFailedItemErrorCode_INTERNAL_ERROR                                   smithy.SchemaExtensions
-	eFailedManagedApiItem                                                 smithy.SchemaExtensions
-	eFailedManagedApiItem_managedApiId                                    smithy.SchemaExtensions
-	eFailedManagedApiItem_errorCode                                       smithy.SchemaExtensions
-	eFailedManagedApiItem_errorMessage                                    smithy.SchemaExtensions
-	e_FailedManagedApiItemList                                            smithy.SchemaExtensions
-	e_FailedManagedApiItemList_member                                     smithy.SchemaExtensions
-	eFindingReason                                                        smithy.SchemaExtensions
-	eFindingReason_AUTHENTICATION_NOT_CONFIGURED                          smithy.SchemaExtensions
-	eFindingReason_REQUEST_VALIDATION_NOT_ENABLED                         smithy.SchemaExtensions
-	eFindingReason_API_KEY_NOT_CONFIGURED                                 smithy.SchemaExtensions
-	eFindingReason_THROTTLING_NOT_ENABLED                                 smithy.SchemaExtensions
-	eFindingReason_THROTTLING_RATE_LIMIT_NOT_SET                          smithy.SchemaExtensions
-	eFindingReason_THROTTLING_BURST_LIMIT_NOT_SET                         smithy.SchemaExtensions
-	eFindingReason_RESPONSE_CACHING_NOT_ENABLED                           smithy.SchemaExtensions
-	eFindingReason_STAGE_WAF_NOT_ASSOCIATED                               smithy.SchemaExtensions
-	eFindingReason_STAGE_ACCESS_LOGGING_NOT_ENABLED                       smithy.SchemaExtensions
-	eFindingReason_PRIVATE_API_RESOURCE_POLICY_MISSING                    smithy.SchemaExtensions
-	eFindingReason_REST_API_TLS_BELOW_1_2                                 smithy.SchemaExtensions
-	eFindingReason_LOAD_BALANCER_WAF_NOT_ASSOCIATED                       smithy.SchemaExtensions
-	eFindingReason_LISTENER_TLS_BELOW_1_2                                 smithy.SchemaExtensions
-	eFindingReason_DISTRIBUTION_TLS_BELOW_1_2                             smithy.SchemaExtensions
-	eFindingReason_DISTRIBUTION_WAF_NOT_ASSOCIATED                        smithy.SchemaExtensions
-	eFindingReason_DISTRIBUTION_SERVES_PLAINTEXT_HTTP                     smithy.SchemaExtensions
-	eFindingReason_DISTRIBUTION_ACCESS_LOGGING_NOT_ENABLED                smithy.SchemaExtensions
-	eFindingReason_GEO_RESTRICTION_NOT_CONFIGURED                         smithy.SchemaExtensions
-	eFindingReason_UNKNOWN                                                smithy.SchemaExtensions
-	eFineGrainedAccessControl                                             smithy.SchemaExtensions
-	eFineGrainedAccessControl_ENABLED                                     smithy.SchemaExtensions
-	eFineGrainedAccessControl_DISABLED                                    smithy.SchemaExtensions
-	e_Host                                                                smithy.SchemaExtensions
-	e_HostedZoneId                                                        smithy.SchemaExtensions
-	eHttpMethod                                                           smithy.SchemaExtensions
-	eHttpMethod_GET                                                       smithy.SchemaExtensions
-	eHttpMethod_POST                                                      smithy.SchemaExtensions
-	eHttpMethod_PUT                                                       smithy.SchemaExtensions
-	eHttpMethod_DELETE                                                    smithy.SchemaExtensions
-	eHttpMethod_PATCH                                                     smithy.SchemaExtensions
-	eHttpMethod_ANY                                                       smithy.SchemaExtensions
-	eHttpMethod_HEAD                                                      smithy.SchemaExtensions
-	eHttpMethod_OPTIONS                                                   smithy.SchemaExtensions
-	eIdentifierParts                                                      smithy.SchemaExtensions
-	eIdentifierParts_path                                                 smithy.SchemaExtensions
-	eIdentifierParts_method                                               smithy.SchemaExtensions
-	eIdentifierParts_resourceArn                                          smithy.SchemaExtensions
-	e_IdentityPoolId                                                      smithy.SchemaExtensions
-	e_IncludedProductArns                                                 smithy.SchemaExtensions
-	e_IncludedProductArns_member                                          smithy.SchemaExtensions
-	eInternalServerException                                              smithy.SchemaExtensions
-	eInternalServerException_message                                      smithy.SchemaExtensions
-	eLimitExceededException                                               smithy.SchemaExtensions
-	eLimitExceededException_message                                       smithy.SchemaExtensions
-	e_LogoUri                                                             smithy.SchemaExtensions
-	e_ManagedApiArn                                                       smithy.SchemaExtensions
-	e_ManagedApiEventMaxResults                                           smithy.SchemaExtensions
-	eManagedApiEventSummary                                               smithy.SchemaExtensions
-	eManagedApiEventSummary_eventId                                       smithy.SchemaExtensions
-	eManagedApiEventSummary_eventType                                     smithy.SchemaExtensions
-	eManagedApiEventSummary_status                                        smithy.SchemaExtensions
-	eManagedApiEventSummary_wafApiSecurityEventDetail                     smithy.SchemaExtensions
-	eManagedApiEventSummary_startedAt                                     smithy.SchemaExtensions
-	eManagedApiEventSummary_endedAt                                       smithy.SchemaExtensions
-	eManagedApiEventSummary_updatedAt                                     smithy.SchemaExtensions
-	e_ManagedApiEventSummaryList                                          smithy.SchemaExtensions
-	e_ManagedApiEventSummaryList_member                                   smithy.SchemaExtensions
-	eManagedApiFinding                                                    smithy.SchemaExtensions
-	eManagedApiFinding_postureId                                          smithy.SchemaExtensions
-	eManagedApiFinding_postureStatus                                      smithy.SchemaExtensions
-	eManagedApiFinding_reason                                             smithy.SchemaExtensions
-	eManagedApiFinding_updatedAt                                          smithy.SchemaExtensions
-	e_ManagedApiFindingList                                               smithy.SchemaExtensions
-	e_ManagedApiFindingList_member                                        smithy.SchemaExtensions
-	e_ManagedApiId                                                        smithy.SchemaExtensions
-	e_ManagedApiIdList                                                    smithy.SchemaExtensions
-	e_ManagedApiIdList_member                                             smithy.SchemaExtensions
-	e_ManagedApiList                                                      smithy.SchemaExtensions
-	e_ManagedApiList_member                                               smithy.SchemaExtensions
-	eManagedApiSummary                                                    smithy.SchemaExtensions
-	eManagedApiSummary_managedApiId                                       smithy.SchemaExtensions
-	eManagedApiSummary_managedApiArn                                      smithy.SchemaExtensions
-	eManagedApiSummary_apiSignature                                       smithy.SchemaExtensions
-	eManagedApiSummary_createdAt                                          smithy.SchemaExtensions
-	eManagedApiSummary_updatedAt                                          smithy.SchemaExtensions
-	eManagedBy                                                            smithy.SchemaExtensions
-	eManagedBy_SELF                                                       smithy.SchemaExtensions
-	eManagedBy_ORGANIZATION                                               smithy.SchemaExtensions
-	e_MaxResults                                                          smithy.SchemaExtensions
-	e_Message                                                             smithy.SchemaExtensions
-	e_Method                                                              smithy.SchemaExtensions
-	e_NextToken                                                           smithy.SchemaExtensions
-	eNone                                                                 smithy.SchemaExtensions
-	e_NonEmptyDiscoverySourceList                                         smithy.SchemaExtensions
-	e_NonEmptyDiscoverySourceList_member                                  smithy.SchemaExtensions
-	e_OperationName                                                       smithy.SchemaExtensions
-	e_OrganizationalUnitId                                                smithy.SchemaExtensions
-	e_OrganizationalUnitIdList                                            smithy.SchemaExtensions
-	e_OrganizationalUnitIdList_member                                     smithy.SchemaExtensions
-	eOrganizationDiscoveryConfigurationData                               smithy.SchemaExtensions
-	eOrganizationDiscoveryConfigurationData_arn                           smithy.SchemaExtensions
-	eOrganizationDiscoveryConfigurationData_status                        smithy.SchemaExtensions
-	eOrganizationDiscoveryConfigurationData_discoverySources              smithy.SchemaExtensions
-	eOrganizationDiscoveryConfigurationData_exclusionFilters              smithy.SchemaExtensions
-	eOrganizationDiscoveryConfigurationData_discoveryFilters              smithy.SchemaExtensions
-	eOrganizationDiscoveryConfigurationData_features                      smithy.SchemaExtensions
-	eOrganizationDiscoveryConfigurationData_createdAt                     smithy.SchemaExtensions
-	eOrganizationDiscoveryConfigurationData_updatedAt                     smithy.SchemaExtensions
-	eOrganizationDiscoveryFilters                                         smithy.SchemaExtensions
-	eOrganizationDiscoveryFilters_exclusionFilters                        smithy.SchemaExtensions
-	eOrganizationDiscoveryFilters_inclusionFilters                        smithy.SchemaExtensions
-	e_OrgDiscoveryConfigurationArn                                        smithy.SchemaExtensions
-	e_PageBody                                                            smithy.SchemaExtensions
-	e_PageTitle                                                           smithy.SchemaExtensions
-	e_Path                                                                smithy.SchemaExtensions
-	e_PolicyDocument                                                      smithy.SchemaExtensions
-	e_PortalArn                                                           smithy.SchemaExtensions
-	ePortalContent                                                        smithy.SchemaExtensions
-	ePortalContent_displayName                                            smithy.SchemaExtensions
-	ePortalContent_description                                            smithy.SchemaExtensions
-	ePortalContent_theme                                                  smithy.SchemaExtensions
-	e_PortalDescription                                                   smithy.SchemaExtensions
-	e_PortalDomainName                                                    smithy.SchemaExtensions
-	e_PortalId                                                            smithy.SchemaExtensions
-	e_PortalList                                                          smithy.SchemaExtensions
-	e_PortalList_member                                                   smithy.SchemaExtensions
-	e_PortalName                                                          smithy.SchemaExtensions
-	ePortalStatusException                                                smithy.SchemaExtensions
-	ePortalStatusException_exception                                      smithy.SchemaExtensions
-	ePortalStatusException_message                                        smithy.SchemaExtensions
-	ePortalStatusExceptionType                                            smithy.SchemaExtensions
-	ePortalStatusExceptionType_INTERNAL_FAILURE                           smithy.SchemaExtensions
-	ePortalStatusExceptionType_UNSHARED_PRODUCT_EXCEPTION                 smithy.SchemaExtensions
-	ePortalStatusExceptionType_CLOUDFRONT_DOMAIN_IN_USE                   smithy.SchemaExtensions
-	ePortalStatusExceptionType_MISSING_CLOUDFRONT_PERMISSIONS             smithy.SchemaExtensions
-	ePortalSummary                                                        smithy.SchemaExtensions
-	ePortalSummary_portalId                                               smithy.SchemaExtensions
-	ePortalSummary_portalArn                                              smithy.SchemaExtensions
-	ePortalSummary_endpointConfiguration                                  smithy.SchemaExtensions
-	ePortalSummary_authorization                                          smithy.SchemaExtensions
-	ePortalSummary_portalContent                                          smithy.SchemaExtensions
-	ePortalSummary_includedProductArns                                    smithy.SchemaExtensions
-	ePortalSummary_publishStatus                                          smithy.SchemaExtensions
-	ePortalSummary_statusException                                        smithy.SchemaExtensions
-	ePortalSummary_updatedAt                                              smithy.SchemaExtensions
-	ePortalSummary_publishedAt                                            smithy.SchemaExtensions
-	ePortalSummary_publishDescription                                     smithy.SchemaExtensions
-	ePortalSummary_rumAppMonitorName                                      smithy.SchemaExtensions
-	ePortalSummary_preview                                                smithy.SchemaExtensions
-	ePortalTheme                                                          smithy.SchemaExtensions
-	ePortalTheme_customColors                                             smithy.SchemaExtensions
-	ePortalTheme_logoUploadedAt                                           smithy.SchemaExtensions
-	ePostureStatus                                                        smithy.SchemaExtensions
-	ePostureStatus_TRUE                                                   smithy.SchemaExtensions
-	ePostureStatus_FALSE                                                  smithy.SchemaExtensions
-	ePostureStatus_NOT_APPLICABLE                                         smithy.SchemaExtensions
-	ePostureStatus_INSUFFICIENT_DATA                                      smithy.SchemaExtensions
-	ePreview                                                              smithy.SchemaExtensions
-	ePreview_previewStatus                                                smithy.SchemaExtensions
-	ePreview_statusException                                              smithy.SchemaExtensions
-	ePreview_previewUrl                                                   smithy.SchemaExtensions
-	ePreviewStatus                                                        smithy.SchemaExtensions
-	ePreviewStatus_PREVIEW_IN_PROGRESS                                    smithy.SchemaExtensions
-	ePreviewStatus_PREVIEW_FAILED                                         smithy.SchemaExtensions
-	ePreviewStatus_PREVIEW_READY                                          smithy.SchemaExtensions
-	e_ProductApiPageArn                                                   smithy.SchemaExtensions
-	e_ProductApiPageArnList                                               smithy.SchemaExtensions
-	e_ProductApiPageArnList_member                                        smithy.SchemaExtensions
-	e_ProductApiPageId                                                    smithy.SchemaExtensions
-	e_ProductApiPageList                                                  smithy.SchemaExtensions
-	e_ProductApiPageList_member                                           smithy.SchemaExtensions
-	eProductApiPageStatusException                                        smithy.SchemaExtensions
-	eProductApiPageStatusException_exception                              smithy.SchemaExtensions
-	eProductApiPageStatusException_message                                smithy.SchemaExtensions
-	eProductApiPageStatusExceptionType                                    smithy.SchemaExtensions
-	eProductApiPageStatusExceptionType_INTERNAL_FAILURE                   smithy.SchemaExtensions
-	eProductApiPageStatusExceptionType_RESOURCE_DELETED                   smithy.SchemaExtensions
-	eProductApiPageStatusExceptionType_MEMBER_LEFT_ORG                    smithy.SchemaExtensions
-	eProductApiPageSummaryNoBody                                          smithy.SchemaExtensions
-	eProductApiPageSummaryNoBody_productApiPageId                         smithy.SchemaExtensions
-	eProductApiPageSummaryNoBody_productApiPageArn                        smithy.SchemaExtensions
-	eProductApiPageSummaryNoBody_apiId                                    smithy.SchemaExtensions
-	eProductApiPageSummaryNoBody_operationName                            smithy.SchemaExtensions
-	eProductApiPageSummaryNoBody_apiUrl                                   smithy.SchemaExtensions
-	eProductApiPageSummaryNoBody_tryItState                               smithy.SchemaExtensions
-	eProductApiPageSummaryNoBody_updatedAt                                smithy.SchemaExtensions
-	eProductApiPageSummaryNoBody_status                                   smithy.SchemaExtensions
-	eProductApiPageSummaryNoBody_statusException                          smithy.SchemaExtensions
-	e_ProductArn                                                          smithy.SchemaExtensions
-	e_ProductDescription                                                  smithy.SchemaExtensions
-	eProductFailureReason                                                 smithy.SchemaExtensions
-	eProductFailureReason_API_PAGE_ATTACHED                               smithy.SchemaExtensions
-	eProductFailureReason_EVALUATION_ERROR                                smithy.SchemaExtensions
-	e_ProductId                                                           smithy.SchemaExtensions
-	e_ProductList                                                         smithy.SchemaExtensions
-	e_ProductList_member                                                  smithy.SchemaExtensions
-	e_ProductName                                                         smithy.SchemaExtensions
-	e_ProductPageArn                                                      smithy.SchemaExtensions
-	e_ProductPageArnList                                                  smithy.SchemaExtensions
-	e_ProductPageArnList_member                                           smithy.SchemaExtensions
-	e_ProductPageId                                                       smithy.SchemaExtensions
-	e_ProductPageList                                                     smithy.SchemaExtensions
-	e_ProductPageList_member                                              smithy.SchemaExtensions
-	eProductPageSummaryNoBody                                             smithy.SchemaExtensions
-	eProductPageSummaryNoBody_productPageId                               smithy.SchemaExtensions
-	eProductPageSummaryNoBody_productPageArn                              smithy.SchemaExtensions
-	eProductPageSummaryNoBody_pageTitle                                   smithy.SchemaExtensions
-	eProductPageSummaryNoBody_updatedAt                                   smithy.SchemaExtensions
-	eProductStatus                                                        smithy.SchemaExtensions
-	eProductStatus_ACTIVE                                                 smithy.SchemaExtensions
-	eProductStatus_IN_PROGRESS                                            smithy.SchemaExtensions
-	eProductStatus_FAILED                                                 smithy.SchemaExtensions
-	eProductSummary                                                       smithy.SchemaExtensions
-	eProductSummary_productId                                             smithy.SchemaExtensions
-	eProductSummary_productArn                                            smithy.SchemaExtensions
-	eProductSummary_displayName                                           smithy.SchemaExtensions
-	eProductSummary_description                                           smithy.SchemaExtensions
-	eProductSummary_updatedAt                                             smithy.SchemaExtensions
-	eProductSummary_apiSelectionConfiguration                             smithy.SchemaExtensions
-	eProductSummary_status                                                smithy.SchemaExtensions
-	eProductSummary_failureReason                                         smithy.SchemaExtensions
-	e_PublishDescription                                                  smithy.SchemaExtensions
-	ePublishStatus                                                        smithy.SchemaExtensions
-	ePublishStatus_PUBLISHED                                              smithy.SchemaExtensions
-	ePublishStatus_PUBLISH_IN_PROGRESS                                    smithy.SchemaExtensions
-	ePublishStatus_PUBLISH_FAILED                                         smithy.SchemaExtensions
-	ePublishStatus_DISABLE_IN_PROGRESS                                    smithy.SchemaExtensions
-	ePublishStatus_DISABLE_FAILED                                         smithy.SchemaExtensions
-	ePublishStatus_DISABLED                                               smithy.SchemaExtensions
-	e_ResourceArn                                                         smithy.SchemaExtensions
-	e_ResourceArnList                                                     smithy.SchemaExtensions
-	e_ResourceArnList_member                                              smithy.SchemaExtensions
-	eResourceNotFoundException                                            smithy.SchemaExtensions
-	eResourceNotFoundException_message                                    smithy.SchemaExtensions
-	eResourceOwner                                                        smithy.SchemaExtensions
-	eResourceOwner_ALL                                                    smithy.SchemaExtensions
-	eResourceOwner_SELF                                                   smithy.SchemaExtensions
-	eResourceOwner_OTHER_ACCOUNTS                                         smithy.SchemaExtensions
-	eRuleFilter                                                           smithy.SchemaExtensions
-	eRuleFilter_key                                                       smithy.SchemaExtensions
-	eRuleFilter_values                                                    smithy.SchemaExtensions
-	eRuleFilterKey                                                        smithy.SchemaExtensions
-	eRuleFilterKey_RESOURCE_ARN                                           smithy.SchemaExtensions
-	eRuleFilterKey_HOST                                                   smithy.SchemaExtensions
-	eRuleFilterKey_METHOD                                                 smithy.SchemaExtensions
-	eRuleFilterKey_PATH                                                   smithy.SchemaExtensions
-	eRuleFilterKey_PORT                                                   smithy.SchemaExtensions
-	eRuleFilterKey_ACCOUNT                                                smithy.SchemaExtensions
-	e_RuleFilterList                                                      smithy.SchemaExtensions
-	e_RuleFilterList_member                                               smithy.SchemaExtensions
-	e_RuleFilterValue                                                     smithy.SchemaExtensions
-	e_RuleFilterValueList                                                 smithy.SchemaExtensions
-	e_RuleFilterValueList_member                                          smithy.SchemaExtensions
-	e_RUMAppMonitorName                                                   smithy.SchemaExtensions
-	eSection                                                              smithy.SchemaExtensions
-	eSection_sectionName                                                  smithy.SchemaExtensions
-	eSection_productApiPageArns                                           smithy.SchemaExtensions
-	eStatus                                                               smithy.SchemaExtensions
-	eStatus_AVAILABLE                                                     smithy.SchemaExtensions
-	eStatus_IN_PROGRESS                                                   smithy.SchemaExtensions
-	eStatus_FAILED                                                        smithy.SchemaExtensions
-	e_StringWithLengthBetween1And1600                                     smithy.SchemaExtensions
-	e_TagKey                                                              smithy.SchemaExtensions
-	e_TagKeys                                                             smithy.SchemaExtensions
-	e_TagKeys_member                                                      smithy.SchemaExtensions
-	e_Tags                                                                smithy.SchemaExtensions
-	e_Tags_key                                                            smithy.SchemaExtensions
-	e_Tags_value                                                          smithy.SchemaExtensions
-	e_TagValue                                                            smithy.SchemaExtensions
-	e_ThreatCategory                                                      smithy.SchemaExtensions
-	e_ThreatLabel                                                         smithy.SchemaExtensions
-	eTryItState                                                           smithy.SchemaExtensions
-	eTryItState_ENABLED                                                   smithy.SchemaExtensions
-	eTryItState_DISABLED                                                  smithy.SchemaExtensions
-	e_UserPoolArn                                                         smithy.SchemaExtensions
-	e_UserPoolDomain                                                      smithy.SchemaExtensions
-	eVisibility                                                           smithy.SchemaExtensions
-	eVisibility_PUBLIC                                                    smithy.SchemaExtensions
-	eVisibility_PRIVATE                                                   smithy.SchemaExtensions
-	eWafApiSecurityEventDetail                                            smithy.SchemaExtensions
-	eWafApiSecurityEventDetail_label                                      smithy.SchemaExtensions
-	eWafApiSecurityEventDetail_category                                   smithy.SchemaExtensions
-	eWafApiSecurityEventDetail_confidence                                 smithy.SchemaExtensions
-	eWafApiSecurityEventDetail_webAclArn                                  smithy.SchemaExtensions
-	eWafStatus                                                            smithy.SchemaExtensions
-	eWafStatus_ENABLED                                                    smithy.SchemaExtensions
-	eWafStatus_DISABLED                                                   smithy.SchemaExtensions
-	e_WebAclArn                                                           smithy.SchemaExtensions
-	eWorkload                                                             smithy.SchemaExtensions
-	eWorkload_MCP                                                         smithy.SchemaExtensions
-	eWorkload_LLM                                                         smithy.SchemaExtensions
-	eWorkload_A2A                                                         smithy.SchemaExtensions
-	e_WorkloadList                                                        smithy.SchemaExtensions
-	e_WorkloadList_member                                                 smithy.SchemaExtensions
-	eAssociateManagedApisRequest                                          smithy.SchemaExtensions
-	eAssociateManagedApisRequest_productId                                smithy.SchemaExtensions
-	eAssociateManagedApisRequest_managedApiIds                            smithy.SchemaExtensions
-	eAssociateManagedApisResponse                                         smithy.SchemaExtensions
-	eAssociateManagedApisResponse_failedItems                             smithy.SchemaExtensions
-	eCreateManagedApiRequest                                              smithy.SchemaExtensions
-	eCreateManagedApiRequest_apiSignature                                 smithy.SchemaExtensions
-	eCreateManagedApiRequest_tags                                         smithy.SchemaExtensions
-	eCreateManagedApiResponse                                             smithy.SchemaExtensions
-	eCreateManagedApiResponse_managedApiId                                smithy.SchemaExtensions
-	eCreateManagedApiResponse_managedApiArn                               smithy.SchemaExtensions
-	eCreateManagedApiResponse_apiSignature                                smithy.SchemaExtensions
-	eCreateManagedApiResponse_createdAt                                   smithy.SchemaExtensions
-	eCreateManagedApiResponse_updatedAt                                   smithy.SchemaExtensions
-	eCreateManagedApiResponse_tags                                        smithy.SchemaExtensions
-	eCreatePortalRequest                                                  smithy.SchemaExtensions
-	eCreatePortalRequest_portalContent                                    smithy.SchemaExtensions
-	eCreatePortalRequest_endpointConfiguration                            smithy.SchemaExtensions
-	eCreatePortalRequest_authorization                                    smithy.SchemaExtensions
-	eCreatePortalRequest_includedProductArns                              smithy.SchemaExtensions
-	eCreatePortalRequest_logoUri                                          smithy.SchemaExtensions
-	eCreatePortalRequest_rumAppMonitorName                                smithy.SchemaExtensions
-	eCreatePortalRequest_tags                                             smithy.SchemaExtensions
-	eCreatePortalResponse                                                 smithy.SchemaExtensions
-	eCreatePortalResponse_portalId                                        smithy.SchemaExtensions
-	eCreatePortalResponse_portalArn                                       smithy.SchemaExtensions
-	eCreatePortalResponse_endpointConfiguration                           smithy.SchemaExtensions
-	eCreatePortalResponse_authorization                                   smithy.SchemaExtensions
-	eCreatePortalResponse_portalContent                                   smithy.SchemaExtensions
-	eCreatePortalResponse_includedProductArns                             smithy.SchemaExtensions
-	eCreatePortalResponse_publishStatus                                   smithy.SchemaExtensions
-	eCreatePortalResponse_statusException                                 smithy.SchemaExtensions
-	eCreatePortalResponse_updatedAt                                       smithy.SchemaExtensions
-	eCreatePortalResponse_publishedAt                                     smithy.SchemaExtensions
-	eCreatePortalResponse_publishDescription                              smithy.SchemaExtensions
-	eCreatePortalResponse_rumAppMonitorName                               smithy.SchemaExtensions
-	eCreatePortalResponse_tags                                            smithy.SchemaExtensions
-	eCreatePortalPreviewRequest                                           smithy.SchemaExtensions
-	eCreatePortalPreviewRequest_portalId                                  smithy.SchemaExtensions
-	eCreateProductApiPageRequest                                          smithy.SchemaExtensions
-	eCreateProductApiPageRequest_productId                                smithy.SchemaExtensions
-	eCreateProductApiPageRequest_managedApiId                             smithy.SchemaExtensions
-	eCreateProductApiPageRequest_displayContent                           smithy.SchemaExtensions
-	eCreateProductApiPageRequest_tryItState                               smithy.SchemaExtensions
-	eCreateProductApiPageRequest_tags                                     smithy.SchemaExtensions
-	eCreateProductApiPageResponse                                         smithy.SchemaExtensions
-	eCreateProductApiPageResponse_productApiPageId                        smithy.SchemaExtensions
-	eCreateProductApiPageResponse_productApiPageArn                       smithy.SchemaExtensions
-	eCreateProductApiPageResponse_apiId                                   smithy.SchemaExtensions
-	eCreateProductApiPageResponse_displayContent                          smithy.SchemaExtensions
-	eCreateProductApiPageResponse_tryItState                              smithy.SchemaExtensions
-	eCreateProductApiPageResponse_updatedAt                               smithy.SchemaExtensions
-	eCreateProductApiPageResponse_status                                  smithy.SchemaExtensions
-	eCreateProductApiPageResponse_statusException                         smithy.SchemaExtensions
-	eCreateProductApiPageResponse_tags                                    smithy.SchemaExtensions
-	eCreateProductRequest                                                 smithy.SchemaExtensions
-	eCreateProductRequest_displayName                                     smithy.SchemaExtensions
-	eCreateProductRequest_description                                     smithy.SchemaExtensions
-	eCreateProductRequest_tags                                            smithy.SchemaExtensions
-	eCreateProductRequest_apiSelectionConfiguration                       smithy.SchemaExtensions
-	eCreateProductResponse                                                smithy.SchemaExtensions
-	eCreateProductResponse_productId                                      smithy.SchemaExtensions
-	eCreateProductResponse_productArn                                     smithy.SchemaExtensions
-	eCreateProductResponse_displayName                                    smithy.SchemaExtensions
-	eCreateProductResponse_displayOrder                                   smithy.SchemaExtensions
-	eCreateProductResponse_description                                    smithy.SchemaExtensions
-	eCreateProductResponse_updatedAt                                      smithy.SchemaExtensions
-	eCreateProductResponse_tags                                           smithy.SchemaExtensions
-	eCreateProductResponse_apiSelectionConfiguration                      smithy.SchemaExtensions
-	eCreateProductResponse_status                                         smithy.SchemaExtensions
-	eCreateProductResponse_failureReason                                  smithy.SchemaExtensions
-	eCreateProductPageRequest                                             smithy.SchemaExtensions
-	eCreateProductPageRequest_productId                                   smithy.SchemaExtensions
-	eCreateProductPageRequest_displayContent                              smithy.SchemaExtensions
-	eCreateProductPageRequest_tags                                        smithy.SchemaExtensions
-	eCreateProductPageResponse                                            smithy.SchemaExtensions
-	eCreateProductPageResponse_productPageId                              smithy.SchemaExtensions
-	eCreateProductPageResponse_productPageArn                             smithy.SchemaExtensions
-	eCreateProductPageResponse_displayContent                             smithy.SchemaExtensions
-	eCreateProductPageResponse_updatedAt                                  smithy.SchemaExtensions
-	eCreateProductPageResponse_tags                                       smithy.SchemaExtensions
-	eDeleteDiscoveryConfigurationRequest                                  smithy.SchemaExtensions
-	eDeleteManagedApiRequest                                              smithy.SchemaExtensions
-	eDeleteManagedApiRequest_managedApiId                                 smithy.SchemaExtensions
-	eDeleteManagedApiResponse                                             smithy.SchemaExtensions
-	eDeleteOrganizationDiscoveryConfigurationRequest                      smithy.SchemaExtensions
-	eDeletePortalRequest                                                  smithy.SchemaExtensions
-	eDeletePortalRequest_portalId                                         smithy.SchemaExtensions
-	eDeleteProductApiPageRequest                                          smithy.SchemaExtensions
-	eDeleteProductApiPageRequest_productId                                smithy.SchemaExtensions
-	eDeleteProductApiPageRequest_productApiPageId                         smithy.SchemaExtensions
-	eDeleteProductRequest                                                 smithy.SchemaExtensions
-	eDeleteProductRequest_productId                                       smithy.SchemaExtensions
-	eDeleteProductPageRequest                                             smithy.SchemaExtensions
-	eDeleteProductPageRequest_productId                                   smithy.SchemaExtensions
-	eDeleteProductPageRequest_productPageId                               smithy.SchemaExtensions
-	eDeleteProductSharingPolicyRequest                                    smithy.SchemaExtensions
-	eDeleteProductSharingPolicyRequest_productId                          smithy.SchemaExtensions
-	eDisassociateManagedApisRequest                                       smithy.SchemaExtensions
-	eDisassociateManagedApisRequest_productId                             smithy.SchemaExtensions
-	eDisassociateManagedApisRequest_managedApiIds                         smithy.SchemaExtensions
-	eDisassociateManagedApisResponse                                      smithy.SchemaExtensions
-	eDisassociateManagedApisResponse_failedItems                          smithy.SchemaExtensions
-	eGetApiInventoryItemRequest                                           smithy.SchemaExtensions
-	eGetApiInventoryItemRequest_method                                    smithy.SchemaExtensions
-	eGetApiInventoryItemRequest_host                                      smithy.SchemaExtensions
-	eGetApiInventoryItemRequest_port                                      smithy.SchemaExtensions
-	eGetApiInventoryItemRequest_path                                      smithy.SchemaExtensions
-	eGetApiInventoryItemRequest_resourceArn                               smithy.SchemaExtensions
-	eGetApiInventoryItemResponse                                          smithy.SchemaExtensions
-	eGetApiInventoryItemResponse_item                                     smithy.SchemaExtensions
-	eGetDiscoveryConfigurationRequest                                     smithy.SchemaExtensions
-	eGetDiscoveryConfigurationResponse                                    smithy.SchemaExtensions
-	eGetDiscoveryConfigurationResponse_discoveryConfiguration             smithy.SchemaExtensions
-	eGetDiscoveryConfigurationResponse_tags                               smithy.SchemaExtensions
-	eGetManagedApiRequest                                                 smithy.SchemaExtensions
-	eGetManagedApiRequest_managedApiId                                    smithy.SchemaExtensions
-	eGetManagedApiResponse                                                smithy.SchemaExtensions
-	eGetManagedApiResponse_managedApiId                                   smithy.SchemaExtensions
-	eGetManagedApiResponse_managedApiArn                                  smithy.SchemaExtensions
-	eGetManagedApiResponse_apiSignature                                   smithy.SchemaExtensions
-	eGetManagedApiResponse_createdAt                                      smithy.SchemaExtensions
-	eGetManagedApiResponse_updatedAt                                      smithy.SchemaExtensions
-	eGetManagedApiResponse_findings                                       smithy.SchemaExtensions
-	eGetManagedApiResponse_tags                                           smithy.SchemaExtensions
-	eGetOrganizationDiscoveryConfigurationRequest                         smithy.SchemaExtensions
-	eGetOrganizationDiscoveryConfigurationResponse                        smithy.SchemaExtensions
-	eGetOrganizationDiscoveryConfigurationResponse_discoveryConfiguration smithy.SchemaExtensions
-	eGetOrganizationDiscoveryConfigurationResponse_tags                   smithy.SchemaExtensions
-	eGetPortalRequest                                                     smithy.SchemaExtensions
-	eGetPortalRequest_portalId                                            smithy.SchemaExtensions
-	eGetPortalResponse                                                    smithy.SchemaExtensions
-	eGetPortalResponse_portalId                                           smithy.SchemaExtensions
-	eGetPortalResponse_portalArn                                          smithy.SchemaExtensions
-	eGetPortalResponse_endpointConfiguration                              smithy.SchemaExtensions
-	eGetPortalResponse_authorization                                      smithy.SchemaExtensions
-	eGetPortalResponse_portalContent                                      smithy.SchemaExtensions
-	eGetPortalResponse_includedProductArns                                smithy.SchemaExtensions
-	eGetPortalResponse_publishStatus                                      smithy.SchemaExtensions
-	eGetPortalResponse_statusException                                    smithy.SchemaExtensions
-	eGetPortalResponse_updatedAt                                          smithy.SchemaExtensions
-	eGetPortalResponse_publishedAt                                        smithy.SchemaExtensions
-	eGetPortalResponse_publishDescription                                 smithy.SchemaExtensions
-	eGetPortalResponse_rumAppMonitorName                                  smithy.SchemaExtensions
-	eGetPortalResponse_preview                                            smithy.SchemaExtensions
-	eGetPortalResponse_tags                                               smithy.SchemaExtensions
-	eGetProductApiPageRequest                                             smithy.SchemaExtensions
-	eGetProductApiPageRequest_productId                                   smithy.SchemaExtensions
-	eGetProductApiPageRequest_productApiPageId                            smithy.SchemaExtensions
-	eGetProductApiPageRequest_resourceOwnerAccountId                      smithy.SchemaExtensions
-	eGetProductApiPageRequest_includeRawDisplayContent                    smithy.SchemaExtensions
-	eGetProductApiPageResponse                                            smithy.SchemaExtensions
-	eGetProductApiPageResponse_productApiPageId                           smithy.SchemaExtensions
-	eGetProductApiPageResponse_productApiPageArn                          smithy.SchemaExtensions
-	eGetProductApiPageResponse_apiId                                      smithy.SchemaExtensions
-	eGetProductApiPageResponse_displayContent                             smithy.SchemaExtensions
-	eGetProductApiPageResponse_tryItState                                 smithy.SchemaExtensions
-	eGetProductApiPageResponse_updatedAt                                  smithy.SchemaExtensions
-	eGetProductApiPageResponse_status                                     smithy.SchemaExtensions
-	eGetProductApiPageResponse_rawDisplayContent                          smithy.SchemaExtensions
-	eGetProductApiPageResponse_statusException                            smithy.SchemaExtensions
-	eGetProductApiPageResponse_tags                                       smithy.SchemaExtensions
-	eGetProductRequest                                                    smithy.SchemaExtensions
-	eGetProductRequest_productId                                          smithy.SchemaExtensions
-	eGetProductRequest_resourceOwnerAccountId                             smithy.SchemaExtensions
-	eGetProductResponse                                                   smithy.SchemaExtensions
-	eGetProductResponse_productId                                         smithy.SchemaExtensions
-	eGetProductResponse_productArn                                        smithy.SchemaExtensions
-	eGetProductResponse_displayName                                       smithy.SchemaExtensions
-	eGetProductResponse_displayOrder                                      smithy.SchemaExtensions
-	eGetProductResponse_description                                       smithy.SchemaExtensions
-	eGetProductResponse_updatedAt                                         smithy.SchemaExtensions
-	eGetProductResponse_tags                                              smithy.SchemaExtensions
-	eGetProductResponse_apiSelectionConfiguration                         smithy.SchemaExtensions
-	eGetProductResponse_status                                            smithy.SchemaExtensions
-	eGetProductResponse_failureReason                                     smithy.SchemaExtensions
-	eGetProductPageRequest                                                smithy.SchemaExtensions
-	eGetProductPageRequest_productId                                      smithy.SchemaExtensions
-	eGetProductPageRequest_productPageId                                  smithy.SchemaExtensions
-	eGetProductPageRequest_resourceOwnerAccountId                         smithy.SchemaExtensions
-	eGetProductPageResponse                                               smithy.SchemaExtensions
-	eGetProductPageResponse_productPageId                                 smithy.SchemaExtensions
-	eGetProductPageResponse_productPageArn                                smithy.SchemaExtensions
-	eGetProductPageResponse_displayContent                                smithy.SchemaExtensions
-	eGetProductPageResponse_updatedAt                                     smithy.SchemaExtensions
-	eGetProductPageResponse_tags                                          smithy.SchemaExtensions
-	eGetProductSharingPolicyRequest                                       smithy.SchemaExtensions
-	eGetProductSharingPolicyRequest_productId                             smithy.SchemaExtensions
-	eGetProductSharingPolicyResponse                                      smithy.SchemaExtensions
-	eGetProductSharingPolicyResponse_productId                            smithy.SchemaExtensions
-	eGetProductSharingPolicyResponse_policyDocument                       smithy.SchemaExtensions
-	eGetProductSharingPolicyResponse_tags                                 smithy.SchemaExtensions
-	eListApiInventoryItemsRequest                                         smithy.SchemaExtensions
-	eListApiInventoryItemsRequest_filters                                 smithy.SchemaExtensions
-	eListApiInventoryItemsRequest_maxResults                              smithy.SchemaExtensions
-	eListApiInventoryItemsRequest_nextToken                               smithy.SchemaExtensions
-	eListApiInventoryItemsResponse                                        smithy.SchemaExtensions
-	eListApiInventoryItemsResponse_items                                  smithy.SchemaExtensions
-	eListApiInventoryItemsResponse_nextToken                              smithy.SchemaExtensions
-	eListDiscoveryStatusesRequest                                         smithy.SchemaExtensions
-	eListDiscoveryStatusesRequest_discoverySource                         smithy.SchemaExtensions
-	eListDiscoveryStatusesRequest_maxResults                              smithy.SchemaExtensions
-	eListDiscoveryStatusesRequest_nextToken                               smithy.SchemaExtensions
-	eListDiscoveryStatusesResponse                                        smithy.SchemaExtensions
-	eListDiscoveryStatusesResponse_items                                  smithy.SchemaExtensions
-	eListDiscoveryStatusesResponse_nextToken                              smithy.SchemaExtensions
-	eListManagedApiEventsRequest                                          smithy.SchemaExtensions
-	eListManagedApiEventsRequest_managedApiId                             smithy.SchemaExtensions
-	eListManagedApiEventsRequest_startedAfter                             smithy.SchemaExtensions
-	eListManagedApiEventsRequest_startedBefore                            smithy.SchemaExtensions
-	eListManagedApiEventsRequest_maxResults                               smithy.SchemaExtensions
-	eListManagedApiEventsRequest_nextToken                                smithy.SchemaExtensions
-	eListManagedApiEventsResponse                                         smithy.SchemaExtensions
-	eListManagedApiEventsResponse_items                                   smithy.SchemaExtensions
-	eListManagedApiEventsResponse_nextToken                               smithy.SchemaExtensions
-	eListManagedApisRequest                                               smithy.SchemaExtensions
-	eListManagedApisRequest_maxResults                                    smithy.SchemaExtensions
-	eListManagedApisRequest_nextToken                                     smithy.SchemaExtensions
-	eListManagedApisRequest_productId                                     smithy.SchemaExtensions
-	eListManagedApisResponse                                              smithy.SchemaExtensions
-	eListManagedApisResponse_nextToken                                    smithy.SchemaExtensions
-	eListManagedApisResponse_items                                        smithy.SchemaExtensions
-	eListPortalsRequest                                                   smithy.SchemaExtensions
-	eListPortalsRequest_maxResults                                        smithy.SchemaExtensions
-	eListPortalsRequest_nextToken                                         smithy.SchemaExtensions
-	eListPortalsResponse                                                  smithy.SchemaExtensions
-	eListPortalsResponse_items                                            smithy.SchemaExtensions
-	eListPortalsResponse_nextToken                                        smithy.SchemaExtensions
-	eListProductApiPagesRequest                                           smithy.SchemaExtensions
-	eListProductApiPagesRequest_productId                                 smithy.SchemaExtensions
-	eListProductApiPagesRequest_nextToken                                 smithy.SchemaExtensions
-	eListProductApiPagesRequest_maxResults                                smithy.SchemaExtensions
-	eListProductApiPagesRequest_resourceOwnerAccountId                    smithy.SchemaExtensions
-	eListProductApiPagesResponse                                          smithy.SchemaExtensions
-	eListProductApiPagesResponse_nextToken                                smithy.SchemaExtensions
-	eListProductApiPagesResponse_items                                    smithy.SchemaExtensions
-	eListProductPagesRequest                                              smithy.SchemaExtensions
-	eListProductPagesRequest_productId                                    smithy.SchemaExtensions
-	eListProductPagesRequest_nextToken                                    smithy.SchemaExtensions
-	eListProductPagesRequest_maxResults                                   smithy.SchemaExtensions
-	eListProductPagesRequest_resourceOwnerAccountId                       smithy.SchemaExtensions
-	eListProductPagesResponse                                             smithy.SchemaExtensions
-	eListProductPagesResponse_nextToken                                   smithy.SchemaExtensions
-	eListProductPagesResponse_items                                       smithy.SchemaExtensions
-	eListProductsRequest                                                  smithy.SchemaExtensions
-	eListProductsRequest_maxResults                                       smithy.SchemaExtensions
-	eListProductsRequest_nextToken                                        smithy.SchemaExtensions
-	eListProductsRequest_resourceOwner                                    smithy.SchemaExtensions
-	eListProductsRequest_managedApiId                                     smithy.SchemaExtensions
-	eListProductsResponse                                                 smithy.SchemaExtensions
-	eListProductsResponse_nextToken                                       smithy.SchemaExtensions
-	eListProductsResponse_items                                           smithy.SchemaExtensions
-	eListTagsForResourceRequest                                           smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                               smithy.SchemaExtensions
-	eListTagsForResourceResponse                                          smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                     smithy.SchemaExtensions
-	ePutDiscoveryConfigurationRequest                                     smithy.SchemaExtensions
-	ePutDiscoveryConfigurationRequest_discoverySources                    smithy.SchemaExtensions
-	ePutDiscoveryConfigurationRequest_excludedResources                   smithy.SchemaExtensions
-	ePutDiscoveryConfigurationRequest_features                            smithy.SchemaExtensions
-	ePutDiscoveryConfigurationRequest_tags                                smithy.SchemaExtensions
-	ePutDiscoveryConfigurationResponse                                    smithy.SchemaExtensions
-	ePutDiscoveryConfigurationResponse_discoveryConfiguration             smithy.SchemaExtensions
-	ePutDiscoveryConfigurationResponse_tags                               smithy.SchemaExtensions
-	ePutOrganizationDiscoveryConfigurationRequest                         smithy.SchemaExtensions
-	ePutOrganizationDiscoveryConfigurationRequest_discoverySources        smithy.SchemaExtensions
-	ePutOrganizationDiscoveryConfigurationRequest_exclusionFilters        smithy.SchemaExtensions
-	ePutOrganizationDiscoveryConfigurationRequest_discoveryFilters        smithy.SchemaExtensions
-	ePutOrganizationDiscoveryConfigurationRequest_features                smithy.SchemaExtensions
-	ePutOrganizationDiscoveryConfigurationRequest_tags                    smithy.SchemaExtensions
-	ePutOrganizationDiscoveryConfigurationResponse                        smithy.SchemaExtensions
-	ePutOrganizationDiscoveryConfigurationResponse_discoveryConfiguration smithy.SchemaExtensions
-	ePutOrganizationDiscoveryConfigurationResponse_tags                   smithy.SchemaExtensions
-	ePutProductSharingPolicyRequest                                       smithy.SchemaExtensions
-	ePutProductSharingPolicyRequest_productId                             smithy.SchemaExtensions
-	ePutProductSharingPolicyRequest_policyDocument                        smithy.SchemaExtensions
-	ePutProductSharingPolicyRequest_tags                                  smithy.SchemaExtensions
-	eStartDiscoveryRequest                                                smithy.SchemaExtensions
-	eStartDiscoveryRequest_id                                             smithy.SchemaExtensions
-	eStopDiscoveryRequest                                                 smithy.SchemaExtensions
-	eStopDiscoveryRequest_id                                              smithy.SchemaExtensions
-	eTagResourceRequest                                                   smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                       smithy.SchemaExtensions
-	eTagResourceRequest_tags                                              smithy.SchemaExtensions
-	eTagResourceResponse                                                  smithy.SchemaExtensions
-	eUntagResourceRequest                                                 smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                     smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                         smithy.SchemaExtensions
-	eUntagResourceResponse                                                smithy.SchemaExtensions
-	eUpdatePortalRequest                                                  smithy.SchemaExtensions
-	eUpdatePortalRequest_portalId                                         smithy.SchemaExtensions
-	eUpdatePortalRequest_portalContent                                    smithy.SchemaExtensions
-	eUpdatePortalRequest_endpointConfiguration                            smithy.SchemaExtensions
-	eUpdatePortalRequest_authorization                                    smithy.SchemaExtensions
-	eUpdatePortalRequest_rumAppMonitorName                                smithy.SchemaExtensions
-	eUpdatePortalRequest_includedProductArns                              smithy.SchemaExtensions
-	eUpdatePortalRequest_logoUri                                          smithy.SchemaExtensions
-	eUpdatePortalResponse                                                 smithy.SchemaExtensions
-	eUpdatePortalResponse_portalId                                        smithy.SchemaExtensions
-	eUpdatePortalResponse_portalArn                                       smithy.SchemaExtensions
-	eUpdatePortalResponse_endpointConfiguration                           smithy.SchemaExtensions
-	eUpdatePortalResponse_authorization                                   smithy.SchemaExtensions
-	eUpdatePortalResponse_portalContent                                   smithy.SchemaExtensions
-	eUpdatePortalResponse_includedProductArns                             smithy.SchemaExtensions
-	eUpdatePortalResponse_publishStatus                                   smithy.SchemaExtensions
-	eUpdatePortalResponse_statusException                                 smithy.SchemaExtensions
-	eUpdatePortalResponse_updatedAt                                       smithy.SchemaExtensions
-	eUpdatePortalResponse_publishedAt                                     smithy.SchemaExtensions
-	eUpdatePortalResponse_publishDescription                              smithy.SchemaExtensions
-	eUpdatePortalResponse_rumAppMonitorName                               smithy.SchemaExtensions
-	eUpdatePortalResponse_preview                                         smithy.SchemaExtensions
-	eUpdatePortalPublishStatusRequest                                     smithy.SchemaExtensions
-	eUpdatePortalPublishStatusRequest_portalId                            smithy.SchemaExtensions
-	eUpdatePortalPublishStatusRequest_status                              smithy.SchemaExtensions
-	eUpdatePortalPublishStatusRequest_description                         smithy.SchemaExtensions
-	eUpdateProductApiPageRequest                                          smithy.SchemaExtensions
-	eUpdateProductApiPageRequest_productId                                smithy.SchemaExtensions
-	eUpdateProductApiPageRequest_productApiPageId                         smithy.SchemaExtensions
-	eUpdateProductApiPageRequest_displayContent                           smithy.SchemaExtensions
-	eUpdateProductApiPageRequest_tryItState                               smithy.SchemaExtensions
-	eUpdateProductApiPageResponse                                         smithy.SchemaExtensions
-	eUpdateProductApiPageResponse_productApiPageId                        smithy.SchemaExtensions
-	eUpdateProductApiPageResponse_productApiPageArn                       smithy.SchemaExtensions
-	eUpdateProductApiPageResponse_apiId                                   smithy.SchemaExtensions
-	eUpdateProductApiPageResponse_displayContent                          smithy.SchemaExtensions
-	eUpdateProductApiPageResponse_tryItState                              smithy.SchemaExtensions
-	eUpdateProductApiPageResponse_updatedAt                               smithy.SchemaExtensions
-	eUpdateProductApiPageResponse_status                                  smithy.SchemaExtensions
-	eUpdateProductApiPageResponse_statusException                         smithy.SchemaExtensions
-	eUpdateProductRequest                                                 smithy.SchemaExtensions
-	eUpdateProductRequest_productId                                       smithy.SchemaExtensions
-	eUpdateProductRequest_displayName                                     smithy.SchemaExtensions
-	eUpdateProductRequest_description                                     smithy.SchemaExtensions
-	eUpdateProductRequest_displayOrder                                    smithy.SchemaExtensions
-	eUpdateProductRequest_apiSelectionConfiguration                       smithy.SchemaExtensions
-	eUpdateProductResponse                                                smithy.SchemaExtensions
-	eUpdateProductResponse_productId                                      smithy.SchemaExtensions
-	eUpdateProductResponse_productArn                                     smithy.SchemaExtensions
-	eUpdateProductResponse_displayName                                    smithy.SchemaExtensions
-	eUpdateProductResponse_displayOrder                                   smithy.SchemaExtensions
-	eUpdateProductResponse_description                                    smithy.SchemaExtensions
-	eUpdateProductResponse_updatedAt                                      smithy.SchemaExtensions
-	eUpdateProductResponse_apiSelectionConfiguration                      smithy.SchemaExtensions
-	eUpdateProductResponse_status                                         smithy.SchemaExtensions
-	eUpdateProductResponse_failureReason                                  smithy.SchemaExtensions
-	eUpdateProductPageRequest                                             smithy.SchemaExtensions
-	eUpdateProductPageRequest_productId                                   smithy.SchemaExtensions
-	eUpdateProductPageRequest_productPageId                               smithy.SchemaExtensions
-	eUpdateProductPageRequest_displayContent                              smithy.SchemaExtensions
-	eUpdateProductPageResponse                                            smithy.SchemaExtensions
-	eUpdateProductPageResponse_productPageId                              smithy.SchemaExtensions
-	eUpdateProductPageResponse_productPageArn                             smithy.SchemaExtensions
-	eUpdateProductPageResponse_displayContent                             smithy.SchemaExtensions
-	eUpdateProductPageResponse_updatedAt                                  smithy.SchemaExtensions
+const ns = "com.amazonaws.apiportal"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAssociateManagedApis                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "AssociateManagedApis"}
-	iCreateManagedApi                                = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreateManagedApi"}
-	iCreatePortal                                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreatePortal"}
-	iCreatePortalPreview                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreatePortalPreview"}
-	iCreateProduct                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreateProduct"}
-	iCreateProductApiPage                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreateProductApiPage"}
-	iCreateProductPage                               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreateProductPage"}
-	iDeleteDiscoveryConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeleteDiscoveryConfiguration"}
-	iDeleteManagedApi                                = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeleteManagedApi"}
-	iDeleteOrganizationDiscoveryConfiguration        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeleteOrganizationDiscoveryConfiguration"}
-	iDeletePortal                                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeletePortal"}
-	iDeleteProduct                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeleteProduct"}
-	iDeleteProductApiPage                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeleteProductApiPage"}
-	iDeleteProductPage                               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeleteProductPage"}
-	iDeleteProductSharingPolicy                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeleteProductSharingPolicy"}
-	iDisassociateManagedApis                         = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DisassociateManagedApis"}
-	iGetApiInventoryItem                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetApiInventoryItem"}
-	iGetDiscoveryConfiguration                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetDiscoveryConfiguration"}
-	iGetManagedApi                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetManagedApi"}
-	iGetOrganizationDiscoveryConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetOrganizationDiscoveryConfiguration"}
-	iGetPortal                                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetPortal"}
-	iGetProduct                                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetProduct"}
-	iGetProductApiPage                               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetProductApiPage"}
-	iGetProductPage                                  = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetProductPage"}
-	iGetProductSharingPolicy                         = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetProductSharingPolicy"}
-	iListApiInventoryItems                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListApiInventoryItems"}
-	iListDiscoveryStatuses                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListDiscoveryStatuses"}
-	iListManagedApiEvents                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListManagedApiEvents"}
-	iListManagedApis                                 = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListManagedApis"}
-	iListPortals                                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListPortals"}
-	iListProductApiPages                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListProductApiPages"}
-	iListProductPages                                = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListProductPages"}
-	iListProducts                                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListProducts"}
-	iListTagsForResource                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListTagsForResource"}
-	iPutDiscoveryConfiguration                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PutDiscoveryConfiguration"}
-	iPutOrganizationDiscoveryConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PutOrganizationDiscoveryConfiguration"}
-	iPutProductSharingPolicy                         = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PutProductSharingPolicy"}
-	iStartDiscovery                                  = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "StartDiscovery"}
-	iStopDiscovery                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "StopDiscovery"}
-	iTagResource                                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "TagResource"}
-	iUntagResource                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UntagResource"}
-	iUpdatePortal                                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UpdatePortal"}
-	iUpdatePortalPublishStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UpdatePortalPublishStatus"}
-	iUpdateProduct                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UpdateProduct"}
-	iUpdateProductApiPage                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UpdateProductApiPage"}
-	iUpdateProductPage                               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UpdateProductPage"}
-	i_APIPortalControlService                        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "APIPortalControlService"}
-	iAccessDeniedException                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "AccessDeniedException"}
-	i_AccountId                                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "AccountId"}
-	i_AccountIdList                                  = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "AccountIdList"}
-	iACMManaged                                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ACMManaged"}
-	i_ApiEndpoint                                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ApiEndpoint"}
-	iApiId                                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ApiId"}
-	iApiInventoryFilters                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ApiInventoryFilters"}
-	iApiInventoryItem                                = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ApiInventoryItem"}
-	iApiInventoryItemDetail                          = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ApiInventoryItemDetail"}
-	i_ApiInventoryItemList                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ApiInventoryItemList"}
-	i_ApiPageBody                                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ApiPageBody"}
-	iApiPageDisplayContent                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ApiPageDisplayContent"}
-	iApiPageDisplayContentResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ApiPageDisplayContentResponse"}
-	iApiSelectionConfiguration                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ApiSelectionConfiguration"}
-	iApiSelectionMode                                = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ApiSelectionMode"}
-	iApiSignature                                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ApiSignature"}
-	i_AppClientId                                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "AppClientId"}
-	iAuthorization                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "Authorization"}
-	iAuthorizationConfig                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "AuthorizationConfig"}
-	iBadRequestException                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "BadRequestException"}
-	i_CertificateArn                                 = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CertificateArn"}
-	iClassification                                  = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "Classification"}
-	iCognitoConfig                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CognitoConfig"}
-	i_Color                                          = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "Color"}
-	iConfidence                                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "Confidence"}
-	iConflictException                               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ConflictException"}
-	i_Contents                                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "Contents"}
-	iCustomColors                                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CustomColors"}
-	iDesiredPublishStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DesiredPublishStatus"}
-	i_DiscoveryConfigurationArn                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DiscoveryConfigurationArn"}
-	iDiscoveryConfigurationData                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DiscoveryConfigurationData"}
-	iDiscoveryConfigurationStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DiscoveryConfigurationStatus"}
-	iDiscoveryExclusionFilters                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DiscoveryExclusionFilters"}
-	iDiscoveryFailureReason                          = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DiscoveryFailureReason"}
-	iDiscoveryFeature                                = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DiscoveryFeature"}
-	i_DiscoveryFeatureList                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DiscoveryFeatureList"}
-	iDiscoveryInclusionFilters                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DiscoveryInclusionFilters"}
-	iDiscoverySource                                 = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DiscoverySource"}
-	i_DiscoverySourceList                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DiscoverySourceList"}
-	iDiscoveryStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DiscoveryStatus"}
-	i_DiscoveryStatusList                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DiscoveryStatusList"}
-	iDiscoveryStatusValue                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DiscoveryStatusValue"}
-	iDisplayContent                                  = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DisplayContent"}
-	iDisplayContentOverrides                         = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DisplayContentOverrides"}
-	iDisplayOrder                                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DisplayOrder"}
-	iEndpointConfigurationRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "EndpointConfigurationRequest"}
-	iEndpointConfigurationResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "EndpointConfigurationResponse"}
-	i_EventId                                        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "EventId"}
-	iEventStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "EventStatus"}
-	iEventType                                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "EventType"}
-	iFailedItemErrorCode                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "FailedItemErrorCode"}
-	iFailedManagedApiItem                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "FailedManagedApiItem"}
-	i_FailedManagedApiItemList                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "FailedManagedApiItemList"}
-	iFindingReason                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "FindingReason"}
-	iFineGrainedAccessControl                        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "FineGrainedAccessControl"}
-	i_Host                                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "Host"}
-	i_HostedZoneId                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "HostedZoneId"}
-	iHttpMethod                                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "HttpMethod"}
-	iIdentifierParts                                 = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "IdentifierParts"}
-	i_IdentityPoolId                                 = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "IdentityPoolId"}
-	i_IncludedProductArns                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "IncludedProductArns"}
-	iInternalServerException                         = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "InternalServerException"}
-	iLimitExceededException                          = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "LimitExceededException"}
-	i_LogoUri                                        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "LogoUri"}
-	i_ManagedApiArn                                  = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ManagedApiArn"}
-	i_ManagedApiEventMaxResults                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ManagedApiEventMaxResults"}
-	iManagedApiEventSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ManagedApiEventSummary"}
-	i_ManagedApiEventSummaryList                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ManagedApiEventSummaryList"}
-	iManagedApiFinding                               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ManagedApiFinding"}
-	i_ManagedApiFindingList                          = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ManagedApiFindingList"}
-	i_ManagedApiId                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ManagedApiId"}
-	i_ManagedApiIdList                               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ManagedApiIdList"}
-	i_ManagedApiList                                 = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ManagedApiList"}
-	iManagedApiSummary                               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ManagedApiSummary"}
-	iManagedBy                                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ManagedBy"}
-	i_MaxResults                                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "MaxResults"}
-	i_Message                                        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "Message"}
-	i_Method                                         = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "Method"}
-	i_NextToken                                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "NextToken"}
-	iNone                                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "None"}
-	i_NonEmptyDiscoverySourceList                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "NonEmptyDiscoverySourceList"}
-	i_OperationName                                  = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "OperationName"}
-	i_OrganizationalUnitId                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "OrganizationalUnitId"}
-	i_OrganizationalUnitIdList                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "OrganizationalUnitIdList"}
-	iOrganizationDiscoveryConfigurationData          = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "OrganizationDiscoveryConfigurationData"}
-	iOrganizationDiscoveryFilters                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "OrganizationDiscoveryFilters"}
-	i_OrgDiscoveryConfigurationArn                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "OrgDiscoveryConfigurationArn"}
-	i_PageBody                                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PageBody"}
-	i_PageTitle                                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PageTitle"}
-	i_Path                                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "Path"}
-	i_PolicyDocument                                 = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PolicyDocument"}
-	i_PortalArn                                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PortalArn"}
-	iPortalContent                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PortalContent"}
-	i_PortalDescription                              = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PortalDescription"}
-	i_PortalDomainName                               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PortalDomainName"}
-	i_PortalId                                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PortalId"}
-	i_PortalList                                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PortalList"}
-	i_PortalName                                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PortalName"}
-	iPortalStatusException                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PortalStatusException"}
-	iPortalStatusExceptionType                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PortalStatusExceptionType"}
-	iPortalSummary                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PortalSummary"}
-	iPortalTheme                                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PortalTheme"}
-	iPostureStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PostureStatus"}
-	iPreview                                         = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "Preview"}
-	iPreviewStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PreviewStatus"}
-	i_ProductApiPageArn                              = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductApiPageArn"}
-	i_ProductApiPageArnList                          = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductApiPageArnList"}
-	i_ProductApiPageId                               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductApiPageId"}
-	i_ProductApiPageList                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductApiPageList"}
-	iProductApiPageStatusException                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductApiPageStatusException"}
-	iProductApiPageStatusExceptionType               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductApiPageStatusExceptionType"}
-	iProductApiPageSummaryNoBody                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductApiPageSummaryNoBody"}
-	i_ProductArn                                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductArn"}
-	i_ProductDescription                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductDescription"}
-	iProductFailureReason                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductFailureReason"}
-	i_ProductId                                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductId"}
-	i_ProductList                                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductList"}
-	i_ProductName                                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductName"}
-	i_ProductPageArn                                 = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductPageArn"}
-	i_ProductPageArnList                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductPageArnList"}
-	i_ProductPageId                                  = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductPageId"}
-	i_ProductPageList                                = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductPageList"}
-	iProductPageSummaryNoBody                        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductPageSummaryNoBody"}
-	iProductStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductStatus"}
-	iProductSummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ProductSummary"}
-	i_PublishDescription                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PublishDescription"}
-	iPublishStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PublishStatus"}
-	i_ResourceArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ResourceArn"}
-	i_ResourceArnList                                = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ResourceArnList"}
-	iResourceNotFoundException                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ResourceNotFoundException"}
-	iResourceOwner                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ResourceOwner"}
-	iRuleFilter                                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "RuleFilter"}
-	iRuleFilterKey                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "RuleFilterKey"}
-	i_RuleFilterList                                 = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "RuleFilterList"}
-	i_RuleFilterValue                                = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "RuleFilterValue"}
-	i_RuleFilterValueList                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "RuleFilterValueList"}
-	i_RUMAppMonitorName                              = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "RUMAppMonitorName"}
-	iSection                                         = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "Section"}
-	iStatus                                          = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "Status"}
-	i_StringWithLengthBetween1And1600                = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "StringWithLengthBetween1And1600"}
-	i_TagKey                                         = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "TagKey"}
-	i_TagKeys                                        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "TagKeys"}
-	i_Tags                                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "Tags"}
-	i_TagValue                                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "TagValue"}
-	i_ThreatCategory                                 = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ThreatCategory"}
-	i_ThreatLabel                                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ThreatLabel"}
-	iTryItState                                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "TryItState"}
-	i_UserPoolArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UserPoolArn"}
-	i_UserPoolDomain                                 = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UserPoolDomain"}
-	iVisibility                                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "Visibility"}
-	iWafApiSecurityEventDetail                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "WafApiSecurityEventDetail"}
-	iWafStatus                                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "WafStatus"}
-	i_WebAclArn                                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "WebAclArn"}
-	iWorkload                                        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "Workload"}
-	i_WorkloadList                                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "WorkloadList"}
-	iAssociateManagedApisRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "AssociateManagedApisRequest"}
-	iAssociateManagedApisResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "AssociateManagedApisResponse"}
-	iCreateManagedApiRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreateManagedApiRequest"}
-	iCreateManagedApiResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreateManagedApiResponse"}
-	iCreatePortalRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreatePortalRequest"}
-	iCreatePortalResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreatePortalResponse"}
-	iCreatePortalPreviewRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreatePortalPreviewRequest"}
-	iCreateProductApiPageRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreateProductApiPageRequest"}
-	iCreateProductApiPageResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreateProductApiPageResponse"}
-	iCreateProductRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreateProductRequest"}
-	iCreateProductResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreateProductResponse"}
-	iCreateProductPageRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreateProductPageRequest"}
-	iCreateProductPageResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "CreateProductPageResponse"}
-	iDeleteDiscoveryConfigurationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeleteDiscoveryConfigurationRequest"}
-	iDeleteManagedApiRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeleteManagedApiRequest"}
-	iDeleteManagedApiResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeleteManagedApiResponse"}
-	iDeleteOrganizationDiscoveryConfigurationRequest = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeleteOrganizationDiscoveryConfigurationRequest"}
-	iDeletePortalRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeletePortalRequest"}
-	iDeleteProductApiPageRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeleteProductApiPageRequest"}
-	iDeleteProductRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeleteProductRequest"}
-	iDeleteProductPageRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeleteProductPageRequest"}
-	iDeleteProductSharingPolicyRequest               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DeleteProductSharingPolicyRequest"}
-	iDisassociateManagedApisRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DisassociateManagedApisRequest"}
-	iDisassociateManagedApisResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "DisassociateManagedApisResponse"}
-	iGetApiInventoryItemRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetApiInventoryItemRequest"}
-	iGetApiInventoryItemResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetApiInventoryItemResponse"}
-	iGetDiscoveryConfigurationRequest                = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetDiscoveryConfigurationRequest"}
-	iGetDiscoveryConfigurationResponse               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetDiscoveryConfigurationResponse"}
-	iGetManagedApiRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetManagedApiRequest"}
-	iGetManagedApiResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetManagedApiResponse"}
-	iGetOrganizationDiscoveryConfigurationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetOrganizationDiscoveryConfigurationRequest"}
-	iGetOrganizationDiscoveryConfigurationResponse   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetOrganizationDiscoveryConfigurationResponse"}
-	iGetPortalRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetPortalRequest"}
-	iGetPortalResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetPortalResponse"}
-	iGetProductApiPageRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetProductApiPageRequest"}
-	iGetProductApiPageResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetProductApiPageResponse"}
-	iGetProductRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetProductRequest"}
-	iGetProductResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetProductResponse"}
-	iGetProductPageRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetProductPageRequest"}
-	iGetProductPageResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetProductPageResponse"}
-	iGetProductSharingPolicyRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetProductSharingPolicyRequest"}
-	iGetProductSharingPolicyResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "GetProductSharingPolicyResponse"}
-	iListApiInventoryItemsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListApiInventoryItemsRequest"}
-	iListApiInventoryItemsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListApiInventoryItemsResponse"}
-	iListDiscoveryStatusesRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListDiscoveryStatusesRequest"}
-	iListDiscoveryStatusesResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListDiscoveryStatusesResponse"}
-	iListManagedApiEventsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListManagedApiEventsRequest"}
-	iListManagedApiEventsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListManagedApiEventsResponse"}
-	iListManagedApisRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListManagedApisRequest"}
-	iListManagedApisResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListManagedApisResponse"}
-	iListPortalsRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListPortalsRequest"}
-	iListPortalsResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListPortalsResponse"}
-	iListProductApiPagesRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListProductApiPagesRequest"}
-	iListProductApiPagesResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListProductApiPagesResponse"}
-	iListProductPagesRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListProductPagesRequest"}
-	iListProductPagesResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListProductPagesResponse"}
-	iListProductsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListProductsRequest"}
-	iListProductsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListProductsResponse"}
-	iListTagsForResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "ListTagsForResourceResponse"}
-	iPutDiscoveryConfigurationRequest                = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PutDiscoveryConfigurationRequest"}
-	iPutDiscoveryConfigurationResponse               = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PutDiscoveryConfigurationResponse"}
-	iPutOrganizationDiscoveryConfigurationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PutOrganizationDiscoveryConfigurationRequest"}
-	iPutOrganizationDiscoveryConfigurationResponse   = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PutOrganizationDiscoveryConfigurationResponse"}
-	iPutProductSharingPolicyRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "PutProductSharingPolicyRequest"}
-	iStartDiscoveryRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "StartDiscoveryRequest"}
-	iStopDiscoveryRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "StopDiscoveryRequest"}
-	iTagResourceRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "TagResourceRequest"}
-	iTagResourceResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "TagResourceResponse"}
-	iUntagResourceRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UntagResourceResponse"}
-	iUpdatePortalRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UpdatePortalRequest"}
-	iUpdatePortalResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UpdatePortalResponse"}
-	iUpdatePortalPublishStatusRequest                = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UpdatePortalPublishStatusRequest"}
-	iUpdateProductApiPageRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UpdateProductApiPageRequest"}
-	iUpdateProductApiPageResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UpdateProductApiPageResponse"}
-	iUpdateProductRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UpdateProductRequest"}
-	iUpdateProductResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UpdateProductResponse"}
-	iUpdateProductPageRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UpdateProductPageRequest"}
-	iUpdateProductPageResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.apiportal", Name: "UpdateProductPageResponse"}
-	pString                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pInteger                                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pTimestamp                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pUnit                                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pBoolean                                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eCJwG,
+	eBdvC,
+	ei7Bw,
+	eptsX,
+	eCaxk,
+	eE2SP,
+	eBG0F,
+	e14qr,
+	e6vOl,
+	eJu9B,
+	eUEed,
+	e5gO1,
+	e6ajA,
+	eVXm6,
+	eQJDQ,
+	eZs6L,
+	eXYpF,
+	ecPBt,
+	elY7P,
+	e4JpT,
+	e15pv,
+	eWRcw,
+	e3BOT,
+	ekbNP,
+	etZ3q,
+	eWWXG,
+	e3cnS,
+	etqLS,
+	ea7YU,
+	e15vh,
+	e6B6r,
+	ejW3i,
+	eZEcK,
+	eM9Sf,
+	e3kZg,
+	e4V5b,
+	eVuO7,
+	ebOxq,
+	eLYej,
+	eTF9d,
+	edZFM,
+	epjUi,
+	e6bXs,
+	eKyIU,
+	eKyuK,
+	e3RDR,
+	eQ5nS,
+	erhKV, eeVOu,
+	eB6R6,
+	ee5n1, e9Uku,
+	ePHvn, ehI5r, eUHM2,
+	eRTYH,
+	e8wdU, e2U34,
+	etaMY, eSk2r, eSU9L,
+	evvUS, etbwB, eNlkd, exZFs, e1FFi, ezvi9, e4Sbt, eCC7f, ewz1o, eno4V, eMDss, e07Xq, ehOgx, e8q3X, efuWe, eVPVI,
+	eUHte, e1b9X, eJ4Ds, eEUDM, ev1ep, eHhgb, eDQJQ, efzdw, eFA7n, eERZY, eX5KY, eIKam, eEOnr, eYIRz, ep6ug,
+	e5eIZ, eLT7R,
+	e7UHZ,
+	eGUf1, e7toO, e0pQ1,
+	e8Hgj, eEK3u, efQzi, evuPD,
+	ejNK0, eCNPN, e7AQL,
+	eWF8E, ekg8u, eVmMq,
+	eU3lz, e5X3W, er9zw, eYWDQ, eBIwV, eKnTr,
+	eRn61,
+	eKS8S, ezKXm, exueG,
+	eUkR8, eolwh, e7UAc,
+	efMKj, e1v8B,
+	eWrKr,
+	edPYs, eU538, e0tS4, e8DMa, eGUJ7,
+	e57pF, eABIp, e7jZ7, eVPUd, ef0Vl,
+	e68GJ,
+	e1iRk, eIYHC, eUOY6, eH3mf,
+	erXRE, eXdI4,
+	eEwqr, eOAfJ,
+	eDA9T, elfyp, eG7Nl, eRQlW, eKeUm, eICfL, eBrqQ,
+	eMszR, epITw, ewZAe,
+	eum89,
+	eG3j0, ebRw6, eXZXU, e2aCA, eF8OM, eosTm, epPZz, eeup8,
+	efWGE, evttt, eCCXv, el4zB,
+	eN1Fs, e9f8E, elrHA, eNzX2,
+	e3pYR, e8bVh, ezkhe, eyDZM, egb9s, eEQOV,
+	efHxc, eSyg5,
+	eezEk, edzxT,
+	ex2sm, egCHj, eYot0,
+	ejDRk, ezTtX, ew8CI, ep7SU,
+	e5z68, eVJAs,
+	e9h40, ehfoZ, eFBMh, eNWvo, e9ZyQ,
+	ecMbw, eYgsQ,
+	ez51I, ecqMc, eNBgn, e3is3, eT54D,
+	eMCkO, eDVKT, exJum,
+	eRQM4, e5J6E, e81tO, eY0rO,
+	e621C, e1Z5r, eH07D, erA3K,
+	eXkwa, eDVah, eVdn7,
+	evasm, emQen, eQkdR, ePllq, eCeVe,
+	eHUnT,
+	eCZqt, eFzkg, ef0gt, eawrN,
+	eTc7z, embt6,
+	erHMJ, eIlcw, e3RMx,
+	egYoa, e2d0w, ehFj8, eqmhV,
+	es4F4, eaGal,
+	e4vsk, eoPmY, eJAMc, e4M8L, evrXk, e1wKV, evbZ7, ey4MI, enUzp, eHz6f, ei3Ap, eFv8P, eVpyG, ep4en, evGg1, eRakY, erSkw, eFTrX, eKdHX, e6F4B,
+	eiMw5, eDAVM, e6TFP,
+	eNw6I,
+	egJfa,
+	eCNKa, eJsgO, eWWF6, eUSE9, emLoi, eYeO0, eSGVr, eaE7j, e9pHa,
+	e7v5V, e5Dts, enYyq, ek6uL,
+	eBXzg,
+	e1J78, eyHtT,
+	ew1MU, eFXmQ,
+	eeC8n, ejZ9s,
+	eExch,
+	em80z,
+	eNEjy,
+	em6qs, ePfbG, eBEYG, eG7H2, eHKnA, ewO8m, ejsBJ, elpAd,
+	eSsAH, eZzr0,
+	ehUgT, e39UD, elwgu, eGKWP, ei0ky,
+	eK9Gu, eTkPG,
+	e4qhM,
+	eUarp, eJ2DA,
+	eocj5, eGdP0,
+	ezUzI, e2EFI, eb8BP, eaNHx, eqIjQ, eOFlu,
+	ebqiT, eaYbO, ehBuK,
+	eXYwW,
+	eJJJN,
+	eHwsH,
+	eEW8R,
+	eZDOl,
+	eefJj, e5e0L,
+	erj76,
+	e7sZe,
+	eKc4p, ebevF,
+	eVK2g, eT4Ls, eKI4R, e6rlM, eAEEj, eoEdE, eEqC3, e9PCL, eV75U,
+	eM0vI, ePvsV, eIocR,
+	eWIHO,
+	ebpxJ,
+	eTn3x,
+	e4gAu,
+	eYAeA,
+	eaKxr,
+	euv5u, eBNry, eW7ZE, eq1Bn,
+	eRbYw,
+	eVfqQ,
+	eIMs5,
+	efpbQ, eyLm8,
+	exBKr,
+	e7cL0, eQVBA, e1lo8,
+	e95SU, eiwEw, esBqP, eKRXP, etlJv,
+	e8MdE, eI4Nj, eu2nI, e7mGS, eWcZG, eIbTq, e2EGJ, euwob, ehnyL, eAGE9, eZoqj, eFEqx, efyl9, e0dRc,
+	esYjC, eZLLU, eMZUi,
+	ejABu, esE07, e2nS7, e75uo, eLpR5,
+	eCahs, eGHpy, e67Z9, eKcUh,
+	eiRaX, e99sb, e2c4K, eU2b2,
+	eJAs7,
+	eG9QF, e3umK,
+	eMf8t,
+	ea5Ep, ed5Pf,
+	epCXp, euxiE, eaMZe,
+	eMsrC, e781s, edwUk, ezDMx,
+	eIRzI, eu9F1, egL8C, eZM4Y, el43t, eb9E6, eiVhv, eNtSQ, eHitU, eODei,
+	e1i3b,
+	eXvWf,
+	eVVwk, eJr41, elV4S,
+	ekokM,
+	ecbWB, e4a36,
+	e8K0t,
+	e2h9V,
+	eMHVD, e0xu3,
+	e0tuv,
+	ezyie, eB75Z,
+	en9xR, eon4p, e4DGm, eJcwp, eNJWr,
+	ean79, e4xqY, eFlta, ezYGT,
+	et0VW, ez8ju, eMewh, e0epb, ejBr6, e7yzF, eXc8L, eenT0, eBxH0,
+	e5I73,
+	eURui, eB6Z7, eQC6Q, e0Tr2, emNJD, eaT3B, egIsp,
+	eL3Ec,
+	e2wrj, el0QT,
+	evunP, ezfzD,
+	e91lu, e6Q8o, egi1s, eHv6i,
+	ehZ4d, etZ85, eR0gE,
+	eoRwj, epze8, ezI4Q, eisHF, e9zpc, eCcmH, e4gbu,
+	ezyO2, ea0uu,
+	e16zI,
+	eAzBH, eJ0kE,
+	e1S0J,
+	erZoS, e36sC, ebTvd,
+	ec8Ol, ecMQE, eXDQA, efTdt,
+	eYAKx,
+	enU9A,
+	eZ7sN, eliN7,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	eiPlz,
+	eqoZL,
+	eMp4h, e2e2T, etOen,
+	eaH0V,
+	e0e3p,
+	e32fo, epNY1, etoYE,
+	ePGtJ, ec54O, eWWqv, ehYLJ, eU4eg,
+	e7FAs, ePX3x, eegns,
+	eWa2V,
+	eoSg9, eLPgj, eF2YK, efrFf,
+	eLQ0a, e2vy6,
+	e8as6, eyk3b, eSj2I,
+	eOI7P, eMa3m,
+	epcG2, emp6E, e3o9x,
+	e455o, e7rYM, e8qTm, egpAx, euiyI, eAJy7, eAy1C,
+	eMZv8, eHbat, es3XF, eCZJE, euklm, eWprd, eHbQ0, eCwAW,
+	efQzy, eE3H9, ePY73, e3oYe, eKgV9, eixM4, e8K1v, eLnVr, eZTGE, ekYAS, eC1Xt, eZNG7, emHUD, e5V8c,
+	e3y5E, eru2o,
+	ePVNv, ek6PD, eIEWt, eXCh2, eQjSi, ePVFu,
+	exsEM, eP7wL, eYQwY, eAmDU, eQMvO, e7sZm, eIgyA, ecLo9, enMYQ, edQtu,
+	eUF8m, ePUUa, eO4dZ, eldKF, eGiJN,
+	eR99X, epkxZ, e8yZt, efhmH, elWLv, eBYcI, evWq9, ezatO, eQ6yJ, eraIG, e38Xf,
+	eDm1y, eqmGl, ejX6H, ePcgU,
+	ef3C2, eojFj, egAZV, eSbZM, eqULI, eMEjs,
+	eTgRq,
+	eS2ok, eCujC,
+	eqQib,
+	eUdaf,
+	eHh7w, euha8,
+	eIhyv, eAAuF, ewIHm,
+	e7qjV, e6wyq,
+	ePRGP, eHOZT, eR6fM,
+	eiU4v, eMSdQ,
+	eqMWc, ef6Bf, ekGWP,
+	e5Q2y, eHl67,
+	e3k7D, eWb5s, e8qK0, ePU87, e63iA, eF747,
+	ex9Iq, eDPtD,
+	e70DO,
+	eDx5R, efDoY, eJg1p,
+	eBYX2, eafGp,
+	e25ON, e1Glj, eLAFP, e11EW, eHwXo, esTRm, es8MA, ec7t6,
+	eWkOv,
+	eCOx4, ejOOF, eWbM8,
+	e9mlX, eDHqC,
+	eLJdY, e0n6v, ebnP5, eBHIp, e6zBZ, e5sQr, e4z8X, ew0Pp, eohXo, e94jj, eVyG6, eOTn4, eXSvl, eoyvK, ez4lv,
+	eivBY, eCK5c, eMP8R, eEiDl, etjjp,
+	eXSJu, eiUfp, eZDB3, eETrE, e4W4n, eoCod, eSYbI, eZ71I, em0oL, ekKeL, e5rq1,
+	eLH6H, ehcFg, eMAFD,
+	e12XO, eBeIJ, eg9VW, eYuTM, eOOr2, ehsTq, eioNV, e5sdZ, eSIzt, e3FyX, euM6E,
+	ebM3L, eKnIc, e3JEj, ehPuO,
+	elhQu, ehCNU, e75dK, eQpTx, eE5HW, etiTF,
+	es6Ec, e9sDH,
+	ezIbY, ej2L3, ePloO, eadW5,
+	efdFc, eCkLk, e1Okt, egamA,
+	eLCiO, eE21Y, eY8WV,
+	ekXbF, eWWy8, eZ6oL, eEhqP,
+	e6Cmx, eZNMs, eZV1F,
+	e5CFE, epQBo, eNhL3, ebafD, eUdSF, eHPzP,
+	e9MBI, eIFgx, e5WbT,
+	ewZXu, ed9Ct, eS9lE, elNdI,
+	e5uSF, eNXhP, egZvj,
+	eVBkS, eV7zq, epSpp,
+	esPVc, eIpeW, ef4M5,
+	e72d0, eBBut, eAi9K, eKLFo, eZ7ur,
+	eOEmi, eeiXW, eia0L,
+	eL6PS, e933J, eQPnl, ewYnB, eGBfm,
+	ejhkp, eO8nY, eqF9Y,
+	eH9XQ, eoPLG, egrZH, eUZXR, eoU4a,
+	eZQFx, egioT, ecosY,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eJW5c, eU9Co, eDcc3, ePwAe, ennK1,
+	e9TlV, eh9Ro, ep0Os,
+	eWary, elm1v, eZJow, emxRw, eEMMQ, ec27W,
+	ej7e4, eSwvG, eheB1,
+	efrHr, eJ5En, eFhyW, e3Evb,
+	eJF8E, efnTF,
+	eKEdT, ekIZl,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	e9rgS, epE0J, eHUJ3, eUzrO, eJzfC, e7Pp3, e2h3m, eeeES,
+	e3GQM, elsCo, eEh3s, eCB6f, ewCB1, eULS8, ezZ2q, esFY6, e7ar6, eWjeK, eELHd, ew3l8, eQAvl, eNefo,
+	eS4UA, e40wZ, eRh2g, epSPl,
+	e8grU, e08sM, emsHj, e4OOl, eH36r,
+	eibdG, eWxgN, eOiHs, eX1TI, eOwaL, eAIMX, eHy2j, e2Hhx, epJPp,
+	eeOpG, ebSiI, exvQ2, e49Ou, eywgd, eQssl,
+	eQZbl, eCWQX, eSmBz, ecOmM, eQINN, eCQfa, eYtm1, e70vU, eukpm, er6Tm,
+	eyHlX, eF3cX, ek33w, e5yh5,
+	efm4E, eXDP0, erBhV, eF1Nt, eCXaq smithy.SchemaExtensions
+
+var iCJwG = n("AssociateManagedApis")
+var iBdvC = n("CreateManagedApi")
+var ii7Bw = n("CreatePortal")
+var iptsX = n("CreatePortalPreview")
+var iCaxk = n("CreateProduct")
+var iE2SP = n("CreateProductApiPage")
+var iBG0F = n("CreateProductPage")
+var i14qr = n("DeleteDiscoveryConfiguration")
+var i6vOl = n("DeleteManagedApi")
+var iJu9B = n("DeleteOrganizationDiscoveryConfiguration")
+var iUEed = n("DeletePortal")
+var i5gO1 = n("DeleteProduct")
+var i6ajA = n("DeleteProductApiPage")
+var iVXm6 = n("DeleteProductPage")
+var iQJDQ = n("DeleteProductSharingPolicy")
+var iZs6L = n("DisassociateManagedApis")
+var iXYpF = n("GetApiInventoryItem")
+var icPBt = n("GetDiscoveryConfiguration")
+var ilY7P = n("GetManagedApi")
+var i4JpT = n("GetOrganizationDiscoveryConfiguration")
+var i15pv = n("GetPortal")
+var iWRcw = n("GetProduct")
+var i3BOT = n("GetProductApiPage")
+var ikbNP = n("GetProductPage")
+var itZ3q = n("GetProductSharingPolicy")
+var iWWXG = n("ListApiInventoryItems")
+var i3cnS = n("ListDiscoveryStatuses")
+var itqLS = n("ListManagedApiEvents")
+var ia7YU = n("ListManagedApis")
+var i15vh = n("ListPortals")
+var i6B6r = n("ListProductApiPages")
+var ijW3i = n("ListProductPages")
+var iZEcK = n("ListProducts")
+var iM9Sf = n("ListTagsForResource")
+var i3kZg = n("PutDiscoveryConfiguration")
+var i4V5b = n("PutOrganizationDiscoveryConfiguration")
+var iVuO7 = n("PutProductSharingPolicy")
+var ibOxq = n("StartDiscovery")
+var iLYej = n("StopDiscovery")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ipjUi = n("UpdatePortal")
+var i6bXs = n("UpdatePortalPublishStatus")
+var iKyIU = n("UpdateProduct")
+var iKyuK = n("UpdateProductApiPage")
+var i3RDR = n("UpdateProductPage")
+var iQ5nS = n("APIPortalControlService")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var ie5n1 = n("AccountIdList")
+var iPHvn = n("ACMManaged")
+var iRTYH = n("ApiEndpoint")
+var i8wdU = n("ApiId")
+var itaMY = n("ApiInventoryFilters")
+var ivvUS = n("ApiInventoryItem")
+var iUHte = n("ApiInventoryItemDetail")
+var i5eIZ = n("ApiInventoryItemList")
+var i7UHZ = n("ApiPageBody")
+var iGUf1 = n("ApiPageDisplayContent")
+var i8Hgj = n("ApiPageDisplayContentResponse")
+var ijNK0 = n("ApiSelectionConfiguration")
+var iWF8E = n("ApiSelectionMode")
+var iU3lz = n("ApiSignature")
+var iRn61 = n("AppClientId")
+var iKS8S = n("Authorization")
+var iUkR8 = n("AuthorizationConfig")
+var ifMKj = n("BadRequestException")
+var iWrKr = n("CertificateArn")
+var idPYs = n("Classification")
+var i57pF = n("CognitoConfig")
+var i68GJ = n("Color")
+var i1iRk = n("Confidence")
+var irXRE = n("ConflictException")
+var iEwqr = n("Contents")
+var iDA9T = n("CustomColors")
+var iMszR = n("DesiredPublishStatus")
+var ium89 = n("DiscoveryConfigurationArn")
+var iG3j0 = n("DiscoveryConfigurationData")
+var ifWGE = n("DiscoveryConfigurationStatus")
+var iN1Fs = n("DiscoveryExclusionFilters")
+var i3pYR = n("DiscoveryFailureReason")
+var ifHxc = n("DiscoveryFeature")
+var iezEk = n("DiscoveryFeatureList")
+var ix2sm = n("DiscoveryInclusionFilters")
+var ijDRk = n("DiscoverySource")
+var i5z68 = n("DiscoverySourceList")
+var i9h40 = n("DiscoveryStatus")
+var icMbw = n("DiscoveryStatusList")
+var iz51I = n("DiscoveryStatusValue")
+var iMCkO = n("DisplayContent")
+var iRQM4 = n("DisplayContentOverrides")
+var i621C = n("DisplayOrder")
+var iXkwa = n("EndpointConfigurationRequest")
+var ivasm = n("EndpointConfigurationResponse")
+var iHUnT = n("EventId")
+var iCZqt = n("EventStatus")
+var iTc7z = n("EventType")
+var irHMJ = n("FailedItemErrorCode")
+var igYoa = n("FailedManagedApiItem")
+var is4F4 = n("FailedManagedApiItemList")
+var i4vsk = n("FindingReason")
+var iiMw5 = n("FineGrainedAccessControl")
+var iNw6I = n("Host")
+var igJfa = n("HostedZoneId")
+var iCNKa = n("HttpMethod")
+var i7v5V = n("IdentifierParts")
+var iBXzg = n("IdentityPoolId")
+var i1J78 = n("IncludedProductArns")
+var iw1MU = n("InternalServerException")
+var ieC8n = n("LimitExceededException")
+var iExch = n("LogoUri")
+var im80z = n("ManagedApiArn")
+var iNEjy = n("ManagedApiEventMaxResults")
+var im6qs = n("ManagedApiEventSummary")
+var iSsAH = n("ManagedApiEventSummaryList")
+var ihUgT = n("ManagedApiFinding")
+var iK9Gu = n("ManagedApiFindingList")
+var i4qhM = n("ManagedApiId")
+var iUarp = n("ManagedApiIdList")
+var iocj5 = n("ManagedApiList")
+var izUzI = n("ManagedApiSummary")
+var ibqiT = n("ManagedBy")
+var iXYwW = n("MaxResults")
+var iJJJN = n("Message")
+var iHwsH = n("Method")
+var iEW8R = n("NextToken")
+var iZDOl = n("None")
+var iefJj = n("NonEmptyDiscoverySourceList")
+var irj76 = n("OperationName")
+var i7sZe = n("OrganizationalUnitId")
+var iKc4p = n("OrganizationalUnitIdList")
+var iVK2g = n("OrganizationDiscoveryConfigurationData")
+var iM0vI = n("OrganizationDiscoveryFilters")
+var iWIHO = n("OrgDiscoveryConfigurationArn")
+var ibpxJ = n("PageBody")
+var iTn3x = n("PageTitle")
+var i4gAu = n("Path")
+var iYAeA = n("PolicyDocument")
+var iaKxr = n("PortalArn")
+var iuv5u = n("PortalContent")
+var iRbYw = n("PortalDescription")
+var iVfqQ = n("PortalDomainName")
+var iIMs5 = n("PortalId")
+var ifpbQ = n("PortalList")
+var ixBKr = n("PortalName")
+var i7cL0 = n("PortalStatusException")
+var i95SU = n("PortalStatusExceptionType")
+var i8MdE = n("PortalSummary")
+var isYjC = n("PortalTheme")
+var ijABu = n("PostureStatus")
+var iCahs = n("Preview")
+var iiRaX = n("PreviewStatus")
+var iJAs7 = n("ProductApiPageArn")
+var iG9QF = n("ProductApiPageArnList")
+var iMf8t = n("ProductApiPageId")
+var ia5Ep = n("ProductApiPageList")
+var ipCXp = n("ProductApiPageStatusException")
+var iMsrC = n("ProductApiPageStatusExceptionType")
+var iIRzI = n("ProductApiPageSummaryNoBody")
+var i1i3b = n("ProductArn")
+var iXvWf = n("ProductDescription")
+var iVVwk = n("ProductFailureReason")
+var ikokM = n("ProductId")
+var icbWB = n("ProductList")
+var i8K0t = n("ProductName")
+var i2h9V = n("ProductPageArn")
+var iMHVD = n("ProductPageArnList")
+var i0tuv = n("ProductPageId")
+var izyie = n("ProductPageList")
+var in9xR = n("ProductPageSummaryNoBody")
+var ian79 = n("ProductStatus")
+var it0VW = n("ProductSummary")
+var i5I73 = n("PublishDescription")
+var iURui = n("PublishStatus")
+var iL3Ec = n("ResourceArn")
+var i2wrj = n("ResourceArnList")
+var ivunP = n("ResourceNotFoundException")
+var i91lu = n("ResourceOwner")
+var ihZ4d = n("RuleFilter")
+var ioRwj = n("RuleFilterKey")
+var izyO2 = n("RuleFilterList")
+var i16zI = n("RuleFilterValue")
+var iAzBH = n("RuleFilterValueList")
+var i1S0J = n("RUMAppMonitorName")
+var irZoS = n("Section")
+var ic8Ol = n("Status")
+var iYAKx = n("StringWithLengthBetween1And1600")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iiPlz = n("ThreatCategory")
+var iqoZL = n("ThreatLabel")
+var iMp4h = n("TryItState")
+var iaH0V = n("UserPoolArn")
+var i0e3p = n("UserPoolDomain")
+var i32fo = n("Visibility")
+var iPGtJ = n("WafApiSecurityEventDetail")
+var i7FAs = n("WafStatus")
+var iWa2V = n("WebAclArn")
+var ioSg9 = n("Workload")
+var iLQ0a = n("WorkloadList")
+var i8as6 = n("AssociateManagedApisRequest")
+var iOI7P = n("AssociateManagedApisResponse")
+var ipcG2 = n("CreateManagedApiRequest")
+var i455o = n("CreateManagedApiResponse")
+var iMZv8 = n("CreatePortalRequest")
+var ifQzy = n("CreatePortalResponse")
+var i3y5E = n("CreatePortalPreviewRequest")
+var iPVNv = n("CreateProductApiPageRequest")
+var ixsEM = n("CreateProductApiPageResponse")
+var iUF8m = n("CreateProductRequest")
+var iR99X = n("CreateProductResponse")
+var iDm1y = n("CreateProductPageRequest")
+var if3C2 = n("CreateProductPageResponse")
+var iTgRq = n("DeleteDiscoveryConfigurationRequest")
+var iS2ok = n("DeleteManagedApiRequest")
+var iqQib = n("DeleteManagedApiResponse")
+var iUdaf = n("DeleteOrganizationDiscoveryConfigurationRequest")
+var iHh7w = n("DeletePortalRequest")
+var iIhyv = n("DeleteProductApiPageRequest")
+var i7qjV = n("DeleteProductRequest")
+var iPRGP = n("DeleteProductPageRequest")
+var iiU4v = n("DeleteProductSharingPolicyRequest")
+var iqMWc = n("DisassociateManagedApisRequest")
+var i5Q2y = n("DisassociateManagedApisResponse")
+var i3k7D = n("GetApiInventoryItemRequest")
+var ix9Iq = n("GetApiInventoryItemResponse")
+var i70DO = n("GetDiscoveryConfigurationRequest")
+var iDx5R = n("GetDiscoveryConfigurationResponse")
+var iBYX2 = n("GetManagedApiRequest")
+var i25ON = n("GetManagedApiResponse")
+var iWkOv = n("GetOrganizationDiscoveryConfigurationRequest")
+var iCOx4 = n("GetOrganizationDiscoveryConfigurationResponse")
+var i9mlX = n("GetPortalRequest")
+var iLJdY = n("GetPortalResponse")
+var iivBY = n("GetProductApiPageRequest")
+var iXSJu = n("GetProductApiPageResponse")
+var iLH6H = n("GetProductRequest")
+var i12XO = n("GetProductResponse")
+var ibM3L = n("GetProductPageRequest")
+var ilhQu = n("GetProductPageResponse")
+var is6Ec = n("GetProductSharingPolicyRequest")
+var izIbY = n("GetProductSharingPolicyResponse")
+var ifdFc = n("ListApiInventoryItemsRequest")
+var iLCiO = n("ListApiInventoryItemsResponse")
+var ikXbF = n("ListDiscoveryStatusesRequest")
+var i6Cmx = n("ListDiscoveryStatusesResponse")
+var i5CFE = n("ListManagedApiEventsRequest")
+var i9MBI = n("ListManagedApiEventsResponse")
+var iwZXu = n("ListManagedApisRequest")
+var i5uSF = n("ListManagedApisResponse")
+var iVBkS = n("ListPortalsRequest")
+var isPVc = n("ListPortalsResponse")
+var i72d0 = n("ListProductApiPagesRequest")
+var iOEmi = n("ListProductApiPagesResponse")
+var iL6PS = n("ListProductPagesRequest")
+var ijhkp = n("ListProductPagesResponse")
+var iH9XQ = n("ListProductsRequest")
+var iZQFx = n("ListProductsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iJW5c = n("PutDiscoveryConfigurationRequest")
+var i9TlV = n("PutDiscoveryConfigurationResponse")
+var iWary = n("PutOrganizationDiscoveryConfigurationRequest")
+var ij7e4 = n("PutOrganizationDiscoveryConfigurationResponse")
+var ifrHr = n("PutProductSharingPolicyRequest")
+var iJF8E = n("StartDiscoveryRequest")
+var iKEdT = n("StopDiscoveryRequest")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i9rgS = n("UpdatePortalRequest")
+var i3GQM = n("UpdatePortalResponse")
+var iS4UA = n("UpdatePortalPublishStatusRequest")
+var i8grU = n("UpdateProductApiPageRequest")
+var iibdG = n("UpdateProductApiPageResponse")
+var ieOpG = n("UpdateProductRequest")
+var iQZbl = n("UpdateProductResponse")
+var iyHlX = n("UpdateProductPageRequest")
+var ifm4E = n("UpdateProductPageResponse")
+var pString = p("String")
+var pInteger = p("Integer")
+var pTimestamp = p("Timestamp")
+var pUnit = p("Unit")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/products/{productId}/associate",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/managedapis",
-	Code: 201}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/portals",
+	URI:  "/managedapis",
 	Code: 201}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/portals",
+	Code: 201}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/portals/{portalId}/preview",
 	Code: 202}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/products",
-	Code: 201}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/products/{productId}/apipages",
+	URI:  "/products",
 	Code: 201}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/products/{productId}/apipages",
+	Code: 201}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/products/{productId}/productpages",
 	Code: 201}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/discovery-configuration",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/managedapis/{managedApiId}",
 	Code: 204}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/org-discovery-configuration",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/portals/{portalId}",
-	Code: 204}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/products/{productId}",
+	URI:  "/portals/{portalId}",
 	Code: 204}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/products/{productId}/apipages/{productApiPageId}",
+	URI:  "/products/{productId}",
 	Code: 204}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/products/{productId}/productpages/{productPageId}",
+	URI:  "/products/{productId}/apipages/{productApiPageId}",
 	Code: 204}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/products/{productId}/productpages/{productPageId}",
+	Code: 204}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/products/{productId}/sharingpolicy",
 	Code: 204}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/products/{productId}/disassociate",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/api-inventory/item",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/discovery-configuration",
-	Code: 200}}, DirectMask: 0x2}
 var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managedapis/{managedApiId}",
+	URI:  "/discovery-configuration",
 	Code: 200}}, DirectMask: 0x2}
 var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/org-discovery-configuration",
+	URI:  "/managedapis/{managedApiId}",
 	Code: 200}}, DirectMask: 0x2}
 var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/portals/{portalId}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/products/{productId}",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/products/{productId}/apipages/{productApiPageId}",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/products/{productId}/productpages/{productPageId}",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/products/{productId}/sharingpolicy",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/api-inventory",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/discovery/statuses",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managedapis/{managedApiId}/events",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managedapis",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/portals",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/products/{productId}/apipages",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/products/{productId}/productpages",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/products",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/discovery-configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/org-discovery-configuration",
 	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/products/{productId}/sharingpolicy",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/discovery/start",
-	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/discovery/stop",
-	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/portals/{portalId}",
 	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/portals/{portalId}/publish",
-	Code: 202}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/products/{productId}",
 	Code: 200}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/products/{productId}/apipages/{productApiPageId}",
 	Code: 200}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/products/{productId}/productpages/{productPageId}",
 	Code: 200}}, DirectMask: 0x2}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "method"}}, DirectMask: 0x10}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "host"}}, DirectMask: 0x10}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "port"}}, DirectMask: 0x10}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "path"}}, DirectMask: 0x10}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceOwnerAccountId"}}, DirectMask: 0x10}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeRawDisplayContent"}}, DirectMask: 0x10}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "discoverySource"}}, DirectMask: 0x10}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startedAfter"}}, DirectMask: 0x10}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startedBefore"}}, DirectMask: 0x10}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "productId"}}, DirectMask: 0x10}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceOwner"}}, DirectMask: 0x10}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "managedApiId"}}, DirectMask: 0x10}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "id"}}, DirectMask: 0x10}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/products/{productId}/sharingpolicy",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api-inventory",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/discovery/statuses",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managedapis/{managedApiId}/events",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managedapis",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/portals",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/products/{productId}/apipages",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/products/{productId}/productpages",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/products",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/discovery-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/org-discovery-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/products/{productId}/sharingpolicy",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/discovery/start",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/discovery/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/portals/{portalId}",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/portals/{portalId}/publish",
+	Code: 202}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/products/{productId}",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/products/{productId}/apipages/{productApiPageId}",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/products/{productId}/productpages/{productPageId}",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "method"}}, DirectMask: 0x10}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "host"}}, DirectMask: 0x10}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "port"}}, DirectMask: 0x10}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "path"}}, DirectMask: 0x10}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceOwnerAccountId"}}, DirectMask: 0x10}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeRawDisplayContent"}}, DirectMask: 0x10}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "discoverySource"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startedAfter"}}, DirectMask: 0x10}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startedBefore"}}, DirectMask: 0x10}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "productId"}}, DirectMask: 0x10}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceOwner"}}, DirectMask: 0x10}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "managedApiId"}}, DirectMask: 0x10}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "id"}}, DirectMask: 0x10}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var m_AccountIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountIdList_member}}
-var mACMManaged = smithy.SchemaMembers{List: []*smithy.Schema{&sACMManaged_domainName, &sACMManaged_certificateArn}}
-var mApiId = smithy.SchemaMembers{List: []*smithy.Schema{&sApiId_identifierParts}}
-var mApiInventoryFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sApiInventoryFilters_discoverySource, &sApiInventoryFilters_resourceArn}}
-var mApiInventoryItem = smithy.SchemaMembers{List: []*smithy.Schema{&sApiInventoryItem_method, &sApiInventoryItem_host, &sApiInventoryItem_port, &sApiInventoryItem_path, &sApiInventoryItem_accountId, &sApiInventoryItem_resourceArn, &sApiInventoryItem_region, &sApiInventoryItem_discoverySource, &sApiInventoryItem_firstSeen, &sApiInventoryItem_lastSeen, &sApiInventoryItem_visibility, &sApiInventoryItem_wafStatus, &sApiInventoryItem_classification, &sApiInventoryItem_managedBy, &sApiInventoryItem_workloads}, Hash: &hApiInventoryItem}
-var mApiInventoryItemDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sApiInventoryItemDetail_method, &sApiInventoryItemDetail_host, &sApiInventoryItemDetail_port, &sApiInventoryItemDetail_path, &sApiInventoryItemDetail_accountId, &sApiInventoryItemDetail_resourceArn, &sApiInventoryItemDetail_region, &sApiInventoryItemDetail_discoverySource, &sApiInventoryItemDetail_visibility, &sApiInventoryItemDetail_wafStatus, &sApiInventoryItemDetail_classification, &sApiInventoryItemDetail_managedBy, &sApiInventoryItemDetail_workloads, &sApiInventoryItemDetail_managedApiId}, Hash: &hApiInventoryItemDetail}
-var m_ApiInventoryItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApiInventoryItemList_member}}
-var mApiPageDisplayContent = smithy.SchemaMembers{List: []*smithy.Schema{&sApiPageDisplayContent_none, &sApiPageDisplayContent_overrides}}
-var mApiPageDisplayContentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sApiPageDisplayContentResponse_operationName, &sApiPageDisplayContentResponse_apiUrl, &sApiPageDisplayContentResponse_body}}
-var mApiSelectionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sApiSelectionConfiguration_apiSelectionMode, &sApiSelectionConfiguration_ruleFilters}}
-var mApiSelectionMode = smithy.SchemaMembers{List: []*smithy.Schema{&sApiSelectionMode_CUSTOM, &sApiSelectionMode_RULE_BASED}}
-var mApiSignature = smithy.SchemaMembers{List: []*smithy.Schema{&sApiSignature_resourceArn, &sApiSignature_method, &sApiSignature_hostname, &sApiSignature_port, &sApiSignature_path}}
-var mAuthorization = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthorization_authorizationConfig, &sAuthorization_fineGrainedAccessControl}}
-var mAuthorizationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthorizationConfig_none, &sAuthorizationConfig_cognitoConfig}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_message}}
-var mClassification = smithy.SchemaMembers{List: []*smithy.Schema{&sClassification_SHADOW, &sClassification_MANAGED, &sClassification_MANAGED_ZOMBIE, &sClassification_MANAGED_ORPHANED}}
-var mCognitoConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCognitoConfig_userPoolArn, &sCognitoConfig_appClientId, &sCognitoConfig_userPoolDomain, &sCognitoConfig_identityPoolId}}
-var mConfidence = smithy.SchemaMembers{List: []*smithy.Schema{&sConfidence_LOW, &sConfidence_MEDIUM, &sConfidence_HIGH}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var m_Contents = smithy.SchemaMembers{List: []*smithy.Schema{&s_Contents_member}}
-var mCustomColors = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomColors_backgroundColor, &sCustomColors_navigationColor, &sCustomColors_headerColor, &sCustomColors_textColor, &sCustomColors_accentColor, &sCustomColors_errorValidationColor}}
-var mDesiredPublishStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDesiredPublishStatus_PUBLISHED, &sDesiredPublishStatus_DISABLED}}
-var mDiscoveryConfigurationData = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoveryConfigurationData_arn, &sDiscoveryConfigurationData_status, &sDiscoveryConfigurationData_discoverySources, &sDiscoveryConfigurationData_excludedResources, &sDiscoveryConfigurationData_features, &sDiscoveryConfigurationData_createdAt, &sDiscoveryConfigurationData_updatedAt}}
-var mDiscoveryConfigurationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoveryConfigurationStatus_DISABLED, &sDiscoveryConfigurationStatus_ENABLED, &sDiscoveryConfigurationStatus_UPDATING}}
-var mDiscoveryExclusionFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoveryExclusionFilters_organizationalUnitIds, &sDiscoveryExclusionFilters_accountIds, &sDiscoveryExclusionFilters_resourceArns}}
-var mDiscoveryFailureReason = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoveryFailureReason_ACCESS_DENIED, &sDiscoveryFailureReason_DEPENDENCY_ERROR, &sDiscoveryFailureReason_THROTTLED, &sDiscoveryFailureReason_INVALID_CONFIGURATION, &sDiscoveryFailureReason_INTERNAL_ERROR}}
-var mDiscoveryFeature = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoveryFeature_AI_DISCOVERY}}
-var m_DiscoveryFeatureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DiscoveryFeatureList_member}}
-var mDiscoveryInclusionFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoveryInclusionFilters_organizationalUnitIds, &sDiscoveryInclusionFilters_accountIds}}
-var mDiscoverySource = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoverySource_API_GATEWAY, &sDiscoverySource_ELB, &sDiscoverySource_CLOUDFRONT}}
-var m_DiscoverySourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DiscoverySourceList_member}}
-var mDiscoveryStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoveryStatus_accountId, &sDiscoveryStatus_discoverySource, &sDiscoveryStatus_status, &sDiscoveryStatus_failureReason}}
-var m_DiscoveryStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DiscoveryStatusList_member}}
-var mDiscoveryStatusValue = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoveryStatusValue_STOPPED, &sDiscoveryStatusValue_PROVISIONING, &sDiscoveryStatusValue_RUNNING, &sDiscoveryStatusValue_FAILED}}
-var mDisplayContent = smithy.SchemaMembers{List: []*smithy.Schema{&sDisplayContent_title, &sDisplayContent_body}}
-var mDisplayContentOverrides = smithy.SchemaMembers{List: []*smithy.Schema{&sDisplayContentOverrides_operationName, &sDisplayContentOverrides_apiUrl, &sDisplayContentOverrides_body}}
-var mDisplayOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sDisplayOrder_overviewPageArn, &sDisplayOrder_productPageArns, &sDisplayOrder_contents}}
-var mEndpointConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointConfigurationRequest_none, &sEndpointConfigurationRequest_acmManaged}}
-var mEndpointConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointConfigurationResponse_domainName, &sEndpointConfigurationResponse_certificateArn, &sEndpointConfigurationResponse_portalDomainHostedZoneId, &sEndpointConfigurationResponse_portalDefaultDomainName}}
-var mEventStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sEventStatus_EVENT_STARTED, &sEventStatus_EVENT_IN_PROGRESS, &sEventStatus_EVENT_ENDED}}
-var mEventType = smithy.SchemaMembers{List: []*smithy.Schema{&sEventType_WAF_API_SECURITY}}
-var mFailedItemErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sFailedItemErrorCode_MANAGED_API_NOT_FOUND, &sFailedItemErrorCode_INTERNAL_ERROR}}
-var mFailedManagedApiItem = smithy.SchemaMembers{List: []*smithy.Schema{&sFailedManagedApiItem_managedApiId, &sFailedManagedApiItem_errorCode, &sFailedManagedApiItem_errorMessage}}
-var m_FailedManagedApiItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FailedManagedApiItemList_member}}
-var mFindingReason = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingReason_AUTHENTICATION_NOT_CONFIGURED, &sFindingReason_REQUEST_VALIDATION_NOT_ENABLED, &sFindingReason_API_KEY_NOT_CONFIGURED, &sFindingReason_THROTTLING_NOT_ENABLED, &sFindingReason_THROTTLING_RATE_LIMIT_NOT_SET, &sFindingReason_THROTTLING_BURST_LIMIT_NOT_SET, &sFindingReason_RESPONSE_CACHING_NOT_ENABLED, &sFindingReason_STAGE_WAF_NOT_ASSOCIATED, &sFindingReason_STAGE_ACCESS_LOGGING_NOT_ENABLED, &sFindingReason_PRIVATE_API_RESOURCE_POLICY_MISSING, &sFindingReason_REST_API_TLS_BELOW_1_2, &sFindingReason_LOAD_BALANCER_WAF_NOT_ASSOCIATED, &sFindingReason_LISTENER_TLS_BELOW_1_2, &sFindingReason_DISTRIBUTION_TLS_BELOW_1_2, &sFindingReason_DISTRIBUTION_WAF_NOT_ASSOCIATED, &sFindingReason_DISTRIBUTION_SERVES_PLAINTEXT_HTTP, &sFindingReason_DISTRIBUTION_ACCESS_LOGGING_NOT_ENABLED, &sFindingReason_GEO_RESTRICTION_NOT_CONFIGURED, &sFindingReason_UNKNOWN}, Hash: &hFindingReason}
-var mFineGrainedAccessControl = smithy.SchemaMembers{List: []*smithy.Schema{&sFineGrainedAccessControl_ENABLED, &sFineGrainedAccessControl_DISABLED}}
-var mHttpMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpMethod_GET, &sHttpMethod_POST, &sHttpMethod_PUT, &sHttpMethod_DELETE, &sHttpMethod_PATCH, &sHttpMethod_ANY, &sHttpMethod_HEAD, &sHttpMethod_OPTIONS}}
-var mIdentifierParts = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentifierParts_path, &sIdentifierParts_method, &sIdentifierParts_resourceArn}}
-var m_IncludedProductArns = smithy.SchemaMembers{List: []*smithy.Schema{&s_IncludedProductArns_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_message}}
-var mManagedApiEventSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedApiEventSummary_eventId, &sManagedApiEventSummary_eventType, &sManagedApiEventSummary_status, &sManagedApiEventSummary_wafApiSecurityEventDetail, &sManagedApiEventSummary_startedAt, &sManagedApiEventSummary_endedAt, &sManagedApiEventSummary_updatedAt}}
-var m_ManagedApiEventSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedApiEventSummaryList_member}}
-var mManagedApiFinding = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedApiFinding_postureId, &sManagedApiFinding_postureStatus, &sManagedApiFinding_reason, &sManagedApiFinding_updatedAt}}
-var m_ManagedApiFindingList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedApiFindingList_member}}
-var m_ManagedApiIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedApiIdList_member}}
-var m_ManagedApiList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedApiList_member}}
-var mManagedApiSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedApiSummary_managedApiId, &sManagedApiSummary_managedApiArn, &sManagedApiSummary_apiSignature, &sManagedApiSummary_createdAt, &sManagedApiSummary_updatedAt}}
-var mManagedBy = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedBy_SELF, &sManagedBy_ORGANIZATION}}
-var m_NonEmptyDiscoverySourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NonEmptyDiscoverySourceList_member}}
-var m_OrganizationalUnitIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationalUnitIdList_member}}
-var mOrganizationDiscoveryConfigurationData = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationDiscoveryConfigurationData_arn, &sOrganizationDiscoveryConfigurationData_status, &sOrganizationDiscoveryConfigurationData_discoverySources, &sOrganizationDiscoveryConfigurationData_exclusionFilters, &sOrganizationDiscoveryConfigurationData_discoveryFilters, &sOrganizationDiscoveryConfigurationData_features, &sOrganizationDiscoveryConfigurationData_createdAt, &sOrganizationDiscoveryConfigurationData_updatedAt}}
-var mOrganizationDiscoveryFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationDiscoveryFilters_exclusionFilters, &sOrganizationDiscoveryFilters_inclusionFilters}}
-var mPortalContent = smithy.SchemaMembers{List: []*smithy.Schema{&sPortalContent_displayName, &sPortalContent_description, &sPortalContent_theme}}
-var m_PortalList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PortalList_member}}
-var mPortalStatusException = smithy.SchemaMembers{List: []*smithy.Schema{&sPortalStatusException_exception, &sPortalStatusException_message}}
-var mPortalStatusExceptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sPortalStatusExceptionType_INTERNAL_FAILURE, &sPortalStatusExceptionType_UNSHARED_PRODUCT_EXCEPTION, &sPortalStatusExceptionType_CLOUDFRONT_DOMAIN_IN_USE, &sPortalStatusExceptionType_MISSING_CLOUDFRONT_PERMISSIONS}}
-var mPortalSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPortalSummary_portalId, &sPortalSummary_portalArn, &sPortalSummary_endpointConfiguration, &sPortalSummary_authorization, &sPortalSummary_portalContent, &sPortalSummary_includedProductArns, &sPortalSummary_publishStatus, &sPortalSummary_statusException, &sPortalSummary_updatedAt, &sPortalSummary_publishedAt, &sPortalSummary_publishDescription, &sPortalSummary_rumAppMonitorName, &sPortalSummary_preview}, Hash: &hPortalSummary}
-var mPortalTheme = smithy.SchemaMembers{List: []*smithy.Schema{&sPortalTheme_customColors, &sPortalTheme_logoUploadedAt}}
-var mPostureStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPostureStatus_TRUE, &sPostureStatus_FALSE, &sPostureStatus_NOT_APPLICABLE, &sPostureStatus_INSUFFICIENT_DATA}}
-var mPreview = smithy.SchemaMembers{List: []*smithy.Schema{&sPreview_previewStatus, &sPreview_statusException, &sPreview_previewUrl}}
-var mPreviewStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPreviewStatus_PREVIEW_IN_PROGRESS, &sPreviewStatus_PREVIEW_FAILED, &sPreviewStatus_PREVIEW_READY}}
-var m_ProductApiPageArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProductApiPageArnList_member}}
-var m_ProductApiPageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProductApiPageList_member}}
-var mProductApiPageStatusException = smithy.SchemaMembers{List: []*smithy.Schema{&sProductApiPageStatusException_exception, &sProductApiPageStatusException_message}}
-var mProductApiPageStatusExceptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sProductApiPageStatusExceptionType_INTERNAL_FAILURE, &sProductApiPageStatusExceptionType_RESOURCE_DELETED, &sProductApiPageStatusExceptionType_MEMBER_LEFT_ORG}}
-var mProductApiPageSummaryNoBody = smithy.SchemaMembers{List: []*smithy.Schema{&sProductApiPageSummaryNoBody_productApiPageId, &sProductApiPageSummaryNoBody_productApiPageArn, &sProductApiPageSummaryNoBody_apiId, &sProductApiPageSummaryNoBody_operationName, &sProductApiPageSummaryNoBody_apiUrl, &sProductApiPageSummaryNoBody_tryItState, &sProductApiPageSummaryNoBody_updatedAt, &sProductApiPageSummaryNoBody_status, &sProductApiPageSummaryNoBody_statusException}, Hash: &hProductApiPageSummaryNoBody}
-var mProductFailureReason = smithy.SchemaMembers{List: []*smithy.Schema{&sProductFailureReason_API_PAGE_ATTACHED, &sProductFailureReason_EVALUATION_ERROR}}
-var m_ProductList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProductList_member}}
-var m_ProductPageArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProductPageArnList_member}}
-var m_ProductPageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProductPageList_member}}
-var mProductPageSummaryNoBody = smithy.SchemaMembers{List: []*smithy.Schema{&sProductPageSummaryNoBody_productPageId, &sProductPageSummaryNoBody_productPageArn, &sProductPageSummaryNoBody_pageTitle, &sProductPageSummaryNoBody_updatedAt}}
-var mProductStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sProductStatus_ACTIVE, &sProductStatus_IN_PROGRESS, &sProductStatus_FAILED}}
-var mProductSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sProductSummary_productId, &sProductSummary_productArn, &sProductSummary_displayName, &sProductSummary_description, &sProductSummary_updatedAt, &sProductSummary_apiSelectionConfiguration, &sProductSummary_status, &sProductSummary_failureReason}}
-var mPublishStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishStatus_PUBLISHED, &sPublishStatus_PUBLISH_IN_PROGRESS, &sPublishStatus_PUBLISH_FAILED, &sPublishStatus_DISABLE_IN_PROGRESS, &sPublishStatus_DISABLE_FAILED, &sPublishStatus_DISABLED}}
-var m_ResourceArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceArnList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mResourceOwner = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceOwner_ALL, &sResourceOwner_SELF, &sResourceOwner_OTHER_ACCOUNTS}}
-var mRuleFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleFilter_key, &sRuleFilter_values}}
-var mRuleFilterKey = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleFilterKey_RESOURCE_ARN, &sRuleFilterKey_HOST, &sRuleFilterKey_METHOD, &sRuleFilterKey_PATH, &sRuleFilterKey_PORT, &sRuleFilterKey_ACCOUNT}}
-var m_RuleFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleFilterList_member}}
-var m_RuleFilterValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleFilterValueList_member}}
-var mSection = smithy.SchemaMembers{List: []*smithy.Schema{&sSection_sectionName, &sSection_productApiPageArns}}
-var mStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStatus_AVAILABLE, &sStatus_IN_PROGRESS, &sStatus_FAILED}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mTryItState = smithy.SchemaMembers{List: []*smithy.Schema{&sTryItState_ENABLED, &sTryItState_DISABLED}}
-var mVisibility = smithy.SchemaMembers{List: []*smithy.Schema{&sVisibility_PUBLIC, &sVisibility_PRIVATE}}
-var mWafApiSecurityEventDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sWafApiSecurityEventDetail_label, &sWafApiSecurityEventDetail_category, &sWafApiSecurityEventDetail_confidence, &sWafApiSecurityEventDetail_webAclArn}}
-var mWafStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sWafStatus_ENABLED, &sWafStatus_DISABLED}}
-var mWorkload = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkload_MCP, &sWorkload_LLM, &sWorkload_A2A}}
-var m_WorkloadList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkloadList_member}}
-var mAssociateManagedApisRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateManagedApisRequest_productId, &sAssociateManagedApisRequest_managedApiIds}}
-var mAssociateManagedApisResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateManagedApisResponse_failedItems}}
-var mCreateManagedApiRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateManagedApiRequest_apiSignature, &sCreateManagedApiRequest_tags}}
-var mCreateManagedApiResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateManagedApiResponse_managedApiId, &sCreateManagedApiResponse_managedApiArn, &sCreateManagedApiResponse_apiSignature, &sCreateManagedApiResponse_createdAt, &sCreateManagedApiResponse_updatedAt, &sCreateManagedApiResponse_tags}}
-var mCreatePortalRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePortalRequest_portalContent, &sCreatePortalRequest_endpointConfiguration, &sCreatePortalRequest_authorization, &sCreatePortalRequest_includedProductArns, &sCreatePortalRequest_logoUri, &sCreatePortalRequest_rumAppMonitorName, &sCreatePortalRequest_tags}}
-var mCreatePortalResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePortalResponse_portalId, &sCreatePortalResponse_portalArn, &sCreatePortalResponse_endpointConfiguration, &sCreatePortalResponse_authorization, &sCreatePortalResponse_portalContent, &sCreatePortalResponse_includedProductArns, &sCreatePortalResponse_publishStatus, &sCreatePortalResponse_statusException, &sCreatePortalResponse_updatedAt, &sCreatePortalResponse_publishedAt, &sCreatePortalResponse_publishDescription, &sCreatePortalResponse_rumAppMonitorName, &sCreatePortalResponse_tags}, Hash: &hCreatePortalResponse}
-var mCreatePortalPreviewRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePortalPreviewRequest_portalId}}
-var mCreateProductApiPageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProductApiPageRequest_productId, &sCreateProductApiPageRequest_managedApiId, &sCreateProductApiPageRequest_displayContent, &sCreateProductApiPageRequest_tryItState, &sCreateProductApiPageRequest_tags}}
-var mCreateProductApiPageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProductApiPageResponse_productApiPageId, &sCreateProductApiPageResponse_productApiPageArn, &sCreateProductApiPageResponse_apiId, &sCreateProductApiPageResponse_displayContent, &sCreateProductApiPageResponse_tryItState, &sCreateProductApiPageResponse_updatedAt, &sCreateProductApiPageResponse_status, &sCreateProductApiPageResponse_statusException, &sCreateProductApiPageResponse_tags}, Hash: &hCreateProductApiPageResponse}
-var mCreateProductRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProductRequest_displayName, &sCreateProductRequest_description, &sCreateProductRequest_tags, &sCreateProductRequest_apiSelectionConfiguration}}
-var mCreateProductResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProductResponse_productId, &sCreateProductResponse_productArn, &sCreateProductResponse_displayName, &sCreateProductResponse_displayOrder, &sCreateProductResponse_description, &sCreateProductResponse_updatedAt, &sCreateProductResponse_tags, &sCreateProductResponse_apiSelectionConfiguration, &sCreateProductResponse_status, &sCreateProductResponse_failureReason}, Hash: &hCreateProductResponse}
-var mCreateProductPageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProductPageRequest_productId, &sCreateProductPageRequest_displayContent, &sCreateProductPageRequest_tags}}
-var mCreateProductPageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProductPageResponse_productPageId, &sCreateProductPageResponse_productPageArn, &sCreateProductPageResponse_displayContent, &sCreateProductPageResponse_updatedAt, &sCreateProductPageResponse_tags}}
-var mDeleteManagedApiRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteManagedApiRequest_managedApiId}}
-var mDeletePortalRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePortalRequest_portalId}}
-var mDeleteProductApiPageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProductApiPageRequest_productId, &sDeleteProductApiPageRequest_productApiPageId}}
-var mDeleteProductRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProductRequest_productId}}
-var mDeleteProductPageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProductPageRequest_productId, &sDeleteProductPageRequest_productPageId}}
-var mDeleteProductSharingPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProductSharingPolicyRequest_productId}}
-var mDisassociateManagedApisRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateManagedApisRequest_productId, &sDisassociateManagedApisRequest_managedApiIds}}
-var mDisassociateManagedApisResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateManagedApisResponse_failedItems}}
-var mGetApiInventoryItemRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApiInventoryItemRequest_method, &sGetApiInventoryItemRequest_host, &sGetApiInventoryItemRequest_port, &sGetApiInventoryItemRequest_path, &sGetApiInventoryItemRequest_resourceArn}}
-var mGetApiInventoryItemResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApiInventoryItemResponse_item}}
-var mGetDiscoveryConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDiscoveryConfigurationResponse_discoveryConfiguration, &sGetDiscoveryConfigurationResponse_tags}}
-var mGetManagedApiRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedApiRequest_managedApiId}}
-var mGetManagedApiResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedApiResponse_managedApiId, &sGetManagedApiResponse_managedApiArn, &sGetManagedApiResponse_apiSignature, &sGetManagedApiResponse_createdAt, &sGetManagedApiResponse_updatedAt, &sGetManagedApiResponse_findings, &sGetManagedApiResponse_tags}}
-var mGetOrganizationDiscoveryConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOrganizationDiscoveryConfigurationResponse_discoveryConfiguration, &sGetOrganizationDiscoveryConfigurationResponse_tags}}
-var mGetPortalRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPortalRequest_portalId}}
-var mGetPortalResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPortalResponse_portalId, &sGetPortalResponse_portalArn, &sGetPortalResponse_endpointConfiguration, &sGetPortalResponse_authorization, &sGetPortalResponse_portalContent, &sGetPortalResponse_includedProductArns, &sGetPortalResponse_publishStatus, &sGetPortalResponse_statusException, &sGetPortalResponse_updatedAt, &sGetPortalResponse_publishedAt, &sGetPortalResponse_publishDescription, &sGetPortalResponse_rumAppMonitorName, &sGetPortalResponse_preview, &sGetPortalResponse_tags}, Hash: &hGetPortalResponse}
-var mGetProductApiPageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProductApiPageRequest_productId, &sGetProductApiPageRequest_productApiPageId, &sGetProductApiPageRequest_resourceOwnerAccountId, &sGetProductApiPageRequest_includeRawDisplayContent}}
-var mGetProductApiPageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProductApiPageResponse_productApiPageId, &sGetProductApiPageResponse_productApiPageArn, &sGetProductApiPageResponse_apiId, &sGetProductApiPageResponse_displayContent, &sGetProductApiPageResponse_tryItState, &sGetProductApiPageResponse_updatedAt, &sGetProductApiPageResponse_status, &sGetProductApiPageResponse_rawDisplayContent, &sGetProductApiPageResponse_statusException, &sGetProductApiPageResponse_tags}, Hash: &hGetProductApiPageResponse}
-var mGetProductRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProductRequest_productId, &sGetProductRequest_resourceOwnerAccountId}}
-var mGetProductResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProductResponse_productId, &sGetProductResponse_productArn, &sGetProductResponse_displayName, &sGetProductResponse_displayOrder, &sGetProductResponse_description, &sGetProductResponse_updatedAt, &sGetProductResponse_tags, &sGetProductResponse_apiSelectionConfiguration, &sGetProductResponse_status, &sGetProductResponse_failureReason}, Hash: &hGetProductResponse}
-var mGetProductPageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProductPageRequest_productId, &sGetProductPageRequest_productPageId, &sGetProductPageRequest_resourceOwnerAccountId}}
-var mGetProductPageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProductPageResponse_productPageId, &sGetProductPageResponse_productPageArn, &sGetProductPageResponse_displayContent, &sGetProductPageResponse_updatedAt, &sGetProductPageResponse_tags}}
-var mGetProductSharingPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProductSharingPolicyRequest_productId}}
-var mGetProductSharingPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProductSharingPolicyResponse_productId, &sGetProductSharingPolicyResponse_policyDocument, &sGetProductSharingPolicyResponse_tags}}
-var mListApiInventoryItemsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListApiInventoryItemsRequest_filters, &sListApiInventoryItemsRequest_maxResults, &sListApiInventoryItemsRequest_nextToken}}
-var mListApiInventoryItemsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListApiInventoryItemsResponse_items, &sListApiInventoryItemsResponse_nextToken}}
-var mListDiscoveryStatusesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDiscoveryStatusesRequest_discoverySource, &sListDiscoveryStatusesRequest_maxResults, &sListDiscoveryStatusesRequest_nextToken}}
-var mListDiscoveryStatusesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDiscoveryStatusesResponse_items, &sListDiscoveryStatusesResponse_nextToken}}
-var mListManagedApiEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedApiEventsRequest_managedApiId, &sListManagedApiEventsRequest_startedAfter, &sListManagedApiEventsRequest_startedBefore, &sListManagedApiEventsRequest_maxResults, &sListManagedApiEventsRequest_nextToken}}
-var mListManagedApiEventsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedApiEventsResponse_items, &sListManagedApiEventsResponse_nextToken}}
-var mListManagedApisRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedApisRequest_maxResults, &sListManagedApisRequest_nextToken, &sListManagedApisRequest_productId}}
-var mListManagedApisResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedApisResponse_nextToken, &sListManagedApisResponse_items}}
-var mListPortalsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPortalsRequest_maxResults, &sListPortalsRequest_nextToken}}
-var mListPortalsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPortalsResponse_items, &sListPortalsResponse_nextToken}}
-var mListProductApiPagesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProductApiPagesRequest_productId, &sListProductApiPagesRequest_nextToken, &sListProductApiPagesRequest_maxResults, &sListProductApiPagesRequest_resourceOwnerAccountId}}
-var mListProductApiPagesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProductApiPagesResponse_nextToken, &sListProductApiPagesResponse_items}}
-var mListProductPagesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProductPagesRequest_productId, &sListProductPagesRequest_nextToken, &sListProductPagesRequest_maxResults, &sListProductPagesRequest_resourceOwnerAccountId}}
-var mListProductPagesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProductPagesResponse_nextToken, &sListProductPagesResponse_items}}
-var mListProductsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProductsRequest_maxResults, &sListProductsRequest_nextToken, &sListProductsRequest_resourceOwner, &sListProductsRequest_managedApiId}}
-var mListProductsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProductsResponse_nextToken, &sListProductsResponse_items}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mPutDiscoveryConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDiscoveryConfigurationRequest_discoverySources, &sPutDiscoveryConfigurationRequest_excludedResources, &sPutDiscoveryConfigurationRequest_features, &sPutDiscoveryConfigurationRequest_tags}}
-var mPutDiscoveryConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDiscoveryConfigurationResponse_discoveryConfiguration, &sPutDiscoveryConfigurationResponse_tags}}
-var mPutOrganizationDiscoveryConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutOrganizationDiscoveryConfigurationRequest_discoverySources, &sPutOrganizationDiscoveryConfigurationRequest_exclusionFilters, &sPutOrganizationDiscoveryConfigurationRequest_discoveryFilters, &sPutOrganizationDiscoveryConfigurationRequest_features, &sPutOrganizationDiscoveryConfigurationRequest_tags}}
-var mPutOrganizationDiscoveryConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutOrganizationDiscoveryConfigurationResponse_discoveryConfiguration, &sPutOrganizationDiscoveryConfigurationResponse_tags}}
-var mPutProductSharingPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutProductSharingPolicyRequest_productId, &sPutProductSharingPolicyRequest_policyDocument, &sPutProductSharingPolicyRequest_tags}}
-var mStartDiscoveryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDiscoveryRequest_id}}
-var mStopDiscoveryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopDiscoveryRequest_id}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdatePortalRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePortalRequest_portalId, &sUpdatePortalRequest_portalContent, &sUpdatePortalRequest_endpointConfiguration, &sUpdatePortalRequest_authorization, &sUpdatePortalRequest_rumAppMonitorName, &sUpdatePortalRequest_includedProductArns, &sUpdatePortalRequest_logoUri}}
-var mUpdatePortalResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePortalResponse_portalId, &sUpdatePortalResponse_portalArn, &sUpdatePortalResponse_endpointConfiguration, &sUpdatePortalResponse_authorization, &sUpdatePortalResponse_portalContent, &sUpdatePortalResponse_includedProductArns, &sUpdatePortalResponse_publishStatus, &sUpdatePortalResponse_statusException, &sUpdatePortalResponse_updatedAt, &sUpdatePortalResponse_publishedAt, &sUpdatePortalResponse_publishDescription, &sUpdatePortalResponse_rumAppMonitorName, &sUpdatePortalResponse_preview}, Hash: &hUpdatePortalResponse}
-var mUpdatePortalPublishStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePortalPublishStatusRequest_portalId, &sUpdatePortalPublishStatusRequest_status, &sUpdatePortalPublishStatusRequest_description}}
-var mUpdateProductApiPageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProductApiPageRequest_productId, &sUpdateProductApiPageRequest_productApiPageId, &sUpdateProductApiPageRequest_displayContent, &sUpdateProductApiPageRequest_tryItState}}
-var mUpdateProductApiPageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProductApiPageResponse_productApiPageId, &sUpdateProductApiPageResponse_productApiPageArn, &sUpdateProductApiPageResponse_apiId, &sUpdateProductApiPageResponse_displayContent, &sUpdateProductApiPageResponse_tryItState, &sUpdateProductApiPageResponse_updatedAt, &sUpdateProductApiPageResponse_status, &sUpdateProductApiPageResponse_statusException}}
-var mUpdateProductRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProductRequest_productId, &sUpdateProductRequest_displayName, &sUpdateProductRequest_description, &sUpdateProductRequest_displayOrder, &sUpdateProductRequest_apiSelectionConfiguration}}
-var mUpdateProductResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProductResponse_productId, &sUpdateProductResponse_productArn, &sUpdateProductResponse_displayName, &sUpdateProductResponse_displayOrder, &sUpdateProductResponse_description, &sUpdateProductResponse_updatedAt, &sUpdateProductResponse_apiSelectionConfiguration, &sUpdateProductResponse_status, &sUpdateProductResponse_failureReason}, Hash: &hUpdateProductResponse}
-var mUpdateProductPageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProductPageRequest_productId, &sUpdateProductPageRequest_productPageId, &sUpdateProductPageRequest_displayContent}}
-var mUpdateProductPageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProductPageResponse_productPageId, &sUpdateProductPageResponse_productPageArn, &sUpdateProductPageResponse_displayContent, &sUpdateProductPageResponse_updatedAt}}
+var mrhKV = l(&seVOu)
+var me5n1 = l(&s9Uku)
+var mPHvn = l(&shI5r, &sUHM2)
+var m8wdU = l(&s2U34)
+var mtaMY = l(&sSk2r, &sSU9L)
+var mvvUS = lh(&hvvUS, &stbwB, &sNlkd, &sxZFs, &s1FFi, &szvi9, &s4Sbt, &sCC7f, &swz1o, &sno4V, &sMDss, &s07Xq, &shOgx, &s8q3X, &sfuWe, &sVPVI)
+var mUHte = lh(&hUHte, &s1b9X, &sJ4Ds, &sEUDM, &sv1ep, &sHhgb, &sDQJQ, &sfzdw, &sFA7n, &sERZY, &sX5KY, &sIKam, &sEOnr, &sYIRz, &sp6ug)
+var m5eIZ = l(&sLT7R)
+var mGUf1 = l(&s7toO, &s0pQ1)
+var m8Hgj = l(&sEK3u, &sfQzi, &svuPD)
+var mjNK0 = l(&sCNPN, &s7AQL)
+var mWF8E = l(&skg8u, &sVmMq)
+var mU3lz = l(&s5X3W, &sr9zw, &sYWDQ, &sBIwV, &sKnTr)
+var mKS8S = l(&szKXm, &sxueG)
+var mUkR8 = l(&solwh, &s7UAc)
+var mfMKj = l(&s1v8B)
+var mdPYs = l(&sU538, &s0tS4, &s8DMa, &sGUJ7)
+var m57pF = l(&sABIp, &s7jZ7, &sVPUd, &sf0Vl)
+var m1iRk = l(&sIYHC, &sUOY6, &sH3mf)
+var mrXRE = l(&sXdI4)
+var mEwqr = l(&sOAfJ)
+var mDA9T = l(&slfyp, &sG7Nl, &sRQlW, &sKeUm, &sICfL, &sBrqQ)
+var mMszR = l(&spITw, &swZAe)
+var mG3j0 = l(&sbRw6, &sXZXU, &s2aCA, &sF8OM, &sosTm, &spPZz, &seup8)
+var mfWGE = l(&svttt, &sCCXv, &sl4zB)
+var mN1Fs = l(&s9f8E, &slrHA, &sNzX2)
+var m3pYR = l(&s8bVh, &szkhe, &syDZM, &sgb9s, &sEQOV)
+var mfHxc = l(&sSyg5)
+var mezEk = l(&sdzxT)
+var mx2sm = l(&sgCHj, &sYot0)
+var mjDRk = l(&szTtX, &sw8CI, &sp7SU)
+var m5z68 = l(&sVJAs)
+var m9h40 = l(&shfoZ, &sFBMh, &sNWvo, &s9ZyQ)
+var mcMbw = l(&sYgsQ)
+var mz51I = l(&scqMc, &sNBgn, &s3is3, &sT54D)
+var mMCkO = l(&sDVKT, &sxJum)
+var mRQM4 = l(&s5J6E, &s81tO, &sY0rO)
+var m621C = l(&s1Z5r, &sH07D, &srA3K)
+var mXkwa = l(&sDVah, &sVdn7)
+var mvasm = l(&smQen, &sQkdR, &sPllq, &sCeVe)
+var mCZqt = l(&sFzkg, &sf0gt, &sawrN)
+var mTc7z = l(&smbt6)
+var mrHMJ = l(&sIlcw, &s3RMx)
+var mgYoa = l(&s2d0w, &shFj8, &sqmhV)
+var ms4F4 = l(&saGal)
+var m4vsk = lh(&h4vsk, &soPmY, &sJAMc, &s4M8L, &svrXk, &s1wKV, &svbZ7, &sy4MI, &snUzp, &sHz6f, &si3Ap, &sFv8P, &sVpyG, &sp4en, &svGg1, &sRakY, &srSkw, &sFTrX, &sKdHX, &s6F4B)
+var miMw5 = l(&sDAVM, &s6TFP)
+var mCNKa = l(&sJsgO, &sWWF6, &sUSE9, &smLoi, &sYeO0, &sSGVr, &saE7j, &s9pHa)
+var m7v5V = l(&s5Dts, &snYyq, &sk6uL)
+var m1J78 = l(&syHtT)
+var mw1MU = l(&sFXmQ)
+var meC8n = l(&sjZ9s)
+var mm6qs = l(&sPfbG, &sBEYG, &sG7H2, &sHKnA, &swO8m, &sjsBJ, &slpAd)
+var mSsAH = l(&sZzr0)
+var mhUgT = l(&s39UD, &slwgu, &sGKWP, &si0ky)
+var mK9Gu = l(&sTkPG)
+var mUarp = l(&sJ2DA)
+var mocj5 = l(&sGdP0)
+var mzUzI = l(&s2EFI, &sb8BP, &saNHx, &sqIjQ, &sOFlu)
+var mbqiT = l(&saYbO, &shBuK)
+var mefJj = l(&s5e0L)
+var mKc4p = l(&sbevF)
+var mVK2g = l(&sT4Ls, &sKI4R, &s6rlM, &sAEEj, &soEdE, &sEqC3, &s9PCL, &sV75U)
+var mM0vI = l(&sPvsV, &sIocR)
+var muv5u = l(&sBNry, &sW7ZE, &sq1Bn)
+var mfpbQ = l(&syLm8)
+var m7cL0 = l(&sQVBA, &s1lo8)
+var m95SU = l(&siwEw, &ssBqP, &sKRXP, &stlJv)
+var m8MdE = lh(&h8MdE, &sI4Nj, &su2nI, &s7mGS, &sWcZG, &sIbTq, &s2EGJ, &suwob, &shnyL, &sAGE9, &sZoqj, &sFEqx, &sfyl9, &s0dRc)
+var msYjC = l(&sZLLU, &sMZUi)
+var mjABu = l(&ssE07, &s2nS7, &s75uo, &sLpR5)
+var mCahs = l(&sGHpy, &s67Z9, &sKcUh)
+var miRaX = l(&s99sb, &s2c4K, &sU2b2)
+var mG9QF = l(&s3umK)
+var ma5Ep = l(&sd5Pf)
+var mpCXp = l(&suxiE, &saMZe)
+var mMsrC = l(&s781s, &sdwUk, &szDMx)
+var mIRzI = lh(&hIRzI, &su9F1, &sgL8C, &sZM4Y, &sl43t, &sb9E6, &siVhv, &sNtSQ, &sHitU, &sODei)
+var mVVwk = l(&sJr41, &slV4S)
+var mcbWB = l(&s4a36)
+var mMHVD = l(&s0xu3)
+var mzyie = l(&sB75Z)
+var mn9xR = l(&son4p, &s4DGm, &sJcwp, &sNJWr)
+var man79 = l(&s4xqY, &sFlta, &szYGT)
+var mt0VW = l(&sz8ju, &sMewh, &s0epb, &sjBr6, &s7yzF, &sXc8L, &senT0, &sBxH0)
+var mURui = l(&sB6Z7, &sQC6Q, &s0Tr2, &smNJD, &saT3B, &sgIsp)
+var m2wrj = l(&sl0QT)
+var mvunP = l(&szfzD)
+var m91lu = l(&s6Q8o, &sgi1s, &sHv6i)
+var mhZ4d = l(&stZ85, &sR0gE)
+var moRwj = l(&spze8, &szI4Q, &sisHF, &s9zpc, &sCcmH, &s4gbu)
+var mzyO2 = l(&sa0uu)
+var mAzBH = l(&sJ0kE)
+var mrZoS = l(&s36sC, &sbTvd)
+var mc8Ol = l(&scMQE, &sXDQA, &sfTdt)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sprvF, &sdVqP)
+var mMp4h = l(&s2e2T, &stOen)
+var m32fo = l(&spNY1, &stoYE)
+var mPGtJ = l(&sc54O, &sWWqv, &shYLJ, &sU4eg)
+var m7FAs = l(&sPX3x, &segns)
+var moSg9 = l(&sLPgj, &sF2YK, &sfrFf)
+var mLQ0a = l(&s2vy6)
+var m8as6 = l(&syk3b, &sSj2I)
+var mOI7P = l(&sMa3m)
+var mpcG2 = l(&smp6E, &s3o9x)
+var m455o = l(&s7rYM, &s8qTm, &sgpAx, &suiyI, &sAJy7, &sAy1C)
+var mMZv8 = l(&sHbat, &ss3XF, &sCZJE, &suklm, &sWprd, &sHbQ0, &sCwAW)
+var mfQzy = lh(&hfQzy, &sE3H9, &sPY73, &s3oYe, &sKgV9, &sixM4, &s8K1v, &sLnVr, &sZTGE, &skYAS, &sC1Xt, &sZNG7, &smHUD, &s5V8c)
+var m3y5E = l(&sru2o)
+var mPVNv = l(&sk6PD, &sIEWt, &sXCh2, &sQjSi, &sPVFu)
+var mxsEM = lh(&hxsEM, &sP7wL, &sYQwY, &sAmDU, &sQMvO, &s7sZm, &sIgyA, &scLo9, &snMYQ, &sdQtu)
+var mUF8m = l(&sPUUa, &sO4dZ, &sldKF, &sGiJN)
+var mR99X = lh(&hR99X, &spkxZ, &s8yZt, &sfhmH, &slWLv, &sBYcI, &svWq9, &szatO, &sQ6yJ, &sraIG, &s38Xf)
+var mDm1y = l(&sqmGl, &sjX6H, &sPcgU)
+var mf3C2 = l(&sojFj, &sgAZV, &sSbZM, &sqULI, &sMEjs)
+var mS2ok = l(&sCujC)
+var mHh7w = l(&suha8)
+var mIhyv = l(&sAAuF, &swIHm)
+var m7qjV = l(&s6wyq)
+var mPRGP = l(&sHOZT, &sR6fM)
+var miU4v = l(&sMSdQ)
+var mqMWc = l(&sf6Bf, &skGWP)
+var m5Q2y = l(&sHl67)
+var m3k7D = l(&sWb5s, &s8qK0, &sPU87, &s63iA, &sF747)
+var mx9Iq = l(&sDPtD)
+var mDx5R = l(&sfDoY, &sJg1p)
+var mBYX2 = l(&safGp)
+var m25ON = l(&s1Glj, &sLAFP, &s11EW, &sHwXo, &ssTRm, &ss8MA, &sc7t6)
+var mCOx4 = l(&sjOOF, &sWbM8)
+var m9mlX = l(&sDHqC)
+var mLJdY = lh(&hLJdY, &s0n6v, &sbnP5, &sBHIp, &s6zBZ, &s5sQr, &s4z8X, &sw0Pp, &sohXo, &s94jj, &sVyG6, &sOTn4, &sXSvl, &soyvK, &sz4lv)
+var mivBY = l(&sCK5c, &sMP8R, &sEiDl, &stjjp)
+var mXSJu = lh(&hXSJu, &siUfp, &sZDB3, &sETrE, &s4W4n, &soCod, &sSYbI, &sZ71I, &sm0oL, &skKeL, &s5rq1)
+var mLH6H = l(&shcFg, &sMAFD)
+var m12XO = lh(&h12XO, &sBeIJ, &sg9VW, &sYuTM, &sOOr2, &shsTq, &sioNV, &s5sdZ, &sSIzt, &s3FyX, &suM6E)
+var mbM3L = l(&sKnIc, &s3JEj, &shPuO)
+var mlhQu = l(&shCNU, &s75dK, &sQpTx, &sE5HW, &stiTF)
+var ms6Ec = l(&s9sDH)
+var mzIbY = l(&sj2L3, &sPloO, &sadW5)
+var mfdFc = l(&sCkLk, &s1Okt, &sgamA)
+var mLCiO = l(&sE21Y, &sY8WV)
+var mkXbF = l(&sWWy8, &sZ6oL, &sEhqP)
+var m6Cmx = l(&sZNMs, &sZV1F)
+var m5CFE = l(&spQBo, &sNhL3, &sbafD, &sUdSF, &sHPzP)
+var m9MBI = l(&sIFgx, &s5WbT)
+var mwZXu = l(&sd9Ct, &sS9lE, &slNdI)
+var m5uSF = l(&sNXhP, &sgZvj)
+var mVBkS = l(&sV7zq, &spSpp)
+var msPVc = l(&sIpeW, &sf4M5)
+var m72d0 = l(&sBBut, &sAi9K, &sKLFo, &sZ7ur)
+var mOEmi = l(&seiXW, &sia0L)
+var mL6PS = l(&s933J, &sQPnl, &swYnB, &sGBfm)
+var mjhkp = l(&sO8nY, &sqF9Y)
+var mH9XQ = l(&soPLG, &sgrZH, &sUZXR, &soU4a)
+var mZQFx = l(&sgioT, &scosY)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mJW5c = l(&sU9Co, &sDcc3, &sPwAe, &snnK1)
+var m9TlV = l(&sh9Ro, &sp0Os)
+var mWary = l(&slm1v, &sZJow, &smxRw, &sEMMQ, &sc27W)
+var mj7e4 = l(&sSwvG, &sheB1)
+var mfrHr = l(&sJ5En, &sFhyW, &s3Evb)
+var mJF8E = l(&sfnTF)
+var mKEdT = l(&skIZl)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var m9rgS = l(&spE0J, &sHUJ3, &sUzrO, &sJzfC, &s7Pp3, &s2h3m, &seeES)
+var m3GQM = lh(&h3GQM, &slsCo, &sEh3s, &sCB6f, &swCB1, &sULS8, &szZ2q, &ssFY6, &s7ar6, &sWjeK, &sELHd, &sw3l8, &sQAvl, &sNefo)
+var mS4UA = l(&s40wZ, &sRh2g, &spSPl)
+var m8grU = l(&s08sM, &smsHj, &s4OOl, &sH36r)
+var mibdG = l(&sWxgN, &sOiHs, &sX1TI, &sOwaL, &sAIMX, &sHy2j, &s2Hhx, &spJPp)
+var meOpG = l(&sbSiI, &sxvQ2, &s49Ou, &sywgd, &sQssl)
+var mQZbl = lh(&hQZbl, &sCWQX, &sSmBz, &scOmM, &sQINN, &sCQfa, &sYtm1, &s70vU, &sukpm, &sr6Tm)
+var myHlX = l(&sF3cX, &sk33w, &s5yh5)
+var mfm4E = l(&sXDP0, &srBhV, &sF1Nt, &sCXaq)
 
-var hApiInventoryItem = smithy.MemberHash{Seed: 42, Slots: []uint16{
+var hvvUS = smithy.MemberHash{Seed: 42, Slots: []uint16{
 	8, 0, 15, 0, 0, 14, 0, 4, 0, 3, 7, 0, 0, 0, 6, 0, 0, 13, 10, 9, 12, 0, 11, 0,
 	5, 0, 0, 2, 0, 0, 0, 1,
 }}
-var hApiInventoryItemDetail = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hUHte = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 7, 0, 12, 11, 13, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 14, 0, 6, 9, 8, 3, 5,
 	0, 0, 0, 0, 0, 10, 0, 4,
 }}
-var hFindingReason = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var h4vsk = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	4, 0, 0, 0, 0, 0, 0, 19, 0, 0, 5, 8, 13, 6, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0,
 	0, 15, 0, 0, 0, 0, 0, 11, 0, 0, 9, 0, 0, 17, 0, 0, 0, 0, 2, 0, 0, 18, 0, 0,
 	1, 7, 16, 0, 0, 12, 0, 3, 0, 0, 0, 0, 0, 14, 0, 0,
 }}
-var hPortalSummary = smithy.MemberHash{Seed: 50, Slots: []uint16{
+var h8MdE = smithy.MemberHash{Seed: 50, Slots: []uint16{
 	0, 7, 0, 12, 0, 0, 1, 11, 8, 10, 0, 4, 0, 0, 0, 0, 0, 0, 6, 5, 0, 0, 0, 0,
 	9, 3, 0, 0, 2, 0, 0, 13,
 }}
-var hProductApiPageSummaryNoBody = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hIRzI = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 7, 0, 4, 0, 3, 8, 5, 0, 0, 6, 0, 0, 0, 0, 0, 0, 9, 0, 0, 2,
 	0, 0, 0, 0, 0, 1, 0, 0,
 }}
-var hCreatePortalResponse = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hfQzy = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 1, 5, 9, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 0, 0, 3, 0, 0, 8, 12, 0, 11,
 	0, 0, 4, 0, 7, 6, 2, 10,
 }}
-var hCreateProductApiPageResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hxsEM = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 4, 0, 0, 9, 0, 2, 0, 0, 6, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 7, 0,
 	0, 0, 5, 0, 0, 0, 0, 0,
 }}
-var hCreateProductResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hR99X = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 4, 0, 3, 0, 0, 0, 0, 8, 2, 0, 0, 0, 9, 0, 10, 7, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 1, 5, 0, 6,
 }}
-var hGetPortalResponse = smithy.MemberHash{Seed: 50, Slots: []uint16{
+var hLJdY = smithy.MemberHash{Seed: 50, Slots: []uint16{
 	0, 7, 0, 12, 0, 0, 1, 11, 8, 10, 0, 4, 0, 0, 0, 0, 14, 0, 6, 5, 0, 0, 0, 0,
 	9, 3, 0, 0, 2, 0, 0, 13,
 }}
-var hGetProductApiPageResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hXSJu = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 4, 0, 0, 10, 0, 2, 0, 0, 6, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 7, 0,
 	0, 0, 5, 0, 0, 8, 0, 0,
 }}
-var hGetProductResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h12XO = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 4, 0, 3, 0, 0, 0, 0, 8, 2, 0, 0, 0, 9, 0, 10, 7, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 1, 5, 0, 6,
 }}
-var hUpdatePortalResponse = smithy.MemberHash{Seed: 50, Slots: []uint16{
+var h3GQM = smithy.MemberHash{Seed: 50, Slots: []uint16{
 	0, 7, 0, 12, 0, 0, 1, 11, 8, 10, 0, 4, 0, 0, 0, 0, 0, 0, 6, 5, 0, 0, 0, 0,
 	9, 3, 0, 0, 2, 0, 0, 13,
 }}
-var hUpdateProductResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hQZbl = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 4, 0, 3, 0, 0, 0, 0, 7, 2, 0, 0, 0, 8, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 1, 5, 0, 6,
 }}
 
-var sAssociateManagedApis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateManagedApis, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssociateManagedApis})
-var sCreateManagedApi = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateManagedApi, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateManagedApi})
-var sCreatePortal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePortal, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreatePortal})
-var sCreatePortalPreview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePortalPreview, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreatePortalPreview})
-var sCreateProduct = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProduct, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateProduct})
-var sCreateProductApiPage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProductApiPage, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateProductApiPage})
-var sCreateProductPage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProductPage, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateProductPage})
-var sDeleteDiscoveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDiscoveryConfiguration, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDiscoveryConfiguration})
-var sDeleteManagedApi = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteManagedApi, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteManagedApi})
-var sDeleteOrganizationDiscoveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOrganizationDiscoveryConfiguration, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteOrganizationDiscoveryConfiguration})
-var sDeletePortal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePortal, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeletePortal})
-var sDeleteProduct = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProduct, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProduct})
-var sDeleteProductApiPage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProductApiPage, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProductApiPage})
-var sDeleteProductPage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProductPage, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProductPage})
-var sDeleteProductSharingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProductSharingPolicy, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProductSharingPolicy})
-var sDisassociateManagedApis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateManagedApis, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateManagedApis})
-var sGetApiInventoryItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApiInventoryItem, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetApiInventoryItem})
-var sGetDiscoveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDiscoveryConfiguration, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetDiscoveryConfiguration})
-var sGetManagedApi = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedApi, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetManagedApi})
-var sGetOrganizationDiscoveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOrganizationDiscoveryConfiguration, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eGetOrganizationDiscoveryConfiguration})
-var sGetPortal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPortal, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eGetPortal})
-var sGetProduct = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProduct, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eGetProduct})
-var sGetProductApiPage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProductApiPage, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eGetProductApiPage})
-var sGetProductPage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProductPage, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eGetProductPage})
-var sGetProductSharingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProductSharingPolicy, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eGetProductSharingPolicy})
-var sListApiInventoryItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApiInventoryItems, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eListApiInventoryItems})
-var sListDiscoveryStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDiscoveryStatuses, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eListDiscoveryStatuses})
-var sListManagedApiEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedApiEvents, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eListManagedApiEvents})
-var sListManagedApis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedApis, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eListManagedApis})
-var sListPortals = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPortals, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eListPortals})
-var sListProductApiPages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProductApiPages, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eListProductApiPages})
-var sListProductPages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProductPages, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eListProductPages})
-var sListProducts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProducts, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eListProducts})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutDiscoveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDiscoveryConfiguration, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &ePutDiscoveryConfiguration})
-var sPutOrganizationDiscoveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutOrganizationDiscoveryConfiguration, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &ePutOrganizationDiscoveryConfiguration})
-var sPutProductSharingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutProductSharingPolicy, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &ePutProductSharingPolicy})
-var sStartDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDiscovery, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eStartDiscovery})
-var sStopDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopDiscovery, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eStopDiscovery})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdatePortal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePortal, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePortal})
-var sUpdatePortalPublishStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePortalPublishStatus, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePortalPublishStatus})
-var sUpdateProduct = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProduct, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProduct})
-var sUpdateProductApiPage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProductApiPage, Traits: &t44, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProductApiPage})
-var sUpdateProductPage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProductPage, Traits: &t45, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProductPage})
-var s_APIPortalControlService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_APIPortalControlService, Type: smithy.ShapeTypeService, Ext: &e_APIPortalControlService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_AccountIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &e_AccountIdList})
-var s_AccountIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountIdList_member})
-var sACMManaged = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iACMManaged, Members: &mACMManaged, Type: smithy.ShapeTypeStructure, Ext: &eACMManaged})
-var sACMManaged_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_PortalDomainName, Type: smithy.ShapeTypeString, Ext: &eACMManaged_domainName})
-var sACMManaged_certificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateArn", ID: &i_CertificateArn, Type: smithy.ShapeTypeString, Ext: &eACMManaged_certificateArn})
-var s_ApiEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApiEndpoint, Type: smithy.ShapeTypeString, Ext: &e_ApiEndpoint})
-var sApiId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiId, Members: &mApiId, Type: smithy.ShapeTypeStructure, Ext: &eApiId})
-var sApiId_identifierParts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifierParts", ID: &iIdentifierParts, Members: &mIdentifierParts, Type: smithy.ShapeTypeStructure, Ext: &eApiId_identifierParts})
-var sApiInventoryFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiInventoryFilters, Members: &mApiInventoryFilters, Type: smithy.ShapeTypeStructure, Ext: &eApiInventoryFilters})
-var sApiInventoryFilters_discoverySource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoverySource", ID: &iDiscoverySource, Members: &mDiscoverySource, Type: smithy.ShapeTypeEnum, Ext: &eApiInventoryFilters_discoverySource})
-var sApiInventoryFilters_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eApiInventoryFilters_resourceArn})
-var sApiInventoryItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiInventoryItem, Members: &mApiInventoryItem, Type: smithy.ShapeTypeStructure, Ext: &eApiInventoryItem})
-var sApiInventoryItem_method = smithy.NewStaticSchema(smithy.StaticSchema{Member: "method", ID: &iHttpMethod, Members: &mHttpMethod, Type: smithy.ShapeTypeEnum, Ext: &eApiInventoryItem_method})
-var sApiInventoryItem_host = smithy.NewStaticSchema(smithy.StaticSchema{Member: "host", ID: &i_Host, Type: smithy.ShapeTypeString, Ext: &eApiInventoryItem_host})
-var sApiInventoryItem_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eApiInventoryItem_port})
-var sApiInventoryItem_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &eApiInventoryItem_path})
-var sApiInventoryItem_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eApiInventoryItem_accountId})
-var sApiInventoryItem_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eApiInventoryItem_resourceArn})
-var sApiInventoryItem_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApiInventoryItem_region})
-var sApiInventoryItem_discoverySource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoverySource", ID: &iDiscoverySource, Members: &mDiscoverySource, Type: smithy.ShapeTypeEnum, Ext: &eApiInventoryItem_discoverySource})
-var sApiInventoryItem_firstSeen = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firstSeen", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eApiInventoryItem_firstSeen})
-var sApiInventoryItem_lastSeen = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSeen", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eApiInventoryItem_lastSeen})
-var sApiInventoryItem_visibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "visibility", ID: &iVisibility, Members: &mVisibility, Type: smithy.ShapeTypeEnum, Ext: &eApiInventoryItem_visibility})
-var sApiInventoryItem_wafStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wafStatus", ID: &iWafStatus, Members: &mWafStatus, Type: smithy.ShapeTypeEnum, Ext: &eApiInventoryItem_wafStatus})
-var sApiInventoryItem_classification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "classification", ID: &iClassification, Members: &mClassification, Type: smithy.ShapeTypeEnum, Ext: &eApiInventoryItem_classification})
-var sApiInventoryItem_managedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedBy", ID: &iManagedBy, Members: &mManagedBy, Type: smithy.ShapeTypeEnum, Ext: &eApiInventoryItem_managedBy})
-var sApiInventoryItem_workloads = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workloads", ID: &i_WorkloadList, Members: &m_WorkloadList, Type: smithy.ShapeTypeList, Ext: &eApiInventoryItem_workloads})
-var sApiInventoryItemDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiInventoryItemDetail, Members: &mApiInventoryItemDetail, Type: smithy.ShapeTypeStructure, Ext: &eApiInventoryItemDetail})
-var sApiInventoryItemDetail_method = smithy.NewStaticSchema(smithy.StaticSchema{Member: "method", ID: &iHttpMethod, Members: &mHttpMethod, Type: smithy.ShapeTypeEnum, Ext: &eApiInventoryItemDetail_method})
-var sApiInventoryItemDetail_host = smithy.NewStaticSchema(smithy.StaticSchema{Member: "host", ID: &i_Host, Type: smithy.ShapeTypeString, Ext: &eApiInventoryItemDetail_host})
-var sApiInventoryItemDetail_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eApiInventoryItemDetail_port})
-var sApiInventoryItemDetail_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &eApiInventoryItemDetail_path})
-var sApiInventoryItemDetail_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eApiInventoryItemDetail_accountId})
-var sApiInventoryItemDetail_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eApiInventoryItemDetail_resourceArn})
-var sApiInventoryItemDetail_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApiInventoryItemDetail_region})
-var sApiInventoryItemDetail_discoverySource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoverySource", ID: &iDiscoverySource, Members: &mDiscoverySource, Type: smithy.ShapeTypeEnum, Ext: &eApiInventoryItemDetail_discoverySource})
-var sApiInventoryItemDetail_visibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "visibility", ID: &iVisibility, Members: &mVisibility, Type: smithy.ShapeTypeEnum, Ext: &eApiInventoryItemDetail_visibility})
-var sApiInventoryItemDetail_wafStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wafStatus", ID: &iWafStatus, Members: &mWafStatus, Type: smithy.ShapeTypeEnum, Ext: &eApiInventoryItemDetail_wafStatus})
-var sApiInventoryItemDetail_classification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "classification", ID: &iClassification, Members: &mClassification, Type: smithy.ShapeTypeEnum, Ext: &eApiInventoryItemDetail_classification})
-var sApiInventoryItemDetail_managedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedBy", ID: &iManagedBy, Members: &mManagedBy, Type: smithy.ShapeTypeEnum, Ext: &eApiInventoryItemDetail_managedBy})
-var sApiInventoryItemDetail_workloads = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workloads", ID: &i_WorkloadList, Members: &m_WorkloadList, Type: smithy.ShapeTypeList, Ext: &eApiInventoryItemDetail_workloads})
-var sApiInventoryItemDetail_managedApiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedApiId", ID: &i_ManagedApiId, Type: smithy.ShapeTypeString, Ext: &eApiInventoryItemDetail_managedApiId})
-var s_ApiInventoryItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApiInventoryItemList, Members: &m_ApiInventoryItemList, Type: smithy.ShapeTypeList, Ext: &e_ApiInventoryItemList})
-var s_ApiInventoryItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApiInventoryItem, Members: &mApiInventoryItem, Type: smithy.ShapeTypeStructure, Ext: &e_ApiInventoryItemList_member})
-var s_ApiPageBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApiPageBody, Type: smithy.ShapeTypeString, Ext: &e_ApiPageBody})
-var sApiPageDisplayContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiPageDisplayContent, Members: &mApiPageDisplayContent, Type: smithy.ShapeTypeUnion, Ext: &eApiPageDisplayContent})
-var sApiPageDisplayContent_none = smithy.NewStaticSchema(smithy.StaticSchema{Member: "none", ID: &iNone, Type: smithy.ShapeTypeStructure, Ext: &eApiPageDisplayContent_none})
-var sApiPageDisplayContent_overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrides", ID: &iDisplayContentOverrides, Members: &mDisplayContentOverrides, Type: smithy.ShapeTypeStructure, Ext: &eApiPageDisplayContent_overrides})
-var sApiPageDisplayContentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiPageDisplayContentResponse, Members: &mApiPageDisplayContentResponse, Type: smithy.ShapeTypeStructure, Ext: &eApiPageDisplayContentResponse})
-var sApiPageDisplayContentResponse_operationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationName", ID: &i_OperationName, Type: smithy.ShapeTypeString, Ext: &eApiPageDisplayContentResponse_operationName})
-var sApiPageDisplayContentResponse_apiUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiUrl", ID: &i_ApiEndpoint, Type: smithy.ShapeTypeString, Ext: &eApiPageDisplayContentResponse_apiUrl})
-var sApiPageDisplayContentResponse_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_ApiPageBody, Type: smithy.ShapeTypeString, Ext: &eApiPageDisplayContentResponse_body})
-var sApiSelectionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiSelectionConfiguration, Members: &mApiSelectionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eApiSelectionConfiguration})
-var sApiSelectionConfiguration_apiSelectionMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiSelectionMode", ID: &iApiSelectionMode, Members: &mApiSelectionMode, Type: smithy.ShapeTypeEnum, Ext: &eApiSelectionConfiguration_apiSelectionMode})
-var sApiSelectionConfiguration_ruleFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleFilters", ID: &i_RuleFilterList, Members: &m_RuleFilterList, Type: smithy.ShapeTypeList, Ext: &eApiSelectionConfiguration_ruleFilters})
-var sApiSelectionMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiSelectionMode, Members: &mApiSelectionMode, Type: smithy.ShapeTypeEnum, Ext: &eApiSelectionMode})
-var sApiSelectionMode_CUSTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApiSelectionMode_CUSTOM})
-var sApiSelectionMode_RULE_BASED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RULE_BASED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApiSelectionMode_RULE_BASED})
-var sApiSignature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiSignature, Members: &mApiSignature, Type: smithy.ShapeTypeStructure, Ext: &eApiSignature})
-var sApiSignature_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eApiSignature_resourceArn})
-var sApiSignature_method = smithy.NewStaticSchema(smithy.StaticSchema{Member: "method", ID: &iHttpMethod, Members: &mHttpMethod, Type: smithy.ShapeTypeEnum, Ext: &eApiSignature_method})
-var sApiSignature_hostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hostname", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApiSignature_hostname})
-var sApiSignature_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eApiSignature_port})
-var sApiSignature_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApiSignature_path})
-var s_AppClientId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppClientId, Type: smithy.ShapeTypeString, Ext: &e_AppClientId})
-var sAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthorization, Members: &mAuthorization, Type: smithy.ShapeTypeStructure, Ext: &eAuthorization})
-var sAuthorization_authorizationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorizationConfig", ID: &iAuthorizationConfig, Members: &mAuthorizationConfig, Type: smithy.ShapeTypeUnion, Ext: &eAuthorization_authorizationConfig})
-var sAuthorization_fineGrainedAccessControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fineGrainedAccessControl", ID: &iFineGrainedAccessControl, Members: &mFineGrainedAccessControl, Type: smithy.ShapeTypeEnum, Ext: &eAuthorization_fineGrainedAccessControl})
-var sAuthorizationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthorizationConfig, Members: &mAuthorizationConfig, Type: smithy.ShapeTypeUnion, Ext: &eAuthorizationConfig})
-var sAuthorizationConfig_none = smithy.NewStaticSchema(smithy.StaticSchema{Member: "none", ID: &iNone, Type: smithy.ShapeTypeStructure, Ext: &eAuthorizationConfig_none})
-var sAuthorizationConfig_cognitoConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cognitoConfig", ID: &iCognitoConfig, Members: &mCognitoConfig, Type: smithy.ShapeTypeStructure, Ext: &eAuthorizationConfig_cognitoConfig})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_message})
-var s_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateArn, Type: smithy.ShapeTypeString, Ext: &e_CertificateArn})
-var sClassification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClassification, Members: &mClassification, Type: smithy.ShapeTypeEnum, Ext: &eClassification})
-var sClassification_SHADOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHADOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClassification_SHADOW})
-var sClassification_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClassification_MANAGED})
-var sClassification_MANAGED_ZOMBIE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED_ZOMBIE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClassification_MANAGED_ZOMBIE})
-var sClassification_MANAGED_ORPHANED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED_ORPHANED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClassification_MANAGED_ORPHANED})
-var sCognitoConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCognitoConfig, Members: &mCognitoConfig, Type: smithy.ShapeTypeStructure, Ext: &eCognitoConfig})
-var sCognitoConfig_userPoolArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userPoolArn", ID: &i_UserPoolArn, Type: smithy.ShapeTypeString, Ext: &eCognitoConfig_userPoolArn})
-var sCognitoConfig_appClientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appClientId", ID: &i_AppClientId, Type: smithy.ShapeTypeString, Ext: &eCognitoConfig_appClientId})
-var sCognitoConfig_userPoolDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userPoolDomain", ID: &i_UserPoolDomain, Type: smithy.ShapeTypeString, Ext: &eCognitoConfig_userPoolDomain})
-var sCognitoConfig_identityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityPoolId", ID: &i_IdentityPoolId, Type: smithy.ShapeTypeString, Ext: &eCognitoConfig_identityPoolId})
-var s_Color = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Color, Type: smithy.ShapeTypeString, Ext: &e_Color})
-var sConfidence = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfidence, Members: &mConfidence, Type: smithy.ShapeTypeEnum, Ext: &eConfidence})
-var sConfidence_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfidence_LOW})
-var sConfidence_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfidence_MEDIUM})
-var sConfidence_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfidence_HIGH})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_Contents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Contents, Members: &m_Contents, Type: smithy.ShapeTypeList, Ext: &e_Contents})
-var s_Contents_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSection, Members: &mSection, Type: smithy.ShapeTypeStructure, Ext: &e_Contents_member})
-var sCustomColors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomColors, Members: &mCustomColors, Type: smithy.ShapeTypeStructure, Ext: &eCustomColors})
-var sCustomColors_backgroundColor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backgroundColor", ID: &i_Color, Type: smithy.ShapeTypeString, Ext: &eCustomColors_backgroundColor})
-var sCustomColors_navigationColor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "navigationColor", ID: &i_Color, Type: smithy.ShapeTypeString, Ext: &eCustomColors_navigationColor})
-var sCustomColors_headerColor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "headerColor", ID: &i_Color, Type: smithy.ShapeTypeString, Ext: &eCustomColors_headerColor})
-var sCustomColors_textColor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "textColor", ID: &i_Color, Type: smithy.ShapeTypeString, Ext: &eCustomColors_textColor})
-var sCustomColors_accentColor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accentColor", ID: &i_Color, Type: smithy.ShapeTypeString, Ext: &eCustomColors_accentColor})
-var sCustomColors_errorValidationColor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorValidationColor", ID: &i_Color, Type: smithy.ShapeTypeString, Ext: &eCustomColors_errorValidationColor})
-var sDesiredPublishStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDesiredPublishStatus, Members: &mDesiredPublishStatus, Type: smithy.ShapeTypeEnum, Ext: &eDesiredPublishStatus})
-var sDesiredPublishStatus_PUBLISHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLISHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDesiredPublishStatus_PUBLISHED})
-var sDesiredPublishStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDesiredPublishStatus_DISABLED})
-var s_DiscoveryConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiscoveryConfigurationArn, Type: smithy.ShapeTypeString, Ext: &e_DiscoveryConfigurationArn})
-var sDiscoveryConfigurationData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoveryConfigurationData, Members: &mDiscoveryConfigurationData, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryConfigurationData})
-var sDiscoveryConfigurationData_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_DiscoveryConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eDiscoveryConfigurationData_arn})
-var sDiscoveryConfigurationData_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDiscoveryConfigurationStatus, Members: &mDiscoveryConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eDiscoveryConfigurationData_status})
-var sDiscoveryConfigurationData_discoverySources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoverySources", ID: &i_DiscoverySourceList, Members: &m_DiscoverySourceList, Type: smithy.ShapeTypeList, Ext: &eDiscoveryConfigurationData_discoverySources})
-var sDiscoveryConfigurationData_excludedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "excludedResources", ID: &i_ResourceArnList, Members: &m_ResourceArnList, Type: smithy.ShapeTypeList, Ext: &eDiscoveryConfigurationData_excludedResources})
-var sDiscoveryConfigurationData_features = smithy.NewStaticSchema(smithy.StaticSchema{Member: "features", ID: &i_DiscoveryFeatureList, Members: &m_DiscoveryFeatureList, Type: smithy.ShapeTypeList, Ext: &eDiscoveryConfigurationData_features})
-var sDiscoveryConfigurationData_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDiscoveryConfigurationData_createdAt})
-var sDiscoveryConfigurationData_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDiscoveryConfigurationData_updatedAt})
-var sDiscoveryConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoveryConfigurationStatus, Members: &mDiscoveryConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eDiscoveryConfigurationStatus})
-var sDiscoveryConfigurationStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryConfigurationStatus_DISABLED})
-var sDiscoveryConfigurationStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryConfigurationStatus_ENABLED})
-var sDiscoveryConfigurationStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryConfigurationStatus_UPDATING})
-var sDiscoveryExclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoveryExclusionFilters, Members: &mDiscoveryExclusionFilters, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryExclusionFilters})
-var sDiscoveryExclusionFilters_organizationalUnitIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnitIds", ID: &i_OrganizationalUnitIdList, Members: &m_OrganizationalUnitIdList, Type: smithy.ShapeTypeList, Ext: &eDiscoveryExclusionFilters_organizationalUnitIds})
-var sDiscoveryExclusionFilters_accountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountIds", ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &eDiscoveryExclusionFilters_accountIds})
-var sDiscoveryExclusionFilters_resourceArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArns", ID: &i_ResourceArnList, Members: &m_ResourceArnList, Type: smithy.ShapeTypeList, Ext: &eDiscoveryExclusionFilters_resourceArns})
-var sDiscoveryFailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoveryFailureReason, Members: &mDiscoveryFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eDiscoveryFailureReason})
-var sDiscoveryFailureReason_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryFailureReason_ACCESS_DENIED})
-var sDiscoveryFailureReason_DEPENDENCY_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPENDENCY_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryFailureReason_DEPENDENCY_ERROR})
-var sDiscoveryFailureReason_THROTTLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THROTTLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryFailureReason_THROTTLED})
-var sDiscoveryFailureReason_INVALID_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryFailureReason_INVALID_CONFIGURATION})
-var sDiscoveryFailureReason_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryFailureReason_INTERNAL_ERROR})
-var sDiscoveryFeature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoveryFeature, Members: &mDiscoveryFeature, Type: smithy.ShapeTypeEnum, Ext: &eDiscoveryFeature})
-var sDiscoveryFeature_AI_DISCOVERY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AI_DISCOVERY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryFeature_AI_DISCOVERY})
-var s_DiscoveryFeatureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiscoveryFeatureList, Members: &m_DiscoveryFeatureList, Type: smithy.ShapeTypeList, Ext: &e_DiscoveryFeatureList})
-var s_DiscoveryFeatureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDiscoveryFeature, Members: &mDiscoveryFeature, Type: smithy.ShapeTypeEnum, Ext: &e_DiscoveryFeatureList_member})
-var sDiscoveryInclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoveryInclusionFilters, Members: &mDiscoveryInclusionFilters, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryInclusionFilters})
-var sDiscoveryInclusionFilters_organizationalUnitIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnitIds", ID: &i_OrganizationalUnitIdList, Members: &m_OrganizationalUnitIdList, Type: smithy.ShapeTypeList, Ext: &eDiscoveryInclusionFilters_organizationalUnitIds})
-var sDiscoveryInclusionFilters_accountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountIds", ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &eDiscoveryInclusionFilters_accountIds})
-var sDiscoverySource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoverySource, Members: &mDiscoverySource, Type: smithy.ShapeTypeEnum, Ext: &eDiscoverySource})
-var sDiscoverySource_API_GATEWAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "API_GATEWAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoverySource_API_GATEWAY})
-var sDiscoverySource_ELB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoverySource_ELB})
-var sDiscoverySource_CLOUDFRONT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOUDFRONT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoverySource_CLOUDFRONT})
-var s_DiscoverySourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiscoverySourceList, Members: &m_DiscoverySourceList, Type: smithy.ShapeTypeList, Ext: &e_DiscoverySourceList})
-var s_DiscoverySourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDiscoverySource, Members: &mDiscoverySource, Type: smithy.ShapeTypeEnum, Ext: &e_DiscoverySourceList_member})
-var sDiscoveryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoveryStatus, Members: &mDiscoveryStatus, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryStatus})
-var sDiscoveryStatus_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDiscoveryStatus_accountId})
-var sDiscoveryStatus_discoverySource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoverySource", ID: &iDiscoverySource, Members: &mDiscoverySource, Type: smithy.ShapeTypeEnum, Ext: &eDiscoveryStatus_discoverySource})
-var sDiscoveryStatus_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDiscoveryStatusValue, Members: &mDiscoveryStatusValue, Type: smithy.ShapeTypeEnum, Ext: &eDiscoveryStatus_status})
-var sDiscoveryStatus_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &iDiscoveryFailureReason, Members: &mDiscoveryFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eDiscoveryStatus_failureReason})
-var s_DiscoveryStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiscoveryStatusList, Members: &m_DiscoveryStatusList, Type: smithy.ShapeTypeList, Ext: &e_DiscoveryStatusList})
-var s_DiscoveryStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDiscoveryStatus, Members: &mDiscoveryStatus, Type: smithy.ShapeTypeStructure, Ext: &e_DiscoveryStatusList_member})
-var sDiscoveryStatusValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoveryStatusValue, Members: &mDiscoveryStatusValue, Type: smithy.ShapeTypeEnum, Ext: &eDiscoveryStatusValue})
-var sDiscoveryStatusValue_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryStatusValue_STOPPED})
-var sDiscoveryStatusValue_PROVISIONING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROVISIONING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryStatusValue_PROVISIONING})
-var sDiscoveryStatusValue_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryStatusValue_RUNNING})
-var sDiscoveryStatusValue_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiscoveryStatusValue_FAILED})
-var sDisplayContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisplayContent, Members: &mDisplayContent, Type: smithy.ShapeTypeStructure, Ext: &eDisplayContent})
-var sDisplayContent_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_PageTitle, Type: smithy.ShapeTypeString, Ext: &eDisplayContent_title})
-var sDisplayContent_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_PageBody, Type: smithy.ShapeTypeString, Ext: &eDisplayContent_body})
-var sDisplayContentOverrides = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisplayContentOverrides, Members: &mDisplayContentOverrides, Type: smithy.ShapeTypeStructure, Ext: &eDisplayContentOverrides})
-var sDisplayContentOverrides_operationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationName", ID: &i_OperationName, Type: smithy.ShapeTypeString, Ext: &eDisplayContentOverrides_operationName})
-var sDisplayContentOverrides_apiUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiUrl", ID: &i_ApiEndpoint, Type: smithy.ShapeTypeString, Ext: &eDisplayContentOverrides_apiUrl})
-var sDisplayContentOverrides_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_ApiPageBody, Type: smithy.ShapeTypeString, Ext: &eDisplayContentOverrides_body})
-var sDisplayOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisplayOrder, Members: &mDisplayOrder, Type: smithy.ShapeTypeStructure, Ext: &eDisplayOrder})
-var sDisplayOrder_overviewPageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overviewPageArn", ID: &i_ProductPageArn, Type: smithy.ShapeTypeString, Ext: &eDisplayOrder_overviewPageArn})
-var sDisplayOrder_productPageArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productPageArns", ID: &i_ProductPageArnList, Members: &m_ProductPageArnList, Type: smithy.ShapeTypeList, Ext: &eDisplayOrder_productPageArns})
-var sDisplayOrder_contents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contents", ID: &i_Contents, Members: &m_Contents, Type: smithy.ShapeTypeList, Ext: &eDisplayOrder_contents})
-var sEndpointConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointConfigurationRequest, Members: &mEndpointConfigurationRequest, Type: smithy.ShapeTypeUnion, Ext: &eEndpointConfigurationRequest})
-var sEndpointConfigurationRequest_none = smithy.NewStaticSchema(smithy.StaticSchema{Member: "none", ID: &iNone, Type: smithy.ShapeTypeStructure, Ext: &eEndpointConfigurationRequest_none})
-var sEndpointConfigurationRequest_acmManaged = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acmManaged", ID: &iACMManaged, Members: &mACMManaged, Type: smithy.ShapeTypeStructure, Ext: &eEndpointConfigurationRequest_acmManaged})
-var sEndpointConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointConfigurationResponse, Members: &mEndpointConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eEndpointConfigurationResponse})
-var sEndpointConfigurationResponse_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_PortalDomainName, Type: smithy.ShapeTypeString, Ext: &eEndpointConfigurationResponse_domainName})
-var sEndpointConfigurationResponse_certificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateArn", ID: &i_CertificateArn, Type: smithy.ShapeTypeString, Ext: &eEndpointConfigurationResponse_certificateArn})
-var sEndpointConfigurationResponse_portalDomainHostedZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalDomainHostedZoneId", ID: &i_HostedZoneId, Type: smithy.ShapeTypeString, Ext: &eEndpointConfigurationResponse_portalDomainHostedZoneId})
-var sEndpointConfigurationResponse_portalDefaultDomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalDefaultDomainName", ID: &i_PortalDomainName, Type: smithy.ShapeTypeString, Ext: &eEndpointConfigurationResponse_portalDefaultDomainName})
-var s_EventId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventId, Type: smithy.ShapeTypeString, Ext: &e_EventId})
-var sEventStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventStatus, Members: &mEventStatus, Type: smithy.ShapeTypeEnum, Ext: &eEventStatus})
-var sEventStatus_EVENT_STARTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT_STARTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventStatus_EVENT_STARTED})
-var sEventStatus_EVENT_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventStatus_EVENT_IN_PROGRESS})
-var sEventStatus_EVENT_ENDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT_ENDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventStatus_EVENT_ENDED})
-var sEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &eEventType})
-var sEventType_WAF_API_SECURITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WAF_API_SECURITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_WAF_API_SECURITY})
-var sFailedItemErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailedItemErrorCode, Members: &mFailedItemErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eFailedItemErrorCode})
-var sFailedItemErrorCode_MANAGED_API_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED_API_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailedItemErrorCode_MANAGED_API_NOT_FOUND})
-var sFailedItemErrorCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailedItemErrorCode_INTERNAL_ERROR})
-var sFailedManagedApiItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailedManagedApiItem, Members: &mFailedManagedApiItem, Type: smithy.ShapeTypeStructure, Ext: &eFailedManagedApiItem})
-var sFailedManagedApiItem_managedApiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedApiId", ID: &i_ManagedApiId, Type: smithy.ShapeTypeString, Ext: &eFailedManagedApiItem_managedApiId})
-var sFailedManagedApiItem_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &iFailedItemErrorCode, Members: &mFailedItemErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eFailedManagedApiItem_errorCode})
-var sFailedManagedApiItem_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFailedManagedApiItem_errorMessage})
-var s_FailedManagedApiItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailedManagedApiItemList, Members: &m_FailedManagedApiItemList, Type: smithy.ShapeTypeList, Ext: &e_FailedManagedApiItemList})
-var s_FailedManagedApiItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFailedManagedApiItem, Members: &mFailedManagedApiItem, Type: smithy.ShapeTypeStructure, Ext: &e_FailedManagedApiItemList_member})
-var sFindingReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingReason, Members: &mFindingReason, Type: smithy.ShapeTypeEnum, Ext: &eFindingReason})
-var sFindingReason_AUTHENTICATION_NOT_CONFIGURED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTHENTICATION_NOT_CONFIGURED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_AUTHENTICATION_NOT_CONFIGURED})
-var sFindingReason_REQUEST_VALIDATION_NOT_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUEST_VALIDATION_NOT_ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_REQUEST_VALIDATION_NOT_ENABLED})
-var sFindingReason_API_KEY_NOT_CONFIGURED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "API_KEY_NOT_CONFIGURED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_API_KEY_NOT_CONFIGURED})
-var sFindingReason_THROTTLING_NOT_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THROTTLING_NOT_ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_THROTTLING_NOT_ENABLED})
-var sFindingReason_THROTTLING_RATE_LIMIT_NOT_SET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THROTTLING_RATE_LIMIT_NOT_SET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_THROTTLING_RATE_LIMIT_NOT_SET})
-var sFindingReason_THROTTLING_BURST_LIMIT_NOT_SET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THROTTLING_BURST_LIMIT_NOT_SET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_THROTTLING_BURST_LIMIT_NOT_SET})
-var sFindingReason_RESPONSE_CACHING_NOT_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESPONSE_CACHING_NOT_ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_RESPONSE_CACHING_NOT_ENABLED})
-var sFindingReason_STAGE_WAF_NOT_ASSOCIATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STAGE_WAF_NOT_ASSOCIATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_STAGE_WAF_NOT_ASSOCIATED})
-var sFindingReason_STAGE_ACCESS_LOGGING_NOT_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STAGE_ACCESS_LOGGING_NOT_ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_STAGE_ACCESS_LOGGING_NOT_ENABLED})
-var sFindingReason_PRIVATE_API_RESOURCE_POLICY_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE_API_RESOURCE_POLICY_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_PRIVATE_API_RESOURCE_POLICY_MISSING})
-var sFindingReason_REST_API_TLS_BELOW_1_2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REST_API_TLS_BELOW_1_2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_REST_API_TLS_BELOW_1_2})
-var sFindingReason_LOAD_BALANCER_WAF_NOT_ASSOCIATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOAD_BALANCER_WAF_NOT_ASSOCIATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_LOAD_BALANCER_WAF_NOT_ASSOCIATED})
-var sFindingReason_LISTENER_TLS_BELOW_1_2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LISTENER_TLS_BELOW_1_2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_LISTENER_TLS_BELOW_1_2})
-var sFindingReason_DISTRIBUTION_TLS_BELOW_1_2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRIBUTION_TLS_BELOW_1_2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_DISTRIBUTION_TLS_BELOW_1_2})
-var sFindingReason_DISTRIBUTION_WAF_NOT_ASSOCIATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRIBUTION_WAF_NOT_ASSOCIATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_DISTRIBUTION_WAF_NOT_ASSOCIATED})
-var sFindingReason_DISTRIBUTION_SERVES_PLAINTEXT_HTTP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRIBUTION_SERVES_PLAINTEXT_HTTP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_DISTRIBUTION_SERVES_PLAINTEXT_HTTP})
-var sFindingReason_DISTRIBUTION_ACCESS_LOGGING_NOT_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRIBUTION_ACCESS_LOGGING_NOT_ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_DISTRIBUTION_ACCESS_LOGGING_NOT_ENABLED})
-var sFindingReason_GEO_RESTRICTION_NOT_CONFIGURED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GEO_RESTRICTION_NOT_CONFIGURED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_GEO_RESTRICTION_NOT_CONFIGURED})
-var sFindingReason_UNKNOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingReason_UNKNOWN})
-var sFineGrainedAccessControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFineGrainedAccessControl, Members: &mFineGrainedAccessControl, Type: smithy.ShapeTypeEnum, Ext: &eFineGrainedAccessControl})
-var sFineGrainedAccessControl_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFineGrainedAccessControl_ENABLED})
-var sFineGrainedAccessControl_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFineGrainedAccessControl_DISABLED})
-var s_Host = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Host, Type: smithy.ShapeTypeString, Ext: &e_Host})
-var s_HostedZoneId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HostedZoneId, Type: smithy.ShapeTypeString, Ext: &e_HostedZoneId})
-var sHttpMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpMethod, Members: &mHttpMethod, Type: smithy.ShapeTypeEnum, Ext: &eHttpMethod})
-var sHttpMethod_GET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpMethod_GET})
-var sHttpMethod_POST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpMethod_POST})
-var sHttpMethod_PUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpMethod_PUT})
-var sHttpMethod_DELETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpMethod_DELETE})
-var sHttpMethod_PATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpMethod_PATCH})
-var sHttpMethod_ANY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpMethod_ANY})
-var sHttpMethod_HEAD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEAD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpMethod_HEAD})
-var sHttpMethod_OPTIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPTIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpMethod_OPTIONS})
-var sIdentifierParts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentifierParts, Members: &mIdentifierParts, Type: smithy.ShapeTypeStructure, Ext: &eIdentifierParts})
-var sIdentifierParts_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &eIdentifierParts_path})
-var sIdentifierParts_method = smithy.NewStaticSchema(smithy.StaticSchema{Member: "method", ID: &i_Method, Type: smithy.ShapeTypeString, Ext: &eIdentifierParts_method})
-var sIdentifierParts_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eIdentifierParts_resourceArn})
-var s_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityPoolId, Type: smithy.ShapeTypeString, Ext: &e_IdentityPoolId})
-var s_IncludedProductArns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncludedProductArns, Members: &m_IncludedProductArns, Type: smithy.ShapeTypeList, Ext: &e_IncludedProductArns})
-var s_IncludedProductArns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ProductArn, Type: smithy.ShapeTypeString, Ext: &e_IncludedProductArns_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var s_LogoUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogoUri, Type: smithy.ShapeTypeString, Ext: &e_LogoUri})
-var s_ManagedApiArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedApiArn, Type: smithy.ShapeTypeString, Ext: &e_ManagedApiArn})
-var s_ManagedApiEventMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedApiEventMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ManagedApiEventMaxResults})
-var sManagedApiEventSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedApiEventSummary, Members: &mManagedApiEventSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedApiEventSummary})
-var sManagedApiEventSummary_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_EventId, Type: smithy.ShapeTypeString, Ext: &eManagedApiEventSummary_eventId})
-var sManagedApiEventSummary_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &eManagedApiEventSummary_eventType})
-var sManagedApiEventSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEventStatus, Members: &mEventStatus, Type: smithy.ShapeTypeEnum, Ext: &eManagedApiEventSummary_status})
-var sManagedApiEventSummary_wafApiSecurityEventDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wafApiSecurityEventDetail", ID: &iWafApiSecurityEventDetail, Members: &mWafApiSecurityEventDetail, Type: smithy.ShapeTypeStructure, Ext: &eManagedApiEventSummary_wafApiSecurityEventDetail})
-var sManagedApiEventSummary_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedApiEventSummary_startedAt})
-var sManagedApiEventSummary_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedApiEventSummary_endedAt})
-var sManagedApiEventSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedApiEventSummary_updatedAt})
-var s_ManagedApiEventSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedApiEventSummaryList, Members: &m_ManagedApiEventSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ManagedApiEventSummaryList})
-var s_ManagedApiEventSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedApiEventSummary, Members: &mManagedApiEventSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ManagedApiEventSummaryList_member})
-var sManagedApiFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedApiFinding, Members: &mManagedApiFinding, Type: smithy.ShapeTypeStructure, Ext: &eManagedApiFinding})
-var sManagedApiFinding_postureId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postureId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eManagedApiFinding_postureId})
-var sManagedApiFinding_postureStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postureStatus", ID: &iPostureStatus, Members: &mPostureStatus, Type: smithy.ShapeTypeEnum, Ext: &eManagedApiFinding_postureStatus})
-var sManagedApiFinding_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iFindingReason, Members: &mFindingReason, Type: smithy.ShapeTypeEnum, Ext: &eManagedApiFinding_reason})
-var sManagedApiFinding_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedApiFinding_updatedAt})
-var s_ManagedApiFindingList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedApiFindingList, Members: &m_ManagedApiFindingList, Type: smithy.ShapeTypeList, Ext: &e_ManagedApiFindingList})
-var s_ManagedApiFindingList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedApiFinding, Members: &mManagedApiFinding, Type: smithy.ShapeTypeStructure, Ext: &e_ManagedApiFindingList_member})
-var s_ManagedApiId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedApiId, Type: smithy.ShapeTypeString, Ext: &e_ManagedApiId})
-var s_ManagedApiIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedApiIdList, Members: &m_ManagedApiIdList, Type: smithy.ShapeTypeList, Ext: &e_ManagedApiIdList})
-var s_ManagedApiIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ManagedApiId, Type: smithy.ShapeTypeString, Ext: &e_ManagedApiIdList_member})
-var s_ManagedApiList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedApiList, Members: &m_ManagedApiList, Type: smithy.ShapeTypeList, Ext: &e_ManagedApiList})
-var s_ManagedApiList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedApiSummary, Members: &mManagedApiSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ManagedApiList_member})
-var sManagedApiSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedApiSummary, Members: &mManagedApiSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedApiSummary})
-var sManagedApiSummary_managedApiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedApiId", ID: &i_ManagedApiId, Type: smithy.ShapeTypeString, Ext: &eManagedApiSummary_managedApiId})
-var sManagedApiSummary_managedApiArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedApiArn", ID: &i_ManagedApiArn, Type: smithy.ShapeTypeString, Ext: &eManagedApiSummary_managedApiArn})
-var sManagedApiSummary_apiSignature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiSignature", ID: &iApiSignature, Members: &mApiSignature, Type: smithy.ShapeTypeStructure, Ext: &eManagedApiSummary_apiSignature})
-var sManagedApiSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedApiSummary_createdAt})
-var sManagedApiSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedApiSummary_updatedAt})
-var sManagedBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedBy, Members: &mManagedBy, Type: smithy.ShapeTypeEnum, Ext: &eManagedBy})
-var sManagedBy_SELF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SELF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedBy_SELF})
-var sManagedBy_ORGANIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedBy_ORGANIZATION})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_Message = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &e_Message})
-var s_Method = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Method, Type: smithy.ShapeTypeString, Ext: &e_Method})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNone, Type: smithy.ShapeTypeStructure, Ext: &eNone})
-var s_NonEmptyDiscoverySourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyDiscoverySourceList, Members: &m_NonEmptyDiscoverySourceList, Type: smithy.ShapeTypeList, Ext: &e_NonEmptyDiscoverySourceList})
-var s_NonEmptyDiscoverySourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDiscoverySource, Members: &mDiscoverySource, Type: smithy.ShapeTypeEnum, Ext: &e_NonEmptyDiscoverySourceList_member})
-var s_OperationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperationName, Type: smithy.ShapeTypeString, Ext: &e_OperationName})
-var s_OrganizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnitId})
-var s_OrganizationalUnitIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitIdList, Members: &m_OrganizationalUnitIdList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationalUnitIdList})
-var s_OrganizationalUnitIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnitIdList_member})
-var sOrganizationDiscoveryConfigurationData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationDiscoveryConfigurationData, Members: &mOrganizationDiscoveryConfigurationData, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationDiscoveryConfigurationData})
-var sOrganizationDiscoveryConfigurationData_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_OrgDiscoveryConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eOrganizationDiscoveryConfigurationData_arn})
-var sOrganizationDiscoveryConfigurationData_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDiscoveryConfigurationStatus, Members: &mDiscoveryConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationDiscoveryConfigurationData_status})
-var sOrganizationDiscoveryConfigurationData_discoverySources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoverySources", ID: &i_DiscoverySourceList, Members: &m_DiscoverySourceList, Type: smithy.ShapeTypeList, Ext: &eOrganizationDiscoveryConfigurationData_discoverySources})
-var sOrganizationDiscoveryConfigurationData_exclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exclusionFilters", ID: &iDiscoveryExclusionFilters, Members: &mDiscoveryExclusionFilters, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationDiscoveryConfigurationData_exclusionFilters})
-var sOrganizationDiscoveryConfigurationData_discoveryFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoveryFilters", ID: &iOrganizationDiscoveryFilters, Members: &mOrganizationDiscoveryFilters, Type: smithy.ShapeTypeUnion, Ext: &eOrganizationDiscoveryConfigurationData_discoveryFilters})
-var sOrganizationDiscoveryConfigurationData_features = smithy.NewStaticSchema(smithy.StaticSchema{Member: "features", ID: &i_DiscoveryFeatureList, Members: &m_DiscoveryFeatureList, Type: smithy.ShapeTypeList, Ext: &eOrganizationDiscoveryConfigurationData_features})
-var sOrganizationDiscoveryConfigurationData_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOrganizationDiscoveryConfigurationData_createdAt})
-var sOrganizationDiscoveryConfigurationData_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOrganizationDiscoveryConfigurationData_updatedAt})
-var sOrganizationDiscoveryFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationDiscoveryFilters, Members: &mOrganizationDiscoveryFilters, Type: smithy.ShapeTypeUnion, Ext: &eOrganizationDiscoveryFilters})
-var sOrganizationDiscoveryFilters_exclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exclusionFilters", ID: &iDiscoveryExclusionFilters, Members: &mDiscoveryExclusionFilters, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationDiscoveryFilters_exclusionFilters})
-var sOrganizationDiscoveryFilters_inclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inclusionFilters", ID: &iDiscoveryInclusionFilters, Members: &mDiscoveryInclusionFilters, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationDiscoveryFilters_inclusionFilters})
-var s_OrgDiscoveryConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrgDiscoveryConfigurationArn, Type: smithy.ShapeTypeString, Ext: &e_OrgDiscoveryConfigurationArn})
-var s_PageBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageBody, Type: smithy.ShapeTypeString, Ext: &e_PageBody})
-var s_PageTitle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageTitle, Type: smithy.ShapeTypeString, Ext: &e_PageTitle})
-var s_Path = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &e_Path})
-var s_PolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &e_PolicyDocument})
-var s_PortalArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PortalArn, Type: smithy.ShapeTypeString, Ext: &e_PortalArn})
-var sPortalContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPortalContent, Members: &mPortalContent, Type: smithy.ShapeTypeStructure, Ext: &ePortalContent})
-var sPortalContent_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_PortalName, Type: smithy.ShapeTypeString, Ext: &ePortalContent_displayName})
-var sPortalContent_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_PortalDescription, Type: smithy.ShapeTypeString, Ext: &ePortalContent_description})
-var sPortalContent_theme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "theme", ID: &iPortalTheme, Members: &mPortalTheme, Type: smithy.ShapeTypeStructure, Ext: &ePortalContent_theme})
-var s_PortalDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PortalDescription, Type: smithy.ShapeTypeString, Ext: &e_PortalDescription})
-var s_PortalDomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PortalDomainName, Type: smithy.ShapeTypeString, Ext: &e_PortalDomainName})
-var s_PortalId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PortalId, Type: smithy.ShapeTypeString, Ext: &e_PortalId})
-var s_PortalList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PortalList, Members: &m_PortalList, Type: smithy.ShapeTypeList, Ext: &e_PortalList})
-var s_PortalList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPortalSummary, Members: &mPortalSummary, Type: smithy.ShapeTypeStructure, Ext: &e_PortalList_member})
-var s_PortalName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PortalName, Type: smithy.ShapeTypeString, Ext: &e_PortalName})
-var sPortalStatusException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPortalStatusException, Members: &mPortalStatusException, Type: smithy.ShapeTypeStructure, Ext: &ePortalStatusException})
-var sPortalStatusException_exception = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exception", ID: &iPortalStatusExceptionType, Members: &mPortalStatusExceptionType, Type: smithy.ShapeTypeEnum, Ext: &ePortalStatusException_exception})
-var sPortalStatusException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &ePortalStatusException_message})
-var sPortalStatusExceptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPortalStatusExceptionType, Members: &mPortalStatusExceptionType, Type: smithy.ShapeTypeEnum, Ext: &ePortalStatusExceptionType})
-var sPortalStatusExceptionType_INTERNAL_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePortalStatusExceptionType_INTERNAL_FAILURE})
-var sPortalStatusExceptionType_UNSHARED_PRODUCT_EXCEPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSHARED_PRODUCT_EXCEPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePortalStatusExceptionType_UNSHARED_PRODUCT_EXCEPTION})
-var sPortalStatusExceptionType_CLOUDFRONT_DOMAIN_IN_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOUDFRONT_DOMAIN_IN_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePortalStatusExceptionType_CLOUDFRONT_DOMAIN_IN_USE})
-var sPortalStatusExceptionType_MISSING_CLOUDFRONT_PERMISSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISSING_CLOUDFRONT_PERMISSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePortalStatusExceptionType_MISSING_CLOUDFRONT_PERMISSIONS})
-var sPortalSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPortalSummary, Members: &mPortalSummary, Type: smithy.ShapeTypeStructure, Ext: &ePortalSummary})
-var sPortalSummary_portalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalId", ID: &i_PortalId, Type: smithy.ShapeTypeString, Ext: &ePortalSummary_portalId})
-var sPortalSummary_portalArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalArn", ID: &i_PortalArn, Type: smithy.ShapeTypeString, Ext: &ePortalSummary_portalArn})
-var sPortalSummary_endpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointConfiguration", ID: &iEndpointConfigurationResponse, Members: &mEndpointConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePortalSummary_endpointConfiguration})
-var sPortalSummary_authorization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorization", ID: &iAuthorization, Members: &mAuthorization, Type: smithy.ShapeTypeStructure, Ext: &ePortalSummary_authorization})
-var sPortalSummary_portalContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalContent", ID: &iPortalContent, Members: &mPortalContent, Type: smithy.ShapeTypeStructure, Ext: &ePortalSummary_portalContent})
-var sPortalSummary_includedProductArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includedProductArns", ID: &i_IncludedProductArns, Members: &m_IncludedProductArns, Type: smithy.ShapeTypeList, Ext: &ePortalSummary_includedProductArns})
-var sPortalSummary_publishStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishStatus", ID: &iPublishStatus, Members: &mPublishStatus, Type: smithy.ShapeTypeEnum, Ext: &ePortalSummary_publishStatus})
-var sPortalSummary_statusException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusException", ID: &iPortalStatusException, Members: &mPortalStatusException, Type: smithy.ShapeTypeStructure, Ext: &ePortalSummary_statusException})
-var sPortalSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePortalSummary_updatedAt})
-var sPortalSummary_publishedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePortalSummary_publishedAt})
-var sPortalSummary_publishDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishDescription", ID: &i_PublishDescription, Type: smithy.ShapeTypeString, Ext: &ePortalSummary_publishDescription})
-var sPortalSummary_rumAppMonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rumAppMonitorName", ID: &i_RUMAppMonitorName, Type: smithy.ShapeTypeString, Ext: &ePortalSummary_rumAppMonitorName})
-var sPortalSummary_preview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preview", ID: &iPreview, Members: &mPreview, Type: smithy.ShapeTypeStructure, Ext: &ePortalSummary_preview})
-var sPortalTheme = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPortalTheme, Members: &mPortalTheme, Type: smithy.ShapeTypeStructure, Ext: &ePortalTheme})
-var sPortalTheme_customColors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customColors", ID: &iCustomColors, Members: &mCustomColors, Type: smithy.ShapeTypeStructure, Ext: &ePortalTheme_customColors})
-var sPortalTheme_logoUploadedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logoUploadedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePortalTheme_logoUploadedAt})
-var sPostureStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostureStatus, Members: &mPostureStatus, Type: smithy.ShapeTypeEnum, Ext: &ePostureStatus})
-var sPostureStatus_TRUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostureStatus_TRUE})
-var sPostureStatus_FALSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FALSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostureStatus_FALSE})
-var sPostureStatus_NOT_APPLICABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_APPLICABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostureStatus_NOT_APPLICABLE})
-var sPostureStatus_INSUFFICIENT_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSUFFICIENT_DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostureStatus_INSUFFICIENT_DATA})
-var sPreview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPreview, Members: &mPreview, Type: smithy.ShapeTypeStructure, Ext: &ePreview})
-var sPreview_previewStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "previewStatus", ID: &iPreviewStatus, Members: &mPreviewStatus, Type: smithy.ShapeTypeEnum, Ext: &ePreview_previewStatus})
-var sPreview_statusException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusException", ID: &iPortalStatusException, Members: &mPortalStatusException, Type: smithy.ShapeTypeStructure, Ext: &ePreview_statusException})
-var sPreview_previewUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "previewUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePreview_previewUrl})
-var sPreviewStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPreviewStatus, Members: &mPreviewStatus, Type: smithy.ShapeTypeEnum, Ext: &ePreviewStatus})
-var sPreviewStatus_PREVIEW_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PREVIEW_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePreviewStatus_PREVIEW_IN_PROGRESS})
-var sPreviewStatus_PREVIEW_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PREVIEW_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePreviewStatus_PREVIEW_FAILED})
-var sPreviewStatus_PREVIEW_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PREVIEW_READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePreviewStatus_PREVIEW_READY})
-var s_ProductApiPageArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductApiPageArn, Type: smithy.ShapeTypeString, Ext: &e_ProductApiPageArn})
-var s_ProductApiPageArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductApiPageArnList, Members: &m_ProductApiPageArnList, Type: smithy.ShapeTypeList, Ext: &e_ProductApiPageArnList})
-var s_ProductApiPageArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ProductApiPageArn, Type: smithy.ShapeTypeString, Ext: &e_ProductApiPageArnList_member})
-var s_ProductApiPageId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductApiPageId, Type: smithy.ShapeTypeString, Ext: &e_ProductApiPageId})
-var s_ProductApiPageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductApiPageList, Members: &m_ProductApiPageList, Type: smithy.ShapeTypeList, Ext: &e_ProductApiPageList})
-var s_ProductApiPageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProductApiPageSummaryNoBody, Members: &mProductApiPageSummaryNoBody, Type: smithy.ShapeTypeStructure, Ext: &e_ProductApiPageList_member})
-var sProductApiPageStatusException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProductApiPageStatusException, Members: &mProductApiPageStatusException, Type: smithy.ShapeTypeStructure, Ext: &eProductApiPageStatusException})
-var sProductApiPageStatusException_exception = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exception", ID: &iProductApiPageStatusExceptionType, Members: &mProductApiPageStatusExceptionType, Type: smithy.ShapeTypeEnum, Ext: &eProductApiPageStatusException_exception})
-var sProductApiPageStatusException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eProductApiPageStatusException_message})
-var sProductApiPageStatusExceptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProductApiPageStatusExceptionType, Members: &mProductApiPageStatusExceptionType, Type: smithy.ShapeTypeEnum, Ext: &eProductApiPageStatusExceptionType})
-var sProductApiPageStatusExceptionType_INTERNAL_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProductApiPageStatusExceptionType_INTERNAL_FAILURE})
-var sProductApiPageStatusExceptionType_RESOURCE_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProductApiPageStatusExceptionType_RESOURCE_DELETED})
-var sProductApiPageStatusExceptionType_MEMBER_LEFT_ORG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEMBER_LEFT_ORG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProductApiPageStatusExceptionType_MEMBER_LEFT_ORG})
-var sProductApiPageSummaryNoBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProductApiPageSummaryNoBody, Members: &mProductApiPageSummaryNoBody, Type: smithy.ShapeTypeStructure, Ext: &eProductApiPageSummaryNoBody})
-var sProductApiPageSummaryNoBody_productApiPageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productApiPageId", ID: &i_ProductApiPageId, Type: smithy.ShapeTypeString, Ext: &eProductApiPageSummaryNoBody_productApiPageId})
-var sProductApiPageSummaryNoBody_productApiPageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productApiPageArn", ID: &i_ProductApiPageArn, Type: smithy.ShapeTypeString, Ext: &eProductApiPageSummaryNoBody_productApiPageArn})
-var sProductApiPageSummaryNoBody_apiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiId", ID: &iApiId, Members: &mApiId, Type: smithy.ShapeTypeStructure, Ext: &eProductApiPageSummaryNoBody_apiId})
-var sProductApiPageSummaryNoBody_operationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationName", ID: &i_OperationName, Type: smithy.ShapeTypeString, Ext: &eProductApiPageSummaryNoBody_operationName})
-var sProductApiPageSummaryNoBody_apiUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiUrl", ID: &i_ApiEndpoint, Type: smithy.ShapeTypeString, Ext: &eProductApiPageSummaryNoBody_apiUrl})
-var sProductApiPageSummaryNoBody_tryItState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tryItState", ID: &iTryItState, Members: &mTryItState, Type: smithy.ShapeTypeEnum, Ext: &eProductApiPageSummaryNoBody_tryItState})
-var sProductApiPageSummaryNoBody_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProductApiPageSummaryNoBody_updatedAt})
-var sProductApiPageSummaryNoBody_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eProductApiPageSummaryNoBody_status})
-var sProductApiPageSummaryNoBody_statusException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusException", ID: &iProductApiPageStatusException, Members: &mProductApiPageStatusException, Type: smithy.ShapeTypeStructure, Ext: &eProductApiPageSummaryNoBody_statusException})
-var s_ProductArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductArn, Type: smithy.ShapeTypeString, Ext: &e_ProductArn})
-var s_ProductDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductDescription, Type: smithy.ShapeTypeString, Ext: &e_ProductDescription})
-var sProductFailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProductFailureReason, Members: &mProductFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eProductFailureReason})
-var sProductFailureReason_API_PAGE_ATTACHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "API_PAGE_ATTACHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProductFailureReason_API_PAGE_ATTACHED})
-var sProductFailureReason_EVALUATION_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVALUATION_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProductFailureReason_EVALUATION_ERROR})
-var s_ProductId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductId, Type: smithy.ShapeTypeString, Ext: &e_ProductId})
-var s_ProductList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductList, Members: &m_ProductList, Type: smithy.ShapeTypeList, Ext: &e_ProductList})
-var s_ProductList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProductSummary, Members: &mProductSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ProductList_member})
-var s_ProductName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductName, Type: smithy.ShapeTypeString, Ext: &e_ProductName})
-var s_ProductPageArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductPageArn, Type: smithy.ShapeTypeString, Ext: &e_ProductPageArn})
-var s_ProductPageArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductPageArnList, Members: &m_ProductPageArnList, Type: smithy.ShapeTypeList, Ext: &e_ProductPageArnList})
-var s_ProductPageArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ProductPageArn, Type: smithy.ShapeTypeString, Ext: &e_ProductPageArnList_member})
-var s_ProductPageId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductPageId, Type: smithy.ShapeTypeString, Ext: &e_ProductPageId})
-var s_ProductPageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductPageList, Members: &m_ProductPageList, Type: smithy.ShapeTypeList, Ext: &e_ProductPageList})
-var s_ProductPageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProductPageSummaryNoBody, Members: &mProductPageSummaryNoBody, Type: smithy.ShapeTypeStructure, Ext: &e_ProductPageList_member})
-var sProductPageSummaryNoBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProductPageSummaryNoBody, Members: &mProductPageSummaryNoBody, Type: smithy.ShapeTypeStructure, Ext: &eProductPageSummaryNoBody})
-var sProductPageSummaryNoBody_productPageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productPageId", ID: &i_ProductPageId, Type: smithy.ShapeTypeString, Ext: &eProductPageSummaryNoBody_productPageId})
-var sProductPageSummaryNoBody_productPageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productPageArn", ID: &i_ProductPageArn, Type: smithy.ShapeTypeString, Ext: &eProductPageSummaryNoBody_productPageArn})
-var sProductPageSummaryNoBody_pageTitle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pageTitle", ID: &i_PageTitle, Type: smithy.ShapeTypeString, Ext: &eProductPageSummaryNoBody_pageTitle})
-var sProductPageSummaryNoBody_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProductPageSummaryNoBody_updatedAt})
-var sProductStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProductStatus, Members: &mProductStatus, Type: smithy.ShapeTypeEnum, Ext: &eProductStatus})
-var sProductStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProductStatus_ACTIVE})
-var sProductStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProductStatus_IN_PROGRESS})
-var sProductStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProductStatus_FAILED})
-var sProductSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProductSummary, Members: &mProductSummary, Type: smithy.ShapeTypeStructure, Ext: &eProductSummary})
-var sProductSummary_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Type: smithy.ShapeTypeString, Ext: &eProductSummary_productId})
-var sProductSummary_productArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productArn", ID: &i_ProductArn, Type: smithy.ShapeTypeString, Ext: &eProductSummary_productArn})
-var sProductSummary_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_ProductName, Type: smithy.ShapeTypeString, Ext: &eProductSummary_displayName})
-var sProductSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ProductDescription, Type: smithy.ShapeTypeString, Ext: &eProductSummary_description})
-var sProductSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProductSummary_updatedAt})
-var sProductSummary_apiSelectionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiSelectionConfiguration", ID: &iApiSelectionConfiguration, Members: &mApiSelectionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProductSummary_apiSelectionConfiguration})
-var sProductSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iProductStatus, Members: &mProductStatus, Type: smithy.ShapeTypeEnum, Ext: &eProductSummary_status})
-var sProductSummary_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &iProductFailureReason, Members: &mProductFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eProductSummary_failureReason})
-var s_PublishDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PublishDescription, Type: smithy.ShapeTypeString, Ext: &e_PublishDescription})
-var sPublishStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishStatus, Members: &mPublishStatus, Type: smithy.ShapeTypeEnum, Ext: &ePublishStatus})
-var sPublishStatus_PUBLISHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLISHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePublishStatus_PUBLISHED})
-var sPublishStatus_PUBLISH_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLISH_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePublishStatus_PUBLISH_IN_PROGRESS})
-var sPublishStatus_PUBLISH_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLISH_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePublishStatus_PUBLISH_FAILED})
-var sPublishStatus_DISABLE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePublishStatus_DISABLE_IN_PROGRESS})
-var sPublishStatus_DISABLE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePublishStatus_DISABLE_FAILED})
-var sPublishStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePublishStatus_DISABLED})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var s_ResourceArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArnList, Members: &m_ResourceArnList, Type: smithy.ShapeTypeList, Ext: &e_ResourceArnList})
-var s_ResourceArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArnList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceOwner = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceOwner, Members: &mResourceOwner, Type: smithy.ShapeTypeEnum, Ext: &eResourceOwner})
-var sResourceOwner_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceOwner_ALL})
-var sResourceOwner_SELF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SELF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceOwner_SELF})
-var sResourceOwner_OTHER_ACCOUNTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER_ACCOUNTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceOwner_OTHER_ACCOUNTS})
-var sRuleFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleFilter, Members: &mRuleFilter, Type: smithy.ShapeTypeStructure, Ext: &eRuleFilter})
-var sRuleFilter_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iRuleFilterKey, Members: &mRuleFilterKey, Type: smithy.ShapeTypeEnum, Ext: &eRuleFilter_key})
-var sRuleFilter_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_RuleFilterValueList, Members: &m_RuleFilterValueList, Type: smithy.ShapeTypeList, Ext: &eRuleFilter_values})
-var sRuleFilterKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleFilterKey, Members: &mRuleFilterKey, Type: smithy.ShapeTypeEnum, Ext: &eRuleFilterKey})
-var sRuleFilterKey_RESOURCE_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_ARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleFilterKey_RESOURCE_ARN})
-var sRuleFilterKey_HOST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleFilterKey_HOST})
-var sRuleFilterKey_METHOD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "METHOD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleFilterKey_METHOD})
-var sRuleFilterKey_PATH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PATH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleFilterKey_PATH})
-var sRuleFilterKey_PORT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PORT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleFilterKey_PORT})
-var sRuleFilterKey_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleFilterKey_ACCOUNT})
-var s_RuleFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleFilterList, Members: &m_RuleFilterList, Type: smithy.ShapeTypeList, Ext: &e_RuleFilterList})
-var s_RuleFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleFilter, Members: &mRuleFilter, Type: smithy.ShapeTypeStructure, Ext: &e_RuleFilterList_member})
-var s_RuleFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleFilterValue, Type: smithy.ShapeTypeString, Ext: &e_RuleFilterValue})
-var s_RuleFilterValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleFilterValueList, Members: &m_RuleFilterValueList, Type: smithy.ShapeTypeList, Ext: &e_RuleFilterValueList})
-var s_RuleFilterValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RuleFilterValue, Type: smithy.ShapeTypeString, Ext: &e_RuleFilterValueList_member})
-var s_RUMAppMonitorName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RUMAppMonitorName, Type: smithy.ShapeTypeString, Ext: &e_RUMAppMonitorName})
-var sSection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSection, Members: &mSection, Type: smithy.ShapeTypeStructure, Ext: &eSection})
-var sSection_sectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sectionName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSection_sectionName})
-var sSection_productApiPageArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productApiPageArns", ID: &i_ProductApiPageArnList, Members: &m_ProductApiPageArnList, Type: smithy.ShapeTypeList, Ext: &eSection_productApiPageArns})
-var sStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eStatus})
-var sStatus_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_AVAILABLE})
-var sStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_IN_PROGRESS})
-var sStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_FAILED})
-var s_StringWithLengthBetween1And1600 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringWithLengthBetween1And1600, Type: smithy.ShapeTypeString, Ext: &e_StringWithLengthBetween1And1600})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_ThreatCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThreatCategory, Type: smithy.ShapeTypeString, Ext: &e_ThreatCategory})
-var s_ThreatLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThreatLabel, Type: smithy.ShapeTypeString, Ext: &e_ThreatLabel})
-var sTryItState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTryItState, Members: &mTryItState, Type: smithy.ShapeTypeEnum, Ext: &eTryItState})
-var sTryItState_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTryItState_ENABLED})
-var sTryItState_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTryItState_DISABLED})
-var s_UserPoolArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserPoolArn, Type: smithy.ShapeTypeString, Ext: &e_UserPoolArn})
-var s_UserPoolDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserPoolDomain, Type: smithy.ShapeTypeString, Ext: &e_UserPoolDomain})
-var sVisibility = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVisibility, Members: &mVisibility, Type: smithy.ShapeTypeEnum, Ext: &eVisibility})
-var sVisibility_PUBLIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVisibility_PUBLIC})
-var sVisibility_PRIVATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVisibility_PRIVATE})
-var sWafApiSecurityEventDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWafApiSecurityEventDetail, Members: &mWafApiSecurityEventDetail, Type: smithy.ShapeTypeStructure, Ext: &eWafApiSecurityEventDetail})
-var sWafApiSecurityEventDetail_label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "label", ID: &i_ThreatLabel, Type: smithy.ShapeTypeString, Ext: &eWafApiSecurityEventDetail_label})
-var sWafApiSecurityEventDetail_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &i_ThreatCategory, Type: smithy.ShapeTypeString, Ext: &eWafApiSecurityEventDetail_category})
-var sWafApiSecurityEventDetail_confidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "confidence", ID: &iConfidence, Members: &mConfidence, Type: smithy.ShapeTypeEnum, Ext: &eWafApiSecurityEventDetail_confidence})
-var sWafApiSecurityEventDetail_webAclArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webAclArn", ID: &i_WebAclArn, Type: smithy.ShapeTypeString, Ext: &eWafApiSecurityEventDetail_webAclArn})
-var sWafStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWafStatus, Members: &mWafStatus, Type: smithy.ShapeTypeEnum, Ext: &eWafStatus})
-var sWafStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWafStatus_ENABLED})
-var sWafStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWafStatus_DISABLED})
-var s_WebAclArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WebAclArn, Type: smithy.ShapeTypeString, Ext: &e_WebAclArn})
-var sWorkload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkload, Members: &mWorkload, Type: smithy.ShapeTypeEnum, Ext: &eWorkload})
-var sWorkload_MCP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MCP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkload_MCP})
-var sWorkload_LLM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LLM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkload_LLM})
-var sWorkload_A2A = smithy.NewStaticSchema(smithy.StaticSchema{Member: "A2A", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkload_A2A})
-var s_WorkloadList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkloadList, Members: &m_WorkloadList, Type: smithy.ShapeTypeList, Ext: &e_WorkloadList})
-var s_WorkloadList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWorkload, Members: &mWorkload, Type: smithy.ShapeTypeEnum, Ext: &e_WorkloadList_member})
-var sAssociateManagedApisRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateManagedApisRequest, Members: &mAssociateManagedApisRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateManagedApisRequest})
-var sAssociateManagedApisRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eAssociateManagedApisRequest_productId})
-var sAssociateManagedApisRequest_managedApiIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedApiIds", ID: &i_ManagedApiIdList, Members: &m_ManagedApiIdList, Type: smithy.ShapeTypeList, Ext: &eAssociateManagedApisRequest_managedApiIds})
-var sAssociateManagedApisResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateManagedApisResponse, Members: &mAssociateManagedApisResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateManagedApisResponse})
-var sAssociateManagedApisResponse_failedItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failedItems", ID: &i_FailedManagedApiItemList, Members: &m_FailedManagedApiItemList, Type: smithy.ShapeTypeList, Ext: &eAssociateManagedApisResponse_failedItems})
-var sCreateManagedApiRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateManagedApiRequest, Members: &mCreateManagedApiRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateManagedApiRequest})
-var sCreateManagedApiRequest_apiSignature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiSignature", ID: &iApiSignature, Members: &mApiSignature, Type: smithy.ShapeTypeStructure, Ext: &eCreateManagedApiRequest_apiSignature})
-var sCreateManagedApiRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateManagedApiRequest_tags})
-var sCreateManagedApiResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateManagedApiResponse, Members: &mCreateManagedApiResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateManagedApiResponse})
-var sCreateManagedApiResponse_managedApiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedApiId", ID: &i_ManagedApiId, Type: smithy.ShapeTypeString, Ext: &eCreateManagedApiResponse_managedApiId})
-var sCreateManagedApiResponse_managedApiArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedApiArn", ID: &i_ManagedApiArn, Type: smithy.ShapeTypeString, Ext: &eCreateManagedApiResponse_managedApiArn})
-var sCreateManagedApiResponse_apiSignature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiSignature", ID: &iApiSignature, Members: &mApiSignature, Type: smithy.ShapeTypeStructure, Ext: &eCreateManagedApiResponse_apiSignature})
-var sCreateManagedApiResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateManagedApiResponse_createdAt})
-var sCreateManagedApiResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateManagedApiResponse_updatedAt})
-var sCreateManagedApiResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateManagedApiResponse_tags})
-var sCreatePortalRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePortalRequest, Members: &mCreatePortalRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePortalRequest})
-var sCreatePortalRequest_portalContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalContent", ID: &iPortalContent, Members: &mPortalContent, Type: smithy.ShapeTypeStructure, Ext: &eCreatePortalRequest_portalContent})
-var sCreatePortalRequest_endpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointConfiguration", ID: &iEndpointConfigurationRequest, Members: &mEndpointConfigurationRequest, Type: smithy.ShapeTypeUnion, Ext: &eCreatePortalRequest_endpointConfiguration})
-var sCreatePortalRequest_authorization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorization", ID: &iAuthorization, Members: &mAuthorization, Type: smithy.ShapeTypeStructure, Ext: &eCreatePortalRequest_authorization})
-var sCreatePortalRequest_includedProductArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includedProductArns", ID: &i_IncludedProductArns, Members: &m_IncludedProductArns, Type: smithy.ShapeTypeList, Ext: &eCreatePortalRequest_includedProductArns})
-var sCreatePortalRequest_logoUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logoUri", ID: &i_LogoUri, Type: smithy.ShapeTypeString, Ext: &eCreatePortalRequest_logoUri})
-var sCreatePortalRequest_rumAppMonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rumAppMonitorName", ID: &i_RUMAppMonitorName, Type: smithy.ShapeTypeString, Ext: &eCreatePortalRequest_rumAppMonitorName})
-var sCreatePortalRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreatePortalRequest_tags})
-var sCreatePortalResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePortalResponse, Members: &mCreatePortalResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePortalResponse})
-var sCreatePortalResponse_portalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalId", ID: &i_PortalId, Type: smithy.ShapeTypeString, Ext: &eCreatePortalResponse_portalId})
-var sCreatePortalResponse_portalArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalArn", ID: &i_PortalArn, Type: smithy.ShapeTypeString, Ext: &eCreatePortalResponse_portalArn})
-var sCreatePortalResponse_endpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointConfiguration", ID: &iEndpointConfigurationResponse, Members: &mEndpointConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePortalResponse_endpointConfiguration})
-var sCreatePortalResponse_authorization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorization", ID: &iAuthorization, Members: &mAuthorization, Type: smithy.ShapeTypeStructure, Ext: &eCreatePortalResponse_authorization})
-var sCreatePortalResponse_portalContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalContent", ID: &iPortalContent, Members: &mPortalContent, Type: smithy.ShapeTypeStructure, Ext: &eCreatePortalResponse_portalContent})
-var sCreatePortalResponse_includedProductArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includedProductArns", ID: &i_IncludedProductArns, Members: &m_IncludedProductArns, Type: smithy.ShapeTypeList, Ext: &eCreatePortalResponse_includedProductArns})
-var sCreatePortalResponse_publishStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishStatus", ID: &iPublishStatus, Members: &mPublishStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreatePortalResponse_publishStatus})
-var sCreatePortalResponse_statusException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusException", ID: &iPortalStatusException, Members: &mPortalStatusException, Type: smithy.ShapeTypeStructure, Ext: &eCreatePortalResponse_statusException})
-var sCreatePortalResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreatePortalResponse_updatedAt})
-var sCreatePortalResponse_publishedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreatePortalResponse_publishedAt})
-var sCreatePortalResponse_publishDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishDescription", ID: &i_PublishDescription, Type: smithy.ShapeTypeString, Ext: &eCreatePortalResponse_publishDescription})
-var sCreatePortalResponse_rumAppMonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rumAppMonitorName", ID: &i_RUMAppMonitorName, Type: smithy.ShapeTypeString, Ext: &eCreatePortalResponse_rumAppMonitorName})
-var sCreatePortalResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreatePortalResponse_tags})
-var sCreatePortalPreviewRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePortalPreviewRequest, Members: &mCreatePortalPreviewRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePortalPreviewRequest})
-var sCreatePortalPreviewRequest_portalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalId", ID: &i_PortalId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreatePortalPreviewRequest_portalId})
-var sCreateProductApiPageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProductApiPageRequest, Members: &mCreateProductApiPageRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateProductApiPageRequest})
-var sCreateProductApiPageRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateProductApiPageRequest_productId})
-var sCreateProductApiPageRequest_managedApiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedApiId", ID: &i_ManagedApiId, Type: smithy.ShapeTypeString, Ext: &eCreateProductApiPageRequest_managedApiId})
-var sCreateProductApiPageRequest_displayContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayContent", ID: &iApiPageDisplayContent, Members: &mApiPageDisplayContent, Type: smithy.ShapeTypeUnion, Ext: &eCreateProductApiPageRequest_displayContent})
-var sCreateProductApiPageRequest_tryItState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tryItState", ID: &iTryItState, Members: &mTryItState, Type: smithy.ShapeTypeEnum, Ext: &eCreateProductApiPageRequest_tryItState})
-var sCreateProductApiPageRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateProductApiPageRequest_tags})
-var sCreateProductApiPageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProductApiPageResponse, Members: &mCreateProductApiPageResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateProductApiPageResponse})
-var sCreateProductApiPageResponse_productApiPageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productApiPageId", ID: &i_ProductApiPageId, Type: smithy.ShapeTypeString, Ext: &eCreateProductApiPageResponse_productApiPageId})
-var sCreateProductApiPageResponse_productApiPageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productApiPageArn", ID: &i_ProductApiPageArn, Type: smithy.ShapeTypeString, Ext: &eCreateProductApiPageResponse_productApiPageArn})
-var sCreateProductApiPageResponse_apiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiId", ID: &iApiId, Members: &mApiId, Type: smithy.ShapeTypeStructure, Ext: &eCreateProductApiPageResponse_apiId})
-var sCreateProductApiPageResponse_displayContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayContent", ID: &iApiPageDisplayContentResponse, Members: &mApiPageDisplayContentResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateProductApiPageResponse_displayContent})
-var sCreateProductApiPageResponse_tryItState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tryItState", ID: &iTryItState, Members: &mTryItState, Type: smithy.ShapeTypeEnum, Ext: &eCreateProductApiPageResponse_tryItState})
-var sCreateProductApiPageResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateProductApiPageResponse_updatedAt})
-var sCreateProductApiPageResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateProductApiPageResponse_status})
-var sCreateProductApiPageResponse_statusException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusException", ID: &iProductApiPageStatusException, Members: &mProductApiPageStatusException, Type: smithy.ShapeTypeStructure, Ext: &eCreateProductApiPageResponse_statusException})
-var sCreateProductApiPageResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateProductApiPageResponse_tags})
-var sCreateProductRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProductRequest, Members: &mCreateProductRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateProductRequest})
-var sCreateProductRequest_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_ProductName, Type: smithy.ShapeTypeString, Ext: &eCreateProductRequest_displayName})
-var sCreateProductRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ProductDescription, Type: smithy.ShapeTypeString, Ext: &eCreateProductRequest_description})
-var sCreateProductRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateProductRequest_tags})
-var sCreateProductRequest_apiSelectionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiSelectionConfiguration", ID: &iApiSelectionConfiguration, Members: &mApiSelectionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateProductRequest_apiSelectionConfiguration})
-var sCreateProductResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProductResponse, Members: &mCreateProductResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateProductResponse})
-var sCreateProductResponse_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Type: smithy.ShapeTypeString, Ext: &eCreateProductResponse_productId})
-var sCreateProductResponse_productArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productArn", ID: &i_ProductArn, Type: smithy.ShapeTypeString, Ext: &eCreateProductResponse_productArn})
-var sCreateProductResponse_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_ProductName, Type: smithy.ShapeTypeString, Ext: &eCreateProductResponse_displayName})
-var sCreateProductResponse_displayOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayOrder", ID: &iDisplayOrder, Members: &mDisplayOrder, Type: smithy.ShapeTypeStructure, Ext: &eCreateProductResponse_displayOrder})
-var sCreateProductResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ProductDescription, Type: smithy.ShapeTypeString, Ext: &eCreateProductResponse_description})
-var sCreateProductResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateProductResponse_updatedAt})
-var sCreateProductResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateProductResponse_tags})
-var sCreateProductResponse_apiSelectionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiSelectionConfiguration", ID: &iApiSelectionConfiguration, Members: &mApiSelectionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateProductResponse_apiSelectionConfiguration})
-var sCreateProductResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iProductStatus, Members: &mProductStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateProductResponse_status})
-var sCreateProductResponse_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &iProductFailureReason, Members: &mProductFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eCreateProductResponse_failureReason})
-var sCreateProductPageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProductPageRequest, Members: &mCreateProductPageRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateProductPageRequest})
-var sCreateProductPageRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateProductPageRequest_productId})
-var sCreateProductPageRequest_displayContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayContent", ID: &iDisplayContent, Members: &mDisplayContent, Type: smithy.ShapeTypeStructure, Ext: &eCreateProductPageRequest_displayContent})
-var sCreateProductPageRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateProductPageRequest_tags})
-var sCreateProductPageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProductPageResponse, Members: &mCreateProductPageResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateProductPageResponse})
-var sCreateProductPageResponse_productPageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productPageId", ID: &i_ProductPageId, Type: smithy.ShapeTypeString, Ext: &eCreateProductPageResponse_productPageId})
-var sCreateProductPageResponse_productPageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productPageArn", ID: &i_ProductPageArn, Type: smithy.ShapeTypeString, Ext: &eCreateProductPageResponse_productPageArn})
-var sCreateProductPageResponse_displayContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayContent", ID: &iDisplayContent, Members: &mDisplayContent, Type: smithy.ShapeTypeStructure, Ext: &eCreateProductPageResponse_displayContent})
-var sCreateProductPageResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateProductPageResponse_updatedAt})
-var sCreateProductPageResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateProductPageResponse_tags})
-var sDeleteDiscoveryConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDiscoveryConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDiscoveryConfigurationRequest})
-var sDeleteManagedApiRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteManagedApiRequest, Members: &mDeleteManagedApiRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteManagedApiRequest})
-var sDeleteManagedApiRequest_managedApiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedApiId", ID: &i_ManagedApiId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteManagedApiRequest_managedApiId})
-var sDeleteManagedApiResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteManagedApiResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteManagedApiResponse})
-var sDeleteOrganizationDiscoveryConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOrganizationDiscoveryConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteOrganizationDiscoveryConfigurationRequest})
-var sDeletePortalRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePortalRequest, Members: &mDeletePortalRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePortalRequest})
-var sDeletePortalRequest_portalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalId", ID: &i_PortalId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeletePortalRequest_portalId})
-var sDeleteProductApiPageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProductApiPageRequest, Members: &mDeleteProductApiPageRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProductApiPageRequest})
-var sDeleteProductApiPageRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteProductApiPageRequest_productId})
-var sDeleteProductApiPageRequest_productApiPageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productApiPageId", ID: &i_ProductApiPageId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteProductApiPageRequest_productApiPageId})
-var sDeleteProductRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProductRequest, Members: &mDeleteProductRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProductRequest})
-var sDeleteProductRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteProductRequest_productId})
-var sDeleteProductPageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProductPageRequest, Members: &mDeleteProductPageRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProductPageRequest})
-var sDeleteProductPageRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteProductPageRequest_productId})
-var sDeleteProductPageRequest_productPageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productPageId", ID: &i_ProductPageId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteProductPageRequest_productPageId})
-var sDeleteProductSharingPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProductSharingPolicyRequest, Members: &mDeleteProductSharingPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProductSharingPolicyRequest})
-var sDeleteProductSharingPolicyRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteProductSharingPolicyRequest_productId})
-var sDisassociateManagedApisRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateManagedApisRequest, Members: &mDisassociateManagedApisRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateManagedApisRequest})
-var sDisassociateManagedApisRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDisassociateManagedApisRequest_productId})
-var sDisassociateManagedApisRequest_managedApiIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedApiIds", ID: &i_ManagedApiIdList, Members: &m_ManagedApiIdList, Type: smithy.ShapeTypeList, Ext: &eDisassociateManagedApisRequest_managedApiIds})
-var sDisassociateManagedApisResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateManagedApisResponse, Members: &mDisassociateManagedApisResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateManagedApisResponse})
-var sDisassociateManagedApisResponse_failedItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failedItems", ID: &i_FailedManagedApiItemList, Members: &m_FailedManagedApiItemList, Type: smithy.ShapeTypeList, Ext: &eDisassociateManagedApisResponse_failedItems})
-var sGetApiInventoryItemRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApiInventoryItemRequest, Members: &mGetApiInventoryItemRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetApiInventoryItemRequest})
-var sGetApiInventoryItemRequest_method = smithy.NewStaticSchema(smithy.StaticSchema{Member: "method", ID: &iHttpMethod, Members: &mHttpMethod, Traits: &t53, Type: smithy.ShapeTypeEnum, Ext: &eGetApiInventoryItemRequest_method})
-var sGetApiInventoryItemRequest_host = smithy.NewStaticSchema(smithy.StaticSchema{Member: "host", ID: &i_Host, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eGetApiInventoryItemRequest_host})
-var sGetApiInventoryItemRequest_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eGetApiInventoryItemRequest_port})
-var sGetApiInventoryItemRequest_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &i_Path, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eGetApiInventoryItemRequest_path})
-var sGetApiInventoryItemRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetApiInventoryItemRequest_resourceArn})
-var sGetApiInventoryItemResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApiInventoryItemResponse, Members: &mGetApiInventoryItemResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetApiInventoryItemResponse})
-var sGetApiInventoryItemResponse_item = smithy.NewStaticSchema(smithy.StaticSchema{Member: "item", ID: &iApiInventoryItemDetail, Members: &mApiInventoryItemDetail, Type: smithy.ShapeTypeStructure, Ext: &eGetApiInventoryItemResponse_item})
-var sGetDiscoveryConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDiscoveryConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDiscoveryConfigurationRequest})
-var sGetDiscoveryConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDiscoveryConfigurationResponse, Members: &mGetDiscoveryConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDiscoveryConfigurationResponse})
-var sGetDiscoveryConfigurationResponse_discoveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoveryConfiguration", ID: &iDiscoveryConfigurationData, Members: &mDiscoveryConfigurationData, Type: smithy.ShapeTypeStructure, Ext: &eGetDiscoveryConfigurationResponse_discoveryConfiguration})
-var sGetDiscoveryConfigurationResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetDiscoveryConfigurationResponse_tags})
-var sGetManagedApiRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedApiRequest, Members: &mGetManagedApiRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedApiRequest})
-var sGetManagedApiRequest_managedApiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedApiId", ID: &i_ManagedApiId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetManagedApiRequest_managedApiId})
-var sGetManagedApiResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedApiResponse, Members: &mGetManagedApiResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedApiResponse})
-var sGetManagedApiResponse_managedApiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedApiId", ID: &i_ManagedApiId, Type: smithy.ShapeTypeString, Ext: &eGetManagedApiResponse_managedApiId})
-var sGetManagedApiResponse_managedApiArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedApiArn", ID: &i_ManagedApiArn, Type: smithy.ShapeTypeString, Ext: &eGetManagedApiResponse_managedApiArn})
-var sGetManagedApiResponse_apiSignature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiSignature", ID: &iApiSignature, Members: &mApiSignature, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedApiResponse_apiSignature})
-var sGetManagedApiResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetManagedApiResponse_createdAt})
-var sGetManagedApiResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetManagedApiResponse_updatedAt})
-var sGetManagedApiResponse_findings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findings", ID: &i_ManagedApiFindingList, Members: &m_ManagedApiFindingList, Type: smithy.ShapeTypeList, Ext: &eGetManagedApiResponse_findings})
-var sGetManagedApiResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetManagedApiResponse_tags})
-var sGetOrganizationDiscoveryConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOrganizationDiscoveryConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetOrganizationDiscoveryConfigurationRequest})
-var sGetOrganizationDiscoveryConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOrganizationDiscoveryConfigurationResponse, Members: &mGetOrganizationDiscoveryConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetOrganizationDiscoveryConfigurationResponse})
-var sGetOrganizationDiscoveryConfigurationResponse_discoveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoveryConfiguration", ID: &iOrganizationDiscoveryConfigurationData, Members: &mOrganizationDiscoveryConfigurationData, Type: smithy.ShapeTypeStructure, Ext: &eGetOrganizationDiscoveryConfigurationResponse_discoveryConfiguration})
-var sGetOrganizationDiscoveryConfigurationResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetOrganizationDiscoveryConfigurationResponse_tags})
-var sGetPortalRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPortalRequest, Members: &mGetPortalRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPortalRequest})
-var sGetPortalRequest_portalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalId", ID: &i_PortalId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetPortalRequest_portalId})
-var sGetPortalResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPortalResponse, Members: &mGetPortalResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPortalResponse})
-var sGetPortalResponse_portalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalId", ID: &i_PortalId, Type: smithy.ShapeTypeString, Ext: &eGetPortalResponse_portalId})
-var sGetPortalResponse_portalArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalArn", ID: &i_PortalArn, Type: smithy.ShapeTypeString, Ext: &eGetPortalResponse_portalArn})
-var sGetPortalResponse_endpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointConfiguration", ID: &iEndpointConfigurationResponse, Members: &mEndpointConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPortalResponse_endpointConfiguration})
-var sGetPortalResponse_authorization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorization", ID: &iAuthorization, Members: &mAuthorization, Type: smithy.ShapeTypeStructure, Ext: &eGetPortalResponse_authorization})
-var sGetPortalResponse_portalContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalContent", ID: &iPortalContent, Members: &mPortalContent, Type: smithy.ShapeTypeStructure, Ext: &eGetPortalResponse_portalContent})
-var sGetPortalResponse_includedProductArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includedProductArns", ID: &i_IncludedProductArns, Members: &m_IncludedProductArns, Type: smithy.ShapeTypeList, Ext: &eGetPortalResponse_includedProductArns})
-var sGetPortalResponse_publishStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishStatus", ID: &iPublishStatus, Members: &mPublishStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetPortalResponse_publishStatus})
-var sGetPortalResponse_statusException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusException", ID: &iPortalStatusException, Members: &mPortalStatusException, Type: smithy.ShapeTypeStructure, Ext: &eGetPortalResponse_statusException})
-var sGetPortalResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetPortalResponse_updatedAt})
-var sGetPortalResponse_publishedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetPortalResponse_publishedAt})
-var sGetPortalResponse_publishDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishDescription", ID: &i_PublishDescription, Type: smithy.ShapeTypeString, Ext: &eGetPortalResponse_publishDescription})
-var sGetPortalResponse_rumAppMonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rumAppMonitorName", ID: &i_RUMAppMonitorName, Type: smithy.ShapeTypeString, Ext: &eGetPortalResponse_rumAppMonitorName})
-var sGetPortalResponse_preview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preview", ID: &iPreview, Members: &mPreview, Type: smithy.ShapeTypeStructure, Ext: &eGetPortalResponse_preview})
-var sGetPortalResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetPortalResponse_tags})
-var sGetProductApiPageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProductApiPageRequest, Members: &mGetProductApiPageRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProductApiPageRequest})
-var sGetProductApiPageRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetProductApiPageRequest_productId})
-var sGetProductApiPageRequest_productApiPageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productApiPageId", ID: &i_ProductApiPageId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetProductApiPageRequest_productApiPageId})
-var sGetProductApiPageRequest_resourceOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwnerAccountId", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetProductApiPageRequest_resourceOwnerAccountId})
-var sGetProductApiPageRequest_includeRawDisplayContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeRawDisplayContent", ID: &pBoolean, Traits: &t59, Type: smithy.ShapeTypeBoolean, Ext: &eGetProductApiPageRequest_includeRawDisplayContent})
-var sGetProductApiPageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProductApiPageResponse, Members: &mGetProductApiPageResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProductApiPageResponse})
-var sGetProductApiPageResponse_productApiPageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productApiPageId", ID: &i_ProductApiPageId, Type: smithy.ShapeTypeString, Ext: &eGetProductApiPageResponse_productApiPageId})
-var sGetProductApiPageResponse_productApiPageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productApiPageArn", ID: &i_ProductApiPageArn, Type: smithy.ShapeTypeString, Ext: &eGetProductApiPageResponse_productApiPageArn})
-var sGetProductApiPageResponse_apiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiId", ID: &iApiId, Members: &mApiId, Type: smithy.ShapeTypeStructure, Ext: &eGetProductApiPageResponse_apiId})
-var sGetProductApiPageResponse_displayContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayContent", ID: &iApiPageDisplayContentResponse, Members: &mApiPageDisplayContentResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProductApiPageResponse_displayContent})
-var sGetProductApiPageResponse_tryItState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tryItState", ID: &iTryItState, Members: &mTryItState, Type: smithy.ShapeTypeEnum, Ext: &eGetProductApiPageResponse_tryItState})
-var sGetProductApiPageResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetProductApiPageResponse_updatedAt})
-var sGetProductApiPageResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetProductApiPageResponse_status})
-var sGetProductApiPageResponse_rawDisplayContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rawDisplayContent", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetProductApiPageResponse_rawDisplayContent})
-var sGetProductApiPageResponse_statusException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusException", ID: &iProductApiPageStatusException, Members: &mProductApiPageStatusException, Type: smithy.ShapeTypeStructure, Ext: &eGetProductApiPageResponse_statusException})
-var sGetProductApiPageResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetProductApiPageResponse_tags})
-var sGetProductRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProductRequest, Members: &mGetProductRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProductRequest})
-var sGetProductRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetProductRequest_productId})
-var sGetProductRequest_resourceOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwnerAccountId", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetProductRequest_resourceOwnerAccountId})
-var sGetProductResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProductResponse, Members: &mGetProductResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProductResponse})
-var sGetProductResponse_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Type: smithy.ShapeTypeString, Ext: &eGetProductResponse_productId})
-var sGetProductResponse_productArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productArn", ID: &i_ProductArn, Type: smithy.ShapeTypeString, Ext: &eGetProductResponse_productArn})
-var sGetProductResponse_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_ProductName, Type: smithy.ShapeTypeString, Ext: &eGetProductResponse_displayName})
-var sGetProductResponse_displayOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayOrder", ID: &iDisplayOrder, Members: &mDisplayOrder, Type: smithy.ShapeTypeStructure, Ext: &eGetProductResponse_displayOrder})
-var sGetProductResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ProductDescription, Type: smithy.ShapeTypeString, Ext: &eGetProductResponse_description})
-var sGetProductResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetProductResponse_updatedAt})
-var sGetProductResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetProductResponse_tags})
-var sGetProductResponse_apiSelectionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiSelectionConfiguration", ID: &iApiSelectionConfiguration, Members: &mApiSelectionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetProductResponse_apiSelectionConfiguration})
-var sGetProductResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iProductStatus, Members: &mProductStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetProductResponse_status})
-var sGetProductResponse_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &iProductFailureReason, Members: &mProductFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eGetProductResponse_failureReason})
-var sGetProductPageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProductPageRequest, Members: &mGetProductPageRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProductPageRequest})
-var sGetProductPageRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetProductPageRequest_productId})
-var sGetProductPageRequest_productPageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productPageId", ID: &i_ProductPageId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetProductPageRequest_productPageId})
-var sGetProductPageRequest_resourceOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwnerAccountId", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetProductPageRequest_resourceOwnerAccountId})
-var sGetProductPageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProductPageResponse, Members: &mGetProductPageResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProductPageResponse})
-var sGetProductPageResponse_productPageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productPageId", ID: &i_ProductPageId, Type: smithy.ShapeTypeString, Ext: &eGetProductPageResponse_productPageId})
-var sGetProductPageResponse_productPageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productPageArn", ID: &i_ProductPageArn, Type: smithy.ShapeTypeString, Ext: &eGetProductPageResponse_productPageArn})
-var sGetProductPageResponse_displayContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayContent", ID: &iDisplayContent, Members: &mDisplayContent, Type: smithy.ShapeTypeStructure, Ext: &eGetProductPageResponse_displayContent})
-var sGetProductPageResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetProductPageResponse_updatedAt})
-var sGetProductPageResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetProductPageResponse_tags})
-var sGetProductSharingPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProductSharingPolicyRequest, Members: &mGetProductSharingPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProductSharingPolicyRequest})
-var sGetProductSharingPolicyRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetProductSharingPolicyRequest_productId})
-var sGetProductSharingPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProductSharingPolicyResponse, Members: &mGetProductSharingPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProductSharingPolicyResponse})
-var sGetProductSharingPolicyResponse_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Type: smithy.ShapeTypeString, Ext: &eGetProductSharingPolicyResponse_productId})
-var sGetProductSharingPolicyResponse_policyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDocument", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &eGetProductSharingPolicyResponse_policyDocument})
-var sGetProductSharingPolicyResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetProductSharingPolicyResponse_tags})
-var sListApiInventoryItemsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApiInventoryItemsRequest, Members: &mListApiInventoryItemsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListApiInventoryItemsRequest})
-var sListApiInventoryItemsRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &iApiInventoryFilters, Members: &mApiInventoryFilters, Type: smithy.ShapeTypeStructure, Ext: &eListApiInventoryItemsRequest_filters})
-var sListApiInventoryItemsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListApiInventoryItemsRequest_maxResults})
-var sListApiInventoryItemsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListApiInventoryItemsRequest_nextToken})
-var sListApiInventoryItemsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApiInventoryItemsResponse, Members: &mListApiInventoryItemsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListApiInventoryItemsResponse})
-var sListApiInventoryItemsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ApiInventoryItemList, Members: &m_ApiInventoryItemList, Type: smithy.ShapeTypeList, Ext: &eListApiInventoryItemsResponse_items})
-var sListApiInventoryItemsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListApiInventoryItemsResponse_nextToken})
-var sListDiscoveryStatusesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDiscoveryStatusesRequest, Members: &mListDiscoveryStatusesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDiscoveryStatusesRequest})
-var sListDiscoveryStatusesRequest_discoverySource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoverySource", ID: &iDiscoverySource, Members: &mDiscoverySource, Traits: &t60, Type: smithy.ShapeTypeEnum, Ext: &eListDiscoveryStatusesRequest_discoverySource})
-var sListDiscoveryStatusesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListDiscoveryStatusesRequest_maxResults})
-var sListDiscoveryStatusesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListDiscoveryStatusesRequest_nextToken})
-var sListDiscoveryStatusesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDiscoveryStatusesResponse, Members: &mListDiscoveryStatusesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDiscoveryStatusesResponse})
-var sListDiscoveryStatusesResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_DiscoveryStatusList, Members: &m_DiscoveryStatusList, Type: smithy.ShapeTypeList, Ext: &eListDiscoveryStatusesResponse_items})
-var sListDiscoveryStatusesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDiscoveryStatusesResponse_nextToken})
-var sListManagedApiEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedApiEventsRequest, Members: &mListManagedApiEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListManagedApiEventsRequest})
-var sListManagedApiEventsRequest_managedApiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedApiId", ID: &i_ManagedApiId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListManagedApiEventsRequest_managedApiId})
-var sListManagedApiEventsRequest_startedAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAfter", ID: &pTimestamp, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &eListManagedApiEventsRequest_startedAfter})
-var sListManagedApiEventsRequest_startedBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedBefore", ID: &pTimestamp, Traits: &t64, Type: smithy.ShapeTypeTimestamp, Ext: &eListManagedApiEventsRequest_startedBefore})
-var sListManagedApiEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ManagedApiEventMaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListManagedApiEventsRequest_maxResults})
-var sListManagedApiEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListManagedApiEventsRequest_nextToken})
-var sListManagedApiEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedApiEventsResponse, Members: &mListManagedApiEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListManagedApiEventsResponse})
-var sListManagedApiEventsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ManagedApiEventSummaryList, Members: &m_ManagedApiEventSummaryList, Type: smithy.ShapeTypeList, Ext: &eListManagedApiEventsResponse_items})
-var sListManagedApiEventsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListManagedApiEventsResponse_nextToken})
-var sListManagedApisRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedApisRequest, Members: &mListManagedApisRequest, Type: smithy.ShapeTypeStructure, Ext: &eListManagedApisRequest})
-var sListManagedApisRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListManagedApisRequest_maxResults})
-var sListManagedApisRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListManagedApisRequest_nextToken})
-var sListManagedApisRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eListManagedApisRequest_productId})
-var sListManagedApisResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedApisResponse, Members: &mListManagedApisResponse, Type: smithy.ShapeTypeStructure, Ext: &eListManagedApisResponse})
-var sListManagedApisResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListManagedApisResponse_nextToken})
-var sListManagedApisResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ManagedApiList, Members: &m_ManagedApiList, Type: smithy.ShapeTypeList, Ext: &eListManagedApisResponse_items})
-var sListPortalsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPortalsRequest, Members: &mListPortalsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPortalsRequest})
-var sListPortalsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListPortalsRequest_maxResults})
-var sListPortalsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListPortalsRequest_nextToken})
-var sListPortalsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPortalsResponse, Members: &mListPortalsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPortalsResponse})
-var sListPortalsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_PortalList, Members: &m_PortalList, Type: smithy.ShapeTypeList, Ext: &eListPortalsResponse_items})
-var sListPortalsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPortalsResponse_nextToken})
-var sListProductApiPagesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProductApiPagesRequest, Members: &mListProductApiPagesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProductApiPagesRequest})
-var sListProductApiPagesRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListProductApiPagesRequest_productId})
-var sListProductApiPagesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListProductApiPagesRequest_nextToken})
-var sListProductApiPagesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListProductApiPagesRequest_maxResults})
-var sListProductApiPagesRequest_resourceOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwnerAccountId", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListProductApiPagesRequest_resourceOwnerAccountId})
-var sListProductApiPagesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProductApiPagesResponse, Members: &mListProductApiPagesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProductApiPagesResponse})
-var sListProductApiPagesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProductApiPagesResponse_nextToken})
-var sListProductApiPagesResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ProductApiPageList, Members: &m_ProductApiPageList, Type: smithy.ShapeTypeList, Ext: &eListProductApiPagesResponse_items})
-var sListProductPagesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProductPagesRequest, Members: &mListProductPagesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProductPagesRequest})
-var sListProductPagesRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListProductPagesRequest_productId})
-var sListProductPagesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListProductPagesRequest_nextToken})
-var sListProductPagesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListProductPagesRequest_maxResults})
-var sListProductPagesRequest_resourceOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwnerAccountId", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListProductPagesRequest_resourceOwnerAccountId})
-var sListProductPagesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProductPagesResponse, Members: &mListProductPagesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProductPagesResponse})
-var sListProductPagesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProductPagesResponse_nextToken})
-var sListProductPagesResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ProductPageList, Members: &m_ProductPageList, Type: smithy.ShapeTypeList, Ext: &eListProductPagesResponse_items})
-var sListProductsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProductsRequest, Members: &mListProductsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProductsRequest})
-var sListProductsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t61, Type: smithy.ShapeTypeInteger, Ext: &eListProductsRequest_maxResults})
-var sListProductsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListProductsRequest_nextToken})
-var sListProductsRequest_resourceOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceOwner", ID: &iResourceOwner, Members: &mResourceOwner, Traits: &t66, Type: smithy.ShapeTypeEnum, Ext: &eListProductsRequest_resourceOwner})
-var sListProductsRequest_managedApiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedApiId", ID: &i_ManagedApiId, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eListProductsRequest_managedApiId})
-var sListProductsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProductsResponse, Members: &mListProductsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProductsResponse})
-var sListProductsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProductsResponse_nextToken})
-var sListProductsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ProductList, Members: &m_ProductList, Type: smithy.ShapeTypeList, Ext: &eListProductsResponse_items})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sPutDiscoveryConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDiscoveryConfigurationRequest, Members: &mPutDiscoveryConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutDiscoveryConfigurationRequest})
-var sPutDiscoveryConfigurationRequest_discoverySources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoverySources", ID: &i_NonEmptyDiscoverySourceList, Members: &m_NonEmptyDiscoverySourceList, Type: smithy.ShapeTypeList, Ext: &ePutDiscoveryConfigurationRequest_discoverySources})
-var sPutDiscoveryConfigurationRequest_excludedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "excludedResources", ID: &i_ResourceArnList, Members: &m_ResourceArnList, Type: smithy.ShapeTypeList, Ext: &ePutDiscoveryConfigurationRequest_excludedResources})
-var sPutDiscoveryConfigurationRequest_features = smithy.NewStaticSchema(smithy.StaticSchema{Member: "features", ID: &i_DiscoveryFeatureList, Members: &m_DiscoveryFeatureList, Type: smithy.ShapeTypeList, Ext: &ePutDiscoveryConfigurationRequest_features})
-var sPutDiscoveryConfigurationRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &ePutDiscoveryConfigurationRequest_tags})
-var sPutDiscoveryConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDiscoveryConfigurationResponse, Members: &mPutDiscoveryConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutDiscoveryConfigurationResponse})
-var sPutDiscoveryConfigurationResponse_discoveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoveryConfiguration", ID: &iDiscoveryConfigurationData, Members: &mDiscoveryConfigurationData, Type: smithy.ShapeTypeStructure, Ext: &ePutDiscoveryConfigurationResponse_discoveryConfiguration})
-var sPutDiscoveryConfigurationResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &ePutDiscoveryConfigurationResponse_tags})
-var sPutOrganizationDiscoveryConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutOrganizationDiscoveryConfigurationRequest, Members: &mPutOrganizationDiscoveryConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutOrganizationDiscoveryConfigurationRequest})
-var sPutOrganizationDiscoveryConfigurationRequest_discoverySources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoverySources", ID: &i_NonEmptyDiscoverySourceList, Members: &m_NonEmptyDiscoverySourceList, Type: smithy.ShapeTypeList, Ext: &ePutOrganizationDiscoveryConfigurationRequest_discoverySources})
-var sPutOrganizationDiscoveryConfigurationRequest_exclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exclusionFilters", ID: &iDiscoveryExclusionFilters, Members: &mDiscoveryExclusionFilters, Type: smithy.ShapeTypeStructure, Ext: &ePutOrganizationDiscoveryConfigurationRequest_exclusionFilters})
-var sPutOrganizationDiscoveryConfigurationRequest_discoveryFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoveryFilters", ID: &iOrganizationDiscoveryFilters, Members: &mOrganizationDiscoveryFilters, Type: smithy.ShapeTypeUnion, Ext: &ePutOrganizationDiscoveryConfigurationRequest_discoveryFilters})
-var sPutOrganizationDiscoveryConfigurationRequest_features = smithy.NewStaticSchema(smithy.StaticSchema{Member: "features", ID: &i_DiscoveryFeatureList, Members: &m_DiscoveryFeatureList, Type: smithy.ShapeTypeList, Ext: &ePutOrganizationDiscoveryConfigurationRequest_features})
-var sPutOrganizationDiscoveryConfigurationRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &ePutOrganizationDiscoveryConfigurationRequest_tags})
-var sPutOrganizationDiscoveryConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutOrganizationDiscoveryConfigurationResponse, Members: &mPutOrganizationDiscoveryConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutOrganizationDiscoveryConfigurationResponse})
-var sPutOrganizationDiscoveryConfigurationResponse_discoveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "discoveryConfiguration", ID: &iOrganizationDiscoveryConfigurationData, Members: &mOrganizationDiscoveryConfigurationData, Type: smithy.ShapeTypeStructure, Ext: &ePutOrganizationDiscoveryConfigurationResponse_discoveryConfiguration})
-var sPutOrganizationDiscoveryConfigurationResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &ePutOrganizationDiscoveryConfigurationResponse_tags})
-var sPutProductSharingPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutProductSharingPolicyRequest, Members: &mPutProductSharingPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutProductSharingPolicyRequest})
-var sPutProductSharingPolicyRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePutProductSharingPolicyRequest_productId})
-var sPutProductSharingPolicyRequest_policyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDocument", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &ePutProductSharingPolicyRequest_policyDocument})
-var sPutProductSharingPolicyRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &ePutProductSharingPolicyRequest_tags})
-var sStartDiscoveryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDiscoveryRequest, Members: &mStartDiscoveryRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartDiscoveryRequest})
-var sStartDiscoveryRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_StringWithLengthBetween1And1600, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eStartDiscoveryRequest_id})
-var sStopDiscoveryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopDiscoveryRequest, Members: &mStopDiscoveryRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopDiscoveryRequest})
-var sStopDiscoveryRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_StringWithLengthBetween1And1600, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eStopDiscoveryRequest_id})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t69, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdatePortalRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePortalRequest, Members: &mUpdatePortalRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePortalRequest})
-var sUpdatePortalRequest_portalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalId", ID: &i_PortalId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdatePortalRequest_portalId})
-var sUpdatePortalRequest_portalContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalContent", ID: &iPortalContent, Members: &mPortalContent, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePortalRequest_portalContent})
-var sUpdatePortalRequest_endpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointConfiguration", ID: &iEndpointConfigurationRequest, Members: &mEndpointConfigurationRequest, Type: smithy.ShapeTypeUnion, Ext: &eUpdatePortalRequest_endpointConfiguration})
-var sUpdatePortalRequest_authorization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorization", ID: &iAuthorization, Members: &mAuthorization, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePortalRequest_authorization})
-var sUpdatePortalRequest_rumAppMonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rumAppMonitorName", ID: &i_RUMAppMonitorName, Type: smithy.ShapeTypeString, Ext: &eUpdatePortalRequest_rumAppMonitorName})
-var sUpdatePortalRequest_includedProductArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includedProductArns", ID: &i_IncludedProductArns, Members: &m_IncludedProductArns, Type: smithy.ShapeTypeList, Ext: &eUpdatePortalRequest_includedProductArns})
-var sUpdatePortalRequest_logoUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logoUri", ID: &i_LogoUri, Type: smithy.ShapeTypeString, Ext: &eUpdatePortalRequest_logoUri})
-var sUpdatePortalResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePortalResponse, Members: &mUpdatePortalResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePortalResponse})
-var sUpdatePortalResponse_portalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalId", ID: &i_PortalId, Type: smithy.ShapeTypeString, Ext: &eUpdatePortalResponse_portalId})
-var sUpdatePortalResponse_portalArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalArn", ID: &i_PortalArn, Type: smithy.ShapeTypeString, Ext: &eUpdatePortalResponse_portalArn})
-var sUpdatePortalResponse_endpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointConfiguration", ID: &iEndpointConfigurationResponse, Members: &mEndpointConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePortalResponse_endpointConfiguration})
-var sUpdatePortalResponse_authorization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorization", ID: &iAuthorization, Members: &mAuthorization, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePortalResponse_authorization})
-var sUpdatePortalResponse_portalContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalContent", ID: &iPortalContent, Members: &mPortalContent, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePortalResponse_portalContent})
-var sUpdatePortalResponse_includedProductArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includedProductArns", ID: &i_IncludedProductArns, Members: &m_IncludedProductArns, Type: smithy.ShapeTypeList, Ext: &eUpdatePortalResponse_includedProductArns})
-var sUpdatePortalResponse_publishStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishStatus", ID: &iPublishStatus, Members: &mPublishStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePortalResponse_publishStatus})
-var sUpdatePortalResponse_statusException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusException", ID: &iPortalStatusException, Members: &mPortalStatusException, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePortalResponse_statusException})
-var sUpdatePortalResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdatePortalResponse_updatedAt})
-var sUpdatePortalResponse_publishedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdatePortalResponse_publishedAt})
-var sUpdatePortalResponse_publishDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishDescription", ID: &i_PublishDescription, Type: smithy.ShapeTypeString, Ext: &eUpdatePortalResponse_publishDescription})
-var sUpdatePortalResponse_rumAppMonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rumAppMonitorName", ID: &i_RUMAppMonitorName, Type: smithy.ShapeTypeString, Ext: &eUpdatePortalResponse_rumAppMonitorName})
-var sUpdatePortalResponse_preview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preview", ID: &iPreview, Members: &mPreview, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePortalResponse_preview})
-var sUpdatePortalPublishStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePortalPublishStatusRequest, Members: &mUpdatePortalPublishStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePortalPublishStatusRequest})
-var sUpdatePortalPublishStatusRequest_portalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "portalId", ID: &i_PortalId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdatePortalPublishStatusRequest_portalId})
-var sUpdatePortalPublishStatusRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDesiredPublishStatus, Members: &mDesiredPublishStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePortalPublishStatusRequest_status})
-var sUpdatePortalPublishStatusRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_PublishDescription, Type: smithy.ShapeTypeString, Ext: &eUpdatePortalPublishStatusRequest_description})
-var sUpdateProductApiPageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProductApiPageRequest, Members: &mUpdateProductApiPageRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProductApiPageRequest})
-var sUpdateProductApiPageRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateProductApiPageRequest_productId})
-var sUpdateProductApiPageRequest_productApiPageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productApiPageId", ID: &i_ProductApiPageId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateProductApiPageRequest_productApiPageId})
-var sUpdateProductApiPageRequest_displayContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayContent", ID: &iApiPageDisplayContent, Members: &mApiPageDisplayContent, Type: smithy.ShapeTypeUnion, Ext: &eUpdateProductApiPageRequest_displayContent})
-var sUpdateProductApiPageRequest_tryItState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tryItState", ID: &iTryItState, Members: &mTryItState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProductApiPageRequest_tryItState})
-var sUpdateProductApiPageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProductApiPageResponse, Members: &mUpdateProductApiPageResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProductApiPageResponse})
-var sUpdateProductApiPageResponse_productApiPageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productApiPageId", ID: &i_ProductApiPageId, Type: smithy.ShapeTypeString, Ext: &eUpdateProductApiPageResponse_productApiPageId})
-var sUpdateProductApiPageResponse_productApiPageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productApiPageArn", ID: &i_ProductApiPageArn, Type: smithy.ShapeTypeString, Ext: &eUpdateProductApiPageResponse_productApiPageArn})
-var sUpdateProductApiPageResponse_apiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiId", ID: &iApiId, Members: &mApiId, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProductApiPageResponse_apiId})
-var sUpdateProductApiPageResponse_displayContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayContent", ID: &iApiPageDisplayContentResponse, Members: &mApiPageDisplayContentResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProductApiPageResponse_displayContent})
-var sUpdateProductApiPageResponse_tryItState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tryItState", ID: &iTryItState, Members: &mTryItState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProductApiPageResponse_tryItState})
-var sUpdateProductApiPageResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateProductApiPageResponse_updatedAt})
-var sUpdateProductApiPageResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProductApiPageResponse_status})
-var sUpdateProductApiPageResponse_statusException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusException", ID: &iProductApiPageStatusException, Members: &mProductApiPageStatusException, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProductApiPageResponse_statusException})
-var sUpdateProductRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProductRequest, Members: &mUpdateProductRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProductRequest})
-var sUpdateProductRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateProductRequest_productId})
-var sUpdateProductRequest_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_ProductName, Type: smithy.ShapeTypeString, Ext: &eUpdateProductRequest_displayName})
-var sUpdateProductRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ProductDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateProductRequest_description})
-var sUpdateProductRequest_displayOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayOrder", ID: &iDisplayOrder, Members: &mDisplayOrder, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProductRequest_displayOrder})
-var sUpdateProductRequest_apiSelectionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiSelectionConfiguration", ID: &iApiSelectionConfiguration, Members: &mApiSelectionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProductRequest_apiSelectionConfiguration})
-var sUpdateProductResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProductResponse, Members: &mUpdateProductResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProductResponse})
-var sUpdateProductResponse_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Type: smithy.ShapeTypeString, Ext: &eUpdateProductResponse_productId})
-var sUpdateProductResponse_productArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productArn", ID: &i_ProductArn, Type: smithy.ShapeTypeString, Ext: &eUpdateProductResponse_productArn})
-var sUpdateProductResponse_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_ProductName, Type: smithy.ShapeTypeString, Ext: &eUpdateProductResponse_displayName})
-var sUpdateProductResponse_displayOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayOrder", ID: &iDisplayOrder, Members: &mDisplayOrder, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProductResponse_displayOrder})
-var sUpdateProductResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ProductDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateProductResponse_description})
-var sUpdateProductResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateProductResponse_updatedAt})
-var sUpdateProductResponse_apiSelectionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiSelectionConfiguration", ID: &iApiSelectionConfiguration, Members: &mApiSelectionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProductResponse_apiSelectionConfiguration})
-var sUpdateProductResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iProductStatus, Members: &mProductStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProductResponse_status})
-var sUpdateProductResponse_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &iProductFailureReason, Members: &mProductFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProductResponse_failureReason})
-var sUpdateProductPageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProductPageRequest, Members: &mUpdateProductPageRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProductPageRequest})
-var sUpdateProductPageRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ProductId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateProductPageRequest_productId})
-var sUpdateProductPageRequest_productPageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productPageId", ID: &i_ProductPageId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateProductPageRequest_productPageId})
-var sUpdateProductPageRequest_displayContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayContent", ID: &iDisplayContent, Members: &mDisplayContent, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProductPageRequest_displayContent})
-var sUpdateProductPageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProductPageResponse, Members: &mUpdateProductPageResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProductPageResponse})
-var sUpdateProductPageResponse_productPageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productPageId", ID: &i_ProductPageId, Type: smithy.ShapeTypeString, Ext: &eUpdateProductPageResponse_productPageId})
-var sUpdateProductPageResponse_productPageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productPageArn", ID: &i_ProductPageArn, Type: smithy.ShapeTypeString, Ext: &eUpdateProductPageResponse_productPageArn})
-var sUpdateProductPageResponse_displayContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayContent", ID: &iDisplayContent, Members: &mDisplayContent, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProductPageResponse_displayContent})
-var sUpdateProductPageResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateProductPageResponse_updatedAt})
-
-var AssociateManagedApis = &sAssociateManagedApis
-
-var CreateManagedApi = &sCreateManagedApi
-
-var CreatePortal = &sCreatePortal
-
-var CreatePortalPreview = &sCreatePortalPreview
-
-var CreateProduct = &sCreateProduct
-
-var CreateProductApiPage = &sCreateProductApiPage
-
-var CreateProductPage = &sCreateProductPage
-
-var DeleteDiscoveryConfiguration = &sDeleteDiscoveryConfiguration
-
-var DeleteManagedApi = &sDeleteManagedApi
-
-var DeleteOrganizationDiscoveryConfiguration = &sDeleteOrganizationDiscoveryConfiguration
-
-var DeletePortal = &sDeletePortal
-
-var DeleteProduct = &sDeleteProduct
-
-var DeleteProductApiPage = &sDeleteProductApiPage
-
-var DeleteProductPage = &sDeleteProductPage
-
-var DeleteProductSharingPolicy = &sDeleteProductSharingPolicy
-
-var DisassociateManagedApis = &sDisassociateManagedApis
-
-var GetApiInventoryItem = &sGetApiInventoryItem
-
-var GetDiscoveryConfiguration = &sGetDiscoveryConfiguration
-
-var GetManagedApi = &sGetManagedApi
-
-var GetOrganizationDiscoveryConfiguration = &sGetOrganizationDiscoveryConfiguration
-
-var GetPortal = &sGetPortal
-
-var GetProduct = &sGetProduct
-
-var GetProductApiPage = &sGetProductApiPage
-
-var GetProductPage = &sGetProductPage
-
-var GetProductSharingPolicy = &sGetProductSharingPolicy
-
-var ListApiInventoryItems = &sListApiInventoryItems
-
-var ListDiscoveryStatuses = &sListDiscoveryStatuses
-
-var ListManagedApiEvents = &sListManagedApiEvents
-
-var ListManagedApis = &sListManagedApis
-
-var ListPortals = &sListPortals
-
-var ListProductApiPages = &sListProductApiPages
-
-var ListProductPages = &sListProductPages
-
-var ListProducts = &sListProducts
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutDiscoveryConfiguration = &sPutDiscoveryConfiguration
-
-var PutOrganizationDiscoveryConfiguration = &sPutOrganizationDiscoveryConfiguration
-
-var PutProductSharingPolicy = &sPutProductSharingPolicy
-
-var StartDiscovery = &sStartDiscovery
-
-var StopDiscovery = &sStopDiscovery
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdatePortal = &sUpdatePortal
-
-var UpdatePortalPublishStatus = &sUpdatePortalPublishStatus
-
-var UpdateProduct = &sUpdateProduct
-
-var UpdateProductApiPage = &sUpdateProductApiPage
-
-var UpdateProductPage = &sUpdateProductPage
-
-var _APIPortalControlService = &s_APIPortalControlService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AccountId = &s_AccountId
-
-var _AccountIdList = &s_AccountIdList
-var _AccountIdList_member = &s_AccountIdList_member
-
-var ACMManaged = &sACMManaged
-var ACMManaged_domainName = &sACMManaged_domainName
-var ACMManaged_certificateArn = &sACMManaged_certificateArn
-
-var _ApiEndpoint = &s_ApiEndpoint
-
-var ApiId = &sApiId
-var ApiId_identifierParts = &sApiId_identifierParts
-
-var ApiInventoryFilters = &sApiInventoryFilters
-var ApiInventoryFilters_discoverySource = &sApiInventoryFilters_discoverySource
-var ApiInventoryFilters_resourceArn = &sApiInventoryFilters_resourceArn
-
-var ApiInventoryItem = &sApiInventoryItem
-var ApiInventoryItem_method = &sApiInventoryItem_method
-var ApiInventoryItem_host = &sApiInventoryItem_host
-var ApiInventoryItem_port = &sApiInventoryItem_port
-var ApiInventoryItem_path = &sApiInventoryItem_path
-var ApiInventoryItem_accountId = &sApiInventoryItem_accountId
-var ApiInventoryItem_resourceArn = &sApiInventoryItem_resourceArn
-var ApiInventoryItem_region = &sApiInventoryItem_region
-var ApiInventoryItem_discoverySource = &sApiInventoryItem_discoverySource
-var ApiInventoryItem_firstSeen = &sApiInventoryItem_firstSeen
-var ApiInventoryItem_lastSeen = &sApiInventoryItem_lastSeen
-var ApiInventoryItem_visibility = &sApiInventoryItem_visibility
-var ApiInventoryItem_wafStatus = &sApiInventoryItem_wafStatus
-var ApiInventoryItem_classification = &sApiInventoryItem_classification
-var ApiInventoryItem_managedBy = &sApiInventoryItem_managedBy
-var ApiInventoryItem_workloads = &sApiInventoryItem_workloads
-
-var ApiInventoryItemDetail = &sApiInventoryItemDetail
-var ApiInventoryItemDetail_method = &sApiInventoryItemDetail_method
-var ApiInventoryItemDetail_host = &sApiInventoryItemDetail_host
-var ApiInventoryItemDetail_port = &sApiInventoryItemDetail_port
-var ApiInventoryItemDetail_path = &sApiInventoryItemDetail_path
-var ApiInventoryItemDetail_accountId = &sApiInventoryItemDetail_accountId
-var ApiInventoryItemDetail_resourceArn = &sApiInventoryItemDetail_resourceArn
-var ApiInventoryItemDetail_region = &sApiInventoryItemDetail_region
-var ApiInventoryItemDetail_discoverySource = &sApiInventoryItemDetail_discoverySource
-var ApiInventoryItemDetail_visibility = &sApiInventoryItemDetail_visibility
-var ApiInventoryItemDetail_wafStatus = &sApiInventoryItemDetail_wafStatus
-var ApiInventoryItemDetail_classification = &sApiInventoryItemDetail_classification
-var ApiInventoryItemDetail_managedBy = &sApiInventoryItemDetail_managedBy
-var ApiInventoryItemDetail_workloads = &sApiInventoryItemDetail_workloads
-var ApiInventoryItemDetail_managedApiId = &sApiInventoryItemDetail_managedApiId
-
-var _ApiInventoryItemList = &s_ApiInventoryItemList
-var _ApiInventoryItemList_member = &s_ApiInventoryItemList_member
-
-var _ApiPageBody = &s_ApiPageBody
-
-var ApiPageDisplayContent = &sApiPageDisplayContent
-var ApiPageDisplayContent_none = &sApiPageDisplayContent_none
-var ApiPageDisplayContent_overrides = &sApiPageDisplayContent_overrides
-
-var ApiPageDisplayContentResponse = &sApiPageDisplayContentResponse
-var ApiPageDisplayContentResponse_operationName = &sApiPageDisplayContentResponse_operationName
-var ApiPageDisplayContentResponse_apiUrl = &sApiPageDisplayContentResponse_apiUrl
-var ApiPageDisplayContentResponse_body = &sApiPageDisplayContentResponse_body
-
-var ApiSelectionConfiguration = &sApiSelectionConfiguration
-var ApiSelectionConfiguration_apiSelectionMode = &sApiSelectionConfiguration_apiSelectionMode
-var ApiSelectionConfiguration_ruleFilters = &sApiSelectionConfiguration_ruleFilters
-
-var ApiSelectionMode = &sApiSelectionMode
-var ApiSelectionMode_CUSTOM = &sApiSelectionMode_CUSTOM
-var ApiSelectionMode_RULE_BASED = &sApiSelectionMode_RULE_BASED
-
-var ApiSignature = &sApiSignature
-var ApiSignature_resourceArn = &sApiSignature_resourceArn
-var ApiSignature_method = &sApiSignature_method
-var ApiSignature_hostname = &sApiSignature_hostname
-var ApiSignature_port = &sApiSignature_port
-var ApiSignature_path = &sApiSignature_path
-
-var _AppClientId = &s_AppClientId
-
-var Authorization = &sAuthorization
-var Authorization_authorizationConfig = &sAuthorization_authorizationConfig
-var Authorization_fineGrainedAccessControl = &sAuthorization_fineGrainedAccessControl
-
-var AuthorizationConfig = &sAuthorizationConfig
-var AuthorizationConfig_none = &sAuthorizationConfig_none
-var AuthorizationConfig_cognitoConfig = &sAuthorizationConfig_cognitoConfig
-
-var BadRequestException = &sBadRequestException
-var BadRequestException_message = &sBadRequestException_message
-
-var _CertificateArn = &s_CertificateArn
-
-var Classification = &sClassification
-var Classification_SHADOW = &sClassification_SHADOW
-var Classification_MANAGED = &sClassification_MANAGED
-var Classification_MANAGED_ZOMBIE = &sClassification_MANAGED_ZOMBIE
-var Classification_MANAGED_ORPHANED = &sClassification_MANAGED_ORPHANED
-
-var CognitoConfig = &sCognitoConfig
-var CognitoConfig_userPoolArn = &sCognitoConfig_userPoolArn
-var CognitoConfig_appClientId = &sCognitoConfig_appClientId
-var CognitoConfig_userPoolDomain = &sCognitoConfig_userPoolDomain
-var CognitoConfig_identityPoolId = &sCognitoConfig_identityPoolId
-
-var _Color = &s_Color
-
-var Confidence = &sConfidence
-var Confidence_LOW = &sConfidence_LOW
-var Confidence_MEDIUM = &sConfidence_MEDIUM
-var Confidence_HIGH = &sConfidence_HIGH
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var _Contents = &s_Contents
-var _Contents_member = &s_Contents_member
-
-var CustomColors = &sCustomColors
-var CustomColors_backgroundColor = &sCustomColors_backgroundColor
-var CustomColors_navigationColor = &sCustomColors_navigationColor
-var CustomColors_headerColor = &sCustomColors_headerColor
-var CustomColors_textColor = &sCustomColors_textColor
-var CustomColors_accentColor = &sCustomColors_accentColor
-var CustomColors_errorValidationColor = &sCustomColors_errorValidationColor
-
-var DesiredPublishStatus = &sDesiredPublishStatus
-var DesiredPublishStatus_PUBLISHED = &sDesiredPublishStatus_PUBLISHED
-var DesiredPublishStatus_DISABLED = &sDesiredPublishStatus_DISABLED
-
-var _DiscoveryConfigurationArn = &s_DiscoveryConfigurationArn
-
-var DiscoveryConfigurationData = &sDiscoveryConfigurationData
-var DiscoveryConfigurationData_arn = &sDiscoveryConfigurationData_arn
-var DiscoveryConfigurationData_status = &sDiscoveryConfigurationData_status
-var DiscoveryConfigurationData_discoverySources = &sDiscoveryConfigurationData_discoverySources
-var DiscoveryConfigurationData_excludedResources = &sDiscoveryConfigurationData_excludedResources
-var DiscoveryConfigurationData_features = &sDiscoveryConfigurationData_features
-var DiscoveryConfigurationData_createdAt = &sDiscoveryConfigurationData_createdAt
-var DiscoveryConfigurationData_updatedAt = &sDiscoveryConfigurationData_updatedAt
-
-var DiscoveryConfigurationStatus = &sDiscoveryConfigurationStatus
-var DiscoveryConfigurationStatus_DISABLED = &sDiscoveryConfigurationStatus_DISABLED
-var DiscoveryConfigurationStatus_ENABLED = &sDiscoveryConfigurationStatus_ENABLED
-var DiscoveryConfigurationStatus_UPDATING = &sDiscoveryConfigurationStatus_UPDATING
-
-var DiscoveryExclusionFilters = &sDiscoveryExclusionFilters
-var DiscoveryExclusionFilters_organizationalUnitIds = &sDiscoveryExclusionFilters_organizationalUnitIds
-var DiscoveryExclusionFilters_accountIds = &sDiscoveryExclusionFilters_accountIds
-var DiscoveryExclusionFilters_resourceArns = &sDiscoveryExclusionFilters_resourceArns
-
-var DiscoveryFailureReason = &sDiscoveryFailureReason
-var DiscoveryFailureReason_ACCESS_DENIED = &sDiscoveryFailureReason_ACCESS_DENIED
-var DiscoveryFailureReason_DEPENDENCY_ERROR = &sDiscoveryFailureReason_DEPENDENCY_ERROR
-var DiscoveryFailureReason_THROTTLED = &sDiscoveryFailureReason_THROTTLED
-var DiscoveryFailureReason_INVALID_CONFIGURATION = &sDiscoveryFailureReason_INVALID_CONFIGURATION
-var DiscoveryFailureReason_INTERNAL_ERROR = &sDiscoveryFailureReason_INTERNAL_ERROR
-
-var DiscoveryFeature = &sDiscoveryFeature
-var DiscoveryFeature_AI_DISCOVERY = &sDiscoveryFeature_AI_DISCOVERY
-
-var _DiscoveryFeatureList = &s_DiscoveryFeatureList
-var _DiscoveryFeatureList_member = &s_DiscoveryFeatureList_member
-
-var DiscoveryInclusionFilters = &sDiscoveryInclusionFilters
-var DiscoveryInclusionFilters_organizationalUnitIds = &sDiscoveryInclusionFilters_organizationalUnitIds
-var DiscoveryInclusionFilters_accountIds = &sDiscoveryInclusionFilters_accountIds
-
-var DiscoverySource = &sDiscoverySource
-var DiscoverySource_API_GATEWAY = &sDiscoverySource_API_GATEWAY
-var DiscoverySource_ELB = &sDiscoverySource_ELB
-var DiscoverySource_CLOUDFRONT = &sDiscoverySource_CLOUDFRONT
-
-var _DiscoverySourceList = &s_DiscoverySourceList
-var _DiscoverySourceList_member = &s_DiscoverySourceList_member
-
-var DiscoveryStatus = &sDiscoveryStatus
-var DiscoveryStatus_accountId = &sDiscoveryStatus_accountId
-var DiscoveryStatus_discoverySource = &sDiscoveryStatus_discoverySource
-var DiscoveryStatus_status = &sDiscoveryStatus_status
-var DiscoveryStatus_failureReason = &sDiscoveryStatus_failureReason
-
-var _DiscoveryStatusList = &s_DiscoveryStatusList
-var _DiscoveryStatusList_member = &s_DiscoveryStatusList_member
-
-var DiscoveryStatusValue = &sDiscoveryStatusValue
-var DiscoveryStatusValue_STOPPED = &sDiscoveryStatusValue_STOPPED
-var DiscoveryStatusValue_PROVISIONING = &sDiscoveryStatusValue_PROVISIONING
-var DiscoveryStatusValue_RUNNING = &sDiscoveryStatusValue_RUNNING
-var DiscoveryStatusValue_FAILED = &sDiscoveryStatusValue_FAILED
-
-var DisplayContent = &sDisplayContent
-var DisplayContent_title = &sDisplayContent_title
-var DisplayContent_body = &sDisplayContent_body
-
-var DisplayContentOverrides = &sDisplayContentOverrides
-var DisplayContentOverrides_operationName = &sDisplayContentOverrides_operationName
-var DisplayContentOverrides_apiUrl = &sDisplayContentOverrides_apiUrl
-var DisplayContentOverrides_body = &sDisplayContentOverrides_body
-
-var DisplayOrder = &sDisplayOrder
-var DisplayOrder_overviewPageArn = &sDisplayOrder_overviewPageArn
-var DisplayOrder_productPageArns = &sDisplayOrder_productPageArns
-var DisplayOrder_contents = &sDisplayOrder_contents
-
-var EndpointConfigurationRequest = &sEndpointConfigurationRequest
-var EndpointConfigurationRequest_none = &sEndpointConfigurationRequest_none
-var EndpointConfigurationRequest_acmManaged = &sEndpointConfigurationRequest_acmManaged
-
-var EndpointConfigurationResponse = &sEndpointConfigurationResponse
-var EndpointConfigurationResponse_domainName = &sEndpointConfigurationResponse_domainName
-var EndpointConfigurationResponse_certificateArn = &sEndpointConfigurationResponse_certificateArn
-var EndpointConfigurationResponse_portalDomainHostedZoneId = &sEndpointConfigurationResponse_portalDomainHostedZoneId
-var EndpointConfigurationResponse_portalDefaultDomainName = &sEndpointConfigurationResponse_portalDefaultDomainName
-
-var _EventId = &s_EventId
-
-var EventStatus = &sEventStatus
-var EventStatus_EVENT_STARTED = &sEventStatus_EVENT_STARTED
-var EventStatus_EVENT_IN_PROGRESS = &sEventStatus_EVENT_IN_PROGRESS
-var EventStatus_EVENT_ENDED = &sEventStatus_EVENT_ENDED
-
-var EventType = &sEventType
-var EventType_WAF_API_SECURITY = &sEventType_WAF_API_SECURITY
-
-var FailedItemErrorCode = &sFailedItemErrorCode
-var FailedItemErrorCode_MANAGED_API_NOT_FOUND = &sFailedItemErrorCode_MANAGED_API_NOT_FOUND
-var FailedItemErrorCode_INTERNAL_ERROR = &sFailedItemErrorCode_INTERNAL_ERROR
-
-var FailedManagedApiItem = &sFailedManagedApiItem
-var FailedManagedApiItem_managedApiId = &sFailedManagedApiItem_managedApiId
-var FailedManagedApiItem_errorCode = &sFailedManagedApiItem_errorCode
-var FailedManagedApiItem_errorMessage = &sFailedManagedApiItem_errorMessage
-
-var _FailedManagedApiItemList = &s_FailedManagedApiItemList
-var _FailedManagedApiItemList_member = &s_FailedManagedApiItemList_member
-
-var FindingReason = &sFindingReason
-var FindingReason_AUTHENTICATION_NOT_CONFIGURED = &sFindingReason_AUTHENTICATION_NOT_CONFIGURED
-var FindingReason_REQUEST_VALIDATION_NOT_ENABLED = &sFindingReason_REQUEST_VALIDATION_NOT_ENABLED
-var FindingReason_API_KEY_NOT_CONFIGURED = &sFindingReason_API_KEY_NOT_CONFIGURED
-var FindingReason_THROTTLING_NOT_ENABLED = &sFindingReason_THROTTLING_NOT_ENABLED
-var FindingReason_THROTTLING_RATE_LIMIT_NOT_SET = &sFindingReason_THROTTLING_RATE_LIMIT_NOT_SET
-var FindingReason_THROTTLING_BURST_LIMIT_NOT_SET = &sFindingReason_THROTTLING_BURST_LIMIT_NOT_SET
-var FindingReason_RESPONSE_CACHING_NOT_ENABLED = &sFindingReason_RESPONSE_CACHING_NOT_ENABLED
-var FindingReason_STAGE_WAF_NOT_ASSOCIATED = &sFindingReason_STAGE_WAF_NOT_ASSOCIATED
-var FindingReason_STAGE_ACCESS_LOGGING_NOT_ENABLED = &sFindingReason_STAGE_ACCESS_LOGGING_NOT_ENABLED
-var FindingReason_PRIVATE_API_RESOURCE_POLICY_MISSING = &sFindingReason_PRIVATE_API_RESOURCE_POLICY_MISSING
-var FindingReason_REST_API_TLS_BELOW_1_2 = &sFindingReason_REST_API_TLS_BELOW_1_2
-var FindingReason_LOAD_BALANCER_WAF_NOT_ASSOCIATED = &sFindingReason_LOAD_BALANCER_WAF_NOT_ASSOCIATED
-var FindingReason_LISTENER_TLS_BELOW_1_2 = &sFindingReason_LISTENER_TLS_BELOW_1_2
-var FindingReason_DISTRIBUTION_TLS_BELOW_1_2 = &sFindingReason_DISTRIBUTION_TLS_BELOW_1_2
-var FindingReason_DISTRIBUTION_WAF_NOT_ASSOCIATED = &sFindingReason_DISTRIBUTION_WAF_NOT_ASSOCIATED
-var FindingReason_DISTRIBUTION_SERVES_PLAINTEXT_HTTP = &sFindingReason_DISTRIBUTION_SERVES_PLAINTEXT_HTTP
-var FindingReason_DISTRIBUTION_ACCESS_LOGGING_NOT_ENABLED = &sFindingReason_DISTRIBUTION_ACCESS_LOGGING_NOT_ENABLED
-var FindingReason_GEO_RESTRICTION_NOT_CONFIGURED = &sFindingReason_GEO_RESTRICTION_NOT_CONFIGURED
-var FindingReason_UNKNOWN = &sFindingReason_UNKNOWN
-
-var FineGrainedAccessControl = &sFineGrainedAccessControl
-var FineGrainedAccessControl_ENABLED = &sFineGrainedAccessControl_ENABLED
-var FineGrainedAccessControl_DISABLED = &sFineGrainedAccessControl_DISABLED
-
-var _Host = &s_Host
-
-var _HostedZoneId = &s_HostedZoneId
-
-var HttpMethod = &sHttpMethod
-var HttpMethod_GET = &sHttpMethod_GET
-var HttpMethod_POST = &sHttpMethod_POST
-var HttpMethod_PUT = &sHttpMethod_PUT
-var HttpMethod_DELETE = &sHttpMethod_DELETE
-var HttpMethod_PATCH = &sHttpMethod_PATCH
-var HttpMethod_ANY = &sHttpMethod_ANY
-var HttpMethod_HEAD = &sHttpMethod_HEAD
-var HttpMethod_OPTIONS = &sHttpMethod_OPTIONS
-
-var IdentifierParts = &sIdentifierParts
-var IdentifierParts_path = &sIdentifierParts_path
-var IdentifierParts_method = &sIdentifierParts_method
-var IdentifierParts_resourceArn = &sIdentifierParts_resourceArn
-
-var _IdentityPoolId = &s_IdentityPoolId
-
-var _IncludedProductArns = &s_IncludedProductArns
-var _IncludedProductArns_member = &s_IncludedProductArns_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_message = &sLimitExceededException_message
-
-var _LogoUri = &s_LogoUri
-
-var _ManagedApiArn = &s_ManagedApiArn
-
-var _ManagedApiEventMaxResults = &s_ManagedApiEventMaxResults
-
-var ManagedApiEventSummary = &sManagedApiEventSummary
-var ManagedApiEventSummary_eventId = &sManagedApiEventSummary_eventId
-var ManagedApiEventSummary_eventType = &sManagedApiEventSummary_eventType
-var ManagedApiEventSummary_status = &sManagedApiEventSummary_status
-var ManagedApiEventSummary_wafApiSecurityEventDetail = &sManagedApiEventSummary_wafApiSecurityEventDetail
-var ManagedApiEventSummary_startedAt = &sManagedApiEventSummary_startedAt
-var ManagedApiEventSummary_endedAt = &sManagedApiEventSummary_endedAt
-var ManagedApiEventSummary_updatedAt = &sManagedApiEventSummary_updatedAt
-
-var _ManagedApiEventSummaryList = &s_ManagedApiEventSummaryList
-var _ManagedApiEventSummaryList_member = &s_ManagedApiEventSummaryList_member
-
-var ManagedApiFinding = &sManagedApiFinding
-var ManagedApiFinding_postureId = &sManagedApiFinding_postureId
-var ManagedApiFinding_postureStatus = &sManagedApiFinding_postureStatus
-var ManagedApiFinding_reason = &sManagedApiFinding_reason
-var ManagedApiFinding_updatedAt = &sManagedApiFinding_updatedAt
-
-var _ManagedApiFindingList = &s_ManagedApiFindingList
-var _ManagedApiFindingList_member = &s_ManagedApiFindingList_member
-
-var _ManagedApiId = &s_ManagedApiId
-
-var _ManagedApiIdList = &s_ManagedApiIdList
-var _ManagedApiIdList_member = &s_ManagedApiIdList_member
-
-var _ManagedApiList = &s_ManagedApiList
-var _ManagedApiList_member = &s_ManagedApiList_member
-
-var ManagedApiSummary = &sManagedApiSummary
-var ManagedApiSummary_managedApiId = &sManagedApiSummary_managedApiId
-var ManagedApiSummary_managedApiArn = &sManagedApiSummary_managedApiArn
-var ManagedApiSummary_apiSignature = &sManagedApiSummary_apiSignature
-var ManagedApiSummary_createdAt = &sManagedApiSummary_createdAt
-var ManagedApiSummary_updatedAt = &sManagedApiSummary_updatedAt
-
-var ManagedBy = &sManagedBy
-var ManagedBy_SELF = &sManagedBy_SELF
-var ManagedBy_ORGANIZATION = &sManagedBy_ORGANIZATION
-
-var _MaxResults = &s_MaxResults
-
-var _Message = &s_Message
-
-var _Method = &s_Method
-
-var _NextToken = &s_NextToken
-
-var None = &sNone
-
-var _NonEmptyDiscoverySourceList = &s_NonEmptyDiscoverySourceList
-var _NonEmptyDiscoverySourceList_member = &s_NonEmptyDiscoverySourceList_member
-
-var _OperationName = &s_OperationName
-
-var _OrganizationalUnitId = &s_OrganizationalUnitId
-
-var _OrganizationalUnitIdList = &s_OrganizationalUnitIdList
-var _OrganizationalUnitIdList_member = &s_OrganizationalUnitIdList_member
-
-var OrganizationDiscoveryConfigurationData = &sOrganizationDiscoveryConfigurationData
-var OrganizationDiscoveryConfigurationData_arn = &sOrganizationDiscoveryConfigurationData_arn
-var OrganizationDiscoveryConfigurationData_status = &sOrganizationDiscoveryConfigurationData_status
-var OrganizationDiscoveryConfigurationData_discoverySources = &sOrganizationDiscoveryConfigurationData_discoverySources
-var OrganizationDiscoveryConfigurationData_exclusionFilters = &sOrganizationDiscoveryConfigurationData_exclusionFilters
-var OrganizationDiscoveryConfigurationData_discoveryFilters = &sOrganizationDiscoveryConfigurationData_discoveryFilters
-var OrganizationDiscoveryConfigurationData_features = &sOrganizationDiscoveryConfigurationData_features
-var OrganizationDiscoveryConfigurationData_createdAt = &sOrganizationDiscoveryConfigurationData_createdAt
-var OrganizationDiscoveryConfigurationData_updatedAt = &sOrganizationDiscoveryConfigurationData_updatedAt
-
-var OrganizationDiscoveryFilters = &sOrganizationDiscoveryFilters
-var OrganizationDiscoveryFilters_exclusionFilters = &sOrganizationDiscoveryFilters_exclusionFilters
-var OrganizationDiscoveryFilters_inclusionFilters = &sOrganizationDiscoveryFilters_inclusionFilters
-
-var _OrgDiscoveryConfigurationArn = &s_OrgDiscoveryConfigurationArn
-
-var _PageBody = &s_PageBody
-
-var _PageTitle = &s_PageTitle
-
-var _Path = &s_Path
-
-var _PolicyDocument = &s_PolicyDocument
-
-var _PortalArn = &s_PortalArn
-
-var PortalContent = &sPortalContent
-var PortalContent_displayName = &sPortalContent_displayName
-var PortalContent_description = &sPortalContent_description
-var PortalContent_theme = &sPortalContent_theme
-
-var _PortalDescription = &s_PortalDescription
-
-var _PortalDomainName = &s_PortalDomainName
-
-var _PortalId = &s_PortalId
-
-var _PortalList = &s_PortalList
-var _PortalList_member = &s_PortalList_member
-
-var _PortalName = &s_PortalName
-
-var PortalStatusException = &sPortalStatusException
-var PortalStatusException_exception = &sPortalStatusException_exception
-var PortalStatusException_message = &sPortalStatusException_message
-
-var PortalStatusExceptionType = &sPortalStatusExceptionType
-var PortalStatusExceptionType_INTERNAL_FAILURE = &sPortalStatusExceptionType_INTERNAL_FAILURE
-var PortalStatusExceptionType_UNSHARED_PRODUCT_EXCEPTION = &sPortalStatusExceptionType_UNSHARED_PRODUCT_EXCEPTION
-var PortalStatusExceptionType_CLOUDFRONT_DOMAIN_IN_USE = &sPortalStatusExceptionType_CLOUDFRONT_DOMAIN_IN_USE
-var PortalStatusExceptionType_MISSING_CLOUDFRONT_PERMISSIONS = &sPortalStatusExceptionType_MISSING_CLOUDFRONT_PERMISSIONS
-
-var PortalSummary = &sPortalSummary
-var PortalSummary_portalId = &sPortalSummary_portalId
-var PortalSummary_portalArn = &sPortalSummary_portalArn
-var PortalSummary_endpointConfiguration = &sPortalSummary_endpointConfiguration
-var PortalSummary_authorization = &sPortalSummary_authorization
-var PortalSummary_portalContent = &sPortalSummary_portalContent
-var PortalSummary_includedProductArns = &sPortalSummary_includedProductArns
-var PortalSummary_publishStatus = &sPortalSummary_publishStatus
-var PortalSummary_statusException = &sPortalSummary_statusException
-var PortalSummary_updatedAt = &sPortalSummary_updatedAt
-var PortalSummary_publishedAt = &sPortalSummary_publishedAt
-var PortalSummary_publishDescription = &sPortalSummary_publishDescription
-var PortalSummary_rumAppMonitorName = &sPortalSummary_rumAppMonitorName
-var PortalSummary_preview = &sPortalSummary_preview
-
-var PortalTheme = &sPortalTheme
-var PortalTheme_customColors = &sPortalTheme_customColors
-var PortalTheme_logoUploadedAt = &sPortalTheme_logoUploadedAt
-
-var PostureStatus = &sPostureStatus
-var PostureStatus_TRUE = &sPostureStatus_TRUE
-var PostureStatus_FALSE = &sPostureStatus_FALSE
-var PostureStatus_NOT_APPLICABLE = &sPostureStatus_NOT_APPLICABLE
-var PostureStatus_INSUFFICIENT_DATA = &sPostureStatus_INSUFFICIENT_DATA
-
-var Preview = &sPreview
-var Preview_previewStatus = &sPreview_previewStatus
-var Preview_statusException = &sPreview_statusException
-var Preview_previewUrl = &sPreview_previewUrl
-
-var PreviewStatus = &sPreviewStatus
-var PreviewStatus_PREVIEW_IN_PROGRESS = &sPreviewStatus_PREVIEW_IN_PROGRESS
-var PreviewStatus_PREVIEW_FAILED = &sPreviewStatus_PREVIEW_FAILED
-var PreviewStatus_PREVIEW_READY = &sPreviewStatus_PREVIEW_READY
-
-var _ProductApiPageArn = &s_ProductApiPageArn
-
-var _ProductApiPageArnList = &s_ProductApiPageArnList
-var _ProductApiPageArnList_member = &s_ProductApiPageArnList_member
-
-var _ProductApiPageId = &s_ProductApiPageId
-
-var _ProductApiPageList = &s_ProductApiPageList
-var _ProductApiPageList_member = &s_ProductApiPageList_member
-
-var ProductApiPageStatusException = &sProductApiPageStatusException
-var ProductApiPageStatusException_exception = &sProductApiPageStatusException_exception
-var ProductApiPageStatusException_message = &sProductApiPageStatusException_message
-
-var ProductApiPageStatusExceptionType = &sProductApiPageStatusExceptionType
-var ProductApiPageStatusExceptionType_INTERNAL_FAILURE = &sProductApiPageStatusExceptionType_INTERNAL_FAILURE
-var ProductApiPageStatusExceptionType_RESOURCE_DELETED = &sProductApiPageStatusExceptionType_RESOURCE_DELETED
-var ProductApiPageStatusExceptionType_MEMBER_LEFT_ORG = &sProductApiPageStatusExceptionType_MEMBER_LEFT_ORG
-
-var ProductApiPageSummaryNoBody = &sProductApiPageSummaryNoBody
-var ProductApiPageSummaryNoBody_productApiPageId = &sProductApiPageSummaryNoBody_productApiPageId
-var ProductApiPageSummaryNoBody_productApiPageArn = &sProductApiPageSummaryNoBody_productApiPageArn
-var ProductApiPageSummaryNoBody_apiId = &sProductApiPageSummaryNoBody_apiId
-var ProductApiPageSummaryNoBody_operationName = &sProductApiPageSummaryNoBody_operationName
-var ProductApiPageSummaryNoBody_apiUrl = &sProductApiPageSummaryNoBody_apiUrl
-var ProductApiPageSummaryNoBody_tryItState = &sProductApiPageSummaryNoBody_tryItState
-var ProductApiPageSummaryNoBody_updatedAt = &sProductApiPageSummaryNoBody_updatedAt
-var ProductApiPageSummaryNoBody_status = &sProductApiPageSummaryNoBody_status
-var ProductApiPageSummaryNoBody_statusException = &sProductApiPageSummaryNoBody_statusException
-
-var _ProductArn = &s_ProductArn
-
-var _ProductDescription = &s_ProductDescription
-
-var ProductFailureReason = &sProductFailureReason
-var ProductFailureReason_API_PAGE_ATTACHED = &sProductFailureReason_API_PAGE_ATTACHED
-var ProductFailureReason_EVALUATION_ERROR = &sProductFailureReason_EVALUATION_ERROR
-
-var _ProductId = &s_ProductId
-
-var _ProductList = &s_ProductList
-var _ProductList_member = &s_ProductList_member
-
-var _ProductName = &s_ProductName
-
-var _ProductPageArn = &s_ProductPageArn
-
-var _ProductPageArnList = &s_ProductPageArnList
-var _ProductPageArnList_member = &s_ProductPageArnList_member
-
-var _ProductPageId = &s_ProductPageId
-
-var _ProductPageList = &s_ProductPageList
-var _ProductPageList_member = &s_ProductPageList_member
-
-var ProductPageSummaryNoBody = &sProductPageSummaryNoBody
-var ProductPageSummaryNoBody_productPageId = &sProductPageSummaryNoBody_productPageId
-var ProductPageSummaryNoBody_productPageArn = &sProductPageSummaryNoBody_productPageArn
-var ProductPageSummaryNoBody_pageTitle = &sProductPageSummaryNoBody_pageTitle
-var ProductPageSummaryNoBody_updatedAt = &sProductPageSummaryNoBody_updatedAt
-
-var ProductStatus = &sProductStatus
-var ProductStatus_ACTIVE = &sProductStatus_ACTIVE
-var ProductStatus_IN_PROGRESS = &sProductStatus_IN_PROGRESS
-var ProductStatus_FAILED = &sProductStatus_FAILED
-
-var ProductSummary = &sProductSummary
-var ProductSummary_productId = &sProductSummary_productId
-var ProductSummary_productArn = &sProductSummary_productArn
-var ProductSummary_displayName = &sProductSummary_displayName
-var ProductSummary_description = &sProductSummary_description
-var ProductSummary_updatedAt = &sProductSummary_updatedAt
-var ProductSummary_apiSelectionConfiguration = &sProductSummary_apiSelectionConfiguration
-var ProductSummary_status = &sProductSummary_status
-var ProductSummary_failureReason = &sProductSummary_failureReason
-
-var _PublishDescription = &s_PublishDescription
-
-var PublishStatus = &sPublishStatus
-var PublishStatus_PUBLISHED = &sPublishStatus_PUBLISHED
-var PublishStatus_PUBLISH_IN_PROGRESS = &sPublishStatus_PUBLISH_IN_PROGRESS
-var PublishStatus_PUBLISH_FAILED = &sPublishStatus_PUBLISH_FAILED
-var PublishStatus_DISABLE_IN_PROGRESS = &sPublishStatus_DISABLE_IN_PROGRESS
-var PublishStatus_DISABLE_FAILED = &sPublishStatus_DISABLE_FAILED
-var PublishStatus_DISABLED = &sPublishStatus_DISABLED
-
-var _ResourceArn = &s_ResourceArn
-
-var _ResourceArnList = &s_ResourceArnList
-var _ResourceArnList_member = &s_ResourceArnList_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var ResourceOwner = &sResourceOwner
-var ResourceOwner_ALL = &sResourceOwner_ALL
-var ResourceOwner_SELF = &sResourceOwner_SELF
-var ResourceOwner_OTHER_ACCOUNTS = &sResourceOwner_OTHER_ACCOUNTS
-
-var RuleFilter = &sRuleFilter
-var RuleFilter_key = &sRuleFilter_key
-var RuleFilter_values = &sRuleFilter_values
-
-var RuleFilterKey = &sRuleFilterKey
-var RuleFilterKey_RESOURCE_ARN = &sRuleFilterKey_RESOURCE_ARN
-var RuleFilterKey_HOST = &sRuleFilterKey_HOST
-var RuleFilterKey_METHOD = &sRuleFilterKey_METHOD
-var RuleFilterKey_PATH = &sRuleFilterKey_PATH
-var RuleFilterKey_PORT = &sRuleFilterKey_PORT
-var RuleFilterKey_ACCOUNT = &sRuleFilterKey_ACCOUNT
-
-var _RuleFilterList = &s_RuleFilterList
-var _RuleFilterList_member = &s_RuleFilterList_member
-
-var _RuleFilterValue = &s_RuleFilterValue
-
-var _RuleFilterValueList = &s_RuleFilterValueList
-var _RuleFilterValueList_member = &s_RuleFilterValueList_member
-
-var _RUMAppMonitorName = &s_RUMAppMonitorName
-
-var Section = &sSection
-var Section_sectionName = &sSection_sectionName
-var Section_productApiPageArns = &sSection_productApiPageArns
-
-var Status = &sStatus
-var Status_AVAILABLE = &sStatus_AVAILABLE
-var Status_IN_PROGRESS = &sStatus_IN_PROGRESS
-var Status_FAILED = &sStatus_FAILED
-
-var _StringWithLengthBetween1And1600 = &s_StringWithLengthBetween1And1600
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var _TagValue = &s_TagValue
-
-var _ThreatCategory = &s_ThreatCategory
-
-var _ThreatLabel = &s_ThreatLabel
-
-var TryItState = &sTryItState
-var TryItState_ENABLED = &sTryItState_ENABLED
-var TryItState_DISABLED = &sTryItState_DISABLED
-
-var _UserPoolArn = &s_UserPoolArn
-
-var _UserPoolDomain = &s_UserPoolDomain
-
-var Visibility = &sVisibility
-var Visibility_PUBLIC = &sVisibility_PUBLIC
-var Visibility_PRIVATE = &sVisibility_PRIVATE
-
-var WafApiSecurityEventDetail = &sWafApiSecurityEventDetail
-var WafApiSecurityEventDetail_label = &sWafApiSecurityEventDetail_label
-var WafApiSecurityEventDetail_category = &sWafApiSecurityEventDetail_category
-var WafApiSecurityEventDetail_confidence = &sWafApiSecurityEventDetail_confidence
-var WafApiSecurityEventDetail_webAclArn = &sWafApiSecurityEventDetail_webAclArn
-
-var WafStatus = &sWafStatus
-var WafStatus_ENABLED = &sWafStatus_ENABLED
-var WafStatus_DISABLED = &sWafStatus_DISABLED
-
-var _WebAclArn = &s_WebAclArn
-
-var Workload = &sWorkload
-var Workload_MCP = &sWorkload_MCP
-var Workload_LLM = &sWorkload_LLM
-var Workload_A2A = &sWorkload_A2A
-
-var _WorkloadList = &s_WorkloadList
-var _WorkloadList_member = &s_WorkloadList_member
-
-var AssociateManagedApisRequest = &sAssociateManagedApisRequest
-var AssociateManagedApisRequest_productId = &sAssociateManagedApisRequest_productId
-var AssociateManagedApisRequest_managedApiIds = &sAssociateManagedApisRequest_managedApiIds
-
-var AssociateManagedApisResponse = &sAssociateManagedApisResponse
-var AssociateManagedApisResponse_failedItems = &sAssociateManagedApisResponse_failedItems
-
-var CreateManagedApiRequest = &sCreateManagedApiRequest
-var CreateManagedApiRequest_apiSignature = &sCreateManagedApiRequest_apiSignature
-var CreateManagedApiRequest_tags = &sCreateManagedApiRequest_tags
-
-var CreateManagedApiResponse = &sCreateManagedApiResponse
-var CreateManagedApiResponse_managedApiId = &sCreateManagedApiResponse_managedApiId
-var CreateManagedApiResponse_managedApiArn = &sCreateManagedApiResponse_managedApiArn
-var CreateManagedApiResponse_apiSignature = &sCreateManagedApiResponse_apiSignature
-var CreateManagedApiResponse_createdAt = &sCreateManagedApiResponse_createdAt
-var CreateManagedApiResponse_updatedAt = &sCreateManagedApiResponse_updatedAt
-var CreateManagedApiResponse_tags = &sCreateManagedApiResponse_tags
-
-var CreatePortalRequest = &sCreatePortalRequest
-var CreatePortalRequest_portalContent = &sCreatePortalRequest_portalContent
-var CreatePortalRequest_endpointConfiguration = &sCreatePortalRequest_endpointConfiguration
-var CreatePortalRequest_authorization = &sCreatePortalRequest_authorization
-var CreatePortalRequest_includedProductArns = &sCreatePortalRequest_includedProductArns
-var CreatePortalRequest_logoUri = &sCreatePortalRequest_logoUri
-var CreatePortalRequest_rumAppMonitorName = &sCreatePortalRequest_rumAppMonitorName
-var CreatePortalRequest_tags = &sCreatePortalRequest_tags
-
-var CreatePortalResponse = &sCreatePortalResponse
-var CreatePortalResponse_portalId = &sCreatePortalResponse_portalId
-var CreatePortalResponse_portalArn = &sCreatePortalResponse_portalArn
-var CreatePortalResponse_endpointConfiguration = &sCreatePortalResponse_endpointConfiguration
-var CreatePortalResponse_authorization = &sCreatePortalResponse_authorization
-var CreatePortalResponse_portalContent = &sCreatePortalResponse_portalContent
-var CreatePortalResponse_includedProductArns = &sCreatePortalResponse_includedProductArns
-var CreatePortalResponse_publishStatus = &sCreatePortalResponse_publishStatus
-var CreatePortalResponse_statusException = &sCreatePortalResponse_statusException
-var CreatePortalResponse_updatedAt = &sCreatePortalResponse_updatedAt
-var CreatePortalResponse_publishedAt = &sCreatePortalResponse_publishedAt
-var CreatePortalResponse_publishDescription = &sCreatePortalResponse_publishDescription
-var CreatePortalResponse_rumAppMonitorName = &sCreatePortalResponse_rumAppMonitorName
-var CreatePortalResponse_tags = &sCreatePortalResponse_tags
-
-var CreatePortalPreviewRequest = &sCreatePortalPreviewRequest
-var CreatePortalPreviewRequest_portalId = &sCreatePortalPreviewRequest_portalId
-
-var CreateProductApiPageRequest = &sCreateProductApiPageRequest
-var CreateProductApiPageRequest_productId = &sCreateProductApiPageRequest_productId
-var CreateProductApiPageRequest_managedApiId = &sCreateProductApiPageRequest_managedApiId
-var CreateProductApiPageRequest_displayContent = &sCreateProductApiPageRequest_displayContent
-var CreateProductApiPageRequest_tryItState = &sCreateProductApiPageRequest_tryItState
-var CreateProductApiPageRequest_tags = &sCreateProductApiPageRequest_tags
-
-var CreateProductApiPageResponse = &sCreateProductApiPageResponse
-var CreateProductApiPageResponse_productApiPageId = &sCreateProductApiPageResponse_productApiPageId
-var CreateProductApiPageResponse_productApiPageArn = &sCreateProductApiPageResponse_productApiPageArn
-var CreateProductApiPageResponse_apiId = &sCreateProductApiPageResponse_apiId
-var CreateProductApiPageResponse_displayContent = &sCreateProductApiPageResponse_displayContent
-var CreateProductApiPageResponse_tryItState = &sCreateProductApiPageResponse_tryItState
-var CreateProductApiPageResponse_updatedAt = &sCreateProductApiPageResponse_updatedAt
-var CreateProductApiPageResponse_status = &sCreateProductApiPageResponse_status
-var CreateProductApiPageResponse_statusException = &sCreateProductApiPageResponse_statusException
-var CreateProductApiPageResponse_tags = &sCreateProductApiPageResponse_tags
-
-var CreateProductRequest = &sCreateProductRequest
-var CreateProductRequest_displayName = &sCreateProductRequest_displayName
-var CreateProductRequest_description = &sCreateProductRequest_description
-var CreateProductRequest_tags = &sCreateProductRequest_tags
-var CreateProductRequest_apiSelectionConfiguration = &sCreateProductRequest_apiSelectionConfiguration
-
-var CreateProductResponse = &sCreateProductResponse
-var CreateProductResponse_productId = &sCreateProductResponse_productId
-var CreateProductResponse_productArn = &sCreateProductResponse_productArn
-var CreateProductResponse_displayName = &sCreateProductResponse_displayName
-var CreateProductResponse_displayOrder = &sCreateProductResponse_displayOrder
-var CreateProductResponse_description = &sCreateProductResponse_description
-var CreateProductResponse_updatedAt = &sCreateProductResponse_updatedAt
-var CreateProductResponse_tags = &sCreateProductResponse_tags
-var CreateProductResponse_apiSelectionConfiguration = &sCreateProductResponse_apiSelectionConfiguration
-var CreateProductResponse_status = &sCreateProductResponse_status
-var CreateProductResponse_failureReason = &sCreateProductResponse_failureReason
-
-var CreateProductPageRequest = &sCreateProductPageRequest
-var CreateProductPageRequest_productId = &sCreateProductPageRequest_productId
-var CreateProductPageRequest_displayContent = &sCreateProductPageRequest_displayContent
-var CreateProductPageRequest_tags = &sCreateProductPageRequest_tags
-
-var CreateProductPageResponse = &sCreateProductPageResponse
-var CreateProductPageResponse_productPageId = &sCreateProductPageResponse_productPageId
-var CreateProductPageResponse_productPageArn = &sCreateProductPageResponse_productPageArn
-var CreateProductPageResponse_displayContent = &sCreateProductPageResponse_displayContent
-var CreateProductPageResponse_updatedAt = &sCreateProductPageResponse_updatedAt
-var CreateProductPageResponse_tags = &sCreateProductPageResponse_tags
-
-var DeleteDiscoveryConfigurationRequest = &sDeleteDiscoveryConfigurationRequest
-
-var DeleteManagedApiRequest = &sDeleteManagedApiRequest
-var DeleteManagedApiRequest_managedApiId = &sDeleteManagedApiRequest_managedApiId
-
-var DeleteManagedApiResponse = &sDeleteManagedApiResponse
-
-var DeleteOrganizationDiscoveryConfigurationRequest = &sDeleteOrganizationDiscoveryConfigurationRequest
-
-var DeletePortalRequest = &sDeletePortalRequest
-var DeletePortalRequest_portalId = &sDeletePortalRequest_portalId
-
-var DeleteProductApiPageRequest = &sDeleteProductApiPageRequest
-var DeleteProductApiPageRequest_productId = &sDeleteProductApiPageRequest_productId
-var DeleteProductApiPageRequest_productApiPageId = &sDeleteProductApiPageRequest_productApiPageId
-
-var DeleteProductRequest = &sDeleteProductRequest
-var DeleteProductRequest_productId = &sDeleteProductRequest_productId
-
-var DeleteProductPageRequest = &sDeleteProductPageRequest
-var DeleteProductPageRequest_productId = &sDeleteProductPageRequest_productId
-var DeleteProductPageRequest_productPageId = &sDeleteProductPageRequest_productPageId
-
-var DeleteProductSharingPolicyRequest = &sDeleteProductSharingPolicyRequest
-var DeleteProductSharingPolicyRequest_productId = &sDeleteProductSharingPolicyRequest_productId
-
-var DisassociateManagedApisRequest = &sDisassociateManagedApisRequest
-var DisassociateManagedApisRequest_productId = &sDisassociateManagedApisRequest_productId
-var DisassociateManagedApisRequest_managedApiIds = &sDisassociateManagedApisRequest_managedApiIds
-
-var DisassociateManagedApisResponse = &sDisassociateManagedApisResponse
-var DisassociateManagedApisResponse_failedItems = &sDisassociateManagedApisResponse_failedItems
-
-var GetApiInventoryItemRequest = &sGetApiInventoryItemRequest
-var GetApiInventoryItemRequest_method = &sGetApiInventoryItemRequest_method
-var GetApiInventoryItemRequest_host = &sGetApiInventoryItemRequest_host
-var GetApiInventoryItemRequest_port = &sGetApiInventoryItemRequest_port
-var GetApiInventoryItemRequest_path = &sGetApiInventoryItemRequest_path
-var GetApiInventoryItemRequest_resourceArn = &sGetApiInventoryItemRequest_resourceArn
-
-var GetApiInventoryItemResponse = &sGetApiInventoryItemResponse
-var GetApiInventoryItemResponse_item = &sGetApiInventoryItemResponse_item
-
-var GetDiscoveryConfigurationRequest = &sGetDiscoveryConfigurationRequest
-
-var GetDiscoveryConfigurationResponse = &sGetDiscoveryConfigurationResponse
-var GetDiscoveryConfigurationResponse_discoveryConfiguration = &sGetDiscoveryConfigurationResponse_discoveryConfiguration
-var GetDiscoveryConfigurationResponse_tags = &sGetDiscoveryConfigurationResponse_tags
-
-var GetManagedApiRequest = &sGetManagedApiRequest
-var GetManagedApiRequest_managedApiId = &sGetManagedApiRequest_managedApiId
-
-var GetManagedApiResponse = &sGetManagedApiResponse
-var GetManagedApiResponse_managedApiId = &sGetManagedApiResponse_managedApiId
-var GetManagedApiResponse_managedApiArn = &sGetManagedApiResponse_managedApiArn
-var GetManagedApiResponse_apiSignature = &sGetManagedApiResponse_apiSignature
-var GetManagedApiResponse_createdAt = &sGetManagedApiResponse_createdAt
-var GetManagedApiResponse_updatedAt = &sGetManagedApiResponse_updatedAt
-var GetManagedApiResponse_findings = &sGetManagedApiResponse_findings
-var GetManagedApiResponse_tags = &sGetManagedApiResponse_tags
-
-var GetOrganizationDiscoveryConfigurationRequest = &sGetOrganizationDiscoveryConfigurationRequest
-
-var GetOrganizationDiscoveryConfigurationResponse = &sGetOrganizationDiscoveryConfigurationResponse
-var GetOrganizationDiscoveryConfigurationResponse_discoveryConfiguration = &sGetOrganizationDiscoveryConfigurationResponse_discoveryConfiguration
-var GetOrganizationDiscoveryConfigurationResponse_tags = &sGetOrganizationDiscoveryConfigurationResponse_tags
-
-var GetPortalRequest = &sGetPortalRequest
-var GetPortalRequest_portalId = &sGetPortalRequest_portalId
-
-var GetPortalResponse = &sGetPortalResponse
-var GetPortalResponse_portalId = &sGetPortalResponse_portalId
-var GetPortalResponse_portalArn = &sGetPortalResponse_portalArn
-var GetPortalResponse_endpointConfiguration = &sGetPortalResponse_endpointConfiguration
-var GetPortalResponse_authorization = &sGetPortalResponse_authorization
-var GetPortalResponse_portalContent = &sGetPortalResponse_portalContent
-var GetPortalResponse_includedProductArns = &sGetPortalResponse_includedProductArns
-var GetPortalResponse_publishStatus = &sGetPortalResponse_publishStatus
-var GetPortalResponse_statusException = &sGetPortalResponse_statusException
-var GetPortalResponse_updatedAt = &sGetPortalResponse_updatedAt
-var GetPortalResponse_publishedAt = &sGetPortalResponse_publishedAt
-var GetPortalResponse_publishDescription = &sGetPortalResponse_publishDescription
-var GetPortalResponse_rumAppMonitorName = &sGetPortalResponse_rumAppMonitorName
-var GetPortalResponse_preview = &sGetPortalResponse_preview
-var GetPortalResponse_tags = &sGetPortalResponse_tags
-
-var GetProductApiPageRequest = &sGetProductApiPageRequest
-var GetProductApiPageRequest_productId = &sGetProductApiPageRequest_productId
-var GetProductApiPageRequest_productApiPageId = &sGetProductApiPageRequest_productApiPageId
-var GetProductApiPageRequest_resourceOwnerAccountId = &sGetProductApiPageRequest_resourceOwnerAccountId
-var GetProductApiPageRequest_includeRawDisplayContent = &sGetProductApiPageRequest_includeRawDisplayContent
-
-var GetProductApiPageResponse = &sGetProductApiPageResponse
-var GetProductApiPageResponse_productApiPageId = &sGetProductApiPageResponse_productApiPageId
-var GetProductApiPageResponse_productApiPageArn = &sGetProductApiPageResponse_productApiPageArn
-var GetProductApiPageResponse_apiId = &sGetProductApiPageResponse_apiId
-var GetProductApiPageResponse_displayContent = &sGetProductApiPageResponse_displayContent
-var GetProductApiPageResponse_tryItState = &sGetProductApiPageResponse_tryItState
-var GetProductApiPageResponse_updatedAt = &sGetProductApiPageResponse_updatedAt
-var GetProductApiPageResponse_status = &sGetProductApiPageResponse_status
-var GetProductApiPageResponse_rawDisplayContent = &sGetProductApiPageResponse_rawDisplayContent
-var GetProductApiPageResponse_statusException = &sGetProductApiPageResponse_statusException
-var GetProductApiPageResponse_tags = &sGetProductApiPageResponse_tags
-
-var GetProductRequest = &sGetProductRequest
-var GetProductRequest_productId = &sGetProductRequest_productId
-var GetProductRequest_resourceOwnerAccountId = &sGetProductRequest_resourceOwnerAccountId
-
-var GetProductResponse = &sGetProductResponse
-var GetProductResponse_productId = &sGetProductResponse_productId
-var GetProductResponse_productArn = &sGetProductResponse_productArn
-var GetProductResponse_displayName = &sGetProductResponse_displayName
-var GetProductResponse_displayOrder = &sGetProductResponse_displayOrder
-var GetProductResponse_description = &sGetProductResponse_description
-var GetProductResponse_updatedAt = &sGetProductResponse_updatedAt
-var GetProductResponse_tags = &sGetProductResponse_tags
-var GetProductResponse_apiSelectionConfiguration = &sGetProductResponse_apiSelectionConfiguration
-var GetProductResponse_status = &sGetProductResponse_status
-var GetProductResponse_failureReason = &sGetProductResponse_failureReason
-
-var GetProductPageRequest = &sGetProductPageRequest
-var GetProductPageRequest_productId = &sGetProductPageRequest_productId
-var GetProductPageRequest_productPageId = &sGetProductPageRequest_productPageId
-var GetProductPageRequest_resourceOwnerAccountId = &sGetProductPageRequest_resourceOwnerAccountId
-
-var GetProductPageResponse = &sGetProductPageResponse
-var GetProductPageResponse_productPageId = &sGetProductPageResponse_productPageId
-var GetProductPageResponse_productPageArn = &sGetProductPageResponse_productPageArn
-var GetProductPageResponse_displayContent = &sGetProductPageResponse_displayContent
-var GetProductPageResponse_updatedAt = &sGetProductPageResponse_updatedAt
-var GetProductPageResponse_tags = &sGetProductPageResponse_tags
-
-var GetProductSharingPolicyRequest = &sGetProductSharingPolicyRequest
-var GetProductSharingPolicyRequest_productId = &sGetProductSharingPolicyRequest_productId
-
-var GetProductSharingPolicyResponse = &sGetProductSharingPolicyResponse
-var GetProductSharingPolicyResponse_productId = &sGetProductSharingPolicyResponse_productId
-var GetProductSharingPolicyResponse_policyDocument = &sGetProductSharingPolicyResponse_policyDocument
-var GetProductSharingPolicyResponse_tags = &sGetProductSharingPolicyResponse_tags
-
-var ListApiInventoryItemsRequest = &sListApiInventoryItemsRequest
-var ListApiInventoryItemsRequest_filters = &sListApiInventoryItemsRequest_filters
-var ListApiInventoryItemsRequest_maxResults = &sListApiInventoryItemsRequest_maxResults
-var ListApiInventoryItemsRequest_nextToken = &sListApiInventoryItemsRequest_nextToken
-
-var ListApiInventoryItemsResponse = &sListApiInventoryItemsResponse
-var ListApiInventoryItemsResponse_items = &sListApiInventoryItemsResponse_items
-var ListApiInventoryItemsResponse_nextToken = &sListApiInventoryItemsResponse_nextToken
-
-var ListDiscoveryStatusesRequest = &sListDiscoveryStatusesRequest
-var ListDiscoveryStatusesRequest_discoverySource = &sListDiscoveryStatusesRequest_discoverySource
-var ListDiscoveryStatusesRequest_maxResults = &sListDiscoveryStatusesRequest_maxResults
-var ListDiscoveryStatusesRequest_nextToken = &sListDiscoveryStatusesRequest_nextToken
-
-var ListDiscoveryStatusesResponse = &sListDiscoveryStatusesResponse
-var ListDiscoveryStatusesResponse_items = &sListDiscoveryStatusesResponse_items
-var ListDiscoveryStatusesResponse_nextToken = &sListDiscoveryStatusesResponse_nextToken
-
-var ListManagedApiEventsRequest = &sListManagedApiEventsRequest
-var ListManagedApiEventsRequest_managedApiId = &sListManagedApiEventsRequest_managedApiId
-var ListManagedApiEventsRequest_startedAfter = &sListManagedApiEventsRequest_startedAfter
-var ListManagedApiEventsRequest_startedBefore = &sListManagedApiEventsRequest_startedBefore
-var ListManagedApiEventsRequest_maxResults = &sListManagedApiEventsRequest_maxResults
-var ListManagedApiEventsRequest_nextToken = &sListManagedApiEventsRequest_nextToken
-
-var ListManagedApiEventsResponse = &sListManagedApiEventsResponse
-var ListManagedApiEventsResponse_items = &sListManagedApiEventsResponse_items
-var ListManagedApiEventsResponse_nextToken = &sListManagedApiEventsResponse_nextToken
-
-var ListManagedApisRequest = &sListManagedApisRequest
-var ListManagedApisRequest_maxResults = &sListManagedApisRequest_maxResults
-var ListManagedApisRequest_nextToken = &sListManagedApisRequest_nextToken
-var ListManagedApisRequest_productId = &sListManagedApisRequest_productId
-
-var ListManagedApisResponse = &sListManagedApisResponse
-var ListManagedApisResponse_nextToken = &sListManagedApisResponse_nextToken
-var ListManagedApisResponse_items = &sListManagedApisResponse_items
-
-var ListPortalsRequest = &sListPortalsRequest
-var ListPortalsRequest_maxResults = &sListPortalsRequest_maxResults
-var ListPortalsRequest_nextToken = &sListPortalsRequest_nextToken
-
-var ListPortalsResponse = &sListPortalsResponse
-var ListPortalsResponse_items = &sListPortalsResponse_items
-var ListPortalsResponse_nextToken = &sListPortalsResponse_nextToken
-
-var ListProductApiPagesRequest = &sListProductApiPagesRequest
-var ListProductApiPagesRequest_productId = &sListProductApiPagesRequest_productId
-var ListProductApiPagesRequest_nextToken = &sListProductApiPagesRequest_nextToken
-var ListProductApiPagesRequest_maxResults = &sListProductApiPagesRequest_maxResults
-var ListProductApiPagesRequest_resourceOwnerAccountId = &sListProductApiPagesRequest_resourceOwnerAccountId
-
-var ListProductApiPagesResponse = &sListProductApiPagesResponse
-var ListProductApiPagesResponse_nextToken = &sListProductApiPagesResponse_nextToken
-var ListProductApiPagesResponse_items = &sListProductApiPagesResponse_items
-
-var ListProductPagesRequest = &sListProductPagesRequest
-var ListProductPagesRequest_productId = &sListProductPagesRequest_productId
-var ListProductPagesRequest_nextToken = &sListProductPagesRequest_nextToken
-var ListProductPagesRequest_maxResults = &sListProductPagesRequest_maxResults
-var ListProductPagesRequest_resourceOwnerAccountId = &sListProductPagesRequest_resourceOwnerAccountId
-
-var ListProductPagesResponse = &sListProductPagesResponse
-var ListProductPagesResponse_nextToken = &sListProductPagesResponse_nextToken
-var ListProductPagesResponse_items = &sListProductPagesResponse_items
-
-var ListProductsRequest = &sListProductsRequest
-var ListProductsRequest_maxResults = &sListProductsRequest_maxResults
-var ListProductsRequest_nextToken = &sListProductsRequest_nextToken
-var ListProductsRequest_resourceOwner = &sListProductsRequest_resourceOwner
-var ListProductsRequest_managedApiId = &sListProductsRequest_managedApiId
-
-var ListProductsResponse = &sListProductsResponse
-var ListProductsResponse_nextToken = &sListProductsResponse_nextToken
-var ListProductsResponse_items = &sListProductsResponse_items
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var PutDiscoveryConfigurationRequest = &sPutDiscoveryConfigurationRequest
-var PutDiscoveryConfigurationRequest_discoverySources = &sPutDiscoveryConfigurationRequest_discoverySources
-var PutDiscoveryConfigurationRequest_excludedResources = &sPutDiscoveryConfigurationRequest_excludedResources
-var PutDiscoveryConfigurationRequest_features = &sPutDiscoveryConfigurationRequest_features
-var PutDiscoveryConfigurationRequest_tags = &sPutDiscoveryConfigurationRequest_tags
-
-var PutDiscoveryConfigurationResponse = &sPutDiscoveryConfigurationResponse
-var PutDiscoveryConfigurationResponse_discoveryConfiguration = &sPutDiscoveryConfigurationResponse_discoveryConfiguration
-var PutDiscoveryConfigurationResponse_tags = &sPutDiscoveryConfigurationResponse_tags
-
-var PutOrganizationDiscoveryConfigurationRequest = &sPutOrganizationDiscoveryConfigurationRequest
-var PutOrganizationDiscoveryConfigurationRequest_discoverySources = &sPutOrganizationDiscoveryConfigurationRequest_discoverySources
-var PutOrganizationDiscoveryConfigurationRequest_exclusionFilters = &sPutOrganizationDiscoveryConfigurationRequest_exclusionFilters
-var PutOrganizationDiscoveryConfigurationRequest_discoveryFilters = &sPutOrganizationDiscoveryConfigurationRequest_discoveryFilters
-var PutOrganizationDiscoveryConfigurationRequest_features = &sPutOrganizationDiscoveryConfigurationRequest_features
-var PutOrganizationDiscoveryConfigurationRequest_tags = &sPutOrganizationDiscoveryConfigurationRequest_tags
-
-var PutOrganizationDiscoveryConfigurationResponse = &sPutOrganizationDiscoveryConfigurationResponse
-var PutOrganizationDiscoveryConfigurationResponse_discoveryConfiguration = &sPutOrganizationDiscoveryConfigurationResponse_discoveryConfiguration
-var PutOrganizationDiscoveryConfigurationResponse_tags = &sPutOrganizationDiscoveryConfigurationResponse_tags
-
-var PutProductSharingPolicyRequest = &sPutProductSharingPolicyRequest
-var PutProductSharingPolicyRequest_productId = &sPutProductSharingPolicyRequest_productId
-var PutProductSharingPolicyRequest_policyDocument = &sPutProductSharingPolicyRequest_policyDocument
-var PutProductSharingPolicyRequest_tags = &sPutProductSharingPolicyRequest_tags
-
-var StartDiscoveryRequest = &sStartDiscoveryRequest
-var StartDiscoveryRequest_id = &sStartDiscoveryRequest_id
-
-var StopDiscoveryRequest = &sStopDiscoveryRequest
-var StopDiscoveryRequest_id = &sStopDiscoveryRequest_id
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdatePortalRequest = &sUpdatePortalRequest
-var UpdatePortalRequest_portalId = &sUpdatePortalRequest_portalId
-var UpdatePortalRequest_portalContent = &sUpdatePortalRequest_portalContent
-var UpdatePortalRequest_endpointConfiguration = &sUpdatePortalRequest_endpointConfiguration
-var UpdatePortalRequest_authorization = &sUpdatePortalRequest_authorization
-var UpdatePortalRequest_rumAppMonitorName = &sUpdatePortalRequest_rumAppMonitorName
-var UpdatePortalRequest_includedProductArns = &sUpdatePortalRequest_includedProductArns
-var UpdatePortalRequest_logoUri = &sUpdatePortalRequest_logoUri
-
-var UpdatePortalResponse = &sUpdatePortalResponse
-var UpdatePortalResponse_portalId = &sUpdatePortalResponse_portalId
-var UpdatePortalResponse_portalArn = &sUpdatePortalResponse_portalArn
-var UpdatePortalResponse_endpointConfiguration = &sUpdatePortalResponse_endpointConfiguration
-var UpdatePortalResponse_authorization = &sUpdatePortalResponse_authorization
-var UpdatePortalResponse_portalContent = &sUpdatePortalResponse_portalContent
-var UpdatePortalResponse_includedProductArns = &sUpdatePortalResponse_includedProductArns
-var UpdatePortalResponse_publishStatus = &sUpdatePortalResponse_publishStatus
-var UpdatePortalResponse_statusException = &sUpdatePortalResponse_statusException
-var UpdatePortalResponse_updatedAt = &sUpdatePortalResponse_updatedAt
-var UpdatePortalResponse_publishedAt = &sUpdatePortalResponse_publishedAt
-var UpdatePortalResponse_publishDescription = &sUpdatePortalResponse_publishDescription
-var UpdatePortalResponse_rumAppMonitorName = &sUpdatePortalResponse_rumAppMonitorName
-var UpdatePortalResponse_preview = &sUpdatePortalResponse_preview
-
-var UpdatePortalPublishStatusRequest = &sUpdatePortalPublishStatusRequest
-var UpdatePortalPublishStatusRequest_portalId = &sUpdatePortalPublishStatusRequest_portalId
-var UpdatePortalPublishStatusRequest_status = &sUpdatePortalPublishStatusRequest_status
-var UpdatePortalPublishStatusRequest_description = &sUpdatePortalPublishStatusRequest_description
-
-var UpdateProductApiPageRequest = &sUpdateProductApiPageRequest
-var UpdateProductApiPageRequest_productId = &sUpdateProductApiPageRequest_productId
-var UpdateProductApiPageRequest_productApiPageId = &sUpdateProductApiPageRequest_productApiPageId
-var UpdateProductApiPageRequest_displayContent = &sUpdateProductApiPageRequest_displayContent
-var UpdateProductApiPageRequest_tryItState = &sUpdateProductApiPageRequest_tryItState
-
-var UpdateProductApiPageResponse = &sUpdateProductApiPageResponse
-var UpdateProductApiPageResponse_productApiPageId = &sUpdateProductApiPageResponse_productApiPageId
-var UpdateProductApiPageResponse_productApiPageArn = &sUpdateProductApiPageResponse_productApiPageArn
-var UpdateProductApiPageResponse_apiId = &sUpdateProductApiPageResponse_apiId
-var UpdateProductApiPageResponse_displayContent = &sUpdateProductApiPageResponse_displayContent
-var UpdateProductApiPageResponse_tryItState = &sUpdateProductApiPageResponse_tryItState
-var UpdateProductApiPageResponse_updatedAt = &sUpdateProductApiPageResponse_updatedAt
-var UpdateProductApiPageResponse_status = &sUpdateProductApiPageResponse_status
-var UpdateProductApiPageResponse_statusException = &sUpdateProductApiPageResponse_statusException
-
-var UpdateProductRequest = &sUpdateProductRequest
-var UpdateProductRequest_productId = &sUpdateProductRequest_productId
-var UpdateProductRequest_displayName = &sUpdateProductRequest_displayName
-var UpdateProductRequest_description = &sUpdateProductRequest_description
-var UpdateProductRequest_displayOrder = &sUpdateProductRequest_displayOrder
-var UpdateProductRequest_apiSelectionConfiguration = &sUpdateProductRequest_apiSelectionConfiguration
-
-var UpdateProductResponse = &sUpdateProductResponse
-var UpdateProductResponse_productId = &sUpdateProductResponse_productId
-var UpdateProductResponse_productArn = &sUpdateProductResponse_productArn
-var UpdateProductResponse_displayName = &sUpdateProductResponse_displayName
-var UpdateProductResponse_displayOrder = &sUpdateProductResponse_displayOrder
-var UpdateProductResponse_description = &sUpdateProductResponse_description
-var UpdateProductResponse_updatedAt = &sUpdateProductResponse_updatedAt
-var UpdateProductResponse_apiSelectionConfiguration = &sUpdateProductResponse_apiSelectionConfiguration
-var UpdateProductResponse_status = &sUpdateProductResponse_status
-var UpdateProductResponse_failureReason = &sUpdateProductResponse_failureReason
-
-var UpdateProductPageRequest = &sUpdateProductPageRequest
-var UpdateProductPageRequest_productId = &sUpdateProductPageRequest_productId
-var UpdateProductPageRequest_productPageId = &sUpdateProductPageRequest_productPageId
-var UpdateProductPageRequest_displayContent = &sUpdateProductPageRequest_displayContent
-
-var UpdateProductPageResponse = &sUpdateProductPageResponse
-var UpdateProductPageResponse_productPageId = &sUpdateProductPageResponse_productPageId
-var UpdateProductPageResponse_productPageArn = &sUpdateProductPageResponse_productPageArn
-var UpdateProductPageResponse_displayContent = &sUpdateProductPageResponse_displayContent
-var UpdateProductPageResponse_updatedAt = &sUpdateProductPageResponse_updatedAt
-
-var APIPortalControlService = &smithy.ServiceSchema{Schema: &s_APIPortalControlService, Version: "2026-04-30"}
+var sCJwG = s(&iCJwG, nil, &t1, kO, &eCJwG)
+var sBdvC = s(&iBdvC, nil, &t2, kO, &eBdvC)
+var si7Bw = s(&ii7Bw, nil, &t3, kO, &ei7Bw)
+var sptsX = s(&iptsX, nil, &t4, kO, &eptsX)
+var sCaxk = s(&iCaxk, nil, &t5, kO, &eCaxk)
+var sE2SP = s(&iE2SP, nil, &t6, kO, &eE2SP)
+var sBG0F = s(&iBG0F, nil, &t7, kO, &eBG0F)
+var s14qr = s(&i14qr, nil, &t8, kO, &e14qr)
+var s6vOl = s(&i6vOl, nil, &t9, kO, &e6vOl)
+var sJu9B = s(&iJu9B, nil, &t10, kO, &eJu9B)
+var sUEed = s(&iUEed, nil, &t11, kO, &eUEed)
+var s5gO1 = s(&i5gO1, nil, &t12, kO, &e5gO1)
+var s6ajA = s(&i6ajA, nil, &t13, kO, &e6ajA)
+var sVXm6 = s(&iVXm6, nil, &t14, kO, &eVXm6)
+var sQJDQ = s(&iQJDQ, nil, &t15, kO, &eQJDQ)
+var sZs6L = s(&iZs6L, nil, &t16, kO, &eZs6L)
+var sXYpF = s(&iXYpF, nil, &t17, kO, &eXYpF)
+var scPBt = s(&icPBt, nil, &t18, kO, &ecPBt)
+var slY7P = s(&ilY7P, nil, &t19, kO, &elY7P)
+var s4JpT = s(&i4JpT, nil, &t20, kO, &e4JpT)
+var s15pv = s(&i15pv, nil, &t21, kO, &e15pv)
+var sWRcw = s(&iWRcw, nil, &t22, kO, &eWRcw)
+var s3BOT = s(&i3BOT, nil, &t23, kO, &e3BOT)
+var skbNP = s(&ikbNP, nil, &t24, kO, &ekbNP)
+var stZ3q = s(&itZ3q, nil, &t25, kO, &etZ3q)
+var sWWXG = s(&iWWXG, nil, &t26, kO, &eWWXG)
+var s3cnS = s(&i3cnS, nil, &t27, kO, &e3cnS)
+var stqLS = s(&itqLS, nil, &t28, kO, &etqLS)
+var sa7YU = s(&ia7YU, nil, &t29, kO, &ea7YU)
+var s15vh = s(&i15vh, nil, &t30, kO, &e15vh)
+var s6B6r = s(&i6B6r, nil, &t31, kO, &e6B6r)
+var sjW3i = s(&ijW3i, nil, &t32, kO, &ejW3i)
+var sZEcK = s(&iZEcK, nil, &t33, kO, &eZEcK)
+var sM9Sf = s(&iM9Sf, nil, &t34, kO, &eM9Sf)
+var s3kZg = s(&i3kZg, nil, &t35, kO, &e3kZg)
+var s4V5b = s(&i4V5b, nil, &t36, kO, &e4V5b)
+var sVuO7 = s(&iVuO7, nil, &t37, kO, &eVuO7)
+var sbOxq = s(&ibOxq, nil, &t38, kO, &ebOxq)
+var sLYej = s(&iLYej, nil, &t39, kO, &eLYej)
+var sTF9d = s(&iTF9d, nil, &t40, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t41, kO, &edZFM)
+var spjUi = s(&ipjUi, nil, &t42, kO, &epjUi)
+var s6bXs = s(&i6bXs, nil, &t43, kO, &e6bXs)
+var sKyIU = s(&iKyIU, nil, &t44, kO, &eKyIU)
+var sKyuK = s(&iKyuK, nil, &t45, kO, &eKyuK)
+var s3RDR = s(&i3RDR, nil, &t46, kO, &e3RDR)
+var sQ5nS = s(&iQ5nS, nil, nil, kV, &eQ5nS)
+var srhKV = s(&irhKV, &mrhKV, &t47, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var se5n1 = s(&ie5n1, &me5n1, nil, kL, &ee5n1)
+var s9Uku = f("member", &iB6R6, nil, nil, ks, &e9Uku)
+var sPHvn = s(&iPHvn, &mPHvn, nil, kT, &ePHvn)
+var shI5r = f("domainName", &iVfqQ, nil, nil, ks, &ehI5r)
+var sUHM2 = f("certificateArn", &iWrKr, nil, nil, ks, &eUHM2)
+var sRTYH = s(&iRTYH, nil, nil, ks, &eRTYH)
+var s8wdU = s(&i8wdU, &m8wdU, nil, kT, &e8wdU)
+var s2U34 = f("identifierParts", &i7v5V, &m7v5V, nil, kT, &e2U34)
+var staMY = s(&itaMY, &mtaMY, nil, kT, &etaMY)
+var sSk2r = f("discoverySource", &ijDRk, &mjDRk, nil, ke, &eSk2r)
+var sSU9L = f("resourceArn", &iL3Ec, nil, nil, ks, &eSU9L)
+var svvUS = s(&ivvUS, &mvvUS, nil, kT, &evvUS)
+var stbwB = f("method", &iCNKa, &mCNKa, nil, ke, &etbwB)
+var sNlkd = f("host", &iNw6I, nil, nil, ks, &eNlkd)
+var sxZFs = f("port", &pInteger, nil, nil, ki, &exZFs)
+var s1FFi = f("path", &i4gAu, nil, nil, ks, &e1FFi)
+var szvi9 = f("accountId", &iB6R6, nil, nil, ks, &ezvi9)
+var s4Sbt = f("resourceArn", &iL3Ec, nil, nil, ks, &e4Sbt)
+var sCC7f = f("region", &pString, nil, nil, ks, &eCC7f)
+var swz1o = f("discoverySource", &ijDRk, &mjDRk, nil, ke, &ewz1o)
+var sno4V = f("firstSeen", &pTimestamp, nil, nil, kt, &eno4V)
+var sMDss = f("lastSeen", &pTimestamp, nil, nil, kt, &eMDss)
+var s07Xq = f("visibility", &i32fo, &m32fo, nil, ke, &e07Xq)
+var shOgx = f("wafStatus", &i7FAs, &m7FAs, nil, ke, &ehOgx)
+var s8q3X = f("classification", &idPYs, &mdPYs, nil, ke, &e8q3X)
+var sfuWe = f("managedBy", &ibqiT, &mbqiT, nil, ke, &efuWe)
+var sVPVI = f("workloads", &iLQ0a, &mLQ0a, nil, kL, &eVPVI)
+var sUHte = s(&iUHte, &mUHte, nil, kT, &eUHte)
+var s1b9X = f("method", &iCNKa, &mCNKa, nil, ke, &e1b9X)
+var sJ4Ds = f("host", &iNw6I, nil, nil, ks, &eJ4Ds)
+var sEUDM = f("port", &pInteger, nil, nil, ki, &eEUDM)
+var sv1ep = f("path", &i4gAu, nil, nil, ks, &ev1ep)
+var sHhgb = f("accountId", &iB6R6, nil, nil, ks, &eHhgb)
+var sDQJQ = f("resourceArn", &iL3Ec, nil, nil, ks, &eDQJQ)
+var sfzdw = f("region", &pString, nil, nil, ks, &efzdw)
+var sFA7n = f("discoverySource", &ijDRk, &mjDRk, nil, ke, &eFA7n)
+var sERZY = f("visibility", &i32fo, &m32fo, nil, ke, &eERZY)
+var sX5KY = f("wafStatus", &i7FAs, &m7FAs, nil, ke, &eX5KY)
+var sIKam = f("classification", &idPYs, &mdPYs, nil, ke, &eIKam)
+var sEOnr = f("managedBy", &ibqiT, &mbqiT, nil, ke, &eEOnr)
+var sYIRz = f("workloads", &iLQ0a, &mLQ0a, nil, kL, &eYIRz)
+var sp6ug = f("managedApiId", &i4qhM, nil, nil, ks, &ep6ug)
+var s5eIZ = s(&i5eIZ, &m5eIZ, nil, kL, &e5eIZ)
+var sLT7R = f("member", &ivvUS, &mvvUS, nil, kT, &eLT7R)
+var s7UHZ = s(&i7UHZ, nil, nil, ks, &e7UHZ)
+var sGUf1 = s(&iGUf1, &mGUf1, nil, kU, &eGUf1)
+var s7toO = f("none", &iZDOl, nil, nil, kT, &e7toO)
+var s0pQ1 = f("overrides", &iRQM4, &mRQM4, nil, kT, &e0pQ1)
+var s8Hgj = s(&i8Hgj, &m8Hgj, nil, kT, &e8Hgj)
+var sEK3u = f("operationName", &irj76, nil, nil, ks, &eEK3u)
+var sfQzi = f("apiUrl", &iRTYH, nil, nil, ks, &efQzi)
+var svuPD = f("body", &i7UHZ, nil, nil, ks, &evuPD)
+var sjNK0 = s(&ijNK0, &mjNK0, nil, kT, &ejNK0)
+var sCNPN = f("apiSelectionMode", &iWF8E, &mWF8E, nil, ke, &eCNPN)
+var s7AQL = f("ruleFilters", &izyO2, &mzyO2, nil, kL, &e7AQL)
+var sWF8E = s(&iWF8E, &mWF8E, nil, ke, &eWF8E)
+var skg8u = f("CUSTOM", &pUnit, nil, nil, kT, &ekg8u)
+var sVmMq = f("RULE_BASED", &pUnit, nil, nil, kT, &eVmMq)
+var sU3lz = s(&iU3lz, &mU3lz, nil, kT, &eU3lz)
+var s5X3W = f("resourceArn", &iL3Ec, nil, nil, ks, &e5X3W)
+var sr9zw = f("method", &iCNKa, &mCNKa, nil, ke, &er9zw)
+var sYWDQ = f("hostname", &pString, nil, nil, ks, &eYWDQ)
+var sBIwV = f("port", &pInteger, nil, nil, ki, &eBIwV)
+var sKnTr = f("path", &pString, nil, nil, ks, &eKnTr)
+var sRn61 = s(&iRn61, nil, nil, ks, &eRn61)
+var sKS8S = s(&iKS8S, &mKS8S, nil, kT, &eKS8S)
+var szKXm = f("authorizationConfig", &iUkR8, &mUkR8, nil, kU, &ezKXm)
+var sxueG = f("fineGrainedAccessControl", &iiMw5, &miMw5, nil, ke, &exueG)
+var sUkR8 = s(&iUkR8, &mUkR8, nil, kU, &eUkR8)
+var solwh = f("none", &iZDOl, nil, nil, kT, &eolwh)
+var s7UAc = f("cognitoConfig", &i57pF, &m57pF, nil, kT, &e7UAc)
+var sfMKj = s(&ifMKj, &mfMKj, &t48, kT, &efMKj)
+var s1v8B = f("message", &pString, nil, nil, ks, &e1v8B)
+var sWrKr = s(&iWrKr, nil, nil, ks, &eWrKr)
+var sdPYs = s(&idPYs, &mdPYs, nil, ke, &edPYs)
+var sU538 = f("SHADOW", &pUnit, nil, nil, kT, &eU538)
+var s0tS4 = f("MANAGED", &pUnit, nil, nil, kT, &e0tS4)
+var s8DMa = f("MANAGED_ZOMBIE", &pUnit, nil, nil, kT, &e8DMa)
+var sGUJ7 = f("MANAGED_ORPHANED", &pUnit, nil, nil, kT, &eGUJ7)
+var s57pF = s(&i57pF, &m57pF, nil, kT, &e57pF)
+var sABIp = f("userPoolArn", &iaH0V, nil, nil, ks, &eABIp)
+var s7jZ7 = f("appClientId", &iRn61, nil, nil, ks, &e7jZ7)
+var sVPUd = f("userPoolDomain", &i0e3p, nil, nil, ks, &eVPUd)
+var sf0Vl = f("identityPoolId", &iBXzg, nil, nil, ks, &ef0Vl)
+var s68GJ = s(&i68GJ, nil, nil, ks, &e68GJ)
+var s1iRk = s(&i1iRk, &m1iRk, nil, ke, &e1iRk)
+var sIYHC = f("LOW", &pUnit, nil, nil, kT, &eIYHC)
+var sUOY6 = f("MEDIUM", &pUnit, nil, nil, kT, &eUOY6)
+var sH3mf = f("HIGH", &pUnit, nil, nil, kT, &eH3mf)
+var srXRE = s(&irXRE, &mrXRE, &t49, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sEwqr = s(&iEwqr, &mEwqr, nil, kL, &eEwqr)
+var sOAfJ = f("member", &irZoS, &mrZoS, nil, kT, &eOAfJ)
+var sDA9T = s(&iDA9T, &mDA9T, nil, kT, &eDA9T)
+var slfyp = f("backgroundColor", &i68GJ, nil, nil, ks, &elfyp)
+var sG7Nl = f("navigationColor", &i68GJ, nil, nil, ks, &eG7Nl)
+var sRQlW = f("headerColor", &i68GJ, nil, nil, ks, &eRQlW)
+var sKeUm = f("textColor", &i68GJ, nil, nil, ks, &eKeUm)
+var sICfL = f("accentColor", &i68GJ, nil, nil, ks, &eICfL)
+var sBrqQ = f("errorValidationColor", &i68GJ, nil, nil, ks, &eBrqQ)
+var sMszR = s(&iMszR, &mMszR, nil, ke, &eMszR)
+var spITw = f("PUBLISHED", &pUnit, nil, nil, kT, &epITw)
+var swZAe = f("DISABLED", &pUnit, nil, nil, kT, &ewZAe)
+var sum89 = s(&ium89, nil, nil, ks, &eum89)
+var sG3j0 = s(&iG3j0, &mG3j0, nil, kT, &eG3j0)
+var sbRw6 = f("arn", &ium89, nil, nil, ks, &ebRw6)
+var sXZXU = f("status", &ifWGE, &mfWGE, nil, ke, &eXZXU)
+var s2aCA = f("discoverySources", &i5z68, &m5z68, nil, kL, &e2aCA)
+var sF8OM = f("excludedResources", &i2wrj, &m2wrj, nil, kL, &eF8OM)
+var sosTm = f("features", &iezEk, &mezEk, nil, kL, &eosTm)
+var spPZz = f("createdAt", &pTimestamp, nil, nil, kt, &epPZz)
+var seup8 = f("updatedAt", &pTimestamp, nil, nil, kt, &eeup8)
+var sfWGE = s(&ifWGE, &mfWGE, nil, ke, &efWGE)
+var svttt = f("DISABLED", &pUnit, nil, nil, kT, &evttt)
+var sCCXv = f("ENABLED", &pUnit, nil, nil, kT, &eCCXv)
+var sl4zB = f("UPDATING", &pUnit, nil, nil, kT, &el4zB)
+var sN1Fs = s(&iN1Fs, &mN1Fs, nil, kT, &eN1Fs)
+var s9f8E = f("organizationalUnitIds", &iKc4p, &mKc4p, nil, kL, &e9f8E)
+var slrHA = f("accountIds", &ie5n1, &me5n1, nil, kL, &elrHA)
+var sNzX2 = f("resourceArns", &i2wrj, &m2wrj, nil, kL, &eNzX2)
+var s3pYR = s(&i3pYR, &m3pYR, nil, ke, &e3pYR)
+var s8bVh = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &e8bVh)
+var szkhe = f("DEPENDENCY_ERROR", &pUnit, nil, nil, kT, &ezkhe)
+var syDZM = f("THROTTLED", &pUnit, nil, nil, kT, &eyDZM)
+var sgb9s = f("INVALID_CONFIGURATION", &pUnit, nil, nil, kT, &egb9s)
+var sEQOV = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eEQOV)
+var sfHxc = s(&ifHxc, &mfHxc, nil, ke, &efHxc)
+var sSyg5 = f("AI_DISCOVERY", &pUnit, nil, nil, kT, &eSyg5)
+var sezEk = s(&iezEk, &mezEk, nil, kL, &eezEk)
+var sdzxT = f("member", &ifHxc, &mfHxc, nil, ke, &edzxT)
+var sx2sm = s(&ix2sm, &mx2sm, nil, kT, &ex2sm)
+var sgCHj = f("organizationalUnitIds", &iKc4p, &mKc4p, nil, kL, &egCHj)
+var sYot0 = f("accountIds", &ie5n1, &me5n1, nil, kL, &eYot0)
+var sjDRk = s(&ijDRk, &mjDRk, nil, ke, &ejDRk)
+var szTtX = f("API_GATEWAY", &pUnit, nil, nil, kT, &ezTtX)
+var sw8CI = f("ELB", &pUnit, nil, nil, kT, &ew8CI)
+var sp7SU = f("CLOUDFRONT", &pUnit, nil, nil, kT, &ep7SU)
+var s5z68 = s(&i5z68, &m5z68, nil, kL, &e5z68)
+var sVJAs = f("member", &ijDRk, &mjDRk, nil, ke, &eVJAs)
+var s9h40 = s(&i9h40, &m9h40, nil, kT, &e9h40)
+var shfoZ = f("accountId", &iB6R6, nil, nil, ks, &ehfoZ)
+var sFBMh = f("discoverySource", &ijDRk, &mjDRk, nil, ke, &eFBMh)
+var sNWvo = f("status", &iz51I, &mz51I, nil, ke, &eNWvo)
+var s9ZyQ = f("failureReason", &i3pYR, &m3pYR, nil, ke, &e9ZyQ)
+var scMbw = s(&icMbw, &mcMbw, nil, kL, &ecMbw)
+var sYgsQ = f("member", &i9h40, &m9h40, nil, kT, &eYgsQ)
+var sz51I = s(&iz51I, &mz51I, nil, ke, &ez51I)
+var scqMc = f("STOPPED", &pUnit, nil, nil, kT, &ecqMc)
+var sNBgn = f("PROVISIONING", &pUnit, nil, nil, kT, &eNBgn)
+var s3is3 = f("RUNNING", &pUnit, nil, nil, kT, &e3is3)
+var sT54D = f("FAILED", &pUnit, nil, nil, kT, &eT54D)
+var sMCkO = s(&iMCkO, &mMCkO, nil, kT, &eMCkO)
+var sDVKT = f("title", &iTn3x, nil, nil, ks, &eDVKT)
+var sxJum = f("body", &ibpxJ, nil, nil, ks, &exJum)
+var sRQM4 = s(&iRQM4, &mRQM4, nil, kT, &eRQM4)
+var s5J6E = f("operationName", &irj76, nil, nil, ks, &e5J6E)
+var s81tO = f("apiUrl", &iRTYH, nil, nil, ks, &e81tO)
+var sY0rO = f("body", &i7UHZ, nil, nil, ks, &eY0rO)
+var s621C = s(&i621C, &m621C, nil, kT, &e621C)
+var s1Z5r = f("overviewPageArn", &i2h9V, nil, nil, ks, &e1Z5r)
+var sH07D = f("productPageArns", &iMHVD, &mMHVD, nil, kL, &eH07D)
+var srA3K = f("contents", &iEwqr, &mEwqr, nil, kL, &erA3K)
+var sXkwa = s(&iXkwa, &mXkwa, nil, kU, &eXkwa)
+var sDVah = f("none", &iZDOl, nil, nil, kT, &eDVah)
+var sVdn7 = f("acmManaged", &iPHvn, &mPHvn, nil, kT, &eVdn7)
+var svasm = s(&ivasm, &mvasm, nil, kT, &evasm)
+var smQen = f("domainName", &iVfqQ, nil, nil, ks, &emQen)
+var sQkdR = f("certificateArn", &iWrKr, nil, nil, ks, &eQkdR)
+var sPllq = f("portalDomainHostedZoneId", &igJfa, nil, nil, ks, &ePllq)
+var sCeVe = f("portalDefaultDomainName", &iVfqQ, nil, nil, ks, &eCeVe)
+var sHUnT = s(&iHUnT, nil, nil, ks, &eHUnT)
+var sCZqt = s(&iCZqt, &mCZqt, nil, ke, &eCZqt)
+var sFzkg = f("EVENT_STARTED", &pUnit, nil, nil, kT, &eFzkg)
+var sf0gt = f("EVENT_IN_PROGRESS", &pUnit, nil, nil, kT, &ef0gt)
+var sawrN = f("EVENT_ENDED", &pUnit, nil, nil, kT, &eawrN)
+var sTc7z = s(&iTc7z, &mTc7z, nil, ke, &eTc7z)
+var smbt6 = f("WAF_API_SECURITY", &pUnit, nil, nil, kT, &embt6)
+var srHMJ = s(&irHMJ, &mrHMJ, nil, ke, &erHMJ)
+var sIlcw = f("MANAGED_API_NOT_FOUND", &pUnit, nil, nil, kT, &eIlcw)
+var s3RMx = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &e3RMx)
+var sgYoa = s(&igYoa, &mgYoa, nil, kT, &egYoa)
+var s2d0w = f("managedApiId", &i4qhM, nil, nil, ks, &e2d0w)
+var shFj8 = f("errorCode", &irHMJ, &mrHMJ, nil, ke, &ehFj8)
+var sqmhV = f("errorMessage", &pString, nil, nil, ks, &eqmhV)
+var ss4F4 = s(&is4F4, &ms4F4, nil, kL, &es4F4)
+var saGal = f("member", &igYoa, &mgYoa, nil, kT, &eaGal)
+var s4vsk = s(&i4vsk, &m4vsk, nil, ke, &e4vsk)
+var soPmY = f("AUTHENTICATION_NOT_CONFIGURED", &pUnit, nil, nil, kT, &eoPmY)
+var sJAMc = f("REQUEST_VALIDATION_NOT_ENABLED", &pUnit, nil, nil, kT, &eJAMc)
+var s4M8L = f("API_KEY_NOT_CONFIGURED", &pUnit, nil, nil, kT, &e4M8L)
+var svrXk = f("THROTTLING_NOT_ENABLED", &pUnit, nil, nil, kT, &evrXk)
+var s1wKV = f("THROTTLING_RATE_LIMIT_NOT_SET", &pUnit, nil, nil, kT, &e1wKV)
+var svbZ7 = f("THROTTLING_BURST_LIMIT_NOT_SET", &pUnit, nil, nil, kT, &evbZ7)
+var sy4MI = f("RESPONSE_CACHING_NOT_ENABLED", &pUnit, nil, nil, kT, &ey4MI)
+var snUzp = f("STAGE_WAF_NOT_ASSOCIATED", &pUnit, nil, nil, kT, &enUzp)
+var sHz6f = f("STAGE_ACCESS_LOGGING_NOT_ENABLED", &pUnit, nil, nil, kT, &eHz6f)
+var si3Ap = f("PRIVATE_API_RESOURCE_POLICY_MISSING", &pUnit, nil, nil, kT, &ei3Ap)
+var sFv8P = f("REST_API_TLS_BELOW_1_2", &pUnit, nil, nil, kT, &eFv8P)
+var sVpyG = f("LOAD_BALANCER_WAF_NOT_ASSOCIATED", &pUnit, nil, nil, kT, &eVpyG)
+var sp4en = f("LISTENER_TLS_BELOW_1_2", &pUnit, nil, nil, kT, &ep4en)
+var svGg1 = f("DISTRIBUTION_TLS_BELOW_1_2", &pUnit, nil, nil, kT, &evGg1)
+var sRakY = f("DISTRIBUTION_WAF_NOT_ASSOCIATED", &pUnit, nil, nil, kT, &eRakY)
+var srSkw = f("DISTRIBUTION_SERVES_PLAINTEXT_HTTP", &pUnit, nil, nil, kT, &erSkw)
+var sFTrX = f("DISTRIBUTION_ACCESS_LOGGING_NOT_ENABLED", &pUnit, nil, nil, kT, &eFTrX)
+var sKdHX = f("GEO_RESTRICTION_NOT_CONFIGURED", &pUnit, nil, nil, kT, &eKdHX)
+var s6F4B = f("UNKNOWN", &pUnit, nil, nil, kT, &e6F4B)
+var siMw5 = s(&iiMw5, &miMw5, nil, ke, &eiMw5)
+var sDAVM = f("ENABLED", &pUnit, nil, nil, kT, &eDAVM)
+var s6TFP = f("DISABLED", &pUnit, nil, nil, kT, &e6TFP)
+var sNw6I = s(&iNw6I, nil, nil, ks, &eNw6I)
+var sgJfa = s(&igJfa, nil, nil, ks, &egJfa)
+var sCNKa = s(&iCNKa, &mCNKa, nil, ke, &eCNKa)
+var sJsgO = f("GET", &pUnit, nil, nil, kT, &eJsgO)
+var sWWF6 = f("POST", &pUnit, nil, nil, kT, &eWWF6)
+var sUSE9 = f("PUT", &pUnit, nil, nil, kT, &eUSE9)
+var smLoi = f("DELETE", &pUnit, nil, nil, kT, &emLoi)
+var sYeO0 = f("PATCH", &pUnit, nil, nil, kT, &eYeO0)
+var sSGVr = f("ANY", &pUnit, nil, nil, kT, &eSGVr)
+var saE7j = f("HEAD", &pUnit, nil, nil, kT, &eaE7j)
+var s9pHa = f("OPTIONS", &pUnit, nil, nil, kT, &e9pHa)
+var s7v5V = s(&i7v5V, &m7v5V, nil, kT, &e7v5V)
+var s5Dts = f("path", &i4gAu, nil, nil, ks, &e5Dts)
+var snYyq = f("method", &iHwsH, nil, nil, ks, &enYyq)
+var sk6uL = f("resourceArn", &iL3Ec, nil, nil, ks, &ek6uL)
+var sBXzg = s(&iBXzg, nil, nil, ks, &eBXzg)
+var s1J78 = s(&i1J78, &m1J78, nil, kL, &e1J78)
+var syHtT = f("member", &i1i3b, nil, nil, ks, &eyHtT)
+var sw1MU = s(&iw1MU, &mw1MU, &t50, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var seC8n = s(&ieC8n, &meC8n, &t51, kT, &eeC8n)
+var sjZ9s = f("message", &pString, nil, nil, ks, &ejZ9s)
+var sExch = s(&iExch, nil, nil, ks, &eExch)
+var sm80z = s(&im80z, nil, nil, ks, &em80z)
+var sNEjy = s(&iNEjy, nil, nil, ki, &eNEjy)
+var sm6qs = s(&im6qs, &mm6qs, nil, kT, &em6qs)
+var sPfbG = f("eventId", &iHUnT, nil, nil, ks, &ePfbG)
+var sBEYG = f("eventType", &iTc7z, &mTc7z, nil, ke, &eBEYG)
+var sG7H2 = f("status", &iCZqt, &mCZqt, nil, ke, &eG7H2)
+var sHKnA = f("wafApiSecurityEventDetail", &iPGtJ, &mPGtJ, nil, kT, &eHKnA)
+var swO8m = f("startedAt", &pTimestamp, nil, nil, kt, &ewO8m)
+var sjsBJ = f("endedAt", &pTimestamp, nil, nil, kt, &ejsBJ)
+var slpAd = f("updatedAt", &pTimestamp, nil, nil, kt, &elpAd)
+var sSsAH = s(&iSsAH, &mSsAH, nil, kL, &eSsAH)
+var sZzr0 = f("member", &im6qs, &mm6qs, nil, kT, &eZzr0)
+var shUgT = s(&ihUgT, &mhUgT, nil, kT, &ehUgT)
+var s39UD = f("postureId", &pString, nil, nil, ks, &e39UD)
+var slwgu = f("postureStatus", &ijABu, &mjABu, nil, ke, &elwgu)
+var sGKWP = f("reason", &i4vsk, &m4vsk, nil, ke, &eGKWP)
+var si0ky = f("updatedAt", &pTimestamp, nil, nil, kt, &ei0ky)
+var sK9Gu = s(&iK9Gu, &mK9Gu, nil, kL, &eK9Gu)
+var sTkPG = f("member", &ihUgT, &mhUgT, nil, kT, &eTkPG)
+var s4qhM = s(&i4qhM, nil, nil, ks, &e4qhM)
+var sUarp = s(&iUarp, &mUarp, nil, kL, &eUarp)
+var sJ2DA = f("member", &i4qhM, nil, nil, ks, &eJ2DA)
+var socj5 = s(&iocj5, &mocj5, nil, kL, &eocj5)
+var sGdP0 = f("member", &izUzI, &mzUzI, nil, kT, &eGdP0)
+var szUzI = s(&izUzI, &mzUzI, nil, kT, &ezUzI)
+var s2EFI = f("managedApiId", &i4qhM, nil, nil, ks, &e2EFI)
+var sb8BP = f("managedApiArn", &im80z, nil, nil, ks, &eb8BP)
+var saNHx = f("apiSignature", &iU3lz, &mU3lz, nil, kT, &eaNHx)
+var sqIjQ = f("createdAt", &pTimestamp, nil, nil, kt, &eqIjQ)
+var sOFlu = f("updatedAt", &pTimestamp, nil, nil, kt, &eOFlu)
+var sbqiT = s(&ibqiT, &mbqiT, nil, ke, &ebqiT)
+var saYbO = f("SELF", &pUnit, nil, nil, kT, &eaYbO)
+var shBuK = f("ORGANIZATION", &pUnit, nil, nil, kT, &ehBuK)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sHwsH = s(&iHwsH, nil, nil, ks, &eHwsH)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sZDOl = s(&iZDOl, nil, nil, kT, &eZDOl)
+var sefJj = s(&iefJj, &mefJj, nil, kL, &eefJj)
+var s5e0L = f("member", &ijDRk, &mjDRk, nil, ke, &e5e0L)
+var srj76 = s(&irj76, nil, nil, ks, &erj76)
+var s7sZe = s(&i7sZe, nil, nil, ks, &e7sZe)
+var sKc4p = s(&iKc4p, &mKc4p, nil, kL, &eKc4p)
+var sbevF = f("member", &i7sZe, nil, nil, ks, &ebevF)
+var sVK2g = s(&iVK2g, &mVK2g, nil, kT, &eVK2g)
+var sT4Ls = f("arn", &iWIHO, nil, nil, ks, &eT4Ls)
+var sKI4R = f("status", &ifWGE, &mfWGE, nil, ke, &eKI4R)
+var s6rlM = f("discoverySources", &i5z68, &m5z68, nil, kL, &e6rlM)
+var sAEEj = f("exclusionFilters", &iN1Fs, &mN1Fs, nil, kT, &eAEEj)
+var soEdE = f("discoveryFilters", &iM0vI, &mM0vI, nil, kU, &eoEdE)
+var sEqC3 = f("features", &iezEk, &mezEk, nil, kL, &eEqC3)
+var s9PCL = f("createdAt", &pTimestamp, nil, nil, kt, &e9PCL)
+var sV75U = f("updatedAt", &pTimestamp, nil, nil, kt, &eV75U)
+var sM0vI = s(&iM0vI, &mM0vI, nil, kU, &eM0vI)
+var sPvsV = f("exclusionFilters", &iN1Fs, &mN1Fs, nil, kT, &ePvsV)
+var sIocR = f("inclusionFilters", &ix2sm, &mx2sm, nil, kT, &eIocR)
+var sWIHO = s(&iWIHO, nil, nil, ks, &eWIHO)
+var sbpxJ = s(&ibpxJ, nil, nil, ks, &ebpxJ)
+var sTn3x = s(&iTn3x, nil, nil, ks, &eTn3x)
+var s4gAu = s(&i4gAu, nil, nil, ks, &e4gAu)
+var sYAeA = s(&iYAeA, nil, nil, ks, &eYAeA)
+var saKxr = s(&iaKxr, nil, nil, ks, &eaKxr)
+var suv5u = s(&iuv5u, &muv5u, nil, kT, &euv5u)
+var sBNry = f("displayName", &ixBKr, nil, nil, ks, &eBNry)
+var sW7ZE = f("description", &iRbYw, nil, nil, ks, &eW7ZE)
+var sq1Bn = f("theme", &isYjC, &msYjC, nil, kT, &eq1Bn)
+var sRbYw = s(&iRbYw, nil, nil, ks, &eRbYw)
+var sVfqQ = s(&iVfqQ, nil, nil, ks, &eVfqQ)
+var sIMs5 = s(&iIMs5, nil, nil, ks, &eIMs5)
+var sfpbQ = s(&ifpbQ, &mfpbQ, nil, kL, &efpbQ)
+var syLm8 = f("member", &i8MdE, &m8MdE, nil, kT, &eyLm8)
+var sxBKr = s(&ixBKr, nil, nil, ks, &exBKr)
+var s7cL0 = s(&i7cL0, &m7cL0, nil, kT, &e7cL0)
+var sQVBA = f("exception", &i95SU, &m95SU, nil, ke, &eQVBA)
+var s1lo8 = f("message", &iJJJN, nil, nil, ks, &e1lo8)
+var s95SU = s(&i95SU, &m95SU, nil, ke, &e95SU)
+var siwEw = f("INTERNAL_FAILURE", &pUnit, nil, nil, kT, &eiwEw)
+var ssBqP = f("UNSHARED_PRODUCT_EXCEPTION", &pUnit, nil, nil, kT, &esBqP)
+var sKRXP = f("CLOUDFRONT_DOMAIN_IN_USE", &pUnit, nil, nil, kT, &eKRXP)
+var stlJv = f("MISSING_CLOUDFRONT_PERMISSIONS", &pUnit, nil, nil, kT, &etlJv)
+var s8MdE = s(&i8MdE, &m8MdE, nil, kT, &e8MdE)
+var sI4Nj = f("portalId", &iIMs5, nil, nil, ks, &eI4Nj)
+var su2nI = f("portalArn", &iaKxr, nil, nil, ks, &eu2nI)
+var s7mGS = f("endpointConfiguration", &ivasm, &mvasm, nil, kT, &e7mGS)
+var sWcZG = f("authorization", &iKS8S, &mKS8S, nil, kT, &eWcZG)
+var sIbTq = f("portalContent", &iuv5u, &muv5u, nil, kT, &eIbTq)
+var s2EGJ = f("includedProductArns", &i1J78, &m1J78, nil, kL, &e2EGJ)
+var suwob = f("publishStatus", &iURui, &mURui, nil, ke, &euwob)
+var shnyL = f("statusException", &i7cL0, &m7cL0, nil, kT, &ehnyL)
+var sAGE9 = f("updatedAt", &pTimestamp, nil, nil, kt, &eAGE9)
+var sZoqj = f("publishedAt", &pTimestamp, nil, nil, kt, &eZoqj)
+var sFEqx = f("publishDescription", &i5I73, nil, nil, ks, &eFEqx)
+var sfyl9 = f("rumAppMonitorName", &i1S0J, nil, nil, ks, &efyl9)
+var s0dRc = f("preview", &iCahs, &mCahs, nil, kT, &e0dRc)
+var ssYjC = s(&isYjC, &msYjC, nil, kT, &esYjC)
+var sZLLU = f("customColors", &iDA9T, &mDA9T, nil, kT, &eZLLU)
+var sMZUi = f("logoUploadedAt", &pTimestamp, nil, nil, kt, &eMZUi)
+var sjABu = s(&ijABu, &mjABu, nil, ke, &ejABu)
+var ssE07 = f("TRUE", &pUnit, nil, nil, kT, &esE07)
+var s2nS7 = f("FALSE", &pUnit, nil, nil, kT, &e2nS7)
+var s75uo = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &e75uo)
+var sLpR5 = f("INSUFFICIENT_DATA", &pUnit, nil, nil, kT, &eLpR5)
+var sCahs = s(&iCahs, &mCahs, nil, kT, &eCahs)
+var sGHpy = f("previewStatus", &iiRaX, &miRaX, nil, ke, &eGHpy)
+var s67Z9 = f("statusException", &i7cL0, &m7cL0, nil, kT, &e67Z9)
+var sKcUh = f("previewUrl", &pString, nil, nil, ks, &eKcUh)
+var siRaX = s(&iiRaX, &miRaX, nil, ke, &eiRaX)
+var s99sb = f("PREVIEW_IN_PROGRESS", &pUnit, nil, nil, kT, &e99sb)
+var s2c4K = f("PREVIEW_FAILED", &pUnit, nil, nil, kT, &e2c4K)
+var sU2b2 = f("PREVIEW_READY", &pUnit, nil, nil, kT, &eU2b2)
+var sJAs7 = s(&iJAs7, nil, nil, ks, &eJAs7)
+var sG9QF = s(&iG9QF, &mG9QF, nil, kL, &eG9QF)
+var s3umK = f("member", &iJAs7, nil, nil, ks, &e3umK)
+var sMf8t = s(&iMf8t, nil, nil, ks, &eMf8t)
+var sa5Ep = s(&ia5Ep, &ma5Ep, nil, kL, &ea5Ep)
+var sd5Pf = f("member", &iIRzI, &mIRzI, nil, kT, &ed5Pf)
+var spCXp = s(&ipCXp, &mpCXp, nil, kT, &epCXp)
+var suxiE = f("exception", &iMsrC, &mMsrC, nil, ke, &euxiE)
+var saMZe = f("message", &iJJJN, nil, nil, ks, &eaMZe)
+var sMsrC = s(&iMsrC, &mMsrC, nil, ke, &eMsrC)
+var s781s = f("INTERNAL_FAILURE", &pUnit, nil, nil, kT, &e781s)
+var sdwUk = f("RESOURCE_DELETED", &pUnit, nil, nil, kT, &edwUk)
+var szDMx = f("MEMBER_LEFT_ORG", &pUnit, nil, nil, kT, &ezDMx)
+var sIRzI = s(&iIRzI, &mIRzI, nil, kT, &eIRzI)
+var su9F1 = f("productApiPageId", &iMf8t, nil, nil, ks, &eu9F1)
+var sgL8C = f("productApiPageArn", &iJAs7, nil, nil, ks, &egL8C)
+var sZM4Y = f("apiId", &i8wdU, &m8wdU, nil, kT, &eZM4Y)
+var sl43t = f("operationName", &irj76, nil, nil, ks, &el43t)
+var sb9E6 = f("apiUrl", &iRTYH, nil, nil, ks, &eb9E6)
+var siVhv = f("tryItState", &iMp4h, &mMp4h, nil, ke, &eiVhv)
+var sNtSQ = f("updatedAt", &pTimestamp, nil, nil, kt, &eNtSQ)
+var sHitU = f("status", &ic8Ol, &mc8Ol, nil, ke, &eHitU)
+var sODei = f("statusException", &ipCXp, &mpCXp, nil, kT, &eODei)
+var s1i3b = s(&i1i3b, nil, nil, ks, &e1i3b)
+var sXvWf = s(&iXvWf, nil, nil, ks, &eXvWf)
+var sVVwk = s(&iVVwk, &mVVwk, nil, ke, &eVVwk)
+var sJr41 = f("API_PAGE_ATTACHED", &pUnit, nil, nil, kT, &eJr41)
+var slV4S = f("EVALUATION_ERROR", &pUnit, nil, nil, kT, &elV4S)
+var skokM = s(&ikokM, nil, nil, ks, &ekokM)
+var scbWB = s(&icbWB, &mcbWB, nil, kL, &ecbWB)
+var s4a36 = f("member", &it0VW, &mt0VW, nil, kT, &e4a36)
+var s8K0t = s(&i8K0t, nil, nil, ks, &e8K0t)
+var s2h9V = s(&i2h9V, nil, nil, ks, &e2h9V)
+var sMHVD = s(&iMHVD, &mMHVD, nil, kL, &eMHVD)
+var s0xu3 = f("member", &i2h9V, nil, nil, ks, &e0xu3)
+var s0tuv = s(&i0tuv, nil, nil, ks, &e0tuv)
+var szyie = s(&izyie, &mzyie, nil, kL, &ezyie)
+var sB75Z = f("member", &in9xR, &mn9xR, nil, kT, &eB75Z)
+var sn9xR = s(&in9xR, &mn9xR, nil, kT, &en9xR)
+var son4p = f("productPageId", &i0tuv, nil, nil, ks, &eon4p)
+var s4DGm = f("productPageArn", &i2h9V, nil, nil, ks, &e4DGm)
+var sJcwp = f("pageTitle", &iTn3x, nil, nil, ks, &eJcwp)
+var sNJWr = f("updatedAt", &pTimestamp, nil, nil, kt, &eNJWr)
+var san79 = s(&ian79, &man79, nil, ke, &ean79)
+var s4xqY = f("ACTIVE", &pUnit, nil, nil, kT, &e4xqY)
+var sFlta = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eFlta)
+var szYGT = f("FAILED", &pUnit, nil, nil, kT, &ezYGT)
+var st0VW = s(&it0VW, &mt0VW, nil, kT, &et0VW)
+var sz8ju = f("productId", &ikokM, nil, nil, ks, &ez8ju)
+var sMewh = f("productArn", &i1i3b, nil, nil, ks, &eMewh)
+var s0epb = f("displayName", &i8K0t, nil, nil, ks, &e0epb)
+var sjBr6 = f("description", &iXvWf, nil, nil, ks, &ejBr6)
+var s7yzF = f("updatedAt", &pTimestamp, nil, nil, kt, &e7yzF)
+var sXc8L = f("apiSelectionConfiguration", &ijNK0, &mjNK0, nil, kT, &eXc8L)
+var senT0 = f("status", &ian79, &man79, nil, ke, &eenT0)
+var sBxH0 = f("failureReason", &iVVwk, &mVVwk, nil, ke, &eBxH0)
+var s5I73 = s(&i5I73, nil, nil, ks, &e5I73)
+var sURui = s(&iURui, &mURui, nil, ke, &eURui)
+var sB6Z7 = f("PUBLISHED", &pUnit, nil, nil, kT, &eB6Z7)
+var sQC6Q = f("PUBLISH_IN_PROGRESS", &pUnit, nil, nil, kT, &eQC6Q)
+var s0Tr2 = f("PUBLISH_FAILED", &pUnit, nil, nil, kT, &e0Tr2)
+var smNJD = f("DISABLE_IN_PROGRESS", &pUnit, nil, nil, kT, &emNJD)
+var saT3B = f("DISABLE_FAILED", &pUnit, nil, nil, kT, &eaT3B)
+var sgIsp = f("DISABLED", &pUnit, nil, nil, kT, &egIsp)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var s2wrj = s(&i2wrj, &m2wrj, nil, kL, &e2wrj)
+var sl0QT = f("member", &iL3Ec, nil, nil, ks, &el0QT)
+var svunP = s(&ivunP, &mvunP, &t52, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var s91lu = s(&i91lu, &m91lu, nil, ke, &e91lu)
+var s6Q8o = f("ALL", &pUnit, nil, nil, kT, &e6Q8o)
+var sgi1s = f("SELF", &pUnit, nil, nil, kT, &egi1s)
+var sHv6i = f("OTHER_ACCOUNTS", &pUnit, nil, nil, kT, &eHv6i)
+var shZ4d = s(&ihZ4d, &mhZ4d, nil, kT, &ehZ4d)
+var stZ85 = f("key", &ioRwj, &moRwj, nil, ke, &etZ85)
+var sR0gE = f("values", &iAzBH, &mAzBH, nil, kL, &eR0gE)
+var soRwj = s(&ioRwj, &moRwj, nil, ke, &eoRwj)
+var spze8 = f("RESOURCE_ARN", &pUnit, nil, nil, kT, &epze8)
+var szI4Q = f("HOST", &pUnit, nil, nil, kT, &ezI4Q)
+var sisHF = f("METHOD", &pUnit, nil, nil, kT, &eisHF)
+var s9zpc = f("PATH", &pUnit, nil, nil, kT, &e9zpc)
+var sCcmH = f("PORT", &pUnit, nil, nil, kT, &eCcmH)
+var s4gbu = f("ACCOUNT", &pUnit, nil, nil, kT, &e4gbu)
+var szyO2 = s(&izyO2, &mzyO2, nil, kL, &ezyO2)
+var sa0uu = f("member", &ihZ4d, &mhZ4d, nil, kT, &ea0uu)
+var s16zI = s(&i16zI, nil, nil, ks, &e16zI)
+var sAzBH = s(&iAzBH, &mAzBH, nil, kL, &eAzBH)
+var sJ0kE = f("member", &i16zI, nil, nil, ks, &eJ0kE)
+var s1S0J = s(&i1S0J, nil, nil, ks, &e1S0J)
+var srZoS = s(&irZoS, &mrZoS, nil, kT, &erZoS)
+var s36sC = f("sectionName", &pString, nil, nil, ks, &e36sC)
+var sbTvd = f("productApiPageArns", &iG9QF, &mG9QF, nil, kL, &ebTvd)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var scMQE = f("AVAILABLE", &pUnit, nil, nil, kT, &ecMQE)
+var sXDQA = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eXDQA)
+var sfTdt = f("FAILED", &pUnit, nil, nil, kT, &efTdt)
+var sYAKx = s(&iYAKx, nil, nil, ks, &eYAKx)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var siPlz = s(&iiPlz, nil, nil, ks, &eiPlz)
+var sqoZL = s(&iqoZL, nil, nil, ks, &eqoZL)
+var sMp4h = s(&iMp4h, &mMp4h, nil, ke, &eMp4h)
+var s2e2T = f("ENABLED", &pUnit, nil, nil, kT, &e2e2T)
+var stOen = f("DISABLED", &pUnit, nil, nil, kT, &etOen)
+var saH0V = s(&iaH0V, nil, nil, ks, &eaH0V)
+var s0e3p = s(&i0e3p, nil, nil, ks, &e0e3p)
+var s32fo = s(&i32fo, &m32fo, nil, ke, &e32fo)
+var spNY1 = f("PUBLIC", &pUnit, nil, nil, kT, &epNY1)
+var stoYE = f("PRIVATE", &pUnit, nil, nil, kT, &etoYE)
+var sPGtJ = s(&iPGtJ, &mPGtJ, nil, kT, &ePGtJ)
+var sc54O = f("label", &iqoZL, nil, nil, ks, &ec54O)
+var sWWqv = f("category", &iiPlz, nil, nil, ks, &eWWqv)
+var shYLJ = f("confidence", &i1iRk, &m1iRk, nil, ke, &ehYLJ)
+var sU4eg = f("webAclArn", &iWa2V, nil, nil, ks, &eU4eg)
+var s7FAs = s(&i7FAs, &m7FAs, nil, ke, &e7FAs)
+var sPX3x = f("ENABLED", &pUnit, nil, nil, kT, &ePX3x)
+var segns = f("DISABLED", &pUnit, nil, nil, kT, &eegns)
+var sWa2V = s(&iWa2V, nil, nil, ks, &eWa2V)
+var soSg9 = s(&ioSg9, &moSg9, nil, ke, &eoSg9)
+var sLPgj = f("MCP", &pUnit, nil, nil, kT, &eLPgj)
+var sF2YK = f("LLM", &pUnit, nil, nil, kT, &eF2YK)
+var sfrFf = f("A2A", &pUnit, nil, nil, kT, &efrFf)
+var sLQ0a = s(&iLQ0a, &mLQ0a, nil, kL, &eLQ0a)
+var s2vy6 = f("member", &ioSg9, &moSg9, nil, ke, &e2vy6)
+var s8as6 = s(&i8as6, &m8as6, nil, kT, &e8as6)
+var syk3b = f("productId", &ikokM, nil, &t53, ks, &eyk3b)
+var sSj2I = f("managedApiIds", &iUarp, &mUarp, nil, kL, &eSj2I)
+var sOI7P = s(&iOI7P, &mOI7P, nil, kT, &eOI7P)
+var sMa3m = f("failedItems", &is4F4, &ms4F4, nil, kL, &eMa3m)
+var spcG2 = s(&ipcG2, &mpcG2, nil, kT, &epcG2)
+var smp6E = f("apiSignature", &iU3lz, &mU3lz, nil, kT, &emp6E)
+var s3o9x = f("tags", &ioKcR, &moKcR, nil, kM, &e3o9x)
+var s455o = s(&i455o, &m455o, nil, kT, &e455o)
+var s7rYM = f("managedApiId", &i4qhM, nil, nil, ks, &e7rYM)
+var s8qTm = f("managedApiArn", &im80z, nil, nil, ks, &e8qTm)
+var sgpAx = f("apiSignature", &iU3lz, &mU3lz, nil, kT, &egpAx)
+var suiyI = f("createdAt", &pTimestamp, nil, nil, kt, &euiyI)
+var sAJy7 = f("updatedAt", &pTimestamp, nil, nil, kt, &eAJy7)
+var sAy1C = f("tags", &ioKcR, &moKcR, nil, kM, &eAy1C)
+var sMZv8 = s(&iMZv8, &mMZv8, nil, kT, &eMZv8)
+var sHbat = f("portalContent", &iuv5u, &muv5u, nil, kT, &eHbat)
+var ss3XF = f("endpointConfiguration", &iXkwa, &mXkwa, nil, kU, &es3XF)
+var sCZJE = f("authorization", &iKS8S, &mKS8S, nil, kT, &eCZJE)
+var suklm = f("includedProductArns", &i1J78, &m1J78, nil, kL, &euklm)
+var sWprd = f("logoUri", &iExch, nil, nil, ks, &eWprd)
+var sHbQ0 = f("rumAppMonitorName", &i1S0J, nil, nil, ks, &eHbQ0)
+var sCwAW = f("tags", &ioKcR, &moKcR, nil, kM, &eCwAW)
+var sfQzy = s(&ifQzy, &mfQzy, nil, kT, &efQzy)
+var sE3H9 = f("portalId", &iIMs5, nil, nil, ks, &eE3H9)
+var sPY73 = f("portalArn", &iaKxr, nil, nil, ks, &ePY73)
+var s3oYe = f("endpointConfiguration", &ivasm, &mvasm, nil, kT, &e3oYe)
+var sKgV9 = f("authorization", &iKS8S, &mKS8S, nil, kT, &eKgV9)
+var sixM4 = f("portalContent", &iuv5u, &muv5u, nil, kT, &eixM4)
+var s8K1v = f("includedProductArns", &i1J78, &m1J78, nil, kL, &e8K1v)
+var sLnVr = f("publishStatus", &iURui, &mURui, nil, ke, &eLnVr)
+var sZTGE = f("statusException", &i7cL0, &m7cL0, nil, kT, &eZTGE)
+var skYAS = f("updatedAt", &pTimestamp, nil, nil, kt, &ekYAS)
+var sC1Xt = f("publishedAt", &pTimestamp, nil, nil, kt, &eC1Xt)
+var sZNG7 = f("publishDescription", &i5I73, nil, nil, ks, &eZNG7)
+var smHUD = f("rumAppMonitorName", &i1S0J, nil, nil, ks, &emHUD)
+var s5V8c = f("tags", &ioKcR, &moKcR, nil, kM, &e5V8c)
+var s3y5E = s(&i3y5E, &m3y5E, nil, kT, &e3y5E)
+var sru2o = f("portalId", &iIMs5, nil, &t53, ks, &eru2o)
+var sPVNv = s(&iPVNv, &mPVNv, nil, kT, &ePVNv)
+var sk6PD = f("productId", &ikokM, nil, &t53, ks, &ek6PD)
+var sIEWt = f("managedApiId", &i4qhM, nil, nil, ks, &eIEWt)
+var sXCh2 = f("displayContent", &iGUf1, &mGUf1, nil, kU, &eXCh2)
+var sQjSi = f("tryItState", &iMp4h, &mMp4h, nil, ke, &eQjSi)
+var sPVFu = f("tags", &ioKcR, &moKcR, nil, kM, &ePVFu)
+var sxsEM = s(&ixsEM, &mxsEM, nil, kT, &exsEM)
+var sP7wL = f("productApiPageId", &iMf8t, nil, nil, ks, &eP7wL)
+var sYQwY = f("productApiPageArn", &iJAs7, nil, nil, ks, &eYQwY)
+var sAmDU = f("apiId", &i8wdU, &m8wdU, nil, kT, &eAmDU)
+var sQMvO = f("displayContent", &i8Hgj, &m8Hgj, nil, kT, &eQMvO)
+var s7sZm = f("tryItState", &iMp4h, &mMp4h, nil, ke, &e7sZm)
+var sIgyA = f("updatedAt", &pTimestamp, nil, nil, kt, &eIgyA)
+var scLo9 = f("status", &ic8Ol, &mc8Ol, nil, ke, &ecLo9)
+var snMYQ = f("statusException", &ipCXp, &mpCXp, nil, kT, &enMYQ)
+var sdQtu = f("tags", &ioKcR, &moKcR, nil, kM, &edQtu)
+var sUF8m = s(&iUF8m, &mUF8m, nil, kT, &eUF8m)
+var sPUUa = f("displayName", &i8K0t, nil, nil, ks, &ePUUa)
+var sO4dZ = f("description", &iXvWf, nil, nil, ks, &eO4dZ)
+var sldKF = f("tags", &ioKcR, &moKcR, nil, kM, &eldKF)
+var sGiJN = f("apiSelectionConfiguration", &ijNK0, &mjNK0, nil, kT, &eGiJN)
+var sR99X = s(&iR99X, &mR99X, nil, kT, &eR99X)
+var spkxZ = f("productId", &ikokM, nil, nil, ks, &epkxZ)
+var s8yZt = f("productArn", &i1i3b, nil, nil, ks, &e8yZt)
+var sfhmH = f("displayName", &i8K0t, nil, nil, ks, &efhmH)
+var slWLv = f("displayOrder", &i621C, &m621C, nil, kT, &elWLv)
+var sBYcI = f("description", &iXvWf, nil, nil, ks, &eBYcI)
+var svWq9 = f("updatedAt", &pTimestamp, nil, nil, kt, &evWq9)
+var szatO = f("tags", &ioKcR, &moKcR, nil, kM, &ezatO)
+var sQ6yJ = f("apiSelectionConfiguration", &ijNK0, &mjNK0, nil, kT, &eQ6yJ)
+var sraIG = f("status", &ian79, &man79, nil, ke, &eraIG)
+var s38Xf = f("failureReason", &iVVwk, &mVVwk, nil, ke, &e38Xf)
+var sDm1y = s(&iDm1y, &mDm1y, nil, kT, &eDm1y)
+var sqmGl = f("productId", &ikokM, nil, &t53, ks, &eqmGl)
+var sjX6H = f("displayContent", &iMCkO, &mMCkO, nil, kT, &ejX6H)
+var sPcgU = f("tags", &ioKcR, &moKcR, nil, kM, &ePcgU)
+var sf3C2 = s(&if3C2, &mf3C2, nil, kT, &ef3C2)
+var sojFj = f("productPageId", &i0tuv, nil, nil, ks, &eojFj)
+var sgAZV = f("productPageArn", &i2h9V, nil, nil, ks, &egAZV)
+var sSbZM = f("displayContent", &iMCkO, &mMCkO, nil, kT, &eSbZM)
+var sqULI = f("updatedAt", &pTimestamp, nil, nil, kt, &eqULI)
+var sMEjs = f("tags", &ioKcR, &moKcR, nil, kM, &eMEjs)
+var sTgRq = s(&iTgRq, nil, nil, kT, &eTgRq)
+var sS2ok = s(&iS2ok, &mS2ok, nil, kT, &eS2ok)
+var sCujC = f("managedApiId", &i4qhM, nil, &t53, ks, &eCujC)
+var sqQib = s(&iqQib, nil, nil, kT, &eqQib)
+var sUdaf = s(&iUdaf, nil, nil, kT, &eUdaf)
+var sHh7w = s(&iHh7w, &mHh7w, nil, kT, &eHh7w)
+var suha8 = f("portalId", &iIMs5, nil, &t53, ks, &euha8)
+var sIhyv = s(&iIhyv, &mIhyv, nil, kT, &eIhyv)
+var sAAuF = f("productId", &ikokM, nil, &t53, ks, &eAAuF)
+var swIHm = f("productApiPageId", &iMf8t, nil, &t53, ks, &ewIHm)
+var s7qjV = s(&i7qjV, &m7qjV, nil, kT, &e7qjV)
+var s6wyq = f("productId", &ikokM, nil, &t53, ks, &e6wyq)
+var sPRGP = s(&iPRGP, &mPRGP, nil, kT, &ePRGP)
+var sHOZT = f("productId", &ikokM, nil, &t53, ks, &eHOZT)
+var sR6fM = f("productPageId", &i0tuv, nil, &t53, ks, &eR6fM)
+var siU4v = s(&iiU4v, &miU4v, nil, kT, &eiU4v)
+var sMSdQ = f("productId", &ikokM, nil, &t53, ks, &eMSdQ)
+var sqMWc = s(&iqMWc, &mqMWc, nil, kT, &eqMWc)
+var sf6Bf = f("productId", &ikokM, nil, &t53, ks, &ef6Bf)
+var skGWP = f("managedApiIds", &iUarp, &mUarp, nil, kL, &ekGWP)
+var s5Q2y = s(&i5Q2y, &m5Q2y, nil, kT, &e5Q2y)
+var sHl67 = f("failedItems", &is4F4, &ms4F4, nil, kL, &eHl67)
+var s3k7D = s(&i3k7D, &m3k7D, nil, kT, &e3k7D)
+var sWb5s = f("method", &iCNKa, &mCNKa, &t54, ke, &eWb5s)
+var s8qK0 = f("host", &iNw6I, nil, &t55, ks, &e8qK0)
+var sPU87 = f("port", &pInteger, nil, &t56, ki, &ePU87)
+var s63iA = f("path", &i4gAu, nil, &t57, ks, &e63iA)
+var sF747 = f("resourceArn", &iL3Ec, nil, &t58, ks, &eF747)
+var sx9Iq = s(&ix9Iq, &mx9Iq, nil, kT, &ex9Iq)
+var sDPtD = f("item", &iUHte, &mUHte, nil, kT, &eDPtD)
+var s70DO = s(&i70DO, nil, nil, kT, &e70DO)
+var sDx5R = s(&iDx5R, &mDx5R, nil, kT, &eDx5R)
+var sfDoY = f("discoveryConfiguration", &iG3j0, &mG3j0, nil, kT, &efDoY)
+var sJg1p = f("tags", &ioKcR, &moKcR, nil, kM, &eJg1p)
+var sBYX2 = s(&iBYX2, &mBYX2, nil, kT, &eBYX2)
+var safGp = f("managedApiId", &i4qhM, nil, &t53, ks, &eafGp)
+var s25ON = s(&i25ON, &m25ON, nil, kT, &e25ON)
+var s1Glj = f("managedApiId", &i4qhM, nil, nil, ks, &e1Glj)
+var sLAFP = f("managedApiArn", &im80z, nil, nil, ks, &eLAFP)
+var s11EW = f("apiSignature", &iU3lz, &mU3lz, nil, kT, &e11EW)
+var sHwXo = f("createdAt", &pTimestamp, nil, nil, kt, &eHwXo)
+var ssTRm = f("updatedAt", &pTimestamp, nil, nil, kt, &esTRm)
+var ss8MA = f("findings", &iK9Gu, &mK9Gu, nil, kL, &es8MA)
+var sc7t6 = f("tags", &ioKcR, &moKcR, nil, kM, &ec7t6)
+var sWkOv = s(&iWkOv, nil, nil, kT, &eWkOv)
+var sCOx4 = s(&iCOx4, &mCOx4, nil, kT, &eCOx4)
+var sjOOF = f("discoveryConfiguration", &iVK2g, &mVK2g, nil, kT, &ejOOF)
+var sWbM8 = f("tags", &ioKcR, &moKcR, nil, kM, &eWbM8)
+var s9mlX = s(&i9mlX, &m9mlX, nil, kT, &e9mlX)
+var sDHqC = f("portalId", &iIMs5, nil, &t53, ks, &eDHqC)
+var sLJdY = s(&iLJdY, &mLJdY, nil, kT, &eLJdY)
+var s0n6v = f("portalId", &iIMs5, nil, nil, ks, &e0n6v)
+var sbnP5 = f("portalArn", &iaKxr, nil, nil, ks, &ebnP5)
+var sBHIp = f("endpointConfiguration", &ivasm, &mvasm, nil, kT, &eBHIp)
+var s6zBZ = f("authorization", &iKS8S, &mKS8S, nil, kT, &e6zBZ)
+var s5sQr = f("portalContent", &iuv5u, &muv5u, nil, kT, &e5sQr)
+var s4z8X = f("includedProductArns", &i1J78, &m1J78, nil, kL, &e4z8X)
+var sw0Pp = f("publishStatus", &iURui, &mURui, nil, ke, &ew0Pp)
+var sohXo = f("statusException", &i7cL0, &m7cL0, nil, kT, &eohXo)
+var s94jj = f("updatedAt", &pTimestamp, nil, nil, kt, &e94jj)
+var sVyG6 = f("publishedAt", &pTimestamp, nil, nil, kt, &eVyG6)
+var sOTn4 = f("publishDescription", &i5I73, nil, nil, ks, &eOTn4)
+var sXSvl = f("rumAppMonitorName", &i1S0J, nil, nil, ks, &eXSvl)
+var soyvK = f("preview", &iCahs, &mCahs, nil, kT, &eoyvK)
+var sz4lv = f("tags", &ioKcR, &moKcR, nil, kM, &ez4lv)
+var sivBY = s(&iivBY, &mivBY, nil, kT, &eivBY)
+var sCK5c = f("productId", &ikokM, nil, &t53, ks, &eCK5c)
+var sMP8R = f("productApiPageId", &iMf8t, nil, &t53, ks, &eMP8R)
+var sEiDl = f("resourceOwnerAccountId", &iB6R6, nil, &t59, ks, &eEiDl)
+var stjjp = f("includeRawDisplayContent", &pBoolean, nil, &t60, kz, &etjjp)
+var sXSJu = s(&iXSJu, &mXSJu, nil, kT, &eXSJu)
+var siUfp = f("productApiPageId", &iMf8t, nil, nil, ks, &eiUfp)
+var sZDB3 = f("productApiPageArn", &iJAs7, nil, nil, ks, &eZDB3)
+var sETrE = f("apiId", &i8wdU, &m8wdU, nil, kT, &eETrE)
+var s4W4n = f("displayContent", &i8Hgj, &m8Hgj, nil, kT, &e4W4n)
+var soCod = f("tryItState", &iMp4h, &mMp4h, nil, ke, &eoCod)
+var sSYbI = f("updatedAt", &pTimestamp, nil, nil, kt, &eSYbI)
+var sZ71I = f("status", &ic8Ol, &mc8Ol, nil, ke, &eZ71I)
+var sm0oL = f("rawDisplayContent", &pString, nil, nil, ks, &em0oL)
+var skKeL = f("statusException", &ipCXp, &mpCXp, nil, kT, &ekKeL)
+var s5rq1 = f("tags", &ioKcR, &moKcR, nil, kM, &e5rq1)
+var sLH6H = s(&iLH6H, &mLH6H, nil, kT, &eLH6H)
+var shcFg = f("productId", &ikokM, nil, &t53, ks, &ehcFg)
+var sMAFD = f("resourceOwnerAccountId", &iB6R6, nil, &t59, ks, &eMAFD)
+var s12XO = s(&i12XO, &m12XO, nil, kT, &e12XO)
+var sBeIJ = f("productId", &ikokM, nil, nil, ks, &eBeIJ)
+var sg9VW = f("productArn", &i1i3b, nil, nil, ks, &eg9VW)
+var sYuTM = f("displayName", &i8K0t, nil, nil, ks, &eYuTM)
+var sOOr2 = f("displayOrder", &i621C, &m621C, nil, kT, &eOOr2)
+var shsTq = f("description", &iXvWf, nil, nil, ks, &ehsTq)
+var sioNV = f("updatedAt", &pTimestamp, nil, nil, kt, &eioNV)
+var s5sdZ = f("tags", &ioKcR, &moKcR, nil, kM, &e5sdZ)
+var sSIzt = f("apiSelectionConfiguration", &ijNK0, &mjNK0, nil, kT, &eSIzt)
+var s3FyX = f("status", &ian79, &man79, nil, ke, &e3FyX)
+var suM6E = f("failureReason", &iVVwk, &mVVwk, nil, ke, &euM6E)
+var sbM3L = s(&ibM3L, &mbM3L, nil, kT, &ebM3L)
+var sKnIc = f("productId", &ikokM, nil, &t53, ks, &eKnIc)
+var s3JEj = f("productPageId", &i0tuv, nil, &t53, ks, &e3JEj)
+var shPuO = f("resourceOwnerAccountId", &iB6R6, nil, &t59, ks, &ehPuO)
+var slhQu = s(&ilhQu, &mlhQu, nil, kT, &elhQu)
+var shCNU = f("productPageId", &i0tuv, nil, nil, ks, &ehCNU)
+var s75dK = f("productPageArn", &i2h9V, nil, nil, ks, &e75dK)
+var sQpTx = f("displayContent", &iMCkO, &mMCkO, nil, kT, &eQpTx)
+var sE5HW = f("updatedAt", &pTimestamp, nil, nil, kt, &eE5HW)
+var stiTF = f("tags", &ioKcR, &moKcR, nil, kM, &etiTF)
+var ss6Ec = s(&is6Ec, &ms6Ec, nil, kT, &es6Ec)
+var s9sDH = f("productId", &ikokM, nil, &t53, ks, &e9sDH)
+var szIbY = s(&izIbY, &mzIbY, nil, kT, &ezIbY)
+var sj2L3 = f("productId", &ikokM, nil, nil, ks, &ej2L3)
+var sPloO = f("policyDocument", &iYAeA, nil, nil, ks, &ePloO)
+var sadW5 = f("tags", &ioKcR, &moKcR, nil, kM, &eadW5)
+var sfdFc = s(&ifdFc, &mfdFc, nil, kT, &efdFc)
+var sCkLk = f("filters", &itaMY, &mtaMY, nil, kT, &eCkLk)
+var s1Okt = f("maxResults", &iXYwW, nil, nil, ki, &e1Okt)
+var sgamA = f("nextToken", &iEW8R, nil, nil, ks, &egamA)
+var sLCiO = s(&iLCiO, &mLCiO, nil, kT, &eLCiO)
+var sE21Y = f("items", &i5eIZ, &m5eIZ, nil, kL, &eE21Y)
+var sY8WV = f("nextToken", &iEW8R, nil, nil, ks, &eY8WV)
+var skXbF = s(&ikXbF, &mkXbF, nil, kT, &ekXbF)
+var sWWy8 = f("discoverySource", &ijDRk, &mjDRk, &t61, ke, &eWWy8)
+var sZ6oL = f("maxResults", &iXYwW, nil, &t62, ki, &eZ6oL)
+var sEhqP = f("nextToken", &iEW8R, nil, &t63, ks, &eEhqP)
+var s6Cmx = s(&i6Cmx, &m6Cmx, nil, kT, &e6Cmx)
+var sZNMs = f("items", &icMbw, &mcMbw, nil, kL, &eZNMs)
+var sZV1F = f("nextToken", &iEW8R, nil, nil, ks, &eZV1F)
+var s5CFE = s(&i5CFE, &m5CFE, nil, kT, &e5CFE)
+var spQBo = f("managedApiId", &i4qhM, nil, &t53, ks, &epQBo)
+var sNhL3 = f("startedAfter", &pTimestamp, nil, &t64, kt, &eNhL3)
+var sbafD = f("startedBefore", &pTimestamp, nil, &t65, kt, &ebafD)
+var sUdSF = f("maxResults", &iNEjy, nil, &t62, ki, &eUdSF)
+var sHPzP = f("nextToken", &iEW8R, nil, &t63, ks, &eHPzP)
+var s9MBI = s(&i9MBI, &m9MBI, nil, kT, &e9MBI)
+var sIFgx = f("items", &iSsAH, &mSsAH, nil, kL, &eIFgx)
+var s5WbT = f("nextToken", &iEW8R, nil, nil, ks, &e5WbT)
+var swZXu = s(&iwZXu, &mwZXu, nil, kT, &ewZXu)
+var sd9Ct = f("maxResults", &iXYwW, nil, &t62, ki, &ed9Ct)
+var sS9lE = f("nextToken", &iEW8R, nil, &t63, ks, &eS9lE)
+var slNdI = f("productId", &ikokM, nil, &t66, ks, &elNdI)
+var s5uSF = s(&i5uSF, &m5uSF, nil, kT, &e5uSF)
+var sNXhP = f("nextToken", &iEW8R, nil, nil, ks, &eNXhP)
+var sgZvj = f("items", &iocj5, &mocj5, nil, kL, &egZvj)
+var sVBkS = s(&iVBkS, &mVBkS, nil, kT, &eVBkS)
+var sV7zq = f("maxResults", &iXYwW, nil, &t62, ki, &eV7zq)
+var spSpp = f("nextToken", &iEW8R, nil, &t63, ks, &epSpp)
+var ssPVc = s(&isPVc, &msPVc, nil, kT, &esPVc)
+var sIpeW = f("items", &ifpbQ, &mfpbQ, nil, kL, &eIpeW)
+var sf4M5 = f("nextToken", &iEW8R, nil, nil, ks, &ef4M5)
+var s72d0 = s(&i72d0, &m72d0, nil, kT, &e72d0)
+var sBBut = f("productId", &ikokM, nil, &t53, ks, &eBBut)
+var sAi9K = f("nextToken", &iEW8R, nil, &t63, ks, &eAi9K)
+var sKLFo = f("maxResults", &iXYwW, nil, &t62, ki, &eKLFo)
+var sZ7ur = f("resourceOwnerAccountId", &iB6R6, nil, &t59, ks, &eZ7ur)
+var sOEmi = s(&iOEmi, &mOEmi, nil, kT, &eOEmi)
+var seiXW = f("nextToken", &iEW8R, nil, nil, ks, &eeiXW)
+var sia0L = f("items", &ia5Ep, &ma5Ep, nil, kL, &eia0L)
+var sL6PS = s(&iL6PS, &mL6PS, nil, kT, &eL6PS)
+var s933J = f("productId", &ikokM, nil, &t53, ks, &e933J)
+var sQPnl = f("nextToken", &iEW8R, nil, &t63, ks, &eQPnl)
+var swYnB = f("maxResults", &iXYwW, nil, &t62, ki, &ewYnB)
+var sGBfm = f("resourceOwnerAccountId", &iB6R6, nil, &t59, ks, &eGBfm)
+var sjhkp = s(&ijhkp, &mjhkp, nil, kT, &ejhkp)
+var sO8nY = f("nextToken", &iEW8R, nil, nil, ks, &eO8nY)
+var sqF9Y = f("items", &izyie, &mzyie, nil, kL, &eqF9Y)
+var sH9XQ = s(&iH9XQ, &mH9XQ, nil, kT, &eH9XQ)
+var soPLG = f("maxResults", &iXYwW, nil, &t62, ki, &eoPLG)
+var sgrZH = f("nextToken", &iEW8R, nil, &t63, ks, &egrZH)
+var sUZXR = f("resourceOwner", &i91lu, &m91lu, &t67, ke, &eUZXR)
+var soU4a = f("managedApiId", &i4qhM, nil, &t68, ks, &eoU4a)
+var sZQFx = s(&iZQFx, &mZQFx, nil, kT, &eZQFx)
+var sgioT = f("nextToken", &iEW8R, nil, nil, ks, &egioT)
+var scosY = f("items", &icbWB, &mcbWB, nil, kL, &ecosY)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iL3Ec, nil, &t53, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, nil, kM, &eHWdi)
+var sJW5c = s(&iJW5c, &mJW5c, nil, kT, &eJW5c)
+var sU9Co = f("discoverySources", &iefJj, &mefJj, nil, kL, &eU9Co)
+var sDcc3 = f("excludedResources", &i2wrj, &m2wrj, nil, kL, &eDcc3)
+var sPwAe = f("features", &iezEk, &mezEk, nil, kL, &ePwAe)
+var snnK1 = f("tags", &ioKcR, &moKcR, nil, kM, &ennK1)
+var s9TlV = s(&i9TlV, &m9TlV, nil, kT, &e9TlV)
+var sh9Ro = f("discoveryConfiguration", &iG3j0, &mG3j0, nil, kT, &eh9Ro)
+var sp0Os = f("tags", &ioKcR, &moKcR, nil, kM, &ep0Os)
+var sWary = s(&iWary, &mWary, nil, kT, &eWary)
+var slm1v = f("discoverySources", &iefJj, &mefJj, nil, kL, &elm1v)
+var sZJow = f("exclusionFilters", &iN1Fs, &mN1Fs, nil, kT, &eZJow)
+var smxRw = f("discoveryFilters", &iM0vI, &mM0vI, nil, kU, &emxRw)
+var sEMMQ = f("features", &iezEk, &mezEk, nil, kL, &eEMMQ)
+var sc27W = f("tags", &ioKcR, &moKcR, nil, kM, &ec27W)
+var sj7e4 = s(&ij7e4, &mj7e4, nil, kT, &ej7e4)
+var sSwvG = f("discoveryConfiguration", &iVK2g, &mVK2g, nil, kT, &eSwvG)
+var sheB1 = f("tags", &ioKcR, &moKcR, nil, kM, &eheB1)
+var sfrHr = s(&ifrHr, &mfrHr, nil, kT, &efrHr)
+var sJ5En = f("productId", &ikokM, nil, &t53, ks, &eJ5En)
+var sFhyW = f("policyDocument", &iYAeA, nil, nil, ks, &eFhyW)
+var s3Evb = f("tags", &ioKcR, &moKcR, nil, kM, &e3Evb)
+var sJF8E = s(&iJF8E, &mJF8E, nil, kT, &eJF8E)
+var sfnTF = f("id", &iYAKx, nil, &t69, ks, &efnTF)
+var sKEdT = s(&iKEdT, &mKEdT, nil, kT, &eKEdT)
+var skIZl = f("id", &iYAKx, nil, &t69, ks, &ekIZl)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iL3Ec, nil, &t53, ks, &eyYnI)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iL3Ec, nil, &t53, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, &t70, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s9rgS = s(&i9rgS, &m9rgS, nil, kT, &e9rgS)
+var spE0J = f("portalId", &iIMs5, nil, &t53, ks, &epE0J)
+var sHUJ3 = f("portalContent", &iuv5u, &muv5u, nil, kT, &eHUJ3)
+var sUzrO = f("endpointConfiguration", &iXkwa, &mXkwa, nil, kU, &eUzrO)
+var sJzfC = f("authorization", &iKS8S, &mKS8S, nil, kT, &eJzfC)
+var s7Pp3 = f("rumAppMonitorName", &i1S0J, nil, nil, ks, &e7Pp3)
+var s2h3m = f("includedProductArns", &i1J78, &m1J78, nil, kL, &e2h3m)
+var seeES = f("logoUri", &iExch, nil, nil, ks, &eeeES)
+var s3GQM = s(&i3GQM, &m3GQM, nil, kT, &e3GQM)
+var slsCo = f("portalId", &iIMs5, nil, nil, ks, &elsCo)
+var sEh3s = f("portalArn", &iaKxr, nil, nil, ks, &eEh3s)
+var sCB6f = f("endpointConfiguration", &ivasm, &mvasm, nil, kT, &eCB6f)
+var swCB1 = f("authorization", &iKS8S, &mKS8S, nil, kT, &ewCB1)
+var sULS8 = f("portalContent", &iuv5u, &muv5u, nil, kT, &eULS8)
+var szZ2q = f("includedProductArns", &i1J78, &m1J78, nil, kL, &ezZ2q)
+var ssFY6 = f("publishStatus", &iURui, &mURui, nil, ke, &esFY6)
+var s7ar6 = f("statusException", &i7cL0, &m7cL0, nil, kT, &e7ar6)
+var sWjeK = f("updatedAt", &pTimestamp, nil, nil, kt, &eWjeK)
+var sELHd = f("publishedAt", &pTimestamp, nil, nil, kt, &eELHd)
+var sw3l8 = f("publishDescription", &i5I73, nil, nil, ks, &ew3l8)
+var sQAvl = f("rumAppMonitorName", &i1S0J, nil, nil, ks, &eQAvl)
+var sNefo = f("preview", &iCahs, &mCahs, nil, kT, &eNefo)
+var sS4UA = s(&iS4UA, &mS4UA, nil, kT, &eS4UA)
+var s40wZ = f("portalId", &iIMs5, nil, &t53, ks, &e40wZ)
+var sRh2g = f("status", &iMszR, &mMszR, nil, ke, &eRh2g)
+var spSPl = f("description", &i5I73, nil, nil, ks, &epSPl)
+var s8grU = s(&i8grU, &m8grU, nil, kT, &e8grU)
+var s08sM = f("productId", &ikokM, nil, &t53, ks, &e08sM)
+var smsHj = f("productApiPageId", &iMf8t, nil, &t53, ks, &emsHj)
+var s4OOl = f("displayContent", &iGUf1, &mGUf1, nil, kU, &e4OOl)
+var sH36r = f("tryItState", &iMp4h, &mMp4h, nil, ke, &eH36r)
+var sibdG = s(&iibdG, &mibdG, nil, kT, &eibdG)
+var sWxgN = f("productApiPageId", &iMf8t, nil, nil, ks, &eWxgN)
+var sOiHs = f("productApiPageArn", &iJAs7, nil, nil, ks, &eOiHs)
+var sX1TI = f("apiId", &i8wdU, &m8wdU, nil, kT, &eX1TI)
+var sOwaL = f("displayContent", &i8Hgj, &m8Hgj, nil, kT, &eOwaL)
+var sAIMX = f("tryItState", &iMp4h, &mMp4h, nil, ke, &eAIMX)
+var sHy2j = f("updatedAt", &pTimestamp, nil, nil, kt, &eHy2j)
+var s2Hhx = f("status", &ic8Ol, &mc8Ol, nil, ke, &e2Hhx)
+var spJPp = f("statusException", &ipCXp, &mpCXp, nil, kT, &epJPp)
+var seOpG = s(&ieOpG, &meOpG, nil, kT, &eeOpG)
+var sbSiI = f("productId", &ikokM, nil, &t53, ks, &ebSiI)
+var sxvQ2 = f("displayName", &i8K0t, nil, nil, ks, &exvQ2)
+var s49Ou = f("description", &iXvWf, nil, nil, ks, &e49Ou)
+var sywgd = f("displayOrder", &i621C, &m621C, nil, kT, &eywgd)
+var sQssl = f("apiSelectionConfiguration", &ijNK0, &mjNK0, nil, kT, &eQssl)
+var sQZbl = s(&iQZbl, &mQZbl, nil, kT, &eQZbl)
+var sCWQX = f("productId", &ikokM, nil, nil, ks, &eCWQX)
+var sSmBz = f("productArn", &i1i3b, nil, nil, ks, &eSmBz)
+var scOmM = f("displayName", &i8K0t, nil, nil, ks, &ecOmM)
+var sQINN = f("displayOrder", &i621C, &m621C, nil, kT, &eQINN)
+var sCQfa = f("description", &iXvWf, nil, nil, ks, &eCQfa)
+var sYtm1 = f("updatedAt", &pTimestamp, nil, nil, kt, &eYtm1)
+var s70vU = f("apiSelectionConfiguration", &ijNK0, &mjNK0, nil, kT, &e70vU)
+var sukpm = f("status", &ian79, &man79, nil, ke, &eukpm)
+var sr6Tm = f("failureReason", &iVVwk, &mVVwk, nil, ke, &er6Tm)
+var syHlX = s(&iyHlX, &myHlX, nil, kT, &eyHlX)
+var sF3cX = f("productId", &ikokM, nil, &t53, ks, &eF3cX)
+var sk33w = f("productPageId", &i0tuv, nil, &t53, ks, &ek33w)
+var s5yh5 = f("displayContent", &iMCkO, &mMCkO, nil, kT, &e5yh5)
+var sfm4E = s(&ifm4E, &mfm4E, nil, kT, &efm4E)
+var sXDP0 = f("productPageId", &i0tuv, nil, nil, ks, &eXDP0)
+var srBhV = f("productPageArn", &i2h9V, nil, nil, ks, &erBhV)
+var sF1Nt = f("displayContent", &iMCkO, &mMCkO, nil, kT, &eF1Nt)
+var sCXaq = f("updatedAt", &pTimestamp, nil, nil, kt, &eCXaq)
+
+var AssociateManagedApis = &sCJwG
+
+var CreateManagedApi = &sBdvC
+
+var CreatePortal = &si7Bw
+
+var CreatePortalPreview = &sptsX
+
+var CreateProduct = &sCaxk
+
+var CreateProductApiPage = &sE2SP
+
+var CreateProductPage = &sBG0F
+
+var DeleteDiscoveryConfiguration = &s14qr
+
+var DeleteManagedApi = &s6vOl
+
+var DeleteOrganizationDiscoveryConfiguration = &sJu9B
+
+var DeletePortal = &sUEed
+
+var DeleteProduct = &s5gO1
+
+var DeleteProductApiPage = &s6ajA
+
+var DeleteProductPage = &sVXm6
+
+var DeleteProductSharingPolicy = &sQJDQ
+
+var DisassociateManagedApis = &sZs6L
+
+var GetApiInventoryItem = &sXYpF
+
+var GetDiscoveryConfiguration = &scPBt
+
+var GetManagedApi = &slY7P
+
+var GetOrganizationDiscoveryConfiguration = &s4JpT
+
+var GetPortal = &s15pv
+
+var GetProduct = &sWRcw
+
+var GetProductApiPage = &s3BOT
+
+var GetProductPage = &skbNP
+
+var GetProductSharingPolicy = &stZ3q
+
+var ListApiInventoryItems = &sWWXG
+
+var ListDiscoveryStatuses = &s3cnS
+
+var ListManagedApiEvents = &stqLS
+
+var ListManagedApis = &sa7YU
+
+var ListPortals = &s15vh
+
+var ListProductApiPages = &s6B6r
+
+var ListProductPages = &sjW3i
+
+var ListProducts = &sZEcK
+
+var ListTagsForResource = &sM9Sf
+
+var PutDiscoveryConfiguration = &s3kZg
+
+var PutOrganizationDiscoveryConfiguration = &s4V5b
+
+var PutProductSharingPolicy = &sVuO7
+
+var StartDiscovery = &sbOxq
+
+var StopDiscovery = &sLYej
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdatePortal = &spjUi
+
+var UpdatePortalPublishStatus = &s6bXs
+
+var UpdateProduct = &sKyIU
+
+var UpdateProductApiPage = &sKyuK
+
+var UpdateProductPage = &s3RDR
+
+var _APIPortalControlService = &sQ5nS
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AccountId = &sB6R6
+
+var _AccountIdList = &se5n1
+var _AccountIdList_member = &s9Uku
+
+var ACMManaged = &sPHvn
+var ACMManaged_domainName = &shI5r
+var ACMManaged_certificateArn = &sUHM2
+
+var _ApiEndpoint = &sRTYH
+
+var ApiId = &s8wdU
+var ApiId_identifierParts = &s2U34
+
+var ApiInventoryFilters = &staMY
+var ApiInventoryFilters_discoverySource = &sSk2r
+var ApiInventoryFilters_resourceArn = &sSU9L
+
+var ApiInventoryItem = &svvUS
+var ApiInventoryItem_method = &stbwB
+var ApiInventoryItem_host = &sNlkd
+var ApiInventoryItem_port = &sxZFs
+var ApiInventoryItem_path = &s1FFi
+var ApiInventoryItem_accountId = &szvi9
+var ApiInventoryItem_resourceArn = &s4Sbt
+var ApiInventoryItem_region = &sCC7f
+var ApiInventoryItem_discoverySource = &swz1o
+var ApiInventoryItem_firstSeen = &sno4V
+var ApiInventoryItem_lastSeen = &sMDss
+var ApiInventoryItem_visibility = &s07Xq
+var ApiInventoryItem_wafStatus = &shOgx
+var ApiInventoryItem_classification = &s8q3X
+var ApiInventoryItem_managedBy = &sfuWe
+var ApiInventoryItem_workloads = &sVPVI
+
+var ApiInventoryItemDetail = &sUHte
+var ApiInventoryItemDetail_method = &s1b9X
+var ApiInventoryItemDetail_host = &sJ4Ds
+var ApiInventoryItemDetail_port = &sEUDM
+var ApiInventoryItemDetail_path = &sv1ep
+var ApiInventoryItemDetail_accountId = &sHhgb
+var ApiInventoryItemDetail_resourceArn = &sDQJQ
+var ApiInventoryItemDetail_region = &sfzdw
+var ApiInventoryItemDetail_discoverySource = &sFA7n
+var ApiInventoryItemDetail_visibility = &sERZY
+var ApiInventoryItemDetail_wafStatus = &sX5KY
+var ApiInventoryItemDetail_classification = &sIKam
+var ApiInventoryItemDetail_managedBy = &sEOnr
+var ApiInventoryItemDetail_workloads = &sYIRz
+var ApiInventoryItemDetail_managedApiId = &sp6ug
+
+var _ApiInventoryItemList = &s5eIZ
+var _ApiInventoryItemList_member = &sLT7R
+
+var _ApiPageBody = &s7UHZ
+
+var ApiPageDisplayContent = &sGUf1
+var ApiPageDisplayContent_none = &s7toO
+var ApiPageDisplayContent_overrides = &s0pQ1
+
+var ApiPageDisplayContentResponse = &s8Hgj
+var ApiPageDisplayContentResponse_operationName = &sEK3u
+var ApiPageDisplayContentResponse_apiUrl = &sfQzi
+var ApiPageDisplayContentResponse_body = &svuPD
+
+var ApiSelectionConfiguration = &sjNK0
+var ApiSelectionConfiguration_apiSelectionMode = &sCNPN
+var ApiSelectionConfiguration_ruleFilters = &s7AQL
+
+var ApiSelectionMode = &sWF8E
+var ApiSelectionMode_CUSTOM = &skg8u
+var ApiSelectionMode_RULE_BASED = &sVmMq
+
+var ApiSignature = &sU3lz
+var ApiSignature_resourceArn = &s5X3W
+var ApiSignature_method = &sr9zw
+var ApiSignature_hostname = &sYWDQ
+var ApiSignature_port = &sBIwV
+var ApiSignature_path = &sKnTr
+
+var _AppClientId = &sRn61
+
+var Authorization = &sKS8S
+var Authorization_authorizationConfig = &szKXm
+var Authorization_fineGrainedAccessControl = &sxueG
+
+var AuthorizationConfig = &sUkR8
+var AuthorizationConfig_none = &solwh
+var AuthorizationConfig_cognitoConfig = &s7UAc
+
+var BadRequestException = &sfMKj
+var BadRequestException_message = &s1v8B
+
+var _CertificateArn = &sWrKr
+
+var Classification = &sdPYs
+var Classification_SHADOW = &sU538
+var Classification_MANAGED = &s0tS4
+var Classification_MANAGED_ZOMBIE = &s8DMa
+var Classification_MANAGED_ORPHANED = &sGUJ7
+
+var CognitoConfig = &s57pF
+var CognitoConfig_userPoolArn = &sABIp
+var CognitoConfig_appClientId = &s7jZ7
+var CognitoConfig_userPoolDomain = &sVPUd
+var CognitoConfig_identityPoolId = &sf0Vl
+
+var _Color = &s68GJ
+
+var Confidence = &s1iRk
+var Confidence_LOW = &sIYHC
+var Confidence_MEDIUM = &sUOY6
+var Confidence_HIGH = &sH3mf
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _Contents = &sEwqr
+var _Contents_member = &sOAfJ
+
+var CustomColors = &sDA9T
+var CustomColors_backgroundColor = &slfyp
+var CustomColors_navigationColor = &sG7Nl
+var CustomColors_headerColor = &sRQlW
+var CustomColors_textColor = &sKeUm
+var CustomColors_accentColor = &sICfL
+var CustomColors_errorValidationColor = &sBrqQ
+
+var DesiredPublishStatus = &sMszR
+var DesiredPublishStatus_PUBLISHED = &spITw
+var DesiredPublishStatus_DISABLED = &swZAe
+
+var _DiscoveryConfigurationArn = &sum89
+
+var DiscoveryConfigurationData = &sG3j0
+var DiscoveryConfigurationData_arn = &sbRw6
+var DiscoveryConfigurationData_status = &sXZXU
+var DiscoveryConfigurationData_discoverySources = &s2aCA
+var DiscoveryConfigurationData_excludedResources = &sF8OM
+var DiscoveryConfigurationData_features = &sosTm
+var DiscoveryConfigurationData_createdAt = &spPZz
+var DiscoveryConfigurationData_updatedAt = &seup8
+
+var DiscoveryConfigurationStatus = &sfWGE
+var DiscoveryConfigurationStatus_DISABLED = &svttt
+var DiscoveryConfigurationStatus_ENABLED = &sCCXv
+var DiscoveryConfigurationStatus_UPDATING = &sl4zB
+
+var DiscoveryExclusionFilters = &sN1Fs
+var DiscoveryExclusionFilters_organizationalUnitIds = &s9f8E
+var DiscoveryExclusionFilters_accountIds = &slrHA
+var DiscoveryExclusionFilters_resourceArns = &sNzX2
+
+var DiscoveryFailureReason = &s3pYR
+var DiscoveryFailureReason_ACCESS_DENIED = &s8bVh
+var DiscoveryFailureReason_DEPENDENCY_ERROR = &szkhe
+var DiscoveryFailureReason_THROTTLED = &syDZM
+var DiscoveryFailureReason_INVALID_CONFIGURATION = &sgb9s
+var DiscoveryFailureReason_INTERNAL_ERROR = &sEQOV
+
+var DiscoveryFeature = &sfHxc
+var DiscoveryFeature_AI_DISCOVERY = &sSyg5
+
+var _DiscoveryFeatureList = &sezEk
+var _DiscoveryFeatureList_member = &sdzxT
+
+var DiscoveryInclusionFilters = &sx2sm
+var DiscoveryInclusionFilters_organizationalUnitIds = &sgCHj
+var DiscoveryInclusionFilters_accountIds = &sYot0
+
+var DiscoverySource = &sjDRk
+var DiscoverySource_API_GATEWAY = &szTtX
+var DiscoverySource_ELB = &sw8CI
+var DiscoverySource_CLOUDFRONT = &sp7SU
+
+var _DiscoverySourceList = &s5z68
+var _DiscoverySourceList_member = &sVJAs
+
+var DiscoveryStatus = &s9h40
+var DiscoveryStatus_accountId = &shfoZ
+var DiscoveryStatus_discoverySource = &sFBMh
+var DiscoveryStatus_status = &sNWvo
+var DiscoveryStatus_failureReason = &s9ZyQ
+
+var _DiscoveryStatusList = &scMbw
+var _DiscoveryStatusList_member = &sYgsQ
+
+var DiscoveryStatusValue = &sz51I
+var DiscoveryStatusValue_STOPPED = &scqMc
+var DiscoveryStatusValue_PROVISIONING = &sNBgn
+var DiscoveryStatusValue_RUNNING = &s3is3
+var DiscoveryStatusValue_FAILED = &sT54D
+
+var DisplayContent = &sMCkO
+var DisplayContent_title = &sDVKT
+var DisplayContent_body = &sxJum
+
+var DisplayContentOverrides = &sRQM4
+var DisplayContentOverrides_operationName = &s5J6E
+var DisplayContentOverrides_apiUrl = &s81tO
+var DisplayContentOverrides_body = &sY0rO
+
+var DisplayOrder = &s621C
+var DisplayOrder_overviewPageArn = &s1Z5r
+var DisplayOrder_productPageArns = &sH07D
+var DisplayOrder_contents = &srA3K
+
+var EndpointConfigurationRequest = &sXkwa
+var EndpointConfigurationRequest_none = &sDVah
+var EndpointConfigurationRequest_acmManaged = &sVdn7
+
+var EndpointConfigurationResponse = &svasm
+var EndpointConfigurationResponse_domainName = &smQen
+var EndpointConfigurationResponse_certificateArn = &sQkdR
+var EndpointConfigurationResponse_portalDomainHostedZoneId = &sPllq
+var EndpointConfigurationResponse_portalDefaultDomainName = &sCeVe
+
+var _EventId = &sHUnT
+
+var EventStatus = &sCZqt
+var EventStatus_EVENT_STARTED = &sFzkg
+var EventStatus_EVENT_IN_PROGRESS = &sf0gt
+var EventStatus_EVENT_ENDED = &sawrN
+
+var EventType = &sTc7z
+var EventType_WAF_API_SECURITY = &smbt6
+
+var FailedItemErrorCode = &srHMJ
+var FailedItemErrorCode_MANAGED_API_NOT_FOUND = &sIlcw
+var FailedItemErrorCode_INTERNAL_ERROR = &s3RMx
+
+var FailedManagedApiItem = &sgYoa
+var FailedManagedApiItem_managedApiId = &s2d0w
+var FailedManagedApiItem_errorCode = &shFj8
+var FailedManagedApiItem_errorMessage = &sqmhV
+
+var _FailedManagedApiItemList = &ss4F4
+var _FailedManagedApiItemList_member = &saGal
+
+var FindingReason = &s4vsk
+var FindingReason_AUTHENTICATION_NOT_CONFIGURED = &soPmY
+var FindingReason_REQUEST_VALIDATION_NOT_ENABLED = &sJAMc
+var FindingReason_API_KEY_NOT_CONFIGURED = &s4M8L
+var FindingReason_THROTTLING_NOT_ENABLED = &svrXk
+var FindingReason_THROTTLING_RATE_LIMIT_NOT_SET = &s1wKV
+var FindingReason_THROTTLING_BURST_LIMIT_NOT_SET = &svbZ7
+var FindingReason_RESPONSE_CACHING_NOT_ENABLED = &sy4MI
+var FindingReason_STAGE_WAF_NOT_ASSOCIATED = &snUzp
+var FindingReason_STAGE_ACCESS_LOGGING_NOT_ENABLED = &sHz6f
+var FindingReason_PRIVATE_API_RESOURCE_POLICY_MISSING = &si3Ap
+var FindingReason_REST_API_TLS_BELOW_1_2 = &sFv8P
+var FindingReason_LOAD_BALANCER_WAF_NOT_ASSOCIATED = &sVpyG
+var FindingReason_LISTENER_TLS_BELOW_1_2 = &sp4en
+var FindingReason_DISTRIBUTION_TLS_BELOW_1_2 = &svGg1
+var FindingReason_DISTRIBUTION_WAF_NOT_ASSOCIATED = &sRakY
+var FindingReason_DISTRIBUTION_SERVES_PLAINTEXT_HTTP = &srSkw
+var FindingReason_DISTRIBUTION_ACCESS_LOGGING_NOT_ENABLED = &sFTrX
+var FindingReason_GEO_RESTRICTION_NOT_CONFIGURED = &sKdHX
+var FindingReason_UNKNOWN = &s6F4B
+
+var FineGrainedAccessControl = &siMw5
+var FineGrainedAccessControl_ENABLED = &sDAVM
+var FineGrainedAccessControl_DISABLED = &s6TFP
+
+var _Host = &sNw6I
+
+var _HostedZoneId = &sgJfa
+
+var HttpMethod = &sCNKa
+var HttpMethod_GET = &sJsgO
+var HttpMethod_POST = &sWWF6
+var HttpMethod_PUT = &sUSE9
+var HttpMethod_DELETE = &smLoi
+var HttpMethod_PATCH = &sYeO0
+var HttpMethod_ANY = &sSGVr
+var HttpMethod_HEAD = &saE7j
+var HttpMethod_OPTIONS = &s9pHa
+
+var IdentifierParts = &s7v5V
+var IdentifierParts_path = &s5Dts
+var IdentifierParts_method = &snYyq
+var IdentifierParts_resourceArn = &sk6uL
+
+var _IdentityPoolId = &sBXzg
+
+var _IncludedProductArns = &s1J78
+var _IncludedProductArns_member = &syHtT
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _LogoUri = &sExch
+
+var _ManagedApiArn = &sm80z
+
+var _ManagedApiEventMaxResults = &sNEjy
+
+var ManagedApiEventSummary = &sm6qs
+var ManagedApiEventSummary_eventId = &sPfbG
+var ManagedApiEventSummary_eventType = &sBEYG
+var ManagedApiEventSummary_status = &sG7H2
+var ManagedApiEventSummary_wafApiSecurityEventDetail = &sHKnA
+var ManagedApiEventSummary_startedAt = &swO8m
+var ManagedApiEventSummary_endedAt = &sjsBJ
+var ManagedApiEventSummary_updatedAt = &slpAd
+
+var _ManagedApiEventSummaryList = &sSsAH
+var _ManagedApiEventSummaryList_member = &sZzr0
+
+var ManagedApiFinding = &shUgT
+var ManagedApiFinding_postureId = &s39UD
+var ManagedApiFinding_postureStatus = &slwgu
+var ManagedApiFinding_reason = &sGKWP
+var ManagedApiFinding_updatedAt = &si0ky
+
+var _ManagedApiFindingList = &sK9Gu
+var _ManagedApiFindingList_member = &sTkPG
+
+var _ManagedApiId = &s4qhM
+
+var _ManagedApiIdList = &sUarp
+var _ManagedApiIdList_member = &sJ2DA
+
+var _ManagedApiList = &socj5
+var _ManagedApiList_member = &sGdP0
+
+var ManagedApiSummary = &szUzI
+var ManagedApiSummary_managedApiId = &s2EFI
+var ManagedApiSummary_managedApiArn = &sb8BP
+var ManagedApiSummary_apiSignature = &saNHx
+var ManagedApiSummary_createdAt = &sqIjQ
+var ManagedApiSummary_updatedAt = &sOFlu
+
+var ManagedBy = &sbqiT
+var ManagedBy_SELF = &saYbO
+var ManagedBy_ORGANIZATION = &shBuK
+
+var _MaxResults = &sXYwW
+
+var _Message = &sJJJN
+
+var _Method = &sHwsH
+
+var _NextToken = &sEW8R
+
+var None = &sZDOl
+
+var _NonEmptyDiscoverySourceList = &sefJj
+var _NonEmptyDiscoverySourceList_member = &s5e0L
+
+var _OperationName = &srj76
+
+var _OrganizationalUnitId = &s7sZe
+
+var _OrganizationalUnitIdList = &sKc4p
+var _OrganizationalUnitIdList_member = &sbevF
+
+var OrganizationDiscoveryConfigurationData = &sVK2g
+var OrganizationDiscoveryConfigurationData_arn = &sT4Ls
+var OrganizationDiscoveryConfigurationData_status = &sKI4R
+var OrganizationDiscoveryConfigurationData_discoverySources = &s6rlM
+var OrganizationDiscoveryConfigurationData_exclusionFilters = &sAEEj
+var OrganizationDiscoveryConfigurationData_discoveryFilters = &soEdE
+var OrganizationDiscoveryConfigurationData_features = &sEqC3
+var OrganizationDiscoveryConfigurationData_createdAt = &s9PCL
+var OrganizationDiscoveryConfigurationData_updatedAt = &sV75U
+
+var OrganizationDiscoveryFilters = &sM0vI
+var OrganizationDiscoveryFilters_exclusionFilters = &sPvsV
+var OrganizationDiscoveryFilters_inclusionFilters = &sIocR
+
+var _OrgDiscoveryConfigurationArn = &sWIHO
+
+var _PageBody = &sbpxJ
+
+var _PageTitle = &sTn3x
+
+var _Path = &s4gAu
+
+var _PolicyDocument = &sYAeA
+
+var _PortalArn = &saKxr
+
+var PortalContent = &suv5u
+var PortalContent_displayName = &sBNry
+var PortalContent_description = &sW7ZE
+var PortalContent_theme = &sq1Bn
+
+var _PortalDescription = &sRbYw
+
+var _PortalDomainName = &sVfqQ
+
+var _PortalId = &sIMs5
+
+var _PortalList = &sfpbQ
+var _PortalList_member = &syLm8
+
+var _PortalName = &sxBKr
+
+var PortalStatusException = &s7cL0
+var PortalStatusException_exception = &sQVBA
+var PortalStatusException_message = &s1lo8
+
+var PortalStatusExceptionType = &s95SU
+var PortalStatusExceptionType_INTERNAL_FAILURE = &siwEw
+var PortalStatusExceptionType_UNSHARED_PRODUCT_EXCEPTION = &ssBqP
+var PortalStatusExceptionType_CLOUDFRONT_DOMAIN_IN_USE = &sKRXP
+var PortalStatusExceptionType_MISSING_CLOUDFRONT_PERMISSIONS = &stlJv
+
+var PortalSummary = &s8MdE
+var PortalSummary_portalId = &sI4Nj
+var PortalSummary_portalArn = &su2nI
+var PortalSummary_endpointConfiguration = &s7mGS
+var PortalSummary_authorization = &sWcZG
+var PortalSummary_portalContent = &sIbTq
+var PortalSummary_includedProductArns = &s2EGJ
+var PortalSummary_publishStatus = &suwob
+var PortalSummary_statusException = &shnyL
+var PortalSummary_updatedAt = &sAGE9
+var PortalSummary_publishedAt = &sZoqj
+var PortalSummary_publishDescription = &sFEqx
+var PortalSummary_rumAppMonitorName = &sfyl9
+var PortalSummary_preview = &s0dRc
+
+var PortalTheme = &ssYjC
+var PortalTheme_customColors = &sZLLU
+var PortalTheme_logoUploadedAt = &sMZUi
+
+var PostureStatus = &sjABu
+var PostureStatus_TRUE = &ssE07
+var PostureStatus_FALSE = &s2nS7
+var PostureStatus_NOT_APPLICABLE = &s75uo
+var PostureStatus_INSUFFICIENT_DATA = &sLpR5
+
+var Preview = &sCahs
+var Preview_previewStatus = &sGHpy
+var Preview_statusException = &s67Z9
+var Preview_previewUrl = &sKcUh
+
+var PreviewStatus = &siRaX
+var PreviewStatus_PREVIEW_IN_PROGRESS = &s99sb
+var PreviewStatus_PREVIEW_FAILED = &s2c4K
+var PreviewStatus_PREVIEW_READY = &sU2b2
+
+var _ProductApiPageArn = &sJAs7
+
+var _ProductApiPageArnList = &sG9QF
+var _ProductApiPageArnList_member = &s3umK
+
+var _ProductApiPageId = &sMf8t
+
+var _ProductApiPageList = &sa5Ep
+var _ProductApiPageList_member = &sd5Pf
+
+var ProductApiPageStatusException = &spCXp
+var ProductApiPageStatusException_exception = &suxiE
+var ProductApiPageStatusException_message = &saMZe
+
+var ProductApiPageStatusExceptionType = &sMsrC
+var ProductApiPageStatusExceptionType_INTERNAL_FAILURE = &s781s
+var ProductApiPageStatusExceptionType_RESOURCE_DELETED = &sdwUk
+var ProductApiPageStatusExceptionType_MEMBER_LEFT_ORG = &szDMx
+
+var ProductApiPageSummaryNoBody = &sIRzI
+var ProductApiPageSummaryNoBody_productApiPageId = &su9F1
+var ProductApiPageSummaryNoBody_productApiPageArn = &sgL8C
+var ProductApiPageSummaryNoBody_apiId = &sZM4Y
+var ProductApiPageSummaryNoBody_operationName = &sl43t
+var ProductApiPageSummaryNoBody_apiUrl = &sb9E6
+var ProductApiPageSummaryNoBody_tryItState = &siVhv
+var ProductApiPageSummaryNoBody_updatedAt = &sNtSQ
+var ProductApiPageSummaryNoBody_status = &sHitU
+var ProductApiPageSummaryNoBody_statusException = &sODei
+
+var _ProductArn = &s1i3b
+
+var _ProductDescription = &sXvWf
+
+var ProductFailureReason = &sVVwk
+var ProductFailureReason_API_PAGE_ATTACHED = &sJr41
+var ProductFailureReason_EVALUATION_ERROR = &slV4S
+
+var _ProductId = &skokM
+
+var _ProductList = &scbWB
+var _ProductList_member = &s4a36
+
+var _ProductName = &s8K0t
+
+var _ProductPageArn = &s2h9V
+
+var _ProductPageArnList = &sMHVD
+var _ProductPageArnList_member = &s0xu3
+
+var _ProductPageId = &s0tuv
+
+var _ProductPageList = &szyie
+var _ProductPageList_member = &sB75Z
+
+var ProductPageSummaryNoBody = &sn9xR
+var ProductPageSummaryNoBody_productPageId = &son4p
+var ProductPageSummaryNoBody_productPageArn = &s4DGm
+var ProductPageSummaryNoBody_pageTitle = &sJcwp
+var ProductPageSummaryNoBody_updatedAt = &sNJWr
+
+var ProductStatus = &san79
+var ProductStatus_ACTIVE = &s4xqY
+var ProductStatus_IN_PROGRESS = &sFlta
+var ProductStatus_FAILED = &szYGT
+
+var ProductSummary = &st0VW
+var ProductSummary_productId = &sz8ju
+var ProductSummary_productArn = &sMewh
+var ProductSummary_displayName = &s0epb
+var ProductSummary_description = &sjBr6
+var ProductSummary_updatedAt = &s7yzF
+var ProductSummary_apiSelectionConfiguration = &sXc8L
+var ProductSummary_status = &senT0
+var ProductSummary_failureReason = &sBxH0
+
+var _PublishDescription = &s5I73
+
+var PublishStatus = &sURui
+var PublishStatus_PUBLISHED = &sB6Z7
+var PublishStatus_PUBLISH_IN_PROGRESS = &sQC6Q
+var PublishStatus_PUBLISH_FAILED = &s0Tr2
+var PublishStatus_DISABLE_IN_PROGRESS = &smNJD
+var PublishStatus_DISABLE_FAILED = &saT3B
+var PublishStatus_DISABLED = &sgIsp
+
+var _ResourceArn = &sL3Ec
+
+var _ResourceArnList = &s2wrj
+var _ResourceArnList_member = &sl0QT
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ResourceOwner = &s91lu
+var ResourceOwner_ALL = &s6Q8o
+var ResourceOwner_SELF = &sgi1s
+var ResourceOwner_OTHER_ACCOUNTS = &sHv6i
+
+var RuleFilter = &shZ4d
+var RuleFilter_key = &stZ85
+var RuleFilter_values = &sR0gE
+
+var RuleFilterKey = &soRwj
+var RuleFilterKey_RESOURCE_ARN = &spze8
+var RuleFilterKey_HOST = &szI4Q
+var RuleFilterKey_METHOD = &sisHF
+var RuleFilterKey_PATH = &s9zpc
+var RuleFilterKey_PORT = &sCcmH
+var RuleFilterKey_ACCOUNT = &s4gbu
+
+var _RuleFilterList = &szyO2
+var _RuleFilterList_member = &sa0uu
+
+var _RuleFilterValue = &s16zI
+
+var _RuleFilterValueList = &sAzBH
+var _RuleFilterValueList_member = &sJ0kE
+
+var _RUMAppMonitorName = &s1S0J
+
+var Section = &srZoS
+var Section_sectionName = &s36sC
+var Section_productApiPageArns = &sbTvd
+
+var Status = &sc8Ol
+var Status_AVAILABLE = &scMQE
+var Status_IN_PROGRESS = &sXDQA
+var Status_FAILED = &sfTdt
+
+var _StringWithLengthBetween1And1600 = &sYAKx
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var _ThreatCategory = &siPlz
+
+var _ThreatLabel = &sqoZL
+
+var TryItState = &sMp4h
+var TryItState_ENABLED = &s2e2T
+var TryItState_DISABLED = &stOen
+
+var _UserPoolArn = &saH0V
+
+var _UserPoolDomain = &s0e3p
+
+var Visibility = &s32fo
+var Visibility_PUBLIC = &spNY1
+var Visibility_PRIVATE = &stoYE
+
+var WafApiSecurityEventDetail = &sPGtJ
+var WafApiSecurityEventDetail_label = &sc54O
+var WafApiSecurityEventDetail_category = &sWWqv
+var WafApiSecurityEventDetail_confidence = &shYLJ
+var WafApiSecurityEventDetail_webAclArn = &sU4eg
+
+var WafStatus = &s7FAs
+var WafStatus_ENABLED = &sPX3x
+var WafStatus_DISABLED = &segns
+
+var _WebAclArn = &sWa2V
+
+var Workload = &soSg9
+var Workload_MCP = &sLPgj
+var Workload_LLM = &sF2YK
+var Workload_A2A = &sfrFf
+
+var _WorkloadList = &sLQ0a
+var _WorkloadList_member = &s2vy6
+
+var AssociateManagedApisRequest = &s8as6
+var AssociateManagedApisRequest_productId = &syk3b
+var AssociateManagedApisRequest_managedApiIds = &sSj2I
+
+var AssociateManagedApisResponse = &sOI7P
+var AssociateManagedApisResponse_failedItems = &sMa3m
+
+var CreateManagedApiRequest = &spcG2
+var CreateManagedApiRequest_apiSignature = &smp6E
+var CreateManagedApiRequest_tags = &s3o9x
+
+var CreateManagedApiResponse = &s455o
+var CreateManagedApiResponse_managedApiId = &s7rYM
+var CreateManagedApiResponse_managedApiArn = &s8qTm
+var CreateManagedApiResponse_apiSignature = &sgpAx
+var CreateManagedApiResponse_createdAt = &suiyI
+var CreateManagedApiResponse_updatedAt = &sAJy7
+var CreateManagedApiResponse_tags = &sAy1C
+
+var CreatePortalRequest = &sMZv8
+var CreatePortalRequest_portalContent = &sHbat
+var CreatePortalRequest_endpointConfiguration = &ss3XF
+var CreatePortalRequest_authorization = &sCZJE
+var CreatePortalRequest_includedProductArns = &suklm
+var CreatePortalRequest_logoUri = &sWprd
+var CreatePortalRequest_rumAppMonitorName = &sHbQ0
+var CreatePortalRequest_tags = &sCwAW
+
+var CreatePortalResponse = &sfQzy
+var CreatePortalResponse_portalId = &sE3H9
+var CreatePortalResponse_portalArn = &sPY73
+var CreatePortalResponse_endpointConfiguration = &s3oYe
+var CreatePortalResponse_authorization = &sKgV9
+var CreatePortalResponse_portalContent = &sixM4
+var CreatePortalResponse_includedProductArns = &s8K1v
+var CreatePortalResponse_publishStatus = &sLnVr
+var CreatePortalResponse_statusException = &sZTGE
+var CreatePortalResponse_updatedAt = &skYAS
+var CreatePortalResponse_publishedAt = &sC1Xt
+var CreatePortalResponse_publishDescription = &sZNG7
+var CreatePortalResponse_rumAppMonitorName = &smHUD
+var CreatePortalResponse_tags = &s5V8c
+
+var CreatePortalPreviewRequest = &s3y5E
+var CreatePortalPreviewRequest_portalId = &sru2o
+
+var CreateProductApiPageRequest = &sPVNv
+var CreateProductApiPageRequest_productId = &sk6PD
+var CreateProductApiPageRequest_managedApiId = &sIEWt
+var CreateProductApiPageRequest_displayContent = &sXCh2
+var CreateProductApiPageRequest_tryItState = &sQjSi
+var CreateProductApiPageRequest_tags = &sPVFu
+
+var CreateProductApiPageResponse = &sxsEM
+var CreateProductApiPageResponse_productApiPageId = &sP7wL
+var CreateProductApiPageResponse_productApiPageArn = &sYQwY
+var CreateProductApiPageResponse_apiId = &sAmDU
+var CreateProductApiPageResponse_displayContent = &sQMvO
+var CreateProductApiPageResponse_tryItState = &s7sZm
+var CreateProductApiPageResponse_updatedAt = &sIgyA
+var CreateProductApiPageResponse_status = &scLo9
+var CreateProductApiPageResponse_statusException = &snMYQ
+var CreateProductApiPageResponse_tags = &sdQtu
+
+var CreateProductRequest = &sUF8m
+var CreateProductRequest_displayName = &sPUUa
+var CreateProductRequest_description = &sO4dZ
+var CreateProductRequest_tags = &sldKF
+var CreateProductRequest_apiSelectionConfiguration = &sGiJN
+
+var CreateProductResponse = &sR99X
+var CreateProductResponse_productId = &spkxZ
+var CreateProductResponse_productArn = &s8yZt
+var CreateProductResponse_displayName = &sfhmH
+var CreateProductResponse_displayOrder = &slWLv
+var CreateProductResponse_description = &sBYcI
+var CreateProductResponse_updatedAt = &svWq9
+var CreateProductResponse_tags = &szatO
+var CreateProductResponse_apiSelectionConfiguration = &sQ6yJ
+var CreateProductResponse_status = &sraIG
+var CreateProductResponse_failureReason = &s38Xf
+
+var CreateProductPageRequest = &sDm1y
+var CreateProductPageRequest_productId = &sqmGl
+var CreateProductPageRequest_displayContent = &sjX6H
+var CreateProductPageRequest_tags = &sPcgU
+
+var CreateProductPageResponse = &sf3C2
+var CreateProductPageResponse_productPageId = &sojFj
+var CreateProductPageResponse_productPageArn = &sgAZV
+var CreateProductPageResponse_displayContent = &sSbZM
+var CreateProductPageResponse_updatedAt = &sqULI
+var CreateProductPageResponse_tags = &sMEjs
+
+var DeleteDiscoveryConfigurationRequest = &sTgRq
+
+var DeleteManagedApiRequest = &sS2ok
+var DeleteManagedApiRequest_managedApiId = &sCujC
+
+var DeleteManagedApiResponse = &sqQib
+
+var DeleteOrganizationDiscoveryConfigurationRequest = &sUdaf
+
+var DeletePortalRequest = &sHh7w
+var DeletePortalRequest_portalId = &suha8
+
+var DeleteProductApiPageRequest = &sIhyv
+var DeleteProductApiPageRequest_productId = &sAAuF
+var DeleteProductApiPageRequest_productApiPageId = &swIHm
+
+var DeleteProductRequest = &s7qjV
+var DeleteProductRequest_productId = &s6wyq
+
+var DeleteProductPageRequest = &sPRGP
+var DeleteProductPageRequest_productId = &sHOZT
+var DeleteProductPageRequest_productPageId = &sR6fM
+
+var DeleteProductSharingPolicyRequest = &siU4v
+var DeleteProductSharingPolicyRequest_productId = &sMSdQ
+
+var DisassociateManagedApisRequest = &sqMWc
+var DisassociateManagedApisRequest_productId = &sf6Bf
+var DisassociateManagedApisRequest_managedApiIds = &skGWP
+
+var DisassociateManagedApisResponse = &s5Q2y
+var DisassociateManagedApisResponse_failedItems = &sHl67
+
+var GetApiInventoryItemRequest = &s3k7D
+var GetApiInventoryItemRequest_method = &sWb5s
+var GetApiInventoryItemRequest_host = &s8qK0
+var GetApiInventoryItemRequest_port = &sPU87
+var GetApiInventoryItemRequest_path = &s63iA
+var GetApiInventoryItemRequest_resourceArn = &sF747
+
+var GetApiInventoryItemResponse = &sx9Iq
+var GetApiInventoryItemResponse_item = &sDPtD
+
+var GetDiscoveryConfigurationRequest = &s70DO
+
+var GetDiscoveryConfigurationResponse = &sDx5R
+var GetDiscoveryConfigurationResponse_discoveryConfiguration = &sfDoY
+var GetDiscoveryConfigurationResponse_tags = &sJg1p
+
+var GetManagedApiRequest = &sBYX2
+var GetManagedApiRequest_managedApiId = &safGp
+
+var GetManagedApiResponse = &s25ON
+var GetManagedApiResponse_managedApiId = &s1Glj
+var GetManagedApiResponse_managedApiArn = &sLAFP
+var GetManagedApiResponse_apiSignature = &s11EW
+var GetManagedApiResponse_createdAt = &sHwXo
+var GetManagedApiResponse_updatedAt = &ssTRm
+var GetManagedApiResponse_findings = &ss8MA
+var GetManagedApiResponse_tags = &sc7t6
+
+var GetOrganizationDiscoveryConfigurationRequest = &sWkOv
+
+var GetOrganizationDiscoveryConfigurationResponse = &sCOx4
+var GetOrganizationDiscoveryConfigurationResponse_discoveryConfiguration = &sjOOF
+var GetOrganizationDiscoveryConfigurationResponse_tags = &sWbM8
+
+var GetPortalRequest = &s9mlX
+var GetPortalRequest_portalId = &sDHqC
+
+var GetPortalResponse = &sLJdY
+var GetPortalResponse_portalId = &s0n6v
+var GetPortalResponse_portalArn = &sbnP5
+var GetPortalResponse_endpointConfiguration = &sBHIp
+var GetPortalResponse_authorization = &s6zBZ
+var GetPortalResponse_portalContent = &s5sQr
+var GetPortalResponse_includedProductArns = &s4z8X
+var GetPortalResponse_publishStatus = &sw0Pp
+var GetPortalResponse_statusException = &sohXo
+var GetPortalResponse_updatedAt = &s94jj
+var GetPortalResponse_publishedAt = &sVyG6
+var GetPortalResponse_publishDescription = &sOTn4
+var GetPortalResponse_rumAppMonitorName = &sXSvl
+var GetPortalResponse_preview = &soyvK
+var GetPortalResponse_tags = &sz4lv
+
+var GetProductApiPageRequest = &sivBY
+var GetProductApiPageRequest_productId = &sCK5c
+var GetProductApiPageRequest_productApiPageId = &sMP8R
+var GetProductApiPageRequest_resourceOwnerAccountId = &sEiDl
+var GetProductApiPageRequest_includeRawDisplayContent = &stjjp
+
+var GetProductApiPageResponse = &sXSJu
+var GetProductApiPageResponse_productApiPageId = &siUfp
+var GetProductApiPageResponse_productApiPageArn = &sZDB3
+var GetProductApiPageResponse_apiId = &sETrE
+var GetProductApiPageResponse_displayContent = &s4W4n
+var GetProductApiPageResponse_tryItState = &soCod
+var GetProductApiPageResponse_updatedAt = &sSYbI
+var GetProductApiPageResponse_status = &sZ71I
+var GetProductApiPageResponse_rawDisplayContent = &sm0oL
+var GetProductApiPageResponse_statusException = &skKeL
+var GetProductApiPageResponse_tags = &s5rq1
+
+var GetProductRequest = &sLH6H
+var GetProductRequest_productId = &shcFg
+var GetProductRequest_resourceOwnerAccountId = &sMAFD
+
+var GetProductResponse = &s12XO
+var GetProductResponse_productId = &sBeIJ
+var GetProductResponse_productArn = &sg9VW
+var GetProductResponse_displayName = &sYuTM
+var GetProductResponse_displayOrder = &sOOr2
+var GetProductResponse_description = &shsTq
+var GetProductResponse_updatedAt = &sioNV
+var GetProductResponse_tags = &s5sdZ
+var GetProductResponse_apiSelectionConfiguration = &sSIzt
+var GetProductResponse_status = &s3FyX
+var GetProductResponse_failureReason = &suM6E
+
+var GetProductPageRequest = &sbM3L
+var GetProductPageRequest_productId = &sKnIc
+var GetProductPageRequest_productPageId = &s3JEj
+var GetProductPageRequest_resourceOwnerAccountId = &shPuO
+
+var GetProductPageResponse = &slhQu
+var GetProductPageResponse_productPageId = &shCNU
+var GetProductPageResponse_productPageArn = &s75dK
+var GetProductPageResponse_displayContent = &sQpTx
+var GetProductPageResponse_updatedAt = &sE5HW
+var GetProductPageResponse_tags = &stiTF
+
+var GetProductSharingPolicyRequest = &ss6Ec
+var GetProductSharingPolicyRequest_productId = &s9sDH
+
+var GetProductSharingPolicyResponse = &szIbY
+var GetProductSharingPolicyResponse_productId = &sj2L3
+var GetProductSharingPolicyResponse_policyDocument = &sPloO
+var GetProductSharingPolicyResponse_tags = &sadW5
+
+var ListApiInventoryItemsRequest = &sfdFc
+var ListApiInventoryItemsRequest_filters = &sCkLk
+var ListApiInventoryItemsRequest_maxResults = &s1Okt
+var ListApiInventoryItemsRequest_nextToken = &sgamA
+
+var ListApiInventoryItemsResponse = &sLCiO
+var ListApiInventoryItemsResponse_items = &sE21Y
+var ListApiInventoryItemsResponse_nextToken = &sY8WV
+
+var ListDiscoveryStatusesRequest = &skXbF
+var ListDiscoveryStatusesRequest_discoverySource = &sWWy8
+var ListDiscoveryStatusesRequest_maxResults = &sZ6oL
+var ListDiscoveryStatusesRequest_nextToken = &sEhqP
+
+var ListDiscoveryStatusesResponse = &s6Cmx
+var ListDiscoveryStatusesResponse_items = &sZNMs
+var ListDiscoveryStatusesResponse_nextToken = &sZV1F
+
+var ListManagedApiEventsRequest = &s5CFE
+var ListManagedApiEventsRequest_managedApiId = &spQBo
+var ListManagedApiEventsRequest_startedAfter = &sNhL3
+var ListManagedApiEventsRequest_startedBefore = &sbafD
+var ListManagedApiEventsRequest_maxResults = &sUdSF
+var ListManagedApiEventsRequest_nextToken = &sHPzP
+
+var ListManagedApiEventsResponse = &s9MBI
+var ListManagedApiEventsResponse_items = &sIFgx
+var ListManagedApiEventsResponse_nextToken = &s5WbT
+
+var ListManagedApisRequest = &swZXu
+var ListManagedApisRequest_maxResults = &sd9Ct
+var ListManagedApisRequest_nextToken = &sS9lE
+var ListManagedApisRequest_productId = &slNdI
+
+var ListManagedApisResponse = &s5uSF
+var ListManagedApisResponse_nextToken = &sNXhP
+var ListManagedApisResponse_items = &sgZvj
+
+var ListPortalsRequest = &sVBkS
+var ListPortalsRequest_maxResults = &sV7zq
+var ListPortalsRequest_nextToken = &spSpp
+
+var ListPortalsResponse = &ssPVc
+var ListPortalsResponse_items = &sIpeW
+var ListPortalsResponse_nextToken = &sf4M5
+
+var ListProductApiPagesRequest = &s72d0
+var ListProductApiPagesRequest_productId = &sBBut
+var ListProductApiPagesRequest_nextToken = &sAi9K
+var ListProductApiPagesRequest_maxResults = &sKLFo
+var ListProductApiPagesRequest_resourceOwnerAccountId = &sZ7ur
+
+var ListProductApiPagesResponse = &sOEmi
+var ListProductApiPagesResponse_nextToken = &seiXW
+var ListProductApiPagesResponse_items = &sia0L
+
+var ListProductPagesRequest = &sL6PS
+var ListProductPagesRequest_productId = &s933J
+var ListProductPagesRequest_nextToken = &sQPnl
+var ListProductPagesRequest_maxResults = &swYnB
+var ListProductPagesRequest_resourceOwnerAccountId = &sGBfm
+
+var ListProductPagesResponse = &sjhkp
+var ListProductPagesResponse_nextToken = &sO8nY
+var ListProductPagesResponse_items = &sqF9Y
+
+var ListProductsRequest = &sH9XQ
+var ListProductsRequest_maxResults = &soPLG
+var ListProductsRequest_nextToken = &sgrZH
+var ListProductsRequest_resourceOwner = &sUZXR
+var ListProductsRequest_managedApiId = &soU4a
+
+var ListProductsResponse = &sZQFx
+var ListProductsResponse_nextToken = &sgioT
+var ListProductsResponse_items = &scosY
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var PutDiscoveryConfigurationRequest = &sJW5c
+var PutDiscoveryConfigurationRequest_discoverySources = &sU9Co
+var PutDiscoveryConfigurationRequest_excludedResources = &sDcc3
+var PutDiscoveryConfigurationRequest_features = &sPwAe
+var PutDiscoveryConfigurationRequest_tags = &snnK1
+
+var PutDiscoveryConfigurationResponse = &s9TlV
+var PutDiscoveryConfigurationResponse_discoveryConfiguration = &sh9Ro
+var PutDiscoveryConfigurationResponse_tags = &sp0Os
+
+var PutOrganizationDiscoveryConfigurationRequest = &sWary
+var PutOrganizationDiscoveryConfigurationRequest_discoverySources = &slm1v
+var PutOrganizationDiscoveryConfigurationRequest_exclusionFilters = &sZJow
+var PutOrganizationDiscoveryConfigurationRequest_discoveryFilters = &smxRw
+var PutOrganizationDiscoveryConfigurationRequest_features = &sEMMQ
+var PutOrganizationDiscoveryConfigurationRequest_tags = &sc27W
+
+var PutOrganizationDiscoveryConfigurationResponse = &sj7e4
+var PutOrganizationDiscoveryConfigurationResponse_discoveryConfiguration = &sSwvG
+var PutOrganizationDiscoveryConfigurationResponse_tags = &sheB1
+
+var PutProductSharingPolicyRequest = &sfrHr
+var PutProductSharingPolicyRequest_productId = &sJ5En
+var PutProductSharingPolicyRequest_policyDocument = &sFhyW
+var PutProductSharingPolicyRequest_tags = &s3Evb
+
+var StartDiscoveryRequest = &sJF8E
+var StartDiscoveryRequest_id = &sfnTF
+
+var StopDiscoveryRequest = &sKEdT
+var StopDiscoveryRequest_id = &skIZl
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdatePortalRequest = &s9rgS
+var UpdatePortalRequest_portalId = &spE0J
+var UpdatePortalRequest_portalContent = &sHUJ3
+var UpdatePortalRequest_endpointConfiguration = &sUzrO
+var UpdatePortalRequest_authorization = &sJzfC
+var UpdatePortalRequest_rumAppMonitorName = &s7Pp3
+var UpdatePortalRequest_includedProductArns = &s2h3m
+var UpdatePortalRequest_logoUri = &seeES
+
+var UpdatePortalResponse = &s3GQM
+var UpdatePortalResponse_portalId = &slsCo
+var UpdatePortalResponse_portalArn = &sEh3s
+var UpdatePortalResponse_endpointConfiguration = &sCB6f
+var UpdatePortalResponse_authorization = &swCB1
+var UpdatePortalResponse_portalContent = &sULS8
+var UpdatePortalResponse_includedProductArns = &szZ2q
+var UpdatePortalResponse_publishStatus = &ssFY6
+var UpdatePortalResponse_statusException = &s7ar6
+var UpdatePortalResponse_updatedAt = &sWjeK
+var UpdatePortalResponse_publishedAt = &sELHd
+var UpdatePortalResponse_publishDescription = &sw3l8
+var UpdatePortalResponse_rumAppMonitorName = &sQAvl
+var UpdatePortalResponse_preview = &sNefo
+
+var UpdatePortalPublishStatusRequest = &sS4UA
+var UpdatePortalPublishStatusRequest_portalId = &s40wZ
+var UpdatePortalPublishStatusRequest_status = &sRh2g
+var UpdatePortalPublishStatusRequest_description = &spSPl
+
+var UpdateProductApiPageRequest = &s8grU
+var UpdateProductApiPageRequest_productId = &s08sM
+var UpdateProductApiPageRequest_productApiPageId = &smsHj
+var UpdateProductApiPageRequest_displayContent = &s4OOl
+var UpdateProductApiPageRequest_tryItState = &sH36r
+
+var UpdateProductApiPageResponse = &sibdG
+var UpdateProductApiPageResponse_productApiPageId = &sWxgN
+var UpdateProductApiPageResponse_productApiPageArn = &sOiHs
+var UpdateProductApiPageResponse_apiId = &sX1TI
+var UpdateProductApiPageResponse_displayContent = &sOwaL
+var UpdateProductApiPageResponse_tryItState = &sAIMX
+var UpdateProductApiPageResponse_updatedAt = &sHy2j
+var UpdateProductApiPageResponse_status = &s2Hhx
+var UpdateProductApiPageResponse_statusException = &spJPp
+
+var UpdateProductRequest = &seOpG
+var UpdateProductRequest_productId = &sbSiI
+var UpdateProductRequest_displayName = &sxvQ2
+var UpdateProductRequest_description = &s49Ou
+var UpdateProductRequest_displayOrder = &sywgd
+var UpdateProductRequest_apiSelectionConfiguration = &sQssl
+
+var UpdateProductResponse = &sQZbl
+var UpdateProductResponse_productId = &sCWQX
+var UpdateProductResponse_productArn = &sSmBz
+var UpdateProductResponse_displayName = &scOmM
+var UpdateProductResponse_displayOrder = &sQINN
+var UpdateProductResponse_description = &sCQfa
+var UpdateProductResponse_updatedAt = &sYtm1
+var UpdateProductResponse_apiSelectionConfiguration = &s70vU
+var UpdateProductResponse_status = &sukpm
+var UpdateProductResponse_failureReason = &sr6Tm
+
+var UpdateProductPageRequest = &syHlX
+var UpdateProductPageRequest_productId = &sF3cX
+var UpdateProductPageRequest_productPageId = &sk33w
+var UpdateProductPageRequest_displayContent = &s5yh5
+
+var UpdateProductPageResponse = &sfm4E
+var UpdateProductPageResponse_productPageId = &sXDP0
+var UpdateProductPageResponse_productPageArn = &srBhV
+var UpdateProductPageResponse_displayContent = &sF1Nt
+var UpdateProductPageResponse_updatedAt = &sCXaq
+
+var APIPortalControlService = &smithy.ServiceSchema{Schema: &sQ5nS, Version: "2026-04-30"}

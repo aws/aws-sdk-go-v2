@@ -7,991 +7,873 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetControl                                     smithy.SchemaExtensions
-	eListCommonControls                             smithy.SchemaExtensions
-	eListControlMappings                            smithy.SchemaExtensions
-	eListControls                                   smithy.SchemaExtensions
-	eListDomains                                    smithy.SchemaExtensions
-	eListObjectives                                 smithy.SchemaExtensions
-	e_ControlCatalog                                smithy.SchemaExtensions
-	eAccessDeniedException                          smithy.SchemaExtensions
-	eAccessDeniedException_Message                  smithy.SchemaExtensions
-	eAssociatedDomainSummary                        smithy.SchemaExtensions
-	eAssociatedDomainSummary_Arn                    smithy.SchemaExtensions
-	eAssociatedDomainSummary_Name                   smithy.SchemaExtensions
-	eAssociatedObjectiveSummary                     smithy.SchemaExtensions
-	eAssociatedObjectiveSummary_Arn                 smithy.SchemaExtensions
-	eAssociatedObjectiveSummary_Name                smithy.SchemaExtensions
-	e_CommonControlArn                              smithy.SchemaExtensions
-	e_CommonControlArnFilterList                    smithy.SchemaExtensions
-	e_CommonControlArnFilterList_member             smithy.SchemaExtensions
-	eCommonControlFilter                            smithy.SchemaExtensions
-	eCommonControlFilter_Objectives                 smithy.SchemaExtensions
-	eCommonControlMappingDetails                    smithy.SchemaExtensions
-	eCommonControlMappingDetails_CommonControlArn   smithy.SchemaExtensions
-	eCommonControlSummary                           smithy.SchemaExtensions
-	eCommonControlSummary_Arn                       smithy.SchemaExtensions
-	eCommonControlSummary_Name                      smithy.SchemaExtensions
-	eCommonControlSummary_Description               smithy.SchemaExtensions
-	eCommonControlSummary_Domain                    smithy.SchemaExtensions
-	eCommonControlSummary_Objective                 smithy.SchemaExtensions
-	eCommonControlSummary_CreateTime                smithy.SchemaExtensions
-	eCommonControlSummary_LastUpdateTime            smithy.SchemaExtensions
-	e_CommonControlSummaryList                      smithy.SchemaExtensions
-	e_CommonControlSummaryList_member               smithy.SchemaExtensions
-	e_ControlAlias                                  smithy.SchemaExtensions
-	e_ControlAliases                                smithy.SchemaExtensions
-	e_ControlAliases_member                         smithy.SchemaExtensions
-	e_ControlArn                                    smithy.SchemaExtensions
-	e_ControlArnFilterList                          smithy.SchemaExtensions
-	e_ControlArnFilterList_member                   smithy.SchemaExtensions
-	eControlBehavior                                smithy.SchemaExtensions
-	eControlBehavior_PREVENTIVE                     smithy.SchemaExtensions
-	eControlBehavior_PROACTIVE                      smithy.SchemaExtensions
-	eControlBehavior_DETECTIVE                      smithy.SchemaExtensions
-	eControlFilter                                  smithy.SchemaExtensions
-	eControlFilter_Implementations                  smithy.SchemaExtensions
-	eControlFilter_GovernedProviders                smithy.SchemaExtensions
-	eControlMapping                                 smithy.SchemaExtensions
-	eControlMapping_ControlArn                      smithy.SchemaExtensions
-	eControlMapping_MappingType                     smithy.SchemaExtensions
-	eControlMapping_Mapping                         smithy.SchemaExtensions
-	eControlMappingFilter                           smithy.SchemaExtensions
-	eControlMappingFilter_ControlArns               smithy.SchemaExtensions
-	eControlMappingFilter_CommonControlArns         smithy.SchemaExtensions
-	eControlMappingFilter_MappingTypes              smithy.SchemaExtensions
-	e_ControlMappings                               smithy.SchemaExtensions
-	e_ControlMappings_member                        smithy.SchemaExtensions
-	eControlParameter                               smithy.SchemaExtensions
-	eControlParameter_Name                          smithy.SchemaExtensions
-	eControlParameter_Requirement                   smithy.SchemaExtensions
-	eControlParameterRequirement                    smithy.SchemaExtensions
-	eControlParameterRequirement_REQUIRED           smithy.SchemaExtensions
-	eControlParameterRequirement_OPTIONAL           smithy.SchemaExtensions
-	e_ControlParameters                             smithy.SchemaExtensions
-	e_ControlParameters_member                      smithy.SchemaExtensions
-	eControlRelationType                            smithy.SchemaExtensions
-	eControlRelationType_COMPLEMENTARY              smithy.SchemaExtensions
-	eControlRelationType_ALTERNATIVE                smithy.SchemaExtensions
-	eControlRelationType_MUTUALLY_EXCLUSIVE         smithy.SchemaExtensions
-	e_Controls                                      smithy.SchemaExtensions
-	e_Controls_member                               smithy.SchemaExtensions
-	eControlScope                                   smithy.SchemaExtensions
-	eControlScope_GLOBAL                            smithy.SchemaExtensions
-	eControlScope_REGIONAL                          smithy.SchemaExtensions
-	eControlSeverity                                smithy.SchemaExtensions
-	eControlSeverity_LOW                            smithy.SchemaExtensions
-	eControlSeverity_MEDIUM                         smithy.SchemaExtensions
-	eControlSeverity_HIGH                           smithy.SchemaExtensions
-	eControlSeverity_CRITICAL                       smithy.SchemaExtensions
-	eControlSummary                                 smithy.SchemaExtensions
-	eControlSummary_Arn                             smithy.SchemaExtensions
-	eControlSummary_Aliases                         smithy.SchemaExtensions
-	eControlSummary_Name                            smithy.SchemaExtensions
-	eControlSummary_Description                     smithy.SchemaExtensions
-	eControlSummary_Behavior                        smithy.SchemaExtensions
-	eControlSummary_Severity                        smithy.SchemaExtensions
-	eControlSummary_ParameterRequirementSummary     smithy.SchemaExtensions
-	eControlSummary_Implementation                  smithy.SchemaExtensions
-	eControlSummary_CreateTime                      smithy.SchemaExtensions
-	eControlSummary_GovernedResources               smithy.SchemaExtensions
-	eControlSummary_GovernedProviders               smithy.SchemaExtensions
-	e_DeployableRegions                             smithy.SchemaExtensions
-	e_DeployableRegions_member                      smithy.SchemaExtensions
-	e_DomainArn                                     smithy.SchemaExtensions
-	eDomainResourceFilter                           smithy.SchemaExtensions
-	eDomainResourceFilter_Arn                       smithy.SchemaExtensions
-	e_DomainResourceFilterList                      smithy.SchemaExtensions
-	e_DomainResourceFilterList_member               smithy.SchemaExtensions
-	eDomainSummary                                  smithy.SchemaExtensions
-	eDomainSummary_Arn                              smithy.SchemaExtensions
-	eDomainSummary_Name                             smithy.SchemaExtensions
-	eDomainSummary_Description                      smithy.SchemaExtensions
-	eDomainSummary_CreateTime                       smithy.SchemaExtensions
-	eDomainSummary_LastUpdateTime                   smithy.SchemaExtensions
-	e_DomainSummaryList                             smithy.SchemaExtensions
-	e_DomainSummaryList_member                      smithy.SchemaExtensions
-	e_FrameworkItem                                 smithy.SchemaExtensions
-	eFrameworkMappingDetails                        smithy.SchemaExtensions
-	eFrameworkMappingDetails_Name                   smithy.SchemaExtensions
-	eFrameworkMappingDetails_Item                   smithy.SchemaExtensions
-	e_FrameworkName                                 smithy.SchemaExtensions
-	e_GovernedProvider                              smithy.SchemaExtensions
-	e_GovernedProviderFilterList                    smithy.SchemaExtensions
-	e_GovernedProviderFilterList_member             smithy.SchemaExtensions
-	e_GovernedProviders                             smithy.SchemaExtensions
-	e_GovernedProviders_member                      smithy.SchemaExtensions
-	e_GovernedResource                              smithy.SchemaExtensions
-	e_GovernedResources                             smithy.SchemaExtensions
-	e_GovernedResources_member                      smithy.SchemaExtensions
-	eImplementationDetails                          smithy.SchemaExtensions
-	eImplementationDetails_Type                     smithy.SchemaExtensions
-	eImplementationDetails_Identifier               smithy.SchemaExtensions
-	eImplementationFilter                           smithy.SchemaExtensions
-	eImplementationFilter_Types                     smithy.SchemaExtensions
-	eImplementationFilter_Identifiers               smithy.SchemaExtensions
-	e_ImplementationIdentifier                      smithy.SchemaExtensions
-	e_ImplementationIdentifierFilterList            smithy.SchemaExtensions
-	e_ImplementationIdentifierFilterList_member     smithy.SchemaExtensions
-	eImplementationSummary                          smithy.SchemaExtensions
-	eImplementationSummary_Type                     smithy.SchemaExtensions
-	eImplementationSummary_Identifier               smithy.SchemaExtensions
-	e_ImplementationType                            smithy.SchemaExtensions
-	e_ImplementationTypeFilterList                  smithy.SchemaExtensions
-	e_ImplementationTypeFilterList_member           smithy.SchemaExtensions
-	eInternalServerException                        smithy.SchemaExtensions
-	eInternalServerException_Message                smithy.SchemaExtensions
-	eMapping                                        smithy.SchemaExtensions
-	eMapping_Framework                              smithy.SchemaExtensions
-	eMapping_CommonControl                          smithy.SchemaExtensions
-	eMapping_RelatedControl                         smithy.SchemaExtensions
-	eMappingType                                    smithy.SchemaExtensions
-	eMappingType_FRAMEWORK                          smithy.SchemaExtensions
-	eMappingType_COMMON_CONTROL                     smithy.SchemaExtensions
-	eMappingType_RELATED_CONTROL                    smithy.SchemaExtensions
-	e_MappingTypeFilterList                         smithy.SchemaExtensions
-	e_MappingTypeFilterList_member                  smithy.SchemaExtensions
-	e_MaxListCommonControlsResults                  smithy.SchemaExtensions
-	e_MaxListControlMappingsResults                 smithy.SchemaExtensions
-	e_MaxListControlsResults                        smithy.SchemaExtensions
-	e_MaxListDomainsResults                         smithy.SchemaExtensions
-	e_MaxListObjectivesResults                      smithy.SchemaExtensions
-	e_ObjectiveArn                                  smithy.SchemaExtensions
-	eObjectiveFilter                                smithy.SchemaExtensions
-	eObjectiveFilter_Domains                        smithy.SchemaExtensions
-	eObjectiveResourceFilter                        smithy.SchemaExtensions
-	eObjectiveResourceFilter_Arn                    smithy.SchemaExtensions
-	e_ObjectiveResourceFilterList                   smithy.SchemaExtensions
-	e_ObjectiveResourceFilterList_member            smithy.SchemaExtensions
-	eObjectiveSummary                               smithy.SchemaExtensions
-	eObjectiveSummary_Arn                           smithy.SchemaExtensions
-	eObjectiveSummary_Name                          smithy.SchemaExtensions
-	eObjectiveSummary_Description                   smithy.SchemaExtensions
-	eObjectiveSummary_Domain                        smithy.SchemaExtensions
-	eObjectiveSummary_CreateTime                    smithy.SchemaExtensions
-	eObjectiveSummary_LastUpdateTime                smithy.SchemaExtensions
-	e_ObjectiveSummaryList                          smithy.SchemaExtensions
-	e_ObjectiveSummaryList_member                   smithy.SchemaExtensions
-	e_PaginationToken                               smithy.SchemaExtensions
-	eParameterRequirementSummary                    smithy.SchemaExtensions
-	eParameterRequirementSummary_REQUIRED           smithy.SchemaExtensions
-	eParameterRequirementSummary_OPTIONAL           smithy.SchemaExtensions
-	eParameterRequirementSummary_NONE               smithy.SchemaExtensions
-	e_RegionCode                                    smithy.SchemaExtensions
-	eRegionConfiguration                            smithy.SchemaExtensions
-	eRegionConfiguration_Scope                      smithy.SchemaExtensions
-	eRegionConfiguration_DeployableRegions          smithy.SchemaExtensions
-	eRelatedControlMappingDetails                   smithy.SchemaExtensions
-	eRelatedControlMappingDetails_ControlArn        smithy.SchemaExtensions
-	eRelatedControlMappingDetails_RelationType      smithy.SchemaExtensions
-	eResourceNotFoundException                      smithy.SchemaExtensions
-	eResourceNotFoundException_Message              smithy.SchemaExtensions
-	eThrottlingException                            smithy.SchemaExtensions
-	eThrottlingException_Message                    smithy.SchemaExtensions
-	eValidationException                            smithy.SchemaExtensions
-	eValidationException_Message                    smithy.SchemaExtensions
-	eGetControlRequest                              smithy.SchemaExtensions
-	eGetControlRequest_ControlArn                   smithy.SchemaExtensions
-	eGetControlResponse                             smithy.SchemaExtensions
-	eGetControlResponse_Arn                         smithy.SchemaExtensions
-	eGetControlResponse_Aliases                     smithy.SchemaExtensions
-	eGetControlResponse_Name                        smithy.SchemaExtensions
-	eGetControlResponse_Description                 smithy.SchemaExtensions
-	eGetControlResponse_Behavior                    smithy.SchemaExtensions
-	eGetControlResponse_Severity                    smithy.SchemaExtensions
-	eGetControlResponse_RegionConfiguration         smithy.SchemaExtensions
-	eGetControlResponse_Implementation              smithy.SchemaExtensions
-	eGetControlResponse_ParameterRequirementSummary smithy.SchemaExtensions
-	eGetControlResponse_Parameters                  smithy.SchemaExtensions
-	eGetControlResponse_CreateTime                  smithy.SchemaExtensions
-	eGetControlResponse_GovernedResources           smithy.SchemaExtensions
-	eGetControlResponse_GovernedProviders           smithy.SchemaExtensions
-	eListCommonControlsRequest                      smithy.SchemaExtensions
-	eListCommonControlsRequest_MaxResults           smithy.SchemaExtensions
-	eListCommonControlsRequest_NextToken            smithy.SchemaExtensions
-	eListCommonControlsRequest_CommonControlFilter  smithy.SchemaExtensions
-	eListCommonControlsResponse                     smithy.SchemaExtensions
-	eListCommonControlsResponse_CommonControls      smithy.SchemaExtensions
-	eListCommonControlsResponse_NextToken           smithy.SchemaExtensions
-	eListControlMappingsRequest                     smithy.SchemaExtensions
-	eListControlMappingsRequest_NextToken           smithy.SchemaExtensions
-	eListControlMappingsRequest_MaxResults          smithy.SchemaExtensions
-	eListControlMappingsRequest_Filter              smithy.SchemaExtensions
-	eListControlMappingsResponse                    smithy.SchemaExtensions
-	eListControlMappingsResponse_ControlMappings    smithy.SchemaExtensions
-	eListControlMappingsResponse_NextToken          smithy.SchemaExtensions
-	eListControlsRequest                            smithy.SchemaExtensions
-	eListControlsRequest_NextToken                  smithy.SchemaExtensions
-	eListControlsRequest_MaxResults                 smithy.SchemaExtensions
-	eListControlsRequest_Filter                     smithy.SchemaExtensions
-	eListControlsResponse                           smithy.SchemaExtensions
-	eListControlsResponse_Controls                  smithy.SchemaExtensions
-	eListControlsResponse_NextToken                 smithy.SchemaExtensions
-	eListDomainsRequest                             smithy.SchemaExtensions
-	eListDomainsRequest_MaxResults                  smithy.SchemaExtensions
-	eListDomainsRequest_NextToken                   smithy.SchemaExtensions
-	eListDomainsResponse                            smithy.SchemaExtensions
-	eListDomainsResponse_Domains                    smithy.SchemaExtensions
-	eListDomainsResponse_NextToken                  smithy.SchemaExtensions
-	eListObjectivesRequest                          smithy.SchemaExtensions
-	eListObjectivesRequest_MaxResults               smithy.SchemaExtensions
-	eListObjectivesRequest_NextToken                smithy.SchemaExtensions
-	eListObjectivesRequest_ObjectiveFilter          smithy.SchemaExtensions
-	eListObjectivesResponse                         smithy.SchemaExtensions
-	eListObjectivesResponse_Objectives              smithy.SchemaExtensions
-	eListObjectivesResponse_NextToken               smithy.SchemaExtensions
+const ns = "com.amazonaws.controlcatalog"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iGetControl                          = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "GetControl"}
-	iListCommonControls                  = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ListCommonControls"}
-	iListControlMappings                 = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ListControlMappings"}
-	iListControls                        = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ListControls"}
-	iListDomains                         = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ListDomains"}
-	iListObjectives                      = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ListObjectives"}
-	i_ControlCatalog                     = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlCatalog"}
-	iAccessDeniedException               = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "AccessDeniedException"}
-	iAssociatedDomainSummary             = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "AssociatedDomainSummary"}
-	iAssociatedObjectiveSummary          = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "AssociatedObjectiveSummary"}
-	i_CommonControlArn                   = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "CommonControlArn"}
-	i_CommonControlArnFilterList         = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "CommonControlArnFilterList"}
-	iCommonControlFilter                 = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "CommonControlFilter"}
-	iCommonControlMappingDetails         = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "CommonControlMappingDetails"}
-	iCommonControlSummary                = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "CommonControlSummary"}
-	i_CommonControlSummaryList           = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "CommonControlSummaryList"}
-	i_ControlAlias                       = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlAlias"}
-	i_ControlAliases                     = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlAliases"}
-	i_ControlArn                         = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlArn"}
-	i_ControlArnFilterList               = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlArnFilterList"}
-	iControlBehavior                     = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlBehavior"}
-	iControlFilter                       = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlFilter"}
-	iControlMapping                      = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlMapping"}
-	iControlMappingFilter                = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlMappingFilter"}
-	i_ControlMappings                    = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlMappings"}
-	iControlParameter                    = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlParameter"}
-	iControlParameterRequirement         = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlParameterRequirement"}
-	i_ControlParameters                  = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlParameters"}
-	iControlRelationType                 = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlRelationType"}
-	i_Controls                           = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "Controls"}
-	iControlScope                        = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlScope"}
-	iControlSeverity                     = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlSeverity"}
-	iControlSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ControlSummary"}
-	i_DeployableRegions                  = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "DeployableRegions"}
-	i_DomainArn                          = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "DomainArn"}
-	iDomainResourceFilter                = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "DomainResourceFilter"}
-	i_DomainResourceFilterList           = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "DomainResourceFilterList"}
-	iDomainSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "DomainSummary"}
-	i_DomainSummaryList                  = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "DomainSummaryList"}
-	i_FrameworkItem                      = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "FrameworkItem"}
-	iFrameworkMappingDetails             = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "FrameworkMappingDetails"}
-	i_FrameworkName                      = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "FrameworkName"}
-	i_GovernedProvider                   = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "GovernedProvider"}
-	i_GovernedProviderFilterList         = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "GovernedProviderFilterList"}
-	i_GovernedProviders                  = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "GovernedProviders"}
-	i_GovernedResource                   = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "GovernedResource"}
-	i_GovernedResources                  = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "GovernedResources"}
-	iImplementationDetails               = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ImplementationDetails"}
-	iImplementationFilter                = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ImplementationFilter"}
-	i_ImplementationIdentifier           = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ImplementationIdentifier"}
-	i_ImplementationIdentifierFilterList = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ImplementationIdentifierFilterList"}
-	iImplementationSummary               = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ImplementationSummary"}
-	i_ImplementationType                 = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ImplementationType"}
-	i_ImplementationTypeFilterList       = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ImplementationTypeFilterList"}
-	iInternalServerException             = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "InternalServerException"}
-	iMapping                             = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "Mapping"}
-	iMappingType                         = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "MappingType"}
-	i_MappingTypeFilterList              = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "MappingTypeFilterList"}
-	i_MaxListCommonControlsResults       = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "MaxListCommonControlsResults"}
-	i_MaxListControlMappingsResults      = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "MaxListControlMappingsResults"}
-	i_MaxListControlsResults             = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "MaxListControlsResults"}
-	i_MaxListDomainsResults              = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "MaxListDomainsResults"}
-	i_MaxListObjectivesResults           = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "MaxListObjectivesResults"}
-	i_ObjectiveArn                       = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ObjectiveArn"}
-	iObjectiveFilter                     = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ObjectiveFilter"}
-	iObjectiveResourceFilter             = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ObjectiveResourceFilter"}
-	i_ObjectiveResourceFilterList        = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ObjectiveResourceFilterList"}
-	iObjectiveSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ObjectiveSummary"}
-	i_ObjectiveSummaryList               = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ObjectiveSummaryList"}
-	i_PaginationToken                    = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "PaginationToken"}
-	iParameterRequirementSummary         = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ParameterRequirementSummary"}
-	i_RegionCode                         = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "RegionCode"}
-	iRegionConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "RegionConfiguration"}
-	iRelatedControlMappingDetails        = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "RelatedControlMappingDetails"}
-	iResourceNotFoundException           = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ResourceNotFoundException"}
-	iThrottlingException                 = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ThrottlingException"}
-	iValidationException                 = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ValidationException"}
-	iGetControlRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "GetControlRequest"}
-	iGetControlResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "GetControlResponse"}
-	iListCommonControlsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ListCommonControlsRequest"}
-	iListCommonControlsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ListCommonControlsResponse"}
-	iListControlMappingsRequest          = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ListControlMappingsRequest"}
-	iListControlMappingsResponse         = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ListControlMappingsResponse"}
-	iListControlsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ListControlsRequest"}
-	iListControlsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ListControlsResponse"}
-	iListDomainsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ListDomainsRequest"}
-	iListDomainsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ListDomainsResponse"}
-	iListObjectivesRequest               = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ListObjectivesRequest"}
-	iListObjectivesResponse              = smithy.ShapeName{Namespace: "com.amazonaws.controlcatalog", Name: "ListObjectivesResponse"}
-	pString                              = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pUnit                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var esX3A,
+	eVkCb,
+	eqzt0,
+	eMlH4,
+	eHD0o,
+	eXMSJ,
+	e9WNj,
+	erhKV, exSnA,
+	eS5rX, exNSe, evMXb,
+	eVySY, emIRE, eC3My,
+	e0uKR,
+	eirBl, e9kkn,
+	eoKvJ, e7PYT,
+	etWY0, eP49l,
+	eX0jR, e7ftR, ec9Oi, eLDsZ, enqLv, ewWJz, eeMOK, ew2nh,
+	eUF39, e3fTq,
+	eF3Q6,
+	enGrB, ehbpH,
+	e6SnH,
+	eoA5r, ei2q6,
+	ewsYb, e5eqY, en8Ig, exG7q,
+	eth6O, eengo, eltUJ,
+	esmBn, emlHt, e9ECZ, eJma7,
+	ewQf5, enGDy, eBKks, e7edI,
+	eGm2Y, eNQxn,
+	eKVuN, ejX6G, eGEDa,
+	e70Sg, exnOW, eIuD9,
+	eZcwq, eqAYE,
+	ePvE3, ey0Ju, ekoG3, eiQNW,
+	eF8GL, eyAWV,
+	eqOCB, eTvMM, eTPN7,
+	eYfUu, efgvW, eT0gR, ehj3A, eD5mz,
+	esXUh, eKKx6, ez8U1, eFJ1l, erdtN, e1Ik8, eE29M, eWnMs, edzCz, etrk8, e0qU2, eCpz3,
+	erq9T, exCN3,
+	e6NtM,
+	eLuRl, eUNPD,
+	eqsg8, e2h1F,
+	ez8lN, ewY1J, en7xm, eGy7n, em6b5, eCAkp,
+	evdM4, eHBL2,
+	e3GcH,
+	eRNzK, eJ49s, e9kVE,
+	eqWUn,
+	e6UIu,
+	epa3Z, eHf1h,
+	ei7w9, eLyar,
+	eL6ki,
+	eLRBV, ey4Ea,
+	e50St, eFtjz, e8TSG,
+	eZuVn, eeCre, edIr8,
+	ehwmf,
+	e6qKw, eXJgZ,
+	eHCOV, erA1m, eyEBi,
+	eRYri,
+	eU7S4, etdBY,
+	ew1MU, evx6u,
+	eY2JM, efFfE, eUjm8, ejUmp,
+	eBU5k, eaRYC, epoTK, e7267,
+	eXU2H, e18xg,
+	ehEkN,
+	eal0d,
+	eqrbN,
+	elC8b,
+	eR1mk,
+	egUiz,
+	eA3Pz, erjLA,
+	eXJIR, edI2u,
+	eHAR4, eq5JX,
+	eH51W, eV781, e8Bfz, eopli, e4dKI, eSXl5, eptXj,
+	e0Igt, ex3yc,
+	eMfLZ,
+	eR4qW, evETq, eqzVS, esWha,
+	e2jUC,
+	eThEc, eleMw, eSZFJ,
+	embgu, eMA2z, eacia,
+	evunP, eYgrR,
+	eOkKV, emGb8,
+	eOfYK, ed9Ix,
+	eAOrn, enrj7,
+	eBEl0, eOWFa, exN6c, ekMXL, evVeJ, eZ20r, ejwmc, eYmb5, eMVfk, eh7Xb, efUEw, etDow, ewc6N, ehd3C,
+	eEH9u, eNg3C, euZuK, eJre0,
+	eFLRJ, e8krJ, erI80,
+	eTY9G, e5uEo, eMvNR, eNZJO,
+	eMxUz, eaOfE, el2ZI,
+	efNq6, eKSTb, ewd86, eygCw,
+	eZspy, e9Vso, eJMyT,
+	eigLE, eFm5m, eaNao,
+	eVsng, ebiFD, eB1eg,
+	e9mpx, eh9jq, exobD, eRRKA,
+	exQNh, e09Y1, e2KwX smithy.SchemaExtensions
+
+var isX3A = n("GetControl")
+var iVkCb = n("ListCommonControls")
+var iqzt0 = n("ListControlMappings")
+var iMlH4 = n("ListControls")
+var iHD0o = n("ListDomains")
+var iXMSJ = n("ListObjectives")
+var i9WNj = n("ControlCatalog")
+var irhKV = n("AccessDeniedException")
+var iS5rX = n("AssociatedDomainSummary")
+var iVySY = n("AssociatedObjectiveSummary")
+var i0uKR = n("CommonControlArn")
+var iirBl = n("CommonControlArnFilterList")
+var ioKvJ = n("CommonControlFilter")
+var itWY0 = n("CommonControlMappingDetails")
+var iX0jR = n("CommonControlSummary")
+var iUF39 = n("CommonControlSummaryList")
+var iF3Q6 = n("ControlAlias")
+var inGrB = n("ControlAliases")
+var i6SnH = n("ControlArn")
+var ioA5r = n("ControlArnFilterList")
+var iwsYb = n("ControlBehavior")
+var ith6O = n("ControlFilter")
+var ismBn = n("ControlMapping")
+var iwQf5 = n("ControlMappingFilter")
+var iGm2Y = n("ControlMappings")
+var iKVuN = n("ControlParameter")
+var i70Sg = n("ControlParameterRequirement")
+var iZcwq = n("ControlParameters")
+var iPvE3 = n("ControlRelationType")
+var iF8GL = n("Controls")
+var iqOCB = n("ControlScope")
+var iYfUu = n("ControlSeverity")
+var isXUh = n("ControlSummary")
+var irq9T = n("DeployableRegions")
+var i6NtM = n("DomainArn")
+var iLuRl = n("DomainResourceFilter")
+var iqsg8 = n("DomainResourceFilterList")
+var iz8lN = n("DomainSummary")
+var ivdM4 = n("DomainSummaryList")
+var i3GcH = n("FrameworkItem")
+var iRNzK = n("FrameworkMappingDetails")
+var iqWUn = n("FrameworkName")
+var i6UIu = n("GovernedProvider")
+var ipa3Z = n("GovernedProviderFilterList")
+var ii7w9 = n("GovernedProviders")
+var iL6ki = n("GovernedResource")
+var iLRBV = n("GovernedResources")
+var i50St = n("ImplementationDetails")
+var iZuVn = n("ImplementationFilter")
+var ihwmf = n("ImplementationIdentifier")
+var i6qKw = n("ImplementationIdentifierFilterList")
+var iHCOV = n("ImplementationSummary")
+var iRYri = n("ImplementationType")
+var iU7S4 = n("ImplementationTypeFilterList")
+var iw1MU = n("InternalServerException")
+var iY2JM = n("Mapping")
+var iBU5k = n("MappingType")
+var iXU2H = n("MappingTypeFilterList")
+var ihEkN = n("MaxListCommonControlsResults")
+var ial0d = n("MaxListControlMappingsResults")
+var iqrbN = n("MaxListControlsResults")
+var ilC8b = n("MaxListDomainsResults")
+var iR1mk = n("MaxListObjectivesResults")
+var igUiz = n("ObjectiveArn")
+var iA3Pz = n("ObjectiveFilter")
+var iXJIR = n("ObjectiveResourceFilter")
+var iHAR4 = n("ObjectiveResourceFilterList")
+var iH51W = n("ObjectiveSummary")
+var i0Igt = n("ObjectiveSummaryList")
+var iMfLZ = n("PaginationToken")
+var iR4qW = n("ParameterRequirementSummary")
+var i2jUC = n("RegionCode")
+var iThEc = n("RegionConfiguration")
+var imbgu = n("RelatedControlMappingDetails")
+var ivunP = n("ResourceNotFoundException")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iAOrn = n("GetControlRequest")
+var iBEl0 = n("GetControlResponse")
+var iEH9u = n("ListCommonControlsRequest")
+var iFLRJ = n("ListCommonControlsResponse")
+var iTY9G = n("ListControlMappingsRequest")
+var iMxUz = n("ListControlMappingsResponse")
+var ifNq6 = n("ListControlsRequest")
+var iZspy = n("ListControlsResponse")
+var iigLE = n("ListDomainsRequest")
+var iVsng = n("ListDomainsResponse")
+var i9mpx = n("ListObjectivesRequest")
+var ixQNh = n("ListObjectivesResponse")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/get-control",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/common-controls",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-control-mappings",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-controls",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/domains",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/objectives",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAssociatedDomainSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociatedDomainSummary_Arn, &sAssociatedDomainSummary_Name}}
-var mAssociatedObjectiveSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociatedObjectiveSummary_Arn, &sAssociatedObjectiveSummary_Name}}
-var m_CommonControlArnFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CommonControlArnFilterList_member}}
-var mCommonControlFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sCommonControlFilter_Objectives}}
-var mCommonControlMappingDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sCommonControlMappingDetails_CommonControlArn}}
-var mCommonControlSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCommonControlSummary_Arn, &sCommonControlSummary_Name, &sCommonControlSummary_Description, &sCommonControlSummary_Domain, &sCommonControlSummary_Objective, &sCommonControlSummary_CreateTime, &sCommonControlSummary_LastUpdateTime}}
-var m_CommonControlSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CommonControlSummaryList_member}}
-var m_ControlAliases = smithy.SchemaMembers{List: []*smithy.Schema{&s_ControlAliases_member}}
-var m_ControlArnFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ControlArnFilterList_member}}
-var mControlBehavior = smithy.SchemaMembers{List: []*smithy.Schema{&sControlBehavior_PREVENTIVE, &sControlBehavior_PROACTIVE, &sControlBehavior_DETECTIVE}}
-var mControlFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sControlFilter_Implementations, &sControlFilter_GovernedProviders}}
-var mControlMapping = smithy.SchemaMembers{List: []*smithy.Schema{&sControlMapping_ControlArn, &sControlMapping_MappingType, &sControlMapping_Mapping}}
-var mControlMappingFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sControlMappingFilter_ControlArns, &sControlMappingFilter_CommonControlArns, &sControlMappingFilter_MappingTypes}}
-var m_ControlMappings = smithy.SchemaMembers{List: []*smithy.Schema{&s_ControlMappings_member}}
-var mControlParameter = smithy.SchemaMembers{List: []*smithy.Schema{&sControlParameter_Name, &sControlParameter_Requirement}}
-var mControlParameterRequirement = smithy.SchemaMembers{List: []*smithy.Schema{&sControlParameterRequirement_REQUIRED, &sControlParameterRequirement_OPTIONAL}}
-var m_ControlParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_ControlParameters_member}}
-var mControlRelationType = smithy.SchemaMembers{List: []*smithy.Schema{&sControlRelationType_COMPLEMENTARY, &sControlRelationType_ALTERNATIVE, &sControlRelationType_MUTUALLY_EXCLUSIVE}}
-var m_Controls = smithy.SchemaMembers{List: []*smithy.Schema{&s_Controls_member}}
-var mControlScope = smithy.SchemaMembers{List: []*smithy.Schema{&sControlScope_GLOBAL, &sControlScope_REGIONAL}}
-var mControlSeverity = smithy.SchemaMembers{List: []*smithy.Schema{&sControlSeverity_LOW, &sControlSeverity_MEDIUM, &sControlSeverity_HIGH, &sControlSeverity_CRITICAL}}
-var mControlSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sControlSummary_Arn, &sControlSummary_Aliases, &sControlSummary_Name, &sControlSummary_Description, &sControlSummary_Behavior, &sControlSummary_Severity, &sControlSummary_ParameterRequirementSummary, &sControlSummary_Implementation, &sControlSummary_CreateTime, &sControlSummary_GovernedResources, &sControlSummary_GovernedProviders}, Hash: &hControlSummary}
-var m_DeployableRegions = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeployableRegions_member}}
-var mDomainResourceFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainResourceFilter_Arn}}
-var m_DomainResourceFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainResourceFilterList_member}}
-var mDomainSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainSummary_Arn, &sDomainSummary_Name, &sDomainSummary_Description, &sDomainSummary_CreateTime, &sDomainSummary_LastUpdateTime}}
-var m_DomainSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainSummaryList_member}}
-var mFrameworkMappingDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sFrameworkMappingDetails_Name, &sFrameworkMappingDetails_Item}}
-var m_GovernedProviderFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GovernedProviderFilterList_member}}
-var m_GovernedProviders = smithy.SchemaMembers{List: []*smithy.Schema{&s_GovernedProviders_member}}
-var m_GovernedResources = smithy.SchemaMembers{List: []*smithy.Schema{&s_GovernedResources_member}}
-var mImplementationDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sImplementationDetails_Type, &sImplementationDetails_Identifier}}
-var mImplementationFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sImplementationFilter_Types, &sImplementationFilter_Identifiers}}
-var m_ImplementationIdentifierFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImplementationIdentifierFilterList_member}}
-var mImplementationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sImplementationSummary_Type, &sImplementationSummary_Identifier}}
-var m_ImplementationTypeFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImplementationTypeFilterList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mMapping = smithy.SchemaMembers{List: []*smithy.Schema{&sMapping_Framework, &sMapping_CommonControl, &sMapping_RelatedControl}}
-var mMappingType = smithy.SchemaMembers{List: []*smithy.Schema{&sMappingType_FRAMEWORK, &sMappingType_COMMON_CONTROL, &sMappingType_RELATED_CONTROL}}
-var m_MappingTypeFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MappingTypeFilterList_member}}
-var mObjectiveFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectiveFilter_Domains}}
-var mObjectiveResourceFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectiveResourceFilter_Arn}}
-var m_ObjectiveResourceFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ObjectiveResourceFilterList_member}}
-var mObjectiveSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectiveSummary_Arn, &sObjectiveSummary_Name, &sObjectiveSummary_Description, &sObjectiveSummary_Domain, &sObjectiveSummary_CreateTime, &sObjectiveSummary_LastUpdateTime}}
-var m_ObjectiveSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ObjectiveSummaryList_member}}
-var mParameterRequirementSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sParameterRequirementSummary_REQUIRED, &sParameterRequirementSummary_OPTIONAL, &sParameterRequirementSummary_NONE}}
-var mRegionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRegionConfiguration_Scope, &sRegionConfiguration_DeployableRegions}}
-var mRelatedControlMappingDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sRelatedControlMappingDetails_ControlArn, &sRelatedControlMappingDetails_RelationType}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mGetControlRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetControlRequest_ControlArn}}
-var mGetControlResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetControlResponse_Arn, &sGetControlResponse_Aliases, &sGetControlResponse_Name, &sGetControlResponse_Description, &sGetControlResponse_Behavior, &sGetControlResponse_Severity, &sGetControlResponse_RegionConfiguration, &sGetControlResponse_Implementation, &sGetControlResponse_ParameterRequirementSummary, &sGetControlResponse_Parameters, &sGetControlResponse_CreateTime, &sGetControlResponse_GovernedResources, &sGetControlResponse_GovernedProviders}, Hash: &hGetControlResponse}
-var mListCommonControlsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCommonControlsRequest_MaxResults, &sListCommonControlsRequest_NextToken, &sListCommonControlsRequest_CommonControlFilter}}
-var mListCommonControlsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCommonControlsResponse_CommonControls, &sListCommonControlsResponse_NextToken}}
-var mListControlMappingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListControlMappingsRequest_NextToken, &sListControlMappingsRequest_MaxResults, &sListControlMappingsRequest_Filter}}
-var mListControlMappingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListControlMappingsResponse_ControlMappings, &sListControlMappingsResponse_NextToken}}
-var mListControlsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListControlsRequest_NextToken, &sListControlsRequest_MaxResults, &sListControlsRequest_Filter}}
-var mListControlsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListControlsResponse_Controls, &sListControlsResponse_NextToken}}
-var mListDomainsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDomainsRequest_MaxResults, &sListDomainsRequest_NextToken}}
-var mListDomainsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDomainsResponse_Domains, &sListDomainsResponse_NextToken}}
-var mListObjectivesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListObjectivesRequest_MaxResults, &sListObjectivesRequest_NextToken, &sListObjectivesRequest_ObjectiveFilter}}
-var mListObjectivesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListObjectivesResponse_Objectives, &sListObjectivesResponse_NextToken}}
+var mrhKV = l(&sxSnA)
+var mS5rX = l(&sxNSe, &svMXb)
+var mVySY = l(&smIRE, &sC3My)
+var mirBl = l(&s9kkn)
+var moKvJ = l(&s7PYT)
+var mtWY0 = l(&sP49l)
+var mX0jR = l(&s7ftR, &sc9Oi, &sLDsZ, &snqLv, &swWJz, &seMOK, &sw2nh)
+var mUF39 = l(&s3fTq)
+var mnGrB = l(&shbpH)
+var moA5r = l(&si2q6)
+var mwsYb = l(&s5eqY, &sn8Ig, &sxG7q)
+var mth6O = l(&sengo, &sltUJ)
+var msmBn = l(&smlHt, &s9ECZ, &sJma7)
+var mwQf5 = l(&snGDy, &sBKks, &s7edI)
+var mGm2Y = l(&sNQxn)
+var mKVuN = l(&sjX6G, &sGEDa)
+var m70Sg = l(&sxnOW, &sIuD9)
+var mZcwq = l(&sqAYE)
+var mPvE3 = l(&sy0Ju, &skoG3, &siQNW)
+var mF8GL = l(&syAWV)
+var mqOCB = l(&sTvMM, &sTPN7)
+var mYfUu = l(&sfgvW, &sT0gR, &shj3A, &sD5mz)
+var msXUh = lh(&hsXUh, &sKKx6, &sz8U1, &sFJ1l, &srdtN, &s1Ik8, &sE29M, &sWnMs, &sdzCz, &strk8, &s0qU2, &sCpz3)
+var mrq9T = l(&sxCN3)
+var mLuRl = l(&sUNPD)
+var mqsg8 = l(&s2h1F)
+var mz8lN = l(&swY1J, &sn7xm, &sGy7n, &sm6b5, &sCAkp)
+var mvdM4 = l(&sHBL2)
+var mRNzK = l(&sJ49s, &s9kVE)
+var mpa3Z = l(&sHf1h)
+var mi7w9 = l(&sLyar)
+var mLRBV = l(&sy4Ea)
+var m50St = l(&sFtjz, &s8TSG)
+var mZuVn = l(&seCre, &sdIr8)
+var m6qKw = l(&sXJgZ)
+var mHCOV = l(&srA1m, &syEBi)
+var mU7S4 = l(&stdBY)
+var mw1MU = l(&svx6u)
+var mY2JM = l(&sfFfE, &sUjm8, &sjUmp)
+var mBU5k = l(&saRYC, &spoTK, &s7267)
+var mXU2H = l(&s18xg)
+var mA3Pz = l(&srjLA)
+var mXJIR = l(&sdI2u)
+var mHAR4 = l(&sq5JX)
+var mH51W = l(&sV781, &s8Bfz, &sopli, &s4dKI, &sSXl5, &sptXj)
+var m0Igt = l(&sx3yc)
+var mR4qW = l(&svETq, &sqzVS, &ssWha)
+var mThEc = l(&sleMw, &sSZFJ)
+var mmbgu = l(&sMA2z, &sacia)
+var mvunP = l(&sYgrR)
+var mOkKV = l(&smGb8)
+var mOfYK = l(&sd9Ix)
+var mAOrn = l(&snrj7)
+var mBEl0 = lh(&hBEl0, &sOWFa, &sxN6c, &skMXL, &svVeJ, &sZ20r, &sjwmc, &sYmb5, &sMVfk, &sh7Xb, &sfUEw, &stDow, &swc6N, &shd3C)
+var mEH9u = l(&sNg3C, &suZuK, &sJre0)
+var mFLRJ = l(&s8krJ, &srI80)
+var mTY9G = l(&s5uEo, &sMvNR, &sNZJO)
+var mMxUz = l(&saOfE, &sl2ZI)
+var mfNq6 = l(&sKSTb, &swd86, &sygCw)
+var mZspy = l(&s9Vso, &sJMyT)
+var migLE = l(&sFm5m, &saNao)
+var mVsng = l(&sbiFD, &sB1eg)
+var m9mpx = l(&sh9jq, &sxobD, &sRRKA)
+var mxQNh = l(&s09Y1, &s2KwX)
 
-var hControlSummary = smithy.MemberHash{Seed: 24, Slots: []uint16{
+var hsXUh = smithy.MemberHash{Seed: 24, Slots: []uint16{
 	6, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 8, 0, 0, 0, 9, 0, 7, 0, 5, 10,
 	0, 0, 1, 11, 2, 0, 0, 0,
 }}
-var hGetControlResponse = smithy.MemberHash{Seed: 24, Slots: []uint16{
+var hBEl0 = smithy.MemberHash{Seed: 24, Slots: []uint16{
 	6, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 10, 8, 0, 0, 0, 11, 7, 9, 0, 5, 12,
 	0, 0, 1, 13, 2, 0, 0, 0,
 }}
 
-var sGetControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetControl, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetControl})
-var sListCommonControls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCommonControls, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eListCommonControls})
-var sListControlMappings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListControlMappings, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eListControlMappings})
-var sListControls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListControls, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eListControls})
-var sListDomains = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomains, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eListDomains})
-var sListObjectives = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectives, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListObjectives})
-var s_ControlCatalog = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ControlCatalog, Type: smithy.ShapeTypeService, Ext: &e_ControlCatalog})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAssociatedDomainSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatedDomainSummary, Members: &mAssociatedDomainSummary, Type: smithy.ShapeTypeStructure, Ext: &eAssociatedDomainSummary})
-var sAssociatedDomainSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_DomainArn, Type: smithy.ShapeTypeString, Ext: &eAssociatedDomainSummary_Arn})
-var sAssociatedDomainSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssociatedDomainSummary_Name})
-var sAssociatedObjectiveSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatedObjectiveSummary, Members: &mAssociatedObjectiveSummary, Type: smithy.ShapeTypeStructure, Ext: &eAssociatedObjectiveSummary})
-var sAssociatedObjectiveSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ObjectiveArn, Type: smithy.ShapeTypeString, Ext: &eAssociatedObjectiveSummary_Arn})
-var sAssociatedObjectiveSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssociatedObjectiveSummary_Name})
-var s_CommonControlArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommonControlArn, Type: smithy.ShapeTypeString, Ext: &e_CommonControlArn})
-var s_CommonControlArnFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommonControlArnFilterList, Members: &m_CommonControlArnFilterList, Type: smithy.ShapeTypeList, Ext: &e_CommonControlArnFilterList})
-var s_CommonControlArnFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CommonControlArn, Type: smithy.ShapeTypeString, Ext: &e_CommonControlArnFilterList_member})
-var sCommonControlFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommonControlFilter, Members: &mCommonControlFilter, Type: smithy.ShapeTypeStructure, Ext: &eCommonControlFilter})
-var sCommonControlFilter_Objectives = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Objectives", ID: &i_ObjectiveResourceFilterList, Members: &m_ObjectiveResourceFilterList, Type: smithy.ShapeTypeList, Ext: &eCommonControlFilter_Objectives})
-var sCommonControlMappingDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommonControlMappingDetails, Members: &mCommonControlMappingDetails, Type: smithy.ShapeTypeStructure, Ext: &eCommonControlMappingDetails})
-var sCommonControlMappingDetails_CommonControlArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommonControlArn", ID: &i_CommonControlArn, Type: smithy.ShapeTypeString, Ext: &eCommonControlMappingDetails_CommonControlArn})
-var sCommonControlSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommonControlSummary, Members: &mCommonControlSummary, Type: smithy.ShapeTypeStructure, Ext: &eCommonControlSummary})
-var sCommonControlSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_CommonControlArn, Type: smithy.ShapeTypeString, Ext: &eCommonControlSummary_Arn})
-var sCommonControlSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCommonControlSummary_Name})
-var sCommonControlSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCommonControlSummary_Description})
-var sCommonControlSummary_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &iAssociatedDomainSummary, Members: &mAssociatedDomainSummary, Type: smithy.ShapeTypeStructure, Ext: &eCommonControlSummary_Domain})
-var sCommonControlSummary_Objective = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Objective", ID: &iAssociatedObjectiveSummary, Members: &mAssociatedObjectiveSummary, Type: smithy.ShapeTypeStructure, Ext: &eCommonControlSummary_Objective})
-var sCommonControlSummary_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCommonControlSummary_CreateTime})
-var sCommonControlSummary_LastUpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCommonControlSummary_LastUpdateTime})
-var s_CommonControlSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommonControlSummaryList, Members: &m_CommonControlSummaryList, Type: smithy.ShapeTypeList, Ext: &e_CommonControlSummaryList})
-var s_CommonControlSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCommonControlSummary, Members: &mCommonControlSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CommonControlSummaryList_member})
-var s_ControlAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ControlAlias, Type: smithy.ShapeTypeString, Ext: &e_ControlAlias})
-var s_ControlAliases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ControlAliases, Members: &m_ControlAliases, Type: smithy.ShapeTypeList, Ext: &e_ControlAliases})
-var s_ControlAliases_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ControlAlias, Type: smithy.ShapeTypeString, Ext: &e_ControlAliases_member})
-var s_ControlArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ControlArn, Type: smithy.ShapeTypeString, Ext: &e_ControlArn})
-var s_ControlArnFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ControlArnFilterList, Members: &m_ControlArnFilterList, Type: smithy.ShapeTypeList, Ext: &e_ControlArnFilterList})
-var s_ControlArnFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ControlArn, Type: smithy.ShapeTypeString, Ext: &e_ControlArnFilterList_member})
-var sControlBehavior = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlBehavior, Members: &mControlBehavior, Type: smithy.ShapeTypeEnum, Ext: &eControlBehavior})
-var sControlBehavior_PREVENTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PREVENTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlBehavior_PREVENTIVE})
-var sControlBehavior_PROACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlBehavior_PROACTIVE})
-var sControlBehavior_DETECTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DETECTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlBehavior_DETECTIVE})
-var sControlFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlFilter, Members: &mControlFilter, Type: smithy.ShapeTypeStructure, Ext: &eControlFilter})
-var sControlFilter_Implementations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Implementations", ID: &iImplementationFilter, Members: &mImplementationFilter, Type: smithy.ShapeTypeStructure, Ext: &eControlFilter_Implementations})
-var sControlFilter_GovernedProviders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GovernedProviders", ID: &i_GovernedProviderFilterList, Members: &m_GovernedProviderFilterList, Type: smithy.ShapeTypeList, Ext: &eControlFilter_GovernedProviders})
-var sControlMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlMapping, Members: &mControlMapping, Type: smithy.ShapeTypeStructure, Ext: &eControlMapping})
-var sControlMapping_ControlArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlArn", ID: &i_ControlArn, Type: smithy.ShapeTypeString, Ext: &eControlMapping_ControlArn})
-var sControlMapping_MappingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MappingType", ID: &iMappingType, Members: &mMappingType, Type: smithy.ShapeTypeEnum, Ext: &eControlMapping_MappingType})
-var sControlMapping_Mapping = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mapping", ID: &iMapping, Members: &mMapping, Type: smithy.ShapeTypeUnion, Ext: &eControlMapping_Mapping})
-var sControlMappingFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlMappingFilter, Members: &mControlMappingFilter, Type: smithy.ShapeTypeStructure, Ext: &eControlMappingFilter})
-var sControlMappingFilter_ControlArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlArns", ID: &i_ControlArnFilterList, Members: &m_ControlArnFilterList, Type: smithy.ShapeTypeList, Ext: &eControlMappingFilter_ControlArns})
-var sControlMappingFilter_CommonControlArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommonControlArns", ID: &i_CommonControlArnFilterList, Members: &m_CommonControlArnFilterList, Type: smithy.ShapeTypeList, Ext: &eControlMappingFilter_CommonControlArns})
-var sControlMappingFilter_MappingTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MappingTypes", ID: &i_MappingTypeFilterList, Members: &m_MappingTypeFilterList, Type: smithy.ShapeTypeList, Ext: &eControlMappingFilter_MappingTypes})
-var s_ControlMappings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ControlMappings, Members: &m_ControlMappings, Type: smithy.ShapeTypeList, Ext: &e_ControlMappings})
-var s_ControlMappings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iControlMapping, Members: &mControlMapping, Type: smithy.ShapeTypeStructure, Ext: &e_ControlMappings_member})
-var sControlParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlParameter, Members: &mControlParameter, Type: smithy.ShapeTypeStructure, Ext: &eControlParameter})
-var sControlParameter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eControlParameter_Name})
-var sControlParameter_Requirement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Requirement", ID: &iControlParameterRequirement, Members: &mControlParameterRequirement, Type: smithy.ShapeTypeEnum, Ext: &eControlParameter_Requirement})
-var sControlParameterRequirement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlParameterRequirement, Members: &mControlParameterRequirement, Type: smithy.ShapeTypeEnum, Ext: &eControlParameterRequirement})
-var sControlParameterRequirement_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlParameterRequirement_REQUIRED})
-var sControlParameterRequirement_OPTIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPTIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlParameterRequirement_OPTIONAL})
-var s_ControlParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ControlParameters, Members: &m_ControlParameters, Type: smithy.ShapeTypeList, Ext: &e_ControlParameters})
-var s_ControlParameters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iControlParameter, Members: &mControlParameter, Type: smithy.ShapeTypeStructure, Ext: &e_ControlParameters_member})
-var sControlRelationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlRelationType, Members: &mControlRelationType, Type: smithy.ShapeTypeEnum, Ext: &eControlRelationType})
-var sControlRelationType_COMPLEMENTARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLEMENTARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlRelationType_COMPLEMENTARY})
-var sControlRelationType_ALTERNATIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALTERNATIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlRelationType_ALTERNATIVE})
-var sControlRelationType_MUTUALLY_EXCLUSIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MUTUALLY_EXCLUSIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlRelationType_MUTUALLY_EXCLUSIVE})
-var s_Controls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Controls, Members: &m_Controls, Type: smithy.ShapeTypeList, Ext: &e_Controls})
-var s_Controls_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iControlSummary, Members: &mControlSummary, Type: smithy.ShapeTypeStructure, Ext: &e_Controls_member})
-var sControlScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlScope, Members: &mControlScope, Type: smithy.ShapeTypeEnum, Ext: &eControlScope})
-var sControlScope_GLOBAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GLOBAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlScope_GLOBAL})
-var sControlScope_REGIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlScope_REGIONAL})
-var sControlSeverity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlSeverity, Members: &mControlSeverity, Type: smithy.ShapeTypeEnum, Ext: &eControlSeverity})
-var sControlSeverity_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlSeverity_LOW})
-var sControlSeverity_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlSeverity_MEDIUM})
-var sControlSeverity_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlSeverity_HIGH})
-var sControlSeverity_CRITICAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRITICAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eControlSeverity_CRITICAL})
-var sControlSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlSummary, Members: &mControlSummary, Type: smithy.ShapeTypeStructure, Ext: &eControlSummary})
-var sControlSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ControlArn, Type: smithy.ShapeTypeString, Ext: &eControlSummary_Arn})
-var sControlSummary_Aliases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Aliases", ID: &i_ControlAliases, Members: &m_ControlAliases, Type: smithy.ShapeTypeList, Ext: &eControlSummary_Aliases})
-var sControlSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eControlSummary_Name})
-var sControlSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eControlSummary_Description})
-var sControlSummary_Behavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Behavior", ID: &iControlBehavior, Members: &mControlBehavior, Type: smithy.ShapeTypeEnum, Ext: &eControlSummary_Behavior})
-var sControlSummary_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iControlSeverity, Members: &mControlSeverity, Type: smithy.ShapeTypeEnum, Ext: &eControlSummary_Severity})
-var sControlSummary_ParameterRequirementSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterRequirementSummary", ID: &iParameterRequirementSummary, Members: &mParameterRequirementSummary, Type: smithy.ShapeTypeEnum, Ext: &eControlSummary_ParameterRequirementSummary})
-var sControlSummary_Implementation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Implementation", ID: &iImplementationSummary, Members: &mImplementationSummary, Type: smithy.ShapeTypeStructure, Ext: &eControlSummary_Implementation})
-var sControlSummary_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eControlSummary_CreateTime})
-var sControlSummary_GovernedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GovernedResources", ID: &i_GovernedResources, Members: &m_GovernedResources, Type: smithy.ShapeTypeList, Ext: &eControlSummary_GovernedResources})
-var sControlSummary_GovernedProviders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GovernedProviders", ID: &i_GovernedProviders, Members: &m_GovernedProviders, Type: smithy.ShapeTypeList, Ext: &eControlSummary_GovernedProviders})
-var s_DeployableRegions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeployableRegions, Members: &m_DeployableRegions, Type: smithy.ShapeTypeList, Ext: &e_DeployableRegions})
-var s_DeployableRegions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RegionCode, Type: smithy.ShapeTypeString, Ext: &e_DeployableRegions_member})
-var s_DomainArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainArn, Type: smithy.ShapeTypeString, Ext: &e_DomainArn})
-var sDomainResourceFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainResourceFilter, Members: &mDomainResourceFilter, Type: smithy.ShapeTypeStructure, Ext: &eDomainResourceFilter})
-var sDomainResourceFilter_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_DomainArn, Type: smithy.ShapeTypeString, Ext: &eDomainResourceFilter_Arn})
-var s_DomainResourceFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainResourceFilterList, Members: &m_DomainResourceFilterList, Type: smithy.ShapeTypeList, Ext: &e_DomainResourceFilterList})
-var s_DomainResourceFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainResourceFilter, Members: &mDomainResourceFilter, Type: smithy.ShapeTypeStructure, Ext: &e_DomainResourceFilterList_member})
-var sDomainSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainSummary, Members: &mDomainSummary, Type: smithy.ShapeTypeStructure, Ext: &eDomainSummary})
-var sDomainSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_DomainArn, Type: smithy.ShapeTypeString, Ext: &eDomainSummary_Arn})
-var sDomainSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDomainSummary_Name})
-var sDomainSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDomainSummary_Description})
-var sDomainSummary_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDomainSummary_CreateTime})
-var sDomainSummary_LastUpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDomainSummary_LastUpdateTime})
-var s_DomainSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainSummaryList, Members: &m_DomainSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DomainSummaryList})
-var s_DomainSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainSummary, Members: &mDomainSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DomainSummaryList_member})
-var s_FrameworkItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FrameworkItem, Type: smithy.ShapeTypeString, Ext: &e_FrameworkItem})
-var sFrameworkMappingDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFrameworkMappingDetails, Members: &mFrameworkMappingDetails, Type: smithy.ShapeTypeStructure, Ext: &eFrameworkMappingDetails})
-var sFrameworkMappingDetails_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_FrameworkName, Type: smithy.ShapeTypeString, Ext: &eFrameworkMappingDetails_Name})
-var sFrameworkMappingDetails_Item = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Item", ID: &i_FrameworkItem, Type: smithy.ShapeTypeString, Ext: &eFrameworkMappingDetails_Item})
-var s_FrameworkName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FrameworkName, Type: smithy.ShapeTypeString, Ext: &e_FrameworkName})
-var s_GovernedProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GovernedProvider, Type: smithy.ShapeTypeString, Ext: &e_GovernedProvider})
-var s_GovernedProviderFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GovernedProviderFilterList, Members: &m_GovernedProviderFilterList, Type: smithy.ShapeTypeList, Ext: &e_GovernedProviderFilterList})
-var s_GovernedProviderFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_GovernedProvider, Type: smithy.ShapeTypeString, Ext: &e_GovernedProviderFilterList_member})
-var s_GovernedProviders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GovernedProviders, Members: &m_GovernedProviders, Type: smithy.ShapeTypeList, Ext: &e_GovernedProviders})
-var s_GovernedProviders_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_GovernedProvider, Type: smithy.ShapeTypeString, Ext: &e_GovernedProviders_member})
-var s_GovernedResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GovernedResource, Type: smithy.ShapeTypeString, Ext: &e_GovernedResource})
-var s_GovernedResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GovernedResources, Members: &m_GovernedResources, Type: smithy.ShapeTypeList, Ext: &e_GovernedResources})
-var s_GovernedResources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_GovernedResource, Type: smithy.ShapeTypeString, Ext: &e_GovernedResources_member})
-var sImplementationDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImplementationDetails, Members: &mImplementationDetails, Type: smithy.ShapeTypeStructure, Ext: &eImplementationDetails})
-var sImplementationDetails_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_ImplementationType, Type: smithy.ShapeTypeString, Ext: &eImplementationDetails_Type})
-var sImplementationDetails_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ImplementationIdentifier, Type: smithy.ShapeTypeString, Ext: &eImplementationDetails_Identifier})
-var sImplementationFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImplementationFilter, Members: &mImplementationFilter, Type: smithy.ShapeTypeStructure, Ext: &eImplementationFilter})
-var sImplementationFilter_Types = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Types", ID: &i_ImplementationTypeFilterList, Members: &m_ImplementationTypeFilterList, Type: smithy.ShapeTypeList, Ext: &eImplementationFilter_Types})
-var sImplementationFilter_Identifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifiers", ID: &i_ImplementationIdentifierFilterList, Members: &m_ImplementationIdentifierFilterList, Type: smithy.ShapeTypeList, Ext: &eImplementationFilter_Identifiers})
-var s_ImplementationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImplementationIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ImplementationIdentifier})
-var s_ImplementationIdentifierFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImplementationIdentifierFilterList, Members: &m_ImplementationIdentifierFilterList, Type: smithy.ShapeTypeList, Ext: &e_ImplementationIdentifierFilterList})
-var s_ImplementationIdentifierFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ImplementationIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ImplementationIdentifierFilterList_member})
-var sImplementationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImplementationSummary, Members: &mImplementationSummary, Type: smithy.ShapeTypeStructure, Ext: &eImplementationSummary})
-var sImplementationSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_ImplementationType, Type: smithy.ShapeTypeString, Ext: &eImplementationSummary_Type})
-var sImplementationSummary_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ImplementationIdentifier, Type: smithy.ShapeTypeString, Ext: &eImplementationSummary_Identifier})
-var s_ImplementationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImplementationType, Type: smithy.ShapeTypeString, Ext: &e_ImplementationType})
-var s_ImplementationTypeFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImplementationTypeFilterList, Members: &m_ImplementationTypeFilterList, Type: smithy.ShapeTypeList, Ext: &e_ImplementationTypeFilterList})
-var s_ImplementationTypeFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ImplementationType, Type: smithy.ShapeTypeString, Ext: &e_ImplementationTypeFilterList_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMapping, Members: &mMapping, Type: smithy.ShapeTypeUnion, Ext: &eMapping})
-var sMapping_Framework = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Framework", ID: &iFrameworkMappingDetails, Members: &mFrameworkMappingDetails, Type: smithy.ShapeTypeStructure, Ext: &eMapping_Framework})
-var sMapping_CommonControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommonControl", ID: &iCommonControlMappingDetails, Members: &mCommonControlMappingDetails, Type: smithy.ShapeTypeStructure, Ext: &eMapping_CommonControl})
-var sMapping_RelatedControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelatedControl", ID: &iRelatedControlMappingDetails, Members: &mRelatedControlMappingDetails, Type: smithy.ShapeTypeStructure, Ext: &eMapping_RelatedControl})
-var sMappingType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMappingType, Members: &mMappingType, Type: smithy.ShapeTypeEnum, Ext: &eMappingType})
-var sMappingType_FRAMEWORK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FRAMEWORK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMappingType_FRAMEWORK})
-var sMappingType_COMMON_CONTROL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMMON_CONTROL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMappingType_COMMON_CONTROL})
-var sMappingType_RELATED_CONTROL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RELATED_CONTROL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMappingType_RELATED_CONTROL})
-var s_MappingTypeFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MappingTypeFilterList, Members: &m_MappingTypeFilterList, Type: smithy.ShapeTypeList, Ext: &e_MappingTypeFilterList})
-var s_MappingTypeFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMappingType, Members: &mMappingType, Type: smithy.ShapeTypeEnum, Ext: &e_MappingTypeFilterList_member})
-var s_MaxListCommonControlsResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxListCommonControlsResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxListCommonControlsResults})
-var s_MaxListControlMappingsResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxListControlMappingsResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxListControlMappingsResults})
-var s_MaxListControlsResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxListControlsResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxListControlsResults})
-var s_MaxListDomainsResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxListDomainsResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxListDomainsResults})
-var s_MaxListObjectivesResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxListObjectivesResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxListObjectivesResults})
-var s_ObjectiveArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectiveArn, Type: smithy.ShapeTypeString, Ext: &e_ObjectiveArn})
-var sObjectiveFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectiveFilter, Members: &mObjectiveFilter, Type: smithy.ShapeTypeStructure, Ext: &eObjectiveFilter})
-var sObjectiveFilter_Domains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domains", ID: &i_DomainResourceFilterList, Members: &m_DomainResourceFilterList, Type: smithy.ShapeTypeList, Ext: &eObjectiveFilter_Domains})
-var sObjectiveResourceFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectiveResourceFilter, Members: &mObjectiveResourceFilter, Type: smithy.ShapeTypeStructure, Ext: &eObjectiveResourceFilter})
-var sObjectiveResourceFilter_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ObjectiveArn, Type: smithy.ShapeTypeString, Ext: &eObjectiveResourceFilter_Arn})
-var s_ObjectiveResourceFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectiveResourceFilterList, Members: &m_ObjectiveResourceFilterList, Type: smithy.ShapeTypeList, Ext: &e_ObjectiveResourceFilterList})
-var s_ObjectiveResourceFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iObjectiveResourceFilter, Members: &mObjectiveResourceFilter, Type: smithy.ShapeTypeStructure, Ext: &e_ObjectiveResourceFilterList_member})
-var sObjectiveSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectiveSummary, Members: &mObjectiveSummary, Type: smithy.ShapeTypeStructure, Ext: &eObjectiveSummary})
-var sObjectiveSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ObjectiveArn, Type: smithy.ShapeTypeString, Ext: &eObjectiveSummary_Arn})
-var sObjectiveSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eObjectiveSummary_Name})
-var sObjectiveSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eObjectiveSummary_Description})
-var sObjectiveSummary_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &iAssociatedDomainSummary, Members: &mAssociatedDomainSummary, Type: smithy.ShapeTypeStructure, Ext: &eObjectiveSummary_Domain})
-var sObjectiveSummary_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eObjectiveSummary_CreateTime})
-var sObjectiveSummary_LastUpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eObjectiveSummary_LastUpdateTime})
-var s_ObjectiveSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectiveSummaryList, Members: &m_ObjectiveSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ObjectiveSummaryList})
-var s_ObjectiveSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iObjectiveSummary, Members: &mObjectiveSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ObjectiveSummaryList_member})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var sParameterRequirementSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameterRequirementSummary, Members: &mParameterRequirementSummary, Type: smithy.ShapeTypeEnum, Ext: &eParameterRequirementSummary})
-var sParameterRequirementSummary_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterRequirementSummary_REQUIRED})
-var sParameterRequirementSummary_OPTIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPTIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterRequirementSummary_OPTIONAL})
-var sParameterRequirementSummary_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterRequirementSummary_NONE})
-var s_RegionCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionCode, Type: smithy.ShapeTypeString, Ext: &e_RegionCode})
-var sRegionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegionConfiguration, Members: &mRegionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRegionConfiguration})
-var sRegionConfiguration_Scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scope", ID: &iControlScope, Members: &mControlScope, Type: smithy.ShapeTypeEnum, Ext: &eRegionConfiguration_Scope})
-var sRegionConfiguration_DeployableRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeployableRegions", ID: &i_DeployableRegions, Members: &m_DeployableRegions, Type: smithy.ShapeTypeList, Ext: &eRegionConfiguration_DeployableRegions})
-var sRelatedControlMappingDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRelatedControlMappingDetails, Members: &mRelatedControlMappingDetails, Type: smithy.ShapeTypeStructure, Ext: &eRelatedControlMappingDetails})
-var sRelatedControlMappingDetails_ControlArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlArn", ID: &i_ControlArn, Type: smithy.ShapeTypeString, Ext: &eRelatedControlMappingDetails_ControlArn})
-var sRelatedControlMappingDetails_RelationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelationType", ID: &iControlRelationType, Members: &mControlRelationType, Type: smithy.ShapeTypeEnum, Ext: &eRelatedControlMappingDetails_RelationType})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sGetControlRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetControlRequest, Members: &mGetControlRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetControlRequest})
-var sGetControlRequest_ControlArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlArn", ID: &i_ControlArn, Type: smithy.ShapeTypeString, Ext: &eGetControlRequest_ControlArn})
-var sGetControlResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetControlResponse, Members: &mGetControlResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetControlResponse})
-var sGetControlResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ControlArn, Type: smithy.ShapeTypeString, Ext: &eGetControlResponse_Arn})
-var sGetControlResponse_Aliases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Aliases", ID: &i_ControlAliases, Members: &m_ControlAliases, Type: smithy.ShapeTypeList, Ext: &eGetControlResponse_Aliases})
-var sGetControlResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetControlResponse_Name})
-var sGetControlResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetControlResponse_Description})
-var sGetControlResponse_Behavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Behavior", ID: &iControlBehavior, Members: &mControlBehavior, Type: smithy.ShapeTypeEnum, Ext: &eGetControlResponse_Behavior})
-var sGetControlResponse_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iControlSeverity, Members: &mControlSeverity, Type: smithy.ShapeTypeEnum, Ext: &eGetControlResponse_Severity})
-var sGetControlResponse_RegionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionConfiguration", ID: &iRegionConfiguration, Members: &mRegionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetControlResponse_RegionConfiguration})
-var sGetControlResponse_Implementation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Implementation", ID: &iImplementationDetails, Members: &mImplementationDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetControlResponse_Implementation})
-var sGetControlResponse_ParameterRequirementSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterRequirementSummary", ID: &iParameterRequirementSummary, Members: &mParameterRequirementSummary, Type: smithy.ShapeTypeEnum, Ext: &eGetControlResponse_ParameterRequirementSummary})
-var sGetControlResponse_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &i_ControlParameters, Members: &m_ControlParameters, Type: smithy.ShapeTypeList, Ext: &eGetControlResponse_Parameters})
-var sGetControlResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetControlResponse_CreateTime})
-var sGetControlResponse_GovernedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GovernedResources", ID: &i_GovernedResources, Members: &m_GovernedResources, Type: smithy.ShapeTypeList, Ext: &eGetControlResponse_GovernedResources})
-var sGetControlResponse_GovernedProviders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GovernedProviders", ID: &i_GovernedProviders, Members: &m_GovernedProviders, Type: smithy.ShapeTypeList, Ext: &eGetControlResponse_GovernedProviders})
-var sListCommonControlsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCommonControlsRequest, Members: &mListCommonControlsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCommonControlsRequest})
-var sListCommonControlsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxListCommonControlsResults, Traits: &t11, Type: smithy.ShapeTypeInteger, Ext: &eListCommonControlsRequest_MaxResults})
-var sListCommonControlsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eListCommonControlsRequest_NextToken})
-var sListCommonControlsRequest_CommonControlFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommonControlFilter", ID: &iCommonControlFilter, Members: &mCommonControlFilter, Type: smithy.ShapeTypeStructure, Ext: &eListCommonControlsRequest_CommonControlFilter})
-var sListCommonControlsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCommonControlsResponse, Members: &mListCommonControlsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCommonControlsResponse})
-var sListCommonControlsResponse_CommonControls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommonControls", ID: &i_CommonControlSummaryList, Members: &m_CommonControlSummaryList, Type: smithy.ShapeTypeList, Ext: &eListCommonControlsResponse_CommonControls})
-var sListCommonControlsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListCommonControlsResponse_NextToken})
-var sListControlMappingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListControlMappingsRequest, Members: &mListControlMappingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListControlMappingsRequest})
-var sListControlMappingsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eListControlMappingsRequest_NextToken})
-var sListControlMappingsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxListControlMappingsResults, Traits: &t11, Type: smithy.ShapeTypeInteger, Ext: &eListControlMappingsRequest_MaxResults})
-var sListControlMappingsRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iControlMappingFilter, Members: &mControlMappingFilter, Type: smithy.ShapeTypeStructure, Ext: &eListControlMappingsRequest_Filter})
-var sListControlMappingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListControlMappingsResponse, Members: &mListControlMappingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListControlMappingsResponse})
-var sListControlMappingsResponse_ControlMappings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlMappings", ID: &i_ControlMappings, Members: &m_ControlMappings, Type: smithy.ShapeTypeList, Ext: &eListControlMappingsResponse_ControlMappings})
-var sListControlMappingsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListControlMappingsResponse_NextToken})
-var sListControlsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListControlsRequest, Members: &mListControlsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListControlsRequest})
-var sListControlsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eListControlsRequest_NextToken})
-var sListControlsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxListControlsResults, Traits: &t11, Type: smithy.ShapeTypeInteger, Ext: &eListControlsRequest_MaxResults})
-var sListControlsRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iControlFilter, Members: &mControlFilter, Type: smithy.ShapeTypeStructure, Ext: &eListControlsRequest_Filter})
-var sListControlsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListControlsResponse, Members: &mListControlsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListControlsResponse})
-var sListControlsResponse_Controls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Controls", ID: &i_Controls, Members: &m_Controls, Type: smithy.ShapeTypeList, Ext: &eListControlsResponse_Controls})
-var sListControlsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListControlsResponse_NextToken})
-var sListDomainsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainsRequest, Members: &mListDomainsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDomainsRequest})
-var sListDomainsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxListDomainsResults, Traits: &t11, Type: smithy.ShapeTypeInteger, Ext: &eListDomainsRequest_MaxResults})
-var sListDomainsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eListDomainsRequest_NextToken})
-var sListDomainsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainsResponse, Members: &mListDomainsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDomainsResponse})
-var sListDomainsResponse_Domains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domains", ID: &i_DomainSummaryList, Members: &m_DomainSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDomainsResponse_Domains})
-var sListDomainsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListDomainsResponse_NextToken})
-var sListObjectivesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectivesRequest, Members: &mListObjectivesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListObjectivesRequest})
-var sListObjectivesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxListObjectivesResults, Traits: &t11, Type: smithy.ShapeTypeInteger, Ext: &eListObjectivesRequest_MaxResults})
-var sListObjectivesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eListObjectivesRequest_NextToken})
-var sListObjectivesRequest_ObjectiveFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectiveFilter", ID: &iObjectiveFilter, Members: &mObjectiveFilter, Type: smithy.ShapeTypeStructure, Ext: &eListObjectivesRequest_ObjectiveFilter})
-var sListObjectivesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectivesResponse, Members: &mListObjectivesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListObjectivesResponse})
-var sListObjectivesResponse_Objectives = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Objectives", ID: &i_ObjectiveSummaryList, Members: &m_ObjectiveSummaryList, Type: smithy.ShapeTypeList, Ext: &eListObjectivesResponse_Objectives})
-var sListObjectivesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListObjectivesResponse_NextToken})
-
-var GetControl = &sGetControl
-
-var ListCommonControls = &sListCommonControls
-
-var ListControlMappings = &sListControlMappings
-
-var ListControls = &sListControls
-
-var ListDomains = &sListDomains
-
-var ListObjectives = &sListObjectives
-
-var _ControlCatalog = &s_ControlCatalog
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var AssociatedDomainSummary = &sAssociatedDomainSummary
-var AssociatedDomainSummary_Arn = &sAssociatedDomainSummary_Arn
-var AssociatedDomainSummary_Name = &sAssociatedDomainSummary_Name
-
-var AssociatedObjectiveSummary = &sAssociatedObjectiveSummary
-var AssociatedObjectiveSummary_Arn = &sAssociatedObjectiveSummary_Arn
-var AssociatedObjectiveSummary_Name = &sAssociatedObjectiveSummary_Name
-
-var _CommonControlArn = &s_CommonControlArn
-
-var _CommonControlArnFilterList = &s_CommonControlArnFilterList
-var _CommonControlArnFilterList_member = &s_CommonControlArnFilterList_member
-
-var CommonControlFilter = &sCommonControlFilter
-var CommonControlFilter_Objectives = &sCommonControlFilter_Objectives
-
-var CommonControlMappingDetails = &sCommonControlMappingDetails
-var CommonControlMappingDetails_CommonControlArn = &sCommonControlMappingDetails_CommonControlArn
-
-var CommonControlSummary = &sCommonControlSummary
-var CommonControlSummary_Arn = &sCommonControlSummary_Arn
-var CommonControlSummary_Name = &sCommonControlSummary_Name
-var CommonControlSummary_Description = &sCommonControlSummary_Description
-var CommonControlSummary_Domain = &sCommonControlSummary_Domain
-var CommonControlSummary_Objective = &sCommonControlSummary_Objective
-var CommonControlSummary_CreateTime = &sCommonControlSummary_CreateTime
-var CommonControlSummary_LastUpdateTime = &sCommonControlSummary_LastUpdateTime
-
-var _CommonControlSummaryList = &s_CommonControlSummaryList
-var _CommonControlSummaryList_member = &s_CommonControlSummaryList_member
-
-var _ControlAlias = &s_ControlAlias
-
-var _ControlAliases = &s_ControlAliases
-var _ControlAliases_member = &s_ControlAliases_member
-
-var _ControlArn = &s_ControlArn
-
-var _ControlArnFilterList = &s_ControlArnFilterList
-var _ControlArnFilterList_member = &s_ControlArnFilterList_member
-
-var ControlBehavior = &sControlBehavior
-var ControlBehavior_PREVENTIVE = &sControlBehavior_PREVENTIVE
-var ControlBehavior_PROACTIVE = &sControlBehavior_PROACTIVE
-var ControlBehavior_DETECTIVE = &sControlBehavior_DETECTIVE
-
-var ControlFilter = &sControlFilter
-var ControlFilter_Implementations = &sControlFilter_Implementations
-var ControlFilter_GovernedProviders = &sControlFilter_GovernedProviders
-
-var ControlMapping = &sControlMapping
-var ControlMapping_ControlArn = &sControlMapping_ControlArn
-var ControlMapping_MappingType = &sControlMapping_MappingType
-var ControlMapping_Mapping = &sControlMapping_Mapping
-
-var ControlMappingFilter = &sControlMappingFilter
-var ControlMappingFilter_ControlArns = &sControlMappingFilter_ControlArns
-var ControlMappingFilter_CommonControlArns = &sControlMappingFilter_CommonControlArns
-var ControlMappingFilter_MappingTypes = &sControlMappingFilter_MappingTypes
-
-var _ControlMappings = &s_ControlMappings
-var _ControlMappings_member = &s_ControlMappings_member
-
-var ControlParameter = &sControlParameter
-var ControlParameter_Name = &sControlParameter_Name
-var ControlParameter_Requirement = &sControlParameter_Requirement
-
-var ControlParameterRequirement = &sControlParameterRequirement
-var ControlParameterRequirement_REQUIRED = &sControlParameterRequirement_REQUIRED
-var ControlParameterRequirement_OPTIONAL = &sControlParameterRequirement_OPTIONAL
-
-var _ControlParameters = &s_ControlParameters
-var _ControlParameters_member = &s_ControlParameters_member
-
-var ControlRelationType = &sControlRelationType
-var ControlRelationType_COMPLEMENTARY = &sControlRelationType_COMPLEMENTARY
-var ControlRelationType_ALTERNATIVE = &sControlRelationType_ALTERNATIVE
-var ControlRelationType_MUTUALLY_EXCLUSIVE = &sControlRelationType_MUTUALLY_EXCLUSIVE
-
-var _Controls = &s_Controls
-var _Controls_member = &s_Controls_member
-
-var ControlScope = &sControlScope
-var ControlScope_GLOBAL = &sControlScope_GLOBAL
-var ControlScope_REGIONAL = &sControlScope_REGIONAL
-
-var ControlSeverity = &sControlSeverity
-var ControlSeverity_LOW = &sControlSeverity_LOW
-var ControlSeverity_MEDIUM = &sControlSeverity_MEDIUM
-var ControlSeverity_HIGH = &sControlSeverity_HIGH
-var ControlSeverity_CRITICAL = &sControlSeverity_CRITICAL
-
-var ControlSummary = &sControlSummary
-var ControlSummary_Arn = &sControlSummary_Arn
-var ControlSummary_Aliases = &sControlSummary_Aliases
-var ControlSummary_Name = &sControlSummary_Name
-var ControlSummary_Description = &sControlSummary_Description
-var ControlSummary_Behavior = &sControlSummary_Behavior
-var ControlSummary_Severity = &sControlSummary_Severity
-var ControlSummary_ParameterRequirementSummary = &sControlSummary_ParameterRequirementSummary
-var ControlSummary_Implementation = &sControlSummary_Implementation
-var ControlSummary_CreateTime = &sControlSummary_CreateTime
-var ControlSummary_GovernedResources = &sControlSummary_GovernedResources
-var ControlSummary_GovernedProviders = &sControlSummary_GovernedProviders
-
-var _DeployableRegions = &s_DeployableRegions
-var _DeployableRegions_member = &s_DeployableRegions_member
-
-var _DomainArn = &s_DomainArn
-
-var DomainResourceFilter = &sDomainResourceFilter
-var DomainResourceFilter_Arn = &sDomainResourceFilter_Arn
-
-var _DomainResourceFilterList = &s_DomainResourceFilterList
-var _DomainResourceFilterList_member = &s_DomainResourceFilterList_member
-
-var DomainSummary = &sDomainSummary
-var DomainSummary_Arn = &sDomainSummary_Arn
-var DomainSummary_Name = &sDomainSummary_Name
-var DomainSummary_Description = &sDomainSummary_Description
-var DomainSummary_CreateTime = &sDomainSummary_CreateTime
-var DomainSummary_LastUpdateTime = &sDomainSummary_LastUpdateTime
-
-var _DomainSummaryList = &s_DomainSummaryList
-var _DomainSummaryList_member = &s_DomainSummaryList_member
-
-var _FrameworkItem = &s_FrameworkItem
-
-var FrameworkMappingDetails = &sFrameworkMappingDetails
-var FrameworkMappingDetails_Name = &sFrameworkMappingDetails_Name
-var FrameworkMappingDetails_Item = &sFrameworkMappingDetails_Item
-
-var _FrameworkName = &s_FrameworkName
-
-var _GovernedProvider = &s_GovernedProvider
-
-var _GovernedProviderFilterList = &s_GovernedProviderFilterList
-var _GovernedProviderFilterList_member = &s_GovernedProviderFilterList_member
-
-var _GovernedProviders = &s_GovernedProviders
-var _GovernedProviders_member = &s_GovernedProviders_member
-
-var _GovernedResource = &s_GovernedResource
-
-var _GovernedResources = &s_GovernedResources
-var _GovernedResources_member = &s_GovernedResources_member
-
-var ImplementationDetails = &sImplementationDetails
-var ImplementationDetails_Type = &sImplementationDetails_Type
-var ImplementationDetails_Identifier = &sImplementationDetails_Identifier
-
-var ImplementationFilter = &sImplementationFilter
-var ImplementationFilter_Types = &sImplementationFilter_Types
-var ImplementationFilter_Identifiers = &sImplementationFilter_Identifiers
-
-var _ImplementationIdentifier = &s_ImplementationIdentifier
-
-var _ImplementationIdentifierFilterList = &s_ImplementationIdentifierFilterList
-var _ImplementationIdentifierFilterList_member = &s_ImplementationIdentifierFilterList_member
-
-var ImplementationSummary = &sImplementationSummary
-var ImplementationSummary_Type = &sImplementationSummary_Type
-var ImplementationSummary_Identifier = &sImplementationSummary_Identifier
-
-var _ImplementationType = &s_ImplementationType
-
-var _ImplementationTypeFilterList = &s_ImplementationTypeFilterList
-var _ImplementationTypeFilterList_member = &s_ImplementationTypeFilterList_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var Mapping = &sMapping
-var Mapping_Framework = &sMapping_Framework
-var Mapping_CommonControl = &sMapping_CommonControl
-var Mapping_RelatedControl = &sMapping_RelatedControl
-
-var MappingType = &sMappingType
-var MappingType_FRAMEWORK = &sMappingType_FRAMEWORK
-var MappingType_COMMON_CONTROL = &sMappingType_COMMON_CONTROL
-var MappingType_RELATED_CONTROL = &sMappingType_RELATED_CONTROL
-
-var _MappingTypeFilterList = &s_MappingTypeFilterList
-var _MappingTypeFilterList_member = &s_MappingTypeFilterList_member
-
-var _MaxListCommonControlsResults = &s_MaxListCommonControlsResults
-
-var _MaxListControlMappingsResults = &s_MaxListControlMappingsResults
-
-var _MaxListControlsResults = &s_MaxListControlsResults
-
-var _MaxListDomainsResults = &s_MaxListDomainsResults
-
-var _MaxListObjectivesResults = &s_MaxListObjectivesResults
-
-var _ObjectiveArn = &s_ObjectiveArn
-
-var ObjectiveFilter = &sObjectiveFilter
-var ObjectiveFilter_Domains = &sObjectiveFilter_Domains
-
-var ObjectiveResourceFilter = &sObjectiveResourceFilter
-var ObjectiveResourceFilter_Arn = &sObjectiveResourceFilter_Arn
-
-var _ObjectiveResourceFilterList = &s_ObjectiveResourceFilterList
-var _ObjectiveResourceFilterList_member = &s_ObjectiveResourceFilterList_member
-
-var ObjectiveSummary = &sObjectiveSummary
-var ObjectiveSummary_Arn = &sObjectiveSummary_Arn
-var ObjectiveSummary_Name = &sObjectiveSummary_Name
-var ObjectiveSummary_Description = &sObjectiveSummary_Description
-var ObjectiveSummary_Domain = &sObjectiveSummary_Domain
-var ObjectiveSummary_CreateTime = &sObjectiveSummary_CreateTime
-var ObjectiveSummary_LastUpdateTime = &sObjectiveSummary_LastUpdateTime
-
-var _ObjectiveSummaryList = &s_ObjectiveSummaryList
-var _ObjectiveSummaryList_member = &s_ObjectiveSummaryList_member
-
-var _PaginationToken = &s_PaginationToken
-
-var ParameterRequirementSummary = &sParameterRequirementSummary
-var ParameterRequirementSummary_REQUIRED = &sParameterRequirementSummary_REQUIRED
-var ParameterRequirementSummary_OPTIONAL = &sParameterRequirementSummary_OPTIONAL
-var ParameterRequirementSummary_NONE = &sParameterRequirementSummary_NONE
-
-var _RegionCode = &s_RegionCode
-
-var RegionConfiguration = &sRegionConfiguration
-var RegionConfiguration_Scope = &sRegionConfiguration_Scope
-var RegionConfiguration_DeployableRegions = &sRegionConfiguration_DeployableRegions
-
-var RelatedControlMappingDetails = &sRelatedControlMappingDetails
-var RelatedControlMappingDetails_ControlArn = &sRelatedControlMappingDetails_ControlArn
-var RelatedControlMappingDetails_RelationType = &sRelatedControlMappingDetails_RelationType
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var GetControlRequest = &sGetControlRequest
-var GetControlRequest_ControlArn = &sGetControlRequest_ControlArn
-
-var GetControlResponse = &sGetControlResponse
-var GetControlResponse_Arn = &sGetControlResponse_Arn
-var GetControlResponse_Aliases = &sGetControlResponse_Aliases
-var GetControlResponse_Name = &sGetControlResponse_Name
-var GetControlResponse_Description = &sGetControlResponse_Description
-var GetControlResponse_Behavior = &sGetControlResponse_Behavior
-var GetControlResponse_Severity = &sGetControlResponse_Severity
-var GetControlResponse_RegionConfiguration = &sGetControlResponse_RegionConfiguration
-var GetControlResponse_Implementation = &sGetControlResponse_Implementation
-var GetControlResponse_ParameterRequirementSummary = &sGetControlResponse_ParameterRequirementSummary
-var GetControlResponse_Parameters = &sGetControlResponse_Parameters
-var GetControlResponse_CreateTime = &sGetControlResponse_CreateTime
-var GetControlResponse_GovernedResources = &sGetControlResponse_GovernedResources
-var GetControlResponse_GovernedProviders = &sGetControlResponse_GovernedProviders
-
-var ListCommonControlsRequest = &sListCommonControlsRequest
-var ListCommonControlsRequest_MaxResults = &sListCommonControlsRequest_MaxResults
-var ListCommonControlsRequest_NextToken = &sListCommonControlsRequest_NextToken
-var ListCommonControlsRequest_CommonControlFilter = &sListCommonControlsRequest_CommonControlFilter
-
-var ListCommonControlsResponse = &sListCommonControlsResponse
-var ListCommonControlsResponse_CommonControls = &sListCommonControlsResponse_CommonControls
-var ListCommonControlsResponse_NextToken = &sListCommonControlsResponse_NextToken
-
-var ListControlMappingsRequest = &sListControlMappingsRequest
-var ListControlMappingsRequest_NextToken = &sListControlMappingsRequest_NextToken
-var ListControlMappingsRequest_MaxResults = &sListControlMappingsRequest_MaxResults
-var ListControlMappingsRequest_Filter = &sListControlMappingsRequest_Filter
-
-var ListControlMappingsResponse = &sListControlMappingsResponse
-var ListControlMappingsResponse_ControlMappings = &sListControlMappingsResponse_ControlMappings
-var ListControlMappingsResponse_NextToken = &sListControlMappingsResponse_NextToken
-
-var ListControlsRequest = &sListControlsRequest
-var ListControlsRequest_NextToken = &sListControlsRequest_NextToken
-var ListControlsRequest_MaxResults = &sListControlsRequest_MaxResults
-var ListControlsRequest_Filter = &sListControlsRequest_Filter
-
-var ListControlsResponse = &sListControlsResponse
-var ListControlsResponse_Controls = &sListControlsResponse_Controls
-var ListControlsResponse_NextToken = &sListControlsResponse_NextToken
-
-var ListDomainsRequest = &sListDomainsRequest
-var ListDomainsRequest_MaxResults = &sListDomainsRequest_MaxResults
-var ListDomainsRequest_NextToken = &sListDomainsRequest_NextToken
-
-var ListDomainsResponse = &sListDomainsResponse
-var ListDomainsResponse_Domains = &sListDomainsResponse_Domains
-var ListDomainsResponse_NextToken = &sListDomainsResponse_NextToken
-
-var ListObjectivesRequest = &sListObjectivesRequest
-var ListObjectivesRequest_MaxResults = &sListObjectivesRequest_MaxResults
-var ListObjectivesRequest_NextToken = &sListObjectivesRequest_NextToken
-var ListObjectivesRequest_ObjectiveFilter = &sListObjectivesRequest_ObjectiveFilter
-
-var ListObjectivesResponse = &sListObjectivesResponse
-var ListObjectivesResponse_Objectives = &sListObjectivesResponse_Objectives
-var ListObjectivesResponse_NextToken = &sListObjectivesResponse_NextToken
-
-var ControlCatalog = &smithy.ServiceSchema{Schema: &s_ControlCatalog, Version: "2018-05-10"}
+var ssX3A = s(&isX3A, nil, &t1, kO, &esX3A)
+var sVkCb = s(&iVkCb, nil, &t2, kO, &eVkCb)
+var sqzt0 = s(&iqzt0, nil, &t3, kO, &eqzt0)
+var sMlH4 = s(&iMlH4, nil, &t4, kO, &eMlH4)
+var sHD0o = s(&iHD0o, nil, &t5, kO, &eHD0o)
+var sXMSJ = s(&iXMSJ, nil, &t6, kO, &eXMSJ)
+var s9WNj = s(&i9WNj, nil, nil, kV, &e9WNj)
+var srhKV = s(&irhKV, &mrhKV, &t7, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, nil, ks, &exSnA)
+var sS5rX = s(&iS5rX, &mS5rX, nil, kT, &eS5rX)
+var sxNSe = f("Arn", &i6NtM, nil, nil, ks, &exNSe)
+var svMXb = f("Name", &pString, nil, nil, ks, &evMXb)
+var sVySY = s(&iVySY, &mVySY, nil, kT, &eVySY)
+var smIRE = f("Arn", &igUiz, nil, nil, ks, &emIRE)
+var sC3My = f("Name", &pString, nil, nil, ks, &eC3My)
+var s0uKR = s(&i0uKR, nil, nil, ks, &e0uKR)
+var sirBl = s(&iirBl, &mirBl, nil, kL, &eirBl)
+var s9kkn = f("member", &i0uKR, nil, nil, ks, &e9kkn)
+var soKvJ = s(&ioKvJ, &moKvJ, nil, kT, &eoKvJ)
+var s7PYT = f("Objectives", &iHAR4, &mHAR4, nil, kL, &e7PYT)
+var stWY0 = s(&itWY0, &mtWY0, nil, kT, &etWY0)
+var sP49l = f("CommonControlArn", &i0uKR, nil, nil, ks, &eP49l)
+var sX0jR = s(&iX0jR, &mX0jR, nil, kT, &eX0jR)
+var s7ftR = f("Arn", &i0uKR, nil, nil, ks, &e7ftR)
+var sc9Oi = f("Name", &pString, nil, nil, ks, &ec9Oi)
+var sLDsZ = f("Description", &pString, nil, nil, ks, &eLDsZ)
+var snqLv = f("Domain", &iS5rX, &mS5rX, nil, kT, &enqLv)
+var swWJz = f("Objective", &iVySY, &mVySY, nil, kT, &ewWJz)
+var seMOK = f("CreateTime", &pTimestamp, nil, nil, kt, &eeMOK)
+var sw2nh = f("LastUpdateTime", &pTimestamp, nil, nil, kt, &ew2nh)
+var sUF39 = s(&iUF39, &mUF39, nil, kL, &eUF39)
+var s3fTq = f("member", &iX0jR, &mX0jR, nil, kT, &e3fTq)
+var sF3Q6 = s(&iF3Q6, nil, nil, ks, &eF3Q6)
+var snGrB = s(&inGrB, &mnGrB, nil, kL, &enGrB)
+var shbpH = f("member", &iF3Q6, nil, nil, ks, &ehbpH)
+var s6SnH = s(&i6SnH, nil, nil, ks, &e6SnH)
+var soA5r = s(&ioA5r, &moA5r, nil, kL, &eoA5r)
+var si2q6 = f("member", &i6SnH, nil, nil, ks, &ei2q6)
+var swsYb = s(&iwsYb, &mwsYb, nil, ke, &ewsYb)
+var s5eqY = f("PREVENTIVE", &pUnit, nil, nil, kT, &e5eqY)
+var sn8Ig = f("PROACTIVE", &pUnit, nil, nil, kT, &en8Ig)
+var sxG7q = f("DETECTIVE", &pUnit, nil, nil, kT, &exG7q)
+var sth6O = s(&ith6O, &mth6O, nil, kT, &eth6O)
+var sengo = f("Implementations", &iZuVn, &mZuVn, nil, kT, &eengo)
+var sltUJ = f("GovernedProviders", &ipa3Z, &mpa3Z, nil, kL, &eltUJ)
+var ssmBn = s(&ismBn, &msmBn, nil, kT, &esmBn)
+var smlHt = f("ControlArn", &i6SnH, nil, nil, ks, &emlHt)
+var s9ECZ = f("MappingType", &iBU5k, &mBU5k, nil, ke, &e9ECZ)
+var sJma7 = f("Mapping", &iY2JM, &mY2JM, nil, kU, &eJma7)
+var swQf5 = s(&iwQf5, &mwQf5, nil, kT, &ewQf5)
+var snGDy = f("ControlArns", &ioA5r, &moA5r, nil, kL, &enGDy)
+var sBKks = f("CommonControlArns", &iirBl, &mirBl, nil, kL, &eBKks)
+var s7edI = f("MappingTypes", &iXU2H, &mXU2H, nil, kL, &e7edI)
+var sGm2Y = s(&iGm2Y, &mGm2Y, nil, kL, &eGm2Y)
+var sNQxn = f("member", &ismBn, &msmBn, nil, kT, &eNQxn)
+var sKVuN = s(&iKVuN, &mKVuN, nil, kT, &eKVuN)
+var sjX6G = f("Name", &pString, nil, nil, ks, &ejX6G)
+var sGEDa = f("Requirement", &i70Sg, &m70Sg, nil, ke, &eGEDa)
+var s70Sg = s(&i70Sg, &m70Sg, nil, ke, &e70Sg)
+var sxnOW = f("REQUIRED", &pUnit, nil, nil, kT, &exnOW)
+var sIuD9 = f("OPTIONAL", &pUnit, nil, nil, kT, &eIuD9)
+var sZcwq = s(&iZcwq, &mZcwq, nil, kL, &eZcwq)
+var sqAYE = f("member", &iKVuN, &mKVuN, nil, kT, &eqAYE)
+var sPvE3 = s(&iPvE3, &mPvE3, nil, ke, &ePvE3)
+var sy0Ju = f("COMPLEMENTARY", &pUnit, nil, nil, kT, &ey0Ju)
+var skoG3 = f("ALTERNATIVE", &pUnit, nil, nil, kT, &ekoG3)
+var siQNW = f("MUTUALLY_EXCLUSIVE", &pUnit, nil, nil, kT, &eiQNW)
+var sF8GL = s(&iF8GL, &mF8GL, nil, kL, &eF8GL)
+var syAWV = f("member", &isXUh, &msXUh, nil, kT, &eyAWV)
+var sqOCB = s(&iqOCB, &mqOCB, nil, ke, &eqOCB)
+var sTvMM = f("GLOBAL", &pUnit, nil, nil, kT, &eTvMM)
+var sTPN7 = f("REGIONAL", &pUnit, nil, nil, kT, &eTPN7)
+var sYfUu = s(&iYfUu, &mYfUu, nil, ke, &eYfUu)
+var sfgvW = f("LOW", &pUnit, nil, nil, kT, &efgvW)
+var sT0gR = f("MEDIUM", &pUnit, nil, nil, kT, &eT0gR)
+var shj3A = f("HIGH", &pUnit, nil, nil, kT, &ehj3A)
+var sD5mz = f("CRITICAL", &pUnit, nil, nil, kT, &eD5mz)
+var ssXUh = s(&isXUh, &msXUh, nil, kT, &esXUh)
+var sKKx6 = f("Arn", &i6SnH, nil, nil, ks, &eKKx6)
+var sz8U1 = f("Aliases", &inGrB, &mnGrB, nil, kL, &ez8U1)
+var sFJ1l = f("Name", &pString, nil, nil, ks, &eFJ1l)
+var srdtN = f("Description", &pString, nil, nil, ks, &erdtN)
+var s1Ik8 = f("Behavior", &iwsYb, &mwsYb, nil, ke, &e1Ik8)
+var sE29M = f("Severity", &iYfUu, &mYfUu, nil, ke, &eE29M)
+var sWnMs = f("ParameterRequirementSummary", &iR4qW, &mR4qW, nil, ke, &eWnMs)
+var sdzCz = f("Implementation", &iHCOV, &mHCOV, nil, kT, &edzCz)
+var strk8 = f("CreateTime", &pTimestamp, nil, nil, kt, &etrk8)
+var s0qU2 = f("GovernedResources", &iLRBV, &mLRBV, nil, kL, &e0qU2)
+var sCpz3 = f("GovernedProviders", &ii7w9, &mi7w9, nil, kL, &eCpz3)
+var srq9T = s(&irq9T, &mrq9T, nil, kL, &erq9T)
+var sxCN3 = f("member", &i2jUC, nil, nil, ks, &exCN3)
+var s6NtM = s(&i6NtM, nil, nil, ks, &e6NtM)
+var sLuRl = s(&iLuRl, &mLuRl, nil, kT, &eLuRl)
+var sUNPD = f("Arn", &i6NtM, nil, nil, ks, &eUNPD)
+var sqsg8 = s(&iqsg8, &mqsg8, nil, kL, &eqsg8)
+var s2h1F = f("member", &iLuRl, &mLuRl, nil, kT, &e2h1F)
+var sz8lN = s(&iz8lN, &mz8lN, nil, kT, &ez8lN)
+var swY1J = f("Arn", &i6NtM, nil, nil, ks, &ewY1J)
+var sn7xm = f("Name", &pString, nil, nil, ks, &en7xm)
+var sGy7n = f("Description", &pString, nil, nil, ks, &eGy7n)
+var sm6b5 = f("CreateTime", &pTimestamp, nil, nil, kt, &em6b5)
+var sCAkp = f("LastUpdateTime", &pTimestamp, nil, nil, kt, &eCAkp)
+var svdM4 = s(&ivdM4, &mvdM4, nil, kL, &evdM4)
+var sHBL2 = f("member", &iz8lN, &mz8lN, nil, kT, &eHBL2)
+var s3GcH = s(&i3GcH, nil, nil, ks, &e3GcH)
+var sRNzK = s(&iRNzK, &mRNzK, nil, kT, &eRNzK)
+var sJ49s = f("Name", &iqWUn, nil, nil, ks, &eJ49s)
+var s9kVE = f("Item", &i3GcH, nil, nil, ks, &e9kVE)
+var sqWUn = s(&iqWUn, nil, nil, ks, &eqWUn)
+var s6UIu = s(&i6UIu, nil, nil, ks, &e6UIu)
+var spa3Z = s(&ipa3Z, &mpa3Z, nil, kL, &epa3Z)
+var sHf1h = f("member", &i6UIu, nil, nil, ks, &eHf1h)
+var si7w9 = s(&ii7w9, &mi7w9, nil, kL, &ei7w9)
+var sLyar = f("member", &i6UIu, nil, nil, ks, &eLyar)
+var sL6ki = s(&iL6ki, nil, nil, ks, &eL6ki)
+var sLRBV = s(&iLRBV, &mLRBV, nil, kL, &eLRBV)
+var sy4Ea = f("member", &iL6ki, nil, nil, ks, &ey4Ea)
+var s50St = s(&i50St, &m50St, nil, kT, &e50St)
+var sFtjz = f("Type", &iRYri, nil, nil, ks, &eFtjz)
+var s8TSG = f("Identifier", &ihwmf, nil, nil, ks, &e8TSG)
+var sZuVn = s(&iZuVn, &mZuVn, nil, kT, &eZuVn)
+var seCre = f("Types", &iU7S4, &mU7S4, nil, kL, &eeCre)
+var sdIr8 = f("Identifiers", &i6qKw, &m6qKw, nil, kL, &edIr8)
+var shwmf = s(&ihwmf, nil, nil, ks, &ehwmf)
+var s6qKw = s(&i6qKw, &m6qKw, nil, kL, &e6qKw)
+var sXJgZ = f("member", &ihwmf, nil, nil, ks, &eXJgZ)
+var sHCOV = s(&iHCOV, &mHCOV, nil, kT, &eHCOV)
+var srA1m = f("Type", &iRYri, nil, nil, ks, &erA1m)
+var syEBi = f("Identifier", &ihwmf, nil, nil, ks, &eyEBi)
+var sRYri = s(&iRYri, nil, nil, ks, &eRYri)
+var sU7S4 = s(&iU7S4, &mU7S4, nil, kL, &eU7S4)
+var stdBY = f("member", &iRYri, nil, nil, ks, &etdBY)
+var sw1MU = s(&iw1MU, &mw1MU, &t8, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, nil, ks, &evx6u)
+var sY2JM = s(&iY2JM, &mY2JM, nil, kU, &eY2JM)
+var sfFfE = f("Framework", &iRNzK, &mRNzK, nil, kT, &efFfE)
+var sUjm8 = f("CommonControl", &itWY0, &mtWY0, nil, kT, &eUjm8)
+var sjUmp = f("RelatedControl", &imbgu, &mmbgu, nil, kT, &ejUmp)
+var sBU5k = s(&iBU5k, &mBU5k, nil, ke, &eBU5k)
+var saRYC = f("FRAMEWORK", &pUnit, nil, nil, kT, &eaRYC)
+var spoTK = f("COMMON_CONTROL", &pUnit, nil, nil, kT, &epoTK)
+var s7267 = f("RELATED_CONTROL", &pUnit, nil, nil, kT, &e7267)
+var sXU2H = s(&iXU2H, &mXU2H, nil, kL, &eXU2H)
+var s18xg = f("member", &iBU5k, &mBU5k, nil, ke, &e18xg)
+var shEkN = s(&ihEkN, nil, nil, ki, &ehEkN)
+var sal0d = s(&ial0d, nil, nil, ki, &eal0d)
+var sqrbN = s(&iqrbN, nil, nil, ki, &eqrbN)
+var slC8b = s(&ilC8b, nil, nil, ki, &elC8b)
+var sR1mk = s(&iR1mk, nil, nil, ki, &eR1mk)
+var sgUiz = s(&igUiz, nil, nil, ks, &egUiz)
+var sA3Pz = s(&iA3Pz, &mA3Pz, nil, kT, &eA3Pz)
+var srjLA = f("Domains", &iqsg8, &mqsg8, nil, kL, &erjLA)
+var sXJIR = s(&iXJIR, &mXJIR, nil, kT, &eXJIR)
+var sdI2u = f("Arn", &igUiz, nil, nil, ks, &edI2u)
+var sHAR4 = s(&iHAR4, &mHAR4, nil, kL, &eHAR4)
+var sq5JX = f("member", &iXJIR, &mXJIR, nil, kT, &eq5JX)
+var sH51W = s(&iH51W, &mH51W, nil, kT, &eH51W)
+var sV781 = f("Arn", &igUiz, nil, nil, ks, &eV781)
+var s8Bfz = f("Name", &pString, nil, nil, ks, &e8Bfz)
+var sopli = f("Description", &pString, nil, nil, ks, &eopli)
+var s4dKI = f("Domain", &iS5rX, &mS5rX, nil, kT, &e4dKI)
+var sSXl5 = f("CreateTime", &pTimestamp, nil, nil, kt, &eSXl5)
+var sptXj = f("LastUpdateTime", &pTimestamp, nil, nil, kt, &eptXj)
+var s0Igt = s(&i0Igt, &m0Igt, nil, kL, &e0Igt)
+var sx3yc = f("member", &iH51W, &mH51W, nil, kT, &ex3yc)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sR4qW = s(&iR4qW, &mR4qW, nil, ke, &eR4qW)
+var svETq = f("REQUIRED", &pUnit, nil, nil, kT, &evETq)
+var sqzVS = f("OPTIONAL", &pUnit, nil, nil, kT, &eqzVS)
+var ssWha = f("NONE", &pUnit, nil, nil, kT, &esWha)
+var s2jUC = s(&i2jUC, nil, nil, ks, &e2jUC)
+var sThEc = s(&iThEc, &mThEc, nil, kT, &eThEc)
+var sleMw = f("Scope", &iqOCB, &mqOCB, nil, ke, &eleMw)
+var sSZFJ = f("DeployableRegions", &irq9T, &mrq9T, nil, kL, &eSZFJ)
+var smbgu = s(&imbgu, &mmbgu, nil, kT, &embgu)
+var sMA2z = f("ControlArn", &i6SnH, nil, nil, ks, &eMA2z)
+var sacia = f("RelationType", &iPvE3, &mPvE3, nil, ke, &eacia)
+var svunP = s(&ivunP, &mvunP, &t9, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, nil, ks, &eYgrR)
+var sOkKV = s(&iOkKV, &mOkKV, &t10, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
+var sOfYK = s(&iOfYK, &mOfYK, &t11, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, nil, ks, &ed9Ix)
+var sAOrn = s(&iAOrn, &mAOrn, nil, kT, &eAOrn)
+var snrj7 = f("ControlArn", &i6SnH, nil, nil, ks, &enrj7)
+var sBEl0 = s(&iBEl0, &mBEl0, nil, kT, &eBEl0)
+var sOWFa = f("Arn", &i6SnH, nil, nil, ks, &eOWFa)
+var sxN6c = f("Aliases", &inGrB, &mnGrB, nil, kL, &exN6c)
+var skMXL = f("Name", &pString, nil, nil, ks, &ekMXL)
+var svVeJ = f("Description", &pString, nil, nil, ks, &evVeJ)
+var sZ20r = f("Behavior", &iwsYb, &mwsYb, nil, ke, &eZ20r)
+var sjwmc = f("Severity", &iYfUu, &mYfUu, nil, ke, &ejwmc)
+var sYmb5 = f("RegionConfiguration", &iThEc, &mThEc, nil, kT, &eYmb5)
+var sMVfk = f("Implementation", &i50St, &m50St, nil, kT, &eMVfk)
+var sh7Xb = f("ParameterRequirementSummary", &iR4qW, &mR4qW, nil, ke, &eh7Xb)
+var sfUEw = f("Parameters", &iZcwq, &mZcwq, nil, kL, &efUEw)
+var stDow = f("CreateTime", &pTimestamp, nil, nil, kt, &etDow)
+var swc6N = f("GovernedResources", &iLRBV, &mLRBV, nil, kL, &ewc6N)
+var shd3C = f("GovernedProviders", &ii7w9, &mi7w9, nil, kL, &ehd3C)
+var sEH9u = s(&iEH9u, &mEH9u, nil, kT, &eEH9u)
+var sNg3C = f("MaxResults", &ihEkN, nil, &t12, ki, &eNg3C)
+var suZuK = f("NextToken", &iMfLZ, nil, &t13, ks, &euZuK)
+var sJre0 = f("CommonControlFilter", &ioKvJ, &moKvJ, nil, kT, &eJre0)
+var sFLRJ = s(&iFLRJ, &mFLRJ, nil, kT, &eFLRJ)
+var s8krJ = f("CommonControls", &iUF39, &mUF39, nil, kL, &e8krJ)
+var srI80 = f("NextToken", &iMfLZ, nil, nil, ks, &erI80)
+var sTY9G = s(&iTY9G, &mTY9G, nil, kT, &eTY9G)
+var s5uEo = f("NextToken", &iMfLZ, nil, &t13, ks, &e5uEo)
+var sMvNR = f("MaxResults", &ial0d, nil, &t12, ki, &eMvNR)
+var sNZJO = f("Filter", &iwQf5, &mwQf5, nil, kT, &eNZJO)
+var sMxUz = s(&iMxUz, &mMxUz, nil, kT, &eMxUz)
+var saOfE = f("ControlMappings", &iGm2Y, &mGm2Y, nil, kL, &eaOfE)
+var sl2ZI = f("NextToken", &iMfLZ, nil, nil, ks, &el2ZI)
+var sfNq6 = s(&ifNq6, &mfNq6, nil, kT, &efNq6)
+var sKSTb = f("NextToken", &iMfLZ, nil, &t13, ks, &eKSTb)
+var swd86 = f("MaxResults", &iqrbN, nil, &t12, ki, &ewd86)
+var sygCw = f("Filter", &ith6O, &mth6O, nil, kT, &eygCw)
+var sZspy = s(&iZspy, &mZspy, nil, kT, &eZspy)
+var s9Vso = f("Controls", &iF8GL, &mF8GL, nil, kL, &e9Vso)
+var sJMyT = f("NextToken", &iMfLZ, nil, nil, ks, &eJMyT)
+var sigLE = s(&iigLE, &migLE, nil, kT, &eigLE)
+var sFm5m = f("MaxResults", &ilC8b, nil, &t12, ki, &eFm5m)
+var saNao = f("NextToken", &iMfLZ, nil, &t13, ks, &eaNao)
+var sVsng = s(&iVsng, &mVsng, nil, kT, &eVsng)
+var sbiFD = f("Domains", &ivdM4, &mvdM4, nil, kL, &ebiFD)
+var sB1eg = f("NextToken", &iMfLZ, nil, nil, ks, &eB1eg)
+var s9mpx = s(&i9mpx, &m9mpx, nil, kT, &e9mpx)
+var sh9jq = f("MaxResults", &iR1mk, nil, &t12, ki, &eh9jq)
+var sxobD = f("NextToken", &iMfLZ, nil, &t13, ks, &exobD)
+var sRRKA = f("ObjectiveFilter", &iA3Pz, &mA3Pz, nil, kT, &eRRKA)
+var sxQNh = s(&ixQNh, &mxQNh, nil, kT, &exQNh)
+var s09Y1 = f("Objectives", &i0Igt, &m0Igt, nil, kL, &e09Y1)
+var s2KwX = f("NextToken", &iMfLZ, nil, nil, ks, &e2KwX)
+
+var GetControl = &ssX3A
+
+var ListCommonControls = &sVkCb
+
+var ListControlMappings = &sqzt0
+
+var ListControls = &sMlH4
+
+var ListDomains = &sHD0o
+
+var ListObjectives = &sXMSJ
+
+var _ControlCatalog = &s9WNj
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AssociatedDomainSummary = &sS5rX
+var AssociatedDomainSummary_Arn = &sxNSe
+var AssociatedDomainSummary_Name = &svMXb
+
+var AssociatedObjectiveSummary = &sVySY
+var AssociatedObjectiveSummary_Arn = &smIRE
+var AssociatedObjectiveSummary_Name = &sC3My
+
+var _CommonControlArn = &s0uKR
+
+var _CommonControlArnFilterList = &sirBl
+var _CommonControlArnFilterList_member = &s9kkn
+
+var CommonControlFilter = &soKvJ
+var CommonControlFilter_Objectives = &s7PYT
+
+var CommonControlMappingDetails = &stWY0
+var CommonControlMappingDetails_CommonControlArn = &sP49l
+
+var CommonControlSummary = &sX0jR
+var CommonControlSummary_Arn = &s7ftR
+var CommonControlSummary_Name = &sc9Oi
+var CommonControlSummary_Description = &sLDsZ
+var CommonControlSummary_Domain = &snqLv
+var CommonControlSummary_Objective = &swWJz
+var CommonControlSummary_CreateTime = &seMOK
+var CommonControlSummary_LastUpdateTime = &sw2nh
+
+var _CommonControlSummaryList = &sUF39
+var _CommonControlSummaryList_member = &s3fTq
+
+var _ControlAlias = &sF3Q6
+
+var _ControlAliases = &snGrB
+var _ControlAliases_member = &shbpH
+
+var _ControlArn = &s6SnH
+
+var _ControlArnFilterList = &soA5r
+var _ControlArnFilterList_member = &si2q6
+
+var ControlBehavior = &swsYb
+var ControlBehavior_PREVENTIVE = &s5eqY
+var ControlBehavior_PROACTIVE = &sn8Ig
+var ControlBehavior_DETECTIVE = &sxG7q
+
+var ControlFilter = &sth6O
+var ControlFilter_Implementations = &sengo
+var ControlFilter_GovernedProviders = &sltUJ
+
+var ControlMapping = &ssmBn
+var ControlMapping_ControlArn = &smlHt
+var ControlMapping_MappingType = &s9ECZ
+var ControlMapping_Mapping = &sJma7
+
+var ControlMappingFilter = &swQf5
+var ControlMappingFilter_ControlArns = &snGDy
+var ControlMappingFilter_CommonControlArns = &sBKks
+var ControlMappingFilter_MappingTypes = &s7edI
+
+var _ControlMappings = &sGm2Y
+var _ControlMappings_member = &sNQxn
+
+var ControlParameter = &sKVuN
+var ControlParameter_Name = &sjX6G
+var ControlParameter_Requirement = &sGEDa
+
+var ControlParameterRequirement = &s70Sg
+var ControlParameterRequirement_REQUIRED = &sxnOW
+var ControlParameterRequirement_OPTIONAL = &sIuD9
+
+var _ControlParameters = &sZcwq
+var _ControlParameters_member = &sqAYE
+
+var ControlRelationType = &sPvE3
+var ControlRelationType_COMPLEMENTARY = &sy0Ju
+var ControlRelationType_ALTERNATIVE = &skoG3
+var ControlRelationType_MUTUALLY_EXCLUSIVE = &siQNW
+
+var _Controls = &sF8GL
+var _Controls_member = &syAWV
+
+var ControlScope = &sqOCB
+var ControlScope_GLOBAL = &sTvMM
+var ControlScope_REGIONAL = &sTPN7
+
+var ControlSeverity = &sYfUu
+var ControlSeverity_LOW = &sfgvW
+var ControlSeverity_MEDIUM = &sT0gR
+var ControlSeverity_HIGH = &shj3A
+var ControlSeverity_CRITICAL = &sD5mz
+
+var ControlSummary = &ssXUh
+var ControlSummary_Arn = &sKKx6
+var ControlSummary_Aliases = &sz8U1
+var ControlSummary_Name = &sFJ1l
+var ControlSummary_Description = &srdtN
+var ControlSummary_Behavior = &s1Ik8
+var ControlSummary_Severity = &sE29M
+var ControlSummary_ParameterRequirementSummary = &sWnMs
+var ControlSummary_Implementation = &sdzCz
+var ControlSummary_CreateTime = &strk8
+var ControlSummary_GovernedResources = &s0qU2
+var ControlSummary_GovernedProviders = &sCpz3
+
+var _DeployableRegions = &srq9T
+var _DeployableRegions_member = &sxCN3
+
+var _DomainArn = &s6NtM
+
+var DomainResourceFilter = &sLuRl
+var DomainResourceFilter_Arn = &sUNPD
+
+var _DomainResourceFilterList = &sqsg8
+var _DomainResourceFilterList_member = &s2h1F
+
+var DomainSummary = &sz8lN
+var DomainSummary_Arn = &swY1J
+var DomainSummary_Name = &sn7xm
+var DomainSummary_Description = &sGy7n
+var DomainSummary_CreateTime = &sm6b5
+var DomainSummary_LastUpdateTime = &sCAkp
+
+var _DomainSummaryList = &svdM4
+var _DomainSummaryList_member = &sHBL2
+
+var _FrameworkItem = &s3GcH
+
+var FrameworkMappingDetails = &sRNzK
+var FrameworkMappingDetails_Name = &sJ49s
+var FrameworkMappingDetails_Item = &s9kVE
+
+var _FrameworkName = &sqWUn
+
+var _GovernedProvider = &s6UIu
+
+var _GovernedProviderFilterList = &spa3Z
+var _GovernedProviderFilterList_member = &sHf1h
+
+var _GovernedProviders = &si7w9
+var _GovernedProviders_member = &sLyar
+
+var _GovernedResource = &sL6ki
+
+var _GovernedResources = &sLRBV
+var _GovernedResources_member = &sy4Ea
+
+var ImplementationDetails = &s50St
+var ImplementationDetails_Type = &sFtjz
+var ImplementationDetails_Identifier = &s8TSG
+
+var ImplementationFilter = &sZuVn
+var ImplementationFilter_Types = &seCre
+var ImplementationFilter_Identifiers = &sdIr8
+
+var _ImplementationIdentifier = &shwmf
+
+var _ImplementationIdentifierFilterList = &s6qKw
+var _ImplementationIdentifierFilterList_member = &sXJgZ
+
+var ImplementationSummary = &sHCOV
+var ImplementationSummary_Type = &srA1m
+var ImplementationSummary_Identifier = &syEBi
+
+var _ImplementationType = &sRYri
+
+var _ImplementationTypeFilterList = &sU7S4
+var _ImplementationTypeFilterList_member = &stdBY
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var Mapping = &sY2JM
+var Mapping_Framework = &sfFfE
+var Mapping_CommonControl = &sUjm8
+var Mapping_RelatedControl = &sjUmp
+
+var MappingType = &sBU5k
+var MappingType_FRAMEWORK = &saRYC
+var MappingType_COMMON_CONTROL = &spoTK
+var MappingType_RELATED_CONTROL = &s7267
+
+var _MappingTypeFilterList = &sXU2H
+var _MappingTypeFilterList_member = &s18xg
+
+var _MaxListCommonControlsResults = &shEkN
+
+var _MaxListControlMappingsResults = &sal0d
+
+var _MaxListControlsResults = &sqrbN
+
+var _MaxListDomainsResults = &slC8b
+
+var _MaxListObjectivesResults = &sR1mk
+
+var _ObjectiveArn = &sgUiz
+
+var ObjectiveFilter = &sA3Pz
+var ObjectiveFilter_Domains = &srjLA
+
+var ObjectiveResourceFilter = &sXJIR
+var ObjectiveResourceFilter_Arn = &sdI2u
+
+var _ObjectiveResourceFilterList = &sHAR4
+var _ObjectiveResourceFilterList_member = &sq5JX
+
+var ObjectiveSummary = &sH51W
+var ObjectiveSummary_Arn = &sV781
+var ObjectiveSummary_Name = &s8Bfz
+var ObjectiveSummary_Description = &sopli
+var ObjectiveSummary_Domain = &s4dKI
+var ObjectiveSummary_CreateTime = &sSXl5
+var ObjectiveSummary_LastUpdateTime = &sptXj
+
+var _ObjectiveSummaryList = &s0Igt
+var _ObjectiveSummaryList_member = &sx3yc
+
+var _PaginationToken = &sMfLZ
+
+var ParameterRequirementSummary = &sR4qW
+var ParameterRequirementSummary_REQUIRED = &svETq
+var ParameterRequirementSummary_OPTIONAL = &sqzVS
+var ParameterRequirementSummary_NONE = &ssWha
+
+var _RegionCode = &s2jUC
+
+var RegionConfiguration = &sThEc
+var RegionConfiguration_Scope = &sleMw
+var RegionConfiguration_DeployableRegions = &sSZFJ
+
+var RelatedControlMappingDetails = &smbgu
+var RelatedControlMappingDetails_ControlArn = &sMA2z
+var RelatedControlMappingDetails_RelationType = &sacia
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var GetControlRequest = &sAOrn
+var GetControlRequest_ControlArn = &snrj7
+
+var GetControlResponse = &sBEl0
+var GetControlResponse_Arn = &sOWFa
+var GetControlResponse_Aliases = &sxN6c
+var GetControlResponse_Name = &skMXL
+var GetControlResponse_Description = &svVeJ
+var GetControlResponse_Behavior = &sZ20r
+var GetControlResponse_Severity = &sjwmc
+var GetControlResponse_RegionConfiguration = &sYmb5
+var GetControlResponse_Implementation = &sMVfk
+var GetControlResponse_ParameterRequirementSummary = &sh7Xb
+var GetControlResponse_Parameters = &sfUEw
+var GetControlResponse_CreateTime = &stDow
+var GetControlResponse_GovernedResources = &swc6N
+var GetControlResponse_GovernedProviders = &shd3C
+
+var ListCommonControlsRequest = &sEH9u
+var ListCommonControlsRequest_MaxResults = &sNg3C
+var ListCommonControlsRequest_NextToken = &suZuK
+var ListCommonControlsRequest_CommonControlFilter = &sJre0
+
+var ListCommonControlsResponse = &sFLRJ
+var ListCommonControlsResponse_CommonControls = &s8krJ
+var ListCommonControlsResponse_NextToken = &srI80
+
+var ListControlMappingsRequest = &sTY9G
+var ListControlMappingsRequest_NextToken = &s5uEo
+var ListControlMappingsRequest_MaxResults = &sMvNR
+var ListControlMappingsRequest_Filter = &sNZJO
+
+var ListControlMappingsResponse = &sMxUz
+var ListControlMappingsResponse_ControlMappings = &saOfE
+var ListControlMappingsResponse_NextToken = &sl2ZI
+
+var ListControlsRequest = &sfNq6
+var ListControlsRequest_NextToken = &sKSTb
+var ListControlsRequest_MaxResults = &swd86
+var ListControlsRequest_Filter = &sygCw
+
+var ListControlsResponse = &sZspy
+var ListControlsResponse_Controls = &s9Vso
+var ListControlsResponse_NextToken = &sJMyT
+
+var ListDomainsRequest = &sigLE
+var ListDomainsRequest_MaxResults = &sFm5m
+var ListDomainsRequest_NextToken = &saNao
+
+var ListDomainsResponse = &sVsng
+var ListDomainsResponse_Domains = &sbiFD
+var ListDomainsResponse_NextToken = &sB1eg
+
+var ListObjectivesRequest = &s9mpx
+var ListObjectivesRequest_MaxResults = &sh9jq
+var ListObjectivesRequest_NextToken = &sxobD
+var ListObjectivesRequest_ObjectiveFilter = &sRRKA
+
+var ListObjectivesResponse = &sxQNh
+var ListObjectivesResponse_Objectives = &s09Y1
+var ListObjectivesResponse_NextToken = &s2KwX
+
+var ControlCatalog = &smithy.ServiceSchema{Schema: &s9WNj, Version: "2018-05-10"}

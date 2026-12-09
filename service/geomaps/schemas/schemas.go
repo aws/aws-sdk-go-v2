@@ -7,786 +7,684 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetGlyphs                                         smithy.SchemaExtensions
-	eGetSprites                                        smithy.SchemaExtensions
-	eGetStaticMap                                      smithy.SchemaExtensions
-	eGetStyleDescriptor                                smithy.SchemaExtensions
-	eGetTile                                           smithy.SchemaExtensions
-	e_MapsService                                      smithy.SchemaExtensions
-	eAccessDeniedException                             smithy.SchemaExtensions
-	eAccessDeniedException_Message                     smithy.SchemaExtensions
-	e_ApiKey                                           smithy.SchemaExtensions
-	eBuildings                                         smithy.SchemaExtensions
-	eBuildings_BUILDINGS_3D                            smithy.SchemaExtensions
-	eColorScheme                                       smithy.SchemaExtensions
-	eColorScheme_LIGHT                                 smithy.SchemaExtensions
-	eColorScheme_DARK                                  smithy.SchemaExtensions
-	e_CompactOverlay                                   smithy.SchemaExtensions
-	eContourDensity                                    smithy.SchemaExtensions
-	eContourDensity_LOW                                smithy.SchemaExtensions
-	eContourDensity_MEDIUM                             smithy.SchemaExtensions
-	eContourDensity_HIGH                               smithy.SchemaExtensions
-	e_CountryCode                                      smithy.SchemaExtensions
-	e_DistanceMeters                                   smithy.SchemaExtensions
-	e_GeoJsonOverlay                                   smithy.SchemaExtensions
-	eInternalServerException                           smithy.SchemaExtensions
-	eInternalServerException_Message                   smithy.SchemaExtensions
-	eLabelSize                                         smithy.SchemaExtensions
-	eLabelSize_SMALL                                   smithy.SchemaExtensions
-	eLabelSize_LARGE                                   smithy.SchemaExtensions
-	e_LanguageTag                                      smithy.SchemaExtensions
-	eMapFeatureMode                                    smithy.SchemaExtensions
-	eMapFeatureMode_ENABLED                            smithy.SchemaExtensions
-	eMapFeatureMode_DISABLED                           smithy.SchemaExtensions
-	eMapStyle                                          smithy.SchemaExtensions
-	eMapStyle_STANDARD                                 smithy.SchemaExtensions
-	eMapStyle_MONOCHROME                               smithy.SchemaExtensions
-	eMapStyle_HYBRID                                   smithy.SchemaExtensions
-	eMapStyle_SATELLITE                                smithy.SchemaExtensions
-	ePoiCategory                                       smithy.SchemaExtensions
-	ePoiCategory_FOOD_AND_DRINK                        smithy.SchemaExtensions
-	ePoiCategory_ENTERTAINMENT                         smithy.SchemaExtensions
-	ePoiCategory_SIGHTS_AND_MUSEUMS                    smithy.SchemaExtensions
-	ePoiCategory_TRANSPORTATION                        smithy.SchemaExtensions
-	ePoiCategory_ACCOMMODATIONS                        smithy.SchemaExtensions
-	ePoiCategory_LEISURE_AND_OUTDOOR                   smithy.SchemaExtensions
-	ePoiCategory_SHOPPING                              smithy.SchemaExtensions
-	ePoiCategory_BUSINESS_AND_SERVICES                 smithy.SchemaExtensions
-	ePoiCategory_FACILITIES_AND_BUILDINGS              smithy.SchemaExtensions
-	e_PoiCategoryList                                  smithy.SchemaExtensions
-	e_PoiCategoryList_member                           smithy.SchemaExtensions
-	ePoiDensity                                        smithy.SchemaExtensions
-	ePoiDensity_OFF                                    smithy.SchemaExtensions
-	ePoiDensity_VERY_SPARSE                            smithy.SchemaExtensions
-	ePoiDensity_SPARSE                                 smithy.SchemaExtensions
-	ePoiDensity_DEFAULT                                smithy.SchemaExtensions
-	ePoiDensity_DENSE                                  smithy.SchemaExtensions
-	ePoiDensity_VERY_DENSE                             smithy.SchemaExtensions
-	e_PositionListString                               smithy.SchemaExtensions
-	e_PositionString                                   smithy.SchemaExtensions
-	eResourceNotFoundException                         smithy.SchemaExtensions
-	eResourceNotFoundException_Message                 smithy.SchemaExtensions
-	eScaleBarUnit                                      smithy.SchemaExtensions
-	eScaleBarUnit_KILOMETERS                           smithy.SchemaExtensions
-	eScaleBarUnit_KILOMETERS_MILES                     smithy.SchemaExtensions
-	eScaleBarUnit_MILES                                smithy.SchemaExtensions
-	eScaleBarUnit_MILES_KILOMETERS                     smithy.SchemaExtensions
-	e_SensitiveFloat                                   smithy.SchemaExtensions
-	e_SensitiveInteger                                 smithy.SchemaExtensions
-	e_SensitiveString                                  smithy.SchemaExtensions
-	eStaticMapStyle                                    smithy.SchemaExtensions
-	eStaticMapStyle_SATELLITE                          smithy.SchemaExtensions
-	eStaticMapStyle_STANDARD                           smithy.SchemaExtensions
-	eTerrain                                           smithy.SchemaExtensions
-	eTerrain_HILLSHADE                                 smithy.SchemaExtensions
-	eTerrain_TERRAIN_3D                                smithy.SchemaExtensions
-	eThrottlingException                               smithy.SchemaExtensions
-	eThrottlingException_Message                       smithy.SchemaExtensions
-	eTileAdditionalFeature                             smithy.SchemaExtensions
-	eTileAdditionalFeature_CONTOUR_LINES               smithy.SchemaExtensions
-	eTileAdditionalFeature_HILLSHADE                   smithy.SchemaExtensions
-	eTileAdditionalFeature_LOGISTICS                   smithy.SchemaExtensions
-	eTileAdditionalFeature_TRANSIT                     smithy.SchemaExtensions
-	e_TileAdditionalFeatureList                        smithy.SchemaExtensions
-	e_TileAdditionalFeatureList_member                 smithy.SchemaExtensions
-	e_Tileset                                          smithy.SchemaExtensions
-	eTraffic                                           smithy.SchemaExtensions
-	eTraffic_ALL                                       smithy.SchemaExtensions
-	eTraffic_CONGESTION                                smithy.SchemaExtensions
-	eTravelMode                                        smithy.SchemaExtensions
-	eTravelMode_TRANSIT                                smithy.SchemaExtensions
-	eTravelMode_TRUCK                                  smithy.SchemaExtensions
-	e_TravelModeList                                   smithy.SchemaExtensions
-	e_TravelModeList_member                            smithy.SchemaExtensions
-	eValidationException                               smithy.SchemaExtensions
-	eValidationException_Message                       smithy.SchemaExtensions
-	eValidationException_Reason                        smithy.SchemaExtensions
-	eValidationException_FieldList                     smithy.SchemaExtensions
-	eValidationExceptionField                          smithy.SchemaExtensions
-	eValidationExceptionField_Name                     smithy.SchemaExtensions
-	eValidationExceptionField_Message                  smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                     smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member              smithy.SchemaExtensions
-	eValidationExceptionReason                         smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_OPERATION       smithy.SchemaExtensions
-	eValidationExceptionReason_MISSING                 smithy.SchemaExtensions
-	eValidationExceptionReason_CANNOT_PARSE            smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                   smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_FIELD           smithy.SchemaExtensions
-	eVariant                                           smithy.SchemaExtensions
-	eVariant_DEFAULT                                   smithy.SchemaExtensions
-	eGetGlyphsRequest                                  smithy.SchemaExtensions
-	eGetGlyphsRequest_FontStack                        smithy.SchemaExtensions
-	eGetGlyphsRequest_FontUnicodeRange                 smithy.SchemaExtensions
-	eGetGlyphsResponse                                 smithy.SchemaExtensions
-	eGetGlyphsResponse_Blob                            smithy.SchemaExtensions
-	eGetGlyphsResponse_ContentType                     smithy.SchemaExtensions
-	eGetGlyphsResponse_CacheControl                    smithy.SchemaExtensions
-	eGetGlyphsResponse_ETag                            smithy.SchemaExtensions
-	eGetSpritesRequest                                 smithy.SchemaExtensions
-	eGetSpritesRequest_FileName                        smithy.SchemaExtensions
-	eGetSpritesRequest_Style                           smithy.SchemaExtensions
-	eGetSpritesRequest_ColorScheme                     smithy.SchemaExtensions
-	eGetSpritesRequest_Variant                         smithy.SchemaExtensions
-	eGetSpritesResponse                                smithy.SchemaExtensions
-	eGetSpritesResponse_Blob                           smithy.SchemaExtensions
-	eGetSpritesResponse_ContentType                    smithy.SchemaExtensions
-	eGetSpritesResponse_CacheControl                   smithy.SchemaExtensions
-	eGetSpritesResponse_ETag                           smithy.SchemaExtensions
-	eGetStaticMapRequest                               smithy.SchemaExtensions
-	eGetStaticMapRequest_BoundingBox                   smithy.SchemaExtensions
-	eGetStaticMapRequest_BoundedPositions              smithy.SchemaExtensions
-	eGetStaticMapRequest_Center                        smithy.SchemaExtensions
-	eGetStaticMapRequest_ColorScheme                   smithy.SchemaExtensions
-	eGetStaticMapRequest_CompactOverlay                smithy.SchemaExtensions
-	eGetStaticMapRequest_CropLabels                    smithy.SchemaExtensions
-	eGetStaticMapRequest_GeoJsonOverlay                smithy.SchemaExtensions
-	eGetStaticMapRequest_Height                        smithy.SchemaExtensions
-	eGetStaticMapRequest_Key                           smithy.SchemaExtensions
-	eGetStaticMapRequest_LabelSize                     smithy.SchemaExtensions
-	eGetStaticMapRequest_Language                      smithy.SchemaExtensions
-	eGetStaticMapRequest_Padding                       smithy.SchemaExtensions
-	eGetStaticMapRequest_PoliticalView                 smithy.SchemaExtensions
-	eGetStaticMapRequest_PointsOfInterests             smithy.SchemaExtensions
-	eGetStaticMapRequest_Radius                        smithy.SchemaExtensions
-	eGetStaticMapRequest_FileName                      smithy.SchemaExtensions
-	eGetStaticMapRequest_ScaleBarUnit                  smithy.SchemaExtensions
-	eGetStaticMapRequest_Style                         smithy.SchemaExtensions
-	eGetStaticMapRequest_Width                         smithy.SchemaExtensions
-	eGetStaticMapRequest_Zoom                          smithy.SchemaExtensions
-	eGetStaticMapResponse                              smithy.SchemaExtensions
-	eGetStaticMapResponse_Blob                         smithy.SchemaExtensions
-	eGetStaticMapResponse_ContentType                  smithy.SchemaExtensions
-	eGetStaticMapResponse_CacheControl                 smithy.SchemaExtensions
-	eGetStaticMapResponse_ETag                         smithy.SchemaExtensions
-	eGetStaticMapResponse_PricingBucket                smithy.SchemaExtensions
-	eGetStyleDescriptorRequest                         smithy.SchemaExtensions
-	eGetStyleDescriptorRequest_Style                   smithy.SchemaExtensions
-	eGetStyleDescriptorRequest_ColorScheme             smithy.SchemaExtensions
-	eGetStyleDescriptorRequest_PoliticalView           smithy.SchemaExtensions
-	eGetStyleDescriptorRequest_Terrain                 smithy.SchemaExtensions
-	eGetStyleDescriptorRequest_ContourDensity          smithy.SchemaExtensions
-	eGetStyleDescriptorRequest_Traffic                 smithy.SchemaExtensions
-	eGetStyleDescriptorRequest_TravelModes             smithy.SchemaExtensions
-	eGetStyleDescriptorRequest_Buildings               smithy.SchemaExtensions
-	eGetStyleDescriptorRequest_PoiDensity              smithy.SchemaExtensions
-	eGetStyleDescriptorRequest_PoiCategories           smithy.SchemaExtensions
-	eGetStyleDescriptorRequest_Key                     smithy.SchemaExtensions
-	eGetStyleDescriptorResponse                        smithy.SchemaExtensions
-	eGetStyleDescriptorResponse_Blob                   smithy.SchemaExtensions
-	eGetStyleDescriptorResponse_ContentType            smithy.SchemaExtensions
-	eGetStyleDescriptorResponse_CacheControl           smithy.SchemaExtensions
-	eGetStyleDescriptorResponse_ETag                   smithy.SchemaExtensions
-	eGetTileRequest                                    smithy.SchemaExtensions
-	eGetTileRequest_AdditionalFeatures                 smithy.SchemaExtensions
-	eGetTileRequest_Tileset                            smithy.SchemaExtensions
-	eGetTileRequest_Z                                  smithy.SchemaExtensions
-	eGetTileRequest_X                                  smithy.SchemaExtensions
-	eGetTileRequest_Y                                  smithy.SchemaExtensions
-	eGetTileRequest_Key                                smithy.SchemaExtensions
-	eGetTileResponse                                   smithy.SchemaExtensions
-	eGetTileResponse_Blob                              smithy.SchemaExtensions
-	eGetTileResponse_ContentType                       smithy.SchemaExtensions
-	eGetTileResponse_CacheControl                      smithy.SchemaExtensions
-	eGetTileResponse_ETag                              smithy.SchemaExtensions
-	eGetTileResponse_PricingBucket                     smithy.SchemaExtensions
+const ns = "com.amazonaws.geomaps"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iGetGlyphs                     = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GetGlyphs"}
-	iGetSprites                    = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GetSprites"}
-	iGetStaticMap                  = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GetStaticMap"}
-	iGetStyleDescriptor            = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GetStyleDescriptor"}
-	iGetTile                       = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GetTile"}
-	i_MapsService                  = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "MapsService"}
-	iAccessDeniedException         = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "AccessDeniedException"}
-	i_ApiKey                       = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "ApiKey"}
-	iBuildings                     = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "Buildings"}
-	iColorScheme                   = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "ColorScheme"}
-	i_CompactOverlay               = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "CompactOverlay"}
-	iContourDensity                = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "ContourDensity"}
-	i_CountryCode                  = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "CountryCode"}
-	i_DistanceMeters               = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "DistanceMeters"}
-	i_GeoJsonOverlay               = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GeoJsonOverlay"}
-	iInternalServerException       = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "InternalServerException"}
-	iLabelSize                     = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "LabelSize"}
-	i_LanguageTag                  = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "LanguageTag"}
-	iMapFeatureMode                = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "MapFeatureMode"}
-	iMapStyle                      = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "MapStyle"}
-	iPoiCategory                   = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "PoiCategory"}
-	i_PoiCategoryList              = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "PoiCategoryList"}
-	iPoiDensity                    = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "PoiDensity"}
-	i_PositionListString           = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "PositionListString"}
-	i_PositionString               = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "PositionString"}
-	iResourceNotFoundException     = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "ResourceNotFoundException"}
-	iScaleBarUnit                  = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "ScaleBarUnit"}
-	i_SensitiveFloat               = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "SensitiveFloat"}
-	i_SensitiveInteger             = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "SensitiveInteger"}
-	i_SensitiveString              = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "SensitiveString"}
-	iStaticMapStyle                = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "StaticMapStyle"}
-	iTerrain                       = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "Terrain"}
-	iThrottlingException           = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "ThrottlingException"}
-	iTileAdditionalFeature         = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "TileAdditionalFeature"}
-	i_TileAdditionalFeatureList    = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "TileAdditionalFeatureList"}
-	i_Tileset                      = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "Tileset"}
-	iTraffic                       = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "Traffic"}
-	iTravelMode                    = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "TravelMode"}
-	i_TravelModeList               = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "TravelModeList"}
-	iValidationException           = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "ValidationException"}
-	iValidationExceptionField      = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason     = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "ValidationExceptionReason"}
-	iVariant                       = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "Variant"}
-	iGetGlyphsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GetGlyphsRequest"}
-	iGetGlyphsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GetGlyphsResponse"}
-	iGetSpritesRequest             = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GetSpritesRequest"}
-	iGetSpritesResponse            = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GetSpritesResponse"}
-	iGetStaticMapRequest           = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GetStaticMapRequest"}
-	iGetStaticMapResponse          = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GetStaticMapResponse"}
-	iGetStyleDescriptorRequest     = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GetStyleDescriptorRequest"}
-	iGetStyleDescriptorResponse    = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GetStyleDescriptorResponse"}
-	iGetTileRequest                = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GetTileRequest"}
-	iGetTileResponse               = smithy.ShapeName{Namespace: "com.amazonaws.geomaps", Name: "GetTileResponse"}
-	pString                        = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pBlob                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Blob"}
-	pBoolean                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ex19V,
+	eDoHG,
+	efeeQ,
+	eRLy9,
+	eKB7I,
+	eLfcy,
+	erhKV, exSnA,
+	efvLd,
+	e5J4K, ebP0H,
+	er8Tb, eWNzF, einEz,
+	eqcXF,
+	e7W5K, e8QvY, eQP09, eceI2,
+	eMJqC,
+	eOyLT,
+	e8qjx,
+	ew1MU, evx6u,
+	e5bUT, eAh2B, eO0aY,
+	eVGBl,
+	ejBAf, ewZRN, edTpR,
+	ejXWZ, ejSak, etMyy, eES4W, emsJG,
+	eUMGg, ePz3f, eHiDc, emaTK, e2zCh, eomiY, eNOx8, eVvVX, e4NOB, eOn5w,
+	eEORE, eD9Tf,
+	ejvLC, enuzq, eoxHw, eUJFV, elPaA, eMmxf, eGY9H,
+	egwe7,
+	eMBFX,
+	evunP, eYgrR,
+	eBCwS, eV3UE, er5Ps, e88Ay, eX2nY,
+	e6irU,
+	ejFar,
+	eoSOf,
+	eAK87, eElJn, eQGba,
+	esVS5, eKX5e, eywSd,
+	eOkKV, emGb8,
+	ee494, eBi8S, eM56e, etXVO, eOj83,
+	eQq7d, e2CbY,
+	eOUxb,
+	ezXqn, eZNPx, e0bSE,
+	erdAC, ea0vx, eIctv,
+	e7nti, eP146,
+	eOfYK, ed9Ix, eD5fK, exS1L,
+	eaupK, eOabi, eDjRF,
+	ein10, efRly,
+	eKUWJ, eSppT, e3UV2, e8IQy, eY0BF, eaUct, eCdMc,
+	ediTC, e7SZz,
+	ewqd1, ez9wZ, e9cBX,
+	eivgO, eQAqm, enJ6K, eTZOQ, eXESt,
+	eltwd, eg4r3, eaZAz, e2r5d, e7vWO,
+	eTuMu, ekfg1, ewdyO, eSCL1, e9dSr,
+	eLWEl, effGp, edxpk, e1Qxi, eGx0c, eyFId, eLEvf, ej4Nt, enCA5, e6JZl, eMRMi, eNvbp, ehiyd, eK7Vm, ekDgT, ebBQD, exF7w, ewOMz, e70sH, eMsSz, ejlXD,
+	etSeG, ezTNF, eMUnM, eXRyv, eEsUI, eOM7p,
+	eeLCH, efcjV, eJ8Yy, eZ6Dg, ewTQV, eaodX, erx2Z, eXb4G, eW4n3, e6eS6, eq36B, elzGA,
+	eTWR6, erjVn, eeVIn, elbVj, es0Ri,
+	ev3oI, eGUSX, eUQ0o, e4WC2, ezpkn, ebH9l, eDgG2,
+	eenym, ecYtL, egiWr, eaySh, eemkW, ew4To smithy.SchemaExtensions
+
+var ix19V = n("GetGlyphs")
+var iDoHG = n("GetSprites")
+var ifeeQ = n("GetStaticMap")
+var iRLy9 = n("GetStyleDescriptor")
+var iKB7I = n("GetTile")
+var iLfcy = n("MapsService")
+var irhKV = n("AccessDeniedException")
+var ifvLd = n("ApiKey")
+var i5J4K = n("Buildings")
+var ir8Tb = n("ColorScheme")
+var iqcXF = n("CompactOverlay")
+var i7W5K = n("ContourDensity")
+var iMJqC = n("CountryCode")
+var iOyLT = n("DistanceMeters")
+var i8qjx = n("GeoJsonOverlay")
+var iw1MU = n("InternalServerException")
+var i5bUT = n("LabelSize")
+var iVGBl = n("LanguageTag")
+var ijBAf = n("MapFeatureMode")
+var ijXWZ = n("MapStyle")
+var iUMGg = n("PoiCategory")
+var iEORE = n("PoiCategoryList")
+var ijvLC = n("PoiDensity")
+var igwe7 = n("PositionListString")
+var iMBFX = n("PositionString")
+var ivunP = n("ResourceNotFoundException")
+var iBCwS = n("ScaleBarUnit")
+var i6irU = n("SensitiveFloat")
+var ijFar = n("SensitiveInteger")
+var ioSOf = n("SensitiveString")
+var iAK87 = n("StaticMapStyle")
+var isVS5 = n("Terrain")
+var iOkKV = n("ThrottlingException")
+var ie494 = n("TileAdditionalFeature")
+var iQq7d = n("TileAdditionalFeatureList")
+var iOUxb = n("Tileset")
+var izXqn = n("Traffic")
+var irdAC = n("TravelMode")
+var i7nti = n("TravelModeList")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var idiTC = n("Variant")
+var iwqd1 = n("GetGlyphsRequest")
+var iivgO = n("GetGlyphsResponse")
+var iltwd = n("GetSpritesRequest")
+var iTuMu = n("GetSpritesResponse")
+var iLWEl = n("GetStaticMapRequest")
+var itSeG = n("GetStaticMapResponse")
+var ieLCH = n("GetStyleDescriptorRequest")
+var iTWR6 = n("GetStyleDescriptorResponse")
+var iv3oI = n("GetTileRequest")
+var ienym = n("GetTileResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pBlob = p("Blob")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/glyphs/{FontStack}/{FontUnicodeRange}",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/styles/{Style}/{ColorScheme}/{Variant}/sprites/{FileName}",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/static/{FileName}",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/styles/{Style}/descriptor",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/tiles/{Tileset}/{Z}/{X}/{Y}",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "reason"}}, DirectMask: 0x1}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "fieldList"}}, DirectMask: 0x1}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "name"}}, DirectMask: 0x1}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Cache-Control"}}, DirectMask: 0x80}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "ETag"}}, DirectMask: 0x80}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "bounding-box"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "bounded-positions"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "center"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "color-scheme"}}, DirectMask: 0x10}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "compact-overlay"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "crop-labels"}}, DirectMask: 0x10}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "geojson-overlay"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "height"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "key"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "label-size"}}, DirectMask: 0x10}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "lang"}}, DirectMask: 0x10}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "padding"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "political-view"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "pois"}}, DirectMask: 0x10}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "radius"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "scale-unit"}}, DirectMask: 0x10}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "style"}}, DirectMask: 0x10}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "width"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "zoom"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-geo-pricing-bucket"}}, DirectMask: 0x80}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "terrain"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "contour-density"}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "traffic"}}, DirectMask: 0x10}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "travel-modes"}}, DirectMask: 0x10}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "buildings"}}, DirectMask: 0x10}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "poi-density"}}, DirectMask: 0x10}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "poi-categories"}}, DirectMask: 0x10}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "additional-features"}}, DirectMask: 0x10}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x4}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "reason"}}, DirectMask: 0x1}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "fieldList"}}, DirectMask: 0x1}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "name"}}, DirectMask: 0x1}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Cache-Control"}}, DirectMask: 0x80}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "ETag"}}, DirectMask: 0x80}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "bounding-box"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "bounded-positions"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "center"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "color-scheme"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "compact-overlay"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "crop-labels"}}, DirectMask: 0x10}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "geojson-overlay"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "height"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "key"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "label-size"}}, DirectMask: 0x10}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "lang"}}, DirectMask: 0x10}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "padding"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "political-view"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "pois"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "radius"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "scale-unit"}}, DirectMask: 0x10}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "style"}}, DirectMask: 0x10}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "width"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "zoom"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-geo-pricing-bucket"}}, DirectMask: 0x80}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "terrain"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "contour-density"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "traffic"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "travel-modes"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "buildings"}}, DirectMask: 0x10}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "poi-density"}}, DirectMask: 0x10}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "poi-categories"}}, DirectMask: 0x10}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "additional-features"}}, DirectMask: 0x10}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x4}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mBuildings = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildings_BUILDINGS_3D}}
-var mColorScheme = smithy.SchemaMembers{List: []*smithy.Schema{&sColorScheme_LIGHT, &sColorScheme_DARK}}
-var mContourDensity = smithy.SchemaMembers{List: []*smithy.Schema{&sContourDensity_LOW, &sContourDensity_MEDIUM, &sContourDensity_HIGH}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mLabelSize = smithy.SchemaMembers{List: []*smithy.Schema{&sLabelSize_SMALL, &sLabelSize_LARGE}}
-var mMapFeatureMode = smithy.SchemaMembers{List: []*smithy.Schema{&sMapFeatureMode_ENABLED, &sMapFeatureMode_DISABLED}}
-var mMapStyle = smithy.SchemaMembers{List: []*smithy.Schema{&sMapStyle_STANDARD, &sMapStyle_MONOCHROME, &sMapStyle_HYBRID, &sMapStyle_SATELLITE}}
-var mPoiCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sPoiCategory_FOOD_AND_DRINK, &sPoiCategory_ENTERTAINMENT, &sPoiCategory_SIGHTS_AND_MUSEUMS, &sPoiCategory_TRANSPORTATION, &sPoiCategory_ACCOMMODATIONS, &sPoiCategory_LEISURE_AND_OUTDOOR, &sPoiCategory_SHOPPING, &sPoiCategory_BUSINESS_AND_SERVICES, &sPoiCategory_FACILITIES_AND_BUILDINGS}, Hash: &hPoiCategory}
-var m_PoiCategoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PoiCategoryList_member}}
-var mPoiDensity = smithy.SchemaMembers{List: []*smithy.Schema{&sPoiDensity_OFF, &sPoiDensity_VERY_SPARSE, &sPoiDensity_SPARSE, &sPoiDensity_DEFAULT, &sPoiDensity_DENSE, &sPoiDensity_VERY_DENSE}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mScaleBarUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sScaleBarUnit_KILOMETERS, &sScaleBarUnit_KILOMETERS_MILES, &sScaleBarUnit_MILES, &sScaleBarUnit_MILES_KILOMETERS}}
-var mStaticMapStyle = smithy.SchemaMembers{List: []*smithy.Schema{&sStaticMapStyle_SATELLITE, &sStaticMapStyle_STANDARD}}
-var mTerrain = smithy.SchemaMembers{List: []*smithy.Schema{&sTerrain_HILLSHADE, &sTerrain_TERRAIN_3D}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mTileAdditionalFeature = smithy.SchemaMembers{List: []*smithy.Schema{&sTileAdditionalFeature_CONTOUR_LINES, &sTileAdditionalFeature_HILLSHADE, &sTileAdditionalFeature_LOGISTICS, &sTileAdditionalFeature_TRANSIT}}
-var m_TileAdditionalFeatureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TileAdditionalFeatureList_member}}
-var mTraffic = smithy.SchemaMembers{List: []*smithy.Schema{&sTraffic_ALL, &sTraffic_CONGESTION}}
-var mTravelMode = smithy.SchemaMembers{List: []*smithy.Schema{&sTravelMode_TRANSIT, &sTravelMode_TRUCK}}
-var m_TravelModeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TravelModeList_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Reason, &sValidationException_FieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_Name, &sValidationExceptionField_Message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_MISSING, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER, &sValidationExceptionReason_UNKNOWN_FIELD}}
-var mVariant = smithy.SchemaMembers{List: []*smithy.Schema{&sVariant_DEFAULT}}
-var mGetGlyphsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetGlyphsRequest_FontStack, &sGetGlyphsRequest_FontUnicodeRange}}
-var mGetGlyphsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetGlyphsResponse_Blob, &sGetGlyphsResponse_ContentType, &sGetGlyphsResponse_CacheControl, &sGetGlyphsResponse_ETag}}
-var mGetSpritesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSpritesRequest_FileName, &sGetSpritesRequest_Style, &sGetSpritesRequest_ColorScheme, &sGetSpritesRequest_Variant}}
-var mGetSpritesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSpritesResponse_Blob, &sGetSpritesResponse_ContentType, &sGetSpritesResponse_CacheControl, &sGetSpritesResponse_ETag}}
-var mGetStaticMapRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStaticMapRequest_BoundingBox, &sGetStaticMapRequest_BoundedPositions, &sGetStaticMapRequest_Center, &sGetStaticMapRequest_ColorScheme, &sGetStaticMapRequest_CompactOverlay, &sGetStaticMapRequest_CropLabels, &sGetStaticMapRequest_GeoJsonOverlay, &sGetStaticMapRequest_Height, &sGetStaticMapRequest_Key, &sGetStaticMapRequest_LabelSize, &sGetStaticMapRequest_Language, &sGetStaticMapRequest_Padding, &sGetStaticMapRequest_PoliticalView, &sGetStaticMapRequest_PointsOfInterests, &sGetStaticMapRequest_Radius, &sGetStaticMapRequest_FileName, &sGetStaticMapRequest_ScaleBarUnit, &sGetStaticMapRequest_Style, &sGetStaticMapRequest_Width, &sGetStaticMapRequest_Zoom}, Hash: &hGetStaticMapRequest}
-var mGetStaticMapResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStaticMapResponse_Blob, &sGetStaticMapResponse_ContentType, &sGetStaticMapResponse_CacheControl, &sGetStaticMapResponse_ETag, &sGetStaticMapResponse_PricingBucket}}
-var mGetStyleDescriptorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStyleDescriptorRequest_Style, &sGetStyleDescriptorRequest_ColorScheme, &sGetStyleDescriptorRequest_PoliticalView, &sGetStyleDescriptorRequest_Terrain, &sGetStyleDescriptorRequest_ContourDensity, &sGetStyleDescriptorRequest_Traffic, &sGetStyleDescriptorRequest_TravelModes, &sGetStyleDescriptorRequest_Buildings, &sGetStyleDescriptorRequest_PoiDensity, &sGetStyleDescriptorRequest_PoiCategories, &sGetStyleDescriptorRequest_Key}, Hash: &hGetStyleDescriptorRequest}
-var mGetStyleDescriptorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStyleDescriptorResponse_Blob, &sGetStyleDescriptorResponse_ContentType, &sGetStyleDescriptorResponse_CacheControl, &sGetStyleDescriptorResponse_ETag}}
-var mGetTileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTileRequest_AdditionalFeatures, &sGetTileRequest_Tileset, &sGetTileRequest_Z, &sGetTileRequest_X, &sGetTileRequest_Y, &sGetTileRequest_Key}}
-var mGetTileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTileResponse_Blob, &sGetTileResponse_ContentType, &sGetTileResponse_CacheControl, &sGetTileResponse_ETag, &sGetTileResponse_PricingBucket}}
+var mrhKV = l(&sxSnA)
+var m5J4K = l(&sbP0H)
+var mr8Tb = l(&sWNzF, &sinEz)
+var m7W5K = l(&s8QvY, &sQP09, &sceI2)
+var mw1MU = l(&svx6u)
+var m5bUT = l(&sAh2B, &sO0aY)
+var mjBAf = l(&swZRN, &sdTpR)
+var mjXWZ = l(&sjSak, &stMyy, &sES4W, &smsJG)
+var mUMGg = lh(&hUMGg, &sPz3f, &sHiDc, &smaTK, &s2zCh, &somiY, &sNOx8, &sVvVX, &s4NOB, &sOn5w)
+var mEORE = l(&sD9Tf)
+var mjvLC = l(&snuzq, &soxHw, &sUJFV, &slPaA, &sMmxf, &sGY9H)
+var mvunP = l(&sYgrR)
+var mBCwS = l(&sV3UE, &sr5Ps, &s88Ay, &sX2nY)
+var mAK87 = l(&sElJn, &sQGba)
+var msVS5 = l(&sKX5e, &sywSd)
+var mOkKV = l(&smGb8)
+var me494 = l(&sBi8S, &sM56e, &stXVO, &sOj83)
+var mQq7d = l(&s2CbY)
+var mzXqn = l(&sZNPx, &s0bSE)
+var mrdAC = l(&sa0vx, &sIctv)
+var m7nti = l(&sP146)
+var mOfYK = l(&sd9Ix, &sD5fK, &sxS1L)
+var maupK = l(&sOabi, &sDjRF)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &s3UV2, &s8IQy, &sY0BF, &saUct, &sCdMc)
+var mdiTC = l(&s7SZz)
+var mwqd1 = l(&sz9wZ, &s9cBX)
+var mivgO = l(&sQAqm, &snJ6K, &sTZOQ, &sXESt)
+var mltwd = l(&sg4r3, &saZAz, &s2r5d, &s7vWO)
+var mTuMu = l(&skfg1, &swdyO, &sSCL1, &s9dSr)
+var mLWEl = lh(&hLWEl, &sffGp, &sdxpk, &s1Qxi, &sGx0c, &syFId, &sLEvf, &sj4Nt, &snCA5, &s6JZl, &sMRMi, &sNvbp, &shiyd, &sK7Vm, &skDgT, &sbBQD, &sxF7w, &swOMz, &s70sH, &sMsSz, &sjlXD)
+var mtSeG = l(&szTNF, &sMUnM, &sXRyv, &sEsUI, &sOM7p)
+var meLCH = lh(&heLCH, &sfcjV, &sJ8Yy, &sZ6Dg, &swTQV, &saodX, &srx2Z, &sXb4G, &sW4n3, &s6eS6, &sq36B, &slzGA)
+var mTWR6 = l(&srjVn, &seVIn, &slbVj, &ss0Ri)
+var mv3oI = l(&sGUSX, &sUQ0o, &s4WC2, &szpkn, &sbH9l, &sDgG2)
+var menym = l(&scYtL, &sgiWr, &saySh, &semkW, &sw4To)
 
-var hPoiCategory = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hUMGg = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	8, 2, 0, 6, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 9, 0, 0, 4, 5, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hGetStaticMapRequest = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hLWEl = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 7, 0, 0, 0, 0, 0, 18, 0, 6, 5, 0, 0, 19, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0,
 	0, 0, 0, 1, 0, 0, 4, 15, 0, 0, 0, 0, 0, 0, 0, 0, 20, 8, 0, 2, 16, 0, 0, 17,
 	0, 10, 3, 12, 14, 0, 0, 0, 0, 9, 0, 0, 0, 0, 13, 0,
 }}
-var hGetStyleDescriptorRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var heLCH = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 7, 0, 0, 9, 0, 0, 0, 2, 6, 0, 0, 0, 0, 4, 0, 0, 3, 11, 0, 8, 0, 0,
 	0, 0, 0, 10, 0, 0, 5, 1,
 }}
 
-var sGetGlyphs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGlyphs, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetGlyphs})
-var sGetSprites = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSprites, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetSprites})
-var sGetStaticMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStaticMap, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetStaticMap})
-var sGetStyleDescriptor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStyleDescriptor, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetStyleDescriptor})
-var sGetTile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTile, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetTile})
-var s_MapsService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MapsService, Type: smithy.ShapeTypeService, Ext: &e_MapsService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_ApiKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApiKey, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &e_ApiKey})
-var sBuildings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildings, Members: &mBuildings, Type: smithy.ShapeTypeEnum, Ext: &eBuildings})
-var sBuildings_BUILDINGS_3D = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILDINGS_3D", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildings_BUILDINGS_3D})
-var sColorScheme = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iColorScheme, Members: &mColorScheme, Type: smithy.ShapeTypeEnum, Ext: &eColorScheme})
-var sColorScheme_LIGHT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LIGHT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eColorScheme_LIGHT})
-var sColorScheme_DARK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DARK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eColorScheme_DARK})
-var s_CompactOverlay = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CompactOverlay, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &e_CompactOverlay})
-var sContourDensity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContourDensity, Members: &mContourDensity, Type: smithy.ShapeTypeEnum, Ext: &eContourDensity})
-var sContourDensity_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContourDensity_LOW})
-var sContourDensity_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContourDensity_MEDIUM})
-var sContourDensity_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContourDensity_HIGH})
-var s_CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryCode, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &e_CountryCode})
-var s_DistanceMeters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DistanceMeters, Traits: &t7, Type: smithy.ShapeTypeLong, Ext: &e_DistanceMeters})
-var s_GeoJsonOverlay = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GeoJsonOverlay, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &e_GeoJsonOverlay})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sLabelSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLabelSize, Members: &mLabelSize, Type: smithy.ShapeTypeEnum, Ext: &eLabelSize})
-var sLabelSize_SMALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLabelSize_SMALL})
-var sLabelSize_LARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLabelSize_LARGE})
-var s_LanguageTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &e_LanguageTag})
-var sMapFeatureMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMapFeatureMode, Members: &mMapFeatureMode, Type: smithy.ShapeTypeEnum, Ext: &eMapFeatureMode})
-var sMapFeatureMode_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMapFeatureMode_ENABLED})
-var sMapFeatureMode_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMapFeatureMode_DISABLED})
-var sMapStyle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMapStyle, Members: &mMapStyle, Type: smithy.ShapeTypeEnum, Ext: &eMapStyle})
-var sMapStyle_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMapStyle_STANDARD})
-var sMapStyle_MONOCHROME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONOCHROME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMapStyle_MONOCHROME})
-var sMapStyle_HYBRID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HYBRID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMapStyle_HYBRID})
-var sMapStyle_SATELLITE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SATELLITE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMapStyle_SATELLITE})
-var sPoiCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPoiCategory, Members: &mPoiCategory, Type: smithy.ShapeTypeEnum, Ext: &ePoiCategory})
-var sPoiCategory_FOOD_AND_DRINK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOOD_AND_DRINK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoiCategory_FOOD_AND_DRINK})
-var sPoiCategory_ENTERTAINMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENTERTAINMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoiCategory_ENTERTAINMENT})
-var sPoiCategory_SIGHTS_AND_MUSEUMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIGHTS_AND_MUSEUMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoiCategory_SIGHTS_AND_MUSEUMS})
-var sPoiCategory_TRANSPORTATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSPORTATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoiCategory_TRANSPORTATION})
-var sPoiCategory_ACCOMMODATIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOMMODATIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoiCategory_ACCOMMODATIONS})
-var sPoiCategory_LEISURE_AND_OUTDOOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LEISURE_AND_OUTDOOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoiCategory_LEISURE_AND_OUTDOOR})
-var sPoiCategory_SHOPPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHOPPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoiCategory_SHOPPING})
-var sPoiCategory_BUSINESS_AND_SERVICES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUSINESS_AND_SERVICES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoiCategory_BUSINESS_AND_SERVICES})
-var sPoiCategory_FACILITIES_AND_BUILDINGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FACILITIES_AND_BUILDINGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoiCategory_FACILITIES_AND_BUILDINGS})
-var s_PoiCategoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PoiCategoryList, Members: &m_PoiCategoryList, Type: smithy.ShapeTypeList, Ext: &e_PoiCategoryList})
-var s_PoiCategoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPoiCategory, Members: &mPoiCategory, Type: smithy.ShapeTypeEnum, Ext: &e_PoiCategoryList_member})
-var sPoiDensity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPoiDensity, Members: &mPoiDensity, Type: smithy.ShapeTypeEnum, Ext: &ePoiDensity})
-var sPoiDensity_OFF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OFF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoiDensity_OFF})
-var sPoiDensity_VERY_SPARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERY_SPARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoiDensity_VERY_SPARSE})
-var sPoiDensity_SPARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoiDensity_SPARSE})
-var sPoiDensity_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoiDensity_DEFAULT})
-var sPoiDensity_DENSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DENSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoiDensity_DENSE})
-var sPoiDensity_VERY_DENSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERY_DENSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoiDensity_VERY_DENSE})
-var s_PositionListString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PositionListString, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &e_PositionListString})
-var s_PositionString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PositionString, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &e_PositionString})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sScaleBarUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScaleBarUnit, Members: &mScaleBarUnit, Type: smithy.ShapeTypeEnum, Ext: &eScaleBarUnit})
-var sScaleBarUnit_KILOMETERS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KILOMETERS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScaleBarUnit_KILOMETERS})
-var sScaleBarUnit_KILOMETERS_MILES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KILOMETERS_MILES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScaleBarUnit_KILOMETERS_MILES})
-var sScaleBarUnit_MILES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MILES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScaleBarUnit_MILES})
-var sScaleBarUnit_MILES_KILOMETERS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MILES_KILOMETERS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScaleBarUnit_MILES_KILOMETERS})
-var s_SensitiveFloat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveFloat, Traits: &t7, Type: smithy.ShapeTypeFloat, Ext: &e_SensitiveFloat})
-var s_SensitiveInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveInteger, Traits: &t7, Type: smithy.ShapeTypeInteger, Ext: &e_SensitiveInteger})
-var s_SensitiveString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveString, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &e_SensitiveString})
-var sStaticMapStyle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStaticMapStyle, Members: &mStaticMapStyle, Type: smithy.ShapeTypeEnum, Ext: &eStaticMapStyle})
-var sStaticMapStyle_SATELLITE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SATELLITE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStaticMapStyle_SATELLITE})
-var sStaticMapStyle_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStaticMapStyle_STANDARD})
-var sTerrain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerrain, Members: &mTerrain, Type: smithy.ShapeTypeEnum, Ext: &eTerrain})
-var sTerrain_HILLSHADE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HILLSHADE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTerrain_HILLSHADE})
-var sTerrain_TERRAIN_3D = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERRAIN_3D", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTerrain_TERRAIN_3D})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sTileAdditionalFeature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTileAdditionalFeature, Members: &mTileAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &eTileAdditionalFeature})
-var sTileAdditionalFeature_CONTOUR_LINES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTOUR_LINES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTileAdditionalFeature_CONTOUR_LINES})
-var sTileAdditionalFeature_HILLSHADE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HILLSHADE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTileAdditionalFeature_HILLSHADE})
-var sTileAdditionalFeature_LOGISTICS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOGISTICS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTileAdditionalFeature_LOGISTICS})
-var sTileAdditionalFeature_TRANSIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTileAdditionalFeature_TRANSIT})
-var s_TileAdditionalFeatureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TileAdditionalFeatureList, Members: &m_TileAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &e_TileAdditionalFeatureList})
-var s_TileAdditionalFeatureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTileAdditionalFeature, Members: &mTileAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &e_TileAdditionalFeatureList_member})
-var s_Tileset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tileset, Type: smithy.ShapeTypeString, Ext: &e_Tileset})
-var sTraffic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTraffic, Members: &mTraffic, Type: smithy.ShapeTypeEnum, Ext: &eTraffic})
-var sTraffic_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTraffic_ALL})
-var sTraffic_CONGESTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONGESTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTraffic_CONGESTION})
-var sTravelMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTravelMode, Members: &mTravelMode, Type: smithy.ShapeTypeEnum, Ext: &eTravelMode})
-var sTravelMode_TRANSIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTravelMode_TRANSIT})
-var sTravelMode_TRUCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTravelMode_TRUCK})
-var s_TravelModeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TravelModeList, Members: &m_TravelModeList, Type: smithy.ShapeTypeList, Ext: &e_TravelModeList})
-var s_TravelModeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTravelMode, Members: &mTravelMode, Type: smithy.ShapeTypeEnum, Ext: &e_TravelModeList_member})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Traits: &t12, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_Reason})
-var sValidationException_FieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Traits: &t13, Type: smithy.ShapeTypeList, Ext: &eValidationException_FieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Name})
-var sValidationExceptionField_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
-var sValidationExceptionReason_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_MISSING})
-var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sValidationExceptionReason_UNKNOWN_FIELD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_FIELD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_FIELD})
-var sVariant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVariant, Members: &mVariant, Type: smithy.ShapeTypeEnum, Ext: &eVariant})
-var sVariant_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVariant_DEFAULT})
-var sGetGlyphsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGlyphsRequest, Members: &mGetGlyphsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetGlyphsRequest})
-var sGetGlyphsRequest_FontStack = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FontStack", ID: &pString, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eGetGlyphsRequest_FontStack})
-var sGetGlyphsRequest_FontUnicodeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FontUnicodeRange", ID: &pString, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eGetGlyphsRequest_FontUnicodeRange})
-var sGetGlyphsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGlyphsResponse, Members: &mGetGlyphsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetGlyphsResponse})
-var sGetGlyphsResponse_Blob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blob", ID: &pBlob, Traits: &t16, Type: smithy.ShapeTypeBlob, Ext: &eGetGlyphsResponse_Blob})
-var sGetGlyphsResponse_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eGetGlyphsResponse_ContentType})
-var sGetGlyphsResponse_CacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheControl", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetGlyphsResponse_CacheControl})
-var sGetGlyphsResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &pString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eGetGlyphsResponse_ETag})
-var sGetSpritesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpritesRequest, Members: &mGetSpritesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSpritesRequest})
-var sGetSpritesRequest_FileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileName", ID: &pString, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eGetSpritesRequest_FileName})
-var sGetSpritesRequest_Style = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Style", ID: &iMapStyle, Members: &mMapStyle, Traits: &t15, Type: smithy.ShapeTypeEnum, Ext: &eGetSpritesRequest_Style})
-var sGetSpritesRequest_ColorScheme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ColorScheme", ID: &iColorScheme, Members: &mColorScheme, Traits: &t15, Type: smithy.ShapeTypeEnum, Ext: &eGetSpritesRequest_ColorScheme})
-var sGetSpritesRequest_Variant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Variant", ID: &iVariant, Members: &mVariant, Traits: &t15, Type: smithy.ShapeTypeEnum, Ext: &eGetSpritesRequest_Variant})
-var sGetSpritesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpritesResponse, Members: &mGetSpritesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSpritesResponse})
-var sGetSpritesResponse_Blob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blob", ID: &pBlob, Traits: &t16, Type: smithy.ShapeTypeBlob, Ext: &eGetSpritesResponse_Blob})
-var sGetSpritesResponse_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eGetSpritesResponse_ContentType})
-var sGetSpritesResponse_CacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheControl", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetSpritesResponse_CacheControl})
-var sGetSpritesResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &pString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eGetSpritesResponse_ETag})
-var sGetStaticMapRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStaticMapRequest, Members: &mGetStaticMapRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetStaticMapRequest})
-var sGetStaticMapRequest_BoundingBox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BoundingBox", ID: &i_PositionListString, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eGetStaticMapRequest_BoundingBox})
-var sGetStaticMapRequest_BoundedPositions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BoundedPositions", ID: &i_PositionListString, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eGetStaticMapRequest_BoundedPositions})
-var sGetStaticMapRequest_Center = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Center", ID: &i_PositionString, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eGetStaticMapRequest_Center})
-var sGetStaticMapRequest_ColorScheme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ColorScheme", ID: &iColorScheme, Members: &mColorScheme, Traits: &t23, Type: smithy.ShapeTypeEnum, Ext: &eGetStaticMapRequest_ColorScheme})
-var sGetStaticMapRequest_CompactOverlay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompactOverlay", ID: &i_CompactOverlay, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eGetStaticMapRequest_CompactOverlay})
-var sGetStaticMapRequest_CropLabels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CropLabels", ID: &pBoolean, Traits: &t25, Type: smithy.ShapeTypeBoolean, Ext: &eGetStaticMapRequest_CropLabels})
-var sGetStaticMapRequest_GeoJsonOverlay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeoJsonOverlay", ID: &i_GeoJsonOverlay, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eGetStaticMapRequest_GeoJsonOverlay})
-var sGetStaticMapRequest_Height = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Height", ID: &i_SensitiveInteger, Traits: &t27, Type: smithy.ShapeTypeInteger, Ext: &eGetStaticMapRequest_Height})
-var sGetStaticMapRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eGetStaticMapRequest_Key})
-var sGetStaticMapRequest_LabelSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelSize", ID: &iLabelSize, Members: &mLabelSize, Traits: &t29, Type: smithy.ShapeTypeEnum, Ext: &eGetStaticMapRequest_LabelSize})
-var sGetStaticMapRequest_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eGetStaticMapRequest_Language})
-var sGetStaticMapRequest_Padding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Padding", ID: &i_SensitiveInteger, Traits: &t31, Type: smithy.ShapeTypeInteger, Ext: &eGetStaticMapRequest_Padding})
-var sGetStaticMapRequest_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eGetStaticMapRequest_PoliticalView})
-var sGetStaticMapRequest_PointsOfInterests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PointsOfInterests", ID: &iMapFeatureMode, Members: &mMapFeatureMode, Traits: &t33, Type: smithy.ShapeTypeEnum, Ext: &eGetStaticMapRequest_PointsOfInterests})
-var sGetStaticMapRequest_Radius = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Radius", ID: &i_DistanceMeters, Traits: &t34, Type: smithy.ShapeTypeLong, Ext: &eGetStaticMapRequest_Radius})
-var sGetStaticMapRequest_FileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileName", ID: &pString, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eGetStaticMapRequest_FileName})
-var sGetStaticMapRequest_ScaleBarUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScaleBarUnit", ID: &iScaleBarUnit, Members: &mScaleBarUnit, Traits: &t35, Type: smithy.ShapeTypeEnum, Ext: &eGetStaticMapRequest_ScaleBarUnit})
-var sGetStaticMapRequest_Style = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Style", ID: &iStaticMapStyle, Members: &mStaticMapStyle, Traits: &t36, Type: smithy.ShapeTypeEnum, Ext: &eGetStaticMapRequest_Style})
-var sGetStaticMapRequest_Width = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Width", ID: &i_SensitiveInteger, Traits: &t37, Type: smithy.ShapeTypeInteger, Ext: &eGetStaticMapRequest_Width})
-var sGetStaticMapRequest_Zoom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Zoom", ID: &i_SensitiveFloat, Traits: &t38, Type: smithy.ShapeTypeFloat, Ext: &eGetStaticMapRequest_Zoom})
-var sGetStaticMapResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStaticMapResponse, Members: &mGetStaticMapResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetStaticMapResponse})
-var sGetStaticMapResponse_Blob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blob", ID: &pBlob, Traits: &t16, Type: smithy.ShapeTypeBlob, Ext: &eGetStaticMapResponse_Blob})
-var sGetStaticMapResponse_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eGetStaticMapResponse_ContentType})
-var sGetStaticMapResponse_CacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheControl", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetStaticMapResponse_CacheControl})
-var sGetStaticMapResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &pString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eGetStaticMapResponse_ETag})
-var sGetStaticMapResponse_PricingBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingBucket", ID: &pString, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetStaticMapResponse_PricingBucket})
-var sGetStyleDescriptorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStyleDescriptorRequest, Members: &mGetStyleDescriptorRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetStyleDescriptorRequest})
-var sGetStyleDescriptorRequest_Style = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Style", ID: &iMapStyle, Members: &mMapStyle, Traits: &t15, Type: smithy.ShapeTypeEnum, Ext: &eGetStyleDescriptorRequest_Style})
-var sGetStyleDescriptorRequest_ColorScheme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ColorScheme", ID: &iColorScheme, Members: &mColorScheme, Traits: &t23, Type: smithy.ShapeTypeEnum, Ext: &eGetStyleDescriptorRequest_ColorScheme})
-var sGetStyleDescriptorRequest_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eGetStyleDescriptorRequest_PoliticalView})
-var sGetStyleDescriptorRequest_Terrain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Terrain", ID: &iTerrain, Members: &mTerrain, Traits: &t40, Type: smithy.ShapeTypeEnum, Ext: &eGetStyleDescriptorRequest_Terrain})
-var sGetStyleDescriptorRequest_ContourDensity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContourDensity", ID: &iContourDensity, Members: &mContourDensity, Traits: &t41, Type: smithy.ShapeTypeEnum, Ext: &eGetStyleDescriptorRequest_ContourDensity})
-var sGetStyleDescriptorRequest_Traffic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Traffic", ID: &iTraffic, Members: &mTraffic, Traits: &t42, Type: smithy.ShapeTypeEnum, Ext: &eGetStyleDescriptorRequest_Traffic})
-var sGetStyleDescriptorRequest_TravelModes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TravelModes", ID: &i_TravelModeList, Members: &m_TravelModeList, Traits: &t43, Type: smithy.ShapeTypeList, Ext: &eGetStyleDescriptorRequest_TravelModes})
-var sGetStyleDescriptorRequest_Buildings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Buildings", ID: &iBuildings, Members: &mBuildings, Traits: &t44, Type: smithy.ShapeTypeEnum, Ext: &eGetStyleDescriptorRequest_Buildings})
-var sGetStyleDescriptorRequest_PoiDensity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoiDensity", ID: &iPoiDensity, Members: &mPoiDensity, Traits: &t45, Type: smithy.ShapeTypeEnum, Ext: &eGetStyleDescriptorRequest_PoiDensity})
-var sGetStyleDescriptorRequest_PoiCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoiCategories", ID: &i_PoiCategoryList, Members: &m_PoiCategoryList, Traits: &t46, Type: smithy.ShapeTypeList, Ext: &eGetStyleDescriptorRequest_PoiCategories})
-var sGetStyleDescriptorRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eGetStyleDescriptorRequest_Key})
-var sGetStyleDescriptorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStyleDescriptorResponse, Members: &mGetStyleDescriptorResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetStyleDescriptorResponse})
-var sGetStyleDescriptorResponse_Blob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blob", ID: &pBlob, Traits: &t16, Type: smithy.ShapeTypeBlob, Ext: &eGetStyleDescriptorResponse_Blob})
-var sGetStyleDescriptorResponse_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eGetStyleDescriptorResponse_ContentType})
-var sGetStyleDescriptorResponse_CacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheControl", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetStyleDescriptorResponse_CacheControl})
-var sGetStyleDescriptorResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &pString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eGetStyleDescriptorResponse_ETag})
-var sGetTileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTileRequest, Members: &mGetTileRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTileRequest})
-var sGetTileRequest_AdditionalFeatures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalFeatures", ID: &i_TileAdditionalFeatureList, Members: &m_TileAdditionalFeatureList, Traits: &t47, Type: smithy.ShapeTypeList, Ext: &eGetTileRequest_AdditionalFeatures})
-var sGetTileRequest_Tileset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tileset", ID: &i_Tileset, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eGetTileRequest_Tileset})
-var sGetTileRequest_Z = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Z", ID: &i_SensitiveString, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eGetTileRequest_Z})
-var sGetTileRequest_X = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X", ID: &i_SensitiveString, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eGetTileRequest_X})
-var sGetTileRequest_Y = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Y", ID: &i_SensitiveString, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eGetTileRequest_Y})
-var sGetTileRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eGetTileRequest_Key})
-var sGetTileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTileResponse, Members: &mGetTileResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTileResponse})
-var sGetTileResponse_Blob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blob", ID: &pBlob, Traits: &t16, Type: smithy.ShapeTypeBlob, Ext: &eGetTileResponse_Blob})
-var sGetTileResponse_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eGetTileResponse_ContentType})
-var sGetTileResponse_CacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheControl", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetTileResponse_CacheControl})
-var sGetTileResponse_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &pString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eGetTileResponse_ETag})
-var sGetTileResponse_PricingBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingBucket", ID: &pString, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetTileResponse_PricingBucket})
+var sx19V = s(&ix19V, nil, &t1, kO, &ex19V)
+var sDoHG = s(&iDoHG, nil, &t2, kO, &eDoHG)
+var sfeeQ = s(&ifeeQ, nil, &t3, kO, &efeeQ)
+var sRLy9 = s(&iRLy9, nil, &t4, kO, &eRLy9)
+var sKB7I = s(&iKB7I, nil, &t5, kO, &eKB7I)
+var sLfcy = s(&iLfcy, nil, nil, kV, &eLfcy)
+var srhKV = s(&irhKV, &mrhKV, &t6, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, &t7, ks, &exSnA)
+var sfvLd = s(&ifvLd, nil, &t8, ks, &efvLd)
+var s5J4K = s(&i5J4K, &m5J4K, nil, ke, &e5J4K)
+var sbP0H = f("BUILDINGS_3D", &pUnit, nil, nil, kT, &ebP0H)
+var sr8Tb = s(&ir8Tb, &mr8Tb, nil, ke, &er8Tb)
+var sWNzF = f("LIGHT", &pUnit, nil, nil, kT, &eWNzF)
+var sinEz = f("DARK", &pUnit, nil, nil, kT, &einEz)
+var sqcXF = s(&iqcXF, nil, &t8, ks, &eqcXF)
+var s7W5K = s(&i7W5K, &m7W5K, nil, ke, &e7W5K)
+var s8QvY = f("LOW", &pUnit, nil, nil, kT, &e8QvY)
+var sQP09 = f("MEDIUM", &pUnit, nil, nil, kT, &eQP09)
+var sceI2 = f("HIGH", &pUnit, nil, nil, kT, &eceI2)
+var sMJqC = s(&iMJqC, nil, &t8, ks, &eMJqC)
+var sOyLT = s(&iOyLT, nil, &t8, kl, &eOyLT)
+var s8qjx = s(&i8qjx, nil, &t8, ks, &e8qjx)
+var sw1MU = s(&iw1MU, &mw1MU, &t9, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, &t7, ks, &evx6u)
+var s5bUT = s(&i5bUT, &m5bUT, nil, ke, &e5bUT)
+var sAh2B = f("SMALL", &pUnit, nil, nil, kT, &eAh2B)
+var sO0aY = f("LARGE", &pUnit, nil, nil, kT, &eO0aY)
+var sVGBl = s(&iVGBl, nil, nil, ks, &eVGBl)
+var sjBAf = s(&ijBAf, &mjBAf, nil, ke, &ejBAf)
+var swZRN = f("ENABLED", &pUnit, nil, nil, kT, &ewZRN)
+var sdTpR = f("DISABLED", &pUnit, nil, nil, kT, &edTpR)
+var sjXWZ = s(&ijXWZ, &mjXWZ, nil, ke, &ejXWZ)
+var sjSak = f("STANDARD", &pUnit, nil, nil, kT, &ejSak)
+var stMyy = f("MONOCHROME", &pUnit, nil, nil, kT, &etMyy)
+var sES4W = f("HYBRID", &pUnit, nil, nil, kT, &eES4W)
+var smsJG = f("SATELLITE", &pUnit, nil, nil, kT, &emsJG)
+var sUMGg = s(&iUMGg, &mUMGg, nil, ke, &eUMGg)
+var sPz3f = f("FOOD_AND_DRINK", &pUnit, nil, nil, kT, &ePz3f)
+var sHiDc = f("ENTERTAINMENT", &pUnit, nil, nil, kT, &eHiDc)
+var smaTK = f("SIGHTS_AND_MUSEUMS", &pUnit, nil, nil, kT, &emaTK)
+var s2zCh = f("TRANSPORTATION", &pUnit, nil, nil, kT, &e2zCh)
+var somiY = f("ACCOMMODATIONS", &pUnit, nil, nil, kT, &eomiY)
+var sNOx8 = f("LEISURE_AND_OUTDOOR", &pUnit, nil, nil, kT, &eNOx8)
+var sVvVX = f("SHOPPING", &pUnit, nil, nil, kT, &eVvVX)
+var s4NOB = f("BUSINESS_AND_SERVICES", &pUnit, nil, nil, kT, &e4NOB)
+var sOn5w = f("FACILITIES_AND_BUILDINGS", &pUnit, nil, nil, kT, &eOn5w)
+var sEORE = s(&iEORE, &mEORE, nil, kL, &eEORE)
+var sD9Tf = f("member", &iUMGg, &mUMGg, nil, ke, &eD9Tf)
+var sjvLC = s(&ijvLC, &mjvLC, nil, ke, &ejvLC)
+var snuzq = f("OFF", &pUnit, nil, nil, kT, &enuzq)
+var soxHw = f("VERY_SPARSE", &pUnit, nil, nil, kT, &eoxHw)
+var sUJFV = f("SPARSE", &pUnit, nil, nil, kT, &eUJFV)
+var slPaA = f("DEFAULT", &pUnit, nil, nil, kT, &elPaA)
+var sMmxf = f("DENSE", &pUnit, nil, nil, kT, &eMmxf)
+var sGY9H = f("VERY_DENSE", &pUnit, nil, nil, kT, &eGY9H)
+var sgwe7 = s(&igwe7, nil, &t8, ks, &egwe7)
+var sMBFX = s(&iMBFX, nil, &t8, ks, &eMBFX)
+var svunP = s(&ivunP, &mvunP, &t10, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, &t7, ks, &eYgrR)
+var sBCwS = s(&iBCwS, &mBCwS, nil, ke, &eBCwS)
+var sV3UE = f("KILOMETERS", &pUnit, nil, nil, kT, &eV3UE)
+var sr5Ps = f("KILOMETERS_MILES", &pUnit, nil, nil, kT, &er5Ps)
+var s88Ay = f("MILES", &pUnit, nil, nil, kT, &e88Ay)
+var sX2nY = f("MILES_KILOMETERS", &pUnit, nil, nil, kT, &eX2nY)
+var s6irU = s(&i6irU, nil, &t8, kf, &e6irU)
+var sjFar = s(&ijFar, nil, &t8, ki, &ejFar)
+var soSOf = s(&ioSOf, nil, &t8, ks, &eoSOf)
+var sAK87 = s(&iAK87, &mAK87, nil, ke, &eAK87)
+var sElJn = f("SATELLITE", &pUnit, nil, nil, kT, &eElJn)
+var sQGba = f("STANDARD", &pUnit, nil, nil, kT, &eQGba)
+var ssVS5 = s(&isVS5, &msVS5, nil, ke, &esVS5)
+var sKX5e = f("HILLSHADE", &pUnit, nil, nil, kT, &eKX5e)
+var sywSd = f("TERRAIN_3D", &pUnit, nil, nil, kT, &eywSd)
+var sOkKV = s(&iOkKV, &mOkKV, &t11, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, &t7, ks, &emGb8)
+var se494 = s(&ie494, &me494, nil, ke, &ee494)
+var sBi8S = f("CONTOUR_LINES", &pUnit, nil, nil, kT, &eBi8S)
+var sM56e = f("HILLSHADE", &pUnit, nil, nil, kT, &eM56e)
+var stXVO = f("LOGISTICS", &pUnit, nil, nil, kT, &etXVO)
+var sOj83 = f("TRANSIT", &pUnit, nil, nil, kT, &eOj83)
+var sQq7d = s(&iQq7d, &mQq7d, nil, kL, &eQq7d)
+var s2CbY = f("member", &ie494, &me494, nil, ke, &e2CbY)
+var sOUxb = s(&iOUxb, nil, nil, ks, &eOUxb)
+var szXqn = s(&izXqn, &mzXqn, nil, ke, &ezXqn)
+var sZNPx = f("ALL", &pUnit, nil, nil, kT, &eZNPx)
+var s0bSE = f("CONGESTION", &pUnit, nil, nil, kT, &e0bSE)
+var srdAC = s(&irdAC, &mrdAC, nil, ke, &erdAC)
+var sa0vx = f("TRANSIT", &pUnit, nil, nil, kT, &ea0vx)
+var sIctv = f("TRUCK", &pUnit, nil, nil, kT, &eIctv)
+var s7nti = s(&i7nti, &m7nti, nil, kL, &e7nti)
+var sP146 = f("member", &irdAC, &mrdAC, nil, ke, &eP146)
+var sOfYK = s(&iOfYK, &mOfYK, &t12, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, &t7, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, &t13, ke, &eD5fK)
+var sxS1L = f("FieldList", &iin10, &min10, &t14, kL, &exS1L)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOabi = f("Name", &pString, nil, &t15, ks, &eOabi)
+var sDjRF = f("Message", &pString, nil, &t7, ks, &eDjRF)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s3UV2 = f("MISSING", &pUnit, nil, nil, kT, &e3UV2)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sCdMc = f("UNKNOWN_FIELD", &pUnit, nil, nil, kT, &eCdMc)
+var sdiTC = s(&idiTC, &mdiTC, nil, ke, &ediTC)
+var s7SZz = f("DEFAULT", &pUnit, nil, nil, kT, &e7SZz)
+var swqd1 = s(&iwqd1, &mwqd1, nil, kT, &ewqd1)
+var sz9wZ = f("FontStack", &pString, nil, &t16, ks, &ez9wZ)
+var s9cBX = f("FontUnicodeRange", &pString, nil, &t16, ks, &e9cBX)
+var sivgO = s(&iivgO, &mivgO, nil, kT, &eivgO)
+var sQAqm = f("Blob", &pBlob, nil, &t17, kb, &eQAqm)
+var snJ6K = f("ContentType", &pString, nil, &t18, ks, &enJ6K)
+var sTZOQ = f("CacheControl", &pString, nil, &t19, ks, &eTZOQ)
+var sXESt = f("ETag", &pString, nil, &t20, ks, &eXESt)
+var sltwd = s(&iltwd, &mltwd, nil, kT, &eltwd)
+var sg4r3 = f("FileName", &pString, nil, &t16, ks, &eg4r3)
+var saZAz = f("Style", &ijXWZ, &mjXWZ, &t16, ke, &eaZAz)
+var s2r5d = f("ColorScheme", &ir8Tb, &mr8Tb, &t16, ke, &e2r5d)
+var s7vWO = f("Variant", &idiTC, &mdiTC, &t16, ke, &e7vWO)
+var sTuMu = s(&iTuMu, &mTuMu, nil, kT, &eTuMu)
+var skfg1 = f("Blob", &pBlob, nil, &t17, kb, &ekfg1)
+var swdyO = f("ContentType", &pString, nil, &t18, ks, &ewdyO)
+var sSCL1 = f("CacheControl", &pString, nil, &t19, ks, &eSCL1)
+var s9dSr = f("ETag", &pString, nil, &t20, ks, &e9dSr)
+var sLWEl = s(&iLWEl, &mLWEl, nil, kT, &eLWEl)
+var sffGp = f("BoundingBox", &igwe7, nil, &t21, ks, &effGp)
+var sdxpk = f("BoundedPositions", &igwe7, nil, &t22, ks, &edxpk)
+var s1Qxi = f("Center", &iMBFX, nil, &t23, ks, &e1Qxi)
+var sGx0c = f("ColorScheme", &ir8Tb, &mr8Tb, &t24, ke, &eGx0c)
+var syFId = f("CompactOverlay", &iqcXF, nil, &t25, ks, &eyFId)
+var sLEvf = f("CropLabels", &pBoolean, nil, &t26, kz, &eLEvf)
+var sj4Nt = f("GeoJsonOverlay", &i8qjx, nil, &t27, ks, &ej4Nt)
+var snCA5 = f("Height", &ijFar, nil, &t28, ki, &enCA5)
+var s6JZl = f("Key", &ifvLd, nil, &t29, ks, &e6JZl)
+var sMRMi = f("LabelSize", &i5bUT, &m5bUT, &t30, ke, &eMRMi)
+var sNvbp = f("Language", &iVGBl, nil, &t31, ks, &eNvbp)
+var shiyd = f("Padding", &ijFar, nil, &t32, ki, &ehiyd)
+var sK7Vm = f("PoliticalView", &iMJqC, nil, &t33, ks, &eK7Vm)
+var skDgT = f("PointsOfInterests", &ijBAf, &mjBAf, &t34, ke, &ekDgT)
+var sbBQD = f("Radius", &iOyLT, nil, &t35, kl, &ebBQD)
+var sxF7w = f("FileName", &pString, nil, &t16, ks, &exF7w)
+var swOMz = f("ScaleBarUnit", &iBCwS, &mBCwS, &t36, ke, &ewOMz)
+var s70sH = f("Style", &iAK87, &mAK87, &t37, ke, &e70sH)
+var sMsSz = f("Width", &ijFar, nil, &t38, ki, &eMsSz)
+var sjlXD = f("Zoom", &i6irU, nil, &t39, kf, &ejlXD)
+var stSeG = s(&itSeG, &mtSeG, nil, kT, &etSeG)
+var szTNF = f("Blob", &pBlob, nil, &t17, kb, &ezTNF)
+var sMUnM = f("ContentType", &pString, nil, &t18, ks, &eMUnM)
+var sXRyv = f("CacheControl", &pString, nil, &t19, ks, &eXRyv)
+var sEsUI = f("ETag", &pString, nil, &t20, ks, &eEsUI)
+var sOM7p = f("PricingBucket", &pString, nil, &t40, ks, &eOM7p)
+var seLCH = s(&ieLCH, &meLCH, nil, kT, &eeLCH)
+var sfcjV = f("Style", &ijXWZ, &mjXWZ, &t16, ke, &efcjV)
+var sJ8Yy = f("ColorScheme", &ir8Tb, &mr8Tb, &t24, ke, &eJ8Yy)
+var sZ6Dg = f("PoliticalView", &iMJqC, nil, &t33, ks, &eZ6Dg)
+var swTQV = f("Terrain", &isVS5, &msVS5, &t41, ke, &ewTQV)
+var saodX = f("ContourDensity", &i7W5K, &m7W5K, &t42, ke, &eaodX)
+var srx2Z = f("Traffic", &izXqn, &mzXqn, &t43, ke, &erx2Z)
+var sXb4G = f("TravelModes", &i7nti, &m7nti, &t44, kL, &eXb4G)
+var sW4n3 = f("Buildings", &i5J4K, &m5J4K, &t45, ke, &eW4n3)
+var s6eS6 = f("PoiDensity", &ijvLC, &mjvLC, &t46, ke, &e6eS6)
+var sq36B = f("PoiCategories", &iEORE, &mEORE, &t47, kL, &eq36B)
+var slzGA = f("Key", &ifvLd, nil, &t29, ks, &elzGA)
+var sTWR6 = s(&iTWR6, &mTWR6, nil, kT, &eTWR6)
+var srjVn = f("Blob", &pBlob, nil, &t17, kb, &erjVn)
+var seVIn = f("ContentType", &pString, nil, &t18, ks, &eeVIn)
+var slbVj = f("CacheControl", &pString, nil, &t19, ks, &elbVj)
+var ss0Ri = f("ETag", &pString, nil, &t20, ks, &es0Ri)
+var sv3oI = s(&iv3oI, &mv3oI, nil, kT, &ev3oI)
+var sGUSX = f("AdditionalFeatures", &iQq7d, &mQq7d, &t48, kL, &eGUSX)
+var sUQ0o = f("Tileset", &iOUxb, nil, &t16, ks, &eUQ0o)
+var s4WC2 = f("Z", &ioSOf, nil, &t49, ks, &e4WC2)
+var szpkn = f("X", &ioSOf, nil, &t49, ks, &ezpkn)
+var sbH9l = f("Y", &ioSOf, nil, &t49, ks, &ebH9l)
+var sDgG2 = f("Key", &ifvLd, nil, &t29, ks, &eDgG2)
+var senym = s(&ienym, &menym, nil, kT, &eenym)
+var scYtL = f("Blob", &pBlob, nil, &t17, kb, &ecYtL)
+var sgiWr = f("ContentType", &pString, nil, &t18, ks, &egiWr)
+var saySh = f("CacheControl", &pString, nil, &t19, ks, &eaySh)
+var semkW = f("ETag", &pString, nil, &t20, ks, &eemkW)
+var sw4To = f("PricingBucket", &pString, nil, &t40, ks, &ew4To)
 
-var GetGlyphs = &sGetGlyphs
+var GetGlyphs = &sx19V
 
-var GetSprites = &sGetSprites
+var GetSprites = &sDoHG
 
-var GetStaticMap = &sGetStaticMap
+var GetStaticMap = &sfeeQ
 
-var GetStyleDescriptor = &sGetStyleDescriptor
+var GetStyleDescriptor = &sRLy9
 
-var GetTile = &sGetTile
+var GetTile = &sKB7I
 
-var _MapsService = &s_MapsService
+var _MapsService = &sLfcy
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
 
-var _ApiKey = &s_ApiKey
+var _ApiKey = &sfvLd
 
-var Buildings = &sBuildings
-var Buildings_BUILDINGS_3D = &sBuildings_BUILDINGS_3D
+var Buildings = &s5J4K
+var Buildings_BUILDINGS_3D = &sbP0H
 
-var ColorScheme = &sColorScheme
-var ColorScheme_LIGHT = &sColorScheme_LIGHT
-var ColorScheme_DARK = &sColorScheme_DARK
+var ColorScheme = &sr8Tb
+var ColorScheme_LIGHT = &sWNzF
+var ColorScheme_DARK = &sinEz
 
-var _CompactOverlay = &s_CompactOverlay
+var _CompactOverlay = &sqcXF
 
-var ContourDensity = &sContourDensity
-var ContourDensity_LOW = &sContourDensity_LOW
-var ContourDensity_MEDIUM = &sContourDensity_MEDIUM
-var ContourDensity_HIGH = &sContourDensity_HIGH
+var ContourDensity = &s7W5K
+var ContourDensity_LOW = &s8QvY
+var ContourDensity_MEDIUM = &sQP09
+var ContourDensity_HIGH = &sceI2
 
-var _CountryCode = &s_CountryCode
+var _CountryCode = &sMJqC
 
-var _DistanceMeters = &s_DistanceMeters
+var _DistanceMeters = &sOyLT
 
-var _GeoJsonOverlay = &s_GeoJsonOverlay
+var _GeoJsonOverlay = &s8qjx
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
 
-var LabelSize = &sLabelSize
-var LabelSize_SMALL = &sLabelSize_SMALL
-var LabelSize_LARGE = &sLabelSize_LARGE
+var LabelSize = &s5bUT
+var LabelSize_SMALL = &sAh2B
+var LabelSize_LARGE = &sO0aY
 
-var _LanguageTag = &s_LanguageTag
+var _LanguageTag = &sVGBl
 
-var MapFeatureMode = &sMapFeatureMode
-var MapFeatureMode_ENABLED = &sMapFeatureMode_ENABLED
-var MapFeatureMode_DISABLED = &sMapFeatureMode_DISABLED
+var MapFeatureMode = &sjBAf
+var MapFeatureMode_ENABLED = &swZRN
+var MapFeatureMode_DISABLED = &sdTpR
 
-var MapStyle = &sMapStyle
-var MapStyle_STANDARD = &sMapStyle_STANDARD
-var MapStyle_MONOCHROME = &sMapStyle_MONOCHROME
-var MapStyle_HYBRID = &sMapStyle_HYBRID
-var MapStyle_SATELLITE = &sMapStyle_SATELLITE
+var MapStyle = &sjXWZ
+var MapStyle_STANDARD = &sjSak
+var MapStyle_MONOCHROME = &stMyy
+var MapStyle_HYBRID = &sES4W
+var MapStyle_SATELLITE = &smsJG
 
-var PoiCategory = &sPoiCategory
-var PoiCategory_FOOD_AND_DRINK = &sPoiCategory_FOOD_AND_DRINK
-var PoiCategory_ENTERTAINMENT = &sPoiCategory_ENTERTAINMENT
-var PoiCategory_SIGHTS_AND_MUSEUMS = &sPoiCategory_SIGHTS_AND_MUSEUMS
-var PoiCategory_TRANSPORTATION = &sPoiCategory_TRANSPORTATION
-var PoiCategory_ACCOMMODATIONS = &sPoiCategory_ACCOMMODATIONS
-var PoiCategory_LEISURE_AND_OUTDOOR = &sPoiCategory_LEISURE_AND_OUTDOOR
-var PoiCategory_SHOPPING = &sPoiCategory_SHOPPING
-var PoiCategory_BUSINESS_AND_SERVICES = &sPoiCategory_BUSINESS_AND_SERVICES
-var PoiCategory_FACILITIES_AND_BUILDINGS = &sPoiCategory_FACILITIES_AND_BUILDINGS
+var PoiCategory = &sUMGg
+var PoiCategory_FOOD_AND_DRINK = &sPz3f
+var PoiCategory_ENTERTAINMENT = &sHiDc
+var PoiCategory_SIGHTS_AND_MUSEUMS = &smaTK
+var PoiCategory_TRANSPORTATION = &s2zCh
+var PoiCategory_ACCOMMODATIONS = &somiY
+var PoiCategory_LEISURE_AND_OUTDOOR = &sNOx8
+var PoiCategory_SHOPPING = &sVvVX
+var PoiCategory_BUSINESS_AND_SERVICES = &s4NOB
+var PoiCategory_FACILITIES_AND_BUILDINGS = &sOn5w
 
-var _PoiCategoryList = &s_PoiCategoryList
-var _PoiCategoryList_member = &s_PoiCategoryList_member
+var _PoiCategoryList = &sEORE
+var _PoiCategoryList_member = &sD9Tf
 
-var PoiDensity = &sPoiDensity
-var PoiDensity_OFF = &sPoiDensity_OFF
-var PoiDensity_VERY_SPARSE = &sPoiDensity_VERY_SPARSE
-var PoiDensity_SPARSE = &sPoiDensity_SPARSE
-var PoiDensity_DEFAULT = &sPoiDensity_DEFAULT
-var PoiDensity_DENSE = &sPoiDensity_DENSE
-var PoiDensity_VERY_DENSE = &sPoiDensity_VERY_DENSE
+var PoiDensity = &sjvLC
+var PoiDensity_OFF = &snuzq
+var PoiDensity_VERY_SPARSE = &soxHw
+var PoiDensity_SPARSE = &sUJFV
+var PoiDensity_DEFAULT = &slPaA
+var PoiDensity_DENSE = &sMmxf
+var PoiDensity_VERY_DENSE = &sGY9H
 
-var _PositionListString = &s_PositionListString
+var _PositionListString = &sgwe7
 
-var _PositionString = &s_PositionString
+var _PositionString = &sMBFX
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
 
-var ScaleBarUnit = &sScaleBarUnit
-var ScaleBarUnit_KILOMETERS = &sScaleBarUnit_KILOMETERS
-var ScaleBarUnit_KILOMETERS_MILES = &sScaleBarUnit_KILOMETERS_MILES
-var ScaleBarUnit_MILES = &sScaleBarUnit_MILES
-var ScaleBarUnit_MILES_KILOMETERS = &sScaleBarUnit_MILES_KILOMETERS
+var ScaleBarUnit = &sBCwS
+var ScaleBarUnit_KILOMETERS = &sV3UE
+var ScaleBarUnit_KILOMETERS_MILES = &sr5Ps
+var ScaleBarUnit_MILES = &s88Ay
+var ScaleBarUnit_MILES_KILOMETERS = &sX2nY
 
-var _SensitiveFloat = &s_SensitiveFloat
+var _SensitiveFloat = &s6irU
 
-var _SensitiveInteger = &s_SensitiveInteger
+var _SensitiveInteger = &sjFar
 
-var _SensitiveString = &s_SensitiveString
+var _SensitiveString = &soSOf
 
-var StaticMapStyle = &sStaticMapStyle
-var StaticMapStyle_SATELLITE = &sStaticMapStyle_SATELLITE
-var StaticMapStyle_STANDARD = &sStaticMapStyle_STANDARD
+var StaticMapStyle = &sAK87
+var StaticMapStyle_SATELLITE = &sElJn
+var StaticMapStyle_STANDARD = &sQGba
 
-var Terrain = &sTerrain
-var Terrain_HILLSHADE = &sTerrain_HILLSHADE
-var Terrain_TERRAIN_3D = &sTerrain_TERRAIN_3D
+var Terrain = &ssVS5
+var Terrain_HILLSHADE = &sKX5e
+var Terrain_TERRAIN_3D = &sywSd
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
 
-var TileAdditionalFeature = &sTileAdditionalFeature
-var TileAdditionalFeature_CONTOUR_LINES = &sTileAdditionalFeature_CONTOUR_LINES
-var TileAdditionalFeature_HILLSHADE = &sTileAdditionalFeature_HILLSHADE
-var TileAdditionalFeature_LOGISTICS = &sTileAdditionalFeature_LOGISTICS
-var TileAdditionalFeature_TRANSIT = &sTileAdditionalFeature_TRANSIT
+var TileAdditionalFeature = &se494
+var TileAdditionalFeature_CONTOUR_LINES = &sBi8S
+var TileAdditionalFeature_HILLSHADE = &sM56e
+var TileAdditionalFeature_LOGISTICS = &stXVO
+var TileAdditionalFeature_TRANSIT = &sOj83
 
-var _TileAdditionalFeatureList = &s_TileAdditionalFeatureList
-var _TileAdditionalFeatureList_member = &s_TileAdditionalFeatureList_member
+var _TileAdditionalFeatureList = &sQq7d
+var _TileAdditionalFeatureList_member = &s2CbY
 
-var _Tileset = &s_Tileset
+var _Tileset = &sOUxb
 
-var Traffic = &sTraffic
-var Traffic_ALL = &sTraffic_ALL
-var Traffic_CONGESTION = &sTraffic_CONGESTION
+var Traffic = &szXqn
+var Traffic_ALL = &sZNPx
+var Traffic_CONGESTION = &s0bSE
 
-var TravelMode = &sTravelMode
-var TravelMode_TRANSIT = &sTravelMode_TRANSIT
-var TravelMode_TRUCK = &sTravelMode_TRUCK
+var TravelMode = &srdAC
+var TravelMode_TRANSIT = &sa0vx
+var TravelMode_TRUCK = &sIctv
 
-var _TravelModeList = &s_TravelModeList
-var _TravelModeList_member = &s_TravelModeList_member
+var _TravelModeList = &s7nti
+var _TravelModeList_member = &sP146
 
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_Reason = &sValidationException_Reason
-var ValidationException_FieldList = &sValidationException_FieldList
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+var ValidationException_FieldList = &sxS1L
 
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_Name = &sValidationExceptionField_Name
-var ValidationExceptionField_Message = &sValidationExceptionField_Message
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_Name = &sOabi
+var ValidationExceptionField_Message = &sDjRF
 
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
 
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
-var ValidationExceptionReason_MISSING = &sValidationExceptionReason_MISSING
-var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-var ValidationExceptionReason_UNKNOWN_FIELD = &sValidationExceptionReason_UNKNOWN_FIELD
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_MISSING = &s3UV2
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+var ValidationExceptionReason_UNKNOWN_FIELD = &sCdMc
 
-var Variant = &sVariant
-var Variant_DEFAULT = &sVariant_DEFAULT
+var Variant = &sdiTC
+var Variant_DEFAULT = &s7SZz
 
-var GetGlyphsRequest = &sGetGlyphsRequest
-var GetGlyphsRequest_FontStack = &sGetGlyphsRequest_FontStack
-var GetGlyphsRequest_FontUnicodeRange = &sGetGlyphsRequest_FontUnicodeRange
+var GetGlyphsRequest = &swqd1
+var GetGlyphsRequest_FontStack = &sz9wZ
+var GetGlyphsRequest_FontUnicodeRange = &s9cBX
 
-var GetGlyphsResponse = &sGetGlyphsResponse
-var GetGlyphsResponse_Blob = &sGetGlyphsResponse_Blob
-var GetGlyphsResponse_ContentType = &sGetGlyphsResponse_ContentType
-var GetGlyphsResponse_CacheControl = &sGetGlyphsResponse_CacheControl
-var GetGlyphsResponse_ETag = &sGetGlyphsResponse_ETag
+var GetGlyphsResponse = &sivgO
+var GetGlyphsResponse_Blob = &sQAqm
+var GetGlyphsResponse_ContentType = &snJ6K
+var GetGlyphsResponse_CacheControl = &sTZOQ
+var GetGlyphsResponse_ETag = &sXESt
 
-var GetSpritesRequest = &sGetSpritesRequest
-var GetSpritesRequest_FileName = &sGetSpritesRequest_FileName
-var GetSpritesRequest_Style = &sGetSpritesRequest_Style
-var GetSpritesRequest_ColorScheme = &sGetSpritesRequest_ColorScheme
-var GetSpritesRequest_Variant = &sGetSpritesRequest_Variant
+var GetSpritesRequest = &sltwd
+var GetSpritesRequest_FileName = &sg4r3
+var GetSpritesRequest_Style = &saZAz
+var GetSpritesRequest_ColorScheme = &s2r5d
+var GetSpritesRequest_Variant = &s7vWO
 
-var GetSpritesResponse = &sGetSpritesResponse
-var GetSpritesResponse_Blob = &sGetSpritesResponse_Blob
-var GetSpritesResponse_ContentType = &sGetSpritesResponse_ContentType
-var GetSpritesResponse_CacheControl = &sGetSpritesResponse_CacheControl
-var GetSpritesResponse_ETag = &sGetSpritesResponse_ETag
+var GetSpritesResponse = &sTuMu
+var GetSpritesResponse_Blob = &skfg1
+var GetSpritesResponse_ContentType = &swdyO
+var GetSpritesResponse_CacheControl = &sSCL1
+var GetSpritesResponse_ETag = &s9dSr
 
-var GetStaticMapRequest = &sGetStaticMapRequest
-var GetStaticMapRequest_BoundingBox = &sGetStaticMapRequest_BoundingBox
-var GetStaticMapRequest_BoundedPositions = &sGetStaticMapRequest_BoundedPositions
-var GetStaticMapRequest_Center = &sGetStaticMapRequest_Center
-var GetStaticMapRequest_ColorScheme = &sGetStaticMapRequest_ColorScheme
-var GetStaticMapRequest_CompactOverlay = &sGetStaticMapRequest_CompactOverlay
-var GetStaticMapRequest_CropLabels = &sGetStaticMapRequest_CropLabels
-var GetStaticMapRequest_GeoJsonOverlay = &sGetStaticMapRequest_GeoJsonOverlay
-var GetStaticMapRequest_Height = &sGetStaticMapRequest_Height
-var GetStaticMapRequest_Key = &sGetStaticMapRequest_Key
-var GetStaticMapRequest_LabelSize = &sGetStaticMapRequest_LabelSize
-var GetStaticMapRequest_Language = &sGetStaticMapRequest_Language
-var GetStaticMapRequest_Padding = &sGetStaticMapRequest_Padding
-var GetStaticMapRequest_PoliticalView = &sGetStaticMapRequest_PoliticalView
-var GetStaticMapRequest_PointsOfInterests = &sGetStaticMapRequest_PointsOfInterests
-var GetStaticMapRequest_Radius = &sGetStaticMapRequest_Radius
-var GetStaticMapRequest_FileName = &sGetStaticMapRequest_FileName
-var GetStaticMapRequest_ScaleBarUnit = &sGetStaticMapRequest_ScaleBarUnit
-var GetStaticMapRequest_Style = &sGetStaticMapRequest_Style
-var GetStaticMapRequest_Width = &sGetStaticMapRequest_Width
-var GetStaticMapRequest_Zoom = &sGetStaticMapRequest_Zoom
+var GetStaticMapRequest = &sLWEl
+var GetStaticMapRequest_BoundingBox = &sffGp
+var GetStaticMapRequest_BoundedPositions = &sdxpk
+var GetStaticMapRequest_Center = &s1Qxi
+var GetStaticMapRequest_ColorScheme = &sGx0c
+var GetStaticMapRequest_CompactOverlay = &syFId
+var GetStaticMapRequest_CropLabels = &sLEvf
+var GetStaticMapRequest_GeoJsonOverlay = &sj4Nt
+var GetStaticMapRequest_Height = &snCA5
+var GetStaticMapRequest_Key = &s6JZl
+var GetStaticMapRequest_LabelSize = &sMRMi
+var GetStaticMapRequest_Language = &sNvbp
+var GetStaticMapRequest_Padding = &shiyd
+var GetStaticMapRequest_PoliticalView = &sK7Vm
+var GetStaticMapRequest_PointsOfInterests = &skDgT
+var GetStaticMapRequest_Radius = &sbBQD
+var GetStaticMapRequest_FileName = &sxF7w
+var GetStaticMapRequest_ScaleBarUnit = &swOMz
+var GetStaticMapRequest_Style = &s70sH
+var GetStaticMapRequest_Width = &sMsSz
+var GetStaticMapRequest_Zoom = &sjlXD
 
-var GetStaticMapResponse = &sGetStaticMapResponse
-var GetStaticMapResponse_Blob = &sGetStaticMapResponse_Blob
-var GetStaticMapResponse_ContentType = &sGetStaticMapResponse_ContentType
-var GetStaticMapResponse_CacheControl = &sGetStaticMapResponse_CacheControl
-var GetStaticMapResponse_ETag = &sGetStaticMapResponse_ETag
-var GetStaticMapResponse_PricingBucket = &sGetStaticMapResponse_PricingBucket
+var GetStaticMapResponse = &stSeG
+var GetStaticMapResponse_Blob = &szTNF
+var GetStaticMapResponse_ContentType = &sMUnM
+var GetStaticMapResponse_CacheControl = &sXRyv
+var GetStaticMapResponse_ETag = &sEsUI
+var GetStaticMapResponse_PricingBucket = &sOM7p
 
-var GetStyleDescriptorRequest = &sGetStyleDescriptorRequest
-var GetStyleDescriptorRequest_Style = &sGetStyleDescriptorRequest_Style
-var GetStyleDescriptorRequest_ColorScheme = &sGetStyleDescriptorRequest_ColorScheme
-var GetStyleDescriptorRequest_PoliticalView = &sGetStyleDescriptorRequest_PoliticalView
-var GetStyleDescriptorRequest_Terrain = &sGetStyleDescriptorRequest_Terrain
-var GetStyleDescriptorRequest_ContourDensity = &sGetStyleDescriptorRequest_ContourDensity
-var GetStyleDescriptorRequest_Traffic = &sGetStyleDescriptorRequest_Traffic
-var GetStyleDescriptorRequest_TravelModes = &sGetStyleDescriptorRequest_TravelModes
-var GetStyleDescriptorRequest_Buildings = &sGetStyleDescriptorRequest_Buildings
-var GetStyleDescriptorRequest_PoiDensity = &sGetStyleDescriptorRequest_PoiDensity
-var GetStyleDescriptorRequest_PoiCategories = &sGetStyleDescriptorRequest_PoiCategories
-var GetStyleDescriptorRequest_Key = &sGetStyleDescriptorRequest_Key
+var GetStyleDescriptorRequest = &seLCH
+var GetStyleDescriptorRequest_Style = &sfcjV
+var GetStyleDescriptorRequest_ColorScheme = &sJ8Yy
+var GetStyleDescriptorRequest_PoliticalView = &sZ6Dg
+var GetStyleDescriptorRequest_Terrain = &swTQV
+var GetStyleDescriptorRequest_ContourDensity = &saodX
+var GetStyleDescriptorRequest_Traffic = &srx2Z
+var GetStyleDescriptorRequest_TravelModes = &sXb4G
+var GetStyleDescriptorRequest_Buildings = &sW4n3
+var GetStyleDescriptorRequest_PoiDensity = &s6eS6
+var GetStyleDescriptorRequest_PoiCategories = &sq36B
+var GetStyleDescriptorRequest_Key = &slzGA
 
-var GetStyleDescriptorResponse = &sGetStyleDescriptorResponse
-var GetStyleDescriptorResponse_Blob = &sGetStyleDescriptorResponse_Blob
-var GetStyleDescriptorResponse_ContentType = &sGetStyleDescriptorResponse_ContentType
-var GetStyleDescriptorResponse_CacheControl = &sGetStyleDescriptorResponse_CacheControl
-var GetStyleDescriptorResponse_ETag = &sGetStyleDescriptorResponse_ETag
+var GetStyleDescriptorResponse = &sTWR6
+var GetStyleDescriptorResponse_Blob = &srjVn
+var GetStyleDescriptorResponse_ContentType = &seVIn
+var GetStyleDescriptorResponse_CacheControl = &slbVj
+var GetStyleDescriptorResponse_ETag = &ss0Ri
 
-var GetTileRequest = &sGetTileRequest
-var GetTileRequest_AdditionalFeatures = &sGetTileRequest_AdditionalFeatures
-var GetTileRequest_Tileset = &sGetTileRequest_Tileset
-var GetTileRequest_Z = &sGetTileRequest_Z
-var GetTileRequest_X = &sGetTileRequest_X
-var GetTileRequest_Y = &sGetTileRequest_Y
-var GetTileRequest_Key = &sGetTileRequest_Key
+var GetTileRequest = &sv3oI
+var GetTileRequest_AdditionalFeatures = &sGUSX
+var GetTileRequest_Tileset = &sUQ0o
+var GetTileRequest_Z = &s4WC2
+var GetTileRequest_X = &szpkn
+var GetTileRequest_Y = &sbH9l
+var GetTileRequest_Key = &sDgG2
 
-var GetTileResponse = &sGetTileResponse
-var GetTileResponse_Blob = &sGetTileResponse_Blob
-var GetTileResponse_ContentType = &sGetTileResponse_ContentType
-var GetTileResponse_CacheControl = &sGetTileResponse_CacheControl
-var GetTileResponse_ETag = &sGetTileResponse_ETag
-var GetTileResponse_PricingBucket = &sGetTileResponse_PricingBucket
+var GetTileResponse = &senym
+var GetTileResponse_Blob = &scYtL
+var GetTileResponse_ContentType = &sgiWr
+var GetTileResponse_CacheControl = &saySh
+var GetTileResponse_ETag = &semkW
+var GetTileResponse_PricingBucket = &sw4To
 
-var MapsService = &smithy.ServiceSchema{Schema: &s_MapsService, Version: "2020-11-19"}
+var MapsService = &smithy.ServiceSchema{Schema: &sLfcy, Version: "2020-11-19"}

@@ -7,4507 +7,3793 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateBatchInferenceJob                                       smithy.SchemaExtensions
-	eCreateBatchSegmentJob                                         smithy.SchemaExtensions
-	eCreateCampaign                                                smithy.SchemaExtensions
-	eCreateDataDeletionJob                                         smithy.SchemaExtensions
-	eCreateDataset                                                 smithy.SchemaExtensions
-	eCreateDatasetExportJob                                        smithy.SchemaExtensions
-	eCreateDatasetGroup                                            smithy.SchemaExtensions
-	eCreateDatasetImportJob                                        smithy.SchemaExtensions
-	eCreateEventTracker                                            smithy.SchemaExtensions
-	eCreateFilter                                                  smithy.SchemaExtensions
-	eCreateMetricAttribution                                       smithy.SchemaExtensions
-	eCreateRecommender                                             smithy.SchemaExtensions
-	eCreateSchema                                                  smithy.SchemaExtensions
-	eCreateSolution                                                smithy.SchemaExtensions
-	eCreateSolutionVersion                                         smithy.SchemaExtensions
-	eDeleteCampaign                                                smithy.SchemaExtensions
-	eDeleteDataset                                                 smithy.SchemaExtensions
-	eDeleteDatasetGroup                                            smithy.SchemaExtensions
-	eDeleteEventTracker                                            smithy.SchemaExtensions
-	eDeleteFilter                                                  smithy.SchemaExtensions
-	eDeleteMetricAttribution                                       smithy.SchemaExtensions
-	eDeleteRecommender                                             smithy.SchemaExtensions
-	eDeleteSchema                                                  smithy.SchemaExtensions
-	eDeleteSolution                                                smithy.SchemaExtensions
-	eDescribeAlgorithm                                             smithy.SchemaExtensions
-	eDescribeBatchInferenceJob                                     smithy.SchemaExtensions
-	eDescribeBatchSegmentJob                                       smithy.SchemaExtensions
-	eDescribeCampaign                                              smithy.SchemaExtensions
-	eDescribeDataDeletionJob                                       smithy.SchemaExtensions
-	eDescribeDataset                                               smithy.SchemaExtensions
-	eDescribeDatasetExportJob                                      smithy.SchemaExtensions
-	eDescribeDatasetGroup                                          smithy.SchemaExtensions
-	eDescribeDatasetImportJob                                      smithy.SchemaExtensions
-	eDescribeEventTracker                                          smithy.SchemaExtensions
-	eDescribeFeatureTransformation                                 smithy.SchemaExtensions
-	eDescribeFilter                                                smithy.SchemaExtensions
-	eDescribeMetricAttribution                                     smithy.SchemaExtensions
-	eDescribeRecipe                                                smithy.SchemaExtensions
-	eDescribeRecommender                                           smithy.SchemaExtensions
-	eDescribeSchema                                                smithy.SchemaExtensions
-	eDescribeSolution                                              smithy.SchemaExtensions
-	eDescribeSolutionVersion                                       smithy.SchemaExtensions
-	eGetSolutionMetrics                                            smithy.SchemaExtensions
-	eListBatchInferenceJobs                                        smithy.SchemaExtensions
-	eListBatchSegmentJobs                                          smithy.SchemaExtensions
-	eListCampaigns                                                 smithy.SchemaExtensions
-	eListDataDeletionJobs                                          smithy.SchemaExtensions
-	eListDatasetExportJobs                                         smithy.SchemaExtensions
-	eListDatasetGroups                                             smithy.SchemaExtensions
-	eListDatasetImportJobs                                         smithy.SchemaExtensions
-	eListDatasets                                                  smithy.SchemaExtensions
-	eListEventTrackers                                             smithy.SchemaExtensions
-	eListFilters                                                   smithy.SchemaExtensions
-	eListMetricAttributionMetrics                                  smithy.SchemaExtensions
-	eListMetricAttributions                                        smithy.SchemaExtensions
-	eListRecipes                                                   smithy.SchemaExtensions
-	eListRecommenders                                              smithy.SchemaExtensions
-	eListSchemas                                                   smithy.SchemaExtensions
-	eListSolutions                                                 smithy.SchemaExtensions
-	eListSolutionVersions                                          smithy.SchemaExtensions
-	eListTagsForResource                                           smithy.SchemaExtensions
-	eStartRecommender                                              smithy.SchemaExtensions
-	eStopRecommender                                               smithy.SchemaExtensions
-	eStopSolutionVersionCreation                                   smithy.SchemaExtensions
-	eTagResource                                                   smithy.SchemaExtensions
-	eUntagResource                                                 smithy.SchemaExtensions
-	eUpdateCampaign                                                smithy.SchemaExtensions
-	eUpdateDataset                                                 smithy.SchemaExtensions
-	eUpdateMetricAttribution                                       smithy.SchemaExtensions
-	eUpdateRecommender                                             smithy.SchemaExtensions
-	eUpdateSolution                                                smithy.SchemaExtensions
-	e_AmazonPersonalize                                            smithy.SchemaExtensions
-	e_AccountId                                                    smithy.SchemaExtensions
-	eAlgorithm                                                     smithy.SchemaExtensions
-	eAlgorithm_name                                                smithy.SchemaExtensions
-	eAlgorithm_algorithmArn                                        smithy.SchemaExtensions
-	eAlgorithm_algorithmImage                                      smithy.SchemaExtensions
-	eAlgorithm_defaultHyperParameters                              smithy.SchemaExtensions
-	eAlgorithm_defaultHyperParameterRanges                         smithy.SchemaExtensions
-	eAlgorithm_defaultResourceConfig                               smithy.SchemaExtensions
-	eAlgorithm_trainingInputMode                                   smithy.SchemaExtensions
-	eAlgorithm_roleArn                                             smithy.SchemaExtensions
-	eAlgorithm_creationDateTime                                    smithy.SchemaExtensions
-	eAlgorithm_lastUpdatedDateTime                                 smithy.SchemaExtensions
-	eAlgorithmImage                                                smithy.SchemaExtensions
-	eAlgorithmImage_name                                           smithy.SchemaExtensions
-	eAlgorithmImage_dockerURI                                      smithy.SchemaExtensions
-	e_Arn                                                          smithy.SchemaExtensions
-	e_ArnList                                                      smithy.SchemaExtensions
-	e_ArnList_member                                               smithy.SchemaExtensions
-	eAutoMLConfig                                                  smithy.SchemaExtensions
-	eAutoMLConfig_metricName                                       smithy.SchemaExtensions
-	eAutoMLConfig_recipeList                                       smithy.SchemaExtensions
-	eAutoMLResult                                                  smithy.SchemaExtensions
-	eAutoMLResult_bestRecipeArn                                    smithy.SchemaExtensions
-	eAutoTrainingConfig                                            smithy.SchemaExtensions
-	eAutoTrainingConfig_schedulingExpression                       smithy.SchemaExtensions
-	e_AvroSchema                                                   smithy.SchemaExtensions
-	eBatchInferenceJob                                             smithy.SchemaExtensions
-	eBatchInferenceJob_jobName                                     smithy.SchemaExtensions
-	eBatchInferenceJob_batchInferenceJobArn                        smithy.SchemaExtensions
-	eBatchInferenceJob_filterArn                                   smithy.SchemaExtensions
-	eBatchInferenceJob_failureReason                               smithy.SchemaExtensions
-	eBatchInferenceJob_solutionVersionArn                          smithy.SchemaExtensions
-	eBatchInferenceJob_numResults                                  smithy.SchemaExtensions
-	eBatchInferenceJob_jobInput                                    smithy.SchemaExtensions
-	eBatchInferenceJob_jobOutput                                   smithy.SchemaExtensions
-	eBatchInferenceJob_batchInferenceJobConfig                     smithy.SchemaExtensions
-	eBatchInferenceJob_roleArn                                     smithy.SchemaExtensions
-	eBatchInferenceJob_batchInferenceJobMode                       smithy.SchemaExtensions
-	eBatchInferenceJob_themeGenerationConfig                       smithy.SchemaExtensions
-	eBatchInferenceJob_status                                      smithy.SchemaExtensions
-	eBatchInferenceJob_creationDateTime                            smithy.SchemaExtensions
-	eBatchInferenceJob_lastUpdatedDateTime                         smithy.SchemaExtensions
-	eBatchInferenceJobConfig                                       smithy.SchemaExtensions
-	eBatchInferenceJobConfig_itemExplorationConfig                 smithy.SchemaExtensions
-	eBatchInferenceJobConfig_rankingInfluence                      smithy.SchemaExtensions
-	eBatchInferenceJobInput                                        smithy.SchemaExtensions
-	eBatchInferenceJobInput_s3DataSource                           smithy.SchemaExtensions
-	eBatchInferenceJobMode                                         smithy.SchemaExtensions
-	eBatchInferenceJobMode_BATCH_INFERENCE                         smithy.SchemaExtensions
-	eBatchInferenceJobMode_THEME_GENERATION                        smithy.SchemaExtensions
-	eBatchInferenceJobOutput                                       smithy.SchemaExtensions
-	eBatchInferenceJobOutput_s3DataDestination                     smithy.SchemaExtensions
-	e_BatchInferenceJobs                                           smithy.SchemaExtensions
-	e_BatchInferenceJobs_member                                    smithy.SchemaExtensions
-	eBatchInferenceJobSummary                                      smithy.SchemaExtensions
-	eBatchInferenceJobSummary_batchInferenceJobArn                 smithy.SchemaExtensions
-	eBatchInferenceJobSummary_jobName                              smithy.SchemaExtensions
-	eBatchInferenceJobSummary_status                               smithy.SchemaExtensions
-	eBatchInferenceJobSummary_creationDateTime                     smithy.SchemaExtensions
-	eBatchInferenceJobSummary_lastUpdatedDateTime                  smithy.SchemaExtensions
-	eBatchInferenceJobSummary_failureReason                        smithy.SchemaExtensions
-	eBatchInferenceJobSummary_solutionVersionArn                   smithy.SchemaExtensions
-	eBatchInferenceJobSummary_batchInferenceJobMode                smithy.SchemaExtensions
-	eBatchSegmentJob                                               smithy.SchemaExtensions
-	eBatchSegmentJob_jobName                                       smithy.SchemaExtensions
-	eBatchSegmentJob_batchSegmentJobArn                            smithy.SchemaExtensions
-	eBatchSegmentJob_filterArn                                     smithy.SchemaExtensions
-	eBatchSegmentJob_failureReason                                 smithy.SchemaExtensions
-	eBatchSegmentJob_solutionVersionArn                            smithy.SchemaExtensions
-	eBatchSegmentJob_numResults                                    smithy.SchemaExtensions
-	eBatchSegmentJob_jobInput                                      smithy.SchemaExtensions
-	eBatchSegmentJob_jobOutput                                     smithy.SchemaExtensions
-	eBatchSegmentJob_roleArn                                       smithy.SchemaExtensions
-	eBatchSegmentJob_status                                        smithy.SchemaExtensions
-	eBatchSegmentJob_creationDateTime                              smithy.SchemaExtensions
-	eBatchSegmentJob_lastUpdatedDateTime                           smithy.SchemaExtensions
-	eBatchSegmentJobInput                                          smithy.SchemaExtensions
-	eBatchSegmentJobInput_s3DataSource                             smithy.SchemaExtensions
-	eBatchSegmentJobOutput                                         smithy.SchemaExtensions
-	eBatchSegmentJobOutput_s3DataDestination                       smithy.SchemaExtensions
-	e_BatchSegmentJobs                                             smithy.SchemaExtensions
-	e_BatchSegmentJobs_member                                      smithy.SchemaExtensions
-	eBatchSegmentJobSummary                                        smithy.SchemaExtensions
-	eBatchSegmentJobSummary_batchSegmentJobArn                     smithy.SchemaExtensions
-	eBatchSegmentJobSummary_jobName                                smithy.SchemaExtensions
-	eBatchSegmentJobSummary_status                                 smithy.SchemaExtensions
-	eBatchSegmentJobSummary_creationDateTime                       smithy.SchemaExtensions
-	eBatchSegmentJobSummary_lastUpdatedDateTime                    smithy.SchemaExtensions
-	eBatchSegmentJobSummary_failureReason                          smithy.SchemaExtensions
-	eBatchSegmentJobSummary_solutionVersionArn                     smithy.SchemaExtensions
-	e_Boolean                                                      smithy.SchemaExtensions
-	eCampaign                                                      smithy.SchemaExtensions
-	eCampaign_name                                                 smithy.SchemaExtensions
-	eCampaign_campaignArn                                          smithy.SchemaExtensions
-	eCampaign_solutionVersionArn                                   smithy.SchemaExtensions
-	eCampaign_minProvisionedTPS                                    smithy.SchemaExtensions
-	eCampaign_campaignConfig                                       smithy.SchemaExtensions
-	eCampaign_status                                               smithy.SchemaExtensions
-	eCampaign_failureReason                                        smithy.SchemaExtensions
-	eCampaign_creationDateTime                                     smithy.SchemaExtensions
-	eCampaign_lastUpdatedDateTime                                  smithy.SchemaExtensions
-	eCampaign_latestCampaignUpdate                                 smithy.SchemaExtensions
-	eCampaignConfig                                                smithy.SchemaExtensions
-	eCampaignConfig_itemExplorationConfig                          smithy.SchemaExtensions
-	eCampaignConfig_enableMetadataWithRecommendations              smithy.SchemaExtensions
-	eCampaignConfig_syncWithLatestSolutionVersion                  smithy.SchemaExtensions
-	eCampaignConfig_rankingInfluence                               smithy.SchemaExtensions
-	e_Campaigns                                                    smithy.SchemaExtensions
-	e_Campaigns_member                                             smithy.SchemaExtensions
-	eCampaignSummary                                               smithy.SchemaExtensions
-	eCampaignSummary_name                                          smithy.SchemaExtensions
-	eCampaignSummary_campaignArn                                   smithy.SchemaExtensions
-	eCampaignSummary_status                                        smithy.SchemaExtensions
-	eCampaignSummary_creationDateTime                              smithy.SchemaExtensions
-	eCampaignSummary_lastUpdatedDateTime                           smithy.SchemaExtensions
-	eCampaignSummary_failureReason                                 smithy.SchemaExtensions
-	eCampaignUpdateSummary                                         smithy.SchemaExtensions
-	eCampaignUpdateSummary_solutionVersionArn                      smithy.SchemaExtensions
-	eCampaignUpdateSummary_minProvisionedTPS                       smithy.SchemaExtensions
-	eCampaignUpdateSummary_campaignConfig                          smithy.SchemaExtensions
-	eCampaignUpdateSummary_status                                  smithy.SchemaExtensions
-	eCampaignUpdateSummary_failureReason                           smithy.SchemaExtensions
-	eCampaignUpdateSummary_creationDateTime                        smithy.SchemaExtensions
-	eCampaignUpdateSummary_lastUpdatedDateTime                     smithy.SchemaExtensions
-	eCategoricalHyperParameterRange                                smithy.SchemaExtensions
-	eCategoricalHyperParameterRange_name                           smithy.SchemaExtensions
-	eCategoricalHyperParameterRange_values                         smithy.SchemaExtensions
-	e_CategoricalHyperParameterRanges                              smithy.SchemaExtensions
-	e_CategoricalHyperParameterRanges_member                       smithy.SchemaExtensions
-	e_CategoricalValue                                             smithy.SchemaExtensions
-	e_CategoricalValues                                            smithy.SchemaExtensions
-	e_CategoricalValues_member                                     smithy.SchemaExtensions
-	e_ColumnName                                                   smithy.SchemaExtensions
-	e_ColumnNamesList                                              smithy.SchemaExtensions
-	e_ColumnNamesList_member                                       smithy.SchemaExtensions
-	eContinuousHyperParameterRange                                 smithy.SchemaExtensions
-	eContinuousHyperParameterRange_name                            smithy.SchemaExtensions
-	eContinuousHyperParameterRange_minValue                        smithy.SchemaExtensions
-	eContinuousHyperParameterRange_maxValue                        smithy.SchemaExtensions
-	e_ContinuousHyperParameterRanges                               smithy.SchemaExtensions
-	e_ContinuousHyperParameterRanges_member                        smithy.SchemaExtensions
-	e_ContinuousMaxValue                                           smithy.SchemaExtensions
-	e_ContinuousMinValue                                           smithy.SchemaExtensions
-	eDataDeletionJob                                               smithy.SchemaExtensions
-	eDataDeletionJob_jobName                                       smithy.SchemaExtensions
-	eDataDeletionJob_dataDeletionJobArn                            smithy.SchemaExtensions
-	eDataDeletionJob_datasetGroupArn                               smithy.SchemaExtensions
-	eDataDeletionJob_dataSource                                    smithy.SchemaExtensions
-	eDataDeletionJob_roleArn                                       smithy.SchemaExtensions
-	eDataDeletionJob_status                                        smithy.SchemaExtensions
-	eDataDeletionJob_numDeleted                                    smithy.SchemaExtensions
-	eDataDeletionJob_creationDateTime                              smithy.SchemaExtensions
-	eDataDeletionJob_lastUpdatedDateTime                           smithy.SchemaExtensions
-	eDataDeletionJob_failureReason                                 smithy.SchemaExtensions
-	e_DataDeletionJobs                                             smithy.SchemaExtensions
-	e_DataDeletionJobs_member                                      smithy.SchemaExtensions
-	eDataDeletionJobSummary                                        smithy.SchemaExtensions
-	eDataDeletionJobSummary_dataDeletionJobArn                     smithy.SchemaExtensions
-	eDataDeletionJobSummary_datasetGroupArn                        smithy.SchemaExtensions
-	eDataDeletionJobSummary_jobName                                smithy.SchemaExtensions
-	eDataDeletionJobSummary_status                                 smithy.SchemaExtensions
-	eDataDeletionJobSummary_creationDateTime                       smithy.SchemaExtensions
-	eDataDeletionJobSummary_lastUpdatedDateTime                    smithy.SchemaExtensions
-	eDataDeletionJobSummary_failureReason                          smithy.SchemaExtensions
-	eDataset                                                       smithy.SchemaExtensions
-	eDataset_name                                                  smithy.SchemaExtensions
-	eDataset_datasetArn                                            smithy.SchemaExtensions
-	eDataset_datasetGroupArn                                       smithy.SchemaExtensions
-	eDataset_datasetType                                           smithy.SchemaExtensions
-	eDataset_schemaArn                                             smithy.SchemaExtensions
-	eDataset_status                                                smithy.SchemaExtensions
-	eDataset_creationDateTime                                      smithy.SchemaExtensions
-	eDataset_lastUpdatedDateTime                                   smithy.SchemaExtensions
-	eDataset_latestDatasetUpdate                                   smithy.SchemaExtensions
-	eDataset_trackingId                                            smithy.SchemaExtensions
-	eDatasetExportJob                                              smithy.SchemaExtensions
-	eDatasetExportJob_jobName                                      smithy.SchemaExtensions
-	eDatasetExportJob_datasetExportJobArn                          smithy.SchemaExtensions
-	eDatasetExportJob_datasetArn                                   smithy.SchemaExtensions
-	eDatasetExportJob_ingestionMode                                smithy.SchemaExtensions
-	eDatasetExportJob_roleArn                                      smithy.SchemaExtensions
-	eDatasetExportJob_status                                       smithy.SchemaExtensions
-	eDatasetExportJob_jobOutput                                    smithy.SchemaExtensions
-	eDatasetExportJob_creationDateTime                             smithy.SchemaExtensions
-	eDatasetExportJob_lastUpdatedDateTime                          smithy.SchemaExtensions
-	eDatasetExportJob_failureReason                                smithy.SchemaExtensions
-	eDatasetExportJobOutput                                        smithy.SchemaExtensions
-	eDatasetExportJobOutput_s3DataDestination                      smithy.SchemaExtensions
-	e_DatasetExportJobs                                            smithy.SchemaExtensions
-	e_DatasetExportJobs_member                                     smithy.SchemaExtensions
-	eDatasetExportJobSummary                                       smithy.SchemaExtensions
-	eDatasetExportJobSummary_datasetExportJobArn                   smithy.SchemaExtensions
-	eDatasetExportJobSummary_jobName                               smithy.SchemaExtensions
-	eDatasetExportJobSummary_status                                smithy.SchemaExtensions
-	eDatasetExportJobSummary_creationDateTime                      smithy.SchemaExtensions
-	eDatasetExportJobSummary_lastUpdatedDateTime                   smithy.SchemaExtensions
-	eDatasetExportJobSummary_failureReason                         smithy.SchemaExtensions
-	eDatasetGroup                                                  smithy.SchemaExtensions
-	eDatasetGroup_name                                             smithy.SchemaExtensions
-	eDatasetGroup_datasetGroupArn                                  smithy.SchemaExtensions
-	eDatasetGroup_status                                           smithy.SchemaExtensions
-	eDatasetGroup_roleArn                                          smithy.SchemaExtensions
-	eDatasetGroup_kmsKeyArn                                        smithy.SchemaExtensions
-	eDatasetGroup_creationDateTime                                 smithy.SchemaExtensions
-	eDatasetGroup_lastUpdatedDateTime                              smithy.SchemaExtensions
-	eDatasetGroup_failureReason                                    smithy.SchemaExtensions
-	eDatasetGroup_domain                                           smithy.SchemaExtensions
-	e_DatasetGroups                                                smithy.SchemaExtensions
-	e_DatasetGroups_member                                         smithy.SchemaExtensions
-	eDatasetGroupSummary                                           smithy.SchemaExtensions
-	eDatasetGroupSummary_name                                      smithy.SchemaExtensions
-	eDatasetGroupSummary_datasetGroupArn                           smithy.SchemaExtensions
-	eDatasetGroupSummary_status                                    smithy.SchemaExtensions
-	eDatasetGroupSummary_creationDateTime                          smithy.SchemaExtensions
-	eDatasetGroupSummary_lastUpdatedDateTime                       smithy.SchemaExtensions
-	eDatasetGroupSummary_failureReason                             smithy.SchemaExtensions
-	eDatasetGroupSummary_domain                                    smithy.SchemaExtensions
-	eDatasetImportJob                                              smithy.SchemaExtensions
-	eDatasetImportJob_jobName                                      smithy.SchemaExtensions
-	eDatasetImportJob_datasetImportJobArn                          smithy.SchemaExtensions
-	eDatasetImportJob_datasetArn                                   smithy.SchemaExtensions
-	eDatasetImportJob_dataSource                                   smithy.SchemaExtensions
-	eDatasetImportJob_roleArn                                      smithy.SchemaExtensions
-	eDatasetImportJob_status                                       smithy.SchemaExtensions
-	eDatasetImportJob_creationDateTime                             smithy.SchemaExtensions
-	eDatasetImportJob_lastUpdatedDateTime                          smithy.SchemaExtensions
-	eDatasetImportJob_failureReason                                smithy.SchemaExtensions
-	eDatasetImportJob_importMode                                   smithy.SchemaExtensions
-	eDatasetImportJob_publishAttributionMetricsToS3                smithy.SchemaExtensions
-	e_DatasetImportJobs                                            smithy.SchemaExtensions
-	e_DatasetImportJobs_member                                     smithy.SchemaExtensions
-	eDatasetImportJobSummary                                       smithy.SchemaExtensions
-	eDatasetImportJobSummary_datasetImportJobArn                   smithy.SchemaExtensions
-	eDatasetImportJobSummary_jobName                               smithy.SchemaExtensions
-	eDatasetImportJobSummary_status                                smithy.SchemaExtensions
-	eDatasetImportJobSummary_creationDateTime                      smithy.SchemaExtensions
-	eDatasetImportJobSummary_lastUpdatedDateTime                   smithy.SchemaExtensions
-	eDatasetImportJobSummary_failureReason                         smithy.SchemaExtensions
-	eDatasetImportJobSummary_importMode                            smithy.SchemaExtensions
-	e_Datasets                                                     smithy.SchemaExtensions
-	e_Datasets_member                                              smithy.SchemaExtensions
-	eDatasetSchema                                                 smithy.SchemaExtensions
-	eDatasetSchema_name                                            smithy.SchemaExtensions
-	eDatasetSchema_schemaArn                                       smithy.SchemaExtensions
-	eDatasetSchema_schema                                          smithy.SchemaExtensions
-	eDatasetSchema_creationDateTime                                smithy.SchemaExtensions
-	eDatasetSchema_lastUpdatedDateTime                             smithy.SchemaExtensions
-	eDatasetSchema_domain                                          smithy.SchemaExtensions
-	eDatasetSchemaSummary                                          smithy.SchemaExtensions
-	eDatasetSchemaSummary_name                                     smithy.SchemaExtensions
-	eDatasetSchemaSummary_schemaArn                                smithy.SchemaExtensions
-	eDatasetSchemaSummary_creationDateTime                         smithy.SchemaExtensions
-	eDatasetSchemaSummary_lastUpdatedDateTime                      smithy.SchemaExtensions
-	eDatasetSchemaSummary_domain                                   smithy.SchemaExtensions
-	eDatasetSummary                                                smithy.SchemaExtensions
-	eDatasetSummary_name                                           smithy.SchemaExtensions
-	eDatasetSummary_datasetArn                                     smithy.SchemaExtensions
-	eDatasetSummary_datasetType                                    smithy.SchemaExtensions
-	eDatasetSummary_status                                         smithy.SchemaExtensions
-	eDatasetSummary_creationDateTime                               smithy.SchemaExtensions
-	eDatasetSummary_lastUpdatedDateTime                            smithy.SchemaExtensions
-	e_DatasetType                                                  smithy.SchemaExtensions
-	eDatasetUpdateSummary                                          smithy.SchemaExtensions
-	eDatasetUpdateSummary_schemaArn                                smithy.SchemaExtensions
-	eDatasetUpdateSummary_status                                   smithy.SchemaExtensions
-	eDatasetUpdateSummary_failureReason                            smithy.SchemaExtensions
-	eDatasetUpdateSummary_creationDateTime                         smithy.SchemaExtensions
-	eDatasetUpdateSummary_lastUpdatedDateTime                      smithy.SchemaExtensions
-	eDataSource                                                    smithy.SchemaExtensions
-	eDataSource_dataLocation                                       smithy.SchemaExtensions
-	e_Date                                                         smithy.SchemaExtensions
-	eDefaultCategoricalHyperParameterRange                         smithy.SchemaExtensions
-	eDefaultCategoricalHyperParameterRange_name                    smithy.SchemaExtensions
-	eDefaultCategoricalHyperParameterRange_values                  smithy.SchemaExtensions
-	eDefaultCategoricalHyperParameterRange_isTunable               smithy.SchemaExtensions
-	e_DefaultCategoricalHyperParameterRanges                       smithy.SchemaExtensions
-	e_DefaultCategoricalHyperParameterRanges_member                smithy.SchemaExtensions
-	eDefaultContinuousHyperParameterRange                          smithy.SchemaExtensions
-	eDefaultContinuousHyperParameterRange_name                     smithy.SchemaExtensions
-	eDefaultContinuousHyperParameterRange_minValue                 smithy.SchemaExtensions
-	eDefaultContinuousHyperParameterRange_maxValue                 smithy.SchemaExtensions
-	eDefaultContinuousHyperParameterRange_isTunable                smithy.SchemaExtensions
-	e_DefaultContinuousHyperParameterRanges                        smithy.SchemaExtensions
-	e_DefaultContinuousHyperParameterRanges_member                 smithy.SchemaExtensions
-	eDefaultHyperParameterRanges                                   smithy.SchemaExtensions
-	eDefaultHyperParameterRanges_integerHyperParameterRanges       smithy.SchemaExtensions
-	eDefaultHyperParameterRanges_continuousHyperParameterRanges    smithy.SchemaExtensions
-	eDefaultHyperParameterRanges_categoricalHyperParameterRanges   smithy.SchemaExtensions
-	eDefaultIntegerHyperParameterRange                             smithy.SchemaExtensions
-	eDefaultIntegerHyperParameterRange_name                        smithy.SchemaExtensions
-	eDefaultIntegerHyperParameterRange_minValue                    smithy.SchemaExtensions
-	eDefaultIntegerHyperParameterRange_maxValue                    smithy.SchemaExtensions
-	eDefaultIntegerHyperParameterRange_isTunable                   smithy.SchemaExtensions
-	e_DefaultIntegerHyperParameterRanges                           smithy.SchemaExtensions
-	e_DefaultIntegerHyperParameterRanges_member                    smithy.SchemaExtensions
-	e_Description                                                  smithy.SchemaExtensions
-	e_DockerURI                                                    smithy.SchemaExtensions
-	eDomain                                                        smithy.SchemaExtensions
-	eDomain_ECOMMERCE                                              smithy.SchemaExtensions
-	eDomain_VIDEO_ON_DEMAND                                        smithy.SchemaExtensions
-	e_ErrorMessage                                                 smithy.SchemaExtensions
-	eEventParameters                                               smithy.SchemaExtensions
-	eEventParameters_eventType                                     smithy.SchemaExtensions
-	eEventParameters_eventValueThreshold                           smithy.SchemaExtensions
-	eEventParameters_weight                                        smithy.SchemaExtensions
-	e_EventParametersList                                          smithy.SchemaExtensions
-	e_EventParametersList_member                                   smithy.SchemaExtensions
-	eEventsConfig                                                  smithy.SchemaExtensions
-	eEventsConfig_eventParametersList                              smithy.SchemaExtensions
-	eEventTracker                                                  smithy.SchemaExtensions
-	eEventTracker_name                                             smithy.SchemaExtensions
-	eEventTracker_eventTrackerArn                                  smithy.SchemaExtensions
-	eEventTracker_accountId                                        smithy.SchemaExtensions
-	eEventTracker_trackingId                                       smithy.SchemaExtensions
-	eEventTracker_datasetGroupArn                                  smithy.SchemaExtensions
-	eEventTracker_status                                           smithy.SchemaExtensions
-	eEventTracker_creationDateTime                                 smithy.SchemaExtensions
-	eEventTracker_lastUpdatedDateTime                              smithy.SchemaExtensions
-	e_EventTrackers                                                smithy.SchemaExtensions
-	e_EventTrackers_member                                         smithy.SchemaExtensions
-	eEventTrackerSummary                                           smithy.SchemaExtensions
-	eEventTrackerSummary_name                                      smithy.SchemaExtensions
-	eEventTrackerSummary_eventTrackerArn                           smithy.SchemaExtensions
-	eEventTrackerSummary_status                                    smithy.SchemaExtensions
-	eEventTrackerSummary_creationDateTime                          smithy.SchemaExtensions
-	eEventTrackerSummary_lastUpdatedDateTime                       smithy.SchemaExtensions
-	e_EventType                                                    smithy.SchemaExtensions
-	e_EventTypeThresholdValue                                      smithy.SchemaExtensions
-	e_EventTypeWeight                                              smithy.SchemaExtensions
-	e_EventValueThreshold                                          smithy.SchemaExtensions
-	e_ExcludedDatasetColumns                                       smithy.SchemaExtensions
-	e_ExcludedDatasetColumns_key                                   smithy.SchemaExtensions
-	e_ExcludedDatasetColumns_value                                 smithy.SchemaExtensions
-	e_FailureReason                                                smithy.SchemaExtensions
-	eFeatureTransformation                                         smithy.SchemaExtensions
-	eFeatureTransformation_name                                    smithy.SchemaExtensions
-	eFeatureTransformation_featureTransformationArn                smithy.SchemaExtensions
-	eFeatureTransformation_defaultParameters                       smithy.SchemaExtensions
-	eFeatureTransformation_creationDateTime                        smithy.SchemaExtensions
-	eFeatureTransformation_lastUpdatedDateTime                     smithy.SchemaExtensions
-	eFeatureTransformation_status                                  smithy.SchemaExtensions
-	e_FeatureTransformationParameters                              smithy.SchemaExtensions
-	e_FeatureTransformationParameters_key                          smithy.SchemaExtensions
-	e_FeatureTransformationParameters_value                        smithy.SchemaExtensions
-	e_FeaturizationParameters                                      smithy.SchemaExtensions
-	e_FeaturizationParameters_key                                  smithy.SchemaExtensions
-	e_FeaturizationParameters_value                                smithy.SchemaExtensions
-	eFieldsForThemeGeneration                                      smithy.SchemaExtensions
-	eFieldsForThemeGeneration_itemName                             smithy.SchemaExtensions
-	eFilter                                                        smithy.SchemaExtensions
-	eFilter_name                                                   smithy.SchemaExtensions
-	eFilter_filterArn                                              smithy.SchemaExtensions
-	eFilter_creationDateTime                                       smithy.SchemaExtensions
-	eFilter_lastUpdatedDateTime                                    smithy.SchemaExtensions
-	eFilter_datasetGroupArn                                        smithy.SchemaExtensions
-	eFilter_failureReason                                          smithy.SchemaExtensions
-	eFilter_filterExpression                                       smithy.SchemaExtensions
-	eFilter_status                                                 smithy.SchemaExtensions
-	e_FilterExpression                                             smithy.SchemaExtensions
-	e_Filters                                                      smithy.SchemaExtensions
-	e_Filters_member                                               smithy.SchemaExtensions
-	eFilterSummary                                                 smithy.SchemaExtensions
-	eFilterSummary_name                                            smithy.SchemaExtensions
-	eFilterSummary_filterArn                                       smithy.SchemaExtensions
-	eFilterSummary_creationDateTime                                smithy.SchemaExtensions
-	eFilterSummary_lastUpdatedDateTime                             smithy.SchemaExtensions
-	eFilterSummary_datasetGroupArn                                 smithy.SchemaExtensions
-	eFilterSummary_failureReason                                   smithy.SchemaExtensions
-	eFilterSummary_status                                          smithy.SchemaExtensions
-	eHPOConfig                                                     smithy.SchemaExtensions
-	eHPOConfig_hpoObjective                                        smithy.SchemaExtensions
-	eHPOConfig_hpoResourceConfig                                   smithy.SchemaExtensions
-	eHPOConfig_algorithmHyperParameterRanges                       smithy.SchemaExtensions
-	eHPOObjective                                                  smithy.SchemaExtensions
-	eHPOObjective_type                                             smithy.SchemaExtensions
-	eHPOObjective_metricName                                       smithy.SchemaExtensions
-	eHPOObjective_metricRegex                                      smithy.SchemaExtensions
-	e_HPOObjectiveType                                             smithy.SchemaExtensions
-	e_HPOResource                                                  smithy.SchemaExtensions
-	eHPOResourceConfig                                             smithy.SchemaExtensions
-	eHPOResourceConfig_maxNumberOfTrainingJobs                     smithy.SchemaExtensions
-	eHPOResourceConfig_maxParallelTrainingJobs                     smithy.SchemaExtensions
-	eHyperParameterRanges                                          smithy.SchemaExtensions
-	eHyperParameterRanges_integerHyperParameterRanges              smithy.SchemaExtensions
-	eHyperParameterRanges_continuousHyperParameterRanges           smithy.SchemaExtensions
-	eHyperParameterRanges_categoricalHyperParameterRanges          smithy.SchemaExtensions
-	e_HyperParameters                                              smithy.SchemaExtensions
-	e_HyperParameters_key                                          smithy.SchemaExtensions
-	e_HyperParameters_value                                        smithy.SchemaExtensions
-	eImportMode                                                    smithy.SchemaExtensions
-	eImportMode_FULL                                               smithy.SchemaExtensions
-	eImportMode_INCREMENTAL                                        smithy.SchemaExtensions
-	e_IncludedDatasetColumns                                       smithy.SchemaExtensions
-	e_IncludedDatasetColumns_key                                   smithy.SchemaExtensions
-	e_IncludedDatasetColumns_value                                 smithy.SchemaExtensions
-	eIngestionMode                                                 smithy.SchemaExtensions
-	eIngestionMode_BULK                                            smithy.SchemaExtensions
-	eIngestionMode_PUT                                             smithy.SchemaExtensions
-	eIngestionMode_ALL                                             smithy.SchemaExtensions
-	e_Integer                                                      smithy.SchemaExtensions
-	eIntegerHyperParameterRange                                    smithy.SchemaExtensions
-	eIntegerHyperParameterRange_name                               smithy.SchemaExtensions
-	eIntegerHyperParameterRange_minValue                           smithy.SchemaExtensions
-	eIntegerHyperParameterRange_maxValue                           smithy.SchemaExtensions
-	e_IntegerHyperParameterRanges                                  smithy.SchemaExtensions
-	e_IntegerHyperParameterRanges_member                           smithy.SchemaExtensions
-	e_IntegerMaxValue                                              smithy.SchemaExtensions
-	e_IntegerMinValue                                              smithy.SchemaExtensions
-	eInvalidInputException                                         smithy.SchemaExtensions
-	eInvalidInputException_message                                 smithy.SchemaExtensions
-	eInvalidNextTokenException                                     smithy.SchemaExtensions
-	eInvalidNextTokenException_message                             smithy.SchemaExtensions
-	e_ItemAttribute                                                smithy.SchemaExtensions
-	e_KmsKeyArn                                                    smithy.SchemaExtensions
-	eLimitExceededException                                        smithy.SchemaExtensions
-	eLimitExceededException_message                                smithy.SchemaExtensions
-	e_MaxResults                                                   smithy.SchemaExtensions
-	eMetricAttribute                                               smithy.SchemaExtensions
-	eMetricAttribute_eventType                                     smithy.SchemaExtensions
-	eMetricAttribute_metricName                                    smithy.SchemaExtensions
-	eMetricAttribute_expression                                    smithy.SchemaExtensions
-	e_MetricAttributes                                             smithy.SchemaExtensions
-	e_MetricAttributes_member                                      smithy.SchemaExtensions
-	e_MetricAttributesNamesList                                    smithy.SchemaExtensions
-	e_MetricAttributesNamesList_member                             smithy.SchemaExtensions
-	eMetricAttribution                                             smithy.SchemaExtensions
-	eMetricAttribution_name                                        smithy.SchemaExtensions
-	eMetricAttribution_metricAttributionArn                        smithy.SchemaExtensions
-	eMetricAttribution_datasetGroupArn                             smithy.SchemaExtensions
-	eMetricAttribution_metricsOutputConfig                         smithy.SchemaExtensions
-	eMetricAttribution_status                                      smithy.SchemaExtensions
-	eMetricAttribution_creationDateTime                            smithy.SchemaExtensions
-	eMetricAttribution_lastUpdatedDateTime                         smithy.SchemaExtensions
-	eMetricAttribution_failureReason                               smithy.SchemaExtensions
-	eMetricAttributionOutput                                       smithy.SchemaExtensions
-	eMetricAttributionOutput_s3DataDestination                     smithy.SchemaExtensions
-	eMetricAttributionOutput_roleArn                               smithy.SchemaExtensions
-	e_MetricAttributions                                           smithy.SchemaExtensions
-	e_MetricAttributions_member                                    smithy.SchemaExtensions
-	eMetricAttributionSummary                                      smithy.SchemaExtensions
-	eMetricAttributionSummary_name                                 smithy.SchemaExtensions
-	eMetricAttributionSummary_metricAttributionArn                 smithy.SchemaExtensions
-	eMetricAttributionSummary_status                               smithy.SchemaExtensions
-	eMetricAttributionSummary_creationDateTime                     smithy.SchemaExtensions
-	eMetricAttributionSummary_lastUpdatedDateTime                  smithy.SchemaExtensions
-	eMetricAttributionSummary_failureReason                        smithy.SchemaExtensions
-	e_MetricExpression                                             smithy.SchemaExtensions
-	e_MetricName                                                   smithy.SchemaExtensions
-	e_MetricRegex                                                  smithy.SchemaExtensions
-	e_Metrics                                                      smithy.SchemaExtensions
-	e_Metrics_key                                                  smithy.SchemaExtensions
-	e_Metrics_value                                                smithy.SchemaExtensions
-	e_MetricValue                                                  smithy.SchemaExtensions
-	e_Name                                                         smithy.SchemaExtensions
-	e_NextToken                                                    smithy.SchemaExtensions
-	e_NumBatchResults                                              smithy.SchemaExtensions
-	eObjectiveSensitivity                                          smithy.SchemaExtensions
-	eObjectiveSensitivity_LOW                                      smithy.SchemaExtensions
-	eObjectiveSensitivity_MEDIUM                                   smithy.SchemaExtensions
-	eObjectiveSensitivity_HIGH                                     smithy.SchemaExtensions
-	eObjectiveSensitivity_OFF                                      smithy.SchemaExtensions
-	eOptimizationObjective                                         smithy.SchemaExtensions
-	eOptimizationObjective_itemAttribute                           smithy.SchemaExtensions
-	eOptimizationObjective_objectiveSensitivity                    smithy.SchemaExtensions
-	e_ParameterName                                                smithy.SchemaExtensions
-	e_ParameterValue                                               smithy.SchemaExtensions
-	e_PerformAutoML                                                smithy.SchemaExtensions
-	e_PerformAutoTraining                                          smithy.SchemaExtensions
-	e_PerformHPO                                                   smithy.SchemaExtensions
-	e_PerformIncrementalUpdate                                     smithy.SchemaExtensions
-	e_RankingInfluence                                             smithy.SchemaExtensions
-	e_RankingInfluence_key                                         smithy.SchemaExtensions
-	e_RankingInfluence_value                                       smithy.SchemaExtensions
-	eRankingInfluenceType                                          smithy.SchemaExtensions
-	eRankingInfluenceType_POPULARITY                               smithy.SchemaExtensions
-	eRankingInfluenceType_FRESHNESS                                smithy.SchemaExtensions
-	e_RankingInfluenceWeight                                       smithy.SchemaExtensions
-	eRecipe                                                        smithy.SchemaExtensions
-	eRecipe_name                                                   smithy.SchemaExtensions
-	eRecipe_recipeArn                                              smithy.SchemaExtensions
-	eRecipe_algorithmArn                                           smithy.SchemaExtensions
-	eRecipe_featureTransformationArn                               smithy.SchemaExtensions
-	eRecipe_status                                                 smithy.SchemaExtensions
-	eRecipe_description                                            smithy.SchemaExtensions
-	eRecipe_creationDateTime                                       smithy.SchemaExtensions
-	eRecipe_recipeType                                             smithy.SchemaExtensions
-	eRecipe_lastUpdatedDateTime                                    smithy.SchemaExtensions
-	eRecipeProvider                                                smithy.SchemaExtensions
-	eRecipeProvider_SERVICE                                        smithy.SchemaExtensions
-	e_Recipes                                                      smithy.SchemaExtensions
-	e_Recipes_member                                               smithy.SchemaExtensions
-	eRecipeSummary                                                 smithy.SchemaExtensions
-	eRecipeSummary_name                                            smithy.SchemaExtensions
-	eRecipeSummary_recipeArn                                       smithy.SchemaExtensions
-	eRecipeSummary_status                                          smithy.SchemaExtensions
-	eRecipeSummary_creationDateTime                                smithy.SchemaExtensions
-	eRecipeSummary_lastUpdatedDateTime                             smithy.SchemaExtensions
-	eRecipeSummary_domain                                          smithy.SchemaExtensions
-	e_RecipeType                                                   smithy.SchemaExtensions
-	eRecommender                                                   smithy.SchemaExtensions
-	eRecommender_recommenderArn                                    smithy.SchemaExtensions
-	eRecommender_datasetGroupArn                                   smithy.SchemaExtensions
-	eRecommender_name                                              smithy.SchemaExtensions
-	eRecommender_recipeArn                                         smithy.SchemaExtensions
-	eRecommender_recommenderConfig                                 smithy.SchemaExtensions
-	eRecommender_creationDateTime                                  smithy.SchemaExtensions
-	eRecommender_lastUpdatedDateTime                               smithy.SchemaExtensions
-	eRecommender_status                                            smithy.SchemaExtensions
-	eRecommender_failureReason                                     smithy.SchemaExtensions
-	eRecommender_latestRecommenderUpdate                           smithy.SchemaExtensions
-	eRecommender_modelMetrics                                      smithy.SchemaExtensions
-	eRecommenderConfig                                             smithy.SchemaExtensions
-	eRecommenderConfig_itemExplorationConfig                       smithy.SchemaExtensions
-	eRecommenderConfig_minRecommendationRequestsPerSecond          smithy.SchemaExtensions
-	eRecommenderConfig_trainingDataConfig                          smithy.SchemaExtensions
-	eRecommenderConfig_enableMetadataWithRecommendations           smithy.SchemaExtensions
-	e_Recommenders                                                 smithy.SchemaExtensions
-	e_Recommenders_member                                          smithy.SchemaExtensions
-	eRecommenderSummary                                            smithy.SchemaExtensions
-	eRecommenderSummary_name                                       smithy.SchemaExtensions
-	eRecommenderSummary_recommenderArn                             smithy.SchemaExtensions
-	eRecommenderSummary_datasetGroupArn                            smithy.SchemaExtensions
-	eRecommenderSummary_recipeArn                                  smithy.SchemaExtensions
-	eRecommenderSummary_recommenderConfig                          smithy.SchemaExtensions
-	eRecommenderSummary_status                                     smithy.SchemaExtensions
-	eRecommenderSummary_creationDateTime                           smithy.SchemaExtensions
-	eRecommenderSummary_lastUpdatedDateTime                        smithy.SchemaExtensions
-	eRecommenderUpdateSummary                                      smithy.SchemaExtensions
-	eRecommenderUpdateSummary_recommenderConfig                    smithy.SchemaExtensions
-	eRecommenderUpdateSummary_creationDateTime                     smithy.SchemaExtensions
-	eRecommenderUpdateSummary_lastUpdatedDateTime                  smithy.SchemaExtensions
-	eRecommenderUpdateSummary_status                               smithy.SchemaExtensions
-	eRecommenderUpdateSummary_failureReason                        smithy.SchemaExtensions
-	eResourceAlreadyExistsException                                smithy.SchemaExtensions
-	eResourceAlreadyExistsException_message                        smithy.SchemaExtensions
-	e_ResourceConfig                                               smithy.SchemaExtensions
-	e_ResourceConfig_key                                           smithy.SchemaExtensions
-	e_ResourceConfig_value                                         smithy.SchemaExtensions
-	eResourceInUseException                                        smithy.SchemaExtensions
-	eResourceInUseException_message                                smithy.SchemaExtensions
-	eResourceNotFoundException                                     smithy.SchemaExtensions
-	eResourceNotFoundException_message                             smithy.SchemaExtensions
-	e_RoleArn                                                      smithy.SchemaExtensions
-	eS3DataConfig                                                  smithy.SchemaExtensions
-	eS3DataConfig_path                                             smithy.SchemaExtensions
-	eS3DataConfig_kmsKeyArn                                        smithy.SchemaExtensions
-	e_S3Location                                                   smithy.SchemaExtensions
-	e_SchedulingExpression                                         smithy.SchemaExtensions
-	e_Schemas                                                      smithy.SchemaExtensions
-	e_Schemas_member                                               smithy.SchemaExtensions
-	eSolution                                                      smithy.SchemaExtensions
-	eSolution_name                                                 smithy.SchemaExtensions
-	eSolution_solutionArn                                          smithy.SchemaExtensions
-	eSolution_performHPO                                           smithy.SchemaExtensions
-	eSolution_performAutoML                                        smithy.SchemaExtensions
-	eSolution_performAutoTraining                                  smithy.SchemaExtensions
-	eSolution_performIncrementalUpdate                             smithy.SchemaExtensions
-	eSolution_recipeArn                                            smithy.SchemaExtensions
-	eSolution_datasetGroupArn                                      smithy.SchemaExtensions
-	eSolution_eventType                                            smithy.SchemaExtensions
-	eSolution_solutionConfig                                       smithy.SchemaExtensions
-	eSolution_autoMLResult                                         smithy.SchemaExtensions
-	eSolution_status                                               smithy.SchemaExtensions
-	eSolution_creationDateTime                                     smithy.SchemaExtensions
-	eSolution_lastUpdatedDateTime                                  smithy.SchemaExtensions
-	eSolution_latestSolutionVersion                                smithy.SchemaExtensions
-	eSolution_latestSolutionUpdate                                 smithy.SchemaExtensions
-	eSolutionConfig                                                smithy.SchemaExtensions
-	eSolutionConfig_eventValueThreshold                            smithy.SchemaExtensions
-	eSolutionConfig_hpoConfig                                      smithy.SchemaExtensions
-	eSolutionConfig_algorithmHyperParameters                       smithy.SchemaExtensions
-	eSolutionConfig_featureTransformationParameters                smithy.SchemaExtensions
-	eSolutionConfig_autoMLConfig                                   smithy.SchemaExtensions
-	eSolutionConfig_eventsConfig                                   smithy.SchemaExtensions
-	eSolutionConfig_optimizationObjective                          smithy.SchemaExtensions
-	eSolutionConfig_trainingDataConfig                             smithy.SchemaExtensions
-	eSolutionConfig_autoTrainingConfig                             smithy.SchemaExtensions
-	e_Solutions                                                    smithy.SchemaExtensions
-	e_Solutions_member                                             smithy.SchemaExtensions
-	eSolutionSummary                                               smithy.SchemaExtensions
-	eSolutionSummary_name                                          smithy.SchemaExtensions
-	eSolutionSummary_solutionArn                                   smithy.SchemaExtensions
-	eSolutionSummary_status                                        smithy.SchemaExtensions
-	eSolutionSummary_creationDateTime                              smithy.SchemaExtensions
-	eSolutionSummary_lastUpdatedDateTime                           smithy.SchemaExtensions
-	eSolutionSummary_recipeArn                                     smithy.SchemaExtensions
-	eSolutionUpdateConfig                                          smithy.SchemaExtensions
-	eSolutionUpdateConfig_autoTrainingConfig                       smithy.SchemaExtensions
-	eSolutionUpdateConfig_eventsConfig                             smithy.SchemaExtensions
-	eSolutionUpdateSummary                                         smithy.SchemaExtensions
-	eSolutionUpdateSummary_solutionUpdateConfig                    smithy.SchemaExtensions
-	eSolutionUpdateSummary_status                                  smithy.SchemaExtensions
-	eSolutionUpdateSummary_performAutoTraining                     smithy.SchemaExtensions
-	eSolutionUpdateSummary_performIncrementalUpdate                smithy.SchemaExtensions
-	eSolutionUpdateSummary_creationDateTime                        smithy.SchemaExtensions
-	eSolutionUpdateSummary_lastUpdatedDateTime                     smithy.SchemaExtensions
-	eSolutionUpdateSummary_failureReason                           smithy.SchemaExtensions
-	eSolutionVersion                                               smithy.SchemaExtensions
-	eSolutionVersion_name                                          smithy.SchemaExtensions
-	eSolutionVersion_solutionVersionArn                            smithy.SchemaExtensions
-	eSolutionVersion_solutionArn                                   smithy.SchemaExtensions
-	eSolutionVersion_performHPO                                    smithy.SchemaExtensions
-	eSolutionVersion_performAutoML                                 smithy.SchemaExtensions
-	eSolutionVersion_performIncrementalUpdate                      smithy.SchemaExtensions
-	eSolutionVersion_recipeArn                                     smithy.SchemaExtensions
-	eSolutionVersion_eventType                                     smithy.SchemaExtensions
-	eSolutionVersion_datasetGroupArn                               smithy.SchemaExtensions
-	eSolutionVersion_solutionConfig                                smithy.SchemaExtensions
-	eSolutionVersion_trainingHours                                 smithy.SchemaExtensions
-	eSolutionVersion_trainingMode                                  smithy.SchemaExtensions
-	eSolutionVersion_tunedHPOParams                                smithy.SchemaExtensions
-	eSolutionVersion_status                                        smithy.SchemaExtensions
-	eSolutionVersion_failureReason                                 smithy.SchemaExtensions
-	eSolutionVersion_creationDateTime                              smithy.SchemaExtensions
-	eSolutionVersion_lastUpdatedDateTime                           smithy.SchemaExtensions
-	eSolutionVersion_trainingType                                  smithy.SchemaExtensions
-	e_SolutionVersions                                             smithy.SchemaExtensions
-	e_SolutionVersions_member                                      smithy.SchemaExtensions
-	eSolutionVersionSummary                                        smithy.SchemaExtensions
-	eSolutionVersionSummary_solutionVersionArn                     smithy.SchemaExtensions
-	eSolutionVersionSummary_status                                 smithy.SchemaExtensions
-	eSolutionVersionSummary_trainingMode                           smithy.SchemaExtensions
-	eSolutionVersionSummary_trainingType                           smithy.SchemaExtensions
-	eSolutionVersionSummary_creationDateTime                       smithy.SchemaExtensions
-	eSolutionVersionSummary_lastUpdatedDateTime                    smithy.SchemaExtensions
-	eSolutionVersionSummary_failureReason                          smithy.SchemaExtensions
-	e_Status                                                       smithy.SchemaExtensions
-	eTag                                                           smithy.SchemaExtensions
-	eTag_tagKey                                                    smithy.SchemaExtensions
-	eTag_tagValue                                                  smithy.SchemaExtensions
-	e_TagKey                                                       smithy.SchemaExtensions
-	e_TagKeys                                                      smithy.SchemaExtensions
-	e_TagKeys_member                                               smithy.SchemaExtensions
-	e_Tags                                                         smithy.SchemaExtensions
-	e_Tags_member                                                  smithy.SchemaExtensions
-	e_TagValue                                                     smithy.SchemaExtensions
-	eThemeGenerationConfig                                         smithy.SchemaExtensions
-	eThemeGenerationConfig_fieldsForThemeGeneration                smithy.SchemaExtensions
-	eTooManyTagKeysException                                       smithy.SchemaExtensions
-	eTooManyTagKeysException_message                               smithy.SchemaExtensions
-	eTooManyTagsException                                          smithy.SchemaExtensions
-	eTooManyTagsException_message                                  smithy.SchemaExtensions
-	e_TrackingId                                                   smithy.SchemaExtensions
-	eTrainingDataConfig                                            smithy.SchemaExtensions
-	eTrainingDataConfig_excludedDatasetColumns                     smithy.SchemaExtensions
-	eTrainingDataConfig_includedDatasetColumns                     smithy.SchemaExtensions
-	e_TrainingHours                                                smithy.SchemaExtensions
-	e_TrainingInputMode                                            smithy.SchemaExtensions
-	eTrainingMode                                                  smithy.SchemaExtensions
-	eTrainingMode_FULL                                             smithy.SchemaExtensions
-	eTrainingMode_UPDATE                                           smithy.SchemaExtensions
-	eTrainingMode_AUTOTRAIN                                        smithy.SchemaExtensions
-	eTrainingType                                                  smithy.SchemaExtensions
-	eTrainingType_AUTOMATIC                                        smithy.SchemaExtensions
-	eTrainingType_MANUAL                                           smithy.SchemaExtensions
-	e_TransactionsPerSecond                                        smithy.SchemaExtensions
-	e_Tunable                                                      smithy.SchemaExtensions
-	eTunedHPOParams                                                smithy.SchemaExtensions
-	eTunedHPOParams_algorithmHyperParameters                       smithy.SchemaExtensions
-	eCreateBatchInferenceJobRequest                                smithy.SchemaExtensions
-	eCreateBatchInferenceJobRequest_jobName                        smithy.SchemaExtensions
-	eCreateBatchInferenceJobRequest_solutionVersionArn             smithy.SchemaExtensions
-	eCreateBatchInferenceJobRequest_filterArn                      smithy.SchemaExtensions
-	eCreateBatchInferenceJobRequest_numResults                     smithy.SchemaExtensions
-	eCreateBatchInferenceJobRequest_jobInput                       smithy.SchemaExtensions
-	eCreateBatchInferenceJobRequest_jobOutput                      smithy.SchemaExtensions
-	eCreateBatchInferenceJobRequest_roleArn                        smithy.SchemaExtensions
-	eCreateBatchInferenceJobRequest_batchInferenceJobConfig        smithy.SchemaExtensions
-	eCreateBatchInferenceJobRequest_tags                           smithy.SchemaExtensions
-	eCreateBatchInferenceJobRequest_batchInferenceJobMode          smithy.SchemaExtensions
-	eCreateBatchInferenceJobRequest_themeGenerationConfig          smithy.SchemaExtensions
-	eCreateBatchInferenceJobResponse                               smithy.SchemaExtensions
-	eCreateBatchInferenceJobResponse_batchInferenceJobArn          smithy.SchemaExtensions
-	eCreateBatchSegmentJobRequest                                  smithy.SchemaExtensions
-	eCreateBatchSegmentJobRequest_jobName                          smithy.SchemaExtensions
-	eCreateBatchSegmentJobRequest_solutionVersionArn               smithy.SchemaExtensions
-	eCreateBatchSegmentJobRequest_filterArn                        smithy.SchemaExtensions
-	eCreateBatchSegmentJobRequest_numResults                       smithy.SchemaExtensions
-	eCreateBatchSegmentJobRequest_jobInput                         smithy.SchemaExtensions
-	eCreateBatchSegmentJobRequest_jobOutput                        smithy.SchemaExtensions
-	eCreateBatchSegmentJobRequest_roleArn                          smithy.SchemaExtensions
-	eCreateBatchSegmentJobRequest_tags                             smithy.SchemaExtensions
-	eCreateBatchSegmentJobResponse                                 smithy.SchemaExtensions
-	eCreateBatchSegmentJobResponse_batchSegmentJobArn              smithy.SchemaExtensions
-	eCreateCampaignRequest                                         smithy.SchemaExtensions
-	eCreateCampaignRequest_name                                    smithy.SchemaExtensions
-	eCreateCampaignRequest_solutionVersionArn                      smithy.SchemaExtensions
-	eCreateCampaignRequest_minProvisionedTPS                       smithy.SchemaExtensions
-	eCreateCampaignRequest_campaignConfig                          smithy.SchemaExtensions
-	eCreateCampaignRequest_tags                                    smithy.SchemaExtensions
-	eCreateCampaignResponse                                        smithy.SchemaExtensions
-	eCreateCampaignResponse_campaignArn                            smithy.SchemaExtensions
-	eCreateDataDeletionJobRequest                                  smithy.SchemaExtensions
-	eCreateDataDeletionJobRequest_jobName                          smithy.SchemaExtensions
-	eCreateDataDeletionJobRequest_datasetGroupArn                  smithy.SchemaExtensions
-	eCreateDataDeletionJobRequest_dataSource                       smithy.SchemaExtensions
-	eCreateDataDeletionJobRequest_roleArn                          smithy.SchemaExtensions
-	eCreateDataDeletionJobRequest_tags                             smithy.SchemaExtensions
-	eCreateDataDeletionJobResponse                                 smithy.SchemaExtensions
-	eCreateDataDeletionJobResponse_dataDeletionJobArn              smithy.SchemaExtensions
-	eCreateDatasetExportJobRequest                                 smithy.SchemaExtensions
-	eCreateDatasetExportJobRequest_jobName                         smithy.SchemaExtensions
-	eCreateDatasetExportJobRequest_datasetArn                      smithy.SchemaExtensions
-	eCreateDatasetExportJobRequest_ingestionMode                   smithy.SchemaExtensions
-	eCreateDatasetExportJobRequest_roleArn                         smithy.SchemaExtensions
-	eCreateDatasetExportJobRequest_jobOutput                       smithy.SchemaExtensions
-	eCreateDatasetExportJobRequest_tags                            smithy.SchemaExtensions
-	eCreateDatasetExportJobResponse                                smithy.SchemaExtensions
-	eCreateDatasetExportJobResponse_datasetExportJobArn            smithy.SchemaExtensions
-	eCreateDatasetGroupRequest                                     smithy.SchemaExtensions
-	eCreateDatasetGroupRequest_name                                smithy.SchemaExtensions
-	eCreateDatasetGroupRequest_roleArn                             smithy.SchemaExtensions
-	eCreateDatasetGroupRequest_kmsKeyArn                           smithy.SchemaExtensions
-	eCreateDatasetGroupRequest_domain                              smithy.SchemaExtensions
-	eCreateDatasetGroupRequest_tags                                smithy.SchemaExtensions
-	eCreateDatasetGroupResponse                                    smithy.SchemaExtensions
-	eCreateDatasetGroupResponse_datasetGroupArn                    smithy.SchemaExtensions
-	eCreateDatasetGroupResponse_domain                             smithy.SchemaExtensions
-	eCreateDatasetImportJobRequest                                 smithy.SchemaExtensions
-	eCreateDatasetImportJobRequest_jobName                         smithy.SchemaExtensions
-	eCreateDatasetImportJobRequest_datasetArn                      smithy.SchemaExtensions
-	eCreateDatasetImportJobRequest_dataSource                      smithy.SchemaExtensions
-	eCreateDatasetImportJobRequest_roleArn                         smithy.SchemaExtensions
-	eCreateDatasetImportJobRequest_tags                            smithy.SchemaExtensions
-	eCreateDatasetImportJobRequest_importMode                      smithy.SchemaExtensions
-	eCreateDatasetImportJobRequest_publishAttributionMetricsToS3   smithy.SchemaExtensions
-	eCreateDatasetImportJobResponse                                smithy.SchemaExtensions
-	eCreateDatasetImportJobResponse_datasetImportJobArn            smithy.SchemaExtensions
-	eCreateDatasetRequest                                          smithy.SchemaExtensions
-	eCreateDatasetRequest_name                                     smithy.SchemaExtensions
-	eCreateDatasetRequest_schemaArn                                smithy.SchemaExtensions
-	eCreateDatasetRequest_datasetGroupArn                          smithy.SchemaExtensions
-	eCreateDatasetRequest_datasetType                              smithy.SchemaExtensions
-	eCreateDatasetRequest_tags                                     smithy.SchemaExtensions
-	eCreateDatasetResponse                                         smithy.SchemaExtensions
-	eCreateDatasetResponse_datasetArn                              smithy.SchemaExtensions
-	eCreateEventTrackerRequest                                     smithy.SchemaExtensions
-	eCreateEventTrackerRequest_name                                smithy.SchemaExtensions
-	eCreateEventTrackerRequest_datasetGroupArn                     smithy.SchemaExtensions
-	eCreateEventTrackerRequest_tags                                smithy.SchemaExtensions
-	eCreateEventTrackerResponse                                    smithy.SchemaExtensions
-	eCreateEventTrackerResponse_eventTrackerArn                    smithy.SchemaExtensions
-	eCreateEventTrackerResponse_trackingId                         smithy.SchemaExtensions
-	eCreateFilterRequest                                           smithy.SchemaExtensions
-	eCreateFilterRequest_name                                      smithy.SchemaExtensions
-	eCreateFilterRequest_datasetGroupArn                           smithy.SchemaExtensions
-	eCreateFilterRequest_filterExpression                          smithy.SchemaExtensions
-	eCreateFilterRequest_tags                                      smithy.SchemaExtensions
-	eCreateFilterResponse                                          smithy.SchemaExtensions
-	eCreateFilterResponse_filterArn                                smithy.SchemaExtensions
-	eCreateMetricAttributionRequest                                smithy.SchemaExtensions
-	eCreateMetricAttributionRequest_name                           smithy.SchemaExtensions
-	eCreateMetricAttributionRequest_datasetGroupArn                smithy.SchemaExtensions
-	eCreateMetricAttributionRequest_metrics                        smithy.SchemaExtensions
-	eCreateMetricAttributionRequest_metricsOutputConfig            smithy.SchemaExtensions
-	eCreateMetricAttributionResponse                               smithy.SchemaExtensions
-	eCreateMetricAttributionResponse_metricAttributionArn          smithy.SchemaExtensions
-	eCreateRecommenderRequest                                      smithy.SchemaExtensions
-	eCreateRecommenderRequest_name                                 smithy.SchemaExtensions
-	eCreateRecommenderRequest_datasetGroupArn                      smithy.SchemaExtensions
-	eCreateRecommenderRequest_recipeArn                            smithy.SchemaExtensions
-	eCreateRecommenderRequest_recommenderConfig                    smithy.SchemaExtensions
-	eCreateRecommenderRequest_tags                                 smithy.SchemaExtensions
-	eCreateRecommenderResponse                                     smithy.SchemaExtensions
-	eCreateRecommenderResponse_recommenderArn                      smithy.SchemaExtensions
-	eCreateSchemaRequest                                           smithy.SchemaExtensions
-	eCreateSchemaRequest_name                                      smithy.SchemaExtensions
-	eCreateSchemaRequest_schema                                    smithy.SchemaExtensions
-	eCreateSchemaRequest_domain                                    smithy.SchemaExtensions
-	eCreateSchemaResponse                                          smithy.SchemaExtensions
-	eCreateSchemaResponse_schemaArn                                smithy.SchemaExtensions
-	eCreateSolutionRequest                                         smithy.SchemaExtensions
-	eCreateSolutionRequest_name                                    smithy.SchemaExtensions
-	eCreateSolutionRequest_performHPO                              smithy.SchemaExtensions
-	eCreateSolutionRequest_performAutoML                           smithy.SchemaExtensions
-	eCreateSolutionRequest_performAutoTraining                     smithy.SchemaExtensions
-	eCreateSolutionRequest_performIncrementalUpdate                smithy.SchemaExtensions
-	eCreateSolutionRequest_recipeArn                               smithy.SchemaExtensions
-	eCreateSolutionRequest_datasetGroupArn                         smithy.SchemaExtensions
-	eCreateSolutionRequest_eventType                               smithy.SchemaExtensions
-	eCreateSolutionRequest_solutionConfig                          smithy.SchemaExtensions
-	eCreateSolutionRequest_tags                                    smithy.SchemaExtensions
-	eCreateSolutionResponse                                        smithy.SchemaExtensions
-	eCreateSolutionResponse_solutionArn                            smithy.SchemaExtensions
-	eCreateSolutionVersionRequest                                  smithy.SchemaExtensions
-	eCreateSolutionVersionRequest_name                             smithy.SchemaExtensions
-	eCreateSolutionVersionRequest_solutionArn                      smithy.SchemaExtensions
-	eCreateSolutionVersionRequest_trainingMode                     smithy.SchemaExtensions
-	eCreateSolutionVersionRequest_tags                             smithy.SchemaExtensions
-	eCreateSolutionVersionResponse                                 smithy.SchemaExtensions
-	eCreateSolutionVersionResponse_solutionVersionArn              smithy.SchemaExtensions
-	eDeleteCampaignRequest                                         smithy.SchemaExtensions
-	eDeleteCampaignRequest_campaignArn                             smithy.SchemaExtensions
-	eDeleteDatasetGroupRequest                                     smithy.SchemaExtensions
-	eDeleteDatasetGroupRequest_datasetGroupArn                     smithy.SchemaExtensions
-	eDeleteDatasetRequest                                          smithy.SchemaExtensions
-	eDeleteDatasetRequest_datasetArn                               smithy.SchemaExtensions
-	eDeleteEventTrackerRequest                                     smithy.SchemaExtensions
-	eDeleteEventTrackerRequest_eventTrackerArn                     smithy.SchemaExtensions
-	eDeleteFilterRequest                                           smithy.SchemaExtensions
-	eDeleteFilterRequest_filterArn                                 smithy.SchemaExtensions
-	eDeleteMetricAttributionRequest                                smithy.SchemaExtensions
-	eDeleteMetricAttributionRequest_metricAttributionArn           smithy.SchemaExtensions
-	eDeleteRecommenderRequest                                      smithy.SchemaExtensions
-	eDeleteRecommenderRequest_recommenderArn                       smithy.SchemaExtensions
-	eDeleteSchemaRequest                                           smithy.SchemaExtensions
-	eDeleteSchemaRequest_schemaArn                                 smithy.SchemaExtensions
-	eDeleteSolutionRequest                                         smithy.SchemaExtensions
-	eDeleteSolutionRequest_solutionArn                             smithy.SchemaExtensions
-	eDescribeAlgorithmRequest                                      smithy.SchemaExtensions
-	eDescribeAlgorithmRequest_algorithmArn                         smithy.SchemaExtensions
-	eDescribeAlgorithmResponse                                     smithy.SchemaExtensions
-	eDescribeAlgorithmResponse_algorithm                           smithy.SchemaExtensions
-	eDescribeBatchInferenceJobRequest                              smithy.SchemaExtensions
-	eDescribeBatchInferenceJobRequest_batchInferenceJobArn         smithy.SchemaExtensions
-	eDescribeBatchInferenceJobResponse                             smithy.SchemaExtensions
-	eDescribeBatchInferenceJobResponse_batchInferenceJob           smithy.SchemaExtensions
-	eDescribeBatchSegmentJobRequest                                smithy.SchemaExtensions
-	eDescribeBatchSegmentJobRequest_batchSegmentJobArn             smithy.SchemaExtensions
-	eDescribeBatchSegmentJobResponse                               smithy.SchemaExtensions
-	eDescribeBatchSegmentJobResponse_batchSegmentJob               smithy.SchemaExtensions
-	eDescribeCampaignRequest                                       smithy.SchemaExtensions
-	eDescribeCampaignRequest_campaignArn                           smithy.SchemaExtensions
-	eDescribeCampaignResponse                                      smithy.SchemaExtensions
-	eDescribeCampaignResponse_campaign                             smithy.SchemaExtensions
-	eDescribeDataDeletionJobRequest                                smithy.SchemaExtensions
-	eDescribeDataDeletionJobRequest_dataDeletionJobArn             smithy.SchemaExtensions
-	eDescribeDataDeletionJobResponse                               smithy.SchemaExtensions
-	eDescribeDataDeletionJobResponse_dataDeletionJob               smithy.SchemaExtensions
-	eDescribeDatasetExportJobRequest                               smithy.SchemaExtensions
-	eDescribeDatasetExportJobRequest_datasetExportJobArn           smithy.SchemaExtensions
-	eDescribeDatasetExportJobResponse                              smithy.SchemaExtensions
-	eDescribeDatasetExportJobResponse_datasetExportJob             smithy.SchemaExtensions
-	eDescribeDatasetGroupRequest                                   smithy.SchemaExtensions
-	eDescribeDatasetGroupRequest_datasetGroupArn                   smithy.SchemaExtensions
-	eDescribeDatasetGroupResponse                                  smithy.SchemaExtensions
-	eDescribeDatasetGroupResponse_datasetGroup                     smithy.SchemaExtensions
-	eDescribeDatasetImportJobRequest                               smithy.SchemaExtensions
-	eDescribeDatasetImportJobRequest_datasetImportJobArn           smithy.SchemaExtensions
-	eDescribeDatasetImportJobResponse                              smithy.SchemaExtensions
-	eDescribeDatasetImportJobResponse_datasetImportJob             smithy.SchemaExtensions
-	eDescribeDatasetRequest                                        smithy.SchemaExtensions
-	eDescribeDatasetRequest_datasetArn                             smithy.SchemaExtensions
-	eDescribeDatasetResponse                                       smithy.SchemaExtensions
-	eDescribeDatasetResponse_dataset                               smithy.SchemaExtensions
-	eDescribeEventTrackerRequest                                   smithy.SchemaExtensions
-	eDescribeEventTrackerRequest_eventTrackerArn                   smithy.SchemaExtensions
-	eDescribeEventTrackerResponse                                  smithy.SchemaExtensions
-	eDescribeEventTrackerResponse_eventTracker                     smithy.SchemaExtensions
-	eDescribeFeatureTransformationRequest                          smithy.SchemaExtensions
-	eDescribeFeatureTransformationRequest_featureTransformationArn smithy.SchemaExtensions
-	eDescribeFeatureTransformationResponse                         smithy.SchemaExtensions
-	eDescribeFeatureTransformationResponse_featureTransformation   smithy.SchemaExtensions
-	eDescribeFilterRequest                                         smithy.SchemaExtensions
-	eDescribeFilterRequest_filterArn                               smithy.SchemaExtensions
-	eDescribeFilterResponse                                        smithy.SchemaExtensions
-	eDescribeFilterResponse_filter                                 smithy.SchemaExtensions
-	eDescribeMetricAttributionRequest                              smithy.SchemaExtensions
-	eDescribeMetricAttributionRequest_metricAttributionArn         smithy.SchemaExtensions
-	eDescribeMetricAttributionResponse                             smithy.SchemaExtensions
-	eDescribeMetricAttributionResponse_metricAttribution           smithy.SchemaExtensions
-	eDescribeRecipeRequest                                         smithy.SchemaExtensions
-	eDescribeRecipeRequest_recipeArn                               smithy.SchemaExtensions
-	eDescribeRecipeResponse                                        smithy.SchemaExtensions
-	eDescribeRecipeResponse_recipe                                 smithy.SchemaExtensions
-	eDescribeRecommenderRequest                                    smithy.SchemaExtensions
-	eDescribeRecommenderRequest_recommenderArn                     smithy.SchemaExtensions
-	eDescribeRecommenderResponse                                   smithy.SchemaExtensions
-	eDescribeRecommenderResponse_recommender                       smithy.SchemaExtensions
-	eDescribeSchemaRequest                                         smithy.SchemaExtensions
-	eDescribeSchemaRequest_schemaArn                               smithy.SchemaExtensions
-	eDescribeSchemaResponse                                        smithy.SchemaExtensions
-	eDescribeSchemaResponse_schema                                 smithy.SchemaExtensions
-	eDescribeSolutionRequest                                       smithy.SchemaExtensions
-	eDescribeSolutionRequest_solutionArn                           smithy.SchemaExtensions
-	eDescribeSolutionResponse                                      smithy.SchemaExtensions
-	eDescribeSolutionResponse_solution                             smithy.SchemaExtensions
-	eDescribeSolutionVersionRequest                                smithy.SchemaExtensions
-	eDescribeSolutionVersionRequest_solutionVersionArn             smithy.SchemaExtensions
-	eDescribeSolutionVersionResponse                               smithy.SchemaExtensions
-	eDescribeSolutionVersionResponse_solutionVersion               smithy.SchemaExtensions
-	eGetSolutionMetricsRequest                                     smithy.SchemaExtensions
-	eGetSolutionMetricsRequest_solutionVersionArn                  smithy.SchemaExtensions
-	eGetSolutionMetricsResponse                                    smithy.SchemaExtensions
-	eGetSolutionMetricsResponse_solutionVersionArn                 smithy.SchemaExtensions
-	eGetSolutionMetricsResponse_metrics                            smithy.SchemaExtensions
-	eListBatchInferenceJobsRequest                                 smithy.SchemaExtensions
-	eListBatchInferenceJobsRequest_solutionVersionArn              smithy.SchemaExtensions
-	eListBatchInferenceJobsRequest_nextToken                       smithy.SchemaExtensions
-	eListBatchInferenceJobsRequest_maxResults                      smithy.SchemaExtensions
-	eListBatchInferenceJobsResponse                                smithy.SchemaExtensions
-	eListBatchInferenceJobsResponse_batchInferenceJobs             smithy.SchemaExtensions
-	eListBatchInferenceJobsResponse_nextToken                      smithy.SchemaExtensions
-	eListBatchSegmentJobsRequest                                   smithy.SchemaExtensions
-	eListBatchSegmentJobsRequest_solutionVersionArn                smithy.SchemaExtensions
-	eListBatchSegmentJobsRequest_nextToken                         smithy.SchemaExtensions
-	eListBatchSegmentJobsRequest_maxResults                        smithy.SchemaExtensions
-	eListBatchSegmentJobsResponse                                  smithy.SchemaExtensions
-	eListBatchSegmentJobsResponse_batchSegmentJobs                 smithy.SchemaExtensions
-	eListBatchSegmentJobsResponse_nextToken                        smithy.SchemaExtensions
-	eListCampaignsRequest                                          smithy.SchemaExtensions
-	eListCampaignsRequest_solutionArn                              smithy.SchemaExtensions
-	eListCampaignsRequest_nextToken                                smithy.SchemaExtensions
-	eListCampaignsRequest_maxResults                               smithy.SchemaExtensions
-	eListCampaignsResponse                                         smithy.SchemaExtensions
-	eListCampaignsResponse_campaigns                               smithy.SchemaExtensions
-	eListCampaignsResponse_nextToken                               smithy.SchemaExtensions
-	eListDataDeletionJobsRequest                                   smithy.SchemaExtensions
-	eListDataDeletionJobsRequest_datasetGroupArn                   smithy.SchemaExtensions
-	eListDataDeletionJobsRequest_nextToken                         smithy.SchemaExtensions
-	eListDataDeletionJobsRequest_maxResults                        smithy.SchemaExtensions
-	eListDataDeletionJobsResponse                                  smithy.SchemaExtensions
-	eListDataDeletionJobsResponse_dataDeletionJobs                 smithy.SchemaExtensions
-	eListDataDeletionJobsResponse_nextToken                        smithy.SchemaExtensions
-	eListDatasetExportJobsRequest                                  smithy.SchemaExtensions
-	eListDatasetExportJobsRequest_datasetArn                       smithy.SchemaExtensions
-	eListDatasetExportJobsRequest_nextToken                        smithy.SchemaExtensions
-	eListDatasetExportJobsRequest_maxResults                       smithy.SchemaExtensions
-	eListDatasetExportJobsResponse                                 smithy.SchemaExtensions
-	eListDatasetExportJobsResponse_datasetExportJobs               smithy.SchemaExtensions
-	eListDatasetExportJobsResponse_nextToken                       smithy.SchemaExtensions
-	eListDatasetGroupsRequest                                      smithy.SchemaExtensions
-	eListDatasetGroupsRequest_nextToken                            smithy.SchemaExtensions
-	eListDatasetGroupsRequest_maxResults                           smithy.SchemaExtensions
-	eListDatasetGroupsResponse                                     smithy.SchemaExtensions
-	eListDatasetGroupsResponse_datasetGroups                       smithy.SchemaExtensions
-	eListDatasetGroupsResponse_nextToken                           smithy.SchemaExtensions
-	eListDatasetImportJobsRequest                                  smithy.SchemaExtensions
-	eListDatasetImportJobsRequest_datasetArn                       smithy.SchemaExtensions
-	eListDatasetImportJobsRequest_nextToken                        smithy.SchemaExtensions
-	eListDatasetImportJobsRequest_maxResults                       smithy.SchemaExtensions
-	eListDatasetImportJobsResponse                                 smithy.SchemaExtensions
-	eListDatasetImportJobsResponse_datasetImportJobs               smithy.SchemaExtensions
-	eListDatasetImportJobsResponse_nextToken                       smithy.SchemaExtensions
-	eListDatasetsRequest                                           smithy.SchemaExtensions
-	eListDatasetsRequest_datasetGroupArn                           smithy.SchemaExtensions
-	eListDatasetsRequest_nextToken                                 smithy.SchemaExtensions
-	eListDatasetsRequest_maxResults                                smithy.SchemaExtensions
-	eListDatasetsResponse                                          smithy.SchemaExtensions
-	eListDatasetsResponse_datasets                                 smithy.SchemaExtensions
-	eListDatasetsResponse_nextToken                                smithy.SchemaExtensions
-	eListEventTrackersRequest                                      smithy.SchemaExtensions
-	eListEventTrackersRequest_datasetGroupArn                      smithy.SchemaExtensions
-	eListEventTrackersRequest_nextToken                            smithy.SchemaExtensions
-	eListEventTrackersRequest_maxResults                           smithy.SchemaExtensions
-	eListEventTrackersResponse                                     smithy.SchemaExtensions
-	eListEventTrackersResponse_eventTrackers                       smithy.SchemaExtensions
-	eListEventTrackersResponse_nextToken                           smithy.SchemaExtensions
-	eListFiltersRequest                                            smithy.SchemaExtensions
-	eListFiltersRequest_datasetGroupArn                            smithy.SchemaExtensions
-	eListFiltersRequest_nextToken                                  smithy.SchemaExtensions
-	eListFiltersRequest_maxResults                                 smithy.SchemaExtensions
-	eListFiltersResponse                                           smithy.SchemaExtensions
-	eListFiltersResponse_Filters                                   smithy.SchemaExtensions
-	eListFiltersResponse_nextToken                                 smithy.SchemaExtensions
-	eListMetricAttributionMetricsRequest                           smithy.SchemaExtensions
-	eListMetricAttributionMetricsRequest_metricAttributionArn      smithy.SchemaExtensions
-	eListMetricAttributionMetricsRequest_nextToken                 smithy.SchemaExtensions
-	eListMetricAttributionMetricsRequest_maxResults                smithy.SchemaExtensions
-	eListMetricAttributionMetricsResponse                          smithy.SchemaExtensions
-	eListMetricAttributionMetricsResponse_metrics                  smithy.SchemaExtensions
-	eListMetricAttributionMetricsResponse_nextToken                smithy.SchemaExtensions
-	eListMetricAttributionsRequest                                 smithy.SchemaExtensions
-	eListMetricAttributionsRequest_datasetGroupArn                 smithy.SchemaExtensions
-	eListMetricAttributionsRequest_nextToken                       smithy.SchemaExtensions
-	eListMetricAttributionsRequest_maxResults                      smithy.SchemaExtensions
-	eListMetricAttributionsResponse                                smithy.SchemaExtensions
-	eListMetricAttributionsResponse_metricAttributions             smithy.SchemaExtensions
-	eListMetricAttributionsResponse_nextToken                      smithy.SchemaExtensions
-	eListRecipesRequest                                            smithy.SchemaExtensions
-	eListRecipesRequest_recipeProvider                             smithy.SchemaExtensions
-	eListRecipesRequest_nextToken                                  smithy.SchemaExtensions
-	eListRecipesRequest_maxResults                                 smithy.SchemaExtensions
-	eListRecipesRequest_domain                                     smithy.SchemaExtensions
-	eListRecipesResponse                                           smithy.SchemaExtensions
-	eListRecipesResponse_recipes                                   smithy.SchemaExtensions
-	eListRecipesResponse_nextToken                                 smithy.SchemaExtensions
-	eListRecommendersRequest                                       smithy.SchemaExtensions
-	eListRecommendersRequest_datasetGroupArn                       smithy.SchemaExtensions
-	eListRecommendersRequest_nextToken                             smithy.SchemaExtensions
-	eListRecommendersRequest_maxResults                            smithy.SchemaExtensions
-	eListRecommendersResponse                                      smithy.SchemaExtensions
-	eListRecommendersResponse_recommenders                         smithy.SchemaExtensions
-	eListRecommendersResponse_nextToken                            smithy.SchemaExtensions
-	eListSchemasRequest                                            smithy.SchemaExtensions
-	eListSchemasRequest_nextToken                                  smithy.SchemaExtensions
-	eListSchemasRequest_maxResults                                 smithy.SchemaExtensions
-	eListSchemasResponse                                           smithy.SchemaExtensions
-	eListSchemasResponse_schemas                                   smithy.SchemaExtensions
-	eListSchemasResponse_nextToken                                 smithy.SchemaExtensions
-	eListSolutionsRequest                                          smithy.SchemaExtensions
-	eListSolutionsRequest_datasetGroupArn                          smithy.SchemaExtensions
-	eListSolutionsRequest_nextToken                                smithy.SchemaExtensions
-	eListSolutionsRequest_maxResults                               smithy.SchemaExtensions
-	eListSolutionsResponse                                         smithy.SchemaExtensions
-	eListSolutionsResponse_solutions                               smithy.SchemaExtensions
-	eListSolutionsResponse_nextToken                               smithy.SchemaExtensions
-	eListSolutionVersionsRequest                                   smithy.SchemaExtensions
-	eListSolutionVersionsRequest_solutionArn                       smithy.SchemaExtensions
-	eListSolutionVersionsRequest_nextToken                         smithy.SchemaExtensions
-	eListSolutionVersionsRequest_maxResults                        smithy.SchemaExtensions
-	eListSolutionVersionsResponse                                  smithy.SchemaExtensions
-	eListSolutionVersionsResponse_solutionVersions                 smithy.SchemaExtensions
-	eListSolutionVersionsResponse_nextToken                        smithy.SchemaExtensions
-	eListTagsForResourceRequest                                    smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                        smithy.SchemaExtensions
-	eListTagsForResourceResponse                                   smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                              smithy.SchemaExtensions
-	eStartRecommenderRequest                                       smithy.SchemaExtensions
-	eStartRecommenderRequest_recommenderArn                        smithy.SchemaExtensions
-	eStartRecommenderResponse                                      smithy.SchemaExtensions
-	eStartRecommenderResponse_recommenderArn                       smithy.SchemaExtensions
-	eStopRecommenderRequest                                        smithy.SchemaExtensions
-	eStopRecommenderRequest_recommenderArn                         smithy.SchemaExtensions
-	eStopRecommenderResponse                                       smithy.SchemaExtensions
-	eStopRecommenderResponse_recommenderArn                        smithy.SchemaExtensions
-	eStopSolutionVersionCreationRequest                            smithy.SchemaExtensions
-	eStopSolutionVersionCreationRequest_solutionVersionArn         smithy.SchemaExtensions
-	eTagResourceRequest                                            smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                smithy.SchemaExtensions
-	eTagResourceRequest_tags                                       smithy.SchemaExtensions
-	eTagResourceResponse                                           smithy.SchemaExtensions
-	eUntagResourceRequest                                          smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                              smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                  smithy.SchemaExtensions
-	eUntagResourceResponse                                         smithy.SchemaExtensions
-	eUpdateCampaignRequest                                         smithy.SchemaExtensions
-	eUpdateCampaignRequest_campaignArn                             smithy.SchemaExtensions
-	eUpdateCampaignRequest_solutionVersionArn                      smithy.SchemaExtensions
-	eUpdateCampaignRequest_minProvisionedTPS                       smithy.SchemaExtensions
-	eUpdateCampaignRequest_campaignConfig                          smithy.SchemaExtensions
-	eUpdateCampaignResponse                                        smithy.SchemaExtensions
-	eUpdateCampaignResponse_campaignArn                            smithy.SchemaExtensions
-	eUpdateDatasetRequest                                          smithy.SchemaExtensions
-	eUpdateDatasetRequest_datasetArn                               smithy.SchemaExtensions
-	eUpdateDatasetRequest_schemaArn                                smithy.SchemaExtensions
-	eUpdateDatasetResponse                                         smithy.SchemaExtensions
-	eUpdateDatasetResponse_datasetArn                              smithy.SchemaExtensions
-	eUpdateMetricAttributionRequest                                smithy.SchemaExtensions
-	eUpdateMetricAttributionRequest_addMetrics                     smithy.SchemaExtensions
-	eUpdateMetricAttributionRequest_removeMetrics                  smithy.SchemaExtensions
-	eUpdateMetricAttributionRequest_metricsOutputConfig            smithy.SchemaExtensions
-	eUpdateMetricAttributionRequest_metricAttributionArn           smithy.SchemaExtensions
-	eUpdateMetricAttributionResponse                               smithy.SchemaExtensions
-	eUpdateMetricAttributionResponse_metricAttributionArn          smithy.SchemaExtensions
-	eUpdateRecommenderRequest                                      smithy.SchemaExtensions
-	eUpdateRecommenderRequest_recommenderArn                       smithy.SchemaExtensions
-	eUpdateRecommenderRequest_recommenderConfig                    smithy.SchemaExtensions
-	eUpdateRecommenderResponse                                     smithy.SchemaExtensions
-	eUpdateRecommenderResponse_recommenderArn                      smithy.SchemaExtensions
-	eUpdateSolutionRequest                                         smithy.SchemaExtensions
-	eUpdateSolutionRequest_solutionArn                             smithy.SchemaExtensions
-	eUpdateSolutionRequest_performAutoTraining                     smithy.SchemaExtensions
-	eUpdateSolutionRequest_performIncrementalUpdate                smithy.SchemaExtensions
-	eUpdateSolutionRequest_solutionUpdateConfig                    smithy.SchemaExtensions
-	eUpdateSolutionResponse                                        smithy.SchemaExtensions
-	eUpdateSolutionResponse_solutionArn                            smithy.SchemaExtensions
+const ns = "com.amazonaws.personalize"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateBatchInferenceJob                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateBatchInferenceJob"}
-	iCreateBatchSegmentJob                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateBatchSegmentJob"}
-	iCreateCampaign                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateCampaign"}
-	iCreateDataDeletionJob                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateDataDeletionJob"}
-	iCreateDataset                           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateDataset"}
-	iCreateDatasetExportJob                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateDatasetExportJob"}
-	iCreateDatasetGroup                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateDatasetGroup"}
-	iCreateDatasetImportJob                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateDatasetImportJob"}
-	iCreateEventTracker                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateEventTracker"}
-	iCreateFilter                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateFilter"}
-	iCreateMetricAttribution                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateMetricAttribution"}
-	iCreateRecommender                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateRecommender"}
-	iCreateSchema                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateSchema"}
-	iCreateSolution                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateSolution"}
-	iCreateSolutionVersion                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateSolutionVersion"}
-	iDeleteCampaign                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteCampaign"}
-	iDeleteDataset                           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteDataset"}
-	iDeleteDatasetGroup                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteDatasetGroup"}
-	iDeleteEventTracker                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteEventTracker"}
-	iDeleteFilter                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteFilter"}
-	iDeleteMetricAttribution                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteMetricAttribution"}
-	iDeleteRecommender                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteRecommender"}
-	iDeleteSchema                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteSchema"}
-	iDeleteSolution                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteSolution"}
-	iDescribeAlgorithm                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeAlgorithm"}
-	iDescribeBatchInferenceJob               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeBatchInferenceJob"}
-	iDescribeBatchSegmentJob                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeBatchSegmentJob"}
-	iDescribeCampaign                        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeCampaign"}
-	iDescribeDataDeletionJob                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeDataDeletionJob"}
-	iDescribeDataset                         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeDataset"}
-	iDescribeDatasetExportJob                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeDatasetExportJob"}
-	iDescribeDatasetGroup                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeDatasetGroup"}
-	iDescribeDatasetImportJob                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeDatasetImportJob"}
-	iDescribeEventTracker                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeEventTracker"}
-	iDescribeFeatureTransformation           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeFeatureTransformation"}
-	iDescribeFilter                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeFilter"}
-	iDescribeMetricAttribution               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeMetricAttribution"}
-	iDescribeRecipe                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeRecipe"}
-	iDescribeRecommender                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeRecommender"}
-	iDescribeSchema                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeSchema"}
-	iDescribeSolution                        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeSolution"}
-	iDescribeSolutionVersion                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeSolutionVersion"}
-	iGetSolutionMetrics                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "GetSolutionMetrics"}
-	iListBatchInferenceJobs                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListBatchInferenceJobs"}
-	iListBatchSegmentJobs                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListBatchSegmentJobs"}
-	iListCampaigns                           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListCampaigns"}
-	iListDataDeletionJobs                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListDataDeletionJobs"}
-	iListDatasetExportJobs                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListDatasetExportJobs"}
-	iListDatasetGroups                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListDatasetGroups"}
-	iListDatasetImportJobs                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListDatasetImportJobs"}
-	iListDatasets                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListDatasets"}
-	iListEventTrackers                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListEventTrackers"}
-	iListFilters                             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListFilters"}
-	iListMetricAttributionMetrics            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListMetricAttributionMetrics"}
-	iListMetricAttributions                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListMetricAttributions"}
-	iListRecipes                             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListRecipes"}
-	iListRecommenders                        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListRecommenders"}
-	iListSchemas                             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListSchemas"}
-	iListSolutions                           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListSolutions"}
-	iListSolutionVersions                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListSolutionVersions"}
-	iListTagsForResource                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListTagsForResource"}
-	iStartRecommender                        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "StartRecommender"}
-	iStopRecommender                         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "StopRecommender"}
-	iStopSolutionVersionCreation             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "StopSolutionVersionCreation"}
-	iTagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TagResource"}
-	iUntagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UntagResource"}
-	iUpdateCampaign                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UpdateCampaign"}
-	iUpdateDataset                           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UpdateDataset"}
-	iUpdateMetricAttribution                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UpdateMetricAttribution"}
-	iUpdateRecommender                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UpdateRecommender"}
-	iUpdateSolution                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UpdateSolution"}
-	i_AmazonPersonalize                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "AmazonPersonalize"}
-	i_AccountId                              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "AccountId"}
-	iAlgorithm                               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Algorithm"}
-	iAlgorithmImage                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "AlgorithmImage"}
-	i_Arn                                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Arn"}
-	i_ArnList                                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ArnList"}
-	iAutoMLConfig                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "AutoMLConfig"}
-	iAutoMLResult                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "AutoMLResult"}
-	iAutoTrainingConfig                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "AutoTrainingConfig"}
-	i_AvroSchema                             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "AvroSchema"}
-	iBatchInferenceJob                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "BatchInferenceJob"}
-	iBatchInferenceJobConfig                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "BatchInferenceJobConfig"}
-	iBatchInferenceJobInput                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "BatchInferenceJobInput"}
-	iBatchInferenceJobMode                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "BatchInferenceJobMode"}
-	iBatchInferenceJobOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "BatchInferenceJobOutput"}
-	i_BatchInferenceJobs                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "BatchInferenceJobs"}
-	iBatchInferenceJobSummary                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "BatchInferenceJobSummary"}
-	iBatchSegmentJob                         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "BatchSegmentJob"}
-	iBatchSegmentJobInput                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "BatchSegmentJobInput"}
-	iBatchSegmentJobOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "BatchSegmentJobOutput"}
-	i_BatchSegmentJobs                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "BatchSegmentJobs"}
-	iBatchSegmentJobSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "BatchSegmentJobSummary"}
-	i_Boolean                                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Boolean"}
-	iCampaign                                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Campaign"}
-	iCampaignConfig                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CampaignConfig"}
-	i_Campaigns                              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Campaigns"}
-	iCampaignSummary                         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CampaignSummary"}
-	iCampaignUpdateSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CampaignUpdateSummary"}
-	iCategoricalHyperParameterRange          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CategoricalHyperParameterRange"}
-	i_CategoricalHyperParameterRanges        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CategoricalHyperParameterRanges"}
-	i_CategoricalValue                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CategoricalValue"}
-	i_CategoricalValues                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CategoricalValues"}
-	i_ColumnName                             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ColumnName"}
-	i_ColumnNamesList                        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ColumnNamesList"}
-	iContinuousHyperParameterRange           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ContinuousHyperParameterRange"}
-	i_ContinuousHyperParameterRanges         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ContinuousHyperParameterRanges"}
-	i_ContinuousMaxValue                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ContinuousMaxValue"}
-	i_ContinuousMinValue                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ContinuousMinValue"}
-	iDataDeletionJob                         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DataDeletionJob"}
-	i_DataDeletionJobs                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DataDeletionJobs"}
-	iDataDeletionJobSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DataDeletionJobSummary"}
-	iDataset                                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Dataset"}
-	iDatasetExportJob                        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DatasetExportJob"}
-	iDatasetExportJobOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DatasetExportJobOutput"}
-	i_DatasetExportJobs                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DatasetExportJobs"}
-	iDatasetExportJobSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DatasetExportJobSummary"}
-	iDatasetGroup                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DatasetGroup"}
-	i_DatasetGroups                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DatasetGroups"}
-	iDatasetGroupSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DatasetGroupSummary"}
-	iDatasetImportJob                        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DatasetImportJob"}
-	i_DatasetImportJobs                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DatasetImportJobs"}
-	iDatasetImportJobSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DatasetImportJobSummary"}
-	i_Datasets                               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Datasets"}
-	iDatasetSchema                           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DatasetSchema"}
-	iDatasetSchemaSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DatasetSchemaSummary"}
-	iDatasetSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DatasetSummary"}
-	i_DatasetType                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DatasetType"}
-	iDatasetUpdateSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DatasetUpdateSummary"}
-	iDataSource                              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DataSource"}
-	i_Date                                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Date"}
-	iDefaultCategoricalHyperParameterRange   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DefaultCategoricalHyperParameterRange"}
-	i_DefaultCategoricalHyperParameterRanges = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DefaultCategoricalHyperParameterRanges"}
-	iDefaultContinuousHyperParameterRange    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DefaultContinuousHyperParameterRange"}
-	i_DefaultContinuousHyperParameterRanges  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DefaultContinuousHyperParameterRanges"}
-	iDefaultHyperParameterRanges             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DefaultHyperParameterRanges"}
-	iDefaultIntegerHyperParameterRange       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DefaultIntegerHyperParameterRange"}
-	i_DefaultIntegerHyperParameterRanges     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DefaultIntegerHyperParameterRanges"}
-	i_Description                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Description"}
-	i_DockerURI                              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DockerURI"}
-	iDomain                                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Domain"}
-	i_ErrorMessage                           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ErrorMessage"}
-	iEventParameters                         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "EventParameters"}
-	i_EventParametersList                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "EventParametersList"}
-	iEventsConfig                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "EventsConfig"}
-	iEventTracker                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "EventTracker"}
-	i_EventTrackers                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "EventTrackers"}
-	iEventTrackerSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "EventTrackerSummary"}
-	i_EventType                              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "EventType"}
-	i_EventTypeThresholdValue                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "EventTypeThresholdValue"}
-	i_EventTypeWeight                        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "EventTypeWeight"}
-	i_EventValueThreshold                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "EventValueThreshold"}
-	i_ExcludedDatasetColumns                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ExcludedDatasetColumns"}
-	i_FailureReason                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "FailureReason"}
-	iFeatureTransformation                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "FeatureTransformation"}
-	i_FeatureTransformationParameters        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "FeatureTransformationParameters"}
-	i_FeaturizationParameters                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "FeaturizationParameters"}
-	iFieldsForThemeGeneration                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "FieldsForThemeGeneration"}
-	iFilter                                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Filter"}
-	i_FilterExpression                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "FilterExpression"}
-	i_Filters                                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Filters"}
-	iFilterSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "FilterSummary"}
-	iHPOConfig                               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "HPOConfig"}
-	iHPOObjective                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "HPOObjective"}
-	i_HPOObjectiveType                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "HPOObjectiveType"}
-	i_HPOResource                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "HPOResource"}
-	iHPOResourceConfig                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "HPOResourceConfig"}
-	iHyperParameterRanges                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "HyperParameterRanges"}
-	i_HyperParameters                        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "HyperParameters"}
-	iImportMode                              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ImportMode"}
-	i_IncludedDatasetColumns                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "IncludedDatasetColumns"}
-	iIngestionMode                           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "IngestionMode"}
-	i_Integer                                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Integer"}
-	iIntegerHyperParameterRange              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "IntegerHyperParameterRange"}
-	i_IntegerHyperParameterRanges            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "IntegerHyperParameterRanges"}
-	i_IntegerMaxValue                        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "IntegerMaxValue"}
-	i_IntegerMinValue                        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "IntegerMinValue"}
-	iInvalidInputException                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "InvalidInputException"}
-	iInvalidNextTokenException               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "InvalidNextTokenException"}
-	i_ItemAttribute                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ItemAttribute"}
-	i_KmsKeyArn                              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "KmsKeyArn"}
-	iLimitExceededException                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "LimitExceededException"}
-	i_MaxResults                             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "MaxResults"}
-	iMetricAttribute                         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "MetricAttribute"}
-	i_MetricAttributes                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "MetricAttributes"}
-	i_MetricAttributesNamesList              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "MetricAttributesNamesList"}
-	iMetricAttribution                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "MetricAttribution"}
-	iMetricAttributionOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "MetricAttributionOutput"}
-	i_MetricAttributions                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "MetricAttributions"}
-	iMetricAttributionSummary                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "MetricAttributionSummary"}
-	i_MetricExpression                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "MetricExpression"}
-	i_MetricName                             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "MetricName"}
-	i_MetricRegex                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "MetricRegex"}
-	i_Metrics                                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Metrics"}
-	i_MetricValue                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "MetricValue"}
-	i_Name                                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Name"}
-	i_NextToken                              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "NextToken"}
-	i_NumBatchResults                        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "NumBatchResults"}
-	iObjectiveSensitivity                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ObjectiveSensitivity"}
-	iOptimizationObjective                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "OptimizationObjective"}
-	i_ParameterName                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ParameterName"}
-	i_ParameterValue                         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ParameterValue"}
-	i_PerformAutoML                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "PerformAutoML"}
-	i_PerformAutoTraining                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "PerformAutoTraining"}
-	i_PerformHPO                             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "PerformHPO"}
-	i_PerformIncrementalUpdate               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "PerformIncrementalUpdate"}
-	i_RankingInfluence                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "RankingInfluence"}
-	iRankingInfluenceType                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "RankingInfluenceType"}
-	i_RankingInfluenceWeight                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "RankingInfluenceWeight"}
-	iRecipe                                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Recipe"}
-	iRecipeProvider                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "RecipeProvider"}
-	i_Recipes                                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Recipes"}
-	iRecipeSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "RecipeSummary"}
-	i_RecipeType                             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "RecipeType"}
-	iRecommender                             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Recommender"}
-	iRecommenderConfig                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "RecommenderConfig"}
-	i_Recommenders                           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Recommenders"}
-	iRecommenderSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "RecommenderSummary"}
-	iRecommenderUpdateSummary                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "RecommenderUpdateSummary"}
-	iResourceAlreadyExistsException          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ResourceAlreadyExistsException"}
-	i_ResourceConfig                         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ResourceConfig"}
-	iResourceInUseException                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ResourceInUseException"}
-	iResourceNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ResourceNotFoundException"}
-	i_RoleArn                                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "RoleArn"}
-	iS3DataConfig                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "S3DataConfig"}
-	i_S3Location                             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "S3Location"}
-	i_SchedulingExpression                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "SchedulingExpression"}
-	i_Schemas                                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Schemas"}
-	iSolution                                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Solution"}
-	iSolutionConfig                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "SolutionConfig"}
-	i_Solutions                              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Solutions"}
-	iSolutionSummary                         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "SolutionSummary"}
-	iSolutionUpdateConfig                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "SolutionUpdateConfig"}
-	iSolutionUpdateSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "SolutionUpdateSummary"}
-	iSolutionVersion                         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "SolutionVersion"}
-	i_SolutionVersions                       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "SolutionVersions"}
-	iSolutionVersionSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "SolutionVersionSummary"}
-	i_Status                                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Status"}
-	iTag                                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Tag"}
-	i_TagKey                                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TagKey"}
-	i_TagKeys                                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TagKeys"}
-	i_Tags                                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Tags"}
-	i_TagValue                               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TagValue"}
-	iThemeGenerationConfig                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ThemeGenerationConfig"}
-	iTooManyTagKeysException                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TooManyTagKeysException"}
-	iTooManyTagsException                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TooManyTagsException"}
-	i_TrackingId                             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TrackingId"}
-	iTrainingDataConfig                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TrainingDataConfig"}
-	i_TrainingHours                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TrainingHours"}
-	i_TrainingInputMode                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TrainingInputMode"}
-	iTrainingMode                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TrainingMode"}
-	iTrainingType                            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TrainingType"}
-	i_TransactionsPerSecond                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TransactionsPerSecond"}
-	i_Tunable                                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "Tunable"}
-	iTunedHPOParams                          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TunedHPOParams"}
-	iCreateBatchInferenceJobRequest          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateBatchInferenceJobRequest"}
-	iCreateBatchInferenceJobResponse         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateBatchInferenceJobResponse"}
-	iCreateBatchSegmentJobRequest            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateBatchSegmentJobRequest"}
-	iCreateBatchSegmentJobResponse           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateBatchSegmentJobResponse"}
-	iCreateCampaignRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateCampaignRequest"}
-	iCreateCampaignResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateCampaignResponse"}
-	iCreateDataDeletionJobRequest            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateDataDeletionJobRequest"}
-	iCreateDataDeletionJobResponse           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateDataDeletionJobResponse"}
-	iCreateDatasetExportJobRequest           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateDatasetExportJobRequest"}
-	iCreateDatasetExportJobResponse          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateDatasetExportJobResponse"}
-	iCreateDatasetGroupRequest               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateDatasetGroupRequest"}
-	iCreateDatasetGroupResponse              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateDatasetGroupResponse"}
-	iCreateDatasetImportJobRequest           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateDatasetImportJobRequest"}
-	iCreateDatasetImportJobResponse          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateDatasetImportJobResponse"}
-	iCreateDatasetRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateDatasetRequest"}
-	iCreateDatasetResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateDatasetResponse"}
-	iCreateEventTrackerRequest               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateEventTrackerRequest"}
-	iCreateEventTrackerResponse              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateEventTrackerResponse"}
-	iCreateFilterRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateFilterRequest"}
-	iCreateFilterResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateFilterResponse"}
-	iCreateMetricAttributionRequest          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateMetricAttributionRequest"}
-	iCreateMetricAttributionResponse         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateMetricAttributionResponse"}
-	iCreateRecommenderRequest                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateRecommenderRequest"}
-	iCreateRecommenderResponse               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateRecommenderResponse"}
-	iCreateSchemaRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateSchemaRequest"}
-	iCreateSchemaResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateSchemaResponse"}
-	iCreateSolutionRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateSolutionRequest"}
-	iCreateSolutionResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateSolutionResponse"}
-	iCreateSolutionVersionRequest            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateSolutionVersionRequest"}
-	iCreateSolutionVersionResponse           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "CreateSolutionVersionResponse"}
-	iDeleteCampaignRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteCampaignRequest"}
-	iDeleteDatasetGroupRequest               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteDatasetGroupRequest"}
-	iDeleteDatasetRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteDatasetRequest"}
-	iDeleteEventTrackerRequest               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteEventTrackerRequest"}
-	iDeleteFilterRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteFilterRequest"}
-	iDeleteMetricAttributionRequest          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteMetricAttributionRequest"}
-	iDeleteRecommenderRequest                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteRecommenderRequest"}
-	iDeleteSchemaRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteSchemaRequest"}
-	iDeleteSolutionRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DeleteSolutionRequest"}
-	iDescribeAlgorithmRequest                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeAlgorithmRequest"}
-	iDescribeAlgorithmResponse               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeAlgorithmResponse"}
-	iDescribeBatchInferenceJobRequest        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeBatchInferenceJobRequest"}
-	iDescribeBatchInferenceJobResponse       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeBatchInferenceJobResponse"}
-	iDescribeBatchSegmentJobRequest          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeBatchSegmentJobRequest"}
-	iDescribeBatchSegmentJobResponse         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeBatchSegmentJobResponse"}
-	iDescribeCampaignRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeCampaignRequest"}
-	iDescribeCampaignResponse                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeCampaignResponse"}
-	iDescribeDataDeletionJobRequest          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeDataDeletionJobRequest"}
-	iDescribeDataDeletionJobResponse         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeDataDeletionJobResponse"}
-	iDescribeDatasetExportJobRequest         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeDatasetExportJobRequest"}
-	iDescribeDatasetExportJobResponse        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeDatasetExportJobResponse"}
-	iDescribeDatasetGroupRequest             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeDatasetGroupRequest"}
-	iDescribeDatasetGroupResponse            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeDatasetGroupResponse"}
-	iDescribeDatasetImportJobRequest         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeDatasetImportJobRequest"}
-	iDescribeDatasetImportJobResponse        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeDatasetImportJobResponse"}
-	iDescribeDatasetRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeDatasetRequest"}
-	iDescribeDatasetResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeDatasetResponse"}
-	iDescribeEventTrackerRequest             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeEventTrackerRequest"}
-	iDescribeEventTrackerResponse            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeEventTrackerResponse"}
-	iDescribeFeatureTransformationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeFeatureTransformationRequest"}
-	iDescribeFeatureTransformationResponse   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeFeatureTransformationResponse"}
-	iDescribeFilterRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeFilterRequest"}
-	iDescribeFilterResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeFilterResponse"}
-	iDescribeMetricAttributionRequest        = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeMetricAttributionRequest"}
-	iDescribeMetricAttributionResponse       = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeMetricAttributionResponse"}
-	iDescribeRecipeRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeRecipeRequest"}
-	iDescribeRecipeResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeRecipeResponse"}
-	iDescribeRecommenderRequest              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeRecommenderRequest"}
-	iDescribeRecommenderResponse             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeRecommenderResponse"}
-	iDescribeSchemaRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeSchemaRequest"}
-	iDescribeSchemaResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeSchemaResponse"}
-	iDescribeSolutionRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeSolutionRequest"}
-	iDescribeSolutionResponse                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeSolutionResponse"}
-	iDescribeSolutionVersionRequest          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeSolutionVersionRequest"}
-	iDescribeSolutionVersionResponse         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "DescribeSolutionVersionResponse"}
-	iGetSolutionMetricsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "GetSolutionMetricsRequest"}
-	iGetSolutionMetricsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "GetSolutionMetricsResponse"}
-	iListBatchInferenceJobsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListBatchInferenceJobsRequest"}
-	iListBatchInferenceJobsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListBatchInferenceJobsResponse"}
-	iListBatchSegmentJobsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListBatchSegmentJobsRequest"}
-	iListBatchSegmentJobsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListBatchSegmentJobsResponse"}
-	iListCampaignsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListCampaignsRequest"}
-	iListCampaignsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListCampaignsResponse"}
-	iListDataDeletionJobsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListDataDeletionJobsRequest"}
-	iListDataDeletionJobsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListDataDeletionJobsResponse"}
-	iListDatasetExportJobsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListDatasetExportJobsRequest"}
-	iListDatasetExportJobsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListDatasetExportJobsResponse"}
-	iListDatasetGroupsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListDatasetGroupsRequest"}
-	iListDatasetGroupsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListDatasetGroupsResponse"}
-	iListDatasetImportJobsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListDatasetImportJobsRequest"}
-	iListDatasetImportJobsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListDatasetImportJobsResponse"}
-	iListDatasetsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListDatasetsRequest"}
-	iListDatasetsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListDatasetsResponse"}
-	iListEventTrackersRequest                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListEventTrackersRequest"}
-	iListEventTrackersResponse               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListEventTrackersResponse"}
-	iListFiltersRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListFiltersRequest"}
-	iListFiltersResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListFiltersResponse"}
-	iListMetricAttributionMetricsRequest     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListMetricAttributionMetricsRequest"}
-	iListMetricAttributionMetricsResponse    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListMetricAttributionMetricsResponse"}
-	iListMetricAttributionsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListMetricAttributionsRequest"}
-	iListMetricAttributionsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListMetricAttributionsResponse"}
-	iListRecipesRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListRecipesRequest"}
-	iListRecipesResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListRecipesResponse"}
-	iListRecommendersRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListRecommendersRequest"}
-	iListRecommendersResponse                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListRecommendersResponse"}
-	iListSchemasRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListSchemasRequest"}
-	iListSchemasResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListSchemasResponse"}
-	iListSolutionsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListSolutionsRequest"}
-	iListSolutionsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListSolutionsResponse"}
-	iListSolutionVersionsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListSolutionVersionsRequest"}
-	iListSolutionVersionsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListSolutionVersionsResponse"}
-	iListTagsForResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "ListTagsForResourceResponse"}
-	iStartRecommenderRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "StartRecommenderRequest"}
-	iStartRecommenderResponse                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "StartRecommenderResponse"}
-	iStopRecommenderRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "StopRecommenderRequest"}
-	iStopRecommenderResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "StopRecommenderResponse"}
-	iStopSolutionVersionCreationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "StopSolutionVersionCreationRequest"}
-	iTagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TagResourceRequest"}
-	iTagResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "TagResourceResponse"}
-	iUntagResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UntagResourceResponse"}
-	iUpdateCampaignRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UpdateCampaignRequest"}
-	iUpdateCampaignResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UpdateCampaignResponse"}
-	iUpdateDatasetRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UpdateDatasetRequest"}
-	iUpdateDatasetResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UpdateDatasetResponse"}
-	iUpdateMetricAttributionRequest          = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UpdateMetricAttributionRequest"}
-	iUpdateMetricAttributionResponse         = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UpdateMetricAttributionResponse"}
-	iUpdateRecommenderRequest                = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UpdateRecommenderRequest"}
-	iUpdateRecommenderResponse               = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UpdateRecommenderResponse"}
-	iUpdateSolutionRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UpdateSolutionRequest"}
-	iUpdateSolutionResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.personalize", Name: "UpdateSolutionResponse"}
-	pUnit                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAlgorithm = smithy.SchemaMembers{List: []*smithy.Schema{&sAlgorithm_name, &sAlgorithm_algorithmArn, &sAlgorithm_algorithmImage, &sAlgorithm_defaultHyperParameters, &sAlgorithm_defaultHyperParameterRanges, &sAlgorithm_defaultResourceConfig, &sAlgorithm_trainingInputMode, &sAlgorithm_roleArn, &sAlgorithm_creationDateTime, &sAlgorithm_lastUpdatedDateTime}, Hash: &hAlgorithm}
-var mAlgorithmImage = smithy.SchemaMembers{List: []*smithy.Schema{&sAlgorithmImage_name, &sAlgorithmImage_dockerURI}}
-var m_ArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ArnList_member}}
-var mAutoMLConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoMLConfig_metricName, &sAutoMLConfig_recipeList}}
-var mAutoMLResult = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoMLResult_bestRecipeArn}}
-var mAutoTrainingConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoTrainingConfig_schedulingExpression}}
-var mBatchInferenceJob = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchInferenceJob_jobName, &sBatchInferenceJob_batchInferenceJobArn, &sBatchInferenceJob_filterArn, &sBatchInferenceJob_failureReason, &sBatchInferenceJob_solutionVersionArn, &sBatchInferenceJob_numResults, &sBatchInferenceJob_jobInput, &sBatchInferenceJob_jobOutput, &sBatchInferenceJob_batchInferenceJobConfig, &sBatchInferenceJob_roleArn, &sBatchInferenceJob_batchInferenceJobMode, &sBatchInferenceJob_themeGenerationConfig, &sBatchInferenceJob_status, &sBatchInferenceJob_creationDateTime, &sBatchInferenceJob_lastUpdatedDateTime}, Hash: &hBatchInferenceJob}
-var mBatchInferenceJobConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchInferenceJobConfig_itemExplorationConfig, &sBatchInferenceJobConfig_rankingInfluence}}
-var mBatchInferenceJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchInferenceJobInput_s3DataSource}}
-var mBatchInferenceJobMode = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchInferenceJobMode_BATCH_INFERENCE, &sBatchInferenceJobMode_THEME_GENERATION}}
-var mBatchInferenceJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchInferenceJobOutput_s3DataDestination}}
-var m_BatchInferenceJobs = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchInferenceJobs_member}}
-var mBatchInferenceJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchInferenceJobSummary_batchInferenceJobArn, &sBatchInferenceJobSummary_jobName, &sBatchInferenceJobSummary_status, &sBatchInferenceJobSummary_creationDateTime, &sBatchInferenceJobSummary_lastUpdatedDateTime, &sBatchInferenceJobSummary_failureReason, &sBatchInferenceJobSummary_solutionVersionArn, &sBatchInferenceJobSummary_batchInferenceJobMode}}
-var mBatchSegmentJob = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchSegmentJob_jobName, &sBatchSegmentJob_batchSegmentJobArn, &sBatchSegmentJob_filterArn, &sBatchSegmentJob_failureReason, &sBatchSegmentJob_solutionVersionArn, &sBatchSegmentJob_numResults, &sBatchSegmentJob_jobInput, &sBatchSegmentJob_jobOutput, &sBatchSegmentJob_roleArn, &sBatchSegmentJob_status, &sBatchSegmentJob_creationDateTime, &sBatchSegmentJob_lastUpdatedDateTime}, Hash: &hBatchSegmentJob}
-var mBatchSegmentJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchSegmentJobInput_s3DataSource}}
-var mBatchSegmentJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchSegmentJobOutput_s3DataDestination}}
-var m_BatchSegmentJobs = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchSegmentJobs_member}}
-var mBatchSegmentJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchSegmentJobSummary_batchSegmentJobArn, &sBatchSegmentJobSummary_jobName, &sBatchSegmentJobSummary_status, &sBatchSegmentJobSummary_creationDateTime, &sBatchSegmentJobSummary_lastUpdatedDateTime, &sBatchSegmentJobSummary_failureReason, &sBatchSegmentJobSummary_solutionVersionArn}}
-var mCampaign = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaign_name, &sCampaign_campaignArn, &sCampaign_solutionVersionArn, &sCampaign_minProvisionedTPS, &sCampaign_campaignConfig, &sCampaign_status, &sCampaign_failureReason, &sCampaign_creationDateTime, &sCampaign_lastUpdatedDateTime, &sCampaign_latestCampaignUpdate}, Hash: &hCampaign}
-var mCampaignConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignConfig_itemExplorationConfig, &sCampaignConfig_enableMetadataWithRecommendations, &sCampaignConfig_syncWithLatestSolutionVersion, &sCampaignConfig_rankingInfluence}}
-var m_Campaigns = smithy.SchemaMembers{List: []*smithy.Schema{&s_Campaigns_member}}
-var mCampaignSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignSummary_name, &sCampaignSummary_campaignArn, &sCampaignSummary_status, &sCampaignSummary_creationDateTime, &sCampaignSummary_lastUpdatedDateTime, &sCampaignSummary_failureReason}}
-var mCampaignUpdateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignUpdateSummary_solutionVersionArn, &sCampaignUpdateSummary_minProvisionedTPS, &sCampaignUpdateSummary_campaignConfig, &sCampaignUpdateSummary_status, &sCampaignUpdateSummary_failureReason, &sCampaignUpdateSummary_creationDateTime, &sCampaignUpdateSummary_lastUpdatedDateTime}}
-var mCategoricalHyperParameterRange = smithy.SchemaMembers{List: []*smithy.Schema{&sCategoricalHyperParameterRange_name, &sCategoricalHyperParameterRange_values}}
-var m_CategoricalHyperParameterRanges = smithy.SchemaMembers{List: []*smithy.Schema{&s_CategoricalHyperParameterRanges_member}}
-var m_CategoricalValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_CategoricalValues_member}}
-var m_ColumnNamesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ColumnNamesList_member}}
-var mContinuousHyperParameterRange = smithy.SchemaMembers{List: []*smithy.Schema{&sContinuousHyperParameterRange_name, &sContinuousHyperParameterRange_minValue, &sContinuousHyperParameterRange_maxValue}}
-var m_ContinuousHyperParameterRanges = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContinuousHyperParameterRanges_member}}
-var mDataDeletionJob = smithy.SchemaMembers{List: []*smithy.Schema{&sDataDeletionJob_jobName, &sDataDeletionJob_dataDeletionJobArn, &sDataDeletionJob_datasetGroupArn, &sDataDeletionJob_dataSource, &sDataDeletionJob_roleArn, &sDataDeletionJob_status, &sDataDeletionJob_numDeleted, &sDataDeletionJob_creationDateTime, &sDataDeletionJob_lastUpdatedDateTime, &sDataDeletionJob_failureReason}, Hash: &hDataDeletionJob}
-var m_DataDeletionJobs = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataDeletionJobs_member}}
-var mDataDeletionJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDataDeletionJobSummary_dataDeletionJobArn, &sDataDeletionJobSummary_datasetGroupArn, &sDataDeletionJobSummary_jobName, &sDataDeletionJobSummary_status, &sDataDeletionJobSummary_creationDateTime, &sDataDeletionJobSummary_lastUpdatedDateTime, &sDataDeletionJobSummary_failureReason}}
-var mDataset = smithy.SchemaMembers{List: []*smithy.Schema{&sDataset_name, &sDataset_datasetArn, &sDataset_datasetGroupArn, &sDataset_datasetType, &sDataset_schemaArn, &sDataset_status, &sDataset_creationDateTime, &sDataset_lastUpdatedDateTime, &sDataset_latestDatasetUpdate, &sDataset_trackingId}, Hash: &hDataset}
-var mDatasetExportJob = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetExportJob_jobName, &sDatasetExportJob_datasetExportJobArn, &sDatasetExportJob_datasetArn, &sDatasetExportJob_ingestionMode, &sDatasetExportJob_roleArn, &sDatasetExportJob_status, &sDatasetExportJob_jobOutput, &sDatasetExportJob_creationDateTime, &sDatasetExportJob_lastUpdatedDateTime, &sDatasetExportJob_failureReason}, Hash: &hDatasetExportJob}
-var mDatasetExportJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetExportJobOutput_s3DataDestination}}
-var m_DatasetExportJobs = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatasetExportJobs_member}}
-var mDatasetExportJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetExportJobSummary_datasetExportJobArn, &sDatasetExportJobSummary_jobName, &sDatasetExportJobSummary_status, &sDatasetExportJobSummary_creationDateTime, &sDatasetExportJobSummary_lastUpdatedDateTime, &sDatasetExportJobSummary_failureReason}}
-var mDatasetGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetGroup_name, &sDatasetGroup_datasetGroupArn, &sDatasetGroup_status, &sDatasetGroup_roleArn, &sDatasetGroup_kmsKeyArn, &sDatasetGroup_creationDateTime, &sDatasetGroup_lastUpdatedDateTime, &sDatasetGroup_failureReason, &sDatasetGroup_domain}, Hash: &hDatasetGroup}
-var m_DatasetGroups = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatasetGroups_member}}
-var mDatasetGroupSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetGroupSummary_name, &sDatasetGroupSummary_datasetGroupArn, &sDatasetGroupSummary_status, &sDatasetGroupSummary_creationDateTime, &sDatasetGroupSummary_lastUpdatedDateTime, &sDatasetGroupSummary_failureReason, &sDatasetGroupSummary_domain}}
-var mDatasetImportJob = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetImportJob_jobName, &sDatasetImportJob_datasetImportJobArn, &sDatasetImportJob_datasetArn, &sDatasetImportJob_dataSource, &sDatasetImportJob_roleArn, &sDatasetImportJob_status, &sDatasetImportJob_creationDateTime, &sDatasetImportJob_lastUpdatedDateTime, &sDatasetImportJob_failureReason, &sDatasetImportJob_importMode, &sDatasetImportJob_publishAttributionMetricsToS3}, Hash: &hDatasetImportJob}
-var m_DatasetImportJobs = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatasetImportJobs_member}}
-var mDatasetImportJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetImportJobSummary_datasetImportJobArn, &sDatasetImportJobSummary_jobName, &sDatasetImportJobSummary_status, &sDatasetImportJobSummary_creationDateTime, &sDatasetImportJobSummary_lastUpdatedDateTime, &sDatasetImportJobSummary_failureReason, &sDatasetImportJobSummary_importMode}}
-var m_Datasets = smithy.SchemaMembers{List: []*smithy.Schema{&s_Datasets_member}}
-var mDatasetSchema = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetSchema_name, &sDatasetSchema_schemaArn, &sDatasetSchema_schema, &sDatasetSchema_creationDateTime, &sDatasetSchema_lastUpdatedDateTime, &sDatasetSchema_domain}}
-var mDatasetSchemaSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetSchemaSummary_name, &sDatasetSchemaSummary_schemaArn, &sDatasetSchemaSummary_creationDateTime, &sDatasetSchemaSummary_lastUpdatedDateTime, &sDatasetSchemaSummary_domain}}
-var mDatasetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetSummary_name, &sDatasetSummary_datasetArn, &sDatasetSummary_datasetType, &sDatasetSummary_status, &sDatasetSummary_creationDateTime, &sDatasetSummary_lastUpdatedDateTime}}
-var mDatasetUpdateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDatasetUpdateSummary_schemaArn, &sDatasetUpdateSummary_status, &sDatasetUpdateSummary_failureReason, &sDatasetUpdateSummary_creationDateTime, &sDatasetUpdateSummary_lastUpdatedDateTime}}
-var mDataSource = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSource_dataLocation}}
-var mDefaultCategoricalHyperParameterRange = smithy.SchemaMembers{List: []*smithy.Schema{&sDefaultCategoricalHyperParameterRange_name, &sDefaultCategoricalHyperParameterRange_values, &sDefaultCategoricalHyperParameterRange_isTunable}}
-var m_DefaultCategoricalHyperParameterRanges = smithy.SchemaMembers{List: []*smithy.Schema{&s_DefaultCategoricalHyperParameterRanges_member}}
-var mDefaultContinuousHyperParameterRange = smithy.SchemaMembers{List: []*smithy.Schema{&sDefaultContinuousHyperParameterRange_name, &sDefaultContinuousHyperParameterRange_minValue, &sDefaultContinuousHyperParameterRange_maxValue, &sDefaultContinuousHyperParameterRange_isTunable}}
-var m_DefaultContinuousHyperParameterRanges = smithy.SchemaMembers{List: []*smithy.Schema{&s_DefaultContinuousHyperParameterRanges_member}}
-var mDefaultHyperParameterRanges = smithy.SchemaMembers{List: []*smithy.Schema{&sDefaultHyperParameterRanges_integerHyperParameterRanges, &sDefaultHyperParameterRanges_continuousHyperParameterRanges, &sDefaultHyperParameterRanges_categoricalHyperParameterRanges}}
-var mDefaultIntegerHyperParameterRange = smithy.SchemaMembers{List: []*smithy.Schema{&sDefaultIntegerHyperParameterRange_name, &sDefaultIntegerHyperParameterRange_minValue, &sDefaultIntegerHyperParameterRange_maxValue, &sDefaultIntegerHyperParameterRange_isTunable}}
-var m_DefaultIntegerHyperParameterRanges = smithy.SchemaMembers{List: []*smithy.Schema{&s_DefaultIntegerHyperParameterRanges_member}}
-var mDomain = smithy.SchemaMembers{List: []*smithy.Schema{&sDomain_ECOMMERCE, &sDomain_VIDEO_ON_DEMAND}}
-var mEventParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sEventParameters_eventType, &sEventParameters_eventValueThreshold, &sEventParameters_weight}}
-var m_EventParametersList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventParametersList_member}}
-var mEventsConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sEventsConfig_eventParametersList}}
-var mEventTracker = smithy.SchemaMembers{List: []*smithy.Schema{&sEventTracker_name, &sEventTracker_eventTrackerArn, &sEventTracker_accountId, &sEventTracker_trackingId, &sEventTracker_datasetGroupArn, &sEventTracker_status, &sEventTracker_creationDateTime, &sEventTracker_lastUpdatedDateTime}}
-var m_EventTrackers = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventTrackers_member}}
-var mEventTrackerSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEventTrackerSummary_name, &sEventTrackerSummary_eventTrackerArn, &sEventTrackerSummary_status, &sEventTrackerSummary_creationDateTime, &sEventTrackerSummary_lastUpdatedDateTime}}
-var m_ExcludedDatasetColumns = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExcludedDatasetColumns_key, &s_ExcludedDatasetColumns_value}}
-var mFeatureTransformation = smithy.SchemaMembers{List: []*smithy.Schema{&sFeatureTransformation_name, &sFeatureTransformation_featureTransformationArn, &sFeatureTransformation_defaultParameters, &sFeatureTransformation_creationDateTime, &sFeatureTransformation_lastUpdatedDateTime, &sFeatureTransformation_status}}
-var m_FeatureTransformationParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_FeatureTransformationParameters_key, &s_FeatureTransformationParameters_value}}
-var m_FeaturizationParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_FeaturizationParameters_key, &s_FeaturizationParameters_value}}
-var mFieldsForThemeGeneration = smithy.SchemaMembers{List: []*smithy.Schema{&sFieldsForThemeGeneration_itemName}}
-var mFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sFilter_name, &sFilter_filterArn, &sFilter_creationDateTime, &sFilter_lastUpdatedDateTime, &sFilter_datasetGroupArn, &sFilter_failureReason, &sFilter_filterExpression, &sFilter_status}}
-var m_Filters = smithy.SchemaMembers{List: []*smithy.Schema{&s_Filters_member}}
-var mFilterSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterSummary_name, &sFilterSummary_filterArn, &sFilterSummary_creationDateTime, &sFilterSummary_lastUpdatedDateTime, &sFilterSummary_datasetGroupArn, &sFilterSummary_failureReason, &sFilterSummary_status}}
-var mHPOConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sHPOConfig_hpoObjective, &sHPOConfig_hpoResourceConfig, &sHPOConfig_algorithmHyperParameterRanges}}
-var mHPOObjective = smithy.SchemaMembers{List: []*smithy.Schema{&sHPOObjective_type, &sHPOObjective_metricName, &sHPOObjective_metricRegex}}
-var mHPOResourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sHPOResourceConfig_maxNumberOfTrainingJobs, &sHPOResourceConfig_maxParallelTrainingJobs}}
-var mHyperParameterRanges = smithy.SchemaMembers{List: []*smithy.Schema{&sHyperParameterRanges_integerHyperParameterRanges, &sHyperParameterRanges_continuousHyperParameterRanges, &sHyperParameterRanges_categoricalHyperParameterRanges}}
-var m_HyperParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_HyperParameters_key, &s_HyperParameters_value}}
-var mImportMode = smithy.SchemaMembers{List: []*smithy.Schema{&sImportMode_FULL, &sImportMode_INCREMENTAL}}
-var m_IncludedDatasetColumns = smithy.SchemaMembers{List: []*smithy.Schema{&s_IncludedDatasetColumns_key, &s_IncludedDatasetColumns_value}}
-var mIngestionMode = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionMode_BULK, &sIngestionMode_PUT, &sIngestionMode_ALL}}
-var mIntegerHyperParameterRange = smithy.SchemaMembers{List: []*smithy.Schema{&sIntegerHyperParameterRange_name, &sIntegerHyperParameterRange_minValue, &sIntegerHyperParameterRange_maxValue}}
-var m_IntegerHyperParameterRanges = smithy.SchemaMembers{List: []*smithy.Schema{&s_IntegerHyperParameterRanges_member}}
-var mInvalidInputException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidInputException_message}}
-var mInvalidNextTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidNextTokenException_message}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_message}}
-var mMetricAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricAttribute_eventType, &sMetricAttribute_metricName, &sMetricAttribute_expression}}
-var m_MetricAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricAttributes_member}}
-var m_MetricAttributesNamesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricAttributesNamesList_member}}
-var mMetricAttribution = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricAttribution_name, &sMetricAttribution_metricAttributionArn, &sMetricAttribution_datasetGroupArn, &sMetricAttribution_metricsOutputConfig, &sMetricAttribution_status, &sMetricAttribution_creationDateTime, &sMetricAttribution_lastUpdatedDateTime, &sMetricAttribution_failureReason}}
-var mMetricAttributionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricAttributionOutput_s3DataDestination, &sMetricAttributionOutput_roleArn}}
-var m_MetricAttributions = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricAttributions_member}}
-var mMetricAttributionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricAttributionSummary_name, &sMetricAttributionSummary_metricAttributionArn, &sMetricAttributionSummary_status, &sMetricAttributionSummary_creationDateTime, &sMetricAttributionSummary_lastUpdatedDateTime, &sMetricAttributionSummary_failureReason}}
-var m_Metrics = smithy.SchemaMembers{List: []*smithy.Schema{&s_Metrics_key, &s_Metrics_value}}
-var mObjectiveSensitivity = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectiveSensitivity_LOW, &sObjectiveSensitivity_MEDIUM, &sObjectiveSensitivity_HIGH, &sObjectiveSensitivity_OFF}}
-var mOptimizationObjective = smithy.SchemaMembers{List: []*smithy.Schema{&sOptimizationObjective_itemAttribute, &sOptimizationObjective_objectiveSensitivity}}
-var m_RankingInfluence = smithy.SchemaMembers{List: []*smithy.Schema{&s_RankingInfluence_key, &s_RankingInfluence_value}}
-var mRankingInfluenceType = smithy.SchemaMembers{List: []*smithy.Schema{&sRankingInfluenceType_POPULARITY, &sRankingInfluenceType_FRESHNESS}}
-var mRecipe = smithy.SchemaMembers{List: []*smithy.Schema{&sRecipe_name, &sRecipe_recipeArn, &sRecipe_algorithmArn, &sRecipe_featureTransformationArn, &sRecipe_status, &sRecipe_description, &sRecipe_creationDateTime, &sRecipe_recipeType, &sRecipe_lastUpdatedDateTime}, Hash: &hRecipe}
-var mRecipeProvider = smithy.SchemaMembers{List: []*smithy.Schema{&sRecipeProvider_SERVICE}}
-var m_Recipes = smithy.SchemaMembers{List: []*smithy.Schema{&s_Recipes_member}}
-var mRecipeSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRecipeSummary_name, &sRecipeSummary_recipeArn, &sRecipeSummary_status, &sRecipeSummary_creationDateTime, &sRecipeSummary_lastUpdatedDateTime, &sRecipeSummary_domain}}
-var mRecommender = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommender_recommenderArn, &sRecommender_datasetGroupArn, &sRecommender_name, &sRecommender_recipeArn, &sRecommender_recommenderConfig, &sRecommender_creationDateTime, &sRecommender_lastUpdatedDateTime, &sRecommender_status, &sRecommender_failureReason, &sRecommender_latestRecommenderUpdate, &sRecommender_modelMetrics}, Hash: &hRecommender}
-var mRecommenderConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommenderConfig_itemExplorationConfig, &sRecommenderConfig_minRecommendationRequestsPerSecond, &sRecommenderConfig_trainingDataConfig, &sRecommenderConfig_enableMetadataWithRecommendations}}
-var m_Recommenders = smithy.SchemaMembers{List: []*smithy.Schema{&s_Recommenders_member}}
-var mRecommenderSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommenderSummary_name, &sRecommenderSummary_recommenderArn, &sRecommenderSummary_datasetGroupArn, &sRecommenderSummary_recipeArn, &sRecommenderSummary_recommenderConfig, &sRecommenderSummary_status, &sRecommenderSummary_creationDateTime, &sRecommenderSummary_lastUpdatedDateTime}}
-var mRecommenderUpdateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommenderUpdateSummary_recommenderConfig, &sRecommenderUpdateSummary_creationDateTime, &sRecommenderUpdateSummary_lastUpdatedDateTime, &sRecommenderUpdateSummary_status, &sRecommenderUpdateSummary_failureReason}}
-var mResourceAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceAlreadyExistsException_message}}
-var m_ResourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceConfig_key, &s_ResourceConfig_value}}
-var mResourceInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceInUseException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mS3DataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sS3DataConfig_path, &sS3DataConfig_kmsKeyArn}}
-var m_Schemas = smithy.SchemaMembers{List: []*smithy.Schema{&s_Schemas_member}}
-var mSolution = smithy.SchemaMembers{List: []*smithy.Schema{&sSolution_name, &sSolution_solutionArn, &sSolution_performHPO, &sSolution_performAutoML, &sSolution_performAutoTraining, &sSolution_performIncrementalUpdate, &sSolution_recipeArn, &sSolution_datasetGroupArn, &sSolution_eventType, &sSolution_solutionConfig, &sSolution_autoMLResult, &sSolution_status, &sSolution_creationDateTime, &sSolution_lastUpdatedDateTime, &sSolution_latestSolutionVersion, &sSolution_latestSolutionUpdate}, Hash: &hSolution}
-var mSolutionConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sSolutionConfig_eventValueThreshold, &sSolutionConfig_hpoConfig, &sSolutionConfig_algorithmHyperParameters, &sSolutionConfig_featureTransformationParameters, &sSolutionConfig_autoMLConfig, &sSolutionConfig_eventsConfig, &sSolutionConfig_optimizationObjective, &sSolutionConfig_trainingDataConfig, &sSolutionConfig_autoTrainingConfig}, Hash: &hSolutionConfig}
-var m_Solutions = smithy.SchemaMembers{List: []*smithy.Schema{&s_Solutions_member}}
-var mSolutionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSolutionSummary_name, &sSolutionSummary_solutionArn, &sSolutionSummary_status, &sSolutionSummary_creationDateTime, &sSolutionSummary_lastUpdatedDateTime, &sSolutionSummary_recipeArn}}
-var mSolutionUpdateConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sSolutionUpdateConfig_autoTrainingConfig, &sSolutionUpdateConfig_eventsConfig}}
-var mSolutionUpdateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSolutionUpdateSummary_solutionUpdateConfig, &sSolutionUpdateSummary_status, &sSolutionUpdateSummary_performAutoTraining, &sSolutionUpdateSummary_performIncrementalUpdate, &sSolutionUpdateSummary_creationDateTime, &sSolutionUpdateSummary_lastUpdatedDateTime, &sSolutionUpdateSummary_failureReason}}
-var mSolutionVersion = smithy.SchemaMembers{List: []*smithy.Schema{&sSolutionVersion_name, &sSolutionVersion_solutionVersionArn, &sSolutionVersion_solutionArn, &sSolutionVersion_performHPO, &sSolutionVersion_performAutoML, &sSolutionVersion_performIncrementalUpdate, &sSolutionVersion_recipeArn, &sSolutionVersion_eventType, &sSolutionVersion_datasetGroupArn, &sSolutionVersion_solutionConfig, &sSolutionVersion_trainingHours, &sSolutionVersion_trainingMode, &sSolutionVersion_tunedHPOParams, &sSolutionVersion_status, &sSolutionVersion_failureReason, &sSolutionVersion_creationDateTime, &sSolutionVersion_lastUpdatedDateTime, &sSolutionVersion_trainingType}, Hash: &hSolutionVersion}
-var m_SolutionVersions = smithy.SchemaMembers{List: []*smithy.Schema{&s_SolutionVersions_member}}
-var mSolutionVersionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSolutionVersionSummary_solutionVersionArn, &sSolutionVersionSummary_status, &sSolutionVersionSummary_trainingMode, &sSolutionVersionSummary_trainingType, &sSolutionVersionSummary_creationDateTime, &sSolutionVersionSummary_lastUpdatedDateTime, &sSolutionVersionSummary_failureReason}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_tagKey, &sTag_tagValue}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_member}}
-var mThemeGenerationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sThemeGenerationConfig_fieldsForThemeGeneration}}
-var mTooManyTagKeysException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyTagKeysException_message}}
-var mTooManyTagsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyTagsException_message}}
-var mTrainingDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sTrainingDataConfig_excludedDatasetColumns, &sTrainingDataConfig_includedDatasetColumns}}
-var mTrainingMode = smithy.SchemaMembers{List: []*smithy.Schema{&sTrainingMode_FULL, &sTrainingMode_UPDATE, &sTrainingMode_AUTOTRAIN}}
-var mTrainingType = smithy.SchemaMembers{List: []*smithy.Schema{&sTrainingType_AUTOMATIC, &sTrainingType_MANUAL}}
-var mTunedHPOParams = smithy.SchemaMembers{List: []*smithy.Schema{&sTunedHPOParams_algorithmHyperParameters}}
-var mCreateBatchInferenceJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBatchInferenceJobRequest_jobName, &sCreateBatchInferenceJobRequest_solutionVersionArn, &sCreateBatchInferenceJobRequest_filterArn, &sCreateBatchInferenceJobRequest_numResults, &sCreateBatchInferenceJobRequest_jobInput, &sCreateBatchInferenceJobRequest_jobOutput, &sCreateBatchInferenceJobRequest_roleArn, &sCreateBatchInferenceJobRequest_batchInferenceJobConfig, &sCreateBatchInferenceJobRequest_tags, &sCreateBatchInferenceJobRequest_batchInferenceJobMode, &sCreateBatchInferenceJobRequest_themeGenerationConfig}, Hash: &hCreateBatchInferenceJobRequest}
-var mCreateBatchInferenceJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBatchInferenceJobResponse_batchInferenceJobArn}}
-var mCreateBatchSegmentJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBatchSegmentJobRequest_jobName, &sCreateBatchSegmentJobRequest_solutionVersionArn, &sCreateBatchSegmentJobRequest_filterArn, &sCreateBatchSegmentJobRequest_numResults, &sCreateBatchSegmentJobRequest_jobInput, &sCreateBatchSegmentJobRequest_jobOutput, &sCreateBatchSegmentJobRequest_roleArn, &sCreateBatchSegmentJobRequest_tags}}
-var mCreateBatchSegmentJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBatchSegmentJobResponse_batchSegmentJobArn}}
-var mCreateCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCampaignRequest_name, &sCreateCampaignRequest_solutionVersionArn, &sCreateCampaignRequest_minProvisionedTPS, &sCreateCampaignRequest_campaignConfig, &sCreateCampaignRequest_tags}}
-var mCreateCampaignResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCampaignResponse_campaignArn}}
-var mCreateDataDeletionJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataDeletionJobRequest_jobName, &sCreateDataDeletionJobRequest_datasetGroupArn, &sCreateDataDeletionJobRequest_dataSource, &sCreateDataDeletionJobRequest_roleArn, &sCreateDataDeletionJobRequest_tags}}
-var mCreateDataDeletionJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataDeletionJobResponse_dataDeletionJobArn}}
-var mCreateDatasetExportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDatasetExportJobRequest_jobName, &sCreateDatasetExportJobRequest_datasetArn, &sCreateDatasetExportJobRequest_ingestionMode, &sCreateDatasetExportJobRequest_roleArn, &sCreateDatasetExportJobRequest_jobOutput, &sCreateDatasetExportJobRequest_tags}}
-var mCreateDatasetExportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDatasetExportJobResponse_datasetExportJobArn}}
-var mCreateDatasetGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDatasetGroupRequest_name, &sCreateDatasetGroupRequest_roleArn, &sCreateDatasetGroupRequest_kmsKeyArn, &sCreateDatasetGroupRequest_domain, &sCreateDatasetGroupRequest_tags}}
-var mCreateDatasetGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDatasetGroupResponse_datasetGroupArn, &sCreateDatasetGroupResponse_domain}}
-var mCreateDatasetImportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDatasetImportJobRequest_jobName, &sCreateDatasetImportJobRequest_datasetArn, &sCreateDatasetImportJobRequest_dataSource, &sCreateDatasetImportJobRequest_roleArn, &sCreateDatasetImportJobRequest_tags, &sCreateDatasetImportJobRequest_importMode, &sCreateDatasetImportJobRequest_publishAttributionMetricsToS3}}
-var mCreateDatasetImportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDatasetImportJobResponse_datasetImportJobArn}}
-var mCreateDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDatasetRequest_name, &sCreateDatasetRequest_schemaArn, &sCreateDatasetRequest_datasetGroupArn, &sCreateDatasetRequest_datasetType, &sCreateDatasetRequest_tags}}
-var mCreateDatasetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDatasetResponse_datasetArn}}
-var mCreateEventTrackerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEventTrackerRequest_name, &sCreateEventTrackerRequest_datasetGroupArn, &sCreateEventTrackerRequest_tags}}
-var mCreateEventTrackerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEventTrackerResponse_eventTrackerArn, &sCreateEventTrackerResponse_trackingId}}
-var mCreateFilterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFilterRequest_name, &sCreateFilterRequest_datasetGroupArn, &sCreateFilterRequest_filterExpression, &sCreateFilterRequest_tags}}
-var mCreateFilterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFilterResponse_filterArn}}
-var mCreateMetricAttributionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMetricAttributionRequest_name, &sCreateMetricAttributionRequest_datasetGroupArn, &sCreateMetricAttributionRequest_metrics, &sCreateMetricAttributionRequest_metricsOutputConfig}}
-var mCreateMetricAttributionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMetricAttributionResponse_metricAttributionArn}}
-var mCreateRecommenderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRecommenderRequest_name, &sCreateRecommenderRequest_datasetGroupArn, &sCreateRecommenderRequest_recipeArn, &sCreateRecommenderRequest_recommenderConfig, &sCreateRecommenderRequest_tags}}
-var mCreateRecommenderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRecommenderResponse_recommenderArn}}
-var mCreateSchemaRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSchemaRequest_name, &sCreateSchemaRequest_schema, &sCreateSchemaRequest_domain}}
-var mCreateSchemaResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSchemaResponse_schemaArn}}
-var mCreateSolutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSolutionRequest_name, &sCreateSolutionRequest_performHPO, &sCreateSolutionRequest_performAutoML, &sCreateSolutionRequest_performAutoTraining, &sCreateSolutionRequest_performIncrementalUpdate, &sCreateSolutionRequest_recipeArn, &sCreateSolutionRequest_datasetGroupArn, &sCreateSolutionRequest_eventType, &sCreateSolutionRequest_solutionConfig, &sCreateSolutionRequest_tags}, Hash: &hCreateSolutionRequest}
-var mCreateSolutionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSolutionResponse_solutionArn}}
-var mCreateSolutionVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSolutionVersionRequest_name, &sCreateSolutionVersionRequest_solutionArn, &sCreateSolutionVersionRequest_trainingMode, &sCreateSolutionVersionRequest_tags}}
-var mCreateSolutionVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSolutionVersionResponse_solutionVersionArn}}
-var mDeleteCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCampaignRequest_campaignArn}}
-var mDeleteDatasetGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDatasetGroupRequest_datasetGroupArn}}
-var mDeleteDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDatasetRequest_datasetArn}}
-var mDeleteEventTrackerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEventTrackerRequest_eventTrackerArn}}
-var mDeleteFilterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteFilterRequest_filterArn}}
-var mDeleteMetricAttributionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMetricAttributionRequest_metricAttributionArn}}
-var mDeleteRecommenderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRecommenderRequest_recommenderArn}}
-var mDeleteSchemaRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSchemaRequest_schemaArn}}
-var mDeleteSolutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSolutionRequest_solutionArn}}
-var mDescribeAlgorithmRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAlgorithmRequest_algorithmArn}}
-var mDescribeAlgorithmResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAlgorithmResponse_algorithm}}
-var mDescribeBatchInferenceJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeBatchInferenceJobRequest_batchInferenceJobArn}}
-var mDescribeBatchInferenceJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeBatchInferenceJobResponse_batchInferenceJob}}
-var mDescribeBatchSegmentJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeBatchSegmentJobRequest_batchSegmentJobArn}}
-var mDescribeBatchSegmentJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeBatchSegmentJobResponse_batchSegmentJob}}
-var mDescribeCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCampaignRequest_campaignArn}}
-var mDescribeCampaignResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCampaignResponse_campaign}}
-var mDescribeDataDeletionJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDataDeletionJobRequest_dataDeletionJobArn}}
-var mDescribeDataDeletionJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDataDeletionJobResponse_dataDeletionJob}}
-var mDescribeDatasetExportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDatasetExportJobRequest_datasetExportJobArn}}
-var mDescribeDatasetExportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDatasetExportJobResponse_datasetExportJob}}
-var mDescribeDatasetGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDatasetGroupRequest_datasetGroupArn}}
-var mDescribeDatasetGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDatasetGroupResponse_datasetGroup}}
-var mDescribeDatasetImportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDatasetImportJobRequest_datasetImportJobArn}}
-var mDescribeDatasetImportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDatasetImportJobResponse_datasetImportJob}}
-var mDescribeDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDatasetRequest_datasetArn}}
-var mDescribeDatasetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDatasetResponse_dataset}}
-var mDescribeEventTrackerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventTrackerRequest_eventTrackerArn}}
-var mDescribeEventTrackerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventTrackerResponse_eventTracker}}
-var mDescribeFeatureTransformationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFeatureTransformationRequest_featureTransformationArn}}
-var mDescribeFeatureTransformationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFeatureTransformationResponse_featureTransformation}}
-var mDescribeFilterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFilterRequest_filterArn}}
-var mDescribeFilterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFilterResponse_filter}}
-var mDescribeMetricAttributionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeMetricAttributionRequest_metricAttributionArn}}
-var mDescribeMetricAttributionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeMetricAttributionResponse_metricAttribution}}
-var mDescribeRecipeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRecipeRequest_recipeArn}}
-var mDescribeRecipeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRecipeResponse_recipe}}
-var mDescribeRecommenderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRecommenderRequest_recommenderArn}}
-var mDescribeRecommenderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRecommenderResponse_recommender}}
-var mDescribeSchemaRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSchemaRequest_schemaArn}}
-var mDescribeSchemaResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSchemaResponse_schema}}
-var mDescribeSolutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSolutionRequest_solutionArn}}
-var mDescribeSolutionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSolutionResponse_solution}}
-var mDescribeSolutionVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSolutionVersionRequest_solutionVersionArn}}
-var mDescribeSolutionVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSolutionVersionResponse_solutionVersion}}
-var mGetSolutionMetricsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSolutionMetricsRequest_solutionVersionArn}}
-var mGetSolutionMetricsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSolutionMetricsResponse_solutionVersionArn, &sGetSolutionMetricsResponse_metrics}}
-var mListBatchInferenceJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListBatchInferenceJobsRequest_solutionVersionArn, &sListBatchInferenceJobsRequest_nextToken, &sListBatchInferenceJobsRequest_maxResults}}
-var mListBatchInferenceJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListBatchInferenceJobsResponse_batchInferenceJobs, &sListBatchInferenceJobsResponse_nextToken}}
-var mListBatchSegmentJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListBatchSegmentJobsRequest_solutionVersionArn, &sListBatchSegmentJobsRequest_nextToken, &sListBatchSegmentJobsRequest_maxResults}}
-var mListBatchSegmentJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListBatchSegmentJobsResponse_batchSegmentJobs, &sListBatchSegmentJobsResponse_nextToken}}
-var mListCampaignsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCampaignsRequest_solutionArn, &sListCampaignsRequest_nextToken, &sListCampaignsRequest_maxResults}}
-var mListCampaignsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCampaignsResponse_campaigns, &sListCampaignsResponse_nextToken}}
-var mListDataDeletionJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataDeletionJobsRequest_datasetGroupArn, &sListDataDeletionJobsRequest_nextToken, &sListDataDeletionJobsRequest_maxResults}}
-var mListDataDeletionJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataDeletionJobsResponse_dataDeletionJobs, &sListDataDeletionJobsResponse_nextToken}}
-var mListDatasetExportJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatasetExportJobsRequest_datasetArn, &sListDatasetExportJobsRequest_nextToken, &sListDatasetExportJobsRequest_maxResults}}
-var mListDatasetExportJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatasetExportJobsResponse_datasetExportJobs, &sListDatasetExportJobsResponse_nextToken}}
-var mListDatasetGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatasetGroupsRequest_nextToken, &sListDatasetGroupsRequest_maxResults}}
-var mListDatasetGroupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatasetGroupsResponse_datasetGroups, &sListDatasetGroupsResponse_nextToken}}
-var mListDatasetImportJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatasetImportJobsRequest_datasetArn, &sListDatasetImportJobsRequest_nextToken, &sListDatasetImportJobsRequest_maxResults}}
-var mListDatasetImportJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatasetImportJobsResponse_datasetImportJobs, &sListDatasetImportJobsResponse_nextToken}}
-var mListDatasetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatasetsRequest_datasetGroupArn, &sListDatasetsRequest_nextToken, &sListDatasetsRequest_maxResults}}
-var mListDatasetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatasetsResponse_datasets, &sListDatasetsResponse_nextToken}}
-var mListEventTrackersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventTrackersRequest_datasetGroupArn, &sListEventTrackersRequest_nextToken, &sListEventTrackersRequest_maxResults}}
-var mListEventTrackersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventTrackersResponse_eventTrackers, &sListEventTrackersResponse_nextToken}}
-var mListFiltersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListFiltersRequest_datasetGroupArn, &sListFiltersRequest_nextToken, &sListFiltersRequest_maxResults}}
-var mListFiltersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListFiltersResponse_Filters, &sListFiltersResponse_nextToken}}
-var mListMetricAttributionMetricsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMetricAttributionMetricsRequest_metricAttributionArn, &sListMetricAttributionMetricsRequest_nextToken, &sListMetricAttributionMetricsRequest_maxResults}}
-var mListMetricAttributionMetricsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMetricAttributionMetricsResponse_metrics, &sListMetricAttributionMetricsResponse_nextToken}}
-var mListMetricAttributionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMetricAttributionsRequest_datasetGroupArn, &sListMetricAttributionsRequest_nextToken, &sListMetricAttributionsRequest_maxResults}}
-var mListMetricAttributionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMetricAttributionsResponse_metricAttributions, &sListMetricAttributionsResponse_nextToken}}
-var mListRecipesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecipesRequest_recipeProvider, &sListRecipesRequest_nextToken, &sListRecipesRequest_maxResults, &sListRecipesRequest_domain}}
-var mListRecipesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecipesResponse_recipes, &sListRecipesResponse_nextToken}}
-var mListRecommendersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendersRequest_datasetGroupArn, &sListRecommendersRequest_nextToken, &sListRecommendersRequest_maxResults}}
-var mListRecommendersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendersResponse_recommenders, &sListRecommendersResponse_nextToken}}
-var mListSchemasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSchemasRequest_nextToken, &sListSchemasRequest_maxResults}}
-var mListSchemasResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSchemasResponse_schemas, &sListSchemasResponse_nextToken}}
-var mListSolutionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSolutionsRequest_datasetGroupArn, &sListSolutionsRequest_nextToken, &sListSolutionsRequest_maxResults}}
-var mListSolutionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSolutionsResponse_solutions, &sListSolutionsResponse_nextToken}}
-var mListSolutionVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSolutionVersionsRequest_solutionArn, &sListSolutionVersionsRequest_nextToken, &sListSolutionVersionsRequest_maxResults}}
-var mListSolutionVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSolutionVersionsResponse_solutionVersions, &sListSolutionVersionsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mStartRecommenderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartRecommenderRequest_recommenderArn}}
-var mStartRecommenderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartRecommenderResponse_recommenderArn}}
-var mStopRecommenderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopRecommenderRequest_recommenderArn}}
-var mStopRecommenderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStopRecommenderResponse_recommenderArn}}
-var mStopSolutionVersionCreationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopSolutionVersionCreationRequest_solutionVersionArn}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCampaignRequest_campaignArn, &sUpdateCampaignRequest_solutionVersionArn, &sUpdateCampaignRequest_minProvisionedTPS, &sUpdateCampaignRequest_campaignConfig}}
-var mUpdateCampaignResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCampaignResponse_campaignArn}}
-var mUpdateDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDatasetRequest_datasetArn, &sUpdateDatasetRequest_schemaArn}}
-var mUpdateDatasetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDatasetResponse_datasetArn}}
-var mUpdateMetricAttributionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMetricAttributionRequest_addMetrics, &sUpdateMetricAttributionRequest_removeMetrics, &sUpdateMetricAttributionRequest_metricsOutputConfig, &sUpdateMetricAttributionRequest_metricAttributionArn}}
-var mUpdateMetricAttributionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMetricAttributionResponse_metricAttributionArn}}
-var mUpdateRecommenderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecommenderRequest_recommenderArn, &sUpdateRecommenderRequest_recommenderConfig}}
-var mUpdateRecommenderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecommenderResponse_recommenderArn}}
-var mUpdateSolutionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSolutionRequest_solutionArn, &sUpdateSolutionRequest_performAutoTraining, &sUpdateSolutionRequest_performIncrementalUpdate, &sUpdateSolutionRequest_solutionUpdateConfig}}
-var mUpdateSolutionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSolutionResponse_solutionArn}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hAlgorithm = smithy.MemberHash{Seed: 9, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eMnDt,
+	eqa1q,
+	eQ6MD,
+	eyxr8,
+	eFAbL,
+	e8xnr,
+	ej3Is,
+	eZaCf,
+	eIW3d,
+	e1q90,
+	eb47D,
+	eFb4u,
+	ewW2Z,
+	es9uI,
+	erEit,
+	eHJce,
+	ewXFO,
+	ek0ct,
+	eVijF,
+	e1o1i,
+	eYgFm,
+	ebuH4,
+	elFuu,
+	eCCJq,
+	eYQml,
+	e0ldW,
+	eotpl,
+	eZ8jI,
+	eUnmd,
+	eaShK,
+	exils,
+	etYnX,
+	evsO0,
+	etrcA,
+	e7DwW,
+	e0ka7,
+	eFVJh,
+	eHFur,
+	eCjeh,
+	eSKTl,
+	eoFpp,
+	ePtDn,
+	eAwg6,
+	esmFJ,
+	ehunv,
+	e5Wa2,
+	eXnxK,
+	eRldR,
+	ezp2G,
+	eTZwI,
+	eVarM,
+	eIiwC,
+	ee1bA,
+	eYE2s,
+	ej3he,
+	eyOvr,
+	eVLxJ,
+	e2H7g,
+	eilMI,
+	ezZVo,
+	eM9Sf,
+	elWmH,
+	eomlB,
+	ex5ym,
+	eTF9d,
+	edZFM,
+	eIiA3,
+	embi9,
+	ezrES,
+	eLQi7,
+	e0dRE,
+	eVvQL,
+	eB6R6,
+	eE1p3, eXFrD, eWy1I, ek8A9, efjB0, e39ma, eoukV, ef9Dg, ePSZD, eP78T, eiK2c,
+	eVYdW, eqbXZ, eY2iT,
+	ec9eP,
+	ez0F0, eJcM8,
+	eUbua, er5hc, eiJYW,
+	eKLCm, eKTjU,
+	eB4qR, ehsXh,
+	eVGXm,
+	eEmZI, e9mPW, evjDG, ez5pW, e8cCf, eGFhl, eBBvD, eRBDn, egA1f, euRy3, epLYg, e7Sk8, eJUPV, e4EOm, eoSfh, eMTJB,
+	eBlM9, e30dD, eHFQ3,
+	eeuRS, eoLz9,
+	eUtMg, eXgg1, ebNdy,
+	e6BA1, eKGjj,
+	e5JnI, eCkfi,
+	eeJ0T, ezIxR, eyTZq, eRAym, e0O87, ewKVl, e3SN4, ehgOL, e277Z,
+	e1kyz, exVwB, edDds, elTKB, eHS06, e5usg, eC6Jx, e70aD, e65t2, eowNy, e245z, eg3pO, eUbxd,
+	eG7ot, eCPtI,
+	enm7c, e5C8j,
+	e2hhD, eyTDE,
+	etM7y, eYEuC, edHdB, ervvT, ex3lN, exgue, eXT3O, eWlqn,
+	eQ92R,
+	edXlC, eH3K5, erJoa, ehcDT, eyyXf, eo0qy, eZEJa, e7VdM, eduN4, eGnId, eTwgu,
+	eN4dI, e53BY, eR49c, e8pGL, eigZ0,
+	ePSrR, eArWT,
+	eQ7Et, eAiBU, edSSl, ehg9g, en8oG, e5iax, e7Vtl,
+	eY9ks, emJ5p, ezfpg, ekbzw, eU185, e98J5, eyAsr, eZa5t,
+	eBg4i, eRU1B, eUjpQ,
+	eHHXZ, eer1V,
+	eA8xr,
+	eIO8p, e4qeK,
+	eNqph,
+	eRe98, e3SLA,
+	e7hvy, eVtzb, epQmc, eBWHE,
+	ebxl6, eHjR9,
+	edg4P,
+	eGN8J,
+	ezVhF, ewFr2, ejqA1, eott6, ewDYx, enMKI, ehXSE, ehJbk, eWPI7, eT54S, eZKMK,
+	ePLVc, eIO8N,
+	e0gAI, eBps1, evKuT, ePqPh, eaIXg, e88di, ejCp7, em7Sk,
+	eu0WY, eRjkO, eqH6i, euGxo, e04Ne, eYo3N, eUCUm, eGdDd, eVfl6, ePCp3, e74nI,
+	es2zy, eCby4, eMeqH, eRwxC, eZbxS, exE1c, eD1d6, e0unp, e9l8i, eS3wu, eCBM6,
+	e8S5p, eyx2G,
+	eXfqC, ey74d,
+	eRsAV, efHFJ, eWrw0, eud6T, et72y, ex02J, eeleI,
+	eIePF, e8Fmw, epT0O, eep6Y, e4Q0C, epvt1, eDgnW, e0daR, e6FHG, eZzRk,
+	eIRo3, eIobw,
+	engCo, eOV8P, eiIxc, eNxWO, eO4q0, e9x1F, eQ7fb, eWEXm,
+	e5sSM, eCtpw, eUchx, emv72, ewskB, ehy5G, etYQL, eheFG, elPps, eV2oe, ewoNq, eulpw,
+	egdT1, emfq3,
+	eJh88, eCbwV, eCMyM, eCEz7, etWd8, eHwYA, eG0Ql, eGiK1,
+	ey1zt, eLGe9,
+	etbEu, eoItY, ewG9d, e3o3w, eoDYQ, e2Cu0, ew6Hy,
+	esD5z, eGBpN, eeIqx, eeYK1, e7e8e, efyBi,
+	e5Xbx, eMxcX, erGnR, e3D12, ebeFl, eyURd, eFHPa,
+	ecUUN,
+	eVGCT, egY2B, eNc4l, eC2G5, e3ybo, ePLw1,
+	eVaEN, eIR75,
+	eLagr,
+	e7ywX, eVnsd, eYzqI, ee0Ig,
+	eKPBo, eCsCb,
+	eqJJ6, eGrdz, eYv93, exF9W, e0rbX,
+	eWBVn, eT4oS,
+	eyVFE, eII8x, eKWro, eMxSk,
+	e8biM, eKk71, eP1yX, enLjM, e9DQU,
+	ePHPm, eugLI,
+	eaKgY,
+	e5zzC,
+	etoh9, eL1iC, ex37O,
+	euPT3,
+	ef4O3, etuZt, eT5gM, ey91d,
+	eKCgE, em7N4,
+	emtjk, eYkAy,
+	eST3j, eKl2N, esv6L, eU6Eb, eoSlw, eLdiU, eXza7, eyGvT, eFIEh,
+	eYHOh, efOU9,
+	ee7Lp, egTra, ejYFl, ea0nu, eAXjW, eHGnH,
+	eCB9J,
+	eFmwa,
+	ebkaB,
+	eXAve,
+	eyzxf, ev4sO, eLf8U,
+	e9PO8,
+	eVamb, ena0f, eCwQS, ej6L6, eTPFo, e4kfa, eDWWX,
+	e4v5d, esQ65, eoeM4,
+	ewoVX, e3ily, eetqP,
+	eo42K, eJKqO,
+	eq2Rq, e8uYa, etJ8t, eyehm, er4zw, ek82i, eBe0d, eTnwM, etBbr,
+	em3QR,
+	e0Bz0, eCgzy,
+	eMX7M, e4W7T, ehm1h, efiJK, eV1zE, eEkSa, e1LJB, eXRqm,
+	e7tzx, eXsnf, eBsjQ, eVnJV,
+	eZzAC, ehd1K, e65PU, eVWJ1,
+	eklr0,
+	eHUXM,
+	eQ0vN, ecTaK, eKTdO,
+	ei0Ln, ee0BV, eenIU, e5YMO,
+	eO6Sd, eQ0LM, erLsw,
+	eXKZx, e5cNI, ee28s,
+	eukIl, eAX9S, eAYiA,
+	emEzL, e2GE3, eN5tQ, emOAc,
+	eaffA,
+	eBRfK, eOWZK, e0JFy, emIPk,
+	eEzGZ, eJeeF,
+	evAhu,
+	efDKi,
+	eHciu, etWCw,
+	e5b4x, elbzb,
+	eAIlk,
+	eNyb9,
+	eeC8n, ejZ9s,
+	eXYwW,
+	eopjz, eUzRR, eqsRb, eHaIp,
+	eayiB, e9BG0,
+	eTrza, ej5bL,
+	eEuSW, ejdpY, e3zop, eQZYP, ehsyT, euwct, etdCh, ebAmq, e3uqk,
+	eqDAP, eZaSU, ePyRP,
+	eAtDD, ehAaR,
+	eSuJi, eAfe9, ezubw, ecTs8, eZo9P, eaAGl, eXwiA,
+	ebXU7,
+	etfSC,
+	eC9ih,
+	ePvNS, ex9Y7, eUUJH,
+	eIRbA,
+	eLDAO,
+	eEW8R,
+	eoc4p,
+	eF5C2, eAE1y, eje0d, equeI, eeG8p,
+	eNrSu, eIoZX, e3cWf,
+	e7vPC,
+	eKiVK,
+	eKumX,
+	eH3k9,
+	eLESX,
+	eQKeC,
+	eTwmY, eYoXU, eVau8,
+	eYEF5, eoQL3, eKpI8,
+	eEhWc,
+	ekhBE, eGlwV, eV7Ju, ezm8m, euvjY, ecrey, eUWOc, e9mWe, eY1mn, ebidD,
+	eI30q, eg3D3,
+	etd5O, eN51C,
+	ekvln, eRCRS, eiwLW, eHLj4, e7TnU, e3WxQ, e4KHU,
+	epjV9,
+	eR1nx, eludE, eQiB7, egsJ6, e05Tp, eSH2N, eDYCQ, ePRzW, eay4K, eHKu8, eyUAl, eTlQW,
+	eU9JE, eHARd, ezepR, efDdv, eVPpQ,
+	eYwBN, eYVvI,
+	ezXjL, eamWw, erDNr, e0EMt, e4Ht3, ej9qz, e3sah, eLUWI, eFOhB,
+	eilrY, eT4e8, eDq3v, esgou, e0u8M, eRP2K,
+	emHkZ, ec2lS,
+	ecdk8, eDOi1, e7BuX,
+	eLBAp, esgjQ,
+	evunP, ezfzD,
+	eRsV6,
+	eYWXU, etv6a, eJ7fc,
+	eJu0v,
+	elS02,
+	eUvDp, eevdO,
+	ehs5W, eXCcz, e6Wbc, em70Q, e6wmP, eYQaU, erMMI, eMWOQ, ekb8b, ezwdx, e666s, e5JDC, ekxlu, ekuFl, edRDd, eHs32, eqqd0,
+	em0Ia, esffX, eb9fl, eEAha, edMdc, evwIt, epFTD, ew1Ej, eO6je, eeVrV,
+	ejyve, e5zwj,
+	eeWSA, e08BE, e7mkg, epcg4, ebiBx, eJp6A, eUCqa,
+	embQd, e28Mm, eJc1F,
+	eVX1k, eMaJx, evYJi, eW7UP, eGotR, eXdjI, eycsl, e0ZFH,
+	eZEiN, euEmE, eWWpp, e1H5q, e1eaZ, ej6Jv, esf8T, eGqTf, e9hnb, e5Lm8, ecetl, eZJVc, enkO6, eRXrV, eL9DZ, ej9pa, eLcTN, eHWYq, eUF2Y,
+	eLiiI, eR16B,
+	ecGIN, eF6X6, emkN5, eHz6u, einUW, eJBNR, en3rg, eOoqO,
+	eMUhg,
+	e40B7, eejVf, enX4o,
+	enU9A,
+	eZ7sN, eliN7,
+	eoKcR, egBAt,
+	eH8rv,
+	ePcIv, e9psx,
+	eFXa7, ejcbd,
+	eMPOC, ej1Vo,
+	egWfg,
+	e6x3E, egIzk, espFj,
+	eD8Aa,
+	eQz2S,
+	eb8vJ, e9PQm, e3VmN, eDq31,
+	eQ9V2, eyb2t, eQabP,
+	erXy0,
+	eJAFL,
+	e3Rei, eXQX3,
+	elE6J, eejLf, eiPuy, e33Yr, e7GXK, eMoor, e79Jn, eJsJw, eoY2L, ejZQV, eQPsV, eP4Cl,
+	eMa0r, eL5Yw,
+	esbPJ, eK4rD, eILKl, e8Odv, e7X0p, etpOz, eLJqT, eaAtr, eGdd4,
+	ehnWV, ectCO,
+	eiurF, eczlR, edijm, epjdD, eVEtU, es97l,
+	eIopV, ewOgm,
+	evkuS, e5fBk, eYNPl, eVDGE, enbop, ezjBB,
+	eQusS, eAnaw,
+	edNBA, ejS9X, e4CDy, eV8Qk, eVnc4, eMlMy, e8QFM,
+	e7sMD, e2dMD,
+	eR89T, eTG8A, eJKsH, el9Xq, ek3MW, eNVlV,
+	eVXW3, eHYcf, ezJwH,
+	ezNQa, epbxD, eynjE, eciM0, epGjy, euwxZ, ePf7o, eVcfS,
+	eWSgK, eTFDB,
+	etErr, euusr, eZIFf, e3EeQ, eJmOU, e3iPX,
+	eeqKe, eCQl8,
+	ebxCI, eupVx, ei5kv, eIphs,
+	enqmj, ertPE, emjpU,
+	em1aZ, ewMAE, ecNpt, epLlV, e2FaM,
+	e6TSo, eZzvw,
+	emzf8, ex4JC, eoRH5, exgnM, eTXTs,
+	egnv2, eXIKI,
+	eps5F, eVj9C, e3bpR, e6Gd2, ekamZ, eGeTp,
+	ePoc2, eSZmn,
+	eE3u1, eX8fi, echEa, eiIoH,
+	eYajH, eZU34,
+	ezgHE, eEX9z, e7xaQ, eg7uf, ehVC7, eTGn7, exK7e, eIzEY, egvzc, eBVDq, eK8J3,
+	eERh6, ewW7X,
+	eYp5e, eOXfz, eXlbW, ei022, esDo4,
+	exd8u, ejzi4,
+	e7dvi, eb3Bz,
+	efGNM, eEKn7,
+	e9MlC, eNx9y,
+	e0aIb, esiA5,
+	edpKR, eiqan,
+	eFq6W, eSh9J,
+	eTtoh, emfly,
+	eqoTJ, eFjSa,
+	eX59I, ep3Bd,
+	eanUL, ekSXh,
+	esZL5, e2DEi,
+	e2CKd, evwFQ,
+	eBJKw, exI30,
+	eRS2S, eY0cP,
+	ewNR2, ew1WE,
+	eX15o, eBly3,
+	e0G8y, eRdQU,
+	ePRSN, edJcx,
+	euAO6, eboXy,
+	emHj5, eg9T6,
+	eibLZ, eQ9lP,
+	eKJ1z, eEPUz,
+	elkg0, eSgJS,
+	eQenn, eL063,
+	eW9dO, eCDxP,
+	eahkt, eGX7N,
+	e9Ofd, eAnL1,
+	eqSYv, eBG5b,
+	elHWS, e0J42,
+	eUO8o, eVL4o,
+	eL2Zp, ehR7W,
+	eROSQ, erjMv,
+	eLeaX, e3eTd,
+	eXo7G, exv8U,
+	eTL9N, eMwFu,
+	eQReD, eDaRf,
+	eVk1Q, eYzuX,
+	epcoc, eN6KS,
+	e6cTD, e3FbO,
+	enYeO, eK8eZ,
+	e3QV5, e9zWh,
+	ekadj, ensUC,
+	ea44a, euuhS,
+	e1DAc, efaNc,
+	eKdT7, eAKLS,
+	eXEb1, eNB2b,
+	efs6Z, e6KVq, e1uGl,
+	eiRRr, eyQQx, eNo15, eJtI8,
+	erxEq, eUSv5, eeVga,
+	eTuZk, eeWb5, eI6mU, eqXEb,
+	eSffN, enXgQ, egZnd,
+	eyr8T, eZBfY, e63Bg, ePhQC,
+	ecaMa, eAmfo, ePNF7,
+	ecBZP, eT48E, eagfn, ezAJv,
+	eZDzj, eCKuw, ehOek,
+	ek8Q1, eHD0m, eou8M, eUWrT,
+	ewPIH, eqOKp, eN0xT,
+	e8xOb, eOMJz, ebvvo,
+	eLci4, ecMpb, eW9a5,
+	eLbCw, ewvuP, eQoRb, eEzsJ,
+	eJUOf, eyFOj, eeCad,
+	eZ32p, e995t, egAyf, e9d6d,
+	eZljo, ebs3W, eSojm,
+	emXfF, eWLMs, eNHFv, ewlhm,
+	eNByJ, ec5IS, eB6GE,
+	eOQyD, eOCIV, eyutj, eEgXr,
+	e1xAC, eThm3, eGP4U,
+	eG0D1, eYLN8, eaBUg, et1ZH,
+	erge5, e8nFn, efbb2,
+	ehjWG, eAAbp, emsdw, eyQx4,
+	estbt, ehyAv, eGEgK,
+	eNrxd, efx16, eQsCs, eitcS, e6iFd,
+	efRya, e1aPC, eu3fe,
+	eDmVt, e26w4, eMM7F, eLiHw,
+	emPSh, eseFC, e4p9K,
+	eCnU6, eifAr, eUKkn,
+	eldS4, exdHN, enqHa,
+	eyGJn, eQhHx, eiLd0, e0Csl,
+	eau1t, en3BY, e9S74,
+	eTkHt, ewmQU, eypoN, eqZO4,
+	eSdf4, eqQdL, eevik,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eCQRr, eAuhd,
+	eSZaf, edc29,
+	eYrx7, eyfct,
+	ecxyR, eHLMU,
+	ewdTX, e5dPy,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	erEll, eUqTb, e8dgE, e39td, eRQ33,
+	es4U7, ed8Fr,
+	enVyj, evNjw, e4V2w,
+	ebIhR, e5kat,
+	eV1Mp, eUPNY, eOduH, e2qXa, eAJXc,
+	eaCeV, e7gwG,
+	eoHI4, eDUyB, eaWQ4,
+	elmdL, er7HJ,
+	ebhNb, eyth0, ehl3a, eiE67, eYAW7,
+	eYnPW, e5TFu smithy.SchemaExtensions
+
+var iMnDt = n("CreateBatchInferenceJob")
+var iqa1q = n("CreateBatchSegmentJob")
+var iQ6MD = n("CreateCampaign")
+var iyxr8 = n("CreateDataDeletionJob")
+var iFAbL = n("CreateDataset")
+var i8xnr = n("CreateDatasetExportJob")
+var ij3Is = n("CreateDatasetGroup")
+var iZaCf = n("CreateDatasetImportJob")
+var iIW3d = n("CreateEventTracker")
+var i1q90 = n("CreateFilter")
+var ib47D = n("CreateMetricAttribution")
+var iFb4u = n("CreateRecommender")
+var iwW2Z = n("CreateSchema")
+var is9uI = n("CreateSolution")
+var irEit = n("CreateSolutionVersion")
+var iHJce = n("DeleteCampaign")
+var iwXFO = n("DeleteDataset")
+var ik0ct = n("DeleteDatasetGroup")
+var iVijF = n("DeleteEventTracker")
+var i1o1i = n("DeleteFilter")
+var iYgFm = n("DeleteMetricAttribution")
+var ibuH4 = n("DeleteRecommender")
+var ilFuu = n("DeleteSchema")
+var iCCJq = n("DeleteSolution")
+var iYQml = n("DescribeAlgorithm")
+var i0ldW = n("DescribeBatchInferenceJob")
+var iotpl = n("DescribeBatchSegmentJob")
+var iZ8jI = n("DescribeCampaign")
+var iUnmd = n("DescribeDataDeletionJob")
+var iaShK = n("DescribeDataset")
+var ixils = n("DescribeDatasetExportJob")
+var itYnX = n("DescribeDatasetGroup")
+var ivsO0 = n("DescribeDatasetImportJob")
+var itrcA = n("DescribeEventTracker")
+var i7DwW = n("DescribeFeatureTransformation")
+var i0ka7 = n("DescribeFilter")
+var iFVJh = n("DescribeMetricAttribution")
+var iHFur = n("DescribeRecipe")
+var iCjeh = n("DescribeRecommender")
+var iSKTl = n("DescribeSchema")
+var ioFpp = n("DescribeSolution")
+var iPtDn = n("DescribeSolutionVersion")
+var iAwg6 = n("GetSolutionMetrics")
+var ismFJ = n("ListBatchInferenceJobs")
+var ihunv = n("ListBatchSegmentJobs")
+var i5Wa2 = n("ListCampaigns")
+var iXnxK = n("ListDataDeletionJobs")
+var iRldR = n("ListDatasetExportJobs")
+var izp2G = n("ListDatasetGroups")
+var iTZwI = n("ListDatasetImportJobs")
+var iVarM = n("ListDatasets")
+var iIiwC = n("ListEventTrackers")
+var ie1bA = n("ListFilters")
+var iYE2s = n("ListMetricAttributionMetrics")
+var ij3he = n("ListMetricAttributions")
+var iyOvr = n("ListRecipes")
+var iVLxJ = n("ListRecommenders")
+var i2H7g = n("ListSchemas")
+var iilMI = n("ListSolutions")
+var izZVo = n("ListSolutionVersions")
+var iM9Sf = n("ListTagsForResource")
+var ilWmH = n("StartRecommender")
+var iomlB = n("StopRecommender")
+var ix5ym = n("StopSolutionVersionCreation")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iIiA3 = n("UpdateCampaign")
+var imbi9 = n("UpdateDataset")
+var izrES = n("UpdateMetricAttribution")
+var iLQi7 = n("UpdateRecommender")
+var i0dRE = n("UpdateSolution")
+var iVvQL = n("AmazonPersonalize")
+var iB6R6 = n("AccountId")
+var iE1p3 = n("Algorithm")
+var iVYdW = n("AlgorithmImage")
+var ic9eP = n("Arn")
+var iz0F0 = n("ArnList")
+var iUbua = n("AutoMLConfig")
+var iKLCm = n("AutoMLResult")
+var iB4qR = n("AutoTrainingConfig")
+var iVGXm = n("AvroSchema")
+var iEmZI = n("BatchInferenceJob")
+var iBlM9 = n("BatchInferenceJobConfig")
+var ieuRS = n("BatchInferenceJobInput")
+var iUtMg = n("BatchInferenceJobMode")
+var i6BA1 = n("BatchInferenceJobOutput")
+var i5JnI = n("BatchInferenceJobs")
+var ieJ0T = n("BatchInferenceJobSummary")
+var i1kyz = n("BatchSegmentJob")
+var iG7ot = n("BatchSegmentJobInput")
+var inm7c = n("BatchSegmentJobOutput")
+var i2hhD = n("BatchSegmentJobs")
+var itM7y = n("BatchSegmentJobSummary")
+var iQ92R = n("Boolean")
+var idXlC = n("Campaign")
+var iN4dI = n("CampaignConfig")
+var iPSrR = n("Campaigns")
+var iQ7Et = n("CampaignSummary")
+var iY9ks = n("CampaignUpdateSummary")
+var iBg4i = n("CategoricalHyperParameterRange")
+var iHHXZ = n("CategoricalHyperParameterRanges")
+var iA8xr = n("CategoricalValue")
+var iIO8p = n("CategoricalValues")
+var iNqph = n("ColumnName")
+var iRe98 = n("ColumnNamesList")
+var i7hvy = n("ContinuousHyperParameterRange")
+var ibxl6 = n("ContinuousHyperParameterRanges")
+var idg4P = n("ContinuousMaxValue")
+var iGN8J = n("ContinuousMinValue")
+var izVhF = n("DataDeletionJob")
+var iPLVc = n("DataDeletionJobs")
+var i0gAI = n("DataDeletionJobSummary")
+var iu0WY = n("Dataset")
+var is2zy = n("DatasetExportJob")
+var i8S5p = n("DatasetExportJobOutput")
+var iXfqC = n("DatasetExportJobs")
+var iRsAV = n("DatasetExportJobSummary")
+var iIePF = n("DatasetGroup")
+var iIRo3 = n("DatasetGroups")
+var ingCo = n("DatasetGroupSummary")
+var i5sSM = n("DatasetImportJob")
+var igdT1 = n("DatasetImportJobs")
+var iJh88 = n("DatasetImportJobSummary")
+var iy1zt = n("Datasets")
+var itbEu = n("DatasetSchema")
+var isD5z = n("DatasetSchemaSummary")
+var i5Xbx = n("DatasetSummary")
+var icUUN = n("DatasetType")
+var iVGCT = n("DatasetUpdateSummary")
+var iVaEN = n("DataSource")
+var iLagr = n("Date")
+var i7ywX = n("DefaultCategoricalHyperParameterRange")
+var iKPBo = n("DefaultCategoricalHyperParameterRanges")
+var iqJJ6 = n("DefaultContinuousHyperParameterRange")
+var iWBVn = n("DefaultContinuousHyperParameterRanges")
+var iyVFE = n("DefaultHyperParameterRanges")
+var i8biM = n("DefaultIntegerHyperParameterRange")
+var iPHPm = n("DefaultIntegerHyperParameterRanges")
+var iaKgY = n("Description")
+var i5zzC = n("DockerURI")
+var itoh9 = n("Domain")
+var iuPT3 = n("ErrorMessage")
+var if4O3 = n("EventParameters")
+var iKCgE = n("EventParametersList")
+var imtjk = n("EventsConfig")
+var iST3j = n("EventTracker")
+var iYHOh = n("EventTrackers")
+var ie7Lp = n("EventTrackerSummary")
+var iCB9J = n("EventType")
+var iFmwa = n("EventTypeThresholdValue")
+var ibkaB = n("EventTypeWeight")
+var iXAve = n("EventValueThreshold")
+var iyzxf = n("ExcludedDatasetColumns")
+var i9PO8 = n("FailureReason")
+var iVamb = n("FeatureTransformation")
+var i4v5d = n("FeatureTransformationParameters")
+var iwoVX = n("FeaturizationParameters")
+var io42K = n("FieldsForThemeGeneration")
+var iq2Rq = n("Filter")
+var im3QR = n("FilterExpression")
+var i0Bz0 = n("Filters")
+var iMX7M = n("FilterSummary")
+var i7tzx = n("HPOConfig")
+var iZzAC = n("HPOObjective")
+var iklr0 = n("HPOObjectiveType")
+var iHUXM = n("HPOResource")
+var iQ0vN = n("HPOResourceConfig")
+var ii0Ln = n("HyperParameterRanges")
+var iO6Sd = n("HyperParameters")
+var iXKZx = n("ImportMode")
+var iukIl = n("IncludedDatasetColumns")
+var imEzL = n("IngestionMode")
+var iaffA = n("Integer")
+var iBRfK = n("IntegerHyperParameterRange")
+var iEzGZ = n("IntegerHyperParameterRanges")
+var ivAhu = n("IntegerMaxValue")
+var ifDKi = n("IntegerMinValue")
+var iHciu = n("InvalidInputException")
+var i5b4x = n("InvalidNextTokenException")
+var iAIlk = n("ItemAttribute")
+var iNyb9 = n("KmsKeyArn")
+var ieC8n = n("LimitExceededException")
+var iXYwW = n("MaxResults")
+var iopjz = n("MetricAttribute")
+var iayiB = n("MetricAttributes")
+var iTrza = n("MetricAttributesNamesList")
+var iEuSW = n("MetricAttribution")
+var iqDAP = n("MetricAttributionOutput")
+var iAtDD = n("MetricAttributions")
+var iSuJi = n("MetricAttributionSummary")
+var ibXU7 = n("MetricExpression")
+var itfSC = n("MetricName")
+var iC9ih = n("MetricRegex")
+var iPvNS = n("Metrics")
+var iIRbA = n("MetricValue")
+var iLDAO = n("Name")
+var iEW8R = n("NextToken")
+var ioc4p = n("NumBatchResults")
+var iF5C2 = n("ObjectiveSensitivity")
+var iNrSu = n("OptimizationObjective")
+var i7vPC = n("ParameterName")
+var iKiVK = n("ParameterValue")
+var iKumX = n("PerformAutoML")
+var iH3k9 = n("PerformAutoTraining")
+var iLESX = n("PerformHPO")
+var iQKeC = n("PerformIncrementalUpdate")
+var iTwmY = n("RankingInfluence")
+var iYEF5 = n("RankingInfluenceType")
+var iEhWc = n("RankingInfluenceWeight")
+var ikhBE = n("Recipe")
+var iI30q = n("RecipeProvider")
+var itd5O = n("Recipes")
+var ikvln = n("RecipeSummary")
+var ipjV9 = n("RecipeType")
+var iR1nx = n("Recommender")
+var iU9JE = n("RecommenderConfig")
+var iYwBN = n("Recommenders")
+var izXjL = n("RecommenderSummary")
+var iilrY = n("RecommenderUpdateSummary")
+var imHkZ = n("ResourceAlreadyExistsException")
+var icdk8 = n("ResourceConfig")
+var iLBAp = n("ResourceInUseException")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var iYWXU = n("S3DataConfig")
+var iJu0v = n("S3Location")
+var ilS02 = n("SchedulingExpression")
+var iUvDp = n("Schemas")
+var ihs5W = n("Solution")
+var im0Ia = n("SolutionConfig")
+var ijyve = n("Solutions")
+var ieWSA = n("SolutionSummary")
+var imbQd = n("SolutionUpdateConfig")
+var iVX1k = n("SolutionUpdateSummary")
+var iZEiN = n("SolutionVersion")
+var iLiiI = n("SolutionVersions")
+var icGIN = n("SolutionVersionSummary")
+var iMUhg = n("Status")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iPcIv = n("ThemeGenerationConfig")
+var iFXa7 = n("TooManyTagKeysException")
+var iMPOC = n("TooManyTagsException")
+var igWfg = n("TrackingId")
+var i6x3E = n("TrainingDataConfig")
+var iD8Aa = n("TrainingHours")
+var iQz2S = n("TrainingInputMode")
+var ib8vJ = n("TrainingMode")
+var iQ9V2 = n("TrainingType")
+var irXy0 = n("TransactionsPerSecond")
+var iJAFL = n("Tunable")
+var i3Rei = n("TunedHPOParams")
+var ilE6J = n("CreateBatchInferenceJobRequest")
+var iMa0r = n("CreateBatchInferenceJobResponse")
+var isbPJ = n("CreateBatchSegmentJobRequest")
+var ihnWV = n("CreateBatchSegmentJobResponse")
+var iiurF = n("CreateCampaignRequest")
+var iIopV = n("CreateCampaignResponse")
+var ivkuS = n("CreateDataDeletionJobRequest")
+var iQusS = n("CreateDataDeletionJobResponse")
+var idNBA = n("CreateDatasetExportJobRequest")
+var i7sMD = n("CreateDatasetExportJobResponse")
+var iR89T = n("CreateDatasetGroupRequest")
+var iVXW3 = n("CreateDatasetGroupResponse")
+var izNQa = n("CreateDatasetImportJobRequest")
+var iWSgK = n("CreateDatasetImportJobResponse")
+var itErr = n("CreateDatasetRequest")
+var ieqKe = n("CreateDatasetResponse")
+var ibxCI = n("CreateEventTrackerRequest")
+var inqmj = n("CreateEventTrackerResponse")
+var im1aZ = n("CreateFilterRequest")
+var i6TSo = n("CreateFilterResponse")
+var imzf8 = n("CreateMetricAttributionRequest")
+var ignv2 = n("CreateMetricAttributionResponse")
+var ips5F = n("CreateRecommenderRequest")
+var iPoc2 = n("CreateRecommenderResponse")
+var iE3u1 = n("CreateSchemaRequest")
+var iYajH = n("CreateSchemaResponse")
+var izgHE = n("CreateSolutionRequest")
+var iERh6 = n("CreateSolutionResponse")
+var iYp5e = n("CreateSolutionVersionRequest")
+var ixd8u = n("CreateSolutionVersionResponse")
+var i7dvi = n("DeleteCampaignRequest")
+var ifGNM = n("DeleteDatasetGroupRequest")
+var i9MlC = n("DeleteDatasetRequest")
+var i0aIb = n("DeleteEventTrackerRequest")
+var idpKR = n("DeleteFilterRequest")
+var iFq6W = n("DeleteMetricAttributionRequest")
+var iTtoh = n("DeleteRecommenderRequest")
+var iqoTJ = n("DeleteSchemaRequest")
+var iX59I = n("DeleteSolutionRequest")
+var ianUL = n("DescribeAlgorithmRequest")
+var isZL5 = n("DescribeAlgorithmResponse")
+var i2CKd = n("DescribeBatchInferenceJobRequest")
+var iBJKw = n("DescribeBatchInferenceJobResponse")
+var iRS2S = n("DescribeBatchSegmentJobRequest")
+var iwNR2 = n("DescribeBatchSegmentJobResponse")
+var iX15o = n("DescribeCampaignRequest")
+var i0G8y = n("DescribeCampaignResponse")
+var iPRSN = n("DescribeDataDeletionJobRequest")
+var iuAO6 = n("DescribeDataDeletionJobResponse")
+var imHj5 = n("DescribeDatasetExportJobRequest")
+var iibLZ = n("DescribeDatasetExportJobResponse")
+var iKJ1z = n("DescribeDatasetGroupRequest")
+var ilkg0 = n("DescribeDatasetGroupResponse")
+var iQenn = n("DescribeDatasetImportJobRequest")
+var iW9dO = n("DescribeDatasetImportJobResponse")
+var iahkt = n("DescribeDatasetRequest")
+var i9Ofd = n("DescribeDatasetResponse")
+var iqSYv = n("DescribeEventTrackerRequest")
+var ilHWS = n("DescribeEventTrackerResponse")
+var iUO8o = n("DescribeFeatureTransformationRequest")
+var iL2Zp = n("DescribeFeatureTransformationResponse")
+var iROSQ = n("DescribeFilterRequest")
+var iLeaX = n("DescribeFilterResponse")
+var iXo7G = n("DescribeMetricAttributionRequest")
+var iTL9N = n("DescribeMetricAttributionResponse")
+var iQReD = n("DescribeRecipeRequest")
+var iVk1Q = n("DescribeRecipeResponse")
+var ipcoc = n("DescribeRecommenderRequest")
+var i6cTD = n("DescribeRecommenderResponse")
+var inYeO = n("DescribeSchemaRequest")
+var i3QV5 = n("DescribeSchemaResponse")
+var ikadj = n("DescribeSolutionRequest")
+var ia44a = n("DescribeSolutionResponse")
+var i1DAc = n("DescribeSolutionVersionRequest")
+var iKdT7 = n("DescribeSolutionVersionResponse")
+var iXEb1 = n("GetSolutionMetricsRequest")
+var ifs6Z = n("GetSolutionMetricsResponse")
+var iiRRr = n("ListBatchInferenceJobsRequest")
+var irxEq = n("ListBatchInferenceJobsResponse")
+var iTuZk = n("ListBatchSegmentJobsRequest")
+var iSffN = n("ListBatchSegmentJobsResponse")
+var iyr8T = n("ListCampaignsRequest")
+var icaMa = n("ListCampaignsResponse")
+var icBZP = n("ListDataDeletionJobsRequest")
+var iZDzj = n("ListDataDeletionJobsResponse")
+var ik8Q1 = n("ListDatasetExportJobsRequest")
+var iwPIH = n("ListDatasetExportJobsResponse")
+var i8xOb = n("ListDatasetGroupsRequest")
+var iLci4 = n("ListDatasetGroupsResponse")
+var iLbCw = n("ListDatasetImportJobsRequest")
+var iJUOf = n("ListDatasetImportJobsResponse")
+var iZ32p = n("ListDatasetsRequest")
+var iZljo = n("ListDatasetsResponse")
+var imXfF = n("ListEventTrackersRequest")
+var iNByJ = n("ListEventTrackersResponse")
+var iOQyD = n("ListFiltersRequest")
+var i1xAC = n("ListFiltersResponse")
+var iG0D1 = n("ListMetricAttributionMetricsRequest")
+var irge5 = n("ListMetricAttributionMetricsResponse")
+var ihjWG = n("ListMetricAttributionsRequest")
+var istbt = n("ListMetricAttributionsResponse")
+var iNrxd = n("ListRecipesRequest")
+var ifRya = n("ListRecipesResponse")
+var iDmVt = n("ListRecommendersRequest")
+var imPSh = n("ListRecommendersResponse")
+var iCnU6 = n("ListSchemasRequest")
+var ildS4 = n("ListSchemasResponse")
+var iyGJn = n("ListSolutionsRequest")
+var iau1t = n("ListSolutionsResponse")
+var iTkHt = n("ListSolutionVersionsRequest")
+var iSdf4 = n("ListSolutionVersionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iCQRr = n("StartRecommenderRequest")
+var iSZaf = n("StartRecommenderResponse")
+var iYrx7 = n("StopRecommenderRequest")
+var icxyR = n("StopRecommenderResponse")
+var iwdTX = n("StopSolutionVersionCreationRequest")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var irEll = n("UpdateCampaignRequest")
+var is4U7 = n("UpdateCampaignResponse")
+var inVyj = n("UpdateDatasetRequest")
+var ibIhR = n("UpdateDatasetResponse")
+var iV1Mp = n("UpdateMetricAttributionRequest")
+var iaCeV = n("UpdateMetricAttributionResponse")
+var ioHI4 = n("UpdateRecommenderRequest")
+var ilmdL = n("UpdateRecommenderResponse")
+var ibhNb = n("UpdateSolutionRequest")
+var iYnPW = n("UpdateSolutionResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mE1p3 = lh(&hE1p3, &sXFrD, &sWy1I, &sk8A9, &sfjB0, &s39ma, &soukV, &sf9Dg, &sPSZD, &sP78T, &siK2c)
+var mVYdW = l(&sqbXZ, &sY2iT)
+var mz0F0 = l(&sJcM8)
+var mUbua = l(&sr5hc, &siJYW)
+var mKLCm = l(&sKTjU)
+var mB4qR = l(&shsXh)
+var mEmZI = lh(&hEmZI, &s9mPW, &svjDG, &sz5pW, &s8cCf, &sGFhl, &sBBvD, &sRBDn, &sgA1f, &suRy3, &spLYg, &s7Sk8, &sJUPV, &s4EOm, &soSfh, &sMTJB)
+var mBlM9 = l(&s30dD, &sHFQ3)
+var meuRS = l(&soLz9)
+var mUtMg = l(&sXgg1, &sbNdy)
+var m6BA1 = l(&sKGjj)
+var m5JnI = l(&sCkfi)
+var meJ0T = l(&szIxR, &syTZq, &sRAym, &s0O87, &swKVl, &s3SN4, &shgOL, &s277Z)
+var m1kyz = lh(&h1kyz, &sxVwB, &sdDds, &slTKB, &sHS06, &s5usg, &sC6Jx, &s70aD, &s65t2, &sowNy, &s245z, &sg3pO, &sUbxd)
+var mG7ot = l(&sCPtI)
+var mnm7c = l(&s5C8j)
+var m2hhD = l(&syTDE)
+var mtM7y = l(&sYEuC, &sdHdB, &srvvT, &sx3lN, &sxgue, &sXT3O, &sWlqn)
+var mdXlC = lh(&hdXlC, &sH3K5, &srJoa, &shcDT, &syyXf, &so0qy, &sZEJa, &s7VdM, &sduN4, &sGnId, &sTwgu)
+var mN4dI = l(&s53BY, &sR49c, &s8pGL, &sigZ0)
+var mPSrR = l(&sArWT)
+var mQ7Et = l(&sAiBU, &sdSSl, &shg9g, &sn8oG, &s5iax, &s7Vtl)
+var mY9ks = l(&smJ5p, &szfpg, &skbzw, &sU185, &s98J5, &syAsr, &sZa5t)
+var mBg4i = l(&sRU1B, &sUjpQ)
+var mHHXZ = l(&ser1V)
+var mIO8p = l(&s4qeK)
+var mRe98 = l(&s3SLA)
+var m7hvy = l(&sVtzb, &spQmc, &sBWHE)
+var mbxl6 = l(&sHjR9)
+var mzVhF = lh(&hzVhF, &swFr2, &sjqA1, &sott6, &swDYx, &snMKI, &shXSE, &shJbk, &sWPI7, &sT54S, &sZKMK)
+var mPLVc = l(&sIO8N)
+var m0gAI = l(&sBps1, &svKuT, &sPqPh, &saIXg, &s88di, &sjCp7, &sm7Sk)
+var mu0WY = lh(&hu0WY, &sRjkO, &sqH6i, &suGxo, &s04Ne, &sYo3N, &sUCUm, &sGdDd, &sVfl6, &sPCp3, &s74nI)
+var ms2zy = lh(&hs2zy, &sCby4, &sMeqH, &sRwxC, &sZbxS, &sxE1c, &sD1d6, &s0unp, &s9l8i, &sS3wu, &sCBM6)
+var m8S5p = l(&syx2G)
+var mXfqC = l(&sy74d)
+var mRsAV = l(&sfHFJ, &sWrw0, &sud6T, &st72y, &sx02J, &seleI)
+var mIePF = lh(&hIePF, &s8Fmw, &spT0O, &sep6Y, &s4Q0C, &spvt1, &sDgnW, &s0daR, &s6FHG, &sZzRk)
+var mIRo3 = l(&sIobw)
+var mngCo = l(&sOV8P, &siIxc, &sNxWO, &sO4q0, &s9x1F, &sQ7fb, &sWEXm)
+var m5sSM = lh(&h5sSM, &sCtpw, &sUchx, &smv72, &swskB, &shy5G, &stYQL, &sheFG, &slPps, &sV2oe, &swoNq, &sulpw)
+var mgdT1 = l(&smfq3)
+var mJh88 = l(&sCbwV, &sCMyM, &sCEz7, &stWd8, &sHwYA, &sG0Ql, &sGiK1)
+var my1zt = l(&sLGe9)
+var mtbEu = l(&soItY, &swG9d, &s3o3w, &soDYQ, &s2Cu0, &sw6Hy)
+var msD5z = l(&sGBpN, &seIqx, &seYK1, &s7e8e, &sfyBi)
+var m5Xbx = l(&sMxcX, &srGnR, &s3D12, &sbeFl, &syURd, &sFHPa)
+var mVGCT = l(&sgY2B, &sNc4l, &sC2G5, &s3ybo, &sPLw1)
+var mVaEN = l(&sIR75)
+var m7ywX = l(&sVnsd, &sYzqI, &se0Ig)
+var mKPBo = l(&sCsCb)
+var mqJJ6 = l(&sGrdz, &sYv93, &sxF9W, &s0rbX)
+var mWBVn = l(&sT4oS)
+var myVFE = l(&sII8x, &sKWro, &sMxSk)
+var m8biM = l(&sKk71, &sP1yX, &snLjM, &s9DQU)
+var mPHPm = l(&sugLI)
+var mtoh9 = l(&sL1iC, &sx37O)
+var mf4O3 = l(&stuZt, &sT5gM, &sy91d)
+var mKCgE = l(&sm7N4)
+var mmtjk = l(&sYkAy)
+var mST3j = l(&sKl2N, &ssv6L, &sU6Eb, &soSlw, &sLdiU, &sXza7, &syGvT, &sFIEh)
+var mYHOh = l(&sfOU9)
+var me7Lp = l(&sgTra, &sjYFl, &sa0nu, &sAXjW, &sHGnH)
+var myzxf = l(&sv4sO, &sLf8U)
+var mVamb = l(&sna0f, &sCwQS, &sj6L6, &sTPFo, &s4kfa, &sDWWX)
+var m4v5d = l(&ssQ65, &soeM4)
+var mwoVX = l(&s3ily, &setqP)
+var mo42K = l(&sJKqO)
+var mq2Rq = l(&s8uYa, &stJ8t, &syehm, &sr4zw, &sk82i, &sBe0d, &sTnwM, &stBbr)
+var m0Bz0 = l(&sCgzy)
+var mMX7M = l(&s4W7T, &shm1h, &sfiJK, &sV1zE, &sEkSa, &s1LJB, &sXRqm)
+var m7tzx = l(&sXsnf, &sBsjQ, &sVnJV)
+var mZzAC = l(&shd1K, &s65PU, &sVWJ1)
+var mQ0vN = l(&scTaK, &sKTdO)
+var mi0Ln = l(&se0BV, &senIU, &s5YMO)
+var mO6Sd = l(&sQ0LM, &srLsw)
+var mXKZx = l(&s5cNI, &se28s)
+var mukIl = l(&sAX9S, &sAYiA)
+var mmEzL = l(&s2GE3, &sN5tQ, &smOAc)
+var mBRfK = l(&sOWZK, &s0JFy, &smIPk)
+var mEzGZ = l(&sJeeF)
+var mHciu = l(&stWCw)
+var m5b4x = l(&slbzb)
+var meC8n = l(&sjZ9s)
+var mopjz = l(&sUzRR, &sqsRb, &sHaIp)
+var mayiB = l(&s9BG0)
+var mTrza = l(&sj5bL)
+var mEuSW = l(&sjdpY, &s3zop, &sQZYP, &shsyT, &suwct, &stdCh, &sbAmq, &s3uqk)
+var mqDAP = l(&sZaSU, &sPyRP)
+var mAtDD = l(&shAaR)
+var mSuJi = l(&sAfe9, &szubw, &scTs8, &sZo9P, &saAGl, &sXwiA)
+var mPvNS = l(&sx9Y7, &sUUJH)
+var mF5C2 = l(&sAE1y, &sje0d, &squeI, &seG8p)
+var mNrSu = l(&sIoZX, &s3cWf)
+var mTwmY = l(&sYoXU, &sVau8)
+var mYEF5 = l(&soQL3, &sKpI8)
+var mkhBE = lh(&hkhBE, &sGlwV, &sV7Ju, &szm8m, &suvjY, &screy, &sUWOc, &s9mWe, &sY1mn, &sbidD)
+var mI30q = l(&sg3D3)
+var mtd5O = l(&sN51C)
+var mkvln = l(&sRCRS, &siwLW, &sHLj4, &s7TnU, &s3WxQ, &s4KHU)
+var mR1nx = lh(&hR1nx, &sludE, &sQiB7, &sgsJ6, &s05Tp, &sSH2N, &sDYCQ, &sPRzW, &say4K, &sHKu8, &syUAl, &sTlQW)
+var mU9JE = l(&sHARd, &szepR, &sfDdv, &sVPpQ)
+var mYwBN = l(&sYVvI)
+var mzXjL = l(&samWw, &srDNr, &s0EMt, &s4Ht3, &sj9qz, &s3sah, &sLUWI, &sFOhB)
+var milrY = l(&sT4e8, &sDq3v, &ssgou, &s0u8M, &sRP2K)
+var mmHkZ = l(&sc2lS)
+var mcdk8 = l(&sDOi1, &s7BuX)
+var mLBAp = l(&ssgjQ)
+var mvunP = l(&szfzD)
+var mYWXU = l(&stv6a, &sJ7fc)
+var mUvDp = l(&sevdO)
+var mhs5W = lh(&hhs5W, &sXCcz, &s6Wbc, &sm70Q, &s6wmP, &sYQaU, &srMMI, &sMWOQ, &skb8b, &szwdx, &s666s, &s5JDC, &skxlu, &skuFl, &sdRDd, &sHs32, &sqqd0)
+var mm0Ia = lh(&hm0Ia, &ssffX, &sb9fl, &sEAha, &sdMdc, &svwIt, &spFTD, &sw1Ej, &sO6je, &seVrV)
+var mjyve = l(&s5zwj)
+var meWSA = l(&s08BE, &s7mkg, &spcg4, &sbiBx, &sJp6A, &sUCqa)
+var mmbQd = l(&s28Mm, &sJc1F)
+var mVX1k = l(&sMaJx, &svYJi, &sW7UP, &sGotR, &sXdjI, &sycsl, &s0ZFH)
+var mZEiN = lh(&hZEiN, &suEmE, &sWWpp, &s1H5q, &s1eaZ, &sj6Jv, &ssf8T, &sGqTf, &s9hnb, &s5Lm8, &scetl, &sZJVc, &snkO6, &sRXrV, &sL9DZ, &sj9pa, &sLcTN, &sHWYq, &sUF2Y)
+var mLiiI = l(&sR16B)
+var mcGIN = l(&sF6X6, &smkN5, &sHz6u, &sinUW, &sJBNR, &sn3rg, &sOoqO)
+var m40B7 = l(&sejVf, &snX4o)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sgBAt)
+var mPcIv = l(&s9psx)
+var mFXa7 = l(&sjcbd)
+var mMPOC = l(&sj1Vo)
+var m6x3E = l(&sgIzk, &sspFj)
+var mb8vJ = l(&s9PQm, &s3VmN, &sDq31)
+var mQ9V2 = l(&syb2t, &sQabP)
+var m3Rei = l(&sXQX3)
+var mlE6J = lh(&hlE6J, &sejLf, &siPuy, &s33Yr, &s7GXK, &sMoor, &s79Jn, &sJsJw, &soY2L, &sjZQV, &sQPsV, &sP4Cl)
+var mMa0r = l(&sL5Yw)
+var msbPJ = l(&sK4rD, &sILKl, &s8Odv, &s7X0p, &stpOz, &sLJqT, &saAtr, &sGdd4)
+var mhnWV = l(&sctCO)
+var miurF = l(&sczlR, &sdijm, &spjdD, &sVEtU, &ss97l)
+var mIopV = l(&swOgm)
+var mvkuS = l(&s5fBk, &sYNPl, &sVDGE, &snbop, &szjBB)
+var mQusS = l(&sAnaw)
+var mdNBA = l(&sjS9X, &s4CDy, &sV8Qk, &sVnc4, &sMlMy, &s8QFM)
+var m7sMD = l(&s2dMD)
+var mR89T = l(&sTG8A, &sJKsH, &sl9Xq, &sk3MW, &sNVlV)
+var mVXW3 = l(&sHYcf, &szJwH)
+var mzNQa = l(&spbxD, &synjE, &sciM0, &spGjy, &suwxZ, &sPf7o, &sVcfS)
+var mWSgK = l(&sTFDB)
+var mtErr = l(&suusr, &sZIFf, &s3EeQ, &sJmOU, &s3iPX)
+var meqKe = l(&sCQl8)
+var mbxCI = l(&supVx, &si5kv, &sIphs)
+var mnqmj = l(&srtPE, &smjpU)
+var mm1aZ = l(&swMAE, &scNpt, &spLlV, &s2FaM)
+var m6TSo = l(&sZzvw)
+var mmzf8 = l(&sx4JC, &soRH5, &sxgnM, &sTXTs)
+var mgnv2 = l(&sXIKI)
+var mps5F = l(&sVj9C, &s3bpR, &s6Gd2, &skamZ, &sGeTp)
+var mPoc2 = l(&sSZmn)
+var mE3u1 = l(&sX8fi, &schEa, &siIoH)
+var mYajH = l(&sZU34)
+var mzgHE = lh(&hzgHE, &sEX9z, &s7xaQ, &sg7uf, &shVC7, &sTGn7, &sxK7e, &sIzEY, &sgvzc, &sBVDq, &sK8J3)
+var mERh6 = l(&swW7X)
+var mYp5e = l(&sOXfz, &sXlbW, &si022, &ssDo4)
+var mxd8u = l(&sjzi4)
+var m7dvi = l(&sb3Bz)
+var mfGNM = l(&sEKn7)
+var m9MlC = l(&sNx9y)
+var m0aIb = l(&ssiA5)
+var mdpKR = l(&siqan)
+var mFq6W = l(&sSh9J)
+var mTtoh = l(&smfly)
+var mqoTJ = l(&sFjSa)
+var mX59I = l(&sp3Bd)
+var manUL = l(&skSXh)
+var msZL5 = l(&s2DEi)
+var m2CKd = l(&svwFQ)
+var mBJKw = l(&sxI30)
+var mRS2S = l(&sY0cP)
+var mwNR2 = l(&sw1WE)
+var mX15o = l(&sBly3)
+var m0G8y = l(&sRdQU)
+var mPRSN = l(&sdJcx)
+var muAO6 = l(&sboXy)
+var mmHj5 = l(&sg9T6)
+var mibLZ = l(&sQ9lP)
+var mKJ1z = l(&sEPUz)
+var mlkg0 = l(&sSgJS)
+var mQenn = l(&sL063)
+var mW9dO = l(&sCDxP)
+var mahkt = l(&sGX7N)
+var m9Ofd = l(&sAnL1)
+var mqSYv = l(&sBG5b)
+var mlHWS = l(&s0J42)
+var mUO8o = l(&sVL4o)
+var mL2Zp = l(&shR7W)
+var mROSQ = l(&srjMv)
+var mLeaX = l(&s3eTd)
+var mXo7G = l(&sxv8U)
+var mTL9N = l(&sMwFu)
+var mQReD = l(&sDaRf)
+var mVk1Q = l(&sYzuX)
+var mpcoc = l(&sN6KS)
+var m6cTD = l(&s3FbO)
+var mnYeO = l(&sK8eZ)
+var m3QV5 = l(&s9zWh)
+var mkadj = l(&snsUC)
+var ma44a = l(&suuhS)
+var m1DAc = l(&sfaNc)
+var mKdT7 = l(&sAKLS)
+var mXEb1 = l(&sNB2b)
+var mfs6Z = l(&s6KVq, &s1uGl)
+var miRRr = l(&syQQx, &sNo15, &sJtI8)
+var mrxEq = l(&sUSv5, &seVga)
+var mTuZk = l(&seWb5, &sI6mU, &sqXEb)
+var mSffN = l(&snXgQ, &sgZnd)
+var myr8T = l(&sZBfY, &s63Bg, &sPhQC)
+var mcaMa = l(&sAmfo, &sPNF7)
+var mcBZP = l(&sT48E, &sagfn, &szAJv)
+var mZDzj = l(&sCKuw, &shOek)
+var mk8Q1 = l(&sHD0m, &sou8M, &sUWrT)
+var mwPIH = l(&sqOKp, &sN0xT)
+var m8xOb = l(&sOMJz, &sbvvo)
+var mLci4 = l(&scMpb, &sW9a5)
+var mLbCw = l(&swvuP, &sQoRb, &sEzsJ)
+var mJUOf = l(&syFOj, &seCad)
+var mZ32p = l(&s995t, &sgAyf, &s9d6d)
+var mZljo = l(&sbs3W, &sSojm)
+var mmXfF = l(&sWLMs, &sNHFv, &swlhm)
+var mNByJ = l(&sc5IS, &sB6GE)
+var mOQyD = l(&sOCIV, &syutj, &sEgXr)
+var m1xAC = l(&sThm3, &sGP4U)
+var mG0D1 = l(&sYLN8, &saBUg, &st1ZH)
+var mrge5 = l(&s8nFn, &sfbb2)
+var mhjWG = l(&sAAbp, &smsdw, &syQx4)
+var mstbt = l(&shyAv, &sGEgK)
+var mNrxd = l(&sfx16, &sQsCs, &sitcS, &s6iFd)
+var mfRya = l(&s1aPC, &su3fe)
+var mDmVt = l(&s26w4, &sMM7F, &sLiHw)
+var mmPSh = l(&sseFC, &s4p9K)
+var mCnU6 = l(&sifAr, &sUKkn)
+var mldS4 = l(&sxdHN, &snqHa)
+var myGJn = l(&sQhHx, &siLd0, &s0Csl)
+var mau1t = l(&sn3BY, &s9S74)
+var mTkHt = l(&swmQU, &sypoN, &sqZO4)
+var mSdf4 = l(&sqQdL, &sevik)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mCQRr = l(&sAuhd)
+var mSZaf = l(&sdc29)
+var mYrx7 = l(&syfct)
+var mcxyR = l(&sHLMU)
+var mwdTX = l(&s5dPy)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mrEll = l(&sUqTb, &s8dgE, &s39td, &sRQ33)
+var ms4U7 = l(&sd8Fr)
+var mnVyj = l(&svNjw, &s4V2w)
+var mbIhR = l(&s5kat)
+var mV1Mp = l(&sUPNY, &sOduH, &s2qXa, &sAJXc)
+var maCeV = l(&s7gwG)
+var moHI4 = l(&sDUyB, &saWQ4)
+var mlmdL = l(&sr7HJ)
+var mbhNb = l(&syth0, &shl3a, &siE67, &sYAW7)
+var mYnPW = l(&s5TFu)
+
+var hE1p3 = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 0, 0, 0, 10, 8, 6, 0, 5, 0, 1, 7, 0, 0, 0, 4, 0, 0, 9, 0, 0, 0, 0,
 	2, 0, 3, 0, 0, 0, 0, 0,
 }}
-var hBatchInferenceJob = smithy.MemberHash{Seed: 56, Slots: []uint16{
+var hEmZI = smithy.MemberHash{Seed: 56, Slots: []uint16{
 	13, 0, 0, 0, 1, 0, 0, 0, 0, 0, 11, 14, 15, 12, 2, 9, 0, 10, 0, 6, 0, 0, 0, 8,
 	4, 0, 5, 0, 3, 0, 7, 0,
 }}
-var hBatchSegmentJob = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var h1kyz = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 3, 7, 4, 0, 12, 9, 0, 2, 0, 0, 0, 6, 0, 0, 0, 5, 10, 0, 11, 0, 0, 1, 0,
 	0, 0, 0, 0, 0, 0, 8, 0,
 }}
-var hCampaign = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hdXlC = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	2, 0, 9, 7, 6, 0, 4, 5, 0, 8, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 3, 1,
 }}
-var hDataDeletionJob = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hzVhF = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 0, 10, 0, 9, 5, 4, 7, 0, 0, 3, 0, 0, 0, 0, 0, 6, 0, 8, 0, 0, 1, 0,
 	0, 0, 0, 0, 0, 0, 0, 2,
 }}
-var hDataset = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hu0WY = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 0, 4, 1, 5, 0, 0, 0, 9, 3, 0, 0, 0, 0, 0, 0, 10, 7, 0, 6, 8,
 	0, 0, 0, 0, 0, 2, 0, 0,
 }}
-var hDatasetExportJob = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hs2zy = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 2, 9, 10, 6, 7, 0, 0, 0, 8, 0, 0, 3, 1, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0,
 	0, 5, 0, 0, 0, 0, 0, 0,
 }}
-var hDatasetGroup = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hIePF = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 7, 8, 3, 0, 0, 0, 0, 6, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 4, 0, 0, 2, 0, 5, 1,
 }}
-var hDatasetImportJob = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var h5sSM = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 6, 0, 8, 3, 0, 5, 0, 0, 0, 1, 0, 0, 0, 11, 0, 4, 0,
 	0, 9, 0, 0, 0, 2, 7, 10,
 }}
-var hRecipe = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hkhBE = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 2, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 7, 0, 5, 9,
 	6, 0, 0, 8, 0, 0, 0, 0,
 }}
-var hRecommender = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hR1nx = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	2, 0, 0, 0, 0, 3, 0, 0, 11, 5, 0, 0, 0, 8, 0, 9, 10, 7, 1, 0, 0, 0, 4, 0,
 	0, 0, 0, 0, 0, 0, 6, 0,
 }}
-var hSolution = smithy.MemberHash{Seed: 96, Slots: []uint16{
+var hhs5W = smithy.MemberHash{Seed: 96, Slots: []uint16{
 	5, 16, 15, 0, 7, 13, 14, 10, 0, 3, 2, 1, 0, 0, 0, 8, 11, 6, 9, 4, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 12,
 }}
-var hSolutionConfig = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hm0Ia = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	8, 0, 0, 0, 2, 0, 7, 9, 0, 0, 0, 0, 6, 0, 0, 1, 0, 0, 0, 0, 0, 5, 0, 0,
 	0, 0, 4, 0, 0, 3, 0, 0,
 }}
-var hSolutionVersion = smithy.MemberHash{Seed: 15, Slots: []uint16{
+var hZEiN = smithy.MemberHash{Seed: 15, Slots: []uint16{
 	0, 0, 3, 0, 0, 11, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 18, 0, 0, 0, 0, 0, 14, 15,
 	8, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 16, 0, 0, 0, 7, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 10, 9, 12, 13, 0, 5,
 }}
-var hCreateBatchInferenceJobRequest = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hlE6J = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 10, 4, 0, 0, 1, 3, 11, 0, 0, 9, 8, 5, 0, 0, 0, 0, 0, 2, 0, 7,
 	0, 0, 0, 6, 0, 0, 0, 0,
 }}
-var hCreateSolutionRequest = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hzgHE = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 1, 0, 0, 4, 0, 7, 0, 0, 0, 0, 0, 2, 10, 0, 8, 0, 0, 0, 0, 9, 0, 6, 0,
 	5, 0, 0, 0, 0, 0, 0, 3,
 }}
 
-var sCreateBatchInferenceJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBatchInferenceJob, Type: smithy.ShapeTypeOperation, Ext: &eCreateBatchInferenceJob})
-var sCreateBatchSegmentJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBatchSegmentJob, Type: smithy.ShapeTypeOperation, Ext: &eCreateBatchSegmentJob})
-var sCreateCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCampaign, Type: smithy.ShapeTypeOperation, Ext: &eCreateCampaign})
-var sCreateDataDeletionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataDeletionJob, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataDeletionJob})
-var sCreateDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataset, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataset})
-var sCreateDatasetExportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatasetExportJob, Type: smithy.ShapeTypeOperation, Ext: &eCreateDatasetExportJob})
-var sCreateDatasetGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatasetGroup, Type: smithy.ShapeTypeOperation, Ext: &eCreateDatasetGroup})
-var sCreateDatasetImportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatasetImportJob, Type: smithy.ShapeTypeOperation, Ext: &eCreateDatasetImportJob})
-var sCreateEventTracker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventTracker, Type: smithy.ShapeTypeOperation, Ext: &eCreateEventTracker})
-var sCreateFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFilter, Type: smithy.ShapeTypeOperation, Ext: &eCreateFilter})
-var sCreateMetricAttribution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMetricAttribution, Type: smithy.ShapeTypeOperation, Ext: &eCreateMetricAttribution})
-var sCreateRecommender = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRecommender, Type: smithy.ShapeTypeOperation, Ext: &eCreateRecommender})
-var sCreateSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSchema, Type: smithy.ShapeTypeOperation, Ext: &eCreateSchema})
-var sCreateSolution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSolution, Type: smithy.ShapeTypeOperation, Ext: &eCreateSolution})
-var sCreateSolutionVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSolutionVersion, Type: smithy.ShapeTypeOperation, Ext: &eCreateSolutionVersion})
-var sDeleteCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCampaign, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCampaign})
-var sDeleteDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataset, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataset})
-var sDeleteDatasetGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDatasetGroup, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDatasetGroup})
-var sDeleteEventTracker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventTracker, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEventTracker})
-var sDeleteFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFilter, Type: smithy.ShapeTypeOperation, Ext: &eDeleteFilter})
-var sDeleteMetricAttribution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMetricAttribution, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMetricAttribution})
-var sDeleteRecommender = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecommender, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRecommender})
-var sDeleteSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSchema, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSchema})
-var sDeleteSolution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSolution, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSolution})
-var sDescribeAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlgorithm, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAlgorithm})
-var sDescribeBatchInferenceJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBatchInferenceJob, Type: smithy.ShapeTypeOperation, Ext: &eDescribeBatchInferenceJob})
-var sDescribeBatchSegmentJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBatchSegmentJob, Type: smithy.ShapeTypeOperation, Ext: &eDescribeBatchSegmentJob})
-var sDescribeCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCampaign, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCampaign})
-var sDescribeDataDeletionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDataDeletionJob, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDataDeletionJob})
-var sDescribeDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDataset, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDataset})
-var sDescribeDatasetExportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDatasetExportJob, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDatasetExportJob})
-var sDescribeDatasetGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDatasetGroup, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDatasetGroup})
-var sDescribeDatasetImportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDatasetImportJob, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDatasetImportJob})
-var sDescribeEventTracker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventTracker, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEventTracker})
-var sDescribeFeatureTransformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFeatureTransformation, Type: smithy.ShapeTypeOperation, Ext: &eDescribeFeatureTransformation})
-var sDescribeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFilter, Type: smithy.ShapeTypeOperation, Ext: &eDescribeFilter})
-var sDescribeMetricAttribution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMetricAttribution, Type: smithy.ShapeTypeOperation, Ext: &eDescribeMetricAttribution})
-var sDescribeRecipe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecipe, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRecipe})
-var sDescribeRecommender = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecommender, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRecommender})
-var sDescribeSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSchema, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSchema})
-var sDescribeSolution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSolution, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSolution})
-var sDescribeSolutionVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSolutionVersion, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSolutionVersion})
-var sGetSolutionMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSolutionMetrics, Type: smithy.ShapeTypeOperation, Ext: &eGetSolutionMetrics})
-var sListBatchInferenceJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBatchInferenceJobs, Type: smithy.ShapeTypeOperation, Ext: &eListBatchInferenceJobs})
-var sListBatchSegmentJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBatchSegmentJobs, Type: smithy.ShapeTypeOperation, Ext: &eListBatchSegmentJobs})
-var sListCampaigns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCampaigns, Type: smithy.ShapeTypeOperation, Ext: &eListCampaigns})
-var sListDataDeletionJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataDeletionJobs, Type: smithy.ShapeTypeOperation, Ext: &eListDataDeletionJobs})
-var sListDatasetExportJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetExportJobs, Type: smithy.ShapeTypeOperation, Ext: &eListDatasetExportJobs})
-var sListDatasetGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetGroups, Type: smithy.ShapeTypeOperation, Ext: &eListDatasetGroups})
-var sListDatasetImportJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetImportJobs, Type: smithy.ShapeTypeOperation, Ext: &eListDatasetImportJobs})
-var sListDatasets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasets, Type: smithy.ShapeTypeOperation, Ext: &eListDatasets})
-var sListEventTrackers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventTrackers, Type: smithy.ShapeTypeOperation, Ext: &eListEventTrackers})
-var sListFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFilters, Type: smithy.ShapeTypeOperation, Ext: &eListFilters})
-var sListMetricAttributionMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricAttributionMetrics, Type: smithy.ShapeTypeOperation, Ext: &eListMetricAttributionMetrics})
-var sListMetricAttributions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricAttributions, Type: smithy.ShapeTypeOperation, Ext: &eListMetricAttributions})
-var sListRecipes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecipes, Type: smithy.ShapeTypeOperation, Ext: &eListRecipes})
-var sListRecommenders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommenders, Type: smithy.ShapeTypeOperation, Ext: &eListRecommenders})
-var sListSchemas = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchemas, Type: smithy.ShapeTypeOperation, Ext: &eListSchemas})
-var sListSolutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSolutions, Type: smithy.ShapeTypeOperation, Ext: &eListSolutions})
-var sListSolutionVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSolutionVersions, Type: smithy.ShapeTypeOperation, Ext: &eListSolutionVersions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sStartRecommender = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRecommender, Type: smithy.ShapeTypeOperation, Ext: &eStartRecommender})
-var sStopRecommender = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopRecommender, Type: smithy.ShapeTypeOperation, Ext: &eStopRecommender})
-var sStopSolutionVersionCreation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSolutionVersionCreation, Type: smithy.ShapeTypeOperation, Ext: &eStopSolutionVersionCreation})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCampaign, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCampaign})
-var sUpdateDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataset, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDataset})
-var sUpdateMetricAttribution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMetricAttribution, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMetricAttribution})
-var sUpdateRecommender = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecommender, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRecommender})
-var sUpdateSolution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSolution, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSolution})
-var s_AmazonPersonalize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonPersonalize, Type: smithy.ShapeTypeService, Ext: &e_AmazonPersonalize})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var sAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlgorithm, Members: &mAlgorithm, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithm})
-var sAlgorithm_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eAlgorithm_name})
-var sAlgorithm_algorithmArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "algorithmArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAlgorithm_algorithmArn})
-var sAlgorithm_algorithmImage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "algorithmImage", ID: &iAlgorithmImage, Members: &mAlgorithmImage, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithm_algorithmImage})
-var sAlgorithm_defaultHyperParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultHyperParameters", ID: &i_HyperParameters, Members: &m_HyperParameters, Type: smithy.ShapeTypeMap, Ext: &eAlgorithm_defaultHyperParameters})
-var sAlgorithm_defaultHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultHyperParameterRanges", ID: &iDefaultHyperParameterRanges, Members: &mDefaultHyperParameterRanges, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithm_defaultHyperParameterRanges})
-var sAlgorithm_defaultResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultResourceConfig", ID: &i_ResourceConfig, Members: &m_ResourceConfig, Type: smithy.ShapeTypeMap, Ext: &eAlgorithm_defaultResourceConfig})
-var sAlgorithm_trainingInputMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingInputMode", ID: &i_TrainingInputMode, Type: smithy.ShapeTypeString, Ext: &eAlgorithm_trainingInputMode})
-var sAlgorithm_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAlgorithm_roleArn})
-var sAlgorithm_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eAlgorithm_creationDateTime})
-var sAlgorithm_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eAlgorithm_lastUpdatedDateTime})
-var sAlgorithmImage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlgorithmImage, Members: &mAlgorithmImage, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithmImage})
-var sAlgorithmImage_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eAlgorithmImage_name})
-var sAlgorithmImage_dockerURI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dockerURI", ID: &i_DockerURI, Type: smithy.ShapeTypeString, Ext: &eAlgorithmImage_dockerURI})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_ArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &e_ArnList})
-var s_ArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_ArnList_member})
-var sAutoMLConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoMLConfig, Members: &mAutoMLConfig, Type: smithy.ShapeTypeStructure, Ext: &eAutoMLConfig})
-var sAutoMLConfig_metricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eAutoMLConfig_metricName})
-var sAutoMLConfig_recipeList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recipeList", ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &eAutoMLConfig_recipeList})
-var sAutoMLResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoMLResult, Members: &mAutoMLResult, Type: smithy.ShapeTypeStructure, Ext: &eAutoMLResult})
-var sAutoMLResult_bestRecipeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bestRecipeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAutoMLResult_bestRecipeArn})
-var sAutoTrainingConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoTrainingConfig, Members: &mAutoTrainingConfig, Type: smithy.ShapeTypeStructure, Ext: &eAutoTrainingConfig})
-var sAutoTrainingConfig_schedulingExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schedulingExpression", ID: &i_SchedulingExpression, Type: smithy.ShapeTypeString, Ext: &eAutoTrainingConfig_schedulingExpression})
-var s_AvroSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvroSchema, Type: smithy.ShapeTypeString, Ext: &e_AvroSchema})
-var sBatchInferenceJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchInferenceJob, Members: &mBatchInferenceJob, Type: smithy.ShapeTypeStructure, Ext: &eBatchInferenceJob})
-var sBatchInferenceJob_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eBatchInferenceJob_jobName})
-var sBatchInferenceJob_batchInferenceJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchInferenceJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eBatchInferenceJob_batchInferenceJobArn})
-var sBatchInferenceJob_filterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eBatchInferenceJob_filterArn})
-var sBatchInferenceJob_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eBatchInferenceJob_failureReason})
-var sBatchInferenceJob_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eBatchInferenceJob_solutionVersionArn})
-var sBatchInferenceJob_numResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numResults", ID: &i_NumBatchResults, Type: smithy.ShapeTypeInteger, Ext: &eBatchInferenceJob_numResults})
-var sBatchInferenceJob_jobInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobInput", ID: &iBatchInferenceJobInput, Members: &mBatchInferenceJobInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchInferenceJob_jobInput})
-var sBatchInferenceJob_jobOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobOutput", ID: &iBatchInferenceJobOutput, Members: &mBatchInferenceJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchInferenceJob_jobOutput})
-var sBatchInferenceJob_batchInferenceJobConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchInferenceJobConfig", ID: &iBatchInferenceJobConfig, Members: &mBatchInferenceJobConfig, Type: smithy.ShapeTypeStructure, Ext: &eBatchInferenceJob_batchInferenceJobConfig})
-var sBatchInferenceJob_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eBatchInferenceJob_roleArn})
-var sBatchInferenceJob_batchInferenceJobMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchInferenceJobMode", ID: &iBatchInferenceJobMode, Members: &mBatchInferenceJobMode, Type: smithy.ShapeTypeEnum, Ext: &eBatchInferenceJob_batchInferenceJobMode})
-var sBatchInferenceJob_themeGenerationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "themeGenerationConfig", ID: &iThemeGenerationConfig, Members: &mThemeGenerationConfig, Type: smithy.ShapeTypeStructure, Ext: &eBatchInferenceJob_themeGenerationConfig})
-var sBatchInferenceJob_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eBatchInferenceJob_status})
-var sBatchInferenceJob_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchInferenceJob_creationDateTime})
-var sBatchInferenceJob_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchInferenceJob_lastUpdatedDateTime})
-var sBatchInferenceJobConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchInferenceJobConfig, Members: &mBatchInferenceJobConfig, Type: smithy.ShapeTypeStructure, Ext: &eBatchInferenceJobConfig})
-var sBatchInferenceJobConfig_itemExplorationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "itemExplorationConfig", ID: &i_HyperParameters, Members: &m_HyperParameters, Type: smithy.ShapeTypeMap, Ext: &eBatchInferenceJobConfig_itemExplorationConfig})
-var sBatchInferenceJobConfig_rankingInfluence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rankingInfluence", ID: &i_RankingInfluence, Members: &m_RankingInfluence, Type: smithy.ShapeTypeMap, Ext: &eBatchInferenceJobConfig_rankingInfluence})
-var sBatchInferenceJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchInferenceJobInput, Members: &mBatchInferenceJobInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchInferenceJobInput})
-var sBatchInferenceJobInput_s3DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3DataSource", ID: &iS3DataConfig, Members: &mS3DataConfig, Type: smithy.ShapeTypeStructure, Ext: &eBatchInferenceJobInput_s3DataSource})
-var sBatchInferenceJobMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchInferenceJobMode, Members: &mBatchInferenceJobMode, Type: smithy.ShapeTypeEnum, Ext: &eBatchInferenceJobMode})
-var sBatchInferenceJobMode_BATCH_INFERENCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BATCH_INFERENCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchInferenceJobMode_BATCH_INFERENCE})
-var sBatchInferenceJobMode_THEME_GENERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THEME_GENERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchInferenceJobMode_THEME_GENERATION})
-var sBatchInferenceJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchInferenceJobOutput, Members: &mBatchInferenceJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchInferenceJobOutput})
-var sBatchInferenceJobOutput_s3DataDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3DataDestination", ID: &iS3DataConfig, Members: &mS3DataConfig, Type: smithy.ShapeTypeStructure, Ext: &eBatchInferenceJobOutput_s3DataDestination})
-var s_BatchInferenceJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchInferenceJobs, Members: &m_BatchInferenceJobs, Type: smithy.ShapeTypeList, Ext: &e_BatchInferenceJobs})
-var s_BatchInferenceJobs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchInferenceJobSummary, Members: &mBatchInferenceJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_BatchInferenceJobs_member})
-var sBatchInferenceJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchInferenceJobSummary, Members: &mBatchInferenceJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eBatchInferenceJobSummary})
-var sBatchInferenceJobSummary_batchInferenceJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchInferenceJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eBatchInferenceJobSummary_batchInferenceJobArn})
-var sBatchInferenceJobSummary_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eBatchInferenceJobSummary_jobName})
-var sBatchInferenceJobSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eBatchInferenceJobSummary_status})
-var sBatchInferenceJobSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchInferenceJobSummary_creationDateTime})
-var sBatchInferenceJobSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchInferenceJobSummary_lastUpdatedDateTime})
-var sBatchInferenceJobSummary_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eBatchInferenceJobSummary_failureReason})
-var sBatchInferenceJobSummary_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eBatchInferenceJobSummary_solutionVersionArn})
-var sBatchInferenceJobSummary_batchInferenceJobMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchInferenceJobMode", ID: &iBatchInferenceJobMode, Members: &mBatchInferenceJobMode, Type: smithy.ShapeTypeEnum, Ext: &eBatchInferenceJobSummary_batchInferenceJobMode})
-var sBatchSegmentJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchSegmentJob, Members: &mBatchSegmentJob, Type: smithy.ShapeTypeStructure, Ext: &eBatchSegmentJob})
-var sBatchSegmentJob_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eBatchSegmentJob_jobName})
-var sBatchSegmentJob_batchSegmentJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchSegmentJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eBatchSegmentJob_batchSegmentJobArn})
-var sBatchSegmentJob_filterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eBatchSegmentJob_filterArn})
-var sBatchSegmentJob_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eBatchSegmentJob_failureReason})
-var sBatchSegmentJob_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eBatchSegmentJob_solutionVersionArn})
-var sBatchSegmentJob_numResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numResults", ID: &i_NumBatchResults, Type: smithy.ShapeTypeInteger, Ext: &eBatchSegmentJob_numResults})
-var sBatchSegmentJob_jobInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobInput", ID: &iBatchSegmentJobInput, Members: &mBatchSegmentJobInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchSegmentJob_jobInput})
-var sBatchSegmentJob_jobOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobOutput", ID: &iBatchSegmentJobOutput, Members: &mBatchSegmentJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchSegmentJob_jobOutput})
-var sBatchSegmentJob_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eBatchSegmentJob_roleArn})
-var sBatchSegmentJob_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eBatchSegmentJob_status})
-var sBatchSegmentJob_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchSegmentJob_creationDateTime})
-var sBatchSegmentJob_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchSegmentJob_lastUpdatedDateTime})
-var sBatchSegmentJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchSegmentJobInput, Members: &mBatchSegmentJobInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchSegmentJobInput})
-var sBatchSegmentJobInput_s3DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3DataSource", ID: &iS3DataConfig, Members: &mS3DataConfig, Type: smithy.ShapeTypeStructure, Ext: &eBatchSegmentJobInput_s3DataSource})
-var sBatchSegmentJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchSegmentJobOutput, Members: &mBatchSegmentJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchSegmentJobOutput})
-var sBatchSegmentJobOutput_s3DataDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3DataDestination", ID: &iS3DataConfig, Members: &mS3DataConfig, Type: smithy.ShapeTypeStructure, Ext: &eBatchSegmentJobOutput_s3DataDestination})
-var s_BatchSegmentJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchSegmentJobs, Members: &m_BatchSegmentJobs, Type: smithy.ShapeTypeList, Ext: &e_BatchSegmentJobs})
-var s_BatchSegmentJobs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchSegmentJobSummary, Members: &mBatchSegmentJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_BatchSegmentJobs_member})
-var sBatchSegmentJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchSegmentJobSummary, Members: &mBatchSegmentJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eBatchSegmentJobSummary})
-var sBatchSegmentJobSummary_batchSegmentJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchSegmentJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eBatchSegmentJobSummary_batchSegmentJobArn})
-var sBatchSegmentJobSummary_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eBatchSegmentJobSummary_jobName})
-var sBatchSegmentJobSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eBatchSegmentJobSummary_status})
-var sBatchSegmentJobSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchSegmentJobSummary_creationDateTime})
-var sBatchSegmentJobSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchSegmentJobSummary_lastUpdatedDateTime})
-var sBatchSegmentJobSummary_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eBatchSegmentJobSummary_failureReason})
-var sBatchSegmentJobSummary_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eBatchSegmentJobSummary_solutionVersionArn})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var sCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaign, Members: &mCampaign, Type: smithy.ShapeTypeStructure, Ext: &eCampaign})
-var sCampaign_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCampaign_name})
-var sCampaign_campaignArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaignArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCampaign_campaignArn})
-var sCampaign_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCampaign_solutionVersionArn})
-var sCampaign_minProvisionedTPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minProvisionedTPS", ID: &i_TransactionsPerSecond, Type: smithy.ShapeTypeInteger, Ext: &eCampaign_minProvisionedTPS})
-var sCampaign_campaignConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaignConfig", ID: &iCampaignConfig, Members: &mCampaignConfig, Type: smithy.ShapeTypeStructure, Ext: &eCampaign_campaignConfig})
-var sCampaign_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eCampaign_status})
-var sCampaign_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eCampaign_failureReason})
-var sCampaign_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaign_creationDateTime})
-var sCampaign_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaign_lastUpdatedDateTime})
-var sCampaign_latestCampaignUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestCampaignUpdate", ID: &iCampaignUpdateSummary, Members: &mCampaignUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eCampaign_latestCampaignUpdate})
-var sCampaignConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignConfig, Members: &mCampaignConfig, Type: smithy.ShapeTypeStructure, Ext: &eCampaignConfig})
-var sCampaignConfig_itemExplorationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "itemExplorationConfig", ID: &i_HyperParameters, Members: &m_HyperParameters, Type: smithy.ShapeTypeMap, Ext: &eCampaignConfig_itemExplorationConfig})
-var sCampaignConfig_enableMetadataWithRecommendations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableMetadataWithRecommendations", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCampaignConfig_enableMetadataWithRecommendations})
-var sCampaignConfig_syncWithLatestSolutionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "syncWithLatestSolutionVersion", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCampaignConfig_syncWithLatestSolutionVersion})
-var sCampaignConfig_rankingInfluence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rankingInfluence", ID: &i_RankingInfluence, Members: &m_RankingInfluence, Type: smithy.ShapeTypeMap, Ext: &eCampaignConfig_rankingInfluence})
-var s_Campaigns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Campaigns, Members: &m_Campaigns, Type: smithy.ShapeTypeList, Ext: &e_Campaigns})
-var s_Campaigns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCampaignSummary, Members: &mCampaignSummary, Type: smithy.ShapeTypeStructure, Ext: &e_Campaigns_member})
-var sCampaignSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignSummary, Members: &mCampaignSummary, Type: smithy.ShapeTypeStructure, Ext: &eCampaignSummary})
-var sCampaignSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCampaignSummary_name})
-var sCampaignSummary_campaignArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaignArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCampaignSummary_campaignArn})
-var sCampaignSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eCampaignSummary_status})
-var sCampaignSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaignSummary_creationDateTime})
-var sCampaignSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaignSummary_lastUpdatedDateTime})
-var sCampaignSummary_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eCampaignSummary_failureReason})
-var sCampaignUpdateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignUpdateSummary, Members: &mCampaignUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eCampaignUpdateSummary})
-var sCampaignUpdateSummary_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCampaignUpdateSummary_solutionVersionArn})
-var sCampaignUpdateSummary_minProvisionedTPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minProvisionedTPS", ID: &i_TransactionsPerSecond, Type: smithy.ShapeTypeInteger, Ext: &eCampaignUpdateSummary_minProvisionedTPS})
-var sCampaignUpdateSummary_campaignConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaignConfig", ID: &iCampaignConfig, Members: &mCampaignConfig, Type: smithy.ShapeTypeStructure, Ext: &eCampaignUpdateSummary_campaignConfig})
-var sCampaignUpdateSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eCampaignUpdateSummary_status})
-var sCampaignUpdateSummary_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eCampaignUpdateSummary_failureReason})
-var sCampaignUpdateSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaignUpdateSummary_creationDateTime})
-var sCampaignUpdateSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaignUpdateSummary_lastUpdatedDateTime})
-var sCategoricalHyperParameterRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCategoricalHyperParameterRange, Members: &mCategoricalHyperParameterRange, Type: smithy.ShapeTypeStructure, Ext: &eCategoricalHyperParameterRange})
-var sCategoricalHyperParameterRange_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &eCategoricalHyperParameterRange_name})
-var sCategoricalHyperParameterRange_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_CategoricalValues, Members: &m_CategoricalValues, Type: smithy.ShapeTypeList, Ext: &eCategoricalHyperParameterRange_values})
-var s_CategoricalHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoricalHyperParameterRanges, Members: &m_CategoricalHyperParameterRanges, Type: smithy.ShapeTypeList, Ext: &e_CategoricalHyperParameterRanges})
-var s_CategoricalHyperParameterRanges_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCategoricalHyperParameterRange, Members: &mCategoricalHyperParameterRange, Type: smithy.ShapeTypeStructure, Ext: &e_CategoricalHyperParameterRanges_member})
-var s_CategoricalValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoricalValue, Type: smithy.ShapeTypeString, Ext: &e_CategoricalValue})
-var s_CategoricalValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoricalValues, Members: &m_CategoricalValues, Type: smithy.ShapeTypeList, Ext: &e_CategoricalValues})
-var s_CategoricalValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CategoricalValue, Type: smithy.ShapeTypeString, Ext: &e_CategoricalValues_member})
-var s_ColumnName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ColumnName, Type: smithy.ShapeTypeString, Ext: &e_ColumnName})
-var s_ColumnNamesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ColumnNamesList, Members: &m_ColumnNamesList, Type: smithy.ShapeTypeList, Ext: &e_ColumnNamesList})
-var s_ColumnNamesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ColumnName, Type: smithy.ShapeTypeString, Ext: &e_ColumnNamesList_member})
-var sContinuousHyperParameterRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContinuousHyperParameterRange, Members: &mContinuousHyperParameterRange, Type: smithy.ShapeTypeStructure, Ext: &eContinuousHyperParameterRange})
-var sContinuousHyperParameterRange_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &eContinuousHyperParameterRange_name})
-var sContinuousHyperParameterRange_minValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minValue", ID: &i_ContinuousMinValue, Type: smithy.ShapeTypeDouble, Ext: &eContinuousHyperParameterRange_minValue})
-var sContinuousHyperParameterRange_maxValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxValue", ID: &i_ContinuousMaxValue, Type: smithy.ShapeTypeDouble, Ext: &eContinuousHyperParameterRange_maxValue})
-var s_ContinuousHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContinuousHyperParameterRanges, Members: &m_ContinuousHyperParameterRanges, Type: smithy.ShapeTypeList, Ext: &e_ContinuousHyperParameterRanges})
-var s_ContinuousHyperParameterRanges_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iContinuousHyperParameterRange, Members: &mContinuousHyperParameterRange, Type: smithy.ShapeTypeStructure, Ext: &e_ContinuousHyperParameterRanges_member})
-var s_ContinuousMaxValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContinuousMaxValue, Type: smithy.ShapeTypeDouble, Ext: &e_ContinuousMaxValue})
-var s_ContinuousMinValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContinuousMinValue, Type: smithy.ShapeTypeDouble, Ext: &e_ContinuousMinValue})
-var sDataDeletionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataDeletionJob, Members: &mDataDeletionJob, Type: smithy.ShapeTypeStructure, Ext: &eDataDeletionJob})
-var sDataDeletionJob_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDataDeletionJob_jobName})
-var sDataDeletionJob_dataDeletionJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataDeletionJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDataDeletionJob_dataDeletionJobArn})
-var sDataDeletionJob_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDataDeletionJob_datasetGroupArn})
-var sDataDeletionJob_dataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSource", ID: &iDataSource, Members: &mDataSource, Type: smithy.ShapeTypeStructure, Ext: &eDataDeletionJob_dataSource})
-var sDataDeletionJob_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eDataDeletionJob_roleArn})
-var sDataDeletionJob_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eDataDeletionJob_status})
-var sDataDeletionJob_numDeleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numDeleted", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDataDeletionJob_numDeleted})
-var sDataDeletionJob_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDataDeletionJob_creationDateTime})
-var sDataDeletionJob_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDataDeletionJob_lastUpdatedDateTime})
-var sDataDeletionJob_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eDataDeletionJob_failureReason})
-var s_DataDeletionJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataDeletionJobs, Members: &m_DataDeletionJobs, Type: smithy.ShapeTypeList, Ext: &e_DataDeletionJobs})
-var s_DataDeletionJobs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataDeletionJobSummary, Members: &mDataDeletionJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DataDeletionJobs_member})
-var sDataDeletionJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataDeletionJobSummary, Members: &mDataDeletionJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eDataDeletionJobSummary})
-var sDataDeletionJobSummary_dataDeletionJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataDeletionJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDataDeletionJobSummary_dataDeletionJobArn})
-var sDataDeletionJobSummary_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDataDeletionJobSummary_datasetGroupArn})
-var sDataDeletionJobSummary_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDataDeletionJobSummary_jobName})
-var sDataDeletionJobSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eDataDeletionJobSummary_status})
-var sDataDeletionJobSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDataDeletionJobSummary_creationDateTime})
-var sDataDeletionJobSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDataDeletionJobSummary_lastUpdatedDateTime})
-var sDataDeletionJobSummary_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eDataDeletionJobSummary_failureReason})
-var sDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataset, Members: &mDataset, Type: smithy.ShapeTypeStructure, Ext: &eDataset})
-var sDataset_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDataset_name})
-var sDataset_datasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDataset_datasetArn})
-var sDataset_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDataset_datasetGroupArn})
-var sDataset_datasetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetType", ID: &i_DatasetType, Type: smithy.ShapeTypeString, Ext: &eDataset_datasetType})
-var sDataset_schemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDataset_schemaArn})
-var sDataset_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eDataset_status})
-var sDataset_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDataset_creationDateTime})
-var sDataset_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDataset_lastUpdatedDateTime})
-var sDataset_latestDatasetUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestDatasetUpdate", ID: &iDatasetUpdateSummary, Members: &mDatasetUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eDataset_latestDatasetUpdate})
-var sDataset_trackingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trackingId", ID: &i_TrackingId, Type: smithy.ShapeTypeString, Ext: &eDataset_trackingId})
-var sDatasetExportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetExportJob, Members: &mDatasetExportJob, Type: smithy.ShapeTypeStructure, Ext: &eDatasetExportJob})
-var sDatasetExportJob_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDatasetExportJob_jobName})
-var sDatasetExportJob_datasetExportJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetExportJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatasetExportJob_datasetExportJobArn})
-var sDatasetExportJob_datasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatasetExportJob_datasetArn})
-var sDatasetExportJob_ingestionMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionMode", ID: &iIngestionMode, Members: &mIngestionMode, Type: smithy.ShapeTypeEnum, Ext: &eDatasetExportJob_ingestionMode})
-var sDatasetExportJob_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatasetExportJob_roleArn})
-var sDatasetExportJob_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eDatasetExportJob_status})
-var sDatasetExportJob_jobOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobOutput", ID: &iDatasetExportJobOutput, Members: &mDatasetExportJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eDatasetExportJob_jobOutput})
-var sDatasetExportJob_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetExportJob_creationDateTime})
-var sDatasetExportJob_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetExportJob_lastUpdatedDateTime})
-var sDatasetExportJob_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eDatasetExportJob_failureReason})
-var sDatasetExportJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetExportJobOutput, Members: &mDatasetExportJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eDatasetExportJobOutput})
-var sDatasetExportJobOutput_s3DataDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3DataDestination", ID: &iS3DataConfig, Members: &mS3DataConfig, Type: smithy.ShapeTypeStructure, Ext: &eDatasetExportJobOutput_s3DataDestination})
-var s_DatasetExportJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetExportJobs, Members: &m_DatasetExportJobs, Type: smithy.ShapeTypeList, Ext: &e_DatasetExportJobs})
-var s_DatasetExportJobs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatasetExportJobSummary, Members: &mDatasetExportJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DatasetExportJobs_member})
-var sDatasetExportJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetExportJobSummary, Members: &mDatasetExportJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eDatasetExportJobSummary})
-var sDatasetExportJobSummary_datasetExportJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetExportJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatasetExportJobSummary_datasetExportJobArn})
-var sDatasetExportJobSummary_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDatasetExportJobSummary_jobName})
-var sDatasetExportJobSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eDatasetExportJobSummary_status})
-var sDatasetExportJobSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetExportJobSummary_creationDateTime})
-var sDatasetExportJobSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetExportJobSummary_lastUpdatedDateTime})
-var sDatasetExportJobSummary_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eDatasetExportJobSummary_failureReason})
-var sDatasetGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetGroup, Members: &mDatasetGroup, Type: smithy.ShapeTypeStructure, Ext: &eDatasetGroup})
-var sDatasetGroup_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDatasetGroup_name})
-var sDatasetGroup_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatasetGroup_datasetGroupArn})
-var sDatasetGroup_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eDatasetGroup_status})
-var sDatasetGroup_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eDatasetGroup_roleArn})
-var sDatasetGroup_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eDatasetGroup_kmsKeyArn})
-var sDatasetGroup_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetGroup_creationDateTime})
-var sDatasetGroup_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetGroup_lastUpdatedDateTime})
-var sDatasetGroup_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eDatasetGroup_failureReason})
-var sDatasetGroup_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &iDomain, Members: &mDomain, Type: smithy.ShapeTypeEnum, Ext: &eDatasetGroup_domain})
-var s_DatasetGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetGroups, Members: &m_DatasetGroups, Type: smithy.ShapeTypeList, Ext: &e_DatasetGroups})
-var s_DatasetGroups_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatasetGroupSummary, Members: &mDatasetGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DatasetGroups_member})
-var sDatasetGroupSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetGroupSummary, Members: &mDatasetGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &eDatasetGroupSummary})
-var sDatasetGroupSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDatasetGroupSummary_name})
-var sDatasetGroupSummary_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatasetGroupSummary_datasetGroupArn})
-var sDatasetGroupSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eDatasetGroupSummary_status})
-var sDatasetGroupSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetGroupSummary_creationDateTime})
-var sDatasetGroupSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetGroupSummary_lastUpdatedDateTime})
-var sDatasetGroupSummary_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eDatasetGroupSummary_failureReason})
-var sDatasetGroupSummary_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &iDomain, Members: &mDomain, Type: smithy.ShapeTypeEnum, Ext: &eDatasetGroupSummary_domain})
-var sDatasetImportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetImportJob, Members: &mDatasetImportJob, Type: smithy.ShapeTypeStructure, Ext: &eDatasetImportJob})
-var sDatasetImportJob_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDatasetImportJob_jobName})
-var sDatasetImportJob_datasetImportJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetImportJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatasetImportJob_datasetImportJobArn})
-var sDatasetImportJob_datasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatasetImportJob_datasetArn})
-var sDatasetImportJob_dataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSource", ID: &iDataSource, Members: &mDataSource, Type: smithy.ShapeTypeStructure, Ext: &eDatasetImportJob_dataSource})
-var sDatasetImportJob_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatasetImportJob_roleArn})
-var sDatasetImportJob_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eDatasetImportJob_status})
-var sDatasetImportJob_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetImportJob_creationDateTime})
-var sDatasetImportJob_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetImportJob_lastUpdatedDateTime})
-var sDatasetImportJob_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eDatasetImportJob_failureReason})
-var sDatasetImportJob_importMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "importMode", ID: &iImportMode, Members: &mImportMode, Type: smithy.ShapeTypeEnum, Ext: &eDatasetImportJob_importMode})
-var sDatasetImportJob_publishAttributionMetricsToS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishAttributionMetricsToS3", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDatasetImportJob_publishAttributionMetricsToS3})
-var s_DatasetImportJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetImportJobs, Members: &m_DatasetImportJobs, Type: smithy.ShapeTypeList, Ext: &e_DatasetImportJobs})
-var s_DatasetImportJobs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatasetImportJobSummary, Members: &mDatasetImportJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DatasetImportJobs_member})
-var sDatasetImportJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetImportJobSummary, Members: &mDatasetImportJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eDatasetImportJobSummary})
-var sDatasetImportJobSummary_datasetImportJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetImportJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatasetImportJobSummary_datasetImportJobArn})
-var sDatasetImportJobSummary_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDatasetImportJobSummary_jobName})
-var sDatasetImportJobSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eDatasetImportJobSummary_status})
-var sDatasetImportJobSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetImportJobSummary_creationDateTime})
-var sDatasetImportJobSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetImportJobSummary_lastUpdatedDateTime})
-var sDatasetImportJobSummary_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eDatasetImportJobSummary_failureReason})
-var sDatasetImportJobSummary_importMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "importMode", ID: &iImportMode, Members: &mImportMode, Type: smithy.ShapeTypeEnum, Ext: &eDatasetImportJobSummary_importMode})
-var s_Datasets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Datasets, Members: &m_Datasets, Type: smithy.ShapeTypeList, Ext: &e_Datasets})
-var s_Datasets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatasetSummary, Members: &mDatasetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_Datasets_member})
-var sDatasetSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetSchema, Members: &mDatasetSchema, Type: smithy.ShapeTypeStructure, Ext: &eDatasetSchema})
-var sDatasetSchema_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDatasetSchema_name})
-var sDatasetSchema_schemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatasetSchema_schemaArn})
-var sDatasetSchema_schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schema", ID: &i_AvroSchema, Type: smithy.ShapeTypeString, Ext: &eDatasetSchema_schema})
-var sDatasetSchema_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetSchema_creationDateTime})
-var sDatasetSchema_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetSchema_lastUpdatedDateTime})
-var sDatasetSchema_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &iDomain, Members: &mDomain, Type: smithy.ShapeTypeEnum, Ext: &eDatasetSchema_domain})
-var sDatasetSchemaSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetSchemaSummary, Members: &mDatasetSchemaSummary, Type: smithy.ShapeTypeStructure, Ext: &eDatasetSchemaSummary})
-var sDatasetSchemaSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDatasetSchemaSummary_name})
-var sDatasetSchemaSummary_schemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatasetSchemaSummary_schemaArn})
-var sDatasetSchemaSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetSchemaSummary_creationDateTime})
-var sDatasetSchemaSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetSchemaSummary_lastUpdatedDateTime})
-var sDatasetSchemaSummary_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &iDomain, Members: &mDomain, Type: smithy.ShapeTypeEnum, Ext: &eDatasetSchemaSummary_domain})
-var sDatasetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetSummary, Members: &mDatasetSummary, Type: smithy.ShapeTypeStructure, Ext: &eDatasetSummary})
-var sDatasetSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDatasetSummary_name})
-var sDatasetSummary_datasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatasetSummary_datasetArn})
-var sDatasetSummary_datasetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetType", ID: &i_DatasetType, Type: smithy.ShapeTypeString, Ext: &eDatasetSummary_datasetType})
-var sDatasetSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eDatasetSummary_status})
-var sDatasetSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetSummary_creationDateTime})
-var sDatasetSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetSummary_lastUpdatedDateTime})
-var s_DatasetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetType, Type: smithy.ShapeTypeString, Ext: &e_DatasetType})
-var sDatasetUpdateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatasetUpdateSummary, Members: &mDatasetUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eDatasetUpdateSummary})
-var sDatasetUpdateSummary_schemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatasetUpdateSummary_schemaArn})
-var sDatasetUpdateSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eDatasetUpdateSummary_status})
-var sDatasetUpdateSummary_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eDatasetUpdateSummary_failureReason})
-var sDatasetUpdateSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetUpdateSummary_creationDateTime})
-var sDatasetUpdateSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatasetUpdateSummary_lastUpdatedDateTime})
-var sDataSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSource, Members: &mDataSource, Type: smithy.ShapeTypeStructure, Ext: &eDataSource})
-var sDataSource_dataLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataLocation", ID: &i_S3Location, Type: smithy.ShapeTypeString, Ext: &eDataSource_dataLocation})
-var s_Date = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &e_Date})
-var sDefaultCategoricalHyperParameterRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefaultCategoricalHyperParameterRange, Members: &mDefaultCategoricalHyperParameterRange, Type: smithy.ShapeTypeStructure, Ext: &eDefaultCategoricalHyperParameterRange})
-var sDefaultCategoricalHyperParameterRange_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &eDefaultCategoricalHyperParameterRange_name})
-var sDefaultCategoricalHyperParameterRange_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_CategoricalValues, Members: &m_CategoricalValues, Type: smithy.ShapeTypeList, Ext: &eDefaultCategoricalHyperParameterRange_values})
-var sDefaultCategoricalHyperParameterRange_isTunable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isTunable", ID: &i_Tunable, Type: smithy.ShapeTypeBoolean, Ext: &eDefaultCategoricalHyperParameterRange_isTunable})
-var s_DefaultCategoricalHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DefaultCategoricalHyperParameterRanges, Members: &m_DefaultCategoricalHyperParameterRanges, Type: smithy.ShapeTypeList, Ext: &e_DefaultCategoricalHyperParameterRanges})
-var s_DefaultCategoricalHyperParameterRanges_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDefaultCategoricalHyperParameterRange, Members: &mDefaultCategoricalHyperParameterRange, Type: smithy.ShapeTypeStructure, Ext: &e_DefaultCategoricalHyperParameterRanges_member})
-var sDefaultContinuousHyperParameterRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefaultContinuousHyperParameterRange, Members: &mDefaultContinuousHyperParameterRange, Type: smithy.ShapeTypeStructure, Ext: &eDefaultContinuousHyperParameterRange})
-var sDefaultContinuousHyperParameterRange_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &eDefaultContinuousHyperParameterRange_name})
-var sDefaultContinuousHyperParameterRange_minValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minValue", ID: &i_ContinuousMinValue, Type: smithy.ShapeTypeDouble, Ext: &eDefaultContinuousHyperParameterRange_minValue})
-var sDefaultContinuousHyperParameterRange_maxValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxValue", ID: &i_ContinuousMaxValue, Type: smithy.ShapeTypeDouble, Ext: &eDefaultContinuousHyperParameterRange_maxValue})
-var sDefaultContinuousHyperParameterRange_isTunable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isTunable", ID: &i_Tunable, Type: smithy.ShapeTypeBoolean, Ext: &eDefaultContinuousHyperParameterRange_isTunable})
-var s_DefaultContinuousHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DefaultContinuousHyperParameterRanges, Members: &m_DefaultContinuousHyperParameterRanges, Type: smithy.ShapeTypeList, Ext: &e_DefaultContinuousHyperParameterRanges})
-var s_DefaultContinuousHyperParameterRanges_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDefaultContinuousHyperParameterRange, Members: &mDefaultContinuousHyperParameterRange, Type: smithy.ShapeTypeStructure, Ext: &e_DefaultContinuousHyperParameterRanges_member})
-var sDefaultHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefaultHyperParameterRanges, Members: &mDefaultHyperParameterRanges, Type: smithy.ShapeTypeStructure, Ext: &eDefaultHyperParameterRanges})
-var sDefaultHyperParameterRanges_integerHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "integerHyperParameterRanges", ID: &i_DefaultIntegerHyperParameterRanges, Members: &m_DefaultIntegerHyperParameterRanges, Type: smithy.ShapeTypeList, Ext: &eDefaultHyperParameterRanges_integerHyperParameterRanges})
-var sDefaultHyperParameterRanges_continuousHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "continuousHyperParameterRanges", ID: &i_DefaultContinuousHyperParameterRanges, Members: &m_DefaultContinuousHyperParameterRanges, Type: smithy.ShapeTypeList, Ext: &eDefaultHyperParameterRanges_continuousHyperParameterRanges})
-var sDefaultHyperParameterRanges_categoricalHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categoricalHyperParameterRanges", ID: &i_DefaultCategoricalHyperParameterRanges, Members: &m_DefaultCategoricalHyperParameterRanges, Type: smithy.ShapeTypeList, Ext: &eDefaultHyperParameterRanges_categoricalHyperParameterRanges})
-var sDefaultIntegerHyperParameterRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefaultIntegerHyperParameterRange, Members: &mDefaultIntegerHyperParameterRange, Type: smithy.ShapeTypeStructure, Ext: &eDefaultIntegerHyperParameterRange})
-var sDefaultIntegerHyperParameterRange_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &eDefaultIntegerHyperParameterRange_name})
-var sDefaultIntegerHyperParameterRange_minValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minValue", ID: &i_IntegerMinValue, Type: smithy.ShapeTypeInteger, Ext: &eDefaultIntegerHyperParameterRange_minValue})
-var sDefaultIntegerHyperParameterRange_maxValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxValue", ID: &i_IntegerMaxValue, Type: smithy.ShapeTypeInteger, Ext: &eDefaultIntegerHyperParameterRange_maxValue})
-var sDefaultIntegerHyperParameterRange_isTunable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isTunable", ID: &i_Tunable, Type: smithy.ShapeTypeBoolean, Ext: &eDefaultIntegerHyperParameterRange_isTunable})
-var s_DefaultIntegerHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DefaultIntegerHyperParameterRanges, Members: &m_DefaultIntegerHyperParameterRanges, Type: smithy.ShapeTypeList, Ext: &e_DefaultIntegerHyperParameterRanges})
-var s_DefaultIntegerHyperParameterRanges_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDefaultIntegerHyperParameterRange, Members: &mDefaultIntegerHyperParameterRange, Type: smithy.ShapeTypeStructure, Ext: &e_DefaultIntegerHyperParameterRanges_member})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_DockerURI = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DockerURI, Type: smithy.ShapeTypeString, Ext: &e_DockerURI})
-var sDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomain, Members: &mDomain, Type: smithy.ShapeTypeEnum, Ext: &eDomain})
-var sDomain_ECOMMERCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECOMMERCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomain_ECOMMERCE})
-var sDomain_VIDEO_ON_DEMAND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VIDEO_ON_DEMAND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomain_VIDEO_ON_DEMAND})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sEventParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventParameters, Members: &mEventParameters, Type: smithy.ShapeTypeStructure, Ext: &eEventParameters})
-var sEventParameters_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_EventType, Type: smithy.ShapeTypeString, Ext: &eEventParameters_eventType})
-var sEventParameters_eventValueThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventValueThreshold", ID: &i_EventTypeThresholdValue, Type: smithy.ShapeTypeDouble, Ext: &eEventParameters_eventValueThreshold})
-var sEventParameters_weight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "weight", ID: &i_EventTypeWeight, Type: smithy.ShapeTypeDouble, Ext: &eEventParameters_weight})
-var s_EventParametersList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventParametersList, Members: &m_EventParametersList, Type: smithy.ShapeTypeList, Ext: &e_EventParametersList})
-var s_EventParametersList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventParameters, Members: &mEventParameters, Type: smithy.ShapeTypeStructure, Ext: &e_EventParametersList_member})
-var sEventsConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventsConfig, Members: &mEventsConfig, Type: smithy.ShapeTypeStructure, Ext: &eEventsConfig})
-var sEventsConfig_eventParametersList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventParametersList", ID: &i_EventParametersList, Members: &m_EventParametersList, Type: smithy.ShapeTypeList, Ext: &eEventsConfig_eventParametersList})
-var sEventTracker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventTracker, Members: &mEventTracker, Type: smithy.ShapeTypeStructure, Ext: &eEventTracker})
-var sEventTracker_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eEventTracker_name})
-var sEventTracker_eventTrackerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTrackerArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEventTracker_eventTrackerArn})
-var sEventTracker_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eEventTracker_accountId})
-var sEventTracker_trackingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trackingId", ID: &i_TrackingId, Type: smithy.ShapeTypeString, Ext: &eEventTracker_trackingId})
-var sEventTracker_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEventTracker_datasetGroupArn})
-var sEventTracker_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eEventTracker_status})
-var sEventTracker_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eEventTracker_creationDateTime})
-var sEventTracker_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eEventTracker_lastUpdatedDateTime})
-var s_EventTrackers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTrackers, Members: &m_EventTrackers, Type: smithy.ShapeTypeList, Ext: &e_EventTrackers})
-var s_EventTrackers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventTrackerSummary, Members: &mEventTrackerSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EventTrackers_member})
-var sEventTrackerSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventTrackerSummary, Members: &mEventTrackerSummary, Type: smithy.ShapeTypeStructure, Ext: &eEventTrackerSummary})
-var sEventTrackerSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eEventTrackerSummary_name})
-var sEventTrackerSummary_eventTrackerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTrackerArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEventTrackerSummary_eventTrackerArn})
-var sEventTrackerSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eEventTrackerSummary_status})
-var sEventTrackerSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eEventTrackerSummary_creationDateTime})
-var sEventTrackerSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eEventTrackerSummary_lastUpdatedDateTime})
-var s_EventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventType, Type: smithy.ShapeTypeString, Ext: &e_EventType})
-var s_EventTypeThresholdValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTypeThresholdValue, Type: smithy.ShapeTypeDouble, Ext: &e_EventTypeThresholdValue})
-var s_EventTypeWeight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTypeWeight, Type: smithy.ShapeTypeDouble, Ext: &e_EventTypeWeight})
-var s_EventValueThreshold = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventValueThreshold, Type: smithy.ShapeTypeString, Ext: &e_EventValueThreshold})
-var s_ExcludedDatasetColumns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExcludedDatasetColumns, Members: &m_ExcludedDatasetColumns, Type: smithy.ShapeTypeMap, Ext: &e_ExcludedDatasetColumns})
-var s_ExcludedDatasetColumns_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_DatasetType, Type: smithy.ShapeTypeString, Ext: &e_ExcludedDatasetColumns_key})
-var s_ExcludedDatasetColumns_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ColumnNamesList, Members: &m_ColumnNamesList, Type: smithy.ShapeTypeList, Ext: &e_ExcludedDatasetColumns_value})
-var s_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &e_FailureReason})
-var sFeatureTransformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFeatureTransformation, Members: &mFeatureTransformation, Type: smithy.ShapeTypeStructure, Ext: &eFeatureTransformation})
-var sFeatureTransformation_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eFeatureTransformation_name})
-var sFeatureTransformation_featureTransformationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "featureTransformationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eFeatureTransformation_featureTransformationArn})
-var sFeatureTransformation_defaultParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultParameters", ID: &i_FeaturizationParameters, Members: &m_FeaturizationParameters, Type: smithy.ShapeTypeMap, Ext: &eFeatureTransformation_defaultParameters})
-var sFeatureTransformation_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eFeatureTransformation_creationDateTime})
-var sFeatureTransformation_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eFeatureTransformation_lastUpdatedDateTime})
-var sFeatureTransformation_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eFeatureTransformation_status})
-var s_FeatureTransformationParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FeatureTransformationParameters, Members: &m_FeatureTransformationParameters, Type: smithy.ShapeTypeMap, Ext: &e_FeatureTransformationParameters})
-var s_FeatureTransformationParameters_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &e_FeatureTransformationParameters_key})
-var s_FeatureTransformationParameters_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ParameterValue, Type: smithy.ShapeTypeString, Ext: &e_FeatureTransformationParameters_value})
-var s_FeaturizationParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FeaturizationParameters, Members: &m_FeaturizationParameters, Type: smithy.ShapeTypeMap, Ext: &e_FeaturizationParameters})
-var s_FeaturizationParameters_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &e_FeaturizationParameters_key})
-var s_FeaturizationParameters_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ParameterValue, Type: smithy.ShapeTypeString, Ext: &e_FeaturizationParameters_value})
-var sFieldsForThemeGeneration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFieldsForThemeGeneration, Members: &mFieldsForThemeGeneration, Type: smithy.ShapeTypeStructure, Ext: &eFieldsForThemeGeneration})
-var sFieldsForThemeGeneration_itemName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "itemName", ID: &i_ColumnName, Type: smithy.ShapeTypeString, Ext: &eFieldsForThemeGeneration_itemName})
-var sFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &eFilter})
-var sFilter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eFilter_name})
-var sFilter_filterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eFilter_filterArn})
-var sFilter_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eFilter_creationDateTime})
-var sFilter_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eFilter_lastUpdatedDateTime})
-var sFilter_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eFilter_datasetGroupArn})
-var sFilter_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eFilter_failureReason})
-var sFilter_filterExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterExpression", ID: &i_FilterExpression, Traits: &t0, Type: smithy.ShapeTypeString, Ext: &eFilter_filterExpression})
-var sFilter_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eFilter_status})
-var s_FilterExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterExpression, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_FilterExpression})
-var s_Filters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Filters, Members: &m_Filters, Type: smithy.ShapeTypeList, Ext: &e_Filters})
-var s_Filters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFilterSummary, Members: &mFilterSummary, Type: smithy.ShapeTypeStructure, Ext: &e_Filters_member})
-var sFilterSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterSummary, Members: &mFilterSummary, Type: smithy.ShapeTypeStructure, Ext: &eFilterSummary})
-var sFilterSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eFilterSummary_name})
-var sFilterSummary_filterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eFilterSummary_filterArn})
-var sFilterSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eFilterSummary_creationDateTime})
-var sFilterSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eFilterSummary_lastUpdatedDateTime})
-var sFilterSummary_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eFilterSummary_datasetGroupArn})
-var sFilterSummary_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eFilterSummary_failureReason})
-var sFilterSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eFilterSummary_status})
-var sHPOConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHPOConfig, Members: &mHPOConfig, Type: smithy.ShapeTypeStructure, Ext: &eHPOConfig})
-var sHPOConfig_hpoObjective = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hpoObjective", ID: &iHPOObjective, Members: &mHPOObjective, Type: smithy.ShapeTypeStructure, Ext: &eHPOConfig_hpoObjective})
-var sHPOConfig_hpoResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hpoResourceConfig", ID: &iHPOResourceConfig, Members: &mHPOResourceConfig, Type: smithy.ShapeTypeStructure, Ext: &eHPOConfig_hpoResourceConfig})
-var sHPOConfig_algorithmHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "algorithmHyperParameterRanges", ID: &iHyperParameterRanges, Members: &mHyperParameterRanges, Type: smithy.ShapeTypeStructure, Ext: &eHPOConfig_algorithmHyperParameterRanges})
-var sHPOObjective = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHPOObjective, Members: &mHPOObjective, Type: smithy.ShapeTypeStructure, Ext: &eHPOObjective})
-var sHPOObjective_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_HPOObjectiveType, Type: smithy.ShapeTypeString, Ext: &eHPOObjective_type})
-var sHPOObjective_metricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eHPOObjective_metricName})
-var sHPOObjective_metricRegex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricRegex", ID: &i_MetricRegex, Type: smithy.ShapeTypeString, Ext: &eHPOObjective_metricRegex})
-var s_HPOObjectiveType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HPOObjectiveType, Type: smithy.ShapeTypeString, Ext: &e_HPOObjectiveType})
-var s_HPOResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HPOResource, Type: smithy.ShapeTypeString, Ext: &e_HPOResource})
-var sHPOResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHPOResourceConfig, Members: &mHPOResourceConfig, Type: smithy.ShapeTypeStructure, Ext: &eHPOResourceConfig})
-var sHPOResourceConfig_maxNumberOfTrainingJobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxNumberOfTrainingJobs", ID: &i_HPOResource, Type: smithy.ShapeTypeString, Ext: &eHPOResourceConfig_maxNumberOfTrainingJobs})
-var sHPOResourceConfig_maxParallelTrainingJobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxParallelTrainingJobs", ID: &i_HPOResource, Type: smithy.ShapeTypeString, Ext: &eHPOResourceConfig_maxParallelTrainingJobs})
-var sHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHyperParameterRanges, Members: &mHyperParameterRanges, Type: smithy.ShapeTypeStructure, Ext: &eHyperParameterRanges})
-var sHyperParameterRanges_integerHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "integerHyperParameterRanges", ID: &i_IntegerHyperParameterRanges, Members: &m_IntegerHyperParameterRanges, Type: smithy.ShapeTypeList, Ext: &eHyperParameterRanges_integerHyperParameterRanges})
-var sHyperParameterRanges_continuousHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "continuousHyperParameterRanges", ID: &i_ContinuousHyperParameterRanges, Members: &m_ContinuousHyperParameterRanges, Type: smithy.ShapeTypeList, Ext: &eHyperParameterRanges_continuousHyperParameterRanges})
-var sHyperParameterRanges_categoricalHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categoricalHyperParameterRanges", ID: &i_CategoricalHyperParameterRanges, Members: &m_CategoricalHyperParameterRanges, Type: smithy.ShapeTypeList, Ext: &eHyperParameterRanges_categoricalHyperParameterRanges})
-var s_HyperParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HyperParameters, Members: &m_HyperParameters, Type: smithy.ShapeTypeMap, Ext: &e_HyperParameters})
-var s_HyperParameters_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &e_HyperParameters_key})
-var s_HyperParameters_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ParameterValue, Type: smithy.ShapeTypeString, Ext: &e_HyperParameters_value})
-var sImportMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportMode, Members: &mImportMode, Type: smithy.ShapeTypeEnum, Ext: &eImportMode})
-var sImportMode_FULL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportMode_FULL})
-var sImportMode_INCREMENTAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCREMENTAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportMode_INCREMENTAL})
-var s_IncludedDatasetColumns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncludedDatasetColumns, Members: &m_IncludedDatasetColumns, Type: smithy.ShapeTypeMap, Ext: &e_IncludedDatasetColumns})
-var s_IncludedDatasetColumns_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_DatasetType, Type: smithy.ShapeTypeString, Ext: &e_IncludedDatasetColumns_key})
-var s_IncludedDatasetColumns_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ColumnNamesList, Members: &m_ColumnNamesList, Type: smithy.ShapeTypeList, Ext: &e_IncludedDatasetColumns_value})
-var sIngestionMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionMode, Members: &mIngestionMode, Type: smithy.ShapeTypeEnum, Ext: &eIngestionMode})
-var sIngestionMode_BULK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BULK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngestionMode_BULK})
-var sIngestionMode_PUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngestionMode_PUT})
-var sIngestionMode_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngestionMode_ALL})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sIntegerHyperParameterRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIntegerHyperParameterRange, Members: &mIntegerHyperParameterRange, Type: smithy.ShapeTypeStructure, Ext: &eIntegerHyperParameterRange})
-var sIntegerHyperParameterRange_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &eIntegerHyperParameterRange_name})
-var sIntegerHyperParameterRange_minValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minValue", ID: &i_IntegerMinValue, Type: smithy.ShapeTypeInteger, Ext: &eIntegerHyperParameterRange_minValue})
-var sIntegerHyperParameterRange_maxValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxValue", ID: &i_IntegerMaxValue, Type: smithy.ShapeTypeInteger, Ext: &eIntegerHyperParameterRange_maxValue})
-var s_IntegerHyperParameterRanges = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegerHyperParameterRanges, Members: &m_IntegerHyperParameterRanges, Type: smithy.ShapeTypeList, Ext: &e_IntegerHyperParameterRanges})
-var s_IntegerHyperParameterRanges_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIntegerHyperParameterRange, Members: &mIntegerHyperParameterRange, Type: smithy.ShapeTypeStructure, Ext: &e_IntegerHyperParameterRanges_member})
-var s_IntegerMaxValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegerMaxValue, Type: smithy.ShapeTypeInteger, Ext: &e_IntegerMaxValue})
-var s_IntegerMinValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegerMinValue, Type: smithy.ShapeTypeInteger, Ext: &e_IntegerMinValue})
-var sInvalidInputException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidInputException, Members: &mInvalidInputException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputException})
-var sInvalidInputException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidInputException_message})
-var sInvalidNextTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidNextTokenException, Members: &mInvalidNextTokenException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInvalidNextTokenException})
-var sInvalidNextTokenException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidNextTokenException_message})
-var s_ItemAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ItemAttribute, Type: smithy.ShapeTypeString, Ext: &e_ItemAttribute})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMetricAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricAttribute, Members: &mMetricAttribute, Type: smithy.ShapeTypeStructure, Ext: &eMetricAttribute})
-var sMetricAttribute_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_EventType, Type: smithy.ShapeTypeString, Ext: &eMetricAttribute_eventType})
-var sMetricAttribute_metricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eMetricAttribute_metricName})
-var sMetricAttribute_expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expression", ID: &i_MetricExpression, Type: smithy.ShapeTypeString, Ext: &eMetricAttribute_expression})
-var s_MetricAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricAttributes, Members: &m_MetricAttributes, Type: smithy.ShapeTypeList, Ext: &e_MetricAttributes})
-var s_MetricAttributes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricAttribute, Members: &mMetricAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_MetricAttributes_member})
-var s_MetricAttributesNamesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricAttributesNamesList, Members: &m_MetricAttributesNamesList, Type: smithy.ShapeTypeList, Ext: &e_MetricAttributesNamesList})
-var s_MetricAttributesNamesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &e_MetricAttributesNamesList_member})
-var sMetricAttribution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricAttribution, Members: &mMetricAttribution, Type: smithy.ShapeTypeStructure, Ext: &eMetricAttribution})
-var sMetricAttribution_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eMetricAttribution_name})
-var sMetricAttribution_metricAttributionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricAttributionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eMetricAttribution_metricAttributionArn})
-var sMetricAttribution_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eMetricAttribution_datasetGroupArn})
-var sMetricAttribution_metricsOutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricsOutputConfig", ID: &iMetricAttributionOutput, Members: &mMetricAttributionOutput, Type: smithy.ShapeTypeStructure, Ext: &eMetricAttribution_metricsOutputConfig})
-var sMetricAttribution_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eMetricAttribution_status})
-var sMetricAttribution_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eMetricAttribution_creationDateTime})
-var sMetricAttribution_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eMetricAttribution_lastUpdatedDateTime})
-var sMetricAttribution_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eMetricAttribution_failureReason})
-var sMetricAttributionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricAttributionOutput, Members: &mMetricAttributionOutput, Type: smithy.ShapeTypeStructure, Ext: &eMetricAttributionOutput})
-var sMetricAttributionOutput_s3DataDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3DataDestination", ID: &iS3DataConfig, Members: &mS3DataConfig, Type: smithy.ShapeTypeStructure, Ext: &eMetricAttributionOutput_s3DataDestination})
-var sMetricAttributionOutput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eMetricAttributionOutput_roleArn})
-var s_MetricAttributions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricAttributions, Members: &m_MetricAttributions, Type: smithy.ShapeTypeList, Ext: &e_MetricAttributions})
-var s_MetricAttributions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricAttributionSummary, Members: &mMetricAttributionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MetricAttributions_member})
-var sMetricAttributionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricAttributionSummary, Members: &mMetricAttributionSummary, Type: smithy.ShapeTypeStructure, Ext: &eMetricAttributionSummary})
-var sMetricAttributionSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eMetricAttributionSummary_name})
-var sMetricAttributionSummary_metricAttributionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricAttributionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eMetricAttributionSummary_metricAttributionArn})
-var sMetricAttributionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eMetricAttributionSummary_status})
-var sMetricAttributionSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eMetricAttributionSummary_creationDateTime})
-var sMetricAttributionSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eMetricAttributionSummary_lastUpdatedDateTime})
-var sMetricAttributionSummary_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eMetricAttributionSummary_failureReason})
-var s_MetricExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricExpression, Type: smithy.ShapeTypeString, Ext: &e_MetricExpression})
-var s_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &e_MetricName})
-var s_MetricRegex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricRegex, Type: smithy.ShapeTypeString, Ext: &e_MetricRegex})
-var s_Metrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Metrics, Members: &m_Metrics, Type: smithy.ShapeTypeMap, Ext: &e_Metrics})
-var s_Metrics_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &e_Metrics_key})
-var s_Metrics_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_MetricValue, Type: smithy.ShapeTypeDouble, Ext: &e_Metrics_value})
-var s_MetricValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricValue, Type: smithy.ShapeTypeDouble, Ext: &e_MetricValue})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_NumBatchResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumBatchResults, Type: smithy.ShapeTypeInteger, Ext: &e_NumBatchResults})
-var sObjectiveSensitivity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectiveSensitivity, Members: &mObjectiveSensitivity, Type: smithy.ShapeTypeEnum, Ext: &eObjectiveSensitivity})
-var sObjectiveSensitivity_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectiveSensitivity_LOW})
-var sObjectiveSensitivity_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectiveSensitivity_MEDIUM})
-var sObjectiveSensitivity_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectiveSensitivity_HIGH})
-var sObjectiveSensitivity_OFF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OFF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectiveSensitivity_OFF})
-var sOptimizationObjective = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOptimizationObjective, Members: &mOptimizationObjective, Type: smithy.ShapeTypeStructure, Ext: &eOptimizationObjective})
-var sOptimizationObjective_itemAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "itemAttribute", ID: &i_ItemAttribute, Type: smithy.ShapeTypeString, Ext: &eOptimizationObjective_itemAttribute})
-var sOptimizationObjective_objectiveSensitivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "objectiveSensitivity", ID: &iObjectiveSensitivity, Members: &mObjectiveSensitivity, Type: smithy.ShapeTypeEnum, Ext: &eOptimizationObjective_objectiveSensitivity})
-var s_ParameterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &e_ParameterName})
-var s_ParameterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterValue, Type: smithy.ShapeTypeString, Ext: &e_ParameterValue})
-var s_PerformAutoML = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformAutoML, Type: smithy.ShapeTypeBoolean, Ext: &e_PerformAutoML})
-var s_PerformAutoTraining = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformAutoTraining, Type: smithy.ShapeTypeBoolean, Ext: &e_PerformAutoTraining})
-var s_PerformHPO = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformHPO, Type: smithy.ShapeTypeBoolean, Ext: &e_PerformHPO})
-var s_PerformIncrementalUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformIncrementalUpdate, Type: smithy.ShapeTypeBoolean, Ext: &e_PerformIncrementalUpdate})
-var s_RankingInfluence = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RankingInfluence, Members: &m_RankingInfluence, Type: smithy.ShapeTypeMap, Ext: &e_RankingInfluence})
-var s_RankingInfluence_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iRankingInfluenceType, Members: &mRankingInfluenceType, Type: smithy.ShapeTypeEnum, Ext: &e_RankingInfluence_key})
-var s_RankingInfluence_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_RankingInfluenceWeight, Type: smithy.ShapeTypeDouble, Ext: &e_RankingInfluence_value})
-var sRankingInfluenceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRankingInfluenceType, Members: &mRankingInfluenceType, Type: smithy.ShapeTypeEnum, Ext: &eRankingInfluenceType})
-var sRankingInfluenceType_POPULARITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POPULARITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRankingInfluenceType_POPULARITY})
-var sRankingInfluenceType_FRESHNESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FRESHNESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRankingInfluenceType_FRESHNESS})
-var s_RankingInfluenceWeight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RankingInfluenceWeight, Type: smithy.ShapeTypeDouble, Ext: &e_RankingInfluenceWeight})
-var sRecipe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecipe, Members: &mRecipe, Type: smithy.ShapeTypeStructure, Ext: &eRecipe})
-var sRecipe_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eRecipe_name})
-var sRecipe_recipeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recipeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRecipe_recipeArn})
-var sRecipe_algorithmArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "algorithmArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRecipe_algorithmArn})
-var sRecipe_featureTransformationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "featureTransformationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRecipe_featureTransformationArn})
-var sRecipe_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eRecipe_status})
-var sRecipe_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eRecipe_description})
-var sRecipe_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRecipe_creationDateTime})
-var sRecipe_recipeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recipeType", ID: &i_RecipeType, Type: smithy.ShapeTypeString, Ext: &eRecipe_recipeType})
-var sRecipe_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRecipe_lastUpdatedDateTime})
-var sRecipeProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecipeProvider, Members: &mRecipeProvider, Type: smithy.ShapeTypeEnum, Ext: &eRecipeProvider})
-var sRecipeProvider_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecipeProvider_SERVICE})
-var s_Recipes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Recipes, Members: &m_Recipes, Type: smithy.ShapeTypeList, Ext: &e_Recipes})
-var s_Recipes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecipeSummary, Members: &mRecipeSummary, Type: smithy.ShapeTypeStructure, Ext: &e_Recipes_member})
-var sRecipeSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecipeSummary, Members: &mRecipeSummary, Type: smithy.ShapeTypeStructure, Ext: &eRecipeSummary})
-var sRecipeSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eRecipeSummary_name})
-var sRecipeSummary_recipeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recipeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRecipeSummary_recipeArn})
-var sRecipeSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eRecipeSummary_status})
-var sRecipeSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRecipeSummary_creationDateTime})
-var sRecipeSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRecipeSummary_lastUpdatedDateTime})
-var sRecipeSummary_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &iDomain, Members: &mDomain, Type: smithy.ShapeTypeEnum, Ext: &eRecipeSummary_domain})
-var s_RecipeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecipeType, Type: smithy.ShapeTypeString, Ext: &e_RecipeType})
-var sRecommender = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommender, Members: &mRecommender, Type: smithy.ShapeTypeStructure, Ext: &eRecommender})
-var sRecommender_recommenderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRecommender_recommenderArn})
-var sRecommender_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRecommender_datasetGroupArn})
-var sRecommender_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eRecommender_name})
-var sRecommender_recipeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recipeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRecommender_recipeArn})
-var sRecommender_recommenderConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderConfig", ID: &iRecommenderConfig, Members: &mRecommenderConfig, Type: smithy.ShapeTypeStructure, Ext: &eRecommender_recommenderConfig})
-var sRecommender_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommender_creationDateTime})
-var sRecommender_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommender_lastUpdatedDateTime})
-var sRecommender_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eRecommender_status})
-var sRecommender_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eRecommender_failureReason})
-var sRecommender_latestRecommenderUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestRecommenderUpdate", ID: &iRecommenderUpdateSummary, Members: &mRecommenderUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eRecommender_latestRecommenderUpdate})
-var sRecommender_modelMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelMetrics", ID: &i_Metrics, Members: &m_Metrics, Type: smithy.ShapeTypeMap, Ext: &eRecommender_modelMetrics})
-var sRecommenderConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommenderConfig, Members: &mRecommenderConfig, Type: smithy.ShapeTypeStructure, Ext: &eRecommenderConfig})
-var sRecommenderConfig_itemExplorationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "itemExplorationConfig", ID: &i_HyperParameters, Members: &m_HyperParameters, Type: smithy.ShapeTypeMap, Ext: &eRecommenderConfig_itemExplorationConfig})
-var sRecommenderConfig_minRecommendationRequestsPerSecond = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minRecommendationRequestsPerSecond", ID: &i_TransactionsPerSecond, Type: smithy.ShapeTypeInteger, Ext: &eRecommenderConfig_minRecommendationRequestsPerSecond})
-var sRecommenderConfig_trainingDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingDataConfig", ID: &iTrainingDataConfig, Members: &mTrainingDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eRecommenderConfig_trainingDataConfig})
-var sRecommenderConfig_enableMetadataWithRecommendations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableMetadataWithRecommendations", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRecommenderConfig_enableMetadataWithRecommendations})
-var s_Recommenders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Recommenders, Members: &m_Recommenders, Type: smithy.ShapeTypeList, Ext: &e_Recommenders})
-var s_Recommenders_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommenderSummary, Members: &mRecommenderSummary, Type: smithy.ShapeTypeStructure, Ext: &e_Recommenders_member})
-var sRecommenderSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommenderSummary, Members: &mRecommenderSummary, Type: smithy.ShapeTypeStructure, Ext: &eRecommenderSummary})
-var sRecommenderSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eRecommenderSummary_name})
-var sRecommenderSummary_recommenderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRecommenderSummary_recommenderArn})
-var sRecommenderSummary_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRecommenderSummary_datasetGroupArn})
-var sRecommenderSummary_recipeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recipeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRecommenderSummary_recipeArn})
-var sRecommenderSummary_recommenderConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderConfig", ID: &iRecommenderConfig, Members: &mRecommenderConfig, Type: smithy.ShapeTypeStructure, Ext: &eRecommenderSummary_recommenderConfig})
-var sRecommenderSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eRecommenderSummary_status})
-var sRecommenderSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommenderSummary_creationDateTime})
-var sRecommenderSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommenderSummary_lastUpdatedDateTime})
-var sRecommenderUpdateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommenderUpdateSummary, Members: &mRecommenderUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eRecommenderUpdateSummary})
-var sRecommenderUpdateSummary_recommenderConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderConfig", ID: &iRecommenderConfig, Members: &mRecommenderConfig, Type: smithy.ShapeTypeStructure, Ext: &eRecommenderUpdateSummary_recommenderConfig})
-var sRecommenderUpdateSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommenderUpdateSummary_creationDateTime})
-var sRecommenderUpdateSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommenderUpdateSummary_lastUpdatedDateTime})
-var sRecommenderUpdateSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eRecommenderUpdateSummary_status})
-var sRecommenderUpdateSummary_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eRecommenderUpdateSummary_failureReason})
-var sResourceAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceAlreadyExistsException, Members: &mResourceAlreadyExistsException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceAlreadyExistsException})
-var sResourceAlreadyExistsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceAlreadyExistsException_message})
-var s_ResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceConfig, Members: &m_ResourceConfig, Type: smithy.ShapeTypeMap, Ext: &e_ResourceConfig})
-var s_ResourceConfig_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &e_ResourceConfig_key})
-var s_ResourceConfig_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ParameterValue, Type: smithy.ShapeTypeString, Ext: &e_ResourceConfig_value})
-var sResourceInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceInUseException, Members: &mResourceInUseException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eResourceInUseException})
-var sResourceInUseException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceInUseException_message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var sS3DataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3DataConfig, Members: &mS3DataConfig, Type: smithy.ShapeTypeStructure, Ext: &eS3DataConfig})
-var sS3DataConfig_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &i_S3Location, Type: smithy.ShapeTypeString, Ext: &eS3DataConfig_path})
-var sS3DataConfig_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eS3DataConfig_kmsKeyArn})
-var s_S3Location = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Location, Type: smithy.ShapeTypeString, Ext: &e_S3Location})
-var s_SchedulingExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchedulingExpression, Type: smithy.ShapeTypeString, Ext: &e_SchedulingExpression})
-var s_Schemas = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Schemas, Members: &m_Schemas, Type: smithy.ShapeTypeList, Ext: &e_Schemas})
-var s_Schemas_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatasetSchemaSummary, Members: &mDatasetSchemaSummary, Type: smithy.ShapeTypeStructure, Ext: &e_Schemas_member})
-var sSolution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSolution, Members: &mSolution, Type: smithy.ShapeTypeStructure, Ext: &eSolution})
-var sSolution_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eSolution_name})
-var sSolution_solutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSolution_solutionArn})
-var sSolution_performHPO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performHPO", ID: &i_PerformHPO, Type: smithy.ShapeTypeBoolean, Ext: &eSolution_performHPO})
-var sSolution_performAutoML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performAutoML", ID: &i_PerformAutoML, Type: smithy.ShapeTypeBoolean, Ext: &eSolution_performAutoML})
-var sSolution_performAutoTraining = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performAutoTraining", ID: &i_PerformAutoTraining, Type: smithy.ShapeTypeBoolean, Ext: &eSolution_performAutoTraining})
-var sSolution_performIncrementalUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performIncrementalUpdate", ID: &i_PerformIncrementalUpdate, Type: smithy.ShapeTypeBoolean, Ext: &eSolution_performIncrementalUpdate})
-var sSolution_recipeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recipeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSolution_recipeArn})
-var sSolution_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSolution_datasetGroupArn})
-var sSolution_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_EventType, Type: smithy.ShapeTypeString, Ext: &eSolution_eventType})
-var sSolution_solutionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionConfig", ID: &iSolutionConfig, Members: &mSolutionConfig, Type: smithy.ShapeTypeStructure, Ext: &eSolution_solutionConfig})
-var sSolution_autoMLResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoMLResult", ID: &iAutoMLResult, Members: &mAutoMLResult, Type: smithy.ShapeTypeStructure, Ext: &eSolution_autoMLResult})
-var sSolution_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eSolution_status})
-var sSolution_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSolution_creationDateTime})
-var sSolution_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSolution_lastUpdatedDateTime})
-var sSolution_latestSolutionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestSolutionVersion", ID: &iSolutionVersionSummary, Members: &mSolutionVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &eSolution_latestSolutionVersion})
-var sSolution_latestSolutionUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestSolutionUpdate", ID: &iSolutionUpdateSummary, Members: &mSolutionUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eSolution_latestSolutionUpdate})
-var sSolutionConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSolutionConfig, Members: &mSolutionConfig, Type: smithy.ShapeTypeStructure, Ext: &eSolutionConfig})
-var sSolutionConfig_eventValueThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventValueThreshold", ID: &i_EventValueThreshold, Type: smithy.ShapeTypeString, Ext: &eSolutionConfig_eventValueThreshold})
-var sSolutionConfig_hpoConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hpoConfig", ID: &iHPOConfig, Members: &mHPOConfig, Type: smithy.ShapeTypeStructure, Ext: &eSolutionConfig_hpoConfig})
-var sSolutionConfig_algorithmHyperParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "algorithmHyperParameters", ID: &i_HyperParameters, Members: &m_HyperParameters, Type: smithy.ShapeTypeMap, Ext: &eSolutionConfig_algorithmHyperParameters})
-var sSolutionConfig_featureTransformationParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "featureTransformationParameters", ID: &i_FeatureTransformationParameters, Members: &m_FeatureTransformationParameters, Type: smithy.ShapeTypeMap, Ext: &eSolutionConfig_featureTransformationParameters})
-var sSolutionConfig_autoMLConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoMLConfig", ID: &iAutoMLConfig, Members: &mAutoMLConfig, Type: smithy.ShapeTypeStructure, Ext: &eSolutionConfig_autoMLConfig})
-var sSolutionConfig_eventsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventsConfig", ID: &iEventsConfig, Members: &mEventsConfig, Type: smithy.ShapeTypeStructure, Ext: &eSolutionConfig_eventsConfig})
-var sSolutionConfig_optimizationObjective = smithy.NewStaticSchema(smithy.StaticSchema{Member: "optimizationObjective", ID: &iOptimizationObjective, Members: &mOptimizationObjective, Type: smithy.ShapeTypeStructure, Ext: &eSolutionConfig_optimizationObjective})
-var sSolutionConfig_trainingDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingDataConfig", ID: &iTrainingDataConfig, Members: &mTrainingDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eSolutionConfig_trainingDataConfig})
-var sSolutionConfig_autoTrainingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoTrainingConfig", ID: &iAutoTrainingConfig, Members: &mAutoTrainingConfig, Type: smithy.ShapeTypeStructure, Ext: &eSolutionConfig_autoTrainingConfig})
-var s_Solutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Solutions, Members: &m_Solutions, Type: smithy.ShapeTypeList, Ext: &e_Solutions})
-var s_Solutions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSolutionSummary, Members: &mSolutionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_Solutions_member})
-var sSolutionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSolutionSummary, Members: &mSolutionSummary, Type: smithy.ShapeTypeStructure, Ext: &eSolutionSummary})
-var sSolutionSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eSolutionSummary_name})
-var sSolutionSummary_solutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSolutionSummary_solutionArn})
-var sSolutionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eSolutionSummary_status})
-var sSolutionSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSolutionSummary_creationDateTime})
-var sSolutionSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSolutionSummary_lastUpdatedDateTime})
-var sSolutionSummary_recipeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recipeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSolutionSummary_recipeArn})
-var sSolutionUpdateConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSolutionUpdateConfig, Members: &mSolutionUpdateConfig, Type: smithy.ShapeTypeStructure, Ext: &eSolutionUpdateConfig})
-var sSolutionUpdateConfig_autoTrainingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoTrainingConfig", ID: &iAutoTrainingConfig, Members: &mAutoTrainingConfig, Type: smithy.ShapeTypeStructure, Ext: &eSolutionUpdateConfig_autoTrainingConfig})
-var sSolutionUpdateConfig_eventsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventsConfig", ID: &iEventsConfig, Members: &mEventsConfig, Type: smithy.ShapeTypeStructure, Ext: &eSolutionUpdateConfig_eventsConfig})
-var sSolutionUpdateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSolutionUpdateSummary, Members: &mSolutionUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eSolutionUpdateSummary})
-var sSolutionUpdateSummary_solutionUpdateConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionUpdateConfig", ID: &iSolutionUpdateConfig, Members: &mSolutionUpdateConfig, Type: smithy.ShapeTypeStructure, Ext: &eSolutionUpdateSummary_solutionUpdateConfig})
-var sSolutionUpdateSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eSolutionUpdateSummary_status})
-var sSolutionUpdateSummary_performAutoTraining = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performAutoTraining", ID: &i_PerformAutoTraining, Type: smithy.ShapeTypeBoolean, Ext: &eSolutionUpdateSummary_performAutoTraining})
-var sSolutionUpdateSummary_performIncrementalUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performIncrementalUpdate", ID: &i_PerformIncrementalUpdate, Type: smithy.ShapeTypeBoolean, Ext: &eSolutionUpdateSummary_performIncrementalUpdate})
-var sSolutionUpdateSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSolutionUpdateSummary_creationDateTime})
-var sSolutionUpdateSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSolutionUpdateSummary_lastUpdatedDateTime})
-var sSolutionUpdateSummary_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eSolutionUpdateSummary_failureReason})
-var sSolutionVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSolutionVersion, Members: &mSolutionVersion, Type: smithy.ShapeTypeStructure, Ext: &eSolutionVersion})
-var sSolutionVersion_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eSolutionVersion_name})
-var sSolutionVersion_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSolutionVersion_solutionVersionArn})
-var sSolutionVersion_solutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSolutionVersion_solutionArn})
-var sSolutionVersion_performHPO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performHPO", ID: &i_PerformHPO, Type: smithy.ShapeTypeBoolean, Ext: &eSolutionVersion_performHPO})
-var sSolutionVersion_performAutoML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performAutoML", ID: &i_PerformAutoML, Type: smithy.ShapeTypeBoolean, Ext: &eSolutionVersion_performAutoML})
-var sSolutionVersion_performIncrementalUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performIncrementalUpdate", ID: &i_PerformIncrementalUpdate, Type: smithy.ShapeTypeBoolean, Ext: &eSolutionVersion_performIncrementalUpdate})
-var sSolutionVersion_recipeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recipeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSolutionVersion_recipeArn})
-var sSolutionVersion_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_EventType, Type: smithy.ShapeTypeString, Ext: &eSolutionVersion_eventType})
-var sSolutionVersion_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSolutionVersion_datasetGroupArn})
-var sSolutionVersion_solutionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionConfig", ID: &iSolutionConfig, Members: &mSolutionConfig, Type: smithy.ShapeTypeStructure, Ext: &eSolutionVersion_solutionConfig})
-var sSolutionVersion_trainingHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingHours", ID: &i_TrainingHours, Type: smithy.ShapeTypeDouble, Ext: &eSolutionVersion_trainingHours})
-var sSolutionVersion_trainingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingMode", ID: &iTrainingMode, Members: &mTrainingMode, Type: smithy.ShapeTypeEnum, Ext: &eSolutionVersion_trainingMode})
-var sSolutionVersion_tunedHPOParams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tunedHPOParams", ID: &iTunedHPOParams, Members: &mTunedHPOParams, Type: smithy.ShapeTypeStructure, Ext: &eSolutionVersion_tunedHPOParams})
-var sSolutionVersion_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eSolutionVersion_status})
-var sSolutionVersion_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eSolutionVersion_failureReason})
-var sSolutionVersion_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSolutionVersion_creationDateTime})
-var sSolutionVersion_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSolutionVersion_lastUpdatedDateTime})
-var sSolutionVersion_trainingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingType", ID: &iTrainingType, Members: &mTrainingType, Type: smithy.ShapeTypeEnum, Ext: &eSolutionVersion_trainingType})
-var s_SolutionVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SolutionVersions, Members: &m_SolutionVersions, Type: smithy.ShapeTypeList, Ext: &e_SolutionVersions})
-var s_SolutionVersions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSolutionVersionSummary, Members: &mSolutionVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SolutionVersions_member})
-var sSolutionVersionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSolutionVersionSummary, Members: &mSolutionVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &eSolutionVersionSummary})
-var sSolutionVersionSummary_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSolutionVersionSummary_solutionVersionArn})
-var sSolutionVersionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eSolutionVersionSummary_status})
-var sSolutionVersionSummary_trainingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingMode", ID: &iTrainingMode, Members: &mTrainingMode, Type: smithy.ShapeTypeEnum, Ext: &eSolutionVersionSummary_trainingMode})
-var sSolutionVersionSummary_trainingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingType", ID: &iTrainingType, Members: &mTrainingType, Type: smithy.ShapeTypeEnum, Ext: &eSolutionVersionSummary_trainingType})
-var sSolutionVersionSummary_creationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSolutionVersionSummary_creationDateTime})
-var sSolutionVersionSummary_lastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSolutionVersionSummary_lastUpdatedDateTime})
-var sSolutionVersionSummary_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eSolutionVersionSummary_failureReason})
-var s_Status = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &e_Status})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_tagKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKey", ID: &i_TagKey, Traits: &t0, Type: smithy.ShapeTypeString, Ext: &eTag_tagKey})
-var sTag_tagValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagValue", ID: &i_TagValue, Traits: &t0, Type: smithy.ShapeTypeString, Ext: &eTag_tagValue})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Traits: &t0, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &e_Tags})
-var s_Tags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_Tags_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThemeGenerationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThemeGenerationConfig, Members: &mThemeGenerationConfig, Type: smithy.ShapeTypeStructure, Ext: &eThemeGenerationConfig})
-var sThemeGenerationConfig_fieldsForThemeGeneration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldsForThemeGeneration", ID: &iFieldsForThemeGeneration, Members: &mFieldsForThemeGeneration, Type: smithy.ShapeTypeStructure, Ext: &eThemeGenerationConfig_fieldsForThemeGeneration})
-var sTooManyTagKeysException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyTagKeysException, Members: &mTooManyTagKeysException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eTooManyTagKeysException})
-var sTooManyTagKeysException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTooManyTagKeysException_message})
-var sTooManyTagsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyTagsException, Members: &mTooManyTagsException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eTooManyTagsException})
-var sTooManyTagsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsException_message})
-var s_TrackingId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrackingId, Type: smithy.ShapeTypeString, Ext: &e_TrackingId})
-var sTrainingDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrainingDataConfig, Members: &mTrainingDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eTrainingDataConfig})
-var sTrainingDataConfig_excludedDatasetColumns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "excludedDatasetColumns", ID: &i_ExcludedDatasetColumns, Members: &m_ExcludedDatasetColumns, Type: smithy.ShapeTypeMap, Ext: &eTrainingDataConfig_excludedDatasetColumns})
-var sTrainingDataConfig_includedDatasetColumns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includedDatasetColumns", ID: &i_IncludedDatasetColumns, Members: &m_IncludedDatasetColumns, Type: smithy.ShapeTypeMap, Ext: &eTrainingDataConfig_includedDatasetColumns})
-var s_TrainingHours = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrainingHours, Type: smithy.ShapeTypeDouble, Ext: &e_TrainingHours})
-var s_TrainingInputMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrainingInputMode, Type: smithy.ShapeTypeString, Ext: &e_TrainingInputMode})
-var sTrainingMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrainingMode, Members: &mTrainingMode, Type: smithy.ShapeTypeEnum, Ext: &eTrainingMode})
-var sTrainingMode_FULL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrainingMode_FULL})
-var sTrainingMode_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrainingMode_UPDATE})
-var sTrainingMode_AUTOTRAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTOTRAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrainingMode_AUTOTRAIN})
-var sTrainingType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrainingType, Members: &mTrainingType, Type: smithy.ShapeTypeEnum, Ext: &eTrainingType})
-var sTrainingType_AUTOMATIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTOMATIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrainingType_AUTOMATIC})
-var sTrainingType_MANUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrainingType_MANUAL})
-var s_TransactionsPerSecond = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TransactionsPerSecond, Type: smithy.ShapeTypeInteger, Ext: &e_TransactionsPerSecond})
-var s_Tunable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tunable, Type: smithy.ShapeTypeBoolean, Ext: &e_Tunable})
-var sTunedHPOParams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTunedHPOParams, Members: &mTunedHPOParams, Type: smithy.ShapeTypeStructure, Ext: &eTunedHPOParams})
-var sTunedHPOParams_algorithmHyperParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "algorithmHyperParameters", ID: &i_HyperParameters, Members: &m_HyperParameters, Type: smithy.ShapeTypeMap, Ext: &eTunedHPOParams_algorithmHyperParameters})
-var sCreateBatchInferenceJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBatchInferenceJobRequest, Members: &mCreateBatchInferenceJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateBatchInferenceJobRequest})
-var sCreateBatchInferenceJobRequest_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateBatchInferenceJobRequest_jobName})
-var sCreateBatchInferenceJobRequest_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateBatchInferenceJobRequest_solutionVersionArn})
-var sCreateBatchInferenceJobRequest_filterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateBatchInferenceJobRequest_filterArn})
-var sCreateBatchInferenceJobRequest_numResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numResults", ID: &i_NumBatchResults, Type: smithy.ShapeTypeInteger, Ext: &eCreateBatchInferenceJobRequest_numResults})
-var sCreateBatchInferenceJobRequest_jobInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobInput", ID: &iBatchInferenceJobInput, Members: &mBatchInferenceJobInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateBatchInferenceJobRequest_jobInput})
-var sCreateBatchInferenceJobRequest_jobOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobOutput", ID: &iBatchInferenceJobOutput, Members: &mBatchInferenceJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateBatchInferenceJobRequest_jobOutput})
-var sCreateBatchInferenceJobRequest_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateBatchInferenceJobRequest_roleArn})
-var sCreateBatchInferenceJobRequest_batchInferenceJobConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchInferenceJobConfig", ID: &iBatchInferenceJobConfig, Members: &mBatchInferenceJobConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateBatchInferenceJobRequest_batchInferenceJobConfig})
-var sCreateBatchInferenceJobRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateBatchInferenceJobRequest_tags})
-var sCreateBatchInferenceJobRequest_batchInferenceJobMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchInferenceJobMode", ID: &iBatchInferenceJobMode, Members: &mBatchInferenceJobMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateBatchInferenceJobRequest_batchInferenceJobMode})
-var sCreateBatchInferenceJobRequest_themeGenerationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "themeGenerationConfig", ID: &iThemeGenerationConfig, Members: &mThemeGenerationConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateBatchInferenceJobRequest_themeGenerationConfig})
-var sCreateBatchInferenceJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBatchInferenceJobResponse, Members: &mCreateBatchInferenceJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateBatchInferenceJobResponse})
-var sCreateBatchInferenceJobResponse_batchInferenceJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchInferenceJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateBatchInferenceJobResponse_batchInferenceJobArn})
-var sCreateBatchSegmentJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBatchSegmentJobRequest, Members: &mCreateBatchSegmentJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateBatchSegmentJobRequest})
-var sCreateBatchSegmentJobRequest_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateBatchSegmentJobRequest_jobName})
-var sCreateBatchSegmentJobRequest_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateBatchSegmentJobRequest_solutionVersionArn})
-var sCreateBatchSegmentJobRequest_filterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateBatchSegmentJobRequest_filterArn})
-var sCreateBatchSegmentJobRequest_numResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numResults", ID: &i_NumBatchResults, Type: smithy.ShapeTypeInteger, Ext: &eCreateBatchSegmentJobRequest_numResults})
-var sCreateBatchSegmentJobRequest_jobInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobInput", ID: &iBatchSegmentJobInput, Members: &mBatchSegmentJobInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateBatchSegmentJobRequest_jobInput})
-var sCreateBatchSegmentJobRequest_jobOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobOutput", ID: &iBatchSegmentJobOutput, Members: &mBatchSegmentJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateBatchSegmentJobRequest_jobOutput})
-var sCreateBatchSegmentJobRequest_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateBatchSegmentJobRequest_roleArn})
-var sCreateBatchSegmentJobRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateBatchSegmentJobRequest_tags})
-var sCreateBatchSegmentJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBatchSegmentJobResponse, Members: &mCreateBatchSegmentJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateBatchSegmentJobResponse})
-var sCreateBatchSegmentJobResponse_batchSegmentJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchSegmentJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateBatchSegmentJobResponse_batchSegmentJobArn})
-var sCreateCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCampaignRequest, Members: &mCreateCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCampaignRequest})
-var sCreateCampaignRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignRequest_name})
-var sCreateCampaignRequest_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignRequest_solutionVersionArn})
-var sCreateCampaignRequest_minProvisionedTPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minProvisionedTPS", ID: &i_TransactionsPerSecond, Type: smithy.ShapeTypeInteger, Ext: &eCreateCampaignRequest_minProvisionedTPS})
-var sCreateCampaignRequest_campaignConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaignConfig", ID: &iCampaignConfig, Members: &mCampaignConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateCampaignRequest_campaignConfig})
-var sCreateCampaignRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateCampaignRequest_tags})
-var sCreateCampaignResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCampaignResponse, Members: &mCreateCampaignResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCampaignResponse})
-var sCreateCampaignResponse_campaignArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaignArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignResponse_campaignArn})
-var sCreateDataDeletionJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataDeletionJobRequest, Members: &mCreateDataDeletionJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataDeletionJobRequest})
-var sCreateDataDeletionJobRequest_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateDataDeletionJobRequest_jobName})
-var sCreateDataDeletionJobRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDataDeletionJobRequest_datasetGroupArn})
-var sCreateDataDeletionJobRequest_dataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSource", ID: &iDataSource, Members: &mDataSource, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataDeletionJobRequest_dataSource})
-var sCreateDataDeletionJobRequest_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateDataDeletionJobRequest_roleArn})
-var sCreateDataDeletionJobRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateDataDeletionJobRequest_tags})
-var sCreateDataDeletionJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataDeletionJobResponse, Members: &mCreateDataDeletionJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataDeletionJobResponse})
-var sCreateDataDeletionJobResponse_dataDeletionJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataDeletionJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDataDeletionJobResponse_dataDeletionJobArn})
-var sCreateDatasetExportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatasetExportJobRequest, Members: &mCreateDatasetExportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatasetExportJobRequest})
-var sCreateDatasetExportJobRequest_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetExportJobRequest_jobName})
-var sCreateDatasetExportJobRequest_datasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetExportJobRequest_datasetArn})
-var sCreateDatasetExportJobRequest_ingestionMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionMode", ID: &iIngestionMode, Members: &mIngestionMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateDatasetExportJobRequest_ingestionMode})
-var sCreateDatasetExportJobRequest_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetExportJobRequest_roleArn})
-var sCreateDatasetExportJobRequest_jobOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobOutput", ID: &iDatasetExportJobOutput, Members: &mDatasetExportJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatasetExportJobRequest_jobOutput})
-var sCreateDatasetExportJobRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateDatasetExportJobRequest_tags})
-var sCreateDatasetExportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatasetExportJobResponse, Members: &mCreateDatasetExportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatasetExportJobResponse})
-var sCreateDatasetExportJobResponse_datasetExportJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetExportJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetExportJobResponse_datasetExportJobArn})
-var sCreateDatasetGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatasetGroupRequest, Members: &mCreateDatasetGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatasetGroupRequest})
-var sCreateDatasetGroupRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetGroupRequest_name})
-var sCreateDatasetGroupRequest_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetGroupRequest_roleArn})
-var sCreateDatasetGroupRequest_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetGroupRequest_kmsKeyArn})
-var sCreateDatasetGroupRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &iDomain, Members: &mDomain, Type: smithy.ShapeTypeEnum, Ext: &eCreateDatasetGroupRequest_domain})
-var sCreateDatasetGroupRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateDatasetGroupRequest_tags})
-var sCreateDatasetGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatasetGroupResponse, Members: &mCreateDatasetGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatasetGroupResponse})
-var sCreateDatasetGroupResponse_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetGroupResponse_datasetGroupArn})
-var sCreateDatasetGroupResponse_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &iDomain, Members: &mDomain, Type: smithy.ShapeTypeEnum, Ext: &eCreateDatasetGroupResponse_domain})
-var sCreateDatasetImportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatasetImportJobRequest, Members: &mCreateDatasetImportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatasetImportJobRequest})
-var sCreateDatasetImportJobRequest_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetImportJobRequest_jobName})
-var sCreateDatasetImportJobRequest_datasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetImportJobRequest_datasetArn})
-var sCreateDatasetImportJobRequest_dataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSource", ID: &iDataSource, Members: &mDataSource, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatasetImportJobRequest_dataSource})
-var sCreateDatasetImportJobRequest_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetImportJobRequest_roleArn})
-var sCreateDatasetImportJobRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateDatasetImportJobRequest_tags})
-var sCreateDatasetImportJobRequest_importMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "importMode", ID: &iImportMode, Members: &mImportMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateDatasetImportJobRequest_importMode})
-var sCreateDatasetImportJobRequest_publishAttributionMetricsToS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishAttributionMetricsToS3", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDatasetImportJobRequest_publishAttributionMetricsToS3})
-var sCreateDatasetImportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatasetImportJobResponse, Members: &mCreateDatasetImportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatasetImportJobResponse})
-var sCreateDatasetImportJobResponse_datasetImportJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetImportJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetImportJobResponse_datasetImportJobArn})
-var sCreateDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatasetRequest, Members: &mCreateDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatasetRequest})
-var sCreateDatasetRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetRequest_name})
-var sCreateDatasetRequest_schemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetRequest_schemaArn})
-var sCreateDatasetRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetRequest_datasetGroupArn})
-var sCreateDatasetRequest_datasetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetType", ID: &i_DatasetType, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetRequest_datasetType})
-var sCreateDatasetRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateDatasetRequest_tags})
-var sCreateDatasetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatasetResponse, Members: &mCreateDatasetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatasetResponse})
-var sCreateDatasetResponse_datasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDatasetResponse_datasetArn})
-var sCreateEventTrackerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventTrackerRequest, Members: &mCreateEventTrackerRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventTrackerRequest})
-var sCreateEventTrackerRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateEventTrackerRequest_name})
-var sCreateEventTrackerRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateEventTrackerRequest_datasetGroupArn})
-var sCreateEventTrackerRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateEventTrackerRequest_tags})
-var sCreateEventTrackerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventTrackerResponse, Members: &mCreateEventTrackerResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventTrackerResponse})
-var sCreateEventTrackerResponse_eventTrackerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTrackerArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateEventTrackerResponse_eventTrackerArn})
-var sCreateEventTrackerResponse_trackingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trackingId", ID: &i_TrackingId, Type: smithy.ShapeTypeString, Ext: &eCreateEventTrackerResponse_trackingId})
-var sCreateFilterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFilterRequest, Members: &mCreateFilterRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateFilterRequest})
-var sCreateFilterRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateFilterRequest_name})
-var sCreateFilterRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateFilterRequest_datasetGroupArn})
-var sCreateFilterRequest_filterExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterExpression", ID: &i_FilterExpression, Traits: &t0, Type: smithy.ShapeTypeString, Ext: &eCreateFilterRequest_filterExpression})
-var sCreateFilterRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateFilterRequest_tags})
-var sCreateFilterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFilterResponse, Members: &mCreateFilterResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateFilterResponse})
-var sCreateFilterResponse_filterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateFilterResponse_filterArn})
-var sCreateMetricAttributionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMetricAttributionRequest, Members: &mCreateMetricAttributionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateMetricAttributionRequest})
-var sCreateMetricAttributionRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateMetricAttributionRequest_name})
-var sCreateMetricAttributionRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateMetricAttributionRequest_datasetGroupArn})
-var sCreateMetricAttributionRequest_metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metrics", ID: &i_MetricAttributes, Members: &m_MetricAttributes, Type: smithy.ShapeTypeList, Ext: &eCreateMetricAttributionRequest_metrics})
-var sCreateMetricAttributionRequest_metricsOutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricsOutputConfig", ID: &iMetricAttributionOutput, Members: &mMetricAttributionOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMetricAttributionRequest_metricsOutputConfig})
-var sCreateMetricAttributionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMetricAttributionResponse, Members: &mCreateMetricAttributionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateMetricAttributionResponse})
-var sCreateMetricAttributionResponse_metricAttributionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricAttributionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateMetricAttributionResponse_metricAttributionArn})
-var sCreateRecommenderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRecommenderRequest, Members: &mCreateRecommenderRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecommenderRequest})
-var sCreateRecommenderRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateRecommenderRequest_name})
-var sCreateRecommenderRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateRecommenderRequest_datasetGroupArn})
-var sCreateRecommenderRequest_recipeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recipeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateRecommenderRequest_recipeArn})
-var sCreateRecommenderRequest_recommenderConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderConfig", ID: &iRecommenderConfig, Members: &mRecommenderConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecommenderRequest_recommenderConfig})
-var sCreateRecommenderRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateRecommenderRequest_tags})
-var sCreateRecommenderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRecommenderResponse, Members: &mCreateRecommenderResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecommenderResponse})
-var sCreateRecommenderResponse_recommenderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateRecommenderResponse_recommenderArn})
-var sCreateSchemaRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSchemaRequest, Members: &mCreateSchemaRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSchemaRequest})
-var sCreateSchemaRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateSchemaRequest_name})
-var sCreateSchemaRequest_schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schema", ID: &i_AvroSchema, Type: smithy.ShapeTypeString, Ext: &eCreateSchemaRequest_schema})
-var sCreateSchemaRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &iDomain, Members: &mDomain, Type: smithy.ShapeTypeEnum, Ext: &eCreateSchemaRequest_domain})
-var sCreateSchemaResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSchemaResponse, Members: &mCreateSchemaResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSchemaResponse})
-var sCreateSchemaResponse_schemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateSchemaResponse_schemaArn})
-var sCreateSolutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSolutionRequest, Members: &mCreateSolutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSolutionRequest})
-var sCreateSolutionRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateSolutionRequest_name})
-var sCreateSolutionRequest_performHPO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performHPO", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSolutionRequest_performHPO})
-var sCreateSolutionRequest_performAutoML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performAutoML", ID: &i_PerformAutoML, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSolutionRequest_performAutoML})
-var sCreateSolutionRequest_performAutoTraining = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performAutoTraining", ID: &i_PerformAutoTraining, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSolutionRequest_performAutoTraining})
-var sCreateSolutionRequest_performIncrementalUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performIncrementalUpdate", ID: &i_PerformIncrementalUpdate, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSolutionRequest_performIncrementalUpdate})
-var sCreateSolutionRequest_recipeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recipeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateSolutionRequest_recipeArn})
-var sCreateSolutionRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateSolutionRequest_datasetGroupArn})
-var sCreateSolutionRequest_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_EventType, Type: smithy.ShapeTypeString, Ext: &eCreateSolutionRequest_eventType})
-var sCreateSolutionRequest_solutionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionConfig", ID: &iSolutionConfig, Members: &mSolutionConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateSolutionRequest_solutionConfig})
-var sCreateSolutionRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateSolutionRequest_tags})
-var sCreateSolutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSolutionResponse, Members: &mCreateSolutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSolutionResponse})
-var sCreateSolutionResponse_solutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateSolutionResponse_solutionArn})
-var sCreateSolutionVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSolutionVersionRequest, Members: &mCreateSolutionVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSolutionVersionRequest})
-var sCreateSolutionVersionRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateSolutionVersionRequest_name})
-var sCreateSolutionVersionRequest_solutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateSolutionVersionRequest_solutionArn})
-var sCreateSolutionVersionRequest_trainingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingMode", ID: &iTrainingMode, Members: &mTrainingMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateSolutionVersionRequest_trainingMode})
-var sCreateSolutionVersionRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateSolutionVersionRequest_tags})
-var sCreateSolutionVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSolutionVersionResponse, Members: &mCreateSolutionVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSolutionVersionResponse})
-var sCreateSolutionVersionResponse_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateSolutionVersionResponse_solutionVersionArn})
-var sDeleteCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCampaignRequest, Members: &mDeleteCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCampaignRequest})
-var sDeleteCampaignRequest_campaignArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaignArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteCampaignRequest_campaignArn})
-var sDeleteDatasetGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDatasetGroupRequest, Members: &mDeleteDatasetGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDatasetGroupRequest})
-var sDeleteDatasetGroupRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteDatasetGroupRequest_datasetGroupArn})
-var sDeleteDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDatasetRequest, Members: &mDeleteDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDatasetRequest})
-var sDeleteDatasetRequest_datasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteDatasetRequest_datasetArn})
-var sDeleteEventTrackerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventTrackerRequest, Members: &mDeleteEventTrackerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEventTrackerRequest})
-var sDeleteEventTrackerRequest_eventTrackerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTrackerArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteEventTrackerRequest_eventTrackerArn})
-var sDeleteFilterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFilterRequest, Members: &mDeleteFilterRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFilterRequest})
-var sDeleteFilterRequest_filterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteFilterRequest_filterArn})
-var sDeleteMetricAttributionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMetricAttributionRequest, Members: &mDeleteMetricAttributionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMetricAttributionRequest})
-var sDeleteMetricAttributionRequest_metricAttributionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricAttributionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteMetricAttributionRequest_metricAttributionArn})
-var sDeleteRecommenderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecommenderRequest, Members: &mDeleteRecommenderRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRecommenderRequest})
-var sDeleteRecommenderRequest_recommenderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteRecommenderRequest_recommenderArn})
-var sDeleteSchemaRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSchemaRequest, Members: &mDeleteSchemaRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSchemaRequest})
-var sDeleteSchemaRequest_schemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteSchemaRequest_schemaArn})
-var sDeleteSolutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSolutionRequest, Members: &mDeleteSolutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSolutionRequest})
-var sDeleteSolutionRequest_solutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteSolutionRequest_solutionArn})
-var sDescribeAlgorithmRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlgorithmRequest, Members: &mDescribeAlgorithmRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAlgorithmRequest})
-var sDescribeAlgorithmRequest_algorithmArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "algorithmArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeAlgorithmRequest_algorithmArn})
-var sDescribeAlgorithmResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlgorithmResponse, Members: &mDescribeAlgorithmResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAlgorithmResponse})
-var sDescribeAlgorithmResponse_algorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "algorithm", ID: &iAlgorithm, Members: &mAlgorithm, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAlgorithmResponse_algorithm})
-var sDescribeBatchInferenceJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBatchInferenceJobRequest, Members: &mDescribeBatchInferenceJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeBatchInferenceJobRequest})
-var sDescribeBatchInferenceJobRequest_batchInferenceJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchInferenceJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeBatchInferenceJobRequest_batchInferenceJobArn})
-var sDescribeBatchInferenceJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBatchInferenceJobResponse, Members: &mDescribeBatchInferenceJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeBatchInferenceJobResponse})
-var sDescribeBatchInferenceJobResponse_batchInferenceJob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchInferenceJob", ID: &iBatchInferenceJob, Members: &mBatchInferenceJob, Type: smithy.ShapeTypeStructure, Ext: &eDescribeBatchInferenceJobResponse_batchInferenceJob})
-var sDescribeBatchSegmentJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBatchSegmentJobRequest, Members: &mDescribeBatchSegmentJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeBatchSegmentJobRequest})
-var sDescribeBatchSegmentJobRequest_batchSegmentJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchSegmentJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeBatchSegmentJobRequest_batchSegmentJobArn})
-var sDescribeBatchSegmentJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBatchSegmentJobResponse, Members: &mDescribeBatchSegmentJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeBatchSegmentJobResponse})
-var sDescribeBatchSegmentJobResponse_batchSegmentJob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchSegmentJob", ID: &iBatchSegmentJob, Members: &mBatchSegmentJob, Type: smithy.ShapeTypeStructure, Ext: &eDescribeBatchSegmentJobResponse_batchSegmentJob})
-var sDescribeCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCampaignRequest, Members: &mDescribeCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCampaignRequest})
-var sDescribeCampaignRequest_campaignArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaignArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeCampaignRequest_campaignArn})
-var sDescribeCampaignResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCampaignResponse, Members: &mDescribeCampaignResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCampaignResponse})
-var sDescribeCampaignResponse_campaign = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaign", ID: &iCampaign, Members: &mCampaign, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCampaignResponse_campaign})
-var sDescribeDataDeletionJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDataDeletionJobRequest, Members: &mDescribeDataDeletionJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDataDeletionJobRequest})
-var sDescribeDataDeletionJobRequest_dataDeletionJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataDeletionJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeDataDeletionJobRequest_dataDeletionJobArn})
-var sDescribeDataDeletionJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDataDeletionJobResponse, Members: &mDescribeDataDeletionJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDataDeletionJobResponse})
-var sDescribeDataDeletionJobResponse_dataDeletionJob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataDeletionJob", ID: &iDataDeletionJob, Members: &mDataDeletionJob, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDataDeletionJobResponse_dataDeletionJob})
-var sDescribeDatasetExportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDatasetExportJobRequest, Members: &mDescribeDatasetExportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetExportJobRequest})
-var sDescribeDatasetExportJobRequest_datasetExportJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetExportJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeDatasetExportJobRequest_datasetExportJobArn})
-var sDescribeDatasetExportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDatasetExportJobResponse, Members: &mDescribeDatasetExportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetExportJobResponse})
-var sDescribeDatasetExportJobResponse_datasetExportJob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetExportJob", ID: &iDatasetExportJob, Members: &mDatasetExportJob, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetExportJobResponse_datasetExportJob})
-var sDescribeDatasetGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDatasetGroupRequest, Members: &mDescribeDatasetGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetGroupRequest})
-var sDescribeDatasetGroupRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeDatasetGroupRequest_datasetGroupArn})
-var sDescribeDatasetGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDatasetGroupResponse, Members: &mDescribeDatasetGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetGroupResponse})
-var sDescribeDatasetGroupResponse_datasetGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroup", ID: &iDatasetGroup, Members: &mDatasetGroup, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetGroupResponse_datasetGroup})
-var sDescribeDatasetImportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDatasetImportJobRequest, Members: &mDescribeDatasetImportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetImportJobRequest})
-var sDescribeDatasetImportJobRequest_datasetImportJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetImportJobArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeDatasetImportJobRequest_datasetImportJobArn})
-var sDescribeDatasetImportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDatasetImportJobResponse, Members: &mDescribeDatasetImportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetImportJobResponse})
-var sDescribeDatasetImportJobResponse_datasetImportJob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetImportJob", ID: &iDatasetImportJob, Members: &mDatasetImportJob, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetImportJobResponse_datasetImportJob})
-var sDescribeDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDatasetRequest, Members: &mDescribeDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetRequest})
-var sDescribeDatasetRequest_datasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeDatasetRequest_datasetArn})
-var sDescribeDatasetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDatasetResponse, Members: &mDescribeDatasetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetResponse})
-var sDescribeDatasetResponse_dataset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataset", ID: &iDataset, Members: &mDataset, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetResponse_dataset})
-var sDescribeEventTrackerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventTrackerRequest, Members: &mDescribeEventTrackerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventTrackerRequest})
-var sDescribeEventTrackerRequest_eventTrackerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTrackerArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeEventTrackerRequest_eventTrackerArn})
-var sDescribeEventTrackerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventTrackerResponse, Members: &mDescribeEventTrackerResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventTrackerResponse})
-var sDescribeEventTrackerResponse_eventTracker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTracker", ID: &iEventTracker, Members: &mEventTracker, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventTrackerResponse_eventTracker})
-var sDescribeFeatureTransformationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFeatureTransformationRequest, Members: &mDescribeFeatureTransformationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFeatureTransformationRequest})
-var sDescribeFeatureTransformationRequest_featureTransformationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "featureTransformationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeFeatureTransformationRequest_featureTransformationArn})
-var sDescribeFeatureTransformationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFeatureTransformationResponse, Members: &mDescribeFeatureTransformationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFeatureTransformationResponse})
-var sDescribeFeatureTransformationResponse_featureTransformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "featureTransformation", ID: &iFeatureTransformation, Members: &mFeatureTransformation, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFeatureTransformationResponse_featureTransformation})
-var sDescribeFilterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFilterRequest, Members: &mDescribeFilterRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFilterRequest})
-var sDescribeFilterRequest_filterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeFilterRequest_filterArn})
-var sDescribeFilterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFilterResponse, Members: &mDescribeFilterResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFilterResponse})
-var sDescribeFilterResponse_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFilterResponse_filter})
-var sDescribeMetricAttributionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMetricAttributionRequest, Members: &mDescribeMetricAttributionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMetricAttributionRequest})
-var sDescribeMetricAttributionRequest_metricAttributionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricAttributionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeMetricAttributionRequest_metricAttributionArn})
-var sDescribeMetricAttributionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMetricAttributionResponse, Members: &mDescribeMetricAttributionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMetricAttributionResponse})
-var sDescribeMetricAttributionResponse_metricAttribution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricAttribution", ID: &iMetricAttribution, Members: &mMetricAttribution, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMetricAttributionResponse_metricAttribution})
-var sDescribeRecipeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecipeRequest, Members: &mDescribeRecipeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecipeRequest})
-var sDescribeRecipeRequest_recipeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recipeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeRecipeRequest_recipeArn})
-var sDescribeRecipeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecipeResponse, Members: &mDescribeRecipeResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecipeResponse})
-var sDescribeRecipeResponse_recipe = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recipe", ID: &iRecipe, Members: &mRecipe, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecipeResponse_recipe})
-var sDescribeRecommenderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecommenderRequest, Members: &mDescribeRecommenderRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecommenderRequest})
-var sDescribeRecommenderRequest_recommenderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeRecommenderRequest_recommenderArn})
-var sDescribeRecommenderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRecommenderResponse, Members: &mDescribeRecommenderResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecommenderResponse})
-var sDescribeRecommenderResponse_recommender = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommender", ID: &iRecommender, Members: &mRecommender, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRecommenderResponse_recommender})
-var sDescribeSchemaRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSchemaRequest, Members: &mDescribeSchemaRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSchemaRequest})
-var sDescribeSchemaRequest_schemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeSchemaRequest_schemaArn})
-var sDescribeSchemaResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSchemaResponse, Members: &mDescribeSchemaResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSchemaResponse})
-var sDescribeSchemaResponse_schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schema", ID: &iDatasetSchema, Members: &mDatasetSchema, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSchemaResponse_schema})
-var sDescribeSolutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSolutionRequest, Members: &mDescribeSolutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSolutionRequest})
-var sDescribeSolutionRequest_solutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeSolutionRequest_solutionArn})
-var sDescribeSolutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSolutionResponse, Members: &mDescribeSolutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSolutionResponse})
-var sDescribeSolutionResponse_solution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solution", ID: &iSolution, Members: &mSolution, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSolutionResponse_solution})
-var sDescribeSolutionVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSolutionVersionRequest, Members: &mDescribeSolutionVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSolutionVersionRequest})
-var sDescribeSolutionVersionRequest_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeSolutionVersionRequest_solutionVersionArn})
-var sDescribeSolutionVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSolutionVersionResponse, Members: &mDescribeSolutionVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSolutionVersionResponse})
-var sDescribeSolutionVersionResponse_solutionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersion", ID: &iSolutionVersion, Members: &mSolutionVersion, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSolutionVersionResponse_solutionVersion})
-var sGetSolutionMetricsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSolutionMetricsRequest, Members: &mGetSolutionMetricsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSolutionMetricsRequest})
-var sGetSolutionMetricsRequest_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetSolutionMetricsRequest_solutionVersionArn})
-var sGetSolutionMetricsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSolutionMetricsResponse, Members: &mGetSolutionMetricsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSolutionMetricsResponse})
-var sGetSolutionMetricsResponse_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetSolutionMetricsResponse_solutionVersionArn})
-var sGetSolutionMetricsResponse_metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metrics", ID: &i_Metrics, Members: &m_Metrics, Type: smithy.ShapeTypeMap, Ext: &eGetSolutionMetricsResponse_metrics})
-var sListBatchInferenceJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBatchInferenceJobsRequest, Members: &mListBatchInferenceJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListBatchInferenceJobsRequest})
-var sListBatchInferenceJobsRequest_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListBatchInferenceJobsRequest_solutionVersionArn})
-var sListBatchInferenceJobsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListBatchInferenceJobsRequest_nextToken})
-var sListBatchInferenceJobsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListBatchInferenceJobsRequest_maxResults})
-var sListBatchInferenceJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBatchInferenceJobsResponse, Members: &mListBatchInferenceJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListBatchInferenceJobsResponse})
-var sListBatchInferenceJobsResponse_batchInferenceJobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchInferenceJobs", ID: &i_BatchInferenceJobs, Members: &m_BatchInferenceJobs, Type: smithy.ShapeTypeList, Ext: &eListBatchInferenceJobsResponse_batchInferenceJobs})
-var sListBatchInferenceJobsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListBatchInferenceJobsResponse_nextToken})
-var sListBatchSegmentJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBatchSegmentJobsRequest, Members: &mListBatchSegmentJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListBatchSegmentJobsRequest})
-var sListBatchSegmentJobsRequest_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListBatchSegmentJobsRequest_solutionVersionArn})
-var sListBatchSegmentJobsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListBatchSegmentJobsRequest_nextToken})
-var sListBatchSegmentJobsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListBatchSegmentJobsRequest_maxResults})
-var sListBatchSegmentJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBatchSegmentJobsResponse, Members: &mListBatchSegmentJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListBatchSegmentJobsResponse})
-var sListBatchSegmentJobsResponse_batchSegmentJobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchSegmentJobs", ID: &i_BatchSegmentJobs, Members: &m_BatchSegmentJobs, Type: smithy.ShapeTypeList, Ext: &eListBatchSegmentJobsResponse_batchSegmentJobs})
-var sListBatchSegmentJobsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListBatchSegmentJobsResponse_nextToken})
-var sListCampaignsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCampaignsRequest, Members: &mListCampaignsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCampaignsRequest})
-var sListCampaignsRequest_solutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListCampaignsRequest_solutionArn})
-var sListCampaignsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCampaignsRequest_nextToken})
-var sListCampaignsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListCampaignsRequest_maxResults})
-var sListCampaignsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCampaignsResponse, Members: &mListCampaignsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCampaignsResponse})
-var sListCampaignsResponse_campaigns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaigns", ID: &i_Campaigns, Members: &m_Campaigns, Type: smithy.ShapeTypeList, Ext: &eListCampaignsResponse_campaigns})
-var sListCampaignsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCampaignsResponse_nextToken})
-var sListDataDeletionJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataDeletionJobsRequest, Members: &mListDataDeletionJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataDeletionJobsRequest})
-var sListDataDeletionJobsRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListDataDeletionJobsRequest_datasetGroupArn})
-var sListDataDeletionJobsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDataDeletionJobsRequest_nextToken})
-var sListDataDeletionJobsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDataDeletionJobsRequest_maxResults})
-var sListDataDeletionJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataDeletionJobsResponse, Members: &mListDataDeletionJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataDeletionJobsResponse})
-var sListDataDeletionJobsResponse_dataDeletionJobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataDeletionJobs", ID: &i_DataDeletionJobs, Members: &m_DataDeletionJobs, Type: smithy.ShapeTypeList, Ext: &eListDataDeletionJobsResponse_dataDeletionJobs})
-var sListDataDeletionJobsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDataDeletionJobsResponse_nextToken})
-var sListDatasetExportJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetExportJobsRequest, Members: &mListDatasetExportJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDatasetExportJobsRequest})
-var sListDatasetExportJobsRequest_datasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListDatasetExportJobsRequest_datasetArn})
-var sListDatasetExportJobsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDatasetExportJobsRequest_nextToken})
-var sListDatasetExportJobsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDatasetExportJobsRequest_maxResults})
-var sListDatasetExportJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetExportJobsResponse, Members: &mListDatasetExportJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDatasetExportJobsResponse})
-var sListDatasetExportJobsResponse_datasetExportJobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetExportJobs", ID: &i_DatasetExportJobs, Members: &m_DatasetExportJobs, Type: smithy.ShapeTypeList, Ext: &eListDatasetExportJobsResponse_datasetExportJobs})
-var sListDatasetExportJobsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDatasetExportJobsResponse_nextToken})
-var sListDatasetGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetGroupsRequest, Members: &mListDatasetGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDatasetGroupsRequest})
-var sListDatasetGroupsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDatasetGroupsRequest_nextToken})
-var sListDatasetGroupsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDatasetGroupsRequest_maxResults})
-var sListDatasetGroupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetGroupsResponse, Members: &mListDatasetGroupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDatasetGroupsResponse})
-var sListDatasetGroupsResponse_datasetGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroups", ID: &i_DatasetGroups, Members: &m_DatasetGroups, Type: smithy.ShapeTypeList, Ext: &eListDatasetGroupsResponse_datasetGroups})
-var sListDatasetGroupsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDatasetGroupsResponse_nextToken})
-var sListDatasetImportJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetImportJobsRequest, Members: &mListDatasetImportJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDatasetImportJobsRequest})
-var sListDatasetImportJobsRequest_datasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListDatasetImportJobsRequest_datasetArn})
-var sListDatasetImportJobsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDatasetImportJobsRequest_nextToken})
-var sListDatasetImportJobsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDatasetImportJobsRequest_maxResults})
-var sListDatasetImportJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetImportJobsResponse, Members: &mListDatasetImportJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDatasetImportJobsResponse})
-var sListDatasetImportJobsResponse_datasetImportJobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetImportJobs", ID: &i_DatasetImportJobs, Members: &m_DatasetImportJobs, Type: smithy.ShapeTypeList, Ext: &eListDatasetImportJobsResponse_datasetImportJobs})
-var sListDatasetImportJobsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDatasetImportJobsResponse_nextToken})
-var sListDatasetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetsRequest, Members: &mListDatasetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDatasetsRequest})
-var sListDatasetsRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListDatasetsRequest_datasetGroupArn})
-var sListDatasetsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDatasetsRequest_nextToken})
-var sListDatasetsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDatasetsRequest_maxResults})
-var sListDatasetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetsResponse, Members: &mListDatasetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDatasetsResponse})
-var sListDatasetsResponse_datasets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasets", ID: &i_Datasets, Members: &m_Datasets, Type: smithy.ShapeTypeList, Ext: &eListDatasetsResponse_datasets})
-var sListDatasetsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDatasetsResponse_nextToken})
-var sListEventTrackersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventTrackersRequest, Members: &mListEventTrackersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEventTrackersRequest})
-var sListEventTrackersRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListEventTrackersRequest_datasetGroupArn})
-var sListEventTrackersRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEventTrackersRequest_nextToken})
-var sListEventTrackersRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListEventTrackersRequest_maxResults})
-var sListEventTrackersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventTrackersResponse, Members: &mListEventTrackersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEventTrackersResponse})
-var sListEventTrackersResponse_eventTrackers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTrackers", ID: &i_EventTrackers, Members: &m_EventTrackers, Type: smithy.ShapeTypeList, Ext: &eListEventTrackersResponse_eventTrackers})
-var sListEventTrackersResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEventTrackersResponse_nextToken})
-var sListFiltersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFiltersRequest, Members: &mListFiltersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListFiltersRequest})
-var sListFiltersRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListFiltersRequest_datasetGroupArn})
-var sListFiltersRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFiltersRequest_nextToken})
-var sListFiltersRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListFiltersRequest_maxResults})
-var sListFiltersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFiltersResponse, Members: &mListFiltersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListFiltersResponse})
-var sListFiltersResponse_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_Filters, Members: &m_Filters, Type: smithy.ShapeTypeList, Ext: &eListFiltersResponse_Filters})
-var sListFiltersResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFiltersResponse_nextToken})
-var sListMetricAttributionMetricsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricAttributionMetricsRequest, Members: &mListMetricAttributionMetricsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMetricAttributionMetricsRequest})
-var sListMetricAttributionMetricsRequest_metricAttributionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricAttributionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListMetricAttributionMetricsRequest_metricAttributionArn})
-var sListMetricAttributionMetricsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMetricAttributionMetricsRequest_nextToken})
-var sListMetricAttributionMetricsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListMetricAttributionMetricsRequest_maxResults})
-var sListMetricAttributionMetricsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricAttributionMetricsResponse, Members: &mListMetricAttributionMetricsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMetricAttributionMetricsResponse})
-var sListMetricAttributionMetricsResponse_metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metrics", ID: &i_MetricAttributes, Members: &m_MetricAttributes, Type: smithy.ShapeTypeList, Ext: &eListMetricAttributionMetricsResponse_metrics})
-var sListMetricAttributionMetricsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMetricAttributionMetricsResponse_nextToken})
-var sListMetricAttributionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricAttributionsRequest, Members: &mListMetricAttributionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMetricAttributionsRequest})
-var sListMetricAttributionsRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListMetricAttributionsRequest_datasetGroupArn})
-var sListMetricAttributionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMetricAttributionsRequest_nextToken})
-var sListMetricAttributionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListMetricAttributionsRequest_maxResults})
-var sListMetricAttributionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricAttributionsResponse, Members: &mListMetricAttributionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMetricAttributionsResponse})
-var sListMetricAttributionsResponse_metricAttributions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricAttributions", ID: &i_MetricAttributions, Members: &m_MetricAttributions, Type: smithy.ShapeTypeList, Ext: &eListMetricAttributionsResponse_metricAttributions})
-var sListMetricAttributionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMetricAttributionsResponse_nextToken})
-var sListRecipesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecipesRequest, Members: &mListRecipesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecipesRequest})
-var sListRecipesRequest_recipeProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recipeProvider", ID: &iRecipeProvider, Members: &mRecipeProvider, Type: smithy.ShapeTypeEnum, Ext: &eListRecipesRequest_recipeProvider})
-var sListRecipesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRecipesRequest_nextToken})
-var sListRecipesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRecipesRequest_maxResults})
-var sListRecipesRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &iDomain, Members: &mDomain, Type: smithy.ShapeTypeEnum, Ext: &eListRecipesRequest_domain})
-var sListRecipesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecipesResponse, Members: &mListRecipesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecipesResponse})
-var sListRecipesResponse_recipes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recipes", ID: &i_Recipes, Members: &m_Recipes, Type: smithy.ShapeTypeList, Ext: &eListRecipesResponse_recipes})
-var sListRecipesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRecipesResponse_nextToken})
-var sListRecommendersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendersRequest, Members: &mListRecommendersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendersRequest})
-var sListRecommendersRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListRecommendersRequest_datasetGroupArn})
-var sListRecommendersRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRecommendersRequest_nextToken})
-var sListRecommendersRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRecommendersRequest_maxResults})
-var sListRecommendersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendersResponse, Members: &mListRecommendersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendersResponse})
-var sListRecommendersResponse_recommenders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenders", ID: &i_Recommenders, Members: &m_Recommenders, Type: smithy.ShapeTypeList, Ext: &eListRecommendersResponse_recommenders})
-var sListRecommendersResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRecommendersResponse_nextToken})
-var sListSchemasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchemasRequest, Members: &mListSchemasRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSchemasRequest})
-var sListSchemasRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSchemasRequest_nextToken})
-var sListSchemasRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListSchemasRequest_maxResults})
-var sListSchemasResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchemasResponse, Members: &mListSchemasResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSchemasResponse})
-var sListSchemasResponse_schemas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemas", ID: &i_Schemas, Members: &m_Schemas, Type: smithy.ShapeTypeList, Ext: &eListSchemasResponse_schemas})
-var sListSchemasResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSchemasResponse_nextToken})
-var sListSolutionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSolutionsRequest, Members: &mListSolutionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSolutionsRequest})
-var sListSolutionsRequest_datasetGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListSolutionsRequest_datasetGroupArn})
-var sListSolutionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSolutionsRequest_nextToken})
-var sListSolutionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListSolutionsRequest_maxResults})
-var sListSolutionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSolutionsResponse, Members: &mListSolutionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSolutionsResponse})
-var sListSolutionsResponse_solutions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutions", ID: &i_Solutions, Members: &m_Solutions, Type: smithy.ShapeTypeList, Ext: &eListSolutionsResponse_solutions})
-var sListSolutionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSolutionsResponse_nextToken})
-var sListSolutionVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSolutionVersionsRequest, Members: &mListSolutionVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSolutionVersionsRequest})
-var sListSolutionVersionsRequest_solutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListSolutionVersionsRequest_solutionArn})
-var sListSolutionVersionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSolutionVersionsRequest_nextToken})
-var sListSolutionVersionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListSolutionVersionsRequest_maxResults})
-var sListSolutionVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSolutionVersionsResponse, Members: &mListSolutionVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSolutionVersionsResponse})
-var sListSolutionVersionsResponse_solutionVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersions", ID: &i_SolutionVersions, Members: &m_SolutionVersions, Type: smithy.ShapeTypeList, Ext: &eListSolutionVersionsResponse_solutionVersions})
-var sListSolutionVersionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSolutionVersionsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_tags})
-var sStartRecommenderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRecommenderRequest, Members: &mStartRecommenderRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartRecommenderRequest})
-var sStartRecommenderRequest_recommenderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStartRecommenderRequest_recommenderArn})
-var sStartRecommenderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartRecommenderResponse, Members: &mStartRecommenderResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartRecommenderResponse})
-var sStartRecommenderResponse_recommenderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStartRecommenderResponse_recommenderArn})
-var sStopRecommenderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopRecommenderRequest, Members: &mStopRecommenderRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopRecommenderRequest})
-var sStopRecommenderRequest_recommenderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStopRecommenderRequest_recommenderArn})
-var sStopRecommenderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopRecommenderResponse, Members: &mStopRecommenderResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopRecommenderResponse})
-var sStopRecommenderResponse_recommenderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStopRecommenderResponse_recommenderArn})
-var sStopSolutionVersionCreationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSolutionVersionCreationRequest, Members: &mStopSolutionVersionCreationRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopSolutionVersionCreationRequest})
-var sStopSolutionVersionCreationRequest_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStopSolutionVersionCreationRequest_solutionVersionArn})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCampaignRequest, Members: &mUpdateCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignRequest})
-var sUpdateCampaignRequest_campaignArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaignArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignRequest_campaignArn})
-var sUpdateCampaignRequest_solutionVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionVersionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignRequest_solutionVersionArn})
-var sUpdateCampaignRequest_minProvisionedTPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minProvisionedTPS", ID: &i_TransactionsPerSecond, Type: smithy.ShapeTypeInteger, Ext: &eUpdateCampaignRequest_minProvisionedTPS})
-var sUpdateCampaignRequest_campaignConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaignConfig", ID: &iCampaignConfig, Members: &mCampaignConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignRequest_campaignConfig})
-var sUpdateCampaignResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCampaignResponse, Members: &mUpdateCampaignResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignResponse})
-var sUpdateCampaignResponse_campaignArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "campaignArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignResponse_campaignArn})
-var sUpdateDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDatasetRequest, Members: &mUpdateDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDatasetRequest})
-var sUpdateDatasetRequest_datasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateDatasetRequest_datasetArn})
-var sUpdateDatasetRequest_schemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateDatasetRequest_schemaArn})
-var sUpdateDatasetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDatasetResponse, Members: &mUpdateDatasetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDatasetResponse})
-var sUpdateDatasetResponse_datasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateDatasetResponse_datasetArn})
-var sUpdateMetricAttributionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMetricAttributionRequest, Members: &mUpdateMetricAttributionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMetricAttributionRequest})
-var sUpdateMetricAttributionRequest_addMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addMetrics", ID: &i_MetricAttributes, Members: &m_MetricAttributes, Type: smithy.ShapeTypeList, Ext: &eUpdateMetricAttributionRequest_addMetrics})
-var sUpdateMetricAttributionRequest_removeMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "removeMetrics", ID: &i_MetricAttributesNamesList, Members: &m_MetricAttributesNamesList, Type: smithy.ShapeTypeList, Ext: &eUpdateMetricAttributionRequest_removeMetrics})
-var sUpdateMetricAttributionRequest_metricsOutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricsOutputConfig", ID: &iMetricAttributionOutput, Members: &mMetricAttributionOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMetricAttributionRequest_metricsOutputConfig})
-var sUpdateMetricAttributionRequest_metricAttributionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricAttributionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateMetricAttributionRequest_metricAttributionArn})
-var sUpdateMetricAttributionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMetricAttributionResponse, Members: &mUpdateMetricAttributionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMetricAttributionResponse})
-var sUpdateMetricAttributionResponse_metricAttributionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricAttributionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateMetricAttributionResponse_metricAttributionArn})
-var sUpdateRecommenderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecommenderRequest, Members: &mUpdateRecommenderRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommenderRequest})
-var sUpdateRecommenderRequest_recommenderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateRecommenderRequest_recommenderArn})
-var sUpdateRecommenderRequest_recommenderConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderConfig", ID: &iRecommenderConfig, Members: &mRecommenderConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommenderRequest_recommenderConfig})
-var sUpdateRecommenderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecommenderResponse, Members: &mUpdateRecommenderResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommenderResponse})
-var sUpdateRecommenderResponse_recommenderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommenderArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateRecommenderResponse_recommenderArn})
-var sUpdateSolutionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSolutionRequest, Members: &mUpdateSolutionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSolutionRequest})
-var sUpdateSolutionRequest_solutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateSolutionRequest_solutionArn})
-var sUpdateSolutionRequest_performAutoTraining = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performAutoTraining", ID: &i_PerformAutoTraining, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSolutionRequest_performAutoTraining})
-var sUpdateSolutionRequest_performIncrementalUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performIncrementalUpdate", ID: &i_PerformIncrementalUpdate, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSolutionRequest_performIncrementalUpdate})
-var sUpdateSolutionRequest_solutionUpdateConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionUpdateConfig", ID: &iSolutionUpdateConfig, Members: &mSolutionUpdateConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSolutionRequest_solutionUpdateConfig})
-var sUpdateSolutionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSolutionResponse, Members: &mUpdateSolutionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSolutionResponse})
-var sUpdateSolutionResponse_solutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "solutionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateSolutionResponse_solutionArn})
-
-var CreateBatchInferenceJob = &sCreateBatchInferenceJob
-
-var CreateBatchSegmentJob = &sCreateBatchSegmentJob
-
-var CreateCampaign = &sCreateCampaign
-
-var CreateDataDeletionJob = &sCreateDataDeletionJob
-
-var CreateDataset = &sCreateDataset
-
-var CreateDatasetExportJob = &sCreateDatasetExportJob
-
-var CreateDatasetGroup = &sCreateDatasetGroup
-
-var CreateDatasetImportJob = &sCreateDatasetImportJob
-
-var CreateEventTracker = &sCreateEventTracker
-
-var CreateFilter = &sCreateFilter
-
-var CreateMetricAttribution = &sCreateMetricAttribution
-
-var CreateRecommender = &sCreateRecommender
-
-var CreateSchema = &sCreateSchema
-
-var CreateSolution = &sCreateSolution
-
-var CreateSolutionVersion = &sCreateSolutionVersion
-
-var DeleteCampaign = &sDeleteCampaign
-
-var DeleteDataset = &sDeleteDataset
-
-var DeleteDatasetGroup = &sDeleteDatasetGroup
-
-var DeleteEventTracker = &sDeleteEventTracker
-
-var DeleteFilter = &sDeleteFilter
-
-var DeleteMetricAttribution = &sDeleteMetricAttribution
-
-var DeleteRecommender = &sDeleteRecommender
-
-var DeleteSchema = &sDeleteSchema
-
-var DeleteSolution = &sDeleteSolution
-
-var DescribeAlgorithm = &sDescribeAlgorithm
-
-var DescribeBatchInferenceJob = &sDescribeBatchInferenceJob
-
-var DescribeBatchSegmentJob = &sDescribeBatchSegmentJob
-
-var DescribeCampaign = &sDescribeCampaign
-
-var DescribeDataDeletionJob = &sDescribeDataDeletionJob
-
-var DescribeDataset = &sDescribeDataset
-
-var DescribeDatasetExportJob = &sDescribeDatasetExportJob
-
-var DescribeDatasetGroup = &sDescribeDatasetGroup
-
-var DescribeDatasetImportJob = &sDescribeDatasetImportJob
-
-var DescribeEventTracker = &sDescribeEventTracker
-
-var DescribeFeatureTransformation = &sDescribeFeatureTransformation
-
-var DescribeFilter = &sDescribeFilter
-
-var DescribeMetricAttribution = &sDescribeMetricAttribution
-
-var DescribeRecipe = &sDescribeRecipe
-
-var DescribeRecommender = &sDescribeRecommender
-
-var DescribeSchema = &sDescribeSchema
-
-var DescribeSolution = &sDescribeSolution
-
-var DescribeSolutionVersion = &sDescribeSolutionVersion
-
-var GetSolutionMetrics = &sGetSolutionMetrics
-
-var ListBatchInferenceJobs = &sListBatchInferenceJobs
-
-var ListBatchSegmentJobs = &sListBatchSegmentJobs
-
-var ListCampaigns = &sListCampaigns
-
-var ListDataDeletionJobs = &sListDataDeletionJobs
-
-var ListDatasetExportJobs = &sListDatasetExportJobs
-
-var ListDatasetGroups = &sListDatasetGroups
-
-var ListDatasetImportJobs = &sListDatasetImportJobs
-
-var ListDatasets = &sListDatasets
-
-var ListEventTrackers = &sListEventTrackers
-
-var ListFilters = &sListFilters
-
-var ListMetricAttributionMetrics = &sListMetricAttributionMetrics
-
-var ListMetricAttributions = &sListMetricAttributions
-
-var ListRecipes = &sListRecipes
-
-var ListRecommenders = &sListRecommenders
-
-var ListSchemas = &sListSchemas
-
-var ListSolutions = &sListSolutions
-
-var ListSolutionVersions = &sListSolutionVersions
-
-var ListTagsForResource = &sListTagsForResource
-
-var StartRecommender = &sStartRecommender
-
-var StopRecommender = &sStopRecommender
-
-var StopSolutionVersionCreation = &sStopSolutionVersionCreation
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateCampaign = &sUpdateCampaign
-
-var UpdateDataset = &sUpdateDataset
-
-var UpdateMetricAttribution = &sUpdateMetricAttribution
-
-var UpdateRecommender = &sUpdateRecommender
-
-var UpdateSolution = &sUpdateSolution
-
-var _AmazonPersonalize = &s_AmazonPersonalize
-
-var _AccountId = &s_AccountId
-
-var Algorithm = &sAlgorithm
-var Algorithm_name = &sAlgorithm_name
-var Algorithm_algorithmArn = &sAlgorithm_algorithmArn
-var Algorithm_algorithmImage = &sAlgorithm_algorithmImage
-var Algorithm_defaultHyperParameters = &sAlgorithm_defaultHyperParameters
-var Algorithm_defaultHyperParameterRanges = &sAlgorithm_defaultHyperParameterRanges
-var Algorithm_defaultResourceConfig = &sAlgorithm_defaultResourceConfig
-var Algorithm_trainingInputMode = &sAlgorithm_trainingInputMode
-var Algorithm_roleArn = &sAlgorithm_roleArn
-var Algorithm_creationDateTime = &sAlgorithm_creationDateTime
-var Algorithm_lastUpdatedDateTime = &sAlgorithm_lastUpdatedDateTime
-
-var AlgorithmImage = &sAlgorithmImage
-var AlgorithmImage_name = &sAlgorithmImage_name
-var AlgorithmImage_dockerURI = &sAlgorithmImage_dockerURI
-
-var _Arn = &s_Arn
-
-var _ArnList = &s_ArnList
-var _ArnList_member = &s_ArnList_member
-
-var AutoMLConfig = &sAutoMLConfig
-var AutoMLConfig_metricName = &sAutoMLConfig_metricName
-var AutoMLConfig_recipeList = &sAutoMLConfig_recipeList
-
-var AutoMLResult = &sAutoMLResult
-var AutoMLResult_bestRecipeArn = &sAutoMLResult_bestRecipeArn
-
-var AutoTrainingConfig = &sAutoTrainingConfig
-var AutoTrainingConfig_schedulingExpression = &sAutoTrainingConfig_schedulingExpression
-
-var _AvroSchema = &s_AvroSchema
-
-var BatchInferenceJob = &sBatchInferenceJob
-var BatchInferenceJob_jobName = &sBatchInferenceJob_jobName
-var BatchInferenceJob_batchInferenceJobArn = &sBatchInferenceJob_batchInferenceJobArn
-var BatchInferenceJob_filterArn = &sBatchInferenceJob_filterArn
-var BatchInferenceJob_failureReason = &sBatchInferenceJob_failureReason
-var BatchInferenceJob_solutionVersionArn = &sBatchInferenceJob_solutionVersionArn
-var BatchInferenceJob_numResults = &sBatchInferenceJob_numResults
-var BatchInferenceJob_jobInput = &sBatchInferenceJob_jobInput
-var BatchInferenceJob_jobOutput = &sBatchInferenceJob_jobOutput
-var BatchInferenceJob_batchInferenceJobConfig = &sBatchInferenceJob_batchInferenceJobConfig
-var BatchInferenceJob_roleArn = &sBatchInferenceJob_roleArn
-var BatchInferenceJob_batchInferenceJobMode = &sBatchInferenceJob_batchInferenceJobMode
-var BatchInferenceJob_themeGenerationConfig = &sBatchInferenceJob_themeGenerationConfig
-var BatchInferenceJob_status = &sBatchInferenceJob_status
-var BatchInferenceJob_creationDateTime = &sBatchInferenceJob_creationDateTime
-var BatchInferenceJob_lastUpdatedDateTime = &sBatchInferenceJob_lastUpdatedDateTime
-
-var BatchInferenceJobConfig = &sBatchInferenceJobConfig
-var BatchInferenceJobConfig_itemExplorationConfig = &sBatchInferenceJobConfig_itemExplorationConfig
-var BatchInferenceJobConfig_rankingInfluence = &sBatchInferenceJobConfig_rankingInfluence
-
-var BatchInferenceJobInput = &sBatchInferenceJobInput
-var BatchInferenceJobInput_s3DataSource = &sBatchInferenceJobInput_s3DataSource
-
-var BatchInferenceJobMode = &sBatchInferenceJobMode
-var BatchInferenceJobMode_BATCH_INFERENCE = &sBatchInferenceJobMode_BATCH_INFERENCE
-var BatchInferenceJobMode_THEME_GENERATION = &sBatchInferenceJobMode_THEME_GENERATION
-
-var BatchInferenceJobOutput = &sBatchInferenceJobOutput
-var BatchInferenceJobOutput_s3DataDestination = &sBatchInferenceJobOutput_s3DataDestination
-
-var _BatchInferenceJobs = &s_BatchInferenceJobs
-var _BatchInferenceJobs_member = &s_BatchInferenceJobs_member
-
-var BatchInferenceJobSummary = &sBatchInferenceJobSummary
-var BatchInferenceJobSummary_batchInferenceJobArn = &sBatchInferenceJobSummary_batchInferenceJobArn
-var BatchInferenceJobSummary_jobName = &sBatchInferenceJobSummary_jobName
-var BatchInferenceJobSummary_status = &sBatchInferenceJobSummary_status
-var BatchInferenceJobSummary_creationDateTime = &sBatchInferenceJobSummary_creationDateTime
-var BatchInferenceJobSummary_lastUpdatedDateTime = &sBatchInferenceJobSummary_lastUpdatedDateTime
-var BatchInferenceJobSummary_failureReason = &sBatchInferenceJobSummary_failureReason
-var BatchInferenceJobSummary_solutionVersionArn = &sBatchInferenceJobSummary_solutionVersionArn
-var BatchInferenceJobSummary_batchInferenceJobMode = &sBatchInferenceJobSummary_batchInferenceJobMode
-
-var BatchSegmentJob = &sBatchSegmentJob
-var BatchSegmentJob_jobName = &sBatchSegmentJob_jobName
-var BatchSegmentJob_batchSegmentJobArn = &sBatchSegmentJob_batchSegmentJobArn
-var BatchSegmentJob_filterArn = &sBatchSegmentJob_filterArn
-var BatchSegmentJob_failureReason = &sBatchSegmentJob_failureReason
-var BatchSegmentJob_solutionVersionArn = &sBatchSegmentJob_solutionVersionArn
-var BatchSegmentJob_numResults = &sBatchSegmentJob_numResults
-var BatchSegmentJob_jobInput = &sBatchSegmentJob_jobInput
-var BatchSegmentJob_jobOutput = &sBatchSegmentJob_jobOutput
-var BatchSegmentJob_roleArn = &sBatchSegmentJob_roleArn
-var BatchSegmentJob_status = &sBatchSegmentJob_status
-var BatchSegmentJob_creationDateTime = &sBatchSegmentJob_creationDateTime
-var BatchSegmentJob_lastUpdatedDateTime = &sBatchSegmentJob_lastUpdatedDateTime
-
-var BatchSegmentJobInput = &sBatchSegmentJobInput
-var BatchSegmentJobInput_s3DataSource = &sBatchSegmentJobInput_s3DataSource
-
-var BatchSegmentJobOutput = &sBatchSegmentJobOutput
-var BatchSegmentJobOutput_s3DataDestination = &sBatchSegmentJobOutput_s3DataDestination
-
-var _BatchSegmentJobs = &s_BatchSegmentJobs
-var _BatchSegmentJobs_member = &s_BatchSegmentJobs_member
-
-var BatchSegmentJobSummary = &sBatchSegmentJobSummary
-var BatchSegmentJobSummary_batchSegmentJobArn = &sBatchSegmentJobSummary_batchSegmentJobArn
-var BatchSegmentJobSummary_jobName = &sBatchSegmentJobSummary_jobName
-var BatchSegmentJobSummary_status = &sBatchSegmentJobSummary_status
-var BatchSegmentJobSummary_creationDateTime = &sBatchSegmentJobSummary_creationDateTime
-var BatchSegmentJobSummary_lastUpdatedDateTime = &sBatchSegmentJobSummary_lastUpdatedDateTime
-var BatchSegmentJobSummary_failureReason = &sBatchSegmentJobSummary_failureReason
-var BatchSegmentJobSummary_solutionVersionArn = &sBatchSegmentJobSummary_solutionVersionArn
-
-var _Boolean = &s_Boolean
-
-var Campaign = &sCampaign
-var Campaign_name = &sCampaign_name
-var Campaign_campaignArn = &sCampaign_campaignArn
-var Campaign_solutionVersionArn = &sCampaign_solutionVersionArn
-var Campaign_minProvisionedTPS = &sCampaign_minProvisionedTPS
-var Campaign_campaignConfig = &sCampaign_campaignConfig
-var Campaign_status = &sCampaign_status
-var Campaign_failureReason = &sCampaign_failureReason
-var Campaign_creationDateTime = &sCampaign_creationDateTime
-var Campaign_lastUpdatedDateTime = &sCampaign_lastUpdatedDateTime
-var Campaign_latestCampaignUpdate = &sCampaign_latestCampaignUpdate
-
-var CampaignConfig = &sCampaignConfig
-var CampaignConfig_itemExplorationConfig = &sCampaignConfig_itemExplorationConfig
-var CampaignConfig_enableMetadataWithRecommendations = &sCampaignConfig_enableMetadataWithRecommendations
-var CampaignConfig_syncWithLatestSolutionVersion = &sCampaignConfig_syncWithLatestSolutionVersion
-var CampaignConfig_rankingInfluence = &sCampaignConfig_rankingInfluence
-
-var _Campaigns = &s_Campaigns
-var _Campaigns_member = &s_Campaigns_member
-
-var CampaignSummary = &sCampaignSummary
-var CampaignSummary_name = &sCampaignSummary_name
-var CampaignSummary_campaignArn = &sCampaignSummary_campaignArn
-var CampaignSummary_status = &sCampaignSummary_status
-var CampaignSummary_creationDateTime = &sCampaignSummary_creationDateTime
-var CampaignSummary_lastUpdatedDateTime = &sCampaignSummary_lastUpdatedDateTime
-var CampaignSummary_failureReason = &sCampaignSummary_failureReason
-
-var CampaignUpdateSummary = &sCampaignUpdateSummary
-var CampaignUpdateSummary_solutionVersionArn = &sCampaignUpdateSummary_solutionVersionArn
-var CampaignUpdateSummary_minProvisionedTPS = &sCampaignUpdateSummary_minProvisionedTPS
-var CampaignUpdateSummary_campaignConfig = &sCampaignUpdateSummary_campaignConfig
-var CampaignUpdateSummary_status = &sCampaignUpdateSummary_status
-var CampaignUpdateSummary_failureReason = &sCampaignUpdateSummary_failureReason
-var CampaignUpdateSummary_creationDateTime = &sCampaignUpdateSummary_creationDateTime
-var CampaignUpdateSummary_lastUpdatedDateTime = &sCampaignUpdateSummary_lastUpdatedDateTime
-
-var CategoricalHyperParameterRange = &sCategoricalHyperParameterRange
-var CategoricalHyperParameterRange_name = &sCategoricalHyperParameterRange_name
-var CategoricalHyperParameterRange_values = &sCategoricalHyperParameterRange_values
-
-var _CategoricalHyperParameterRanges = &s_CategoricalHyperParameterRanges
-var _CategoricalHyperParameterRanges_member = &s_CategoricalHyperParameterRanges_member
-
-var _CategoricalValue = &s_CategoricalValue
-
-var _CategoricalValues = &s_CategoricalValues
-var _CategoricalValues_member = &s_CategoricalValues_member
-
-var _ColumnName = &s_ColumnName
-
-var _ColumnNamesList = &s_ColumnNamesList
-var _ColumnNamesList_member = &s_ColumnNamesList_member
-
-var ContinuousHyperParameterRange = &sContinuousHyperParameterRange
-var ContinuousHyperParameterRange_name = &sContinuousHyperParameterRange_name
-var ContinuousHyperParameterRange_minValue = &sContinuousHyperParameterRange_minValue
-var ContinuousHyperParameterRange_maxValue = &sContinuousHyperParameterRange_maxValue
-
-var _ContinuousHyperParameterRanges = &s_ContinuousHyperParameterRanges
-var _ContinuousHyperParameterRanges_member = &s_ContinuousHyperParameterRanges_member
-
-var _ContinuousMaxValue = &s_ContinuousMaxValue
-
-var _ContinuousMinValue = &s_ContinuousMinValue
-
-var DataDeletionJob = &sDataDeletionJob
-var DataDeletionJob_jobName = &sDataDeletionJob_jobName
-var DataDeletionJob_dataDeletionJobArn = &sDataDeletionJob_dataDeletionJobArn
-var DataDeletionJob_datasetGroupArn = &sDataDeletionJob_datasetGroupArn
-var DataDeletionJob_dataSource = &sDataDeletionJob_dataSource
-var DataDeletionJob_roleArn = &sDataDeletionJob_roleArn
-var DataDeletionJob_status = &sDataDeletionJob_status
-var DataDeletionJob_numDeleted = &sDataDeletionJob_numDeleted
-var DataDeletionJob_creationDateTime = &sDataDeletionJob_creationDateTime
-var DataDeletionJob_lastUpdatedDateTime = &sDataDeletionJob_lastUpdatedDateTime
-var DataDeletionJob_failureReason = &sDataDeletionJob_failureReason
-
-var _DataDeletionJobs = &s_DataDeletionJobs
-var _DataDeletionJobs_member = &s_DataDeletionJobs_member
-
-var DataDeletionJobSummary = &sDataDeletionJobSummary
-var DataDeletionJobSummary_dataDeletionJobArn = &sDataDeletionJobSummary_dataDeletionJobArn
-var DataDeletionJobSummary_datasetGroupArn = &sDataDeletionJobSummary_datasetGroupArn
-var DataDeletionJobSummary_jobName = &sDataDeletionJobSummary_jobName
-var DataDeletionJobSummary_status = &sDataDeletionJobSummary_status
-var DataDeletionJobSummary_creationDateTime = &sDataDeletionJobSummary_creationDateTime
-var DataDeletionJobSummary_lastUpdatedDateTime = &sDataDeletionJobSummary_lastUpdatedDateTime
-var DataDeletionJobSummary_failureReason = &sDataDeletionJobSummary_failureReason
-
-var Dataset = &sDataset
-var Dataset_name = &sDataset_name
-var Dataset_datasetArn = &sDataset_datasetArn
-var Dataset_datasetGroupArn = &sDataset_datasetGroupArn
-var Dataset_datasetType = &sDataset_datasetType
-var Dataset_schemaArn = &sDataset_schemaArn
-var Dataset_status = &sDataset_status
-var Dataset_creationDateTime = &sDataset_creationDateTime
-var Dataset_lastUpdatedDateTime = &sDataset_lastUpdatedDateTime
-var Dataset_latestDatasetUpdate = &sDataset_latestDatasetUpdate
-var Dataset_trackingId = &sDataset_trackingId
-
-var DatasetExportJob = &sDatasetExportJob
-var DatasetExportJob_jobName = &sDatasetExportJob_jobName
-var DatasetExportJob_datasetExportJobArn = &sDatasetExportJob_datasetExportJobArn
-var DatasetExportJob_datasetArn = &sDatasetExportJob_datasetArn
-var DatasetExportJob_ingestionMode = &sDatasetExportJob_ingestionMode
-var DatasetExportJob_roleArn = &sDatasetExportJob_roleArn
-var DatasetExportJob_status = &sDatasetExportJob_status
-var DatasetExportJob_jobOutput = &sDatasetExportJob_jobOutput
-var DatasetExportJob_creationDateTime = &sDatasetExportJob_creationDateTime
-var DatasetExportJob_lastUpdatedDateTime = &sDatasetExportJob_lastUpdatedDateTime
-var DatasetExportJob_failureReason = &sDatasetExportJob_failureReason
-
-var DatasetExportJobOutput = &sDatasetExportJobOutput
-var DatasetExportJobOutput_s3DataDestination = &sDatasetExportJobOutput_s3DataDestination
-
-var _DatasetExportJobs = &s_DatasetExportJobs
-var _DatasetExportJobs_member = &s_DatasetExportJobs_member
-
-var DatasetExportJobSummary = &sDatasetExportJobSummary
-var DatasetExportJobSummary_datasetExportJobArn = &sDatasetExportJobSummary_datasetExportJobArn
-var DatasetExportJobSummary_jobName = &sDatasetExportJobSummary_jobName
-var DatasetExportJobSummary_status = &sDatasetExportJobSummary_status
-var DatasetExportJobSummary_creationDateTime = &sDatasetExportJobSummary_creationDateTime
-var DatasetExportJobSummary_lastUpdatedDateTime = &sDatasetExportJobSummary_lastUpdatedDateTime
-var DatasetExportJobSummary_failureReason = &sDatasetExportJobSummary_failureReason
-
-var DatasetGroup = &sDatasetGroup
-var DatasetGroup_name = &sDatasetGroup_name
-var DatasetGroup_datasetGroupArn = &sDatasetGroup_datasetGroupArn
-var DatasetGroup_status = &sDatasetGroup_status
-var DatasetGroup_roleArn = &sDatasetGroup_roleArn
-var DatasetGroup_kmsKeyArn = &sDatasetGroup_kmsKeyArn
-var DatasetGroup_creationDateTime = &sDatasetGroup_creationDateTime
-var DatasetGroup_lastUpdatedDateTime = &sDatasetGroup_lastUpdatedDateTime
-var DatasetGroup_failureReason = &sDatasetGroup_failureReason
-var DatasetGroup_domain = &sDatasetGroup_domain
-
-var _DatasetGroups = &s_DatasetGroups
-var _DatasetGroups_member = &s_DatasetGroups_member
-
-var DatasetGroupSummary = &sDatasetGroupSummary
-var DatasetGroupSummary_name = &sDatasetGroupSummary_name
-var DatasetGroupSummary_datasetGroupArn = &sDatasetGroupSummary_datasetGroupArn
-var DatasetGroupSummary_status = &sDatasetGroupSummary_status
-var DatasetGroupSummary_creationDateTime = &sDatasetGroupSummary_creationDateTime
-var DatasetGroupSummary_lastUpdatedDateTime = &sDatasetGroupSummary_lastUpdatedDateTime
-var DatasetGroupSummary_failureReason = &sDatasetGroupSummary_failureReason
-var DatasetGroupSummary_domain = &sDatasetGroupSummary_domain
-
-var DatasetImportJob = &sDatasetImportJob
-var DatasetImportJob_jobName = &sDatasetImportJob_jobName
-var DatasetImportJob_datasetImportJobArn = &sDatasetImportJob_datasetImportJobArn
-var DatasetImportJob_datasetArn = &sDatasetImportJob_datasetArn
-var DatasetImportJob_dataSource = &sDatasetImportJob_dataSource
-var DatasetImportJob_roleArn = &sDatasetImportJob_roleArn
-var DatasetImportJob_status = &sDatasetImportJob_status
-var DatasetImportJob_creationDateTime = &sDatasetImportJob_creationDateTime
-var DatasetImportJob_lastUpdatedDateTime = &sDatasetImportJob_lastUpdatedDateTime
-var DatasetImportJob_failureReason = &sDatasetImportJob_failureReason
-var DatasetImportJob_importMode = &sDatasetImportJob_importMode
-var DatasetImportJob_publishAttributionMetricsToS3 = &sDatasetImportJob_publishAttributionMetricsToS3
-
-var _DatasetImportJobs = &s_DatasetImportJobs
-var _DatasetImportJobs_member = &s_DatasetImportJobs_member
-
-var DatasetImportJobSummary = &sDatasetImportJobSummary
-var DatasetImportJobSummary_datasetImportJobArn = &sDatasetImportJobSummary_datasetImportJobArn
-var DatasetImportJobSummary_jobName = &sDatasetImportJobSummary_jobName
-var DatasetImportJobSummary_status = &sDatasetImportJobSummary_status
-var DatasetImportJobSummary_creationDateTime = &sDatasetImportJobSummary_creationDateTime
-var DatasetImportJobSummary_lastUpdatedDateTime = &sDatasetImportJobSummary_lastUpdatedDateTime
-var DatasetImportJobSummary_failureReason = &sDatasetImportJobSummary_failureReason
-var DatasetImportJobSummary_importMode = &sDatasetImportJobSummary_importMode
-
-var _Datasets = &s_Datasets
-var _Datasets_member = &s_Datasets_member
-
-var DatasetSchema = &sDatasetSchema
-var DatasetSchema_name = &sDatasetSchema_name
-var DatasetSchema_schemaArn = &sDatasetSchema_schemaArn
-var DatasetSchema_schema = &sDatasetSchema_schema
-var DatasetSchema_creationDateTime = &sDatasetSchema_creationDateTime
-var DatasetSchema_lastUpdatedDateTime = &sDatasetSchema_lastUpdatedDateTime
-var DatasetSchema_domain = &sDatasetSchema_domain
-
-var DatasetSchemaSummary = &sDatasetSchemaSummary
-var DatasetSchemaSummary_name = &sDatasetSchemaSummary_name
-var DatasetSchemaSummary_schemaArn = &sDatasetSchemaSummary_schemaArn
-var DatasetSchemaSummary_creationDateTime = &sDatasetSchemaSummary_creationDateTime
-var DatasetSchemaSummary_lastUpdatedDateTime = &sDatasetSchemaSummary_lastUpdatedDateTime
-var DatasetSchemaSummary_domain = &sDatasetSchemaSummary_domain
-
-var DatasetSummary = &sDatasetSummary
-var DatasetSummary_name = &sDatasetSummary_name
-var DatasetSummary_datasetArn = &sDatasetSummary_datasetArn
-var DatasetSummary_datasetType = &sDatasetSummary_datasetType
-var DatasetSummary_status = &sDatasetSummary_status
-var DatasetSummary_creationDateTime = &sDatasetSummary_creationDateTime
-var DatasetSummary_lastUpdatedDateTime = &sDatasetSummary_lastUpdatedDateTime
-
-var _DatasetType = &s_DatasetType
-
-var DatasetUpdateSummary = &sDatasetUpdateSummary
-var DatasetUpdateSummary_schemaArn = &sDatasetUpdateSummary_schemaArn
-var DatasetUpdateSummary_status = &sDatasetUpdateSummary_status
-var DatasetUpdateSummary_failureReason = &sDatasetUpdateSummary_failureReason
-var DatasetUpdateSummary_creationDateTime = &sDatasetUpdateSummary_creationDateTime
-var DatasetUpdateSummary_lastUpdatedDateTime = &sDatasetUpdateSummary_lastUpdatedDateTime
-
-var DataSource = &sDataSource
-var DataSource_dataLocation = &sDataSource_dataLocation
-
-var _Date = &s_Date
-
-var DefaultCategoricalHyperParameterRange = &sDefaultCategoricalHyperParameterRange
-var DefaultCategoricalHyperParameterRange_name = &sDefaultCategoricalHyperParameterRange_name
-var DefaultCategoricalHyperParameterRange_values = &sDefaultCategoricalHyperParameterRange_values
-var DefaultCategoricalHyperParameterRange_isTunable = &sDefaultCategoricalHyperParameterRange_isTunable
-
-var _DefaultCategoricalHyperParameterRanges = &s_DefaultCategoricalHyperParameterRanges
-var _DefaultCategoricalHyperParameterRanges_member = &s_DefaultCategoricalHyperParameterRanges_member
-
-var DefaultContinuousHyperParameterRange = &sDefaultContinuousHyperParameterRange
-var DefaultContinuousHyperParameterRange_name = &sDefaultContinuousHyperParameterRange_name
-var DefaultContinuousHyperParameterRange_minValue = &sDefaultContinuousHyperParameterRange_minValue
-var DefaultContinuousHyperParameterRange_maxValue = &sDefaultContinuousHyperParameterRange_maxValue
-var DefaultContinuousHyperParameterRange_isTunable = &sDefaultContinuousHyperParameterRange_isTunable
-
-var _DefaultContinuousHyperParameterRanges = &s_DefaultContinuousHyperParameterRanges
-var _DefaultContinuousHyperParameterRanges_member = &s_DefaultContinuousHyperParameterRanges_member
-
-var DefaultHyperParameterRanges = &sDefaultHyperParameterRanges
-var DefaultHyperParameterRanges_integerHyperParameterRanges = &sDefaultHyperParameterRanges_integerHyperParameterRanges
-var DefaultHyperParameterRanges_continuousHyperParameterRanges = &sDefaultHyperParameterRanges_continuousHyperParameterRanges
-var DefaultHyperParameterRanges_categoricalHyperParameterRanges = &sDefaultHyperParameterRanges_categoricalHyperParameterRanges
-
-var DefaultIntegerHyperParameterRange = &sDefaultIntegerHyperParameterRange
-var DefaultIntegerHyperParameterRange_name = &sDefaultIntegerHyperParameterRange_name
-var DefaultIntegerHyperParameterRange_minValue = &sDefaultIntegerHyperParameterRange_minValue
-var DefaultIntegerHyperParameterRange_maxValue = &sDefaultIntegerHyperParameterRange_maxValue
-var DefaultIntegerHyperParameterRange_isTunable = &sDefaultIntegerHyperParameterRange_isTunable
-
-var _DefaultIntegerHyperParameterRanges = &s_DefaultIntegerHyperParameterRanges
-var _DefaultIntegerHyperParameterRanges_member = &s_DefaultIntegerHyperParameterRanges_member
-
-var _Description = &s_Description
-
-var _DockerURI = &s_DockerURI
-
-var Domain = &sDomain
-var Domain_ECOMMERCE = &sDomain_ECOMMERCE
-var Domain_VIDEO_ON_DEMAND = &sDomain_VIDEO_ON_DEMAND
-
-var _ErrorMessage = &s_ErrorMessage
-
-var EventParameters = &sEventParameters
-var EventParameters_eventType = &sEventParameters_eventType
-var EventParameters_eventValueThreshold = &sEventParameters_eventValueThreshold
-var EventParameters_weight = &sEventParameters_weight
-
-var _EventParametersList = &s_EventParametersList
-var _EventParametersList_member = &s_EventParametersList_member
-
-var EventsConfig = &sEventsConfig
-var EventsConfig_eventParametersList = &sEventsConfig_eventParametersList
-
-var EventTracker = &sEventTracker
-var EventTracker_name = &sEventTracker_name
-var EventTracker_eventTrackerArn = &sEventTracker_eventTrackerArn
-var EventTracker_accountId = &sEventTracker_accountId
-var EventTracker_trackingId = &sEventTracker_trackingId
-var EventTracker_datasetGroupArn = &sEventTracker_datasetGroupArn
-var EventTracker_status = &sEventTracker_status
-var EventTracker_creationDateTime = &sEventTracker_creationDateTime
-var EventTracker_lastUpdatedDateTime = &sEventTracker_lastUpdatedDateTime
-
-var _EventTrackers = &s_EventTrackers
-var _EventTrackers_member = &s_EventTrackers_member
-
-var EventTrackerSummary = &sEventTrackerSummary
-var EventTrackerSummary_name = &sEventTrackerSummary_name
-var EventTrackerSummary_eventTrackerArn = &sEventTrackerSummary_eventTrackerArn
-var EventTrackerSummary_status = &sEventTrackerSummary_status
-var EventTrackerSummary_creationDateTime = &sEventTrackerSummary_creationDateTime
-var EventTrackerSummary_lastUpdatedDateTime = &sEventTrackerSummary_lastUpdatedDateTime
-
-var _EventType = &s_EventType
-
-var _EventTypeThresholdValue = &s_EventTypeThresholdValue
-
-var _EventTypeWeight = &s_EventTypeWeight
-
-var _EventValueThreshold = &s_EventValueThreshold
-
-var _ExcludedDatasetColumns = &s_ExcludedDatasetColumns
-var _ExcludedDatasetColumns_key = &s_ExcludedDatasetColumns_key
-var _ExcludedDatasetColumns_value = &s_ExcludedDatasetColumns_value
-
-var _FailureReason = &s_FailureReason
-
-var FeatureTransformation = &sFeatureTransformation
-var FeatureTransformation_name = &sFeatureTransformation_name
-var FeatureTransformation_featureTransformationArn = &sFeatureTransformation_featureTransformationArn
-var FeatureTransformation_defaultParameters = &sFeatureTransformation_defaultParameters
-var FeatureTransformation_creationDateTime = &sFeatureTransformation_creationDateTime
-var FeatureTransformation_lastUpdatedDateTime = &sFeatureTransformation_lastUpdatedDateTime
-var FeatureTransformation_status = &sFeatureTransformation_status
-
-var _FeatureTransformationParameters = &s_FeatureTransformationParameters
-var _FeatureTransformationParameters_key = &s_FeatureTransformationParameters_key
-var _FeatureTransformationParameters_value = &s_FeatureTransformationParameters_value
-
-var _FeaturizationParameters = &s_FeaturizationParameters
-var _FeaturizationParameters_key = &s_FeaturizationParameters_key
-var _FeaturizationParameters_value = &s_FeaturizationParameters_value
-
-var FieldsForThemeGeneration = &sFieldsForThemeGeneration
-var FieldsForThemeGeneration_itemName = &sFieldsForThemeGeneration_itemName
-
-var Filter = &sFilter
-var Filter_name = &sFilter_name
-var Filter_filterArn = &sFilter_filterArn
-var Filter_creationDateTime = &sFilter_creationDateTime
-var Filter_lastUpdatedDateTime = &sFilter_lastUpdatedDateTime
-var Filter_datasetGroupArn = &sFilter_datasetGroupArn
-var Filter_failureReason = &sFilter_failureReason
-var Filter_filterExpression = &sFilter_filterExpression
-var Filter_status = &sFilter_status
-
-var _FilterExpression = &s_FilterExpression
-
-var _Filters = &s_Filters
-var _Filters_member = &s_Filters_member
-
-var FilterSummary = &sFilterSummary
-var FilterSummary_name = &sFilterSummary_name
-var FilterSummary_filterArn = &sFilterSummary_filterArn
-var FilterSummary_creationDateTime = &sFilterSummary_creationDateTime
-var FilterSummary_lastUpdatedDateTime = &sFilterSummary_lastUpdatedDateTime
-var FilterSummary_datasetGroupArn = &sFilterSummary_datasetGroupArn
-var FilterSummary_failureReason = &sFilterSummary_failureReason
-var FilterSummary_status = &sFilterSummary_status
-
-var HPOConfig = &sHPOConfig
-var HPOConfig_hpoObjective = &sHPOConfig_hpoObjective
-var HPOConfig_hpoResourceConfig = &sHPOConfig_hpoResourceConfig
-var HPOConfig_algorithmHyperParameterRanges = &sHPOConfig_algorithmHyperParameterRanges
-
-var HPOObjective = &sHPOObjective
-var HPOObjective_type = &sHPOObjective_type
-var HPOObjective_metricName = &sHPOObjective_metricName
-var HPOObjective_metricRegex = &sHPOObjective_metricRegex
-
-var _HPOObjectiveType = &s_HPOObjectiveType
-
-var _HPOResource = &s_HPOResource
-
-var HPOResourceConfig = &sHPOResourceConfig
-var HPOResourceConfig_maxNumberOfTrainingJobs = &sHPOResourceConfig_maxNumberOfTrainingJobs
-var HPOResourceConfig_maxParallelTrainingJobs = &sHPOResourceConfig_maxParallelTrainingJobs
-
-var HyperParameterRanges = &sHyperParameterRanges
-var HyperParameterRanges_integerHyperParameterRanges = &sHyperParameterRanges_integerHyperParameterRanges
-var HyperParameterRanges_continuousHyperParameterRanges = &sHyperParameterRanges_continuousHyperParameterRanges
-var HyperParameterRanges_categoricalHyperParameterRanges = &sHyperParameterRanges_categoricalHyperParameterRanges
-
-var _HyperParameters = &s_HyperParameters
-var _HyperParameters_key = &s_HyperParameters_key
-var _HyperParameters_value = &s_HyperParameters_value
-
-var ImportMode = &sImportMode
-var ImportMode_FULL = &sImportMode_FULL
-var ImportMode_INCREMENTAL = &sImportMode_INCREMENTAL
-
-var _IncludedDatasetColumns = &s_IncludedDatasetColumns
-var _IncludedDatasetColumns_key = &s_IncludedDatasetColumns_key
-var _IncludedDatasetColumns_value = &s_IncludedDatasetColumns_value
-
-var IngestionMode = &sIngestionMode
-var IngestionMode_BULK = &sIngestionMode_BULK
-var IngestionMode_PUT = &sIngestionMode_PUT
-var IngestionMode_ALL = &sIngestionMode_ALL
-
-var _Integer = &s_Integer
-
-var IntegerHyperParameterRange = &sIntegerHyperParameterRange
-var IntegerHyperParameterRange_name = &sIntegerHyperParameterRange_name
-var IntegerHyperParameterRange_minValue = &sIntegerHyperParameterRange_minValue
-var IntegerHyperParameterRange_maxValue = &sIntegerHyperParameterRange_maxValue
-
-var _IntegerHyperParameterRanges = &s_IntegerHyperParameterRanges
-var _IntegerHyperParameterRanges_member = &s_IntegerHyperParameterRanges_member
-
-var _IntegerMaxValue = &s_IntegerMaxValue
-
-var _IntegerMinValue = &s_IntegerMinValue
-
-var InvalidInputException = &sInvalidInputException
-var InvalidInputException_message = &sInvalidInputException_message
-
-var InvalidNextTokenException = &sInvalidNextTokenException
-var InvalidNextTokenException_message = &sInvalidNextTokenException_message
-
-var _ItemAttribute = &s_ItemAttribute
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_message = &sLimitExceededException_message
-
-var _MaxResults = &s_MaxResults
-
-var MetricAttribute = &sMetricAttribute
-var MetricAttribute_eventType = &sMetricAttribute_eventType
-var MetricAttribute_metricName = &sMetricAttribute_metricName
-var MetricAttribute_expression = &sMetricAttribute_expression
-
-var _MetricAttributes = &s_MetricAttributes
-var _MetricAttributes_member = &s_MetricAttributes_member
-
-var _MetricAttributesNamesList = &s_MetricAttributesNamesList
-var _MetricAttributesNamesList_member = &s_MetricAttributesNamesList_member
-
-var MetricAttribution = &sMetricAttribution
-var MetricAttribution_name = &sMetricAttribution_name
-var MetricAttribution_metricAttributionArn = &sMetricAttribution_metricAttributionArn
-var MetricAttribution_datasetGroupArn = &sMetricAttribution_datasetGroupArn
-var MetricAttribution_metricsOutputConfig = &sMetricAttribution_metricsOutputConfig
-var MetricAttribution_status = &sMetricAttribution_status
-var MetricAttribution_creationDateTime = &sMetricAttribution_creationDateTime
-var MetricAttribution_lastUpdatedDateTime = &sMetricAttribution_lastUpdatedDateTime
-var MetricAttribution_failureReason = &sMetricAttribution_failureReason
-
-var MetricAttributionOutput = &sMetricAttributionOutput
-var MetricAttributionOutput_s3DataDestination = &sMetricAttributionOutput_s3DataDestination
-var MetricAttributionOutput_roleArn = &sMetricAttributionOutput_roleArn
-
-var _MetricAttributions = &s_MetricAttributions
-var _MetricAttributions_member = &s_MetricAttributions_member
-
-var MetricAttributionSummary = &sMetricAttributionSummary
-var MetricAttributionSummary_name = &sMetricAttributionSummary_name
-var MetricAttributionSummary_metricAttributionArn = &sMetricAttributionSummary_metricAttributionArn
-var MetricAttributionSummary_status = &sMetricAttributionSummary_status
-var MetricAttributionSummary_creationDateTime = &sMetricAttributionSummary_creationDateTime
-var MetricAttributionSummary_lastUpdatedDateTime = &sMetricAttributionSummary_lastUpdatedDateTime
-var MetricAttributionSummary_failureReason = &sMetricAttributionSummary_failureReason
-
-var _MetricExpression = &s_MetricExpression
-
-var _MetricName = &s_MetricName
-
-var _MetricRegex = &s_MetricRegex
-
-var _Metrics = &s_Metrics
-var _Metrics_key = &s_Metrics_key
-var _Metrics_value = &s_Metrics_value
-
-var _MetricValue = &s_MetricValue
-
-var _Name = &s_Name
-
-var _NextToken = &s_NextToken
-
-var _NumBatchResults = &s_NumBatchResults
-
-var ObjectiveSensitivity = &sObjectiveSensitivity
-var ObjectiveSensitivity_LOW = &sObjectiveSensitivity_LOW
-var ObjectiveSensitivity_MEDIUM = &sObjectiveSensitivity_MEDIUM
-var ObjectiveSensitivity_HIGH = &sObjectiveSensitivity_HIGH
-var ObjectiveSensitivity_OFF = &sObjectiveSensitivity_OFF
-
-var OptimizationObjective = &sOptimizationObjective
-var OptimizationObjective_itemAttribute = &sOptimizationObjective_itemAttribute
-var OptimizationObjective_objectiveSensitivity = &sOptimizationObjective_objectiveSensitivity
-
-var _ParameterName = &s_ParameterName
-
-var _ParameterValue = &s_ParameterValue
-
-var _PerformAutoML = &s_PerformAutoML
-
-var _PerformAutoTraining = &s_PerformAutoTraining
-
-var _PerformHPO = &s_PerformHPO
-
-var _PerformIncrementalUpdate = &s_PerformIncrementalUpdate
-
-var _RankingInfluence = &s_RankingInfluence
-var _RankingInfluence_key = &s_RankingInfluence_key
-var _RankingInfluence_value = &s_RankingInfluence_value
-
-var RankingInfluenceType = &sRankingInfluenceType
-var RankingInfluenceType_POPULARITY = &sRankingInfluenceType_POPULARITY
-var RankingInfluenceType_FRESHNESS = &sRankingInfluenceType_FRESHNESS
-
-var _RankingInfluenceWeight = &s_RankingInfluenceWeight
-
-var Recipe = &sRecipe
-var Recipe_name = &sRecipe_name
-var Recipe_recipeArn = &sRecipe_recipeArn
-var Recipe_algorithmArn = &sRecipe_algorithmArn
-var Recipe_featureTransformationArn = &sRecipe_featureTransformationArn
-var Recipe_status = &sRecipe_status
-var Recipe_description = &sRecipe_description
-var Recipe_creationDateTime = &sRecipe_creationDateTime
-var Recipe_recipeType = &sRecipe_recipeType
-var Recipe_lastUpdatedDateTime = &sRecipe_lastUpdatedDateTime
-
-var RecipeProvider = &sRecipeProvider
-var RecipeProvider_SERVICE = &sRecipeProvider_SERVICE
-
-var _Recipes = &s_Recipes
-var _Recipes_member = &s_Recipes_member
-
-var RecipeSummary = &sRecipeSummary
-var RecipeSummary_name = &sRecipeSummary_name
-var RecipeSummary_recipeArn = &sRecipeSummary_recipeArn
-var RecipeSummary_status = &sRecipeSummary_status
-var RecipeSummary_creationDateTime = &sRecipeSummary_creationDateTime
-var RecipeSummary_lastUpdatedDateTime = &sRecipeSummary_lastUpdatedDateTime
-var RecipeSummary_domain = &sRecipeSummary_domain
-
-var _RecipeType = &s_RecipeType
-
-var Recommender = &sRecommender
-var Recommender_recommenderArn = &sRecommender_recommenderArn
-var Recommender_datasetGroupArn = &sRecommender_datasetGroupArn
-var Recommender_name = &sRecommender_name
-var Recommender_recipeArn = &sRecommender_recipeArn
-var Recommender_recommenderConfig = &sRecommender_recommenderConfig
-var Recommender_creationDateTime = &sRecommender_creationDateTime
-var Recommender_lastUpdatedDateTime = &sRecommender_lastUpdatedDateTime
-var Recommender_status = &sRecommender_status
-var Recommender_failureReason = &sRecommender_failureReason
-var Recommender_latestRecommenderUpdate = &sRecommender_latestRecommenderUpdate
-var Recommender_modelMetrics = &sRecommender_modelMetrics
-
-var RecommenderConfig = &sRecommenderConfig
-var RecommenderConfig_itemExplorationConfig = &sRecommenderConfig_itemExplorationConfig
-var RecommenderConfig_minRecommendationRequestsPerSecond = &sRecommenderConfig_minRecommendationRequestsPerSecond
-var RecommenderConfig_trainingDataConfig = &sRecommenderConfig_trainingDataConfig
-var RecommenderConfig_enableMetadataWithRecommendations = &sRecommenderConfig_enableMetadataWithRecommendations
-
-var _Recommenders = &s_Recommenders
-var _Recommenders_member = &s_Recommenders_member
-
-var RecommenderSummary = &sRecommenderSummary
-var RecommenderSummary_name = &sRecommenderSummary_name
-var RecommenderSummary_recommenderArn = &sRecommenderSummary_recommenderArn
-var RecommenderSummary_datasetGroupArn = &sRecommenderSummary_datasetGroupArn
-var RecommenderSummary_recipeArn = &sRecommenderSummary_recipeArn
-var RecommenderSummary_recommenderConfig = &sRecommenderSummary_recommenderConfig
-var RecommenderSummary_status = &sRecommenderSummary_status
-var RecommenderSummary_creationDateTime = &sRecommenderSummary_creationDateTime
-var RecommenderSummary_lastUpdatedDateTime = &sRecommenderSummary_lastUpdatedDateTime
-
-var RecommenderUpdateSummary = &sRecommenderUpdateSummary
-var RecommenderUpdateSummary_recommenderConfig = &sRecommenderUpdateSummary_recommenderConfig
-var RecommenderUpdateSummary_creationDateTime = &sRecommenderUpdateSummary_creationDateTime
-var RecommenderUpdateSummary_lastUpdatedDateTime = &sRecommenderUpdateSummary_lastUpdatedDateTime
-var RecommenderUpdateSummary_status = &sRecommenderUpdateSummary_status
-var RecommenderUpdateSummary_failureReason = &sRecommenderUpdateSummary_failureReason
-
-var ResourceAlreadyExistsException = &sResourceAlreadyExistsException
-var ResourceAlreadyExistsException_message = &sResourceAlreadyExistsException_message
-
-var _ResourceConfig = &s_ResourceConfig
-var _ResourceConfig_key = &s_ResourceConfig_key
-var _ResourceConfig_value = &s_ResourceConfig_value
-
-var ResourceInUseException = &sResourceInUseException
-var ResourceInUseException_message = &sResourceInUseException_message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _RoleArn = &s_RoleArn
-
-var S3DataConfig = &sS3DataConfig
-var S3DataConfig_path = &sS3DataConfig_path
-var S3DataConfig_kmsKeyArn = &sS3DataConfig_kmsKeyArn
-
-var _S3Location = &s_S3Location
-
-var _SchedulingExpression = &s_SchedulingExpression
-
-var _Schemas = &s_Schemas
-var _Schemas_member = &s_Schemas_member
-
-var Solution = &sSolution
-var Solution_name = &sSolution_name
-var Solution_solutionArn = &sSolution_solutionArn
-var Solution_performHPO = &sSolution_performHPO
-var Solution_performAutoML = &sSolution_performAutoML
-var Solution_performAutoTraining = &sSolution_performAutoTraining
-var Solution_performIncrementalUpdate = &sSolution_performIncrementalUpdate
-var Solution_recipeArn = &sSolution_recipeArn
-var Solution_datasetGroupArn = &sSolution_datasetGroupArn
-var Solution_eventType = &sSolution_eventType
-var Solution_solutionConfig = &sSolution_solutionConfig
-var Solution_autoMLResult = &sSolution_autoMLResult
-var Solution_status = &sSolution_status
-var Solution_creationDateTime = &sSolution_creationDateTime
-var Solution_lastUpdatedDateTime = &sSolution_lastUpdatedDateTime
-var Solution_latestSolutionVersion = &sSolution_latestSolutionVersion
-var Solution_latestSolutionUpdate = &sSolution_latestSolutionUpdate
-
-var SolutionConfig = &sSolutionConfig
-var SolutionConfig_eventValueThreshold = &sSolutionConfig_eventValueThreshold
-var SolutionConfig_hpoConfig = &sSolutionConfig_hpoConfig
-var SolutionConfig_algorithmHyperParameters = &sSolutionConfig_algorithmHyperParameters
-var SolutionConfig_featureTransformationParameters = &sSolutionConfig_featureTransformationParameters
-var SolutionConfig_autoMLConfig = &sSolutionConfig_autoMLConfig
-var SolutionConfig_eventsConfig = &sSolutionConfig_eventsConfig
-var SolutionConfig_optimizationObjective = &sSolutionConfig_optimizationObjective
-var SolutionConfig_trainingDataConfig = &sSolutionConfig_trainingDataConfig
-var SolutionConfig_autoTrainingConfig = &sSolutionConfig_autoTrainingConfig
-
-var _Solutions = &s_Solutions
-var _Solutions_member = &s_Solutions_member
-
-var SolutionSummary = &sSolutionSummary
-var SolutionSummary_name = &sSolutionSummary_name
-var SolutionSummary_solutionArn = &sSolutionSummary_solutionArn
-var SolutionSummary_status = &sSolutionSummary_status
-var SolutionSummary_creationDateTime = &sSolutionSummary_creationDateTime
-var SolutionSummary_lastUpdatedDateTime = &sSolutionSummary_lastUpdatedDateTime
-var SolutionSummary_recipeArn = &sSolutionSummary_recipeArn
-
-var SolutionUpdateConfig = &sSolutionUpdateConfig
-var SolutionUpdateConfig_autoTrainingConfig = &sSolutionUpdateConfig_autoTrainingConfig
-var SolutionUpdateConfig_eventsConfig = &sSolutionUpdateConfig_eventsConfig
-
-var SolutionUpdateSummary = &sSolutionUpdateSummary
-var SolutionUpdateSummary_solutionUpdateConfig = &sSolutionUpdateSummary_solutionUpdateConfig
-var SolutionUpdateSummary_status = &sSolutionUpdateSummary_status
-var SolutionUpdateSummary_performAutoTraining = &sSolutionUpdateSummary_performAutoTraining
-var SolutionUpdateSummary_performIncrementalUpdate = &sSolutionUpdateSummary_performIncrementalUpdate
-var SolutionUpdateSummary_creationDateTime = &sSolutionUpdateSummary_creationDateTime
-var SolutionUpdateSummary_lastUpdatedDateTime = &sSolutionUpdateSummary_lastUpdatedDateTime
-var SolutionUpdateSummary_failureReason = &sSolutionUpdateSummary_failureReason
-
-var SolutionVersion = &sSolutionVersion
-var SolutionVersion_name = &sSolutionVersion_name
-var SolutionVersion_solutionVersionArn = &sSolutionVersion_solutionVersionArn
-var SolutionVersion_solutionArn = &sSolutionVersion_solutionArn
-var SolutionVersion_performHPO = &sSolutionVersion_performHPO
-var SolutionVersion_performAutoML = &sSolutionVersion_performAutoML
-var SolutionVersion_performIncrementalUpdate = &sSolutionVersion_performIncrementalUpdate
-var SolutionVersion_recipeArn = &sSolutionVersion_recipeArn
-var SolutionVersion_eventType = &sSolutionVersion_eventType
-var SolutionVersion_datasetGroupArn = &sSolutionVersion_datasetGroupArn
-var SolutionVersion_solutionConfig = &sSolutionVersion_solutionConfig
-var SolutionVersion_trainingHours = &sSolutionVersion_trainingHours
-var SolutionVersion_trainingMode = &sSolutionVersion_trainingMode
-var SolutionVersion_tunedHPOParams = &sSolutionVersion_tunedHPOParams
-var SolutionVersion_status = &sSolutionVersion_status
-var SolutionVersion_failureReason = &sSolutionVersion_failureReason
-var SolutionVersion_creationDateTime = &sSolutionVersion_creationDateTime
-var SolutionVersion_lastUpdatedDateTime = &sSolutionVersion_lastUpdatedDateTime
-var SolutionVersion_trainingType = &sSolutionVersion_trainingType
-
-var _SolutionVersions = &s_SolutionVersions
-var _SolutionVersions_member = &s_SolutionVersions_member
-
-var SolutionVersionSummary = &sSolutionVersionSummary
-var SolutionVersionSummary_solutionVersionArn = &sSolutionVersionSummary_solutionVersionArn
-var SolutionVersionSummary_status = &sSolutionVersionSummary_status
-var SolutionVersionSummary_trainingMode = &sSolutionVersionSummary_trainingMode
-var SolutionVersionSummary_trainingType = &sSolutionVersionSummary_trainingType
-var SolutionVersionSummary_creationDateTime = &sSolutionVersionSummary_creationDateTime
-var SolutionVersionSummary_lastUpdatedDateTime = &sSolutionVersionSummary_lastUpdatedDateTime
-var SolutionVersionSummary_failureReason = &sSolutionVersionSummary_failureReason
-
-var _Status = &s_Status
-
-var Tag = &sTag
-var Tag_tagKey = &sTag_tagKey
-var Tag_tagValue = &sTag_tagValue
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _Tags = &s_Tags
-var _Tags_member = &s_Tags_member
-
-var _TagValue = &s_TagValue
-
-var ThemeGenerationConfig = &sThemeGenerationConfig
-var ThemeGenerationConfig_fieldsForThemeGeneration = &sThemeGenerationConfig_fieldsForThemeGeneration
-
-var TooManyTagKeysException = &sTooManyTagKeysException
-var TooManyTagKeysException_message = &sTooManyTagKeysException_message
-
-var TooManyTagsException = &sTooManyTagsException
-var TooManyTagsException_message = &sTooManyTagsException_message
-
-var _TrackingId = &s_TrackingId
-
-var TrainingDataConfig = &sTrainingDataConfig
-var TrainingDataConfig_excludedDatasetColumns = &sTrainingDataConfig_excludedDatasetColumns
-var TrainingDataConfig_includedDatasetColumns = &sTrainingDataConfig_includedDatasetColumns
-
-var _TrainingHours = &s_TrainingHours
-
-var _TrainingInputMode = &s_TrainingInputMode
-
-var TrainingMode = &sTrainingMode
-var TrainingMode_FULL = &sTrainingMode_FULL
-var TrainingMode_UPDATE = &sTrainingMode_UPDATE
-var TrainingMode_AUTOTRAIN = &sTrainingMode_AUTOTRAIN
-
-var TrainingType = &sTrainingType
-var TrainingType_AUTOMATIC = &sTrainingType_AUTOMATIC
-var TrainingType_MANUAL = &sTrainingType_MANUAL
-
-var _TransactionsPerSecond = &s_TransactionsPerSecond
-
-var _Tunable = &s_Tunable
-
-var TunedHPOParams = &sTunedHPOParams
-var TunedHPOParams_algorithmHyperParameters = &sTunedHPOParams_algorithmHyperParameters
-
-var CreateBatchInferenceJobRequest = &sCreateBatchInferenceJobRequest
-var CreateBatchInferenceJobRequest_jobName = &sCreateBatchInferenceJobRequest_jobName
-var CreateBatchInferenceJobRequest_solutionVersionArn = &sCreateBatchInferenceJobRequest_solutionVersionArn
-var CreateBatchInferenceJobRequest_filterArn = &sCreateBatchInferenceJobRequest_filterArn
-var CreateBatchInferenceJobRequest_numResults = &sCreateBatchInferenceJobRequest_numResults
-var CreateBatchInferenceJobRequest_jobInput = &sCreateBatchInferenceJobRequest_jobInput
-var CreateBatchInferenceJobRequest_jobOutput = &sCreateBatchInferenceJobRequest_jobOutput
-var CreateBatchInferenceJobRequest_roleArn = &sCreateBatchInferenceJobRequest_roleArn
-var CreateBatchInferenceJobRequest_batchInferenceJobConfig = &sCreateBatchInferenceJobRequest_batchInferenceJobConfig
-var CreateBatchInferenceJobRequest_tags = &sCreateBatchInferenceJobRequest_tags
-var CreateBatchInferenceJobRequest_batchInferenceJobMode = &sCreateBatchInferenceJobRequest_batchInferenceJobMode
-var CreateBatchInferenceJobRequest_themeGenerationConfig = &sCreateBatchInferenceJobRequest_themeGenerationConfig
-
-var CreateBatchInferenceJobResponse = &sCreateBatchInferenceJobResponse
-var CreateBatchInferenceJobResponse_batchInferenceJobArn = &sCreateBatchInferenceJobResponse_batchInferenceJobArn
-
-var CreateBatchSegmentJobRequest = &sCreateBatchSegmentJobRequest
-var CreateBatchSegmentJobRequest_jobName = &sCreateBatchSegmentJobRequest_jobName
-var CreateBatchSegmentJobRequest_solutionVersionArn = &sCreateBatchSegmentJobRequest_solutionVersionArn
-var CreateBatchSegmentJobRequest_filterArn = &sCreateBatchSegmentJobRequest_filterArn
-var CreateBatchSegmentJobRequest_numResults = &sCreateBatchSegmentJobRequest_numResults
-var CreateBatchSegmentJobRequest_jobInput = &sCreateBatchSegmentJobRequest_jobInput
-var CreateBatchSegmentJobRequest_jobOutput = &sCreateBatchSegmentJobRequest_jobOutput
-var CreateBatchSegmentJobRequest_roleArn = &sCreateBatchSegmentJobRequest_roleArn
-var CreateBatchSegmentJobRequest_tags = &sCreateBatchSegmentJobRequest_tags
-
-var CreateBatchSegmentJobResponse = &sCreateBatchSegmentJobResponse
-var CreateBatchSegmentJobResponse_batchSegmentJobArn = &sCreateBatchSegmentJobResponse_batchSegmentJobArn
-
-var CreateCampaignRequest = &sCreateCampaignRequest
-var CreateCampaignRequest_name = &sCreateCampaignRequest_name
-var CreateCampaignRequest_solutionVersionArn = &sCreateCampaignRequest_solutionVersionArn
-var CreateCampaignRequest_minProvisionedTPS = &sCreateCampaignRequest_minProvisionedTPS
-var CreateCampaignRequest_campaignConfig = &sCreateCampaignRequest_campaignConfig
-var CreateCampaignRequest_tags = &sCreateCampaignRequest_tags
-
-var CreateCampaignResponse = &sCreateCampaignResponse
-var CreateCampaignResponse_campaignArn = &sCreateCampaignResponse_campaignArn
-
-var CreateDataDeletionJobRequest = &sCreateDataDeletionJobRequest
-var CreateDataDeletionJobRequest_jobName = &sCreateDataDeletionJobRequest_jobName
-var CreateDataDeletionJobRequest_datasetGroupArn = &sCreateDataDeletionJobRequest_datasetGroupArn
-var CreateDataDeletionJobRequest_dataSource = &sCreateDataDeletionJobRequest_dataSource
-var CreateDataDeletionJobRequest_roleArn = &sCreateDataDeletionJobRequest_roleArn
-var CreateDataDeletionJobRequest_tags = &sCreateDataDeletionJobRequest_tags
-
-var CreateDataDeletionJobResponse = &sCreateDataDeletionJobResponse
-var CreateDataDeletionJobResponse_dataDeletionJobArn = &sCreateDataDeletionJobResponse_dataDeletionJobArn
-
-var CreateDatasetExportJobRequest = &sCreateDatasetExportJobRequest
-var CreateDatasetExportJobRequest_jobName = &sCreateDatasetExportJobRequest_jobName
-var CreateDatasetExportJobRequest_datasetArn = &sCreateDatasetExportJobRequest_datasetArn
-var CreateDatasetExportJobRequest_ingestionMode = &sCreateDatasetExportJobRequest_ingestionMode
-var CreateDatasetExportJobRequest_roleArn = &sCreateDatasetExportJobRequest_roleArn
-var CreateDatasetExportJobRequest_jobOutput = &sCreateDatasetExportJobRequest_jobOutput
-var CreateDatasetExportJobRequest_tags = &sCreateDatasetExportJobRequest_tags
-
-var CreateDatasetExportJobResponse = &sCreateDatasetExportJobResponse
-var CreateDatasetExportJobResponse_datasetExportJobArn = &sCreateDatasetExportJobResponse_datasetExportJobArn
-
-var CreateDatasetGroupRequest = &sCreateDatasetGroupRequest
-var CreateDatasetGroupRequest_name = &sCreateDatasetGroupRequest_name
-var CreateDatasetGroupRequest_roleArn = &sCreateDatasetGroupRequest_roleArn
-var CreateDatasetGroupRequest_kmsKeyArn = &sCreateDatasetGroupRequest_kmsKeyArn
-var CreateDatasetGroupRequest_domain = &sCreateDatasetGroupRequest_domain
-var CreateDatasetGroupRequest_tags = &sCreateDatasetGroupRequest_tags
-
-var CreateDatasetGroupResponse = &sCreateDatasetGroupResponse
-var CreateDatasetGroupResponse_datasetGroupArn = &sCreateDatasetGroupResponse_datasetGroupArn
-var CreateDatasetGroupResponse_domain = &sCreateDatasetGroupResponse_domain
-
-var CreateDatasetImportJobRequest = &sCreateDatasetImportJobRequest
-var CreateDatasetImportJobRequest_jobName = &sCreateDatasetImportJobRequest_jobName
-var CreateDatasetImportJobRequest_datasetArn = &sCreateDatasetImportJobRequest_datasetArn
-var CreateDatasetImportJobRequest_dataSource = &sCreateDatasetImportJobRequest_dataSource
-var CreateDatasetImportJobRequest_roleArn = &sCreateDatasetImportJobRequest_roleArn
-var CreateDatasetImportJobRequest_tags = &sCreateDatasetImportJobRequest_tags
-var CreateDatasetImportJobRequest_importMode = &sCreateDatasetImportJobRequest_importMode
-var CreateDatasetImportJobRequest_publishAttributionMetricsToS3 = &sCreateDatasetImportJobRequest_publishAttributionMetricsToS3
-
-var CreateDatasetImportJobResponse = &sCreateDatasetImportJobResponse
-var CreateDatasetImportJobResponse_datasetImportJobArn = &sCreateDatasetImportJobResponse_datasetImportJobArn
-
-var CreateDatasetRequest = &sCreateDatasetRequest
-var CreateDatasetRequest_name = &sCreateDatasetRequest_name
-var CreateDatasetRequest_schemaArn = &sCreateDatasetRequest_schemaArn
-var CreateDatasetRequest_datasetGroupArn = &sCreateDatasetRequest_datasetGroupArn
-var CreateDatasetRequest_datasetType = &sCreateDatasetRequest_datasetType
-var CreateDatasetRequest_tags = &sCreateDatasetRequest_tags
-
-var CreateDatasetResponse = &sCreateDatasetResponse
-var CreateDatasetResponse_datasetArn = &sCreateDatasetResponse_datasetArn
-
-var CreateEventTrackerRequest = &sCreateEventTrackerRequest
-var CreateEventTrackerRequest_name = &sCreateEventTrackerRequest_name
-var CreateEventTrackerRequest_datasetGroupArn = &sCreateEventTrackerRequest_datasetGroupArn
-var CreateEventTrackerRequest_tags = &sCreateEventTrackerRequest_tags
-
-var CreateEventTrackerResponse = &sCreateEventTrackerResponse
-var CreateEventTrackerResponse_eventTrackerArn = &sCreateEventTrackerResponse_eventTrackerArn
-var CreateEventTrackerResponse_trackingId = &sCreateEventTrackerResponse_trackingId
-
-var CreateFilterRequest = &sCreateFilterRequest
-var CreateFilterRequest_name = &sCreateFilterRequest_name
-var CreateFilterRequest_datasetGroupArn = &sCreateFilterRequest_datasetGroupArn
-var CreateFilterRequest_filterExpression = &sCreateFilterRequest_filterExpression
-var CreateFilterRequest_tags = &sCreateFilterRequest_tags
-
-var CreateFilterResponse = &sCreateFilterResponse
-var CreateFilterResponse_filterArn = &sCreateFilterResponse_filterArn
-
-var CreateMetricAttributionRequest = &sCreateMetricAttributionRequest
-var CreateMetricAttributionRequest_name = &sCreateMetricAttributionRequest_name
-var CreateMetricAttributionRequest_datasetGroupArn = &sCreateMetricAttributionRequest_datasetGroupArn
-var CreateMetricAttributionRequest_metrics = &sCreateMetricAttributionRequest_metrics
-var CreateMetricAttributionRequest_metricsOutputConfig = &sCreateMetricAttributionRequest_metricsOutputConfig
-
-var CreateMetricAttributionResponse = &sCreateMetricAttributionResponse
-var CreateMetricAttributionResponse_metricAttributionArn = &sCreateMetricAttributionResponse_metricAttributionArn
-
-var CreateRecommenderRequest = &sCreateRecommenderRequest
-var CreateRecommenderRequest_name = &sCreateRecommenderRequest_name
-var CreateRecommenderRequest_datasetGroupArn = &sCreateRecommenderRequest_datasetGroupArn
-var CreateRecommenderRequest_recipeArn = &sCreateRecommenderRequest_recipeArn
-var CreateRecommenderRequest_recommenderConfig = &sCreateRecommenderRequest_recommenderConfig
-var CreateRecommenderRequest_tags = &sCreateRecommenderRequest_tags
-
-var CreateRecommenderResponse = &sCreateRecommenderResponse
-var CreateRecommenderResponse_recommenderArn = &sCreateRecommenderResponse_recommenderArn
-
-var CreateSchemaRequest = &sCreateSchemaRequest
-var CreateSchemaRequest_name = &sCreateSchemaRequest_name
-var CreateSchemaRequest_schema = &sCreateSchemaRequest_schema
-var CreateSchemaRequest_domain = &sCreateSchemaRequest_domain
-
-var CreateSchemaResponse = &sCreateSchemaResponse
-var CreateSchemaResponse_schemaArn = &sCreateSchemaResponse_schemaArn
-
-var CreateSolutionRequest = &sCreateSolutionRequest
-var CreateSolutionRequest_name = &sCreateSolutionRequest_name
-var CreateSolutionRequest_performHPO = &sCreateSolutionRequest_performHPO
-var CreateSolutionRequest_performAutoML = &sCreateSolutionRequest_performAutoML
-var CreateSolutionRequest_performAutoTraining = &sCreateSolutionRequest_performAutoTraining
-var CreateSolutionRequest_performIncrementalUpdate = &sCreateSolutionRequest_performIncrementalUpdate
-var CreateSolutionRequest_recipeArn = &sCreateSolutionRequest_recipeArn
-var CreateSolutionRequest_datasetGroupArn = &sCreateSolutionRequest_datasetGroupArn
-var CreateSolutionRequest_eventType = &sCreateSolutionRequest_eventType
-var CreateSolutionRequest_solutionConfig = &sCreateSolutionRequest_solutionConfig
-var CreateSolutionRequest_tags = &sCreateSolutionRequest_tags
-
-var CreateSolutionResponse = &sCreateSolutionResponse
-var CreateSolutionResponse_solutionArn = &sCreateSolutionResponse_solutionArn
-
-var CreateSolutionVersionRequest = &sCreateSolutionVersionRequest
-var CreateSolutionVersionRequest_name = &sCreateSolutionVersionRequest_name
-var CreateSolutionVersionRequest_solutionArn = &sCreateSolutionVersionRequest_solutionArn
-var CreateSolutionVersionRequest_trainingMode = &sCreateSolutionVersionRequest_trainingMode
-var CreateSolutionVersionRequest_tags = &sCreateSolutionVersionRequest_tags
-
-var CreateSolutionVersionResponse = &sCreateSolutionVersionResponse
-var CreateSolutionVersionResponse_solutionVersionArn = &sCreateSolutionVersionResponse_solutionVersionArn
-
-var DeleteCampaignRequest = &sDeleteCampaignRequest
-var DeleteCampaignRequest_campaignArn = &sDeleteCampaignRequest_campaignArn
-
-var DeleteDatasetGroupRequest = &sDeleteDatasetGroupRequest
-var DeleteDatasetGroupRequest_datasetGroupArn = &sDeleteDatasetGroupRequest_datasetGroupArn
-
-var DeleteDatasetRequest = &sDeleteDatasetRequest
-var DeleteDatasetRequest_datasetArn = &sDeleteDatasetRequest_datasetArn
-
-var DeleteEventTrackerRequest = &sDeleteEventTrackerRequest
-var DeleteEventTrackerRequest_eventTrackerArn = &sDeleteEventTrackerRequest_eventTrackerArn
-
-var DeleteFilterRequest = &sDeleteFilterRequest
-var DeleteFilterRequest_filterArn = &sDeleteFilterRequest_filterArn
-
-var DeleteMetricAttributionRequest = &sDeleteMetricAttributionRequest
-var DeleteMetricAttributionRequest_metricAttributionArn = &sDeleteMetricAttributionRequest_metricAttributionArn
-
-var DeleteRecommenderRequest = &sDeleteRecommenderRequest
-var DeleteRecommenderRequest_recommenderArn = &sDeleteRecommenderRequest_recommenderArn
-
-var DeleteSchemaRequest = &sDeleteSchemaRequest
-var DeleteSchemaRequest_schemaArn = &sDeleteSchemaRequest_schemaArn
-
-var DeleteSolutionRequest = &sDeleteSolutionRequest
-var DeleteSolutionRequest_solutionArn = &sDeleteSolutionRequest_solutionArn
-
-var DescribeAlgorithmRequest = &sDescribeAlgorithmRequest
-var DescribeAlgorithmRequest_algorithmArn = &sDescribeAlgorithmRequest_algorithmArn
-
-var DescribeAlgorithmResponse = &sDescribeAlgorithmResponse
-var DescribeAlgorithmResponse_algorithm = &sDescribeAlgorithmResponse_algorithm
-
-var DescribeBatchInferenceJobRequest = &sDescribeBatchInferenceJobRequest
-var DescribeBatchInferenceJobRequest_batchInferenceJobArn = &sDescribeBatchInferenceJobRequest_batchInferenceJobArn
-
-var DescribeBatchInferenceJobResponse = &sDescribeBatchInferenceJobResponse
-var DescribeBatchInferenceJobResponse_batchInferenceJob = &sDescribeBatchInferenceJobResponse_batchInferenceJob
-
-var DescribeBatchSegmentJobRequest = &sDescribeBatchSegmentJobRequest
-var DescribeBatchSegmentJobRequest_batchSegmentJobArn = &sDescribeBatchSegmentJobRequest_batchSegmentJobArn
-
-var DescribeBatchSegmentJobResponse = &sDescribeBatchSegmentJobResponse
-var DescribeBatchSegmentJobResponse_batchSegmentJob = &sDescribeBatchSegmentJobResponse_batchSegmentJob
-
-var DescribeCampaignRequest = &sDescribeCampaignRequest
-var DescribeCampaignRequest_campaignArn = &sDescribeCampaignRequest_campaignArn
-
-var DescribeCampaignResponse = &sDescribeCampaignResponse
-var DescribeCampaignResponse_campaign = &sDescribeCampaignResponse_campaign
-
-var DescribeDataDeletionJobRequest = &sDescribeDataDeletionJobRequest
-var DescribeDataDeletionJobRequest_dataDeletionJobArn = &sDescribeDataDeletionJobRequest_dataDeletionJobArn
-
-var DescribeDataDeletionJobResponse = &sDescribeDataDeletionJobResponse
-var DescribeDataDeletionJobResponse_dataDeletionJob = &sDescribeDataDeletionJobResponse_dataDeletionJob
-
-var DescribeDatasetExportJobRequest = &sDescribeDatasetExportJobRequest
-var DescribeDatasetExportJobRequest_datasetExportJobArn = &sDescribeDatasetExportJobRequest_datasetExportJobArn
-
-var DescribeDatasetExportJobResponse = &sDescribeDatasetExportJobResponse
-var DescribeDatasetExportJobResponse_datasetExportJob = &sDescribeDatasetExportJobResponse_datasetExportJob
-
-var DescribeDatasetGroupRequest = &sDescribeDatasetGroupRequest
-var DescribeDatasetGroupRequest_datasetGroupArn = &sDescribeDatasetGroupRequest_datasetGroupArn
-
-var DescribeDatasetGroupResponse = &sDescribeDatasetGroupResponse
-var DescribeDatasetGroupResponse_datasetGroup = &sDescribeDatasetGroupResponse_datasetGroup
-
-var DescribeDatasetImportJobRequest = &sDescribeDatasetImportJobRequest
-var DescribeDatasetImportJobRequest_datasetImportJobArn = &sDescribeDatasetImportJobRequest_datasetImportJobArn
-
-var DescribeDatasetImportJobResponse = &sDescribeDatasetImportJobResponse
-var DescribeDatasetImportJobResponse_datasetImportJob = &sDescribeDatasetImportJobResponse_datasetImportJob
-
-var DescribeDatasetRequest = &sDescribeDatasetRequest
-var DescribeDatasetRequest_datasetArn = &sDescribeDatasetRequest_datasetArn
-
-var DescribeDatasetResponse = &sDescribeDatasetResponse
-var DescribeDatasetResponse_dataset = &sDescribeDatasetResponse_dataset
-
-var DescribeEventTrackerRequest = &sDescribeEventTrackerRequest
-var DescribeEventTrackerRequest_eventTrackerArn = &sDescribeEventTrackerRequest_eventTrackerArn
-
-var DescribeEventTrackerResponse = &sDescribeEventTrackerResponse
-var DescribeEventTrackerResponse_eventTracker = &sDescribeEventTrackerResponse_eventTracker
-
-var DescribeFeatureTransformationRequest = &sDescribeFeatureTransformationRequest
-var DescribeFeatureTransformationRequest_featureTransformationArn = &sDescribeFeatureTransformationRequest_featureTransformationArn
-
-var DescribeFeatureTransformationResponse = &sDescribeFeatureTransformationResponse
-var DescribeFeatureTransformationResponse_featureTransformation = &sDescribeFeatureTransformationResponse_featureTransformation
-
-var DescribeFilterRequest = &sDescribeFilterRequest
-var DescribeFilterRequest_filterArn = &sDescribeFilterRequest_filterArn
-
-var DescribeFilterResponse = &sDescribeFilterResponse
-var DescribeFilterResponse_filter = &sDescribeFilterResponse_filter
-
-var DescribeMetricAttributionRequest = &sDescribeMetricAttributionRequest
-var DescribeMetricAttributionRequest_metricAttributionArn = &sDescribeMetricAttributionRequest_metricAttributionArn
-
-var DescribeMetricAttributionResponse = &sDescribeMetricAttributionResponse
-var DescribeMetricAttributionResponse_metricAttribution = &sDescribeMetricAttributionResponse_metricAttribution
-
-var DescribeRecipeRequest = &sDescribeRecipeRequest
-var DescribeRecipeRequest_recipeArn = &sDescribeRecipeRequest_recipeArn
-
-var DescribeRecipeResponse = &sDescribeRecipeResponse
-var DescribeRecipeResponse_recipe = &sDescribeRecipeResponse_recipe
-
-var DescribeRecommenderRequest = &sDescribeRecommenderRequest
-var DescribeRecommenderRequest_recommenderArn = &sDescribeRecommenderRequest_recommenderArn
-
-var DescribeRecommenderResponse = &sDescribeRecommenderResponse
-var DescribeRecommenderResponse_recommender = &sDescribeRecommenderResponse_recommender
-
-var DescribeSchemaRequest = &sDescribeSchemaRequest
-var DescribeSchemaRequest_schemaArn = &sDescribeSchemaRequest_schemaArn
-
-var DescribeSchemaResponse = &sDescribeSchemaResponse
-var DescribeSchemaResponse_schema = &sDescribeSchemaResponse_schema
-
-var DescribeSolutionRequest = &sDescribeSolutionRequest
-var DescribeSolutionRequest_solutionArn = &sDescribeSolutionRequest_solutionArn
-
-var DescribeSolutionResponse = &sDescribeSolutionResponse
-var DescribeSolutionResponse_solution = &sDescribeSolutionResponse_solution
-
-var DescribeSolutionVersionRequest = &sDescribeSolutionVersionRequest
-var DescribeSolutionVersionRequest_solutionVersionArn = &sDescribeSolutionVersionRequest_solutionVersionArn
-
-var DescribeSolutionVersionResponse = &sDescribeSolutionVersionResponse
-var DescribeSolutionVersionResponse_solutionVersion = &sDescribeSolutionVersionResponse_solutionVersion
-
-var GetSolutionMetricsRequest = &sGetSolutionMetricsRequest
-var GetSolutionMetricsRequest_solutionVersionArn = &sGetSolutionMetricsRequest_solutionVersionArn
-
-var GetSolutionMetricsResponse = &sGetSolutionMetricsResponse
-var GetSolutionMetricsResponse_solutionVersionArn = &sGetSolutionMetricsResponse_solutionVersionArn
-var GetSolutionMetricsResponse_metrics = &sGetSolutionMetricsResponse_metrics
-
-var ListBatchInferenceJobsRequest = &sListBatchInferenceJobsRequest
-var ListBatchInferenceJobsRequest_solutionVersionArn = &sListBatchInferenceJobsRequest_solutionVersionArn
-var ListBatchInferenceJobsRequest_nextToken = &sListBatchInferenceJobsRequest_nextToken
-var ListBatchInferenceJobsRequest_maxResults = &sListBatchInferenceJobsRequest_maxResults
-
-var ListBatchInferenceJobsResponse = &sListBatchInferenceJobsResponse
-var ListBatchInferenceJobsResponse_batchInferenceJobs = &sListBatchInferenceJobsResponse_batchInferenceJobs
-var ListBatchInferenceJobsResponse_nextToken = &sListBatchInferenceJobsResponse_nextToken
-
-var ListBatchSegmentJobsRequest = &sListBatchSegmentJobsRequest
-var ListBatchSegmentJobsRequest_solutionVersionArn = &sListBatchSegmentJobsRequest_solutionVersionArn
-var ListBatchSegmentJobsRequest_nextToken = &sListBatchSegmentJobsRequest_nextToken
-var ListBatchSegmentJobsRequest_maxResults = &sListBatchSegmentJobsRequest_maxResults
-
-var ListBatchSegmentJobsResponse = &sListBatchSegmentJobsResponse
-var ListBatchSegmentJobsResponse_batchSegmentJobs = &sListBatchSegmentJobsResponse_batchSegmentJobs
-var ListBatchSegmentJobsResponse_nextToken = &sListBatchSegmentJobsResponse_nextToken
-
-var ListCampaignsRequest = &sListCampaignsRequest
-var ListCampaignsRequest_solutionArn = &sListCampaignsRequest_solutionArn
-var ListCampaignsRequest_nextToken = &sListCampaignsRequest_nextToken
-var ListCampaignsRequest_maxResults = &sListCampaignsRequest_maxResults
-
-var ListCampaignsResponse = &sListCampaignsResponse
-var ListCampaignsResponse_campaigns = &sListCampaignsResponse_campaigns
-var ListCampaignsResponse_nextToken = &sListCampaignsResponse_nextToken
-
-var ListDataDeletionJobsRequest = &sListDataDeletionJobsRequest
-var ListDataDeletionJobsRequest_datasetGroupArn = &sListDataDeletionJobsRequest_datasetGroupArn
-var ListDataDeletionJobsRequest_nextToken = &sListDataDeletionJobsRequest_nextToken
-var ListDataDeletionJobsRequest_maxResults = &sListDataDeletionJobsRequest_maxResults
-
-var ListDataDeletionJobsResponse = &sListDataDeletionJobsResponse
-var ListDataDeletionJobsResponse_dataDeletionJobs = &sListDataDeletionJobsResponse_dataDeletionJobs
-var ListDataDeletionJobsResponse_nextToken = &sListDataDeletionJobsResponse_nextToken
-
-var ListDatasetExportJobsRequest = &sListDatasetExportJobsRequest
-var ListDatasetExportJobsRequest_datasetArn = &sListDatasetExportJobsRequest_datasetArn
-var ListDatasetExportJobsRequest_nextToken = &sListDatasetExportJobsRequest_nextToken
-var ListDatasetExportJobsRequest_maxResults = &sListDatasetExportJobsRequest_maxResults
-
-var ListDatasetExportJobsResponse = &sListDatasetExportJobsResponse
-var ListDatasetExportJobsResponse_datasetExportJobs = &sListDatasetExportJobsResponse_datasetExportJobs
-var ListDatasetExportJobsResponse_nextToken = &sListDatasetExportJobsResponse_nextToken
-
-var ListDatasetGroupsRequest = &sListDatasetGroupsRequest
-var ListDatasetGroupsRequest_nextToken = &sListDatasetGroupsRequest_nextToken
-var ListDatasetGroupsRequest_maxResults = &sListDatasetGroupsRequest_maxResults
-
-var ListDatasetGroupsResponse = &sListDatasetGroupsResponse
-var ListDatasetGroupsResponse_datasetGroups = &sListDatasetGroupsResponse_datasetGroups
-var ListDatasetGroupsResponse_nextToken = &sListDatasetGroupsResponse_nextToken
-
-var ListDatasetImportJobsRequest = &sListDatasetImportJobsRequest
-var ListDatasetImportJobsRequest_datasetArn = &sListDatasetImportJobsRequest_datasetArn
-var ListDatasetImportJobsRequest_nextToken = &sListDatasetImportJobsRequest_nextToken
-var ListDatasetImportJobsRequest_maxResults = &sListDatasetImportJobsRequest_maxResults
-
-var ListDatasetImportJobsResponse = &sListDatasetImportJobsResponse
-var ListDatasetImportJobsResponse_datasetImportJobs = &sListDatasetImportJobsResponse_datasetImportJobs
-var ListDatasetImportJobsResponse_nextToken = &sListDatasetImportJobsResponse_nextToken
-
-var ListDatasetsRequest = &sListDatasetsRequest
-var ListDatasetsRequest_datasetGroupArn = &sListDatasetsRequest_datasetGroupArn
-var ListDatasetsRequest_nextToken = &sListDatasetsRequest_nextToken
-var ListDatasetsRequest_maxResults = &sListDatasetsRequest_maxResults
-
-var ListDatasetsResponse = &sListDatasetsResponse
-var ListDatasetsResponse_datasets = &sListDatasetsResponse_datasets
-var ListDatasetsResponse_nextToken = &sListDatasetsResponse_nextToken
-
-var ListEventTrackersRequest = &sListEventTrackersRequest
-var ListEventTrackersRequest_datasetGroupArn = &sListEventTrackersRequest_datasetGroupArn
-var ListEventTrackersRequest_nextToken = &sListEventTrackersRequest_nextToken
-var ListEventTrackersRequest_maxResults = &sListEventTrackersRequest_maxResults
-
-var ListEventTrackersResponse = &sListEventTrackersResponse
-var ListEventTrackersResponse_eventTrackers = &sListEventTrackersResponse_eventTrackers
-var ListEventTrackersResponse_nextToken = &sListEventTrackersResponse_nextToken
-
-var ListFiltersRequest = &sListFiltersRequest
-var ListFiltersRequest_datasetGroupArn = &sListFiltersRequest_datasetGroupArn
-var ListFiltersRequest_nextToken = &sListFiltersRequest_nextToken
-var ListFiltersRequest_maxResults = &sListFiltersRequest_maxResults
-
-var ListFiltersResponse = &sListFiltersResponse
-var ListFiltersResponse_Filters = &sListFiltersResponse_Filters
-var ListFiltersResponse_nextToken = &sListFiltersResponse_nextToken
-
-var ListMetricAttributionMetricsRequest = &sListMetricAttributionMetricsRequest
-var ListMetricAttributionMetricsRequest_metricAttributionArn = &sListMetricAttributionMetricsRequest_metricAttributionArn
-var ListMetricAttributionMetricsRequest_nextToken = &sListMetricAttributionMetricsRequest_nextToken
-var ListMetricAttributionMetricsRequest_maxResults = &sListMetricAttributionMetricsRequest_maxResults
-
-var ListMetricAttributionMetricsResponse = &sListMetricAttributionMetricsResponse
-var ListMetricAttributionMetricsResponse_metrics = &sListMetricAttributionMetricsResponse_metrics
-var ListMetricAttributionMetricsResponse_nextToken = &sListMetricAttributionMetricsResponse_nextToken
-
-var ListMetricAttributionsRequest = &sListMetricAttributionsRequest
-var ListMetricAttributionsRequest_datasetGroupArn = &sListMetricAttributionsRequest_datasetGroupArn
-var ListMetricAttributionsRequest_nextToken = &sListMetricAttributionsRequest_nextToken
-var ListMetricAttributionsRequest_maxResults = &sListMetricAttributionsRequest_maxResults
-
-var ListMetricAttributionsResponse = &sListMetricAttributionsResponse
-var ListMetricAttributionsResponse_metricAttributions = &sListMetricAttributionsResponse_metricAttributions
-var ListMetricAttributionsResponse_nextToken = &sListMetricAttributionsResponse_nextToken
-
-var ListRecipesRequest = &sListRecipesRequest
-var ListRecipesRequest_recipeProvider = &sListRecipesRequest_recipeProvider
-var ListRecipesRequest_nextToken = &sListRecipesRequest_nextToken
-var ListRecipesRequest_maxResults = &sListRecipesRequest_maxResults
-var ListRecipesRequest_domain = &sListRecipesRequest_domain
-
-var ListRecipesResponse = &sListRecipesResponse
-var ListRecipesResponse_recipes = &sListRecipesResponse_recipes
-var ListRecipesResponse_nextToken = &sListRecipesResponse_nextToken
-
-var ListRecommendersRequest = &sListRecommendersRequest
-var ListRecommendersRequest_datasetGroupArn = &sListRecommendersRequest_datasetGroupArn
-var ListRecommendersRequest_nextToken = &sListRecommendersRequest_nextToken
-var ListRecommendersRequest_maxResults = &sListRecommendersRequest_maxResults
-
-var ListRecommendersResponse = &sListRecommendersResponse
-var ListRecommendersResponse_recommenders = &sListRecommendersResponse_recommenders
-var ListRecommendersResponse_nextToken = &sListRecommendersResponse_nextToken
-
-var ListSchemasRequest = &sListSchemasRequest
-var ListSchemasRequest_nextToken = &sListSchemasRequest_nextToken
-var ListSchemasRequest_maxResults = &sListSchemasRequest_maxResults
-
-var ListSchemasResponse = &sListSchemasResponse
-var ListSchemasResponse_schemas = &sListSchemasResponse_schemas
-var ListSchemasResponse_nextToken = &sListSchemasResponse_nextToken
-
-var ListSolutionsRequest = &sListSolutionsRequest
-var ListSolutionsRequest_datasetGroupArn = &sListSolutionsRequest_datasetGroupArn
-var ListSolutionsRequest_nextToken = &sListSolutionsRequest_nextToken
-var ListSolutionsRequest_maxResults = &sListSolutionsRequest_maxResults
-
-var ListSolutionsResponse = &sListSolutionsResponse
-var ListSolutionsResponse_solutions = &sListSolutionsResponse_solutions
-var ListSolutionsResponse_nextToken = &sListSolutionsResponse_nextToken
-
-var ListSolutionVersionsRequest = &sListSolutionVersionsRequest
-var ListSolutionVersionsRequest_solutionArn = &sListSolutionVersionsRequest_solutionArn
-var ListSolutionVersionsRequest_nextToken = &sListSolutionVersionsRequest_nextToken
-var ListSolutionVersionsRequest_maxResults = &sListSolutionVersionsRequest_maxResults
-
-var ListSolutionVersionsResponse = &sListSolutionVersionsResponse
-var ListSolutionVersionsResponse_solutionVersions = &sListSolutionVersionsResponse_solutionVersions
-var ListSolutionVersionsResponse_nextToken = &sListSolutionVersionsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var StartRecommenderRequest = &sStartRecommenderRequest
-var StartRecommenderRequest_recommenderArn = &sStartRecommenderRequest_recommenderArn
-
-var StartRecommenderResponse = &sStartRecommenderResponse
-var StartRecommenderResponse_recommenderArn = &sStartRecommenderResponse_recommenderArn
-
-var StopRecommenderRequest = &sStopRecommenderRequest
-var StopRecommenderRequest_recommenderArn = &sStopRecommenderRequest_recommenderArn
-
-var StopRecommenderResponse = &sStopRecommenderResponse
-var StopRecommenderResponse_recommenderArn = &sStopRecommenderResponse_recommenderArn
-
-var StopSolutionVersionCreationRequest = &sStopSolutionVersionCreationRequest
-var StopSolutionVersionCreationRequest_solutionVersionArn = &sStopSolutionVersionCreationRequest_solutionVersionArn
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateCampaignRequest = &sUpdateCampaignRequest
-var UpdateCampaignRequest_campaignArn = &sUpdateCampaignRequest_campaignArn
-var UpdateCampaignRequest_solutionVersionArn = &sUpdateCampaignRequest_solutionVersionArn
-var UpdateCampaignRequest_minProvisionedTPS = &sUpdateCampaignRequest_minProvisionedTPS
-var UpdateCampaignRequest_campaignConfig = &sUpdateCampaignRequest_campaignConfig
-
-var UpdateCampaignResponse = &sUpdateCampaignResponse
-var UpdateCampaignResponse_campaignArn = &sUpdateCampaignResponse_campaignArn
-
-var UpdateDatasetRequest = &sUpdateDatasetRequest
-var UpdateDatasetRequest_datasetArn = &sUpdateDatasetRequest_datasetArn
-var UpdateDatasetRequest_schemaArn = &sUpdateDatasetRequest_schemaArn
-
-var UpdateDatasetResponse = &sUpdateDatasetResponse
-var UpdateDatasetResponse_datasetArn = &sUpdateDatasetResponse_datasetArn
-
-var UpdateMetricAttributionRequest = &sUpdateMetricAttributionRequest
-var UpdateMetricAttributionRequest_addMetrics = &sUpdateMetricAttributionRequest_addMetrics
-var UpdateMetricAttributionRequest_removeMetrics = &sUpdateMetricAttributionRequest_removeMetrics
-var UpdateMetricAttributionRequest_metricsOutputConfig = &sUpdateMetricAttributionRequest_metricsOutputConfig
-var UpdateMetricAttributionRequest_metricAttributionArn = &sUpdateMetricAttributionRequest_metricAttributionArn
-
-var UpdateMetricAttributionResponse = &sUpdateMetricAttributionResponse
-var UpdateMetricAttributionResponse_metricAttributionArn = &sUpdateMetricAttributionResponse_metricAttributionArn
-
-var UpdateRecommenderRequest = &sUpdateRecommenderRequest
-var UpdateRecommenderRequest_recommenderArn = &sUpdateRecommenderRequest_recommenderArn
-var UpdateRecommenderRequest_recommenderConfig = &sUpdateRecommenderRequest_recommenderConfig
-
-var UpdateRecommenderResponse = &sUpdateRecommenderResponse
-var UpdateRecommenderResponse_recommenderArn = &sUpdateRecommenderResponse_recommenderArn
-
-var UpdateSolutionRequest = &sUpdateSolutionRequest
-var UpdateSolutionRequest_solutionArn = &sUpdateSolutionRequest_solutionArn
-var UpdateSolutionRequest_performAutoTraining = &sUpdateSolutionRequest_performAutoTraining
-var UpdateSolutionRequest_performIncrementalUpdate = &sUpdateSolutionRequest_performIncrementalUpdate
-var UpdateSolutionRequest_solutionUpdateConfig = &sUpdateSolutionRequest_solutionUpdateConfig
-
-var UpdateSolutionResponse = &sUpdateSolutionResponse
-var UpdateSolutionResponse_solutionArn = &sUpdateSolutionResponse_solutionArn
-
-var AmazonPersonalize = &smithy.ServiceSchema{Schema: &s_AmazonPersonalize, Version: "2018-05-22"}
+var sMnDt = s(&iMnDt, nil, nil, kO, &eMnDt)
+var sqa1q = s(&iqa1q, nil, nil, kO, &eqa1q)
+var sQ6MD = s(&iQ6MD, nil, nil, kO, &eQ6MD)
+var syxr8 = s(&iyxr8, nil, nil, kO, &eyxr8)
+var sFAbL = s(&iFAbL, nil, nil, kO, &eFAbL)
+var s8xnr = s(&i8xnr, nil, nil, kO, &e8xnr)
+var sj3Is = s(&ij3Is, nil, nil, kO, &ej3Is)
+var sZaCf = s(&iZaCf, nil, nil, kO, &eZaCf)
+var sIW3d = s(&iIW3d, nil, nil, kO, &eIW3d)
+var s1q90 = s(&i1q90, nil, nil, kO, &e1q90)
+var sb47D = s(&ib47D, nil, nil, kO, &eb47D)
+var sFb4u = s(&iFb4u, nil, nil, kO, &eFb4u)
+var swW2Z = s(&iwW2Z, nil, nil, kO, &ewW2Z)
+var ss9uI = s(&is9uI, nil, nil, kO, &es9uI)
+var srEit = s(&irEit, nil, nil, kO, &erEit)
+var sHJce = s(&iHJce, nil, nil, kO, &eHJce)
+var swXFO = s(&iwXFO, nil, nil, kO, &ewXFO)
+var sk0ct = s(&ik0ct, nil, nil, kO, &ek0ct)
+var sVijF = s(&iVijF, nil, nil, kO, &eVijF)
+var s1o1i = s(&i1o1i, nil, nil, kO, &e1o1i)
+var sYgFm = s(&iYgFm, nil, nil, kO, &eYgFm)
+var sbuH4 = s(&ibuH4, nil, nil, kO, &ebuH4)
+var slFuu = s(&ilFuu, nil, nil, kO, &elFuu)
+var sCCJq = s(&iCCJq, nil, nil, kO, &eCCJq)
+var sYQml = s(&iYQml, nil, nil, kO, &eYQml)
+var s0ldW = s(&i0ldW, nil, nil, kO, &e0ldW)
+var sotpl = s(&iotpl, nil, nil, kO, &eotpl)
+var sZ8jI = s(&iZ8jI, nil, nil, kO, &eZ8jI)
+var sUnmd = s(&iUnmd, nil, nil, kO, &eUnmd)
+var saShK = s(&iaShK, nil, nil, kO, &eaShK)
+var sxils = s(&ixils, nil, nil, kO, &exils)
+var stYnX = s(&itYnX, nil, nil, kO, &etYnX)
+var svsO0 = s(&ivsO0, nil, nil, kO, &evsO0)
+var strcA = s(&itrcA, nil, nil, kO, &etrcA)
+var s7DwW = s(&i7DwW, nil, nil, kO, &e7DwW)
+var s0ka7 = s(&i0ka7, nil, nil, kO, &e0ka7)
+var sFVJh = s(&iFVJh, nil, nil, kO, &eFVJh)
+var sHFur = s(&iHFur, nil, nil, kO, &eHFur)
+var sCjeh = s(&iCjeh, nil, nil, kO, &eCjeh)
+var sSKTl = s(&iSKTl, nil, nil, kO, &eSKTl)
+var soFpp = s(&ioFpp, nil, nil, kO, &eoFpp)
+var sPtDn = s(&iPtDn, nil, nil, kO, &ePtDn)
+var sAwg6 = s(&iAwg6, nil, nil, kO, &eAwg6)
+var ssmFJ = s(&ismFJ, nil, nil, kO, &esmFJ)
+var shunv = s(&ihunv, nil, nil, kO, &ehunv)
+var s5Wa2 = s(&i5Wa2, nil, nil, kO, &e5Wa2)
+var sXnxK = s(&iXnxK, nil, nil, kO, &eXnxK)
+var sRldR = s(&iRldR, nil, nil, kO, &eRldR)
+var szp2G = s(&izp2G, nil, nil, kO, &ezp2G)
+var sTZwI = s(&iTZwI, nil, nil, kO, &eTZwI)
+var sVarM = s(&iVarM, nil, nil, kO, &eVarM)
+var sIiwC = s(&iIiwC, nil, nil, kO, &eIiwC)
+var se1bA = s(&ie1bA, nil, nil, kO, &ee1bA)
+var sYE2s = s(&iYE2s, nil, nil, kO, &eYE2s)
+var sj3he = s(&ij3he, nil, nil, kO, &ej3he)
+var syOvr = s(&iyOvr, nil, nil, kO, &eyOvr)
+var sVLxJ = s(&iVLxJ, nil, nil, kO, &eVLxJ)
+var s2H7g = s(&i2H7g, nil, nil, kO, &e2H7g)
+var silMI = s(&iilMI, nil, nil, kO, &eilMI)
+var szZVo = s(&izZVo, nil, nil, kO, &ezZVo)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var slWmH = s(&ilWmH, nil, nil, kO, &elWmH)
+var somlB = s(&iomlB, nil, nil, kO, &eomlB)
+var sx5ym = s(&ix5ym, nil, nil, kO, &ex5ym)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sIiA3 = s(&iIiA3, nil, nil, kO, &eIiA3)
+var smbi9 = s(&imbi9, nil, nil, kO, &embi9)
+var szrES = s(&izrES, nil, nil, kO, &ezrES)
+var sLQi7 = s(&iLQi7, nil, nil, kO, &eLQi7)
+var s0dRE = s(&i0dRE, nil, nil, kO, &e0dRE)
+var sVvQL = s(&iVvQL, nil, nil, kV, &eVvQL)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var sE1p3 = s(&iE1p3, &mE1p3, nil, kT, &eE1p3)
+var sXFrD = f("name", &iLDAO, nil, nil, ks, &eXFrD)
+var sWy1I = f("algorithmArn", &ic9eP, nil, nil, ks, &eWy1I)
+var sk8A9 = f("algorithmImage", &iVYdW, &mVYdW, nil, kT, &ek8A9)
+var sfjB0 = f("defaultHyperParameters", &iO6Sd, &mO6Sd, nil, kM, &efjB0)
+var s39ma = f("defaultHyperParameterRanges", &iyVFE, &myVFE, nil, kT, &e39ma)
+var soukV = f("defaultResourceConfig", &icdk8, &mcdk8, nil, kM, &eoukV)
+var sf9Dg = f("trainingInputMode", &iQz2S, nil, nil, ks, &ef9Dg)
+var sPSZD = f("roleArn", &ic9eP, nil, nil, ks, &ePSZD)
+var sP78T = f("creationDateTime", &iLagr, nil, nil, kt, &eP78T)
+var siK2c = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eiK2c)
+var sVYdW = s(&iVYdW, &mVYdW, nil, kT, &eVYdW)
+var sqbXZ = f("name", &iLDAO, nil, nil, ks, &eqbXZ)
+var sY2iT = f("dockerURI", &i5zzC, nil, nil, ks, &eY2iT)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sz0F0 = s(&iz0F0, &mz0F0, nil, kL, &ez0F0)
+var sJcM8 = f("member", &ic9eP, nil, nil, ks, &eJcM8)
+var sUbua = s(&iUbua, &mUbua, nil, kT, &eUbua)
+var sr5hc = f("metricName", &itfSC, nil, nil, ks, &er5hc)
+var siJYW = f("recipeList", &iz0F0, &mz0F0, nil, kL, &eiJYW)
+var sKLCm = s(&iKLCm, &mKLCm, nil, kT, &eKLCm)
+var sKTjU = f("bestRecipeArn", &ic9eP, nil, nil, ks, &eKTjU)
+var sB4qR = s(&iB4qR, &mB4qR, nil, kT, &eB4qR)
+var shsXh = f("schedulingExpression", &ilS02, nil, nil, ks, &ehsXh)
+var sVGXm = s(&iVGXm, nil, nil, ks, &eVGXm)
+var sEmZI = s(&iEmZI, &mEmZI, nil, kT, &eEmZI)
+var s9mPW = f("jobName", &iLDAO, nil, nil, ks, &e9mPW)
+var svjDG = f("batchInferenceJobArn", &ic9eP, nil, nil, ks, &evjDG)
+var sz5pW = f("filterArn", &ic9eP, nil, nil, ks, &ez5pW)
+var s8cCf = f("failureReason", &i9PO8, nil, nil, ks, &e8cCf)
+var sGFhl = f("solutionVersionArn", &ic9eP, nil, nil, ks, &eGFhl)
+var sBBvD = f("numResults", &ioc4p, nil, nil, ki, &eBBvD)
+var sRBDn = f("jobInput", &ieuRS, &meuRS, nil, kT, &eRBDn)
+var sgA1f = f("jobOutput", &i6BA1, &m6BA1, nil, kT, &egA1f)
+var suRy3 = f("batchInferenceJobConfig", &iBlM9, &mBlM9, nil, kT, &euRy3)
+var spLYg = f("roleArn", &iRsV6, nil, nil, ks, &epLYg)
+var s7Sk8 = f("batchInferenceJobMode", &iUtMg, &mUtMg, nil, ke, &e7Sk8)
+var sJUPV = f("themeGenerationConfig", &iPcIv, &mPcIv, nil, kT, &eJUPV)
+var s4EOm = f("status", &iMUhg, nil, nil, ks, &e4EOm)
+var soSfh = f("creationDateTime", &iLagr, nil, nil, kt, &eoSfh)
+var sMTJB = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eMTJB)
+var sBlM9 = s(&iBlM9, &mBlM9, nil, kT, &eBlM9)
+var s30dD = f("itemExplorationConfig", &iO6Sd, &mO6Sd, nil, kM, &e30dD)
+var sHFQ3 = f("rankingInfluence", &iTwmY, &mTwmY, nil, kM, &eHFQ3)
+var seuRS = s(&ieuRS, &meuRS, nil, kT, &eeuRS)
+var soLz9 = f("s3DataSource", &iYWXU, &mYWXU, nil, kT, &eoLz9)
+var sUtMg = s(&iUtMg, &mUtMg, nil, ke, &eUtMg)
+var sXgg1 = f("BATCH_INFERENCE", &pUnit, nil, nil, kT, &eXgg1)
+var sbNdy = f("THEME_GENERATION", &pUnit, nil, nil, kT, &ebNdy)
+var s6BA1 = s(&i6BA1, &m6BA1, nil, kT, &e6BA1)
+var sKGjj = f("s3DataDestination", &iYWXU, &mYWXU, nil, kT, &eKGjj)
+var s5JnI = s(&i5JnI, &m5JnI, nil, kL, &e5JnI)
+var sCkfi = f("member", &ieJ0T, &meJ0T, nil, kT, &eCkfi)
+var seJ0T = s(&ieJ0T, &meJ0T, nil, kT, &eeJ0T)
+var szIxR = f("batchInferenceJobArn", &ic9eP, nil, nil, ks, &ezIxR)
+var syTZq = f("jobName", &iLDAO, nil, nil, ks, &eyTZq)
+var sRAym = f("status", &iMUhg, nil, nil, ks, &eRAym)
+var s0O87 = f("creationDateTime", &iLagr, nil, nil, kt, &e0O87)
+var swKVl = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &ewKVl)
+var s3SN4 = f("failureReason", &i9PO8, nil, nil, ks, &e3SN4)
+var shgOL = f("solutionVersionArn", &ic9eP, nil, nil, ks, &ehgOL)
+var s277Z = f("batchInferenceJobMode", &iUtMg, &mUtMg, nil, ke, &e277Z)
+var s1kyz = s(&i1kyz, &m1kyz, nil, kT, &e1kyz)
+var sxVwB = f("jobName", &iLDAO, nil, nil, ks, &exVwB)
+var sdDds = f("batchSegmentJobArn", &ic9eP, nil, nil, ks, &edDds)
+var slTKB = f("filterArn", &ic9eP, nil, nil, ks, &elTKB)
+var sHS06 = f("failureReason", &i9PO8, nil, nil, ks, &eHS06)
+var s5usg = f("solutionVersionArn", &ic9eP, nil, nil, ks, &e5usg)
+var sC6Jx = f("numResults", &ioc4p, nil, nil, ki, &eC6Jx)
+var s70aD = f("jobInput", &iG7ot, &mG7ot, nil, kT, &e70aD)
+var s65t2 = f("jobOutput", &inm7c, &mnm7c, nil, kT, &e65t2)
+var sowNy = f("roleArn", &iRsV6, nil, nil, ks, &eowNy)
+var s245z = f("status", &iMUhg, nil, nil, ks, &e245z)
+var sg3pO = f("creationDateTime", &iLagr, nil, nil, kt, &eg3pO)
+var sUbxd = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eUbxd)
+var sG7ot = s(&iG7ot, &mG7ot, nil, kT, &eG7ot)
+var sCPtI = f("s3DataSource", &iYWXU, &mYWXU, nil, kT, &eCPtI)
+var snm7c = s(&inm7c, &mnm7c, nil, kT, &enm7c)
+var s5C8j = f("s3DataDestination", &iYWXU, &mYWXU, nil, kT, &e5C8j)
+var s2hhD = s(&i2hhD, &m2hhD, nil, kL, &e2hhD)
+var syTDE = f("member", &itM7y, &mtM7y, nil, kT, &eyTDE)
+var stM7y = s(&itM7y, &mtM7y, nil, kT, &etM7y)
+var sYEuC = f("batchSegmentJobArn", &ic9eP, nil, nil, ks, &eYEuC)
+var sdHdB = f("jobName", &iLDAO, nil, nil, ks, &edHdB)
+var srvvT = f("status", &iMUhg, nil, nil, ks, &ervvT)
+var sx3lN = f("creationDateTime", &iLagr, nil, nil, kt, &ex3lN)
+var sxgue = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &exgue)
+var sXT3O = f("failureReason", &i9PO8, nil, nil, ks, &eXT3O)
+var sWlqn = f("solutionVersionArn", &ic9eP, nil, nil, ks, &eWlqn)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sdXlC = s(&idXlC, &mdXlC, nil, kT, &edXlC)
+var sH3K5 = f("name", &iLDAO, nil, nil, ks, &eH3K5)
+var srJoa = f("campaignArn", &ic9eP, nil, nil, ks, &erJoa)
+var shcDT = f("solutionVersionArn", &ic9eP, nil, nil, ks, &ehcDT)
+var syyXf = f("minProvisionedTPS", &irXy0, nil, nil, ki, &eyyXf)
+var so0qy = f("campaignConfig", &iN4dI, &mN4dI, nil, kT, &eo0qy)
+var sZEJa = f("status", &iMUhg, nil, nil, ks, &eZEJa)
+var s7VdM = f("failureReason", &i9PO8, nil, nil, ks, &e7VdM)
+var sduN4 = f("creationDateTime", &iLagr, nil, nil, kt, &eduN4)
+var sGnId = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eGnId)
+var sTwgu = f("latestCampaignUpdate", &iY9ks, &mY9ks, nil, kT, &eTwgu)
+var sN4dI = s(&iN4dI, &mN4dI, nil, kT, &eN4dI)
+var s53BY = f("itemExplorationConfig", &iO6Sd, &mO6Sd, nil, kM, &e53BY)
+var sR49c = f("enableMetadataWithRecommendations", &iQ92R, nil, nil, kz, &eR49c)
+var s8pGL = f("syncWithLatestSolutionVersion", &iQ92R, nil, nil, kz, &e8pGL)
+var sigZ0 = f("rankingInfluence", &iTwmY, &mTwmY, nil, kM, &eigZ0)
+var sPSrR = s(&iPSrR, &mPSrR, nil, kL, &ePSrR)
+var sArWT = f("member", &iQ7Et, &mQ7Et, nil, kT, &eArWT)
+var sQ7Et = s(&iQ7Et, &mQ7Et, nil, kT, &eQ7Et)
+var sAiBU = f("name", &iLDAO, nil, nil, ks, &eAiBU)
+var sdSSl = f("campaignArn", &ic9eP, nil, nil, ks, &edSSl)
+var shg9g = f("status", &iMUhg, nil, nil, ks, &ehg9g)
+var sn8oG = f("creationDateTime", &iLagr, nil, nil, kt, &en8oG)
+var s5iax = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &e5iax)
+var s7Vtl = f("failureReason", &i9PO8, nil, nil, ks, &e7Vtl)
+var sY9ks = s(&iY9ks, &mY9ks, nil, kT, &eY9ks)
+var smJ5p = f("solutionVersionArn", &ic9eP, nil, nil, ks, &emJ5p)
+var szfpg = f("minProvisionedTPS", &irXy0, nil, nil, ki, &ezfpg)
+var skbzw = f("campaignConfig", &iN4dI, &mN4dI, nil, kT, &ekbzw)
+var sU185 = f("status", &iMUhg, nil, nil, ks, &eU185)
+var s98J5 = f("failureReason", &i9PO8, nil, nil, ks, &e98J5)
+var syAsr = f("creationDateTime", &iLagr, nil, nil, kt, &eyAsr)
+var sZa5t = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eZa5t)
+var sBg4i = s(&iBg4i, &mBg4i, nil, kT, &eBg4i)
+var sRU1B = f("name", &i7vPC, nil, nil, ks, &eRU1B)
+var sUjpQ = f("values", &iIO8p, &mIO8p, nil, kL, &eUjpQ)
+var sHHXZ = s(&iHHXZ, &mHHXZ, nil, kL, &eHHXZ)
+var ser1V = f("member", &iBg4i, &mBg4i, nil, kT, &eer1V)
+var sA8xr = s(&iA8xr, nil, nil, ks, &eA8xr)
+var sIO8p = s(&iIO8p, &mIO8p, nil, kL, &eIO8p)
+var s4qeK = f("member", &iA8xr, nil, nil, ks, &e4qeK)
+var sNqph = s(&iNqph, nil, nil, ks, &eNqph)
+var sRe98 = s(&iRe98, &mRe98, nil, kL, &eRe98)
+var s3SLA = f("member", &iNqph, nil, nil, ks, &e3SLA)
+var s7hvy = s(&i7hvy, &m7hvy, nil, kT, &e7hvy)
+var sVtzb = f("name", &i7vPC, nil, nil, ks, &eVtzb)
+var spQmc = f("minValue", &iGN8J, nil, nil, kx, &epQmc)
+var sBWHE = f("maxValue", &idg4P, nil, nil, kx, &eBWHE)
+var sbxl6 = s(&ibxl6, &mbxl6, nil, kL, &ebxl6)
+var sHjR9 = f("member", &i7hvy, &m7hvy, nil, kT, &eHjR9)
+var sdg4P = s(&idg4P, nil, nil, kx, &edg4P)
+var sGN8J = s(&iGN8J, nil, nil, kx, &eGN8J)
+var szVhF = s(&izVhF, &mzVhF, nil, kT, &ezVhF)
+var swFr2 = f("jobName", &iLDAO, nil, nil, ks, &ewFr2)
+var sjqA1 = f("dataDeletionJobArn", &ic9eP, nil, nil, ks, &ejqA1)
+var sott6 = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eott6)
+var swDYx = f("dataSource", &iVaEN, &mVaEN, nil, kT, &ewDYx)
+var snMKI = f("roleArn", &iRsV6, nil, nil, ks, &enMKI)
+var shXSE = f("status", &iMUhg, nil, nil, ks, &ehXSE)
+var shJbk = f("numDeleted", &iaffA, nil, nil, ki, &ehJbk)
+var sWPI7 = f("creationDateTime", &iLagr, nil, nil, kt, &eWPI7)
+var sT54S = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eT54S)
+var sZKMK = f("failureReason", &i9PO8, nil, nil, ks, &eZKMK)
+var sPLVc = s(&iPLVc, &mPLVc, nil, kL, &ePLVc)
+var sIO8N = f("member", &i0gAI, &m0gAI, nil, kT, &eIO8N)
+var s0gAI = s(&i0gAI, &m0gAI, nil, kT, &e0gAI)
+var sBps1 = f("dataDeletionJobArn", &ic9eP, nil, nil, ks, &eBps1)
+var svKuT = f("datasetGroupArn", &ic9eP, nil, nil, ks, &evKuT)
+var sPqPh = f("jobName", &iLDAO, nil, nil, ks, &ePqPh)
+var saIXg = f("status", &iMUhg, nil, nil, ks, &eaIXg)
+var s88di = f("creationDateTime", &iLagr, nil, nil, kt, &e88di)
+var sjCp7 = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &ejCp7)
+var sm7Sk = f("failureReason", &i9PO8, nil, nil, ks, &em7Sk)
+var su0WY = s(&iu0WY, &mu0WY, nil, kT, &eu0WY)
+var sRjkO = f("name", &iLDAO, nil, nil, ks, &eRjkO)
+var sqH6i = f("datasetArn", &ic9eP, nil, nil, ks, &eqH6i)
+var suGxo = f("datasetGroupArn", &ic9eP, nil, nil, ks, &euGxo)
+var s04Ne = f("datasetType", &icUUN, nil, nil, ks, &e04Ne)
+var sYo3N = f("schemaArn", &ic9eP, nil, nil, ks, &eYo3N)
+var sUCUm = f("status", &iMUhg, nil, nil, ks, &eUCUm)
+var sGdDd = f("creationDateTime", &iLagr, nil, nil, kt, &eGdDd)
+var sVfl6 = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eVfl6)
+var sPCp3 = f("latestDatasetUpdate", &iVGCT, &mVGCT, nil, kT, &ePCp3)
+var s74nI = f("trackingId", &igWfg, nil, nil, ks, &e74nI)
+var ss2zy = s(&is2zy, &ms2zy, nil, kT, &es2zy)
+var sCby4 = f("jobName", &iLDAO, nil, nil, ks, &eCby4)
+var sMeqH = f("datasetExportJobArn", &ic9eP, nil, nil, ks, &eMeqH)
+var sRwxC = f("datasetArn", &ic9eP, nil, nil, ks, &eRwxC)
+var sZbxS = f("ingestionMode", &imEzL, &mmEzL, nil, ke, &eZbxS)
+var sxE1c = f("roleArn", &ic9eP, nil, nil, ks, &exE1c)
+var sD1d6 = f("status", &iMUhg, nil, nil, ks, &eD1d6)
+var s0unp = f("jobOutput", &i8S5p, &m8S5p, nil, kT, &e0unp)
+var s9l8i = f("creationDateTime", &iLagr, nil, nil, kt, &e9l8i)
+var sS3wu = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eS3wu)
+var sCBM6 = f("failureReason", &i9PO8, nil, nil, ks, &eCBM6)
+var s8S5p = s(&i8S5p, &m8S5p, nil, kT, &e8S5p)
+var syx2G = f("s3DataDestination", &iYWXU, &mYWXU, nil, kT, &eyx2G)
+var sXfqC = s(&iXfqC, &mXfqC, nil, kL, &eXfqC)
+var sy74d = f("member", &iRsAV, &mRsAV, nil, kT, &ey74d)
+var sRsAV = s(&iRsAV, &mRsAV, nil, kT, &eRsAV)
+var sfHFJ = f("datasetExportJobArn", &ic9eP, nil, nil, ks, &efHFJ)
+var sWrw0 = f("jobName", &iLDAO, nil, nil, ks, &eWrw0)
+var sud6T = f("status", &iMUhg, nil, nil, ks, &eud6T)
+var st72y = f("creationDateTime", &iLagr, nil, nil, kt, &et72y)
+var sx02J = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &ex02J)
+var seleI = f("failureReason", &i9PO8, nil, nil, ks, &eeleI)
+var sIePF = s(&iIePF, &mIePF, nil, kT, &eIePF)
+var s8Fmw = f("name", &iLDAO, nil, nil, ks, &e8Fmw)
+var spT0O = f("datasetGroupArn", &ic9eP, nil, nil, ks, &epT0O)
+var sep6Y = f("status", &iMUhg, nil, nil, ks, &eep6Y)
+var s4Q0C = f("roleArn", &iRsV6, nil, nil, ks, &e4Q0C)
+var spvt1 = f("kmsKeyArn", &iNyb9, nil, nil, ks, &epvt1)
+var sDgnW = f("creationDateTime", &iLagr, nil, nil, kt, &eDgnW)
+var s0daR = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &e0daR)
+var s6FHG = f("failureReason", &i9PO8, nil, nil, ks, &e6FHG)
+var sZzRk = f("domain", &itoh9, &mtoh9, nil, ke, &eZzRk)
+var sIRo3 = s(&iIRo3, &mIRo3, nil, kL, &eIRo3)
+var sIobw = f("member", &ingCo, &mngCo, nil, kT, &eIobw)
+var sngCo = s(&ingCo, &mngCo, nil, kT, &engCo)
+var sOV8P = f("name", &iLDAO, nil, nil, ks, &eOV8P)
+var siIxc = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eiIxc)
+var sNxWO = f("status", &iMUhg, nil, nil, ks, &eNxWO)
+var sO4q0 = f("creationDateTime", &iLagr, nil, nil, kt, &eO4q0)
+var s9x1F = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &e9x1F)
+var sQ7fb = f("failureReason", &i9PO8, nil, nil, ks, &eQ7fb)
+var sWEXm = f("domain", &itoh9, &mtoh9, nil, ke, &eWEXm)
+var s5sSM = s(&i5sSM, &m5sSM, nil, kT, &e5sSM)
+var sCtpw = f("jobName", &iLDAO, nil, nil, ks, &eCtpw)
+var sUchx = f("datasetImportJobArn", &ic9eP, nil, nil, ks, &eUchx)
+var smv72 = f("datasetArn", &ic9eP, nil, nil, ks, &emv72)
+var swskB = f("dataSource", &iVaEN, &mVaEN, nil, kT, &ewskB)
+var shy5G = f("roleArn", &ic9eP, nil, nil, ks, &ehy5G)
+var stYQL = f("status", &iMUhg, nil, nil, ks, &etYQL)
+var sheFG = f("creationDateTime", &iLagr, nil, nil, kt, &eheFG)
+var slPps = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &elPps)
+var sV2oe = f("failureReason", &i9PO8, nil, nil, ks, &eV2oe)
+var swoNq = f("importMode", &iXKZx, &mXKZx, nil, ke, &ewoNq)
+var sulpw = f("publishAttributionMetricsToS3", &iQ92R, nil, nil, kz, &eulpw)
+var sgdT1 = s(&igdT1, &mgdT1, nil, kL, &egdT1)
+var smfq3 = f("member", &iJh88, &mJh88, nil, kT, &emfq3)
+var sJh88 = s(&iJh88, &mJh88, nil, kT, &eJh88)
+var sCbwV = f("datasetImportJobArn", &ic9eP, nil, nil, ks, &eCbwV)
+var sCMyM = f("jobName", &iLDAO, nil, nil, ks, &eCMyM)
+var sCEz7 = f("status", &iMUhg, nil, nil, ks, &eCEz7)
+var stWd8 = f("creationDateTime", &iLagr, nil, nil, kt, &etWd8)
+var sHwYA = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eHwYA)
+var sG0Ql = f("failureReason", &i9PO8, nil, nil, ks, &eG0Ql)
+var sGiK1 = f("importMode", &iXKZx, &mXKZx, nil, ke, &eGiK1)
+var sy1zt = s(&iy1zt, &my1zt, nil, kL, &ey1zt)
+var sLGe9 = f("member", &i5Xbx, &m5Xbx, nil, kT, &eLGe9)
+var stbEu = s(&itbEu, &mtbEu, nil, kT, &etbEu)
+var soItY = f("name", &iLDAO, nil, nil, ks, &eoItY)
+var swG9d = f("schemaArn", &ic9eP, nil, nil, ks, &ewG9d)
+var s3o3w = f("schema", &iVGXm, nil, nil, ks, &e3o3w)
+var soDYQ = f("creationDateTime", &iLagr, nil, nil, kt, &eoDYQ)
+var s2Cu0 = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &e2Cu0)
+var sw6Hy = f("domain", &itoh9, &mtoh9, nil, ke, &ew6Hy)
+var ssD5z = s(&isD5z, &msD5z, nil, kT, &esD5z)
+var sGBpN = f("name", &iLDAO, nil, nil, ks, &eGBpN)
+var seIqx = f("schemaArn", &ic9eP, nil, nil, ks, &eeIqx)
+var seYK1 = f("creationDateTime", &iLagr, nil, nil, kt, &eeYK1)
+var s7e8e = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &e7e8e)
+var sfyBi = f("domain", &itoh9, &mtoh9, nil, ke, &efyBi)
+var s5Xbx = s(&i5Xbx, &m5Xbx, nil, kT, &e5Xbx)
+var sMxcX = f("name", &iLDAO, nil, nil, ks, &eMxcX)
+var srGnR = f("datasetArn", &ic9eP, nil, nil, ks, &erGnR)
+var s3D12 = f("datasetType", &icUUN, nil, nil, ks, &e3D12)
+var sbeFl = f("status", &iMUhg, nil, nil, ks, &ebeFl)
+var syURd = f("creationDateTime", &iLagr, nil, nil, kt, &eyURd)
+var sFHPa = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eFHPa)
+var scUUN = s(&icUUN, nil, nil, ks, &ecUUN)
+var sVGCT = s(&iVGCT, &mVGCT, nil, kT, &eVGCT)
+var sgY2B = f("schemaArn", &ic9eP, nil, nil, ks, &egY2B)
+var sNc4l = f("status", &iMUhg, nil, nil, ks, &eNc4l)
+var sC2G5 = f("failureReason", &i9PO8, nil, nil, ks, &eC2G5)
+var s3ybo = f("creationDateTime", &iLagr, nil, nil, kt, &e3ybo)
+var sPLw1 = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &ePLw1)
+var sVaEN = s(&iVaEN, &mVaEN, nil, kT, &eVaEN)
+var sIR75 = f("dataLocation", &iJu0v, nil, nil, ks, &eIR75)
+var sLagr = s(&iLagr, nil, nil, kt, &eLagr)
+var s7ywX = s(&i7ywX, &m7ywX, nil, kT, &e7ywX)
+var sVnsd = f("name", &i7vPC, nil, nil, ks, &eVnsd)
+var sYzqI = f("values", &iIO8p, &mIO8p, nil, kL, &eYzqI)
+var se0Ig = f("isTunable", &iJAFL, nil, nil, kz, &ee0Ig)
+var sKPBo = s(&iKPBo, &mKPBo, nil, kL, &eKPBo)
+var sCsCb = f("member", &i7ywX, &m7ywX, nil, kT, &eCsCb)
+var sqJJ6 = s(&iqJJ6, &mqJJ6, nil, kT, &eqJJ6)
+var sGrdz = f("name", &i7vPC, nil, nil, ks, &eGrdz)
+var sYv93 = f("minValue", &iGN8J, nil, nil, kx, &eYv93)
+var sxF9W = f("maxValue", &idg4P, nil, nil, kx, &exF9W)
+var s0rbX = f("isTunable", &iJAFL, nil, nil, kz, &e0rbX)
+var sWBVn = s(&iWBVn, &mWBVn, nil, kL, &eWBVn)
+var sT4oS = f("member", &iqJJ6, &mqJJ6, nil, kT, &eT4oS)
+var syVFE = s(&iyVFE, &myVFE, nil, kT, &eyVFE)
+var sII8x = f("integerHyperParameterRanges", &iPHPm, &mPHPm, nil, kL, &eII8x)
+var sKWro = f("continuousHyperParameterRanges", &iWBVn, &mWBVn, nil, kL, &eKWro)
+var sMxSk = f("categoricalHyperParameterRanges", &iKPBo, &mKPBo, nil, kL, &eMxSk)
+var s8biM = s(&i8biM, &m8biM, nil, kT, &e8biM)
+var sKk71 = f("name", &i7vPC, nil, nil, ks, &eKk71)
+var sP1yX = f("minValue", &ifDKi, nil, nil, ki, &eP1yX)
+var snLjM = f("maxValue", &ivAhu, nil, nil, ki, &enLjM)
+var s9DQU = f("isTunable", &iJAFL, nil, nil, kz, &e9DQU)
+var sPHPm = s(&iPHPm, &mPHPm, nil, kL, &ePHPm)
+var sugLI = f("member", &i8biM, &m8biM, nil, kT, &eugLI)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var s5zzC = s(&i5zzC, nil, nil, ks, &e5zzC)
+var stoh9 = s(&itoh9, &mtoh9, nil, ke, &etoh9)
+var sL1iC = f("ECOMMERCE", &pUnit, nil, nil, kT, &eL1iC)
+var sx37O = f("VIDEO_ON_DEMAND", &pUnit, nil, nil, kT, &ex37O)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sf4O3 = s(&if4O3, &mf4O3, nil, kT, &ef4O3)
+var stuZt = f("eventType", &iCB9J, nil, nil, ks, &etuZt)
+var sT5gM = f("eventValueThreshold", &iFmwa, nil, nil, kx, &eT5gM)
+var sy91d = f("weight", &ibkaB, nil, nil, kx, &ey91d)
+var sKCgE = s(&iKCgE, &mKCgE, nil, kL, &eKCgE)
+var sm7N4 = f("member", &if4O3, &mf4O3, nil, kT, &em7N4)
+var smtjk = s(&imtjk, &mmtjk, nil, kT, &emtjk)
+var sYkAy = f("eventParametersList", &iKCgE, &mKCgE, nil, kL, &eYkAy)
+var sST3j = s(&iST3j, &mST3j, nil, kT, &eST3j)
+var sKl2N = f("name", &iLDAO, nil, nil, ks, &eKl2N)
+var ssv6L = f("eventTrackerArn", &ic9eP, nil, nil, ks, &esv6L)
+var sU6Eb = f("accountId", &iB6R6, nil, nil, ks, &eU6Eb)
+var soSlw = f("trackingId", &igWfg, nil, nil, ks, &eoSlw)
+var sLdiU = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eLdiU)
+var sXza7 = f("status", &iMUhg, nil, nil, ks, &eXza7)
+var syGvT = f("creationDateTime", &iLagr, nil, nil, kt, &eyGvT)
+var sFIEh = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eFIEh)
+var sYHOh = s(&iYHOh, &mYHOh, nil, kL, &eYHOh)
+var sfOU9 = f("member", &ie7Lp, &me7Lp, nil, kT, &efOU9)
+var se7Lp = s(&ie7Lp, &me7Lp, nil, kT, &ee7Lp)
+var sgTra = f("name", &iLDAO, nil, nil, ks, &egTra)
+var sjYFl = f("eventTrackerArn", &ic9eP, nil, nil, ks, &ejYFl)
+var sa0nu = f("status", &iMUhg, nil, nil, ks, &ea0nu)
+var sAXjW = f("creationDateTime", &iLagr, nil, nil, kt, &eAXjW)
+var sHGnH = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eHGnH)
+var sCB9J = s(&iCB9J, nil, nil, ks, &eCB9J)
+var sFmwa = s(&iFmwa, nil, nil, kx, &eFmwa)
+var sbkaB = s(&ibkaB, nil, nil, kx, &ebkaB)
+var sXAve = s(&iXAve, nil, nil, ks, &eXAve)
+var syzxf = s(&iyzxf, &myzxf, nil, kM, &eyzxf)
+var sv4sO = f("key", &icUUN, nil, nil, ks, &ev4sO)
+var sLf8U = f("value", &iRe98, &mRe98, nil, kL, &eLf8U)
+var s9PO8 = s(&i9PO8, nil, nil, ks, &e9PO8)
+var sVamb = s(&iVamb, &mVamb, nil, kT, &eVamb)
+var sna0f = f("name", &iLDAO, nil, nil, ks, &ena0f)
+var sCwQS = f("featureTransformationArn", &ic9eP, nil, nil, ks, &eCwQS)
+var sj6L6 = f("defaultParameters", &iwoVX, &mwoVX, nil, kM, &ej6L6)
+var sTPFo = f("creationDateTime", &iLagr, nil, nil, kt, &eTPFo)
+var s4kfa = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &e4kfa)
+var sDWWX = f("status", &iMUhg, nil, nil, ks, &eDWWX)
+var s4v5d = s(&i4v5d, &m4v5d, nil, kM, &e4v5d)
+var ssQ65 = f("key", &i7vPC, nil, nil, ks, &esQ65)
+var soeM4 = f("value", &iKiVK, nil, nil, ks, &eoeM4)
+var swoVX = s(&iwoVX, &mwoVX, nil, kM, &ewoVX)
+var s3ily = f("key", &i7vPC, nil, nil, ks, &e3ily)
+var setqP = f("value", &iKiVK, nil, nil, ks, &eetqP)
+var so42K = s(&io42K, &mo42K, nil, kT, &eo42K)
+var sJKqO = f("itemName", &iNqph, nil, nil, ks, &eJKqO)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var s8uYa = f("name", &iLDAO, nil, nil, ks, &e8uYa)
+var stJ8t = f("filterArn", &ic9eP, nil, nil, ks, &etJ8t)
+var syehm = f("creationDateTime", &iLagr, nil, nil, kt, &eyehm)
+var sr4zw = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &er4zw)
+var sk82i = f("datasetGroupArn", &ic9eP, nil, nil, ks, &ek82i)
+var sBe0d = f("failureReason", &i9PO8, nil, nil, ks, &eBe0d)
+var sTnwM = f("filterExpression", &im3QR, nil, &t1, ks, &eTnwM)
+var stBbr = f("status", &iMUhg, nil, nil, ks, &etBbr)
+var sm3QR = s(&im3QR, nil, &t2, ks, &em3QR)
+var s0Bz0 = s(&i0Bz0, &m0Bz0, nil, kL, &e0Bz0)
+var sCgzy = f("member", &iMX7M, &mMX7M, nil, kT, &eCgzy)
+var sMX7M = s(&iMX7M, &mMX7M, nil, kT, &eMX7M)
+var s4W7T = f("name", &iLDAO, nil, nil, ks, &e4W7T)
+var shm1h = f("filterArn", &ic9eP, nil, nil, ks, &ehm1h)
+var sfiJK = f("creationDateTime", &iLagr, nil, nil, kt, &efiJK)
+var sV1zE = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eV1zE)
+var sEkSa = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eEkSa)
+var s1LJB = f("failureReason", &i9PO8, nil, nil, ks, &e1LJB)
+var sXRqm = f("status", &iMUhg, nil, nil, ks, &eXRqm)
+var s7tzx = s(&i7tzx, &m7tzx, nil, kT, &e7tzx)
+var sXsnf = f("hpoObjective", &iZzAC, &mZzAC, nil, kT, &eXsnf)
+var sBsjQ = f("hpoResourceConfig", &iQ0vN, &mQ0vN, nil, kT, &eBsjQ)
+var sVnJV = f("algorithmHyperParameterRanges", &ii0Ln, &mi0Ln, nil, kT, &eVnJV)
+var sZzAC = s(&iZzAC, &mZzAC, nil, kT, &eZzAC)
+var shd1K = f("type", &iklr0, nil, nil, ks, &ehd1K)
+var s65PU = f("metricName", &itfSC, nil, nil, ks, &e65PU)
+var sVWJ1 = f("metricRegex", &iC9ih, nil, nil, ks, &eVWJ1)
+var sklr0 = s(&iklr0, nil, nil, ks, &eklr0)
+var sHUXM = s(&iHUXM, nil, nil, ks, &eHUXM)
+var sQ0vN = s(&iQ0vN, &mQ0vN, nil, kT, &eQ0vN)
+var scTaK = f("maxNumberOfTrainingJobs", &iHUXM, nil, nil, ks, &ecTaK)
+var sKTdO = f("maxParallelTrainingJobs", &iHUXM, nil, nil, ks, &eKTdO)
+var si0Ln = s(&ii0Ln, &mi0Ln, nil, kT, &ei0Ln)
+var se0BV = f("integerHyperParameterRanges", &iEzGZ, &mEzGZ, nil, kL, &ee0BV)
+var senIU = f("continuousHyperParameterRanges", &ibxl6, &mbxl6, nil, kL, &eenIU)
+var s5YMO = f("categoricalHyperParameterRanges", &iHHXZ, &mHHXZ, nil, kL, &e5YMO)
+var sO6Sd = s(&iO6Sd, &mO6Sd, nil, kM, &eO6Sd)
+var sQ0LM = f("key", &i7vPC, nil, nil, ks, &eQ0LM)
+var srLsw = f("value", &iKiVK, nil, nil, ks, &erLsw)
+var sXKZx = s(&iXKZx, &mXKZx, nil, ke, &eXKZx)
+var s5cNI = f("FULL", &pUnit, nil, nil, kT, &e5cNI)
+var se28s = f("INCREMENTAL", &pUnit, nil, nil, kT, &ee28s)
+var sukIl = s(&iukIl, &mukIl, nil, kM, &eukIl)
+var sAX9S = f("key", &icUUN, nil, nil, ks, &eAX9S)
+var sAYiA = f("value", &iRe98, &mRe98, nil, kL, &eAYiA)
+var smEzL = s(&imEzL, &mmEzL, nil, ke, &emEzL)
+var s2GE3 = f("BULK", &pUnit, nil, nil, kT, &e2GE3)
+var sN5tQ = f("PUT", &pUnit, nil, nil, kT, &eN5tQ)
+var smOAc = f("ALL", &pUnit, nil, nil, kT, &emOAc)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sBRfK = s(&iBRfK, &mBRfK, nil, kT, &eBRfK)
+var sOWZK = f("name", &i7vPC, nil, nil, ks, &eOWZK)
+var s0JFy = f("minValue", &ifDKi, nil, nil, ki, &e0JFy)
+var smIPk = f("maxValue", &ivAhu, nil, nil, ki, &emIPk)
+var sEzGZ = s(&iEzGZ, &mEzGZ, nil, kL, &eEzGZ)
+var sJeeF = f("member", &iBRfK, &mBRfK, nil, kT, &eJeeF)
+var svAhu = s(&ivAhu, nil, nil, ki, &evAhu)
+var sfDKi = s(&ifDKi, nil, nil, ki, &efDKi)
+var sHciu = s(&iHciu, &mHciu, &t3, kT, &eHciu)
+var stWCw = f("message", &iuPT3, nil, nil, ks, &etWCw)
+var s5b4x = s(&i5b4x, &m5b4x, &t3, kT, &e5b4x)
+var slbzb = f("message", &iuPT3, nil, nil, ks, &elbzb)
+var sAIlk = s(&iAIlk, nil, nil, ks, &eAIlk)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var seC8n = s(&ieC8n, &meC8n, &t4, kT, &eeC8n)
+var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sopjz = s(&iopjz, &mopjz, nil, kT, &eopjz)
+var sUzRR = f("eventType", &iCB9J, nil, nil, ks, &eUzRR)
+var sqsRb = f("metricName", &itfSC, nil, nil, ks, &eqsRb)
+var sHaIp = f("expression", &ibXU7, nil, nil, ks, &eHaIp)
+var sayiB = s(&iayiB, &mayiB, nil, kL, &eayiB)
+var s9BG0 = f("member", &iopjz, &mopjz, nil, kT, &e9BG0)
+var sTrza = s(&iTrza, &mTrza, nil, kL, &eTrza)
+var sj5bL = f("member", &itfSC, nil, nil, ks, &ej5bL)
+var sEuSW = s(&iEuSW, &mEuSW, nil, kT, &eEuSW)
+var sjdpY = f("name", &iLDAO, nil, nil, ks, &ejdpY)
+var s3zop = f("metricAttributionArn", &ic9eP, nil, nil, ks, &e3zop)
+var sQZYP = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eQZYP)
+var shsyT = f("metricsOutputConfig", &iqDAP, &mqDAP, nil, kT, &ehsyT)
+var suwct = f("status", &iMUhg, nil, nil, ks, &euwct)
+var stdCh = f("creationDateTime", &iLagr, nil, nil, kt, &etdCh)
+var sbAmq = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &ebAmq)
+var s3uqk = f("failureReason", &i9PO8, nil, nil, ks, &e3uqk)
+var sqDAP = s(&iqDAP, &mqDAP, nil, kT, &eqDAP)
+var sZaSU = f("s3DataDestination", &iYWXU, &mYWXU, nil, kT, &eZaSU)
+var sPyRP = f("roleArn", &iRsV6, nil, nil, ks, &ePyRP)
+var sAtDD = s(&iAtDD, &mAtDD, nil, kL, &eAtDD)
+var shAaR = f("member", &iSuJi, &mSuJi, nil, kT, &ehAaR)
+var sSuJi = s(&iSuJi, &mSuJi, nil, kT, &eSuJi)
+var sAfe9 = f("name", &iLDAO, nil, nil, ks, &eAfe9)
+var szubw = f("metricAttributionArn", &ic9eP, nil, nil, ks, &ezubw)
+var scTs8 = f("status", &iMUhg, nil, nil, ks, &ecTs8)
+var sZo9P = f("creationDateTime", &iLagr, nil, nil, kt, &eZo9P)
+var saAGl = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eaAGl)
+var sXwiA = f("failureReason", &i9PO8, nil, nil, ks, &eXwiA)
+var sbXU7 = s(&ibXU7, nil, nil, ks, &ebXU7)
+var stfSC = s(&itfSC, nil, nil, ks, &etfSC)
+var sC9ih = s(&iC9ih, nil, nil, ks, &eC9ih)
+var sPvNS = s(&iPvNS, &mPvNS, nil, kM, &ePvNS)
+var sx9Y7 = f("key", &itfSC, nil, nil, ks, &ex9Y7)
+var sUUJH = f("value", &iIRbA, nil, nil, kx, &eUUJH)
+var sIRbA = s(&iIRbA, nil, nil, kx, &eIRbA)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var soc4p = s(&ioc4p, nil, nil, ki, &eoc4p)
+var sF5C2 = s(&iF5C2, &mF5C2, nil, ke, &eF5C2)
+var sAE1y = f("LOW", &pUnit, nil, nil, kT, &eAE1y)
+var sje0d = f("MEDIUM", &pUnit, nil, nil, kT, &eje0d)
+var squeI = f("HIGH", &pUnit, nil, nil, kT, &equeI)
+var seG8p = f("OFF", &pUnit, nil, nil, kT, &eeG8p)
+var sNrSu = s(&iNrSu, &mNrSu, nil, kT, &eNrSu)
+var sIoZX = f("itemAttribute", &iAIlk, nil, nil, ks, &eIoZX)
+var s3cWf = f("objectiveSensitivity", &iF5C2, &mF5C2, nil, ke, &e3cWf)
+var s7vPC = s(&i7vPC, nil, nil, ks, &e7vPC)
+var sKiVK = s(&iKiVK, nil, nil, ks, &eKiVK)
+var sKumX = s(&iKumX, nil, nil, kz, &eKumX)
+var sH3k9 = s(&iH3k9, nil, nil, kz, &eH3k9)
+var sLESX = s(&iLESX, nil, nil, kz, &eLESX)
+var sQKeC = s(&iQKeC, nil, nil, kz, &eQKeC)
+var sTwmY = s(&iTwmY, &mTwmY, nil, kM, &eTwmY)
+var sYoXU = f("key", &iYEF5, &mYEF5, nil, ke, &eYoXU)
+var sVau8 = f("value", &iEhWc, nil, nil, kx, &eVau8)
+var sYEF5 = s(&iYEF5, &mYEF5, nil, ke, &eYEF5)
+var soQL3 = f("POPULARITY", &pUnit, nil, nil, kT, &eoQL3)
+var sKpI8 = f("FRESHNESS", &pUnit, nil, nil, kT, &eKpI8)
+var sEhWc = s(&iEhWc, nil, nil, kx, &eEhWc)
+var skhBE = s(&ikhBE, &mkhBE, nil, kT, &ekhBE)
+var sGlwV = f("name", &iLDAO, nil, nil, ks, &eGlwV)
+var sV7Ju = f("recipeArn", &ic9eP, nil, nil, ks, &eV7Ju)
+var szm8m = f("algorithmArn", &ic9eP, nil, nil, ks, &ezm8m)
+var suvjY = f("featureTransformationArn", &ic9eP, nil, nil, ks, &euvjY)
+var screy = f("status", &iMUhg, nil, nil, ks, &ecrey)
+var sUWOc = f("description", &iaKgY, nil, nil, ks, &eUWOc)
+var s9mWe = f("creationDateTime", &iLagr, nil, nil, kt, &e9mWe)
+var sY1mn = f("recipeType", &ipjV9, nil, nil, ks, &eY1mn)
+var sbidD = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &ebidD)
+var sI30q = s(&iI30q, &mI30q, nil, ke, &eI30q)
+var sg3D3 = f("SERVICE", &pUnit, nil, nil, kT, &eg3D3)
+var std5O = s(&itd5O, &mtd5O, nil, kL, &etd5O)
+var sN51C = f("member", &ikvln, &mkvln, nil, kT, &eN51C)
+var skvln = s(&ikvln, &mkvln, nil, kT, &ekvln)
+var sRCRS = f("name", &iLDAO, nil, nil, ks, &eRCRS)
+var siwLW = f("recipeArn", &ic9eP, nil, nil, ks, &eiwLW)
+var sHLj4 = f("status", &iMUhg, nil, nil, ks, &eHLj4)
+var s7TnU = f("creationDateTime", &iLagr, nil, nil, kt, &e7TnU)
+var s3WxQ = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &e3WxQ)
+var s4KHU = f("domain", &itoh9, &mtoh9, nil, ke, &e4KHU)
+var spjV9 = s(&ipjV9, nil, nil, ks, &epjV9)
+var sR1nx = s(&iR1nx, &mR1nx, nil, kT, &eR1nx)
+var sludE = f("recommenderArn", &ic9eP, nil, nil, ks, &eludE)
+var sQiB7 = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eQiB7)
+var sgsJ6 = f("name", &iLDAO, nil, nil, ks, &egsJ6)
+var s05Tp = f("recipeArn", &ic9eP, nil, nil, ks, &e05Tp)
+var sSH2N = f("recommenderConfig", &iU9JE, &mU9JE, nil, kT, &eSH2N)
+var sDYCQ = f("creationDateTime", &iLagr, nil, nil, kt, &eDYCQ)
+var sPRzW = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &ePRzW)
+var say4K = f("status", &iMUhg, nil, nil, ks, &eay4K)
+var sHKu8 = f("failureReason", &i9PO8, nil, nil, ks, &eHKu8)
+var syUAl = f("latestRecommenderUpdate", &iilrY, &milrY, nil, kT, &eyUAl)
+var sTlQW = f("modelMetrics", &iPvNS, &mPvNS, nil, kM, &eTlQW)
+var sU9JE = s(&iU9JE, &mU9JE, nil, kT, &eU9JE)
+var sHARd = f("itemExplorationConfig", &iO6Sd, &mO6Sd, nil, kM, &eHARd)
+var szepR = f("minRecommendationRequestsPerSecond", &irXy0, nil, nil, ki, &ezepR)
+var sfDdv = f("trainingDataConfig", &i6x3E, &m6x3E, nil, kT, &efDdv)
+var sVPpQ = f("enableMetadataWithRecommendations", &iQ92R, nil, nil, kz, &eVPpQ)
+var sYwBN = s(&iYwBN, &mYwBN, nil, kL, &eYwBN)
+var sYVvI = f("member", &izXjL, &mzXjL, nil, kT, &eYVvI)
+var szXjL = s(&izXjL, &mzXjL, nil, kT, &ezXjL)
+var samWw = f("name", &iLDAO, nil, nil, ks, &eamWw)
+var srDNr = f("recommenderArn", &ic9eP, nil, nil, ks, &erDNr)
+var s0EMt = f("datasetGroupArn", &ic9eP, nil, nil, ks, &e0EMt)
+var s4Ht3 = f("recipeArn", &ic9eP, nil, nil, ks, &e4Ht3)
+var sj9qz = f("recommenderConfig", &iU9JE, &mU9JE, nil, kT, &ej9qz)
+var s3sah = f("status", &iMUhg, nil, nil, ks, &e3sah)
+var sLUWI = f("creationDateTime", &iLagr, nil, nil, kt, &eLUWI)
+var sFOhB = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eFOhB)
+var silrY = s(&iilrY, &milrY, nil, kT, &eilrY)
+var sT4e8 = f("recommenderConfig", &iU9JE, &mU9JE, nil, kT, &eT4e8)
+var sDq3v = f("creationDateTime", &iLagr, nil, nil, kt, &eDq3v)
+var ssgou = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &esgou)
+var s0u8M = f("status", &iMUhg, nil, nil, ks, &e0u8M)
+var sRP2K = f("failureReason", &i9PO8, nil, nil, ks, &eRP2K)
+var smHkZ = s(&imHkZ, &mmHkZ, &t5, kT, &emHkZ)
+var sc2lS = f("message", &iuPT3, nil, nil, ks, &ec2lS)
+var scdk8 = s(&icdk8, &mcdk8, nil, kM, &ecdk8)
+var sDOi1 = f("key", &i7vPC, nil, nil, ks, &eDOi1)
+var s7BuX = f("value", &iKiVK, nil, nil, ks, &e7BuX)
+var sLBAp = s(&iLBAp, &mLBAp, &t4, kT, &eLBAp)
+var ssgjQ = f("message", &iuPT3, nil, nil, ks, &esgjQ)
+var svunP = s(&ivunP, &mvunP, &t6, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sYWXU = s(&iYWXU, &mYWXU, nil, kT, &eYWXU)
+var stv6a = f("path", &iJu0v, nil, nil, ks, &etv6a)
+var sJ7fc = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eJ7fc)
+var sJu0v = s(&iJu0v, nil, nil, ks, &eJu0v)
+var slS02 = s(&ilS02, nil, nil, ks, &elS02)
+var sUvDp = s(&iUvDp, &mUvDp, nil, kL, &eUvDp)
+var sevdO = f("member", &isD5z, &msD5z, nil, kT, &eevdO)
+var shs5W = s(&ihs5W, &mhs5W, nil, kT, &ehs5W)
+var sXCcz = f("name", &iLDAO, nil, nil, ks, &eXCcz)
+var s6Wbc = f("solutionArn", &ic9eP, nil, nil, ks, &e6Wbc)
+var sm70Q = f("performHPO", &iLESX, nil, nil, kz, &em70Q)
+var s6wmP = f("performAutoML", &iKumX, nil, nil, kz, &e6wmP)
+var sYQaU = f("performAutoTraining", &iH3k9, nil, nil, kz, &eYQaU)
+var srMMI = f("performIncrementalUpdate", &iQKeC, nil, nil, kz, &erMMI)
+var sMWOQ = f("recipeArn", &ic9eP, nil, nil, ks, &eMWOQ)
+var skb8b = f("datasetGroupArn", &ic9eP, nil, nil, ks, &ekb8b)
+var szwdx = f("eventType", &iCB9J, nil, nil, ks, &ezwdx)
+var s666s = f("solutionConfig", &im0Ia, &mm0Ia, nil, kT, &e666s)
+var s5JDC = f("autoMLResult", &iKLCm, &mKLCm, nil, kT, &e5JDC)
+var skxlu = f("status", &iMUhg, nil, nil, ks, &ekxlu)
+var skuFl = f("creationDateTime", &iLagr, nil, nil, kt, &ekuFl)
+var sdRDd = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &edRDd)
+var sHs32 = f("latestSolutionVersion", &icGIN, &mcGIN, nil, kT, &eHs32)
+var sqqd0 = f("latestSolutionUpdate", &iVX1k, &mVX1k, nil, kT, &eqqd0)
+var sm0Ia = s(&im0Ia, &mm0Ia, nil, kT, &em0Ia)
+var ssffX = f("eventValueThreshold", &iXAve, nil, nil, ks, &esffX)
+var sb9fl = f("hpoConfig", &i7tzx, &m7tzx, nil, kT, &eb9fl)
+var sEAha = f("algorithmHyperParameters", &iO6Sd, &mO6Sd, nil, kM, &eEAha)
+var sdMdc = f("featureTransformationParameters", &i4v5d, &m4v5d, nil, kM, &edMdc)
+var svwIt = f("autoMLConfig", &iUbua, &mUbua, nil, kT, &evwIt)
+var spFTD = f("eventsConfig", &imtjk, &mmtjk, nil, kT, &epFTD)
+var sw1Ej = f("optimizationObjective", &iNrSu, &mNrSu, nil, kT, &ew1Ej)
+var sO6je = f("trainingDataConfig", &i6x3E, &m6x3E, nil, kT, &eO6je)
+var seVrV = f("autoTrainingConfig", &iB4qR, &mB4qR, nil, kT, &eeVrV)
+var sjyve = s(&ijyve, &mjyve, nil, kL, &ejyve)
+var s5zwj = f("member", &ieWSA, &meWSA, nil, kT, &e5zwj)
+var seWSA = s(&ieWSA, &meWSA, nil, kT, &eeWSA)
+var s08BE = f("name", &iLDAO, nil, nil, ks, &e08BE)
+var s7mkg = f("solutionArn", &ic9eP, nil, nil, ks, &e7mkg)
+var spcg4 = f("status", &iMUhg, nil, nil, ks, &epcg4)
+var sbiBx = f("creationDateTime", &iLagr, nil, nil, kt, &ebiBx)
+var sJp6A = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eJp6A)
+var sUCqa = f("recipeArn", &ic9eP, nil, nil, ks, &eUCqa)
+var smbQd = s(&imbQd, &mmbQd, nil, kT, &embQd)
+var s28Mm = f("autoTrainingConfig", &iB4qR, &mB4qR, nil, kT, &e28Mm)
+var sJc1F = f("eventsConfig", &imtjk, &mmtjk, nil, kT, &eJc1F)
+var sVX1k = s(&iVX1k, &mVX1k, nil, kT, &eVX1k)
+var sMaJx = f("solutionUpdateConfig", &imbQd, &mmbQd, nil, kT, &eMaJx)
+var svYJi = f("status", &iMUhg, nil, nil, ks, &evYJi)
+var sW7UP = f("performAutoTraining", &iH3k9, nil, nil, kz, &eW7UP)
+var sGotR = f("performIncrementalUpdate", &iQKeC, nil, nil, kz, &eGotR)
+var sXdjI = f("creationDateTime", &iLagr, nil, nil, kt, &eXdjI)
+var sycsl = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eycsl)
+var s0ZFH = f("failureReason", &i9PO8, nil, nil, ks, &e0ZFH)
+var sZEiN = s(&iZEiN, &mZEiN, nil, kT, &eZEiN)
+var suEmE = f("name", &iLDAO, nil, nil, ks, &euEmE)
+var sWWpp = f("solutionVersionArn", &ic9eP, nil, nil, ks, &eWWpp)
+var s1H5q = f("solutionArn", &ic9eP, nil, nil, ks, &e1H5q)
+var s1eaZ = f("performHPO", &iLESX, nil, nil, kz, &e1eaZ)
+var sj6Jv = f("performAutoML", &iKumX, nil, nil, kz, &ej6Jv)
+var ssf8T = f("performIncrementalUpdate", &iQKeC, nil, nil, kz, &esf8T)
+var sGqTf = f("recipeArn", &ic9eP, nil, nil, ks, &eGqTf)
+var s9hnb = f("eventType", &iCB9J, nil, nil, ks, &e9hnb)
+var s5Lm8 = f("datasetGroupArn", &ic9eP, nil, nil, ks, &e5Lm8)
+var scetl = f("solutionConfig", &im0Ia, &mm0Ia, nil, kT, &ecetl)
+var sZJVc = f("trainingHours", &iD8Aa, nil, nil, kx, &eZJVc)
+var snkO6 = f("trainingMode", &ib8vJ, &mb8vJ, nil, ke, &enkO6)
+var sRXrV = f("tunedHPOParams", &i3Rei, &m3Rei, nil, kT, &eRXrV)
+var sL9DZ = f("status", &iMUhg, nil, nil, ks, &eL9DZ)
+var sj9pa = f("failureReason", &i9PO8, nil, nil, ks, &ej9pa)
+var sLcTN = f("creationDateTime", &iLagr, nil, nil, kt, &eLcTN)
+var sHWYq = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &eHWYq)
+var sUF2Y = f("trainingType", &iQ9V2, &mQ9V2, nil, ke, &eUF2Y)
+var sLiiI = s(&iLiiI, &mLiiI, nil, kL, &eLiiI)
+var sR16B = f("member", &icGIN, &mcGIN, nil, kT, &eR16B)
+var scGIN = s(&icGIN, &mcGIN, nil, kT, &ecGIN)
+var sF6X6 = f("solutionVersionArn", &ic9eP, nil, nil, ks, &eF6X6)
+var smkN5 = f("status", &iMUhg, nil, nil, ks, &emkN5)
+var sHz6u = f("trainingMode", &ib8vJ, &mb8vJ, nil, ke, &eHz6u)
+var sinUW = f("trainingType", &iQ9V2, &mQ9V2, nil, ke, &einUW)
+var sJBNR = f("creationDateTime", &iLagr, nil, nil, kt, &eJBNR)
+var sn3rg = f("lastUpdatedDateTime", &iLagr, nil, nil, kt, &en3rg)
+var sOoqO = f("failureReason", &i9PO8, nil, nil, ks, &eOoqO)
+var sMUhg = s(&iMUhg, nil, nil, ks, &eMUhg)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var sejVf = f("tagKey", &inU9A, nil, &t1, ks, &eejVf)
+var snX4o = f("tagValue", &iH8rv, nil, &t1, ks, &enX4o)
+var snU9A = s(&inU9A, nil, &t2, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, &t1, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, &t2, ks, &eH8rv)
+var sPcIv = s(&iPcIv, &mPcIv, nil, kT, &ePcIv)
+var s9psx = f("fieldsForThemeGeneration", &io42K, &mo42K, nil, kT, &e9psx)
+var sFXa7 = s(&iFXa7, &mFXa7, &t3, kT, &eFXa7)
+var sjcbd = f("message", &iuPT3, nil, nil, ks, &ejcbd)
+var sMPOC = s(&iMPOC, &mMPOC, &t3, kT, &eMPOC)
+var sj1Vo = f("message", &iuPT3, nil, nil, ks, &ej1Vo)
+var sgWfg = s(&igWfg, nil, nil, ks, &egWfg)
+var s6x3E = s(&i6x3E, &m6x3E, nil, kT, &e6x3E)
+var sgIzk = f("excludedDatasetColumns", &iyzxf, &myzxf, nil, kM, &egIzk)
+var sspFj = f("includedDatasetColumns", &iukIl, &mukIl, nil, kM, &espFj)
+var sD8Aa = s(&iD8Aa, nil, nil, kx, &eD8Aa)
+var sQz2S = s(&iQz2S, nil, nil, ks, &eQz2S)
+var sb8vJ = s(&ib8vJ, &mb8vJ, nil, ke, &eb8vJ)
+var s9PQm = f("FULL", &pUnit, nil, nil, kT, &e9PQm)
+var s3VmN = f("UPDATE", &pUnit, nil, nil, kT, &e3VmN)
+var sDq31 = f("AUTOTRAIN", &pUnit, nil, nil, kT, &eDq31)
+var sQ9V2 = s(&iQ9V2, &mQ9V2, nil, ke, &eQ9V2)
+var syb2t = f("AUTOMATIC", &pUnit, nil, nil, kT, &eyb2t)
+var sQabP = f("MANUAL", &pUnit, nil, nil, kT, &eQabP)
+var srXy0 = s(&irXy0, nil, nil, ki, &erXy0)
+var sJAFL = s(&iJAFL, nil, nil, kz, &eJAFL)
+var s3Rei = s(&i3Rei, &m3Rei, nil, kT, &e3Rei)
+var sXQX3 = f("algorithmHyperParameters", &iO6Sd, &mO6Sd, nil, kM, &eXQX3)
+var slE6J = s(&ilE6J, &mlE6J, nil, kT, &elE6J)
+var sejLf = f("jobName", &iLDAO, nil, nil, ks, &eejLf)
+var siPuy = f("solutionVersionArn", &ic9eP, nil, nil, ks, &eiPuy)
+var s33Yr = f("filterArn", &ic9eP, nil, nil, ks, &e33Yr)
+var s7GXK = f("numResults", &ioc4p, nil, nil, ki, &e7GXK)
+var sMoor = f("jobInput", &ieuRS, &meuRS, nil, kT, &eMoor)
+var s79Jn = f("jobOutput", &i6BA1, &m6BA1, nil, kT, &e79Jn)
+var sJsJw = f("roleArn", &iRsV6, nil, nil, ks, &eJsJw)
+var soY2L = f("batchInferenceJobConfig", &iBlM9, &mBlM9, nil, kT, &eoY2L)
+var sjZQV = f("tags", &ioKcR, &moKcR, nil, kL, &ejZQV)
+var sQPsV = f("batchInferenceJobMode", &iUtMg, &mUtMg, nil, ke, &eQPsV)
+var sP4Cl = f("themeGenerationConfig", &iPcIv, &mPcIv, nil, kT, &eP4Cl)
+var sMa0r = s(&iMa0r, &mMa0r, nil, kT, &eMa0r)
+var sL5Yw = f("batchInferenceJobArn", &ic9eP, nil, nil, ks, &eL5Yw)
+var ssbPJ = s(&isbPJ, &msbPJ, nil, kT, &esbPJ)
+var sK4rD = f("jobName", &iLDAO, nil, nil, ks, &eK4rD)
+var sILKl = f("solutionVersionArn", &ic9eP, nil, nil, ks, &eILKl)
+var s8Odv = f("filterArn", &ic9eP, nil, nil, ks, &e8Odv)
+var s7X0p = f("numResults", &ioc4p, nil, nil, ki, &e7X0p)
+var stpOz = f("jobInput", &iG7ot, &mG7ot, nil, kT, &etpOz)
+var sLJqT = f("jobOutput", &inm7c, &mnm7c, nil, kT, &eLJqT)
+var saAtr = f("roleArn", &iRsV6, nil, nil, ks, &eaAtr)
+var sGdd4 = f("tags", &ioKcR, &moKcR, nil, kL, &eGdd4)
+var shnWV = s(&ihnWV, &mhnWV, nil, kT, &ehnWV)
+var sctCO = f("batchSegmentJobArn", &ic9eP, nil, nil, ks, &ectCO)
+var siurF = s(&iiurF, &miurF, nil, kT, &eiurF)
+var sczlR = f("name", &iLDAO, nil, nil, ks, &eczlR)
+var sdijm = f("solutionVersionArn", &ic9eP, nil, nil, ks, &edijm)
+var spjdD = f("minProvisionedTPS", &irXy0, nil, nil, ki, &epjdD)
+var sVEtU = f("campaignConfig", &iN4dI, &mN4dI, nil, kT, &eVEtU)
+var ss97l = f("tags", &ioKcR, &moKcR, nil, kL, &es97l)
+var sIopV = s(&iIopV, &mIopV, nil, kT, &eIopV)
+var swOgm = f("campaignArn", &ic9eP, nil, nil, ks, &ewOgm)
+var svkuS = s(&ivkuS, &mvkuS, nil, kT, &evkuS)
+var s5fBk = f("jobName", &iLDAO, nil, nil, ks, &e5fBk)
+var sYNPl = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eYNPl)
+var sVDGE = f("dataSource", &iVaEN, &mVaEN, nil, kT, &eVDGE)
+var snbop = f("roleArn", &iRsV6, nil, nil, ks, &enbop)
+var szjBB = f("tags", &ioKcR, &moKcR, nil, kL, &ezjBB)
+var sQusS = s(&iQusS, &mQusS, nil, kT, &eQusS)
+var sAnaw = f("dataDeletionJobArn", &ic9eP, nil, nil, ks, &eAnaw)
+var sdNBA = s(&idNBA, &mdNBA, nil, kT, &edNBA)
+var sjS9X = f("jobName", &iLDAO, nil, nil, ks, &ejS9X)
+var s4CDy = f("datasetArn", &ic9eP, nil, nil, ks, &e4CDy)
+var sV8Qk = f("ingestionMode", &imEzL, &mmEzL, nil, ke, &eV8Qk)
+var sVnc4 = f("roleArn", &iRsV6, nil, nil, ks, &eVnc4)
+var sMlMy = f("jobOutput", &i8S5p, &m8S5p, nil, kT, &eMlMy)
+var s8QFM = f("tags", &ioKcR, &moKcR, nil, kL, &e8QFM)
+var s7sMD = s(&i7sMD, &m7sMD, nil, kT, &e7sMD)
+var s2dMD = f("datasetExportJobArn", &ic9eP, nil, nil, ks, &e2dMD)
+var sR89T = s(&iR89T, &mR89T, nil, kT, &eR89T)
+var sTG8A = f("name", &iLDAO, nil, nil, ks, &eTG8A)
+var sJKsH = f("roleArn", &iRsV6, nil, nil, ks, &eJKsH)
+var sl9Xq = f("kmsKeyArn", &iNyb9, nil, nil, ks, &el9Xq)
+var sk3MW = f("domain", &itoh9, &mtoh9, nil, ke, &ek3MW)
+var sNVlV = f("tags", &ioKcR, &moKcR, nil, kL, &eNVlV)
+var sVXW3 = s(&iVXW3, &mVXW3, nil, kT, &eVXW3)
+var sHYcf = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eHYcf)
+var szJwH = f("domain", &itoh9, &mtoh9, nil, ke, &ezJwH)
+var szNQa = s(&izNQa, &mzNQa, nil, kT, &ezNQa)
+var spbxD = f("jobName", &iLDAO, nil, nil, ks, &epbxD)
+var synjE = f("datasetArn", &ic9eP, nil, nil, ks, &eynjE)
+var sciM0 = f("dataSource", &iVaEN, &mVaEN, nil, kT, &eciM0)
+var spGjy = f("roleArn", &iRsV6, nil, nil, ks, &epGjy)
+var suwxZ = f("tags", &ioKcR, &moKcR, nil, kL, &euwxZ)
+var sPf7o = f("importMode", &iXKZx, &mXKZx, nil, ke, &ePf7o)
+var sVcfS = f("publishAttributionMetricsToS3", &iQ92R, nil, nil, kz, &eVcfS)
+var sWSgK = s(&iWSgK, &mWSgK, nil, kT, &eWSgK)
+var sTFDB = f("datasetImportJobArn", &ic9eP, nil, nil, ks, &eTFDB)
+var stErr = s(&itErr, &mtErr, nil, kT, &etErr)
+var suusr = f("name", &iLDAO, nil, nil, ks, &euusr)
+var sZIFf = f("schemaArn", &ic9eP, nil, nil, ks, &eZIFf)
+var s3EeQ = f("datasetGroupArn", &ic9eP, nil, nil, ks, &e3EeQ)
+var sJmOU = f("datasetType", &icUUN, nil, nil, ks, &eJmOU)
+var s3iPX = f("tags", &ioKcR, &moKcR, nil, kL, &e3iPX)
+var seqKe = s(&ieqKe, &meqKe, nil, kT, &eeqKe)
+var sCQl8 = f("datasetArn", &ic9eP, nil, nil, ks, &eCQl8)
+var sbxCI = s(&ibxCI, &mbxCI, nil, kT, &ebxCI)
+var supVx = f("name", &iLDAO, nil, nil, ks, &eupVx)
+var si5kv = f("datasetGroupArn", &ic9eP, nil, nil, ks, &ei5kv)
+var sIphs = f("tags", &ioKcR, &moKcR, nil, kL, &eIphs)
+var snqmj = s(&inqmj, &mnqmj, nil, kT, &enqmj)
+var srtPE = f("eventTrackerArn", &ic9eP, nil, nil, ks, &ertPE)
+var smjpU = f("trackingId", &igWfg, nil, nil, ks, &emjpU)
+var sm1aZ = s(&im1aZ, &mm1aZ, nil, kT, &em1aZ)
+var swMAE = f("name", &iLDAO, nil, nil, ks, &ewMAE)
+var scNpt = f("datasetGroupArn", &ic9eP, nil, nil, ks, &ecNpt)
+var spLlV = f("filterExpression", &im3QR, nil, &t1, ks, &epLlV)
+var s2FaM = f("tags", &ioKcR, &moKcR, nil, kL, &e2FaM)
+var s6TSo = s(&i6TSo, &m6TSo, nil, kT, &e6TSo)
+var sZzvw = f("filterArn", &ic9eP, nil, nil, ks, &eZzvw)
+var smzf8 = s(&imzf8, &mmzf8, nil, kT, &emzf8)
+var sx4JC = f("name", &iLDAO, nil, nil, ks, &ex4JC)
+var soRH5 = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eoRH5)
+var sxgnM = f("metrics", &iayiB, &mayiB, nil, kL, &exgnM)
+var sTXTs = f("metricsOutputConfig", &iqDAP, &mqDAP, nil, kT, &eTXTs)
+var sgnv2 = s(&ignv2, &mgnv2, nil, kT, &egnv2)
+var sXIKI = f("metricAttributionArn", &ic9eP, nil, nil, ks, &eXIKI)
+var sps5F = s(&ips5F, &mps5F, nil, kT, &eps5F)
+var sVj9C = f("name", &iLDAO, nil, nil, ks, &eVj9C)
+var s3bpR = f("datasetGroupArn", &ic9eP, nil, nil, ks, &e3bpR)
+var s6Gd2 = f("recipeArn", &ic9eP, nil, nil, ks, &e6Gd2)
+var skamZ = f("recommenderConfig", &iU9JE, &mU9JE, nil, kT, &ekamZ)
+var sGeTp = f("tags", &ioKcR, &moKcR, nil, kL, &eGeTp)
+var sPoc2 = s(&iPoc2, &mPoc2, nil, kT, &ePoc2)
+var sSZmn = f("recommenderArn", &ic9eP, nil, nil, ks, &eSZmn)
+var sE3u1 = s(&iE3u1, &mE3u1, nil, kT, &eE3u1)
+var sX8fi = f("name", &iLDAO, nil, nil, ks, &eX8fi)
+var schEa = f("schema", &iVGXm, nil, nil, ks, &echEa)
+var siIoH = f("domain", &itoh9, &mtoh9, nil, ke, &eiIoH)
+var sYajH = s(&iYajH, &mYajH, nil, kT, &eYajH)
+var sZU34 = f("schemaArn", &ic9eP, nil, nil, ks, &eZU34)
+var szgHE = s(&izgHE, &mzgHE, nil, kT, &ezgHE)
+var sEX9z = f("name", &iLDAO, nil, nil, ks, &eEX9z)
+var s7xaQ = f("performHPO", &iQ92R, nil, nil, kz, &e7xaQ)
+var sg7uf = f("performAutoML", &iKumX, nil, nil, kz, &eg7uf)
+var shVC7 = f("performAutoTraining", &iH3k9, nil, nil, kz, &ehVC7)
+var sTGn7 = f("performIncrementalUpdate", &iQKeC, nil, nil, kz, &eTGn7)
+var sxK7e = f("recipeArn", &ic9eP, nil, nil, ks, &exK7e)
+var sIzEY = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eIzEY)
+var sgvzc = f("eventType", &iCB9J, nil, nil, ks, &egvzc)
+var sBVDq = f("solutionConfig", &im0Ia, &mm0Ia, nil, kT, &eBVDq)
+var sK8J3 = f("tags", &ioKcR, &moKcR, nil, kL, &eK8J3)
+var sERh6 = s(&iERh6, &mERh6, nil, kT, &eERh6)
+var swW7X = f("solutionArn", &ic9eP, nil, nil, ks, &ewW7X)
+var sYp5e = s(&iYp5e, &mYp5e, nil, kT, &eYp5e)
+var sOXfz = f("name", &iLDAO, nil, nil, ks, &eOXfz)
+var sXlbW = f("solutionArn", &ic9eP, nil, nil, ks, &eXlbW)
+var si022 = f("trainingMode", &ib8vJ, &mb8vJ, nil, ke, &ei022)
+var ssDo4 = f("tags", &ioKcR, &moKcR, nil, kL, &esDo4)
+var sxd8u = s(&ixd8u, &mxd8u, nil, kT, &exd8u)
+var sjzi4 = f("solutionVersionArn", &ic9eP, nil, nil, ks, &ejzi4)
+var s7dvi = s(&i7dvi, &m7dvi, nil, kT, &e7dvi)
+var sb3Bz = f("campaignArn", &ic9eP, nil, nil, ks, &eb3Bz)
+var sfGNM = s(&ifGNM, &mfGNM, nil, kT, &efGNM)
+var sEKn7 = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eEKn7)
+var s9MlC = s(&i9MlC, &m9MlC, nil, kT, &e9MlC)
+var sNx9y = f("datasetArn", &ic9eP, nil, nil, ks, &eNx9y)
+var s0aIb = s(&i0aIb, &m0aIb, nil, kT, &e0aIb)
+var ssiA5 = f("eventTrackerArn", &ic9eP, nil, nil, ks, &esiA5)
+var sdpKR = s(&idpKR, &mdpKR, nil, kT, &edpKR)
+var siqan = f("filterArn", &ic9eP, nil, nil, ks, &eiqan)
+var sFq6W = s(&iFq6W, &mFq6W, nil, kT, &eFq6W)
+var sSh9J = f("metricAttributionArn", &ic9eP, nil, nil, ks, &eSh9J)
+var sTtoh = s(&iTtoh, &mTtoh, nil, kT, &eTtoh)
+var smfly = f("recommenderArn", &ic9eP, nil, nil, ks, &emfly)
+var sqoTJ = s(&iqoTJ, &mqoTJ, nil, kT, &eqoTJ)
+var sFjSa = f("schemaArn", &ic9eP, nil, nil, ks, &eFjSa)
+var sX59I = s(&iX59I, &mX59I, nil, kT, &eX59I)
+var sp3Bd = f("solutionArn", &ic9eP, nil, nil, ks, &ep3Bd)
+var sanUL = s(&ianUL, &manUL, nil, kT, &eanUL)
+var skSXh = f("algorithmArn", &ic9eP, nil, nil, ks, &ekSXh)
+var ssZL5 = s(&isZL5, &msZL5, nil, kT, &esZL5)
+var s2DEi = f("algorithm", &iE1p3, &mE1p3, nil, kT, &e2DEi)
+var s2CKd = s(&i2CKd, &m2CKd, nil, kT, &e2CKd)
+var svwFQ = f("batchInferenceJobArn", &ic9eP, nil, nil, ks, &evwFQ)
+var sBJKw = s(&iBJKw, &mBJKw, nil, kT, &eBJKw)
+var sxI30 = f("batchInferenceJob", &iEmZI, &mEmZI, nil, kT, &exI30)
+var sRS2S = s(&iRS2S, &mRS2S, nil, kT, &eRS2S)
+var sY0cP = f("batchSegmentJobArn", &ic9eP, nil, nil, ks, &eY0cP)
+var swNR2 = s(&iwNR2, &mwNR2, nil, kT, &ewNR2)
+var sw1WE = f("batchSegmentJob", &i1kyz, &m1kyz, nil, kT, &ew1WE)
+var sX15o = s(&iX15o, &mX15o, nil, kT, &eX15o)
+var sBly3 = f("campaignArn", &ic9eP, nil, nil, ks, &eBly3)
+var s0G8y = s(&i0G8y, &m0G8y, nil, kT, &e0G8y)
+var sRdQU = f("campaign", &idXlC, &mdXlC, nil, kT, &eRdQU)
+var sPRSN = s(&iPRSN, &mPRSN, nil, kT, &ePRSN)
+var sdJcx = f("dataDeletionJobArn", &ic9eP, nil, nil, ks, &edJcx)
+var suAO6 = s(&iuAO6, &muAO6, nil, kT, &euAO6)
+var sboXy = f("dataDeletionJob", &izVhF, &mzVhF, nil, kT, &eboXy)
+var smHj5 = s(&imHj5, &mmHj5, nil, kT, &emHj5)
+var sg9T6 = f("datasetExportJobArn", &ic9eP, nil, nil, ks, &eg9T6)
+var sibLZ = s(&iibLZ, &mibLZ, nil, kT, &eibLZ)
+var sQ9lP = f("datasetExportJob", &is2zy, &ms2zy, nil, kT, &eQ9lP)
+var sKJ1z = s(&iKJ1z, &mKJ1z, nil, kT, &eKJ1z)
+var sEPUz = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eEPUz)
+var slkg0 = s(&ilkg0, &mlkg0, nil, kT, &elkg0)
+var sSgJS = f("datasetGroup", &iIePF, &mIePF, nil, kT, &eSgJS)
+var sQenn = s(&iQenn, &mQenn, nil, kT, &eQenn)
+var sL063 = f("datasetImportJobArn", &ic9eP, nil, nil, ks, &eL063)
+var sW9dO = s(&iW9dO, &mW9dO, nil, kT, &eW9dO)
+var sCDxP = f("datasetImportJob", &i5sSM, &m5sSM, nil, kT, &eCDxP)
+var sahkt = s(&iahkt, &mahkt, nil, kT, &eahkt)
+var sGX7N = f("datasetArn", &ic9eP, nil, nil, ks, &eGX7N)
+var s9Ofd = s(&i9Ofd, &m9Ofd, nil, kT, &e9Ofd)
+var sAnL1 = f("dataset", &iu0WY, &mu0WY, nil, kT, &eAnL1)
+var sqSYv = s(&iqSYv, &mqSYv, nil, kT, &eqSYv)
+var sBG5b = f("eventTrackerArn", &ic9eP, nil, nil, ks, &eBG5b)
+var slHWS = s(&ilHWS, &mlHWS, nil, kT, &elHWS)
+var s0J42 = f("eventTracker", &iST3j, &mST3j, nil, kT, &e0J42)
+var sUO8o = s(&iUO8o, &mUO8o, nil, kT, &eUO8o)
+var sVL4o = f("featureTransformationArn", &ic9eP, nil, nil, ks, &eVL4o)
+var sL2Zp = s(&iL2Zp, &mL2Zp, nil, kT, &eL2Zp)
+var shR7W = f("featureTransformation", &iVamb, &mVamb, nil, kT, &ehR7W)
+var sROSQ = s(&iROSQ, &mROSQ, nil, kT, &eROSQ)
+var srjMv = f("filterArn", &ic9eP, nil, nil, ks, &erjMv)
+var sLeaX = s(&iLeaX, &mLeaX, nil, kT, &eLeaX)
+var s3eTd = f("filter", &iq2Rq, &mq2Rq, nil, kT, &e3eTd)
+var sXo7G = s(&iXo7G, &mXo7G, nil, kT, &eXo7G)
+var sxv8U = f("metricAttributionArn", &ic9eP, nil, nil, ks, &exv8U)
+var sTL9N = s(&iTL9N, &mTL9N, nil, kT, &eTL9N)
+var sMwFu = f("metricAttribution", &iEuSW, &mEuSW, nil, kT, &eMwFu)
+var sQReD = s(&iQReD, &mQReD, nil, kT, &eQReD)
+var sDaRf = f("recipeArn", &ic9eP, nil, nil, ks, &eDaRf)
+var sVk1Q = s(&iVk1Q, &mVk1Q, nil, kT, &eVk1Q)
+var sYzuX = f("recipe", &ikhBE, &mkhBE, nil, kT, &eYzuX)
+var spcoc = s(&ipcoc, &mpcoc, nil, kT, &epcoc)
+var sN6KS = f("recommenderArn", &ic9eP, nil, nil, ks, &eN6KS)
+var s6cTD = s(&i6cTD, &m6cTD, nil, kT, &e6cTD)
+var s3FbO = f("recommender", &iR1nx, &mR1nx, nil, kT, &e3FbO)
+var snYeO = s(&inYeO, &mnYeO, nil, kT, &enYeO)
+var sK8eZ = f("schemaArn", &ic9eP, nil, nil, ks, &eK8eZ)
+var s3QV5 = s(&i3QV5, &m3QV5, nil, kT, &e3QV5)
+var s9zWh = f("schema", &itbEu, &mtbEu, nil, kT, &e9zWh)
+var skadj = s(&ikadj, &mkadj, nil, kT, &ekadj)
+var snsUC = f("solutionArn", &ic9eP, nil, nil, ks, &ensUC)
+var sa44a = s(&ia44a, &ma44a, nil, kT, &ea44a)
+var suuhS = f("solution", &ihs5W, &mhs5W, nil, kT, &euuhS)
+var s1DAc = s(&i1DAc, &m1DAc, nil, kT, &e1DAc)
+var sfaNc = f("solutionVersionArn", &ic9eP, nil, nil, ks, &efaNc)
+var sKdT7 = s(&iKdT7, &mKdT7, nil, kT, &eKdT7)
+var sAKLS = f("solutionVersion", &iZEiN, &mZEiN, nil, kT, &eAKLS)
+var sXEb1 = s(&iXEb1, &mXEb1, nil, kT, &eXEb1)
+var sNB2b = f("solutionVersionArn", &ic9eP, nil, nil, ks, &eNB2b)
+var sfs6Z = s(&ifs6Z, &mfs6Z, nil, kT, &efs6Z)
+var s6KVq = f("solutionVersionArn", &ic9eP, nil, nil, ks, &e6KVq)
+var s1uGl = f("metrics", &iPvNS, &mPvNS, nil, kM, &e1uGl)
+var siRRr = s(&iiRRr, &miRRr, nil, kT, &eiRRr)
+var syQQx = f("solutionVersionArn", &ic9eP, nil, nil, ks, &eyQQx)
+var sNo15 = f("nextToken", &iEW8R, nil, nil, ks, &eNo15)
+var sJtI8 = f("maxResults", &iXYwW, nil, nil, ki, &eJtI8)
+var srxEq = s(&irxEq, &mrxEq, nil, kT, &erxEq)
+var sUSv5 = f("batchInferenceJobs", &i5JnI, &m5JnI, nil, kL, &eUSv5)
+var seVga = f("nextToken", &iEW8R, nil, nil, ks, &eeVga)
+var sTuZk = s(&iTuZk, &mTuZk, nil, kT, &eTuZk)
+var seWb5 = f("solutionVersionArn", &ic9eP, nil, nil, ks, &eeWb5)
+var sI6mU = f("nextToken", &iEW8R, nil, nil, ks, &eI6mU)
+var sqXEb = f("maxResults", &iXYwW, nil, nil, ki, &eqXEb)
+var sSffN = s(&iSffN, &mSffN, nil, kT, &eSffN)
+var snXgQ = f("batchSegmentJobs", &i2hhD, &m2hhD, nil, kL, &enXgQ)
+var sgZnd = f("nextToken", &iEW8R, nil, nil, ks, &egZnd)
+var syr8T = s(&iyr8T, &myr8T, nil, kT, &eyr8T)
+var sZBfY = f("solutionArn", &ic9eP, nil, nil, ks, &eZBfY)
+var s63Bg = f("nextToken", &iEW8R, nil, nil, ks, &e63Bg)
+var sPhQC = f("maxResults", &iXYwW, nil, nil, ki, &ePhQC)
+var scaMa = s(&icaMa, &mcaMa, nil, kT, &ecaMa)
+var sAmfo = f("campaigns", &iPSrR, &mPSrR, nil, kL, &eAmfo)
+var sPNF7 = f("nextToken", &iEW8R, nil, nil, ks, &ePNF7)
+var scBZP = s(&icBZP, &mcBZP, nil, kT, &ecBZP)
+var sT48E = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eT48E)
+var sagfn = f("nextToken", &iEW8R, nil, nil, ks, &eagfn)
+var szAJv = f("maxResults", &iXYwW, nil, nil, ki, &ezAJv)
+var sZDzj = s(&iZDzj, &mZDzj, nil, kT, &eZDzj)
+var sCKuw = f("dataDeletionJobs", &iPLVc, &mPLVc, nil, kL, &eCKuw)
+var shOek = f("nextToken", &iEW8R, nil, nil, ks, &ehOek)
+var sk8Q1 = s(&ik8Q1, &mk8Q1, nil, kT, &ek8Q1)
+var sHD0m = f("datasetArn", &ic9eP, nil, nil, ks, &eHD0m)
+var sou8M = f("nextToken", &iEW8R, nil, nil, ks, &eou8M)
+var sUWrT = f("maxResults", &iXYwW, nil, nil, ki, &eUWrT)
+var swPIH = s(&iwPIH, &mwPIH, nil, kT, &ewPIH)
+var sqOKp = f("datasetExportJobs", &iXfqC, &mXfqC, nil, kL, &eqOKp)
+var sN0xT = f("nextToken", &iEW8R, nil, nil, ks, &eN0xT)
+var s8xOb = s(&i8xOb, &m8xOb, nil, kT, &e8xOb)
+var sOMJz = f("nextToken", &iEW8R, nil, nil, ks, &eOMJz)
+var sbvvo = f("maxResults", &iXYwW, nil, nil, ki, &ebvvo)
+var sLci4 = s(&iLci4, &mLci4, nil, kT, &eLci4)
+var scMpb = f("datasetGroups", &iIRo3, &mIRo3, nil, kL, &ecMpb)
+var sW9a5 = f("nextToken", &iEW8R, nil, nil, ks, &eW9a5)
+var sLbCw = s(&iLbCw, &mLbCw, nil, kT, &eLbCw)
+var swvuP = f("datasetArn", &ic9eP, nil, nil, ks, &ewvuP)
+var sQoRb = f("nextToken", &iEW8R, nil, nil, ks, &eQoRb)
+var sEzsJ = f("maxResults", &iXYwW, nil, nil, ki, &eEzsJ)
+var sJUOf = s(&iJUOf, &mJUOf, nil, kT, &eJUOf)
+var syFOj = f("datasetImportJobs", &igdT1, &mgdT1, nil, kL, &eyFOj)
+var seCad = f("nextToken", &iEW8R, nil, nil, ks, &eeCad)
+var sZ32p = s(&iZ32p, &mZ32p, nil, kT, &eZ32p)
+var s995t = f("datasetGroupArn", &ic9eP, nil, nil, ks, &e995t)
+var sgAyf = f("nextToken", &iEW8R, nil, nil, ks, &egAyf)
+var s9d6d = f("maxResults", &iXYwW, nil, nil, ki, &e9d6d)
+var sZljo = s(&iZljo, &mZljo, nil, kT, &eZljo)
+var sbs3W = f("datasets", &iy1zt, &my1zt, nil, kL, &ebs3W)
+var sSojm = f("nextToken", &iEW8R, nil, nil, ks, &eSojm)
+var smXfF = s(&imXfF, &mmXfF, nil, kT, &emXfF)
+var sWLMs = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eWLMs)
+var sNHFv = f("nextToken", &iEW8R, nil, nil, ks, &eNHFv)
+var swlhm = f("maxResults", &iXYwW, nil, nil, ki, &ewlhm)
+var sNByJ = s(&iNByJ, &mNByJ, nil, kT, &eNByJ)
+var sc5IS = f("eventTrackers", &iYHOh, &mYHOh, nil, kL, &ec5IS)
+var sB6GE = f("nextToken", &iEW8R, nil, nil, ks, &eB6GE)
+var sOQyD = s(&iOQyD, &mOQyD, nil, kT, &eOQyD)
+var sOCIV = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eOCIV)
+var syutj = f("nextToken", &iEW8R, nil, nil, ks, &eyutj)
+var sEgXr = f("maxResults", &iXYwW, nil, nil, ki, &eEgXr)
+var s1xAC = s(&i1xAC, &m1xAC, nil, kT, &e1xAC)
+var sThm3 = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &eThm3)
+var sGP4U = f("nextToken", &iEW8R, nil, nil, ks, &eGP4U)
+var sG0D1 = s(&iG0D1, &mG0D1, nil, kT, &eG0D1)
+var sYLN8 = f("metricAttributionArn", &ic9eP, nil, nil, ks, &eYLN8)
+var saBUg = f("nextToken", &iEW8R, nil, nil, ks, &eaBUg)
+var st1ZH = f("maxResults", &iXYwW, nil, nil, ki, &et1ZH)
+var srge5 = s(&irge5, &mrge5, nil, kT, &erge5)
+var s8nFn = f("metrics", &iayiB, &mayiB, nil, kL, &e8nFn)
+var sfbb2 = f("nextToken", &iEW8R, nil, nil, ks, &efbb2)
+var shjWG = s(&ihjWG, &mhjWG, nil, kT, &ehjWG)
+var sAAbp = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eAAbp)
+var smsdw = f("nextToken", &iEW8R, nil, nil, ks, &emsdw)
+var syQx4 = f("maxResults", &iXYwW, nil, nil, ki, &eyQx4)
+var sstbt = s(&istbt, &mstbt, nil, kT, &estbt)
+var shyAv = f("metricAttributions", &iAtDD, &mAtDD, nil, kL, &ehyAv)
+var sGEgK = f("nextToken", &iEW8R, nil, nil, ks, &eGEgK)
+var sNrxd = s(&iNrxd, &mNrxd, nil, kT, &eNrxd)
+var sfx16 = f("recipeProvider", &iI30q, &mI30q, nil, ke, &efx16)
+var sQsCs = f("nextToken", &iEW8R, nil, nil, ks, &eQsCs)
+var sitcS = f("maxResults", &iXYwW, nil, nil, ki, &eitcS)
+var s6iFd = f("domain", &itoh9, &mtoh9, nil, ke, &e6iFd)
+var sfRya = s(&ifRya, &mfRya, nil, kT, &efRya)
+var s1aPC = f("recipes", &itd5O, &mtd5O, nil, kL, &e1aPC)
+var su3fe = f("nextToken", &iEW8R, nil, nil, ks, &eu3fe)
+var sDmVt = s(&iDmVt, &mDmVt, nil, kT, &eDmVt)
+var s26w4 = f("datasetGroupArn", &ic9eP, nil, nil, ks, &e26w4)
+var sMM7F = f("nextToken", &iEW8R, nil, nil, ks, &eMM7F)
+var sLiHw = f("maxResults", &iXYwW, nil, nil, ki, &eLiHw)
+var smPSh = s(&imPSh, &mmPSh, nil, kT, &emPSh)
+var sseFC = f("recommenders", &iYwBN, &mYwBN, nil, kL, &eseFC)
+var s4p9K = f("nextToken", &iEW8R, nil, nil, ks, &e4p9K)
+var sCnU6 = s(&iCnU6, &mCnU6, nil, kT, &eCnU6)
+var sifAr = f("nextToken", &iEW8R, nil, nil, ks, &eifAr)
+var sUKkn = f("maxResults", &iXYwW, nil, nil, ki, &eUKkn)
+var sldS4 = s(&ildS4, &mldS4, nil, kT, &eldS4)
+var sxdHN = f("schemas", &iUvDp, &mUvDp, nil, kL, &exdHN)
+var snqHa = f("nextToken", &iEW8R, nil, nil, ks, &enqHa)
+var syGJn = s(&iyGJn, &myGJn, nil, kT, &eyGJn)
+var sQhHx = f("datasetGroupArn", &ic9eP, nil, nil, ks, &eQhHx)
+var siLd0 = f("nextToken", &iEW8R, nil, nil, ks, &eiLd0)
+var s0Csl = f("maxResults", &iXYwW, nil, nil, ki, &e0Csl)
+var sau1t = s(&iau1t, &mau1t, nil, kT, &eau1t)
+var sn3BY = f("solutions", &ijyve, &mjyve, nil, kL, &en3BY)
+var s9S74 = f("nextToken", &iEW8R, nil, nil, ks, &e9S74)
+var sTkHt = s(&iTkHt, &mTkHt, nil, kT, &eTkHt)
+var swmQU = f("solutionArn", &ic9eP, nil, nil, ks, &ewmQU)
+var sypoN = f("nextToken", &iEW8R, nil, nil, ks, &eypoN)
+var sqZO4 = f("maxResults", &iXYwW, nil, nil, ki, &eqZO4)
+var sSdf4 = s(&iSdf4, &mSdf4, nil, kT, &eSdf4)
+var sqQdL = f("solutionVersions", &iLiiI, &mLiiI, nil, kL, &eqQdL)
+var sevik = f("nextToken", &iEW8R, nil, nil, ks, &eevik)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ic9eP, nil, nil, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, nil, kL, &eHWdi)
+var sCQRr = s(&iCQRr, &mCQRr, nil, kT, &eCQRr)
+var sAuhd = f("recommenderArn", &ic9eP, nil, nil, ks, &eAuhd)
+var sSZaf = s(&iSZaf, &mSZaf, nil, kT, &eSZaf)
+var sdc29 = f("recommenderArn", &ic9eP, nil, nil, ks, &edc29)
+var sYrx7 = s(&iYrx7, &mYrx7, nil, kT, &eYrx7)
+var syfct = f("recommenderArn", &ic9eP, nil, nil, ks, &eyfct)
+var scxyR = s(&icxyR, &mcxyR, nil, kT, &ecxyR)
+var sHLMU = f("recommenderArn", &ic9eP, nil, nil, ks, &eHLMU)
+var swdTX = s(&iwdTX, &mwdTX, nil, kT, &ewdTX)
+var s5dPy = f("solutionVersionArn", &ic9eP, nil, nil, ks, &e5dPy)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ic9eP, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kL, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ic9eP, nil, nil, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var srEll = s(&irEll, &mrEll, nil, kT, &erEll)
+var sUqTb = f("campaignArn", &ic9eP, nil, nil, ks, &eUqTb)
+var s8dgE = f("solutionVersionArn", &ic9eP, nil, nil, ks, &e8dgE)
+var s39td = f("minProvisionedTPS", &irXy0, nil, nil, ki, &e39td)
+var sRQ33 = f("campaignConfig", &iN4dI, &mN4dI, nil, kT, &eRQ33)
+var ss4U7 = s(&is4U7, &ms4U7, nil, kT, &es4U7)
+var sd8Fr = f("campaignArn", &ic9eP, nil, nil, ks, &ed8Fr)
+var snVyj = s(&inVyj, &mnVyj, nil, kT, &enVyj)
+var svNjw = f("datasetArn", &ic9eP, nil, nil, ks, &evNjw)
+var s4V2w = f("schemaArn", &ic9eP, nil, nil, ks, &e4V2w)
+var sbIhR = s(&ibIhR, &mbIhR, nil, kT, &ebIhR)
+var s5kat = f("datasetArn", &ic9eP, nil, nil, ks, &e5kat)
+var sV1Mp = s(&iV1Mp, &mV1Mp, nil, kT, &eV1Mp)
+var sUPNY = f("addMetrics", &iayiB, &mayiB, nil, kL, &eUPNY)
+var sOduH = f("removeMetrics", &iTrza, &mTrza, nil, kL, &eOduH)
+var s2qXa = f("metricsOutputConfig", &iqDAP, &mqDAP, nil, kT, &e2qXa)
+var sAJXc = f("metricAttributionArn", &ic9eP, nil, nil, ks, &eAJXc)
+var saCeV = s(&iaCeV, &maCeV, nil, kT, &eaCeV)
+var s7gwG = f("metricAttributionArn", &ic9eP, nil, nil, ks, &e7gwG)
+var soHI4 = s(&ioHI4, &moHI4, nil, kT, &eoHI4)
+var sDUyB = f("recommenderArn", &ic9eP, nil, nil, ks, &eDUyB)
+var saWQ4 = f("recommenderConfig", &iU9JE, &mU9JE, nil, kT, &eaWQ4)
+var slmdL = s(&ilmdL, &mlmdL, nil, kT, &elmdL)
+var sr7HJ = f("recommenderArn", &ic9eP, nil, nil, ks, &er7HJ)
+var sbhNb = s(&ibhNb, &mbhNb, nil, kT, &ebhNb)
+var syth0 = f("solutionArn", &ic9eP, nil, nil, ks, &eyth0)
+var shl3a = f("performAutoTraining", &iH3k9, nil, nil, kz, &ehl3a)
+var siE67 = f("performIncrementalUpdate", &iQKeC, nil, nil, kz, &eiE67)
+var sYAW7 = f("solutionUpdateConfig", &imbQd, &mmbQd, nil, kT, &eYAW7)
+var sYnPW = s(&iYnPW, &mYnPW, nil, kT, &eYnPW)
+var s5TFu = f("solutionArn", &ic9eP, nil, nil, ks, &e5TFu)
+
+var CreateBatchInferenceJob = &sMnDt
+
+var CreateBatchSegmentJob = &sqa1q
+
+var CreateCampaign = &sQ6MD
+
+var CreateDataDeletionJob = &syxr8
+
+var CreateDataset = &sFAbL
+
+var CreateDatasetExportJob = &s8xnr
+
+var CreateDatasetGroup = &sj3Is
+
+var CreateDatasetImportJob = &sZaCf
+
+var CreateEventTracker = &sIW3d
+
+var CreateFilter = &s1q90
+
+var CreateMetricAttribution = &sb47D
+
+var CreateRecommender = &sFb4u
+
+var CreateSchema = &swW2Z
+
+var CreateSolution = &ss9uI
+
+var CreateSolutionVersion = &srEit
+
+var DeleteCampaign = &sHJce
+
+var DeleteDataset = &swXFO
+
+var DeleteDatasetGroup = &sk0ct
+
+var DeleteEventTracker = &sVijF
+
+var DeleteFilter = &s1o1i
+
+var DeleteMetricAttribution = &sYgFm
+
+var DeleteRecommender = &sbuH4
+
+var DeleteSchema = &slFuu
+
+var DeleteSolution = &sCCJq
+
+var DescribeAlgorithm = &sYQml
+
+var DescribeBatchInferenceJob = &s0ldW
+
+var DescribeBatchSegmentJob = &sotpl
+
+var DescribeCampaign = &sZ8jI
+
+var DescribeDataDeletionJob = &sUnmd
+
+var DescribeDataset = &saShK
+
+var DescribeDatasetExportJob = &sxils
+
+var DescribeDatasetGroup = &stYnX
+
+var DescribeDatasetImportJob = &svsO0
+
+var DescribeEventTracker = &strcA
+
+var DescribeFeatureTransformation = &s7DwW
+
+var DescribeFilter = &s0ka7
+
+var DescribeMetricAttribution = &sFVJh
+
+var DescribeRecipe = &sHFur
+
+var DescribeRecommender = &sCjeh
+
+var DescribeSchema = &sSKTl
+
+var DescribeSolution = &soFpp
+
+var DescribeSolutionVersion = &sPtDn
+
+var GetSolutionMetrics = &sAwg6
+
+var ListBatchInferenceJobs = &ssmFJ
+
+var ListBatchSegmentJobs = &shunv
+
+var ListCampaigns = &s5Wa2
+
+var ListDataDeletionJobs = &sXnxK
+
+var ListDatasetExportJobs = &sRldR
+
+var ListDatasetGroups = &szp2G
+
+var ListDatasetImportJobs = &sTZwI
+
+var ListDatasets = &sVarM
+
+var ListEventTrackers = &sIiwC
+
+var ListFilters = &se1bA
+
+var ListMetricAttributionMetrics = &sYE2s
+
+var ListMetricAttributions = &sj3he
+
+var ListRecipes = &syOvr
+
+var ListRecommenders = &sVLxJ
+
+var ListSchemas = &s2H7g
+
+var ListSolutions = &silMI
+
+var ListSolutionVersions = &szZVo
+
+var ListTagsForResource = &sM9Sf
+
+var StartRecommender = &slWmH
+
+var StopRecommender = &somlB
+
+var StopSolutionVersionCreation = &sx5ym
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateCampaign = &sIiA3
+
+var UpdateDataset = &smbi9
+
+var UpdateMetricAttribution = &szrES
+
+var UpdateRecommender = &sLQi7
+
+var UpdateSolution = &s0dRE
+
+var _AmazonPersonalize = &sVvQL
+
+var _AccountId = &sB6R6
+
+var Algorithm = &sE1p3
+var Algorithm_name = &sXFrD
+var Algorithm_algorithmArn = &sWy1I
+var Algorithm_algorithmImage = &sk8A9
+var Algorithm_defaultHyperParameters = &sfjB0
+var Algorithm_defaultHyperParameterRanges = &s39ma
+var Algorithm_defaultResourceConfig = &soukV
+var Algorithm_trainingInputMode = &sf9Dg
+var Algorithm_roleArn = &sPSZD
+var Algorithm_creationDateTime = &sP78T
+var Algorithm_lastUpdatedDateTime = &siK2c
+
+var AlgorithmImage = &sVYdW
+var AlgorithmImage_name = &sqbXZ
+var AlgorithmImage_dockerURI = &sY2iT
+
+var _Arn = &sc9eP
+
+var _ArnList = &sz0F0
+var _ArnList_member = &sJcM8
+
+var AutoMLConfig = &sUbua
+var AutoMLConfig_metricName = &sr5hc
+var AutoMLConfig_recipeList = &siJYW
+
+var AutoMLResult = &sKLCm
+var AutoMLResult_bestRecipeArn = &sKTjU
+
+var AutoTrainingConfig = &sB4qR
+var AutoTrainingConfig_schedulingExpression = &shsXh
+
+var _AvroSchema = &sVGXm
+
+var BatchInferenceJob = &sEmZI
+var BatchInferenceJob_jobName = &s9mPW
+var BatchInferenceJob_batchInferenceJobArn = &svjDG
+var BatchInferenceJob_filterArn = &sz5pW
+var BatchInferenceJob_failureReason = &s8cCf
+var BatchInferenceJob_solutionVersionArn = &sGFhl
+var BatchInferenceJob_numResults = &sBBvD
+var BatchInferenceJob_jobInput = &sRBDn
+var BatchInferenceJob_jobOutput = &sgA1f
+var BatchInferenceJob_batchInferenceJobConfig = &suRy3
+var BatchInferenceJob_roleArn = &spLYg
+var BatchInferenceJob_batchInferenceJobMode = &s7Sk8
+var BatchInferenceJob_themeGenerationConfig = &sJUPV
+var BatchInferenceJob_status = &s4EOm
+var BatchInferenceJob_creationDateTime = &soSfh
+var BatchInferenceJob_lastUpdatedDateTime = &sMTJB
+
+var BatchInferenceJobConfig = &sBlM9
+var BatchInferenceJobConfig_itemExplorationConfig = &s30dD
+var BatchInferenceJobConfig_rankingInfluence = &sHFQ3
+
+var BatchInferenceJobInput = &seuRS
+var BatchInferenceJobInput_s3DataSource = &soLz9
+
+var BatchInferenceJobMode = &sUtMg
+var BatchInferenceJobMode_BATCH_INFERENCE = &sXgg1
+var BatchInferenceJobMode_THEME_GENERATION = &sbNdy
+
+var BatchInferenceJobOutput = &s6BA1
+var BatchInferenceJobOutput_s3DataDestination = &sKGjj
+
+var _BatchInferenceJobs = &s5JnI
+var _BatchInferenceJobs_member = &sCkfi
+
+var BatchInferenceJobSummary = &seJ0T
+var BatchInferenceJobSummary_batchInferenceJobArn = &szIxR
+var BatchInferenceJobSummary_jobName = &syTZq
+var BatchInferenceJobSummary_status = &sRAym
+var BatchInferenceJobSummary_creationDateTime = &s0O87
+var BatchInferenceJobSummary_lastUpdatedDateTime = &swKVl
+var BatchInferenceJobSummary_failureReason = &s3SN4
+var BatchInferenceJobSummary_solutionVersionArn = &shgOL
+var BatchInferenceJobSummary_batchInferenceJobMode = &s277Z
+
+var BatchSegmentJob = &s1kyz
+var BatchSegmentJob_jobName = &sxVwB
+var BatchSegmentJob_batchSegmentJobArn = &sdDds
+var BatchSegmentJob_filterArn = &slTKB
+var BatchSegmentJob_failureReason = &sHS06
+var BatchSegmentJob_solutionVersionArn = &s5usg
+var BatchSegmentJob_numResults = &sC6Jx
+var BatchSegmentJob_jobInput = &s70aD
+var BatchSegmentJob_jobOutput = &s65t2
+var BatchSegmentJob_roleArn = &sowNy
+var BatchSegmentJob_status = &s245z
+var BatchSegmentJob_creationDateTime = &sg3pO
+var BatchSegmentJob_lastUpdatedDateTime = &sUbxd
+
+var BatchSegmentJobInput = &sG7ot
+var BatchSegmentJobInput_s3DataSource = &sCPtI
+
+var BatchSegmentJobOutput = &snm7c
+var BatchSegmentJobOutput_s3DataDestination = &s5C8j
+
+var _BatchSegmentJobs = &s2hhD
+var _BatchSegmentJobs_member = &syTDE
+
+var BatchSegmentJobSummary = &stM7y
+var BatchSegmentJobSummary_batchSegmentJobArn = &sYEuC
+var BatchSegmentJobSummary_jobName = &sdHdB
+var BatchSegmentJobSummary_status = &srvvT
+var BatchSegmentJobSummary_creationDateTime = &sx3lN
+var BatchSegmentJobSummary_lastUpdatedDateTime = &sxgue
+var BatchSegmentJobSummary_failureReason = &sXT3O
+var BatchSegmentJobSummary_solutionVersionArn = &sWlqn
+
+var _Boolean = &sQ92R
+
+var Campaign = &sdXlC
+var Campaign_name = &sH3K5
+var Campaign_campaignArn = &srJoa
+var Campaign_solutionVersionArn = &shcDT
+var Campaign_minProvisionedTPS = &syyXf
+var Campaign_campaignConfig = &so0qy
+var Campaign_status = &sZEJa
+var Campaign_failureReason = &s7VdM
+var Campaign_creationDateTime = &sduN4
+var Campaign_lastUpdatedDateTime = &sGnId
+var Campaign_latestCampaignUpdate = &sTwgu
+
+var CampaignConfig = &sN4dI
+var CampaignConfig_itemExplorationConfig = &s53BY
+var CampaignConfig_enableMetadataWithRecommendations = &sR49c
+var CampaignConfig_syncWithLatestSolutionVersion = &s8pGL
+var CampaignConfig_rankingInfluence = &sigZ0
+
+var _Campaigns = &sPSrR
+var _Campaigns_member = &sArWT
+
+var CampaignSummary = &sQ7Et
+var CampaignSummary_name = &sAiBU
+var CampaignSummary_campaignArn = &sdSSl
+var CampaignSummary_status = &shg9g
+var CampaignSummary_creationDateTime = &sn8oG
+var CampaignSummary_lastUpdatedDateTime = &s5iax
+var CampaignSummary_failureReason = &s7Vtl
+
+var CampaignUpdateSummary = &sY9ks
+var CampaignUpdateSummary_solutionVersionArn = &smJ5p
+var CampaignUpdateSummary_minProvisionedTPS = &szfpg
+var CampaignUpdateSummary_campaignConfig = &skbzw
+var CampaignUpdateSummary_status = &sU185
+var CampaignUpdateSummary_failureReason = &s98J5
+var CampaignUpdateSummary_creationDateTime = &syAsr
+var CampaignUpdateSummary_lastUpdatedDateTime = &sZa5t
+
+var CategoricalHyperParameterRange = &sBg4i
+var CategoricalHyperParameterRange_name = &sRU1B
+var CategoricalHyperParameterRange_values = &sUjpQ
+
+var _CategoricalHyperParameterRanges = &sHHXZ
+var _CategoricalHyperParameterRanges_member = &ser1V
+
+var _CategoricalValue = &sA8xr
+
+var _CategoricalValues = &sIO8p
+var _CategoricalValues_member = &s4qeK
+
+var _ColumnName = &sNqph
+
+var _ColumnNamesList = &sRe98
+var _ColumnNamesList_member = &s3SLA
+
+var ContinuousHyperParameterRange = &s7hvy
+var ContinuousHyperParameterRange_name = &sVtzb
+var ContinuousHyperParameterRange_minValue = &spQmc
+var ContinuousHyperParameterRange_maxValue = &sBWHE
+
+var _ContinuousHyperParameterRanges = &sbxl6
+var _ContinuousHyperParameterRanges_member = &sHjR9
+
+var _ContinuousMaxValue = &sdg4P
+
+var _ContinuousMinValue = &sGN8J
+
+var DataDeletionJob = &szVhF
+var DataDeletionJob_jobName = &swFr2
+var DataDeletionJob_dataDeletionJobArn = &sjqA1
+var DataDeletionJob_datasetGroupArn = &sott6
+var DataDeletionJob_dataSource = &swDYx
+var DataDeletionJob_roleArn = &snMKI
+var DataDeletionJob_status = &shXSE
+var DataDeletionJob_numDeleted = &shJbk
+var DataDeletionJob_creationDateTime = &sWPI7
+var DataDeletionJob_lastUpdatedDateTime = &sT54S
+var DataDeletionJob_failureReason = &sZKMK
+
+var _DataDeletionJobs = &sPLVc
+var _DataDeletionJobs_member = &sIO8N
+
+var DataDeletionJobSummary = &s0gAI
+var DataDeletionJobSummary_dataDeletionJobArn = &sBps1
+var DataDeletionJobSummary_datasetGroupArn = &svKuT
+var DataDeletionJobSummary_jobName = &sPqPh
+var DataDeletionJobSummary_status = &saIXg
+var DataDeletionJobSummary_creationDateTime = &s88di
+var DataDeletionJobSummary_lastUpdatedDateTime = &sjCp7
+var DataDeletionJobSummary_failureReason = &sm7Sk
+
+var Dataset = &su0WY
+var Dataset_name = &sRjkO
+var Dataset_datasetArn = &sqH6i
+var Dataset_datasetGroupArn = &suGxo
+var Dataset_datasetType = &s04Ne
+var Dataset_schemaArn = &sYo3N
+var Dataset_status = &sUCUm
+var Dataset_creationDateTime = &sGdDd
+var Dataset_lastUpdatedDateTime = &sVfl6
+var Dataset_latestDatasetUpdate = &sPCp3
+var Dataset_trackingId = &s74nI
+
+var DatasetExportJob = &ss2zy
+var DatasetExportJob_jobName = &sCby4
+var DatasetExportJob_datasetExportJobArn = &sMeqH
+var DatasetExportJob_datasetArn = &sRwxC
+var DatasetExportJob_ingestionMode = &sZbxS
+var DatasetExportJob_roleArn = &sxE1c
+var DatasetExportJob_status = &sD1d6
+var DatasetExportJob_jobOutput = &s0unp
+var DatasetExportJob_creationDateTime = &s9l8i
+var DatasetExportJob_lastUpdatedDateTime = &sS3wu
+var DatasetExportJob_failureReason = &sCBM6
+
+var DatasetExportJobOutput = &s8S5p
+var DatasetExportJobOutput_s3DataDestination = &syx2G
+
+var _DatasetExportJobs = &sXfqC
+var _DatasetExportJobs_member = &sy74d
+
+var DatasetExportJobSummary = &sRsAV
+var DatasetExportJobSummary_datasetExportJobArn = &sfHFJ
+var DatasetExportJobSummary_jobName = &sWrw0
+var DatasetExportJobSummary_status = &sud6T
+var DatasetExportJobSummary_creationDateTime = &st72y
+var DatasetExportJobSummary_lastUpdatedDateTime = &sx02J
+var DatasetExportJobSummary_failureReason = &seleI
+
+var DatasetGroup = &sIePF
+var DatasetGroup_name = &s8Fmw
+var DatasetGroup_datasetGroupArn = &spT0O
+var DatasetGroup_status = &sep6Y
+var DatasetGroup_roleArn = &s4Q0C
+var DatasetGroup_kmsKeyArn = &spvt1
+var DatasetGroup_creationDateTime = &sDgnW
+var DatasetGroup_lastUpdatedDateTime = &s0daR
+var DatasetGroup_failureReason = &s6FHG
+var DatasetGroup_domain = &sZzRk
+
+var _DatasetGroups = &sIRo3
+var _DatasetGroups_member = &sIobw
+
+var DatasetGroupSummary = &sngCo
+var DatasetGroupSummary_name = &sOV8P
+var DatasetGroupSummary_datasetGroupArn = &siIxc
+var DatasetGroupSummary_status = &sNxWO
+var DatasetGroupSummary_creationDateTime = &sO4q0
+var DatasetGroupSummary_lastUpdatedDateTime = &s9x1F
+var DatasetGroupSummary_failureReason = &sQ7fb
+var DatasetGroupSummary_domain = &sWEXm
+
+var DatasetImportJob = &s5sSM
+var DatasetImportJob_jobName = &sCtpw
+var DatasetImportJob_datasetImportJobArn = &sUchx
+var DatasetImportJob_datasetArn = &smv72
+var DatasetImportJob_dataSource = &swskB
+var DatasetImportJob_roleArn = &shy5G
+var DatasetImportJob_status = &stYQL
+var DatasetImportJob_creationDateTime = &sheFG
+var DatasetImportJob_lastUpdatedDateTime = &slPps
+var DatasetImportJob_failureReason = &sV2oe
+var DatasetImportJob_importMode = &swoNq
+var DatasetImportJob_publishAttributionMetricsToS3 = &sulpw
+
+var _DatasetImportJobs = &sgdT1
+var _DatasetImportJobs_member = &smfq3
+
+var DatasetImportJobSummary = &sJh88
+var DatasetImportJobSummary_datasetImportJobArn = &sCbwV
+var DatasetImportJobSummary_jobName = &sCMyM
+var DatasetImportJobSummary_status = &sCEz7
+var DatasetImportJobSummary_creationDateTime = &stWd8
+var DatasetImportJobSummary_lastUpdatedDateTime = &sHwYA
+var DatasetImportJobSummary_failureReason = &sG0Ql
+var DatasetImportJobSummary_importMode = &sGiK1
+
+var _Datasets = &sy1zt
+var _Datasets_member = &sLGe9
+
+var DatasetSchema = &stbEu
+var DatasetSchema_name = &soItY
+var DatasetSchema_schemaArn = &swG9d
+var DatasetSchema_schema = &s3o3w
+var DatasetSchema_creationDateTime = &soDYQ
+var DatasetSchema_lastUpdatedDateTime = &s2Cu0
+var DatasetSchema_domain = &sw6Hy
+
+var DatasetSchemaSummary = &ssD5z
+var DatasetSchemaSummary_name = &sGBpN
+var DatasetSchemaSummary_schemaArn = &seIqx
+var DatasetSchemaSummary_creationDateTime = &seYK1
+var DatasetSchemaSummary_lastUpdatedDateTime = &s7e8e
+var DatasetSchemaSummary_domain = &sfyBi
+
+var DatasetSummary = &s5Xbx
+var DatasetSummary_name = &sMxcX
+var DatasetSummary_datasetArn = &srGnR
+var DatasetSummary_datasetType = &s3D12
+var DatasetSummary_status = &sbeFl
+var DatasetSummary_creationDateTime = &syURd
+var DatasetSummary_lastUpdatedDateTime = &sFHPa
+
+var _DatasetType = &scUUN
+
+var DatasetUpdateSummary = &sVGCT
+var DatasetUpdateSummary_schemaArn = &sgY2B
+var DatasetUpdateSummary_status = &sNc4l
+var DatasetUpdateSummary_failureReason = &sC2G5
+var DatasetUpdateSummary_creationDateTime = &s3ybo
+var DatasetUpdateSummary_lastUpdatedDateTime = &sPLw1
+
+var DataSource = &sVaEN
+var DataSource_dataLocation = &sIR75
+
+var _Date = &sLagr
+
+var DefaultCategoricalHyperParameterRange = &s7ywX
+var DefaultCategoricalHyperParameterRange_name = &sVnsd
+var DefaultCategoricalHyperParameterRange_values = &sYzqI
+var DefaultCategoricalHyperParameterRange_isTunable = &se0Ig
+
+var _DefaultCategoricalHyperParameterRanges = &sKPBo
+var _DefaultCategoricalHyperParameterRanges_member = &sCsCb
+
+var DefaultContinuousHyperParameterRange = &sqJJ6
+var DefaultContinuousHyperParameterRange_name = &sGrdz
+var DefaultContinuousHyperParameterRange_minValue = &sYv93
+var DefaultContinuousHyperParameterRange_maxValue = &sxF9W
+var DefaultContinuousHyperParameterRange_isTunable = &s0rbX
+
+var _DefaultContinuousHyperParameterRanges = &sWBVn
+var _DefaultContinuousHyperParameterRanges_member = &sT4oS
+
+var DefaultHyperParameterRanges = &syVFE
+var DefaultHyperParameterRanges_integerHyperParameterRanges = &sII8x
+var DefaultHyperParameterRanges_continuousHyperParameterRanges = &sKWro
+var DefaultHyperParameterRanges_categoricalHyperParameterRanges = &sMxSk
+
+var DefaultIntegerHyperParameterRange = &s8biM
+var DefaultIntegerHyperParameterRange_name = &sKk71
+var DefaultIntegerHyperParameterRange_minValue = &sP1yX
+var DefaultIntegerHyperParameterRange_maxValue = &snLjM
+var DefaultIntegerHyperParameterRange_isTunable = &s9DQU
+
+var _DefaultIntegerHyperParameterRanges = &sPHPm
+var _DefaultIntegerHyperParameterRanges_member = &sugLI
+
+var _Description = &saKgY
+
+var _DockerURI = &s5zzC
+
+var Domain = &stoh9
+var Domain_ECOMMERCE = &sL1iC
+var Domain_VIDEO_ON_DEMAND = &sx37O
+
+var _ErrorMessage = &suPT3
+
+var EventParameters = &sf4O3
+var EventParameters_eventType = &stuZt
+var EventParameters_eventValueThreshold = &sT5gM
+var EventParameters_weight = &sy91d
+
+var _EventParametersList = &sKCgE
+var _EventParametersList_member = &sm7N4
+
+var EventsConfig = &smtjk
+var EventsConfig_eventParametersList = &sYkAy
+
+var EventTracker = &sST3j
+var EventTracker_name = &sKl2N
+var EventTracker_eventTrackerArn = &ssv6L
+var EventTracker_accountId = &sU6Eb
+var EventTracker_trackingId = &soSlw
+var EventTracker_datasetGroupArn = &sLdiU
+var EventTracker_status = &sXza7
+var EventTracker_creationDateTime = &syGvT
+var EventTracker_lastUpdatedDateTime = &sFIEh
+
+var _EventTrackers = &sYHOh
+var _EventTrackers_member = &sfOU9
+
+var EventTrackerSummary = &se7Lp
+var EventTrackerSummary_name = &sgTra
+var EventTrackerSummary_eventTrackerArn = &sjYFl
+var EventTrackerSummary_status = &sa0nu
+var EventTrackerSummary_creationDateTime = &sAXjW
+var EventTrackerSummary_lastUpdatedDateTime = &sHGnH
+
+var _EventType = &sCB9J
+
+var _EventTypeThresholdValue = &sFmwa
+
+var _EventTypeWeight = &sbkaB
+
+var _EventValueThreshold = &sXAve
+
+var _ExcludedDatasetColumns = &syzxf
+var _ExcludedDatasetColumns_key = &sv4sO
+var _ExcludedDatasetColumns_value = &sLf8U
+
+var _FailureReason = &s9PO8
+
+var FeatureTransformation = &sVamb
+var FeatureTransformation_name = &sna0f
+var FeatureTransformation_featureTransformationArn = &sCwQS
+var FeatureTransformation_defaultParameters = &sj6L6
+var FeatureTransformation_creationDateTime = &sTPFo
+var FeatureTransformation_lastUpdatedDateTime = &s4kfa
+var FeatureTransformation_status = &sDWWX
+
+var _FeatureTransformationParameters = &s4v5d
+var _FeatureTransformationParameters_key = &ssQ65
+var _FeatureTransformationParameters_value = &soeM4
+
+var _FeaturizationParameters = &swoVX
+var _FeaturizationParameters_key = &s3ily
+var _FeaturizationParameters_value = &setqP
+
+var FieldsForThemeGeneration = &so42K
+var FieldsForThemeGeneration_itemName = &sJKqO
+
+var Filter = &sq2Rq
+var Filter_name = &s8uYa
+var Filter_filterArn = &stJ8t
+var Filter_creationDateTime = &syehm
+var Filter_lastUpdatedDateTime = &sr4zw
+var Filter_datasetGroupArn = &sk82i
+var Filter_failureReason = &sBe0d
+var Filter_filterExpression = &sTnwM
+var Filter_status = &stBbr
+
+var _FilterExpression = &sm3QR
+
+var _Filters = &s0Bz0
+var _Filters_member = &sCgzy
+
+var FilterSummary = &sMX7M
+var FilterSummary_name = &s4W7T
+var FilterSummary_filterArn = &shm1h
+var FilterSummary_creationDateTime = &sfiJK
+var FilterSummary_lastUpdatedDateTime = &sV1zE
+var FilterSummary_datasetGroupArn = &sEkSa
+var FilterSummary_failureReason = &s1LJB
+var FilterSummary_status = &sXRqm
+
+var HPOConfig = &s7tzx
+var HPOConfig_hpoObjective = &sXsnf
+var HPOConfig_hpoResourceConfig = &sBsjQ
+var HPOConfig_algorithmHyperParameterRanges = &sVnJV
+
+var HPOObjective = &sZzAC
+var HPOObjective_type = &shd1K
+var HPOObjective_metricName = &s65PU
+var HPOObjective_metricRegex = &sVWJ1
+
+var _HPOObjectiveType = &sklr0
+
+var _HPOResource = &sHUXM
+
+var HPOResourceConfig = &sQ0vN
+var HPOResourceConfig_maxNumberOfTrainingJobs = &scTaK
+var HPOResourceConfig_maxParallelTrainingJobs = &sKTdO
+
+var HyperParameterRanges = &si0Ln
+var HyperParameterRanges_integerHyperParameterRanges = &se0BV
+var HyperParameterRanges_continuousHyperParameterRanges = &senIU
+var HyperParameterRanges_categoricalHyperParameterRanges = &s5YMO
+
+var _HyperParameters = &sO6Sd
+var _HyperParameters_key = &sQ0LM
+var _HyperParameters_value = &srLsw
+
+var ImportMode = &sXKZx
+var ImportMode_FULL = &s5cNI
+var ImportMode_INCREMENTAL = &se28s
+
+var _IncludedDatasetColumns = &sukIl
+var _IncludedDatasetColumns_key = &sAX9S
+var _IncludedDatasetColumns_value = &sAYiA
+
+var IngestionMode = &smEzL
+var IngestionMode_BULK = &s2GE3
+var IngestionMode_PUT = &sN5tQ
+var IngestionMode_ALL = &smOAc
+
+var _Integer = &saffA
+
+var IntegerHyperParameterRange = &sBRfK
+var IntegerHyperParameterRange_name = &sOWZK
+var IntegerHyperParameterRange_minValue = &s0JFy
+var IntegerHyperParameterRange_maxValue = &smIPk
+
+var _IntegerHyperParameterRanges = &sEzGZ
+var _IntegerHyperParameterRanges_member = &sJeeF
+
+var _IntegerMaxValue = &svAhu
+
+var _IntegerMinValue = &sfDKi
+
+var InvalidInputException = &sHciu
+var InvalidInputException_message = &stWCw
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_message = &slbzb
+
+var _ItemAttribute = &sAIlk
+
+var _KmsKeyArn = &sNyb9
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _MaxResults = &sXYwW
+
+var MetricAttribute = &sopjz
+var MetricAttribute_eventType = &sUzRR
+var MetricAttribute_metricName = &sqsRb
+var MetricAttribute_expression = &sHaIp
+
+var _MetricAttributes = &sayiB
+var _MetricAttributes_member = &s9BG0
+
+var _MetricAttributesNamesList = &sTrza
+var _MetricAttributesNamesList_member = &sj5bL
+
+var MetricAttribution = &sEuSW
+var MetricAttribution_name = &sjdpY
+var MetricAttribution_metricAttributionArn = &s3zop
+var MetricAttribution_datasetGroupArn = &sQZYP
+var MetricAttribution_metricsOutputConfig = &shsyT
+var MetricAttribution_status = &suwct
+var MetricAttribution_creationDateTime = &stdCh
+var MetricAttribution_lastUpdatedDateTime = &sbAmq
+var MetricAttribution_failureReason = &s3uqk
+
+var MetricAttributionOutput = &sqDAP
+var MetricAttributionOutput_s3DataDestination = &sZaSU
+var MetricAttributionOutput_roleArn = &sPyRP
+
+var _MetricAttributions = &sAtDD
+var _MetricAttributions_member = &shAaR
+
+var MetricAttributionSummary = &sSuJi
+var MetricAttributionSummary_name = &sAfe9
+var MetricAttributionSummary_metricAttributionArn = &szubw
+var MetricAttributionSummary_status = &scTs8
+var MetricAttributionSummary_creationDateTime = &sZo9P
+var MetricAttributionSummary_lastUpdatedDateTime = &saAGl
+var MetricAttributionSummary_failureReason = &sXwiA
+
+var _MetricExpression = &sbXU7
+
+var _MetricName = &stfSC
+
+var _MetricRegex = &sC9ih
+
+var _Metrics = &sPvNS
+var _Metrics_key = &sx9Y7
+var _Metrics_value = &sUUJH
+
+var _MetricValue = &sIRbA
+
+var _Name = &sLDAO
+
+var _NextToken = &sEW8R
+
+var _NumBatchResults = &soc4p
+
+var ObjectiveSensitivity = &sF5C2
+var ObjectiveSensitivity_LOW = &sAE1y
+var ObjectiveSensitivity_MEDIUM = &sje0d
+var ObjectiveSensitivity_HIGH = &squeI
+var ObjectiveSensitivity_OFF = &seG8p
+
+var OptimizationObjective = &sNrSu
+var OptimizationObjective_itemAttribute = &sIoZX
+var OptimizationObjective_objectiveSensitivity = &s3cWf
+
+var _ParameterName = &s7vPC
+
+var _ParameterValue = &sKiVK
+
+var _PerformAutoML = &sKumX
+
+var _PerformAutoTraining = &sH3k9
+
+var _PerformHPO = &sLESX
+
+var _PerformIncrementalUpdate = &sQKeC
+
+var _RankingInfluence = &sTwmY
+var _RankingInfluence_key = &sYoXU
+var _RankingInfluence_value = &sVau8
+
+var RankingInfluenceType = &sYEF5
+var RankingInfluenceType_POPULARITY = &soQL3
+var RankingInfluenceType_FRESHNESS = &sKpI8
+
+var _RankingInfluenceWeight = &sEhWc
+
+var Recipe = &skhBE
+var Recipe_name = &sGlwV
+var Recipe_recipeArn = &sV7Ju
+var Recipe_algorithmArn = &szm8m
+var Recipe_featureTransformationArn = &suvjY
+var Recipe_status = &screy
+var Recipe_description = &sUWOc
+var Recipe_creationDateTime = &s9mWe
+var Recipe_recipeType = &sY1mn
+var Recipe_lastUpdatedDateTime = &sbidD
+
+var RecipeProvider = &sI30q
+var RecipeProvider_SERVICE = &sg3D3
+
+var _Recipes = &std5O
+var _Recipes_member = &sN51C
+
+var RecipeSummary = &skvln
+var RecipeSummary_name = &sRCRS
+var RecipeSummary_recipeArn = &siwLW
+var RecipeSummary_status = &sHLj4
+var RecipeSummary_creationDateTime = &s7TnU
+var RecipeSummary_lastUpdatedDateTime = &s3WxQ
+var RecipeSummary_domain = &s4KHU
+
+var _RecipeType = &spjV9
+
+var Recommender = &sR1nx
+var Recommender_recommenderArn = &sludE
+var Recommender_datasetGroupArn = &sQiB7
+var Recommender_name = &sgsJ6
+var Recommender_recipeArn = &s05Tp
+var Recommender_recommenderConfig = &sSH2N
+var Recommender_creationDateTime = &sDYCQ
+var Recommender_lastUpdatedDateTime = &sPRzW
+var Recommender_status = &say4K
+var Recommender_failureReason = &sHKu8
+var Recommender_latestRecommenderUpdate = &syUAl
+var Recommender_modelMetrics = &sTlQW
+
+var RecommenderConfig = &sU9JE
+var RecommenderConfig_itemExplorationConfig = &sHARd
+var RecommenderConfig_minRecommendationRequestsPerSecond = &szepR
+var RecommenderConfig_trainingDataConfig = &sfDdv
+var RecommenderConfig_enableMetadataWithRecommendations = &sVPpQ
+
+var _Recommenders = &sYwBN
+var _Recommenders_member = &sYVvI
+
+var RecommenderSummary = &szXjL
+var RecommenderSummary_name = &samWw
+var RecommenderSummary_recommenderArn = &srDNr
+var RecommenderSummary_datasetGroupArn = &s0EMt
+var RecommenderSummary_recipeArn = &s4Ht3
+var RecommenderSummary_recommenderConfig = &sj9qz
+var RecommenderSummary_status = &s3sah
+var RecommenderSummary_creationDateTime = &sLUWI
+var RecommenderSummary_lastUpdatedDateTime = &sFOhB
+
+var RecommenderUpdateSummary = &silrY
+var RecommenderUpdateSummary_recommenderConfig = &sT4e8
+var RecommenderUpdateSummary_creationDateTime = &sDq3v
+var RecommenderUpdateSummary_lastUpdatedDateTime = &ssgou
+var RecommenderUpdateSummary_status = &s0u8M
+var RecommenderUpdateSummary_failureReason = &sRP2K
+
+var ResourceAlreadyExistsException = &smHkZ
+var ResourceAlreadyExistsException_message = &sc2lS
+
+var _ResourceConfig = &scdk8
+var _ResourceConfig_key = &sDOi1
+var _ResourceConfig_value = &s7BuX
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_message = &ssgjQ
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _RoleArn = &sRsV6
+
+var S3DataConfig = &sYWXU
+var S3DataConfig_path = &stv6a
+var S3DataConfig_kmsKeyArn = &sJ7fc
+
+var _S3Location = &sJu0v
+
+var _SchedulingExpression = &slS02
+
+var _Schemas = &sUvDp
+var _Schemas_member = &sevdO
+
+var Solution = &shs5W
+var Solution_name = &sXCcz
+var Solution_solutionArn = &s6Wbc
+var Solution_performHPO = &sm70Q
+var Solution_performAutoML = &s6wmP
+var Solution_performAutoTraining = &sYQaU
+var Solution_performIncrementalUpdate = &srMMI
+var Solution_recipeArn = &sMWOQ
+var Solution_datasetGroupArn = &skb8b
+var Solution_eventType = &szwdx
+var Solution_solutionConfig = &s666s
+var Solution_autoMLResult = &s5JDC
+var Solution_status = &skxlu
+var Solution_creationDateTime = &skuFl
+var Solution_lastUpdatedDateTime = &sdRDd
+var Solution_latestSolutionVersion = &sHs32
+var Solution_latestSolutionUpdate = &sqqd0
+
+var SolutionConfig = &sm0Ia
+var SolutionConfig_eventValueThreshold = &ssffX
+var SolutionConfig_hpoConfig = &sb9fl
+var SolutionConfig_algorithmHyperParameters = &sEAha
+var SolutionConfig_featureTransformationParameters = &sdMdc
+var SolutionConfig_autoMLConfig = &svwIt
+var SolutionConfig_eventsConfig = &spFTD
+var SolutionConfig_optimizationObjective = &sw1Ej
+var SolutionConfig_trainingDataConfig = &sO6je
+var SolutionConfig_autoTrainingConfig = &seVrV
+
+var _Solutions = &sjyve
+var _Solutions_member = &s5zwj
+
+var SolutionSummary = &seWSA
+var SolutionSummary_name = &s08BE
+var SolutionSummary_solutionArn = &s7mkg
+var SolutionSummary_status = &spcg4
+var SolutionSummary_creationDateTime = &sbiBx
+var SolutionSummary_lastUpdatedDateTime = &sJp6A
+var SolutionSummary_recipeArn = &sUCqa
+
+var SolutionUpdateConfig = &smbQd
+var SolutionUpdateConfig_autoTrainingConfig = &s28Mm
+var SolutionUpdateConfig_eventsConfig = &sJc1F
+
+var SolutionUpdateSummary = &sVX1k
+var SolutionUpdateSummary_solutionUpdateConfig = &sMaJx
+var SolutionUpdateSummary_status = &svYJi
+var SolutionUpdateSummary_performAutoTraining = &sW7UP
+var SolutionUpdateSummary_performIncrementalUpdate = &sGotR
+var SolutionUpdateSummary_creationDateTime = &sXdjI
+var SolutionUpdateSummary_lastUpdatedDateTime = &sycsl
+var SolutionUpdateSummary_failureReason = &s0ZFH
+
+var SolutionVersion = &sZEiN
+var SolutionVersion_name = &suEmE
+var SolutionVersion_solutionVersionArn = &sWWpp
+var SolutionVersion_solutionArn = &s1H5q
+var SolutionVersion_performHPO = &s1eaZ
+var SolutionVersion_performAutoML = &sj6Jv
+var SolutionVersion_performIncrementalUpdate = &ssf8T
+var SolutionVersion_recipeArn = &sGqTf
+var SolutionVersion_eventType = &s9hnb
+var SolutionVersion_datasetGroupArn = &s5Lm8
+var SolutionVersion_solutionConfig = &scetl
+var SolutionVersion_trainingHours = &sZJVc
+var SolutionVersion_trainingMode = &snkO6
+var SolutionVersion_tunedHPOParams = &sRXrV
+var SolutionVersion_status = &sL9DZ
+var SolutionVersion_failureReason = &sj9pa
+var SolutionVersion_creationDateTime = &sLcTN
+var SolutionVersion_lastUpdatedDateTime = &sHWYq
+var SolutionVersion_trainingType = &sUF2Y
+
+var _SolutionVersions = &sLiiI
+var _SolutionVersions_member = &sR16B
+
+var SolutionVersionSummary = &scGIN
+var SolutionVersionSummary_solutionVersionArn = &sF6X6
+var SolutionVersionSummary_status = &smkN5
+var SolutionVersionSummary_trainingMode = &sHz6u
+var SolutionVersionSummary_trainingType = &sinUW
+var SolutionVersionSummary_creationDateTime = &sJBNR
+var SolutionVersionSummary_lastUpdatedDateTime = &sn3rg
+var SolutionVersionSummary_failureReason = &sOoqO
+
+var _Status = &sMUhg
+
+var Tag = &s40B7
+var Tag_tagKey = &sejVf
+var Tag_tagValue = &snX4o
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var ThemeGenerationConfig = &sPcIv
+var ThemeGenerationConfig_fieldsForThemeGeneration = &s9psx
+
+var TooManyTagKeysException = &sFXa7
+var TooManyTagKeysException_message = &sjcbd
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_message = &sj1Vo
+
+var _TrackingId = &sgWfg
+
+var TrainingDataConfig = &s6x3E
+var TrainingDataConfig_excludedDatasetColumns = &sgIzk
+var TrainingDataConfig_includedDatasetColumns = &sspFj
+
+var _TrainingHours = &sD8Aa
+
+var _TrainingInputMode = &sQz2S
+
+var TrainingMode = &sb8vJ
+var TrainingMode_FULL = &s9PQm
+var TrainingMode_UPDATE = &s3VmN
+var TrainingMode_AUTOTRAIN = &sDq31
+
+var TrainingType = &sQ9V2
+var TrainingType_AUTOMATIC = &syb2t
+var TrainingType_MANUAL = &sQabP
+
+var _TransactionsPerSecond = &srXy0
+
+var _Tunable = &sJAFL
+
+var TunedHPOParams = &s3Rei
+var TunedHPOParams_algorithmHyperParameters = &sXQX3
+
+var CreateBatchInferenceJobRequest = &slE6J
+var CreateBatchInferenceJobRequest_jobName = &sejLf
+var CreateBatchInferenceJobRequest_solutionVersionArn = &siPuy
+var CreateBatchInferenceJobRequest_filterArn = &s33Yr
+var CreateBatchInferenceJobRequest_numResults = &s7GXK
+var CreateBatchInferenceJobRequest_jobInput = &sMoor
+var CreateBatchInferenceJobRequest_jobOutput = &s79Jn
+var CreateBatchInferenceJobRequest_roleArn = &sJsJw
+var CreateBatchInferenceJobRequest_batchInferenceJobConfig = &soY2L
+var CreateBatchInferenceJobRequest_tags = &sjZQV
+var CreateBatchInferenceJobRequest_batchInferenceJobMode = &sQPsV
+var CreateBatchInferenceJobRequest_themeGenerationConfig = &sP4Cl
+
+var CreateBatchInferenceJobResponse = &sMa0r
+var CreateBatchInferenceJobResponse_batchInferenceJobArn = &sL5Yw
+
+var CreateBatchSegmentJobRequest = &ssbPJ
+var CreateBatchSegmentJobRequest_jobName = &sK4rD
+var CreateBatchSegmentJobRequest_solutionVersionArn = &sILKl
+var CreateBatchSegmentJobRequest_filterArn = &s8Odv
+var CreateBatchSegmentJobRequest_numResults = &s7X0p
+var CreateBatchSegmentJobRequest_jobInput = &stpOz
+var CreateBatchSegmentJobRequest_jobOutput = &sLJqT
+var CreateBatchSegmentJobRequest_roleArn = &saAtr
+var CreateBatchSegmentJobRequest_tags = &sGdd4
+
+var CreateBatchSegmentJobResponse = &shnWV
+var CreateBatchSegmentJobResponse_batchSegmentJobArn = &sctCO
+
+var CreateCampaignRequest = &siurF
+var CreateCampaignRequest_name = &sczlR
+var CreateCampaignRequest_solutionVersionArn = &sdijm
+var CreateCampaignRequest_minProvisionedTPS = &spjdD
+var CreateCampaignRequest_campaignConfig = &sVEtU
+var CreateCampaignRequest_tags = &ss97l
+
+var CreateCampaignResponse = &sIopV
+var CreateCampaignResponse_campaignArn = &swOgm
+
+var CreateDataDeletionJobRequest = &svkuS
+var CreateDataDeletionJobRequest_jobName = &s5fBk
+var CreateDataDeletionJobRequest_datasetGroupArn = &sYNPl
+var CreateDataDeletionJobRequest_dataSource = &sVDGE
+var CreateDataDeletionJobRequest_roleArn = &snbop
+var CreateDataDeletionJobRequest_tags = &szjBB
+
+var CreateDataDeletionJobResponse = &sQusS
+var CreateDataDeletionJobResponse_dataDeletionJobArn = &sAnaw
+
+var CreateDatasetExportJobRequest = &sdNBA
+var CreateDatasetExportJobRequest_jobName = &sjS9X
+var CreateDatasetExportJobRequest_datasetArn = &s4CDy
+var CreateDatasetExportJobRequest_ingestionMode = &sV8Qk
+var CreateDatasetExportJobRequest_roleArn = &sVnc4
+var CreateDatasetExportJobRequest_jobOutput = &sMlMy
+var CreateDatasetExportJobRequest_tags = &s8QFM
+
+var CreateDatasetExportJobResponse = &s7sMD
+var CreateDatasetExportJobResponse_datasetExportJobArn = &s2dMD
+
+var CreateDatasetGroupRequest = &sR89T
+var CreateDatasetGroupRequest_name = &sTG8A
+var CreateDatasetGroupRequest_roleArn = &sJKsH
+var CreateDatasetGroupRequest_kmsKeyArn = &sl9Xq
+var CreateDatasetGroupRequest_domain = &sk3MW
+var CreateDatasetGroupRequest_tags = &sNVlV
+
+var CreateDatasetGroupResponse = &sVXW3
+var CreateDatasetGroupResponse_datasetGroupArn = &sHYcf
+var CreateDatasetGroupResponse_domain = &szJwH
+
+var CreateDatasetImportJobRequest = &szNQa
+var CreateDatasetImportJobRequest_jobName = &spbxD
+var CreateDatasetImportJobRequest_datasetArn = &synjE
+var CreateDatasetImportJobRequest_dataSource = &sciM0
+var CreateDatasetImportJobRequest_roleArn = &spGjy
+var CreateDatasetImportJobRequest_tags = &suwxZ
+var CreateDatasetImportJobRequest_importMode = &sPf7o
+var CreateDatasetImportJobRequest_publishAttributionMetricsToS3 = &sVcfS
+
+var CreateDatasetImportJobResponse = &sWSgK
+var CreateDatasetImportJobResponse_datasetImportJobArn = &sTFDB
+
+var CreateDatasetRequest = &stErr
+var CreateDatasetRequest_name = &suusr
+var CreateDatasetRequest_schemaArn = &sZIFf
+var CreateDatasetRequest_datasetGroupArn = &s3EeQ
+var CreateDatasetRequest_datasetType = &sJmOU
+var CreateDatasetRequest_tags = &s3iPX
+
+var CreateDatasetResponse = &seqKe
+var CreateDatasetResponse_datasetArn = &sCQl8
+
+var CreateEventTrackerRequest = &sbxCI
+var CreateEventTrackerRequest_name = &supVx
+var CreateEventTrackerRequest_datasetGroupArn = &si5kv
+var CreateEventTrackerRequest_tags = &sIphs
+
+var CreateEventTrackerResponse = &snqmj
+var CreateEventTrackerResponse_eventTrackerArn = &srtPE
+var CreateEventTrackerResponse_trackingId = &smjpU
+
+var CreateFilterRequest = &sm1aZ
+var CreateFilterRequest_name = &swMAE
+var CreateFilterRequest_datasetGroupArn = &scNpt
+var CreateFilterRequest_filterExpression = &spLlV
+var CreateFilterRequest_tags = &s2FaM
+
+var CreateFilterResponse = &s6TSo
+var CreateFilterResponse_filterArn = &sZzvw
+
+var CreateMetricAttributionRequest = &smzf8
+var CreateMetricAttributionRequest_name = &sx4JC
+var CreateMetricAttributionRequest_datasetGroupArn = &soRH5
+var CreateMetricAttributionRequest_metrics = &sxgnM
+var CreateMetricAttributionRequest_metricsOutputConfig = &sTXTs
+
+var CreateMetricAttributionResponse = &sgnv2
+var CreateMetricAttributionResponse_metricAttributionArn = &sXIKI
+
+var CreateRecommenderRequest = &sps5F
+var CreateRecommenderRequest_name = &sVj9C
+var CreateRecommenderRequest_datasetGroupArn = &s3bpR
+var CreateRecommenderRequest_recipeArn = &s6Gd2
+var CreateRecommenderRequest_recommenderConfig = &skamZ
+var CreateRecommenderRequest_tags = &sGeTp
+
+var CreateRecommenderResponse = &sPoc2
+var CreateRecommenderResponse_recommenderArn = &sSZmn
+
+var CreateSchemaRequest = &sE3u1
+var CreateSchemaRequest_name = &sX8fi
+var CreateSchemaRequest_schema = &schEa
+var CreateSchemaRequest_domain = &siIoH
+
+var CreateSchemaResponse = &sYajH
+var CreateSchemaResponse_schemaArn = &sZU34
+
+var CreateSolutionRequest = &szgHE
+var CreateSolutionRequest_name = &sEX9z
+var CreateSolutionRequest_performHPO = &s7xaQ
+var CreateSolutionRequest_performAutoML = &sg7uf
+var CreateSolutionRequest_performAutoTraining = &shVC7
+var CreateSolutionRequest_performIncrementalUpdate = &sTGn7
+var CreateSolutionRequest_recipeArn = &sxK7e
+var CreateSolutionRequest_datasetGroupArn = &sIzEY
+var CreateSolutionRequest_eventType = &sgvzc
+var CreateSolutionRequest_solutionConfig = &sBVDq
+var CreateSolutionRequest_tags = &sK8J3
+
+var CreateSolutionResponse = &sERh6
+var CreateSolutionResponse_solutionArn = &swW7X
+
+var CreateSolutionVersionRequest = &sYp5e
+var CreateSolutionVersionRequest_name = &sOXfz
+var CreateSolutionVersionRequest_solutionArn = &sXlbW
+var CreateSolutionVersionRequest_trainingMode = &si022
+var CreateSolutionVersionRequest_tags = &ssDo4
+
+var CreateSolutionVersionResponse = &sxd8u
+var CreateSolutionVersionResponse_solutionVersionArn = &sjzi4
+
+var DeleteCampaignRequest = &s7dvi
+var DeleteCampaignRequest_campaignArn = &sb3Bz
+
+var DeleteDatasetGroupRequest = &sfGNM
+var DeleteDatasetGroupRequest_datasetGroupArn = &sEKn7
+
+var DeleteDatasetRequest = &s9MlC
+var DeleteDatasetRequest_datasetArn = &sNx9y
+
+var DeleteEventTrackerRequest = &s0aIb
+var DeleteEventTrackerRequest_eventTrackerArn = &ssiA5
+
+var DeleteFilterRequest = &sdpKR
+var DeleteFilterRequest_filterArn = &siqan
+
+var DeleteMetricAttributionRequest = &sFq6W
+var DeleteMetricAttributionRequest_metricAttributionArn = &sSh9J
+
+var DeleteRecommenderRequest = &sTtoh
+var DeleteRecommenderRequest_recommenderArn = &smfly
+
+var DeleteSchemaRequest = &sqoTJ
+var DeleteSchemaRequest_schemaArn = &sFjSa
+
+var DeleteSolutionRequest = &sX59I
+var DeleteSolutionRequest_solutionArn = &sp3Bd
+
+var DescribeAlgorithmRequest = &sanUL
+var DescribeAlgorithmRequest_algorithmArn = &skSXh
+
+var DescribeAlgorithmResponse = &ssZL5
+var DescribeAlgorithmResponse_algorithm = &s2DEi
+
+var DescribeBatchInferenceJobRequest = &s2CKd
+var DescribeBatchInferenceJobRequest_batchInferenceJobArn = &svwFQ
+
+var DescribeBatchInferenceJobResponse = &sBJKw
+var DescribeBatchInferenceJobResponse_batchInferenceJob = &sxI30
+
+var DescribeBatchSegmentJobRequest = &sRS2S
+var DescribeBatchSegmentJobRequest_batchSegmentJobArn = &sY0cP
+
+var DescribeBatchSegmentJobResponse = &swNR2
+var DescribeBatchSegmentJobResponse_batchSegmentJob = &sw1WE
+
+var DescribeCampaignRequest = &sX15o
+var DescribeCampaignRequest_campaignArn = &sBly3
+
+var DescribeCampaignResponse = &s0G8y
+var DescribeCampaignResponse_campaign = &sRdQU
+
+var DescribeDataDeletionJobRequest = &sPRSN
+var DescribeDataDeletionJobRequest_dataDeletionJobArn = &sdJcx
+
+var DescribeDataDeletionJobResponse = &suAO6
+var DescribeDataDeletionJobResponse_dataDeletionJob = &sboXy
+
+var DescribeDatasetExportJobRequest = &smHj5
+var DescribeDatasetExportJobRequest_datasetExportJobArn = &sg9T6
+
+var DescribeDatasetExportJobResponse = &sibLZ
+var DescribeDatasetExportJobResponse_datasetExportJob = &sQ9lP
+
+var DescribeDatasetGroupRequest = &sKJ1z
+var DescribeDatasetGroupRequest_datasetGroupArn = &sEPUz
+
+var DescribeDatasetGroupResponse = &slkg0
+var DescribeDatasetGroupResponse_datasetGroup = &sSgJS
+
+var DescribeDatasetImportJobRequest = &sQenn
+var DescribeDatasetImportJobRequest_datasetImportJobArn = &sL063
+
+var DescribeDatasetImportJobResponse = &sW9dO
+var DescribeDatasetImportJobResponse_datasetImportJob = &sCDxP
+
+var DescribeDatasetRequest = &sahkt
+var DescribeDatasetRequest_datasetArn = &sGX7N
+
+var DescribeDatasetResponse = &s9Ofd
+var DescribeDatasetResponse_dataset = &sAnL1
+
+var DescribeEventTrackerRequest = &sqSYv
+var DescribeEventTrackerRequest_eventTrackerArn = &sBG5b
+
+var DescribeEventTrackerResponse = &slHWS
+var DescribeEventTrackerResponse_eventTracker = &s0J42
+
+var DescribeFeatureTransformationRequest = &sUO8o
+var DescribeFeatureTransformationRequest_featureTransformationArn = &sVL4o
+
+var DescribeFeatureTransformationResponse = &sL2Zp
+var DescribeFeatureTransformationResponse_featureTransformation = &shR7W
+
+var DescribeFilterRequest = &sROSQ
+var DescribeFilterRequest_filterArn = &srjMv
+
+var DescribeFilterResponse = &sLeaX
+var DescribeFilterResponse_filter = &s3eTd
+
+var DescribeMetricAttributionRequest = &sXo7G
+var DescribeMetricAttributionRequest_metricAttributionArn = &sxv8U
+
+var DescribeMetricAttributionResponse = &sTL9N
+var DescribeMetricAttributionResponse_metricAttribution = &sMwFu
+
+var DescribeRecipeRequest = &sQReD
+var DescribeRecipeRequest_recipeArn = &sDaRf
+
+var DescribeRecipeResponse = &sVk1Q
+var DescribeRecipeResponse_recipe = &sYzuX
+
+var DescribeRecommenderRequest = &spcoc
+var DescribeRecommenderRequest_recommenderArn = &sN6KS
+
+var DescribeRecommenderResponse = &s6cTD
+var DescribeRecommenderResponse_recommender = &s3FbO
+
+var DescribeSchemaRequest = &snYeO
+var DescribeSchemaRequest_schemaArn = &sK8eZ
+
+var DescribeSchemaResponse = &s3QV5
+var DescribeSchemaResponse_schema = &s9zWh
+
+var DescribeSolutionRequest = &skadj
+var DescribeSolutionRequest_solutionArn = &snsUC
+
+var DescribeSolutionResponse = &sa44a
+var DescribeSolutionResponse_solution = &suuhS
+
+var DescribeSolutionVersionRequest = &s1DAc
+var DescribeSolutionVersionRequest_solutionVersionArn = &sfaNc
+
+var DescribeSolutionVersionResponse = &sKdT7
+var DescribeSolutionVersionResponse_solutionVersion = &sAKLS
+
+var GetSolutionMetricsRequest = &sXEb1
+var GetSolutionMetricsRequest_solutionVersionArn = &sNB2b
+
+var GetSolutionMetricsResponse = &sfs6Z
+var GetSolutionMetricsResponse_solutionVersionArn = &s6KVq
+var GetSolutionMetricsResponse_metrics = &s1uGl
+
+var ListBatchInferenceJobsRequest = &siRRr
+var ListBatchInferenceJobsRequest_solutionVersionArn = &syQQx
+var ListBatchInferenceJobsRequest_nextToken = &sNo15
+var ListBatchInferenceJobsRequest_maxResults = &sJtI8
+
+var ListBatchInferenceJobsResponse = &srxEq
+var ListBatchInferenceJobsResponse_batchInferenceJobs = &sUSv5
+var ListBatchInferenceJobsResponse_nextToken = &seVga
+
+var ListBatchSegmentJobsRequest = &sTuZk
+var ListBatchSegmentJobsRequest_solutionVersionArn = &seWb5
+var ListBatchSegmentJobsRequest_nextToken = &sI6mU
+var ListBatchSegmentJobsRequest_maxResults = &sqXEb
+
+var ListBatchSegmentJobsResponse = &sSffN
+var ListBatchSegmentJobsResponse_batchSegmentJobs = &snXgQ
+var ListBatchSegmentJobsResponse_nextToken = &sgZnd
+
+var ListCampaignsRequest = &syr8T
+var ListCampaignsRequest_solutionArn = &sZBfY
+var ListCampaignsRequest_nextToken = &s63Bg
+var ListCampaignsRequest_maxResults = &sPhQC
+
+var ListCampaignsResponse = &scaMa
+var ListCampaignsResponse_campaigns = &sAmfo
+var ListCampaignsResponse_nextToken = &sPNF7
+
+var ListDataDeletionJobsRequest = &scBZP
+var ListDataDeletionJobsRequest_datasetGroupArn = &sT48E
+var ListDataDeletionJobsRequest_nextToken = &sagfn
+var ListDataDeletionJobsRequest_maxResults = &szAJv
+
+var ListDataDeletionJobsResponse = &sZDzj
+var ListDataDeletionJobsResponse_dataDeletionJobs = &sCKuw
+var ListDataDeletionJobsResponse_nextToken = &shOek
+
+var ListDatasetExportJobsRequest = &sk8Q1
+var ListDatasetExportJobsRequest_datasetArn = &sHD0m
+var ListDatasetExportJobsRequest_nextToken = &sou8M
+var ListDatasetExportJobsRequest_maxResults = &sUWrT
+
+var ListDatasetExportJobsResponse = &swPIH
+var ListDatasetExportJobsResponse_datasetExportJobs = &sqOKp
+var ListDatasetExportJobsResponse_nextToken = &sN0xT
+
+var ListDatasetGroupsRequest = &s8xOb
+var ListDatasetGroupsRequest_nextToken = &sOMJz
+var ListDatasetGroupsRequest_maxResults = &sbvvo
+
+var ListDatasetGroupsResponse = &sLci4
+var ListDatasetGroupsResponse_datasetGroups = &scMpb
+var ListDatasetGroupsResponse_nextToken = &sW9a5
+
+var ListDatasetImportJobsRequest = &sLbCw
+var ListDatasetImportJobsRequest_datasetArn = &swvuP
+var ListDatasetImportJobsRequest_nextToken = &sQoRb
+var ListDatasetImportJobsRequest_maxResults = &sEzsJ
+
+var ListDatasetImportJobsResponse = &sJUOf
+var ListDatasetImportJobsResponse_datasetImportJobs = &syFOj
+var ListDatasetImportJobsResponse_nextToken = &seCad
+
+var ListDatasetsRequest = &sZ32p
+var ListDatasetsRequest_datasetGroupArn = &s995t
+var ListDatasetsRequest_nextToken = &sgAyf
+var ListDatasetsRequest_maxResults = &s9d6d
+
+var ListDatasetsResponse = &sZljo
+var ListDatasetsResponse_datasets = &sbs3W
+var ListDatasetsResponse_nextToken = &sSojm
+
+var ListEventTrackersRequest = &smXfF
+var ListEventTrackersRequest_datasetGroupArn = &sWLMs
+var ListEventTrackersRequest_nextToken = &sNHFv
+var ListEventTrackersRequest_maxResults = &swlhm
+
+var ListEventTrackersResponse = &sNByJ
+var ListEventTrackersResponse_eventTrackers = &sc5IS
+var ListEventTrackersResponse_nextToken = &sB6GE
+
+var ListFiltersRequest = &sOQyD
+var ListFiltersRequest_datasetGroupArn = &sOCIV
+var ListFiltersRequest_nextToken = &syutj
+var ListFiltersRequest_maxResults = &sEgXr
+
+var ListFiltersResponse = &s1xAC
+var ListFiltersResponse_Filters = &sThm3
+var ListFiltersResponse_nextToken = &sGP4U
+
+var ListMetricAttributionMetricsRequest = &sG0D1
+var ListMetricAttributionMetricsRequest_metricAttributionArn = &sYLN8
+var ListMetricAttributionMetricsRequest_nextToken = &saBUg
+var ListMetricAttributionMetricsRequest_maxResults = &st1ZH
+
+var ListMetricAttributionMetricsResponse = &srge5
+var ListMetricAttributionMetricsResponse_metrics = &s8nFn
+var ListMetricAttributionMetricsResponse_nextToken = &sfbb2
+
+var ListMetricAttributionsRequest = &shjWG
+var ListMetricAttributionsRequest_datasetGroupArn = &sAAbp
+var ListMetricAttributionsRequest_nextToken = &smsdw
+var ListMetricAttributionsRequest_maxResults = &syQx4
+
+var ListMetricAttributionsResponse = &sstbt
+var ListMetricAttributionsResponse_metricAttributions = &shyAv
+var ListMetricAttributionsResponse_nextToken = &sGEgK
+
+var ListRecipesRequest = &sNrxd
+var ListRecipesRequest_recipeProvider = &sfx16
+var ListRecipesRequest_nextToken = &sQsCs
+var ListRecipesRequest_maxResults = &sitcS
+var ListRecipesRequest_domain = &s6iFd
+
+var ListRecipesResponse = &sfRya
+var ListRecipesResponse_recipes = &s1aPC
+var ListRecipesResponse_nextToken = &su3fe
+
+var ListRecommendersRequest = &sDmVt
+var ListRecommendersRequest_datasetGroupArn = &s26w4
+var ListRecommendersRequest_nextToken = &sMM7F
+var ListRecommendersRequest_maxResults = &sLiHw
+
+var ListRecommendersResponse = &smPSh
+var ListRecommendersResponse_recommenders = &sseFC
+var ListRecommendersResponse_nextToken = &s4p9K
+
+var ListSchemasRequest = &sCnU6
+var ListSchemasRequest_nextToken = &sifAr
+var ListSchemasRequest_maxResults = &sUKkn
+
+var ListSchemasResponse = &sldS4
+var ListSchemasResponse_schemas = &sxdHN
+var ListSchemasResponse_nextToken = &snqHa
+
+var ListSolutionsRequest = &syGJn
+var ListSolutionsRequest_datasetGroupArn = &sQhHx
+var ListSolutionsRequest_nextToken = &siLd0
+var ListSolutionsRequest_maxResults = &s0Csl
+
+var ListSolutionsResponse = &sau1t
+var ListSolutionsResponse_solutions = &sn3BY
+var ListSolutionsResponse_nextToken = &s9S74
+
+var ListSolutionVersionsRequest = &sTkHt
+var ListSolutionVersionsRequest_solutionArn = &swmQU
+var ListSolutionVersionsRequest_nextToken = &sypoN
+var ListSolutionVersionsRequest_maxResults = &sqZO4
+
+var ListSolutionVersionsResponse = &sSdf4
+var ListSolutionVersionsResponse_solutionVersions = &sqQdL
+var ListSolutionVersionsResponse_nextToken = &sevik
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var StartRecommenderRequest = &sCQRr
+var StartRecommenderRequest_recommenderArn = &sAuhd
+
+var StartRecommenderResponse = &sSZaf
+var StartRecommenderResponse_recommenderArn = &sdc29
+
+var StopRecommenderRequest = &sYrx7
+var StopRecommenderRequest_recommenderArn = &syfct
+
+var StopRecommenderResponse = &scxyR
+var StopRecommenderResponse_recommenderArn = &sHLMU
+
+var StopSolutionVersionCreationRequest = &swdTX
+var StopSolutionVersionCreationRequest_solutionVersionArn = &s5dPy
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateCampaignRequest = &srEll
+var UpdateCampaignRequest_campaignArn = &sUqTb
+var UpdateCampaignRequest_solutionVersionArn = &s8dgE
+var UpdateCampaignRequest_minProvisionedTPS = &s39td
+var UpdateCampaignRequest_campaignConfig = &sRQ33
+
+var UpdateCampaignResponse = &ss4U7
+var UpdateCampaignResponse_campaignArn = &sd8Fr
+
+var UpdateDatasetRequest = &snVyj
+var UpdateDatasetRequest_datasetArn = &svNjw
+var UpdateDatasetRequest_schemaArn = &s4V2w
+
+var UpdateDatasetResponse = &sbIhR
+var UpdateDatasetResponse_datasetArn = &s5kat
+
+var UpdateMetricAttributionRequest = &sV1Mp
+var UpdateMetricAttributionRequest_addMetrics = &sUPNY
+var UpdateMetricAttributionRequest_removeMetrics = &sOduH
+var UpdateMetricAttributionRequest_metricsOutputConfig = &s2qXa
+var UpdateMetricAttributionRequest_metricAttributionArn = &sAJXc
+
+var UpdateMetricAttributionResponse = &saCeV
+var UpdateMetricAttributionResponse_metricAttributionArn = &s7gwG
+
+var UpdateRecommenderRequest = &soHI4
+var UpdateRecommenderRequest_recommenderArn = &sDUyB
+var UpdateRecommenderRequest_recommenderConfig = &saWQ4
+
+var UpdateRecommenderResponse = &slmdL
+var UpdateRecommenderResponse_recommenderArn = &sr7HJ
+
+var UpdateSolutionRequest = &sbhNb
+var UpdateSolutionRequest_solutionArn = &syth0
+var UpdateSolutionRequest_performAutoTraining = &shl3a
+var UpdateSolutionRequest_performIncrementalUpdate = &siE67
+var UpdateSolutionRequest_solutionUpdateConfig = &sYAW7
+
+var UpdateSolutionResponse = &sYnPW
+var UpdateSolutionResponse_solutionArn = &s5TFu
+
+var AmazonPersonalize = &smithy.ServiceSchema{Schema: &sVvQL, Version: "2018-05-22"}

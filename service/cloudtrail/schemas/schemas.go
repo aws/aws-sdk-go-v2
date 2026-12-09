@@ -7,5153 +7,4392 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAddTags                                                             smithy.SchemaExtensions
-	eCancelQuery                                                         smithy.SchemaExtensions
-	eCreateChannel                                                       smithy.SchemaExtensions
-	eCreateDashboard                                                     smithy.SchemaExtensions
-	eCreateEventDataStore                                                smithy.SchemaExtensions
-	eCreateTrail                                                         smithy.SchemaExtensions
-	eDeleteChannel                                                       smithy.SchemaExtensions
-	eDeleteDashboard                                                     smithy.SchemaExtensions
-	eDeleteEventDataStore                                                smithy.SchemaExtensions
-	eDeleteResourcePolicy                                                smithy.SchemaExtensions
-	eDeleteTrail                                                         smithy.SchemaExtensions
-	eDeregisterOrganizationDelegatedAdmin                                smithy.SchemaExtensions
-	eDescribeQuery                                                       smithy.SchemaExtensions
-	eDescribeTrails                                                      smithy.SchemaExtensions
-	eDisableFederation                                                   smithy.SchemaExtensions
-	eEnableFederation                                                    smithy.SchemaExtensions
-	eGenerateQuery                                                       smithy.SchemaExtensions
-	eGetChannel                                                          smithy.SchemaExtensions
-	eGetDashboard                                                        smithy.SchemaExtensions
-	eGetEventConfiguration                                               smithy.SchemaExtensions
-	eGetEventDataStore                                                   smithy.SchemaExtensions
-	eGetEventSelectors                                                   smithy.SchemaExtensions
-	eGetImport                                                           smithy.SchemaExtensions
-	eGetInsightSelectors                                                 smithy.SchemaExtensions
-	eGetQueryResults                                                     smithy.SchemaExtensions
-	eGetResourcePolicy                                                   smithy.SchemaExtensions
-	eGetTrail                                                            smithy.SchemaExtensions
-	eGetTrailStatus                                                      smithy.SchemaExtensions
-	eListChannels                                                        smithy.SchemaExtensions
-	eListDashboards                                                      smithy.SchemaExtensions
-	eListEventDataStores                                                 smithy.SchemaExtensions
-	eListImportFailures                                                  smithy.SchemaExtensions
-	eListImports                                                         smithy.SchemaExtensions
-	eListInsightsData                                                    smithy.SchemaExtensions
-	eListInsightsMetricData                                              smithy.SchemaExtensions
-	eListPublicKeys                                                      smithy.SchemaExtensions
-	eListQueries                                                         smithy.SchemaExtensions
-	eListTags                                                            smithy.SchemaExtensions
-	eListTrails                                                          smithy.SchemaExtensions
-	eLookupEvents                                                        smithy.SchemaExtensions
-	ePutEventConfiguration                                               smithy.SchemaExtensions
-	ePutEventSelectors                                                   smithy.SchemaExtensions
-	ePutInsightSelectors                                                 smithy.SchemaExtensions
-	ePutResourcePolicy                                                   smithy.SchemaExtensions
-	eRegisterOrganizationDelegatedAdmin                                  smithy.SchemaExtensions
-	eRemoveTags                                                          smithy.SchemaExtensions
-	eRestoreEventDataStore                                               smithy.SchemaExtensions
-	eSearchSampleQueries                                                 smithy.SchemaExtensions
-	eStartDashboardRefresh                                               smithy.SchemaExtensions
-	eStartEventDataStoreIngestion                                        smithy.SchemaExtensions
-	eStartImport                                                         smithy.SchemaExtensions
-	eStartLogging                                                        smithy.SchemaExtensions
-	eStartQuery                                                          smithy.SchemaExtensions
-	eStopEventDataStoreIngestion                                         smithy.SchemaExtensions
-	eStopImport                                                          smithy.SchemaExtensions
-	eStopLogging                                                         smithy.SchemaExtensions
-	eUpdateChannel                                                       smithy.SchemaExtensions
-	eUpdateDashboard                                                     smithy.SchemaExtensions
-	eUpdateEventDataStore                                                smithy.SchemaExtensions
-	eUpdateTrail                                                         smithy.SchemaExtensions
-	e_CloudTrail_20131101                                                smithy.SchemaExtensions
-	eAccessDeniedException                                               smithy.SchemaExtensions
-	eAccessDeniedException_Message                                       smithy.SchemaExtensions
-	eAccountHasOngoingImportException                                    smithy.SchemaExtensions
-	eAccountHasOngoingImportException_Message                            smithy.SchemaExtensions
-	e_AccountId                                                          smithy.SchemaExtensions
-	eAccountNotFoundException                                            smithy.SchemaExtensions
-	eAccountNotFoundException_Message                                    smithy.SchemaExtensions
-	eAccountNotRegisteredException                                       smithy.SchemaExtensions
-	eAccountNotRegisteredException_Message                               smithy.SchemaExtensions
-	eAccountRegisteredException                                          smithy.SchemaExtensions
-	eAccountRegisteredException_Message                                  smithy.SchemaExtensions
-	eAdvancedEventSelector                                               smithy.SchemaExtensions
-	eAdvancedEventSelector_Name                                          smithy.SchemaExtensions
-	eAdvancedEventSelector_FieldSelectors                                smithy.SchemaExtensions
-	e_AdvancedEventSelectors                                             smithy.SchemaExtensions
-	e_AdvancedEventSelectors_member                                      smithy.SchemaExtensions
-	eAdvancedFieldSelector                                               smithy.SchemaExtensions
-	eAdvancedFieldSelector_Field                                         smithy.SchemaExtensions
-	eAdvancedFieldSelector_Equals                                        smithy.SchemaExtensions
-	eAdvancedFieldSelector_StartsWith                                    smithy.SchemaExtensions
-	eAdvancedFieldSelector_EndsWith                                      smithy.SchemaExtensions
-	eAdvancedFieldSelector_NotEquals                                     smithy.SchemaExtensions
-	eAdvancedFieldSelector_NotStartsWith                                 smithy.SchemaExtensions
-	eAdvancedFieldSelector_NotEndsWith                                   smithy.SchemaExtensions
-	e_AdvancedFieldSelectors                                             smithy.SchemaExtensions
-	e_AdvancedFieldSelectors_member                                      smithy.SchemaExtensions
-	eAggregationConfiguration                                            smithy.SchemaExtensions
-	eAggregationConfiguration_Templates                                  smithy.SchemaExtensions
-	eAggregationConfiguration_EventCategory                              smithy.SchemaExtensions
-	e_AggregationConfigurations                                          smithy.SchemaExtensions
-	e_AggregationConfigurations_member                                   smithy.SchemaExtensions
-	eBillingMode                                                         smithy.SchemaExtensions
-	eBillingMode_EXTENDABLE_RETENTION_PRICING                            smithy.SchemaExtensions
-	eBillingMode_FIXED_RETENTION_PRICING                                 smithy.SchemaExtensions
-	e_Boolean                                                            smithy.SchemaExtensions
-	e_ByteBuffer                                                         smithy.SchemaExtensions
-	eCannotDelegateManagementAccountException                            smithy.SchemaExtensions
-	eCannotDelegateManagementAccountException_Message                    smithy.SchemaExtensions
-	eChannel                                                             smithy.SchemaExtensions
-	eChannel_ChannelArn                                                  smithy.SchemaExtensions
-	eChannel_Name                                                        smithy.SchemaExtensions
-	eChannelAlreadyExistsException                                       smithy.SchemaExtensions
-	eChannelAlreadyExistsException_Message                               smithy.SchemaExtensions
-	e_ChannelArn                                                         smithy.SchemaExtensions
-	eChannelARNInvalidException                                          smithy.SchemaExtensions
-	eChannelARNInvalidException_Message                                  smithy.SchemaExtensions
-	eChannelExistsForEDSException                                        smithy.SchemaExtensions
-	eChannelExistsForEDSException_Message                                smithy.SchemaExtensions
-	eChannelMaxLimitExceededException                                    smithy.SchemaExtensions
-	eChannelMaxLimitExceededException_Message                            smithy.SchemaExtensions
-	e_ChannelName                                                        smithy.SchemaExtensions
-	eChannelNotFoundException                                            smithy.SchemaExtensions
-	eChannelNotFoundException_Message                                    smithy.SchemaExtensions
-	e_Channels                                                           smithy.SchemaExtensions
-	e_Channels_member                                                    smithy.SchemaExtensions
-	eCloudTrailAccessNotEnabledException                                 smithy.SchemaExtensions
-	eCloudTrailAccessNotEnabledException_Message                         smithy.SchemaExtensions
-	eCloudTrailARNInvalidException                                       smithy.SchemaExtensions
-	eCloudTrailARNInvalidException_Message                               smithy.SchemaExtensions
-	eCloudTrailInvalidClientTokenIdException                             smithy.SchemaExtensions
-	eCloudTrailInvalidClientTokenIdException_Message                     smithy.SchemaExtensions
-	eCloudWatchLogsDeliveryUnavailableException                          smithy.SchemaExtensions
-	eCloudWatchLogsDeliveryUnavailableException_Message                  smithy.SchemaExtensions
-	eConcurrentModificationException                                     smithy.SchemaExtensions
-	eConcurrentModificationException_Message                             smithy.SchemaExtensions
-	eConflictException                                                   smithy.SchemaExtensions
-	eConflictException_Message                                           smithy.SchemaExtensions
-	eContextKeySelector                                                  smithy.SchemaExtensions
-	eContextKeySelector_Type                                             smithy.SchemaExtensions
-	eContextKeySelector_Equals                                           smithy.SchemaExtensions
-	e_ContextKeySelectors                                                smithy.SchemaExtensions
-	e_ContextKeySelectors_member                                         smithy.SchemaExtensions
-	e_DashboardArn                                                       smithy.SchemaExtensions
-	eDashboardDetail                                                     smithy.SchemaExtensions
-	eDashboardDetail_DashboardArn                                        smithy.SchemaExtensions
-	eDashboardDetail_Type                                                smithy.SchemaExtensions
-	e_DashboardName                                                      smithy.SchemaExtensions
-	e_Dashboards                                                         smithy.SchemaExtensions
-	e_Dashboards_member                                                  smithy.SchemaExtensions
-	eDashboardStatus                                                     smithy.SchemaExtensions
-	eDashboardStatus_CREATING                                            smithy.SchemaExtensions
-	eDashboardStatus_CREATED                                             smithy.SchemaExtensions
-	eDashboardStatus_UPDATING                                            smithy.SchemaExtensions
-	eDashboardStatus_UPDATED                                             smithy.SchemaExtensions
-	eDashboardStatus_DELETING                                            smithy.SchemaExtensions
-	eDashboardType                                                       smithy.SchemaExtensions
-	eDashboardType_MANAGED                                               smithy.SchemaExtensions
-	eDashboardType_CUSTOM                                                smithy.SchemaExtensions
-	eDataResource                                                        smithy.SchemaExtensions
-	eDataResource_Type                                                   smithy.SchemaExtensions
-	eDataResource_Values                                                 smithy.SchemaExtensions
-	e_DataResources                                                      smithy.SchemaExtensions
-	e_DataResources_member                                               smithy.SchemaExtensions
-	e_DataResourceValues                                                 smithy.SchemaExtensions
-	e_DataResourceValues_member                                          smithy.SchemaExtensions
-	e_Date                                                               smithy.SchemaExtensions
-	eDelegatedAdminAccountLimitExceededException                         smithy.SchemaExtensions
-	eDelegatedAdminAccountLimitExceededException_Message                 smithy.SchemaExtensions
-	e_DeliveryS3Uri                                                      smithy.SchemaExtensions
-	eDeliveryStatus                                                      smithy.SchemaExtensions
-	eDeliveryStatus_SUCCESS                                              smithy.SchemaExtensions
-	eDeliveryStatus_FAILED                                               smithy.SchemaExtensions
-	eDeliveryStatus_FAILED_SIGNING_FILE                                  smithy.SchemaExtensions
-	eDeliveryStatus_PENDING                                              smithy.SchemaExtensions
-	eDeliveryStatus_RESOURCE_NOT_FOUND                                   smithy.SchemaExtensions
-	eDeliveryStatus_ACCESS_DENIED                                        smithy.SchemaExtensions
-	eDeliveryStatus_ACCESS_DENIED_SIGNING_FILE                           smithy.SchemaExtensions
-	eDeliveryStatus_CANCELLED                                            smithy.SchemaExtensions
-	eDeliveryStatus_UNKNOWN                                              smithy.SchemaExtensions
-	eDestination                                                         smithy.SchemaExtensions
-	eDestination_Type                                                    smithy.SchemaExtensions
-	eDestination_Location                                                smithy.SchemaExtensions
-	e_Destinations                                                       smithy.SchemaExtensions
-	e_Destinations_member                                                smithy.SchemaExtensions
-	eDestinationType                                                     smithy.SchemaExtensions
-	eDestinationType_EVENT_DATA_STORE                                    smithy.SchemaExtensions
-	eDestinationType_AWS_SERVICE                                         smithy.SchemaExtensions
-	e_Double                                                             smithy.SchemaExtensions
-	e_ErrorCode                                                          smithy.SchemaExtensions
-	e_ErrorMessage                                                       smithy.SchemaExtensions
-	eEvent                                                               smithy.SchemaExtensions
-	eEvent_EventId                                                       smithy.SchemaExtensions
-	eEvent_EventName                                                     smithy.SchemaExtensions
-	eEvent_ReadOnly                                                      smithy.SchemaExtensions
-	eEvent_AccessKeyId                                                   smithy.SchemaExtensions
-	eEvent_EventTime                                                     smithy.SchemaExtensions
-	eEvent_EventSource                                                   smithy.SchemaExtensions
-	eEvent_Username                                                      smithy.SchemaExtensions
-	eEvent_Resources                                                     smithy.SchemaExtensions
-	eEvent_CloudTrailEvent                                               smithy.SchemaExtensions
-	eEventCategory                                                       smithy.SchemaExtensions
-	eEventCategory_Insight                                               smithy.SchemaExtensions
-	eEventCategoryAggregation                                            smithy.SchemaExtensions
-	eEventCategoryAggregation_Data                                       smithy.SchemaExtensions
-	eEventDataStore                                                      smithy.SchemaExtensions
-	eEventDataStore_EventDataStoreArn                                    smithy.SchemaExtensions
-	eEventDataStore_Name                                                 smithy.SchemaExtensions
-	eEventDataStore_TerminationProtectionEnabled                         smithy.SchemaExtensions
-	eEventDataStore_Status                                               smithy.SchemaExtensions
-	eEventDataStore_AdvancedEventSelectors                               smithy.SchemaExtensions
-	eEventDataStore_MultiRegionEnabled                                   smithy.SchemaExtensions
-	eEventDataStore_OrganizationEnabled                                  smithy.SchemaExtensions
-	eEventDataStore_RetentionPeriod                                      smithy.SchemaExtensions
-	eEventDataStore_CreatedTimestamp                                     smithy.SchemaExtensions
-	eEventDataStore_UpdatedTimestamp                                     smithy.SchemaExtensions
-	eEventDataStoreAlreadyExistsException                                smithy.SchemaExtensions
-	eEventDataStoreAlreadyExistsException_Message                        smithy.SchemaExtensions
-	e_EventDataStoreArn                                                  smithy.SchemaExtensions
-	eEventDataStoreARNInvalidException                                   smithy.SchemaExtensions
-	eEventDataStoreARNInvalidException_Message                           smithy.SchemaExtensions
-	eEventDataStoreFederationEnabledException                            smithy.SchemaExtensions
-	eEventDataStoreFederationEnabledException_Message                    smithy.SchemaExtensions
-	eEventDataStoreHasOngoingImportException                             smithy.SchemaExtensions
-	eEventDataStoreHasOngoingImportException_Message                     smithy.SchemaExtensions
-	e_EventDataStoreKmsKeyId                                             smithy.SchemaExtensions
-	e_EventDataStoreList                                                 smithy.SchemaExtensions
-	e_EventDataStoreList_member                                          smithy.SchemaExtensions
-	eEventDataStoreMaxLimitExceededException                             smithy.SchemaExtensions
-	eEventDataStoreMaxLimitExceededException_Message                     smithy.SchemaExtensions
-	e_EventDataStoreName                                                 smithy.SchemaExtensions
-	eEventDataStoreNotFoundException                                     smithy.SchemaExtensions
-	eEventDataStoreNotFoundException_Message                             smithy.SchemaExtensions
-	e_EventDataStores                                                    smithy.SchemaExtensions
-	e_EventDataStores_member                                             smithy.SchemaExtensions
-	eEventDataStoreStatus                                                smithy.SchemaExtensions
-	eEventDataStoreStatus_CREATED                                        smithy.SchemaExtensions
-	eEventDataStoreStatus_ENABLED                                        smithy.SchemaExtensions
-	eEventDataStoreStatus_PENDING_DELETION                               smithy.SchemaExtensions
-	eEventDataStoreStatus_STARTING_INGESTION                             smithy.SchemaExtensions
-	eEventDataStoreStatus_STOPPING_INGESTION                             smithy.SchemaExtensions
-	eEventDataStoreStatus_STOPPED_INGESTION                              smithy.SchemaExtensions
-	eEventDataStoreTerminationProtectedException                         smithy.SchemaExtensions
-	eEventDataStoreTerminationProtectedException_Message                 smithy.SchemaExtensions
-	e_EventName                                                          smithy.SchemaExtensions
-	eEventSelector                                                       smithy.SchemaExtensions
-	eEventSelector_ReadWriteType                                         smithy.SchemaExtensions
-	eEventSelector_IncludeManagementEvents                               smithy.SchemaExtensions
-	eEventSelector_DataResources                                         smithy.SchemaExtensions
-	eEventSelector_ExcludeManagementEventSources                         smithy.SchemaExtensions
-	e_EventSelectors                                                     smithy.SchemaExtensions
-	e_EventSelectors_member                                              smithy.SchemaExtensions
-	e_EventsList                                                         smithy.SchemaExtensions
-	e_EventsList_member                                                  smithy.SchemaExtensions
-	e_EventSource                                                        smithy.SchemaExtensions
-	e_ExcludeManagementEventSources                                      smithy.SchemaExtensions
-	e_ExcludeManagementEventSources_member                               smithy.SchemaExtensions
-	e_FederationRoleArn                                                  smithy.SchemaExtensions
-	eFederationStatus                                                    smithy.SchemaExtensions
-	eFederationStatus_ENABLING                                           smithy.SchemaExtensions
-	eFederationStatus_ENABLED                                            smithy.SchemaExtensions
-	eFederationStatus_DISABLING                                          smithy.SchemaExtensions
-	eFederationStatus_DISABLED                                           smithy.SchemaExtensions
-	eGenerateResponseException                                           smithy.SchemaExtensions
-	eGenerateResponseException_Message                                   smithy.SchemaExtensions
-	e_ImportDestinations                                                 smithy.SchemaExtensions
-	e_ImportDestinations_member                                          smithy.SchemaExtensions
-	e_ImportFailureList                                                  smithy.SchemaExtensions
-	e_ImportFailureList_member                                           smithy.SchemaExtensions
-	eImportFailureListItem                                               smithy.SchemaExtensions
-	eImportFailureListItem_Location                                      smithy.SchemaExtensions
-	eImportFailureListItem_Status                                        smithy.SchemaExtensions
-	eImportFailureListItem_ErrorType                                     smithy.SchemaExtensions
-	eImportFailureListItem_ErrorMessage                                  smithy.SchemaExtensions
-	eImportFailureListItem_LastUpdatedTime                               smithy.SchemaExtensions
-	eImportFailureStatus                                                 smithy.SchemaExtensions
-	eImportFailureStatus_FAILED                                          smithy.SchemaExtensions
-	eImportFailureStatus_RETRY                                           smithy.SchemaExtensions
-	eImportFailureStatus_SUCCEEDED                                       smithy.SchemaExtensions
-	eImportNotFoundException                                             smithy.SchemaExtensions
-	eImportNotFoundException_Message                                     smithy.SchemaExtensions
-	e_ImportsList                                                        smithy.SchemaExtensions
-	e_ImportsList_member                                                 smithy.SchemaExtensions
-	eImportsListItem                                                     smithy.SchemaExtensions
-	eImportsListItem_ImportId                                            smithy.SchemaExtensions
-	eImportsListItem_ImportStatus                                        smithy.SchemaExtensions
-	eImportsListItem_Destinations                                        smithy.SchemaExtensions
-	eImportsListItem_CreatedTimestamp                                    smithy.SchemaExtensions
-	eImportsListItem_UpdatedTimestamp                                    smithy.SchemaExtensions
-	eImportSource                                                        smithy.SchemaExtensions
-	eImportSource_S3                                                     smithy.SchemaExtensions
-	eImportStatistics                                                    smithy.SchemaExtensions
-	eImportStatistics_PrefixesFound                                      smithy.SchemaExtensions
-	eImportStatistics_PrefixesCompleted                                  smithy.SchemaExtensions
-	eImportStatistics_FilesCompleted                                     smithy.SchemaExtensions
-	eImportStatistics_EventsCompleted                                    smithy.SchemaExtensions
-	eImportStatistics_FailedEntries                                      smithy.SchemaExtensions
-	eImportStatus                                                        smithy.SchemaExtensions
-	eImportStatus_INITIALIZING                                           smithy.SchemaExtensions
-	eImportStatus_IN_PROGRESS                                            smithy.SchemaExtensions
-	eImportStatus_FAILED                                                 smithy.SchemaExtensions
-	eImportStatus_STOPPED                                                smithy.SchemaExtensions
-	eImportStatus_COMPLETED                                              smithy.SchemaExtensions
-	eInactiveEventDataStoreException                                     smithy.SchemaExtensions
-	eInactiveEventDataStoreException_Message                             smithy.SchemaExtensions
-	eInactiveQueryException                                              smithy.SchemaExtensions
-	eInactiveQueryException_Message                                      smithy.SchemaExtensions
-	eIngestionStatus                                                     smithy.SchemaExtensions
-	eIngestionStatus_LatestIngestionSuccessTime                          smithy.SchemaExtensions
-	eIngestionStatus_LatestIngestionSuccessEventID                       smithy.SchemaExtensions
-	eIngestionStatus_LatestIngestionErrorCode                            smithy.SchemaExtensions
-	eIngestionStatus_LatestIngestionAttemptTime                          smithy.SchemaExtensions
-	eIngestionStatus_LatestIngestionAttemptEventID                       smithy.SchemaExtensions
-	eInsightNotEnabledException                                          smithy.SchemaExtensions
-	eInsightNotEnabledException_Message                                  smithy.SchemaExtensions
-	eInsightSelector                                                     smithy.SchemaExtensions
-	eInsightSelector_InsightType                                         smithy.SchemaExtensions
-	eInsightSelector_EventCategories                                     smithy.SchemaExtensions
-	e_InsightSelectors                                                   smithy.SchemaExtensions
-	e_InsightSelectors_member                                            smithy.SchemaExtensions
-	eInsightsMetricDataType                                              smithy.SchemaExtensions
-	eInsightsMetricDataType_FILL_WITH_ZEROS                              smithy.SchemaExtensions
-	eInsightsMetricDataType_NON_ZERO_DATA                                smithy.SchemaExtensions
-	e_InsightsMetricMaxResults                                           smithy.SchemaExtensions
-	e_InsightsMetricNextToken                                            smithy.SchemaExtensions
-	e_InsightsMetricPeriod                                               smithy.SchemaExtensions
-	e_InsightsMetricValues                                               smithy.SchemaExtensions
-	e_InsightsMetricValues_member                                        smithy.SchemaExtensions
-	eInsightType                                                         smithy.SchemaExtensions
-	eInsightType_ApiCallRateInsight                                      smithy.SchemaExtensions
-	eInsightType_ApiErrorRateInsight                                     smithy.SchemaExtensions
-	eInsufficientDependencyServiceAccessPermissionException              smithy.SchemaExtensions
-	eInsufficientDependencyServiceAccessPermissionException_Message      smithy.SchemaExtensions
-	eInsufficientEncryptionPolicyException                               smithy.SchemaExtensions
-	eInsufficientEncryptionPolicyException_Message                       smithy.SchemaExtensions
-	eInsufficientIAMAccessPermissionException                            smithy.SchemaExtensions
-	eInsufficientIAMAccessPermissionException_Message                    smithy.SchemaExtensions
-	eInsufficientS3BucketPolicyException                                 smithy.SchemaExtensions
-	eInsufficientS3BucketPolicyException_Message                         smithy.SchemaExtensions
-	eInsufficientSnsTopicPolicyException                                 smithy.SchemaExtensions
-	eInsufficientSnsTopicPolicyException_Message                         smithy.SchemaExtensions
-	e_Integer                                                            smithy.SchemaExtensions
-	eInvalidCloudWatchLogsLogGroupArnException                           smithy.SchemaExtensions
-	eInvalidCloudWatchLogsLogGroupArnException_Message                   smithy.SchemaExtensions
-	eInvalidCloudWatchLogsRoleArnException                               smithy.SchemaExtensions
-	eInvalidCloudWatchLogsRoleArnException_Message                       smithy.SchemaExtensions
-	eInvalidDateRangeException                                           smithy.SchemaExtensions
-	eInvalidDateRangeException_Message                                   smithy.SchemaExtensions
-	eInvalidEventCategoryException                                       smithy.SchemaExtensions
-	eInvalidEventCategoryException_Message                               smithy.SchemaExtensions
-	eInvalidEventDataStoreCategoryException                              smithy.SchemaExtensions
-	eInvalidEventDataStoreCategoryException_Message                      smithy.SchemaExtensions
-	eInvalidEventDataStoreStatusException                                smithy.SchemaExtensions
-	eInvalidEventDataStoreStatusException_Message                        smithy.SchemaExtensions
-	eInvalidEventSelectorsException                                      smithy.SchemaExtensions
-	eInvalidEventSelectorsException_Message                              smithy.SchemaExtensions
-	eInvalidHomeRegionException                                          smithy.SchemaExtensions
-	eInvalidHomeRegionException_Message                                  smithy.SchemaExtensions
-	eInvalidImportSourceException                                        smithy.SchemaExtensions
-	eInvalidImportSourceException_Message                                smithy.SchemaExtensions
-	eInvalidInsightSelectorsException                                    smithy.SchemaExtensions
-	eInvalidInsightSelectorsException_Message                            smithy.SchemaExtensions
-	eInvalidKmsKeyIdException                                            smithy.SchemaExtensions
-	eInvalidKmsKeyIdException_Message                                    smithy.SchemaExtensions
-	eInvalidLookupAttributesException                                    smithy.SchemaExtensions
-	eInvalidLookupAttributesException_Message                            smithy.SchemaExtensions
-	eInvalidMaxResultsException                                          smithy.SchemaExtensions
-	eInvalidMaxResultsException_Message                                  smithy.SchemaExtensions
-	eInvalidNextTokenException                                           smithy.SchemaExtensions
-	eInvalidNextTokenException_Message                                   smithy.SchemaExtensions
-	eInvalidParameterCombinationException                                smithy.SchemaExtensions
-	eInvalidParameterCombinationException_Message                        smithy.SchemaExtensions
-	eInvalidParameterException                                           smithy.SchemaExtensions
-	eInvalidParameterException_Message                                   smithy.SchemaExtensions
-	eInvalidQueryStatementException                                      smithy.SchemaExtensions
-	eInvalidQueryStatementException_Message                              smithy.SchemaExtensions
-	eInvalidQueryStatusException                                         smithy.SchemaExtensions
-	eInvalidQueryStatusException_Message                                 smithy.SchemaExtensions
-	eInvalidS3BucketNameException                                        smithy.SchemaExtensions
-	eInvalidS3BucketNameException_Message                                smithy.SchemaExtensions
-	eInvalidS3PrefixException                                            smithy.SchemaExtensions
-	eInvalidS3PrefixException_Message                                    smithy.SchemaExtensions
-	eInvalidSnsTopicNameException                                        smithy.SchemaExtensions
-	eInvalidSnsTopicNameException_Message                                smithy.SchemaExtensions
-	eInvalidSourceException                                              smithy.SchemaExtensions
-	eInvalidSourceException_Message                                      smithy.SchemaExtensions
-	eInvalidTagParameterException                                        smithy.SchemaExtensions
-	eInvalidTagParameterException_Message                                smithy.SchemaExtensions
-	eInvalidTimeRangeException                                           smithy.SchemaExtensions
-	eInvalidTimeRangeException_Message                                   smithy.SchemaExtensions
-	eInvalidTokenException                                               smithy.SchemaExtensions
-	eInvalidTokenException_Message                                       smithy.SchemaExtensions
-	eInvalidTrailNameException                                           smithy.SchemaExtensions
-	eInvalidTrailNameException_Message                                   smithy.SchemaExtensions
-	eKmsException                                                        smithy.SchemaExtensions
-	eKmsException_Message                                                smithy.SchemaExtensions
-	eKmsKeyDisabledException                                             smithy.SchemaExtensions
-	eKmsKeyDisabledException_Message                                     smithy.SchemaExtensions
-	eKmsKeyNotFoundException                                             smithy.SchemaExtensions
-	eKmsKeyNotFoundException_Message                                     smithy.SchemaExtensions
-	e_ListChannelsMaxResultsCount                                        smithy.SchemaExtensions
-	e_ListDashboardsMaxResultsCount                                      smithy.SchemaExtensions
-	e_ListEventDataStoresMaxResultsCount                                 smithy.SchemaExtensions
-	e_ListImportFailuresMaxResultsCount                                  smithy.SchemaExtensions
-	e_ListImportsMaxResultsCount                                         smithy.SchemaExtensions
-	eListInsightsDataDimensionKey                                        smithy.SchemaExtensions
-	eListInsightsDataDimensionKey_EVENT_ID                               smithy.SchemaExtensions
-	eListInsightsDataDimensionKey_EVENT_NAME                             smithy.SchemaExtensions
-	eListInsightsDataDimensionKey_EVENT_SOURCE                           smithy.SchemaExtensions
-	e_ListInsightsDataDimensions                                         smithy.SchemaExtensions
-	e_ListInsightsDataDimensions_key                                     smithy.SchemaExtensions
-	e_ListInsightsDataDimensions_value                                   smithy.SchemaExtensions
-	e_ListInsightsDataDimensionValue                                     smithy.SchemaExtensions
-	e_ListInsightsDataMaxResultsCount                                    smithy.SchemaExtensions
-	eListInsightsDataType                                                smithy.SchemaExtensions
-	eListInsightsDataType_INSIGHTS_EVENTS                                smithy.SchemaExtensions
-	e_ListQueriesMaxResultsCount                                         smithy.SchemaExtensions
-	e_Location                                                           smithy.SchemaExtensions
-	e_Long                                                               smithy.SchemaExtensions
-	eLookupAttribute                                                     smithy.SchemaExtensions
-	eLookupAttribute_AttributeKey                                        smithy.SchemaExtensions
-	eLookupAttribute_AttributeValue                                      smithy.SchemaExtensions
-	eLookupAttributeKey                                                  smithy.SchemaExtensions
-	eLookupAttributeKey_EVENT_ID                                         smithy.SchemaExtensions
-	eLookupAttributeKey_EVENT_NAME                                       smithy.SchemaExtensions
-	eLookupAttributeKey_READ_ONLY                                        smithy.SchemaExtensions
-	eLookupAttributeKey_USERNAME                                         smithy.SchemaExtensions
-	eLookupAttributeKey_RESOURCE_TYPE                                    smithy.SchemaExtensions
-	eLookupAttributeKey_RESOURCE_NAME                                    smithy.SchemaExtensions
-	eLookupAttributeKey_EVENT_SOURCE                                     smithy.SchemaExtensions
-	eLookupAttributeKey_ACCESS_KEY_ID                                    smithy.SchemaExtensions
-	e_LookupAttributesList                                               smithy.SchemaExtensions
-	e_LookupAttributesList_member                                        smithy.SchemaExtensions
-	e_LookupAttributeValue                                               smithy.SchemaExtensions
-	eMaxConcurrentQueriesException                                       smithy.SchemaExtensions
-	eMaxConcurrentQueriesException_Message                               smithy.SchemaExtensions
-	eMaxEventSize                                                        smithy.SchemaExtensions
-	eMaxEventSize_Standard                                               smithy.SchemaExtensions
-	eMaxEventSize_Large                                                  smithy.SchemaExtensions
-	eMaximumNumberOfTrailsExceededException                              smithy.SchemaExtensions
-	eMaximumNumberOfTrailsExceededException_Message                      smithy.SchemaExtensions
-	e_MaxQueryResults                                                    smithy.SchemaExtensions
-	e_MaxResults                                                         smithy.SchemaExtensions
-	e_NextToken                                                          smithy.SchemaExtensions
-	eNoManagementAccountSLRExistsException                               smithy.SchemaExtensions
-	eNoManagementAccountSLRExistsException_Message                       smithy.SchemaExtensions
-	eNotOrganizationManagementAccountException                           smithy.SchemaExtensions
-	eNotOrganizationManagementAccountException_Message                   smithy.SchemaExtensions
-	eNotOrganizationMasterAccountException                               smithy.SchemaExtensions
-	eNotOrganizationMasterAccountException_Message                       smithy.SchemaExtensions
-	eOperationNotPermittedException                                      smithy.SchemaExtensions
-	eOperationNotPermittedException_Message                              smithy.SchemaExtensions
-	e_Operator                                                           smithy.SchemaExtensions
-	e_Operator_member                                                    smithy.SchemaExtensions
-	e_OperatorTargetList                                                 smithy.SchemaExtensions
-	e_OperatorTargetList_member                                          smithy.SchemaExtensions
-	e_OperatorTargetListMember                                           smithy.SchemaExtensions
-	e_OperatorValue                                                      smithy.SchemaExtensions
-	eOrganizationNotInAllFeaturesModeException                           smithy.SchemaExtensions
-	eOrganizationNotInAllFeaturesModeException_Message                   smithy.SchemaExtensions
-	eOrganizationsNotInUseException                                      smithy.SchemaExtensions
-	eOrganizationsNotInUseException_Message                              smithy.SchemaExtensions
-	e_PaginationToken                                                    smithy.SchemaExtensions
-	ePartitionKey                                                        smithy.SchemaExtensions
-	ePartitionKey_Name                                                   smithy.SchemaExtensions
-	ePartitionKey_Type                                                   smithy.SchemaExtensions
-	e_PartitionKeyList                                                   smithy.SchemaExtensions
-	e_PartitionKeyList_member                                            smithy.SchemaExtensions
-	e_PartitionKeyName                                                   smithy.SchemaExtensions
-	e_PartitionKeyType                                                   smithy.SchemaExtensions
-	e_Prompt                                                             smithy.SchemaExtensions
-	ePublicKey                                                           smithy.SchemaExtensions
-	ePublicKey_Value                                                     smithy.SchemaExtensions
-	ePublicKey_ValidityStartTime                                         smithy.SchemaExtensions
-	ePublicKey_ValidityEndTime                                           smithy.SchemaExtensions
-	ePublicKey_Fingerprint                                               smithy.SchemaExtensions
-	e_PublicKeyList                                                      smithy.SchemaExtensions
-	e_PublicKeyList_member                                               smithy.SchemaExtensions
-	e_Queries                                                            smithy.SchemaExtensions
-	e_Queries_member                                                     smithy.SchemaExtensions
-	eQuery                                                               smithy.SchemaExtensions
-	eQuery_QueryId                                                       smithy.SchemaExtensions
-	eQuery_QueryStatus                                                   smithy.SchemaExtensions
-	eQuery_CreationTime                                                  smithy.SchemaExtensions
-	e_QueryAlias                                                         smithy.SchemaExtensions
-	eQueryIdNotFoundException                                            smithy.SchemaExtensions
-	eQueryIdNotFoundException_Message                                    smithy.SchemaExtensions
-	e_QueryParameter                                                     smithy.SchemaExtensions
-	e_QueryParameterKey                                                  smithy.SchemaExtensions
-	e_QueryParameters                                                    smithy.SchemaExtensions
-	e_QueryParameters_member                                             smithy.SchemaExtensions
-	e_QueryParameterValue                                                smithy.SchemaExtensions
-	e_QueryParameterValues                                               smithy.SchemaExtensions
-	e_QueryParameterValues_key                                           smithy.SchemaExtensions
-	e_QueryParameterValues_value                                         smithy.SchemaExtensions
-	e_QueryResultColumn                                                  smithy.SchemaExtensions
-	e_QueryResultColumn_key                                              smithy.SchemaExtensions
-	e_QueryResultColumn_value                                            smithy.SchemaExtensions
-	e_QueryResultKey                                                     smithy.SchemaExtensions
-	e_QueryResultRow                                                     smithy.SchemaExtensions
-	e_QueryResultRow_member                                              smithy.SchemaExtensions
-	e_QueryResultRows                                                    smithy.SchemaExtensions
-	e_QueryResultRows_member                                             smithy.SchemaExtensions
-	e_QueryResultValue                                                   smithy.SchemaExtensions
-	e_QueryStatement                                                     smithy.SchemaExtensions
-	eQueryStatistics                                                     smithy.SchemaExtensions
-	eQueryStatistics_ResultsCount                                        smithy.SchemaExtensions
-	eQueryStatistics_TotalResultsCount                                   smithy.SchemaExtensions
-	eQueryStatistics_BytesScanned                                        smithy.SchemaExtensions
-	eQueryStatisticsForDescribeQuery                                     smithy.SchemaExtensions
-	eQueryStatisticsForDescribeQuery_EventsMatched                       smithy.SchemaExtensions
-	eQueryStatisticsForDescribeQuery_EventsScanned                       smithy.SchemaExtensions
-	eQueryStatisticsForDescribeQuery_BytesScanned                        smithy.SchemaExtensions
-	eQueryStatisticsForDescribeQuery_ExecutionTimeInMillis               smithy.SchemaExtensions
-	eQueryStatisticsForDescribeQuery_CreationTime                        smithy.SchemaExtensions
-	eQueryStatus                                                         smithy.SchemaExtensions
-	eQueryStatus_QUEUED                                                  smithy.SchemaExtensions
-	eQueryStatus_RUNNING                                                 smithy.SchemaExtensions
-	eQueryStatus_FINISHED                                                smithy.SchemaExtensions
-	eQueryStatus_FAILED                                                  smithy.SchemaExtensions
-	eQueryStatus_CANCELLED                                               smithy.SchemaExtensions
-	eQueryStatus_TIMED_OUT                                               smithy.SchemaExtensions
-	eReadWriteType                                                       smithy.SchemaExtensions
-	eReadWriteType_ReadOnly                                              smithy.SchemaExtensions
-	eReadWriteType_WriteOnly                                             smithy.SchemaExtensions
-	eReadWriteType_All                                                   smithy.SchemaExtensions
-	e_RefreshId                                                          smithy.SchemaExtensions
-	eRefreshSchedule                                                     smithy.SchemaExtensions
-	eRefreshSchedule_Frequency                                           smithy.SchemaExtensions
-	eRefreshSchedule_Status                                              smithy.SchemaExtensions
-	eRefreshSchedule_TimeOfDay                                           smithy.SchemaExtensions
-	eRefreshScheduleFrequency                                            smithy.SchemaExtensions
-	eRefreshScheduleFrequency_Unit                                       smithy.SchemaExtensions
-	eRefreshScheduleFrequency_Value                                      smithy.SchemaExtensions
-	eRefreshScheduleFrequencyUnit                                        smithy.SchemaExtensions
-	eRefreshScheduleFrequencyUnit_HOURS                                  smithy.SchemaExtensions
-	eRefreshScheduleFrequencyUnit_DAYS                                   smithy.SchemaExtensions
-	e_RefreshScheduleFrequencyValue                                      smithy.SchemaExtensions
-	eRefreshScheduleStatus                                               smithy.SchemaExtensions
-	eRefreshScheduleStatus_ENABLED                                       smithy.SchemaExtensions
-	eRefreshScheduleStatus_DISABLED                                      smithy.SchemaExtensions
-	eRequestWidget                                                       smithy.SchemaExtensions
-	eRequestWidget_QueryStatement                                        smithy.SchemaExtensions
-	eRequestWidget_QueryParameters                                       smithy.SchemaExtensions
-	eRequestWidget_ViewProperties                                        smithy.SchemaExtensions
-	e_RequestWidgetList                                                  smithy.SchemaExtensions
-	e_RequestWidgetList_member                                           smithy.SchemaExtensions
-	eResource                                                            smithy.SchemaExtensions
-	eResource_ResourceType                                               smithy.SchemaExtensions
-	eResource_ResourceName                                               smithy.SchemaExtensions
-	e_ResourceArn                                                        smithy.SchemaExtensions
-	eResourceARNNotValidException                                        smithy.SchemaExtensions
-	eResourceARNNotValidException_Message                                smithy.SchemaExtensions
-	e_ResourceIdList                                                     smithy.SchemaExtensions
-	e_ResourceIdList_member                                              smithy.SchemaExtensions
-	e_ResourceList                                                       smithy.SchemaExtensions
-	e_ResourceList_member                                                smithy.SchemaExtensions
-	eResourceNotFoundException                                           smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                   smithy.SchemaExtensions
-	e_ResourcePolicy                                                     smithy.SchemaExtensions
-	eResourcePolicyNotFoundException                                     smithy.SchemaExtensions
-	eResourcePolicyNotFoundException_Message                             smithy.SchemaExtensions
-	eResourcePolicyNotValidException                                     smithy.SchemaExtensions
-	eResourcePolicyNotValidException_Message                             smithy.SchemaExtensions
-	eResourceTag                                                         smithy.SchemaExtensions
-	eResourceTag_ResourceId                                              smithy.SchemaExtensions
-	eResourceTag_TagsList                                                smithy.SchemaExtensions
-	e_ResourceTagList                                                    smithy.SchemaExtensions
-	e_ResourceTagList_member                                             smithy.SchemaExtensions
-	eResourceTypeNotSupportedException                                   smithy.SchemaExtensions
-	eResourceTypeNotSupportedException_Message                           smithy.SchemaExtensions
-	e_RetentionPeriod                                                    smithy.SchemaExtensions
-	eS3BucketDoesNotExistException                                       smithy.SchemaExtensions
-	eS3BucketDoesNotExistException_Message                               smithy.SchemaExtensions
-	eS3ImportSource                                                      smithy.SchemaExtensions
-	eS3ImportSource_S3LocationUri                                        smithy.SchemaExtensions
-	eS3ImportSource_S3BucketRegion                                       smithy.SchemaExtensions
-	eS3ImportSource_S3BucketAccessRoleArn                                smithy.SchemaExtensions
-	e_SampleQueryDescription                                             smithy.SchemaExtensions
-	e_SampleQueryName                                                    smithy.SchemaExtensions
-	e_SampleQueryRelevance                                               smithy.SchemaExtensions
-	e_SampleQuerySQL                                                     smithy.SchemaExtensions
-	e_SearchSampleQueriesMaxResults                                      smithy.SchemaExtensions
-	e_SearchSampleQueriesSearchPhrase                                    smithy.SchemaExtensions
-	eSearchSampleQueriesSearchResult                                     smithy.SchemaExtensions
-	eSearchSampleQueriesSearchResult_Name                                smithy.SchemaExtensions
-	eSearchSampleQueriesSearchResult_Description                         smithy.SchemaExtensions
-	eSearchSampleQueriesSearchResult_SQL                                 smithy.SchemaExtensions
-	eSearchSampleQueriesSearchResult_Relevance                           smithy.SchemaExtensions
-	e_SearchSampleQueriesSearchResults                                   smithy.SchemaExtensions
-	e_SearchSampleQueriesSearchResults_member                            smithy.SchemaExtensions
-	e_SelectorField                                                      smithy.SchemaExtensions
-	e_SelectorName                                                       smithy.SchemaExtensions
-	eServiceQuotaExceededException                                       smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                               smithy.SchemaExtensions
-	e_Source                                                             smithy.SchemaExtensions
-	eSourceConfig                                                        smithy.SchemaExtensions
-	eSourceConfig_ApplyToAllRegions                                      smithy.SchemaExtensions
-	eSourceConfig_AdvancedEventSelectors                                 smithy.SchemaExtensions
-	e_SourceEventCategories                                              smithy.SchemaExtensions
-	e_SourceEventCategories_member                                       smithy.SchemaExtensions
-	eSourceEventCategory                                                 smithy.SchemaExtensions
-	eSourceEventCategory_Management                                      smithy.SchemaExtensions
-	eSourceEventCategory_Data                                            smithy.SchemaExtensions
-	e_String                                                             smithy.SchemaExtensions
-	eTag                                                                 smithy.SchemaExtensions
-	eTag_Key                                                             smithy.SchemaExtensions
-	eTag_Value                                                           smithy.SchemaExtensions
-	e_TagKey                                                             smithy.SchemaExtensions
-	eTagsLimitExceededException                                          smithy.SchemaExtensions
-	eTagsLimitExceededException_Message                                  smithy.SchemaExtensions
-	e_TagsList                                                           smithy.SchemaExtensions
-	e_TagsList_member                                                    smithy.SchemaExtensions
-	e_TagValue                                                           smithy.SchemaExtensions
-	eTemplate                                                            smithy.SchemaExtensions
-	eTemplate_API_ACTIVITY                                               smithy.SchemaExtensions
-	eTemplate_RESOURCE_ACCESS                                            smithy.SchemaExtensions
-	eTemplate_USER_ACTIONS                                               smithy.SchemaExtensions
-	e_Templates                                                          smithy.SchemaExtensions
-	e_Templates_member                                                   smithy.SchemaExtensions
-	e_TerminationProtectionEnabled                                       smithy.SchemaExtensions
-	eThrottlingException                                                 smithy.SchemaExtensions
-	eThrottlingException_Message                                         smithy.SchemaExtensions
-	e_TimeOfDay                                                          smithy.SchemaExtensions
-	e_Timestamps                                                         smithy.SchemaExtensions
-	e_Timestamps_member                                                  smithy.SchemaExtensions
-	eTrail                                                               smithy.SchemaExtensions
-	eTrail_Name                                                          smithy.SchemaExtensions
-	eTrail_S3BucketName                                                  smithy.SchemaExtensions
-	eTrail_S3KeyPrefix                                                   smithy.SchemaExtensions
-	eTrail_SnsTopicName                                                  smithy.SchemaExtensions
-	eTrail_SnsTopicARN                                                   smithy.SchemaExtensions
-	eTrail_IncludeGlobalServiceEvents                                    smithy.SchemaExtensions
-	eTrail_IsMultiRegionTrail                                            smithy.SchemaExtensions
-	eTrail_HomeRegion                                                    smithy.SchemaExtensions
-	eTrail_TrailARN                                                      smithy.SchemaExtensions
-	eTrail_LogFileValidationEnabled                                      smithy.SchemaExtensions
-	eTrail_CloudWatchLogsLogGroupArn                                     smithy.SchemaExtensions
-	eTrail_CloudWatchLogsRoleArn                                         smithy.SchemaExtensions
-	eTrail_KmsKeyId                                                      smithy.SchemaExtensions
-	eTrail_HasCustomEventSelectors                                       smithy.SchemaExtensions
-	eTrail_HasInsightSelectors                                           smithy.SchemaExtensions
-	eTrail_IsOrganizationTrail                                           smithy.SchemaExtensions
-	eTrail_RecursiveLogging                                              smithy.SchemaExtensions
-	eTrailAlreadyExistsException                                         smithy.SchemaExtensions
-	eTrailAlreadyExistsException_Message                                 smithy.SchemaExtensions
-	eTrailInfo                                                           smithy.SchemaExtensions
-	eTrailInfo_TrailARN                                                  smithy.SchemaExtensions
-	eTrailInfo_Name                                                      smithy.SchemaExtensions
-	eTrailInfo_HomeRegion                                                smithy.SchemaExtensions
-	e_TrailList                                                          smithy.SchemaExtensions
-	e_TrailList_member                                                   smithy.SchemaExtensions
-	e_TrailNameList                                                      smithy.SchemaExtensions
-	e_TrailNameList_member                                               smithy.SchemaExtensions
-	eTrailNotFoundException                                              smithy.SchemaExtensions
-	eTrailNotFoundException_Message                                      smithy.SchemaExtensions
-	eTrailNotProvidedException                                           smithy.SchemaExtensions
-	eTrailNotProvidedException_Message                                   smithy.SchemaExtensions
-	e_Trails                                                             smithy.SchemaExtensions
-	e_Trails_member                                                      smithy.SchemaExtensions
-	eType                                                                smithy.SchemaExtensions
-	eType_TagContext                                                     smithy.SchemaExtensions
-	eType_RequestContext                                                 smithy.SchemaExtensions
-	eUnsupportedOperationException                                       smithy.SchemaExtensions
-	eUnsupportedOperationException_Message                               smithy.SchemaExtensions
-	e_UUID                                                               smithy.SchemaExtensions
-	e_ViewPropertiesKey                                                  smithy.SchemaExtensions
-	e_ViewPropertiesMap                                                  smithy.SchemaExtensions
-	e_ViewPropertiesMap_key                                              smithy.SchemaExtensions
-	e_ViewPropertiesMap_value                                            smithy.SchemaExtensions
-	e_ViewPropertiesValue                                                smithy.SchemaExtensions
-	eWidget                                                              smithy.SchemaExtensions
-	eWidget_QueryAlias                                                   smithy.SchemaExtensions
-	eWidget_QueryStatement                                               smithy.SchemaExtensions
-	eWidget_QueryParameters                                              smithy.SchemaExtensions
-	eWidget_ViewProperties                                               smithy.SchemaExtensions
-	e_WidgetList                                                         smithy.SchemaExtensions
-	e_WidgetList_member                                                  smithy.SchemaExtensions
-	eAddTagsRequest                                                      smithy.SchemaExtensions
-	eAddTagsRequest_ResourceId                                           smithy.SchemaExtensions
-	eAddTagsRequest_TagsList                                             smithy.SchemaExtensions
-	eAddTagsResponse                                                     smithy.SchemaExtensions
-	eCancelQueryRequest                                                  smithy.SchemaExtensions
-	eCancelQueryRequest_EventDataStore                                   smithy.SchemaExtensions
-	eCancelQueryRequest_QueryId                                          smithy.SchemaExtensions
-	eCancelQueryRequest_EventDataStoreOwnerAccountId                     smithy.SchemaExtensions
-	eCancelQueryResponse                                                 smithy.SchemaExtensions
-	eCancelQueryResponse_QueryId                                         smithy.SchemaExtensions
-	eCancelQueryResponse_QueryStatus                                     smithy.SchemaExtensions
-	eCancelQueryResponse_EventDataStoreOwnerAccountId                    smithy.SchemaExtensions
-	eCreateChannelRequest                                                smithy.SchemaExtensions
-	eCreateChannelRequest_Name                                           smithy.SchemaExtensions
-	eCreateChannelRequest_Source                                         smithy.SchemaExtensions
-	eCreateChannelRequest_Destinations                                   smithy.SchemaExtensions
-	eCreateChannelRequest_Tags                                           smithy.SchemaExtensions
-	eCreateChannelResponse                                               smithy.SchemaExtensions
-	eCreateChannelResponse_ChannelArn                                    smithy.SchemaExtensions
-	eCreateChannelResponse_Name                                          smithy.SchemaExtensions
-	eCreateChannelResponse_Source                                        smithy.SchemaExtensions
-	eCreateChannelResponse_Destinations                                  smithy.SchemaExtensions
-	eCreateChannelResponse_Tags                                          smithy.SchemaExtensions
-	eCreateDashboardRequest                                              smithy.SchemaExtensions
-	eCreateDashboardRequest_Name                                         smithy.SchemaExtensions
-	eCreateDashboardRequest_RefreshSchedule                              smithy.SchemaExtensions
-	eCreateDashboardRequest_TagsList                                     smithy.SchemaExtensions
-	eCreateDashboardRequest_TerminationProtectionEnabled                 smithy.SchemaExtensions
-	eCreateDashboardRequest_Widgets                                      smithy.SchemaExtensions
-	eCreateDashboardResponse                                             smithy.SchemaExtensions
-	eCreateDashboardResponse_DashboardArn                                smithy.SchemaExtensions
-	eCreateDashboardResponse_Name                                        smithy.SchemaExtensions
-	eCreateDashboardResponse_Type                                        smithy.SchemaExtensions
-	eCreateDashboardResponse_Widgets                                     smithy.SchemaExtensions
-	eCreateDashboardResponse_TagsList                                    smithy.SchemaExtensions
-	eCreateDashboardResponse_RefreshSchedule                             smithy.SchemaExtensions
-	eCreateDashboardResponse_TerminationProtectionEnabled                smithy.SchemaExtensions
-	eCreateEventDataStoreRequest                                         smithy.SchemaExtensions
-	eCreateEventDataStoreRequest_Name                                    smithy.SchemaExtensions
-	eCreateEventDataStoreRequest_AdvancedEventSelectors                  smithy.SchemaExtensions
-	eCreateEventDataStoreRequest_MultiRegionEnabled                      smithy.SchemaExtensions
-	eCreateEventDataStoreRequest_OrganizationEnabled                     smithy.SchemaExtensions
-	eCreateEventDataStoreRequest_RetentionPeriod                         smithy.SchemaExtensions
-	eCreateEventDataStoreRequest_TerminationProtectionEnabled            smithy.SchemaExtensions
-	eCreateEventDataStoreRequest_TagsList                                smithy.SchemaExtensions
-	eCreateEventDataStoreRequest_KmsKeyId                                smithy.SchemaExtensions
-	eCreateEventDataStoreRequest_StartIngestion                          smithy.SchemaExtensions
-	eCreateEventDataStoreRequest_BillingMode                             smithy.SchemaExtensions
-	eCreateEventDataStoreResponse                                        smithy.SchemaExtensions
-	eCreateEventDataStoreResponse_EventDataStoreArn                      smithy.SchemaExtensions
-	eCreateEventDataStoreResponse_Name                                   smithy.SchemaExtensions
-	eCreateEventDataStoreResponse_Status                                 smithy.SchemaExtensions
-	eCreateEventDataStoreResponse_AdvancedEventSelectors                 smithy.SchemaExtensions
-	eCreateEventDataStoreResponse_MultiRegionEnabled                     smithy.SchemaExtensions
-	eCreateEventDataStoreResponse_OrganizationEnabled                    smithy.SchemaExtensions
-	eCreateEventDataStoreResponse_RetentionPeriod                        smithy.SchemaExtensions
-	eCreateEventDataStoreResponse_TerminationProtectionEnabled           smithy.SchemaExtensions
-	eCreateEventDataStoreResponse_TagsList                               smithy.SchemaExtensions
-	eCreateEventDataStoreResponse_CreatedTimestamp                       smithy.SchemaExtensions
-	eCreateEventDataStoreResponse_UpdatedTimestamp                       smithy.SchemaExtensions
-	eCreateEventDataStoreResponse_KmsKeyId                               smithy.SchemaExtensions
-	eCreateEventDataStoreResponse_BillingMode                            smithy.SchemaExtensions
-	eCreateTrailRequest                                                  smithy.SchemaExtensions
-	eCreateTrailRequest_Name                                             smithy.SchemaExtensions
-	eCreateTrailRequest_S3BucketName                                     smithy.SchemaExtensions
-	eCreateTrailRequest_S3KeyPrefix                                      smithy.SchemaExtensions
-	eCreateTrailRequest_SnsTopicName                                     smithy.SchemaExtensions
-	eCreateTrailRequest_IncludeGlobalServiceEvents                       smithy.SchemaExtensions
-	eCreateTrailRequest_IsMultiRegionTrail                               smithy.SchemaExtensions
-	eCreateTrailRequest_EnableLogFileValidation                          smithy.SchemaExtensions
-	eCreateTrailRequest_CloudWatchLogsLogGroupArn                        smithy.SchemaExtensions
-	eCreateTrailRequest_CloudWatchLogsRoleArn                            smithy.SchemaExtensions
-	eCreateTrailRequest_KmsKeyId                                         smithy.SchemaExtensions
-	eCreateTrailRequest_IsOrganizationTrail                              smithy.SchemaExtensions
-	eCreateTrailRequest_TagsList                                         smithy.SchemaExtensions
-	eCreateTrailRequest_RecursiveLogging                                 smithy.SchemaExtensions
-	eCreateTrailResponse                                                 smithy.SchemaExtensions
-	eCreateTrailResponse_Name                                            smithy.SchemaExtensions
-	eCreateTrailResponse_S3BucketName                                    smithy.SchemaExtensions
-	eCreateTrailResponse_S3KeyPrefix                                     smithy.SchemaExtensions
-	eCreateTrailResponse_SnsTopicName                                    smithy.SchemaExtensions
-	eCreateTrailResponse_SnsTopicARN                                     smithy.SchemaExtensions
-	eCreateTrailResponse_IncludeGlobalServiceEvents                      smithy.SchemaExtensions
-	eCreateTrailResponse_IsMultiRegionTrail                              smithy.SchemaExtensions
-	eCreateTrailResponse_TrailARN                                        smithy.SchemaExtensions
-	eCreateTrailResponse_LogFileValidationEnabled                        smithy.SchemaExtensions
-	eCreateTrailResponse_CloudWatchLogsLogGroupArn                       smithy.SchemaExtensions
-	eCreateTrailResponse_CloudWatchLogsRoleArn                           smithy.SchemaExtensions
-	eCreateTrailResponse_KmsKeyId                                        smithy.SchemaExtensions
-	eCreateTrailResponse_IsOrganizationTrail                             smithy.SchemaExtensions
-	eCreateTrailResponse_RecursiveLogging                                smithy.SchemaExtensions
-	eDeleteChannelRequest                                                smithy.SchemaExtensions
-	eDeleteChannelRequest_Channel                                        smithy.SchemaExtensions
-	eDeleteChannelResponse                                               smithy.SchemaExtensions
-	eDeleteDashboardRequest                                              smithy.SchemaExtensions
-	eDeleteDashboardRequest_DashboardId                                  smithy.SchemaExtensions
-	eDeleteDashboardResponse                                             smithy.SchemaExtensions
-	eDeleteEventDataStoreRequest                                         smithy.SchemaExtensions
-	eDeleteEventDataStoreRequest_EventDataStore                          smithy.SchemaExtensions
-	eDeleteEventDataStoreResponse                                        smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest                                         smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest_ResourceArn                             smithy.SchemaExtensions
-	eDeleteResourcePolicyResponse                                        smithy.SchemaExtensions
-	eDeleteTrailRequest                                                  smithy.SchemaExtensions
-	eDeleteTrailRequest_Name                                             smithy.SchemaExtensions
-	eDeleteTrailResponse                                                 smithy.SchemaExtensions
-	eDeregisterOrganizationDelegatedAdminRequest                         smithy.SchemaExtensions
-	eDeregisterOrganizationDelegatedAdminRequest_DelegatedAdminAccountId smithy.SchemaExtensions
-	eDeregisterOrganizationDelegatedAdminResponse                        smithy.SchemaExtensions
-	eDescribeQueryRequest                                                smithy.SchemaExtensions
-	eDescribeQueryRequest_EventDataStore                                 smithy.SchemaExtensions
-	eDescribeQueryRequest_QueryId                                        smithy.SchemaExtensions
-	eDescribeQueryRequest_QueryAlias                                     smithy.SchemaExtensions
-	eDescribeQueryRequest_RefreshId                                      smithy.SchemaExtensions
-	eDescribeQueryRequest_EventDataStoreOwnerAccountId                   smithy.SchemaExtensions
-	eDescribeQueryResponse                                               smithy.SchemaExtensions
-	eDescribeQueryResponse_QueryId                                       smithy.SchemaExtensions
-	eDescribeQueryResponse_QueryString                                   smithy.SchemaExtensions
-	eDescribeQueryResponse_QueryStatus                                   smithy.SchemaExtensions
-	eDescribeQueryResponse_QueryStatistics                               smithy.SchemaExtensions
-	eDescribeQueryResponse_ErrorMessage                                  smithy.SchemaExtensions
-	eDescribeQueryResponse_DeliveryS3Uri                                 smithy.SchemaExtensions
-	eDescribeQueryResponse_DeliveryStatus                                smithy.SchemaExtensions
-	eDescribeQueryResponse_Prompt                                        smithy.SchemaExtensions
-	eDescribeQueryResponse_EventDataStoreOwnerAccountId                  smithy.SchemaExtensions
-	eDescribeTrailsRequest                                               smithy.SchemaExtensions
-	eDescribeTrailsRequest_trailNameList                                 smithy.SchemaExtensions
-	eDescribeTrailsRequest_includeShadowTrails                           smithy.SchemaExtensions
-	eDescribeTrailsResponse                                              smithy.SchemaExtensions
-	eDescribeTrailsResponse_trailList                                    smithy.SchemaExtensions
-	eDisableFederationRequest                                            smithy.SchemaExtensions
-	eDisableFederationRequest_EventDataStore                             smithy.SchemaExtensions
-	eDisableFederationResponse                                           smithy.SchemaExtensions
-	eDisableFederationResponse_EventDataStoreArn                         smithy.SchemaExtensions
-	eDisableFederationResponse_FederationStatus                          smithy.SchemaExtensions
-	eEnableFederationRequest                                             smithy.SchemaExtensions
-	eEnableFederationRequest_EventDataStore                              smithy.SchemaExtensions
-	eEnableFederationRequest_FederationRoleArn                           smithy.SchemaExtensions
-	eEnableFederationResponse                                            smithy.SchemaExtensions
-	eEnableFederationResponse_EventDataStoreArn                          smithy.SchemaExtensions
-	eEnableFederationResponse_FederationStatus                           smithy.SchemaExtensions
-	eEnableFederationResponse_FederationRoleArn                          smithy.SchemaExtensions
-	eGenerateQueryRequest                                                smithy.SchemaExtensions
-	eGenerateQueryRequest_EventDataStores                                smithy.SchemaExtensions
-	eGenerateQueryRequest_Prompt                                         smithy.SchemaExtensions
-	eGenerateQueryResponse                                               smithy.SchemaExtensions
-	eGenerateQueryResponse_QueryStatement                                smithy.SchemaExtensions
-	eGenerateQueryResponse_QueryAlias                                    smithy.SchemaExtensions
-	eGenerateQueryResponse_EventDataStoreOwnerAccountId                  smithy.SchemaExtensions
-	eGetChannelRequest                                                   smithy.SchemaExtensions
-	eGetChannelRequest_Channel                                           smithy.SchemaExtensions
-	eGetChannelResponse                                                  smithy.SchemaExtensions
-	eGetChannelResponse_ChannelArn                                       smithy.SchemaExtensions
-	eGetChannelResponse_Name                                             smithy.SchemaExtensions
-	eGetChannelResponse_Source                                           smithy.SchemaExtensions
-	eGetChannelResponse_SourceConfig                                     smithy.SchemaExtensions
-	eGetChannelResponse_Destinations                                     smithy.SchemaExtensions
-	eGetChannelResponse_IngestionStatus                                  smithy.SchemaExtensions
-	eGetDashboardRequest                                                 smithy.SchemaExtensions
-	eGetDashboardRequest_DashboardId                                     smithy.SchemaExtensions
-	eGetDashboardResponse                                                smithy.SchemaExtensions
-	eGetDashboardResponse_DashboardArn                                   smithy.SchemaExtensions
-	eGetDashboardResponse_Type                                           smithy.SchemaExtensions
-	eGetDashboardResponse_Status                                         smithy.SchemaExtensions
-	eGetDashboardResponse_Widgets                                        smithy.SchemaExtensions
-	eGetDashboardResponse_RefreshSchedule                                smithy.SchemaExtensions
-	eGetDashboardResponse_CreatedTimestamp                               smithy.SchemaExtensions
-	eGetDashboardResponse_UpdatedTimestamp                               smithy.SchemaExtensions
-	eGetDashboardResponse_LastRefreshId                                  smithy.SchemaExtensions
-	eGetDashboardResponse_LastRefreshFailureReason                       smithy.SchemaExtensions
-	eGetDashboardResponse_TerminationProtectionEnabled                   smithy.SchemaExtensions
-	eGetEventConfigurationRequest                                        smithy.SchemaExtensions
-	eGetEventConfigurationRequest_TrailName                              smithy.SchemaExtensions
-	eGetEventConfigurationRequest_EventDataStore                         smithy.SchemaExtensions
-	eGetEventConfigurationResponse                                       smithy.SchemaExtensions
-	eGetEventConfigurationResponse_TrailARN                              smithy.SchemaExtensions
-	eGetEventConfigurationResponse_EventDataStoreArn                     smithy.SchemaExtensions
-	eGetEventConfigurationResponse_MaxEventSize                          smithy.SchemaExtensions
-	eGetEventConfigurationResponse_ContextKeySelectors                   smithy.SchemaExtensions
-	eGetEventConfigurationResponse_AggregationConfigurations             smithy.SchemaExtensions
-	eGetEventDataStoreRequest                                            smithy.SchemaExtensions
-	eGetEventDataStoreRequest_EventDataStore                             smithy.SchemaExtensions
-	eGetEventDataStoreResponse                                           smithy.SchemaExtensions
-	eGetEventDataStoreResponse_EventDataStoreArn                         smithy.SchemaExtensions
-	eGetEventDataStoreResponse_Name                                      smithy.SchemaExtensions
-	eGetEventDataStoreResponse_Status                                    smithy.SchemaExtensions
-	eGetEventDataStoreResponse_AdvancedEventSelectors                    smithy.SchemaExtensions
-	eGetEventDataStoreResponse_MultiRegionEnabled                        smithy.SchemaExtensions
-	eGetEventDataStoreResponse_OrganizationEnabled                       smithy.SchemaExtensions
-	eGetEventDataStoreResponse_RetentionPeriod                           smithy.SchemaExtensions
-	eGetEventDataStoreResponse_TerminationProtectionEnabled              smithy.SchemaExtensions
-	eGetEventDataStoreResponse_CreatedTimestamp                          smithy.SchemaExtensions
-	eGetEventDataStoreResponse_UpdatedTimestamp                          smithy.SchemaExtensions
-	eGetEventDataStoreResponse_KmsKeyId                                  smithy.SchemaExtensions
-	eGetEventDataStoreResponse_BillingMode                               smithy.SchemaExtensions
-	eGetEventDataStoreResponse_FederationStatus                          smithy.SchemaExtensions
-	eGetEventDataStoreResponse_FederationRoleArn                         smithy.SchemaExtensions
-	eGetEventDataStoreResponse_PartitionKeys                             smithy.SchemaExtensions
-	eGetEventSelectorsRequest                                            smithy.SchemaExtensions
-	eGetEventSelectorsRequest_TrailName                                  smithy.SchemaExtensions
-	eGetEventSelectorsResponse                                           smithy.SchemaExtensions
-	eGetEventSelectorsResponse_TrailARN                                  smithy.SchemaExtensions
-	eGetEventSelectorsResponse_EventSelectors                            smithy.SchemaExtensions
-	eGetEventSelectorsResponse_AdvancedEventSelectors                    smithy.SchemaExtensions
-	eGetImportRequest                                                    smithy.SchemaExtensions
-	eGetImportRequest_ImportId                                           smithy.SchemaExtensions
-	eGetImportResponse                                                   smithy.SchemaExtensions
-	eGetImportResponse_ImportId                                          smithy.SchemaExtensions
-	eGetImportResponse_Destinations                                      smithy.SchemaExtensions
-	eGetImportResponse_ImportSource                                      smithy.SchemaExtensions
-	eGetImportResponse_StartEventTime                                    smithy.SchemaExtensions
-	eGetImportResponse_EndEventTime                                      smithy.SchemaExtensions
-	eGetImportResponse_ImportStatus                                      smithy.SchemaExtensions
-	eGetImportResponse_CreatedTimestamp                                  smithy.SchemaExtensions
-	eGetImportResponse_UpdatedTimestamp                                  smithy.SchemaExtensions
-	eGetImportResponse_ImportStatistics                                  smithy.SchemaExtensions
-	eGetInsightSelectorsRequest                                          smithy.SchemaExtensions
-	eGetInsightSelectorsRequest_TrailName                                smithy.SchemaExtensions
-	eGetInsightSelectorsRequest_EventDataStore                           smithy.SchemaExtensions
-	eGetInsightSelectorsResponse                                         smithy.SchemaExtensions
-	eGetInsightSelectorsResponse_TrailARN                                smithy.SchemaExtensions
-	eGetInsightSelectorsResponse_InsightSelectors                        smithy.SchemaExtensions
-	eGetInsightSelectorsResponse_EventDataStoreArn                       smithy.SchemaExtensions
-	eGetInsightSelectorsResponse_InsightsDestination                     smithy.SchemaExtensions
-	eGetQueryResultsRequest                                              smithy.SchemaExtensions
-	eGetQueryResultsRequest_EventDataStore                               smithy.SchemaExtensions
-	eGetQueryResultsRequest_QueryId                                      smithy.SchemaExtensions
-	eGetQueryResultsRequest_NextToken                                    smithy.SchemaExtensions
-	eGetQueryResultsRequest_MaxQueryResults                              smithy.SchemaExtensions
-	eGetQueryResultsRequest_EventDataStoreOwnerAccountId                 smithy.SchemaExtensions
-	eGetQueryResultsResponse                                             smithy.SchemaExtensions
-	eGetQueryResultsResponse_QueryStatus                                 smithy.SchemaExtensions
-	eGetQueryResultsResponse_QueryStatistics                             smithy.SchemaExtensions
-	eGetQueryResultsResponse_QueryResultRows                             smithy.SchemaExtensions
-	eGetQueryResultsResponse_NextToken                                   smithy.SchemaExtensions
-	eGetQueryResultsResponse_ErrorMessage                                smithy.SchemaExtensions
-	eGetResourcePolicyRequest                                            smithy.SchemaExtensions
-	eGetResourcePolicyRequest_ResourceArn                                smithy.SchemaExtensions
-	eGetResourcePolicyResponse                                           smithy.SchemaExtensions
-	eGetResourcePolicyResponse_ResourceArn                               smithy.SchemaExtensions
-	eGetResourcePolicyResponse_ResourcePolicy                            smithy.SchemaExtensions
-	eGetResourcePolicyResponse_DelegatedAdminResourcePolicy              smithy.SchemaExtensions
-	eGetTrailRequest                                                     smithy.SchemaExtensions
-	eGetTrailRequest_Name                                                smithy.SchemaExtensions
-	eGetTrailResponse                                                    smithy.SchemaExtensions
-	eGetTrailResponse_Trail                                              smithy.SchemaExtensions
-	eGetTrailStatusRequest                                               smithy.SchemaExtensions
-	eGetTrailStatusRequest_Name                                          smithy.SchemaExtensions
-	eGetTrailStatusResponse                                              smithy.SchemaExtensions
-	eGetTrailStatusResponse_IsLogging                                    smithy.SchemaExtensions
-	eGetTrailStatusResponse_LatestDeliveryError                          smithy.SchemaExtensions
-	eGetTrailStatusResponse_LatestNotificationError                      smithy.SchemaExtensions
-	eGetTrailStatusResponse_LatestDeliveryTime                           smithy.SchemaExtensions
-	eGetTrailStatusResponse_LatestNotificationTime                       smithy.SchemaExtensions
-	eGetTrailStatusResponse_StartLoggingTime                             smithy.SchemaExtensions
-	eGetTrailStatusResponse_StopLoggingTime                              smithy.SchemaExtensions
-	eGetTrailStatusResponse_LatestCloudWatchLogsDeliveryError            smithy.SchemaExtensions
-	eGetTrailStatusResponse_LatestCloudWatchLogsDeliveryTime             smithy.SchemaExtensions
-	eGetTrailStatusResponse_LatestDigestDeliveryTime                     smithy.SchemaExtensions
-	eGetTrailStatusResponse_LatestDigestDeliveryError                    smithy.SchemaExtensions
-	eGetTrailStatusResponse_LatestDeliveryAttemptTime                    smithy.SchemaExtensions
-	eGetTrailStatusResponse_LatestNotificationAttemptTime                smithy.SchemaExtensions
-	eGetTrailStatusResponse_LatestNotificationAttemptSucceeded           smithy.SchemaExtensions
-	eGetTrailStatusResponse_LatestDeliveryAttemptSucceeded               smithy.SchemaExtensions
-	eGetTrailStatusResponse_TimeLoggingStarted                           smithy.SchemaExtensions
-	eGetTrailStatusResponse_TimeLoggingStopped                           smithy.SchemaExtensions
-	eListChannelsRequest                                                 smithy.SchemaExtensions
-	eListChannelsRequest_MaxResults                                      smithy.SchemaExtensions
-	eListChannelsRequest_NextToken                                       smithy.SchemaExtensions
-	eListChannelsResponse                                                smithy.SchemaExtensions
-	eListChannelsResponse_Channels                                       smithy.SchemaExtensions
-	eListChannelsResponse_NextToken                                      smithy.SchemaExtensions
-	eListDashboardsRequest                                               smithy.SchemaExtensions
-	eListDashboardsRequest_NamePrefix                                    smithy.SchemaExtensions
-	eListDashboardsRequest_Type                                          smithy.SchemaExtensions
-	eListDashboardsRequest_NextToken                                     smithy.SchemaExtensions
-	eListDashboardsRequest_MaxResults                                    smithy.SchemaExtensions
-	eListDashboardsResponse                                              smithy.SchemaExtensions
-	eListDashboardsResponse_Dashboards                                   smithy.SchemaExtensions
-	eListDashboardsResponse_NextToken                                    smithy.SchemaExtensions
-	eListEventDataStoresRequest                                          smithy.SchemaExtensions
-	eListEventDataStoresRequest_NextToken                                smithy.SchemaExtensions
-	eListEventDataStoresRequest_MaxResults                               smithy.SchemaExtensions
-	eListEventDataStoresResponse                                         smithy.SchemaExtensions
-	eListEventDataStoresResponse_EventDataStores                         smithy.SchemaExtensions
-	eListEventDataStoresResponse_NextToken                               smithy.SchemaExtensions
-	eListImportFailuresRequest                                           smithy.SchemaExtensions
-	eListImportFailuresRequest_ImportId                                  smithy.SchemaExtensions
-	eListImportFailuresRequest_MaxResults                                smithy.SchemaExtensions
-	eListImportFailuresRequest_NextToken                                 smithy.SchemaExtensions
-	eListImportFailuresResponse                                          smithy.SchemaExtensions
-	eListImportFailuresResponse_Failures                                 smithy.SchemaExtensions
-	eListImportFailuresResponse_NextToken                                smithy.SchemaExtensions
-	eListImportsRequest                                                  smithy.SchemaExtensions
-	eListImportsRequest_MaxResults                                       smithy.SchemaExtensions
-	eListImportsRequest_Destination                                      smithy.SchemaExtensions
-	eListImportsRequest_ImportStatus                                     smithy.SchemaExtensions
-	eListImportsRequest_NextToken                                        smithy.SchemaExtensions
-	eListImportsResponse                                                 smithy.SchemaExtensions
-	eListImportsResponse_Imports                                         smithy.SchemaExtensions
-	eListImportsResponse_NextToken                                       smithy.SchemaExtensions
-	eListInsightsDataRequest                                             smithy.SchemaExtensions
-	eListInsightsDataRequest_InsightSource                               smithy.SchemaExtensions
-	eListInsightsDataRequest_DataType                                    smithy.SchemaExtensions
-	eListInsightsDataRequest_Dimensions                                  smithy.SchemaExtensions
-	eListInsightsDataRequest_StartTime                                   smithy.SchemaExtensions
-	eListInsightsDataRequest_EndTime                                     smithy.SchemaExtensions
-	eListInsightsDataRequest_MaxResults                                  smithy.SchemaExtensions
-	eListInsightsDataRequest_NextToken                                   smithy.SchemaExtensions
-	eListInsightsDataResponse                                            smithy.SchemaExtensions
-	eListInsightsDataResponse_Events                                     smithy.SchemaExtensions
-	eListInsightsDataResponse_NextToken                                  smithy.SchemaExtensions
-	eListInsightsMetricDataRequest                                       smithy.SchemaExtensions
-	eListInsightsMetricDataRequest_TrailName                             smithy.SchemaExtensions
-	eListInsightsMetricDataRequest_EventSource                           smithy.SchemaExtensions
-	eListInsightsMetricDataRequest_EventName                             smithy.SchemaExtensions
-	eListInsightsMetricDataRequest_InsightType                           smithy.SchemaExtensions
-	eListInsightsMetricDataRequest_ErrorCode                             smithy.SchemaExtensions
-	eListInsightsMetricDataRequest_StartTime                             smithy.SchemaExtensions
-	eListInsightsMetricDataRequest_EndTime                               smithy.SchemaExtensions
-	eListInsightsMetricDataRequest_Period                                smithy.SchemaExtensions
-	eListInsightsMetricDataRequest_DataType                              smithy.SchemaExtensions
-	eListInsightsMetricDataRequest_MaxResults                            smithy.SchemaExtensions
-	eListInsightsMetricDataRequest_NextToken                             smithy.SchemaExtensions
-	eListInsightsMetricDataResponse                                      smithy.SchemaExtensions
-	eListInsightsMetricDataResponse_TrailARN                             smithy.SchemaExtensions
-	eListInsightsMetricDataResponse_EventSource                          smithy.SchemaExtensions
-	eListInsightsMetricDataResponse_EventName                            smithy.SchemaExtensions
-	eListInsightsMetricDataResponse_InsightType                          smithy.SchemaExtensions
-	eListInsightsMetricDataResponse_ErrorCode                            smithy.SchemaExtensions
-	eListInsightsMetricDataResponse_Timestamps                           smithy.SchemaExtensions
-	eListInsightsMetricDataResponse_Values                               smithy.SchemaExtensions
-	eListInsightsMetricDataResponse_NextToken                            smithy.SchemaExtensions
-	eListPublicKeysRequest                                               smithy.SchemaExtensions
-	eListPublicKeysRequest_StartTime                                     smithy.SchemaExtensions
-	eListPublicKeysRequest_EndTime                                       smithy.SchemaExtensions
-	eListPublicKeysRequest_NextToken                                     smithy.SchemaExtensions
-	eListPublicKeysResponse                                              smithy.SchemaExtensions
-	eListPublicKeysResponse_PublicKeyList                                smithy.SchemaExtensions
-	eListPublicKeysResponse_NextToken                                    smithy.SchemaExtensions
-	eListQueriesRequest                                                  smithy.SchemaExtensions
-	eListQueriesRequest_EventDataStore                                   smithy.SchemaExtensions
-	eListQueriesRequest_NextToken                                        smithy.SchemaExtensions
-	eListQueriesRequest_MaxResults                                       smithy.SchemaExtensions
-	eListQueriesRequest_StartTime                                        smithy.SchemaExtensions
-	eListQueriesRequest_EndTime                                          smithy.SchemaExtensions
-	eListQueriesRequest_QueryStatus                                      smithy.SchemaExtensions
-	eListQueriesResponse                                                 smithy.SchemaExtensions
-	eListQueriesResponse_Queries                                         smithy.SchemaExtensions
-	eListQueriesResponse_NextToken                                       smithy.SchemaExtensions
-	eListTagsRequest                                                     smithy.SchemaExtensions
-	eListTagsRequest_ResourceIdList                                      smithy.SchemaExtensions
-	eListTagsRequest_NextToken                                           smithy.SchemaExtensions
-	eListTagsResponse                                                    smithy.SchemaExtensions
-	eListTagsResponse_ResourceTagList                                    smithy.SchemaExtensions
-	eListTagsResponse_NextToken                                          smithy.SchemaExtensions
-	eListTrailsRequest                                                   smithy.SchemaExtensions
-	eListTrailsRequest_NextToken                                         smithy.SchemaExtensions
-	eListTrailsResponse                                                  smithy.SchemaExtensions
-	eListTrailsResponse_Trails                                           smithy.SchemaExtensions
-	eListTrailsResponse_NextToken                                        smithy.SchemaExtensions
-	eLookupEventsRequest                                                 smithy.SchemaExtensions
-	eLookupEventsRequest_LookupAttributes                                smithy.SchemaExtensions
-	eLookupEventsRequest_StartTime                                       smithy.SchemaExtensions
-	eLookupEventsRequest_EndTime                                         smithy.SchemaExtensions
-	eLookupEventsRequest_EventCategory                                   smithy.SchemaExtensions
-	eLookupEventsRequest_MaxResults                                      smithy.SchemaExtensions
-	eLookupEventsRequest_NextToken                                       smithy.SchemaExtensions
-	eLookupEventsResponse                                                smithy.SchemaExtensions
-	eLookupEventsResponse_Events                                         smithy.SchemaExtensions
-	eLookupEventsResponse_NextToken                                      smithy.SchemaExtensions
-	ePutEventConfigurationRequest                                        smithy.SchemaExtensions
-	ePutEventConfigurationRequest_TrailName                              smithy.SchemaExtensions
-	ePutEventConfigurationRequest_EventDataStore                         smithy.SchemaExtensions
-	ePutEventConfigurationRequest_MaxEventSize                           smithy.SchemaExtensions
-	ePutEventConfigurationRequest_ContextKeySelectors                    smithy.SchemaExtensions
-	ePutEventConfigurationRequest_AggregationConfigurations              smithy.SchemaExtensions
-	ePutEventConfigurationResponse                                       smithy.SchemaExtensions
-	ePutEventConfigurationResponse_TrailARN                              smithy.SchemaExtensions
-	ePutEventConfigurationResponse_EventDataStoreArn                     smithy.SchemaExtensions
-	ePutEventConfigurationResponse_MaxEventSize                          smithy.SchemaExtensions
-	ePutEventConfigurationResponse_ContextKeySelectors                   smithy.SchemaExtensions
-	ePutEventConfigurationResponse_AggregationConfigurations             smithy.SchemaExtensions
-	ePutEventSelectorsRequest                                            smithy.SchemaExtensions
-	ePutEventSelectorsRequest_TrailName                                  smithy.SchemaExtensions
-	ePutEventSelectorsRequest_EventSelectors                             smithy.SchemaExtensions
-	ePutEventSelectorsRequest_AdvancedEventSelectors                     smithy.SchemaExtensions
-	ePutEventSelectorsResponse                                           smithy.SchemaExtensions
-	ePutEventSelectorsResponse_TrailARN                                  smithy.SchemaExtensions
-	ePutEventSelectorsResponse_EventSelectors                            smithy.SchemaExtensions
-	ePutEventSelectorsResponse_AdvancedEventSelectors                    smithy.SchemaExtensions
-	ePutInsightSelectorsRequest                                          smithy.SchemaExtensions
-	ePutInsightSelectorsRequest_TrailName                                smithy.SchemaExtensions
-	ePutInsightSelectorsRequest_InsightSelectors                         smithy.SchemaExtensions
-	ePutInsightSelectorsRequest_EventDataStore                           smithy.SchemaExtensions
-	ePutInsightSelectorsRequest_InsightsDestination                      smithy.SchemaExtensions
-	ePutInsightSelectorsResponse                                         smithy.SchemaExtensions
-	ePutInsightSelectorsResponse_TrailARN                                smithy.SchemaExtensions
-	ePutInsightSelectorsResponse_InsightSelectors                        smithy.SchemaExtensions
-	ePutInsightSelectorsResponse_EventDataStoreArn                       smithy.SchemaExtensions
-	ePutInsightSelectorsResponse_InsightsDestination                     smithy.SchemaExtensions
-	ePutResourcePolicyRequest                                            smithy.SchemaExtensions
-	ePutResourcePolicyRequest_ResourceArn                                smithy.SchemaExtensions
-	ePutResourcePolicyRequest_ResourcePolicy                             smithy.SchemaExtensions
-	ePutResourcePolicyResponse                                           smithy.SchemaExtensions
-	ePutResourcePolicyResponse_ResourceArn                               smithy.SchemaExtensions
-	ePutResourcePolicyResponse_ResourcePolicy                            smithy.SchemaExtensions
-	ePutResourcePolicyResponse_DelegatedAdminResourcePolicy              smithy.SchemaExtensions
-	eRegisterOrganizationDelegatedAdminRequest                           smithy.SchemaExtensions
-	eRegisterOrganizationDelegatedAdminRequest_MemberAccountId           smithy.SchemaExtensions
-	eRegisterOrganizationDelegatedAdminResponse                          smithy.SchemaExtensions
-	eRemoveTagsRequest                                                   smithy.SchemaExtensions
-	eRemoveTagsRequest_ResourceId                                        smithy.SchemaExtensions
-	eRemoveTagsRequest_TagsList                                          smithy.SchemaExtensions
-	eRemoveTagsResponse                                                  smithy.SchemaExtensions
-	eRestoreEventDataStoreRequest                                        smithy.SchemaExtensions
-	eRestoreEventDataStoreRequest_EventDataStore                         smithy.SchemaExtensions
-	eRestoreEventDataStoreResponse                                       smithy.SchemaExtensions
-	eRestoreEventDataStoreResponse_EventDataStoreArn                     smithy.SchemaExtensions
-	eRestoreEventDataStoreResponse_Name                                  smithy.SchemaExtensions
-	eRestoreEventDataStoreResponse_Status                                smithy.SchemaExtensions
-	eRestoreEventDataStoreResponse_AdvancedEventSelectors                smithy.SchemaExtensions
-	eRestoreEventDataStoreResponse_MultiRegionEnabled                    smithy.SchemaExtensions
-	eRestoreEventDataStoreResponse_OrganizationEnabled                   smithy.SchemaExtensions
-	eRestoreEventDataStoreResponse_RetentionPeriod                       smithy.SchemaExtensions
-	eRestoreEventDataStoreResponse_TerminationProtectionEnabled          smithy.SchemaExtensions
-	eRestoreEventDataStoreResponse_CreatedTimestamp                      smithy.SchemaExtensions
-	eRestoreEventDataStoreResponse_UpdatedTimestamp                      smithy.SchemaExtensions
-	eRestoreEventDataStoreResponse_KmsKeyId                              smithy.SchemaExtensions
-	eRestoreEventDataStoreResponse_BillingMode                           smithy.SchemaExtensions
-	eSearchSampleQueriesRequest                                          smithy.SchemaExtensions
-	eSearchSampleQueriesRequest_SearchPhrase                             smithy.SchemaExtensions
-	eSearchSampleQueriesRequest_MaxResults                               smithy.SchemaExtensions
-	eSearchSampleQueriesRequest_NextToken                                smithy.SchemaExtensions
-	eSearchSampleQueriesResponse                                         smithy.SchemaExtensions
-	eSearchSampleQueriesResponse_SearchResults                           smithy.SchemaExtensions
-	eSearchSampleQueriesResponse_NextToken                               smithy.SchemaExtensions
-	eStartDashboardRefreshRequest                                        smithy.SchemaExtensions
-	eStartDashboardRefreshRequest_DashboardId                            smithy.SchemaExtensions
-	eStartDashboardRefreshRequest_QueryParameterValues                   smithy.SchemaExtensions
-	eStartDashboardRefreshResponse                                       smithy.SchemaExtensions
-	eStartDashboardRefreshResponse_RefreshId                             smithy.SchemaExtensions
-	eStartEventDataStoreIngestionRequest                                 smithy.SchemaExtensions
-	eStartEventDataStoreIngestionRequest_EventDataStore                  smithy.SchemaExtensions
-	eStartEventDataStoreIngestionResponse                                smithy.SchemaExtensions
-	eStartImportRequest                                                  smithy.SchemaExtensions
-	eStartImportRequest_Destinations                                     smithy.SchemaExtensions
-	eStartImportRequest_ImportSource                                     smithy.SchemaExtensions
-	eStartImportRequest_StartEventTime                                   smithy.SchemaExtensions
-	eStartImportRequest_EndEventTime                                     smithy.SchemaExtensions
-	eStartImportRequest_ImportId                                         smithy.SchemaExtensions
-	eStartImportResponse                                                 smithy.SchemaExtensions
-	eStartImportResponse_ImportId                                        smithy.SchemaExtensions
-	eStartImportResponse_Destinations                                    smithy.SchemaExtensions
-	eStartImportResponse_ImportSource                                    smithy.SchemaExtensions
-	eStartImportResponse_StartEventTime                                  smithy.SchemaExtensions
-	eStartImportResponse_EndEventTime                                    smithy.SchemaExtensions
-	eStartImportResponse_ImportStatus                                    smithy.SchemaExtensions
-	eStartImportResponse_CreatedTimestamp                                smithy.SchemaExtensions
-	eStartImportResponse_UpdatedTimestamp                                smithy.SchemaExtensions
-	eStartLoggingRequest                                                 smithy.SchemaExtensions
-	eStartLoggingRequest_Name                                            smithy.SchemaExtensions
-	eStartLoggingResponse                                                smithy.SchemaExtensions
-	eStartQueryRequest                                                   smithy.SchemaExtensions
-	eStartQueryRequest_QueryStatement                                    smithy.SchemaExtensions
-	eStartQueryRequest_DeliveryS3Uri                                     smithy.SchemaExtensions
-	eStartQueryRequest_QueryAlias                                        smithy.SchemaExtensions
-	eStartQueryRequest_QueryParameters                                   smithy.SchemaExtensions
-	eStartQueryRequest_EventDataStoreOwnerAccountId                      smithy.SchemaExtensions
-	eStartQueryResponse                                                  smithy.SchemaExtensions
-	eStartQueryResponse_QueryId                                          smithy.SchemaExtensions
-	eStartQueryResponse_EventDataStoreOwnerAccountId                     smithy.SchemaExtensions
-	eStopEventDataStoreIngestionRequest                                  smithy.SchemaExtensions
-	eStopEventDataStoreIngestionRequest_EventDataStore                   smithy.SchemaExtensions
-	eStopEventDataStoreIngestionResponse                                 smithy.SchemaExtensions
-	eStopImportRequest                                                   smithy.SchemaExtensions
-	eStopImportRequest_ImportId                                          smithy.SchemaExtensions
-	eStopImportResponse                                                  smithy.SchemaExtensions
-	eStopImportResponse_ImportId                                         smithy.SchemaExtensions
-	eStopImportResponse_ImportSource                                     smithy.SchemaExtensions
-	eStopImportResponse_Destinations                                     smithy.SchemaExtensions
-	eStopImportResponse_ImportStatus                                     smithy.SchemaExtensions
-	eStopImportResponse_CreatedTimestamp                                 smithy.SchemaExtensions
-	eStopImportResponse_UpdatedTimestamp                                 smithy.SchemaExtensions
-	eStopImportResponse_StartEventTime                                   smithy.SchemaExtensions
-	eStopImportResponse_EndEventTime                                     smithy.SchemaExtensions
-	eStopImportResponse_ImportStatistics                                 smithy.SchemaExtensions
-	eStopLoggingRequest                                                  smithy.SchemaExtensions
-	eStopLoggingRequest_Name                                             smithy.SchemaExtensions
-	eStopLoggingResponse                                                 smithy.SchemaExtensions
-	eUpdateChannelRequest                                                smithy.SchemaExtensions
-	eUpdateChannelRequest_Channel                                        smithy.SchemaExtensions
-	eUpdateChannelRequest_Destinations                                   smithy.SchemaExtensions
-	eUpdateChannelRequest_Name                                           smithy.SchemaExtensions
-	eUpdateChannelResponse                                               smithy.SchemaExtensions
-	eUpdateChannelResponse_ChannelArn                                    smithy.SchemaExtensions
-	eUpdateChannelResponse_Name                                          smithy.SchemaExtensions
-	eUpdateChannelResponse_Source                                        smithy.SchemaExtensions
-	eUpdateChannelResponse_Destinations                                  smithy.SchemaExtensions
-	eUpdateDashboardRequest                                              smithy.SchemaExtensions
-	eUpdateDashboardRequest_DashboardId                                  smithy.SchemaExtensions
-	eUpdateDashboardRequest_Widgets                                      smithy.SchemaExtensions
-	eUpdateDashboardRequest_RefreshSchedule                              smithy.SchemaExtensions
-	eUpdateDashboardRequest_TerminationProtectionEnabled                 smithy.SchemaExtensions
-	eUpdateDashboardResponse                                             smithy.SchemaExtensions
-	eUpdateDashboardResponse_DashboardArn                                smithy.SchemaExtensions
-	eUpdateDashboardResponse_Name                                        smithy.SchemaExtensions
-	eUpdateDashboardResponse_Type                                        smithy.SchemaExtensions
-	eUpdateDashboardResponse_Widgets                                     smithy.SchemaExtensions
-	eUpdateDashboardResponse_RefreshSchedule                             smithy.SchemaExtensions
-	eUpdateDashboardResponse_TerminationProtectionEnabled                smithy.SchemaExtensions
-	eUpdateDashboardResponse_CreatedTimestamp                            smithy.SchemaExtensions
-	eUpdateDashboardResponse_UpdatedTimestamp                            smithy.SchemaExtensions
-	eUpdateEventDataStoreRequest                                         smithy.SchemaExtensions
-	eUpdateEventDataStoreRequest_EventDataStore                          smithy.SchemaExtensions
-	eUpdateEventDataStoreRequest_Name                                    smithy.SchemaExtensions
-	eUpdateEventDataStoreRequest_AdvancedEventSelectors                  smithy.SchemaExtensions
-	eUpdateEventDataStoreRequest_MultiRegionEnabled                      smithy.SchemaExtensions
-	eUpdateEventDataStoreRequest_OrganizationEnabled                     smithy.SchemaExtensions
-	eUpdateEventDataStoreRequest_RetentionPeriod                         smithy.SchemaExtensions
-	eUpdateEventDataStoreRequest_TerminationProtectionEnabled            smithy.SchemaExtensions
-	eUpdateEventDataStoreRequest_KmsKeyId                                smithy.SchemaExtensions
-	eUpdateEventDataStoreRequest_BillingMode                             smithy.SchemaExtensions
-	eUpdateEventDataStoreResponse                                        smithy.SchemaExtensions
-	eUpdateEventDataStoreResponse_EventDataStoreArn                      smithy.SchemaExtensions
-	eUpdateEventDataStoreResponse_Name                                   smithy.SchemaExtensions
-	eUpdateEventDataStoreResponse_Status                                 smithy.SchemaExtensions
-	eUpdateEventDataStoreResponse_AdvancedEventSelectors                 smithy.SchemaExtensions
-	eUpdateEventDataStoreResponse_MultiRegionEnabled                     smithy.SchemaExtensions
-	eUpdateEventDataStoreResponse_OrganizationEnabled                    smithy.SchemaExtensions
-	eUpdateEventDataStoreResponse_RetentionPeriod                        smithy.SchemaExtensions
-	eUpdateEventDataStoreResponse_TerminationProtectionEnabled           smithy.SchemaExtensions
-	eUpdateEventDataStoreResponse_CreatedTimestamp                       smithy.SchemaExtensions
-	eUpdateEventDataStoreResponse_UpdatedTimestamp                       smithy.SchemaExtensions
-	eUpdateEventDataStoreResponse_KmsKeyId                               smithy.SchemaExtensions
-	eUpdateEventDataStoreResponse_BillingMode                            smithy.SchemaExtensions
-	eUpdateEventDataStoreResponse_FederationStatus                       smithy.SchemaExtensions
-	eUpdateEventDataStoreResponse_FederationRoleArn                      smithy.SchemaExtensions
-	eUpdateTrailRequest                                                  smithy.SchemaExtensions
-	eUpdateTrailRequest_Name                                             smithy.SchemaExtensions
-	eUpdateTrailRequest_S3BucketName                                     smithy.SchemaExtensions
-	eUpdateTrailRequest_S3KeyPrefix                                      smithy.SchemaExtensions
-	eUpdateTrailRequest_SnsTopicName                                     smithy.SchemaExtensions
-	eUpdateTrailRequest_IncludeGlobalServiceEvents                       smithy.SchemaExtensions
-	eUpdateTrailRequest_IsMultiRegionTrail                               smithy.SchemaExtensions
-	eUpdateTrailRequest_EnableLogFileValidation                          smithy.SchemaExtensions
-	eUpdateTrailRequest_CloudWatchLogsLogGroupArn                        smithy.SchemaExtensions
-	eUpdateTrailRequest_CloudWatchLogsRoleArn                            smithy.SchemaExtensions
-	eUpdateTrailRequest_KmsKeyId                                         smithy.SchemaExtensions
-	eUpdateTrailRequest_IsOrganizationTrail                              smithy.SchemaExtensions
-	eUpdateTrailRequest_RecursiveLogging                                 smithy.SchemaExtensions
-	eUpdateTrailResponse                                                 smithy.SchemaExtensions
-	eUpdateTrailResponse_Name                                            smithy.SchemaExtensions
-	eUpdateTrailResponse_S3BucketName                                    smithy.SchemaExtensions
-	eUpdateTrailResponse_S3KeyPrefix                                     smithy.SchemaExtensions
-	eUpdateTrailResponse_SnsTopicName                                    smithy.SchemaExtensions
-	eUpdateTrailResponse_SnsTopicARN                                     smithy.SchemaExtensions
-	eUpdateTrailResponse_IncludeGlobalServiceEvents                      smithy.SchemaExtensions
-	eUpdateTrailResponse_IsMultiRegionTrail                              smithy.SchemaExtensions
-	eUpdateTrailResponse_TrailARN                                        smithy.SchemaExtensions
-	eUpdateTrailResponse_LogFileValidationEnabled                        smithy.SchemaExtensions
-	eUpdateTrailResponse_CloudWatchLogsLogGroupArn                       smithy.SchemaExtensions
-	eUpdateTrailResponse_CloudWatchLogsRoleArn                           smithy.SchemaExtensions
-	eUpdateTrailResponse_KmsKeyId                                        smithy.SchemaExtensions
-	eUpdateTrailResponse_IsOrganizationTrail                             smithy.SchemaExtensions
-	eUpdateTrailResponse_RecursiveLogging                                smithy.SchemaExtensions
+const ns = "com.amazonaws.cloudtrail"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAddTags                                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "AddTags"}
-	iCancelQuery                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CancelQuery"}
-	iCreateChannel                                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CreateChannel"}
-	iCreateDashboard                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CreateDashboard"}
-	iCreateEventDataStore                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CreateEventDataStore"}
-	iCreateTrail                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CreateTrail"}
-	iDeleteChannel                                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeleteChannel"}
-	iDeleteDashboard                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeleteDashboard"}
-	iDeleteEventDataStore                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeleteEventDataStore"}
-	iDeleteResourcePolicy                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeleteResourcePolicy"}
-	iDeleteTrail                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeleteTrail"}
-	iDeregisterOrganizationDelegatedAdmin                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeregisterOrganizationDelegatedAdmin"}
-	iDescribeQuery                                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DescribeQuery"}
-	iDescribeTrails                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DescribeTrails"}
-	iDisableFederation                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DisableFederation"}
-	iEnableFederation                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EnableFederation"}
-	iGenerateQuery                                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GenerateQuery"}
-	iGetChannel                                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetChannel"}
-	iGetDashboard                                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetDashboard"}
-	iGetEventConfiguration                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetEventConfiguration"}
-	iGetEventDataStore                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetEventDataStore"}
-	iGetEventSelectors                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetEventSelectors"}
-	iGetImport                                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetImport"}
-	iGetInsightSelectors                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetInsightSelectors"}
-	iGetQueryResults                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetQueryResults"}
-	iGetResourcePolicy                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetResourcePolicy"}
-	iGetTrail                                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetTrail"}
-	iGetTrailStatus                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetTrailStatus"}
-	iListChannels                                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListChannels"}
-	iListDashboards                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListDashboards"}
-	iListEventDataStores                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListEventDataStores"}
-	iListImportFailures                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListImportFailures"}
-	iListImports                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListImports"}
-	iListInsightsData                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListInsightsData"}
-	iListInsightsMetricData                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListInsightsMetricData"}
-	iListPublicKeys                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListPublicKeys"}
-	iListQueries                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListQueries"}
-	iListTags                                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListTags"}
-	iListTrails                                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListTrails"}
-	iLookupEvents                                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "LookupEvents"}
-	iPutEventConfiguration                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PutEventConfiguration"}
-	iPutEventSelectors                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PutEventSelectors"}
-	iPutInsightSelectors                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PutInsightSelectors"}
-	iPutResourcePolicy                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PutResourcePolicy"}
-	iRegisterOrganizationDelegatedAdmin                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RegisterOrganizationDelegatedAdmin"}
-	iRemoveTags                                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RemoveTags"}
-	iRestoreEventDataStore                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RestoreEventDataStore"}
-	iSearchSampleQueries                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SearchSampleQueries"}
-	iStartDashboardRefresh                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StartDashboardRefresh"}
-	iStartEventDataStoreIngestion                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StartEventDataStoreIngestion"}
-	iStartImport                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StartImport"}
-	iStartLogging                                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StartLogging"}
-	iStartQuery                                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StartQuery"}
-	iStopEventDataStoreIngestion                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StopEventDataStoreIngestion"}
-	iStopImport                                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StopImport"}
-	iStopLogging                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StopLogging"}
-	iUpdateChannel                                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "UpdateChannel"}
-	iUpdateDashboard                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "UpdateDashboard"}
-	iUpdateEventDataStore                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "UpdateEventDataStore"}
-	iUpdateTrail                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "UpdateTrail"}
-	i_CloudTrail_20131101                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CloudTrail_20131101"}
-	iAccessDeniedException                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "AccessDeniedException"}
-	iAccountHasOngoingImportException                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "AccountHasOngoingImportException"}
-	i_AccountId                                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "AccountId"}
-	iAccountNotFoundException                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "AccountNotFoundException"}
-	iAccountNotRegisteredException                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "AccountNotRegisteredException"}
-	iAccountRegisteredException                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "AccountRegisteredException"}
-	iAdvancedEventSelector                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "AdvancedEventSelector"}
-	i_AdvancedEventSelectors                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "AdvancedEventSelectors"}
-	iAdvancedFieldSelector                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "AdvancedFieldSelector"}
-	i_AdvancedFieldSelectors                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "AdvancedFieldSelectors"}
-	iAggregationConfiguration                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "AggregationConfiguration"}
-	i_AggregationConfigurations                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "AggregationConfigurations"}
-	iBillingMode                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "BillingMode"}
-	i_Boolean                                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Boolean"}
-	i_ByteBuffer                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ByteBuffer"}
-	iCannotDelegateManagementAccountException               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CannotDelegateManagementAccountException"}
-	iChannel                                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Channel"}
-	iChannelAlreadyExistsException                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ChannelAlreadyExistsException"}
-	i_ChannelArn                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ChannelArn"}
-	iChannelARNInvalidException                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ChannelARNInvalidException"}
-	iChannelExistsForEDSException                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ChannelExistsForEDSException"}
-	iChannelMaxLimitExceededException                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ChannelMaxLimitExceededException"}
-	i_ChannelName                                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ChannelName"}
-	iChannelNotFoundException                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ChannelNotFoundException"}
-	i_Channels                                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Channels"}
-	iCloudTrailAccessNotEnabledException                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CloudTrailAccessNotEnabledException"}
-	iCloudTrailARNInvalidException                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CloudTrailARNInvalidException"}
-	iCloudTrailInvalidClientTokenIdException                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CloudTrailInvalidClientTokenIdException"}
-	iCloudWatchLogsDeliveryUnavailableException             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CloudWatchLogsDeliveryUnavailableException"}
-	iConcurrentModificationException                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ConcurrentModificationException"}
-	iConflictException                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ConflictException"}
-	iContextKeySelector                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ContextKeySelector"}
-	i_ContextKeySelectors                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ContextKeySelectors"}
-	i_DashboardArn                                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DashboardArn"}
-	iDashboardDetail                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DashboardDetail"}
-	i_DashboardName                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DashboardName"}
-	i_Dashboards                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Dashboards"}
-	iDashboardStatus                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DashboardStatus"}
-	iDashboardType                                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DashboardType"}
-	iDataResource                                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DataResource"}
-	i_DataResources                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DataResources"}
-	i_DataResourceValues                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DataResourceValues"}
-	i_Date                                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Date"}
-	iDelegatedAdminAccountLimitExceededException            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DelegatedAdminAccountLimitExceededException"}
-	i_DeliveryS3Uri                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeliveryS3Uri"}
-	iDeliveryStatus                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeliveryStatus"}
-	iDestination                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Destination"}
-	i_Destinations                                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Destinations"}
-	iDestinationType                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DestinationType"}
-	i_Double                                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Double"}
-	i_ErrorCode                                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ErrorCode"}
-	i_ErrorMessage                                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ErrorMessage"}
-	iEvent                                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Event"}
-	iEventCategory                                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventCategory"}
-	iEventCategoryAggregation                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventCategoryAggregation"}
-	iEventDataStore                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventDataStore"}
-	iEventDataStoreAlreadyExistsException                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventDataStoreAlreadyExistsException"}
-	i_EventDataStoreArn                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventDataStoreArn"}
-	iEventDataStoreARNInvalidException                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventDataStoreARNInvalidException"}
-	iEventDataStoreFederationEnabledException               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventDataStoreFederationEnabledException"}
-	iEventDataStoreHasOngoingImportException                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventDataStoreHasOngoingImportException"}
-	i_EventDataStoreKmsKeyId                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventDataStoreKmsKeyId"}
-	i_EventDataStoreList                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventDataStoreList"}
-	iEventDataStoreMaxLimitExceededException                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventDataStoreMaxLimitExceededException"}
-	i_EventDataStoreName                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventDataStoreName"}
-	iEventDataStoreNotFoundException                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventDataStoreNotFoundException"}
-	i_EventDataStores                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventDataStores"}
-	iEventDataStoreStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventDataStoreStatus"}
-	iEventDataStoreTerminationProtectedException            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventDataStoreTerminationProtectedException"}
-	i_EventName                                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventName"}
-	iEventSelector                                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventSelector"}
-	i_EventSelectors                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventSelectors"}
-	i_EventsList                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventsList"}
-	i_EventSource                                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EventSource"}
-	i_ExcludeManagementEventSources                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ExcludeManagementEventSources"}
-	i_FederationRoleArn                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "FederationRoleArn"}
-	iFederationStatus                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "FederationStatus"}
-	iGenerateResponseException                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GenerateResponseException"}
-	i_ImportDestinations                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ImportDestinations"}
-	i_ImportFailureList                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ImportFailureList"}
-	iImportFailureListItem                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ImportFailureListItem"}
-	iImportFailureStatus                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ImportFailureStatus"}
-	iImportNotFoundException                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ImportNotFoundException"}
-	i_ImportsList                                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ImportsList"}
-	iImportsListItem                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ImportsListItem"}
-	iImportSource                                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ImportSource"}
-	iImportStatistics                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ImportStatistics"}
-	iImportStatus                                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ImportStatus"}
-	iInactiveEventDataStoreException                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InactiveEventDataStoreException"}
-	iInactiveQueryException                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InactiveQueryException"}
-	iIngestionStatus                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "IngestionStatus"}
-	iInsightNotEnabledException                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InsightNotEnabledException"}
-	iInsightSelector                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InsightSelector"}
-	i_InsightSelectors                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InsightSelectors"}
-	iInsightsMetricDataType                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InsightsMetricDataType"}
-	i_InsightsMetricMaxResults                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InsightsMetricMaxResults"}
-	i_InsightsMetricNextToken                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InsightsMetricNextToken"}
-	i_InsightsMetricPeriod                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InsightsMetricPeriod"}
-	i_InsightsMetricValues                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InsightsMetricValues"}
-	iInsightType                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InsightType"}
-	iInsufficientDependencyServiceAccessPermissionException = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InsufficientDependencyServiceAccessPermissionException"}
-	iInsufficientEncryptionPolicyException                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InsufficientEncryptionPolicyException"}
-	iInsufficientIAMAccessPermissionException               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InsufficientIAMAccessPermissionException"}
-	iInsufficientS3BucketPolicyException                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InsufficientS3BucketPolicyException"}
-	iInsufficientSnsTopicPolicyException                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InsufficientSnsTopicPolicyException"}
-	i_Integer                                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Integer"}
-	iInvalidCloudWatchLogsLogGroupArnException              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidCloudWatchLogsLogGroupArnException"}
-	iInvalidCloudWatchLogsRoleArnException                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidCloudWatchLogsRoleArnException"}
-	iInvalidDateRangeException                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidDateRangeException"}
-	iInvalidEventCategoryException                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidEventCategoryException"}
-	iInvalidEventDataStoreCategoryException                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidEventDataStoreCategoryException"}
-	iInvalidEventDataStoreStatusException                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidEventDataStoreStatusException"}
-	iInvalidEventSelectorsException                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidEventSelectorsException"}
-	iInvalidHomeRegionException                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidHomeRegionException"}
-	iInvalidImportSourceException                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidImportSourceException"}
-	iInvalidInsightSelectorsException                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidInsightSelectorsException"}
-	iInvalidKmsKeyIdException                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidKmsKeyIdException"}
-	iInvalidLookupAttributesException                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidLookupAttributesException"}
-	iInvalidMaxResultsException                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidMaxResultsException"}
-	iInvalidNextTokenException                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidNextTokenException"}
-	iInvalidParameterCombinationException                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidParameterCombinationException"}
-	iInvalidParameterException                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidParameterException"}
-	iInvalidQueryStatementException                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidQueryStatementException"}
-	iInvalidQueryStatusException                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidQueryStatusException"}
-	iInvalidS3BucketNameException                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidS3BucketNameException"}
-	iInvalidS3PrefixException                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidS3PrefixException"}
-	iInvalidSnsTopicNameException                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidSnsTopicNameException"}
-	iInvalidSourceException                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidSourceException"}
-	iInvalidTagParameterException                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidTagParameterException"}
-	iInvalidTimeRangeException                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidTimeRangeException"}
-	iInvalidTokenException                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidTokenException"}
-	iInvalidTrailNameException                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "InvalidTrailNameException"}
-	iKmsException                                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "KmsException"}
-	iKmsKeyDisabledException                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "KmsKeyDisabledException"}
-	iKmsKeyNotFoundException                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "KmsKeyNotFoundException"}
-	i_ListChannelsMaxResultsCount                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListChannelsMaxResultsCount"}
-	i_ListDashboardsMaxResultsCount                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListDashboardsMaxResultsCount"}
-	i_ListEventDataStoresMaxResultsCount                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListEventDataStoresMaxResultsCount"}
-	i_ListImportFailuresMaxResultsCount                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListImportFailuresMaxResultsCount"}
-	i_ListImportsMaxResultsCount                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListImportsMaxResultsCount"}
-	iListInsightsDataDimensionKey                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListInsightsDataDimensionKey"}
-	i_ListInsightsDataDimensions                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListInsightsDataDimensions"}
-	i_ListInsightsDataDimensionValue                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListInsightsDataDimensionValue"}
-	i_ListInsightsDataMaxResultsCount                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListInsightsDataMaxResultsCount"}
-	iListInsightsDataType                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListInsightsDataType"}
-	i_ListQueriesMaxResultsCount                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListQueriesMaxResultsCount"}
-	i_Location                                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Location"}
-	i_Long                                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Long"}
-	iLookupAttribute                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "LookupAttribute"}
-	iLookupAttributeKey                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "LookupAttributeKey"}
-	i_LookupAttributesList                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "LookupAttributesList"}
-	i_LookupAttributeValue                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "LookupAttributeValue"}
-	iMaxConcurrentQueriesException                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "MaxConcurrentQueriesException"}
-	iMaxEventSize                                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "MaxEventSize"}
-	iMaximumNumberOfTrailsExceededException                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "MaximumNumberOfTrailsExceededException"}
-	i_MaxQueryResults                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "MaxQueryResults"}
-	i_MaxResults                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "MaxResults"}
-	i_NextToken                                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "NextToken"}
-	iNoManagementAccountSLRExistsException                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "NoManagementAccountSLRExistsException"}
-	iNotOrganizationManagementAccountException              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "NotOrganizationManagementAccountException"}
-	iNotOrganizationMasterAccountException                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "NotOrganizationMasterAccountException"}
-	iOperationNotPermittedException                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "OperationNotPermittedException"}
-	i_Operator                                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Operator"}
-	i_OperatorTargetList                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "OperatorTargetList"}
-	i_OperatorTargetListMember                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "OperatorTargetListMember"}
-	i_OperatorValue                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "OperatorValue"}
-	iOrganizationNotInAllFeaturesModeException              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "OrganizationNotInAllFeaturesModeException"}
-	iOrganizationsNotInUseException                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "OrganizationsNotInUseException"}
-	i_PaginationToken                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PaginationToken"}
-	iPartitionKey                                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PartitionKey"}
-	i_PartitionKeyList                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PartitionKeyList"}
-	i_PartitionKeyName                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PartitionKeyName"}
-	i_PartitionKeyType                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PartitionKeyType"}
-	i_Prompt                                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Prompt"}
-	iPublicKey                                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PublicKey"}
-	i_PublicKeyList                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PublicKeyList"}
-	i_Queries                                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Queries"}
-	iQuery                                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Query"}
-	i_QueryAlias                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryAlias"}
-	iQueryIdNotFoundException                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryIdNotFoundException"}
-	i_QueryParameter                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryParameter"}
-	i_QueryParameterKey                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryParameterKey"}
-	i_QueryParameters                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryParameters"}
-	i_QueryParameterValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryParameterValue"}
-	i_QueryParameterValues                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryParameterValues"}
-	i_QueryResultColumn                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryResultColumn"}
-	i_QueryResultKey                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryResultKey"}
-	i_QueryResultRow                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryResultRow"}
-	i_QueryResultRows                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryResultRows"}
-	i_QueryResultValue                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryResultValue"}
-	i_QueryStatement                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryStatement"}
-	iQueryStatistics                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryStatistics"}
-	iQueryStatisticsForDescribeQuery                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryStatisticsForDescribeQuery"}
-	iQueryStatus                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "QueryStatus"}
-	iReadWriteType                                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ReadWriteType"}
-	i_RefreshId                                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RefreshId"}
-	iRefreshSchedule                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RefreshSchedule"}
-	iRefreshScheduleFrequency                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RefreshScheduleFrequency"}
-	iRefreshScheduleFrequencyUnit                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RefreshScheduleFrequencyUnit"}
-	i_RefreshScheduleFrequencyValue                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RefreshScheduleFrequencyValue"}
-	iRefreshScheduleStatus                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RefreshScheduleStatus"}
-	iRequestWidget                                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RequestWidget"}
-	i_RequestWidgetList                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RequestWidgetList"}
-	iResource                                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Resource"}
-	i_ResourceArn                                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ResourceArn"}
-	iResourceARNNotValidException                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ResourceARNNotValidException"}
-	i_ResourceIdList                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ResourceIdList"}
-	i_ResourceList                                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ResourceList"}
-	iResourceNotFoundException                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ResourceNotFoundException"}
-	i_ResourcePolicy                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ResourcePolicy"}
-	iResourcePolicyNotFoundException                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ResourcePolicyNotFoundException"}
-	iResourcePolicyNotValidException                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ResourcePolicyNotValidException"}
-	iResourceTag                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ResourceTag"}
-	i_ResourceTagList                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ResourceTagList"}
-	iResourceTypeNotSupportedException                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ResourceTypeNotSupportedException"}
-	i_RetentionPeriod                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RetentionPeriod"}
-	iS3BucketDoesNotExistException                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "S3BucketDoesNotExistException"}
-	iS3ImportSource                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "S3ImportSource"}
-	i_SampleQueryDescription                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SampleQueryDescription"}
-	i_SampleQueryName                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SampleQueryName"}
-	i_SampleQueryRelevance                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SampleQueryRelevance"}
-	i_SampleQuerySQL                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SampleQuerySQL"}
-	i_SearchSampleQueriesMaxResults                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SearchSampleQueriesMaxResults"}
-	i_SearchSampleQueriesSearchPhrase                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SearchSampleQueriesSearchPhrase"}
-	iSearchSampleQueriesSearchResult                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SearchSampleQueriesSearchResult"}
-	i_SearchSampleQueriesSearchResults                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SearchSampleQueriesSearchResults"}
-	i_SelectorField                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SelectorField"}
-	i_SelectorName                                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SelectorName"}
-	iServiceQuotaExceededException                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ServiceQuotaExceededException"}
-	i_Source                                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Source"}
-	iSourceConfig                                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SourceConfig"}
-	i_SourceEventCategories                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SourceEventCategories"}
-	iSourceEventCategory                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SourceEventCategory"}
-	i_String                                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "String"}
-	iTag                                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Tag"}
-	i_TagKey                                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "TagKey"}
-	iTagsLimitExceededException                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "TagsLimitExceededException"}
-	i_TagsList                                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "TagsList"}
-	i_TagValue                                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "TagValue"}
-	iTemplate                                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Template"}
-	i_Templates                                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Templates"}
-	i_TerminationProtectionEnabled                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "TerminationProtectionEnabled"}
-	iThrottlingException                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ThrottlingException"}
-	i_TimeOfDay                                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "TimeOfDay"}
-	i_Timestamps                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Timestamps"}
-	iTrail                                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Trail"}
-	iTrailAlreadyExistsException                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "TrailAlreadyExistsException"}
-	iTrailInfo                                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "TrailInfo"}
-	i_TrailList                                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "TrailList"}
-	i_TrailNameList                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "TrailNameList"}
-	iTrailNotFoundException                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "TrailNotFoundException"}
-	iTrailNotProvidedException                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "TrailNotProvidedException"}
-	i_Trails                                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Trails"}
-	iType                                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Type"}
-	iUnsupportedOperationException                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "UnsupportedOperationException"}
-	i_UUID                                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "UUID"}
-	i_ViewPropertiesKey                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ViewPropertiesKey"}
-	i_ViewPropertiesMap                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ViewPropertiesMap"}
-	i_ViewPropertiesValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ViewPropertiesValue"}
-	iWidget                                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "Widget"}
-	i_WidgetList                                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "WidgetList"}
-	iAddTagsRequest                                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "AddTagsRequest"}
-	iAddTagsResponse                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "AddTagsResponse"}
-	iCancelQueryRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CancelQueryRequest"}
-	iCancelQueryResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CancelQueryResponse"}
-	iCreateChannelRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CreateChannelRequest"}
-	iCreateChannelResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CreateChannelResponse"}
-	iCreateDashboardRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CreateDashboardRequest"}
-	iCreateDashboardResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CreateDashboardResponse"}
-	iCreateEventDataStoreRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CreateEventDataStoreRequest"}
-	iCreateEventDataStoreResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CreateEventDataStoreResponse"}
-	iCreateTrailRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CreateTrailRequest"}
-	iCreateTrailResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "CreateTrailResponse"}
-	iDeleteChannelRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeleteChannelRequest"}
-	iDeleteChannelResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeleteChannelResponse"}
-	iDeleteDashboardRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeleteDashboardRequest"}
-	iDeleteDashboardResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeleteDashboardResponse"}
-	iDeleteEventDataStoreRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeleteEventDataStoreRequest"}
-	iDeleteEventDataStoreResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeleteEventDataStoreResponse"}
-	iDeleteResourcePolicyRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeleteResourcePolicyRequest"}
-	iDeleteResourcePolicyResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeleteResourcePolicyResponse"}
-	iDeleteTrailRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeleteTrailRequest"}
-	iDeleteTrailResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeleteTrailResponse"}
-	iDeregisterOrganizationDelegatedAdminRequest            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeregisterOrganizationDelegatedAdminRequest"}
-	iDeregisterOrganizationDelegatedAdminResponse           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DeregisterOrganizationDelegatedAdminResponse"}
-	iDescribeQueryRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DescribeQueryRequest"}
-	iDescribeQueryResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DescribeQueryResponse"}
-	iDescribeTrailsRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DescribeTrailsRequest"}
-	iDescribeTrailsResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DescribeTrailsResponse"}
-	iDisableFederationRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DisableFederationRequest"}
-	iDisableFederationResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "DisableFederationResponse"}
-	iEnableFederationRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EnableFederationRequest"}
-	iEnableFederationResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "EnableFederationResponse"}
-	iGenerateQueryRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GenerateQueryRequest"}
-	iGenerateQueryResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GenerateQueryResponse"}
-	iGetChannelRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetChannelRequest"}
-	iGetChannelResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetChannelResponse"}
-	iGetDashboardRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetDashboardRequest"}
-	iGetDashboardResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetDashboardResponse"}
-	iGetEventConfigurationRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetEventConfigurationRequest"}
-	iGetEventConfigurationResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetEventConfigurationResponse"}
-	iGetEventDataStoreRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetEventDataStoreRequest"}
-	iGetEventDataStoreResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetEventDataStoreResponse"}
-	iGetEventSelectorsRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetEventSelectorsRequest"}
-	iGetEventSelectorsResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetEventSelectorsResponse"}
-	iGetImportRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetImportRequest"}
-	iGetImportResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetImportResponse"}
-	iGetInsightSelectorsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetInsightSelectorsRequest"}
-	iGetInsightSelectorsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetInsightSelectorsResponse"}
-	iGetQueryResultsRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetQueryResultsRequest"}
-	iGetQueryResultsResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetQueryResultsResponse"}
-	iGetResourcePolicyRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetResourcePolicyRequest"}
-	iGetResourcePolicyResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetResourcePolicyResponse"}
-	iGetTrailRequest                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetTrailRequest"}
-	iGetTrailResponse                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetTrailResponse"}
-	iGetTrailStatusRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetTrailStatusRequest"}
-	iGetTrailStatusResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "GetTrailStatusResponse"}
-	iListChannelsRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListChannelsRequest"}
-	iListChannelsResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListChannelsResponse"}
-	iListDashboardsRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListDashboardsRequest"}
-	iListDashboardsResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListDashboardsResponse"}
-	iListEventDataStoresRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListEventDataStoresRequest"}
-	iListEventDataStoresResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListEventDataStoresResponse"}
-	iListImportFailuresRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListImportFailuresRequest"}
-	iListImportFailuresResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListImportFailuresResponse"}
-	iListImportsRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListImportsRequest"}
-	iListImportsResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListImportsResponse"}
-	iListInsightsDataRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListInsightsDataRequest"}
-	iListInsightsDataResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListInsightsDataResponse"}
-	iListInsightsMetricDataRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListInsightsMetricDataRequest"}
-	iListInsightsMetricDataResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListInsightsMetricDataResponse"}
-	iListPublicKeysRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListPublicKeysRequest"}
-	iListPublicKeysResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListPublicKeysResponse"}
-	iListQueriesRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListQueriesRequest"}
-	iListQueriesResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListQueriesResponse"}
-	iListTagsRequest                                        = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListTagsRequest"}
-	iListTagsResponse                                       = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListTagsResponse"}
-	iListTrailsRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListTrailsRequest"}
-	iListTrailsResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "ListTrailsResponse"}
-	iLookupEventsRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "LookupEventsRequest"}
-	iLookupEventsResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "LookupEventsResponse"}
-	iPutEventConfigurationRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PutEventConfigurationRequest"}
-	iPutEventConfigurationResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PutEventConfigurationResponse"}
-	iPutEventSelectorsRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PutEventSelectorsRequest"}
-	iPutEventSelectorsResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PutEventSelectorsResponse"}
-	iPutInsightSelectorsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PutInsightSelectorsRequest"}
-	iPutInsightSelectorsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PutInsightSelectorsResponse"}
-	iPutResourcePolicyRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PutResourcePolicyRequest"}
-	iPutResourcePolicyResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "PutResourcePolicyResponse"}
-	iRegisterOrganizationDelegatedAdminRequest              = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RegisterOrganizationDelegatedAdminRequest"}
-	iRegisterOrganizationDelegatedAdminResponse             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RegisterOrganizationDelegatedAdminResponse"}
-	iRemoveTagsRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RemoveTagsRequest"}
-	iRemoveTagsResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RemoveTagsResponse"}
-	iRestoreEventDataStoreRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RestoreEventDataStoreRequest"}
-	iRestoreEventDataStoreResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "RestoreEventDataStoreResponse"}
-	iSearchSampleQueriesRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SearchSampleQueriesRequest"}
-	iSearchSampleQueriesResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "SearchSampleQueriesResponse"}
-	iStartDashboardRefreshRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StartDashboardRefreshRequest"}
-	iStartDashboardRefreshResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StartDashboardRefreshResponse"}
-	iStartEventDataStoreIngestionRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StartEventDataStoreIngestionRequest"}
-	iStartEventDataStoreIngestionResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StartEventDataStoreIngestionResponse"}
-	iStartImportRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StartImportRequest"}
-	iStartImportResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StartImportResponse"}
-	iStartLoggingRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StartLoggingRequest"}
-	iStartLoggingResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StartLoggingResponse"}
-	iStartQueryRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StartQueryRequest"}
-	iStartQueryResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StartQueryResponse"}
-	iStopEventDataStoreIngestionRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StopEventDataStoreIngestionRequest"}
-	iStopEventDataStoreIngestionResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StopEventDataStoreIngestionResponse"}
-	iStopImportRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StopImportRequest"}
-	iStopImportResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StopImportResponse"}
-	iStopLoggingRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StopLoggingRequest"}
-	iStopLoggingResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "StopLoggingResponse"}
-	iUpdateChannelRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "UpdateChannelRequest"}
-	iUpdateChannelResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "UpdateChannelResponse"}
-	iUpdateDashboardRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "UpdateDashboardRequest"}
-	iUpdateDashboardResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "UpdateDashboardResponse"}
-	iUpdateEventDataStoreRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "UpdateEventDataStoreRequest"}
-	iUpdateEventDataStoreResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "UpdateEventDataStoreResponse"}
-	iUpdateTrailRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "UpdateTrailRequest"}
-	iUpdateTrailResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.cloudtrail", Name: "UpdateTrailResponse"}
-	pUnit                                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://cloudtrail.amazonaws.com/doc/2013-11-01/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceAccessDenied",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eJ5jq,
+	eJX7y,
+	el2tk,
+	e6Auh,
+	eqHAv,
+	eYpOL,
+	eNjYG,
+	eqBH1,
+	e67Gs,
+	e3kzo,
+	eco8v,
+	epi2D,
+	erNEy,
+	eRSy0,
+	eXId0,
+	eIv8T,
+	eblau,
+	e9TDX,
+	eVX27,
+	e4MP5,
+	eE6xT,
+	eqAjn,
+	e8y3X,
+	eYXWd,
+	eECv4,
+	ebnaL,
+	eTJ6g,
+	ehbeH,
+	e6PzG,
+	efz6Z,
+	eZe4u,
+	eCfe4,
+	eAEWm,
+	eoxcS,
+	e2wAR,
+	eYX9s,
+	eEzRU,
+	eBNHD,
+	e6x05,
+	eZrRl,
+	eqbPy,
+	eXR3V,
+	e1QjO,
+	eoTjO,
+	eR2l0,
+	eFwM0,
+	ezvlR,
+	edqrr,
+	e1geA,
+	eqEd8,
+	eNqNv,
+	eJ4ql,
+	eJaVW,
+	eKf7x,
+	es5UW,
+	ezA33,
+	eY72D,
+	e3WbB,
+	eaHBh,
+	eIoOU,
+	eFPmF,
+	erhKV, exSnA,
+	eLHxQ, ej5PK,
+	eB6R6,
+	e48E3, e8Nom,
+	eQ2kD, elroN,
+	ev4Wa, ecsrJ,
+	eJ7v1, e5Lm0, esPtV,
+	e34QP, eE71e,
+	el50F, eKrlU, ev4Gf, er51M, eKZ6j, eboLG, e4WuC, erSqA,
+	e3KXs, eetqS,
+	e4iL9, eNQi6, eQsm9,
+	eOwrr, eBxpu,
+	eOH27, efEW1, egjDg,
+	eQ92R,
+	e2NqL,
+	eAadc, eKBAo,
+	emc8J, eTQk3, eWyfU,
+	evt5O, eMTPe,
+	ejmCI,
+	eKVnk, e8mZV,
+	eXNu3, e4AiO,
+	e2BhO, e7AIT,
+	eOosH,
+	e3Uiw, e2QJT,
+	eR0QY, eBnMm,
+	ePLRV, eiKxl,
+	elXX0, eD5sh,
+	eu3f3, elnOM,
+	eF3FM, efuCL,
+	eXhbY, eBycr,
+	erXRE, eNc7w,
+	ebHyk, eKHTZ, eqIao,
+	eW1fE, erNkT,
+	eEbHK,
+	ezFSA, eAIq5, emEk1,
+	eaKsE,
+	eUjX6, el0tg,
+	eXE9F, ewyVV, e0lRX, eaz0h, enfl3, erUri,
+	elq15, ehFff, et60n,
+	eP390, eokPg, eSawO,
+	egdK1, eMMGy,
+	exrrI, eFOaN,
+	eLagr,
+	egcIJ, eyesi,
+	efRYp,
+	eFh5V, eEODp, eZtUv, eZuZ6, ePhsI, eDIAZ, eqYub, eqrYw, e4eYh, e0hLH,
+	eQg6S, elL51, eJaz9,
+	evQwI, eQt4g,
+	eMNds, e5Udl, euvzA,
+	ey7ad,
+	ew8IN,
+	euPT3,
+	eo44t, ehjFq, eCJra, eet4c, ezrZM, ej4qB, e5skQ, eAK4h, enMmE, eVNZE,
+	ecwRW, eWUoK,
+	evYUb, e9pHP,
+	eEMJG, e3SUq, eYjfr, e8MLT, eaoF4, eqvqK, e4mk6, e5clW, eBRGZ, ehpwV, eN2HK,
+	eOqLV, ed8Hc,
+	eAOnH,
+	ezeZg, e6yXq,
+	eeAMz, eAOq4,
+	e9wLq, ek6OR,
+	eFK3o,
+	eYeY3, elECI,
+	ejEbH, elgHM,
+	exCRT,
+	eWaQt, eiJ7V,
+	eCWh9, e2Clw,
+	eOr1h, eKeOb, e6Edm, e7x0T, eILgG, e5Giv, eRntl,
+	eaGjz, eIIrM,
+	e4AmB,
+	eCWrq, evDak, eBpFN, e2GBo, e3Lep,
+	ehIFe, eymE4,
+	e7GQB, eNrAO,
+	eRTRU,
+	eI0O8, eNq04,
+	eByE5,
+	eM2b1, eRtIR, eXlNj, efiI3, eUVtH,
+	eqWnK, e0Lje,
+	ejydg, eJGeO,
+	exazm, eqeGT,
+	evAbs, ez9Cl, e6OW4, eRk3X, e3TkQ, emqU3,
+	ekzZ4, esYeK, eK3a3, eUdk3,
+	eCnxf, eflzm,
+	eo83m, e6sFw,
+	eM7li, eqRr8, eyf1L, esdOp, ecyZr, eUzr4,
+	e9eQZ, eWjP2,
+	eNbOA, ex25c, eLQu8, eR0SY, eNGyB, e8e19,
+	eXKqz, el6bg, eXJof, eIAyZ, ebt0o, ewKfv,
+	eGsAM, e97sl,
+	ewvKN, elwZL,
+	eSLx2, eZCL5, eKcQe, e6W7u, eTsue, ecALY,
+	e8OFZ, er5vY,
+	eIqfU, esAuP, eTmzm,
+	ehDq7, eBZaq,
+	eukzL, e5Sll, eQqu0,
+	enucV,
+	ePhEL,
+	exy4G,
+	eb9Fk, e3dJS,
+	eryLN, eh47N, eSQWm,
+	eKMrD, evGW5,
+	eHZav, eqs3o,
+	e2AQS, ed64e,
+	ehmEN, eLaS8,
+	ewySf, erFHs,
+	eaffA,
+	eQSyU, ek9Hf,
+	e2aSc, evTiR,
+	eV2g0, ei3i0,
+	e23JF, eCyE7,
+	eXlpZ, eL5zT,
+	eAt1O, e3BsZ,
+	eBewp, eowGd,
+	enNOn, e3w54,
+	e8NEK, eoFCs,
+	ehxeT, ezeZY,
+	eQtfx, euJuk,
+	eyXGc, e95SS,
+	eZoX7, eVnx0,
+	e5b4x, eWWNk,
+	ekXOq, etxQy,
+	eYGNY, elPnG,
+	e5dxr, eHi7Z,
+	en0CC, ePTNp,
+	eX8SK, et142,
+	eJucS, eXD5k,
+	erzif, e9OzK,
+	eg9DR, elisS,
+	e9LOS, elfC1,
+	eqbbC, e2W7U,
+	ezIee, exPke,
+	erXXY, e93lf,
+	eJfdc, eY96k,
+	eekBj, eN5k7,
+	e9ZaU, eUbnm,
+	euZ6V,
+	e5tRg,
+	eudHH,
+	eLWKF,
+	eOPiD,
+	e0Dho, enCo9, eqf94, e8INi,
+	ex11G, eKFhU, e0EL5,
+	eeHnb,
+	eFpMv,
+	e9J8B, eyeBL,
+	eC3hx,
+	eL9j0,
+	ehAv0,
+	eQkpD, e7ZAv, eTKj8,
+	eErwH, ey8Vz, eKCUN, eQ7i4, elYwL, eVc3N, eY5qq, e2DHJ, eHKHJ,
+	eudXa, efEoD,
+	eL8iH,
+	e0qEm, exaoq,
+	eNHBi, eRcA1, eQ7Gd,
+	eGKa8, ek6f3,
+	epfm6,
+	eXYwW,
+	eEW8R,
+	eSBNV, eBcd9,
+	eaTCM, eXl43,
+	ehrUT, eVlh5,
+	eKGPL, ev2kJ,
+	e2kLy, esKRy,
+	eDK0o, eRvDj,
+	enFqI,
+	eb0Ej,
+	e8Nrp, emmiv,
+	eaQ3x, enIbI,
+	eMfLZ,
+	eiDS4, eSB7R, enev2,
+	ee0w1, eEmUs,
+	ejdnx,
+	eiRCB,
+	ec24Y,
+	ensC8, e6hM4, e0beO, eq0BN, epFDk,
+	eKcy9, erTaK,
+	e7DV8, es8o0,
+	eQimr, ebjKV, efSiJ, eO315,
+	erm92,
+	ei9iI, eaTEc,
+	e9gnM,
+	esATS,
+	eOhIR, eu7eo,
+	eW7bu,
+	ex05i, eTIUT, eZGX8,
+	ePD8Q, edkN9, ez9rH,
+	eD0S1,
+	e7ZON, emOU1,
+	eDI9v, ezqjl,
+	eoin1,
+	erSNF,
+	eLEY0, eSS1V, eUlhu, e76ky,
+	eK29k, eSwYC, eTjWu, eVvck, eSTBH, eFtSA,
+	eycBs, eK81P, eb4bk, eu9Zp, e2KFK, eeyeR, erZ9E,
+	etc1U, e9Pu8, eOPEH, eaN9P,
+	eH3Gq,
+	e5P4D, eTezJ, e771W, e6H9I,
+	eYygY, eD0lI, eCzTx,
+	eyaRH, eRy2v, eVPoc,
+	eAcYm,
+	eQ2pW, eXQ87, eIAZW,
+	eJ5PW, ejPiw, e6nMn, efYCv,
+	eddKw, esGOs,
+	eUqyo, evKMl, e5xCS,
+	eL3Ec,
+	eBwkj, eiAfb,
+	eIKFQ, eq6S6,
+	enbaC, eDzJt,
+	evunP, eYgrR,
+	eWtiW,
+	et8G6, eRUI0,
+	ejQnI, e8ibU,
+	eNQTa, ewynH, ew8YO,
+	e4ga3, eJsNj,
+	ezKb5, ePa8L,
+	eHswq,
+	eFgMP, eUPgC,
+	eThqQ, ejkZb, ez1t4, eaxrK,
+	emVUK,
+	eZnpZ,
+	esz9F,
+	eByzF,
+	em9h2,
+	eLXV0,
+	eEPsf, ejA39, etJYJ, eIqkh, efhiZ,
+	e9npg, eNrLL,
+	eAyN4,
+	e9dLP,
+	e0a0b, eCqnO,
+	eaOad,
+	eI9rm, eQjnb, e4SEz,
+	eOhpG, e2VFj,
+	eyNUK, e8B7l, eCb15,
+	eLdlk,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eX4rt, enwdO,
+	eorst, eDXoN,
+	eH8rv,
+	eRpiC, eaMtm, etUPY, emazL,
+	eIR59, eJd4L,
+	eMvRS,
+	eOkKV, emGb8,
+	eVKTk,
+	etfZq, eFicw,
+	eILKi, ev4hY, e4CfL, exXQw, enTJ6, e31yy, esilE, eGR3v, eNTWg, eIX6N, efo6U, e5uuy, e7cCD, eTwZC, eCYuC, ec0C0, eYqq3, ezmed,
+	eLVAq, enp1I,
+	e2nyn, e5Umh, eiU0L, eR03Y,
+	enat9, eGIaR,
+	e2F4H, eGkUs,
+	eBdSf, ehiFg,
+	eelOQ, euyNA,
+	egww3, ee2yc,
+	e3d0L, eZybw, eHKCQ,
+	e1xfn, eeG7V,
+	eInXU,
+	eYiAc,
+	eFiVw, eSANT, ekzXM,
+	ejLKf,
+	eZ4w0, eOcEo, e0dST, eizNT, eugPB,
+	eyGHP, etEKv,
+	eWLDu, e4X9U, eYLb8,
+	eL3Ol,
+	eSlD8, eWaGs, eSK6d, eVgVV,
+	eIZVb, enzSa, eVLwB, ebusO,
+	eWkiP, e5bsP, erQSe, eR3uu, eYduS,
+	eZHE2, eXjvm, etJ9I, eyFdK, ePKWU, eX0BS,
+	eaYGQ, emNlD, erTLZ, e1tyz, eA28b, ek9dX,
+	eAT5h, e1N0q, eIDRG, eN1gu, eec9T, ei6Ed, e6utP, eBkKu,
+	eBuIR, eA8ej, edIvx, eWq18, eZQXV, eCGth, ebiaB, eD0Oj, eFkJv, eKVx0, eQiPI,
+	eeBVZ, eFmW4, e76h3, eEDbn, ed5cP, eHvBD, e6jYg, eaxaY, eU0s1, eEVST, eShhN, efz9k, e2w7a, etdNN,
+	eScTH, eePLj, ernl0, eilyU, eB8VP, e7J7A, enidu, e3CfN, eaort, eOlai, ew3jI, eNj6r, eJ3DB, eChqd,
+	eFpi3, eDWVj, eWnga, eKNkq, e91Nr, ef52X, ebHMm, eXNSL, eK7fY, eDwnX, egLmp, eICbk, eSpFm, edsmr, eIleY,
+	exNKM, eqfKz,
+	eMw9j,
+	eXoUg, epxhC,
+	eQ2lP,
+	ebz2O, eiwvD,
+	eUqSW,
+	egsIJ, ehmXI,
+	egnOp,
+	eaSGu, e4Tar,
+	eSs2K,
+	egKXW, eUkXZ,
+	er2Zv,
+	eyu1b, eITc0, eILs7, envKg, eWheM, eDeUJ,
+	eUMMK, eoElA, exhQQ, eATIH, enCnp, eaReF, ehSdH, eJ3D5, ewjtE, ePjRX,
+	ecq6r, eJAS0, ecK11,
+	eEHCS, eO7Xx,
+	egRp2, eBnaP,
+	egND6, edw91, eigkA,
+	eblqL, elgde, eOUxe,
+	eEQjn, e3x2m, eAsfv, eVVga,
+	eSI0P, egkA2, e1eHk,
+	eSxoj, eRj5E, eHscQ, eHhXc,
+	e3aIK, eTIKx,
+	ezkv4, e9Pp2, eqouL, ea4vh, eoL03, e6NT7, eEls9,
+	eaH0L, eshr6,
+	evmNN, eo6TB, eFLC1, eANCI, eVONn, eZhAU, ePSpB, epprc, eSh4P, eXMX1, ecRzp,
+	eaDgQ, eimRF, eqsqe,
+	ePvDu, ecaMr, eKtio, eMYSO, eY4Xe, ewxgh,
+	e4u5C, ehzb9,
+	el2QK, eF8Tv, e86oU, ebown, exs7p, ekrBw, eEjiF, eFMLJ, e60FC, elCfJ, eumDz, eU4BA, e3xQd, eaOEB, ehyGE, eNeni,
+	e5Dxw, efvuw,
+	eBIA4, e79Zv, edtrM, e2nFq,
+	efhgM, e4YWg,
+	eFwQf, eM2Ui, eZBaQ, eqF1C, eAXye, ewq48, euDUs, ePUfQ, estOX, eMJEI,
+	e29Ag, ej1yk, e9v91,
+	e0qvX, erQ8m, eA6tB, esMYM, ex5VV,
+	e6VIo, eRbLP, e9mAw, eyda3, eRGr0, eKTNz,
+	eHedQ, eRRCC, eChZV, eljee, eLPvV, ery85,
+	eibBv, escNp,
+	ePhhM, eqa0C, eN3WN, em0Gi,
+	eZuB4, esrMx,
+	eSl9N, ewTSN,
+	enrXc, ehSQ0,
+	emjC3, ebiUZ, eKVqQ, eeUc8, eACB6, eSRaC, evHHa, eTld6, expjk, eODzK, eRvIe, etLi3, eZSmY, e9wxM, e6wiH, eiAFU, enmvp, en4aA,
+	etQWf, esb5f, ebaQs,
+	ezPjx, eBayB, eFW94,
+	eOizm, eMbeC, eVNeE, eGB0C, e175w,
+	etE2c, ekDIl, eIllh,
+	eeQT0, eqOav, egjr0,
+	eonSc, eN8C8, eUB3D,
+	efSys, eEEtL, eLGbI, ehdn0,
+	ed5eV, ekH2M, eBYI4,
+	eUiqF, edaVv, e57Dq, ehru4, erl1d,
+	eIH2f, e0vma, eTiiO,
+	ebUNH, emKbu, eHUjm, ecmqB, ex63U, euszD, e6OcE, el0Lc,
+	erv3l, exram, ekA5e,
+	eKqcu, ezH2N, eGb6z, ei7VM, eKGQx, ecFMh, er0SH, egHUu, ei4mp, eNEu7, eb2PO, eHCvr,
+	eSZym, eQKzP, e0dRA, edTRq, eZmSj, eRprv, ecw4a, e8Wir, eNVUB,
+	eJrnl, esecU, eJs8I, ehMtK,
+	ecVdT, eVLPw, e2pYk,
+	eCIsD, eOYZi, e7S7Z, erjxP, eIWtl, e9MOq, eZbiT,
+	eWeib, ea5N9, eWzlo,
+	epODk, e4Nil, efXaP,
+	exbUj, egQv7, eRFbF,
+	e0rmE, e8p37,
+	ecmcM, eWe99, e2vp5,
+	eBj3B, eVETf, efKUA, eRrpj, eWMT2, e76Ht, ePP1I,
+	eVJVJ, e1kcz, eZhSY,
+	et7gj, eJLAy, er4sS, e4I3U, ekyFG, edWhK,
+	e5jos, etYoy, eOYZP, erATn, e3V7g, eonwk,
+	er8tf, ezoJ8, emedQ, eqE9U,
+	eEWSV, esH0n, e4vbZ, ejsj6,
+	edjlM, eFXH6, eGTTk, eUnds, e2JJL,
+	eDub7, eAHmt, exLwB, ecJZC, eVn2M,
+	ehSGw, eInC0, e8w9t,
+	eV188, eI1am, eUyVm, eupW5,
+	eo2E7, emgsx,
+	eF84N,
+	ezi64, eL7pa, eUANc,
+	etgSv,
+	eMKCE, eX3Dt,
+	e5rCg, eGoUZ, eLBkh, eV928, eyq4u, es85M, enXDI, ebIxX, eM6uV, e9axf, e5uZG, egbhp, eLzbG,
+	emsn0, eXWZL, eCDXf, e62kB,
+	eRsUE, eFpJl, eFz3p,
+	ebL7n, ecu6y, eetAU,
+	eI20X, eFt3D,
+	eKVSz, eZlE2,
+	esv35,
+	eGWc3, edbku, ecG5s, eWGld, edJWA, eCAVC,
+	enkm8, eJ2t5, eu4N3, ep8Uw, e2Yb7, ePjNA, eTzqf, e4bcZ, emDtH,
+	ecBok, ekm6d,
+	ecCSJ,
+	ejYnx, e5HmA, eGWbr, epGNY, edaX1, e7sRD,
+	erND3, eleVu, eC7hB,
+	eIaeA, eEsm0,
+	e30Rj,
+	e0bPn, ebmEV,
+	ek8xe, ereNl, eMNiW, e1ZQf, e1LFw, e4O1y, ebFV9, eezHQ, eR6cq, eN68K,
+	e5BVe, ej5RT,
+	eeBcq,
+	e3XIt, exzqh, eWDsu, eRGbq,
+	e17Dc, eitxG, eoedX, efJbE, ed8Iy,
+	eJwdr, eDmTy, e77wz, e19wf, e5U0W,
+	eC6th, ehhIo, eaQJC, eZmVx, e6vNf, eBDJa, euidt, ea6Zx, e41sX,
+	eHlOf, et7BL, e5Pyb, e5Gv9, eFz7R, eXb0r, eIttp, e1WfD, e2k9k, ervCw,
+	eLjjL, e1imn, eztEF, eeQ7m, eLL7S, efYi4, ez94o, eerzQ, eKXkU, ewqXG, esWxc, eTrPe, egDHJ, ejtMK, ea10i,
+	eRcbx, eQIq7, ejajY, es8ua, eH8NO, eoQ3m, evoGE, eCiJ2, ewePe, eZuVP, emRWQ, efORI, es7qG,
+	eeSuF, eTajS, edjkR, e7Cif, epiG8, e4VwI, edPKB, eCNQS, eSzTV, eLL2o, eiXO1, ee3TE, e2hRh, eDTnc, e4UOk smithy.SchemaExtensions
+
+var iJ5jq = n("AddTags")
+var iJX7y = n("CancelQuery")
+var il2tk = n("CreateChannel")
+var i6Auh = n("CreateDashboard")
+var iqHAv = n("CreateEventDataStore")
+var iYpOL = n("CreateTrail")
+var iNjYG = n("DeleteChannel")
+var iqBH1 = n("DeleteDashboard")
+var i67Gs = n("DeleteEventDataStore")
+var i3kzo = n("DeleteResourcePolicy")
+var ico8v = n("DeleteTrail")
+var ipi2D = n("DeregisterOrganizationDelegatedAdmin")
+var irNEy = n("DescribeQuery")
+var iRSy0 = n("DescribeTrails")
+var iXId0 = n("DisableFederation")
+var iIv8T = n("EnableFederation")
+var iblau = n("GenerateQuery")
+var i9TDX = n("GetChannel")
+var iVX27 = n("GetDashboard")
+var i4MP5 = n("GetEventConfiguration")
+var iE6xT = n("GetEventDataStore")
+var iqAjn = n("GetEventSelectors")
+var i8y3X = n("GetImport")
+var iYXWd = n("GetInsightSelectors")
+var iECv4 = n("GetQueryResults")
+var ibnaL = n("GetResourcePolicy")
+var iTJ6g = n("GetTrail")
+var ihbeH = n("GetTrailStatus")
+var i6PzG = n("ListChannels")
+var ifz6Z = n("ListDashboards")
+var iZe4u = n("ListEventDataStores")
+var iCfe4 = n("ListImportFailures")
+var iAEWm = n("ListImports")
+var ioxcS = n("ListInsightsData")
+var i2wAR = n("ListInsightsMetricData")
+var iYX9s = n("ListPublicKeys")
+var iEzRU = n("ListQueries")
+var iBNHD = n("ListTags")
+var i6x05 = n("ListTrails")
+var iZrRl = n("LookupEvents")
+var iqbPy = n("PutEventConfiguration")
+var iXR3V = n("PutEventSelectors")
+var i1QjO = n("PutInsightSelectors")
+var ioTjO = n("PutResourcePolicy")
+var iR2l0 = n("RegisterOrganizationDelegatedAdmin")
+var iFwM0 = n("RemoveTags")
+var izvlR = n("RestoreEventDataStore")
+var idqrr = n("SearchSampleQueries")
+var i1geA = n("StartDashboardRefresh")
+var iqEd8 = n("StartEventDataStoreIngestion")
+var iNqNv = n("StartImport")
+var iJ4ql = n("StartLogging")
+var iJaVW = n("StartQuery")
+var iKf7x = n("StopEventDataStoreIngestion")
+var is5UW = n("StopImport")
+var izA33 = n("StopLogging")
+var iY72D = n("UpdateChannel")
+var i3WbB = n("UpdateDashboard")
+var iaHBh = n("UpdateEventDataStore")
+var iIoOU = n("UpdateTrail")
+var iFPmF = n("CloudTrail_20131101")
+var irhKV = n("AccessDeniedException")
+var iLHxQ = n("AccountHasOngoingImportException")
+var iB6R6 = n("AccountId")
+var i48E3 = n("AccountNotFoundException")
+var iQ2kD = n("AccountNotRegisteredException")
+var iv4Wa = n("AccountRegisteredException")
+var iJ7v1 = n("AdvancedEventSelector")
+var i34QP = n("AdvancedEventSelectors")
+var il50F = n("AdvancedFieldSelector")
+var i3KXs = n("AdvancedFieldSelectors")
+var i4iL9 = n("AggregationConfiguration")
+var iOwrr = n("AggregationConfigurations")
+var iOH27 = n("BillingMode")
+var iQ92R = n("Boolean")
+var i2NqL = n("ByteBuffer")
+var iAadc = n("CannotDelegateManagementAccountException")
+var imc8J = n("Channel")
+var ivt5O = n("ChannelAlreadyExistsException")
+var ijmCI = n("ChannelArn")
+var iKVnk = n("ChannelARNInvalidException")
+var iXNu3 = n("ChannelExistsForEDSException")
+var i2BhO = n("ChannelMaxLimitExceededException")
+var iOosH = n("ChannelName")
+var i3Uiw = n("ChannelNotFoundException")
+var iR0QY = n("Channels")
+var iPLRV = n("CloudTrailAccessNotEnabledException")
+var ilXX0 = n("CloudTrailARNInvalidException")
+var iu3f3 = n("CloudTrailInvalidClientTokenIdException")
+var iF3FM = n("CloudWatchLogsDeliveryUnavailableException")
+var iXhbY = n("ConcurrentModificationException")
+var irXRE = n("ConflictException")
+var ibHyk = n("ContextKeySelector")
+var iW1fE = n("ContextKeySelectors")
+var iEbHK = n("DashboardArn")
+var izFSA = n("DashboardDetail")
+var iaKsE = n("DashboardName")
+var iUjX6 = n("Dashboards")
+var iXE9F = n("DashboardStatus")
+var ilq15 = n("DashboardType")
+var iP390 = n("DataResource")
+var igdK1 = n("DataResources")
+var ixrrI = n("DataResourceValues")
+var iLagr = n("Date")
+var igcIJ = n("DelegatedAdminAccountLimitExceededException")
+var ifRYp = n("DeliveryS3Uri")
+var iFh5V = n("DeliveryStatus")
+var iQg6S = n("Destination")
+var ivQwI = n("Destinations")
+var iMNds = n("DestinationType")
+var iy7ad = n("Double")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var io44t = n("Event")
+var icwRW = n("EventCategory")
+var ivYUb = n("EventCategoryAggregation")
+var iEMJG = n("EventDataStore")
+var iOqLV = n("EventDataStoreAlreadyExistsException")
+var iAOnH = n("EventDataStoreArn")
+var izeZg = n("EventDataStoreARNInvalidException")
+var ieAMz = n("EventDataStoreFederationEnabledException")
+var i9wLq = n("EventDataStoreHasOngoingImportException")
+var iFK3o = n("EventDataStoreKmsKeyId")
+var iYeY3 = n("EventDataStoreList")
+var ijEbH = n("EventDataStoreMaxLimitExceededException")
+var ixCRT = n("EventDataStoreName")
+var iWaQt = n("EventDataStoreNotFoundException")
+var iCWh9 = n("EventDataStores")
+var iOr1h = n("EventDataStoreStatus")
+var iaGjz = n("EventDataStoreTerminationProtectedException")
+var i4AmB = n("EventName")
+var iCWrq = n("EventSelector")
+var ihIFe = n("EventSelectors")
+var i7GQB = n("EventsList")
+var iRTRU = n("EventSource")
+var iI0O8 = n("ExcludeManagementEventSources")
+var iByE5 = n("FederationRoleArn")
+var iM2b1 = n("FederationStatus")
+var iqWnK = n("GenerateResponseException")
+var ijydg = n("ImportDestinations")
+var ixazm = n("ImportFailureList")
+var ivAbs = n("ImportFailureListItem")
+var ikzZ4 = n("ImportFailureStatus")
+var iCnxf = n("ImportNotFoundException")
+var io83m = n("ImportsList")
+var iM7li = n("ImportsListItem")
+var i9eQZ = n("ImportSource")
+var iNbOA = n("ImportStatistics")
+var iXKqz = n("ImportStatus")
+var iGsAM = n("InactiveEventDataStoreException")
+var iwvKN = n("InactiveQueryException")
+var iSLx2 = n("IngestionStatus")
+var i8OFZ = n("InsightNotEnabledException")
+var iIqfU = n("InsightSelector")
+var ihDq7 = n("InsightSelectors")
+var iukzL = n("InsightsMetricDataType")
+var inucV = n("InsightsMetricMaxResults")
+var iPhEL = n("InsightsMetricNextToken")
+var ixy4G = n("InsightsMetricPeriod")
+var ib9Fk = n("InsightsMetricValues")
+var iryLN = n("InsightType")
+var iKMrD = n("InsufficientDependencyServiceAccessPermissionException")
+var iHZav = n("InsufficientEncryptionPolicyException")
+var i2AQS = n("InsufficientIAMAccessPermissionException")
+var ihmEN = n("InsufficientS3BucketPolicyException")
+var iwySf = n("InsufficientSnsTopicPolicyException")
+var iaffA = n("Integer")
+var iQSyU = n("InvalidCloudWatchLogsLogGroupArnException")
+var i2aSc = n("InvalidCloudWatchLogsRoleArnException")
+var iV2g0 = n("InvalidDateRangeException")
+var i23JF = n("InvalidEventCategoryException")
+var iXlpZ = n("InvalidEventDataStoreCategoryException")
+var iAt1O = n("InvalidEventDataStoreStatusException")
+var iBewp = n("InvalidEventSelectorsException")
+var inNOn = n("InvalidHomeRegionException")
+var i8NEK = n("InvalidImportSourceException")
+var ihxeT = n("InvalidInsightSelectorsException")
+var iQtfx = n("InvalidKmsKeyIdException")
+var iyXGc = n("InvalidLookupAttributesException")
+var iZoX7 = n("InvalidMaxResultsException")
+var i5b4x = n("InvalidNextTokenException")
+var ikXOq = n("InvalidParameterCombinationException")
+var iYGNY = n("InvalidParameterException")
+var i5dxr = n("InvalidQueryStatementException")
+var in0CC = n("InvalidQueryStatusException")
+var iX8SK = n("InvalidS3BucketNameException")
+var iJucS = n("InvalidS3PrefixException")
+var irzif = n("InvalidSnsTopicNameException")
+var ig9DR = n("InvalidSourceException")
+var i9LOS = n("InvalidTagParameterException")
+var iqbbC = n("InvalidTimeRangeException")
+var izIee = n("InvalidTokenException")
+var irXXY = n("InvalidTrailNameException")
+var iJfdc = n("KmsException")
+var iekBj = n("KmsKeyDisabledException")
+var i9ZaU = n("KmsKeyNotFoundException")
+var iuZ6V = n("ListChannelsMaxResultsCount")
+var i5tRg = n("ListDashboardsMaxResultsCount")
+var iudHH = n("ListEventDataStoresMaxResultsCount")
+var iLWKF = n("ListImportFailuresMaxResultsCount")
+var iOPiD = n("ListImportsMaxResultsCount")
+var i0Dho = n("ListInsightsDataDimensionKey")
+var ix11G = n("ListInsightsDataDimensions")
+var ieHnb = n("ListInsightsDataDimensionValue")
+var iFpMv = n("ListInsightsDataMaxResultsCount")
+var i9J8B = n("ListInsightsDataType")
+var iC3hx = n("ListQueriesMaxResultsCount")
+var iL9j0 = n("Location")
+var ihAv0 = n("Long")
+var iQkpD = n("LookupAttribute")
+var iErwH = n("LookupAttributeKey")
+var iudXa = n("LookupAttributesList")
+var iL8iH = n("LookupAttributeValue")
+var i0qEm = n("MaxConcurrentQueriesException")
+var iNHBi = n("MaxEventSize")
+var iGKa8 = n("MaximumNumberOfTrailsExceededException")
+var ipfm6 = n("MaxQueryResults")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var iSBNV = n("NoManagementAccountSLRExistsException")
+var iaTCM = n("NotOrganizationManagementAccountException")
+var ihrUT = n("NotOrganizationMasterAccountException")
+var iKGPL = n("OperationNotPermittedException")
+var i2kLy = n("Operator")
+var iDK0o = n("OperatorTargetList")
+var inFqI = n("OperatorTargetListMember")
+var ib0Ej = n("OperatorValue")
+var i8Nrp = n("OrganizationNotInAllFeaturesModeException")
+var iaQ3x = n("OrganizationsNotInUseException")
+var iMfLZ = n("PaginationToken")
+var iiDS4 = n("PartitionKey")
+var ie0w1 = n("PartitionKeyList")
+var ijdnx = n("PartitionKeyName")
+var iiRCB = n("PartitionKeyType")
+var ic24Y = n("Prompt")
+var insC8 = n("PublicKey")
+var iKcy9 = n("PublicKeyList")
+var i7DV8 = n("Queries")
+var iQimr = n("Query")
+var irm92 = n("QueryAlias")
+var ii9iI = n("QueryIdNotFoundException")
+var i9gnM = n("QueryParameter")
+var isATS = n("QueryParameterKey")
+var iOhIR = n("QueryParameters")
+var iW7bu = n("QueryParameterValue")
+var ix05i = n("QueryParameterValues")
+var iPD8Q = n("QueryResultColumn")
+var iD0S1 = n("QueryResultKey")
+var i7ZON = n("QueryResultRow")
+var iDI9v = n("QueryResultRows")
+var ioin1 = n("QueryResultValue")
+var irSNF = n("QueryStatement")
+var iLEY0 = n("QueryStatistics")
+var iK29k = n("QueryStatisticsForDescribeQuery")
+var iycBs = n("QueryStatus")
+var itc1U = n("ReadWriteType")
+var iH3Gq = n("RefreshId")
+var i5P4D = n("RefreshSchedule")
+var iYygY = n("RefreshScheduleFrequency")
+var iyaRH = n("RefreshScheduleFrequencyUnit")
+var iAcYm = n("RefreshScheduleFrequencyValue")
+var iQ2pW = n("RefreshScheduleStatus")
+var iJ5PW = n("RequestWidget")
+var iddKw = n("RequestWidgetList")
+var iUqyo = n("Resource")
+var iL3Ec = n("ResourceArn")
+var iBwkj = n("ResourceARNNotValidException")
+var iIKFQ = n("ResourceIdList")
+var inbaC = n("ResourceList")
+var ivunP = n("ResourceNotFoundException")
+var iWtiW = n("ResourcePolicy")
+var it8G6 = n("ResourcePolicyNotFoundException")
+var ijQnI = n("ResourcePolicyNotValidException")
+var iNQTa = n("ResourceTag")
+var i4ga3 = n("ResourceTagList")
+var izKb5 = n("ResourceTypeNotSupportedException")
+var iHswq = n("RetentionPeriod")
+var iFgMP = n("S3BucketDoesNotExistException")
+var iThqQ = n("S3ImportSource")
+var imVUK = n("SampleQueryDescription")
+var iZnpZ = n("SampleQueryName")
+var isz9F = n("SampleQueryRelevance")
+var iByzF = n("SampleQuerySQL")
+var im9h2 = n("SearchSampleQueriesMaxResults")
+var iLXV0 = n("SearchSampleQueriesSearchPhrase")
+var iEPsf = n("SearchSampleQueriesSearchResult")
+var i9npg = n("SearchSampleQueriesSearchResults")
+var iAyN4 = n("SelectorField")
+var i9dLP = n("SelectorName")
+var i0a0b = n("ServiceQuotaExceededException")
+var iaOad = n("Source")
+var iI9rm = n("SourceConfig")
+var iOhpG = n("SourceEventCategories")
+var iyNUK = n("SourceEventCategory")
+var iLdlk = n("String")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iX4rt = n("TagsLimitExceededException")
+var iorst = n("TagsList")
+var iH8rv = n("TagValue")
+var iRpiC = n("Template")
+var iIR59 = n("Templates")
+var iMvRS = n("TerminationProtectionEnabled")
+var iOkKV = n("ThrottlingException")
+var iVKTk = n("TimeOfDay")
+var itfZq = n("Timestamps")
+var iILKi = n("Trail")
+var iLVAq = n("TrailAlreadyExistsException")
+var i2nyn = n("TrailInfo")
+var inat9 = n("TrailList")
+var i2F4H = n("TrailNameList")
+var iBdSf = n("TrailNotFoundException")
+var ielOQ = n("TrailNotProvidedException")
+var igww3 = n("Trails")
+var i3d0L = n("Type")
+var i1xfn = n("UnsupportedOperationException")
+var iInXU = n("UUID")
+var iYiAc = n("ViewPropertiesKey")
+var iFiVw = n("ViewPropertiesMap")
+var ijLKf = n("ViewPropertiesValue")
+var iZ4w0 = n("Widget")
+var iyGHP = n("WidgetList")
+var iWLDu = n("AddTagsRequest")
+var iL3Ol = n("AddTagsResponse")
+var iSlD8 = n("CancelQueryRequest")
+var iIZVb = n("CancelQueryResponse")
+var iWkiP = n("CreateChannelRequest")
+var iZHE2 = n("CreateChannelResponse")
+var iaYGQ = n("CreateDashboardRequest")
+var iAT5h = n("CreateDashboardResponse")
+var iBuIR = n("CreateEventDataStoreRequest")
+var ieBVZ = n("CreateEventDataStoreResponse")
+var iScTH = n("CreateTrailRequest")
+var iFpi3 = n("CreateTrailResponse")
+var ixNKM = n("DeleteChannelRequest")
+var iMw9j = n("DeleteChannelResponse")
+var iXoUg = n("DeleteDashboardRequest")
+var iQ2lP = n("DeleteDashboardResponse")
+var ibz2O = n("DeleteEventDataStoreRequest")
+var iUqSW = n("DeleteEventDataStoreResponse")
+var igsIJ = n("DeleteResourcePolicyRequest")
+var ignOp = n("DeleteResourcePolicyResponse")
+var iaSGu = n("DeleteTrailRequest")
+var iSs2K = n("DeleteTrailResponse")
+var igKXW = n("DeregisterOrganizationDelegatedAdminRequest")
+var ir2Zv = n("DeregisterOrganizationDelegatedAdminResponse")
+var iyu1b = n("DescribeQueryRequest")
+var iUMMK = n("DescribeQueryResponse")
+var icq6r = n("DescribeTrailsRequest")
+var iEHCS = n("DescribeTrailsResponse")
+var igRp2 = n("DisableFederationRequest")
+var igND6 = n("DisableFederationResponse")
+var iblqL = n("EnableFederationRequest")
+var iEQjn = n("EnableFederationResponse")
+var iSI0P = n("GenerateQueryRequest")
+var iSxoj = n("GenerateQueryResponse")
+var i3aIK = n("GetChannelRequest")
+var izkv4 = n("GetChannelResponse")
+var iaH0L = n("GetDashboardRequest")
+var ivmNN = n("GetDashboardResponse")
+var iaDgQ = n("GetEventConfigurationRequest")
+var iPvDu = n("GetEventConfigurationResponse")
+var i4u5C = n("GetEventDataStoreRequest")
+var il2QK = n("GetEventDataStoreResponse")
+var i5Dxw = n("GetEventSelectorsRequest")
+var iBIA4 = n("GetEventSelectorsResponse")
+var ifhgM = n("GetImportRequest")
+var iFwQf = n("GetImportResponse")
+var i29Ag = n("GetInsightSelectorsRequest")
+var i0qvX = n("GetInsightSelectorsResponse")
+var i6VIo = n("GetQueryResultsRequest")
+var iHedQ = n("GetQueryResultsResponse")
+var iibBv = n("GetResourcePolicyRequest")
+var iPhhM = n("GetResourcePolicyResponse")
+var iZuB4 = n("GetTrailRequest")
+var iSl9N = n("GetTrailResponse")
+var inrXc = n("GetTrailStatusRequest")
+var imjC3 = n("GetTrailStatusResponse")
+var itQWf = n("ListChannelsRequest")
+var izPjx = n("ListChannelsResponse")
+var iOizm = n("ListDashboardsRequest")
+var itE2c = n("ListDashboardsResponse")
+var ieQT0 = n("ListEventDataStoresRequest")
+var ionSc = n("ListEventDataStoresResponse")
+var ifSys = n("ListImportFailuresRequest")
+var id5eV = n("ListImportFailuresResponse")
+var iUiqF = n("ListImportsRequest")
+var iIH2f = n("ListImportsResponse")
+var ibUNH = n("ListInsightsDataRequest")
+var irv3l = n("ListInsightsDataResponse")
+var iKqcu = n("ListInsightsMetricDataRequest")
+var iSZym = n("ListInsightsMetricDataResponse")
+var iJrnl = n("ListPublicKeysRequest")
+var icVdT = n("ListPublicKeysResponse")
+var iCIsD = n("ListQueriesRequest")
+var iWeib = n("ListQueriesResponse")
+var ipODk = n("ListTagsRequest")
+var ixbUj = n("ListTagsResponse")
+var i0rmE = n("ListTrailsRequest")
+var icmcM = n("ListTrailsResponse")
+var iBj3B = n("LookupEventsRequest")
+var iVJVJ = n("LookupEventsResponse")
+var it7gj = n("PutEventConfigurationRequest")
+var i5jos = n("PutEventConfigurationResponse")
+var ir8tf = n("PutEventSelectorsRequest")
+var iEWSV = n("PutEventSelectorsResponse")
+var idjlM = n("PutInsightSelectorsRequest")
+var iDub7 = n("PutInsightSelectorsResponse")
+var ihSGw = n("PutResourcePolicyRequest")
+var iV188 = n("PutResourcePolicyResponse")
+var io2E7 = n("RegisterOrganizationDelegatedAdminRequest")
+var iF84N = n("RegisterOrganizationDelegatedAdminResponse")
+var izi64 = n("RemoveTagsRequest")
+var itgSv = n("RemoveTagsResponse")
+var iMKCE = n("RestoreEventDataStoreRequest")
+var i5rCg = n("RestoreEventDataStoreResponse")
+var imsn0 = n("SearchSampleQueriesRequest")
+var iRsUE = n("SearchSampleQueriesResponse")
+var ibL7n = n("StartDashboardRefreshRequest")
+var iI20X = n("StartDashboardRefreshResponse")
+var iKVSz = n("StartEventDataStoreIngestionRequest")
+var isv35 = n("StartEventDataStoreIngestionResponse")
+var iGWc3 = n("StartImportRequest")
+var inkm8 = n("StartImportResponse")
+var icBok = n("StartLoggingRequest")
+var icCSJ = n("StartLoggingResponse")
+var ijYnx = n("StartQueryRequest")
+var irND3 = n("StartQueryResponse")
+var iIaeA = n("StopEventDataStoreIngestionRequest")
+var i30Rj = n("StopEventDataStoreIngestionResponse")
+var i0bPn = n("StopImportRequest")
+var ik8xe = n("StopImportResponse")
+var i5BVe = n("StopLoggingRequest")
+var ieBcq = n("StopLoggingResponse")
+var i3XIt = n("UpdateChannelRequest")
+var i17Dc = n("UpdateChannelResponse")
+var iJwdr = n("UpdateDashboardRequest")
+var iC6th = n("UpdateDashboardResponse")
+var iHlOf = n("UpdateEventDataStoreRequest")
+var iLjjL = n("UpdateEventDataStoreResponse")
+var iRcbx = n("UpdateTrailRequest")
+var ieSuF = n("UpdateTrailResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://cloudtrail.amazonaws.com/doc/2013-11-01/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceAccessDenied",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccountHasOngoingImport",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccountHasOngoingImport",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccountNotFound",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccountNotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccountNotRegistered",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccountNotRegistered",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccountRegistered",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccountRegistered",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CannotDelegateManagementAccount",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CannotDelegateManagementAccount",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ChannelAlreadyExists",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ChannelAlreadyExists",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ChannelARNInvalid",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ChannelARNInvalid",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ChannelExistsForEDS",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ChannelExistsForEDS",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ChannelMaxLimitExceeded",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ChannelMaxLimitExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ChannelNotFound",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ChannelNotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudTrailAccessNotEnabled",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudTrailAccessNotEnabled",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudTrailARNInvalid",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudTrailARNInvalid",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudTrailInvalidClientTokenId",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudTrailInvalidClientTokenId",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudWatchLogsDeliveryUnavailable",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudWatchLogsDeliveryUnavailable",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConcurrentModification",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConcurrentModification",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConflictException",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConflictException",
 	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DelegatedAdminAccountLimitExceeded",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DelegatedAdminAccountLimitExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EventDataStoreAlreadyExists",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EventDataStoreAlreadyExists",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EventDataStoreARNInvalid",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EventDataStoreARNInvalid",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EventDataStoreFederationEnabled",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EventDataStoreFederationEnabled",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EventDataStoreHasOngoingImport",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EventDataStoreHasOngoingImport",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EventDataStoreMaxLimitExceeded",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EventDataStoreMaxLimitExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EventDataStoreNotFound",
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EventDataStoreNotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EventDataStoreTerminationProtectedException",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "EventDataStoreTerminationProtectedException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "GenerateResponse",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "GenerateResponse",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ImportNotFound",
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ImportNotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InactiveEventDataStore",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InactiveEventDataStore",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InactiveQuery",
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InactiveQuery",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InsightNotEnabled",
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InsightNotEnabled",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InsufficientDependencyServiceAccessPermission",
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InsufficientDependencyServiceAccessPermission",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InsufficientEncryptionPolicy",
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InsufficientEncryptionPolicy",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InsufficientIAMAccessPermission",
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InsufficientIAMAccessPermission",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InsufficientS3BucketPolicy",
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InsufficientS3BucketPolicy",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InsufficientSnsTopicPolicy",
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InsufficientSnsTopicPolicy",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidCloudWatchLogsLogGroupArn",
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidCloudWatchLogsLogGroupArn",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidCloudWatchLogsRoleArn",
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidCloudWatchLogsRoleArn",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidDateRange",
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidDateRange",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidEventCategory",
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidEventCategory",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidEventDataStoreCategory",
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidEventDataStoreCategory",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidEventDataStoreStatus",
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidEventDataStoreStatus",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidEventSelectors",
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidEventSelectors",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidHomeRegion",
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidHomeRegion",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidImportSource",
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidImportSource",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidInsightSelectors",
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidInsightSelectors",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidKmsKeyId",
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidKmsKeyId",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidLookupAttributes",
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidLookupAttributes",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidMaxResults",
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidMaxResults",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidNextToken",
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidNextToken",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterCombinationError",
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterCombinationError",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameter",
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameter",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidQueryStatement",
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidQueryStatement",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidQueryStatus",
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidQueryStatus",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidS3BucketName",
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidS3BucketName",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidS3Prefix",
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidS3Prefix",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidSnsTopicName",
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidSnsTopicName",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidSource",
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidSource",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidTagParameter",
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidTagParameter",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidTimeRange",
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidTimeRange",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidToken",
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidToken",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidTrailName",
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidTrailName",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KmsException",
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KmsException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KmsKeyDisabled",
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KmsKeyDisabled",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KmsKeyNotFound",
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KmsKeyNotFound",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "MaxConcurrentQueries",
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "MaxConcurrentQueries",
 	StatusCode: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "MaximumNumberOfTrailsExceeded",
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "MaximumNumberOfTrailsExceeded",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NoManagementAccountSLRExists",
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NoManagementAccountSLRExists",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NotOrganizationManagementAccount",
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NotOrganizationManagementAccount",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NotOrganizationMasterAccount",
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NotOrganizationMasterAccount",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "OperationNotPermitted",
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "OperationNotPermitted",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "OrganizationNotInAllFeaturesMode",
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "OrganizationNotInAllFeaturesMode",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "OrganizationsNotInUse",
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "OrganizationsNotInUse",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "QueryIdNotFound",
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "QueryIdNotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceARNNotValid",
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceARNNotValid",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFound",
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFound",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourcePolicyNotFound",
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourcePolicyNotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourcePolicyNotValid",
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourcePolicyNotValid",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceTypeNotSupported",
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceTypeNotSupported",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "S3BucketDoesNotExist",
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "S3BucketDoesNotExist",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceQuotaExceeded",
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceQuotaExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagsLimitExceeded",
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagsLimitExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ThrottlingException",
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ThrottlingException",
 	StatusCode: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TrailAlreadyExists",
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TrailAlreadyExists",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TrailNotFound",
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TrailNotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TrailNotProvided",
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TrailNotProvided",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "UnsupportedOperation",
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "UnsupportedOperation",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAccountHasOngoingImportException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountHasOngoingImportException_Message}}
-var mAccountNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountNotFoundException_Message}}
-var mAccountNotRegisteredException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountNotRegisteredException_Message}}
-var mAccountRegisteredException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountRegisteredException_Message}}
-var mAdvancedEventSelector = smithy.SchemaMembers{List: []*smithy.Schema{&sAdvancedEventSelector_Name, &sAdvancedEventSelector_FieldSelectors}}
-var m_AdvancedEventSelectors = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdvancedEventSelectors_member}}
-var mAdvancedFieldSelector = smithy.SchemaMembers{List: []*smithy.Schema{&sAdvancedFieldSelector_Field, &sAdvancedFieldSelector_Equals, &sAdvancedFieldSelector_StartsWith, &sAdvancedFieldSelector_EndsWith, &sAdvancedFieldSelector_NotEquals, &sAdvancedFieldSelector_NotStartsWith, &sAdvancedFieldSelector_NotEndsWith}}
-var m_AdvancedFieldSelectors = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdvancedFieldSelectors_member}}
-var mAggregationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAggregationConfiguration_Templates, &sAggregationConfiguration_EventCategory}}
-var m_AggregationConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&s_AggregationConfigurations_member}}
-var mBillingMode = smithy.SchemaMembers{List: []*smithy.Schema{&sBillingMode_EXTENDABLE_RETENTION_PRICING, &sBillingMode_FIXED_RETENTION_PRICING}}
-var mCannotDelegateManagementAccountException = smithy.SchemaMembers{List: []*smithy.Schema{&sCannotDelegateManagementAccountException_Message}}
-var mChannel = smithy.SchemaMembers{List: []*smithy.Schema{&sChannel_ChannelArn, &sChannel_Name}}
-var mChannelAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelAlreadyExistsException_Message}}
-var mChannelARNInvalidException = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelARNInvalidException_Message}}
-var mChannelExistsForEDSException = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelExistsForEDSException_Message}}
-var mChannelMaxLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelMaxLimitExceededException_Message}}
-var mChannelNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelNotFoundException_Message}}
-var m_Channels = smithy.SchemaMembers{List: []*smithy.Schema{&s_Channels_member}}
-var mCloudTrailAccessNotEnabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudTrailAccessNotEnabledException_Message}}
-var mCloudTrailARNInvalidException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudTrailARNInvalidException_Message}}
-var mCloudTrailInvalidClientTokenIdException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudTrailInvalidClientTokenIdException_Message}}
-var mCloudWatchLogsDeliveryUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchLogsDeliveryUnavailableException_Message}}
-var mConcurrentModificationException = smithy.SchemaMembers{List: []*smithy.Schema{&sConcurrentModificationException_Message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mContextKeySelector = smithy.SchemaMembers{List: []*smithy.Schema{&sContextKeySelector_Type, &sContextKeySelector_Equals}}
-var m_ContextKeySelectors = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContextKeySelectors_member}}
-var mDashboardDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sDashboardDetail_DashboardArn, &sDashboardDetail_Type}}
-var m_Dashboards = smithy.SchemaMembers{List: []*smithy.Schema{&s_Dashboards_member}}
-var mDashboardStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDashboardStatus_CREATING, &sDashboardStatus_CREATED, &sDashboardStatus_UPDATING, &sDashboardStatus_UPDATED, &sDashboardStatus_DELETING}}
-var mDashboardType = smithy.SchemaMembers{List: []*smithy.Schema{&sDashboardType_MANAGED, &sDashboardType_CUSTOM}}
-var mDataResource = smithy.SchemaMembers{List: []*smithy.Schema{&sDataResource_Type, &sDataResource_Values}}
-var m_DataResources = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataResources_member}}
-var m_DataResourceValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataResourceValues_member}}
-var mDelegatedAdminAccountLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sDelegatedAdminAccountLimitExceededException_Message}}
-var mDeliveryStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliveryStatus_SUCCESS, &sDeliveryStatus_FAILED, &sDeliveryStatus_FAILED_SIGNING_FILE, &sDeliveryStatus_PENDING, &sDeliveryStatus_RESOURCE_NOT_FOUND, &sDeliveryStatus_ACCESS_DENIED, &sDeliveryStatus_ACCESS_DENIED_SIGNING_FILE, &sDeliveryStatus_CANCELLED, &sDeliveryStatus_UNKNOWN}, Hash: &hDeliveryStatus}
-var mDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sDestination_Type, &sDestination_Location}}
-var m_Destinations = smithy.SchemaMembers{List: []*smithy.Schema{&s_Destinations_member}}
-var mDestinationType = smithy.SchemaMembers{List: []*smithy.Schema{&sDestinationType_EVENT_DATA_STORE, &sDestinationType_AWS_SERVICE}}
-var mEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sEvent_EventId, &sEvent_EventName, &sEvent_ReadOnly, &sEvent_AccessKeyId, &sEvent_EventTime, &sEvent_EventSource, &sEvent_Username, &sEvent_Resources, &sEvent_CloudTrailEvent}, Hash: &hEvent}
-var mEventCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sEventCategory_Insight}}
-var mEventCategoryAggregation = smithy.SchemaMembers{List: []*smithy.Schema{&sEventCategoryAggregation_Data}}
-var mEventDataStore = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDataStore_EventDataStoreArn, &sEventDataStore_Name, &sEventDataStore_TerminationProtectionEnabled, &sEventDataStore_Status, &sEventDataStore_AdvancedEventSelectors, &sEventDataStore_MultiRegionEnabled, &sEventDataStore_OrganizationEnabled, &sEventDataStore_RetentionPeriod, &sEventDataStore_CreatedTimestamp, &sEventDataStore_UpdatedTimestamp}, Hash: &hEventDataStore}
-var mEventDataStoreAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDataStoreAlreadyExistsException_Message}}
-var mEventDataStoreARNInvalidException = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDataStoreARNInvalidException_Message}}
-var mEventDataStoreFederationEnabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDataStoreFederationEnabledException_Message}}
-var mEventDataStoreHasOngoingImportException = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDataStoreHasOngoingImportException_Message}}
-var m_EventDataStoreList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventDataStoreList_member}}
-var mEventDataStoreMaxLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDataStoreMaxLimitExceededException_Message}}
-var mEventDataStoreNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDataStoreNotFoundException_Message}}
-var m_EventDataStores = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventDataStores_member}}
-var mEventDataStoreStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDataStoreStatus_CREATED, &sEventDataStoreStatus_ENABLED, &sEventDataStoreStatus_PENDING_DELETION, &sEventDataStoreStatus_STARTING_INGESTION, &sEventDataStoreStatus_STOPPING_INGESTION, &sEventDataStoreStatus_STOPPED_INGESTION}}
-var mEventDataStoreTerminationProtectedException = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDataStoreTerminationProtectedException_Message}}
-var mEventSelector = smithy.SchemaMembers{List: []*smithy.Schema{&sEventSelector_ReadWriteType, &sEventSelector_IncludeManagementEvents, &sEventSelector_DataResources, &sEventSelector_ExcludeManagementEventSources}}
-var m_EventSelectors = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventSelectors_member}}
-var m_EventsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventsList_member}}
-var m_ExcludeManagementEventSources = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExcludeManagementEventSources_member}}
-var mFederationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sFederationStatus_ENABLING, &sFederationStatus_ENABLED, &sFederationStatus_DISABLING, &sFederationStatus_DISABLED}}
-var mGenerateResponseException = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateResponseException_Message}}
-var m_ImportDestinations = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImportDestinations_member}}
-var m_ImportFailureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImportFailureList_member}}
-var mImportFailureListItem = smithy.SchemaMembers{List: []*smithy.Schema{&sImportFailureListItem_Location, &sImportFailureListItem_Status, &sImportFailureListItem_ErrorType, &sImportFailureListItem_ErrorMessage, &sImportFailureListItem_LastUpdatedTime}}
-var mImportFailureStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sImportFailureStatus_FAILED, &sImportFailureStatus_RETRY, &sImportFailureStatus_SUCCEEDED}}
-var mImportNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sImportNotFoundException_Message}}
-var m_ImportsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImportsList_member}}
-var mImportsListItem = smithy.SchemaMembers{List: []*smithy.Schema{&sImportsListItem_ImportId, &sImportsListItem_ImportStatus, &sImportsListItem_Destinations, &sImportsListItem_CreatedTimestamp, &sImportsListItem_UpdatedTimestamp}}
-var mImportSource = smithy.SchemaMembers{List: []*smithy.Schema{&sImportSource_S3}}
-var mImportStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&sImportStatistics_PrefixesFound, &sImportStatistics_PrefixesCompleted, &sImportStatistics_FilesCompleted, &sImportStatistics_EventsCompleted, &sImportStatistics_FailedEntries}}
-var mImportStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sImportStatus_INITIALIZING, &sImportStatus_IN_PROGRESS, &sImportStatus_FAILED, &sImportStatus_STOPPED, &sImportStatus_COMPLETED}}
-var mInactiveEventDataStoreException = smithy.SchemaMembers{List: []*smithy.Schema{&sInactiveEventDataStoreException_Message}}
-var mInactiveQueryException = smithy.SchemaMembers{List: []*smithy.Schema{&sInactiveQueryException_Message}}
-var mIngestionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionStatus_LatestIngestionSuccessTime, &sIngestionStatus_LatestIngestionSuccessEventID, &sIngestionStatus_LatestIngestionErrorCode, &sIngestionStatus_LatestIngestionAttemptTime, &sIngestionStatus_LatestIngestionAttemptEventID}}
-var mInsightNotEnabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightNotEnabledException_Message}}
-var mInsightSelector = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightSelector_InsightType, &sInsightSelector_EventCategories}}
-var m_InsightSelectors = smithy.SchemaMembers{List: []*smithy.Schema{&s_InsightSelectors_member}}
-var mInsightsMetricDataType = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightsMetricDataType_FILL_WITH_ZEROS, &sInsightsMetricDataType_NON_ZERO_DATA}}
-var m_InsightsMetricValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_InsightsMetricValues_member}}
-var mInsightType = smithy.SchemaMembers{List: []*smithy.Schema{&sInsightType_ApiCallRateInsight, &sInsightType_ApiErrorRateInsight}}
-var mInsufficientDependencyServiceAccessPermissionException = smithy.SchemaMembers{List: []*smithy.Schema{&sInsufficientDependencyServiceAccessPermissionException_Message}}
-var mInsufficientEncryptionPolicyException = smithy.SchemaMembers{List: []*smithy.Schema{&sInsufficientEncryptionPolicyException_Message}}
-var mInsufficientIAMAccessPermissionException = smithy.SchemaMembers{List: []*smithy.Schema{&sInsufficientIAMAccessPermissionException_Message}}
-var mInsufficientS3BucketPolicyException = smithy.SchemaMembers{List: []*smithy.Schema{&sInsufficientS3BucketPolicyException_Message}}
-var mInsufficientSnsTopicPolicyException = smithy.SchemaMembers{List: []*smithy.Schema{&sInsufficientSnsTopicPolicyException_Message}}
-var mInvalidCloudWatchLogsLogGroupArnException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidCloudWatchLogsLogGroupArnException_Message}}
-var mInvalidCloudWatchLogsRoleArnException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidCloudWatchLogsRoleArnException_Message}}
-var mInvalidDateRangeException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidDateRangeException_Message}}
-var mInvalidEventCategoryException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidEventCategoryException_Message}}
-var mInvalidEventDataStoreCategoryException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidEventDataStoreCategoryException_Message}}
-var mInvalidEventDataStoreStatusException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidEventDataStoreStatusException_Message}}
-var mInvalidEventSelectorsException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidEventSelectorsException_Message}}
-var mInvalidHomeRegionException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidHomeRegionException_Message}}
-var mInvalidImportSourceException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidImportSourceException_Message}}
-var mInvalidInsightSelectorsException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidInsightSelectorsException_Message}}
-var mInvalidKmsKeyIdException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidKmsKeyIdException_Message}}
-var mInvalidLookupAttributesException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidLookupAttributesException_Message}}
-var mInvalidMaxResultsException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidMaxResultsException_Message}}
-var mInvalidNextTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidNextTokenException_Message}}
-var mInvalidParameterCombinationException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterCombinationException_Message}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_Message}}
-var mInvalidQueryStatementException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidQueryStatementException_Message}}
-var mInvalidQueryStatusException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidQueryStatusException_Message}}
-var mInvalidS3BucketNameException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidS3BucketNameException_Message}}
-var mInvalidS3PrefixException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidS3PrefixException_Message}}
-var mInvalidSnsTopicNameException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidSnsTopicNameException_Message}}
-var mInvalidSourceException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidSourceException_Message}}
-var mInvalidTagParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidTagParameterException_Message}}
-var mInvalidTimeRangeException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidTimeRangeException_Message}}
-var mInvalidTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidTokenException_Message}}
-var mInvalidTrailNameException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidTrailNameException_Message}}
-var mKmsException = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsException_Message}}
-var mKmsKeyDisabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsKeyDisabledException_Message}}
-var mKmsKeyNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsKeyNotFoundException_Message}}
-var mListInsightsDataDimensionKey = smithy.SchemaMembers{List: []*smithy.Schema{&sListInsightsDataDimensionKey_EVENT_ID, &sListInsightsDataDimensionKey_EVENT_NAME, &sListInsightsDataDimensionKey_EVENT_SOURCE}}
-var m_ListInsightsDataDimensions = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListInsightsDataDimensions_key, &s_ListInsightsDataDimensions_value}}
-var mListInsightsDataType = smithy.SchemaMembers{List: []*smithy.Schema{&sListInsightsDataType_INSIGHTS_EVENTS}}
-var mLookupAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sLookupAttribute_AttributeKey, &sLookupAttribute_AttributeValue}}
-var mLookupAttributeKey = smithy.SchemaMembers{List: []*smithy.Schema{&sLookupAttributeKey_EVENT_ID, &sLookupAttributeKey_EVENT_NAME, &sLookupAttributeKey_READ_ONLY, &sLookupAttributeKey_USERNAME, &sLookupAttributeKey_RESOURCE_TYPE, &sLookupAttributeKey_RESOURCE_NAME, &sLookupAttributeKey_EVENT_SOURCE, &sLookupAttributeKey_ACCESS_KEY_ID}}
-var m_LookupAttributesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LookupAttributesList_member}}
-var mMaxConcurrentQueriesException = smithy.SchemaMembers{List: []*smithy.Schema{&sMaxConcurrentQueriesException_Message}}
-var mMaxEventSize = smithy.SchemaMembers{List: []*smithy.Schema{&sMaxEventSize_Standard, &sMaxEventSize_Large}}
-var mMaximumNumberOfTrailsExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sMaximumNumberOfTrailsExceededException_Message}}
-var mNoManagementAccountSLRExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sNoManagementAccountSLRExistsException_Message}}
-var mNotOrganizationManagementAccountException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotOrganizationManagementAccountException_Message}}
-var mNotOrganizationMasterAccountException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotOrganizationMasterAccountException_Message}}
-var mOperationNotPermittedException = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationNotPermittedException_Message}}
-var m_Operator = smithy.SchemaMembers{List: []*smithy.Schema{&s_Operator_member}}
-var m_OperatorTargetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OperatorTargetList_member}}
-var mOrganizationNotInAllFeaturesModeException = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationNotInAllFeaturesModeException_Message}}
-var mOrganizationsNotInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationsNotInUseException_Message}}
-var mPartitionKey = smithy.SchemaMembers{List: []*smithy.Schema{&sPartitionKey_Name, &sPartitionKey_Type}}
-var m_PartitionKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PartitionKeyList_member}}
-var mPublicKey = smithy.SchemaMembers{List: []*smithy.Schema{&sPublicKey_Value, &sPublicKey_ValidityStartTime, &sPublicKey_ValidityEndTime, &sPublicKey_Fingerprint}}
-var m_PublicKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PublicKeyList_member}}
-var m_Queries = smithy.SchemaMembers{List: []*smithy.Schema{&s_Queries_member}}
-var mQuery = smithy.SchemaMembers{List: []*smithy.Schema{&sQuery_QueryId, &sQuery_QueryStatus, &sQuery_CreationTime}}
-var mQueryIdNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryIdNotFoundException_Message}}
-var m_QueryParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryParameters_member}}
-var m_QueryParameterValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryParameterValues_key, &s_QueryParameterValues_value}}
-var m_QueryResultColumn = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryResultColumn_key, &s_QueryResultColumn_value}}
-var m_QueryResultRow = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryResultRow_member}}
-var m_QueryResultRows = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryResultRows_member}}
-var mQueryStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryStatistics_ResultsCount, &sQueryStatistics_TotalResultsCount, &sQueryStatistics_BytesScanned}}
-var mQueryStatisticsForDescribeQuery = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryStatisticsForDescribeQuery_EventsMatched, &sQueryStatisticsForDescribeQuery_EventsScanned, &sQueryStatisticsForDescribeQuery_BytesScanned, &sQueryStatisticsForDescribeQuery_ExecutionTimeInMillis, &sQueryStatisticsForDescribeQuery_CreationTime}}
-var mQueryStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryStatus_QUEUED, &sQueryStatus_RUNNING, &sQueryStatus_FINISHED, &sQueryStatus_FAILED, &sQueryStatus_CANCELLED, &sQueryStatus_TIMED_OUT}}
-var mReadWriteType = smithy.SchemaMembers{List: []*smithy.Schema{&sReadWriteType_ReadOnly, &sReadWriteType_WriteOnly, &sReadWriteType_All}}
-var mRefreshSchedule = smithy.SchemaMembers{List: []*smithy.Schema{&sRefreshSchedule_Frequency, &sRefreshSchedule_Status, &sRefreshSchedule_TimeOfDay}}
-var mRefreshScheduleFrequency = smithy.SchemaMembers{List: []*smithy.Schema{&sRefreshScheduleFrequency_Unit, &sRefreshScheduleFrequency_Value}}
-var mRefreshScheduleFrequencyUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sRefreshScheduleFrequencyUnit_HOURS, &sRefreshScheduleFrequencyUnit_DAYS}}
-var mRefreshScheduleStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRefreshScheduleStatus_ENABLED, &sRefreshScheduleStatus_DISABLED}}
-var mRequestWidget = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestWidget_QueryStatement, &sRequestWidget_QueryParameters, &sRequestWidget_ViewProperties}}
-var m_RequestWidgetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RequestWidgetList_member}}
-var mResource = smithy.SchemaMembers{List: []*smithy.Schema{&sResource_ResourceType, &sResource_ResourceName}}
-var mResourceARNNotValidException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceARNNotValidException_Message}}
-var m_ResourceIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceIdList_member}}
-var m_ResourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mResourcePolicyNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourcePolicyNotFoundException_Message}}
-var mResourcePolicyNotValidException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourcePolicyNotValidException_Message}}
-var mResourceTag = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTag_ResourceId, &sResourceTag_TagsList}}
-var m_ResourceTagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTagList_member}}
-var mResourceTypeNotSupportedException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTypeNotSupportedException_Message}}
-var mS3BucketDoesNotExistException = smithy.SchemaMembers{List: []*smithy.Schema{&sS3BucketDoesNotExistException_Message}}
-var mS3ImportSource = smithy.SchemaMembers{List: []*smithy.Schema{&sS3ImportSource_S3LocationUri, &sS3ImportSource_S3BucketRegion, &sS3ImportSource_S3BucketAccessRoleArn}}
-var mSearchSampleQueriesSearchResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchSampleQueriesSearchResult_Name, &sSearchSampleQueriesSearchResult_Description, &sSearchSampleQueriesSearchResult_SQL, &sSearchSampleQueriesSearchResult_Relevance}}
-var m_SearchSampleQueriesSearchResults = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchSampleQueriesSearchResults_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mSourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceConfig_ApplyToAllRegions, &sSourceConfig_AdvancedEventSelectors}}
-var m_SourceEventCategories = smithy.SchemaMembers{List: []*smithy.Schema{&s_SourceEventCategories_member}}
-var mSourceEventCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceEventCategory_Management, &sSourceEventCategory_Data}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var mTagsLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sTagsLimitExceededException_Message}}
-var m_TagsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagsList_member}}
-var mTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sTemplate_API_ACTIVITY, &sTemplate_RESOURCE_ACCESS, &sTemplate_USER_ACTIONS}}
-var m_Templates = smithy.SchemaMembers{List: []*smithy.Schema{&s_Templates_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var m_Timestamps = smithy.SchemaMembers{List: []*smithy.Schema{&s_Timestamps_member}}
-var mTrail = smithy.SchemaMembers{List: []*smithy.Schema{&sTrail_Name, &sTrail_S3BucketName, &sTrail_S3KeyPrefix, &sTrail_SnsTopicName, &sTrail_SnsTopicARN, &sTrail_IncludeGlobalServiceEvents, &sTrail_IsMultiRegionTrail, &sTrail_HomeRegion, &sTrail_TrailARN, &sTrail_LogFileValidationEnabled, &sTrail_CloudWatchLogsLogGroupArn, &sTrail_CloudWatchLogsRoleArn, &sTrail_KmsKeyId, &sTrail_HasCustomEventSelectors, &sTrail_HasInsightSelectors, &sTrail_IsOrganizationTrail, &sTrail_RecursiveLogging}, Hash: &hTrail}
-var mTrailAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTrailAlreadyExistsException_Message}}
-var mTrailInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sTrailInfo_TrailARN, &sTrailInfo_Name, &sTrailInfo_HomeRegion}}
-var m_TrailList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrailList_member}}
-var m_TrailNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrailNameList_member}}
-var mTrailNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sTrailNotFoundException_Message}}
-var mTrailNotProvidedException = smithy.SchemaMembers{List: []*smithy.Schema{&sTrailNotProvidedException_Message}}
-var m_Trails = smithy.SchemaMembers{List: []*smithy.Schema{&s_Trails_member}}
-var mType = smithy.SchemaMembers{List: []*smithy.Schema{&sType_TagContext, &sType_RequestContext}}
-var mUnsupportedOperationException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedOperationException_Message}}
-var m_ViewPropertiesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ViewPropertiesMap_key, &s_ViewPropertiesMap_value}}
-var mWidget = smithy.SchemaMembers{List: []*smithy.Schema{&sWidget_QueryAlias, &sWidget_QueryStatement, &sWidget_QueryParameters, &sWidget_ViewProperties}}
-var m_WidgetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WidgetList_member}}
-var mAddTagsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAddTagsRequest_ResourceId, &sAddTagsRequest_TagsList}}
-var mCancelQueryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelQueryRequest_EventDataStore, &sCancelQueryRequest_QueryId, &sCancelQueryRequest_EventDataStoreOwnerAccountId}}
-var mCancelQueryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelQueryResponse_QueryId, &sCancelQueryResponse_QueryStatus, &sCancelQueryResponse_EventDataStoreOwnerAccountId}}
-var mCreateChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelRequest_Name, &sCreateChannelRequest_Source, &sCreateChannelRequest_Destinations, &sCreateChannelRequest_Tags}}
-var mCreateChannelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelResponse_ChannelArn, &sCreateChannelResponse_Name, &sCreateChannelResponse_Source, &sCreateChannelResponse_Destinations, &sCreateChannelResponse_Tags}}
-var mCreateDashboardRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDashboardRequest_Name, &sCreateDashboardRequest_RefreshSchedule, &sCreateDashboardRequest_TagsList, &sCreateDashboardRequest_TerminationProtectionEnabled, &sCreateDashboardRequest_Widgets}}
-var mCreateDashboardResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDashboardResponse_DashboardArn, &sCreateDashboardResponse_Name, &sCreateDashboardResponse_Type, &sCreateDashboardResponse_Widgets, &sCreateDashboardResponse_TagsList, &sCreateDashboardResponse_RefreshSchedule, &sCreateDashboardResponse_TerminationProtectionEnabled}}
-var mCreateEventDataStoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEventDataStoreRequest_Name, &sCreateEventDataStoreRequest_AdvancedEventSelectors, &sCreateEventDataStoreRequest_MultiRegionEnabled, &sCreateEventDataStoreRequest_OrganizationEnabled, &sCreateEventDataStoreRequest_RetentionPeriod, &sCreateEventDataStoreRequest_TerminationProtectionEnabled, &sCreateEventDataStoreRequest_TagsList, &sCreateEventDataStoreRequest_KmsKeyId, &sCreateEventDataStoreRequest_StartIngestion, &sCreateEventDataStoreRequest_BillingMode}, Hash: &hCreateEventDataStoreRequest}
-var mCreateEventDataStoreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEventDataStoreResponse_EventDataStoreArn, &sCreateEventDataStoreResponse_Name, &sCreateEventDataStoreResponse_Status, &sCreateEventDataStoreResponse_AdvancedEventSelectors, &sCreateEventDataStoreResponse_MultiRegionEnabled, &sCreateEventDataStoreResponse_OrganizationEnabled, &sCreateEventDataStoreResponse_RetentionPeriod, &sCreateEventDataStoreResponse_TerminationProtectionEnabled, &sCreateEventDataStoreResponse_TagsList, &sCreateEventDataStoreResponse_CreatedTimestamp, &sCreateEventDataStoreResponse_UpdatedTimestamp, &sCreateEventDataStoreResponse_KmsKeyId, &sCreateEventDataStoreResponse_BillingMode}, Hash: &hCreateEventDataStoreResponse}
-var mCreateTrailRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTrailRequest_Name, &sCreateTrailRequest_S3BucketName, &sCreateTrailRequest_S3KeyPrefix, &sCreateTrailRequest_SnsTopicName, &sCreateTrailRequest_IncludeGlobalServiceEvents, &sCreateTrailRequest_IsMultiRegionTrail, &sCreateTrailRequest_EnableLogFileValidation, &sCreateTrailRequest_CloudWatchLogsLogGroupArn, &sCreateTrailRequest_CloudWatchLogsRoleArn, &sCreateTrailRequest_KmsKeyId, &sCreateTrailRequest_IsOrganizationTrail, &sCreateTrailRequest_TagsList, &sCreateTrailRequest_RecursiveLogging}, Hash: &hCreateTrailRequest}
-var mCreateTrailResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTrailResponse_Name, &sCreateTrailResponse_S3BucketName, &sCreateTrailResponse_S3KeyPrefix, &sCreateTrailResponse_SnsTopicName, &sCreateTrailResponse_SnsTopicARN, &sCreateTrailResponse_IncludeGlobalServiceEvents, &sCreateTrailResponse_IsMultiRegionTrail, &sCreateTrailResponse_TrailARN, &sCreateTrailResponse_LogFileValidationEnabled, &sCreateTrailResponse_CloudWatchLogsLogGroupArn, &sCreateTrailResponse_CloudWatchLogsRoleArn, &sCreateTrailResponse_KmsKeyId, &sCreateTrailResponse_IsOrganizationTrail, &sCreateTrailResponse_RecursiveLogging}, Hash: &hCreateTrailResponse}
-var mDeleteChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteChannelRequest_Channel}}
-var mDeleteDashboardRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDashboardRequest_DashboardId}}
-var mDeleteEventDataStoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEventDataStoreRequest_EventDataStore}}
-var mDeleteResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourcePolicyRequest_ResourceArn}}
-var mDeleteTrailRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTrailRequest_Name}}
-var mDeregisterOrganizationDelegatedAdminRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterOrganizationDelegatedAdminRequest_DelegatedAdminAccountId}}
-var mDescribeQueryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeQueryRequest_EventDataStore, &sDescribeQueryRequest_QueryId, &sDescribeQueryRequest_QueryAlias, &sDescribeQueryRequest_RefreshId, &sDescribeQueryRequest_EventDataStoreOwnerAccountId}}
-var mDescribeQueryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeQueryResponse_QueryId, &sDescribeQueryResponse_QueryString, &sDescribeQueryResponse_QueryStatus, &sDescribeQueryResponse_QueryStatistics, &sDescribeQueryResponse_ErrorMessage, &sDescribeQueryResponse_DeliveryS3Uri, &sDescribeQueryResponse_DeliveryStatus, &sDescribeQueryResponse_Prompt, &sDescribeQueryResponse_EventDataStoreOwnerAccountId}, Hash: &hDescribeQueryResponse}
-var mDescribeTrailsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrailsRequest_trailNameList, &sDescribeTrailsRequest_includeShadowTrails}}
-var mDescribeTrailsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrailsResponse_trailList}}
-var mDisableFederationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableFederationRequest_EventDataStore}}
-var mDisableFederationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableFederationResponse_EventDataStoreArn, &sDisableFederationResponse_FederationStatus}}
-var mEnableFederationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableFederationRequest_EventDataStore, &sEnableFederationRequest_FederationRoleArn}}
-var mEnableFederationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableFederationResponse_EventDataStoreArn, &sEnableFederationResponse_FederationStatus, &sEnableFederationResponse_FederationRoleArn}}
-var mGenerateQueryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateQueryRequest_EventDataStores, &sGenerateQueryRequest_Prompt}}
-var mGenerateQueryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateQueryResponse_QueryStatement, &sGenerateQueryResponse_QueryAlias, &sGenerateQueryResponse_EventDataStoreOwnerAccountId}}
-var mGetChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChannelRequest_Channel}}
-var mGetChannelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChannelResponse_ChannelArn, &sGetChannelResponse_Name, &sGetChannelResponse_Source, &sGetChannelResponse_SourceConfig, &sGetChannelResponse_Destinations, &sGetChannelResponse_IngestionStatus}}
-var mGetDashboardRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDashboardRequest_DashboardId}}
-var mGetDashboardResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDashboardResponse_DashboardArn, &sGetDashboardResponse_Type, &sGetDashboardResponse_Status, &sGetDashboardResponse_Widgets, &sGetDashboardResponse_RefreshSchedule, &sGetDashboardResponse_CreatedTimestamp, &sGetDashboardResponse_UpdatedTimestamp, &sGetDashboardResponse_LastRefreshId, &sGetDashboardResponse_LastRefreshFailureReason, &sGetDashboardResponse_TerminationProtectionEnabled}, Hash: &hGetDashboardResponse}
-var mGetEventConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventConfigurationRequest_TrailName, &sGetEventConfigurationRequest_EventDataStore}}
-var mGetEventConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventConfigurationResponse_TrailARN, &sGetEventConfigurationResponse_EventDataStoreArn, &sGetEventConfigurationResponse_MaxEventSize, &sGetEventConfigurationResponse_ContextKeySelectors, &sGetEventConfigurationResponse_AggregationConfigurations}}
-var mGetEventDataStoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventDataStoreRequest_EventDataStore}}
-var mGetEventDataStoreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventDataStoreResponse_EventDataStoreArn, &sGetEventDataStoreResponse_Name, &sGetEventDataStoreResponse_Status, &sGetEventDataStoreResponse_AdvancedEventSelectors, &sGetEventDataStoreResponse_MultiRegionEnabled, &sGetEventDataStoreResponse_OrganizationEnabled, &sGetEventDataStoreResponse_RetentionPeriod, &sGetEventDataStoreResponse_TerminationProtectionEnabled, &sGetEventDataStoreResponse_CreatedTimestamp, &sGetEventDataStoreResponse_UpdatedTimestamp, &sGetEventDataStoreResponse_KmsKeyId, &sGetEventDataStoreResponse_BillingMode, &sGetEventDataStoreResponse_FederationStatus, &sGetEventDataStoreResponse_FederationRoleArn, &sGetEventDataStoreResponse_PartitionKeys}, Hash: &hGetEventDataStoreResponse}
-var mGetEventSelectorsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventSelectorsRequest_TrailName}}
-var mGetEventSelectorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventSelectorsResponse_TrailARN, &sGetEventSelectorsResponse_EventSelectors, &sGetEventSelectorsResponse_AdvancedEventSelectors}}
-var mGetImportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImportRequest_ImportId}}
-var mGetImportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImportResponse_ImportId, &sGetImportResponse_Destinations, &sGetImportResponse_ImportSource, &sGetImportResponse_StartEventTime, &sGetImportResponse_EndEventTime, &sGetImportResponse_ImportStatus, &sGetImportResponse_CreatedTimestamp, &sGetImportResponse_UpdatedTimestamp, &sGetImportResponse_ImportStatistics}, Hash: &hGetImportResponse}
-var mGetInsightSelectorsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInsightSelectorsRequest_TrailName, &sGetInsightSelectorsRequest_EventDataStore}}
-var mGetInsightSelectorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInsightSelectorsResponse_TrailARN, &sGetInsightSelectorsResponse_InsightSelectors, &sGetInsightSelectorsResponse_EventDataStoreArn, &sGetInsightSelectorsResponse_InsightsDestination}}
-var mGetQueryResultsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultsRequest_EventDataStore, &sGetQueryResultsRequest_QueryId, &sGetQueryResultsRequest_NextToken, &sGetQueryResultsRequest_MaxQueryResults, &sGetQueryResultsRequest_EventDataStoreOwnerAccountId}}
-var mGetQueryResultsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultsResponse_QueryStatus, &sGetQueryResultsResponse_QueryStatistics, &sGetQueryResultsResponse_QueryResultRows, &sGetQueryResultsResponse_NextToken, &sGetQueryResultsResponse_ErrorMessage}}
-var mGetResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyRequest_ResourceArn}}
-var mGetResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyResponse_ResourceArn, &sGetResourcePolicyResponse_ResourcePolicy, &sGetResourcePolicyResponse_DelegatedAdminResourcePolicy}}
-var mGetTrailRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTrailRequest_Name}}
-var mGetTrailResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTrailResponse_Trail}}
-var mGetTrailStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTrailStatusRequest_Name}}
-var mGetTrailStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTrailStatusResponse_IsLogging, &sGetTrailStatusResponse_LatestDeliveryError, &sGetTrailStatusResponse_LatestNotificationError, &sGetTrailStatusResponse_LatestDeliveryTime, &sGetTrailStatusResponse_LatestNotificationTime, &sGetTrailStatusResponse_StartLoggingTime, &sGetTrailStatusResponse_StopLoggingTime, &sGetTrailStatusResponse_LatestCloudWatchLogsDeliveryError, &sGetTrailStatusResponse_LatestCloudWatchLogsDeliveryTime, &sGetTrailStatusResponse_LatestDigestDeliveryTime, &sGetTrailStatusResponse_LatestDigestDeliveryError, &sGetTrailStatusResponse_LatestDeliveryAttemptTime, &sGetTrailStatusResponse_LatestNotificationAttemptTime, &sGetTrailStatusResponse_LatestNotificationAttemptSucceeded, &sGetTrailStatusResponse_LatestDeliveryAttemptSucceeded, &sGetTrailStatusResponse_TimeLoggingStarted, &sGetTrailStatusResponse_TimeLoggingStopped}, Hash: &hGetTrailStatusResponse}
-var mListChannelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelsRequest_MaxResults, &sListChannelsRequest_NextToken}}
-var mListChannelsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelsResponse_Channels, &sListChannelsResponse_NextToken}}
-var mListDashboardsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDashboardsRequest_NamePrefix, &sListDashboardsRequest_Type, &sListDashboardsRequest_NextToken, &sListDashboardsRequest_MaxResults}}
-var mListDashboardsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDashboardsResponse_Dashboards, &sListDashboardsResponse_NextToken}}
-var mListEventDataStoresRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventDataStoresRequest_NextToken, &sListEventDataStoresRequest_MaxResults}}
-var mListEventDataStoresResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventDataStoresResponse_EventDataStores, &sListEventDataStoresResponse_NextToken}}
-var mListImportFailuresRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListImportFailuresRequest_ImportId, &sListImportFailuresRequest_MaxResults, &sListImportFailuresRequest_NextToken}}
-var mListImportFailuresResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListImportFailuresResponse_Failures, &sListImportFailuresResponse_NextToken}}
-var mListImportsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListImportsRequest_MaxResults, &sListImportsRequest_Destination, &sListImportsRequest_ImportStatus, &sListImportsRequest_NextToken}}
-var mListImportsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListImportsResponse_Imports, &sListImportsResponse_NextToken}}
-var mListInsightsDataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListInsightsDataRequest_InsightSource, &sListInsightsDataRequest_DataType, &sListInsightsDataRequest_Dimensions, &sListInsightsDataRequest_StartTime, &sListInsightsDataRequest_EndTime, &sListInsightsDataRequest_MaxResults, &sListInsightsDataRequest_NextToken}}
-var mListInsightsDataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListInsightsDataResponse_Events, &sListInsightsDataResponse_NextToken}}
-var mListInsightsMetricDataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListInsightsMetricDataRequest_TrailName, &sListInsightsMetricDataRequest_EventSource, &sListInsightsMetricDataRequest_EventName, &sListInsightsMetricDataRequest_InsightType, &sListInsightsMetricDataRequest_ErrorCode, &sListInsightsMetricDataRequest_StartTime, &sListInsightsMetricDataRequest_EndTime, &sListInsightsMetricDataRequest_Period, &sListInsightsMetricDataRequest_DataType, &sListInsightsMetricDataRequest_MaxResults, &sListInsightsMetricDataRequest_NextToken}, Hash: &hListInsightsMetricDataRequest}
-var mListInsightsMetricDataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListInsightsMetricDataResponse_TrailARN, &sListInsightsMetricDataResponse_EventSource, &sListInsightsMetricDataResponse_EventName, &sListInsightsMetricDataResponse_InsightType, &sListInsightsMetricDataResponse_ErrorCode, &sListInsightsMetricDataResponse_Timestamps, &sListInsightsMetricDataResponse_Values, &sListInsightsMetricDataResponse_NextToken}}
-var mListPublicKeysRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPublicKeysRequest_StartTime, &sListPublicKeysRequest_EndTime, &sListPublicKeysRequest_NextToken}}
-var mListPublicKeysResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPublicKeysResponse_PublicKeyList, &sListPublicKeysResponse_NextToken}}
-var mListQueriesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListQueriesRequest_EventDataStore, &sListQueriesRequest_NextToken, &sListQueriesRequest_MaxResults, &sListQueriesRequest_StartTime, &sListQueriesRequest_EndTime, &sListQueriesRequest_QueryStatus}}
-var mListQueriesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListQueriesResponse_Queries, &sListQueriesResponse_NextToken}}
-var mListTagsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsRequest_ResourceIdList, &sListTagsRequest_NextToken}}
-var mListTagsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsResponse_ResourceTagList, &sListTagsResponse_NextToken}}
-var mListTrailsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTrailsRequest_NextToken}}
-var mListTrailsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTrailsResponse_Trails, &sListTrailsResponse_NextToken}}
-var mLookupEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sLookupEventsRequest_LookupAttributes, &sLookupEventsRequest_StartTime, &sLookupEventsRequest_EndTime, &sLookupEventsRequest_EventCategory, &sLookupEventsRequest_MaxResults, &sLookupEventsRequest_NextToken}}
-var mLookupEventsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sLookupEventsResponse_Events, &sLookupEventsResponse_NextToken}}
-var mPutEventConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutEventConfigurationRequest_TrailName, &sPutEventConfigurationRequest_EventDataStore, &sPutEventConfigurationRequest_MaxEventSize, &sPutEventConfigurationRequest_ContextKeySelectors, &sPutEventConfigurationRequest_AggregationConfigurations}}
-var mPutEventConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutEventConfigurationResponse_TrailARN, &sPutEventConfigurationResponse_EventDataStoreArn, &sPutEventConfigurationResponse_MaxEventSize, &sPutEventConfigurationResponse_ContextKeySelectors, &sPutEventConfigurationResponse_AggregationConfigurations}}
-var mPutEventSelectorsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutEventSelectorsRequest_TrailName, &sPutEventSelectorsRequest_EventSelectors, &sPutEventSelectorsRequest_AdvancedEventSelectors}}
-var mPutEventSelectorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutEventSelectorsResponse_TrailARN, &sPutEventSelectorsResponse_EventSelectors, &sPutEventSelectorsResponse_AdvancedEventSelectors}}
-var mPutInsightSelectorsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutInsightSelectorsRequest_TrailName, &sPutInsightSelectorsRequest_InsightSelectors, &sPutInsightSelectorsRequest_EventDataStore, &sPutInsightSelectorsRequest_InsightsDestination}}
-var mPutInsightSelectorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutInsightSelectorsResponse_TrailARN, &sPutInsightSelectorsResponse_InsightSelectors, &sPutInsightSelectorsResponse_EventDataStoreArn, &sPutInsightSelectorsResponse_InsightsDestination}}
-var mPutResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyRequest_ResourceArn, &sPutResourcePolicyRequest_ResourcePolicy}}
-var mPutResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyResponse_ResourceArn, &sPutResourcePolicyResponse_ResourcePolicy, &sPutResourcePolicyResponse_DelegatedAdminResourcePolicy}}
-var mRegisterOrganizationDelegatedAdminRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterOrganizationDelegatedAdminRequest_MemberAccountId}}
-var mRemoveTagsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveTagsRequest_ResourceId, &sRemoveTagsRequest_TagsList}}
-var mRestoreEventDataStoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreEventDataStoreRequest_EventDataStore}}
-var mRestoreEventDataStoreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreEventDataStoreResponse_EventDataStoreArn, &sRestoreEventDataStoreResponse_Name, &sRestoreEventDataStoreResponse_Status, &sRestoreEventDataStoreResponse_AdvancedEventSelectors, &sRestoreEventDataStoreResponse_MultiRegionEnabled, &sRestoreEventDataStoreResponse_OrganizationEnabled, &sRestoreEventDataStoreResponse_RetentionPeriod, &sRestoreEventDataStoreResponse_TerminationProtectionEnabled, &sRestoreEventDataStoreResponse_CreatedTimestamp, &sRestoreEventDataStoreResponse_UpdatedTimestamp, &sRestoreEventDataStoreResponse_KmsKeyId, &sRestoreEventDataStoreResponse_BillingMode}, Hash: &hRestoreEventDataStoreResponse}
-var mSearchSampleQueriesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchSampleQueriesRequest_SearchPhrase, &sSearchSampleQueriesRequest_MaxResults, &sSearchSampleQueriesRequest_NextToken}}
-var mSearchSampleQueriesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchSampleQueriesResponse_SearchResults, &sSearchSampleQueriesResponse_NextToken}}
-var mStartDashboardRefreshRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDashboardRefreshRequest_DashboardId, &sStartDashboardRefreshRequest_QueryParameterValues}}
-var mStartDashboardRefreshResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDashboardRefreshResponse_RefreshId}}
-var mStartEventDataStoreIngestionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartEventDataStoreIngestionRequest_EventDataStore}}
-var mStartImportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartImportRequest_Destinations, &sStartImportRequest_ImportSource, &sStartImportRequest_StartEventTime, &sStartImportRequest_EndEventTime, &sStartImportRequest_ImportId}}
-var mStartImportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartImportResponse_ImportId, &sStartImportResponse_Destinations, &sStartImportResponse_ImportSource, &sStartImportResponse_StartEventTime, &sStartImportResponse_EndEventTime, &sStartImportResponse_ImportStatus, &sStartImportResponse_CreatedTimestamp, &sStartImportResponse_UpdatedTimestamp}}
-var mStartLoggingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartLoggingRequest_Name}}
-var mStartQueryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQueryRequest_QueryStatement, &sStartQueryRequest_DeliveryS3Uri, &sStartQueryRequest_QueryAlias, &sStartQueryRequest_QueryParameters, &sStartQueryRequest_EventDataStoreOwnerAccountId}}
-var mStartQueryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQueryResponse_QueryId, &sStartQueryResponse_EventDataStoreOwnerAccountId}}
-var mStopEventDataStoreIngestionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopEventDataStoreIngestionRequest_EventDataStore}}
-var mStopImportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopImportRequest_ImportId}}
-var mStopImportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStopImportResponse_ImportId, &sStopImportResponse_ImportSource, &sStopImportResponse_Destinations, &sStopImportResponse_ImportStatus, &sStopImportResponse_CreatedTimestamp, &sStopImportResponse_UpdatedTimestamp, &sStopImportResponse_StartEventTime, &sStopImportResponse_EndEventTime, &sStopImportResponse_ImportStatistics}, Hash: &hStopImportResponse}
-var mStopLoggingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopLoggingRequest_Name}}
-var mUpdateChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateChannelRequest_Channel, &sUpdateChannelRequest_Destinations, &sUpdateChannelRequest_Name}}
-var mUpdateChannelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateChannelResponse_ChannelArn, &sUpdateChannelResponse_Name, &sUpdateChannelResponse_Source, &sUpdateChannelResponse_Destinations}}
-var mUpdateDashboardRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDashboardRequest_DashboardId, &sUpdateDashboardRequest_Widgets, &sUpdateDashboardRequest_RefreshSchedule, &sUpdateDashboardRequest_TerminationProtectionEnabled}}
-var mUpdateDashboardResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDashboardResponse_DashboardArn, &sUpdateDashboardResponse_Name, &sUpdateDashboardResponse_Type, &sUpdateDashboardResponse_Widgets, &sUpdateDashboardResponse_RefreshSchedule, &sUpdateDashboardResponse_TerminationProtectionEnabled, &sUpdateDashboardResponse_CreatedTimestamp, &sUpdateDashboardResponse_UpdatedTimestamp}}
-var mUpdateEventDataStoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEventDataStoreRequest_EventDataStore, &sUpdateEventDataStoreRequest_Name, &sUpdateEventDataStoreRequest_AdvancedEventSelectors, &sUpdateEventDataStoreRequest_MultiRegionEnabled, &sUpdateEventDataStoreRequest_OrganizationEnabled, &sUpdateEventDataStoreRequest_RetentionPeriod, &sUpdateEventDataStoreRequest_TerminationProtectionEnabled, &sUpdateEventDataStoreRequest_KmsKeyId, &sUpdateEventDataStoreRequest_BillingMode}, Hash: &hUpdateEventDataStoreRequest}
-var mUpdateEventDataStoreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEventDataStoreResponse_EventDataStoreArn, &sUpdateEventDataStoreResponse_Name, &sUpdateEventDataStoreResponse_Status, &sUpdateEventDataStoreResponse_AdvancedEventSelectors, &sUpdateEventDataStoreResponse_MultiRegionEnabled, &sUpdateEventDataStoreResponse_OrganizationEnabled, &sUpdateEventDataStoreResponse_RetentionPeriod, &sUpdateEventDataStoreResponse_TerminationProtectionEnabled, &sUpdateEventDataStoreResponse_CreatedTimestamp, &sUpdateEventDataStoreResponse_UpdatedTimestamp, &sUpdateEventDataStoreResponse_KmsKeyId, &sUpdateEventDataStoreResponse_BillingMode, &sUpdateEventDataStoreResponse_FederationStatus, &sUpdateEventDataStoreResponse_FederationRoleArn}, Hash: &hUpdateEventDataStoreResponse}
-var mUpdateTrailRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTrailRequest_Name, &sUpdateTrailRequest_S3BucketName, &sUpdateTrailRequest_S3KeyPrefix, &sUpdateTrailRequest_SnsTopicName, &sUpdateTrailRequest_IncludeGlobalServiceEvents, &sUpdateTrailRequest_IsMultiRegionTrail, &sUpdateTrailRequest_EnableLogFileValidation, &sUpdateTrailRequest_CloudWatchLogsLogGroupArn, &sUpdateTrailRequest_CloudWatchLogsRoleArn, &sUpdateTrailRequest_KmsKeyId, &sUpdateTrailRequest_IsOrganizationTrail, &sUpdateTrailRequest_RecursiveLogging}, Hash: &hUpdateTrailRequest}
-var mUpdateTrailResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTrailResponse_Name, &sUpdateTrailResponse_S3BucketName, &sUpdateTrailResponse_S3KeyPrefix, &sUpdateTrailResponse_SnsTopicName, &sUpdateTrailResponse_SnsTopicARN, &sUpdateTrailResponse_IncludeGlobalServiceEvents, &sUpdateTrailResponse_IsMultiRegionTrail, &sUpdateTrailResponse_TrailARN, &sUpdateTrailResponse_LogFileValidationEnabled, &sUpdateTrailResponse_CloudWatchLogsLogGroupArn, &sUpdateTrailResponse_CloudWatchLogsRoleArn, &sUpdateTrailResponse_KmsKeyId, &sUpdateTrailResponse_IsOrganizationTrail, &sUpdateTrailResponse_RecursiveLogging}, Hash: &hUpdateTrailResponse}
+var mrhKV = l(&sxSnA)
+var mLHxQ = l(&sj5PK)
+var m48E3 = l(&s8Nom)
+var mQ2kD = l(&slroN)
+var mv4Wa = l(&scsrJ)
+var mJ7v1 = l(&s5Lm0, &ssPtV)
+var m34QP = l(&sE71e)
+var ml50F = l(&sKrlU, &sv4Gf, &sr51M, &sKZ6j, &sboLG, &s4WuC, &srSqA)
+var m3KXs = l(&setqS)
+var m4iL9 = l(&sNQi6, &sQsm9)
+var mOwrr = l(&sBxpu)
+var mOH27 = l(&sfEW1, &sgjDg)
+var mAadc = l(&sKBAo)
+var mmc8J = l(&sTQk3, &sWyfU)
+var mvt5O = l(&sMTPe)
+var mKVnk = l(&s8mZV)
+var mXNu3 = l(&s4AiO)
+var m2BhO = l(&s7AIT)
+var m3Uiw = l(&s2QJT)
+var mR0QY = l(&sBnMm)
+var mPLRV = l(&siKxl)
+var mlXX0 = l(&sD5sh)
+var mu3f3 = l(&slnOM)
+var mF3FM = l(&sfuCL)
+var mXhbY = l(&sBycr)
+var mrXRE = l(&sNc7w)
+var mbHyk = l(&sKHTZ, &sqIao)
+var mW1fE = l(&srNkT)
+var mzFSA = l(&sAIq5, &smEk1)
+var mUjX6 = l(&sl0tg)
+var mXE9F = l(&swyVV, &s0lRX, &saz0h, &snfl3, &srUri)
+var mlq15 = l(&shFff, &st60n)
+var mP390 = l(&sokPg, &sSawO)
+var mgdK1 = l(&sMMGy)
+var mxrrI = l(&sFOaN)
+var mgcIJ = l(&syesi)
+var mFh5V = lh(&hFh5V, &sEODp, &sZtUv, &sZuZ6, &sPhsI, &sDIAZ, &sqYub, &sqrYw, &s4eYh, &s0hLH)
+var mQg6S = l(&slL51, &sJaz9)
+var mvQwI = l(&sQt4g)
+var mMNds = l(&s5Udl, &suvzA)
+var mo44t = lh(&ho44t, &shjFq, &sCJra, &set4c, &szrZM, &sj4qB, &s5skQ, &sAK4h, &snMmE, &sVNZE)
+var mcwRW = l(&sWUoK)
+var mvYUb = l(&s9pHP)
+var mEMJG = lh(&hEMJG, &s3SUq, &sYjfr, &s8MLT, &saoF4, &sqvqK, &s4mk6, &s5clW, &sBRGZ, &shpwV, &sN2HK)
+var mOqLV = l(&sd8Hc)
+var mzeZg = l(&s6yXq)
+var meAMz = l(&sAOq4)
+var m9wLq = l(&sk6OR)
+var mYeY3 = l(&slECI)
+var mjEbH = l(&slgHM)
+var mWaQt = l(&siJ7V)
+var mCWh9 = l(&s2Clw)
+var mOr1h = l(&sKeOb, &s6Edm, &s7x0T, &sILgG, &s5Giv, &sRntl)
+var maGjz = l(&sIIrM)
+var mCWrq = l(&svDak, &sBpFN, &s2GBo, &s3Lep)
+var mhIFe = l(&symE4)
+var m7GQB = l(&sNrAO)
+var mI0O8 = l(&sNq04)
+var mM2b1 = l(&sRtIR, &sXlNj, &sfiI3, &sUVtH)
+var mqWnK = l(&s0Lje)
+var mjydg = l(&sJGeO)
+var mxazm = l(&sqeGT)
+var mvAbs = l(&sz9Cl, &s6OW4, &sRk3X, &s3TkQ, &smqU3)
+var mkzZ4 = l(&ssYeK, &sK3a3, &sUdk3)
+var mCnxf = l(&sflzm)
+var mo83m = l(&s6sFw)
+var mM7li = l(&sqRr8, &syf1L, &ssdOp, &scyZr, &sUzr4)
+var m9eQZ = l(&sWjP2)
+var mNbOA = l(&sx25c, &sLQu8, &sR0SY, &sNGyB, &s8e19)
+var mXKqz = l(&sl6bg, &sXJof, &sIAyZ, &sbt0o, &swKfv)
+var mGsAM = l(&s97sl)
+var mwvKN = l(&slwZL)
+var mSLx2 = l(&sZCL5, &sKcQe, &s6W7u, &sTsue, &scALY)
+var m8OFZ = l(&sr5vY)
+var mIqfU = l(&ssAuP, &sTmzm)
+var mhDq7 = l(&sBZaq)
+var mukzL = l(&s5Sll, &sQqu0)
+var mb9Fk = l(&s3dJS)
+var mryLN = l(&sh47N, &sSQWm)
+var mKMrD = l(&svGW5)
+var mHZav = l(&sqs3o)
+var m2AQS = l(&sd64e)
+var mhmEN = l(&sLaS8)
+var mwySf = l(&srFHs)
+var mQSyU = l(&sk9Hf)
+var m2aSc = l(&svTiR)
+var mV2g0 = l(&si3i0)
+var m23JF = l(&sCyE7)
+var mXlpZ = l(&sL5zT)
+var mAt1O = l(&s3BsZ)
+var mBewp = l(&sowGd)
+var mnNOn = l(&s3w54)
+var m8NEK = l(&soFCs)
+var mhxeT = l(&szeZY)
+var mQtfx = l(&suJuk)
+var myXGc = l(&s95SS)
+var mZoX7 = l(&sVnx0)
+var m5b4x = l(&sWWNk)
+var mkXOq = l(&stxQy)
+var mYGNY = l(&slPnG)
+var m5dxr = l(&sHi7Z)
+var mn0CC = l(&sPTNp)
+var mX8SK = l(&st142)
+var mJucS = l(&sXD5k)
+var mrzif = l(&s9OzK)
+var mg9DR = l(&slisS)
+var m9LOS = l(&slfC1)
+var mqbbC = l(&s2W7U)
+var mzIee = l(&sxPke)
+var mrXXY = l(&s93lf)
+var mJfdc = l(&sY96k)
+var mekBj = l(&sN5k7)
+var m9ZaU = l(&sUbnm)
+var m0Dho = l(&snCo9, &sqf94, &s8INi)
+var mx11G = l(&sKFhU, &s0EL5)
+var m9J8B = l(&syeBL)
+var mQkpD = l(&s7ZAv, &sTKj8)
+var mErwH = l(&sy8Vz, &sKCUN, &sQ7i4, &slYwL, &sVc3N, &sY5qq, &s2DHJ, &sHKHJ)
+var mudXa = l(&sfEoD)
+var m0qEm = l(&sxaoq)
+var mNHBi = l(&sRcA1, &sQ7Gd)
+var mGKa8 = l(&sk6f3)
+var mSBNV = l(&sBcd9)
+var maTCM = l(&sXl43)
+var mhrUT = l(&sVlh5)
+var mKGPL = l(&sv2kJ)
+var m2kLy = l(&ssKRy)
+var mDK0o = l(&sRvDj)
+var m8Nrp = l(&smmiv)
+var maQ3x = l(&snIbI)
+var miDS4 = l(&sSB7R, &snev2)
+var me0w1 = l(&sEmUs)
+var mnsC8 = l(&s6hM4, &s0beO, &sq0BN, &spFDk)
+var mKcy9 = l(&srTaK)
+var m7DV8 = l(&ss8o0)
+var mQimr = l(&sbjKV, &sfSiJ, &sO315)
+var mi9iI = l(&saTEc)
+var mOhIR = l(&su7eo)
+var mx05i = l(&sTIUT, &sZGX8)
+var mPD8Q = l(&sdkN9, &sz9rH)
+var m7ZON = l(&smOU1)
+var mDI9v = l(&szqjl)
+var mLEY0 = l(&sSS1V, &sUlhu, &s76ky)
+var mK29k = l(&sSwYC, &sTjWu, &sVvck, &sSTBH, &sFtSA)
+var mycBs = l(&sK81P, &sb4bk, &su9Zp, &s2KFK, &seyeR, &srZ9E)
+var mtc1U = l(&s9Pu8, &sOPEH, &saN9P)
+var m5P4D = l(&sTezJ, &s771W, &s6H9I)
+var mYygY = l(&sD0lI, &sCzTx)
+var myaRH = l(&sRy2v, &sVPoc)
+var mQ2pW = l(&sXQ87, &sIAZW)
+var mJ5PW = l(&sjPiw, &s6nMn, &sfYCv)
+var mddKw = l(&ssGOs)
+var mUqyo = l(&svKMl, &s5xCS)
+var mBwkj = l(&siAfb)
+var mIKFQ = l(&sq6S6)
+var mnbaC = l(&sDzJt)
+var mvunP = l(&sYgrR)
+var mt8G6 = l(&sRUI0)
+var mjQnI = l(&s8ibU)
+var mNQTa = l(&swynH, &sw8YO)
+var m4ga3 = l(&sJsNj)
+var mzKb5 = l(&sPa8L)
+var mFgMP = l(&sUPgC)
+var mThqQ = l(&sjkZb, &sz1t4, &saxrK)
+var mEPsf = l(&sjA39, &stJYJ, &sIqkh, &sfhiZ)
+var m9npg = l(&sNrLL)
+var m0a0b = l(&sCqnO)
+var mI9rm = l(&sQjnb, &s4SEz)
+var mOhpG = l(&s2VFj)
+var myNUK = l(&s8B7l, &sCb15)
+var m40B7 = l(&stmIz, &sevSQ)
+var mX4rt = l(&snwdO)
+var morst = l(&sDXoN)
+var mRpiC = l(&saMtm, &stUPY, &smazL)
+var mIR59 = l(&sJd4L)
+var mOkKV = l(&smGb8)
+var mtfZq = l(&sFicw)
+var mILKi = lh(&hILKi, &sv4hY, &s4CfL, &sxXQw, &snTJ6, &s31yy, &ssilE, &sGR3v, &sNTWg, &sIX6N, &sfo6U, &s5uuy, &s7cCD, &sTwZC, &sCYuC, &sc0C0, &sYqq3, &szmed)
+var mLVAq = l(&snp1I)
+var m2nyn = l(&s5Umh, &siU0L, &sR03Y)
+var mnat9 = l(&sGIaR)
+var m2F4H = l(&sGkUs)
+var mBdSf = l(&shiFg)
+var melOQ = l(&suyNA)
+var mgww3 = l(&se2yc)
+var m3d0L = l(&sZybw, &sHKCQ)
+var m1xfn = l(&seG7V)
+var mFiVw = l(&sSANT, &skzXM)
+var mZ4w0 = l(&sOcEo, &s0dST, &sizNT, &sugPB)
+var myGHP = l(&stEKv)
+var mWLDu = l(&s4X9U, &sYLb8)
+var mSlD8 = l(&sWaGs, &sSK6d, &sVgVV)
+var mIZVb = l(&snzSa, &sVLwB, &sbusO)
+var mWkiP = l(&s5bsP, &srQSe, &sR3uu, &sYduS)
+var mZHE2 = l(&sXjvm, &stJ9I, &syFdK, &sPKWU, &sX0BS)
+var maYGQ = l(&smNlD, &srTLZ, &s1tyz, &sA28b, &sk9dX)
+var mAT5h = l(&s1N0q, &sIDRG, &sN1gu, &sec9T, &si6Ed, &s6utP, &sBkKu)
+var mBuIR = lh(&hBuIR, &sA8ej, &sdIvx, &sWq18, &sZQXV, &sCGth, &sbiaB, &sD0Oj, &sFkJv, &sKVx0, &sQiPI)
+var meBVZ = lh(&heBVZ, &sFmW4, &s76h3, &sEDbn, &sd5cP, &sHvBD, &s6jYg, &saxaY, &sU0s1, &sEVST, &sShhN, &sfz9k, &s2w7a, &stdNN)
+var mScTH = lh(&hScTH, &sePLj, &srnl0, &silyU, &sB8VP, &s7J7A, &snidu, &s3CfN, &saort, &sOlai, &sw3jI, &sNj6r, &sJ3DB, &sChqd)
+var mFpi3 = lh(&hFpi3, &sDWVj, &sWnga, &sKNkq, &s91Nr, &sf52X, &sbHMm, &sXNSL, &sK7fY, &sDwnX, &sgLmp, &sICbk, &sSpFm, &sdsmr, &sIleY)
+var mxNKM = l(&sqfKz)
+var mXoUg = l(&spxhC)
+var mbz2O = l(&siwvD)
+var mgsIJ = l(&shmXI)
+var maSGu = l(&s4Tar)
+var mgKXW = l(&sUkXZ)
+var myu1b = l(&sITc0, &sILs7, &snvKg, &sWheM, &sDeUJ)
+var mUMMK = lh(&hUMMK, &soElA, &sxhQQ, &sATIH, &snCnp, &saReF, &shSdH, &sJ3D5, &swjtE, &sPjRX)
+var mcq6r = l(&sJAS0, &scK11)
+var mEHCS = l(&sO7Xx)
+var mgRp2 = l(&sBnaP)
+var mgND6 = l(&sdw91, &sigkA)
+var mblqL = l(&slgde, &sOUxe)
+var mEQjn = l(&s3x2m, &sAsfv, &sVVga)
+var mSI0P = l(&sgkA2, &s1eHk)
+var mSxoj = l(&sRj5E, &sHscQ, &sHhXc)
+var m3aIK = l(&sTIKx)
+var mzkv4 = l(&s9Pp2, &sqouL, &sa4vh, &soL03, &s6NT7, &sEls9)
+var maH0L = l(&sshr6)
+var mvmNN = lh(&hvmNN, &so6TB, &sFLC1, &sANCI, &sVONn, &sZhAU, &sPSpB, &spprc, &sSh4P, &sXMX1, &scRzp)
+var maDgQ = l(&simRF, &sqsqe)
+var mPvDu = l(&scaMr, &sKtio, &sMYSO, &sY4Xe, &swxgh)
+var m4u5C = l(&shzb9)
+var ml2QK = lh(&hl2QK, &sF8Tv, &s86oU, &sbown, &sxs7p, &skrBw, &sEjiF, &sFMLJ, &s60FC, &slCfJ, &sumDz, &sU4BA, &s3xQd, &saOEB, &shyGE, &sNeni)
+var m5Dxw = l(&sfvuw)
+var mBIA4 = l(&s79Zv, &sdtrM, &s2nFq)
+var mfhgM = l(&s4YWg)
+var mFwQf = lh(&hFwQf, &sM2Ui, &sZBaQ, &sqF1C, &sAXye, &swq48, &suDUs, &sPUfQ, &sstOX, &sMJEI)
+var m29Ag = l(&sj1yk, &s9v91)
+var m0qvX = l(&srQ8m, &sA6tB, &ssMYM, &sx5VV)
+var m6VIo = l(&sRbLP, &s9mAw, &syda3, &sRGr0, &sKTNz)
+var mHedQ = l(&sRRCC, &sChZV, &sljee, &sLPvV, &sry85)
+var mibBv = l(&sscNp)
+var mPhhM = l(&sqa0C, &sN3WN, &sm0Gi)
+var mZuB4 = l(&ssrMx)
+var mSl9N = l(&swTSN)
+var mnrXc = l(&shSQ0)
+var mmjC3 = lh(&hmjC3, &sbiUZ, &sKVqQ, &seUc8, &sACB6, &sSRaC, &svHHa, &sTld6, &sxpjk, &sODzK, &sRvIe, &stLi3, &sZSmY, &s9wxM, &s6wiH, &siAFU, &snmvp, &sn4aA)
+var mtQWf = l(&ssb5f, &sbaQs)
+var mzPjx = l(&sBayB, &sFW94)
+var mOizm = l(&sMbeC, &sVNeE, &sGB0C, &s175w)
+var mtE2c = l(&skDIl, &sIllh)
+var meQT0 = l(&sqOav, &sgjr0)
+var monSc = l(&sN8C8, &sUB3D)
+var mfSys = l(&sEEtL, &sLGbI, &shdn0)
+var md5eV = l(&skH2M, &sBYI4)
+var mUiqF = l(&sdaVv, &s57Dq, &shru4, &srl1d)
+var mIH2f = l(&s0vma, &sTiiO)
+var mbUNH = l(&smKbu, &sHUjm, &scmqB, &sx63U, &suszD, &s6OcE, &sl0Lc)
+var mrv3l = l(&sxram, &skA5e)
+var mKqcu = lh(&hKqcu, &szH2N, &sGb6z, &si7VM, &sKGQx, &scFMh, &sr0SH, &sgHUu, &si4mp, &sNEu7, &sb2PO, &sHCvr)
+var mSZym = l(&sQKzP, &s0dRA, &sdTRq, &sZmSj, &sRprv, &scw4a, &s8Wir, &sNVUB)
+var mJrnl = l(&ssecU, &sJs8I, &shMtK)
+var mcVdT = l(&sVLPw, &s2pYk)
+var mCIsD = l(&sOYZi, &s7S7Z, &srjxP, &sIWtl, &s9MOq, &sZbiT)
+var mWeib = l(&sa5N9, &sWzlo)
+var mpODk = l(&s4Nil, &sfXaP)
+var mxbUj = l(&sgQv7, &sRFbF)
+var m0rmE = l(&s8p37)
+var mcmcM = l(&sWe99, &s2vp5)
+var mBj3B = l(&sVETf, &sfKUA, &sRrpj, &sWMT2, &s76Ht, &sPP1I)
+var mVJVJ = l(&s1kcz, &sZhSY)
+var mt7gj = l(&sJLAy, &sr4sS, &s4I3U, &skyFG, &sdWhK)
+var m5jos = l(&stYoy, &sOYZP, &srATn, &s3V7g, &sonwk)
+var mr8tf = l(&szoJ8, &smedQ, &sqE9U)
+var mEWSV = l(&ssH0n, &s4vbZ, &sjsj6)
+var mdjlM = l(&sFXH6, &sGTTk, &sUnds, &s2JJL)
+var mDub7 = l(&sAHmt, &sxLwB, &scJZC, &sVn2M)
+var mhSGw = l(&sInC0, &s8w9t)
+var mV188 = l(&sI1am, &sUyVm, &supW5)
+var mo2E7 = l(&smgsx)
+var mzi64 = l(&sL7pa, &sUANc)
+var mMKCE = l(&sX3Dt)
+var m5rCg = lh(&h5rCg, &sGoUZ, &sLBkh, &sV928, &syq4u, &ss85M, &snXDI, &sbIxX, &sM6uV, &s9axf, &s5uZG, &sgbhp, &sLzbG)
+var mmsn0 = l(&sXWZL, &sCDXf, &s62kB)
+var mRsUE = l(&sFpJl, &sFz3p)
+var mbL7n = l(&scu6y, &setAU)
+var mI20X = l(&sFt3D)
+var mKVSz = l(&sZlE2)
+var mGWc3 = l(&sdbku, &scG5s, &sWGld, &sdJWA, &sCAVC)
+var mnkm8 = l(&sJ2t5, &su4N3, &sp8Uw, &s2Yb7, &sPjNA, &sTzqf, &s4bcZ, &smDtH)
+var mcBok = l(&skm6d)
+var mjYnx = l(&s5HmA, &sGWbr, &spGNY, &sdaX1, &s7sRD)
+var mrND3 = l(&sleVu, &sC7hB)
+var mIaeA = l(&sEsm0)
+var m0bPn = l(&sbmEV)
+var mk8xe = lh(&hk8xe, &sreNl, &sMNiW, &s1ZQf, &s1LFw, &s4O1y, &sbFV9, &sezHQ, &sR6cq, &sN68K)
+var m5BVe = l(&sj5RT)
+var m3XIt = l(&sxzqh, &sWDsu, &sRGbq)
+var m17Dc = l(&sitxG, &soedX, &sfJbE, &sd8Iy)
+var mJwdr = l(&sDmTy, &s77wz, &s19wf, &s5U0W)
+var mC6th = l(&shhIo, &saQJC, &sZmVx, &s6vNf, &sBDJa, &suidt, &sa6Zx, &s41sX)
+var mHlOf = lh(&hHlOf, &st7BL, &s5Pyb, &s5Gv9, &sFz7R, &sXb0r, &sIttp, &s1WfD, &s2k9k, &srvCw)
+var mLjjL = lh(&hLjjL, &s1imn, &sztEF, &seQ7m, &sLL7S, &sfYi4, &sz94o, &serzQ, &sKXkU, &swqXG, &ssWxc, &sTrPe, &sgDHJ, &sjtMK, &sa10i)
+var mRcbx = lh(&hRcbx, &sQIq7, &sjajY, &ss8ua, &sH8NO, &soQ3m, &svoGE, &sCiJ2, &swePe, &sZuVP, &smRWQ, &sfORI, &ss7qG)
+var meSuF = lh(&heSuF, &sTajS, &sdjkR, &s7Cif, &spiG8, &s4VwI, &sdPKB, &sCNQS, &sSzTV, &sLL2o, &siXO1, &se3TE, &s2hRh, &sDTnc, &s4UOk)
 
-var hDeliveryStatus = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hFh5V = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 8, 4, 0, 0, 0, 5, 0, 0, 6, 0, 0, 0, 0, 0, 2, 0, 9,
 	0, 0, 7, 0, 0, 1, 0, 3,
 }}
-var hEvent = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var ho44t = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 6, 0, 2, 0, 0, 0, 0, 1, 9, 4, 0, 0, 7, 0, 3, 8, 5, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hEventDataStore = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var hEMJG = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 6, 0, 2, 0, 0, 0, 8, 9, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0,
 	0, 0, 4, 3, 1, 0, 0, 5,
 }}
-var hTrail = smithy.MemberHash{Seed: 22, Slots: []uint16{
+var hILKi = smithy.MemberHash{Seed: 22, Slots: []uint16{
 	0, 5, 0, 0, 0, 0, 0, 0, 0, 3, 0, 11, 0, 0, 0, 0, 10, 8, 0, 15, 0, 9, 6, 0,
 	0, 0, 0, 17, 2, 0, 0, 0, 0, 0, 7, 1, 14, 0, 0, 0, 0, 0, 13, 0, 4, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 12, 16, 0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hCreateEventDataStoreRequest = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hBuIR = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 8, 0, 0, 0, 3, 0, 1, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 2, 0, 4, 0, 7,
 	0, 0, 0, 6, 5, 0, 9, 0,
 }}
-var hCreateEventDataStoreResponse = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var heBVZ = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 5, 0, 2, 0, 12, 0, 7, 10, 0, 0, 0, 6, 0, 0, 0, 13, 0, 0, 11, 0, 9, 0, 0,
 	0, 0, 3, 8, 1, 0, 0, 4,
 }}
-var hCreateTrailRequest = smithy.MemberHash{Seed: 102, Slots: []uint16{
+var hScTH = smithy.MemberHash{Seed: 102, Slots: []uint16{
 	12, 2, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0, 7, 0, 11, 0, 5, 6, 0, 13, 0, 0, 0, 8,
 	0, 4, 0, 9, 10, 0, 0, 0,
 }}
-var hCreateTrailResponse = smithy.MemberHash{Seed: 45, Slots: []uint16{
+var hFpi3 = smithy.MemberHash{Seed: 45, Slots: []uint16{
 	5, 0, 0, 4, 0, 6, 11, 0, 13, 9, 3, 10, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0,
 	12, 0, 2, 14, 0, 1, 0, 7,
 }}
-var hDescribeQueryResponse = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hUMMK = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 9, 8, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
 	3, 0, 7, 6, 4, 0, 0, 2,
 }}
-var hGetDashboardResponse = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hvmNN = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 4, 7, 0, 2, 0, 0, 0, 5, 0, 0, 0, 9, 0, 8, 1, 0,
 	3, 0, 0, 10, 0, 0, 6, 0,
 }}
-var hGetEventDataStoreResponse = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hl2QK = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 0, 4, 0, 0, 0, 0, 12, 0, 10, 0, 2, 6, 5, 14, 0, 0, 0, 15, 0, 9, 0, 7, 1,
 	0, 0, 13, 0, 3, 11, 0, 8,
 }}
-var hGetImportResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hFwQf = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	6, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 9, 0, 0, 0, 5, 0, 0, 7,
 	0, 0, 3, 0, 0, 0, 4, 0,
 }}
-var hGetTrailStatusResponse = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hmjC3 = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 1, 15, 0, 2, 0, 16, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 11,
 	9, 0, 0, 0, 12, 0, 0, 14, 5, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 4, 0, 0, 8,
 	0, 0, 0, 0, 6, 0, 10, 0, 0, 0, 0, 13, 0, 0, 0, 17,
 }}
-var hListInsightsMetricDataRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hKqcu = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 2, 1, 3, 6, 9, 0, 7, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 8, 0,
 	10, 0, 0, 11, 0, 0, 0, 4,
 }}
-var hRestoreEventDataStoreResponse = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var h5rCg = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 5, 0, 2, 0, 11, 0, 7, 9, 0, 0, 0, 6, 0, 0, 0, 12, 0, 0, 10, 0, 0, 0, 0,
 	0, 0, 3, 8, 1, 0, 0, 4,
 }}
-var hStopImportResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hk8xe = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	4, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 0, 9, 0, 0, 0, 8, 0, 0, 5,
 	0, 0, 2, 0, 0, 0, 7, 0,
 }}
-var hUpdateEventDataStoreRequest = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hHlOf = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 2, 0, 0, 3, 6, 0, 0, 0, 0, 0, 0, 8, 9, 5, 0, 7, 4, 0, 0, 0,
 	0, 1, 0, 0, 0, 0, 0, 0,
 }}
-var hUpdateEventDataStoreResponse = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hLjjL = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 0, 4, 0, 0, 0, 0, 12, 0, 10, 0, 2, 6, 5, 14, 0, 0, 0, 0, 0, 9, 0, 7, 1,
 	0, 0, 13, 0, 3, 11, 0, 8,
 }}
-var hUpdateTrailRequest = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hRcbx = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 0, 8, 1, 0, 12, 7, 6, 0, 11, 5, 9, 0, 3, 4, 0, 0, 0, 0, 0, 10, 0, 0, 0,
 	0, 2, 0, 0, 0, 0, 0, 0,
 }}
-var hUpdateTrailResponse = smithy.MemberHash{Seed: 45, Slots: []uint16{
+var heSuF = smithy.MemberHash{Seed: 45, Slots: []uint16{
 	5, 0, 0, 4, 0, 6, 11, 0, 13, 9, 3, 10, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0,
 	12, 0, 2, 14, 0, 1, 0, 7,
 }}
 
-var sAddTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTags, Type: smithy.ShapeTypeOperation, Ext: &eAddTags})
-var sCancelQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelQuery, Type: smithy.ShapeTypeOperation, Ext: &eCancelQuery})
-var sCreateChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannel, Type: smithy.ShapeTypeOperation, Ext: &eCreateChannel})
-var sCreateDashboard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDashboard, Type: smithy.ShapeTypeOperation, Ext: &eCreateDashboard})
-var sCreateEventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventDataStore, Type: smithy.ShapeTypeOperation, Ext: &eCreateEventDataStore})
-var sCreateTrail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrail, Type: smithy.ShapeTypeOperation, Ext: &eCreateTrail})
-var sDeleteChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChannel, Type: smithy.ShapeTypeOperation, Ext: &eDeleteChannel})
-var sDeleteDashboard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDashboard, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDashboard})
-var sDeleteEventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventDataStore, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEventDataStore})
-var sDeleteResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResourcePolicy})
-var sDeleteTrail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTrail, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTrail})
-var sDeregisterOrganizationDelegatedAdmin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterOrganizationDelegatedAdmin, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterOrganizationDelegatedAdmin})
-var sDescribeQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeQuery, Type: smithy.ShapeTypeOperation, Ext: &eDescribeQuery})
-var sDescribeTrails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrails, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTrails})
-var sDisableFederation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableFederation, Type: smithy.ShapeTypeOperation, Ext: &eDisableFederation})
-var sEnableFederation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableFederation, Type: smithy.ShapeTypeOperation, Ext: &eEnableFederation})
-var sGenerateQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateQuery, Type: smithy.ShapeTypeOperation, Ext: &eGenerateQuery})
-var sGetChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannel, Type: smithy.ShapeTypeOperation, Ext: &eGetChannel})
-var sGetDashboard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDashboard, Type: smithy.ShapeTypeOperation, Ext: &eGetDashboard})
-var sGetEventConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eGetEventConfiguration})
-var sGetEventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventDataStore, Type: smithy.ShapeTypeOperation, Ext: &eGetEventDataStore})
-var sGetEventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventSelectors, Type: smithy.ShapeTypeOperation, Ext: &eGetEventSelectors})
-var sGetImport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImport, Type: smithy.ShapeTypeOperation, Ext: &eGetImport})
-var sGetInsightSelectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInsightSelectors, Type: smithy.ShapeTypeOperation, Ext: &eGetInsightSelectors})
-var sGetQueryResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResults, Type: smithy.ShapeTypeOperation, Ext: &eGetQueryResults})
-var sGetResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetResourcePolicy})
-var sGetTrail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTrail, Type: smithy.ShapeTypeOperation, Ext: &eGetTrail})
-var sGetTrailStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTrailStatus, Type: smithy.ShapeTypeOperation, Ext: &eGetTrailStatus})
-var sListChannels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannels, Type: smithy.ShapeTypeOperation, Ext: &eListChannels})
-var sListDashboards = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDashboards, Type: smithy.ShapeTypeOperation, Ext: &eListDashboards})
-var sListEventDataStores = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventDataStores, Type: smithy.ShapeTypeOperation, Ext: &eListEventDataStores})
-var sListImportFailures = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImportFailures, Type: smithy.ShapeTypeOperation, Ext: &eListImportFailures})
-var sListImports = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImports, Type: smithy.ShapeTypeOperation, Ext: &eListImports})
-var sListInsightsData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInsightsData, Type: smithy.ShapeTypeOperation, Ext: &eListInsightsData})
-var sListInsightsMetricData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInsightsMetricData, Type: smithy.ShapeTypeOperation, Ext: &eListInsightsMetricData})
-var sListPublicKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPublicKeys, Type: smithy.ShapeTypeOperation, Ext: &eListPublicKeys})
-var sListQueries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQueries, Type: smithy.ShapeTypeOperation, Ext: &eListQueries})
-var sListTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTags, Type: smithy.ShapeTypeOperation, Ext: &eListTags})
-var sListTrails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrails, Type: smithy.ShapeTypeOperation, Ext: &eListTrails})
-var sLookupEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLookupEvents, Type: smithy.ShapeTypeOperation, Ext: &eLookupEvents})
-var sPutEventConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEventConfiguration, Type: smithy.ShapeTypeOperation, Ext: &ePutEventConfiguration})
-var sPutEventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEventSelectors, Type: smithy.ShapeTypeOperation, Ext: &ePutEventSelectors})
-var sPutInsightSelectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInsightSelectors, Type: smithy.ShapeTypeOperation, Ext: &ePutInsightSelectors})
-var sPutResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutResourcePolicy})
-var sRegisterOrganizationDelegatedAdmin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterOrganizationDelegatedAdmin, Type: smithy.ShapeTypeOperation, Ext: &eRegisterOrganizationDelegatedAdmin})
-var sRemoveTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTags, Type: smithy.ShapeTypeOperation, Ext: &eRemoveTags})
-var sRestoreEventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreEventDataStore, Type: smithy.ShapeTypeOperation, Ext: &eRestoreEventDataStore})
-var sSearchSampleQueries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSampleQueries, Type: smithy.ShapeTypeOperation, Ext: &eSearchSampleQueries})
-var sStartDashboardRefresh = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDashboardRefresh, Type: smithy.ShapeTypeOperation, Ext: &eStartDashboardRefresh})
-var sStartEventDataStoreIngestion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartEventDataStoreIngestion, Type: smithy.ShapeTypeOperation, Ext: &eStartEventDataStoreIngestion})
-var sStartImport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartImport, Type: smithy.ShapeTypeOperation, Ext: &eStartImport})
-var sStartLogging = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartLogging, Type: smithy.ShapeTypeOperation, Ext: &eStartLogging})
-var sStartQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQuery, Type: smithy.ShapeTypeOperation, Ext: &eStartQuery})
-var sStopEventDataStoreIngestion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopEventDataStoreIngestion, Type: smithy.ShapeTypeOperation, Ext: &eStopEventDataStoreIngestion})
-var sStopImport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopImport, Type: smithy.ShapeTypeOperation, Ext: &eStopImport})
-var sStopLogging = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopLogging, Type: smithy.ShapeTypeOperation, Ext: &eStopLogging})
-var sUpdateChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannel, Type: smithy.ShapeTypeOperation, Ext: &eUpdateChannel})
-var sUpdateDashboard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDashboard, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDashboard})
-var sUpdateEventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEventDataStore, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEventDataStore})
-var sUpdateTrail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrail, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTrail})
-var s_CloudTrail_20131101 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudTrail_20131101, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_CloudTrail_20131101})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAccountHasOngoingImportException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountHasOngoingImportException, Members: &mAccountHasOngoingImportException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eAccountHasOngoingImportException})
-var sAccountHasOngoingImportException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccountHasOngoingImportException_Message})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var sAccountNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountNotFoundException, Members: &mAccountNotFoundException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eAccountNotFoundException})
-var sAccountNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccountNotFoundException_Message})
-var sAccountNotRegisteredException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountNotRegisteredException, Members: &mAccountNotRegisteredException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eAccountNotRegisteredException})
-var sAccountNotRegisteredException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccountNotRegisteredException_Message})
-var sAccountRegisteredException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountRegisteredException, Members: &mAccountRegisteredException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eAccountRegisteredException})
-var sAccountRegisteredException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccountRegisteredException_Message})
-var sAdvancedEventSelector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdvancedEventSelector, Members: &mAdvancedEventSelector, Type: smithy.ShapeTypeStructure, Ext: &eAdvancedEventSelector})
-var sAdvancedEventSelector_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SelectorName, Type: smithy.ShapeTypeString, Ext: &eAdvancedEventSelector_Name})
-var sAdvancedEventSelector_FieldSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldSelectors", ID: &i_AdvancedFieldSelectors, Members: &m_AdvancedFieldSelectors, Type: smithy.ShapeTypeList, Ext: &eAdvancedEventSelector_FieldSelectors})
-var s_AdvancedEventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdvancedEventSelectors, Members: &m_AdvancedEventSelectors, Type: smithy.ShapeTypeList, Ext: &e_AdvancedEventSelectors})
-var s_AdvancedEventSelectors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAdvancedEventSelector, Members: &mAdvancedEventSelector, Type: smithy.ShapeTypeStructure, Ext: &e_AdvancedEventSelectors_member})
-var sAdvancedFieldSelector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdvancedFieldSelector, Members: &mAdvancedFieldSelector, Type: smithy.ShapeTypeStructure, Ext: &eAdvancedFieldSelector})
-var sAdvancedFieldSelector_Field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Field", ID: &i_SelectorField, Type: smithy.ShapeTypeString, Ext: &eAdvancedFieldSelector_Field})
-var sAdvancedFieldSelector_Equals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Equals", ID: &i_Operator, Members: &m_Operator, Type: smithy.ShapeTypeList, Ext: &eAdvancedFieldSelector_Equals})
-var sAdvancedFieldSelector_StartsWith = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartsWith", ID: &i_Operator, Members: &m_Operator, Type: smithy.ShapeTypeList, Ext: &eAdvancedFieldSelector_StartsWith})
-var sAdvancedFieldSelector_EndsWith = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndsWith", ID: &i_Operator, Members: &m_Operator, Type: smithy.ShapeTypeList, Ext: &eAdvancedFieldSelector_EndsWith})
-var sAdvancedFieldSelector_NotEquals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotEquals", ID: &i_Operator, Members: &m_Operator, Type: smithy.ShapeTypeList, Ext: &eAdvancedFieldSelector_NotEquals})
-var sAdvancedFieldSelector_NotStartsWith = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotStartsWith", ID: &i_Operator, Members: &m_Operator, Type: smithy.ShapeTypeList, Ext: &eAdvancedFieldSelector_NotStartsWith})
-var sAdvancedFieldSelector_NotEndsWith = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotEndsWith", ID: &i_Operator, Members: &m_Operator, Type: smithy.ShapeTypeList, Ext: &eAdvancedFieldSelector_NotEndsWith})
-var s_AdvancedFieldSelectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdvancedFieldSelectors, Members: &m_AdvancedFieldSelectors, Type: smithy.ShapeTypeList, Ext: &e_AdvancedFieldSelectors})
-var s_AdvancedFieldSelectors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAdvancedFieldSelector, Members: &mAdvancedFieldSelector, Type: smithy.ShapeTypeStructure, Ext: &e_AdvancedFieldSelectors_member})
-var sAggregationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAggregationConfiguration, Members: &mAggregationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAggregationConfiguration})
-var sAggregationConfiguration_Templates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Templates", ID: &i_Templates, Members: &m_Templates, Type: smithy.ShapeTypeList, Ext: &eAggregationConfiguration_Templates})
-var sAggregationConfiguration_EventCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventCategory", ID: &iEventCategoryAggregation, Members: &mEventCategoryAggregation, Type: smithy.ShapeTypeEnum, Ext: &eAggregationConfiguration_EventCategory})
-var s_AggregationConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AggregationConfigurations, Members: &m_AggregationConfigurations, Type: smithy.ShapeTypeList, Ext: &e_AggregationConfigurations})
-var s_AggregationConfigurations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAggregationConfiguration, Members: &mAggregationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_AggregationConfigurations_member})
-var sBillingMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBillingMode, Members: &mBillingMode, Type: smithy.ShapeTypeEnum, Ext: &eBillingMode})
-var sBillingMode_EXTENDABLE_RETENTION_PRICING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTENDABLE_RETENTION_PRICING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBillingMode_EXTENDABLE_RETENTION_PRICING})
-var sBillingMode_FIXED_RETENTION_PRICING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIXED_RETENTION_PRICING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBillingMode_FIXED_RETENTION_PRICING})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var s_ByteBuffer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ByteBuffer, Type: smithy.ShapeTypeBlob, Ext: &e_ByteBuffer})
-var sCannotDelegateManagementAccountException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCannotDelegateManagementAccountException, Members: &mCannotDelegateManagementAccountException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eCannotDelegateManagementAccountException})
-var sCannotDelegateManagementAccountException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eCannotDelegateManagementAccountException_Message})
-var sChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannel, Members: &mChannel, Type: smithy.ShapeTypeStructure, Ext: &eChannel})
-var sChannel_ChannelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eChannel_ChannelArn})
-var sChannel_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eChannel_Name})
-var sChannelAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelAlreadyExistsException, Members: &mChannelAlreadyExistsException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eChannelAlreadyExistsException})
-var sChannelAlreadyExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eChannelAlreadyExistsException_Message})
-var s_ChannelArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &e_ChannelArn})
-var sChannelARNInvalidException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelARNInvalidException, Members: &mChannelARNInvalidException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eChannelARNInvalidException})
-var sChannelARNInvalidException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eChannelARNInvalidException_Message})
-var sChannelExistsForEDSException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelExistsForEDSException, Members: &mChannelExistsForEDSException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eChannelExistsForEDSException})
-var sChannelExistsForEDSException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eChannelExistsForEDSException_Message})
-var sChannelMaxLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelMaxLimitExceededException, Members: &mChannelMaxLimitExceededException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eChannelMaxLimitExceededException})
-var sChannelMaxLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eChannelMaxLimitExceededException_Message})
-var s_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &e_ChannelName})
-var sChannelNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelNotFoundException, Members: &mChannelNotFoundException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eChannelNotFoundException})
-var sChannelNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eChannelNotFoundException_Message})
-var s_Channels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Channels, Members: &m_Channels, Type: smithy.ShapeTypeList, Ext: &e_Channels})
-var s_Channels_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChannel, Members: &mChannel, Type: smithy.ShapeTypeStructure, Ext: &e_Channels_member})
-var sCloudTrailAccessNotEnabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudTrailAccessNotEnabledException, Members: &mCloudTrailAccessNotEnabledException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eCloudTrailAccessNotEnabledException})
-var sCloudTrailAccessNotEnabledException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eCloudTrailAccessNotEnabledException_Message})
-var sCloudTrailARNInvalidException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudTrailARNInvalidException, Members: &mCloudTrailARNInvalidException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eCloudTrailARNInvalidException})
-var sCloudTrailARNInvalidException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eCloudTrailARNInvalidException_Message})
-var sCloudTrailInvalidClientTokenIdException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudTrailInvalidClientTokenIdException, Members: &mCloudTrailInvalidClientTokenIdException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eCloudTrailInvalidClientTokenIdException})
-var sCloudTrailInvalidClientTokenIdException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eCloudTrailInvalidClientTokenIdException_Message})
-var sCloudWatchLogsDeliveryUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchLogsDeliveryUnavailableException, Members: &mCloudWatchLogsDeliveryUnavailableException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchLogsDeliveryUnavailableException})
-var sCloudWatchLogsDeliveryUnavailableException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLogsDeliveryUnavailableException_Message})
-var sConcurrentModificationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConcurrentModificationException, Members: &mConcurrentModificationException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eConcurrentModificationException})
-var sConcurrentModificationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConcurrentModificationException_Message})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sContextKeySelector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContextKeySelector, Members: &mContextKeySelector, Type: smithy.ShapeTypeStructure, Ext: &eContextKeySelector})
-var sContextKeySelector_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iType, Members: &mType, Type: smithy.ShapeTypeEnum, Ext: &eContextKeySelector_Type})
-var sContextKeySelector_Equals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Equals", ID: &i_OperatorTargetList, Members: &m_OperatorTargetList, Type: smithy.ShapeTypeList, Ext: &eContextKeySelector_Equals})
-var s_ContextKeySelectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContextKeySelectors, Members: &m_ContextKeySelectors, Type: smithy.ShapeTypeList, Ext: &e_ContextKeySelectors})
-var s_ContextKeySelectors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iContextKeySelector, Members: &mContextKeySelector, Type: smithy.ShapeTypeStructure, Ext: &e_ContextKeySelectors_member})
-var s_DashboardArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DashboardArn, Type: smithy.ShapeTypeString, Ext: &e_DashboardArn})
-var sDashboardDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashboardDetail, Members: &mDashboardDetail, Type: smithy.ShapeTypeStructure, Ext: &eDashboardDetail})
-var sDashboardDetail_DashboardArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardArn", ID: &i_DashboardArn, Type: smithy.ShapeTypeString, Ext: &eDashboardDetail_DashboardArn})
-var sDashboardDetail_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iDashboardType, Members: &mDashboardType, Type: smithy.ShapeTypeEnum, Ext: &eDashboardDetail_Type})
-var s_DashboardName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DashboardName, Type: smithy.ShapeTypeString, Ext: &e_DashboardName})
-var s_Dashboards = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Dashboards, Members: &m_Dashboards, Type: smithy.ShapeTypeList, Ext: &e_Dashboards})
-var s_Dashboards_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDashboardDetail, Members: &mDashboardDetail, Type: smithy.ShapeTypeStructure, Ext: &e_Dashboards_member})
-var sDashboardStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashboardStatus, Members: &mDashboardStatus, Type: smithy.ShapeTypeEnum, Ext: &eDashboardStatus})
-var sDashboardStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashboardStatus_CREATING})
-var sDashboardStatus_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashboardStatus_CREATED})
-var sDashboardStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashboardStatus_UPDATING})
-var sDashboardStatus_UPDATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashboardStatus_UPDATED})
-var sDashboardStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashboardStatus_DELETING})
-var sDashboardType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDashboardType, Members: &mDashboardType, Type: smithy.ShapeTypeEnum, Ext: &eDashboardType})
-var sDashboardType_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashboardType_MANAGED})
-var sDashboardType_CUSTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDashboardType_CUSTOM})
-var sDataResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataResource, Members: &mDataResource, Type: smithy.ShapeTypeStructure, Ext: &eDataResource})
-var sDataResource_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDataResource_Type})
-var sDataResource_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_DataResourceValues, Members: &m_DataResourceValues, Type: smithy.ShapeTypeList, Ext: &eDataResource_Values})
-var s_DataResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataResources, Members: &m_DataResources, Type: smithy.ShapeTypeList, Ext: &e_DataResources})
-var s_DataResources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataResource, Members: &mDataResource, Type: smithy.ShapeTypeStructure, Ext: &e_DataResources_member})
-var s_DataResourceValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataResourceValues, Members: &m_DataResourceValues, Type: smithy.ShapeTypeList, Ext: &e_DataResourceValues})
-var s_DataResourceValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_DataResourceValues_member})
-var s_Date = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &e_Date})
-var sDelegatedAdminAccountLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDelegatedAdminAccountLimitExceededException, Members: &mDelegatedAdminAccountLimitExceededException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eDelegatedAdminAccountLimitExceededException})
-var sDelegatedAdminAccountLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDelegatedAdminAccountLimitExceededException_Message})
-var s_DeliveryS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeliveryS3Uri, Type: smithy.ShapeTypeString, Ext: &e_DeliveryS3Uri})
-var sDeliveryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliveryStatus, Members: &mDeliveryStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryStatus})
-var sDeliveryStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_SUCCESS})
-var sDeliveryStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_FAILED})
-var sDeliveryStatus_FAILED_SIGNING_FILE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED_SIGNING_FILE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_FAILED_SIGNING_FILE})
-var sDeliveryStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_PENDING})
-var sDeliveryStatus_RESOURCE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_RESOURCE_NOT_FOUND})
-var sDeliveryStatus_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_ACCESS_DENIED})
-var sDeliveryStatus_ACCESS_DENIED_SIGNING_FILE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS_DENIED_SIGNING_FILE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_ACCESS_DENIED_SIGNING_FILE})
-var sDeliveryStatus_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_CANCELLED})
-var sDeliveryStatus_UNKNOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_UNKNOWN})
-var sDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeStructure, Ext: &eDestination})
-var sDestination_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iDestinationType, Members: &mDestinationType, Type: smithy.ShapeTypeEnum, Ext: &eDestination_Type})
-var sDestination_Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Location", ID: &i_Location, Type: smithy.ShapeTypeString, Ext: &eDestination_Location})
-var s_Destinations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Destinations, Members: &m_Destinations, Type: smithy.ShapeTypeList, Ext: &e_Destinations})
-var s_Destinations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeStructure, Ext: &e_Destinations_member})
-var sDestinationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestinationType, Members: &mDestinationType, Type: smithy.ShapeTypeEnum, Ext: &eDestinationType})
-var sDestinationType_EVENT_DATA_STORE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT_DATA_STORE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDestinationType_EVENT_DATA_STORE})
-var sDestinationType_AWS_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDestinationType_AWS_SERVICE})
-var s_Double = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &e_Double})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ErrorCode})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &eEvent})
-var sEvent_EventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEvent_EventId})
-var sEvent_EventName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEvent_EventName})
-var sEvent_ReadOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadOnly", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEvent_ReadOnly})
-var sEvent_AccessKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessKeyId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEvent_AccessKeyId})
-var sEvent_EventTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eEvent_EventTime})
-var sEvent_EventSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventSource", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEvent_EventSource})
-var sEvent_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEvent_Username})
-var sEvent_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &eEvent_Resources})
-var sEvent_CloudTrailEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudTrailEvent", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEvent_CloudTrailEvent})
-var sEventCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventCategory, Members: &mEventCategory, Type: smithy.ShapeTypeEnum, Ext: &eEventCategory})
-var sEventCategory_Insight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Insight", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventCategory_Insight})
-var sEventCategoryAggregation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventCategoryAggregation, Members: &mEventCategoryAggregation, Type: smithy.ShapeTypeEnum, Ext: &eEventCategoryAggregation})
-var sEventCategoryAggregation_Data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Data", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventCategoryAggregation_Data})
-var sEventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDataStore, Members: &mEventDataStore, Type: smithy.ShapeTypeStructure, Ext: &eEventDataStore})
-var sEventDataStore_EventDataStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreArn", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eEventDataStore_EventDataStoreArn})
-var sEventDataStore_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EventDataStoreName, Type: smithy.ShapeTypeString, Ext: &eEventDataStore_Name})
-var sEventDataStore_TerminationProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminationProtectionEnabled", ID: &i_TerminationProtectionEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eEventDataStore_TerminationProtectionEnabled})
-var sEventDataStore_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iEventDataStoreStatus, Members: &mEventDataStoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eEventDataStore_Status})
-var sEventDataStore_AdvancedEventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdvancedEventSelectors", ID: &i_AdvancedEventSelectors, Members: &m_AdvancedEventSelectors, Type: smithy.ShapeTypeList, Ext: &eEventDataStore_AdvancedEventSelectors})
-var sEventDataStore_MultiRegionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiRegionEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eEventDataStore_MultiRegionEnabled})
-var sEventDataStore_OrganizationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eEventDataStore_OrganizationEnabled})
-var sEventDataStore_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &i_RetentionPeriod, Type: smithy.ShapeTypeInteger, Ext: &eEventDataStore_RetentionPeriod})
-var sEventDataStore_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eEventDataStore_CreatedTimestamp})
-var sEventDataStore_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eEventDataStore_UpdatedTimestamp})
-var sEventDataStoreAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDataStoreAlreadyExistsException, Members: &mEventDataStoreAlreadyExistsException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eEventDataStoreAlreadyExistsException})
-var sEventDataStoreAlreadyExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eEventDataStoreAlreadyExistsException_Message})
-var s_EventDataStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &e_EventDataStoreArn})
-var sEventDataStoreARNInvalidException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDataStoreARNInvalidException, Members: &mEventDataStoreARNInvalidException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eEventDataStoreARNInvalidException})
-var sEventDataStoreARNInvalidException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eEventDataStoreARNInvalidException_Message})
-var sEventDataStoreFederationEnabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDataStoreFederationEnabledException, Members: &mEventDataStoreFederationEnabledException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eEventDataStoreFederationEnabledException})
-var sEventDataStoreFederationEnabledException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eEventDataStoreFederationEnabledException_Message})
-var sEventDataStoreHasOngoingImportException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDataStoreHasOngoingImportException, Members: &mEventDataStoreHasOngoingImportException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eEventDataStoreHasOngoingImportException})
-var sEventDataStoreHasOngoingImportException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eEventDataStoreHasOngoingImportException_Message})
-var s_EventDataStoreKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventDataStoreKmsKeyId, Type: smithy.ShapeTypeString, Ext: &e_EventDataStoreKmsKeyId})
-var s_EventDataStoreList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventDataStoreList, Members: &m_EventDataStoreList, Type: smithy.ShapeTypeList, Ext: &e_EventDataStoreList})
-var s_EventDataStoreList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &e_EventDataStoreList_member})
-var sEventDataStoreMaxLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDataStoreMaxLimitExceededException, Members: &mEventDataStoreMaxLimitExceededException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eEventDataStoreMaxLimitExceededException})
-var sEventDataStoreMaxLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eEventDataStoreMaxLimitExceededException_Message})
-var s_EventDataStoreName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventDataStoreName, Type: smithy.ShapeTypeString, Ext: &e_EventDataStoreName})
-var sEventDataStoreNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDataStoreNotFoundException, Members: &mEventDataStoreNotFoundException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eEventDataStoreNotFoundException})
-var sEventDataStoreNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eEventDataStoreNotFoundException_Message})
-var s_EventDataStores = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventDataStores, Members: &m_EventDataStores, Type: smithy.ShapeTypeList, Ext: &e_EventDataStores})
-var s_EventDataStores_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventDataStore, Members: &mEventDataStore, Type: smithy.ShapeTypeStructure, Ext: &e_EventDataStores_member})
-var sEventDataStoreStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDataStoreStatus, Members: &mEventDataStoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eEventDataStoreStatus})
-var sEventDataStoreStatus_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventDataStoreStatus_CREATED})
-var sEventDataStoreStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventDataStoreStatus_ENABLED})
-var sEventDataStoreStatus_PENDING_DELETION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DELETION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventDataStoreStatus_PENDING_DELETION})
-var sEventDataStoreStatus_STARTING_INGESTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STARTING_INGESTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventDataStoreStatus_STARTING_INGESTION})
-var sEventDataStoreStatus_STOPPING_INGESTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPING_INGESTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventDataStoreStatus_STOPPING_INGESTION})
-var sEventDataStoreStatus_STOPPED_INGESTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED_INGESTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventDataStoreStatus_STOPPED_INGESTION})
-var sEventDataStoreTerminationProtectedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDataStoreTerminationProtectedException, Members: &mEventDataStoreTerminationProtectedException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eEventDataStoreTerminationProtectedException})
-var sEventDataStoreTerminationProtectedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eEventDataStoreTerminationProtectedException_Message})
-var s_EventName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventName, Type: smithy.ShapeTypeString, Ext: &e_EventName})
-var sEventSelector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventSelector, Members: &mEventSelector, Type: smithy.ShapeTypeStructure, Ext: &eEventSelector})
-var sEventSelector_ReadWriteType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadWriteType", ID: &iReadWriteType, Members: &mReadWriteType, Type: smithy.ShapeTypeEnum, Ext: &eEventSelector_ReadWriteType})
-var sEventSelector_IncludeManagementEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeManagementEvents", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eEventSelector_IncludeManagementEvents})
-var sEventSelector_DataResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataResources", ID: &i_DataResources, Members: &m_DataResources, Type: smithy.ShapeTypeList, Ext: &eEventSelector_DataResources})
-var sEventSelector_ExcludeManagementEventSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeManagementEventSources", ID: &i_ExcludeManagementEventSources, Members: &m_ExcludeManagementEventSources, Type: smithy.ShapeTypeList, Ext: &eEventSelector_ExcludeManagementEventSources})
-var s_EventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventSelectors, Members: &m_EventSelectors, Type: smithy.ShapeTypeList, Ext: &e_EventSelectors})
-var s_EventSelectors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventSelector, Members: &mEventSelector, Type: smithy.ShapeTypeStructure, Ext: &e_EventSelectors_member})
-var s_EventsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventsList, Members: &m_EventsList, Type: smithy.ShapeTypeList, Ext: &e_EventsList})
-var s_EventsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &e_EventsList_member})
-var s_EventSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventSource, Type: smithy.ShapeTypeString, Ext: &e_EventSource})
-var s_ExcludeManagementEventSources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExcludeManagementEventSources, Members: &m_ExcludeManagementEventSources, Type: smithy.ShapeTypeList, Ext: &e_ExcludeManagementEventSources})
-var s_ExcludeManagementEventSources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_ExcludeManagementEventSources_member})
-var s_FederationRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FederationRoleArn, Type: smithy.ShapeTypeString, Ext: &e_FederationRoleArn})
-var sFederationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFederationStatus, Members: &mFederationStatus, Type: smithy.ShapeTypeEnum, Ext: &eFederationStatus})
-var sFederationStatus_ENABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFederationStatus_ENABLING})
-var sFederationStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFederationStatus_ENABLED})
-var sFederationStatus_DISABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFederationStatus_DISABLING})
-var sFederationStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFederationStatus_DISABLED})
-var sGenerateResponseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateResponseException, Members: &mGenerateResponseException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eGenerateResponseException})
-var sGenerateResponseException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eGenerateResponseException_Message})
-var s_ImportDestinations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImportDestinations, Members: &m_ImportDestinations, Type: smithy.ShapeTypeList, Ext: &e_ImportDestinations})
-var s_ImportDestinations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &e_ImportDestinations_member})
-var s_ImportFailureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImportFailureList, Members: &m_ImportFailureList, Type: smithy.ShapeTypeList, Ext: &e_ImportFailureList})
-var s_ImportFailureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImportFailureListItem, Members: &mImportFailureListItem, Type: smithy.ShapeTypeStructure, Ext: &e_ImportFailureList_member})
-var sImportFailureListItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportFailureListItem, Members: &mImportFailureListItem, Type: smithy.ShapeTypeStructure, Ext: &eImportFailureListItem})
-var sImportFailureListItem_Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Location", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eImportFailureListItem_Location})
-var sImportFailureListItem_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iImportFailureStatus, Members: &mImportFailureStatus, Type: smithy.ShapeTypeEnum, Ext: &eImportFailureListItem_Status})
-var sImportFailureListItem_ErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eImportFailureListItem_ErrorType})
-var sImportFailureListItem_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eImportFailureListItem_ErrorMessage})
-var sImportFailureListItem_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eImportFailureListItem_LastUpdatedTime})
-var sImportFailureStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportFailureStatus, Members: &mImportFailureStatus, Type: smithy.ShapeTypeEnum, Ext: &eImportFailureStatus})
-var sImportFailureStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportFailureStatus_FAILED})
-var sImportFailureStatus_RETRY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETRY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportFailureStatus_RETRY})
-var sImportFailureStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportFailureStatus_SUCCEEDED})
-var sImportNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportNotFoundException, Members: &mImportNotFoundException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eImportNotFoundException})
-var sImportNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eImportNotFoundException_Message})
-var s_ImportsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImportsList, Members: &m_ImportsList, Type: smithy.ShapeTypeList, Ext: &e_ImportsList})
-var s_ImportsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImportsListItem, Members: &mImportsListItem, Type: smithy.ShapeTypeStructure, Ext: &e_ImportsList_member})
-var sImportsListItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportsListItem, Members: &mImportsListItem, Type: smithy.ShapeTypeStructure, Ext: &eImportsListItem})
-var sImportsListItem_ImportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eImportsListItem_ImportId})
-var sImportsListItem_ImportStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportStatus", ID: &iImportStatus, Members: &mImportStatus, Type: smithy.ShapeTypeEnum, Ext: &eImportsListItem_ImportStatus})
-var sImportsListItem_Destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destinations", ID: &i_ImportDestinations, Members: &m_ImportDestinations, Type: smithy.ShapeTypeList, Ext: &eImportsListItem_Destinations})
-var sImportsListItem_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eImportsListItem_CreatedTimestamp})
-var sImportsListItem_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eImportsListItem_UpdatedTimestamp})
-var sImportSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportSource, Members: &mImportSource, Type: smithy.ShapeTypeStructure, Ext: &eImportSource})
-var sImportSource_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &iS3ImportSource, Members: &mS3ImportSource, Type: smithy.ShapeTypeStructure, Ext: &eImportSource_S3})
-var sImportStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportStatistics, Members: &mImportStatistics, Type: smithy.ShapeTypeStructure, Ext: &eImportStatistics})
-var sImportStatistics_PrefixesFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrefixesFound", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eImportStatistics_PrefixesFound})
-var sImportStatistics_PrefixesCompleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrefixesCompleted", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eImportStatistics_PrefixesCompleted})
-var sImportStatistics_FilesCompleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilesCompleted", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eImportStatistics_FilesCompleted})
-var sImportStatistics_EventsCompleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventsCompleted", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eImportStatistics_EventsCompleted})
-var sImportStatistics_FailedEntries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedEntries", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eImportStatistics_FailedEntries})
-var sImportStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportStatus, Members: &mImportStatus, Type: smithy.ShapeTypeEnum, Ext: &eImportStatus})
-var sImportStatus_INITIALIZING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INITIALIZING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportStatus_INITIALIZING})
-var sImportStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportStatus_IN_PROGRESS})
-var sImportStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportStatus_FAILED})
-var sImportStatus_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportStatus_STOPPED})
-var sImportStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportStatus_COMPLETED})
-var sInactiveEventDataStoreException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInactiveEventDataStoreException, Members: &mInactiveEventDataStoreException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eInactiveEventDataStoreException})
-var sInactiveEventDataStoreException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInactiveEventDataStoreException_Message})
-var sInactiveQueryException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInactiveQueryException, Members: &mInactiveQueryException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eInactiveQueryException})
-var sInactiveQueryException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInactiveQueryException_Message})
-var sIngestionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionStatus, Members: &mIngestionStatus, Type: smithy.ShapeTypeStructure, Ext: &eIngestionStatus})
-var sIngestionStatus_LatestIngestionSuccessTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestIngestionSuccessTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eIngestionStatus_LatestIngestionSuccessTime})
-var sIngestionStatus_LatestIngestionSuccessEventID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestIngestionSuccessEventID", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eIngestionStatus_LatestIngestionSuccessEventID})
-var sIngestionStatus_LatestIngestionErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestIngestionErrorCode", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eIngestionStatus_LatestIngestionErrorCode})
-var sIngestionStatus_LatestIngestionAttemptTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestIngestionAttemptTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eIngestionStatus_LatestIngestionAttemptTime})
-var sIngestionStatus_LatestIngestionAttemptEventID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestIngestionAttemptEventID", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eIngestionStatus_LatestIngestionAttemptEventID})
-var sInsightNotEnabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightNotEnabledException, Members: &mInsightNotEnabledException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eInsightNotEnabledException})
-var sInsightNotEnabledException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInsightNotEnabledException_Message})
-var sInsightSelector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightSelector, Members: &mInsightSelector, Type: smithy.ShapeTypeStructure, Ext: &eInsightSelector})
-var sInsightSelector_InsightType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightType", ID: &iInsightType, Members: &mInsightType, Type: smithy.ShapeTypeEnum, Ext: &eInsightSelector_InsightType})
-var sInsightSelector_EventCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventCategories", ID: &i_SourceEventCategories, Members: &m_SourceEventCategories, Type: smithy.ShapeTypeList, Ext: &eInsightSelector_EventCategories})
-var s_InsightSelectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightSelectors, Members: &m_InsightSelectors, Type: smithy.ShapeTypeList, Ext: &e_InsightSelectors})
-var s_InsightSelectors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInsightSelector, Members: &mInsightSelector, Type: smithy.ShapeTypeStructure, Ext: &e_InsightSelectors_member})
-var sInsightsMetricDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightsMetricDataType, Members: &mInsightsMetricDataType, Type: smithy.ShapeTypeEnum, Ext: &eInsightsMetricDataType})
-var sInsightsMetricDataType_FILL_WITH_ZEROS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FILL_WITH_ZEROS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightsMetricDataType_FILL_WITH_ZEROS})
-var sInsightsMetricDataType_NON_ZERO_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_ZERO_DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightsMetricDataType_NON_ZERO_DATA})
-var s_InsightsMetricMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightsMetricMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_InsightsMetricMaxResults})
-var s_InsightsMetricNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightsMetricNextToken, Type: smithy.ShapeTypeString, Ext: &e_InsightsMetricNextToken})
-var s_InsightsMetricPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightsMetricPeriod, Type: smithy.ShapeTypeInteger, Ext: &e_InsightsMetricPeriod})
-var s_InsightsMetricValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsightsMetricValues, Members: &m_InsightsMetricValues, Type: smithy.ShapeTypeList, Ext: &e_InsightsMetricValues})
-var s_InsightsMetricValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &e_InsightsMetricValues_member})
-var sInsightType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsightType, Members: &mInsightType, Type: smithy.ShapeTypeEnum, Ext: &eInsightType})
-var sInsightType_ApiCallRateInsight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiCallRateInsight", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightType_ApiCallRateInsight})
-var sInsightType_ApiErrorRateInsight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiErrorRateInsight", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightType_ApiErrorRateInsight})
-var sInsufficientDependencyServiceAccessPermissionException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsufficientDependencyServiceAccessPermissionException, Members: &mInsufficientDependencyServiceAccessPermissionException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eInsufficientDependencyServiceAccessPermissionException})
-var sInsufficientDependencyServiceAccessPermissionException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInsufficientDependencyServiceAccessPermissionException_Message})
-var sInsufficientEncryptionPolicyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsufficientEncryptionPolicyException, Members: &mInsufficientEncryptionPolicyException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eInsufficientEncryptionPolicyException})
-var sInsufficientEncryptionPolicyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInsufficientEncryptionPolicyException_Message})
-var sInsufficientIAMAccessPermissionException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsufficientIAMAccessPermissionException, Members: &mInsufficientIAMAccessPermissionException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eInsufficientIAMAccessPermissionException})
-var sInsufficientIAMAccessPermissionException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInsufficientIAMAccessPermissionException_Message})
-var sInsufficientS3BucketPolicyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsufficientS3BucketPolicyException, Members: &mInsufficientS3BucketPolicyException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eInsufficientS3BucketPolicyException})
-var sInsufficientS3BucketPolicyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInsufficientS3BucketPolicyException_Message})
-var sInsufficientSnsTopicPolicyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsufficientSnsTopicPolicyException, Members: &mInsufficientSnsTopicPolicyException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eInsufficientSnsTopicPolicyException})
-var sInsufficientSnsTopicPolicyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInsufficientSnsTopicPolicyException_Message})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInvalidCloudWatchLogsLogGroupArnException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidCloudWatchLogsLogGroupArnException, Members: &mInvalidCloudWatchLogsLogGroupArnException, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eInvalidCloudWatchLogsLogGroupArnException})
-var sInvalidCloudWatchLogsLogGroupArnException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidCloudWatchLogsLogGroupArnException_Message})
-var sInvalidCloudWatchLogsRoleArnException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidCloudWatchLogsRoleArnException, Members: &mInvalidCloudWatchLogsRoleArnException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eInvalidCloudWatchLogsRoleArnException})
-var sInvalidCloudWatchLogsRoleArnException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidCloudWatchLogsRoleArnException_Message})
-var sInvalidDateRangeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidDateRangeException, Members: &mInvalidDateRangeException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eInvalidDateRangeException})
-var sInvalidDateRangeException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidDateRangeException_Message})
-var sInvalidEventCategoryException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidEventCategoryException, Members: &mInvalidEventCategoryException, Traits: &t39, Type: smithy.ShapeTypeStructure, Ext: &eInvalidEventCategoryException})
-var sInvalidEventCategoryException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidEventCategoryException_Message})
-var sInvalidEventDataStoreCategoryException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidEventDataStoreCategoryException, Members: &mInvalidEventDataStoreCategoryException, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eInvalidEventDataStoreCategoryException})
-var sInvalidEventDataStoreCategoryException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidEventDataStoreCategoryException_Message})
-var sInvalidEventDataStoreStatusException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidEventDataStoreStatusException, Members: &mInvalidEventDataStoreStatusException, Traits: &t41, Type: smithy.ShapeTypeStructure, Ext: &eInvalidEventDataStoreStatusException})
-var sInvalidEventDataStoreStatusException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidEventDataStoreStatusException_Message})
-var sInvalidEventSelectorsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidEventSelectorsException, Members: &mInvalidEventSelectorsException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eInvalidEventSelectorsException})
-var sInvalidEventSelectorsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidEventSelectorsException_Message})
-var sInvalidHomeRegionException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidHomeRegionException, Members: &mInvalidHomeRegionException, Traits: &t43, Type: smithy.ShapeTypeStructure, Ext: &eInvalidHomeRegionException})
-var sInvalidHomeRegionException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidHomeRegionException_Message})
-var sInvalidImportSourceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidImportSourceException, Members: &mInvalidImportSourceException, Traits: &t44, Type: smithy.ShapeTypeStructure, Ext: &eInvalidImportSourceException})
-var sInvalidImportSourceException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidImportSourceException_Message})
-var sInvalidInsightSelectorsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidInsightSelectorsException, Members: &mInvalidInsightSelectorsException, Traits: &t45, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInsightSelectorsException})
-var sInvalidInsightSelectorsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidInsightSelectorsException_Message})
-var sInvalidKmsKeyIdException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidKmsKeyIdException, Members: &mInvalidKmsKeyIdException, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &eInvalidKmsKeyIdException})
-var sInvalidKmsKeyIdException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidKmsKeyIdException_Message})
-var sInvalidLookupAttributesException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidLookupAttributesException, Members: &mInvalidLookupAttributesException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eInvalidLookupAttributesException})
-var sInvalidLookupAttributesException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidLookupAttributesException_Message})
-var sInvalidMaxResultsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidMaxResultsException, Members: &mInvalidMaxResultsException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eInvalidMaxResultsException})
-var sInvalidMaxResultsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidMaxResultsException_Message})
-var sInvalidNextTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidNextTokenException, Members: &mInvalidNextTokenException, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eInvalidNextTokenException})
-var sInvalidNextTokenException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidNextTokenException_Message})
-var sInvalidParameterCombinationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterCombinationException, Members: &mInvalidParameterCombinationException, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterCombinationException})
-var sInvalidParameterCombinationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterCombinationException_Message})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_Message})
-var sInvalidQueryStatementException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidQueryStatementException, Members: &mInvalidQueryStatementException, Traits: &t52, Type: smithy.ShapeTypeStructure, Ext: &eInvalidQueryStatementException})
-var sInvalidQueryStatementException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidQueryStatementException_Message})
-var sInvalidQueryStatusException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidQueryStatusException, Members: &mInvalidQueryStatusException, Traits: &t53, Type: smithy.ShapeTypeStructure, Ext: &eInvalidQueryStatusException})
-var sInvalidQueryStatusException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidQueryStatusException_Message})
-var sInvalidS3BucketNameException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidS3BucketNameException, Members: &mInvalidS3BucketNameException, Traits: &t54, Type: smithy.ShapeTypeStructure, Ext: &eInvalidS3BucketNameException})
-var sInvalidS3BucketNameException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidS3BucketNameException_Message})
-var sInvalidS3PrefixException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidS3PrefixException, Members: &mInvalidS3PrefixException, Traits: &t55, Type: smithy.ShapeTypeStructure, Ext: &eInvalidS3PrefixException})
-var sInvalidS3PrefixException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidS3PrefixException_Message})
-var sInvalidSnsTopicNameException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidSnsTopicNameException, Members: &mInvalidSnsTopicNameException, Traits: &t56, Type: smithy.ShapeTypeStructure, Ext: &eInvalidSnsTopicNameException})
-var sInvalidSnsTopicNameException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidSnsTopicNameException_Message})
-var sInvalidSourceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidSourceException, Members: &mInvalidSourceException, Traits: &t57, Type: smithy.ShapeTypeStructure, Ext: &eInvalidSourceException})
-var sInvalidSourceException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidSourceException_Message})
-var sInvalidTagParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidTagParameterException, Members: &mInvalidTagParameterException, Traits: &t58, Type: smithy.ShapeTypeStructure, Ext: &eInvalidTagParameterException})
-var sInvalidTagParameterException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidTagParameterException_Message})
-var sInvalidTimeRangeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidTimeRangeException, Members: &mInvalidTimeRangeException, Traits: &t59, Type: smithy.ShapeTypeStructure, Ext: &eInvalidTimeRangeException})
-var sInvalidTimeRangeException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidTimeRangeException_Message})
-var sInvalidTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidTokenException, Members: &mInvalidTokenException, Traits: &t60, Type: smithy.ShapeTypeStructure, Ext: &eInvalidTokenException})
-var sInvalidTokenException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidTokenException_Message})
-var sInvalidTrailNameException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidTrailNameException, Members: &mInvalidTrailNameException, Traits: &t61, Type: smithy.ShapeTypeStructure, Ext: &eInvalidTrailNameException})
-var sInvalidTrailNameException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidTrailNameException_Message})
-var sKmsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsException, Members: &mKmsException, Traits: &t62, Type: smithy.ShapeTypeStructure, Ext: &eKmsException})
-var sKmsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eKmsException_Message})
-var sKmsKeyDisabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsKeyDisabledException, Members: &mKmsKeyDisabledException, Traits: &t63, Type: smithy.ShapeTypeStructure, Ext: &eKmsKeyDisabledException})
-var sKmsKeyDisabledException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eKmsKeyDisabledException_Message})
-var sKmsKeyNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsKeyNotFoundException, Members: &mKmsKeyNotFoundException, Traits: &t64, Type: smithy.ShapeTypeStructure, Ext: &eKmsKeyNotFoundException})
-var sKmsKeyNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eKmsKeyNotFoundException_Message})
-var s_ListChannelsMaxResultsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListChannelsMaxResultsCount, Type: smithy.ShapeTypeInteger, Ext: &e_ListChannelsMaxResultsCount})
-var s_ListDashboardsMaxResultsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListDashboardsMaxResultsCount, Type: smithy.ShapeTypeInteger, Ext: &e_ListDashboardsMaxResultsCount})
-var s_ListEventDataStoresMaxResultsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListEventDataStoresMaxResultsCount, Type: smithy.ShapeTypeInteger, Ext: &e_ListEventDataStoresMaxResultsCount})
-var s_ListImportFailuresMaxResultsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListImportFailuresMaxResultsCount, Type: smithy.ShapeTypeInteger, Ext: &e_ListImportFailuresMaxResultsCount})
-var s_ListImportsMaxResultsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListImportsMaxResultsCount, Type: smithy.ShapeTypeInteger, Ext: &e_ListImportsMaxResultsCount})
-var sListInsightsDataDimensionKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInsightsDataDimensionKey, Members: &mListInsightsDataDimensionKey, Type: smithy.ShapeTypeEnum, Ext: &eListInsightsDataDimensionKey})
-var sListInsightsDataDimensionKey_EVENT_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsDataDimensionKey_EVENT_ID})
-var sListInsightsDataDimensionKey_EVENT_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsDataDimensionKey_EVENT_NAME})
-var sListInsightsDataDimensionKey_EVENT_SOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT_SOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsDataDimensionKey_EVENT_SOURCE})
-var s_ListInsightsDataDimensions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListInsightsDataDimensions, Members: &m_ListInsightsDataDimensions, Type: smithy.ShapeTypeMap, Ext: &e_ListInsightsDataDimensions})
-var s_ListInsightsDataDimensions_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iListInsightsDataDimensionKey, Members: &mListInsightsDataDimensionKey, Type: smithy.ShapeTypeEnum, Ext: &e_ListInsightsDataDimensions_key})
-var s_ListInsightsDataDimensions_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ListInsightsDataDimensionValue, Type: smithy.ShapeTypeString, Ext: &e_ListInsightsDataDimensions_value})
-var s_ListInsightsDataDimensionValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListInsightsDataDimensionValue, Type: smithy.ShapeTypeString, Ext: &e_ListInsightsDataDimensionValue})
-var s_ListInsightsDataMaxResultsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListInsightsDataMaxResultsCount, Type: smithy.ShapeTypeInteger, Ext: &e_ListInsightsDataMaxResultsCount})
-var sListInsightsDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInsightsDataType, Members: &mListInsightsDataType, Type: smithy.ShapeTypeEnum, Ext: &eListInsightsDataType})
-var sListInsightsDataType_INSIGHTS_EVENTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSIGHTS_EVENTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsDataType_INSIGHTS_EVENTS})
-var s_ListQueriesMaxResultsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListQueriesMaxResultsCount, Type: smithy.ShapeTypeInteger, Ext: &e_ListQueriesMaxResultsCount})
-var s_Location = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Location, Type: smithy.ShapeTypeString, Ext: &e_Location})
-var s_Long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &e_Long})
-var sLookupAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLookupAttribute, Members: &mLookupAttribute, Type: smithy.ShapeTypeStructure, Ext: &eLookupAttribute})
-var sLookupAttribute_AttributeKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeKey", ID: &iLookupAttributeKey, Members: &mLookupAttributeKey, Type: smithy.ShapeTypeEnum, Ext: &eLookupAttribute_AttributeKey})
-var sLookupAttribute_AttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeValue", ID: &i_LookupAttributeValue, Type: smithy.ShapeTypeString, Ext: &eLookupAttribute_AttributeValue})
-var sLookupAttributeKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLookupAttributeKey, Members: &mLookupAttributeKey, Type: smithy.ShapeTypeEnum, Ext: &eLookupAttributeKey})
-var sLookupAttributeKey_EVENT_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLookupAttributeKey_EVENT_ID})
-var sLookupAttributeKey_EVENT_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLookupAttributeKey_EVENT_NAME})
-var sLookupAttributeKey_READ_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READ_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLookupAttributeKey_READ_ONLY})
-var sLookupAttributeKey_USERNAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USERNAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLookupAttributeKey_USERNAME})
-var sLookupAttributeKey_RESOURCE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLookupAttributeKey_RESOURCE_TYPE})
-var sLookupAttributeKey_RESOURCE_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLookupAttributeKey_RESOURCE_NAME})
-var sLookupAttributeKey_EVENT_SOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT_SOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLookupAttributeKey_EVENT_SOURCE})
-var sLookupAttributeKey_ACCESS_KEY_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS_KEY_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLookupAttributeKey_ACCESS_KEY_ID})
-var s_LookupAttributesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LookupAttributesList, Members: &m_LookupAttributesList, Type: smithy.ShapeTypeList, Ext: &e_LookupAttributesList})
-var s_LookupAttributesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLookupAttribute, Members: &mLookupAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_LookupAttributesList_member})
-var s_LookupAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LookupAttributeValue, Type: smithy.ShapeTypeString, Ext: &e_LookupAttributeValue})
-var sMaxConcurrentQueriesException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMaxConcurrentQueriesException, Members: &mMaxConcurrentQueriesException, Traits: &t65, Type: smithy.ShapeTypeStructure, Ext: &eMaxConcurrentQueriesException})
-var sMaxConcurrentQueriesException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eMaxConcurrentQueriesException_Message})
-var sMaxEventSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMaxEventSize, Members: &mMaxEventSize, Type: smithy.ShapeTypeEnum, Ext: &eMaxEventSize})
-var sMaxEventSize_Standard = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Standard", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMaxEventSize_Standard})
-var sMaxEventSize_Large = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Large", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMaxEventSize_Large})
-var sMaximumNumberOfTrailsExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMaximumNumberOfTrailsExceededException, Members: &mMaximumNumberOfTrailsExceededException, Traits: &t66, Type: smithy.ShapeTypeStructure, Ext: &eMaximumNumberOfTrailsExceededException})
-var sMaximumNumberOfTrailsExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eMaximumNumberOfTrailsExceededException_Message})
-var s_MaxQueryResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxQueryResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxQueryResults})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNoManagementAccountSLRExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoManagementAccountSLRExistsException, Members: &mNoManagementAccountSLRExistsException, Traits: &t67, Type: smithy.ShapeTypeStructure, Ext: &eNoManagementAccountSLRExistsException})
-var sNoManagementAccountSLRExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNoManagementAccountSLRExistsException_Message})
-var sNotOrganizationManagementAccountException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotOrganizationManagementAccountException, Members: &mNotOrganizationManagementAccountException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eNotOrganizationManagementAccountException})
-var sNotOrganizationManagementAccountException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNotOrganizationManagementAccountException_Message})
-var sNotOrganizationMasterAccountException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotOrganizationMasterAccountException, Members: &mNotOrganizationMasterAccountException, Traits: &t69, Type: smithy.ShapeTypeStructure, Ext: &eNotOrganizationMasterAccountException})
-var sNotOrganizationMasterAccountException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNotOrganizationMasterAccountException_Message})
-var sOperationNotPermittedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationNotPermittedException, Members: &mOperationNotPermittedException, Traits: &t70, Type: smithy.ShapeTypeStructure, Ext: &eOperationNotPermittedException})
-var sOperationNotPermittedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eOperationNotPermittedException_Message})
-var s_Operator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Operator, Members: &m_Operator, Type: smithy.ShapeTypeList, Ext: &e_Operator})
-var s_Operator_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_OperatorValue, Type: smithy.ShapeTypeString, Ext: &e_Operator_member})
-var s_OperatorTargetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperatorTargetList, Members: &m_OperatorTargetList, Type: smithy.ShapeTypeList, Ext: &e_OperatorTargetList})
-var s_OperatorTargetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_OperatorTargetListMember, Type: smithy.ShapeTypeString, Ext: &e_OperatorTargetList_member})
-var s_OperatorTargetListMember = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperatorTargetListMember, Type: smithy.ShapeTypeString, Ext: &e_OperatorTargetListMember})
-var s_OperatorValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperatorValue, Type: smithy.ShapeTypeString, Ext: &e_OperatorValue})
-var sOrganizationNotInAllFeaturesModeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationNotInAllFeaturesModeException, Members: &mOrganizationNotInAllFeaturesModeException, Traits: &t71, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationNotInAllFeaturesModeException})
-var sOrganizationNotInAllFeaturesModeException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eOrganizationNotInAllFeaturesModeException_Message})
-var sOrganizationsNotInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationsNotInUseException, Members: &mOrganizationsNotInUseException, Traits: &t72, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationsNotInUseException})
-var sOrganizationsNotInUseException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eOrganizationsNotInUseException_Message})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var sPartitionKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPartitionKey, Members: &mPartitionKey, Type: smithy.ShapeTypeStructure, Ext: &ePartitionKey})
-var sPartitionKey_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PartitionKeyName, Type: smithy.ShapeTypeString, Ext: &ePartitionKey_Name})
-var sPartitionKey_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_PartitionKeyType, Type: smithy.ShapeTypeString, Ext: &ePartitionKey_Type})
-var s_PartitionKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartitionKeyList, Members: &m_PartitionKeyList, Type: smithy.ShapeTypeList, Ext: &e_PartitionKeyList})
-var s_PartitionKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPartitionKey, Members: &mPartitionKey, Type: smithy.ShapeTypeStructure, Ext: &e_PartitionKeyList_member})
-var s_PartitionKeyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartitionKeyName, Type: smithy.ShapeTypeString, Ext: &e_PartitionKeyName})
-var s_PartitionKeyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartitionKeyType, Type: smithy.ShapeTypeString, Ext: &e_PartitionKeyType})
-var s_Prompt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Prompt, Type: smithy.ShapeTypeString, Ext: &e_Prompt})
-var sPublicKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublicKey, Members: &mPublicKey, Type: smithy.ShapeTypeStructure, Ext: &ePublicKey})
-var sPublicKey_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_ByteBuffer, Type: smithy.ShapeTypeBlob, Ext: &ePublicKey_Value})
-var sPublicKey_ValidityStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidityStartTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &ePublicKey_ValidityStartTime})
-var sPublicKey_ValidityEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidityEndTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &ePublicKey_ValidityEndTime})
-var sPublicKey_Fingerprint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Fingerprint", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePublicKey_Fingerprint})
-var s_PublicKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PublicKeyList, Members: &m_PublicKeyList, Type: smithy.ShapeTypeList, Ext: &e_PublicKeyList})
-var s_PublicKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPublicKey, Members: &mPublicKey, Type: smithy.ShapeTypeStructure, Ext: &e_PublicKeyList_member})
-var s_Queries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Queries, Members: &m_Queries, Type: smithy.ShapeTypeList, Ext: &e_Queries})
-var s_Queries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQuery, Members: &mQuery, Type: smithy.ShapeTypeStructure, Ext: &e_Queries_member})
-var sQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQuery, Members: &mQuery, Type: smithy.ShapeTypeStructure, Ext: &eQuery})
-var sQuery_QueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eQuery_QueryId})
-var sQuery_QueryStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStatus", ID: &iQueryStatus, Members: &mQueryStatus, Type: smithy.ShapeTypeEnum, Ext: &eQuery_QueryStatus})
-var sQuery_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eQuery_CreationTime})
-var s_QueryAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryAlias, Type: smithy.ShapeTypeString, Ext: &e_QueryAlias})
-var sQueryIdNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryIdNotFoundException, Members: &mQueryIdNotFoundException, Traits: &t73, Type: smithy.ShapeTypeStructure, Ext: &eQueryIdNotFoundException})
-var sQueryIdNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eQueryIdNotFoundException_Message})
-var s_QueryParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryParameter, Type: smithy.ShapeTypeString, Ext: &e_QueryParameter})
-var s_QueryParameterKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryParameterKey, Type: smithy.ShapeTypeString, Ext: &e_QueryParameterKey})
-var s_QueryParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryParameters, Members: &m_QueryParameters, Type: smithy.ShapeTypeList, Ext: &e_QueryParameters})
-var s_QueryParameters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_QueryParameter, Type: smithy.ShapeTypeString, Ext: &e_QueryParameters_member})
-var s_QueryParameterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryParameterValue, Type: smithy.ShapeTypeString, Ext: &e_QueryParameterValue})
-var s_QueryParameterValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryParameterValues, Members: &m_QueryParameterValues, Type: smithy.ShapeTypeMap, Ext: &e_QueryParameterValues})
-var s_QueryParameterValues_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_QueryParameterKey, Type: smithy.ShapeTypeString, Ext: &e_QueryParameterValues_key})
-var s_QueryParameterValues_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_QueryParameterValue, Type: smithy.ShapeTypeString, Ext: &e_QueryParameterValues_value})
-var s_QueryResultColumn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryResultColumn, Members: &m_QueryResultColumn, Type: smithy.ShapeTypeMap, Ext: &e_QueryResultColumn})
-var s_QueryResultColumn_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_QueryResultKey, Type: smithy.ShapeTypeString, Ext: &e_QueryResultColumn_key})
-var s_QueryResultColumn_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_QueryResultValue, Type: smithy.ShapeTypeString, Ext: &e_QueryResultColumn_value})
-var s_QueryResultKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryResultKey, Type: smithy.ShapeTypeString, Ext: &e_QueryResultKey})
-var s_QueryResultRow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryResultRow, Members: &m_QueryResultRow, Type: smithy.ShapeTypeList, Ext: &e_QueryResultRow})
-var s_QueryResultRow_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_QueryResultColumn, Members: &m_QueryResultColumn, Type: smithy.ShapeTypeMap, Ext: &e_QueryResultRow_member})
-var s_QueryResultRows = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryResultRows, Members: &m_QueryResultRows, Type: smithy.ShapeTypeList, Ext: &e_QueryResultRows})
-var s_QueryResultRows_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_QueryResultRow, Members: &m_QueryResultRow, Type: smithy.ShapeTypeList, Ext: &e_QueryResultRows_member})
-var s_QueryResultValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryResultValue, Type: smithy.ShapeTypeString, Ext: &e_QueryResultValue})
-var s_QueryStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryStatement, Type: smithy.ShapeTypeString, Ext: &e_QueryStatement})
-var sQueryStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryStatistics, Members: &mQueryStatistics, Type: smithy.ShapeTypeStructure, Ext: &eQueryStatistics})
-var sQueryStatistics_ResultsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultsCount", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eQueryStatistics_ResultsCount})
-var sQueryStatistics_TotalResultsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalResultsCount", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eQueryStatistics_TotalResultsCount})
-var sQueryStatistics_BytesScanned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BytesScanned", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryStatistics_BytesScanned})
-var sQueryStatisticsForDescribeQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryStatisticsForDescribeQuery, Members: &mQueryStatisticsForDescribeQuery, Type: smithy.ShapeTypeStructure, Ext: &eQueryStatisticsForDescribeQuery})
-var sQueryStatisticsForDescribeQuery_EventsMatched = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventsMatched", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryStatisticsForDescribeQuery_EventsMatched})
-var sQueryStatisticsForDescribeQuery_EventsScanned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventsScanned", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryStatisticsForDescribeQuery_EventsScanned})
-var sQueryStatisticsForDescribeQuery_BytesScanned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BytesScanned", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQueryStatisticsForDescribeQuery_BytesScanned})
-var sQueryStatisticsForDescribeQuery_ExecutionTimeInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionTimeInMillis", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eQueryStatisticsForDescribeQuery_ExecutionTimeInMillis})
-var sQueryStatisticsForDescribeQuery_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eQueryStatisticsForDescribeQuery_CreationTime})
-var sQueryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryStatus, Members: &mQueryStatus, Type: smithy.ShapeTypeEnum, Ext: &eQueryStatus})
-var sQueryStatus_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryStatus_QUEUED})
-var sQueryStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryStatus_RUNNING})
-var sQueryStatus_FINISHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FINISHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryStatus_FINISHED})
-var sQueryStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryStatus_FAILED})
-var sQueryStatus_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryStatus_CANCELLED})
-var sQueryStatus_TIMED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryStatus_TIMED_OUT})
-var sReadWriteType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReadWriteType, Members: &mReadWriteType, Type: smithy.ShapeTypeEnum, Ext: &eReadWriteType})
-var sReadWriteType_ReadOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadOnly", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReadWriteType_ReadOnly})
-var sReadWriteType_WriteOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WriteOnly", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReadWriteType_WriteOnly})
-var sReadWriteType_All = smithy.NewStaticSchema(smithy.StaticSchema{Member: "All", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReadWriteType_All})
-var s_RefreshId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RefreshId, Type: smithy.ShapeTypeString, Ext: &e_RefreshId})
-var sRefreshSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRefreshSchedule, Members: &mRefreshSchedule, Type: smithy.ShapeTypeStructure, Ext: &eRefreshSchedule})
-var sRefreshSchedule_Frequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Frequency", ID: &iRefreshScheduleFrequency, Members: &mRefreshScheduleFrequency, Type: smithy.ShapeTypeStructure, Ext: &eRefreshSchedule_Frequency})
-var sRefreshSchedule_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRefreshScheduleStatus, Members: &mRefreshScheduleStatus, Type: smithy.ShapeTypeEnum, Ext: &eRefreshSchedule_Status})
-var sRefreshSchedule_TimeOfDay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeOfDay", ID: &i_TimeOfDay, Type: smithy.ShapeTypeString, Ext: &eRefreshSchedule_TimeOfDay})
-var sRefreshScheduleFrequency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRefreshScheduleFrequency, Members: &mRefreshScheduleFrequency, Type: smithy.ShapeTypeStructure, Ext: &eRefreshScheduleFrequency})
-var sRefreshScheduleFrequency_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &iRefreshScheduleFrequencyUnit, Members: &mRefreshScheduleFrequencyUnit, Type: smithy.ShapeTypeEnum, Ext: &eRefreshScheduleFrequency_Unit})
-var sRefreshScheduleFrequency_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_RefreshScheduleFrequencyValue, Type: smithy.ShapeTypeInteger, Ext: &eRefreshScheduleFrequency_Value})
-var sRefreshScheduleFrequencyUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRefreshScheduleFrequencyUnit, Members: &mRefreshScheduleFrequencyUnit, Type: smithy.ShapeTypeEnum, Ext: &eRefreshScheduleFrequencyUnit})
-var sRefreshScheduleFrequencyUnit_HOURS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOURS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRefreshScheduleFrequencyUnit_HOURS})
-var sRefreshScheduleFrequencyUnit_DAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRefreshScheduleFrequencyUnit_DAYS})
-var s_RefreshScheduleFrequencyValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RefreshScheduleFrequencyValue, Type: smithy.ShapeTypeInteger, Ext: &e_RefreshScheduleFrequencyValue})
-var sRefreshScheduleStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRefreshScheduleStatus, Members: &mRefreshScheduleStatus, Type: smithy.ShapeTypeEnum, Ext: &eRefreshScheduleStatus})
-var sRefreshScheduleStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRefreshScheduleStatus_ENABLED})
-var sRefreshScheduleStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRefreshScheduleStatus_DISABLED})
-var sRequestWidget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestWidget, Members: &mRequestWidget, Type: smithy.ShapeTypeStructure, Ext: &eRequestWidget})
-var sRequestWidget_QueryStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStatement", ID: &i_QueryStatement, Type: smithy.ShapeTypeString, Ext: &eRequestWidget_QueryStatement})
-var sRequestWidget_QueryParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryParameters", ID: &i_QueryParameters, Members: &m_QueryParameters, Type: smithy.ShapeTypeList, Ext: &eRequestWidget_QueryParameters})
-var sRequestWidget_ViewProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ViewProperties", ID: &i_ViewPropertiesMap, Members: &m_ViewPropertiesMap, Type: smithy.ShapeTypeMap, Ext: &eRequestWidget_ViewProperties})
-var s_RequestWidgetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestWidgetList, Members: &m_RequestWidgetList, Type: smithy.ShapeTypeList, Ext: &e_RequestWidgetList})
-var s_RequestWidgetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRequestWidget, Members: &mRequestWidget, Type: smithy.ShapeTypeStructure, Ext: &e_RequestWidgetList_member})
-var sResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResource, Members: &mResource, Type: smithy.ShapeTypeStructure, Ext: &eResource})
-var sResource_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResource_ResourceType})
-var sResource_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResource_ResourceName})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var sResourceARNNotValidException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceARNNotValidException, Members: &mResourceARNNotValidException, Traits: &t74, Type: smithy.ShapeTypeStructure, Ext: &eResourceARNNotValidException})
-var sResourceARNNotValidException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceARNNotValidException_Message})
-var s_ResourceIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceIdList, Members: &m_ResourceIdList, Type: smithy.ShapeTypeList, Ext: &e_ResourceIdList})
-var s_ResourceIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_ResourceIdList_member})
-var s_ResourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &e_ResourceList})
-var s_ResourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResource, Members: &mResource, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t75, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_ResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcePolicy, Type: smithy.ShapeTypeString, Ext: &e_ResourcePolicy})
-var sResourcePolicyNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourcePolicyNotFoundException, Members: &mResourcePolicyNotFoundException, Traits: &t76, Type: smithy.ShapeTypeStructure, Ext: &eResourcePolicyNotFoundException})
-var sResourcePolicyNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourcePolicyNotFoundException_Message})
-var sResourcePolicyNotValidException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourcePolicyNotValidException, Members: &mResourcePolicyNotValidException, Traits: &t77, Type: smithy.ShapeTypeStructure, Ext: &eResourcePolicyNotValidException})
-var sResourcePolicyNotValidException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourcePolicyNotValidException_Message})
-var sResourceTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTag, Members: &mResourceTag, Type: smithy.ShapeTypeStructure, Ext: &eResourceTag})
-var sResourceTag_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceTag_ResourceId})
-var sResourceTag_TagsList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagsList", ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &eResourceTag_TagsList})
-var s_ResourceTagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTagList, Members: &m_ResourceTagList, Type: smithy.ShapeTypeList, Ext: &e_ResourceTagList})
-var s_ResourceTagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceTag, Members: &mResourceTag, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceTagList_member})
-var sResourceTypeNotSupportedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTypeNotSupportedException, Members: &mResourceTypeNotSupportedException, Traits: &t78, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeNotSupportedException})
-var sResourceTypeNotSupportedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceTypeNotSupportedException_Message})
-var s_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetentionPeriod, Type: smithy.ShapeTypeInteger, Ext: &e_RetentionPeriod})
-var sS3BucketDoesNotExistException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3BucketDoesNotExistException, Members: &mS3BucketDoesNotExistException, Traits: &t79, Type: smithy.ShapeTypeStructure, Ext: &eS3BucketDoesNotExistException})
-var sS3BucketDoesNotExistException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eS3BucketDoesNotExistException_Message})
-var sS3ImportSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3ImportSource, Members: &mS3ImportSource, Type: smithy.ShapeTypeStructure, Ext: &eS3ImportSource})
-var sS3ImportSource_S3LocationUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3LocationUri", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eS3ImportSource_S3LocationUri})
-var sS3ImportSource_S3BucketRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketRegion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eS3ImportSource_S3BucketRegion})
-var sS3ImportSource_S3BucketAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketAccessRoleArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eS3ImportSource_S3BucketAccessRoleArn})
-var s_SampleQueryDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SampleQueryDescription, Type: smithy.ShapeTypeString, Ext: &e_SampleQueryDescription})
-var s_SampleQueryName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SampleQueryName, Type: smithy.ShapeTypeString, Ext: &e_SampleQueryName})
-var s_SampleQueryRelevance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SampleQueryRelevance, Type: smithy.ShapeTypeFloat, Ext: &e_SampleQueryRelevance})
-var s_SampleQuerySQL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SampleQuerySQL, Type: smithy.ShapeTypeString, Ext: &e_SampleQuerySQL})
-var s_SearchSampleQueriesMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchSampleQueriesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_SearchSampleQueriesMaxResults})
-var s_SearchSampleQueriesSearchPhrase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchSampleQueriesSearchPhrase, Type: smithy.ShapeTypeString, Ext: &e_SearchSampleQueriesSearchPhrase})
-var sSearchSampleQueriesSearchResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSampleQueriesSearchResult, Members: &mSearchSampleQueriesSearchResult, Type: smithy.ShapeTypeStructure, Ext: &eSearchSampleQueriesSearchResult})
-var sSearchSampleQueriesSearchResult_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SampleQueryName, Type: smithy.ShapeTypeString, Ext: &eSearchSampleQueriesSearchResult_Name})
-var sSearchSampleQueriesSearchResult_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_SampleQueryDescription, Type: smithy.ShapeTypeString, Ext: &eSearchSampleQueriesSearchResult_Description})
-var sSearchSampleQueriesSearchResult_SQL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SQL", ID: &i_SampleQuerySQL, Type: smithy.ShapeTypeString, Ext: &eSearchSampleQueriesSearchResult_SQL})
-var sSearchSampleQueriesSearchResult_Relevance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Relevance", ID: &i_SampleQueryRelevance, Type: smithy.ShapeTypeFloat, Ext: &eSearchSampleQueriesSearchResult_Relevance})
-var s_SearchSampleQueriesSearchResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchSampleQueriesSearchResults, Members: &m_SearchSampleQueriesSearchResults, Type: smithy.ShapeTypeList, Ext: &e_SearchSampleQueriesSearchResults})
-var s_SearchSampleQueriesSearchResults_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchSampleQueriesSearchResult, Members: &mSearchSampleQueriesSearchResult, Type: smithy.ShapeTypeStructure, Ext: &e_SearchSampleQueriesSearchResults_member})
-var s_SelectorField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SelectorField, Type: smithy.ShapeTypeString, Ext: &e_SelectorField})
-var s_SelectorName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SelectorName, Type: smithy.ShapeTypeString, Ext: &e_SelectorName})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t80, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var s_Source = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &e_Source})
-var sSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceConfig, Members: &mSourceConfig, Type: smithy.ShapeTypeStructure, Ext: &eSourceConfig})
-var sSourceConfig_ApplyToAllRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplyToAllRegions", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSourceConfig_ApplyToAllRegions})
-var sSourceConfig_AdvancedEventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdvancedEventSelectors", ID: &i_AdvancedEventSelectors, Members: &m_AdvancedEventSelectors, Type: smithy.ShapeTypeList, Ext: &eSourceConfig_AdvancedEventSelectors})
-var s_SourceEventCategories = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceEventCategories, Members: &m_SourceEventCategories, Type: smithy.ShapeTypeList, Ext: &e_SourceEventCategories})
-var s_SourceEventCategories_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSourceEventCategory, Members: &mSourceEventCategory, Type: smithy.ShapeTypeEnum, Ext: &e_SourceEventCategories_member})
-var sSourceEventCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceEventCategory, Members: &mSourceEventCategory, Type: smithy.ShapeTypeEnum, Ext: &eSourceEventCategory})
-var sSourceEventCategory_Management = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Management", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceEventCategory_Management})
-var sSourceEventCategory_Data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Data", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceEventCategory_Data})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var sTagsLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagsLimitExceededException, Members: &mTagsLimitExceededException, Traits: &t81, Type: smithy.ShapeTypeStructure, Ext: &eTagsLimitExceededException})
-var sTagsLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTagsLimitExceededException_Message})
-var s_TagsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &e_TagsList})
-var s_TagsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagsList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemplate, Members: &mTemplate, Type: smithy.ShapeTypeEnum, Ext: &eTemplate})
-var sTemplate_API_ACTIVITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "API_ACTIVITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTemplate_API_ACTIVITY})
-var sTemplate_RESOURCE_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTemplate_RESOURCE_ACCESS})
-var sTemplate_USER_ACTIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER_ACTIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTemplate_USER_ACTIONS})
-var s_Templates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Templates, Members: &m_Templates, Type: smithy.ShapeTypeList, Ext: &e_Templates})
-var s_Templates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTemplate, Members: &mTemplate, Type: smithy.ShapeTypeEnum, Ext: &e_Templates_member})
-var s_TerminationProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TerminationProtectionEnabled, Type: smithy.ShapeTypeBoolean, Ext: &e_TerminationProtectionEnabled})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t82, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var s_TimeOfDay = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeOfDay, Type: smithy.ShapeTypeString, Ext: &e_TimeOfDay})
-var s_Timestamps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamps, Members: &m_Timestamps, Type: smithy.ShapeTypeList, Ext: &e_Timestamps})
-var s_Timestamps_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamps_member})
-var sTrail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrail, Members: &mTrail, Type: smithy.ShapeTypeStructure, Ext: &eTrail})
-var sTrail_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrail_Name})
-var sTrail_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrail_S3BucketName})
-var sTrail_S3KeyPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3KeyPrefix", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrail_S3KeyPrefix})
-var sTrail_SnsTopicName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrail_SnsTopicName})
-var sTrail_SnsTopicARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicARN", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrail_SnsTopicARN})
-var sTrail_IncludeGlobalServiceEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeGlobalServiceEvents", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTrail_IncludeGlobalServiceEvents})
-var sTrail_IsMultiRegionTrail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsMultiRegionTrail", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTrail_IsMultiRegionTrail})
-var sTrail_HomeRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HomeRegion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrail_HomeRegion})
-var sTrail_TrailARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailARN", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrail_TrailARN})
-var sTrail_LogFileValidationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogFileValidationEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTrail_LogFileValidationEnabled})
-var sTrail_CloudWatchLogsLogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogsLogGroupArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrail_CloudWatchLogsLogGroupArn})
-var sTrail_CloudWatchLogsRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogsRoleArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrail_CloudWatchLogsRoleArn})
-var sTrail_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrail_KmsKeyId})
-var sTrail_HasCustomEventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HasCustomEventSelectors", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTrail_HasCustomEventSelectors})
-var sTrail_HasInsightSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HasInsightSelectors", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTrail_HasInsightSelectors})
-var sTrail_IsOrganizationTrail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsOrganizationTrail", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTrail_IsOrganizationTrail})
-var sTrail_RecursiveLogging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecursiveLogging", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTrail_RecursiveLogging})
-var sTrailAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrailAlreadyExistsException, Members: &mTrailAlreadyExistsException, Traits: &t83, Type: smithy.ShapeTypeStructure, Ext: &eTrailAlreadyExistsException})
-var sTrailAlreadyExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTrailAlreadyExistsException_Message})
-var sTrailInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrailInfo, Members: &mTrailInfo, Type: smithy.ShapeTypeStructure, Ext: &eTrailInfo})
-var sTrailInfo_TrailARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailARN", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrailInfo_TrailARN})
-var sTrailInfo_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrailInfo_Name})
-var sTrailInfo_HomeRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HomeRegion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTrailInfo_HomeRegion})
-var s_TrailList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrailList, Members: &m_TrailList, Type: smithy.ShapeTypeList, Ext: &e_TrailList})
-var s_TrailList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrail, Members: &mTrail, Type: smithy.ShapeTypeStructure, Ext: &e_TrailList_member})
-var s_TrailNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrailNameList, Members: &m_TrailNameList, Type: smithy.ShapeTypeList, Ext: &e_TrailNameList})
-var s_TrailNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_TrailNameList_member})
-var sTrailNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrailNotFoundException, Members: &mTrailNotFoundException, Traits: &t84, Type: smithy.ShapeTypeStructure, Ext: &eTrailNotFoundException})
-var sTrailNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTrailNotFoundException_Message})
-var sTrailNotProvidedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrailNotProvidedException, Members: &mTrailNotProvidedException, Traits: &t85, Type: smithy.ShapeTypeStructure, Ext: &eTrailNotProvidedException})
-var sTrailNotProvidedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTrailNotProvidedException_Message})
-var s_Trails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Trails, Members: &m_Trails, Type: smithy.ShapeTypeList, Ext: &e_Trails})
-var s_Trails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrailInfo, Members: &mTrailInfo, Type: smithy.ShapeTypeStructure, Ext: &e_Trails_member})
-var sType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iType, Members: &mType, Type: smithy.ShapeTypeEnum, Ext: &eType})
-var sType_TagContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagContext", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eType_TagContext})
-var sType_RequestContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestContext", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eType_RequestContext})
-var sUnsupportedOperationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedOperationException, Members: &mUnsupportedOperationException, Traits: &t86, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedOperationException})
-var sUnsupportedOperationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUnsupportedOperationException_Message})
-var s_UUID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_UUID})
-var s_ViewPropertiesKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ViewPropertiesKey, Type: smithy.ShapeTypeString, Ext: &e_ViewPropertiesKey})
-var s_ViewPropertiesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ViewPropertiesMap, Members: &m_ViewPropertiesMap, Type: smithy.ShapeTypeMap, Ext: &e_ViewPropertiesMap})
-var s_ViewPropertiesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ViewPropertiesKey, Type: smithy.ShapeTypeString, Ext: &e_ViewPropertiesMap_key})
-var s_ViewPropertiesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ViewPropertiesValue, Type: smithy.ShapeTypeString, Ext: &e_ViewPropertiesMap_value})
-var s_ViewPropertiesValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ViewPropertiesValue, Type: smithy.ShapeTypeString, Ext: &e_ViewPropertiesValue})
-var sWidget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWidget, Members: &mWidget, Type: smithy.ShapeTypeStructure, Ext: &eWidget})
-var sWidget_QueryAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryAlias", ID: &i_QueryAlias, Type: smithy.ShapeTypeString, Ext: &eWidget_QueryAlias})
-var sWidget_QueryStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStatement", ID: &i_QueryStatement, Type: smithy.ShapeTypeString, Ext: &eWidget_QueryStatement})
-var sWidget_QueryParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryParameters", ID: &i_QueryParameters, Members: &m_QueryParameters, Type: smithy.ShapeTypeList, Ext: &eWidget_QueryParameters})
-var sWidget_ViewProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ViewProperties", ID: &i_ViewPropertiesMap, Members: &m_ViewPropertiesMap, Type: smithy.ShapeTypeMap, Ext: &eWidget_ViewProperties})
-var s_WidgetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WidgetList, Members: &m_WidgetList, Type: smithy.ShapeTypeList, Ext: &e_WidgetList})
-var s_WidgetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWidget, Members: &mWidget, Type: smithy.ShapeTypeStructure, Ext: &e_WidgetList_member})
-var sAddTagsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsRequest, Members: &mAddTagsRequest, Type: smithy.ShapeTypeStructure, Ext: &eAddTagsRequest})
-var sAddTagsRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAddTagsRequest_ResourceId})
-var sAddTagsRequest_TagsList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagsList", ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &eAddTagsRequest_TagsList})
-var sAddTagsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsResponse, Type: smithy.ShapeTypeStructure, Ext: &eAddTagsResponse})
-var sCancelQueryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelQueryRequest, Members: &mCancelQueryRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelQueryRequest})
-var sCancelQueryRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eCancelQueryRequest_EventDataStore})
-var sCancelQueryRequest_QueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCancelQueryRequest_QueryId})
-var sCancelQueryRequest_EventDataStoreOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreOwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eCancelQueryRequest_EventDataStoreOwnerAccountId})
-var sCancelQueryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelQueryResponse, Members: &mCancelQueryResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelQueryResponse})
-var sCancelQueryResponse_QueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCancelQueryResponse_QueryId})
-var sCancelQueryResponse_QueryStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStatus", ID: &iQueryStatus, Members: &mQueryStatus, Type: smithy.ShapeTypeEnum, Ext: &eCancelQueryResponse_QueryStatus})
-var sCancelQueryResponse_EventDataStoreOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreOwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eCancelQueryResponse_EventDataStoreOwnerAccountId})
-var sCreateChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelRequest, Members: &mCreateChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelRequest})
-var sCreateChannelRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eCreateChannelRequest_Name})
-var sCreateChannelRequest_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &eCreateChannelRequest_Source})
-var sCreateChannelRequest_Destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destinations", ID: &i_Destinations, Members: &m_Destinations, Type: smithy.ShapeTypeList, Ext: &eCreateChannelRequest_Destinations})
-var sCreateChannelRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &eCreateChannelRequest_Tags})
-var sCreateChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelResponse, Members: &mCreateChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelResponse})
-var sCreateChannelResponse_ChannelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eCreateChannelResponse_ChannelArn})
-var sCreateChannelResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eCreateChannelResponse_Name})
-var sCreateChannelResponse_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &eCreateChannelResponse_Source})
-var sCreateChannelResponse_Destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destinations", ID: &i_Destinations, Members: &m_Destinations, Type: smithy.ShapeTypeList, Ext: &eCreateChannelResponse_Destinations})
-var sCreateChannelResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &eCreateChannelResponse_Tags})
-var sCreateDashboardRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDashboardRequest, Members: &mCreateDashboardRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDashboardRequest})
-var sCreateDashboardRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DashboardName, Type: smithy.ShapeTypeString, Ext: &eCreateDashboardRequest_Name})
-var sCreateDashboardRequest_RefreshSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RefreshSchedule", ID: &iRefreshSchedule, Members: &mRefreshSchedule, Type: smithy.ShapeTypeStructure, Ext: &eCreateDashboardRequest_RefreshSchedule})
-var sCreateDashboardRequest_TagsList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagsList", ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &eCreateDashboardRequest_TagsList})
-var sCreateDashboardRequest_TerminationProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminationProtectionEnabled", ID: &i_TerminationProtectionEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDashboardRequest_TerminationProtectionEnabled})
-var sCreateDashboardRequest_Widgets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Widgets", ID: &i_RequestWidgetList, Members: &m_RequestWidgetList, Type: smithy.ShapeTypeList, Ext: &eCreateDashboardRequest_Widgets})
-var sCreateDashboardResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDashboardResponse, Members: &mCreateDashboardResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDashboardResponse})
-var sCreateDashboardResponse_DashboardArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardArn", ID: &i_DashboardArn, Type: smithy.ShapeTypeString, Ext: &eCreateDashboardResponse_DashboardArn})
-var sCreateDashboardResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DashboardName, Type: smithy.ShapeTypeString, Ext: &eCreateDashboardResponse_Name})
-var sCreateDashboardResponse_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iDashboardType, Members: &mDashboardType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDashboardResponse_Type})
-var sCreateDashboardResponse_Widgets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Widgets", ID: &i_WidgetList, Members: &m_WidgetList, Type: smithy.ShapeTypeList, Ext: &eCreateDashboardResponse_Widgets})
-var sCreateDashboardResponse_TagsList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagsList", ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &eCreateDashboardResponse_TagsList})
-var sCreateDashboardResponse_RefreshSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RefreshSchedule", ID: &iRefreshSchedule, Members: &mRefreshSchedule, Type: smithy.ShapeTypeStructure, Ext: &eCreateDashboardResponse_RefreshSchedule})
-var sCreateDashboardResponse_TerminationProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminationProtectionEnabled", ID: &i_TerminationProtectionEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDashboardResponse_TerminationProtectionEnabled})
-var sCreateEventDataStoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventDataStoreRequest, Members: &mCreateEventDataStoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventDataStoreRequest})
-var sCreateEventDataStoreRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EventDataStoreName, Type: smithy.ShapeTypeString, Ext: &eCreateEventDataStoreRequest_Name})
-var sCreateEventDataStoreRequest_AdvancedEventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdvancedEventSelectors", ID: &i_AdvancedEventSelectors, Members: &m_AdvancedEventSelectors, Type: smithy.ShapeTypeList, Ext: &eCreateEventDataStoreRequest_AdvancedEventSelectors})
-var sCreateEventDataStoreRequest_MultiRegionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiRegionEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateEventDataStoreRequest_MultiRegionEnabled})
-var sCreateEventDataStoreRequest_OrganizationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateEventDataStoreRequest_OrganizationEnabled})
-var sCreateEventDataStoreRequest_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &i_RetentionPeriod, Type: smithy.ShapeTypeInteger, Ext: &eCreateEventDataStoreRequest_RetentionPeriod})
-var sCreateEventDataStoreRequest_TerminationProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminationProtectionEnabled", ID: &i_TerminationProtectionEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eCreateEventDataStoreRequest_TerminationProtectionEnabled})
-var sCreateEventDataStoreRequest_TagsList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagsList", ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &eCreateEventDataStoreRequest_TagsList})
-var sCreateEventDataStoreRequest_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_EventDataStoreKmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateEventDataStoreRequest_KmsKeyId})
-var sCreateEventDataStoreRequest_StartIngestion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartIngestion", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateEventDataStoreRequest_StartIngestion})
-var sCreateEventDataStoreRequest_BillingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingMode", ID: &iBillingMode, Members: &mBillingMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateEventDataStoreRequest_BillingMode})
-var sCreateEventDataStoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventDataStoreResponse, Members: &mCreateEventDataStoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventDataStoreResponse})
-var sCreateEventDataStoreResponse_EventDataStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreArn", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eCreateEventDataStoreResponse_EventDataStoreArn})
-var sCreateEventDataStoreResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EventDataStoreName, Type: smithy.ShapeTypeString, Ext: &eCreateEventDataStoreResponse_Name})
-var sCreateEventDataStoreResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iEventDataStoreStatus, Members: &mEventDataStoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateEventDataStoreResponse_Status})
-var sCreateEventDataStoreResponse_AdvancedEventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdvancedEventSelectors", ID: &i_AdvancedEventSelectors, Members: &m_AdvancedEventSelectors, Type: smithy.ShapeTypeList, Ext: &eCreateEventDataStoreResponse_AdvancedEventSelectors})
-var sCreateEventDataStoreResponse_MultiRegionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiRegionEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateEventDataStoreResponse_MultiRegionEnabled})
-var sCreateEventDataStoreResponse_OrganizationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateEventDataStoreResponse_OrganizationEnabled})
-var sCreateEventDataStoreResponse_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &i_RetentionPeriod, Type: smithy.ShapeTypeInteger, Ext: &eCreateEventDataStoreResponse_RetentionPeriod})
-var sCreateEventDataStoreResponse_TerminationProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminationProtectionEnabled", ID: &i_TerminationProtectionEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eCreateEventDataStoreResponse_TerminationProtectionEnabled})
-var sCreateEventDataStoreResponse_TagsList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagsList", ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &eCreateEventDataStoreResponse_TagsList})
-var sCreateEventDataStoreResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateEventDataStoreResponse_CreatedTimestamp})
-var sCreateEventDataStoreResponse_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateEventDataStoreResponse_UpdatedTimestamp})
-var sCreateEventDataStoreResponse_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_EventDataStoreKmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateEventDataStoreResponse_KmsKeyId})
-var sCreateEventDataStoreResponse_BillingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingMode", ID: &iBillingMode, Members: &mBillingMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateEventDataStoreResponse_BillingMode})
-var sCreateTrailRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrailRequest, Members: &mCreateTrailRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateTrailRequest})
-var sCreateTrailRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailRequest_Name})
-var sCreateTrailRequest_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailRequest_S3BucketName})
-var sCreateTrailRequest_S3KeyPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3KeyPrefix", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailRequest_S3KeyPrefix})
-var sCreateTrailRequest_SnsTopicName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailRequest_SnsTopicName})
-var sCreateTrailRequest_IncludeGlobalServiceEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeGlobalServiceEvents", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTrailRequest_IncludeGlobalServiceEvents})
-var sCreateTrailRequest_IsMultiRegionTrail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsMultiRegionTrail", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTrailRequest_IsMultiRegionTrail})
-var sCreateTrailRequest_EnableLogFileValidation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableLogFileValidation", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTrailRequest_EnableLogFileValidation})
-var sCreateTrailRequest_CloudWatchLogsLogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogsLogGroupArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailRequest_CloudWatchLogsLogGroupArn})
-var sCreateTrailRequest_CloudWatchLogsRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogsRoleArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailRequest_CloudWatchLogsRoleArn})
-var sCreateTrailRequest_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailRequest_KmsKeyId})
-var sCreateTrailRequest_IsOrganizationTrail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsOrganizationTrail", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTrailRequest_IsOrganizationTrail})
-var sCreateTrailRequest_TagsList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagsList", ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &eCreateTrailRequest_TagsList})
-var sCreateTrailRequest_RecursiveLogging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecursiveLogging", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTrailRequest_RecursiveLogging})
-var sCreateTrailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrailResponse, Members: &mCreateTrailResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateTrailResponse})
-var sCreateTrailResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailResponse_Name})
-var sCreateTrailResponse_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailResponse_S3BucketName})
-var sCreateTrailResponse_S3KeyPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3KeyPrefix", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailResponse_S3KeyPrefix})
-var sCreateTrailResponse_SnsTopicName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailResponse_SnsTopicName})
-var sCreateTrailResponse_SnsTopicARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicARN", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailResponse_SnsTopicARN})
-var sCreateTrailResponse_IncludeGlobalServiceEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeGlobalServiceEvents", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTrailResponse_IncludeGlobalServiceEvents})
-var sCreateTrailResponse_IsMultiRegionTrail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsMultiRegionTrail", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTrailResponse_IsMultiRegionTrail})
-var sCreateTrailResponse_TrailARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailARN", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailResponse_TrailARN})
-var sCreateTrailResponse_LogFileValidationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogFileValidationEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTrailResponse_LogFileValidationEnabled})
-var sCreateTrailResponse_CloudWatchLogsLogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogsLogGroupArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailResponse_CloudWatchLogsLogGroupArn})
-var sCreateTrailResponse_CloudWatchLogsRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogsRoleArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailResponse_CloudWatchLogsRoleArn})
-var sCreateTrailResponse_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateTrailResponse_KmsKeyId})
-var sCreateTrailResponse_IsOrganizationTrail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsOrganizationTrail", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTrailResponse_IsOrganizationTrail})
-var sCreateTrailResponse_RecursiveLogging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecursiveLogging", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTrailResponse_RecursiveLogging})
-var sDeleteChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChannelRequest, Members: &mDeleteChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteChannelRequest})
-var sDeleteChannelRequest_Channel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Channel", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eDeleteChannelRequest_Channel})
-var sDeleteChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteChannelResponse})
-var sDeleteDashboardRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDashboardRequest, Members: &mDeleteDashboardRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDashboardRequest})
-var sDeleteDashboardRequest_DashboardId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardId", ID: &i_DashboardArn, Type: smithy.ShapeTypeString, Ext: &eDeleteDashboardRequest_DashboardId})
-var sDeleteDashboardResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDashboardResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDashboardResponse})
-var sDeleteEventDataStoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventDataStoreRequest, Members: &mDeleteEventDataStoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEventDataStoreRequest})
-var sDeleteEventDataStoreRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eDeleteEventDataStoreRequest_EventDataStore})
-var sDeleteEventDataStoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventDataStoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEventDataStoreResponse})
-var sDeleteResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicyRequest, Members: &mDeleteResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourcePolicyRequest})
-var sDeleteResourcePolicyRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyRequest_ResourceArn})
-var sDeleteResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourcePolicyResponse})
-var sDeleteTrailRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTrailRequest, Members: &mDeleteTrailRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTrailRequest})
-var sDeleteTrailRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDeleteTrailRequest_Name})
-var sDeleteTrailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTrailResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTrailResponse})
-var sDeregisterOrganizationDelegatedAdminRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterOrganizationDelegatedAdminRequest, Members: &mDeregisterOrganizationDelegatedAdminRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterOrganizationDelegatedAdminRequest})
-var sDeregisterOrganizationDelegatedAdminRequest_DelegatedAdminAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DelegatedAdminAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDeregisterOrganizationDelegatedAdminRequest_DelegatedAdminAccountId})
-var sDeregisterOrganizationDelegatedAdminResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterOrganizationDelegatedAdminResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterOrganizationDelegatedAdminResponse})
-var sDescribeQueryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeQueryRequest, Members: &mDescribeQueryRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeQueryRequest})
-var sDescribeQueryRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eDescribeQueryRequest_EventDataStore})
-var sDescribeQueryRequest_QueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDescribeQueryRequest_QueryId})
-var sDescribeQueryRequest_QueryAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryAlias", ID: &i_QueryAlias, Type: smithy.ShapeTypeString, Ext: &eDescribeQueryRequest_QueryAlias})
-var sDescribeQueryRequest_RefreshId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RefreshId", ID: &i_RefreshId, Type: smithy.ShapeTypeString, Ext: &eDescribeQueryRequest_RefreshId})
-var sDescribeQueryRequest_EventDataStoreOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreOwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDescribeQueryRequest_EventDataStoreOwnerAccountId})
-var sDescribeQueryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeQueryResponse, Members: &mDescribeQueryResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeQueryResponse})
-var sDescribeQueryResponse_QueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDescribeQueryResponse_QueryId})
-var sDescribeQueryResponse_QueryString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryString", ID: &i_QueryStatement, Type: smithy.ShapeTypeString, Ext: &eDescribeQueryResponse_QueryString})
-var sDescribeQueryResponse_QueryStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStatus", ID: &iQueryStatus, Members: &mQueryStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeQueryResponse_QueryStatus})
-var sDescribeQueryResponse_QueryStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStatistics", ID: &iQueryStatisticsForDescribeQuery, Members: &mQueryStatisticsForDescribeQuery, Type: smithy.ShapeTypeStructure, Ext: &eDescribeQueryResponse_QueryStatistics})
-var sDescribeQueryResponse_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDescribeQueryResponse_ErrorMessage})
-var sDescribeQueryResponse_DeliveryS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryS3Uri", ID: &i_DeliveryS3Uri, Type: smithy.ShapeTypeString, Ext: &eDescribeQueryResponse_DeliveryS3Uri})
-var sDescribeQueryResponse_DeliveryStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStatus", ID: &iDeliveryStatus, Members: &mDeliveryStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeQueryResponse_DeliveryStatus})
-var sDescribeQueryResponse_Prompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prompt", ID: &i_Prompt, Type: smithy.ShapeTypeString, Ext: &eDescribeQueryResponse_Prompt})
-var sDescribeQueryResponse_EventDataStoreOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreOwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDescribeQueryResponse_EventDataStoreOwnerAccountId})
-var sDescribeTrailsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrailsRequest, Members: &mDescribeTrailsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrailsRequest})
-var sDescribeTrailsRequest_trailNameList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trailNameList", ID: &i_TrailNameList, Members: &m_TrailNameList, Type: smithy.ShapeTypeList, Ext: &eDescribeTrailsRequest_trailNameList})
-var sDescribeTrailsRequest_includeShadowTrails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeShadowTrails", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeTrailsRequest_includeShadowTrails})
-var sDescribeTrailsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrailsResponse, Members: &mDescribeTrailsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrailsResponse})
-var sDescribeTrailsResponse_trailList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trailList", ID: &i_TrailList, Members: &m_TrailList, Type: smithy.ShapeTypeList, Ext: &eDescribeTrailsResponse_trailList})
-var sDisableFederationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableFederationRequest, Members: &mDisableFederationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableFederationRequest})
-var sDisableFederationRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eDisableFederationRequest_EventDataStore})
-var sDisableFederationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableFederationResponse, Members: &mDisableFederationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisableFederationResponse})
-var sDisableFederationResponse_EventDataStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreArn", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eDisableFederationResponse_EventDataStoreArn})
-var sDisableFederationResponse_FederationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederationStatus", ID: &iFederationStatus, Members: &mFederationStatus, Type: smithy.ShapeTypeEnum, Ext: &eDisableFederationResponse_FederationStatus})
-var sEnableFederationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableFederationRequest, Members: &mEnableFederationRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableFederationRequest})
-var sEnableFederationRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eEnableFederationRequest_EventDataStore})
-var sEnableFederationRequest_FederationRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederationRoleArn", ID: &i_FederationRoleArn, Type: smithy.ShapeTypeString, Ext: &eEnableFederationRequest_FederationRoleArn})
-var sEnableFederationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableFederationResponse, Members: &mEnableFederationResponse, Type: smithy.ShapeTypeStructure, Ext: &eEnableFederationResponse})
-var sEnableFederationResponse_EventDataStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreArn", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eEnableFederationResponse_EventDataStoreArn})
-var sEnableFederationResponse_FederationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederationStatus", ID: &iFederationStatus, Members: &mFederationStatus, Type: smithy.ShapeTypeEnum, Ext: &eEnableFederationResponse_FederationStatus})
-var sEnableFederationResponse_FederationRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederationRoleArn", ID: &i_FederationRoleArn, Type: smithy.ShapeTypeString, Ext: &eEnableFederationResponse_FederationRoleArn})
-var sGenerateQueryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateQueryRequest, Members: &mGenerateQueryRequest, Type: smithy.ShapeTypeStructure, Ext: &eGenerateQueryRequest})
-var sGenerateQueryRequest_EventDataStores = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStores", ID: &i_EventDataStoreList, Members: &m_EventDataStoreList, Type: smithy.ShapeTypeList, Ext: &eGenerateQueryRequest_EventDataStores})
-var sGenerateQueryRequest_Prompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prompt", ID: &i_Prompt, Type: smithy.ShapeTypeString, Ext: &eGenerateQueryRequest_Prompt})
-var sGenerateQueryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateQueryResponse, Members: &mGenerateQueryResponse, Type: smithy.ShapeTypeStructure, Ext: &eGenerateQueryResponse})
-var sGenerateQueryResponse_QueryStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStatement", ID: &i_QueryStatement, Type: smithy.ShapeTypeString, Ext: &eGenerateQueryResponse_QueryStatement})
-var sGenerateQueryResponse_QueryAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryAlias", ID: &i_QueryAlias, Type: smithy.ShapeTypeString, Ext: &eGenerateQueryResponse_QueryAlias})
-var sGenerateQueryResponse_EventDataStoreOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreOwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGenerateQueryResponse_EventDataStoreOwnerAccountId})
-var sGetChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelRequest, Members: &mGetChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelRequest})
-var sGetChannelRequest_Channel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Channel", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eGetChannelRequest_Channel})
-var sGetChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelResponse, Members: &mGetChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelResponse})
-var sGetChannelResponse_ChannelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eGetChannelResponse_ChannelArn})
-var sGetChannelResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eGetChannelResponse_Name})
-var sGetChannelResponse_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &eGetChannelResponse_Source})
-var sGetChannelResponse_SourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceConfig", ID: &iSourceConfig, Members: &mSourceConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelResponse_SourceConfig})
-var sGetChannelResponse_Destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destinations", ID: &i_Destinations, Members: &m_Destinations, Type: smithy.ShapeTypeList, Ext: &eGetChannelResponse_Destinations})
-var sGetChannelResponse_IngestionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngestionStatus", ID: &iIngestionStatus, Members: &mIngestionStatus, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelResponse_IngestionStatus})
-var sGetDashboardRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDashboardRequest, Members: &mGetDashboardRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDashboardRequest})
-var sGetDashboardRequest_DashboardId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardId", ID: &i_DashboardArn, Type: smithy.ShapeTypeString, Ext: &eGetDashboardRequest_DashboardId})
-var sGetDashboardResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDashboardResponse, Members: &mGetDashboardResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDashboardResponse})
-var sGetDashboardResponse_DashboardArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardArn", ID: &i_DashboardArn, Type: smithy.ShapeTypeString, Ext: &eGetDashboardResponse_DashboardArn})
-var sGetDashboardResponse_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iDashboardType, Members: &mDashboardType, Type: smithy.ShapeTypeEnum, Ext: &eGetDashboardResponse_Type})
-var sGetDashboardResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDashboardStatus, Members: &mDashboardStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDashboardResponse_Status})
-var sGetDashboardResponse_Widgets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Widgets", ID: &i_WidgetList, Members: &m_WidgetList, Type: smithy.ShapeTypeList, Ext: &eGetDashboardResponse_Widgets})
-var sGetDashboardResponse_RefreshSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RefreshSchedule", ID: &iRefreshSchedule, Members: &mRefreshSchedule, Type: smithy.ShapeTypeStructure, Ext: &eGetDashboardResponse_RefreshSchedule})
-var sGetDashboardResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDashboardResponse_CreatedTimestamp})
-var sGetDashboardResponse_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDashboardResponse_UpdatedTimestamp})
-var sGetDashboardResponse_LastRefreshId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastRefreshId", ID: &i_RefreshId, Type: smithy.ShapeTypeString, Ext: &eGetDashboardResponse_LastRefreshId})
-var sGetDashboardResponse_LastRefreshFailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastRefreshFailureReason", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eGetDashboardResponse_LastRefreshFailureReason})
-var sGetDashboardResponse_TerminationProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminationProtectionEnabled", ID: &i_TerminationProtectionEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eGetDashboardResponse_TerminationProtectionEnabled})
-var sGetEventConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventConfigurationRequest, Members: &mGetEventConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEventConfigurationRequest})
-var sGetEventConfigurationRequest_TrailName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetEventConfigurationRequest_TrailName})
-var sGetEventConfigurationRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetEventConfigurationRequest_EventDataStore})
-var sGetEventConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventConfigurationResponse, Members: &mGetEventConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEventConfigurationResponse})
-var sGetEventConfigurationResponse_TrailARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailARN", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetEventConfigurationResponse_TrailARN})
-var sGetEventConfigurationResponse_EventDataStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreArn", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eGetEventConfigurationResponse_EventDataStoreArn})
-var sGetEventConfigurationResponse_MaxEventSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxEventSize", ID: &iMaxEventSize, Members: &mMaxEventSize, Type: smithy.ShapeTypeEnum, Ext: &eGetEventConfigurationResponse_MaxEventSize})
-var sGetEventConfigurationResponse_ContextKeySelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContextKeySelectors", ID: &i_ContextKeySelectors, Members: &m_ContextKeySelectors, Type: smithy.ShapeTypeList, Ext: &eGetEventConfigurationResponse_ContextKeySelectors})
-var sGetEventConfigurationResponse_AggregationConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AggregationConfigurations", ID: &i_AggregationConfigurations, Members: &m_AggregationConfigurations, Type: smithy.ShapeTypeList, Ext: &eGetEventConfigurationResponse_AggregationConfigurations})
-var sGetEventDataStoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventDataStoreRequest, Members: &mGetEventDataStoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEventDataStoreRequest})
-var sGetEventDataStoreRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eGetEventDataStoreRequest_EventDataStore})
-var sGetEventDataStoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventDataStoreResponse, Members: &mGetEventDataStoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEventDataStoreResponse})
-var sGetEventDataStoreResponse_EventDataStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreArn", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eGetEventDataStoreResponse_EventDataStoreArn})
-var sGetEventDataStoreResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EventDataStoreName, Type: smithy.ShapeTypeString, Ext: &eGetEventDataStoreResponse_Name})
-var sGetEventDataStoreResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iEventDataStoreStatus, Members: &mEventDataStoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetEventDataStoreResponse_Status})
-var sGetEventDataStoreResponse_AdvancedEventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdvancedEventSelectors", ID: &i_AdvancedEventSelectors, Members: &m_AdvancedEventSelectors, Type: smithy.ShapeTypeList, Ext: &eGetEventDataStoreResponse_AdvancedEventSelectors})
-var sGetEventDataStoreResponse_MultiRegionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiRegionEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetEventDataStoreResponse_MultiRegionEnabled})
-var sGetEventDataStoreResponse_OrganizationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetEventDataStoreResponse_OrganizationEnabled})
-var sGetEventDataStoreResponse_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &i_RetentionPeriod, Type: smithy.ShapeTypeInteger, Ext: &eGetEventDataStoreResponse_RetentionPeriod})
-var sGetEventDataStoreResponse_TerminationProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminationProtectionEnabled", ID: &i_TerminationProtectionEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eGetEventDataStoreResponse_TerminationProtectionEnabled})
-var sGetEventDataStoreResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetEventDataStoreResponse_CreatedTimestamp})
-var sGetEventDataStoreResponse_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetEventDataStoreResponse_UpdatedTimestamp})
-var sGetEventDataStoreResponse_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_EventDataStoreKmsKeyId, Type: smithy.ShapeTypeString, Ext: &eGetEventDataStoreResponse_KmsKeyId})
-var sGetEventDataStoreResponse_BillingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingMode", ID: &iBillingMode, Members: &mBillingMode, Type: smithy.ShapeTypeEnum, Ext: &eGetEventDataStoreResponse_BillingMode})
-var sGetEventDataStoreResponse_FederationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederationStatus", ID: &iFederationStatus, Members: &mFederationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetEventDataStoreResponse_FederationStatus})
-var sGetEventDataStoreResponse_FederationRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederationRoleArn", ID: &i_FederationRoleArn, Type: smithy.ShapeTypeString, Ext: &eGetEventDataStoreResponse_FederationRoleArn})
-var sGetEventDataStoreResponse_PartitionKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartitionKeys", ID: &i_PartitionKeyList, Members: &m_PartitionKeyList, Type: smithy.ShapeTypeList, Ext: &eGetEventDataStoreResponse_PartitionKeys})
-var sGetEventSelectorsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventSelectorsRequest, Members: &mGetEventSelectorsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEventSelectorsRequest})
-var sGetEventSelectorsRequest_TrailName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetEventSelectorsRequest_TrailName})
-var sGetEventSelectorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventSelectorsResponse, Members: &mGetEventSelectorsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEventSelectorsResponse})
-var sGetEventSelectorsResponse_TrailARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailARN", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetEventSelectorsResponse_TrailARN})
-var sGetEventSelectorsResponse_EventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventSelectors", ID: &i_EventSelectors, Members: &m_EventSelectors, Type: smithy.ShapeTypeList, Ext: &eGetEventSelectorsResponse_EventSelectors})
-var sGetEventSelectorsResponse_AdvancedEventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdvancedEventSelectors", ID: &i_AdvancedEventSelectors, Members: &m_AdvancedEventSelectors, Type: smithy.ShapeTypeList, Ext: &eGetEventSelectorsResponse_AdvancedEventSelectors})
-var sGetImportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImportRequest, Members: &mGetImportRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetImportRequest})
-var sGetImportRequest_ImportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eGetImportRequest_ImportId})
-var sGetImportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImportResponse, Members: &mGetImportResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetImportResponse})
-var sGetImportResponse_ImportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eGetImportResponse_ImportId})
-var sGetImportResponse_Destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destinations", ID: &i_ImportDestinations, Members: &m_ImportDestinations, Type: smithy.ShapeTypeList, Ext: &eGetImportResponse_Destinations})
-var sGetImportResponse_ImportSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportSource", ID: &iImportSource, Members: &mImportSource, Type: smithy.ShapeTypeStructure, Ext: &eGetImportResponse_ImportSource})
-var sGetImportResponse_StartEventTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartEventTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetImportResponse_StartEventTime})
-var sGetImportResponse_EndEventTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndEventTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetImportResponse_EndEventTime})
-var sGetImportResponse_ImportStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportStatus", ID: &iImportStatus, Members: &mImportStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetImportResponse_ImportStatus})
-var sGetImportResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetImportResponse_CreatedTimestamp})
-var sGetImportResponse_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetImportResponse_UpdatedTimestamp})
-var sGetImportResponse_ImportStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportStatistics", ID: &iImportStatistics, Members: &mImportStatistics, Type: smithy.ShapeTypeStructure, Ext: &eGetImportResponse_ImportStatistics})
-var sGetInsightSelectorsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInsightSelectorsRequest, Members: &mGetInsightSelectorsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetInsightSelectorsRequest})
-var sGetInsightSelectorsRequest_TrailName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetInsightSelectorsRequest_TrailName})
-var sGetInsightSelectorsRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eGetInsightSelectorsRequest_EventDataStore})
-var sGetInsightSelectorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInsightSelectorsResponse, Members: &mGetInsightSelectorsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetInsightSelectorsResponse})
-var sGetInsightSelectorsResponse_TrailARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailARN", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetInsightSelectorsResponse_TrailARN})
-var sGetInsightSelectorsResponse_InsightSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightSelectors", ID: &i_InsightSelectors, Members: &m_InsightSelectors, Type: smithy.ShapeTypeList, Ext: &eGetInsightSelectorsResponse_InsightSelectors})
-var sGetInsightSelectorsResponse_EventDataStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreArn", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eGetInsightSelectorsResponse_EventDataStoreArn})
-var sGetInsightSelectorsResponse_InsightsDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightsDestination", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eGetInsightSelectorsResponse_InsightsDestination})
-var sGetQueryResultsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsRequest, Members: &mGetQueryResultsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsRequest})
-var sGetQueryResultsRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsRequest_EventDataStore})
-var sGetQueryResultsRequest_QueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsRequest_QueryId})
-var sGetQueryResultsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsRequest_NextToken})
-var sGetQueryResultsRequest_MaxQueryResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxQueryResults", ID: &i_MaxQueryResults, Type: smithy.ShapeTypeInteger, Ext: &eGetQueryResultsRequest_MaxQueryResults})
-var sGetQueryResultsRequest_EventDataStoreOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreOwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsRequest_EventDataStoreOwnerAccountId})
-var sGetQueryResultsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsResponse, Members: &mGetQueryResultsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsResponse})
-var sGetQueryResultsResponse_QueryStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStatus", ID: &iQueryStatus, Members: &mQueryStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetQueryResultsResponse_QueryStatus})
-var sGetQueryResultsResponse_QueryStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStatistics", ID: &iQueryStatistics, Members: &mQueryStatistics, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsResponse_QueryStatistics})
-var sGetQueryResultsResponse_QueryResultRows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryResultRows", ID: &i_QueryResultRows, Members: &m_QueryResultRows, Type: smithy.ShapeTypeList, Ext: &eGetQueryResultsResponse_QueryResultRows})
-var sGetQueryResultsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsResponse_NextToken})
-var sGetQueryResultsResponse_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsResponse_ErrorMessage})
-var sGetResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyRequest, Members: &mGetResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyRequest})
-var sGetResourcePolicyRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyRequest_ResourceArn})
-var sGetResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyResponse, Members: &mGetResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyResponse})
-var sGetResourcePolicyResponse_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyResponse_ResourceArn})
-var sGetResourcePolicyResponse_ResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcePolicy", ID: &i_ResourcePolicy, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyResponse_ResourcePolicy})
-var sGetResourcePolicyResponse_DelegatedAdminResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DelegatedAdminResourcePolicy", ID: &i_ResourcePolicy, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyResponse_DelegatedAdminResourcePolicy})
-var sGetTrailRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTrailRequest, Members: &mGetTrailRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTrailRequest})
-var sGetTrailRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetTrailRequest_Name})
-var sGetTrailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTrailResponse, Members: &mGetTrailResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTrailResponse})
-var sGetTrailResponse_Trail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Trail", ID: &iTrail, Members: &mTrail, Type: smithy.ShapeTypeStructure, Ext: &eGetTrailResponse_Trail})
-var sGetTrailStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTrailStatusRequest, Members: &mGetTrailStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTrailStatusRequest})
-var sGetTrailStatusRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetTrailStatusRequest_Name})
-var sGetTrailStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTrailStatusResponse, Members: &mGetTrailStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTrailStatusResponse})
-var sGetTrailStatusResponse_IsLogging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsLogging", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetTrailStatusResponse_IsLogging})
-var sGetTrailStatusResponse_LatestDeliveryError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestDeliveryError", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetTrailStatusResponse_LatestDeliveryError})
-var sGetTrailStatusResponse_LatestNotificationError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestNotificationError", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetTrailStatusResponse_LatestNotificationError})
-var sGetTrailStatusResponse_LatestDeliveryTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestDeliveryTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTrailStatusResponse_LatestDeliveryTime})
-var sGetTrailStatusResponse_LatestNotificationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestNotificationTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTrailStatusResponse_LatestNotificationTime})
-var sGetTrailStatusResponse_StartLoggingTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartLoggingTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTrailStatusResponse_StartLoggingTime})
-var sGetTrailStatusResponse_StopLoggingTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StopLoggingTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTrailStatusResponse_StopLoggingTime})
-var sGetTrailStatusResponse_LatestCloudWatchLogsDeliveryError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestCloudWatchLogsDeliveryError", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetTrailStatusResponse_LatestCloudWatchLogsDeliveryError})
-var sGetTrailStatusResponse_LatestCloudWatchLogsDeliveryTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestCloudWatchLogsDeliveryTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTrailStatusResponse_LatestCloudWatchLogsDeliveryTime})
-var sGetTrailStatusResponse_LatestDigestDeliveryTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestDigestDeliveryTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTrailStatusResponse_LatestDigestDeliveryTime})
-var sGetTrailStatusResponse_LatestDigestDeliveryError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestDigestDeliveryError", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetTrailStatusResponse_LatestDigestDeliveryError})
-var sGetTrailStatusResponse_LatestDeliveryAttemptTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestDeliveryAttemptTime", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetTrailStatusResponse_LatestDeliveryAttemptTime})
-var sGetTrailStatusResponse_LatestNotificationAttemptTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestNotificationAttemptTime", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetTrailStatusResponse_LatestNotificationAttemptTime})
-var sGetTrailStatusResponse_LatestNotificationAttemptSucceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestNotificationAttemptSucceeded", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetTrailStatusResponse_LatestNotificationAttemptSucceeded})
-var sGetTrailStatusResponse_LatestDeliveryAttemptSucceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestDeliveryAttemptSucceeded", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetTrailStatusResponse_LatestDeliveryAttemptSucceeded})
-var sGetTrailStatusResponse_TimeLoggingStarted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeLoggingStarted", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetTrailStatusResponse_TimeLoggingStarted})
-var sGetTrailStatusResponse_TimeLoggingStopped = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeLoggingStopped", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetTrailStatusResponse_TimeLoggingStopped})
-var sListChannelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelsRequest, Members: &mListChannelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListChannelsRequest})
-var sListChannelsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListChannelsMaxResultsCount, Type: smithy.ShapeTypeInteger, Ext: &eListChannelsRequest_MaxResults})
-var sListChannelsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListChannelsRequest_NextToken})
-var sListChannelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelsResponse, Members: &mListChannelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListChannelsResponse})
-var sListChannelsResponse_Channels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Channels", ID: &i_Channels, Members: &m_Channels, Type: smithy.ShapeTypeList, Ext: &eListChannelsResponse_Channels})
-var sListChannelsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListChannelsResponse_NextToken})
-var sListDashboardsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDashboardsRequest, Members: &mListDashboardsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDashboardsRequest})
-var sListDashboardsRequest_NamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamePrefix", ID: &i_DashboardName, Type: smithy.ShapeTypeString, Ext: &eListDashboardsRequest_NamePrefix})
-var sListDashboardsRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iDashboardType, Members: &mDashboardType, Type: smithy.ShapeTypeEnum, Ext: &eListDashboardsRequest_Type})
-var sListDashboardsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListDashboardsRequest_NextToken})
-var sListDashboardsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListDashboardsMaxResultsCount, Type: smithy.ShapeTypeInteger, Ext: &eListDashboardsRequest_MaxResults})
-var sListDashboardsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDashboardsResponse, Members: &mListDashboardsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDashboardsResponse})
-var sListDashboardsResponse_Dashboards = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dashboards", ID: &i_Dashboards, Members: &m_Dashboards, Type: smithy.ShapeTypeList, Ext: &eListDashboardsResponse_Dashboards})
-var sListDashboardsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListDashboardsResponse_NextToken})
-var sListEventDataStoresRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventDataStoresRequest, Members: &mListEventDataStoresRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEventDataStoresRequest})
-var sListEventDataStoresRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListEventDataStoresRequest_NextToken})
-var sListEventDataStoresRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListEventDataStoresMaxResultsCount, Type: smithy.ShapeTypeInteger, Ext: &eListEventDataStoresRequest_MaxResults})
-var sListEventDataStoresResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventDataStoresResponse, Members: &mListEventDataStoresResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEventDataStoresResponse})
-var sListEventDataStoresResponse_EventDataStores = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStores", ID: &i_EventDataStores, Members: &m_EventDataStores, Type: smithy.ShapeTypeList, Ext: &eListEventDataStoresResponse_EventDataStores})
-var sListEventDataStoresResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListEventDataStoresResponse_NextToken})
-var sListImportFailuresRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImportFailuresRequest, Members: &mListImportFailuresRequest, Type: smithy.ShapeTypeStructure, Ext: &eListImportFailuresRequest})
-var sListImportFailuresRequest_ImportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eListImportFailuresRequest_ImportId})
-var sListImportFailuresRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListImportFailuresMaxResultsCount, Type: smithy.ShapeTypeInteger, Ext: &eListImportFailuresRequest_MaxResults})
-var sListImportFailuresRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListImportFailuresRequest_NextToken})
-var sListImportFailuresResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImportFailuresResponse, Members: &mListImportFailuresResponse, Type: smithy.ShapeTypeStructure, Ext: &eListImportFailuresResponse})
-var sListImportFailuresResponse_Failures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failures", ID: &i_ImportFailureList, Members: &m_ImportFailureList, Type: smithy.ShapeTypeList, Ext: &eListImportFailuresResponse_Failures})
-var sListImportFailuresResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListImportFailuresResponse_NextToken})
-var sListImportsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImportsRequest, Members: &mListImportsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListImportsRequest})
-var sListImportsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListImportsMaxResultsCount, Type: smithy.ShapeTypeInteger, Ext: &eListImportsRequest_MaxResults})
-var sListImportsRequest_Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destination", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eListImportsRequest_Destination})
-var sListImportsRequest_ImportStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportStatus", ID: &iImportStatus, Members: &mImportStatus, Type: smithy.ShapeTypeEnum, Ext: &eListImportsRequest_ImportStatus})
-var sListImportsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListImportsRequest_NextToken})
-var sListImportsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImportsResponse, Members: &mListImportsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListImportsResponse})
-var sListImportsResponse_Imports = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Imports", ID: &i_ImportsList, Members: &m_ImportsList, Type: smithy.ShapeTypeList, Ext: &eListImportsResponse_Imports})
-var sListImportsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListImportsResponse_NextToken})
-var sListInsightsDataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInsightsDataRequest, Members: &mListInsightsDataRequest, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsDataRequest})
-var sListInsightsDataRequest_InsightSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightSource", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eListInsightsDataRequest_InsightSource})
-var sListInsightsDataRequest_DataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataType", ID: &iListInsightsDataType, Members: &mListInsightsDataType, Type: smithy.ShapeTypeEnum, Ext: &eListInsightsDataRequest_DataType})
-var sListInsightsDataRequest_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_ListInsightsDataDimensions, Members: &m_ListInsightsDataDimensions, Type: smithy.ShapeTypeMap, Ext: &eListInsightsDataRequest_Dimensions})
-var sListInsightsDataRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eListInsightsDataRequest_StartTime})
-var sListInsightsDataRequest_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eListInsightsDataRequest_EndTime})
-var sListInsightsDataRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListInsightsDataMaxResultsCount, Type: smithy.ShapeTypeInteger, Ext: &eListInsightsDataRequest_MaxResults})
-var sListInsightsDataRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListInsightsDataRequest_NextToken})
-var sListInsightsDataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInsightsDataResponse, Members: &mListInsightsDataResponse, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsDataResponse})
-var sListInsightsDataResponse_Events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Events", ID: &i_EventsList, Members: &m_EventsList, Type: smithy.ShapeTypeList, Ext: &eListInsightsDataResponse_Events})
-var sListInsightsDataResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListInsightsDataResponse_NextToken})
-var sListInsightsMetricDataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInsightsMetricDataRequest, Members: &mListInsightsMetricDataRequest, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsMetricDataRequest})
-var sListInsightsMetricDataRequest_TrailName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListInsightsMetricDataRequest_TrailName})
-var sListInsightsMetricDataRequest_EventSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventSource", ID: &i_EventSource, Type: smithy.ShapeTypeString, Ext: &eListInsightsMetricDataRequest_EventSource})
-var sListInsightsMetricDataRequest_EventName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventName", ID: &i_EventName, Type: smithy.ShapeTypeString, Ext: &eListInsightsMetricDataRequest_EventName})
-var sListInsightsMetricDataRequest_InsightType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightType", ID: &iInsightType, Members: &mInsightType, Type: smithy.ShapeTypeEnum, Ext: &eListInsightsMetricDataRequest_InsightType})
-var sListInsightsMetricDataRequest_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eListInsightsMetricDataRequest_ErrorCode})
-var sListInsightsMetricDataRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eListInsightsMetricDataRequest_StartTime})
-var sListInsightsMetricDataRequest_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eListInsightsMetricDataRequest_EndTime})
-var sListInsightsMetricDataRequest_Period = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Period", ID: &i_InsightsMetricPeriod, Type: smithy.ShapeTypeInteger, Ext: &eListInsightsMetricDataRequest_Period})
-var sListInsightsMetricDataRequest_DataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataType", ID: &iInsightsMetricDataType, Members: &mInsightsMetricDataType, Type: smithy.ShapeTypeEnum, Ext: &eListInsightsMetricDataRequest_DataType})
-var sListInsightsMetricDataRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_InsightsMetricMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListInsightsMetricDataRequest_MaxResults})
-var sListInsightsMetricDataRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_InsightsMetricNextToken, Type: smithy.ShapeTypeString, Ext: &eListInsightsMetricDataRequest_NextToken})
-var sListInsightsMetricDataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInsightsMetricDataResponse, Members: &mListInsightsMetricDataResponse, Type: smithy.ShapeTypeStructure, Ext: &eListInsightsMetricDataResponse})
-var sListInsightsMetricDataResponse_TrailARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailARN", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListInsightsMetricDataResponse_TrailARN})
-var sListInsightsMetricDataResponse_EventSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventSource", ID: &i_EventSource, Type: smithy.ShapeTypeString, Ext: &eListInsightsMetricDataResponse_EventSource})
-var sListInsightsMetricDataResponse_EventName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventName", ID: &i_EventName, Type: smithy.ShapeTypeString, Ext: &eListInsightsMetricDataResponse_EventName})
-var sListInsightsMetricDataResponse_InsightType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightType", ID: &iInsightType, Members: &mInsightType, Type: smithy.ShapeTypeEnum, Ext: &eListInsightsMetricDataResponse_InsightType})
-var sListInsightsMetricDataResponse_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eListInsightsMetricDataResponse_ErrorCode})
-var sListInsightsMetricDataResponse_Timestamps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamps", ID: &i_Timestamps, Members: &m_Timestamps, Type: smithy.ShapeTypeList, Ext: &eListInsightsMetricDataResponse_Timestamps})
-var sListInsightsMetricDataResponse_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_InsightsMetricValues, Members: &m_InsightsMetricValues, Type: smithy.ShapeTypeList, Ext: &eListInsightsMetricDataResponse_Values})
-var sListInsightsMetricDataResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_InsightsMetricNextToken, Type: smithy.ShapeTypeString, Ext: &eListInsightsMetricDataResponse_NextToken})
-var sListPublicKeysRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPublicKeysRequest, Members: &mListPublicKeysRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPublicKeysRequest})
-var sListPublicKeysRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eListPublicKeysRequest_StartTime})
-var sListPublicKeysRequest_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eListPublicKeysRequest_EndTime})
-var sListPublicKeysRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListPublicKeysRequest_NextToken})
-var sListPublicKeysResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPublicKeysResponse, Members: &mListPublicKeysResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPublicKeysResponse})
-var sListPublicKeysResponse_PublicKeyList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicKeyList", ID: &i_PublicKeyList, Members: &m_PublicKeyList, Type: smithy.ShapeTypeList, Ext: &eListPublicKeysResponse_PublicKeyList})
-var sListPublicKeysResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListPublicKeysResponse_NextToken})
-var sListQueriesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQueriesRequest, Members: &mListQueriesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListQueriesRequest})
-var sListQueriesRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eListQueriesRequest_EventDataStore})
-var sListQueriesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListQueriesRequest_NextToken})
-var sListQueriesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListQueriesMaxResultsCount, Type: smithy.ShapeTypeInteger, Ext: &eListQueriesRequest_MaxResults})
-var sListQueriesRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eListQueriesRequest_StartTime})
-var sListQueriesRequest_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eListQueriesRequest_EndTime})
-var sListQueriesRequest_QueryStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStatus", ID: &iQueryStatus, Members: &mQueryStatus, Type: smithy.ShapeTypeEnum, Ext: &eListQueriesRequest_QueryStatus})
-var sListQueriesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQueriesResponse, Members: &mListQueriesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListQueriesResponse})
-var sListQueriesResponse_Queries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Queries", ID: &i_Queries, Members: &m_Queries, Type: smithy.ShapeTypeList, Ext: &eListQueriesResponse_Queries})
-var sListQueriesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListQueriesResponse_NextToken})
-var sListTagsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsRequest, Members: &mListTagsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsRequest})
-var sListTagsRequest_ResourceIdList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceIdList", ID: &i_ResourceIdList, Members: &m_ResourceIdList, Type: smithy.ShapeTypeList, Ext: &eListTagsRequest_ResourceIdList})
-var sListTagsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListTagsRequest_NextToken})
-var sListTagsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsResponse, Members: &mListTagsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsResponse})
-var sListTagsResponse_ResourceTagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTagList", ID: &i_ResourceTagList, Members: &m_ResourceTagList, Type: smithy.ShapeTypeList, Ext: &eListTagsResponse_ResourceTagList})
-var sListTagsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListTagsResponse_NextToken})
-var sListTrailsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrailsRequest, Members: &mListTrailsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTrailsRequest})
-var sListTrailsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListTrailsRequest_NextToken})
-var sListTrailsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrailsResponse, Members: &mListTrailsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTrailsResponse})
-var sListTrailsResponse_Trails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Trails", ID: &i_Trails, Members: &m_Trails, Type: smithy.ShapeTypeList, Ext: &eListTrailsResponse_Trails})
-var sListTrailsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListTrailsResponse_NextToken})
-var sLookupEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLookupEventsRequest, Members: &mLookupEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eLookupEventsRequest})
-var sLookupEventsRequest_LookupAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LookupAttributes", ID: &i_LookupAttributesList, Members: &m_LookupAttributesList, Type: smithy.ShapeTypeList, Ext: &eLookupEventsRequest_LookupAttributes})
-var sLookupEventsRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eLookupEventsRequest_StartTime})
-var sLookupEventsRequest_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eLookupEventsRequest_EndTime})
-var sLookupEventsRequest_EventCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventCategory", ID: &iEventCategory, Members: &mEventCategory, Type: smithy.ShapeTypeEnum, Ext: &eLookupEventsRequest_EventCategory})
-var sLookupEventsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eLookupEventsRequest_MaxResults})
-var sLookupEventsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eLookupEventsRequest_NextToken})
-var sLookupEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLookupEventsResponse, Members: &mLookupEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eLookupEventsResponse})
-var sLookupEventsResponse_Events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Events", ID: &i_EventsList, Members: &m_EventsList, Type: smithy.ShapeTypeList, Ext: &eLookupEventsResponse_Events})
-var sLookupEventsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eLookupEventsResponse_NextToken})
-var sPutEventConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEventConfigurationRequest, Members: &mPutEventConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutEventConfigurationRequest})
-var sPutEventConfigurationRequest_TrailName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutEventConfigurationRequest_TrailName})
-var sPutEventConfigurationRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutEventConfigurationRequest_EventDataStore})
-var sPutEventConfigurationRequest_MaxEventSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxEventSize", ID: &iMaxEventSize, Members: &mMaxEventSize, Type: smithy.ShapeTypeEnum, Ext: &ePutEventConfigurationRequest_MaxEventSize})
-var sPutEventConfigurationRequest_ContextKeySelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContextKeySelectors", ID: &i_ContextKeySelectors, Members: &m_ContextKeySelectors, Type: smithy.ShapeTypeList, Ext: &ePutEventConfigurationRequest_ContextKeySelectors})
-var sPutEventConfigurationRequest_AggregationConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AggregationConfigurations", ID: &i_AggregationConfigurations, Members: &m_AggregationConfigurations, Type: smithy.ShapeTypeList, Ext: &ePutEventConfigurationRequest_AggregationConfigurations})
-var sPutEventConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEventConfigurationResponse, Members: &mPutEventConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutEventConfigurationResponse})
-var sPutEventConfigurationResponse_TrailARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailARN", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutEventConfigurationResponse_TrailARN})
-var sPutEventConfigurationResponse_EventDataStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreArn", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &ePutEventConfigurationResponse_EventDataStoreArn})
-var sPutEventConfigurationResponse_MaxEventSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxEventSize", ID: &iMaxEventSize, Members: &mMaxEventSize, Type: smithy.ShapeTypeEnum, Ext: &ePutEventConfigurationResponse_MaxEventSize})
-var sPutEventConfigurationResponse_ContextKeySelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContextKeySelectors", ID: &i_ContextKeySelectors, Members: &m_ContextKeySelectors, Type: smithy.ShapeTypeList, Ext: &ePutEventConfigurationResponse_ContextKeySelectors})
-var sPutEventConfigurationResponse_AggregationConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AggregationConfigurations", ID: &i_AggregationConfigurations, Members: &m_AggregationConfigurations, Type: smithy.ShapeTypeList, Ext: &ePutEventConfigurationResponse_AggregationConfigurations})
-var sPutEventSelectorsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEventSelectorsRequest, Members: &mPutEventSelectorsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutEventSelectorsRequest})
-var sPutEventSelectorsRequest_TrailName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutEventSelectorsRequest_TrailName})
-var sPutEventSelectorsRequest_EventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventSelectors", ID: &i_EventSelectors, Members: &m_EventSelectors, Type: smithy.ShapeTypeList, Ext: &ePutEventSelectorsRequest_EventSelectors})
-var sPutEventSelectorsRequest_AdvancedEventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdvancedEventSelectors", ID: &i_AdvancedEventSelectors, Members: &m_AdvancedEventSelectors, Type: smithy.ShapeTypeList, Ext: &ePutEventSelectorsRequest_AdvancedEventSelectors})
-var sPutEventSelectorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEventSelectorsResponse, Members: &mPutEventSelectorsResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutEventSelectorsResponse})
-var sPutEventSelectorsResponse_TrailARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailARN", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutEventSelectorsResponse_TrailARN})
-var sPutEventSelectorsResponse_EventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventSelectors", ID: &i_EventSelectors, Members: &m_EventSelectors, Type: smithy.ShapeTypeList, Ext: &ePutEventSelectorsResponse_EventSelectors})
-var sPutEventSelectorsResponse_AdvancedEventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdvancedEventSelectors", ID: &i_AdvancedEventSelectors, Members: &m_AdvancedEventSelectors, Type: smithy.ShapeTypeList, Ext: &ePutEventSelectorsResponse_AdvancedEventSelectors})
-var sPutInsightSelectorsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInsightSelectorsRequest, Members: &mPutInsightSelectorsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutInsightSelectorsRequest})
-var sPutInsightSelectorsRequest_TrailName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutInsightSelectorsRequest_TrailName})
-var sPutInsightSelectorsRequest_InsightSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightSelectors", ID: &i_InsightSelectors, Members: &m_InsightSelectors, Type: smithy.ShapeTypeList, Ext: &ePutInsightSelectorsRequest_InsightSelectors})
-var sPutInsightSelectorsRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &ePutInsightSelectorsRequest_EventDataStore})
-var sPutInsightSelectorsRequest_InsightsDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightsDestination", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &ePutInsightSelectorsRequest_InsightsDestination})
-var sPutInsightSelectorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInsightSelectorsResponse, Members: &mPutInsightSelectorsResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutInsightSelectorsResponse})
-var sPutInsightSelectorsResponse_TrailARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailARN", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutInsightSelectorsResponse_TrailARN})
-var sPutInsightSelectorsResponse_InsightSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightSelectors", ID: &i_InsightSelectors, Members: &m_InsightSelectors, Type: smithy.ShapeTypeList, Ext: &ePutInsightSelectorsResponse_InsightSelectors})
-var sPutInsightSelectorsResponse_EventDataStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreArn", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &ePutInsightSelectorsResponse_EventDataStoreArn})
-var sPutInsightSelectorsResponse_InsightsDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsightsDestination", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &ePutInsightSelectorsResponse_InsightsDestination})
-var sPutResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyRequest, Members: &mPutResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyRequest})
-var sPutResourcePolicyRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_ResourceArn})
-var sPutResourcePolicyRequest_ResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcePolicy", ID: &i_ResourcePolicy, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_ResourcePolicy})
-var sPutResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyResponse, Members: &mPutResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyResponse})
-var sPutResourcePolicyResponse_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyResponse_ResourceArn})
-var sPutResourcePolicyResponse_ResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcePolicy", ID: &i_ResourcePolicy, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyResponse_ResourcePolicy})
-var sPutResourcePolicyResponse_DelegatedAdminResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DelegatedAdminResourcePolicy", ID: &i_ResourcePolicy, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyResponse_DelegatedAdminResourcePolicy})
-var sRegisterOrganizationDelegatedAdminRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterOrganizationDelegatedAdminRequest, Members: &mRegisterOrganizationDelegatedAdminRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterOrganizationDelegatedAdminRequest})
-var sRegisterOrganizationDelegatedAdminRequest_MemberAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eRegisterOrganizationDelegatedAdminRequest_MemberAccountId})
-var sRegisterOrganizationDelegatedAdminResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterOrganizationDelegatedAdminResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegisterOrganizationDelegatedAdminResponse})
-var sRemoveTagsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsRequest, Members: &mRemoveTagsRequest, Type: smithy.ShapeTypeStructure, Ext: &eRemoveTagsRequest})
-var sRemoveTagsRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eRemoveTagsRequest_ResourceId})
-var sRemoveTagsRequest_TagsList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagsList", ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &eRemoveTagsRequest_TagsList})
-var sRemoveTagsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsResponse, Type: smithy.ShapeTypeStructure, Ext: &eRemoveTagsResponse})
-var sRestoreEventDataStoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreEventDataStoreRequest, Members: &mRestoreEventDataStoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eRestoreEventDataStoreRequest})
-var sRestoreEventDataStoreRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eRestoreEventDataStoreRequest_EventDataStore})
-var sRestoreEventDataStoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreEventDataStoreResponse, Members: &mRestoreEventDataStoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eRestoreEventDataStoreResponse})
-var sRestoreEventDataStoreResponse_EventDataStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreArn", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eRestoreEventDataStoreResponse_EventDataStoreArn})
-var sRestoreEventDataStoreResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EventDataStoreName, Type: smithy.ShapeTypeString, Ext: &eRestoreEventDataStoreResponse_Name})
-var sRestoreEventDataStoreResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iEventDataStoreStatus, Members: &mEventDataStoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eRestoreEventDataStoreResponse_Status})
-var sRestoreEventDataStoreResponse_AdvancedEventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdvancedEventSelectors", ID: &i_AdvancedEventSelectors, Members: &m_AdvancedEventSelectors, Type: smithy.ShapeTypeList, Ext: &eRestoreEventDataStoreResponse_AdvancedEventSelectors})
-var sRestoreEventDataStoreResponse_MultiRegionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiRegionEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRestoreEventDataStoreResponse_MultiRegionEnabled})
-var sRestoreEventDataStoreResponse_OrganizationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRestoreEventDataStoreResponse_OrganizationEnabled})
-var sRestoreEventDataStoreResponse_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &i_RetentionPeriod, Type: smithy.ShapeTypeInteger, Ext: &eRestoreEventDataStoreResponse_RetentionPeriod})
-var sRestoreEventDataStoreResponse_TerminationProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminationProtectionEnabled", ID: &i_TerminationProtectionEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eRestoreEventDataStoreResponse_TerminationProtectionEnabled})
-var sRestoreEventDataStoreResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRestoreEventDataStoreResponse_CreatedTimestamp})
-var sRestoreEventDataStoreResponse_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRestoreEventDataStoreResponse_UpdatedTimestamp})
-var sRestoreEventDataStoreResponse_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_EventDataStoreKmsKeyId, Type: smithy.ShapeTypeString, Ext: &eRestoreEventDataStoreResponse_KmsKeyId})
-var sRestoreEventDataStoreResponse_BillingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingMode", ID: &iBillingMode, Members: &mBillingMode, Type: smithy.ShapeTypeEnum, Ext: &eRestoreEventDataStoreResponse_BillingMode})
-var sSearchSampleQueriesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSampleQueriesRequest, Members: &mSearchSampleQueriesRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchSampleQueriesRequest})
-var sSearchSampleQueriesRequest_SearchPhrase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchPhrase", ID: &i_SearchSampleQueriesSearchPhrase, Type: smithy.ShapeTypeString, Ext: &eSearchSampleQueriesRequest_SearchPhrase})
-var sSearchSampleQueriesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_SearchSampleQueriesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchSampleQueriesRequest_MaxResults})
-var sSearchSampleQueriesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eSearchSampleQueriesRequest_NextToken})
-var sSearchSampleQueriesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSampleQueriesResponse, Members: &mSearchSampleQueriesResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchSampleQueriesResponse})
-var sSearchSampleQueriesResponse_SearchResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchResults", ID: &i_SearchSampleQueriesSearchResults, Members: &m_SearchSampleQueriesSearchResults, Type: smithy.ShapeTypeList, Ext: &eSearchSampleQueriesResponse_SearchResults})
-var sSearchSampleQueriesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eSearchSampleQueriesResponse_NextToken})
-var sStartDashboardRefreshRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDashboardRefreshRequest, Members: &mStartDashboardRefreshRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartDashboardRefreshRequest})
-var sStartDashboardRefreshRequest_DashboardId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardId", ID: &i_DashboardArn, Type: smithy.ShapeTypeString, Ext: &eStartDashboardRefreshRequest_DashboardId})
-var sStartDashboardRefreshRequest_QueryParameterValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryParameterValues", ID: &i_QueryParameterValues, Members: &m_QueryParameterValues, Type: smithy.ShapeTypeMap, Ext: &eStartDashboardRefreshRequest_QueryParameterValues})
-var sStartDashboardRefreshResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDashboardRefreshResponse, Members: &mStartDashboardRefreshResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartDashboardRefreshResponse})
-var sStartDashboardRefreshResponse_RefreshId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RefreshId", ID: &i_RefreshId, Type: smithy.ShapeTypeString, Ext: &eStartDashboardRefreshResponse_RefreshId})
-var sStartEventDataStoreIngestionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartEventDataStoreIngestionRequest, Members: &mStartEventDataStoreIngestionRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartEventDataStoreIngestionRequest})
-var sStartEventDataStoreIngestionRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eStartEventDataStoreIngestionRequest_EventDataStore})
-var sStartEventDataStoreIngestionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartEventDataStoreIngestionResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartEventDataStoreIngestionResponse})
-var sStartImportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartImportRequest, Members: &mStartImportRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartImportRequest})
-var sStartImportRequest_Destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destinations", ID: &i_ImportDestinations, Members: &m_ImportDestinations, Type: smithy.ShapeTypeList, Ext: &eStartImportRequest_Destinations})
-var sStartImportRequest_ImportSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportSource", ID: &iImportSource, Members: &mImportSource, Type: smithy.ShapeTypeStructure, Ext: &eStartImportRequest_ImportSource})
-var sStartImportRequest_StartEventTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartEventTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eStartImportRequest_StartEventTime})
-var sStartImportRequest_EndEventTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndEventTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eStartImportRequest_EndEventTime})
-var sStartImportRequest_ImportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eStartImportRequest_ImportId})
-var sStartImportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartImportResponse, Members: &mStartImportResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartImportResponse})
-var sStartImportResponse_ImportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eStartImportResponse_ImportId})
-var sStartImportResponse_Destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destinations", ID: &i_ImportDestinations, Members: &m_ImportDestinations, Type: smithy.ShapeTypeList, Ext: &eStartImportResponse_Destinations})
-var sStartImportResponse_ImportSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportSource", ID: &iImportSource, Members: &mImportSource, Type: smithy.ShapeTypeStructure, Ext: &eStartImportResponse_ImportSource})
-var sStartImportResponse_StartEventTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartEventTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eStartImportResponse_StartEventTime})
-var sStartImportResponse_EndEventTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndEventTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eStartImportResponse_EndEventTime})
-var sStartImportResponse_ImportStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportStatus", ID: &iImportStatus, Members: &mImportStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartImportResponse_ImportStatus})
-var sStartImportResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eStartImportResponse_CreatedTimestamp})
-var sStartImportResponse_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eStartImportResponse_UpdatedTimestamp})
-var sStartLoggingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartLoggingRequest, Members: &mStartLoggingRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartLoggingRequest})
-var sStartLoggingRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStartLoggingRequest_Name})
-var sStartLoggingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartLoggingResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartLoggingResponse})
-var sStartQueryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryRequest, Members: &mStartQueryRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryRequest})
-var sStartQueryRequest_QueryStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStatement", ID: &i_QueryStatement, Type: smithy.ShapeTypeString, Ext: &eStartQueryRequest_QueryStatement})
-var sStartQueryRequest_DeliveryS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryS3Uri", ID: &i_DeliveryS3Uri, Type: smithy.ShapeTypeString, Ext: &eStartQueryRequest_DeliveryS3Uri})
-var sStartQueryRequest_QueryAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryAlias", ID: &i_QueryAlias, Type: smithy.ShapeTypeString, Ext: &eStartQueryRequest_QueryAlias})
-var sStartQueryRequest_QueryParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryParameters", ID: &i_QueryParameters, Members: &m_QueryParameters, Type: smithy.ShapeTypeList, Ext: &eStartQueryRequest_QueryParameters})
-var sStartQueryRequest_EventDataStoreOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreOwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eStartQueryRequest_EventDataStoreOwnerAccountId})
-var sStartQueryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryResponse, Members: &mStartQueryResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryResponse})
-var sStartQueryResponse_QueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eStartQueryResponse_QueryId})
-var sStartQueryResponse_EventDataStoreOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreOwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eStartQueryResponse_EventDataStoreOwnerAccountId})
-var sStopEventDataStoreIngestionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopEventDataStoreIngestionRequest, Members: &mStopEventDataStoreIngestionRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopEventDataStoreIngestionRequest})
-var sStopEventDataStoreIngestionRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eStopEventDataStoreIngestionRequest_EventDataStore})
-var sStopEventDataStoreIngestionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopEventDataStoreIngestionResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopEventDataStoreIngestionResponse})
-var sStopImportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopImportRequest, Members: &mStopImportRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopImportRequest})
-var sStopImportRequest_ImportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eStopImportRequest_ImportId})
-var sStopImportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopImportResponse, Members: &mStopImportResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopImportResponse})
-var sStopImportResponse_ImportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eStopImportResponse_ImportId})
-var sStopImportResponse_ImportSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportSource", ID: &iImportSource, Members: &mImportSource, Type: smithy.ShapeTypeStructure, Ext: &eStopImportResponse_ImportSource})
-var sStopImportResponse_Destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destinations", ID: &i_ImportDestinations, Members: &m_ImportDestinations, Type: smithy.ShapeTypeList, Ext: &eStopImportResponse_Destinations})
-var sStopImportResponse_ImportStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportStatus", ID: &iImportStatus, Members: &mImportStatus, Type: smithy.ShapeTypeEnum, Ext: &eStopImportResponse_ImportStatus})
-var sStopImportResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eStopImportResponse_CreatedTimestamp})
-var sStopImportResponse_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eStopImportResponse_UpdatedTimestamp})
-var sStopImportResponse_StartEventTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartEventTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eStopImportResponse_StartEventTime})
-var sStopImportResponse_EndEventTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndEventTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eStopImportResponse_EndEventTime})
-var sStopImportResponse_ImportStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportStatistics", ID: &iImportStatistics, Members: &mImportStatistics, Type: smithy.ShapeTypeStructure, Ext: &eStopImportResponse_ImportStatistics})
-var sStopLoggingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopLoggingRequest, Members: &mStopLoggingRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopLoggingRequest})
-var sStopLoggingRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStopLoggingRequest_Name})
-var sStopLoggingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopLoggingResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopLoggingResponse})
-var sUpdateChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannelRequest, Members: &mUpdateChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelRequest})
-var sUpdateChannelRequest_Channel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Channel", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelRequest_Channel})
-var sUpdateChannelRequest_Destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destinations", ID: &i_Destinations, Members: &m_Destinations, Type: smithy.ShapeTypeList, Ext: &eUpdateChannelRequest_Destinations})
-var sUpdateChannelRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelRequest_Name})
-var sUpdateChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannelResponse, Members: &mUpdateChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelResponse})
-var sUpdateChannelResponse_ChannelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelResponse_ChannelArn})
-var sUpdateChannelResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelResponse_Name})
-var sUpdateChannelResponse_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelResponse_Source})
-var sUpdateChannelResponse_Destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destinations", ID: &i_Destinations, Members: &m_Destinations, Type: smithy.ShapeTypeList, Ext: &eUpdateChannelResponse_Destinations})
-var sUpdateDashboardRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDashboardRequest, Members: &mUpdateDashboardRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDashboardRequest})
-var sUpdateDashboardRequest_DashboardId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardId", ID: &i_DashboardArn, Type: smithy.ShapeTypeString, Ext: &eUpdateDashboardRequest_DashboardId})
-var sUpdateDashboardRequest_Widgets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Widgets", ID: &i_RequestWidgetList, Members: &m_RequestWidgetList, Type: smithy.ShapeTypeList, Ext: &eUpdateDashboardRequest_Widgets})
-var sUpdateDashboardRequest_RefreshSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RefreshSchedule", ID: &iRefreshSchedule, Members: &mRefreshSchedule, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDashboardRequest_RefreshSchedule})
-var sUpdateDashboardRequest_TerminationProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminationProtectionEnabled", ID: &i_TerminationProtectionEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateDashboardRequest_TerminationProtectionEnabled})
-var sUpdateDashboardResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDashboardResponse, Members: &mUpdateDashboardResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDashboardResponse})
-var sUpdateDashboardResponse_DashboardArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DashboardArn", ID: &i_DashboardArn, Type: smithy.ShapeTypeString, Ext: &eUpdateDashboardResponse_DashboardArn})
-var sUpdateDashboardResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DashboardName, Type: smithy.ShapeTypeString, Ext: &eUpdateDashboardResponse_Name})
-var sUpdateDashboardResponse_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iDashboardType, Members: &mDashboardType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDashboardResponse_Type})
-var sUpdateDashboardResponse_Widgets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Widgets", ID: &i_WidgetList, Members: &m_WidgetList, Type: smithy.ShapeTypeList, Ext: &eUpdateDashboardResponse_Widgets})
-var sUpdateDashboardResponse_RefreshSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RefreshSchedule", ID: &iRefreshSchedule, Members: &mRefreshSchedule, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDashboardResponse_RefreshSchedule})
-var sUpdateDashboardResponse_TerminationProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminationProtectionEnabled", ID: &i_TerminationProtectionEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateDashboardResponse_TerminationProtectionEnabled})
-var sUpdateDashboardResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateDashboardResponse_CreatedTimestamp})
-var sUpdateDashboardResponse_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateDashboardResponse_UpdatedTimestamp})
-var sUpdateEventDataStoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEventDataStoreRequest, Members: &mUpdateEventDataStoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEventDataStoreRequest})
-var sUpdateEventDataStoreRequest_EventDataStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStore", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eUpdateEventDataStoreRequest_EventDataStore})
-var sUpdateEventDataStoreRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EventDataStoreName, Type: smithy.ShapeTypeString, Ext: &eUpdateEventDataStoreRequest_Name})
-var sUpdateEventDataStoreRequest_AdvancedEventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdvancedEventSelectors", ID: &i_AdvancedEventSelectors, Members: &m_AdvancedEventSelectors, Type: smithy.ShapeTypeList, Ext: &eUpdateEventDataStoreRequest_AdvancedEventSelectors})
-var sUpdateEventDataStoreRequest_MultiRegionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiRegionEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateEventDataStoreRequest_MultiRegionEnabled})
-var sUpdateEventDataStoreRequest_OrganizationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateEventDataStoreRequest_OrganizationEnabled})
-var sUpdateEventDataStoreRequest_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &i_RetentionPeriod, Type: smithy.ShapeTypeInteger, Ext: &eUpdateEventDataStoreRequest_RetentionPeriod})
-var sUpdateEventDataStoreRequest_TerminationProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminationProtectionEnabled", ID: &i_TerminationProtectionEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateEventDataStoreRequest_TerminationProtectionEnabled})
-var sUpdateEventDataStoreRequest_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_EventDataStoreKmsKeyId, Type: smithy.ShapeTypeString, Ext: &eUpdateEventDataStoreRequest_KmsKeyId})
-var sUpdateEventDataStoreRequest_BillingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingMode", ID: &iBillingMode, Members: &mBillingMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateEventDataStoreRequest_BillingMode})
-var sUpdateEventDataStoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEventDataStoreResponse, Members: &mUpdateEventDataStoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEventDataStoreResponse})
-var sUpdateEventDataStoreResponse_EventDataStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDataStoreArn", ID: &i_EventDataStoreArn, Type: smithy.ShapeTypeString, Ext: &eUpdateEventDataStoreResponse_EventDataStoreArn})
-var sUpdateEventDataStoreResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EventDataStoreName, Type: smithy.ShapeTypeString, Ext: &eUpdateEventDataStoreResponse_Name})
-var sUpdateEventDataStoreResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iEventDataStoreStatus, Members: &mEventDataStoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateEventDataStoreResponse_Status})
-var sUpdateEventDataStoreResponse_AdvancedEventSelectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdvancedEventSelectors", ID: &i_AdvancedEventSelectors, Members: &m_AdvancedEventSelectors, Type: smithy.ShapeTypeList, Ext: &eUpdateEventDataStoreResponse_AdvancedEventSelectors})
-var sUpdateEventDataStoreResponse_MultiRegionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiRegionEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateEventDataStoreResponse_MultiRegionEnabled})
-var sUpdateEventDataStoreResponse_OrganizationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateEventDataStoreResponse_OrganizationEnabled})
-var sUpdateEventDataStoreResponse_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &i_RetentionPeriod, Type: smithy.ShapeTypeInteger, Ext: &eUpdateEventDataStoreResponse_RetentionPeriod})
-var sUpdateEventDataStoreResponse_TerminationProtectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TerminationProtectionEnabled", ID: &i_TerminationProtectionEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateEventDataStoreResponse_TerminationProtectionEnabled})
-var sUpdateEventDataStoreResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateEventDataStoreResponse_CreatedTimestamp})
-var sUpdateEventDataStoreResponse_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedTimestamp", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateEventDataStoreResponse_UpdatedTimestamp})
-var sUpdateEventDataStoreResponse_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_EventDataStoreKmsKeyId, Type: smithy.ShapeTypeString, Ext: &eUpdateEventDataStoreResponse_KmsKeyId})
-var sUpdateEventDataStoreResponse_BillingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingMode", ID: &iBillingMode, Members: &mBillingMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateEventDataStoreResponse_BillingMode})
-var sUpdateEventDataStoreResponse_FederationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederationStatus", ID: &iFederationStatus, Members: &mFederationStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateEventDataStoreResponse_FederationStatus})
-var sUpdateEventDataStoreResponse_FederationRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederationRoleArn", ID: &i_FederationRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateEventDataStoreResponse_FederationRoleArn})
-var sUpdateTrailRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrailRequest, Members: &mUpdateTrailRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTrailRequest})
-var sUpdateTrailRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailRequest_Name})
-var sUpdateTrailRequest_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailRequest_S3BucketName})
-var sUpdateTrailRequest_S3KeyPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3KeyPrefix", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailRequest_S3KeyPrefix})
-var sUpdateTrailRequest_SnsTopicName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailRequest_SnsTopicName})
-var sUpdateTrailRequest_IncludeGlobalServiceEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeGlobalServiceEvents", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTrailRequest_IncludeGlobalServiceEvents})
-var sUpdateTrailRequest_IsMultiRegionTrail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsMultiRegionTrail", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTrailRequest_IsMultiRegionTrail})
-var sUpdateTrailRequest_EnableLogFileValidation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableLogFileValidation", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTrailRequest_EnableLogFileValidation})
-var sUpdateTrailRequest_CloudWatchLogsLogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogsLogGroupArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailRequest_CloudWatchLogsLogGroupArn})
-var sUpdateTrailRequest_CloudWatchLogsRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogsRoleArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailRequest_CloudWatchLogsRoleArn})
-var sUpdateTrailRequest_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailRequest_KmsKeyId})
-var sUpdateTrailRequest_IsOrganizationTrail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsOrganizationTrail", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTrailRequest_IsOrganizationTrail})
-var sUpdateTrailRequest_RecursiveLogging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecursiveLogging", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTrailRequest_RecursiveLogging})
-var sUpdateTrailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrailResponse, Members: &mUpdateTrailResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTrailResponse})
-var sUpdateTrailResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailResponse_Name})
-var sUpdateTrailResponse_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailResponse_S3BucketName})
-var sUpdateTrailResponse_S3KeyPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3KeyPrefix", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailResponse_S3KeyPrefix})
-var sUpdateTrailResponse_SnsTopicName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailResponse_SnsTopicName})
-var sUpdateTrailResponse_SnsTopicARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicARN", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailResponse_SnsTopicARN})
-var sUpdateTrailResponse_IncludeGlobalServiceEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeGlobalServiceEvents", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTrailResponse_IncludeGlobalServiceEvents})
-var sUpdateTrailResponse_IsMultiRegionTrail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsMultiRegionTrail", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTrailResponse_IsMultiRegionTrail})
-var sUpdateTrailResponse_TrailARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrailARN", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailResponse_TrailARN})
-var sUpdateTrailResponse_LogFileValidationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogFileValidationEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTrailResponse_LogFileValidationEnabled})
-var sUpdateTrailResponse_CloudWatchLogsLogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogsLogGroupArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailResponse_CloudWatchLogsLogGroupArn})
-var sUpdateTrailResponse_CloudWatchLogsRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogsRoleArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailResponse_CloudWatchLogsRoleArn})
-var sUpdateTrailResponse_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateTrailResponse_KmsKeyId})
-var sUpdateTrailResponse_IsOrganizationTrail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsOrganizationTrail", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTrailResponse_IsOrganizationTrail})
-var sUpdateTrailResponse_RecursiveLogging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecursiveLogging", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTrailResponse_RecursiveLogging})
-
-var AddTags = &sAddTags
-
-var CancelQuery = &sCancelQuery
-
-var CreateChannel = &sCreateChannel
-
-var CreateDashboard = &sCreateDashboard
-
-var CreateEventDataStore = &sCreateEventDataStore
-
-var CreateTrail = &sCreateTrail
-
-var DeleteChannel = &sDeleteChannel
-
-var DeleteDashboard = &sDeleteDashboard
-
-var DeleteEventDataStore = &sDeleteEventDataStore
-
-var DeleteResourcePolicy = &sDeleteResourcePolicy
-
-var DeleteTrail = &sDeleteTrail
-
-var DeregisterOrganizationDelegatedAdmin = &sDeregisterOrganizationDelegatedAdmin
-
-var DescribeQuery = &sDescribeQuery
-
-var DescribeTrails = &sDescribeTrails
-
-var DisableFederation = &sDisableFederation
-
-var EnableFederation = &sEnableFederation
-
-var GenerateQuery = &sGenerateQuery
-
-var GetChannel = &sGetChannel
-
-var GetDashboard = &sGetDashboard
-
-var GetEventConfiguration = &sGetEventConfiguration
-
-var GetEventDataStore = &sGetEventDataStore
-
-var GetEventSelectors = &sGetEventSelectors
-
-var GetImport = &sGetImport
-
-var GetInsightSelectors = &sGetInsightSelectors
-
-var GetQueryResults = &sGetQueryResults
-
-var GetResourcePolicy = &sGetResourcePolicy
-
-var GetTrail = &sGetTrail
-
-var GetTrailStatus = &sGetTrailStatus
-
-var ListChannels = &sListChannels
-
-var ListDashboards = &sListDashboards
-
-var ListEventDataStores = &sListEventDataStores
-
-var ListImportFailures = &sListImportFailures
-
-var ListImports = &sListImports
-
-var ListInsightsData = &sListInsightsData
-
-var ListInsightsMetricData = &sListInsightsMetricData
-
-var ListPublicKeys = &sListPublicKeys
-
-var ListQueries = &sListQueries
-
-var ListTags = &sListTags
-
-var ListTrails = &sListTrails
-
-var LookupEvents = &sLookupEvents
-
-var PutEventConfiguration = &sPutEventConfiguration
-
-var PutEventSelectors = &sPutEventSelectors
-
-var PutInsightSelectors = &sPutInsightSelectors
-
-var PutResourcePolicy = &sPutResourcePolicy
-
-var RegisterOrganizationDelegatedAdmin = &sRegisterOrganizationDelegatedAdmin
-
-var RemoveTags = &sRemoveTags
-
-var RestoreEventDataStore = &sRestoreEventDataStore
-
-var SearchSampleQueries = &sSearchSampleQueries
-
-var StartDashboardRefresh = &sStartDashboardRefresh
-
-var StartEventDataStoreIngestion = &sStartEventDataStoreIngestion
-
-var StartImport = &sStartImport
-
-var StartLogging = &sStartLogging
-
-var StartQuery = &sStartQuery
-
-var StopEventDataStoreIngestion = &sStopEventDataStoreIngestion
-
-var StopImport = &sStopImport
-
-var StopLogging = &sStopLogging
-
-var UpdateChannel = &sUpdateChannel
-
-var UpdateDashboard = &sUpdateDashboard
-
-var UpdateEventDataStore = &sUpdateEventDataStore
-
-var UpdateTrail = &sUpdateTrail
-
-var _CloudTrail_20131101 = &s_CloudTrail_20131101
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var AccountHasOngoingImportException = &sAccountHasOngoingImportException
-var AccountHasOngoingImportException_Message = &sAccountHasOngoingImportException_Message
-
-var _AccountId = &s_AccountId
-
-var AccountNotFoundException = &sAccountNotFoundException
-var AccountNotFoundException_Message = &sAccountNotFoundException_Message
-
-var AccountNotRegisteredException = &sAccountNotRegisteredException
-var AccountNotRegisteredException_Message = &sAccountNotRegisteredException_Message
-
-var AccountRegisteredException = &sAccountRegisteredException
-var AccountRegisteredException_Message = &sAccountRegisteredException_Message
-
-var AdvancedEventSelector = &sAdvancedEventSelector
-var AdvancedEventSelector_Name = &sAdvancedEventSelector_Name
-var AdvancedEventSelector_FieldSelectors = &sAdvancedEventSelector_FieldSelectors
-
-var _AdvancedEventSelectors = &s_AdvancedEventSelectors
-var _AdvancedEventSelectors_member = &s_AdvancedEventSelectors_member
-
-var AdvancedFieldSelector = &sAdvancedFieldSelector
-var AdvancedFieldSelector_Field = &sAdvancedFieldSelector_Field
-var AdvancedFieldSelector_Equals = &sAdvancedFieldSelector_Equals
-var AdvancedFieldSelector_StartsWith = &sAdvancedFieldSelector_StartsWith
-var AdvancedFieldSelector_EndsWith = &sAdvancedFieldSelector_EndsWith
-var AdvancedFieldSelector_NotEquals = &sAdvancedFieldSelector_NotEquals
-var AdvancedFieldSelector_NotStartsWith = &sAdvancedFieldSelector_NotStartsWith
-var AdvancedFieldSelector_NotEndsWith = &sAdvancedFieldSelector_NotEndsWith
-
-var _AdvancedFieldSelectors = &s_AdvancedFieldSelectors
-var _AdvancedFieldSelectors_member = &s_AdvancedFieldSelectors_member
-
-var AggregationConfiguration = &sAggregationConfiguration
-var AggregationConfiguration_Templates = &sAggregationConfiguration_Templates
-var AggregationConfiguration_EventCategory = &sAggregationConfiguration_EventCategory
-
-var _AggregationConfigurations = &s_AggregationConfigurations
-var _AggregationConfigurations_member = &s_AggregationConfigurations_member
-
-var BillingMode = &sBillingMode
-var BillingMode_EXTENDABLE_RETENTION_PRICING = &sBillingMode_EXTENDABLE_RETENTION_PRICING
-var BillingMode_FIXED_RETENTION_PRICING = &sBillingMode_FIXED_RETENTION_PRICING
-
-var _Boolean = &s_Boolean
-
-var _ByteBuffer = &s_ByteBuffer
-
-var CannotDelegateManagementAccountException = &sCannotDelegateManagementAccountException
-var CannotDelegateManagementAccountException_Message = &sCannotDelegateManagementAccountException_Message
-
-var Channel = &sChannel
-var Channel_ChannelArn = &sChannel_ChannelArn
-var Channel_Name = &sChannel_Name
-
-var ChannelAlreadyExistsException = &sChannelAlreadyExistsException
-var ChannelAlreadyExistsException_Message = &sChannelAlreadyExistsException_Message
-
-var _ChannelArn = &s_ChannelArn
-
-var ChannelARNInvalidException = &sChannelARNInvalidException
-var ChannelARNInvalidException_Message = &sChannelARNInvalidException_Message
-
-var ChannelExistsForEDSException = &sChannelExistsForEDSException
-var ChannelExistsForEDSException_Message = &sChannelExistsForEDSException_Message
-
-var ChannelMaxLimitExceededException = &sChannelMaxLimitExceededException
-var ChannelMaxLimitExceededException_Message = &sChannelMaxLimitExceededException_Message
-
-var _ChannelName = &s_ChannelName
-
-var ChannelNotFoundException = &sChannelNotFoundException
-var ChannelNotFoundException_Message = &sChannelNotFoundException_Message
-
-var _Channels = &s_Channels
-var _Channels_member = &s_Channels_member
-
-var CloudTrailAccessNotEnabledException = &sCloudTrailAccessNotEnabledException
-var CloudTrailAccessNotEnabledException_Message = &sCloudTrailAccessNotEnabledException_Message
-
-var CloudTrailARNInvalidException = &sCloudTrailARNInvalidException
-var CloudTrailARNInvalidException_Message = &sCloudTrailARNInvalidException_Message
-
-var CloudTrailInvalidClientTokenIdException = &sCloudTrailInvalidClientTokenIdException
-var CloudTrailInvalidClientTokenIdException_Message = &sCloudTrailInvalidClientTokenIdException_Message
-
-var CloudWatchLogsDeliveryUnavailableException = &sCloudWatchLogsDeliveryUnavailableException
-var CloudWatchLogsDeliveryUnavailableException_Message = &sCloudWatchLogsDeliveryUnavailableException_Message
-
-var ConcurrentModificationException = &sConcurrentModificationException
-var ConcurrentModificationException_Message = &sConcurrentModificationException_Message
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var ContextKeySelector = &sContextKeySelector
-var ContextKeySelector_Type = &sContextKeySelector_Type
-var ContextKeySelector_Equals = &sContextKeySelector_Equals
-
-var _ContextKeySelectors = &s_ContextKeySelectors
-var _ContextKeySelectors_member = &s_ContextKeySelectors_member
-
-var _DashboardArn = &s_DashboardArn
-
-var DashboardDetail = &sDashboardDetail
-var DashboardDetail_DashboardArn = &sDashboardDetail_DashboardArn
-var DashboardDetail_Type = &sDashboardDetail_Type
-
-var _DashboardName = &s_DashboardName
-
-var _Dashboards = &s_Dashboards
-var _Dashboards_member = &s_Dashboards_member
-
-var DashboardStatus = &sDashboardStatus
-var DashboardStatus_CREATING = &sDashboardStatus_CREATING
-var DashboardStatus_CREATED = &sDashboardStatus_CREATED
-var DashboardStatus_UPDATING = &sDashboardStatus_UPDATING
-var DashboardStatus_UPDATED = &sDashboardStatus_UPDATED
-var DashboardStatus_DELETING = &sDashboardStatus_DELETING
-
-var DashboardType = &sDashboardType
-var DashboardType_MANAGED = &sDashboardType_MANAGED
-var DashboardType_CUSTOM = &sDashboardType_CUSTOM
-
-var DataResource = &sDataResource
-var DataResource_Type = &sDataResource_Type
-var DataResource_Values = &sDataResource_Values
-
-var _DataResources = &s_DataResources
-var _DataResources_member = &s_DataResources_member
-
-var _DataResourceValues = &s_DataResourceValues
-var _DataResourceValues_member = &s_DataResourceValues_member
-
-var _Date = &s_Date
-
-var DelegatedAdminAccountLimitExceededException = &sDelegatedAdminAccountLimitExceededException
-var DelegatedAdminAccountLimitExceededException_Message = &sDelegatedAdminAccountLimitExceededException_Message
-
-var _DeliveryS3Uri = &s_DeliveryS3Uri
-
-var DeliveryStatus = &sDeliveryStatus
-var DeliveryStatus_SUCCESS = &sDeliveryStatus_SUCCESS
-var DeliveryStatus_FAILED = &sDeliveryStatus_FAILED
-var DeliveryStatus_FAILED_SIGNING_FILE = &sDeliveryStatus_FAILED_SIGNING_FILE
-var DeliveryStatus_PENDING = &sDeliveryStatus_PENDING
-var DeliveryStatus_RESOURCE_NOT_FOUND = &sDeliveryStatus_RESOURCE_NOT_FOUND
-var DeliveryStatus_ACCESS_DENIED = &sDeliveryStatus_ACCESS_DENIED
-var DeliveryStatus_ACCESS_DENIED_SIGNING_FILE = &sDeliveryStatus_ACCESS_DENIED_SIGNING_FILE
-var DeliveryStatus_CANCELLED = &sDeliveryStatus_CANCELLED
-var DeliveryStatus_UNKNOWN = &sDeliveryStatus_UNKNOWN
-
-var Destination = &sDestination
-var Destination_Type = &sDestination_Type
-var Destination_Location = &sDestination_Location
-
-var _Destinations = &s_Destinations
-var _Destinations_member = &s_Destinations_member
-
-var DestinationType = &sDestinationType
-var DestinationType_EVENT_DATA_STORE = &sDestinationType_EVENT_DATA_STORE
-var DestinationType_AWS_SERVICE = &sDestinationType_AWS_SERVICE
-
-var _Double = &s_Double
-
-var _ErrorCode = &s_ErrorCode
-
-var _ErrorMessage = &s_ErrorMessage
-
-var Event = &sEvent
-var Event_EventId = &sEvent_EventId
-var Event_EventName = &sEvent_EventName
-var Event_ReadOnly = &sEvent_ReadOnly
-var Event_AccessKeyId = &sEvent_AccessKeyId
-var Event_EventTime = &sEvent_EventTime
-var Event_EventSource = &sEvent_EventSource
-var Event_Username = &sEvent_Username
-var Event_Resources = &sEvent_Resources
-var Event_CloudTrailEvent = &sEvent_CloudTrailEvent
-
-var EventCategory = &sEventCategory
-var EventCategory_Insight = &sEventCategory_Insight
-
-var EventCategoryAggregation = &sEventCategoryAggregation
-var EventCategoryAggregation_Data = &sEventCategoryAggregation_Data
-
-var EventDataStore = &sEventDataStore
-var EventDataStore_EventDataStoreArn = &sEventDataStore_EventDataStoreArn
-var EventDataStore_Name = &sEventDataStore_Name
-var EventDataStore_TerminationProtectionEnabled = &sEventDataStore_TerminationProtectionEnabled
-var EventDataStore_Status = &sEventDataStore_Status
-var EventDataStore_AdvancedEventSelectors = &sEventDataStore_AdvancedEventSelectors
-var EventDataStore_MultiRegionEnabled = &sEventDataStore_MultiRegionEnabled
-var EventDataStore_OrganizationEnabled = &sEventDataStore_OrganizationEnabled
-var EventDataStore_RetentionPeriod = &sEventDataStore_RetentionPeriod
-var EventDataStore_CreatedTimestamp = &sEventDataStore_CreatedTimestamp
-var EventDataStore_UpdatedTimestamp = &sEventDataStore_UpdatedTimestamp
-
-var EventDataStoreAlreadyExistsException = &sEventDataStoreAlreadyExistsException
-var EventDataStoreAlreadyExistsException_Message = &sEventDataStoreAlreadyExistsException_Message
-
-var _EventDataStoreArn = &s_EventDataStoreArn
-
-var EventDataStoreARNInvalidException = &sEventDataStoreARNInvalidException
-var EventDataStoreARNInvalidException_Message = &sEventDataStoreARNInvalidException_Message
-
-var EventDataStoreFederationEnabledException = &sEventDataStoreFederationEnabledException
-var EventDataStoreFederationEnabledException_Message = &sEventDataStoreFederationEnabledException_Message
-
-var EventDataStoreHasOngoingImportException = &sEventDataStoreHasOngoingImportException
-var EventDataStoreHasOngoingImportException_Message = &sEventDataStoreHasOngoingImportException_Message
-
-var _EventDataStoreKmsKeyId = &s_EventDataStoreKmsKeyId
-
-var _EventDataStoreList = &s_EventDataStoreList
-var _EventDataStoreList_member = &s_EventDataStoreList_member
-
-var EventDataStoreMaxLimitExceededException = &sEventDataStoreMaxLimitExceededException
-var EventDataStoreMaxLimitExceededException_Message = &sEventDataStoreMaxLimitExceededException_Message
-
-var _EventDataStoreName = &s_EventDataStoreName
-
-var EventDataStoreNotFoundException = &sEventDataStoreNotFoundException
-var EventDataStoreNotFoundException_Message = &sEventDataStoreNotFoundException_Message
-
-var _EventDataStores = &s_EventDataStores
-var _EventDataStores_member = &s_EventDataStores_member
-
-var EventDataStoreStatus = &sEventDataStoreStatus
-var EventDataStoreStatus_CREATED = &sEventDataStoreStatus_CREATED
-var EventDataStoreStatus_ENABLED = &sEventDataStoreStatus_ENABLED
-var EventDataStoreStatus_PENDING_DELETION = &sEventDataStoreStatus_PENDING_DELETION
-var EventDataStoreStatus_STARTING_INGESTION = &sEventDataStoreStatus_STARTING_INGESTION
-var EventDataStoreStatus_STOPPING_INGESTION = &sEventDataStoreStatus_STOPPING_INGESTION
-var EventDataStoreStatus_STOPPED_INGESTION = &sEventDataStoreStatus_STOPPED_INGESTION
-
-var EventDataStoreTerminationProtectedException = &sEventDataStoreTerminationProtectedException
-var EventDataStoreTerminationProtectedException_Message = &sEventDataStoreTerminationProtectedException_Message
-
-var _EventName = &s_EventName
-
-var EventSelector = &sEventSelector
-var EventSelector_ReadWriteType = &sEventSelector_ReadWriteType
-var EventSelector_IncludeManagementEvents = &sEventSelector_IncludeManagementEvents
-var EventSelector_DataResources = &sEventSelector_DataResources
-var EventSelector_ExcludeManagementEventSources = &sEventSelector_ExcludeManagementEventSources
-
-var _EventSelectors = &s_EventSelectors
-var _EventSelectors_member = &s_EventSelectors_member
-
-var _EventsList = &s_EventsList
-var _EventsList_member = &s_EventsList_member
-
-var _EventSource = &s_EventSource
-
-var _ExcludeManagementEventSources = &s_ExcludeManagementEventSources
-var _ExcludeManagementEventSources_member = &s_ExcludeManagementEventSources_member
-
-var _FederationRoleArn = &s_FederationRoleArn
-
-var FederationStatus = &sFederationStatus
-var FederationStatus_ENABLING = &sFederationStatus_ENABLING
-var FederationStatus_ENABLED = &sFederationStatus_ENABLED
-var FederationStatus_DISABLING = &sFederationStatus_DISABLING
-var FederationStatus_DISABLED = &sFederationStatus_DISABLED
-
-var GenerateResponseException = &sGenerateResponseException
-var GenerateResponseException_Message = &sGenerateResponseException_Message
-
-var _ImportDestinations = &s_ImportDestinations
-var _ImportDestinations_member = &s_ImportDestinations_member
-
-var _ImportFailureList = &s_ImportFailureList
-var _ImportFailureList_member = &s_ImportFailureList_member
-
-var ImportFailureListItem = &sImportFailureListItem
-var ImportFailureListItem_Location = &sImportFailureListItem_Location
-var ImportFailureListItem_Status = &sImportFailureListItem_Status
-var ImportFailureListItem_ErrorType = &sImportFailureListItem_ErrorType
-var ImportFailureListItem_ErrorMessage = &sImportFailureListItem_ErrorMessage
-var ImportFailureListItem_LastUpdatedTime = &sImportFailureListItem_LastUpdatedTime
-
-var ImportFailureStatus = &sImportFailureStatus
-var ImportFailureStatus_FAILED = &sImportFailureStatus_FAILED
-var ImportFailureStatus_RETRY = &sImportFailureStatus_RETRY
-var ImportFailureStatus_SUCCEEDED = &sImportFailureStatus_SUCCEEDED
-
-var ImportNotFoundException = &sImportNotFoundException
-var ImportNotFoundException_Message = &sImportNotFoundException_Message
-
-var _ImportsList = &s_ImportsList
-var _ImportsList_member = &s_ImportsList_member
-
-var ImportsListItem = &sImportsListItem
-var ImportsListItem_ImportId = &sImportsListItem_ImportId
-var ImportsListItem_ImportStatus = &sImportsListItem_ImportStatus
-var ImportsListItem_Destinations = &sImportsListItem_Destinations
-var ImportsListItem_CreatedTimestamp = &sImportsListItem_CreatedTimestamp
-var ImportsListItem_UpdatedTimestamp = &sImportsListItem_UpdatedTimestamp
-
-var ImportSource = &sImportSource
-var ImportSource_S3 = &sImportSource_S3
-
-var ImportStatistics = &sImportStatistics
-var ImportStatistics_PrefixesFound = &sImportStatistics_PrefixesFound
-var ImportStatistics_PrefixesCompleted = &sImportStatistics_PrefixesCompleted
-var ImportStatistics_FilesCompleted = &sImportStatistics_FilesCompleted
-var ImportStatistics_EventsCompleted = &sImportStatistics_EventsCompleted
-var ImportStatistics_FailedEntries = &sImportStatistics_FailedEntries
-
-var ImportStatus = &sImportStatus
-var ImportStatus_INITIALIZING = &sImportStatus_INITIALIZING
-var ImportStatus_IN_PROGRESS = &sImportStatus_IN_PROGRESS
-var ImportStatus_FAILED = &sImportStatus_FAILED
-var ImportStatus_STOPPED = &sImportStatus_STOPPED
-var ImportStatus_COMPLETED = &sImportStatus_COMPLETED
-
-var InactiveEventDataStoreException = &sInactiveEventDataStoreException
-var InactiveEventDataStoreException_Message = &sInactiveEventDataStoreException_Message
-
-var InactiveQueryException = &sInactiveQueryException
-var InactiveQueryException_Message = &sInactiveQueryException_Message
-
-var IngestionStatus = &sIngestionStatus
-var IngestionStatus_LatestIngestionSuccessTime = &sIngestionStatus_LatestIngestionSuccessTime
-var IngestionStatus_LatestIngestionSuccessEventID = &sIngestionStatus_LatestIngestionSuccessEventID
-var IngestionStatus_LatestIngestionErrorCode = &sIngestionStatus_LatestIngestionErrorCode
-var IngestionStatus_LatestIngestionAttemptTime = &sIngestionStatus_LatestIngestionAttemptTime
-var IngestionStatus_LatestIngestionAttemptEventID = &sIngestionStatus_LatestIngestionAttemptEventID
-
-var InsightNotEnabledException = &sInsightNotEnabledException
-var InsightNotEnabledException_Message = &sInsightNotEnabledException_Message
-
-var InsightSelector = &sInsightSelector
-var InsightSelector_InsightType = &sInsightSelector_InsightType
-var InsightSelector_EventCategories = &sInsightSelector_EventCategories
-
-var _InsightSelectors = &s_InsightSelectors
-var _InsightSelectors_member = &s_InsightSelectors_member
-
-var InsightsMetricDataType = &sInsightsMetricDataType
-var InsightsMetricDataType_FILL_WITH_ZEROS = &sInsightsMetricDataType_FILL_WITH_ZEROS
-var InsightsMetricDataType_NON_ZERO_DATA = &sInsightsMetricDataType_NON_ZERO_DATA
-
-var _InsightsMetricMaxResults = &s_InsightsMetricMaxResults
-
-var _InsightsMetricNextToken = &s_InsightsMetricNextToken
-
-var _InsightsMetricPeriod = &s_InsightsMetricPeriod
-
-var _InsightsMetricValues = &s_InsightsMetricValues
-var _InsightsMetricValues_member = &s_InsightsMetricValues_member
-
-var InsightType = &sInsightType
-var InsightType_ApiCallRateInsight = &sInsightType_ApiCallRateInsight
-var InsightType_ApiErrorRateInsight = &sInsightType_ApiErrorRateInsight
-
-var InsufficientDependencyServiceAccessPermissionException = &sInsufficientDependencyServiceAccessPermissionException
-var InsufficientDependencyServiceAccessPermissionException_Message = &sInsufficientDependencyServiceAccessPermissionException_Message
-
-var InsufficientEncryptionPolicyException = &sInsufficientEncryptionPolicyException
-var InsufficientEncryptionPolicyException_Message = &sInsufficientEncryptionPolicyException_Message
-
-var InsufficientIAMAccessPermissionException = &sInsufficientIAMAccessPermissionException
-var InsufficientIAMAccessPermissionException_Message = &sInsufficientIAMAccessPermissionException_Message
-
-var InsufficientS3BucketPolicyException = &sInsufficientS3BucketPolicyException
-var InsufficientS3BucketPolicyException_Message = &sInsufficientS3BucketPolicyException_Message
-
-var InsufficientSnsTopicPolicyException = &sInsufficientSnsTopicPolicyException
-var InsufficientSnsTopicPolicyException_Message = &sInsufficientSnsTopicPolicyException_Message
-
-var _Integer = &s_Integer
-
-var InvalidCloudWatchLogsLogGroupArnException = &sInvalidCloudWatchLogsLogGroupArnException
-var InvalidCloudWatchLogsLogGroupArnException_Message = &sInvalidCloudWatchLogsLogGroupArnException_Message
-
-var InvalidCloudWatchLogsRoleArnException = &sInvalidCloudWatchLogsRoleArnException
-var InvalidCloudWatchLogsRoleArnException_Message = &sInvalidCloudWatchLogsRoleArnException_Message
-
-var InvalidDateRangeException = &sInvalidDateRangeException
-var InvalidDateRangeException_Message = &sInvalidDateRangeException_Message
-
-var InvalidEventCategoryException = &sInvalidEventCategoryException
-var InvalidEventCategoryException_Message = &sInvalidEventCategoryException_Message
-
-var InvalidEventDataStoreCategoryException = &sInvalidEventDataStoreCategoryException
-var InvalidEventDataStoreCategoryException_Message = &sInvalidEventDataStoreCategoryException_Message
-
-var InvalidEventDataStoreStatusException = &sInvalidEventDataStoreStatusException
-var InvalidEventDataStoreStatusException_Message = &sInvalidEventDataStoreStatusException_Message
-
-var InvalidEventSelectorsException = &sInvalidEventSelectorsException
-var InvalidEventSelectorsException_Message = &sInvalidEventSelectorsException_Message
-
-var InvalidHomeRegionException = &sInvalidHomeRegionException
-var InvalidHomeRegionException_Message = &sInvalidHomeRegionException_Message
-
-var InvalidImportSourceException = &sInvalidImportSourceException
-var InvalidImportSourceException_Message = &sInvalidImportSourceException_Message
-
-var InvalidInsightSelectorsException = &sInvalidInsightSelectorsException
-var InvalidInsightSelectorsException_Message = &sInvalidInsightSelectorsException_Message
-
-var InvalidKmsKeyIdException = &sInvalidKmsKeyIdException
-var InvalidKmsKeyIdException_Message = &sInvalidKmsKeyIdException_Message
-
-var InvalidLookupAttributesException = &sInvalidLookupAttributesException
-var InvalidLookupAttributesException_Message = &sInvalidLookupAttributesException_Message
-
-var InvalidMaxResultsException = &sInvalidMaxResultsException
-var InvalidMaxResultsException_Message = &sInvalidMaxResultsException_Message
-
-var InvalidNextTokenException = &sInvalidNextTokenException
-var InvalidNextTokenException_Message = &sInvalidNextTokenException_Message
-
-var InvalidParameterCombinationException = &sInvalidParameterCombinationException
-var InvalidParameterCombinationException_Message = &sInvalidParameterCombinationException_Message
-
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_Message = &sInvalidParameterException_Message
-
-var InvalidQueryStatementException = &sInvalidQueryStatementException
-var InvalidQueryStatementException_Message = &sInvalidQueryStatementException_Message
-
-var InvalidQueryStatusException = &sInvalidQueryStatusException
-var InvalidQueryStatusException_Message = &sInvalidQueryStatusException_Message
-
-var InvalidS3BucketNameException = &sInvalidS3BucketNameException
-var InvalidS3BucketNameException_Message = &sInvalidS3BucketNameException_Message
-
-var InvalidS3PrefixException = &sInvalidS3PrefixException
-var InvalidS3PrefixException_Message = &sInvalidS3PrefixException_Message
-
-var InvalidSnsTopicNameException = &sInvalidSnsTopicNameException
-var InvalidSnsTopicNameException_Message = &sInvalidSnsTopicNameException_Message
-
-var InvalidSourceException = &sInvalidSourceException
-var InvalidSourceException_Message = &sInvalidSourceException_Message
-
-var InvalidTagParameterException = &sInvalidTagParameterException
-var InvalidTagParameterException_Message = &sInvalidTagParameterException_Message
-
-var InvalidTimeRangeException = &sInvalidTimeRangeException
-var InvalidTimeRangeException_Message = &sInvalidTimeRangeException_Message
-
-var InvalidTokenException = &sInvalidTokenException
-var InvalidTokenException_Message = &sInvalidTokenException_Message
-
-var InvalidTrailNameException = &sInvalidTrailNameException
-var InvalidTrailNameException_Message = &sInvalidTrailNameException_Message
-
-var KmsException = &sKmsException
-var KmsException_Message = &sKmsException_Message
-
-var KmsKeyDisabledException = &sKmsKeyDisabledException
-var KmsKeyDisabledException_Message = &sKmsKeyDisabledException_Message
-
-var KmsKeyNotFoundException = &sKmsKeyNotFoundException
-var KmsKeyNotFoundException_Message = &sKmsKeyNotFoundException_Message
-
-var _ListChannelsMaxResultsCount = &s_ListChannelsMaxResultsCount
-
-var _ListDashboardsMaxResultsCount = &s_ListDashboardsMaxResultsCount
-
-var _ListEventDataStoresMaxResultsCount = &s_ListEventDataStoresMaxResultsCount
-
-var _ListImportFailuresMaxResultsCount = &s_ListImportFailuresMaxResultsCount
-
-var _ListImportsMaxResultsCount = &s_ListImportsMaxResultsCount
-
-var ListInsightsDataDimensionKey = &sListInsightsDataDimensionKey
-var ListInsightsDataDimensionKey_EVENT_ID = &sListInsightsDataDimensionKey_EVENT_ID
-var ListInsightsDataDimensionKey_EVENT_NAME = &sListInsightsDataDimensionKey_EVENT_NAME
-var ListInsightsDataDimensionKey_EVENT_SOURCE = &sListInsightsDataDimensionKey_EVENT_SOURCE
-
-var _ListInsightsDataDimensions = &s_ListInsightsDataDimensions
-var _ListInsightsDataDimensions_key = &s_ListInsightsDataDimensions_key
-var _ListInsightsDataDimensions_value = &s_ListInsightsDataDimensions_value
-
-var _ListInsightsDataDimensionValue = &s_ListInsightsDataDimensionValue
-
-var _ListInsightsDataMaxResultsCount = &s_ListInsightsDataMaxResultsCount
-
-var ListInsightsDataType = &sListInsightsDataType
-var ListInsightsDataType_INSIGHTS_EVENTS = &sListInsightsDataType_INSIGHTS_EVENTS
-
-var _ListQueriesMaxResultsCount = &s_ListQueriesMaxResultsCount
-
-var _Location = &s_Location
-
-var _Long = &s_Long
-
-var LookupAttribute = &sLookupAttribute
-var LookupAttribute_AttributeKey = &sLookupAttribute_AttributeKey
-var LookupAttribute_AttributeValue = &sLookupAttribute_AttributeValue
-
-var LookupAttributeKey = &sLookupAttributeKey
-var LookupAttributeKey_EVENT_ID = &sLookupAttributeKey_EVENT_ID
-var LookupAttributeKey_EVENT_NAME = &sLookupAttributeKey_EVENT_NAME
-var LookupAttributeKey_READ_ONLY = &sLookupAttributeKey_READ_ONLY
-var LookupAttributeKey_USERNAME = &sLookupAttributeKey_USERNAME
-var LookupAttributeKey_RESOURCE_TYPE = &sLookupAttributeKey_RESOURCE_TYPE
-var LookupAttributeKey_RESOURCE_NAME = &sLookupAttributeKey_RESOURCE_NAME
-var LookupAttributeKey_EVENT_SOURCE = &sLookupAttributeKey_EVENT_SOURCE
-var LookupAttributeKey_ACCESS_KEY_ID = &sLookupAttributeKey_ACCESS_KEY_ID
-
-var _LookupAttributesList = &s_LookupAttributesList
-var _LookupAttributesList_member = &s_LookupAttributesList_member
-
-var _LookupAttributeValue = &s_LookupAttributeValue
-
-var MaxConcurrentQueriesException = &sMaxConcurrentQueriesException
-var MaxConcurrentQueriesException_Message = &sMaxConcurrentQueriesException_Message
-
-var MaxEventSize = &sMaxEventSize
-var MaxEventSize_Standard = &sMaxEventSize_Standard
-var MaxEventSize_Large = &sMaxEventSize_Large
-
-var MaximumNumberOfTrailsExceededException = &sMaximumNumberOfTrailsExceededException
-var MaximumNumberOfTrailsExceededException_Message = &sMaximumNumberOfTrailsExceededException_Message
-
-var _MaxQueryResults = &s_MaxQueryResults
-
-var _MaxResults = &s_MaxResults
-
-var _NextToken = &s_NextToken
-
-var NoManagementAccountSLRExistsException = &sNoManagementAccountSLRExistsException
-var NoManagementAccountSLRExistsException_Message = &sNoManagementAccountSLRExistsException_Message
-
-var NotOrganizationManagementAccountException = &sNotOrganizationManagementAccountException
-var NotOrganizationManagementAccountException_Message = &sNotOrganizationManagementAccountException_Message
-
-var NotOrganizationMasterAccountException = &sNotOrganizationMasterAccountException
-var NotOrganizationMasterAccountException_Message = &sNotOrganizationMasterAccountException_Message
-
-var OperationNotPermittedException = &sOperationNotPermittedException
-var OperationNotPermittedException_Message = &sOperationNotPermittedException_Message
-
-var _Operator = &s_Operator
-var _Operator_member = &s_Operator_member
-
-var _OperatorTargetList = &s_OperatorTargetList
-var _OperatorTargetList_member = &s_OperatorTargetList_member
-
-var _OperatorTargetListMember = &s_OperatorTargetListMember
-
-var _OperatorValue = &s_OperatorValue
-
-var OrganizationNotInAllFeaturesModeException = &sOrganizationNotInAllFeaturesModeException
-var OrganizationNotInAllFeaturesModeException_Message = &sOrganizationNotInAllFeaturesModeException_Message
-
-var OrganizationsNotInUseException = &sOrganizationsNotInUseException
-var OrganizationsNotInUseException_Message = &sOrganizationsNotInUseException_Message
-
-var _PaginationToken = &s_PaginationToken
-
-var PartitionKey = &sPartitionKey
-var PartitionKey_Name = &sPartitionKey_Name
-var PartitionKey_Type = &sPartitionKey_Type
-
-var _PartitionKeyList = &s_PartitionKeyList
-var _PartitionKeyList_member = &s_PartitionKeyList_member
-
-var _PartitionKeyName = &s_PartitionKeyName
-
-var _PartitionKeyType = &s_PartitionKeyType
-
-var _Prompt = &s_Prompt
-
-var PublicKey = &sPublicKey
-var PublicKey_Value = &sPublicKey_Value
-var PublicKey_ValidityStartTime = &sPublicKey_ValidityStartTime
-var PublicKey_ValidityEndTime = &sPublicKey_ValidityEndTime
-var PublicKey_Fingerprint = &sPublicKey_Fingerprint
-
-var _PublicKeyList = &s_PublicKeyList
-var _PublicKeyList_member = &s_PublicKeyList_member
-
-var _Queries = &s_Queries
-var _Queries_member = &s_Queries_member
-
-var Query = &sQuery
-var Query_QueryId = &sQuery_QueryId
-var Query_QueryStatus = &sQuery_QueryStatus
-var Query_CreationTime = &sQuery_CreationTime
-
-var _QueryAlias = &s_QueryAlias
-
-var QueryIdNotFoundException = &sQueryIdNotFoundException
-var QueryIdNotFoundException_Message = &sQueryIdNotFoundException_Message
-
-var _QueryParameter = &s_QueryParameter
-
-var _QueryParameterKey = &s_QueryParameterKey
-
-var _QueryParameters = &s_QueryParameters
-var _QueryParameters_member = &s_QueryParameters_member
-
-var _QueryParameterValue = &s_QueryParameterValue
-
-var _QueryParameterValues = &s_QueryParameterValues
-var _QueryParameterValues_key = &s_QueryParameterValues_key
-var _QueryParameterValues_value = &s_QueryParameterValues_value
-
-var _QueryResultColumn = &s_QueryResultColumn
-var _QueryResultColumn_key = &s_QueryResultColumn_key
-var _QueryResultColumn_value = &s_QueryResultColumn_value
-
-var _QueryResultKey = &s_QueryResultKey
-
-var _QueryResultRow = &s_QueryResultRow
-var _QueryResultRow_member = &s_QueryResultRow_member
-
-var _QueryResultRows = &s_QueryResultRows
-var _QueryResultRows_member = &s_QueryResultRows_member
-
-var _QueryResultValue = &s_QueryResultValue
-
-var _QueryStatement = &s_QueryStatement
-
-var QueryStatistics = &sQueryStatistics
-var QueryStatistics_ResultsCount = &sQueryStatistics_ResultsCount
-var QueryStatistics_TotalResultsCount = &sQueryStatistics_TotalResultsCount
-var QueryStatistics_BytesScanned = &sQueryStatistics_BytesScanned
-
-var QueryStatisticsForDescribeQuery = &sQueryStatisticsForDescribeQuery
-var QueryStatisticsForDescribeQuery_EventsMatched = &sQueryStatisticsForDescribeQuery_EventsMatched
-var QueryStatisticsForDescribeQuery_EventsScanned = &sQueryStatisticsForDescribeQuery_EventsScanned
-var QueryStatisticsForDescribeQuery_BytesScanned = &sQueryStatisticsForDescribeQuery_BytesScanned
-var QueryStatisticsForDescribeQuery_ExecutionTimeInMillis = &sQueryStatisticsForDescribeQuery_ExecutionTimeInMillis
-var QueryStatisticsForDescribeQuery_CreationTime = &sQueryStatisticsForDescribeQuery_CreationTime
-
-var QueryStatus = &sQueryStatus
-var QueryStatus_QUEUED = &sQueryStatus_QUEUED
-var QueryStatus_RUNNING = &sQueryStatus_RUNNING
-var QueryStatus_FINISHED = &sQueryStatus_FINISHED
-var QueryStatus_FAILED = &sQueryStatus_FAILED
-var QueryStatus_CANCELLED = &sQueryStatus_CANCELLED
-var QueryStatus_TIMED_OUT = &sQueryStatus_TIMED_OUT
-
-var ReadWriteType = &sReadWriteType
-var ReadWriteType_ReadOnly = &sReadWriteType_ReadOnly
-var ReadWriteType_WriteOnly = &sReadWriteType_WriteOnly
-var ReadWriteType_All = &sReadWriteType_All
-
-var _RefreshId = &s_RefreshId
-
-var RefreshSchedule = &sRefreshSchedule
-var RefreshSchedule_Frequency = &sRefreshSchedule_Frequency
-var RefreshSchedule_Status = &sRefreshSchedule_Status
-var RefreshSchedule_TimeOfDay = &sRefreshSchedule_TimeOfDay
-
-var RefreshScheduleFrequency = &sRefreshScheduleFrequency
-var RefreshScheduleFrequency_Unit = &sRefreshScheduleFrequency_Unit
-var RefreshScheduleFrequency_Value = &sRefreshScheduleFrequency_Value
-
-var RefreshScheduleFrequencyUnit = &sRefreshScheduleFrequencyUnit
-var RefreshScheduleFrequencyUnit_HOURS = &sRefreshScheduleFrequencyUnit_HOURS
-var RefreshScheduleFrequencyUnit_DAYS = &sRefreshScheduleFrequencyUnit_DAYS
-
-var _RefreshScheduleFrequencyValue = &s_RefreshScheduleFrequencyValue
-
-var RefreshScheduleStatus = &sRefreshScheduleStatus
-var RefreshScheduleStatus_ENABLED = &sRefreshScheduleStatus_ENABLED
-var RefreshScheduleStatus_DISABLED = &sRefreshScheduleStatus_DISABLED
-
-var RequestWidget = &sRequestWidget
-var RequestWidget_QueryStatement = &sRequestWidget_QueryStatement
-var RequestWidget_QueryParameters = &sRequestWidget_QueryParameters
-var RequestWidget_ViewProperties = &sRequestWidget_ViewProperties
-
-var _RequestWidgetList = &s_RequestWidgetList
-var _RequestWidgetList_member = &s_RequestWidgetList_member
-
-var Resource = &sResource
-var Resource_ResourceType = &sResource_ResourceType
-var Resource_ResourceName = &sResource_ResourceName
-
-var _ResourceArn = &s_ResourceArn
-
-var ResourceARNNotValidException = &sResourceARNNotValidException
-var ResourceARNNotValidException_Message = &sResourceARNNotValidException_Message
-
-var _ResourceIdList = &s_ResourceIdList
-var _ResourceIdList_member = &s_ResourceIdList_member
-
-var _ResourceList = &s_ResourceList
-var _ResourceList_member = &s_ResourceList_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _ResourcePolicy = &s_ResourcePolicy
-
-var ResourcePolicyNotFoundException = &sResourcePolicyNotFoundException
-var ResourcePolicyNotFoundException_Message = &sResourcePolicyNotFoundException_Message
-
-var ResourcePolicyNotValidException = &sResourcePolicyNotValidException
-var ResourcePolicyNotValidException_Message = &sResourcePolicyNotValidException_Message
-
-var ResourceTag = &sResourceTag
-var ResourceTag_ResourceId = &sResourceTag_ResourceId
-var ResourceTag_TagsList = &sResourceTag_TagsList
-
-var _ResourceTagList = &s_ResourceTagList
-var _ResourceTagList_member = &s_ResourceTagList_member
-
-var ResourceTypeNotSupportedException = &sResourceTypeNotSupportedException
-var ResourceTypeNotSupportedException_Message = &sResourceTypeNotSupportedException_Message
-
-var _RetentionPeriod = &s_RetentionPeriod
-
-var S3BucketDoesNotExistException = &sS3BucketDoesNotExistException
-var S3BucketDoesNotExistException_Message = &sS3BucketDoesNotExistException_Message
-
-var S3ImportSource = &sS3ImportSource
-var S3ImportSource_S3LocationUri = &sS3ImportSource_S3LocationUri
-var S3ImportSource_S3BucketRegion = &sS3ImportSource_S3BucketRegion
-var S3ImportSource_S3BucketAccessRoleArn = &sS3ImportSource_S3BucketAccessRoleArn
-
-var _SampleQueryDescription = &s_SampleQueryDescription
-
-var _SampleQueryName = &s_SampleQueryName
-
-var _SampleQueryRelevance = &s_SampleQueryRelevance
-
-var _SampleQuerySQL = &s_SampleQuerySQL
-
-var _SearchSampleQueriesMaxResults = &s_SearchSampleQueriesMaxResults
-
-var _SearchSampleQueriesSearchPhrase = &s_SearchSampleQueriesSearchPhrase
-
-var SearchSampleQueriesSearchResult = &sSearchSampleQueriesSearchResult
-var SearchSampleQueriesSearchResult_Name = &sSearchSampleQueriesSearchResult_Name
-var SearchSampleQueriesSearchResult_Description = &sSearchSampleQueriesSearchResult_Description
-var SearchSampleQueriesSearchResult_SQL = &sSearchSampleQueriesSearchResult_SQL
-var SearchSampleQueriesSearchResult_Relevance = &sSearchSampleQueriesSearchResult_Relevance
-
-var _SearchSampleQueriesSearchResults = &s_SearchSampleQueriesSearchResults
-var _SearchSampleQueriesSearchResults_member = &s_SearchSampleQueriesSearchResults_member
-
-var _SelectorField = &s_SelectorField
-
-var _SelectorName = &s_SelectorName
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-
-var _Source = &s_Source
-
-var SourceConfig = &sSourceConfig
-var SourceConfig_ApplyToAllRegions = &sSourceConfig_ApplyToAllRegions
-var SourceConfig_AdvancedEventSelectors = &sSourceConfig_AdvancedEventSelectors
-
-var _SourceEventCategories = &s_SourceEventCategories
-var _SourceEventCategories_member = &s_SourceEventCategories_member
-
-var SourceEventCategory = &sSourceEventCategory
-var SourceEventCategory_Management = &sSourceEventCategory_Management
-var SourceEventCategory_Data = &sSourceEventCategory_Data
-
-var _String = &s_String
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var TagsLimitExceededException = &sTagsLimitExceededException
-var TagsLimitExceededException_Message = &sTagsLimitExceededException_Message
-
-var _TagsList = &s_TagsList
-var _TagsList_member = &s_TagsList_member
-
-var _TagValue = &s_TagValue
-
-var Template = &sTemplate
-var Template_API_ACTIVITY = &sTemplate_API_ACTIVITY
-var Template_RESOURCE_ACCESS = &sTemplate_RESOURCE_ACCESS
-var Template_USER_ACTIONS = &sTemplate_USER_ACTIONS
-
-var _Templates = &s_Templates
-var _Templates_member = &s_Templates_member
-
-var _TerminationProtectionEnabled = &s_TerminationProtectionEnabled
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var _TimeOfDay = &s_TimeOfDay
-
-var _Timestamps = &s_Timestamps
-var _Timestamps_member = &s_Timestamps_member
-
-var Trail = &sTrail
-var Trail_Name = &sTrail_Name
-var Trail_S3BucketName = &sTrail_S3BucketName
-var Trail_S3KeyPrefix = &sTrail_S3KeyPrefix
-var Trail_SnsTopicName = &sTrail_SnsTopicName
-var Trail_SnsTopicARN = &sTrail_SnsTopicARN
-var Trail_IncludeGlobalServiceEvents = &sTrail_IncludeGlobalServiceEvents
-var Trail_IsMultiRegionTrail = &sTrail_IsMultiRegionTrail
-var Trail_HomeRegion = &sTrail_HomeRegion
-var Trail_TrailARN = &sTrail_TrailARN
-var Trail_LogFileValidationEnabled = &sTrail_LogFileValidationEnabled
-var Trail_CloudWatchLogsLogGroupArn = &sTrail_CloudWatchLogsLogGroupArn
-var Trail_CloudWatchLogsRoleArn = &sTrail_CloudWatchLogsRoleArn
-var Trail_KmsKeyId = &sTrail_KmsKeyId
-var Trail_HasCustomEventSelectors = &sTrail_HasCustomEventSelectors
-var Trail_HasInsightSelectors = &sTrail_HasInsightSelectors
-var Trail_IsOrganizationTrail = &sTrail_IsOrganizationTrail
-var Trail_RecursiveLogging = &sTrail_RecursiveLogging
-
-var TrailAlreadyExistsException = &sTrailAlreadyExistsException
-var TrailAlreadyExistsException_Message = &sTrailAlreadyExistsException_Message
-
-var TrailInfo = &sTrailInfo
-var TrailInfo_TrailARN = &sTrailInfo_TrailARN
-var TrailInfo_Name = &sTrailInfo_Name
-var TrailInfo_HomeRegion = &sTrailInfo_HomeRegion
-
-var _TrailList = &s_TrailList
-var _TrailList_member = &s_TrailList_member
-
-var _TrailNameList = &s_TrailNameList
-var _TrailNameList_member = &s_TrailNameList_member
-
-var TrailNotFoundException = &sTrailNotFoundException
-var TrailNotFoundException_Message = &sTrailNotFoundException_Message
-
-var TrailNotProvidedException = &sTrailNotProvidedException
-var TrailNotProvidedException_Message = &sTrailNotProvidedException_Message
-
-var _Trails = &s_Trails
-var _Trails_member = &s_Trails_member
-
-var Type = &sType
-var Type_TagContext = &sType_TagContext
-var Type_RequestContext = &sType_RequestContext
-
-var UnsupportedOperationException = &sUnsupportedOperationException
-var UnsupportedOperationException_Message = &sUnsupportedOperationException_Message
-
-var _UUID = &s_UUID
-
-var _ViewPropertiesKey = &s_ViewPropertiesKey
-
-var _ViewPropertiesMap = &s_ViewPropertiesMap
-var _ViewPropertiesMap_key = &s_ViewPropertiesMap_key
-var _ViewPropertiesMap_value = &s_ViewPropertiesMap_value
-
-var _ViewPropertiesValue = &s_ViewPropertiesValue
-
-var Widget = &sWidget
-var Widget_QueryAlias = &sWidget_QueryAlias
-var Widget_QueryStatement = &sWidget_QueryStatement
-var Widget_QueryParameters = &sWidget_QueryParameters
-var Widget_ViewProperties = &sWidget_ViewProperties
-
-var _WidgetList = &s_WidgetList
-var _WidgetList_member = &s_WidgetList_member
-
-var AddTagsRequest = &sAddTagsRequest
-var AddTagsRequest_ResourceId = &sAddTagsRequest_ResourceId
-var AddTagsRequest_TagsList = &sAddTagsRequest_TagsList
-
-var AddTagsResponse = &sAddTagsResponse
-
-var CancelQueryRequest = &sCancelQueryRequest
-var CancelQueryRequest_EventDataStore = &sCancelQueryRequest_EventDataStore
-var CancelQueryRequest_QueryId = &sCancelQueryRequest_QueryId
-var CancelQueryRequest_EventDataStoreOwnerAccountId = &sCancelQueryRequest_EventDataStoreOwnerAccountId
-
-var CancelQueryResponse = &sCancelQueryResponse
-var CancelQueryResponse_QueryId = &sCancelQueryResponse_QueryId
-var CancelQueryResponse_QueryStatus = &sCancelQueryResponse_QueryStatus
-var CancelQueryResponse_EventDataStoreOwnerAccountId = &sCancelQueryResponse_EventDataStoreOwnerAccountId
-
-var CreateChannelRequest = &sCreateChannelRequest
-var CreateChannelRequest_Name = &sCreateChannelRequest_Name
-var CreateChannelRequest_Source = &sCreateChannelRequest_Source
-var CreateChannelRequest_Destinations = &sCreateChannelRequest_Destinations
-var CreateChannelRequest_Tags = &sCreateChannelRequest_Tags
-
-var CreateChannelResponse = &sCreateChannelResponse
-var CreateChannelResponse_ChannelArn = &sCreateChannelResponse_ChannelArn
-var CreateChannelResponse_Name = &sCreateChannelResponse_Name
-var CreateChannelResponse_Source = &sCreateChannelResponse_Source
-var CreateChannelResponse_Destinations = &sCreateChannelResponse_Destinations
-var CreateChannelResponse_Tags = &sCreateChannelResponse_Tags
-
-var CreateDashboardRequest = &sCreateDashboardRequest
-var CreateDashboardRequest_Name = &sCreateDashboardRequest_Name
-var CreateDashboardRequest_RefreshSchedule = &sCreateDashboardRequest_RefreshSchedule
-var CreateDashboardRequest_TagsList = &sCreateDashboardRequest_TagsList
-var CreateDashboardRequest_TerminationProtectionEnabled = &sCreateDashboardRequest_TerminationProtectionEnabled
-var CreateDashboardRequest_Widgets = &sCreateDashboardRequest_Widgets
-
-var CreateDashboardResponse = &sCreateDashboardResponse
-var CreateDashboardResponse_DashboardArn = &sCreateDashboardResponse_DashboardArn
-var CreateDashboardResponse_Name = &sCreateDashboardResponse_Name
-var CreateDashboardResponse_Type = &sCreateDashboardResponse_Type
-var CreateDashboardResponse_Widgets = &sCreateDashboardResponse_Widgets
-var CreateDashboardResponse_TagsList = &sCreateDashboardResponse_TagsList
-var CreateDashboardResponse_RefreshSchedule = &sCreateDashboardResponse_RefreshSchedule
-var CreateDashboardResponse_TerminationProtectionEnabled = &sCreateDashboardResponse_TerminationProtectionEnabled
-
-var CreateEventDataStoreRequest = &sCreateEventDataStoreRequest
-var CreateEventDataStoreRequest_Name = &sCreateEventDataStoreRequest_Name
-var CreateEventDataStoreRequest_AdvancedEventSelectors = &sCreateEventDataStoreRequest_AdvancedEventSelectors
-var CreateEventDataStoreRequest_MultiRegionEnabled = &sCreateEventDataStoreRequest_MultiRegionEnabled
-var CreateEventDataStoreRequest_OrganizationEnabled = &sCreateEventDataStoreRequest_OrganizationEnabled
-var CreateEventDataStoreRequest_RetentionPeriod = &sCreateEventDataStoreRequest_RetentionPeriod
-var CreateEventDataStoreRequest_TerminationProtectionEnabled = &sCreateEventDataStoreRequest_TerminationProtectionEnabled
-var CreateEventDataStoreRequest_TagsList = &sCreateEventDataStoreRequest_TagsList
-var CreateEventDataStoreRequest_KmsKeyId = &sCreateEventDataStoreRequest_KmsKeyId
-var CreateEventDataStoreRequest_StartIngestion = &sCreateEventDataStoreRequest_StartIngestion
-var CreateEventDataStoreRequest_BillingMode = &sCreateEventDataStoreRequest_BillingMode
-
-var CreateEventDataStoreResponse = &sCreateEventDataStoreResponse
-var CreateEventDataStoreResponse_EventDataStoreArn = &sCreateEventDataStoreResponse_EventDataStoreArn
-var CreateEventDataStoreResponse_Name = &sCreateEventDataStoreResponse_Name
-var CreateEventDataStoreResponse_Status = &sCreateEventDataStoreResponse_Status
-var CreateEventDataStoreResponse_AdvancedEventSelectors = &sCreateEventDataStoreResponse_AdvancedEventSelectors
-var CreateEventDataStoreResponse_MultiRegionEnabled = &sCreateEventDataStoreResponse_MultiRegionEnabled
-var CreateEventDataStoreResponse_OrganizationEnabled = &sCreateEventDataStoreResponse_OrganizationEnabled
-var CreateEventDataStoreResponse_RetentionPeriod = &sCreateEventDataStoreResponse_RetentionPeriod
-var CreateEventDataStoreResponse_TerminationProtectionEnabled = &sCreateEventDataStoreResponse_TerminationProtectionEnabled
-var CreateEventDataStoreResponse_TagsList = &sCreateEventDataStoreResponse_TagsList
-var CreateEventDataStoreResponse_CreatedTimestamp = &sCreateEventDataStoreResponse_CreatedTimestamp
-var CreateEventDataStoreResponse_UpdatedTimestamp = &sCreateEventDataStoreResponse_UpdatedTimestamp
-var CreateEventDataStoreResponse_KmsKeyId = &sCreateEventDataStoreResponse_KmsKeyId
-var CreateEventDataStoreResponse_BillingMode = &sCreateEventDataStoreResponse_BillingMode
-
-var CreateTrailRequest = &sCreateTrailRequest
-var CreateTrailRequest_Name = &sCreateTrailRequest_Name
-var CreateTrailRequest_S3BucketName = &sCreateTrailRequest_S3BucketName
-var CreateTrailRequest_S3KeyPrefix = &sCreateTrailRequest_S3KeyPrefix
-var CreateTrailRequest_SnsTopicName = &sCreateTrailRequest_SnsTopicName
-var CreateTrailRequest_IncludeGlobalServiceEvents = &sCreateTrailRequest_IncludeGlobalServiceEvents
-var CreateTrailRequest_IsMultiRegionTrail = &sCreateTrailRequest_IsMultiRegionTrail
-var CreateTrailRequest_EnableLogFileValidation = &sCreateTrailRequest_EnableLogFileValidation
-var CreateTrailRequest_CloudWatchLogsLogGroupArn = &sCreateTrailRequest_CloudWatchLogsLogGroupArn
-var CreateTrailRequest_CloudWatchLogsRoleArn = &sCreateTrailRequest_CloudWatchLogsRoleArn
-var CreateTrailRequest_KmsKeyId = &sCreateTrailRequest_KmsKeyId
-var CreateTrailRequest_IsOrganizationTrail = &sCreateTrailRequest_IsOrganizationTrail
-var CreateTrailRequest_TagsList = &sCreateTrailRequest_TagsList
-var CreateTrailRequest_RecursiveLogging = &sCreateTrailRequest_RecursiveLogging
-
-var CreateTrailResponse = &sCreateTrailResponse
-var CreateTrailResponse_Name = &sCreateTrailResponse_Name
-var CreateTrailResponse_S3BucketName = &sCreateTrailResponse_S3BucketName
-var CreateTrailResponse_S3KeyPrefix = &sCreateTrailResponse_S3KeyPrefix
-var CreateTrailResponse_SnsTopicName = &sCreateTrailResponse_SnsTopicName
-var CreateTrailResponse_SnsTopicARN = &sCreateTrailResponse_SnsTopicARN
-var CreateTrailResponse_IncludeGlobalServiceEvents = &sCreateTrailResponse_IncludeGlobalServiceEvents
-var CreateTrailResponse_IsMultiRegionTrail = &sCreateTrailResponse_IsMultiRegionTrail
-var CreateTrailResponse_TrailARN = &sCreateTrailResponse_TrailARN
-var CreateTrailResponse_LogFileValidationEnabled = &sCreateTrailResponse_LogFileValidationEnabled
-var CreateTrailResponse_CloudWatchLogsLogGroupArn = &sCreateTrailResponse_CloudWatchLogsLogGroupArn
-var CreateTrailResponse_CloudWatchLogsRoleArn = &sCreateTrailResponse_CloudWatchLogsRoleArn
-var CreateTrailResponse_KmsKeyId = &sCreateTrailResponse_KmsKeyId
-var CreateTrailResponse_IsOrganizationTrail = &sCreateTrailResponse_IsOrganizationTrail
-var CreateTrailResponse_RecursiveLogging = &sCreateTrailResponse_RecursiveLogging
-
-var DeleteChannelRequest = &sDeleteChannelRequest
-var DeleteChannelRequest_Channel = &sDeleteChannelRequest_Channel
-
-var DeleteChannelResponse = &sDeleteChannelResponse
-
-var DeleteDashboardRequest = &sDeleteDashboardRequest
-var DeleteDashboardRequest_DashboardId = &sDeleteDashboardRequest_DashboardId
-
-var DeleteDashboardResponse = &sDeleteDashboardResponse
-
-var DeleteEventDataStoreRequest = &sDeleteEventDataStoreRequest
-var DeleteEventDataStoreRequest_EventDataStore = &sDeleteEventDataStoreRequest_EventDataStore
-
-var DeleteEventDataStoreResponse = &sDeleteEventDataStoreResponse
-
-var DeleteResourcePolicyRequest = &sDeleteResourcePolicyRequest
-var DeleteResourcePolicyRequest_ResourceArn = &sDeleteResourcePolicyRequest_ResourceArn
-
-var DeleteResourcePolicyResponse = &sDeleteResourcePolicyResponse
-
-var DeleteTrailRequest = &sDeleteTrailRequest
-var DeleteTrailRequest_Name = &sDeleteTrailRequest_Name
-
-var DeleteTrailResponse = &sDeleteTrailResponse
-
-var DeregisterOrganizationDelegatedAdminRequest = &sDeregisterOrganizationDelegatedAdminRequest
-var DeregisterOrganizationDelegatedAdminRequest_DelegatedAdminAccountId = &sDeregisterOrganizationDelegatedAdminRequest_DelegatedAdminAccountId
-
-var DeregisterOrganizationDelegatedAdminResponse = &sDeregisterOrganizationDelegatedAdminResponse
-
-var DescribeQueryRequest = &sDescribeQueryRequest
-var DescribeQueryRequest_EventDataStore = &sDescribeQueryRequest_EventDataStore
-var DescribeQueryRequest_QueryId = &sDescribeQueryRequest_QueryId
-var DescribeQueryRequest_QueryAlias = &sDescribeQueryRequest_QueryAlias
-var DescribeQueryRequest_RefreshId = &sDescribeQueryRequest_RefreshId
-var DescribeQueryRequest_EventDataStoreOwnerAccountId = &sDescribeQueryRequest_EventDataStoreOwnerAccountId
-
-var DescribeQueryResponse = &sDescribeQueryResponse
-var DescribeQueryResponse_QueryId = &sDescribeQueryResponse_QueryId
-var DescribeQueryResponse_QueryString = &sDescribeQueryResponse_QueryString
-var DescribeQueryResponse_QueryStatus = &sDescribeQueryResponse_QueryStatus
-var DescribeQueryResponse_QueryStatistics = &sDescribeQueryResponse_QueryStatistics
-var DescribeQueryResponse_ErrorMessage = &sDescribeQueryResponse_ErrorMessage
-var DescribeQueryResponse_DeliveryS3Uri = &sDescribeQueryResponse_DeliveryS3Uri
-var DescribeQueryResponse_DeliveryStatus = &sDescribeQueryResponse_DeliveryStatus
-var DescribeQueryResponse_Prompt = &sDescribeQueryResponse_Prompt
-var DescribeQueryResponse_EventDataStoreOwnerAccountId = &sDescribeQueryResponse_EventDataStoreOwnerAccountId
-
-var DescribeTrailsRequest = &sDescribeTrailsRequest
-var DescribeTrailsRequest_trailNameList = &sDescribeTrailsRequest_trailNameList
-var DescribeTrailsRequest_includeShadowTrails = &sDescribeTrailsRequest_includeShadowTrails
-
-var DescribeTrailsResponse = &sDescribeTrailsResponse
-var DescribeTrailsResponse_trailList = &sDescribeTrailsResponse_trailList
-
-var DisableFederationRequest = &sDisableFederationRequest
-var DisableFederationRequest_EventDataStore = &sDisableFederationRequest_EventDataStore
-
-var DisableFederationResponse = &sDisableFederationResponse
-var DisableFederationResponse_EventDataStoreArn = &sDisableFederationResponse_EventDataStoreArn
-var DisableFederationResponse_FederationStatus = &sDisableFederationResponse_FederationStatus
-
-var EnableFederationRequest = &sEnableFederationRequest
-var EnableFederationRequest_EventDataStore = &sEnableFederationRequest_EventDataStore
-var EnableFederationRequest_FederationRoleArn = &sEnableFederationRequest_FederationRoleArn
-
-var EnableFederationResponse = &sEnableFederationResponse
-var EnableFederationResponse_EventDataStoreArn = &sEnableFederationResponse_EventDataStoreArn
-var EnableFederationResponse_FederationStatus = &sEnableFederationResponse_FederationStatus
-var EnableFederationResponse_FederationRoleArn = &sEnableFederationResponse_FederationRoleArn
-
-var GenerateQueryRequest = &sGenerateQueryRequest
-var GenerateQueryRequest_EventDataStores = &sGenerateQueryRequest_EventDataStores
-var GenerateQueryRequest_Prompt = &sGenerateQueryRequest_Prompt
-
-var GenerateQueryResponse = &sGenerateQueryResponse
-var GenerateQueryResponse_QueryStatement = &sGenerateQueryResponse_QueryStatement
-var GenerateQueryResponse_QueryAlias = &sGenerateQueryResponse_QueryAlias
-var GenerateQueryResponse_EventDataStoreOwnerAccountId = &sGenerateQueryResponse_EventDataStoreOwnerAccountId
-
-var GetChannelRequest = &sGetChannelRequest
-var GetChannelRequest_Channel = &sGetChannelRequest_Channel
-
-var GetChannelResponse = &sGetChannelResponse
-var GetChannelResponse_ChannelArn = &sGetChannelResponse_ChannelArn
-var GetChannelResponse_Name = &sGetChannelResponse_Name
-var GetChannelResponse_Source = &sGetChannelResponse_Source
-var GetChannelResponse_SourceConfig = &sGetChannelResponse_SourceConfig
-var GetChannelResponse_Destinations = &sGetChannelResponse_Destinations
-var GetChannelResponse_IngestionStatus = &sGetChannelResponse_IngestionStatus
-
-var GetDashboardRequest = &sGetDashboardRequest
-var GetDashboardRequest_DashboardId = &sGetDashboardRequest_DashboardId
-
-var GetDashboardResponse = &sGetDashboardResponse
-var GetDashboardResponse_DashboardArn = &sGetDashboardResponse_DashboardArn
-var GetDashboardResponse_Type = &sGetDashboardResponse_Type
-var GetDashboardResponse_Status = &sGetDashboardResponse_Status
-var GetDashboardResponse_Widgets = &sGetDashboardResponse_Widgets
-var GetDashboardResponse_RefreshSchedule = &sGetDashboardResponse_RefreshSchedule
-var GetDashboardResponse_CreatedTimestamp = &sGetDashboardResponse_CreatedTimestamp
-var GetDashboardResponse_UpdatedTimestamp = &sGetDashboardResponse_UpdatedTimestamp
-var GetDashboardResponse_LastRefreshId = &sGetDashboardResponse_LastRefreshId
-var GetDashboardResponse_LastRefreshFailureReason = &sGetDashboardResponse_LastRefreshFailureReason
-var GetDashboardResponse_TerminationProtectionEnabled = &sGetDashboardResponse_TerminationProtectionEnabled
-
-var GetEventConfigurationRequest = &sGetEventConfigurationRequest
-var GetEventConfigurationRequest_TrailName = &sGetEventConfigurationRequest_TrailName
-var GetEventConfigurationRequest_EventDataStore = &sGetEventConfigurationRequest_EventDataStore
-
-var GetEventConfigurationResponse = &sGetEventConfigurationResponse
-var GetEventConfigurationResponse_TrailARN = &sGetEventConfigurationResponse_TrailARN
-var GetEventConfigurationResponse_EventDataStoreArn = &sGetEventConfigurationResponse_EventDataStoreArn
-var GetEventConfigurationResponse_MaxEventSize = &sGetEventConfigurationResponse_MaxEventSize
-var GetEventConfigurationResponse_ContextKeySelectors = &sGetEventConfigurationResponse_ContextKeySelectors
-var GetEventConfigurationResponse_AggregationConfigurations = &sGetEventConfigurationResponse_AggregationConfigurations
-
-var GetEventDataStoreRequest = &sGetEventDataStoreRequest
-var GetEventDataStoreRequest_EventDataStore = &sGetEventDataStoreRequest_EventDataStore
-
-var GetEventDataStoreResponse = &sGetEventDataStoreResponse
-var GetEventDataStoreResponse_EventDataStoreArn = &sGetEventDataStoreResponse_EventDataStoreArn
-var GetEventDataStoreResponse_Name = &sGetEventDataStoreResponse_Name
-var GetEventDataStoreResponse_Status = &sGetEventDataStoreResponse_Status
-var GetEventDataStoreResponse_AdvancedEventSelectors = &sGetEventDataStoreResponse_AdvancedEventSelectors
-var GetEventDataStoreResponse_MultiRegionEnabled = &sGetEventDataStoreResponse_MultiRegionEnabled
-var GetEventDataStoreResponse_OrganizationEnabled = &sGetEventDataStoreResponse_OrganizationEnabled
-var GetEventDataStoreResponse_RetentionPeriod = &sGetEventDataStoreResponse_RetentionPeriod
-var GetEventDataStoreResponse_TerminationProtectionEnabled = &sGetEventDataStoreResponse_TerminationProtectionEnabled
-var GetEventDataStoreResponse_CreatedTimestamp = &sGetEventDataStoreResponse_CreatedTimestamp
-var GetEventDataStoreResponse_UpdatedTimestamp = &sGetEventDataStoreResponse_UpdatedTimestamp
-var GetEventDataStoreResponse_KmsKeyId = &sGetEventDataStoreResponse_KmsKeyId
-var GetEventDataStoreResponse_BillingMode = &sGetEventDataStoreResponse_BillingMode
-var GetEventDataStoreResponse_FederationStatus = &sGetEventDataStoreResponse_FederationStatus
-var GetEventDataStoreResponse_FederationRoleArn = &sGetEventDataStoreResponse_FederationRoleArn
-var GetEventDataStoreResponse_PartitionKeys = &sGetEventDataStoreResponse_PartitionKeys
-
-var GetEventSelectorsRequest = &sGetEventSelectorsRequest
-var GetEventSelectorsRequest_TrailName = &sGetEventSelectorsRequest_TrailName
-
-var GetEventSelectorsResponse = &sGetEventSelectorsResponse
-var GetEventSelectorsResponse_TrailARN = &sGetEventSelectorsResponse_TrailARN
-var GetEventSelectorsResponse_EventSelectors = &sGetEventSelectorsResponse_EventSelectors
-var GetEventSelectorsResponse_AdvancedEventSelectors = &sGetEventSelectorsResponse_AdvancedEventSelectors
-
-var GetImportRequest = &sGetImportRequest
-var GetImportRequest_ImportId = &sGetImportRequest_ImportId
-
-var GetImportResponse = &sGetImportResponse
-var GetImportResponse_ImportId = &sGetImportResponse_ImportId
-var GetImportResponse_Destinations = &sGetImportResponse_Destinations
-var GetImportResponse_ImportSource = &sGetImportResponse_ImportSource
-var GetImportResponse_StartEventTime = &sGetImportResponse_StartEventTime
-var GetImportResponse_EndEventTime = &sGetImportResponse_EndEventTime
-var GetImportResponse_ImportStatus = &sGetImportResponse_ImportStatus
-var GetImportResponse_CreatedTimestamp = &sGetImportResponse_CreatedTimestamp
-var GetImportResponse_UpdatedTimestamp = &sGetImportResponse_UpdatedTimestamp
-var GetImportResponse_ImportStatistics = &sGetImportResponse_ImportStatistics
-
-var GetInsightSelectorsRequest = &sGetInsightSelectorsRequest
-var GetInsightSelectorsRequest_TrailName = &sGetInsightSelectorsRequest_TrailName
-var GetInsightSelectorsRequest_EventDataStore = &sGetInsightSelectorsRequest_EventDataStore
-
-var GetInsightSelectorsResponse = &sGetInsightSelectorsResponse
-var GetInsightSelectorsResponse_TrailARN = &sGetInsightSelectorsResponse_TrailARN
-var GetInsightSelectorsResponse_InsightSelectors = &sGetInsightSelectorsResponse_InsightSelectors
-var GetInsightSelectorsResponse_EventDataStoreArn = &sGetInsightSelectorsResponse_EventDataStoreArn
-var GetInsightSelectorsResponse_InsightsDestination = &sGetInsightSelectorsResponse_InsightsDestination
-
-var GetQueryResultsRequest = &sGetQueryResultsRequest
-var GetQueryResultsRequest_EventDataStore = &sGetQueryResultsRequest_EventDataStore
-var GetQueryResultsRequest_QueryId = &sGetQueryResultsRequest_QueryId
-var GetQueryResultsRequest_NextToken = &sGetQueryResultsRequest_NextToken
-var GetQueryResultsRequest_MaxQueryResults = &sGetQueryResultsRequest_MaxQueryResults
-var GetQueryResultsRequest_EventDataStoreOwnerAccountId = &sGetQueryResultsRequest_EventDataStoreOwnerAccountId
-
-var GetQueryResultsResponse = &sGetQueryResultsResponse
-var GetQueryResultsResponse_QueryStatus = &sGetQueryResultsResponse_QueryStatus
-var GetQueryResultsResponse_QueryStatistics = &sGetQueryResultsResponse_QueryStatistics
-var GetQueryResultsResponse_QueryResultRows = &sGetQueryResultsResponse_QueryResultRows
-var GetQueryResultsResponse_NextToken = &sGetQueryResultsResponse_NextToken
-var GetQueryResultsResponse_ErrorMessage = &sGetQueryResultsResponse_ErrorMessage
-
-var GetResourcePolicyRequest = &sGetResourcePolicyRequest
-var GetResourcePolicyRequest_ResourceArn = &sGetResourcePolicyRequest_ResourceArn
-
-var GetResourcePolicyResponse = &sGetResourcePolicyResponse
-var GetResourcePolicyResponse_ResourceArn = &sGetResourcePolicyResponse_ResourceArn
-var GetResourcePolicyResponse_ResourcePolicy = &sGetResourcePolicyResponse_ResourcePolicy
-var GetResourcePolicyResponse_DelegatedAdminResourcePolicy = &sGetResourcePolicyResponse_DelegatedAdminResourcePolicy
-
-var GetTrailRequest = &sGetTrailRequest
-var GetTrailRequest_Name = &sGetTrailRequest_Name
-
-var GetTrailResponse = &sGetTrailResponse
-var GetTrailResponse_Trail = &sGetTrailResponse_Trail
-
-var GetTrailStatusRequest = &sGetTrailStatusRequest
-var GetTrailStatusRequest_Name = &sGetTrailStatusRequest_Name
-
-var GetTrailStatusResponse = &sGetTrailStatusResponse
-var GetTrailStatusResponse_IsLogging = &sGetTrailStatusResponse_IsLogging
-var GetTrailStatusResponse_LatestDeliveryError = &sGetTrailStatusResponse_LatestDeliveryError
-var GetTrailStatusResponse_LatestNotificationError = &sGetTrailStatusResponse_LatestNotificationError
-var GetTrailStatusResponse_LatestDeliveryTime = &sGetTrailStatusResponse_LatestDeliveryTime
-var GetTrailStatusResponse_LatestNotificationTime = &sGetTrailStatusResponse_LatestNotificationTime
-var GetTrailStatusResponse_StartLoggingTime = &sGetTrailStatusResponse_StartLoggingTime
-var GetTrailStatusResponse_StopLoggingTime = &sGetTrailStatusResponse_StopLoggingTime
-var GetTrailStatusResponse_LatestCloudWatchLogsDeliveryError = &sGetTrailStatusResponse_LatestCloudWatchLogsDeliveryError
-var GetTrailStatusResponse_LatestCloudWatchLogsDeliveryTime = &sGetTrailStatusResponse_LatestCloudWatchLogsDeliveryTime
-var GetTrailStatusResponse_LatestDigestDeliveryTime = &sGetTrailStatusResponse_LatestDigestDeliveryTime
-var GetTrailStatusResponse_LatestDigestDeliveryError = &sGetTrailStatusResponse_LatestDigestDeliveryError
-var GetTrailStatusResponse_LatestDeliveryAttemptTime = &sGetTrailStatusResponse_LatestDeliveryAttemptTime
-var GetTrailStatusResponse_LatestNotificationAttemptTime = &sGetTrailStatusResponse_LatestNotificationAttemptTime
-var GetTrailStatusResponse_LatestNotificationAttemptSucceeded = &sGetTrailStatusResponse_LatestNotificationAttemptSucceeded
-var GetTrailStatusResponse_LatestDeliveryAttemptSucceeded = &sGetTrailStatusResponse_LatestDeliveryAttemptSucceeded
-var GetTrailStatusResponse_TimeLoggingStarted = &sGetTrailStatusResponse_TimeLoggingStarted
-var GetTrailStatusResponse_TimeLoggingStopped = &sGetTrailStatusResponse_TimeLoggingStopped
-
-var ListChannelsRequest = &sListChannelsRequest
-var ListChannelsRequest_MaxResults = &sListChannelsRequest_MaxResults
-var ListChannelsRequest_NextToken = &sListChannelsRequest_NextToken
-
-var ListChannelsResponse = &sListChannelsResponse
-var ListChannelsResponse_Channels = &sListChannelsResponse_Channels
-var ListChannelsResponse_NextToken = &sListChannelsResponse_NextToken
-
-var ListDashboardsRequest = &sListDashboardsRequest
-var ListDashboardsRequest_NamePrefix = &sListDashboardsRequest_NamePrefix
-var ListDashboardsRequest_Type = &sListDashboardsRequest_Type
-var ListDashboardsRequest_NextToken = &sListDashboardsRequest_NextToken
-var ListDashboardsRequest_MaxResults = &sListDashboardsRequest_MaxResults
-
-var ListDashboardsResponse = &sListDashboardsResponse
-var ListDashboardsResponse_Dashboards = &sListDashboardsResponse_Dashboards
-var ListDashboardsResponse_NextToken = &sListDashboardsResponse_NextToken
-
-var ListEventDataStoresRequest = &sListEventDataStoresRequest
-var ListEventDataStoresRequest_NextToken = &sListEventDataStoresRequest_NextToken
-var ListEventDataStoresRequest_MaxResults = &sListEventDataStoresRequest_MaxResults
-
-var ListEventDataStoresResponse = &sListEventDataStoresResponse
-var ListEventDataStoresResponse_EventDataStores = &sListEventDataStoresResponse_EventDataStores
-var ListEventDataStoresResponse_NextToken = &sListEventDataStoresResponse_NextToken
-
-var ListImportFailuresRequest = &sListImportFailuresRequest
-var ListImportFailuresRequest_ImportId = &sListImportFailuresRequest_ImportId
-var ListImportFailuresRequest_MaxResults = &sListImportFailuresRequest_MaxResults
-var ListImportFailuresRequest_NextToken = &sListImportFailuresRequest_NextToken
-
-var ListImportFailuresResponse = &sListImportFailuresResponse
-var ListImportFailuresResponse_Failures = &sListImportFailuresResponse_Failures
-var ListImportFailuresResponse_NextToken = &sListImportFailuresResponse_NextToken
-
-var ListImportsRequest = &sListImportsRequest
-var ListImportsRequest_MaxResults = &sListImportsRequest_MaxResults
-var ListImportsRequest_Destination = &sListImportsRequest_Destination
-var ListImportsRequest_ImportStatus = &sListImportsRequest_ImportStatus
-var ListImportsRequest_NextToken = &sListImportsRequest_NextToken
-
-var ListImportsResponse = &sListImportsResponse
-var ListImportsResponse_Imports = &sListImportsResponse_Imports
-var ListImportsResponse_NextToken = &sListImportsResponse_NextToken
-
-var ListInsightsDataRequest = &sListInsightsDataRequest
-var ListInsightsDataRequest_InsightSource = &sListInsightsDataRequest_InsightSource
-var ListInsightsDataRequest_DataType = &sListInsightsDataRequest_DataType
-var ListInsightsDataRequest_Dimensions = &sListInsightsDataRequest_Dimensions
-var ListInsightsDataRequest_StartTime = &sListInsightsDataRequest_StartTime
-var ListInsightsDataRequest_EndTime = &sListInsightsDataRequest_EndTime
-var ListInsightsDataRequest_MaxResults = &sListInsightsDataRequest_MaxResults
-var ListInsightsDataRequest_NextToken = &sListInsightsDataRequest_NextToken
-
-var ListInsightsDataResponse = &sListInsightsDataResponse
-var ListInsightsDataResponse_Events = &sListInsightsDataResponse_Events
-var ListInsightsDataResponse_NextToken = &sListInsightsDataResponse_NextToken
-
-var ListInsightsMetricDataRequest = &sListInsightsMetricDataRequest
-var ListInsightsMetricDataRequest_TrailName = &sListInsightsMetricDataRequest_TrailName
-var ListInsightsMetricDataRequest_EventSource = &sListInsightsMetricDataRequest_EventSource
-var ListInsightsMetricDataRequest_EventName = &sListInsightsMetricDataRequest_EventName
-var ListInsightsMetricDataRequest_InsightType = &sListInsightsMetricDataRequest_InsightType
-var ListInsightsMetricDataRequest_ErrorCode = &sListInsightsMetricDataRequest_ErrorCode
-var ListInsightsMetricDataRequest_StartTime = &sListInsightsMetricDataRequest_StartTime
-var ListInsightsMetricDataRequest_EndTime = &sListInsightsMetricDataRequest_EndTime
-var ListInsightsMetricDataRequest_Period = &sListInsightsMetricDataRequest_Period
-var ListInsightsMetricDataRequest_DataType = &sListInsightsMetricDataRequest_DataType
-var ListInsightsMetricDataRequest_MaxResults = &sListInsightsMetricDataRequest_MaxResults
-var ListInsightsMetricDataRequest_NextToken = &sListInsightsMetricDataRequest_NextToken
-
-var ListInsightsMetricDataResponse = &sListInsightsMetricDataResponse
-var ListInsightsMetricDataResponse_TrailARN = &sListInsightsMetricDataResponse_TrailARN
-var ListInsightsMetricDataResponse_EventSource = &sListInsightsMetricDataResponse_EventSource
-var ListInsightsMetricDataResponse_EventName = &sListInsightsMetricDataResponse_EventName
-var ListInsightsMetricDataResponse_InsightType = &sListInsightsMetricDataResponse_InsightType
-var ListInsightsMetricDataResponse_ErrorCode = &sListInsightsMetricDataResponse_ErrorCode
-var ListInsightsMetricDataResponse_Timestamps = &sListInsightsMetricDataResponse_Timestamps
-var ListInsightsMetricDataResponse_Values = &sListInsightsMetricDataResponse_Values
-var ListInsightsMetricDataResponse_NextToken = &sListInsightsMetricDataResponse_NextToken
-
-var ListPublicKeysRequest = &sListPublicKeysRequest
-var ListPublicKeysRequest_StartTime = &sListPublicKeysRequest_StartTime
-var ListPublicKeysRequest_EndTime = &sListPublicKeysRequest_EndTime
-var ListPublicKeysRequest_NextToken = &sListPublicKeysRequest_NextToken
-
-var ListPublicKeysResponse = &sListPublicKeysResponse
-var ListPublicKeysResponse_PublicKeyList = &sListPublicKeysResponse_PublicKeyList
-var ListPublicKeysResponse_NextToken = &sListPublicKeysResponse_NextToken
-
-var ListQueriesRequest = &sListQueriesRequest
-var ListQueriesRequest_EventDataStore = &sListQueriesRequest_EventDataStore
-var ListQueriesRequest_NextToken = &sListQueriesRequest_NextToken
-var ListQueriesRequest_MaxResults = &sListQueriesRequest_MaxResults
-var ListQueriesRequest_StartTime = &sListQueriesRequest_StartTime
-var ListQueriesRequest_EndTime = &sListQueriesRequest_EndTime
-var ListQueriesRequest_QueryStatus = &sListQueriesRequest_QueryStatus
-
-var ListQueriesResponse = &sListQueriesResponse
-var ListQueriesResponse_Queries = &sListQueriesResponse_Queries
-var ListQueriesResponse_NextToken = &sListQueriesResponse_NextToken
-
-var ListTagsRequest = &sListTagsRequest
-var ListTagsRequest_ResourceIdList = &sListTagsRequest_ResourceIdList
-var ListTagsRequest_NextToken = &sListTagsRequest_NextToken
-
-var ListTagsResponse = &sListTagsResponse
-var ListTagsResponse_ResourceTagList = &sListTagsResponse_ResourceTagList
-var ListTagsResponse_NextToken = &sListTagsResponse_NextToken
-
-var ListTrailsRequest = &sListTrailsRequest
-var ListTrailsRequest_NextToken = &sListTrailsRequest_NextToken
-
-var ListTrailsResponse = &sListTrailsResponse
-var ListTrailsResponse_Trails = &sListTrailsResponse_Trails
-var ListTrailsResponse_NextToken = &sListTrailsResponse_NextToken
-
-var LookupEventsRequest = &sLookupEventsRequest
-var LookupEventsRequest_LookupAttributes = &sLookupEventsRequest_LookupAttributes
-var LookupEventsRequest_StartTime = &sLookupEventsRequest_StartTime
-var LookupEventsRequest_EndTime = &sLookupEventsRequest_EndTime
-var LookupEventsRequest_EventCategory = &sLookupEventsRequest_EventCategory
-var LookupEventsRequest_MaxResults = &sLookupEventsRequest_MaxResults
-var LookupEventsRequest_NextToken = &sLookupEventsRequest_NextToken
-
-var LookupEventsResponse = &sLookupEventsResponse
-var LookupEventsResponse_Events = &sLookupEventsResponse_Events
-var LookupEventsResponse_NextToken = &sLookupEventsResponse_NextToken
-
-var PutEventConfigurationRequest = &sPutEventConfigurationRequest
-var PutEventConfigurationRequest_TrailName = &sPutEventConfigurationRequest_TrailName
-var PutEventConfigurationRequest_EventDataStore = &sPutEventConfigurationRequest_EventDataStore
-var PutEventConfigurationRequest_MaxEventSize = &sPutEventConfigurationRequest_MaxEventSize
-var PutEventConfigurationRequest_ContextKeySelectors = &sPutEventConfigurationRequest_ContextKeySelectors
-var PutEventConfigurationRequest_AggregationConfigurations = &sPutEventConfigurationRequest_AggregationConfigurations
-
-var PutEventConfigurationResponse = &sPutEventConfigurationResponse
-var PutEventConfigurationResponse_TrailARN = &sPutEventConfigurationResponse_TrailARN
-var PutEventConfigurationResponse_EventDataStoreArn = &sPutEventConfigurationResponse_EventDataStoreArn
-var PutEventConfigurationResponse_MaxEventSize = &sPutEventConfigurationResponse_MaxEventSize
-var PutEventConfigurationResponse_ContextKeySelectors = &sPutEventConfigurationResponse_ContextKeySelectors
-var PutEventConfigurationResponse_AggregationConfigurations = &sPutEventConfigurationResponse_AggregationConfigurations
-
-var PutEventSelectorsRequest = &sPutEventSelectorsRequest
-var PutEventSelectorsRequest_TrailName = &sPutEventSelectorsRequest_TrailName
-var PutEventSelectorsRequest_EventSelectors = &sPutEventSelectorsRequest_EventSelectors
-var PutEventSelectorsRequest_AdvancedEventSelectors = &sPutEventSelectorsRequest_AdvancedEventSelectors
-
-var PutEventSelectorsResponse = &sPutEventSelectorsResponse
-var PutEventSelectorsResponse_TrailARN = &sPutEventSelectorsResponse_TrailARN
-var PutEventSelectorsResponse_EventSelectors = &sPutEventSelectorsResponse_EventSelectors
-var PutEventSelectorsResponse_AdvancedEventSelectors = &sPutEventSelectorsResponse_AdvancedEventSelectors
-
-var PutInsightSelectorsRequest = &sPutInsightSelectorsRequest
-var PutInsightSelectorsRequest_TrailName = &sPutInsightSelectorsRequest_TrailName
-var PutInsightSelectorsRequest_InsightSelectors = &sPutInsightSelectorsRequest_InsightSelectors
-var PutInsightSelectorsRequest_EventDataStore = &sPutInsightSelectorsRequest_EventDataStore
-var PutInsightSelectorsRequest_InsightsDestination = &sPutInsightSelectorsRequest_InsightsDestination
-
-var PutInsightSelectorsResponse = &sPutInsightSelectorsResponse
-var PutInsightSelectorsResponse_TrailARN = &sPutInsightSelectorsResponse_TrailARN
-var PutInsightSelectorsResponse_InsightSelectors = &sPutInsightSelectorsResponse_InsightSelectors
-var PutInsightSelectorsResponse_EventDataStoreArn = &sPutInsightSelectorsResponse_EventDataStoreArn
-var PutInsightSelectorsResponse_InsightsDestination = &sPutInsightSelectorsResponse_InsightsDestination
-
-var PutResourcePolicyRequest = &sPutResourcePolicyRequest
-var PutResourcePolicyRequest_ResourceArn = &sPutResourcePolicyRequest_ResourceArn
-var PutResourcePolicyRequest_ResourcePolicy = &sPutResourcePolicyRequest_ResourcePolicy
-
-var PutResourcePolicyResponse = &sPutResourcePolicyResponse
-var PutResourcePolicyResponse_ResourceArn = &sPutResourcePolicyResponse_ResourceArn
-var PutResourcePolicyResponse_ResourcePolicy = &sPutResourcePolicyResponse_ResourcePolicy
-var PutResourcePolicyResponse_DelegatedAdminResourcePolicy = &sPutResourcePolicyResponse_DelegatedAdminResourcePolicy
-
-var RegisterOrganizationDelegatedAdminRequest = &sRegisterOrganizationDelegatedAdminRequest
-var RegisterOrganizationDelegatedAdminRequest_MemberAccountId = &sRegisterOrganizationDelegatedAdminRequest_MemberAccountId
-
-var RegisterOrganizationDelegatedAdminResponse = &sRegisterOrganizationDelegatedAdminResponse
-
-var RemoveTagsRequest = &sRemoveTagsRequest
-var RemoveTagsRequest_ResourceId = &sRemoveTagsRequest_ResourceId
-var RemoveTagsRequest_TagsList = &sRemoveTagsRequest_TagsList
-
-var RemoveTagsResponse = &sRemoveTagsResponse
-
-var RestoreEventDataStoreRequest = &sRestoreEventDataStoreRequest
-var RestoreEventDataStoreRequest_EventDataStore = &sRestoreEventDataStoreRequest_EventDataStore
-
-var RestoreEventDataStoreResponse = &sRestoreEventDataStoreResponse
-var RestoreEventDataStoreResponse_EventDataStoreArn = &sRestoreEventDataStoreResponse_EventDataStoreArn
-var RestoreEventDataStoreResponse_Name = &sRestoreEventDataStoreResponse_Name
-var RestoreEventDataStoreResponse_Status = &sRestoreEventDataStoreResponse_Status
-var RestoreEventDataStoreResponse_AdvancedEventSelectors = &sRestoreEventDataStoreResponse_AdvancedEventSelectors
-var RestoreEventDataStoreResponse_MultiRegionEnabled = &sRestoreEventDataStoreResponse_MultiRegionEnabled
-var RestoreEventDataStoreResponse_OrganizationEnabled = &sRestoreEventDataStoreResponse_OrganizationEnabled
-var RestoreEventDataStoreResponse_RetentionPeriod = &sRestoreEventDataStoreResponse_RetentionPeriod
-var RestoreEventDataStoreResponse_TerminationProtectionEnabled = &sRestoreEventDataStoreResponse_TerminationProtectionEnabled
-var RestoreEventDataStoreResponse_CreatedTimestamp = &sRestoreEventDataStoreResponse_CreatedTimestamp
-var RestoreEventDataStoreResponse_UpdatedTimestamp = &sRestoreEventDataStoreResponse_UpdatedTimestamp
-var RestoreEventDataStoreResponse_KmsKeyId = &sRestoreEventDataStoreResponse_KmsKeyId
-var RestoreEventDataStoreResponse_BillingMode = &sRestoreEventDataStoreResponse_BillingMode
-
-var SearchSampleQueriesRequest = &sSearchSampleQueriesRequest
-var SearchSampleQueriesRequest_SearchPhrase = &sSearchSampleQueriesRequest_SearchPhrase
-var SearchSampleQueriesRequest_MaxResults = &sSearchSampleQueriesRequest_MaxResults
-var SearchSampleQueriesRequest_NextToken = &sSearchSampleQueriesRequest_NextToken
-
-var SearchSampleQueriesResponse = &sSearchSampleQueriesResponse
-var SearchSampleQueriesResponse_SearchResults = &sSearchSampleQueriesResponse_SearchResults
-var SearchSampleQueriesResponse_NextToken = &sSearchSampleQueriesResponse_NextToken
-
-var StartDashboardRefreshRequest = &sStartDashboardRefreshRequest
-var StartDashboardRefreshRequest_DashboardId = &sStartDashboardRefreshRequest_DashboardId
-var StartDashboardRefreshRequest_QueryParameterValues = &sStartDashboardRefreshRequest_QueryParameterValues
-
-var StartDashboardRefreshResponse = &sStartDashboardRefreshResponse
-var StartDashboardRefreshResponse_RefreshId = &sStartDashboardRefreshResponse_RefreshId
-
-var StartEventDataStoreIngestionRequest = &sStartEventDataStoreIngestionRequest
-var StartEventDataStoreIngestionRequest_EventDataStore = &sStartEventDataStoreIngestionRequest_EventDataStore
-
-var StartEventDataStoreIngestionResponse = &sStartEventDataStoreIngestionResponse
-
-var StartImportRequest = &sStartImportRequest
-var StartImportRequest_Destinations = &sStartImportRequest_Destinations
-var StartImportRequest_ImportSource = &sStartImportRequest_ImportSource
-var StartImportRequest_StartEventTime = &sStartImportRequest_StartEventTime
-var StartImportRequest_EndEventTime = &sStartImportRequest_EndEventTime
-var StartImportRequest_ImportId = &sStartImportRequest_ImportId
-
-var StartImportResponse = &sStartImportResponse
-var StartImportResponse_ImportId = &sStartImportResponse_ImportId
-var StartImportResponse_Destinations = &sStartImportResponse_Destinations
-var StartImportResponse_ImportSource = &sStartImportResponse_ImportSource
-var StartImportResponse_StartEventTime = &sStartImportResponse_StartEventTime
-var StartImportResponse_EndEventTime = &sStartImportResponse_EndEventTime
-var StartImportResponse_ImportStatus = &sStartImportResponse_ImportStatus
-var StartImportResponse_CreatedTimestamp = &sStartImportResponse_CreatedTimestamp
-var StartImportResponse_UpdatedTimestamp = &sStartImportResponse_UpdatedTimestamp
-
-var StartLoggingRequest = &sStartLoggingRequest
-var StartLoggingRequest_Name = &sStartLoggingRequest_Name
-
-var StartLoggingResponse = &sStartLoggingResponse
-
-var StartQueryRequest = &sStartQueryRequest
-var StartQueryRequest_QueryStatement = &sStartQueryRequest_QueryStatement
-var StartQueryRequest_DeliveryS3Uri = &sStartQueryRequest_DeliveryS3Uri
-var StartQueryRequest_QueryAlias = &sStartQueryRequest_QueryAlias
-var StartQueryRequest_QueryParameters = &sStartQueryRequest_QueryParameters
-var StartQueryRequest_EventDataStoreOwnerAccountId = &sStartQueryRequest_EventDataStoreOwnerAccountId
-
-var StartQueryResponse = &sStartQueryResponse
-var StartQueryResponse_QueryId = &sStartQueryResponse_QueryId
-var StartQueryResponse_EventDataStoreOwnerAccountId = &sStartQueryResponse_EventDataStoreOwnerAccountId
-
-var StopEventDataStoreIngestionRequest = &sStopEventDataStoreIngestionRequest
-var StopEventDataStoreIngestionRequest_EventDataStore = &sStopEventDataStoreIngestionRequest_EventDataStore
-
-var StopEventDataStoreIngestionResponse = &sStopEventDataStoreIngestionResponse
-
-var StopImportRequest = &sStopImportRequest
-var StopImportRequest_ImportId = &sStopImportRequest_ImportId
-
-var StopImportResponse = &sStopImportResponse
-var StopImportResponse_ImportId = &sStopImportResponse_ImportId
-var StopImportResponse_ImportSource = &sStopImportResponse_ImportSource
-var StopImportResponse_Destinations = &sStopImportResponse_Destinations
-var StopImportResponse_ImportStatus = &sStopImportResponse_ImportStatus
-var StopImportResponse_CreatedTimestamp = &sStopImportResponse_CreatedTimestamp
-var StopImportResponse_UpdatedTimestamp = &sStopImportResponse_UpdatedTimestamp
-var StopImportResponse_StartEventTime = &sStopImportResponse_StartEventTime
-var StopImportResponse_EndEventTime = &sStopImportResponse_EndEventTime
-var StopImportResponse_ImportStatistics = &sStopImportResponse_ImportStatistics
-
-var StopLoggingRequest = &sStopLoggingRequest
-var StopLoggingRequest_Name = &sStopLoggingRequest_Name
-
-var StopLoggingResponse = &sStopLoggingResponse
-
-var UpdateChannelRequest = &sUpdateChannelRequest
-var UpdateChannelRequest_Channel = &sUpdateChannelRequest_Channel
-var UpdateChannelRequest_Destinations = &sUpdateChannelRequest_Destinations
-var UpdateChannelRequest_Name = &sUpdateChannelRequest_Name
-
-var UpdateChannelResponse = &sUpdateChannelResponse
-var UpdateChannelResponse_ChannelArn = &sUpdateChannelResponse_ChannelArn
-var UpdateChannelResponse_Name = &sUpdateChannelResponse_Name
-var UpdateChannelResponse_Source = &sUpdateChannelResponse_Source
-var UpdateChannelResponse_Destinations = &sUpdateChannelResponse_Destinations
-
-var UpdateDashboardRequest = &sUpdateDashboardRequest
-var UpdateDashboardRequest_DashboardId = &sUpdateDashboardRequest_DashboardId
-var UpdateDashboardRequest_Widgets = &sUpdateDashboardRequest_Widgets
-var UpdateDashboardRequest_RefreshSchedule = &sUpdateDashboardRequest_RefreshSchedule
-var UpdateDashboardRequest_TerminationProtectionEnabled = &sUpdateDashboardRequest_TerminationProtectionEnabled
-
-var UpdateDashboardResponse = &sUpdateDashboardResponse
-var UpdateDashboardResponse_DashboardArn = &sUpdateDashboardResponse_DashboardArn
-var UpdateDashboardResponse_Name = &sUpdateDashboardResponse_Name
-var UpdateDashboardResponse_Type = &sUpdateDashboardResponse_Type
-var UpdateDashboardResponse_Widgets = &sUpdateDashboardResponse_Widgets
-var UpdateDashboardResponse_RefreshSchedule = &sUpdateDashboardResponse_RefreshSchedule
-var UpdateDashboardResponse_TerminationProtectionEnabled = &sUpdateDashboardResponse_TerminationProtectionEnabled
-var UpdateDashboardResponse_CreatedTimestamp = &sUpdateDashboardResponse_CreatedTimestamp
-var UpdateDashboardResponse_UpdatedTimestamp = &sUpdateDashboardResponse_UpdatedTimestamp
-
-var UpdateEventDataStoreRequest = &sUpdateEventDataStoreRequest
-var UpdateEventDataStoreRequest_EventDataStore = &sUpdateEventDataStoreRequest_EventDataStore
-var UpdateEventDataStoreRequest_Name = &sUpdateEventDataStoreRequest_Name
-var UpdateEventDataStoreRequest_AdvancedEventSelectors = &sUpdateEventDataStoreRequest_AdvancedEventSelectors
-var UpdateEventDataStoreRequest_MultiRegionEnabled = &sUpdateEventDataStoreRequest_MultiRegionEnabled
-var UpdateEventDataStoreRequest_OrganizationEnabled = &sUpdateEventDataStoreRequest_OrganizationEnabled
-var UpdateEventDataStoreRequest_RetentionPeriod = &sUpdateEventDataStoreRequest_RetentionPeriod
-var UpdateEventDataStoreRequest_TerminationProtectionEnabled = &sUpdateEventDataStoreRequest_TerminationProtectionEnabled
-var UpdateEventDataStoreRequest_KmsKeyId = &sUpdateEventDataStoreRequest_KmsKeyId
-var UpdateEventDataStoreRequest_BillingMode = &sUpdateEventDataStoreRequest_BillingMode
-
-var UpdateEventDataStoreResponse = &sUpdateEventDataStoreResponse
-var UpdateEventDataStoreResponse_EventDataStoreArn = &sUpdateEventDataStoreResponse_EventDataStoreArn
-var UpdateEventDataStoreResponse_Name = &sUpdateEventDataStoreResponse_Name
-var UpdateEventDataStoreResponse_Status = &sUpdateEventDataStoreResponse_Status
-var UpdateEventDataStoreResponse_AdvancedEventSelectors = &sUpdateEventDataStoreResponse_AdvancedEventSelectors
-var UpdateEventDataStoreResponse_MultiRegionEnabled = &sUpdateEventDataStoreResponse_MultiRegionEnabled
-var UpdateEventDataStoreResponse_OrganizationEnabled = &sUpdateEventDataStoreResponse_OrganizationEnabled
-var UpdateEventDataStoreResponse_RetentionPeriod = &sUpdateEventDataStoreResponse_RetentionPeriod
-var UpdateEventDataStoreResponse_TerminationProtectionEnabled = &sUpdateEventDataStoreResponse_TerminationProtectionEnabled
-var UpdateEventDataStoreResponse_CreatedTimestamp = &sUpdateEventDataStoreResponse_CreatedTimestamp
-var UpdateEventDataStoreResponse_UpdatedTimestamp = &sUpdateEventDataStoreResponse_UpdatedTimestamp
-var UpdateEventDataStoreResponse_KmsKeyId = &sUpdateEventDataStoreResponse_KmsKeyId
-var UpdateEventDataStoreResponse_BillingMode = &sUpdateEventDataStoreResponse_BillingMode
-var UpdateEventDataStoreResponse_FederationStatus = &sUpdateEventDataStoreResponse_FederationStatus
-var UpdateEventDataStoreResponse_FederationRoleArn = &sUpdateEventDataStoreResponse_FederationRoleArn
-
-var UpdateTrailRequest = &sUpdateTrailRequest
-var UpdateTrailRequest_Name = &sUpdateTrailRequest_Name
-var UpdateTrailRequest_S3BucketName = &sUpdateTrailRequest_S3BucketName
-var UpdateTrailRequest_S3KeyPrefix = &sUpdateTrailRequest_S3KeyPrefix
-var UpdateTrailRequest_SnsTopicName = &sUpdateTrailRequest_SnsTopicName
-var UpdateTrailRequest_IncludeGlobalServiceEvents = &sUpdateTrailRequest_IncludeGlobalServiceEvents
-var UpdateTrailRequest_IsMultiRegionTrail = &sUpdateTrailRequest_IsMultiRegionTrail
-var UpdateTrailRequest_EnableLogFileValidation = &sUpdateTrailRequest_EnableLogFileValidation
-var UpdateTrailRequest_CloudWatchLogsLogGroupArn = &sUpdateTrailRequest_CloudWatchLogsLogGroupArn
-var UpdateTrailRequest_CloudWatchLogsRoleArn = &sUpdateTrailRequest_CloudWatchLogsRoleArn
-var UpdateTrailRequest_KmsKeyId = &sUpdateTrailRequest_KmsKeyId
-var UpdateTrailRequest_IsOrganizationTrail = &sUpdateTrailRequest_IsOrganizationTrail
-var UpdateTrailRequest_RecursiveLogging = &sUpdateTrailRequest_RecursiveLogging
-
-var UpdateTrailResponse = &sUpdateTrailResponse
-var UpdateTrailResponse_Name = &sUpdateTrailResponse_Name
-var UpdateTrailResponse_S3BucketName = &sUpdateTrailResponse_S3BucketName
-var UpdateTrailResponse_S3KeyPrefix = &sUpdateTrailResponse_S3KeyPrefix
-var UpdateTrailResponse_SnsTopicName = &sUpdateTrailResponse_SnsTopicName
-var UpdateTrailResponse_SnsTopicARN = &sUpdateTrailResponse_SnsTopicARN
-var UpdateTrailResponse_IncludeGlobalServiceEvents = &sUpdateTrailResponse_IncludeGlobalServiceEvents
-var UpdateTrailResponse_IsMultiRegionTrail = &sUpdateTrailResponse_IsMultiRegionTrail
-var UpdateTrailResponse_TrailARN = &sUpdateTrailResponse_TrailARN
-var UpdateTrailResponse_LogFileValidationEnabled = &sUpdateTrailResponse_LogFileValidationEnabled
-var UpdateTrailResponse_CloudWatchLogsLogGroupArn = &sUpdateTrailResponse_CloudWatchLogsLogGroupArn
-var UpdateTrailResponse_CloudWatchLogsRoleArn = &sUpdateTrailResponse_CloudWatchLogsRoleArn
-var UpdateTrailResponse_KmsKeyId = &sUpdateTrailResponse_KmsKeyId
-var UpdateTrailResponse_IsOrganizationTrail = &sUpdateTrailResponse_IsOrganizationTrail
-var UpdateTrailResponse_RecursiveLogging = &sUpdateTrailResponse_RecursiveLogging
-
-var CloudTrail_20131101 = &smithy.ServiceSchema{Schema: &s_CloudTrail_20131101, Version: "2013-11-01"}
+var sJ5jq = s(&iJ5jq, nil, nil, kO, &eJ5jq)
+var sJX7y = s(&iJX7y, nil, nil, kO, &eJX7y)
+var sl2tk = s(&il2tk, nil, nil, kO, &el2tk)
+var s6Auh = s(&i6Auh, nil, nil, kO, &e6Auh)
+var sqHAv = s(&iqHAv, nil, nil, kO, &eqHAv)
+var sYpOL = s(&iYpOL, nil, nil, kO, &eYpOL)
+var sNjYG = s(&iNjYG, nil, nil, kO, &eNjYG)
+var sqBH1 = s(&iqBH1, nil, nil, kO, &eqBH1)
+var s67Gs = s(&i67Gs, nil, nil, kO, &e67Gs)
+var s3kzo = s(&i3kzo, nil, nil, kO, &e3kzo)
+var sco8v = s(&ico8v, nil, nil, kO, &eco8v)
+var spi2D = s(&ipi2D, nil, nil, kO, &epi2D)
+var srNEy = s(&irNEy, nil, nil, kO, &erNEy)
+var sRSy0 = s(&iRSy0, nil, nil, kO, &eRSy0)
+var sXId0 = s(&iXId0, nil, nil, kO, &eXId0)
+var sIv8T = s(&iIv8T, nil, nil, kO, &eIv8T)
+var sblau = s(&iblau, nil, nil, kO, &eblau)
+var s9TDX = s(&i9TDX, nil, nil, kO, &e9TDX)
+var sVX27 = s(&iVX27, nil, nil, kO, &eVX27)
+var s4MP5 = s(&i4MP5, nil, nil, kO, &e4MP5)
+var sE6xT = s(&iE6xT, nil, nil, kO, &eE6xT)
+var sqAjn = s(&iqAjn, nil, nil, kO, &eqAjn)
+var s8y3X = s(&i8y3X, nil, nil, kO, &e8y3X)
+var sYXWd = s(&iYXWd, nil, nil, kO, &eYXWd)
+var sECv4 = s(&iECv4, nil, nil, kO, &eECv4)
+var sbnaL = s(&ibnaL, nil, nil, kO, &ebnaL)
+var sTJ6g = s(&iTJ6g, nil, nil, kO, &eTJ6g)
+var shbeH = s(&ihbeH, nil, nil, kO, &ehbeH)
+var s6PzG = s(&i6PzG, nil, nil, kO, &e6PzG)
+var sfz6Z = s(&ifz6Z, nil, nil, kO, &efz6Z)
+var sZe4u = s(&iZe4u, nil, nil, kO, &eZe4u)
+var sCfe4 = s(&iCfe4, nil, nil, kO, &eCfe4)
+var sAEWm = s(&iAEWm, nil, nil, kO, &eAEWm)
+var soxcS = s(&ioxcS, nil, nil, kO, &eoxcS)
+var s2wAR = s(&i2wAR, nil, nil, kO, &e2wAR)
+var sYX9s = s(&iYX9s, nil, nil, kO, &eYX9s)
+var sEzRU = s(&iEzRU, nil, nil, kO, &eEzRU)
+var sBNHD = s(&iBNHD, nil, nil, kO, &eBNHD)
+var s6x05 = s(&i6x05, nil, nil, kO, &e6x05)
+var sZrRl = s(&iZrRl, nil, nil, kO, &eZrRl)
+var sqbPy = s(&iqbPy, nil, nil, kO, &eqbPy)
+var sXR3V = s(&iXR3V, nil, nil, kO, &eXR3V)
+var s1QjO = s(&i1QjO, nil, nil, kO, &e1QjO)
+var soTjO = s(&ioTjO, nil, nil, kO, &eoTjO)
+var sR2l0 = s(&iR2l0, nil, nil, kO, &eR2l0)
+var sFwM0 = s(&iFwM0, nil, nil, kO, &eFwM0)
+var szvlR = s(&izvlR, nil, nil, kO, &ezvlR)
+var sdqrr = s(&idqrr, nil, nil, kO, &edqrr)
+var s1geA = s(&i1geA, nil, nil, kO, &e1geA)
+var sqEd8 = s(&iqEd8, nil, nil, kO, &eqEd8)
+var sNqNv = s(&iNqNv, nil, nil, kO, &eNqNv)
+var sJ4ql = s(&iJ4ql, nil, nil, kO, &eJ4ql)
+var sJaVW = s(&iJaVW, nil, nil, kO, &eJaVW)
+var sKf7x = s(&iKf7x, nil, nil, kO, &eKf7x)
+var ss5UW = s(&is5UW, nil, nil, kO, &es5UW)
+var szA33 = s(&izA33, nil, nil, kO, &ezA33)
+var sY72D = s(&iY72D, nil, nil, kO, &eY72D)
+var s3WbB = s(&i3WbB, nil, nil, kO, &e3WbB)
+var saHBh = s(&iaHBh, nil, nil, kO, &eaHBh)
+var sIoOU = s(&iIoOU, nil, nil, kO, &eIoOU)
+var sFPmF = s(&iFPmF, nil, &t1, kV, &eFPmF)
+var srhKV = s(&irhKV, &mrhKV, &t2, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var sLHxQ = s(&iLHxQ, &mLHxQ, &t3, kT, &eLHxQ)
+var sj5PK = f("Message", &iuPT3, nil, nil, ks, &ej5PK)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var s48E3 = s(&i48E3, &m48E3, &t4, kT, &e48E3)
+var s8Nom = f("Message", &iuPT3, nil, nil, ks, &e8Nom)
+var sQ2kD = s(&iQ2kD, &mQ2kD, &t5, kT, &eQ2kD)
+var slroN = f("Message", &iuPT3, nil, nil, ks, &elroN)
+var sv4Wa = s(&iv4Wa, &mv4Wa, &t6, kT, &ev4Wa)
+var scsrJ = f("Message", &iuPT3, nil, nil, ks, &ecsrJ)
+var sJ7v1 = s(&iJ7v1, &mJ7v1, nil, kT, &eJ7v1)
+var s5Lm0 = f("Name", &i9dLP, nil, nil, ks, &e5Lm0)
+var ssPtV = f("FieldSelectors", &i3KXs, &m3KXs, nil, kL, &esPtV)
+var s34QP = s(&i34QP, &m34QP, nil, kL, &e34QP)
+var sE71e = f("member", &iJ7v1, &mJ7v1, nil, kT, &eE71e)
+var sl50F = s(&il50F, &ml50F, nil, kT, &el50F)
+var sKrlU = f("Field", &iAyN4, nil, nil, ks, &eKrlU)
+var sv4Gf = f("Equals", &i2kLy, &m2kLy, nil, kL, &ev4Gf)
+var sr51M = f("StartsWith", &i2kLy, &m2kLy, nil, kL, &er51M)
+var sKZ6j = f("EndsWith", &i2kLy, &m2kLy, nil, kL, &eKZ6j)
+var sboLG = f("NotEquals", &i2kLy, &m2kLy, nil, kL, &eboLG)
+var s4WuC = f("NotStartsWith", &i2kLy, &m2kLy, nil, kL, &e4WuC)
+var srSqA = f("NotEndsWith", &i2kLy, &m2kLy, nil, kL, &erSqA)
+var s3KXs = s(&i3KXs, &m3KXs, nil, kL, &e3KXs)
+var setqS = f("member", &il50F, &ml50F, nil, kT, &eetqS)
+var s4iL9 = s(&i4iL9, &m4iL9, nil, kT, &e4iL9)
+var sNQi6 = f("Templates", &iIR59, &mIR59, nil, kL, &eNQi6)
+var sQsm9 = f("EventCategory", &ivYUb, &mvYUb, nil, ke, &eQsm9)
+var sOwrr = s(&iOwrr, &mOwrr, nil, kL, &eOwrr)
+var sBxpu = f("member", &i4iL9, &m4iL9, nil, kT, &eBxpu)
+var sOH27 = s(&iOH27, &mOH27, nil, ke, &eOH27)
+var sfEW1 = f("EXTENDABLE_RETENTION_PRICING", &pUnit, nil, nil, kT, &efEW1)
+var sgjDg = f("FIXED_RETENTION_PRICING", &pUnit, nil, nil, kT, &egjDg)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var s2NqL = s(&i2NqL, nil, nil, kb, &e2NqL)
+var sAadc = s(&iAadc, &mAadc, &t7, kT, &eAadc)
+var sKBAo = f("Message", &iuPT3, nil, nil, ks, &eKBAo)
+var smc8J = s(&imc8J, &mmc8J, nil, kT, &emc8J)
+var sTQk3 = f("ChannelArn", &ijmCI, nil, nil, ks, &eTQk3)
+var sWyfU = f("Name", &iOosH, nil, nil, ks, &eWyfU)
+var svt5O = s(&ivt5O, &mvt5O, &t8, kT, &evt5O)
+var sMTPe = f("Message", &iuPT3, nil, nil, ks, &eMTPe)
+var sjmCI = s(&ijmCI, nil, nil, ks, &ejmCI)
+var sKVnk = s(&iKVnk, &mKVnk, &t9, kT, &eKVnk)
+var s8mZV = f("Message", &iuPT3, nil, nil, ks, &e8mZV)
+var sXNu3 = s(&iXNu3, &mXNu3, &t10, kT, &eXNu3)
+var s4AiO = f("Message", &iuPT3, nil, nil, ks, &e4AiO)
+var s2BhO = s(&i2BhO, &m2BhO, &t11, kT, &e2BhO)
+var s7AIT = f("Message", &iuPT3, nil, nil, ks, &e7AIT)
+var sOosH = s(&iOosH, nil, nil, ks, &eOosH)
+var s3Uiw = s(&i3Uiw, &m3Uiw, &t12, kT, &e3Uiw)
+var s2QJT = f("Message", &iuPT3, nil, nil, ks, &e2QJT)
+var sR0QY = s(&iR0QY, &mR0QY, nil, kL, &eR0QY)
+var sBnMm = f("member", &imc8J, &mmc8J, nil, kT, &eBnMm)
+var sPLRV = s(&iPLRV, &mPLRV, &t13, kT, &ePLRV)
+var siKxl = f("Message", &iuPT3, nil, nil, ks, &eiKxl)
+var slXX0 = s(&ilXX0, &mlXX0, &t14, kT, &elXX0)
+var sD5sh = f("Message", &iuPT3, nil, nil, ks, &eD5sh)
+var su3f3 = s(&iu3f3, &mu3f3, &t15, kT, &eu3f3)
+var slnOM = f("Message", &iuPT3, nil, nil, ks, &elnOM)
+var sF3FM = s(&iF3FM, &mF3FM, &t16, kT, &eF3FM)
+var sfuCL = f("Message", &iuPT3, nil, nil, ks, &efuCL)
+var sXhbY = s(&iXhbY, &mXhbY, &t17, kT, &eXhbY)
+var sBycr = f("Message", &iuPT3, nil, nil, ks, &eBycr)
+var srXRE = s(&irXRE, &mrXRE, &t18, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var sbHyk = s(&ibHyk, &mbHyk, nil, kT, &ebHyk)
+var sKHTZ = f("Type", &i3d0L, &m3d0L, nil, ke, &eKHTZ)
+var sqIao = f("Equals", &iDK0o, &mDK0o, nil, kL, &eqIao)
+var sW1fE = s(&iW1fE, &mW1fE, nil, kL, &eW1fE)
+var srNkT = f("member", &ibHyk, &mbHyk, nil, kT, &erNkT)
+var sEbHK = s(&iEbHK, nil, nil, ks, &eEbHK)
+var szFSA = s(&izFSA, &mzFSA, nil, kT, &ezFSA)
+var sAIq5 = f("DashboardArn", &iEbHK, nil, nil, ks, &eAIq5)
+var smEk1 = f("Type", &ilq15, &mlq15, nil, ke, &emEk1)
+var saKsE = s(&iaKsE, nil, nil, ks, &eaKsE)
+var sUjX6 = s(&iUjX6, &mUjX6, nil, kL, &eUjX6)
+var sl0tg = f("member", &izFSA, &mzFSA, nil, kT, &el0tg)
+var sXE9F = s(&iXE9F, &mXE9F, nil, ke, &eXE9F)
+var swyVV = f("CREATING", &pUnit, nil, nil, kT, &ewyVV)
+var s0lRX = f("CREATED", &pUnit, nil, nil, kT, &e0lRX)
+var saz0h = f("UPDATING", &pUnit, nil, nil, kT, &eaz0h)
+var snfl3 = f("UPDATED", &pUnit, nil, nil, kT, &enfl3)
+var srUri = f("DELETING", &pUnit, nil, nil, kT, &erUri)
+var slq15 = s(&ilq15, &mlq15, nil, ke, &elq15)
+var shFff = f("MANAGED", &pUnit, nil, nil, kT, &ehFff)
+var st60n = f("CUSTOM", &pUnit, nil, nil, kT, &et60n)
+var sP390 = s(&iP390, &mP390, nil, kT, &eP390)
+var sokPg = f("Type", &iLdlk, nil, nil, ks, &eokPg)
+var sSawO = f("Values", &ixrrI, &mxrrI, nil, kL, &eSawO)
+var sgdK1 = s(&igdK1, &mgdK1, nil, kL, &egdK1)
+var sMMGy = f("member", &iP390, &mP390, nil, kT, &eMMGy)
+var sxrrI = s(&ixrrI, &mxrrI, nil, kL, &exrrI)
+var sFOaN = f("member", &iLdlk, nil, nil, ks, &eFOaN)
+var sLagr = s(&iLagr, nil, nil, kt, &eLagr)
+var sgcIJ = s(&igcIJ, &mgcIJ, &t19, kT, &egcIJ)
+var syesi = f("Message", &iuPT3, nil, nil, ks, &eyesi)
+var sfRYp = s(&ifRYp, nil, nil, ks, &efRYp)
+var sFh5V = s(&iFh5V, &mFh5V, nil, ke, &eFh5V)
+var sEODp = f("SUCCESS", &pUnit, nil, nil, kT, &eEODp)
+var sZtUv = f("FAILED", &pUnit, nil, nil, kT, &eZtUv)
+var sZuZ6 = f("FAILED_SIGNING_FILE", &pUnit, nil, nil, kT, &eZuZ6)
+var sPhsI = f("PENDING", &pUnit, nil, nil, kT, &ePhsI)
+var sDIAZ = f("RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &eDIAZ)
+var sqYub = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &eqYub)
+var sqrYw = f("ACCESS_DENIED_SIGNING_FILE", &pUnit, nil, nil, kT, &eqrYw)
+var s4eYh = f("CANCELLED", &pUnit, nil, nil, kT, &e4eYh)
+var s0hLH = f("UNKNOWN", &pUnit, nil, nil, kT, &e0hLH)
+var sQg6S = s(&iQg6S, &mQg6S, nil, kT, &eQg6S)
+var slL51 = f("Type", &iMNds, &mMNds, nil, ke, &elL51)
+var sJaz9 = f("Location", &iL9j0, nil, nil, ks, &eJaz9)
+var svQwI = s(&ivQwI, &mvQwI, nil, kL, &evQwI)
+var sQt4g = f("member", &iQg6S, &mQg6S, nil, kT, &eQt4g)
+var sMNds = s(&iMNds, &mMNds, nil, ke, &eMNds)
+var s5Udl = f("EVENT_DATA_STORE", &pUnit, nil, nil, kT, &e5Udl)
+var suvzA = f("AWS_SERVICE", &pUnit, nil, nil, kT, &euvzA)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var so44t = s(&io44t, &mo44t, nil, kT, &eo44t)
+var shjFq = f("EventId", &iLdlk, nil, nil, ks, &ehjFq)
+var sCJra = f("EventName", &iLdlk, nil, nil, ks, &eCJra)
+var set4c = f("ReadOnly", &iLdlk, nil, nil, ks, &eet4c)
+var szrZM = f("AccessKeyId", &iLdlk, nil, nil, ks, &ezrZM)
+var sj4qB = f("EventTime", &iLagr, nil, nil, kt, &ej4qB)
+var s5skQ = f("EventSource", &iLdlk, nil, nil, ks, &e5skQ)
+var sAK4h = f("Username", &iLdlk, nil, nil, ks, &eAK4h)
+var snMmE = f("Resources", &inbaC, &mnbaC, nil, kL, &enMmE)
+var sVNZE = f("CloudTrailEvent", &iLdlk, nil, nil, ks, &eVNZE)
+var scwRW = s(&icwRW, &mcwRW, nil, ke, &ecwRW)
+var sWUoK = f("Insight", &pUnit, nil, nil, kT, &eWUoK)
+var svYUb = s(&ivYUb, &mvYUb, nil, ke, &evYUb)
+var s9pHP = f("Data", &pUnit, nil, nil, kT, &e9pHP)
+var sEMJG = s(&iEMJG, &mEMJG, nil, kT, &eEMJG)
+var s3SUq = f("EventDataStoreArn", &iAOnH, nil, nil, ks, &e3SUq)
+var sYjfr = f("Name", &ixCRT, nil, nil, ks, &eYjfr)
+var s8MLT = f("TerminationProtectionEnabled", &iMvRS, nil, nil, kz, &e8MLT)
+var saoF4 = f("Status", &iOr1h, &mOr1h, nil, ke, &eaoF4)
+var sqvqK = f("AdvancedEventSelectors", &i34QP, &m34QP, nil, kL, &eqvqK)
+var s4mk6 = f("MultiRegionEnabled", &iQ92R, nil, nil, kz, &e4mk6)
+var s5clW = f("OrganizationEnabled", &iQ92R, nil, nil, kz, &e5clW)
+var sBRGZ = f("RetentionPeriod", &iHswq, nil, nil, ki, &eBRGZ)
+var shpwV = f("CreatedTimestamp", &iLagr, nil, nil, kt, &ehpwV)
+var sN2HK = f("UpdatedTimestamp", &iLagr, nil, nil, kt, &eN2HK)
+var sOqLV = s(&iOqLV, &mOqLV, &t20, kT, &eOqLV)
+var sd8Hc = f("Message", &iuPT3, nil, nil, ks, &ed8Hc)
+var sAOnH = s(&iAOnH, nil, nil, ks, &eAOnH)
+var szeZg = s(&izeZg, &mzeZg, &t21, kT, &ezeZg)
+var s6yXq = f("Message", &iuPT3, nil, nil, ks, &e6yXq)
+var seAMz = s(&ieAMz, &meAMz, &t22, kT, &eeAMz)
+var sAOq4 = f("Message", &iuPT3, nil, nil, ks, &eAOq4)
+var s9wLq = s(&i9wLq, &m9wLq, &t23, kT, &e9wLq)
+var sk6OR = f("Message", &iuPT3, nil, nil, ks, &ek6OR)
+var sFK3o = s(&iFK3o, nil, nil, ks, &eFK3o)
+var sYeY3 = s(&iYeY3, &mYeY3, nil, kL, &eYeY3)
+var slECI = f("member", &iAOnH, nil, nil, ks, &elECI)
+var sjEbH = s(&ijEbH, &mjEbH, &t24, kT, &ejEbH)
+var slgHM = f("Message", &iuPT3, nil, nil, ks, &elgHM)
+var sxCRT = s(&ixCRT, nil, nil, ks, &exCRT)
+var sWaQt = s(&iWaQt, &mWaQt, &t25, kT, &eWaQt)
+var siJ7V = f("Message", &iuPT3, nil, nil, ks, &eiJ7V)
+var sCWh9 = s(&iCWh9, &mCWh9, nil, kL, &eCWh9)
+var s2Clw = f("member", &iEMJG, &mEMJG, nil, kT, &e2Clw)
+var sOr1h = s(&iOr1h, &mOr1h, nil, ke, &eOr1h)
+var sKeOb = f("CREATED", &pUnit, nil, nil, kT, &eKeOb)
+var s6Edm = f("ENABLED", &pUnit, nil, nil, kT, &e6Edm)
+var s7x0T = f("PENDING_DELETION", &pUnit, nil, nil, kT, &e7x0T)
+var sILgG = f("STARTING_INGESTION", &pUnit, nil, nil, kT, &eILgG)
+var s5Giv = f("STOPPING_INGESTION", &pUnit, nil, nil, kT, &e5Giv)
+var sRntl = f("STOPPED_INGESTION", &pUnit, nil, nil, kT, &eRntl)
+var saGjz = s(&iaGjz, &maGjz, &t26, kT, &eaGjz)
+var sIIrM = f("Message", &iuPT3, nil, nil, ks, &eIIrM)
+var s4AmB = s(&i4AmB, nil, nil, ks, &e4AmB)
+var sCWrq = s(&iCWrq, &mCWrq, nil, kT, &eCWrq)
+var svDak = f("ReadWriteType", &itc1U, &mtc1U, nil, ke, &evDak)
+var sBpFN = f("IncludeManagementEvents", &iQ92R, nil, nil, kz, &eBpFN)
+var s2GBo = f("DataResources", &igdK1, &mgdK1, nil, kL, &e2GBo)
+var s3Lep = f("ExcludeManagementEventSources", &iI0O8, &mI0O8, nil, kL, &e3Lep)
+var shIFe = s(&ihIFe, &mhIFe, nil, kL, &ehIFe)
+var symE4 = f("member", &iCWrq, &mCWrq, nil, kT, &eymE4)
+var s7GQB = s(&i7GQB, &m7GQB, nil, kL, &e7GQB)
+var sNrAO = f("member", &io44t, &mo44t, nil, kT, &eNrAO)
+var sRTRU = s(&iRTRU, nil, nil, ks, &eRTRU)
+var sI0O8 = s(&iI0O8, &mI0O8, nil, kL, &eI0O8)
+var sNq04 = f("member", &iLdlk, nil, nil, ks, &eNq04)
+var sByE5 = s(&iByE5, nil, nil, ks, &eByE5)
+var sM2b1 = s(&iM2b1, &mM2b1, nil, ke, &eM2b1)
+var sRtIR = f("ENABLING", &pUnit, nil, nil, kT, &eRtIR)
+var sXlNj = f("ENABLED", &pUnit, nil, nil, kT, &eXlNj)
+var sfiI3 = f("DISABLING", &pUnit, nil, nil, kT, &efiI3)
+var sUVtH = f("DISABLED", &pUnit, nil, nil, kT, &eUVtH)
+var sqWnK = s(&iqWnK, &mqWnK, &t27, kT, &eqWnK)
+var s0Lje = f("Message", &iuPT3, nil, nil, ks, &e0Lje)
+var sjydg = s(&ijydg, &mjydg, nil, kL, &ejydg)
+var sJGeO = f("member", &iAOnH, nil, nil, ks, &eJGeO)
+var sxazm = s(&ixazm, &mxazm, nil, kL, &exazm)
+var sqeGT = f("member", &ivAbs, &mvAbs, nil, kT, &eqeGT)
+var svAbs = s(&ivAbs, &mvAbs, nil, kT, &evAbs)
+var sz9Cl = f("Location", &iLdlk, nil, nil, ks, &ez9Cl)
+var s6OW4 = f("Status", &ikzZ4, &mkzZ4, nil, ke, &e6OW4)
+var sRk3X = f("ErrorType", &iLdlk, nil, nil, ks, &eRk3X)
+var s3TkQ = f("ErrorMessage", &iLdlk, nil, nil, ks, &e3TkQ)
+var smqU3 = f("LastUpdatedTime", &iLagr, nil, nil, kt, &emqU3)
+var skzZ4 = s(&ikzZ4, &mkzZ4, nil, ke, &ekzZ4)
+var ssYeK = f("FAILED", &pUnit, nil, nil, kT, &esYeK)
+var sK3a3 = f("RETRY", &pUnit, nil, nil, kT, &eK3a3)
+var sUdk3 = f("SUCCEEDED", &pUnit, nil, nil, kT, &eUdk3)
+var sCnxf = s(&iCnxf, &mCnxf, &t28, kT, &eCnxf)
+var sflzm = f("Message", &iuPT3, nil, nil, ks, &eflzm)
+var so83m = s(&io83m, &mo83m, nil, kL, &eo83m)
+var s6sFw = f("member", &iM7li, &mM7li, nil, kT, &e6sFw)
+var sM7li = s(&iM7li, &mM7li, nil, kT, &eM7li)
+var sqRr8 = f("ImportId", &iInXU, nil, nil, ks, &eqRr8)
+var syf1L = f("ImportStatus", &iXKqz, &mXKqz, nil, ke, &eyf1L)
+var ssdOp = f("Destinations", &ijydg, &mjydg, nil, kL, &esdOp)
+var scyZr = f("CreatedTimestamp", &iLagr, nil, nil, kt, &ecyZr)
+var sUzr4 = f("UpdatedTimestamp", &iLagr, nil, nil, kt, &eUzr4)
+var s9eQZ = s(&i9eQZ, &m9eQZ, nil, kT, &e9eQZ)
+var sWjP2 = f("S3", &iThqQ, &mThqQ, nil, kT, &eWjP2)
+var sNbOA = s(&iNbOA, &mNbOA, nil, kT, &eNbOA)
+var sx25c = f("PrefixesFound", &ihAv0, nil, nil, kl, &ex25c)
+var sLQu8 = f("PrefixesCompleted", &ihAv0, nil, nil, kl, &eLQu8)
+var sR0SY = f("FilesCompleted", &ihAv0, nil, nil, kl, &eR0SY)
+var sNGyB = f("EventsCompleted", &ihAv0, nil, nil, kl, &eNGyB)
+var s8e19 = f("FailedEntries", &ihAv0, nil, nil, kl, &e8e19)
+var sXKqz = s(&iXKqz, &mXKqz, nil, ke, &eXKqz)
+var sl6bg = f("INITIALIZING", &pUnit, nil, nil, kT, &el6bg)
+var sXJof = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eXJof)
+var sIAyZ = f("FAILED", &pUnit, nil, nil, kT, &eIAyZ)
+var sbt0o = f("STOPPED", &pUnit, nil, nil, kT, &ebt0o)
+var swKfv = f("COMPLETED", &pUnit, nil, nil, kT, &ewKfv)
+var sGsAM = s(&iGsAM, &mGsAM, &t29, kT, &eGsAM)
+var s97sl = f("Message", &iuPT3, nil, nil, ks, &e97sl)
+var swvKN = s(&iwvKN, &mwvKN, &t30, kT, &ewvKN)
+var slwZL = f("Message", &iuPT3, nil, nil, ks, &elwZL)
+var sSLx2 = s(&iSLx2, &mSLx2, nil, kT, &eSLx2)
+var sZCL5 = f("LatestIngestionSuccessTime", &iLagr, nil, nil, kt, &eZCL5)
+var sKcQe = f("LatestIngestionSuccessEventID", &iInXU, nil, nil, ks, &eKcQe)
+var s6W7u = f("LatestIngestionErrorCode", &iuPT3, nil, nil, ks, &e6W7u)
+var sTsue = f("LatestIngestionAttemptTime", &iLagr, nil, nil, kt, &eTsue)
+var scALY = f("LatestIngestionAttemptEventID", &iInXU, nil, nil, ks, &ecALY)
+var s8OFZ = s(&i8OFZ, &m8OFZ, &t31, kT, &e8OFZ)
+var sr5vY = f("Message", &iuPT3, nil, nil, ks, &er5vY)
+var sIqfU = s(&iIqfU, &mIqfU, nil, kT, &eIqfU)
+var ssAuP = f("InsightType", &iryLN, &mryLN, nil, ke, &esAuP)
+var sTmzm = f("EventCategories", &iOhpG, &mOhpG, nil, kL, &eTmzm)
+var shDq7 = s(&ihDq7, &mhDq7, nil, kL, &ehDq7)
+var sBZaq = f("member", &iIqfU, &mIqfU, nil, kT, &eBZaq)
+var sukzL = s(&iukzL, &mukzL, nil, ke, &eukzL)
+var s5Sll = f("FILL_WITH_ZEROS", &pUnit, nil, nil, kT, &e5Sll)
+var sQqu0 = f("NON_ZERO_DATA", &pUnit, nil, nil, kT, &eQqu0)
+var snucV = s(&inucV, nil, nil, ki, &enucV)
+var sPhEL = s(&iPhEL, nil, nil, ks, &ePhEL)
+var sxy4G = s(&ixy4G, nil, nil, ki, &exy4G)
+var sb9Fk = s(&ib9Fk, &mb9Fk, nil, kL, &eb9Fk)
+var s3dJS = f("member", &iy7ad, nil, nil, kx, &e3dJS)
+var sryLN = s(&iryLN, &mryLN, nil, ke, &eryLN)
+var sh47N = f("ApiCallRateInsight", &pUnit, nil, nil, kT, &eh47N)
+var sSQWm = f("ApiErrorRateInsight", &pUnit, nil, nil, kT, &eSQWm)
+var sKMrD = s(&iKMrD, &mKMrD, &t32, kT, &eKMrD)
+var svGW5 = f("Message", &iuPT3, nil, nil, ks, &evGW5)
+var sHZav = s(&iHZav, &mHZav, &t33, kT, &eHZav)
+var sqs3o = f("Message", &iuPT3, nil, nil, ks, &eqs3o)
+var s2AQS = s(&i2AQS, &m2AQS, &t34, kT, &e2AQS)
+var sd64e = f("Message", &iuPT3, nil, nil, ks, &ed64e)
+var shmEN = s(&ihmEN, &mhmEN, &t35, kT, &ehmEN)
+var sLaS8 = f("Message", &iuPT3, nil, nil, ks, &eLaS8)
+var swySf = s(&iwySf, &mwySf, &t36, kT, &ewySf)
+var srFHs = f("Message", &iuPT3, nil, nil, ks, &erFHs)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sQSyU = s(&iQSyU, &mQSyU, &t37, kT, &eQSyU)
+var sk9Hf = f("Message", &iuPT3, nil, nil, ks, &ek9Hf)
+var s2aSc = s(&i2aSc, &m2aSc, &t38, kT, &e2aSc)
+var svTiR = f("Message", &iuPT3, nil, nil, ks, &evTiR)
+var sV2g0 = s(&iV2g0, &mV2g0, &t39, kT, &eV2g0)
+var si3i0 = f("Message", &iuPT3, nil, nil, ks, &ei3i0)
+var s23JF = s(&i23JF, &m23JF, &t40, kT, &e23JF)
+var sCyE7 = f("Message", &iuPT3, nil, nil, ks, &eCyE7)
+var sXlpZ = s(&iXlpZ, &mXlpZ, &t41, kT, &eXlpZ)
+var sL5zT = f("Message", &iuPT3, nil, nil, ks, &eL5zT)
+var sAt1O = s(&iAt1O, &mAt1O, &t42, kT, &eAt1O)
+var s3BsZ = f("Message", &iuPT3, nil, nil, ks, &e3BsZ)
+var sBewp = s(&iBewp, &mBewp, &t43, kT, &eBewp)
+var sowGd = f("Message", &iuPT3, nil, nil, ks, &eowGd)
+var snNOn = s(&inNOn, &mnNOn, &t44, kT, &enNOn)
+var s3w54 = f("Message", &iuPT3, nil, nil, ks, &e3w54)
+var s8NEK = s(&i8NEK, &m8NEK, &t45, kT, &e8NEK)
+var soFCs = f("Message", &iuPT3, nil, nil, ks, &eoFCs)
+var shxeT = s(&ihxeT, &mhxeT, &t46, kT, &ehxeT)
+var szeZY = f("Message", &iuPT3, nil, nil, ks, &ezeZY)
+var sQtfx = s(&iQtfx, &mQtfx, &t47, kT, &eQtfx)
+var suJuk = f("Message", &iuPT3, nil, nil, ks, &euJuk)
+var syXGc = s(&iyXGc, &myXGc, &t48, kT, &eyXGc)
+var s95SS = f("Message", &iuPT3, nil, nil, ks, &e95SS)
+var sZoX7 = s(&iZoX7, &mZoX7, &t49, kT, &eZoX7)
+var sVnx0 = f("Message", &iuPT3, nil, nil, ks, &eVnx0)
+var s5b4x = s(&i5b4x, &m5b4x, &t50, kT, &e5b4x)
+var sWWNk = f("Message", &iuPT3, nil, nil, ks, &eWWNk)
+var skXOq = s(&ikXOq, &mkXOq, &t51, kT, &ekXOq)
+var stxQy = f("Message", &iuPT3, nil, nil, ks, &etxQy)
+var sYGNY = s(&iYGNY, &mYGNY, &t52, kT, &eYGNY)
+var slPnG = f("Message", &iuPT3, nil, nil, ks, &elPnG)
+var s5dxr = s(&i5dxr, &m5dxr, &t53, kT, &e5dxr)
+var sHi7Z = f("Message", &iuPT3, nil, nil, ks, &eHi7Z)
+var sn0CC = s(&in0CC, &mn0CC, &t54, kT, &en0CC)
+var sPTNp = f("Message", &iuPT3, nil, nil, ks, &ePTNp)
+var sX8SK = s(&iX8SK, &mX8SK, &t55, kT, &eX8SK)
+var st142 = f("Message", &iuPT3, nil, nil, ks, &et142)
+var sJucS = s(&iJucS, &mJucS, &t56, kT, &eJucS)
+var sXD5k = f("Message", &iuPT3, nil, nil, ks, &eXD5k)
+var srzif = s(&irzif, &mrzif, &t57, kT, &erzif)
+var s9OzK = f("Message", &iuPT3, nil, nil, ks, &e9OzK)
+var sg9DR = s(&ig9DR, &mg9DR, &t58, kT, &eg9DR)
+var slisS = f("Message", &iuPT3, nil, nil, ks, &elisS)
+var s9LOS = s(&i9LOS, &m9LOS, &t59, kT, &e9LOS)
+var slfC1 = f("Message", &iuPT3, nil, nil, ks, &elfC1)
+var sqbbC = s(&iqbbC, &mqbbC, &t60, kT, &eqbbC)
+var s2W7U = f("Message", &iuPT3, nil, nil, ks, &e2W7U)
+var szIee = s(&izIee, &mzIee, &t61, kT, &ezIee)
+var sxPke = f("Message", &iuPT3, nil, nil, ks, &exPke)
+var srXXY = s(&irXXY, &mrXXY, &t62, kT, &erXXY)
+var s93lf = f("Message", &iuPT3, nil, nil, ks, &e93lf)
+var sJfdc = s(&iJfdc, &mJfdc, &t63, kT, &eJfdc)
+var sY96k = f("Message", &iuPT3, nil, nil, ks, &eY96k)
+var sekBj = s(&iekBj, &mekBj, &t64, kT, &eekBj)
+var sN5k7 = f("Message", &iuPT3, nil, nil, ks, &eN5k7)
+var s9ZaU = s(&i9ZaU, &m9ZaU, &t65, kT, &e9ZaU)
+var sUbnm = f("Message", &iuPT3, nil, nil, ks, &eUbnm)
+var suZ6V = s(&iuZ6V, nil, nil, ki, &euZ6V)
+var s5tRg = s(&i5tRg, nil, nil, ki, &e5tRg)
+var sudHH = s(&iudHH, nil, nil, ki, &eudHH)
+var sLWKF = s(&iLWKF, nil, nil, ki, &eLWKF)
+var sOPiD = s(&iOPiD, nil, nil, ki, &eOPiD)
+var s0Dho = s(&i0Dho, &m0Dho, nil, ke, &e0Dho)
+var snCo9 = f("EVENT_ID", &pUnit, nil, nil, kT, &enCo9)
+var sqf94 = f("EVENT_NAME", &pUnit, nil, nil, kT, &eqf94)
+var s8INi = f("EVENT_SOURCE", &pUnit, nil, nil, kT, &e8INi)
+var sx11G = s(&ix11G, &mx11G, nil, kM, &ex11G)
+var sKFhU = f("key", &i0Dho, &m0Dho, nil, ke, &eKFhU)
+var s0EL5 = f("value", &ieHnb, nil, nil, ks, &e0EL5)
+var seHnb = s(&ieHnb, nil, nil, ks, &eeHnb)
+var sFpMv = s(&iFpMv, nil, nil, ki, &eFpMv)
+var s9J8B = s(&i9J8B, &m9J8B, nil, ke, &e9J8B)
+var syeBL = f("INSIGHTS_EVENTS", &pUnit, nil, nil, kT, &eyeBL)
+var sC3hx = s(&iC3hx, nil, nil, ki, &eC3hx)
+var sL9j0 = s(&iL9j0, nil, nil, ks, &eL9j0)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sQkpD = s(&iQkpD, &mQkpD, nil, kT, &eQkpD)
+var s7ZAv = f("AttributeKey", &iErwH, &mErwH, nil, ke, &e7ZAv)
+var sTKj8 = f("AttributeValue", &iL8iH, nil, nil, ks, &eTKj8)
+var sErwH = s(&iErwH, &mErwH, nil, ke, &eErwH)
+var sy8Vz = f("EVENT_ID", &pUnit, nil, nil, kT, &ey8Vz)
+var sKCUN = f("EVENT_NAME", &pUnit, nil, nil, kT, &eKCUN)
+var sQ7i4 = f("READ_ONLY", &pUnit, nil, nil, kT, &eQ7i4)
+var slYwL = f("USERNAME", &pUnit, nil, nil, kT, &elYwL)
+var sVc3N = f("RESOURCE_TYPE", &pUnit, nil, nil, kT, &eVc3N)
+var sY5qq = f("RESOURCE_NAME", &pUnit, nil, nil, kT, &eY5qq)
+var s2DHJ = f("EVENT_SOURCE", &pUnit, nil, nil, kT, &e2DHJ)
+var sHKHJ = f("ACCESS_KEY_ID", &pUnit, nil, nil, kT, &eHKHJ)
+var sudXa = s(&iudXa, &mudXa, nil, kL, &eudXa)
+var sfEoD = f("member", &iQkpD, &mQkpD, nil, kT, &efEoD)
+var sL8iH = s(&iL8iH, nil, nil, ks, &eL8iH)
+var s0qEm = s(&i0qEm, &m0qEm, &t66, kT, &e0qEm)
+var sxaoq = f("Message", &iuPT3, nil, nil, ks, &exaoq)
+var sNHBi = s(&iNHBi, &mNHBi, nil, ke, &eNHBi)
+var sRcA1 = f("Standard", &pUnit, nil, nil, kT, &eRcA1)
+var sQ7Gd = f("Large", &pUnit, nil, nil, kT, &eQ7Gd)
+var sGKa8 = s(&iGKa8, &mGKa8, &t67, kT, &eGKa8)
+var sk6f3 = f("Message", &iuPT3, nil, nil, ks, &ek6f3)
+var spfm6 = s(&ipfm6, nil, nil, ki, &epfm6)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sSBNV = s(&iSBNV, &mSBNV, &t68, kT, &eSBNV)
+var sBcd9 = f("Message", &iuPT3, nil, nil, ks, &eBcd9)
+var saTCM = s(&iaTCM, &maTCM, &t69, kT, &eaTCM)
+var sXl43 = f("Message", &iuPT3, nil, nil, ks, &eXl43)
+var shrUT = s(&ihrUT, &mhrUT, &t70, kT, &ehrUT)
+var sVlh5 = f("Message", &iuPT3, nil, nil, ks, &eVlh5)
+var sKGPL = s(&iKGPL, &mKGPL, &t71, kT, &eKGPL)
+var sv2kJ = f("Message", &iuPT3, nil, nil, ks, &ev2kJ)
+var s2kLy = s(&i2kLy, &m2kLy, nil, kL, &e2kLy)
+var ssKRy = f("member", &ib0Ej, nil, nil, ks, &esKRy)
+var sDK0o = s(&iDK0o, &mDK0o, nil, kL, &eDK0o)
+var sRvDj = f("member", &inFqI, nil, nil, ks, &eRvDj)
+var snFqI = s(&inFqI, nil, nil, ks, &enFqI)
+var sb0Ej = s(&ib0Ej, nil, nil, ks, &eb0Ej)
+var s8Nrp = s(&i8Nrp, &m8Nrp, &t72, kT, &e8Nrp)
+var smmiv = f("Message", &iuPT3, nil, nil, ks, &emmiv)
+var saQ3x = s(&iaQ3x, &maQ3x, &t73, kT, &eaQ3x)
+var snIbI = f("Message", &iuPT3, nil, nil, ks, &enIbI)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var siDS4 = s(&iiDS4, &miDS4, nil, kT, &eiDS4)
+var sSB7R = f("Name", &ijdnx, nil, nil, ks, &eSB7R)
+var snev2 = f("Type", &iiRCB, nil, nil, ks, &enev2)
+var se0w1 = s(&ie0w1, &me0w1, nil, kL, &ee0w1)
+var sEmUs = f("member", &iiDS4, &miDS4, nil, kT, &eEmUs)
+var sjdnx = s(&ijdnx, nil, nil, ks, &ejdnx)
+var siRCB = s(&iiRCB, nil, nil, ks, &eiRCB)
+var sc24Y = s(&ic24Y, nil, nil, ks, &ec24Y)
+var snsC8 = s(&insC8, &mnsC8, nil, kT, &ensC8)
+var s6hM4 = f("Value", &i2NqL, nil, nil, kb, &e6hM4)
+var s0beO = f("ValidityStartTime", &iLagr, nil, nil, kt, &e0beO)
+var sq0BN = f("ValidityEndTime", &iLagr, nil, nil, kt, &eq0BN)
+var spFDk = f("Fingerprint", &iLdlk, nil, nil, ks, &epFDk)
+var sKcy9 = s(&iKcy9, &mKcy9, nil, kL, &eKcy9)
+var srTaK = f("member", &insC8, &mnsC8, nil, kT, &erTaK)
+var s7DV8 = s(&i7DV8, &m7DV8, nil, kL, &e7DV8)
+var ss8o0 = f("member", &iQimr, &mQimr, nil, kT, &es8o0)
+var sQimr = s(&iQimr, &mQimr, nil, kT, &eQimr)
+var sbjKV = f("QueryId", &iInXU, nil, nil, ks, &ebjKV)
+var sfSiJ = f("QueryStatus", &iycBs, &mycBs, nil, ke, &efSiJ)
+var sO315 = f("CreationTime", &iLagr, nil, nil, kt, &eO315)
+var srm92 = s(&irm92, nil, nil, ks, &erm92)
+var si9iI = s(&ii9iI, &mi9iI, &t74, kT, &ei9iI)
+var saTEc = f("Message", &iuPT3, nil, nil, ks, &eaTEc)
+var s9gnM = s(&i9gnM, nil, nil, ks, &e9gnM)
+var ssATS = s(&isATS, nil, nil, ks, &esATS)
+var sOhIR = s(&iOhIR, &mOhIR, nil, kL, &eOhIR)
+var su7eo = f("member", &i9gnM, nil, nil, ks, &eu7eo)
+var sW7bu = s(&iW7bu, nil, nil, ks, &eW7bu)
+var sx05i = s(&ix05i, &mx05i, nil, kM, &ex05i)
+var sTIUT = f("key", &isATS, nil, nil, ks, &eTIUT)
+var sZGX8 = f("value", &iW7bu, nil, nil, ks, &eZGX8)
+var sPD8Q = s(&iPD8Q, &mPD8Q, nil, kM, &ePD8Q)
+var sdkN9 = f("key", &iD0S1, nil, nil, ks, &edkN9)
+var sz9rH = f("value", &ioin1, nil, nil, ks, &ez9rH)
+var sD0S1 = s(&iD0S1, nil, nil, ks, &eD0S1)
+var s7ZON = s(&i7ZON, &m7ZON, nil, kL, &e7ZON)
+var smOU1 = f("member", &iPD8Q, &mPD8Q, nil, kM, &emOU1)
+var sDI9v = s(&iDI9v, &mDI9v, nil, kL, &eDI9v)
+var szqjl = f("member", &i7ZON, &m7ZON, nil, kL, &ezqjl)
+var soin1 = s(&ioin1, nil, nil, ks, &eoin1)
+var srSNF = s(&irSNF, nil, nil, ks, &erSNF)
+var sLEY0 = s(&iLEY0, &mLEY0, nil, kT, &eLEY0)
+var sSS1V = f("ResultsCount", &iaffA, nil, nil, ki, &eSS1V)
+var sUlhu = f("TotalResultsCount", &iaffA, nil, nil, ki, &eUlhu)
+var s76ky = f("BytesScanned", &ihAv0, nil, nil, kl, &e76ky)
+var sK29k = s(&iK29k, &mK29k, nil, kT, &eK29k)
+var sSwYC = f("EventsMatched", &ihAv0, nil, nil, kl, &eSwYC)
+var sTjWu = f("EventsScanned", &ihAv0, nil, nil, kl, &eTjWu)
+var sVvck = f("BytesScanned", &ihAv0, nil, nil, kl, &eVvck)
+var sSTBH = f("ExecutionTimeInMillis", &iaffA, nil, nil, ki, &eSTBH)
+var sFtSA = f("CreationTime", &iLagr, nil, nil, kt, &eFtSA)
+var sycBs = s(&iycBs, &mycBs, nil, ke, &eycBs)
+var sK81P = f("QUEUED", &pUnit, nil, nil, kT, &eK81P)
+var sb4bk = f("RUNNING", &pUnit, nil, nil, kT, &eb4bk)
+var su9Zp = f("FINISHED", &pUnit, nil, nil, kT, &eu9Zp)
+var s2KFK = f("FAILED", &pUnit, nil, nil, kT, &e2KFK)
+var seyeR = f("CANCELLED", &pUnit, nil, nil, kT, &eeyeR)
+var srZ9E = f("TIMED_OUT", &pUnit, nil, nil, kT, &erZ9E)
+var stc1U = s(&itc1U, &mtc1U, nil, ke, &etc1U)
+var s9Pu8 = f("ReadOnly", &pUnit, nil, nil, kT, &e9Pu8)
+var sOPEH = f("WriteOnly", &pUnit, nil, nil, kT, &eOPEH)
+var saN9P = f("All", &pUnit, nil, nil, kT, &eaN9P)
+var sH3Gq = s(&iH3Gq, nil, nil, ks, &eH3Gq)
+var s5P4D = s(&i5P4D, &m5P4D, nil, kT, &e5P4D)
+var sTezJ = f("Frequency", &iYygY, &mYygY, nil, kT, &eTezJ)
+var s771W = f("Status", &iQ2pW, &mQ2pW, nil, ke, &e771W)
+var s6H9I = f("TimeOfDay", &iVKTk, nil, nil, ks, &e6H9I)
+var sYygY = s(&iYygY, &mYygY, nil, kT, &eYygY)
+var sD0lI = f("Unit", &iyaRH, &myaRH, nil, ke, &eD0lI)
+var sCzTx = f("Value", &iAcYm, nil, nil, ki, &eCzTx)
+var syaRH = s(&iyaRH, &myaRH, nil, ke, &eyaRH)
+var sRy2v = f("HOURS", &pUnit, nil, nil, kT, &eRy2v)
+var sVPoc = f("DAYS", &pUnit, nil, nil, kT, &eVPoc)
+var sAcYm = s(&iAcYm, nil, nil, ki, &eAcYm)
+var sQ2pW = s(&iQ2pW, &mQ2pW, nil, ke, &eQ2pW)
+var sXQ87 = f("ENABLED", &pUnit, nil, nil, kT, &eXQ87)
+var sIAZW = f("DISABLED", &pUnit, nil, nil, kT, &eIAZW)
+var sJ5PW = s(&iJ5PW, &mJ5PW, nil, kT, &eJ5PW)
+var sjPiw = f("QueryStatement", &irSNF, nil, nil, ks, &ejPiw)
+var s6nMn = f("QueryParameters", &iOhIR, &mOhIR, nil, kL, &e6nMn)
+var sfYCv = f("ViewProperties", &iFiVw, &mFiVw, nil, kM, &efYCv)
+var sddKw = s(&iddKw, &mddKw, nil, kL, &eddKw)
+var ssGOs = f("member", &iJ5PW, &mJ5PW, nil, kT, &esGOs)
+var sUqyo = s(&iUqyo, &mUqyo, nil, kT, &eUqyo)
+var svKMl = f("ResourceType", &iLdlk, nil, nil, ks, &evKMl)
+var s5xCS = f("ResourceName", &iLdlk, nil, nil, ks, &e5xCS)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sBwkj = s(&iBwkj, &mBwkj, &t75, kT, &eBwkj)
+var siAfb = f("Message", &iuPT3, nil, nil, ks, &eiAfb)
+var sIKFQ = s(&iIKFQ, &mIKFQ, nil, kL, &eIKFQ)
+var sq6S6 = f("member", &iLdlk, nil, nil, ks, &eq6S6)
+var snbaC = s(&inbaC, &mnbaC, nil, kL, &enbaC)
+var sDzJt = f("member", &iUqyo, &mUqyo, nil, kT, &eDzJt)
+var svunP = s(&ivunP, &mvunP, &t76, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sWtiW = s(&iWtiW, nil, nil, ks, &eWtiW)
+var st8G6 = s(&it8G6, &mt8G6, &t77, kT, &et8G6)
+var sRUI0 = f("Message", &iuPT3, nil, nil, ks, &eRUI0)
+var sjQnI = s(&ijQnI, &mjQnI, &t78, kT, &ejQnI)
+var s8ibU = f("Message", &iuPT3, nil, nil, ks, &e8ibU)
+var sNQTa = s(&iNQTa, &mNQTa, nil, kT, &eNQTa)
+var swynH = f("ResourceId", &iLdlk, nil, nil, ks, &ewynH)
+var sw8YO = f("TagsList", &iorst, &morst, nil, kL, &ew8YO)
+var s4ga3 = s(&i4ga3, &m4ga3, nil, kL, &e4ga3)
+var sJsNj = f("member", &iNQTa, &mNQTa, nil, kT, &eJsNj)
+var szKb5 = s(&izKb5, &mzKb5, &t79, kT, &ezKb5)
+var sPa8L = f("Message", &iuPT3, nil, nil, ks, &ePa8L)
+var sHswq = s(&iHswq, nil, nil, ki, &eHswq)
+var sFgMP = s(&iFgMP, &mFgMP, &t80, kT, &eFgMP)
+var sUPgC = f("Message", &iuPT3, nil, nil, ks, &eUPgC)
+var sThqQ = s(&iThqQ, &mThqQ, nil, kT, &eThqQ)
+var sjkZb = f("S3LocationUri", &iLdlk, nil, nil, ks, &ejkZb)
+var sz1t4 = f("S3BucketRegion", &iLdlk, nil, nil, ks, &ez1t4)
+var saxrK = f("S3BucketAccessRoleArn", &iLdlk, nil, nil, ks, &eaxrK)
+var smVUK = s(&imVUK, nil, nil, ks, &emVUK)
+var sZnpZ = s(&iZnpZ, nil, nil, ks, &eZnpZ)
+var ssz9F = s(&isz9F, nil, nil, kf, &esz9F)
+var sByzF = s(&iByzF, nil, nil, ks, &eByzF)
+var sm9h2 = s(&im9h2, nil, nil, ki, &em9h2)
+var sLXV0 = s(&iLXV0, nil, nil, ks, &eLXV0)
+var sEPsf = s(&iEPsf, &mEPsf, nil, kT, &eEPsf)
+var sjA39 = f("Name", &iZnpZ, nil, nil, ks, &ejA39)
+var stJYJ = f("Description", &imVUK, nil, nil, ks, &etJYJ)
+var sIqkh = f("SQL", &iByzF, nil, nil, ks, &eIqkh)
+var sfhiZ = f("Relevance", &isz9F, nil, nil, kf, &efhiZ)
+var s9npg = s(&i9npg, &m9npg, nil, kL, &e9npg)
+var sNrLL = f("member", &iEPsf, &mEPsf, nil, kT, &eNrLL)
+var sAyN4 = s(&iAyN4, nil, nil, ks, &eAyN4)
+var s9dLP = s(&i9dLP, nil, nil, ks, &e9dLP)
+var s0a0b = s(&i0a0b, &m0a0b, &t81, kT, &e0a0b)
+var sCqnO = f("Message", &iuPT3, nil, nil, ks, &eCqnO)
+var saOad = s(&iaOad, nil, nil, ks, &eaOad)
+var sI9rm = s(&iI9rm, &mI9rm, nil, kT, &eI9rm)
+var sQjnb = f("ApplyToAllRegions", &iQ92R, nil, nil, kz, &eQjnb)
+var s4SEz = f("AdvancedEventSelectors", &i34QP, &m34QP, nil, kL, &e4SEz)
+var sOhpG = s(&iOhpG, &mOhpG, nil, kL, &eOhpG)
+var s2VFj = f("member", &iyNUK, &myNUK, nil, ke, &e2VFj)
+var syNUK = s(&iyNUK, &myNUK, nil, ke, &eyNUK)
+var s8B7l = f("Management", &pUnit, nil, nil, kT, &e8B7l)
+var sCb15 = f("Data", &pUnit, nil, nil, kT, &eCb15)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sX4rt = s(&iX4rt, &mX4rt, &t82, kT, &eX4rt)
+var snwdO = f("Message", &iuPT3, nil, nil, ks, &enwdO)
+var sorst = s(&iorst, &morst, nil, kL, &eorst)
+var sDXoN = f("member", &i40B7, &m40B7, nil, kT, &eDXoN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sRpiC = s(&iRpiC, &mRpiC, nil, ke, &eRpiC)
+var saMtm = f("API_ACTIVITY", &pUnit, nil, nil, kT, &eaMtm)
+var stUPY = f("RESOURCE_ACCESS", &pUnit, nil, nil, kT, &etUPY)
+var smazL = f("USER_ACTIONS", &pUnit, nil, nil, kT, &emazL)
+var sIR59 = s(&iIR59, &mIR59, nil, kL, &eIR59)
+var sJd4L = f("member", &iRpiC, &mRpiC, nil, ke, &eJd4L)
+var sMvRS = s(&iMvRS, nil, nil, kz, &eMvRS)
+var sOkKV = s(&iOkKV, &mOkKV, &t83, kT, &eOkKV)
+var smGb8 = f("Message", &iuPT3, nil, nil, ks, &emGb8)
+var sVKTk = s(&iVKTk, nil, nil, ks, &eVKTk)
+var stfZq = s(&itfZq, &mtfZq, nil, kL, &etfZq)
+var sFicw = f("member", &iLagr, nil, nil, kt, &eFicw)
+var sILKi = s(&iILKi, &mILKi, nil, kT, &eILKi)
+var sv4hY = f("Name", &iLdlk, nil, nil, ks, &ev4hY)
+var s4CfL = f("S3BucketName", &iLdlk, nil, nil, ks, &e4CfL)
+var sxXQw = f("S3KeyPrefix", &iLdlk, nil, nil, ks, &exXQw)
+var snTJ6 = f("SnsTopicName", &iLdlk, nil, nil, ks, &enTJ6)
+var s31yy = f("SnsTopicARN", &iLdlk, nil, nil, ks, &e31yy)
+var ssilE = f("IncludeGlobalServiceEvents", &iQ92R, nil, nil, kz, &esilE)
+var sGR3v = f("IsMultiRegionTrail", &iQ92R, nil, nil, kz, &eGR3v)
+var sNTWg = f("HomeRegion", &iLdlk, nil, nil, ks, &eNTWg)
+var sIX6N = f("TrailARN", &iLdlk, nil, nil, ks, &eIX6N)
+var sfo6U = f("LogFileValidationEnabled", &iQ92R, nil, nil, kz, &efo6U)
+var s5uuy = f("CloudWatchLogsLogGroupArn", &iLdlk, nil, nil, ks, &e5uuy)
+var s7cCD = f("CloudWatchLogsRoleArn", &iLdlk, nil, nil, ks, &e7cCD)
+var sTwZC = f("KmsKeyId", &iLdlk, nil, nil, ks, &eTwZC)
+var sCYuC = f("HasCustomEventSelectors", &iQ92R, nil, nil, kz, &eCYuC)
+var sc0C0 = f("HasInsightSelectors", &iQ92R, nil, nil, kz, &ec0C0)
+var sYqq3 = f("IsOrganizationTrail", &iQ92R, nil, nil, kz, &eYqq3)
+var szmed = f("RecursiveLogging", &iQ92R, nil, nil, kz, &ezmed)
+var sLVAq = s(&iLVAq, &mLVAq, &t84, kT, &eLVAq)
+var snp1I = f("Message", &iuPT3, nil, nil, ks, &enp1I)
+var s2nyn = s(&i2nyn, &m2nyn, nil, kT, &e2nyn)
+var s5Umh = f("TrailARN", &iLdlk, nil, nil, ks, &e5Umh)
+var siU0L = f("Name", &iLdlk, nil, nil, ks, &eiU0L)
+var sR03Y = f("HomeRegion", &iLdlk, nil, nil, ks, &eR03Y)
+var snat9 = s(&inat9, &mnat9, nil, kL, &enat9)
+var sGIaR = f("member", &iILKi, &mILKi, nil, kT, &eGIaR)
+var s2F4H = s(&i2F4H, &m2F4H, nil, kL, &e2F4H)
+var sGkUs = f("member", &iLdlk, nil, nil, ks, &eGkUs)
+var sBdSf = s(&iBdSf, &mBdSf, &t85, kT, &eBdSf)
+var shiFg = f("Message", &iuPT3, nil, nil, ks, &ehiFg)
+var selOQ = s(&ielOQ, &melOQ, &t86, kT, &eelOQ)
+var suyNA = f("Message", &iuPT3, nil, nil, ks, &euyNA)
+var sgww3 = s(&igww3, &mgww3, nil, kL, &egww3)
+var se2yc = f("member", &i2nyn, &m2nyn, nil, kT, &ee2yc)
+var s3d0L = s(&i3d0L, &m3d0L, nil, ke, &e3d0L)
+var sZybw = f("TagContext", &pUnit, nil, nil, kT, &eZybw)
+var sHKCQ = f("RequestContext", &pUnit, nil, nil, kT, &eHKCQ)
+var s1xfn = s(&i1xfn, &m1xfn, &t87, kT, &e1xfn)
+var seG7V = f("Message", &iuPT3, nil, nil, ks, &eeG7V)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var sYiAc = s(&iYiAc, nil, nil, ks, &eYiAc)
+var sFiVw = s(&iFiVw, &mFiVw, nil, kM, &eFiVw)
+var sSANT = f("key", &iYiAc, nil, nil, ks, &eSANT)
+var skzXM = f("value", &ijLKf, nil, nil, ks, &ekzXM)
+var sjLKf = s(&ijLKf, nil, nil, ks, &ejLKf)
+var sZ4w0 = s(&iZ4w0, &mZ4w0, nil, kT, &eZ4w0)
+var sOcEo = f("QueryAlias", &irm92, nil, nil, ks, &eOcEo)
+var s0dST = f("QueryStatement", &irSNF, nil, nil, ks, &e0dST)
+var sizNT = f("QueryParameters", &iOhIR, &mOhIR, nil, kL, &eizNT)
+var sugPB = f("ViewProperties", &iFiVw, &mFiVw, nil, kM, &eugPB)
+var syGHP = s(&iyGHP, &myGHP, nil, kL, &eyGHP)
+var stEKv = f("member", &iZ4w0, &mZ4w0, nil, kT, &etEKv)
+var sWLDu = s(&iWLDu, &mWLDu, nil, kT, &eWLDu)
+var s4X9U = f("ResourceId", &iLdlk, nil, nil, ks, &e4X9U)
+var sYLb8 = f("TagsList", &iorst, &morst, nil, kL, &eYLb8)
+var sL3Ol = s(&iL3Ol, nil, nil, kT, &eL3Ol)
+var sSlD8 = s(&iSlD8, &mSlD8, nil, kT, &eSlD8)
+var sWaGs = f("EventDataStore", &iAOnH, nil, nil, ks, &eWaGs)
+var sSK6d = f("QueryId", &iInXU, nil, nil, ks, &eSK6d)
+var sVgVV = f("EventDataStoreOwnerAccountId", &iB6R6, nil, nil, ks, &eVgVV)
+var sIZVb = s(&iIZVb, &mIZVb, nil, kT, &eIZVb)
+var snzSa = f("QueryId", &iInXU, nil, nil, ks, &enzSa)
+var sVLwB = f("QueryStatus", &iycBs, &mycBs, nil, ke, &eVLwB)
+var sbusO = f("EventDataStoreOwnerAccountId", &iB6R6, nil, nil, ks, &ebusO)
+var sWkiP = s(&iWkiP, &mWkiP, nil, kT, &eWkiP)
+var s5bsP = f("Name", &iOosH, nil, nil, ks, &e5bsP)
+var srQSe = f("Source", &iaOad, nil, nil, ks, &erQSe)
+var sR3uu = f("Destinations", &ivQwI, &mvQwI, nil, kL, &eR3uu)
+var sYduS = f("Tags", &iorst, &morst, nil, kL, &eYduS)
+var sZHE2 = s(&iZHE2, &mZHE2, nil, kT, &eZHE2)
+var sXjvm = f("ChannelArn", &ijmCI, nil, nil, ks, &eXjvm)
+var stJ9I = f("Name", &iOosH, nil, nil, ks, &etJ9I)
+var syFdK = f("Source", &iaOad, nil, nil, ks, &eyFdK)
+var sPKWU = f("Destinations", &ivQwI, &mvQwI, nil, kL, &ePKWU)
+var sX0BS = f("Tags", &iorst, &morst, nil, kL, &eX0BS)
+var saYGQ = s(&iaYGQ, &maYGQ, nil, kT, &eaYGQ)
+var smNlD = f("Name", &iaKsE, nil, nil, ks, &emNlD)
+var srTLZ = f("RefreshSchedule", &i5P4D, &m5P4D, nil, kT, &erTLZ)
+var s1tyz = f("TagsList", &iorst, &morst, nil, kL, &e1tyz)
+var sA28b = f("TerminationProtectionEnabled", &iMvRS, nil, nil, kz, &eA28b)
+var sk9dX = f("Widgets", &iddKw, &mddKw, nil, kL, &ek9dX)
+var sAT5h = s(&iAT5h, &mAT5h, nil, kT, &eAT5h)
+var s1N0q = f("DashboardArn", &iEbHK, nil, nil, ks, &e1N0q)
+var sIDRG = f("Name", &iaKsE, nil, nil, ks, &eIDRG)
+var sN1gu = f("Type", &ilq15, &mlq15, nil, ke, &eN1gu)
+var sec9T = f("Widgets", &iyGHP, &myGHP, nil, kL, &eec9T)
+var si6Ed = f("TagsList", &iorst, &morst, nil, kL, &ei6Ed)
+var s6utP = f("RefreshSchedule", &i5P4D, &m5P4D, nil, kT, &e6utP)
+var sBkKu = f("TerminationProtectionEnabled", &iMvRS, nil, nil, kz, &eBkKu)
+var sBuIR = s(&iBuIR, &mBuIR, nil, kT, &eBuIR)
+var sA8ej = f("Name", &ixCRT, nil, nil, ks, &eA8ej)
+var sdIvx = f("AdvancedEventSelectors", &i34QP, &m34QP, nil, kL, &edIvx)
+var sWq18 = f("MultiRegionEnabled", &iQ92R, nil, nil, kz, &eWq18)
+var sZQXV = f("OrganizationEnabled", &iQ92R, nil, nil, kz, &eZQXV)
+var sCGth = f("RetentionPeriod", &iHswq, nil, nil, ki, &eCGth)
+var sbiaB = f("TerminationProtectionEnabled", &iMvRS, nil, nil, kz, &ebiaB)
+var sD0Oj = f("TagsList", &iorst, &morst, nil, kL, &eD0Oj)
+var sFkJv = f("KmsKeyId", &iFK3o, nil, nil, ks, &eFkJv)
+var sKVx0 = f("StartIngestion", &iQ92R, nil, nil, kz, &eKVx0)
+var sQiPI = f("BillingMode", &iOH27, &mOH27, nil, ke, &eQiPI)
+var seBVZ = s(&ieBVZ, &meBVZ, nil, kT, &eeBVZ)
+var sFmW4 = f("EventDataStoreArn", &iAOnH, nil, nil, ks, &eFmW4)
+var s76h3 = f("Name", &ixCRT, nil, nil, ks, &e76h3)
+var sEDbn = f("Status", &iOr1h, &mOr1h, nil, ke, &eEDbn)
+var sd5cP = f("AdvancedEventSelectors", &i34QP, &m34QP, nil, kL, &ed5cP)
+var sHvBD = f("MultiRegionEnabled", &iQ92R, nil, nil, kz, &eHvBD)
+var s6jYg = f("OrganizationEnabled", &iQ92R, nil, nil, kz, &e6jYg)
+var saxaY = f("RetentionPeriod", &iHswq, nil, nil, ki, &eaxaY)
+var sU0s1 = f("TerminationProtectionEnabled", &iMvRS, nil, nil, kz, &eU0s1)
+var sEVST = f("TagsList", &iorst, &morst, nil, kL, &eEVST)
+var sShhN = f("CreatedTimestamp", &iLagr, nil, nil, kt, &eShhN)
+var sfz9k = f("UpdatedTimestamp", &iLagr, nil, nil, kt, &efz9k)
+var s2w7a = f("KmsKeyId", &iFK3o, nil, nil, ks, &e2w7a)
+var stdNN = f("BillingMode", &iOH27, &mOH27, nil, ke, &etdNN)
+var sScTH = s(&iScTH, &mScTH, nil, kT, &eScTH)
+var sePLj = f("Name", &iLdlk, nil, nil, ks, &eePLj)
+var srnl0 = f("S3BucketName", &iLdlk, nil, nil, ks, &ernl0)
+var silyU = f("S3KeyPrefix", &iLdlk, nil, nil, ks, &eilyU)
+var sB8VP = f("SnsTopicName", &iLdlk, nil, nil, ks, &eB8VP)
+var s7J7A = f("IncludeGlobalServiceEvents", &iQ92R, nil, nil, kz, &e7J7A)
+var snidu = f("IsMultiRegionTrail", &iQ92R, nil, nil, kz, &enidu)
+var s3CfN = f("EnableLogFileValidation", &iQ92R, nil, nil, kz, &e3CfN)
+var saort = f("CloudWatchLogsLogGroupArn", &iLdlk, nil, nil, ks, &eaort)
+var sOlai = f("CloudWatchLogsRoleArn", &iLdlk, nil, nil, ks, &eOlai)
+var sw3jI = f("KmsKeyId", &iLdlk, nil, nil, ks, &ew3jI)
+var sNj6r = f("IsOrganizationTrail", &iQ92R, nil, nil, kz, &eNj6r)
+var sJ3DB = f("TagsList", &iorst, &morst, nil, kL, &eJ3DB)
+var sChqd = f("RecursiveLogging", &iQ92R, nil, nil, kz, &eChqd)
+var sFpi3 = s(&iFpi3, &mFpi3, nil, kT, &eFpi3)
+var sDWVj = f("Name", &iLdlk, nil, nil, ks, &eDWVj)
+var sWnga = f("S3BucketName", &iLdlk, nil, nil, ks, &eWnga)
+var sKNkq = f("S3KeyPrefix", &iLdlk, nil, nil, ks, &eKNkq)
+var s91Nr = f("SnsTopicName", &iLdlk, nil, nil, ks, &e91Nr)
+var sf52X = f("SnsTopicARN", &iLdlk, nil, nil, ks, &ef52X)
+var sbHMm = f("IncludeGlobalServiceEvents", &iQ92R, nil, nil, kz, &ebHMm)
+var sXNSL = f("IsMultiRegionTrail", &iQ92R, nil, nil, kz, &eXNSL)
+var sK7fY = f("TrailARN", &iLdlk, nil, nil, ks, &eK7fY)
+var sDwnX = f("LogFileValidationEnabled", &iQ92R, nil, nil, kz, &eDwnX)
+var sgLmp = f("CloudWatchLogsLogGroupArn", &iLdlk, nil, nil, ks, &egLmp)
+var sICbk = f("CloudWatchLogsRoleArn", &iLdlk, nil, nil, ks, &eICbk)
+var sSpFm = f("KmsKeyId", &iLdlk, nil, nil, ks, &eSpFm)
+var sdsmr = f("IsOrganizationTrail", &iQ92R, nil, nil, kz, &edsmr)
+var sIleY = f("RecursiveLogging", &iQ92R, nil, nil, kz, &eIleY)
+var sxNKM = s(&ixNKM, &mxNKM, nil, kT, &exNKM)
+var sqfKz = f("Channel", &ijmCI, nil, nil, ks, &eqfKz)
+var sMw9j = s(&iMw9j, nil, nil, kT, &eMw9j)
+var sXoUg = s(&iXoUg, &mXoUg, nil, kT, &eXoUg)
+var spxhC = f("DashboardId", &iEbHK, nil, nil, ks, &epxhC)
+var sQ2lP = s(&iQ2lP, nil, nil, kT, &eQ2lP)
+var sbz2O = s(&ibz2O, &mbz2O, nil, kT, &ebz2O)
+var siwvD = f("EventDataStore", &iAOnH, nil, nil, ks, &eiwvD)
+var sUqSW = s(&iUqSW, nil, nil, kT, &eUqSW)
+var sgsIJ = s(&igsIJ, &mgsIJ, nil, kT, &egsIJ)
+var shmXI = f("ResourceArn", &iL3Ec, nil, nil, ks, &ehmXI)
+var sgnOp = s(&ignOp, nil, nil, kT, &egnOp)
+var saSGu = s(&iaSGu, &maSGu, nil, kT, &eaSGu)
+var s4Tar = f("Name", &iLdlk, nil, nil, ks, &e4Tar)
+var sSs2K = s(&iSs2K, nil, nil, kT, &eSs2K)
+var sgKXW = s(&igKXW, &mgKXW, nil, kT, &egKXW)
+var sUkXZ = f("DelegatedAdminAccountId", &iB6R6, nil, nil, ks, &eUkXZ)
+var sr2Zv = s(&ir2Zv, nil, nil, kT, &er2Zv)
+var syu1b = s(&iyu1b, &myu1b, nil, kT, &eyu1b)
+var sITc0 = f("EventDataStore", &iAOnH, nil, nil, ks, &eITc0)
+var sILs7 = f("QueryId", &iInXU, nil, nil, ks, &eILs7)
+var snvKg = f("QueryAlias", &irm92, nil, nil, ks, &envKg)
+var sWheM = f("RefreshId", &iH3Gq, nil, nil, ks, &eWheM)
+var sDeUJ = f("EventDataStoreOwnerAccountId", &iB6R6, nil, nil, ks, &eDeUJ)
+var sUMMK = s(&iUMMK, &mUMMK, nil, kT, &eUMMK)
+var soElA = f("QueryId", &iInXU, nil, nil, ks, &eoElA)
+var sxhQQ = f("QueryString", &irSNF, nil, nil, ks, &exhQQ)
+var sATIH = f("QueryStatus", &iycBs, &mycBs, nil, ke, &eATIH)
+var snCnp = f("QueryStatistics", &iK29k, &mK29k, nil, kT, &enCnp)
+var saReF = f("ErrorMessage", &iuPT3, nil, nil, ks, &eaReF)
+var shSdH = f("DeliveryS3Uri", &ifRYp, nil, nil, ks, &ehSdH)
+var sJ3D5 = f("DeliveryStatus", &iFh5V, &mFh5V, nil, ke, &eJ3D5)
+var swjtE = f("Prompt", &ic24Y, nil, nil, ks, &ewjtE)
+var sPjRX = f("EventDataStoreOwnerAccountId", &iB6R6, nil, nil, ks, &ePjRX)
+var scq6r = s(&icq6r, &mcq6r, nil, kT, &ecq6r)
+var sJAS0 = f("trailNameList", &i2F4H, &m2F4H, nil, kL, &eJAS0)
+var scK11 = f("includeShadowTrails", &iQ92R, nil, nil, kz, &ecK11)
+var sEHCS = s(&iEHCS, &mEHCS, nil, kT, &eEHCS)
+var sO7Xx = f("trailList", &inat9, &mnat9, nil, kL, &eO7Xx)
+var sgRp2 = s(&igRp2, &mgRp2, nil, kT, &egRp2)
+var sBnaP = f("EventDataStore", &iAOnH, nil, nil, ks, &eBnaP)
+var sgND6 = s(&igND6, &mgND6, nil, kT, &egND6)
+var sdw91 = f("EventDataStoreArn", &iAOnH, nil, nil, ks, &edw91)
+var sigkA = f("FederationStatus", &iM2b1, &mM2b1, nil, ke, &eigkA)
+var sblqL = s(&iblqL, &mblqL, nil, kT, &eblqL)
+var slgde = f("EventDataStore", &iAOnH, nil, nil, ks, &elgde)
+var sOUxe = f("FederationRoleArn", &iByE5, nil, nil, ks, &eOUxe)
+var sEQjn = s(&iEQjn, &mEQjn, nil, kT, &eEQjn)
+var s3x2m = f("EventDataStoreArn", &iAOnH, nil, nil, ks, &e3x2m)
+var sAsfv = f("FederationStatus", &iM2b1, &mM2b1, nil, ke, &eAsfv)
+var sVVga = f("FederationRoleArn", &iByE5, nil, nil, ks, &eVVga)
+var sSI0P = s(&iSI0P, &mSI0P, nil, kT, &eSI0P)
+var sgkA2 = f("EventDataStores", &iYeY3, &mYeY3, nil, kL, &egkA2)
+var s1eHk = f("Prompt", &ic24Y, nil, nil, ks, &e1eHk)
+var sSxoj = s(&iSxoj, &mSxoj, nil, kT, &eSxoj)
+var sRj5E = f("QueryStatement", &irSNF, nil, nil, ks, &eRj5E)
+var sHscQ = f("QueryAlias", &irm92, nil, nil, ks, &eHscQ)
+var sHhXc = f("EventDataStoreOwnerAccountId", &iB6R6, nil, nil, ks, &eHhXc)
+var s3aIK = s(&i3aIK, &m3aIK, nil, kT, &e3aIK)
+var sTIKx = f("Channel", &ijmCI, nil, nil, ks, &eTIKx)
+var szkv4 = s(&izkv4, &mzkv4, nil, kT, &ezkv4)
+var s9Pp2 = f("ChannelArn", &ijmCI, nil, nil, ks, &e9Pp2)
+var sqouL = f("Name", &iOosH, nil, nil, ks, &eqouL)
+var sa4vh = f("Source", &iaOad, nil, nil, ks, &ea4vh)
+var soL03 = f("SourceConfig", &iI9rm, &mI9rm, nil, kT, &eoL03)
+var s6NT7 = f("Destinations", &ivQwI, &mvQwI, nil, kL, &e6NT7)
+var sEls9 = f("IngestionStatus", &iSLx2, &mSLx2, nil, kT, &eEls9)
+var saH0L = s(&iaH0L, &maH0L, nil, kT, &eaH0L)
+var sshr6 = f("DashboardId", &iEbHK, nil, nil, ks, &eshr6)
+var svmNN = s(&ivmNN, &mvmNN, nil, kT, &evmNN)
+var so6TB = f("DashboardArn", &iEbHK, nil, nil, ks, &eo6TB)
+var sFLC1 = f("Type", &ilq15, &mlq15, nil, ke, &eFLC1)
+var sANCI = f("Status", &iXE9F, &mXE9F, nil, ke, &eANCI)
+var sVONn = f("Widgets", &iyGHP, &myGHP, nil, kL, &eVONn)
+var sZhAU = f("RefreshSchedule", &i5P4D, &m5P4D, nil, kT, &eZhAU)
+var sPSpB = f("CreatedTimestamp", &iLagr, nil, nil, kt, &ePSpB)
+var spprc = f("UpdatedTimestamp", &iLagr, nil, nil, kt, &epprc)
+var sSh4P = f("LastRefreshId", &iH3Gq, nil, nil, ks, &eSh4P)
+var sXMX1 = f("LastRefreshFailureReason", &iuPT3, nil, nil, ks, &eXMX1)
+var scRzp = f("TerminationProtectionEnabled", &iMvRS, nil, nil, kz, &ecRzp)
+var saDgQ = s(&iaDgQ, &maDgQ, nil, kT, &eaDgQ)
+var simRF = f("TrailName", &iLdlk, nil, nil, ks, &eimRF)
+var sqsqe = f("EventDataStore", &iLdlk, nil, nil, ks, &eqsqe)
+var sPvDu = s(&iPvDu, &mPvDu, nil, kT, &ePvDu)
+var scaMr = f("TrailARN", &iLdlk, nil, nil, ks, &ecaMr)
+var sKtio = f("EventDataStoreArn", &iAOnH, nil, nil, ks, &eKtio)
+var sMYSO = f("MaxEventSize", &iNHBi, &mNHBi, nil, ke, &eMYSO)
+var sY4Xe = f("ContextKeySelectors", &iW1fE, &mW1fE, nil, kL, &eY4Xe)
+var swxgh = f("AggregationConfigurations", &iOwrr, &mOwrr, nil, kL, &ewxgh)
+var s4u5C = s(&i4u5C, &m4u5C, nil, kT, &e4u5C)
+var shzb9 = f("EventDataStore", &iAOnH, nil, nil, ks, &ehzb9)
+var sl2QK = s(&il2QK, &ml2QK, nil, kT, &el2QK)
+var sF8Tv = f("EventDataStoreArn", &iAOnH, nil, nil, ks, &eF8Tv)
+var s86oU = f("Name", &ixCRT, nil, nil, ks, &e86oU)
+var sbown = f("Status", &iOr1h, &mOr1h, nil, ke, &ebown)
+var sxs7p = f("AdvancedEventSelectors", &i34QP, &m34QP, nil, kL, &exs7p)
+var skrBw = f("MultiRegionEnabled", &iQ92R, nil, nil, kz, &ekrBw)
+var sEjiF = f("OrganizationEnabled", &iQ92R, nil, nil, kz, &eEjiF)
+var sFMLJ = f("RetentionPeriod", &iHswq, nil, nil, ki, &eFMLJ)
+var s60FC = f("TerminationProtectionEnabled", &iMvRS, nil, nil, kz, &e60FC)
+var slCfJ = f("CreatedTimestamp", &iLagr, nil, nil, kt, &elCfJ)
+var sumDz = f("UpdatedTimestamp", &iLagr, nil, nil, kt, &eumDz)
+var sU4BA = f("KmsKeyId", &iFK3o, nil, nil, ks, &eU4BA)
+var s3xQd = f("BillingMode", &iOH27, &mOH27, nil, ke, &e3xQd)
+var saOEB = f("FederationStatus", &iM2b1, &mM2b1, nil, ke, &eaOEB)
+var shyGE = f("FederationRoleArn", &iByE5, nil, nil, ks, &ehyGE)
+var sNeni = f("PartitionKeys", &ie0w1, &me0w1, nil, kL, &eNeni)
+var s5Dxw = s(&i5Dxw, &m5Dxw, nil, kT, &e5Dxw)
+var sfvuw = f("TrailName", &iLdlk, nil, nil, ks, &efvuw)
+var sBIA4 = s(&iBIA4, &mBIA4, nil, kT, &eBIA4)
+var s79Zv = f("TrailARN", &iLdlk, nil, nil, ks, &e79Zv)
+var sdtrM = f("EventSelectors", &ihIFe, &mhIFe, nil, kL, &edtrM)
+var s2nFq = f("AdvancedEventSelectors", &i34QP, &m34QP, nil, kL, &e2nFq)
+var sfhgM = s(&ifhgM, &mfhgM, nil, kT, &efhgM)
+var s4YWg = f("ImportId", &iInXU, nil, nil, ks, &e4YWg)
+var sFwQf = s(&iFwQf, &mFwQf, nil, kT, &eFwQf)
+var sM2Ui = f("ImportId", &iInXU, nil, nil, ks, &eM2Ui)
+var sZBaQ = f("Destinations", &ijydg, &mjydg, nil, kL, &eZBaQ)
+var sqF1C = f("ImportSource", &i9eQZ, &m9eQZ, nil, kT, &eqF1C)
+var sAXye = f("StartEventTime", &iLagr, nil, nil, kt, &eAXye)
+var swq48 = f("EndEventTime", &iLagr, nil, nil, kt, &ewq48)
+var suDUs = f("ImportStatus", &iXKqz, &mXKqz, nil, ke, &euDUs)
+var sPUfQ = f("CreatedTimestamp", &iLagr, nil, nil, kt, &ePUfQ)
+var sstOX = f("UpdatedTimestamp", &iLagr, nil, nil, kt, &estOX)
+var sMJEI = f("ImportStatistics", &iNbOA, &mNbOA, nil, kT, &eMJEI)
+var s29Ag = s(&i29Ag, &m29Ag, nil, kT, &e29Ag)
+var sj1yk = f("TrailName", &iLdlk, nil, nil, ks, &ej1yk)
+var s9v91 = f("EventDataStore", &iAOnH, nil, nil, ks, &e9v91)
+var s0qvX = s(&i0qvX, &m0qvX, nil, kT, &e0qvX)
+var srQ8m = f("TrailARN", &iLdlk, nil, nil, ks, &erQ8m)
+var sA6tB = f("InsightSelectors", &ihDq7, &mhDq7, nil, kL, &eA6tB)
+var ssMYM = f("EventDataStoreArn", &iAOnH, nil, nil, ks, &esMYM)
+var sx5VV = f("InsightsDestination", &iAOnH, nil, nil, ks, &ex5VV)
+var s6VIo = s(&i6VIo, &m6VIo, nil, kT, &e6VIo)
+var sRbLP = f("EventDataStore", &iAOnH, nil, nil, ks, &eRbLP)
+var s9mAw = f("QueryId", &iInXU, nil, nil, ks, &e9mAw)
+var syda3 = f("NextToken", &iMfLZ, nil, nil, ks, &eyda3)
+var sRGr0 = f("MaxQueryResults", &ipfm6, nil, nil, ki, &eRGr0)
+var sKTNz = f("EventDataStoreOwnerAccountId", &iB6R6, nil, nil, ks, &eKTNz)
+var sHedQ = s(&iHedQ, &mHedQ, nil, kT, &eHedQ)
+var sRRCC = f("QueryStatus", &iycBs, &mycBs, nil, ke, &eRRCC)
+var sChZV = f("QueryStatistics", &iLEY0, &mLEY0, nil, kT, &eChZV)
+var sljee = f("QueryResultRows", &iDI9v, &mDI9v, nil, kL, &eljee)
+var sLPvV = f("NextToken", &iMfLZ, nil, nil, ks, &eLPvV)
+var sry85 = f("ErrorMessage", &iuPT3, nil, nil, ks, &ery85)
+var sibBv = s(&iibBv, &mibBv, nil, kT, &eibBv)
+var sscNp = f("ResourceArn", &iL3Ec, nil, nil, ks, &escNp)
+var sPhhM = s(&iPhhM, &mPhhM, nil, kT, &ePhhM)
+var sqa0C = f("ResourceArn", &iL3Ec, nil, nil, ks, &eqa0C)
+var sN3WN = f("ResourcePolicy", &iWtiW, nil, nil, ks, &eN3WN)
+var sm0Gi = f("DelegatedAdminResourcePolicy", &iWtiW, nil, nil, ks, &em0Gi)
+var sZuB4 = s(&iZuB4, &mZuB4, nil, kT, &eZuB4)
+var ssrMx = f("Name", &iLdlk, nil, nil, ks, &esrMx)
+var sSl9N = s(&iSl9N, &mSl9N, nil, kT, &eSl9N)
+var swTSN = f("Trail", &iILKi, &mILKi, nil, kT, &ewTSN)
+var snrXc = s(&inrXc, &mnrXc, nil, kT, &enrXc)
+var shSQ0 = f("Name", &iLdlk, nil, nil, ks, &ehSQ0)
+var smjC3 = s(&imjC3, &mmjC3, nil, kT, &emjC3)
+var sbiUZ = f("IsLogging", &iQ92R, nil, nil, kz, &ebiUZ)
+var sKVqQ = f("LatestDeliveryError", &iLdlk, nil, nil, ks, &eKVqQ)
+var seUc8 = f("LatestNotificationError", &iLdlk, nil, nil, ks, &eeUc8)
+var sACB6 = f("LatestDeliveryTime", &iLagr, nil, nil, kt, &eACB6)
+var sSRaC = f("LatestNotificationTime", &iLagr, nil, nil, kt, &eSRaC)
+var svHHa = f("StartLoggingTime", &iLagr, nil, nil, kt, &evHHa)
+var sTld6 = f("StopLoggingTime", &iLagr, nil, nil, kt, &eTld6)
+var sxpjk = f("LatestCloudWatchLogsDeliveryError", &iLdlk, nil, nil, ks, &expjk)
+var sODzK = f("LatestCloudWatchLogsDeliveryTime", &iLagr, nil, nil, kt, &eODzK)
+var sRvIe = f("LatestDigestDeliveryTime", &iLagr, nil, nil, kt, &eRvIe)
+var stLi3 = f("LatestDigestDeliveryError", &iLdlk, nil, nil, ks, &etLi3)
+var sZSmY = f("LatestDeliveryAttemptTime", &iLdlk, nil, nil, ks, &eZSmY)
+var s9wxM = f("LatestNotificationAttemptTime", &iLdlk, nil, nil, ks, &e9wxM)
+var s6wiH = f("LatestNotificationAttemptSucceeded", &iLdlk, nil, nil, ks, &e6wiH)
+var siAFU = f("LatestDeliveryAttemptSucceeded", &iLdlk, nil, nil, ks, &eiAFU)
+var snmvp = f("TimeLoggingStarted", &iLdlk, nil, nil, ks, &enmvp)
+var sn4aA = f("TimeLoggingStopped", &iLdlk, nil, nil, ks, &en4aA)
+var stQWf = s(&itQWf, &mtQWf, nil, kT, &etQWf)
+var ssb5f = f("MaxResults", &iuZ6V, nil, nil, ki, &esb5f)
+var sbaQs = f("NextToken", &iMfLZ, nil, nil, ks, &ebaQs)
+var szPjx = s(&izPjx, &mzPjx, nil, kT, &ezPjx)
+var sBayB = f("Channels", &iR0QY, &mR0QY, nil, kL, &eBayB)
+var sFW94 = f("NextToken", &iMfLZ, nil, nil, ks, &eFW94)
+var sOizm = s(&iOizm, &mOizm, nil, kT, &eOizm)
+var sMbeC = f("NamePrefix", &iaKsE, nil, nil, ks, &eMbeC)
+var sVNeE = f("Type", &ilq15, &mlq15, nil, ke, &eVNeE)
+var sGB0C = f("NextToken", &iMfLZ, nil, nil, ks, &eGB0C)
+var s175w = f("MaxResults", &i5tRg, nil, nil, ki, &e175w)
+var stE2c = s(&itE2c, &mtE2c, nil, kT, &etE2c)
+var skDIl = f("Dashboards", &iUjX6, &mUjX6, nil, kL, &ekDIl)
+var sIllh = f("NextToken", &iMfLZ, nil, nil, ks, &eIllh)
+var seQT0 = s(&ieQT0, &meQT0, nil, kT, &eeQT0)
+var sqOav = f("NextToken", &iMfLZ, nil, nil, ks, &eqOav)
+var sgjr0 = f("MaxResults", &iudHH, nil, nil, ki, &egjr0)
+var sonSc = s(&ionSc, &monSc, nil, kT, &eonSc)
+var sN8C8 = f("EventDataStores", &iCWh9, &mCWh9, nil, kL, &eN8C8)
+var sUB3D = f("NextToken", &iMfLZ, nil, nil, ks, &eUB3D)
+var sfSys = s(&ifSys, &mfSys, nil, kT, &efSys)
+var sEEtL = f("ImportId", &iInXU, nil, nil, ks, &eEEtL)
+var sLGbI = f("MaxResults", &iLWKF, nil, nil, ki, &eLGbI)
+var shdn0 = f("NextToken", &iMfLZ, nil, nil, ks, &ehdn0)
+var sd5eV = s(&id5eV, &md5eV, nil, kT, &ed5eV)
+var skH2M = f("Failures", &ixazm, &mxazm, nil, kL, &ekH2M)
+var sBYI4 = f("NextToken", &iMfLZ, nil, nil, ks, &eBYI4)
+var sUiqF = s(&iUiqF, &mUiqF, nil, kT, &eUiqF)
+var sdaVv = f("MaxResults", &iOPiD, nil, nil, ki, &edaVv)
+var s57Dq = f("Destination", &iAOnH, nil, nil, ks, &e57Dq)
+var shru4 = f("ImportStatus", &iXKqz, &mXKqz, nil, ke, &ehru4)
+var srl1d = f("NextToken", &iMfLZ, nil, nil, ks, &erl1d)
+var sIH2f = s(&iIH2f, &mIH2f, nil, kT, &eIH2f)
+var s0vma = f("Imports", &io83m, &mo83m, nil, kL, &e0vma)
+var sTiiO = f("NextToken", &iMfLZ, nil, nil, ks, &eTiiO)
+var sbUNH = s(&ibUNH, &mbUNH, nil, kT, &ebUNH)
+var smKbu = f("InsightSource", &iL3Ec, nil, nil, ks, &emKbu)
+var sHUjm = f("DataType", &i9J8B, &m9J8B, nil, ke, &eHUjm)
+var scmqB = f("Dimensions", &ix11G, &mx11G, nil, kM, &ecmqB)
+var sx63U = f("StartTime", &iLagr, nil, nil, kt, &ex63U)
+var suszD = f("EndTime", &iLagr, nil, nil, kt, &euszD)
+var s6OcE = f("MaxResults", &iFpMv, nil, nil, ki, &e6OcE)
+var sl0Lc = f("NextToken", &iMfLZ, nil, nil, ks, &el0Lc)
+var srv3l = s(&irv3l, &mrv3l, nil, kT, &erv3l)
+var sxram = f("Events", &i7GQB, &m7GQB, nil, kL, &exram)
+var skA5e = f("NextToken", &iMfLZ, nil, nil, ks, &ekA5e)
+var sKqcu = s(&iKqcu, &mKqcu, nil, kT, &eKqcu)
+var szH2N = f("TrailName", &iLdlk, nil, nil, ks, &ezH2N)
+var sGb6z = f("EventSource", &iRTRU, nil, nil, ks, &eGb6z)
+var si7VM = f("EventName", &i4AmB, nil, nil, ks, &ei7VM)
+var sKGQx = f("InsightType", &iryLN, &mryLN, nil, ke, &eKGQx)
+var scFMh = f("ErrorCode", &iw8IN, nil, nil, ks, &ecFMh)
+var sr0SH = f("StartTime", &iLagr, nil, nil, kt, &er0SH)
+var sgHUu = f("EndTime", &iLagr, nil, nil, kt, &egHUu)
+var si4mp = f("Period", &ixy4G, nil, nil, ki, &ei4mp)
+var sNEu7 = f("DataType", &iukzL, &mukzL, nil, ke, &eNEu7)
+var sb2PO = f("MaxResults", &inucV, nil, nil, ki, &eb2PO)
+var sHCvr = f("NextToken", &iPhEL, nil, nil, ks, &eHCvr)
+var sSZym = s(&iSZym, &mSZym, nil, kT, &eSZym)
+var sQKzP = f("TrailARN", &iLdlk, nil, nil, ks, &eQKzP)
+var s0dRA = f("EventSource", &iRTRU, nil, nil, ks, &e0dRA)
+var sdTRq = f("EventName", &i4AmB, nil, nil, ks, &edTRq)
+var sZmSj = f("InsightType", &iryLN, &mryLN, nil, ke, &eZmSj)
+var sRprv = f("ErrorCode", &iw8IN, nil, nil, ks, &eRprv)
+var scw4a = f("Timestamps", &itfZq, &mtfZq, nil, kL, &ecw4a)
+var s8Wir = f("Values", &ib9Fk, &mb9Fk, nil, kL, &e8Wir)
+var sNVUB = f("NextToken", &iPhEL, nil, nil, ks, &eNVUB)
+var sJrnl = s(&iJrnl, &mJrnl, nil, kT, &eJrnl)
+var ssecU = f("StartTime", &iLagr, nil, nil, kt, &esecU)
+var sJs8I = f("EndTime", &iLagr, nil, nil, kt, &eJs8I)
+var shMtK = f("NextToken", &iLdlk, nil, nil, ks, &ehMtK)
+var scVdT = s(&icVdT, &mcVdT, nil, kT, &ecVdT)
+var sVLPw = f("PublicKeyList", &iKcy9, &mKcy9, nil, kL, &eVLPw)
+var s2pYk = f("NextToken", &iLdlk, nil, nil, ks, &e2pYk)
+var sCIsD = s(&iCIsD, &mCIsD, nil, kT, &eCIsD)
+var sOYZi = f("EventDataStore", &iAOnH, nil, nil, ks, &eOYZi)
+var s7S7Z = f("NextToken", &iMfLZ, nil, nil, ks, &e7S7Z)
+var srjxP = f("MaxResults", &iC3hx, nil, nil, ki, &erjxP)
+var sIWtl = f("StartTime", &iLagr, nil, nil, kt, &eIWtl)
+var s9MOq = f("EndTime", &iLagr, nil, nil, kt, &e9MOq)
+var sZbiT = f("QueryStatus", &iycBs, &mycBs, nil, ke, &eZbiT)
+var sWeib = s(&iWeib, &mWeib, nil, kT, &eWeib)
+var sa5N9 = f("Queries", &i7DV8, &m7DV8, nil, kL, &ea5N9)
+var sWzlo = f("NextToken", &iMfLZ, nil, nil, ks, &eWzlo)
+var spODk = s(&ipODk, &mpODk, nil, kT, &epODk)
+var s4Nil = f("ResourceIdList", &iIKFQ, &mIKFQ, nil, kL, &e4Nil)
+var sfXaP = f("NextToken", &iLdlk, nil, nil, ks, &efXaP)
+var sxbUj = s(&ixbUj, &mxbUj, nil, kT, &exbUj)
+var sgQv7 = f("ResourceTagList", &i4ga3, &m4ga3, nil, kL, &egQv7)
+var sRFbF = f("NextToken", &iLdlk, nil, nil, ks, &eRFbF)
+var s0rmE = s(&i0rmE, &m0rmE, nil, kT, &e0rmE)
+var s8p37 = f("NextToken", &iLdlk, nil, nil, ks, &e8p37)
+var scmcM = s(&icmcM, &mcmcM, nil, kT, &ecmcM)
+var sWe99 = f("Trails", &igww3, &mgww3, nil, kL, &eWe99)
+var s2vp5 = f("NextToken", &iLdlk, nil, nil, ks, &e2vp5)
+var sBj3B = s(&iBj3B, &mBj3B, nil, kT, &eBj3B)
+var sVETf = f("LookupAttributes", &iudXa, &mudXa, nil, kL, &eVETf)
+var sfKUA = f("StartTime", &iLagr, nil, nil, kt, &efKUA)
+var sRrpj = f("EndTime", &iLagr, nil, nil, kt, &eRrpj)
+var sWMT2 = f("EventCategory", &icwRW, &mcwRW, nil, ke, &eWMT2)
+var s76Ht = f("MaxResults", &iXYwW, nil, nil, ki, &e76Ht)
+var sPP1I = f("NextToken", &iEW8R, nil, nil, ks, &ePP1I)
+var sVJVJ = s(&iVJVJ, &mVJVJ, nil, kT, &eVJVJ)
+var s1kcz = f("Events", &i7GQB, &m7GQB, nil, kL, &e1kcz)
+var sZhSY = f("NextToken", &iEW8R, nil, nil, ks, &eZhSY)
+var st7gj = s(&it7gj, &mt7gj, nil, kT, &et7gj)
+var sJLAy = f("TrailName", &iLdlk, nil, nil, ks, &eJLAy)
+var sr4sS = f("EventDataStore", &iLdlk, nil, nil, ks, &er4sS)
+var s4I3U = f("MaxEventSize", &iNHBi, &mNHBi, nil, ke, &e4I3U)
+var skyFG = f("ContextKeySelectors", &iW1fE, &mW1fE, nil, kL, &ekyFG)
+var sdWhK = f("AggregationConfigurations", &iOwrr, &mOwrr, nil, kL, &edWhK)
+var s5jos = s(&i5jos, &m5jos, nil, kT, &e5jos)
+var stYoy = f("TrailARN", &iLdlk, nil, nil, ks, &etYoy)
+var sOYZP = f("EventDataStoreArn", &iAOnH, nil, nil, ks, &eOYZP)
+var srATn = f("MaxEventSize", &iNHBi, &mNHBi, nil, ke, &erATn)
+var s3V7g = f("ContextKeySelectors", &iW1fE, &mW1fE, nil, kL, &e3V7g)
+var sonwk = f("AggregationConfigurations", &iOwrr, &mOwrr, nil, kL, &eonwk)
+var sr8tf = s(&ir8tf, &mr8tf, nil, kT, &er8tf)
+var szoJ8 = f("TrailName", &iLdlk, nil, nil, ks, &ezoJ8)
+var smedQ = f("EventSelectors", &ihIFe, &mhIFe, nil, kL, &emedQ)
+var sqE9U = f("AdvancedEventSelectors", &i34QP, &m34QP, nil, kL, &eqE9U)
+var sEWSV = s(&iEWSV, &mEWSV, nil, kT, &eEWSV)
+var ssH0n = f("TrailARN", &iLdlk, nil, nil, ks, &esH0n)
+var s4vbZ = f("EventSelectors", &ihIFe, &mhIFe, nil, kL, &e4vbZ)
+var sjsj6 = f("AdvancedEventSelectors", &i34QP, &m34QP, nil, kL, &ejsj6)
+var sdjlM = s(&idjlM, &mdjlM, nil, kT, &edjlM)
+var sFXH6 = f("TrailName", &iLdlk, nil, nil, ks, &eFXH6)
+var sGTTk = f("InsightSelectors", &ihDq7, &mhDq7, nil, kL, &eGTTk)
+var sUnds = f("EventDataStore", &iAOnH, nil, nil, ks, &eUnds)
+var s2JJL = f("InsightsDestination", &iAOnH, nil, nil, ks, &e2JJL)
+var sDub7 = s(&iDub7, &mDub7, nil, kT, &eDub7)
+var sAHmt = f("TrailARN", &iLdlk, nil, nil, ks, &eAHmt)
+var sxLwB = f("InsightSelectors", &ihDq7, &mhDq7, nil, kL, &exLwB)
+var scJZC = f("EventDataStoreArn", &iAOnH, nil, nil, ks, &ecJZC)
+var sVn2M = f("InsightsDestination", &iAOnH, nil, nil, ks, &eVn2M)
+var shSGw = s(&ihSGw, &mhSGw, nil, kT, &ehSGw)
+var sInC0 = f("ResourceArn", &iL3Ec, nil, nil, ks, &eInC0)
+var s8w9t = f("ResourcePolicy", &iWtiW, nil, nil, ks, &e8w9t)
+var sV188 = s(&iV188, &mV188, nil, kT, &eV188)
+var sI1am = f("ResourceArn", &iL3Ec, nil, nil, ks, &eI1am)
+var sUyVm = f("ResourcePolicy", &iWtiW, nil, nil, ks, &eUyVm)
+var supW5 = f("DelegatedAdminResourcePolicy", &iWtiW, nil, nil, ks, &eupW5)
+var so2E7 = s(&io2E7, &mo2E7, nil, kT, &eo2E7)
+var smgsx = f("MemberAccountId", &iB6R6, nil, nil, ks, &emgsx)
+var sF84N = s(&iF84N, nil, nil, kT, &eF84N)
+var szi64 = s(&izi64, &mzi64, nil, kT, &ezi64)
+var sL7pa = f("ResourceId", &iLdlk, nil, nil, ks, &eL7pa)
+var sUANc = f("TagsList", &iorst, &morst, nil, kL, &eUANc)
+var stgSv = s(&itgSv, nil, nil, kT, &etgSv)
+var sMKCE = s(&iMKCE, &mMKCE, nil, kT, &eMKCE)
+var sX3Dt = f("EventDataStore", &iAOnH, nil, nil, ks, &eX3Dt)
+var s5rCg = s(&i5rCg, &m5rCg, nil, kT, &e5rCg)
+var sGoUZ = f("EventDataStoreArn", &iAOnH, nil, nil, ks, &eGoUZ)
+var sLBkh = f("Name", &ixCRT, nil, nil, ks, &eLBkh)
+var sV928 = f("Status", &iOr1h, &mOr1h, nil, ke, &eV928)
+var syq4u = f("AdvancedEventSelectors", &i34QP, &m34QP, nil, kL, &eyq4u)
+var ss85M = f("MultiRegionEnabled", &iQ92R, nil, nil, kz, &es85M)
+var snXDI = f("OrganizationEnabled", &iQ92R, nil, nil, kz, &enXDI)
+var sbIxX = f("RetentionPeriod", &iHswq, nil, nil, ki, &ebIxX)
+var sM6uV = f("TerminationProtectionEnabled", &iMvRS, nil, nil, kz, &eM6uV)
+var s9axf = f("CreatedTimestamp", &iLagr, nil, nil, kt, &e9axf)
+var s5uZG = f("UpdatedTimestamp", &iLagr, nil, nil, kt, &e5uZG)
+var sgbhp = f("KmsKeyId", &iFK3o, nil, nil, ks, &egbhp)
+var sLzbG = f("BillingMode", &iOH27, &mOH27, nil, ke, &eLzbG)
+var smsn0 = s(&imsn0, &mmsn0, nil, kT, &emsn0)
+var sXWZL = f("SearchPhrase", &iLXV0, nil, nil, ks, &eXWZL)
+var sCDXf = f("MaxResults", &im9h2, nil, nil, ki, &eCDXf)
+var s62kB = f("NextToken", &iMfLZ, nil, nil, ks, &e62kB)
+var sRsUE = s(&iRsUE, &mRsUE, nil, kT, &eRsUE)
+var sFpJl = f("SearchResults", &i9npg, &m9npg, nil, kL, &eFpJl)
+var sFz3p = f("NextToken", &iMfLZ, nil, nil, ks, &eFz3p)
+var sbL7n = s(&ibL7n, &mbL7n, nil, kT, &ebL7n)
+var scu6y = f("DashboardId", &iEbHK, nil, nil, ks, &ecu6y)
+var setAU = f("QueryParameterValues", &ix05i, &mx05i, nil, kM, &eetAU)
+var sI20X = s(&iI20X, &mI20X, nil, kT, &eI20X)
+var sFt3D = f("RefreshId", &iH3Gq, nil, nil, ks, &eFt3D)
+var sKVSz = s(&iKVSz, &mKVSz, nil, kT, &eKVSz)
+var sZlE2 = f("EventDataStore", &iAOnH, nil, nil, ks, &eZlE2)
+var ssv35 = s(&isv35, nil, nil, kT, &esv35)
+var sGWc3 = s(&iGWc3, &mGWc3, nil, kT, &eGWc3)
+var sdbku = f("Destinations", &ijydg, &mjydg, nil, kL, &edbku)
+var scG5s = f("ImportSource", &i9eQZ, &m9eQZ, nil, kT, &ecG5s)
+var sWGld = f("StartEventTime", &iLagr, nil, nil, kt, &eWGld)
+var sdJWA = f("EndEventTime", &iLagr, nil, nil, kt, &edJWA)
+var sCAVC = f("ImportId", &iInXU, nil, nil, ks, &eCAVC)
+var snkm8 = s(&inkm8, &mnkm8, nil, kT, &enkm8)
+var sJ2t5 = f("ImportId", &iInXU, nil, nil, ks, &eJ2t5)
+var su4N3 = f("Destinations", &ijydg, &mjydg, nil, kL, &eu4N3)
+var sp8Uw = f("ImportSource", &i9eQZ, &m9eQZ, nil, kT, &ep8Uw)
+var s2Yb7 = f("StartEventTime", &iLagr, nil, nil, kt, &e2Yb7)
+var sPjNA = f("EndEventTime", &iLagr, nil, nil, kt, &ePjNA)
+var sTzqf = f("ImportStatus", &iXKqz, &mXKqz, nil, ke, &eTzqf)
+var s4bcZ = f("CreatedTimestamp", &iLagr, nil, nil, kt, &e4bcZ)
+var smDtH = f("UpdatedTimestamp", &iLagr, nil, nil, kt, &emDtH)
+var scBok = s(&icBok, &mcBok, nil, kT, &ecBok)
+var skm6d = f("Name", &iLdlk, nil, nil, ks, &ekm6d)
+var scCSJ = s(&icCSJ, nil, nil, kT, &ecCSJ)
+var sjYnx = s(&ijYnx, &mjYnx, nil, kT, &ejYnx)
+var s5HmA = f("QueryStatement", &irSNF, nil, nil, ks, &e5HmA)
+var sGWbr = f("DeliveryS3Uri", &ifRYp, nil, nil, ks, &eGWbr)
+var spGNY = f("QueryAlias", &irm92, nil, nil, ks, &epGNY)
+var sdaX1 = f("QueryParameters", &iOhIR, &mOhIR, nil, kL, &edaX1)
+var s7sRD = f("EventDataStoreOwnerAccountId", &iB6R6, nil, nil, ks, &e7sRD)
+var srND3 = s(&irND3, &mrND3, nil, kT, &erND3)
+var sleVu = f("QueryId", &iInXU, nil, nil, ks, &eleVu)
+var sC7hB = f("EventDataStoreOwnerAccountId", &iB6R6, nil, nil, ks, &eC7hB)
+var sIaeA = s(&iIaeA, &mIaeA, nil, kT, &eIaeA)
+var sEsm0 = f("EventDataStore", &iAOnH, nil, nil, ks, &eEsm0)
+var s30Rj = s(&i30Rj, nil, nil, kT, &e30Rj)
+var s0bPn = s(&i0bPn, &m0bPn, nil, kT, &e0bPn)
+var sbmEV = f("ImportId", &iInXU, nil, nil, ks, &ebmEV)
+var sk8xe = s(&ik8xe, &mk8xe, nil, kT, &ek8xe)
+var sreNl = f("ImportId", &iInXU, nil, nil, ks, &ereNl)
+var sMNiW = f("ImportSource", &i9eQZ, &m9eQZ, nil, kT, &eMNiW)
+var s1ZQf = f("Destinations", &ijydg, &mjydg, nil, kL, &e1ZQf)
+var s1LFw = f("ImportStatus", &iXKqz, &mXKqz, nil, ke, &e1LFw)
+var s4O1y = f("CreatedTimestamp", &iLagr, nil, nil, kt, &e4O1y)
+var sbFV9 = f("UpdatedTimestamp", &iLagr, nil, nil, kt, &ebFV9)
+var sezHQ = f("StartEventTime", &iLagr, nil, nil, kt, &eezHQ)
+var sR6cq = f("EndEventTime", &iLagr, nil, nil, kt, &eR6cq)
+var sN68K = f("ImportStatistics", &iNbOA, &mNbOA, nil, kT, &eN68K)
+var s5BVe = s(&i5BVe, &m5BVe, nil, kT, &e5BVe)
+var sj5RT = f("Name", &iLdlk, nil, nil, ks, &ej5RT)
+var seBcq = s(&ieBcq, nil, nil, kT, &eeBcq)
+var s3XIt = s(&i3XIt, &m3XIt, nil, kT, &e3XIt)
+var sxzqh = f("Channel", &ijmCI, nil, nil, ks, &exzqh)
+var sWDsu = f("Destinations", &ivQwI, &mvQwI, nil, kL, &eWDsu)
+var sRGbq = f("Name", &iOosH, nil, nil, ks, &eRGbq)
+var s17Dc = s(&i17Dc, &m17Dc, nil, kT, &e17Dc)
+var sitxG = f("ChannelArn", &ijmCI, nil, nil, ks, &eitxG)
+var soedX = f("Name", &iOosH, nil, nil, ks, &eoedX)
+var sfJbE = f("Source", &iaOad, nil, nil, ks, &efJbE)
+var sd8Iy = f("Destinations", &ivQwI, &mvQwI, nil, kL, &ed8Iy)
+var sJwdr = s(&iJwdr, &mJwdr, nil, kT, &eJwdr)
+var sDmTy = f("DashboardId", &iEbHK, nil, nil, ks, &eDmTy)
+var s77wz = f("Widgets", &iddKw, &mddKw, nil, kL, &e77wz)
+var s19wf = f("RefreshSchedule", &i5P4D, &m5P4D, nil, kT, &e19wf)
+var s5U0W = f("TerminationProtectionEnabled", &iMvRS, nil, nil, kz, &e5U0W)
+var sC6th = s(&iC6th, &mC6th, nil, kT, &eC6th)
+var shhIo = f("DashboardArn", &iEbHK, nil, nil, ks, &ehhIo)
+var saQJC = f("Name", &iaKsE, nil, nil, ks, &eaQJC)
+var sZmVx = f("Type", &ilq15, &mlq15, nil, ke, &eZmVx)
+var s6vNf = f("Widgets", &iyGHP, &myGHP, nil, kL, &e6vNf)
+var sBDJa = f("RefreshSchedule", &i5P4D, &m5P4D, nil, kT, &eBDJa)
+var suidt = f("TerminationProtectionEnabled", &iMvRS, nil, nil, kz, &euidt)
+var sa6Zx = f("CreatedTimestamp", &iLagr, nil, nil, kt, &ea6Zx)
+var s41sX = f("UpdatedTimestamp", &iLagr, nil, nil, kt, &e41sX)
+var sHlOf = s(&iHlOf, &mHlOf, nil, kT, &eHlOf)
+var st7BL = f("EventDataStore", &iAOnH, nil, nil, ks, &et7BL)
+var s5Pyb = f("Name", &ixCRT, nil, nil, ks, &e5Pyb)
+var s5Gv9 = f("AdvancedEventSelectors", &i34QP, &m34QP, nil, kL, &e5Gv9)
+var sFz7R = f("MultiRegionEnabled", &iQ92R, nil, nil, kz, &eFz7R)
+var sXb0r = f("OrganizationEnabled", &iQ92R, nil, nil, kz, &eXb0r)
+var sIttp = f("RetentionPeriod", &iHswq, nil, nil, ki, &eIttp)
+var s1WfD = f("TerminationProtectionEnabled", &iMvRS, nil, nil, kz, &e1WfD)
+var s2k9k = f("KmsKeyId", &iFK3o, nil, nil, ks, &e2k9k)
+var srvCw = f("BillingMode", &iOH27, &mOH27, nil, ke, &ervCw)
+var sLjjL = s(&iLjjL, &mLjjL, nil, kT, &eLjjL)
+var s1imn = f("EventDataStoreArn", &iAOnH, nil, nil, ks, &e1imn)
+var sztEF = f("Name", &ixCRT, nil, nil, ks, &eztEF)
+var seQ7m = f("Status", &iOr1h, &mOr1h, nil, ke, &eeQ7m)
+var sLL7S = f("AdvancedEventSelectors", &i34QP, &m34QP, nil, kL, &eLL7S)
+var sfYi4 = f("MultiRegionEnabled", &iQ92R, nil, nil, kz, &efYi4)
+var sz94o = f("OrganizationEnabled", &iQ92R, nil, nil, kz, &ez94o)
+var serzQ = f("RetentionPeriod", &iHswq, nil, nil, ki, &eerzQ)
+var sKXkU = f("TerminationProtectionEnabled", &iMvRS, nil, nil, kz, &eKXkU)
+var swqXG = f("CreatedTimestamp", &iLagr, nil, nil, kt, &ewqXG)
+var ssWxc = f("UpdatedTimestamp", &iLagr, nil, nil, kt, &esWxc)
+var sTrPe = f("KmsKeyId", &iFK3o, nil, nil, ks, &eTrPe)
+var sgDHJ = f("BillingMode", &iOH27, &mOH27, nil, ke, &egDHJ)
+var sjtMK = f("FederationStatus", &iM2b1, &mM2b1, nil, ke, &ejtMK)
+var sa10i = f("FederationRoleArn", &iByE5, nil, nil, ks, &ea10i)
+var sRcbx = s(&iRcbx, &mRcbx, nil, kT, &eRcbx)
+var sQIq7 = f("Name", &iLdlk, nil, nil, ks, &eQIq7)
+var sjajY = f("S3BucketName", &iLdlk, nil, nil, ks, &ejajY)
+var ss8ua = f("S3KeyPrefix", &iLdlk, nil, nil, ks, &es8ua)
+var sH8NO = f("SnsTopicName", &iLdlk, nil, nil, ks, &eH8NO)
+var soQ3m = f("IncludeGlobalServiceEvents", &iQ92R, nil, nil, kz, &eoQ3m)
+var svoGE = f("IsMultiRegionTrail", &iQ92R, nil, nil, kz, &evoGE)
+var sCiJ2 = f("EnableLogFileValidation", &iQ92R, nil, nil, kz, &eCiJ2)
+var swePe = f("CloudWatchLogsLogGroupArn", &iLdlk, nil, nil, ks, &ewePe)
+var sZuVP = f("CloudWatchLogsRoleArn", &iLdlk, nil, nil, ks, &eZuVP)
+var smRWQ = f("KmsKeyId", &iLdlk, nil, nil, ks, &emRWQ)
+var sfORI = f("IsOrganizationTrail", &iQ92R, nil, nil, kz, &efORI)
+var ss7qG = f("RecursiveLogging", &iQ92R, nil, nil, kz, &es7qG)
+var seSuF = s(&ieSuF, &meSuF, nil, kT, &eeSuF)
+var sTajS = f("Name", &iLdlk, nil, nil, ks, &eTajS)
+var sdjkR = f("S3BucketName", &iLdlk, nil, nil, ks, &edjkR)
+var s7Cif = f("S3KeyPrefix", &iLdlk, nil, nil, ks, &e7Cif)
+var spiG8 = f("SnsTopicName", &iLdlk, nil, nil, ks, &epiG8)
+var s4VwI = f("SnsTopicARN", &iLdlk, nil, nil, ks, &e4VwI)
+var sdPKB = f("IncludeGlobalServiceEvents", &iQ92R, nil, nil, kz, &edPKB)
+var sCNQS = f("IsMultiRegionTrail", &iQ92R, nil, nil, kz, &eCNQS)
+var sSzTV = f("TrailARN", &iLdlk, nil, nil, ks, &eSzTV)
+var sLL2o = f("LogFileValidationEnabled", &iQ92R, nil, nil, kz, &eLL2o)
+var siXO1 = f("CloudWatchLogsLogGroupArn", &iLdlk, nil, nil, ks, &eiXO1)
+var se3TE = f("CloudWatchLogsRoleArn", &iLdlk, nil, nil, ks, &ee3TE)
+var s2hRh = f("KmsKeyId", &iLdlk, nil, nil, ks, &e2hRh)
+var sDTnc = f("IsOrganizationTrail", &iQ92R, nil, nil, kz, &eDTnc)
+var s4UOk = f("RecursiveLogging", &iQ92R, nil, nil, kz, &e4UOk)
+
+var AddTags = &sJ5jq
+
+var CancelQuery = &sJX7y
+
+var CreateChannel = &sl2tk
+
+var CreateDashboard = &s6Auh
+
+var CreateEventDataStore = &sqHAv
+
+var CreateTrail = &sYpOL
+
+var DeleteChannel = &sNjYG
+
+var DeleteDashboard = &sqBH1
+
+var DeleteEventDataStore = &s67Gs
+
+var DeleteResourcePolicy = &s3kzo
+
+var DeleteTrail = &sco8v
+
+var DeregisterOrganizationDelegatedAdmin = &spi2D
+
+var DescribeQuery = &srNEy
+
+var DescribeTrails = &sRSy0
+
+var DisableFederation = &sXId0
+
+var EnableFederation = &sIv8T
+
+var GenerateQuery = &sblau
+
+var GetChannel = &s9TDX
+
+var GetDashboard = &sVX27
+
+var GetEventConfiguration = &s4MP5
+
+var GetEventDataStore = &sE6xT
+
+var GetEventSelectors = &sqAjn
+
+var GetImport = &s8y3X
+
+var GetInsightSelectors = &sYXWd
+
+var GetQueryResults = &sECv4
+
+var GetResourcePolicy = &sbnaL
+
+var GetTrail = &sTJ6g
+
+var GetTrailStatus = &shbeH
+
+var ListChannels = &s6PzG
+
+var ListDashboards = &sfz6Z
+
+var ListEventDataStores = &sZe4u
+
+var ListImportFailures = &sCfe4
+
+var ListImports = &sAEWm
+
+var ListInsightsData = &soxcS
+
+var ListInsightsMetricData = &s2wAR
+
+var ListPublicKeys = &sYX9s
+
+var ListQueries = &sEzRU
+
+var ListTags = &sBNHD
+
+var ListTrails = &s6x05
+
+var LookupEvents = &sZrRl
+
+var PutEventConfiguration = &sqbPy
+
+var PutEventSelectors = &sXR3V
+
+var PutInsightSelectors = &s1QjO
+
+var PutResourcePolicy = &soTjO
+
+var RegisterOrganizationDelegatedAdmin = &sR2l0
+
+var RemoveTags = &sFwM0
+
+var RestoreEventDataStore = &szvlR
+
+var SearchSampleQueries = &sdqrr
+
+var StartDashboardRefresh = &s1geA
+
+var StartEventDataStoreIngestion = &sqEd8
+
+var StartImport = &sNqNv
+
+var StartLogging = &sJ4ql
+
+var StartQuery = &sJaVW
+
+var StopEventDataStoreIngestion = &sKf7x
+
+var StopImport = &ss5UW
+
+var StopLogging = &szA33
+
+var UpdateChannel = &sY72D
+
+var UpdateDashboard = &s3WbB
+
+var UpdateEventDataStore = &saHBh
+
+var UpdateTrail = &sIoOU
+
+var _CloudTrail_20131101 = &sFPmF
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AccountHasOngoingImportException = &sLHxQ
+var AccountHasOngoingImportException_Message = &sj5PK
+
+var _AccountId = &sB6R6
+
+var AccountNotFoundException = &s48E3
+var AccountNotFoundException_Message = &s8Nom
+
+var AccountNotRegisteredException = &sQ2kD
+var AccountNotRegisteredException_Message = &slroN
+
+var AccountRegisteredException = &sv4Wa
+var AccountRegisteredException_Message = &scsrJ
+
+var AdvancedEventSelector = &sJ7v1
+var AdvancedEventSelector_Name = &s5Lm0
+var AdvancedEventSelector_FieldSelectors = &ssPtV
+
+var _AdvancedEventSelectors = &s34QP
+var _AdvancedEventSelectors_member = &sE71e
+
+var AdvancedFieldSelector = &sl50F
+var AdvancedFieldSelector_Field = &sKrlU
+var AdvancedFieldSelector_Equals = &sv4Gf
+var AdvancedFieldSelector_StartsWith = &sr51M
+var AdvancedFieldSelector_EndsWith = &sKZ6j
+var AdvancedFieldSelector_NotEquals = &sboLG
+var AdvancedFieldSelector_NotStartsWith = &s4WuC
+var AdvancedFieldSelector_NotEndsWith = &srSqA
+
+var _AdvancedFieldSelectors = &s3KXs
+var _AdvancedFieldSelectors_member = &setqS
+
+var AggregationConfiguration = &s4iL9
+var AggregationConfiguration_Templates = &sNQi6
+var AggregationConfiguration_EventCategory = &sQsm9
+
+var _AggregationConfigurations = &sOwrr
+var _AggregationConfigurations_member = &sBxpu
+
+var BillingMode = &sOH27
+var BillingMode_EXTENDABLE_RETENTION_PRICING = &sfEW1
+var BillingMode_FIXED_RETENTION_PRICING = &sgjDg
+
+var _Boolean = &sQ92R
+
+var _ByteBuffer = &s2NqL
+
+var CannotDelegateManagementAccountException = &sAadc
+var CannotDelegateManagementAccountException_Message = &sKBAo
+
+var Channel = &smc8J
+var Channel_ChannelArn = &sTQk3
+var Channel_Name = &sWyfU
+
+var ChannelAlreadyExistsException = &svt5O
+var ChannelAlreadyExistsException_Message = &sMTPe
+
+var _ChannelArn = &sjmCI
+
+var ChannelARNInvalidException = &sKVnk
+var ChannelARNInvalidException_Message = &s8mZV
+
+var ChannelExistsForEDSException = &sXNu3
+var ChannelExistsForEDSException_Message = &s4AiO
+
+var ChannelMaxLimitExceededException = &s2BhO
+var ChannelMaxLimitExceededException_Message = &s7AIT
+
+var _ChannelName = &sOosH
+
+var ChannelNotFoundException = &s3Uiw
+var ChannelNotFoundException_Message = &s2QJT
+
+var _Channels = &sR0QY
+var _Channels_member = &sBnMm
+
+var CloudTrailAccessNotEnabledException = &sPLRV
+var CloudTrailAccessNotEnabledException_Message = &siKxl
+
+var CloudTrailARNInvalidException = &slXX0
+var CloudTrailARNInvalidException_Message = &sD5sh
+
+var CloudTrailInvalidClientTokenIdException = &su3f3
+var CloudTrailInvalidClientTokenIdException_Message = &slnOM
+
+var CloudWatchLogsDeliveryUnavailableException = &sF3FM
+var CloudWatchLogsDeliveryUnavailableException_Message = &sfuCL
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_Message = &sBycr
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ContextKeySelector = &sbHyk
+var ContextKeySelector_Type = &sKHTZ
+var ContextKeySelector_Equals = &sqIao
+
+var _ContextKeySelectors = &sW1fE
+var _ContextKeySelectors_member = &srNkT
+
+var _DashboardArn = &sEbHK
+
+var DashboardDetail = &szFSA
+var DashboardDetail_DashboardArn = &sAIq5
+var DashboardDetail_Type = &smEk1
+
+var _DashboardName = &saKsE
+
+var _Dashboards = &sUjX6
+var _Dashboards_member = &sl0tg
+
+var DashboardStatus = &sXE9F
+var DashboardStatus_CREATING = &swyVV
+var DashboardStatus_CREATED = &s0lRX
+var DashboardStatus_UPDATING = &saz0h
+var DashboardStatus_UPDATED = &snfl3
+var DashboardStatus_DELETING = &srUri
+
+var DashboardType = &slq15
+var DashboardType_MANAGED = &shFff
+var DashboardType_CUSTOM = &st60n
+
+var DataResource = &sP390
+var DataResource_Type = &sokPg
+var DataResource_Values = &sSawO
+
+var _DataResources = &sgdK1
+var _DataResources_member = &sMMGy
+
+var _DataResourceValues = &sxrrI
+var _DataResourceValues_member = &sFOaN
+
+var _Date = &sLagr
+
+var DelegatedAdminAccountLimitExceededException = &sgcIJ
+var DelegatedAdminAccountLimitExceededException_Message = &syesi
+
+var _DeliveryS3Uri = &sfRYp
+
+var DeliveryStatus = &sFh5V
+var DeliveryStatus_SUCCESS = &sEODp
+var DeliveryStatus_FAILED = &sZtUv
+var DeliveryStatus_FAILED_SIGNING_FILE = &sZuZ6
+var DeliveryStatus_PENDING = &sPhsI
+var DeliveryStatus_RESOURCE_NOT_FOUND = &sDIAZ
+var DeliveryStatus_ACCESS_DENIED = &sqYub
+var DeliveryStatus_ACCESS_DENIED_SIGNING_FILE = &sqrYw
+var DeliveryStatus_CANCELLED = &s4eYh
+var DeliveryStatus_UNKNOWN = &s0hLH
+
+var Destination = &sQg6S
+var Destination_Type = &slL51
+var Destination_Location = &sJaz9
+
+var _Destinations = &svQwI
+var _Destinations_member = &sQt4g
+
+var DestinationType = &sMNds
+var DestinationType_EVENT_DATA_STORE = &s5Udl
+var DestinationType_AWS_SERVICE = &suvzA
+
+var _Double = &sy7ad
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var Event = &so44t
+var Event_EventId = &shjFq
+var Event_EventName = &sCJra
+var Event_ReadOnly = &set4c
+var Event_AccessKeyId = &szrZM
+var Event_EventTime = &sj4qB
+var Event_EventSource = &s5skQ
+var Event_Username = &sAK4h
+var Event_Resources = &snMmE
+var Event_CloudTrailEvent = &sVNZE
+
+var EventCategory = &scwRW
+var EventCategory_Insight = &sWUoK
+
+var EventCategoryAggregation = &svYUb
+var EventCategoryAggregation_Data = &s9pHP
+
+var EventDataStore = &sEMJG
+var EventDataStore_EventDataStoreArn = &s3SUq
+var EventDataStore_Name = &sYjfr
+var EventDataStore_TerminationProtectionEnabled = &s8MLT
+var EventDataStore_Status = &saoF4
+var EventDataStore_AdvancedEventSelectors = &sqvqK
+var EventDataStore_MultiRegionEnabled = &s4mk6
+var EventDataStore_OrganizationEnabled = &s5clW
+var EventDataStore_RetentionPeriod = &sBRGZ
+var EventDataStore_CreatedTimestamp = &shpwV
+var EventDataStore_UpdatedTimestamp = &sN2HK
+
+var EventDataStoreAlreadyExistsException = &sOqLV
+var EventDataStoreAlreadyExistsException_Message = &sd8Hc
+
+var _EventDataStoreArn = &sAOnH
+
+var EventDataStoreARNInvalidException = &szeZg
+var EventDataStoreARNInvalidException_Message = &s6yXq
+
+var EventDataStoreFederationEnabledException = &seAMz
+var EventDataStoreFederationEnabledException_Message = &sAOq4
+
+var EventDataStoreHasOngoingImportException = &s9wLq
+var EventDataStoreHasOngoingImportException_Message = &sk6OR
+
+var _EventDataStoreKmsKeyId = &sFK3o
+
+var _EventDataStoreList = &sYeY3
+var _EventDataStoreList_member = &slECI
+
+var EventDataStoreMaxLimitExceededException = &sjEbH
+var EventDataStoreMaxLimitExceededException_Message = &slgHM
+
+var _EventDataStoreName = &sxCRT
+
+var EventDataStoreNotFoundException = &sWaQt
+var EventDataStoreNotFoundException_Message = &siJ7V
+
+var _EventDataStores = &sCWh9
+var _EventDataStores_member = &s2Clw
+
+var EventDataStoreStatus = &sOr1h
+var EventDataStoreStatus_CREATED = &sKeOb
+var EventDataStoreStatus_ENABLED = &s6Edm
+var EventDataStoreStatus_PENDING_DELETION = &s7x0T
+var EventDataStoreStatus_STARTING_INGESTION = &sILgG
+var EventDataStoreStatus_STOPPING_INGESTION = &s5Giv
+var EventDataStoreStatus_STOPPED_INGESTION = &sRntl
+
+var EventDataStoreTerminationProtectedException = &saGjz
+var EventDataStoreTerminationProtectedException_Message = &sIIrM
+
+var _EventName = &s4AmB
+
+var EventSelector = &sCWrq
+var EventSelector_ReadWriteType = &svDak
+var EventSelector_IncludeManagementEvents = &sBpFN
+var EventSelector_DataResources = &s2GBo
+var EventSelector_ExcludeManagementEventSources = &s3Lep
+
+var _EventSelectors = &shIFe
+var _EventSelectors_member = &symE4
+
+var _EventsList = &s7GQB
+var _EventsList_member = &sNrAO
+
+var _EventSource = &sRTRU
+
+var _ExcludeManagementEventSources = &sI0O8
+var _ExcludeManagementEventSources_member = &sNq04
+
+var _FederationRoleArn = &sByE5
+
+var FederationStatus = &sM2b1
+var FederationStatus_ENABLING = &sRtIR
+var FederationStatus_ENABLED = &sXlNj
+var FederationStatus_DISABLING = &sfiI3
+var FederationStatus_DISABLED = &sUVtH
+
+var GenerateResponseException = &sqWnK
+var GenerateResponseException_Message = &s0Lje
+
+var _ImportDestinations = &sjydg
+var _ImportDestinations_member = &sJGeO
+
+var _ImportFailureList = &sxazm
+var _ImportFailureList_member = &sqeGT
+
+var ImportFailureListItem = &svAbs
+var ImportFailureListItem_Location = &sz9Cl
+var ImportFailureListItem_Status = &s6OW4
+var ImportFailureListItem_ErrorType = &sRk3X
+var ImportFailureListItem_ErrorMessage = &s3TkQ
+var ImportFailureListItem_LastUpdatedTime = &smqU3
+
+var ImportFailureStatus = &skzZ4
+var ImportFailureStatus_FAILED = &ssYeK
+var ImportFailureStatus_RETRY = &sK3a3
+var ImportFailureStatus_SUCCEEDED = &sUdk3
+
+var ImportNotFoundException = &sCnxf
+var ImportNotFoundException_Message = &sflzm
+
+var _ImportsList = &so83m
+var _ImportsList_member = &s6sFw
+
+var ImportsListItem = &sM7li
+var ImportsListItem_ImportId = &sqRr8
+var ImportsListItem_ImportStatus = &syf1L
+var ImportsListItem_Destinations = &ssdOp
+var ImportsListItem_CreatedTimestamp = &scyZr
+var ImportsListItem_UpdatedTimestamp = &sUzr4
+
+var ImportSource = &s9eQZ
+var ImportSource_S3 = &sWjP2
+
+var ImportStatistics = &sNbOA
+var ImportStatistics_PrefixesFound = &sx25c
+var ImportStatistics_PrefixesCompleted = &sLQu8
+var ImportStatistics_FilesCompleted = &sR0SY
+var ImportStatistics_EventsCompleted = &sNGyB
+var ImportStatistics_FailedEntries = &s8e19
+
+var ImportStatus = &sXKqz
+var ImportStatus_INITIALIZING = &sl6bg
+var ImportStatus_IN_PROGRESS = &sXJof
+var ImportStatus_FAILED = &sIAyZ
+var ImportStatus_STOPPED = &sbt0o
+var ImportStatus_COMPLETED = &swKfv
+
+var InactiveEventDataStoreException = &sGsAM
+var InactiveEventDataStoreException_Message = &s97sl
+
+var InactiveQueryException = &swvKN
+var InactiveQueryException_Message = &slwZL
+
+var IngestionStatus = &sSLx2
+var IngestionStatus_LatestIngestionSuccessTime = &sZCL5
+var IngestionStatus_LatestIngestionSuccessEventID = &sKcQe
+var IngestionStatus_LatestIngestionErrorCode = &s6W7u
+var IngestionStatus_LatestIngestionAttemptTime = &sTsue
+var IngestionStatus_LatestIngestionAttemptEventID = &scALY
+
+var InsightNotEnabledException = &s8OFZ
+var InsightNotEnabledException_Message = &sr5vY
+
+var InsightSelector = &sIqfU
+var InsightSelector_InsightType = &ssAuP
+var InsightSelector_EventCategories = &sTmzm
+
+var _InsightSelectors = &shDq7
+var _InsightSelectors_member = &sBZaq
+
+var InsightsMetricDataType = &sukzL
+var InsightsMetricDataType_FILL_WITH_ZEROS = &s5Sll
+var InsightsMetricDataType_NON_ZERO_DATA = &sQqu0
+
+var _InsightsMetricMaxResults = &snucV
+
+var _InsightsMetricNextToken = &sPhEL
+
+var _InsightsMetricPeriod = &sxy4G
+
+var _InsightsMetricValues = &sb9Fk
+var _InsightsMetricValues_member = &s3dJS
+
+var InsightType = &sryLN
+var InsightType_ApiCallRateInsight = &sh47N
+var InsightType_ApiErrorRateInsight = &sSQWm
+
+var InsufficientDependencyServiceAccessPermissionException = &sKMrD
+var InsufficientDependencyServiceAccessPermissionException_Message = &svGW5
+
+var InsufficientEncryptionPolicyException = &sHZav
+var InsufficientEncryptionPolicyException_Message = &sqs3o
+
+var InsufficientIAMAccessPermissionException = &s2AQS
+var InsufficientIAMAccessPermissionException_Message = &sd64e
+
+var InsufficientS3BucketPolicyException = &shmEN
+var InsufficientS3BucketPolicyException_Message = &sLaS8
+
+var InsufficientSnsTopicPolicyException = &swySf
+var InsufficientSnsTopicPolicyException_Message = &srFHs
+
+var _Integer = &saffA
+
+var InvalidCloudWatchLogsLogGroupArnException = &sQSyU
+var InvalidCloudWatchLogsLogGroupArnException_Message = &sk9Hf
+
+var InvalidCloudWatchLogsRoleArnException = &s2aSc
+var InvalidCloudWatchLogsRoleArnException_Message = &svTiR
+
+var InvalidDateRangeException = &sV2g0
+var InvalidDateRangeException_Message = &si3i0
+
+var InvalidEventCategoryException = &s23JF
+var InvalidEventCategoryException_Message = &sCyE7
+
+var InvalidEventDataStoreCategoryException = &sXlpZ
+var InvalidEventDataStoreCategoryException_Message = &sL5zT
+
+var InvalidEventDataStoreStatusException = &sAt1O
+var InvalidEventDataStoreStatusException_Message = &s3BsZ
+
+var InvalidEventSelectorsException = &sBewp
+var InvalidEventSelectorsException_Message = &sowGd
+
+var InvalidHomeRegionException = &snNOn
+var InvalidHomeRegionException_Message = &s3w54
+
+var InvalidImportSourceException = &s8NEK
+var InvalidImportSourceException_Message = &soFCs
+
+var InvalidInsightSelectorsException = &shxeT
+var InvalidInsightSelectorsException_Message = &szeZY
+
+var InvalidKmsKeyIdException = &sQtfx
+var InvalidKmsKeyIdException_Message = &suJuk
+
+var InvalidLookupAttributesException = &syXGc
+var InvalidLookupAttributesException_Message = &s95SS
+
+var InvalidMaxResultsException = &sZoX7
+var InvalidMaxResultsException_Message = &sVnx0
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_Message = &sWWNk
+
+var InvalidParameterCombinationException = &skXOq
+var InvalidParameterCombinationException_Message = &stxQy
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_Message = &slPnG
+
+var InvalidQueryStatementException = &s5dxr
+var InvalidQueryStatementException_Message = &sHi7Z
+
+var InvalidQueryStatusException = &sn0CC
+var InvalidQueryStatusException_Message = &sPTNp
+
+var InvalidS3BucketNameException = &sX8SK
+var InvalidS3BucketNameException_Message = &st142
+
+var InvalidS3PrefixException = &sJucS
+var InvalidS3PrefixException_Message = &sXD5k
+
+var InvalidSnsTopicNameException = &srzif
+var InvalidSnsTopicNameException_Message = &s9OzK
+
+var InvalidSourceException = &sg9DR
+var InvalidSourceException_Message = &slisS
+
+var InvalidTagParameterException = &s9LOS
+var InvalidTagParameterException_Message = &slfC1
+
+var InvalidTimeRangeException = &sqbbC
+var InvalidTimeRangeException_Message = &s2W7U
+
+var InvalidTokenException = &szIee
+var InvalidTokenException_Message = &sxPke
+
+var InvalidTrailNameException = &srXXY
+var InvalidTrailNameException_Message = &s93lf
+
+var KmsException = &sJfdc
+var KmsException_Message = &sY96k
+
+var KmsKeyDisabledException = &sekBj
+var KmsKeyDisabledException_Message = &sN5k7
+
+var KmsKeyNotFoundException = &s9ZaU
+var KmsKeyNotFoundException_Message = &sUbnm
+
+var _ListChannelsMaxResultsCount = &suZ6V
+
+var _ListDashboardsMaxResultsCount = &s5tRg
+
+var _ListEventDataStoresMaxResultsCount = &sudHH
+
+var _ListImportFailuresMaxResultsCount = &sLWKF
+
+var _ListImportsMaxResultsCount = &sOPiD
+
+var ListInsightsDataDimensionKey = &s0Dho
+var ListInsightsDataDimensionKey_EVENT_ID = &snCo9
+var ListInsightsDataDimensionKey_EVENT_NAME = &sqf94
+var ListInsightsDataDimensionKey_EVENT_SOURCE = &s8INi
+
+var _ListInsightsDataDimensions = &sx11G
+var _ListInsightsDataDimensions_key = &sKFhU
+var _ListInsightsDataDimensions_value = &s0EL5
+
+var _ListInsightsDataDimensionValue = &seHnb
+
+var _ListInsightsDataMaxResultsCount = &sFpMv
+
+var ListInsightsDataType = &s9J8B
+var ListInsightsDataType_INSIGHTS_EVENTS = &syeBL
+
+var _ListQueriesMaxResultsCount = &sC3hx
+
+var _Location = &sL9j0
+
+var _Long = &shAv0
+
+var LookupAttribute = &sQkpD
+var LookupAttribute_AttributeKey = &s7ZAv
+var LookupAttribute_AttributeValue = &sTKj8
+
+var LookupAttributeKey = &sErwH
+var LookupAttributeKey_EVENT_ID = &sy8Vz
+var LookupAttributeKey_EVENT_NAME = &sKCUN
+var LookupAttributeKey_READ_ONLY = &sQ7i4
+var LookupAttributeKey_USERNAME = &slYwL
+var LookupAttributeKey_RESOURCE_TYPE = &sVc3N
+var LookupAttributeKey_RESOURCE_NAME = &sY5qq
+var LookupAttributeKey_EVENT_SOURCE = &s2DHJ
+var LookupAttributeKey_ACCESS_KEY_ID = &sHKHJ
+
+var _LookupAttributesList = &sudXa
+var _LookupAttributesList_member = &sfEoD
+
+var _LookupAttributeValue = &sL8iH
+
+var MaxConcurrentQueriesException = &s0qEm
+var MaxConcurrentQueriesException_Message = &sxaoq
+
+var MaxEventSize = &sNHBi
+var MaxEventSize_Standard = &sRcA1
+var MaxEventSize_Large = &sQ7Gd
+
+var MaximumNumberOfTrailsExceededException = &sGKa8
+var MaximumNumberOfTrailsExceededException_Message = &sk6f3
+
+var _MaxQueryResults = &spfm6
+
+var _MaxResults = &sXYwW
+
+var _NextToken = &sEW8R
+
+var NoManagementAccountSLRExistsException = &sSBNV
+var NoManagementAccountSLRExistsException_Message = &sBcd9
+
+var NotOrganizationManagementAccountException = &saTCM
+var NotOrganizationManagementAccountException_Message = &sXl43
+
+var NotOrganizationMasterAccountException = &shrUT
+var NotOrganizationMasterAccountException_Message = &sVlh5
+
+var OperationNotPermittedException = &sKGPL
+var OperationNotPermittedException_Message = &sv2kJ
+
+var _Operator = &s2kLy
+var _Operator_member = &ssKRy
+
+var _OperatorTargetList = &sDK0o
+var _OperatorTargetList_member = &sRvDj
+
+var _OperatorTargetListMember = &snFqI
+
+var _OperatorValue = &sb0Ej
+
+var OrganizationNotInAllFeaturesModeException = &s8Nrp
+var OrganizationNotInAllFeaturesModeException_Message = &smmiv
+
+var OrganizationsNotInUseException = &saQ3x
+var OrganizationsNotInUseException_Message = &snIbI
+
+var _PaginationToken = &sMfLZ
+
+var PartitionKey = &siDS4
+var PartitionKey_Name = &sSB7R
+var PartitionKey_Type = &snev2
+
+var _PartitionKeyList = &se0w1
+var _PartitionKeyList_member = &sEmUs
+
+var _PartitionKeyName = &sjdnx
+
+var _PartitionKeyType = &siRCB
+
+var _Prompt = &sc24Y
+
+var PublicKey = &snsC8
+var PublicKey_Value = &s6hM4
+var PublicKey_ValidityStartTime = &s0beO
+var PublicKey_ValidityEndTime = &sq0BN
+var PublicKey_Fingerprint = &spFDk
+
+var _PublicKeyList = &sKcy9
+var _PublicKeyList_member = &srTaK
+
+var _Queries = &s7DV8
+var _Queries_member = &ss8o0
+
+var Query = &sQimr
+var Query_QueryId = &sbjKV
+var Query_QueryStatus = &sfSiJ
+var Query_CreationTime = &sO315
+
+var _QueryAlias = &srm92
+
+var QueryIdNotFoundException = &si9iI
+var QueryIdNotFoundException_Message = &saTEc
+
+var _QueryParameter = &s9gnM
+
+var _QueryParameterKey = &ssATS
+
+var _QueryParameters = &sOhIR
+var _QueryParameters_member = &su7eo
+
+var _QueryParameterValue = &sW7bu
+
+var _QueryParameterValues = &sx05i
+var _QueryParameterValues_key = &sTIUT
+var _QueryParameterValues_value = &sZGX8
+
+var _QueryResultColumn = &sPD8Q
+var _QueryResultColumn_key = &sdkN9
+var _QueryResultColumn_value = &sz9rH
+
+var _QueryResultKey = &sD0S1
+
+var _QueryResultRow = &s7ZON
+var _QueryResultRow_member = &smOU1
+
+var _QueryResultRows = &sDI9v
+var _QueryResultRows_member = &szqjl
+
+var _QueryResultValue = &soin1
+
+var _QueryStatement = &srSNF
+
+var QueryStatistics = &sLEY0
+var QueryStatistics_ResultsCount = &sSS1V
+var QueryStatistics_TotalResultsCount = &sUlhu
+var QueryStatistics_BytesScanned = &s76ky
+
+var QueryStatisticsForDescribeQuery = &sK29k
+var QueryStatisticsForDescribeQuery_EventsMatched = &sSwYC
+var QueryStatisticsForDescribeQuery_EventsScanned = &sTjWu
+var QueryStatisticsForDescribeQuery_BytesScanned = &sVvck
+var QueryStatisticsForDescribeQuery_ExecutionTimeInMillis = &sSTBH
+var QueryStatisticsForDescribeQuery_CreationTime = &sFtSA
+
+var QueryStatus = &sycBs
+var QueryStatus_QUEUED = &sK81P
+var QueryStatus_RUNNING = &sb4bk
+var QueryStatus_FINISHED = &su9Zp
+var QueryStatus_FAILED = &s2KFK
+var QueryStatus_CANCELLED = &seyeR
+var QueryStatus_TIMED_OUT = &srZ9E
+
+var ReadWriteType = &stc1U
+var ReadWriteType_ReadOnly = &s9Pu8
+var ReadWriteType_WriteOnly = &sOPEH
+var ReadWriteType_All = &saN9P
+
+var _RefreshId = &sH3Gq
+
+var RefreshSchedule = &s5P4D
+var RefreshSchedule_Frequency = &sTezJ
+var RefreshSchedule_Status = &s771W
+var RefreshSchedule_TimeOfDay = &s6H9I
+
+var RefreshScheduleFrequency = &sYygY
+var RefreshScheduleFrequency_Unit = &sD0lI
+var RefreshScheduleFrequency_Value = &sCzTx
+
+var RefreshScheduleFrequencyUnit = &syaRH
+var RefreshScheduleFrequencyUnit_HOURS = &sRy2v
+var RefreshScheduleFrequencyUnit_DAYS = &sVPoc
+
+var _RefreshScheduleFrequencyValue = &sAcYm
+
+var RefreshScheduleStatus = &sQ2pW
+var RefreshScheduleStatus_ENABLED = &sXQ87
+var RefreshScheduleStatus_DISABLED = &sIAZW
+
+var RequestWidget = &sJ5PW
+var RequestWidget_QueryStatement = &sjPiw
+var RequestWidget_QueryParameters = &s6nMn
+var RequestWidget_ViewProperties = &sfYCv
+
+var _RequestWidgetList = &sddKw
+var _RequestWidgetList_member = &ssGOs
+
+var Resource = &sUqyo
+var Resource_ResourceType = &svKMl
+var Resource_ResourceName = &s5xCS
+
+var _ResourceArn = &sL3Ec
+
+var ResourceARNNotValidException = &sBwkj
+var ResourceARNNotValidException_Message = &siAfb
+
+var _ResourceIdList = &sIKFQ
+var _ResourceIdList_member = &sq6S6
+
+var _ResourceList = &snbaC
+var _ResourceList_member = &sDzJt
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _ResourcePolicy = &sWtiW
+
+var ResourcePolicyNotFoundException = &st8G6
+var ResourcePolicyNotFoundException_Message = &sRUI0
+
+var ResourcePolicyNotValidException = &sjQnI
+var ResourcePolicyNotValidException_Message = &s8ibU
+
+var ResourceTag = &sNQTa
+var ResourceTag_ResourceId = &swynH
+var ResourceTag_TagsList = &sw8YO
+
+var _ResourceTagList = &s4ga3
+var _ResourceTagList_member = &sJsNj
+
+var ResourceTypeNotSupportedException = &szKb5
+var ResourceTypeNotSupportedException_Message = &sPa8L
+
+var _RetentionPeriod = &sHswq
+
+var S3BucketDoesNotExistException = &sFgMP
+var S3BucketDoesNotExistException_Message = &sUPgC
+
+var S3ImportSource = &sThqQ
+var S3ImportSource_S3LocationUri = &sjkZb
+var S3ImportSource_S3BucketRegion = &sz1t4
+var S3ImportSource_S3BucketAccessRoleArn = &saxrK
+
+var _SampleQueryDescription = &smVUK
+
+var _SampleQueryName = &sZnpZ
+
+var _SampleQueryRelevance = &ssz9F
+
+var _SampleQuerySQL = &sByzF
+
+var _SearchSampleQueriesMaxResults = &sm9h2
+
+var _SearchSampleQueriesSearchPhrase = &sLXV0
+
+var SearchSampleQueriesSearchResult = &sEPsf
+var SearchSampleQueriesSearchResult_Name = &sjA39
+var SearchSampleQueriesSearchResult_Description = &stJYJ
+var SearchSampleQueriesSearchResult_SQL = &sIqkh
+var SearchSampleQueriesSearchResult_Relevance = &sfhiZ
+
+var _SearchSampleQueriesSearchResults = &s9npg
+var _SearchSampleQueriesSearchResults_member = &sNrLL
+
+var _SelectorField = &sAyN4
+
+var _SelectorName = &s9dLP
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var _Source = &saOad
+
+var SourceConfig = &sI9rm
+var SourceConfig_ApplyToAllRegions = &sQjnb
+var SourceConfig_AdvancedEventSelectors = &s4SEz
+
+var _SourceEventCategories = &sOhpG
+var _SourceEventCategories_member = &s2VFj
+
+var SourceEventCategory = &syNUK
+var SourceEventCategory_Management = &s8B7l
+var SourceEventCategory_Data = &sCb15
+
+var _String = &sLdlk
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var TagsLimitExceededException = &sX4rt
+var TagsLimitExceededException_Message = &snwdO
+
+var _TagsList = &sorst
+var _TagsList_member = &sDXoN
+
+var _TagValue = &sH8rv
+
+var Template = &sRpiC
+var Template_API_ACTIVITY = &saMtm
+var Template_RESOURCE_ACCESS = &stUPY
+var Template_USER_ACTIONS = &smazL
+
+var _Templates = &sIR59
+var _Templates_member = &sJd4L
+
+var _TerminationProtectionEnabled = &sMvRS
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _TimeOfDay = &sVKTk
+
+var _Timestamps = &stfZq
+var _Timestamps_member = &sFicw
+
+var Trail = &sILKi
+var Trail_Name = &sv4hY
+var Trail_S3BucketName = &s4CfL
+var Trail_S3KeyPrefix = &sxXQw
+var Trail_SnsTopicName = &snTJ6
+var Trail_SnsTopicARN = &s31yy
+var Trail_IncludeGlobalServiceEvents = &ssilE
+var Trail_IsMultiRegionTrail = &sGR3v
+var Trail_HomeRegion = &sNTWg
+var Trail_TrailARN = &sIX6N
+var Trail_LogFileValidationEnabled = &sfo6U
+var Trail_CloudWatchLogsLogGroupArn = &s5uuy
+var Trail_CloudWatchLogsRoleArn = &s7cCD
+var Trail_KmsKeyId = &sTwZC
+var Trail_HasCustomEventSelectors = &sCYuC
+var Trail_HasInsightSelectors = &sc0C0
+var Trail_IsOrganizationTrail = &sYqq3
+var Trail_RecursiveLogging = &szmed
+
+var TrailAlreadyExistsException = &sLVAq
+var TrailAlreadyExistsException_Message = &snp1I
+
+var TrailInfo = &s2nyn
+var TrailInfo_TrailARN = &s5Umh
+var TrailInfo_Name = &siU0L
+var TrailInfo_HomeRegion = &sR03Y
+
+var _TrailList = &snat9
+var _TrailList_member = &sGIaR
+
+var _TrailNameList = &s2F4H
+var _TrailNameList_member = &sGkUs
+
+var TrailNotFoundException = &sBdSf
+var TrailNotFoundException_Message = &shiFg
+
+var TrailNotProvidedException = &selOQ
+var TrailNotProvidedException_Message = &suyNA
+
+var _Trails = &sgww3
+var _Trails_member = &se2yc
+
+var Type = &s3d0L
+var Type_TagContext = &sZybw
+var Type_RequestContext = &sHKCQ
+
+var UnsupportedOperationException = &s1xfn
+var UnsupportedOperationException_Message = &seG7V
+
+var _UUID = &sInXU
+
+var _ViewPropertiesKey = &sYiAc
+
+var _ViewPropertiesMap = &sFiVw
+var _ViewPropertiesMap_key = &sSANT
+var _ViewPropertiesMap_value = &skzXM
+
+var _ViewPropertiesValue = &sjLKf
+
+var Widget = &sZ4w0
+var Widget_QueryAlias = &sOcEo
+var Widget_QueryStatement = &s0dST
+var Widget_QueryParameters = &sizNT
+var Widget_ViewProperties = &sugPB
+
+var _WidgetList = &syGHP
+var _WidgetList_member = &stEKv
+
+var AddTagsRequest = &sWLDu
+var AddTagsRequest_ResourceId = &s4X9U
+var AddTagsRequest_TagsList = &sYLb8
+
+var AddTagsResponse = &sL3Ol
+
+var CancelQueryRequest = &sSlD8
+var CancelQueryRequest_EventDataStore = &sWaGs
+var CancelQueryRequest_QueryId = &sSK6d
+var CancelQueryRequest_EventDataStoreOwnerAccountId = &sVgVV
+
+var CancelQueryResponse = &sIZVb
+var CancelQueryResponse_QueryId = &snzSa
+var CancelQueryResponse_QueryStatus = &sVLwB
+var CancelQueryResponse_EventDataStoreOwnerAccountId = &sbusO
+
+var CreateChannelRequest = &sWkiP
+var CreateChannelRequest_Name = &s5bsP
+var CreateChannelRequest_Source = &srQSe
+var CreateChannelRequest_Destinations = &sR3uu
+var CreateChannelRequest_Tags = &sYduS
+
+var CreateChannelResponse = &sZHE2
+var CreateChannelResponse_ChannelArn = &sXjvm
+var CreateChannelResponse_Name = &stJ9I
+var CreateChannelResponse_Source = &syFdK
+var CreateChannelResponse_Destinations = &sPKWU
+var CreateChannelResponse_Tags = &sX0BS
+
+var CreateDashboardRequest = &saYGQ
+var CreateDashboardRequest_Name = &smNlD
+var CreateDashboardRequest_RefreshSchedule = &srTLZ
+var CreateDashboardRequest_TagsList = &s1tyz
+var CreateDashboardRequest_TerminationProtectionEnabled = &sA28b
+var CreateDashboardRequest_Widgets = &sk9dX
+
+var CreateDashboardResponse = &sAT5h
+var CreateDashboardResponse_DashboardArn = &s1N0q
+var CreateDashboardResponse_Name = &sIDRG
+var CreateDashboardResponse_Type = &sN1gu
+var CreateDashboardResponse_Widgets = &sec9T
+var CreateDashboardResponse_TagsList = &si6Ed
+var CreateDashboardResponse_RefreshSchedule = &s6utP
+var CreateDashboardResponse_TerminationProtectionEnabled = &sBkKu
+
+var CreateEventDataStoreRequest = &sBuIR
+var CreateEventDataStoreRequest_Name = &sA8ej
+var CreateEventDataStoreRequest_AdvancedEventSelectors = &sdIvx
+var CreateEventDataStoreRequest_MultiRegionEnabled = &sWq18
+var CreateEventDataStoreRequest_OrganizationEnabled = &sZQXV
+var CreateEventDataStoreRequest_RetentionPeriod = &sCGth
+var CreateEventDataStoreRequest_TerminationProtectionEnabled = &sbiaB
+var CreateEventDataStoreRequest_TagsList = &sD0Oj
+var CreateEventDataStoreRequest_KmsKeyId = &sFkJv
+var CreateEventDataStoreRequest_StartIngestion = &sKVx0
+var CreateEventDataStoreRequest_BillingMode = &sQiPI
+
+var CreateEventDataStoreResponse = &seBVZ
+var CreateEventDataStoreResponse_EventDataStoreArn = &sFmW4
+var CreateEventDataStoreResponse_Name = &s76h3
+var CreateEventDataStoreResponse_Status = &sEDbn
+var CreateEventDataStoreResponse_AdvancedEventSelectors = &sd5cP
+var CreateEventDataStoreResponse_MultiRegionEnabled = &sHvBD
+var CreateEventDataStoreResponse_OrganizationEnabled = &s6jYg
+var CreateEventDataStoreResponse_RetentionPeriod = &saxaY
+var CreateEventDataStoreResponse_TerminationProtectionEnabled = &sU0s1
+var CreateEventDataStoreResponse_TagsList = &sEVST
+var CreateEventDataStoreResponse_CreatedTimestamp = &sShhN
+var CreateEventDataStoreResponse_UpdatedTimestamp = &sfz9k
+var CreateEventDataStoreResponse_KmsKeyId = &s2w7a
+var CreateEventDataStoreResponse_BillingMode = &stdNN
+
+var CreateTrailRequest = &sScTH
+var CreateTrailRequest_Name = &sePLj
+var CreateTrailRequest_S3BucketName = &srnl0
+var CreateTrailRequest_S3KeyPrefix = &silyU
+var CreateTrailRequest_SnsTopicName = &sB8VP
+var CreateTrailRequest_IncludeGlobalServiceEvents = &s7J7A
+var CreateTrailRequest_IsMultiRegionTrail = &snidu
+var CreateTrailRequest_EnableLogFileValidation = &s3CfN
+var CreateTrailRequest_CloudWatchLogsLogGroupArn = &saort
+var CreateTrailRequest_CloudWatchLogsRoleArn = &sOlai
+var CreateTrailRequest_KmsKeyId = &sw3jI
+var CreateTrailRequest_IsOrganizationTrail = &sNj6r
+var CreateTrailRequest_TagsList = &sJ3DB
+var CreateTrailRequest_RecursiveLogging = &sChqd
+
+var CreateTrailResponse = &sFpi3
+var CreateTrailResponse_Name = &sDWVj
+var CreateTrailResponse_S3BucketName = &sWnga
+var CreateTrailResponse_S3KeyPrefix = &sKNkq
+var CreateTrailResponse_SnsTopicName = &s91Nr
+var CreateTrailResponse_SnsTopicARN = &sf52X
+var CreateTrailResponse_IncludeGlobalServiceEvents = &sbHMm
+var CreateTrailResponse_IsMultiRegionTrail = &sXNSL
+var CreateTrailResponse_TrailARN = &sK7fY
+var CreateTrailResponse_LogFileValidationEnabled = &sDwnX
+var CreateTrailResponse_CloudWatchLogsLogGroupArn = &sgLmp
+var CreateTrailResponse_CloudWatchLogsRoleArn = &sICbk
+var CreateTrailResponse_KmsKeyId = &sSpFm
+var CreateTrailResponse_IsOrganizationTrail = &sdsmr
+var CreateTrailResponse_RecursiveLogging = &sIleY
+
+var DeleteChannelRequest = &sxNKM
+var DeleteChannelRequest_Channel = &sqfKz
+
+var DeleteChannelResponse = &sMw9j
+
+var DeleteDashboardRequest = &sXoUg
+var DeleteDashboardRequest_DashboardId = &spxhC
+
+var DeleteDashboardResponse = &sQ2lP
+
+var DeleteEventDataStoreRequest = &sbz2O
+var DeleteEventDataStoreRequest_EventDataStore = &siwvD
+
+var DeleteEventDataStoreResponse = &sUqSW
+
+var DeleteResourcePolicyRequest = &sgsIJ
+var DeleteResourcePolicyRequest_ResourceArn = &shmXI
+
+var DeleteResourcePolicyResponse = &sgnOp
+
+var DeleteTrailRequest = &saSGu
+var DeleteTrailRequest_Name = &s4Tar
+
+var DeleteTrailResponse = &sSs2K
+
+var DeregisterOrganizationDelegatedAdminRequest = &sgKXW
+var DeregisterOrganizationDelegatedAdminRequest_DelegatedAdminAccountId = &sUkXZ
+
+var DeregisterOrganizationDelegatedAdminResponse = &sr2Zv
+
+var DescribeQueryRequest = &syu1b
+var DescribeQueryRequest_EventDataStore = &sITc0
+var DescribeQueryRequest_QueryId = &sILs7
+var DescribeQueryRequest_QueryAlias = &snvKg
+var DescribeQueryRequest_RefreshId = &sWheM
+var DescribeQueryRequest_EventDataStoreOwnerAccountId = &sDeUJ
+
+var DescribeQueryResponse = &sUMMK
+var DescribeQueryResponse_QueryId = &soElA
+var DescribeQueryResponse_QueryString = &sxhQQ
+var DescribeQueryResponse_QueryStatus = &sATIH
+var DescribeQueryResponse_QueryStatistics = &snCnp
+var DescribeQueryResponse_ErrorMessage = &saReF
+var DescribeQueryResponse_DeliveryS3Uri = &shSdH
+var DescribeQueryResponse_DeliveryStatus = &sJ3D5
+var DescribeQueryResponse_Prompt = &swjtE
+var DescribeQueryResponse_EventDataStoreOwnerAccountId = &sPjRX
+
+var DescribeTrailsRequest = &scq6r
+var DescribeTrailsRequest_trailNameList = &sJAS0
+var DescribeTrailsRequest_includeShadowTrails = &scK11
+
+var DescribeTrailsResponse = &sEHCS
+var DescribeTrailsResponse_trailList = &sO7Xx
+
+var DisableFederationRequest = &sgRp2
+var DisableFederationRequest_EventDataStore = &sBnaP
+
+var DisableFederationResponse = &sgND6
+var DisableFederationResponse_EventDataStoreArn = &sdw91
+var DisableFederationResponse_FederationStatus = &sigkA
+
+var EnableFederationRequest = &sblqL
+var EnableFederationRequest_EventDataStore = &slgde
+var EnableFederationRequest_FederationRoleArn = &sOUxe
+
+var EnableFederationResponse = &sEQjn
+var EnableFederationResponse_EventDataStoreArn = &s3x2m
+var EnableFederationResponse_FederationStatus = &sAsfv
+var EnableFederationResponse_FederationRoleArn = &sVVga
+
+var GenerateQueryRequest = &sSI0P
+var GenerateQueryRequest_EventDataStores = &sgkA2
+var GenerateQueryRequest_Prompt = &s1eHk
+
+var GenerateQueryResponse = &sSxoj
+var GenerateQueryResponse_QueryStatement = &sRj5E
+var GenerateQueryResponse_QueryAlias = &sHscQ
+var GenerateQueryResponse_EventDataStoreOwnerAccountId = &sHhXc
+
+var GetChannelRequest = &s3aIK
+var GetChannelRequest_Channel = &sTIKx
+
+var GetChannelResponse = &szkv4
+var GetChannelResponse_ChannelArn = &s9Pp2
+var GetChannelResponse_Name = &sqouL
+var GetChannelResponse_Source = &sa4vh
+var GetChannelResponse_SourceConfig = &soL03
+var GetChannelResponse_Destinations = &s6NT7
+var GetChannelResponse_IngestionStatus = &sEls9
+
+var GetDashboardRequest = &saH0L
+var GetDashboardRequest_DashboardId = &sshr6
+
+var GetDashboardResponse = &svmNN
+var GetDashboardResponse_DashboardArn = &so6TB
+var GetDashboardResponse_Type = &sFLC1
+var GetDashboardResponse_Status = &sANCI
+var GetDashboardResponse_Widgets = &sVONn
+var GetDashboardResponse_RefreshSchedule = &sZhAU
+var GetDashboardResponse_CreatedTimestamp = &sPSpB
+var GetDashboardResponse_UpdatedTimestamp = &spprc
+var GetDashboardResponse_LastRefreshId = &sSh4P
+var GetDashboardResponse_LastRefreshFailureReason = &sXMX1
+var GetDashboardResponse_TerminationProtectionEnabled = &scRzp
+
+var GetEventConfigurationRequest = &saDgQ
+var GetEventConfigurationRequest_TrailName = &simRF
+var GetEventConfigurationRequest_EventDataStore = &sqsqe
+
+var GetEventConfigurationResponse = &sPvDu
+var GetEventConfigurationResponse_TrailARN = &scaMr
+var GetEventConfigurationResponse_EventDataStoreArn = &sKtio
+var GetEventConfigurationResponse_MaxEventSize = &sMYSO
+var GetEventConfigurationResponse_ContextKeySelectors = &sY4Xe
+var GetEventConfigurationResponse_AggregationConfigurations = &swxgh
+
+var GetEventDataStoreRequest = &s4u5C
+var GetEventDataStoreRequest_EventDataStore = &shzb9
+
+var GetEventDataStoreResponse = &sl2QK
+var GetEventDataStoreResponse_EventDataStoreArn = &sF8Tv
+var GetEventDataStoreResponse_Name = &s86oU
+var GetEventDataStoreResponse_Status = &sbown
+var GetEventDataStoreResponse_AdvancedEventSelectors = &sxs7p
+var GetEventDataStoreResponse_MultiRegionEnabled = &skrBw
+var GetEventDataStoreResponse_OrganizationEnabled = &sEjiF
+var GetEventDataStoreResponse_RetentionPeriod = &sFMLJ
+var GetEventDataStoreResponse_TerminationProtectionEnabled = &s60FC
+var GetEventDataStoreResponse_CreatedTimestamp = &slCfJ
+var GetEventDataStoreResponse_UpdatedTimestamp = &sumDz
+var GetEventDataStoreResponse_KmsKeyId = &sU4BA
+var GetEventDataStoreResponse_BillingMode = &s3xQd
+var GetEventDataStoreResponse_FederationStatus = &saOEB
+var GetEventDataStoreResponse_FederationRoleArn = &shyGE
+var GetEventDataStoreResponse_PartitionKeys = &sNeni
+
+var GetEventSelectorsRequest = &s5Dxw
+var GetEventSelectorsRequest_TrailName = &sfvuw
+
+var GetEventSelectorsResponse = &sBIA4
+var GetEventSelectorsResponse_TrailARN = &s79Zv
+var GetEventSelectorsResponse_EventSelectors = &sdtrM
+var GetEventSelectorsResponse_AdvancedEventSelectors = &s2nFq
+
+var GetImportRequest = &sfhgM
+var GetImportRequest_ImportId = &s4YWg
+
+var GetImportResponse = &sFwQf
+var GetImportResponse_ImportId = &sM2Ui
+var GetImportResponse_Destinations = &sZBaQ
+var GetImportResponse_ImportSource = &sqF1C
+var GetImportResponse_StartEventTime = &sAXye
+var GetImportResponse_EndEventTime = &swq48
+var GetImportResponse_ImportStatus = &suDUs
+var GetImportResponse_CreatedTimestamp = &sPUfQ
+var GetImportResponse_UpdatedTimestamp = &sstOX
+var GetImportResponse_ImportStatistics = &sMJEI
+
+var GetInsightSelectorsRequest = &s29Ag
+var GetInsightSelectorsRequest_TrailName = &sj1yk
+var GetInsightSelectorsRequest_EventDataStore = &s9v91
+
+var GetInsightSelectorsResponse = &s0qvX
+var GetInsightSelectorsResponse_TrailARN = &srQ8m
+var GetInsightSelectorsResponse_InsightSelectors = &sA6tB
+var GetInsightSelectorsResponse_EventDataStoreArn = &ssMYM
+var GetInsightSelectorsResponse_InsightsDestination = &sx5VV
+
+var GetQueryResultsRequest = &s6VIo
+var GetQueryResultsRequest_EventDataStore = &sRbLP
+var GetQueryResultsRequest_QueryId = &s9mAw
+var GetQueryResultsRequest_NextToken = &syda3
+var GetQueryResultsRequest_MaxQueryResults = &sRGr0
+var GetQueryResultsRequest_EventDataStoreOwnerAccountId = &sKTNz
+
+var GetQueryResultsResponse = &sHedQ
+var GetQueryResultsResponse_QueryStatus = &sRRCC
+var GetQueryResultsResponse_QueryStatistics = &sChZV
+var GetQueryResultsResponse_QueryResultRows = &sljee
+var GetQueryResultsResponse_NextToken = &sLPvV
+var GetQueryResultsResponse_ErrorMessage = &sry85
+
+var GetResourcePolicyRequest = &sibBv
+var GetResourcePolicyRequest_ResourceArn = &sscNp
+
+var GetResourcePolicyResponse = &sPhhM
+var GetResourcePolicyResponse_ResourceArn = &sqa0C
+var GetResourcePolicyResponse_ResourcePolicy = &sN3WN
+var GetResourcePolicyResponse_DelegatedAdminResourcePolicy = &sm0Gi
+
+var GetTrailRequest = &sZuB4
+var GetTrailRequest_Name = &ssrMx
+
+var GetTrailResponse = &sSl9N
+var GetTrailResponse_Trail = &swTSN
+
+var GetTrailStatusRequest = &snrXc
+var GetTrailStatusRequest_Name = &shSQ0
+
+var GetTrailStatusResponse = &smjC3
+var GetTrailStatusResponse_IsLogging = &sbiUZ
+var GetTrailStatusResponse_LatestDeliveryError = &sKVqQ
+var GetTrailStatusResponse_LatestNotificationError = &seUc8
+var GetTrailStatusResponse_LatestDeliveryTime = &sACB6
+var GetTrailStatusResponse_LatestNotificationTime = &sSRaC
+var GetTrailStatusResponse_StartLoggingTime = &svHHa
+var GetTrailStatusResponse_StopLoggingTime = &sTld6
+var GetTrailStatusResponse_LatestCloudWatchLogsDeliveryError = &sxpjk
+var GetTrailStatusResponse_LatestCloudWatchLogsDeliveryTime = &sODzK
+var GetTrailStatusResponse_LatestDigestDeliveryTime = &sRvIe
+var GetTrailStatusResponse_LatestDigestDeliveryError = &stLi3
+var GetTrailStatusResponse_LatestDeliveryAttemptTime = &sZSmY
+var GetTrailStatusResponse_LatestNotificationAttemptTime = &s9wxM
+var GetTrailStatusResponse_LatestNotificationAttemptSucceeded = &s6wiH
+var GetTrailStatusResponse_LatestDeliveryAttemptSucceeded = &siAFU
+var GetTrailStatusResponse_TimeLoggingStarted = &snmvp
+var GetTrailStatusResponse_TimeLoggingStopped = &sn4aA
+
+var ListChannelsRequest = &stQWf
+var ListChannelsRequest_MaxResults = &ssb5f
+var ListChannelsRequest_NextToken = &sbaQs
+
+var ListChannelsResponse = &szPjx
+var ListChannelsResponse_Channels = &sBayB
+var ListChannelsResponse_NextToken = &sFW94
+
+var ListDashboardsRequest = &sOizm
+var ListDashboardsRequest_NamePrefix = &sMbeC
+var ListDashboardsRequest_Type = &sVNeE
+var ListDashboardsRequest_NextToken = &sGB0C
+var ListDashboardsRequest_MaxResults = &s175w
+
+var ListDashboardsResponse = &stE2c
+var ListDashboardsResponse_Dashboards = &skDIl
+var ListDashboardsResponse_NextToken = &sIllh
+
+var ListEventDataStoresRequest = &seQT0
+var ListEventDataStoresRequest_NextToken = &sqOav
+var ListEventDataStoresRequest_MaxResults = &sgjr0
+
+var ListEventDataStoresResponse = &sonSc
+var ListEventDataStoresResponse_EventDataStores = &sN8C8
+var ListEventDataStoresResponse_NextToken = &sUB3D
+
+var ListImportFailuresRequest = &sfSys
+var ListImportFailuresRequest_ImportId = &sEEtL
+var ListImportFailuresRequest_MaxResults = &sLGbI
+var ListImportFailuresRequest_NextToken = &shdn0
+
+var ListImportFailuresResponse = &sd5eV
+var ListImportFailuresResponse_Failures = &skH2M
+var ListImportFailuresResponse_NextToken = &sBYI4
+
+var ListImportsRequest = &sUiqF
+var ListImportsRequest_MaxResults = &sdaVv
+var ListImportsRequest_Destination = &s57Dq
+var ListImportsRequest_ImportStatus = &shru4
+var ListImportsRequest_NextToken = &srl1d
+
+var ListImportsResponse = &sIH2f
+var ListImportsResponse_Imports = &s0vma
+var ListImportsResponse_NextToken = &sTiiO
+
+var ListInsightsDataRequest = &sbUNH
+var ListInsightsDataRequest_InsightSource = &smKbu
+var ListInsightsDataRequest_DataType = &sHUjm
+var ListInsightsDataRequest_Dimensions = &scmqB
+var ListInsightsDataRequest_StartTime = &sx63U
+var ListInsightsDataRequest_EndTime = &suszD
+var ListInsightsDataRequest_MaxResults = &s6OcE
+var ListInsightsDataRequest_NextToken = &sl0Lc
+
+var ListInsightsDataResponse = &srv3l
+var ListInsightsDataResponse_Events = &sxram
+var ListInsightsDataResponse_NextToken = &skA5e
+
+var ListInsightsMetricDataRequest = &sKqcu
+var ListInsightsMetricDataRequest_TrailName = &szH2N
+var ListInsightsMetricDataRequest_EventSource = &sGb6z
+var ListInsightsMetricDataRequest_EventName = &si7VM
+var ListInsightsMetricDataRequest_InsightType = &sKGQx
+var ListInsightsMetricDataRequest_ErrorCode = &scFMh
+var ListInsightsMetricDataRequest_StartTime = &sr0SH
+var ListInsightsMetricDataRequest_EndTime = &sgHUu
+var ListInsightsMetricDataRequest_Period = &si4mp
+var ListInsightsMetricDataRequest_DataType = &sNEu7
+var ListInsightsMetricDataRequest_MaxResults = &sb2PO
+var ListInsightsMetricDataRequest_NextToken = &sHCvr
+
+var ListInsightsMetricDataResponse = &sSZym
+var ListInsightsMetricDataResponse_TrailARN = &sQKzP
+var ListInsightsMetricDataResponse_EventSource = &s0dRA
+var ListInsightsMetricDataResponse_EventName = &sdTRq
+var ListInsightsMetricDataResponse_InsightType = &sZmSj
+var ListInsightsMetricDataResponse_ErrorCode = &sRprv
+var ListInsightsMetricDataResponse_Timestamps = &scw4a
+var ListInsightsMetricDataResponse_Values = &s8Wir
+var ListInsightsMetricDataResponse_NextToken = &sNVUB
+
+var ListPublicKeysRequest = &sJrnl
+var ListPublicKeysRequest_StartTime = &ssecU
+var ListPublicKeysRequest_EndTime = &sJs8I
+var ListPublicKeysRequest_NextToken = &shMtK
+
+var ListPublicKeysResponse = &scVdT
+var ListPublicKeysResponse_PublicKeyList = &sVLPw
+var ListPublicKeysResponse_NextToken = &s2pYk
+
+var ListQueriesRequest = &sCIsD
+var ListQueriesRequest_EventDataStore = &sOYZi
+var ListQueriesRequest_NextToken = &s7S7Z
+var ListQueriesRequest_MaxResults = &srjxP
+var ListQueriesRequest_StartTime = &sIWtl
+var ListQueriesRequest_EndTime = &s9MOq
+var ListQueriesRequest_QueryStatus = &sZbiT
+
+var ListQueriesResponse = &sWeib
+var ListQueriesResponse_Queries = &sa5N9
+var ListQueriesResponse_NextToken = &sWzlo
+
+var ListTagsRequest = &spODk
+var ListTagsRequest_ResourceIdList = &s4Nil
+var ListTagsRequest_NextToken = &sfXaP
+
+var ListTagsResponse = &sxbUj
+var ListTagsResponse_ResourceTagList = &sgQv7
+var ListTagsResponse_NextToken = &sRFbF
+
+var ListTrailsRequest = &s0rmE
+var ListTrailsRequest_NextToken = &s8p37
+
+var ListTrailsResponse = &scmcM
+var ListTrailsResponse_Trails = &sWe99
+var ListTrailsResponse_NextToken = &s2vp5
+
+var LookupEventsRequest = &sBj3B
+var LookupEventsRequest_LookupAttributes = &sVETf
+var LookupEventsRequest_StartTime = &sfKUA
+var LookupEventsRequest_EndTime = &sRrpj
+var LookupEventsRequest_EventCategory = &sWMT2
+var LookupEventsRequest_MaxResults = &s76Ht
+var LookupEventsRequest_NextToken = &sPP1I
+
+var LookupEventsResponse = &sVJVJ
+var LookupEventsResponse_Events = &s1kcz
+var LookupEventsResponse_NextToken = &sZhSY
+
+var PutEventConfigurationRequest = &st7gj
+var PutEventConfigurationRequest_TrailName = &sJLAy
+var PutEventConfigurationRequest_EventDataStore = &sr4sS
+var PutEventConfigurationRequest_MaxEventSize = &s4I3U
+var PutEventConfigurationRequest_ContextKeySelectors = &skyFG
+var PutEventConfigurationRequest_AggregationConfigurations = &sdWhK
+
+var PutEventConfigurationResponse = &s5jos
+var PutEventConfigurationResponse_TrailARN = &stYoy
+var PutEventConfigurationResponse_EventDataStoreArn = &sOYZP
+var PutEventConfigurationResponse_MaxEventSize = &srATn
+var PutEventConfigurationResponse_ContextKeySelectors = &s3V7g
+var PutEventConfigurationResponse_AggregationConfigurations = &sonwk
+
+var PutEventSelectorsRequest = &sr8tf
+var PutEventSelectorsRequest_TrailName = &szoJ8
+var PutEventSelectorsRequest_EventSelectors = &smedQ
+var PutEventSelectorsRequest_AdvancedEventSelectors = &sqE9U
+
+var PutEventSelectorsResponse = &sEWSV
+var PutEventSelectorsResponse_TrailARN = &ssH0n
+var PutEventSelectorsResponse_EventSelectors = &s4vbZ
+var PutEventSelectorsResponse_AdvancedEventSelectors = &sjsj6
+
+var PutInsightSelectorsRequest = &sdjlM
+var PutInsightSelectorsRequest_TrailName = &sFXH6
+var PutInsightSelectorsRequest_InsightSelectors = &sGTTk
+var PutInsightSelectorsRequest_EventDataStore = &sUnds
+var PutInsightSelectorsRequest_InsightsDestination = &s2JJL
+
+var PutInsightSelectorsResponse = &sDub7
+var PutInsightSelectorsResponse_TrailARN = &sAHmt
+var PutInsightSelectorsResponse_InsightSelectors = &sxLwB
+var PutInsightSelectorsResponse_EventDataStoreArn = &scJZC
+var PutInsightSelectorsResponse_InsightsDestination = &sVn2M
+
+var PutResourcePolicyRequest = &shSGw
+var PutResourcePolicyRequest_ResourceArn = &sInC0
+var PutResourcePolicyRequest_ResourcePolicy = &s8w9t
+
+var PutResourcePolicyResponse = &sV188
+var PutResourcePolicyResponse_ResourceArn = &sI1am
+var PutResourcePolicyResponse_ResourcePolicy = &sUyVm
+var PutResourcePolicyResponse_DelegatedAdminResourcePolicy = &supW5
+
+var RegisterOrganizationDelegatedAdminRequest = &so2E7
+var RegisterOrganizationDelegatedAdminRequest_MemberAccountId = &smgsx
+
+var RegisterOrganizationDelegatedAdminResponse = &sF84N
+
+var RemoveTagsRequest = &szi64
+var RemoveTagsRequest_ResourceId = &sL7pa
+var RemoveTagsRequest_TagsList = &sUANc
+
+var RemoveTagsResponse = &stgSv
+
+var RestoreEventDataStoreRequest = &sMKCE
+var RestoreEventDataStoreRequest_EventDataStore = &sX3Dt
+
+var RestoreEventDataStoreResponse = &s5rCg
+var RestoreEventDataStoreResponse_EventDataStoreArn = &sGoUZ
+var RestoreEventDataStoreResponse_Name = &sLBkh
+var RestoreEventDataStoreResponse_Status = &sV928
+var RestoreEventDataStoreResponse_AdvancedEventSelectors = &syq4u
+var RestoreEventDataStoreResponse_MultiRegionEnabled = &ss85M
+var RestoreEventDataStoreResponse_OrganizationEnabled = &snXDI
+var RestoreEventDataStoreResponse_RetentionPeriod = &sbIxX
+var RestoreEventDataStoreResponse_TerminationProtectionEnabled = &sM6uV
+var RestoreEventDataStoreResponse_CreatedTimestamp = &s9axf
+var RestoreEventDataStoreResponse_UpdatedTimestamp = &s5uZG
+var RestoreEventDataStoreResponse_KmsKeyId = &sgbhp
+var RestoreEventDataStoreResponse_BillingMode = &sLzbG
+
+var SearchSampleQueriesRequest = &smsn0
+var SearchSampleQueriesRequest_SearchPhrase = &sXWZL
+var SearchSampleQueriesRequest_MaxResults = &sCDXf
+var SearchSampleQueriesRequest_NextToken = &s62kB
+
+var SearchSampleQueriesResponse = &sRsUE
+var SearchSampleQueriesResponse_SearchResults = &sFpJl
+var SearchSampleQueriesResponse_NextToken = &sFz3p
+
+var StartDashboardRefreshRequest = &sbL7n
+var StartDashboardRefreshRequest_DashboardId = &scu6y
+var StartDashboardRefreshRequest_QueryParameterValues = &setAU
+
+var StartDashboardRefreshResponse = &sI20X
+var StartDashboardRefreshResponse_RefreshId = &sFt3D
+
+var StartEventDataStoreIngestionRequest = &sKVSz
+var StartEventDataStoreIngestionRequest_EventDataStore = &sZlE2
+
+var StartEventDataStoreIngestionResponse = &ssv35
+
+var StartImportRequest = &sGWc3
+var StartImportRequest_Destinations = &sdbku
+var StartImportRequest_ImportSource = &scG5s
+var StartImportRequest_StartEventTime = &sWGld
+var StartImportRequest_EndEventTime = &sdJWA
+var StartImportRequest_ImportId = &sCAVC
+
+var StartImportResponse = &snkm8
+var StartImportResponse_ImportId = &sJ2t5
+var StartImportResponse_Destinations = &su4N3
+var StartImportResponse_ImportSource = &sp8Uw
+var StartImportResponse_StartEventTime = &s2Yb7
+var StartImportResponse_EndEventTime = &sPjNA
+var StartImportResponse_ImportStatus = &sTzqf
+var StartImportResponse_CreatedTimestamp = &s4bcZ
+var StartImportResponse_UpdatedTimestamp = &smDtH
+
+var StartLoggingRequest = &scBok
+var StartLoggingRequest_Name = &skm6d
+
+var StartLoggingResponse = &scCSJ
+
+var StartQueryRequest = &sjYnx
+var StartQueryRequest_QueryStatement = &s5HmA
+var StartQueryRequest_DeliveryS3Uri = &sGWbr
+var StartQueryRequest_QueryAlias = &spGNY
+var StartQueryRequest_QueryParameters = &sdaX1
+var StartQueryRequest_EventDataStoreOwnerAccountId = &s7sRD
+
+var StartQueryResponse = &srND3
+var StartQueryResponse_QueryId = &sleVu
+var StartQueryResponse_EventDataStoreOwnerAccountId = &sC7hB
+
+var StopEventDataStoreIngestionRequest = &sIaeA
+var StopEventDataStoreIngestionRequest_EventDataStore = &sEsm0
+
+var StopEventDataStoreIngestionResponse = &s30Rj
+
+var StopImportRequest = &s0bPn
+var StopImportRequest_ImportId = &sbmEV
+
+var StopImportResponse = &sk8xe
+var StopImportResponse_ImportId = &sreNl
+var StopImportResponse_ImportSource = &sMNiW
+var StopImportResponse_Destinations = &s1ZQf
+var StopImportResponse_ImportStatus = &s1LFw
+var StopImportResponse_CreatedTimestamp = &s4O1y
+var StopImportResponse_UpdatedTimestamp = &sbFV9
+var StopImportResponse_StartEventTime = &sezHQ
+var StopImportResponse_EndEventTime = &sR6cq
+var StopImportResponse_ImportStatistics = &sN68K
+
+var StopLoggingRequest = &s5BVe
+var StopLoggingRequest_Name = &sj5RT
+
+var StopLoggingResponse = &seBcq
+
+var UpdateChannelRequest = &s3XIt
+var UpdateChannelRequest_Channel = &sxzqh
+var UpdateChannelRequest_Destinations = &sWDsu
+var UpdateChannelRequest_Name = &sRGbq
+
+var UpdateChannelResponse = &s17Dc
+var UpdateChannelResponse_ChannelArn = &sitxG
+var UpdateChannelResponse_Name = &soedX
+var UpdateChannelResponse_Source = &sfJbE
+var UpdateChannelResponse_Destinations = &sd8Iy
+
+var UpdateDashboardRequest = &sJwdr
+var UpdateDashboardRequest_DashboardId = &sDmTy
+var UpdateDashboardRequest_Widgets = &s77wz
+var UpdateDashboardRequest_RefreshSchedule = &s19wf
+var UpdateDashboardRequest_TerminationProtectionEnabled = &s5U0W
+
+var UpdateDashboardResponse = &sC6th
+var UpdateDashboardResponse_DashboardArn = &shhIo
+var UpdateDashboardResponse_Name = &saQJC
+var UpdateDashboardResponse_Type = &sZmVx
+var UpdateDashboardResponse_Widgets = &s6vNf
+var UpdateDashboardResponse_RefreshSchedule = &sBDJa
+var UpdateDashboardResponse_TerminationProtectionEnabled = &suidt
+var UpdateDashboardResponse_CreatedTimestamp = &sa6Zx
+var UpdateDashboardResponse_UpdatedTimestamp = &s41sX
+
+var UpdateEventDataStoreRequest = &sHlOf
+var UpdateEventDataStoreRequest_EventDataStore = &st7BL
+var UpdateEventDataStoreRequest_Name = &s5Pyb
+var UpdateEventDataStoreRequest_AdvancedEventSelectors = &s5Gv9
+var UpdateEventDataStoreRequest_MultiRegionEnabled = &sFz7R
+var UpdateEventDataStoreRequest_OrganizationEnabled = &sXb0r
+var UpdateEventDataStoreRequest_RetentionPeriod = &sIttp
+var UpdateEventDataStoreRequest_TerminationProtectionEnabled = &s1WfD
+var UpdateEventDataStoreRequest_KmsKeyId = &s2k9k
+var UpdateEventDataStoreRequest_BillingMode = &srvCw
+
+var UpdateEventDataStoreResponse = &sLjjL
+var UpdateEventDataStoreResponse_EventDataStoreArn = &s1imn
+var UpdateEventDataStoreResponse_Name = &sztEF
+var UpdateEventDataStoreResponse_Status = &seQ7m
+var UpdateEventDataStoreResponse_AdvancedEventSelectors = &sLL7S
+var UpdateEventDataStoreResponse_MultiRegionEnabled = &sfYi4
+var UpdateEventDataStoreResponse_OrganizationEnabled = &sz94o
+var UpdateEventDataStoreResponse_RetentionPeriod = &serzQ
+var UpdateEventDataStoreResponse_TerminationProtectionEnabled = &sKXkU
+var UpdateEventDataStoreResponse_CreatedTimestamp = &swqXG
+var UpdateEventDataStoreResponse_UpdatedTimestamp = &ssWxc
+var UpdateEventDataStoreResponse_KmsKeyId = &sTrPe
+var UpdateEventDataStoreResponse_BillingMode = &sgDHJ
+var UpdateEventDataStoreResponse_FederationStatus = &sjtMK
+var UpdateEventDataStoreResponse_FederationRoleArn = &sa10i
+
+var UpdateTrailRequest = &sRcbx
+var UpdateTrailRequest_Name = &sQIq7
+var UpdateTrailRequest_S3BucketName = &sjajY
+var UpdateTrailRequest_S3KeyPrefix = &ss8ua
+var UpdateTrailRequest_SnsTopicName = &sH8NO
+var UpdateTrailRequest_IncludeGlobalServiceEvents = &soQ3m
+var UpdateTrailRequest_IsMultiRegionTrail = &svoGE
+var UpdateTrailRequest_EnableLogFileValidation = &sCiJ2
+var UpdateTrailRequest_CloudWatchLogsLogGroupArn = &swePe
+var UpdateTrailRequest_CloudWatchLogsRoleArn = &sZuVP
+var UpdateTrailRequest_KmsKeyId = &smRWQ
+var UpdateTrailRequest_IsOrganizationTrail = &sfORI
+var UpdateTrailRequest_RecursiveLogging = &ss7qG
+
+var UpdateTrailResponse = &seSuF
+var UpdateTrailResponse_Name = &sTajS
+var UpdateTrailResponse_S3BucketName = &sdjkR
+var UpdateTrailResponse_S3KeyPrefix = &s7Cif
+var UpdateTrailResponse_SnsTopicName = &spiG8
+var UpdateTrailResponse_SnsTopicARN = &s4VwI
+var UpdateTrailResponse_IncludeGlobalServiceEvents = &sdPKB
+var UpdateTrailResponse_IsMultiRegionTrail = &sCNQS
+var UpdateTrailResponse_TrailARN = &sSzTV
+var UpdateTrailResponse_LogFileValidationEnabled = &sLL2o
+var UpdateTrailResponse_CloudWatchLogsLogGroupArn = &siXO1
+var UpdateTrailResponse_CloudWatchLogsRoleArn = &se3TE
+var UpdateTrailResponse_KmsKeyId = &s2hRh
+var UpdateTrailResponse_IsOrganizationTrail = &sDTnc
+var UpdateTrailResponse_RecursiveLogging = &s4UOk
+
+var CloudTrail_20131101 = &smithy.ServiceSchema{Schema: &sFPmF, Version: "2013-11-01"}

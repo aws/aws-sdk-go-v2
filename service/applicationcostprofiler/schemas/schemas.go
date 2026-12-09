@@ -7,434 +7,401 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eDeleteReportDefinition                              smithy.SchemaExtensions
-	eGetReportDefinition                                 smithy.SchemaExtensions
-	eImportApplicationUsage                              smithy.SchemaExtensions
-	eListReportDefinitions                               smithy.SchemaExtensions
-	ePutReportDefinition                                 smithy.SchemaExtensions
-	eUpdateReportDefinition                              smithy.SchemaExtensions
-	e_AWSApplicationCostProfiler                         smithy.SchemaExtensions
-	eAccessDeniedException                               smithy.SchemaExtensions
-	eAccessDeniedException_message                       smithy.SchemaExtensions
-	e_ErrorMessage                                       smithy.SchemaExtensions
-	eFormat                                              smithy.SchemaExtensions
-	eFormat_CSV                                          smithy.SchemaExtensions
-	eFormat_PARQUET                                      smithy.SchemaExtensions
-	e_ImportId                                           smithy.SchemaExtensions
-	e_Integer                                            smithy.SchemaExtensions
-	eInternalServerException                             smithy.SchemaExtensions
-	eInternalServerException_message                     smithy.SchemaExtensions
-	eReportDefinition                                    smithy.SchemaExtensions
-	eReportDefinition_reportId                           smithy.SchemaExtensions
-	eReportDefinition_reportDescription                  smithy.SchemaExtensions
-	eReportDefinition_reportFrequency                    smithy.SchemaExtensions
-	eReportDefinition_format                             smithy.SchemaExtensions
-	eReportDefinition_destinationS3Location              smithy.SchemaExtensions
-	eReportDefinition_createdAt                          smithy.SchemaExtensions
-	eReportDefinition_lastUpdatedAt                      smithy.SchemaExtensions
-	e_ReportDefinitionList                               smithy.SchemaExtensions
-	e_ReportDefinitionList_member                        smithy.SchemaExtensions
-	e_ReportDescription                                  smithy.SchemaExtensions
-	eReportFrequency                                     smithy.SchemaExtensions
-	eReportFrequency_MONTHLY                             smithy.SchemaExtensions
-	eReportFrequency_DAILY                               smithy.SchemaExtensions
-	eReportFrequency_ALL                                 smithy.SchemaExtensions
-	e_ReportId                                           smithy.SchemaExtensions
-	e_S3Bucket                                           smithy.SchemaExtensions
-	eS3BucketRegion                                      smithy.SchemaExtensions
-	eS3BucketRegion_AP_EAST_1                            smithy.SchemaExtensions
-	eS3BucketRegion_ME_SOUTH_1                           smithy.SchemaExtensions
-	eS3BucketRegion_EU_SOUTH_1                           smithy.SchemaExtensions
-	eS3BucketRegion_AF_SOUTH_1                           smithy.SchemaExtensions
-	e_S3Key                                              smithy.SchemaExtensions
-	eS3Location                                          smithy.SchemaExtensions
-	eS3Location_bucket                                   smithy.SchemaExtensions
-	eS3Location_prefix                                   smithy.SchemaExtensions
-	e_S3Prefix                                           smithy.SchemaExtensions
-	eServiceQuotaExceededException                       smithy.SchemaExtensions
-	eServiceQuotaExceededException_message               smithy.SchemaExtensions
-	eSourceS3Location                                    smithy.SchemaExtensions
-	eSourceS3Location_bucket                             smithy.SchemaExtensions
-	eSourceS3Location_key                                smithy.SchemaExtensions
-	eSourceS3Location_region                             smithy.SchemaExtensions
-	eThrottlingException                                 smithy.SchemaExtensions
-	eThrottlingException_message                         smithy.SchemaExtensions
-	e_Timestamp                                          smithy.SchemaExtensions
-	e_Token                                              smithy.SchemaExtensions
-	eValidationException                                 smithy.SchemaExtensions
-	eValidationException_message                         smithy.SchemaExtensions
-	eDeleteReportDefinitionRequest                       smithy.SchemaExtensions
-	eDeleteReportDefinitionRequest_reportId              smithy.SchemaExtensions
-	eDeleteReportDefinitionResult                        smithy.SchemaExtensions
-	eDeleteReportDefinitionResult_reportId               smithy.SchemaExtensions
-	eGetReportDefinitionRequest                          smithy.SchemaExtensions
-	eGetReportDefinitionRequest_reportId                 smithy.SchemaExtensions
-	eGetReportDefinitionResult                           smithy.SchemaExtensions
-	eGetReportDefinitionResult_reportId                  smithy.SchemaExtensions
-	eGetReportDefinitionResult_reportDescription         smithy.SchemaExtensions
-	eGetReportDefinitionResult_reportFrequency           smithy.SchemaExtensions
-	eGetReportDefinitionResult_format                    smithy.SchemaExtensions
-	eGetReportDefinitionResult_destinationS3Location     smithy.SchemaExtensions
-	eGetReportDefinitionResult_createdAt                 smithy.SchemaExtensions
-	eGetReportDefinitionResult_lastUpdated               smithy.SchemaExtensions
-	eImportApplicationUsageRequest                       smithy.SchemaExtensions
-	eImportApplicationUsageRequest_sourceS3Location      smithy.SchemaExtensions
-	eImportApplicationUsageResult                        smithy.SchemaExtensions
-	eImportApplicationUsageResult_importId               smithy.SchemaExtensions
-	eListReportDefinitionsRequest                        smithy.SchemaExtensions
-	eListReportDefinitionsRequest_nextToken              smithy.SchemaExtensions
-	eListReportDefinitionsRequest_maxResults             smithy.SchemaExtensions
-	eListReportDefinitionsResult                         smithy.SchemaExtensions
-	eListReportDefinitionsResult_reportDefinitions       smithy.SchemaExtensions
-	eListReportDefinitionsResult_nextToken               smithy.SchemaExtensions
-	ePutReportDefinitionRequest                          smithy.SchemaExtensions
-	ePutReportDefinitionRequest_reportId                 smithy.SchemaExtensions
-	ePutReportDefinitionRequest_reportDescription        smithy.SchemaExtensions
-	ePutReportDefinitionRequest_reportFrequency          smithy.SchemaExtensions
-	ePutReportDefinitionRequest_format                   smithy.SchemaExtensions
-	ePutReportDefinitionRequest_destinationS3Location    smithy.SchemaExtensions
-	ePutReportDefinitionResult                           smithy.SchemaExtensions
-	ePutReportDefinitionResult_reportId                  smithy.SchemaExtensions
-	eUpdateReportDefinitionRequest                       smithy.SchemaExtensions
-	eUpdateReportDefinitionRequest_reportId              smithy.SchemaExtensions
-	eUpdateReportDefinitionRequest_reportDescription     smithy.SchemaExtensions
-	eUpdateReportDefinitionRequest_reportFrequency       smithy.SchemaExtensions
-	eUpdateReportDefinitionRequest_format                smithy.SchemaExtensions
-	eUpdateReportDefinitionRequest_destinationS3Location smithy.SchemaExtensions
-	eUpdateReportDefinitionResult                        smithy.SchemaExtensions
-	eUpdateReportDefinitionResult_reportId               smithy.SchemaExtensions
+const ns = "com.amazonaws.applicationcostprofiler"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iDeleteReportDefinition        = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "DeleteReportDefinition"}
-	iGetReportDefinition           = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "GetReportDefinition"}
-	iImportApplicationUsage        = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ImportApplicationUsage"}
-	iListReportDefinitions         = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ListReportDefinitions"}
-	iPutReportDefinition           = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "PutReportDefinition"}
-	iUpdateReportDefinition        = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "UpdateReportDefinition"}
-	i_AWSApplicationCostProfiler   = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "AWSApplicationCostProfiler"}
-	iAccessDeniedException         = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "AccessDeniedException"}
-	i_ErrorMessage                 = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ErrorMessage"}
-	iFormat                        = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "Format"}
-	i_ImportId                     = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ImportId"}
-	i_Integer                      = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "Integer"}
-	iInternalServerException       = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "InternalServerException"}
-	iReportDefinition              = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ReportDefinition"}
-	i_ReportDefinitionList         = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ReportDefinitionList"}
-	i_ReportDescription            = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ReportDescription"}
-	iReportFrequency               = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ReportFrequency"}
-	i_ReportId                     = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ReportId"}
-	i_S3Bucket                     = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "S3Bucket"}
-	iS3BucketRegion                = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "S3BucketRegion"}
-	i_S3Key                        = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "S3Key"}
-	iS3Location                    = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "S3Location"}
-	i_S3Prefix                     = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "S3Prefix"}
-	iServiceQuotaExceededException = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ServiceQuotaExceededException"}
-	iSourceS3Location              = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "SourceS3Location"}
-	iThrottlingException           = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ThrottlingException"}
-	i_Timestamp                    = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "Timestamp"}
-	i_Token                        = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "Token"}
-	iValidationException           = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ValidationException"}
-	iDeleteReportDefinitionRequest = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "DeleteReportDefinitionRequest"}
-	iDeleteReportDefinitionResult  = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "DeleteReportDefinitionResult"}
-	iGetReportDefinitionRequest    = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "GetReportDefinitionRequest"}
-	iGetReportDefinitionResult     = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "GetReportDefinitionResult"}
-	iImportApplicationUsageRequest = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ImportApplicationUsageRequest"}
-	iImportApplicationUsageResult  = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ImportApplicationUsageResult"}
-	iListReportDefinitionsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ListReportDefinitionsRequest"}
-	iListReportDefinitionsResult   = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "ListReportDefinitionsResult"}
-	iPutReportDefinitionRequest    = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "PutReportDefinitionRequest"}
-	iPutReportDefinitionResult     = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "PutReportDefinitionResult"}
-	iUpdateReportDefinitionRequest = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "UpdateReportDefinitionRequest"}
-	iUpdateReportDefinitionResult  = smithy.ShapeName{Namespace: "com.amazonaws.applicationcostprofiler", Name: "UpdateReportDefinitionResult"}
-	pUnit                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var egryn,
+	eISy9,
+	eVM6p,
+	eqDli,
+	eBbef,
+	edtlh,
+	evFsi,
+	erhKV, eeVOu,
+	euPT3,
+	eZ5w8, eljLp, ed9TI,
+	eW5cq,
+	eaffA,
+	ew1MU, eFXmQ,
+	eiUvz, eaoOU, ecQMG, ecpZC, e9ONZ, e8ai9, e89fO, etGLg,
+	e0O2m, ezUr4,
+	eS5JB,
+	eJGu5, e1gNW, erbc0, e1qNA,
+	eO798,
+	eQbiU,
+	eBBLl, eTwRB, ezvTS, enYnJ, euDDV,
+	ey6pM,
+	eKK2D, ekNQf, e2HRU,
+	eHwmy,
+	e0a0b, eqpX5,
+	efYRR, efNf4, eykMD, eT4g0,
+	eOkKV, eJb8b,
+	enIVj,
+	eu3R1,
+	eOfYK, eCVAt,
+	eTsjD, e5gtu,
+	erSwP, epgyh,
+	eWkq3, eIEgh,
+	eT1Bl, eshC9, eavSu, eMLvP, eekBX, eO57m, ef9KV, ew78H,
+	eUzCa, e1mWJ,
+	enLCp, ebOaR,
+	eeGyz, eyMpy, ehl2V,
+	e9KKO, eH8dD, eWBnt,
+	eTFRd, eGLzR, eNYVp, eixS7, e6sil, esrdB,
+	e9zzQ, eCRSK,
+	e2S0j, efY10, e8FW5, e4Km5, eSWMv, eXdaP,
+	eYIho, eAtPD smithy.SchemaExtensions
+
+var igryn = n("DeleteReportDefinition")
+var iISy9 = n("GetReportDefinition")
+var iVM6p = n("ImportApplicationUsage")
+var iqDli = n("ListReportDefinitions")
+var iBbef = n("PutReportDefinition")
+var idtlh = n("UpdateReportDefinition")
+var ivFsi = n("AWSApplicationCostProfiler")
+var irhKV = n("AccessDeniedException")
+var iuPT3 = n("ErrorMessage")
+var iZ5w8 = n("Format")
+var iW5cq = n("ImportId")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var iiUvz = n("ReportDefinition")
+var i0O2m = n("ReportDefinitionList")
+var iS5JB = n("ReportDescription")
+var iJGu5 = n("ReportFrequency")
+var iO798 = n("ReportId")
+var iQbiU = n("S3Bucket")
+var iBBLl = n("S3BucketRegion")
+var iy6pM = n("S3Key")
+var iKK2D = n("S3Location")
+var iHwmy = n("S3Prefix")
+var i0a0b = n("ServiceQuotaExceededException")
+var ifYRR = n("SourceS3Location")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iu3R1 = n("Token")
+var iOfYK = n("ValidationException")
+var iTsjD = n("DeleteReportDefinitionRequest")
+var irSwP = n("DeleteReportDefinitionResult")
+var iWkq3 = n("GetReportDefinitionRequest")
+var iT1Bl = n("GetReportDefinitionResult")
+var iUzCa = n("ImportApplicationUsageRequest")
+var inLCp = n("ImportApplicationUsageResult")
+var ieGyz = n("ListReportDefinitionsRequest")
+var i9KKO = n("ListReportDefinitionsResult")
+var iTFRd = n("PutReportDefinitionRequest")
+var i9zzQ = n("PutReportDefinitionResult")
+var i2S0j = n("UpdateReportDefinitionRequest")
+var iYIho = n("UpdateReportDefinitionResult")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/reportDefinition/{reportId}",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/reportDefinition/{reportId}",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/importApplicationUsage",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/reportDefinition",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/reportDefinition",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/reportDefinition/{reportId}",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sFormat_CSV, &sFormat_PARQUET}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mReportDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sReportDefinition_reportId, &sReportDefinition_reportDescription, &sReportDefinition_reportFrequency, &sReportDefinition_format, &sReportDefinition_destinationS3Location, &sReportDefinition_createdAt, &sReportDefinition_lastUpdatedAt}}
-var m_ReportDefinitionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReportDefinitionList_member}}
-var mReportFrequency = smithy.SchemaMembers{List: []*smithy.Schema{&sReportFrequency_MONTHLY, &sReportFrequency_DAILY, &sReportFrequency_ALL}}
-var mS3BucketRegion = smithy.SchemaMembers{List: []*smithy.Schema{&sS3BucketRegion_AP_EAST_1, &sS3BucketRegion_ME_SOUTH_1, &sS3BucketRegion_EU_SOUTH_1, &sS3BucketRegion_AF_SOUTH_1}}
-var mS3Location = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Location_bucket, &sS3Location_prefix}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mSourceS3Location = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceS3Location_bucket, &sSourceS3Location_key, &sSourceS3Location_region}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mDeleteReportDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteReportDefinitionRequest_reportId}}
-var mDeleteReportDefinitionResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteReportDefinitionResult_reportId}}
-var mGetReportDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetReportDefinitionRequest_reportId}}
-var mGetReportDefinitionResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetReportDefinitionResult_reportId, &sGetReportDefinitionResult_reportDescription, &sGetReportDefinitionResult_reportFrequency, &sGetReportDefinitionResult_format, &sGetReportDefinitionResult_destinationS3Location, &sGetReportDefinitionResult_createdAt, &sGetReportDefinitionResult_lastUpdated}}
-var mImportApplicationUsageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sImportApplicationUsageRequest_sourceS3Location}}
-var mImportApplicationUsageResult = smithy.SchemaMembers{List: []*smithy.Schema{&sImportApplicationUsageResult_importId}}
-var mListReportDefinitionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListReportDefinitionsRequest_nextToken, &sListReportDefinitionsRequest_maxResults}}
-var mListReportDefinitionsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListReportDefinitionsResult_reportDefinitions, &sListReportDefinitionsResult_nextToken}}
-var mPutReportDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutReportDefinitionRequest_reportId, &sPutReportDefinitionRequest_reportDescription, &sPutReportDefinitionRequest_reportFrequency, &sPutReportDefinitionRequest_format, &sPutReportDefinitionRequest_destinationS3Location}}
-var mPutReportDefinitionResult = smithy.SchemaMembers{List: []*smithy.Schema{&sPutReportDefinitionResult_reportId}}
-var mUpdateReportDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateReportDefinitionRequest_reportId, &sUpdateReportDefinitionRequest_reportDescription, &sUpdateReportDefinitionRequest_reportFrequency, &sUpdateReportDefinitionRequest_format, &sUpdateReportDefinitionRequest_destinationS3Location}}
-var mUpdateReportDefinitionResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateReportDefinitionResult_reportId}}
+var mrhKV = l(&seVOu)
+var mZ5w8 = l(&sljLp, &sd9TI)
+var mw1MU = l(&sFXmQ)
+var miUvz = l(&saoOU, &scQMG, &scpZC, &s9ONZ, &s8ai9, &s89fO, &stGLg)
+var m0O2m = l(&szUr4)
+var mJGu5 = l(&s1gNW, &srbc0, &s1qNA)
+var mBBLl = l(&sTwRB, &szvTS, &snYnJ, &suDDV)
+var mKK2D = l(&skNQf, &s2HRU)
+var m0a0b = l(&sqpX5)
+var mfYRR = l(&sfNf4, &sykMD, &sT4g0)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt)
+var mTsjD = l(&s5gtu)
+var mrSwP = l(&spgyh)
+var mWkq3 = l(&sIEgh)
+var mT1Bl = l(&sshC9, &savSu, &sMLvP, &sekBX, &sO57m, &sf9KV, &sw78H)
+var mUzCa = l(&s1mWJ)
+var mnLCp = l(&sbOaR)
+var meGyz = l(&syMpy, &shl2V)
+var m9KKO = l(&sH8dD, &sWBnt)
+var mTFRd = l(&sGLzR, &sNYVp, &sixS7, &s6sil, &ssrdB)
+var m9zzQ = l(&sCRSK)
+var m2S0j = l(&sfY10, &s8FW5, &s4Km5, &sSWMv, &sXdaP)
+var mYIho = l(&sAtPD)
 
-var sDeleteReportDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReportDefinition, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eDeleteReportDefinition})
-var sGetReportDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReportDefinition, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetReportDefinition})
-var sImportApplicationUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportApplicationUsage, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eImportApplicationUsage})
-var sListReportDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReportDefinitions, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eListReportDefinitions})
-var sPutReportDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutReportDefinition, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &ePutReportDefinition})
-var sUpdateReportDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReportDefinition, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eUpdateReportDefinition})
-var s_AWSApplicationCostProfiler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSApplicationCostProfiler, Type: smithy.ShapeTypeService, Ext: &e_AWSApplicationCostProfiler})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormat, Members: &mFormat, Type: smithy.ShapeTypeEnum, Ext: &eFormat})
-var sFormat_CSV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CSV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormat_CSV})
-var sFormat_PARQUET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARQUET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormat_PARQUET})
-var s_ImportId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImportId, Type: smithy.ShapeTypeString, Ext: &e_ImportId})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sReportDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportDefinition, Members: &mReportDefinition, Type: smithy.ShapeTypeStructure, Ext: &eReportDefinition})
-var sReportDefinition_reportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportId", ID: &i_ReportId, Type: smithy.ShapeTypeString, Ext: &eReportDefinition_reportId})
-var sReportDefinition_reportDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportDescription", ID: &i_ReportDescription, Type: smithy.ShapeTypeString, Ext: &eReportDefinition_reportDescription})
-var sReportDefinition_reportFrequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportFrequency", ID: &iReportFrequency, Members: &mReportFrequency, Type: smithy.ShapeTypeEnum, Ext: &eReportDefinition_reportFrequency})
-var sReportDefinition_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iFormat, Members: &mFormat, Type: smithy.ShapeTypeEnum, Ext: &eReportDefinition_format})
-var sReportDefinition_destinationS3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationS3Location", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eReportDefinition_destinationS3Location})
-var sReportDefinition_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eReportDefinition_createdAt})
-var sReportDefinition_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eReportDefinition_lastUpdatedAt})
-var s_ReportDefinitionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportDefinitionList, Members: &m_ReportDefinitionList, Type: smithy.ShapeTypeList, Ext: &e_ReportDefinitionList})
-var s_ReportDefinitionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReportDefinition, Members: &mReportDefinition, Type: smithy.ShapeTypeStructure, Ext: &e_ReportDefinitionList_member})
-var s_ReportDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportDescription, Type: smithy.ShapeTypeString, Ext: &e_ReportDescription})
-var sReportFrequency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportFrequency, Members: &mReportFrequency, Type: smithy.ShapeTypeEnum, Ext: &eReportFrequency})
-var sReportFrequency_MONTHLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportFrequency_MONTHLY})
-var sReportFrequency_DAILY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAILY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportFrequency_DAILY})
-var sReportFrequency_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportFrequency_ALL})
-var s_ReportId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportId, Type: smithy.ShapeTypeString, Ext: &e_ReportId})
-var s_S3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &e_S3Bucket})
-var sS3BucketRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3BucketRegion, Members: &mS3BucketRegion, Type: smithy.ShapeTypeEnum, Ext: &eS3BucketRegion})
-var sS3BucketRegion_AP_EAST_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AP_EAST_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3BucketRegion_AP_EAST_1})
-var sS3BucketRegion_ME_SOUTH_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ME_SOUTH_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3BucketRegion_ME_SOUTH_1})
-var sS3BucketRegion_EU_SOUTH_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EU_SOUTH_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3BucketRegion_EU_SOUTH_1})
-var sS3BucketRegion_AF_SOUTH_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AF_SOUTH_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3BucketRegion_AF_SOUTH_1})
-var s_S3Key = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Key, Type: smithy.ShapeTypeString, Ext: &e_S3Key})
-var sS3Location = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eS3Location})
-var sS3Location_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &eS3Location_bucket})
-var sS3Location_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_S3Prefix, Type: smithy.ShapeTypeString, Ext: &eS3Location_prefix})
-var s_S3Prefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Prefix, Type: smithy.ShapeTypeString, Ext: &e_S3Prefix})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sSourceS3Location = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceS3Location, Members: &mSourceS3Location, Type: smithy.ShapeTypeStructure, Ext: &eSourceS3Location})
-var sSourceS3Location_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &eSourceS3Location_bucket})
-var sSourceS3Location_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_S3Key, Type: smithy.ShapeTypeString, Ext: &eSourceS3Location_key})
-var sSourceS3Location_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &iS3BucketRegion, Members: &mS3BucketRegion, Type: smithy.ShapeTypeEnum, Ext: &eSourceS3Location_region})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_Token = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &e_Token})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sDeleteReportDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReportDefinitionRequest, Members: &mDeleteReportDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteReportDefinitionRequest})
-var sDeleteReportDefinitionRequest_reportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportId", ID: &i_ReportId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eDeleteReportDefinitionRequest_reportId})
-var sDeleteReportDefinitionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReportDefinitionResult, Members: &mDeleteReportDefinitionResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteReportDefinitionResult})
-var sDeleteReportDefinitionResult_reportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportId", ID: &i_ReportId, Type: smithy.ShapeTypeString, Ext: &eDeleteReportDefinitionResult_reportId})
-var sGetReportDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReportDefinitionRequest, Members: &mGetReportDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetReportDefinitionRequest})
-var sGetReportDefinitionRequest_reportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportId", ID: &i_ReportId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eGetReportDefinitionRequest_reportId})
-var sGetReportDefinitionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReportDefinitionResult, Members: &mGetReportDefinitionResult, Type: smithy.ShapeTypeStructure, Ext: &eGetReportDefinitionResult})
-var sGetReportDefinitionResult_reportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportId", ID: &i_ReportId, Type: smithy.ShapeTypeString, Ext: &eGetReportDefinitionResult_reportId})
-var sGetReportDefinitionResult_reportDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportDescription", ID: &i_ReportDescription, Type: smithy.ShapeTypeString, Ext: &eGetReportDefinitionResult_reportDescription})
-var sGetReportDefinitionResult_reportFrequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportFrequency", ID: &iReportFrequency, Members: &mReportFrequency, Type: smithy.ShapeTypeEnum, Ext: &eGetReportDefinitionResult_reportFrequency})
-var sGetReportDefinitionResult_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iFormat, Members: &mFormat, Type: smithy.ShapeTypeEnum, Ext: &eGetReportDefinitionResult_format})
-var sGetReportDefinitionResult_destinationS3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationS3Location", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eGetReportDefinitionResult_destinationS3Location})
-var sGetReportDefinitionResult_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetReportDefinitionResult_createdAt})
-var sGetReportDefinitionResult_lastUpdated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdated", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetReportDefinitionResult_lastUpdated})
-var sImportApplicationUsageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportApplicationUsageRequest, Members: &mImportApplicationUsageRequest, Type: smithy.ShapeTypeStructure, Ext: &eImportApplicationUsageRequest})
-var sImportApplicationUsageRequest_sourceS3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceS3Location", ID: &iSourceS3Location, Members: &mSourceS3Location, Type: smithy.ShapeTypeStructure, Ext: &eImportApplicationUsageRequest_sourceS3Location})
-var sImportApplicationUsageResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportApplicationUsageResult, Members: &mImportApplicationUsageResult, Type: smithy.ShapeTypeStructure, Ext: &eImportApplicationUsageResult})
-var sImportApplicationUsageResult_importId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "importId", ID: &i_ImportId, Type: smithy.ShapeTypeString, Ext: &eImportApplicationUsageResult_importId})
-var sListReportDefinitionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReportDefinitionsRequest, Members: &mListReportDefinitionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListReportDefinitionsRequest})
-var sListReportDefinitionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eListReportDefinitionsRequest_nextToken})
-var sListReportDefinitionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_Integer, Traits: &t13, Type: smithy.ShapeTypeInteger, Ext: &eListReportDefinitionsRequest_maxResults})
-var sListReportDefinitionsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReportDefinitionsResult, Members: &mListReportDefinitionsResult, Type: smithy.ShapeTypeStructure, Ext: &eListReportDefinitionsResult})
-var sListReportDefinitionsResult_reportDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportDefinitions", ID: &i_ReportDefinitionList, Members: &m_ReportDefinitionList, Type: smithy.ShapeTypeList, Ext: &eListReportDefinitionsResult_reportDefinitions})
-var sListReportDefinitionsResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListReportDefinitionsResult_nextToken})
-var sPutReportDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutReportDefinitionRequest, Members: &mPutReportDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutReportDefinitionRequest})
-var sPutReportDefinitionRequest_reportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportId", ID: &i_ReportId, Type: smithy.ShapeTypeString, Ext: &ePutReportDefinitionRequest_reportId})
-var sPutReportDefinitionRequest_reportDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportDescription", ID: &i_ReportDescription, Type: smithy.ShapeTypeString, Ext: &ePutReportDefinitionRequest_reportDescription})
-var sPutReportDefinitionRequest_reportFrequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportFrequency", ID: &iReportFrequency, Members: &mReportFrequency, Type: smithy.ShapeTypeEnum, Ext: &ePutReportDefinitionRequest_reportFrequency})
-var sPutReportDefinitionRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iFormat, Members: &mFormat, Type: smithy.ShapeTypeEnum, Ext: &ePutReportDefinitionRequest_format})
-var sPutReportDefinitionRequest_destinationS3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationS3Location", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &ePutReportDefinitionRequest_destinationS3Location})
-var sPutReportDefinitionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutReportDefinitionResult, Members: &mPutReportDefinitionResult, Type: smithy.ShapeTypeStructure, Ext: &ePutReportDefinitionResult})
-var sPutReportDefinitionResult_reportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportId", ID: &i_ReportId, Type: smithy.ShapeTypeString, Ext: &ePutReportDefinitionResult_reportId})
-var sUpdateReportDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReportDefinitionRequest, Members: &mUpdateReportDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateReportDefinitionRequest})
-var sUpdateReportDefinitionRequest_reportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportId", ID: &i_ReportId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eUpdateReportDefinitionRequest_reportId})
-var sUpdateReportDefinitionRequest_reportDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportDescription", ID: &i_ReportDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateReportDefinitionRequest_reportDescription})
-var sUpdateReportDefinitionRequest_reportFrequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportFrequency", ID: &iReportFrequency, Members: &mReportFrequency, Type: smithy.ShapeTypeEnum, Ext: &eUpdateReportDefinitionRequest_reportFrequency})
-var sUpdateReportDefinitionRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iFormat, Members: &mFormat, Type: smithy.ShapeTypeEnum, Ext: &eUpdateReportDefinitionRequest_format})
-var sUpdateReportDefinitionRequest_destinationS3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationS3Location", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eUpdateReportDefinitionRequest_destinationS3Location})
-var sUpdateReportDefinitionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReportDefinitionResult, Members: &mUpdateReportDefinitionResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateReportDefinitionResult})
-var sUpdateReportDefinitionResult_reportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportId", ID: &i_ReportId, Type: smithy.ShapeTypeString, Ext: &eUpdateReportDefinitionResult_reportId})
+var sgryn = s(&igryn, nil, &t1, kO, &egryn)
+var sISy9 = s(&iISy9, nil, &t2, kO, &eISy9)
+var sVM6p = s(&iVM6p, nil, &t3, kO, &eVM6p)
+var sqDli = s(&iqDli, nil, &t4, kO, &eqDli)
+var sBbef = s(&iBbef, nil, &t5, kO, &eBbef)
+var sdtlh = s(&idtlh, nil, &t6, kO, &edtlh)
+var svFsi = s(&ivFsi, nil, nil, kV, &evFsi)
+var srhKV = s(&irhKV, &mrhKV, &t7, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sZ5w8 = s(&iZ5w8, &mZ5w8, nil, ke, &eZ5w8)
+var sljLp = f("CSV", &pUnit, nil, nil, kT, &eljLp)
+var sd9TI = f("PARQUET", &pUnit, nil, nil, kT, &ed9TI)
+var sW5cq = s(&iW5cq, nil, nil, ks, &eW5cq)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t8, kT, &ew1MU)
+var sFXmQ = f("message", &iuPT3, nil, nil, ks, &eFXmQ)
+var siUvz = s(&iiUvz, &miUvz, nil, kT, &eiUvz)
+var saoOU = f("reportId", &iO798, nil, nil, ks, &eaoOU)
+var scQMG = f("reportDescription", &iS5JB, nil, nil, ks, &ecQMG)
+var scpZC = f("reportFrequency", &iJGu5, &mJGu5, nil, ke, &ecpZC)
+var s9ONZ = f("format", &iZ5w8, &mZ5w8, nil, ke, &e9ONZ)
+var s8ai9 = f("destinationS3Location", &iKK2D, &mKK2D, nil, kT, &e8ai9)
+var s89fO = f("createdAt", &inIVj, nil, nil, kt, &e89fO)
+var stGLg = f("lastUpdatedAt", &inIVj, nil, nil, kt, &etGLg)
+var s0O2m = s(&i0O2m, &m0O2m, nil, kL, &e0O2m)
+var szUr4 = f("member", &iiUvz, &miUvz, nil, kT, &ezUr4)
+var sS5JB = s(&iS5JB, nil, nil, ks, &eS5JB)
+var sJGu5 = s(&iJGu5, &mJGu5, nil, ke, &eJGu5)
+var s1gNW = f("MONTHLY", &pUnit, nil, nil, kT, &e1gNW)
+var srbc0 = f("DAILY", &pUnit, nil, nil, kT, &erbc0)
+var s1qNA = f("ALL", &pUnit, nil, nil, kT, &e1qNA)
+var sO798 = s(&iO798, nil, nil, ks, &eO798)
+var sQbiU = s(&iQbiU, nil, nil, ks, &eQbiU)
+var sBBLl = s(&iBBLl, &mBBLl, nil, ke, &eBBLl)
+var sTwRB = f("AP_EAST_1", &pUnit, nil, nil, kT, &eTwRB)
+var szvTS = f("ME_SOUTH_1", &pUnit, nil, nil, kT, &ezvTS)
+var snYnJ = f("EU_SOUTH_1", &pUnit, nil, nil, kT, &enYnJ)
+var suDDV = f("AF_SOUTH_1", &pUnit, nil, nil, kT, &euDDV)
+var sy6pM = s(&iy6pM, nil, nil, ks, &ey6pM)
+var sKK2D = s(&iKK2D, &mKK2D, nil, kT, &eKK2D)
+var skNQf = f("bucket", &iQbiU, nil, nil, ks, &ekNQf)
+var s2HRU = f("prefix", &iHwmy, nil, nil, ks, &e2HRU)
+var sHwmy = s(&iHwmy, nil, nil, ks, &eHwmy)
+var s0a0b = s(&i0a0b, &m0a0b, &t9, kT, &e0a0b)
+var sqpX5 = f("message", &iuPT3, nil, nil, ks, &eqpX5)
+var sfYRR = s(&ifYRR, &mfYRR, nil, kT, &efYRR)
+var sfNf4 = f("bucket", &iQbiU, nil, nil, ks, &efNf4)
+var sykMD = f("key", &iy6pM, nil, nil, ks, &eykMD)
+var sT4g0 = f("region", &iBBLl, &mBBLl, nil, ke, &eT4g0)
+var sOkKV = s(&iOkKV, &mOkKV, &t10, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var sOfYK = s(&iOfYK, &mOfYK, &t11, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
+var sTsjD = s(&iTsjD, &mTsjD, nil, kT, &eTsjD)
+var s5gtu = f("reportId", &iO798, nil, &t12, ks, &e5gtu)
+var srSwP = s(&irSwP, &mrSwP, nil, kT, &erSwP)
+var spgyh = f("reportId", &iO798, nil, nil, ks, &epgyh)
+var sWkq3 = s(&iWkq3, &mWkq3, nil, kT, &eWkq3)
+var sIEgh = f("reportId", &iO798, nil, &t12, ks, &eIEgh)
+var sT1Bl = s(&iT1Bl, &mT1Bl, nil, kT, &eT1Bl)
+var sshC9 = f("reportId", &iO798, nil, nil, ks, &eshC9)
+var savSu = f("reportDescription", &iS5JB, nil, nil, ks, &eavSu)
+var sMLvP = f("reportFrequency", &iJGu5, &mJGu5, nil, ke, &eMLvP)
+var sekBX = f("format", &iZ5w8, &mZ5w8, nil, ke, &eekBX)
+var sO57m = f("destinationS3Location", &iKK2D, &mKK2D, nil, kT, &eO57m)
+var sf9KV = f("createdAt", &inIVj, nil, nil, kt, &ef9KV)
+var sw78H = f("lastUpdated", &inIVj, nil, nil, kt, &ew78H)
+var sUzCa = s(&iUzCa, &mUzCa, nil, kT, &eUzCa)
+var s1mWJ = f("sourceS3Location", &ifYRR, &mfYRR, nil, kT, &e1mWJ)
+var snLCp = s(&inLCp, &mnLCp, nil, kT, &enLCp)
+var sbOaR = f("importId", &iW5cq, nil, nil, ks, &ebOaR)
+var seGyz = s(&ieGyz, &meGyz, nil, kT, &eeGyz)
+var syMpy = f("nextToken", &iu3R1, nil, &t13, ks, &eyMpy)
+var shl2V = f("maxResults", &iaffA, nil, &t14, ki, &ehl2V)
+var s9KKO = s(&i9KKO, &m9KKO, nil, kT, &e9KKO)
+var sH8dD = f("reportDefinitions", &i0O2m, &m0O2m, nil, kL, &eH8dD)
+var sWBnt = f("nextToken", &iu3R1, nil, nil, ks, &eWBnt)
+var sTFRd = s(&iTFRd, &mTFRd, nil, kT, &eTFRd)
+var sGLzR = f("reportId", &iO798, nil, nil, ks, &eGLzR)
+var sNYVp = f("reportDescription", &iS5JB, nil, nil, ks, &eNYVp)
+var sixS7 = f("reportFrequency", &iJGu5, &mJGu5, nil, ke, &eixS7)
+var s6sil = f("format", &iZ5w8, &mZ5w8, nil, ke, &e6sil)
+var ssrdB = f("destinationS3Location", &iKK2D, &mKK2D, nil, kT, &esrdB)
+var s9zzQ = s(&i9zzQ, &m9zzQ, nil, kT, &e9zzQ)
+var sCRSK = f("reportId", &iO798, nil, nil, ks, &eCRSK)
+var s2S0j = s(&i2S0j, &m2S0j, nil, kT, &e2S0j)
+var sfY10 = f("reportId", &iO798, nil, &t12, ks, &efY10)
+var s8FW5 = f("reportDescription", &iS5JB, nil, nil, ks, &e8FW5)
+var s4Km5 = f("reportFrequency", &iJGu5, &mJGu5, nil, ke, &e4Km5)
+var sSWMv = f("format", &iZ5w8, &mZ5w8, nil, ke, &eSWMv)
+var sXdaP = f("destinationS3Location", &iKK2D, &mKK2D, nil, kT, &eXdaP)
+var sYIho = s(&iYIho, &mYIho, nil, kT, &eYIho)
+var sAtPD = f("reportId", &iO798, nil, nil, ks, &eAtPD)
 
-var DeleteReportDefinition = &sDeleteReportDefinition
+var DeleteReportDefinition = &sgryn
 
-var GetReportDefinition = &sGetReportDefinition
+var GetReportDefinition = &sISy9
 
-var ImportApplicationUsage = &sImportApplicationUsage
+var ImportApplicationUsage = &sVM6p
 
-var ListReportDefinitions = &sListReportDefinitions
+var ListReportDefinitions = &sqDli
 
-var PutReportDefinition = &sPutReportDefinition
+var PutReportDefinition = &sBbef
 
-var UpdateReportDefinition = &sUpdateReportDefinition
+var UpdateReportDefinition = &sdtlh
 
-var _AWSApplicationCostProfiler = &s_AWSApplicationCostProfiler
+var _AWSApplicationCostProfiler = &svFsi
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var _ErrorMessage = &s_ErrorMessage
+var _ErrorMessage = &suPT3
 
-var Format = &sFormat
-var Format_CSV = &sFormat_CSV
-var Format_PARQUET = &sFormat_PARQUET
+var Format = &sZ5w8
+var Format_CSV = &sljLp
+var Format_PARQUET = &sd9TI
 
-var _ImportId = &s_ImportId
+var _ImportId = &sW5cq
 
-var _Integer = &s_Integer
+var _Integer = &saffA
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
 
-var ReportDefinition = &sReportDefinition
-var ReportDefinition_reportId = &sReportDefinition_reportId
-var ReportDefinition_reportDescription = &sReportDefinition_reportDescription
-var ReportDefinition_reportFrequency = &sReportDefinition_reportFrequency
-var ReportDefinition_format = &sReportDefinition_format
-var ReportDefinition_destinationS3Location = &sReportDefinition_destinationS3Location
-var ReportDefinition_createdAt = &sReportDefinition_createdAt
-var ReportDefinition_lastUpdatedAt = &sReportDefinition_lastUpdatedAt
+var ReportDefinition = &siUvz
+var ReportDefinition_reportId = &saoOU
+var ReportDefinition_reportDescription = &scQMG
+var ReportDefinition_reportFrequency = &scpZC
+var ReportDefinition_format = &s9ONZ
+var ReportDefinition_destinationS3Location = &s8ai9
+var ReportDefinition_createdAt = &s89fO
+var ReportDefinition_lastUpdatedAt = &stGLg
 
-var _ReportDefinitionList = &s_ReportDefinitionList
-var _ReportDefinitionList_member = &s_ReportDefinitionList_member
+var _ReportDefinitionList = &s0O2m
+var _ReportDefinitionList_member = &szUr4
 
-var _ReportDescription = &s_ReportDescription
+var _ReportDescription = &sS5JB
 
-var ReportFrequency = &sReportFrequency
-var ReportFrequency_MONTHLY = &sReportFrequency_MONTHLY
-var ReportFrequency_DAILY = &sReportFrequency_DAILY
-var ReportFrequency_ALL = &sReportFrequency_ALL
+var ReportFrequency = &sJGu5
+var ReportFrequency_MONTHLY = &s1gNW
+var ReportFrequency_DAILY = &srbc0
+var ReportFrequency_ALL = &s1qNA
 
-var _ReportId = &s_ReportId
+var _ReportId = &sO798
 
-var _S3Bucket = &s_S3Bucket
+var _S3Bucket = &sQbiU
 
-var S3BucketRegion = &sS3BucketRegion
-var S3BucketRegion_AP_EAST_1 = &sS3BucketRegion_AP_EAST_1
-var S3BucketRegion_ME_SOUTH_1 = &sS3BucketRegion_ME_SOUTH_1
-var S3BucketRegion_EU_SOUTH_1 = &sS3BucketRegion_EU_SOUTH_1
-var S3BucketRegion_AF_SOUTH_1 = &sS3BucketRegion_AF_SOUTH_1
+var S3BucketRegion = &sBBLl
+var S3BucketRegion_AP_EAST_1 = &sTwRB
+var S3BucketRegion_ME_SOUTH_1 = &szvTS
+var S3BucketRegion_EU_SOUTH_1 = &snYnJ
+var S3BucketRegion_AF_SOUTH_1 = &suDDV
 
-var _S3Key = &s_S3Key
+var _S3Key = &sy6pM
 
-var S3Location = &sS3Location
-var S3Location_bucket = &sS3Location_bucket
-var S3Location_prefix = &sS3Location_prefix
+var S3Location = &sKK2D
+var S3Location_bucket = &skNQf
+var S3Location_prefix = &s2HRU
 
-var _S3Prefix = &s_S3Prefix
+var _S3Prefix = &sHwmy
 
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
 
-var SourceS3Location = &sSourceS3Location
-var SourceS3Location_bucket = &sSourceS3Location_bucket
-var SourceS3Location_key = &sSourceS3Location_key
-var SourceS3Location_region = &sSourceS3Location_region
+var SourceS3Location = &sfYRR
+var SourceS3Location_bucket = &sfNf4
+var SourceS3Location_key = &sykMD
+var SourceS3Location_region = &sT4g0
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
 
-var _Timestamp = &s_Timestamp
+var _Timestamp = &snIVj
 
-var _Token = &s_Token
+var _Token = &su3R1
 
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
 
-var DeleteReportDefinitionRequest = &sDeleteReportDefinitionRequest
-var DeleteReportDefinitionRequest_reportId = &sDeleteReportDefinitionRequest_reportId
+var DeleteReportDefinitionRequest = &sTsjD
+var DeleteReportDefinitionRequest_reportId = &s5gtu
 
-var DeleteReportDefinitionResult = &sDeleteReportDefinitionResult
-var DeleteReportDefinitionResult_reportId = &sDeleteReportDefinitionResult_reportId
+var DeleteReportDefinitionResult = &srSwP
+var DeleteReportDefinitionResult_reportId = &spgyh
 
-var GetReportDefinitionRequest = &sGetReportDefinitionRequest
-var GetReportDefinitionRequest_reportId = &sGetReportDefinitionRequest_reportId
+var GetReportDefinitionRequest = &sWkq3
+var GetReportDefinitionRequest_reportId = &sIEgh
 
-var GetReportDefinitionResult = &sGetReportDefinitionResult
-var GetReportDefinitionResult_reportId = &sGetReportDefinitionResult_reportId
-var GetReportDefinitionResult_reportDescription = &sGetReportDefinitionResult_reportDescription
-var GetReportDefinitionResult_reportFrequency = &sGetReportDefinitionResult_reportFrequency
-var GetReportDefinitionResult_format = &sGetReportDefinitionResult_format
-var GetReportDefinitionResult_destinationS3Location = &sGetReportDefinitionResult_destinationS3Location
-var GetReportDefinitionResult_createdAt = &sGetReportDefinitionResult_createdAt
-var GetReportDefinitionResult_lastUpdated = &sGetReportDefinitionResult_lastUpdated
+var GetReportDefinitionResult = &sT1Bl
+var GetReportDefinitionResult_reportId = &sshC9
+var GetReportDefinitionResult_reportDescription = &savSu
+var GetReportDefinitionResult_reportFrequency = &sMLvP
+var GetReportDefinitionResult_format = &sekBX
+var GetReportDefinitionResult_destinationS3Location = &sO57m
+var GetReportDefinitionResult_createdAt = &sf9KV
+var GetReportDefinitionResult_lastUpdated = &sw78H
 
-var ImportApplicationUsageRequest = &sImportApplicationUsageRequest
-var ImportApplicationUsageRequest_sourceS3Location = &sImportApplicationUsageRequest_sourceS3Location
+var ImportApplicationUsageRequest = &sUzCa
+var ImportApplicationUsageRequest_sourceS3Location = &s1mWJ
 
-var ImportApplicationUsageResult = &sImportApplicationUsageResult
-var ImportApplicationUsageResult_importId = &sImportApplicationUsageResult_importId
+var ImportApplicationUsageResult = &snLCp
+var ImportApplicationUsageResult_importId = &sbOaR
 
-var ListReportDefinitionsRequest = &sListReportDefinitionsRequest
-var ListReportDefinitionsRequest_nextToken = &sListReportDefinitionsRequest_nextToken
-var ListReportDefinitionsRequest_maxResults = &sListReportDefinitionsRequest_maxResults
+var ListReportDefinitionsRequest = &seGyz
+var ListReportDefinitionsRequest_nextToken = &syMpy
+var ListReportDefinitionsRequest_maxResults = &shl2V
 
-var ListReportDefinitionsResult = &sListReportDefinitionsResult
-var ListReportDefinitionsResult_reportDefinitions = &sListReportDefinitionsResult_reportDefinitions
-var ListReportDefinitionsResult_nextToken = &sListReportDefinitionsResult_nextToken
+var ListReportDefinitionsResult = &s9KKO
+var ListReportDefinitionsResult_reportDefinitions = &sH8dD
+var ListReportDefinitionsResult_nextToken = &sWBnt
 
-var PutReportDefinitionRequest = &sPutReportDefinitionRequest
-var PutReportDefinitionRequest_reportId = &sPutReportDefinitionRequest_reportId
-var PutReportDefinitionRequest_reportDescription = &sPutReportDefinitionRequest_reportDescription
-var PutReportDefinitionRequest_reportFrequency = &sPutReportDefinitionRequest_reportFrequency
-var PutReportDefinitionRequest_format = &sPutReportDefinitionRequest_format
-var PutReportDefinitionRequest_destinationS3Location = &sPutReportDefinitionRequest_destinationS3Location
+var PutReportDefinitionRequest = &sTFRd
+var PutReportDefinitionRequest_reportId = &sGLzR
+var PutReportDefinitionRequest_reportDescription = &sNYVp
+var PutReportDefinitionRequest_reportFrequency = &sixS7
+var PutReportDefinitionRequest_format = &s6sil
+var PutReportDefinitionRequest_destinationS3Location = &ssrdB
 
-var PutReportDefinitionResult = &sPutReportDefinitionResult
-var PutReportDefinitionResult_reportId = &sPutReportDefinitionResult_reportId
+var PutReportDefinitionResult = &s9zzQ
+var PutReportDefinitionResult_reportId = &sCRSK
 
-var UpdateReportDefinitionRequest = &sUpdateReportDefinitionRequest
-var UpdateReportDefinitionRequest_reportId = &sUpdateReportDefinitionRequest_reportId
-var UpdateReportDefinitionRequest_reportDescription = &sUpdateReportDefinitionRequest_reportDescription
-var UpdateReportDefinitionRequest_reportFrequency = &sUpdateReportDefinitionRequest_reportFrequency
-var UpdateReportDefinitionRequest_format = &sUpdateReportDefinitionRequest_format
-var UpdateReportDefinitionRequest_destinationS3Location = &sUpdateReportDefinitionRequest_destinationS3Location
+var UpdateReportDefinitionRequest = &s2S0j
+var UpdateReportDefinitionRequest_reportId = &sfY10
+var UpdateReportDefinitionRequest_reportDescription = &s8FW5
+var UpdateReportDefinitionRequest_reportFrequency = &s4Km5
+var UpdateReportDefinitionRequest_format = &sSWMv
+var UpdateReportDefinitionRequest_destinationS3Location = &sXdaP
 
-var UpdateReportDefinitionResult = &sUpdateReportDefinitionResult
-var UpdateReportDefinitionResult_reportId = &sUpdateReportDefinitionResult_reportId
+var UpdateReportDefinitionResult = &sYIho
+var UpdateReportDefinitionResult_reportId = &sAtPD
 
-var AWSApplicationCostProfiler = &smithy.ServiceSchema{Schema: &s_AWSApplicationCostProfiler, Version: "2020-09-10"}
+var AWSApplicationCostProfiler = &smithy.ServiceSchema{Schema: &svFsi, Version: "2020-09-10"}

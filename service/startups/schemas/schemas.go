@@ -7,259 +7,244 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetSpendSummary                                      smithy.SchemaExtensions
-	e_Startups                                            smithy.SchemaExtensions
-	eAccessDeniedException                                smithy.SchemaExtensions
-	eAccessDeniedException_message                        smithy.SchemaExtensions
-	e_CurrencyAmount                                      smithy.SchemaExtensions
-	eCurrencyUnit                                         smithy.SchemaExtensions
-	eCurrencyUnit_USD                                     smithy.SchemaExtensions
-	eInternalServerException                              smithy.SchemaExtensions
-	eInternalServerException_message                      smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds            smithy.SchemaExtensions
-	e_Iso8601Date                                         smithy.SchemaExtensions
-	eSpendSummaryCost                                     smithy.SchemaExtensions
-	eSpendSummaryCost_result                              smithy.SchemaExtensions
-	eSpendSummaryCost_error                               smithy.SchemaExtensions
-	e_SpendSummaryCostBreakdown                           smithy.SchemaExtensions
-	e_SpendSummaryCostBreakdown_member                    smithy.SchemaExtensions
-	eSpendSummaryCostBreakdownEntry                       smithy.SchemaExtensions
-	eSpendSummaryCostBreakdownEntry_start                 smithy.SchemaExtensions
-	eSpendSummaryCostBreakdownEntry_end                   smithy.SchemaExtensions
-	eSpendSummaryCostBreakdownEntry_services              smithy.SchemaExtensions
-	e_SpendSummaryCostBreakdownServices                   smithy.SchemaExtensions
-	e_SpendSummaryCostBreakdownServices_key               smithy.SchemaExtensions
-	e_SpendSummaryCostBreakdownServices_value             smithy.SchemaExtensions
-	eSpendSummaryCostResult                               smithy.SchemaExtensions
-	eSpendSummaryCostResult_lastMonth                     smithy.SchemaExtensions
-	eSpendSummaryCostResult_lastThirtyDayAverage          smithy.SchemaExtensions
-	eSpendSummaryCostResult_lastThirtyDayServiceBreakdown smithy.SchemaExtensions
-	eSpendSummaryCostResult_monthToDate                   smithy.SchemaExtensions
-	eSpendSummaryCostResult_weeklyBreakdown               smithy.SchemaExtensions
-	eSpendSummaryCredits                                  smithy.SchemaExtensions
-	eSpendSummaryCredits_result                           smithy.SchemaExtensions
-	eSpendSummaryCredits_error                            smithy.SchemaExtensions
-	eSpendSummaryCreditsResult                            smithy.SchemaExtensions
-	eSpendSummaryCreditsResult_balance                    smithy.SchemaExtensions
-	eSpendSummaryCreditsResult_estimatedExhaustionDate    smithy.SchemaExtensions
-	eSpendSummaryError                                    smithy.SchemaExtensions
-	eSpendSummaryError_code                               smithy.SchemaExtensions
-	eSpendSummaryError_message                            smithy.SchemaExtensions
-	eSpendSummaryErrorCode                                smithy.SchemaExtensions
-	eSpendSummaryErrorCode_ACCESS_DENIED                  smithy.SchemaExtensions
-	eSpendSummaryErrorCode_DATA_UNAVAILABLE               smithy.SchemaExtensions
-	eSpendSummaryErrorCode_INTERNAL_ERROR                 smithy.SchemaExtensions
-	eSpendSummaryErrorCode_THROTTLED                      smithy.SchemaExtensions
-	e_SpendSummaryErrorMessage                            smithy.SchemaExtensions
-	eSpendSummaryForecast                                 smithy.SchemaExtensions
-	eSpendSummaryForecast_result                          smithy.SchemaExtensions
-	eSpendSummaryForecast_error                           smithy.SchemaExtensions
-	eSpendSummaryForecastResult                           smithy.SchemaExtensions
-	eSpendSummaryForecastResult_currentMonth              smithy.SchemaExtensions
-	eSpendSummaryForecastResult_nextMonth                 smithy.SchemaExtensions
-	e_SpendSummaryServiceName                             smithy.SchemaExtensions
-	eThrottlingException                                  smithy.SchemaExtensions
-	eThrottlingException_message                          smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                smithy.SchemaExtensions
-	eGetSpendSummaryOutput                                smithy.SchemaExtensions
-	eGetSpendSummaryOutput_currencyUnit                   smithy.SchemaExtensions
-	eGetSpendSummaryOutput_asOfDate                       smithy.SchemaExtensions
-	eGetSpendSummaryOutput_credits                        smithy.SchemaExtensions
-	eGetSpendSummaryOutput_cost                           smithy.SchemaExtensions
-	eGetSpendSummaryOutput_forecast                       smithy.SchemaExtensions
+const ns = "com.amazonaws.startups"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iGetSpendSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "GetSpendSummary"}
-	i_Startups                          = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "Startups"}
-	iAccessDeniedException              = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "AccessDeniedException"}
-	i_CurrencyAmount                    = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "CurrencyAmount"}
-	iCurrencyUnit                       = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "CurrencyUnit"}
-	iInternalServerException            = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "InternalServerException"}
-	i_Iso8601Date                       = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "Iso8601Date"}
-	iSpendSummaryCost                   = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "SpendSummaryCost"}
-	i_SpendSummaryCostBreakdown         = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "SpendSummaryCostBreakdown"}
-	iSpendSummaryCostBreakdownEntry     = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "SpendSummaryCostBreakdownEntry"}
-	i_SpendSummaryCostBreakdownServices = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "SpendSummaryCostBreakdownServices"}
-	iSpendSummaryCostResult             = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "SpendSummaryCostResult"}
-	iSpendSummaryCredits                = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "SpendSummaryCredits"}
-	iSpendSummaryCreditsResult          = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "SpendSummaryCreditsResult"}
-	iSpendSummaryError                  = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "SpendSummaryError"}
-	iSpendSummaryErrorCode              = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "SpendSummaryErrorCode"}
-	i_SpendSummaryErrorMessage          = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "SpendSummaryErrorMessage"}
-	iSpendSummaryForecast               = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "SpendSummaryForecast"}
-	iSpendSummaryForecastResult         = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "SpendSummaryForecastResult"}
-	i_SpendSummaryServiceName           = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "SpendSummaryServiceName"}
-	iThrottlingException                = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "ThrottlingException"}
-	iGetSpendSummaryOutput              = smithy.ShapeName{Namespace: "com.amazonaws.startups", Name: "GetSpendSummaryOutput"}
-	pString                             = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pInteger                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mCurrencyUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sCurrencyUnit_USD}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var mSpendSummaryCost = smithy.SchemaMembers{List: []*smithy.Schema{&sSpendSummaryCost_result, &sSpendSummaryCost_error}}
-var m_SpendSummaryCostBreakdown = smithy.SchemaMembers{List: []*smithy.Schema{&s_SpendSummaryCostBreakdown_member}}
-var mSpendSummaryCostBreakdownEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sSpendSummaryCostBreakdownEntry_start, &sSpendSummaryCostBreakdownEntry_end, &sSpendSummaryCostBreakdownEntry_services}}
-var m_SpendSummaryCostBreakdownServices = smithy.SchemaMembers{List: []*smithy.Schema{&s_SpendSummaryCostBreakdownServices_key, &s_SpendSummaryCostBreakdownServices_value}}
-var mSpendSummaryCostResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSpendSummaryCostResult_lastMonth, &sSpendSummaryCostResult_lastThirtyDayAverage, &sSpendSummaryCostResult_lastThirtyDayServiceBreakdown, &sSpendSummaryCostResult_monthToDate, &sSpendSummaryCostResult_weeklyBreakdown}}
-var mSpendSummaryCredits = smithy.SchemaMembers{List: []*smithy.Schema{&sSpendSummaryCredits_result, &sSpendSummaryCredits_error}}
-var mSpendSummaryCreditsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSpendSummaryCreditsResult_balance, &sSpendSummaryCreditsResult_estimatedExhaustionDate}}
-var mSpendSummaryError = smithy.SchemaMembers{List: []*smithy.Schema{&sSpendSummaryError_code, &sSpendSummaryError_message}}
-var mSpendSummaryErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sSpendSummaryErrorCode_ACCESS_DENIED, &sSpendSummaryErrorCode_DATA_UNAVAILABLE, &sSpendSummaryErrorCode_INTERNAL_ERROR, &sSpendSummaryErrorCode_THROTTLED}}
-var mSpendSummaryForecast = smithy.SchemaMembers{List: []*smithy.Schema{&sSpendSummaryForecast_result, &sSpendSummaryForecast_error}}
-var mSpendSummaryForecastResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSpendSummaryForecastResult_currentMonth, &sSpendSummaryForecastResult_nextMonth}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_retryAfterSeconds}}
-var mGetSpendSummaryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSpendSummaryOutput_currencyUnit, &sGetSpendSummaryOutput_asOfDate, &sGetSpendSummaryOutput_credits, &sGetSpendSummaryOutput_cost, &sGetSpendSummaryOutput_forecast}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var sGetSpendSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpendSummary, Type: smithy.ShapeTypeOperation, Ext: &eGetSpendSummary})
-var s_Startups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Startups, Type: smithy.ShapeTypeService, Ext: &e_Startups})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_CurrencyAmount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &e_CurrencyAmount})
-var sCurrencyUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCurrencyUnit, Members: &mCurrencyUnit, Type: smithy.ShapeTypeEnum, Ext: &eCurrencyUnit})
-var sCurrencyUnit_USD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyUnit_USD})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var s_Iso8601Date = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Iso8601Date, Type: smithy.ShapeTypeString, Ext: &e_Iso8601Date})
-var sSpendSummaryCost = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpendSummaryCost, Members: &mSpendSummaryCost, Type: smithy.ShapeTypeUnion, Ext: &eSpendSummaryCost})
-var sSpendSummaryCost_result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "result", ID: &iSpendSummaryCostResult, Members: &mSpendSummaryCostResult, Type: smithy.ShapeTypeStructure, Ext: &eSpendSummaryCost_result})
-var sSpendSummaryCost_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &iSpendSummaryError, Members: &mSpendSummaryError, Type: smithy.ShapeTypeStructure, Ext: &eSpendSummaryCost_error})
-var s_SpendSummaryCostBreakdown = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpendSummaryCostBreakdown, Members: &m_SpendSummaryCostBreakdown, Type: smithy.ShapeTypeList, Ext: &e_SpendSummaryCostBreakdown})
-var s_SpendSummaryCostBreakdown_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSpendSummaryCostBreakdownEntry, Members: &mSpendSummaryCostBreakdownEntry, Type: smithy.ShapeTypeStructure, Ext: &e_SpendSummaryCostBreakdown_member})
-var sSpendSummaryCostBreakdownEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpendSummaryCostBreakdownEntry, Members: &mSpendSummaryCostBreakdownEntry, Type: smithy.ShapeTypeStructure, Ext: &eSpendSummaryCostBreakdownEntry})
-var sSpendSummaryCostBreakdownEntry_start = smithy.NewStaticSchema(smithy.StaticSchema{Member: "start", ID: &i_Iso8601Date, Type: smithy.ShapeTypeString, Ext: &eSpendSummaryCostBreakdownEntry_start})
-var sSpendSummaryCostBreakdownEntry_end = smithy.NewStaticSchema(smithy.StaticSchema{Member: "end", ID: &i_Iso8601Date, Type: smithy.ShapeTypeString, Ext: &eSpendSummaryCostBreakdownEntry_end})
-var sSpendSummaryCostBreakdownEntry_services = smithy.NewStaticSchema(smithy.StaticSchema{Member: "services", ID: &i_SpendSummaryCostBreakdownServices, Members: &m_SpendSummaryCostBreakdownServices, Type: smithy.ShapeTypeMap, Ext: &eSpendSummaryCostBreakdownEntry_services})
-var s_SpendSummaryCostBreakdownServices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpendSummaryCostBreakdownServices, Members: &m_SpendSummaryCostBreakdownServices, Type: smithy.ShapeTypeMap, Ext: &e_SpendSummaryCostBreakdownServices})
-var s_SpendSummaryCostBreakdownServices_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_SpendSummaryServiceName, Type: smithy.ShapeTypeString, Ext: &e_SpendSummaryCostBreakdownServices_key})
-var s_SpendSummaryCostBreakdownServices_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &e_SpendSummaryCostBreakdownServices_value})
-var sSpendSummaryCostResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpendSummaryCostResult, Members: &mSpendSummaryCostResult, Type: smithy.ShapeTypeStructure, Ext: &eSpendSummaryCostResult})
-var sSpendSummaryCostResult_lastMonth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastMonth", ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &eSpendSummaryCostResult_lastMonth})
-var sSpendSummaryCostResult_lastThirtyDayAverage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastThirtyDayAverage", ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &eSpendSummaryCostResult_lastThirtyDayAverage})
-var sSpendSummaryCostResult_lastThirtyDayServiceBreakdown = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastThirtyDayServiceBreakdown", ID: &i_SpendSummaryCostBreakdownServices, Members: &m_SpendSummaryCostBreakdownServices, Type: smithy.ShapeTypeMap, Ext: &eSpendSummaryCostResult_lastThirtyDayServiceBreakdown})
-var sSpendSummaryCostResult_monthToDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monthToDate", ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &eSpendSummaryCostResult_monthToDate})
-var sSpendSummaryCostResult_weeklyBreakdown = smithy.NewStaticSchema(smithy.StaticSchema{Member: "weeklyBreakdown", ID: &i_SpendSummaryCostBreakdown, Members: &m_SpendSummaryCostBreakdown, Type: smithy.ShapeTypeList, Ext: &eSpendSummaryCostResult_weeklyBreakdown})
-var sSpendSummaryCredits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpendSummaryCredits, Members: &mSpendSummaryCredits, Type: smithy.ShapeTypeUnion, Ext: &eSpendSummaryCredits})
-var sSpendSummaryCredits_result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "result", ID: &iSpendSummaryCreditsResult, Members: &mSpendSummaryCreditsResult, Type: smithy.ShapeTypeStructure, Ext: &eSpendSummaryCredits_result})
-var sSpendSummaryCredits_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &iSpendSummaryError, Members: &mSpendSummaryError, Type: smithy.ShapeTypeStructure, Ext: &eSpendSummaryCredits_error})
-var sSpendSummaryCreditsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpendSummaryCreditsResult, Members: &mSpendSummaryCreditsResult, Type: smithy.ShapeTypeStructure, Ext: &eSpendSummaryCreditsResult})
-var sSpendSummaryCreditsResult_balance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "balance", ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &eSpendSummaryCreditsResult_balance})
-var sSpendSummaryCreditsResult_estimatedExhaustionDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedExhaustionDate", ID: &i_Iso8601Date, Type: smithy.ShapeTypeString, Ext: &eSpendSummaryCreditsResult_estimatedExhaustionDate})
-var sSpendSummaryError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpendSummaryError, Members: &mSpendSummaryError, Type: smithy.ShapeTypeStructure, Ext: &eSpendSummaryError})
-var sSpendSummaryError_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &iSpendSummaryErrorCode, Members: &mSpendSummaryErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eSpendSummaryError_code})
-var sSpendSummaryError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_SpendSummaryErrorMessage, Type: smithy.ShapeTypeString, Ext: &eSpendSummaryError_message})
-var sSpendSummaryErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpendSummaryErrorCode, Members: &mSpendSummaryErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eSpendSummaryErrorCode})
-var sSpendSummaryErrorCode_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpendSummaryErrorCode_ACCESS_DENIED})
-var sSpendSummaryErrorCode_DATA_UNAVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_UNAVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpendSummaryErrorCode_DATA_UNAVAILABLE})
-var sSpendSummaryErrorCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpendSummaryErrorCode_INTERNAL_ERROR})
-var sSpendSummaryErrorCode_THROTTLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THROTTLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpendSummaryErrorCode_THROTTLED})
-var s_SpendSummaryErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpendSummaryErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_SpendSummaryErrorMessage})
-var sSpendSummaryForecast = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpendSummaryForecast, Members: &mSpendSummaryForecast, Type: smithy.ShapeTypeUnion, Ext: &eSpendSummaryForecast})
-var sSpendSummaryForecast_result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "result", ID: &iSpendSummaryForecastResult, Members: &mSpendSummaryForecastResult, Type: smithy.ShapeTypeStructure, Ext: &eSpendSummaryForecast_result})
-var sSpendSummaryForecast_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &iSpendSummaryError, Members: &mSpendSummaryError, Type: smithy.ShapeTypeStructure, Ext: &eSpendSummaryForecast_error})
-var sSpendSummaryForecastResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpendSummaryForecastResult, Members: &mSpendSummaryForecastResult, Type: smithy.ShapeTypeStructure, Ext: &eSpendSummaryForecastResult})
-var sSpendSummaryForecastResult_currentMonth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentMonth", ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &eSpendSummaryForecastResult_currentMonth})
-var sSpendSummaryForecastResult_nextMonth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextMonth", ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &eSpendSummaryForecastResult_nextMonth})
-var s_SpendSummaryServiceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpendSummaryServiceName, Type: smithy.ShapeTypeString, Ext: &e_SpendSummaryServiceName})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var sGetSpendSummaryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpendSummaryOutput, Members: &mGetSpendSummaryOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetSpendSummaryOutput})
-var sGetSpendSummaryOutput_currencyUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currencyUnit", ID: &iCurrencyUnit, Members: &mCurrencyUnit, Type: smithy.ShapeTypeEnum, Ext: &eGetSpendSummaryOutput_currencyUnit})
-var sGetSpendSummaryOutput_asOfDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "asOfDate", ID: &i_Iso8601Date, Type: smithy.ShapeTypeString, Ext: &eGetSpendSummaryOutput_asOfDate})
-var sGetSpendSummaryOutput_credits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credits", ID: &iSpendSummaryCredits, Members: &mSpendSummaryCredits, Type: smithy.ShapeTypeUnion, Ext: &eGetSpendSummaryOutput_credits})
-var sGetSpendSummaryOutput_cost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cost", ID: &iSpendSummaryCost, Members: &mSpendSummaryCost, Type: smithy.ShapeTypeUnion, Ext: &eGetSpendSummaryOutput_cost})
-var sGetSpendSummaryOutput_forecast = smithy.NewStaticSchema(smithy.StaticSchema{Member: "forecast", ID: &iSpendSummaryForecast, Members: &mSpendSummaryForecast, Type: smithy.ShapeTypeUnion, Ext: &eGetSpendSummaryOutput_forecast})
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
 
-var GetSpendSummary = &sGetSpendSummary
+var eNtbS,
+	emATH,
+	erhKV, eeVOu,
+	ea2Dt,
+	efzTi, e6tUL,
+	ew1MU, eFXmQ, eYgVK,
+	en5WT,
+	ereqG, expRC, en2v3,
+	e7Hek, eLosO,
+	eKH4C, ezVLw, e8VlM, eMcFD,
+	eQJDa, edRa7, eQavw,
+	eeipS, ecc5U, evFUb, ew3Y2, et34Y, ekOkU,
+	eSkt7, erQDB, eLskJ,
+	eNgBQ, ecFZk, exbBs,
+	ePsiU, eSMAB, esKvO,
+	eoiLs, e38d0, e6kKp, eM9CV, eG2lw,
+	eM2Dm,
+	eabdn, ejR2n, eVF9y,
+	eeTC4, eDcvS, e54Ng,
+	e0qNf,
+	eOkKV, eJb8b, ezMF9,
+	e91RW, e2QGe, eCMLJ, ebUgD, epQVs, ejJqY smithy.SchemaExtensions
 
-var _Startups = &s_Startups
+var iNtbS = n("GetSpendSummary")
+var imATH = n("Startups")
+var irhKV = n("AccessDeniedException")
+var ia2Dt = n("CurrencyAmount")
+var ifzTi = n("CurrencyUnit")
+var iw1MU = n("InternalServerException")
+var in5WT = n("Iso8601Date")
+var ireqG = n("SpendSummaryCost")
+var i7Hek = n("SpendSummaryCostBreakdown")
+var iKH4C = n("SpendSummaryCostBreakdownEntry")
+var iQJDa = n("SpendSummaryCostBreakdownServices")
+var ieipS = n("SpendSummaryCostResult")
+var iSkt7 = n("SpendSummaryCredits")
+var iNgBQ = n("SpendSummaryCreditsResult")
+var iPsiU = n("SpendSummaryError")
+var ioiLs = n("SpendSummaryErrorCode")
+var iM2Dm = n("SpendSummaryErrorMessage")
+var iabdn = n("SpendSummaryForecast")
+var ieTC4 = n("SpendSummaryForecastResult")
+var i0qNf = n("SpendSummaryServiceName")
+var iOkKV = n("ThrottlingException")
+var i91RW = n("GetSpendSummaryOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var _CurrencyAmount = &s_CurrencyAmount
+var mrhKV = l(&seVOu)
+var mfzTi = l(&s6tUL)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mreqG = l(&sxpRC, &sn2v3)
+var m7Hek = l(&sLosO)
+var mKH4C = l(&szVLw, &s8VlM, &sMcFD)
+var mQJDa = l(&sdRa7, &sQavw)
+var meipS = l(&scc5U, &svFUb, &sw3Y2, &st34Y, &skOkU)
+var mSkt7 = l(&srQDB, &sLskJ)
+var mNgBQ = l(&scFZk, &sxbBs)
+var mPsiU = l(&sSMAB, &ssKvO)
+var moiLs = l(&s38d0, &s6kKp, &sM9CV, &sG2lw)
+var mabdn = l(&sjR2n, &sVF9y)
+var meTC4 = l(&sDcvS, &s54Ng)
+var mOkKV = l(&sJb8b, &szMF9)
+var m91RW = l(&s2QGe, &sCMLJ, &sbUgD, &spQVs, &sjJqY)
 
-var CurrencyUnit = &sCurrencyUnit
-var CurrencyUnit_USD = &sCurrencyUnit_USD
+var sNtbS = s(&iNtbS, nil, nil, kO, &eNtbS)
+var smATH = s(&imATH, nil, nil, kV, &emATH)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sa2Dt = s(&ia2Dt, nil, nil, ks, &ea2Dt)
+var sfzTi = s(&ifzTi, &mfzTi, nil, ke, &efzTi)
+var s6tUL = f("USD", &pUnit, nil, nil, kT, &e6tUL)
+var sw1MU = s(&iw1MU, &mw1MU, &t2, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, nil, ki, &eYgVK)
+var sn5WT = s(&in5WT, nil, nil, ks, &en5WT)
+var sreqG = s(&ireqG, &mreqG, nil, kU, &ereqG)
+var sxpRC = f("result", &ieipS, &meipS, nil, kT, &expRC)
+var sn2v3 = f("error", &iPsiU, &mPsiU, nil, kT, &en2v3)
+var s7Hek = s(&i7Hek, &m7Hek, nil, kL, &e7Hek)
+var sLosO = f("member", &iKH4C, &mKH4C, nil, kT, &eLosO)
+var sKH4C = s(&iKH4C, &mKH4C, nil, kT, &eKH4C)
+var szVLw = f("start", &in5WT, nil, nil, ks, &ezVLw)
+var s8VlM = f("end", &in5WT, nil, nil, ks, &e8VlM)
+var sMcFD = f("services", &iQJDa, &mQJDa, nil, kM, &eMcFD)
+var sQJDa = s(&iQJDa, &mQJDa, nil, kM, &eQJDa)
+var sdRa7 = f("key", &i0qNf, nil, nil, ks, &edRa7)
+var sQavw = f("value", &ia2Dt, nil, nil, ks, &eQavw)
+var seipS = s(&ieipS, &meipS, nil, kT, &eeipS)
+var scc5U = f("lastMonth", &ia2Dt, nil, nil, ks, &ecc5U)
+var svFUb = f("lastThirtyDayAverage", &ia2Dt, nil, nil, ks, &evFUb)
+var sw3Y2 = f("lastThirtyDayServiceBreakdown", &iQJDa, &mQJDa, nil, kM, &ew3Y2)
+var st34Y = f("monthToDate", &ia2Dt, nil, nil, ks, &et34Y)
+var skOkU = f("weeklyBreakdown", &i7Hek, &m7Hek, nil, kL, &ekOkU)
+var sSkt7 = s(&iSkt7, &mSkt7, nil, kU, &eSkt7)
+var srQDB = f("result", &iNgBQ, &mNgBQ, nil, kT, &erQDB)
+var sLskJ = f("error", &iPsiU, &mPsiU, nil, kT, &eLskJ)
+var sNgBQ = s(&iNgBQ, &mNgBQ, nil, kT, &eNgBQ)
+var scFZk = f("balance", &ia2Dt, nil, nil, ks, &ecFZk)
+var sxbBs = f("estimatedExhaustionDate", &in5WT, nil, nil, ks, &exbBs)
+var sPsiU = s(&iPsiU, &mPsiU, nil, kT, &ePsiU)
+var sSMAB = f("code", &ioiLs, &moiLs, nil, ke, &eSMAB)
+var ssKvO = f("message", &iM2Dm, nil, nil, ks, &esKvO)
+var soiLs = s(&ioiLs, &moiLs, nil, ke, &eoiLs)
+var s38d0 = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &e38d0)
+var s6kKp = f("DATA_UNAVAILABLE", &pUnit, nil, nil, kT, &e6kKp)
+var sM9CV = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eM9CV)
+var sG2lw = f("THROTTLED", &pUnit, nil, nil, kT, &eG2lw)
+var sM2Dm = s(&iM2Dm, nil, nil, ks, &eM2Dm)
+var sabdn = s(&iabdn, &mabdn, nil, kU, &eabdn)
+var sjR2n = f("result", &ieTC4, &meTC4, nil, kT, &ejR2n)
+var sVF9y = f("error", &iPsiU, &mPsiU, nil, kT, &eVF9y)
+var seTC4 = s(&ieTC4, &meTC4, nil, kT, &eeTC4)
+var sDcvS = f("currentMonth", &ia2Dt, nil, nil, ks, &eDcvS)
+var s54Ng = f("nextMonth", &ia2Dt, nil, nil, ks, &e54Ng)
+var s0qNf = s(&i0qNf, nil, nil, ks, &e0qNf)
+var sOkKV = s(&iOkKV, &mOkKV, &t3, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, nil, ki, &ezMF9)
+var s91RW = s(&i91RW, &m91RW, nil, kT, &e91RW)
+var s2QGe = f("currencyUnit", &ifzTi, &mfzTi, nil, ke, &e2QGe)
+var sCMLJ = f("asOfDate", &in5WT, nil, nil, ks, &eCMLJ)
+var sbUgD = f("credits", &iSkt7, &mSkt7, nil, kU, &ebUgD)
+var spQVs = f("cost", &ireqG, &mreqG, nil, kU, &epQVs)
+var sjJqY = f("forecast", &iabdn, &mabdn, nil, kU, &ejJqY)
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
+var GetSpendSummary = &sNtbS
 
-var _Iso8601Date = &s_Iso8601Date
+var _Startups = &smATH
 
-var SpendSummaryCost = &sSpendSummaryCost
-var SpendSummaryCost_result = &sSpendSummaryCost_result
-var SpendSummaryCost_error = &sSpendSummaryCost_error
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var _SpendSummaryCostBreakdown = &s_SpendSummaryCostBreakdown
-var _SpendSummaryCostBreakdown_member = &s_SpendSummaryCostBreakdown_member
+var _CurrencyAmount = &sa2Dt
 
-var SpendSummaryCostBreakdownEntry = &sSpendSummaryCostBreakdownEntry
-var SpendSummaryCostBreakdownEntry_start = &sSpendSummaryCostBreakdownEntry_start
-var SpendSummaryCostBreakdownEntry_end = &sSpendSummaryCostBreakdownEntry_end
-var SpendSummaryCostBreakdownEntry_services = &sSpendSummaryCostBreakdownEntry_services
+var CurrencyUnit = &sfzTi
+var CurrencyUnit_USD = &s6tUL
 
-var _SpendSummaryCostBreakdownServices = &s_SpendSummaryCostBreakdownServices
-var _SpendSummaryCostBreakdownServices_key = &s_SpendSummaryCostBreakdownServices_key
-var _SpendSummaryCostBreakdownServices_value = &s_SpendSummaryCostBreakdownServices_value
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
 
-var SpendSummaryCostResult = &sSpendSummaryCostResult
-var SpendSummaryCostResult_lastMonth = &sSpendSummaryCostResult_lastMonth
-var SpendSummaryCostResult_lastThirtyDayAverage = &sSpendSummaryCostResult_lastThirtyDayAverage
-var SpendSummaryCostResult_lastThirtyDayServiceBreakdown = &sSpendSummaryCostResult_lastThirtyDayServiceBreakdown
-var SpendSummaryCostResult_monthToDate = &sSpendSummaryCostResult_monthToDate
-var SpendSummaryCostResult_weeklyBreakdown = &sSpendSummaryCostResult_weeklyBreakdown
+var _Iso8601Date = &sn5WT
 
-var SpendSummaryCredits = &sSpendSummaryCredits
-var SpendSummaryCredits_result = &sSpendSummaryCredits_result
-var SpendSummaryCredits_error = &sSpendSummaryCredits_error
+var SpendSummaryCost = &sreqG
+var SpendSummaryCost_result = &sxpRC
+var SpendSummaryCost_error = &sn2v3
 
-var SpendSummaryCreditsResult = &sSpendSummaryCreditsResult
-var SpendSummaryCreditsResult_balance = &sSpendSummaryCreditsResult_balance
-var SpendSummaryCreditsResult_estimatedExhaustionDate = &sSpendSummaryCreditsResult_estimatedExhaustionDate
+var _SpendSummaryCostBreakdown = &s7Hek
+var _SpendSummaryCostBreakdown_member = &sLosO
 
-var SpendSummaryError = &sSpendSummaryError
-var SpendSummaryError_code = &sSpendSummaryError_code
-var SpendSummaryError_message = &sSpendSummaryError_message
+var SpendSummaryCostBreakdownEntry = &sKH4C
+var SpendSummaryCostBreakdownEntry_start = &szVLw
+var SpendSummaryCostBreakdownEntry_end = &s8VlM
+var SpendSummaryCostBreakdownEntry_services = &sMcFD
 
-var SpendSummaryErrorCode = &sSpendSummaryErrorCode
-var SpendSummaryErrorCode_ACCESS_DENIED = &sSpendSummaryErrorCode_ACCESS_DENIED
-var SpendSummaryErrorCode_DATA_UNAVAILABLE = &sSpendSummaryErrorCode_DATA_UNAVAILABLE
-var SpendSummaryErrorCode_INTERNAL_ERROR = &sSpendSummaryErrorCode_INTERNAL_ERROR
-var SpendSummaryErrorCode_THROTTLED = &sSpendSummaryErrorCode_THROTTLED
+var _SpendSummaryCostBreakdownServices = &sQJDa
+var _SpendSummaryCostBreakdownServices_key = &sdRa7
+var _SpendSummaryCostBreakdownServices_value = &sQavw
 
-var _SpendSummaryErrorMessage = &s_SpendSummaryErrorMessage
+var SpendSummaryCostResult = &seipS
+var SpendSummaryCostResult_lastMonth = &scc5U
+var SpendSummaryCostResult_lastThirtyDayAverage = &svFUb
+var SpendSummaryCostResult_lastThirtyDayServiceBreakdown = &sw3Y2
+var SpendSummaryCostResult_monthToDate = &st34Y
+var SpendSummaryCostResult_weeklyBreakdown = &skOkU
 
-var SpendSummaryForecast = &sSpendSummaryForecast
-var SpendSummaryForecast_result = &sSpendSummaryForecast_result
-var SpendSummaryForecast_error = &sSpendSummaryForecast_error
+var SpendSummaryCredits = &sSkt7
+var SpendSummaryCredits_result = &srQDB
+var SpendSummaryCredits_error = &sLskJ
 
-var SpendSummaryForecastResult = &sSpendSummaryForecastResult
-var SpendSummaryForecastResult_currentMonth = &sSpendSummaryForecastResult_currentMonth
-var SpendSummaryForecastResult_nextMonth = &sSpendSummaryForecastResult_nextMonth
+var SpendSummaryCreditsResult = &sNgBQ
+var SpendSummaryCreditsResult_balance = &scFZk
+var SpendSummaryCreditsResult_estimatedExhaustionDate = &sxbBs
 
-var _SpendSummaryServiceName = &s_SpendSummaryServiceName
+var SpendSummaryError = &sPsiU
+var SpendSummaryError_code = &sSMAB
+var SpendSummaryError_message = &ssKvO
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
+var SpendSummaryErrorCode = &soiLs
+var SpendSummaryErrorCode_ACCESS_DENIED = &s38d0
+var SpendSummaryErrorCode_DATA_UNAVAILABLE = &s6kKp
+var SpendSummaryErrorCode_INTERNAL_ERROR = &sM9CV
+var SpendSummaryErrorCode_THROTTLED = &sG2lw
 
-var GetSpendSummaryOutput = &sGetSpendSummaryOutput
-var GetSpendSummaryOutput_currencyUnit = &sGetSpendSummaryOutput_currencyUnit
-var GetSpendSummaryOutput_asOfDate = &sGetSpendSummaryOutput_asOfDate
-var GetSpendSummaryOutput_credits = &sGetSpendSummaryOutput_credits
-var GetSpendSummaryOutput_cost = &sGetSpendSummaryOutput_cost
-var GetSpendSummaryOutput_forecast = &sGetSpendSummaryOutput_forecast
+var _SpendSummaryErrorMessage = &sM2Dm
 
-var Startups = &smithy.ServiceSchema{Schema: &s_Startups, Version: "2026-05-15"}
+var SpendSummaryForecast = &sabdn
+var SpendSummaryForecast_result = &sjR2n
+var SpendSummaryForecast_error = &sVF9y
+
+var SpendSummaryForecastResult = &seTC4
+var SpendSummaryForecastResult_currentMonth = &sDcvS
+var SpendSummaryForecastResult_nextMonth = &s54Ng
+
+var _SpendSummaryServiceName = &s0qNf
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var GetSpendSummaryOutput = &s91RW
+var GetSpendSummaryOutput_currencyUnit = &s2QGe
+var GetSpendSummaryOutput_asOfDate = &sCMLJ
+var GetSpendSummaryOutput_credits = &sbUgD
+var GetSpendSummaryOutput_cost = &spQVs
+var GetSpendSummaryOutput_forecast = &sjJqY
+
+var Startups = &smithy.ServiceSchema{Schema: &smATH, Version: "2026-05-15"}

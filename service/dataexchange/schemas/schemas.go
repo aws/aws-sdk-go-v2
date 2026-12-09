@@ -7,3553 +7,2960 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAcceptDataGrant                                                                smithy.SchemaExtensions
-	eCancelJob                                                                      smithy.SchemaExtensions
-	eCreateDataGrant                                                                smithy.SchemaExtensions
-	eCreateDataSet                                                                  smithy.SchemaExtensions
-	eCreateEventAction                                                              smithy.SchemaExtensions
-	eCreateJob                                                                      smithy.SchemaExtensions
-	eCreateRevision                                                                 smithy.SchemaExtensions
-	eDeleteAsset                                                                    smithy.SchemaExtensions
-	eDeleteDataGrant                                                                smithy.SchemaExtensions
-	eDeleteDataSet                                                                  smithy.SchemaExtensions
-	eDeleteEventAction                                                              smithy.SchemaExtensions
-	eDeleteRevision                                                                 smithy.SchemaExtensions
-	eGetAsset                                                                       smithy.SchemaExtensions
-	eGetDataGrant                                                                   smithy.SchemaExtensions
-	eGetDataSet                                                                     smithy.SchemaExtensions
-	eGetEventAction                                                                 smithy.SchemaExtensions
-	eGetJob                                                                         smithy.SchemaExtensions
-	eGetReceivedDataGrant                                                           smithy.SchemaExtensions
-	eGetRevision                                                                    smithy.SchemaExtensions
-	eListDataGrants                                                                 smithy.SchemaExtensions
-	eListDataSetRevisions                                                           smithy.SchemaExtensions
-	eListDataSets                                                                   smithy.SchemaExtensions
-	eListEventActions                                                               smithy.SchemaExtensions
-	eListJobs                                                                       smithy.SchemaExtensions
-	eListReceivedDataGrants                                                         smithy.SchemaExtensions
-	eListRevisionAssets                                                             smithy.SchemaExtensions
-	eListTagsForResource                                                            smithy.SchemaExtensions
-	eRevokeRevision                                                                 smithy.SchemaExtensions
-	eSendApiAsset                                                                   smithy.SchemaExtensions
-	eSendDataSetNotification                                                        smithy.SchemaExtensions
-	eStartJob                                                                       smithy.SchemaExtensions
-	eTagResource                                                                    smithy.SchemaExtensions
-	eUntagResource                                                                  smithy.SchemaExtensions
-	eUpdateAsset                                                                    smithy.SchemaExtensions
-	eUpdateDataSet                                                                  smithy.SchemaExtensions
-	eUpdateEventAction                                                              smithy.SchemaExtensions
-	eUpdateRevision                                                                 smithy.SchemaExtensions
-	e_DataExchange                                                                  smithy.SchemaExtensions
-	e___boolean                                                                     smithy.SchemaExtensions
-	e___double                                                                      smithy.SchemaExtensions
-	e___doubleMin0                                                                  smithy.SchemaExtensions
-	e___string                                                                      smithy.SchemaExtensions
-	e___stringMin0Max16384                                                          smithy.SchemaExtensions
-	e___stringMin0Max4096                                                           smithy.SchemaExtensions
-	e___stringMin10Max512                                                           smithy.SchemaExtensions
-	e___stringMin24Max24PatternAZaZ094AZaZ092AZaZ093                                smithy.SchemaExtensions
-	e_AcceptanceStateFilterValue                                                    smithy.SchemaExtensions
-	e_AcceptanceStateFilterValues                                                   smithy.SchemaExtensions
-	e_AcceptanceStateFilterValues_member                                            smithy.SchemaExtensions
-	eAccessDeniedException                                                          smithy.SchemaExtensions
-	eAccessDeniedException_Message                                                  smithy.SchemaExtensions
-	eAction                                                                         smithy.SchemaExtensions
-	eAction_ExportRevisionToS3                                                      smithy.SchemaExtensions
-	e_ApiDescription                                                                smithy.SchemaExtensions
-	eApiGatewayApiAsset                                                             smithy.SchemaExtensions
-	eApiGatewayApiAsset_ApiDescription                                              smithy.SchemaExtensions
-	eApiGatewayApiAsset_ApiEndpoint                                                 smithy.SchemaExtensions
-	eApiGatewayApiAsset_ApiId                                                       smithy.SchemaExtensions
-	eApiGatewayApiAsset_ApiKey                                                      smithy.SchemaExtensions
-	eApiGatewayApiAsset_ApiName                                                     smithy.SchemaExtensions
-	eApiGatewayApiAsset_ApiSpecificationDownloadUrl                                 smithy.SchemaExtensions
-	eApiGatewayApiAsset_ApiSpecificationDownloadUrlExpiresAt                        smithy.SchemaExtensions
-	eApiGatewayApiAsset_ProtocolType                                                smithy.SchemaExtensions
-	eApiGatewayApiAsset_Stage                                                       smithy.SchemaExtensions
-	e_Arn                                                                           smithy.SchemaExtensions
-	eAssetConfiguration                                                             smithy.SchemaExtensions
-	eAssetConfiguration_Tags                                                        smithy.SchemaExtensions
-	eAssetDestinationEntry                                                          smithy.SchemaExtensions
-	eAssetDestinationEntry_AssetId                                                  smithy.SchemaExtensions
-	eAssetDestinationEntry_Bucket                                                   smithy.SchemaExtensions
-	eAssetDestinationEntry_Key                                                      smithy.SchemaExtensions
-	eAssetDetails                                                                   smithy.SchemaExtensions
-	eAssetDetails_S3SnapshotAsset                                                   smithy.SchemaExtensions
-	eAssetDetails_RedshiftDataShareAsset                                            smithy.SchemaExtensions
-	eAssetDetails_ApiGatewayApiAsset                                                smithy.SchemaExtensions
-	eAssetDetails_S3DataAccessAsset                                                 smithy.SchemaExtensions
-	eAssetDetails_LakeFormationDataPermissionAsset                                  smithy.SchemaExtensions
-	eAssetEntry                                                                     smithy.SchemaExtensions
-	eAssetEntry_Arn                                                                 smithy.SchemaExtensions
-	eAssetEntry_AssetDetails                                                        smithy.SchemaExtensions
-	eAssetEntry_AssetType                                                           smithy.SchemaExtensions
-	eAssetEntry_CreatedAt                                                           smithy.SchemaExtensions
-	eAssetEntry_DataSetId                                                           smithy.SchemaExtensions
-	eAssetEntry_Id                                                                  smithy.SchemaExtensions
-	eAssetEntry_Name                                                                smithy.SchemaExtensions
-	eAssetEntry_RevisionId                                                          smithy.SchemaExtensions
-	eAssetEntry_SourceId                                                            smithy.SchemaExtensions
-	eAssetEntry_UpdatedAt                                                           smithy.SchemaExtensions
-	e_AssetName                                                                     smithy.SchemaExtensions
-	eAssetSourceEntry                                                               smithy.SchemaExtensions
-	eAssetSourceEntry_Bucket                                                        smithy.SchemaExtensions
-	eAssetSourceEntry_Key                                                           smithy.SchemaExtensions
-	e_AssetType                                                                     smithy.SchemaExtensions
-	eAutoExportRevisionDestinationEntry                                             smithy.SchemaExtensions
-	eAutoExportRevisionDestinationEntry_Bucket                                      smithy.SchemaExtensions
-	eAutoExportRevisionDestinationEntry_KeyPattern                                  smithy.SchemaExtensions
-	eAutoExportRevisionToS3RequestDetails                                           smithy.SchemaExtensions
-	eAutoExportRevisionToS3RequestDetails_Encryption                                smithy.SchemaExtensions
-	eAutoExportRevisionToS3RequestDetails_RevisionDestination                       smithy.SchemaExtensions
-	e_AwsAccountId                                                                  smithy.SchemaExtensions
-	e_ClientToken                                                                   smithy.SchemaExtensions
-	e_Code                                                                          smithy.SchemaExtensions
-	eConflictException                                                              smithy.SchemaExtensions
-	eConflictException_Message                                                      smithy.SchemaExtensions
-	eConflictException_ResourceId                                                   smithy.SchemaExtensions
-	eConflictException_ResourceType                                                 smithy.SchemaExtensions
-	eCreateS3DataAccessFromS3BucketRequestDetails                                   smithy.SchemaExtensions
-	eCreateS3DataAccessFromS3BucketRequestDetails_AssetSource                       smithy.SchemaExtensions
-	eCreateS3DataAccessFromS3BucketRequestDetails_DataSetId                         smithy.SchemaExtensions
-	eCreateS3DataAccessFromS3BucketRequestDetails_RevisionId                        smithy.SchemaExtensions
-	eCreateS3DataAccessFromS3BucketResponseDetails                                  smithy.SchemaExtensions
-	eCreateS3DataAccessFromS3BucketResponseDetails_AssetSource                      smithy.SchemaExtensions
-	eCreateS3DataAccessFromS3BucketResponseDetails_DataSetId                        smithy.SchemaExtensions
-	eCreateS3DataAccessFromS3BucketResponseDetails_RevisionId                       smithy.SchemaExtensions
-	eDatabaseLFTagPolicy                                                            smithy.SchemaExtensions
-	eDatabaseLFTagPolicy_Expression                                                 smithy.SchemaExtensions
-	eDatabaseLFTagPolicyAndPermissions                                              smithy.SchemaExtensions
-	eDatabaseLFTagPolicyAndPermissions_Expression                                   smithy.SchemaExtensions
-	eDatabaseLFTagPolicyAndPermissions_Permissions                                  smithy.SchemaExtensions
-	e_DatabaseLFTagPolicyPermission                                                 smithy.SchemaExtensions
-	e_DataGrantAcceptanceState                                                      smithy.SchemaExtensions
-	e_DataGrantArn                                                                  smithy.SchemaExtensions
-	e_DataGrantDescription                                                          smithy.SchemaExtensions
-	e_DataGrantId                                                                   smithy.SchemaExtensions
-	e_DataGrantName                                                                 smithy.SchemaExtensions
-	eDataGrantSummaryEntry                                                          smithy.SchemaExtensions
-	eDataGrantSummaryEntry_Name                                                     smithy.SchemaExtensions
-	eDataGrantSummaryEntry_SenderPrincipal                                          smithy.SchemaExtensions
-	eDataGrantSummaryEntry_ReceiverPrincipal                                        smithy.SchemaExtensions
-	eDataGrantSummaryEntry_AcceptanceState                                          smithy.SchemaExtensions
-	eDataGrantSummaryEntry_AcceptedAt                                               smithy.SchemaExtensions
-	eDataGrantSummaryEntry_EndsAt                                                   smithy.SchemaExtensions
-	eDataGrantSummaryEntry_DataSetId                                                smithy.SchemaExtensions
-	eDataGrantSummaryEntry_SourceDataSetId                                          smithy.SchemaExtensions
-	eDataGrantSummaryEntry_Id                                                       smithy.SchemaExtensions
-	eDataGrantSummaryEntry_Arn                                                      smithy.SchemaExtensions
-	eDataGrantSummaryEntry_CreatedAt                                                smithy.SchemaExtensions
-	eDataGrantSummaryEntry_UpdatedAt                                                smithy.SchemaExtensions
-	eDataSetEntry                                                                   smithy.SchemaExtensions
-	eDataSetEntry_Arn                                                               smithy.SchemaExtensions
-	eDataSetEntry_AssetType                                                         smithy.SchemaExtensions
-	eDataSetEntry_CreatedAt                                                         smithy.SchemaExtensions
-	eDataSetEntry_Description                                                       smithy.SchemaExtensions
-	eDataSetEntry_Id                                                                smithy.SchemaExtensions
-	eDataSetEntry_Name                                                              smithy.SchemaExtensions
-	eDataSetEntry_Origin                                                            smithy.SchemaExtensions
-	eDataSetEntry_OriginDetails                                                     smithy.SchemaExtensions
-	eDataSetEntry_SourceId                                                          smithy.SchemaExtensions
-	eDataSetEntry_UpdatedAt                                                         smithy.SchemaExtensions
-	eDataUpdateRequestDetails                                                       smithy.SchemaExtensions
-	eDataUpdateRequestDetails_DataUpdatedAt                                         smithy.SchemaExtensions
-	eDeprecationRequestDetails                                                      smithy.SchemaExtensions
-	eDeprecationRequestDetails_DeprecationAt                                        smithy.SchemaExtensions
-	e_Description                                                                   smithy.SchemaExtensions
-	eDetails                                                                        smithy.SchemaExtensions
-	eDetails_ImportAssetFromSignedUrlJobErrorDetails                                smithy.SchemaExtensions
-	eDetails_ImportAssetsFromS3JobErrorDetails                                      smithy.SchemaExtensions
-	eEvent                                                                          smithy.SchemaExtensions
-	eEvent_RevisionPublished                                                        smithy.SchemaExtensions
-	eEventActionEntry                                                               smithy.SchemaExtensions
-	eEventActionEntry_Action                                                        smithy.SchemaExtensions
-	eEventActionEntry_Arn                                                           smithy.SchemaExtensions
-	eEventActionEntry_CreatedAt                                                     smithy.SchemaExtensions
-	eEventActionEntry_Event                                                         smithy.SchemaExtensions
-	eEventActionEntry_Id                                                            smithy.SchemaExtensions
-	eEventActionEntry_UpdatedAt                                                     smithy.SchemaExtensions
-	e_ExceptionCause                                                                smithy.SchemaExtensions
-	eExportAssetsToS3RequestDetails                                                 smithy.SchemaExtensions
-	eExportAssetsToS3RequestDetails_AssetDestinations                               smithy.SchemaExtensions
-	eExportAssetsToS3RequestDetails_DataSetId                                       smithy.SchemaExtensions
-	eExportAssetsToS3RequestDetails_Encryption                                      smithy.SchemaExtensions
-	eExportAssetsToS3RequestDetails_RevisionId                                      smithy.SchemaExtensions
-	eExportAssetsToS3ResponseDetails                                                smithy.SchemaExtensions
-	eExportAssetsToS3ResponseDetails_AssetDestinations                              smithy.SchemaExtensions
-	eExportAssetsToS3ResponseDetails_DataSetId                                      smithy.SchemaExtensions
-	eExportAssetsToS3ResponseDetails_Encryption                                     smithy.SchemaExtensions
-	eExportAssetsToS3ResponseDetails_RevisionId                                     smithy.SchemaExtensions
-	eExportAssetToSignedUrlRequestDetails                                           smithy.SchemaExtensions
-	eExportAssetToSignedUrlRequestDetails_AssetId                                   smithy.SchemaExtensions
-	eExportAssetToSignedUrlRequestDetails_DataSetId                                 smithy.SchemaExtensions
-	eExportAssetToSignedUrlRequestDetails_RevisionId                                smithy.SchemaExtensions
-	eExportAssetToSignedUrlResponseDetails                                          smithy.SchemaExtensions
-	eExportAssetToSignedUrlResponseDetails_AssetId                                  smithy.SchemaExtensions
-	eExportAssetToSignedUrlResponseDetails_DataSetId                                smithy.SchemaExtensions
-	eExportAssetToSignedUrlResponseDetails_RevisionId                               smithy.SchemaExtensions
-	eExportAssetToSignedUrlResponseDetails_SignedUrl                                smithy.SchemaExtensions
-	eExportAssetToSignedUrlResponseDetails_SignedUrlExpiresAt                       smithy.SchemaExtensions
-	eExportRevisionsToS3RequestDetails                                              smithy.SchemaExtensions
-	eExportRevisionsToS3RequestDetails_DataSetId                                    smithy.SchemaExtensions
-	eExportRevisionsToS3RequestDetails_Encryption                                   smithy.SchemaExtensions
-	eExportRevisionsToS3RequestDetails_RevisionDestinations                         smithy.SchemaExtensions
-	eExportRevisionsToS3ResponseDetails                                             smithy.SchemaExtensions
-	eExportRevisionsToS3ResponseDetails_DataSetId                                   smithy.SchemaExtensions
-	eExportRevisionsToS3ResponseDetails_Encryption                                  smithy.SchemaExtensions
-	eExportRevisionsToS3ResponseDetails_RevisionDestinations                        smithy.SchemaExtensions
-	eExportRevisionsToS3ResponseDetails_EventActionArn                              smithy.SchemaExtensions
-	eExportServerSideEncryption                                                     smithy.SchemaExtensions
-	eExportServerSideEncryption_KmsKeyArn                                           smithy.SchemaExtensions
-	eExportServerSideEncryption_Type                                                smithy.SchemaExtensions
-	e_GrantDistributionScope                                                        smithy.SchemaExtensions
-	e_Id                                                                            smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiRequestDetails                                     smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiRequestDetails_ApiDescription                      smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiRequestDetails_ApiId                               smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiRequestDetails_ApiKey                              smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiRequestDetails_ApiName                             smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiRequestDetails_ApiSpecificationMd5Hash             smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiRequestDetails_DataSetId                           smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiRequestDetails_ProtocolType                        smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiRequestDetails_RevisionId                          smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiRequestDetails_Stage                               smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiResponseDetails                                    smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiResponseDetails_ApiDescription                     smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiResponseDetails_ApiId                              smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiResponseDetails_ApiKey                             smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiResponseDetails_ApiName                            smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationMd5Hash            smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationUploadUrl          smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationUploadUrlExpiresAt smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiResponseDetails_DataSetId                          smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiResponseDetails_ProtocolType                       smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiResponseDetails_RevisionId                         smithy.SchemaExtensions
-	eImportAssetFromApiGatewayApiResponseDetails_Stage                              smithy.SchemaExtensions
-	eImportAssetFromSignedUrlJobErrorDetails                                        smithy.SchemaExtensions
-	eImportAssetFromSignedUrlJobErrorDetails_AssetName                              smithy.SchemaExtensions
-	eImportAssetFromSignedUrlRequestDetails                                         smithy.SchemaExtensions
-	eImportAssetFromSignedUrlRequestDetails_AssetName                               smithy.SchemaExtensions
-	eImportAssetFromSignedUrlRequestDetails_DataSetId                               smithy.SchemaExtensions
-	eImportAssetFromSignedUrlRequestDetails_Md5Hash                                 smithy.SchemaExtensions
-	eImportAssetFromSignedUrlRequestDetails_RevisionId                              smithy.SchemaExtensions
-	eImportAssetFromSignedUrlResponseDetails                                        smithy.SchemaExtensions
-	eImportAssetFromSignedUrlResponseDetails_AssetName                              smithy.SchemaExtensions
-	eImportAssetFromSignedUrlResponseDetails_DataSetId                              smithy.SchemaExtensions
-	eImportAssetFromSignedUrlResponseDetails_Md5Hash                                smithy.SchemaExtensions
-	eImportAssetFromSignedUrlResponseDetails_RevisionId                             smithy.SchemaExtensions
-	eImportAssetFromSignedUrlResponseDetails_SignedUrl                              smithy.SchemaExtensions
-	eImportAssetFromSignedUrlResponseDetails_SignedUrlExpiresAt                     smithy.SchemaExtensions
-	eImportAssetsFromLakeFormationTagPolicyRequestDetails                           smithy.SchemaExtensions
-	eImportAssetsFromLakeFormationTagPolicyRequestDetails_CatalogId                 smithy.SchemaExtensions
-	eImportAssetsFromLakeFormationTagPolicyRequestDetails_Database                  smithy.SchemaExtensions
-	eImportAssetsFromLakeFormationTagPolicyRequestDetails_Table                     smithy.SchemaExtensions
-	eImportAssetsFromLakeFormationTagPolicyRequestDetails_RoleArn                   smithy.SchemaExtensions
-	eImportAssetsFromLakeFormationTagPolicyRequestDetails_DataSetId                 smithy.SchemaExtensions
-	eImportAssetsFromLakeFormationTagPolicyRequestDetails_RevisionId                smithy.SchemaExtensions
-	eImportAssetsFromLakeFormationTagPolicyResponseDetails                          smithy.SchemaExtensions
-	eImportAssetsFromLakeFormationTagPolicyResponseDetails_CatalogId                smithy.SchemaExtensions
-	eImportAssetsFromLakeFormationTagPolicyResponseDetails_Database                 smithy.SchemaExtensions
-	eImportAssetsFromLakeFormationTagPolicyResponseDetails_Table                    smithy.SchemaExtensions
-	eImportAssetsFromLakeFormationTagPolicyResponseDetails_RoleArn                  smithy.SchemaExtensions
-	eImportAssetsFromLakeFormationTagPolicyResponseDetails_DataSetId                smithy.SchemaExtensions
-	eImportAssetsFromLakeFormationTagPolicyResponseDetails_RevisionId               smithy.SchemaExtensions
-	eImportAssetsFromRedshiftDataSharesRequestDetails                               smithy.SchemaExtensions
-	eImportAssetsFromRedshiftDataSharesRequestDetails_AssetSources                  smithy.SchemaExtensions
-	eImportAssetsFromRedshiftDataSharesRequestDetails_DataSetId                     smithy.SchemaExtensions
-	eImportAssetsFromRedshiftDataSharesRequestDetails_RevisionId                    smithy.SchemaExtensions
-	eImportAssetsFromRedshiftDataSharesResponseDetails                              smithy.SchemaExtensions
-	eImportAssetsFromRedshiftDataSharesResponseDetails_AssetSources                 smithy.SchemaExtensions
-	eImportAssetsFromRedshiftDataSharesResponseDetails_DataSetId                    smithy.SchemaExtensions
-	eImportAssetsFromRedshiftDataSharesResponseDetails_RevisionId                   smithy.SchemaExtensions
-	eImportAssetsFromS3RequestDetails                                               smithy.SchemaExtensions
-	eImportAssetsFromS3RequestDetails_AssetSources                                  smithy.SchemaExtensions
-	eImportAssetsFromS3RequestDetails_DataSetId                                     smithy.SchemaExtensions
-	eImportAssetsFromS3RequestDetails_RevisionId                                    smithy.SchemaExtensions
-	eImportAssetsFromS3ResponseDetails                                              smithy.SchemaExtensions
-	eImportAssetsFromS3ResponseDetails_AssetSources                                 smithy.SchemaExtensions
-	eImportAssetsFromS3ResponseDetails_DataSetId                                    smithy.SchemaExtensions
-	eImportAssetsFromS3ResponseDetails_RevisionId                                   smithy.SchemaExtensions
-	eInternalServerException                                                        smithy.SchemaExtensions
-	eInternalServerException_Message                                                smithy.SchemaExtensions
-	eJobEntry                                                                       smithy.SchemaExtensions
-	eJobEntry_Arn                                                                   smithy.SchemaExtensions
-	eJobEntry_AssetConfiguration                                                    smithy.SchemaExtensions
-	eJobEntry_CreatedAt                                                             smithy.SchemaExtensions
-	eJobEntry_Details                                                               smithy.SchemaExtensions
-	eJobEntry_Errors                                                                smithy.SchemaExtensions
-	eJobEntry_Id                                                                    smithy.SchemaExtensions
-	eJobEntry_State                                                                 smithy.SchemaExtensions
-	eJobEntry_Type                                                                  smithy.SchemaExtensions
-	eJobEntry_UpdatedAt                                                             smithy.SchemaExtensions
-	eJobError                                                                       smithy.SchemaExtensions
-	eJobError_Code                                                                  smithy.SchemaExtensions
-	eJobError_Details                                                               smithy.SchemaExtensions
-	eJobError_LimitName                                                             smithy.SchemaExtensions
-	eJobError_LimitValue                                                            smithy.SchemaExtensions
-	eJobError_Message                                                               smithy.SchemaExtensions
-	eJobError_ResourceId                                                            smithy.SchemaExtensions
-	eJobError_ResourceType                                                          smithy.SchemaExtensions
-	e_JobErrorLimitName                                                             smithy.SchemaExtensions
-	e_JobErrorResourceTypes                                                         smithy.SchemaExtensions
-	e_KmsKeyArn                                                                     smithy.SchemaExtensions
-	eKmsKeyToGrant                                                                  smithy.SchemaExtensions
-	eKmsKeyToGrant_KmsKeyArn                                                        smithy.SchemaExtensions
-	eLakeFormationDataPermissionAsset                                               smithy.SchemaExtensions
-	eLakeFormationDataPermissionAsset_LakeFormationDataPermissionDetails            smithy.SchemaExtensions
-	eLakeFormationDataPermissionAsset_LakeFormationDataPermissionType               smithy.SchemaExtensions
-	eLakeFormationDataPermissionAsset_Permissions                                   smithy.SchemaExtensions
-	eLakeFormationDataPermissionAsset_RoleArn                                       smithy.SchemaExtensions
-	eLakeFormationDataPermissionDetails                                             smithy.SchemaExtensions
-	eLakeFormationDataPermissionDetails_LFTagPolicy                                 smithy.SchemaExtensions
-	e_LakeFormationDataPermissionType                                               smithy.SchemaExtensions
-	eLakeFormationTagPolicyDetails                                                  smithy.SchemaExtensions
-	eLakeFormationTagPolicyDetails_Database                                         smithy.SchemaExtensions
-	eLakeFormationTagPolicyDetails_Table                                            smithy.SchemaExtensions
-	e_LFPermission                                                                  smithy.SchemaExtensions
-	eLFResourceDetails                                                              smithy.SchemaExtensions
-	eLFResourceDetails_Database                                                     smithy.SchemaExtensions
-	eLFResourceDetails_Table                                                        smithy.SchemaExtensions
-	e_LFResourceType                                                                smithy.SchemaExtensions
-	eLFTag                                                                          smithy.SchemaExtensions
-	eLFTag_TagKey                                                                   smithy.SchemaExtensions
-	eLFTag_TagValues                                                                smithy.SchemaExtensions
-	eLFTagPolicyDetails                                                             smithy.SchemaExtensions
-	eLFTagPolicyDetails_CatalogId                                                   smithy.SchemaExtensions
-	eLFTagPolicyDetails_ResourceType                                                smithy.SchemaExtensions
-	eLFTagPolicyDetails_ResourceDetails                                             smithy.SchemaExtensions
-	e_LimitName                                                                     smithy.SchemaExtensions
-	e_ListOf__string                                                                smithy.SchemaExtensions
-	e_ListOf__string_member                                                         smithy.SchemaExtensions
-	e_ListOfAssetDestinationEntry                                                   smithy.SchemaExtensions
-	e_ListOfAssetDestinationEntry_member                                            smithy.SchemaExtensions
-	e_ListOfAssetEntry                                                              smithy.SchemaExtensions
-	e_ListOfAssetEntry_member                                                       smithy.SchemaExtensions
-	e_ListOfAssetSourceEntry                                                        smithy.SchemaExtensions
-	e_ListOfAssetSourceEntry_member                                                 smithy.SchemaExtensions
-	e_ListOfDatabaseLFTagPolicyPermissions                                          smithy.SchemaExtensions
-	e_ListOfDatabaseLFTagPolicyPermissions_member                                   smithy.SchemaExtensions
-	e_ListOfDataGrantSummaryEntry                                                   smithy.SchemaExtensions
-	e_ListOfDataGrantSummaryEntry_member                                            smithy.SchemaExtensions
-	e_ListOfDataSetEntry                                                            smithy.SchemaExtensions
-	e_ListOfDataSetEntry_member                                                     smithy.SchemaExtensions
-	e_ListOfEventActionEntry                                                        smithy.SchemaExtensions
-	e_ListOfEventActionEntry_member                                                 smithy.SchemaExtensions
-	e_ListOfJobEntry                                                                smithy.SchemaExtensions
-	e_ListOfJobEntry_member                                                         smithy.SchemaExtensions
-	e_ListOfJobError                                                                smithy.SchemaExtensions
-	e_ListOfJobError_member                                                         smithy.SchemaExtensions
-	e_ListOfKmsKeysToGrant                                                          smithy.SchemaExtensions
-	e_ListOfKmsKeysToGrant_member                                                   smithy.SchemaExtensions
-	e_ListOfLakeFormationTagPolicies                                                smithy.SchemaExtensions
-	e_ListOfLakeFormationTagPolicies_member                                         smithy.SchemaExtensions
-	e_ListOfLFPermissions                                                           smithy.SchemaExtensions
-	e_ListOfLFPermissions_member                                                    smithy.SchemaExtensions
-	e_ListOfLFTags                                                                  smithy.SchemaExtensions
-	e_ListOfLFTags_member                                                           smithy.SchemaExtensions
-	e_ListOfLFTagValues                                                             smithy.SchemaExtensions
-	e_ListOfLFTagValues_member                                                      smithy.SchemaExtensions
-	e_ListOfReceivedDataGrantSummariesEntry                                         smithy.SchemaExtensions
-	e_ListOfReceivedDataGrantSummariesEntry_member                                  smithy.SchemaExtensions
-	e_ListOfRedshiftDataShareAssetSourceEntry                                       smithy.SchemaExtensions
-	e_ListOfRedshiftDataShareAssetSourceEntry_member                                smithy.SchemaExtensions
-	e_ListOfRedshiftDataShares                                                      smithy.SchemaExtensions
-	e_ListOfRedshiftDataShares_member                                               smithy.SchemaExtensions
-	e_ListOfRevisionDestinationEntry                                                smithy.SchemaExtensions
-	e_ListOfRevisionDestinationEntry_member                                         smithy.SchemaExtensions
-	e_ListOfRevisionEntry                                                           smithy.SchemaExtensions
-	e_ListOfRevisionEntry_member                                                    smithy.SchemaExtensions
-	e_ListOfS3DataAccesses                                                          smithy.SchemaExtensions
-	e_ListOfS3DataAccesses_member                                                   smithy.SchemaExtensions
-	e_ListOfSchemaChangeDetails                                                     smithy.SchemaExtensions
-	e_ListOfSchemaChangeDetails_member                                              smithy.SchemaExtensions
-	e_ListOfTableTagPolicyLFPermissions                                             smithy.SchemaExtensions
-	e_ListOfTableTagPolicyLFPermissions_member                                      smithy.SchemaExtensions
-	e_ListOfTag                                                                     smithy.SchemaExtensions
-	e_ListOfTag_member                                                              smithy.SchemaExtensions
-	e_MapOf__string                                                                 smithy.SchemaExtensions
-	e_MapOf__string_key                                                             smithy.SchemaExtensions
-	e_MapOf__string_value                                                           smithy.SchemaExtensions
-	e_MaxResults                                                                    smithy.SchemaExtensions
-	e_Name                                                                          smithy.SchemaExtensions
-	e_NextToken                                                                     smithy.SchemaExtensions
-	eNotificationDetails                                                            smithy.SchemaExtensions
-	eNotificationDetails_DataUpdate                                                 smithy.SchemaExtensions
-	eNotificationDetails_Deprecation                                                smithy.SchemaExtensions
-	eNotificationDetails_SchemaChange                                               smithy.SchemaExtensions
-	e_NotificationType                                                              smithy.SchemaExtensions
-	e_Origin                                                                        smithy.SchemaExtensions
-	eOriginDetails                                                                  smithy.SchemaExtensions
-	eOriginDetails_ProductId                                                        smithy.SchemaExtensions
-	eOriginDetails_DataGrantId                                                      smithy.SchemaExtensions
-	e_ProtocolType                                                                  smithy.SchemaExtensions
-	eReceivedDataGrantSummariesEntry                                                smithy.SchemaExtensions
-	eReceivedDataGrantSummariesEntry_Name                                           smithy.SchemaExtensions
-	eReceivedDataGrantSummariesEntry_SenderPrincipal                                smithy.SchemaExtensions
-	eReceivedDataGrantSummariesEntry_ReceiverPrincipal                              smithy.SchemaExtensions
-	eReceivedDataGrantSummariesEntry_AcceptanceState                                smithy.SchemaExtensions
-	eReceivedDataGrantSummariesEntry_AcceptedAt                                     smithy.SchemaExtensions
-	eReceivedDataGrantSummariesEntry_EndsAt                                         smithy.SchemaExtensions
-	eReceivedDataGrantSummariesEntry_DataSetId                                      smithy.SchemaExtensions
-	eReceivedDataGrantSummariesEntry_Id                                             smithy.SchemaExtensions
-	eReceivedDataGrantSummariesEntry_Arn                                            smithy.SchemaExtensions
-	eReceivedDataGrantSummariesEntry_CreatedAt                                      smithy.SchemaExtensions
-	eReceivedDataGrantSummariesEntry_UpdatedAt                                      smithy.SchemaExtensions
-	e_ReceiverPrincipal                                                             smithy.SchemaExtensions
-	eRedshiftDataShareAsset                                                         smithy.SchemaExtensions
-	eRedshiftDataShareAsset_Arn                                                     smithy.SchemaExtensions
-	eRedshiftDataShareAssetSourceEntry                                              smithy.SchemaExtensions
-	eRedshiftDataShareAssetSourceEntry_DataShareArn                                 smithy.SchemaExtensions
-	eRedshiftDataShareDetails                                                       smithy.SchemaExtensions
-	eRedshiftDataShareDetails_Arn                                                   smithy.SchemaExtensions
-	eRedshiftDataShareDetails_Database                                              smithy.SchemaExtensions
-	eRedshiftDataShareDetails_Function                                              smithy.SchemaExtensions
-	eRedshiftDataShareDetails_Table                                                 smithy.SchemaExtensions
-	eRedshiftDataShareDetails_Schema                                                smithy.SchemaExtensions
-	eRedshiftDataShareDetails_View                                                  smithy.SchemaExtensions
-	eRequestDetails                                                                 smithy.SchemaExtensions
-	eRequestDetails_ExportAssetToSignedUrl                                          smithy.SchemaExtensions
-	eRequestDetails_ExportAssetsToS3                                                smithy.SchemaExtensions
-	eRequestDetails_ExportRevisionsToS3                                             smithy.SchemaExtensions
-	eRequestDetails_ImportAssetFromSignedUrl                                        smithy.SchemaExtensions
-	eRequestDetails_ImportAssetsFromS3                                              smithy.SchemaExtensions
-	eRequestDetails_ImportAssetsFromRedshiftDataShares                              smithy.SchemaExtensions
-	eRequestDetails_ImportAssetFromApiGatewayApi                                    smithy.SchemaExtensions
-	eRequestDetails_CreateS3DataAccessFromS3Bucket                                  smithy.SchemaExtensions
-	eRequestDetails_ImportAssetsFromLakeFormationTagPolicy                          smithy.SchemaExtensions
-	eResourceNotFoundException                                                      smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                              smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceId                                           smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceType                                         smithy.SchemaExtensions
-	e_ResourceType                                                                  smithy.SchemaExtensions
-	eResponseDetails                                                                smithy.SchemaExtensions
-	eResponseDetails_ExportAssetToSignedUrl                                         smithy.SchemaExtensions
-	eResponseDetails_ExportAssetsToS3                                               smithy.SchemaExtensions
-	eResponseDetails_ExportRevisionsToS3                                            smithy.SchemaExtensions
-	eResponseDetails_ImportAssetFromSignedUrl                                       smithy.SchemaExtensions
-	eResponseDetails_ImportAssetsFromS3                                             smithy.SchemaExtensions
-	eResponseDetails_ImportAssetsFromRedshiftDataShares                             smithy.SchemaExtensions
-	eResponseDetails_ImportAssetFromApiGatewayApi                                   smithy.SchemaExtensions
-	eResponseDetails_CreateS3DataAccessFromS3Bucket                                 smithy.SchemaExtensions
-	eResponseDetails_ImportAssetsFromLakeFormationTagPolicy                         smithy.SchemaExtensions
-	eRevisionDestinationEntry                                                       smithy.SchemaExtensions
-	eRevisionDestinationEntry_Bucket                                                smithy.SchemaExtensions
-	eRevisionDestinationEntry_KeyPattern                                            smithy.SchemaExtensions
-	eRevisionDestinationEntry_RevisionId                                            smithy.SchemaExtensions
-	eRevisionEntry                                                                  smithy.SchemaExtensions
-	eRevisionEntry_Arn                                                              smithy.SchemaExtensions
-	eRevisionEntry_Comment                                                          smithy.SchemaExtensions
-	eRevisionEntry_CreatedAt                                                        smithy.SchemaExtensions
-	eRevisionEntry_DataSetId                                                        smithy.SchemaExtensions
-	eRevisionEntry_Finalized                                                        smithy.SchemaExtensions
-	eRevisionEntry_Id                                                               smithy.SchemaExtensions
-	eRevisionEntry_SourceId                                                         smithy.SchemaExtensions
-	eRevisionEntry_UpdatedAt                                                        smithy.SchemaExtensions
-	eRevisionEntry_RevocationComment                                                smithy.SchemaExtensions
-	eRevisionEntry_Revoked                                                          smithy.SchemaExtensions
-	eRevisionEntry_RevokedAt                                                        smithy.SchemaExtensions
-	eRevisionPublished                                                              smithy.SchemaExtensions
-	eRevisionPublished_DataSetId                                                    smithy.SchemaExtensions
-	e_RoleArn                                                                       smithy.SchemaExtensions
-	eS3DataAccessAsset                                                              smithy.SchemaExtensions
-	eS3DataAccessAsset_Bucket                                                       smithy.SchemaExtensions
-	eS3DataAccessAsset_KeyPrefixes                                                  smithy.SchemaExtensions
-	eS3DataAccessAsset_Keys                                                         smithy.SchemaExtensions
-	eS3DataAccessAsset_S3AccessPointAlias                                           smithy.SchemaExtensions
-	eS3DataAccessAsset_S3AccessPointArn                                             smithy.SchemaExtensions
-	eS3DataAccessAsset_KmsKeysToGrant                                               smithy.SchemaExtensions
-	eS3DataAccessAssetSourceEntry                                                   smithy.SchemaExtensions
-	eS3DataAccessAssetSourceEntry_Bucket                                            smithy.SchemaExtensions
-	eS3DataAccessAssetSourceEntry_KeyPrefixes                                       smithy.SchemaExtensions
-	eS3DataAccessAssetSourceEntry_Keys                                              smithy.SchemaExtensions
-	eS3DataAccessAssetSourceEntry_KmsKeysToGrant                                    smithy.SchemaExtensions
-	eS3DataAccessDetails                                                            smithy.SchemaExtensions
-	eS3DataAccessDetails_KeyPrefixes                                                smithy.SchemaExtensions
-	eS3DataAccessDetails_Keys                                                       smithy.SchemaExtensions
-	eS3SnapshotAsset                                                                smithy.SchemaExtensions
-	eS3SnapshotAsset_Size                                                           smithy.SchemaExtensions
-	eSchemaChangeDetails                                                            smithy.SchemaExtensions
-	eSchemaChangeDetails_Name                                                       smithy.SchemaExtensions
-	eSchemaChangeDetails_Type                                                       smithy.SchemaExtensions
-	eSchemaChangeDetails_Description                                                smithy.SchemaExtensions
-	eSchemaChangeRequestDetails                                                     smithy.SchemaExtensions
-	eSchemaChangeRequestDetails_Changes                                             smithy.SchemaExtensions
-	eSchemaChangeRequestDetails_SchemaChangeAt                                      smithy.SchemaExtensions
-	e_SchemaChangeType                                                              smithy.SchemaExtensions
-	eScopeDetails                                                                   smithy.SchemaExtensions
-	eScopeDetails_LakeFormationTagPolicies                                          smithy.SchemaExtensions
-	eScopeDetails_RedshiftDataShares                                                smithy.SchemaExtensions
-	eScopeDetails_S3DataAccesses                                                    smithy.SchemaExtensions
-	e_SenderPrincipal                                                               smithy.SchemaExtensions
-	e_ServerSideEncryptionTypes                                                     smithy.SchemaExtensions
-	eServiceLimitExceededException                                                  smithy.SchemaExtensions
-	eServiceLimitExceededException_LimitName                                        smithy.SchemaExtensions
-	eServiceLimitExceededException_LimitValue                                       smithy.SchemaExtensions
-	eServiceLimitExceededException_Message                                          smithy.SchemaExtensions
-	e_State                                                                         smithy.SchemaExtensions
-	eTableLFTagPolicy                                                               smithy.SchemaExtensions
-	eTableLFTagPolicy_Expression                                                    smithy.SchemaExtensions
-	eTableLFTagPolicyAndPermissions                                                 smithy.SchemaExtensions
-	eTableLFTagPolicyAndPermissions_Expression                                      smithy.SchemaExtensions
-	eTableLFTagPolicyAndPermissions_Permissions                                     smithy.SchemaExtensions
-	e_TableTagPolicyLFPermission                                                    smithy.SchemaExtensions
-	eTag                                                                            smithy.SchemaExtensions
-	eTag_Key                                                                        smithy.SchemaExtensions
-	eTag_Value                                                                      smithy.SchemaExtensions
-	eThrottlingException                                                            smithy.SchemaExtensions
-	eThrottlingException_Message                                                    smithy.SchemaExtensions
-	e_Timestamp                                                                     smithy.SchemaExtensions
-	e_Type                                                                          smithy.SchemaExtensions
-	eValidationException                                                            smithy.SchemaExtensions
-	eValidationException_Message                                                    smithy.SchemaExtensions
-	eValidationException_ExceptionCause                                             smithy.SchemaExtensions
-	eAcceptDataGrantRequest                                                         smithy.SchemaExtensions
-	eAcceptDataGrantRequest_DataGrantArn                                            smithy.SchemaExtensions
-	eAcceptDataGrantResponse                                                        smithy.SchemaExtensions
-	eAcceptDataGrantResponse_Name                                                   smithy.SchemaExtensions
-	eAcceptDataGrantResponse_SenderPrincipal                                        smithy.SchemaExtensions
-	eAcceptDataGrantResponse_ReceiverPrincipal                                      smithy.SchemaExtensions
-	eAcceptDataGrantResponse_Description                                            smithy.SchemaExtensions
-	eAcceptDataGrantResponse_AcceptanceState                                        smithy.SchemaExtensions
-	eAcceptDataGrantResponse_AcceptedAt                                             smithy.SchemaExtensions
-	eAcceptDataGrantResponse_EndsAt                                                 smithy.SchemaExtensions
-	eAcceptDataGrantResponse_GrantDistributionScope                                 smithy.SchemaExtensions
-	eAcceptDataGrantResponse_DataSetId                                              smithy.SchemaExtensions
-	eAcceptDataGrantResponse_Id                                                     smithy.SchemaExtensions
-	eAcceptDataGrantResponse_Arn                                                    smithy.SchemaExtensions
-	eAcceptDataGrantResponse_CreatedAt                                              smithy.SchemaExtensions
-	eAcceptDataGrantResponse_UpdatedAt                                              smithy.SchemaExtensions
-	eCancelJobRequest                                                               smithy.SchemaExtensions
-	eCancelJobRequest_JobId                                                         smithy.SchemaExtensions
-	eCreateDataGrantRequest                                                         smithy.SchemaExtensions
-	eCreateDataGrantRequest_Name                                                    smithy.SchemaExtensions
-	eCreateDataGrantRequest_GrantDistributionScope                                  smithy.SchemaExtensions
-	eCreateDataGrantRequest_ReceiverPrincipal                                       smithy.SchemaExtensions
-	eCreateDataGrantRequest_SourceDataSetId                                         smithy.SchemaExtensions
-	eCreateDataGrantRequest_EndsAt                                                  smithy.SchemaExtensions
-	eCreateDataGrantRequest_Description                                             smithy.SchemaExtensions
-	eCreateDataGrantRequest_Tags                                                    smithy.SchemaExtensions
-	eCreateDataGrantResponse                                                        smithy.SchemaExtensions
-	eCreateDataGrantResponse_Name                                                   smithy.SchemaExtensions
-	eCreateDataGrantResponse_SenderPrincipal                                        smithy.SchemaExtensions
-	eCreateDataGrantResponse_ReceiverPrincipal                                      smithy.SchemaExtensions
-	eCreateDataGrantResponse_Description                                            smithy.SchemaExtensions
-	eCreateDataGrantResponse_AcceptanceState                                        smithy.SchemaExtensions
-	eCreateDataGrantResponse_AcceptedAt                                             smithy.SchemaExtensions
-	eCreateDataGrantResponse_EndsAt                                                 smithy.SchemaExtensions
-	eCreateDataGrantResponse_GrantDistributionScope                                 smithy.SchemaExtensions
-	eCreateDataGrantResponse_DataSetId                                              smithy.SchemaExtensions
-	eCreateDataGrantResponse_SourceDataSetId                                        smithy.SchemaExtensions
-	eCreateDataGrantResponse_Id                                                     smithy.SchemaExtensions
-	eCreateDataGrantResponse_Arn                                                    smithy.SchemaExtensions
-	eCreateDataGrantResponse_CreatedAt                                              smithy.SchemaExtensions
-	eCreateDataGrantResponse_UpdatedAt                                              smithy.SchemaExtensions
-	eCreateDataGrantResponse_Tags                                                   smithy.SchemaExtensions
-	eCreateDataSetRequest                                                           smithy.SchemaExtensions
-	eCreateDataSetRequest_AssetType                                                 smithy.SchemaExtensions
-	eCreateDataSetRequest_Description                                               smithy.SchemaExtensions
-	eCreateDataSetRequest_Name                                                      smithy.SchemaExtensions
-	eCreateDataSetRequest_Tags                                                      smithy.SchemaExtensions
-	eCreateDataSetResponse                                                          smithy.SchemaExtensions
-	eCreateDataSetResponse_Arn                                                      smithy.SchemaExtensions
-	eCreateDataSetResponse_AssetType                                                smithy.SchemaExtensions
-	eCreateDataSetResponse_CreatedAt                                                smithy.SchemaExtensions
-	eCreateDataSetResponse_Description                                              smithy.SchemaExtensions
-	eCreateDataSetResponse_Id                                                       smithy.SchemaExtensions
-	eCreateDataSetResponse_Name                                                     smithy.SchemaExtensions
-	eCreateDataSetResponse_Origin                                                   smithy.SchemaExtensions
-	eCreateDataSetResponse_OriginDetails                                            smithy.SchemaExtensions
-	eCreateDataSetResponse_SourceId                                                 smithy.SchemaExtensions
-	eCreateDataSetResponse_Tags                                                     smithy.SchemaExtensions
-	eCreateDataSetResponse_UpdatedAt                                                smithy.SchemaExtensions
-	eCreateEventActionRequest                                                       smithy.SchemaExtensions
-	eCreateEventActionRequest_Action                                                smithy.SchemaExtensions
-	eCreateEventActionRequest_Event                                                 smithy.SchemaExtensions
-	eCreateEventActionRequest_Tags                                                  smithy.SchemaExtensions
-	eCreateEventActionResponse                                                      smithy.SchemaExtensions
-	eCreateEventActionResponse_Action                                               smithy.SchemaExtensions
-	eCreateEventActionResponse_Arn                                                  smithy.SchemaExtensions
-	eCreateEventActionResponse_CreatedAt                                            smithy.SchemaExtensions
-	eCreateEventActionResponse_Event                                                smithy.SchemaExtensions
-	eCreateEventActionResponse_Id                                                   smithy.SchemaExtensions
-	eCreateEventActionResponse_Tags                                                 smithy.SchemaExtensions
-	eCreateEventActionResponse_UpdatedAt                                            smithy.SchemaExtensions
-	eCreateJobRequest                                                               smithy.SchemaExtensions
-	eCreateJobRequest_AssetConfiguration                                            smithy.SchemaExtensions
-	eCreateJobRequest_Details                                                       smithy.SchemaExtensions
-	eCreateJobRequest_Type                                                          smithy.SchemaExtensions
-	eCreateJobResponse                                                              smithy.SchemaExtensions
-	eCreateJobResponse_Arn                                                          smithy.SchemaExtensions
-	eCreateJobResponse_AssetConfiguration                                           smithy.SchemaExtensions
-	eCreateJobResponse_CreatedAt                                                    smithy.SchemaExtensions
-	eCreateJobResponse_Details                                                      smithy.SchemaExtensions
-	eCreateJobResponse_Errors                                                       smithy.SchemaExtensions
-	eCreateJobResponse_Id                                                           smithy.SchemaExtensions
-	eCreateJobResponse_State                                                        smithy.SchemaExtensions
-	eCreateJobResponse_Type                                                         smithy.SchemaExtensions
-	eCreateJobResponse_UpdatedAt                                                    smithy.SchemaExtensions
-	eCreateRevisionRequest                                                          smithy.SchemaExtensions
-	eCreateRevisionRequest_Comment                                                  smithy.SchemaExtensions
-	eCreateRevisionRequest_DataSetId                                                smithy.SchemaExtensions
-	eCreateRevisionRequest_Tags                                                     smithy.SchemaExtensions
-	eCreateRevisionResponse                                                         smithy.SchemaExtensions
-	eCreateRevisionResponse_Arn                                                     smithy.SchemaExtensions
-	eCreateRevisionResponse_Comment                                                 smithy.SchemaExtensions
-	eCreateRevisionResponse_CreatedAt                                               smithy.SchemaExtensions
-	eCreateRevisionResponse_DataSetId                                               smithy.SchemaExtensions
-	eCreateRevisionResponse_Finalized                                               smithy.SchemaExtensions
-	eCreateRevisionResponse_Id                                                      smithy.SchemaExtensions
-	eCreateRevisionResponse_SourceId                                                smithy.SchemaExtensions
-	eCreateRevisionResponse_Tags                                                    smithy.SchemaExtensions
-	eCreateRevisionResponse_UpdatedAt                                               smithy.SchemaExtensions
-	eCreateRevisionResponse_RevocationComment                                       smithy.SchemaExtensions
-	eCreateRevisionResponse_Revoked                                                 smithy.SchemaExtensions
-	eCreateRevisionResponse_RevokedAt                                               smithy.SchemaExtensions
-	eDeleteAssetRequest                                                             smithy.SchemaExtensions
-	eDeleteAssetRequest_AssetId                                                     smithy.SchemaExtensions
-	eDeleteAssetRequest_DataSetId                                                   smithy.SchemaExtensions
-	eDeleteAssetRequest_RevisionId                                                  smithy.SchemaExtensions
-	eDeleteDataGrantRequest                                                         smithy.SchemaExtensions
-	eDeleteDataGrantRequest_DataGrantId                                             smithy.SchemaExtensions
-	eDeleteDataSetRequest                                                           smithy.SchemaExtensions
-	eDeleteDataSetRequest_DataSetId                                                 smithy.SchemaExtensions
-	eDeleteEventActionRequest                                                       smithy.SchemaExtensions
-	eDeleteEventActionRequest_EventActionId                                         smithy.SchemaExtensions
-	eDeleteRevisionRequest                                                          smithy.SchemaExtensions
-	eDeleteRevisionRequest_DataSetId                                                smithy.SchemaExtensions
-	eDeleteRevisionRequest_RevisionId                                               smithy.SchemaExtensions
-	eGetAssetRequest                                                                smithy.SchemaExtensions
-	eGetAssetRequest_AssetId                                                        smithy.SchemaExtensions
-	eGetAssetRequest_DataSetId                                                      smithy.SchemaExtensions
-	eGetAssetRequest_RevisionId                                                     smithy.SchemaExtensions
-	eGetAssetResponse                                                               smithy.SchemaExtensions
-	eGetAssetResponse_Arn                                                           smithy.SchemaExtensions
-	eGetAssetResponse_AssetDetails                                                  smithy.SchemaExtensions
-	eGetAssetResponse_AssetType                                                     smithy.SchemaExtensions
-	eGetAssetResponse_CreatedAt                                                     smithy.SchemaExtensions
-	eGetAssetResponse_DataSetId                                                     smithy.SchemaExtensions
-	eGetAssetResponse_Id                                                            smithy.SchemaExtensions
-	eGetAssetResponse_Name                                                          smithy.SchemaExtensions
-	eGetAssetResponse_RevisionId                                                    smithy.SchemaExtensions
-	eGetAssetResponse_SourceId                                                      smithy.SchemaExtensions
-	eGetAssetResponse_Tags                                                          smithy.SchemaExtensions
-	eGetAssetResponse_UpdatedAt                                                     smithy.SchemaExtensions
-	eGetDataGrantRequest                                                            smithy.SchemaExtensions
-	eGetDataGrantRequest_DataGrantId                                                smithy.SchemaExtensions
-	eGetDataGrantResponse                                                           smithy.SchemaExtensions
-	eGetDataGrantResponse_Name                                                      smithy.SchemaExtensions
-	eGetDataGrantResponse_SenderPrincipal                                           smithy.SchemaExtensions
-	eGetDataGrantResponse_ReceiverPrincipal                                         smithy.SchemaExtensions
-	eGetDataGrantResponse_Description                                               smithy.SchemaExtensions
-	eGetDataGrantResponse_AcceptanceState                                           smithy.SchemaExtensions
-	eGetDataGrantResponse_AcceptedAt                                                smithy.SchemaExtensions
-	eGetDataGrantResponse_EndsAt                                                    smithy.SchemaExtensions
-	eGetDataGrantResponse_GrantDistributionScope                                    smithy.SchemaExtensions
-	eGetDataGrantResponse_DataSetId                                                 smithy.SchemaExtensions
-	eGetDataGrantResponse_SourceDataSetId                                           smithy.SchemaExtensions
-	eGetDataGrantResponse_Id                                                        smithy.SchemaExtensions
-	eGetDataGrantResponse_Arn                                                       smithy.SchemaExtensions
-	eGetDataGrantResponse_CreatedAt                                                 smithy.SchemaExtensions
-	eGetDataGrantResponse_UpdatedAt                                                 smithy.SchemaExtensions
-	eGetDataGrantResponse_Tags                                                      smithy.SchemaExtensions
-	eGetDataSetRequest                                                              smithy.SchemaExtensions
-	eGetDataSetRequest_DataSetId                                                    smithy.SchemaExtensions
-	eGetDataSetResponse                                                             smithy.SchemaExtensions
-	eGetDataSetResponse_Arn                                                         smithy.SchemaExtensions
-	eGetDataSetResponse_AssetType                                                   smithy.SchemaExtensions
-	eGetDataSetResponse_CreatedAt                                                   smithy.SchemaExtensions
-	eGetDataSetResponse_Description                                                 smithy.SchemaExtensions
-	eGetDataSetResponse_Id                                                          smithy.SchemaExtensions
-	eGetDataSetResponse_Name                                                        smithy.SchemaExtensions
-	eGetDataSetResponse_Origin                                                      smithy.SchemaExtensions
-	eGetDataSetResponse_OriginDetails                                               smithy.SchemaExtensions
-	eGetDataSetResponse_SourceId                                                    smithy.SchemaExtensions
-	eGetDataSetResponse_Tags                                                        smithy.SchemaExtensions
-	eGetDataSetResponse_UpdatedAt                                                   smithy.SchemaExtensions
-	eGetEventActionRequest                                                          smithy.SchemaExtensions
-	eGetEventActionRequest_EventActionId                                            smithy.SchemaExtensions
-	eGetEventActionResponse                                                         smithy.SchemaExtensions
-	eGetEventActionResponse_Action                                                  smithy.SchemaExtensions
-	eGetEventActionResponse_Arn                                                     smithy.SchemaExtensions
-	eGetEventActionResponse_CreatedAt                                               smithy.SchemaExtensions
-	eGetEventActionResponse_Event                                                   smithy.SchemaExtensions
-	eGetEventActionResponse_Id                                                      smithy.SchemaExtensions
-	eGetEventActionResponse_Tags                                                    smithy.SchemaExtensions
-	eGetEventActionResponse_UpdatedAt                                               smithy.SchemaExtensions
-	eGetJobRequest                                                                  smithy.SchemaExtensions
-	eGetJobRequest_JobId                                                            smithy.SchemaExtensions
-	eGetJobResponse                                                                 smithy.SchemaExtensions
-	eGetJobResponse_Arn                                                             smithy.SchemaExtensions
-	eGetJobResponse_AssetConfiguration                                              smithy.SchemaExtensions
-	eGetJobResponse_CreatedAt                                                       smithy.SchemaExtensions
-	eGetJobResponse_Details                                                         smithy.SchemaExtensions
-	eGetJobResponse_Errors                                                          smithy.SchemaExtensions
-	eGetJobResponse_Id                                                              smithy.SchemaExtensions
-	eGetJobResponse_State                                                           smithy.SchemaExtensions
-	eGetJobResponse_Type                                                            smithy.SchemaExtensions
-	eGetJobResponse_UpdatedAt                                                       smithy.SchemaExtensions
-	eGetReceivedDataGrantRequest                                                    smithy.SchemaExtensions
-	eGetReceivedDataGrantRequest_DataGrantArn                                       smithy.SchemaExtensions
-	eGetReceivedDataGrantResponse                                                   smithy.SchemaExtensions
-	eGetReceivedDataGrantResponse_Name                                              smithy.SchemaExtensions
-	eGetReceivedDataGrantResponse_SenderPrincipal                                   smithy.SchemaExtensions
-	eGetReceivedDataGrantResponse_ReceiverPrincipal                                 smithy.SchemaExtensions
-	eGetReceivedDataGrantResponse_Description                                       smithy.SchemaExtensions
-	eGetReceivedDataGrantResponse_AcceptanceState                                   smithy.SchemaExtensions
-	eGetReceivedDataGrantResponse_AcceptedAt                                        smithy.SchemaExtensions
-	eGetReceivedDataGrantResponse_EndsAt                                            smithy.SchemaExtensions
-	eGetReceivedDataGrantResponse_GrantDistributionScope                            smithy.SchemaExtensions
-	eGetReceivedDataGrantResponse_DataSetId                                         smithy.SchemaExtensions
-	eGetReceivedDataGrantResponse_Id                                                smithy.SchemaExtensions
-	eGetReceivedDataGrantResponse_Arn                                               smithy.SchemaExtensions
-	eGetReceivedDataGrantResponse_CreatedAt                                         smithy.SchemaExtensions
-	eGetReceivedDataGrantResponse_UpdatedAt                                         smithy.SchemaExtensions
-	eGetRevisionRequest                                                             smithy.SchemaExtensions
-	eGetRevisionRequest_DataSetId                                                   smithy.SchemaExtensions
-	eGetRevisionRequest_RevisionId                                                  smithy.SchemaExtensions
-	eGetRevisionResponse                                                            smithy.SchemaExtensions
-	eGetRevisionResponse_Arn                                                        smithy.SchemaExtensions
-	eGetRevisionResponse_Comment                                                    smithy.SchemaExtensions
-	eGetRevisionResponse_CreatedAt                                                  smithy.SchemaExtensions
-	eGetRevisionResponse_DataSetId                                                  smithy.SchemaExtensions
-	eGetRevisionResponse_Finalized                                                  smithy.SchemaExtensions
-	eGetRevisionResponse_Id                                                         smithy.SchemaExtensions
-	eGetRevisionResponse_SourceId                                                   smithy.SchemaExtensions
-	eGetRevisionResponse_Tags                                                       smithy.SchemaExtensions
-	eGetRevisionResponse_UpdatedAt                                                  smithy.SchemaExtensions
-	eGetRevisionResponse_RevocationComment                                          smithy.SchemaExtensions
-	eGetRevisionResponse_Revoked                                                    smithy.SchemaExtensions
-	eGetRevisionResponse_RevokedAt                                                  smithy.SchemaExtensions
-	eListDataGrantsRequest                                                          smithy.SchemaExtensions
-	eListDataGrantsRequest_MaxResults                                               smithy.SchemaExtensions
-	eListDataGrantsRequest_NextToken                                                smithy.SchemaExtensions
-	eListDataGrantsResponse                                                         smithy.SchemaExtensions
-	eListDataGrantsResponse_DataGrantSummaries                                      smithy.SchemaExtensions
-	eListDataGrantsResponse_NextToken                                               smithy.SchemaExtensions
-	eListDataSetRevisionsRequest                                                    smithy.SchemaExtensions
-	eListDataSetRevisionsRequest_DataSetId                                          smithy.SchemaExtensions
-	eListDataSetRevisionsRequest_MaxResults                                         smithy.SchemaExtensions
-	eListDataSetRevisionsRequest_NextToken                                          smithy.SchemaExtensions
-	eListDataSetRevisionsResponse                                                   smithy.SchemaExtensions
-	eListDataSetRevisionsResponse_NextToken                                         smithy.SchemaExtensions
-	eListDataSetRevisionsResponse_Revisions                                         smithy.SchemaExtensions
-	eListDataSetsRequest                                                            smithy.SchemaExtensions
-	eListDataSetsRequest_MaxResults                                                 smithy.SchemaExtensions
-	eListDataSetsRequest_NextToken                                                  smithy.SchemaExtensions
-	eListDataSetsRequest_Origin                                                     smithy.SchemaExtensions
-	eListDataSetsResponse                                                           smithy.SchemaExtensions
-	eListDataSetsResponse_DataSets                                                  smithy.SchemaExtensions
-	eListDataSetsResponse_NextToken                                                 smithy.SchemaExtensions
-	eListEventActionsRequest                                                        smithy.SchemaExtensions
-	eListEventActionsRequest_EventSourceId                                          smithy.SchemaExtensions
-	eListEventActionsRequest_MaxResults                                             smithy.SchemaExtensions
-	eListEventActionsRequest_NextToken                                              smithy.SchemaExtensions
-	eListEventActionsResponse                                                       smithy.SchemaExtensions
-	eListEventActionsResponse_EventActions                                          smithy.SchemaExtensions
-	eListEventActionsResponse_NextToken                                             smithy.SchemaExtensions
-	eListJobsRequest                                                                smithy.SchemaExtensions
-	eListJobsRequest_DataSetId                                                      smithy.SchemaExtensions
-	eListJobsRequest_MaxResults                                                     smithy.SchemaExtensions
-	eListJobsRequest_NextToken                                                      smithy.SchemaExtensions
-	eListJobsRequest_RevisionId                                                     smithy.SchemaExtensions
-	eListJobsResponse                                                               smithy.SchemaExtensions
-	eListJobsResponse_Jobs                                                          smithy.SchemaExtensions
-	eListJobsResponse_NextToken                                                     smithy.SchemaExtensions
-	eListReceivedDataGrantsRequest                                                  smithy.SchemaExtensions
-	eListReceivedDataGrantsRequest_MaxResults                                       smithy.SchemaExtensions
-	eListReceivedDataGrantsRequest_NextToken                                        smithy.SchemaExtensions
-	eListReceivedDataGrantsRequest_AcceptanceState                                  smithy.SchemaExtensions
-	eListReceivedDataGrantsResponse                                                 smithy.SchemaExtensions
-	eListReceivedDataGrantsResponse_DataGrantSummaries                              smithy.SchemaExtensions
-	eListReceivedDataGrantsResponse_NextToken                                       smithy.SchemaExtensions
-	eListRevisionAssetsRequest                                                      smithy.SchemaExtensions
-	eListRevisionAssetsRequest_DataSetId                                            smithy.SchemaExtensions
-	eListRevisionAssetsRequest_MaxResults                                           smithy.SchemaExtensions
-	eListRevisionAssetsRequest_NextToken                                            smithy.SchemaExtensions
-	eListRevisionAssetsRequest_RevisionId                                           smithy.SchemaExtensions
-	eListRevisionAssetsResponse                                                     smithy.SchemaExtensions
-	eListRevisionAssetsResponse_Assets                                              smithy.SchemaExtensions
-	eListRevisionAssetsResponse_NextToken                                           smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                     smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                                         smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                    smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                               smithy.SchemaExtensions
-	eRevokeRevisionRequest                                                          smithy.SchemaExtensions
-	eRevokeRevisionRequest_DataSetId                                                smithy.SchemaExtensions
-	eRevokeRevisionRequest_RevisionId                                               smithy.SchemaExtensions
-	eRevokeRevisionRequest_RevocationComment                                        smithy.SchemaExtensions
-	eRevokeRevisionResponse                                                         smithy.SchemaExtensions
-	eRevokeRevisionResponse_Arn                                                     smithy.SchemaExtensions
-	eRevokeRevisionResponse_Comment                                                 smithy.SchemaExtensions
-	eRevokeRevisionResponse_CreatedAt                                               smithy.SchemaExtensions
-	eRevokeRevisionResponse_DataSetId                                               smithy.SchemaExtensions
-	eRevokeRevisionResponse_Finalized                                               smithy.SchemaExtensions
-	eRevokeRevisionResponse_Id                                                      smithy.SchemaExtensions
-	eRevokeRevisionResponse_SourceId                                                smithy.SchemaExtensions
-	eRevokeRevisionResponse_UpdatedAt                                               smithy.SchemaExtensions
-	eRevokeRevisionResponse_RevocationComment                                       smithy.SchemaExtensions
-	eRevokeRevisionResponse_Revoked                                                 smithy.SchemaExtensions
-	eRevokeRevisionResponse_RevokedAt                                               smithy.SchemaExtensions
-	eSendApiAssetRequest                                                            smithy.SchemaExtensions
-	eSendApiAssetRequest_Body                                                       smithy.SchemaExtensions
-	eSendApiAssetRequest_QueryStringParameters                                      smithy.SchemaExtensions
-	eSendApiAssetRequest_AssetId                                                    smithy.SchemaExtensions
-	eSendApiAssetRequest_DataSetId                                                  smithy.SchemaExtensions
-	eSendApiAssetRequest_RequestHeaders                                             smithy.SchemaExtensions
-	eSendApiAssetRequest_Method                                                     smithy.SchemaExtensions
-	eSendApiAssetRequest_Path                                                       smithy.SchemaExtensions
-	eSendApiAssetRequest_RevisionId                                                 smithy.SchemaExtensions
-	eSendApiAssetResponse                                                           smithy.SchemaExtensions
-	eSendApiAssetResponse_Body                                                      smithy.SchemaExtensions
-	eSendApiAssetResponse_ResponseHeaders                                           smithy.SchemaExtensions
-	eSendDataSetNotificationRequest                                                 smithy.SchemaExtensions
-	eSendDataSetNotificationRequest_Scope                                           smithy.SchemaExtensions
-	eSendDataSetNotificationRequest_ClientToken                                     smithy.SchemaExtensions
-	eSendDataSetNotificationRequest_Comment                                         smithy.SchemaExtensions
-	eSendDataSetNotificationRequest_DataSetId                                       smithy.SchemaExtensions
-	eSendDataSetNotificationRequest_Details                                         smithy.SchemaExtensions
-	eSendDataSetNotificationRequest_Type                                            smithy.SchemaExtensions
-	eSendDataSetNotificationResponse                                                smithy.SchemaExtensions
-	eStartJobRequest                                                                smithy.SchemaExtensions
-	eStartJobRequest_JobId                                                          smithy.SchemaExtensions
-	eStartJobResponse                                                               smithy.SchemaExtensions
-	eTagResourceRequest                                                             smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                                 smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                                        smithy.SchemaExtensions
-	eUntagResourceRequest                                                           smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                                               smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                                   smithy.SchemaExtensions
-	eUpdateAssetRequest                                                             smithy.SchemaExtensions
-	eUpdateAssetRequest_AssetId                                                     smithy.SchemaExtensions
-	eUpdateAssetRequest_DataSetId                                                   smithy.SchemaExtensions
-	eUpdateAssetRequest_Name                                                        smithy.SchemaExtensions
-	eUpdateAssetRequest_RevisionId                                                  smithy.SchemaExtensions
-	eUpdateAssetResponse                                                            smithy.SchemaExtensions
-	eUpdateAssetResponse_Arn                                                        smithy.SchemaExtensions
-	eUpdateAssetResponse_AssetDetails                                               smithy.SchemaExtensions
-	eUpdateAssetResponse_AssetType                                                  smithy.SchemaExtensions
-	eUpdateAssetResponse_CreatedAt                                                  smithy.SchemaExtensions
-	eUpdateAssetResponse_DataSetId                                                  smithy.SchemaExtensions
-	eUpdateAssetResponse_Id                                                         smithy.SchemaExtensions
-	eUpdateAssetResponse_Name                                                       smithy.SchemaExtensions
-	eUpdateAssetResponse_RevisionId                                                 smithy.SchemaExtensions
-	eUpdateAssetResponse_SourceId                                                   smithy.SchemaExtensions
-	eUpdateAssetResponse_UpdatedAt                                                  smithy.SchemaExtensions
-	eUpdateDataSetRequest                                                           smithy.SchemaExtensions
-	eUpdateDataSetRequest_DataSetId                                                 smithy.SchemaExtensions
-	eUpdateDataSetRequest_Description                                               smithy.SchemaExtensions
-	eUpdateDataSetRequest_Name                                                      smithy.SchemaExtensions
-	eUpdateDataSetResponse                                                          smithy.SchemaExtensions
-	eUpdateDataSetResponse_Arn                                                      smithy.SchemaExtensions
-	eUpdateDataSetResponse_AssetType                                                smithy.SchemaExtensions
-	eUpdateDataSetResponse_CreatedAt                                                smithy.SchemaExtensions
-	eUpdateDataSetResponse_Description                                              smithy.SchemaExtensions
-	eUpdateDataSetResponse_Id                                                       smithy.SchemaExtensions
-	eUpdateDataSetResponse_Name                                                     smithy.SchemaExtensions
-	eUpdateDataSetResponse_Origin                                                   smithy.SchemaExtensions
-	eUpdateDataSetResponse_OriginDetails                                            smithy.SchemaExtensions
-	eUpdateDataSetResponse_SourceId                                                 smithy.SchemaExtensions
-	eUpdateDataSetResponse_UpdatedAt                                                smithy.SchemaExtensions
-	eUpdateEventActionRequest                                                       smithy.SchemaExtensions
-	eUpdateEventActionRequest_Action                                                smithy.SchemaExtensions
-	eUpdateEventActionRequest_EventActionId                                         smithy.SchemaExtensions
-	eUpdateEventActionResponse                                                      smithy.SchemaExtensions
-	eUpdateEventActionResponse_Action                                               smithy.SchemaExtensions
-	eUpdateEventActionResponse_Arn                                                  smithy.SchemaExtensions
-	eUpdateEventActionResponse_CreatedAt                                            smithy.SchemaExtensions
-	eUpdateEventActionResponse_Event                                                smithy.SchemaExtensions
-	eUpdateEventActionResponse_Id                                                   smithy.SchemaExtensions
-	eUpdateEventActionResponse_UpdatedAt                                            smithy.SchemaExtensions
-	eUpdateRevisionRequest                                                          smithy.SchemaExtensions
-	eUpdateRevisionRequest_Comment                                                  smithy.SchemaExtensions
-	eUpdateRevisionRequest_DataSetId                                                smithy.SchemaExtensions
-	eUpdateRevisionRequest_Finalized                                                smithy.SchemaExtensions
-	eUpdateRevisionRequest_RevisionId                                               smithy.SchemaExtensions
-	eUpdateRevisionResponse                                                         smithy.SchemaExtensions
-	eUpdateRevisionResponse_Arn                                                     smithy.SchemaExtensions
-	eUpdateRevisionResponse_Comment                                                 smithy.SchemaExtensions
-	eUpdateRevisionResponse_CreatedAt                                               smithy.SchemaExtensions
-	eUpdateRevisionResponse_DataSetId                                               smithy.SchemaExtensions
-	eUpdateRevisionResponse_Finalized                                               smithy.SchemaExtensions
-	eUpdateRevisionResponse_Id                                                      smithy.SchemaExtensions
-	eUpdateRevisionResponse_SourceId                                                smithy.SchemaExtensions
-	eUpdateRevisionResponse_UpdatedAt                                               smithy.SchemaExtensions
-	eUpdateRevisionResponse_RevocationComment                                       smithy.SchemaExtensions
-	eUpdateRevisionResponse_Revoked                                                 smithy.SchemaExtensions
-	eUpdateRevisionResponse_RevokedAt                                               smithy.SchemaExtensions
+const ns = "com.amazonaws.dataexchange"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAcceptDataGrant                                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AcceptDataGrant"}
-	iCancelJob                                             = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CancelJob"}
-	iCreateDataGrant                                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateDataGrant"}
-	iCreateDataSet                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateDataSet"}
-	iCreateEventAction                                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateEventAction"}
-	iCreateJob                                             = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateJob"}
-	iCreateRevision                                        = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateRevision"}
-	iDeleteAsset                                           = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DeleteAsset"}
-	iDeleteDataGrant                                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DeleteDataGrant"}
-	iDeleteDataSet                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DeleteDataSet"}
-	iDeleteEventAction                                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DeleteEventAction"}
-	iDeleteRevision                                        = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DeleteRevision"}
-	iGetAsset                                              = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetAsset"}
-	iGetDataGrant                                          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetDataGrant"}
-	iGetDataSet                                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetDataSet"}
-	iGetEventAction                                        = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetEventAction"}
-	iGetJob                                                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetJob"}
-	iGetReceivedDataGrant                                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetReceivedDataGrant"}
-	iGetRevision                                           = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetRevision"}
-	iListDataGrants                                        = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListDataGrants"}
-	iListDataSetRevisions                                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListDataSetRevisions"}
-	iListDataSets                                          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListDataSets"}
-	iListEventActions                                      = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListEventActions"}
-	iListJobs                                              = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListJobs"}
-	iListReceivedDataGrants                                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListReceivedDataGrants"}
-	iListRevisionAssets                                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListRevisionAssets"}
-	iListTagsForResource                                   = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListTagsForResource"}
-	iRevokeRevision                                        = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "RevokeRevision"}
-	iSendApiAsset                                          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "SendApiAsset"}
-	iSendDataSetNotification                               = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "SendDataSetNotification"}
-	iStartJob                                              = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "StartJob"}
-	iTagResource                                           = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "TagResource"}
-	iUntagResource                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "UntagResource"}
-	iUpdateAsset                                           = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "UpdateAsset"}
-	iUpdateDataSet                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "UpdateDataSet"}
-	iUpdateEventAction                                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "UpdateEventAction"}
-	iUpdateRevision                                        = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "UpdateRevision"}
-	i_DataExchange                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DataExchange"}
-	i___boolean                                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "__boolean"}
-	i___double                                             = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "__double"}
-	i___doubleMin0                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "__doubleMin0"}
-	i___string                                             = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "__string"}
-	i___stringMin0Max16384                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "__stringMin0Max16384"}
-	i___stringMin0Max4096                                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "__stringMin0Max4096"}
-	i___stringMin10Max512                                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "__stringMin10Max512"}
-	i___stringMin24Max24PatternAZaZ094AZaZ092AZaZ093       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "__stringMin24Max24PatternAZaZ094AZaZ092AZaZ093"}
-	i_AcceptanceStateFilterValue                           = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AcceptanceStateFilterValue"}
-	i_AcceptanceStateFilterValues                          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AcceptanceStateFilterValues"}
-	iAccessDeniedException                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AccessDeniedException"}
-	iAction                                                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "Action"}
-	i_ApiDescription                                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ApiDescription"}
-	iApiGatewayApiAsset                                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ApiGatewayApiAsset"}
-	i_Arn                                                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "Arn"}
-	iAssetConfiguration                                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AssetConfiguration"}
-	iAssetDestinationEntry                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AssetDestinationEntry"}
-	iAssetDetails                                          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AssetDetails"}
-	iAssetEntry                                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AssetEntry"}
-	i_AssetName                                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AssetName"}
-	iAssetSourceEntry                                      = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AssetSourceEntry"}
-	i_AssetType                                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AssetType"}
-	iAutoExportRevisionDestinationEntry                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AutoExportRevisionDestinationEntry"}
-	iAutoExportRevisionToS3RequestDetails                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AutoExportRevisionToS3RequestDetails"}
-	i_AwsAccountId                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AwsAccountId"}
-	i_ClientToken                                          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ClientToken"}
-	i_Code                                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "Code"}
-	iConflictException                                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ConflictException"}
-	iCreateS3DataAccessFromS3BucketRequestDetails          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateS3DataAccessFromS3BucketRequestDetails"}
-	iCreateS3DataAccessFromS3BucketResponseDetails         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateS3DataAccessFromS3BucketResponseDetails"}
-	iDatabaseLFTagPolicy                                   = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DatabaseLFTagPolicy"}
-	iDatabaseLFTagPolicyAndPermissions                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DatabaseLFTagPolicyAndPermissions"}
-	i_DatabaseLFTagPolicyPermission                        = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DatabaseLFTagPolicyPermission"}
-	i_DataGrantAcceptanceState                             = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DataGrantAcceptanceState"}
-	i_DataGrantArn                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DataGrantArn"}
-	i_DataGrantDescription                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DataGrantDescription"}
-	i_DataGrantId                                          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DataGrantId"}
-	i_DataGrantName                                        = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DataGrantName"}
-	iDataGrantSummaryEntry                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DataGrantSummaryEntry"}
-	iDataSetEntry                                          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DataSetEntry"}
-	iDataUpdateRequestDetails                              = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DataUpdateRequestDetails"}
-	iDeprecationRequestDetails                             = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DeprecationRequestDetails"}
-	i_Description                                          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "Description"}
-	iDetails                                               = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "Details"}
-	iEvent                                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "Event"}
-	iEventActionEntry                                      = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "EventActionEntry"}
-	i_ExceptionCause                                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ExceptionCause"}
-	iExportAssetsToS3RequestDetails                        = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ExportAssetsToS3RequestDetails"}
-	iExportAssetsToS3ResponseDetails                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ExportAssetsToS3ResponseDetails"}
-	iExportAssetToSignedUrlRequestDetails                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ExportAssetToSignedUrlRequestDetails"}
-	iExportAssetToSignedUrlResponseDetails                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ExportAssetToSignedUrlResponseDetails"}
-	iExportRevisionsToS3RequestDetails                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ExportRevisionsToS3RequestDetails"}
-	iExportRevisionsToS3ResponseDetails                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ExportRevisionsToS3ResponseDetails"}
-	iExportServerSideEncryption                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ExportServerSideEncryption"}
-	i_GrantDistributionScope                               = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GrantDistributionScope"}
-	i_Id                                                   = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "Id"}
-	iImportAssetFromApiGatewayApiRequestDetails            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ImportAssetFromApiGatewayApiRequestDetails"}
-	iImportAssetFromApiGatewayApiResponseDetails           = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ImportAssetFromApiGatewayApiResponseDetails"}
-	iImportAssetFromSignedUrlJobErrorDetails               = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ImportAssetFromSignedUrlJobErrorDetails"}
-	iImportAssetFromSignedUrlRequestDetails                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ImportAssetFromSignedUrlRequestDetails"}
-	iImportAssetFromSignedUrlResponseDetails               = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ImportAssetFromSignedUrlResponseDetails"}
-	iImportAssetsFromLakeFormationTagPolicyRequestDetails  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ImportAssetsFromLakeFormationTagPolicyRequestDetails"}
-	iImportAssetsFromLakeFormationTagPolicyResponseDetails = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ImportAssetsFromLakeFormationTagPolicyResponseDetails"}
-	iImportAssetsFromRedshiftDataSharesRequestDetails      = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ImportAssetsFromRedshiftDataSharesRequestDetails"}
-	iImportAssetsFromRedshiftDataSharesResponseDetails     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ImportAssetsFromRedshiftDataSharesResponseDetails"}
-	iImportAssetsFromS3RequestDetails                      = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ImportAssetsFromS3RequestDetails"}
-	iImportAssetsFromS3ResponseDetails                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ImportAssetsFromS3ResponseDetails"}
-	iInternalServerException                               = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "InternalServerException"}
-	iJobEntry                                              = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "JobEntry"}
-	iJobError                                              = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "JobError"}
-	i_JobErrorLimitName                                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "JobErrorLimitName"}
-	i_JobErrorResourceTypes                                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "JobErrorResourceTypes"}
-	i_KmsKeyArn                                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "KmsKeyArn"}
-	iKmsKeyToGrant                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "KmsKeyToGrant"}
-	iLakeFormationDataPermissionAsset                      = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "LakeFormationDataPermissionAsset"}
-	iLakeFormationDataPermissionDetails                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "LakeFormationDataPermissionDetails"}
-	i_LakeFormationDataPermissionType                      = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "LakeFormationDataPermissionType"}
-	iLakeFormationTagPolicyDetails                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "LakeFormationTagPolicyDetails"}
-	i_LFPermission                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "LFPermission"}
-	iLFResourceDetails                                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "LFResourceDetails"}
-	i_LFResourceType                                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "LFResourceType"}
-	iLFTag                                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "LFTag"}
-	iLFTagPolicyDetails                                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "LFTagPolicyDetails"}
-	i_LimitName                                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "LimitName"}
-	i_ListOf__string                                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOf__string"}
-	i_ListOfAssetDestinationEntry                          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfAssetDestinationEntry"}
-	i_ListOfAssetEntry                                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfAssetEntry"}
-	i_ListOfAssetSourceEntry                               = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfAssetSourceEntry"}
-	i_ListOfDatabaseLFTagPolicyPermissions                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfDatabaseLFTagPolicyPermissions"}
-	i_ListOfDataGrantSummaryEntry                          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfDataGrantSummaryEntry"}
-	i_ListOfDataSetEntry                                   = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfDataSetEntry"}
-	i_ListOfEventActionEntry                               = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfEventActionEntry"}
-	i_ListOfJobEntry                                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfJobEntry"}
-	i_ListOfJobError                                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfJobError"}
-	i_ListOfKmsKeysToGrant                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfKmsKeysToGrant"}
-	i_ListOfLakeFormationTagPolicies                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfLakeFormationTagPolicies"}
-	i_ListOfLFPermissions                                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfLFPermissions"}
-	i_ListOfLFTags                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfLFTags"}
-	i_ListOfLFTagValues                                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfLFTagValues"}
-	i_ListOfReceivedDataGrantSummariesEntry                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfReceivedDataGrantSummariesEntry"}
-	i_ListOfRedshiftDataShareAssetSourceEntry              = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfRedshiftDataShareAssetSourceEntry"}
-	i_ListOfRedshiftDataShares                             = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfRedshiftDataShares"}
-	i_ListOfRevisionDestinationEntry                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfRevisionDestinationEntry"}
-	i_ListOfRevisionEntry                                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfRevisionEntry"}
-	i_ListOfS3DataAccesses                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfS3DataAccesses"}
-	i_ListOfSchemaChangeDetails                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfSchemaChangeDetails"}
-	i_ListOfTableTagPolicyLFPermissions                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfTableTagPolicyLFPermissions"}
-	i_ListOfTag                                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListOfTag"}
-	i_MapOf__string                                        = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "MapOf__string"}
-	i_MaxResults                                           = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "MaxResults"}
-	i_Name                                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "Name"}
-	i_NextToken                                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "NextToken"}
-	iNotificationDetails                                   = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "NotificationDetails"}
-	i_NotificationType                                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "NotificationType"}
-	i_Origin                                               = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "Origin"}
-	iOriginDetails                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "OriginDetails"}
-	i_ProtocolType                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ProtocolType"}
-	iReceivedDataGrantSummariesEntry                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ReceivedDataGrantSummariesEntry"}
-	i_ReceiverPrincipal                                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ReceiverPrincipal"}
-	iRedshiftDataShareAsset                                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "RedshiftDataShareAsset"}
-	iRedshiftDataShareAssetSourceEntry                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "RedshiftDataShareAssetSourceEntry"}
-	iRedshiftDataShareDetails                              = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "RedshiftDataShareDetails"}
-	iRequestDetails                                        = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "RequestDetails"}
-	iResourceNotFoundException                             = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ResourceNotFoundException"}
-	i_ResourceType                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ResourceType"}
-	iResponseDetails                                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ResponseDetails"}
-	iRevisionDestinationEntry                              = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "RevisionDestinationEntry"}
-	iRevisionEntry                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "RevisionEntry"}
-	iRevisionPublished                                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "RevisionPublished"}
-	i_RoleArn                                              = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "RoleArn"}
-	iS3DataAccessAsset                                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "S3DataAccessAsset"}
-	iS3DataAccessAssetSourceEntry                          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "S3DataAccessAssetSourceEntry"}
-	iS3DataAccessDetails                                   = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "S3DataAccessDetails"}
-	iS3SnapshotAsset                                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "S3SnapshotAsset"}
-	iSchemaChangeDetails                                   = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "SchemaChangeDetails"}
-	iSchemaChangeRequestDetails                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "SchemaChangeRequestDetails"}
-	i_SchemaChangeType                                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "SchemaChangeType"}
-	iScopeDetails                                          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ScopeDetails"}
-	i_SenderPrincipal                                      = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "SenderPrincipal"}
-	i_ServerSideEncryptionTypes                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ServerSideEncryptionTypes"}
-	iServiceLimitExceededException                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ServiceLimitExceededException"}
-	i_State                                                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "State"}
-	iTableLFTagPolicy                                      = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "TableLFTagPolicy"}
-	iTableLFTagPolicyAndPermissions                        = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "TableLFTagPolicyAndPermissions"}
-	i_TableTagPolicyLFPermission                           = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "TableTagPolicyLFPermission"}
-	iTag                                                   = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "Tag"}
-	iThrottlingException                                   = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ThrottlingException"}
-	i_Timestamp                                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "Timestamp"}
-	i_Type                                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "Type"}
-	iValidationException                                   = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ValidationException"}
-	iAcceptDataGrantRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AcceptDataGrantRequest"}
-	iAcceptDataGrantResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "AcceptDataGrantResponse"}
-	iCancelJobRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CancelJobRequest"}
-	iCreateDataGrantRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateDataGrantRequest"}
-	iCreateDataGrantResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateDataGrantResponse"}
-	iCreateDataSetRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateDataSetRequest"}
-	iCreateDataSetResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateDataSetResponse"}
-	iCreateEventActionRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateEventActionRequest"}
-	iCreateEventActionResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateEventActionResponse"}
-	iCreateJobRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateJobRequest"}
-	iCreateJobResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateJobResponse"}
-	iCreateRevisionRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateRevisionRequest"}
-	iCreateRevisionResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "CreateRevisionResponse"}
-	iDeleteAssetRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DeleteAssetRequest"}
-	iDeleteDataGrantRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DeleteDataGrantRequest"}
-	iDeleteDataSetRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DeleteDataSetRequest"}
-	iDeleteEventActionRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DeleteEventActionRequest"}
-	iDeleteRevisionRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "DeleteRevisionRequest"}
-	iGetAssetRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetAssetRequest"}
-	iGetAssetResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetAssetResponse"}
-	iGetDataGrantRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetDataGrantRequest"}
-	iGetDataGrantResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetDataGrantResponse"}
-	iGetDataSetRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetDataSetRequest"}
-	iGetDataSetResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetDataSetResponse"}
-	iGetEventActionRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetEventActionRequest"}
-	iGetEventActionResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetEventActionResponse"}
-	iGetJobRequest                                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetJobRequest"}
-	iGetJobResponse                                        = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetJobResponse"}
-	iGetReceivedDataGrantRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetReceivedDataGrantRequest"}
-	iGetReceivedDataGrantResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetReceivedDataGrantResponse"}
-	iGetRevisionRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetRevisionRequest"}
-	iGetRevisionResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "GetRevisionResponse"}
-	iListDataGrantsRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListDataGrantsRequest"}
-	iListDataGrantsResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListDataGrantsResponse"}
-	iListDataSetRevisionsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListDataSetRevisionsRequest"}
-	iListDataSetRevisionsResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListDataSetRevisionsResponse"}
-	iListDataSetsRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListDataSetsRequest"}
-	iListDataSetsResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListDataSetsResponse"}
-	iListEventActionsRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListEventActionsRequest"}
-	iListEventActionsResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListEventActionsResponse"}
-	iListJobsRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListJobsRequest"}
-	iListJobsResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListJobsResponse"}
-	iListReceivedDataGrantsRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListReceivedDataGrantsRequest"}
-	iListReceivedDataGrantsResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListReceivedDataGrantsResponse"}
-	iListRevisionAssetsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListRevisionAssetsRequest"}
-	iListRevisionAssetsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListRevisionAssetsResponse"}
-	iListTagsForResourceRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "ListTagsForResourceResponse"}
-	iRevokeRevisionRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "RevokeRevisionRequest"}
-	iRevokeRevisionResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "RevokeRevisionResponse"}
-	iSendApiAssetRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "SendApiAssetRequest"}
-	iSendApiAssetResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "SendApiAssetResponse"}
-	iSendDataSetNotificationRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "SendDataSetNotificationRequest"}
-	iSendDataSetNotificationResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "SendDataSetNotificationResponse"}
-	iStartJobRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "StartJobRequest"}
-	iStartJobResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "StartJobResponse"}
-	iTagResourceRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "TagResourceRequest"}
-	iUntagResourceRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "UntagResourceRequest"}
-	iUpdateAssetRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "UpdateAssetRequest"}
-	iUpdateAssetResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "UpdateAssetResponse"}
-	iUpdateDataSetRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "UpdateDataSetRequest"}
-	iUpdateDataSetResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "UpdateDataSetResponse"}
-	iUpdateEventActionRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "UpdateEventActionRequest"}
-	iUpdateEventActionResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "UpdateEventActionResponse"}
-	iUpdateRevisionRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "UpdateRevisionRequest"}
-	iUpdateRevisionResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.dataexchange", Name: "UpdateRevisionResponse"}
-	pString                                                = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eZT24,
+	efrtt,
+	ehVO0,
+	etPM8,
+	e5eqV,
+	eXBot,
+	eOxNq,
+	ejUeG,
+	eLXoy,
+	e5afH,
+	eYgUo,
+	eo43L,
+	eIf4u,
+	ew5xU,
+	ergF4,
+	e42xA,
+	ep1Pl,
+	eFnAL,
+	euNBw,
+	ewBCw,
+	etRkt,
+	ecxuC,
+	eKAZ1,
+	eveWg,
+	eVgCA,
+	eMw8i,
+	eM9Sf,
+	e8GSk,
+	eGFg0,
+	eT1QV,
+	e4V6r,
+	eTF9d,
+	edZFM,
+	e1LwE,
+	e1goN,
+	ejVwI,
+	e2JRZ,
+	eUEzf,
+	ezBjx,
+	eup66,
+	eD671,
+	eoC68,
+	ebZbp,
+	eb41r,
+	eeHVO,
+	eAMCy,
+	eCtST,
+	ekU5s, eRzr6,
+	erhKV, exSnA,
+	ewjkT, eR69R,
+	eZr4Z,
+	eYGyK, eOrn3, eX3OQ, e5x53, elRss, eDumX, ebXzC, eCUYf, eEfRm, eCSgH,
+	ec9eP,
+	eTv8p, eU4xo,
+	etA6E, eszrk, eFFYX, e8ong,
+	eSgrh, ekV5m, elr6z, eOeIs, ehS4A, eeVcn,
+	ewGpm, eiDRq, eUdao, eLmy4, enqWJ, e0cMp, eIcPj, eqkqq, eeaya, eSvRj, ehi1S,
+	etuzq,
+	esDUB, eKTy9, ehUam,
+	eyaXn,
+	eDeHv, eXRLj, eRtuh,
+	ePyRj, ehoV5, e2Bwf,
+	e4vtH,
+	eMQq9,
+	e77U8,
+	erXRE, eNc7w, eq6sr, eYDjQ,
+	eg4GT, e27fy, edFay, e2Pyc,
+	eCslo, e6WXj, eQg3f, excIS,
+	eJWDS, ev1ll,
+	ePKjo, eKiMs, edJ8T,
+	eeq4b,
+	eYyu5,
+	ebA8G,
+	elE3A,
+	eQX39,
+	e281Z,
+	ePRln, eAxyY, eWHVg, euWnp, eDV1Q, ewoPR, ekJ9x, erG9k, epMf2, eNQLe, e0pfk, ee7Fx, eZuQn,
+	egF4X, ebiro, eE8hc, eqadL, e05e5, eNO3T, efACC, e8OAC, eXLbf, eaxIS, eMgRH,
+	ejkTj, ehpmc,
+	euoz4, eZw4R,
+	eaKgY,
+	eGme1, eoGcc, e5Mbr,
+	eo44t, eLKrC,
+	enJYi, eKA7d, erO06, esboF, erNHZ, etYK3, eeUiC,
+	ehayn,
+	eYZrI, eNy1C, ezZLQ, eJS9K, eRKfd,
+	eAogS, eApaC, eD0UF, eMjP8, eq3fg,
+	ewGIa, e1sKq, eWd5J, eRujz,
+	eCyVD, epver, elI2u, eZBXs, egVJp, eiBh4,
+	eyPkM, epzEr, enoOl, eHVNB,
+	eMXVb, eMgmh, emqyC, eYvju, eSihR,
+	eALDv, e1QuA, eL0C8,
+	e7Ym7,
+	etlYD,
+	eFXBU, ellLo, ebzab, er27o, eTVB8, eRVfs, e0DcH, eNT0e, erLqR, exEKa,
+	enQlM, e6t9K, eacGL, eI7tH, eVacV, eR93T, eEH0y, elynn, eTZDe, e6OOm, e1qdE, ei6lM,
+	eGlJb, ei2Kp,
+	eYcvc, ebg6Y, eDgQi, esq45, ezD9d,
+	e5XYA, eiW0d, eYTup, eLa92, eDkx1, eu94f, eAMHL,
+	eDHga, eXypp, ezQRM, emCE5, e2nNY, etpW7, eCQq5,
+	e56QB, eOfQO, ed7qk, e0Vfi, e9ihH, eZSv6, eaZ8F,
+	elYW4, ePGQQ, eOK2z, ehHZQ,
+	ebB1u, eM8hY, exvwl, evMIc,
+	ewIqZ, eYlO8, eaBLn, eLz4k,
+	eO10K, ewv7N, eOC35, ejZyo,
+	ew1MU, evx6u,
+	eZXza, ePUDe, eBLb4, e2eju, efrm6, eTHbn, eytVA, eZgAs, empLa, eDgVk,
+	e8Paw, eT4mW, eb3jT, eZ87i, eguA5, ejcL6, eb7Gk, ewEcK,
+	e8SYB,
+	eYsRV,
+	eNyb9,
+	e0uYV, eXdr4,
+	ewnpG, el8n8, eeMBG, eo27A, eJXzh,
+	enY5G, eCEaj,
+	eApBK,
+	eq0xh, ePQ6W, e3D2c,
+	emda2,
+	e7BlG, e5O0Y, e9lbl,
+	eIMvY,
+	ezEJy, ehcDa, eL74p,
+	evbVb, ejHtA, eig8V, eQ4kL,
+	eDLBp,
+	eEl14, eEXPU,
+	eGeZC, ee9mH,
+	ewbCM, eqimy,
+	eRcJe, e5yIp,
+	ezuSe, e4pRL,
+	eViRX, e4Y7X,
+	eXnqB, effgu,
+	ejtay, eSxqC,
+	eAAWQ, eQA6j,
+	e3kb1, eS9JF,
+	eOc98, el0QD,
+	eJYsi, eUKgI,
+	eWjS2, emcuP,
+	egSsU, eXRn1,
+	eDwzW, eBd7j,
+	ek46f, eapZO,
+	ev3WV, eULOD,
+	efBp8, ejUOl,
+	emvGn, enzGw,
+	eoKV0, epbdR,
+	eQ5Ti, eO0K7,
+	eExNZ, efp6D,
+	ePTcJ, evQWp,
+	ezWul, ea0Bu,
+	eIiOC, efKYM, eTmtp,
+	eXYwW,
+	eLDAO,
+	eEW8R,
+	e3ogm, eyZzo, eOEzG, eIbT4,
+	eyKtS,
+	eR7Pd,
+	ekEGx, em1M9, et8It,
+	eJXtT,
+	eyGTk, eEuJ5, eomlK, ea0ro, ecNej, eDh3Y, eNWQe, eQID2, eeOPk, egwoG, egwRJ, e3sPv,
+	e9HIM,
+	esiHH, eVGmX,
+	evIHI, exnnd,
+	e7Fz4, eq9Df, epTfe, ehk9Y, ekRMW, e3OSs, eGFZu,
+	eO5Tu, e0UcT, eLcs7, eD10P, egfwq, egybs, elYmx, eiMBE, eHfUQ, eriaA,
+	evunP, eYgrR, ePVt0, ezgDS,
+	egfo9,
+	edkFy, e7vM0, edyKR, eiaK4, eUlJ1, eB58v, eiG5R, ev5QF, e1FSl, eBBtZ,
+	eq0xG, eERk8, e3ByN, eQwkY,
+	ec67d, ehMfV, eRu3Z, eCWQV, e0eAv, eA0e1, eS2Oz, eSACr, eHX13, efw3v, eoMV5, erDiL,
+	eA8bj, e82TQ,
+	eRsV6,
+	e2E7d, eZ50z, e1YNT, eyXfK, e5LIq, eejeq, eeOvR,
+	emGwt, e5HwI, eJlbN, eSsc7, eefGw,
+	eKhh8, er991, enjnm,
+	eStQD, eMIHu,
+	eQGCD, ezWNl, eoYym, eL95L,
+	enNxQ, eH2gZ, eaqAt,
+	eVhvc,
+	ewG0T, eZRPZ, ejy4R, eCtPU,
+	e7lGz,
+	eclCT,
+	ezn4q, eE1bL, eSHqX, ey246,
+	e6SLx,
+	eN9g0, eCavh,
+	eVRuQ, esNuC, ehTVa,
+	eKbtW,
+	e40B7, etmIz, eevSQ,
+	eOkKV, emGb8,
+	enIVj,
+	exmMB,
+	eOfYK, ed9Ix, eWMnf,
+	exphs, eXHgc,
+	ekWnc, eklIW, e6knp, er2iI, eUdOA, e0hyE, eSjKx, ePIX3, eui0O, e4LYM, eGWcX, ebAvE, et6Ar, eK80s,
+	eC8kH, eOaf7,
+	eCE7P, ekrGS, eXNvI, ekoWP, e0ZLK, eZlkX, eOmld, e703u,
+	eRzEm, eOpSW, e0mww, ex9Ro, eqD1r, eUfF8, e6Rro, ecQhN, ejizU, el8v3, eG10c, eEQ6y, etGCo, eTCK0, eG7R4, ekv9o,
+	e4jr2, eC04Q, egXRB, e7eDS, eevUs,
+	eVuFy, eG4pf, eFzdX, ej1E3, eA84z, eiwBV, ePkgX, eit1I, eWXAZ, eO3qj, e23JW, eEHwH,
+	eulUy, eTi8F, eB41C, eT8a3,
+	ehbae, erq4e, eMsFc, e5PcG, ezVGu, eeY9P, eYrRA, e4Ugz,
+	epVoL, e9T19, ePvNH, eTIut,
+	eqkAw, eSj5I, et0X1, e7ioJ, ehLNH, e5BQ1, etvl8, e925F, e1uNv, eAvbS,
+	e8XwN, elbxo, eX0Kj, eaYWU,
+	eS1Fr, eWUa6, eGJip, eMPRE, elYfK, eq74r, e9eiT, eNQoD, ervfG, eKmmN, ejLVf, eFwXb, eFDBG,
+	eLsBc, e4Jh0, ennRQ, eoqix,
+	eNGZ0, ebpn5,
+	eC1vi, euxDM,
+	e055h, e62m3,
+	eLMsS, eJJ8c, ehrds,
+	eC5Xy, epFwV, eZPkU, eYyGV,
+	epjlH, e9ouy, emxWQ, eepSC, eBPGL, eiHJR, eWHAf, ekCTD, eVCRn, e2hqi, eiE0t, ewIkA,
+	et60c, eA05d,
+	eAvd4, ex9JK, eFFBU, evj3u, ec4ds, e2jU8, eawvr, ednNX, ePcFu, eQFgh, eUFWW, ep7F9, eupmp, ewJT8, eY0np, ei70x,
+	ey1eP, eufiB,
+	e184A, eMNkR, eCm5X, e16Zk, eAHX7, et2wG, esQpL, ew8mR, ePnTB, eHKqt, e2gK0, e6H48,
+	evPEs, eRQqo,
+	eti9x, eigUr, eTEGi, ee2jj, eAKxi, eOMAk, eOzH6, eNsE7,
+	eHXw2, egn9k,
+	eLbPR, egLEb, ea5dq, eCaiR, ebIO4, e8Hwf, e7Ovw, ep1QC, e5tEy, eG7Jd,
+	ex7BI, eCbY1,
+	e94eR, ek3w3, ekU0D, eNDio, eG1TM, eEaq1, e1u4u, eSo0l, eVZFV, eEMqj, elR0e, elJNj, eGEIU, egjjm,
+	e70wF, eU1Oo, eRB7U,
+	eHFMb, eAmlY, e8iUu, ezXsL, eQR09, eRyEg, eyTuC, ecog5, eiOMq, eXkWK, emqWI, esEnW, eGxsP,
+	eu2U5, e5EKJ, ec88Y,
+	e8opX, es2El, exmJc,
+	eQSRD, eZanp, eKP3F, ep5Qm,
+	eL6Jr, ecVay, eEID9,
+	eK3sB, ezqK7, eIBrW, ehaF6,
+	eH9J6, eT5wG, eCGBW,
+	ey95L, eTOR3, eOpXy, eol5K,
+	eispZ, eQV0r, euxUq,
+	e0pNG, eahBg, eiJNd, esVxd, eQ3WI,
+	evJOM, eeJy8, ehOrp,
+	eqgxz, edrkL, eZdWH, eqEfH,
+	e2BJY, eqqNF, eSvT1,
+	eMTZJ, eYvOh, ehNVB, exbc1, ev09H,
+	ekHeq, eJFE1, e8XGZ,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eAvFd, e5lyW, e0h5x, eRtl3,
+	eVRAr, ehcGw, ecZ5r, eWrwl, eumNB, eyJsh, epgCj, eJkxh, eJa5F, eWNeW, eS7I6, ea2tr,
+	erJ31, eQL87, eFp3p, eNYlr, egroL, e3Qm7, esU9T, eyrId, ey8Ee,
+	e2SrN, eDMiP, eJJzU,
+	ejMJF, eeOJ1, eTRDl, eeRmK, en6ot, esPDE, eWIY7,
+	eCxA4,
+	eSFWx, eLPfe,
+	eDMW0,
+	eHpCO, eRXzc, eeLaW,
+	eHL0K, etqNI, eK3Vp,
+	eFabh, eo6Uk, eIN7s, ezucS, eUNdW,
+	eFofj, efQar, en0az, eVl5I, e1nE6, eXuDN, eo0ns, e2D1k, eF66A, enC8b, elyUi,
+	ecShB, eAb7w, eYqpn, e6r1W,
+	eqKvy, eddr4, et9MI, ezJUH, ecUuk, eV8WF, eOwkA, eXyMZ, ezead, eQFgC, eUrcd,
+	ezKvR, eZtLE, e4hw0,
+	e0DE4, ezoWQ, e1PCF, eDi2s, ePRIZ, eUIxp, eK4Kw,
+	eURRh, egxR4, ej13s, eVgWr, eMdu8,
+	eaWnv, ePOV5, e55Re, e7Acu, eci9b, e1d85, etJUc, eh1a6, erZdm, efCup, erbHl, eJVzT smithy.SchemaExtensions
+
+var iZT24 = n("AcceptDataGrant")
+var ifrtt = n("CancelJob")
+var ihVO0 = n("CreateDataGrant")
+var itPM8 = n("CreateDataSet")
+var i5eqV = n("CreateEventAction")
+var iXBot = n("CreateJob")
+var iOxNq = n("CreateRevision")
+var ijUeG = n("DeleteAsset")
+var iLXoy = n("DeleteDataGrant")
+var i5afH = n("DeleteDataSet")
+var iYgUo = n("DeleteEventAction")
+var io43L = n("DeleteRevision")
+var iIf4u = n("GetAsset")
+var iw5xU = n("GetDataGrant")
+var irgF4 = n("GetDataSet")
+var i42xA = n("GetEventAction")
+var ip1Pl = n("GetJob")
+var iFnAL = n("GetReceivedDataGrant")
+var iuNBw = n("GetRevision")
+var iwBCw = n("ListDataGrants")
+var itRkt = n("ListDataSetRevisions")
+var icxuC = n("ListDataSets")
+var iKAZ1 = n("ListEventActions")
+var iveWg = n("ListJobs")
+var iVgCA = n("ListReceivedDataGrants")
+var iMw8i = n("ListRevisionAssets")
+var iM9Sf = n("ListTagsForResource")
+var i8GSk = n("RevokeRevision")
+var iGFg0 = n("SendApiAsset")
+var iT1QV = n("SendDataSetNotification")
+var i4V6r = n("StartJob")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i1LwE = n("UpdateAsset")
+var i1goN = n("UpdateDataSet")
+var ijVwI = n("UpdateEventAction")
+var i2JRZ = n("UpdateRevision")
+var iUEzf = n("DataExchange")
+var izBjx = n("__boolean")
+var iup66 = n("__double")
+var iD671 = n("__doubleMin0")
+var ioC68 = n("__string")
+var ibZbp = n("__stringMin0Max16384")
+var ib41r = n("__stringMin0Max4096")
+var ieHVO = n("__stringMin10Max512")
+var iAMCy = n("__stringMin24Max24PatternAZaZ094AZaZ092AZaZ093")
+var iCtST = n("AcceptanceStateFilterValue")
+var ikU5s = n("AcceptanceStateFilterValues")
+var irhKV = n("AccessDeniedException")
+var iwjkT = n("Action")
+var iZr4Z = n("ApiDescription")
+var iYGyK = n("ApiGatewayApiAsset")
+var ic9eP = n("Arn")
+var iTv8p = n("AssetConfiguration")
+var itA6E = n("AssetDestinationEntry")
+var iSgrh = n("AssetDetails")
+var iwGpm = n("AssetEntry")
+var ituzq = n("AssetName")
+var isDUB = n("AssetSourceEntry")
+var iyaXn = n("AssetType")
+var iDeHv = n("AutoExportRevisionDestinationEntry")
+var iPyRj = n("AutoExportRevisionToS3RequestDetails")
+var i4vtH = n("AwsAccountId")
+var iMQq9 = n("ClientToken")
+var i77U8 = n("Code")
+var irXRE = n("ConflictException")
+var ig4GT = n("CreateS3DataAccessFromS3BucketRequestDetails")
+var iCslo = n("CreateS3DataAccessFromS3BucketResponseDetails")
+var iJWDS = n("DatabaseLFTagPolicy")
+var iPKjo = n("DatabaseLFTagPolicyAndPermissions")
+var ieq4b = n("DatabaseLFTagPolicyPermission")
+var iYyu5 = n("DataGrantAcceptanceState")
+var ibA8G = n("DataGrantArn")
+var ilE3A = n("DataGrantDescription")
+var iQX39 = n("DataGrantId")
+var i281Z = n("DataGrantName")
+var iPRln = n("DataGrantSummaryEntry")
+var igF4X = n("DataSetEntry")
+var ijkTj = n("DataUpdateRequestDetails")
+var iuoz4 = n("DeprecationRequestDetails")
+var iaKgY = n("Description")
+var iGme1 = n("Details")
+var io44t = n("Event")
+var inJYi = n("EventActionEntry")
+var ihayn = n("ExceptionCause")
+var iYZrI = n("ExportAssetsToS3RequestDetails")
+var iAogS = n("ExportAssetsToS3ResponseDetails")
+var iwGIa = n("ExportAssetToSignedUrlRequestDetails")
+var iCyVD = n("ExportAssetToSignedUrlResponseDetails")
+var iyPkM = n("ExportRevisionsToS3RequestDetails")
+var iMXVb = n("ExportRevisionsToS3ResponseDetails")
+var iALDv = n("ExportServerSideEncryption")
+var i7Ym7 = n("GrantDistributionScope")
+var itlYD = n("Id")
+var iFXBU = n("ImportAssetFromApiGatewayApiRequestDetails")
+var inQlM = n("ImportAssetFromApiGatewayApiResponseDetails")
+var iGlJb = n("ImportAssetFromSignedUrlJobErrorDetails")
+var iYcvc = n("ImportAssetFromSignedUrlRequestDetails")
+var i5XYA = n("ImportAssetFromSignedUrlResponseDetails")
+var iDHga = n("ImportAssetsFromLakeFormationTagPolicyRequestDetails")
+var i56QB = n("ImportAssetsFromLakeFormationTagPolicyResponseDetails")
+var ilYW4 = n("ImportAssetsFromRedshiftDataSharesRequestDetails")
+var ibB1u = n("ImportAssetsFromRedshiftDataSharesResponseDetails")
+var iwIqZ = n("ImportAssetsFromS3RequestDetails")
+var iO10K = n("ImportAssetsFromS3ResponseDetails")
+var iw1MU = n("InternalServerException")
+var iZXza = n("JobEntry")
+var i8Paw = n("JobError")
+var i8SYB = n("JobErrorLimitName")
+var iYsRV = n("JobErrorResourceTypes")
+var iNyb9 = n("KmsKeyArn")
+var i0uYV = n("KmsKeyToGrant")
+var iwnpG = n("LakeFormationDataPermissionAsset")
+var inY5G = n("LakeFormationDataPermissionDetails")
+var iApBK = n("LakeFormationDataPermissionType")
+var iq0xh = n("LakeFormationTagPolicyDetails")
+var imda2 = n("LFPermission")
+var i7BlG = n("LFResourceDetails")
+var iIMvY = n("LFResourceType")
+var izEJy = n("LFTag")
+var ivbVb = n("LFTagPolicyDetails")
+var iDLBp = n("LimitName")
+var iEl14 = n("ListOf__string")
+var iGeZC = n("ListOfAssetDestinationEntry")
+var iwbCM = n("ListOfAssetEntry")
+var iRcJe = n("ListOfAssetSourceEntry")
+var izuSe = n("ListOfDatabaseLFTagPolicyPermissions")
+var iViRX = n("ListOfDataGrantSummaryEntry")
+var iXnqB = n("ListOfDataSetEntry")
+var ijtay = n("ListOfEventActionEntry")
+var iAAWQ = n("ListOfJobEntry")
+var i3kb1 = n("ListOfJobError")
+var iOc98 = n("ListOfKmsKeysToGrant")
+var iJYsi = n("ListOfLakeFormationTagPolicies")
+var iWjS2 = n("ListOfLFPermissions")
+var igSsU = n("ListOfLFTags")
+var iDwzW = n("ListOfLFTagValues")
+var ik46f = n("ListOfReceivedDataGrantSummariesEntry")
+var iv3WV = n("ListOfRedshiftDataShareAssetSourceEntry")
+var ifBp8 = n("ListOfRedshiftDataShares")
+var imvGn = n("ListOfRevisionDestinationEntry")
+var ioKV0 = n("ListOfRevisionEntry")
+var iQ5Ti = n("ListOfS3DataAccesses")
+var iExNZ = n("ListOfSchemaChangeDetails")
+var iPTcJ = n("ListOfTableTagPolicyLFPermissions")
+var izWul = n("ListOfTag")
+var iIiOC = n("MapOf__string")
+var iXYwW = n("MaxResults")
+var iLDAO = n("Name")
+var iEW8R = n("NextToken")
+var i3ogm = n("NotificationDetails")
+var iyKtS = n("NotificationType")
+var iR7Pd = n("Origin")
+var ikEGx = n("OriginDetails")
+var iJXtT = n("ProtocolType")
+var iyGTk = n("ReceivedDataGrantSummariesEntry")
+var i9HIM = n("ReceiverPrincipal")
+var isiHH = n("RedshiftDataShareAsset")
+var ivIHI = n("RedshiftDataShareAssetSourceEntry")
+var i7Fz4 = n("RedshiftDataShareDetails")
+var iO5Tu = n("RequestDetails")
+var ivunP = n("ResourceNotFoundException")
+var igfo9 = n("ResourceType")
+var idkFy = n("ResponseDetails")
+var iq0xG = n("RevisionDestinationEntry")
+var ic67d = n("RevisionEntry")
+var iA8bj = n("RevisionPublished")
+var iRsV6 = n("RoleArn")
+var i2E7d = n("S3DataAccessAsset")
+var imGwt = n("S3DataAccessAssetSourceEntry")
+var iKhh8 = n("S3DataAccessDetails")
+var iStQD = n("S3SnapshotAsset")
+var iQGCD = n("SchemaChangeDetails")
+var inNxQ = n("SchemaChangeRequestDetails")
+var iVhvc = n("SchemaChangeType")
+var iwG0T = n("ScopeDetails")
+var i7lGz = n("SenderPrincipal")
+var iclCT = n("ServerSideEncryptionTypes")
+var izn4q = n("ServiceLimitExceededException")
+var i6SLx = n("State")
+var iN9g0 = n("TableLFTagPolicy")
+var iVRuQ = n("TableLFTagPolicyAndPermissions")
+var iKbtW = n("TableTagPolicyLFPermission")
+var i40B7 = n("Tag")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var ixmMB = n("Type")
+var iOfYK = n("ValidationException")
+var ixphs = n("AcceptDataGrantRequest")
+var ikWnc = n("AcceptDataGrantResponse")
+var iC8kH = n("CancelJobRequest")
+var iCE7P = n("CreateDataGrantRequest")
+var iRzEm = n("CreateDataGrantResponse")
+var i4jr2 = n("CreateDataSetRequest")
+var iVuFy = n("CreateDataSetResponse")
+var iulUy = n("CreateEventActionRequest")
+var ihbae = n("CreateEventActionResponse")
+var ipVoL = n("CreateJobRequest")
+var iqkAw = n("CreateJobResponse")
+var i8XwN = n("CreateRevisionRequest")
+var iS1Fr = n("CreateRevisionResponse")
+var iLsBc = n("DeleteAssetRequest")
+var iNGZ0 = n("DeleteDataGrantRequest")
+var iC1vi = n("DeleteDataSetRequest")
+var i055h = n("DeleteEventActionRequest")
+var iLMsS = n("DeleteRevisionRequest")
+var iC5Xy = n("GetAssetRequest")
+var ipjlH = n("GetAssetResponse")
+var it60c = n("GetDataGrantRequest")
+var iAvd4 = n("GetDataGrantResponse")
+var iy1eP = n("GetDataSetRequest")
+var i184A = n("GetDataSetResponse")
+var ivPEs = n("GetEventActionRequest")
+var iti9x = n("GetEventActionResponse")
+var iHXw2 = n("GetJobRequest")
+var iLbPR = n("GetJobResponse")
+var ix7BI = n("GetReceivedDataGrantRequest")
+var i94eR = n("GetReceivedDataGrantResponse")
+var i70wF = n("GetRevisionRequest")
+var iHFMb = n("GetRevisionResponse")
+var iu2U5 = n("ListDataGrantsRequest")
+var i8opX = n("ListDataGrantsResponse")
+var iQSRD = n("ListDataSetRevisionsRequest")
+var iL6Jr = n("ListDataSetRevisionsResponse")
+var iK3sB = n("ListDataSetsRequest")
+var iH9J6 = n("ListDataSetsResponse")
+var iy95L = n("ListEventActionsRequest")
+var iispZ = n("ListEventActionsResponse")
+var i0pNG = n("ListJobsRequest")
+var ivJOM = n("ListJobsResponse")
+var iqgxz = n("ListReceivedDataGrantsRequest")
+var i2BJY = n("ListReceivedDataGrantsResponse")
+var iMTZJ = n("ListRevisionAssetsRequest")
+var ikHeq = n("ListRevisionAssetsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iAvFd = n("RevokeRevisionRequest")
+var iVRAr = n("RevokeRevisionResponse")
+var irJ31 = n("SendApiAssetRequest")
+var i2SrN = n("SendApiAssetResponse")
+var ijMJF = n("SendDataSetNotificationRequest")
+var iCxA4 = n("SendDataSetNotificationResponse")
+var iSFWx = n("StartJobRequest")
+var iDMW0 = n("StartJobResponse")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var iFabh = n("UpdateAssetRequest")
+var iFofj = n("UpdateAssetResponse")
+var icShB = n("UpdateDataSetRequest")
+var iqKvy = n("UpdateDataSetResponse")
+var izKvR = n("UpdateEventActionRequest")
+var i0DE4 = n("UpdateEventActionResponse")
+var iURRh = n("UpdateRevisionRequest")
+var iaWnv = n("UpdateRevisionResponse")
+var pString = p("String")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/data-grants/{DataGrantArn}/accept",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v1/jobs/{JobId}",
 	Code: 204}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/data-grants",
-	Code: 201}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/data-sets",
+	URI:  "/v1/data-grants",
 	Code: 201}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/event-actions",
+	URI:  "/v1/data-sets",
 	Code: 201}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/jobs",
+	URI:  "/v1/event-actions",
 	Code: 201}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/jobs",
+	Code: 201}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/data-sets/{DataSetId}/revisions",
 	Code: 201}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets/{AssetId}",
-	Code: 204}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/data-grants/{DataGrantId}",
+	URI:  "/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets/{AssetId}",
 	Code: 204}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/data-sets/{DataSetId}",
+	URI:  "/v1/data-grants/{DataGrantId}",
 	Code: 204}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/event-actions/{EventActionId}",
+	URI:  "/v1/data-sets/{DataSetId}",
 	Code: 204}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/event-actions/{EventActionId}",
+	Code: 204}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v1/data-sets/{DataSetId}/revisions/{RevisionId}",
 	Code: 204}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets/{AssetId}",
-	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/data-grants/{DataGrantId}",
+	URI:  "/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets/{AssetId}",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/data-sets/{DataSetId}",
+	URI:  "/v1/data-grants/{DataGrantId}",
 	Code: 200}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/event-actions/{EventActionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/jobs/{JobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/received-data-grants/{DataGrantArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/data-sets/{DataSetId}/revisions/{RevisionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/data-grants",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/data-sets/{DataSetId}/revisions",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/data-sets",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/event-actions",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/received-data-grants",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/data-sets/{DataSetId}/revisions/{RevisionId}/revoke",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/data-sets/{DataSetId}/notification",
-	Code: 202}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v1/jobs/{JobId}",
-	Code: 202}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets/{AssetId}",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/v1/data-sets/{DataSetId}",
 	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/event-actions/{EventActionId}",
 	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/jobs/{JobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/received-data-grants/{DataGrantArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/data-sets/{DataSetId}/revisions/{RevisionId}",
 	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "origin"}}, DirectMask: 0x10}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "eventSourceId"}}, DirectMask: 0x10}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "dataSetId"}}, DirectMask: 0x10}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "revisionId"}}, DirectMask: 0x10}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "acceptanceState"}}, DirectMask: 0x10}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tags"}}, DirectMask: 0x1}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPQueryParams{}}, DirectMask: 0x80000}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-dataexchange-asset-id"}}, DirectMask: 0x80}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-dataexchange-data-set-id"}}, DirectMask: 0x80}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPrefixHeaders{Prefix: "x-amzn-dataexchange-header-"}}, DirectMask: 0x200000}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-dataexchange-http-method"}}, DirectMask: 0x80}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-dataexchange-path"}}, DirectMask: 0x80}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-dataexchange-revision-id"}}, DirectMask: 0x80}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPrefixHeaders{Prefix: ""}}, DirectMask: 0x200000}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/data-grants",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/data-sets/{DataSetId}/revisions",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/data-sets",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/event-actions",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/received-data-grants",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/data-sets/{DataSetId}/revisions/{RevisionId}/revoke",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/data-sets/{DataSetId}/notification",
+	Code: 202}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v1/jobs/{JobId}",
+	Code: 202}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets/{AssetId}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v1/data-sets/{DataSetId}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v1/event-actions/{EventActionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v1/data-sets/{DataSetId}/revisions/{RevisionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "origin"}}, DirectMask: 0x10}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "eventSourceId"}}, DirectMask: 0x10}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "dataSetId"}}, DirectMask: 0x10}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "revisionId"}}, DirectMask: 0x10}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "acceptanceState"}}, DirectMask: 0x10}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tags"}}, DirectMask: 0x1}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPQueryParams{}}, DirectMask: 0x80000}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-dataexchange-asset-id"}}, DirectMask: 0x80}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-dataexchange-data-set-id"}}, DirectMask: 0x80}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPrefixHeaders{Prefix: "x-amzn-dataexchange-header-"}}, DirectMask: 0x200000}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-dataexchange-http-method"}}, DirectMask: 0x80}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-dataexchange-path"}}, DirectMask: 0x80}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-dataexchange-revision-id"}}, DirectMask: 0x80}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPrefixHeaders{Prefix: ""}}, DirectMask: 0x200000}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var m_AcceptanceStateFilterValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_AcceptanceStateFilterValues_member}}
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAction = smithy.SchemaMembers{List: []*smithy.Schema{&sAction_ExportRevisionToS3}}
-var mApiGatewayApiAsset = smithy.SchemaMembers{List: []*smithy.Schema{&sApiGatewayApiAsset_ApiDescription, &sApiGatewayApiAsset_ApiEndpoint, &sApiGatewayApiAsset_ApiId, &sApiGatewayApiAsset_ApiKey, &sApiGatewayApiAsset_ApiName, &sApiGatewayApiAsset_ApiSpecificationDownloadUrl, &sApiGatewayApiAsset_ApiSpecificationDownloadUrlExpiresAt, &sApiGatewayApiAsset_ProtocolType, &sApiGatewayApiAsset_Stage}, Hash: &hApiGatewayApiAsset}
-var mAssetConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAssetConfiguration_Tags}}
-var mAssetDestinationEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sAssetDestinationEntry_AssetId, &sAssetDestinationEntry_Bucket, &sAssetDestinationEntry_Key}}
-var mAssetDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sAssetDetails_S3SnapshotAsset, &sAssetDetails_RedshiftDataShareAsset, &sAssetDetails_ApiGatewayApiAsset, &sAssetDetails_S3DataAccessAsset, &sAssetDetails_LakeFormationDataPermissionAsset}}
-var mAssetEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sAssetEntry_Arn, &sAssetEntry_AssetDetails, &sAssetEntry_AssetType, &sAssetEntry_CreatedAt, &sAssetEntry_DataSetId, &sAssetEntry_Id, &sAssetEntry_Name, &sAssetEntry_RevisionId, &sAssetEntry_SourceId, &sAssetEntry_UpdatedAt}, Hash: &hAssetEntry}
-var mAssetSourceEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sAssetSourceEntry_Bucket, &sAssetSourceEntry_Key}}
-var mAutoExportRevisionDestinationEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoExportRevisionDestinationEntry_Bucket, &sAutoExportRevisionDestinationEntry_KeyPattern}}
-var mAutoExportRevisionToS3RequestDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoExportRevisionToS3RequestDetails_Encryption, &sAutoExportRevisionToS3RequestDetails_RevisionDestination}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message, &sConflictException_ResourceId, &sConflictException_ResourceType}}
-var mCreateS3DataAccessFromS3BucketRequestDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateS3DataAccessFromS3BucketRequestDetails_AssetSource, &sCreateS3DataAccessFromS3BucketRequestDetails_DataSetId, &sCreateS3DataAccessFromS3BucketRequestDetails_RevisionId}}
-var mCreateS3DataAccessFromS3BucketResponseDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateS3DataAccessFromS3BucketResponseDetails_AssetSource, &sCreateS3DataAccessFromS3BucketResponseDetails_DataSetId, &sCreateS3DataAccessFromS3BucketResponseDetails_RevisionId}}
-var mDatabaseLFTagPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseLFTagPolicy_Expression}}
-var mDatabaseLFTagPolicyAndPermissions = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseLFTagPolicyAndPermissions_Expression, &sDatabaseLFTagPolicyAndPermissions_Permissions}}
-var mDataGrantSummaryEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sDataGrantSummaryEntry_Name, &sDataGrantSummaryEntry_SenderPrincipal, &sDataGrantSummaryEntry_ReceiverPrincipal, &sDataGrantSummaryEntry_AcceptanceState, &sDataGrantSummaryEntry_AcceptedAt, &sDataGrantSummaryEntry_EndsAt, &sDataGrantSummaryEntry_DataSetId, &sDataGrantSummaryEntry_SourceDataSetId, &sDataGrantSummaryEntry_Id, &sDataGrantSummaryEntry_Arn, &sDataGrantSummaryEntry_CreatedAt, &sDataGrantSummaryEntry_UpdatedAt}, Hash: &hDataGrantSummaryEntry}
-var mDataSetEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSetEntry_Arn, &sDataSetEntry_AssetType, &sDataSetEntry_CreatedAt, &sDataSetEntry_Description, &sDataSetEntry_Id, &sDataSetEntry_Name, &sDataSetEntry_Origin, &sDataSetEntry_OriginDetails, &sDataSetEntry_SourceId, &sDataSetEntry_UpdatedAt}, Hash: &hDataSetEntry}
-var mDataUpdateRequestDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sDataUpdateRequestDetails_DataUpdatedAt}}
-var mDeprecationRequestDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sDeprecationRequestDetails_DeprecationAt}}
-var mDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sDetails_ImportAssetFromSignedUrlJobErrorDetails, &sDetails_ImportAssetsFromS3JobErrorDetails}}
-var mEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sEvent_RevisionPublished}}
-var mEventActionEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sEventActionEntry_Action, &sEventActionEntry_Arn, &sEventActionEntry_CreatedAt, &sEventActionEntry_Event, &sEventActionEntry_Id, &sEventActionEntry_UpdatedAt}}
-var mExportAssetsToS3RequestDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sExportAssetsToS3RequestDetails_AssetDestinations, &sExportAssetsToS3RequestDetails_DataSetId, &sExportAssetsToS3RequestDetails_Encryption, &sExportAssetsToS3RequestDetails_RevisionId}}
-var mExportAssetsToS3ResponseDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sExportAssetsToS3ResponseDetails_AssetDestinations, &sExportAssetsToS3ResponseDetails_DataSetId, &sExportAssetsToS3ResponseDetails_Encryption, &sExportAssetsToS3ResponseDetails_RevisionId}}
-var mExportAssetToSignedUrlRequestDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sExportAssetToSignedUrlRequestDetails_AssetId, &sExportAssetToSignedUrlRequestDetails_DataSetId, &sExportAssetToSignedUrlRequestDetails_RevisionId}}
-var mExportAssetToSignedUrlResponseDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sExportAssetToSignedUrlResponseDetails_AssetId, &sExportAssetToSignedUrlResponseDetails_DataSetId, &sExportAssetToSignedUrlResponseDetails_RevisionId, &sExportAssetToSignedUrlResponseDetails_SignedUrl, &sExportAssetToSignedUrlResponseDetails_SignedUrlExpiresAt}}
-var mExportRevisionsToS3RequestDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sExportRevisionsToS3RequestDetails_DataSetId, &sExportRevisionsToS3RequestDetails_Encryption, &sExportRevisionsToS3RequestDetails_RevisionDestinations}}
-var mExportRevisionsToS3ResponseDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sExportRevisionsToS3ResponseDetails_DataSetId, &sExportRevisionsToS3ResponseDetails_Encryption, &sExportRevisionsToS3ResponseDetails_RevisionDestinations, &sExportRevisionsToS3ResponseDetails_EventActionArn}}
-var mExportServerSideEncryption = smithy.SchemaMembers{List: []*smithy.Schema{&sExportServerSideEncryption_KmsKeyArn, &sExportServerSideEncryption_Type}}
-var mImportAssetFromApiGatewayApiRequestDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sImportAssetFromApiGatewayApiRequestDetails_ApiDescription, &sImportAssetFromApiGatewayApiRequestDetails_ApiId, &sImportAssetFromApiGatewayApiRequestDetails_ApiKey, &sImportAssetFromApiGatewayApiRequestDetails_ApiName, &sImportAssetFromApiGatewayApiRequestDetails_ApiSpecificationMd5Hash, &sImportAssetFromApiGatewayApiRequestDetails_DataSetId, &sImportAssetFromApiGatewayApiRequestDetails_ProtocolType, &sImportAssetFromApiGatewayApiRequestDetails_RevisionId, &sImportAssetFromApiGatewayApiRequestDetails_Stage}, Hash: &hImportAssetFromApiGatewayApiRequestDetails}
-var mImportAssetFromApiGatewayApiResponseDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sImportAssetFromApiGatewayApiResponseDetails_ApiDescription, &sImportAssetFromApiGatewayApiResponseDetails_ApiId, &sImportAssetFromApiGatewayApiResponseDetails_ApiKey, &sImportAssetFromApiGatewayApiResponseDetails_ApiName, &sImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationMd5Hash, &sImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationUploadUrl, &sImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationUploadUrlExpiresAt, &sImportAssetFromApiGatewayApiResponseDetails_DataSetId, &sImportAssetFromApiGatewayApiResponseDetails_ProtocolType, &sImportAssetFromApiGatewayApiResponseDetails_RevisionId, &sImportAssetFromApiGatewayApiResponseDetails_Stage}, Hash: &hImportAssetFromApiGatewayApiResponseDetails}
-var mImportAssetFromSignedUrlJobErrorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sImportAssetFromSignedUrlJobErrorDetails_AssetName}}
-var mImportAssetFromSignedUrlRequestDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sImportAssetFromSignedUrlRequestDetails_AssetName, &sImportAssetFromSignedUrlRequestDetails_DataSetId, &sImportAssetFromSignedUrlRequestDetails_Md5Hash, &sImportAssetFromSignedUrlRequestDetails_RevisionId}}
-var mImportAssetFromSignedUrlResponseDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sImportAssetFromSignedUrlResponseDetails_AssetName, &sImportAssetFromSignedUrlResponseDetails_DataSetId, &sImportAssetFromSignedUrlResponseDetails_Md5Hash, &sImportAssetFromSignedUrlResponseDetails_RevisionId, &sImportAssetFromSignedUrlResponseDetails_SignedUrl, &sImportAssetFromSignedUrlResponseDetails_SignedUrlExpiresAt}}
-var mImportAssetsFromLakeFormationTagPolicyRequestDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sImportAssetsFromLakeFormationTagPolicyRequestDetails_CatalogId, &sImportAssetsFromLakeFormationTagPolicyRequestDetails_Database, &sImportAssetsFromLakeFormationTagPolicyRequestDetails_Table, &sImportAssetsFromLakeFormationTagPolicyRequestDetails_RoleArn, &sImportAssetsFromLakeFormationTagPolicyRequestDetails_DataSetId, &sImportAssetsFromLakeFormationTagPolicyRequestDetails_RevisionId}}
-var mImportAssetsFromLakeFormationTagPolicyResponseDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sImportAssetsFromLakeFormationTagPolicyResponseDetails_CatalogId, &sImportAssetsFromLakeFormationTagPolicyResponseDetails_Database, &sImportAssetsFromLakeFormationTagPolicyResponseDetails_Table, &sImportAssetsFromLakeFormationTagPolicyResponseDetails_RoleArn, &sImportAssetsFromLakeFormationTagPolicyResponseDetails_DataSetId, &sImportAssetsFromLakeFormationTagPolicyResponseDetails_RevisionId}}
-var mImportAssetsFromRedshiftDataSharesRequestDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sImportAssetsFromRedshiftDataSharesRequestDetails_AssetSources, &sImportAssetsFromRedshiftDataSharesRequestDetails_DataSetId, &sImportAssetsFromRedshiftDataSharesRequestDetails_RevisionId}}
-var mImportAssetsFromRedshiftDataSharesResponseDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sImportAssetsFromRedshiftDataSharesResponseDetails_AssetSources, &sImportAssetsFromRedshiftDataSharesResponseDetails_DataSetId, &sImportAssetsFromRedshiftDataSharesResponseDetails_RevisionId}}
-var mImportAssetsFromS3RequestDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sImportAssetsFromS3RequestDetails_AssetSources, &sImportAssetsFromS3RequestDetails_DataSetId, &sImportAssetsFromS3RequestDetails_RevisionId}}
-var mImportAssetsFromS3ResponseDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sImportAssetsFromS3ResponseDetails_AssetSources, &sImportAssetsFromS3ResponseDetails_DataSetId, &sImportAssetsFromS3ResponseDetails_RevisionId}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mJobEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sJobEntry_Arn, &sJobEntry_AssetConfiguration, &sJobEntry_CreatedAt, &sJobEntry_Details, &sJobEntry_Errors, &sJobEntry_Id, &sJobEntry_State, &sJobEntry_Type, &sJobEntry_UpdatedAt}, Hash: &hJobEntry}
-var mJobError = smithy.SchemaMembers{List: []*smithy.Schema{&sJobError_Code, &sJobError_Details, &sJobError_LimitName, &sJobError_LimitValue, &sJobError_Message, &sJobError_ResourceId, &sJobError_ResourceType}}
-var mKmsKeyToGrant = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsKeyToGrant_KmsKeyArn}}
-var mLakeFormationDataPermissionAsset = smithy.SchemaMembers{List: []*smithy.Schema{&sLakeFormationDataPermissionAsset_LakeFormationDataPermissionDetails, &sLakeFormationDataPermissionAsset_LakeFormationDataPermissionType, &sLakeFormationDataPermissionAsset_Permissions, &sLakeFormationDataPermissionAsset_RoleArn}}
-var mLakeFormationDataPermissionDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sLakeFormationDataPermissionDetails_LFTagPolicy}}
-var mLakeFormationTagPolicyDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sLakeFormationTagPolicyDetails_Database, &sLakeFormationTagPolicyDetails_Table}}
-var mLFResourceDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sLFResourceDetails_Database, &sLFResourceDetails_Table}}
-var mLFTag = smithy.SchemaMembers{List: []*smithy.Schema{&sLFTag_TagKey, &sLFTag_TagValues}}
-var mLFTagPolicyDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sLFTagPolicyDetails_CatalogId, &sLFTagPolicyDetails_ResourceType, &sLFTagPolicyDetails_ResourceDetails}}
-var m_ListOf__string = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOf__string_member}}
-var m_ListOfAssetDestinationEntry = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfAssetDestinationEntry_member}}
-var m_ListOfAssetEntry = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfAssetEntry_member}}
-var m_ListOfAssetSourceEntry = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfAssetSourceEntry_member}}
-var m_ListOfDatabaseLFTagPolicyPermissions = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfDatabaseLFTagPolicyPermissions_member}}
-var m_ListOfDataGrantSummaryEntry = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfDataGrantSummaryEntry_member}}
-var m_ListOfDataSetEntry = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfDataSetEntry_member}}
-var m_ListOfEventActionEntry = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfEventActionEntry_member}}
-var m_ListOfJobEntry = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfJobEntry_member}}
-var m_ListOfJobError = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfJobError_member}}
-var m_ListOfKmsKeysToGrant = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfKmsKeysToGrant_member}}
-var m_ListOfLakeFormationTagPolicies = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfLakeFormationTagPolicies_member}}
-var m_ListOfLFPermissions = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfLFPermissions_member}}
-var m_ListOfLFTags = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfLFTags_member}}
-var m_ListOfLFTagValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfLFTagValues_member}}
-var m_ListOfReceivedDataGrantSummariesEntry = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfReceivedDataGrantSummariesEntry_member}}
-var m_ListOfRedshiftDataShareAssetSourceEntry = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfRedshiftDataShareAssetSourceEntry_member}}
-var m_ListOfRedshiftDataShares = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfRedshiftDataShares_member}}
-var m_ListOfRevisionDestinationEntry = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfRevisionDestinationEntry_member}}
-var m_ListOfRevisionEntry = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfRevisionEntry_member}}
-var m_ListOfS3DataAccesses = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfS3DataAccesses_member}}
-var m_ListOfSchemaChangeDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfSchemaChangeDetails_member}}
-var m_ListOfTableTagPolicyLFPermissions = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfTableTagPolicyLFPermissions_member}}
-var m_ListOfTag = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfTag_member}}
-var m_MapOf__string = smithy.SchemaMembers{List: []*smithy.Schema{&s_MapOf__string_key, &s_MapOf__string_value}}
-var mNotificationDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationDetails_DataUpdate, &sNotificationDetails_Deprecation, &sNotificationDetails_SchemaChange}}
-var mOriginDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sOriginDetails_ProductId, &sOriginDetails_DataGrantId}}
-var mReceivedDataGrantSummariesEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sReceivedDataGrantSummariesEntry_Name, &sReceivedDataGrantSummariesEntry_SenderPrincipal, &sReceivedDataGrantSummariesEntry_ReceiverPrincipal, &sReceivedDataGrantSummariesEntry_AcceptanceState, &sReceivedDataGrantSummariesEntry_AcceptedAt, &sReceivedDataGrantSummariesEntry_EndsAt, &sReceivedDataGrantSummariesEntry_DataSetId, &sReceivedDataGrantSummariesEntry_Id, &sReceivedDataGrantSummariesEntry_Arn, &sReceivedDataGrantSummariesEntry_CreatedAt, &sReceivedDataGrantSummariesEntry_UpdatedAt}, Hash: &hReceivedDataGrantSummariesEntry}
-var mRedshiftDataShareAsset = smithy.SchemaMembers{List: []*smithy.Schema{&sRedshiftDataShareAsset_Arn}}
-var mRedshiftDataShareAssetSourceEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sRedshiftDataShareAssetSourceEntry_DataShareArn}}
-var mRedshiftDataShareDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sRedshiftDataShareDetails_Arn, &sRedshiftDataShareDetails_Database, &sRedshiftDataShareDetails_Function, &sRedshiftDataShareDetails_Table, &sRedshiftDataShareDetails_Schema, &sRedshiftDataShareDetails_View}}
-var mRequestDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestDetails_ExportAssetToSignedUrl, &sRequestDetails_ExportAssetsToS3, &sRequestDetails_ExportRevisionsToS3, &sRequestDetails_ImportAssetFromSignedUrl, &sRequestDetails_ImportAssetsFromS3, &sRequestDetails_ImportAssetsFromRedshiftDataShares, &sRequestDetails_ImportAssetFromApiGatewayApi, &sRequestDetails_CreateS3DataAccessFromS3Bucket, &sRequestDetails_ImportAssetsFromLakeFormationTagPolicy}, Hash: &hRequestDetails}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_ResourceId, &sResourceNotFoundException_ResourceType}}
-var mResponseDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sResponseDetails_ExportAssetToSignedUrl, &sResponseDetails_ExportAssetsToS3, &sResponseDetails_ExportRevisionsToS3, &sResponseDetails_ImportAssetFromSignedUrl, &sResponseDetails_ImportAssetsFromS3, &sResponseDetails_ImportAssetsFromRedshiftDataShares, &sResponseDetails_ImportAssetFromApiGatewayApi, &sResponseDetails_CreateS3DataAccessFromS3Bucket, &sResponseDetails_ImportAssetsFromLakeFormationTagPolicy}, Hash: &hResponseDetails}
-var mRevisionDestinationEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sRevisionDestinationEntry_Bucket, &sRevisionDestinationEntry_KeyPattern, &sRevisionDestinationEntry_RevisionId}}
-var mRevisionEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sRevisionEntry_Arn, &sRevisionEntry_Comment, &sRevisionEntry_CreatedAt, &sRevisionEntry_DataSetId, &sRevisionEntry_Finalized, &sRevisionEntry_Id, &sRevisionEntry_SourceId, &sRevisionEntry_UpdatedAt, &sRevisionEntry_RevocationComment, &sRevisionEntry_Revoked, &sRevisionEntry_RevokedAt}, Hash: &hRevisionEntry}
-var mRevisionPublished = smithy.SchemaMembers{List: []*smithy.Schema{&sRevisionPublished_DataSetId}}
-var mS3DataAccessAsset = smithy.SchemaMembers{List: []*smithy.Schema{&sS3DataAccessAsset_Bucket, &sS3DataAccessAsset_KeyPrefixes, &sS3DataAccessAsset_Keys, &sS3DataAccessAsset_S3AccessPointAlias, &sS3DataAccessAsset_S3AccessPointArn, &sS3DataAccessAsset_KmsKeysToGrant}}
-var mS3DataAccessAssetSourceEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sS3DataAccessAssetSourceEntry_Bucket, &sS3DataAccessAssetSourceEntry_KeyPrefixes, &sS3DataAccessAssetSourceEntry_Keys, &sS3DataAccessAssetSourceEntry_KmsKeysToGrant}}
-var mS3DataAccessDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sS3DataAccessDetails_KeyPrefixes, &sS3DataAccessDetails_Keys}}
-var mS3SnapshotAsset = smithy.SchemaMembers{List: []*smithy.Schema{&sS3SnapshotAsset_Size}}
-var mSchemaChangeDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaChangeDetails_Name, &sSchemaChangeDetails_Type, &sSchemaChangeDetails_Description}}
-var mSchemaChangeRequestDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaChangeRequestDetails_Changes, &sSchemaChangeRequestDetails_SchemaChangeAt}}
-var mScopeDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sScopeDetails_LakeFormationTagPolicies, &sScopeDetails_RedshiftDataShares, &sScopeDetails_S3DataAccesses}}
-var mServiceLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceLimitExceededException_LimitName, &sServiceLimitExceededException_LimitValue, &sServiceLimitExceededException_Message}}
-var mTableLFTagPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sTableLFTagPolicy_Expression}}
-var mTableLFTagPolicyAndPermissions = smithy.SchemaMembers{List: []*smithy.Schema{&sTableLFTagPolicyAndPermissions_Expression, &sTableLFTagPolicyAndPermissions_Permissions}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_ExceptionCause}}
-var mAcceptDataGrantRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptDataGrantRequest_DataGrantArn}}
-var mAcceptDataGrantResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptDataGrantResponse_Name, &sAcceptDataGrantResponse_SenderPrincipal, &sAcceptDataGrantResponse_ReceiverPrincipal, &sAcceptDataGrantResponse_Description, &sAcceptDataGrantResponse_AcceptanceState, &sAcceptDataGrantResponse_AcceptedAt, &sAcceptDataGrantResponse_EndsAt, &sAcceptDataGrantResponse_GrantDistributionScope, &sAcceptDataGrantResponse_DataSetId, &sAcceptDataGrantResponse_Id, &sAcceptDataGrantResponse_Arn, &sAcceptDataGrantResponse_CreatedAt, &sAcceptDataGrantResponse_UpdatedAt}, Hash: &hAcceptDataGrantResponse}
-var mCancelJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelJobRequest_JobId}}
-var mCreateDataGrantRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataGrantRequest_Name, &sCreateDataGrantRequest_GrantDistributionScope, &sCreateDataGrantRequest_ReceiverPrincipal, &sCreateDataGrantRequest_SourceDataSetId, &sCreateDataGrantRequest_EndsAt, &sCreateDataGrantRequest_Description, &sCreateDataGrantRequest_Tags}}
-var mCreateDataGrantResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataGrantResponse_Name, &sCreateDataGrantResponse_SenderPrincipal, &sCreateDataGrantResponse_ReceiverPrincipal, &sCreateDataGrantResponse_Description, &sCreateDataGrantResponse_AcceptanceState, &sCreateDataGrantResponse_AcceptedAt, &sCreateDataGrantResponse_EndsAt, &sCreateDataGrantResponse_GrantDistributionScope, &sCreateDataGrantResponse_DataSetId, &sCreateDataGrantResponse_SourceDataSetId, &sCreateDataGrantResponse_Id, &sCreateDataGrantResponse_Arn, &sCreateDataGrantResponse_CreatedAt, &sCreateDataGrantResponse_UpdatedAt, &sCreateDataGrantResponse_Tags}, Hash: &hCreateDataGrantResponse}
-var mCreateDataSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataSetRequest_AssetType, &sCreateDataSetRequest_Description, &sCreateDataSetRequest_Name, &sCreateDataSetRequest_Tags}}
-var mCreateDataSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataSetResponse_Arn, &sCreateDataSetResponse_AssetType, &sCreateDataSetResponse_CreatedAt, &sCreateDataSetResponse_Description, &sCreateDataSetResponse_Id, &sCreateDataSetResponse_Name, &sCreateDataSetResponse_Origin, &sCreateDataSetResponse_OriginDetails, &sCreateDataSetResponse_SourceId, &sCreateDataSetResponse_Tags, &sCreateDataSetResponse_UpdatedAt}, Hash: &hCreateDataSetResponse}
-var mCreateEventActionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEventActionRequest_Action, &sCreateEventActionRequest_Event, &sCreateEventActionRequest_Tags}}
-var mCreateEventActionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEventActionResponse_Action, &sCreateEventActionResponse_Arn, &sCreateEventActionResponse_CreatedAt, &sCreateEventActionResponse_Event, &sCreateEventActionResponse_Id, &sCreateEventActionResponse_Tags, &sCreateEventActionResponse_UpdatedAt}}
-var mCreateJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateJobRequest_AssetConfiguration, &sCreateJobRequest_Details, &sCreateJobRequest_Type}}
-var mCreateJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateJobResponse_Arn, &sCreateJobResponse_AssetConfiguration, &sCreateJobResponse_CreatedAt, &sCreateJobResponse_Details, &sCreateJobResponse_Errors, &sCreateJobResponse_Id, &sCreateJobResponse_State, &sCreateJobResponse_Type, &sCreateJobResponse_UpdatedAt}, Hash: &hCreateJobResponse}
-var mCreateRevisionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRevisionRequest_Comment, &sCreateRevisionRequest_DataSetId, &sCreateRevisionRequest_Tags}}
-var mCreateRevisionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRevisionResponse_Arn, &sCreateRevisionResponse_Comment, &sCreateRevisionResponse_CreatedAt, &sCreateRevisionResponse_DataSetId, &sCreateRevisionResponse_Finalized, &sCreateRevisionResponse_Id, &sCreateRevisionResponse_SourceId, &sCreateRevisionResponse_Tags, &sCreateRevisionResponse_UpdatedAt, &sCreateRevisionResponse_RevocationComment, &sCreateRevisionResponse_Revoked, &sCreateRevisionResponse_RevokedAt}, Hash: &hCreateRevisionResponse}
-var mDeleteAssetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAssetRequest_AssetId, &sDeleteAssetRequest_DataSetId, &sDeleteAssetRequest_RevisionId}}
-var mDeleteDataGrantRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataGrantRequest_DataGrantId}}
-var mDeleteDataSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataSetRequest_DataSetId}}
-var mDeleteEventActionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEventActionRequest_EventActionId}}
-var mDeleteRevisionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRevisionRequest_DataSetId, &sDeleteRevisionRequest_RevisionId}}
-var mGetAssetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAssetRequest_AssetId, &sGetAssetRequest_DataSetId, &sGetAssetRequest_RevisionId}}
-var mGetAssetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAssetResponse_Arn, &sGetAssetResponse_AssetDetails, &sGetAssetResponse_AssetType, &sGetAssetResponse_CreatedAt, &sGetAssetResponse_DataSetId, &sGetAssetResponse_Id, &sGetAssetResponse_Name, &sGetAssetResponse_RevisionId, &sGetAssetResponse_SourceId, &sGetAssetResponse_Tags, &sGetAssetResponse_UpdatedAt}, Hash: &hGetAssetResponse}
-var mGetDataGrantRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataGrantRequest_DataGrantId}}
-var mGetDataGrantResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataGrantResponse_Name, &sGetDataGrantResponse_SenderPrincipal, &sGetDataGrantResponse_ReceiverPrincipal, &sGetDataGrantResponse_Description, &sGetDataGrantResponse_AcceptanceState, &sGetDataGrantResponse_AcceptedAt, &sGetDataGrantResponse_EndsAt, &sGetDataGrantResponse_GrantDistributionScope, &sGetDataGrantResponse_DataSetId, &sGetDataGrantResponse_SourceDataSetId, &sGetDataGrantResponse_Id, &sGetDataGrantResponse_Arn, &sGetDataGrantResponse_CreatedAt, &sGetDataGrantResponse_UpdatedAt, &sGetDataGrantResponse_Tags}, Hash: &hGetDataGrantResponse}
-var mGetDataSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataSetRequest_DataSetId}}
-var mGetDataSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataSetResponse_Arn, &sGetDataSetResponse_AssetType, &sGetDataSetResponse_CreatedAt, &sGetDataSetResponse_Description, &sGetDataSetResponse_Id, &sGetDataSetResponse_Name, &sGetDataSetResponse_Origin, &sGetDataSetResponse_OriginDetails, &sGetDataSetResponse_SourceId, &sGetDataSetResponse_Tags, &sGetDataSetResponse_UpdatedAt}, Hash: &hGetDataSetResponse}
-var mGetEventActionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventActionRequest_EventActionId}}
-var mGetEventActionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventActionResponse_Action, &sGetEventActionResponse_Arn, &sGetEventActionResponse_CreatedAt, &sGetEventActionResponse_Event, &sGetEventActionResponse_Id, &sGetEventActionResponse_Tags, &sGetEventActionResponse_UpdatedAt}}
-var mGetJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetJobRequest_JobId}}
-var mGetJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetJobResponse_Arn, &sGetJobResponse_AssetConfiguration, &sGetJobResponse_CreatedAt, &sGetJobResponse_Details, &sGetJobResponse_Errors, &sGetJobResponse_Id, &sGetJobResponse_State, &sGetJobResponse_Type, &sGetJobResponse_UpdatedAt}, Hash: &hGetJobResponse}
-var mGetReceivedDataGrantRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetReceivedDataGrantRequest_DataGrantArn}}
-var mGetReceivedDataGrantResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetReceivedDataGrantResponse_Name, &sGetReceivedDataGrantResponse_SenderPrincipal, &sGetReceivedDataGrantResponse_ReceiverPrincipal, &sGetReceivedDataGrantResponse_Description, &sGetReceivedDataGrantResponse_AcceptanceState, &sGetReceivedDataGrantResponse_AcceptedAt, &sGetReceivedDataGrantResponse_EndsAt, &sGetReceivedDataGrantResponse_GrantDistributionScope, &sGetReceivedDataGrantResponse_DataSetId, &sGetReceivedDataGrantResponse_Id, &sGetReceivedDataGrantResponse_Arn, &sGetReceivedDataGrantResponse_CreatedAt, &sGetReceivedDataGrantResponse_UpdatedAt}, Hash: &hGetReceivedDataGrantResponse}
-var mGetRevisionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRevisionRequest_DataSetId, &sGetRevisionRequest_RevisionId}}
-var mGetRevisionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRevisionResponse_Arn, &sGetRevisionResponse_Comment, &sGetRevisionResponse_CreatedAt, &sGetRevisionResponse_DataSetId, &sGetRevisionResponse_Finalized, &sGetRevisionResponse_Id, &sGetRevisionResponse_SourceId, &sGetRevisionResponse_Tags, &sGetRevisionResponse_UpdatedAt, &sGetRevisionResponse_RevocationComment, &sGetRevisionResponse_Revoked, &sGetRevisionResponse_RevokedAt}, Hash: &hGetRevisionResponse}
-var mListDataGrantsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataGrantsRequest_MaxResults, &sListDataGrantsRequest_NextToken}}
-var mListDataGrantsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataGrantsResponse_DataGrantSummaries, &sListDataGrantsResponse_NextToken}}
-var mListDataSetRevisionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataSetRevisionsRequest_DataSetId, &sListDataSetRevisionsRequest_MaxResults, &sListDataSetRevisionsRequest_NextToken}}
-var mListDataSetRevisionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataSetRevisionsResponse_NextToken, &sListDataSetRevisionsResponse_Revisions}}
-var mListDataSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataSetsRequest_MaxResults, &sListDataSetsRequest_NextToken, &sListDataSetsRequest_Origin}}
-var mListDataSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataSetsResponse_DataSets, &sListDataSetsResponse_NextToken}}
-var mListEventActionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventActionsRequest_EventSourceId, &sListEventActionsRequest_MaxResults, &sListEventActionsRequest_NextToken}}
-var mListEventActionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventActionsResponse_EventActions, &sListEventActionsResponse_NextToken}}
-var mListJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListJobsRequest_DataSetId, &sListJobsRequest_MaxResults, &sListJobsRequest_NextToken, &sListJobsRequest_RevisionId}}
-var mListJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListJobsResponse_Jobs, &sListJobsResponse_NextToken}}
-var mListReceivedDataGrantsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListReceivedDataGrantsRequest_MaxResults, &sListReceivedDataGrantsRequest_NextToken, &sListReceivedDataGrantsRequest_AcceptanceState}}
-var mListReceivedDataGrantsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListReceivedDataGrantsResponse_DataGrantSummaries, &sListReceivedDataGrantsResponse_NextToken}}
-var mListRevisionAssetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRevisionAssetsRequest_DataSetId, &sListRevisionAssetsRequest_MaxResults, &sListRevisionAssetsRequest_NextToken, &sListRevisionAssetsRequest_RevisionId}}
-var mListRevisionAssetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRevisionAssetsResponse_Assets, &sListRevisionAssetsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mRevokeRevisionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeRevisionRequest_DataSetId, &sRevokeRevisionRequest_RevisionId, &sRevokeRevisionRequest_RevocationComment}}
-var mRevokeRevisionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeRevisionResponse_Arn, &sRevokeRevisionResponse_Comment, &sRevokeRevisionResponse_CreatedAt, &sRevokeRevisionResponse_DataSetId, &sRevokeRevisionResponse_Finalized, &sRevokeRevisionResponse_Id, &sRevokeRevisionResponse_SourceId, &sRevokeRevisionResponse_UpdatedAt, &sRevokeRevisionResponse_RevocationComment, &sRevokeRevisionResponse_Revoked, &sRevokeRevisionResponse_RevokedAt}, Hash: &hRevokeRevisionResponse}
-var mSendApiAssetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendApiAssetRequest_Body, &sSendApiAssetRequest_QueryStringParameters, &sSendApiAssetRequest_AssetId, &sSendApiAssetRequest_DataSetId, &sSendApiAssetRequest_RequestHeaders, &sSendApiAssetRequest_Method, &sSendApiAssetRequest_Path, &sSendApiAssetRequest_RevisionId}}
-var mSendApiAssetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSendApiAssetResponse_Body, &sSendApiAssetResponse_ResponseHeaders}}
-var mSendDataSetNotificationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendDataSetNotificationRequest_Scope, &sSendDataSetNotificationRequest_ClientToken, &sSendDataSetNotificationRequest_Comment, &sSendDataSetNotificationRequest_DataSetId, &sSendDataSetNotificationRequest_Details, &sSendDataSetNotificationRequest_Type}}
-var mStartJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartJobRequest_JobId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateAssetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAssetRequest_AssetId, &sUpdateAssetRequest_DataSetId, &sUpdateAssetRequest_Name, &sUpdateAssetRequest_RevisionId}}
-var mUpdateAssetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAssetResponse_Arn, &sUpdateAssetResponse_AssetDetails, &sUpdateAssetResponse_AssetType, &sUpdateAssetResponse_CreatedAt, &sUpdateAssetResponse_DataSetId, &sUpdateAssetResponse_Id, &sUpdateAssetResponse_Name, &sUpdateAssetResponse_RevisionId, &sUpdateAssetResponse_SourceId, &sUpdateAssetResponse_UpdatedAt}, Hash: &hUpdateAssetResponse}
-var mUpdateDataSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataSetRequest_DataSetId, &sUpdateDataSetRequest_Description, &sUpdateDataSetRequest_Name}}
-var mUpdateDataSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataSetResponse_Arn, &sUpdateDataSetResponse_AssetType, &sUpdateDataSetResponse_CreatedAt, &sUpdateDataSetResponse_Description, &sUpdateDataSetResponse_Id, &sUpdateDataSetResponse_Name, &sUpdateDataSetResponse_Origin, &sUpdateDataSetResponse_OriginDetails, &sUpdateDataSetResponse_SourceId, &sUpdateDataSetResponse_UpdatedAt}, Hash: &hUpdateDataSetResponse}
-var mUpdateEventActionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEventActionRequest_Action, &sUpdateEventActionRequest_EventActionId}}
-var mUpdateEventActionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEventActionResponse_Action, &sUpdateEventActionResponse_Arn, &sUpdateEventActionResponse_CreatedAt, &sUpdateEventActionResponse_Event, &sUpdateEventActionResponse_Id, &sUpdateEventActionResponse_UpdatedAt}}
-var mUpdateRevisionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRevisionRequest_Comment, &sUpdateRevisionRequest_DataSetId, &sUpdateRevisionRequest_Finalized, &sUpdateRevisionRequest_RevisionId}}
-var mUpdateRevisionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRevisionResponse_Arn, &sUpdateRevisionResponse_Comment, &sUpdateRevisionResponse_CreatedAt, &sUpdateRevisionResponse_DataSetId, &sUpdateRevisionResponse_Finalized, &sUpdateRevisionResponse_Id, &sUpdateRevisionResponse_SourceId, &sUpdateRevisionResponse_UpdatedAt, &sUpdateRevisionResponse_RevocationComment, &sUpdateRevisionResponse_Revoked, &sUpdateRevisionResponse_RevokedAt}, Hash: &hUpdateRevisionResponse}
+var mkU5s = l(&sRzr6)
+var mrhKV = l(&sxSnA)
+var mwjkT = l(&sR69R)
+var mYGyK = lh(&hYGyK, &sOrn3, &sX3OQ, &s5x53, &slRss, &sDumX, &sbXzC, &sCUYf, &sEfRm, &sCSgH)
+var mTv8p = l(&sU4xo)
+var mtA6E = l(&sszrk, &sFFYX, &s8ong)
+var mSgrh = l(&skV5m, &slr6z, &sOeIs, &shS4A, &seVcn)
+var mwGpm = lh(&hwGpm, &siDRq, &sUdao, &sLmy4, &snqWJ, &s0cMp, &sIcPj, &sqkqq, &seaya, &sSvRj, &shi1S)
+var msDUB = l(&sKTy9, &shUam)
+var mDeHv = l(&sXRLj, &sRtuh)
+var mPyRj = l(&shoV5, &s2Bwf)
+var mrXRE = l(&sNc7w, &sq6sr, &sYDjQ)
+var mg4GT = l(&s27fy, &sdFay, &s2Pyc)
+var mCslo = l(&s6WXj, &sQg3f, &sxcIS)
+var mJWDS = l(&sv1ll)
+var mPKjo = l(&sKiMs, &sdJ8T)
+var mPRln = lh(&hPRln, &sAxyY, &sWHVg, &suWnp, &sDV1Q, &swoPR, &skJ9x, &srG9k, &spMf2, &sNQLe, &s0pfk, &se7Fx, &sZuQn)
+var mgF4X = lh(&hgF4X, &sbiro, &sE8hc, &sqadL, &s05e5, &sNO3T, &sfACC, &s8OAC, &sXLbf, &saxIS, &sMgRH)
+var mjkTj = l(&shpmc)
+var muoz4 = l(&sZw4R)
+var mGme1 = l(&soGcc, &s5Mbr)
+var mo44t = l(&sLKrC)
+var mnJYi = l(&sKA7d, &srO06, &ssboF, &srNHZ, &stYK3, &seUiC)
+var mYZrI = l(&sNy1C, &szZLQ, &sJS9K, &sRKfd)
+var mAogS = l(&sApaC, &sD0UF, &sMjP8, &sq3fg)
+var mwGIa = l(&s1sKq, &sWd5J, &sRujz)
+var mCyVD = l(&spver, &slI2u, &sZBXs, &sgVJp, &siBh4)
+var myPkM = l(&spzEr, &snoOl, &sHVNB)
+var mMXVb = l(&sMgmh, &smqyC, &sYvju, &sSihR)
+var mALDv = l(&s1QuA, &sL0C8)
+var mFXBU = lh(&hFXBU, &sllLo, &sbzab, &sr27o, &sTVB8, &sRVfs, &s0DcH, &sNT0e, &srLqR, &sxEKa)
+var mnQlM = lh(&hnQlM, &s6t9K, &sacGL, &sI7tH, &sVacV, &sR93T, &sEH0y, &slynn, &sTZDe, &s6OOm, &s1qdE, &si6lM)
+var mGlJb = l(&si2Kp)
+var mYcvc = l(&sbg6Y, &sDgQi, &ssq45, &szD9d)
+var m5XYA = l(&siW0d, &sYTup, &sLa92, &sDkx1, &su94f, &sAMHL)
+var mDHga = l(&sXypp, &szQRM, &smCE5, &s2nNY, &stpW7, &sCQq5)
+var m56QB = l(&sOfQO, &sd7qk, &s0Vfi, &s9ihH, &sZSv6, &saZ8F)
+var mlYW4 = l(&sPGQQ, &sOK2z, &shHZQ)
+var mbB1u = l(&sM8hY, &sxvwl, &svMIc)
+var mwIqZ = l(&sYlO8, &saBLn, &sLz4k)
+var mO10K = l(&swv7N, &sOC35, &sjZyo)
+var mw1MU = l(&svx6u)
+var mZXza = lh(&hZXza, &sPUDe, &sBLb4, &s2eju, &sfrm6, &sTHbn, &sytVA, &sZgAs, &smpLa, &sDgVk)
+var m8Paw = l(&sT4mW, &sb3jT, &sZ87i, &sguA5, &sjcL6, &sb7Gk, &swEcK)
+var m0uYV = l(&sXdr4)
+var mwnpG = l(&sl8n8, &seMBG, &so27A, &sJXzh)
+var mnY5G = l(&sCEaj)
+var mq0xh = l(&sPQ6W, &s3D2c)
+var m7BlG = l(&s5O0Y, &s9lbl)
+var mzEJy = l(&shcDa, &sL74p)
+var mvbVb = l(&sjHtA, &sig8V, &sQ4kL)
+var mEl14 = l(&sEXPU)
+var mGeZC = l(&se9mH)
+var mwbCM = l(&sqimy)
+var mRcJe = l(&s5yIp)
+var mzuSe = l(&s4pRL)
+var mViRX = l(&s4Y7X)
+var mXnqB = l(&sffgu)
+var mjtay = l(&sSxqC)
+var mAAWQ = l(&sQA6j)
+var m3kb1 = l(&sS9JF)
+var mOc98 = l(&sl0QD)
+var mJYsi = l(&sUKgI)
+var mWjS2 = l(&smcuP)
+var mgSsU = l(&sXRn1)
+var mDwzW = l(&sBd7j)
+var mk46f = l(&sapZO)
+var mv3WV = l(&sULOD)
+var mfBp8 = l(&sjUOl)
+var mmvGn = l(&snzGw)
+var moKV0 = l(&spbdR)
+var mQ5Ti = l(&sO0K7)
+var mExNZ = l(&sfp6D)
+var mPTcJ = l(&svQWp)
+var mzWul = l(&sa0Bu)
+var mIiOC = l(&sfKYM, &sTmtp)
+var m3ogm = l(&syZzo, &sOEzG, &sIbT4)
+var mkEGx = l(&sm1M9, &st8It)
+var myGTk = lh(&hyGTk, &sEuJ5, &somlK, &sa0ro, &scNej, &sDh3Y, &sNWQe, &sQID2, &seOPk, &sgwoG, &sgwRJ, &s3sPv)
+var msiHH = l(&sVGmX)
+var mvIHI = l(&sxnnd)
+var m7Fz4 = l(&sq9Df, &spTfe, &shk9Y, &skRMW, &s3OSs, &sGFZu)
+var mO5Tu = lh(&hO5Tu, &s0UcT, &sLcs7, &sD10P, &sgfwq, &sgybs, &slYmx, &siMBE, &sHfUQ, &sriaA)
+var mvunP = l(&sYgrR, &sPVt0, &szgDS)
+var mdkFy = lh(&hdkFy, &s7vM0, &sdyKR, &siaK4, &sUlJ1, &sB58v, &siG5R, &sv5QF, &s1FSl, &sBBtZ)
+var mq0xG = l(&sERk8, &s3ByN, &sQwkY)
+var mc67d = lh(&hc67d, &shMfV, &sRu3Z, &sCWQV, &s0eAv, &sA0e1, &sS2Oz, &sSACr, &sHX13, &sfw3v, &soMV5, &srDiL)
+var mA8bj = l(&s82TQ)
+var m2E7d = l(&sZ50z, &s1YNT, &syXfK, &s5LIq, &sejeq, &seOvR)
+var mmGwt = l(&s5HwI, &sJlbN, &sSsc7, &sefGw)
+var mKhh8 = l(&sr991, &snjnm)
+var mStQD = l(&sMIHu)
+var mQGCD = l(&szWNl, &soYym, &sL95L)
+var mnNxQ = l(&sH2gZ, &saqAt)
+var mwG0T = l(&sZRPZ, &sjy4R, &sCtPU)
+var mzn4q = l(&sE1bL, &sSHqX, &sy246)
+var mN9g0 = l(&sCavh)
+var mVRuQ = l(&ssNuC, &shTVa)
+var m40B7 = l(&stmIz, &sevSQ)
+var mOkKV = l(&smGb8)
+var mOfYK = l(&sd9Ix, &sWMnf)
+var mxphs = l(&sXHgc)
+var mkWnc = lh(&hkWnc, &sklIW, &s6knp, &sr2iI, &sUdOA, &s0hyE, &sSjKx, &sPIX3, &sui0O, &s4LYM, &sGWcX, &sbAvE, &st6Ar, &sK80s)
+var mC8kH = l(&sOaf7)
+var mCE7P = l(&skrGS, &sXNvI, &skoWP, &s0ZLK, &sZlkX, &sOmld, &s703u)
+var mRzEm = lh(&hRzEm, &sOpSW, &s0mww, &sx9Ro, &sqD1r, &sUfF8, &s6Rro, &scQhN, &sjizU, &sl8v3, &sG10c, &sEQ6y, &stGCo, &sTCK0, &sG7R4, &skv9o)
+var m4jr2 = l(&sC04Q, &sgXRB, &s7eDS, &sevUs)
+var mVuFy = lh(&hVuFy, &sG4pf, &sFzdX, &sj1E3, &sA84z, &siwBV, &sPkgX, &sit1I, &sWXAZ, &sO3qj, &s23JW, &sEHwH)
+var mulUy = l(&sTi8F, &sB41C, &sT8a3)
+var mhbae = l(&srq4e, &sMsFc, &s5PcG, &szVGu, &seY9P, &sYrRA, &s4Ugz)
+var mpVoL = l(&s9T19, &sPvNH, &sTIut)
+var mqkAw = lh(&hqkAw, &sSj5I, &st0X1, &s7ioJ, &shLNH, &s5BQ1, &stvl8, &s925F, &s1uNv, &sAvbS)
+var m8XwN = l(&slbxo, &sX0Kj, &saYWU)
+var mS1Fr = lh(&hS1Fr, &sWUa6, &sGJip, &sMPRE, &slYfK, &sq74r, &s9eiT, &sNQoD, &srvfG, &sKmmN, &sjLVf, &sFwXb, &sFDBG)
+var mLsBc = l(&s4Jh0, &snnRQ, &soqix)
+var mNGZ0 = l(&sbpn5)
+var mC1vi = l(&suxDM)
+var m055h = l(&s62m3)
+var mLMsS = l(&sJJ8c, &shrds)
+var mC5Xy = l(&spFwV, &sZPkU, &sYyGV)
+var mpjlH = lh(&hpjlH, &s9ouy, &smxWQ, &sepSC, &sBPGL, &siHJR, &sWHAf, &skCTD, &sVCRn, &s2hqi, &siE0t, &swIkA)
+var mt60c = l(&sA05d)
+var mAvd4 = lh(&hAvd4, &sx9JK, &sFFBU, &svj3u, &sc4ds, &s2jU8, &sawvr, &sdnNX, &sPcFu, &sQFgh, &sUFWW, &sp7F9, &supmp, &swJT8, &sY0np, &si70x)
+var my1eP = l(&sufiB)
+var m184A = lh(&h184A, &sMNkR, &sCm5X, &s16Zk, &sAHX7, &st2wG, &ssQpL, &sw8mR, &sPnTB, &sHKqt, &s2gK0, &s6H48)
+var mvPEs = l(&sRQqo)
+var mti9x = l(&sigUr, &sTEGi, &se2jj, &sAKxi, &sOMAk, &sOzH6, &sNsE7)
+var mHXw2 = l(&sgn9k)
+var mLbPR = lh(&hLbPR, &sgLEb, &sa5dq, &sCaiR, &sbIO4, &s8Hwf, &s7Ovw, &sp1QC, &s5tEy, &sG7Jd)
+var mx7BI = l(&sCbY1)
+var m94eR = lh(&h94eR, &sk3w3, &skU0D, &sNDio, &sG1TM, &sEaq1, &s1u4u, &sSo0l, &sVZFV, &sEMqj, &slR0e, &slJNj, &sGEIU, &sgjjm)
+var m70wF = l(&sU1Oo, &sRB7U)
+var mHFMb = lh(&hHFMb, &sAmlY, &s8iUu, &szXsL, &sQR09, &sRyEg, &syTuC, &scog5, &siOMq, &sXkWK, &smqWI, &ssEnW, &sGxsP)
+var mu2U5 = l(&s5EKJ, &sc88Y)
+var m8opX = l(&ss2El, &sxmJc)
+var mQSRD = l(&sZanp, &sKP3F, &sp5Qm)
+var mL6Jr = l(&scVay, &sEID9)
+var mK3sB = l(&szqK7, &sIBrW, &shaF6)
+var mH9J6 = l(&sT5wG, &sCGBW)
+var my95L = l(&sTOR3, &sOpXy, &sol5K)
+var mispZ = l(&sQV0r, &suxUq)
+var m0pNG = l(&sahBg, &siJNd, &ssVxd, &sQ3WI)
+var mvJOM = l(&seJy8, &shOrp)
+var mqgxz = l(&sdrkL, &sZdWH, &sqEfH)
+var m2BJY = l(&sqqNF, &sSvT1)
+var mMTZJ = l(&sYvOh, &shNVB, &sxbc1, &sv09H)
+var mkHeq = l(&sJFE1, &s8XGZ)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mAvFd = l(&s5lyW, &s0h5x, &sRtl3)
+var mVRAr = lh(&hVRAr, &shcGw, &scZ5r, &sWrwl, &sumNB, &syJsh, &spgCj, &sJkxh, &sJa5F, &sWNeW, &sS7I6, &sa2tr)
+var mrJ31 = l(&sQL87, &sFp3p, &sNYlr, &sgroL, &s3Qm7, &ssU9T, &syrId, &sy8Ee)
+var m2SrN = l(&sDMiP, &sJJzU)
+var mjMJF = l(&seOJ1, &sTRDl, &seRmK, &sn6ot, &ssPDE, &sWIY7)
+var mSFWx = l(&sLPfe)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mFabh = l(&so6Uk, &sIN7s, &szucS, &sUNdW)
+var mFofj = lh(&hFofj, &sfQar, &sn0az, &sVl5I, &s1nE6, &sXuDN, &so0ns, &s2D1k, &sF66A, &snC8b, &slyUi)
+var mcShB = l(&sAb7w, &sYqpn, &s6r1W)
+var mqKvy = lh(&hqKvy, &sddr4, &st9MI, &szJUH, &scUuk, &sV8WF, &sOwkA, &sXyMZ, &szead, &sQFgC, &sUrcd)
+var mzKvR = l(&sZtLE, &s4hw0)
+var m0DE4 = l(&szoWQ, &s1PCF, &sDi2s, &sPRIZ, &sUIxp, &sK4Kw)
+var mURRh = l(&sgxR4, &sj13s, &sVgWr, &sMdu8)
+var maWnv = lh(&haWnv, &sPOV5, &s55Re, &s7Acu, &sci9b, &s1d85, &stJUc, &sh1a6, &srZdm, &sfCup, &srbHl, &sJVzT)
 
-var hApiGatewayApiAsset = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hYGyK = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 9, 0, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 7, 0, 0,
 	0, 0, 2, 0, 8, 0, 6, 0,
 }}
-var hAssetEntry = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hwGpm = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 0, 7, 0, 9, 0, 0, 0, 0, 0, 8, 0, 5, 0, 0, 3, 0, 1, 0, 0, 0, 0,
 	0, 0, 2, 0, 6, 10, 0, 4,
 }}
-var hDataGrantSummaryEntry = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hPRln = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	1, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 5, 0, 8, 10, 0, 6, 9, 0, 0, 0, 0,
 	3, 0, 0, 0, 4, 0, 7, 2,
 }}
-var hDataSetEntry = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hgF4X = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 0, 6, 0, 9, 0, 0, 7, 0, 4, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 8, 0,
 	0, 0, 0, 0, 5, 10, 0, 3,
 }}
-var hImportAssetFromApiGatewayApiRequestDetails = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hFXBU = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 9, 0, 2, 0, 0, 6, 0, 3, 0, 0, 0, 0, 1, 0, 0, 0, 5, 4, 0, 0, 0,
 	0, 0, 0, 8, 7, 0, 0, 0,
 }}
-var hImportAssetFromApiGatewayApiResponseDetails = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hnQlM = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 11, 0, 2, 0, 0, 8, 0, 3, 0, 0, 0, 0, 1, 0, 0, 6, 5, 4, 0, 0, 0,
 	0, 0, 0, 10, 9, 0, 0, 7,
 }}
-var hJobEntry = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hZXza = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	7, 4, 0, 0, 0, 0, 0, 5, 0, 0, 3, 0, 0, 0, 9, 0, 0, 1, 0, 6, 0, 0, 0, 0,
 	0, 0, 0, 2, 0, 8, 0, 0,
 }}
-var hReceivedDataGrantSummariesEntry = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hyGTk = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 1, 4, 5, 7, 0, 0, 8, 11, 0, 0, 0, 0, 0, 0, 0, 9, 10, 0, 0, 0, 0, 0, 3,
 	0, 0, 0, 0, 2, 0, 0, 6,
 }}
-var hRequestDetails = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hO5Tu = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 7, 0, 4, 0, 0, 5, 8, 0, 0, 6, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 9,
 	3, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hResponseDetails = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hdkFy = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 7, 0, 4, 0, 0, 5, 8, 0, 0, 6, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 9,
 	3, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hRevisionEntry = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hc67d = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 0, 9, 0, 3, 0, 10, 5, 0, 2, 8, 0, 0, 0, 0, 1, 0, 0, 0, 11, 0, 4, 6,
 	0, 0, 0, 0, 7, 0, 0, 0,
 }}
-var hAcceptDataGrantResponse = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hkWnc = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 1, 5, 6, 9, 0, 0, 10, 13, 8, 0, 0, 0, 4, 0, 0, 11, 12, 0, 0, 0, 0, 0, 3,
 	0, 0, 0, 0, 2, 0, 0, 7,
 }}
-var hCreateDataGrantResponse = smithy.MemberHash{Seed: 20, Slots: []uint16{
+var hRzEm = smithy.MemberHash{Seed: 20, Slots: []uint16{
 	0, 0, 0, 0, 0, 7, 3, 8, 6, 11, 0, 12, 0, 0, 0, 0, 5, 0, 13, 0, 0, 9, 14, 0,
 	0, 0, 15, 2, 4, 0, 1, 10,
 }}
-var hCreateDataSetResponse = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hVuFy = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 0, 6, 0, 9, 0, 0, 7, 0, 4, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 8, 0,
 	0, 0, 10, 0, 5, 11, 0, 3,
 }}
-var hCreateJobResponse = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hqkAw = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	7, 4, 0, 0, 0, 0, 0, 5, 0, 0, 3, 0, 0, 0, 9, 0, 0, 1, 0, 6, 0, 0, 0, 0,
 	0, 0, 0, 2, 0, 8, 0, 0,
 }}
-var hCreateRevisionResponse = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var hS1Fr = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	0, 0, 7, 8, 3, 0, 12, 9, 10, 4, 0, 0, 1, 0, 2, 5, 0, 0, 0, 0, 0, 0, 11, 6,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hGetAssetResponse = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hpjlH = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	5, 9, 0, 0, 0, 7, 0, 0, 8, 2, 4, 0, 0, 0, 11, 0, 0, 1, 0, 6, 0, 0, 0, 0,
 	3, 0, 0, 0, 0, 0, 0, 10,
 }}
-var hGetDataGrantResponse = smithy.MemberHash{Seed: 20, Slots: []uint16{
+var hAvd4 = smithy.MemberHash{Seed: 20, Slots: []uint16{
 	0, 0, 0, 0, 0, 7, 3, 8, 6, 11, 0, 12, 0, 0, 0, 0, 5, 0, 13, 0, 0, 9, 14, 0,
 	0, 0, 15, 2, 4, 0, 1, 10,
 }}
-var hGetDataSetResponse = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var h184A = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 0, 6, 0, 9, 0, 0, 7, 0, 4, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 8, 0,
 	0, 0, 10, 0, 5, 11, 0, 3,
 }}
-var hGetJobResponse = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hLbPR = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	7, 4, 0, 0, 0, 0, 0, 5, 0, 0, 3, 0, 0, 0, 9, 0, 0, 1, 0, 6, 0, 0, 0, 0,
 	0, 0, 0, 2, 0, 8, 0, 0,
 }}
-var hGetReceivedDataGrantResponse = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var h94eR = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 1, 5, 6, 9, 0, 0, 10, 13, 8, 0, 0, 0, 4, 0, 0, 11, 12, 0, 0, 0, 0, 0, 3,
 	0, 0, 0, 0, 2, 0, 0, 7,
 }}
-var hGetRevisionResponse = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var hHFMb = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	0, 0, 7, 8, 3, 0, 12, 9, 10, 4, 0, 0, 1, 0, 2, 5, 0, 0, 0, 0, 0, 0, 11, 6,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hRevokeRevisionResponse = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hVRAr = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 0, 9, 0, 3, 0, 10, 5, 0, 2, 8, 0, 0, 0, 0, 1, 0, 0, 0, 11, 0, 4, 6,
 	0, 0, 0, 0, 7, 0, 0, 0,
 }}
-var hUpdateAssetResponse = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hFofj = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 0, 7, 0, 9, 0, 0, 0, 0, 0, 8, 0, 5, 0, 0, 3, 0, 1, 0, 0, 0, 0,
 	0, 0, 2, 0, 6, 10, 0, 4,
 }}
-var hUpdateDataSetResponse = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hqKvy = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 0, 6, 0, 9, 0, 0, 7, 0, 4, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 8, 0,
 	0, 0, 0, 0, 5, 10, 0, 3,
 }}
-var hUpdateRevisionResponse = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var haWnv = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 0, 9, 0, 3, 0, 10, 5, 0, 2, 8, 0, 0, 0, 0, 1, 0, 0, 0, 11, 0, 4, 6,
 	0, 0, 0, 0, 7, 0, 0, 0,
 }}
 
-var sAcceptDataGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptDataGrant, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAcceptDataGrant})
-var sCancelJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelJob, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCancelJob})
-var sCreateDataGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataGrant, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataGrant})
-var sCreateDataSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSet, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataSet})
-var sCreateEventAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventAction, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateEventAction})
-var sCreateJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateJob, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateJob})
-var sCreateRevision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRevision, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateRevision})
-var sDeleteAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAsset, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAsset})
-var sDeleteDataGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataGrant, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataGrant})
-var sDeleteDataSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataSet, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataSet})
-var sDeleteEventAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventAction, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEventAction})
-var sDeleteRevision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRevision, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRevision})
-var sGetAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAsset, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetAsset})
-var sGetDataGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataGrant, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetDataGrant})
-var sGetDataSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSet, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetDataSet})
-var sGetEventAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventAction, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetEventAction})
-var sGetJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJob, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetJob})
-var sGetReceivedDataGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReceivedDataGrant, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetReceivedDataGrant})
-var sGetRevision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevision, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetRevision})
-var sListDataGrants = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataGrants, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListDataGrants})
-var sListDataSetRevisions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSetRevisions, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListDataSetRevisions})
-var sListDataSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSets, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListDataSets})
-var sListEventActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventActions, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListEventActions})
-var sListJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobs, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListJobs})
-var sListReceivedDataGrants = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReceivedDataGrants, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eListReceivedDataGrants})
-var sListRevisionAssets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRevisionAssets, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eListRevisionAssets})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sRevokeRevision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeRevision, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eRevokeRevision})
-var sSendApiAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendApiAsset, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eSendApiAsset})
-var sSendDataSetNotification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendDataSetNotification, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eSendDataSetNotification})
-var sStartJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartJob, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eStartJob})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAsset, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAsset})
-var sUpdateDataSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataSet, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDataSet})
-var sUpdateEventAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEventAction, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEventAction})
-var sUpdateRevision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRevision, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRevision})
-var s_DataExchange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataExchange, Type: smithy.ShapeTypeService, Ext: &e_DataExchange})
-var s___boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &e___boolean})
-var s___double = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___double, Type: smithy.ShapeTypeDouble, Ext: &e___double})
-var s___doubleMin0 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___doubleMin0, Type: smithy.ShapeTypeDouble, Ext: &e___doubleMin0})
-var s___string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___string, Type: smithy.ShapeTypeString, Ext: &e___string})
-var s___stringMin0Max16384 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringMin0Max16384, Type: smithy.ShapeTypeString, Ext: &e___stringMin0Max16384})
-var s___stringMin0Max4096 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringMin0Max4096, Type: smithy.ShapeTypeString, Ext: &e___stringMin0Max4096})
-var s___stringMin10Max512 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringMin10Max512, Type: smithy.ShapeTypeString, Ext: &e___stringMin10Max512})
-var s___stringMin24Max24PatternAZaZ094AZaZ092AZaZ093 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringMin24Max24PatternAZaZ094AZaZ092AZaZ093, Type: smithy.ShapeTypeString, Ext: &e___stringMin24Max24PatternAZaZ094AZaZ092AZaZ093})
-var s_AcceptanceStateFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AcceptanceStateFilterValue, Type: smithy.ShapeTypeString, Ext: &e_AcceptanceStateFilterValue})
-var s_AcceptanceStateFilterValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AcceptanceStateFilterValues, Members: &m_AcceptanceStateFilterValues, Type: smithy.ShapeTypeList, Ext: &e_AcceptanceStateFilterValues})
-var s_AcceptanceStateFilterValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AcceptanceStateFilterValue, Type: smithy.ShapeTypeString, Ext: &e_AcceptanceStateFilterValues_member})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeStructure, Ext: &eAction})
-var sAction_ExportRevisionToS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportRevisionToS3", ID: &iAutoExportRevisionToS3RequestDetails, Members: &mAutoExportRevisionToS3RequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eAction_ExportRevisionToS3})
-var s_ApiDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApiDescription, Type: smithy.ShapeTypeString, Ext: &e_ApiDescription})
-var sApiGatewayApiAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiGatewayApiAsset, Members: &mApiGatewayApiAsset, Type: smithy.ShapeTypeStructure, Ext: &eApiGatewayApiAsset})
-var sApiGatewayApiAsset_ApiDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiDescription", ID: &i_ApiDescription, Type: smithy.ShapeTypeString, Ext: &eApiGatewayApiAsset_ApiDescription})
-var sApiGatewayApiAsset_ApiEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiEndpoint", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eApiGatewayApiAsset_ApiEndpoint})
-var sApiGatewayApiAsset_ApiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiId", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eApiGatewayApiAsset_ApiId})
-var sApiGatewayApiAsset_ApiKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiKey", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eApiGatewayApiAsset_ApiKey})
-var sApiGatewayApiAsset_ApiName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiName", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eApiGatewayApiAsset_ApiName})
-var sApiGatewayApiAsset_ApiSpecificationDownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiSpecificationDownloadUrl", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eApiGatewayApiAsset_ApiSpecificationDownloadUrl})
-var sApiGatewayApiAsset_ApiSpecificationDownloadUrlExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiSpecificationDownloadUrlExpiresAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eApiGatewayApiAsset_ApiSpecificationDownloadUrlExpiresAt})
-var sApiGatewayApiAsset_ProtocolType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtocolType", ID: &i_ProtocolType, Type: smithy.ShapeTypeString, Ext: &eApiGatewayApiAsset_ProtocolType})
-var sApiGatewayApiAsset_Stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stage", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eApiGatewayApiAsset_Stage})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var sAssetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssetConfiguration, Members: &mAssetConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAssetConfiguration})
-var sAssetConfiguration_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_ListOfTag, Members: &m_ListOfTag, Type: smithy.ShapeTypeList, Ext: &eAssetConfiguration_Tags})
-var sAssetDestinationEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssetDestinationEntry, Members: &mAssetDestinationEntry, Type: smithy.ShapeTypeStructure, Ext: &eAssetDestinationEntry})
-var sAssetDestinationEntry_AssetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eAssetDestinationEntry_AssetId})
-var sAssetDestinationEntry_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eAssetDestinationEntry_Bucket})
-var sAssetDestinationEntry_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eAssetDestinationEntry_Key})
-var sAssetDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssetDetails, Members: &mAssetDetails, Type: smithy.ShapeTypeStructure, Ext: &eAssetDetails})
-var sAssetDetails_S3SnapshotAsset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3SnapshotAsset", ID: &iS3SnapshotAsset, Members: &mS3SnapshotAsset, Type: smithy.ShapeTypeStructure, Ext: &eAssetDetails_S3SnapshotAsset})
-var sAssetDetails_RedshiftDataShareAsset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedshiftDataShareAsset", ID: &iRedshiftDataShareAsset, Members: &mRedshiftDataShareAsset, Type: smithy.ShapeTypeStructure, Ext: &eAssetDetails_RedshiftDataShareAsset})
-var sAssetDetails_ApiGatewayApiAsset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiGatewayApiAsset", ID: &iApiGatewayApiAsset, Members: &mApiGatewayApiAsset, Type: smithy.ShapeTypeStructure, Ext: &eAssetDetails_ApiGatewayApiAsset})
-var sAssetDetails_S3DataAccessAsset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3DataAccessAsset", ID: &iS3DataAccessAsset, Members: &mS3DataAccessAsset, Type: smithy.ShapeTypeStructure, Ext: &eAssetDetails_S3DataAccessAsset})
-var sAssetDetails_LakeFormationDataPermissionAsset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LakeFormationDataPermissionAsset", ID: &iLakeFormationDataPermissionAsset, Members: &mLakeFormationDataPermissionAsset, Type: smithy.ShapeTypeStructure, Ext: &eAssetDetails_LakeFormationDataPermissionAsset})
-var sAssetEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssetEntry, Members: &mAssetEntry, Type: smithy.ShapeTypeStructure, Ext: &eAssetEntry})
-var sAssetEntry_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAssetEntry_Arn})
-var sAssetEntry_AssetDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetDetails", ID: &iAssetDetails, Members: &mAssetDetails, Type: smithy.ShapeTypeStructure, Ext: &eAssetEntry_AssetDetails})
-var sAssetEntry_AssetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetType", ID: &i_AssetType, Type: smithy.ShapeTypeString, Ext: &eAssetEntry_AssetType})
-var sAssetEntry_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eAssetEntry_CreatedAt})
-var sAssetEntry_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eAssetEntry_DataSetId})
-var sAssetEntry_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eAssetEntry_Id})
-var sAssetEntry_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &eAssetEntry_Name})
-var sAssetEntry_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eAssetEntry_RevisionId})
-var sAssetEntry_SourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eAssetEntry_SourceId})
-var sAssetEntry_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eAssetEntry_UpdatedAt})
-var s_AssetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &e_AssetName})
-var sAssetSourceEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssetSourceEntry, Members: &mAssetSourceEntry, Type: smithy.ShapeTypeStructure, Ext: &eAssetSourceEntry})
-var sAssetSourceEntry_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eAssetSourceEntry_Bucket})
-var sAssetSourceEntry_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eAssetSourceEntry_Key})
-var s_AssetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssetType, Type: smithy.ShapeTypeString, Ext: &e_AssetType})
-var sAutoExportRevisionDestinationEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoExportRevisionDestinationEntry, Members: &mAutoExportRevisionDestinationEntry, Type: smithy.ShapeTypeStructure, Ext: &eAutoExportRevisionDestinationEntry})
-var sAutoExportRevisionDestinationEntry_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eAutoExportRevisionDestinationEntry_Bucket})
-var sAutoExportRevisionDestinationEntry_KeyPattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyPattern", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eAutoExportRevisionDestinationEntry_KeyPattern})
-var sAutoExportRevisionToS3RequestDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoExportRevisionToS3RequestDetails, Members: &mAutoExportRevisionToS3RequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eAutoExportRevisionToS3RequestDetails})
-var sAutoExportRevisionToS3RequestDetails_Encryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encryption", ID: &iExportServerSideEncryption, Members: &mExportServerSideEncryption, Type: smithy.ShapeTypeStructure, Ext: &eAutoExportRevisionToS3RequestDetails_Encryption})
-var sAutoExportRevisionToS3RequestDetails_RevisionDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionDestination", ID: &iAutoExportRevisionDestinationEntry, Members: &mAutoExportRevisionDestinationEntry, Type: smithy.ShapeTypeStructure, Ext: &eAutoExportRevisionToS3RequestDetails_RevisionDestination})
-var s_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_AwsAccountId})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var s_Code = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Code, Type: smithy.ShapeTypeString, Ext: &e_Code})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t39, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sConflictException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceId})
-var sConflictException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceType})
-var sCreateS3DataAccessFromS3BucketRequestDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateS3DataAccessFromS3BucketRequestDetails, Members: &mCreateS3DataAccessFromS3BucketRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eCreateS3DataAccessFromS3BucketRequestDetails})
-var sCreateS3DataAccessFromS3BucketRequestDetails_AssetSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetSource", ID: &iS3DataAccessAssetSourceEntry, Members: &mS3DataAccessAssetSourceEntry, Type: smithy.ShapeTypeStructure, Ext: &eCreateS3DataAccessFromS3BucketRequestDetails_AssetSource})
-var sCreateS3DataAccessFromS3BucketRequestDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateS3DataAccessFromS3BucketRequestDetails_DataSetId})
-var sCreateS3DataAccessFromS3BucketRequestDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateS3DataAccessFromS3BucketRequestDetails_RevisionId})
-var sCreateS3DataAccessFromS3BucketResponseDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateS3DataAccessFromS3BucketResponseDetails, Members: &mCreateS3DataAccessFromS3BucketResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eCreateS3DataAccessFromS3BucketResponseDetails})
-var sCreateS3DataAccessFromS3BucketResponseDetails_AssetSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetSource", ID: &iS3DataAccessAssetSourceEntry, Members: &mS3DataAccessAssetSourceEntry, Type: smithy.ShapeTypeStructure, Ext: &eCreateS3DataAccessFromS3BucketResponseDetails_AssetSource})
-var sCreateS3DataAccessFromS3BucketResponseDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateS3DataAccessFromS3BucketResponseDetails_DataSetId})
-var sCreateS3DataAccessFromS3BucketResponseDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateS3DataAccessFromS3BucketResponseDetails_RevisionId})
-var sDatabaseLFTagPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseLFTagPolicy, Members: &mDatabaseLFTagPolicy, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseLFTagPolicy})
-var sDatabaseLFTagPolicy_Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expression", ID: &i_ListOfLFTags, Members: &m_ListOfLFTags, Type: smithy.ShapeTypeList, Ext: &eDatabaseLFTagPolicy_Expression})
-var sDatabaseLFTagPolicyAndPermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseLFTagPolicyAndPermissions, Members: &mDatabaseLFTagPolicyAndPermissions, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseLFTagPolicyAndPermissions})
-var sDatabaseLFTagPolicyAndPermissions_Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expression", ID: &i_ListOfLFTags, Members: &m_ListOfLFTags, Type: smithy.ShapeTypeList, Ext: &eDatabaseLFTagPolicyAndPermissions_Expression})
-var sDatabaseLFTagPolicyAndPermissions_Permissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Permissions", ID: &i_ListOfDatabaseLFTagPolicyPermissions, Members: &m_ListOfDatabaseLFTagPolicyPermissions, Type: smithy.ShapeTypeList, Ext: &eDatabaseLFTagPolicyAndPermissions_Permissions})
-var s_DatabaseLFTagPolicyPermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatabaseLFTagPolicyPermission, Type: smithy.ShapeTypeString, Ext: &e_DatabaseLFTagPolicyPermission})
-var s_DataGrantAcceptanceState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataGrantAcceptanceState, Type: smithy.ShapeTypeString, Ext: &e_DataGrantAcceptanceState})
-var s_DataGrantArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataGrantArn, Type: smithy.ShapeTypeString, Ext: &e_DataGrantArn})
-var s_DataGrantDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataGrantDescription, Type: smithy.ShapeTypeString, Ext: &e_DataGrantDescription})
-var s_DataGrantId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataGrantId, Type: smithy.ShapeTypeString, Ext: &e_DataGrantId})
-var s_DataGrantName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataGrantName, Type: smithy.ShapeTypeString, Ext: &e_DataGrantName})
-var sDataGrantSummaryEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataGrantSummaryEntry, Members: &mDataGrantSummaryEntry, Type: smithy.ShapeTypeStructure, Ext: &eDataGrantSummaryEntry})
-var sDataGrantSummaryEntry_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DataGrantName, Type: smithy.ShapeTypeString, Ext: &eDataGrantSummaryEntry_Name})
-var sDataGrantSummaryEntry_SenderPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SenderPrincipal", ID: &i_SenderPrincipal, Type: smithy.ShapeTypeString, Ext: &eDataGrantSummaryEntry_SenderPrincipal})
-var sDataGrantSummaryEntry_ReceiverPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReceiverPrincipal", ID: &i_ReceiverPrincipal, Type: smithy.ShapeTypeString, Ext: &eDataGrantSummaryEntry_ReceiverPrincipal})
-var sDataGrantSummaryEntry_AcceptanceState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptanceState", ID: &i_DataGrantAcceptanceState, Type: smithy.ShapeTypeString, Ext: &eDataGrantSummaryEntry_AcceptanceState})
-var sDataGrantSummaryEntry_AcceptedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eDataGrantSummaryEntry_AcceptedAt})
-var sDataGrantSummaryEntry_EndsAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndsAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eDataGrantSummaryEntry_EndsAt})
-var sDataGrantSummaryEntry_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eDataGrantSummaryEntry_DataSetId})
-var sDataGrantSummaryEntry_SourceDataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceDataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eDataGrantSummaryEntry_SourceDataSetId})
-var sDataGrantSummaryEntry_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eDataGrantSummaryEntry_Id})
-var sDataGrantSummaryEntry_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDataGrantSummaryEntry_Arn})
-var sDataGrantSummaryEntry_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eDataGrantSummaryEntry_CreatedAt})
-var sDataGrantSummaryEntry_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eDataGrantSummaryEntry_UpdatedAt})
-var sDataSetEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSetEntry, Members: &mDataSetEntry, Type: smithy.ShapeTypeStructure, Ext: &eDataSetEntry})
-var sDataSetEntry_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDataSetEntry_Arn})
-var sDataSetEntry_AssetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetType", ID: &i_AssetType, Type: smithy.ShapeTypeString, Ext: &eDataSetEntry_AssetType})
-var sDataSetEntry_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eDataSetEntry_CreatedAt})
-var sDataSetEntry_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eDataSetEntry_Description})
-var sDataSetEntry_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eDataSetEntry_Id})
-var sDataSetEntry_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDataSetEntry_Name})
-var sDataSetEntry_Origin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Origin", ID: &i_Origin, Type: smithy.ShapeTypeString, Ext: &eDataSetEntry_Origin})
-var sDataSetEntry_OriginDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginDetails", ID: &iOriginDetails, Members: &mOriginDetails, Type: smithy.ShapeTypeStructure, Ext: &eDataSetEntry_OriginDetails})
-var sDataSetEntry_SourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eDataSetEntry_SourceId})
-var sDataSetEntry_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eDataSetEntry_UpdatedAt})
-var sDataUpdateRequestDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataUpdateRequestDetails, Members: &mDataUpdateRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eDataUpdateRequestDetails})
-var sDataUpdateRequestDetails_DataUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataUpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eDataUpdateRequestDetails_DataUpdatedAt})
-var sDeprecationRequestDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecationRequestDetails, Members: &mDeprecationRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eDeprecationRequestDetails})
-var sDeprecationRequestDetails_DeprecationAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeprecationAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eDeprecationRequestDetails_DeprecationAt})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var sDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetails, Members: &mDetails, Type: smithy.ShapeTypeStructure, Ext: &eDetails})
-var sDetails_ImportAssetFromSignedUrlJobErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportAssetFromSignedUrlJobErrorDetails", ID: &iImportAssetFromSignedUrlJobErrorDetails, Members: &mImportAssetFromSignedUrlJobErrorDetails, Type: smithy.ShapeTypeStructure, Ext: &eDetails_ImportAssetFromSignedUrlJobErrorDetails})
-var sDetails_ImportAssetsFromS3JobErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportAssetsFromS3JobErrorDetails", ID: &i_ListOfAssetSourceEntry, Members: &m_ListOfAssetSourceEntry, Type: smithy.ShapeTypeList, Ext: &eDetails_ImportAssetsFromS3JobErrorDetails})
-var sEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &eEvent})
-var sEvent_RevisionPublished = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionPublished", ID: &iRevisionPublished, Members: &mRevisionPublished, Type: smithy.ShapeTypeStructure, Ext: &eEvent_RevisionPublished})
-var sEventActionEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventActionEntry, Members: &mEventActionEntry, Type: smithy.ShapeTypeStructure, Ext: &eEventActionEntry})
-var sEventActionEntry_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeStructure, Ext: &eEventActionEntry_Action})
-var sEventActionEntry_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEventActionEntry_Arn})
-var sEventActionEntry_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eEventActionEntry_CreatedAt})
-var sEventActionEntry_Event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Event", ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &eEventActionEntry_Event})
-var sEventActionEntry_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eEventActionEntry_Id})
-var sEventActionEntry_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eEventActionEntry_UpdatedAt})
-var s_ExceptionCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionCause, Type: smithy.ShapeTypeString, Ext: &e_ExceptionCause})
-var sExportAssetsToS3RequestDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportAssetsToS3RequestDetails, Members: &mExportAssetsToS3RequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eExportAssetsToS3RequestDetails})
-var sExportAssetsToS3RequestDetails_AssetDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetDestinations", ID: &i_ListOfAssetDestinationEntry, Members: &m_ListOfAssetDestinationEntry, Type: smithy.ShapeTypeList, Ext: &eExportAssetsToS3RequestDetails_AssetDestinations})
-var sExportAssetsToS3RequestDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eExportAssetsToS3RequestDetails_DataSetId})
-var sExportAssetsToS3RequestDetails_Encryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encryption", ID: &iExportServerSideEncryption, Members: &mExportServerSideEncryption, Type: smithy.ShapeTypeStructure, Ext: &eExportAssetsToS3RequestDetails_Encryption})
-var sExportAssetsToS3RequestDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eExportAssetsToS3RequestDetails_RevisionId})
-var sExportAssetsToS3ResponseDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportAssetsToS3ResponseDetails, Members: &mExportAssetsToS3ResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eExportAssetsToS3ResponseDetails})
-var sExportAssetsToS3ResponseDetails_AssetDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetDestinations", ID: &i_ListOfAssetDestinationEntry, Members: &m_ListOfAssetDestinationEntry, Type: smithy.ShapeTypeList, Ext: &eExportAssetsToS3ResponseDetails_AssetDestinations})
-var sExportAssetsToS3ResponseDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eExportAssetsToS3ResponseDetails_DataSetId})
-var sExportAssetsToS3ResponseDetails_Encryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encryption", ID: &iExportServerSideEncryption, Members: &mExportServerSideEncryption, Type: smithy.ShapeTypeStructure, Ext: &eExportAssetsToS3ResponseDetails_Encryption})
-var sExportAssetsToS3ResponseDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eExportAssetsToS3ResponseDetails_RevisionId})
-var sExportAssetToSignedUrlRequestDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportAssetToSignedUrlRequestDetails, Members: &mExportAssetToSignedUrlRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eExportAssetToSignedUrlRequestDetails})
-var sExportAssetToSignedUrlRequestDetails_AssetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eExportAssetToSignedUrlRequestDetails_AssetId})
-var sExportAssetToSignedUrlRequestDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eExportAssetToSignedUrlRequestDetails_DataSetId})
-var sExportAssetToSignedUrlRequestDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eExportAssetToSignedUrlRequestDetails_RevisionId})
-var sExportAssetToSignedUrlResponseDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportAssetToSignedUrlResponseDetails, Members: &mExportAssetToSignedUrlResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eExportAssetToSignedUrlResponseDetails})
-var sExportAssetToSignedUrlResponseDetails_AssetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eExportAssetToSignedUrlResponseDetails_AssetId})
-var sExportAssetToSignedUrlResponseDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eExportAssetToSignedUrlResponseDetails_DataSetId})
-var sExportAssetToSignedUrlResponseDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eExportAssetToSignedUrlResponseDetails_RevisionId})
-var sExportAssetToSignedUrlResponseDetails_SignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignedUrl", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eExportAssetToSignedUrlResponseDetails_SignedUrl})
-var sExportAssetToSignedUrlResponseDetails_SignedUrlExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignedUrlExpiresAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eExportAssetToSignedUrlResponseDetails_SignedUrlExpiresAt})
-var sExportRevisionsToS3RequestDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportRevisionsToS3RequestDetails, Members: &mExportRevisionsToS3RequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eExportRevisionsToS3RequestDetails})
-var sExportRevisionsToS3RequestDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eExportRevisionsToS3RequestDetails_DataSetId})
-var sExportRevisionsToS3RequestDetails_Encryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encryption", ID: &iExportServerSideEncryption, Members: &mExportServerSideEncryption, Type: smithy.ShapeTypeStructure, Ext: &eExportRevisionsToS3RequestDetails_Encryption})
-var sExportRevisionsToS3RequestDetails_RevisionDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionDestinations", ID: &i_ListOfRevisionDestinationEntry, Members: &m_ListOfRevisionDestinationEntry, Type: smithy.ShapeTypeList, Ext: &eExportRevisionsToS3RequestDetails_RevisionDestinations})
-var sExportRevisionsToS3ResponseDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportRevisionsToS3ResponseDetails, Members: &mExportRevisionsToS3ResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eExportRevisionsToS3ResponseDetails})
-var sExportRevisionsToS3ResponseDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eExportRevisionsToS3ResponseDetails_DataSetId})
-var sExportRevisionsToS3ResponseDetails_Encryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encryption", ID: &iExportServerSideEncryption, Members: &mExportServerSideEncryption, Type: smithy.ShapeTypeStructure, Ext: &eExportRevisionsToS3ResponseDetails_Encryption})
-var sExportRevisionsToS3ResponseDetails_RevisionDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionDestinations", ID: &i_ListOfRevisionDestinationEntry, Members: &m_ListOfRevisionDestinationEntry, Type: smithy.ShapeTypeList, Ext: &eExportRevisionsToS3ResponseDetails_RevisionDestinations})
-var sExportRevisionsToS3ResponseDetails_EventActionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventActionArn", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eExportRevisionsToS3ResponseDetails_EventActionArn})
-var sExportServerSideEncryption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportServerSideEncryption, Members: &mExportServerSideEncryption, Type: smithy.ShapeTypeStructure, Ext: &eExportServerSideEncryption})
-var sExportServerSideEncryption_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eExportServerSideEncryption_KmsKeyArn})
-var sExportServerSideEncryption_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_ServerSideEncryptionTypes, Type: smithy.ShapeTypeString, Ext: &eExportServerSideEncryption_Type})
-var s_GrantDistributionScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GrantDistributionScope, Type: smithy.ShapeTypeString, Ext: &e_GrantDistributionScope})
-var s_Id = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &e_Id})
-var sImportAssetFromApiGatewayApiRequestDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportAssetFromApiGatewayApiRequestDetails, Members: &mImportAssetFromApiGatewayApiRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eImportAssetFromApiGatewayApiRequestDetails})
-var sImportAssetFromApiGatewayApiRequestDetails_ApiDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiDescription", ID: &i_ApiDescription, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiRequestDetails_ApiDescription})
-var sImportAssetFromApiGatewayApiRequestDetails_ApiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiId", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiRequestDetails_ApiId})
-var sImportAssetFromApiGatewayApiRequestDetails_ApiKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiKey", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiRequestDetails_ApiKey})
-var sImportAssetFromApiGatewayApiRequestDetails_ApiName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiName", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiRequestDetails_ApiName})
-var sImportAssetFromApiGatewayApiRequestDetails_ApiSpecificationMd5Hash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiSpecificationMd5Hash", ID: &i___stringMin24Max24PatternAZaZ094AZaZ092AZaZ093, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiRequestDetails_ApiSpecificationMd5Hash})
-var sImportAssetFromApiGatewayApiRequestDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiRequestDetails_DataSetId})
-var sImportAssetFromApiGatewayApiRequestDetails_ProtocolType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtocolType", ID: &i_ProtocolType, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiRequestDetails_ProtocolType})
-var sImportAssetFromApiGatewayApiRequestDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiRequestDetails_RevisionId})
-var sImportAssetFromApiGatewayApiRequestDetails_Stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stage", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiRequestDetails_Stage})
-var sImportAssetFromApiGatewayApiResponseDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportAssetFromApiGatewayApiResponseDetails, Members: &mImportAssetFromApiGatewayApiResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eImportAssetFromApiGatewayApiResponseDetails})
-var sImportAssetFromApiGatewayApiResponseDetails_ApiDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiDescription", ID: &i_ApiDescription, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiResponseDetails_ApiDescription})
-var sImportAssetFromApiGatewayApiResponseDetails_ApiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiId", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiResponseDetails_ApiId})
-var sImportAssetFromApiGatewayApiResponseDetails_ApiKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiKey", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiResponseDetails_ApiKey})
-var sImportAssetFromApiGatewayApiResponseDetails_ApiName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiName", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiResponseDetails_ApiName})
-var sImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationMd5Hash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiSpecificationMd5Hash", ID: &i___stringMin24Max24PatternAZaZ094AZaZ092AZaZ093, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationMd5Hash})
-var sImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationUploadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiSpecificationUploadUrl", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationUploadUrl})
-var sImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationUploadUrlExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiSpecificationUploadUrlExpiresAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationUploadUrlExpiresAt})
-var sImportAssetFromApiGatewayApiResponseDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiResponseDetails_DataSetId})
-var sImportAssetFromApiGatewayApiResponseDetails_ProtocolType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtocolType", ID: &i_ProtocolType, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiResponseDetails_ProtocolType})
-var sImportAssetFromApiGatewayApiResponseDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiResponseDetails_RevisionId})
-var sImportAssetFromApiGatewayApiResponseDetails_Stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stage", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromApiGatewayApiResponseDetails_Stage})
-var sImportAssetFromSignedUrlJobErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportAssetFromSignedUrlJobErrorDetails, Members: &mImportAssetFromSignedUrlJobErrorDetails, Type: smithy.ShapeTypeStructure, Ext: &eImportAssetFromSignedUrlJobErrorDetails})
-var sImportAssetFromSignedUrlJobErrorDetails_AssetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetName", ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromSignedUrlJobErrorDetails_AssetName})
-var sImportAssetFromSignedUrlRequestDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportAssetFromSignedUrlRequestDetails, Members: &mImportAssetFromSignedUrlRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eImportAssetFromSignedUrlRequestDetails})
-var sImportAssetFromSignedUrlRequestDetails_AssetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetName", ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromSignedUrlRequestDetails_AssetName})
-var sImportAssetFromSignedUrlRequestDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromSignedUrlRequestDetails_DataSetId})
-var sImportAssetFromSignedUrlRequestDetails_Md5Hash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Md5Hash", ID: &i___stringMin24Max24PatternAZaZ094AZaZ092AZaZ093, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromSignedUrlRequestDetails_Md5Hash})
-var sImportAssetFromSignedUrlRequestDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromSignedUrlRequestDetails_RevisionId})
-var sImportAssetFromSignedUrlResponseDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportAssetFromSignedUrlResponseDetails, Members: &mImportAssetFromSignedUrlResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eImportAssetFromSignedUrlResponseDetails})
-var sImportAssetFromSignedUrlResponseDetails_AssetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetName", ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromSignedUrlResponseDetails_AssetName})
-var sImportAssetFromSignedUrlResponseDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromSignedUrlResponseDetails_DataSetId})
-var sImportAssetFromSignedUrlResponseDetails_Md5Hash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Md5Hash", ID: &i___stringMin24Max24PatternAZaZ094AZaZ092AZaZ093, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromSignedUrlResponseDetails_Md5Hash})
-var sImportAssetFromSignedUrlResponseDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromSignedUrlResponseDetails_RevisionId})
-var sImportAssetFromSignedUrlResponseDetails_SignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignedUrl", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eImportAssetFromSignedUrlResponseDetails_SignedUrl})
-var sImportAssetFromSignedUrlResponseDetails_SignedUrlExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignedUrlExpiresAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eImportAssetFromSignedUrlResponseDetails_SignedUrlExpiresAt})
-var sImportAssetsFromLakeFormationTagPolicyRequestDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportAssetsFromLakeFormationTagPolicyRequestDetails, Members: &mImportAssetsFromLakeFormationTagPolicyRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eImportAssetsFromLakeFormationTagPolicyRequestDetails})
-var sImportAssetsFromLakeFormationTagPolicyRequestDetails_CatalogId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CatalogId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromLakeFormationTagPolicyRequestDetails_CatalogId})
-var sImportAssetsFromLakeFormationTagPolicyRequestDetails_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &iDatabaseLFTagPolicyAndPermissions, Members: &mDatabaseLFTagPolicyAndPermissions, Type: smithy.ShapeTypeStructure, Ext: &eImportAssetsFromLakeFormationTagPolicyRequestDetails_Database})
-var sImportAssetsFromLakeFormationTagPolicyRequestDetails_Table = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Table", ID: &iTableLFTagPolicyAndPermissions, Members: &mTableLFTagPolicyAndPermissions, Type: smithy.ShapeTypeStructure, Ext: &eImportAssetsFromLakeFormationTagPolicyRequestDetails_Table})
-var sImportAssetsFromLakeFormationTagPolicyRequestDetails_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromLakeFormationTagPolicyRequestDetails_RoleArn})
-var sImportAssetsFromLakeFormationTagPolicyRequestDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromLakeFormationTagPolicyRequestDetails_DataSetId})
-var sImportAssetsFromLakeFormationTagPolicyRequestDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromLakeFormationTagPolicyRequestDetails_RevisionId})
-var sImportAssetsFromLakeFormationTagPolicyResponseDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportAssetsFromLakeFormationTagPolicyResponseDetails, Members: &mImportAssetsFromLakeFormationTagPolicyResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eImportAssetsFromLakeFormationTagPolicyResponseDetails})
-var sImportAssetsFromLakeFormationTagPolicyResponseDetails_CatalogId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CatalogId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromLakeFormationTagPolicyResponseDetails_CatalogId})
-var sImportAssetsFromLakeFormationTagPolicyResponseDetails_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &iDatabaseLFTagPolicyAndPermissions, Members: &mDatabaseLFTagPolicyAndPermissions, Type: smithy.ShapeTypeStructure, Ext: &eImportAssetsFromLakeFormationTagPolicyResponseDetails_Database})
-var sImportAssetsFromLakeFormationTagPolicyResponseDetails_Table = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Table", ID: &iTableLFTagPolicyAndPermissions, Members: &mTableLFTagPolicyAndPermissions, Type: smithy.ShapeTypeStructure, Ext: &eImportAssetsFromLakeFormationTagPolicyResponseDetails_Table})
-var sImportAssetsFromLakeFormationTagPolicyResponseDetails_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromLakeFormationTagPolicyResponseDetails_RoleArn})
-var sImportAssetsFromLakeFormationTagPolicyResponseDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromLakeFormationTagPolicyResponseDetails_DataSetId})
-var sImportAssetsFromLakeFormationTagPolicyResponseDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromLakeFormationTagPolicyResponseDetails_RevisionId})
-var sImportAssetsFromRedshiftDataSharesRequestDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportAssetsFromRedshiftDataSharesRequestDetails, Members: &mImportAssetsFromRedshiftDataSharesRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eImportAssetsFromRedshiftDataSharesRequestDetails})
-var sImportAssetsFromRedshiftDataSharesRequestDetails_AssetSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetSources", ID: &i_ListOfRedshiftDataShareAssetSourceEntry, Members: &m_ListOfRedshiftDataShareAssetSourceEntry, Type: smithy.ShapeTypeList, Ext: &eImportAssetsFromRedshiftDataSharesRequestDetails_AssetSources})
-var sImportAssetsFromRedshiftDataSharesRequestDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromRedshiftDataSharesRequestDetails_DataSetId})
-var sImportAssetsFromRedshiftDataSharesRequestDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromRedshiftDataSharesRequestDetails_RevisionId})
-var sImportAssetsFromRedshiftDataSharesResponseDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportAssetsFromRedshiftDataSharesResponseDetails, Members: &mImportAssetsFromRedshiftDataSharesResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eImportAssetsFromRedshiftDataSharesResponseDetails})
-var sImportAssetsFromRedshiftDataSharesResponseDetails_AssetSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetSources", ID: &i_ListOfRedshiftDataShareAssetSourceEntry, Members: &m_ListOfRedshiftDataShareAssetSourceEntry, Type: smithy.ShapeTypeList, Ext: &eImportAssetsFromRedshiftDataSharesResponseDetails_AssetSources})
-var sImportAssetsFromRedshiftDataSharesResponseDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromRedshiftDataSharesResponseDetails_DataSetId})
-var sImportAssetsFromRedshiftDataSharesResponseDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromRedshiftDataSharesResponseDetails_RevisionId})
-var sImportAssetsFromS3RequestDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportAssetsFromS3RequestDetails, Members: &mImportAssetsFromS3RequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eImportAssetsFromS3RequestDetails})
-var sImportAssetsFromS3RequestDetails_AssetSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetSources", ID: &i_ListOfAssetSourceEntry, Members: &m_ListOfAssetSourceEntry, Type: smithy.ShapeTypeList, Ext: &eImportAssetsFromS3RequestDetails_AssetSources})
-var sImportAssetsFromS3RequestDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromS3RequestDetails_DataSetId})
-var sImportAssetsFromS3RequestDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromS3RequestDetails_RevisionId})
-var sImportAssetsFromS3ResponseDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportAssetsFromS3ResponseDetails, Members: &mImportAssetsFromS3ResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eImportAssetsFromS3ResponseDetails})
-var sImportAssetsFromS3ResponseDetails_AssetSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetSources", ID: &i_ListOfAssetSourceEntry, Members: &m_ListOfAssetSourceEntry, Type: smithy.ShapeTypeList, Ext: &eImportAssetsFromS3ResponseDetails_AssetSources})
-var sImportAssetsFromS3ResponseDetails_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromS3ResponseDetails_DataSetId})
-var sImportAssetsFromS3ResponseDetails_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eImportAssetsFromS3ResponseDetails_RevisionId})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sJobEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobEntry, Members: &mJobEntry, Type: smithy.ShapeTypeStructure, Ext: &eJobEntry})
-var sJobEntry_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eJobEntry_Arn})
-var sJobEntry_AssetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetConfiguration", ID: &iAssetConfiguration, Members: &mAssetConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eJobEntry_AssetConfiguration})
-var sJobEntry_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eJobEntry_CreatedAt})
-var sJobEntry_Details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Details", ID: &iResponseDetails, Members: &mResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eJobEntry_Details})
-var sJobEntry_Errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Errors", ID: &i_ListOfJobError, Members: &m_ListOfJobError, Type: smithy.ShapeTypeList, Ext: &eJobEntry_Errors})
-var sJobEntry_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eJobEntry_Id})
-var sJobEntry_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_State, Type: smithy.ShapeTypeString, Ext: &eJobEntry_State})
-var sJobEntry_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &eJobEntry_Type})
-var sJobEntry_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eJobEntry_UpdatedAt})
-var sJobError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobError, Members: &mJobError, Type: smithy.ShapeTypeStructure, Ext: &eJobError})
-var sJobError_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_Code, Type: smithy.ShapeTypeString, Ext: &eJobError_Code})
-var sJobError_Details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Details", ID: &iDetails, Members: &mDetails, Type: smithy.ShapeTypeStructure, Ext: &eJobError_Details})
-var sJobError_LimitName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LimitName", ID: &i_JobErrorLimitName, Type: smithy.ShapeTypeString, Ext: &eJobError_LimitName})
-var sJobError_LimitValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LimitValue", ID: &i___double, Type: smithy.ShapeTypeDouble, Ext: &eJobError_LimitValue})
-var sJobError_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eJobError_Message})
-var sJobError_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eJobError_ResourceId})
-var sJobError_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_JobErrorResourceTypes, Type: smithy.ShapeTypeString, Ext: &eJobError_ResourceType})
-var s_JobErrorLimitName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobErrorLimitName, Type: smithy.ShapeTypeString, Ext: &e_JobErrorLimitName})
-var s_JobErrorResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobErrorResourceTypes, Type: smithy.ShapeTypeString, Ext: &e_JobErrorResourceTypes})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var sKmsKeyToGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsKeyToGrant, Members: &mKmsKeyToGrant, Type: smithy.ShapeTypeStructure, Ext: &eKmsKeyToGrant})
-var sKmsKeyToGrant_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eKmsKeyToGrant_KmsKeyArn})
-var sLakeFormationDataPermissionAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLakeFormationDataPermissionAsset, Members: &mLakeFormationDataPermissionAsset, Type: smithy.ShapeTypeStructure, Ext: &eLakeFormationDataPermissionAsset})
-var sLakeFormationDataPermissionAsset_LakeFormationDataPermissionDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LakeFormationDataPermissionDetails", ID: &iLakeFormationDataPermissionDetails, Members: &mLakeFormationDataPermissionDetails, Type: smithy.ShapeTypeStructure, Ext: &eLakeFormationDataPermissionAsset_LakeFormationDataPermissionDetails})
-var sLakeFormationDataPermissionAsset_LakeFormationDataPermissionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LakeFormationDataPermissionType", ID: &i_LakeFormationDataPermissionType, Type: smithy.ShapeTypeString, Ext: &eLakeFormationDataPermissionAsset_LakeFormationDataPermissionType})
-var sLakeFormationDataPermissionAsset_Permissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Permissions", ID: &i_ListOfLFPermissions, Members: &m_ListOfLFPermissions, Type: smithy.ShapeTypeList, Ext: &eLakeFormationDataPermissionAsset_Permissions})
-var sLakeFormationDataPermissionAsset_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eLakeFormationDataPermissionAsset_RoleArn})
-var sLakeFormationDataPermissionDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLakeFormationDataPermissionDetails, Members: &mLakeFormationDataPermissionDetails, Type: smithy.ShapeTypeStructure, Ext: &eLakeFormationDataPermissionDetails})
-var sLakeFormationDataPermissionDetails_LFTagPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LFTagPolicy", ID: &iLFTagPolicyDetails, Members: &mLFTagPolicyDetails, Type: smithy.ShapeTypeStructure, Ext: &eLakeFormationDataPermissionDetails_LFTagPolicy})
-var s_LakeFormationDataPermissionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LakeFormationDataPermissionType, Type: smithy.ShapeTypeString, Ext: &e_LakeFormationDataPermissionType})
-var sLakeFormationTagPolicyDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLakeFormationTagPolicyDetails, Members: &mLakeFormationTagPolicyDetails, Type: smithy.ShapeTypeStructure, Ext: &eLakeFormationTagPolicyDetails})
-var sLakeFormationTagPolicyDetails_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eLakeFormationTagPolicyDetails_Database})
-var sLakeFormationTagPolicyDetails_Table = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Table", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eLakeFormationTagPolicyDetails_Table})
-var s_LFPermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LFPermission, Type: smithy.ShapeTypeString, Ext: &e_LFPermission})
-var sLFResourceDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLFResourceDetails, Members: &mLFResourceDetails, Type: smithy.ShapeTypeStructure, Ext: &eLFResourceDetails})
-var sLFResourceDetails_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &iDatabaseLFTagPolicy, Members: &mDatabaseLFTagPolicy, Type: smithy.ShapeTypeStructure, Ext: &eLFResourceDetails_Database})
-var sLFResourceDetails_Table = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Table", ID: &iTableLFTagPolicy, Members: &mTableLFTagPolicy, Type: smithy.ShapeTypeStructure, Ext: &eLFResourceDetails_Table})
-var s_LFResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LFResourceType, Type: smithy.ShapeTypeString, Ext: &e_LFResourceType})
-var sLFTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLFTag, Members: &mLFTag, Type: smithy.ShapeTypeStructure, Ext: &eLFTag})
-var sLFTag_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKey", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLFTag_TagKey})
-var sLFTag_TagValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagValues", ID: &i_ListOfLFTagValues, Members: &m_ListOfLFTagValues, Type: smithy.ShapeTypeList, Ext: &eLFTag_TagValues})
-var sLFTagPolicyDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLFTagPolicyDetails, Members: &mLFTagPolicyDetails, Type: smithy.ShapeTypeStructure, Ext: &eLFTagPolicyDetails})
-var sLFTagPolicyDetails_CatalogId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CatalogId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eLFTagPolicyDetails_CatalogId})
-var sLFTagPolicyDetails_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_LFResourceType, Type: smithy.ShapeTypeString, Ext: &eLFTagPolicyDetails_ResourceType})
-var sLFTagPolicyDetails_ResourceDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceDetails", ID: &iLFResourceDetails, Members: &mLFResourceDetails, Type: smithy.ShapeTypeStructure, Ext: &eLFTagPolicyDetails_ResourceDetails})
-var s_LimitName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LimitName, Type: smithy.ShapeTypeString, Ext: &e_LimitName})
-var s_ListOf__string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOf__string, Members: &m_ListOf__string, Type: smithy.ShapeTypeList, Ext: &e_ListOf__string})
-var s_ListOf__string_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &e_ListOf__string_member})
-var s_ListOfAssetDestinationEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfAssetDestinationEntry, Members: &m_ListOfAssetDestinationEntry, Type: smithy.ShapeTypeList, Ext: &e_ListOfAssetDestinationEntry})
-var s_ListOfAssetDestinationEntry_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssetDestinationEntry, Members: &mAssetDestinationEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfAssetDestinationEntry_member})
-var s_ListOfAssetEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfAssetEntry, Members: &m_ListOfAssetEntry, Type: smithy.ShapeTypeList, Ext: &e_ListOfAssetEntry})
-var s_ListOfAssetEntry_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssetEntry, Members: &mAssetEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfAssetEntry_member})
-var s_ListOfAssetSourceEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfAssetSourceEntry, Members: &m_ListOfAssetSourceEntry, Type: smithy.ShapeTypeList, Ext: &e_ListOfAssetSourceEntry})
-var s_ListOfAssetSourceEntry_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssetSourceEntry, Members: &mAssetSourceEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfAssetSourceEntry_member})
-var s_ListOfDatabaseLFTagPolicyPermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfDatabaseLFTagPolicyPermissions, Members: &m_ListOfDatabaseLFTagPolicyPermissions, Type: smithy.ShapeTypeList, Ext: &e_ListOfDatabaseLFTagPolicyPermissions})
-var s_ListOfDatabaseLFTagPolicyPermissions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DatabaseLFTagPolicyPermission, Type: smithy.ShapeTypeString, Ext: &e_ListOfDatabaseLFTagPolicyPermissions_member})
-var s_ListOfDataGrantSummaryEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfDataGrantSummaryEntry, Members: &m_ListOfDataGrantSummaryEntry, Type: smithy.ShapeTypeList, Ext: &e_ListOfDataGrantSummaryEntry})
-var s_ListOfDataGrantSummaryEntry_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataGrantSummaryEntry, Members: &mDataGrantSummaryEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfDataGrantSummaryEntry_member})
-var s_ListOfDataSetEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfDataSetEntry, Members: &m_ListOfDataSetEntry, Type: smithy.ShapeTypeList, Ext: &e_ListOfDataSetEntry})
-var s_ListOfDataSetEntry_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataSetEntry, Members: &mDataSetEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfDataSetEntry_member})
-var s_ListOfEventActionEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfEventActionEntry, Members: &m_ListOfEventActionEntry, Type: smithy.ShapeTypeList, Ext: &e_ListOfEventActionEntry})
-var s_ListOfEventActionEntry_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventActionEntry, Members: &mEventActionEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfEventActionEntry_member})
-var s_ListOfJobEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfJobEntry, Members: &m_ListOfJobEntry, Type: smithy.ShapeTypeList, Ext: &e_ListOfJobEntry})
-var s_ListOfJobEntry_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobEntry, Members: &mJobEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfJobEntry_member})
-var s_ListOfJobError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfJobError, Members: &m_ListOfJobError, Type: smithy.ShapeTypeList, Ext: &e_ListOfJobError})
-var s_ListOfJobError_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobError, Members: &mJobError, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfJobError_member})
-var s_ListOfKmsKeysToGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfKmsKeysToGrant, Members: &m_ListOfKmsKeysToGrant, Type: smithy.ShapeTypeList, Ext: &e_ListOfKmsKeysToGrant})
-var s_ListOfKmsKeysToGrant_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iKmsKeyToGrant, Members: &mKmsKeyToGrant, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfKmsKeysToGrant_member})
-var s_ListOfLakeFormationTagPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfLakeFormationTagPolicies, Members: &m_ListOfLakeFormationTagPolicies, Type: smithy.ShapeTypeList, Ext: &e_ListOfLakeFormationTagPolicies})
-var s_ListOfLakeFormationTagPolicies_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLakeFormationTagPolicyDetails, Members: &mLakeFormationTagPolicyDetails, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfLakeFormationTagPolicies_member})
-var s_ListOfLFPermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfLFPermissions, Members: &m_ListOfLFPermissions, Type: smithy.ShapeTypeList, Ext: &e_ListOfLFPermissions})
-var s_ListOfLFPermissions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LFPermission, Type: smithy.ShapeTypeString, Ext: &e_ListOfLFPermissions_member})
-var s_ListOfLFTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfLFTags, Members: &m_ListOfLFTags, Type: smithy.ShapeTypeList, Ext: &e_ListOfLFTags})
-var s_ListOfLFTags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLFTag, Members: &mLFTag, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfLFTags_member})
-var s_ListOfLFTagValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfLFTagValues, Members: &m_ListOfLFTagValues, Type: smithy.ShapeTypeList, Ext: &e_ListOfLFTagValues})
-var s_ListOfLFTagValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ListOfLFTagValues_member})
-var s_ListOfReceivedDataGrantSummariesEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfReceivedDataGrantSummariesEntry, Members: &m_ListOfReceivedDataGrantSummariesEntry, Type: smithy.ShapeTypeList, Ext: &e_ListOfReceivedDataGrantSummariesEntry})
-var s_ListOfReceivedDataGrantSummariesEntry_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReceivedDataGrantSummariesEntry, Members: &mReceivedDataGrantSummariesEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfReceivedDataGrantSummariesEntry_member})
-var s_ListOfRedshiftDataShareAssetSourceEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfRedshiftDataShareAssetSourceEntry, Members: &m_ListOfRedshiftDataShareAssetSourceEntry, Type: smithy.ShapeTypeList, Ext: &e_ListOfRedshiftDataShareAssetSourceEntry})
-var s_ListOfRedshiftDataShareAssetSourceEntry_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRedshiftDataShareAssetSourceEntry, Members: &mRedshiftDataShareAssetSourceEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfRedshiftDataShareAssetSourceEntry_member})
-var s_ListOfRedshiftDataShares = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfRedshiftDataShares, Members: &m_ListOfRedshiftDataShares, Type: smithy.ShapeTypeList, Ext: &e_ListOfRedshiftDataShares})
-var s_ListOfRedshiftDataShares_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRedshiftDataShareDetails, Members: &mRedshiftDataShareDetails, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfRedshiftDataShares_member})
-var s_ListOfRevisionDestinationEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfRevisionDestinationEntry, Members: &m_ListOfRevisionDestinationEntry, Type: smithy.ShapeTypeList, Ext: &e_ListOfRevisionDestinationEntry})
-var s_ListOfRevisionDestinationEntry_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRevisionDestinationEntry, Members: &mRevisionDestinationEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfRevisionDestinationEntry_member})
-var s_ListOfRevisionEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfRevisionEntry, Members: &m_ListOfRevisionEntry, Type: smithy.ShapeTypeList, Ext: &e_ListOfRevisionEntry})
-var s_ListOfRevisionEntry_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRevisionEntry, Members: &mRevisionEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfRevisionEntry_member})
-var s_ListOfS3DataAccesses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfS3DataAccesses, Members: &m_ListOfS3DataAccesses, Type: smithy.ShapeTypeList, Ext: &e_ListOfS3DataAccesses})
-var s_ListOfS3DataAccesses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iS3DataAccessDetails, Members: &mS3DataAccessDetails, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfS3DataAccesses_member})
-var s_ListOfSchemaChangeDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfSchemaChangeDetails, Members: &m_ListOfSchemaChangeDetails, Type: smithy.ShapeTypeList, Ext: &e_ListOfSchemaChangeDetails})
-var s_ListOfSchemaChangeDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSchemaChangeDetails, Members: &mSchemaChangeDetails, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfSchemaChangeDetails_member})
-var s_ListOfTableTagPolicyLFPermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfTableTagPolicyLFPermissions, Members: &m_ListOfTableTagPolicyLFPermissions, Type: smithy.ShapeTypeList, Ext: &e_ListOfTableTagPolicyLFPermissions})
-var s_ListOfTableTagPolicyLFPermissions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TableTagPolicyLFPermission, Type: smithy.ShapeTypeString, Ext: &e_ListOfTableTagPolicyLFPermissions_member})
-var s_ListOfTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfTag, Members: &m_ListOfTag, Type: smithy.ShapeTypeList, Ext: &e_ListOfTag})
-var s_ListOfTag_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfTag_member})
-var s_MapOf__string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MapOf__string, Members: &m_MapOf__string, Type: smithy.ShapeTypeMap, Ext: &e_MapOf__string})
-var s_MapOf__string_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &e_MapOf__string_key})
-var s_MapOf__string_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &e_MapOf__string_value})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNotificationDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationDetails, Members: &mNotificationDetails, Type: smithy.ShapeTypeStructure, Ext: &eNotificationDetails})
-var sNotificationDetails_DataUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataUpdate", ID: &iDataUpdateRequestDetails, Members: &mDataUpdateRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eNotificationDetails_DataUpdate})
-var sNotificationDetails_Deprecation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Deprecation", ID: &iDeprecationRequestDetails, Members: &mDeprecationRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eNotificationDetails_Deprecation})
-var sNotificationDetails_SchemaChange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaChange", ID: &iSchemaChangeRequestDetails, Members: &mSchemaChangeRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eNotificationDetails_SchemaChange})
-var s_NotificationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationType, Type: smithy.ShapeTypeString, Ext: &e_NotificationType})
-var s_Origin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Origin, Type: smithy.ShapeTypeString, Ext: &e_Origin})
-var sOriginDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOriginDetails, Members: &mOriginDetails, Type: smithy.ShapeTypeStructure, Ext: &eOriginDetails})
-var sOriginDetails_ProductId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductId", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eOriginDetails_ProductId})
-var sOriginDetails_DataGrantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataGrantId", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eOriginDetails_DataGrantId})
-var s_ProtocolType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProtocolType, Type: smithy.ShapeTypeString, Ext: &e_ProtocolType})
-var sReceivedDataGrantSummariesEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReceivedDataGrantSummariesEntry, Members: &mReceivedDataGrantSummariesEntry, Type: smithy.ShapeTypeStructure, Ext: &eReceivedDataGrantSummariesEntry})
-var sReceivedDataGrantSummariesEntry_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DataGrantName, Type: smithy.ShapeTypeString, Ext: &eReceivedDataGrantSummariesEntry_Name})
-var sReceivedDataGrantSummariesEntry_SenderPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SenderPrincipal", ID: &i_SenderPrincipal, Type: smithy.ShapeTypeString, Ext: &eReceivedDataGrantSummariesEntry_SenderPrincipal})
-var sReceivedDataGrantSummariesEntry_ReceiverPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReceiverPrincipal", ID: &i_ReceiverPrincipal, Type: smithy.ShapeTypeString, Ext: &eReceivedDataGrantSummariesEntry_ReceiverPrincipal})
-var sReceivedDataGrantSummariesEntry_AcceptanceState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptanceState", ID: &i_DataGrantAcceptanceState, Type: smithy.ShapeTypeString, Ext: &eReceivedDataGrantSummariesEntry_AcceptanceState})
-var sReceivedDataGrantSummariesEntry_AcceptedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eReceivedDataGrantSummariesEntry_AcceptedAt})
-var sReceivedDataGrantSummariesEntry_EndsAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndsAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eReceivedDataGrantSummariesEntry_EndsAt})
-var sReceivedDataGrantSummariesEntry_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eReceivedDataGrantSummariesEntry_DataSetId})
-var sReceivedDataGrantSummariesEntry_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eReceivedDataGrantSummariesEntry_Id})
-var sReceivedDataGrantSummariesEntry_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eReceivedDataGrantSummariesEntry_Arn})
-var sReceivedDataGrantSummariesEntry_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eReceivedDataGrantSummariesEntry_CreatedAt})
-var sReceivedDataGrantSummariesEntry_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eReceivedDataGrantSummariesEntry_UpdatedAt})
-var s_ReceiverPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReceiverPrincipal, Type: smithy.ShapeTypeString, Ext: &e_ReceiverPrincipal})
-var sRedshiftDataShareAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedshiftDataShareAsset, Members: &mRedshiftDataShareAsset, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDataShareAsset})
-var sRedshiftDataShareAsset_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eRedshiftDataShareAsset_Arn})
-var sRedshiftDataShareAssetSourceEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedshiftDataShareAssetSourceEntry, Members: &mRedshiftDataShareAssetSourceEntry, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDataShareAssetSourceEntry})
-var sRedshiftDataShareAssetSourceEntry_DataShareArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataShareArn", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eRedshiftDataShareAssetSourceEntry_DataShareArn})
-var sRedshiftDataShareDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedshiftDataShareDetails, Members: &mRedshiftDataShareDetails, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDataShareDetails})
-var sRedshiftDataShareDetails_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eRedshiftDataShareDetails_Arn})
-var sRedshiftDataShareDetails_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eRedshiftDataShareDetails_Database})
-var sRedshiftDataShareDetails_Function = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Function", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eRedshiftDataShareDetails_Function})
-var sRedshiftDataShareDetails_Table = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Table", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eRedshiftDataShareDetails_Table})
-var sRedshiftDataShareDetails_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eRedshiftDataShareDetails_Schema})
-var sRedshiftDataShareDetails_View = smithy.NewStaticSchema(smithy.StaticSchema{Member: "View", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eRedshiftDataShareDetails_View})
-var sRequestDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestDetails, Members: &mRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eRequestDetails})
-var sRequestDetails_ExportAssetToSignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportAssetToSignedUrl", ID: &iExportAssetToSignedUrlRequestDetails, Members: &mExportAssetToSignedUrlRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eRequestDetails_ExportAssetToSignedUrl})
-var sRequestDetails_ExportAssetsToS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportAssetsToS3", ID: &iExportAssetsToS3RequestDetails, Members: &mExportAssetsToS3RequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eRequestDetails_ExportAssetsToS3})
-var sRequestDetails_ExportRevisionsToS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportRevisionsToS3", ID: &iExportRevisionsToS3RequestDetails, Members: &mExportRevisionsToS3RequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eRequestDetails_ExportRevisionsToS3})
-var sRequestDetails_ImportAssetFromSignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportAssetFromSignedUrl", ID: &iImportAssetFromSignedUrlRequestDetails, Members: &mImportAssetFromSignedUrlRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eRequestDetails_ImportAssetFromSignedUrl})
-var sRequestDetails_ImportAssetsFromS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportAssetsFromS3", ID: &iImportAssetsFromS3RequestDetails, Members: &mImportAssetsFromS3RequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eRequestDetails_ImportAssetsFromS3})
-var sRequestDetails_ImportAssetsFromRedshiftDataShares = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportAssetsFromRedshiftDataShares", ID: &iImportAssetsFromRedshiftDataSharesRequestDetails, Members: &mImportAssetsFromRedshiftDataSharesRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eRequestDetails_ImportAssetsFromRedshiftDataShares})
-var sRequestDetails_ImportAssetFromApiGatewayApi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportAssetFromApiGatewayApi", ID: &iImportAssetFromApiGatewayApiRequestDetails, Members: &mImportAssetFromApiGatewayApiRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eRequestDetails_ImportAssetFromApiGatewayApi})
-var sRequestDetails_CreateS3DataAccessFromS3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateS3DataAccessFromS3Bucket", ID: &iCreateS3DataAccessFromS3BucketRequestDetails, Members: &mCreateS3DataAccessFromS3BucketRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eRequestDetails_CreateS3DataAccessFromS3Bucket})
-var sRequestDetails_ImportAssetsFromLakeFormationTagPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportAssetsFromLakeFormationTagPolicy", ID: &iImportAssetsFromLakeFormationTagPolicyRequestDetails, Members: &mImportAssetsFromLakeFormationTagPolicyRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eRequestDetails_ImportAssetsFromLakeFormationTagPolicy})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t41, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceId})
-var sResourceNotFoundException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceType})
-var s_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &e_ResourceType})
-var sResponseDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponseDetails, Members: &mResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eResponseDetails})
-var sResponseDetails_ExportAssetToSignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportAssetToSignedUrl", ID: &iExportAssetToSignedUrlResponseDetails, Members: &mExportAssetToSignedUrlResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eResponseDetails_ExportAssetToSignedUrl})
-var sResponseDetails_ExportAssetsToS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportAssetsToS3", ID: &iExportAssetsToS3ResponseDetails, Members: &mExportAssetsToS3ResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eResponseDetails_ExportAssetsToS3})
-var sResponseDetails_ExportRevisionsToS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportRevisionsToS3", ID: &iExportRevisionsToS3ResponseDetails, Members: &mExportRevisionsToS3ResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eResponseDetails_ExportRevisionsToS3})
-var sResponseDetails_ImportAssetFromSignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportAssetFromSignedUrl", ID: &iImportAssetFromSignedUrlResponseDetails, Members: &mImportAssetFromSignedUrlResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eResponseDetails_ImportAssetFromSignedUrl})
-var sResponseDetails_ImportAssetsFromS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportAssetsFromS3", ID: &iImportAssetsFromS3ResponseDetails, Members: &mImportAssetsFromS3ResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eResponseDetails_ImportAssetsFromS3})
-var sResponseDetails_ImportAssetsFromRedshiftDataShares = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportAssetsFromRedshiftDataShares", ID: &iImportAssetsFromRedshiftDataSharesResponseDetails, Members: &mImportAssetsFromRedshiftDataSharesResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eResponseDetails_ImportAssetsFromRedshiftDataShares})
-var sResponseDetails_ImportAssetFromApiGatewayApi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportAssetFromApiGatewayApi", ID: &iImportAssetFromApiGatewayApiResponseDetails, Members: &mImportAssetFromApiGatewayApiResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eResponseDetails_ImportAssetFromApiGatewayApi})
-var sResponseDetails_CreateS3DataAccessFromS3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateS3DataAccessFromS3Bucket", ID: &iCreateS3DataAccessFromS3BucketResponseDetails, Members: &mCreateS3DataAccessFromS3BucketResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eResponseDetails_CreateS3DataAccessFromS3Bucket})
-var sResponseDetails_ImportAssetsFromLakeFormationTagPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportAssetsFromLakeFormationTagPolicy", ID: &iImportAssetsFromLakeFormationTagPolicyResponseDetails, Members: &mImportAssetsFromLakeFormationTagPolicyResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eResponseDetails_ImportAssetsFromLakeFormationTagPolicy})
-var sRevisionDestinationEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevisionDestinationEntry, Members: &mRevisionDestinationEntry, Type: smithy.ShapeTypeStructure, Ext: &eRevisionDestinationEntry})
-var sRevisionDestinationEntry_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eRevisionDestinationEntry_Bucket})
-var sRevisionDestinationEntry_KeyPattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyPattern", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eRevisionDestinationEntry_KeyPattern})
-var sRevisionDestinationEntry_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eRevisionDestinationEntry_RevisionId})
-var sRevisionEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevisionEntry, Members: &mRevisionEntry, Type: smithy.ShapeTypeStructure, Ext: &eRevisionEntry})
-var sRevisionEntry_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRevisionEntry_Arn})
-var sRevisionEntry_Comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Comment", ID: &i___stringMin0Max16384, Type: smithy.ShapeTypeString, Ext: &eRevisionEntry_Comment})
-var sRevisionEntry_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eRevisionEntry_CreatedAt})
-var sRevisionEntry_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eRevisionEntry_DataSetId})
-var sRevisionEntry_Finalized = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Finalized", ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRevisionEntry_Finalized})
-var sRevisionEntry_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eRevisionEntry_Id})
-var sRevisionEntry_SourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eRevisionEntry_SourceId})
-var sRevisionEntry_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eRevisionEntry_UpdatedAt})
-var sRevisionEntry_RevocationComment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevocationComment", ID: &i___stringMin10Max512, Type: smithy.ShapeTypeString, Ext: &eRevisionEntry_RevocationComment})
-var sRevisionEntry_Revoked = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revoked", ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRevisionEntry_Revoked})
-var sRevisionEntry_RevokedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevokedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eRevisionEntry_RevokedAt})
-var sRevisionPublished = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevisionPublished, Members: &mRevisionPublished, Type: smithy.ShapeTypeStructure, Ext: &eRevisionPublished})
-var sRevisionPublished_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eRevisionPublished_DataSetId})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var sS3DataAccessAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3DataAccessAsset, Members: &mS3DataAccessAsset, Type: smithy.ShapeTypeStructure, Ext: &eS3DataAccessAsset})
-var sS3DataAccessAsset_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eS3DataAccessAsset_Bucket})
-var sS3DataAccessAsset_KeyPrefixes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyPrefixes", ID: &i_ListOf__string, Members: &m_ListOf__string, Type: smithy.ShapeTypeList, Ext: &eS3DataAccessAsset_KeyPrefixes})
-var sS3DataAccessAsset_Keys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Keys", ID: &i_ListOf__string, Members: &m_ListOf__string, Type: smithy.ShapeTypeList, Ext: &eS3DataAccessAsset_Keys})
-var sS3DataAccessAsset_S3AccessPointAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3AccessPointAlias", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eS3DataAccessAsset_S3AccessPointAlias})
-var sS3DataAccessAsset_S3AccessPointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3AccessPointArn", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eS3DataAccessAsset_S3AccessPointArn})
-var sS3DataAccessAsset_KmsKeysToGrant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeysToGrant", ID: &i_ListOfKmsKeysToGrant, Members: &m_ListOfKmsKeysToGrant, Type: smithy.ShapeTypeList, Ext: &eS3DataAccessAsset_KmsKeysToGrant})
-var sS3DataAccessAssetSourceEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3DataAccessAssetSourceEntry, Members: &mS3DataAccessAssetSourceEntry, Type: smithy.ShapeTypeStructure, Ext: &eS3DataAccessAssetSourceEntry})
-var sS3DataAccessAssetSourceEntry_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eS3DataAccessAssetSourceEntry_Bucket})
-var sS3DataAccessAssetSourceEntry_KeyPrefixes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyPrefixes", ID: &i_ListOf__string, Members: &m_ListOf__string, Type: smithy.ShapeTypeList, Ext: &eS3DataAccessAssetSourceEntry_KeyPrefixes})
-var sS3DataAccessAssetSourceEntry_Keys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Keys", ID: &i_ListOf__string, Members: &m_ListOf__string, Type: smithy.ShapeTypeList, Ext: &eS3DataAccessAssetSourceEntry_Keys})
-var sS3DataAccessAssetSourceEntry_KmsKeysToGrant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeysToGrant", ID: &i_ListOfKmsKeysToGrant, Members: &m_ListOfKmsKeysToGrant, Type: smithy.ShapeTypeList, Ext: &eS3DataAccessAssetSourceEntry_KmsKeysToGrant})
-var sS3DataAccessDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3DataAccessDetails, Members: &mS3DataAccessDetails, Type: smithy.ShapeTypeStructure, Ext: &eS3DataAccessDetails})
-var sS3DataAccessDetails_KeyPrefixes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyPrefixes", ID: &i_ListOf__string, Members: &m_ListOf__string, Type: smithy.ShapeTypeList, Ext: &eS3DataAccessDetails_KeyPrefixes})
-var sS3DataAccessDetails_Keys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Keys", ID: &i_ListOf__string, Members: &m_ListOf__string, Type: smithy.ShapeTypeList, Ext: &eS3DataAccessDetails_Keys})
-var sS3SnapshotAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3SnapshotAsset, Members: &mS3SnapshotAsset, Type: smithy.ShapeTypeStructure, Ext: &eS3SnapshotAsset})
-var sS3SnapshotAsset_Size = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Size", ID: &i___doubleMin0, Type: smithy.ShapeTypeDouble, Ext: &eS3SnapshotAsset_Size})
-var sSchemaChangeDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaChangeDetails, Members: &mSchemaChangeDetails, Type: smithy.ShapeTypeStructure, Ext: &eSchemaChangeDetails})
-var sSchemaChangeDetails_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eSchemaChangeDetails_Name})
-var sSchemaChangeDetails_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_SchemaChangeType, Type: smithy.ShapeTypeString, Ext: &eSchemaChangeDetails_Type})
-var sSchemaChangeDetails_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eSchemaChangeDetails_Description})
-var sSchemaChangeRequestDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaChangeRequestDetails, Members: &mSchemaChangeRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eSchemaChangeRequestDetails})
-var sSchemaChangeRequestDetails_Changes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Changes", ID: &i_ListOfSchemaChangeDetails, Members: &m_ListOfSchemaChangeDetails, Type: smithy.ShapeTypeList, Ext: &eSchemaChangeRequestDetails_Changes})
-var sSchemaChangeRequestDetails_SchemaChangeAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaChangeAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eSchemaChangeRequestDetails_SchemaChangeAt})
-var s_SchemaChangeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaChangeType, Type: smithy.ShapeTypeString, Ext: &e_SchemaChangeType})
-var sScopeDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScopeDetails, Members: &mScopeDetails, Type: smithy.ShapeTypeStructure, Ext: &eScopeDetails})
-var sScopeDetails_LakeFormationTagPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LakeFormationTagPolicies", ID: &i_ListOfLakeFormationTagPolicies, Members: &m_ListOfLakeFormationTagPolicies, Type: smithy.ShapeTypeList, Ext: &eScopeDetails_LakeFormationTagPolicies})
-var sScopeDetails_RedshiftDataShares = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedshiftDataShares", ID: &i_ListOfRedshiftDataShares, Members: &m_ListOfRedshiftDataShares, Type: smithy.ShapeTypeList, Ext: &eScopeDetails_RedshiftDataShares})
-var sScopeDetails_S3DataAccesses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3DataAccesses", ID: &i_ListOfS3DataAccesses, Members: &m_ListOfS3DataAccesses, Type: smithy.ShapeTypeList, Ext: &eScopeDetails_S3DataAccesses})
-var s_SenderPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SenderPrincipal, Type: smithy.ShapeTypeString, Ext: &e_SenderPrincipal})
-var s_ServerSideEncryptionTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServerSideEncryptionTypes, Type: smithy.ShapeTypeString, Ext: &e_ServerSideEncryptionTypes})
-var sServiceLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceLimitExceededException, Members: &mServiceLimitExceededException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eServiceLimitExceededException})
-var sServiceLimitExceededException_LimitName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LimitName", ID: &i_LimitName, Type: smithy.ShapeTypeString, Ext: &eServiceLimitExceededException_LimitName})
-var sServiceLimitExceededException_LimitValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LimitValue", ID: &i___double, Type: smithy.ShapeTypeDouble, Ext: &eServiceLimitExceededException_LimitValue})
-var sServiceLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eServiceLimitExceededException_Message})
-var s_State = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_State, Type: smithy.ShapeTypeString, Ext: &e_State})
-var sTableLFTagPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTableLFTagPolicy, Members: &mTableLFTagPolicy, Type: smithy.ShapeTypeStructure, Ext: &eTableLFTagPolicy})
-var sTableLFTagPolicy_Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expression", ID: &i_ListOfLFTags, Members: &m_ListOfLFTags, Type: smithy.ShapeTypeList, Ext: &eTableLFTagPolicy_Expression})
-var sTableLFTagPolicyAndPermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTableLFTagPolicyAndPermissions, Members: &mTableLFTagPolicyAndPermissions, Type: smithy.ShapeTypeStructure, Ext: &eTableLFTagPolicyAndPermissions})
-var sTableLFTagPolicyAndPermissions_Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expression", ID: &i_ListOfLFTags, Members: &m_ListOfLFTags, Type: smithy.ShapeTypeList, Ext: &eTableLFTagPolicyAndPermissions_Expression})
-var sTableLFTagPolicyAndPermissions_Permissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Permissions", ID: &i_ListOfTableTagPolicyLFPermissions, Members: &m_ListOfTableTagPolicyLFPermissions, Type: smithy.ShapeTypeList, Ext: &eTableLFTagPolicyAndPermissions_Permissions})
-var s_TableTagPolicyLFPermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TableTagPolicyLFPermission, Type: smithy.ShapeTypeString, Ext: &e_TableTagPolicyLFPermission})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t43, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Traits: &t44, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_Type = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &e_Type})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t45, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_ExceptionCause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExceptionCause", ID: &i_ExceptionCause, Type: smithy.ShapeTypeString, Ext: &eValidationException_ExceptionCause})
-var sAcceptDataGrantRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptDataGrantRequest, Members: &mAcceptDataGrantRequest, Type: smithy.ShapeTypeStructure, Ext: &eAcceptDataGrantRequest})
-var sAcceptDataGrantRequest_DataGrantArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataGrantArn", ID: &i_DataGrantArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eAcceptDataGrantRequest_DataGrantArn})
-var sAcceptDataGrantResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptDataGrantResponse, Members: &mAcceptDataGrantResponse, Type: smithy.ShapeTypeStructure, Ext: &eAcceptDataGrantResponse})
-var sAcceptDataGrantResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DataGrantName, Type: smithy.ShapeTypeString, Ext: &eAcceptDataGrantResponse_Name})
-var sAcceptDataGrantResponse_SenderPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SenderPrincipal", ID: &i_SenderPrincipal, Type: smithy.ShapeTypeString, Ext: &eAcceptDataGrantResponse_SenderPrincipal})
-var sAcceptDataGrantResponse_ReceiverPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReceiverPrincipal", ID: &i_ReceiverPrincipal, Type: smithy.ShapeTypeString, Ext: &eAcceptDataGrantResponse_ReceiverPrincipal})
-var sAcceptDataGrantResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DataGrantDescription, Type: smithy.ShapeTypeString, Ext: &eAcceptDataGrantResponse_Description})
-var sAcceptDataGrantResponse_AcceptanceState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptanceState", ID: &i_DataGrantAcceptanceState, Type: smithy.ShapeTypeString, Ext: &eAcceptDataGrantResponse_AcceptanceState})
-var sAcceptDataGrantResponse_AcceptedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eAcceptDataGrantResponse_AcceptedAt})
-var sAcceptDataGrantResponse_EndsAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndsAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eAcceptDataGrantResponse_EndsAt})
-var sAcceptDataGrantResponse_GrantDistributionScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantDistributionScope", ID: &i_GrantDistributionScope, Type: smithy.ShapeTypeString, Ext: &eAcceptDataGrantResponse_GrantDistributionScope})
-var sAcceptDataGrantResponse_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eAcceptDataGrantResponse_DataSetId})
-var sAcceptDataGrantResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eAcceptDataGrantResponse_Id})
-var sAcceptDataGrantResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAcceptDataGrantResponse_Arn})
-var sAcceptDataGrantResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eAcceptDataGrantResponse_CreatedAt})
-var sAcceptDataGrantResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eAcceptDataGrantResponse_UpdatedAt})
-var sCancelJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelJobRequest, Members: &mCancelJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelJobRequest})
-var sCancelJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCancelJobRequest_JobId})
-var sCreateDataGrantRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataGrantRequest, Members: &mCreateDataGrantRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataGrantRequest})
-var sCreateDataGrantRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DataGrantName, Type: smithy.ShapeTypeString, Ext: &eCreateDataGrantRequest_Name})
-var sCreateDataGrantRequest_GrantDistributionScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantDistributionScope", ID: &i_GrantDistributionScope, Type: smithy.ShapeTypeString, Ext: &eCreateDataGrantRequest_GrantDistributionScope})
-var sCreateDataGrantRequest_ReceiverPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReceiverPrincipal", ID: &i_ReceiverPrincipal, Type: smithy.ShapeTypeString, Ext: &eCreateDataGrantRequest_ReceiverPrincipal})
-var sCreateDataGrantRequest_SourceDataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceDataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateDataGrantRequest_SourceDataSetId})
-var sCreateDataGrantRequest_EndsAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndsAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateDataGrantRequest_EndsAt})
-var sCreateDataGrantRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateDataGrantRequest_Description})
-var sCreateDataGrantRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_MapOf__string, Members: &m_MapOf__string, Type: smithy.ShapeTypeMap, Ext: &eCreateDataGrantRequest_Tags})
-var sCreateDataGrantResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataGrantResponse, Members: &mCreateDataGrantResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataGrantResponse})
-var sCreateDataGrantResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DataGrantName, Type: smithy.ShapeTypeString, Ext: &eCreateDataGrantResponse_Name})
-var sCreateDataGrantResponse_SenderPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SenderPrincipal", ID: &i_SenderPrincipal, Type: smithy.ShapeTypeString, Ext: &eCreateDataGrantResponse_SenderPrincipal})
-var sCreateDataGrantResponse_ReceiverPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReceiverPrincipal", ID: &i_ReceiverPrincipal, Type: smithy.ShapeTypeString, Ext: &eCreateDataGrantResponse_ReceiverPrincipal})
-var sCreateDataGrantResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DataGrantDescription, Type: smithy.ShapeTypeString, Ext: &eCreateDataGrantResponse_Description})
-var sCreateDataGrantResponse_AcceptanceState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptanceState", ID: &i_DataGrantAcceptanceState, Type: smithy.ShapeTypeString, Ext: &eCreateDataGrantResponse_AcceptanceState})
-var sCreateDataGrantResponse_AcceptedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateDataGrantResponse_AcceptedAt})
-var sCreateDataGrantResponse_EndsAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndsAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateDataGrantResponse_EndsAt})
-var sCreateDataGrantResponse_GrantDistributionScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantDistributionScope", ID: &i_GrantDistributionScope, Type: smithy.ShapeTypeString, Ext: &eCreateDataGrantResponse_GrantDistributionScope})
-var sCreateDataGrantResponse_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateDataGrantResponse_DataSetId})
-var sCreateDataGrantResponse_SourceDataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceDataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateDataGrantResponse_SourceDataSetId})
-var sCreateDataGrantResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateDataGrantResponse_Id})
-var sCreateDataGrantResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDataGrantResponse_Arn})
-var sCreateDataGrantResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateDataGrantResponse_CreatedAt})
-var sCreateDataGrantResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateDataGrantResponse_UpdatedAt})
-var sCreateDataGrantResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_MapOf__string, Members: &m_MapOf__string, Type: smithy.ShapeTypeMap, Ext: &eCreateDataGrantResponse_Tags})
-var sCreateDataSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSetRequest, Members: &mCreateDataSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSetRequest})
-var sCreateDataSetRequest_AssetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetType", ID: &i_AssetType, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetRequest_AssetType})
-var sCreateDataSetRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetRequest_Description})
-var sCreateDataSetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetRequest_Name})
-var sCreateDataSetRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_MapOf__string, Members: &m_MapOf__string, Type: smithy.ShapeTypeMap, Ext: &eCreateDataSetRequest_Tags})
-var sCreateDataSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSetResponse, Members: &mCreateDataSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSetResponse})
-var sCreateDataSetResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetResponse_Arn})
-var sCreateDataSetResponse_AssetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetType", ID: &i_AssetType, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetResponse_AssetType})
-var sCreateDataSetResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateDataSetResponse_CreatedAt})
-var sCreateDataSetResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetResponse_Description})
-var sCreateDataSetResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetResponse_Id})
-var sCreateDataSetResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetResponse_Name})
-var sCreateDataSetResponse_Origin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Origin", ID: &i_Origin, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetResponse_Origin})
-var sCreateDataSetResponse_OriginDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginDetails", ID: &iOriginDetails, Members: &mOriginDetails, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSetResponse_OriginDetails})
-var sCreateDataSetResponse_SourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateDataSetResponse_SourceId})
-var sCreateDataSetResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_MapOf__string, Members: &m_MapOf__string, Type: smithy.ShapeTypeMap, Ext: &eCreateDataSetResponse_Tags})
-var sCreateDataSetResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateDataSetResponse_UpdatedAt})
-var sCreateEventActionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventActionRequest, Members: &mCreateEventActionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventActionRequest})
-var sCreateEventActionRequest_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventActionRequest_Action})
-var sCreateEventActionRequest_Event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Event", ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventActionRequest_Event})
-var sCreateEventActionRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_MapOf__string, Members: &m_MapOf__string, Type: smithy.ShapeTypeMap, Ext: &eCreateEventActionRequest_Tags})
-var sCreateEventActionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventActionResponse, Members: &mCreateEventActionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventActionResponse})
-var sCreateEventActionResponse_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventActionResponse_Action})
-var sCreateEventActionResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateEventActionResponse_Arn})
-var sCreateEventActionResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateEventActionResponse_CreatedAt})
-var sCreateEventActionResponse_Event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Event", ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventActionResponse_Event})
-var sCreateEventActionResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateEventActionResponse_Id})
-var sCreateEventActionResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_MapOf__string, Members: &m_MapOf__string, Type: smithy.ShapeTypeMap, Ext: &eCreateEventActionResponse_Tags})
-var sCreateEventActionResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateEventActionResponse_UpdatedAt})
-var sCreateJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateJobRequest, Members: &mCreateJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateJobRequest})
-var sCreateJobRequest_AssetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetConfiguration", ID: &iAssetConfiguration, Members: &mAssetConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateJobRequest_AssetConfiguration})
-var sCreateJobRequest_Details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Details", ID: &iRequestDetails, Members: &mRequestDetails, Type: smithy.ShapeTypeStructure, Ext: &eCreateJobRequest_Details})
-var sCreateJobRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &eCreateJobRequest_Type})
-var sCreateJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateJobResponse, Members: &mCreateJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateJobResponse})
-var sCreateJobResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateJobResponse_Arn})
-var sCreateJobResponse_AssetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetConfiguration", ID: &iAssetConfiguration, Members: &mAssetConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateJobResponse_AssetConfiguration})
-var sCreateJobResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateJobResponse_CreatedAt})
-var sCreateJobResponse_Details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Details", ID: &iResponseDetails, Members: &mResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eCreateJobResponse_Details})
-var sCreateJobResponse_Errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Errors", ID: &i_ListOfJobError, Members: &m_ListOfJobError, Type: smithy.ShapeTypeList, Ext: &eCreateJobResponse_Errors})
-var sCreateJobResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateJobResponse_Id})
-var sCreateJobResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_State, Type: smithy.ShapeTypeString, Ext: &eCreateJobResponse_State})
-var sCreateJobResponse_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &eCreateJobResponse_Type})
-var sCreateJobResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateJobResponse_UpdatedAt})
-var sCreateRevisionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRevisionRequest, Members: &mCreateRevisionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRevisionRequest})
-var sCreateRevisionRequest_Comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Comment", ID: &i___stringMin0Max16384, Type: smithy.ShapeTypeString, Ext: &eCreateRevisionRequest_Comment})
-var sCreateRevisionRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCreateRevisionRequest_DataSetId})
-var sCreateRevisionRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_MapOf__string, Members: &m_MapOf__string, Type: smithy.ShapeTypeMap, Ext: &eCreateRevisionRequest_Tags})
-var sCreateRevisionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRevisionResponse, Members: &mCreateRevisionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRevisionResponse})
-var sCreateRevisionResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateRevisionResponse_Arn})
-var sCreateRevisionResponse_Comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Comment", ID: &i___stringMin0Max16384, Type: smithy.ShapeTypeString, Ext: &eCreateRevisionResponse_Comment})
-var sCreateRevisionResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateRevisionResponse_CreatedAt})
-var sCreateRevisionResponse_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateRevisionResponse_DataSetId})
-var sCreateRevisionResponse_Finalized = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Finalized", ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateRevisionResponse_Finalized})
-var sCreateRevisionResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateRevisionResponse_Id})
-var sCreateRevisionResponse_SourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCreateRevisionResponse_SourceId})
-var sCreateRevisionResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_MapOf__string, Members: &m_MapOf__string, Type: smithy.ShapeTypeMap, Ext: &eCreateRevisionResponse_Tags})
-var sCreateRevisionResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateRevisionResponse_UpdatedAt})
-var sCreateRevisionResponse_RevocationComment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevocationComment", ID: &i___stringMin10Max512, Type: smithy.ShapeTypeString, Ext: &eCreateRevisionResponse_RevocationComment})
-var sCreateRevisionResponse_Revoked = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revoked", ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateRevisionResponse_Revoked})
-var sCreateRevisionResponse_RevokedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevokedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateRevisionResponse_RevokedAt})
-var sDeleteAssetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAssetRequest, Members: &mDeleteAssetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAssetRequest})
-var sDeleteAssetRequest_AssetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteAssetRequest_AssetId})
-var sDeleteAssetRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteAssetRequest_DataSetId})
-var sDeleteAssetRequest_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteAssetRequest_RevisionId})
-var sDeleteDataGrantRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataGrantRequest, Members: &mDeleteDataGrantRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataGrantRequest})
-var sDeleteDataGrantRequest_DataGrantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataGrantId", ID: &i_DataGrantId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteDataGrantRequest_DataGrantId})
-var sDeleteDataSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataSetRequest, Members: &mDeleteDataSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataSetRequest})
-var sDeleteDataSetRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteDataSetRequest_DataSetId})
-var sDeleteEventActionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventActionRequest, Members: &mDeleteEventActionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEventActionRequest})
-var sDeleteEventActionRequest_EventActionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventActionId", ID: &i___string, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteEventActionRequest_EventActionId})
-var sDeleteRevisionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRevisionRequest, Members: &mDeleteRevisionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRevisionRequest})
-var sDeleteRevisionRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteRevisionRequest_DataSetId})
-var sDeleteRevisionRequest_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteRevisionRequest_RevisionId})
-var sGetAssetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAssetRequest, Members: &mGetAssetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAssetRequest})
-var sGetAssetRequest_AssetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetAssetRequest_AssetId})
-var sGetAssetRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetAssetRequest_DataSetId})
-var sGetAssetRequest_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetAssetRequest_RevisionId})
-var sGetAssetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAssetResponse, Members: &mGetAssetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAssetResponse})
-var sGetAssetResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetAssetResponse_Arn})
-var sGetAssetResponse_AssetDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetDetails", ID: &iAssetDetails, Members: &mAssetDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetAssetResponse_AssetDetails})
-var sGetAssetResponse_AssetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetType", ID: &i_AssetType, Type: smithy.ShapeTypeString, Ext: &eGetAssetResponse_AssetType})
-var sGetAssetResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAssetResponse_CreatedAt})
-var sGetAssetResponse_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetAssetResponse_DataSetId})
-var sGetAssetResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetAssetResponse_Id})
-var sGetAssetResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &eGetAssetResponse_Name})
-var sGetAssetResponse_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetAssetResponse_RevisionId})
-var sGetAssetResponse_SourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetAssetResponse_SourceId})
-var sGetAssetResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_MapOf__string, Members: &m_MapOf__string, Type: smithy.ShapeTypeMap, Ext: &eGetAssetResponse_Tags})
-var sGetAssetResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAssetResponse_UpdatedAt})
-var sGetDataGrantRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataGrantRequest, Members: &mGetDataGrantRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDataGrantRequest})
-var sGetDataGrantRequest_DataGrantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataGrantId", ID: &i_DataGrantId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetDataGrantRequest_DataGrantId})
-var sGetDataGrantResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataGrantResponse, Members: &mGetDataGrantResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataGrantResponse})
-var sGetDataGrantResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DataGrantName, Type: smithy.ShapeTypeString, Ext: &eGetDataGrantResponse_Name})
-var sGetDataGrantResponse_SenderPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SenderPrincipal", ID: &i_SenderPrincipal, Type: smithy.ShapeTypeString, Ext: &eGetDataGrantResponse_SenderPrincipal})
-var sGetDataGrantResponse_ReceiverPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReceiverPrincipal", ID: &i_ReceiverPrincipal, Type: smithy.ShapeTypeString, Ext: &eGetDataGrantResponse_ReceiverPrincipal})
-var sGetDataGrantResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DataGrantDescription, Type: smithy.ShapeTypeString, Ext: &eGetDataGrantResponse_Description})
-var sGetDataGrantResponse_AcceptanceState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptanceState", ID: &i_DataGrantAcceptanceState, Type: smithy.ShapeTypeString, Ext: &eGetDataGrantResponse_AcceptanceState})
-var sGetDataGrantResponse_AcceptedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataGrantResponse_AcceptedAt})
-var sGetDataGrantResponse_EndsAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndsAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataGrantResponse_EndsAt})
-var sGetDataGrantResponse_GrantDistributionScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantDistributionScope", ID: &i_GrantDistributionScope, Type: smithy.ShapeTypeString, Ext: &eGetDataGrantResponse_GrantDistributionScope})
-var sGetDataGrantResponse_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetDataGrantResponse_DataSetId})
-var sGetDataGrantResponse_SourceDataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceDataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetDataGrantResponse_SourceDataSetId})
-var sGetDataGrantResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetDataGrantResponse_Id})
-var sGetDataGrantResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetDataGrantResponse_Arn})
-var sGetDataGrantResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataGrantResponse_CreatedAt})
-var sGetDataGrantResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataGrantResponse_UpdatedAt})
-var sGetDataGrantResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_MapOf__string, Members: &m_MapOf__string, Type: smithy.ShapeTypeMap, Ext: &eGetDataGrantResponse_Tags})
-var sGetDataSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSetRequest, Members: &mGetDataSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSetRequest})
-var sGetDataSetRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetDataSetRequest_DataSetId})
-var sGetDataSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSetResponse, Members: &mGetDataSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSetResponse})
-var sGetDataSetResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetDataSetResponse_Arn})
-var sGetDataSetResponse_AssetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetType", ID: &i_AssetType, Type: smithy.ShapeTypeString, Ext: &eGetDataSetResponse_AssetType})
-var sGetDataSetResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataSetResponse_CreatedAt})
-var sGetDataSetResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetDataSetResponse_Description})
-var sGetDataSetResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetDataSetResponse_Id})
-var sGetDataSetResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eGetDataSetResponse_Name})
-var sGetDataSetResponse_Origin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Origin", ID: &i_Origin, Type: smithy.ShapeTypeString, Ext: &eGetDataSetResponse_Origin})
-var sGetDataSetResponse_OriginDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginDetails", ID: &iOriginDetails, Members: &mOriginDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSetResponse_OriginDetails})
-var sGetDataSetResponse_SourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetDataSetResponse_SourceId})
-var sGetDataSetResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_MapOf__string, Members: &m_MapOf__string, Type: smithy.ShapeTypeMap, Ext: &eGetDataSetResponse_Tags})
-var sGetDataSetResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataSetResponse_UpdatedAt})
-var sGetEventActionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventActionRequest, Members: &mGetEventActionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEventActionRequest})
-var sGetEventActionRequest_EventActionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventActionId", ID: &i___string, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetEventActionRequest_EventActionId})
-var sGetEventActionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventActionResponse, Members: &mGetEventActionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEventActionResponse})
-var sGetEventActionResponse_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeStructure, Ext: &eGetEventActionResponse_Action})
-var sGetEventActionResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetEventActionResponse_Arn})
-var sGetEventActionResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetEventActionResponse_CreatedAt})
-var sGetEventActionResponse_Event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Event", ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &eGetEventActionResponse_Event})
-var sGetEventActionResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetEventActionResponse_Id})
-var sGetEventActionResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_MapOf__string, Members: &m_MapOf__string, Type: smithy.ShapeTypeMap, Ext: &eGetEventActionResponse_Tags})
-var sGetEventActionResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetEventActionResponse_UpdatedAt})
-var sGetJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJobRequest, Members: &mGetJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetJobRequest})
-var sGetJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetJobRequest_JobId})
-var sGetJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJobResponse, Members: &mGetJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse})
-var sGetJobResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetJobResponse_Arn})
-var sGetJobResponse_AssetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetConfiguration", ID: &iAssetConfiguration, Members: &mAssetConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse_AssetConfiguration})
-var sGetJobResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetJobResponse_CreatedAt})
-var sGetJobResponse_Details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Details", ID: &iResponseDetails, Members: &mResponseDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse_Details})
-var sGetJobResponse_Errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Errors", ID: &i_ListOfJobError, Members: &m_ListOfJobError, Type: smithy.ShapeTypeList, Ext: &eGetJobResponse_Errors})
-var sGetJobResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetJobResponse_Id})
-var sGetJobResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_State, Type: smithy.ShapeTypeString, Ext: &eGetJobResponse_State})
-var sGetJobResponse_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &eGetJobResponse_Type})
-var sGetJobResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetJobResponse_UpdatedAt})
-var sGetReceivedDataGrantRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReceivedDataGrantRequest, Members: &mGetReceivedDataGrantRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetReceivedDataGrantRequest})
-var sGetReceivedDataGrantRequest_DataGrantArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataGrantArn", ID: &i_DataGrantArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetReceivedDataGrantRequest_DataGrantArn})
-var sGetReceivedDataGrantResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReceivedDataGrantResponse, Members: &mGetReceivedDataGrantResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetReceivedDataGrantResponse})
-var sGetReceivedDataGrantResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DataGrantName, Type: smithy.ShapeTypeString, Ext: &eGetReceivedDataGrantResponse_Name})
-var sGetReceivedDataGrantResponse_SenderPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SenderPrincipal", ID: &i_SenderPrincipal, Type: smithy.ShapeTypeString, Ext: &eGetReceivedDataGrantResponse_SenderPrincipal})
-var sGetReceivedDataGrantResponse_ReceiverPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReceiverPrincipal", ID: &i_ReceiverPrincipal, Type: smithy.ShapeTypeString, Ext: &eGetReceivedDataGrantResponse_ReceiverPrincipal})
-var sGetReceivedDataGrantResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DataGrantDescription, Type: smithy.ShapeTypeString, Ext: &eGetReceivedDataGrantResponse_Description})
-var sGetReceivedDataGrantResponse_AcceptanceState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptanceState", ID: &i_DataGrantAcceptanceState, Type: smithy.ShapeTypeString, Ext: &eGetReceivedDataGrantResponse_AcceptanceState})
-var sGetReceivedDataGrantResponse_AcceptedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetReceivedDataGrantResponse_AcceptedAt})
-var sGetReceivedDataGrantResponse_EndsAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndsAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetReceivedDataGrantResponse_EndsAt})
-var sGetReceivedDataGrantResponse_GrantDistributionScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantDistributionScope", ID: &i_GrantDistributionScope, Type: smithy.ShapeTypeString, Ext: &eGetReceivedDataGrantResponse_GrantDistributionScope})
-var sGetReceivedDataGrantResponse_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetReceivedDataGrantResponse_DataSetId})
-var sGetReceivedDataGrantResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetReceivedDataGrantResponse_Id})
-var sGetReceivedDataGrantResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetReceivedDataGrantResponse_Arn})
-var sGetReceivedDataGrantResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetReceivedDataGrantResponse_CreatedAt})
-var sGetReceivedDataGrantResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetReceivedDataGrantResponse_UpdatedAt})
-var sGetRevisionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevisionRequest, Members: &mGetRevisionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRevisionRequest})
-var sGetRevisionRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetRevisionRequest_DataSetId})
-var sGetRevisionRequest_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetRevisionRequest_RevisionId})
-var sGetRevisionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevisionResponse, Members: &mGetRevisionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRevisionResponse})
-var sGetRevisionResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetRevisionResponse_Arn})
-var sGetRevisionResponse_Comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Comment", ID: &i___stringMin0Max16384, Type: smithy.ShapeTypeString, Ext: &eGetRevisionResponse_Comment})
-var sGetRevisionResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRevisionResponse_CreatedAt})
-var sGetRevisionResponse_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetRevisionResponse_DataSetId})
-var sGetRevisionResponse_Finalized = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Finalized", ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetRevisionResponse_Finalized})
-var sGetRevisionResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetRevisionResponse_Id})
-var sGetRevisionResponse_SourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetRevisionResponse_SourceId})
-var sGetRevisionResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_MapOf__string, Members: &m_MapOf__string, Type: smithy.ShapeTypeMap, Ext: &eGetRevisionResponse_Tags})
-var sGetRevisionResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRevisionResponse_UpdatedAt})
-var sGetRevisionResponse_RevocationComment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevocationComment", ID: &i___stringMin10Max512, Type: smithy.ShapeTypeString, Ext: &eGetRevisionResponse_RevocationComment})
-var sGetRevisionResponse_Revoked = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revoked", ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetRevisionResponse_Revoked})
-var sGetRevisionResponse_RevokedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevokedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRevisionResponse_RevokedAt})
-var sListDataGrantsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataGrantsRequest, Members: &mListDataGrantsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataGrantsRequest})
-var sListDataGrantsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t47, Type: smithy.ShapeTypeInteger, Ext: &eListDataGrantsRequest_MaxResults})
-var sListDataGrantsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eListDataGrantsRequest_NextToken})
-var sListDataGrantsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataGrantsResponse, Members: &mListDataGrantsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataGrantsResponse})
-var sListDataGrantsResponse_DataGrantSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataGrantSummaries", ID: &i_ListOfDataGrantSummaryEntry, Members: &m_ListOfDataGrantSummaryEntry, Type: smithy.ShapeTypeList, Ext: &eListDataGrantsResponse_DataGrantSummaries})
-var sListDataGrantsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDataGrantsResponse_NextToken})
-var sListDataSetRevisionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSetRevisionsRequest, Members: &mListDataSetRevisionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataSetRevisionsRequest})
-var sListDataSetRevisionsRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListDataSetRevisionsRequest_DataSetId})
-var sListDataSetRevisionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t47, Type: smithy.ShapeTypeInteger, Ext: &eListDataSetRevisionsRequest_MaxResults})
-var sListDataSetRevisionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eListDataSetRevisionsRequest_NextToken})
-var sListDataSetRevisionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSetRevisionsResponse, Members: &mListDataSetRevisionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataSetRevisionsResponse})
-var sListDataSetRevisionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDataSetRevisionsResponse_NextToken})
-var sListDataSetRevisionsResponse_Revisions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revisions", ID: &i_ListOfRevisionEntry, Members: &m_ListOfRevisionEntry, Type: smithy.ShapeTypeList, Ext: &eListDataSetRevisionsResponse_Revisions})
-var sListDataSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSetsRequest, Members: &mListDataSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataSetsRequest})
-var sListDataSetsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t47, Type: smithy.ShapeTypeInteger, Ext: &eListDataSetsRequest_MaxResults})
-var sListDataSetsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eListDataSetsRequest_NextToken})
-var sListDataSetsRequest_Origin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Origin", ID: &i___string, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListDataSetsRequest_Origin})
-var sListDataSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataSetsResponse, Members: &mListDataSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataSetsResponse})
-var sListDataSetsResponse_DataSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSets", ID: &i_ListOfDataSetEntry, Members: &m_ListOfDataSetEntry, Type: smithy.ShapeTypeList, Ext: &eListDataSetsResponse_DataSets})
-var sListDataSetsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDataSetsResponse_NextToken})
-var sListEventActionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventActionsRequest, Members: &mListEventActionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEventActionsRequest})
-var sListEventActionsRequest_EventSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventSourceId", ID: &i___string, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eListEventActionsRequest_EventSourceId})
-var sListEventActionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t47, Type: smithy.ShapeTypeInteger, Ext: &eListEventActionsRequest_MaxResults})
-var sListEventActionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eListEventActionsRequest_NextToken})
-var sListEventActionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventActionsResponse, Members: &mListEventActionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEventActionsResponse})
-var sListEventActionsResponse_EventActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventActions", ID: &i_ListOfEventActionEntry, Members: &m_ListOfEventActionEntry, Type: smithy.ShapeTypeList, Ext: &eListEventActionsResponse_EventActions})
-var sListEventActionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEventActionsResponse_NextToken})
-var sListJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobsRequest, Members: &mListJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListJobsRequest})
-var sListJobsRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i___string, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eListJobsRequest_DataSetId})
-var sListJobsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t47, Type: smithy.ShapeTypeInteger, Ext: &eListJobsRequest_MaxResults})
-var sListJobsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eListJobsRequest_NextToken})
-var sListJobsRequest_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i___string, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListJobsRequest_RevisionId})
-var sListJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobsResponse, Members: &mListJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListJobsResponse})
-var sListJobsResponse_Jobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Jobs", ID: &i_ListOfJobEntry, Members: &m_ListOfJobEntry, Type: smithy.ShapeTypeList, Ext: &eListJobsResponse_Jobs})
-var sListJobsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListJobsResponse_NextToken})
-var sListReceivedDataGrantsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReceivedDataGrantsRequest, Members: &mListReceivedDataGrantsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListReceivedDataGrantsRequest})
-var sListReceivedDataGrantsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t47, Type: smithy.ShapeTypeInteger, Ext: &eListReceivedDataGrantsRequest_MaxResults})
-var sListReceivedDataGrantsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eListReceivedDataGrantsRequest_NextToken})
-var sListReceivedDataGrantsRequest_AcceptanceState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptanceState", ID: &i_AcceptanceStateFilterValues, Members: &m_AcceptanceStateFilterValues, Traits: &t53, Type: smithy.ShapeTypeList, Ext: &eListReceivedDataGrantsRequest_AcceptanceState})
-var sListReceivedDataGrantsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReceivedDataGrantsResponse, Members: &mListReceivedDataGrantsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListReceivedDataGrantsResponse})
-var sListReceivedDataGrantsResponse_DataGrantSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataGrantSummaries", ID: &i_ListOfReceivedDataGrantSummariesEntry, Members: &m_ListOfReceivedDataGrantSummariesEntry, Type: smithy.ShapeTypeList, Ext: &eListReceivedDataGrantsResponse_DataGrantSummaries})
-var sListReceivedDataGrantsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListReceivedDataGrantsResponse_NextToken})
-var sListRevisionAssetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRevisionAssetsRequest, Members: &mListRevisionAssetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRevisionAssetsRequest})
-var sListRevisionAssetsRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListRevisionAssetsRequest_DataSetId})
-var sListRevisionAssetsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t47, Type: smithy.ShapeTypeInteger, Ext: &eListRevisionAssetsRequest_MaxResults})
-var sListRevisionAssetsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eListRevisionAssetsRequest_NextToken})
-var sListRevisionAssetsRequest_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListRevisionAssetsRequest_RevisionId})
-var sListRevisionAssetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRevisionAssetsResponse, Members: &mListRevisionAssetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRevisionAssetsResponse})
-var sListRevisionAssetsResponse_Assets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Assets", ID: &i_ListOfAssetEntry, Members: &m_ListOfAssetEntry, Type: smithy.ShapeTypeList, Ext: &eListRevisionAssetsResponse_Assets})
-var sListRevisionAssetsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRevisionAssetsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i___string, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_MapOf__string, Members: &m_MapOf__string, Traits: &t54, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
-var sRevokeRevisionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeRevisionRequest, Members: &mRevokeRevisionRequest, Type: smithy.ShapeTypeStructure, Ext: &eRevokeRevisionRequest})
-var sRevokeRevisionRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eRevokeRevisionRequest_DataSetId})
-var sRevokeRevisionRequest_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eRevokeRevisionRequest_RevisionId})
-var sRevokeRevisionRequest_RevocationComment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevocationComment", ID: &i___stringMin10Max512, Type: smithy.ShapeTypeString, Ext: &eRevokeRevisionRequest_RevocationComment})
-var sRevokeRevisionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeRevisionResponse, Members: &mRevokeRevisionResponse, Type: smithy.ShapeTypeStructure, Ext: &eRevokeRevisionResponse})
-var sRevokeRevisionResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRevokeRevisionResponse_Arn})
-var sRevokeRevisionResponse_Comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Comment", ID: &i___stringMin0Max16384, Type: smithy.ShapeTypeString, Ext: &eRevokeRevisionResponse_Comment})
-var sRevokeRevisionResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eRevokeRevisionResponse_CreatedAt})
-var sRevokeRevisionResponse_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eRevokeRevisionResponse_DataSetId})
-var sRevokeRevisionResponse_Finalized = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Finalized", ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRevokeRevisionResponse_Finalized})
-var sRevokeRevisionResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eRevokeRevisionResponse_Id})
-var sRevokeRevisionResponse_SourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eRevokeRevisionResponse_SourceId})
-var sRevokeRevisionResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eRevokeRevisionResponse_UpdatedAt})
-var sRevokeRevisionResponse_RevocationComment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevocationComment", ID: &i___stringMin10Max512, Type: smithy.ShapeTypeString, Ext: &eRevokeRevisionResponse_RevocationComment})
-var sRevokeRevisionResponse_Revoked = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revoked", ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRevokeRevisionResponse_Revoked})
-var sRevokeRevisionResponse_RevokedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevokedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eRevokeRevisionResponse_RevokedAt})
-var sSendApiAssetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendApiAssetRequest, Members: &mSendApiAssetRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendApiAssetRequest})
-var sSendApiAssetRequest_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eSendApiAssetRequest_Body})
-var sSendApiAssetRequest_QueryStringParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStringParameters", ID: &i_MapOf__string, Members: &m_MapOf__string, Traits: &t56, Type: smithy.ShapeTypeMap, Ext: &eSendApiAssetRequest_QueryStringParameters})
-var sSendApiAssetRequest_AssetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetId", ID: &i___string, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eSendApiAssetRequest_AssetId})
-var sSendApiAssetRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eSendApiAssetRequest_DataSetId})
-var sSendApiAssetRequest_RequestHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestHeaders", ID: &i_MapOf__string, Members: &m_MapOf__string, Traits: &t59, Type: smithy.ShapeTypeMap, Ext: &eSendApiAssetRequest_RequestHeaders})
-var sSendApiAssetRequest_Method = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Method", ID: &i___string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eSendApiAssetRequest_Method})
-var sSendApiAssetRequest_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i___string, Traits: &t61, Type: smithy.ShapeTypeString, Ext: &eSendApiAssetRequest_Path})
-var sSendApiAssetRequest_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i___string, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eSendApiAssetRequest_RevisionId})
-var sSendApiAssetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendApiAssetResponse, Members: &mSendApiAssetResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendApiAssetResponse})
-var sSendApiAssetResponse_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i___string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eSendApiAssetResponse_Body})
-var sSendApiAssetResponse_ResponseHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseHeaders", ID: &i_MapOf__string, Members: &m_MapOf__string, Traits: &t63, Type: smithy.ShapeTypeMap, Ext: &eSendApiAssetResponse_ResponseHeaders})
-var sSendDataSetNotificationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendDataSetNotificationRequest, Members: &mSendDataSetNotificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendDataSetNotificationRequest})
-var sSendDataSetNotificationRequest_Scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scope", ID: &iScopeDetails, Members: &mScopeDetails, Type: smithy.ShapeTypeStructure, Ext: &eSendDataSetNotificationRequest_Scope})
-var sSendDataSetNotificationRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eSendDataSetNotificationRequest_ClientToken})
-var sSendDataSetNotificationRequest_Comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Comment", ID: &i___stringMin0Max4096, Type: smithy.ShapeTypeString, Ext: &eSendDataSetNotificationRequest_Comment})
-var sSendDataSetNotificationRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eSendDataSetNotificationRequest_DataSetId})
-var sSendDataSetNotificationRequest_Details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Details", ID: &iNotificationDetails, Members: &mNotificationDetails, Type: smithy.ShapeTypeStructure, Ext: &eSendDataSetNotificationRequest_Details})
-var sSendDataSetNotificationRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_NotificationType, Type: smithy.ShapeTypeString, Ext: &eSendDataSetNotificationRequest_Type})
-var sSendDataSetNotificationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendDataSetNotificationResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendDataSetNotificationResponse})
-var sStartJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartJobRequest, Members: &mStartJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartJobRequest})
-var sStartJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eStartJobRequest_JobId})
-var sStartJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartJobResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i___string, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_MapOf__string, Members: &m_MapOf__string, Traits: &t54, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i___string, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_ListOf__string, Members: &m_ListOf__string, Traits: &t64, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUpdateAssetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAssetRequest, Members: &mUpdateAssetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAssetRequest})
-var sUpdateAssetRequest_AssetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateAssetRequest_AssetId})
-var sUpdateAssetRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateAssetRequest_DataSetId})
-var sUpdateAssetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &eUpdateAssetRequest_Name})
-var sUpdateAssetRequest_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateAssetRequest_RevisionId})
-var sUpdateAssetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAssetResponse, Members: &mUpdateAssetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAssetResponse})
-var sUpdateAssetResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateAssetResponse_Arn})
-var sUpdateAssetResponse_AssetDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetDetails", ID: &iAssetDetails, Members: &mAssetDetails, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAssetResponse_AssetDetails})
-var sUpdateAssetResponse_AssetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetType", ID: &i_AssetType, Type: smithy.ShapeTypeString, Ext: &eUpdateAssetResponse_AssetType})
-var sUpdateAssetResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateAssetResponse_CreatedAt})
-var sUpdateAssetResponse_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eUpdateAssetResponse_DataSetId})
-var sUpdateAssetResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eUpdateAssetResponse_Id})
-var sUpdateAssetResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &eUpdateAssetResponse_Name})
-var sUpdateAssetResponse_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eUpdateAssetResponse_RevisionId})
-var sUpdateAssetResponse_SourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eUpdateAssetResponse_SourceId})
-var sUpdateAssetResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateAssetResponse_UpdatedAt})
-var sUpdateDataSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataSetRequest, Members: &mUpdateDataSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataSetRequest})
-var sUpdateDataSetRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateDataSetRequest_DataSetId})
-var sUpdateDataSetRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateDataSetRequest_Description})
-var sUpdateDataSetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eUpdateDataSetRequest_Name})
-var sUpdateDataSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataSetResponse, Members: &mUpdateDataSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataSetResponse})
-var sUpdateDataSetResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateDataSetResponse_Arn})
-var sUpdateDataSetResponse_AssetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetType", ID: &i_AssetType, Type: smithy.ShapeTypeString, Ext: &eUpdateDataSetResponse_AssetType})
-var sUpdateDataSetResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateDataSetResponse_CreatedAt})
-var sUpdateDataSetResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateDataSetResponse_Description})
-var sUpdateDataSetResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eUpdateDataSetResponse_Id})
-var sUpdateDataSetResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eUpdateDataSetResponse_Name})
-var sUpdateDataSetResponse_Origin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Origin", ID: &i_Origin, Type: smithy.ShapeTypeString, Ext: &eUpdateDataSetResponse_Origin})
-var sUpdateDataSetResponse_OriginDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginDetails", ID: &iOriginDetails, Members: &mOriginDetails, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataSetResponse_OriginDetails})
-var sUpdateDataSetResponse_SourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eUpdateDataSetResponse_SourceId})
-var sUpdateDataSetResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateDataSetResponse_UpdatedAt})
-var sUpdateEventActionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEventActionRequest, Members: &mUpdateEventActionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEventActionRequest})
-var sUpdateEventActionRequest_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEventActionRequest_Action})
-var sUpdateEventActionRequest_EventActionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventActionId", ID: &i___string, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateEventActionRequest_EventActionId})
-var sUpdateEventActionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEventActionResponse, Members: &mUpdateEventActionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEventActionResponse})
-var sUpdateEventActionResponse_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEventActionResponse_Action})
-var sUpdateEventActionResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateEventActionResponse_Arn})
-var sUpdateEventActionResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateEventActionResponse_CreatedAt})
-var sUpdateEventActionResponse_Event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Event", ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEventActionResponse_Event})
-var sUpdateEventActionResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eUpdateEventActionResponse_Id})
-var sUpdateEventActionResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateEventActionResponse_UpdatedAt})
-var sUpdateRevisionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRevisionRequest, Members: &mUpdateRevisionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRevisionRequest})
-var sUpdateRevisionRequest_Comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Comment", ID: &i___stringMin0Max16384, Type: smithy.ShapeTypeString, Ext: &eUpdateRevisionRequest_Comment})
-var sUpdateRevisionRequest_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateRevisionRequest_DataSetId})
-var sUpdateRevisionRequest_Finalized = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Finalized", ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateRevisionRequest_Finalized})
-var sUpdateRevisionRequest_RevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevisionId", ID: &i_Id, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateRevisionRequest_RevisionId})
-var sUpdateRevisionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRevisionResponse, Members: &mUpdateRevisionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRevisionResponse})
-var sUpdateRevisionResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateRevisionResponse_Arn})
-var sUpdateRevisionResponse_Comment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Comment", ID: &i___stringMin0Max16384, Type: smithy.ShapeTypeString, Ext: &eUpdateRevisionResponse_Comment})
-var sUpdateRevisionResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateRevisionResponse_CreatedAt})
-var sUpdateRevisionResponse_DataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSetId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eUpdateRevisionResponse_DataSetId})
-var sUpdateRevisionResponse_Finalized = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Finalized", ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateRevisionResponse_Finalized})
-var sUpdateRevisionResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eUpdateRevisionResponse_Id})
-var sUpdateRevisionResponse_SourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eUpdateRevisionResponse_SourceId})
-var sUpdateRevisionResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateRevisionResponse_UpdatedAt})
-var sUpdateRevisionResponse_RevocationComment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevocationComment", ID: &i___stringMin10Max512, Type: smithy.ShapeTypeString, Ext: &eUpdateRevisionResponse_RevocationComment})
-var sUpdateRevisionResponse_Revoked = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revoked", ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateRevisionResponse_Revoked})
-var sUpdateRevisionResponse_RevokedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RevokedAt", ID: &i_Timestamp, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateRevisionResponse_RevokedAt})
-
-var AcceptDataGrant = &sAcceptDataGrant
-
-var CancelJob = &sCancelJob
-
-var CreateDataGrant = &sCreateDataGrant
-
-var CreateDataSet = &sCreateDataSet
-
-var CreateEventAction = &sCreateEventAction
-
-var CreateJob = &sCreateJob
-
-var CreateRevision = &sCreateRevision
-
-var DeleteAsset = &sDeleteAsset
-
-var DeleteDataGrant = &sDeleteDataGrant
-
-var DeleteDataSet = &sDeleteDataSet
-
-var DeleteEventAction = &sDeleteEventAction
-
-var DeleteRevision = &sDeleteRevision
-
-var GetAsset = &sGetAsset
-
-var GetDataGrant = &sGetDataGrant
-
-var GetDataSet = &sGetDataSet
-
-var GetEventAction = &sGetEventAction
-
-var GetJob = &sGetJob
-
-var GetReceivedDataGrant = &sGetReceivedDataGrant
-
-var GetRevision = &sGetRevision
-
-var ListDataGrants = &sListDataGrants
-
-var ListDataSetRevisions = &sListDataSetRevisions
-
-var ListDataSets = &sListDataSets
-
-var ListEventActions = &sListEventActions
-
-var ListJobs = &sListJobs
-
-var ListReceivedDataGrants = &sListReceivedDataGrants
-
-var ListRevisionAssets = &sListRevisionAssets
-
-var ListTagsForResource = &sListTagsForResource
-
-var RevokeRevision = &sRevokeRevision
-
-var SendApiAsset = &sSendApiAsset
-
-var SendDataSetNotification = &sSendDataSetNotification
-
-var StartJob = &sStartJob
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateAsset = &sUpdateAsset
-
-var UpdateDataSet = &sUpdateDataSet
-
-var UpdateEventAction = &sUpdateEventAction
-
-var UpdateRevision = &sUpdateRevision
-
-var _DataExchange = &s_DataExchange
-
-var ___boolean = &s___boolean
-
-var ___double = &s___double
-
-var ___doubleMin0 = &s___doubleMin0
-
-var ___string = &s___string
-
-var ___stringMin0Max16384 = &s___stringMin0Max16384
-
-var ___stringMin0Max4096 = &s___stringMin0Max4096
-
-var ___stringMin10Max512 = &s___stringMin10Max512
-
-var ___stringMin24Max24PatternAZaZ094AZaZ092AZaZ093 = &s___stringMin24Max24PatternAZaZ094AZaZ092AZaZ093
-
-var _AcceptanceStateFilterValue = &s_AcceptanceStateFilterValue
-
-var _AcceptanceStateFilterValues = &s_AcceptanceStateFilterValues
-var _AcceptanceStateFilterValues_member = &s_AcceptanceStateFilterValues_member
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var Action = &sAction
-var Action_ExportRevisionToS3 = &sAction_ExportRevisionToS3
-
-var _ApiDescription = &s_ApiDescription
-
-var ApiGatewayApiAsset = &sApiGatewayApiAsset
-var ApiGatewayApiAsset_ApiDescription = &sApiGatewayApiAsset_ApiDescription
-var ApiGatewayApiAsset_ApiEndpoint = &sApiGatewayApiAsset_ApiEndpoint
-var ApiGatewayApiAsset_ApiId = &sApiGatewayApiAsset_ApiId
-var ApiGatewayApiAsset_ApiKey = &sApiGatewayApiAsset_ApiKey
-var ApiGatewayApiAsset_ApiName = &sApiGatewayApiAsset_ApiName
-var ApiGatewayApiAsset_ApiSpecificationDownloadUrl = &sApiGatewayApiAsset_ApiSpecificationDownloadUrl
-var ApiGatewayApiAsset_ApiSpecificationDownloadUrlExpiresAt = &sApiGatewayApiAsset_ApiSpecificationDownloadUrlExpiresAt
-var ApiGatewayApiAsset_ProtocolType = &sApiGatewayApiAsset_ProtocolType
-var ApiGatewayApiAsset_Stage = &sApiGatewayApiAsset_Stage
-
-var _Arn = &s_Arn
-
-var AssetConfiguration = &sAssetConfiguration
-var AssetConfiguration_Tags = &sAssetConfiguration_Tags
-
-var AssetDestinationEntry = &sAssetDestinationEntry
-var AssetDestinationEntry_AssetId = &sAssetDestinationEntry_AssetId
-var AssetDestinationEntry_Bucket = &sAssetDestinationEntry_Bucket
-var AssetDestinationEntry_Key = &sAssetDestinationEntry_Key
-
-var AssetDetails = &sAssetDetails
-var AssetDetails_S3SnapshotAsset = &sAssetDetails_S3SnapshotAsset
-var AssetDetails_RedshiftDataShareAsset = &sAssetDetails_RedshiftDataShareAsset
-var AssetDetails_ApiGatewayApiAsset = &sAssetDetails_ApiGatewayApiAsset
-var AssetDetails_S3DataAccessAsset = &sAssetDetails_S3DataAccessAsset
-var AssetDetails_LakeFormationDataPermissionAsset = &sAssetDetails_LakeFormationDataPermissionAsset
-
-var AssetEntry = &sAssetEntry
-var AssetEntry_Arn = &sAssetEntry_Arn
-var AssetEntry_AssetDetails = &sAssetEntry_AssetDetails
-var AssetEntry_AssetType = &sAssetEntry_AssetType
-var AssetEntry_CreatedAt = &sAssetEntry_CreatedAt
-var AssetEntry_DataSetId = &sAssetEntry_DataSetId
-var AssetEntry_Id = &sAssetEntry_Id
-var AssetEntry_Name = &sAssetEntry_Name
-var AssetEntry_RevisionId = &sAssetEntry_RevisionId
-var AssetEntry_SourceId = &sAssetEntry_SourceId
-var AssetEntry_UpdatedAt = &sAssetEntry_UpdatedAt
-
-var _AssetName = &s_AssetName
-
-var AssetSourceEntry = &sAssetSourceEntry
-var AssetSourceEntry_Bucket = &sAssetSourceEntry_Bucket
-var AssetSourceEntry_Key = &sAssetSourceEntry_Key
-
-var _AssetType = &s_AssetType
-
-var AutoExportRevisionDestinationEntry = &sAutoExportRevisionDestinationEntry
-var AutoExportRevisionDestinationEntry_Bucket = &sAutoExportRevisionDestinationEntry_Bucket
-var AutoExportRevisionDestinationEntry_KeyPattern = &sAutoExportRevisionDestinationEntry_KeyPattern
-
-var AutoExportRevisionToS3RequestDetails = &sAutoExportRevisionToS3RequestDetails
-var AutoExportRevisionToS3RequestDetails_Encryption = &sAutoExportRevisionToS3RequestDetails_Encryption
-var AutoExportRevisionToS3RequestDetails_RevisionDestination = &sAutoExportRevisionToS3RequestDetails_RevisionDestination
-
-var _AwsAccountId = &s_AwsAccountId
-
-var _ClientToken = &s_ClientToken
-
-var _Code = &s_Code
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-var ConflictException_ResourceId = &sConflictException_ResourceId
-var ConflictException_ResourceType = &sConflictException_ResourceType
-
-var CreateS3DataAccessFromS3BucketRequestDetails = &sCreateS3DataAccessFromS3BucketRequestDetails
-var CreateS3DataAccessFromS3BucketRequestDetails_AssetSource = &sCreateS3DataAccessFromS3BucketRequestDetails_AssetSource
-var CreateS3DataAccessFromS3BucketRequestDetails_DataSetId = &sCreateS3DataAccessFromS3BucketRequestDetails_DataSetId
-var CreateS3DataAccessFromS3BucketRequestDetails_RevisionId = &sCreateS3DataAccessFromS3BucketRequestDetails_RevisionId
-
-var CreateS3DataAccessFromS3BucketResponseDetails = &sCreateS3DataAccessFromS3BucketResponseDetails
-var CreateS3DataAccessFromS3BucketResponseDetails_AssetSource = &sCreateS3DataAccessFromS3BucketResponseDetails_AssetSource
-var CreateS3DataAccessFromS3BucketResponseDetails_DataSetId = &sCreateS3DataAccessFromS3BucketResponseDetails_DataSetId
-var CreateS3DataAccessFromS3BucketResponseDetails_RevisionId = &sCreateS3DataAccessFromS3BucketResponseDetails_RevisionId
-
-var DatabaseLFTagPolicy = &sDatabaseLFTagPolicy
-var DatabaseLFTagPolicy_Expression = &sDatabaseLFTagPolicy_Expression
-
-var DatabaseLFTagPolicyAndPermissions = &sDatabaseLFTagPolicyAndPermissions
-var DatabaseLFTagPolicyAndPermissions_Expression = &sDatabaseLFTagPolicyAndPermissions_Expression
-var DatabaseLFTagPolicyAndPermissions_Permissions = &sDatabaseLFTagPolicyAndPermissions_Permissions
-
-var _DatabaseLFTagPolicyPermission = &s_DatabaseLFTagPolicyPermission
-
-var _DataGrantAcceptanceState = &s_DataGrantAcceptanceState
-
-var _DataGrantArn = &s_DataGrantArn
-
-var _DataGrantDescription = &s_DataGrantDescription
-
-var _DataGrantId = &s_DataGrantId
-
-var _DataGrantName = &s_DataGrantName
-
-var DataGrantSummaryEntry = &sDataGrantSummaryEntry
-var DataGrantSummaryEntry_Name = &sDataGrantSummaryEntry_Name
-var DataGrantSummaryEntry_SenderPrincipal = &sDataGrantSummaryEntry_SenderPrincipal
-var DataGrantSummaryEntry_ReceiverPrincipal = &sDataGrantSummaryEntry_ReceiverPrincipal
-var DataGrantSummaryEntry_AcceptanceState = &sDataGrantSummaryEntry_AcceptanceState
-var DataGrantSummaryEntry_AcceptedAt = &sDataGrantSummaryEntry_AcceptedAt
-var DataGrantSummaryEntry_EndsAt = &sDataGrantSummaryEntry_EndsAt
-var DataGrantSummaryEntry_DataSetId = &sDataGrantSummaryEntry_DataSetId
-var DataGrantSummaryEntry_SourceDataSetId = &sDataGrantSummaryEntry_SourceDataSetId
-var DataGrantSummaryEntry_Id = &sDataGrantSummaryEntry_Id
-var DataGrantSummaryEntry_Arn = &sDataGrantSummaryEntry_Arn
-var DataGrantSummaryEntry_CreatedAt = &sDataGrantSummaryEntry_CreatedAt
-var DataGrantSummaryEntry_UpdatedAt = &sDataGrantSummaryEntry_UpdatedAt
-
-var DataSetEntry = &sDataSetEntry
-var DataSetEntry_Arn = &sDataSetEntry_Arn
-var DataSetEntry_AssetType = &sDataSetEntry_AssetType
-var DataSetEntry_CreatedAt = &sDataSetEntry_CreatedAt
-var DataSetEntry_Description = &sDataSetEntry_Description
-var DataSetEntry_Id = &sDataSetEntry_Id
-var DataSetEntry_Name = &sDataSetEntry_Name
-var DataSetEntry_Origin = &sDataSetEntry_Origin
-var DataSetEntry_OriginDetails = &sDataSetEntry_OriginDetails
-var DataSetEntry_SourceId = &sDataSetEntry_SourceId
-var DataSetEntry_UpdatedAt = &sDataSetEntry_UpdatedAt
-
-var DataUpdateRequestDetails = &sDataUpdateRequestDetails
-var DataUpdateRequestDetails_DataUpdatedAt = &sDataUpdateRequestDetails_DataUpdatedAt
-
-var DeprecationRequestDetails = &sDeprecationRequestDetails
-var DeprecationRequestDetails_DeprecationAt = &sDeprecationRequestDetails_DeprecationAt
-
-var _Description = &s_Description
-
-var Details = &sDetails
-var Details_ImportAssetFromSignedUrlJobErrorDetails = &sDetails_ImportAssetFromSignedUrlJobErrorDetails
-var Details_ImportAssetsFromS3JobErrorDetails = &sDetails_ImportAssetsFromS3JobErrorDetails
-
-var Event = &sEvent
-var Event_RevisionPublished = &sEvent_RevisionPublished
-
-var EventActionEntry = &sEventActionEntry
-var EventActionEntry_Action = &sEventActionEntry_Action
-var EventActionEntry_Arn = &sEventActionEntry_Arn
-var EventActionEntry_CreatedAt = &sEventActionEntry_CreatedAt
-var EventActionEntry_Event = &sEventActionEntry_Event
-var EventActionEntry_Id = &sEventActionEntry_Id
-var EventActionEntry_UpdatedAt = &sEventActionEntry_UpdatedAt
-
-var _ExceptionCause = &s_ExceptionCause
-
-var ExportAssetsToS3RequestDetails = &sExportAssetsToS3RequestDetails
-var ExportAssetsToS3RequestDetails_AssetDestinations = &sExportAssetsToS3RequestDetails_AssetDestinations
-var ExportAssetsToS3RequestDetails_DataSetId = &sExportAssetsToS3RequestDetails_DataSetId
-var ExportAssetsToS3RequestDetails_Encryption = &sExportAssetsToS3RequestDetails_Encryption
-var ExportAssetsToS3RequestDetails_RevisionId = &sExportAssetsToS3RequestDetails_RevisionId
-
-var ExportAssetsToS3ResponseDetails = &sExportAssetsToS3ResponseDetails
-var ExportAssetsToS3ResponseDetails_AssetDestinations = &sExportAssetsToS3ResponseDetails_AssetDestinations
-var ExportAssetsToS3ResponseDetails_DataSetId = &sExportAssetsToS3ResponseDetails_DataSetId
-var ExportAssetsToS3ResponseDetails_Encryption = &sExportAssetsToS3ResponseDetails_Encryption
-var ExportAssetsToS3ResponseDetails_RevisionId = &sExportAssetsToS3ResponseDetails_RevisionId
-
-var ExportAssetToSignedUrlRequestDetails = &sExportAssetToSignedUrlRequestDetails
-var ExportAssetToSignedUrlRequestDetails_AssetId = &sExportAssetToSignedUrlRequestDetails_AssetId
-var ExportAssetToSignedUrlRequestDetails_DataSetId = &sExportAssetToSignedUrlRequestDetails_DataSetId
-var ExportAssetToSignedUrlRequestDetails_RevisionId = &sExportAssetToSignedUrlRequestDetails_RevisionId
-
-var ExportAssetToSignedUrlResponseDetails = &sExportAssetToSignedUrlResponseDetails
-var ExportAssetToSignedUrlResponseDetails_AssetId = &sExportAssetToSignedUrlResponseDetails_AssetId
-var ExportAssetToSignedUrlResponseDetails_DataSetId = &sExportAssetToSignedUrlResponseDetails_DataSetId
-var ExportAssetToSignedUrlResponseDetails_RevisionId = &sExportAssetToSignedUrlResponseDetails_RevisionId
-var ExportAssetToSignedUrlResponseDetails_SignedUrl = &sExportAssetToSignedUrlResponseDetails_SignedUrl
-var ExportAssetToSignedUrlResponseDetails_SignedUrlExpiresAt = &sExportAssetToSignedUrlResponseDetails_SignedUrlExpiresAt
-
-var ExportRevisionsToS3RequestDetails = &sExportRevisionsToS3RequestDetails
-var ExportRevisionsToS3RequestDetails_DataSetId = &sExportRevisionsToS3RequestDetails_DataSetId
-var ExportRevisionsToS3RequestDetails_Encryption = &sExportRevisionsToS3RequestDetails_Encryption
-var ExportRevisionsToS3RequestDetails_RevisionDestinations = &sExportRevisionsToS3RequestDetails_RevisionDestinations
-
-var ExportRevisionsToS3ResponseDetails = &sExportRevisionsToS3ResponseDetails
-var ExportRevisionsToS3ResponseDetails_DataSetId = &sExportRevisionsToS3ResponseDetails_DataSetId
-var ExportRevisionsToS3ResponseDetails_Encryption = &sExportRevisionsToS3ResponseDetails_Encryption
-var ExportRevisionsToS3ResponseDetails_RevisionDestinations = &sExportRevisionsToS3ResponseDetails_RevisionDestinations
-var ExportRevisionsToS3ResponseDetails_EventActionArn = &sExportRevisionsToS3ResponseDetails_EventActionArn
-
-var ExportServerSideEncryption = &sExportServerSideEncryption
-var ExportServerSideEncryption_KmsKeyArn = &sExportServerSideEncryption_KmsKeyArn
-var ExportServerSideEncryption_Type = &sExportServerSideEncryption_Type
-
-var _GrantDistributionScope = &s_GrantDistributionScope
-
-var _Id = &s_Id
-
-var ImportAssetFromApiGatewayApiRequestDetails = &sImportAssetFromApiGatewayApiRequestDetails
-var ImportAssetFromApiGatewayApiRequestDetails_ApiDescription = &sImportAssetFromApiGatewayApiRequestDetails_ApiDescription
-var ImportAssetFromApiGatewayApiRequestDetails_ApiId = &sImportAssetFromApiGatewayApiRequestDetails_ApiId
-var ImportAssetFromApiGatewayApiRequestDetails_ApiKey = &sImportAssetFromApiGatewayApiRequestDetails_ApiKey
-var ImportAssetFromApiGatewayApiRequestDetails_ApiName = &sImportAssetFromApiGatewayApiRequestDetails_ApiName
-var ImportAssetFromApiGatewayApiRequestDetails_ApiSpecificationMd5Hash = &sImportAssetFromApiGatewayApiRequestDetails_ApiSpecificationMd5Hash
-var ImportAssetFromApiGatewayApiRequestDetails_DataSetId = &sImportAssetFromApiGatewayApiRequestDetails_DataSetId
-var ImportAssetFromApiGatewayApiRequestDetails_ProtocolType = &sImportAssetFromApiGatewayApiRequestDetails_ProtocolType
-var ImportAssetFromApiGatewayApiRequestDetails_RevisionId = &sImportAssetFromApiGatewayApiRequestDetails_RevisionId
-var ImportAssetFromApiGatewayApiRequestDetails_Stage = &sImportAssetFromApiGatewayApiRequestDetails_Stage
-
-var ImportAssetFromApiGatewayApiResponseDetails = &sImportAssetFromApiGatewayApiResponseDetails
-var ImportAssetFromApiGatewayApiResponseDetails_ApiDescription = &sImportAssetFromApiGatewayApiResponseDetails_ApiDescription
-var ImportAssetFromApiGatewayApiResponseDetails_ApiId = &sImportAssetFromApiGatewayApiResponseDetails_ApiId
-var ImportAssetFromApiGatewayApiResponseDetails_ApiKey = &sImportAssetFromApiGatewayApiResponseDetails_ApiKey
-var ImportAssetFromApiGatewayApiResponseDetails_ApiName = &sImportAssetFromApiGatewayApiResponseDetails_ApiName
-var ImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationMd5Hash = &sImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationMd5Hash
-var ImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationUploadUrl = &sImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationUploadUrl
-var ImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationUploadUrlExpiresAt = &sImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationUploadUrlExpiresAt
-var ImportAssetFromApiGatewayApiResponseDetails_DataSetId = &sImportAssetFromApiGatewayApiResponseDetails_DataSetId
-var ImportAssetFromApiGatewayApiResponseDetails_ProtocolType = &sImportAssetFromApiGatewayApiResponseDetails_ProtocolType
-var ImportAssetFromApiGatewayApiResponseDetails_RevisionId = &sImportAssetFromApiGatewayApiResponseDetails_RevisionId
-var ImportAssetFromApiGatewayApiResponseDetails_Stage = &sImportAssetFromApiGatewayApiResponseDetails_Stage
-
-var ImportAssetFromSignedUrlJobErrorDetails = &sImportAssetFromSignedUrlJobErrorDetails
-var ImportAssetFromSignedUrlJobErrorDetails_AssetName = &sImportAssetFromSignedUrlJobErrorDetails_AssetName
-
-var ImportAssetFromSignedUrlRequestDetails = &sImportAssetFromSignedUrlRequestDetails
-var ImportAssetFromSignedUrlRequestDetails_AssetName = &sImportAssetFromSignedUrlRequestDetails_AssetName
-var ImportAssetFromSignedUrlRequestDetails_DataSetId = &sImportAssetFromSignedUrlRequestDetails_DataSetId
-var ImportAssetFromSignedUrlRequestDetails_Md5Hash = &sImportAssetFromSignedUrlRequestDetails_Md5Hash
-var ImportAssetFromSignedUrlRequestDetails_RevisionId = &sImportAssetFromSignedUrlRequestDetails_RevisionId
-
-var ImportAssetFromSignedUrlResponseDetails = &sImportAssetFromSignedUrlResponseDetails
-var ImportAssetFromSignedUrlResponseDetails_AssetName = &sImportAssetFromSignedUrlResponseDetails_AssetName
-var ImportAssetFromSignedUrlResponseDetails_DataSetId = &sImportAssetFromSignedUrlResponseDetails_DataSetId
-var ImportAssetFromSignedUrlResponseDetails_Md5Hash = &sImportAssetFromSignedUrlResponseDetails_Md5Hash
-var ImportAssetFromSignedUrlResponseDetails_RevisionId = &sImportAssetFromSignedUrlResponseDetails_RevisionId
-var ImportAssetFromSignedUrlResponseDetails_SignedUrl = &sImportAssetFromSignedUrlResponseDetails_SignedUrl
-var ImportAssetFromSignedUrlResponseDetails_SignedUrlExpiresAt = &sImportAssetFromSignedUrlResponseDetails_SignedUrlExpiresAt
-
-var ImportAssetsFromLakeFormationTagPolicyRequestDetails = &sImportAssetsFromLakeFormationTagPolicyRequestDetails
-var ImportAssetsFromLakeFormationTagPolicyRequestDetails_CatalogId = &sImportAssetsFromLakeFormationTagPolicyRequestDetails_CatalogId
-var ImportAssetsFromLakeFormationTagPolicyRequestDetails_Database = &sImportAssetsFromLakeFormationTagPolicyRequestDetails_Database
-var ImportAssetsFromLakeFormationTagPolicyRequestDetails_Table = &sImportAssetsFromLakeFormationTagPolicyRequestDetails_Table
-var ImportAssetsFromLakeFormationTagPolicyRequestDetails_RoleArn = &sImportAssetsFromLakeFormationTagPolicyRequestDetails_RoleArn
-var ImportAssetsFromLakeFormationTagPolicyRequestDetails_DataSetId = &sImportAssetsFromLakeFormationTagPolicyRequestDetails_DataSetId
-var ImportAssetsFromLakeFormationTagPolicyRequestDetails_RevisionId = &sImportAssetsFromLakeFormationTagPolicyRequestDetails_RevisionId
-
-var ImportAssetsFromLakeFormationTagPolicyResponseDetails = &sImportAssetsFromLakeFormationTagPolicyResponseDetails
-var ImportAssetsFromLakeFormationTagPolicyResponseDetails_CatalogId = &sImportAssetsFromLakeFormationTagPolicyResponseDetails_CatalogId
-var ImportAssetsFromLakeFormationTagPolicyResponseDetails_Database = &sImportAssetsFromLakeFormationTagPolicyResponseDetails_Database
-var ImportAssetsFromLakeFormationTagPolicyResponseDetails_Table = &sImportAssetsFromLakeFormationTagPolicyResponseDetails_Table
-var ImportAssetsFromLakeFormationTagPolicyResponseDetails_RoleArn = &sImportAssetsFromLakeFormationTagPolicyResponseDetails_RoleArn
-var ImportAssetsFromLakeFormationTagPolicyResponseDetails_DataSetId = &sImportAssetsFromLakeFormationTagPolicyResponseDetails_DataSetId
-var ImportAssetsFromLakeFormationTagPolicyResponseDetails_RevisionId = &sImportAssetsFromLakeFormationTagPolicyResponseDetails_RevisionId
-
-var ImportAssetsFromRedshiftDataSharesRequestDetails = &sImportAssetsFromRedshiftDataSharesRequestDetails
-var ImportAssetsFromRedshiftDataSharesRequestDetails_AssetSources = &sImportAssetsFromRedshiftDataSharesRequestDetails_AssetSources
-var ImportAssetsFromRedshiftDataSharesRequestDetails_DataSetId = &sImportAssetsFromRedshiftDataSharesRequestDetails_DataSetId
-var ImportAssetsFromRedshiftDataSharesRequestDetails_RevisionId = &sImportAssetsFromRedshiftDataSharesRequestDetails_RevisionId
-
-var ImportAssetsFromRedshiftDataSharesResponseDetails = &sImportAssetsFromRedshiftDataSharesResponseDetails
-var ImportAssetsFromRedshiftDataSharesResponseDetails_AssetSources = &sImportAssetsFromRedshiftDataSharesResponseDetails_AssetSources
-var ImportAssetsFromRedshiftDataSharesResponseDetails_DataSetId = &sImportAssetsFromRedshiftDataSharesResponseDetails_DataSetId
-var ImportAssetsFromRedshiftDataSharesResponseDetails_RevisionId = &sImportAssetsFromRedshiftDataSharesResponseDetails_RevisionId
-
-var ImportAssetsFromS3RequestDetails = &sImportAssetsFromS3RequestDetails
-var ImportAssetsFromS3RequestDetails_AssetSources = &sImportAssetsFromS3RequestDetails_AssetSources
-var ImportAssetsFromS3RequestDetails_DataSetId = &sImportAssetsFromS3RequestDetails_DataSetId
-var ImportAssetsFromS3RequestDetails_RevisionId = &sImportAssetsFromS3RequestDetails_RevisionId
-
-var ImportAssetsFromS3ResponseDetails = &sImportAssetsFromS3ResponseDetails
-var ImportAssetsFromS3ResponseDetails_AssetSources = &sImportAssetsFromS3ResponseDetails_AssetSources
-var ImportAssetsFromS3ResponseDetails_DataSetId = &sImportAssetsFromS3ResponseDetails_DataSetId
-var ImportAssetsFromS3ResponseDetails_RevisionId = &sImportAssetsFromS3ResponseDetails_RevisionId
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var JobEntry = &sJobEntry
-var JobEntry_Arn = &sJobEntry_Arn
-var JobEntry_AssetConfiguration = &sJobEntry_AssetConfiguration
-var JobEntry_CreatedAt = &sJobEntry_CreatedAt
-var JobEntry_Details = &sJobEntry_Details
-var JobEntry_Errors = &sJobEntry_Errors
-var JobEntry_Id = &sJobEntry_Id
-var JobEntry_State = &sJobEntry_State
-var JobEntry_Type = &sJobEntry_Type
-var JobEntry_UpdatedAt = &sJobEntry_UpdatedAt
-
-var JobError = &sJobError
-var JobError_Code = &sJobError_Code
-var JobError_Details = &sJobError_Details
-var JobError_LimitName = &sJobError_LimitName
-var JobError_LimitValue = &sJobError_LimitValue
-var JobError_Message = &sJobError_Message
-var JobError_ResourceId = &sJobError_ResourceId
-var JobError_ResourceType = &sJobError_ResourceType
-
-var _JobErrorLimitName = &s_JobErrorLimitName
-
-var _JobErrorResourceTypes = &s_JobErrorResourceTypes
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var KmsKeyToGrant = &sKmsKeyToGrant
-var KmsKeyToGrant_KmsKeyArn = &sKmsKeyToGrant_KmsKeyArn
-
-var LakeFormationDataPermissionAsset = &sLakeFormationDataPermissionAsset
-var LakeFormationDataPermissionAsset_LakeFormationDataPermissionDetails = &sLakeFormationDataPermissionAsset_LakeFormationDataPermissionDetails
-var LakeFormationDataPermissionAsset_LakeFormationDataPermissionType = &sLakeFormationDataPermissionAsset_LakeFormationDataPermissionType
-var LakeFormationDataPermissionAsset_Permissions = &sLakeFormationDataPermissionAsset_Permissions
-var LakeFormationDataPermissionAsset_RoleArn = &sLakeFormationDataPermissionAsset_RoleArn
-
-var LakeFormationDataPermissionDetails = &sLakeFormationDataPermissionDetails
-var LakeFormationDataPermissionDetails_LFTagPolicy = &sLakeFormationDataPermissionDetails_LFTagPolicy
-
-var _LakeFormationDataPermissionType = &s_LakeFormationDataPermissionType
-
-var LakeFormationTagPolicyDetails = &sLakeFormationTagPolicyDetails
-var LakeFormationTagPolicyDetails_Database = &sLakeFormationTagPolicyDetails_Database
-var LakeFormationTagPolicyDetails_Table = &sLakeFormationTagPolicyDetails_Table
-
-var _LFPermission = &s_LFPermission
-
-var LFResourceDetails = &sLFResourceDetails
-var LFResourceDetails_Database = &sLFResourceDetails_Database
-var LFResourceDetails_Table = &sLFResourceDetails_Table
-
-var _LFResourceType = &s_LFResourceType
-
-var LFTag = &sLFTag
-var LFTag_TagKey = &sLFTag_TagKey
-var LFTag_TagValues = &sLFTag_TagValues
-
-var LFTagPolicyDetails = &sLFTagPolicyDetails
-var LFTagPolicyDetails_CatalogId = &sLFTagPolicyDetails_CatalogId
-var LFTagPolicyDetails_ResourceType = &sLFTagPolicyDetails_ResourceType
-var LFTagPolicyDetails_ResourceDetails = &sLFTagPolicyDetails_ResourceDetails
-
-var _LimitName = &s_LimitName
-
-var _ListOf__string = &s_ListOf__string
-var _ListOf__string_member = &s_ListOf__string_member
-
-var _ListOfAssetDestinationEntry = &s_ListOfAssetDestinationEntry
-var _ListOfAssetDestinationEntry_member = &s_ListOfAssetDestinationEntry_member
-
-var _ListOfAssetEntry = &s_ListOfAssetEntry
-var _ListOfAssetEntry_member = &s_ListOfAssetEntry_member
-
-var _ListOfAssetSourceEntry = &s_ListOfAssetSourceEntry
-var _ListOfAssetSourceEntry_member = &s_ListOfAssetSourceEntry_member
-
-var _ListOfDatabaseLFTagPolicyPermissions = &s_ListOfDatabaseLFTagPolicyPermissions
-var _ListOfDatabaseLFTagPolicyPermissions_member = &s_ListOfDatabaseLFTagPolicyPermissions_member
-
-var _ListOfDataGrantSummaryEntry = &s_ListOfDataGrantSummaryEntry
-var _ListOfDataGrantSummaryEntry_member = &s_ListOfDataGrantSummaryEntry_member
-
-var _ListOfDataSetEntry = &s_ListOfDataSetEntry
-var _ListOfDataSetEntry_member = &s_ListOfDataSetEntry_member
-
-var _ListOfEventActionEntry = &s_ListOfEventActionEntry
-var _ListOfEventActionEntry_member = &s_ListOfEventActionEntry_member
-
-var _ListOfJobEntry = &s_ListOfJobEntry
-var _ListOfJobEntry_member = &s_ListOfJobEntry_member
-
-var _ListOfJobError = &s_ListOfJobError
-var _ListOfJobError_member = &s_ListOfJobError_member
-
-var _ListOfKmsKeysToGrant = &s_ListOfKmsKeysToGrant
-var _ListOfKmsKeysToGrant_member = &s_ListOfKmsKeysToGrant_member
-
-var _ListOfLakeFormationTagPolicies = &s_ListOfLakeFormationTagPolicies
-var _ListOfLakeFormationTagPolicies_member = &s_ListOfLakeFormationTagPolicies_member
-
-var _ListOfLFPermissions = &s_ListOfLFPermissions
-var _ListOfLFPermissions_member = &s_ListOfLFPermissions_member
-
-var _ListOfLFTags = &s_ListOfLFTags
-var _ListOfLFTags_member = &s_ListOfLFTags_member
-
-var _ListOfLFTagValues = &s_ListOfLFTagValues
-var _ListOfLFTagValues_member = &s_ListOfLFTagValues_member
-
-var _ListOfReceivedDataGrantSummariesEntry = &s_ListOfReceivedDataGrantSummariesEntry
-var _ListOfReceivedDataGrantSummariesEntry_member = &s_ListOfReceivedDataGrantSummariesEntry_member
-
-var _ListOfRedshiftDataShareAssetSourceEntry = &s_ListOfRedshiftDataShareAssetSourceEntry
-var _ListOfRedshiftDataShareAssetSourceEntry_member = &s_ListOfRedshiftDataShareAssetSourceEntry_member
-
-var _ListOfRedshiftDataShares = &s_ListOfRedshiftDataShares
-var _ListOfRedshiftDataShares_member = &s_ListOfRedshiftDataShares_member
-
-var _ListOfRevisionDestinationEntry = &s_ListOfRevisionDestinationEntry
-var _ListOfRevisionDestinationEntry_member = &s_ListOfRevisionDestinationEntry_member
-
-var _ListOfRevisionEntry = &s_ListOfRevisionEntry
-var _ListOfRevisionEntry_member = &s_ListOfRevisionEntry_member
-
-var _ListOfS3DataAccesses = &s_ListOfS3DataAccesses
-var _ListOfS3DataAccesses_member = &s_ListOfS3DataAccesses_member
-
-var _ListOfSchemaChangeDetails = &s_ListOfSchemaChangeDetails
-var _ListOfSchemaChangeDetails_member = &s_ListOfSchemaChangeDetails_member
-
-var _ListOfTableTagPolicyLFPermissions = &s_ListOfTableTagPolicyLFPermissions
-var _ListOfTableTagPolicyLFPermissions_member = &s_ListOfTableTagPolicyLFPermissions_member
-
-var _ListOfTag = &s_ListOfTag
-var _ListOfTag_member = &s_ListOfTag_member
-
-var _MapOf__string = &s_MapOf__string
-var _MapOf__string_key = &s_MapOf__string_key
-var _MapOf__string_value = &s_MapOf__string_value
-
-var _MaxResults = &s_MaxResults
-
-var _Name = &s_Name
-
-var _NextToken = &s_NextToken
-
-var NotificationDetails = &sNotificationDetails
-var NotificationDetails_DataUpdate = &sNotificationDetails_DataUpdate
-var NotificationDetails_Deprecation = &sNotificationDetails_Deprecation
-var NotificationDetails_SchemaChange = &sNotificationDetails_SchemaChange
-
-var _NotificationType = &s_NotificationType
-
-var _Origin = &s_Origin
-
-var OriginDetails = &sOriginDetails
-var OriginDetails_ProductId = &sOriginDetails_ProductId
-var OriginDetails_DataGrantId = &sOriginDetails_DataGrantId
-
-var _ProtocolType = &s_ProtocolType
-
-var ReceivedDataGrantSummariesEntry = &sReceivedDataGrantSummariesEntry
-var ReceivedDataGrantSummariesEntry_Name = &sReceivedDataGrantSummariesEntry_Name
-var ReceivedDataGrantSummariesEntry_SenderPrincipal = &sReceivedDataGrantSummariesEntry_SenderPrincipal
-var ReceivedDataGrantSummariesEntry_ReceiverPrincipal = &sReceivedDataGrantSummariesEntry_ReceiverPrincipal
-var ReceivedDataGrantSummariesEntry_AcceptanceState = &sReceivedDataGrantSummariesEntry_AcceptanceState
-var ReceivedDataGrantSummariesEntry_AcceptedAt = &sReceivedDataGrantSummariesEntry_AcceptedAt
-var ReceivedDataGrantSummariesEntry_EndsAt = &sReceivedDataGrantSummariesEntry_EndsAt
-var ReceivedDataGrantSummariesEntry_DataSetId = &sReceivedDataGrantSummariesEntry_DataSetId
-var ReceivedDataGrantSummariesEntry_Id = &sReceivedDataGrantSummariesEntry_Id
-var ReceivedDataGrantSummariesEntry_Arn = &sReceivedDataGrantSummariesEntry_Arn
-var ReceivedDataGrantSummariesEntry_CreatedAt = &sReceivedDataGrantSummariesEntry_CreatedAt
-var ReceivedDataGrantSummariesEntry_UpdatedAt = &sReceivedDataGrantSummariesEntry_UpdatedAt
-
-var _ReceiverPrincipal = &s_ReceiverPrincipal
-
-var RedshiftDataShareAsset = &sRedshiftDataShareAsset
-var RedshiftDataShareAsset_Arn = &sRedshiftDataShareAsset_Arn
-
-var RedshiftDataShareAssetSourceEntry = &sRedshiftDataShareAssetSourceEntry
-var RedshiftDataShareAssetSourceEntry_DataShareArn = &sRedshiftDataShareAssetSourceEntry_DataShareArn
-
-var RedshiftDataShareDetails = &sRedshiftDataShareDetails
-var RedshiftDataShareDetails_Arn = &sRedshiftDataShareDetails_Arn
-var RedshiftDataShareDetails_Database = &sRedshiftDataShareDetails_Database
-var RedshiftDataShareDetails_Function = &sRedshiftDataShareDetails_Function
-var RedshiftDataShareDetails_Table = &sRedshiftDataShareDetails_Table
-var RedshiftDataShareDetails_Schema = &sRedshiftDataShareDetails_Schema
-var RedshiftDataShareDetails_View = &sRedshiftDataShareDetails_View
-
-var RequestDetails = &sRequestDetails
-var RequestDetails_ExportAssetToSignedUrl = &sRequestDetails_ExportAssetToSignedUrl
-var RequestDetails_ExportAssetsToS3 = &sRequestDetails_ExportAssetsToS3
-var RequestDetails_ExportRevisionsToS3 = &sRequestDetails_ExportRevisionsToS3
-var RequestDetails_ImportAssetFromSignedUrl = &sRequestDetails_ImportAssetFromSignedUrl
-var RequestDetails_ImportAssetsFromS3 = &sRequestDetails_ImportAssetsFromS3
-var RequestDetails_ImportAssetsFromRedshiftDataShares = &sRequestDetails_ImportAssetsFromRedshiftDataShares
-var RequestDetails_ImportAssetFromApiGatewayApi = &sRequestDetails_ImportAssetFromApiGatewayApi
-var RequestDetails_CreateS3DataAccessFromS3Bucket = &sRequestDetails_CreateS3DataAccessFromS3Bucket
-var RequestDetails_ImportAssetsFromLakeFormationTagPolicy = &sRequestDetails_ImportAssetsFromLakeFormationTagPolicy
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_ResourceId = &sResourceNotFoundException_ResourceId
-var ResourceNotFoundException_ResourceType = &sResourceNotFoundException_ResourceType
-
-var _ResourceType = &s_ResourceType
-
-var ResponseDetails = &sResponseDetails
-var ResponseDetails_ExportAssetToSignedUrl = &sResponseDetails_ExportAssetToSignedUrl
-var ResponseDetails_ExportAssetsToS3 = &sResponseDetails_ExportAssetsToS3
-var ResponseDetails_ExportRevisionsToS3 = &sResponseDetails_ExportRevisionsToS3
-var ResponseDetails_ImportAssetFromSignedUrl = &sResponseDetails_ImportAssetFromSignedUrl
-var ResponseDetails_ImportAssetsFromS3 = &sResponseDetails_ImportAssetsFromS3
-var ResponseDetails_ImportAssetsFromRedshiftDataShares = &sResponseDetails_ImportAssetsFromRedshiftDataShares
-var ResponseDetails_ImportAssetFromApiGatewayApi = &sResponseDetails_ImportAssetFromApiGatewayApi
-var ResponseDetails_CreateS3DataAccessFromS3Bucket = &sResponseDetails_CreateS3DataAccessFromS3Bucket
-var ResponseDetails_ImportAssetsFromLakeFormationTagPolicy = &sResponseDetails_ImportAssetsFromLakeFormationTagPolicy
-
-var RevisionDestinationEntry = &sRevisionDestinationEntry
-var RevisionDestinationEntry_Bucket = &sRevisionDestinationEntry_Bucket
-var RevisionDestinationEntry_KeyPattern = &sRevisionDestinationEntry_KeyPattern
-var RevisionDestinationEntry_RevisionId = &sRevisionDestinationEntry_RevisionId
-
-var RevisionEntry = &sRevisionEntry
-var RevisionEntry_Arn = &sRevisionEntry_Arn
-var RevisionEntry_Comment = &sRevisionEntry_Comment
-var RevisionEntry_CreatedAt = &sRevisionEntry_CreatedAt
-var RevisionEntry_DataSetId = &sRevisionEntry_DataSetId
-var RevisionEntry_Finalized = &sRevisionEntry_Finalized
-var RevisionEntry_Id = &sRevisionEntry_Id
-var RevisionEntry_SourceId = &sRevisionEntry_SourceId
-var RevisionEntry_UpdatedAt = &sRevisionEntry_UpdatedAt
-var RevisionEntry_RevocationComment = &sRevisionEntry_RevocationComment
-var RevisionEntry_Revoked = &sRevisionEntry_Revoked
-var RevisionEntry_RevokedAt = &sRevisionEntry_RevokedAt
-
-var RevisionPublished = &sRevisionPublished
-var RevisionPublished_DataSetId = &sRevisionPublished_DataSetId
-
-var _RoleArn = &s_RoleArn
-
-var S3DataAccessAsset = &sS3DataAccessAsset
-var S3DataAccessAsset_Bucket = &sS3DataAccessAsset_Bucket
-var S3DataAccessAsset_KeyPrefixes = &sS3DataAccessAsset_KeyPrefixes
-var S3DataAccessAsset_Keys = &sS3DataAccessAsset_Keys
-var S3DataAccessAsset_S3AccessPointAlias = &sS3DataAccessAsset_S3AccessPointAlias
-var S3DataAccessAsset_S3AccessPointArn = &sS3DataAccessAsset_S3AccessPointArn
-var S3DataAccessAsset_KmsKeysToGrant = &sS3DataAccessAsset_KmsKeysToGrant
-
-var S3DataAccessAssetSourceEntry = &sS3DataAccessAssetSourceEntry
-var S3DataAccessAssetSourceEntry_Bucket = &sS3DataAccessAssetSourceEntry_Bucket
-var S3DataAccessAssetSourceEntry_KeyPrefixes = &sS3DataAccessAssetSourceEntry_KeyPrefixes
-var S3DataAccessAssetSourceEntry_Keys = &sS3DataAccessAssetSourceEntry_Keys
-var S3DataAccessAssetSourceEntry_KmsKeysToGrant = &sS3DataAccessAssetSourceEntry_KmsKeysToGrant
-
-var S3DataAccessDetails = &sS3DataAccessDetails
-var S3DataAccessDetails_KeyPrefixes = &sS3DataAccessDetails_KeyPrefixes
-var S3DataAccessDetails_Keys = &sS3DataAccessDetails_Keys
-
-var S3SnapshotAsset = &sS3SnapshotAsset
-var S3SnapshotAsset_Size = &sS3SnapshotAsset_Size
-
-var SchemaChangeDetails = &sSchemaChangeDetails
-var SchemaChangeDetails_Name = &sSchemaChangeDetails_Name
-var SchemaChangeDetails_Type = &sSchemaChangeDetails_Type
-var SchemaChangeDetails_Description = &sSchemaChangeDetails_Description
-
-var SchemaChangeRequestDetails = &sSchemaChangeRequestDetails
-var SchemaChangeRequestDetails_Changes = &sSchemaChangeRequestDetails_Changes
-var SchemaChangeRequestDetails_SchemaChangeAt = &sSchemaChangeRequestDetails_SchemaChangeAt
-
-var _SchemaChangeType = &s_SchemaChangeType
-
-var ScopeDetails = &sScopeDetails
-var ScopeDetails_LakeFormationTagPolicies = &sScopeDetails_LakeFormationTagPolicies
-var ScopeDetails_RedshiftDataShares = &sScopeDetails_RedshiftDataShares
-var ScopeDetails_S3DataAccesses = &sScopeDetails_S3DataAccesses
-
-var _SenderPrincipal = &s_SenderPrincipal
-
-var _ServerSideEncryptionTypes = &s_ServerSideEncryptionTypes
-
-var ServiceLimitExceededException = &sServiceLimitExceededException
-var ServiceLimitExceededException_LimitName = &sServiceLimitExceededException_LimitName
-var ServiceLimitExceededException_LimitValue = &sServiceLimitExceededException_LimitValue
-var ServiceLimitExceededException_Message = &sServiceLimitExceededException_Message
-
-var _State = &s_State
-
-var TableLFTagPolicy = &sTableLFTagPolicy
-var TableLFTagPolicy_Expression = &sTableLFTagPolicy_Expression
-
-var TableLFTagPolicyAndPermissions = &sTableLFTagPolicyAndPermissions
-var TableLFTagPolicyAndPermissions_Expression = &sTableLFTagPolicyAndPermissions_Expression
-var TableLFTagPolicyAndPermissions_Permissions = &sTableLFTagPolicyAndPermissions_Permissions
-
-var _TableTagPolicyLFPermission = &s_TableTagPolicyLFPermission
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var _Timestamp = &s_Timestamp
-
-var _Type = &s_Type
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_ExceptionCause = &sValidationException_ExceptionCause
-
-var AcceptDataGrantRequest = &sAcceptDataGrantRequest
-var AcceptDataGrantRequest_DataGrantArn = &sAcceptDataGrantRequest_DataGrantArn
-
-var AcceptDataGrantResponse = &sAcceptDataGrantResponse
-var AcceptDataGrantResponse_Name = &sAcceptDataGrantResponse_Name
-var AcceptDataGrantResponse_SenderPrincipal = &sAcceptDataGrantResponse_SenderPrincipal
-var AcceptDataGrantResponse_ReceiverPrincipal = &sAcceptDataGrantResponse_ReceiverPrincipal
-var AcceptDataGrantResponse_Description = &sAcceptDataGrantResponse_Description
-var AcceptDataGrantResponse_AcceptanceState = &sAcceptDataGrantResponse_AcceptanceState
-var AcceptDataGrantResponse_AcceptedAt = &sAcceptDataGrantResponse_AcceptedAt
-var AcceptDataGrantResponse_EndsAt = &sAcceptDataGrantResponse_EndsAt
-var AcceptDataGrantResponse_GrantDistributionScope = &sAcceptDataGrantResponse_GrantDistributionScope
-var AcceptDataGrantResponse_DataSetId = &sAcceptDataGrantResponse_DataSetId
-var AcceptDataGrantResponse_Id = &sAcceptDataGrantResponse_Id
-var AcceptDataGrantResponse_Arn = &sAcceptDataGrantResponse_Arn
-var AcceptDataGrantResponse_CreatedAt = &sAcceptDataGrantResponse_CreatedAt
-var AcceptDataGrantResponse_UpdatedAt = &sAcceptDataGrantResponse_UpdatedAt
-
-var CancelJobRequest = &sCancelJobRequest
-var CancelJobRequest_JobId = &sCancelJobRequest_JobId
-
-var CreateDataGrantRequest = &sCreateDataGrantRequest
-var CreateDataGrantRequest_Name = &sCreateDataGrantRequest_Name
-var CreateDataGrantRequest_GrantDistributionScope = &sCreateDataGrantRequest_GrantDistributionScope
-var CreateDataGrantRequest_ReceiverPrincipal = &sCreateDataGrantRequest_ReceiverPrincipal
-var CreateDataGrantRequest_SourceDataSetId = &sCreateDataGrantRequest_SourceDataSetId
-var CreateDataGrantRequest_EndsAt = &sCreateDataGrantRequest_EndsAt
-var CreateDataGrantRequest_Description = &sCreateDataGrantRequest_Description
-var CreateDataGrantRequest_Tags = &sCreateDataGrantRequest_Tags
-
-var CreateDataGrantResponse = &sCreateDataGrantResponse
-var CreateDataGrantResponse_Name = &sCreateDataGrantResponse_Name
-var CreateDataGrantResponse_SenderPrincipal = &sCreateDataGrantResponse_SenderPrincipal
-var CreateDataGrantResponse_ReceiverPrincipal = &sCreateDataGrantResponse_ReceiverPrincipal
-var CreateDataGrantResponse_Description = &sCreateDataGrantResponse_Description
-var CreateDataGrantResponse_AcceptanceState = &sCreateDataGrantResponse_AcceptanceState
-var CreateDataGrantResponse_AcceptedAt = &sCreateDataGrantResponse_AcceptedAt
-var CreateDataGrantResponse_EndsAt = &sCreateDataGrantResponse_EndsAt
-var CreateDataGrantResponse_GrantDistributionScope = &sCreateDataGrantResponse_GrantDistributionScope
-var CreateDataGrantResponse_DataSetId = &sCreateDataGrantResponse_DataSetId
-var CreateDataGrantResponse_SourceDataSetId = &sCreateDataGrantResponse_SourceDataSetId
-var CreateDataGrantResponse_Id = &sCreateDataGrantResponse_Id
-var CreateDataGrantResponse_Arn = &sCreateDataGrantResponse_Arn
-var CreateDataGrantResponse_CreatedAt = &sCreateDataGrantResponse_CreatedAt
-var CreateDataGrantResponse_UpdatedAt = &sCreateDataGrantResponse_UpdatedAt
-var CreateDataGrantResponse_Tags = &sCreateDataGrantResponse_Tags
-
-var CreateDataSetRequest = &sCreateDataSetRequest
-var CreateDataSetRequest_AssetType = &sCreateDataSetRequest_AssetType
-var CreateDataSetRequest_Description = &sCreateDataSetRequest_Description
-var CreateDataSetRequest_Name = &sCreateDataSetRequest_Name
-var CreateDataSetRequest_Tags = &sCreateDataSetRequest_Tags
-
-var CreateDataSetResponse = &sCreateDataSetResponse
-var CreateDataSetResponse_Arn = &sCreateDataSetResponse_Arn
-var CreateDataSetResponse_AssetType = &sCreateDataSetResponse_AssetType
-var CreateDataSetResponse_CreatedAt = &sCreateDataSetResponse_CreatedAt
-var CreateDataSetResponse_Description = &sCreateDataSetResponse_Description
-var CreateDataSetResponse_Id = &sCreateDataSetResponse_Id
-var CreateDataSetResponse_Name = &sCreateDataSetResponse_Name
-var CreateDataSetResponse_Origin = &sCreateDataSetResponse_Origin
-var CreateDataSetResponse_OriginDetails = &sCreateDataSetResponse_OriginDetails
-var CreateDataSetResponse_SourceId = &sCreateDataSetResponse_SourceId
-var CreateDataSetResponse_Tags = &sCreateDataSetResponse_Tags
-var CreateDataSetResponse_UpdatedAt = &sCreateDataSetResponse_UpdatedAt
-
-var CreateEventActionRequest = &sCreateEventActionRequest
-var CreateEventActionRequest_Action = &sCreateEventActionRequest_Action
-var CreateEventActionRequest_Event = &sCreateEventActionRequest_Event
-var CreateEventActionRequest_Tags = &sCreateEventActionRequest_Tags
-
-var CreateEventActionResponse = &sCreateEventActionResponse
-var CreateEventActionResponse_Action = &sCreateEventActionResponse_Action
-var CreateEventActionResponse_Arn = &sCreateEventActionResponse_Arn
-var CreateEventActionResponse_CreatedAt = &sCreateEventActionResponse_CreatedAt
-var CreateEventActionResponse_Event = &sCreateEventActionResponse_Event
-var CreateEventActionResponse_Id = &sCreateEventActionResponse_Id
-var CreateEventActionResponse_Tags = &sCreateEventActionResponse_Tags
-var CreateEventActionResponse_UpdatedAt = &sCreateEventActionResponse_UpdatedAt
-
-var CreateJobRequest = &sCreateJobRequest
-var CreateJobRequest_AssetConfiguration = &sCreateJobRequest_AssetConfiguration
-var CreateJobRequest_Details = &sCreateJobRequest_Details
-var CreateJobRequest_Type = &sCreateJobRequest_Type
-
-var CreateJobResponse = &sCreateJobResponse
-var CreateJobResponse_Arn = &sCreateJobResponse_Arn
-var CreateJobResponse_AssetConfiguration = &sCreateJobResponse_AssetConfiguration
-var CreateJobResponse_CreatedAt = &sCreateJobResponse_CreatedAt
-var CreateJobResponse_Details = &sCreateJobResponse_Details
-var CreateJobResponse_Errors = &sCreateJobResponse_Errors
-var CreateJobResponse_Id = &sCreateJobResponse_Id
-var CreateJobResponse_State = &sCreateJobResponse_State
-var CreateJobResponse_Type = &sCreateJobResponse_Type
-var CreateJobResponse_UpdatedAt = &sCreateJobResponse_UpdatedAt
-
-var CreateRevisionRequest = &sCreateRevisionRequest
-var CreateRevisionRequest_Comment = &sCreateRevisionRequest_Comment
-var CreateRevisionRequest_DataSetId = &sCreateRevisionRequest_DataSetId
-var CreateRevisionRequest_Tags = &sCreateRevisionRequest_Tags
-
-var CreateRevisionResponse = &sCreateRevisionResponse
-var CreateRevisionResponse_Arn = &sCreateRevisionResponse_Arn
-var CreateRevisionResponse_Comment = &sCreateRevisionResponse_Comment
-var CreateRevisionResponse_CreatedAt = &sCreateRevisionResponse_CreatedAt
-var CreateRevisionResponse_DataSetId = &sCreateRevisionResponse_DataSetId
-var CreateRevisionResponse_Finalized = &sCreateRevisionResponse_Finalized
-var CreateRevisionResponse_Id = &sCreateRevisionResponse_Id
-var CreateRevisionResponse_SourceId = &sCreateRevisionResponse_SourceId
-var CreateRevisionResponse_Tags = &sCreateRevisionResponse_Tags
-var CreateRevisionResponse_UpdatedAt = &sCreateRevisionResponse_UpdatedAt
-var CreateRevisionResponse_RevocationComment = &sCreateRevisionResponse_RevocationComment
-var CreateRevisionResponse_Revoked = &sCreateRevisionResponse_Revoked
-var CreateRevisionResponse_RevokedAt = &sCreateRevisionResponse_RevokedAt
-
-var DeleteAssetRequest = &sDeleteAssetRequest
-var DeleteAssetRequest_AssetId = &sDeleteAssetRequest_AssetId
-var DeleteAssetRequest_DataSetId = &sDeleteAssetRequest_DataSetId
-var DeleteAssetRequest_RevisionId = &sDeleteAssetRequest_RevisionId
-
-var DeleteDataGrantRequest = &sDeleteDataGrantRequest
-var DeleteDataGrantRequest_DataGrantId = &sDeleteDataGrantRequest_DataGrantId
-
-var DeleteDataSetRequest = &sDeleteDataSetRequest
-var DeleteDataSetRequest_DataSetId = &sDeleteDataSetRequest_DataSetId
-
-var DeleteEventActionRequest = &sDeleteEventActionRequest
-var DeleteEventActionRequest_EventActionId = &sDeleteEventActionRequest_EventActionId
-
-var DeleteRevisionRequest = &sDeleteRevisionRequest
-var DeleteRevisionRequest_DataSetId = &sDeleteRevisionRequest_DataSetId
-var DeleteRevisionRequest_RevisionId = &sDeleteRevisionRequest_RevisionId
-
-var GetAssetRequest = &sGetAssetRequest
-var GetAssetRequest_AssetId = &sGetAssetRequest_AssetId
-var GetAssetRequest_DataSetId = &sGetAssetRequest_DataSetId
-var GetAssetRequest_RevisionId = &sGetAssetRequest_RevisionId
-
-var GetAssetResponse = &sGetAssetResponse
-var GetAssetResponse_Arn = &sGetAssetResponse_Arn
-var GetAssetResponse_AssetDetails = &sGetAssetResponse_AssetDetails
-var GetAssetResponse_AssetType = &sGetAssetResponse_AssetType
-var GetAssetResponse_CreatedAt = &sGetAssetResponse_CreatedAt
-var GetAssetResponse_DataSetId = &sGetAssetResponse_DataSetId
-var GetAssetResponse_Id = &sGetAssetResponse_Id
-var GetAssetResponse_Name = &sGetAssetResponse_Name
-var GetAssetResponse_RevisionId = &sGetAssetResponse_RevisionId
-var GetAssetResponse_SourceId = &sGetAssetResponse_SourceId
-var GetAssetResponse_Tags = &sGetAssetResponse_Tags
-var GetAssetResponse_UpdatedAt = &sGetAssetResponse_UpdatedAt
-
-var GetDataGrantRequest = &sGetDataGrantRequest
-var GetDataGrantRequest_DataGrantId = &sGetDataGrantRequest_DataGrantId
-
-var GetDataGrantResponse = &sGetDataGrantResponse
-var GetDataGrantResponse_Name = &sGetDataGrantResponse_Name
-var GetDataGrantResponse_SenderPrincipal = &sGetDataGrantResponse_SenderPrincipal
-var GetDataGrantResponse_ReceiverPrincipal = &sGetDataGrantResponse_ReceiverPrincipal
-var GetDataGrantResponse_Description = &sGetDataGrantResponse_Description
-var GetDataGrantResponse_AcceptanceState = &sGetDataGrantResponse_AcceptanceState
-var GetDataGrantResponse_AcceptedAt = &sGetDataGrantResponse_AcceptedAt
-var GetDataGrantResponse_EndsAt = &sGetDataGrantResponse_EndsAt
-var GetDataGrantResponse_GrantDistributionScope = &sGetDataGrantResponse_GrantDistributionScope
-var GetDataGrantResponse_DataSetId = &sGetDataGrantResponse_DataSetId
-var GetDataGrantResponse_SourceDataSetId = &sGetDataGrantResponse_SourceDataSetId
-var GetDataGrantResponse_Id = &sGetDataGrantResponse_Id
-var GetDataGrantResponse_Arn = &sGetDataGrantResponse_Arn
-var GetDataGrantResponse_CreatedAt = &sGetDataGrantResponse_CreatedAt
-var GetDataGrantResponse_UpdatedAt = &sGetDataGrantResponse_UpdatedAt
-var GetDataGrantResponse_Tags = &sGetDataGrantResponse_Tags
-
-var GetDataSetRequest = &sGetDataSetRequest
-var GetDataSetRequest_DataSetId = &sGetDataSetRequest_DataSetId
-
-var GetDataSetResponse = &sGetDataSetResponse
-var GetDataSetResponse_Arn = &sGetDataSetResponse_Arn
-var GetDataSetResponse_AssetType = &sGetDataSetResponse_AssetType
-var GetDataSetResponse_CreatedAt = &sGetDataSetResponse_CreatedAt
-var GetDataSetResponse_Description = &sGetDataSetResponse_Description
-var GetDataSetResponse_Id = &sGetDataSetResponse_Id
-var GetDataSetResponse_Name = &sGetDataSetResponse_Name
-var GetDataSetResponse_Origin = &sGetDataSetResponse_Origin
-var GetDataSetResponse_OriginDetails = &sGetDataSetResponse_OriginDetails
-var GetDataSetResponse_SourceId = &sGetDataSetResponse_SourceId
-var GetDataSetResponse_Tags = &sGetDataSetResponse_Tags
-var GetDataSetResponse_UpdatedAt = &sGetDataSetResponse_UpdatedAt
-
-var GetEventActionRequest = &sGetEventActionRequest
-var GetEventActionRequest_EventActionId = &sGetEventActionRequest_EventActionId
-
-var GetEventActionResponse = &sGetEventActionResponse
-var GetEventActionResponse_Action = &sGetEventActionResponse_Action
-var GetEventActionResponse_Arn = &sGetEventActionResponse_Arn
-var GetEventActionResponse_CreatedAt = &sGetEventActionResponse_CreatedAt
-var GetEventActionResponse_Event = &sGetEventActionResponse_Event
-var GetEventActionResponse_Id = &sGetEventActionResponse_Id
-var GetEventActionResponse_Tags = &sGetEventActionResponse_Tags
-var GetEventActionResponse_UpdatedAt = &sGetEventActionResponse_UpdatedAt
-
-var GetJobRequest = &sGetJobRequest
-var GetJobRequest_JobId = &sGetJobRequest_JobId
-
-var GetJobResponse = &sGetJobResponse
-var GetJobResponse_Arn = &sGetJobResponse_Arn
-var GetJobResponse_AssetConfiguration = &sGetJobResponse_AssetConfiguration
-var GetJobResponse_CreatedAt = &sGetJobResponse_CreatedAt
-var GetJobResponse_Details = &sGetJobResponse_Details
-var GetJobResponse_Errors = &sGetJobResponse_Errors
-var GetJobResponse_Id = &sGetJobResponse_Id
-var GetJobResponse_State = &sGetJobResponse_State
-var GetJobResponse_Type = &sGetJobResponse_Type
-var GetJobResponse_UpdatedAt = &sGetJobResponse_UpdatedAt
-
-var GetReceivedDataGrantRequest = &sGetReceivedDataGrantRequest
-var GetReceivedDataGrantRequest_DataGrantArn = &sGetReceivedDataGrantRequest_DataGrantArn
-
-var GetReceivedDataGrantResponse = &sGetReceivedDataGrantResponse
-var GetReceivedDataGrantResponse_Name = &sGetReceivedDataGrantResponse_Name
-var GetReceivedDataGrantResponse_SenderPrincipal = &sGetReceivedDataGrantResponse_SenderPrincipal
-var GetReceivedDataGrantResponse_ReceiverPrincipal = &sGetReceivedDataGrantResponse_ReceiverPrincipal
-var GetReceivedDataGrantResponse_Description = &sGetReceivedDataGrantResponse_Description
-var GetReceivedDataGrantResponse_AcceptanceState = &sGetReceivedDataGrantResponse_AcceptanceState
-var GetReceivedDataGrantResponse_AcceptedAt = &sGetReceivedDataGrantResponse_AcceptedAt
-var GetReceivedDataGrantResponse_EndsAt = &sGetReceivedDataGrantResponse_EndsAt
-var GetReceivedDataGrantResponse_GrantDistributionScope = &sGetReceivedDataGrantResponse_GrantDistributionScope
-var GetReceivedDataGrantResponse_DataSetId = &sGetReceivedDataGrantResponse_DataSetId
-var GetReceivedDataGrantResponse_Id = &sGetReceivedDataGrantResponse_Id
-var GetReceivedDataGrantResponse_Arn = &sGetReceivedDataGrantResponse_Arn
-var GetReceivedDataGrantResponse_CreatedAt = &sGetReceivedDataGrantResponse_CreatedAt
-var GetReceivedDataGrantResponse_UpdatedAt = &sGetReceivedDataGrantResponse_UpdatedAt
-
-var GetRevisionRequest = &sGetRevisionRequest
-var GetRevisionRequest_DataSetId = &sGetRevisionRequest_DataSetId
-var GetRevisionRequest_RevisionId = &sGetRevisionRequest_RevisionId
-
-var GetRevisionResponse = &sGetRevisionResponse
-var GetRevisionResponse_Arn = &sGetRevisionResponse_Arn
-var GetRevisionResponse_Comment = &sGetRevisionResponse_Comment
-var GetRevisionResponse_CreatedAt = &sGetRevisionResponse_CreatedAt
-var GetRevisionResponse_DataSetId = &sGetRevisionResponse_DataSetId
-var GetRevisionResponse_Finalized = &sGetRevisionResponse_Finalized
-var GetRevisionResponse_Id = &sGetRevisionResponse_Id
-var GetRevisionResponse_SourceId = &sGetRevisionResponse_SourceId
-var GetRevisionResponse_Tags = &sGetRevisionResponse_Tags
-var GetRevisionResponse_UpdatedAt = &sGetRevisionResponse_UpdatedAt
-var GetRevisionResponse_RevocationComment = &sGetRevisionResponse_RevocationComment
-var GetRevisionResponse_Revoked = &sGetRevisionResponse_Revoked
-var GetRevisionResponse_RevokedAt = &sGetRevisionResponse_RevokedAt
-
-var ListDataGrantsRequest = &sListDataGrantsRequest
-var ListDataGrantsRequest_MaxResults = &sListDataGrantsRequest_MaxResults
-var ListDataGrantsRequest_NextToken = &sListDataGrantsRequest_NextToken
-
-var ListDataGrantsResponse = &sListDataGrantsResponse
-var ListDataGrantsResponse_DataGrantSummaries = &sListDataGrantsResponse_DataGrantSummaries
-var ListDataGrantsResponse_NextToken = &sListDataGrantsResponse_NextToken
-
-var ListDataSetRevisionsRequest = &sListDataSetRevisionsRequest
-var ListDataSetRevisionsRequest_DataSetId = &sListDataSetRevisionsRequest_DataSetId
-var ListDataSetRevisionsRequest_MaxResults = &sListDataSetRevisionsRequest_MaxResults
-var ListDataSetRevisionsRequest_NextToken = &sListDataSetRevisionsRequest_NextToken
-
-var ListDataSetRevisionsResponse = &sListDataSetRevisionsResponse
-var ListDataSetRevisionsResponse_NextToken = &sListDataSetRevisionsResponse_NextToken
-var ListDataSetRevisionsResponse_Revisions = &sListDataSetRevisionsResponse_Revisions
-
-var ListDataSetsRequest = &sListDataSetsRequest
-var ListDataSetsRequest_MaxResults = &sListDataSetsRequest_MaxResults
-var ListDataSetsRequest_NextToken = &sListDataSetsRequest_NextToken
-var ListDataSetsRequest_Origin = &sListDataSetsRequest_Origin
-
-var ListDataSetsResponse = &sListDataSetsResponse
-var ListDataSetsResponse_DataSets = &sListDataSetsResponse_DataSets
-var ListDataSetsResponse_NextToken = &sListDataSetsResponse_NextToken
-
-var ListEventActionsRequest = &sListEventActionsRequest
-var ListEventActionsRequest_EventSourceId = &sListEventActionsRequest_EventSourceId
-var ListEventActionsRequest_MaxResults = &sListEventActionsRequest_MaxResults
-var ListEventActionsRequest_NextToken = &sListEventActionsRequest_NextToken
-
-var ListEventActionsResponse = &sListEventActionsResponse
-var ListEventActionsResponse_EventActions = &sListEventActionsResponse_EventActions
-var ListEventActionsResponse_NextToken = &sListEventActionsResponse_NextToken
-
-var ListJobsRequest = &sListJobsRequest
-var ListJobsRequest_DataSetId = &sListJobsRequest_DataSetId
-var ListJobsRequest_MaxResults = &sListJobsRequest_MaxResults
-var ListJobsRequest_NextToken = &sListJobsRequest_NextToken
-var ListJobsRequest_RevisionId = &sListJobsRequest_RevisionId
-
-var ListJobsResponse = &sListJobsResponse
-var ListJobsResponse_Jobs = &sListJobsResponse_Jobs
-var ListJobsResponse_NextToken = &sListJobsResponse_NextToken
-
-var ListReceivedDataGrantsRequest = &sListReceivedDataGrantsRequest
-var ListReceivedDataGrantsRequest_MaxResults = &sListReceivedDataGrantsRequest_MaxResults
-var ListReceivedDataGrantsRequest_NextToken = &sListReceivedDataGrantsRequest_NextToken
-var ListReceivedDataGrantsRequest_AcceptanceState = &sListReceivedDataGrantsRequest_AcceptanceState
-
-var ListReceivedDataGrantsResponse = &sListReceivedDataGrantsResponse
-var ListReceivedDataGrantsResponse_DataGrantSummaries = &sListReceivedDataGrantsResponse_DataGrantSummaries
-var ListReceivedDataGrantsResponse_NextToken = &sListReceivedDataGrantsResponse_NextToken
-
-var ListRevisionAssetsRequest = &sListRevisionAssetsRequest
-var ListRevisionAssetsRequest_DataSetId = &sListRevisionAssetsRequest_DataSetId
-var ListRevisionAssetsRequest_MaxResults = &sListRevisionAssetsRequest_MaxResults
-var ListRevisionAssetsRequest_NextToken = &sListRevisionAssetsRequest_NextToken
-var ListRevisionAssetsRequest_RevisionId = &sListRevisionAssetsRequest_RevisionId
-
-var ListRevisionAssetsResponse = &sListRevisionAssetsResponse
-var ListRevisionAssetsResponse_Assets = &sListRevisionAssetsResponse_Assets
-var ListRevisionAssetsResponse_NextToken = &sListRevisionAssetsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var RevokeRevisionRequest = &sRevokeRevisionRequest
-var RevokeRevisionRequest_DataSetId = &sRevokeRevisionRequest_DataSetId
-var RevokeRevisionRequest_RevisionId = &sRevokeRevisionRequest_RevisionId
-var RevokeRevisionRequest_RevocationComment = &sRevokeRevisionRequest_RevocationComment
-
-var RevokeRevisionResponse = &sRevokeRevisionResponse
-var RevokeRevisionResponse_Arn = &sRevokeRevisionResponse_Arn
-var RevokeRevisionResponse_Comment = &sRevokeRevisionResponse_Comment
-var RevokeRevisionResponse_CreatedAt = &sRevokeRevisionResponse_CreatedAt
-var RevokeRevisionResponse_DataSetId = &sRevokeRevisionResponse_DataSetId
-var RevokeRevisionResponse_Finalized = &sRevokeRevisionResponse_Finalized
-var RevokeRevisionResponse_Id = &sRevokeRevisionResponse_Id
-var RevokeRevisionResponse_SourceId = &sRevokeRevisionResponse_SourceId
-var RevokeRevisionResponse_UpdatedAt = &sRevokeRevisionResponse_UpdatedAt
-var RevokeRevisionResponse_RevocationComment = &sRevokeRevisionResponse_RevocationComment
-var RevokeRevisionResponse_Revoked = &sRevokeRevisionResponse_Revoked
-var RevokeRevisionResponse_RevokedAt = &sRevokeRevisionResponse_RevokedAt
-
-var SendApiAssetRequest = &sSendApiAssetRequest
-var SendApiAssetRequest_Body = &sSendApiAssetRequest_Body
-var SendApiAssetRequest_QueryStringParameters = &sSendApiAssetRequest_QueryStringParameters
-var SendApiAssetRequest_AssetId = &sSendApiAssetRequest_AssetId
-var SendApiAssetRequest_DataSetId = &sSendApiAssetRequest_DataSetId
-var SendApiAssetRequest_RequestHeaders = &sSendApiAssetRequest_RequestHeaders
-var SendApiAssetRequest_Method = &sSendApiAssetRequest_Method
-var SendApiAssetRequest_Path = &sSendApiAssetRequest_Path
-var SendApiAssetRequest_RevisionId = &sSendApiAssetRequest_RevisionId
-
-var SendApiAssetResponse = &sSendApiAssetResponse
-var SendApiAssetResponse_Body = &sSendApiAssetResponse_Body
-var SendApiAssetResponse_ResponseHeaders = &sSendApiAssetResponse_ResponseHeaders
-
-var SendDataSetNotificationRequest = &sSendDataSetNotificationRequest
-var SendDataSetNotificationRequest_Scope = &sSendDataSetNotificationRequest_Scope
-var SendDataSetNotificationRequest_ClientToken = &sSendDataSetNotificationRequest_ClientToken
-var SendDataSetNotificationRequest_Comment = &sSendDataSetNotificationRequest_Comment
-var SendDataSetNotificationRequest_DataSetId = &sSendDataSetNotificationRequest_DataSetId
-var SendDataSetNotificationRequest_Details = &sSendDataSetNotificationRequest_Details
-var SendDataSetNotificationRequest_Type = &sSendDataSetNotificationRequest_Type
-
-var SendDataSetNotificationResponse = &sSendDataSetNotificationResponse
-
-var StartJobRequest = &sStartJobRequest
-var StartJobRequest_JobId = &sStartJobRequest_JobId
-
-var StartJobResponse = &sStartJobResponse
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UpdateAssetRequest = &sUpdateAssetRequest
-var UpdateAssetRequest_AssetId = &sUpdateAssetRequest_AssetId
-var UpdateAssetRequest_DataSetId = &sUpdateAssetRequest_DataSetId
-var UpdateAssetRequest_Name = &sUpdateAssetRequest_Name
-var UpdateAssetRequest_RevisionId = &sUpdateAssetRequest_RevisionId
-
-var UpdateAssetResponse = &sUpdateAssetResponse
-var UpdateAssetResponse_Arn = &sUpdateAssetResponse_Arn
-var UpdateAssetResponse_AssetDetails = &sUpdateAssetResponse_AssetDetails
-var UpdateAssetResponse_AssetType = &sUpdateAssetResponse_AssetType
-var UpdateAssetResponse_CreatedAt = &sUpdateAssetResponse_CreatedAt
-var UpdateAssetResponse_DataSetId = &sUpdateAssetResponse_DataSetId
-var UpdateAssetResponse_Id = &sUpdateAssetResponse_Id
-var UpdateAssetResponse_Name = &sUpdateAssetResponse_Name
-var UpdateAssetResponse_RevisionId = &sUpdateAssetResponse_RevisionId
-var UpdateAssetResponse_SourceId = &sUpdateAssetResponse_SourceId
-var UpdateAssetResponse_UpdatedAt = &sUpdateAssetResponse_UpdatedAt
-
-var UpdateDataSetRequest = &sUpdateDataSetRequest
-var UpdateDataSetRequest_DataSetId = &sUpdateDataSetRequest_DataSetId
-var UpdateDataSetRequest_Description = &sUpdateDataSetRequest_Description
-var UpdateDataSetRequest_Name = &sUpdateDataSetRequest_Name
-
-var UpdateDataSetResponse = &sUpdateDataSetResponse
-var UpdateDataSetResponse_Arn = &sUpdateDataSetResponse_Arn
-var UpdateDataSetResponse_AssetType = &sUpdateDataSetResponse_AssetType
-var UpdateDataSetResponse_CreatedAt = &sUpdateDataSetResponse_CreatedAt
-var UpdateDataSetResponse_Description = &sUpdateDataSetResponse_Description
-var UpdateDataSetResponse_Id = &sUpdateDataSetResponse_Id
-var UpdateDataSetResponse_Name = &sUpdateDataSetResponse_Name
-var UpdateDataSetResponse_Origin = &sUpdateDataSetResponse_Origin
-var UpdateDataSetResponse_OriginDetails = &sUpdateDataSetResponse_OriginDetails
-var UpdateDataSetResponse_SourceId = &sUpdateDataSetResponse_SourceId
-var UpdateDataSetResponse_UpdatedAt = &sUpdateDataSetResponse_UpdatedAt
-
-var UpdateEventActionRequest = &sUpdateEventActionRequest
-var UpdateEventActionRequest_Action = &sUpdateEventActionRequest_Action
-var UpdateEventActionRequest_EventActionId = &sUpdateEventActionRequest_EventActionId
-
-var UpdateEventActionResponse = &sUpdateEventActionResponse
-var UpdateEventActionResponse_Action = &sUpdateEventActionResponse_Action
-var UpdateEventActionResponse_Arn = &sUpdateEventActionResponse_Arn
-var UpdateEventActionResponse_CreatedAt = &sUpdateEventActionResponse_CreatedAt
-var UpdateEventActionResponse_Event = &sUpdateEventActionResponse_Event
-var UpdateEventActionResponse_Id = &sUpdateEventActionResponse_Id
-var UpdateEventActionResponse_UpdatedAt = &sUpdateEventActionResponse_UpdatedAt
-
-var UpdateRevisionRequest = &sUpdateRevisionRequest
-var UpdateRevisionRequest_Comment = &sUpdateRevisionRequest_Comment
-var UpdateRevisionRequest_DataSetId = &sUpdateRevisionRequest_DataSetId
-var UpdateRevisionRequest_Finalized = &sUpdateRevisionRequest_Finalized
-var UpdateRevisionRequest_RevisionId = &sUpdateRevisionRequest_RevisionId
-
-var UpdateRevisionResponse = &sUpdateRevisionResponse
-var UpdateRevisionResponse_Arn = &sUpdateRevisionResponse_Arn
-var UpdateRevisionResponse_Comment = &sUpdateRevisionResponse_Comment
-var UpdateRevisionResponse_CreatedAt = &sUpdateRevisionResponse_CreatedAt
-var UpdateRevisionResponse_DataSetId = &sUpdateRevisionResponse_DataSetId
-var UpdateRevisionResponse_Finalized = &sUpdateRevisionResponse_Finalized
-var UpdateRevisionResponse_Id = &sUpdateRevisionResponse_Id
-var UpdateRevisionResponse_SourceId = &sUpdateRevisionResponse_SourceId
-var UpdateRevisionResponse_UpdatedAt = &sUpdateRevisionResponse_UpdatedAt
-var UpdateRevisionResponse_RevocationComment = &sUpdateRevisionResponse_RevocationComment
-var UpdateRevisionResponse_Revoked = &sUpdateRevisionResponse_Revoked
-var UpdateRevisionResponse_RevokedAt = &sUpdateRevisionResponse_RevokedAt
-
-var DataExchange = &smithy.ServiceSchema{Schema: &s_DataExchange, Version: "2017-07-25"}
+var sZT24 = s(&iZT24, nil, &t1, kO, &eZT24)
+var sfrtt = s(&ifrtt, nil, &t2, kO, &efrtt)
+var shVO0 = s(&ihVO0, nil, &t3, kO, &ehVO0)
+var stPM8 = s(&itPM8, nil, &t4, kO, &etPM8)
+var s5eqV = s(&i5eqV, nil, &t5, kO, &e5eqV)
+var sXBot = s(&iXBot, nil, &t6, kO, &eXBot)
+var sOxNq = s(&iOxNq, nil, &t7, kO, &eOxNq)
+var sjUeG = s(&ijUeG, nil, &t8, kO, &ejUeG)
+var sLXoy = s(&iLXoy, nil, &t9, kO, &eLXoy)
+var s5afH = s(&i5afH, nil, &t10, kO, &e5afH)
+var sYgUo = s(&iYgUo, nil, &t11, kO, &eYgUo)
+var so43L = s(&io43L, nil, &t12, kO, &eo43L)
+var sIf4u = s(&iIf4u, nil, &t13, kO, &eIf4u)
+var sw5xU = s(&iw5xU, nil, &t14, kO, &ew5xU)
+var srgF4 = s(&irgF4, nil, &t15, kO, &ergF4)
+var s42xA = s(&i42xA, nil, &t16, kO, &e42xA)
+var sp1Pl = s(&ip1Pl, nil, &t17, kO, &ep1Pl)
+var sFnAL = s(&iFnAL, nil, &t18, kO, &eFnAL)
+var suNBw = s(&iuNBw, nil, &t19, kO, &euNBw)
+var swBCw = s(&iwBCw, nil, &t20, kO, &ewBCw)
+var stRkt = s(&itRkt, nil, &t21, kO, &etRkt)
+var scxuC = s(&icxuC, nil, &t22, kO, &ecxuC)
+var sKAZ1 = s(&iKAZ1, nil, &t23, kO, &eKAZ1)
+var sveWg = s(&iveWg, nil, &t24, kO, &eveWg)
+var sVgCA = s(&iVgCA, nil, &t25, kO, &eVgCA)
+var sMw8i = s(&iMw8i, nil, &t26, kO, &eMw8i)
+var sM9Sf = s(&iM9Sf, nil, &t27, kO, &eM9Sf)
+var s8GSk = s(&i8GSk, nil, &t28, kO, &e8GSk)
+var sGFg0 = s(&iGFg0, nil, &t29, kO, &eGFg0)
+var sT1QV = s(&iT1QV, nil, &t30, kO, &eT1QV)
+var s4V6r = s(&i4V6r, nil, &t31, kO, &e4V6r)
+var sTF9d = s(&iTF9d, nil, &t32, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t33, kO, &edZFM)
+var s1LwE = s(&i1LwE, nil, &t34, kO, &e1LwE)
+var s1goN = s(&i1goN, nil, &t35, kO, &e1goN)
+var sjVwI = s(&ijVwI, nil, &t36, kO, &ejVwI)
+var s2JRZ = s(&i2JRZ, nil, &t37, kO, &e2JRZ)
+var sUEzf = s(&iUEzf, nil, nil, kV, &eUEzf)
+var szBjx = s(&izBjx, nil, nil, kz, &ezBjx)
+var sup66 = s(&iup66, nil, nil, kx, &eup66)
+var sD671 = s(&iD671, nil, nil, kx, &eD671)
+var soC68 = s(&ioC68, nil, nil, ks, &eoC68)
+var sbZbp = s(&ibZbp, nil, nil, ks, &ebZbp)
+var sb41r = s(&ib41r, nil, nil, ks, &eb41r)
+var seHVO = s(&ieHVO, nil, nil, ks, &eeHVO)
+var sAMCy = s(&iAMCy, nil, nil, ks, &eAMCy)
+var sCtST = s(&iCtST, nil, nil, ks, &eCtST)
+var skU5s = s(&ikU5s, &mkU5s, nil, kL, &ekU5s)
+var sRzr6 = f("member", &iCtST, nil, nil, ks, &eRzr6)
+var srhKV = s(&irhKV, &mrhKV, &t38, kT, &erhKV)
+var sxSnA = f("Message", &ioC68, nil, nil, ks, &exSnA)
+var swjkT = s(&iwjkT, &mwjkT, nil, kT, &ewjkT)
+var sR69R = f("ExportRevisionToS3", &iPyRj, &mPyRj, nil, kT, &eR69R)
+var sZr4Z = s(&iZr4Z, nil, nil, ks, &eZr4Z)
+var sYGyK = s(&iYGyK, &mYGyK, nil, kT, &eYGyK)
+var sOrn3 = f("ApiDescription", &iZr4Z, nil, nil, ks, &eOrn3)
+var sX3OQ = f("ApiEndpoint", &ioC68, nil, nil, ks, &eX3OQ)
+var s5x53 = f("ApiId", &ioC68, nil, nil, ks, &e5x53)
+var slRss = f("ApiKey", &ioC68, nil, nil, ks, &elRss)
+var sDumX = f("ApiName", &ioC68, nil, nil, ks, &eDumX)
+var sbXzC = f("ApiSpecificationDownloadUrl", &ioC68, nil, nil, ks, &ebXzC)
+var sCUYf = f("ApiSpecificationDownloadUrlExpiresAt", &inIVj, nil, &t39, kt, &eCUYf)
+var sEfRm = f("ProtocolType", &iJXtT, nil, nil, ks, &eEfRm)
+var sCSgH = f("Stage", &ioC68, nil, nil, ks, &eCSgH)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sTv8p = s(&iTv8p, &mTv8p, nil, kT, &eTv8p)
+var sU4xo = f("Tags", &izWul, &mzWul, nil, kL, &eU4xo)
+var stA6E = s(&itA6E, &mtA6E, nil, kT, &etA6E)
+var sszrk = f("AssetId", &itlYD, nil, nil, ks, &eszrk)
+var sFFYX = f("Bucket", &ioC68, nil, nil, ks, &eFFYX)
+var s8ong = f("Key", &ioC68, nil, nil, ks, &e8ong)
+var sSgrh = s(&iSgrh, &mSgrh, nil, kT, &eSgrh)
+var skV5m = f("S3SnapshotAsset", &iStQD, &mStQD, nil, kT, &ekV5m)
+var slr6z = f("RedshiftDataShareAsset", &isiHH, &msiHH, nil, kT, &elr6z)
+var sOeIs = f("ApiGatewayApiAsset", &iYGyK, &mYGyK, nil, kT, &eOeIs)
+var shS4A = f("S3DataAccessAsset", &i2E7d, &m2E7d, nil, kT, &ehS4A)
+var seVcn = f("LakeFormationDataPermissionAsset", &iwnpG, &mwnpG, nil, kT, &eeVcn)
+var swGpm = s(&iwGpm, &mwGpm, nil, kT, &ewGpm)
+var siDRq = f("Arn", &ic9eP, nil, nil, ks, &eiDRq)
+var sUdao = f("AssetDetails", &iSgrh, &mSgrh, nil, kT, &eUdao)
+var sLmy4 = f("AssetType", &iyaXn, nil, nil, ks, &eLmy4)
+var snqWJ = f("CreatedAt", &inIVj, nil, &t39, kt, &enqWJ)
+var s0cMp = f("DataSetId", &itlYD, nil, nil, ks, &e0cMp)
+var sIcPj = f("Id", &itlYD, nil, nil, ks, &eIcPj)
+var sqkqq = f("Name", &ituzq, nil, nil, ks, &eqkqq)
+var seaya = f("RevisionId", &itlYD, nil, nil, ks, &eeaya)
+var sSvRj = f("SourceId", &itlYD, nil, nil, ks, &eSvRj)
+var shi1S = f("UpdatedAt", &inIVj, nil, &t39, kt, &ehi1S)
+var stuzq = s(&ituzq, nil, nil, ks, &etuzq)
+var ssDUB = s(&isDUB, &msDUB, nil, kT, &esDUB)
+var sKTy9 = f("Bucket", &ioC68, nil, nil, ks, &eKTy9)
+var shUam = f("Key", &ioC68, nil, nil, ks, &ehUam)
+var syaXn = s(&iyaXn, nil, nil, ks, &eyaXn)
+var sDeHv = s(&iDeHv, &mDeHv, nil, kT, &eDeHv)
+var sXRLj = f("Bucket", &ioC68, nil, nil, ks, &eXRLj)
+var sRtuh = f("KeyPattern", &ioC68, nil, nil, ks, &eRtuh)
+var sPyRj = s(&iPyRj, &mPyRj, nil, kT, &ePyRj)
+var shoV5 = f("Encryption", &iALDv, &mALDv, nil, kT, &ehoV5)
+var s2Bwf = f("RevisionDestination", &iDeHv, &mDeHv, nil, kT, &e2Bwf)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var s77U8 = s(&i77U8, nil, nil, ks, &e77U8)
+var srXRE = s(&irXRE, &mrXRE, &t40, kT, &erXRE)
+var sNc7w = f("Message", &ioC68, nil, nil, ks, &eNc7w)
+var sq6sr = f("ResourceId", &ioC68, nil, nil, ks, &eq6sr)
+var sYDjQ = f("ResourceType", &igfo9, nil, nil, ks, &eYDjQ)
+var sg4GT = s(&ig4GT, &mg4GT, nil, kT, &eg4GT)
+var s27fy = f("AssetSource", &imGwt, &mmGwt, nil, kT, &e27fy)
+var sdFay = f("DataSetId", &itlYD, nil, nil, ks, &edFay)
+var s2Pyc = f("RevisionId", &itlYD, nil, nil, ks, &e2Pyc)
+var sCslo = s(&iCslo, &mCslo, nil, kT, &eCslo)
+var s6WXj = f("AssetSource", &imGwt, &mmGwt, nil, kT, &e6WXj)
+var sQg3f = f("DataSetId", &itlYD, nil, nil, ks, &eQg3f)
+var sxcIS = f("RevisionId", &itlYD, nil, nil, ks, &excIS)
+var sJWDS = s(&iJWDS, &mJWDS, nil, kT, &eJWDS)
+var sv1ll = f("Expression", &igSsU, &mgSsU, nil, kL, &ev1ll)
+var sPKjo = s(&iPKjo, &mPKjo, nil, kT, &ePKjo)
+var sKiMs = f("Expression", &igSsU, &mgSsU, nil, kL, &eKiMs)
+var sdJ8T = f("Permissions", &izuSe, &mzuSe, nil, kL, &edJ8T)
+var seq4b = s(&ieq4b, nil, nil, ks, &eeq4b)
+var sYyu5 = s(&iYyu5, nil, nil, ks, &eYyu5)
+var sbA8G = s(&ibA8G, nil, nil, ks, &ebA8G)
+var slE3A = s(&ilE3A, nil, nil, ks, &elE3A)
+var sQX39 = s(&iQX39, nil, nil, ks, &eQX39)
+var s281Z = s(&i281Z, nil, nil, ks, &e281Z)
+var sPRln = s(&iPRln, &mPRln, nil, kT, &ePRln)
+var sAxyY = f("Name", &i281Z, nil, nil, ks, &eAxyY)
+var sWHVg = f("SenderPrincipal", &i7lGz, nil, nil, ks, &eWHVg)
+var suWnp = f("ReceiverPrincipal", &i9HIM, nil, nil, ks, &euWnp)
+var sDV1Q = f("AcceptanceState", &iYyu5, nil, nil, ks, &eDV1Q)
+var swoPR = f("AcceptedAt", &inIVj, nil, &t39, kt, &ewoPR)
+var skJ9x = f("EndsAt", &inIVj, nil, &t39, kt, &ekJ9x)
+var srG9k = f("DataSetId", &itlYD, nil, nil, ks, &erG9k)
+var spMf2 = f("SourceDataSetId", &itlYD, nil, nil, ks, &epMf2)
+var sNQLe = f("Id", &itlYD, nil, nil, ks, &eNQLe)
+var s0pfk = f("Arn", &ic9eP, nil, nil, ks, &e0pfk)
+var se7Fx = f("CreatedAt", &inIVj, nil, &t39, kt, &ee7Fx)
+var sZuQn = f("UpdatedAt", &inIVj, nil, &t39, kt, &eZuQn)
+var sgF4X = s(&igF4X, &mgF4X, nil, kT, &egF4X)
+var sbiro = f("Arn", &ic9eP, nil, nil, ks, &ebiro)
+var sE8hc = f("AssetType", &iyaXn, nil, nil, ks, &eE8hc)
+var sqadL = f("CreatedAt", &inIVj, nil, &t39, kt, &eqadL)
+var s05e5 = f("Description", &iaKgY, nil, nil, ks, &e05e5)
+var sNO3T = f("Id", &itlYD, nil, nil, ks, &eNO3T)
+var sfACC = f("Name", &iLDAO, nil, nil, ks, &efACC)
+var s8OAC = f("Origin", &iR7Pd, nil, nil, ks, &e8OAC)
+var sXLbf = f("OriginDetails", &ikEGx, &mkEGx, nil, kT, &eXLbf)
+var saxIS = f("SourceId", &itlYD, nil, nil, ks, &eaxIS)
+var sMgRH = f("UpdatedAt", &inIVj, nil, &t39, kt, &eMgRH)
+var sjkTj = s(&ijkTj, &mjkTj, nil, kT, &ejkTj)
+var shpmc = f("DataUpdatedAt", &inIVj, nil, &t39, kt, &ehpmc)
+var suoz4 = s(&iuoz4, &muoz4, nil, kT, &euoz4)
+var sZw4R = f("DeprecationAt", &inIVj, nil, &t39, kt, &eZw4R)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sGme1 = s(&iGme1, &mGme1, nil, kT, &eGme1)
+var soGcc = f("ImportAssetFromSignedUrlJobErrorDetails", &iGlJb, &mGlJb, nil, kT, &eoGcc)
+var s5Mbr = f("ImportAssetsFromS3JobErrorDetails", &iRcJe, &mRcJe, nil, kL, &e5Mbr)
+var so44t = s(&io44t, &mo44t, nil, kT, &eo44t)
+var sLKrC = f("RevisionPublished", &iA8bj, &mA8bj, nil, kT, &eLKrC)
+var snJYi = s(&inJYi, &mnJYi, nil, kT, &enJYi)
+var sKA7d = f("Action", &iwjkT, &mwjkT, nil, kT, &eKA7d)
+var srO06 = f("Arn", &ic9eP, nil, nil, ks, &erO06)
+var ssboF = f("CreatedAt", &inIVj, nil, &t39, kt, &esboF)
+var srNHZ = f("Event", &io44t, &mo44t, nil, kT, &erNHZ)
+var stYK3 = f("Id", &itlYD, nil, nil, ks, &etYK3)
+var seUiC = f("UpdatedAt", &inIVj, nil, &t39, kt, &eeUiC)
+var shayn = s(&ihayn, nil, nil, ks, &ehayn)
+var sYZrI = s(&iYZrI, &mYZrI, nil, kT, &eYZrI)
+var sNy1C = f("AssetDestinations", &iGeZC, &mGeZC, nil, kL, &eNy1C)
+var szZLQ = f("DataSetId", &itlYD, nil, nil, ks, &ezZLQ)
+var sJS9K = f("Encryption", &iALDv, &mALDv, nil, kT, &eJS9K)
+var sRKfd = f("RevisionId", &itlYD, nil, nil, ks, &eRKfd)
+var sAogS = s(&iAogS, &mAogS, nil, kT, &eAogS)
+var sApaC = f("AssetDestinations", &iGeZC, &mGeZC, nil, kL, &eApaC)
+var sD0UF = f("DataSetId", &itlYD, nil, nil, ks, &eD0UF)
+var sMjP8 = f("Encryption", &iALDv, &mALDv, nil, kT, &eMjP8)
+var sq3fg = f("RevisionId", &itlYD, nil, nil, ks, &eq3fg)
+var swGIa = s(&iwGIa, &mwGIa, nil, kT, &ewGIa)
+var s1sKq = f("AssetId", &itlYD, nil, nil, ks, &e1sKq)
+var sWd5J = f("DataSetId", &itlYD, nil, nil, ks, &eWd5J)
+var sRujz = f("RevisionId", &itlYD, nil, nil, ks, &eRujz)
+var sCyVD = s(&iCyVD, &mCyVD, nil, kT, &eCyVD)
+var spver = f("AssetId", &itlYD, nil, nil, ks, &epver)
+var slI2u = f("DataSetId", &itlYD, nil, nil, ks, &elI2u)
+var sZBXs = f("RevisionId", &itlYD, nil, nil, ks, &eZBXs)
+var sgVJp = f("SignedUrl", &ioC68, nil, nil, ks, &egVJp)
+var siBh4 = f("SignedUrlExpiresAt", &inIVj, nil, &t39, kt, &eiBh4)
+var syPkM = s(&iyPkM, &myPkM, nil, kT, &eyPkM)
+var spzEr = f("DataSetId", &itlYD, nil, nil, ks, &epzEr)
+var snoOl = f("Encryption", &iALDv, &mALDv, nil, kT, &enoOl)
+var sHVNB = f("RevisionDestinations", &imvGn, &mmvGn, nil, kL, &eHVNB)
+var sMXVb = s(&iMXVb, &mMXVb, nil, kT, &eMXVb)
+var sMgmh = f("DataSetId", &itlYD, nil, nil, ks, &eMgmh)
+var smqyC = f("Encryption", &iALDv, &mALDv, nil, kT, &emqyC)
+var sYvju = f("RevisionDestinations", &imvGn, &mmvGn, nil, kL, &eYvju)
+var sSihR = f("EventActionArn", &ioC68, nil, nil, ks, &eSihR)
+var sALDv = s(&iALDv, &mALDv, nil, kT, &eALDv)
+var s1QuA = f("KmsKeyArn", &ioC68, nil, nil, ks, &e1QuA)
+var sL0C8 = f("Type", &iclCT, nil, nil, ks, &eL0C8)
+var s7Ym7 = s(&i7Ym7, nil, nil, ks, &e7Ym7)
+var stlYD = s(&itlYD, nil, nil, ks, &etlYD)
+var sFXBU = s(&iFXBU, &mFXBU, nil, kT, &eFXBU)
+var sllLo = f("ApiDescription", &iZr4Z, nil, nil, ks, &ellLo)
+var sbzab = f("ApiId", &ioC68, nil, nil, ks, &ebzab)
+var sr27o = f("ApiKey", &ioC68, nil, nil, ks, &er27o)
+var sTVB8 = f("ApiName", &ioC68, nil, nil, ks, &eTVB8)
+var sRVfs = f("ApiSpecificationMd5Hash", &iAMCy, nil, nil, ks, &eRVfs)
+var s0DcH = f("DataSetId", &itlYD, nil, nil, ks, &e0DcH)
+var sNT0e = f("ProtocolType", &iJXtT, nil, nil, ks, &eNT0e)
+var srLqR = f("RevisionId", &itlYD, nil, nil, ks, &erLqR)
+var sxEKa = f("Stage", &ioC68, nil, nil, ks, &exEKa)
+var snQlM = s(&inQlM, &mnQlM, nil, kT, &enQlM)
+var s6t9K = f("ApiDescription", &iZr4Z, nil, nil, ks, &e6t9K)
+var sacGL = f("ApiId", &ioC68, nil, nil, ks, &eacGL)
+var sI7tH = f("ApiKey", &ioC68, nil, nil, ks, &eI7tH)
+var sVacV = f("ApiName", &ioC68, nil, nil, ks, &eVacV)
+var sR93T = f("ApiSpecificationMd5Hash", &iAMCy, nil, nil, ks, &eR93T)
+var sEH0y = f("ApiSpecificationUploadUrl", &ioC68, nil, nil, ks, &eEH0y)
+var slynn = f("ApiSpecificationUploadUrlExpiresAt", &inIVj, nil, &t39, kt, &elynn)
+var sTZDe = f("DataSetId", &itlYD, nil, nil, ks, &eTZDe)
+var s6OOm = f("ProtocolType", &iJXtT, nil, nil, ks, &e6OOm)
+var s1qdE = f("RevisionId", &itlYD, nil, nil, ks, &e1qdE)
+var si6lM = f("Stage", &ioC68, nil, nil, ks, &ei6lM)
+var sGlJb = s(&iGlJb, &mGlJb, nil, kT, &eGlJb)
+var si2Kp = f("AssetName", &ituzq, nil, nil, ks, &ei2Kp)
+var sYcvc = s(&iYcvc, &mYcvc, nil, kT, &eYcvc)
+var sbg6Y = f("AssetName", &ituzq, nil, nil, ks, &ebg6Y)
+var sDgQi = f("DataSetId", &itlYD, nil, nil, ks, &eDgQi)
+var ssq45 = f("Md5Hash", &iAMCy, nil, nil, ks, &esq45)
+var szD9d = f("RevisionId", &itlYD, nil, nil, ks, &ezD9d)
+var s5XYA = s(&i5XYA, &m5XYA, nil, kT, &e5XYA)
+var siW0d = f("AssetName", &ituzq, nil, nil, ks, &eiW0d)
+var sYTup = f("DataSetId", &itlYD, nil, nil, ks, &eYTup)
+var sLa92 = f("Md5Hash", &iAMCy, nil, nil, ks, &eLa92)
+var sDkx1 = f("RevisionId", &itlYD, nil, nil, ks, &eDkx1)
+var su94f = f("SignedUrl", &ioC68, nil, nil, ks, &eu94f)
+var sAMHL = f("SignedUrlExpiresAt", &inIVj, nil, &t39, kt, &eAMHL)
+var sDHga = s(&iDHga, &mDHga, nil, kT, &eDHga)
+var sXypp = f("CatalogId", &i4vtH, nil, nil, ks, &eXypp)
+var szQRM = f("Database", &iPKjo, &mPKjo, nil, kT, &ezQRM)
+var smCE5 = f("Table", &iVRuQ, &mVRuQ, nil, kT, &emCE5)
+var s2nNY = f("RoleArn", &iRsV6, nil, nil, ks, &e2nNY)
+var stpW7 = f("DataSetId", &itlYD, nil, nil, ks, &etpW7)
+var sCQq5 = f("RevisionId", &itlYD, nil, nil, ks, &eCQq5)
+var s56QB = s(&i56QB, &m56QB, nil, kT, &e56QB)
+var sOfQO = f("CatalogId", &i4vtH, nil, nil, ks, &eOfQO)
+var sd7qk = f("Database", &iPKjo, &mPKjo, nil, kT, &ed7qk)
+var s0Vfi = f("Table", &iVRuQ, &mVRuQ, nil, kT, &e0Vfi)
+var s9ihH = f("RoleArn", &iRsV6, nil, nil, ks, &e9ihH)
+var sZSv6 = f("DataSetId", &itlYD, nil, nil, ks, &eZSv6)
+var saZ8F = f("RevisionId", &itlYD, nil, nil, ks, &eaZ8F)
+var slYW4 = s(&ilYW4, &mlYW4, nil, kT, &elYW4)
+var sPGQQ = f("AssetSources", &iv3WV, &mv3WV, nil, kL, &ePGQQ)
+var sOK2z = f("DataSetId", &itlYD, nil, nil, ks, &eOK2z)
+var shHZQ = f("RevisionId", &itlYD, nil, nil, ks, &ehHZQ)
+var sbB1u = s(&ibB1u, &mbB1u, nil, kT, &ebB1u)
+var sM8hY = f("AssetSources", &iv3WV, &mv3WV, nil, kL, &eM8hY)
+var sxvwl = f("DataSetId", &itlYD, nil, nil, ks, &exvwl)
+var svMIc = f("RevisionId", &itlYD, nil, nil, ks, &evMIc)
+var swIqZ = s(&iwIqZ, &mwIqZ, nil, kT, &ewIqZ)
+var sYlO8 = f("AssetSources", &iRcJe, &mRcJe, nil, kL, &eYlO8)
+var saBLn = f("DataSetId", &itlYD, nil, nil, ks, &eaBLn)
+var sLz4k = f("RevisionId", &itlYD, nil, nil, ks, &eLz4k)
+var sO10K = s(&iO10K, &mO10K, nil, kT, &eO10K)
+var swv7N = f("AssetSources", &iRcJe, &mRcJe, nil, kL, &ewv7N)
+var sOC35 = f("DataSetId", &itlYD, nil, nil, ks, &eOC35)
+var sjZyo = f("RevisionId", &itlYD, nil, nil, ks, &ejZyo)
+var sw1MU = s(&iw1MU, &mw1MU, &t41, kT, &ew1MU)
+var svx6u = f("Message", &ioC68, nil, nil, ks, &evx6u)
+var sZXza = s(&iZXza, &mZXza, nil, kT, &eZXza)
+var sPUDe = f("Arn", &ic9eP, nil, nil, ks, &ePUDe)
+var sBLb4 = f("AssetConfiguration", &iTv8p, &mTv8p, nil, kT, &eBLb4)
+var s2eju = f("CreatedAt", &inIVj, nil, &t39, kt, &e2eju)
+var sfrm6 = f("Details", &idkFy, &mdkFy, nil, kT, &efrm6)
+var sTHbn = f("Errors", &i3kb1, &m3kb1, nil, kL, &eTHbn)
+var sytVA = f("Id", &itlYD, nil, nil, ks, &eytVA)
+var sZgAs = f("State", &i6SLx, nil, nil, ks, &eZgAs)
+var smpLa = f("Type", &ixmMB, nil, nil, ks, &empLa)
+var sDgVk = f("UpdatedAt", &inIVj, nil, &t39, kt, &eDgVk)
+var s8Paw = s(&i8Paw, &m8Paw, nil, kT, &e8Paw)
+var sT4mW = f("Code", &i77U8, nil, nil, ks, &eT4mW)
+var sb3jT = f("Details", &iGme1, &mGme1, nil, kT, &eb3jT)
+var sZ87i = f("LimitName", &i8SYB, nil, nil, ks, &eZ87i)
+var sguA5 = f("LimitValue", &iup66, nil, nil, kx, &eguA5)
+var sjcL6 = f("Message", &ioC68, nil, nil, ks, &ejcL6)
+var sb7Gk = f("ResourceId", &ioC68, nil, nil, ks, &eb7Gk)
+var swEcK = f("ResourceType", &iYsRV, nil, nil, ks, &ewEcK)
+var s8SYB = s(&i8SYB, nil, nil, ks, &e8SYB)
+var sYsRV = s(&iYsRV, nil, nil, ks, &eYsRV)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var s0uYV = s(&i0uYV, &m0uYV, nil, kT, &e0uYV)
+var sXdr4 = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eXdr4)
+var swnpG = s(&iwnpG, &mwnpG, nil, kT, &ewnpG)
+var sl8n8 = f("LakeFormationDataPermissionDetails", &inY5G, &mnY5G, nil, kT, &el8n8)
+var seMBG = f("LakeFormationDataPermissionType", &iApBK, nil, nil, ks, &eeMBG)
+var so27A = f("Permissions", &iWjS2, &mWjS2, nil, kL, &eo27A)
+var sJXzh = f("RoleArn", &iRsV6, nil, nil, ks, &eJXzh)
+var snY5G = s(&inY5G, &mnY5G, nil, kT, &enY5G)
+var sCEaj = f("LFTagPolicy", &ivbVb, &mvbVb, nil, kT, &eCEaj)
+var sApBK = s(&iApBK, nil, nil, ks, &eApBK)
+var sq0xh = s(&iq0xh, &mq0xh, nil, kT, &eq0xh)
+var sPQ6W = f("Database", &ioC68, nil, nil, ks, &ePQ6W)
+var s3D2c = f("Table", &ioC68, nil, nil, ks, &e3D2c)
+var smda2 = s(&imda2, nil, nil, ks, &emda2)
+var s7BlG = s(&i7BlG, &m7BlG, nil, kT, &e7BlG)
+var s5O0Y = f("Database", &iJWDS, &mJWDS, nil, kT, &e5O0Y)
+var s9lbl = f("Table", &iN9g0, &mN9g0, nil, kT, &e9lbl)
+var sIMvY = s(&iIMvY, nil, nil, ks, &eIMvY)
+var szEJy = s(&izEJy, &mzEJy, nil, kT, &ezEJy)
+var shcDa = f("TagKey", &pString, nil, nil, ks, &ehcDa)
+var sL74p = f("TagValues", &iDwzW, &mDwzW, nil, kL, &eL74p)
+var svbVb = s(&ivbVb, &mvbVb, nil, kT, &evbVb)
+var sjHtA = f("CatalogId", &i4vtH, nil, nil, ks, &ejHtA)
+var sig8V = f("ResourceType", &iIMvY, nil, nil, ks, &eig8V)
+var sQ4kL = f("ResourceDetails", &i7BlG, &m7BlG, nil, kT, &eQ4kL)
+var sDLBp = s(&iDLBp, nil, nil, ks, &eDLBp)
+var sEl14 = s(&iEl14, &mEl14, nil, kL, &eEl14)
+var sEXPU = f("member", &ioC68, nil, nil, ks, &eEXPU)
+var sGeZC = s(&iGeZC, &mGeZC, nil, kL, &eGeZC)
+var se9mH = f("member", &itA6E, &mtA6E, nil, kT, &ee9mH)
+var swbCM = s(&iwbCM, &mwbCM, nil, kL, &ewbCM)
+var sqimy = f("member", &iwGpm, &mwGpm, nil, kT, &eqimy)
+var sRcJe = s(&iRcJe, &mRcJe, nil, kL, &eRcJe)
+var s5yIp = f("member", &isDUB, &msDUB, nil, kT, &e5yIp)
+var szuSe = s(&izuSe, &mzuSe, nil, kL, &ezuSe)
+var s4pRL = f("member", &ieq4b, nil, nil, ks, &e4pRL)
+var sViRX = s(&iViRX, &mViRX, nil, kL, &eViRX)
+var s4Y7X = f("member", &iPRln, &mPRln, nil, kT, &e4Y7X)
+var sXnqB = s(&iXnqB, &mXnqB, nil, kL, &eXnqB)
+var sffgu = f("member", &igF4X, &mgF4X, nil, kT, &effgu)
+var sjtay = s(&ijtay, &mjtay, nil, kL, &ejtay)
+var sSxqC = f("member", &inJYi, &mnJYi, nil, kT, &eSxqC)
+var sAAWQ = s(&iAAWQ, &mAAWQ, nil, kL, &eAAWQ)
+var sQA6j = f("member", &iZXza, &mZXza, nil, kT, &eQA6j)
+var s3kb1 = s(&i3kb1, &m3kb1, nil, kL, &e3kb1)
+var sS9JF = f("member", &i8Paw, &m8Paw, nil, kT, &eS9JF)
+var sOc98 = s(&iOc98, &mOc98, nil, kL, &eOc98)
+var sl0QD = f("member", &i0uYV, &m0uYV, nil, kT, &el0QD)
+var sJYsi = s(&iJYsi, &mJYsi, nil, kL, &eJYsi)
+var sUKgI = f("member", &iq0xh, &mq0xh, nil, kT, &eUKgI)
+var sWjS2 = s(&iWjS2, &mWjS2, nil, kL, &eWjS2)
+var smcuP = f("member", &imda2, nil, nil, ks, &emcuP)
+var sgSsU = s(&igSsU, &mgSsU, nil, kL, &egSsU)
+var sXRn1 = f("member", &izEJy, &mzEJy, nil, kT, &eXRn1)
+var sDwzW = s(&iDwzW, &mDwzW, nil, kL, &eDwzW)
+var sBd7j = f("member", &pString, nil, nil, ks, &eBd7j)
+var sk46f = s(&ik46f, &mk46f, nil, kL, &ek46f)
+var sapZO = f("member", &iyGTk, &myGTk, nil, kT, &eapZO)
+var sv3WV = s(&iv3WV, &mv3WV, nil, kL, &ev3WV)
+var sULOD = f("member", &ivIHI, &mvIHI, nil, kT, &eULOD)
+var sfBp8 = s(&ifBp8, &mfBp8, nil, kL, &efBp8)
+var sjUOl = f("member", &i7Fz4, &m7Fz4, nil, kT, &ejUOl)
+var smvGn = s(&imvGn, &mmvGn, nil, kL, &emvGn)
+var snzGw = f("member", &iq0xG, &mq0xG, nil, kT, &enzGw)
+var soKV0 = s(&ioKV0, &moKV0, nil, kL, &eoKV0)
+var spbdR = f("member", &ic67d, &mc67d, nil, kT, &epbdR)
+var sQ5Ti = s(&iQ5Ti, &mQ5Ti, nil, kL, &eQ5Ti)
+var sO0K7 = f("member", &iKhh8, &mKhh8, nil, kT, &eO0K7)
+var sExNZ = s(&iExNZ, &mExNZ, nil, kL, &eExNZ)
+var sfp6D = f("member", &iQGCD, &mQGCD, nil, kT, &efp6D)
+var sPTcJ = s(&iPTcJ, &mPTcJ, nil, kL, &ePTcJ)
+var svQWp = f("member", &iKbtW, nil, nil, ks, &evQWp)
+var szWul = s(&izWul, &mzWul, nil, kL, &ezWul)
+var sa0Bu = f("member", &i40B7, &m40B7, nil, kT, &ea0Bu)
+var sIiOC = s(&iIiOC, &mIiOC, nil, kM, &eIiOC)
+var sfKYM = f("key", &ioC68, nil, nil, ks, &efKYM)
+var sTmtp = f("value", &ioC68, nil, nil, ks, &eTmtp)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s3ogm = s(&i3ogm, &m3ogm, nil, kT, &e3ogm)
+var syZzo = f("DataUpdate", &ijkTj, &mjkTj, nil, kT, &eyZzo)
+var sOEzG = f("Deprecation", &iuoz4, &muoz4, nil, kT, &eOEzG)
+var sIbT4 = f("SchemaChange", &inNxQ, &mnNxQ, nil, kT, &eIbT4)
+var syKtS = s(&iyKtS, nil, nil, ks, &eyKtS)
+var sR7Pd = s(&iR7Pd, nil, nil, ks, &eR7Pd)
+var skEGx = s(&ikEGx, &mkEGx, nil, kT, &ekEGx)
+var sm1M9 = f("ProductId", &ioC68, nil, nil, ks, &em1M9)
+var st8It = f("DataGrantId", &ioC68, nil, nil, ks, &et8It)
+var sJXtT = s(&iJXtT, nil, nil, ks, &eJXtT)
+var syGTk = s(&iyGTk, &myGTk, nil, kT, &eyGTk)
+var sEuJ5 = f("Name", &i281Z, nil, nil, ks, &eEuJ5)
+var somlK = f("SenderPrincipal", &i7lGz, nil, nil, ks, &eomlK)
+var sa0ro = f("ReceiverPrincipal", &i9HIM, nil, nil, ks, &ea0ro)
+var scNej = f("AcceptanceState", &iYyu5, nil, nil, ks, &ecNej)
+var sDh3Y = f("AcceptedAt", &inIVj, nil, &t39, kt, &eDh3Y)
+var sNWQe = f("EndsAt", &inIVj, nil, &t39, kt, &eNWQe)
+var sQID2 = f("DataSetId", &itlYD, nil, nil, ks, &eQID2)
+var seOPk = f("Id", &itlYD, nil, nil, ks, &eeOPk)
+var sgwoG = f("Arn", &ic9eP, nil, nil, ks, &egwoG)
+var sgwRJ = f("CreatedAt", &inIVj, nil, &t39, kt, &egwRJ)
+var s3sPv = f("UpdatedAt", &inIVj, nil, &t39, kt, &e3sPv)
+var s9HIM = s(&i9HIM, nil, nil, ks, &e9HIM)
+var ssiHH = s(&isiHH, &msiHH, nil, kT, &esiHH)
+var sVGmX = f("Arn", &ioC68, nil, nil, ks, &eVGmX)
+var svIHI = s(&ivIHI, &mvIHI, nil, kT, &evIHI)
+var sxnnd = f("DataShareArn", &ioC68, nil, nil, ks, &exnnd)
+var s7Fz4 = s(&i7Fz4, &m7Fz4, nil, kT, &e7Fz4)
+var sq9Df = f("Arn", &ioC68, nil, nil, ks, &eq9Df)
+var spTfe = f("Database", &ioC68, nil, nil, ks, &epTfe)
+var shk9Y = f("Function", &ioC68, nil, nil, ks, &ehk9Y)
+var skRMW = f("Table", &ioC68, nil, nil, ks, &ekRMW)
+var s3OSs = f("Schema", &ioC68, nil, nil, ks, &e3OSs)
+var sGFZu = f("View", &ioC68, nil, nil, ks, &eGFZu)
+var sO5Tu = s(&iO5Tu, &mO5Tu, nil, kT, &eO5Tu)
+var s0UcT = f("ExportAssetToSignedUrl", &iwGIa, &mwGIa, nil, kT, &e0UcT)
+var sLcs7 = f("ExportAssetsToS3", &iYZrI, &mYZrI, nil, kT, &eLcs7)
+var sD10P = f("ExportRevisionsToS3", &iyPkM, &myPkM, nil, kT, &eD10P)
+var sgfwq = f("ImportAssetFromSignedUrl", &iYcvc, &mYcvc, nil, kT, &egfwq)
+var sgybs = f("ImportAssetsFromS3", &iwIqZ, &mwIqZ, nil, kT, &egybs)
+var slYmx = f("ImportAssetsFromRedshiftDataShares", &ilYW4, &mlYW4, nil, kT, &elYmx)
+var siMBE = f("ImportAssetFromApiGatewayApi", &iFXBU, &mFXBU, nil, kT, &eiMBE)
+var sHfUQ = f("CreateS3DataAccessFromS3Bucket", &ig4GT, &mg4GT, nil, kT, &eHfUQ)
+var sriaA = f("ImportAssetsFromLakeFormationTagPolicy", &iDHga, &mDHga, nil, kT, &eriaA)
+var svunP = s(&ivunP, &mvunP, &t42, kT, &evunP)
+var sYgrR = f("Message", &ioC68, nil, nil, ks, &eYgrR)
+var sPVt0 = f("ResourceId", &ioC68, nil, nil, ks, &ePVt0)
+var szgDS = f("ResourceType", &igfo9, nil, nil, ks, &ezgDS)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sdkFy = s(&idkFy, &mdkFy, nil, kT, &edkFy)
+var s7vM0 = f("ExportAssetToSignedUrl", &iCyVD, &mCyVD, nil, kT, &e7vM0)
+var sdyKR = f("ExportAssetsToS3", &iAogS, &mAogS, nil, kT, &edyKR)
+var siaK4 = f("ExportRevisionsToS3", &iMXVb, &mMXVb, nil, kT, &eiaK4)
+var sUlJ1 = f("ImportAssetFromSignedUrl", &i5XYA, &m5XYA, nil, kT, &eUlJ1)
+var sB58v = f("ImportAssetsFromS3", &iO10K, &mO10K, nil, kT, &eB58v)
+var siG5R = f("ImportAssetsFromRedshiftDataShares", &ibB1u, &mbB1u, nil, kT, &eiG5R)
+var sv5QF = f("ImportAssetFromApiGatewayApi", &inQlM, &mnQlM, nil, kT, &ev5QF)
+var s1FSl = f("CreateS3DataAccessFromS3Bucket", &iCslo, &mCslo, nil, kT, &e1FSl)
+var sBBtZ = f("ImportAssetsFromLakeFormationTagPolicy", &i56QB, &m56QB, nil, kT, &eBBtZ)
+var sq0xG = s(&iq0xG, &mq0xG, nil, kT, &eq0xG)
+var sERk8 = f("Bucket", &ioC68, nil, nil, ks, &eERk8)
+var s3ByN = f("KeyPattern", &ioC68, nil, nil, ks, &e3ByN)
+var sQwkY = f("RevisionId", &itlYD, nil, nil, ks, &eQwkY)
+var sc67d = s(&ic67d, &mc67d, nil, kT, &ec67d)
+var shMfV = f("Arn", &ic9eP, nil, nil, ks, &ehMfV)
+var sRu3Z = f("Comment", &ibZbp, nil, nil, ks, &eRu3Z)
+var sCWQV = f("CreatedAt", &inIVj, nil, &t39, kt, &eCWQV)
+var s0eAv = f("DataSetId", &itlYD, nil, nil, ks, &e0eAv)
+var sA0e1 = f("Finalized", &izBjx, nil, nil, kz, &eA0e1)
+var sS2Oz = f("Id", &itlYD, nil, nil, ks, &eS2Oz)
+var sSACr = f("SourceId", &itlYD, nil, nil, ks, &eSACr)
+var sHX13 = f("UpdatedAt", &inIVj, nil, &t39, kt, &eHX13)
+var sfw3v = f("RevocationComment", &ieHVO, nil, nil, ks, &efw3v)
+var soMV5 = f("Revoked", &izBjx, nil, nil, kz, &eoMV5)
+var srDiL = f("RevokedAt", &inIVj, nil, &t39, kt, &erDiL)
+var sA8bj = s(&iA8bj, &mA8bj, nil, kT, &eA8bj)
+var s82TQ = f("DataSetId", &itlYD, nil, nil, ks, &e82TQ)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var s2E7d = s(&i2E7d, &m2E7d, nil, kT, &e2E7d)
+var sZ50z = f("Bucket", &ioC68, nil, nil, ks, &eZ50z)
+var s1YNT = f("KeyPrefixes", &iEl14, &mEl14, nil, kL, &e1YNT)
+var syXfK = f("Keys", &iEl14, &mEl14, nil, kL, &eyXfK)
+var s5LIq = f("S3AccessPointAlias", &ioC68, nil, nil, ks, &e5LIq)
+var sejeq = f("S3AccessPointArn", &ioC68, nil, nil, ks, &eejeq)
+var seOvR = f("KmsKeysToGrant", &iOc98, &mOc98, nil, kL, &eeOvR)
+var smGwt = s(&imGwt, &mmGwt, nil, kT, &emGwt)
+var s5HwI = f("Bucket", &ioC68, nil, nil, ks, &e5HwI)
+var sJlbN = f("KeyPrefixes", &iEl14, &mEl14, nil, kL, &eJlbN)
+var sSsc7 = f("Keys", &iEl14, &mEl14, nil, kL, &eSsc7)
+var sefGw = f("KmsKeysToGrant", &iOc98, &mOc98, nil, kL, &eefGw)
+var sKhh8 = s(&iKhh8, &mKhh8, nil, kT, &eKhh8)
+var sr991 = f("KeyPrefixes", &iEl14, &mEl14, nil, kL, &er991)
+var snjnm = f("Keys", &iEl14, &mEl14, nil, kL, &enjnm)
+var sStQD = s(&iStQD, &mStQD, nil, kT, &eStQD)
+var sMIHu = f("Size", &iD671, nil, nil, kx, &eMIHu)
+var sQGCD = s(&iQGCD, &mQGCD, nil, kT, &eQGCD)
+var szWNl = f("Name", &ioC68, nil, nil, ks, &ezWNl)
+var soYym = f("Type", &iVhvc, nil, nil, ks, &eoYym)
+var sL95L = f("Description", &ioC68, nil, nil, ks, &eL95L)
+var snNxQ = s(&inNxQ, &mnNxQ, nil, kT, &enNxQ)
+var sH2gZ = f("Changes", &iExNZ, &mExNZ, nil, kL, &eH2gZ)
+var saqAt = f("SchemaChangeAt", &inIVj, nil, &t39, kt, &eaqAt)
+var sVhvc = s(&iVhvc, nil, nil, ks, &eVhvc)
+var swG0T = s(&iwG0T, &mwG0T, nil, kT, &ewG0T)
+var sZRPZ = f("LakeFormationTagPolicies", &iJYsi, &mJYsi, nil, kL, &eZRPZ)
+var sjy4R = f("RedshiftDataShares", &ifBp8, &mfBp8, nil, kL, &ejy4R)
+var sCtPU = f("S3DataAccesses", &iQ5Ti, &mQ5Ti, nil, kL, &eCtPU)
+var s7lGz = s(&i7lGz, nil, nil, ks, &e7lGz)
+var sclCT = s(&iclCT, nil, nil, ks, &eclCT)
+var szn4q = s(&izn4q, &mzn4q, &t43, kT, &ezn4q)
+var sE1bL = f("LimitName", &iDLBp, nil, nil, ks, &eE1bL)
+var sSHqX = f("LimitValue", &iup66, nil, nil, kx, &eSHqX)
+var sy246 = f("Message", &ioC68, nil, nil, ks, &ey246)
+var s6SLx = s(&i6SLx, nil, nil, ks, &e6SLx)
+var sN9g0 = s(&iN9g0, &mN9g0, nil, kT, &eN9g0)
+var sCavh = f("Expression", &igSsU, &mgSsU, nil, kL, &eCavh)
+var sVRuQ = s(&iVRuQ, &mVRuQ, nil, kT, &eVRuQ)
+var ssNuC = f("Expression", &igSsU, &mgSsU, nil, kL, &esNuC)
+var shTVa = f("Permissions", &iPTcJ, &mPTcJ, nil, kL, &ehTVa)
+var sKbtW = s(&iKbtW, nil, nil, ks, &eKbtW)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &ioC68, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &ioC68, nil, nil, ks, &eevSQ)
+var sOkKV = s(&iOkKV, &mOkKV, &t44, kT, &eOkKV)
+var smGb8 = f("Message", &ioC68, nil, nil, ks, &emGb8)
+var snIVj = s(&inIVj, nil, &t45, kt, &enIVj)
+var sxmMB = s(&ixmMB, nil, nil, ks, &exmMB)
+var sOfYK = s(&iOfYK, &mOfYK, &t46, kT, &eOfYK)
+var sd9Ix = f("Message", &ioC68, nil, nil, ks, &ed9Ix)
+var sWMnf = f("ExceptionCause", &ihayn, nil, nil, ks, &eWMnf)
+var sxphs = s(&ixphs, &mxphs, nil, kT, &exphs)
+var sXHgc = f("DataGrantArn", &ibA8G, nil, &t47, ks, &eXHgc)
+var skWnc = s(&ikWnc, &mkWnc, nil, kT, &ekWnc)
+var sklIW = f("Name", &i281Z, nil, nil, ks, &eklIW)
+var s6knp = f("SenderPrincipal", &i7lGz, nil, nil, ks, &e6knp)
+var sr2iI = f("ReceiverPrincipal", &i9HIM, nil, nil, ks, &er2iI)
+var sUdOA = f("Description", &ilE3A, nil, nil, ks, &eUdOA)
+var s0hyE = f("AcceptanceState", &iYyu5, nil, nil, ks, &e0hyE)
+var sSjKx = f("AcceptedAt", &inIVj, nil, &t39, kt, &eSjKx)
+var sPIX3 = f("EndsAt", &inIVj, nil, &t39, kt, &ePIX3)
+var sui0O = f("GrantDistributionScope", &i7Ym7, nil, nil, ks, &eui0O)
+var s4LYM = f("DataSetId", &itlYD, nil, nil, ks, &e4LYM)
+var sGWcX = f("Id", &itlYD, nil, nil, ks, &eGWcX)
+var sbAvE = f("Arn", &ic9eP, nil, nil, ks, &ebAvE)
+var st6Ar = f("CreatedAt", &inIVj, nil, &t39, kt, &et6Ar)
+var sK80s = f("UpdatedAt", &inIVj, nil, &t39, kt, &eK80s)
+var sC8kH = s(&iC8kH, &mC8kH, nil, kT, &eC8kH)
+var sOaf7 = f("JobId", &itlYD, nil, &t47, ks, &eOaf7)
+var sCE7P = s(&iCE7P, &mCE7P, nil, kT, &eCE7P)
+var skrGS = f("Name", &i281Z, nil, nil, ks, &ekrGS)
+var sXNvI = f("GrantDistributionScope", &i7Ym7, nil, nil, ks, &eXNvI)
+var skoWP = f("ReceiverPrincipal", &i9HIM, nil, nil, ks, &ekoWP)
+var s0ZLK = f("SourceDataSetId", &itlYD, nil, nil, ks, &e0ZLK)
+var sZlkX = f("EndsAt", &inIVj, nil, &t39, kt, &eZlkX)
+var sOmld = f("Description", &iaKgY, nil, nil, ks, &eOmld)
+var s703u = f("Tags", &iIiOC, &mIiOC, nil, kM, &e703u)
+var sRzEm = s(&iRzEm, &mRzEm, nil, kT, &eRzEm)
+var sOpSW = f("Name", &i281Z, nil, nil, ks, &eOpSW)
+var s0mww = f("SenderPrincipal", &i7lGz, nil, nil, ks, &e0mww)
+var sx9Ro = f("ReceiverPrincipal", &i9HIM, nil, nil, ks, &ex9Ro)
+var sqD1r = f("Description", &ilE3A, nil, nil, ks, &eqD1r)
+var sUfF8 = f("AcceptanceState", &iYyu5, nil, nil, ks, &eUfF8)
+var s6Rro = f("AcceptedAt", &inIVj, nil, &t39, kt, &e6Rro)
+var scQhN = f("EndsAt", &inIVj, nil, &t39, kt, &ecQhN)
+var sjizU = f("GrantDistributionScope", &i7Ym7, nil, nil, ks, &ejizU)
+var sl8v3 = f("DataSetId", &itlYD, nil, nil, ks, &el8v3)
+var sG10c = f("SourceDataSetId", &itlYD, nil, nil, ks, &eG10c)
+var sEQ6y = f("Id", &itlYD, nil, nil, ks, &eEQ6y)
+var stGCo = f("Arn", &ic9eP, nil, nil, ks, &etGCo)
+var sTCK0 = f("CreatedAt", &inIVj, nil, &t39, kt, &eTCK0)
+var sG7R4 = f("UpdatedAt", &inIVj, nil, &t39, kt, &eG7R4)
+var skv9o = f("Tags", &iIiOC, &mIiOC, nil, kM, &ekv9o)
+var s4jr2 = s(&i4jr2, &m4jr2, nil, kT, &e4jr2)
+var sC04Q = f("AssetType", &iyaXn, nil, nil, ks, &eC04Q)
+var sgXRB = f("Description", &iaKgY, nil, nil, ks, &egXRB)
+var s7eDS = f("Name", &iLDAO, nil, nil, ks, &e7eDS)
+var sevUs = f("Tags", &iIiOC, &mIiOC, nil, kM, &eevUs)
+var sVuFy = s(&iVuFy, &mVuFy, nil, kT, &eVuFy)
+var sG4pf = f("Arn", &ic9eP, nil, nil, ks, &eG4pf)
+var sFzdX = f("AssetType", &iyaXn, nil, nil, ks, &eFzdX)
+var sj1E3 = f("CreatedAt", &inIVj, nil, &t39, kt, &ej1E3)
+var sA84z = f("Description", &iaKgY, nil, nil, ks, &eA84z)
+var siwBV = f("Id", &itlYD, nil, nil, ks, &eiwBV)
+var sPkgX = f("Name", &iLDAO, nil, nil, ks, &ePkgX)
+var sit1I = f("Origin", &iR7Pd, nil, nil, ks, &eit1I)
+var sWXAZ = f("OriginDetails", &ikEGx, &mkEGx, nil, kT, &eWXAZ)
+var sO3qj = f("SourceId", &itlYD, nil, nil, ks, &eO3qj)
+var s23JW = f("Tags", &iIiOC, &mIiOC, nil, kM, &e23JW)
+var sEHwH = f("UpdatedAt", &inIVj, nil, &t39, kt, &eEHwH)
+var sulUy = s(&iulUy, &mulUy, nil, kT, &eulUy)
+var sTi8F = f("Action", &iwjkT, &mwjkT, nil, kT, &eTi8F)
+var sB41C = f("Event", &io44t, &mo44t, nil, kT, &eB41C)
+var sT8a3 = f("Tags", &iIiOC, &mIiOC, nil, kM, &eT8a3)
+var shbae = s(&ihbae, &mhbae, nil, kT, &ehbae)
+var srq4e = f("Action", &iwjkT, &mwjkT, nil, kT, &erq4e)
+var sMsFc = f("Arn", &ic9eP, nil, nil, ks, &eMsFc)
+var s5PcG = f("CreatedAt", &inIVj, nil, &t39, kt, &e5PcG)
+var szVGu = f("Event", &io44t, &mo44t, nil, kT, &ezVGu)
+var seY9P = f("Id", &itlYD, nil, nil, ks, &eeY9P)
+var sYrRA = f("Tags", &iIiOC, &mIiOC, nil, kM, &eYrRA)
+var s4Ugz = f("UpdatedAt", &inIVj, nil, &t39, kt, &e4Ugz)
+var spVoL = s(&ipVoL, &mpVoL, nil, kT, &epVoL)
+var s9T19 = f("AssetConfiguration", &iTv8p, &mTv8p, nil, kT, &e9T19)
+var sPvNH = f("Details", &iO5Tu, &mO5Tu, nil, kT, &ePvNH)
+var sTIut = f("Type", &ixmMB, nil, nil, ks, &eTIut)
+var sqkAw = s(&iqkAw, &mqkAw, nil, kT, &eqkAw)
+var sSj5I = f("Arn", &ic9eP, nil, nil, ks, &eSj5I)
+var st0X1 = f("AssetConfiguration", &iTv8p, &mTv8p, nil, kT, &et0X1)
+var s7ioJ = f("CreatedAt", &inIVj, nil, &t39, kt, &e7ioJ)
+var shLNH = f("Details", &idkFy, &mdkFy, nil, kT, &ehLNH)
+var s5BQ1 = f("Errors", &i3kb1, &m3kb1, nil, kL, &e5BQ1)
+var stvl8 = f("Id", &itlYD, nil, nil, ks, &etvl8)
+var s925F = f("State", &i6SLx, nil, nil, ks, &e925F)
+var s1uNv = f("Type", &ixmMB, nil, nil, ks, &e1uNv)
+var sAvbS = f("UpdatedAt", &inIVj, nil, &t39, kt, &eAvbS)
+var s8XwN = s(&i8XwN, &m8XwN, nil, kT, &e8XwN)
+var slbxo = f("Comment", &ibZbp, nil, nil, ks, &elbxo)
+var sX0Kj = f("DataSetId", &itlYD, nil, &t47, ks, &eX0Kj)
+var saYWU = f("Tags", &iIiOC, &mIiOC, nil, kM, &eaYWU)
+var sS1Fr = s(&iS1Fr, &mS1Fr, nil, kT, &eS1Fr)
+var sWUa6 = f("Arn", &ic9eP, nil, nil, ks, &eWUa6)
+var sGJip = f("Comment", &ibZbp, nil, nil, ks, &eGJip)
+var sMPRE = f("CreatedAt", &inIVj, nil, &t39, kt, &eMPRE)
+var slYfK = f("DataSetId", &itlYD, nil, nil, ks, &elYfK)
+var sq74r = f("Finalized", &izBjx, nil, nil, kz, &eq74r)
+var s9eiT = f("Id", &itlYD, nil, nil, ks, &e9eiT)
+var sNQoD = f("SourceId", &itlYD, nil, nil, ks, &eNQoD)
+var srvfG = f("Tags", &iIiOC, &mIiOC, nil, kM, &ervfG)
+var sKmmN = f("UpdatedAt", &inIVj, nil, &t39, kt, &eKmmN)
+var sjLVf = f("RevocationComment", &ieHVO, nil, nil, ks, &ejLVf)
+var sFwXb = f("Revoked", &izBjx, nil, nil, kz, &eFwXb)
+var sFDBG = f("RevokedAt", &inIVj, nil, &t39, kt, &eFDBG)
+var sLsBc = s(&iLsBc, &mLsBc, nil, kT, &eLsBc)
+var s4Jh0 = f("AssetId", &itlYD, nil, &t47, ks, &e4Jh0)
+var snnRQ = f("DataSetId", &itlYD, nil, &t47, ks, &ennRQ)
+var soqix = f("RevisionId", &itlYD, nil, &t47, ks, &eoqix)
+var sNGZ0 = s(&iNGZ0, &mNGZ0, nil, kT, &eNGZ0)
+var sbpn5 = f("DataGrantId", &iQX39, nil, &t47, ks, &ebpn5)
+var sC1vi = s(&iC1vi, &mC1vi, nil, kT, &eC1vi)
+var suxDM = f("DataSetId", &itlYD, nil, &t47, ks, &euxDM)
+var s055h = s(&i055h, &m055h, nil, kT, &e055h)
+var s62m3 = f("EventActionId", &ioC68, nil, &t47, ks, &e62m3)
+var sLMsS = s(&iLMsS, &mLMsS, nil, kT, &eLMsS)
+var sJJ8c = f("DataSetId", &itlYD, nil, &t47, ks, &eJJ8c)
+var shrds = f("RevisionId", &itlYD, nil, &t47, ks, &ehrds)
+var sC5Xy = s(&iC5Xy, &mC5Xy, nil, kT, &eC5Xy)
+var spFwV = f("AssetId", &itlYD, nil, &t47, ks, &epFwV)
+var sZPkU = f("DataSetId", &itlYD, nil, &t47, ks, &eZPkU)
+var sYyGV = f("RevisionId", &itlYD, nil, &t47, ks, &eYyGV)
+var spjlH = s(&ipjlH, &mpjlH, nil, kT, &epjlH)
+var s9ouy = f("Arn", &ic9eP, nil, nil, ks, &e9ouy)
+var smxWQ = f("AssetDetails", &iSgrh, &mSgrh, nil, kT, &emxWQ)
+var sepSC = f("AssetType", &iyaXn, nil, nil, ks, &eepSC)
+var sBPGL = f("CreatedAt", &inIVj, nil, &t39, kt, &eBPGL)
+var siHJR = f("DataSetId", &itlYD, nil, nil, ks, &eiHJR)
+var sWHAf = f("Id", &itlYD, nil, nil, ks, &eWHAf)
+var skCTD = f("Name", &ituzq, nil, nil, ks, &ekCTD)
+var sVCRn = f("RevisionId", &itlYD, nil, nil, ks, &eVCRn)
+var s2hqi = f("SourceId", &itlYD, nil, nil, ks, &e2hqi)
+var siE0t = f("Tags", &iIiOC, &mIiOC, nil, kM, &eiE0t)
+var swIkA = f("UpdatedAt", &inIVj, nil, &t39, kt, &ewIkA)
+var st60c = s(&it60c, &mt60c, nil, kT, &et60c)
+var sA05d = f("DataGrantId", &iQX39, nil, &t47, ks, &eA05d)
+var sAvd4 = s(&iAvd4, &mAvd4, nil, kT, &eAvd4)
+var sx9JK = f("Name", &i281Z, nil, nil, ks, &ex9JK)
+var sFFBU = f("SenderPrincipal", &i7lGz, nil, nil, ks, &eFFBU)
+var svj3u = f("ReceiverPrincipal", &i9HIM, nil, nil, ks, &evj3u)
+var sc4ds = f("Description", &ilE3A, nil, nil, ks, &ec4ds)
+var s2jU8 = f("AcceptanceState", &iYyu5, nil, nil, ks, &e2jU8)
+var sawvr = f("AcceptedAt", &inIVj, nil, &t39, kt, &eawvr)
+var sdnNX = f("EndsAt", &inIVj, nil, &t39, kt, &ednNX)
+var sPcFu = f("GrantDistributionScope", &i7Ym7, nil, nil, ks, &ePcFu)
+var sQFgh = f("DataSetId", &itlYD, nil, nil, ks, &eQFgh)
+var sUFWW = f("SourceDataSetId", &itlYD, nil, nil, ks, &eUFWW)
+var sp7F9 = f("Id", &itlYD, nil, nil, ks, &ep7F9)
+var supmp = f("Arn", &ic9eP, nil, nil, ks, &eupmp)
+var swJT8 = f("CreatedAt", &inIVj, nil, &t39, kt, &ewJT8)
+var sY0np = f("UpdatedAt", &inIVj, nil, &t39, kt, &eY0np)
+var si70x = f("Tags", &iIiOC, &mIiOC, nil, kM, &ei70x)
+var sy1eP = s(&iy1eP, &my1eP, nil, kT, &ey1eP)
+var sufiB = f("DataSetId", &itlYD, nil, &t47, ks, &eufiB)
+var s184A = s(&i184A, &m184A, nil, kT, &e184A)
+var sMNkR = f("Arn", &ic9eP, nil, nil, ks, &eMNkR)
+var sCm5X = f("AssetType", &iyaXn, nil, nil, ks, &eCm5X)
+var s16Zk = f("CreatedAt", &inIVj, nil, &t39, kt, &e16Zk)
+var sAHX7 = f("Description", &iaKgY, nil, nil, ks, &eAHX7)
+var st2wG = f("Id", &itlYD, nil, nil, ks, &et2wG)
+var ssQpL = f("Name", &iLDAO, nil, nil, ks, &esQpL)
+var sw8mR = f("Origin", &iR7Pd, nil, nil, ks, &ew8mR)
+var sPnTB = f("OriginDetails", &ikEGx, &mkEGx, nil, kT, &ePnTB)
+var sHKqt = f("SourceId", &itlYD, nil, nil, ks, &eHKqt)
+var s2gK0 = f("Tags", &iIiOC, &mIiOC, nil, kM, &e2gK0)
+var s6H48 = f("UpdatedAt", &inIVj, nil, &t39, kt, &e6H48)
+var svPEs = s(&ivPEs, &mvPEs, nil, kT, &evPEs)
+var sRQqo = f("EventActionId", &ioC68, nil, &t47, ks, &eRQqo)
+var sti9x = s(&iti9x, &mti9x, nil, kT, &eti9x)
+var sigUr = f("Action", &iwjkT, &mwjkT, nil, kT, &eigUr)
+var sTEGi = f("Arn", &ic9eP, nil, nil, ks, &eTEGi)
+var se2jj = f("CreatedAt", &inIVj, nil, &t39, kt, &ee2jj)
+var sAKxi = f("Event", &io44t, &mo44t, nil, kT, &eAKxi)
+var sOMAk = f("Id", &itlYD, nil, nil, ks, &eOMAk)
+var sOzH6 = f("Tags", &iIiOC, &mIiOC, nil, kM, &eOzH6)
+var sNsE7 = f("UpdatedAt", &inIVj, nil, &t39, kt, &eNsE7)
+var sHXw2 = s(&iHXw2, &mHXw2, nil, kT, &eHXw2)
+var sgn9k = f("JobId", &itlYD, nil, &t47, ks, &egn9k)
+var sLbPR = s(&iLbPR, &mLbPR, nil, kT, &eLbPR)
+var sgLEb = f("Arn", &ic9eP, nil, nil, ks, &egLEb)
+var sa5dq = f("AssetConfiguration", &iTv8p, &mTv8p, nil, kT, &ea5dq)
+var sCaiR = f("CreatedAt", &inIVj, nil, &t39, kt, &eCaiR)
+var sbIO4 = f("Details", &idkFy, &mdkFy, nil, kT, &ebIO4)
+var s8Hwf = f("Errors", &i3kb1, &m3kb1, nil, kL, &e8Hwf)
+var s7Ovw = f("Id", &itlYD, nil, nil, ks, &e7Ovw)
+var sp1QC = f("State", &i6SLx, nil, nil, ks, &ep1QC)
+var s5tEy = f("Type", &ixmMB, nil, nil, ks, &e5tEy)
+var sG7Jd = f("UpdatedAt", &inIVj, nil, &t39, kt, &eG7Jd)
+var sx7BI = s(&ix7BI, &mx7BI, nil, kT, &ex7BI)
+var sCbY1 = f("DataGrantArn", &ibA8G, nil, &t47, ks, &eCbY1)
+var s94eR = s(&i94eR, &m94eR, nil, kT, &e94eR)
+var sk3w3 = f("Name", &i281Z, nil, nil, ks, &ek3w3)
+var skU0D = f("SenderPrincipal", &i7lGz, nil, nil, ks, &ekU0D)
+var sNDio = f("ReceiverPrincipal", &i9HIM, nil, nil, ks, &eNDio)
+var sG1TM = f("Description", &ilE3A, nil, nil, ks, &eG1TM)
+var sEaq1 = f("AcceptanceState", &iYyu5, nil, nil, ks, &eEaq1)
+var s1u4u = f("AcceptedAt", &inIVj, nil, &t39, kt, &e1u4u)
+var sSo0l = f("EndsAt", &inIVj, nil, &t39, kt, &eSo0l)
+var sVZFV = f("GrantDistributionScope", &i7Ym7, nil, nil, ks, &eVZFV)
+var sEMqj = f("DataSetId", &itlYD, nil, nil, ks, &eEMqj)
+var slR0e = f("Id", &itlYD, nil, nil, ks, &elR0e)
+var slJNj = f("Arn", &ic9eP, nil, nil, ks, &elJNj)
+var sGEIU = f("CreatedAt", &inIVj, nil, &t39, kt, &eGEIU)
+var sgjjm = f("UpdatedAt", &inIVj, nil, &t39, kt, &egjjm)
+var s70wF = s(&i70wF, &m70wF, nil, kT, &e70wF)
+var sU1Oo = f("DataSetId", &itlYD, nil, &t47, ks, &eU1Oo)
+var sRB7U = f("RevisionId", &itlYD, nil, &t47, ks, &eRB7U)
+var sHFMb = s(&iHFMb, &mHFMb, nil, kT, &eHFMb)
+var sAmlY = f("Arn", &ic9eP, nil, nil, ks, &eAmlY)
+var s8iUu = f("Comment", &ibZbp, nil, nil, ks, &e8iUu)
+var szXsL = f("CreatedAt", &inIVj, nil, &t39, kt, &ezXsL)
+var sQR09 = f("DataSetId", &itlYD, nil, nil, ks, &eQR09)
+var sRyEg = f("Finalized", &izBjx, nil, nil, kz, &eRyEg)
+var syTuC = f("Id", &itlYD, nil, nil, ks, &eyTuC)
+var scog5 = f("SourceId", &itlYD, nil, nil, ks, &ecog5)
+var siOMq = f("Tags", &iIiOC, &mIiOC, nil, kM, &eiOMq)
+var sXkWK = f("UpdatedAt", &inIVj, nil, &t39, kt, &eXkWK)
+var smqWI = f("RevocationComment", &ieHVO, nil, nil, ks, &emqWI)
+var ssEnW = f("Revoked", &izBjx, nil, nil, kz, &esEnW)
+var sGxsP = f("RevokedAt", &inIVj, nil, &t39, kt, &eGxsP)
+var su2U5 = s(&iu2U5, &mu2U5, nil, kT, &eu2U5)
+var s5EKJ = f("MaxResults", &iXYwW, nil, &t48, ki, &e5EKJ)
+var sc88Y = f("NextToken", &ioC68, nil, &t49, ks, &ec88Y)
+var s8opX = s(&i8opX, &m8opX, nil, kT, &e8opX)
+var ss2El = f("DataGrantSummaries", &iViRX, &mViRX, nil, kL, &es2El)
+var sxmJc = f("NextToken", &iEW8R, nil, nil, ks, &exmJc)
+var sQSRD = s(&iQSRD, &mQSRD, nil, kT, &eQSRD)
+var sZanp = f("DataSetId", &itlYD, nil, &t47, ks, &eZanp)
+var sKP3F = f("MaxResults", &iXYwW, nil, &t48, ki, &eKP3F)
+var sp5Qm = f("NextToken", &ioC68, nil, &t49, ks, &ep5Qm)
+var sL6Jr = s(&iL6Jr, &mL6Jr, nil, kT, &eL6Jr)
+var scVay = f("NextToken", &iEW8R, nil, nil, ks, &ecVay)
+var sEID9 = f("Revisions", &ioKV0, &moKV0, nil, kL, &eEID9)
+var sK3sB = s(&iK3sB, &mK3sB, nil, kT, &eK3sB)
+var szqK7 = f("MaxResults", &iXYwW, nil, &t48, ki, &ezqK7)
+var sIBrW = f("NextToken", &ioC68, nil, &t49, ks, &eIBrW)
+var shaF6 = f("Origin", &ioC68, nil, &t50, ks, &ehaF6)
+var sH9J6 = s(&iH9J6, &mH9J6, nil, kT, &eH9J6)
+var sT5wG = f("DataSets", &iXnqB, &mXnqB, nil, kL, &eT5wG)
+var sCGBW = f("NextToken", &iEW8R, nil, nil, ks, &eCGBW)
+var sy95L = s(&iy95L, &my95L, nil, kT, &ey95L)
+var sTOR3 = f("EventSourceId", &ioC68, nil, &t51, ks, &eTOR3)
+var sOpXy = f("MaxResults", &iXYwW, nil, &t48, ki, &eOpXy)
+var sol5K = f("NextToken", &ioC68, nil, &t49, ks, &eol5K)
+var sispZ = s(&iispZ, &mispZ, nil, kT, &eispZ)
+var sQV0r = f("EventActions", &ijtay, &mjtay, nil, kL, &eQV0r)
+var suxUq = f("NextToken", &iEW8R, nil, nil, ks, &euxUq)
+var s0pNG = s(&i0pNG, &m0pNG, nil, kT, &e0pNG)
+var sahBg = f("DataSetId", &ioC68, nil, &t52, ks, &eahBg)
+var siJNd = f("MaxResults", &iXYwW, nil, &t48, ki, &eiJNd)
+var ssVxd = f("NextToken", &ioC68, nil, &t49, ks, &esVxd)
+var sQ3WI = f("RevisionId", &ioC68, nil, &t53, ks, &eQ3WI)
+var svJOM = s(&ivJOM, &mvJOM, nil, kT, &evJOM)
+var seJy8 = f("Jobs", &iAAWQ, &mAAWQ, nil, kL, &eeJy8)
+var shOrp = f("NextToken", &iEW8R, nil, nil, ks, &ehOrp)
+var sqgxz = s(&iqgxz, &mqgxz, nil, kT, &eqgxz)
+var sdrkL = f("MaxResults", &iXYwW, nil, &t48, ki, &edrkL)
+var sZdWH = f("NextToken", &ioC68, nil, &t49, ks, &eZdWH)
+var sqEfH = f("AcceptanceState", &ikU5s, &mkU5s, &t54, kL, &eqEfH)
+var s2BJY = s(&i2BJY, &m2BJY, nil, kT, &e2BJY)
+var sqqNF = f("DataGrantSummaries", &ik46f, &mk46f, nil, kL, &eqqNF)
+var sSvT1 = f("NextToken", &iEW8R, nil, nil, ks, &eSvT1)
+var sMTZJ = s(&iMTZJ, &mMTZJ, nil, kT, &eMTZJ)
+var sYvOh = f("DataSetId", &itlYD, nil, &t47, ks, &eYvOh)
+var shNVB = f("MaxResults", &iXYwW, nil, &t48, ki, &ehNVB)
+var sxbc1 = f("NextToken", &ioC68, nil, &t49, ks, &exbc1)
+var sv09H = f("RevisionId", &itlYD, nil, &t47, ks, &ev09H)
+var skHeq = s(&ikHeq, &mkHeq, nil, kT, &ekHeq)
+var sJFE1 = f("Assets", &iwbCM, &mwbCM, nil, kL, &eJFE1)
+var s8XGZ = f("NextToken", &iEW8R, nil, nil, ks, &e8XGZ)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ioC68, nil, &t47, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &iIiOC, &mIiOC, &t55, kM, &eXaSM)
+var sAvFd = s(&iAvFd, &mAvFd, nil, kT, &eAvFd)
+var s5lyW = f("DataSetId", &itlYD, nil, &t47, ks, &e5lyW)
+var s0h5x = f("RevisionId", &itlYD, nil, &t47, ks, &e0h5x)
+var sRtl3 = f("RevocationComment", &ieHVO, nil, nil, ks, &eRtl3)
+var sVRAr = s(&iVRAr, &mVRAr, nil, kT, &eVRAr)
+var shcGw = f("Arn", &ic9eP, nil, nil, ks, &ehcGw)
+var scZ5r = f("Comment", &ibZbp, nil, nil, ks, &ecZ5r)
+var sWrwl = f("CreatedAt", &inIVj, nil, &t39, kt, &eWrwl)
+var sumNB = f("DataSetId", &itlYD, nil, nil, ks, &eumNB)
+var syJsh = f("Finalized", &izBjx, nil, nil, kz, &eyJsh)
+var spgCj = f("Id", &itlYD, nil, nil, ks, &epgCj)
+var sJkxh = f("SourceId", &itlYD, nil, nil, ks, &eJkxh)
+var sJa5F = f("UpdatedAt", &inIVj, nil, &t39, kt, &eJa5F)
+var sWNeW = f("RevocationComment", &ieHVO, nil, nil, ks, &eWNeW)
+var sS7I6 = f("Revoked", &izBjx, nil, nil, kz, &eS7I6)
+var sa2tr = f("RevokedAt", &inIVj, nil, &t39, kt, &ea2tr)
+var srJ31 = s(&irJ31, &mrJ31, nil, kT, &erJ31)
+var sQL87 = f("Body", &ioC68, nil, &t56, ks, &eQL87)
+var sFp3p = f("QueryStringParameters", &iIiOC, &mIiOC, &t57, kM, &eFp3p)
+var sNYlr = f("AssetId", &ioC68, nil, &t58, ks, &eNYlr)
+var sgroL = f("DataSetId", &ioC68, nil, &t59, ks, &egroL)
+var s3Qm7 = f("RequestHeaders", &iIiOC, &mIiOC, &t60, kM, &e3Qm7)
+var ssU9T = f("Method", &ioC68, nil, &t61, ks, &esU9T)
+var syrId = f("Path", &ioC68, nil, &t62, ks, &eyrId)
+var sy8Ee = f("RevisionId", &ioC68, nil, &t63, ks, &ey8Ee)
+var s2SrN = s(&i2SrN, &m2SrN, nil, kT, &e2SrN)
+var sDMiP = f("Body", &ioC68, nil, &t56, ks, &eDMiP)
+var sJJzU = f("ResponseHeaders", &iIiOC, &mIiOC, &t64, kM, &eJJzU)
+var sjMJF = s(&ijMJF, &mjMJF, nil, kT, &ejMJF)
+var seOJ1 = f("Scope", &iwG0T, &mwG0T, nil, kT, &eeOJ1)
+var sTRDl = f("ClientToken", &iMQq9, nil, nil, ks, &eTRDl)
+var seRmK = f("Comment", &ib41r, nil, nil, ks, &eeRmK)
+var sn6ot = f("DataSetId", &itlYD, nil, &t47, ks, &en6ot)
+var ssPDE = f("Details", &i3ogm, &m3ogm, nil, kT, &esPDE)
+var sWIY7 = f("Type", &iyKtS, nil, nil, ks, &eWIY7)
+var sCxA4 = s(&iCxA4, nil, nil, kT, &eCxA4)
+var sSFWx = s(&iSFWx, &mSFWx, nil, kT, &eSFWx)
+var sLPfe = f("JobId", &itlYD, nil, &t47, ks, &eLPfe)
+var sDMW0 = s(&iDMW0, nil, nil, kT, &eDMW0)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ioC68, nil, &t47, ks, &eRXzc)
+var seLaW = f("Tags", &iIiOC, &mIiOC, &t55, kM, &eeLaW)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ioC68, nil, &t47, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iEl14, &mEl14, &t65, kL, &eK3Vp)
+var sFabh = s(&iFabh, &mFabh, nil, kT, &eFabh)
+var so6Uk = f("AssetId", &itlYD, nil, &t47, ks, &eo6Uk)
+var sIN7s = f("DataSetId", &itlYD, nil, &t47, ks, &eIN7s)
+var szucS = f("Name", &ituzq, nil, nil, ks, &ezucS)
+var sUNdW = f("RevisionId", &itlYD, nil, &t47, ks, &eUNdW)
+var sFofj = s(&iFofj, &mFofj, nil, kT, &eFofj)
+var sfQar = f("Arn", &ic9eP, nil, nil, ks, &efQar)
+var sn0az = f("AssetDetails", &iSgrh, &mSgrh, nil, kT, &en0az)
+var sVl5I = f("AssetType", &iyaXn, nil, nil, ks, &eVl5I)
+var s1nE6 = f("CreatedAt", &inIVj, nil, &t39, kt, &e1nE6)
+var sXuDN = f("DataSetId", &itlYD, nil, nil, ks, &eXuDN)
+var so0ns = f("Id", &itlYD, nil, nil, ks, &eo0ns)
+var s2D1k = f("Name", &ituzq, nil, nil, ks, &e2D1k)
+var sF66A = f("RevisionId", &itlYD, nil, nil, ks, &eF66A)
+var snC8b = f("SourceId", &itlYD, nil, nil, ks, &enC8b)
+var slyUi = f("UpdatedAt", &inIVj, nil, &t39, kt, &elyUi)
+var scShB = s(&icShB, &mcShB, nil, kT, &ecShB)
+var sAb7w = f("DataSetId", &itlYD, nil, &t47, ks, &eAb7w)
+var sYqpn = f("Description", &iaKgY, nil, nil, ks, &eYqpn)
+var s6r1W = f("Name", &iLDAO, nil, nil, ks, &e6r1W)
+var sqKvy = s(&iqKvy, &mqKvy, nil, kT, &eqKvy)
+var sddr4 = f("Arn", &ic9eP, nil, nil, ks, &eddr4)
+var st9MI = f("AssetType", &iyaXn, nil, nil, ks, &et9MI)
+var szJUH = f("CreatedAt", &inIVj, nil, &t39, kt, &ezJUH)
+var scUuk = f("Description", &iaKgY, nil, nil, ks, &ecUuk)
+var sV8WF = f("Id", &itlYD, nil, nil, ks, &eV8WF)
+var sOwkA = f("Name", &iLDAO, nil, nil, ks, &eOwkA)
+var sXyMZ = f("Origin", &iR7Pd, nil, nil, ks, &eXyMZ)
+var szead = f("OriginDetails", &ikEGx, &mkEGx, nil, kT, &ezead)
+var sQFgC = f("SourceId", &itlYD, nil, nil, ks, &eQFgC)
+var sUrcd = f("UpdatedAt", &inIVj, nil, &t39, kt, &eUrcd)
+var szKvR = s(&izKvR, &mzKvR, nil, kT, &ezKvR)
+var sZtLE = f("Action", &iwjkT, &mwjkT, nil, kT, &eZtLE)
+var s4hw0 = f("EventActionId", &ioC68, nil, &t47, ks, &e4hw0)
+var s0DE4 = s(&i0DE4, &m0DE4, nil, kT, &e0DE4)
+var szoWQ = f("Action", &iwjkT, &mwjkT, nil, kT, &ezoWQ)
+var s1PCF = f("Arn", &ic9eP, nil, nil, ks, &e1PCF)
+var sDi2s = f("CreatedAt", &inIVj, nil, &t39, kt, &eDi2s)
+var sPRIZ = f("Event", &io44t, &mo44t, nil, kT, &ePRIZ)
+var sUIxp = f("Id", &itlYD, nil, nil, ks, &eUIxp)
+var sK4Kw = f("UpdatedAt", &inIVj, nil, &t39, kt, &eK4Kw)
+var sURRh = s(&iURRh, &mURRh, nil, kT, &eURRh)
+var sgxR4 = f("Comment", &ibZbp, nil, nil, ks, &egxR4)
+var sj13s = f("DataSetId", &itlYD, nil, &t47, ks, &ej13s)
+var sVgWr = f("Finalized", &izBjx, nil, nil, kz, &eVgWr)
+var sMdu8 = f("RevisionId", &itlYD, nil, &t47, ks, &eMdu8)
+var saWnv = s(&iaWnv, &maWnv, nil, kT, &eaWnv)
+var sPOV5 = f("Arn", &ic9eP, nil, nil, ks, &ePOV5)
+var s55Re = f("Comment", &ibZbp, nil, nil, ks, &e55Re)
+var s7Acu = f("CreatedAt", &inIVj, nil, &t39, kt, &e7Acu)
+var sci9b = f("DataSetId", &itlYD, nil, nil, ks, &eci9b)
+var s1d85 = f("Finalized", &izBjx, nil, nil, kz, &e1d85)
+var stJUc = f("Id", &itlYD, nil, nil, ks, &etJUc)
+var sh1a6 = f("SourceId", &itlYD, nil, nil, ks, &eh1a6)
+var srZdm = f("UpdatedAt", &inIVj, nil, &t39, kt, &erZdm)
+var sfCup = f("RevocationComment", &ieHVO, nil, nil, ks, &efCup)
+var srbHl = f("Revoked", &izBjx, nil, nil, kz, &erbHl)
+var sJVzT = f("RevokedAt", &inIVj, nil, &t39, kt, &eJVzT)
+
+var AcceptDataGrant = &sZT24
+
+var CancelJob = &sfrtt
+
+var CreateDataGrant = &shVO0
+
+var CreateDataSet = &stPM8
+
+var CreateEventAction = &s5eqV
+
+var CreateJob = &sXBot
+
+var CreateRevision = &sOxNq
+
+var DeleteAsset = &sjUeG
+
+var DeleteDataGrant = &sLXoy
+
+var DeleteDataSet = &s5afH
+
+var DeleteEventAction = &sYgUo
+
+var DeleteRevision = &so43L
+
+var GetAsset = &sIf4u
+
+var GetDataGrant = &sw5xU
+
+var GetDataSet = &srgF4
+
+var GetEventAction = &s42xA
+
+var GetJob = &sp1Pl
+
+var GetReceivedDataGrant = &sFnAL
+
+var GetRevision = &suNBw
+
+var ListDataGrants = &swBCw
+
+var ListDataSetRevisions = &stRkt
+
+var ListDataSets = &scxuC
+
+var ListEventActions = &sKAZ1
+
+var ListJobs = &sveWg
+
+var ListReceivedDataGrants = &sVgCA
+
+var ListRevisionAssets = &sMw8i
+
+var ListTagsForResource = &sM9Sf
+
+var RevokeRevision = &s8GSk
+
+var SendApiAsset = &sGFg0
+
+var SendDataSetNotification = &sT1QV
+
+var StartJob = &s4V6r
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAsset = &s1LwE
+
+var UpdateDataSet = &s1goN
+
+var UpdateEventAction = &sjVwI
+
+var UpdateRevision = &s2JRZ
+
+var _DataExchange = &sUEzf
+
+var ___boolean = &szBjx
+
+var ___double = &sup66
+
+var ___doubleMin0 = &sD671
+
+var ___string = &soC68
+
+var ___stringMin0Max16384 = &sbZbp
+
+var ___stringMin0Max4096 = &sb41r
+
+var ___stringMin10Max512 = &seHVO
+
+var ___stringMin24Max24PatternAZaZ094AZaZ092AZaZ093 = &sAMCy
+
+var _AcceptanceStateFilterValue = &sCtST
+
+var _AcceptanceStateFilterValues = &skU5s
+var _AcceptanceStateFilterValues_member = &sRzr6
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var Action = &swjkT
+var Action_ExportRevisionToS3 = &sR69R
+
+var _ApiDescription = &sZr4Z
+
+var ApiGatewayApiAsset = &sYGyK
+var ApiGatewayApiAsset_ApiDescription = &sOrn3
+var ApiGatewayApiAsset_ApiEndpoint = &sX3OQ
+var ApiGatewayApiAsset_ApiId = &s5x53
+var ApiGatewayApiAsset_ApiKey = &slRss
+var ApiGatewayApiAsset_ApiName = &sDumX
+var ApiGatewayApiAsset_ApiSpecificationDownloadUrl = &sbXzC
+var ApiGatewayApiAsset_ApiSpecificationDownloadUrlExpiresAt = &sCUYf
+var ApiGatewayApiAsset_ProtocolType = &sEfRm
+var ApiGatewayApiAsset_Stage = &sCSgH
+
+var _Arn = &sc9eP
+
+var AssetConfiguration = &sTv8p
+var AssetConfiguration_Tags = &sU4xo
+
+var AssetDestinationEntry = &stA6E
+var AssetDestinationEntry_AssetId = &sszrk
+var AssetDestinationEntry_Bucket = &sFFYX
+var AssetDestinationEntry_Key = &s8ong
+
+var AssetDetails = &sSgrh
+var AssetDetails_S3SnapshotAsset = &skV5m
+var AssetDetails_RedshiftDataShareAsset = &slr6z
+var AssetDetails_ApiGatewayApiAsset = &sOeIs
+var AssetDetails_S3DataAccessAsset = &shS4A
+var AssetDetails_LakeFormationDataPermissionAsset = &seVcn
+
+var AssetEntry = &swGpm
+var AssetEntry_Arn = &siDRq
+var AssetEntry_AssetDetails = &sUdao
+var AssetEntry_AssetType = &sLmy4
+var AssetEntry_CreatedAt = &snqWJ
+var AssetEntry_DataSetId = &s0cMp
+var AssetEntry_Id = &sIcPj
+var AssetEntry_Name = &sqkqq
+var AssetEntry_RevisionId = &seaya
+var AssetEntry_SourceId = &sSvRj
+var AssetEntry_UpdatedAt = &shi1S
+
+var _AssetName = &stuzq
+
+var AssetSourceEntry = &ssDUB
+var AssetSourceEntry_Bucket = &sKTy9
+var AssetSourceEntry_Key = &shUam
+
+var _AssetType = &syaXn
+
+var AutoExportRevisionDestinationEntry = &sDeHv
+var AutoExportRevisionDestinationEntry_Bucket = &sXRLj
+var AutoExportRevisionDestinationEntry_KeyPattern = &sRtuh
+
+var AutoExportRevisionToS3RequestDetails = &sPyRj
+var AutoExportRevisionToS3RequestDetails_Encryption = &shoV5
+var AutoExportRevisionToS3RequestDetails_RevisionDestination = &s2Bwf
+
+var _AwsAccountId = &s4vtH
+
+var _ClientToken = &sMQq9
+
+var _Code = &s77U8
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_ResourceId = &sq6sr
+var ConflictException_ResourceType = &sYDjQ
+
+var CreateS3DataAccessFromS3BucketRequestDetails = &sg4GT
+var CreateS3DataAccessFromS3BucketRequestDetails_AssetSource = &s27fy
+var CreateS3DataAccessFromS3BucketRequestDetails_DataSetId = &sdFay
+var CreateS3DataAccessFromS3BucketRequestDetails_RevisionId = &s2Pyc
+
+var CreateS3DataAccessFromS3BucketResponseDetails = &sCslo
+var CreateS3DataAccessFromS3BucketResponseDetails_AssetSource = &s6WXj
+var CreateS3DataAccessFromS3BucketResponseDetails_DataSetId = &sQg3f
+var CreateS3DataAccessFromS3BucketResponseDetails_RevisionId = &sxcIS
+
+var DatabaseLFTagPolicy = &sJWDS
+var DatabaseLFTagPolicy_Expression = &sv1ll
+
+var DatabaseLFTagPolicyAndPermissions = &sPKjo
+var DatabaseLFTagPolicyAndPermissions_Expression = &sKiMs
+var DatabaseLFTagPolicyAndPermissions_Permissions = &sdJ8T
+
+var _DatabaseLFTagPolicyPermission = &seq4b
+
+var _DataGrantAcceptanceState = &sYyu5
+
+var _DataGrantArn = &sbA8G
+
+var _DataGrantDescription = &slE3A
+
+var _DataGrantId = &sQX39
+
+var _DataGrantName = &s281Z
+
+var DataGrantSummaryEntry = &sPRln
+var DataGrantSummaryEntry_Name = &sAxyY
+var DataGrantSummaryEntry_SenderPrincipal = &sWHVg
+var DataGrantSummaryEntry_ReceiverPrincipal = &suWnp
+var DataGrantSummaryEntry_AcceptanceState = &sDV1Q
+var DataGrantSummaryEntry_AcceptedAt = &swoPR
+var DataGrantSummaryEntry_EndsAt = &skJ9x
+var DataGrantSummaryEntry_DataSetId = &srG9k
+var DataGrantSummaryEntry_SourceDataSetId = &spMf2
+var DataGrantSummaryEntry_Id = &sNQLe
+var DataGrantSummaryEntry_Arn = &s0pfk
+var DataGrantSummaryEntry_CreatedAt = &se7Fx
+var DataGrantSummaryEntry_UpdatedAt = &sZuQn
+
+var DataSetEntry = &sgF4X
+var DataSetEntry_Arn = &sbiro
+var DataSetEntry_AssetType = &sE8hc
+var DataSetEntry_CreatedAt = &sqadL
+var DataSetEntry_Description = &s05e5
+var DataSetEntry_Id = &sNO3T
+var DataSetEntry_Name = &sfACC
+var DataSetEntry_Origin = &s8OAC
+var DataSetEntry_OriginDetails = &sXLbf
+var DataSetEntry_SourceId = &saxIS
+var DataSetEntry_UpdatedAt = &sMgRH
+
+var DataUpdateRequestDetails = &sjkTj
+var DataUpdateRequestDetails_DataUpdatedAt = &shpmc
+
+var DeprecationRequestDetails = &suoz4
+var DeprecationRequestDetails_DeprecationAt = &sZw4R
+
+var _Description = &saKgY
+
+var Details = &sGme1
+var Details_ImportAssetFromSignedUrlJobErrorDetails = &soGcc
+var Details_ImportAssetsFromS3JobErrorDetails = &s5Mbr
+
+var Event = &so44t
+var Event_RevisionPublished = &sLKrC
+
+var EventActionEntry = &snJYi
+var EventActionEntry_Action = &sKA7d
+var EventActionEntry_Arn = &srO06
+var EventActionEntry_CreatedAt = &ssboF
+var EventActionEntry_Event = &srNHZ
+var EventActionEntry_Id = &stYK3
+var EventActionEntry_UpdatedAt = &seUiC
+
+var _ExceptionCause = &shayn
+
+var ExportAssetsToS3RequestDetails = &sYZrI
+var ExportAssetsToS3RequestDetails_AssetDestinations = &sNy1C
+var ExportAssetsToS3RequestDetails_DataSetId = &szZLQ
+var ExportAssetsToS3RequestDetails_Encryption = &sJS9K
+var ExportAssetsToS3RequestDetails_RevisionId = &sRKfd
+
+var ExportAssetsToS3ResponseDetails = &sAogS
+var ExportAssetsToS3ResponseDetails_AssetDestinations = &sApaC
+var ExportAssetsToS3ResponseDetails_DataSetId = &sD0UF
+var ExportAssetsToS3ResponseDetails_Encryption = &sMjP8
+var ExportAssetsToS3ResponseDetails_RevisionId = &sq3fg
+
+var ExportAssetToSignedUrlRequestDetails = &swGIa
+var ExportAssetToSignedUrlRequestDetails_AssetId = &s1sKq
+var ExportAssetToSignedUrlRequestDetails_DataSetId = &sWd5J
+var ExportAssetToSignedUrlRequestDetails_RevisionId = &sRujz
+
+var ExportAssetToSignedUrlResponseDetails = &sCyVD
+var ExportAssetToSignedUrlResponseDetails_AssetId = &spver
+var ExportAssetToSignedUrlResponseDetails_DataSetId = &slI2u
+var ExportAssetToSignedUrlResponseDetails_RevisionId = &sZBXs
+var ExportAssetToSignedUrlResponseDetails_SignedUrl = &sgVJp
+var ExportAssetToSignedUrlResponseDetails_SignedUrlExpiresAt = &siBh4
+
+var ExportRevisionsToS3RequestDetails = &syPkM
+var ExportRevisionsToS3RequestDetails_DataSetId = &spzEr
+var ExportRevisionsToS3RequestDetails_Encryption = &snoOl
+var ExportRevisionsToS3RequestDetails_RevisionDestinations = &sHVNB
+
+var ExportRevisionsToS3ResponseDetails = &sMXVb
+var ExportRevisionsToS3ResponseDetails_DataSetId = &sMgmh
+var ExportRevisionsToS3ResponseDetails_Encryption = &smqyC
+var ExportRevisionsToS3ResponseDetails_RevisionDestinations = &sYvju
+var ExportRevisionsToS3ResponseDetails_EventActionArn = &sSihR
+
+var ExportServerSideEncryption = &sALDv
+var ExportServerSideEncryption_KmsKeyArn = &s1QuA
+var ExportServerSideEncryption_Type = &sL0C8
+
+var _GrantDistributionScope = &s7Ym7
+
+var _Id = &stlYD
+
+var ImportAssetFromApiGatewayApiRequestDetails = &sFXBU
+var ImportAssetFromApiGatewayApiRequestDetails_ApiDescription = &sllLo
+var ImportAssetFromApiGatewayApiRequestDetails_ApiId = &sbzab
+var ImportAssetFromApiGatewayApiRequestDetails_ApiKey = &sr27o
+var ImportAssetFromApiGatewayApiRequestDetails_ApiName = &sTVB8
+var ImportAssetFromApiGatewayApiRequestDetails_ApiSpecificationMd5Hash = &sRVfs
+var ImportAssetFromApiGatewayApiRequestDetails_DataSetId = &s0DcH
+var ImportAssetFromApiGatewayApiRequestDetails_ProtocolType = &sNT0e
+var ImportAssetFromApiGatewayApiRequestDetails_RevisionId = &srLqR
+var ImportAssetFromApiGatewayApiRequestDetails_Stage = &sxEKa
+
+var ImportAssetFromApiGatewayApiResponseDetails = &snQlM
+var ImportAssetFromApiGatewayApiResponseDetails_ApiDescription = &s6t9K
+var ImportAssetFromApiGatewayApiResponseDetails_ApiId = &sacGL
+var ImportAssetFromApiGatewayApiResponseDetails_ApiKey = &sI7tH
+var ImportAssetFromApiGatewayApiResponseDetails_ApiName = &sVacV
+var ImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationMd5Hash = &sR93T
+var ImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationUploadUrl = &sEH0y
+var ImportAssetFromApiGatewayApiResponseDetails_ApiSpecificationUploadUrlExpiresAt = &slynn
+var ImportAssetFromApiGatewayApiResponseDetails_DataSetId = &sTZDe
+var ImportAssetFromApiGatewayApiResponseDetails_ProtocolType = &s6OOm
+var ImportAssetFromApiGatewayApiResponseDetails_RevisionId = &s1qdE
+var ImportAssetFromApiGatewayApiResponseDetails_Stage = &si6lM
+
+var ImportAssetFromSignedUrlJobErrorDetails = &sGlJb
+var ImportAssetFromSignedUrlJobErrorDetails_AssetName = &si2Kp
+
+var ImportAssetFromSignedUrlRequestDetails = &sYcvc
+var ImportAssetFromSignedUrlRequestDetails_AssetName = &sbg6Y
+var ImportAssetFromSignedUrlRequestDetails_DataSetId = &sDgQi
+var ImportAssetFromSignedUrlRequestDetails_Md5Hash = &ssq45
+var ImportAssetFromSignedUrlRequestDetails_RevisionId = &szD9d
+
+var ImportAssetFromSignedUrlResponseDetails = &s5XYA
+var ImportAssetFromSignedUrlResponseDetails_AssetName = &siW0d
+var ImportAssetFromSignedUrlResponseDetails_DataSetId = &sYTup
+var ImportAssetFromSignedUrlResponseDetails_Md5Hash = &sLa92
+var ImportAssetFromSignedUrlResponseDetails_RevisionId = &sDkx1
+var ImportAssetFromSignedUrlResponseDetails_SignedUrl = &su94f
+var ImportAssetFromSignedUrlResponseDetails_SignedUrlExpiresAt = &sAMHL
+
+var ImportAssetsFromLakeFormationTagPolicyRequestDetails = &sDHga
+var ImportAssetsFromLakeFormationTagPolicyRequestDetails_CatalogId = &sXypp
+var ImportAssetsFromLakeFormationTagPolicyRequestDetails_Database = &szQRM
+var ImportAssetsFromLakeFormationTagPolicyRequestDetails_Table = &smCE5
+var ImportAssetsFromLakeFormationTagPolicyRequestDetails_RoleArn = &s2nNY
+var ImportAssetsFromLakeFormationTagPolicyRequestDetails_DataSetId = &stpW7
+var ImportAssetsFromLakeFormationTagPolicyRequestDetails_RevisionId = &sCQq5
+
+var ImportAssetsFromLakeFormationTagPolicyResponseDetails = &s56QB
+var ImportAssetsFromLakeFormationTagPolicyResponseDetails_CatalogId = &sOfQO
+var ImportAssetsFromLakeFormationTagPolicyResponseDetails_Database = &sd7qk
+var ImportAssetsFromLakeFormationTagPolicyResponseDetails_Table = &s0Vfi
+var ImportAssetsFromLakeFormationTagPolicyResponseDetails_RoleArn = &s9ihH
+var ImportAssetsFromLakeFormationTagPolicyResponseDetails_DataSetId = &sZSv6
+var ImportAssetsFromLakeFormationTagPolicyResponseDetails_RevisionId = &saZ8F
+
+var ImportAssetsFromRedshiftDataSharesRequestDetails = &slYW4
+var ImportAssetsFromRedshiftDataSharesRequestDetails_AssetSources = &sPGQQ
+var ImportAssetsFromRedshiftDataSharesRequestDetails_DataSetId = &sOK2z
+var ImportAssetsFromRedshiftDataSharesRequestDetails_RevisionId = &shHZQ
+
+var ImportAssetsFromRedshiftDataSharesResponseDetails = &sbB1u
+var ImportAssetsFromRedshiftDataSharesResponseDetails_AssetSources = &sM8hY
+var ImportAssetsFromRedshiftDataSharesResponseDetails_DataSetId = &sxvwl
+var ImportAssetsFromRedshiftDataSharesResponseDetails_RevisionId = &svMIc
+
+var ImportAssetsFromS3RequestDetails = &swIqZ
+var ImportAssetsFromS3RequestDetails_AssetSources = &sYlO8
+var ImportAssetsFromS3RequestDetails_DataSetId = &saBLn
+var ImportAssetsFromS3RequestDetails_RevisionId = &sLz4k
+
+var ImportAssetsFromS3ResponseDetails = &sO10K
+var ImportAssetsFromS3ResponseDetails_AssetSources = &swv7N
+var ImportAssetsFromS3ResponseDetails_DataSetId = &sOC35
+var ImportAssetsFromS3ResponseDetails_RevisionId = &sjZyo
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var JobEntry = &sZXza
+var JobEntry_Arn = &sPUDe
+var JobEntry_AssetConfiguration = &sBLb4
+var JobEntry_CreatedAt = &s2eju
+var JobEntry_Details = &sfrm6
+var JobEntry_Errors = &sTHbn
+var JobEntry_Id = &sytVA
+var JobEntry_State = &sZgAs
+var JobEntry_Type = &smpLa
+var JobEntry_UpdatedAt = &sDgVk
+
+var JobError = &s8Paw
+var JobError_Code = &sT4mW
+var JobError_Details = &sb3jT
+var JobError_LimitName = &sZ87i
+var JobError_LimitValue = &sguA5
+var JobError_Message = &sjcL6
+var JobError_ResourceId = &sb7Gk
+var JobError_ResourceType = &swEcK
+
+var _JobErrorLimitName = &s8SYB
+
+var _JobErrorResourceTypes = &sYsRV
+
+var _KmsKeyArn = &sNyb9
+
+var KmsKeyToGrant = &s0uYV
+var KmsKeyToGrant_KmsKeyArn = &sXdr4
+
+var LakeFormationDataPermissionAsset = &swnpG
+var LakeFormationDataPermissionAsset_LakeFormationDataPermissionDetails = &sl8n8
+var LakeFormationDataPermissionAsset_LakeFormationDataPermissionType = &seMBG
+var LakeFormationDataPermissionAsset_Permissions = &so27A
+var LakeFormationDataPermissionAsset_RoleArn = &sJXzh
+
+var LakeFormationDataPermissionDetails = &snY5G
+var LakeFormationDataPermissionDetails_LFTagPolicy = &sCEaj
+
+var _LakeFormationDataPermissionType = &sApBK
+
+var LakeFormationTagPolicyDetails = &sq0xh
+var LakeFormationTagPolicyDetails_Database = &sPQ6W
+var LakeFormationTagPolicyDetails_Table = &s3D2c
+
+var _LFPermission = &smda2
+
+var LFResourceDetails = &s7BlG
+var LFResourceDetails_Database = &s5O0Y
+var LFResourceDetails_Table = &s9lbl
+
+var _LFResourceType = &sIMvY
+
+var LFTag = &szEJy
+var LFTag_TagKey = &shcDa
+var LFTag_TagValues = &sL74p
+
+var LFTagPolicyDetails = &svbVb
+var LFTagPolicyDetails_CatalogId = &sjHtA
+var LFTagPolicyDetails_ResourceType = &sig8V
+var LFTagPolicyDetails_ResourceDetails = &sQ4kL
+
+var _LimitName = &sDLBp
+
+var _ListOf__string = &sEl14
+var _ListOf__string_member = &sEXPU
+
+var _ListOfAssetDestinationEntry = &sGeZC
+var _ListOfAssetDestinationEntry_member = &se9mH
+
+var _ListOfAssetEntry = &swbCM
+var _ListOfAssetEntry_member = &sqimy
+
+var _ListOfAssetSourceEntry = &sRcJe
+var _ListOfAssetSourceEntry_member = &s5yIp
+
+var _ListOfDatabaseLFTagPolicyPermissions = &szuSe
+var _ListOfDatabaseLFTagPolicyPermissions_member = &s4pRL
+
+var _ListOfDataGrantSummaryEntry = &sViRX
+var _ListOfDataGrantSummaryEntry_member = &s4Y7X
+
+var _ListOfDataSetEntry = &sXnqB
+var _ListOfDataSetEntry_member = &sffgu
+
+var _ListOfEventActionEntry = &sjtay
+var _ListOfEventActionEntry_member = &sSxqC
+
+var _ListOfJobEntry = &sAAWQ
+var _ListOfJobEntry_member = &sQA6j
+
+var _ListOfJobError = &s3kb1
+var _ListOfJobError_member = &sS9JF
+
+var _ListOfKmsKeysToGrant = &sOc98
+var _ListOfKmsKeysToGrant_member = &sl0QD
+
+var _ListOfLakeFormationTagPolicies = &sJYsi
+var _ListOfLakeFormationTagPolicies_member = &sUKgI
+
+var _ListOfLFPermissions = &sWjS2
+var _ListOfLFPermissions_member = &smcuP
+
+var _ListOfLFTags = &sgSsU
+var _ListOfLFTags_member = &sXRn1
+
+var _ListOfLFTagValues = &sDwzW
+var _ListOfLFTagValues_member = &sBd7j
+
+var _ListOfReceivedDataGrantSummariesEntry = &sk46f
+var _ListOfReceivedDataGrantSummariesEntry_member = &sapZO
+
+var _ListOfRedshiftDataShareAssetSourceEntry = &sv3WV
+var _ListOfRedshiftDataShareAssetSourceEntry_member = &sULOD
+
+var _ListOfRedshiftDataShares = &sfBp8
+var _ListOfRedshiftDataShares_member = &sjUOl
+
+var _ListOfRevisionDestinationEntry = &smvGn
+var _ListOfRevisionDestinationEntry_member = &snzGw
+
+var _ListOfRevisionEntry = &soKV0
+var _ListOfRevisionEntry_member = &spbdR
+
+var _ListOfS3DataAccesses = &sQ5Ti
+var _ListOfS3DataAccesses_member = &sO0K7
+
+var _ListOfSchemaChangeDetails = &sExNZ
+var _ListOfSchemaChangeDetails_member = &sfp6D
+
+var _ListOfTableTagPolicyLFPermissions = &sPTcJ
+var _ListOfTableTagPolicyLFPermissions_member = &svQWp
+
+var _ListOfTag = &szWul
+var _ListOfTag_member = &sa0Bu
+
+var _MapOf__string = &sIiOC
+var _MapOf__string_key = &sfKYM
+var _MapOf__string_value = &sTmtp
+
+var _MaxResults = &sXYwW
+
+var _Name = &sLDAO
+
+var _NextToken = &sEW8R
+
+var NotificationDetails = &s3ogm
+var NotificationDetails_DataUpdate = &syZzo
+var NotificationDetails_Deprecation = &sOEzG
+var NotificationDetails_SchemaChange = &sIbT4
+
+var _NotificationType = &syKtS
+
+var _Origin = &sR7Pd
+
+var OriginDetails = &skEGx
+var OriginDetails_ProductId = &sm1M9
+var OriginDetails_DataGrantId = &st8It
+
+var _ProtocolType = &sJXtT
+
+var ReceivedDataGrantSummariesEntry = &syGTk
+var ReceivedDataGrantSummariesEntry_Name = &sEuJ5
+var ReceivedDataGrantSummariesEntry_SenderPrincipal = &somlK
+var ReceivedDataGrantSummariesEntry_ReceiverPrincipal = &sa0ro
+var ReceivedDataGrantSummariesEntry_AcceptanceState = &scNej
+var ReceivedDataGrantSummariesEntry_AcceptedAt = &sDh3Y
+var ReceivedDataGrantSummariesEntry_EndsAt = &sNWQe
+var ReceivedDataGrantSummariesEntry_DataSetId = &sQID2
+var ReceivedDataGrantSummariesEntry_Id = &seOPk
+var ReceivedDataGrantSummariesEntry_Arn = &sgwoG
+var ReceivedDataGrantSummariesEntry_CreatedAt = &sgwRJ
+var ReceivedDataGrantSummariesEntry_UpdatedAt = &s3sPv
+
+var _ReceiverPrincipal = &s9HIM
+
+var RedshiftDataShareAsset = &ssiHH
+var RedshiftDataShareAsset_Arn = &sVGmX
+
+var RedshiftDataShareAssetSourceEntry = &svIHI
+var RedshiftDataShareAssetSourceEntry_DataShareArn = &sxnnd
+
+var RedshiftDataShareDetails = &s7Fz4
+var RedshiftDataShareDetails_Arn = &sq9Df
+var RedshiftDataShareDetails_Database = &spTfe
+var RedshiftDataShareDetails_Function = &shk9Y
+var RedshiftDataShareDetails_Table = &skRMW
+var RedshiftDataShareDetails_Schema = &s3OSs
+var RedshiftDataShareDetails_View = &sGFZu
+
+var RequestDetails = &sO5Tu
+var RequestDetails_ExportAssetToSignedUrl = &s0UcT
+var RequestDetails_ExportAssetsToS3 = &sLcs7
+var RequestDetails_ExportRevisionsToS3 = &sD10P
+var RequestDetails_ImportAssetFromSignedUrl = &sgfwq
+var RequestDetails_ImportAssetsFromS3 = &sgybs
+var RequestDetails_ImportAssetsFromRedshiftDataShares = &slYmx
+var RequestDetails_ImportAssetFromApiGatewayApi = &siMBE
+var RequestDetails_CreateS3DataAccessFromS3Bucket = &sHfUQ
+var RequestDetails_ImportAssetsFromLakeFormationTagPolicy = &sriaA
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceId = &sPVt0
+var ResourceNotFoundException_ResourceType = &szgDS
+
+var _ResourceType = &sgfo9
+
+var ResponseDetails = &sdkFy
+var ResponseDetails_ExportAssetToSignedUrl = &s7vM0
+var ResponseDetails_ExportAssetsToS3 = &sdyKR
+var ResponseDetails_ExportRevisionsToS3 = &siaK4
+var ResponseDetails_ImportAssetFromSignedUrl = &sUlJ1
+var ResponseDetails_ImportAssetsFromS3 = &sB58v
+var ResponseDetails_ImportAssetsFromRedshiftDataShares = &siG5R
+var ResponseDetails_ImportAssetFromApiGatewayApi = &sv5QF
+var ResponseDetails_CreateS3DataAccessFromS3Bucket = &s1FSl
+var ResponseDetails_ImportAssetsFromLakeFormationTagPolicy = &sBBtZ
+
+var RevisionDestinationEntry = &sq0xG
+var RevisionDestinationEntry_Bucket = &sERk8
+var RevisionDestinationEntry_KeyPattern = &s3ByN
+var RevisionDestinationEntry_RevisionId = &sQwkY
+
+var RevisionEntry = &sc67d
+var RevisionEntry_Arn = &shMfV
+var RevisionEntry_Comment = &sRu3Z
+var RevisionEntry_CreatedAt = &sCWQV
+var RevisionEntry_DataSetId = &s0eAv
+var RevisionEntry_Finalized = &sA0e1
+var RevisionEntry_Id = &sS2Oz
+var RevisionEntry_SourceId = &sSACr
+var RevisionEntry_UpdatedAt = &sHX13
+var RevisionEntry_RevocationComment = &sfw3v
+var RevisionEntry_Revoked = &soMV5
+var RevisionEntry_RevokedAt = &srDiL
+
+var RevisionPublished = &sA8bj
+var RevisionPublished_DataSetId = &s82TQ
+
+var _RoleArn = &sRsV6
+
+var S3DataAccessAsset = &s2E7d
+var S3DataAccessAsset_Bucket = &sZ50z
+var S3DataAccessAsset_KeyPrefixes = &s1YNT
+var S3DataAccessAsset_Keys = &syXfK
+var S3DataAccessAsset_S3AccessPointAlias = &s5LIq
+var S3DataAccessAsset_S3AccessPointArn = &sejeq
+var S3DataAccessAsset_KmsKeysToGrant = &seOvR
+
+var S3DataAccessAssetSourceEntry = &smGwt
+var S3DataAccessAssetSourceEntry_Bucket = &s5HwI
+var S3DataAccessAssetSourceEntry_KeyPrefixes = &sJlbN
+var S3DataAccessAssetSourceEntry_Keys = &sSsc7
+var S3DataAccessAssetSourceEntry_KmsKeysToGrant = &sefGw
+
+var S3DataAccessDetails = &sKhh8
+var S3DataAccessDetails_KeyPrefixes = &sr991
+var S3DataAccessDetails_Keys = &snjnm
+
+var S3SnapshotAsset = &sStQD
+var S3SnapshotAsset_Size = &sMIHu
+
+var SchemaChangeDetails = &sQGCD
+var SchemaChangeDetails_Name = &szWNl
+var SchemaChangeDetails_Type = &soYym
+var SchemaChangeDetails_Description = &sL95L
+
+var SchemaChangeRequestDetails = &snNxQ
+var SchemaChangeRequestDetails_Changes = &sH2gZ
+var SchemaChangeRequestDetails_SchemaChangeAt = &saqAt
+
+var _SchemaChangeType = &sVhvc
+
+var ScopeDetails = &swG0T
+var ScopeDetails_LakeFormationTagPolicies = &sZRPZ
+var ScopeDetails_RedshiftDataShares = &sjy4R
+var ScopeDetails_S3DataAccesses = &sCtPU
+
+var _SenderPrincipal = &s7lGz
+
+var _ServerSideEncryptionTypes = &sclCT
+
+var ServiceLimitExceededException = &szn4q
+var ServiceLimitExceededException_LimitName = &sE1bL
+var ServiceLimitExceededException_LimitValue = &sSHqX
+var ServiceLimitExceededException_Message = &sy246
+
+var _State = &s6SLx
+
+var TableLFTagPolicy = &sN9g0
+var TableLFTagPolicy_Expression = &sCavh
+
+var TableLFTagPolicyAndPermissions = &sVRuQ
+var TableLFTagPolicyAndPermissions_Expression = &ssNuC
+var TableLFTagPolicyAndPermissions_Permissions = &shTVa
+
+var _TableTagPolicyLFPermission = &sKbtW
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _Timestamp = &snIVj
+
+var _Type = &sxmMB
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_ExceptionCause = &sWMnf
+
+var AcceptDataGrantRequest = &sxphs
+var AcceptDataGrantRequest_DataGrantArn = &sXHgc
+
+var AcceptDataGrantResponse = &skWnc
+var AcceptDataGrantResponse_Name = &sklIW
+var AcceptDataGrantResponse_SenderPrincipal = &s6knp
+var AcceptDataGrantResponse_ReceiverPrincipal = &sr2iI
+var AcceptDataGrantResponse_Description = &sUdOA
+var AcceptDataGrantResponse_AcceptanceState = &s0hyE
+var AcceptDataGrantResponse_AcceptedAt = &sSjKx
+var AcceptDataGrantResponse_EndsAt = &sPIX3
+var AcceptDataGrantResponse_GrantDistributionScope = &sui0O
+var AcceptDataGrantResponse_DataSetId = &s4LYM
+var AcceptDataGrantResponse_Id = &sGWcX
+var AcceptDataGrantResponse_Arn = &sbAvE
+var AcceptDataGrantResponse_CreatedAt = &st6Ar
+var AcceptDataGrantResponse_UpdatedAt = &sK80s
+
+var CancelJobRequest = &sC8kH
+var CancelJobRequest_JobId = &sOaf7
+
+var CreateDataGrantRequest = &sCE7P
+var CreateDataGrantRequest_Name = &skrGS
+var CreateDataGrantRequest_GrantDistributionScope = &sXNvI
+var CreateDataGrantRequest_ReceiverPrincipal = &skoWP
+var CreateDataGrantRequest_SourceDataSetId = &s0ZLK
+var CreateDataGrantRequest_EndsAt = &sZlkX
+var CreateDataGrantRequest_Description = &sOmld
+var CreateDataGrantRequest_Tags = &s703u
+
+var CreateDataGrantResponse = &sRzEm
+var CreateDataGrantResponse_Name = &sOpSW
+var CreateDataGrantResponse_SenderPrincipal = &s0mww
+var CreateDataGrantResponse_ReceiverPrincipal = &sx9Ro
+var CreateDataGrantResponse_Description = &sqD1r
+var CreateDataGrantResponse_AcceptanceState = &sUfF8
+var CreateDataGrantResponse_AcceptedAt = &s6Rro
+var CreateDataGrantResponse_EndsAt = &scQhN
+var CreateDataGrantResponse_GrantDistributionScope = &sjizU
+var CreateDataGrantResponse_DataSetId = &sl8v3
+var CreateDataGrantResponse_SourceDataSetId = &sG10c
+var CreateDataGrantResponse_Id = &sEQ6y
+var CreateDataGrantResponse_Arn = &stGCo
+var CreateDataGrantResponse_CreatedAt = &sTCK0
+var CreateDataGrantResponse_UpdatedAt = &sG7R4
+var CreateDataGrantResponse_Tags = &skv9o
+
+var CreateDataSetRequest = &s4jr2
+var CreateDataSetRequest_AssetType = &sC04Q
+var CreateDataSetRequest_Description = &sgXRB
+var CreateDataSetRequest_Name = &s7eDS
+var CreateDataSetRequest_Tags = &sevUs
+
+var CreateDataSetResponse = &sVuFy
+var CreateDataSetResponse_Arn = &sG4pf
+var CreateDataSetResponse_AssetType = &sFzdX
+var CreateDataSetResponse_CreatedAt = &sj1E3
+var CreateDataSetResponse_Description = &sA84z
+var CreateDataSetResponse_Id = &siwBV
+var CreateDataSetResponse_Name = &sPkgX
+var CreateDataSetResponse_Origin = &sit1I
+var CreateDataSetResponse_OriginDetails = &sWXAZ
+var CreateDataSetResponse_SourceId = &sO3qj
+var CreateDataSetResponse_Tags = &s23JW
+var CreateDataSetResponse_UpdatedAt = &sEHwH
+
+var CreateEventActionRequest = &sulUy
+var CreateEventActionRequest_Action = &sTi8F
+var CreateEventActionRequest_Event = &sB41C
+var CreateEventActionRequest_Tags = &sT8a3
+
+var CreateEventActionResponse = &shbae
+var CreateEventActionResponse_Action = &srq4e
+var CreateEventActionResponse_Arn = &sMsFc
+var CreateEventActionResponse_CreatedAt = &s5PcG
+var CreateEventActionResponse_Event = &szVGu
+var CreateEventActionResponse_Id = &seY9P
+var CreateEventActionResponse_Tags = &sYrRA
+var CreateEventActionResponse_UpdatedAt = &s4Ugz
+
+var CreateJobRequest = &spVoL
+var CreateJobRequest_AssetConfiguration = &s9T19
+var CreateJobRequest_Details = &sPvNH
+var CreateJobRequest_Type = &sTIut
+
+var CreateJobResponse = &sqkAw
+var CreateJobResponse_Arn = &sSj5I
+var CreateJobResponse_AssetConfiguration = &st0X1
+var CreateJobResponse_CreatedAt = &s7ioJ
+var CreateJobResponse_Details = &shLNH
+var CreateJobResponse_Errors = &s5BQ1
+var CreateJobResponse_Id = &stvl8
+var CreateJobResponse_State = &s925F
+var CreateJobResponse_Type = &s1uNv
+var CreateJobResponse_UpdatedAt = &sAvbS
+
+var CreateRevisionRequest = &s8XwN
+var CreateRevisionRequest_Comment = &slbxo
+var CreateRevisionRequest_DataSetId = &sX0Kj
+var CreateRevisionRequest_Tags = &saYWU
+
+var CreateRevisionResponse = &sS1Fr
+var CreateRevisionResponse_Arn = &sWUa6
+var CreateRevisionResponse_Comment = &sGJip
+var CreateRevisionResponse_CreatedAt = &sMPRE
+var CreateRevisionResponse_DataSetId = &slYfK
+var CreateRevisionResponse_Finalized = &sq74r
+var CreateRevisionResponse_Id = &s9eiT
+var CreateRevisionResponse_SourceId = &sNQoD
+var CreateRevisionResponse_Tags = &srvfG
+var CreateRevisionResponse_UpdatedAt = &sKmmN
+var CreateRevisionResponse_RevocationComment = &sjLVf
+var CreateRevisionResponse_Revoked = &sFwXb
+var CreateRevisionResponse_RevokedAt = &sFDBG
+
+var DeleteAssetRequest = &sLsBc
+var DeleteAssetRequest_AssetId = &s4Jh0
+var DeleteAssetRequest_DataSetId = &snnRQ
+var DeleteAssetRequest_RevisionId = &soqix
+
+var DeleteDataGrantRequest = &sNGZ0
+var DeleteDataGrantRequest_DataGrantId = &sbpn5
+
+var DeleteDataSetRequest = &sC1vi
+var DeleteDataSetRequest_DataSetId = &suxDM
+
+var DeleteEventActionRequest = &s055h
+var DeleteEventActionRequest_EventActionId = &s62m3
+
+var DeleteRevisionRequest = &sLMsS
+var DeleteRevisionRequest_DataSetId = &sJJ8c
+var DeleteRevisionRequest_RevisionId = &shrds
+
+var GetAssetRequest = &sC5Xy
+var GetAssetRequest_AssetId = &spFwV
+var GetAssetRequest_DataSetId = &sZPkU
+var GetAssetRequest_RevisionId = &sYyGV
+
+var GetAssetResponse = &spjlH
+var GetAssetResponse_Arn = &s9ouy
+var GetAssetResponse_AssetDetails = &smxWQ
+var GetAssetResponse_AssetType = &sepSC
+var GetAssetResponse_CreatedAt = &sBPGL
+var GetAssetResponse_DataSetId = &siHJR
+var GetAssetResponse_Id = &sWHAf
+var GetAssetResponse_Name = &skCTD
+var GetAssetResponse_RevisionId = &sVCRn
+var GetAssetResponse_SourceId = &s2hqi
+var GetAssetResponse_Tags = &siE0t
+var GetAssetResponse_UpdatedAt = &swIkA
+
+var GetDataGrantRequest = &st60c
+var GetDataGrantRequest_DataGrantId = &sA05d
+
+var GetDataGrantResponse = &sAvd4
+var GetDataGrantResponse_Name = &sx9JK
+var GetDataGrantResponse_SenderPrincipal = &sFFBU
+var GetDataGrantResponse_ReceiverPrincipal = &svj3u
+var GetDataGrantResponse_Description = &sc4ds
+var GetDataGrantResponse_AcceptanceState = &s2jU8
+var GetDataGrantResponse_AcceptedAt = &sawvr
+var GetDataGrantResponse_EndsAt = &sdnNX
+var GetDataGrantResponse_GrantDistributionScope = &sPcFu
+var GetDataGrantResponse_DataSetId = &sQFgh
+var GetDataGrantResponse_SourceDataSetId = &sUFWW
+var GetDataGrantResponse_Id = &sp7F9
+var GetDataGrantResponse_Arn = &supmp
+var GetDataGrantResponse_CreatedAt = &swJT8
+var GetDataGrantResponse_UpdatedAt = &sY0np
+var GetDataGrantResponse_Tags = &si70x
+
+var GetDataSetRequest = &sy1eP
+var GetDataSetRequest_DataSetId = &sufiB
+
+var GetDataSetResponse = &s184A
+var GetDataSetResponse_Arn = &sMNkR
+var GetDataSetResponse_AssetType = &sCm5X
+var GetDataSetResponse_CreatedAt = &s16Zk
+var GetDataSetResponse_Description = &sAHX7
+var GetDataSetResponse_Id = &st2wG
+var GetDataSetResponse_Name = &ssQpL
+var GetDataSetResponse_Origin = &sw8mR
+var GetDataSetResponse_OriginDetails = &sPnTB
+var GetDataSetResponse_SourceId = &sHKqt
+var GetDataSetResponse_Tags = &s2gK0
+var GetDataSetResponse_UpdatedAt = &s6H48
+
+var GetEventActionRequest = &svPEs
+var GetEventActionRequest_EventActionId = &sRQqo
+
+var GetEventActionResponse = &sti9x
+var GetEventActionResponse_Action = &sigUr
+var GetEventActionResponse_Arn = &sTEGi
+var GetEventActionResponse_CreatedAt = &se2jj
+var GetEventActionResponse_Event = &sAKxi
+var GetEventActionResponse_Id = &sOMAk
+var GetEventActionResponse_Tags = &sOzH6
+var GetEventActionResponse_UpdatedAt = &sNsE7
+
+var GetJobRequest = &sHXw2
+var GetJobRequest_JobId = &sgn9k
+
+var GetJobResponse = &sLbPR
+var GetJobResponse_Arn = &sgLEb
+var GetJobResponse_AssetConfiguration = &sa5dq
+var GetJobResponse_CreatedAt = &sCaiR
+var GetJobResponse_Details = &sbIO4
+var GetJobResponse_Errors = &s8Hwf
+var GetJobResponse_Id = &s7Ovw
+var GetJobResponse_State = &sp1QC
+var GetJobResponse_Type = &s5tEy
+var GetJobResponse_UpdatedAt = &sG7Jd
+
+var GetReceivedDataGrantRequest = &sx7BI
+var GetReceivedDataGrantRequest_DataGrantArn = &sCbY1
+
+var GetReceivedDataGrantResponse = &s94eR
+var GetReceivedDataGrantResponse_Name = &sk3w3
+var GetReceivedDataGrantResponse_SenderPrincipal = &skU0D
+var GetReceivedDataGrantResponse_ReceiverPrincipal = &sNDio
+var GetReceivedDataGrantResponse_Description = &sG1TM
+var GetReceivedDataGrantResponse_AcceptanceState = &sEaq1
+var GetReceivedDataGrantResponse_AcceptedAt = &s1u4u
+var GetReceivedDataGrantResponse_EndsAt = &sSo0l
+var GetReceivedDataGrantResponse_GrantDistributionScope = &sVZFV
+var GetReceivedDataGrantResponse_DataSetId = &sEMqj
+var GetReceivedDataGrantResponse_Id = &slR0e
+var GetReceivedDataGrantResponse_Arn = &slJNj
+var GetReceivedDataGrantResponse_CreatedAt = &sGEIU
+var GetReceivedDataGrantResponse_UpdatedAt = &sgjjm
+
+var GetRevisionRequest = &s70wF
+var GetRevisionRequest_DataSetId = &sU1Oo
+var GetRevisionRequest_RevisionId = &sRB7U
+
+var GetRevisionResponse = &sHFMb
+var GetRevisionResponse_Arn = &sAmlY
+var GetRevisionResponse_Comment = &s8iUu
+var GetRevisionResponse_CreatedAt = &szXsL
+var GetRevisionResponse_DataSetId = &sQR09
+var GetRevisionResponse_Finalized = &sRyEg
+var GetRevisionResponse_Id = &syTuC
+var GetRevisionResponse_SourceId = &scog5
+var GetRevisionResponse_Tags = &siOMq
+var GetRevisionResponse_UpdatedAt = &sXkWK
+var GetRevisionResponse_RevocationComment = &smqWI
+var GetRevisionResponse_Revoked = &ssEnW
+var GetRevisionResponse_RevokedAt = &sGxsP
+
+var ListDataGrantsRequest = &su2U5
+var ListDataGrantsRequest_MaxResults = &s5EKJ
+var ListDataGrantsRequest_NextToken = &sc88Y
+
+var ListDataGrantsResponse = &s8opX
+var ListDataGrantsResponse_DataGrantSummaries = &ss2El
+var ListDataGrantsResponse_NextToken = &sxmJc
+
+var ListDataSetRevisionsRequest = &sQSRD
+var ListDataSetRevisionsRequest_DataSetId = &sZanp
+var ListDataSetRevisionsRequest_MaxResults = &sKP3F
+var ListDataSetRevisionsRequest_NextToken = &sp5Qm
+
+var ListDataSetRevisionsResponse = &sL6Jr
+var ListDataSetRevisionsResponse_NextToken = &scVay
+var ListDataSetRevisionsResponse_Revisions = &sEID9
+
+var ListDataSetsRequest = &sK3sB
+var ListDataSetsRequest_MaxResults = &szqK7
+var ListDataSetsRequest_NextToken = &sIBrW
+var ListDataSetsRequest_Origin = &shaF6
+
+var ListDataSetsResponse = &sH9J6
+var ListDataSetsResponse_DataSets = &sT5wG
+var ListDataSetsResponse_NextToken = &sCGBW
+
+var ListEventActionsRequest = &sy95L
+var ListEventActionsRequest_EventSourceId = &sTOR3
+var ListEventActionsRequest_MaxResults = &sOpXy
+var ListEventActionsRequest_NextToken = &sol5K
+
+var ListEventActionsResponse = &sispZ
+var ListEventActionsResponse_EventActions = &sQV0r
+var ListEventActionsResponse_NextToken = &suxUq
+
+var ListJobsRequest = &s0pNG
+var ListJobsRequest_DataSetId = &sahBg
+var ListJobsRequest_MaxResults = &siJNd
+var ListJobsRequest_NextToken = &ssVxd
+var ListJobsRequest_RevisionId = &sQ3WI
+
+var ListJobsResponse = &svJOM
+var ListJobsResponse_Jobs = &seJy8
+var ListJobsResponse_NextToken = &shOrp
+
+var ListReceivedDataGrantsRequest = &sqgxz
+var ListReceivedDataGrantsRequest_MaxResults = &sdrkL
+var ListReceivedDataGrantsRequest_NextToken = &sZdWH
+var ListReceivedDataGrantsRequest_AcceptanceState = &sqEfH
+
+var ListReceivedDataGrantsResponse = &s2BJY
+var ListReceivedDataGrantsResponse_DataGrantSummaries = &sqqNF
+var ListReceivedDataGrantsResponse_NextToken = &sSvT1
+
+var ListRevisionAssetsRequest = &sMTZJ
+var ListRevisionAssetsRequest_DataSetId = &sYvOh
+var ListRevisionAssetsRequest_MaxResults = &shNVB
+var ListRevisionAssetsRequest_NextToken = &sxbc1
+var ListRevisionAssetsRequest_RevisionId = &sv09H
+
+var ListRevisionAssetsResponse = &skHeq
+var ListRevisionAssetsResponse_Assets = &sJFE1
+var ListRevisionAssetsResponse_NextToken = &s8XGZ
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var RevokeRevisionRequest = &sAvFd
+var RevokeRevisionRequest_DataSetId = &s5lyW
+var RevokeRevisionRequest_RevisionId = &s0h5x
+var RevokeRevisionRequest_RevocationComment = &sRtl3
+
+var RevokeRevisionResponse = &sVRAr
+var RevokeRevisionResponse_Arn = &shcGw
+var RevokeRevisionResponse_Comment = &scZ5r
+var RevokeRevisionResponse_CreatedAt = &sWrwl
+var RevokeRevisionResponse_DataSetId = &sumNB
+var RevokeRevisionResponse_Finalized = &syJsh
+var RevokeRevisionResponse_Id = &spgCj
+var RevokeRevisionResponse_SourceId = &sJkxh
+var RevokeRevisionResponse_UpdatedAt = &sJa5F
+var RevokeRevisionResponse_RevocationComment = &sWNeW
+var RevokeRevisionResponse_Revoked = &sS7I6
+var RevokeRevisionResponse_RevokedAt = &sa2tr
+
+var SendApiAssetRequest = &srJ31
+var SendApiAssetRequest_Body = &sQL87
+var SendApiAssetRequest_QueryStringParameters = &sFp3p
+var SendApiAssetRequest_AssetId = &sNYlr
+var SendApiAssetRequest_DataSetId = &sgroL
+var SendApiAssetRequest_RequestHeaders = &s3Qm7
+var SendApiAssetRequest_Method = &ssU9T
+var SendApiAssetRequest_Path = &syrId
+var SendApiAssetRequest_RevisionId = &sy8Ee
+
+var SendApiAssetResponse = &s2SrN
+var SendApiAssetResponse_Body = &sDMiP
+var SendApiAssetResponse_ResponseHeaders = &sJJzU
+
+var SendDataSetNotificationRequest = &sjMJF
+var SendDataSetNotificationRequest_Scope = &seOJ1
+var SendDataSetNotificationRequest_ClientToken = &sTRDl
+var SendDataSetNotificationRequest_Comment = &seRmK
+var SendDataSetNotificationRequest_DataSetId = &sn6ot
+var SendDataSetNotificationRequest_Details = &ssPDE
+var SendDataSetNotificationRequest_Type = &sWIY7
+
+var SendDataSetNotificationResponse = &sCxA4
+
+var StartJobRequest = &sSFWx
+var StartJobRequest_JobId = &sLPfe
+
+var StartJobResponse = &sDMW0
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateAssetRequest = &sFabh
+var UpdateAssetRequest_AssetId = &so6Uk
+var UpdateAssetRequest_DataSetId = &sIN7s
+var UpdateAssetRequest_Name = &szucS
+var UpdateAssetRequest_RevisionId = &sUNdW
+
+var UpdateAssetResponse = &sFofj
+var UpdateAssetResponse_Arn = &sfQar
+var UpdateAssetResponse_AssetDetails = &sn0az
+var UpdateAssetResponse_AssetType = &sVl5I
+var UpdateAssetResponse_CreatedAt = &s1nE6
+var UpdateAssetResponse_DataSetId = &sXuDN
+var UpdateAssetResponse_Id = &so0ns
+var UpdateAssetResponse_Name = &s2D1k
+var UpdateAssetResponse_RevisionId = &sF66A
+var UpdateAssetResponse_SourceId = &snC8b
+var UpdateAssetResponse_UpdatedAt = &slyUi
+
+var UpdateDataSetRequest = &scShB
+var UpdateDataSetRequest_DataSetId = &sAb7w
+var UpdateDataSetRequest_Description = &sYqpn
+var UpdateDataSetRequest_Name = &s6r1W
+
+var UpdateDataSetResponse = &sqKvy
+var UpdateDataSetResponse_Arn = &sddr4
+var UpdateDataSetResponse_AssetType = &st9MI
+var UpdateDataSetResponse_CreatedAt = &szJUH
+var UpdateDataSetResponse_Description = &scUuk
+var UpdateDataSetResponse_Id = &sV8WF
+var UpdateDataSetResponse_Name = &sOwkA
+var UpdateDataSetResponse_Origin = &sXyMZ
+var UpdateDataSetResponse_OriginDetails = &szead
+var UpdateDataSetResponse_SourceId = &sQFgC
+var UpdateDataSetResponse_UpdatedAt = &sUrcd
+
+var UpdateEventActionRequest = &szKvR
+var UpdateEventActionRequest_Action = &sZtLE
+var UpdateEventActionRequest_EventActionId = &s4hw0
+
+var UpdateEventActionResponse = &s0DE4
+var UpdateEventActionResponse_Action = &szoWQ
+var UpdateEventActionResponse_Arn = &s1PCF
+var UpdateEventActionResponse_CreatedAt = &sDi2s
+var UpdateEventActionResponse_Event = &sPRIZ
+var UpdateEventActionResponse_Id = &sUIxp
+var UpdateEventActionResponse_UpdatedAt = &sK4Kw
+
+var UpdateRevisionRequest = &sURRh
+var UpdateRevisionRequest_Comment = &sgxR4
+var UpdateRevisionRequest_DataSetId = &sj13s
+var UpdateRevisionRequest_Finalized = &sVgWr
+var UpdateRevisionRequest_RevisionId = &sMdu8
+
+var UpdateRevisionResponse = &saWnv
+var UpdateRevisionResponse_Arn = &sPOV5
+var UpdateRevisionResponse_Comment = &s55Re
+var UpdateRevisionResponse_CreatedAt = &s7Acu
+var UpdateRevisionResponse_DataSetId = &sci9b
+var UpdateRevisionResponse_Finalized = &s1d85
+var UpdateRevisionResponse_Id = &stJUc
+var UpdateRevisionResponse_SourceId = &sh1a6
+var UpdateRevisionResponse_UpdatedAt = &srZdm
+var UpdateRevisionResponse_RevocationComment = &sfCup
+var UpdateRevisionResponse_Revoked = &srbHl
+var UpdateRevisionResponse_RevokedAt = &sJVzT
+
+var DataExchange = &smithy.ServiceSchema{Schema: &sUEzf, Version: "2017-07-25"}

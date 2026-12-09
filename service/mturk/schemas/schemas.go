@@ -7,2214 +7,1870 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAcceptQualificationRequest                                             smithy.SchemaExtensions
-	eApproveAssignment                                                      smithy.SchemaExtensions
-	eAssociateQualificationWithWorker                                       smithy.SchemaExtensions
-	eCreateAdditionalAssignmentsForHIT                                      smithy.SchemaExtensions
-	eCreateHIT                                                              smithy.SchemaExtensions
-	eCreateHITType                                                          smithy.SchemaExtensions
-	eCreateHITWithHITType                                                   smithy.SchemaExtensions
-	eCreateQualificationType                                                smithy.SchemaExtensions
-	eCreateWorkerBlock                                                      smithy.SchemaExtensions
-	eDeleteHIT                                                              smithy.SchemaExtensions
-	eDeleteQualificationType                                                smithy.SchemaExtensions
-	eDeleteWorkerBlock                                                      smithy.SchemaExtensions
-	eDisassociateQualificationFromWorker                                    smithy.SchemaExtensions
-	eGetAccountBalance                                                      smithy.SchemaExtensions
-	eGetAssignment                                                          smithy.SchemaExtensions
-	eGetFileUploadURL                                                       smithy.SchemaExtensions
-	eGetHIT                                                                 smithy.SchemaExtensions
-	eGetQualificationScore                                                  smithy.SchemaExtensions
-	eGetQualificationType                                                   smithy.SchemaExtensions
-	eListAssignmentsForHIT                                                  smithy.SchemaExtensions
-	eListBonusPayments                                                      smithy.SchemaExtensions
-	eListHITs                                                               smithy.SchemaExtensions
-	eListHITsForQualificationType                                           smithy.SchemaExtensions
-	eListQualificationRequests                                              smithy.SchemaExtensions
-	eListQualificationTypes                                                 smithy.SchemaExtensions
-	eListReviewableHITs                                                     smithy.SchemaExtensions
-	eListReviewPolicyResultsForHIT                                          smithy.SchemaExtensions
-	eListWorkerBlocks                                                       smithy.SchemaExtensions
-	eListWorkersWithQualificationType                                       smithy.SchemaExtensions
-	eNotifyWorkers                                                          smithy.SchemaExtensions
-	eRejectAssignment                                                       smithy.SchemaExtensions
-	eRejectQualificationRequest                                             smithy.SchemaExtensions
-	eSendBonus                                                              smithy.SchemaExtensions
-	eSendTestEventNotification                                              smithy.SchemaExtensions
-	eUpdateExpirationForHIT                                                 smithy.SchemaExtensions
-	eUpdateHITReviewStatus                                                  smithy.SchemaExtensions
-	eUpdateHITTypeOfHIT                                                     smithy.SchemaExtensions
-	eUpdateNotificationSettings                                             smithy.SchemaExtensions
-	eUpdateQualificationType                                                smithy.SchemaExtensions
-	e_MTurkRequesterServiceV20170117                                        smithy.SchemaExtensions
-	eAssignment                                                             smithy.SchemaExtensions
-	eAssignment_AssignmentId                                                smithy.SchemaExtensions
-	eAssignment_WorkerId                                                    smithy.SchemaExtensions
-	eAssignment_HITId                                                       smithy.SchemaExtensions
-	eAssignment_AssignmentStatus                                            smithy.SchemaExtensions
-	eAssignment_AutoApprovalTime                                            smithy.SchemaExtensions
-	eAssignment_AcceptTime                                                  smithy.SchemaExtensions
-	eAssignment_SubmitTime                                                  smithy.SchemaExtensions
-	eAssignment_ApprovalTime                                                smithy.SchemaExtensions
-	eAssignment_RejectionTime                                               smithy.SchemaExtensions
-	eAssignment_Deadline                                                    smithy.SchemaExtensions
-	eAssignment_Answer                                                      smithy.SchemaExtensions
-	eAssignment_RequesterFeedback                                           smithy.SchemaExtensions
-	e_AssignmentList                                                        smithy.SchemaExtensions
-	e_AssignmentList_member                                                 smithy.SchemaExtensions
-	eAssignmentStatus                                                       smithy.SchemaExtensions
-	eAssignmentStatus_Submitted                                             smithy.SchemaExtensions
-	eAssignmentStatus_Approved                                              smithy.SchemaExtensions
-	eAssignmentStatus_Rejected                                              smithy.SchemaExtensions
-	e_AssignmentStatusList                                                  smithy.SchemaExtensions
-	e_AssignmentStatusList_member                                           smithy.SchemaExtensions
-	eBonusPayment                                                           smithy.SchemaExtensions
-	eBonusPayment_WorkerId                                                  smithy.SchemaExtensions
-	eBonusPayment_BonusAmount                                               smithy.SchemaExtensions
-	eBonusPayment_AssignmentId                                              smithy.SchemaExtensions
-	eBonusPayment_Reason                                                    smithy.SchemaExtensions
-	eBonusPayment_GrantTime                                                 smithy.SchemaExtensions
-	e_BonusPaymentList                                                      smithy.SchemaExtensions
-	e_BonusPaymentList_member                                               smithy.SchemaExtensions
-	e_Boolean                                                               smithy.SchemaExtensions
-	eComparator                                                             smithy.SchemaExtensions
-	eComparator_LessThan                                                    smithy.SchemaExtensions
-	eComparator_LessThanOrEqualTo                                           smithy.SchemaExtensions
-	eComparator_GreaterThan                                                 smithy.SchemaExtensions
-	eComparator_GreaterThanOrEqualTo                                        smithy.SchemaExtensions
-	eComparator_EqualTo                                                     smithy.SchemaExtensions
-	eComparator_NotEqualTo                                                  smithy.SchemaExtensions
-	eComparator_Exists                                                      smithy.SchemaExtensions
-	eComparator_DoesNotExist                                                smithy.SchemaExtensions
-	eComparator_In                                                          smithy.SchemaExtensions
-	eComparator_NotIn                                                       smithy.SchemaExtensions
-	e_CountryParameters                                                     smithy.SchemaExtensions
-	e_CurrencyAmount                                                        smithy.SchemaExtensions
-	e_CustomerId                                                            smithy.SchemaExtensions
-	e_CustomerIdList                                                        smithy.SchemaExtensions
-	e_CustomerIdList_member                                                 smithy.SchemaExtensions
-	e_EntityId                                                              smithy.SchemaExtensions
-	eEventType                                                              smithy.SchemaExtensions
-	eEventType_AssignmentAccepted                                           smithy.SchemaExtensions
-	eEventType_AssignmentAbandoned                                          smithy.SchemaExtensions
-	eEventType_AssignmentReturned                                           smithy.SchemaExtensions
-	eEventType_AssignmentSubmitted                                          smithy.SchemaExtensions
-	eEventType_AssignmentRejected                                           smithy.SchemaExtensions
-	eEventType_AssignmentApproved                                           smithy.SchemaExtensions
-	eEventType_HITCreated                                                   smithy.SchemaExtensions
-	eEventType_HITExpired                                                   smithy.SchemaExtensions
-	eEventType_HITReviewable                                                smithy.SchemaExtensions
-	eEventType_HITExtended                                                  smithy.SchemaExtensions
-	eEventType_HITDisposed                                                  smithy.SchemaExtensions
-	eEventType_Ping                                                         smithy.SchemaExtensions
-	e_EventTypeList                                                         smithy.SchemaExtensions
-	e_EventTypeList_member                                                  smithy.SchemaExtensions
-	e_ExceptionMessage                                                      smithy.SchemaExtensions
-	eHIT                                                                    smithy.SchemaExtensions
-	eHIT_HITId                                                              smithy.SchemaExtensions
-	eHIT_HITTypeId                                                          smithy.SchemaExtensions
-	eHIT_HITGroupId                                                         smithy.SchemaExtensions
-	eHIT_HITLayoutId                                                        smithy.SchemaExtensions
-	eHIT_CreationTime                                                       smithy.SchemaExtensions
-	eHIT_Title                                                              smithy.SchemaExtensions
-	eHIT_Description                                                        smithy.SchemaExtensions
-	eHIT_Question                                                           smithy.SchemaExtensions
-	eHIT_Keywords                                                           smithy.SchemaExtensions
-	eHIT_HITStatus                                                          smithy.SchemaExtensions
-	eHIT_MaxAssignments                                                     smithy.SchemaExtensions
-	eHIT_Reward                                                             smithy.SchemaExtensions
-	eHIT_AutoApprovalDelayInSeconds                                         smithy.SchemaExtensions
-	eHIT_Expiration                                                         smithy.SchemaExtensions
-	eHIT_AssignmentDurationInSeconds                                        smithy.SchemaExtensions
-	eHIT_RequesterAnnotation                                                smithy.SchemaExtensions
-	eHIT_QualificationRequirements                                          smithy.SchemaExtensions
-	eHIT_HITReviewStatus                                                    smithy.SchemaExtensions
-	eHIT_NumberOfAssignmentsPending                                         smithy.SchemaExtensions
-	eHIT_NumberOfAssignmentsAvailable                                       smithy.SchemaExtensions
-	eHIT_NumberOfAssignmentsCompleted                                       smithy.SchemaExtensions
-	eHITAccessActions                                                       smithy.SchemaExtensions
-	eHITAccessActions_Accept                                                smithy.SchemaExtensions
-	eHITAccessActions_PreviewAndAccept                                      smithy.SchemaExtensions
-	eHITAccessActions_DiscoverPreviewAndAccept                              smithy.SchemaExtensions
-	eHITLayoutParameter                                                     smithy.SchemaExtensions
-	eHITLayoutParameter_Name                                                smithy.SchemaExtensions
-	eHITLayoutParameter_Value                                               smithy.SchemaExtensions
-	e_HITLayoutParameterList                                                smithy.SchemaExtensions
-	e_HITLayoutParameterList_member                                         smithy.SchemaExtensions
-	e_HITList                                                               smithy.SchemaExtensions
-	e_HITList_member                                                        smithy.SchemaExtensions
-	eHITReviewStatus                                                        smithy.SchemaExtensions
-	eHITReviewStatus_NotReviewed                                            smithy.SchemaExtensions
-	eHITReviewStatus_MarkedForReview                                        smithy.SchemaExtensions
-	eHITReviewStatus_ReviewedAppropriate                                    smithy.SchemaExtensions
-	eHITReviewStatus_ReviewedInappropriate                                  smithy.SchemaExtensions
-	eHITStatus                                                              smithy.SchemaExtensions
-	eHITStatus_Assignable                                                   smithy.SchemaExtensions
-	eHITStatus_Unassignable                                                 smithy.SchemaExtensions
-	eHITStatus_Reviewable                                                   smithy.SchemaExtensions
-	eHITStatus_Reviewing                                                    smithy.SchemaExtensions
-	eHITStatus_Disposed                                                     smithy.SchemaExtensions
-	e_IdempotencyToken                                                      smithy.SchemaExtensions
-	e_Integer                                                               smithy.SchemaExtensions
-	e_IntegerList                                                           smithy.SchemaExtensions
-	e_IntegerList_member                                                    smithy.SchemaExtensions
-	eLocale                                                                 smithy.SchemaExtensions
-	eLocale_Country                                                         smithy.SchemaExtensions
-	eLocale_Subdivision                                                     smithy.SchemaExtensions
-	e_LocaleList                                                            smithy.SchemaExtensions
-	e_LocaleList_member                                                     smithy.SchemaExtensions
-	e_Long                                                                  smithy.SchemaExtensions
-	eNotificationSpecification                                              smithy.SchemaExtensions
-	eNotificationSpecification_Destination                                  smithy.SchemaExtensions
-	eNotificationSpecification_Transport                                    smithy.SchemaExtensions
-	eNotificationSpecification_Version                                      smithy.SchemaExtensions
-	eNotificationSpecification_EventTypes                                   smithy.SchemaExtensions
-	eNotificationTransport                                                  smithy.SchemaExtensions
-	eNotificationTransport_Email                                            smithy.SchemaExtensions
-	eNotificationTransport_SQS                                              smithy.SchemaExtensions
-	eNotificationTransport_SNS                                              smithy.SchemaExtensions
-	eNotifyWorkersFailureCode                                               smithy.SchemaExtensions
-	eNotifyWorkersFailureCode_SoftFailure                                   smithy.SchemaExtensions
-	eNotifyWorkersFailureCode_HardFailure                                   smithy.SchemaExtensions
-	eNotifyWorkersFailureStatus                                             smithy.SchemaExtensions
-	eNotifyWorkersFailureStatus_NotifyWorkersFailureCode                    smithy.SchemaExtensions
-	eNotifyWorkersFailureStatus_NotifyWorkersFailureMessage                 smithy.SchemaExtensions
-	eNotifyWorkersFailureStatus_WorkerId                                    smithy.SchemaExtensions
-	e_NotifyWorkersFailureStatusList                                        smithy.SchemaExtensions
-	e_NotifyWorkersFailureStatusList_member                                 smithy.SchemaExtensions
-	e_PaginationToken                                                       smithy.SchemaExtensions
-	eParameterMapEntry                                                      smithy.SchemaExtensions
-	eParameterMapEntry_Key                                                  smithy.SchemaExtensions
-	eParameterMapEntry_Values                                               smithy.SchemaExtensions
-	e_ParameterMapEntryList                                                 smithy.SchemaExtensions
-	e_ParameterMapEntryList_member                                          smithy.SchemaExtensions
-	ePolicyParameter                                                        smithy.SchemaExtensions
-	ePolicyParameter_Key                                                    smithy.SchemaExtensions
-	ePolicyParameter_Values                                                 smithy.SchemaExtensions
-	ePolicyParameter_MapEntries                                             smithy.SchemaExtensions
-	e_PolicyParameterList                                                   smithy.SchemaExtensions
-	e_PolicyParameterList_member                                            smithy.SchemaExtensions
-	eQualification                                                          smithy.SchemaExtensions
-	eQualification_QualificationTypeId                                      smithy.SchemaExtensions
-	eQualification_WorkerId                                                 smithy.SchemaExtensions
-	eQualification_GrantTime                                                smithy.SchemaExtensions
-	eQualification_IntegerValue                                             smithy.SchemaExtensions
-	eQualification_LocaleValue                                              smithy.SchemaExtensions
-	eQualification_Status                                                   smithy.SchemaExtensions
-	e_QualificationList                                                     smithy.SchemaExtensions
-	e_QualificationList_member                                              smithy.SchemaExtensions
-	eQualificationRequest                                                   smithy.SchemaExtensions
-	eQualificationRequest_QualificationRequestId                            smithy.SchemaExtensions
-	eQualificationRequest_QualificationTypeId                               smithy.SchemaExtensions
-	eQualificationRequest_WorkerId                                          smithy.SchemaExtensions
-	eQualificationRequest_Test                                              smithy.SchemaExtensions
-	eQualificationRequest_Answer                                            smithy.SchemaExtensions
-	eQualificationRequest_SubmitTime                                        smithy.SchemaExtensions
-	e_QualificationRequestList                                              smithy.SchemaExtensions
-	e_QualificationRequestList_member                                       smithy.SchemaExtensions
-	eQualificationRequirement                                               smithy.SchemaExtensions
-	eQualificationRequirement_QualificationTypeId                           smithy.SchemaExtensions
-	eQualificationRequirement_Comparator                                    smithy.SchemaExtensions
-	eQualificationRequirement_IntegerValues                                 smithy.SchemaExtensions
-	eQualificationRequirement_LocaleValues                                  smithy.SchemaExtensions
-	eQualificationRequirement_RequiredToPreview                             smithy.SchemaExtensions
-	eQualificationRequirement_ActionsGuarded                                smithy.SchemaExtensions
-	e_QualificationRequirementList                                          smithy.SchemaExtensions
-	e_QualificationRequirementList_member                                   smithy.SchemaExtensions
-	eQualificationStatus                                                    smithy.SchemaExtensions
-	eQualificationStatus_Granted                                            smithy.SchemaExtensions
-	eQualificationStatus_Revoked                                            smithy.SchemaExtensions
-	eQualificationType                                                      smithy.SchemaExtensions
-	eQualificationType_QualificationTypeId                                  smithy.SchemaExtensions
-	eQualificationType_CreationTime                                         smithy.SchemaExtensions
-	eQualificationType_Name                                                 smithy.SchemaExtensions
-	eQualificationType_Description                                          smithy.SchemaExtensions
-	eQualificationType_Keywords                                             smithy.SchemaExtensions
-	eQualificationType_QualificationTypeStatus                              smithy.SchemaExtensions
-	eQualificationType_Test                                                 smithy.SchemaExtensions
-	eQualificationType_TestDurationInSeconds                                smithy.SchemaExtensions
-	eQualificationType_AnswerKey                                            smithy.SchemaExtensions
-	eQualificationType_RetryDelayInSeconds                                  smithy.SchemaExtensions
-	eQualificationType_IsRequestable                                        smithy.SchemaExtensions
-	eQualificationType_AutoGranted                                          smithy.SchemaExtensions
-	eQualificationType_AutoGrantedValue                                     smithy.SchemaExtensions
-	e_QualificationTypeList                                                 smithy.SchemaExtensions
-	e_QualificationTypeList_member                                          smithy.SchemaExtensions
-	eQualificationTypeStatus                                                smithy.SchemaExtensions
-	eQualificationTypeStatus_Active                                         smithy.SchemaExtensions
-	eQualificationTypeStatus_Inactive                                       smithy.SchemaExtensions
-	eRequestError                                                           smithy.SchemaExtensions
-	eRequestError_Message                                                   smithy.SchemaExtensions
-	eRequestError_TurkErrorCode                                             smithy.SchemaExtensions
-	e_ResultSize                                                            smithy.SchemaExtensions
-	eReviewableHITStatus                                                    smithy.SchemaExtensions
-	eReviewableHITStatus_Reviewable                                         smithy.SchemaExtensions
-	eReviewableHITStatus_Reviewing                                          smithy.SchemaExtensions
-	eReviewActionDetail                                                     smithy.SchemaExtensions
-	eReviewActionDetail_ActionId                                            smithy.SchemaExtensions
-	eReviewActionDetail_ActionName                                          smithy.SchemaExtensions
-	eReviewActionDetail_TargetId                                            smithy.SchemaExtensions
-	eReviewActionDetail_TargetType                                          smithy.SchemaExtensions
-	eReviewActionDetail_Status                                              smithy.SchemaExtensions
-	eReviewActionDetail_CompleteTime                                        smithy.SchemaExtensions
-	eReviewActionDetail_Result                                              smithy.SchemaExtensions
-	eReviewActionDetail_ErrorCode                                           smithy.SchemaExtensions
-	e_ReviewActionDetailList                                                smithy.SchemaExtensions
-	e_ReviewActionDetailList_member                                         smithy.SchemaExtensions
-	eReviewActionStatus                                                     smithy.SchemaExtensions
-	eReviewActionStatus_Intended                                            smithy.SchemaExtensions
-	eReviewActionStatus_Succeeded                                           smithy.SchemaExtensions
-	eReviewActionStatus_Failed                                              smithy.SchemaExtensions
-	eReviewActionStatus_Cancelled                                           smithy.SchemaExtensions
-	eReviewPolicy                                                           smithy.SchemaExtensions
-	eReviewPolicy_PolicyName                                                smithy.SchemaExtensions
-	eReviewPolicy_Parameters                                                smithy.SchemaExtensions
-	eReviewPolicyLevel                                                      smithy.SchemaExtensions
-	eReviewPolicyLevel_Assignment                                           smithy.SchemaExtensions
-	eReviewPolicyLevel_HIT                                                  smithy.SchemaExtensions
-	e_ReviewPolicyLevelList                                                 smithy.SchemaExtensions
-	e_ReviewPolicyLevelList_member                                          smithy.SchemaExtensions
-	eReviewReport                                                           smithy.SchemaExtensions
-	eReviewReport_ReviewResults                                             smithy.SchemaExtensions
-	eReviewReport_ReviewActions                                             smithy.SchemaExtensions
-	eReviewResultDetail                                                     smithy.SchemaExtensions
-	eReviewResultDetail_ActionId                                            smithy.SchemaExtensions
-	eReviewResultDetail_SubjectId                                           smithy.SchemaExtensions
-	eReviewResultDetail_SubjectType                                         smithy.SchemaExtensions
-	eReviewResultDetail_QuestionId                                          smithy.SchemaExtensions
-	eReviewResultDetail_Key                                                 smithy.SchemaExtensions
-	eReviewResultDetail_Value                                               smithy.SchemaExtensions
-	e_ReviewResultDetailList                                                smithy.SchemaExtensions
-	e_ReviewResultDetailList_member                                         smithy.SchemaExtensions
-	eServiceFault                                                           smithy.SchemaExtensions
-	eServiceFault_Message                                                   smithy.SchemaExtensions
-	eServiceFault_TurkErrorCode                                             smithy.SchemaExtensions
-	e_String                                                                smithy.SchemaExtensions
-	e_StringList                                                            smithy.SchemaExtensions
-	e_StringList_member                                                     smithy.SchemaExtensions
-	e_Timestamp                                                             smithy.SchemaExtensions
-	e_TurkErrorCode                                                         smithy.SchemaExtensions
-	eWorkerBlock                                                            smithy.SchemaExtensions
-	eWorkerBlock_WorkerId                                                   smithy.SchemaExtensions
-	eWorkerBlock_Reason                                                     smithy.SchemaExtensions
-	e_WorkerBlockList                                                       smithy.SchemaExtensions
-	e_WorkerBlockList_member                                                smithy.SchemaExtensions
-	eAcceptQualificationRequestRequest                                      smithy.SchemaExtensions
-	eAcceptQualificationRequestRequest_QualificationRequestId               smithy.SchemaExtensions
-	eAcceptQualificationRequestRequest_IntegerValue                         smithy.SchemaExtensions
-	eAcceptQualificationRequestResponse                                     smithy.SchemaExtensions
-	eApproveAssignmentRequest                                               smithy.SchemaExtensions
-	eApproveAssignmentRequest_AssignmentId                                  smithy.SchemaExtensions
-	eApproveAssignmentRequest_RequesterFeedback                             smithy.SchemaExtensions
-	eApproveAssignmentRequest_OverrideRejection                             smithy.SchemaExtensions
-	eApproveAssignmentResponse                                              smithy.SchemaExtensions
-	eAssociateQualificationWithWorkerRequest                                smithy.SchemaExtensions
-	eAssociateQualificationWithWorkerRequest_QualificationTypeId            smithy.SchemaExtensions
-	eAssociateQualificationWithWorkerRequest_WorkerId                       smithy.SchemaExtensions
-	eAssociateQualificationWithWorkerRequest_IntegerValue                   smithy.SchemaExtensions
-	eAssociateQualificationWithWorkerRequest_SendNotification               smithy.SchemaExtensions
-	eAssociateQualificationWithWorkerResponse                               smithy.SchemaExtensions
-	eCreateAdditionalAssignmentsForHITRequest                               smithy.SchemaExtensions
-	eCreateAdditionalAssignmentsForHITRequest_HITId                         smithy.SchemaExtensions
-	eCreateAdditionalAssignmentsForHITRequest_NumberOfAdditionalAssignments smithy.SchemaExtensions
-	eCreateAdditionalAssignmentsForHITRequest_UniqueRequestToken            smithy.SchemaExtensions
-	eCreateAdditionalAssignmentsForHITResponse                              smithy.SchemaExtensions
-	eCreateHITRequest                                                       smithy.SchemaExtensions
-	eCreateHITRequest_MaxAssignments                                        smithy.SchemaExtensions
-	eCreateHITRequest_AutoApprovalDelayInSeconds                            smithy.SchemaExtensions
-	eCreateHITRequest_LifetimeInSeconds                                     smithy.SchemaExtensions
-	eCreateHITRequest_AssignmentDurationInSeconds                           smithy.SchemaExtensions
-	eCreateHITRequest_Reward                                                smithy.SchemaExtensions
-	eCreateHITRequest_Title                                                 smithy.SchemaExtensions
-	eCreateHITRequest_Keywords                                              smithy.SchemaExtensions
-	eCreateHITRequest_Description                                           smithy.SchemaExtensions
-	eCreateHITRequest_Question                                              smithy.SchemaExtensions
-	eCreateHITRequest_RequesterAnnotation                                   smithy.SchemaExtensions
-	eCreateHITRequest_QualificationRequirements                             smithy.SchemaExtensions
-	eCreateHITRequest_UniqueRequestToken                                    smithy.SchemaExtensions
-	eCreateHITRequest_AssignmentReviewPolicy                                smithy.SchemaExtensions
-	eCreateHITRequest_HITReviewPolicy                                       smithy.SchemaExtensions
-	eCreateHITRequest_HITLayoutId                                           smithy.SchemaExtensions
-	eCreateHITRequest_HITLayoutParameters                                   smithy.SchemaExtensions
-	eCreateHITResponse                                                      smithy.SchemaExtensions
-	eCreateHITResponse_HIT                                                  smithy.SchemaExtensions
-	eCreateHITTypeRequest                                                   smithy.SchemaExtensions
-	eCreateHITTypeRequest_AutoApprovalDelayInSeconds                        smithy.SchemaExtensions
-	eCreateHITTypeRequest_AssignmentDurationInSeconds                       smithy.SchemaExtensions
-	eCreateHITTypeRequest_Reward                                            smithy.SchemaExtensions
-	eCreateHITTypeRequest_Title                                             smithy.SchemaExtensions
-	eCreateHITTypeRequest_Keywords                                          smithy.SchemaExtensions
-	eCreateHITTypeRequest_Description                                       smithy.SchemaExtensions
-	eCreateHITTypeRequest_QualificationRequirements                         smithy.SchemaExtensions
-	eCreateHITTypeResponse                                                  smithy.SchemaExtensions
-	eCreateHITTypeResponse_HITTypeId                                        smithy.SchemaExtensions
-	eCreateHITWithHITTypeRequest                                            smithy.SchemaExtensions
-	eCreateHITWithHITTypeRequest_HITTypeId                                  smithy.SchemaExtensions
-	eCreateHITWithHITTypeRequest_MaxAssignments                             smithy.SchemaExtensions
-	eCreateHITWithHITTypeRequest_LifetimeInSeconds                          smithy.SchemaExtensions
-	eCreateHITWithHITTypeRequest_Question                                   smithy.SchemaExtensions
-	eCreateHITWithHITTypeRequest_RequesterAnnotation                        smithy.SchemaExtensions
-	eCreateHITWithHITTypeRequest_UniqueRequestToken                         smithy.SchemaExtensions
-	eCreateHITWithHITTypeRequest_AssignmentReviewPolicy                     smithy.SchemaExtensions
-	eCreateHITWithHITTypeRequest_HITReviewPolicy                            smithy.SchemaExtensions
-	eCreateHITWithHITTypeRequest_HITLayoutId                                smithy.SchemaExtensions
-	eCreateHITWithHITTypeRequest_HITLayoutParameters                        smithy.SchemaExtensions
-	eCreateHITWithHITTypeResponse                                           smithy.SchemaExtensions
-	eCreateHITWithHITTypeResponse_HIT                                       smithy.SchemaExtensions
-	eCreateQualificationTypeRequest                                         smithy.SchemaExtensions
-	eCreateQualificationTypeRequest_Name                                    smithy.SchemaExtensions
-	eCreateQualificationTypeRequest_Keywords                                smithy.SchemaExtensions
-	eCreateQualificationTypeRequest_Description                             smithy.SchemaExtensions
-	eCreateQualificationTypeRequest_QualificationTypeStatus                 smithy.SchemaExtensions
-	eCreateQualificationTypeRequest_RetryDelayInSeconds                     smithy.SchemaExtensions
-	eCreateQualificationTypeRequest_Test                                    smithy.SchemaExtensions
-	eCreateQualificationTypeRequest_AnswerKey                               smithy.SchemaExtensions
-	eCreateQualificationTypeRequest_TestDurationInSeconds                   smithy.SchemaExtensions
-	eCreateQualificationTypeRequest_AutoGranted                             smithy.SchemaExtensions
-	eCreateQualificationTypeRequest_AutoGrantedValue                        smithy.SchemaExtensions
-	eCreateQualificationTypeResponse                                        smithy.SchemaExtensions
-	eCreateQualificationTypeResponse_QualificationType                      smithy.SchemaExtensions
-	eCreateWorkerBlockRequest                                               smithy.SchemaExtensions
-	eCreateWorkerBlockRequest_WorkerId                                      smithy.SchemaExtensions
-	eCreateWorkerBlockRequest_Reason                                        smithy.SchemaExtensions
-	eCreateWorkerBlockResponse                                              smithy.SchemaExtensions
-	eDeleteHITRequest                                                       smithy.SchemaExtensions
-	eDeleteHITRequest_HITId                                                 smithy.SchemaExtensions
-	eDeleteHITResponse                                                      smithy.SchemaExtensions
-	eDeleteQualificationTypeRequest                                         smithy.SchemaExtensions
-	eDeleteQualificationTypeRequest_QualificationTypeId                     smithy.SchemaExtensions
-	eDeleteQualificationTypeResponse                                        smithy.SchemaExtensions
-	eDeleteWorkerBlockRequest                                               smithy.SchemaExtensions
-	eDeleteWorkerBlockRequest_WorkerId                                      smithy.SchemaExtensions
-	eDeleteWorkerBlockRequest_Reason                                        smithy.SchemaExtensions
-	eDeleteWorkerBlockResponse                                              smithy.SchemaExtensions
-	eDisassociateQualificationFromWorkerRequest                             smithy.SchemaExtensions
-	eDisassociateQualificationFromWorkerRequest_WorkerId                    smithy.SchemaExtensions
-	eDisassociateQualificationFromWorkerRequest_QualificationTypeId         smithy.SchemaExtensions
-	eDisassociateQualificationFromWorkerRequest_Reason                      smithy.SchemaExtensions
-	eDisassociateQualificationFromWorkerResponse                            smithy.SchemaExtensions
-	eGetAccountBalanceRequest                                               smithy.SchemaExtensions
-	eGetAccountBalanceResponse                                              smithy.SchemaExtensions
-	eGetAccountBalanceResponse_AvailableBalance                             smithy.SchemaExtensions
-	eGetAccountBalanceResponse_OnHoldBalance                                smithy.SchemaExtensions
-	eGetAssignmentRequest                                                   smithy.SchemaExtensions
-	eGetAssignmentRequest_AssignmentId                                      smithy.SchemaExtensions
-	eGetAssignmentResponse                                                  smithy.SchemaExtensions
-	eGetAssignmentResponse_Assignment                                       smithy.SchemaExtensions
-	eGetAssignmentResponse_HIT                                              smithy.SchemaExtensions
-	eGetFileUploadURLRequest                                                smithy.SchemaExtensions
-	eGetFileUploadURLRequest_AssignmentId                                   smithy.SchemaExtensions
-	eGetFileUploadURLRequest_QuestionIdentifier                             smithy.SchemaExtensions
-	eGetFileUploadURLResponse                                               smithy.SchemaExtensions
-	eGetFileUploadURLResponse_FileUploadURL                                 smithy.SchemaExtensions
-	eGetHITRequest                                                          smithy.SchemaExtensions
-	eGetHITRequest_HITId                                                    smithy.SchemaExtensions
-	eGetHITResponse                                                         smithy.SchemaExtensions
-	eGetHITResponse_HIT                                                     smithy.SchemaExtensions
-	eGetQualificationScoreRequest                                           smithy.SchemaExtensions
-	eGetQualificationScoreRequest_QualificationTypeId                       smithy.SchemaExtensions
-	eGetQualificationScoreRequest_WorkerId                                  smithy.SchemaExtensions
-	eGetQualificationScoreResponse                                          smithy.SchemaExtensions
-	eGetQualificationScoreResponse_Qualification                            smithy.SchemaExtensions
-	eGetQualificationTypeRequest                                            smithy.SchemaExtensions
-	eGetQualificationTypeRequest_QualificationTypeId                        smithy.SchemaExtensions
-	eGetQualificationTypeResponse                                           smithy.SchemaExtensions
-	eGetQualificationTypeResponse_QualificationType                         smithy.SchemaExtensions
-	eListAssignmentsForHITRequest                                           smithy.SchemaExtensions
-	eListAssignmentsForHITRequest_HITId                                     smithy.SchemaExtensions
-	eListAssignmentsForHITRequest_NextToken                                 smithy.SchemaExtensions
-	eListAssignmentsForHITRequest_MaxResults                                smithy.SchemaExtensions
-	eListAssignmentsForHITRequest_AssignmentStatuses                        smithy.SchemaExtensions
-	eListAssignmentsForHITResponse                                          smithy.SchemaExtensions
-	eListAssignmentsForHITResponse_NextToken                                smithy.SchemaExtensions
-	eListAssignmentsForHITResponse_NumResults                               smithy.SchemaExtensions
-	eListAssignmentsForHITResponse_Assignments                              smithy.SchemaExtensions
-	eListBonusPaymentsRequest                                               smithy.SchemaExtensions
-	eListBonusPaymentsRequest_HITId                                         smithy.SchemaExtensions
-	eListBonusPaymentsRequest_AssignmentId                                  smithy.SchemaExtensions
-	eListBonusPaymentsRequest_NextToken                                     smithy.SchemaExtensions
-	eListBonusPaymentsRequest_MaxResults                                    smithy.SchemaExtensions
-	eListBonusPaymentsResponse                                              smithy.SchemaExtensions
-	eListBonusPaymentsResponse_NumResults                                   smithy.SchemaExtensions
-	eListBonusPaymentsResponse_NextToken                                    smithy.SchemaExtensions
-	eListBonusPaymentsResponse_BonusPayments                                smithy.SchemaExtensions
-	eListHITsForQualificationTypeRequest                                    smithy.SchemaExtensions
-	eListHITsForQualificationTypeRequest_QualificationTypeId                smithy.SchemaExtensions
-	eListHITsForQualificationTypeRequest_NextToken                          smithy.SchemaExtensions
-	eListHITsForQualificationTypeRequest_MaxResults                         smithy.SchemaExtensions
-	eListHITsForQualificationTypeResponse                                   smithy.SchemaExtensions
-	eListHITsForQualificationTypeResponse_NextToken                         smithy.SchemaExtensions
-	eListHITsForQualificationTypeResponse_NumResults                        smithy.SchemaExtensions
-	eListHITsForQualificationTypeResponse_HITs                              smithy.SchemaExtensions
-	eListHITsRequest                                                        smithy.SchemaExtensions
-	eListHITsRequest_NextToken                                              smithy.SchemaExtensions
-	eListHITsRequest_MaxResults                                             smithy.SchemaExtensions
-	eListHITsResponse                                                       smithy.SchemaExtensions
-	eListHITsResponse_NextToken                                             smithy.SchemaExtensions
-	eListHITsResponse_NumResults                                            smithy.SchemaExtensions
-	eListHITsResponse_HITs                                                  smithy.SchemaExtensions
-	eListQualificationRequestsRequest                                       smithy.SchemaExtensions
-	eListQualificationRequestsRequest_QualificationTypeId                   smithy.SchemaExtensions
-	eListQualificationRequestsRequest_NextToken                             smithy.SchemaExtensions
-	eListQualificationRequestsRequest_MaxResults                            smithy.SchemaExtensions
-	eListQualificationRequestsResponse                                      smithy.SchemaExtensions
-	eListQualificationRequestsResponse_NumResults                           smithy.SchemaExtensions
-	eListQualificationRequestsResponse_NextToken                            smithy.SchemaExtensions
-	eListQualificationRequestsResponse_QualificationRequests                smithy.SchemaExtensions
-	eListQualificationTypesRequest                                          smithy.SchemaExtensions
-	eListQualificationTypesRequest_Query                                    smithy.SchemaExtensions
-	eListQualificationTypesRequest_MustBeRequestable                        smithy.SchemaExtensions
-	eListQualificationTypesRequest_MustBeOwnedByCaller                      smithy.SchemaExtensions
-	eListQualificationTypesRequest_NextToken                                smithy.SchemaExtensions
-	eListQualificationTypesRequest_MaxResults                               smithy.SchemaExtensions
-	eListQualificationTypesResponse                                         smithy.SchemaExtensions
-	eListQualificationTypesResponse_NumResults                              smithy.SchemaExtensions
-	eListQualificationTypesResponse_NextToken                               smithy.SchemaExtensions
-	eListQualificationTypesResponse_QualificationTypes                      smithy.SchemaExtensions
-	eListReviewableHITsRequest                                              smithy.SchemaExtensions
-	eListReviewableHITsRequest_HITTypeId                                    smithy.SchemaExtensions
-	eListReviewableHITsRequest_Status                                       smithy.SchemaExtensions
-	eListReviewableHITsRequest_NextToken                                    smithy.SchemaExtensions
-	eListReviewableHITsRequest_MaxResults                                   smithy.SchemaExtensions
-	eListReviewableHITsResponse                                             smithy.SchemaExtensions
-	eListReviewableHITsResponse_NextToken                                   smithy.SchemaExtensions
-	eListReviewableHITsResponse_NumResults                                  smithy.SchemaExtensions
-	eListReviewableHITsResponse_HITs                                        smithy.SchemaExtensions
-	eListReviewPolicyResultsForHITRequest                                   smithy.SchemaExtensions
-	eListReviewPolicyResultsForHITRequest_HITId                             smithy.SchemaExtensions
-	eListReviewPolicyResultsForHITRequest_PolicyLevels                      smithy.SchemaExtensions
-	eListReviewPolicyResultsForHITRequest_RetrieveActions                   smithy.SchemaExtensions
-	eListReviewPolicyResultsForHITRequest_RetrieveResults                   smithy.SchemaExtensions
-	eListReviewPolicyResultsForHITRequest_NextToken                         smithy.SchemaExtensions
-	eListReviewPolicyResultsForHITRequest_MaxResults                        smithy.SchemaExtensions
-	eListReviewPolicyResultsForHITResponse                                  smithy.SchemaExtensions
-	eListReviewPolicyResultsForHITResponse_HITId                            smithy.SchemaExtensions
-	eListReviewPolicyResultsForHITResponse_AssignmentReviewPolicy           smithy.SchemaExtensions
-	eListReviewPolicyResultsForHITResponse_HITReviewPolicy                  smithy.SchemaExtensions
-	eListReviewPolicyResultsForHITResponse_AssignmentReviewReport           smithy.SchemaExtensions
-	eListReviewPolicyResultsForHITResponse_HITReviewReport                  smithy.SchemaExtensions
-	eListReviewPolicyResultsForHITResponse_NextToken                        smithy.SchemaExtensions
-	eListWorkerBlocksRequest                                                smithy.SchemaExtensions
-	eListWorkerBlocksRequest_NextToken                                      smithy.SchemaExtensions
-	eListWorkerBlocksRequest_MaxResults                                     smithy.SchemaExtensions
-	eListWorkerBlocksResponse                                               smithy.SchemaExtensions
-	eListWorkerBlocksResponse_NextToken                                     smithy.SchemaExtensions
-	eListWorkerBlocksResponse_NumResults                                    smithy.SchemaExtensions
-	eListWorkerBlocksResponse_WorkerBlocks                                  smithy.SchemaExtensions
-	eListWorkersWithQualificationTypeRequest                                smithy.SchemaExtensions
-	eListWorkersWithQualificationTypeRequest_QualificationTypeId            smithy.SchemaExtensions
-	eListWorkersWithQualificationTypeRequest_Status                         smithy.SchemaExtensions
-	eListWorkersWithQualificationTypeRequest_NextToken                      smithy.SchemaExtensions
-	eListWorkersWithQualificationTypeRequest_MaxResults                     smithy.SchemaExtensions
-	eListWorkersWithQualificationTypeResponse                               smithy.SchemaExtensions
-	eListWorkersWithQualificationTypeResponse_NextToken                     smithy.SchemaExtensions
-	eListWorkersWithQualificationTypeResponse_NumResults                    smithy.SchemaExtensions
-	eListWorkersWithQualificationTypeResponse_Qualifications                smithy.SchemaExtensions
-	eNotifyWorkersRequest                                                   smithy.SchemaExtensions
-	eNotifyWorkersRequest_Subject                                           smithy.SchemaExtensions
-	eNotifyWorkersRequest_MessageText                                       smithy.SchemaExtensions
-	eNotifyWorkersRequest_WorkerIds                                         smithy.SchemaExtensions
-	eNotifyWorkersResponse                                                  smithy.SchemaExtensions
-	eNotifyWorkersResponse_NotifyWorkersFailureStatuses                     smithy.SchemaExtensions
-	eRejectAssignmentRequest                                                smithy.SchemaExtensions
-	eRejectAssignmentRequest_AssignmentId                                   smithy.SchemaExtensions
-	eRejectAssignmentRequest_RequesterFeedback                              smithy.SchemaExtensions
-	eRejectAssignmentResponse                                               smithy.SchemaExtensions
-	eRejectQualificationRequestRequest                                      smithy.SchemaExtensions
-	eRejectQualificationRequestRequest_QualificationRequestId               smithy.SchemaExtensions
-	eRejectQualificationRequestRequest_Reason                               smithy.SchemaExtensions
-	eRejectQualificationRequestResponse                                     smithy.SchemaExtensions
-	eSendBonusRequest                                                       smithy.SchemaExtensions
-	eSendBonusRequest_WorkerId                                              smithy.SchemaExtensions
-	eSendBonusRequest_BonusAmount                                           smithy.SchemaExtensions
-	eSendBonusRequest_AssignmentId                                          smithy.SchemaExtensions
-	eSendBonusRequest_Reason                                                smithy.SchemaExtensions
-	eSendBonusRequest_UniqueRequestToken                                    smithy.SchemaExtensions
-	eSendBonusResponse                                                      smithy.SchemaExtensions
-	eSendTestEventNotificationRequest                                       smithy.SchemaExtensions
-	eSendTestEventNotificationRequest_Notification                          smithy.SchemaExtensions
-	eSendTestEventNotificationRequest_TestEventType                         smithy.SchemaExtensions
-	eSendTestEventNotificationResponse                                      smithy.SchemaExtensions
-	eUpdateExpirationForHITRequest                                          smithy.SchemaExtensions
-	eUpdateExpirationForHITRequest_HITId                                    smithy.SchemaExtensions
-	eUpdateExpirationForHITRequest_ExpireAt                                 smithy.SchemaExtensions
-	eUpdateExpirationForHITResponse                                         smithy.SchemaExtensions
-	eUpdateHITReviewStatusRequest                                           smithy.SchemaExtensions
-	eUpdateHITReviewStatusRequest_HITId                                     smithy.SchemaExtensions
-	eUpdateHITReviewStatusRequest_Revert                                    smithy.SchemaExtensions
-	eUpdateHITReviewStatusResponse                                          smithy.SchemaExtensions
-	eUpdateHITTypeOfHITRequest                                              smithy.SchemaExtensions
-	eUpdateHITTypeOfHITRequest_HITId                                        smithy.SchemaExtensions
-	eUpdateHITTypeOfHITRequest_HITTypeId                                    smithy.SchemaExtensions
-	eUpdateHITTypeOfHITResponse                                             smithy.SchemaExtensions
-	eUpdateNotificationSettingsRequest                                      smithy.SchemaExtensions
-	eUpdateNotificationSettingsRequest_HITTypeId                            smithy.SchemaExtensions
-	eUpdateNotificationSettingsRequest_Notification                         smithy.SchemaExtensions
-	eUpdateNotificationSettingsRequest_Active                               smithy.SchemaExtensions
-	eUpdateNotificationSettingsResponse                                     smithy.SchemaExtensions
-	eUpdateQualificationTypeRequest                                         smithy.SchemaExtensions
-	eUpdateQualificationTypeRequest_QualificationTypeId                     smithy.SchemaExtensions
-	eUpdateQualificationTypeRequest_Description                             smithy.SchemaExtensions
-	eUpdateQualificationTypeRequest_QualificationTypeStatus                 smithy.SchemaExtensions
-	eUpdateQualificationTypeRequest_Test                                    smithy.SchemaExtensions
-	eUpdateQualificationTypeRequest_AnswerKey                               smithy.SchemaExtensions
-	eUpdateQualificationTypeRequest_TestDurationInSeconds                   smithy.SchemaExtensions
-	eUpdateQualificationTypeRequest_RetryDelayInSeconds                     smithy.SchemaExtensions
-	eUpdateQualificationTypeRequest_AutoGranted                             smithy.SchemaExtensions
-	eUpdateQualificationTypeRequest_AutoGrantedValue                        smithy.SchemaExtensions
-	eUpdateQualificationTypeResponse                                        smithy.SchemaExtensions
-	eUpdateQualificationTypeResponse_QualificationType                      smithy.SchemaExtensions
+const ns = "com.amazonaws.mturk"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAcceptQualificationRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "AcceptQualificationRequest"}
-	iApproveAssignment                           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ApproveAssignment"}
-	iAssociateQualificationWithWorker            = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "AssociateQualificationWithWorker"}
-	iCreateAdditionalAssignmentsForHIT           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateAdditionalAssignmentsForHIT"}
-	iCreateHIT                                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateHIT"}
-	iCreateHITType                               = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateHITType"}
-	iCreateHITWithHITType                        = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateHITWithHITType"}
-	iCreateQualificationType                     = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateQualificationType"}
-	iCreateWorkerBlock                           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateWorkerBlock"}
-	iDeleteHIT                                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "DeleteHIT"}
-	iDeleteQualificationType                     = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "DeleteQualificationType"}
-	iDeleteWorkerBlock                           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "DeleteWorkerBlock"}
-	iDisassociateQualificationFromWorker         = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "DisassociateQualificationFromWorker"}
-	iGetAccountBalance                           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetAccountBalance"}
-	iGetAssignment                               = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetAssignment"}
-	iGetFileUploadURL                            = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetFileUploadURL"}
-	iGetHIT                                      = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetHIT"}
-	iGetQualificationScore                       = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetQualificationScore"}
-	iGetQualificationType                        = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetQualificationType"}
-	iListAssignmentsForHIT                       = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListAssignmentsForHIT"}
-	iListBonusPayments                           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListBonusPayments"}
-	iListHITs                                    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListHITs"}
-	iListHITsForQualificationType                = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListHITsForQualificationType"}
-	iListQualificationRequests                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListQualificationRequests"}
-	iListQualificationTypes                      = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListQualificationTypes"}
-	iListReviewableHITs                          = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListReviewableHITs"}
-	iListReviewPolicyResultsForHIT               = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListReviewPolicyResultsForHIT"}
-	iListWorkerBlocks                            = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListWorkerBlocks"}
-	iListWorkersWithQualificationType            = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListWorkersWithQualificationType"}
-	iNotifyWorkers                               = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "NotifyWorkers"}
-	iRejectAssignment                            = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "RejectAssignment"}
-	iRejectQualificationRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "RejectQualificationRequest"}
-	iSendBonus                                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "SendBonus"}
-	iSendTestEventNotification                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "SendTestEventNotification"}
-	iUpdateExpirationForHIT                      = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "UpdateExpirationForHIT"}
-	iUpdateHITReviewStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "UpdateHITReviewStatus"}
-	iUpdateHITTypeOfHIT                          = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "UpdateHITTypeOfHIT"}
-	iUpdateNotificationSettings                  = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "UpdateNotificationSettings"}
-	iUpdateQualificationType                     = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "UpdateQualificationType"}
-	i_MTurkRequesterServiceV20170117             = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "MTurkRequesterServiceV20170117"}
-	iAssignment                                  = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "Assignment"}
-	i_AssignmentList                             = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "AssignmentList"}
-	iAssignmentStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "AssignmentStatus"}
-	i_AssignmentStatusList                       = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "AssignmentStatusList"}
-	iBonusPayment                                = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "BonusPayment"}
-	i_BonusPaymentList                           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "BonusPaymentList"}
-	i_Boolean                                    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "Boolean"}
-	iComparator                                  = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "Comparator"}
-	i_CountryParameters                          = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CountryParameters"}
-	i_CurrencyAmount                             = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CurrencyAmount"}
-	i_CustomerId                                 = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CustomerId"}
-	i_CustomerIdList                             = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CustomerIdList"}
-	i_EntityId                                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "EntityId"}
-	iEventType                                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "EventType"}
-	i_EventTypeList                              = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "EventTypeList"}
-	i_ExceptionMessage                           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ExceptionMessage"}
-	iHIT                                         = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "HIT"}
-	iHITAccessActions                            = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "HITAccessActions"}
-	iHITLayoutParameter                          = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "HITLayoutParameter"}
-	i_HITLayoutParameterList                     = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "HITLayoutParameterList"}
-	i_HITList                                    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "HITList"}
-	iHITReviewStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "HITReviewStatus"}
-	iHITStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "HITStatus"}
-	i_IdempotencyToken                           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "IdempotencyToken"}
-	i_Integer                                    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "Integer"}
-	i_IntegerList                                = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "IntegerList"}
-	iLocale                                      = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "Locale"}
-	i_LocaleList                                 = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "LocaleList"}
-	i_Long                                       = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "Long"}
-	iNotificationSpecification                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "NotificationSpecification"}
-	iNotificationTransport                       = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "NotificationTransport"}
-	iNotifyWorkersFailureCode                    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "NotifyWorkersFailureCode"}
-	iNotifyWorkersFailureStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "NotifyWorkersFailureStatus"}
-	i_NotifyWorkersFailureStatusList             = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "NotifyWorkersFailureStatusList"}
-	i_PaginationToken                            = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "PaginationToken"}
-	iParameterMapEntry                           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ParameterMapEntry"}
-	i_ParameterMapEntryList                      = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ParameterMapEntryList"}
-	iPolicyParameter                             = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "PolicyParameter"}
-	i_PolicyParameterList                        = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "PolicyParameterList"}
-	iQualification                               = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "Qualification"}
-	i_QualificationList                          = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "QualificationList"}
-	iQualificationRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "QualificationRequest"}
-	i_QualificationRequestList                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "QualificationRequestList"}
-	iQualificationRequirement                    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "QualificationRequirement"}
-	i_QualificationRequirementList               = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "QualificationRequirementList"}
-	iQualificationStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "QualificationStatus"}
-	iQualificationType                           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "QualificationType"}
-	i_QualificationTypeList                      = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "QualificationTypeList"}
-	iQualificationTypeStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "QualificationTypeStatus"}
-	iRequestError                                = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "RequestError"}
-	i_ResultSize                                 = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ResultSize"}
-	iReviewableHITStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ReviewableHITStatus"}
-	iReviewActionDetail                          = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ReviewActionDetail"}
-	i_ReviewActionDetailList                     = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ReviewActionDetailList"}
-	iReviewActionStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ReviewActionStatus"}
-	iReviewPolicy                                = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ReviewPolicy"}
-	iReviewPolicyLevel                           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ReviewPolicyLevel"}
-	i_ReviewPolicyLevelList                      = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ReviewPolicyLevelList"}
-	iReviewReport                                = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ReviewReport"}
-	iReviewResultDetail                          = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ReviewResultDetail"}
-	i_ReviewResultDetailList                     = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ReviewResultDetailList"}
-	iServiceFault                                = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ServiceFault"}
-	i_String                                     = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "String"}
-	i_StringList                                 = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "StringList"}
-	i_Timestamp                                  = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "Timestamp"}
-	i_TurkErrorCode                              = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "TurkErrorCode"}
-	iWorkerBlock                                 = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "WorkerBlock"}
-	i_WorkerBlockList                            = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "WorkerBlockList"}
-	iAcceptQualificationRequestRequest           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "AcceptQualificationRequestRequest"}
-	iAcceptQualificationRequestResponse          = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "AcceptQualificationRequestResponse"}
-	iApproveAssignmentRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ApproveAssignmentRequest"}
-	iApproveAssignmentResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ApproveAssignmentResponse"}
-	iAssociateQualificationWithWorkerRequest     = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "AssociateQualificationWithWorkerRequest"}
-	iAssociateQualificationWithWorkerResponse    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "AssociateQualificationWithWorkerResponse"}
-	iCreateAdditionalAssignmentsForHITRequest    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateAdditionalAssignmentsForHITRequest"}
-	iCreateAdditionalAssignmentsForHITResponse   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateAdditionalAssignmentsForHITResponse"}
-	iCreateHITRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateHITRequest"}
-	iCreateHITResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateHITResponse"}
-	iCreateHITTypeRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateHITTypeRequest"}
-	iCreateHITTypeResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateHITTypeResponse"}
-	iCreateHITWithHITTypeRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateHITWithHITTypeRequest"}
-	iCreateHITWithHITTypeResponse                = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateHITWithHITTypeResponse"}
-	iCreateQualificationTypeRequest              = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateQualificationTypeRequest"}
-	iCreateQualificationTypeResponse             = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateQualificationTypeResponse"}
-	iCreateWorkerBlockRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateWorkerBlockRequest"}
-	iCreateWorkerBlockResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "CreateWorkerBlockResponse"}
-	iDeleteHITRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "DeleteHITRequest"}
-	iDeleteHITResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "DeleteHITResponse"}
-	iDeleteQualificationTypeRequest              = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "DeleteQualificationTypeRequest"}
-	iDeleteQualificationTypeResponse             = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "DeleteQualificationTypeResponse"}
-	iDeleteWorkerBlockRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "DeleteWorkerBlockRequest"}
-	iDeleteWorkerBlockResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "DeleteWorkerBlockResponse"}
-	iDisassociateQualificationFromWorkerRequest  = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "DisassociateQualificationFromWorkerRequest"}
-	iDisassociateQualificationFromWorkerResponse = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "DisassociateQualificationFromWorkerResponse"}
-	iGetAccountBalanceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetAccountBalanceRequest"}
-	iGetAccountBalanceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetAccountBalanceResponse"}
-	iGetAssignmentRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetAssignmentRequest"}
-	iGetAssignmentResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetAssignmentResponse"}
-	iGetFileUploadURLRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetFileUploadURLRequest"}
-	iGetFileUploadURLResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetFileUploadURLResponse"}
-	iGetHITRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetHITRequest"}
-	iGetHITResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetHITResponse"}
-	iGetQualificationScoreRequest                = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetQualificationScoreRequest"}
-	iGetQualificationScoreResponse               = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetQualificationScoreResponse"}
-	iGetQualificationTypeRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetQualificationTypeRequest"}
-	iGetQualificationTypeResponse                = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "GetQualificationTypeResponse"}
-	iListAssignmentsForHITRequest                = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListAssignmentsForHITRequest"}
-	iListAssignmentsForHITResponse               = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListAssignmentsForHITResponse"}
-	iListBonusPaymentsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListBonusPaymentsRequest"}
-	iListBonusPaymentsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListBonusPaymentsResponse"}
-	iListHITsForQualificationTypeRequest         = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListHITsForQualificationTypeRequest"}
-	iListHITsForQualificationTypeResponse        = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListHITsForQualificationTypeResponse"}
-	iListHITsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListHITsRequest"}
-	iListHITsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListHITsResponse"}
-	iListQualificationRequestsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListQualificationRequestsRequest"}
-	iListQualificationRequestsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListQualificationRequestsResponse"}
-	iListQualificationTypesRequest               = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListQualificationTypesRequest"}
-	iListQualificationTypesResponse              = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListQualificationTypesResponse"}
-	iListReviewableHITsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListReviewableHITsRequest"}
-	iListReviewableHITsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListReviewableHITsResponse"}
-	iListReviewPolicyResultsForHITRequest        = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListReviewPolicyResultsForHITRequest"}
-	iListReviewPolicyResultsForHITResponse       = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListReviewPolicyResultsForHITResponse"}
-	iListWorkerBlocksRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListWorkerBlocksRequest"}
-	iListWorkerBlocksResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListWorkerBlocksResponse"}
-	iListWorkersWithQualificationTypeRequest     = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListWorkersWithQualificationTypeRequest"}
-	iListWorkersWithQualificationTypeResponse    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "ListWorkersWithQualificationTypeResponse"}
-	iNotifyWorkersRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "NotifyWorkersRequest"}
-	iNotifyWorkersResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "NotifyWorkersResponse"}
-	iRejectAssignmentRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "RejectAssignmentRequest"}
-	iRejectAssignmentResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "RejectAssignmentResponse"}
-	iRejectQualificationRequestRequest           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "RejectQualificationRequestRequest"}
-	iRejectQualificationRequestResponse          = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "RejectQualificationRequestResponse"}
-	iSendBonusRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "SendBonusRequest"}
-	iSendBonusResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "SendBonusResponse"}
-	iSendTestEventNotificationRequest            = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "SendTestEventNotificationRequest"}
-	iSendTestEventNotificationResponse           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "SendTestEventNotificationResponse"}
-	iUpdateExpirationForHITRequest               = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "UpdateExpirationForHITRequest"}
-	iUpdateExpirationForHITResponse              = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "UpdateExpirationForHITResponse"}
-	iUpdateHITReviewStatusRequest                = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "UpdateHITReviewStatusRequest"}
-	iUpdateHITReviewStatusResponse               = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "UpdateHITReviewStatusResponse"}
-	iUpdateHITTypeOfHITRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "UpdateHITTypeOfHITRequest"}
-	iUpdateHITTypeOfHITResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "UpdateHITTypeOfHITResponse"}
-	iUpdateNotificationSettingsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "UpdateNotificationSettingsRequest"}
-	iUpdateNotificationSettingsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "UpdateNotificationSettingsResponse"}
-	iUpdateQualificationTypeRequest              = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "UpdateQualificationTypeRequest"}
-	iUpdateQualificationTypeResponse             = smithy.ShapeName{Namespace: "com.amazonaws.mturk", Name: "UpdateQualificationTypeResponse"}
-	pUnit                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://requester.mturk.com/2017-01-17/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "RequestError",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eiOFF,
+	esryw,
+	e26td,
+	eI2yJ,
+	ex87C,
+	e3LwV,
+	eQP0S,
+	e33e9,
+	egRFT,
+	em9pD,
+	eGwMP,
+	eiDac,
+	eIvxp,
+	eFDC1,
+	elcli,
+	e8MOE,
+	e8Mnv,
+	e4Qxt,
+	eOR5q,
+	eCbjE,
+	eHrya,
+	etJBF,
+	eVn1i,
+	eqG6C,
+	eunIi,
+	eQi9B,
+	eKKG6,
+	e9Mr1,
+	ewktd,
+	euArz,
+	eVpeo,
+	eWQJA,
+	eGoa1,
+	eynkN,
+	ePMVb,
+	ec4F8,
+	ewoi8,
+	eYPI7,
+	erm5G,
+	ezuVb,
+	eibG2, eekXh, eXpmF, ePRKT, eO7GP, etL9R, e2Gh6, euYtb, eVv7Q, e9aIZ, eWQKp, eeLDQ, eyqYx,
+	e6WEZ, eLnXp,
+	ev8JM, eXEwL, eUinc, eeUQA,
+	er3Op, ezTiQ,
+	eLPce, e0a8A, esndE, eQAWL, eyP8t, eOwt2,
+	eSNRN, ef4Ld,
+	eQ92R,
+	efqSS, e1mta, eARqz, end1x, eBOx7, eXn3R, eZgW0, eqQZk, evCmm, eoqSy, eaRNj,
+	ejzIK,
+	ea2Dt,
+	ejSm3,
+	epbcQ, eEkcv,
+	eD6Hj,
+	eTc7z, eBGrG, e2fQx, eTuGr, eM5m1, eM7tE, e3rrw, eYe6v, ebILM, eSBSi, e9MTV, etKyH, eVYZd,
+	eRZSi, evZoK,
+	e9iqi,
+	eHXAH, eGdgo, ekAkL, eqkzu, egeCk, ew8j3, e3CFb, eKn58, eSjfc, er5n8, ej8BC, ePe4S, eB3dx, e0YHo, eIroi, eC40S, esxIr, eA2kH, eWmYE, elomo, eCWpu, e8Aqo,
+	egrBZ, eijzh, esPxa, e8TCM,
+	enh1Q, ek6Ub, eJ0YY,
+	e9rYV, eBuKc,
+	e9D4u, ejh2G,
+	eGlWv, efjxo, eqmm2, eC7dO, eG5i6,
+	eLXWu, eg8QF, eP4mT, eSy5Y, ekvG7, ey92G,
+	eeXvk,
+	eaffA,
+	eXs6v, eZgJy,
+	e41er, ew884, eFcyr,
+	e87nJ, ejdiK,
+	ehAv0,
+	eab7S, eWOK2, eQQrJ, eozwN, eWYDi,
+	eaQJh, ewh9J, eCCDx, eqQWn,
+	eS4ef, e8nxB, ellUp,
+	esNyM, eeweb, ekrmb, e185g,
+	eY1mO, eWhdz,
+	eMfLZ,
+	ejZBr, elTk5, eYGRJ,
+	ewsUp, etnSa,
+	eGA58, e66Qx, eyiV8, eOB88,
+	eZfYO, eNXmT,
+	eb1ev, etleP, e9Lz2, emLbU, eUg3K, eXnvR, e1xAg,
+	e8i2e, eFCZS,
+	ef5AA, ekXlX, ev8yu, eVpyB, epY3C, eu9yA, ekJKa,
+	eCzJx, ea6UH,
+	e6CRP, e5aRU, eab2m, e2cCn, eBaR5, ejGOH, etOMA,
+	ejUFV, egmCj,
+	eZnLo, ednC2, emJ1s,
+	eeuyn, esVUx, eLrt9, eDWWK, enNpJ, eAykA, ekKWx, e6QsC, eeWTX, e1Ih7, eDZ4h, ecH5J, eg5i1, eVy3d,
+	ersH0, eYFeo,
+	emCgb, ewnkp, efS0b,
+	eaUU4, eRtle, e191l,
+	eLfkm,
+	eQ4bT, e9ZK8, elNGh,
+	eMgmr, emBVi, eNZJ3, eyWNJ, esJWW, eoMAi, eNpAw, ek2px, e1oNv,
+	ec1BW, eEAmC,
+	esCzk, eyx35, eDXIS, eHhLK, e1yE3,
+	eO97K, e0ahi, erbqv,
+	emvvY, emlWS, eRIzN,
+	eUyIH, eXgom,
+	eV6Tb, e5nfF, e3tbC,
+	eqZqa, e6ikk, eDko1, eCpHJ, e2v8n, ejABY, eC2lf,
+	eQdH6, eHO2m,
+	eLLV9, eAx4D, eFmAz,
+	eLdlk,
+	e8AwC, eC1Gl,
+	enIVj,
+	ekk7y,
+	eBNpT, exscF, e3KRf,
+	ehUvP, eOnWp,
+	e1FXh, eUSyf, eV5dy,
+	e1kze,
+	ey91f, eJXMW, ePsr3, enkKa,
+	eNDy0,
+	eAhbI, e4kDT, eAhFW, eG7rz, epUZc,
+	eiYbV,
+	ew3xE, e0M7p, eWyro, ecsEC,
+	eYFpN,
+	euepK, ejpXp, ev8kL, erGaO, eJh5G, eqiZw, eCJyB, ehGma, easzP, ePSyk, eNax7, epWg9, essie, eayj1, ejaMQ, eIFzn, eAxPe,
+	eL0AW, ekzfs,
+	eMUzy, eVi2j, eq1GP, e49f1, eT8pD, edkro, e5Tzp, ea7tn,
+	ePdx1, eQ938,
+	eVnoZ, eRDkm, ekoFs, eaTk4, egumS, e7NDu, eF8ZW, e7WIo, e1jFL, eUZiO, ei6wA,
+	eRKMa, e4pzD,
+	eDd6V, eby3w, eskQu, egJ81, euSa7, eIoku, eAcCF, eiP9p, e386W, e3mUe, ejUWw,
+	eWewk, escb5,
+	errVY, eCguy, eTnoJ,
+	eE8vl,
+	eCyjo, e47NK,
+	eKOU6,
+	eCZn4, ePywg,
+	engaY,
+	ecSmQ, eodFV, e5tdl,
+	eAjVW,
+	eKSVr, eX0hf, eCPX0, eAz59,
+	ehS6t,
+	eT8n7,
+	eeNOF, ez9uC, euf9n,
+	efXHf, eUyK0,
+	e5Sae, eeOUr, eJNEz,
+	eOUoI, e2yml, eGdE3,
+	e1yG9, eFYIf,
+	eHCPN, ePPFz,
+	e7MqD, e1kuz,
+	ev0wg, e8eHq, eDak4,
+	eG0G8, ecVAP,
+	exyz4, eH0rE,
+	eFPOk, evJzN,
+	endSa, eJEwg, em5y9, ezOK6, eQ7zb,
+	eXpak, e3etV, e2cCh, eE2Sr,
+	e1Rqu, eRzkU, eXXv9, ecFU7, eZlrQ,
+	eZfTU, eppBL, eQAJ5, e4Vqd,
+	eeHzy, etJZY, eZP6F, ewUpH,
+	eNuXc, e8PbL, eXCel, ehfHj,
+	eiVXp, ecM56, efAtX,
+	eRnjC, ei8jA, evQ1l, enRLI,
+	eB7Cy, eNKIZ, ecJPE, eO0L2,
+	e4pEp, egSMg, ehZaG, eUHe7,
+	e3TAB, eUTf3, erfNP, ecrTt, e2C2W, ex9zI,
+	ebrVw, e5BqG, e9nK0, eCu4N,
+	e24Pj, eog8s, eTRB6, eLQrI, e3GWL,
+	e8e8F, eaQGi, eUZ3F, eRJZh,
+	e7gM7, egfCF, ev4Ke, ehXBx, eLUSp, ernEv, e4Ava,
+	e3Dsn, egar7, eZxlQ, e5orb, eiYNF, eMhSo, eeP93,
+	eirAi, eDSno, esAtC,
+	efFt3, e6evs, eDFho, e1BVD,
+	eHxnE, e6fxr, eTXI2, e9ihM, eONOd,
+	e5mym, eTQOd, eCcYB, epO9R,
+	eMJ5b, eEk3R, enFdI, eTBSb,
+	e08IG, eqFGb,
+	e5bhY, eFEQM, e3ibG,
+	efGrQ,
+	e9taZ, eANJk, e1CIp,
+	eCh66,
+	eTLeT, e2giY, epAz8, e1Pk7, eKGmd, eGSq0,
+	emUsL,
+	eLQqd, e0C73, eHXq4,
+	eebPC,
+	e1MKn, ekLiQ, er6p6,
+	edmjj,
+	eP0WX, eYfva, eLwhj,
+	e9A12,
+	ejfZF, ehp1M, ea6KT,
+	evnqe,
+	eWJH2, eUzIA, eTGQs, erVMp,
+	elI3M,
+	eaJrP, eefMm, eRp54, eQm1U, eJ5KQ, eKEcI, eP2c3, eShEy, e2zQJ, ePGb3,
+	e4bGk, eywL2 smithy.SchemaExtensions
+
+var iiOFF = n("AcceptQualificationRequest")
+var isryw = n("ApproveAssignment")
+var i26td = n("AssociateQualificationWithWorker")
+var iI2yJ = n("CreateAdditionalAssignmentsForHIT")
+var ix87C = n("CreateHIT")
+var i3LwV = n("CreateHITType")
+var iQP0S = n("CreateHITWithHITType")
+var i33e9 = n("CreateQualificationType")
+var igRFT = n("CreateWorkerBlock")
+var im9pD = n("DeleteHIT")
+var iGwMP = n("DeleteQualificationType")
+var iiDac = n("DeleteWorkerBlock")
+var iIvxp = n("DisassociateQualificationFromWorker")
+var iFDC1 = n("GetAccountBalance")
+var ilcli = n("GetAssignment")
+var i8MOE = n("GetFileUploadURL")
+var i8Mnv = n("GetHIT")
+var i4Qxt = n("GetQualificationScore")
+var iOR5q = n("GetQualificationType")
+var iCbjE = n("ListAssignmentsForHIT")
+var iHrya = n("ListBonusPayments")
+var itJBF = n("ListHITs")
+var iVn1i = n("ListHITsForQualificationType")
+var iqG6C = n("ListQualificationRequests")
+var iunIi = n("ListQualificationTypes")
+var iQi9B = n("ListReviewableHITs")
+var iKKG6 = n("ListReviewPolicyResultsForHIT")
+var i9Mr1 = n("ListWorkerBlocks")
+var iwktd = n("ListWorkersWithQualificationType")
+var iuArz = n("NotifyWorkers")
+var iVpeo = n("RejectAssignment")
+var iWQJA = n("RejectQualificationRequest")
+var iGoa1 = n("SendBonus")
+var iynkN = n("SendTestEventNotification")
+var iPMVb = n("UpdateExpirationForHIT")
+var ic4F8 = n("UpdateHITReviewStatus")
+var iwoi8 = n("UpdateHITTypeOfHIT")
+var iYPI7 = n("UpdateNotificationSettings")
+var irm5G = n("UpdateQualificationType")
+var izuVb = n("MTurkRequesterServiceV20170117")
+var iibG2 = n("Assignment")
+var i6WEZ = n("AssignmentList")
+var iv8JM = n("AssignmentStatus")
+var ir3Op = n("AssignmentStatusList")
+var iLPce = n("BonusPayment")
+var iSNRN = n("BonusPaymentList")
+var iQ92R = n("Boolean")
+var ifqSS = n("Comparator")
+var ijzIK = n("CountryParameters")
+var ia2Dt = n("CurrencyAmount")
+var ijSm3 = n("CustomerId")
+var ipbcQ = n("CustomerIdList")
+var iD6Hj = n("EntityId")
+var iTc7z = n("EventType")
+var iRZSi = n("EventTypeList")
+var i9iqi = n("ExceptionMessage")
+var iHXAH = n("HIT")
+var igrBZ = n("HITAccessActions")
+var inh1Q = n("HITLayoutParameter")
+var i9rYV = n("HITLayoutParameterList")
+var i9D4u = n("HITList")
+var iGlWv = n("HITReviewStatus")
+var iLXWu = n("HITStatus")
+var ieXvk = n("IdempotencyToken")
+var iaffA = n("Integer")
+var iXs6v = n("IntegerList")
+var i41er = n("Locale")
+var i87nJ = n("LocaleList")
+var ihAv0 = n("Long")
+var iab7S = n("NotificationSpecification")
+var iaQJh = n("NotificationTransport")
+var iS4ef = n("NotifyWorkersFailureCode")
+var isNyM = n("NotifyWorkersFailureStatus")
+var iY1mO = n("NotifyWorkersFailureStatusList")
+var iMfLZ = n("PaginationToken")
+var ijZBr = n("ParameterMapEntry")
+var iwsUp = n("ParameterMapEntryList")
+var iGA58 = n("PolicyParameter")
+var iZfYO = n("PolicyParameterList")
+var ib1ev = n("Qualification")
+var i8i2e = n("QualificationList")
+var if5AA = n("QualificationRequest")
+var iCzJx = n("QualificationRequestList")
+var i6CRP = n("QualificationRequirement")
+var ijUFV = n("QualificationRequirementList")
+var iZnLo = n("QualificationStatus")
+var ieuyn = n("QualificationType")
+var irsH0 = n("QualificationTypeList")
+var imCgb = n("QualificationTypeStatus")
+var iaUU4 = n("RequestError")
+var iLfkm = n("ResultSize")
+var iQ4bT = n("ReviewableHITStatus")
+var iMgmr = n("ReviewActionDetail")
+var ic1BW = n("ReviewActionDetailList")
+var isCzk = n("ReviewActionStatus")
+var iO97K = n("ReviewPolicy")
+var imvvY = n("ReviewPolicyLevel")
+var iUyIH = n("ReviewPolicyLevelList")
+var iV6Tb = n("ReviewReport")
+var iqZqa = n("ReviewResultDetail")
+var iQdH6 = n("ReviewResultDetailList")
+var iLLV9 = n("ServiceFault")
+var iLdlk = n("String")
+var i8AwC = n("StringList")
+var inIVj = n("Timestamp")
+var ikk7y = n("TurkErrorCode")
+var iBNpT = n("WorkerBlock")
+var ihUvP = n("WorkerBlockList")
+var i1FXh = n("AcceptQualificationRequestRequest")
+var i1kze = n("AcceptQualificationRequestResponse")
+var iy91f = n("ApproveAssignmentRequest")
+var iNDy0 = n("ApproveAssignmentResponse")
+var iAhbI = n("AssociateQualificationWithWorkerRequest")
+var iiYbV = n("AssociateQualificationWithWorkerResponse")
+var iw3xE = n("CreateAdditionalAssignmentsForHITRequest")
+var iYFpN = n("CreateAdditionalAssignmentsForHITResponse")
+var iuepK = n("CreateHITRequest")
+var iL0AW = n("CreateHITResponse")
+var iMUzy = n("CreateHITTypeRequest")
+var iPdx1 = n("CreateHITTypeResponse")
+var iVnoZ = n("CreateHITWithHITTypeRequest")
+var iRKMa = n("CreateHITWithHITTypeResponse")
+var iDd6V = n("CreateQualificationTypeRequest")
+var iWewk = n("CreateQualificationTypeResponse")
+var irrVY = n("CreateWorkerBlockRequest")
+var iE8vl = n("CreateWorkerBlockResponse")
+var iCyjo = n("DeleteHITRequest")
+var iKOU6 = n("DeleteHITResponse")
+var iCZn4 = n("DeleteQualificationTypeRequest")
+var ingaY = n("DeleteQualificationTypeResponse")
+var icSmQ = n("DeleteWorkerBlockRequest")
+var iAjVW = n("DeleteWorkerBlockResponse")
+var iKSVr = n("DisassociateQualificationFromWorkerRequest")
+var ihS6t = n("DisassociateQualificationFromWorkerResponse")
+var iT8n7 = n("GetAccountBalanceRequest")
+var ieNOF = n("GetAccountBalanceResponse")
+var ifXHf = n("GetAssignmentRequest")
+var i5Sae = n("GetAssignmentResponse")
+var iOUoI = n("GetFileUploadURLRequest")
+var i1yG9 = n("GetFileUploadURLResponse")
+var iHCPN = n("GetHITRequest")
+var i7MqD = n("GetHITResponse")
+var iv0wg = n("GetQualificationScoreRequest")
+var iG0G8 = n("GetQualificationScoreResponse")
+var ixyz4 = n("GetQualificationTypeRequest")
+var iFPOk = n("GetQualificationTypeResponse")
+var indSa = n("ListAssignmentsForHITRequest")
+var iXpak = n("ListAssignmentsForHITResponse")
+var i1Rqu = n("ListBonusPaymentsRequest")
+var iZfTU = n("ListBonusPaymentsResponse")
+var ieHzy = n("ListHITsForQualificationTypeRequest")
+var iNuXc = n("ListHITsForQualificationTypeResponse")
+var iiVXp = n("ListHITsRequest")
+var iRnjC = n("ListHITsResponse")
+var iB7Cy = n("ListQualificationRequestsRequest")
+var i4pEp = n("ListQualificationRequestsResponse")
+var i3TAB = n("ListQualificationTypesRequest")
+var ibrVw = n("ListQualificationTypesResponse")
+var i24Pj = n("ListReviewableHITsRequest")
+var i8e8F = n("ListReviewableHITsResponse")
+var i7gM7 = n("ListReviewPolicyResultsForHITRequest")
+var i3Dsn = n("ListReviewPolicyResultsForHITResponse")
+var iirAi = n("ListWorkerBlocksRequest")
+var ifFt3 = n("ListWorkerBlocksResponse")
+var iHxnE = n("ListWorkersWithQualificationTypeRequest")
+var i5mym = n("ListWorkersWithQualificationTypeResponse")
+var iMJ5b = n("NotifyWorkersRequest")
+var i08IG = n("NotifyWorkersResponse")
+var i5bhY = n("RejectAssignmentRequest")
+var ifGrQ = n("RejectAssignmentResponse")
+var i9taZ = n("RejectQualificationRequestRequest")
+var iCh66 = n("RejectQualificationRequestResponse")
+var iTLeT = n("SendBonusRequest")
+var imUsL = n("SendBonusResponse")
+var iLQqd = n("SendTestEventNotificationRequest")
+var iebPC = n("SendTestEventNotificationResponse")
+var i1MKn = n("UpdateExpirationForHITRequest")
+var idmjj = n("UpdateExpirationForHITResponse")
+var iP0WX = n("UpdateHITReviewStatusRequest")
+var i9A12 = n("UpdateHITReviewStatusResponse")
+var ijfZF = n("UpdateHITTypeOfHITRequest")
+var ivnqe = n("UpdateHITTypeOfHITResponse")
+var iWJH2 = n("UpdateNotificationSettingsRequest")
+var ilI3M = n("UpdateNotificationSettingsResponse")
+var iaJrP = n("UpdateQualificationTypeRequest")
+var i4bGk = n("UpdateQualificationTypeResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://requester.mturk.com/2017-01-17/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "RequestError",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceFault",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceFault",
 	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
 
-var mAssignment = smithy.SchemaMembers{List: []*smithy.Schema{&sAssignment_AssignmentId, &sAssignment_WorkerId, &sAssignment_HITId, &sAssignment_AssignmentStatus, &sAssignment_AutoApprovalTime, &sAssignment_AcceptTime, &sAssignment_SubmitTime, &sAssignment_ApprovalTime, &sAssignment_RejectionTime, &sAssignment_Deadline, &sAssignment_Answer, &sAssignment_RequesterFeedback}, Hash: &hAssignment}
-var m_AssignmentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssignmentList_member}}
-var mAssignmentStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAssignmentStatus_Submitted, &sAssignmentStatus_Approved, &sAssignmentStatus_Rejected}}
-var m_AssignmentStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssignmentStatusList_member}}
-var mBonusPayment = smithy.SchemaMembers{List: []*smithy.Schema{&sBonusPayment_WorkerId, &sBonusPayment_BonusAmount, &sBonusPayment_AssignmentId, &sBonusPayment_Reason, &sBonusPayment_GrantTime}}
-var m_BonusPaymentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BonusPaymentList_member}}
-var mComparator = smithy.SchemaMembers{List: []*smithy.Schema{&sComparator_LessThan, &sComparator_LessThanOrEqualTo, &sComparator_GreaterThan, &sComparator_GreaterThanOrEqualTo, &sComparator_EqualTo, &sComparator_NotEqualTo, &sComparator_Exists, &sComparator_DoesNotExist, &sComparator_In, &sComparator_NotIn}, Hash: &hComparator}
-var m_CustomerIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomerIdList_member}}
-var mEventType = smithy.SchemaMembers{List: []*smithy.Schema{&sEventType_AssignmentAccepted, &sEventType_AssignmentAbandoned, &sEventType_AssignmentReturned, &sEventType_AssignmentSubmitted, &sEventType_AssignmentRejected, &sEventType_AssignmentApproved, &sEventType_HITCreated, &sEventType_HITExpired, &sEventType_HITReviewable, &sEventType_HITExtended, &sEventType_HITDisposed, &sEventType_Ping}, Hash: &hEventType}
-var m_EventTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventTypeList_member}}
-var mHIT = smithy.SchemaMembers{List: []*smithy.Schema{&sHIT_HITId, &sHIT_HITTypeId, &sHIT_HITGroupId, &sHIT_HITLayoutId, &sHIT_CreationTime, &sHIT_Title, &sHIT_Description, &sHIT_Question, &sHIT_Keywords, &sHIT_HITStatus, &sHIT_MaxAssignments, &sHIT_Reward, &sHIT_AutoApprovalDelayInSeconds, &sHIT_Expiration, &sHIT_AssignmentDurationInSeconds, &sHIT_RequesterAnnotation, &sHIT_QualificationRequirements, &sHIT_HITReviewStatus, &sHIT_NumberOfAssignmentsPending, &sHIT_NumberOfAssignmentsAvailable, &sHIT_NumberOfAssignmentsCompleted}, Hash: &hHIT}
-var mHITAccessActions = smithy.SchemaMembers{List: []*smithy.Schema{&sHITAccessActions_Accept, &sHITAccessActions_PreviewAndAccept, &sHITAccessActions_DiscoverPreviewAndAccept}}
-var mHITLayoutParameter = smithy.SchemaMembers{List: []*smithy.Schema{&sHITLayoutParameter_Name, &sHITLayoutParameter_Value}}
-var m_HITLayoutParameterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HITLayoutParameterList_member}}
-var m_HITList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HITList_member}}
-var mHITReviewStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sHITReviewStatus_NotReviewed, &sHITReviewStatus_MarkedForReview, &sHITReviewStatus_ReviewedAppropriate, &sHITReviewStatus_ReviewedInappropriate}}
-var mHITStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sHITStatus_Assignable, &sHITStatus_Unassignable, &sHITStatus_Reviewable, &sHITStatus_Reviewing, &sHITStatus_Disposed}}
-var m_IntegerList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IntegerList_member}}
-var mLocale = smithy.SchemaMembers{List: []*smithy.Schema{&sLocale_Country, &sLocale_Subdivision}}
-var m_LocaleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LocaleList_member}}
-var mNotificationSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationSpecification_Destination, &sNotificationSpecification_Transport, &sNotificationSpecification_Version, &sNotificationSpecification_EventTypes}}
-var mNotificationTransport = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationTransport_Email, &sNotificationTransport_SQS, &sNotificationTransport_SNS}}
-var mNotifyWorkersFailureCode = smithy.SchemaMembers{List: []*smithy.Schema{&sNotifyWorkersFailureCode_SoftFailure, &sNotifyWorkersFailureCode_HardFailure}}
-var mNotifyWorkersFailureStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sNotifyWorkersFailureStatus_NotifyWorkersFailureCode, &sNotifyWorkersFailureStatus_NotifyWorkersFailureMessage, &sNotifyWorkersFailureStatus_WorkerId}}
-var m_NotifyWorkersFailureStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotifyWorkersFailureStatusList_member}}
-var mParameterMapEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sParameterMapEntry_Key, &sParameterMapEntry_Values}}
-var m_ParameterMapEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParameterMapEntryList_member}}
-var mPolicyParameter = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyParameter_Key, &sPolicyParameter_Values, &sPolicyParameter_MapEntries}}
-var m_PolicyParameterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyParameterList_member}}
-var mQualification = smithy.SchemaMembers{List: []*smithy.Schema{&sQualification_QualificationTypeId, &sQualification_WorkerId, &sQualification_GrantTime, &sQualification_IntegerValue, &sQualification_LocaleValue, &sQualification_Status}}
-var m_QualificationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_QualificationList_member}}
-var mQualificationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sQualificationRequest_QualificationRequestId, &sQualificationRequest_QualificationTypeId, &sQualificationRequest_WorkerId, &sQualificationRequest_Test, &sQualificationRequest_Answer, &sQualificationRequest_SubmitTime}}
-var m_QualificationRequestList = smithy.SchemaMembers{List: []*smithy.Schema{&s_QualificationRequestList_member}}
-var mQualificationRequirement = smithy.SchemaMembers{List: []*smithy.Schema{&sQualificationRequirement_QualificationTypeId, &sQualificationRequirement_Comparator, &sQualificationRequirement_IntegerValues, &sQualificationRequirement_LocaleValues, &sQualificationRequirement_RequiredToPreview, &sQualificationRequirement_ActionsGuarded}}
-var m_QualificationRequirementList = smithy.SchemaMembers{List: []*smithy.Schema{&s_QualificationRequirementList_member}}
-var mQualificationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sQualificationStatus_Granted, &sQualificationStatus_Revoked}}
-var mQualificationType = smithy.SchemaMembers{List: []*smithy.Schema{&sQualificationType_QualificationTypeId, &sQualificationType_CreationTime, &sQualificationType_Name, &sQualificationType_Description, &sQualificationType_Keywords, &sQualificationType_QualificationTypeStatus, &sQualificationType_Test, &sQualificationType_TestDurationInSeconds, &sQualificationType_AnswerKey, &sQualificationType_RetryDelayInSeconds, &sQualificationType_IsRequestable, &sQualificationType_AutoGranted, &sQualificationType_AutoGrantedValue}, Hash: &hQualificationType}
-var m_QualificationTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_QualificationTypeList_member}}
-var mQualificationTypeStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sQualificationTypeStatus_Active, &sQualificationTypeStatus_Inactive}}
-var mRequestError = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestError_Message, &sRequestError_TurkErrorCode}}
-var mReviewableHITStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sReviewableHITStatus_Reviewable, &sReviewableHITStatus_Reviewing}}
-var mReviewActionDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sReviewActionDetail_ActionId, &sReviewActionDetail_ActionName, &sReviewActionDetail_TargetId, &sReviewActionDetail_TargetType, &sReviewActionDetail_Status, &sReviewActionDetail_CompleteTime, &sReviewActionDetail_Result, &sReviewActionDetail_ErrorCode}}
-var m_ReviewActionDetailList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReviewActionDetailList_member}}
-var mReviewActionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sReviewActionStatus_Intended, &sReviewActionStatus_Succeeded, &sReviewActionStatus_Failed, &sReviewActionStatus_Cancelled}}
-var mReviewPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sReviewPolicy_PolicyName, &sReviewPolicy_Parameters}}
-var mReviewPolicyLevel = smithy.SchemaMembers{List: []*smithy.Schema{&sReviewPolicyLevel_Assignment, &sReviewPolicyLevel_HIT}}
-var m_ReviewPolicyLevelList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReviewPolicyLevelList_member}}
-var mReviewReport = smithy.SchemaMembers{List: []*smithy.Schema{&sReviewReport_ReviewResults, &sReviewReport_ReviewActions}}
-var mReviewResultDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sReviewResultDetail_ActionId, &sReviewResultDetail_SubjectId, &sReviewResultDetail_SubjectType, &sReviewResultDetail_QuestionId, &sReviewResultDetail_Key, &sReviewResultDetail_Value}}
-var m_ReviewResultDetailList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReviewResultDetailList_member}}
-var mServiceFault = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceFault_Message, &sServiceFault_TurkErrorCode}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var mWorkerBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkerBlock_WorkerId, &sWorkerBlock_Reason}}
-var m_WorkerBlockList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkerBlockList_member}}
-var mAcceptQualificationRequestRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptQualificationRequestRequest_QualificationRequestId, &sAcceptQualificationRequestRequest_IntegerValue}}
-var mApproveAssignmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sApproveAssignmentRequest_AssignmentId, &sApproveAssignmentRequest_RequesterFeedback, &sApproveAssignmentRequest_OverrideRejection}}
-var mAssociateQualificationWithWorkerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateQualificationWithWorkerRequest_QualificationTypeId, &sAssociateQualificationWithWorkerRequest_WorkerId, &sAssociateQualificationWithWorkerRequest_IntegerValue, &sAssociateQualificationWithWorkerRequest_SendNotification}}
-var mCreateAdditionalAssignmentsForHITRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAdditionalAssignmentsForHITRequest_HITId, &sCreateAdditionalAssignmentsForHITRequest_NumberOfAdditionalAssignments, &sCreateAdditionalAssignmentsForHITRequest_UniqueRequestToken}}
-var mCreateHITRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHITRequest_MaxAssignments, &sCreateHITRequest_AutoApprovalDelayInSeconds, &sCreateHITRequest_LifetimeInSeconds, &sCreateHITRequest_AssignmentDurationInSeconds, &sCreateHITRequest_Reward, &sCreateHITRequest_Title, &sCreateHITRequest_Keywords, &sCreateHITRequest_Description, &sCreateHITRequest_Question, &sCreateHITRequest_RequesterAnnotation, &sCreateHITRequest_QualificationRequirements, &sCreateHITRequest_UniqueRequestToken, &sCreateHITRequest_AssignmentReviewPolicy, &sCreateHITRequest_HITReviewPolicy, &sCreateHITRequest_HITLayoutId, &sCreateHITRequest_HITLayoutParameters}, Hash: &hCreateHITRequest}
-var mCreateHITResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHITResponse_HIT}}
-var mCreateHITTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHITTypeRequest_AutoApprovalDelayInSeconds, &sCreateHITTypeRequest_AssignmentDurationInSeconds, &sCreateHITTypeRequest_Reward, &sCreateHITTypeRequest_Title, &sCreateHITTypeRequest_Keywords, &sCreateHITTypeRequest_Description, &sCreateHITTypeRequest_QualificationRequirements}}
-var mCreateHITTypeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHITTypeResponse_HITTypeId}}
-var mCreateHITWithHITTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHITWithHITTypeRequest_HITTypeId, &sCreateHITWithHITTypeRequest_MaxAssignments, &sCreateHITWithHITTypeRequest_LifetimeInSeconds, &sCreateHITWithHITTypeRequest_Question, &sCreateHITWithHITTypeRequest_RequesterAnnotation, &sCreateHITWithHITTypeRequest_UniqueRequestToken, &sCreateHITWithHITTypeRequest_AssignmentReviewPolicy, &sCreateHITWithHITTypeRequest_HITReviewPolicy, &sCreateHITWithHITTypeRequest_HITLayoutId, &sCreateHITWithHITTypeRequest_HITLayoutParameters}, Hash: &hCreateHITWithHITTypeRequest}
-var mCreateHITWithHITTypeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHITWithHITTypeResponse_HIT}}
-var mCreateQualificationTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateQualificationTypeRequest_Name, &sCreateQualificationTypeRequest_Keywords, &sCreateQualificationTypeRequest_Description, &sCreateQualificationTypeRequest_QualificationTypeStatus, &sCreateQualificationTypeRequest_RetryDelayInSeconds, &sCreateQualificationTypeRequest_Test, &sCreateQualificationTypeRequest_AnswerKey, &sCreateQualificationTypeRequest_TestDurationInSeconds, &sCreateQualificationTypeRequest_AutoGranted, &sCreateQualificationTypeRequest_AutoGrantedValue}, Hash: &hCreateQualificationTypeRequest}
-var mCreateQualificationTypeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateQualificationTypeResponse_QualificationType}}
-var mCreateWorkerBlockRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkerBlockRequest_WorkerId, &sCreateWorkerBlockRequest_Reason}}
-var mDeleteHITRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteHITRequest_HITId}}
-var mDeleteQualificationTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteQualificationTypeRequest_QualificationTypeId}}
-var mDeleteWorkerBlockRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkerBlockRequest_WorkerId, &sDeleteWorkerBlockRequest_Reason}}
-var mDisassociateQualificationFromWorkerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateQualificationFromWorkerRequest_WorkerId, &sDisassociateQualificationFromWorkerRequest_QualificationTypeId, &sDisassociateQualificationFromWorkerRequest_Reason}}
-var mGetAccountBalanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountBalanceResponse_AvailableBalance, &sGetAccountBalanceResponse_OnHoldBalance}}
-var mGetAssignmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAssignmentRequest_AssignmentId}}
-var mGetAssignmentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAssignmentResponse_Assignment, &sGetAssignmentResponse_HIT}}
-var mGetFileUploadURLRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFileUploadURLRequest_AssignmentId, &sGetFileUploadURLRequest_QuestionIdentifier}}
-var mGetFileUploadURLResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFileUploadURLResponse_FileUploadURL}}
-var mGetHITRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetHITRequest_HITId}}
-var mGetHITResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetHITResponse_HIT}}
-var mGetQualificationScoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQualificationScoreRequest_QualificationTypeId, &sGetQualificationScoreRequest_WorkerId}}
-var mGetQualificationScoreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQualificationScoreResponse_Qualification}}
-var mGetQualificationTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQualificationTypeRequest_QualificationTypeId}}
-var mGetQualificationTypeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQualificationTypeResponse_QualificationType}}
-var mListAssignmentsForHITRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAssignmentsForHITRequest_HITId, &sListAssignmentsForHITRequest_NextToken, &sListAssignmentsForHITRequest_MaxResults, &sListAssignmentsForHITRequest_AssignmentStatuses}}
-var mListAssignmentsForHITResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAssignmentsForHITResponse_NextToken, &sListAssignmentsForHITResponse_NumResults, &sListAssignmentsForHITResponse_Assignments}}
-var mListBonusPaymentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListBonusPaymentsRequest_HITId, &sListBonusPaymentsRequest_AssignmentId, &sListBonusPaymentsRequest_NextToken, &sListBonusPaymentsRequest_MaxResults}}
-var mListBonusPaymentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListBonusPaymentsResponse_NumResults, &sListBonusPaymentsResponse_NextToken, &sListBonusPaymentsResponse_BonusPayments}}
-var mListHITsForQualificationTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListHITsForQualificationTypeRequest_QualificationTypeId, &sListHITsForQualificationTypeRequest_NextToken, &sListHITsForQualificationTypeRequest_MaxResults}}
-var mListHITsForQualificationTypeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListHITsForQualificationTypeResponse_NextToken, &sListHITsForQualificationTypeResponse_NumResults, &sListHITsForQualificationTypeResponse_HITs}}
-var mListHITsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListHITsRequest_NextToken, &sListHITsRequest_MaxResults}}
-var mListHITsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListHITsResponse_NextToken, &sListHITsResponse_NumResults, &sListHITsResponse_HITs}}
-var mListQualificationRequestsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListQualificationRequestsRequest_QualificationTypeId, &sListQualificationRequestsRequest_NextToken, &sListQualificationRequestsRequest_MaxResults}}
-var mListQualificationRequestsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListQualificationRequestsResponse_NumResults, &sListQualificationRequestsResponse_NextToken, &sListQualificationRequestsResponse_QualificationRequests}}
-var mListQualificationTypesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListQualificationTypesRequest_Query, &sListQualificationTypesRequest_MustBeRequestable, &sListQualificationTypesRequest_MustBeOwnedByCaller, &sListQualificationTypesRequest_NextToken, &sListQualificationTypesRequest_MaxResults}}
-var mListQualificationTypesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListQualificationTypesResponse_NumResults, &sListQualificationTypesResponse_NextToken, &sListQualificationTypesResponse_QualificationTypes}}
-var mListReviewableHITsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListReviewableHITsRequest_HITTypeId, &sListReviewableHITsRequest_Status, &sListReviewableHITsRequest_NextToken, &sListReviewableHITsRequest_MaxResults}}
-var mListReviewableHITsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListReviewableHITsResponse_NextToken, &sListReviewableHITsResponse_NumResults, &sListReviewableHITsResponse_HITs}}
-var mListReviewPolicyResultsForHITRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListReviewPolicyResultsForHITRequest_HITId, &sListReviewPolicyResultsForHITRequest_PolicyLevels, &sListReviewPolicyResultsForHITRequest_RetrieveActions, &sListReviewPolicyResultsForHITRequest_RetrieveResults, &sListReviewPolicyResultsForHITRequest_NextToken, &sListReviewPolicyResultsForHITRequest_MaxResults}}
-var mListReviewPolicyResultsForHITResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListReviewPolicyResultsForHITResponse_HITId, &sListReviewPolicyResultsForHITResponse_AssignmentReviewPolicy, &sListReviewPolicyResultsForHITResponse_HITReviewPolicy, &sListReviewPolicyResultsForHITResponse_AssignmentReviewReport, &sListReviewPolicyResultsForHITResponse_HITReviewReport, &sListReviewPolicyResultsForHITResponse_NextToken}}
-var mListWorkerBlocksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkerBlocksRequest_NextToken, &sListWorkerBlocksRequest_MaxResults}}
-var mListWorkerBlocksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkerBlocksResponse_NextToken, &sListWorkerBlocksResponse_NumResults, &sListWorkerBlocksResponse_WorkerBlocks}}
-var mListWorkersWithQualificationTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkersWithQualificationTypeRequest_QualificationTypeId, &sListWorkersWithQualificationTypeRequest_Status, &sListWorkersWithQualificationTypeRequest_NextToken, &sListWorkersWithQualificationTypeRequest_MaxResults}}
-var mListWorkersWithQualificationTypeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkersWithQualificationTypeResponse_NextToken, &sListWorkersWithQualificationTypeResponse_NumResults, &sListWorkersWithQualificationTypeResponse_Qualifications}}
-var mNotifyWorkersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sNotifyWorkersRequest_Subject, &sNotifyWorkersRequest_MessageText, &sNotifyWorkersRequest_WorkerIds}}
-var mNotifyWorkersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sNotifyWorkersResponse_NotifyWorkersFailureStatuses}}
-var mRejectAssignmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectAssignmentRequest_AssignmentId, &sRejectAssignmentRequest_RequesterFeedback}}
-var mRejectQualificationRequestRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectQualificationRequestRequest_QualificationRequestId, &sRejectQualificationRequestRequest_Reason}}
-var mSendBonusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendBonusRequest_WorkerId, &sSendBonusRequest_BonusAmount, &sSendBonusRequest_AssignmentId, &sSendBonusRequest_Reason, &sSendBonusRequest_UniqueRequestToken}}
-var mSendTestEventNotificationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendTestEventNotificationRequest_Notification, &sSendTestEventNotificationRequest_TestEventType}}
-var mUpdateExpirationForHITRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateExpirationForHITRequest_HITId, &sUpdateExpirationForHITRequest_ExpireAt}}
-var mUpdateHITReviewStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateHITReviewStatusRequest_HITId, &sUpdateHITReviewStatusRequest_Revert}}
-var mUpdateHITTypeOfHITRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateHITTypeOfHITRequest_HITId, &sUpdateHITTypeOfHITRequest_HITTypeId}}
-var mUpdateNotificationSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNotificationSettingsRequest_HITTypeId, &sUpdateNotificationSettingsRequest_Notification, &sUpdateNotificationSettingsRequest_Active}}
-var mUpdateQualificationTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateQualificationTypeRequest_QualificationTypeId, &sUpdateQualificationTypeRequest_Description, &sUpdateQualificationTypeRequest_QualificationTypeStatus, &sUpdateQualificationTypeRequest_Test, &sUpdateQualificationTypeRequest_AnswerKey, &sUpdateQualificationTypeRequest_TestDurationInSeconds, &sUpdateQualificationTypeRequest_RetryDelayInSeconds, &sUpdateQualificationTypeRequest_AutoGranted, &sUpdateQualificationTypeRequest_AutoGrantedValue}, Hash: &hUpdateQualificationTypeRequest}
-var mUpdateQualificationTypeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateQualificationTypeResponse_QualificationType}}
+var mibG2 = lh(&hibG2, &sekXh, &sXpmF, &sPRKT, &sO7GP, &stL9R, &s2Gh6, &suYtb, &sVv7Q, &s9aIZ, &sWQKp, &seLDQ, &syqYx)
+var m6WEZ = l(&sLnXp)
+var mv8JM = l(&sXEwL, &sUinc, &seUQA)
+var mr3Op = l(&szTiQ)
+var mLPce = l(&s0a8A, &ssndE, &sQAWL, &syP8t, &sOwt2)
+var mSNRN = l(&sf4Ld)
+var mfqSS = lh(&hfqSS, &s1mta, &sARqz, &snd1x, &sBOx7, &sXn3R, &sZgW0, &sqQZk, &svCmm, &soqSy, &saRNj)
+var mpbcQ = l(&sEkcv)
+var mTc7z = lh(&hTc7z, &sBGrG, &s2fQx, &sTuGr, &sM5m1, &sM7tE, &s3rrw, &sYe6v, &sbILM, &sSBSi, &s9MTV, &stKyH, &sVYZd)
+var mRZSi = l(&svZoK)
+var mHXAH = lh(&hHXAH, &sGdgo, &skAkL, &sqkzu, &sgeCk, &sw8j3, &s3CFb, &sKn58, &sSjfc, &sr5n8, &sj8BC, &sPe4S, &sB3dx, &s0YHo, &sIroi, &sC40S, &ssxIr, &sA2kH, &sWmYE, &slomo, &sCWpu, &s8Aqo)
+var mgrBZ = l(&sijzh, &ssPxa, &s8TCM)
+var mnh1Q = l(&sk6Ub, &sJ0YY)
+var m9rYV = l(&sBuKc)
+var m9D4u = l(&sjh2G)
+var mGlWv = l(&sfjxo, &sqmm2, &sC7dO, &sG5i6)
+var mLXWu = l(&sg8QF, &sP4mT, &sSy5Y, &skvG7, &sy92G)
+var mXs6v = l(&sZgJy)
+var m41er = l(&sw884, &sFcyr)
+var m87nJ = l(&sjdiK)
+var mab7S = l(&sWOK2, &sQQrJ, &sozwN, &sWYDi)
+var maQJh = l(&swh9J, &sCCDx, &sqQWn)
+var mS4ef = l(&s8nxB, &sllUp)
+var msNyM = l(&seweb, &skrmb, &s185g)
+var mY1mO = l(&sWhdz)
+var mjZBr = l(&slTk5, &sYGRJ)
+var mwsUp = l(&stnSa)
+var mGA58 = l(&s66Qx, &syiV8, &sOB88)
+var mZfYO = l(&sNXmT)
+var mb1ev = l(&stleP, &s9Lz2, &smLbU, &sUg3K, &sXnvR, &s1xAg)
+var m8i2e = l(&sFCZS)
+var mf5AA = l(&skXlX, &sv8yu, &sVpyB, &spY3C, &su9yA, &skJKa)
+var mCzJx = l(&sa6UH)
+var m6CRP = l(&s5aRU, &sab2m, &s2cCn, &sBaR5, &sjGOH, &stOMA)
+var mjUFV = l(&sgmCj)
+var mZnLo = l(&sdnC2, &smJ1s)
+var meuyn = lh(&heuyn, &ssVUx, &sLrt9, &sDWWK, &snNpJ, &sAykA, &skKWx, &s6QsC, &seWTX, &s1Ih7, &sDZ4h, &scH5J, &sg5i1, &sVy3d)
+var mrsH0 = l(&sYFeo)
+var mmCgb = l(&swnkp, &sfS0b)
+var maUU4 = l(&sRtle, &s191l)
+var mQ4bT = l(&s9ZK8, &slNGh)
+var mMgmr = l(&smBVi, &sNZJ3, &syWNJ, &ssJWW, &soMAi, &sNpAw, &sk2px, &s1oNv)
+var mc1BW = l(&sEAmC)
+var msCzk = l(&syx35, &sDXIS, &sHhLK, &s1yE3)
+var mO97K = l(&s0ahi, &srbqv)
+var mmvvY = l(&smlWS, &sRIzN)
+var mUyIH = l(&sXgom)
+var mV6Tb = l(&s5nfF, &s3tbC)
+var mqZqa = l(&s6ikk, &sDko1, &sCpHJ, &s2v8n, &sjABY, &sC2lf)
+var mQdH6 = l(&sHO2m)
+var mLLV9 = l(&sAx4D, &sFmAz)
+var m8AwC = l(&sC1Gl)
+var mBNpT = l(&sxscF, &s3KRf)
+var mhUvP = l(&sOnWp)
+var m1FXh = l(&sUSyf, &sV5dy)
+var my91f = l(&sJXMW, &sPsr3, &snkKa)
+var mAhbI = l(&s4kDT, &sAhFW, &sG7rz, &spUZc)
+var mw3xE = l(&s0M7p, &sWyro, &scsEC)
+var muepK = lh(&huepK, &sjpXp, &sv8kL, &srGaO, &sJh5G, &sqiZw, &sCJyB, &shGma, &saszP, &sPSyk, &sNax7, &spWg9, &sssie, &sayj1, &sjaMQ, &sIFzn, &sAxPe)
+var mL0AW = l(&skzfs)
+var mMUzy = l(&sVi2j, &sq1GP, &s49f1, &sT8pD, &sdkro, &s5Tzp, &sa7tn)
+var mPdx1 = l(&sQ938)
+var mVnoZ = lh(&hVnoZ, &sRDkm, &skoFs, &saTk4, &sgumS, &s7NDu, &sF8ZW, &s7WIo, &s1jFL, &sUZiO, &si6wA)
+var mRKMa = l(&s4pzD)
+var mDd6V = lh(&hDd6V, &sby3w, &sskQu, &sgJ81, &suSa7, &sIoku, &sAcCF, &siP9p, &s386W, &s3mUe, &sjUWw)
+var mWewk = l(&sscb5)
+var mrrVY = l(&sCguy, &sTnoJ)
+var mCyjo = l(&s47NK)
+var mCZn4 = l(&sPywg)
+var mcSmQ = l(&sodFV, &s5tdl)
+var mKSVr = l(&sX0hf, &sCPX0, &sAz59)
+var meNOF = l(&sz9uC, &suf9n)
+var mfXHf = l(&sUyK0)
+var m5Sae = l(&seOUr, &sJNEz)
+var mOUoI = l(&s2yml, &sGdE3)
+var m1yG9 = l(&sFYIf)
+var mHCPN = l(&sPPFz)
+var m7MqD = l(&s1kuz)
+var mv0wg = l(&s8eHq, &sDak4)
+var mG0G8 = l(&scVAP)
+var mxyz4 = l(&sH0rE)
+var mFPOk = l(&svJzN)
+var mndSa = l(&sJEwg, &sm5y9, &szOK6, &sQ7zb)
+var mXpak = l(&s3etV, &s2cCh, &sE2Sr)
+var m1Rqu = l(&sRzkU, &sXXv9, &scFU7, &sZlrQ)
+var mZfTU = l(&sppBL, &sQAJ5, &s4Vqd)
+var meHzy = l(&stJZY, &sZP6F, &swUpH)
+var mNuXc = l(&s8PbL, &sXCel, &shfHj)
+var miVXp = l(&scM56, &sfAtX)
+var mRnjC = l(&si8jA, &svQ1l, &snRLI)
+var mB7Cy = l(&sNKIZ, &scJPE, &sO0L2)
+var m4pEp = l(&sgSMg, &shZaG, &sUHe7)
+var m3TAB = l(&sUTf3, &srfNP, &scrTt, &s2C2W, &sx9zI)
+var mbrVw = l(&s5BqG, &s9nK0, &sCu4N)
+var m24Pj = l(&sog8s, &sTRB6, &sLQrI, &s3GWL)
+var m8e8F = l(&saQGi, &sUZ3F, &sRJZh)
+var m7gM7 = l(&sgfCF, &sv4Ke, &shXBx, &sLUSp, &srnEv, &s4Ava)
+var m3Dsn = l(&sgar7, &sZxlQ, &s5orb, &siYNF, &sMhSo, &seP93)
+var mirAi = l(&sDSno, &ssAtC)
+var mfFt3 = l(&s6evs, &sDFho, &s1BVD)
+var mHxnE = l(&s6fxr, &sTXI2, &s9ihM, &sONOd)
+var m5mym = l(&sTQOd, &sCcYB, &spO9R)
+var mMJ5b = l(&sEk3R, &snFdI, &sTBSb)
+var m08IG = l(&sqFGb)
+var m5bhY = l(&sFEQM, &s3ibG)
+var m9taZ = l(&sANJk, &s1CIp)
+var mTLeT = l(&s2giY, &spAz8, &s1Pk7, &sKGmd, &sGSq0)
+var mLQqd = l(&s0C73, &sHXq4)
+var m1MKn = l(&skLiQ, &sr6p6)
+var mP0WX = l(&sYfva, &sLwhj)
+var mjfZF = l(&shp1M, &sa6KT)
+var mWJH2 = l(&sUzIA, &sTGQs, &srVMp)
+var maJrP = lh(&haJrP, &sefMm, &sRp54, &sQm1U, &sJ5KQ, &sKEcI, &sP2c3, &sShEy, &s2zQJ, &sPGb3)
+var m4bGk = l(&sywL2)
 
-var hAssignment = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hibG2 = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	10, 0, 0, 0, 2, 0, 0, 0, 0, 11, 0, 4, 12, 5, 0, 0, 0, 1, 9, 0, 0, 0, 0, 0,
 	6, 0, 0, 0, 7, 3, 0, 8,
 }}
-var hComparator = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hfqSS = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 1, 0, 0, 2, 0, 10, 0, 0, 0, 0, 0, 0, 0, 8, 0, 5, 4, 0, 0, 0, 7,
 	3, 0, 9, 0, 0, 6, 0, 0,
 }}
-var hEventType = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hTc7z = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 7, 0, 10, 0, 3, 0, 4, 9, 5, 0, 0, 0, 0, 0, 0, 6, 0, 0,
 	8, 0, 0, 1, 12, 11, 0, 2,
 }}
-var hHIT = smithy.MemberHash{Seed: 41, Slots: []uint16{
+var hHXAH = smithy.MemberHash{Seed: 41, Slots: []uint16{
 	0, 0, 0, 0, 15, 0, 0, 19, 0, 21, 2, 0, 14, 6, 0, 0, 0, 0, 8, 0, 0, 0, 18, 0,
 	12, 0, 0, 0, 0, 0, 0, 4, 13, 9, 0, 0, 10, 20, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0,
 	0, 0, 1, 11, 0, 0, 3, 0, 0, 0, 5, 0, 17, 0, 0, 16,
 }}
-var hQualificationType = smithy.MemberHash{Seed: 39, Slots: []uint16{
+var heuyn = smithy.MemberHash{Seed: 39, Slots: []uint16{
 	0, 0, 1, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 11, 3, 5, 2, 0, 12,
 	0, 0, 7, 8, 9, 4, 13, 0,
 }}
-var hCreateHITRequest = smithy.MemberHash{Seed: 241, Slots: []uint16{
+var huepK = smithy.MemberHash{Seed: 241, Slots: []uint16{
 	0, 9, 0, 0, 0, 12, 13, 5, 0, 0, 0, 2, 11, 14, 4, 10, 16, 8, 0, 0, 0, 0, 0, 6,
 	1, 15, 7, 0, 0, 0, 3, 0,
 }}
-var hCreateHITWithHITTypeRequest = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hVnoZ = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 6, 3, 7, 5, 0, 0, 0, 0, 8, 1, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	10, 0, 4, 2, 0, 0, 0, 0,
 }}
-var hCreateQualificationTypeRequest = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hDd6V = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 8, 0, 0, 0, 1, 0, 0, 0, 0, 7, 0, 0, 0, 9, 0, 6, 10, 0, 0, 2, 0, 3, 0,
 	4, 0, 5, 0, 0, 0, 0, 0,
 }}
-var hUpdateQualificationTypeRequest = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var haJrP = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 5, 9, 0, 0, 7, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 4, 6, 1, 0, 0, 0,
 	0, 0, 8, 0, 0, 2, 0, 0,
 }}
 
-var sAcceptQualificationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptQualificationRequest, Type: smithy.ShapeTypeOperation, Ext: &eAcceptQualificationRequest})
-var sApproveAssignment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApproveAssignment, Type: smithy.ShapeTypeOperation, Ext: &eApproveAssignment})
-var sAssociateQualificationWithWorker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateQualificationWithWorker, Type: smithy.ShapeTypeOperation, Ext: &eAssociateQualificationWithWorker})
-var sCreateAdditionalAssignmentsForHIT = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAdditionalAssignmentsForHIT, Type: smithy.ShapeTypeOperation, Ext: &eCreateAdditionalAssignmentsForHIT})
-var sCreateHIT = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHIT, Type: smithy.ShapeTypeOperation, Ext: &eCreateHIT})
-var sCreateHITType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHITType, Type: smithy.ShapeTypeOperation, Ext: &eCreateHITType})
-var sCreateHITWithHITType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHITWithHITType, Type: smithy.ShapeTypeOperation, Ext: &eCreateHITWithHITType})
-var sCreateQualificationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateQualificationType, Type: smithy.ShapeTypeOperation, Ext: &eCreateQualificationType})
-var sCreateWorkerBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkerBlock, Type: smithy.ShapeTypeOperation, Ext: &eCreateWorkerBlock})
-var sDeleteHIT = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteHIT, Type: smithy.ShapeTypeOperation, Ext: &eDeleteHIT})
-var sDeleteQualificationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteQualificationType, Type: smithy.ShapeTypeOperation, Ext: &eDeleteQualificationType})
-var sDeleteWorkerBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkerBlock, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWorkerBlock})
-var sDisassociateQualificationFromWorker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateQualificationFromWorker, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateQualificationFromWorker})
-var sGetAccountBalance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountBalance, Type: smithy.ShapeTypeOperation, Ext: &eGetAccountBalance})
-var sGetAssignment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAssignment, Type: smithy.ShapeTypeOperation, Ext: &eGetAssignment})
-var sGetFileUploadURL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFileUploadURL, Type: smithy.ShapeTypeOperation, Ext: &eGetFileUploadURL})
-var sGetHIT = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHIT, Type: smithy.ShapeTypeOperation, Ext: &eGetHIT})
-var sGetQualificationScore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQualificationScore, Type: smithy.ShapeTypeOperation, Ext: &eGetQualificationScore})
-var sGetQualificationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQualificationType, Type: smithy.ShapeTypeOperation, Ext: &eGetQualificationType})
-var sListAssignmentsForHIT = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssignmentsForHIT, Type: smithy.ShapeTypeOperation, Ext: &eListAssignmentsForHIT})
-var sListBonusPayments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBonusPayments, Type: smithy.ShapeTypeOperation, Ext: &eListBonusPayments})
-var sListHITs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHITs, Type: smithy.ShapeTypeOperation, Ext: &eListHITs})
-var sListHITsForQualificationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHITsForQualificationType, Type: smithy.ShapeTypeOperation, Ext: &eListHITsForQualificationType})
-var sListQualificationRequests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQualificationRequests, Type: smithy.ShapeTypeOperation, Ext: &eListQualificationRequests})
-var sListQualificationTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQualificationTypes, Type: smithy.ShapeTypeOperation, Ext: &eListQualificationTypes})
-var sListReviewableHITs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReviewableHITs, Type: smithy.ShapeTypeOperation, Ext: &eListReviewableHITs})
-var sListReviewPolicyResultsForHIT = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReviewPolicyResultsForHIT, Type: smithy.ShapeTypeOperation, Ext: &eListReviewPolicyResultsForHIT})
-var sListWorkerBlocks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkerBlocks, Type: smithy.ShapeTypeOperation, Ext: &eListWorkerBlocks})
-var sListWorkersWithQualificationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkersWithQualificationType, Type: smithy.ShapeTypeOperation, Ext: &eListWorkersWithQualificationType})
-var sNotifyWorkers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotifyWorkers, Type: smithy.ShapeTypeOperation, Ext: &eNotifyWorkers})
-var sRejectAssignment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectAssignment, Type: smithy.ShapeTypeOperation, Ext: &eRejectAssignment})
-var sRejectQualificationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectQualificationRequest, Type: smithy.ShapeTypeOperation, Ext: &eRejectQualificationRequest})
-var sSendBonus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendBonus, Type: smithy.ShapeTypeOperation, Ext: &eSendBonus})
-var sSendTestEventNotification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendTestEventNotification, Type: smithy.ShapeTypeOperation, Ext: &eSendTestEventNotification})
-var sUpdateExpirationForHIT = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateExpirationForHIT, Type: smithy.ShapeTypeOperation, Ext: &eUpdateExpirationForHIT})
-var sUpdateHITReviewStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateHITReviewStatus, Type: smithy.ShapeTypeOperation, Ext: &eUpdateHITReviewStatus})
-var sUpdateHITTypeOfHIT = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateHITTypeOfHIT, Type: smithy.ShapeTypeOperation, Ext: &eUpdateHITTypeOfHIT})
-var sUpdateNotificationSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotificationSettings, Type: smithy.ShapeTypeOperation, Ext: &eUpdateNotificationSettings})
-var sUpdateQualificationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQualificationType, Type: smithy.ShapeTypeOperation, Ext: &eUpdateQualificationType})
-var s_MTurkRequesterServiceV20170117 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MTurkRequesterServiceV20170117, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_MTurkRequesterServiceV20170117})
-var sAssignment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssignment, Members: &mAssignment, Type: smithy.ShapeTypeStructure, Ext: &eAssignment})
-var sAssignment_AssignmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eAssignment_AssignmentId})
-var sAssignment_WorkerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerId", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &eAssignment_WorkerId})
-var sAssignment_HITId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eAssignment_HITId})
-var sAssignment_AssignmentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentStatus", ID: &iAssignmentStatus, Members: &mAssignmentStatus, Type: smithy.ShapeTypeEnum, Ext: &eAssignment_AssignmentStatus})
-var sAssignment_AutoApprovalTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoApprovalTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAssignment_AutoApprovalTime})
-var sAssignment_AcceptTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAssignment_AcceptTime})
-var sAssignment_SubmitTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmitTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAssignment_SubmitTime})
-var sAssignment_ApprovalTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAssignment_ApprovalTime})
-var sAssignment_RejectionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RejectionTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAssignment_RejectionTime})
-var sAssignment_Deadline = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Deadline", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAssignment_Deadline})
-var sAssignment_Answer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Answer", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAssignment_Answer})
-var sAssignment_RequesterFeedback = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterFeedback", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAssignment_RequesterFeedback})
-var s_AssignmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssignmentList, Members: &m_AssignmentList, Type: smithy.ShapeTypeList, Ext: &e_AssignmentList})
-var s_AssignmentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssignment, Members: &mAssignment, Type: smithy.ShapeTypeStructure, Ext: &e_AssignmentList_member})
-var sAssignmentStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssignmentStatus, Members: &mAssignmentStatus, Type: smithy.ShapeTypeEnum, Ext: &eAssignmentStatus})
-var sAssignmentStatus_Submitted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Submitted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssignmentStatus_Submitted})
-var sAssignmentStatus_Approved = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Approved", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssignmentStatus_Approved})
-var sAssignmentStatus_Rejected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rejected", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssignmentStatus_Rejected})
-var s_AssignmentStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssignmentStatusList, Members: &m_AssignmentStatusList, Type: smithy.ShapeTypeList, Ext: &e_AssignmentStatusList})
-var s_AssignmentStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssignmentStatus, Members: &mAssignmentStatus, Type: smithy.ShapeTypeEnum, Ext: &e_AssignmentStatusList_member})
-var sBonusPayment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBonusPayment, Members: &mBonusPayment, Type: smithy.ShapeTypeStructure, Ext: &eBonusPayment})
-var sBonusPayment_WorkerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerId", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &eBonusPayment_WorkerId})
-var sBonusPayment_BonusAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BonusAmount", ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &eBonusPayment_BonusAmount})
-var sBonusPayment_AssignmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eBonusPayment_AssignmentId})
-var sBonusPayment_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBonusPayment_Reason})
-var sBonusPayment_GrantTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBonusPayment_GrantTime})
-var s_BonusPaymentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BonusPaymentList, Members: &m_BonusPaymentList, Type: smithy.ShapeTypeList, Ext: &e_BonusPaymentList})
-var s_BonusPaymentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBonusPayment, Members: &mBonusPayment, Type: smithy.ShapeTypeStructure, Ext: &e_BonusPaymentList_member})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var sComparator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComparator, Members: &mComparator, Type: smithy.ShapeTypeEnum, Ext: &eComparator})
-var sComparator_LessThan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LessThan", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparator_LessThan})
-var sComparator_LessThanOrEqualTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LessThanOrEqualTo", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparator_LessThanOrEqualTo})
-var sComparator_GreaterThan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GreaterThan", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparator_GreaterThan})
-var sComparator_GreaterThanOrEqualTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GreaterThanOrEqualTo", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparator_GreaterThanOrEqualTo})
-var sComparator_EqualTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EqualTo", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparator_EqualTo})
-var sComparator_NotEqualTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotEqualTo", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparator_NotEqualTo})
-var sComparator_Exists = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Exists", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparator_Exists})
-var sComparator_DoesNotExist = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DoesNotExist", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparator_DoesNotExist})
-var sComparator_In = smithy.NewStaticSchema(smithy.StaticSchema{Member: "In", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparator_In})
-var sComparator_NotIn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotIn", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparator_NotIn})
-var s_CountryParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryParameters, Type: smithy.ShapeTypeString, Ext: &e_CountryParameters})
-var s_CurrencyAmount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &e_CurrencyAmount})
-var s_CustomerId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &e_CustomerId})
-var s_CustomerIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerIdList, Members: &m_CustomerIdList, Type: smithy.ShapeTypeList, Ext: &e_CustomerIdList})
-var s_CustomerIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &e_CustomerIdList_member})
-var s_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &e_EntityId})
-var sEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &eEventType})
-var sEventType_AssignmentAccepted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentAccepted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_AssignmentAccepted})
-var sEventType_AssignmentAbandoned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentAbandoned", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_AssignmentAbandoned})
-var sEventType_AssignmentReturned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentReturned", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_AssignmentReturned})
-var sEventType_AssignmentSubmitted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentSubmitted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_AssignmentSubmitted})
-var sEventType_AssignmentRejected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentRejected", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_AssignmentRejected})
-var sEventType_AssignmentApproved = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentApproved", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_AssignmentApproved})
-var sEventType_HITCreated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITCreated", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_HITCreated})
-var sEventType_HITExpired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITExpired", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_HITExpired})
-var sEventType_HITReviewable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITReviewable", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_HITReviewable})
-var sEventType_HITExtended = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITExtended", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_HITExtended})
-var sEventType_HITDisposed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITDisposed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_HITDisposed})
-var sEventType_Ping = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ping", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_Ping})
-var s_EventTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTypeList, Members: &m_EventTypeList, Type: smithy.ShapeTypeList, Ext: &e_EventTypeList})
-var s_EventTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &e_EventTypeList_member})
-var s_ExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ExceptionMessage})
-var sHIT = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHIT, Members: &mHIT, Type: smithy.ShapeTypeStructure, Ext: &eHIT})
-var sHIT_HITId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eHIT_HITId})
-var sHIT_HITTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eHIT_HITTypeId})
-var sHIT_HITGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITGroupId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eHIT_HITGroupId})
-var sHIT_HITLayoutId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITLayoutId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eHIT_HITLayoutId})
-var sHIT_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eHIT_CreationTime})
-var sHIT_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHIT_Title})
-var sHIT_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHIT_Description})
-var sHIT_Question = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Question", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHIT_Question})
-var sHIT_Keywords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Keywords", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHIT_Keywords})
-var sHIT_HITStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITStatus", ID: &iHITStatus, Members: &mHITStatus, Type: smithy.ShapeTypeEnum, Ext: &eHIT_HITStatus})
-var sHIT_MaxAssignments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxAssignments", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eHIT_MaxAssignments})
-var sHIT_Reward = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reward", ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &eHIT_Reward})
-var sHIT_AutoApprovalDelayInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoApprovalDelayInSeconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eHIT_AutoApprovalDelayInSeconds})
-var sHIT_Expiration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expiration", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eHIT_Expiration})
-var sHIT_AssignmentDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentDurationInSeconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eHIT_AssignmentDurationInSeconds})
-var sHIT_RequesterAnnotation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterAnnotation", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHIT_RequesterAnnotation})
-var sHIT_QualificationRequirements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationRequirements", ID: &i_QualificationRequirementList, Members: &m_QualificationRequirementList, Type: smithy.ShapeTypeList, Ext: &eHIT_QualificationRequirements})
-var sHIT_HITReviewStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITReviewStatus", ID: &iHITReviewStatus, Members: &mHITReviewStatus, Type: smithy.ShapeTypeEnum, Ext: &eHIT_HITReviewStatus})
-var sHIT_NumberOfAssignmentsPending = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfAssignmentsPending", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eHIT_NumberOfAssignmentsPending})
-var sHIT_NumberOfAssignmentsAvailable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfAssignmentsAvailable", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eHIT_NumberOfAssignmentsAvailable})
-var sHIT_NumberOfAssignmentsCompleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfAssignmentsCompleted", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eHIT_NumberOfAssignmentsCompleted})
-var sHITAccessActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHITAccessActions, Members: &mHITAccessActions, Type: smithy.ShapeTypeEnum, Ext: &eHITAccessActions})
-var sHITAccessActions_Accept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accept", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHITAccessActions_Accept})
-var sHITAccessActions_PreviewAndAccept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreviewAndAccept", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHITAccessActions_PreviewAndAccept})
-var sHITAccessActions_DiscoverPreviewAndAccept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiscoverPreviewAndAccept", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHITAccessActions_DiscoverPreviewAndAccept})
-var sHITLayoutParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHITLayoutParameter, Members: &mHITLayoutParameter, Type: smithy.ShapeTypeStructure, Ext: &eHITLayoutParameter})
-var sHITLayoutParameter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHITLayoutParameter_Name})
-var sHITLayoutParameter_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHITLayoutParameter_Value})
-var s_HITLayoutParameterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HITLayoutParameterList, Members: &m_HITLayoutParameterList, Type: smithy.ShapeTypeList, Ext: &e_HITLayoutParameterList})
-var s_HITLayoutParameterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHITLayoutParameter, Members: &mHITLayoutParameter, Type: smithy.ShapeTypeStructure, Ext: &e_HITLayoutParameterList_member})
-var s_HITList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HITList, Members: &m_HITList, Type: smithy.ShapeTypeList, Ext: &e_HITList})
-var s_HITList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHIT, Members: &mHIT, Type: smithy.ShapeTypeStructure, Ext: &e_HITList_member})
-var sHITReviewStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHITReviewStatus, Members: &mHITReviewStatus, Type: smithy.ShapeTypeEnum, Ext: &eHITReviewStatus})
-var sHITReviewStatus_NotReviewed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotReviewed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHITReviewStatus_NotReviewed})
-var sHITReviewStatus_MarkedForReview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarkedForReview", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHITReviewStatus_MarkedForReview})
-var sHITReviewStatus_ReviewedAppropriate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReviewedAppropriate", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHITReviewStatus_ReviewedAppropriate})
-var sHITReviewStatus_ReviewedInappropriate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReviewedInappropriate", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHITReviewStatus_ReviewedInappropriate})
-var sHITStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHITStatus, Members: &mHITStatus, Type: smithy.ShapeTypeEnum, Ext: &eHITStatus})
-var sHITStatus_Assignable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Assignable", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHITStatus_Assignable})
-var sHITStatus_Unassignable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unassignable", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHITStatus_Unassignable})
-var sHITStatus_Reviewable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reviewable", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHITStatus_Reviewable})
-var sHITStatus_Reviewing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reviewing", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHITStatus_Reviewing})
-var sHITStatus_Disposed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disposed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHITStatus_Disposed})
-var s_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &e_IdempotencyToken})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var s_IntegerList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegerList, Members: &m_IntegerList, Type: smithy.ShapeTypeList, Ext: &e_IntegerList})
-var s_IntegerList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_IntegerList_member})
-var sLocale = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLocale, Members: &mLocale, Type: smithy.ShapeTypeStructure, Ext: &eLocale})
-var sLocale_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_CountryParameters, Type: smithy.ShapeTypeString, Ext: &eLocale_Country})
-var sLocale_Subdivision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdivision", ID: &i_CountryParameters, Type: smithy.ShapeTypeString, Ext: &eLocale_Subdivision})
-var s_LocaleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocaleList, Members: &m_LocaleList, Type: smithy.ShapeTypeList, Ext: &e_LocaleList})
-var s_LocaleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLocale, Members: &mLocale, Type: smithy.ShapeTypeStructure, Ext: &e_LocaleList_member})
-var s_Long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &e_Long})
-var sNotificationSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationSpecification, Members: &mNotificationSpecification, Type: smithy.ShapeTypeStructure, Ext: &eNotificationSpecification})
-var sNotificationSpecification_Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destination", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNotificationSpecification_Destination})
-var sNotificationSpecification_Transport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Transport", ID: &iNotificationTransport, Members: &mNotificationTransport, Type: smithy.ShapeTypeEnum, Ext: &eNotificationSpecification_Transport})
-var sNotificationSpecification_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNotificationSpecification_Version})
-var sNotificationSpecification_EventTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventTypes", ID: &i_EventTypeList, Members: &m_EventTypeList, Type: smithy.ShapeTypeList, Ext: &eNotificationSpecification_EventTypes})
-var sNotificationTransport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationTransport, Members: &mNotificationTransport, Type: smithy.ShapeTypeEnum, Ext: &eNotificationTransport})
-var sNotificationTransport_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotificationTransport_Email})
-var sNotificationTransport_SQS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SQS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotificationTransport_SQS})
-var sNotificationTransport_SNS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SNS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotificationTransport_SNS})
-var sNotifyWorkersFailureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotifyWorkersFailureCode, Members: &mNotifyWorkersFailureCode, Type: smithy.ShapeTypeEnum, Ext: &eNotifyWorkersFailureCode})
-var sNotifyWorkersFailureCode_SoftFailure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SoftFailure", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotifyWorkersFailureCode_SoftFailure})
-var sNotifyWorkersFailureCode_HardFailure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HardFailure", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNotifyWorkersFailureCode_HardFailure})
-var sNotifyWorkersFailureStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotifyWorkersFailureStatus, Members: &mNotifyWorkersFailureStatus, Type: smithy.ShapeTypeStructure, Ext: &eNotifyWorkersFailureStatus})
-var sNotifyWorkersFailureStatus_NotifyWorkersFailureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotifyWorkersFailureCode", ID: &iNotifyWorkersFailureCode, Members: &mNotifyWorkersFailureCode, Type: smithy.ShapeTypeEnum, Ext: &eNotifyWorkersFailureStatus_NotifyWorkersFailureCode})
-var sNotifyWorkersFailureStatus_NotifyWorkersFailureMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotifyWorkersFailureMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNotifyWorkersFailureStatus_NotifyWorkersFailureMessage})
-var sNotifyWorkersFailureStatus_WorkerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerId", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &eNotifyWorkersFailureStatus_WorkerId})
-var s_NotifyWorkersFailureStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotifyWorkersFailureStatusList, Members: &m_NotifyWorkersFailureStatusList, Type: smithy.ShapeTypeList, Ext: &e_NotifyWorkersFailureStatusList})
-var s_NotifyWorkersFailureStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotifyWorkersFailureStatus, Members: &mNotifyWorkersFailureStatus, Type: smithy.ShapeTypeStructure, Ext: &e_NotifyWorkersFailureStatusList_member})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var sParameterMapEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameterMapEntry, Members: &mParameterMapEntry, Type: smithy.ShapeTypeStructure, Ext: &eParameterMapEntry})
-var sParameterMapEntry_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eParameterMapEntry_Key})
-var sParameterMapEntry_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eParameterMapEntry_Values})
-var s_ParameterMapEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterMapEntryList, Members: &m_ParameterMapEntryList, Type: smithy.ShapeTypeList, Ext: &e_ParameterMapEntryList})
-var s_ParameterMapEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iParameterMapEntry, Members: &mParameterMapEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ParameterMapEntryList_member})
-var sPolicyParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyParameter, Members: &mPolicyParameter, Type: smithy.ShapeTypeStructure, Ext: &ePolicyParameter})
-var sPolicyParameter_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePolicyParameter_Key})
-var sPolicyParameter_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &ePolicyParameter_Values})
-var sPolicyParameter_MapEntries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapEntries", ID: &i_ParameterMapEntryList, Members: &m_ParameterMapEntryList, Type: smithy.ShapeTypeList, Ext: &ePolicyParameter_MapEntries})
-var s_PolicyParameterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyParameterList, Members: &m_PolicyParameterList, Type: smithy.ShapeTypeList, Ext: &e_PolicyParameterList})
-var s_PolicyParameterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyParameter, Members: &mPolicyParameter, Type: smithy.ShapeTypeStructure, Ext: &e_PolicyParameterList_member})
-var sQualification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQualification, Members: &mQualification, Type: smithy.ShapeTypeStructure, Ext: &eQualification})
-var sQualification_QualificationTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eQualification_QualificationTypeId})
-var sQualification_WorkerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerId", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &eQualification_WorkerId})
-var sQualification_GrantTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eQualification_GrantTime})
-var sQualification_IntegerValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntegerValue", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eQualification_IntegerValue})
-var sQualification_LocaleValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocaleValue", ID: &iLocale, Members: &mLocale, Type: smithy.ShapeTypeStructure, Ext: &eQualification_LocaleValue})
-var sQualification_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iQualificationStatus, Members: &mQualificationStatus, Type: smithy.ShapeTypeEnum, Ext: &eQualification_Status})
-var s_QualificationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QualificationList, Members: &m_QualificationList, Type: smithy.ShapeTypeList, Ext: &e_QualificationList})
-var s_QualificationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQualification, Members: &mQualification, Type: smithy.ShapeTypeStructure, Ext: &e_QualificationList_member})
-var sQualificationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQualificationRequest, Members: &mQualificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eQualificationRequest})
-var sQualificationRequest_QualificationRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationRequestId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQualificationRequest_QualificationRequestId})
-var sQualificationRequest_QualificationTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eQualificationRequest_QualificationTypeId})
-var sQualificationRequest_WorkerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerId", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &eQualificationRequest_WorkerId})
-var sQualificationRequest_Test = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Test", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQualificationRequest_Test})
-var sQualificationRequest_Answer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Answer", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQualificationRequest_Answer})
-var sQualificationRequest_SubmitTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmitTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eQualificationRequest_SubmitTime})
-var s_QualificationRequestList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QualificationRequestList, Members: &m_QualificationRequestList, Type: smithy.ShapeTypeList, Ext: &e_QualificationRequestList})
-var s_QualificationRequestList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQualificationRequest, Members: &mQualificationRequest, Type: smithy.ShapeTypeStructure, Ext: &e_QualificationRequestList_member})
-var sQualificationRequirement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQualificationRequirement, Members: &mQualificationRequirement, Type: smithy.ShapeTypeStructure, Ext: &eQualificationRequirement})
-var sQualificationRequirement_QualificationTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQualificationRequirement_QualificationTypeId})
-var sQualificationRequirement_Comparator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Comparator", ID: &iComparator, Members: &mComparator, Type: smithy.ShapeTypeEnum, Ext: &eQualificationRequirement_Comparator})
-var sQualificationRequirement_IntegerValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntegerValues", ID: &i_IntegerList, Members: &m_IntegerList, Type: smithy.ShapeTypeList, Ext: &eQualificationRequirement_IntegerValues})
-var sQualificationRequirement_LocaleValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocaleValues", ID: &i_LocaleList, Members: &m_LocaleList, Type: smithy.ShapeTypeList, Ext: &eQualificationRequirement_LocaleValues})
-var sQualificationRequirement_RequiredToPreview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequiredToPreview", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eQualificationRequirement_RequiredToPreview})
-var sQualificationRequirement_ActionsGuarded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionsGuarded", ID: &iHITAccessActions, Members: &mHITAccessActions, Type: smithy.ShapeTypeEnum, Ext: &eQualificationRequirement_ActionsGuarded})
-var s_QualificationRequirementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QualificationRequirementList, Members: &m_QualificationRequirementList, Type: smithy.ShapeTypeList, Ext: &e_QualificationRequirementList})
-var s_QualificationRequirementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQualificationRequirement, Members: &mQualificationRequirement, Type: smithy.ShapeTypeStructure, Ext: &e_QualificationRequirementList_member})
-var sQualificationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQualificationStatus, Members: &mQualificationStatus, Type: smithy.ShapeTypeEnum, Ext: &eQualificationStatus})
-var sQualificationStatus_Granted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Granted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQualificationStatus_Granted})
-var sQualificationStatus_Revoked = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revoked", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQualificationStatus_Revoked})
-var sQualificationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQualificationType, Members: &mQualificationType, Type: smithy.ShapeTypeStructure, Ext: &eQualificationType})
-var sQualificationType_QualificationTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eQualificationType_QualificationTypeId})
-var sQualificationType_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eQualificationType_CreationTime})
-var sQualificationType_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQualificationType_Name})
-var sQualificationType_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQualificationType_Description})
-var sQualificationType_Keywords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Keywords", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQualificationType_Keywords})
-var sQualificationType_QualificationTypeStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeStatus", ID: &iQualificationTypeStatus, Members: &mQualificationTypeStatus, Type: smithy.ShapeTypeEnum, Ext: &eQualificationType_QualificationTypeStatus})
-var sQualificationType_Test = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Test", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQualificationType_Test})
-var sQualificationType_TestDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TestDurationInSeconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQualificationType_TestDurationInSeconds})
-var sQualificationType_AnswerKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnswerKey", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQualificationType_AnswerKey})
-var sQualificationType_RetryDelayInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryDelayInSeconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eQualificationType_RetryDelayInSeconds})
-var sQualificationType_IsRequestable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsRequestable", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eQualificationType_IsRequestable})
-var sQualificationType_AutoGranted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoGranted", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eQualificationType_AutoGranted})
-var sQualificationType_AutoGrantedValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoGrantedValue", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eQualificationType_AutoGrantedValue})
-var s_QualificationTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QualificationTypeList, Members: &m_QualificationTypeList, Type: smithy.ShapeTypeList, Ext: &e_QualificationTypeList})
-var s_QualificationTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQualificationType, Members: &mQualificationType, Type: smithy.ShapeTypeStructure, Ext: &e_QualificationTypeList_member})
-var sQualificationTypeStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQualificationTypeStatus, Members: &mQualificationTypeStatus, Type: smithy.ShapeTypeEnum, Ext: &eQualificationTypeStatus})
-var sQualificationTypeStatus_Active = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Active", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQualificationTypeStatus_Active})
-var sQualificationTypeStatus_Inactive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Inactive", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQualificationTypeStatus_Inactive})
-var sRequestError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestError, Members: &mRequestError, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eRequestError})
-var sRequestError_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eRequestError_Message})
-var sRequestError_TurkErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TurkErrorCode", ID: &i_TurkErrorCode, Type: smithy.ShapeTypeString, Ext: &eRequestError_TurkErrorCode})
-var s_ResultSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResultSize, Type: smithy.ShapeTypeInteger, Ext: &e_ResultSize})
-var sReviewableHITStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReviewableHITStatus, Members: &mReviewableHITStatus, Type: smithy.ShapeTypeEnum, Ext: &eReviewableHITStatus})
-var sReviewableHITStatus_Reviewable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reviewable", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReviewableHITStatus_Reviewable})
-var sReviewableHITStatus_Reviewing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reviewing", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReviewableHITStatus_Reviewing})
-var sReviewActionDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReviewActionDetail, Members: &mReviewActionDetail, Type: smithy.ShapeTypeStructure, Ext: &eReviewActionDetail})
-var sReviewActionDetail_ActionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eReviewActionDetail_ActionId})
-var sReviewActionDetail_ActionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReviewActionDetail_ActionName})
-var sReviewActionDetail_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eReviewActionDetail_TargetId})
-var sReviewActionDetail_TargetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReviewActionDetail_TargetType})
-var sReviewActionDetail_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iReviewActionStatus, Members: &mReviewActionStatus, Type: smithy.ShapeTypeEnum, Ext: &eReviewActionDetail_Status})
-var sReviewActionDetail_CompleteTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompleteTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eReviewActionDetail_CompleteTime})
-var sReviewActionDetail_Result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Result", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReviewActionDetail_Result})
-var sReviewActionDetail_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReviewActionDetail_ErrorCode})
-var s_ReviewActionDetailList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReviewActionDetailList, Members: &m_ReviewActionDetailList, Type: smithy.ShapeTypeList, Ext: &e_ReviewActionDetailList})
-var s_ReviewActionDetailList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReviewActionDetail, Members: &mReviewActionDetail, Type: smithy.ShapeTypeStructure, Ext: &e_ReviewActionDetailList_member})
-var sReviewActionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReviewActionStatus, Members: &mReviewActionStatus, Type: smithy.ShapeTypeEnum, Ext: &eReviewActionStatus})
-var sReviewActionStatus_Intended = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Intended", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReviewActionStatus_Intended})
-var sReviewActionStatus_Succeeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Succeeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReviewActionStatus_Succeeded})
-var sReviewActionStatus_Failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReviewActionStatus_Failed})
-var sReviewActionStatus_Cancelled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cancelled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReviewActionStatus_Cancelled})
-var sReviewPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReviewPolicy, Members: &mReviewPolicy, Type: smithy.ShapeTypeStructure, Ext: &eReviewPolicy})
-var sReviewPolicy_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReviewPolicy_PolicyName})
-var sReviewPolicy_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &i_PolicyParameterList, Members: &m_PolicyParameterList, Type: smithy.ShapeTypeList, Ext: &eReviewPolicy_Parameters})
-var sReviewPolicyLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReviewPolicyLevel, Members: &mReviewPolicyLevel, Type: smithy.ShapeTypeEnum, Ext: &eReviewPolicyLevel})
-var sReviewPolicyLevel_Assignment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Assignment", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReviewPolicyLevel_Assignment})
-var sReviewPolicyLevel_HIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReviewPolicyLevel_HIT})
-var s_ReviewPolicyLevelList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReviewPolicyLevelList, Members: &m_ReviewPolicyLevelList, Type: smithy.ShapeTypeList, Ext: &e_ReviewPolicyLevelList})
-var s_ReviewPolicyLevelList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReviewPolicyLevel, Members: &mReviewPolicyLevel, Type: smithy.ShapeTypeEnum, Ext: &e_ReviewPolicyLevelList_member})
-var sReviewReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReviewReport, Members: &mReviewReport, Type: smithy.ShapeTypeStructure, Ext: &eReviewReport})
-var sReviewReport_ReviewResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReviewResults", ID: &i_ReviewResultDetailList, Members: &m_ReviewResultDetailList, Type: smithy.ShapeTypeList, Ext: &eReviewReport_ReviewResults})
-var sReviewReport_ReviewActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReviewActions", ID: &i_ReviewActionDetailList, Members: &m_ReviewActionDetailList, Type: smithy.ShapeTypeList, Ext: &eReviewReport_ReviewActions})
-var sReviewResultDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReviewResultDetail, Members: &mReviewResultDetail, Type: smithy.ShapeTypeStructure, Ext: &eReviewResultDetail})
-var sReviewResultDetail_ActionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eReviewResultDetail_ActionId})
-var sReviewResultDetail_SubjectId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubjectId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eReviewResultDetail_SubjectId})
-var sReviewResultDetail_SubjectType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubjectType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReviewResultDetail_SubjectType})
-var sReviewResultDetail_QuestionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuestionId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eReviewResultDetail_QuestionId})
-var sReviewResultDetail_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReviewResultDetail_Key})
-var sReviewResultDetail_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReviewResultDetail_Value})
-var s_ReviewResultDetailList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReviewResultDetailList, Members: &m_ReviewResultDetailList, Type: smithy.ShapeTypeList, Ext: &e_ReviewResultDetailList})
-var s_ReviewResultDetailList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReviewResultDetail, Members: &mReviewResultDetail, Type: smithy.ShapeTypeStructure, Ext: &e_ReviewResultDetailList_member})
-var sServiceFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceFault, Members: &mServiceFault, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eServiceFault})
-var sServiceFault_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eServiceFault_Message})
-var sServiceFault_TurkErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TurkErrorCode", ID: &i_TurkErrorCode, Type: smithy.ShapeTypeString, Ext: &eServiceFault_TurkErrorCode})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_TurkErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TurkErrorCode, Type: smithy.ShapeTypeString, Ext: &e_TurkErrorCode})
-var sWorkerBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkerBlock, Members: &mWorkerBlock, Type: smithy.ShapeTypeStructure, Ext: &eWorkerBlock})
-var sWorkerBlock_WorkerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerId", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &eWorkerBlock_WorkerId})
-var sWorkerBlock_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eWorkerBlock_Reason})
-var s_WorkerBlockList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkerBlockList, Members: &m_WorkerBlockList, Type: smithy.ShapeTypeList, Ext: &e_WorkerBlockList})
-var s_WorkerBlockList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWorkerBlock, Members: &mWorkerBlock, Type: smithy.ShapeTypeStructure, Ext: &e_WorkerBlockList_member})
-var sAcceptQualificationRequestRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptQualificationRequestRequest, Members: &mAcceptQualificationRequestRequest, Type: smithy.ShapeTypeStructure, Ext: &eAcceptQualificationRequestRequest})
-var sAcceptQualificationRequestRequest_QualificationRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationRequestId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAcceptQualificationRequestRequest_QualificationRequestId})
-var sAcceptQualificationRequestRequest_IntegerValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntegerValue", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eAcceptQualificationRequestRequest_IntegerValue})
-var sAcceptQualificationRequestResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptQualificationRequestResponse, Type: smithy.ShapeTypeStructure, Ext: &eAcceptQualificationRequestResponse})
-var sApproveAssignmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApproveAssignmentRequest, Members: &mApproveAssignmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eApproveAssignmentRequest})
-var sApproveAssignmentRequest_AssignmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eApproveAssignmentRequest_AssignmentId})
-var sApproveAssignmentRequest_RequesterFeedback = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterFeedback", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eApproveAssignmentRequest_RequesterFeedback})
-var sApproveAssignmentRequest_OverrideRejection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OverrideRejection", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eApproveAssignmentRequest_OverrideRejection})
-var sApproveAssignmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApproveAssignmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eApproveAssignmentResponse})
-var sAssociateQualificationWithWorkerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateQualificationWithWorkerRequest, Members: &mAssociateQualificationWithWorkerRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateQualificationWithWorkerRequest})
-var sAssociateQualificationWithWorkerRequest_QualificationTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eAssociateQualificationWithWorkerRequest_QualificationTypeId})
-var sAssociateQualificationWithWorkerRequest_WorkerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerId", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &eAssociateQualificationWithWorkerRequest_WorkerId})
-var sAssociateQualificationWithWorkerRequest_IntegerValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntegerValue", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eAssociateQualificationWithWorkerRequest_IntegerValue})
-var sAssociateQualificationWithWorkerRequest_SendNotification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendNotification", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eAssociateQualificationWithWorkerRequest_SendNotification})
-var sAssociateQualificationWithWorkerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateQualificationWithWorkerResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateQualificationWithWorkerResponse})
-var sCreateAdditionalAssignmentsForHITRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAdditionalAssignmentsForHITRequest, Members: &mCreateAdditionalAssignmentsForHITRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAdditionalAssignmentsForHITRequest})
-var sCreateAdditionalAssignmentsForHITRequest_HITId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateAdditionalAssignmentsForHITRequest_HITId})
-var sCreateAdditionalAssignmentsForHITRequest_NumberOfAdditionalAssignments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfAdditionalAssignments", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eCreateAdditionalAssignmentsForHITRequest_NumberOfAdditionalAssignments})
-var sCreateAdditionalAssignmentsForHITRequest_UniqueRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UniqueRequestToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateAdditionalAssignmentsForHITRequest_UniqueRequestToken})
-var sCreateAdditionalAssignmentsForHITResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAdditionalAssignmentsForHITResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAdditionalAssignmentsForHITResponse})
-var sCreateHITRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHITRequest, Members: &mCreateHITRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateHITRequest})
-var sCreateHITRequest_MaxAssignments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxAssignments", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eCreateHITRequest_MaxAssignments})
-var sCreateHITRequest_AutoApprovalDelayInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoApprovalDelayInSeconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eCreateHITRequest_AutoApprovalDelayInSeconds})
-var sCreateHITRequest_LifetimeInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LifetimeInSeconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eCreateHITRequest_LifetimeInSeconds})
-var sCreateHITRequest_AssignmentDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentDurationInSeconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eCreateHITRequest_AssignmentDurationInSeconds})
-var sCreateHITRequest_Reward = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reward", ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &eCreateHITRequest_Reward})
-var sCreateHITRequest_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateHITRequest_Title})
-var sCreateHITRequest_Keywords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Keywords", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateHITRequest_Keywords})
-var sCreateHITRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateHITRequest_Description})
-var sCreateHITRequest_Question = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Question", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateHITRequest_Question})
-var sCreateHITRequest_RequesterAnnotation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterAnnotation", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateHITRequest_RequesterAnnotation})
-var sCreateHITRequest_QualificationRequirements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationRequirements", ID: &i_QualificationRequirementList, Members: &m_QualificationRequirementList, Type: smithy.ShapeTypeList, Ext: &eCreateHITRequest_QualificationRequirements})
-var sCreateHITRequest_UniqueRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UniqueRequestToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateHITRequest_UniqueRequestToken})
-var sCreateHITRequest_AssignmentReviewPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentReviewPolicy", ID: &iReviewPolicy, Members: &mReviewPolicy, Type: smithy.ShapeTypeStructure, Ext: &eCreateHITRequest_AssignmentReviewPolicy})
-var sCreateHITRequest_HITReviewPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITReviewPolicy", ID: &iReviewPolicy, Members: &mReviewPolicy, Type: smithy.ShapeTypeStructure, Ext: &eCreateHITRequest_HITReviewPolicy})
-var sCreateHITRequest_HITLayoutId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITLayoutId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateHITRequest_HITLayoutId})
-var sCreateHITRequest_HITLayoutParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITLayoutParameters", ID: &i_HITLayoutParameterList, Members: &m_HITLayoutParameterList, Type: smithy.ShapeTypeList, Ext: &eCreateHITRequest_HITLayoutParameters})
-var sCreateHITResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHITResponse, Members: &mCreateHITResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateHITResponse})
-var sCreateHITResponse_HIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIT", ID: &iHIT, Members: &mHIT, Type: smithy.ShapeTypeStructure, Ext: &eCreateHITResponse_HIT})
-var sCreateHITTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHITTypeRequest, Members: &mCreateHITTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateHITTypeRequest})
-var sCreateHITTypeRequest_AutoApprovalDelayInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoApprovalDelayInSeconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eCreateHITTypeRequest_AutoApprovalDelayInSeconds})
-var sCreateHITTypeRequest_AssignmentDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentDurationInSeconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eCreateHITTypeRequest_AssignmentDurationInSeconds})
-var sCreateHITTypeRequest_Reward = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reward", ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &eCreateHITTypeRequest_Reward})
-var sCreateHITTypeRequest_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateHITTypeRequest_Title})
-var sCreateHITTypeRequest_Keywords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Keywords", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateHITTypeRequest_Keywords})
-var sCreateHITTypeRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateHITTypeRequest_Description})
-var sCreateHITTypeRequest_QualificationRequirements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationRequirements", ID: &i_QualificationRequirementList, Members: &m_QualificationRequirementList, Type: smithy.ShapeTypeList, Ext: &eCreateHITTypeRequest_QualificationRequirements})
-var sCreateHITTypeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHITTypeResponse, Members: &mCreateHITTypeResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateHITTypeResponse})
-var sCreateHITTypeResponse_HITTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateHITTypeResponse_HITTypeId})
-var sCreateHITWithHITTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHITWithHITTypeRequest, Members: &mCreateHITWithHITTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateHITWithHITTypeRequest})
-var sCreateHITWithHITTypeRequest_HITTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateHITWithHITTypeRequest_HITTypeId})
-var sCreateHITWithHITTypeRequest_MaxAssignments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxAssignments", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eCreateHITWithHITTypeRequest_MaxAssignments})
-var sCreateHITWithHITTypeRequest_LifetimeInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LifetimeInSeconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eCreateHITWithHITTypeRequest_LifetimeInSeconds})
-var sCreateHITWithHITTypeRequest_Question = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Question", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateHITWithHITTypeRequest_Question})
-var sCreateHITWithHITTypeRequest_RequesterAnnotation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterAnnotation", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateHITWithHITTypeRequest_RequesterAnnotation})
-var sCreateHITWithHITTypeRequest_UniqueRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UniqueRequestToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateHITWithHITTypeRequest_UniqueRequestToken})
-var sCreateHITWithHITTypeRequest_AssignmentReviewPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentReviewPolicy", ID: &iReviewPolicy, Members: &mReviewPolicy, Type: smithy.ShapeTypeStructure, Ext: &eCreateHITWithHITTypeRequest_AssignmentReviewPolicy})
-var sCreateHITWithHITTypeRequest_HITReviewPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITReviewPolicy", ID: &iReviewPolicy, Members: &mReviewPolicy, Type: smithy.ShapeTypeStructure, Ext: &eCreateHITWithHITTypeRequest_HITReviewPolicy})
-var sCreateHITWithHITTypeRequest_HITLayoutId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITLayoutId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateHITWithHITTypeRequest_HITLayoutId})
-var sCreateHITWithHITTypeRequest_HITLayoutParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITLayoutParameters", ID: &i_HITLayoutParameterList, Members: &m_HITLayoutParameterList, Type: smithy.ShapeTypeList, Ext: &eCreateHITWithHITTypeRequest_HITLayoutParameters})
-var sCreateHITWithHITTypeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHITWithHITTypeResponse, Members: &mCreateHITWithHITTypeResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateHITWithHITTypeResponse})
-var sCreateHITWithHITTypeResponse_HIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIT", ID: &iHIT, Members: &mHIT, Type: smithy.ShapeTypeStructure, Ext: &eCreateHITWithHITTypeResponse_HIT})
-var sCreateQualificationTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateQualificationTypeRequest, Members: &mCreateQualificationTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateQualificationTypeRequest})
-var sCreateQualificationTypeRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateQualificationTypeRequest_Name})
-var sCreateQualificationTypeRequest_Keywords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Keywords", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateQualificationTypeRequest_Keywords})
-var sCreateQualificationTypeRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateQualificationTypeRequest_Description})
-var sCreateQualificationTypeRequest_QualificationTypeStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeStatus", ID: &iQualificationTypeStatus, Members: &mQualificationTypeStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateQualificationTypeRequest_QualificationTypeStatus})
-var sCreateQualificationTypeRequest_RetryDelayInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryDelayInSeconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eCreateQualificationTypeRequest_RetryDelayInSeconds})
-var sCreateQualificationTypeRequest_Test = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Test", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateQualificationTypeRequest_Test})
-var sCreateQualificationTypeRequest_AnswerKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnswerKey", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateQualificationTypeRequest_AnswerKey})
-var sCreateQualificationTypeRequest_TestDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TestDurationInSeconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eCreateQualificationTypeRequest_TestDurationInSeconds})
-var sCreateQualificationTypeRequest_AutoGranted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoGranted", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateQualificationTypeRequest_AutoGranted})
-var sCreateQualificationTypeRequest_AutoGrantedValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoGrantedValue", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eCreateQualificationTypeRequest_AutoGrantedValue})
-var sCreateQualificationTypeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateQualificationTypeResponse, Members: &mCreateQualificationTypeResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateQualificationTypeResponse})
-var sCreateQualificationTypeResponse_QualificationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationType", ID: &iQualificationType, Members: &mQualificationType, Type: smithy.ShapeTypeStructure, Ext: &eCreateQualificationTypeResponse_QualificationType})
-var sCreateWorkerBlockRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkerBlockRequest, Members: &mCreateWorkerBlockRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkerBlockRequest})
-var sCreateWorkerBlockRequest_WorkerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerId", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &eCreateWorkerBlockRequest_WorkerId})
-var sCreateWorkerBlockRequest_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateWorkerBlockRequest_Reason})
-var sCreateWorkerBlockResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkerBlockResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkerBlockResponse})
-var sDeleteHITRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteHITRequest, Members: &mDeleteHITRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteHITRequest})
-var sDeleteHITRequest_HITId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDeleteHITRequest_HITId})
-var sDeleteHITResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteHITResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteHITResponse})
-var sDeleteQualificationTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteQualificationTypeRequest, Members: &mDeleteQualificationTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteQualificationTypeRequest})
-var sDeleteQualificationTypeRequest_QualificationTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDeleteQualificationTypeRequest_QualificationTypeId})
-var sDeleteQualificationTypeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteQualificationTypeResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteQualificationTypeResponse})
-var sDeleteWorkerBlockRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkerBlockRequest, Members: &mDeleteWorkerBlockRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkerBlockRequest})
-var sDeleteWorkerBlockRequest_WorkerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerId", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkerBlockRequest_WorkerId})
-var sDeleteWorkerBlockRequest_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkerBlockRequest_Reason})
-var sDeleteWorkerBlockResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkerBlockResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkerBlockResponse})
-var sDisassociateQualificationFromWorkerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateQualificationFromWorkerRequest, Members: &mDisassociateQualificationFromWorkerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateQualificationFromWorkerRequest})
-var sDisassociateQualificationFromWorkerRequest_WorkerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerId", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &eDisassociateQualificationFromWorkerRequest_WorkerId})
-var sDisassociateQualificationFromWorkerRequest_QualificationTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDisassociateQualificationFromWorkerRequest_QualificationTypeId})
-var sDisassociateQualificationFromWorkerRequest_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDisassociateQualificationFromWorkerRequest_Reason})
-var sDisassociateQualificationFromWorkerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateQualificationFromWorkerResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateQualificationFromWorkerResponse})
-var sGetAccountBalanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountBalanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountBalanceRequest})
-var sGetAccountBalanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountBalanceResponse, Members: &mGetAccountBalanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountBalanceResponse})
-var sGetAccountBalanceResponse_AvailableBalance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailableBalance", ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &eGetAccountBalanceResponse_AvailableBalance})
-var sGetAccountBalanceResponse_OnHoldBalance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OnHoldBalance", ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &eGetAccountBalanceResponse_OnHoldBalance})
-var sGetAssignmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAssignmentRequest, Members: &mGetAssignmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAssignmentRequest})
-var sGetAssignmentRequest_AssignmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetAssignmentRequest_AssignmentId})
-var sGetAssignmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAssignmentResponse, Members: &mGetAssignmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAssignmentResponse})
-var sGetAssignmentResponse_Assignment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Assignment", ID: &iAssignment, Members: &mAssignment, Type: smithy.ShapeTypeStructure, Ext: &eGetAssignmentResponse_Assignment})
-var sGetAssignmentResponse_HIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIT", ID: &iHIT, Members: &mHIT, Type: smithy.ShapeTypeStructure, Ext: &eGetAssignmentResponse_HIT})
-var sGetFileUploadURLRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFileUploadURLRequest, Members: &mGetFileUploadURLRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFileUploadURLRequest})
-var sGetFileUploadURLRequest_AssignmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetFileUploadURLRequest_AssignmentId})
-var sGetFileUploadURLRequest_QuestionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuestionIdentifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetFileUploadURLRequest_QuestionIdentifier})
-var sGetFileUploadURLResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFileUploadURLResponse, Members: &mGetFileUploadURLResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFileUploadURLResponse})
-var sGetFileUploadURLResponse_FileUploadURL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileUploadURL", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetFileUploadURLResponse_FileUploadURL})
-var sGetHITRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHITRequest, Members: &mGetHITRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetHITRequest})
-var sGetHITRequest_HITId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetHITRequest_HITId})
-var sGetHITResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHITResponse, Members: &mGetHITResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetHITResponse})
-var sGetHITResponse_HIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIT", ID: &iHIT, Members: &mHIT, Type: smithy.ShapeTypeStructure, Ext: &eGetHITResponse_HIT})
-var sGetQualificationScoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQualificationScoreRequest, Members: &mGetQualificationScoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetQualificationScoreRequest})
-var sGetQualificationScoreRequest_QualificationTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetQualificationScoreRequest_QualificationTypeId})
-var sGetQualificationScoreRequest_WorkerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerId", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &eGetQualificationScoreRequest_WorkerId})
-var sGetQualificationScoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQualificationScoreResponse, Members: &mGetQualificationScoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetQualificationScoreResponse})
-var sGetQualificationScoreResponse_Qualification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Qualification", ID: &iQualification, Members: &mQualification, Type: smithy.ShapeTypeStructure, Ext: &eGetQualificationScoreResponse_Qualification})
-var sGetQualificationTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQualificationTypeRequest, Members: &mGetQualificationTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetQualificationTypeRequest})
-var sGetQualificationTypeRequest_QualificationTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetQualificationTypeRequest_QualificationTypeId})
-var sGetQualificationTypeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQualificationTypeResponse, Members: &mGetQualificationTypeResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetQualificationTypeResponse})
-var sGetQualificationTypeResponse_QualificationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationType", ID: &iQualificationType, Members: &mQualificationType, Type: smithy.ShapeTypeStructure, Ext: &eGetQualificationTypeResponse_QualificationType})
-var sListAssignmentsForHITRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssignmentsForHITRequest, Members: &mListAssignmentsForHITRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAssignmentsForHITRequest})
-var sListAssignmentsForHITRequest_HITId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eListAssignmentsForHITRequest_HITId})
-var sListAssignmentsForHITRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAssignmentsForHITRequest_NextToken})
-var sListAssignmentsForHITRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultSize, Type: smithy.ShapeTypeInteger, Ext: &eListAssignmentsForHITRequest_MaxResults})
-var sListAssignmentsForHITRequest_AssignmentStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentStatuses", ID: &i_AssignmentStatusList, Members: &m_AssignmentStatusList, Type: smithy.ShapeTypeList, Ext: &eListAssignmentsForHITRequest_AssignmentStatuses})
-var sListAssignmentsForHITResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssignmentsForHITResponse, Members: &mListAssignmentsForHITResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAssignmentsForHITResponse})
-var sListAssignmentsForHITResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAssignmentsForHITResponse_NextToken})
-var sListAssignmentsForHITResponse_NumResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumResults", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eListAssignmentsForHITResponse_NumResults})
-var sListAssignmentsForHITResponse_Assignments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Assignments", ID: &i_AssignmentList, Members: &m_AssignmentList, Type: smithy.ShapeTypeList, Ext: &eListAssignmentsForHITResponse_Assignments})
-var sListBonusPaymentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBonusPaymentsRequest, Members: &mListBonusPaymentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListBonusPaymentsRequest})
-var sListBonusPaymentsRequest_HITId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eListBonusPaymentsRequest_HITId})
-var sListBonusPaymentsRequest_AssignmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eListBonusPaymentsRequest_AssignmentId})
-var sListBonusPaymentsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListBonusPaymentsRequest_NextToken})
-var sListBonusPaymentsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultSize, Type: smithy.ShapeTypeInteger, Ext: &eListBonusPaymentsRequest_MaxResults})
-var sListBonusPaymentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBonusPaymentsResponse, Members: &mListBonusPaymentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListBonusPaymentsResponse})
-var sListBonusPaymentsResponse_NumResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumResults", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eListBonusPaymentsResponse_NumResults})
-var sListBonusPaymentsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListBonusPaymentsResponse_NextToken})
-var sListBonusPaymentsResponse_BonusPayments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BonusPayments", ID: &i_BonusPaymentList, Members: &m_BonusPaymentList, Type: smithy.ShapeTypeList, Ext: &eListBonusPaymentsResponse_BonusPayments})
-var sListHITsForQualificationTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHITsForQualificationTypeRequest, Members: &mListHITsForQualificationTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &eListHITsForQualificationTypeRequest})
-var sListHITsForQualificationTypeRequest_QualificationTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eListHITsForQualificationTypeRequest_QualificationTypeId})
-var sListHITsForQualificationTypeRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListHITsForQualificationTypeRequest_NextToken})
-var sListHITsForQualificationTypeRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultSize, Type: smithy.ShapeTypeInteger, Ext: &eListHITsForQualificationTypeRequest_MaxResults})
-var sListHITsForQualificationTypeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHITsForQualificationTypeResponse, Members: &mListHITsForQualificationTypeResponse, Type: smithy.ShapeTypeStructure, Ext: &eListHITsForQualificationTypeResponse})
-var sListHITsForQualificationTypeResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListHITsForQualificationTypeResponse_NextToken})
-var sListHITsForQualificationTypeResponse_NumResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumResults", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eListHITsForQualificationTypeResponse_NumResults})
-var sListHITsForQualificationTypeResponse_HITs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITs", ID: &i_HITList, Members: &m_HITList, Type: smithy.ShapeTypeList, Ext: &eListHITsForQualificationTypeResponse_HITs})
-var sListHITsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHITsRequest, Members: &mListHITsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListHITsRequest})
-var sListHITsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListHITsRequest_NextToken})
-var sListHITsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultSize, Type: smithy.ShapeTypeInteger, Ext: &eListHITsRequest_MaxResults})
-var sListHITsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHITsResponse, Members: &mListHITsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListHITsResponse})
-var sListHITsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListHITsResponse_NextToken})
-var sListHITsResponse_NumResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumResults", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eListHITsResponse_NumResults})
-var sListHITsResponse_HITs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITs", ID: &i_HITList, Members: &m_HITList, Type: smithy.ShapeTypeList, Ext: &eListHITsResponse_HITs})
-var sListQualificationRequestsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQualificationRequestsRequest, Members: &mListQualificationRequestsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListQualificationRequestsRequest})
-var sListQualificationRequestsRequest_QualificationTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eListQualificationRequestsRequest_QualificationTypeId})
-var sListQualificationRequestsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListQualificationRequestsRequest_NextToken})
-var sListQualificationRequestsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultSize, Type: smithy.ShapeTypeInteger, Ext: &eListQualificationRequestsRequest_MaxResults})
-var sListQualificationRequestsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQualificationRequestsResponse, Members: &mListQualificationRequestsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListQualificationRequestsResponse})
-var sListQualificationRequestsResponse_NumResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumResults", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eListQualificationRequestsResponse_NumResults})
-var sListQualificationRequestsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListQualificationRequestsResponse_NextToken})
-var sListQualificationRequestsResponse_QualificationRequests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationRequests", ID: &i_QualificationRequestList, Members: &m_QualificationRequestList, Type: smithy.ShapeTypeList, Ext: &eListQualificationRequestsResponse_QualificationRequests})
-var sListQualificationTypesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQualificationTypesRequest, Members: &mListQualificationTypesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListQualificationTypesRequest})
-var sListQualificationTypesRequest_Query = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Query", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListQualificationTypesRequest_Query})
-var sListQualificationTypesRequest_MustBeRequestable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MustBeRequestable", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eListQualificationTypesRequest_MustBeRequestable})
-var sListQualificationTypesRequest_MustBeOwnedByCaller = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MustBeOwnedByCaller", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eListQualificationTypesRequest_MustBeOwnedByCaller})
-var sListQualificationTypesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListQualificationTypesRequest_NextToken})
-var sListQualificationTypesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultSize, Type: smithy.ShapeTypeInteger, Ext: &eListQualificationTypesRequest_MaxResults})
-var sListQualificationTypesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQualificationTypesResponse, Members: &mListQualificationTypesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListQualificationTypesResponse})
-var sListQualificationTypesResponse_NumResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumResults", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eListQualificationTypesResponse_NumResults})
-var sListQualificationTypesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListQualificationTypesResponse_NextToken})
-var sListQualificationTypesResponse_QualificationTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypes", ID: &i_QualificationTypeList, Members: &m_QualificationTypeList, Type: smithy.ShapeTypeList, Ext: &eListQualificationTypesResponse_QualificationTypes})
-var sListReviewableHITsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReviewableHITsRequest, Members: &mListReviewableHITsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListReviewableHITsRequest})
-var sListReviewableHITsRequest_HITTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eListReviewableHITsRequest_HITTypeId})
-var sListReviewableHITsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iReviewableHITStatus, Members: &mReviewableHITStatus, Type: smithy.ShapeTypeEnum, Ext: &eListReviewableHITsRequest_Status})
-var sListReviewableHITsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListReviewableHITsRequest_NextToken})
-var sListReviewableHITsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultSize, Type: smithy.ShapeTypeInteger, Ext: &eListReviewableHITsRequest_MaxResults})
-var sListReviewableHITsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReviewableHITsResponse, Members: &mListReviewableHITsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListReviewableHITsResponse})
-var sListReviewableHITsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListReviewableHITsResponse_NextToken})
-var sListReviewableHITsResponse_NumResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumResults", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eListReviewableHITsResponse_NumResults})
-var sListReviewableHITsResponse_HITs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITs", ID: &i_HITList, Members: &m_HITList, Type: smithy.ShapeTypeList, Ext: &eListReviewableHITsResponse_HITs})
-var sListReviewPolicyResultsForHITRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReviewPolicyResultsForHITRequest, Members: &mListReviewPolicyResultsForHITRequest, Type: smithy.ShapeTypeStructure, Ext: &eListReviewPolicyResultsForHITRequest})
-var sListReviewPolicyResultsForHITRequest_HITId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eListReviewPolicyResultsForHITRequest_HITId})
-var sListReviewPolicyResultsForHITRequest_PolicyLevels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyLevels", ID: &i_ReviewPolicyLevelList, Members: &m_ReviewPolicyLevelList, Type: smithy.ShapeTypeList, Ext: &eListReviewPolicyResultsForHITRequest_PolicyLevels})
-var sListReviewPolicyResultsForHITRequest_RetrieveActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrieveActions", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eListReviewPolicyResultsForHITRequest_RetrieveActions})
-var sListReviewPolicyResultsForHITRequest_RetrieveResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrieveResults", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eListReviewPolicyResultsForHITRequest_RetrieveResults})
-var sListReviewPolicyResultsForHITRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListReviewPolicyResultsForHITRequest_NextToken})
-var sListReviewPolicyResultsForHITRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultSize, Type: smithy.ShapeTypeInteger, Ext: &eListReviewPolicyResultsForHITRequest_MaxResults})
-var sListReviewPolicyResultsForHITResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReviewPolicyResultsForHITResponse, Members: &mListReviewPolicyResultsForHITResponse, Type: smithy.ShapeTypeStructure, Ext: &eListReviewPolicyResultsForHITResponse})
-var sListReviewPolicyResultsForHITResponse_HITId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eListReviewPolicyResultsForHITResponse_HITId})
-var sListReviewPolicyResultsForHITResponse_AssignmentReviewPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentReviewPolicy", ID: &iReviewPolicy, Members: &mReviewPolicy, Type: smithy.ShapeTypeStructure, Ext: &eListReviewPolicyResultsForHITResponse_AssignmentReviewPolicy})
-var sListReviewPolicyResultsForHITResponse_HITReviewPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITReviewPolicy", ID: &iReviewPolicy, Members: &mReviewPolicy, Type: smithy.ShapeTypeStructure, Ext: &eListReviewPolicyResultsForHITResponse_HITReviewPolicy})
-var sListReviewPolicyResultsForHITResponse_AssignmentReviewReport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentReviewReport", ID: &iReviewReport, Members: &mReviewReport, Type: smithy.ShapeTypeStructure, Ext: &eListReviewPolicyResultsForHITResponse_AssignmentReviewReport})
-var sListReviewPolicyResultsForHITResponse_HITReviewReport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITReviewReport", ID: &iReviewReport, Members: &mReviewReport, Type: smithy.ShapeTypeStructure, Ext: &eListReviewPolicyResultsForHITResponse_HITReviewReport})
-var sListReviewPolicyResultsForHITResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListReviewPolicyResultsForHITResponse_NextToken})
-var sListWorkerBlocksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkerBlocksRequest, Members: &mListWorkerBlocksRequest, Type: smithy.ShapeTypeStructure, Ext: &eListWorkerBlocksRequest})
-var sListWorkerBlocksRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListWorkerBlocksRequest_NextToken})
-var sListWorkerBlocksRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultSize, Type: smithy.ShapeTypeInteger, Ext: &eListWorkerBlocksRequest_MaxResults})
-var sListWorkerBlocksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkerBlocksResponse, Members: &mListWorkerBlocksResponse, Type: smithy.ShapeTypeStructure, Ext: &eListWorkerBlocksResponse})
-var sListWorkerBlocksResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListWorkerBlocksResponse_NextToken})
-var sListWorkerBlocksResponse_NumResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumResults", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eListWorkerBlocksResponse_NumResults})
-var sListWorkerBlocksResponse_WorkerBlocks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerBlocks", ID: &i_WorkerBlockList, Members: &m_WorkerBlockList, Type: smithy.ShapeTypeList, Ext: &eListWorkerBlocksResponse_WorkerBlocks})
-var sListWorkersWithQualificationTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkersWithQualificationTypeRequest, Members: &mListWorkersWithQualificationTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &eListWorkersWithQualificationTypeRequest})
-var sListWorkersWithQualificationTypeRequest_QualificationTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eListWorkersWithQualificationTypeRequest_QualificationTypeId})
-var sListWorkersWithQualificationTypeRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iQualificationStatus, Members: &mQualificationStatus, Type: smithy.ShapeTypeEnum, Ext: &eListWorkersWithQualificationTypeRequest_Status})
-var sListWorkersWithQualificationTypeRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListWorkersWithQualificationTypeRequest_NextToken})
-var sListWorkersWithQualificationTypeRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ResultSize, Type: smithy.ShapeTypeInteger, Ext: &eListWorkersWithQualificationTypeRequest_MaxResults})
-var sListWorkersWithQualificationTypeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkersWithQualificationTypeResponse, Members: &mListWorkersWithQualificationTypeResponse, Type: smithy.ShapeTypeStructure, Ext: &eListWorkersWithQualificationTypeResponse})
-var sListWorkersWithQualificationTypeResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListWorkersWithQualificationTypeResponse_NextToken})
-var sListWorkersWithQualificationTypeResponse_NumResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumResults", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eListWorkersWithQualificationTypeResponse_NumResults})
-var sListWorkersWithQualificationTypeResponse_Qualifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Qualifications", ID: &i_QualificationList, Members: &m_QualificationList, Type: smithy.ShapeTypeList, Ext: &eListWorkersWithQualificationTypeResponse_Qualifications})
-var sNotifyWorkersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotifyWorkersRequest, Members: &mNotifyWorkersRequest, Type: smithy.ShapeTypeStructure, Ext: &eNotifyWorkersRequest})
-var sNotifyWorkersRequest_Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subject", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNotifyWorkersRequest_Subject})
-var sNotifyWorkersRequest_MessageText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageText", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNotifyWorkersRequest_MessageText})
-var sNotifyWorkersRequest_WorkerIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerIds", ID: &i_CustomerIdList, Members: &m_CustomerIdList, Type: smithy.ShapeTypeList, Ext: &eNotifyWorkersRequest_WorkerIds})
-var sNotifyWorkersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotifyWorkersResponse, Members: &mNotifyWorkersResponse, Type: smithy.ShapeTypeStructure, Ext: &eNotifyWorkersResponse})
-var sNotifyWorkersResponse_NotifyWorkersFailureStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotifyWorkersFailureStatuses", ID: &i_NotifyWorkersFailureStatusList, Members: &m_NotifyWorkersFailureStatusList, Type: smithy.ShapeTypeList, Ext: &eNotifyWorkersResponse_NotifyWorkersFailureStatuses})
-var sRejectAssignmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectAssignmentRequest, Members: &mRejectAssignmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eRejectAssignmentRequest})
-var sRejectAssignmentRequest_AssignmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eRejectAssignmentRequest_AssignmentId})
-var sRejectAssignmentRequest_RequesterFeedback = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterFeedback", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eRejectAssignmentRequest_RequesterFeedback})
-var sRejectAssignmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectAssignmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eRejectAssignmentResponse})
-var sRejectQualificationRequestRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectQualificationRequestRequest, Members: &mRejectQualificationRequestRequest, Type: smithy.ShapeTypeStructure, Ext: &eRejectQualificationRequestRequest})
-var sRejectQualificationRequestRequest_QualificationRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationRequestId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eRejectQualificationRequestRequest_QualificationRequestId})
-var sRejectQualificationRequestRequest_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eRejectQualificationRequestRequest_Reason})
-var sRejectQualificationRequestResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectQualificationRequestResponse, Type: smithy.ShapeTypeStructure, Ext: &eRejectQualificationRequestResponse})
-var sSendBonusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendBonusRequest, Members: &mSendBonusRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendBonusRequest})
-var sSendBonusRequest_WorkerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkerId", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &eSendBonusRequest_WorkerId})
-var sSendBonusRequest_BonusAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BonusAmount", ID: &i_CurrencyAmount, Type: smithy.ShapeTypeString, Ext: &eSendBonusRequest_BonusAmount})
-var sSendBonusRequest_AssignmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eSendBonusRequest_AssignmentId})
-var sSendBonusRequest_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSendBonusRequest_Reason})
-var sSendBonusRequest_UniqueRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UniqueRequestToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eSendBonusRequest_UniqueRequestToken})
-var sSendBonusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendBonusResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendBonusResponse})
-var sSendTestEventNotificationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendTestEventNotificationRequest, Members: &mSendTestEventNotificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendTestEventNotificationRequest})
-var sSendTestEventNotificationRequest_Notification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Notification", ID: &iNotificationSpecification, Members: &mNotificationSpecification, Type: smithy.ShapeTypeStructure, Ext: &eSendTestEventNotificationRequest_Notification})
-var sSendTestEventNotificationRequest_TestEventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TestEventType", ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &eSendTestEventNotificationRequest_TestEventType})
-var sSendTestEventNotificationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendTestEventNotificationResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendTestEventNotificationResponse})
-var sUpdateExpirationForHITRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateExpirationForHITRequest, Members: &mUpdateExpirationForHITRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateExpirationForHITRequest})
-var sUpdateExpirationForHITRequest_HITId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eUpdateExpirationForHITRequest_HITId})
-var sUpdateExpirationForHITRequest_ExpireAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpireAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateExpirationForHITRequest_ExpireAt})
-var sUpdateExpirationForHITResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateExpirationForHITResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateExpirationForHITResponse})
-var sUpdateHITReviewStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateHITReviewStatusRequest, Members: &mUpdateHITReviewStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateHITReviewStatusRequest})
-var sUpdateHITReviewStatusRequest_HITId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eUpdateHITReviewStatusRequest_HITId})
-var sUpdateHITReviewStatusRequest_Revert = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revert", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateHITReviewStatusRequest_Revert})
-var sUpdateHITReviewStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateHITReviewStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateHITReviewStatusResponse})
-var sUpdateHITTypeOfHITRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateHITTypeOfHITRequest, Members: &mUpdateHITTypeOfHITRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateHITTypeOfHITRequest})
-var sUpdateHITTypeOfHITRequest_HITId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eUpdateHITTypeOfHITRequest_HITId})
-var sUpdateHITTypeOfHITRequest_HITTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eUpdateHITTypeOfHITRequest_HITTypeId})
-var sUpdateHITTypeOfHITResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateHITTypeOfHITResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateHITTypeOfHITResponse})
-var sUpdateNotificationSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotificationSettingsRequest, Members: &mUpdateNotificationSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotificationSettingsRequest})
-var sUpdateNotificationSettingsRequest_HITTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HITTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eUpdateNotificationSettingsRequest_HITTypeId})
-var sUpdateNotificationSettingsRequest_Notification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Notification", ID: &iNotificationSpecification, Members: &mNotificationSpecification, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotificationSettingsRequest_Notification})
-var sUpdateNotificationSettingsRequest_Active = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Active", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateNotificationSettingsRequest_Active})
-var sUpdateNotificationSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotificationSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotificationSettingsResponse})
-var sUpdateQualificationTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQualificationTypeRequest, Members: &mUpdateQualificationTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQualificationTypeRequest})
-var sUpdateQualificationTypeRequest_QualificationTypeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eUpdateQualificationTypeRequest_QualificationTypeId})
-var sUpdateQualificationTypeRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateQualificationTypeRequest_Description})
-var sUpdateQualificationTypeRequest_QualificationTypeStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationTypeStatus", ID: &iQualificationTypeStatus, Members: &mQualificationTypeStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateQualificationTypeRequest_QualificationTypeStatus})
-var sUpdateQualificationTypeRequest_Test = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Test", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateQualificationTypeRequest_Test})
-var sUpdateQualificationTypeRequest_AnswerKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnswerKey", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateQualificationTypeRequest_AnswerKey})
-var sUpdateQualificationTypeRequest_TestDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TestDurationInSeconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eUpdateQualificationTypeRequest_TestDurationInSeconds})
-var sUpdateQualificationTypeRequest_RetryDelayInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryDelayInSeconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eUpdateQualificationTypeRequest_RetryDelayInSeconds})
-var sUpdateQualificationTypeRequest_AutoGranted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoGranted", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateQualificationTypeRequest_AutoGranted})
-var sUpdateQualificationTypeRequest_AutoGrantedValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoGrantedValue", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eUpdateQualificationTypeRequest_AutoGrantedValue})
-var sUpdateQualificationTypeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQualificationTypeResponse, Members: &mUpdateQualificationTypeResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQualificationTypeResponse})
-var sUpdateQualificationTypeResponse_QualificationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QualificationType", ID: &iQualificationType, Members: &mQualificationType, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQualificationTypeResponse_QualificationType})
-
-var AcceptQualificationRequest = &sAcceptQualificationRequest
-
-var ApproveAssignment = &sApproveAssignment
-
-var AssociateQualificationWithWorker = &sAssociateQualificationWithWorker
-
-var CreateAdditionalAssignmentsForHIT = &sCreateAdditionalAssignmentsForHIT
-
-var CreateHIT = &sCreateHIT
-
-var CreateHITType = &sCreateHITType
-
-var CreateHITWithHITType = &sCreateHITWithHITType
-
-var CreateQualificationType = &sCreateQualificationType
-
-var CreateWorkerBlock = &sCreateWorkerBlock
-
-var DeleteHIT = &sDeleteHIT
-
-var DeleteQualificationType = &sDeleteQualificationType
-
-var DeleteWorkerBlock = &sDeleteWorkerBlock
-
-var DisassociateQualificationFromWorker = &sDisassociateQualificationFromWorker
-
-var GetAccountBalance = &sGetAccountBalance
-
-var GetAssignment = &sGetAssignment
-
-var GetFileUploadURL = &sGetFileUploadURL
-
-var GetHIT = &sGetHIT
-
-var GetQualificationScore = &sGetQualificationScore
-
-var GetQualificationType = &sGetQualificationType
-
-var ListAssignmentsForHIT = &sListAssignmentsForHIT
-
-var ListBonusPayments = &sListBonusPayments
-
-var ListHITs = &sListHITs
-
-var ListHITsForQualificationType = &sListHITsForQualificationType
-
-var ListQualificationRequests = &sListQualificationRequests
-
-var ListQualificationTypes = &sListQualificationTypes
-
-var ListReviewableHITs = &sListReviewableHITs
-
-var ListReviewPolicyResultsForHIT = &sListReviewPolicyResultsForHIT
-
-var ListWorkerBlocks = &sListWorkerBlocks
-
-var ListWorkersWithQualificationType = &sListWorkersWithQualificationType
-
-var NotifyWorkers = &sNotifyWorkers
-
-var RejectAssignment = &sRejectAssignment
-
-var RejectQualificationRequest = &sRejectQualificationRequest
-
-var SendBonus = &sSendBonus
-
-var SendTestEventNotification = &sSendTestEventNotification
-
-var UpdateExpirationForHIT = &sUpdateExpirationForHIT
-
-var UpdateHITReviewStatus = &sUpdateHITReviewStatus
-
-var UpdateHITTypeOfHIT = &sUpdateHITTypeOfHIT
-
-var UpdateNotificationSettings = &sUpdateNotificationSettings
-
-var UpdateQualificationType = &sUpdateQualificationType
-
-var _MTurkRequesterServiceV20170117 = &s_MTurkRequesterServiceV20170117
-
-var Assignment = &sAssignment
-var Assignment_AssignmentId = &sAssignment_AssignmentId
-var Assignment_WorkerId = &sAssignment_WorkerId
-var Assignment_HITId = &sAssignment_HITId
-var Assignment_AssignmentStatus = &sAssignment_AssignmentStatus
-var Assignment_AutoApprovalTime = &sAssignment_AutoApprovalTime
-var Assignment_AcceptTime = &sAssignment_AcceptTime
-var Assignment_SubmitTime = &sAssignment_SubmitTime
-var Assignment_ApprovalTime = &sAssignment_ApprovalTime
-var Assignment_RejectionTime = &sAssignment_RejectionTime
-var Assignment_Deadline = &sAssignment_Deadline
-var Assignment_Answer = &sAssignment_Answer
-var Assignment_RequesterFeedback = &sAssignment_RequesterFeedback
-
-var _AssignmentList = &s_AssignmentList
-var _AssignmentList_member = &s_AssignmentList_member
-
-var AssignmentStatus = &sAssignmentStatus
-var AssignmentStatus_Submitted = &sAssignmentStatus_Submitted
-var AssignmentStatus_Approved = &sAssignmentStatus_Approved
-var AssignmentStatus_Rejected = &sAssignmentStatus_Rejected
-
-var _AssignmentStatusList = &s_AssignmentStatusList
-var _AssignmentStatusList_member = &s_AssignmentStatusList_member
-
-var BonusPayment = &sBonusPayment
-var BonusPayment_WorkerId = &sBonusPayment_WorkerId
-var BonusPayment_BonusAmount = &sBonusPayment_BonusAmount
-var BonusPayment_AssignmentId = &sBonusPayment_AssignmentId
-var BonusPayment_Reason = &sBonusPayment_Reason
-var BonusPayment_GrantTime = &sBonusPayment_GrantTime
-
-var _BonusPaymentList = &s_BonusPaymentList
-var _BonusPaymentList_member = &s_BonusPaymentList_member
-
-var _Boolean = &s_Boolean
-
-var Comparator = &sComparator
-var Comparator_LessThan = &sComparator_LessThan
-var Comparator_LessThanOrEqualTo = &sComparator_LessThanOrEqualTo
-var Comparator_GreaterThan = &sComparator_GreaterThan
-var Comparator_GreaterThanOrEqualTo = &sComparator_GreaterThanOrEqualTo
-var Comparator_EqualTo = &sComparator_EqualTo
-var Comparator_NotEqualTo = &sComparator_NotEqualTo
-var Comparator_Exists = &sComparator_Exists
-var Comparator_DoesNotExist = &sComparator_DoesNotExist
-var Comparator_In = &sComparator_In
-var Comparator_NotIn = &sComparator_NotIn
-
-var _CountryParameters = &s_CountryParameters
-
-var _CurrencyAmount = &s_CurrencyAmount
-
-var _CustomerId = &s_CustomerId
-
-var _CustomerIdList = &s_CustomerIdList
-var _CustomerIdList_member = &s_CustomerIdList_member
-
-var _EntityId = &s_EntityId
-
-var EventType = &sEventType
-var EventType_AssignmentAccepted = &sEventType_AssignmentAccepted
-var EventType_AssignmentAbandoned = &sEventType_AssignmentAbandoned
-var EventType_AssignmentReturned = &sEventType_AssignmentReturned
-var EventType_AssignmentSubmitted = &sEventType_AssignmentSubmitted
-var EventType_AssignmentRejected = &sEventType_AssignmentRejected
-var EventType_AssignmentApproved = &sEventType_AssignmentApproved
-var EventType_HITCreated = &sEventType_HITCreated
-var EventType_HITExpired = &sEventType_HITExpired
-var EventType_HITReviewable = &sEventType_HITReviewable
-var EventType_HITExtended = &sEventType_HITExtended
-var EventType_HITDisposed = &sEventType_HITDisposed
-var EventType_Ping = &sEventType_Ping
-
-var _EventTypeList = &s_EventTypeList
-var _EventTypeList_member = &s_EventTypeList_member
-
-var _ExceptionMessage = &s_ExceptionMessage
-
-var HIT = &sHIT
-var HIT_HITId = &sHIT_HITId
-var HIT_HITTypeId = &sHIT_HITTypeId
-var HIT_HITGroupId = &sHIT_HITGroupId
-var HIT_HITLayoutId = &sHIT_HITLayoutId
-var HIT_CreationTime = &sHIT_CreationTime
-var HIT_Title = &sHIT_Title
-var HIT_Description = &sHIT_Description
-var HIT_Question = &sHIT_Question
-var HIT_Keywords = &sHIT_Keywords
-var HIT_HITStatus = &sHIT_HITStatus
-var HIT_MaxAssignments = &sHIT_MaxAssignments
-var HIT_Reward = &sHIT_Reward
-var HIT_AutoApprovalDelayInSeconds = &sHIT_AutoApprovalDelayInSeconds
-var HIT_Expiration = &sHIT_Expiration
-var HIT_AssignmentDurationInSeconds = &sHIT_AssignmentDurationInSeconds
-var HIT_RequesterAnnotation = &sHIT_RequesterAnnotation
-var HIT_QualificationRequirements = &sHIT_QualificationRequirements
-var HIT_HITReviewStatus = &sHIT_HITReviewStatus
-var HIT_NumberOfAssignmentsPending = &sHIT_NumberOfAssignmentsPending
-var HIT_NumberOfAssignmentsAvailable = &sHIT_NumberOfAssignmentsAvailable
-var HIT_NumberOfAssignmentsCompleted = &sHIT_NumberOfAssignmentsCompleted
-
-var HITAccessActions = &sHITAccessActions
-var HITAccessActions_Accept = &sHITAccessActions_Accept
-var HITAccessActions_PreviewAndAccept = &sHITAccessActions_PreviewAndAccept
-var HITAccessActions_DiscoverPreviewAndAccept = &sHITAccessActions_DiscoverPreviewAndAccept
-
-var HITLayoutParameter = &sHITLayoutParameter
-var HITLayoutParameter_Name = &sHITLayoutParameter_Name
-var HITLayoutParameter_Value = &sHITLayoutParameter_Value
-
-var _HITLayoutParameterList = &s_HITLayoutParameterList
-var _HITLayoutParameterList_member = &s_HITLayoutParameterList_member
-
-var _HITList = &s_HITList
-var _HITList_member = &s_HITList_member
-
-var HITReviewStatus = &sHITReviewStatus
-var HITReviewStatus_NotReviewed = &sHITReviewStatus_NotReviewed
-var HITReviewStatus_MarkedForReview = &sHITReviewStatus_MarkedForReview
-var HITReviewStatus_ReviewedAppropriate = &sHITReviewStatus_ReviewedAppropriate
-var HITReviewStatus_ReviewedInappropriate = &sHITReviewStatus_ReviewedInappropriate
-
-var HITStatus = &sHITStatus
-var HITStatus_Assignable = &sHITStatus_Assignable
-var HITStatus_Unassignable = &sHITStatus_Unassignable
-var HITStatus_Reviewable = &sHITStatus_Reviewable
-var HITStatus_Reviewing = &sHITStatus_Reviewing
-var HITStatus_Disposed = &sHITStatus_Disposed
-
-var _IdempotencyToken = &s_IdempotencyToken
-
-var _Integer = &s_Integer
-
-var _IntegerList = &s_IntegerList
-var _IntegerList_member = &s_IntegerList_member
-
-var Locale = &sLocale
-var Locale_Country = &sLocale_Country
-var Locale_Subdivision = &sLocale_Subdivision
-
-var _LocaleList = &s_LocaleList
-var _LocaleList_member = &s_LocaleList_member
-
-var _Long = &s_Long
-
-var NotificationSpecification = &sNotificationSpecification
-var NotificationSpecification_Destination = &sNotificationSpecification_Destination
-var NotificationSpecification_Transport = &sNotificationSpecification_Transport
-var NotificationSpecification_Version = &sNotificationSpecification_Version
-var NotificationSpecification_EventTypes = &sNotificationSpecification_EventTypes
-
-var NotificationTransport = &sNotificationTransport
-var NotificationTransport_Email = &sNotificationTransport_Email
-var NotificationTransport_SQS = &sNotificationTransport_SQS
-var NotificationTransport_SNS = &sNotificationTransport_SNS
-
-var NotifyWorkersFailureCode = &sNotifyWorkersFailureCode
-var NotifyWorkersFailureCode_SoftFailure = &sNotifyWorkersFailureCode_SoftFailure
-var NotifyWorkersFailureCode_HardFailure = &sNotifyWorkersFailureCode_HardFailure
-
-var NotifyWorkersFailureStatus = &sNotifyWorkersFailureStatus
-var NotifyWorkersFailureStatus_NotifyWorkersFailureCode = &sNotifyWorkersFailureStatus_NotifyWorkersFailureCode
-var NotifyWorkersFailureStatus_NotifyWorkersFailureMessage = &sNotifyWorkersFailureStatus_NotifyWorkersFailureMessage
-var NotifyWorkersFailureStatus_WorkerId = &sNotifyWorkersFailureStatus_WorkerId
-
-var _NotifyWorkersFailureStatusList = &s_NotifyWorkersFailureStatusList
-var _NotifyWorkersFailureStatusList_member = &s_NotifyWorkersFailureStatusList_member
-
-var _PaginationToken = &s_PaginationToken
-
-var ParameterMapEntry = &sParameterMapEntry
-var ParameterMapEntry_Key = &sParameterMapEntry_Key
-var ParameterMapEntry_Values = &sParameterMapEntry_Values
-
-var _ParameterMapEntryList = &s_ParameterMapEntryList
-var _ParameterMapEntryList_member = &s_ParameterMapEntryList_member
-
-var PolicyParameter = &sPolicyParameter
-var PolicyParameter_Key = &sPolicyParameter_Key
-var PolicyParameter_Values = &sPolicyParameter_Values
-var PolicyParameter_MapEntries = &sPolicyParameter_MapEntries
-
-var _PolicyParameterList = &s_PolicyParameterList
-var _PolicyParameterList_member = &s_PolicyParameterList_member
-
-var Qualification = &sQualification
-var Qualification_QualificationTypeId = &sQualification_QualificationTypeId
-var Qualification_WorkerId = &sQualification_WorkerId
-var Qualification_GrantTime = &sQualification_GrantTime
-var Qualification_IntegerValue = &sQualification_IntegerValue
-var Qualification_LocaleValue = &sQualification_LocaleValue
-var Qualification_Status = &sQualification_Status
-
-var _QualificationList = &s_QualificationList
-var _QualificationList_member = &s_QualificationList_member
-
-var QualificationRequest = &sQualificationRequest
-var QualificationRequest_QualificationRequestId = &sQualificationRequest_QualificationRequestId
-var QualificationRequest_QualificationTypeId = &sQualificationRequest_QualificationTypeId
-var QualificationRequest_WorkerId = &sQualificationRequest_WorkerId
-var QualificationRequest_Test = &sQualificationRequest_Test
-var QualificationRequest_Answer = &sQualificationRequest_Answer
-var QualificationRequest_SubmitTime = &sQualificationRequest_SubmitTime
-
-var _QualificationRequestList = &s_QualificationRequestList
-var _QualificationRequestList_member = &s_QualificationRequestList_member
-
-var QualificationRequirement = &sQualificationRequirement
-var QualificationRequirement_QualificationTypeId = &sQualificationRequirement_QualificationTypeId
-var QualificationRequirement_Comparator = &sQualificationRequirement_Comparator
-var QualificationRequirement_IntegerValues = &sQualificationRequirement_IntegerValues
-var QualificationRequirement_LocaleValues = &sQualificationRequirement_LocaleValues
-var QualificationRequirement_RequiredToPreview = &sQualificationRequirement_RequiredToPreview
-var QualificationRequirement_ActionsGuarded = &sQualificationRequirement_ActionsGuarded
-
-var _QualificationRequirementList = &s_QualificationRequirementList
-var _QualificationRequirementList_member = &s_QualificationRequirementList_member
-
-var QualificationStatus = &sQualificationStatus
-var QualificationStatus_Granted = &sQualificationStatus_Granted
-var QualificationStatus_Revoked = &sQualificationStatus_Revoked
-
-var QualificationType = &sQualificationType
-var QualificationType_QualificationTypeId = &sQualificationType_QualificationTypeId
-var QualificationType_CreationTime = &sQualificationType_CreationTime
-var QualificationType_Name = &sQualificationType_Name
-var QualificationType_Description = &sQualificationType_Description
-var QualificationType_Keywords = &sQualificationType_Keywords
-var QualificationType_QualificationTypeStatus = &sQualificationType_QualificationTypeStatus
-var QualificationType_Test = &sQualificationType_Test
-var QualificationType_TestDurationInSeconds = &sQualificationType_TestDurationInSeconds
-var QualificationType_AnswerKey = &sQualificationType_AnswerKey
-var QualificationType_RetryDelayInSeconds = &sQualificationType_RetryDelayInSeconds
-var QualificationType_IsRequestable = &sQualificationType_IsRequestable
-var QualificationType_AutoGranted = &sQualificationType_AutoGranted
-var QualificationType_AutoGrantedValue = &sQualificationType_AutoGrantedValue
-
-var _QualificationTypeList = &s_QualificationTypeList
-var _QualificationTypeList_member = &s_QualificationTypeList_member
-
-var QualificationTypeStatus = &sQualificationTypeStatus
-var QualificationTypeStatus_Active = &sQualificationTypeStatus_Active
-var QualificationTypeStatus_Inactive = &sQualificationTypeStatus_Inactive
-
-var RequestError = &sRequestError
-var RequestError_Message = &sRequestError_Message
-var RequestError_TurkErrorCode = &sRequestError_TurkErrorCode
-
-var _ResultSize = &s_ResultSize
-
-var ReviewableHITStatus = &sReviewableHITStatus
-var ReviewableHITStatus_Reviewable = &sReviewableHITStatus_Reviewable
-var ReviewableHITStatus_Reviewing = &sReviewableHITStatus_Reviewing
-
-var ReviewActionDetail = &sReviewActionDetail
-var ReviewActionDetail_ActionId = &sReviewActionDetail_ActionId
-var ReviewActionDetail_ActionName = &sReviewActionDetail_ActionName
-var ReviewActionDetail_TargetId = &sReviewActionDetail_TargetId
-var ReviewActionDetail_TargetType = &sReviewActionDetail_TargetType
-var ReviewActionDetail_Status = &sReviewActionDetail_Status
-var ReviewActionDetail_CompleteTime = &sReviewActionDetail_CompleteTime
-var ReviewActionDetail_Result = &sReviewActionDetail_Result
-var ReviewActionDetail_ErrorCode = &sReviewActionDetail_ErrorCode
-
-var _ReviewActionDetailList = &s_ReviewActionDetailList
-var _ReviewActionDetailList_member = &s_ReviewActionDetailList_member
-
-var ReviewActionStatus = &sReviewActionStatus
-var ReviewActionStatus_Intended = &sReviewActionStatus_Intended
-var ReviewActionStatus_Succeeded = &sReviewActionStatus_Succeeded
-var ReviewActionStatus_Failed = &sReviewActionStatus_Failed
-var ReviewActionStatus_Cancelled = &sReviewActionStatus_Cancelled
-
-var ReviewPolicy = &sReviewPolicy
-var ReviewPolicy_PolicyName = &sReviewPolicy_PolicyName
-var ReviewPolicy_Parameters = &sReviewPolicy_Parameters
-
-var ReviewPolicyLevel = &sReviewPolicyLevel
-var ReviewPolicyLevel_Assignment = &sReviewPolicyLevel_Assignment
-var ReviewPolicyLevel_HIT = &sReviewPolicyLevel_HIT
-
-var _ReviewPolicyLevelList = &s_ReviewPolicyLevelList
-var _ReviewPolicyLevelList_member = &s_ReviewPolicyLevelList_member
-
-var ReviewReport = &sReviewReport
-var ReviewReport_ReviewResults = &sReviewReport_ReviewResults
-var ReviewReport_ReviewActions = &sReviewReport_ReviewActions
-
-var ReviewResultDetail = &sReviewResultDetail
-var ReviewResultDetail_ActionId = &sReviewResultDetail_ActionId
-var ReviewResultDetail_SubjectId = &sReviewResultDetail_SubjectId
-var ReviewResultDetail_SubjectType = &sReviewResultDetail_SubjectType
-var ReviewResultDetail_QuestionId = &sReviewResultDetail_QuestionId
-var ReviewResultDetail_Key = &sReviewResultDetail_Key
-var ReviewResultDetail_Value = &sReviewResultDetail_Value
-
-var _ReviewResultDetailList = &s_ReviewResultDetailList
-var _ReviewResultDetailList_member = &s_ReviewResultDetailList_member
-
-var ServiceFault = &sServiceFault
-var ServiceFault_Message = &sServiceFault_Message
-var ServiceFault_TurkErrorCode = &sServiceFault_TurkErrorCode
-
-var _String = &s_String
-
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
-
-var _Timestamp = &s_Timestamp
-
-var _TurkErrorCode = &s_TurkErrorCode
-
-var WorkerBlock = &sWorkerBlock
-var WorkerBlock_WorkerId = &sWorkerBlock_WorkerId
-var WorkerBlock_Reason = &sWorkerBlock_Reason
-
-var _WorkerBlockList = &s_WorkerBlockList
-var _WorkerBlockList_member = &s_WorkerBlockList_member
-
-var AcceptQualificationRequestRequest = &sAcceptQualificationRequestRequest
-var AcceptQualificationRequestRequest_QualificationRequestId = &sAcceptQualificationRequestRequest_QualificationRequestId
-var AcceptQualificationRequestRequest_IntegerValue = &sAcceptQualificationRequestRequest_IntegerValue
-
-var AcceptQualificationRequestResponse = &sAcceptQualificationRequestResponse
-
-var ApproveAssignmentRequest = &sApproveAssignmentRequest
-var ApproveAssignmentRequest_AssignmentId = &sApproveAssignmentRequest_AssignmentId
-var ApproveAssignmentRequest_RequesterFeedback = &sApproveAssignmentRequest_RequesterFeedback
-var ApproveAssignmentRequest_OverrideRejection = &sApproveAssignmentRequest_OverrideRejection
-
-var ApproveAssignmentResponse = &sApproveAssignmentResponse
-
-var AssociateQualificationWithWorkerRequest = &sAssociateQualificationWithWorkerRequest
-var AssociateQualificationWithWorkerRequest_QualificationTypeId = &sAssociateQualificationWithWorkerRequest_QualificationTypeId
-var AssociateQualificationWithWorkerRequest_WorkerId = &sAssociateQualificationWithWorkerRequest_WorkerId
-var AssociateQualificationWithWorkerRequest_IntegerValue = &sAssociateQualificationWithWorkerRequest_IntegerValue
-var AssociateQualificationWithWorkerRequest_SendNotification = &sAssociateQualificationWithWorkerRequest_SendNotification
-
-var AssociateQualificationWithWorkerResponse = &sAssociateQualificationWithWorkerResponse
-
-var CreateAdditionalAssignmentsForHITRequest = &sCreateAdditionalAssignmentsForHITRequest
-var CreateAdditionalAssignmentsForHITRequest_HITId = &sCreateAdditionalAssignmentsForHITRequest_HITId
-var CreateAdditionalAssignmentsForHITRequest_NumberOfAdditionalAssignments = &sCreateAdditionalAssignmentsForHITRequest_NumberOfAdditionalAssignments
-var CreateAdditionalAssignmentsForHITRequest_UniqueRequestToken = &sCreateAdditionalAssignmentsForHITRequest_UniqueRequestToken
-
-var CreateAdditionalAssignmentsForHITResponse = &sCreateAdditionalAssignmentsForHITResponse
-
-var CreateHITRequest = &sCreateHITRequest
-var CreateHITRequest_MaxAssignments = &sCreateHITRequest_MaxAssignments
-var CreateHITRequest_AutoApprovalDelayInSeconds = &sCreateHITRequest_AutoApprovalDelayInSeconds
-var CreateHITRequest_LifetimeInSeconds = &sCreateHITRequest_LifetimeInSeconds
-var CreateHITRequest_AssignmentDurationInSeconds = &sCreateHITRequest_AssignmentDurationInSeconds
-var CreateHITRequest_Reward = &sCreateHITRequest_Reward
-var CreateHITRequest_Title = &sCreateHITRequest_Title
-var CreateHITRequest_Keywords = &sCreateHITRequest_Keywords
-var CreateHITRequest_Description = &sCreateHITRequest_Description
-var CreateHITRequest_Question = &sCreateHITRequest_Question
-var CreateHITRequest_RequesterAnnotation = &sCreateHITRequest_RequesterAnnotation
-var CreateHITRequest_QualificationRequirements = &sCreateHITRequest_QualificationRequirements
-var CreateHITRequest_UniqueRequestToken = &sCreateHITRequest_UniqueRequestToken
-var CreateHITRequest_AssignmentReviewPolicy = &sCreateHITRequest_AssignmentReviewPolicy
-var CreateHITRequest_HITReviewPolicy = &sCreateHITRequest_HITReviewPolicy
-var CreateHITRequest_HITLayoutId = &sCreateHITRequest_HITLayoutId
-var CreateHITRequest_HITLayoutParameters = &sCreateHITRequest_HITLayoutParameters
-
-var CreateHITResponse = &sCreateHITResponse
-var CreateHITResponse_HIT = &sCreateHITResponse_HIT
-
-var CreateHITTypeRequest = &sCreateHITTypeRequest
-var CreateHITTypeRequest_AutoApprovalDelayInSeconds = &sCreateHITTypeRequest_AutoApprovalDelayInSeconds
-var CreateHITTypeRequest_AssignmentDurationInSeconds = &sCreateHITTypeRequest_AssignmentDurationInSeconds
-var CreateHITTypeRequest_Reward = &sCreateHITTypeRequest_Reward
-var CreateHITTypeRequest_Title = &sCreateHITTypeRequest_Title
-var CreateHITTypeRequest_Keywords = &sCreateHITTypeRequest_Keywords
-var CreateHITTypeRequest_Description = &sCreateHITTypeRequest_Description
-var CreateHITTypeRequest_QualificationRequirements = &sCreateHITTypeRequest_QualificationRequirements
-
-var CreateHITTypeResponse = &sCreateHITTypeResponse
-var CreateHITTypeResponse_HITTypeId = &sCreateHITTypeResponse_HITTypeId
-
-var CreateHITWithHITTypeRequest = &sCreateHITWithHITTypeRequest
-var CreateHITWithHITTypeRequest_HITTypeId = &sCreateHITWithHITTypeRequest_HITTypeId
-var CreateHITWithHITTypeRequest_MaxAssignments = &sCreateHITWithHITTypeRequest_MaxAssignments
-var CreateHITWithHITTypeRequest_LifetimeInSeconds = &sCreateHITWithHITTypeRequest_LifetimeInSeconds
-var CreateHITWithHITTypeRequest_Question = &sCreateHITWithHITTypeRequest_Question
-var CreateHITWithHITTypeRequest_RequesterAnnotation = &sCreateHITWithHITTypeRequest_RequesterAnnotation
-var CreateHITWithHITTypeRequest_UniqueRequestToken = &sCreateHITWithHITTypeRequest_UniqueRequestToken
-var CreateHITWithHITTypeRequest_AssignmentReviewPolicy = &sCreateHITWithHITTypeRequest_AssignmentReviewPolicy
-var CreateHITWithHITTypeRequest_HITReviewPolicy = &sCreateHITWithHITTypeRequest_HITReviewPolicy
-var CreateHITWithHITTypeRequest_HITLayoutId = &sCreateHITWithHITTypeRequest_HITLayoutId
-var CreateHITWithHITTypeRequest_HITLayoutParameters = &sCreateHITWithHITTypeRequest_HITLayoutParameters
-
-var CreateHITWithHITTypeResponse = &sCreateHITWithHITTypeResponse
-var CreateHITWithHITTypeResponse_HIT = &sCreateHITWithHITTypeResponse_HIT
-
-var CreateQualificationTypeRequest = &sCreateQualificationTypeRequest
-var CreateQualificationTypeRequest_Name = &sCreateQualificationTypeRequest_Name
-var CreateQualificationTypeRequest_Keywords = &sCreateQualificationTypeRequest_Keywords
-var CreateQualificationTypeRequest_Description = &sCreateQualificationTypeRequest_Description
-var CreateQualificationTypeRequest_QualificationTypeStatus = &sCreateQualificationTypeRequest_QualificationTypeStatus
-var CreateQualificationTypeRequest_RetryDelayInSeconds = &sCreateQualificationTypeRequest_RetryDelayInSeconds
-var CreateQualificationTypeRequest_Test = &sCreateQualificationTypeRequest_Test
-var CreateQualificationTypeRequest_AnswerKey = &sCreateQualificationTypeRequest_AnswerKey
-var CreateQualificationTypeRequest_TestDurationInSeconds = &sCreateQualificationTypeRequest_TestDurationInSeconds
-var CreateQualificationTypeRequest_AutoGranted = &sCreateQualificationTypeRequest_AutoGranted
-var CreateQualificationTypeRequest_AutoGrantedValue = &sCreateQualificationTypeRequest_AutoGrantedValue
-
-var CreateQualificationTypeResponse = &sCreateQualificationTypeResponse
-var CreateQualificationTypeResponse_QualificationType = &sCreateQualificationTypeResponse_QualificationType
-
-var CreateWorkerBlockRequest = &sCreateWorkerBlockRequest
-var CreateWorkerBlockRequest_WorkerId = &sCreateWorkerBlockRequest_WorkerId
-var CreateWorkerBlockRequest_Reason = &sCreateWorkerBlockRequest_Reason
-
-var CreateWorkerBlockResponse = &sCreateWorkerBlockResponse
-
-var DeleteHITRequest = &sDeleteHITRequest
-var DeleteHITRequest_HITId = &sDeleteHITRequest_HITId
-
-var DeleteHITResponse = &sDeleteHITResponse
-
-var DeleteQualificationTypeRequest = &sDeleteQualificationTypeRequest
-var DeleteQualificationTypeRequest_QualificationTypeId = &sDeleteQualificationTypeRequest_QualificationTypeId
-
-var DeleteQualificationTypeResponse = &sDeleteQualificationTypeResponse
-
-var DeleteWorkerBlockRequest = &sDeleteWorkerBlockRequest
-var DeleteWorkerBlockRequest_WorkerId = &sDeleteWorkerBlockRequest_WorkerId
-var DeleteWorkerBlockRequest_Reason = &sDeleteWorkerBlockRequest_Reason
-
-var DeleteWorkerBlockResponse = &sDeleteWorkerBlockResponse
-
-var DisassociateQualificationFromWorkerRequest = &sDisassociateQualificationFromWorkerRequest
-var DisassociateQualificationFromWorkerRequest_WorkerId = &sDisassociateQualificationFromWorkerRequest_WorkerId
-var DisassociateQualificationFromWorkerRequest_QualificationTypeId = &sDisassociateQualificationFromWorkerRequest_QualificationTypeId
-var DisassociateQualificationFromWorkerRequest_Reason = &sDisassociateQualificationFromWorkerRequest_Reason
-
-var DisassociateQualificationFromWorkerResponse = &sDisassociateQualificationFromWorkerResponse
-
-var GetAccountBalanceRequest = &sGetAccountBalanceRequest
-
-var GetAccountBalanceResponse = &sGetAccountBalanceResponse
-var GetAccountBalanceResponse_AvailableBalance = &sGetAccountBalanceResponse_AvailableBalance
-var GetAccountBalanceResponse_OnHoldBalance = &sGetAccountBalanceResponse_OnHoldBalance
-
-var GetAssignmentRequest = &sGetAssignmentRequest
-var GetAssignmentRequest_AssignmentId = &sGetAssignmentRequest_AssignmentId
-
-var GetAssignmentResponse = &sGetAssignmentResponse
-var GetAssignmentResponse_Assignment = &sGetAssignmentResponse_Assignment
-var GetAssignmentResponse_HIT = &sGetAssignmentResponse_HIT
-
-var GetFileUploadURLRequest = &sGetFileUploadURLRequest
-var GetFileUploadURLRequest_AssignmentId = &sGetFileUploadURLRequest_AssignmentId
-var GetFileUploadURLRequest_QuestionIdentifier = &sGetFileUploadURLRequest_QuestionIdentifier
-
-var GetFileUploadURLResponse = &sGetFileUploadURLResponse
-var GetFileUploadURLResponse_FileUploadURL = &sGetFileUploadURLResponse_FileUploadURL
-
-var GetHITRequest = &sGetHITRequest
-var GetHITRequest_HITId = &sGetHITRequest_HITId
-
-var GetHITResponse = &sGetHITResponse
-var GetHITResponse_HIT = &sGetHITResponse_HIT
-
-var GetQualificationScoreRequest = &sGetQualificationScoreRequest
-var GetQualificationScoreRequest_QualificationTypeId = &sGetQualificationScoreRequest_QualificationTypeId
-var GetQualificationScoreRequest_WorkerId = &sGetQualificationScoreRequest_WorkerId
-
-var GetQualificationScoreResponse = &sGetQualificationScoreResponse
-var GetQualificationScoreResponse_Qualification = &sGetQualificationScoreResponse_Qualification
-
-var GetQualificationTypeRequest = &sGetQualificationTypeRequest
-var GetQualificationTypeRequest_QualificationTypeId = &sGetQualificationTypeRequest_QualificationTypeId
-
-var GetQualificationTypeResponse = &sGetQualificationTypeResponse
-var GetQualificationTypeResponse_QualificationType = &sGetQualificationTypeResponse_QualificationType
-
-var ListAssignmentsForHITRequest = &sListAssignmentsForHITRequest
-var ListAssignmentsForHITRequest_HITId = &sListAssignmentsForHITRequest_HITId
-var ListAssignmentsForHITRequest_NextToken = &sListAssignmentsForHITRequest_NextToken
-var ListAssignmentsForHITRequest_MaxResults = &sListAssignmentsForHITRequest_MaxResults
-var ListAssignmentsForHITRequest_AssignmentStatuses = &sListAssignmentsForHITRequest_AssignmentStatuses
-
-var ListAssignmentsForHITResponse = &sListAssignmentsForHITResponse
-var ListAssignmentsForHITResponse_NextToken = &sListAssignmentsForHITResponse_NextToken
-var ListAssignmentsForHITResponse_NumResults = &sListAssignmentsForHITResponse_NumResults
-var ListAssignmentsForHITResponse_Assignments = &sListAssignmentsForHITResponse_Assignments
-
-var ListBonusPaymentsRequest = &sListBonusPaymentsRequest
-var ListBonusPaymentsRequest_HITId = &sListBonusPaymentsRequest_HITId
-var ListBonusPaymentsRequest_AssignmentId = &sListBonusPaymentsRequest_AssignmentId
-var ListBonusPaymentsRequest_NextToken = &sListBonusPaymentsRequest_NextToken
-var ListBonusPaymentsRequest_MaxResults = &sListBonusPaymentsRequest_MaxResults
-
-var ListBonusPaymentsResponse = &sListBonusPaymentsResponse
-var ListBonusPaymentsResponse_NumResults = &sListBonusPaymentsResponse_NumResults
-var ListBonusPaymentsResponse_NextToken = &sListBonusPaymentsResponse_NextToken
-var ListBonusPaymentsResponse_BonusPayments = &sListBonusPaymentsResponse_BonusPayments
-
-var ListHITsForQualificationTypeRequest = &sListHITsForQualificationTypeRequest
-var ListHITsForQualificationTypeRequest_QualificationTypeId = &sListHITsForQualificationTypeRequest_QualificationTypeId
-var ListHITsForQualificationTypeRequest_NextToken = &sListHITsForQualificationTypeRequest_NextToken
-var ListHITsForQualificationTypeRequest_MaxResults = &sListHITsForQualificationTypeRequest_MaxResults
-
-var ListHITsForQualificationTypeResponse = &sListHITsForQualificationTypeResponse
-var ListHITsForQualificationTypeResponse_NextToken = &sListHITsForQualificationTypeResponse_NextToken
-var ListHITsForQualificationTypeResponse_NumResults = &sListHITsForQualificationTypeResponse_NumResults
-var ListHITsForQualificationTypeResponse_HITs = &sListHITsForQualificationTypeResponse_HITs
-
-var ListHITsRequest = &sListHITsRequest
-var ListHITsRequest_NextToken = &sListHITsRequest_NextToken
-var ListHITsRequest_MaxResults = &sListHITsRequest_MaxResults
-
-var ListHITsResponse = &sListHITsResponse
-var ListHITsResponse_NextToken = &sListHITsResponse_NextToken
-var ListHITsResponse_NumResults = &sListHITsResponse_NumResults
-var ListHITsResponse_HITs = &sListHITsResponse_HITs
-
-var ListQualificationRequestsRequest = &sListQualificationRequestsRequest
-var ListQualificationRequestsRequest_QualificationTypeId = &sListQualificationRequestsRequest_QualificationTypeId
-var ListQualificationRequestsRequest_NextToken = &sListQualificationRequestsRequest_NextToken
-var ListQualificationRequestsRequest_MaxResults = &sListQualificationRequestsRequest_MaxResults
-
-var ListQualificationRequestsResponse = &sListQualificationRequestsResponse
-var ListQualificationRequestsResponse_NumResults = &sListQualificationRequestsResponse_NumResults
-var ListQualificationRequestsResponse_NextToken = &sListQualificationRequestsResponse_NextToken
-var ListQualificationRequestsResponse_QualificationRequests = &sListQualificationRequestsResponse_QualificationRequests
-
-var ListQualificationTypesRequest = &sListQualificationTypesRequest
-var ListQualificationTypesRequest_Query = &sListQualificationTypesRequest_Query
-var ListQualificationTypesRequest_MustBeRequestable = &sListQualificationTypesRequest_MustBeRequestable
-var ListQualificationTypesRequest_MustBeOwnedByCaller = &sListQualificationTypesRequest_MustBeOwnedByCaller
-var ListQualificationTypesRequest_NextToken = &sListQualificationTypesRequest_NextToken
-var ListQualificationTypesRequest_MaxResults = &sListQualificationTypesRequest_MaxResults
-
-var ListQualificationTypesResponse = &sListQualificationTypesResponse
-var ListQualificationTypesResponse_NumResults = &sListQualificationTypesResponse_NumResults
-var ListQualificationTypesResponse_NextToken = &sListQualificationTypesResponse_NextToken
-var ListQualificationTypesResponse_QualificationTypes = &sListQualificationTypesResponse_QualificationTypes
-
-var ListReviewableHITsRequest = &sListReviewableHITsRequest
-var ListReviewableHITsRequest_HITTypeId = &sListReviewableHITsRequest_HITTypeId
-var ListReviewableHITsRequest_Status = &sListReviewableHITsRequest_Status
-var ListReviewableHITsRequest_NextToken = &sListReviewableHITsRequest_NextToken
-var ListReviewableHITsRequest_MaxResults = &sListReviewableHITsRequest_MaxResults
-
-var ListReviewableHITsResponse = &sListReviewableHITsResponse
-var ListReviewableHITsResponse_NextToken = &sListReviewableHITsResponse_NextToken
-var ListReviewableHITsResponse_NumResults = &sListReviewableHITsResponse_NumResults
-var ListReviewableHITsResponse_HITs = &sListReviewableHITsResponse_HITs
-
-var ListReviewPolicyResultsForHITRequest = &sListReviewPolicyResultsForHITRequest
-var ListReviewPolicyResultsForHITRequest_HITId = &sListReviewPolicyResultsForHITRequest_HITId
-var ListReviewPolicyResultsForHITRequest_PolicyLevels = &sListReviewPolicyResultsForHITRequest_PolicyLevels
-var ListReviewPolicyResultsForHITRequest_RetrieveActions = &sListReviewPolicyResultsForHITRequest_RetrieveActions
-var ListReviewPolicyResultsForHITRequest_RetrieveResults = &sListReviewPolicyResultsForHITRequest_RetrieveResults
-var ListReviewPolicyResultsForHITRequest_NextToken = &sListReviewPolicyResultsForHITRequest_NextToken
-var ListReviewPolicyResultsForHITRequest_MaxResults = &sListReviewPolicyResultsForHITRequest_MaxResults
-
-var ListReviewPolicyResultsForHITResponse = &sListReviewPolicyResultsForHITResponse
-var ListReviewPolicyResultsForHITResponse_HITId = &sListReviewPolicyResultsForHITResponse_HITId
-var ListReviewPolicyResultsForHITResponse_AssignmentReviewPolicy = &sListReviewPolicyResultsForHITResponse_AssignmentReviewPolicy
-var ListReviewPolicyResultsForHITResponse_HITReviewPolicy = &sListReviewPolicyResultsForHITResponse_HITReviewPolicy
-var ListReviewPolicyResultsForHITResponse_AssignmentReviewReport = &sListReviewPolicyResultsForHITResponse_AssignmentReviewReport
-var ListReviewPolicyResultsForHITResponse_HITReviewReport = &sListReviewPolicyResultsForHITResponse_HITReviewReport
-var ListReviewPolicyResultsForHITResponse_NextToken = &sListReviewPolicyResultsForHITResponse_NextToken
-
-var ListWorkerBlocksRequest = &sListWorkerBlocksRequest
-var ListWorkerBlocksRequest_NextToken = &sListWorkerBlocksRequest_NextToken
-var ListWorkerBlocksRequest_MaxResults = &sListWorkerBlocksRequest_MaxResults
-
-var ListWorkerBlocksResponse = &sListWorkerBlocksResponse
-var ListWorkerBlocksResponse_NextToken = &sListWorkerBlocksResponse_NextToken
-var ListWorkerBlocksResponse_NumResults = &sListWorkerBlocksResponse_NumResults
-var ListWorkerBlocksResponse_WorkerBlocks = &sListWorkerBlocksResponse_WorkerBlocks
-
-var ListWorkersWithQualificationTypeRequest = &sListWorkersWithQualificationTypeRequest
-var ListWorkersWithQualificationTypeRequest_QualificationTypeId = &sListWorkersWithQualificationTypeRequest_QualificationTypeId
-var ListWorkersWithQualificationTypeRequest_Status = &sListWorkersWithQualificationTypeRequest_Status
-var ListWorkersWithQualificationTypeRequest_NextToken = &sListWorkersWithQualificationTypeRequest_NextToken
-var ListWorkersWithQualificationTypeRequest_MaxResults = &sListWorkersWithQualificationTypeRequest_MaxResults
-
-var ListWorkersWithQualificationTypeResponse = &sListWorkersWithQualificationTypeResponse
-var ListWorkersWithQualificationTypeResponse_NextToken = &sListWorkersWithQualificationTypeResponse_NextToken
-var ListWorkersWithQualificationTypeResponse_NumResults = &sListWorkersWithQualificationTypeResponse_NumResults
-var ListWorkersWithQualificationTypeResponse_Qualifications = &sListWorkersWithQualificationTypeResponse_Qualifications
-
-var NotifyWorkersRequest = &sNotifyWorkersRequest
-var NotifyWorkersRequest_Subject = &sNotifyWorkersRequest_Subject
-var NotifyWorkersRequest_MessageText = &sNotifyWorkersRequest_MessageText
-var NotifyWorkersRequest_WorkerIds = &sNotifyWorkersRequest_WorkerIds
-
-var NotifyWorkersResponse = &sNotifyWorkersResponse
-var NotifyWorkersResponse_NotifyWorkersFailureStatuses = &sNotifyWorkersResponse_NotifyWorkersFailureStatuses
-
-var RejectAssignmentRequest = &sRejectAssignmentRequest
-var RejectAssignmentRequest_AssignmentId = &sRejectAssignmentRequest_AssignmentId
-var RejectAssignmentRequest_RequesterFeedback = &sRejectAssignmentRequest_RequesterFeedback
-
-var RejectAssignmentResponse = &sRejectAssignmentResponse
-
-var RejectQualificationRequestRequest = &sRejectQualificationRequestRequest
-var RejectQualificationRequestRequest_QualificationRequestId = &sRejectQualificationRequestRequest_QualificationRequestId
-var RejectQualificationRequestRequest_Reason = &sRejectQualificationRequestRequest_Reason
-
-var RejectQualificationRequestResponse = &sRejectQualificationRequestResponse
-
-var SendBonusRequest = &sSendBonusRequest
-var SendBonusRequest_WorkerId = &sSendBonusRequest_WorkerId
-var SendBonusRequest_BonusAmount = &sSendBonusRequest_BonusAmount
-var SendBonusRequest_AssignmentId = &sSendBonusRequest_AssignmentId
-var SendBonusRequest_Reason = &sSendBonusRequest_Reason
-var SendBonusRequest_UniqueRequestToken = &sSendBonusRequest_UniqueRequestToken
-
-var SendBonusResponse = &sSendBonusResponse
-
-var SendTestEventNotificationRequest = &sSendTestEventNotificationRequest
-var SendTestEventNotificationRequest_Notification = &sSendTestEventNotificationRequest_Notification
-var SendTestEventNotificationRequest_TestEventType = &sSendTestEventNotificationRequest_TestEventType
-
-var SendTestEventNotificationResponse = &sSendTestEventNotificationResponse
-
-var UpdateExpirationForHITRequest = &sUpdateExpirationForHITRequest
-var UpdateExpirationForHITRequest_HITId = &sUpdateExpirationForHITRequest_HITId
-var UpdateExpirationForHITRequest_ExpireAt = &sUpdateExpirationForHITRequest_ExpireAt
-
-var UpdateExpirationForHITResponse = &sUpdateExpirationForHITResponse
-
-var UpdateHITReviewStatusRequest = &sUpdateHITReviewStatusRequest
-var UpdateHITReviewStatusRequest_HITId = &sUpdateHITReviewStatusRequest_HITId
-var UpdateHITReviewStatusRequest_Revert = &sUpdateHITReviewStatusRequest_Revert
-
-var UpdateHITReviewStatusResponse = &sUpdateHITReviewStatusResponse
-
-var UpdateHITTypeOfHITRequest = &sUpdateHITTypeOfHITRequest
-var UpdateHITTypeOfHITRequest_HITId = &sUpdateHITTypeOfHITRequest_HITId
-var UpdateHITTypeOfHITRequest_HITTypeId = &sUpdateHITTypeOfHITRequest_HITTypeId
-
-var UpdateHITTypeOfHITResponse = &sUpdateHITTypeOfHITResponse
-
-var UpdateNotificationSettingsRequest = &sUpdateNotificationSettingsRequest
-var UpdateNotificationSettingsRequest_HITTypeId = &sUpdateNotificationSettingsRequest_HITTypeId
-var UpdateNotificationSettingsRequest_Notification = &sUpdateNotificationSettingsRequest_Notification
-var UpdateNotificationSettingsRequest_Active = &sUpdateNotificationSettingsRequest_Active
-
-var UpdateNotificationSettingsResponse = &sUpdateNotificationSettingsResponse
-
-var UpdateQualificationTypeRequest = &sUpdateQualificationTypeRequest
-var UpdateQualificationTypeRequest_QualificationTypeId = &sUpdateQualificationTypeRequest_QualificationTypeId
-var UpdateQualificationTypeRequest_Description = &sUpdateQualificationTypeRequest_Description
-var UpdateQualificationTypeRequest_QualificationTypeStatus = &sUpdateQualificationTypeRequest_QualificationTypeStatus
-var UpdateQualificationTypeRequest_Test = &sUpdateQualificationTypeRequest_Test
-var UpdateQualificationTypeRequest_AnswerKey = &sUpdateQualificationTypeRequest_AnswerKey
-var UpdateQualificationTypeRequest_TestDurationInSeconds = &sUpdateQualificationTypeRequest_TestDurationInSeconds
-var UpdateQualificationTypeRequest_RetryDelayInSeconds = &sUpdateQualificationTypeRequest_RetryDelayInSeconds
-var UpdateQualificationTypeRequest_AutoGranted = &sUpdateQualificationTypeRequest_AutoGranted
-var UpdateQualificationTypeRequest_AutoGrantedValue = &sUpdateQualificationTypeRequest_AutoGrantedValue
-
-var UpdateQualificationTypeResponse = &sUpdateQualificationTypeResponse
-var UpdateQualificationTypeResponse_QualificationType = &sUpdateQualificationTypeResponse_QualificationType
-
-var MTurkRequesterServiceV20170117 = &smithy.ServiceSchema{Schema: &s_MTurkRequesterServiceV20170117, Version: "2017-01-17"}
+var siOFF = s(&iiOFF, nil, nil, kO, &eiOFF)
+var ssryw = s(&isryw, nil, nil, kO, &esryw)
+var s26td = s(&i26td, nil, nil, kO, &e26td)
+var sI2yJ = s(&iI2yJ, nil, nil, kO, &eI2yJ)
+var sx87C = s(&ix87C, nil, nil, kO, &ex87C)
+var s3LwV = s(&i3LwV, nil, nil, kO, &e3LwV)
+var sQP0S = s(&iQP0S, nil, nil, kO, &eQP0S)
+var s33e9 = s(&i33e9, nil, nil, kO, &e33e9)
+var sgRFT = s(&igRFT, nil, nil, kO, &egRFT)
+var sm9pD = s(&im9pD, nil, nil, kO, &em9pD)
+var sGwMP = s(&iGwMP, nil, nil, kO, &eGwMP)
+var siDac = s(&iiDac, nil, nil, kO, &eiDac)
+var sIvxp = s(&iIvxp, nil, nil, kO, &eIvxp)
+var sFDC1 = s(&iFDC1, nil, nil, kO, &eFDC1)
+var slcli = s(&ilcli, nil, nil, kO, &elcli)
+var s8MOE = s(&i8MOE, nil, nil, kO, &e8MOE)
+var s8Mnv = s(&i8Mnv, nil, nil, kO, &e8Mnv)
+var s4Qxt = s(&i4Qxt, nil, nil, kO, &e4Qxt)
+var sOR5q = s(&iOR5q, nil, nil, kO, &eOR5q)
+var sCbjE = s(&iCbjE, nil, nil, kO, &eCbjE)
+var sHrya = s(&iHrya, nil, nil, kO, &eHrya)
+var stJBF = s(&itJBF, nil, nil, kO, &etJBF)
+var sVn1i = s(&iVn1i, nil, nil, kO, &eVn1i)
+var sqG6C = s(&iqG6C, nil, nil, kO, &eqG6C)
+var sunIi = s(&iunIi, nil, nil, kO, &eunIi)
+var sQi9B = s(&iQi9B, nil, nil, kO, &eQi9B)
+var sKKG6 = s(&iKKG6, nil, nil, kO, &eKKG6)
+var s9Mr1 = s(&i9Mr1, nil, nil, kO, &e9Mr1)
+var swktd = s(&iwktd, nil, nil, kO, &ewktd)
+var suArz = s(&iuArz, nil, nil, kO, &euArz)
+var sVpeo = s(&iVpeo, nil, nil, kO, &eVpeo)
+var sWQJA = s(&iWQJA, nil, nil, kO, &eWQJA)
+var sGoa1 = s(&iGoa1, nil, nil, kO, &eGoa1)
+var synkN = s(&iynkN, nil, nil, kO, &eynkN)
+var sPMVb = s(&iPMVb, nil, nil, kO, &ePMVb)
+var sc4F8 = s(&ic4F8, nil, nil, kO, &ec4F8)
+var swoi8 = s(&iwoi8, nil, nil, kO, &ewoi8)
+var sYPI7 = s(&iYPI7, nil, nil, kO, &eYPI7)
+var srm5G = s(&irm5G, nil, nil, kO, &erm5G)
+var szuVb = s(&izuVb, nil, &t1, kV, &ezuVb)
+var sibG2 = s(&iibG2, &mibG2, nil, kT, &eibG2)
+var sekXh = f("AssignmentId", &iD6Hj, nil, nil, ks, &eekXh)
+var sXpmF = f("WorkerId", &ijSm3, nil, nil, ks, &eXpmF)
+var sPRKT = f("HITId", &iD6Hj, nil, nil, ks, &ePRKT)
+var sO7GP = f("AssignmentStatus", &iv8JM, &mv8JM, nil, ke, &eO7GP)
+var stL9R = f("AutoApprovalTime", &inIVj, nil, nil, kt, &etL9R)
+var s2Gh6 = f("AcceptTime", &inIVj, nil, nil, kt, &e2Gh6)
+var suYtb = f("SubmitTime", &inIVj, nil, nil, kt, &euYtb)
+var sVv7Q = f("ApprovalTime", &inIVj, nil, nil, kt, &eVv7Q)
+var s9aIZ = f("RejectionTime", &inIVj, nil, nil, kt, &e9aIZ)
+var sWQKp = f("Deadline", &inIVj, nil, nil, kt, &eWQKp)
+var seLDQ = f("Answer", &iLdlk, nil, nil, ks, &eeLDQ)
+var syqYx = f("RequesterFeedback", &iLdlk, nil, nil, ks, &eyqYx)
+var s6WEZ = s(&i6WEZ, &m6WEZ, nil, kL, &e6WEZ)
+var sLnXp = f("member", &iibG2, &mibG2, nil, kT, &eLnXp)
+var sv8JM = s(&iv8JM, &mv8JM, nil, ke, &ev8JM)
+var sXEwL = f("Submitted", &pUnit, nil, nil, kT, &eXEwL)
+var sUinc = f("Approved", &pUnit, nil, nil, kT, &eUinc)
+var seUQA = f("Rejected", &pUnit, nil, nil, kT, &eeUQA)
+var sr3Op = s(&ir3Op, &mr3Op, nil, kL, &er3Op)
+var szTiQ = f("member", &iv8JM, &mv8JM, nil, ke, &ezTiQ)
+var sLPce = s(&iLPce, &mLPce, nil, kT, &eLPce)
+var s0a8A = f("WorkerId", &ijSm3, nil, nil, ks, &e0a8A)
+var ssndE = f("BonusAmount", &ia2Dt, nil, nil, ks, &esndE)
+var sQAWL = f("AssignmentId", &iD6Hj, nil, nil, ks, &eQAWL)
+var syP8t = f("Reason", &iLdlk, nil, nil, ks, &eyP8t)
+var sOwt2 = f("GrantTime", &inIVj, nil, nil, kt, &eOwt2)
+var sSNRN = s(&iSNRN, &mSNRN, nil, kL, &eSNRN)
+var sf4Ld = f("member", &iLPce, &mLPce, nil, kT, &ef4Ld)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sfqSS = s(&ifqSS, &mfqSS, nil, ke, &efqSS)
+var s1mta = f("LessThan", &pUnit, nil, nil, kT, &e1mta)
+var sARqz = f("LessThanOrEqualTo", &pUnit, nil, nil, kT, &eARqz)
+var snd1x = f("GreaterThan", &pUnit, nil, nil, kT, &end1x)
+var sBOx7 = f("GreaterThanOrEqualTo", &pUnit, nil, nil, kT, &eBOx7)
+var sXn3R = f("EqualTo", &pUnit, nil, nil, kT, &eXn3R)
+var sZgW0 = f("NotEqualTo", &pUnit, nil, nil, kT, &eZgW0)
+var sqQZk = f("Exists", &pUnit, nil, nil, kT, &eqQZk)
+var svCmm = f("DoesNotExist", &pUnit, nil, nil, kT, &evCmm)
+var soqSy = f("In", &pUnit, nil, nil, kT, &eoqSy)
+var saRNj = f("NotIn", &pUnit, nil, nil, kT, &eaRNj)
+var sjzIK = s(&ijzIK, nil, nil, ks, &ejzIK)
+var sa2Dt = s(&ia2Dt, nil, nil, ks, &ea2Dt)
+var sjSm3 = s(&ijSm3, nil, nil, ks, &ejSm3)
+var spbcQ = s(&ipbcQ, &mpbcQ, nil, kL, &epbcQ)
+var sEkcv = f("member", &ijSm3, nil, nil, ks, &eEkcv)
+var sD6Hj = s(&iD6Hj, nil, nil, ks, &eD6Hj)
+var sTc7z = s(&iTc7z, &mTc7z, nil, ke, &eTc7z)
+var sBGrG = f("AssignmentAccepted", &pUnit, nil, nil, kT, &eBGrG)
+var s2fQx = f("AssignmentAbandoned", &pUnit, nil, nil, kT, &e2fQx)
+var sTuGr = f("AssignmentReturned", &pUnit, nil, nil, kT, &eTuGr)
+var sM5m1 = f("AssignmentSubmitted", &pUnit, nil, nil, kT, &eM5m1)
+var sM7tE = f("AssignmentRejected", &pUnit, nil, nil, kT, &eM7tE)
+var s3rrw = f("AssignmentApproved", &pUnit, nil, nil, kT, &e3rrw)
+var sYe6v = f("HITCreated", &pUnit, nil, nil, kT, &eYe6v)
+var sbILM = f("HITExpired", &pUnit, nil, nil, kT, &ebILM)
+var sSBSi = f("HITReviewable", &pUnit, nil, nil, kT, &eSBSi)
+var s9MTV = f("HITExtended", &pUnit, nil, nil, kT, &e9MTV)
+var stKyH = f("HITDisposed", &pUnit, nil, nil, kT, &etKyH)
+var sVYZd = f("Ping", &pUnit, nil, nil, kT, &eVYZd)
+var sRZSi = s(&iRZSi, &mRZSi, nil, kL, &eRZSi)
+var svZoK = f("member", &iTc7z, &mTc7z, nil, ke, &evZoK)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sHXAH = s(&iHXAH, &mHXAH, nil, kT, &eHXAH)
+var sGdgo = f("HITId", &iD6Hj, nil, nil, ks, &eGdgo)
+var skAkL = f("HITTypeId", &iD6Hj, nil, nil, ks, &ekAkL)
+var sqkzu = f("HITGroupId", &iD6Hj, nil, nil, ks, &eqkzu)
+var sgeCk = f("HITLayoutId", &iD6Hj, nil, nil, ks, &egeCk)
+var sw8j3 = f("CreationTime", &inIVj, nil, nil, kt, &ew8j3)
+var s3CFb = f("Title", &iLdlk, nil, nil, ks, &e3CFb)
+var sKn58 = f("Description", &iLdlk, nil, nil, ks, &eKn58)
+var sSjfc = f("Question", &iLdlk, nil, nil, ks, &eSjfc)
+var sr5n8 = f("Keywords", &iLdlk, nil, nil, ks, &er5n8)
+var sj8BC = f("HITStatus", &iLXWu, &mLXWu, nil, ke, &ej8BC)
+var sPe4S = f("MaxAssignments", &iaffA, nil, nil, ki, &ePe4S)
+var sB3dx = f("Reward", &ia2Dt, nil, nil, ks, &eB3dx)
+var s0YHo = f("AutoApprovalDelayInSeconds", &ihAv0, nil, nil, kl, &e0YHo)
+var sIroi = f("Expiration", &inIVj, nil, nil, kt, &eIroi)
+var sC40S = f("AssignmentDurationInSeconds", &ihAv0, nil, nil, kl, &eC40S)
+var ssxIr = f("RequesterAnnotation", &iLdlk, nil, nil, ks, &esxIr)
+var sA2kH = f("QualificationRequirements", &ijUFV, &mjUFV, nil, kL, &eA2kH)
+var sWmYE = f("HITReviewStatus", &iGlWv, &mGlWv, nil, ke, &eWmYE)
+var slomo = f("NumberOfAssignmentsPending", &iaffA, nil, nil, ki, &elomo)
+var sCWpu = f("NumberOfAssignmentsAvailable", &iaffA, nil, nil, ki, &eCWpu)
+var s8Aqo = f("NumberOfAssignmentsCompleted", &iaffA, nil, nil, ki, &e8Aqo)
+var sgrBZ = s(&igrBZ, &mgrBZ, nil, ke, &egrBZ)
+var sijzh = f("Accept", &pUnit, nil, nil, kT, &eijzh)
+var ssPxa = f("PreviewAndAccept", &pUnit, nil, nil, kT, &esPxa)
+var s8TCM = f("DiscoverPreviewAndAccept", &pUnit, nil, nil, kT, &e8TCM)
+var snh1Q = s(&inh1Q, &mnh1Q, nil, kT, &enh1Q)
+var sk6Ub = f("Name", &iLdlk, nil, nil, ks, &ek6Ub)
+var sJ0YY = f("Value", &iLdlk, nil, nil, ks, &eJ0YY)
+var s9rYV = s(&i9rYV, &m9rYV, nil, kL, &e9rYV)
+var sBuKc = f("member", &inh1Q, &mnh1Q, nil, kT, &eBuKc)
+var s9D4u = s(&i9D4u, &m9D4u, nil, kL, &e9D4u)
+var sjh2G = f("member", &iHXAH, &mHXAH, nil, kT, &ejh2G)
+var sGlWv = s(&iGlWv, &mGlWv, nil, ke, &eGlWv)
+var sfjxo = f("NotReviewed", &pUnit, nil, nil, kT, &efjxo)
+var sqmm2 = f("MarkedForReview", &pUnit, nil, nil, kT, &eqmm2)
+var sC7dO = f("ReviewedAppropriate", &pUnit, nil, nil, kT, &eC7dO)
+var sG5i6 = f("ReviewedInappropriate", &pUnit, nil, nil, kT, &eG5i6)
+var sLXWu = s(&iLXWu, &mLXWu, nil, ke, &eLXWu)
+var sg8QF = f("Assignable", &pUnit, nil, nil, kT, &eg8QF)
+var sP4mT = f("Unassignable", &pUnit, nil, nil, kT, &eP4mT)
+var sSy5Y = f("Reviewable", &pUnit, nil, nil, kT, &eSy5Y)
+var skvG7 = f("Reviewing", &pUnit, nil, nil, kT, &ekvG7)
+var sy92G = f("Disposed", &pUnit, nil, nil, kT, &ey92G)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sXs6v = s(&iXs6v, &mXs6v, nil, kL, &eXs6v)
+var sZgJy = f("member", &iaffA, nil, nil, ki, &eZgJy)
+var s41er = s(&i41er, &m41er, nil, kT, &e41er)
+var sw884 = f("Country", &ijzIK, nil, nil, ks, &ew884)
+var sFcyr = f("Subdivision", &ijzIK, nil, nil, ks, &eFcyr)
+var s87nJ = s(&i87nJ, &m87nJ, nil, kL, &e87nJ)
+var sjdiK = f("member", &i41er, &m41er, nil, kT, &ejdiK)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sab7S = s(&iab7S, &mab7S, nil, kT, &eab7S)
+var sWOK2 = f("Destination", &iLdlk, nil, nil, ks, &eWOK2)
+var sQQrJ = f("Transport", &iaQJh, &maQJh, nil, ke, &eQQrJ)
+var sozwN = f("Version", &iLdlk, nil, nil, ks, &eozwN)
+var sWYDi = f("EventTypes", &iRZSi, &mRZSi, nil, kL, &eWYDi)
+var saQJh = s(&iaQJh, &maQJh, nil, ke, &eaQJh)
+var swh9J = f("Email", &pUnit, nil, nil, kT, &ewh9J)
+var sCCDx = f("SQS", &pUnit, nil, nil, kT, &eCCDx)
+var sqQWn = f("SNS", &pUnit, nil, nil, kT, &eqQWn)
+var sS4ef = s(&iS4ef, &mS4ef, nil, ke, &eS4ef)
+var s8nxB = f("SoftFailure", &pUnit, nil, nil, kT, &e8nxB)
+var sllUp = f("HardFailure", &pUnit, nil, nil, kT, &ellUp)
+var ssNyM = s(&isNyM, &msNyM, nil, kT, &esNyM)
+var seweb = f("NotifyWorkersFailureCode", &iS4ef, &mS4ef, nil, ke, &eeweb)
+var skrmb = f("NotifyWorkersFailureMessage", &iLdlk, nil, nil, ks, &ekrmb)
+var s185g = f("WorkerId", &ijSm3, nil, nil, ks, &e185g)
+var sY1mO = s(&iY1mO, &mY1mO, nil, kL, &eY1mO)
+var sWhdz = f("member", &isNyM, &msNyM, nil, kT, &eWhdz)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sjZBr = s(&ijZBr, &mjZBr, nil, kT, &ejZBr)
+var slTk5 = f("Key", &iLdlk, nil, nil, ks, &elTk5)
+var sYGRJ = f("Values", &i8AwC, &m8AwC, nil, kL, &eYGRJ)
+var swsUp = s(&iwsUp, &mwsUp, nil, kL, &ewsUp)
+var stnSa = f("member", &ijZBr, &mjZBr, nil, kT, &etnSa)
+var sGA58 = s(&iGA58, &mGA58, nil, kT, &eGA58)
+var s66Qx = f("Key", &iLdlk, nil, nil, ks, &e66Qx)
+var syiV8 = f("Values", &i8AwC, &m8AwC, nil, kL, &eyiV8)
+var sOB88 = f("MapEntries", &iwsUp, &mwsUp, nil, kL, &eOB88)
+var sZfYO = s(&iZfYO, &mZfYO, nil, kL, &eZfYO)
+var sNXmT = f("member", &iGA58, &mGA58, nil, kT, &eNXmT)
+var sb1ev = s(&ib1ev, &mb1ev, nil, kT, &eb1ev)
+var stleP = f("QualificationTypeId", &iD6Hj, nil, nil, ks, &etleP)
+var s9Lz2 = f("WorkerId", &ijSm3, nil, nil, ks, &e9Lz2)
+var smLbU = f("GrantTime", &inIVj, nil, nil, kt, &emLbU)
+var sUg3K = f("IntegerValue", &iaffA, nil, nil, ki, &eUg3K)
+var sXnvR = f("LocaleValue", &i41er, &m41er, nil, kT, &eXnvR)
+var s1xAg = f("Status", &iZnLo, &mZnLo, nil, ke, &e1xAg)
+var s8i2e = s(&i8i2e, &m8i2e, nil, kL, &e8i2e)
+var sFCZS = f("member", &ib1ev, &mb1ev, nil, kT, &eFCZS)
+var sf5AA = s(&if5AA, &mf5AA, nil, kT, &ef5AA)
+var skXlX = f("QualificationRequestId", &iLdlk, nil, nil, ks, &ekXlX)
+var sv8yu = f("QualificationTypeId", &iD6Hj, nil, nil, ks, &ev8yu)
+var sVpyB = f("WorkerId", &ijSm3, nil, nil, ks, &eVpyB)
+var spY3C = f("Test", &iLdlk, nil, nil, ks, &epY3C)
+var su9yA = f("Answer", &iLdlk, nil, nil, ks, &eu9yA)
+var skJKa = f("SubmitTime", &inIVj, nil, nil, kt, &ekJKa)
+var sCzJx = s(&iCzJx, &mCzJx, nil, kL, &eCzJx)
+var sa6UH = f("member", &if5AA, &mf5AA, nil, kT, &ea6UH)
+var s6CRP = s(&i6CRP, &m6CRP, nil, kT, &e6CRP)
+var s5aRU = f("QualificationTypeId", &iLdlk, nil, nil, ks, &e5aRU)
+var sab2m = f("Comparator", &ifqSS, &mfqSS, nil, ke, &eab2m)
+var s2cCn = f("IntegerValues", &iXs6v, &mXs6v, nil, kL, &e2cCn)
+var sBaR5 = f("LocaleValues", &i87nJ, &m87nJ, nil, kL, &eBaR5)
+var sjGOH = f("RequiredToPreview", &iQ92R, nil, nil, kz, &ejGOH)
+var stOMA = f("ActionsGuarded", &igrBZ, &mgrBZ, nil, ke, &etOMA)
+var sjUFV = s(&ijUFV, &mjUFV, nil, kL, &ejUFV)
+var sgmCj = f("member", &i6CRP, &m6CRP, nil, kT, &egmCj)
+var sZnLo = s(&iZnLo, &mZnLo, nil, ke, &eZnLo)
+var sdnC2 = f("Granted", &pUnit, nil, nil, kT, &ednC2)
+var smJ1s = f("Revoked", &pUnit, nil, nil, kT, &emJ1s)
+var seuyn = s(&ieuyn, &meuyn, nil, kT, &eeuyn)
+var ssVUx = f("QualificationTypeId", &iD6Hj, nil, nil, ks, &esVUx)
+var sLrt9 = f("CreationTime", &inIVj, nil, nil, kt, &eLrt9)
+var sDWWK = f("Name", &iLdlk, nil, nil, ks, &eDWWK)
+var snNpJ = f("Description", &iLdlk, nil, nil, ks, &enNpJ)
+var sAykA = f("Keywords", &iLdlk, nil, nil, ks, &eAykA)
+var skKWx = f("QualificationTypeStatus", &imCgb, &mmCgb, nil, ke, &ekKWx)
+var s6QsC = f("Test", &iLdlk, nil, nil, ks, &e6QsC)
+var seWTX = f("TestDurationInSeconds", &ihAv0, nil, nil, kl, &eeWTX)
+var s1Ih7 = f("AnswerKey", &iLdlk, nil, nil, ks, &e1Ih7)
+var sDZ4h = f("RetryDelayInSeconds", &ihAv0, nil, nil, kl, &eDZ4h)
+var scH5J = f("IsRequestable", &iQ92R, nil, nil, kz, &ecH5J)
+var sg5i1 = f("AutoGranted", &iQ92R, nil, nil, kz, &eg5i1)
+var sVy3d = f("AutoGrantedValue", &iaffA, nil, nil, ki, &eVy3d)
+var srsH0 = s(&irsH0, &mrsH0, nil, kL, &ersH0)
+var sYFeo = f("member", &ieuyn, &meuyn, nil, kT, &eYFeo)
+var smCgb = s(&imCgb, &mmCgb, nil, ke, &emCgb)
+var swnkp = f("Active", &pUnit, nil, nil, kT, &ewnkp)
+var sfS0b = f("Inactive", &pUnit, nil, nil, kT, &efS0b)
+var saUU4 = s(&iaUU4, &maUU4, &t2, kT, &eaUU4)
+var sRtle = f("Message", &i9iqi, nil, nil, ks, &eRtle)
+var s191l = f("TurkErrorCode", &ikk7y, nil, nil, ks, &e191l)
+var sLfkm = s(&iLfkm, nil, nil, ki, &eLfkm)
+var sQ4bT = s(&iQ4bT, &mQ4bT, nil, ke, &eQ4bT)
+var s9ZK8 = f("Reviewable", &pUnit, nil, nil, kT, &e9ZK8)
+var slNGh = f("Reviewing", &pUnit, nil, nil, kT, &elNGh)
+var sMgmr = s(&iMgmr, &mMgmr, nil, kT, &eMgmr)
+var smBVi = f("ActionId", &iD6Hj, nil, nil, ks, &emBVi)
+var sNZJ3 = f("ActionName", &iLdlk, nil, nil, ks, &eNZJ3)
+var syWNJ = f("TargetId", &iD6Hj, nil, nil, ks, &eyWNJ)
+var ssJWW = f("TargetType", &iLdlk, nil, nil, ks, &esJWW)
+var soMAi = f("Status", &isCzk, &msCzk, nil, ke, &eoMAi)
+var sNpAw = f("CompleteTime", &inIVj, nil, nil, kt, &eNpAw)
+var sk2px = f("Result", &iLdlk, nil, nil, ks, &ek2px)
+var s1oNv = f("ErrorCode", &iLdlk, nil, nil, ks, &e1oNv)
+var sc1BW = s(&ic1BW, &mc1BW, nil, kL, &ec1BW)
+var sEAmC = f("member", &iMgmr, &mMgmr, nil, kT, &eEAmC)
+var ssCzk = s(&isCzk, &msCzk, nil, ke, &esCzk)
+var syx35 = f("Intended", &pUnit, nil, nil, kT, &eyx35)
+var sDXIS = f("Succeeded", &pUnit, nil, nil, kT, &eDXIS)
+var sHhLK = f("Failed", &pUnit, nil, nil, kT, &eHhLK)
+var s1yE3 = f("Cancelled", &pUnit, nil, nil, kT, &e1yE3)
+var sO97K = s(&iO97K, &mO97K, nil, kT, &eO97K)
+var s0ahi = f("PolicyName", &iLdlk, nil, nil, ks, &e0ahi)
+var srbqv = f("Parameters", &iZfYO, &mZfYO, nil, kL, &erbqv)
+var smvvY = s(&imvvY, &mmvvY, nil, ke, &emvvY)
+var smlWS = f("Assignment", &pUnit, nil, nil, kT, &emlWS)
+var sRIzN = f("HIT", &pUnit, nil, nil, kT, &eRIzN)
+var sUyIH = s(&iUyIH, &mUyIH, nil, kL, &eUyIH)
+var sXgom = f("member", &imvvY, &mmvvY, nil, ke, &eXgom)
+var sV6Tb = s(&iV6Tb, &mV6Tb, nil, kT, &eV6Tb)
+var s5nfF = f("ReviewResults", &iQdH6, &mQdH6, nil, kL, &e5nfF)
+var s3tbC = f("ReviewActions", &ic1BW, &mc1BW, nil, kL, &e3tbC)
+var sqZqa = s(&iqZqa, &mqZqa, nil, kT, &eqZqa)
+var s6ikk = f("ActionId", &iD6Hj, nil, nil, ks, &e6ikk)
+var sDko1 = f("SubjectId", &iD6Hj, nil, nil, ks, &eDko1)
+var sCpHJ = f("SubjectType", &iLdlk, nil, nil, ks, &eCpHJ)
+var s2v8n = f("QuestionId", &iD6Hj, nil, nil, ks, &e2v8n)
+var sjABY = f("Key", &iLdlk, nil, nil, ks, &ejABY)
+var sC2lf = f("Value", &iLdlk, nil, nil, ks, &eC2lf)
+var sQdH6 = s(&iQdH6, &mQdH6, nil, kL, &eQdH6)
+var sHO2m = f("member", &iqZqa, &mqZqa, nil, kT, &eHO2m)
+var sLLV9 = s(&iLLV9, &mLLV9, &t3, kT, &eLLV9)
+var sAx4D = f("Message", &i9iqi, nil, nil, ks, &eAx4D)
+var sFmAz = f("TurkErrorCode", &ikk7y, nil, nil, ks, &eFmAz)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var skk7y = s(&ikk7y, nil, nil, ks, &ekk7y)
+var sBNpT = s(&iBNpT, &mBNpT, nil, kT, &eBNpT)
+var sxscF = f("WorkerId", &ijSm3, nil, nil, ks, &exscF)
+var s3KRf = f("Reason", &iLdlk, nil, nil, ks, &e3KRf)
+var shUvP = s(&ihUvP, &mhUvP, nil, kL, &ehUvP)
+var sOnWp = f("member", &iBNpT, &mBNpT, nil, kT, &eOnWp)
+var s1FXh = s(&i1FXh, &m1FXh, nil, kT, &e1FXh)
+var sUSyf = f("QualificationRequestId", &iLdlk, nil, nil, ks, &eUSyf)
+var sV5dy = f("IntegerValue", &iaffA, nil, nil, ki, &eV5dy)
+var s1kze = s(&i1kze, nil, nil, kT, &e1kze)
+var sy91f = s(&iy91f, &my91f, nil, kT, &ey91f)
+var sJXMW = f("AssignmentId", &iD6Hj, nil, nil, ks, &eJXMW)
+var sPsr3 = f("RequesterFeedback", &iLdlk, nil, nil, ks, &ePsr3)
+var snkKa = f("OverrideRejection", &iQ92R, nil, nil, kz, &enkKa)
+var sNDy0 = s(&iNDy0, nil, nil, kT, &eNDy0)
+var sAhbI = s(&iAhbI, &mAhbI, nil, kT, &eAhbI)
+var s4kDT = f("QualificationTypeId", &iD6Hj, nil, nil, ks, &e4kDT)
+var sAhFW = f("WorkerId", &ijSm3, nil, nil, ks, &eAhFW)
+var sG7rz = f("IntegerValue", &iaffA, nil, nil, ki, &eG7rz)
+var spUZc = f("SendNotification", &iQ92R, nil, nil, kz, &epUZc)
+var siYbV = s(&iiYbV, nil, nil, kT, &eiYbV)
+var sw3xE = s(&iw3xE, &mw3xE, nil, kT, &ew3xE)
+var s0M7p = f("HITId", &iD6Hj, nil, nil, ks, &e0M7p)
+var sWyro = f("NumberOfAdditionalAssignments", &iaffA, nil, nil, ki, &eWyro)
+var scsEC = f("UniqueRequestToken", &ieXvk, nil, nil, ks, &ecsEC)
+var sYFpN = s(&iYFpN, nil, nil, kT, &eYFpN)
+var suepK = s(&iuepK, &muepK, nil, kT, &euepK)
+var sjpXp = f("MaxAssignments", &iaffA, nil, nil, ki, &ejpXp)
+var sv8kL = f("AutoApprovalDelayInSeconds", &ihAv0, nil, nil, kl, &ev8kL)
+var srGaO = f("LifetimeInSeconds", &ihAv0, nil, nil, kl, &erGaO)
+var sJh5G = f("AssignmentDurationInSeconds", &ihAv0, nil, nil, kl, &eJh5G)
+var sqiZw = f("Reward", &ia2Dt, nil, nil, ks, &eqiZw)
+var sCJyB = f("Title", &iLdlk, nil, nil, ks, &eCJyB)
+var shGma = f("Keywords", &iLdlk, nil, nil, ks, &ehGma)
+var saszP = f("Description", &iLdlk, nil, nil, ks, &easzP)
+var sPSyk = f("Question", &iLdlk, nil, nil, ks, &ePSyk)
+var sNax7 = f("RequesterAnnotation", &iLdlk, nil, nil, ks, &eNax7)
+var spWg9 = f("QualificationRequirements", &ijUFV, &mjUFV, nil, kL, &epWg9)
+var sssie = f("UniqueRequestToken", &ieXvk, nil, nil, ks, &essie)
+var sayj1 = f("AssignmentReviewPolicy", &iO97K, &mO97K, nil, kT, &eayj1)
+var sjaMQ = f("HITReviewPolicy", &iO97K, &mO97K, nil, kT, &ejaMQ)
+var sIFzn = f("HITLayoutId", &iD6Hj, nil, nil, ks, &eIFzn)
+var sAxPe = f("HITLayoutParameters", &i9rYV, &m9rYV, nil, kL, &eAxPe)
+var sL0AW = s(&iL0AW, &mL0AW, nil, kT, &eL0AW)
+var skzfs = f("HIT", &iHXAH, &mHXAH, nil, kT, &ekzfs)
+var sMUzy = s(&iMUzy, &mMUzy, nil, kT, &eMUzy)
+var sVi2j = f("AutoApprovalDelayInSeconds", &ihAv0, nil, nil, kl, &eVi2j)
+var sq1GP = f("AssignmentDurationInSeconds", &ihAv0, nil, nil, kl, &eq1GP)
+var s49f1 = f("Reward", &ia2Dt, nil, nil, ks, &e49f1)
+var sT8pD = f("Title", &iLdlk, nil, nil, ks, &eT8pD)
+var sdkro = f("Keywords", &iLdlk, nil, nil, ks, &edkro)
+var s5Tzp = f("Description", &iLdlk, nil, nil, ks, &e5Tzp)
+var sa7tn = f("QualificationRequirements", &ijUFV, &mjUFV, nil, kL, &ea7tn)
+var sPdx1 = s(&iPdx1, &mPdx1, nil, kT, &ePdx1)
+var sQ938 = f("HITTypeId", &iD6Hj, nil, nil, ks, &eQ938)
+var sVnoZ = s(&iVnoZ, &mVnoZ, nil, kT, &eVnoZ)
+var sRDkm = f("HITTypeId", &iD6Hj, nil, nil, ks, &eRDkm)
+var skoFs = f("MaxAssignments", &iaffA, nil, nil, ki, &ekoFs)
+var saTk4 = f("LifetimeInSeconds", &ihAv0, nil, nil, kl, &eaTk4)
+var sgumS = f("Question", &iLdlk, nil, nil, ks, &egumS)
+var s7NDu = f("RequesterAnnotation", &iLdlk, nil, nil, ks, &e7NDu)
+var sF8ZW = f("UniqueRequestToken", &ieXvk, nil, nil, ks, &eF8ZW)
+var s7WIo = f("AssignmentReviewPolicy", &iO97K, &mO97K, nil, kT, &e7WIo)
+var s1jFL = f("HITReviewPolicy", &iO97K, &mO97K, nil, kT, &e1jFL)
+var sUZiO = f("HITLayoutId", &iD6Hj, nil, nil, ks, &eUZiO)
+var si6wA = f("HITLayoutParameters", &i9rYV, &m9rYV, nil, kL, &ei6wA)
+var sRKMa = s(&iRKMa, &mRKMa, nil, kT, &eRKMa)
+var s4pzD = f("HIT", &iHXAH, &mHXAH, nil, kT, &e4pzD)
+var sDd6V = s(&iDd6V, &mDd6V, nil, kT, &eDd6V)
+var sby3w = f("Name", &iLdlk, nil, nil, ks, &eby3w)
+var sskQu = f("Keywords", &iLdlk, nil, nil, ks, &eskQu)
+var sgJ81 = f("Description", &iLdlk, nil, nil, ks, &egJ81)
+var suSa7 = f("QualificationTypeStatus", &imCgb, &mmCgb, nil, ke, &euSa7)
+var sIoku = f("RetryDelayInSeconds", &ihAv0, nil, nil, kl, &eIoku)
+var sAcCF = f("Test", &iLdlk, nil, nil, ks, &eAcCF)
+var siP9p = f("AnswerKey", &iLdlk, nil, nil, ks, &eiP9p)
+var s386W = f("TestDurationInSeconds", &ihAv0, nil, nil, kl, &e386W)
+var s3mUe = f("AutoGranted", &iQ92R, nil, nil, kz, &e3mUe)
+var sjUWw = f("AutoGrantedValue", &iaffA, nil, nil, ki, &ejUWw)
+var sWewk = s(&iWewk, &mWewk, nil, kT, &eWewk)
+var sscb5 = f("QualificationType", &ieuyn, &meuyn, nil, kT, &escb5)
+var srrVY = s(&irrVY, &mrrVY, nil, kT, &errVY)
+var sCguy = f("WorkerId", &ijSm3, nil, nil, ks, &eCguy)
+var sTnoJ = f("Reason", &iLdlk, nil, nil, ks, &eTnoJ)
+var sE8vl = s(&iE8vl, nil, nil, kT, &eE8vl)
+var sCyjo = s(&iCyjo, &mCyjo, nil, kT, &eCyjo)
+var s47NK = f("HITId", &iD6Hj, nil, nil, ks, &e47NK)
+var sKOU6 = s(&iKOU6, nil, nil, kT, &eKOU6)
+var sCZn4 = s(&iCZn4, &mCZn4, nil, kT, &eCZn4)
+var sPywg = f("QualificationTypeId", &iD6Hj, nil, nil, ks, &ePywg)
+var sngaY = s(&ingaY, nil, nil, kT, &engaY)
+var scSmQ = s(&icSmQ, &mcSmQ, nil, kT, &ecSmQ)
+var sodFV = f("WorkerId", &ijSm3, nil, nil, ks, &eodFV)
+var s5tdl = f("Reason", &iLdlk, nil, nil, ks, &e5tdl)
+var sAjVW = s(&iAjVW, nil, nil, kT, &eAjVW)
+var sKSVr = s(&iKSVr, &mKSVr, nil, kT, &eKSVr)
+var sX0hf = f("WorkerId", &ijSm3, nil, nil, ks, &eX0hf)
+var sCPX0 = f("QualificationTypeId", &iD6Hj, nil, nil, ks, &eCPX0)
+var sAz59 = f("Reason", &iLdlk, nil, nil, ks, &eAz59)
+var shS6t = s(&ihS6t, nil, nil, kT, &ehS6t)
+var sT8n7 = s(&iT8n7, nil, nil, kT, &eT8n7)
+var seNOF = s(&ieNOF, &meNOF, nil, kT, &eeNOF)
+var sz9uC = f("AvailableBalance", &ia2Dt, nil, nil, ks, &ez9uC)
+var suf9n = f("OnHoldBalance", &ia2Dt, nil, nil, ks, &euf9n)
+var sfXHf = s(&ifXHf, &mfXHf, nil, kT, &efXHf)
+var sUyK0 = f("AssignmentId", &iD6Hj, nil, nil, ks, &eUyK0)
+var s5Sae = s(&i5Sae, &m5Sae, nil, kT, &e5Sae)
+var seOUr = f("Assignment", &iibG2, &mibG2, nil, kT, &eeOUr)
+var sJNEz = f("HIT", &iHXAH, &mHXAH, nil, kT, &eJNEz)
+var sOUoI = s(&iOUoI, &mOUoI, nil, kT, &eOUoI)
+var s2yml = f("AssignmentId", &iD6Hj, nil, nil, ks, &e2yml)
+var sGdE3 = f("QuestionIdentifier", &iLdlk, nil, nil, ks, &eGdE3)
+var s1yG9 = s(&i1yG9, &m1yG9, nil, kT, &e1yG9)
+var sFYIf = f("FileUploadURL", &iLdlk, nil, nil, ks, &eFYIf)
+var sHCPN = s(&iHCPN, &mHCPN, nil, kT, &eHCPN)
+var sPPFz = f("HITId", &iD6Hj, nil, nil, ks, &ePPFz)
+var s7MqD = s(&i7MqD, &m7MqD, nil, kT, &e7MqD)
+var s1kuz = f("HIT", &iHXAH, &mHXAH, nil, kT, &e1kuz)
+var sv0wg = s(&iv0wg, &mv0wg, nil, kT, &ev0wg)
+var s8eHq = f("QualificationTypeId", &iD6Hj, nil, nil, ks, &e8eHq)
+var sDak4 = f("WorkerId", &ijSm3, nil, nil, ks, &eDak4)
+var sG0G8 = s(&iG0G8, &mG0G8, nil, kT, &eG0G8)
+var scVAP = f("Qualification", &ib1ev, &mb1ev, nil, kT, &ecVAP)
+var sxyz4 = s(&ixyz4, &mxyz4, nil, kT, &exyz4)
+var sH0rE = f("QualificationTypeId", &iD6Hj, nil, nil, ks, &eH0rE)
+var sFPOk = s(&iFPOk, &mFPOk, nil, kT, &eFPOk)
+var svJzN = f("QualificationType", &ieuyn, &meuyn, nil, kT, &evJzN)
+var sndSa = s(&indSa, &mndSa, nil, kT, &endSa)
+var sJEwg = f("HITId", &iD6Hj, nil, nil, ks, &eJEwg)
+var sm5y9 = f("NextToken", &iMfLZ, nil, nil, ks, &em5y9)
+var szOK6 = f("MaxResults", &iLfkm, nil, nil, ki, &ezOK6)
+var sQ7zb = f("AssignmentStatuses", &ir3Op, &mr3Op, nil, kL, &eQ7zb)
+var sXpak = s(&iXpak, &mXpak, nil, kT, &eXpak)
+var s3etV = f("NextToken", &iMfLZ, nil, nil, ks, &e3etV)
+var s2cCh = f("NumResults", &iaffA, nil, nil, ki, &e2cCh)
+var sE2Sr = f("Assignments", &i6WEZ, &m6WEZ, nil, kL, &eE2Sr)
+var s1Rqu = s(&i1Rqu, &m1Rqu, nil, kT, &e1Rqu)
+var sRzkU = f("HITId", &iD6Hj, nil, nil, ks, &eRzkU)
+var sXXv9 = f("AssignmentId", &iD6Hj, nil, nil, ks, &eXXv9)
+var scFU7 = f("NextToken", &iMfLZ, nil, nil, ks, &ecFU7)
+var sZlrQ = f("MaxResults", &iLfkm, nil, nil, ki, &eZlrQ)
+var sZfTU = s(&iZfTU, &mZfTU, nil, kT, &eZfTU)
+var sppBL = f("NumResults", &iaffA, nil, nil, ki, &eppBL)
+var sQAJ5 = f("NextToken", &iMfLZ, nil, nil, ks, &eQAJ5)
+var s4Vqd = f("BonusPayments", &iSNRN, &mSNRN, nil, kL, &e4Vqd)
+var seHzy = s(&ieHzy, &meHzy, nil, kT, &eeHzy)
+var stJZY = f("QualificationTypeId", &iD6Hj, nil, nil, ks, &etJZY)
+var sZP6F = f("NextToken", &iMfLZ, nil, nil, ks, &eZP6F)
+var swUpH = f("MaxResults", &iLfkm, nil, nil, ki, &ewUpH)
+var sNuXc = s(&iNuXc, &mNuXc, nil, kT, &eNuXc)
+var s8PbL = f("NextToken", &iMfLZ, nil, nil, ks, &e8PbL)
+var sXCel = f("NumResults", &iaffA, nil, nil, ki, &eXCel)
+var shfHj = f("HITs", &i9D4u, &m9D4u, nil, kL, &ehfHj)
+var siVXp = s(&iiVXp, &miVXp, nil, kT, &eiVXp)
+var scM56 = f("NextToken", &iMfLZ, nil, nil, ks, &ecM56)
+var sfAtX = f("MaxResults", &iLfkm, nil, nil, ki, &efAtX)
+var sRnjC = s(&iRnjC, &mRnjC, nil, kT, &eRnjC)
+var si8jA = f("NextToken", &iMfLZ, nil, nil, ks, &ei8jA)
+var svQ1l = f("NumResults", &iaffA, nil, nil, ki, &evQ1l)
+var snRLI = f("HITs", &i9D4u, &m9D4u, nil, kL, &enRLI)
+var sB7Cy = s(&iB7Cy, &mB7Cy, nil, kT, &eB7Cy)
+var sNKIZ = f("QualificationTypeId", &iD6Hj, nil, nil, ks, &eNKIZ)
+var scJPE = f("NextToken", &iMfLZ, nil, nil, ks, &ecJPE)
+var sO0L2 = f("MaxResults", &iLfkm, nil, nil, ki, &eO0L2)
+var s4pEp = s(&i4pEp, &m4pEp, nil, kT, &e4pEp)
+var sgSMg = f("NumResults", &iaffA, nil, nil, ki, &egSMg)
+var shZaG = f("NextToken", &iMfLZ, nil, nil, ks, &ehZaG)
+var sUHe7 = f("QualificationRequests", &iCzJx, &mCzJx, nil, kL, &eUHe7)
+var s3TAB = s(&i3TAB, &m3TAB, nil, kT, &e3TAB)
+var sUTf3 = f("Query", &iLdlk, nil, nil, ks, &eUTf3)
+var srfNP = f("MustBeRequestable", &iQ92R, nil, nil, kz, &erfNP)
+var scrTt = f("MustBeOwnedByCaller", &iQ92R, nil, nil, kz, &ecrTt)
+var s2C2W = f("NextToken", &iMfLZ, nil, nil, ks, &e2C2W)
+var sx9zI = f("MaxResults", &iLfkm, nil, nil, ki, &ex9zI)
+var sbrVw = s(&ibrVw, &mbrVw, nil, kT, &ebrVw)
+var s5BqG = f("NumResults", &iaffA, nil, nil, ki, &e5BqG)
+var s9nK0 = f("NextToken", &iMfLZ, nil, nil, ks, &e9nK0)
+var sCu4N = f("QualificationTypes", &irsH0, &mrsH0, nil, kL, &eCu4N)
+var s24Pj = s(&i24Pj, &m24Pj, nil, kT, &e24Pj)
+var sog8s = f("HITTypeId", &iD6Hj, nil, nil, ks, &eog8s)
+var sTRB6 = f("Status", &iQ4bT, &mQ4bT, nil, ke, &eTRB6)
+var sLQrI = f("NextToken", &iMfLZ, nil, nil, ks, &eLQrI)
+var s3GWL = f("MaxResults", &iLfkm, nil, nil, ki, &e3GWL)
+var s8e8F = s(&i8e8F, &m8e8F, nil, kT, &e8e8F)
+var saQGi = f("NextToken", &iMfLZ, nil, nil, ks, &eaQGi)
+var sUZ3F = f("NumResults", &iaffA, nil, nil, ki, &eUZ3F)
+var sRJZh = f("HITs", &i9D4u, &m9D4u, nil, kL, &eRJZh)
+var s7gM7 = s(&i7gM7, &m7gM7, nil, kT, &e7gM7)
+var sgfCF = f("HITId", &iD6Hj, nil, nil, ks, &egfCF)
+var sv4Ke = f("PolicyLevels", &iUyIH, &mUyIH, nil, kL, &ev4Ke)
+var shXBx = f("RetrieveActions", &iQ92R, nil, nil, kz, &ehXBx)
+var sLUSp = f("RetrieveResults", &iQ92R, nil, nil, kz, &eLUSp)
+var srnEv = f("NextToken", &iMfLZ, nil, nil, ks, &ernEv)
+var s4Ava = f("MaxResults", &iLfkm, nil, nil, ki, &e4Ava)
+var s3Dsn = s(&i3Dsn, &m3Dsn, nil, kT, &e3Dsn)
+var sgar7 = f("HITId", &iD6Hj, nil, nil, ks, &egar7)
+var sZxlQ = f("AssignmentReviewPolicy", &iO97K, &mO97K, nil, kT, &eZxlQ)
+var s5orb = f("HITReviewPolicy", &iO97K, &mO97K, nil, kT, &e5orb)
+var siYNF = f("AssignmentReviewReport", &iV6Tb, &mV6Tb, nil, kT, &eiYNF)
+var sMhSo = f("HITReviewReport", &iV6Tb, &mV6Tb, nil, kT, &eMhSo)
+var seP93 = f("NextToken", &iMfLZ, nil, nil, ks, &eeP93)
+var sirAi = s(&iirAi, &mirAi, nil, kT, &eirAi)
+var sDSno = f("NextToken", &iMfLZ, nil, nil, ks, &eDSno)
+var ssAtC = f("MaxResults", &iLfkm, nil, nil, ki, &esAtC)
+var sfFt3 = s(&ifFt3, &mfFt3, nil, kT, &efFt3)
+var s6evs = f("NextToken", &iMfLZ, nil, nil, ks, &e6evs)
+var sDFho = f("NumResults", &iaffA, nil, nil, ki, &eDFho)
+var s1BVD = f("WorkerBlocks", &ihUvP, &mhUvP, nil, kL, &e1BVD)
+var sHxnE = s(&iHxnE, &mHxnE, nil, kT, &eHxnE)
+var s6fxr = f("QualificationTypeId", &iD6Hj, nil, nil, ks, &e6fxr)
+var sTXI2 = f("Status", &iZnLo, &mZnLo, nil, ke, &eTXI2)
+var s9ihM = f("NextToken", &iMfLZ, nil, nil, ks, &e9ihM)
+var sONOd = f("MaxResults", &iLfkm, nil, nil, ki, &eONOd)
+var s5mym = s(&i5mym, &m5mym, nil, kT, &e5mym)
+var sTQOd = f("NextToken", &iMfLZ, nil, nil, ks, &eTQOd)
+var sCcYB = f("NumResults", &iaffA, nil, nil, ki, &eCcYB)
+var spO9R = f("Qualifications", &i8i2e, &m8i2e, nil, kL, &epO9R)
+var sMJ5b = s(&iMJ5b, &mMJ5b, nil, kT, &eMJ5b)
+var sEk3R = f("Subject", &iLdlk, nil, nil, ks, &eEk3R)
+var snFdI = f("MessageText", &iLdlk, nil, nil, ks, &enFdI)
+var sTBSb = f("WorkerIds", &ipbcQ, &mpbcQ, nil, kL, &eTBSb)
+var s08IG = s(&i08IG, &m08IG, nil, kT, &e08IG)
+var sqFGb = f("NotifyWorkersFailureStatuses", &iY1mO, &mY1mO, nil, kL, &eqFGb)
+var s5bhY = s(&i5bhY, &m5bhY, nil, kT, &e5bhY)
+var sFEQM = f("AssignmentId", &iD6Hj, nil, nil, ks, &eFEQM)
+var s3ibG = f("RequesterFeedback", &iLdlk, nil, nil, ks, &e3ibG)
+var sfGrQ = s(&ifGrQ, nil, nil, kT, &efGrQ)
+var s9taZ = s(&i9taZ, &m9taZ, nil, kT, &e9taZ)
+var sANJk = f("QualificationRequestId", &iLdlk, nil, nil, ks, &eANJk)
+var s1CIp = f("Reason", &iLdlk, nil, nil, ks, &e1CIp)
+var sCh66 = s(&iCh66, nil, nil, kT, &eCh66)
+var sTLeT = s(&iTLeT, &mTLeT, nil, kT, &eTLeT)
+var s2giY = f("WorkerId", &ijSm3, nil, nil, ks, &e2giY)
+var spAz8 = f("BonusAmount", &ia2Dt, nil, nil, ks, &epAz8)
+var s1Pk7 = f("AssignmentId", &iD6Hj, nil, nil, ks, &e1Pk7)
+var sKGmd = f("Reason", &iLdlk, nil, nil, ks, &eKGmd)
+var sGSq0 = f("UniqueRequestToken", &ieXvk, nil, nil, ks, &eGSq0)
+var smUsL = s(&imUsL, nil, nil, kT, &emUsL)
+var sLQqd = s(&iLQqd, &mLQqd, nil, kT, &eLQqd)
+var s0C73 = f("Notification", &iab7S, &mab7S, nil, kT, &e0C73)
+var sHXq4 = f("TestEventType", &iTc7z, &mTc7z, nil, ke, &eHXq4)
+var sebPC = s(&iebPC, nil, nil, kT, &eebPC)
+var s1MKn = s(&i1MKn, &m1MKn, nil, kT, &e1MKn)
+var skLiQ = f("HITId", &iD6Hj, nil, nil, ks, &ekLiQ)
+var sr6p6 = f("ExpireAt", &inIVj, nil, nil, kt, &er6p6)
+var sdmjj = s(&idmjj, nil, nil, kT, &edmjj)
+var sP0WX = s(&iP0WX, &mP0WX, nil, kT, &eP0WX)
+var sYfva = f("HITId", &iD6Hj, nil, nil, ks, &eYfva)
+var sLwhj = f("Revert", &iQ92R, nil, nil, kz, &eLwhj)
+var s9A12 = s(&i9A12, nil, nil, kT, &e9A12)
+var sjfZF = s(&ijfZF, &mjfZF, nil, kT, &ejfZF)
+var shp1M = f("HITId", &iD6Hj, nil, nil, ks, &ehp1M)
+var sa6KT = f("HITTypeId", &iD6Hj, nil, nil, ks, &ea6KT)
+var svnqe = s(&ivnqe, nil, nil, kT, &evnqe)
+var sWJH2 = s(&iWJH2, &mWJH2, nil, kT, &eWJH2)
+var sUzIA = f("HITTypeId", &iD6Hj, nil, nil, ks, &eUzIA)
+var sTGQs = f("Notification", &iab7S, &mab7S, nil, kT, &eTGQs)
+var srVMp = f("Active", &iQ92R, nil, nil, kz, &erVMp)
+var slI3M = s(&ilI3M, nil, nil, kT, &elI3M)
+var saJrP = s(&iaJrP, &maJrP, nil, kT, &eaJrP)
+var sefMm = f("QualificationTypeId", &iD6Hj, nil, nil, ks, &eefMm)
+var sRp54 = f("Description", &iLdlk, nil, nil, ks, &eRp54)
+var sQm1U = f("QualificationTypeStatus", &imCgb, &mmCgb, nil, ke, &eQm1U)
+var sJ5KQ = f("Test", &iLdlk, nil, nil, ks, &eJ5KQ)
+var sKEcI = f("AnswerKey", &iLdlk, nil, nil, ks, &eKEcI)
+var sP2c3 = f("TestDurationInSeconds", &ihAv0, nil, nil, kl, &eP2c3)
+var sShEy = f("RetryDelayInSeconds", &ihAv0, nil, nil, kl, &eShEy)
+var s2zQJ = f("AutoGranted", &iQ92R, nil, nil, kz, &e2zQJ)
+var sPGb3 = f("AutoGrantedValue", &iaffA, nil, nil, ki, &ePGb3)
+var s4bGk = s(&i4bGk, &m4bGk, nil, kT, &e4bGk)
+var sywL2 = f("QualificationType", &ieuyn, &meuyn, nil, kT, &eywL2)
+
+var AcceptQualificationRequest = &siOFF
+
+var ApproveAssignment = &ssryw
+
+var AssociateQualificationWithWorker = &s26td
+
+var CreateAdditionalAssignmentsForHIT = &sI2yJ
+
+var CreateHIT = &sx87C
+
+var CreateHITType = &s3LwV
+
+var CreateHITWithHITType = &sQP0S
+
+var CreateQualificationType = &s33e9
+
+var CreateWorkerBlock = &sgRFT
+
+var DeleteHIT = &sm9pD
+
+var DeleteQualificationType = &sGwMP
+
+var DeleteWorkerBlock = &siDac
+
+var DisassociateQualificationFromWorker = &sIvxp
+
+var GetAccountBalance = &sFDC1
+
+var GetAssignment = &slcli
+
+var GetFileUploadURL = &s8MOE
+
+var GetHIT = &s8Mnv
+
+var GetQualificationScore = &s4Qxt
+
+var GetQualificationType = &sOR5q
+
+var ListAssignmentsForHIT = &sCbjE
+
+var ListBonusPayments = &sHrya
+
+var ListHITs = &stJBF
+
+var ListHITsForQualificationType = &sVn1i
+
+var ListQualificationRequests = &sqG6C
+
+var ListQualificationTypes = &sunIi
+
+var ListReviewableHITs = &sQi9B
+
+var ListReviewPolicyResultsForHIT = &sKKG6
+
+var ListWorkerBlocks = &s9Mr1
+
+var ListWorkersWithQualificationType = &swktd
+
+var NotifyWorkers = &suArz
+
+var RejectAssignment = &sVpeo
+
+var RejectQualificationRequest = &sWQJA
+
+var SendBonus = &sGoa1
+
+var SendTestEventNotification = &synkN
+
+var UpdateExpirationForHIT = &sPMVb
+
+var UpdateHITReviewStatus = &sc4F8
+
+var UpdateHITTypeOfHIT = &swoi8
+
+var UpdateNotificationSettings = &sYPI7
+
+var UpdateQualificationType = &srm5G
+
+var _MTurkRequesterServiceV20170117 = &szuVb
+
+var Assignment = &sibG2
+var Assignment_AssignmentId = &sekXh
+var Assignment_WorkerId = &sXpmF
+var Assignment_HITId = &sPRKT
+var Assignment_AssignmentStatus = &sO7GP
+var Assignment_AutoApprovalTime = &stL9R
+var Assignment_AcceptTime = &s2Gh6
+var Assignment_SubmitTime = &suYtb
+var Assignment_ApprovalTime = &sVv7Q
+var Assignment_RejectionTime = &s9aIZ
+var Assignment_Deadline = &sWQKp
+var Assignment_Answer = &seLDQ
+var Assignment_RequesterFeedback = &syqYx
+
+var _AssignmentList = &s6WEZ
+var _AssignmentList_member = &sLnXp
+
+var AssignmentStatus = &sv8JM
+var AssignmentStatus_Submitted = &sXEwL
+var AssignmentStatus_Approved = &sUinc
+var AssignmentStatus_Rejected = &seUQA
+
+var _AssignmentStatusList = &sr3Op
+var _AssignmentStatusList_member = &szTiQ
+
+var BonusPayment = &sLPce
+var BonusPayment_WorkerId = &s0a8A
+var BonusPayment_BonusAmount = &ssndE
+var BonusPayment_AssignmentId = &sQAWL
+var BonusPayment_Reason = &syP8t
+var BonusPayment_GrantTime = &sOwt2
+
+var _BonusPaymentList = &sSNRN
+var _BonusPaymentList_member = &sf4Ld
+
+var _Boolean = &sQ92R
+
+var Comparator = &sfqSS
+var Comparator_LessThan = &s1mta
+var Comparator_LessThanOrEqualTo = &sARqz
+var Comparator_GreaterThan = &snd1x
+var Comparator_GreaterThanOrEqualTo = &sBOx7
+var Comparator_EqualTo = &sXn3R
+var Comparator_NotEqualTo = &sZgW0
+var Comparator_Exists = &sqQZk
+var Comparator_DoesNotExist = &svCmm
+var Comparator_In = &soqSy
+var Comparator_NotIn = &saRNj
+
+var _CountryParameters = &sjzIK
+
+var _CurrencyAmount = &sa2Dt
+
+var _CustomerId = &sjSm3
+
+var _CustomerIdList = &spbcQ
+var _CustomerIdList_member = &sEkcv
+
+var _EntityId = &sD6Hj
+
+var EventType = &sTc7z
+var EventType_AssignmentAccepted = &sBGrG
+var EventType_AssignmentAbandoned = &s2fQx
+var EventType_AssignmentReturned = &sTuGr
+var EventType_AssignmentSubmitted = &sM5m1
+var EventType_AssignmentRejected = &sM7tE
+var EventType_AssignmentApproved = &s3rrw
+var EventType_HITCreated = &sYe6v
+var EventType_HITExpired = &sbILM
+var EventType_HITReviewable = &sSBSi
+var EventType_HITExtended = &s9MTV
+var EventType_HITDisposed = &stKyH
+var EventType_Ping = &sVYZd
+
+var _EventTypeList = &sRZSi
+var _EventTypeList_member = &svZoK
+
+var _ExceptionMessage = &s9iqi
+
+var HIT = &sHXAH
+var HIT_HITId = &sGdgo
+var HIT_HITTypeId = &skAkL
+var HIT_HITGroupId = &sqkzu
+var HIT_HITLayoutId = &sgeCk
+var HIT_CreationTime = &sw8j3
+var HIT_Title = &s3CFb
+var HIT_Description = &sKn58
+var HIT_Question = &sSjfc
+var HIT_Keywords = &sr5n8
+var HIT_HITStatus = &sj8BC
+var HIT_MaxAssignments = &sPe4S
+var HIT_Reward = &sB3dx
+var HIT_AutoApprovalDelayInSeconds = &s0YHo
+var HIT_Expiration = &sIroi
+var HIT_AssignmentDurationInSeconds = &sC40S
+var HIT_RequesterAnnotation = &ssxIr
+var HIT_QualificationRequirements = &sA2kH
+var HIT_HITReviewStatus = &sWmYE
+var HIT_NumberOfAssignmentsPending = &slomo
+var HIT_NumberOfAssignmentsAvailable = &sCWpu
+var HIT_NumberOfAssignmentsCompleted = &s8Aqo
+
+var HITAccessActions = &sgrBZ
+var HITAccessActions_Accept = &sijzh
+var HITAccessActions_PreviewAndAccept = &ssPxa
+var HITAccessActions_DiscoverPreviewAndAccept = &s8TCM
+
+var HITLayoutParameter = &snh1Q
+var HITLayoutParameter_Name = &sk6Ub
+var HITLayoutParameter_Value = &sJ0YY
+
+var _HITLayoutParameterList = &s9rYV
+var _HITLayoutParameterList_member = &sBuKc
+
+var _HITList = &s9D4u
+var _HITList_member = &sjh2G
+
+var HITReviewStatus = &sGlWv
+var HITReviewStatus_NotReviewed = &sfjxo
+var HITReviewStatus_MarkedForReview = &sqmm2
+var HITReviewStatus_ReviewedAppropriate = &sC7dO
+var HITReviewStatus_ReviewedInappropriate = &sG5i6
+
+var HITStatus = &sLXWu
+var HITStatus_Assignable = &sg8QF
+var HITStatus_Unassignable = &sP4mT
+var HITStatus_Reviewable = &sSy5Y
+var HITStatus_Reviewing = &skvG7
+var HITStatus_Disposed = &sy92G
+
+var _IdempotencyToken = &seXvk
+
+var _Integer = &saffA
+
+var _IntegerList = &sXs6v
+var _IntegerList_member = &sZgJy
+
+var Locale = &s41er
+var Locale_Country = &sw884
+var Locale_Subdivision = &sFcyr
+
+var _LocaleList = &s87nJ
+var _LocaleList_member = &sjdiK
+
+var _Long = &shAv0
+
+var NotificationSpecification = &sab7S
+var NotificationSpecification_Destination = &sWOK2
+var NotificationSpecification_Transport = &sQQrJ
+var NotificationSpecification_Version = &sozwN
+var NotificationSpecification_EventTypes = &sWYDi
+
+var NotificationTransport = &saQJh
+var NotificationTransport_Email = &swh9J
+var NotificationTransport_SQS = &sCCDx
+var NotificationTransport_SNS = &sqQWn
+
+var NotifyWorkersFailureCode = &sS4ef
+var NotifyWorkersFailureCode_SoftFailure = &s8nxB
+var NotifyWorkersFailureCode_HardFailure = &sllUp
+
+var NotifyWorkersFailureStatus = &ssNyM
+var NotifyWorkersFailureStatus_NotifyWorkersFailureCode = &seweb
+var NotifyWorkersFailureStatus_NotifyWorkersFailureMessage = &skrmb
+var NotifyWorkersFailureStatus_WorkerId = &s185g
+
+var _NotifyWorkersFailureStatusList = &sY1mO
+var _NotifyWorkersFailureStatusList_member = &sWhdz
+
+var _PaginationToken = &sMfLZ
+
+var ParameterMapEntry = &sjZBr
+var ParameterMapEntry_Key = &slTk5
+var ParameterMapEntry_Values = &sYGRJ
+
+var _ParameterMapEntryList = &swsUp
+var _ParameterMapEntryList_member = &stnSa
+
+var PolicyParameter = &sGA58
+var PolicyParameter_Key = &s66Qx
+var PolicyParameter_Values = &syiV8
+var PolicyParameter_MapEntries = &sOB88
+
+var _PolicyParameterList = &sZfYO
+var _PolicyParameterList_member = &sNXmT
+
+var Qualification = &sb1ev
+var Qualification_QualificationTypeId = &stleP
+var Qualification_WorkerId = &s9Lz2
+var Qualification_GrantTime = &smLbU
+var Qualification_IntegerValue = &sUg3K
+var Qualification_LocaleValue = &sXnvR
+var Qualification_Status = &s1xAg
+
+var _QualificationList = &s8i2e
+var _QualificationList_member = &sFCZS
+
+var QualificationRequest = &sf5AA
+var QualificationRequest_QualificationRequestId = &skXlX
+var QualificationRequest_QualificationTypeId = &sv8yu
+var QualificationRequest_WorkerId = &sVpyB
+var QualificationRequest_Test = &spY3C
+var QualificationRequest_Answer = &su9yA
+var QualificationRequest_SubmitTime = &skJKa
+
+var _QualificationRequestList = &sCzJx
+var _QualificationRequestList_member = &sa6UH
+
+var QualificationRequirement = &s6CRP
+var QualificationRequirement_QualificationTypeId = &s5aRU
+var QualificationRequirement_Comparator = &sab2m
+var QualificationRequirement_IntegerValues = &s2cCn
+var QualificationRequirement_LocaleValues = &sBaR5
+var QualificationRequirement_RequiredToPreview = &sjGOH
+var QualificationRequirement_ActionsGuarded = &stOMA
+
+var _QualificationRequirementList = &sjUFV
+var _QualificationRequirementList_member = &sgmCj
+
+var QualificationStatus = &sZnLo
+var QualificationStatus_Granted = &sdnC2
+var QualificationStatus_Revoked = &smJ1s
+
+var QualificationType = &seuyn
+var QualificationType_QualificationTypeId = &ssVUx
+var QualificationType_CreationTime = &sLrt9
+var QualificationType_Name = &sDWWK
+var QualificationType_Description = &snNpJ
+var QualificationType_Keywords = &sAykA
+var QualificationType_QualificationTypeStatus = &skKWx
+var QualificationType_Test = &s6QsC
+var QualificationType_TestDurationInSeconds = &seWTX
+var QualificationType_AnswerKey = &s1Ih7
+var QualificationType_RetryDelayInSeconds = &sDZ4h
+var QualificationType_IsRequestable = &scH5J
+var QualificationType_AutoGranted = &sg5i1
+var QualificationType_AutoGrantedValue = &sVy3d
+
+var _QualificationTypeList = &srsH0
+var _QualificationTypeList_member = &sYFeo
+
+var QualificationTypeStatus = &smCgb
+var QualificationTypeStatus_Active = &swnkp
+var QualificationTypeStatus_Inactive = &sfS0b
+
+var RequestError = &saUU4
+var RequestError_Message = &sRtle
+var RequestError_TurkErrorCode = &s191l
+
+var _ResultSize = &sLfkm
+
+var ReviewableHITStatus = &sQ4bT
+var ReviewableHITStatus_Reviewable = &s9ZK8
+var ReviewableHITStatus_Reviewing = &slNGh
+
+var ReviewActionDetail = &sMgmr
+var ReviewActionDetail_ActionId = &smBVi
+var ReviewActionDetail_ActionName = &sNZJ3
+var ReviewActionDetail_TargetId = &syWNJ
+var ReviewActionDetail_TargetType = &ssJWW
+var ReviewActionDetail_Status = &soMAi
+var ReviewActionDetail_CompleteTime = &sNpAw
+var ReviewActionDetail_Result = &sk2px
+var ReviewActionDetail_ErrorCode = &s1oNv
+
+var _ReviewActionDetailList = &sc1BW
+var _ReviewActionDetailList_member = &sEAmC
+
+var ReviewActionStatus = &ssCzk
+var ReviewActionStatus_Intended = &syx35
+var ReviewActionStatus_Succeeded = &sDXIS
+var ReviewActionStatus_Failed = &sHhLK
+var ReviewActionStatus_Cancelled = &s1yE3
+
+var ReviewPolicy = &sO97K
+var ReviewPolicy_PolicyName = &s0ahi
+var ReviewPolicy_Parameters = &srbqv
+
+var ReviewPolicyLevel = &smvvY
+var ReviewPolicyLevel_Assignment = &smlWS
+var ReviewPolicyLevel_HIT = &sRIzN
+
+var _ReviewPolicyLevelList = &sUyIH
+var _ReviewPolicyLevelList_member = &sXgom
+
+var ReviewReport = &sV6Tb
+var ReviewReport_ReviewResults = &s5nfF
+var ReviewReport_ReviewActions = &s3tbC
+
+var ReviewResultDetail = &sqZqa
+var ReviewResultDetail_ActionId = &s6ikk
+var ReviewResultDetail_SubjectId = &sDko1
+var ReviewResultDetail_SubjectType = &sCpHJ
+var ReviewResultDetail_QuestionId = &s2v8n
+var ReviewResultDetail_Key = &sjABY
+var ReviewResultDetail_Value = &sC2lf
+
+var _ReviewResultDetailList = &sQdH6
+var _ReviewResultDetailList_member = &sHO2m
+
+var ServiceFault = &sLLV9
+var ServiceFault_Message = &sAx4D
+var ServiceFault_TurkErrorCode = &sFmAz
+
+var _String = &sLdlk
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _Timestamp = &snIVj
+
+var _TurkErrorCode = &skk7y
+
+var WorkerBlock = &sBNpT
+var WorkerBlock_WorkerId = &sxscF
+var WorkerBlock_Reason = &s3KRf
+
+var _WorkerBlockList = &shUvP
+var _WorkerBlockList_member = &sOnWp
+
+var AcceptQualificationRequestRequest = &s1FXh
+var AcceptQualificationRequestRequest_QualificationRequestId = &sUSyf
+var AcceptQualificationRequestRequest_IntegerValue = &sV5dy
+
+var AcceptQualificationRequestResponse = &s1kze
+
+var ApproveAssignmentRequest = &sy91f
+var ApproveAssignmentRequest_AssignmentId = &sJXMW
+var ApproveAssignmentRequest_RequesterFeedback = &sPsr3
+var ApproveAssignmentRequest_OverrideRejection = &snkKa
+
+var ApproveAssignmentResponse = &sNDy0
+
+var AssociateQualificationWithWorkerRequest = &sAhbI
+var AssociateQualificationWithWorkerRequest_QualificationTypeId = &s4kDT
+var AssociateQualificationWithWorkerRequest_WorkerId = &sAhFW
+var AssociateQualificationWithWorkerRequest_IntegerValue = &sG7rz
+var AssociateQualificationWithWorkerRequest_SendNotification = &spUZc
+
+var AssociateQualificationWithWorkerResponse = &siYbV
+
+var CreateAdditionalAssignmentsForHITRequest = &sw3xE
+var CreateAdditionalAssignmentsForHITRequest_HITId = &s0M7p
+var CreateAdditionalAssignmentsForHITRequest_NumberOfAdditionalAssignments = &sWyro
+var CreateAdditionalAssignmentsForHITRequest_UniqueRequestToken = &scsEC
+
+var CreateAdditionalAssignmentsForHITResponse = &sYFpN
+
+var CreateHITRequest = &suepK
+var CreateHITRequest_MaxAssignments = &sjpXp
+var CreateHITRequest_AutoApprovalDelayInSeconds = &sv8kL
+var CreateHITRequest_LifetimeInSeconds = &srGaO
+var CreateHITRequest_AssignmentDurationInSeconds = &sJh5G
+var CreateHITRequest_Reward = &sqiZw
+var CreateHITRequest_Title = &sCJyB
+var CreateHITRequest_Keywords = &shGma
+var CreateHITRequest_Description = &saszP
+var CreateHITRequest_Question = &sPSyk
+var CreateHITRequest_RequesterAnnotation = &sNax7
+var CreateHITRequest_QualificationRequirements = &spWg9
+var CreateHITRequest_UniqueRequestToken = &sssie
+var CreateHITRequest_AssignmentReviewPolicy = &sayj1
+var CreateHITRequest_HITReviewPolicy = &sjaMQ
+var CreateHITRequest_HITLayoutId = &sIFzn
+var CreateHITRequest_HITLayoutParameters = &sAxPe
+
+var CreateHITResponse = &sL0AW
+var CreateHITResponse_HIT = &skzfs
+
+var CreateHITTypeRequest = &sMUzy
+var CreateHITTypeRequest_AutoApprovalDelayInSeconds = &sVi2j
+var CreateHITTypeRequest_AssignmentDurationInSeconds = &sq1GP
+var CreateHITTypeRequest_Reward = &s49f1
+var CreateHITTypeRequest_Title = &sT8pD
+var CreateHITTypeRequest_Keywords = &sdkro
+var CreateHITTypeRequest_Description = &s5Tzp
+var CreateHITTypeRequest_QualificationRequirements = &sa7tn
+
+var CreateHITTypeResponse = &sPdx1
+var CreateHITTypeResponse_HITTypeId = &sQ938
+
+var CreateHITWithHITTypeRequest = &sVnoZ
+var CreateHITWithHITTypeRequest_HITTypeId = &sRDkm
+var CreateHITWithHITTypeRequest_MaxAssignments = &skoFs
+var CreateHITWithHITTypeRequest_LifetimeInSeconds = &saTk4
+var CreateHITWithHITTypeRequest_Question = &sgumS
+var CreateHITWithHITTypeRequest_RequesterAnnotation = &s7NDu
+var CreateHITWithHITTypeRequest_UniqueRequestToken = &sF8ZW
+var CreateHITWithHITTypeRequest_AssignmentReviewPolicy = &s7WIo
+var CreateHITWithHITTypeRequest_HITReviewPolicy = &s1jFL
+var CreateHITWithHITTypeRequest_HITLayoutId = &sUZiO
+var CreateHITWithHITTypeRequest_HITLayoutParameters = &si6wA
+
+var CreateHITWithHITTypeResponse = &sRKMa
+var CreateHITWithHITTypeResponse_HIT = &s4pzD
+
+var CreateQualificationTypeRequest = &sDd6V
+var CreateQualificationTypeRequest_Name = &sby3w
+var CreateQualificationTypeRequest_Keywords = &sskQu
+var CreateQualificationTypeRequest_Description = &sgJ81
+var CreateQualificationTypeRequest_QualificationTypeStatus = &suSa7
+var CreateQualificationTypeRequest_RetryDelayInSeconds = &sIoku
+var CreateQualificationTypeRequest_Test = &sAcCF
+var CreateQualificationTypeRequest_AnswerKey = &siP9p
+var CreateQualificationTypeRequest_TestDurationInSeconds = &s386W
+var CreateQualificationTypeRequest_AutoGranted = &s3mUe
+var CreateQualificationTypeRequest_AutoGrantedValue = &sjUWw
+
+var CreateQualificationTypeResponse = &sWewk
+var CreateQualificationTypeResponse_QualificationType = &sscb5
+
+var CreateWorkerBlockRequest = &srrVY
+var CreateWorkerBlockRequest_WorkerId = &sCguy
+var CreateWorkerBlockRequest_Reason = &sTnoJ
+
+var CreateWorkerBlockResponse = &sE8vl
+
+var DeleteHITRequest = &sCyjo
+var DeleteHITRequest_HITId = &s47NK
+
+var DeleteHITResponse = &sKOU6
+
+var DeleteQualificationTypeRequest = &sCZn4
+var DeleteQualificationTypeRequest_QualificationTypeId = &sPywg
+
+var DeleteQualificationTypeResponse = &sngaY
+
+var DeleteWorkerBlockRequest = &scSmQ
+var DeleteWorkerBlockRequest_WorkerId = &sodFV
+var DeleteWorkerBlockRequest_Reason = &s5tdl
+
+var DeleteWorkerBlockResponse = &sAjVW
+
+var DisassociateQualificationFromWorkerRequest = &sKSVr
+var DisassociateQualificationFromWorkerRequest_WorkerId = &sX0hf
+var DisassociateQualificationFromWorkerRequest_QualificationTypeId = &sCPX0
+var DisassociateQualificationFromWorkerRequest_Reason = &sAz59
+
+var DisassociateQualificationFromWorkerResponse = &shS6t
+
+var GetAccountBalanceRequest = &sT8n7
+
+var GetAccountBalanceResponse = &seNOF
+var GetAccountBalanceResponse_AvailableBalance = &sz9uC
+var GetAccountBalanceResponse_OnHoldBalance = &suf9n
+
+var GetAssignmentRequest = &sfXHf
+var GetAssignmentRequest_AssignmentId = &sUyK0
+
+var GetAssignmentResponse = &s5Sae
+var GetAssignmentResponse_Assignment = &seOUr
+var GetAssignmentResponse_HIT = &sJNEz
+
+var GetFileUploadURLRequest = &sOUoI
+var GetFileUploadURLRequest_AssignmentId = &s2yml
+var GetFileUploadURLRequest_QuestionIdentifier = &sGdE3
+
+var GetFileUploadURLResponse = &s1yG9
+var GetFileUploadURLResponse_FileUploadURL = &sFYIf
+
+var GetHITRequest = &sHCPN
+var GetHITRequest_HITId = &sPPFz
+
+var GetHITResponse = &s7MqD
+var GetHITResponse_HIT = &s1kuz
+
+var GetQualificationScoreRequest = &sv0wg
+var GetQualificationScoreRequest_QualificationTypeId = &s8eHq
+var GetQualificationScoreRequest_WorkerId = &sDak4
+
+var GetQualificationScoreResponse = &sG0G8
+var GetQualificationScoreResponse_Qualification = &scVAP
+
+var GetQualificationTypeRequest = &sxyz4
+var GetQualificationTypeRequest_QualificationTypeId = &sH0rE
+
+var GetQualificationTypeResponse = &sFPOk
+var GetQualificationTypeResponse_QualificationType = &svJzN
+
+var ListAssignmentsForHITRequest = &sndSa
+var ListAssignmentsForHITRequest_HITId = &sJEwg
+var ListAssignmentsForHITRequest_NextToken = &sm5y9
+var ListAssignmentsForHITRequest_MaxResults = &szOK6
+var ListAssignmentsForHITRequest_AssignmentStatuses = &sQ7zb
+
+var ListAssignmentsForHITResponse = &sXpak
+var ListAssignmentsForHITResponse_NextToken = &s3etV
+var ListAssignmentsForHITResponse_NumResults = &s2cCh
+var ListAssignmentsForHITResponse_Assignments = &sE2Sr
+
+var ListBonusPaymentsRequest = &s1Rqu
+var ListBonusPaymentsRequest_HITId = &sRzkU
+var ListBonusPaymentsRequest_AssignmentId = &sXXv9
+var ListBonusPaymentsRequest_NextToken = &scFU7
+var ListBonusPaymentsRequest_MaxResults = &sZlrQ
+
+var ListBonusPaymentsResponse = &sZfTU
+var ListBonusPaymentsResponse_NumResults = &sppBL
+var ListBonusPaymentsResponse_NextToken = &sQAJ5
+var ListBonusPaymentsResponse_BonusPayments = &s4Vqd
+
+var ListHITsForQualificationTypeRequest = &seHzy
+var ListHITsForQualificationTypeRequest_QualificationTypeId = &stJZY
+var ListHITsForQualificationTypeRequest_NextToken = &sZP6F
+var ListHITsForQualificationTypeRequest_MaxResults = &swUpH
+
+var ListHITsForQualificationTypeResponse = &sNuXc
+var ListHITsForQualificationTypeResponse_NextToken = &s8PbL
+var ListHITsForQualificationTypeResponse_NumResults = &sXCel
+var ListHITsForQualificationTypeResponse_HITs = &shfHj
+
+var ListHITsRequest = &siVXp
+var ListHITsRequest_NextToken = &scM56
+var ListHITsRequest_MaxResults = &sfAtX
+
+var ListHITsResponse = &sRnjC
+var ListHITsResponse_NextToken = &si8jA
+var ListHITsResponse_NumResults = &svQ1l
+var ListHITsResponse_HITs = &snRLI
+
+var ListQualificationRequestsRequest = &sB7Cy
+var ListQualificationRequestsRequest_QualificationTypeId = &sNKIZ
+var ListQualificationRequestsRequest_NextToken = &scJPE
+var ListQualificationRequestsRequest_MaxResults = &sO0L2
+
+var ListQualificationRequestsResponse = &s4pEp
+var ListQualificationRequestsResponse_NumResults = &sgSMg
+var ListQualificationRequestsResponse_NextToken = &shZaG
+var ListQualificationRequestsResponse_QualificationRequests = &sUHe7
+
+var ListQualificationTypesRequest = &s3TAB
+var ListQualificationTypesRequest_Query = &sUTf3
+var ListQualificationTypesRequest_MustBeRequestable = &srfNP
+var ListQualificationTypesRequest_MustBeOwnedByCaller = &scrTt
+var ListQualificationTypesRequest_NextToken = &s2C2W
+var ListQualificationTypesRequest_MaxResults = &sx9zI
+
+var ListQualificationTypesResponse = &sbrVw
+var ListQualificationTypesResponse_NumResults = &s5BqG
+var ListQualificationTypesResponse_NextToken = &s9nK0
+var ListQualificationTypesResponse_QualificationTypes = &sCu4N
+
+var ListReviewableHITsRequest = &s24Pj
+var ListReviewableHITsRequest_HITTypeId = &sog8s
+var ListReviewableHITsRequest_Status = &sTRB6
+var ListReviewableHITsRequest_NextToken = &sLQrI
+var ListReviewableHITsRequest_MaxResults = &s3GWL
+
+var ListReviewableHITsResponse = &s8e8F
+var ListReviewableHITsResponse_NextToken = &saQGi
+var ListReviewableHITsResponse_NumResults = &sUZ3F
+var ListReviewableHITsResponse_HITs = &sRJZh
+
+var ListReviewPolicyResultsForHITRequest = &s7gM7
+var ListReviewPolicyResultsForHITRequest_HITId = &sgfCF
+var ListReviewPolicyResultsForHITRequest_PolicyLevels = &sv4Ke
+var ListReviewPolicyResultsForHITRequest_RetrieveActions = &shXBx
+var ListReviewPolicyResultsForHITRequest_RetrieveResults = &sLUSp
+var ListReviewPolicyResultsForHITRequest_NextToken = &srnEv
+var ListReviewPolicyResultsForHITRequest_MaxResults = &s4Ava
+
+var ListReviewPolicyResultsForHITResponse = &s3Dsn
+var ListReviewPolicyResultsForHITResponse_HITId = &sgar7
+var ListReviewPolicyResultsForHITResponse_AssignmentReviewPolicy = &sZxlQ
+var ListReviewPolicyResultsForHITResponse_HITReviewPolicy = &s5orb
+var ListReviewPolicyResultsForHITResponse_AssignmentReviewReport = &siYNF
+var ListReviewPolicyResultsForHITResponse_HITReviewReport = &sMhSo
+var ListReviewPolicyResultsForHITResponse_NextToken = &seP93
+
+var ListWorkerBlocksRequest = &sirAi
+var ListWorkerBlocksRequest_NextToken = &sDSno
+var ListWorkerBlocksRequest_MaxResults = &ssAtC
+
+var ListWorkerBlocksResponse = &sfFt3
+var ListWorkerBlocksResponse_NextToken = &s6evs
+var ListWorkerBlocksResponse_NumResults = &sDFho
+var ListWorkerBlocksResponse_WorkerBlocks = &s1BVD
+
+var ListWorkersWithQualificationTypeRequest = &sHxnE
+var ListWorkersWithQualificationTypeRequest_QualificationTypeId = &s6fxr
+var ListWorkersWithQualificationTypeRequest_Status = &sTXI2
+var ListWorkersWithQualificationTypeRequest_NextToken = &s9ihM
+var ListWorkersWithQualificationTypeRequest_MaxResults = &sONOd
+
+var ListWorkersWithQualificationTypeResponse = &s5mym
+var ListWorkersWithQualificationTypeResponse_NextToken = &sTQOd
+var ListWorkersWithQualificationTypeResponse_NumResults = &sCcYB
+var ListWorkersWithQualificationTypeResponse_Qualifications = &spO9R
+
+var NotifyWorkersRequest = &sMJ5b
+var NotifyWorkersRequest_Subject = &sEk3R
+var NotifyWorkersRequest_MessageText = &snFdI
+var NotifyWorkersRequest_WorkerIds = &sTBSb
+
+var NotifyWorkersResponse = &s08IG
+var NotifyWorkersResponse_NotifyWorkersFailureStatuses = &sqFGb
+
+var RejectAssignmentRequest = &s5bhY
+var RejectAssignmentRequest_AssignmentId = &sFEQM
+var RejectAssignmentRequest_RequesterFeedback = &s3ibG
+
+var RejectAssignmentResponse = &sfGrQ
+
+var RejectQualificationRequestRequest = &s9taZ
+var RejectQualificationRequestRequest_QualificationRequestId = &sANJk
+var RejectQualificationRequestRequest_Reason = &s1CIp
+
+var RejectQualificationRequestResponse = &sCh66
+
+var SendBonusRequest = &sTLeT
+var SendBonusRequest_WorkerId = &s2giY
+var SendBonusRequest_BonusAmount = &spAz8
+var SendBonusRequest_AssignmentId = &s1Pk7
+var SendBonusRequest_Reason = &sKGmd
+var SendBonusRequest_UniqueRequestToken = &sGSq0
+
+var SendBonusResponse = &smUsL
+
+var SendTestEventNotificationRequest = &sLQqd
+var SendTestEventNotificationRequest_Notification = &s0C73
+var SendTestEventNotificationRequest_TestEventType = &sHXq4
+
+var SendTestEventNotificationResponse = &sebPC
+
+var UpdateExpirationForHITRequest = &s1MKn
+var UpdateExpirationForHITRequest_HITId = &skLiQ
+var UpdateExpirationForHITRequest_ExpireAt = &sr6p6
+
+var UpdateExpirationForHITResponse = &sdmjj
+
+var UpdateHITReviewStatusRequest = &sP0WX
+var UpdateHITReviewStatusRequest_HITId = &sYfva
+var UpdateHITReviewStatusRequest_Revert = &sLwhj
+
+var UpdateHITReviewStatusResponse = &s9A12
+
+var UpdateHITTypeOfHITRequest = &sjfZF
+var UpdateHITTypeOfHITRequest_HITId = &shp1M
+var UpdateHITTypeOfHITRequest_HITTypeId = &sa6KT
+
+var UpdateHITTypeOfHITResponse = &svnqe
+
+var UpdateNotificationSettingsRequest = &sWJH2
+var UpdateNotificationSettingsRequest_HITTypeId = &sUzIA
+var UpdateNotificationSettingsRequest_Notification = &sTGQs
+var UpdateNotificationSettingsRequest_Active = &srVMp
+
+var UpdateNotificationSettingsResponse = &slI3M
+
+var UpdateQualificationTypeRequest = &saJrP
+var UpdateQualificationTypeRequest_QualificationTypeId = &sefMm
+var UpdateQualificationTypeRequest_Description = &sRp54
+var UpdateQualificationTypeRequest_QualificationTypeStatus = &sQm1U
+var UpdateQualificationTypeRequest_Test = &sJ5KQ
+var UpdateQualificationTypeRequest_AnswerKey = &sKEcI
+var UpdateQualificationTypeRequest_TestDurationInSeconds = &sP2c3
+var UpdateQualificationTypeRequest_RetryDelayInSeconds = &sShEy
+var UpdateQualificationTypeRequest_AutoGranted = &s2zQJ
+var UpdateQualificationTypeRequest_AutoGrantedValue = &sPGb3
+
+var UpdateQualificationTypeResponse = &s4bGk
+var UpdateQualificationTypeResponse_QualificationType = &sywL2
+
+var MTurkRequesterServiceV20170117 = &smithy.ServiceSchema{Schema: &szuVb, Version: "2017-01-17"}

@@ -7,398 +7,365 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetRoutingControlState                                             smithy.SchemaExtensions
-	eListRoutingControls                                                smithy.SchemaExtensions
-	eUpdateRoutingControlState                                          smithy.SchemaExtensions
-	eUpdateRoutingControlStates                                         smithy.SchemaExtensions
-	e_ToggleCustomerAPI                                                 smithy.SchemaExtensions
-	eAccessDeniedException                                              smithy.SchemaExtensions
-	eAccessDeniedException_message                                      smithy.SchemaExtensions
-	e_Arn                                                               smithy.SchemaExtensions
-	e_Arns                                                              smithy.SchemaExtensions
-	e_Arns_member                                                       smithy.SchemaExtensions
-	eConflictException                                                  smithy.SchemaExtensions
-	eConflictException_message                                          smithy.SchemaExtensions
-	eConflictException_resourceId                                       smithy.SchemaExtensions
-	eConflictException_resourceType                                     smithy.SchemaExtensions
-	e_ControlPanelName                                                  smithy.SchemaExtensions
-	eEndpointTemporarilyUnavailableException                            smithy.SchemaExtensions
-	eEndpointTemporarilyUnavailableException_message                    smithy.SchemaExtensions
-	eInternalServerException                                            smithy.SchemaExtensions
-	eInternalServerException_message                                    smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds                          smithy.SchemaExtensions
-	e_MaxResults                                                        smithy.SchemaExtensions
-	e_Owner                                                             smithy.SchemaExtensions
-	e_PageToken                                                         smithy.SchemaExtensions
-	eResourceNotFoundException                                          smithy.SchemaExtensions
-	eResourceNotFoundException_message                                  smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                               smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                             smithy.SchemaExtensions
-	e_RetryAfterSeconds                                                 smithy.SchemaExtensions
-	eRoutingControl                                                     smithy.SchemaExtensions
-	eRoutingControl_ControlPanelArn                                     smithy.SchemaExtensions
-	eRoutingControl_ControlPanelName                                    smithy.SchemaExtensions
-	eRoutingControl_RoutingControlArn                                   smithy.SchemaExtensions
-	eRoutingControl_RoutingControlName                                  smithy.SchemaExtensions
-	eRoutingControl_RoutingControlState                                 smithy.SchemaExtensions
-	eRoutingControl_Owner                                               smithy.SchemaExtensions
-	e_RoutingControlName                                                smithy.SchemaExtensions
-	e_RoutingControls                                                   smithy.SchemaExtensions
-	e_RoutingControls_member                                            smithy.SchemaExtensions
-	eRoutingControlState                                                smithy.SchemaExtensions
-	eRoutingControlState_On                                             smithy.SchemaExtensions
-	eRoutingControlState_Off                                            smithy.SchemaExtensions
-	eServiceLimitExceededException                                      smithy.SchemaExtensions
-	eServiceLimitExceededException_message                              smithy.SchemaExtensions
-	eServiceLimitExceededException_resourceId                           smithy.SchemaExtensions
-	eServiceLimitExceededException_resourceType                         smithy.SchemaExtensions
-	eServiceLimitExceededException_limitCode                            smithy.SchemaExtensions
-	eServiceLimitExceededException_serviceCode                          smithy.SchemaExtensions
-	e_String                                                            smithy.SchemaExtensions
-	eThrottlingException                                                smithy.SchemaExtensions
-	eThrottlingException_message                                        smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                              smithy.SchemaExtensions
-	e_UpdateRoutingControlStateEntries                                  smithy.SchemaExtensions
-	e_UpdateRoutingControlStateEntries_member                           smithy.SchemaExtensions
-	eUpdateRoutingControlStateEntry                                     smithy.SchemaExtensions
-	eUpdateRoutingControlStateEntry_RoutingControlArn                   smithy.SchemaExtensions
-	eUpdateRoutingControlStateEntry_RoutingControlState                 smithy.SchemaExtensions
-	eValidationException                                                smithy.SchemaExtensions
-	eValidationException_message                                        smithy.SchemaExtensions
-	eValidationException_reason                                         smithy.SchemaExtensions
-	eValidationException_fields                                         smithy.SchemaExtensions
-	eValidationExceptionField                                           smithy.SchemaExtensions
-	eValidationExceptionField_name                                      smithy.SchemaExtensions
-	eValidationExceptionField_message                                   smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                      smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                               smithy.SchemaExtensions
-	eValidationExceptionReason                                          smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_OPERATION                        smithy.SchemaExtensions
-	eValidationExceptionReason_CANNOT_PARSE                             smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED                  smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                                    smithy.SchemaExtensions
-	eGetRoutingControlStateRequest                                      smithy.SchemaExtensions
-	eGetRoutingControlStateRequest_RoutingControlArn                    smithy.SchemaExtensions
-	eGetRoutingControlStateResponse                                     smithy.SchemaExtensions
-	eGetRoutingControlStateResponse_RoutingControlArn                   smithy.SchemaExtensions
-	eGetRoutingControlStateResponse_RoutingControlState                 smithy.SchemaExtensions
-	eGetRoutingControlStateResponse_RoutingControlName                  smithy.SchemaExtensions
-	eListRoutingControlsRequest                                         smithy.SchemaExtensions
-	eListRoutingControlsRequest_ControlPanelArn                         smithy.SchemaExtensions
-	eListRoutingControlsRequest_NextToken                               smithy.SchemaExtensions
-	eListRoutingControlsRequest_MaxResults                              smithy.SchemaExtensions
-	eListRoutingControlsResponse                                        smithy.SchemaExtensions
-	eListRoutingControlsResponse_RoutingControls                        smithy.SchemaExtensions
-	eListRoutingControlsResponse_NextToken                              smithy.SchemaExtensions
-	eUpdateRoutingControlStateRequest                                   smithy.SchemaExtensions
-	eUpdateRoutingControlStateRequest_RoutingControlArn                 smithy.SchemaExtensions
-	eUpdateRoutingControlStateRequest_RoutingControlState               smithy.SchemaExtensions
-	eUpdateRoutingControlStateRequest_SafetyRulesToOverride             smithy.SchemaExtensions
-	eUpdateRoutingControlStateResponse                                  smithy.SchemaExtensions
-	eUpdateRoutingControlStatesRequest                                  smithy.SchemaExtensions
-	eUpdateRoutingControlStatesRequest_UpdateRoutingControlStateEntries smithy.SchemaExtensions
-	eUpdateRoutingControlStatesRequest_SafetyRulesToOverride            smithy.SchemaExtensions
-	eUpdateRoutingControlStatesResponse                                 smithy.SchemaExtensions
+const ns = "com.amazonaws.route53recoverycluster"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iGetRoutingControlState                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "GetRoutingControlState"}
-	iListRoutingControls                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "ListRoutingControls"}
-	iUpdateRoutingControlState               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "UpdateRoutingControlState"}
-	iUpdateRoutingControlStates              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "UpdateRoutingControlStates"}
-	i_ToggleCustomerAPI                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "ToggleCustomerAPI"}
-	iAccessDeniedException                   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "AccessDeniedException"}
-	i_Arn                                    = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "Arn"}
-	i_Arns                                   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "Arns"}
-	iConflictException                       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "ConflictException"}
-	i_ControlPanelName                       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "ControlPanelName"}
-	iEndpointTemporarilyUnavailableException = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "EndpointTemporarilyUnavailableException"}
-	iInternalServerException                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "InternalServerException"}
-	i_MaxResults                             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "MaxResults"}
-	i_Owner                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "Owner"}
-	i_PageToken                              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "PageToken"}
-	iResourceNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "ResourceNotFoundException"}
-	i_RetryAfterSeconds                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "RetryAfterSeconds"}
-	iRoutingControl                          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "RoutingControl"}
-	i_RoutingControlName                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "RoutingControlName"}
-	i_RoutingControls                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "RoutingControls"}
-	iRoutingControlState                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "RoutingControlState"}
-	iServiceLimitExceededException           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "ServiceLimitExceededException"}
-	i_String                                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "String"}
-	iThrottlingException                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "ThrottlingException"}
-	i_UpdateRoutingControlStateEntries       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "UpdateRoutingControlStateEntries"}
-	iUpdateRoutingControlStateEntry          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "UpdateRoutingControlStateEntry"}
-	iValidationException                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "ValidationException"}
-	iValidationExceptionField                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "ValidationExceptionReason"}
-	iGetRoutingControlStateRequest           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "GetRoutingControlStateRequest"}
-	iGetRoutingControlStateResponse          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "GetRoutingControlStateResponse"}
-	iListRoutingControlsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "ListRoutingControlsRequest"}
-	iListRoutingControlsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "ListRoutingControlsResponse"}
-	iUpdateRoutingControlStateRequest        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "UpdateRoutingControlStateRequest"}
-	iUpdateRoutingControlStateResponse       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "UpdateRoutingControlStateResponse"}
-	iUpdateRoutingControlStatesRequest       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "UpdateRoutingControlStatesRequest"}
-	iUpdateRoutingControlStatesResponse      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycluster", Name: "UpdateRoutingControlStatesResponse"}
-	pUnit                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var m_Arns = smithy.SchemaMembers{List: []*smithy.Schema{&s_Arns_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mEndpointTemporarilyUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointTemporarilyUnavailableException_message}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mRoutingControl = smithy.SchemaMembers{List: []*smithy.Schema{&sRoutingControl_ControlPanelArn, &sRoutingControl_ControlPanelName, &sRoutingControl_RoutingControlArn, &sRoutingControl_RoutingControlName, &sRoutingControl_RoutingControlState, &sRoutingControl_Owner}}
-var m_RoutingControls = smithy.SchemaMembers{List: []*smithy.Schema{&s_RoutingControls_member}}
-var mRoutingControlState = smithy.SchemaMembers{List: []*smithy.Schema{&sRoutingControlState_On, &sRoutingControlState_Off}}
-var mServiceLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceLimitExceededException_message, &sServiceLimitExceededException_resourceId, &sServiceLimitExceededException_resourceType, &sServiceLimitExceededException_limitCode, &sServiceLimitExceededException_serviceCode}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_retryAfterSeconds}}
-var m_UpdateRoutingControlStateEntries = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdateRoutingControlStateEntries_member}}
-var mUpdateRoutingControlStateEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRoutingControlStateEntry_RoutingControlArn, &sUpdateRoutingControlStateEntry_RoutingControlState}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fields}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER}}
-var mGetRoutingControlStateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRoutingControlStateRequest_RoutingControlArn}}
-var mGetRoutingControlStateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRoutingControlStateResponse_RoutingControlArn, &sGetRoutingControlStateResponse_RoutingControlState, &sGetRoutingControlStateResponse_RoutingControlName}}
-var mListRoutingControlsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRoutingControlsRequest_ControlPanelArn, &sListRoutingControlsRequest_NextToken, &sListRoutingControlsRequest_MaxResults}}
-var mListRoutingControlsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRoutingControlsResponse_RoutingControls, &sListRoutingControlsResponse_NextToken}}
-var mUpdateRoutingControlStateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRoutingControlStateRequest_RoutingControlArn, &sUpdateRoutingControlStateRequest_RoutingControlState, &sUpdateRoutingControlStateRequest_SafetyRulesToOverride}}
-var mUpdateRoutingControlStatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRoutingControlStatesRequest_UpdateRoutingControlStateEntries, &sUpdateRoutingControlStatesRequest_SafetyRulesToOverride}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var sGetRoutingControlState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRoutingControlState, Type: smithy.ShapeTypeOperation, Ext: &eGetRoutingControlState})
-var sListRoutingControls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoutingControls, Type: smithy.ShapeTypeOperation, Ext: &eListRoutingControls})
-var sUpdateRoutingControlState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoutingControlState, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRoutingControlState})
-var sUpdateRoutingControlStates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoutingControlStates, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRoutingControlStates})
-var s_ToggleCustomerAPI = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ToggleCustomerAPI, Type: smithy.ShapeTypeService, Ext: &e_ToggleCustomerAPI})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_Arns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arns, Members: &m_Arns, Type: smithy.ShapeTypeList, Ext: &e_Arns})
-var s_Arns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arns_member})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var s_ControlPanelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ControlPanelName, Type: smithy.ShapeTypeString, Ext: &e_ControlPanelName})
-var sEndpointTemporarilyUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointTemporarilyUnavailableException, Members: &mEndpointTemporarilyUnavailableException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eEndpointTemporarilyUnavailableException})
-var sEndpointTemporarilyUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEndpointTemporarilyUnavailableException_message})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &i_RetryAfterSeconds, Traits: &t4, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_Owner = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Owner, Type: smithy.ShapeTypeString, Ext: &e_Owner})
-var s_PageToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &e_PageToken})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var s_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetryAfterSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_RetryAfterSeconds})
-var sRoutingControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoutingControl, Members: &mRoutingControl, Type: smithy.ShapeTypeStructure, Ext: &eRoutingControl})
-var sRoutingControl_ControlPanelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRoutingControl_ControlPanelArn})
-var sRoutingControl_ControlPanelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelName", ID: &i_ControlPanelName, Type: smithy.ShapeTypeString, Ext: &eRoutingControl_ControlPanelName})
-var sRoutingControl_RoutingControlArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRoutingControl_RoutingControlArn})
-var sRoutingControl_RoutingControlName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlName", ID: &i_RoutingControlName, Type: smithy.ShapeTypeString, Ext: &eRoutingControl_RoutingControlName})
-var sRoutingControl_RoutingControlState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlState", ID: &iRoutingControlState, Members: &mRoutingControlState, Type: smithy.ShapeTypeEnum, Ext: &eRoutingControl_RoutingControlState})
-var sRoutingControl_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i_Owner, Type: smithy.ShapeTypeString, Ext: &eRoutingControl_Owner})
-var s_RoutingControlName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoutingControlName, Type: smithy.ShapeTypeString, Ext: &e_RoutingControlName})
-var s_RoutingControls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoutingControls, Members: &m_RoutingControls, Type: smithy.ShapeTypeList, Ext: &e_RoutingControls})
-var s_RoutingControls_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRoutingControl, Members: &mRoutingControl, Type: smithy.ShapeTypeStructure, Ext: &e_RoutingControls_member})
-var sRoutingControlState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoutingControlState, Members: &mRoutingControlState, Type: smithy.ShapeTypeEnum, Ext: &eRoutingControlState})
-var sRoutingControlState_On = smithy.NewStaticSchema(smithy.StaticSchema{Member: "On", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRoutingControlState_On})
-var sRoutingControlState_Off = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Off", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRoutingControlState_Off})
-var sServiceLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceLimitExceededException, Members: &mServiceLimitExceededException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eServiceLimitExceededException})
-var sServiceLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceLimitExceededException_message})
-var sServiceLimitExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceLimitExceededException_resourceId})
-var sServiceLimitExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceLimitExceededException_resourceType})
-var sServiceLimitExceededException_limitCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limitCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceLimitExceededException_limitCode})
-var sServiceLimitExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceLimitExceededException_serviceCode})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &i_RetryAfterSeconds, Traits: &t4, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var s_UpdateRoutingControlStateEntries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateRoutingControlStateEntries, Members: &m_UpdateRoutingControlStateEntries, Type: smithy.ShapeTypeList, Ext: &e_UpdateRoutingControlStateEntries})
-var s_UpdateRoutingControlStateEntries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUpdateRoutingControlStateEntry, Members: &mUpdateRoutingControlStateEntry, Type: smithy.ShapeTypeStructure, Ext: &e_UpdateRoutingControlStateEntries_member})
-var sUpdateRoutingControlStateEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoutingControlStateEntry, Members: &mUpdateRoutingControlStateEntry, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoutingControlStateEntry})
-var sUpdateRoutingControlStateEntry_RoutingControlArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateRoutingControlStateEntry_RoutingControlArn})
-var sUpdateRoutingControlStateEntry_RoutingControlState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlState", ID: &iRoutingControlState, Members: &mRoutingControlState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRoutingControlStateEntry_RoutingControlState})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationException_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fields})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
-var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sGetRoutingControlStateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRoutingControlStateRequest, Members: &mGetRoutingControlStateRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRoutingControlStateRequest})
-var sGetRoutingControlStateRequest_RoutingControlArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetRoutingControlStateRequest_RoutingControlArn})
-var sGetRoutingControlStateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRoutingControlStateResponse, Members: &mGetRoutingControlStateResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRoutingControlStateResponse})
-var sGetRoutingControlStateResponse_RoutingControlArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetRoutingControlStateResponse_RoutingControlArn})
-var sGetRoutingControlStateResponse_RoutingControlState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlState", ID: &iRoutingControlState, Members: &mRoutingControlState, Type: smithy.ShapeTypeEnum, Ext: &eGetRoutingControlStateResponse_RoutingControlState})
-var sGetRoutingControlStateResponse_RoutingControlName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlName", ID: &i_RoutingControlName, Type: smithy.ShapeTypeString, Ext: &eGetRoutingControlStateResponse_RoutingControlName})
-var sListRoutingControlsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoutingControlsRequest, Members: &mListRoutingControlsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRoutingControlsRequest})
-var sListRoutingControlsRequest_ControlPanelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListRoutingControlsRequest_ControlPanelArn})
-var sListRoutingControlsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eListRoutingControlsRequest_NextToken})
-var sListRoutingControlsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRoutingControlsRequest_MaxResults})
-var sListRoutingControlsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoutingControlsResponse, Members: &mListRoutingControlsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRoutingControlsResponse})
-var sListRoutingControlsResponse_RoutingControls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControls", ID: &i_RoutingControls, Members: &m_RoutingControls, Type: smithy.ShapeTypeList, Ext: &eListRoutingControlsResponse_RoutingControls})
-var sListRoutingControlsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eListRoutingControlsResponse_NextToken})
-var sUpdateRoutingControlStateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoutingControlStateRequest, Members: &mUpdateRoutingControlStateRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoutingControlStateRequest})
-var sUpdateRoutingControlStateRequest_RoutingControlArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateRoutingControlStateRequest_RoutingControlArn})
-var sUpdateRoutingControlStateRequest_RoutingControlState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlState", ID: &iRoutingControlState, Members: &mRoutingControlState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRoutingControlStateRequest_RoutingControlState})
-var sUpdateRoutingControlStateRequest_SafetyRulesToOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SafetyRulesToOverride", ID: &i_Arns, Members: &m_Arns, Type: smithy.ShapeTypeList, Ext: &eUpdateRoutingControlStateRequest_SafetyRulesToOverride})
-var sUpdateRoutingControlStateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoutingControlStateResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoutingControlStateResponse})
-var sUpdateRoutingControlStatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoutingControlStatesRequest, Members: &mUpdateRoutingControlStatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoutingControlStatesRequest})
-var sUpdateRoutingControlStatesRequest_UpdateRoutingControlStateEntries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateRoutingControlStateEntries", ID: &i_UpdateRoutingControlStateEntries, Members: &m_UpdateRoutingControlStateEntries, Type: smithy.ShapeTypeList, Ext: &eUpdateRoutingControlStatesRequest_UpdateRoutingControlStateEntries})
-var sUpdateRoutingControlStatesRequest_SafetyRulesToOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SafetyRulesToOverride", ID: &i_Arns, Members: &m_Arns, Type: smithy.ShapeTypeList, Ext: &eUpdateRoutingControlStatesRequest_SafetyRulesToOverride})
-var sUpdateRoutingControlStatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoutingControlStatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoutingControlStatesResponse})
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
 
-var GetRoutingControlState = &sGetRoutingControlState
+var ePGmo,
+	eUNnT,
+	ePEGM,
+	eS79q,
+	eRm4e,
+	erhKV, eeVOu,
+	ec9eP,
+	euFst, ebMJf,
+	erXRE, eXdI4, euFRI, erLQn,
+	eulWs,
+	eCDUm, eSctW,
+	ew1MU, eFXmQ, eYgVK,
+	eXYwW,
+	e4STZ,
+	eYH1Y,
+	evunP, ezfzD, eZmpz, eG52Y,
+	eidPf,
+	enG5K, ea4G1, eAbYD, eWbhs, eWIdi, ejDDm, eacWr,
+	el5yU,
+	esV52, eYjaQ,
+	euRei, eJCoj, ebg6Q,
+	ezn4q, ev6uS, eTOrn, eCROV, e2VEn, eitGB,
+	eLdlk,
+	eOkKV, eJb8b, ezMF9,
+	eKnvB, eEpfn,
+	euJ9c, eQuz3, eqFWi,
+	eOfYK, eCVAt, epjkU, eTDeQ,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, eSppT, e8IQy, eY0BF, eaUct,
+	ecXTb, eRzat,
+	eEfHp, ezk89, eXuxK, eKahU,
+	evoDK, e6FXH, eM5fq, eDexp,
+	esgcT, e2WNV, ejaD2,
+	eWIVQ, ea9FS, eeuow, eIFVI,
+	eRYDI,
+	eEzSm, e6JwJ, eyfty,
+	e0bSQ smithy.SchemaExtensions
 
-var ListRoutingControls = &sListRoutingControls
+var iPGmo = n("GetRoutingControlState")
+var iUNnT = n("ListRoutingControls")
+var iPEGM = n("UpdateRoutingControlState")
+var iS79q = n("UpdateRoutingControlStates")
+var iRm4e = n("ToggleCustomerAPI")
+var irhKV = n("AccessDeniedException")
+var ic9eP = n("Arn")
+var iuFst = n("Arns")
+var irXRE = n("ConflictException")
+var iulWs = n("ControlPanelName")
+var iCDUm = n("EndpointTemporarilyUnavailableException")
+var iw1MU = n("InternalServerException")
+var iXYwW = n("MaxResults")
+var i4STZ = n("Owner")
+var iYH1Y = n("PageToken")
+var ivunP = n("ResourceNotFoundException")
+var iidPf = n("RetryAfterSeconds")
+var inG5K = n("RoutingControl")
+var il5yU = n("RoutingControlName")
+var isV52 = n("RoutingControls")
+var iuRei = n("RoutingControlState")
+var izn4q = n("ServiceLimitExceededException")
+var iLdlk = n("String")
+var iOkKV = n("ThrottlingException")
+var iKnvB = n("UpdateRoutingControlStateEntries")
+var iuJ9c = n("UpdateRoutingControlStateEntry")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var icXTb = n("GetRoutingControlStateRequest")
+var iEfHp = n("GetRoutingControlStateResponse")
+var ivoDK = n("ListRoutingControlsRequest")
+var isgcT = n("ListRoutingControlsResponse")
+var iWIVQ = n("UpdateRoutingControlStateRequest")
+var iRYDI = n("UpdateRoutingControlStateResponse")
+var iEzSm = n("UpdateRoutingControlStatesRequest")
+var i0bSQ = n("UpdateRoutingControlStatesResponse")
+var pUnit = p("Unit")
 
-var UpdateRoutingControlState = &sUpdateRoutingControlState
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var UpdateRoutingControlStates = &sUpdateRoutingControlStates
+var mrhKV = l(&seVOu)
+var muFst = l(&sbMJf)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mCDUm = l(&sSctW)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mnG5K = l(&sa4G1, &sAbYD, &sWbhs, &sWIdi, &sjDDm, &sacWr)
+var msV52 = l(&sYjaQ)
+var muRei = l(&sJCoj, &sbg6Q)
+var mzn4q = l(&sv6uS, &sTOrn, &sCROV, &s2VEn, &sitGB)
+var mOkKV = l(&sJb8b, &szMF9)
+var mKnvB = l(&sEpfn)
+var muJ9c = l(&sQuz3, &sqFWi)
+var mOfYK = l(&sCVAt, &spjkU, &sTDeQ)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &saUct)
+var mcXTb = l(&sRzat)
+var mEfHp = l(&szk89, &sXuxK, &sKahU)
+var mvoDK = l(&s6FXH, &sM5fq, &sDexp)
+var msgcT = l(&s2WNV, &sjaD2)
+var mWIVQ = l(&sa9FS, &seuow, &sIFVI)
+var mEzSm = l(&s6JwJ, &syfty)
 
-var _ToggleCustomerAPI = &s_ToggleCustomerAPI
+var sPGmo = s(&iPGmo, nil, nil, kO, &ePGmo)
+var sUNnT = s(&iUNnT, nil, nil, kO, &eUNnT)
+var sPEGM = s(&iPEGM, nil, nil, kO, &ePEGM)
+var sS79q = s(&iS79q, nil, nil, kO, &eS79q)
+var sRm4e = s(&iRm4e, nil, nil, kV, &eRm4e)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &iLdlk, nil, nil, ks, &eeVOu)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var suFst = s(&iuFst, &muFst, nil, kL, &euFst)
+var sbMJf = f("member", &ic9eP, nil, nil, ks, &ebMJf)
+var srXRE = s(&irXRE, &mrXRE, &t2, kT, &erXRE)
+var sXdI4 = f("message", &iLdlk, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &iLdlk, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &iLdlk, nil, nil, ks, &erLQn)
+var sulWs = s(&iulWs, nil, nil, ks, &eulWs)
+var sCDUm = s(&iCDUm, &mCDUm, &t3, kT, &eCDUm)
+var sSctW = f("message", &iLdlk, nil, nil, ks, &eSctW)
+var sw1MU = s(&iw1MU, &mw1MU, &t4, kT, &ew1MU)
+var sFXmQ = f("message", &iLdlk, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &iidPf, nil, &t5, ki, &eYgVK)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s4STZ = s(&i4STZ, nil, nil, ks, &e4STZ)
+var sYH1Y = s(&iYH1Y, nil, nil, ks, &eYH1Y)
+var svunP = s(&ivunP, &mvunP, &t6, kT, &evunP)
+var szfzD = f("message", &iLdlk, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &iLdlk, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &iLdlk, nil, nil, ks, &eG52Y)
+var sidPf = s(&iidPf, nil, nil, ki, &eidPf)
+var snG5K = s(&inG5K, &mnG5K, nil, kT, &enG5K)
+var sa4G1 = f("ControlPanelArn", &ic9eP, nil, nil, ks, &ea4G1)
+var sAbYD = f("ControlPanelName", &iulWs, nil, nil, ks, &eAbYD)
+var sWbhs = f("RoutingControlArn", &ic9eP, nil, nil, ks, &eWbhs)
+var sWIdi = f("RoutingControlName", &il5yU, nil, nil, ks, &eWIdi)
+var sjDDm = f("RoutingControlState", &iuRei, &muRei, nil, ke, &ejDDm)
+var sacWr = f("Owner", &i4STZ, nil, nil, ks, &eacWr)
+var sl5yU = s(&il5yU, nil, nil, ks, &el5yU)
+var ssV52 = s(&isV52, &msV52, nil, kL, &esV52)
+var sYjaQ = f("member", &inG5K, &mnG5K, nil, kT, &eYjaQ)
+var suRei = s(&iuRei, &muRei, nil, ke, &euRei)
+var sJCoj = f("On", &pUnit, nil, nil, kT, &eJCoj)
+var sbg6Q = f("Off", &pUnit, nil, nil, kT, &ebg6Q)
+var szn4q = s(&izn4q, &mzn4q, &t7, kT, &ezn4q)
+var sv6uS = f("message", &iLdlk, nil, nil, ks, &ev6uS)
+var sTOrn = f("resourceId", &iLdlk, nil, nil, ks, &eTOrn)
+var sCROV = f("resourceType", &iLdlk, nil, nil, ks, &eCROV)
+var s2VEn = f("limitCode", &iLdlk, nil, nil, ks, &e2VEn)
+var sitGB = f("serviceCode", &iLdlk, nil, nil, ks, &eitGB)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sOkKV = s(&iOkKV, &mOkKV, &t8, kT, &eOkKV)
+var sJb8b = f("message", &iLdlk, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &iidPf, nil, &t5, ki, &ezMF9)
+var sKnvB = s(&iKnvB, &mKnvB, nil, kL, &eKnvB)
+var sEpfn = f("member", &iuJ9c, &muJ9c, nil, kT, &eEpfn)
+var suJ9c = s(&iuJ9c, &muJ9c, nil, kT, &euJ9c)
+var sQuz3 = f("RoutingControlArn", &ic9eP, nil, nil, ks, &eQuz3)
+var sqFWi = f("RoutingControlState", &iuRei, &muRei, nil, ke, &eqFWi)
+var sOfYK = s(&iOfYK, &mOfYK, &t9, kT, &eOfYK)
+var sCVAt = f("message", &iLdlk, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sTDeQ = f("fields", &iin10, &min10, nil, kL, &eTDeQ)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &iLdlk, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &iLdlk, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var scXTb = s(&icXTb, &mcXTb, nil, kT, &ecXTb)
+var sRzat = f("RoutingControlArn", &ic9eP, nil, nil, ks, &eRzat)
+var sEfHp = s(&iEfHp, &mEfHp, nil, kT, &eEfHp)
+var szk89 = f("RoutingControlArn", &ic9eP, nil, nil, ks, &ezk89)
+var sXuxK = f("RoutingControlState", &iuRei, &muRei, nil, ke, &eXuxK)
+var sKahU = f("RoutingControlName", &il5yU, nil, nil, ks, &eKahU)
+var svoDK = s(&ivoDK, &mvoDK, nil, kT, &evoDK)
+var s6FXH = f("ControlPanelArn", &ic9eP, nil, nil, ks, &e6FXH)
+var sM5fq = f("NextToken", &iYH1Y, nil, nil, ks, &eM5fq)
+var sDexp = f("MaxResults", &iXYwW, nil, nil, ki, &eDexp)
+var ssgcT = s(&isgcT, &msgcT, nil, kT, &esgcT)
+var s2WNV = f("RoutingControls", &isV52, &msV52, nil, kL, &e2WNV)
+var sjaD2 = f("NextToken", &iYH1Y, nil, nil, ks, &ejaD2)
+var sWIVQ = s(&iWIVQ, &mWIVQ, nil, kT, &eWIVQ)
+var sa9FS = f("RoutingControlArn", &ic9eP, nil, nil, ks, &ea9FS)
+var seuow = f("RoutingControlState", &iuRei, &muRei, nil, ke, &eeuow)
+var sIFVI = f("SafetyRulesToOverride", &iuFst, &muFst, nil, kL, &eIFVI)
+var sRYDI = s(&iRYDI, nil, nil, kT, &eRYDI)
+var sEzSm = s(&iEzSm, &mEzSm, nil, kT, &eEzSm)
+var s6JwJ = f("UpdateRoutingControlStateEntries", &iKnvB, &mKnvB, nil, kL, &e6JwJ)
+var syfty = f("SafetyRulesToOverride", &iuFst, &muFst, nil, kL, &eyfty)
+var s0bSQ = s(&i0bSQ, nil, nil, kT, &e0bSQ)
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var GetRoutingControlState = &sPGmo
 
-var _Arn = &s_Arn
+var ListRoutingControls = &sUNnT
 
-var _Arns = &s_Arns
-var _Arns_member = &s_Arns_member
+var UpdateRoutingControlState = &sPEGM
 
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
+var UpdateRoutingControlStates = &sS79q
 
-var _ControlPanelName = &s_ControlPanelName
+var _ToggleCustomerAPI = &sRm4e
 
-var EndpointTemporarilyUnavailableException = &sEndpointTemporarilyUnavailableException
-var EndpointTemporarilyUnavailableException_message = &sEndpointTemporarilyUnavailableException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
+var _Arn = &sc9eP
 
-var _MaxResults = &s_MaxResults
+var _Arns = &suFst
+var _Arns_member = &sbMJf
 
-var _Owner = &s_Owner
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
 
-var _PageToken = &s_PageToken
+var _ControlPanelName = &sulWs
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
+var EndpointTemporarilyUnavailableException = &sCDUm
+var EndpointTemporarilyUnavailableException_message = &sSctW
 
-var _RetryAfterSeconds = &s_RetryAfterSeconds
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
 
-var RoutingControl = &sRoutingControl
-var RoutingControl_ControlPanelArn = &sRoutingControl_ControlPanelArn
-var RoutingControl_ControlPanelName = &sRoutingControl_ControlPanelName
-var RoutingControl_RoutingControlArn = &sRoutingControl_RoutingControlArn
-var RoutingControl_RoutingControlName = &sRoutingControl_RoutingControlName
-var RoutingControl_RoutingControlState = &sRoutingControl_RoutingControlState
-var RoutingControl_Owner = &sRoutingControl_Owner
+var _MaxResults = &sXYwW
 
-var _RoutingControlName = &s_RoutingControlName
+var _Owner = &s4STZ
 
-var _RoutingControls = &s_RoutingControls
-var _RoutingControls_member = &s_RoutingControls_member
+var _PageToken = &sYH1Y
 
-var RoutingControlState = &sRoutingControlState
-var RoutingControlState_On = &sRoutingControlState_On
-var RoutingControlState_Off = &sRoutingControlState_Off
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
 
-var ServiceLimitExceededException = &sServiceLimitExceededException
-var ServiceLimitExceededException_message = &sServiceLimitExceededException_message
-var ServiceLimitExceededException_resourceId = &sServiceLimitExceededException_resourceId
-var ServiceLimitExceededException_resourceType = &sServiceLimitExceededException_resourceType
-var ServiceLimitExceededException_limitCode = &sServiceLimitExceededException_limitCode
-var ServiceLimitExceededException_serviceCode = &sServiceLimitExceededException_serviceCode
+var _RetryAfterSeconds = &sidPf
 
-var _String = &s_String
+var RoutingControl = &snG5K
+var RoutingControl_ControlPanelArn = &sa4G1
+var RoutingControl_ControlPanelName = &sAbYD
+var RoutingControl_RoutingControlArn = &sWbhs
+var RoutingControl_RoutingControlName = &sWIdi
+var RoutingControl_RoutingControlState = &sjDDm
+var RoutingControl_Owner = &sacWr
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
+var _RoutingControlName = &sl5yU
 
-var _UpdateRoutingControlStateEntries = &s_UpdateRoutingControlStateEntries
-var _UpdateRoutingControlStateEntries_member = &s_UpdateRoutingControlStateEntries_member
+var _RoutingControls = &ssV52
+var _RoutingControls_member = &sYjaQ
 
-var UpdateRoutingControlStateEntry = &sUpdateRoutingControlStateEntry
-var UpdateRoutingControlStateEntry_RoutingControlArn = &sUpdateRoutingControlStateEntry_RoutingControlArn
-var UpdateRoutingControlStateEntry_RoutingControlState = &sUpdateRoutingControlStateEntry_RoutingControlState
+var RoutingControlState = &suRei
+var RoutingControlState_On = &sJCoj
+var RoutingControlState_Off = &sbg6Q
 
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fields = &sValidationException_fields
+var ServiceLimitExceededException = &szn4q
+var ServiceLimitExceededException_message = &sv6uS
+var ServiceLimitExceededException_resourceId = &sTOrn
+var ServiceLimitExceededException_resourceType = &sCROV
+var ServiceLimitExceededException_limitCode = &s2VEn
+var ServiceLimitExceededException_serviceCode = &sitGB
 
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
+var _String = &sLdlk
 
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
 
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
-var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
+var _UpdateRoutingControlStateEntries = &sKnvB
+var _UpdateRoutingControlStateEntries_member = &sEpfn
 
-var GetRoutingControlStateRequest = &sGetRoutingControlStateRequest
-var GetRoutingControlStateRequest_RoutingControlArn = &sGetRoutingControlStateRequest_RoutingControlArn
+var UpdateRoutingControlStateEntry = &suJ9c
+var UpdateRoutingControlStateEntry_RoutingControlArn = &sQuz3
+var UpdateRoutingControlStateEntry_RoutingControlState = &sqFWi
 
-var GetRoutingControlStateResponse = &sGetRoutingControlStateResponse
-var GetRoutingControlStateResponse_RoutingControlArn = &sGetRoutingControlStateResponse_RoutingControlArn
-var GetRoutingControlStateResponse_RoutingControlState = &sGetRoutingControlStateResponse_RoutingControlState
-var GetRoutingControlStateResponse_RoutingControlName = &sGetRoutingControlStateResponse_RoutingControlName
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fields = &sTDeQ
 
-var ListRoutingControlsRequest = &sListRoutingControlsRequest
-var ListRoutingControlsRequest_ControlPanelArn = &sListRoutingControlsRequest_ControlPanelArn
-var ListRoutingControlsRequest_NextToken = &sListRoutingControlsRequest_NextToken
-var ListRoutingControlsRequest_MaxResults = &sListRoutingControlsRequest_MaxResults
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
 
-var ListRoutingControlsResponse = &sListRoutingControlsResponse
-var ListRoutingControlsResponse_RoutingControls = &sListRoutingControlsResponse_RoutingControls
-var ListRoutingControlsResponse_NextToken = &sListRoutingControlsResponse_NextToken
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
 
-var UpdateRoutingControlStateRequest = &sUpdateRoutingControlStateRequest
-var UpdateRoutingControlStateRequest_RoutingControlArn = &sUpdateRoutingControlStateRequest_RoutingControlArn
-var UpdateRoutingControlStateRequest_RoutingControlState = &sUpdateRoutingControlStateRequest_RoutingControlState
-var UpdateRoutingControlStateRequest_SafetyRulesToOverride = &sUpdateRoutingControlStateRequest_SafetyRulesToOverride
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
 
-var UpdateRoutingControlStateResponse = &sUpdateRoutingControlStateResponse
+var GetRoutingControlStateRequest = &scXTb
+var GetRoutingControlStateRequest_RoutingControlArn = &sRzat
 
-var UpdateRoutingControlStatesRequest = &sUpdateRoutingControlStatesRequest
-var UpdateRoutingControlStatesRequest_UpdateRoutingControlStateEntries = &sUpdateRoutingControlStatesRequest_UpdateRoutingControlStateEntries
-var UpdateRoutingControlStatesRequest_SafetyRulesToOverride = &sUpdateRoutingControlStatesRequest_SafetyRulesToOverride
+var GetRoutingControlStateResponse = &sEfHp
+var GetRoutingControlStateResponse_RoutingControlArn = &szk89
+var GetRoutingControlStateResponse_RoutingControlState = &sXuxK
+var GetRoutingControlStateResponse_RoutingControlName = &sKahU
 
-var UpdateRoutingControlStatesResponse = &sUpdateRoutingControlStatesResponse
+var ListRoutingControlsRequest = &svoDK
+var ListRoutingControlsRequest_ControlPanelArn = &s6FXH
+var ListRoutingControlsRequest_NextToken = &sM5fq
+var ListRoutingControlsRequest_MaxResults = &sDexp
 
-var ToggleCustomerAPI = &smithy.ServiceSchema{Schema: &s_ToggleCustomerAPI, Version: "2019-12-02"}
+var ListRoutingControlsResponse = &ssgcT
+var ListRoutingControlsResponse_RoutingControls = &s2WNV
+var ListRoutingControlsResponse_NextToken = &sjaD2
+
+var UpdateRoutingControlStateRequest = &sWIVQ
+var UpdateRoutingControlStateRequest_RoutingControlArn = &sa9FS
+var UpdateRoutingControlStateRequest_RoutingControlState = &seuow
+var UpdateRoutingControlStateRequest_SafetyRulesToOverride = &sIFVI
+
+var UpdateRoutingControlStateResponse = &sRYDI
+
+var UpdateRoutingControlStatesRequest = &sEzSm
+var UpdateRoutingControlStatesRequest_UpdateRoutingControlStateEntries = &s6JwJ
+var UpdateRoutingControlStatesRequest_SafetyRulesToOverride = &syfty
+
+var UpdateRoutingControlStatesResponse = &s0bSQ
+
+var ToggleCustomerAPI = &smithy.ServiceSchema{Schema: &sRm4e, Version: "2019-12-02"}

@@ -7,155 +7,165 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetResource                     smithy.SchemaExtensions
-	eGetStreamingResource            smithy.SchemaExtensions
-	ePutCompressedData               smithy.SchemaExtensions
-	eSubscribeEvents                 smithy.SchemaExtensions
-	e_RestJson1KitchenSink           smithy.SchemaExtensions
-	eEvents                          smithy.SchemaExtensions
-	eEvents_message                  smithy.SchemaExtensions
-	eMessageEvent                    smithy.SchemaExtensions
-	eMessageEvent_body               smithy.SchemaExtensions
-	eResourceNotFound                smithy.SchemaExtensions
-	eResourceNotFound_message        smithy.SchemaExtensions
-	e_StreamingPayload               smithy.SchemaExtensions
-	eGetResourceInput                smithy.SchemaExtensions
-	eGetResourceInput_id             smithy.SchemaExtensions
-	eGetResourceOutput               smithy.SchemaExtensions
-	eGetResourceOutput_name          smithy.SchemaExtensions
-	eGetStreamingResourceInput       smithy.SchemaExtensions
-	eGetStreamingResourceInput_id    smithy.SchemaExtensions
-	eGetStreamingResourceOutput      smithy.SchemaExtensions
-	eGetStreamingResourceOutput_body smithy.SchemaExtensions
-	ePutCompressedDataInput          smithy.SchemaExtensions
-	ePutCompressedDataInput_data     smithy.SchemaExtensions
-	ePutCompressedDataOutput         smithy.SchemaExtensions
-	eSubscribeEventsInput            smithy.SchemaExtensions
-	eSubscribeEventsInput_id         smithy.SchemaExtensions
-	eSubscribeEventsOutput           smithy.SchemaExtensions
-	eSubscribeEventsOutput_events    smithy.SchemaExtensions
+const ns = "aws.kitchensinktestrestjson"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iGetResource                = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "GetResource"}
-	iGetStreamingResource       = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "GetStreamingResource"}
-	iPutCompressedData          = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "PutCompressedData"}
-	iSubscribeEvents            = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "SubscribeEvents"}
-	i_RestJson1KitchenSink      = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "RestJson1KitchenSink"}
-	iEvents                     = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "Events"}
-	iMessageEvent               = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "MessageEvent"}
-	iResourceNotFound           = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "ResourceNotFound"}
-	i_StreamingPayload          = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "StreamingPayload"}
-	iGetResourceInput           = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "GetResourceInput"}
-	iGetResourceOutput          = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "GetResourceOutput"}
-	iGetStreamingResourceInput  = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "GetStreamingResourceInput"}
-	iGetStreamingResourceOutput = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "GetStreamingResourceOutput"}
-	iPutCompressedDataInput     = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "PutCompressedDataInput"}
-	iPutCompressedDataOutput    = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "PutCompressedDataOutput"}
-	iSubscribeEventsInput       = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "SubscribeEventsInput"}
-	iSubscribeEventsOutput      = smithy.ShapeName{Namespace: "aws.kitchensinktestrestjson", Name: "SubscribeEventsOutput"}
-	pString                     = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var e28Bm,
+	eEQiY,
+	ey9ns,
+	eH5iN,
+	eJv31,
+	erQYq, ephQ0,
+	eUIS8, ePteu,
+	eOH0L, eQqLP,
+	enfLs,
+	etY1A, edmrT,
+	ehCkr, e4Xq7,
+	ei2FT, eXlUW,
+	eKhge, ev95X,
+	efokP, esG8X,
+	e3bMU,
+	eqqpb, eex92,
+	eEHHL, eLFTs smithy.SchemaExtensions
+
+var i28Bm = n("GetResource")
+var iEQiY = n("GetStreamingResource")
+var iy9ns = n("PutCompressedData")
+var iH5iN = n("SubscribeEvents")
+var iJv31 = n("RestJson1KitchenSink")
+var irQYq = n("Events")
+var iUIS8 = n("MessageEvent")
+var iOH0L = n("ResourceNotFound")
+var infLs = n("StreamingPayload")
+var itY1A = n("GetResourceInput")
+var ihCkr = n("GetResourceOutput")
+var ii2FT = n("GetStreamingResourceInput")
+var iKhge = n("GetStreamingResourceOutput")
+var ifokP = n("PutCompressedDataInput")
+var i3bMU = n("PutCompressedDataOutput")
+var iqqpb = n("SubscribeEventsInput")
+var iEHHL = n("SubscribeEventsOutput")
+var pString = p("String")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/resource/{id}",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/resource/{id}/stream",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/compressed",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/resource/{id}/events",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
 
-var mEvents = smithy.SchemaMembers{List: []*smithy.Schema{&sEvents_message}}
-var mMessageEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageEvent_body}}
-var mResourceNotFound = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFound_message}}
-var mGetResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceInput_id}}
-var mGetResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceOutput_name}}
-var mGetStreamingResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStreamingResourceInput_id}}
-var mGetStreamingResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStreamingResourceOutput_body}}
-var mPutCompressedDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutCompressedDataInput_data}}
-var mSubscribeEventsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscribeEventsInput_id}}
-var mSubscribeEventsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscribeEventsOutput_events}}
+var mrQYq = l(&sphQ0)
+var mUIS8 = l(&sPteu)
+var mOH0L = l(&sQqLP)
+var mtY1A = l(&sdmrT)
+var mhCkr = l(&s4Xq7)
+var mi2FT = l(&sXlUW)
+var mKhge = l(&sv95X)
+var mfokP = l(&ssG8X)
+var mqqpb = l(&sex92)
+var mEHHL = l(&sLFTs)
 
-var sGetResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResource, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetResource})
-var sGetStreamingResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamingResource, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetStreamingResource})
-var sPutCompressedData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCompressedData, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &ePutCompressedData})
-var sSubscribeEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribeEvents, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eSubscribeEvents})
-var s_RestJson1KitchenSink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RestJson1KitchenSink, Type: smithy.ShapeTypeService, Ext: &e_RestJson1KitchenSink})
-var sEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvents, Members: &mEvents, Traits: &t4, Type: smithy.ShapeTypeUnion, Ext: &eEvents})
-var sEvents_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &iMessageEvent, Members: &mMessageEvent, Type: smithy.ShapeTypeStructure, Ext: &eEvents_message})
-var sMessageEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageEvent, Members: &mMessageEvent, Type: smithy.ShapeTypeStructure, Ext: &eMessageEvent})
-var sMessageEvent_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMessageEvent_body})
-var sResourceNotFound = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFound, Members: &mResourceNotFound, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFound})
-var sResourceNotFound_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFound_message})
-var s_StreamingPayload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamingPayload, Traits: &t4, Type: smithy.ShapeTypeBlob, Ext: &e_StreamingPayload})
-var sGetResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceInput, Members: &mGetResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceInput})
-var sGetResourceInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &eGetResourceInput_id})
-var sGetResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceOutput, Members: &mGetResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceOutput})
-var sGetResourceOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetResourceOutput_name})
-var sGetStreamingResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamingResourceInput, Members: &mGetStreamingResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamingResourceInput})
-var sGetStreamingResourceInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &eGetStreamingResourceInput_id})
-var sGetStreamingResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamingResourceOutput, Members: &mGetStreamingResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamingResourceOutput})
-var sGetStreamingResourceOutput_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_StreamingPayload, Traits: &t7, Type: smithy.ShapeTypeBlob, Ext: &eGetStreamingResourceOutput_body})
-var sPutCompressedDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCompressedDataInput, Members: &mPutCompressedDataInput, Type: smithy.ShapeTypeStructure, Ext: &ePutCompressedDataInput})
-var sPutCompressedDataInput_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutCompressedDataInput_data})
-var sPutCompressedDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCompressedDataOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutCompressedDataOutput})
-var sSubscribeEventsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribeEventsInput, Members: &mSubscribeEventsInput, Type: smithy.ShapeTypeStructure, Ext: &eSubscribeEventsInput})
-var sSubscribeEventsInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &eSubscribeEventsInput_id})
-var sSubscribeEventsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribeEventsOutput, Members: &mSubscribeEventsOutput, Type: smithy.ShapeTypeStructure, Ext: &eSubscribeEventsOutput})
-var sSubscribeEventsOutput_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &iEvents, Members: &mEvents, Traits: &t7, Type: smithy.ShapeTypeUnion, Ext: &eSubscribeEventsOutput_events})
+var s28Bm = s(&i28Bm, nil, &t1, kO, &e28Bm)
+var sEQiY = s(&iEQiY, nil, &t2, kO, &eEQiY)
+var sy9ns = s(&iy9ns, nil, &t3, kO, &ey9ns)
+var sH5iN = s(&iH5iN, nil, &t4, kO, &eH5iN)
+var sJv31 = s(&iJv31, nil, nil, kV, &eJv31)
+var srQYq = s(&irQYq, &mrQYq, &t5, kU, &erQYq)
+var sphQ0 = f("message", &iUIS8, &mUIS8, nil, kT, &ephQ0)
+var sUIS8 = s(&iUIS8, &mUIS8, nil, kT, &eUIS8)
+var sPteu = f("body", &pString, nil, nil, ks, &ePteu)
+var sOH0L = s(&iOH0L, &mOH0L, &t6, kT, &eOH0L)
+var sQqLP = f("message", &pString, nil, nil, ks, &eQqLP)
+var snfLs = s(&infLs, nil, &t5, kb, &enfLs)
+var stY1A = s(&itY1A, &mtY1A, nil, kT, &etY1A)
+var sdmrT = f("id", &pString, nil, &t7, ks, &edmrT)
+var shCkr = s(&ihCkr, &mhCkr, nil, kT, &ehCkr)
+var s4Xq7 = f("name", &pString, nil, nil, ks, &e4Xq7)
+var si2FT = s(&ii2FT, &mi2FT, nil, kT, &ei2FT)
+var sXlUW = f("id", &pString, nil, &t7, ks, &eXlUW)
+var sKhge = s(&iKhge, &mKhge, nil, kT, &eKhge)
+var sv95X = f("body", &infLs, nil, &t8, kb, &ev95X)
+var sfokP = s(&ifokP, &mfokP, nil, kT, &efokP)
+var ssG8X = f("data", &pString, nil, nil, ks, &esG8X)
+var s3bMU = s(&i3bMU, nil, nil, kT, &e3bMU)
+var sqqpb = s(&iqqpb, &mqqpb, nil, kT, &eqqpb)
+var sex92 = f("id", &pString, nil, &t7, ks, &eex92)
+var sEHHL = s(&iEHHL, &mEHHL, nil, kT, &eEHHL)
+var sLFTs = f("events", &irQYq, &mrQYq, &t8, kU, &eLFTs)
 
-var GetResource = &sGetResource
+var GetResource = &s28Bm
 
-var GetStreamingResource = &sGetStreamingResource
+var GetStreamingResource = &sEQiY
 
-var PutCompressedData = &sPutCompressedData
+var PutCompressedData = &sy9ns
 
-var SubscribeEvents = &sSubscribeEvents
+var SubscribeEvents = &sH5iN
 
-var _RestJson1KitchenSink = &s_RestJson1KitchenSink
+var _RestJson1KitchenSink = &sJv31
 
-var Events = &sEvents
-var Events_message = &sEvents_message
+var Events = &srQYq
+var Events_message = &sphQ0
 
-var MessageEvent = &sMessageEvent
-var MessageEvent_body = &sMessageEvent_body
+var MessageEvent = &sUIS8
+var MessageEvent_body = &sPteu
 
-var ResourceNotFound = &sResourceNotFound
-var ResourceNotFound_message = &sResourceNotFound_message
+var ResourceNotFound = &sOH0L
+var ResourceNotFound_message = &sQqLP
 
-var _StreamingPayload = &s_StreamingPayload
+var _StreamingPayload = &snfLs
 
-var GetResourceInput = &sGetResourceInput
-var GetResourceInput_id = &sGetResourceInput_id
+var GetResourceInput = &stY1A
+var GetResourceInput_id = &sdmrT
 
-var GetResourceOutput = &sGetResourceOutput
-var GetResourceOutput_name = &sGetResourceOutput_name
+var GetResourceOutput = &shCkr
+var GetResourceOutput_name = &s4Xq7
 
-var GetStreamingResourceInput = &sGetStreamingResourceInput
-var GetStreamingResourceInput_id = &sGetStreamingResourceInput_id
+var GetStreamingResourceInput = &si2FT
+var GetStreamingResourceInput_id = &sXlUW
 
-var GetStreamingResourceOutput = &sGetStreamingResourceOutput
-var GetStreamingResourceOutput_body = &sGetStreamingResourceOutput_body
+var GetStreamingResourceOutput = &sKhge
+var GetStreamingResourceOutput_body = &sv95X
 
-var PutCompressedDataInput = &sPutCompressedDataInput
-var PutCompressedDataInput_data = &sPutCompressedDataInput_data
+var PutCompressedDataInput = &sfokP
+var PutCompressedDataInput_data = &ssG8X
 
-var PutCompressedDataOutput = &sPutCompressedDataOutput
+var PutCompressedDataOutput = &s3bMU
 
-var SubscribeEventsInput = &sSubscribeEventsInput
-var SubscribeEventsInput_id = &sSubscribeEventsInput_id
+var SubscribeEventsInput = &sqqpb
+var SubscribeEventsInput_id = &sex92
 
-var SubscribeEventsOutput = &sSubscribeEventsOutput
-var SubscribeEventsOutput_events = &sSubscribeEventsOutput_events
+var SubscribeEventsOutput = &sEHHL
+var SubscribeEventsOutput_events = &sLFTs
 
-var RestJson1KitchenSink = &smithy.ServiceSchema{Schema: &s_RestJson1KitchenSink, Version: "2025-03-01"}
+var RestJson1KitchenSink = &smithy.ServiceSchema{Schema: &sJv31, Version: "2025-03-01"}

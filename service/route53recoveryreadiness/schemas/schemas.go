@@ -7,1610 +7,1411 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateCell                                                        smithy.SchemaExtensions
-	eCreateCrossAccountAuthorization                                   smithy.SchemaExtensions
-	eCreateReadinessCheck                                              smithy.SchemaExtensions
-	eCreateRecoveryGroup                                               smithy.SchemaExtensions
-	eCreateResourceSet                                                 smithy.SchemaExtensions
-	eDeleteCell                                                        smithy.SchemaExtensions
-	eDeleteCrossAccountAuthorization                                   smithy.SchemaExtensions
-	eDeleteReadinessCheck                                              smithy.SchemaExtensions
-	eDeleteRecoveryGroup                                               smithy.SchemaExtensions
-	eDeleteResourceSet                                                 smithy.SchemaExtensions
-	eGetArchitectureRecommendations                                    smithy.SchemaExtensions
-	eGetCell                                                           smithy.SchemaExtensions
-	eGetCellReadinessSummary                                           smithy.SchemaExtensions
-	eGetReadinessCheck                                                 smithy.SchemaExtensions
-	eGetReadinessCheckResourceStatus                                   smithy.SchemaExtensions
-	eGetReadinessCheckStatus                                           smithy.SchemaExtensions
-	eGetRecoveryGroup                                                  smithy.SchemaExtensions
-	eGetRecoveryGroupReadinessSummary                                  smithy.SchemaExtensions
-	eGetResourceSet                                                    smithy.SchemaExtensions
-	eListCells                                                         smithy.SchemaExtensions
-	eListCrossAccountAuthorizations                                    smithy.SchemaExtensions
-	eListReadinessChecks                                               smithy.SchemaExtensions
-	eListRecoveryGroups                                                smithy.SchemaExtensions
-	eListResourceSets                                                  smithy.SchemaExtensions
-	eListRules                                                         smithy.SchemaExtensions
-	eListTagsForResources                                              smithy.SchemaExtensions
-	eTagResource                                                       smithy.SchemaExtensions
-	eUntagResource                                                     smithy.SchemaExtensions
-	eUpdateCell                                                        smithy.SchemaExtensions
-	eUpdateReadinessCheck                                              smithy.SchemaExtensions
-	eUpdateRecoveryGroup                                               smithy.SchemaExtensions
-	eUpdateResourceSet                                                 smithy.SchemaExtensions
-	e_Route53RecoveryReadiness                                         smithy.SchemaExtensions
-	e___listOf__string                                                 smithy.SchemaExtensions
-	e___listOf__string_member                                          smithy.SchemaExtensions
-	e___listOfCellOutput                                               smithy.SchemaExtensions
-	e___listOfCellOutput_member                                        smithy.SchemaExtensions
-	e___listOfCrossAccountAuthorization                                smithy.SchemaExtensions
-	e___listOfCrossAccountAuthorization_member                         smithy.SchemaExtensions
-	e___listOfListRulesOutput                                          smithy.SchemaExtensions
-	e___listOfListRulesOutput_member                                   smithy.SchemaExtensions
-	e___listOfMessage                                                  smithy.SchemaExtensions
-	e___listOfMessage_member                                           smithy.SchemaExtensions
-	e___listOfReadinessCheckOutput                                     smithy.SchemaExtensions
-	e___listOfReadinessCheckOutput_member                              smithy.SchemaExtensions
-	e___listOfReadinessCheckSummary                                    smithy.SchemaExtensions
-	e___listOfReadinessCheckSummary_member                             smithy.SchemaExtensions
-	e___listOfRecommendation                                           smithy.SchemaExtensions
-	e___listOfRecommendation_member                                    smithy.SchemaExtensions
-	e___listOfRecoveryGroupOutput                                      smithy.SchemaExtensions
-	e___listOfRecoveryGroupOutput_member                               smithy.SchemaExtensions
-	e___listOfResource                                                 smithy.SchemaExtensions
-	e___listOfResource_member                                          smithy.SchemaExtensions
-	e___listOfResourceResult                                           smithy.SchemaExtensions
-	e___listOfResourceResult_member                                    smithy.SchemaExtensions
-	e___listOfResourceSetOutput                                        smithy.SchemaExtensions
-	e___listOfResourceSetOutput_member                                 smithy.SchemaExtensions
-	e___listOfRuleResult                                               smithy.SchemaExtensions
-	e___listOfRuleResult_member                                        smithy.SchemaExtensions
-	e___string                                                         smithy.SchemaExtensions
-	e___stringMax256                                                   smithy.SchemaExtensions
-	e___stringMax64                                                    smithy.SchemaExtensions
-	e___stringMax64PatternAAZAZ09Z                                     smithy.SchemaExtensions
-	e___stringPatternAWSAZaZ09AZaZ09                                   smithy.SchemaExtensions
-	eAccessDeniedException                                             smithy.SchemaExtensions
-	eAccessDeniedException_Message                                     smithy.SchemaExtensions
-	eCellOutput                                                        smithy.SchemaExtensions
-	eCellOutput_CellArn                                                smithy.SchemaExtensions
-	eCellOutput_CellName                                               smithy.SchemaExtensions
-	eCellOutput_Cells                                                  smithy.SchemaExtensions
-	eCellOutput_ParentReadinessScopes                                  smithy.SchemaExtensions
-	eCellOutput_Tags                                                   smithy.SchemaExtensions
-	eConflictException                                                 smithy.SchemaExtensions
-	eConflictException_Message                                         smithy.SchemaExtensions
-	e_CrossAccountAuthorization                                        smithy.SchemaExtensions
-	eDNSTargetResource                                                 smithy.SchemaExtensions
-	eDNSTargetResource_DomainName                                      smithy.SchemaExtensions
-	eDNSTargetResource_HostedZoneArn                                   smithy.SchemaExtensions
-	eDNSTargetResource_RecordSetId                                     smithy.SchemaExtensions
-	eDNSTargetResource_RecordType                                      smithy.SchemaExtensions
-	eDNSTargetResource_TargetResource                                  smithy.SchemaExtensions
-	eInternalServerException                                           smithy.SchemaExtensions
-	eInternalServerException_Message                                   smithy.SchemaExtensions
-	e_LastAuditTimestamp                                               smithy.SchemaExtensions
-	eListRulesOutput                                                   smithy.SchemaExtensions
-	eListRulesOutput_ResourceType                                      smithy.SchemaExtensions
-	eListRulesOutput_RuleDescription                                   smithy.SchemaExtensions
-	eListRulesOutput_RuleId                                            smithy.SchemaExtensions
-	e_MaxResults                                                       smithy.SchemaExtensions
-	eMessage                                                           smithy.SchemaExtensions
-	eMessage_MessageText                                               smithy.SchemaExtensions
-	eNLBResource                                                       smithy.SchemaExtensions
-	eNLBResource_Arn                                                   smithy.SchemaExtensions
-	eR53ResourceRecord                                                 smithy.SchemaExtensions
-	eR53ResourceRecord_DomainName                                      smithy.SchemaExtensions
-	eR53ResourceRecord_RecordSetId                                     smithy.SchemaExtensions
-	eReadiness                                                         smithy.SchemaExtensions
-	eReadiness_READY                                                   smithy.SchemaExtensions
-	eReadiness_NOT_READY                                               smithy.SchemaExtensions
-	eReadiness_UNKNOWN                                                 smithy.SchemaExtensions
-	eReadiness_NOT_AUTHORIZED                                          smithy.SchemaExtensions
-	eReadinessCheckOutput                                              smithy.SchemaExtensions
-	eReadinessCheckOutput_ReadinessCheckArn                            smithy.SchemaExtensions
-	eReadinessCheckOutput_ReadinessCheckName                           smithy.SchemaExtensions
-	eReadinessCheckOutput_ResourceSet                                  smithy.SchemaExtensions
-	eReadinessCheckOutput_Tags                                         smithy.SchemaExtensions
-	eReadinessCheckSummary                                             smithy.SchemaExtensions
-	eReadinessCheckSummary_Readiness                                   smithy.SchemaExtensions
-	eReadinessCheckSummary_ReadinessCheckName                          smithy.SchemaExtensions
-	e_ReadinessCheckTimestamp                                          smithy.SchemaExtensions
-	eRecommendation                                                    smithy.SchemaExtensions
-	eRecommendation_RecommendationText                                 smithy.SchemaExtensions
-	eRecoveryGroupOutput                                               smithy.SchemaExtensions
-	eRecoveryGroupOutput_Cells                                         smithy.SchemaExtensions
-	eRecoveryGroupOutput_RecoveryGroupArn                              smithy.SchemaExtensions
-	eRecoveryGroupOutput_RecoveryGroupName                             smithy.SchemaExtensions
-	eRecoveryGroupOutput_Tags                                          smithy.SchemaExtensions
-	eResource                                                          smithy.SchemaExtensions
-	eResource_ComponentId                                              smithy.SchemaExtensions
-	eResource_DnsTargetResource                                        smithy.SchemaExtensions
-	eResource_ReadinessScopes                                          smithy.SchemaExtensions
-	eResource_ResourceArn                                              smithy.SchemaExtensions
-	eResourceNotFoundException                                         smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                 smithy.SchemaExtensions
-	eResourceResult                                                    smithy.SchemaExtensions
-	eResourceResult_ComponentId                                        smithy.SchemaExtensions
-	eResourceResult_LastCheckedTimestamp                               smithy.SchemaExtensions
-	eResourceResult_Readiness                                          smithy.SchemaExtensions
-	eResourceResult_ResourceArn                                        smithy.SchemaExtensions
-	eResourceSetOutput                                                 smithy.SchemaExtensions
-	eResourceSetOutput_ResourceSetArn                                  smithy.SchemaExtensions
-	eResourceSetOutput_ResourceSetName                                 smithy.SchemaExtensions
-	eResourceSetOutput_ResourceSetType                                 smithy.SchemaExtensions
-	eResourceSetOutput_Resources                                       smithy.SchemaExtensions
-	eResourceSetOutput_Tags                                            smithy.SchemaExtensions
-	eRuleResult                                                        smithy.SchemaExtensions
-	eRuleResult_LastCheckedTimestamp                                   smithy.SchemaExtensions
-	eRuleResult_Messages                                               smithy.SchemaExtensions
-	eRuleResult_Readiness                                              smithy.SchemaExtensions
-	eRuleResult_RuleId                                                 smithy.SchemaExtensions
-	e_Tags                                                             smithy.SchemaExtensions
-	e_Tags_key                                                         smithy.SchemaExtensions
-	e_Tags_value                                                       smithy.SchemaExtensions
-	eTargetResource                                                    smithy.SchemaExtensions
-	eTargetResource_NLBResource                                        smithy.SchemaExtensions
-	eTargetResource_R53Resource                                        smithy.SchemaExtensions
-	eThrottlingException                                               smithy.SchemaExtensions
-	eThrottlingException_Message                                       smithy.SchemaExtensions
-	eValidationException                                               smithy.SchemaExtensions
-	eValidationException_Message                                       smithy.SchemaExtensions
-	eCreateCellRequest                                                 smithy.SchemaExtensions
-	eCreateCellRequest_CellName                                        smithy.SchemaExtensions
-	eCreateCellRequest_Cells                                           smithy.SchemaExtensions
-	eCreateCellRequest_Tags                                            smithy.SchemaExtensions
-	eCreateCellResponse                                                smithy.SchemaExtensions
-	eCreateCellResponse_CellArn                                        smithy.SchemaExtensions
-	eCreateCellResponse_CellName                                       smithy.SchemaExtensions
-	eCreateCellResponse_Cells                                          smithy.SchemaExtensions
-	eCreateCellResponse_ParentReadinessScopes                          smithy.SchemaExtensions
-	eCreateCellResponse_Tags                                           smithy.SchemaExtensions
-	eCreateCrossAccountAuthorizationRequest                            smithy.SchemaExtensions
-	eCreateCrossAccountAuthorizationRequest_CrossAccountAuthorization  smithy.SchemaExtensions
-	eCreateCrossAccountAuthorizationResponse                           smithy.SchemaExtensions
-	eCreateCrossAccountAuthorizationResponse_CrossAccountAuthorization smithy.SchemaExtensions
-	eCreateReadinessCheckRequest                                       smithy.SchemaExtensions
-	eCreateReadinessCheckRequest_ReadinessCheckName                    smithy.SchemaExtensions
-	eCreateReadinessCheckRequest_ResourceSetName                       smithy.SchemaExtensions
-	eCreateReadinessCheckRequest_Tags                                  smithy.SchemaExtensions
-	eCreateReadinessCheckResponse                                      smithy.SchemaExtensions
-	eCreateReadinessCheckResponse_ReadinessCheckArn                    smithy.SchemaExtensions
-	eCreateReadinessCheckResponse_ReadinessCheckName                   smithy.SchemaExtensions
-	eCreateReadinessCheckResponse_ResourceSet                          smithy.SchemaExtensions
-	eCreateReadinessCheckResponse_Tags                                 smithy.SchemaExtensions
-	eCreateRecoveryGroupRequest                                        smithy.SchemaExtensions
-	eCreateRecoveryGroupRequest_Cells                                  smithy.SchemaExtensions
-	eCreateRecoveryGroupRequest_RecoveryGroupName                      smithy.SchemaExtensions
-	eCreateRecoveryGroupRequest_Tags                                   smithy.SchemaExtensions
-	eCreateRecoveryGroupResponse                                       smithy.SchemaExtensions
-	eCreateRecoveryGroupResponse_Cells                                 smithy.SchemaExtensions
-	eCreateRecoveryGroupResponse_RecoveryGroupArn                      smithy.SchemaExtensions
-	eCreateRecoveryGroupResponse_RecoveryGroupName                     smithy.SchemaExtensions
-	eCreateRecoveryGroupResponse_Tags                                  smithy.SchemaExtensions
-	eCreateResourceSetRequest                                          smithy.SchemaExtensions
-	eCreateResourceSetRequest_ResourceSetName                          smithy.SchemaExtensions
-	eCreateResourceSetRequest_ResourceSetType                          smithy.SchemaExtensions
-	eCreateResourceSetRequest_Resources                                smithy.SchemaExtensions
-	eCreateResourceSetRequest_Tags                                     smithy.SchemaExtensions
-	eCreateResourceSetResponse                                         smithy.SchemaExtensions
-	eCreateResourceSetResponse_ResourceSetArn                          smithy.SchemaExtensions
-	eCreateResourceSetResponse_ResourceSetName                         smithy.SchemaExtensions
-	eCreateResourceSetResponse_ResourceSetType                         smithy.SchemaExtensions
-	eCreateResourceSetResponse_Resources                               smithy.SchemaExtensions
-	eCreateResourceSetResponse_Tags                                    smithy.SchemaExtensions
-	eDeleteCellRequest                                                 smithy.SchemaExtensions
-	eDeleteCellRequest_CellName                                        smithy.SchemaExtensions
-	eDeleteCrossAccountAuthorizationRequest                            smithy.SchemaExtensions
-	eDeleteCrossAccountAuthorizationRequest_CrossAccountAuthorization  smithy.SchemaExtensions
-	eDeleteCrossAccountAuthorizationResponse                           smithy.SchemaExtensions
-	eDeleteReadinessCheckRequest                                       smithy.SchemaExtensions
-	eDeleteReadinessCheckRequest_ReadinessCheckName                    smithy.SchemaExtensions
-	eDeleteRecoveryGroupRequest                                        smithy.SchemaExtensions
-	eDeleteRecoveryGroupRequest_RecoveryGroupName                      smithy.SchemaExtensions
-	eDeleteResourceSetRequest                                          smithy.SchemaExtensions
-	eDeleteResourceSetRequest_ResourceSetName                          smithy.SchemaExtensions
-	eGetArchitectureRecommendationsRequest                             smithy.SchemaExtensions
-	eGetArchitectureRecommendationsRequest_MaxResults                  smithy.SchemaExtensions
-	eGetArchitectureRecommendationsRequest_NextToken                   smithy.SchemaExtensions
-	eGetArchitectureRecommendationsRequest_RecoveryGroupName           smithy.SchemaExtensions
-	eGetArchitectureRecommendationsResponse                            smithy.SchemaExtensions
-	eGetArchitectureRecommendationsResponse_LastAuditTimestamp         smithy.SchemaExtensions
-	eGetArchitectureRecommendationsResponse_NextToken                  smithy.SchemaExtensions
-	eGetArchitectureRecommendationsResponse_Recommendations            smithy.SchemaExtensions
-	eGetCellRequest                                                    smithy.SchemaExtensions
-	eGetCellRequest_CellName                                           smithy.SchemaExtensions
-	eGetCellResponse                                                   smithy.SchemaExtensions
-	eGetCellResponse_CellArn                                           smithy.SchemaExtensions
-	eGetCellResponse_CellName                                          smithy.SchemaExtensions
-	eGetCellResponse_Cells                                             smithy.SchemaExtensions
-	eGetCellResponse_ParentReadinessScopes                             smithy.SchemaExtensions
-	eGetCellResponse_Tags                                              smithy.SchemaExtensions
-	eGetCellReadinessSummaryRequest                                    smithy.SchemaExtensions
-	eGetCellReadinessSummaryRequest_CellName                           smithy.SchemaExtensions
-	eGetCellReadinessSummaryRequest_MaxResults                         smithy.SchemaExtensions
-	eGetCellReadinessSummaryRequest_NextToken                          smithy.SchemaExtensions
-	eGetCellReadinessSummaryResponse                                   smithy.SchemaExtensions
-	eGetCellReadinessSummaryResponse_NextToken                         smithy.SchemaExtensions
-	eGetCellReadinessSummaryResponse_Readiness                         smithy.SchemaExtensions
-	eGetCellReadinessSummaryResponse_ReadinessChecks                   smithy.SchemaExtensions
-	eGetReadinessCheckRequest                                          smithy.SchemaExtensions
-	eGetReadinessCheckRequest_ReadinessCheckName                       smithy.SchemaExtensions
-	eGetReadinessCheckResponse                                         smithy.SchemaExtensions
-	eGetReadinessCheckResponse_ReadinessCheckArn                       smithy.SchemaExtensions
-	eGetReadinessCheckResponse_ReadinessCheckName                      smithy.SchemaExtensions
-	eGetReadinessCheckResponse_ResourceSet                             smithy.SchemaExtensions
-	eGetReadinessCheckResponse_Tags                                    smithy.SchemaExtensions
-	eGetReadinessCheckResourceStatusRequest                            smithy.SchemaExtensions
-	eGetReadinessCheckResourceStatusRequest_MaxResults                 smithy.SchemaExtensions
-	eGetReadinessCheckResourceStatusRequest_NextToken                  smithy.SchemaExtensions
-	eGetReadinessCheckResourceStatusRequest_ReadinessCheckName         smithy.SchemaExtensions
-	eGetReadinessCheckResourceStatusRequest_ResourceIdentifier         smithy.SchemaExtensions
-	eGetReadinessCheckResourceStatusResponse                           smithy.SchemaExtensions
-	eGetReadinessCheckResourceStatusResponse_NextToken                 smithy.SchemaExtensions
-	eGetReadinessCheckResourceStatusResponse_Readiness                 smithy.SchemaExtensions
-	eGetReadinessCheckResourceStatusResponse_Rules                     smithy.SchemaExtensions
-	eGetReadinessCheckStatusRequest                                    smithy.SchemaExtensions
-	eGetReadinessCheckStatusRequest_MaxResults                         smithy.SchemaExtensions
-	eGetReadinessCheckStatusRequest_NextToken                          smithy.SchemaExtensions
-	eGetReadinessCheckStatusRequest_ReadinessCheckName                 smithy.SchemaExtensions
-	eGetReadinessCheckStatusResponse                                   smithy.SchemaExtensions
-	eGetReadinessCheckStatusResponse_Messages                          smithy.SchemaExtensions
-	eGetReadinessCheckStatusResponse_NextToken                         smithy.SchemaExtensions
-	eGetReadinessCheckStatusResponse_Readiness                         smithy.SchemaExtensions
-	eGetReadinessCheckStatusResponse_Resources                         smithy.SchemaExtensions
-	eGetRecoveryGroupRequest                                           smithy.SchemaExtensions
-	eGetRecoveryGroupRequest_RecoveryGroupName                         smithy.SchemaExtensions
-	eGetRecoveryGroupResponse                                          smithy.SchemaExtensions
-	eGetRecoveryGroupResponse_Cells                                    smithy.SchemaExtensions
-	eGetRecoveryGroupResponse_RecoveryGroupArn                         smithy.SchemaExtensions
-	eGetRecoveryGroupResponse_RecoveryGroupName                        smithy.SchemaExtensions
-	eGetRecoveryGroupResponse_Tags                                     smithy.SchemaExtensions
-	eGetRecoveryGroupReadinessSummaryRequest                           smithy.SchemaExtensions
-	eGetRecoveryGroupReadinessSummaryRequest_MaxResults                smithy.SchemaExtensions
-	eGetRecoveryGroupReadinessSummaryRequest_NextToken                 smithy.SchemaExtensions
-	eGetRecoveryGroupReadinessSummaryRequest_RecoveryGroupName         smithy.SchemaExtensions
-	eGetRecoveryGroupReadinessSummaryResponse                          smithy.SchemaExtensions
-	eGetRecoveryGroupReadinessSummaryResponse_NextToken                smithy.SchemaExtensions
-	eGetRecoveryGroupReadinessSummaryResponse_Readiness                smithy.SchemaExtensions
-	eGetRecoveryGroupReadinessSummaryResponse_ReadinessChecks          smithy.SchemaExtensions
-	eGetResourceSetRequest                                             smithy.SchemaExtensions
-	eGetResourceSetRequest_ResourceSetName                             smithy.SchemaExtensions
-	eGetResourceSetResponse                                            smithy.SchemaExtensions
-	eGetResourceSetResponse_ResourceSetArn                             smithy.SchemaExtensions
-	eGetResourceSetResponse_ResourceSetName                            smithy.SchemaExtensions
-	eGetResourceSetResponse_ResourceSetType                            smithy.SchemaExtensions
-	eGetResourceSetResponse_Resources                                  smithy.SchemaExtensions
-	eGetResourceSetResponse_Tags                                       smithy.SchemaExtensions
-	eListCellsRequest                                                  smithy.SchemaExtensions
-	eListCellsRequest_MaxResults                                       smithy.SchemaExtensions
-	eListCellsRequest_NextToken                                        smithy.SchemaExtensions
-	eListCellsResponse                                                 smithy.SchemaExtensions
-	eListCellsResponse_Cells                                           smithy.SchemaExtensions
-	eListCellsResponse_NextToken                                       smithy.SchemaExtensions
-	eListCrossAccountAuthorizationsRequest                             smithy.SchemaExtensions
-	eListCrossAccountAuthorizationsRequest_MaxResults                  smithy.SchemaExtensions
-	eListCrossAccountAuthorizationsRequest_NextToken                   smithy.SchemaExtensions
-	eListCrossAccountAuthorizationsResponse                            smithy.SchemaExtensions
-	eListCrossAccountAuthorizationsResponse_CrossAccountAuthorizations smithy.SchemaExtensions
-	eListCrossAccountAuthorizationsResponse_NextToken                  smithy.SchemaExtensions
-	eListReadinessChecksRequest                                        smithy.SchemaExtensions
-	eListReadinessChecksRequest_MaxResults                             smithy.SchemaExtensions
-	eListReadinessChecksRequest_NextToken                              smithy.SchemaExtensions
-	eListReadinessChecksResponse                                       smithy.SchemaExtensions
-	eListReadinessChecksResponse_NextToken                             smithy.SchemaExtensions
-	eListReadinessChecksResponse_ReadinessChecks                       smithy.SchemaExtensions
-	eListRecoveryGroupsRequest                                         smithy.SchemaExtensions
-	eListRecoveryGroupsRequest_MaxResults                              smithy.SchemaExtensions
-	eListRecoveryGroupsRequest_NextToken                               smithy.SchemaExtensions
-	eListRecoveryGroupsResponse                                        smithy.SchemaExtensions
-	eListRecoveryGroupsResponse_NextToken                              smithy.SchemaExtensions
-	eListRecoveryGroupsResponse_RecoveryGroups                         smithy.SchemaExtensions
-	eListResourceSetsRequest                                           smithy.SchemaExtensions
-	eListResourceSetsRequest_MaxResults                                smithy.SchemaExtensions
-	eListResourceSetsRequest_NextToken                                 smithy.SchemaExtensions
-	eListResourceSetsResponse                                          smithy.SchemaExtensions
-	eListResourceSetsResponse_NextToken                                smithy.SchemaExtensions
-	eListResourceSetsResponse_ResourceSets                             smithy.SchemaExtensions
-	eListRulesRequest                                                  smithy.SchemaExtensions
-	eListRulesRequest_MaxResults                                       smithy.SchemaExtensions
-	eListRulesRequest_NextToken                                        smithy.SchemaExtensions
-	eListRulesRequest_ResourceType                                     smithy.SchemaExtensions
-	eListRulesResponse                                                 smithy.SchemaExtensions
-	eListRulesResponse_NextToken                                       smithy.SchemaExtensions
-	eListRulesResponse_Rules                                           smithy.SchemaExtensions
-	eListTagsForResourcesRequest                                       smithy.SchemaExtensions
-	eListTagsForResourcesRequest_ResourceArn                           smithy.SchemaExtensions
-	eListTagsForResourcesResponse                                      smithy.SchemaExtensions
-	eListTagsForResourcesResponse_Tags                                 smithy.SchemaExtensions
-	eTagResourceRequest                                                smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                    smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                           smithy.SchemaExtensions
-	eTagResourceResponse                                               smithy.SchemaExtensions
-	eUntagResourceRequest                                              smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                                  smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                      smithy.SchemaExtensions
-	eUpdateCellRequest                                                 smithy.SchemaExtensions
-	eUpdateCellRequest_CellName                                        smithy.SchemaExtensions
-	eUpdateCellRequest_Cells                                           smithy.SchemaExtensions
-	eUpdateCellResponse                                                smithy.SchemaExtensions
-	eUpdateCellResponse_CellArn                                        smithy.SchemaExtensions
-	eUpdateCellResponse_CellName                                       smithy.SchemaExtensions
-	eUpdateCellResponse_Cells                                          smithy.SchemaExtensions
-	eUpdateCellResponse_ParentReadinessScopes                          smithy.SchemaExtensions
-	eUpdateCellResponse_Tags                                           smithy.SchemaExtensions
-	eUpdateReadinessCheckRequest                                       smithy.SchemaExtensions
-	eUpdateReadinessCheckRequest_ReadinessCheckName                    smithy.SchemaExtensions
-	eUpdateReadinessCheckRequest_ResourceSetName                       smithy.SchemaExtensions
-	eUpdateReadinessCheckResponse                                      smithy.SchemaExtensions
-	eUpdateReadinessCheckResponse_ReadinessCheckArn                    smithy.SchemaExtensions
-	eUpdateReadinessCheckResponse_ReadinessCheckName                   smithy.SchemaExtensions
-	eUpdateReadinessCheckResponse_ResourceSet                          smithy.SchemaExtensions
-	eUpdateReadinessCheckResponse_Tags                                 smithy.SchemaExtensions
-	eUpdateRecoveryGroupRequest                                        smithy.SchemaExtensions
-	eUpdateRecoveryGroupRequest_Cells                                  smithy.SchemaExtensions
-	eUpdateRecoveryGroupRequest_RecoveryGroupName                      smithy.SchemaExtensions
-	eUpdateRecoveryGroupResponse                                       smithy.SchemaExtensions
-	eUpdateRecoveryGroupResponse_Cells                                 smithy.SchemaExtensions
-	eUpdateRecoveryGroupResponse_RecoveryGroupArn                      smithy.SchemaExtensions
-	eUpdateRecoveryGroupResponse_RecoveryGroupName                     smithy.SchemaExtensions
-	eUpdateRecoveryGroupResponse_Tags                                  smithy.SchemaExtensions
-	eUpdateResourceSetRequest                                          smithy.SchemaExtensions
-	eUpdateResourceSetRequest_ResourceSetName                          smithy.SchemaExtensions
-	eUpdateResourceSetRequest_ResourceSetType                          smithy.SchemaExtensions
-	eUpdateResourceSetRequest_Resources                                smithy.SchemaExtensions
-	eUpdateResourceSetResponse                                         smithy.SchemaExtensions
-	eUpdateResourceSetResponse_ResourceSetArn                          smithy.SchemaExtensions
-	eUpdateResourceSetResponse_ResourceSetName                         smithy.SchemaExtensions
-	eUpdateResourceSetResponse_ResourceSetType                         smithy.SchemaExtensions
-	eUpdateResourceSetResponse_Resources                               smithy.SchemaExtensions
-	eUpdateResourceSetResponse_Tags                                    smithy.SchemaExtensions
+const ns = "com.amazonaws.route53recoveryreadiness"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateCell                               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CreateCell"}
-	iCreateCrossAccountAuthorization          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CreateCrossAccountAuthorization"}
-	iCreateReadinessCheck                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CreateReadinessCheck"}
-	iCreateRecoveryGroup                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CreateRecoveryGroup"}
-	iCreateResourceSet                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CreateResourceSet"}
-	iDeleteCell                               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "DeleteCell"}
-	iDeleteCrossAccountAuthorization          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "DeleteCrossAccountAuthorization"}
-	iDeleteReadinessCheck                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "DeleteReadinessCheck"}
-	iDeleteRecoveryGroup                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "DeleteRecoveryGroup"}
-	iDeleteResourceSet                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "DeleteResourceSet"}
-	iGetArchitectureRecommendations           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetArchitectureRecommendations"}
-	iGetCell                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetCell"}
-	iGetCellReadinessSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetCellReadinessSummary"}
-	iGetReadinessCheck                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetReadinessCheck"}
-	iGetReadinessCheckResourceStatus          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetReadinessCheckResourceStatus"}
-	iGetReadinessCheckStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetReadinessCheckStatus"}
-	iGetRecoveryGroup                         = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetRecoveryGroup"}
-	iGetRecoveryGroupReadinessSummary         = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetRecoveryGroupReadinessSummary"}
-	iGetResourceSet                           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetResourceSet"}
-	iListCells                                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListCells"}
-	iListCrossAccountAuthorizations           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListCrossAccountAuthorizations"}
-	iListReadinessChecks                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListReadinessChecks"}
-	iListRecoveryGroups                       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListRecoveryGroups"}
-	iListResourceSets                         = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListResourceSets"}
-	iListRules                                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListRules"}
-	iListTagsForResources                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListTagsForResources"}
-	iTagResource                              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "TagResource"}
-	iUntagResource                            = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "UntagResource"}
-	iUpdateCell                               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "UpdateCell"}
-	iUpdateReadinessCheck                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "UpdateReadinessCheck"}
-	iUpdateRecoveryGroup                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "UpdateRecoveryGroup"}
-	iUpdateResourceSet                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "UpdateResourceSet"}
-	i_Route53RecoveryReadiness                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "Route53RecoveryReadiness"}
-	i___listOf__string                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__listOf__string"}
-	i___listOfCellOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__listOfCellOutput"}
-	i___listOfCrossAccountAuthorization       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__listOfCrossAccountAuthorization"}
-	i___listOfListRulesOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__listOfListRulesOutput"}
-	i___listOfMessage                         = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__listOfMessage"}
-	i___listOfReadinessCheckOutput            = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__listOfReadinessCheckOutput"}
-	i___listOfReadinessCheckSummary           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__listOfReadinessCheckSummary"}
-	i___listOfRecommendation                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__listOfRecommendation"}
-	i___listOfRecoveryGroupOutput             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__listOfRecoveryGroupOutput"}
-	i___listOfResource                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__listOfResource"}
-	i___listOfResourceResult                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__listOfResourceResult"}
-	i___listOfResourceSetOutput               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__listOfResourceSetOutput"}
-	i___listOfRuleResult                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__listOfRuleResult"}
-	i___string                                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__string"}
-	i___stringMax256                          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__stringMax256"}
-	i___stringMax64                           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__stringMax64"}
-	i___stringMax64PatternAAZAZ09Z            = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__stringMax64PatternAAZAZ09Z"}
-	i___stringPatternAWSAZaZ09AZaZ09          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "__stringPatternAWSAZaZ09AZaZ09"}
-	iAccessDeniedException                    = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "AccessDeniedException"}
-	iCellOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CellOutput"}
-	iConflictException                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ConflictException"}
-	i_CrossAccountAuthorization               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CrossAccountAuthorization"}
-	iDNSTargetResource                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "DNSTargetResource"}
-	iInternalServerException                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "InternalServerException"}
-	i_LastAuditTimestamp                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "LastAuditTimestamp"}
-	iListRulesOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListRulesOutput"}
-	i_MaxResults                              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "MaxResults"}
-	iMessage                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "Message"}
-	iNLBResource                              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "NLBResource"}
-	iR53ResourceRecord                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "R53ResourceRecord"}
-	iReadiness                                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "Readiness"}
-	iReadinessCheckOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ReadinessCheckOutput"}
-	iReadinessCheckSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ReadinessCheckSummary"}
-	i_ReadinessCheckTimestamp                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ReadinessCheckTimestamp"}
-	iRecommendation                           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "Recommendation"}
-	iRecoveryGroupOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "RecoveryGroupOutput"}
-	iResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "Resource"}
-	iResourceNotFoundException                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ResourceNotFoundException"}
-	iResourceResult                           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ResourceResult"}
-	iResourceSetOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ResourceSetOutput"}
-	iRuleResult                               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "RuleResult"}
-	i_Tags                                    = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "Tags"}
-	iTargetResource                           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "TargetResource"}
-	iThrottlingException                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ThrottlingException"}
-	iValidationException                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ValidationException"}
-	iCreateCellRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CreateCellRequest"}
-	iCreateCellResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CreateCellResponse"}
-	iCreateCrossAccountAuthorizationRequest   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CreateCrossAccountAuthorizationRequest"}
-	iCreateCrossAccountAuthorizationResponse  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CreateCrossAccountAuthorizationResponse"}
-	iCreateReadinessCheckRequest              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CreateReadinessCheckRequest"}
-	iCreateReadinessCheckResponse             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CreateReadinessCheckResponse"}
-	iCreateRecoveryGroupRequest               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CreateRecoveryGroupRequest"}
-	iCreateRecoveryGroupResponse              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CreateRecoveryGroupResponse"}
-	iCreateResourceSetRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CreateResourceSetRequest"}
-	iCreateResourceSetResponse                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "CreateResourceSetResponse"}
-	iDeleteCellRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "DeleteCellRequest"}
-	iDeleteCrossAccountAuthorizationRequest   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "DeleteCrossAccountAuthorizationRequest"}
-	iDeleteCrossAccountAuthorizationResponse  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "DeleteCrossAccountAuthorizationResponse"}
-	iDeleteReadinessCheckRequest              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "DeleteReadinessCheckRequest"}
-	iDeleteRecoveryGroupRequest               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "DeleteRecoveryGroupRequest"}
-	iDeleteResourceSetRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "DeleteResourceSetRequest"}
-	iGetArchitectureRecommendationsRequest    = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetArchitectureRecommendationsRequest"}
-	iGetArchitectureRecommendationsResponse   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetArchitectureRecommendationsResponse"}
-	iGetCellRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetCellRequest"}
-	iGetCellResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetCellResponse"}
-	iGetCellReadinessSummaryRequest           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetCellReadinessSummaryRequest"}
-	iGetCellReadinessSummaryResponse          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetCellReadinessSummaryResponse"}
-	iGetReadinessCheckRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetReadinessCheckRequest"}
-	iGetReadinessCheckResponse                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetReadinessCheckResponse"}
-	iGetReadinessCheckResourceStatusRequest   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetReadinessCheckResourceStatusRequest"}
-	iGetReadinessCheckResourceStatusResponse  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetReadinessCheckResourceStatusResponse"}
-	iGetReadinessCheckStatusRequest           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetReadinessCheckStatusRequest"}
-	iGetReadinessCheckStatusResponse          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetReadinessCheckStatusResponse"}
-	iGetRecoveryGroupRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetRecoveryGroupRequest"}
-	iGetRecoveryGroupResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetRecoveryGroupResponse"}
-	iGetRecoveryGroupReadinessSummaryRequest  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetRecoveryGroupReadinessSummaryRequest"}
-	iGetRecoveryGroupReadinessSummaryResponse = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetRecoveryGroupReadinessSummaryResponse"}
-	iGetResourceSetRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetResourceSetRequest"}
-	iGetResourceSetResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "GetResourceSetResponse"}
-	iListCellsRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListCellsRequest"}
-	iListCellsResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListCellsResponse"}
-	iListCrossAccountAuthorizationsRequest    = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListCrossAccountAuthorizationsRequest"}
-	iListCrossAccountAuthorizationsResponse   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListCrossAccountAuthorizationsResponse"}
-	iListReadinessChecksRequest               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListReadinessChecksRequest"}
-	iListReadinessChecksResponse              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListReadinessChecksResponse"}
-	iListRecoveryGroupsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListRecoveryGroupsRequest"}
-	iListRecoveryGroupsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListRecoveryGroupsResponse"}
-	iListResourceSetsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListResourceSetsRequest"}
-	iListResourceSetsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListResourceSetsResponse"}
-	iListRulesRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListRulesRequest"}
-	iListRulesResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListRulesResponse"}
-	iListTagsForResourcesRequest              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListTagsForResourcesRequest"}
-	iListTagsForResourcesResponse             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "ListTagsForResourcesResponse"}
-	iTagResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "TagResourceRequest"}
-	iTagResourceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "TagResourceResponse"}
-	iUntagResourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "UntagResourceRequest"}
-	iUpdateCellRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "UpdateCellRequest"}
-	iUpdateCellResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "UpdateCellResponse"}
-	iUpdateReadinessCheckRequest              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "UpdateReadinessCheckRequest"}
-	iUpdateReadinessCheckResponse             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "UpdateReadinessCheckResponse"}
-	iUpdateRecoveryGroupRequest               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "UpdateRecoveryGroupRequest"}
-	iUpdateRecoveryGroupResponse              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "UpdateRecoveryGroupResponse"}
-	iUpdateResourceSetRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "UpdateResourceSetRequest"}
-	iUpdateResourceSetResponse                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoveryreadiness", Name: "UpdateResourceSetResponse"}
-	pUnit                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/cells",
-	Code: 200}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eQLbb,
+	eyuNc,
+	eLa8g,
+	en1kW,
+	ekISK,
+	es3BB,
+	ePQxO,
+	ewVDZ,
+	eMghJ,
+	eM64b,
+	eyRO5,
+	egwgq,
+	e0DMq,
+	eS7Ie,
+	eosAp,
+	eMyXm,
+	eFZJI,
+	etpSg,
+	eV7bL,
+	ehGOx,
+	exCVN,
+	e5aUp,
+	etkvL,
+	ehPxO,
+	eFPIb,
+	eZwgH,
+	eTF9d,
+	edZFM,
+	eWqjz,
+	eY4Iy,
+	eOXCV,
+	e5rAz,
+	eR8p3,
+	eBfkx, e9UHn,
+	eAFYh, ebtda,
+	eHG4b, e4Goj,
+	ekgiN, eCelY,
+	e2Gxb, eWvgC,
+	eDgil, eQ9YE,
+	eCirl, eoIYR,
+	eUXsL, ejcbh,
+	eMolo, e5H5v,
+	es3ME, eOC5h,
+	e58ai, e006g,
+	eS7vQ, ews9I,
+	eFEOr, ehk75,
+	eoC68,
+	erlnt,
+	e7MdK,
+	evevK,
+	e6uw2,
+	erhKV, exSnA,
+	ee0IT, e5ySy, eBa0c, ehbji, eeQH3, edOLJ,
+	erXRE, eNc7w,
+	eZj5j,
+	e7R5V, edQ7Z, eOqTi, ezcCl, e2R1q, eqVoL,
+	ew1MU, evx6u,
+	ekgsV,
+	egufS, eJtQu, eucE9, exJ0I,
+	eXYwW,
+	e5Cct, eA4LO,
+	eYKN8, etz0X,
+	ehHRY, eyN8z, eGUrz,
+	eOCaS, eiaRD, edqdT, endhx, emaxc,
+	eisa0, eeHyJ, eh4Ci, e35A5, elc8l,
+	ev3F7, eawpu, ebP9R,
+	eja61,
+	eQRQl, eutvt,
+	eCDZB, eWaJK, efkZm, ebMFb, ehfwR,
+	eUqyo, euFOu, eSDSA, erMeH, evthn,
+	evunP, eYgrR,
+	e3mTI, eQVtl, exzm8, eSUe5, ejEt0,
+	ekq6j, eSmnk, eCTrz, e1pEL, e17XO, eeoTG,
+	ebWpU, e8pug, emvR8, ebfp4, eHjwL,
+	eoKcR, eprvF, edVqP,
+	eL0aP, esrHo, e59Ne,
+	eOkKV, emGb8,
+	eOfYK, ed9Ix,
+	eenJW, eBpVK, eWR68, ezM5i,
+	ePNif, eqvuy, eduP6, eATb5, eqx2w, eejoc,
+	e6VUS, e3t5g,
+	eu3n1, e4MSG,
+	e34CJ, ekaVB, ePlx0, eRciq,
+	eNfzZ, eliag, eIJoi, eeAnC, eKCRh,
+	e39mq, e9jDd, eWdNf, eVZtr,
+	eIe9p, eE2lC, evuP5, e1suy, eRPSz,
+	eBW3E, e4Xy2, eD1mg, eYTBe, eXPWV,
+	eGu0Z, e89g2, eZ0vv, eUiS1, emZtc, eq8I8,
+	e9Uaw, em0PH,
+	e8uBD, efZpm,
+	ejdcA,
+	e59ia, eJcCm,
+	e2vQC, epOJZ,
+	eB8K9, e2XWm,
+	eWO8F, eJWyx, eYGEg, eXC3g,
+	erN1n, ezxMT, eeYZH, edy0k,
+	eg83M, eW7hW,
+	eE8X6, eJ3jw, eyBC5, eFF67, eCR7V, eirYS,
+	eoqx8, eYVE9, ehIQ7, eKkFL,
+	e5UxQ, exGD4, e1P52, egEDJ,
+	eBCYF, e1ksd,
+	exY42, eVlES, egO1o, eNaeB, eaIfg,
+	eakNO, e6l4i, eDbui, edb83, ehw5J,
+	eiUtg, eYXc8, eD89s, eT1zF,
+	eMXdm, eF4c3, ePxVj, etONF,
+	ewSEA, eh0eG, euNwJ, eSYfj, e6QxM,
+	eWZNk, eka6V,
+	eUjtZ, eXkmz, eJNjb, eikbW, eV8ZT,
+	eR3j3, eA4BC, e8ZeB, e96hA,
+	e8haH, eUGQq, eZg5z, e848d,
+	eWcWh, ekATN,
+	euRhl, eawlv, eBaat, ermXf, etqWt, eyXnk,
+	efgl8, etsLv, ezKDS,
+	eUPUg, eo8lF, eN4s2,
+	elV6e, eY23k, epWR2,
+	egq9a, eysMh, e11It,
+	e2cZo, eZidS, eF8mO,
+	eoD7S, eS0lX, eEfAf,
+	e4aW1, euE2t, eKZ2E,
+	emuhg, ep1bg, e8p2c,
+	eIcU7, eRSYE, eQiro,
+	eYUIQ, eTxLE, eGtbs,
+	en7j3, ePMfq, eAbTY, eIXC3,
+	eAQpE, e0HMa, ePWBm,
+	eJ807, e3Mvh,
+	eKiNH, eLBav,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eNzi8, enOFc, eZjNT,
+	elS2W, eDB9C, e4aJG, eRZYS, e6ZP4, eDc3G,
+	eiox4, ebvEZ, e4deu,
+	e1eKQ, eOLjr, esEQM, eufFV, ezbgs,
+	eLXxT, ens9f, esEkV,
+	eYuL1, exFS5, eEt96, efUIi, eCOcB,
+	elRLw, ejy9C, ePEmn, evmCr,
+	egnYN, efY4N, e6FF2, eAHGz, eBLOb, evVrZ smithy.SchemaExtensions
+
+var iQLbb = n("CreateCell")
+var iyuNc = n("CreateCrossAccountAuthorization")
+var iLa8g = n("CreateReadinessCheck")
+var in1kW = n("CreateRecoveryGroup")
+var ikISK = n("CreateResourceSet")
+var is3BB = n("DeleteCell")
+var iPQxO = n("DeleteCrossAccountAuthorization")
+var iwVDZ = n("DeleteReadinessCheck")
+var iMghJ = n("DeleteRecoveryGroup")
+var iM64b = n("DeleteResourceSet")
+var iyRO5 = n("GetArchitectureRecommendations")
+var igwgq = n("GetCell")
+var i0DMq = n("GetCellReadinessSummary")
+var iS7Ie = n("GetReadinessCheck")
+var iosAp = n("GetReadinessCheckResourceStatus")
+var iMyXm = n("GetReadinessCheckStatus")
+var iFZJI = n("GetRecoveryGroup")
+var itpSg = n("GetRecoveryGroupReadinessSummary")
+var iV7bL = n("GetResourceSet")
+var ihGOx = n("ListCells")
+var ixCVN = n("ListCrossAccountAuthorizations")
+var i5aUp = n("ListReadinessChecks")
+var itkvL = n("ListRecoveryGroups")
+var ihPxO = n("ListResourceSets")
+var iFPIb = n("ListRules")
+var iZwgH = n("ListTagsForResources")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iWqjz = n("UpdateCell")
+var iY4Iy = n("UpdateReadinessCheck")
+var iOXCV = n("UpdateRecoveryGroup")
+var i5rAz = n("UpdateResourceSet")
+var iR8p3 = n("Route53RecoveryReadiness")
+var iBfkx = n("__listOf__string")
+var iAFYh = n("__listOfCellOutput")
+var iHG4b = n("__listOfCrossAccountAuthorization")
+var ikgiN = n("__listOfListRulesOutput")
+var i2Gxb = n("__listOfMessage")
+var iDgil = n("__listOfReadinessCheckOutput")
+var iCirl = n("__listOfReadinessCheckSummary")
+var iUXsL = n("__listOfRecommendation")
+var iMolo = n("__listOfRecoveryGroupOutput")
+var is3ME = n("__listOfResource")
+var i58ai = n("__listOfResourceResult")
+var iS7vQ = n("__listOfResourceSetOutput")
+var iFEOr = n("__listOfRuleResult")
+var ioC68 = n("__string")
+var irlnt = n("__stringMax256")
+var i7MdK = n("__stringMax64")
+var ivevK = n("__stringMax64PatternAAZAZ09Z")
+var i6uw2 = n("__stringPatternAWSAZaZ09AZaZ09")
+var irhKV = n("AccessDeniedException")
+var ie0IT = n("CellOutput")
+var irXRE = n("ConflictException")
+var iZj5j = n("CrossAccountAuthorization")
+var i7R5V = n("DNSTargetResource")
+var iw1MU = n("InternalServerException")
+var ikgsV = n("LastAuditTimestamp")
+var igufS = n("ListRulesOutput")
+var iXYwW = n("MaxResults")
+var i5Cct = n("Message")
+var iYKN8 = n("NLBResource")
+var ihHRY = n("R53ResourceRecord")
+var iOCaS = n("Readiness")
+var iisa0 = n("ReadinessCheckOutput")
+var iv3F7 = n("ReadinessCheckSummary")
+var ija61 = n("ReadinessCheckTimestamp")
+var iQRQl = n("Recommendation")
+var iCDZB = n("RecoveryGroupOutput")
+var iUqyo = n("Resource")
+var ivunP = n("ResourceNotFoundException")
+var i3mTI = n("ResourceResult")
+var ikq6j = n("ResourceSetOutput")
+var ibWpU = n("RuleResult")
+var ioKcR = n("Tags")
+var iL0aP = n("TargetResource")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var ienJW = n("CreateCellRequest")
+var iPNif = n("CreateCellResponse")
+var i6VUS = n("CreateCrossAccountAuthorizationRequest")
+var iu3n1 = n("CreateCrossAccountAuthorizationResponse")
+var i34CJ = n("CreateReadinessCheckRequest")
+var iNfzZ = n("CreateReadinessCheckResponse")
+var i39mq = n("CreateRecoveryGroupRequest")
+var iIe9p = n("CreateRecoveryGroupResponse")
+var iBW3E = n("CreateResourceSetRequest")
+var iGu0Z = n("CreateResourceSetResponse")
+var i9Uaw = n("DeleteCellRequest")
+var i8uBD = n("DeleteCrossAccountAuthorizationRequest")
+var ijdcA = n("DeleteCrossAccountAuthorizationResponse")
+var i59ia = n("DeleteReadinessCheckRequest")
+var i2vQC = n("DeleteRecoveryGroupRequest")
+var iB8K9 = n("DeleteResourceSetRequest")
+var iWO8F = n("GetArchitectureRecommendationsRequest")
+var irN1n = n("GetArchitectureRecommendationsResponse")
+var ig83M = n("GetCellRequest")
+var iE8X6 = n("GetCellResponse")
+var ioqx8 = n("GetCellReadinessSummaryRequest")
+var i5UxQ = n("GetCellReadinessSummaryResponse")
+var iBCYF = n("GetReadinessCheckRequest")
+var ixY42 = n("GetReadinessCheckResponse")
+var iakNO = n("GetReadinessCheckResourceStatusRequest")
+var iiUtg = n("GetReadinessCheckResourceStatusResponse")
+var iMXdm = n("GetReadinessCheckStatusRequest")
+var iwSEA = n("GetReadinessCheckStatusResponse")
+var iWZNk = n("GetRecoveryGroupRequest")
+var iUjtZ = n("GetRecoveryGroupResponse")
+var iR3j3 = n("GetRecoveryGroupReadinessSummaryRequest")
+var i8haH = n("GetRecoveryGroupReadinessSummaryResponse")
+var iWcWh = n("GetResourceSetRequest")
+var iuRhl = n("GetResourceSetResponse")
+var ifgl8 = n("ListCellsRequest")
+var iUPUg = n("ListCellsResponse")
+var ilV6e = n("ListCrossAccountAuthorizationsRequest")
+var igq9a = n("ListCrossAccountAuthorizationsResponse")
+var i2cZo = n("ListReadinessChecksRequest")
+var ioD7S = n("ListReadinessChecksResponse")
+var i4aW1 = n("ListRecoveryGroupsRequest")
+var imuhg = n("ListRecoveryGroupsResponse")
+var iIcU7 = n("ListResourceSetsRequest")
+var iYUIQ = n("ListResourceSetsResponse")
+var in7j3 = n("ListRulesRequest")
+var iAQpE = n("ListRulesResponse")
+var iJ807 = n("ListTagsForResourcesRequest")
+var iKiNH = n("ListTagsForResourcesResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iNzi8 = n("UpdateCellRequest")
+var ilS2W = n("UpdateCellResponse")
+var iiox4 = n("UpdateReadinessCheckRequest")
+var i1eKQ = n("UpdateReadinessCheckResponse")
+var iLXxT = n("UpdateRecoveryGroupRequest")
+var iYuL1 = n("UpdateRecoveryGroupResponse")
+var ilRLw = n("UpdateResourceSetRequest")
+var ignYN = n("UpdateResourceSetResponse")
+var pUnit = p("Unit")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/crossaccountauthorizations",
+	URI:  "/cells",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/readinesschecks",
-	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/recoverygroups",
-	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/resourcesets",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/cells/{CellName}",
-	Code: 204}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/crossaccountauthorizations/{CrossAccountAuthorization}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/readinesschecks/{ReadinessCheckName}",
-	Code: 204}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/recoverygroups/{RecoveryGroupName}",
-	Code: 204}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/resourcesets/{ResourceSetName}",
-	Code: 204}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/recoverygroups/{RecoveryGroupName}/architectureRecommendations",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/cells/{CellName}",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/cellreadiness/{CellName}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/readinesschecks/{ReadinessCheckName}",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/readinesschecks/{ReadinessCheckName}/resource/{ResourceIdentifier}/status",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/readinesschecks/{ReadinessCheckName}/status",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/recoverygroups/{RecoveryGroupName}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/recoverygroupreadiness/{RecoveryGroupName}",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resourcesets/{ResourceSetName}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/cells",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/crossaccountauthorizations",
 	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/readinesschecks",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/recoverygroups",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/resourcesets",
 	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/rules",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/cells/{CellName}",
 	Code: 204}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/crossaccountauthorizations/{CrossAccountAuthorization}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/readinesschecks/{ReadinessCheckName}",
+	Code: 204}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/recoverygroups/{RecoveryGroupName}",
+	Code: 204}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/resourcesets/{ResourceSetName}",
+	Code: 204}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/recoverygroups/{RecoveryGroupName}/architectureRecommendations",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/cells/{CellName}",
 	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/cellreadiness/{CellName}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/readinesschecks/{ReadinessCheckName}",
 	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/readinesschecks/{ReadinessCheckName}/resource/{ResourceIdentifier}/status",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/readinesschecks/{ReadinessCheckName}/status",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/recoverygroups/{RecoveryGroupName}",
 	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/recoverygroupreadiness/{RecoveryGroupName}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/resourcesets/{ResourceSetName}",
 	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "cellArn"}}, DirectMask: 0x1}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "cellName"}}, DirectMask: 0x1}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "cells"}}, DirectMask: 0x1}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "parentReadinessScopes"}}, DirectMask: 0x1}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tags"}}, DirectMask: 0x1}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "domainName"}}, DirectMask: 0x1}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "hostedZoneArn"}}, DirectMask: 0x1}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recordSetId"}}, DirectMask: 0x1}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recordType"}}, DirectMask: 0x1}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "targetResource"}}, DirectMask: 0x1}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceType"}}, DirectMask: 0x1}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ruleDescription"}}, DirectMask: 0x1}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ruleId"}}, DirectMask: 0x1}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "messageText"}}, DirectMask: 0x1}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "arn"}}, DirectMask: 0x1}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "readinessCheckArn"}}, DirectMask: 0x1}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "readinessCheckName"}}, DirectMask: 0x1}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceSet"}}, DirectMask: 0x1}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "readiness"}}, DirectMask: 0x1}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recommendationText"}}, DirectMask: 0x1}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recoveryGroupArn"}}, DirectMask: 0x1}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recoveryGroupName"}}, DirectMask: 0x1}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "componentId"}}, DirectMask: 0x1}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "dnsTargetResource"}}, DirectMask: 0x1}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "readinessScopes"}}, DirectMask: 0x1}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceArn"}}, DirectMask: 0x1}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "lastCheckedTimestamp"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceSetArn"}}, DirectMask: 0x1}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceSetName"}}, DirectMask: 0x1}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceSetType"}}, DirectMask: 0x1}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resources"}}, DirectMask: 0x1}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "messages"}}, DirectMask: 0x1}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nLBResource"}}, DirectMask: 0x1}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "r53Resource"}}, DirectMask: 0x1}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "crossAccountAuthorization"}}, DirectMask: 0x1}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "lastAuditTimestamp"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nextToken"}}, DirectMask: 0x1}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recommendations"}}, DirectMask: 0x1}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "readinessChecks"}}, DirectMask: 0x1}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rules"}}, DirectMask: 0x1}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "crossAccountAuthorizations"}}, DirectMask: 0x1}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recoveryGroups"}}, DirectMask: 0x1}
-var t85 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceSets"}}, DirectMask: 0x1}
-var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceType"}}, DirectMask: 0x10}
-var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
-
-var m___listOf__string = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOf__string_member}}
-var m___listOfCellOutput = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfCellOutput_member}}
-var m___listOfCrossAccountAuthorization = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfCrossAccountAuthorization_member}}
-var m___listOfListRulesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfListRulesOutput_member}}
-var m___listOfMessage = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfMessage_member}}
-var m___listOfReadinessCheckOutput = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfReadinessCheckOutput_member}}
-var m___listOfReadinessCheckSummary = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfReadinessCheckSummary_member}}
-var m___listOfRecommendation = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfRecommendation_member}}
-var m___listOfRecoveryGroupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfRecoveryGroupOutput_member}}
-var m___listOfResource = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfResource_member}}
-var m___listOfResourceResult = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfResourceResult_member}}
-var m___listOfResourceSetOutput = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfResourceSetOutput_member}}
-var m___listOfRuleResult = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfRuleResult_member}}
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mCellOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCellOutput_CellArn, &sCellOutput_CellName, &sCellOutput_Cells, &sCellOutput_ParentReadinessScopes, &sCellOutput_Tags}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mDNSTargetResource = smithy.SchemaMembers{List: []*smithy.Schema{&sDNSTargetResource_DomainName, &sDNSTargetResource_HostedZoneArn, &sDNSTargetResource_RecordSetId, &sDNSTargetResource_RecordType, &sDNSTargetResource_TargetResource}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mListRulesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRulesOutput_ResourceType, &sListRulesOutput_RuleDescription, &sListRulesOutput_RuleId}}
-var mMessage = smithy.SchemaMembers{List: []*smithy.Schema{&sMessage_MessageText}}
-var mNLBResource = smithy.SchemaMembers{List: []*smithy.Schema{&sNLBResource_Arn}}
-var mR53ResourceRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sR53ResourceRecord_DomainName, &sR53ResourceRecord_RecordSetId}}
-var mReadiness = smithy.SchemaMembers{List: []*smithy.Schema{&sReadiness_READY, &sReadiness_NOT_READY, &sReadiness_UNKNOWN, &sReadiness_NOT_AUTHORIZED}}
-var mReadinessCheckOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sReadinessCheckOutput_ReadinessCheckArn, &sReadinessCheckOutput_ReadinessCheckName, &sReadinessCheckOutput_ResourceSet, &sReadinessCheckOutput_Tags}}
-var mReadinessCheckSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sReadinessCheckSummary_Readiness, &sReadinessCheckSummary_ReadinessCheckName}}
-var mRecommendation = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendation_RecommendationText}}
-var mRecoveryGroupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRecoveryGroupOutput_Cells, &sRecoveryGroupOutput_RecoveryGroupArn, &sRecoveryGroupOutput_RecoveryGroupName, &sRecoveryGroupOutput_Tags}}
-var mResource = smithy.SchemaMembers{List: []*smithy.Schema{&sResource_ComponentId, &sResource_DnsTargetResource, &sResource_ReadinessScopes, &sResource_ResourceArn}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mResourceResult = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceResult_ComponentId, &sResourceResult_LastCheckedTimestamp, &sResourceResult_Readiness, &sResourceResult_ResourceArn}}
-var mResourceSetOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceSetOutput_ResourceSetArn, &sResourceSetOutput_ResourceSetName, &sResourceSetOutput_ResourceSetType, &sResourceSetOutput_Resources, &sResourceSetOutput_Tags}}
-var mRuleResult = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleResult_LastCheckedTimestamp, &sRuleResult_Messages, &sRuleResult_Readiness, &sRuleResult_RuleId}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mTargetResource = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetResource_NLBResource, &sTargetResource_R53Resource}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mCreateCellRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCellRequest_CellName, &sCreateCellRequest_Cells, &sCreateCellRequest_Tags}}
-var mCreateCellResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCellResponse_CellArn, &sCreateCellResponse_CellName, &sCreateCellResponse_Cells, &sCreateCellResponse_ParentReadinessScopes, &sCreateCellResponse_Tags}}
-var mCreateCrossAccountAuthorizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCrossAccountAuthorizationRequest_CrossAccountAuthorization}}
-var mCreateCrossAccountAuthorizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCrossAccountAuthorizationResponse_CrossAccountAuthorization}}
-var mCreateReadinessCheckRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateReadinessCheckRequest_ReadinessCheckName, &sCreateReadinessCheckRequest_ResourceSetName, &sCreateReadinessCheckRequest_Tags}}
-var mCreateReadinessCheckResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateReadinessCheckResponse_ReadinessCheckArn, &sCreateReadinessCheckResponse_ReadinessCheckName, &sCreateReadinessCheckResponse_ResourceSet, &sCreateReadinessCheckResponse_Tags}}
-var mCreateRecoveryGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRecoveryGroupRequest_Cells, &sCreateRecoveryGroupRequest_RecoveryGroupName, &sCreateRecoveryGroupRequest_Tags}}
-var mCreateRecoveryGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRecoveryGroupResponse_Cells, &sCreateRecoveryGroupResponse_RecoveryGroupArn, &sCreateRecoveryGroupResponse_RecoveryGroupName, &sCreateRecoveryGroupResponse_Tags}}
-var mCreateResourceSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateResourceSetRequest_ResourceSetName, &sCreateResourceSetRequest_ResourceSetType, &sCreateResourceSetRequest_Resources, &sCreateResourceSetRequest_Tags}}
-var mCreateResourceSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateResourceSetResponse_ResourceSetArn, &sCreateResourceSetResponse_ResourceSetName, &sCreateResourceSetResponse_ResourceSetType, &sCreateResourceSetResponse_Resources, &sCreateResourceSetResponse_Tags}}
-var mDeleteCellRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCellRequest_CellName}}
-var mDeleteCrossAccountAuthorizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCrossAccountAuthorizationRequest_CrossAccountAuthorization}}
-var mDeleteReadinessCheckRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteReadinessCheckRequest_ReadinessCheckName}}
-var mDeleteRecoveryGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRecoveryGroupRequest_RecoveryGroupName}}
-var mDeleteResourceSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourceSetRequest_ResourceSetName}}
-var mGetArchitectureRecommendationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchitectureRecommendationsRequest_MaxResults, &sGetArchitectureRecommendationsRequest_NextToken, &sGetArchitectureRecommendationsRequest_RecoveryGroupName}}
-var mGetArchitectureRecommendationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchitectureRecommendationsResponse_LastAuditTimestamp, &sGetArchitectureRecommendationsResponse_NextToken, &sGetArchitectureRecommendationsResponse_Recommendations}}
-var mGetCellRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCellRequest_CellName}}
-var mGetCellResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCellResponse_CellArn, &sGetCellResponse_CellName, &sGetCellResponse_Cells, &sGetCellResponse_ParentReadinessScopes, &sGetCellResponse_Tags}}
-var mGetCellReadinessSummaryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCellReadinessSummaryRequest_CellName, &sGetCellReadinessSummaryRequest_MaxResults, &sGetCellReadinessSummaryRequest_NextToken}}
-var mGetCellReadinessSummaryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCellReadinessSummaryResponse_NextToken, &sGetCellReadinessSummaryResponse_Readiness, &sGetCellReadinessSummaryResponse_ReadinessChecks}}
-var mGetReadinessCheckRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetReadinessCheckRequest_ReadinessCheckName}}
-var mGetReadinessCheckResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetReadinessCheckResponse_ReadinessCheckArn, &sGetReadinessCheckResponse_ReadinessCheckName, &sGetReadinessCheckResponse_ResourceSet, &sGetReadinessCheckResponse_Tags}}
-var mGetReadinessCheckResourceStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetReadinessCheckResourceStatusRequest_MaxResults, &sGetReadinessCheckResourceStatusRequest_NextToken, &sGetReadinessCheckResourceStatusRequest_ReadinessCheckName, &sGetReadinessCheckResourceStatusRequest_ResourceIdentifier}}
-var mGetReadinessCheckResourceStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetReadinessCheckResourceStatusResponse_NextToken, &sGetReadinessCheckResourceStatusResponse_Readiness, &sGetReadinessCheckResourceStatusResponse_Rules}}
-var mGetReadinessCheckStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetReadinessCheckStatusRequest_MaxResults, &sGetReadinessCheckStatusRequest_NextToken, &sGetReadinessCheckStatusRequest_ReadinessCheckName}}
-var mGetReadinessCheckStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetReadinessCheckStatusResponse_Messages, &sGetReadinessCheckStatusResponse_NextToken, &sGetReadinessCheckStatusResponse_Readiness, &sGetReadinessCheckStatusResponse_Resources}}
-var mGetRecoveryGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecoveryGroupRequest_RecoveryGroupName}}
-var mGetRecoveryGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecoveryGroupResponse_Cells, &sGetRecoveryGroupResponse_RecoveryGroupArn, &sGetRecoveryGroupResponse_RecoveryGroupName, &sGetRecoveryGroupResponse_Tags}}
-var mGetRecoveryGroupReadinessSummaryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecoveryGroupReadinessSummaryRequest_MaxResults, &sGetRecoveryGroupReadinessSummaryRequest_NextToken, &sGetRecoveryGroupReadinessSummaryRequest_RecoveryGroupName}}
-var mGetRecoveryGroupReadinessSummaryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecoveryGroupReadinessSummaryResponse_NextToken, &sGetRecoveryGroupReadinessSummaryResponse_Readiness, &sGetRecoveryGroupReadinessSummaryResponse_ReadinessChecks}}
-var mGetResourceSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceSetRequest_ResourceSetName}}
-var mGetResourceSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceSetResponse_ResourceSetArn, &sGetResourceSetResponse_ResourceSetName, &sGetResourceSetResponse_ResourceSetType, &sGetResourceSetResponse_Resources, &sGetResourceSetResponse_Tags}}
-var mListCellsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCellsRequest_MaxResults, &sListCellsRequest_NextToken}}
-var mListCellsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCellsResponse_Cells, &sListCellsResponse_NextToken}}
-var mListCrossAccountAuthorizationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCrossAccountAuthorizationsRequest_MaxResults, &sListCrossAccountAuthorizationsRequest_NextToken}}
-var mListCrossAccountAuthorizationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCrossAccountAuthorizationsResponse_CrossAccountAuthorizations, &sListCrossAccountAuthorizationsResponse_NextToken}}
-var mListReadinessChecksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListReadinessChecksRequest_MaxResults, &sListReadinessChecksRequest_NextToken}}
-var mListReadinessChecksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListReadinessChecksResponse_NextToken, &sListReadinessChecksResponse_ReadinessChecks}}
-var mListRecoveryGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecoveryGroupsRequest_MaxResults, &sListRecoveryGroupsRequest_NextToken}}
-var mListRecoveryGroupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecoveryGroupsResponse_NextToken, &sListRecoveryGroupsResponse_RecoveryGroups}}
-var mListResourceSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourceSetsRequest_MaxResults, &sListResourceSetsRequest_NextToken}}
-var mListResourceSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourceSetsResponse_NextToken, &sListResourceSetsResponse_ResourceSets}}
-var mListRulesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRulesRequest_MaxResults, &sListRulesRequest_NextToken, &sListRulesRequest_ResourceType}}
-var mListRulesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRulesResponse_NextToken, &sListRulesResponse_Rules}}
-var mListTagsForResourcesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourcesRequest_ResourceArn}}
-var mListTagsForResourcesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourcesResponse_Tags}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateCellRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCellRequest_CellName, &sUpdateCellRequest_Cells}}
-var mUpdateCellResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCellResponse_CellArn, &sUpdateCellResponse_CellName, &sUpdateCellResponse_Cells, &sUpdateCellResponse_ParentReadinessScopes, &sUpdateCellResponse_Tags}}
-var mUpdateReadinessCheckRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateReadinessCheckRequest_ReadinessCheckName, &sUpdateReadinessCheckRequest_ResourceSetName}}
-var mUpdateReadinessCheckResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateReadinessCheckResponse_ReadinessCheckArn, &sUpdateReadinessCheckResponse_ReadinessCheckName, &sUpdateReadinessCheckResponse_ResourceSet, &sUpdateReadinessCheckResponse_Tags}}
-var mUpdateRecoveryGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecoveryGroupRequest_Cells, &sUpdateRecoveryGroupRequest_RecoveryGroupName}}
-var mUpdateRecoveryGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecoveryGroupResponse_Cells, &sUpdateRecoveryGroupResponse_RecoveryGroupArn, &sUpdateRecoveryGroupResponse_RecoveryGroupName, &sUpdateRecoveryGroupResponse_Tags}}
-var mUpdateResourceSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResourceSetRequest_ResourceSetName, &sUpdateResourceSetRequest_ResourceSetType, &sUpdateResourceSetRequest_Resources}}
-var mUpdateResourceSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResourceSetResponse_ResourceSetArn, &sUpdateResourceSetResponse_ResourceSetName, &sUpdateResourceSetResponse_ResourceSetType, &sUpdateResourceSetResponse_Resources, &sUpdateResourceSetResponse_Tags}}
-
-var sCreateCell = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCell, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateCell})
-var sCreateCrossAccountAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCrossAccountAuthorization, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateCrossAccountAuthorization})
-var sCreateReadinessCheck = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateReadinessCheck, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateReadinessCheck})
-var sCreateRecoveryGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRecoveryGroup, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateRecoveryGroup})
-var sCreateResourceSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResourceSet, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateResourceSet})
-var sDeleteCell = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCell, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCell})
-var sDeleteCrossAccountAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCrossAccountAuthorization, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCrossAccountAuthorization})
-var sDeleteReadinessCheck = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReadinessCheck, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteReadinessCheck})
-var sDeleteRecoveryGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecoveryGroup, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRecoveryGroup})
-var sDeleteResourceSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourceSet, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResourceSet})
-var sGetArchitectureRecommendations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchitectureRecommendations, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetArchitectureRecommendations})
-var sGetCell = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCell, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetCell})
-var sGetCellReadinessSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCellReadinessSummary, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetCellReadinessSummary})
-var sGetReadinessCheck = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReadinessCheck, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetReadinessCheck})
-var sGetReadinessCheckResourceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReadinessCheckResourceStatus, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetReadinessCheckResourceStatus})
-var sGetReadinessCheckStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReadinessCheckStatus, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetReadinessCheckStatus})
-var sGetRecoveryGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryGroup, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetRecoveryGroup})
-var sGetRecoveryGroupReadinessSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryGroupReadinessSummary, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetRecoveryGroupReadinessSummary})
-var sGetResourceSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceSet, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetResourceSet})
-var sListCells = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCells, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListCells})
-var sListCrossAccountAuthorizations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCrossAccountAuthorizations, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListCrossAccountAuthorizations})
-var sListReadinessChecks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReadinessChecks, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListReadinessChecks})
-var sListRecoveryGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryGroups, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListRecoveryGroups})
-var sListResourceSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceSets, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListResourceSets})
-var sListRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRules, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eListRules})
-var sListTagsForResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResources, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResources})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateCell = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCell, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCell})
-var sUpdateReadinessCheck = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReadinessCheck, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eUpdateReadinessCheck})
-var sUpdateRecoveryGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecoveryGroup, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRecoveryGroup})
-var sUpdateResourceSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceSet, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eUpdateResourceSet})
-var s_Route53RecoveryReadiness = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Route53RecoveryReadiness, Type: smithy.ShapeTypeService, Ext: &e_Route53RecoveryReadiness})
-var s___listOf__string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOf__string, Members: &m___listOf__string, Type: smithy.ShapeTypeList, Ext: &e___listOf__string})
-var s___listOf__string_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &e___listOf__string_member})
-var s___listOfCellOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfCellOutput, Members: &m___listOfCellOutput, Type: smithy.ShapeTypeList, Ext: &e___listOfCellOutput})
-var s___listOfCellOutput_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCellOutput, Members: &mCellOutput, Type: smithy.ShapeTypeStructure, Ext: &e___listOfCellOutput_member})
-var s___listOfCrossAccountAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfCrossAccountAuthorization, Members: &m___listOfCrossAccountAuthorization, Type: smithy.ShapeTypeList, Ext: &e___listOfCrossAccountAuthorization})
-var s___listOfCrossAccountAuthorization_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CrossAccountAuthorization, Type: smithy.ShapeTypeString, Ext: &e___listOfCrossAccountAuthorization_member})
-var s___listOfListRulesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfListRulesOutput, Members: &m___listOfListRulesOutput, Type: smithy.ShapeTypeList, Ext: &e___listOfListRulesOutput})
-var s___listOfListRulesOutput_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListRulesOutput, Members: &mListRulesOutput, Type: smithy.ShapeTypeStructure, Ext: &e___listOfListRulesOutput_member})
-var s___listOfMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfMessage, Members: &m___listOfMessage, Type: smithy.ShapeTypeList, Ext: &e___listOfMessage})
-var s___listOfMessage_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMessage, Members: &mMessage, Type: smithy.ShapeTypeStructure, Ext: &e___listOfMessage_member})
-var s___listOfReadinessCheckOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfReadinessCheckOutput, Members: &m___listOfReadinessCheckOutput, Type: smithy.ShapeTypeList, Ext: &e___listOfReadinessCheckOutput})
-var s___listOfReadinessCheckOutput_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReadinessCheckOutput, Members: &mReadinessCheckOutput, Type: smithy.ShapeTypeStructure, Ext: &e___listOfReadinessCheckOutput_member})
-var s___listOfReadinessCheckSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfReadinessCheckSummary, Members: &m___listOfReadinessCheckSummary, Type: smithy.ShapeTypeList, Ext: &e___listOfReadinessCheckSummary})
-var s___listOfReadinessCheckSummary_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReadinessCheckSummary, Members: &mReadinessCheckSummary, Type: smithy.ShapeTypeStructure, Ext: &e___listOfReadinessCheckSummary_member})
-var s___listOfRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfRecommendation, Members: &m___listOfRecommendation, Type: smithy.ShapeTypeList, Ext: &e___listOfRecommendation})
-var s___listOfRecommendation_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendation, Members: &mRecommendation, Type: smithy.ShapeTypeStructure, Ext: &e___listOfRecommendation_member})
-var s___listOfRecoveryGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfRecoveryGroupOutput, Members: &m___listOfRecoveryGroupOutput, Type: smithy.ShapeTypeList, Ext: &e___listOfRecoveryGroupOutput})
-var s___listOfRecoveryGroupOutput_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecoveryGroupOutput, Members: &mRecoveryGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &e___listOfRecoveryGroupOutput_member})
-var s___listOfResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfResource, Members: &m___listOfResource, Type: smithy.ShapeTypeList, Ext: &e___listOfResource})
-var s___listOfResource_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResource, Members: &mResource, Type: smithy.ShapeTypeStructure, Ext: &e___listOfResource_member})
-var s___listOfResourceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfResourceResult, Members: &m___listOfResourceResult, Type: smithy.ShapeTypeList, Ext: &e___listOfResourceResult})
-var s___listOfResourceResult_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceResult, Members: &mResourceResult, Type: smithy.ShapeTypeStructure, Ext: &e___listOfResourceResult_member})
-var s___listOfResourceSetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfResourceSetOutput, Members: &m___listOfResourceSetOutput, Type: smithy.ShapeTypeList, Ext: &e___listOfResourceSetOutput})
-var s___listOfResourceSetOutput_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceSetOutput, Members: &mResourceSetOutput, Type: smithy.ShapeTypeStructure, Ext: &e___listOfResourceSetOutput_member})
-var s___listOfRuleResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfRuleResult, Members: &m___listOfRuleResult, Type: smithy.ShapeTypeList, Ext: &e___listOfRuleResult})
-var s___listOfRuleResult_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleResult, Members: &mRuleResult, Type: smithy.ShapeTypeStructure, Ext: &e___listOfRuleResult_member})
-var s___string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___string, Type: smithy.ShapeTypeString, Ext: &e___string})
-var s___stringMax256 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringMax256, Type: smithy.ShapeTypeString, Ext: &e___stringMax256})
-var s___stringMax64 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringMax64, Type: smithy.ShapeTypeString, Ext: &e___stringMax64})
-var s___stringMax64PatternAAZAZ09Z = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringMax64PatternAAZAZ09Z, Type: smithy.ShapeTypeString, Ext: &e___stringMax64PatternAAZAZ09Z})
-var s___stringPatternAWSAZaZ09AZaZ09 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringPatternAWSAZaZ09AZaZ09, Type: smithy.ShapeTypeString, Ext: &e___stringPatternAWSAZaZ09AZaZ09})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sCellOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCellOutput, Members: &mCellOutput, Type: smithy.ShapeTypeStructure, Ext: &eCellOutput})
-var sCellOutput_CellArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellArn", ID: &i___stringMax256, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eCellOutput_CellArn})
-var sCellOutput_CellName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCellOutput_CellName})
-var sCellOutput_Cells = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cells", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t36, Type: smithy.ShapeTypeList, Ext: &eCellOutput_Cells})
-var sCellOutput_ParentReadinessScopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentReadinessScopes", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t37, Type: smithy.ShapeTypeList, Ext: &eCellOutput_ParentReadinessScopes})
-var sCellOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eCellOutput_Tags})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t39, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_CrossAccountAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CrossAccountAuthorization, Type: smithy.ShapeTypeString, Ext: &e_CrossAccountAuthorization})
-var sDNSTargetResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDNSTargetResource, Members: &mDNSTargetResource, Type: smithy.ShapeTypeStructure, Ext: &eDNSTargetResource})
-var sDNSTargetResource_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i___string, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eDNSTargetResource_DomainName})
-var sDNSTargetResource_HostedZoneArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HostedZoneArn", ID: &i___string, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eDNSTargetResource_HostedZoneArn})
-var sDNSTargetResource_RecordSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecordSetId", ID: &i___string, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eDNSTargetResource_RecordSetId})
-var sDNSTargetResource_RecordType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecordType", ID: &i___string, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eDNSTargetResource_RecordType})
-var sDNSTargetResource_TargetResource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetResource", ID: &iTargetResource, Members: &mTargetResource, Traits: &t44, Type: smithy.ShapeTypeStructure, Ext: &eDNSTargetResource_TargetResource})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t45, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var s_LastAuditTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastAuditTimestamp, Traits: &t46, Type: smithy.ShapeTypeTimestamp, Ext: &e_LastAuditTimestamp})
-var sListRulesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRulesOutput, Members: &mListRulesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListRulesOutput})
-var sListRulesOutput_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i___stringMax64, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListRulesOutput_ResourceType})
-var sListRulesOutput_RuleDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleDescription", ID: &i___stringMax256, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eListRulesOutput_RuleDescription})
-var sListRulesOutput_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i___stringMax64, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListRulesOutput_RuleId})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessage, Members: &mMessage, Type: smithy.ShapeTypeStructure, Ext: &eMessage})
-var sMessage_MessageText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageText", ID: &i___string, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eMessage_MessageText})
-var sNLBResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNLBResource, Members: &mNLBResource, Type: smithy.ShapeTypeStructure, Ext: &eNLBResource})
-var sNLBResource_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i___string, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eNLBResource_Arn})
-var sR53ResourceRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iR53ResourceRecord, Members: &mR53ResourceRecord, Type: smithy.ShapeTypeStructure, Ext: &eR53ResourceRecord})
-var sR53ResourceRecord_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i___string, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eR53ResourceRecord_DomainName})
-var sR53ResourceRecord_RecordSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecordSetId", ID: &i___string, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eR53ResourceRecord_RecordSetId})
-var sReadiness = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReadiness, Members: &mReadiness, Type: smithy.ShapeTypeEnum, Ext: &eReadiness})
-var sReadiness_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReadiness_READY})
-var sReadiness_NOT_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReadiness_NOT_READY})
-var sReadiness_UNKNOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReadiness_UNKNOWN})
-var sReadiness_NOT_AUTHORIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_AUTHORIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReadiness_NOT_AUTHORIZED})
-var sReadinessCheckOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReadinessCheckOutput, Members: &mReadinessCheckOutput, Type: smithy.ShapeTypeStructure, Ext: &eReadinessCheckOutput})
-var sReadinessCheckOutput_ReadinessCheckArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessCheckArn", ID: &i___stringMax256, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eReadinessCheckOutput_ReadinessCheckArn})
-var sReadinessCheckOutput_ReadinessCheckName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessCheckName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eReadinessCheckOutput_ReadinessCheckName})
-var sReadinessCheckOutput_ResourceSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSet", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eReadinessCheckOutput_ResourceSet})
-var sReadinessCheckOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eReadinessCheckOutput_Tags})
-var sReadinessCheckSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReadinessCheckSummary, Members: &mReadinessCheckSummary, Type: smithy.ShapeTypeStructure, Ext: &eReadinessCheckSummary})
-var sReadinessCheckSummary_Readiness = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Readiness", ID: &iReadiness, Members: &mReadiness, Traits: &t55, Type: smithy.ShapeTypeEnum, Ext: &eReadinessCheckSummary_Readiness})
-var sReadinessCheckSummary_ReadinessCheckName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessCheckName", ID: &i___string, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eReadinessCheckSummary_ReadinessCheckName})
-var s_ReadinessCheckTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReadinessCheckTimestamp, Traits: &t46, Type: smithy.ShapeTypeTimestamp, Ext: &e_ReadinessCheckTimestamp})
-var sRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendation, Members: &mRecommendation, Type: smithy.ShapeTypeStructure, Ext: &eRecommendation})
-var sRecommendation_RecommendationText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecommendationText", ID: &i___string, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eRecommendation_RecommendationText})
-var sRecoveryGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecoveryGroupOutput, Members: &mRecoveryGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eRecoveryGroupOutput})
-var sRecoveryGroupOutput_Cells = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cells", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t36, Type: smithy.ShapeTypeList, Ext: &eRecoveryGroupOutput_Cells})
-var sRecoveryGroupOutput_RecoveryGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryGroupArn", ID: &i___stringMax256, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eRecoveryGroupOutput_RecoveryGroupArn})
-var sRecoveryGroupOutput_RecoveryGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryGroupName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eRecoveryGroupOutput_RecoveryGroupName})
-var sRecoveryGroupOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eRecoveryGroupOutput_Tags})
-var sResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResource, Members: &mResource, Type: smithy.ShapeTypeStructure, Ext: &eResource})
-var sResource_ComponentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComponentId", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eResource_ComponentId})
-var sResource_DnsTargetResource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsTargetResource", ID: &iDNSTargetResource, Members: &mDNSTargetResource, Traits: &t60, Type: smithy.ShapeTypeStructure, Ext: &eResource_DnsTargetResource})
-var sResource_ReadinessScopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessScopes", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t61, Type: smithy.ShapeTypeList, Ext: &eResource_ReadinessScopes})
-var sResource_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i___string, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eResource_ResourceArn})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t63, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceResult, Members: &mResourceResult, Type: smithy.ShapeTypeStructure, Ext: &eResourceResult})
-var sResourceResult_ComponentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComponentId", ID: &i___string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eResourceResult_ComponentId})
-var sResourceResult_LastCheckedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastCheckedTimestamp", ID: &i_ReadinessCheckTimestamp, Traits: &t64, Type: smithy.ShapeTypeTimestamp, Ext: &eResourceResult_LastCheckedTimestamp})
-var sResourceResult_Readiness = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Readiness", ID: &iReadiness, Members: &mReadiness, Traits: &t55, Type: smithy.ShapeTypeEnum, Ext: &eResourceResult_Readiness})
-var sResourceResult_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i___string, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eResourceResult_ResourceArn})
-var sResourceSetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceSetOutput, Members: &mResourceSetOutput, Type: smithy.ShapeTypeStructure, Ext: &eResourceSetOutput})
-var sResourceSetOutput_ResourceSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetArn", ID: &i___stringMax256, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eResourceSetOutput_ResourceSetArn})
-var sResourceSetOutput_ResourceSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &eResourceSetOutput_ResourceSetName})
-var sResourceSetOutput_ResourceSetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetType", ID: &i___stringPatternAWSAZaZ09AZaZ09, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eResourceSetOutput_ResourceSetType})
-var sResourceSetOutput_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i___listOfResource, Members: &m___listOfResource, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eResourceSetOutput_Resources})
-var sResourceSetOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eResourceSetOutput_Tags})
-var sRuleResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleResult, Members: &mRuleResult, Type: smithy.ShapeTypeStructure, Ext: &eRuleResult})
-var sRuleResult_LastCheckedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastCheckedTimestamp", ID: &i_ReadinessCheckTimestamp, Traits: &t64, Type: smithy.ShapeTypeTimestamp, Ext: &eRuleResult_LastCheckedTimestamp})
-var sRuleResult_Messages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Messages", ID: &i___listOfMessage, Members: &m___listOfMessage, Traits: &t69, Type: smithy.ShapeTypeList, Ext: &eRuleResult_Messages})
-var sRuleResult_Readiness = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Readiness", ID: &iReadiness, Members: &mReadiness, Traits: &t55, Type: smithy.ShapeTypeEnum, Ext: &eRuleResult_Readiness})
-var sRuleResult_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleId", ID: &i___string, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eRuleResult_RuleId})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var sTargetResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetResource, Members: &mTargetResource, Type: smithy.ShapeTypeStructure, Ext: &eTargetResource})
-var sTargetResource_NLBResource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NLBResource", ID: &iNLBResource, Members: &mNLBResource, Traits: &t70, Type: smithy.ShapeTypeStructure, Ext: &eTargetResource_NLBResource})
-var sTargetResource_R53Resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "R53Resource", ID: &iR53ResourceRecord, Members: &mR53ResourceRecord, Traits: &t71, Type: smithy.ShapeTypeStructure, Ext: &eTargetResource_R53Resource})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t72, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t73, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sCreateCellRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCellRequest, Members: &mCreateCellRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCellRequest})
-var sCreateCellRequest_CellName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellName", ID: &i___string, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCreateCellRequest_CellName})
-var sCreateCellRequest_Cells = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cells", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t36, Type: smithy.ShapeTypeList, Ext: &eCreateCellRequest_Cells})
-var sCreateCellRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eCreateCellRequest_Tags})
-var sCreateCellResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCellResponse, Members: &mCreateCellResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCellResponse})
-var sCreateCellResponse_CellArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellArn", ID: &i___stringMax256, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eCreateCellResponse_CellArn})
-var sCreateCellResponse_CellName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCreateCellResponse_CellName})
-var sCreateCellResponse_Cells = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cells", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t36, Type: smithy.ShapeTypeList, Ext: &eCreateCellResponse_Cells})
-var sCreateCellResponse_ParentReadinessScopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentReadinessScopes", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t37, Type: smithy.ShapeTypeList, Ext: &eCreateCellResponse_ParentReadinessScopes})
-var sCreateCellResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eCreateCellResponse_Tags})
-var sCreateCrossAccountAuthorizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCrossAccountAuthorizationRequest, Members: &mCreateCrossAccountAuthorizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCrossAccountAuthorizationRequest})
-var sCreateCrossAccountAuthorizationRequest_CrossAccountAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossAccountAuthorization", ID: &i_CrossAccountAuthorization, Traits: &t74, Type: smithy.ShapeTypeString, Ext: &eCreateCrossAccountAuthorizationRequest_CrossAccountAuthorization})
-var sCreateCrossAccountAuthorizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCrossAccountAuthorizationResponse, Members: &mCreateCrossAccountAuthorizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCrossAccountAuthorizationResponse})
-var sCreateCrossAccountAuthorizationResponse_CrossAccountAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossAccountAuthorization", ID: &i_CrossAccountAuthorization, Traits: &t74, Type: smithy.ShapeTypeString, Ext: &eCreateCrossAccountAuthorizationResponse_CrossAccountAuthorization})
-var sCreateReadinessCheckRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateReadinessCheckRequest, Members: &mCreateReadinessCheckRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateReadinessCheckRequest})
-var sCreateReadinessCheckRequest_ReadinessCheckName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessCheckName", ID: &i___string, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eCreateReadinessCheckRequest_ReadinessCheckName})
-var sCreateReadinessCheckRequest_ResourceSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetName", ID: &i___string, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &eCreateReadinessCheckRequest_ResourceSetName})
-var sCreateReadinessCheckRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eCreateReadinessCheckRequest_Tags})
-var sCreateReadinessCheckResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateReadinessCheckResponse, Members: &mCreateReadinessCheckResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateReadinessCheckResponse})
-var sCreateReadinessCheckResponse_ReadinessCheckArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessCheckArn", ID: &i___stringMax256, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateReadinessCheckResponse_ReadinessCheckArn})
-var sCreateReadinessCheckResponse_ReadinessCheckName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessCheckName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eCreateReadinessCheckResponse_ReadinessCheckName})
-var sCreateReadinessCheckResponse_ResourceSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSet", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eCreateReadinessCheckResponse_ResourceSet})
-var sCreateReadinessCheckResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eCreateReadinessCheckResponse_Tags})
-var sCreateRecoveryGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRecoveryGroupRequest, Members: &mCreateRecoveryGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecoveryGroupRequest})
-var sCreateRecoveryGroupRequest_Cells = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cells", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t36, Type: smithy.ShapeTypeList, Ext: &eCreateRecoveryGroupRequest_Cells})
-var sCreateRecoveryGroupRequest_RecoveryGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryGroupName", ID: &i___string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCreateRecoveryGroupRequest_RecoveryGroupName})
-var sCreateRecoveryGroupRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eCreateRecoveryGroupRequest_Tags})
-var sCreateRecoveryGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRecoveryGroupResponse, Members: &mCreateRecoveryGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecoveryGroupResponse})
-var sCreateRecoveryGroupResponse_Cells = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cells", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t36, Type: smithy.ShapeTypeList, Ext: &eCreateRecoveryGroupResponse_Cells})
-var sCreateRecoveryGroupResponse_RecoveryGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryGroupArn", ID: &i___stringMax256, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eCreateRecoveryGroupResponse_RecoveryGroupArn})
-var sCreateRecoveryGroupResponse_RecoveryGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryGroupName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCreateRecoveryGroupResponse_RecoveryGroupName})
-var sCreateRecoveryGroupResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eCreateRecoveryGroupResponse_Tags})
-var sCreateResourceSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResourceSetRequest, Members: &mCreateResourceSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateResourceSetRequest})
-var sCreateResourceSetRequest_ResourceSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetName", ID: &i___string, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &eCreateResourceSetRequest_ResourceSetName})
-var sCreateResourceSetRequest_ResourceSetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetType", ID: &i___stringPatternAWSAZaZ09AZaZ09, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eCreateResourceSetRequest_ResourceSetType})
-var sCreateResourceSetRequest_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i___listOfResource, Members: &m___listOfResource, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eCreateResourceSetRequest_Resources})
-var sCreateResourceSetRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eCreateResourceSetRequest_Tags})
-var sCreateResourceSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResourceSetResponse, Members: &mCreateResourceSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateResourceSetResponse})
-var sCreateResourceSetResponse_ResourceSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetArn", ID: &i___stringMax256, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eCreateResourceSetResponse_ResourceSetArn})
-var sCreateResourceSetResponse_ResourceSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &eCreateResourceSetResponse_ResourceSetName})
-var sCreateResourceSetResponse_ResourceSetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetType", ID: &i___stringPatternAWSAZaZ09AZaZ09, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eCreateResourceSetResponse_ResourceSetType})
-var sCreateResourceSetResponse_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i___listOfResource, Members: &m___listOfResource, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eCreateResourceSetResponse_Resources})
-var sCreateResourceSetResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eCreateResourceSetResponse_Tags})
-var sDeleteCellRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCellRequest, Members: &mDeleteCellRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCellRequest})
-var sDeleteCellRequest_CellName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDeleteCellRequest_CellName})
-var sDeleteCrossAccountAuthorizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCrossAccountAuthorizationRequest, Members: &mDeleteCrossAccountAuthorizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCrossAccountAuthorizationRequest})
-var sDeleteCrossAccountAuthorizationRequest_CrossAccountAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossAccountAuthorization", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDeleteCrossAccountAuthorizationRequest_CrossAccountAuthorization})
-var sDeleteCrossAccountAuthorizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCrossAccountAuthorizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCrossAccountAuthorizationResponse})
-var sDeleteReadinessCheckRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReadinessCheckRequest, Members: &mDeleteReadinessCheckRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteReadinessCheckRequest})
-var sDeleteReadinessCheckRequest_ReadinessCheckName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessCheckName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDeleteReadinessCheckRequest_ReadinessCheckName})
-var sDeleteRecoveryGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecoveryGroupRequest, Members: &mDeleteRecoveryGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRecoveryGroupRequest})
-var sDeleteRecoveryGroupRequest_RecoveryGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryGroupName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDeleteRecoveryGroupRequest_RecoveryGroupName})
-var sDeleteResourceSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourceSetRequest, Members: &mDeleteResourceSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourceSetRequest})
-var sDeleteResourceSetRequest_ResourceSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eDeleteResourceSetRequest_ResourceSetName})
-var sGetArchitectureRecommendationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchitectureRecommendationsRequest, Members: &mGetArchitectureRecommendationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetArchitectureRecommendationsRequest})
-var sGetArchitectureRecommendationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t76, Type: smithy.ShapeTypeInteger, Ext: &eGetArchitectureRecommendationsRequest_MaxResults})
-var sGetArchitectureRecommendationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &eGetArchitectureRecommendationsRequest_NextToken})
-var sGetArchitectureRecommendationsRequest_RecoveryGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryGroupName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetArchitectureRecommendationsRequest_RecoveryGroupName})
-var sGetArchitectureRecommendationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchitectureRecommendationsResponse, Members: &mGetArchitectureRecommendationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetArchitectureRecommendationsResponse})
-var sGetArchitectureRecommendationsResponse_LastAuditTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastAuditTimestamp", ID: &i_LastAuditTimestamp, Traits: &t78, Type: smithy.ShapeTypeTimestamp, Ext: &eGetArchitectureRecommendationsResponse_LastAuditTimestamp})
-var sGetArchitectureRecommendationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetArchitectureRecommendationsResponse_NextToken})
-var sGetArchitectureRecommendationsResponse_Recommendations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recommendations", ID: &i___listOfRecommendation, Members: &m___listOfRecommendation, Traits: &t80, Type: smithy.ShapeTypeList, Ext: &eGetArchitectureRecommendationsResponse_Recommendations})
-var sGetCellRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCellRequest, Members: &mGetCellRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCellRequest})
-var sGetCellRequest_CellName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetCellRequest_CellName})
-var sGetCellResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCellResponse, Members: &mGetCellResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCellResponse})
-var sGetCellResponse_CellArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellArn", ID: &i___stringMax256, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetCellResponse_CellArn})
-var sGetCellResponse_CellName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetCellResponse_CellName})
-var sGetCellResponse_Cells = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cells", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t36, Type: smithy.ShapeTypeList, Ext: &eGetCellResponse_Cells})
-var sGetCellResponse_ParentReadinessScopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentReadinessScopes", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t37, Type: smithy.ShapeTypeList, Ext: &eGetCellResponse_ParentReadinessScopes})
-var sGetCellResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eGetCellResponse_Tags})
-var sGetCellReadinessSummaryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCellReadinessSummaryRequest, Members: &mGetCellReadinessSummaryRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCellReadinessSummaryRequest})
-var sGetCellReadinessSummaryRequest_CellName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetCellReadinessSummaryRequest_CellName})
-var sGetCellReadinessSummaryRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t76, Type: smithy.ShapeTypeInteger, Ext: &eGetCellReadinessSummaryRequest_MaxResults})
-var sGetCellReadinessSummaryRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &eGetCellReadinessSummaryRequest_NextToken})
-var sGetCellReadinessSummaryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCellReadinessSummaryResponse, Members: &mGetCellReadinessSummaryResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCellReadinessSummaryResponse})
-var sGetCellReadinessSummaryResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetCellReadinessSummaryResponse_NextToken})
-var sGetCellReadinessSummaryResponse_Readiness = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Readiness", ID: &iReadiness, Members: &mReadiness, Traits: &t55, Type: smithy.ShapeTypeEnum, Ext: &eGetCellReadinessSummaryResponse_Readiness})
-var sGetCellReadinessSummaryResponse_ReadinessChecks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessChecks", ID: &i___listOfReadinessCheckSummary, Members: &m___listOfReadinessCheckSummary, Traits: &t81, Type: smithy.ShapeTypeList, Ext: &eGetCellReadinessSummaryResponse_ReadinessChecks})
-var sGetReadinessCheckRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReadinessCheckRequest, Members: &mGetReadinessCheckRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetReadinessCheckRequest})
-var sGetReadinessCheckRequest_ReadinessCheckName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessCheckName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetReadinessCheckRequest_ReadinessCheckName})
-var sGetReadinessCheckResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReadinessCheckResponse, Members: &mGetReadinessCheckResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetReadinessCheckResponse})
-var sGetReadinessCheckResponse_ReadinessCheckArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessCheckArn", ID: &i___stringMax256, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetReadinessCheckResponse_ReadinessCheckArn})
-var sGetReadinessCheckResponse_ReadinessCheckName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessCheckName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetReadinessCheckResponse_ReadinessCheckName})
-var sGetReadinessCheckResponse_ResourceSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSet", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eGetReadinessCheckResponse_ResourceSet})
-var sGetReadinessCheckResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eGetReadinessCheckResponse_Tags})
-var sGetReadinessCheckResourceStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReadinessCheckResourceStatusRequest, Members: &mGetReadinessCheckResourceStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetReadinessCheckResourceStatusRequest})
-var sGetReadinessCheckResourceStatusRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t76, Type: smithy.ShapeTypeInteger, Ext: &eGetReadinessCheckResourceStatusRequest_MaxResults})
-var sGetReadinessCheckResourceStatusRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &eGetReadinessCheckResourceStatusRequest_NextToken})
-var sGetReadinessCheckResourceStatusRequest_ReadinessCheckName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessCheckName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetReadinessCheckResourceStatusRequest_ReadinessCheckName})
-var sGetReadinessCheckResourceStatusRequest_ResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceIdentifier", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetReadinessCheckResourceStatusRequest_ResourceIdentifier})
-var sGetReadinessCheckResourceStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReadinessCheckResourceStatusResponse, Members: &mGetReadinessCheckResourceStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetReadinessCheckResourceStatusResponse})
-var sGetReadinessCheckResourceStatusResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetReadinessCheckResourceStatusResponse_NextToken})
-var sGetReadinessCheckResourceStatusResponse_Readiness = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Readiness", ID: &iReadiness, Members: &mReadiness, Traits: &t55, Type: smithy.ShapeTypeEnum, Ext: &eGetReadinessCheckResourceStatusResponse_Readiness})
-var sGetReadinessCheckResourceStatusResponse_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i___listOfRuleResult, Members: &m___listOfRuleResult, Traits: &t82, Type: smithy.ShapeTypeList, Ext: &eGetReadinessCheckResourceStatusResponse_Rules})
-var sGetReadinessCheckStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReadinessCheckStatusRequest, Members: &mGetReadinessCheckStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetReadinessCheckStatusRequest})
-var sGetReadinessCheckStatusRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t76, Type: smithy.ShapeTypeInteger, Ext: &eGetReadinessCheckStatusRequest_MaxResults})
-var sGetReadinessCheckStatusRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &eGetReadinessCheckStatusRequest_NextToken})
-var sGetReadinessCheckStatusRequest_ReadinessCheckName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessCheckName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetReadinessCheckStatusRequest_ReadinessCheckName})
-var sGetReadinessCheckStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReadinessCheckStatusResponse, Members: &mGetReadinessCheckStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetReadinessCheckStatusResponse})
-var sGetReadinessCheckStatusResponse_Messages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Messages", ID: &i___listOfMessage, Members: &m___listOfMessage, Traits: &t69, Type: smithy.ShapeTypeList, Ext: &eGetReadinessCheckStatusResponse_Messages})
-var sGetReadinessCheckStatusResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetReadinessCheckStatusResponse_NextToken})
-var sGetReadinessCheckStatusResponse_Readiness = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Readiness", ID: &iReadiness, Members: &mReadiness, Traits: &t55, Type: smithy.ShapeTypeEnum, Ext: &eGetReadinessCheckStatusResponse_Readiness})
-var sGetReadinessCheckStatusResponse_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i___listOfResourceResult, Members: &m___listOfResourceResult, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eGetReadinessCheckStatusResponse_Resources})
-var sGetRecoveryGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryGroupRequest, Members: &mGetRecoveryGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryGroupRequest})
-var sGetRecoveryGroupRequest_RecoveryGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryGroupName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetRecoveryGroupRequest_RecoveryGroupName})
-var sGetRecoveryGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryGroupResponse, Members: &mGetRecoveryGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryGroupResponse})
-var sGetRecoveryGroupResponse_Cells = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cells", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t36, Type: smithy.ShapeTypeList, Ext: &eGetRecoveryGroupResponse_Cells})
-var sGetRecoveryGroupResponse_RecoveryGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryGroupArn", ID: &i___stringMax256, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetRecoveryGroupResponse_RecoveryGroupArn})
-var sGetRecoveryGroupResponse_RecoveryGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryGroupName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetRecoveryGroupResponse_RecoveryGroupName})
-var sGetRecoveryGroupResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eGetRecoveryGroupResponse_Tags})
-var sGetRecoveryGroupReadinessSummaryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryGroupReadinessSummaryRequest, Members: &mGetRecoveryGroupReadinessSummaryRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryGroupReadinessSummaryRequest})
-var sGetRecoveryGroupReadinessSummaryRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t76, Type: smithy.ShapeTypeInteger, Ext: &eGetRecoveryGroupReadinessSummaryRequest_MaxResults})
-var sGetRecoveryGroupReadinessSummaryRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &eGetRecoveryGroupReadinessSummaryRequest_NextToken})
-var sGetRecoveryGroupReadinessSummaryRequest_RecoveryGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryGroupName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetRecoveryGroupReadinessSummaryRequest_RecoveryGroupName})
-var sGetRecoveryGroupReadinessSummaryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecoveryGroupReadinessSummaryResponse, Members: &mGetRecoveryGroupReadinessSummaryResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRecoveryGroupReadinessSummaryResponse})
-var sGetRecoveryGroupReadinessSummaryResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetRecoveryGroupReadinessSummaryResponse_NextToken})
-var sGetRecoveryGroupReadinessSummaryResponse_Readiness = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Readiness", ID: &iReadiness, Members: &mReadiness, Traits: &t55, Type: smithy.ShapeTypeEnum, Ext: &eGetRecoveryGroupReadinessSummaryResponse_Readiness})
-var sGetRecoveryGroupReadinessSummaryResponse_ReadinessChecks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessChecks", ID: &i___listOfReadinessCheckSummary, Members: &m___listOfReadinessCheckSummary, Traits: &t81, Type: smithy.ShapeTypeList, Ext: &eGetRecoveryGroupReadinessSummaryResponse_ReadinessChecks})
-var sGetResourceSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceSetRequest, Members: &mGetResourceSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceSetRequest})
-var sGetResourceSetRequest_ResourceSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetResourceSetRequest_ResourceSetName})
-var sGetResourceSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceSetResponse, Members: &mGetResourceSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceSetResponse})
-var sGetResourceSetResponse_ResourceSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetArn", ID: &i___stringMax256, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eGetResourceSetResponse_ResourceSetArn})
-var sGetResourceSetResponse_ResourceSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &eGetResourceSetResponse_ResourceSetName})
-var sGetResourceSetResponse_ResourceSetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetType", ID: &i___stringPatternAWSAZaZ09AZaZ09, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eGetResourceSetResponse_ResourceSetType})
-var sGetResourceSetResponse_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i___listOfResource, Members: &m___listOfResource, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eGetResourceSetResponse_Resources})
-var sGetResourceSetResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eGetResourceSetResponse_Tags})
-var sListCellsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCellsRequest, Members: &mListCellsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCellsRequest})
-var sListCellsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t76, Type: smithy.ShapeTypeInteger, Ext: &eListCellsRequest_MaxResults})
-var sListCellsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &eListCellsRequest_NextToken})
-var sListCellsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCellsResponse, Members: &mListCellsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCellsResponse})
-var sListCellsResponse_Cells = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cells", ID: &i___listOfCellOutput, Members: &m___listOfCellOutput, Traits: &t36, Type: smithy.ShapeTypeList, Ext: &eListCellsResponse_Cells})
-var sListCellsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eListCellsResponse_NextToken})
-var sListCrossAccountAuthorizationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCrossAccountAuthorizationsRequest, Members: &mListCrossAccountAuthorizationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCrossAccountAuthorizationsRequest})
-var sListCrossAccountAuthorizationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t76, Type: smithy.ShapeTypeInteger, Ext: &eListCrossAccountAuthorizationsRequest_MaxResults})
-var sListCrossAccountAuthorizationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &eListCrossAccountAuthorizationsRequest_NextToken})
-var sListCrossAccountAuthorizationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCrossAccountAuthorizationsResponse, Members: &mListCrossAccountAuthorizationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCrossAccountAuthorizationsResponse})
-var sListCrossAccountAuthorizationsResponse_CrossAccountAuthorizations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossAccountAuthorizations", ID: &i___listOfCrossAccountAuthorization, Members: &m___listOfCrossAccountAuthorization, Traits: &t83, Type: smithy.ShapeTypeList, Ext: &eListCrossAccountAuthorizationsResponse_CrossAccountAuthorizations})
-var sListCrossAccountAuthorizationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eListCrossAccountAuthorizationsResponse_NextToken})
-var sListReadinessChecksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReadinessChecksRequest, Members: &mListReadinessChecksRequest, Type: smithy.ShapeTypeStructure, Ext: &eListReadinessChecksRequest})
-var sListReadinessChecksRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t76, Type: smithy.ShapeTypeInteger, Ext: &eListReadinessChecksRequest_MaxResults})
-var sListReadinessChecksRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &eListReadinessChecksRequest_NextToken})
-var sListReadinessChecksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReadinessChecksResponse, Members: &mListReadinessChecksResponse, Type: smithy.ShapeTypeStructure, Ext: &eListReadinessChecksResponse})
-var sListReadinessChecksResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eListReadinessChecksResponse_NextToken})
-var sListReadinessChecksResponse_ReadinessChecks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessChecks", ID: &i___listOfReadinessCheckOutput, Members: &m___listOfReadinessCheckOutput, Traits: &t81, Type: smithy.ShapeTypeList, Ext: &eListReadinessChecksResponse_ReadinessChecks})
-var sListRecoveryGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryGroupsRequest, Members: &mListRecoveryGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecoveryGroupsRequest})
-var sListRecoveryGroupsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t76, Type: smithy.ShapeTypeInteger, Ext: &eListRecoveryGroupsRequest_MaxResults})
-var sListRecoveryGroupsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &eListRecoveryGroupsRequest_NextToken})
-var sListRecoveryGroupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecoveryGroupsResponse, Members: &mListRecoveryGroupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecoveryGroupsResponse})
-var sListRecoveryGroupsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eListRecoveryGroupsResponse_NextToken})
-var sListRecoveryGroupsResponse_RecoveryGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryGroups", ID: &i___listOfRecoveryGroupOutput, Members: &m___listOfRecoveryGroupOutput, Traits: &t84, Type: smithy.ShapeTypeList, Ext: &eListRecoveryGroupsResponse_RecoveryGroups})
-var sListResourceSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceSetsRequest, Members: &mListResourceSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListResourceSetsRequest})
-var sListResourceSetsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t76, Type: smithy.ShapeTypeInteger, Ext: &eListResourceSetsRequest_MaxResults})
-var sListResourceSetsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &eListResourceSetsRequest_NextToken})
-var sListResourceSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceSetsResponse, Members: &mListResourceSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListResourceSetsResponse})
-var sListResourceSetsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eListResourceSetsResponse_NextToken})
-var sListResourceSetsResponse_ResourceSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSets", ID: &i___listOfResourceSetOutput, Members: &m___listOfResourceSetOutput, Traits: &t85, Type: smithy.ShapeTypeList, Ext: &eListResourceSetsResponse_ResourceSets})
-var sListRulesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRulesRequest, Members: &mListRulesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRulesRequest})
-var sListRulesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t76, Type: smithy.ShapeTypeInteger, Ext: &eListRulesRequest_MaxResults})
-var sListRulesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t77, Type: smithy.ShapeTypeString, Ext: &eListRulesRequest_NextToken})
-var sListRulesRequest_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i___string, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListRulesRequest_ResourceType})
-var sListRulesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRulesResponse, Members: &mListRulesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRulesResponse})
-var sListRulesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eListRulesResponse_NextToken})
-var sListRulesResponse_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i___listOfListRulesOutput, Members: &m___listOfListRulesOutput, Traits: &t82, Type: smithy.ShapeTypeList, Ext: &eListRulesResponse_Rules})
-var sListTagsForResourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourcesRequest, Members: &mListTagsForResourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourcesRequest})
-var sListTagsForResourcesRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourcesRequest_ResourceArn})
-var sListTagsForResourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourcesResponse, Members: &mListTagsForResourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourcesResponse})
-var sListTagsForResourcesResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourcesResponse_Tags})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t87, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUpdateCellRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCellRequest, Members: &mUpdateCellRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCellRequest})
-var sUpdateCellRequest_CellName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateCellRequest_CellName})
-var sUpdateCellRequest_Cells = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cells", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t36, Type: smithy.ShapeTypeList, Ext: &eUpdateCellRequest_Cells})
-var sUpdateCellResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCellResponse, Members: &mUpdateCellResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCellResponse})
-var sUpdateCellResponse_CellArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellArn", ID: &i___stringMax256, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eUpdateCellResponse_CellArn})
-var sUpdateCellResponse_CellName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eUpdateCellResponse_CellName})
-var sUpdateCellResponse_Cells = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cells", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t36, Type: smithy.ShapeTypeList, Ext: &eUpdateCellResponse_Cells})
-var sUpdateCellResponse_ParentReadinessScopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentReadinessScopes", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t37, Type: smithy.ShapeTypeList, Ext: &eUpdateCellResponse_ParentReadinessScopes})
-var sUpdateCellResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eUpdateCellResponse_Tags})
-var sUpdateReadinessCheckRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReadinessCheckRequest, Members: &mUpdateReadinessCheckRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateReadinessCheckRequest})
-var sUpdateReadinessCheckRequest_ReadinessCheckName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessCheckName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateReadinessCheckRequest_ReadinessCheckName})
-var sUpdateReadinessCheckRequest_ResourceSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetName", ID: &i___string, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &eUpdateReadinessCheckRequest_ResourceSetName})
-var sUpdateReadinessCheckResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReadinessCheckResponse, Members: &mUpdateReadinessCheckResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateReadinessCheckResponse})
-var sUpdateReadinessCheckResponse_ReadinessCheckArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessCheckArn", ID: &i___stringMax256, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateReadinessCheckResponse_ReadinessCheckArn})
-var sUpdateReadinessCheckResponse_ReadinessCheckName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadinessCheckName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eUpdateReadinessCheckResponse_ReadinessCheckName})
-var sUpdateReadinessCheckResponse_ResourceSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSet", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eUpdateReadinessCheckResponse_ResourceSet})
-var sUpdateReadinessCheckResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eUpdateReadinessCheckResponse_Tags})
-var sUpdateRecoveryGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecoveryGroupRequest, Members: &mUpdateRecoveryGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecoveryGroupRequest})
-var sUpdateRecoveryGroupRequest_Cells = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cells", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t36, Type: smithy.ShapeTypeList, Ext: &eUpdateRecoveryGroupRequest_Cells})
-var sUpdateRecoveryGroupRequest_RecoveryGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryGroupName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateRecoveryGroupRequest_RecoveryGroupName})
-var sUpdateRecoveryGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecoveryGroupResponse, Members: &mUpdateRecoveryGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecoveryGroupResponse})
-var sUpdateRecoveryGroupResponse_Cells = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cells", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t36, Type: smithy.ShapeTypeList, Ext: &eUpdateRecoveryGroupResponse_Cells})
-var sUpdateRecoveryGroupResponse_RecoveryGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryGroupArn", ID: &i___stringMax256, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eUpdateRecoveryGroupResponse_RecoveryGroupArn})
-var sUpdateRecoveryGroupResponse_RecoveryGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryGroupName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eUpdateRecoveryGroupResponse_RecoveryGroupName})
-var sUpdateRecoveryGroupResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eUpdateRecoveryGroupResponse_Tags})
-var sUpdateResourceSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceSetRequest, Members: &mUpdateResourceSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceSetRequest})
-var sUpdateResourceSetRequest_ResourceSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetName", ID: &i___string, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eUpdateResourceSetRequest_ResourceSetName})
-var sUpdateResourceSetRequest_ResourceSetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetType", ID: &i___stringPatternAWSAZaZ09AZaZ09, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eUpdateResourceSetRequest_ResourceSetType})
-var sUpdateResourceSetRequest_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i___listOfResource, Members: &m___listOfResource, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eUpdateResourceSetRequest_Resources})
-var sUpdateResourceSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceSetResponse, Members: &mUpdateResourceSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceSetResponse})
-var sUpdateResourceSetResponse_ResourceSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetArn", ID: &i___stringMax256, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eUpdateResourceSetResponse_ResourceSetArn})
-var sUpdateResourceSetResponse_ResourceSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetName", ID: &i___stringMax64PatternAAZAZ09Z, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &eUpdateResourceSetResponse_ResourceSetName})
-var sUpdateResourceSetResponse_ResourceSetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceSetType", ID: &i___stringPatternAWSAZaZ09AZaZ09, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eUpdateResourceSetResponse_ResourceSetType})
-var sUpdateResourceSetResponse_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i___listOfResource, Members: &m___listOfResource, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eUpdateResourceSetResponse_Resources})
-var sUpdateResourceSetResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t38, Type: smithy.ShapeTypeMap, Ext: &eUpdateResourceSetResponse_Tags})
-
-var CreateCell = &sCreateCell
-
-var CreateCrossAccountAuthorization = &sCreateCrossAccountAuthorization
-
-var CreateReadinessCheck = &sCreateReadinessCheck
-
-var CreateRecoveryGroup = &sCreateRecoveryGroup
-
-var CreateResourceSet = &sCreateResourceSet
-
-var DeleteCell = &sDeleteCell
-
-var DeleteCrossAccountAuthorization = &sDeleteCrossAccountAuthorization
-
-var DeleteReadinessCheck = &sDeleteReadinessCheck
-
-var DeleteRecoveryGroup = &sDeleteRecoveryGroup
-
-var DeleteResourceSet = &sDeleteResourceSet
-
-var GetArchitectureRecommendations = &sGetArchitectureRecommendations
-
-var GetCell = &sGetCell
-
-var GetCellReadinessSummary = &sGetCellReadinessSummary
-
-var GetReadinessCheck = &sGetReadinessCheck
-
-var GetReadinessCheckResourceStatus = &sGetReadinessCheckResourceStatus
-
-var GetReadinessCheckStatus = &sGetReadinessCheckStatus
-
-var GetRecoveryGroup = &sGetRecoveryGroup
-
-var GetRecoveryGroupReadinessSummary = &sGetRecoveryGroupReadinessSummary
-
-var GetResourceSet = &sGetResourceSet
-
-var ListCells = &sListCells
-
-var ListCrossAccountAuthorizations = &sListCrossAccountAuthorizations
-
-var ListReadinessChecks = &sListReadinessChecks
-
-var ListRecoveryGroups = &sListRecoveryGroups
-
-var ListResourceSets = &sListResourceSets
-
-var ListRules = &sListRules
-
-var ListTagsForResources = &sListTagsForResources
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateCell = &sUpdateCell
-
-var UpdateReadinessCheck = &sUpdateReadinessCheck
-
-var UpdateRecoveryGroup = &sUpdateRecoveryGroup
-
-var UpdateResourceSet = &sUpdateResourceSet
-
-var _Route53RecoveryReadiness = &s_Route53RecoveryReadiness
-
-var ___listOf__string = &s___listOf__string
-var ___listOf__string_member = &s___listOf__string_member
-
-var ___listOfCellOutput = &s___listOfCellOutput
-var ___listOfCellOutput_member = &s___listOfCellOutput_member
-
-var ___listOfCrossAccountAuthorization = &s___listOfCrossAccountAuthorization
-var ___listOfCrossAccountAuthorization_member = &s___listOfCrossAccountAuthorization_member
-
-var ___listOfListRulesOutput = &s___listOfListRulesOutput
-var ___listOfListRulesOutput_member = &s___listOfListRulesOutput_member
-
-var ___listOfMessage = &s___listOfMessage
-var ___listOfMessage_member = &s___listOfMessage_member
-
-var ___listOfReadinessCheckOutput = &s___listOfReadinessCheckOutput
-var ___listOfReadinessCheckOutput_member = &s___listOfReadinessCheckOutput_member
-
-var ___listOfReadinessCheckSummary = &s___listOfReadinessCheckSummary
-var ___listOfReadinessCheckSummary_member = &s___listOfReadinessCheckSummary_member
-
-var ___listOfRecommendation = &s___listOfRecommendation
-var ___listOfRecommendation_member = &s___listOfRecommendation_member
-
-var ___listOfRecoveryGroupOutput = &s___listOfRecoveryGroupOutput
-var ___listOfRecoveryGroupOutput_member = &s___listOfRecoveryGroupOutput_member
-
-var ___listOfResource = &s___listOfResource
-var ___listOfResource_member = &s___listOfResource_member
-
-var ___listOfResourceResult = &s___listOfResourceResult
-var ___listOfResourceResult_member = &s___listOfResourceResult_member
-
-var ___listOfResourceSetOutput = &s___listOfResourceSetOutput
-var ___listOfResourceSetOutput_member = &s___listOfResourceSetOutput_member
-
-var ___listOfRuleResult = &s___listOfRuleResult
-var ___listOfRuleResult_member = &s___listOfRuleResult_member
-
-var ___string = &s___string
-
-var ___stringMax256 = &s___stringMax256
-
-var ___stringMax64 = &s___stringMax64
-
-var ___stringMax64PatternAAZAZ09Z = &s___stringMax64PatternAAZAZ09Z
-
-var ___stringPatternAWSAZaZ09AZaZ09 = &s___stringPatternAWSAZaZ09AZaZ09
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var CellOutput = &sCellOutput
-var CellOutput_CellArn = &sCellOutput_CellArn
-var CellOutput_CellName = &sCellOutput_CellName
-var CellOutput_Cells = &sCellOutput_Cells
-var CellOutput_ParentReadinessScopes = &sCellOutput_ParentReadinessScopes
-var CellOutput_Tags = &sCellOutput_Tags
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var _CrossAccountAuthorization = &s_CrossAccountAuthorization
-
-var DNSTargetResource = &sDNSTargetResource
-var DNSTargetResource_DomainName = &sDNSTargetResource_DomainName
-var DNSTargetResource_HostedZoneArn = &sDNSTargetResource_HostedZoneArn
-var DNSTargetResource_RecordSetId = &sDNSTargetResource_RecordSetId
-var DNSTargetResource_RecordType = &sDNSTargetResource_RecordType
-var DNSTargetResource_TargetResource = &sDNSTargetResource_TargetResource
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var _LastAuditTimestamp = &s_LastAuditTimestamp
-
-var ListRulesOutput = &sListRulesOutput
-var ListRulesOutput_ResourceType = &sListRulesOutput_ResourceType
-var ListRulesOutput_RuleDescription = &sListRulesOutput_RuleDescription
-var ListRulesOutput_RuleId = &sListRulesOutput_RuleId
-
-var _MaxResults = &s_MaxResults
-
-var Message = &sMessage
-var Message_MessageText = &sMessage_MessageText
-
-var NLBResource = &sNLBResource
-var NLBResource_Arn = &sNLBResource_Arn
-
-var R53ResourceRecord = &sR53ResourceRecord
-var R53ResourceRecord_DomainName = &sR53ResourceRecord_DomainName
-var R53ResourceRecord_RecordSetId = &sR53ResourceRecord_RecordSetId
-
-var Readiness = &sReadiness
-var Readiness_READY = &sReadiness_READY
-var Readiness_NOT_READY = &sReadiness_NOT_READY
-var Readiness_UNKNOWN = &sReadiness_UNKNOWN
-var Readiness_NOT_AUTHORIZED = &sReadiness_NOT_AUTHORIZED
-
-var ReadinessCheckOutput = &sReadinessCheckOutput
-var ReadinessCheckOutput_ReadinessCheckArn = &sReadinessCheckOutput_ReadinessCheckArn
-var ReadinessCheckOutput_ReadinessCheckName = &sReadinessCheckOutput_ReadinessCheckName
-var ReadinessCheckOutput_ResourceSet = &sReadinessCheckOutput_ResourceSet
-var ReadinessCheckOutput_Tags = &sReadinessCheckOutput_Tags
-
-var ReadinessCheckSummary = &sReadinessCheckSummary
-var ReadinessCheckSummary_Readiness = &sReadinessCheckSummary_Readiness
-var ReadinessCheckSummary_ReadinessCheckName = &sReadinessCheckSummary_ReadinessCheckName
-
-var _ReadinessCheckTimestamp = &s_ReadinessCheckTimestamp
-
-var Recommendation = &sRecommendation
-var Recommendation_RecommendationText = &sRecommendation_RecommendationText
-
-var RecoveryGroupOutput = &sRecoveryGroupOutput
-var RecoveryGroupOutput_Cells = &sRecoveryGroupOutput_Cells
-var RecoveryGroupOutput_RecoveryGroupArn = &sRecoveryGroupOutput_RecoveryGroupArn
-var RecoveryGroupOutput_RecoveryGroupName = &sRecoveryGroupOutput_RecoveryGroupName
-var RecoveryGroupOutput_Tags = &sRecoveryGroupOutput_Tags
-
-var Resource = &sResource
-var Resource_ComponentId = &sResource_ComponentId
-var Resource_DnsTargetResource = &sResource_DnsTargetResource
-var Resource_ReadinessScopes = &sResource_ReadinessScopes
-var Resource_ResourceArn = &sResource_ResourceArn
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var ResourceResult = &sResourceResult
-var ResourceResult_ComponentId = &sResourceResult_ComponentId
-var ResourceResult_LastCheckedTimestamp = &sResourceResult_LastCheckedTimestamp
-var ResourceResult_Readiness = &sResourceResult_Readiness
-var ResourceResult_ResourceArn = &sResourceResult_ResourceArn
-
-var ResourceSetOutput = &sResourceSetOutput
-var ResourceSetOutput_ResourceSetArn = &sResourceSetOutput_ResourceSetArn
-var ResourceSetOutput_ResourceSetName = &sResourceSetOutput_ResourceSetName
-var ResourceSetOutput_ResourceSetType = &sResourceSetOutput_ResourceSetType
-var ResourceSetOutput_Resources = &sResourceSetOutput_Resources
-var ResourceSetOutput_Tags = &sResourceSetOutput_Tags
-
-var RuleResult = &sRuleResult
-var RuleResult_LastCheckedTimestamp = &sRuleResult_LastCheckedTimestamp
-var RuleResult_Messages = &sRuleResult_Messages
-var RuleResult_Readiness = &sRuleResult_Readiness
-var RuleResult_RuleId = &sRuleResult_RuleId
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var TargetResource = &sTargetResource
-var TargetResource_NLBResource = &sTargetResource_NLBResource
-var TargetResource_R53Resource = &sTargetResource_R53Resource
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var CreateCellRequest = &sCreateCellRequest
-var CreateCellRequest_CellName = &sCreateCellRequest_CellName
-var CreateCellRequest_Cells = &sCreateCellRequest_Cells
-var CreateCellRequest_Tags = &sCreateCellRequest_Tags
-
-var CreateCellResponse = &sCreateCellResponse
-var CreateCellResponse_CellArn = &sCreateCellResponse_CellArn
-var CreateCellResponse_CellName = &sCreateCellResponse_CellName
-var CreateCellResponse_Cells = &sCreateCellResponse_Cells
-var CreateCellResponse_ParentReadinessScopes = &sCreateCellResponse_ParentReadinessScopes
-var CreateCellResponse_Tags = &sCreateCellResponse_Tags
-
-var CreateCrossAccountAuthorizationRequest = &sCreateCrossAccountAuthorizationRequest
-var CreateCrossAccountAuthorizationRequest_CrossAccountAuthorization = &sCreateCrossAccountAuthorizationRequest_CrossAccountAuthorization
-
-var CreateCrossAccountAuthorizationResponse = &sCreateCrossAccountAuthorizationResponse
-var CreateCrossAccountAuthorizationResponse_CrossAccountAuthorization = &sCreateCrossAccountAuthorizationResponse_CrossAccountAuthorization
-
-var CreateReadinessCheckRequest = &sCreateReadinessCheckRequest
-var CreateReadinessCheckRequest_ReadinessCheckName = &sCreateReadinessCheckRequest_ReadinessCheckName
-var CreateReadinessCheckRequest_ResourceSetName = &sCreateReadinessCheckRequest_ResourceSetName
-var CreateReadinessCheckRequest_Tags = &sCreateReadinessCheckRequest_Tags
-
-var CreateReadinessCheckResponse = &sCreateReadinessCheckResponse
-var CreateReadinessCheckResponse_ReadinessCheckArn = &sCreateReadinessCheckResponse_ReadinessCheckArn
-var CreateReadinessCheckResponse_ReadinessCheckName = &sCreateReadinessCheckResponse_ReadinessCheckName
-var CreateReadinessCheckResponse_ResourceSet = &sCreateReadinessCheckResponse_ResourceSet
-var CreateReadinessCheckResponse_Tags = &sCreateReadinessCheckResponse_Tags
-
-var CreateRecoveryGroupRequest = &sCreateRecoveryGroupRequest
-var CreateRecoveryGroupRequest_Cells = &sCreateRecoveryGroupRequest_Cells
-var CreateRecoveryGroupRequest_RecoveryGroupName = &sCreateRecoveryGroupRequest_RecoveryGroupName
-var CreateRecoveryGroupRequest_Tags = &sCreateRecoveryGroupRequest_Tags
-
-var CreateRecoveryGroupResponse = &sCreateRecoveryGroupResponse
-var CreateRecoveryGroupResponse_Cells = &sCreateRecoveryGroupResponse_Cells
-var CreateRecoveryGroupResponse_RecoveryGroupArn = &sCreateRecoveryGroupResponse_RecoveryGroupArn
-var CreateRecoveryGroupResponse_RecoveryGroupName = &sCreateRecoveryGroupResponse_RecoveryGroupName
-var CreateRecoveryGroupResponse_Tags = &sCreateRecoveryGroupResponse_Tags
-
-var CreateResourceSetRequest = &sCreateResourceSetRequest
-var CreateResourceSetRequest_ResourceSetName = &sCreateResourceSetRequest_ResourceSetName
-var CreateResourceSetRequest_ResourceSetType = &sCreateResourceSetRequest_ResourceSetType
-var CreateResourceSetRequest_Resources = &sCreateResourceSetRequest_Resources
-var CreateResourceSetRequest_Tags = &sCreateResourceSetRequest_Tags
-
-var CreateResourceSetResponse = &sCreateResourceSetResponse
-var CreateResourceSetResponse_ResourceSetArn = &sCreateResourceSetResponse_ResourceSetArn
-var CreateResourceSetResponse_ResourceSetName = &sCreateResourceSetResponse_ResourceSetName
-var CreateResourceSetResponse_ResourceSetType = &sCreateResourceSetResponse_ResourceSetType
-var CreateResourceSetResponse_Resources = &sCreateResourceSetResponse_Resources
-var CreateResourceSetResponse_Tags = &sCreateResourceSetResponse_Tags
-
-var DeleteCellRequest = &sDeleteCellRequest
-var DeleteCellRequest_CellName = &sDeleteCellRequest_CellName
-
-var DeleteCrossAccountAuthorizationRequest = &sDeleteCrossAccountAuthorizationRequest
-var DeleteCrossAccountAuthorizationRequest_CrossAccountAuthorization = &sDeleteCrossAccountAuthorizationRequest_CrossAccountAuthorization
-
-var DeleteCrossAccountAuthorizationResponse = &sDeleteCrossAccountAuthorizationResponse
-
-var DeleteReadinessCheckRequest = &sDeleteReadinessCheckRequest
-var DeleteReadinessCheckRequest_ReadinessCheckName = &sDeleteReadinessCheckRequest_ReadinessCheckName
-
-var DeleteRecoveryGroupRequest = &sDeleteRecoveryGroupRequest
-var DeleteRecoveryGroupRequest_RecoveryGroupName = &sDeleteRecoveryGroupRequest_RecoveryGroupName
-
-var DeleteResourceSetRequest = &sDeleteResourceSetRequest
-var DeleteResourceSetRequest_ResourceSetName = &sDeleteResourceSetRequest_ResourceSetName
-
-var GetArchitectureRecommendationsRequest = &sGetArchitectureRecommendationsRequest
-var GetArchitectureRecommendationsRequest_MaxResults = &sGetArchitectureRecommendationsRequest_MaxResults
-var GetArchitectureRecommendationsRequest_NextToken = &sGetArchitectureRecommendationsRequest_NextToken
-var GetArchitectureRecommendationsRequest_RecoveryGroupName = &sGetArchitectureRecommendationsRequest_RecoveryGroupName
-
-var GetArchitectureRecommendationsResponse = &sGetArchitectureRecommendationsResponse
-var GetArchitectureRecommendationsResponse_LastAuditTimestamp = &sGetArchitectureRecommendationsResponse_LastAuditTimestamp
-var GetArchitectureRecommendationsResponse_NextToken = &sGetArchitectureRecommendationsResponse_NextToken
-var GetArchitectureRecommendationsResponse_Recommendations = &sGetArchitectureRecommendationsResponse_Recommendations
-
-var GetCellRequest = &sGetCellRequest
-var GetCellRequest_CellName = &sGetCellRequest_CellName
-
-var GetCellResponse = &sGetCellResponse
-var GetCellResponse_CellArn = &sGetCellResponse_CellArn
-var GetCellResponse_CellName = &sGetCellResponse_CellName
-var GetCellResponse_Cells = &sGetCellResponse_Cells
-var GetCellResponse_ParentReadinessScopes = &sGetCellResponse_ParentReadinessScopes
-var GetCellResponse_Tags = &sGetCellResponse_Tags
-
-var GetCellReadinessSummaryRequest = &sGetCellReadinessSummaryRequest
-var GetCellReadinessSummaryRequest_CellName = &sGetCellReadinessSummaryRequest_CellName
-var GetCellReadinessSummaryRequest_MaxResults = &sGetCellReadinessSummaryRequest_MaxResults
-var GetCellReadinessSummaryRequest_NextToken = &sGetCellReadinessSummaryRequest_NextToken
-
-var GetCellReadinessSummaryResponse = &sGetCellReadinessSummaryResponse
-var GetCellReadinessSummaryResponse_NextToken = &sGetCellReadinessSummaryResponse_NextToken
-var GetCellReadinessSummaryResponse_Readiness = &sGetCellReadinessSummaryResponse_Readiness
-var GetCellReadinessSummaryResponse_ReadinessChecks = &sGetCellReadinessSummaryResponse_ReadinessChecks
-
-var GetReadinessCheckRequest = &sGetReadinessCheckRequest
-var GetReadinessCheckRequest_ReadinessCheckName = &sGetReadinessCheckRequest_ReadinessCheckName
-
-var GetReadinessCheckResponse = &sGetReadinessCheckResponse
-var GetReadinessCheckResponse_ReadinessCheckArn = &sGetReadinessCheckResponse_ReadinessCheckArn
-var GetReadinessCheckResponse_ReadinessCheckName = &sGetReadinessCheckResponse_ReadinessCheckName
-var GetReadinessCheckResponse_ResourceSet = &sGetReadinessCheckResponse_ResourceSet
-var GetReadinessCheckResponse_Tags = &sGetReadinessCheckResponse_Tags
-
-var GetReadinessCheckResourceStatusRequest = &sGetReadinessCheckResourceStatusRequest
-var GetReadinessCheckResourceStatusRequest_MaxResults = &sGetReadinessCheckResourceStatusRequest_MaxResults
-var GetReadinessCheckResourceStatusRequest_NextToken = &sGetReadinessCheckResourceStatusRequest_NextToken
-var GetReadinessCheckResourceStatusRequest_ReadinessCheckName = &sGetReadinessCheckResourceStatusRequest_ReadinessCheckName
-var GetReadinessCheckResourceStatusRequest_ResourceIdentifier = &sGetReadinessCheckResourceStatusRequest_ResourceIdentifier
-
-var GetReadinessCheckResourceStatusResponse = &sGetReadinessCheckResourceStatusResponse
-var GetReadinessCheckResourceStatusResponse_NextToken = &sGetReadinessCheckResourceStatusResponse_NextToken
-var GetReadinessCheckResourceStatusResponse_Readiness = &sGetReadinessCheckResourceStatusResponse_Readiness
-var GetReadinessCheckResourceStatusResponse_Rules = &sGetReadinessCheckResourceStatusResponse_Rules
-
-var GetReadinessCheckStatusRequest = &sGetReadinessCheckStatusRequest
-var GetReadinessCheckStatusRequest_MaxResults = &sGetReadinessCheckStatusRequest_MaxResults
-var GetReadinessCheckStatusRequest_NextToken = &sGetReadinessCheckStatusRequest_NextToken
-var GetReadinessCheckStatusRequest_ReadinessCheckName = &sGetReadinessCheckStatusRequest_ReadinessCheckName
-
-var GetReadinessCheckStatusResponse = &sGetReadinessCheckStatusResponse
-var GetReadinessCheckStatusResponse_Messages = &sGetReadinessCheckStatusResponse_Messages
-var GetReadinessCheckStatusResponse_NextToken = &sGetReadinessCheckStatusResponse_NextToken
-var GetReadinessCheckStatusResponse_Readiness = &sGetReadinessCheckStatusResponse_Readiness
-var GetReadinessCheckStatusResponse_Resources = &sGetReadinessCheckStatusResponse_Resources
-
-var GetRecoveryGroupRequest = &sGetRecoveryGroupRequest
-var GetRecoveryGroupRequest_RecoveryGroupName = &sGetRecoveryGroupRequest_RecoveryGroupName
-
-var GetRecoveryGroupResponse = &sGetRecoveryGroupResponse
-var GetRecoveryGroupResponse_Cells = &sGetRecoveryGroupResponse_Cells
-var GetRecoveryGroupResponse_RecoveryGroupArn = &sGetRecoveryGroupResponse_RecoveryGroupArn
-var GetRecoveryGroupResponse_RecoveryGroupName = &sGetRecoveryGroupResponse_RecoveryGroupName
-var GetRecoveryGroupResponse_Tags = &sGetRecoveryGroupResponse_Tags
-
-var GetRecoveryGroupReadinessSummaryRequest = &sGetRecoveryGroupReadinessSummaryRequest
-var GetRecoveryGroupReadinessSummaryRequest_MaxResults = &sGetRecoveryGroupReadinessSummaryRequest_MaxResults
-var GetRecoveryGroupReadinessSummaryRequest_NextToken = &sGetRecoveryGroupReadinessSummaryRequest_NextToken
-var GetRecoveryGroupReadinessSummaryRequest_RecoveryGroupName = &sGetRecoveryGroupReadinessSummaryRequest_RecoveryGroupName
-
-var GetRecoveryGroupReadinessSummaryResponse = &sGetRecoveryGroupReadinessSummaryResponse
-var GetRecoveryGroupReadinessSummaryResponse_NextToken = &sGetRecoveryGroupReadinessSummaryResponse_NextToken
-var GetRecoveryGroupReadinessSummaryResponse_Readiness = &sGetRecoveryGroupReadinessSummaryResponse_Readiness
-var GetRecoveryGroupReadinessSummaryResponse_ReadinessChecks = &sGetRecoveryGroupReadinessSummaryResponse_ReadinessChecks
-
-var GetResourceSetRequest = &sGetResourceSetRequest
-var GetResourceSetRequest_ResourceSetName = &sGetResourceSetRequest_ResourceSetName
-
-var GetResourceSetResponse = &sGetResourceSetResponse
-var GetResourceSetResponse_ResourceSetArn = &sGetResourceSetResponse_ResourceSetArn
-var GetResourceSetResponse_ResourceSetName = &sGetResourceSetResponse_ResourceSetName
-var GetResourceSetResponse_ResourceSetType = &sGetResourceSetResponse_ResourceSetType
-var GetResourceSetResponse_Resources = &sGetResourceSetResponse_Resources
-var GetResourceSetResponse_Tags = &sGetResourceSetResponse_Tags
-
-var ListCellsRequest = &sListCellsRequest
-var ListCellsRequest_MaxResults = &sListCellsRequest_MaxResults
-var ListCellsRequest_NextToken = &sListCellsRequest_NextToken
-
-var ListCellsResponse = &sListCellsResponse
-var ListCellsResponse_Cells = &sListCellsResponse_Cells
-var ListCellsResponse_NextToken = &sListCellsResponse_NextToken
-
-var ListCrossAccountAuthorizationsRequest = &sListCrossAccountAuthorizationsRequest
-var ListCrossAccountAuthorizationsRequest_MaxResults = &sListCrossAccountAuthorizationsRequest_MaxResults
-var ListCrossAccountAuthorizationsRequest_NextToken = &sListCrossAccountAuthorizationsRequest_NextToken
-
-var ListCrossAccountAuthorizationsResponse = &sListCrossAccountAuthorizationsResponse
-var ListCrossAccountAuthorizationsResponse_CrossAccountAuthorizations = &sListCrossAccountAuthorizationsResponse_CrossAccountAuthorizations
-var ListCrossAccountAuthorizationsResponse_NextToken = &sListCrossAccountAuthorizationsResponse_NextToken
-
-var ListReadinessChecksRequest = &sListReadinessChecksRequest
-var ListReadinessChecksRequest_MaxResults = &sListReadinessChecksRequest_MaxResults
-var ListReadinessChecksRequest_NextToken = &sListReadinessChecksRequest_NextToken
-
-var ListReadinessChecksResponse = &sListReadinessChecksResponse
-var ListReadinessChecksResponse_NextToken = &sListReadinessChecksResponse_NextToken
-var ListReadinessChecksResponse_ReadinessChecks = &sListReadinessChecksResponse_ReadinessChecks
-
-var ListRecoveryGroupsRequest = &sListRecoveryGroupsRequest
-var ListRecoveryGroupsRequest_MaxResults = &sListRecoveryGroupsRequest_MaxResults
-var ListRecoveryGroupsRequest_NextToken = &sListRecoveryGroupsRequest_NextToken
-
-var ListRecoveryGroupsResponse = &sListRecoveryGroupsResponse
-var ListRecoveryGroupsResponse_NextToken = &sListRecoveryGroupsResponse_NextToken
-var ListRecoveryGroupsResponse_RecoveryGroups = &sListRecoveryGroupsResponse_RecoveryGroups
-
-var ListResourceSetsRequest = &sListResourceSetsRequest
-var ListResourceSetsRequest_MaxResults = &sListResourceSetsRequest_MaxResults
-var ListResourceSetsRequest_NextToken = &sListResourceSetsRequest_NextToken
-
-var ListResourceSetsResponse = &sListResourceSetsResponse
-var ListResourceSetsResponse_NextToken = &sListResourceSetsResponse_NextToken
-var ListResourceSetsResponse_ResourceSets = &sListResourceSetsResponse_ResourceSets
-
-var ListRulesRequest = &sListRulesRequest
-var ListRulesRequest_MaxResults = &sListRulesRequest_MaxResults
-var ListRulesRequest_NextToken = &sListRulesRequest_NextToken
-var ListRulesRequest_ResourceType = &sListRulesRequest_ResourceType
-
-var ListRulesResponse = &sListRulesResponse
-var ListRulesResponse_NextToken = &sListRulesResponse_NextToken
-var ListRulesResponse_Rules = &sListRulesResponse_Rules
-
-var ListTagsForResourcesRequest = &sListTagsForResourcesRequest
-var ListTagsForResourcesRequest_ResourceArn = &sListTagsForResourcesRequest_ResourceArn
-
-var ListTagsForResourcesResponse = &sListTagsForResourcesResponse
-var ListTagsForResourcesResponse_Tags = &sListTagsForResourcesResponse_Tags
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UpdateCellRequest = &sUpdateCellRequest
-var UpdateCellRequest_CellName = &sUpdateCellRequest_CellName
-var UpdateCellRequest_Cells = &sUpdateCellRequest_Cells
-
-var UpdateCellResponse = &sUpdateCellResponse
-var UpdateCellResponse_CellArn = &sUpdateCellResponse_CellArn
-var UpdateCellResponse_CellName = &sUpdateCellResponse_CellName
-var UpdateCellResponse_Cells = &sUpdateCellResponse_Cells
-var UpdateCellResponse_ParentReadinessScopes = &sUpdateCellResponse_ParentReadinessScopes
-var UpdateCellResponse_Tags = &sUpdateCellResponse_Tags
-
-var UpdateReadinessCheckRequest = &sUpdateReadinessCheckRequest
-var UpdateReadinessCheckRequest_ReadinessCheckName = &sUpdateReadinessCheckRequest_ReadinessCheckName
-var UpdateReadinessCheckRequest_ResourceSetName = &sUpdateReadinessCheckRequest_ResourceSetName
-
-var UpdateReadinessCheckResponse = &sUpdateReadinessCheckResponse
-var UpdateReadinessCheckResponse_ReadinessCheckArn = &sUpdateReadinessCheckResponse_ReadinessCheckArn
-var UpdateReadinessCheckResponse_ReadinessCheckName = &sUpdateReadinessCheckResponse_ReadinessCheckName
-var UpdateReadinessCheckResponse_ResourceSet = &sUpdateReadinessCheckResponse_ResourceSet
-var UpdateReadinessCheckResponse_Tags = &sUpdateReadinessCheckResponse_Tags
-
-var UpdateRecoveryGroupRequest = &sUpdateRecoveryGroupRequest
-var UpdateRecoveryGroupRequest_Cells = &sUpdateRecoveryGroupRequest_Cells
-var UpdateRecoveryGroupRequest_RecoveryGroupName = &sUpdateRecoveryGroupRequest_RecoveryGroupName
-
-var UpdateRecoveryGroupResponse = &sUpdateRecoveryGroupResponse
-var UpdateRecoveryGroupResponse_Cells = &sUpdateRecoveryGroupResponse_Cells
-var UpdateRecoveryGroupResponse_RecoveryGroupArn = &sUpdateRecoveryGroupResponse_RecoveryGroupArn
-var UpdateRecoveryGroupResponse_RecoveryGroupName = &sUpdateRecoveryGroupResponse_RecoveryGroupName
-var UpdateRecoveryGroupResponse_Tags = &sUpdateRecoveryGroupResponse_Tags
-
-var UpdateResourceSetRequest = &sUpdateResourceSetRequest
-var UpdateResourceSetRequest_ResourceSetName = &sUpdateResourceSetRequest_ResourceSetName
-var UpdateResourceSetRequest_ResourceSetType = &sUpdateResourceSetRequest_ResourceSetType
-var UpdateResourceSetRequest_Resources = &sUpdateResourceSetRequest_Resources
-
-var UpdateResourceSetResponse = &sUpdateResourceSetResponse
-var UpdateResourceSetResponse_ResourceSetArn = &sUpdateResourceSetResponse_ResourceSetArn
-var UpdateResourceSetResponse_ResourceSetName = &sUpdateResourceSetResponse_ResourceSetName
-var UpdateResourceSetResponse_ResourceSetType = &sUpdateResourceSetResponse_ResourceSetType
-var UpdateResourceSetResponse_Resources = &sUpdateResourceSetResponse_Resources
-var UpdateResourceSetResponse_Tags = &sUpdateResourceSetResponse_Tags
-
-var Route53RecoveryReadiness = &smithy.ServiceSchema{Schema: &s_Route53RecoveryReadiness, Version: "2019-12-02"}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/cells",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/crossaccountauthorizations",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/readinesschecks",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/recoverygroups",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resourcesets",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/rules",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/cells/{CellName}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/readinesschecks/{ReadinessCheckName}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/recoverygroups/{RecoveryGroupName}",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/resourcesets/{ResourceSetName}",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "cellArn"}}, DirectMask: 0x1}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "cellName"}}, DirectMask: 0x1}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "cells"}}, DirectMask: 0x1}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "parentReadinessScopes"}}, DirectMask: 0x1}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tags"}}, DirectMask: 0x1}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "domainName"}}, DirectMask: 0x1}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "hostedZoneArn"}}, DirectMask: 0x1}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recordSetId"}}, DirectMask: 0x1}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recordType"}}, DirectMask: 0x1}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "targetResource"}}, DirectMask: 0x1}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceType"}}, DirectMask: 0x1}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ruleDescription"}}, DirectMask: 0x1}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ruleId"}}, DirectMask: 0x1}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "messageText"}}, DirectMask: 0x1}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "arn"}}, DirectMask: 0x1}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "readinessCheckArn"}}, DirectMask: 0x1}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "readinessCheckName"}}, DirectMask: 0x1}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceSet"}}, DirectMask: 0x1}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "readiness"}}, DirectMask: 0x1}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recommendationText"}}, DirectMask: 0x1}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recoveryGroupArn"}}, DirectMask: 0x1}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recoveryGroupName"}}, DirectMask: 0x1}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "componentId"}}, DirectMask: 0x1}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "dnsTargetResource"}}, DirectMask: 0x1}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "readinessScopes"}}, DirectMask: 0x1}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceArn"}}, DirectMask: 0x1}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "lastCheckedTimestamp"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceSetArn"}}, DirectMask: 0x1}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceSetName"}}, DirectMask: 0x1}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceSetType"}}, DirectMask: 0x1}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resources"}}, DirectMask: 0x1}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "messages"}}, DirectMask: 0x1}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nLBResource"}}, DirectMask: 0x1}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "r53Resource"}}, DirectMask: 0x1}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "crossAccountAuthorization"}}, DirectMask: 0x1}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "lastAuditTimestamp"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nextToken"}}, DirectMask: 0x1}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recommendations"}}, DirectMask: 0x1}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "readinessChecks"}}, DirectMask: 0x1}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rules"}}, DirectMask: 0x1}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "crossAccountAuthorizations"}}, DirectMask: 0x1}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recoveryGroups"}}, DirectMask: 0x1}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceSets"}}, DirectMask: 0x1}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceType"}}, DirectMask: 0x10}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mBfkx = l(&s9UHn)
+var mAFYh = l(&sbtda)
+var mHG4b = l(&s4Goj)
+var mkgiN = l(&sCelY)
+var m2Gxb = l(&sWvgC)
+var mDgil = l(&sQ9YE)
+var mCirl = l(&soIYR)
+var mUXsL = l(&sjcbh)
+var mMolo = l(&s5H5v)
+var ms3ME = l(&sOC5h)
+var m58ai = l(&s006g)
+var mS7vQ = l(&sws9I)
+var mFEOr = l(&shk75)
+var mrhKV = l(&sxSnA)
+var me0IT = l(&s5ySy, &sBa0c, &shbji, &seQH3, &sdOLJ)
+var mrXRE = l(&sNc7w)
+var m7R5V = l(&sdQ7Z, &sOqTi, &szcCl, &s2R1q, &sqVoL)
+var mw1MU = l(&svx6u)
+var mgufS = l(&sJtQu, &sucE9, &sxJ0I)
+var m5Cct = l(&sA4LO)
+var mYKN8 = l(&stz0X)
+var mhHRY = l(&syN8z, &sGUrz)
+var mOCaS = l(&siaRD, &sdqdT, &sndhx, &smaxc)
+var misa0 = l(&seHyJ, &sh4Ci, &s35A5, &slc8l)
+var mv3F7 = l(&sawpu, &sbP9R)
+var mQRQl = l(&sutvt)
+var mCDZB = l(&sWaJK, &sfkZm, &sbMFb, &shfwR)
+var mUqyo = l(&suFOu, &sSDSA, &srMeH, &svthn)
+var mvunP = l(&sYgrR)
+var m3mTI = l(&sQVtl, &sxzm8, &sSUe5, &sjEt0)
+var mkq6j = l(&sSmnk, &sCTrz, &s1pEL, &s17XO, &seoTG)
+var mbWpU = l(&s8pug, &smvR8, &sbfp4, &sHjwL)
+var moKcR = l(&sprvF, &sdVqP)
+var mL0aP = l(&ssrHo, &s59Ne)
+var mOkKV = l(&smGb8)
+var mOfYK = l(&sd9Ix)
+var menJW = l(&sBpVK, &sWR68, &szM5i)
+var mPNif = l(&sqvuy, &sduP6, &sATb5, &sqx2w, &sejoc)
+var m6VUS = l(&s3t5g)
+var mu3n1 = l(&s4MSG)
+var m34CJ = l(&skaVB, &sPlx0, &sRciq)
+var mNfzZ = l(&sliag, &sIJoi, &seAnC, &sKCRh)
+var m39mq = l(&s9jDd, &sWdNf, &sVZtr)
+var mIe9p = l(&sE2lC, &svuP5, &s1suy, &sRPSz)
+var mBW3E = l(&s4Xy2, &sD1mg, &sYTBe, &sXPWV)
+var mGu0Z = l(&s89g2, &sZ0vv, &sUiS1, &smZtc, &sq8I8)
+var m9Uaw = l(&sm0PH)
+var m8uBD = l(&sfZpm)
+var m59ia = l(&sJcCm)
+var m2vQC = l(&spOJZ)
+var mB8K9 = l(&s2XWm)
+var mWO8F = l(&sJWyx, &sYGEg, &sXC3g)
+var mrN1n = l(&szxMT, &seYZH, &sdy0k)
+var mg83M = l(&sW7hW)
+var mE8X6 = l(&sJ3jw, &syBC5, &sFF67, &sCR7V, &sirYS)
+var moqx8 = l(&sYVE9, &shIQ7, &sKkFL)
+var m5UxQ = l(&sxGD4, &s1P52, &sgEDJ)
+var mBCYF = l(&s1ksd)
+var mxY42 = l(&sVlES, &sgO1o, &sNaeB, &saIfg)
+var makNO = l(&s6l4i, &sDbui, &sdb83, &shw5J)
+var miUtg = l(&sYXc8, &sD89s, &sT1zF)
+var mMXdm = l(&sF4c3, &sPxVj, &stONF)
+var mwSEA = l(&sh0eG, &suNwJ, &sSYfj, &s6QxM)
+var mWZNk = l(&ska6V)
+var mUjtZ = l(&sXkmz, &sJNjb, &sikbW, &sV8ZT)
+var mR3j3 = l(&sA4BC, &s8ZeB, &s96hA)
+var m8haH = l(&sUGQq, &sZg5z, &s848d)
+var mWcWh = l(&skATN)
+var muRhl = l(&sawlv, &sBaat, &srmXf, &stqWt, &syXnk)
+var mfgl8 = l(&stsLv, &szKDS)
+var mUPUg = l(&so8lF, &sN4s2)
+var mlV6e = l(&sY23k, &spWR2)
+var mgq9a = l(&sysMh, &s11It)
+var m2cZo = l(&sZidS, &sF8mO)
+var moD7S = l(&sS0lX, &sEfAf)
+var m4aW1 = l(&suE2t, &sKZ2E)
+var mmuhg = l(&sp1bg, &s8p2c)
+var mIcU7 = l(&sRSYE, &sQiro)
+var mYUIQ = l(&sTxLE, &sGtbs)
+var mn7j3 = l(&sPMfq, &sAbTY, &sIXC3)
+var mAQpE = l(&s0HMa, &sPWBm)
+var mJ807 = l(&s3Mvh)
+var mKiNH = l(&sLBav)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mNzi8 = l(&snOFc, &sZjNT)
+var mlS2W = l(&sDB9C, &s4aJG, &sRZYS, &s6ZP4, &sDc3G)
+var miox4 = l(&sbvEZ, &s4deu)
+var m1eKQ = l(&sOLjr, &ssEQM, &sufFV, &szbgs)
+var mLXxT = l(&sns9f, &ssEkV)
+var mYuL1 = l(&sxFS5, &sEt96, &sfUIi, &sCOcB)
+var mlRLw = l(&sjy9C, &sPEmn, &svmCr)
+var mgnYN = l(&sfY4N, &s6FF2, &sAHGz, &sBLOb, &svVrZ)
+
+var sQLbb = s(&iQLbb, nil, &t1, kO, &eQLbb)
+var syuNc = s(&iyuNc, nil, &t2, kO, &eyuNc)
+var sLa8g = s(&iLa8g, nil, &t3, kO, &eLa8g)
+var sn1kW = s(&in1kW, nil, &t4, kO, &en1kW)
+var skISK = s(&ikISK, nil, &t5, kO, &ekISK)
+var ss3BB = s(&is3BB, nil, &t6, kO, &es3BB)
+var sPQxO = s(&iPQxO, nil, &t7, kO, &ePQxO)
+var swVDZ = s(&iwVDZ, nil, &t8, kO, &ewVDZ)
+var sMghJ = s(&iMghJ, nil, &t9, kO, &eMghJ)
+var sM64b = s(&iM64b, nil, &t10, kO, &eM64b)
+var syRO5 = s(&iyRO5, nil, &t11, kO, &eyRO5)
+var sgwgq = s(&igwgq, nil, &t12, kO, &egwgq)
+var s0DMq = s(&i0DMq, nil, &t13, kO, &e0DMq)
+var sS7Ie = s(&iS7Ie, nil, &t14, kO, &eS7Ie)
+var sosAp = s(&iosAp, nil, &t15, kO, &eosAp)
+var sMyXm = s(&iMyXm, nil, &t16, kO, &eMyXm)
+var sFZJI = s(&iFZJI, nil, &t17, kO, &eFZJI)
+var stpSg = s(&itpSg, nil, &t18, kO, &etpSg)
+var sV7bL = s(&iV7bL, nil, &t19, kO, &eV7bL)
+var shGOx = s(&ihGOx, nil, &t20, kO, &ehGOx)
+var sxCVN = s(&ixCVN, nil, &t21, kO, &exCVN)
+var s5aUp = s(&i5aUp, nil, &t22, kO, &e5aUp)
+var stkvL = s(&itkvL, nil, &t23, kO, &etkvL)
+var shPxO = s(&ihPxO, nil, &t24, kO, &ehPxO)
+var sFPIb = s(&iFPIb, nil, &t25, kO, &eFPIb)
+var sZwgH = s(&iZwgH, nil, &t26, kO, &eZwgH)
+var sTF9d = s(&iTF9d, nil, &t27, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t28, kO, &edZFM)
+var sWqjz = s(&iWqjz, nil, &t29, kO, &eWqjz)
+var sY4Iy = s(&iY4Iy, nil, &t30, kO, &eY4Iy)
+var sOXCV = s(&iOXCV, nil, &t31, kO, &eOXCV)
+var s5rAz = s(&i5rAz, nil, &t32, kO, &e5rAz)
+var sR8p3 = s(&iR8p3, nil, nil, kV, &eR8p3)
+var sBfkx = s(&iBfkx, &mBfkx, nil, kL, &eBfkx)
+var s9UHn = f("member", &ioC68, nil, nil, ks, &e9UHn)
+var sAFYh = s(&iAFYh, &mAFYh, nil, kL, &eAFYh)
+var sbtda = f("member", &ie0IT, &me0IT, nil, kT, &ebtda)
+var sHG4b = s(&iHG4b, &mHG4b, nil, kL, &eHG4b)
+var s4Goj = f("member", &iZj5j, nil, nil, ks, &e4Goj)
+var skgiN = s(&ikgiN, &mkgiN, nil, kL, &ekgiN)
+var sCelY = f("member", &igufS, &mgufS, nil, kT, &eCelY)
+var s2Gxb = s(&i2Gxb, &m2Gxb, nil, kL, &e2Gxb)
+var sWvgC = f("member", &i5Cct, &m5Cct, nil, kT, &eWvgC)
+var sDgil = s(&iDgil, &mDgil, nil, kL, &eDgil)
+var sQ9YE = f("member", &iisa0, &misa0, nil, kT, &eQ9YE)
+var sCirl = s(&iCirl, &mCirl, nil, kL, &eCirl)
+var soIYR = f("member", &iv3F7, &mv3F7, nil, kT, &eoIYR)
+var sUXsL = s(&iUXsL, &mUXsL, nil, kL, &eUXsL)
+var sjcbh = f("member", &iQRQl, &mQRQl, nil, kT, &ejcbh)
+var sMolo = s(&iMolo, &mMolo, nil, kL, &eMolo)
+var s5H5v = f("member", &iCDZB, &mCDZB, nil, kT, &e5H5v)
+var ss3ME = s(&is3ME, &ms3ME, nil, kL, &es3ME)
+var sOC5h = f("member", &iUqyo, &mUqyo, nil, kT, &eOC5h)
+var s58ai = s(&i58ai, &m58ai, nil, kL, &e58ai)
+var s006g = f("member", &i3mTI, &m3mTI, nil, kT, &e006g)
+var sS7vQ = s(&iS7vQ, &mS7vQ, nil, kL, &eS7vQ)
+var sws9I = f("member", &ikq6j, &mkq6j, nil, kT, &ews9I)
+var sFEOr = s(&iFEOr, &mFEOr, nil, kL, &eFEOr)
+var shk75 = f("member", &ibWpU, &mbWpU, nil, kT, &ehk75)
+var soC68 = s(&ioC68, nil, nil, ks, &eoC68)
+var srlnt = s(&irlnt, nil, nil, ks, &erlnt)
+var s7MdK = s(&i7MdK, nil, nil, ks, &e7MdK)
+var svevK = s(&ivevK, nil, nil, ks, &evevK)
+var s6uw2 = s(&i6uw2, nil, nil, ks, &e6uw2)
+var srhKV = s(&irhKV, &mrhKV, &t33, kT, &erhKV)
+var sxSnA = f("Message", &ioC68, nil, &t34, ks, &exSnA)
+var se0IT = s(&ie0IT, &me0IT, nil, kT, &ee0IT)
+var s5ySy = f("CellArn", &irlnt, nil, &t35, ks, &e5ySy)
+var sBa0c = f("CellName", &ivevK, nil, &t36, ks, &eBa0c)
+var shbji = f("Cells", &iBfkx, &mBfkx, &t37, kL, &ehbji)
+var seQH3 = f("ParentReadinessScopes", &iBfkx, &mBfkx, &t38, kL, &eeQH3)
+var sdOLJ = f("Tags", &ioKcR, &moKcR, &t39, kM, &edOLJ)
+var srXRE = s(&irXRE, &mrXRE, &t40, kT, &erXRE)
+var sNc7w = f("Message", &ioC68, nil, &t34, ks, &eNc7w)
+var sZj5j = s(&iZj5j, nil, nil, ks, &eZj5j)
+var s7R5V = s(&i7R5V, &m7R5V, nil, kT, &e7R5V)
+var sdQ7Z = f("DomainName", &ioC68, nil, &t41, ks, &edQ7Z)
+var sOqTi = f("HostedZoneArn", &ioC68, nil, &t42, ks, &eOqTi)
+var szcCl = f("RecordSetId", &ioC68, nil, &t43, ks, &ezcCl)
+var s2R1q = f("RecordType", &ioC68, nil, &t44, ks, &e2R1q)
+var sqVoL = f("TargetResource", &iL0aP, &mL0aP, &t45, kT, &eqVoL)
+var sw1MU = s(&iw1MU, &mw1MU, &t46, kT, &ew1MU)
+var svx6u = f("Message", &ioC68, nil, &t34, ks, &evx6u)
+var skgsV = s(&ikgsV, nil, &t47, kt, &ekgsV)
+var sgufS = s(&igufS, &mgufS, nil, kT, &egufS)
+var sJtQu = f("ResourceType", &i7MdK, nil, &t48, ks, &eJtQu)
+var sucE9 = f("RuleDescription", &irlnt, nil, &t49, ks, &eucE9)
+var sxJ0I = f("RuleId", &i7MdK, nil, &t50, ks, &exJ0I)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s5Cct = s(&i5Cct, &m5Cct, nil, kT, &e5Cct)
+var sA4LO = f("MessageText", &ioC68, nil, &t51, ks, &eA4LO)
+var sYKN8 = s(&iYKN8, &mYKN8, nil, kT, &eYKN8)
+var stz0X = f("Arn", &ioC68, nil, &t52, ks, &etz0X)
+var shHRY = s(&ihHRY, &mhHRY, nil, kT, &ehHRY)
+var syN8z = f("DomainName", &ioC68, nil, &t41, ks, &eyN8z)
+var sGUrz = f("RecordSetId", &ioC68, nil, &t43, ks, &eGUrz)
+var sOCaS = s(&iOCaS, &mOCaS, nil, ke, &eOCaS)
+var siaRD = f("READY", &pUnit, nil, nil, kT, &eiaRD)
+var sdqdT = f("NOT_READY", &pUnit, nil, nil, kT, &edqdT)
+var sndhx = f("UNKNOWN", &pUnit, nil, nil, kT, &endhx)
+var smaxc = f("NOT_AUTHORIZED", &pUnit, nil, nil, kT, &emaxc)
+var sisa0 = s(&iisa0, &misa0, nil, kT, &eisa0)
+var seHyJ = f("ReadinessCheckArn", &irlnt, nil, &t53, ks, &eeHyJ)
+var sh4Ci = f("ReadinessCheckName", &ivevK, nil, &t54, ks, &eh4Ci)
+var s35A5 = f("ResourceSet", &ivevK, nil, &t55, ks, &e35A5)
+var slc8l = f("Tags", &ioKcR, &moKcR, &t39, kM, &elc8l)
+var sv3F7 = s(&iv3F7, &mv3F7, nil, kT, &ev3F7)
+var sawpu = f("Readiness", &iOCaS, &mOCaS, &t56, ke, &eawpu)
+var sbP9R = f("ReadinessCheckName", &ioC68, nil, &t54, ks, &ebP9R)
+var sja61 = s(&ija61, nil, &t47, kt, &eja61)
+var sQRQl = s(&iQRQl, &mQRQl, nil, kT, &eQRQl)
+var sutvt = f("RecommendationText", &ioC68, nil, &t57, ks, &eutvt)
+var sCDZB = s(&iCDZB, &mCDZB, nil, kT, &eCDZB)
+var sWaJK = f("Cells", &iBfkx, &mBfkx, &t37, kL, &eWaJK)
+var sfkZm = f("RecoveryGroupArn", &irlnt, nil, &t58, ks, &efkZm)
+var sbMFb = f("RecoveryGroupName", &ivevK, nil, &t59, ks, &ebMFb)
+var shfwR = f("Tags", &ioKcR, &moKcR, &t39, kM, &ehfwR)
+var sUqyo = s(&iUqyo, &mUqyo, nil, kT, &eUqyo)
+var suFOu = f("ComponentId", &ioC68, nil, &t60, ks, &euFOu)
+var sSDSA = f("DnsTargetResource", &i7R5V, &m7R5V, &t61, kT, &eSDSA)
+var srMeH = f("ReadinessScopes", &iBfkx, &mBfkx, &t62, kL, &erMeH)
+var svthn = f("ResourceArn", &ioC68, nil, &t63, ks, &evthn)
+var svunP = s(&ivunP, &mvunP, &t64, kT, &evunP)
+var sYgrR = f("Message", &ioC68, nil, &t34, ks, &eYgrR)
+var s3mTI = s(&i3mTI, &m3mTI, nil, kT, &e3mTI)
+var sQVtl = f("ComponentId", &ioC68, nil, &t60, ks, &eQVtl)
+var sxzm8 = f("LastCheckedTimestamp", &ija61, nil, &t65, kt, &exzm8)
+var sSUe5 = f("Readiness", &iOCaS, &mOCaS, &t56, ke, &eSUe5)
+var sjEt0 = f("ResourceArn", &ioC68, nil, &t63, ks, &ejEt0)
+var skq6j = s(&ikq6j, &mkq6j, nil, kT, &ekq6j)
+var sSmnk = f("ResourceSetArn", &irlnt, nil, &t66, ks, &eSmnk)
+var sCTrz = f("ResourceSetName", &ivevK, nil, &t67, ks, &eCTrz)
+var s1pEL = f("ResourceSetType", &i6uw2, nil, &t68, ks, &e1pEL)
+var s17XO = f("Resources", &is3ME, &ms3ME, &t69, kL, &e17XO)
+var seoTG = f("Tags", &ioKcR, &moKcR, &t39, kM, &eeoTG)
+var sbWpU = s(&ibWpU, &mbWpU, nil, kT, &ebWpU)
+var s8pug = f("LastCheckedTimestamp", &ija61, nil, &t65, kt, &e8pug)
+var smvR8 = f("Messages", &i2Gxb, &m2Gxb, &t70, kL, &emvR8)
+var sbfp4 = f("Readiness", &iOCaS, &mOCaS, &t56, ke, &ebfp4)
+var sHjwL = f("RuleId", &ioC68, nil, &t50, ks, &eHjwL)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &ioC68, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &ioC68, nil, nil, ks, &edVqP)
+var sL0aP = s(&iL0aP, &mL0aP, nil, kT, &eL0aP)
+var ssrHo = f("NLBResource", &iYKN8, &mYKN8, &t71, kT, &esrHo)
+var s59Ne = f("R53Resource", &ihHRY, &mhHRY, &t72, kT, &e59Ne)
+var sOkKV = s(&iOkKV, &mOkKV, &t73, kT, &eOkKV)
+var smGb8 = f("Message", &ioC68, nil, &t34, ks, &emGb8)
+var sOfYK = s(&iOfYK, &mOfYK, &t74, kT, &eOfYK)
+var sd9Ix = f("Message", &ioC68, nil, &t34, ks, &ed9Ix)
+var senJW = s(&ienJW, &menJW, nil, kT, &eenJW)
+var sBpVK = f("CellName", &ioC68, nil, &t36, ks, &eBpVK)
+var sWR68 = f("Cells", &iBfkx, &mBfkx, &t37, kL, &eWR68)
+var szM5i = f("Tags", &ioKcR, &moKcR, &t39, kM, &ezM5i)
+var sPNif = s(&iPNif, &mPNif, nil, kT, &ePNif)
+var sqvuy = f("CellArn", &irlnt, nil, &t35, ks, &eqvuy)
+var sduP6 = f("CellName", &ivevK, nil, &t36, ks, &eduP6)
+var sATb5 = f("Cells", &iBfkx, &mBfkx, &t37, kL, &eATb5)
+var sqx2w = f("ParentReadinessScopes", &iBfkx, &mBfkx, &t38, kL, &eqx2w)
+var sejoc = f("Tags", &ioKcR, &moKcR, &t39, kM, &eejoc)
+var s6VUS = s(&i6VUS, &m6VUS, nil, kT, &e6VUS)
+var s3t5g = f("CrossAccountAuthorization", &iZj5j, nil, &t75, ks, &e3t5g)
+var su3n1 = s(&iu3n1, &mu3n1, nil, kT, &eu3n1)
+var s4MSG = f("CrossAccountAuthorization", &iZj5j, nil, &t75, ks, &e4MSG)
+var s34CJ = s(&i34CJ, &m34CJ, nil, kT, &e34CJ)
+var skaVB = f("ReadinessCheckName", &ioC68, nil, &t54, ks, &ekaVB)
+var sPlx0 = f("ResourceSetName", &ioC68, nil, &t67, ks, &ePlx0)
+var sRciq = f("Tags", &ioKcR, &moKcR, &t39, kM, &eRciq)
+var sNfzZ = s(&iNfzZ, &mNfzZ, nil, kT, &eNfzZ)
+var sliag = f("ReadinessCheckArn", &irlnt, nil, &t53, ks, &eliag)
+var sIJoi = f("ReadinessCheckName", &ivevK, nil, &t54, ks, &eIJoi)
+var seAnC = f("ResourceSet", &ivevK, nil, &t55, ks, &eeAnC)
+var sKCRh = f("Tags", &ioKcR, &moKcR, &t39, kM, &eKCRh)
+var s39mq = s(&i39mq, &m39mq, nil, kT, &e39mq)
+var s9jDd = f("Cells", &iBfkx, &mBfkx, &t37, kL, &e9jDd)
+var sWdNf = f("RecoveryGroupName", &ioC68, nil, &t59, ks, &eWdNf)
+var sVZtr = f("Tags", &ioKcR, &moKcR, &t39, kM, &eVZtr)
+var sIe9p = s(&iIe9p, &mIe9p, nil, kT, &eIe9p)
+var sE2lC = f("Cells", &iBfkx, &mBfkx, &t37, kL, &eE2lC)
+var svuP5 = f("RecoveryGroupArn", &irlnt, nil, &t58, ks, &evuP5)
+var s1suy = f("RecoveryGroupName", &ivevK, nil, &t59, ks, &e1suy)
+var sRPSz = f("Tags", &ioKcR, &moKcR, &t39, kM, &eRPSz)
+var sBW3E = s(&iBW3E, &mBW3E, nil, kT, &eBW3E)
+var s4Xy2 = f("ResourceSetName", &ioC68, nil, &t67, ks, &e4Xy2)
+var sD1mg = f("ResourceSetType", &i6uw2, nil, &t68, ks, &eD1mg)
+var sYTBe = f("Resources", &is3ME, &ms3ME, &t69, kL, &eYTBe)
+var sXPWV = f("Tags", &ioKcR, &moKcR, &t39, kM, &eXPWV)
+var sGu0Z = s(&iGu0Z, &mGu0Z, nil, kT, &eGu0Z)
+var s89g2 = f("ResourceSetArn", &irlnt, nil, &t66, ks, &e89g2)
+var sZ0vv = f("ResourceSetName", &ivevK, nil, &t67, ks, &eZ0vv)
+var sUiS1 = f("ResourceSetType", &i6uw2, nil, &t68, ks, &eUiS1)
+var smZtc = f("Resources", &is3ME, &ms3ME, &t69, kL, &emZtc)
+var sq8I8 = f("Tags", &ioKcR, &moKcR, &t39, kM, &eq8I8)
+var s9Uaw = s(&i9Uaw, &m9Uaw, nil, kT, &e9Uaw)
+var sm0PH = f("CellName", &ioC68, nil, &t76, ks, &em0PH)
+var s8uBD = s(&i8uBD, &m8uBD, nil, kT, &e8uBD)
+var sfZpm = f("CrossAccountAuthorization", &ioC68, nil, &t76, ks, &efZpm)
+var sjdcA = s(&ijdcA, nil, nil, kT, &ejdcA)
+var s59ia = s(&i59ia, &m59ia, nil, kT, &e59ia)
+var sJcCm = f("ReadinessCheckName", &ioC68, nil, &t76, ks, &eJcCm)
+var s2vQC = s(&i2vQC, &m2vQC, nil, kT, &e2vQC)
+var spOJZ = f("RecoveryGroupName", &ioC68, nil, &t76, ks, &epOJZ)
+var sB8K9 = s(&iB8K9, &mB8K9, nil, kT, &eB8K9)
+var s2XWm = f("ResourceSetName", &ioC68, nil, &t76, ks, &e2XWm)
+var sWO8F = s(&iWO8F, &mWO8F, nil, kT, &eWO8F)
+var sJWyx = f("MaxResults", &iXYwW, nil, &t77, ki, &eJWyx)
+var sYGEg = f("NextToken", &ioC68, nil, &t78, ks, &eYGEg)
+var sXC3g = f("RecoveryGroupName", &ioC68, nil, &t76, ks, &eXC3g)
+var srN1n = s(&irN1n, &mrN1n, nil, kT, &erN1n)
+var szxMT = f("LastAuditTimestamp", &ikgsV, nil, &t79, kt, &ezxMT)
+var seYZH = f("NextToken", &ioC68, nil, &t80, ks, &eeYZH)
+var sdy0k = f("Recommendations", &iUXsL, &mUXsL, &t81, kL, &edy0k)
+var sg83M = s(&ig83M, &mg83M, nil, kT, &eg83M)
+var sW7hW = f("CellName", &ioC68, nil, &t76, ks, &eW7hW)
+var sE8X6 = s(&iE8X6, &mE8X6, nil, kT, &eE8X6)
+var sJ3jw = f("CellArn", &irlnt, nil, &t35, ks, &eJ3jw)
+var syBC5 = f("CellName", &ivevK, nil, &t36, ks, &eyBC5)
+var sFF67 = f("Cells", &iBfkx, &mBfkx, &t37, kL, &eFF67)
+var sCR7V = f("ParentReadinessScopes", &iBfkx, &mBfkx, &t38, kL, &eCR7V)
+var sirYS = f("Tags", &ioKcR, &moKcR, &t39, kM, &eirYS)
+var soqx8 = s(&ioqx8, &moqx8, nil, kT, &eoqx8)
+var sYVE9 = f("CellName", &ioC68, nil, &t76, ks, &eYVE9)
+var shIQ7 = f("MaxResults", &iXYwW, nil, &t77, ki, &ehIQ7)
+var sKkFL = f("NextToken", &ioC68, nil, &t78, ks, &eKkFL)
+var s5UxQ = s(&i5UxQ, &m5UxQ, nil, kT, &e5UxQ)
+var sxGD4 = f("NextToken", &ioC68, nil, &t80, ks, &exGD4)
+var s1P52 = f("Readiness", &iOCaS, &mOCaS, &t56, ke, &e1P52)
+var sgEDJ = f("ReadinessChecks", &iCirl, &mCirl, &t82, kL, &egEDJ)
+var sBCYF = s(&iBCYF, &mBCYF, nil, kT, &eBCYF)
+var s1ksd = f("ReadinessCheckName", &ioC68, nil, &t76, ks, &e1ksd)
+var sxY42 = s(&ixY42, &mxY42, nil, kT, &exY42)
+var sVlES = f("ReadinessCheckArn", &irlnt, nil, &t53, ks, &eVlES)
+var sgO1o = f("ReadinessCheckName", &ivevK, nil, &t54, ks, &egO1o)
+var sNaeB = f("ResourceSet", &ivevK, nil, &t55, ks, &eNaeB)
+var saIfg = f("Tags", &ioKcR, &moKcR, &t39, kM, &eaIfg)
+var sakNO = s(&iakNO, &makNO, nil, kT, &eakNO)
+var s6l4i = f("MaxResults", &iXYwW, nil, &t77, ki, &e6l4i)
+var sDbui = f("NextToken", &ioC68, nil, &t78, ks, &eDbui)
+var sdb83 = f("ReadinessCheckName", &ioC68, nil, &t76, ks, &edb83)
+var shw5J = f("ResourceIdentifier", &ioC68, nil, &t76, ks, &ehw5J)
+var siUtg = s(&iiUtg, &miUtg, nil, kT, &eiUtg)
+var sYXc8 = f("NextToken", &ioC68, nil, &t80, ks, &eYXc8)
+var sD89s = f("Readiness", &iOCaS, &mOCaS, &t56, ke, &eD89s)
+var sT1zF = f("Rules", &iFEOr, &mFEOr, &t83, kL, &eT1zF)
+var sMXdm = s(&iMXdm, &mMXdm, nil, kT, &eMXdm)
+var sF4c3 = f("MaxResults", &iXYwW, nil, &t77, ki, &eF4c3)
+var sPxVj = f("NextToken", &ioC68, nil, &t78, ks, &ePxVj)
+var stONF = f("ReadinessCheckName", &ioC68, nil, &t76, ks, &etONF)
+var swSEA = s(&iwSEA, &mwSEA, nil, kT, &ewSEA)
+var sh0eG = f("Messages", &i2Gxb, &m2Gxb, &t70, kL, &eh0eG)
+var suNwJ = f("NextToken", &ioC68, nil, &t80, ks, &euNwJ)
+var sSYfj = f("Readiness", &iOCaS, &mOCaS, &t56, ke, &eSYfj)
+var s6QxM = f("Resources", &i58ai, &m58ai, &t69, kL, &e6QxM)
+var sWZNk = s(&iWZNk, &mWZNk, nil, kT, &eWZNk)
+var ska6V = f("RecoveryGroupName", &ioC68, nil, &t76, ks, &eka6V)
+var sUjtZ = s(&iUjtZ, &mUjtZ, nil, kT, &eUjtZ)
+var sXkmz = f("Cells", &iBfkx, &mBfkx, &t37, kL, &eXkmz)
+var sJNjb = f("RecoveryGroupArn", &irlnt, nil, &t58, ks, &eJNjb)
+var sikbW = f("RecoveryGroupName", &ivevK, nil, &t59, ks, &eikbW)
+var sV8ZT = f("Tags", &ioKcR, &moKcR, &t39, kM, &eV8ZT)
+var sR3j3 = s(&iR3j3, &mR3j3, nil, kT, &eR3j3)
+var sA4BC = f("MaxResults", &iXYwW, nil, &t77, ki, &eA4BC)
+var s8ZeB = f("NextToken", &ioC68, nil, &t78, ks, &e8ZeB)
+var s96hA = f("RecoveryGroupName", &ioC68, nil, &t76, ks, &e96hA)
+var s8haH = s(&i8haH, &m8haH, nil, kT, &e8haH)
+var sUGQq = f("NextToken", &ioC68, nil, &t80, ks, &eUGQq)
+var sZg5z = f("Readiness", &iOCaS, &mOCaS, &t56, ke, &eZg5z)
+var s848d = f("ReadinessChecks", &iCirl, &mCirl, &t82, kL, &e848d)
+var sWcWh = s(&iWcWh, &mWcWh, nil, kT, &eWcWh)
+var skATN = f("ResourceSetName", &ioC68, nil, &t76, ks, &ekATN)
+var suRhl = s(&iuRhl, &muRhl, nil, kT, &euRhl)
+var sawlv = f("ResourceSetArn", &irlnt, nil, &t66, ks, &eawlv)
+var sBaat = f("ResourceSetName", &ivevK, nil, &t67, ks, &eBaat)
+var srmXf = f("ResourceSetType", &i6uw2, nil, &t68, ks, &ermXf)
+var stqWt = f("Resources", &is3ME, &ms3ME, &t69, kL, &etqWt)
+var syXnk = f("Tags", &ioKcR, &moKcR, &t39, kM, &eyXnk)
+var sfgl8 = s(&ifgl8, &mfgl8, nil, kT, &efgl8)
+var stsLv = f("MaxResults", &iXYwW, nil, &t77, ki, &etsLv)
+var szKDS = f("NextToken", &ioC68, nil, &t78, ks, &ezKDS)
+var sUPUg = s(&iUPUg, &mUPUg, nil, kT, &eUPUg)
+var so8lF = f("Cells", &iAFYh, &mAFYh, &t37, kL, &eo8lF)
+var sN4s2 = f("NextToken", &ioC68, nil, &t80, ks, &eN4s2)
+var slV6e = s(&ilV6e, &mlV6e, nil, kT, &elV6e)
+var sY23k = f("MaxResults", &iXYwW, nil, &t77, ki, &eY23k)
+var spWR2 = f("NextToken", &ioC68, nil, &t78, ks, &epWR2)
+var sgq9a = s(&igq9a, &mgq9a, nil, kT, &egq9a)
+var sysMh = f("CrossAccountAuthorizations", &iHG4b, &mHG4b, &t84, kL, &eysMh)
+var s11It = f("NextToken", &ioC68, nil, &t80, ks, &e11It)
+var s2cZo = s(&i2cZo, &m2cZo, nil, kT, &e2cZo)
+var sZidS = f("MaxResults", &iXYwW, nil, &t77, ki, &eZidS)
+var sF8mO = f("NextToken", &ioC68, nil, &t78, ks, &eF8mO)
+var soD7S = s(&ioD7S, &moD7S, nil, kT, &eoD7S)
+var sS0lX = f("NextToken", &ioC68, nil, &t80, ks, &eS0lX)
+var sEfAf = f("ReadinessChecks", &iDgil, &mDgil, &t82, kL, &eEfAf)
+var s4aW1 = s(&i4aW1, &m4aW1, nil, kT, &e4aW1)
+var suE2t = f("MaxResults", &iXYwW, nil, &t77, ki, &euE2t)
+var sKZ2E = f("NextToken", &ioC68, nil, &t78, ks, &eKZ2E)
+var smuhg = s(&imuhg, &mmuhg, nil, kT, &emuhg)
+var sp1bg = f("NextToken", &ioC68, nil, &t80, ks, &ep1bg)
+var s8p2c = f("RecoveryGroups", &iMolo, &mMolo, &t85, kL, &e8p2c)
+var sIcU7 = s(&iIcU7, &mIcU7, nil, kT, &eIcU7)
+var sRSYE = f("MaxResults", &iXYwW, nil, &t77, ki, &eRSYE)
+var sQiro = f("NextToken", &ioC68, nil, &t78, ks, &eQiro)
+var sYUIQ = s(&iYUIQ, &mYUIQ, nil, kT, &eYUIQ)
+var sTxLE = f("NextToken", &ioC68, nil, &t80, ks, &eTxLE)
+var sGtbs = f("ResourceSets", &iS7vQ, &mS7vQ, &t86, kL, &eGtbs)
+var sn7j3 = s(&in7j3, &mn7j3, nil, kT, &en7j3)
+var sPMfq = f("MaxResults", &iXYwW, nil, &t77, ki, &ePMfq)
+var sAbTY = f("NextToken", &ioC68, nil, &t78, ks, &eAbTY)
+var sIXC3 = f("ResourceType", &ioC68, nil, &t87, ks, &eIXC3)
+var sAQpE = s(&iAQpE, &mAQpE, nil, kT, &eAQpE)
+var s0HMa = f("NextToken", &ioC68, nil, &t80, ks, &e0HMa)
+var sPWBm = f("Rules", &ikgiN, &mkgiN, &t83, kL, &ePWBm)
+var sJ807 = s(&iJ807, &mJ807, nil, kT, &eJ807)
+var s3Mvh = f("ResourceArn", &ioC68, nil, &t76, ks, &e3Mvh)
+var sKiNH = s(&iKiNH, &mKiNH, nil, kT, &eKiNH)
+var sLBav = f("Tags", &ioKcR, &moKcR, &t39, kM, &eLBav)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ioC68, nil, &t76, ks, &eRXzc)
+var seLaW = f("Tags", &ioKcR, &moKcR, &t39, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ioC68, nil, &t76, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iBfkx, &mBfkx, &t88, kL, &eK3Vp)
+var sNzi8 = s(&iNzi8, &mNzi8, nil, kT, &eNzi8)
+var snOFc = f("CellName", &ioC68, nil, &t76, ks, &enOFc)
+var sZjNT = f("Cells", &iBfkx, &mBfkx, &t37, kL, &eZjNT)
+var slS2W = s(&ilS2W, &mlS2W, nil, kT, &elS2W)
+var sDB9C = f("CellArn", &irlnt, nil, &t35, ks, &eDB9C)
+var s4aJG = f("CellName", &ivevK, nil, &t36, ks, &e4aJG)
+var sRZYS = f("Cells", &iBfkx, &mBfkx, &t37, kL, &eRZYS)
+var s6ZP4 = f("ParentReadinessScopes", &iBfkx, &mBfkx, &t38, kL, &e6ZP4)
+var sDc3G = f("Tags", &ioKcR, &moKcR, &t39, kM, &eDc3G)
+var siox4 = s(&iiox4, &miox4, nil, kT, &eiox4)
+var sbvEZ = f("ReadinessCheckName", &ioC68, nil, &t76, ks, &ebvEZ)
+var s4deu = f("ResourceSetName", &ioC68, nil, &t67, ks, &e4deu)
+var s1eKQ = s(&i1eKQ, &m1eKQ, nil, kT, &e1eKQ)
+var sOLjr = f("ReadinessCheckArn", &irlnt, nil, &t53, ks, &eOLjr)
+var ssEQM = f("ReadinessCheckName", &ivevK, nil, &t54, ks, &esEQM)
+var sufFV = f("ResourceSet", &ivevK, nil, &t55, ks, &eufFV)
+var szbgs = f("Tags", &ioKcR, &moKcR, &t39, kM, &ezbgs)
+var sLXxT = s(&iLXxT, &mLXxT, nil, kT, &eLXxT)
+var sns9f = f("Cells", &iBfkx, &mBfkx, &t37, kL, &ens9f)
+var ssEkV = f("RecoveryGroupName", &ioC68, nil, &t76, ks, &esEkV)
+var sYuL1 = s(&iYuL1, &mYuL1, nil, kT, &eYuL1)
+var sxFS5 = f("Cells", &iBfkx, &mBfkx, &t37, kL, &exFS5)
+var sEt96 = f("RecoveryGroupArn", &irlnt, nil, &t58, ks, &eEt96)
+var sfUIi = f("RecoveryGroupName", &ivevK, nil, &t59, ks, &efUIi)
+var sCOcB = f("Tags", &ioKcR, &moKcR, &t39, kM, &eCOcB)
+var slRLw = s(&ilRLw, &mlRLw, nil, kT, &elRLw)
+var sjy9C = f("ResourceSetName", &ioC68, nil, &t76, ks, &ejy9C)
+var sPEmn = f("ResourceSetType", &i6uw2, nil, &t68, ks, &ePEmn)
+var svmCr = f("Resources", &is3ME, &ms3ME, &t69, kL, &evmCr)
+var sgnYN = s(&ignYN, &mgnYN, nil, kT, &egnYN)
+var sfY4N = f("ResourceSetArn", &irlnt, nil, &t66, ks, &efY4N)
+var s6FF2 = f("ResourceSetName", &ivevK, nil, &t67, ks, &e6FF2)
+var sAHGz = f("ResourceSetType", &i6uw2, nil, &t68, ks, &eAHGz)
+var sBLOb = f("Resources", &is3ME, &ms3ME, &t69, kL, &eBLOb)
+var svVrZ = f("Tags", &ioKcR, &moKcR, &t39, kM, &evVrZ)
+
+var CreateCell = &sQLbb
+
+var CreateCrossAccountAuthorization = &syuNc
+
+var CreateReadinessCheck = &sLa8g
+
+var CreateRecoveryGroup = &sn1kW
+
+var CreateResourceSet = &skISK
+
+var DeleteCell = &ss3BB
+
+var DeleteCrossAccountAuthorization = &sPQxO
+
+var DeleteReadinessCheck = &swVDZ
+
+var DeleteRecoveryGroup = &sMghJ
+
+var DeleteResourceSet = &sM64b
+
+var GetArchitectureRecommendations = &syRO5
+
+var GetCell = &sgwgq
+
+var GetCellReadinessSummary = &s0DMq
+
+var GetReadinessCheck = &sS7Ie
+
+var GetReadinessCheckResourceStatus = &sosAp
+
+var GetReadinessCheckStatus = &sMyXm
+
+var GetRecoveryGroup = &sFZJI
+
+var GetRecoveryGroupReadinessSummary = &stpSg
+
+var GetResourceSet = &sV7bL
+
+var ListCells = &shGOx
+
+var ListCrossAccountAuthorizations = &sxCVN
+
+var ListReadinessChecks = &s5aUp
+
+var ListRecoveryGroups = &stkvL
+
+var ListResourceSets = &shPxO
+
+var ListRules = &sFPIb
+
+var ListTagsForResources = &sZwgH
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateCell = &sWqjz
+
+var UpdateReadinessCheck = &sY4Iy
+
+var UpdateRecoveryGroup = &sOXCV
+
+var UpdateResourceSet = &s5rAz
+
+var _Route53RecoveryReadiness = &sR8p3
+
+var ___listOf__string = &sBfkx
+var ___listOf__string_member = &s9UHn
+
+var ___listOfCellOutput = &sAFYh
+var ___listOfCellOutput_member = &sbtda
+
+var ___listOfCrossAccountAuthorization = &sHG4b
+var ___listOfCrossAccountAuthorization_member = &s4Goj
+
+var ___listOfListRulesOutput = &skgiN
+var ___listOfListRulesOutput_member = &sCelY
+
+var ___listOfMessage = &s2Gxb
+var ___listOfMessage_member = &sWvgC
+
+var ___listOfReadinessCheckOutput = &sDgil
+var ___listOfReadinessCheckOutput_member = &sQ9YE
+
+var ___listOfReadinessCheckSummary = &sCirl
+var ___listOfReadinessCheckSummary_member = &soIYR
+
+var ___listOfRecommendation = &sUXsL
+var ___listOfRecommendation_member = &sjcbh
+
+var ___listOfRecoveryGroupOutput = &sMolo
+var ___listOfRecoveryGroupOutput_member = &s5H5v
+
+var ___listOfResource = &ss3ME
+var ___listOfResource_member = &sOC5h
+
+var ___listOfResourceResult = &s58ai
+var ___listOfResourceResult_member = &s006g
+
+var ___listOfResourceSetOutput = &sS7vQ
+var ___listOfResourceSetOutput_member = &sws9I
+
+var ___listOfRuleResult = &sFEOr
+var ___listOfRuleResult_member = &shk75
+
+var ___string = &soC68
+
+var ___stringMax256 = &srlnt
+
+var ___stringMax64 = &s7MdK
+
+var ___stringMax64PatternAAZAZ09Z = &svevK
+
+var ___stringPatternAWSAZaZ09AZaZ09 = &s6uw2
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var CellOutput = &se0IT
+var CellOutput_CellArn = &s5ySy
+var CellOutput_CellName = &sBa0c
+var CellOutput_Cells = &shbji
+var CellOutput_ParentReadinessScopes = &seQH3
+var CellOutput_Tags = &sdOLJ
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _CrossAccountAuthorization = &sZj5j
+
+var DNSTargetResource = &s7R5V
+var DNSTargetResource_DomainName = &sdQ7Z
+var DNSTargetResource_HostedZoneArn = &sOqTi
+var DNSTargetResource_RecordSetId = &szcCl
+var DNSTargetResource_RecordType = &s2R1q
+var DNSTargetResource_TargetResource = &sqVoL
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _LastAuditTimestamp = &skgsV
+
+var ListRulesOutput = &sgufS
+var ListRulesOutput_ResourceType = &sJtQu
+var ListRulesOutput_RuleDescription = &sucE9
+var ListRulesOutput_RuleId = &sxJ0I
+
+var _MaxResults = &sXYwW
+
+var Message = &s5Cct
+var Message_MessageText = &sA4LO
+
+var NLBResource = &sYKN8
+var NLBResource_Arn = &stz0X
+
+var R53ResourceRecord = &shHRY
+var R53ResourceRecord_DomainName = &syN8z
+var R53ResourceRecord_RecordSetId = &sGUrz
+
+var Readiness = &sOCaS
+var Readiness_READY = &siaRD
+var Readiness_NOT_READY = &sdqdT
+var Readiness_UNKNOWN = &sndhx
+var Readiness_NOT_AUTHORIZED = &smaxc
+
+var ReadinessCheckOutput = &sisa0
+var ReadinessCheckOutput_ReadinessCheckArn = &seHyJ
+var ReadinessCheckOutput_ReadinessCheckName = &sh4Ci
+var ReadinessCheckOutput_ResourceSet = &s35A5
+var ReadinessCheckOutput_Tags = &slc8l
+
+var ReadinessCheckSummary = &sv3F7
+var ReadinessCheckSummary_Readiness = &sawpu
+var ReadinessCheckSummary_ReadinessCheckName = &sbP9R
+
+var _ReadinessCheckTimestamp = &sja61
+
+var Recommendation = &sQRQl
+var Recommendation_RecommendationText = &sutvt
+
+var RecoveryGroupOutput = &sCDZB
+var RecoveryGroupOutput_Cells = &sWaJK
+var RecoveryGroupOutput_RecoveryGroupArn = &sfkZm
+var RecoveryGroupOutput_RecoveryGroupName = &sbMFb
+var RecoveryGroupOutput_Tags = &shfwR
+
+var Resource = &sUqyo
+var Resource_ComponentId = &suFOu
+var Resource_DnsTargetResource = &sSDSA
+var Resource_ReadinessScopes = &srMeH
+var Resource_ResourceArn = &svthn
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var ResourceResult = &s3mTI
+var ResourceResult_ComponentId = &sQVtl
+var ResourceResult_LastCheckedTimestamp = &sxzm8
+var ResourceResult_Readiness = &sSUe5
+var ResourceResult_ResourceArn = &sjEt0
+
+var ResourceSetOutput = &skq6j
+var ResourceSetOutput_ResourceSetArn = &sSmnk
+var ResourceSetOutput_ResourceSetName = &sCTrz
+var ResourceSetOutput_ResourceSetType = &s1pEL
+var ResourceSetOutput_Resources = &s17XO
+var ResourceSetOutput_Tags = &seoTG
+
+var RuleResult = &sbWpU
+var RuleResult_LastCheckedTimestamp = &s8pug
+var RuleResult_Messages = &smvR8
+var RuleResult_Readiness = &sbfp4
+var RuleResult_RuleId = &sHjwL
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var TargetResource = &sL0aP
+var TargetResource_NLBResource = &ssrHo
+var TargetResource_R53Resource = &s59Ne
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var CreateCellRequest = &senJW
+var CreateCellRequest_CellName = &sBpVK
+var CreateCellRequest_Cells = &sWR68
+var CreateCellRequest_Tags = &szM5i
+
+var CreateCellResponse = &sPNif
+var CreateCellResponse_CellArn = &sqvuy
+var CreateCellResponse_CellName = &sduP6
+var CreateCellResponse_Cells = &sATb5
+var CreateCellResponse_ParentReadinessScopes = &sqx2w
+var CreateCellResponse_Tags = &sejoc
+
+var CreateCrossAccountAuthorizationRequest = &s6VUS
+var CreateCrossAccountAuthorizationRequest_CrossAccountAuthorization = &s3t5g
+
+var CreateCrossAccountAuthorizationResponse = &su3n1
+var CreateCrossAccountAuthorizationResponse_CrossAccountAuthorization = &s4MSG
+
+var CreateReadinessCheckRequest = &s34CJ
+var CreateReadinessCheckRequest_ReadinessCheckName = &skaVB
+var CreateReadinessCheckRequest_ResourceSetName = &sPlx0
+var CreateReadinessCheckRequest_Tags = &sRciq
+
+var CreateReadinessCheckResponse = &sNfzZ
+var CreateReadinessCheckResponse_ReadinessCheckArn = &sliag
+var CreateReadinessCheckResponse_ReadinessCheckName = &sIJoi
+var CreateReadinessCheckResponse_ResourceSet = &seAnC
+var CreateReadinessCheckResponse_Tags = &sKCRh
+
+var CreateRecoveryGroupRequest = &s39mq
+var CreateRecoveryGroupRequest_Cells = &s9jDd
+var CreateRecoveryGroupRequest_RecoveryGroupName = &sWdNf
+var CreateRecoveryGroupRequest_Tags = &sVZtr
+
+var CreateRecoveryGroupResponse = &sIe9p
+var CreateRecoveryGroupResponse_Cells = &sE2lC
+var CreateRecoveryGroupResponse_RecoveryGroupArn = &svuP5
+var CreateRecoveryGroupResponse_RecoveryGroupName = &s1suy
+var CreateRecoveryGroupResponse_Tags = &sRPSz
+
+var CreateResourceSetRequest = &sBW3E
+var CreateResourceSetRequest_ResourceSetName = &s4Xy2
+var CreateResourceSetRequest_ResourceSetType = &sD1mg
+var CreateResourceSetRequest_Resources = &sYTBe
+var CreateResourceSetRequest_Tags = &sXPWV
+
+var CreateResourceSetResponse = &sGu0Z
+var CreateResourceSetResponse_ResourceSetArn = &s89g2
+var CreateResourceSetResponse_ResourceSetName = &sZ0vv
+var CreateResourceSetResponse_ResourceSetType = &sUiS1
+var CreateResourceSetResponse_Resources = &smZtc
+var CreateResourceSetResponse_Tags = &sq8I8
+
+var DeleteCellRequest = &s9Uaw
+var DeleteCellRequest_CellName = &sm0PH
+
+var DeleteCrossAccountAuthorizationRequest = &s8uBD
+var DeleteCrossAccountAuthorizationRequest_CrossAccountAuthorization = &sfZpm
+
+var DeleteCrossAccountAuthorizationResponse = &sjdcA
+
+var DeleteReadinessCheckRequest = &s59ia
+var DeleteReadinessCheckRequest_ReadinessCheckName = &sJcCm
+
+var DeleteRecoveryGroupRequest = &s2vQC
+var DeleteRecoveryGroupRequest_RecoveryGroupName = &spOJZ
+
+var DeleteResourceSetRequest = &sB8K9
+var DeleteResourceSetRequest_ResourceSetName = &s2XWm
+
+var GetArchitectureRecommendationsRequest = &sWO8F
+var GetArchitectureRecommendationsRequest_MaxResults = &sJWyx
+var GetArchitectureRecommendationsRequest_NextToken = &sYGEg
+var GetArchitectureRecommendationsRequest_RecoveryGroupName = &sXC3g
+
+var GetArchitectureRecommendationsResponse = &srN1n
+var GetArchitectureRecommendationsResponse_LastAuditTimestamp = &szxMT
+var GetArchitectureRecommendationsResponse_NextToken = &seYZH
+var GetArchitectureRecommendationsResponse_Recommendations = &sdy0k
+
+var GetCellRequest = &sg83M
+var GetCellRequest_CellName = &sW7hW
+
+var GetCellResponse = &sE8X6
+var GetCellResponse_CellArn = &sJ3jw
+var GetCellResponse_CellName = &syBC5
+var GetCellResponse_Cells = &sFF67
+var GetCellResponse_ParentReadinessScopes = &sCR7V
+var GetCellResponse_Tags = &sirYS
+
+var GetCellReadinessSummaryRequest = &soqx8
+var GetCellReadinessSummaryRequest_CellName = &sYVE9
+var GetCellReadinessSummaryRequest_MaxResults = &shIQ7
+var GetCellReadinessSummaryRequest_NextToken = &sKkFL
+
+var GetCellReadinessSummaryResponse = &s5UxQ
+var GetCellReadinessSummaryResponse_NextToken = &sxGD4
+var GetCellReadinessSummaryResponse_Readiness = &s1P52
+var GetCellReadinessSummaryResponse_ReadinessChecks = &sgEDJ
+
+var GetReadinessCheckRequest = &sBCYF
+var GetReadinessCheckRequest_ReadinessCheckName = &s1ksd
+
+var GetReadinessCheckResponse = &sxY42
+var GetReadinessCheckResponse_ReadinessCheckArn = &sVlES
+var GetReadinessCheckResponse_ReadinessCheckName = &sgO1o
+var GetReadinessCheckResponse_ResourceSet = &sNaeB
+var GetReadinessCheckResponse_Tags = &saIfg
+
+var GetReadinessCheckResourceStatusRequest = &sakNO
+var GetReadinessCheckResourceStatusRequest_MaxResults = &s6l4i
+var GetReadinessCheckResourceStatusRequest_NextToken = &sDbui
+var GetReadinessCheckResourceStatusRequest_ReadinessCheckName = &sdb83
+var GetReadinessCheckResourceStatusRequest_ResourceIdentifier = &shw5J
+
+var GetReadinessCheckResourceStatusResponse = &siUtg
+var GetReadinessCheckResourceStatusResponse_NextToken = &sYXc8
+var GetReadinessCheckResourceStatusResponse_Readiness = &sD89s
+var GetReadinessCheckResourceStatusResponse_Rules = &sT1zF
+
+var GetReadinessCheckStatusRequest = &sMXdm
+var GetReadinessCheckStatusRequest_MaxResults = &sF4c3
+var GetReadinessCheckStatusRequest_NextToken = &sPxVj
+var GetReadinessCheckStatusRequest_ReadinessCheckName = &stONF
+
+var GetReadinessCheckStatusResponse = &swSEA
+var GetReadinessCheckStatusResponse_Messages = &sh0eG
+var GetReadinessCheckStatusResponse_NextToken = &suNwJ
+var GetReadinessCheckStatusResponse_Readiness = &sSYfj
+var GetReadinessCheckStatusResponse_Resources = &s6QxM
+
+var GetRecoveryGroupRequest = &sWZNk
+var GetRecoveryGroupRequest_RecoveryGroupName = &ska6V
+
+var GetRecoveryGroupResponse = &sUjtZ
+var GetRecoveryGroupResponse_Cells = &sXkmz
+var GetRecoveryGroupResponse_RecoveryGroupArn = &sJNjb
+var GetRecoveryGroupResponse_RecoveryGroupName = &sikbW
+var GetRecoveryGroupResponse_Tags = &sV8ZT
+
+var GetRecoveryGroupReadinessSummaryRequest = &sR3j3
+var GetRecoveryGroupReadinessSummaryRequest_MaxResults = &sA4BC
+var GetRecoveryGroupReadinessSummaryRequest_NextToken = &s8ZeB
+var GetRecoveryGroupReadinessSummaryRequest_RecoveryGroupName = &s96hA
+
+var GetRecoveryGroupReadinessSummaryResponse = &s8haH
+var GetRecoveryGroupReadinessSummaryResponse_NextToken = &sUGQq
+var GetRecoveryGroupReadinessSummaryResponse_Readiness = &sZg5z
+var GetRecoveryGroupReadinessSummaryResponse_ReadinessChecks = &s848d
+
+var GetResourceSetRequest = &sWcWh
+var GetResourceSetRequest_ResourceSetName = &skATN
+
+var GetResourceSetResponse = &suRhl
+var GetResourceSetResponse_ResourceSetArn = &sawlv
+var GetResourceSetResponse_ResourceSetName = &sBaat
+var GetResourceSetResponse_ResourceSetType = &srmXf
+var GetResourceSetResponse_Resources = &stqWt
+var GetResourceSetResponse_Tags = &syXnk
+
+var ListCellsRequest = &sfgl8
+var ListCellsRequest_MaxResults = &stsLv
+var ListCellsRequest_NextToken = &szKDS
+
+var ListCellsResponse = &sUPUg
+var ListCellsResponse_Cells = &so8lF
+var ListCellsResponse_NextToken = &sN4s2
+
+var ListCrossAccountAuthorizationsRequest = &slV6e
+var ListCrossAccountAuthorizationsRequest_MaxResults = &sY23k
+var ListCrossAccountAuthorizationsRequest_NextToken = &spWR2
+
+var ListCrossAccountAuthorizationsResponse = &sgq9a
+var ListCrossAccountAuthorizationsResponse_CrossAccountAuthorizations = &sysMh
+var ListCrossAccountAuthorizationsResponse_NextToken = &s11It
+
+var ListReadinessChecksRequest = &s2cZo
+var ListReadinessChecksRequest_MaxResults = &sZidS
+var ListReadinessChecksRequest_NextToken = &sF8mO
+
+var ListReadinessChecksResponse = &soD7S
+var ListReadinessChecksResponse_NextToken = &sS0lX
+var ListReadinessChecksResponse_ReadinessChecks = &sEfAf
+
+var ListRecoveryGroupsRequest = &s4aW1
+var ListRecoveryGroupsRequest_MaxResults = &suE2t
+var ListRecoveryGroupsRequest_NextToken = &sKZ2E
+
+var ListRecoveryGroupsResponse = &smuhg
+var ListRecoveryGroupsResponse_NextToken = &sp1bg
+var ListRecoveryGroupsResponse_RecoveryGroups = &s8p2c
+
+var ListResourceSetsRequest = &sIcU7
+var ListResourceSetsRequest_MaxResults = &sRSYE
+var ListResourceSetsRequest_NextToken = &sQiro
+
+var ListResourceSetsResponse = &sYUIQ
+var ListResourceSetsResponse_NextToken = &sTxLE
+var ListResourceSetsResponse_ResourceSets = &sGtbs
+
+var ListRulesRequest = &sn7j3
+var ListRulesRequest_MaxResults = &sPMfq
+var ListRulesRequest_NextToken = &sAbTY
+var ListRulesRequest_ResourceType = &sIXC3
+
+var ListRulesResponse = &sAQpE
+var ListRulesResponse_NextToken = &s0HMa
+var ListRulesResponse_Rules = &sPWBm
+
+var ListTagsForResourcesRequest = &sJ807
+var ListTagsForResourcesRequest_ResourceArn = &s3Mvh
+
+var ListTagsForResourcesResponse = &sKiNH
+var ListTagsForResourcesResponse_Tags = &sLBav
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateCellRequest = &sNzi8
+var UpdateCellRequest_CellName = &snOFc
+var UpdateCellRequest_Cells = &sZjNT
+
+var UpdateCellResponse = &slS2W
+var UpdateCellResponse_CellArn = &sDB9C
+var UpdateCellResponse_CellName = &s4aJG
+var UpdateCellResponse_Cells = &sRZYS
+var UpdateCellResponse_ParentReadinessScopes = &s6ZP4
+var UpdateCellResponse_Tags = &sDc3G
+
+var UpdateReadinessCheckRequest = &siox4
+var UpdateReadinessCheckRequest_ReadinessCheckName = &sbvEZ
+var UpdateReadinessCheckRequest_ResourceSetName = &s4deu
+
+var UpdateReadinessCheckResponse = &s1eKQ
+var UpdateReadinessCheckResponse_ReadinessCheckArn = &sOLjr
+var UpdateReadinessCheckResponse_ReadinessCheckName = &ssEQM
+var UpdateReadinessCheckResponse_ResourceSet = &sufFV
+var UpdateReadinessCheckResponse_Tags = &szbgs
+
+var UpdateRecoveryGroupRequest = &sLXxT
+var UpdateRecoveryGroupRequest_Cells = &sns9f
+var UpdateRecoveryGroupRequest_RecoveryGroupName = &ssEkV
+
+var UpdateRecoveryGroupResponse = &sYuL1
+var UpdateRecoveryGroupResponse_Cells = &sxFS5
+var UpdateRecoveryGroupResponse_RecoveryGroupArn = &sEt96
+var UpdateRecoveryGroupResponse_RecoveryGroupName = &sfUIi
+var UpdateRecoveryGroupResponse_Tags = &sCOcB
+
+var UpdateResourceSetRequest = &slRLw
+var UpdateResourceSetRequest_ResourceSetName = &sjy9C
+var UpdateResourceSetRequest_ResourceSetType = &sPEmn
+var UpdateResourceSetRequest_Resources = &svmCr
+
+var UpdateResourceSetResponse = &sgnYN
+var UpdateResourceSetResponse_ResourceSetArn = &sfY4N
+var UpdateResourceSetResponse_ResourceSetName = &s6FF2
+var UpdateResourceSetResponse_ResourceSetType = &sAHGz
+var UpdateResourceSetResponse_Resources = &sBLOb
+var UpdateResourceSetResponse_Tags = &svVrZ
+
+var Route53RecoveryReadiness = &smithy.ServiceSchema{Schema: &sR8p3, Version: "2019-12-02"}

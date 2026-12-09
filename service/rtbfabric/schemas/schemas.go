@@ -7,3801 +7,3159 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAcceptLink                                                    smithy.SchemaExtensions
-	eAssociateCertificate                                          smithy.SchemaExtensions
-	eCreateInboundExternalLink                                     smithy.SchemaExtensions
-	eCreateLink                                                    smithy.SchemaExtensions
-	eCreateLinkRoutingRule                                         smithy.SchemaExtensions
-	eCreateOutboundExternalLink                                    smithy.SchemaExtensions
-	eCreateRequesterGateway                                        smithy.SchemaExtensions
-	eCreateResponderGateway                                        smithy.SchemaExtensions
-	eDeleteInboundExternalLink                                     smithy.SchemaExtensions
-	eDeleteLink                                                    smithy.SchemaExtensions
-	eDeleteLinkRoutingRule                                         smithy.SchemaExtensions
-	eDeleteOutboundExternalLink                                    smithy.SchemaExtensions
-	eDeleteRequesterGateway                                        smithy.SchemaExtensions
-	eDeleteResponderGateway                                        smithy.SchemaExtensions
-	eDisassociateCertificate                                       smithy.SchemaExtensions
-	eGetAvailableModule                                            smithy.SchemaExtensions
-	eGetAvailableModuleVersion                                     smithy.SchemaExtensions
-	eGetCertificateAssociation                                     smithy.SchemaExtensions
-	eGetInboundExternalLink                                        smithy.SchemaExtensions
-	eGetLink                                                       smithy.SchemaExtensions
-	eGetLinkRoutingRule                                            smithy.SchemaExtensions
-	eGetOutboundExternalLink                                       smithy.SchemaExtensions
-	eGetRequesterGateway                                           smithy.SchemaExtensions
-	eGetResponderGateway                                           smithy.SchemaExtensions
-	eGetUpdate                                                     smithy.SchemaExtensions
-	eListAvailableModules                                          smithy.SchemaExtensions
-	eListAvailableModuleVersions                                   smithy.SchemaExtensions
-	eListCertificateAssociations                                   smithy.SchemaExtensions
-	eListLinkRoutingRules                                          smithy.SchemaExtensions
-	eListLinks                                                     smithy.SchemaExtensions
-	eListRequesterGateways                                         smithy.SchemaExtensions
-	eListResponderGateways                                         smithy.SchemaExtensions
-	eListTagsForResource                                           smithy.SchemaExtensions
-	eListUpdates                                                   smithy.SchemaExtensions
-	ePutLinkFlows                                                  smithy.SchemaExtensions
-	eRejectLink                                                    smithy.SchemaExtensions
-	eTagResource                                                   smithy.SchemaExtensions
-	eUntagResource                                                 smithy.SchemaExtensions
-	eUpdateLink                                                    smithy.SchemaExtensions
-	eUpdateLinkModuleFlow                                          smithy.SchemaExtensions
-	eUpdateLinkRoutingRule                                         smithy.SchemaExtensions
-	eUpdateRequesterGateway                                        smithy.SchemaExtensions
-	eUpdateResponderGateway                                        smithy.SchemaExtensions
-	e_RTBFabric                                                    smithy.SchemaExtensions
-	eAccessDeniedException                                         smithy.SchemaExtensions
-	eAccessDeniedException_message                                 smithy.SchemaExtensions
-	e_AcmCertificateArn                                            smithy.SchemaExtensions
-	eAction                                                        smithy.SchemaExtensions
-	eAction_noBid                                                  smithy.SchemaExtensions
-	eAction_headerTag                                              smithy.SchemaExtensions
-	e_ActivationPercentage                                         smithy.SchemaExtensions
-	e_AutoScalingGroupName                                         smithy.SchemaExtensions
-	e_AutoScalingGroupNameList                                     smithy.SchemaExtensions
-	e_AutoScalingGroupNameList_member                              smithy.SchemaExtensions
-	eAutoScalingGroupsConfiguration                                smithy.SchemaExtensions
-	eAutoScalingGroupsConfiguration_autoScalingGroupNames          smithy.SchemaExtensions
-	eAutoScalingGroupsConfiguration_roleArn                        smithy.SchemaExtensions
-	eAutoScalingGroupsConfiguration_healthCheckConfig              smithy.SchemaExtensions
-	eAvailableModuleSummary                                        smithy.SchemaExtensions
-	eAvailableModuleSummary_moduleId                               smithy.SchemaExtensions
-	eAvailableModuleSummary_moduleArn                              smithy.SchemaExtensions
-	eAvailableModuleSummary_moduleName                             smithy.SchemaExtensions
-	eAvailableModuleSummary_subscriptionType                       smithy.SchemaExtensions
-	eAvailableModuleSummary_subscriptionStatus                     smithy.SchemaExtensions
-	eAvailableModuleSummary_marketplaceProductId                   smithy.SchemaExtensions
-	e_AvailableModuleSummaryList                                   smithy.SchemaExtensions
-	e_AvailableModuleSummaryList_member                            smithy.SchemaExtensions
-	eAvailableModuleVersionSummary                                 smithy.SchemaExtensions
-	eAvailableModuleVersionSummary_version                         smithy.SchemaExtensions
-	eAvailableModuleVersionSummary_moduleVersionArn                smithy.SchemaExtensions
-	eAvailableModuleVersionSummary_status                          smithy.SchemaExtensions
-	eAvailableModuleVersionSummary_createdAt                       smithy.SchemaExtensions
-	e_AvailableModuleVersionSummaryList                            smithy.SchemaExtensions
-	e_AvailableModuleVersionSummaryList_member                     smithy.SchemaExtensions
-	e_AwsResourceId                                                smithy.SchemaExtensions
-	e_AwsResourceIdList                                            smithy.SchemaExtensions
-	e_AwsResourceIdList_member                                     smithy.SchemaExtensions
-	e_Base64EncodedCertificateChain                                smithy.SchemaExtensions
-	eCertificateAssociationStatus                                  smithy.SchemaExtensions
-	eCertificateAssociationStatus_PENDING_ASSOCIATION              smithy.SchemaExtensions
-	eCertificateAssociationStatus_ASSOCIATED                       smithy.SchemaExtensions
-	eCertificateAssociationStatus_PENDING_DISASSOCIATION           smithy.SchemaExtensions
-	eCertificateAssociationStatus_DISASSOCIATED                    smithy.SchemaExtensions
-	eCertificateAssociationStatus_FAILED                           smithy.SchemaExtensions
-	eCertificateAssociationSummary                                 smithy.SchemaExtensions
-	eCertificateAssociationSummary_acmCertificateArn               smithy.SchemaExtensions
-	eCertificateAssociationSummary_status                          smithy.SchemaExtensions
-	eCertificateAssociationSummary_associatedAt                    smithy.SchemaExtensions
-	eCertificateAssociationSummary_updatedAt                       smithy.SchemaExtensions
-	e_CertificateAssociationSummaryList                            smithy.SchemaExtensions
-	e_CertificateAssociationSummaryList_member                     smithy.SchemaExtensions
-	e_CertificateAuthorityCertificates                             smithy.SchemaExtensions
-	e_CertificateAuthorityCertificates_member                      smithy.SchemaExtensions
-	eClientRoutingPolicy                                           smithy.SchemaExtensions
-	eClientRoutingPolicy_AVAILABILITY_ZONE_AFFINITY                smithy.SchemaExtensions
-	eClientRoutingPolicy_ANY_AVAILABILITY_ZONE                     smithy.SchemaExtensions
-	e_ClientToken                                                  smithy.SchemaExtensions
-	eConfigurableAction                                            smithy.SchemaExtensions
-	eConfigurableAction_FILTER                                     smithy.SchemaExtensions
-	eConfigurableAction_ENRICH_REQUEST_EXT                         smithy.SchemaExtensions
-	eConfigurableAction_ENRICH_REQUEST_HEADERS                     smithy.SchemaExtensions
-	eConfigurableAction_OBSERVE                                    smithy.SchemaExtensions
-	e_ConfigurableActionList                                       smithy.SchemaExtensions
-	e_ConfigurableActionList_member                                smithy.SchemaExtensions
-	e_ConfigurationSchema                                          smithy.SchemaExtensions
-	e_ConfigurationValues                                          smithy.SchemaExtensions
-	eConflictException                                             smithy.SchemaExtensions
-	eConflictException_message                                     smithy.SchemaExtensions
-	eConnectivityType                                              smithy.SchemaExtensions
-	eConnectivityType_DEFAULT                                      smithy.SchemaExtensions
-	eConnectivityType_PUBLIC_INGRESS                               smithy.SchemaExtensions
-	eConnectivityType_PUBLIC_EGRESS                                smithy.SchemaExtensions
-	eConnectivityType_EXTERNAL_INBOUND                             smithy.SchemaExtensions
-	e_CustomerProvidedId                                           smithy.SchemaExtensions
-	e_DomainName                                                   smithy.SchemaExtensions
-	eEksEndpointsConfiguration                                     smithy.SchemaExtensions
-	eEksEndpointsConfiguration_endpointsResourceName               smithy.SchemaExtensions
-	eEksEndpointsConfiguration_endpointsResourceNamespace          smithy.SchemaExtensions
-	eEksEndpointsConfiguration_clusterApiServerEndpointUri         smithy.SchemaExtensions
-	eEksEndpointsConfiguration_clusterApiServerCaCertificateChain  smithy.SchemaExtensions
-	eEksEndpointsConfiguration_clusterName                         smithy.SchemaExtensions
-	eEksEndpointsConfiguration_roleArn                             smithy.SchemaExtensions
-	eErrorCode                                                     smithy.SchemaExtensions
-	eErrorCode_VPC_NOT_FOUND                                       smithy.SchemaExtensions
-	eErrorCode_EC2_SUBNET_NOT_FOUND                                smithy.SchemaExtensions
-	eErrorCode_EC2_SECURITY_GROUP_NOT_FOUND                        smithy.SchemaExtensions
-	eErrorCode_EC2_SUBNET_IP_EXHAUSTION                            smithy.SchemaExtensions
-	eErrorCode_IAM_ASSUME_ROLE_ACCESS_DENIED                       smithy.SchemaExtensions
-	eErrorCode_INTERNAL_ERROR                                      smithy.SchemaExtensions
-	eErrorDetail                                                   smithy.SchemaExtensions
-	eErrorDetail_code                                              smithy.SchemaExtensions
-	eErrorDetail_message                                           smithy.SchemaExtensions
-	eErrorDetail_resourceIds                                       smithy.SchemaExtensions
-	e_ErrorDetails                                                 smithy.SchemaExtensions
-	e_ErrorDetails_member                                          smithy.SchemaExtensions
-	eFailureMode                                                   smithy.SchemaExtensions
-	eFailureMode_OPEN                                              smithy.SchemaExtensions
-	eFailureMode_CLOSED                                            smithy.SchemaExtensions
-	eFilter                                                        smithy.SchemaExtensions
-	eFilter_criteria                                               smithy.SchemaExtensions
-	e_FilterConfiguration                                          smithy.SchemaExtensions
-	e_FilterConfiguration_member                                   smithy.SchemaExtensions
-	e_FilterCriteria                                               smithy.SchemaExtensions
-	e_FilterCriteria_member                                        smithy.SchemaExtensions
-	eFilterCriterion                                               smithy.SchemaExtensions
-	eFilterCriterion_path                                          smithy.SchemaExtensions
-	eFilterCriterion_values                                        smithy.SchemaExtensions
-	eFilterType                                                    smithy.SchemaExtensions
-	eFilterType_INCLUDE                                            smithy.SchemaExtensions
-	eFilterType_EXCLUDE                                            smithy.SchemaExtensions
-	eFlow                                                          smithy.SchemaExtensions
-	eFlow_name                                                     smithy.SchemaExtensions
-	eFlow_pipeline                                                 smithy.SchemaExtensions
-	e_FlowList                                                     smithy.SchemaExtensions
-	e_FlowList_member                                              smithy.SchemaExtensions
-	eFlowModule                                                    smithy.SchemaExtensions
-	eFlowModule_name                                               smithy.SchemaExtensions
-	eFlowModule_moduleVersionArn                                   smithy.SchemaExtensions
-	eFlowModule_selectedActions                                    smithy.SchemaExtensions
-	eFlowModule_failureMode                                        smithy.SchemaExtensions
-	eFlowModule_activationPercentage                               smithy.SchemaExtensions
-	eFlowModule_configurationValues                                smithy.SchemaExtensions
-	e_FlowModuleList                                               smithy.SchemaExtensions
-	e_FlowModuleList_member                                        smithy.SchemaExtensions
-	e_FlowModuleName                                               smithy.SchemaExtensions
-	e_FlowModuleNameList                                           smithy.SchemaExtensions
-	e_FlowModuleNameList_member                                    smithy.SchemaExtensions
-	e_FlowName                                                     smithy.SchemaExtensions
-	eFlowPhase                                                     smithy.SchemaExtensions
-	eFlowPhase_modules                                             smithy.SchemaExtensions
-	e_FlowPhaseList                                                smithy.SchemaExtensions
-	e_FlowPhaseList_member                                         smithy.SchemaExtensions
-	eFlowPipeline                                                  smithy.SchemaExtensions
-	eFlowPipeline_sequential                                       smithy.SchemaExtensions
-	eFlowPipeline_phased                                           smithy.SchemaExtensions
-	e_GatewayId                                                    smithy.SchemaExtensions
-	e_GatewayIdList                                                smithy.SchemaExtensions
-	e_GatewayIdList_member                                         smithy.SchemaExtensions
-	eGatewayType                                                   smithy.SchemaExtensions
-	eGatewayType_EXTERNAL                                          smithy.SchemaExtensions
-	eGatewayType_INTERNAL                                          smithy.SchemaExtensions
-	eHeaderTagAction                                               smithy.SchemaExtensions
-	eHeaderTagAction_name                                          smithy.SchemaExtensions
-	eHeaderTagAction_value                                         smithy.SchemaExtensions
-	eHealthCheckConfig                                             smithy.SchemaExtensions
-	eHealthCheckConfig_port                                        smithy.SchemaExtensions
-	eHealthCheckConfig_path                                        smithy.SchemaExtensions
-	eHealthCheckConfig_protocol                                    smithy.SchemaExtensions
-	eHealthCheckConfig_timeoutMs                                   smithy.SchemaExtensions
-	eHealthCheckConfig_intervalSeconds                             smithy.SchemaExtensions
-	eHealthCheckConfig_statusCodeMatcher                           smithy.SchemaExtensions
-	eHealthCheckConfig_healthyThresholdCount                       smithy.SchemaExtensions
-	eHealthCheckConfig_unhealthyThresholdCount                     smithy.SchemaExtensions
-	eInternalServerException                                       smithy.SchemaExtensions
-	eInternalServerException_message                               smithy.SchemaExtensions
-	e_KubernetesClusterName                                        smithy.SchemaExtensions
-	e_KubernetesEndpointsResourceName                              smithy.SchemaExtensions
-	e_KubernetesNamespace                                          smithy.SchemaExtensions
-	eLinkApplicationLogConfiguration                               smithy.SchemaExtensions
-	eLinkApplicationLogConfiguration_sampling                      smithy.SchemaExtensions
-	eLinkApplicationLogSampling                                    smithy.SchemaExtensions
-	eLinkApplicationLogSampling_errorLog                           smithy.SchemaExtensions
-	eLinkApplicationLogSampling_filterLog                          smithy.SchemaExtensions
-	eLinkAttributes                                                smithy.SchemaExtensions
-	eLinkAttributes_responderErrorMasking                          smithy.SchemaExtensions
-	eLinkAttributes_customerProvidedId                             smithy.SchemaExtensions
-	eLinkConfigParameters                                          smithy.SchemaExtensions
-	eLinkConfigParameters_logSettings                              smithy.SchemaExtensions
-	eLinkConfigParameters_timeoutInMillis                          smithy.SchemaExtensions
-	eLinkDirection                                                 smithy.SchemaExtensions
-	eLinkDirection_RESPONSE                                        smithy.SchemaExtensions
-	eLinkDirection_REQUEST                                         smithy.SchemaExtensions
-	eLinkFlowParameters                                            smithy.SchemaExtensions
-	eLinkFlowParameters_modules                                    smithy.SchemaExtensions
-	eLinkFlowParameters_flows                                      smithy.SchemaExtensions
-	e_LinkId                                                       smithy.SchemaExtensions
-	e_LinkList                                                     smithy.SchemaExtensions
-	e_LinkList_member                                              smithy.SchemaExtensions
-	eLinkLogSettings                                               smithy.SchemaExtensions
-	eLinkLogSettings_applicationLogs                               smithy.SchemaExtensions
-	e_LinkRoutingRuleList                                          smithy.SchemaExtensions
-	e_LinkRoutingRuleList_member                                   smithy.SchemaExtensions
-	eLinkRoutingRuleSummary                                        smithy.SchemaExtensions
-	eLinkRoutingRuleSummary_ruleId                                 smithy.SchemaExtensions
-	eLinkRoutingRuleSummary_priority                               smithy.SchemaExtensions
-	eLinkRoutingRuleSummary_conditions                             smithy.SchemaExtensions
-	eLinkRoutingRuleSummary_status                                 smithy.SchemaExtensions
-	eLinkRoutingRuleSummary_createdAt                              smithy.SchemaExtensions
-	eLinkRoutingRuleSummary_updatedAt                              smithy.SchemaExtensions
-	eLinkRoutingRuleSummary_errorDetails                           smithy.SchemaExtensions
-	eLinkStatus                                                    smithy.SchemaExtensions
-	eLinkStatus_PENDING_CREATION                                   smithy.SchemaExtensions
-	eLinkStatus_PENDING_REQUEST                                    smithy.SchemaExtensions
-	eLinkStatus_REQUESTED                                          smithy.SchemaExtensions
-	eLinkStatus_ACCEPTED                                           smithy.SchemaExtensions
-	eLinkStatus_ACTIVE                                             smithy.SchemaExtensions
-	eLinkStatus_REJECTED                                           smithy.SchemaExtensions
-	eLinkStatus_FAILED                                             smithy.SchemaExtensions
-	eLinkStatus_PENDING_DELETION                                   smithy.SchemaExtensions
-	eLinkStatus_DELETED                                            smithy.SchemaExtensions
-	eLinkStatus_PENDING_UPDATE                                     smithy.SchemaExtensions
-	eLinkStatus_PENDING_ISOLATION                                  smithy.SchemaExtensions
-	eLinkStatus_ISOLATED                                           smithy.SchemaExtensions
-	eLinkStatus_PENDING_RESTORATION                                smithy.SchemaExtensions
-	eLinkStatus_CREATE_FAILED                                      smithy.SchemaExtensions
-	eLinkStatus_DELETE_FAILED                                      smithy.SchemaExtensions
-	eLinkTarget                                                    smithy.SchemaExtensions
-	eLinkTarget_linkId                                             smithy.SchemaExtensions
-	e_LinkTimeoutInMillis                                          smithy.SchemaExtensions
-	eListenerConfig                                                smithy.SchemaExtensions
-	eListenerConfig_protocols                                      smithy.SchemaExtensions
-	eListLinksResponseStructure                                    smithy.SchemaExtensions
-	eListLinksResponseStructure_gatewayId                          smithy.SchemaExtensions
-	eListLinksResponseStructure_peerGatewayId                      smithy.SchemaExtensions
-	eListLinksResponseStructure_status                             smithy.SchemaExtensions
-	eListLinksResponseStructure_createdAt                          smithy.SchemaExtensions
-	eListLinksResponseStructure_updatedAt                          smithy.SchemaExtensions
-	eListLinksResponseStructure_direction                          smithy.SchemaExtensions
-	eListLinksResponseStructure_flowModules                        smithy.SchemaExtensions
-	eListLinksResponseStructure_pendingFlowModules                 smithy.SchemaExtensions
-	eListLinksResponseStructure_attributes                         smithy.SchemaExtensions
-	eListLinksResponseStructure_logSettings                        smithy.SchemaExtensions
-	eListLinksResponseStructure_connectivityType                   smithy.SchemaExtensions
-	eListLinksResponseStructure_errorDetails                       smithy.SchemaExtensions
-	eListLinksResponseStructure_linkId                             smithy.SchemaExtensions
-	eListLinksResponseStructure_tags                               smithy.SchemaExtensions
-	eListLinksResponseStructure_publicEndpoint                     smithy.SchemaExtensions
-	e_LockToken                                                    smithy.SchemaExtensions
-	eManagedEndpointConfiguration                                  smithy.SchemaExtensions
-	eManagedEndpointConfiguration_autoScalingGroups                smithy.SchemaExtensions
-	eManagedEndpointConfiguration_eksEndpoints                     smithy.SchemaExtensions
-	e_ModuleArn                                                    smithy.SchemaExtensions
-	eModuleConfiguration                                           smithy.SchemaExtensions
-	eModuleConfiguration_version                                   smithy.SchemaExtensions
-	eModuleConfiguration_name                                      smithy.SchemaExtensions
-	eModuleConfiguration_dependsOn                                 smithy.SchemaExtensions
-	eModuleConfiguration_moduleParameters                          smithy.SchemaExtensions
-	e_ModuleConfigurationList                                      smithy.SchemaExtensions
-	e_ModuleConfigurationList_member                               smithy.SchemaExtensions
-	e_ModuleDescription                                            smithy.SchemaExtensions
-	e_ModuleId                                                     smithy.SchemaExtensions
-	e_ModuleName                                                   smithy.SchemaExtensions
-	eModuleParameters                                              smithy.SchemaExtensions
-	eModuleParameters_noBid                                        smithy.SchemaExtensions
-	eModuleParameters_openRtbAttribute                             smithy.SchemaExtensions
-	eModuleParameters_rateLimiter                                  smithy.SchemaExtensions
-	eModulePermission                                              smithy.SchemaExtensions
-	eModulePermission_READ_REQUEST_BODY                            smithy.SchemaExtensions
-	eModulePermission_READ_REQUEST_HEADERS                         smithy.SchemaExtensions
-	eModulePermission_MUTATE_REQUEST_BODY                          smithy.SchemaExtensions
-	eModulePermission_ENRICH_REQUEST_HEADERS                       smithy.SchemaExtensions
-	eModulePermission_ENRICH_REQUEST_EXT                           smithy.SchemaExtensions
-	eModulePermission_FILTER                                       smithy.SchemaExtensions
-	e_ModulePermissionList                                         smithy.SchemaExtensions
-	e_ModulePermissionList_member                                  smithy.SchemaExtensions
-	e_ModuleVersionArn                                             smithy.SchemaExtensions
-	eModuleVersionStatus                                           smithy.SchemaExtensions
-	eModuleVersionStatus_CREATING                                  smithy.SchemaExtensions
-	eModuleVersionStatus_CREATE_FAILED                             smithy.SchemaExtensions
-	eModuleVersionStatus_ACTIVE                                    smithy.SchemaExtensions
-	eModuleVersionStatus_DEPRECATED                                smithy.SchemaExtensions
-	eNoBidAction                                                   smithy.SchemaExtensions
-	eNoBidAction_noBidReasonCode                                   smithy.SchemaExtensions
-	eNoBidModuleParameters                                         smithy.SchemaExtensions
-	eNoBidModuleParameters_reason                                  smithy.SchemaExtensions
-	eNoBidModuleParameters_reasonCode                              smithy.SchemaExtensions
-	eNoBidModuleParameters_passThroughPercentage                   smithy.SchemaExtensions
-	eOpenRtbAttributeModuleParameters                              smithy.SchemaExtensions
-	eOpenRtbAttributeModuleParameters_filterType                   smithy.SchemaExtensions
-	eOpenRtbAttributeModuleParameters_filterConfiguration          smithy.SchemaExtensions
-	eOpenRtbAttributeModuleParameters_action                       smithy.SchemaExtensions
-	eOpenRtbAttributeModuleParameters_holdbackPercentage           smithy.SchemaExtensions
-	ePhasedPipeline                                                smithy.SchemaExtensions
-	ePhasedPipeline_phases                                         smithy.SchemaExtensions
-	eProtocol                                                      smithy.SchemaExtensions
-	eProtocol_HTTP                                                 smithy.SchemaExtensions
-	eProtocol_HTTPS                                                smithy.SchemaExtensions
-	e_ProtocolList                                                 smithy.SchemaExtensions
-	e_ProtocolList_member                                          smithy.SchemaExtensions
-	eQueryStringKeyValuePair                                       smithy.SchemaExtensions
-	eQueryStringKeyValuePair_key                                   smithy.SchemaExtensions
-	eQueryStringKeyValuePair_value                                 smithy.SchemaExtensions
-	eRateLimiterModuleParameters                                   smithy.SchemaExtensions
-	eRateLimiterModuleParameters_tps                               smithy.SchemaExtensions
-	e_ReleaseNotes                                                 smithy.SchemaExtensions
-	eRequesterGatewayStatus                                        smithy.SchemaExtensions
-	eRequesterGatewayStatus_PENDING_CREATION                       smithy.SchemaExtensions
-	eRequesterGatewayStatus_ACTIVE                                 smithy.SchemaExtensions
-	eRequesterGatewayStatus_PENDING_DELETION                       smithy.SchemaExtensions
-	eRequesterGatewayStatus_DELETED                                smithy.SchemaExtensions
-	eRequesterGatewayStatus_ERROR                                  smithy.SchemaExtensions
-	eRequesterGatewayStatus_PENDING_UPDATE                         smithy.SchemaExtensions
-	eRequesterGatewayStatus_ISOLATED                               smithy.SchemaExtensions
-	eRequesterGatewayStatus_PENDING_ISOLATION                      smithy.SchemaExtensions
-	eRequesterGatewayStatus_PENDING_RESTORATION                    smithy.SchemaExtensions
-	eRequesterGatewayStatus_CREATE_FAILED                          smithy.SchemaExtensions
-	eRequesterGatewayStatus_DELETE_FAILED                          smithy.SchemaExtensions
-	eResourceNotFoundException                                     smithy.SchemaExtensions
-	eResourceNotFoundException_message                             smithy.SchemaExtensions
-	e_ResponderErrorMasking                                        smithy.SchemaExtensions
-	e_ResponderErrorMasking_member                                 smithy.SchemaExtensions
-	eResponderErrorMaskingAction                                   smithy.SchemaExtensions
-	eResponderErrorMaskingAction_NO_BID                            smithy.SchemaExtensions
-	eResponderErrorMaskingAction_PASSTHROUGH                       smithy.SchemaExtensions
-	eResponderErrorMaskingForHttpCode                              smithy.SchemaExtensions
-	eResponderErrorMaskingForHttpCode_httpCode                     smithy.SchemaExtensions
-	eResponderErrorMaskingForHttpCode_action                       smithy.SchemaExtensions
-	eResponderErrorMaskingForHttpCode_loggingTypes                 smithy.SchemaExtensions
-	eResponderErrorMaskingForHttpCode_responseLoggingPercentage    smithy.SchemaExtensions
-	eResponderErrorMaskingLoggingType                              smithy.SchemaExtensions
-	eResponderErrorMaskingLoggingType_NONE                         smithy.SchemaExtensions
-	eResponderErrorMaskingLoggingType_METRIC                       smithy.SchemaExtensions
-	eResponderErrorMaskingLoggingType_RESPONSE                     smithy.SchemaExtensions
-	e_ResponderErrorMaskingLoggingTypes                            smithy.SchemaExtensions
-	e_ResponderErrorMaskingLoggingTypes_member                     smithy.SchemaExtensions
-	eResponderGatewayConfigParameters                              smithy.SchemaExtensions
-	eResponderGatewayConfigParameters_description                  smithy.SchemaExtensions
-	eResponderGatewayConfigParameters_clientRoutingPolicy          smithy.SchemaExtensions
-	eResponderGatewayConfigParameters_domainName                   smithy.SchemaExtensions
-	eResponderGatewayConfigParameters_port                         smithy.SchemaExtensions
-	eResponderGatewayConfigParameters_protocol                     smithy.SchemaExtensions
-	eResponderGatewayConfigParameters_listenerConfig               smithy.SchemaExtensions
-	eResponderGatewayConfigParameters_trustStoreConfiguration      smithy.SchemaExtensions
-	eResponderGatewayConfigParameters_managedEndpointConfiguration smithy.SchemaExtensions
-	eResponderGatewayStatus                                        smithy.SchemaExtensions
-	eResponderGatewayStatus_PENDING_CREATION                       smithy.SchemaExtensions
-	eResponderGatewayStatus_ACTIVE                                 smithy.SchemaExtensions
-	eResponderGatewayStatus_PENDING_DELETION                       smithy.SchemaExtensions
-	eResponderGatewayStatus_DELETED                                smithy.SchemaExtensions
-	eResponderGatewayStatus_ERROR                                  smithy.SchemaExtensions
-	eResponderGatewayStatus_PENDING_UPDATE                         smithy.SchemaExtensions
-	eResponderGatewayStatus_ISOLATED                               smithy.SchemaExtensions
-	eResponderGatewayStatus_PENDING_ISOLATION                      smithy.SchemaExtensions
-	eResponderGatewayStatus_PENDING_RESTORATION                    smithy.SchemaExtensions
-	eResponderGatewayStatus_CREATE_FAILED                          smithy.SchemaExtensions
-	eResponderGatewayStatus_DELETE_FAILED                          smithy.SchemaExtensions
-	eRoutingRuleParameters                                         smithy.SchemaExtensions
-	eRoutingRuleParameters_priority                                smithy.SchemaExtensions
-	eRoutingRuleParameters_conditions                              smithy.SchemaExtensions
-	eRoutingRuleTarget                                             smithy.SchemaExtensions
-	eRoutingRuleTarget_linkId                                      smithy.SchemaExtensions
-	eRoutingRuleTarget_ruleId                                      smithy.SchemaExtensions
-	e_RtbTaggableResourceArn                                       smithy.SchemaExtensions
-	eRuleCondition                                                 smithy.SchemaExtensions
-	eRuleCondition_hostHeader                                      smithy.SchemaExtensions
-	eRuleCondition_hostHeaderWildcard                              smithy.SchemaExtensions
-	eRuleCondition_pathPrefix                                      smithy.SchemaExtensions
-	eRuleCondition_pathExact                                       smithy.SchemaExtensions
-	eRuleCondition_queryStringEquals                               smithy.SchemaExtensions
-	eRuleCondition_queryStringExists                               smithy.SchemaExtensions
-	e_RuleId                                                       smithy.SchemaExtensions
-	e_RulePriority                                                 smithy.SchemaExtensions
-	eRuleStatus                                                    smithy.SchemaExtensions
-	eRuleStatus_CREATION_IN_PROGRESS                               smithy.SchemaExtensions
-	eRuleStatus_ACTIVE                                             smithy.SchemaExtensions
-	eRuleStatus_UPDATE_IN_PROGRESS                                 smithy.SchemaExtensions
-	eRuleStatus_DELETION_IN_PROGRESS                               smithy.SchemaExtensions
-	eRuleStatus_DELETED                                            smithy.SchemaExtensions
-	eRuleStatus_FAILED                                             smithy.SchemaExtensions
-	eRuleStatus_CREATE_FAILED                                      smithy.SchemaExtensions
-	eRuleStatus_DELETE_FAILED                                      smithy.SchemaExtensions
-	e_SecurityGroupId                                              smithy.SchemaExtensions
-	e_SecurityGroupIdList                                          smithy.SchemaExtensions
-	e_SecurityGroupIdList_member                                   smithy.SchemaExtensions
-	e_SelectedActionList                                           smithy.SchemaExtensions
-	e_SelectedActionList_member                                    smithy.SchemaExtensions
-	e_SemanticVersion                                              smithy.SchemaExtensions
-	eSequentialPipeline                                            smithy.SchemaExtensions
-	eSequentialPipeline_modules                                    smithy.SchemaExtensions
-	eServiceQuotaExceededException                                 smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                         smithy.SchemaExtensions
-	e_StatusCodeMatcher                                            smithy.SchemaExtensions
-	e_SubnetId                                                     smithy.SchemaExtensions
-	e_SubnetIdList                                                 smithy.SchemaExtensions
-	e_SubnetIdList_member                                          smithy.SchemaExtensions
-	eSubscriptionStatus                                            smithy.SchemaExtensions
-	eSubscriptionStatus_ACTIVE                                     smithy.SchemaExtensions
-	eSubscriptionStatus_EXPIRED                                    smithy.SchemaExtensions
-	eSubscriptionType                                              smithy.SchemaExtensions
-	eSubscriptionType_MARKETPLACE                                  smithy.SchemaExtensions
-	eSubscriptionType_PRIVATE                                      smithy.SchemaExtensions
-	eSubscriptionType_AWS_BUILT_IN                                 smithy.SchemaExtensions
-	e_TagKey                                                       smithy.SchemaExtensions
-	e_TagKeyList                                                   smithy.SchemaExtensions
-	e_TagKeyList_member                                            smithy.SchemaExtensions
-	e_TagsMap                                                      smithy.SchemaExtensions
-	e_TagsMap_key                                                  smithy.SchemaExtensions
-	e_TagsMap_value                                                smithy.SchemaExtensions
-	e_TagValue                                                     smithy.SchemaExtensions
-	eThrottlingException                                           smithy.SchemaExtensions
-	eThrottlingException_message                                   smithy.SchemaExtensions
-	eTrustStoreConfiguration                                       smithy.SchemaExtensions
-	eTrustStoreConfiguration_certificateAuthorityCertificates      smithy.SchemaExtensions
-	eUpdate                                                        smithy.SchemaExtensions
-	eUpdate_updateId                                               smithy.SchemaExtensions
-	eUpdate_type                                                   smithy.SchemaExtensions
-	eUpdate_status                                                 smithy.SchemaExtensions
-	eUpdate_target                                                 smithy.SchemaExtensions
-	eUpdate_createdAt                                              smithy.SchemaExtensions
-	eUpdate_parameters                                             smithy.SchemaExtensions
-	eUpdate_errorDetails                                           smithy.SchemaExtensions
-	e_UpdateId                                                     smithy.SchemaExtensions
-	eUpdateParameters                                              smithy.SchemaExtensions
-	eUpdateParameters_responderGatewayConfig                       smithy.SchemaExtensions
-	eUpdateParameters_linkConfig                                   smithy.SchemaExtensions
-	eUpdateParameters_linkFlow                                     smithy.SchemaExtensions
-	eUpdateParameters_routingRule                                  smithy.SchemaExtensions
-	eUpdateStatus                                                  smithy.SchemaExtensions
-	eUpdateStatus_IN_PROGRESS                                      smithy.SchemaExtensions
-	eUpdateStatus_SUCCESSFUL                                       smithy.SchemaExtensions
-	eUpdateStatus_FAILED                                           smithy.SchemaExtensions
-	eUpdateSummary                                                 smithy.SchemaExtensions
-	eUpdateSummary_updateId                                        smithy.SchemaExtensions
-	eUpdateSummary_type                                            smithy.SchemaExtensions
-	eUpdateSummary_status                                          smithy.SchemaExtensions
-	eUpdateSummary_createdAt                                       smithy.SchemaExtensions
-	e_UpdateSummaryList                                            smithy.SchemaExtensions
-	e_UpdateSummaryList_member                                     smithy.SchemaExtensions
-	eUpdateTarget                                                  smithy.SchemaExtensions
-	eUpdateTarget_gateway                                          smithy.SchemaExtensions
-	eUpdateTarget_link                                             smithy.SchemaExtensions
-	eUpdateTarget_routingRule                                      smithy.SchemaExtensions
-	eUpdateType                                                    smithy.SchemaExtensions
-	eUpdateType_GATEWAY_CONFIG_UPDATE                              smithy.SchemaExtensions
-	eUpdateType_LINK_CONFIG_UPDATE                                 smithy.SchemaExtensions
-	eUpdateType_LINK_FLOW_UPDATE                                   smithy.SchemaExtensions
-	eUpdateType_ROUTING_RULE_UPDATE                                smithy.SchemaExtensions
-	e_URI                                                          smithy.SchemaExtensions
-	e_URL                                                          smithy.SchemaExtensions
-	eValidationException                                           smithy.SchemaExtensions
-	eValidationException_message                                   smithy.SchemaExtensions
-	e_ValueList                                                    smithy.SchemaExtensions
-	e_ValueList_member                                             smithy.SchemaExtensions
-	e_Version                                                      smithy.SchemaExtensions
-	e_VpcId                                                        smithy.SchemaExtensions
-	eAcceptLinkRequest                                             smithy.SchemaExtensions
-	eAcceptLinkRequest_gatewayId                                   smithy.SchemaExtensions
-	eAcceptLinkRequest_linkId                                      smithy.SchemaExtensions
-	eAcceptLinkRequest_attributes                                  smithy.SchemaExtensions
-	eAcceptLinkRequest_logSettings                                 smithy.SchemaExtensions
-	eAcceptLinkRequest_timeoutInMillis                             smithy.SchemaExtensions
-	eAcceptLinkResponse                                            smithy.SchemaExtensions
-	eAcceptLinkResponse_gatewayId                                  smithy.SchemaExtensions
-	eAcceptLinkResponse_peerGatewayId                              smithy.SchemaExtensions
-	eAcceptLinkResponse_status                                     smithy.SchemaExtensions
-	eAcceptLinkResponse_createdAt                                  smithy.SchemaExtensions
-	eAcceptLinkResponse_updatedAt                                  smithy.SchemaExtensions
-	eAcceptLinkResponse_direction                                  smithy.SchemaExtensions
-	eAcceptLinkResponse_flowModules                                smithy.SchemaExtensions
-	eAcceptLinkResponse_pendingFlowModules                         smithy.SchemaExtensions
-	eAcceptLinkResponse_attributes                                 smithy.SchemaExtensions
-	eAcceptLinkResponse_logSettings                                smithy.SchemaExtensions
-	eAcceptLinkResponse_connectivityType                           smithy.SchemaExtensions
-	eAcceptLinkResponse_errorDetails                               smithy.SchemaExtensions
-	eAcceptLinkResponse_linkId                                     smithy.SchemaExtensions
-	eAssociateCertificateRequest                                   smithy.SchemaExtensions
-	eAssociateCertificateRequest_gatewayId                         smithy.SchemaExtensions
-	eAssociateCertificateRequest_acmCertificateArn                 smithy.SchemaExtensions
-	eAssociateCertificateRequest_clientToken                       smithy.SchemaExtensions
-	eAssociateCertificateResponse                                  smithy.SchemaExtensions
-	eAssociateCertificateResponse_gatewayId                        smithy.SchemaExtensions
-	eAssociateCertificateResponse_acmCertificateArn                smithy.SchemaExtensions
-	eAssociateCertificateResponse_status                           smithy.SchemaExtensions
-	eCreateInboundExternalLinkRequest                              smithy.SchemaExtensions
-	eCreateInboundExternalLinkRequest_clientToken                  smithy.SchemaExtensions
-	eCreateInboundExternalLinkRequest_gatewayId                    smithy.SchemaExtensions
-	eCreateInboundExternalLinkRequest_attributes                   smithy.SchemaExtensions
-	eCreateInboundExternalLinkRequest_logSettings                  smithy.SchemaExtensions
-	eCreateInboundExternalLinkRequest_tags                         smithy.SchemaExtensions
-	eCreateInboundExternalLinkResponse                             smithy.SchemaExtensions
-	eCreateInboundExternalLinkResponse_gatewayId                   smithy.SchemaExtensions
-	eCreateInboundExternalLinkResponse_linkId                      smithy.SchemaExtensions
-	eCreateInboundExternalLinkResponse_status                      smithy.SchemaExtensions
-	eCreateInboundExternalLinkResponse_domainName                  smithy.SchemaExtensions
-	eCreateLinkRequest                                             smithy.SchemaExtensions
-	eCreateLinkRequest_gatewayId                                   smithy.SchemaExtensions
-	eCreateLinkRequest_peerGatewayId                               smithy.SchemaExtensions
-	eCreateLinkRequest_attributes                                  smithy.SchemaExtensions
-	eCreateLinkRequest_httpResponderAllowed                        smithy.SchemaExtensions
-	eCreateLinkRequest_tags                                        smithy.SchemaExtensions
-	eCreateLinkRequest_logSettings                                 smithy.SchemaExtensions
-	eCreateLinkRequest_timeoutInMillis                             smithy.SchemaExtensions
-	eCreateLinkResponse                                            smithy.SchemaExtensions
-	eCreateLinkResponse_gatewayId                                  smithy.SchemaExtensions
-	eCreateLinkResponse_peerGatewayId                              smithy.SchemaExtensions
-	eCreateLinkResponse_status                                     smithy.SchemaExtensions
-	eCreateLinkResponse_createdAt                                  smithy.SchemaExtensions
-	eCreateLinkResponse_updatedAt                                  smithy.SchemaExtensions
-	eCreateLinkResponse_direction                                  smithy.SchemaExtensions
-	eCreateLinkResponse_flowModules                                smithy.SchemaExtensions
-	eCreateLinkResponse_pendingFlowModules                         smithy.SchemaExtensions
-	eCreateLinkResponse_attributes                                 smithy.SchemaExtensions
-	eCreateLinkResponse_logSettings                                smithy.SchemaExtensions
-	eCreateLinkResponse_connectivityType                           smithy.SchemaExtensions
-	eCreateLinkResponse_errorDetails                               smithy.SchemaExtensions
-	eCreateLinkResponse_linkId                                     smithy.SchemaExtensions
-	eCreateLinkResponse_customerProvidedId                         smithy.SchemaExtensions
-	eCreateLinkRoutingRuleRequest                                  smithy.SchemaExtensions
-	eCreateLinkRoutingRuleRequest_clientToken                      smithy.SchemaExtensions
-	eCreateLinkRoutingRuleRequest_gatewayId                        smithy.SchemaExtensions
-	eCreateLinkRoutingRuleRequest_linkId                           smithy.SchemaExtensions
-	eCreateLinkRoutingRuleRequest_priority                         smithy.SchemaExtensions
-	eCreateLinkRoutingRuleRequest_conditions                       smithy.SchemaExtensions
-	eCreateLinkRoutingRuleRequest_tags                             smithy.SchemaExtensions
-	eCreateLinkRoutingRuleResponse                                 smithy.SchemaExtensions
-	eCreateLinkRoutingRuleResponse_ruleId                          smithy.SchemaExtensions
-	eCreateLinkRoutingRuleResponse_status                          smithy.SchemaExtensions
-	eCreateLinkRoutingRuleResponse_createdAt                       smithy.SchemaExtensions
-	eCreateOutboundExternalLinkRequest                             smithy.SchemaExtensions
-	eCreateOutboundExternalLinkRequest_clientToken                 smithy.SchemaExtensions
-	eCreateOutboundExternalLinkRequest_gatewayId                   smithy.SchemaExtensions
-	eCreateOutboundExternalLinkRequest_attributes                  smithy.SchemaExtensions
-	eCreateOutboundExternalLinkRequest_publicEndpoint              smithy.SchemaExtensions
-	eCreateOutboundExternalLinkRequest_logSettings                 smithy.SchemaExtensions
-	eCreateOutboundExternalLinkRequest_tags                        smithy.SchemaExtensions
-	eCreateOutboundExternalLinkResponse                            smithy.SchemaExtensions
-	eCreateOutboundExternalLinkResponse_gatewayId                  smithy.SchemaExtensions
-	eCreateOutboundExternalLinkResponse_linkId                     smithy.SchemaExtensions
-	eCreateOutboundExternalLinkResponse_status                     smithy.SchemaExtensions
-	eCreateRequesterGatewayRequest                                 smithy.SchemaExtensions
-	eCreateRequesterGatewayRequest_vpcId                           smithy.SchemaExtensions
-	eCreateRequesterGatewayRequest_subnetIds                       smithy.SchemaExtensions
-	eCreateRequesterGatewayRequest_securityGroupIds                smithy.SchemaExtensions
-	eCreateRequesterGatewayRequest_clientToken                     smithy.SchemaExtensions
-	eCreateRequesterGatewayRequest_description                     smithy.SchemaExtensions
-	eCreateRequesterGatewayRequest_tags                            smithy.SchemaExtensions
-	eCreateRequesterGatewayResponse                                smithy.SchemaExtensions
-	eCreateRequesterGatewayResponse_gatewayId                      smithy.SchemaExtensions
-	eCreateRequesterGatewayResponse_domainName                     smithy.SchemaExtensions
-	eCreateRequesterGatewayResponse_status                         smithy.SchemaExtensions
-	eCreateResponderGatewayRequest                                 smithy.SchemaExtensions
-	eCreateResponderGatewayRequest_vpcId                           smithy.SchemaExtensions
-	eCreateResponderGatewayRequest_subnetIds                       smithy.SchemaExtensions
-	eCreateResponderGatewayRequest_securityGroupIds                smithy.SchemaExtensions
-	eCreateResponderGatewayRequest_domainName                      smithy.SchemaExtensions
-	eCreateResponderGatewayRequest_port                            smithy.SchemaExtensions
-	eCreateResponderGatewayRequest_protocol                        smithy.SchemaExtensions
-	eCreateResponderGatewayRequest_listenerConfig                  smithy.SchemaExtensions
-	eCreateResponderGatewayRequest_trustStoreConfiguration         smithy.SchemaExtensions
-	eCreateResponderGatewayRequest_managedEndpointConfiguration    smithy.SchemaExtensions
-	eCreateResponderGatewayRequest_clientToken                     smithy.SchemaExtensions
-	eCreateResponderGatewayRequest_description                     smithy.SchemaExtensions
-	eCreateResponderGatewayRequest_tags                            smithy.SchemaExtensions
-	eCreateResponderGatewayRequest_gatewayType                     smithy.SchemaExtensions
-	eCreateResponderGatewayRequest_clientRoutingPolicy             smithy.SchemaExtensions
-	eCreateResponderGatewayResponse                                smithy.SchemaExtensions
-	eCreateResponderGatewayResponse_gatewayId                      smithy.SchemaExtensions
-	eCreateResponderGatewayResponse_status                         smithy.SchemaExtensions
-	eCreateResponderGatewayResponse_listenerConfig                 smithy.SchemaExtensions
-	eCreateResponderGatewayResponse_externalInboundEndpoint        smithy.SchemaExtensions
-	eCreateResponderGatewayResponse_clientRoutingPolicy            smithy.SchemaExtensions
-	eDeleteInboundExternalLinkRequest                              smithy.SchemaExtensions
-	eDeleteInboundExternalLinkRequest_gatewayId                    smithy.SchemaExtensions
-	eDeleteInboundExternalLinkRequest_linkId                       smithy.SchemaExtensions
-	eDeleteInboundExternalLinkResponse                             smithy.SchemaExtensions
-	eDeleteInboundExternalLinkResponse_linkId                      smithy.SchemaExtensions
-	eDeleteInboundExternalLinkResponse_status                      smithy.SchemaExtensions
-	eDeleteLinkRequest                                             smithy.SchemaExtensions
-	eDeleteLinkRequest_gatewayId                                   smithy.SchemaExtensions
-	eDeleteLinkRequest_linkId                                      smithy.SchemaExtensions
-	eDeleteLinkResponse                                            smithy.SchemaExtensions
-	eDeleteLinkResponse_linkId                                     smithy.SchemaExtensions
-	eDeleteLinkResponse_status                                     smithy.SchemaExtensions
-	eDeleteLinkRoutingRuleRequest                                  smithy.SchemaExtensions
-	eDeleteLinkRoutingRuleRequest_gatewayId                        smithy.SchemaExtensions
-	eDeleteLinkRoutingRuleRequest_linkId                           smithy.SchemaExtensions
-	eDeleteLinkRoutingRuleRequest_ruleId                           smithy.SchemaExtensions
-	eDeleteLinkRoutingRuleResponse                                 smithy.SchemaExtensions
-	eDeleteLinkRoutingRuleResponse_ruleId                          smithy.SchemaExtensions
-	eDeleteLinkRoutingRuleResponse_status                          smithy.SchemaExtensions
-	eDeleteOutboundExternalLinkRequest                             smithy.SchemaExtensions
-	eDeleteOutboundExternalLinkRequest_gatewayId                   smithy.SchemaExtensions
-	eDeleteOutboundExternalLinkRequest_linkId                      smithy.SchemaExtensions
-	eDeleteOutboundExternalLinkResponse                            smithy.SchemaExtensions
-	eDeleteOutboundExternalLinkResponse_linkId                     smithy.SchemaExtensions
-	eDeleteOutboundExternalLinkResponse_status                     smithy.SchemaExtensions
-	eDeleteRequesterGatewayRequest                                 smithy.SchemaExtensions
-	eDeleteRequesterGatewayRequest_gatewayId                       smithy.SchemaExtensions
-	eDeleteRequesterGatewayResponse                                smithy.SchemaExtensions
-	eDeleteRequesterGatewayResponse_gatewayId                      smithy.SchemaExtensions
-	eDeleteRequesterGatewayResponse_status                         smithy.SchemaExtensions
-	eDeleteResponderGatewayRequest                                 smithy.SchemaExtensions
-	eDeleteResponderGatewayRequest_gatewayId                       smithy.SchemaExtensions
-	eDeleteResponderGatewayResponse                                smithy.SchemaExtensions
-	eDeleteResponderGatewayResponse_gatewayId                      smithy.SchemaExtensions
-	eDeleteResponderGatewayResponse_status                         smithy.SchemaExtensions
-	eDisassociateCertificateRequest                                smithy.SchemaExtensions
-	eDisassociateCertificateRequest_gatewayId                      smithy.SchemaExtensions
-	eDisassociateCertificateRequest_acmCertificateArn              smithy.SchemaExtensions
-	eDisassociateCertificateResponse                               smithy.SchemaExtensions
-	eDisassociateCertificateResponse_gatewayId                     smithy.SchemaExtensions
-	eDisassociateCertificateResponse_acmCertificateArn             smithy.SchemaExtensions
-	eDisassociateCertificateResponse_status                        smithy.SchemaExtensions
-	eGetAvailableModuleRequest                                     smithy.SchemaExtensions
-	eGetAvailableModuleRequest_moduleId                            smithy.SchemaExtensions
-	eGetAvailableModuleResponse                                    smithy.SchemaExtensions
-	eGetAvailableModuleResponse_moduleId                           smithy.SchemaExtensions
-	eGetAvailableModuleResponse_moduleArn                          smithy.SchemaExtensions
-	eGetAvailableModuleResponse_moduleName                         smithy.SchemaExtensions
-	eGetAvailableModuleResponse_description                        smithy.SchemaExtensions
-	eGetAvailableModuleResponse_subscriptionType                   smithy.SchemaExtensions
-	eGetAvailableModuleResponse_subscriptionStatus                 smithy.SchemaExtensions
-	eGetAvailableModuleResponse_marketplaceProductId               smithy.SchemaExtensions
-	eGetAvailableModuleResponse_createdAt                          smithy.SchemaExtensions
-	eGetAvailableModuleVersionRequest                              smithy.SchemaExtensions
-	eGetAvailableModuleVersionRequest_moduleId                     smithy.SchemaExtensions
-	eGetAvailableModuleVersionRequest_version                      smithy.SchemaExtensions
-	eGetAvailableModuleVersionResponse                             smithy.SchemaExtensions
-	eGetAvailableModuleVersionResponse_moduleId                    smithy.SchemaExtensions
-	eGetAvailableModuleVersionResponse_version                     smithy.SchemaExtensions
-	eGetAvailableModuleVersionResponse_moduleVersionArn            smithy.SchemaExtensions
-	eGetAvailableModuleVersionResponse_status                      smithy.SchemaExtensions
-	eGetAvailableModuleVersionResponse_permissions                 smithy.SchemaExtensions
-	eGetAvailableModuleVersionResponse_configurableActions         smithy.SchemaExtensions
-	eGetAvailableModuleVersionResponse_configurationSchema         smithy.SchemaExtensions
-	eGetAvailableModuleVersionResponse_releaseNotes                smithy.SchemaExtensions
-	eGetAvailableModuleVersionResponse_createdAt                   smithy.SchemaExtensions
-	eGetAvailableModuleVersionResponse_updatedAt                   smithy.SchemaExtensions
-	eGetCertificateAssociationRequest                              smithy.SchemaExtensions
-	eGetCertificateAssociationRequest_gatewayId                    smithy.SchemaExtensions
-	eGetCertificateAssociationRequest_acmCertificateArn            smithy.SchemaExtensions
-	eGetCertificateAssociationResponse                             smithy.SchemaExtensions
-	eGetCertificateAssociationResponse_gatewayId                   smithy.SchemaExtensions
-	eGetCertificateAssociationResponse_acmCertificateArn           smithy.SchemaExtensions
-	eGetCertificateAssociationResponse_status                      smithy.SchemaExtensions
-	eGetCertificateAssociationResponse_associatedAt                smithy.SchemaExtensions
-	eGetCertificateAssociationResponse_updatedAt                   smithy.SchemaExtensions
-	eGetCertificateAssociationResponse_errorDetails                smithy.SchemaExtensions
-	eGetInboundExternalLinkRequest                                 smithy.SchemaExtensions
-	eGetInboundExternalLinkRequest_gatewayId                       smithy.SchemaExtensions
-	eGetInboundExternalLinkRequest_linkId                          smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse                                smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse_gatewayId                      smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse_linkId                         smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse_status                         smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse_domainName                     smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse_flowModules                    smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse_pendingFlowModules             smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse_attributes                     smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse_createdAt                      smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse_updatedAt                      smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse_tags                           smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse_logSettings                    smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse_connectivityType               smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse_errorDetails                   smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse_lockToken                      smithy.SchemaExtensions
-	eGetInboundExternalLinkResponse_flows                          smithy.SchemaExtensions
-	eGetLinkRequest                                                smithy.SchemaExtensions
-	eGetLinkRequest_gatewayId                                      smithy.SchemaExtensions
-	eGetLinkRequest_linkId                                         smithy.SchemaExtensions
-	eGetLinkResponse                                               smithy.SchemaExtensions
-	eGetLinkResponse_gatewayId                                     smithy.SchemaExtensions
-	eGetLinkResponse_peerGatewayId                                 smithy.SchemaExtensions
-	eGetLinkResponse_status                                        smithy.SchemaExtensions
-	eGetLinkResponse_createdAt                                     smithy.SchemaExtensions
-	eGetLinkResponse_updatedAt                                     smithy.SchemaExtensions
-	eGetLinkResponse_direction                                     smithy.SchemaExtensions
-	eGetLinkResponse_flowModules                                   smithy.SchemaExtensions
-	eGetLinkResponse_pendingFlowModules                            smithy.SchemaExtensions
-	eGetLinkResponse_attributes                                    smithy.SchemaExtensions
-	eGetLinkResponse_logSettings                                   smithy.SchemaExtensions
-	eGetLinkResponse_connectivityType                              smithy.SchemaExtensions
-	eGetLinkResponse_errorDetails                                  smithy.SchemaExtensions
-	eGetLinkResponse_linkId                                        smithy.SchemaExtensions
-	eGetLinkResponse_tags                                          smithy.SchemaExtensions
-	eGetLinkResponse_httpResponderAllowed                          smithy.SchemaExtensions
-	eGetLinkResponse_timeoutInMillis                               smithy.SchemaExtensions
-	eGetLinkResponse_lockToken                                     smithy.SchemaExtensions
-	eGetLinkResponse_flows                                         smithy.SchemaExtensions
-	eGetLinkRoutingRuleRequest                                     smithy.SchemaExtensions
-	eGetLinkRoutingRuleRequest_gatewayId                           smithy.SchemaExtensions
-	eGetLinkRoutingRuleRequest_linkId                              smithy.SchemaExtensions
-	eGetLinkRoutingRuleRequest_ruleId                              smithy.SchemaExtensions
-	eGetLinkRoutingRuleResponse                                    smithy.SchemaExtensions
-	eGetLinkRoutingRuleResponse_gatewayId                          smithy.SchemaExtensions
-	eGetLinkRoutingRuleResponse_linkId                             smithy.SchemaExtensions
-	eGetLinkRoutingRuleResponse_ruleId                             smithy.SchemaExtensions
-	eGetLinkRoutingRuleResponse_priority                           smithy.SchemaExtensions
-	eGetLinkRoutingRuleResponse_conditions                         smithy.SchemaExtensions
-	eGetLinkRoutingRuleResponse_status                             smithy.SchemaExtensions
-	eGetLinkRoutingRuleResponse_createdAt                          smithy.SchemaExtensions
-	eGetLinkRoutingRuleResponse_updatedAt                          smithy.SchemaExtensions
-	eGetLinkRoutingRuleResponse_tags                               smithy.SchemaExtensions
-	eGetLinkRoutingRuleResponse_errorDetails                       smithy.SchemaExtensions
-	eGetOutboundExternalLinkRequest                                smithy.SchemaExtensions
-	eGetOutboundExternalLinkRequest_gatewayId                      smithy.SchemaExtensions
-	eGetOutboundExternalLinkRequest_linkId                         smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse                               smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse_gatewayId                     smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse_linkId                        smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse_status                        smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse_publicEndpoint                smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse_flowModules                   smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse_pendingFlowModules            smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse_attributes                    smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse_createdAt                     smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse_updatedAt                     smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse_tags                          smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse_logSettings                   smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse_connectivityType              smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse_errorDetails                  smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse_lockToken                     smithy.SchemaExtensions
-	eGetOutboundExternalLinkResponse_flows                         smithy.SchemaExtensions
-	eGetRequesterGatewayRequest                                    smithy.SchemaExtensions
-	eGetRequesterGatewayRequest_gatewayId                          smithy.SchemaExtensions
-	eGetRequesterGatewayResponse                                   smithy.SchemaExtensions
-	eGetRequesterGatewayResponse_status                            smithy.SchemaExtensions
-	eGetRequesterGatewayResponse_domainName                        smithy.SchemaExtensions
-	eGetRequesterGatewayResponse_description                       smithy.SchemaExtensions
-	eGetRequesterGatewayResponse_createdAt                         smithy.SchemaExtensions
-	eGetRequesterGatewayResponse_updatedAt                         smithy.SchemaExtensions
-	eGetRequesterGatewayResponse_errorDetails                      smithy.SchemaExtensions
-	eGetRequesterGatewayResponse_vpcId                             smithy.SchemaExtensions
-	eGetRequesterGatewayResponse_subnetIds                         smithy.SchemaExtensions
-	eGetRequesterGatewayResponse_securityGroupIds                  smithy.SchemaExtensions
-	eGetRequesterGatewayResponse_gatewayId                         smithy.SchemaExtensions
-	eGetRequesterGatewayResponse_tags                              smithy.SchemaExtensions
-	eGetRequesterGatewayResponse_activeLinksCount                  smithy.SchemaExtensions
-	eGetRequesterGatewayResponse_totalLinksCount                   smithy.SchemaExtensions
-	eGetResponderGatewayRequest                                    smithy.SchemaExtensions
-	eGetResponderGatewayRequest_gatewayId                          smithy.SchemaExtensions
-	eGetResponderGatewayResponse                                   smithy.SchemaExtensions
-	eGetResponderGatewayResponse_vpcId                             smithy.SchemaExtensions
-	eGetResponderGatewayResponse_subnetIds                         smithy.SchemaExtensions
-	eGetResponderGatewayResponse_securityGroupIds                  smithy.SchemaExtensions
-	eGetResponderGatewayResponse_status                            smithy.SchemaExtensions
-	eGetResponderGatewayResponse_description                       smithy.SchemaExtensions
-	eGetResponderGatewayResponse_createdAt                         smithy.SchemaExtensions
-	eGetResponderGatewayResponse_updatedAt                         smithy.SchemaExtensions
-	eGetResponderGatewayResponse_errorDetails                      smithy.SchemaExtensions
-	eGetResponderGatewayResponse_domainName                        smithy.SchemaExtensions
-	eGetResponderGatewayResponse_port                              smithy.SchemaExtensions
-	eGetResponderGatewayResponse_protocol                          smithy.SchemaExtensions
-	eGetResponderGatewayResponse_listenerConfig                    smithy.SchemaExtensions
-	eGetResponderGatewayResponse_trustStoreConfiguration           smithy.SchemaExtensions
-	eGetResponderGatewayResponse_managedEndpointConfiguration      smithy.SchemaExtensions
-	eGetResponderGatewayResponse_gatewayId                         smithy.SchemaExtensions
-	eGetResponderGatewayResponse_tags                              smithy.SchemaExtensions
-	eGetResponderGatewayResponse_activeLinksCount                  smithy.SchemaExtensions
-	eGetResponderGatewayResponse_totalLinksCount                   smithy.SchemaExtensions
-	eGetResponderGatewayResponse_linksRequestedCount               smithy.SchemaExtensions
-	eGetResponderGatewayResponse_gatewayType                       smithy.SchemaExtensions
-	eGetResponderGatewayResponse_externalInboundEndpoint           smithy.SchemaExtensions
-	eGetResponderGatewayResponse_clientRoutingPolicy               smithy.SchemaExtensions
-	eGetUpdateRequest                                              smithy.SchemaExtensions
-	eGetUpdateRequest_gatewayId                                    smithy.SchemaExtensions
-	eGetUpdateRequest_updateId                                     smithy.SchemaExtensions
-	eGetUpdateResponse                                             smithy.SchemaExtensions
-	eGetUpdateResponse_update                                      smithy.SchemaExtensions
-	eListAvailableModulesRequest                                   smithy.SchemaExtensions
-	eListAvailableModulesRequest_subscriptionType                  smithy.SchemaExtensions
-	eListAvailableModulesRequest_maxResults                        smithy.SchemaExtensions
-	eListAvailableModulesRequest_nextToken                         smithy.SchemaExtensions
-	eListAvailableModulesResponse                                  smithy.SchemaExtensions
-	eListAvailableModulesResponse_modules                          smithy.SchemaExtensions
-	eListAvailableModulesResponse_nextToken                        smithy.SchemaExtensions
-	eListAvailableModuleVersionsRequest                            smithy.SchemaExtensions
-	eListAvailableModuleVersionsRequest_moduleId                   smithy.SchemaExtensions
-	eListAvailableModuleVersionsRequest_status                     smithy.SchemaExtensions
-	eListAvailableModuleVersionsRequest_maxResults                 smithy.SchemaExtensions
-	eListAvailableModuleVersionsRequest_nextToken                  smithy.SchemaExtensions
-	eListAvailableModuleVersionsResponse                           smithy.SchemaExtensions
-	eListAvailableModuleVersionsResponse_moduleId                  smithy.SchemaExtensions
-	eListAvailableModuleVersionsResponse_versions                  smithy.SchemaExtensions
-	eListAvailableModuleVersionsResponse_nextToken                 smithy.SchemaExtensions
-	eListCertificateAssociationsRequest                            smithy.SchemaExtensions
-	eListCertificateAssociationsRequest_gatewayId                  smithy.SchemaExtensions
-	eListCertificateAssociationsRequest_nextToken                  smithy.SchemaExtensions
-	eListCertificateAssociationsRequest_maxResults                 smithy.SchemaExtensions
-	eListCertificateAssociationsResponse                           smithy.SchemaExtensions
-	eListCertificateAssociationsResponse_certificateAssociations   smithy.SchemaExtensions
-	eListCertificateAssociationsResponse_nextToken                 smithy.SchemaExtensions
-	eListLinkRoutingRulesRequest                                   smithy.SchemaExtensions
-	eListLinkRoutingRulesRequest_gatewayId                         smithy.SchemaExtensions
-	eListLinkRoutingRulesRequest_linkId                            smithy.SchemaExtensions
-	eListLinkRoutingRulesRequest_nextToken                         smithy.SchemaExtensions
-	eListLinkRoutingRulesRequest_maxResults                        smithy.SchemaExtensions
-	eListLinkRoutingRulesResponse                                  smithy.SchemaExtensions
-	eListLinkRoutingRulesResponse_rules                            smithy.SchemaExtensions
-	eListLinkRoutingRulesResponse_nextToken                        smithy.SchemaExtensions
-	eListLinksRequest                                              smithy.SchemaExtensions
-	eListLinksRequest_gatewayId                                    smithy.SchemaExtensions
-	eListLinksRequest_nextToken                                    smithy.SchemaExtensions
-	eListLinksRequest_maxResults                                   smithy.SchemaExtensions
-	eListLinksResponse                                             smithy.SchemaExtensions
-	eListLinksResponse_links                                       smithy.SchemaExtensions
-	eListLinksResponse_nextToken                                   smithy.SchemaExtensions
-	eListRequesterGatewaysRequest                                  smithy.SchemaExtensions
-	eListRequesterGatewaysRequest_maxResults                       smithy.SchemaExtensions
-	eListRequesterGatewaysRequest_nextToken                        smithy.SchemaExtensions
-	eListRequesterGatewaysResponse                                 smithy.SchemaExtensions
-	eListRequesterGatewaysResponse_gatewayIds                      smithy.SchemaExtensions
-	eListRequesterGatewaysResponse_nextToken                       smithy.SchemaExtensions
-	eListResponderGatewaysRequest                                  smithy.SchemaExtensions
-	eListResponderGatewaysRequest_maxResults                       smithy.SchemaExtensions
-	eListResponderGatewaysRequest_nextToken                        smithy.SchemaExtensions
-	eListResponderGatewaysResponse                                 smithy.SchemaExtensions
-	eListResponderGatewaysResponse_gatewayIds                      smithy.SchemaExtensions
-	eListResponderGatewaysResponse_nextToken                       smithy.SchemaExtensions
-	eListTagsForResourceRequest                                    smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                        smithy.SchemaExtensions
-	eListTagsForResourceResponse                                   smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                              smithy.SchemaExtensions
-	eListUpdatesRequest                                            smithy.SchemaExtensions
-	eListUpdatesRequest_gatewayId                                  smithy.SchemaExtensions
-	eListUpdatesRequest_linkId                                     smithy.SchemaExtensions
-	eListUpdatesRequest_ruleId                                     smithy.SchemaExtensions
-	eListUpdatesRequest_type                                       smithy.SchemaExtensions
-	eListUpdatesRequest_status                                     smithy.SchemaExtensions
-	eListUpdatesRequest_nextToken                                  smithy.SchemaExtensions
-	eListUpdatesRequest_maxResults                                 smithy.SchemaExtensions
-	eListUpdatesResponse                                           smithy.SchemaExtensions
-	eListUpdatesResponse_updates                                   smithy.SchemaExtensions
-	eListUpdatesResponse_nextToken                                 smithy.SchemaExtensions
-	ePutLinkFlowsRequest                                           smithy.SchemaExtensions
-	ePutLinkFlowsRequest_gatewayId                                 smithy.SchemaExtensions
-	ePutLinkFlowsRequest_linkId                                    smithy.SchemaExtensions
-	ePutLinkFlowsRequest_clientToken                               smithy.SchemaExtensions
-	ePutLinkFlowsRequest_lockToken                                 smithy.SchemaExtensions
-	ePutLinkFlowsRequest_flows                                     smithy.SchemaExtensions
-	ePutLinkFlowsResponse                                          smithy.SchemaExtensions
-	ePutLinkFlowsResponse_gatewayId                                smithy.SchemaExtensions
-	ePutLinkFlowsResponse_linkId                                   smithy.SchemaExtensions
-	ePutLinkFlowsResponse_status                                   smithy.SchemaExtensions
-	ePutLinkFlowsResponse_updateId                                 smithy.SchemaExtensions
-	eRejectLinkRequest                                             smithy.SchemaExtensions
-	eRejectLinkRequest_gatewayId                                   smithy.SchemaExtensions
-	eRejectLinkRequest_linkId                                      smithy.SchemaExtensions
-	eRejectLinkResponse                                            smithy.SchemaExtensions
-	eRejectLinkResponse_gatewayId                                  smithy.SchemaExtensions
-	eRejectLinkResponse_peerGatewayId                              smithy.SchemaExtensions
-	eRejectLinkResponse_status                                     smithy.SchemaExtensions
-	eRejectLinkResponse_createdAt                                  smithy.SchemaExtensions
-	eRejectLinkResponse_updatedAt                                  smithy.SchemaExtensions
-	eRejectLinkResponse_direction                                  smithy.SchemaExtensions
-	eRejectLinkResponse_flowModules                                smithy.SchemaExtensions
-	eRejectLinkResponse_pendingFlowModules                         smithy.SchemaExtensions
-	eRejectLinkResponse_attributes                                 smithy.SchemaExtensions
-	eRejectLinkResponse_logSettings                                smithy.SchemaExtensions
-	eRejectLinkResponse_connectivityType                           smithy.SchemaExtensions
-	eRejectLinkResponse_errorDetails                               smithy.SchemaExtensions
-	eRejectLinkResponse_linkId                                     smithy.SchemaExtensions
-	eTagResourceRequest                                            smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                smithy.SchemaExtensions
-	eTagResourceRequest_tags                                       smithy.SchemaExtensions
-	eTagResourceResponse                                           smithy.SchemaExtensions
-	eUntagResourceRequest                                          smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                              smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                  smithy.SchemaExtensions
-	eUntagResourceResponse                                         smithy.SchemaExtensions
-	eUpdateLinkRequest                                             smithy.SchemaExtensions
-	eUpdateLinkRequest_gatewayId                                   smithy.SchemaExtensions
-	eUpdateLinkRequest_linkId                                      smithy.SchemaExtensions
-	eUpdateLinkRequest_logSettings                                 smithy.SchemaExtensions
-	eUpdateLinkRequest_timeoutInMillis                             smithy.SchemaExtensions
-	eUpdateLinkRequest_clientToken                                 smithy.SchemaExtensions
-	eUpdateLinkModuleFlowRequest                                   smithy.SchemaExtensions
-	eUpdateLinkModuleFlowRequest_clientToken                       smithy.SchemaExtensions
-	eUpdateLinkModuleFlowRequest_gatewayId                         smithy.SchemaExtensions
-	eUpdateLinkModuleFlowRequest_linkId                            smithy.SchemaExtensions
-	eUpdateLinkModuleFlowRequest_modules                           smithy.SchemaExtensions
-	eUpdateLinkModuleFlowResponse                                  smithy.SchemaExtensions
-	eUpdateLinkModuleFlowResponse_gatewayId                        smithy.SchemaExtensions
-	eUpdateLinkModuleFlowResponse_linkId                           smithy.SchemaExtensions
-	eUpdateLinkModuleFlowResponse_status                           smithy.SchemaExtensions
-	eUpdateLinkModuleFlowResponse_updateId                         smithy.SchemaExtensions
-	eUpdateLinkResponse                                            smithy.SchemaExtensions
-	eUpdateLinkResponse_linkId                                     smithy.SchemaExtensions
-	eUpdateLinkResponse_status                                     smithy.SchemaExtensions
-	eUpdateLinkResponse_updateId                                   smithy.SchemaExtensions
-	eUpdateLinkRoutingRuleRequest                                  smithy.SchemaExtensions
-	eUpdateLinkRoutingRuleRequest_gatewayId                        smithy.SchemaExtensions
-	eUpdateLinkRoutingRuleRequest_linkId                           smithy.SchemaExtensions
-	eUpdateLinkRoutingRuleRequest_ruleId                           smithy.SchemaExtensions
-	eUpdateLinkRoutingRuleRequest_priority                         smithy.SchemaExtensions
-	eUpdateLinkRoutingRuleRequest_conditions                       smithy.SchemaExtensions
-	eUpdateLinkRoutingRuleRequest_clientToken                      smithy.SchemaExtensions
-	eUpdateLinkRoutingRuleResponse                                 smithy.SchemaExtensions
-	eUpdateLinkRoutingRuleResponse_ruleId                          smithy.SchemaExtensions
-	eUpdateLinkRoutingRuleResponse_status                          smithy.SchemaExtensions
-	eUpdateLinkRoutingRuleResponse_updatedAt                       smithy.SchemaExtensions
-	eUpdateLinkRoutingRuleResponse_updateId                        smithy.SchemaExtensions
-	eUpdateRequesterGatewayRequest                                 smithy.SchemaExtensions
-	eUpdateRequesterGatewayRequest_clientToken                     smithy.SchemaExtensions
-	eUpdateRequesterGatewayRequest_gatewayId                       smithy.SchemaExtensions
-	eUpdateRequesterGatewayRequest_description                     smithy.SchemaExtensions
-	eUpdateRequesterGatewayResponse                                smithy.SchemaExtensions
-	eUpdateRequesterGatewayResponse_gatewayId                      smithy.SchemaExtensions
-	eUpdateRequesterGatewayResponse_status                         smithy.SchemaExtensions
-	eUpdateResponderGatewayRequest                                 smithy.SchemaExtensions
-	eUpdateResponderGatewayRequest_domainName                      smithy.SchemaExtensions
-	eUpdateResponderGatewayRequest_port                            smithy.SchemaExtensions
-	eUpdateResponderGatewayRequest_protocol                        smithy.SchemaExtensions
-	eUpdateResponderGatewayRequest_listenerConfig                  smithy.SchemaExtensions
-	eUpdateResponderGatewayRequest_trustStoreConfiguration         smithy.SchemaExtensions
-	eUpdateResponderGatewayRequest_managedEndpointConfiguration    smithy.SchemaExtensions
-	eUpdateResponderGatewayRequest_clientToken                     smithy.SchemaExtensions
-	eUpdateResponderGatewayRequest_gatewayId                       smithy.SchemaExtensions
-	eUpdateResponderGatewayRequest_description                     smithy.SchemaExtensions
-	eUpdateResponderGatewayRequest_clientRoutingPolicy             smithy.SchemaExtensions
-	eUpdateResponderGatewayResponse                                smithy.SchemaExtensions
-	eUpdateResponderGatewayResponse_gatewayId                      smithy.SchemaExtensions
-	eUpdateResponderGatewayResponse_status                         smithy.SchemaExtensions
-	eUpdateResponderGatewayResponse_clientRoutingPolicy            smithy.SchemaExtensions
-	eUpdateResponderGatewayResponse_updateId                       smithy.SchemaExtensions
+const ns = "com.amazonaws.rtbfabric"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAcceptLink                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AcceptLink"}
-	iAssociateCertificate                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AssociateCertificate"}
-	iCreateInboundExternalLink           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateInboundExternalLink"}
-	iCreateLink                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateLink"}
-	iCreateLinkRoutingRule               = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateLinkRoutingRule"}
-	iCreateOutboundExternalLink          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateOutboundExternalLink"}
-	iCreateRequesterGateway              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateRequesterGateway"}
-	iCreateResponderGateway              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateResponderGateway"}
-	iDeleteInboundExternalLink           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteInboundExternalLink"}
-	iDeleteLink                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteLink"}
-	iDeleteLinkRoutingRule               = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteLinkRoutingRule"}
-	iDeleteOutboundExternalLink          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteOutboundExternalLink"}
-	iDeleteRequesterGateway              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteRequesterGateway"}
-	iDeleteResponderGateway              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteResponderGateway"}
-	iDisassociateCertificate             = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DisassociateCertificate"}
-	iGetAvailableModule                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetAvailableModule"}
-	iGetAvailableModuleVersion           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetAvailableModuleVersion"}
-	iGetCertificateAssociation           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetCertificateAssociation"}
-	iGetInboundExternalLink              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetInboundExternalLink"}
-	iGetLink                             = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetLink"}
-	iGetLinkRoutingRule                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetLinkRoutingRule"}
-	iGetOutboundExternalLink             = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetOutboundExternalLink"}
-	iGetRequesterGateway                 = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetRequesterGateway"}
-	iGetResponderGateway                 = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetResponderGateway"}
-	iGetUpdate                           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetUpdate"}
-	iListAvailableModules                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListAvailableModules"}
-	iListAvailableModuleVersions         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListAvailableModuleVersions"}
-	iListCertificateAssociations         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListCertificateAssociations"}
-	iListLinkRoutingRules                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListLinkRoutingRules"}
-	iListLinks                           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListLinks"}
-	iListRequesterGateways               = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListRequesterGateways"}
-	iListResponderGateways               = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListResponderGateways"}
-	iListTagsForResource                 = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListTagsForResource"}
-	iListUpdates                         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListUpdates"}
-	iPutLinkFlows                        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "PutLinkFlows"}
-	iRejectLink                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "RejectLink"}
-	iTagResource                         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "TagResource"}
-	iUntagResource                       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UntagResource"}
-	iUpdateLink                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateLink"}
-	iUpdateLinkModuleFlow                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateLinkModuleFlow"}
-	iUpdateLinkRoutingRule               = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateLinkRoutingRule"}
-	iUpdateRequesterGateway              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateRequesterGateway"}
-	iUpdateResponderGateway              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateResponderGateway"}
-	i_RTBFabric                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "RTBFabric"}
-	iAccessDeniedException               = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AccessDeniedException"}
-	i_AcmCertificateArn                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AcmCertificateArn"}
-	iAction                              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "Action"}
-	i_ActivationPercentage               = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ActivationPercentage"}
-	i_AutoScalingGroupName               = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AutoScalingGroupName"}
-	i_AutoScalingGroupNameList           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AutoScalingGroupNameList"}
-	iAutoScalingGroupsConfiguration      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AutoScalingGroupsConfiguration"}
-	iAvailableModuleSummary              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AvailableModuleSummary"}
-	i_AvailableModuleSummaryList         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AvailableModuleSummaryList"}
-	iAvailableModuleVersionSummary       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AvailableModuleVersionSummary"}
-	i_AvailableModuleVersionSummaryList  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AvailableModuleVersionSummaryList"}
-	i_AwsResourceId                      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AwsResourceId"}
-	i_AwsResourceIdList                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AwsResourceIdList"}
-	i_Base64EncodedCertificateChain      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "Base64EncodedCertificateChain"}
-	iCertificateAssociationStatus        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CertificateAssociationStatus"}
-	iCertificateAssociationSummary       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CertificateAssociationSummary"}
-	i_CertificateAssociationSummaryList  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CertificateAssociationSummaryList"}
-	i_CertificateAuthorityCertificates   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CertificateAuthorityCertificates"}
-	iClientRoutingPolicy                 = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ClientRoutingPolicy"}
-	i_ClientToken                        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ClientToken"}
-	iConfigurableAction                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ConfigurableAction"}
-	i_ConfigurableActionList             = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ConfigurableActionList"}
-	i_ConfigurationSchema                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ConfigurationSchema"}
-	i_ConfigurationValues                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ConfigurationValues"}
-	iConflictException                   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ConflictException"}
-	iConnectivityType                    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ConnectivityType"}
-	i_CustomerProvidedId                 = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CustomerProvidedId"}
-	i_DomainName                         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DomainName"}
-	iEksEndpointsConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "EksEndpointsConfiguration"}
-	iErrorCode                           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ErrorCode"}
-	iErrorDetail                         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ErrorDetail"}
-	i_ErrorDetails                       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ErrorDetails"}
-	iFailureMode                         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "FailureMode"}
-	iFilter                              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "Filter"}
-	i_FilterConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "FilterConfiguration"}
-	i_FilterCriteria                     = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "FilterCriteria"}
-	iFilterCriterion                     = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "FilterCriterion"}
-	iFilterType                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "FilterType"}
-	iFlow                                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "Flow"}
-	i_FlowList                           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "FlowList"}
-	iFlowModule                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "FlowModule"}
-	i_FlowModuleList                     = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "FlowModuleList"}
-	i_FlowModuleName                     = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "FlowModuleName"}
-	i_FlowModuleNameList                 = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "FlowModuleNameList"}
-	i_FlowName                           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "FlowName"}
-	iFlowPhase                           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "FlowPhase"}
-	i_FlowPhaseList                      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "FlowPhaseList"}
-	iFlowPipeline                        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "FlowPipeline"}
-	i_GatewayId                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GatewayId"}
-	i_GatewayIdList                      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GatewayIdList"}
-	iGatewayType                         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GatewayType"}
-	iHeaderTagAction                     = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "HeaderTagAction"}
-	iHealthCheckConfig                   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "HealthCheckConfig"}
-	iInternalServerException             = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "InternalServerException"}
-	i_KubernetesClusterName              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "KubernetesClusterName"}
-	i_KubernetesEndpointsResourceName    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "KubernetesEndpointsResourceName"}
-	i_KubernetesNamespace                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "KubernetesNamespace"}
-	iLinkApplicationLogConfiguration     = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "LinkApplicationLogConfiguration"}
-	iLinkApplicationLogSampling          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "LinkApplicationLogSampling"}
-	iLinkAttributes                      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "LinkAttributes"}
-	iLinkConfigParameters                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "LinkConfigParameters"}
-	iLinkDirection                       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "LinkDirection"}
-	iLinkFlowParameters                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "LinkFlowParameters"}
-	i_LinkId                             = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "LinkId"}
-	i_LinkList                           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "LinkList"}
-	iLinkLogSettings                     = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "LinkLogSettings"}
-	i_LinkRoutingRuleList                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "LinkRoutingRuleList"}
-	iLinkRoutingRuleSummary              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "LinkRoutingRuleSummary"}
-	iLinkStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "LinkStatus"}
-	iLinkTarget                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "LinkTarget"}
-	i_LinkTimeoutInMillis                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "LinkTimeoutInMillis"}
-	iListenerConfig                      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListenerConfig"}
-	iListLinksResponseStructure          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListLinksResponseStructure"}
-	i_LockToken                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "LockToken"}
-	iManagedEndpointConfiguration        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ManagedEndpointConfiguration"}
-	i_ModuleArn                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ModuleArn"}
-	iModuleConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ModuleConfiguration"}
-	i_ModuleConfigurationList            = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ModuleConfigurationList"}
-	i_ModuleDescription                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ModuleDescription"}
-	i_ModuleId                           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ModuleId"}
-	i_ModuleName                         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ModuleName"}
-	iModuleParameters                    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ModuleParameters"}
-	iModulePermission                    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ModulePermission"}
-	i_ModulePermissionList               = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ModulePermissionList"}
-	i_ModuleVersionArn                   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ModuleVersionArn"}
-	iModuleVersionStatus                 = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ModuleVersionStatus"}
-	iNoBidAction                         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "NoBidAction"}
-	iNoBidModuleParameters               = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "NoBidModuleParameters"}
-	iOpenRtbAttributeModuleParameters    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "OpenRtbAttributeModuleParameters"}
-	iPhasedPipeline                      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "PhasedPipeline"}
-	iProtocol                            = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "Protocol"}
-	i_ProtocolList                       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ProtocolList"}
-	iQueryStringKeyValuePair             = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "QueryStringKeyValuePair"}
-	iRateLimiterModuleParameters         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "RateLimiterModuleParameters"}
-	i_ReleaseNotes                       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ReleaseNotes"}
-	iRequesterGatewayStatus              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "RequesterGatewayStatus"}
-	iResourceNotFoundException           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ResourceNotFoundException"}
-	i_ResponderErrorMasking              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ResponderErrorMasking"}
-	iResponderErrorMaskingAction         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ResponderErrorMaskingAction"}
-	iResponderErrorMaskingForHttpCode    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ResponderErrorMaskingForHttpCode"}
-	iResponderErrorMaskingLoggingType    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ResponderErrorMaskingLoggingType"}
-	i_ResponderErrorMaskingLoggingTypes  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ResponderErrorMaskingLoggingTypes"}
-	iResponderGatewayConfigParameters    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ResponderGatewayConfigParameters"}
-	iResponderGatewayStatus              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ResponderGatewayStatus"}
-	iRoutingRuleParameters               = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "RoutingRuleParameters"}
-	iRoutingRuleTarget                   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "RoutingRuleTarget"}
-	i_RtbTaggableResourceArn             = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "RtbTaggableResourceArn"}
-	iRuleCondition                       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "RuleCondition"}
-	i_RuleId                             = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "RuleId"}
-	i_RulePriority                       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "RulePriority"}
-	iRuleStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "RuleStatus"}
-	i_SecurityGroupId                    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "SecurityGroupId"}
-	i_SecurityGroupIdList                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "SecurityGroupIdList"}
-	i_SelectedActionList                 = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "SelectedActionList"}
-	i_SemanticVersion                    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "SemanticVersion"}
-	iSequentialPipeline                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "SequentialPipeline"}
-	iServiceQuotaExceededException       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ServiceQuotaExceededException"}
-	i_StatusCodeMatcher                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "StatusCodeMatcher"}
-	i_SubnetId                           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "SubnetId"}
-	i_SubnetIdList                       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "SubnetIdList"}
-	iSubscriptionStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "SubscriptionStatus"}
-	iSubscriptionType                    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "SubscriptionType"}
-	i_TagKey                             = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "TagKey"}
-	i_TagKeyList                         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "TagKeyList"}
-	i_TagsMap                            = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "TagsMap"}
-	i_TagValue                           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "TagValue"}
-	iThrottlingException                 = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ThrottlingException"}
-	iTrustStoreConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "TrustStoreConfiguration"}
-	iUpdate                              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "Update"}
-	i_UpdateId                           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateId"}
-	iUpdateParameters                    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateParameters"}
-	iUpdateStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateStatus"}
-	iUpdateSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateSummary"}
-	i_UpdateSummaryList                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateSummaryList"}
-	iUpdateTarget                        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateTarget"}
-	iUpdateType                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateType"}
-	i_URI                                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "URI"}
-	i_URL                                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "URL"}
-	iValidationException                 = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ValidationException"}
-	i_ValueList                          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ValueList"}
-	i_Version                            = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "Version"}
-	i_VpcId                              = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "VpcId"}
-	iAcceptLinkRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AcceptLinkRequest"}
-	iAcceptLinkResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AcceptLinkResponse"}
-	iAssociateCertificateRequest         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AssociateCertificateRequest"}
-	iAssociateCertificateResponse        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "AssociateCertificateResponse"}
-	iCreateInboundExternalLinkRequest    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateInboundExternalLinkRequest"}
-	iCreateInboundExternalLinkResponse   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateInboundExternalLinkResponse"}
-	iCreateLinkRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateLinkRequest"}
-	iCreateLinkResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateLinkResponse"}
-	iCreateLinkRoutingRuleRequest        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateLinkRoutingRuleRequest"}
-	iCreateLinkRoutingRuleResponse       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateLinkRoutingRuleResponse"}
-	iCreateOutboundExternalLinkRequest   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateOutboundExternalLinkRequest"}
-	iCreateOutboundExternalLinkResponse  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateOutboundExternalLinkResponse"}
-	iCreateRequesterGatewayRequest       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateRequesterGatewayRequest"}
-	iCreateRequesterGatewayResponse      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateRequesterGatewayResponse"}
-	iCreateResponderGatewayRequest       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateResponderGatewayRequest"}
-	iCreateResponderGatewayResponse      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "CreateResponderGatewayResponse"}
-	iDeleteInboundExternalLinkRequest    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteInboundExternalLinkRequest"}
-	iDeleteInboundExternalLinkResponse   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteInboundExternalLinkResponse"}
-	iDeleteLinkRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteLinkRequest"}
-	iDeleteLinkResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteLinkResponse"}
-	iDeleteLinkRoutingRuleRequest        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteLinkRoutingRuleRequest"}
-	iDeleteLinkRoutingRuleResponse       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteLinkRoutingRuleResponse"}
-	iDeleteOutboundExternalLinkRequest   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteOutboundExternalLinkRequest"}
-	iDeleteOutboundExternalLinkResponse  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteOutboundExternalLinkResponse"}
-	iDeleteRequesterGatewayRequest       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteRequesterGatewayRequest"}
-	iDeleteRequesterGatewayResponse      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteRequesterGatewayResponse"}
-	iDeleteResponderGatewayRequest       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteResponderGatewayRequest"}
-	iDeleteResponderGatewayResponse      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DeleteResponderGatewayResponse"}
-	iDisassociateCertificateRequest      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DisassociateCertificateRequest"}
-	iDisassociateCertificateResponse     = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "DisassociateCertificateResponse"}
-	iGetAvailableModuleRequest           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetAvailableModuleRequest"}
-	iGetAvailableModuleResponse          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetAvailableModuleResponse"}
-	iGetAvailableModuleVersionRequest    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetAvailableModuleVersionRequest"}
-	iGetAvailableModuleVersionResponse   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetAvailableModuleVersionResponse"}
-	iGetCertificateAssociationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetCertificateAssociationRequest"}
-	iGetCertificateAssociationResponse   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetCertificateAssociationResponse"}
-	iGetInboundExternalLinkRequest       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetInboundExternalLinkRequest"}
-	iGetInboundExternalLinkResponse      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetInboundExternalLinkResponse"}
-	iGetLinkRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetLinkRequest"}
-	iGetLinkResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetLinkResponse"}
-	iGetLinkRoutingRuleRequest           = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetLinkRoutingRuleRequest"}
-	iGetLinkRoutingRuleResponse          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetLinkRoutingRuleResponse"}
-	iGetOutboundExternalLinkRequest      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetOutboundExternalLinkRequest"}
-	iGetOutboundExternalLinkResponse     = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetOutboundExternalLinkResponse"}
-	iGetRequesterGatewayRequest          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetRequesterGatewayRequest"}
-	iGetRequesterGatewayResponse         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetRequesterGatewayResponse"}
-	iGetResponderGatewayRequest          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetResponderGatewayRequest"}
-	iGetResponderGatewayResponse         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetResponderGatewayResponse"}
-	iGetUpdateRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetUpdateRequest"}
-	iGetUpdateResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "GetUpdateResponse"}
-	iListAvailableModulesRequest         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListAvailableModulesRequest"}
-	iListAvailableModulesResponse        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListAvailableModulesResponse"}
-	iListAvailableModuleVersionsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListAvailableModuleVersionsRequest"}
-	iListAvailableModuleVersionsResponse = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListAvailableModuleVersionsResponse"}
-	iListCertificateAssociationsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListCertificateAssociationsRequest"}
-	iListCertificateAssociationsResponse = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListCertificateAssociationsResponse"}
-	iListLinkRoutingRulesRequest         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListLinkRoutingRulesRequest"}
-	iListLinkRoutingRulesResponse        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListLinkRoutingRulesResponse"}
-	iListLinksRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListLinksRequest"}
-	iListLinksResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListLinksResponse"}
-	iListRequesterGatewaysRequest        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListRequesterGatewaysRequest"}
-	iListRequesterGatewaysResponse       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListRequesterGatewaysResponse"}
-	iListResponderGatewaysRequest        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListResponderGatewaysRequest"}
-	iListResponderGatewaysResponse       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListResponderGatewaysResponse"}
-	iListTagsForResourceRequest          = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListTagsForResourceResponse"}
-	iListUpdatesRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListUpdatesRequest"}
-	iListUpdatesResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "ListUpdatesResponse"}
-	iPutLinkFlowsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "PutLinkFlowsRequest"}
-	iPutLinkFlowsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "PutLinkFlowsResponse"}
-	iRejectLinkRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "RejectLinkRequest"}
-	iRejectLinkResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "RejectLinkResponse"}
-	iTagResourceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "TagResourceRequest"}
-	iTagResourceResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "TagResourceResponse"}
-	iUntagResourceRequest                = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UntagResourceRequest"}
-	iUntagResourceResponse               = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UntagResourceResponse"}
-	iUpdateLinkRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateLinkRequest"}
-	iUpdateLinkModuleFlowRequest         = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateLinkModuleFlowRequest"}
-	iUpdateLinkModuleFlowResponse        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateLinkModuleFlowResponse"}
-	iUpdateLinkResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateLinkResponse"}
-	iUpdateLinkRoutingRuleRequest        = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateLinkRoutingRuleRequest"}
-	iUpdateLinkRoutingRuleResponse       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateLinkRoutingRuleResponse"}
-	iUpdateRequesterGatewayRequest       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateRequesterGatewayRequest"}
-	iUpdateRequesterGatewayResponse      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateRequesterGatewayResponse"}
-	iUpdateResponderGatewayRequest       = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateResponderGatewayRequest"}
-	iUpdateResponderGatewayResponse      = smithy.ShapeName{Namespace: "com.amazonaws.rtbfabric", Name: "UpdateResponderGatewayResponse"}
-	pString                              = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pUnit                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pInteger                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pDouble                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pFloat                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Float"}
-	pBoolean                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eEYFH,
+	eq6mA,
+	eaeMV,
+	eB0Y0,
+	e35QW,
+	eP2O8,
+	eUuDG,
+	e2xSR,
+	ewAIy,
+	eVsjG,
+	eemIT,
+	eRef3,
+	eyekL,
+	e3qxk,
+	e0aEj,
+	eHihY,
+	eFbmm,
+	eLsk4,
+	eOaVz,
+	eypyH,
+	eFJaQ,
+	e1OZE,
+	eUxXE,
+	erlRl,
+	eAmQr,
+	eNHam,
+	eUsYv,
+	ekzQt,
+	efICc,
+	ea7fd,
+	eLSJ9,
+	e948V,
+	eM9Sf,
+	eyxKQ,
+	eUbAX,
+	e9wVO,
+	eTF9d,
+	edZFM,
+	eEDoQ,
+	eYWZp,
+	eEgJm,
+	evKPr,
+	eqvX6,
+	eaUlk,
+	erhKV, eeVOu,
+	ejgku,
+	ewjkT, eze4D, eXoT7,
+	egCyk,
+	eMbtW,
+	eOqWx, eaq4B,
+	eoaBW, ewChF, ezSrw, e6DRr,
+	eyJKj, eULS1, eRfPZ, ecMUQ, eXoqC, efyZX, eouyG,
+	eX6ZN, eoyMP,
+	ewV2s, eSo5u, eTjuO, e57mH, eUlK4,
+	eJqjK, e5d2p,
+	eL8oM,
+	e1bLT, eJZnz,
+	eCo07,
+	eW4Z7, eIbxC, eyymS, eOfE6, eQOrV, eMa7I,
+	ebHjp, e568m, eJdw4, ebOV1, eJGbF,
+	eRonz, e4Tcl,
+	eTPUf, eRFZZ,
+	eLRKt, eqEix, eX4zq,
+	eMQq9,
+	e86xS, eR3lI, ePrl0, efutt, ensxk,
+	e6mdM, e8z9q,
+	efhCq,
+	edJvb,
+	erXRE, eXdI4,
+	euaoH, e9gzD, eqDJI, e8ZBD, eQwbL,
+	eNKBh,
+	evlIr,
+	eSxcX, eSDhf, eneCk, ewxmY, en8BO, emD5s, e5388,
+	eqfQd, elPhq, ebqxd, e6SAt, eZvtg, eF0sM, e7wLq,
+	eIqub, eJqlb, eiBbu, ePe67,
+	ex57A, eW9wS,
+	eT8gl, e428x, eMQDw,
+	eq2Rq, e5fGE,
+	eLbtC, epGYh,
+	eafSS, eLqxo,
+	e8rgu, elapb, eywYk,
+	eZShn, ehngd, eONgv,
+	e5WqO, eNSM2, eeGgC,
+	ewZRi, et0bn,
+	eWuvY, e89Mn, eqweA, eYoFf, e6Ba9, epWhd, eLT1E,
+	edUr7, eJ9Rz,
+	eZkoK,
+	esUw8, e1XRY,
+	eMowq,
+	ePpYj, e16c8,
+	eOZrj, eyQGl,
+	eANlu, esZSz, eN9oq,
+	eILXb,
+	eUiDh, eMJS7,
+	e9L72, ecOij, eIei6,
+	eeXSR, exWRq, eNTSV,
+	eKsI5, eKuVC, en0yd, euT7w, ejgHt, exJ2m, edYFQ, eFos0, eJ5rk,
+	ew1MU, eFXmQ,
+	eMXXJ,
+	ezHd4,
+	e9orH,
+	eTG0G, epSls,
+	e6qCo, ehmaV, ezXQR,
+	elMhV, evJp6, eR4xt,
+	ebpow, eMEDi, eWlNo,
+	eJBLY, eNvH3, e0PRv,
+	eNx8q, ek9fu, eZ3Dc,
+	eVlGX,
+	eKIMd, ee3YQ,
+	ekhai, eGzWH,
+	esBtB, eeAdt,
+	eqREs, eVV7r, edy2Q, ek8u1, eQc9Y, eMU62, ektTp, eT6ZS,
+	edMEP, e6FM3, eHp42, eGqFI, eEXDb, eUSQF, eXTGv, exYwM, eEHdn, emegf, ega6R, eiEYJ, eyGpb, e5mEW, eZvBy, eXU9d,
+	eTrEZ, egcyL,
+	eOndq,
+	eVohs, eTfKB,
+	efXph, emnKt, egj8E, eZtdE, eACuk, eOM95, errjN, eRpC8, e4OA6, eAzLX, e7TOK, eQGM2, eDRLK, e8nmY, eCF0y, eq7aE,
+	eSweE,
+	eWEZd, eb4Ci, eirnP,
+	ehnJO,
+	enbKS, e6z8f, ehFVi, eBE0G, eT2lX,
+	ejCpz, eUYrW,
+	e77DJ,
+	eyvdz,
+	e1YDI,
+	edzVK, eK8Kn, evnVM, eb67J,
+	ebkdY, eLevM, eHXrn, enJvj, eMXzP, eaxBk, eAqFV,
+	eCeKy, e7RRh,
+	e1zJi,
+	ejjQp, eKGnp, eZ71O, e0gvm, elJIj,
+	eE2O7, eY9jG,
+	eW9W7, eVVf4, egj7u, eKVXn,
+	e1Ej6, eaVeE, eu4HO, eA1xe, eAJEF,
+	efjAz, eMdCQ,
+	efxsP, ewHFX, e7a3i,
+	ezNo6, emUiU,
+	eXvfv, eZKKD, eIkk3,
+	eziMr, e4jCO,
+	eiX0n,
+	eqG9H, eyBti, ejov1, eP9Qm, eUcy2, e8oyZ, evYWq, eS3aV, e43Hf, eUEzk, eNWXs, e1ruI,
+	evunP, ezfzD,
+	eq199, eBzfz,
+	eyg8E, envxm, eeINU,
+	eBUwl, eWs8D, eA62a, edpBu, eHZos,
+	epLhz, eomrJ, eBoFO, en6ET,
+	e1gAb, eVTNd,
+	ecF0W, eRZM6, eTuhW, e1Vnu, eJ6E7, e8X77, efzgY, eHyiY, eW4G8,
+	eiRcU, erzpT, eATVl, ev3lk, eSqwB, ek6cU, eBzoO, eIrf2, ej1wn, ec4QZ, eJhZI, ejT4w,
+	edeY0, eZJkt, eKQPG,
+	eG63b, eBtL4, eV968,
+	eSc2X,
+	eVWnV, edkPZ, esJFw, eCXH3, eR0xx, eR7iq, enMcQ,
+	e64TD,
+	e9reb,
+	eW48l, evUrj, eh5WS, e5wen, eyuZ7, eL8d6, ebIHF, ewHOo, e2iRo,
+	eGTa8,
+	eUtfC, eLJFp,
+	e8Vcx, ePAKX,
+	eXthf,
+	exwJ5, eMgoV,
+	e0a0b, eqpX5,
+	erqsd,
+	epeDF,
+	ebXvG, exg2m,
+	e0gBh, eZD3L, eV1QY,
+	eYUkC, eMemW, eV6wU, eJZYo,
+	enU9A,
+	eB7IJ, euv5f,
+	eKRKN, eH8Qe, er0GT,
+	eH8rv,
+	eOkKV, eJb8b,
+	e70G9, eEdZw,
+	e97xP, ewOP4, eeUFL, eQlhF, ez6ys, eEfl3, e9KpH, eUZjw,
+	erzQa,
+	eP4oK, e454r, eXWNO, eqwSH, eukSy,
+	eESWe, eGIzm, enZYw, eI4dT,
+	eMxKP, esAEI, eVr0U, eVMPB, eGq7P,
+	exNaY, eDoDY,
+	euy0r, eeuQ7, e6ixq, erj9l,
+	eIfkW, emnZn, ecghj, eMQQV, eFgZ1,
+	ePrAY,
+	emidu,
+	eOfYK, eCVAt,
+	eoPJX, eyWij,
+	eo6Dg,
+	ebhaQ,
+	eCwmL, eh5p8, e65IA, eFQck, evNQ2, eyVPI,
+	eLpRn, eLQHo, ejy4K, eCZQj, eZspj, edklF, eMOVM, eHyJ7, eomBd, eTrW9, ekoIT, ei5ez, e3vqx, eyN5G,
+	epeiu, exHlx, erTBm, e5rYS,
+	eswg6, eQLz2, e3Uuu, eJ0Zl,
+	euxZA, eglAk, eRApc, evGWe, e5Zum, eCfyH,
+	enEeS, eLTMM, eXcft, eBWAx, e59sq,
+	eiIZo, eM2b0, eiYvE, eJMk5, eKnT3, eTjht, e6Dvg, eoxTo,
+	eTTUb, exOgs, eYc4j, e7iau, eBTfn, ezypL, eVQ4L, eaz8F, ehpie, eQSwN, ephFy, e8ulx, eIfSM, eQeeS, ePW3K,
+	e79rl, eHrZl, e1gOA, eh4vS, ezA0u, eqggr, e6dnK,
+	eCtz4, e0quG, ec3aa, eUd4B,
+	eRRTI, eqvrw, eOpJg, eWcZe, eHoTw, eyRkI, eXuA6,
+	ecfD7, ev3OE, e0aPd, eXOFz,
+	eT599, eIKJ4, eEbXL, ekspB, ecFOw, eCLz8, eUgMU,
+	ex6VH, eJGZs, en8KF, e1iii,
+	elIFo, e3FSI, erLLs, eCCRT, eU5j3, eYHxp, eJ4Mm, eh1VW, eivV5, eIWgg, eG7jr, e6pol, et7Ge, eZ0Ti, e1eSJ,
+	egIhb, eJjRY, ef8kb, efeIJ, erYxt, eX4DJ,
+	eiPnE, eVMiF, ej8Bu,
+	eAhlf, e5boJ, eL5bM,
+	eXLug, eUZcq, eB6pn,
+	eLvF5, euchD, e21e0,
+	eUwX4, esrKN, eBiEL, efGK5,
+	eTiOL, eedJw, efN5G,
+	eHPZp, ezI3e, e7k1g,
+	eF4F2, eAcOF, eLBed,
+	eeFbJ, etVv1,
+	ehPeB, etnb7, eD46q,
+	e0zZh, e9Au8,
+	eEE5y, eKbab, epUmY,
+	eCnzB, eNmPQ, ejwWj,
+	eErnF, eKkXO, eK1Yf, e44a5,
+	eAo86, e5uIQ,
+	eqse5, e58W5, e004I, eLnrL, etEOz, e0eGk, ezuLd, eaLok, etPWX,
+	eWwRB, e7usJ, eCMdO,
+	e2DMf, eXNBh, eIC75, eb1lL, esdiC, e9kt4, eeQL4, elLt6, ekG1Z, eSmUf, eoQ5I,
+	eQ7Kc, eCCtJ, ePFVf,
+	enLiL, eqA7Q, e21nB, euzvT, eUEBf, eIdZZ, eNIx9,
+	eJUvi, euX2x, e7qvm,
+	eLoQy, eUnWq, eOZ5I, eFSFL, eIIKc, eikAp, e2RoO, etE8u, eIEgk, eGBGV, ezRM1, eyOSY, eoFVR, eCauC, ecK4v, eWZJp,
+	e34KH, ebTL0, eUCZD,
+	eqrg6, eJM5r, etKjR, e9Hre, eGkNL, eiK2I, e49oy, egv6A, eq51w, eVolA, eNTmW, ehaU6, ennIW, eA0UX, ehi50, ennAT, eJctm, ekHFH, e71oA,
+	eEBfi, eqIQg, eZtw4, emp1a,
+	eaAsk, eZPRP, eSzqn, eFhQY, e0b4K, eBlCh, eaRdT, eUhW6, ebk1t, ecF5p, exsZP,
+	e7uzL, eSjOk, ebKdB,
+	e80nr, e8V8Y, eFnlF, eKAXc, er6T3, eoRl7, emKbB, epCId, egBE3, eYYYr, eQQUf, ewqTD, eftAc, eQ1Mp, e3EJW, eie2Y,
+	e9q98, eVilg,
+	ebiAr, efpZ7, ekpi8, emvg4, e8XoP, e2FCU, eh79X, eyLmn, emLuX, eKatf, eWJZd, eiTpp, eMrMP, egJ1A,
+	euFEs, eZW5V,
+	e3N8G, eW4hH, eCHgb, eUVLi, eMipz, e01ma, eQhHy, ebHgJ, eiIG5, eGYOI, eSBKp, e0QnX, e1iIj, ejyRw, eCJFd, e3VQA, ennHr, eRqks, e6bfm, eVVpo, eYyQu, eTGEY, eCEuB,
+	eTPbc, ecIs3, ertbJ,
+	eh9v5, eFTco,
+	ev6wg, eLNNt, exJ3g, eUnNY,
+	eTTqE, eKABa, ejWlz,
+	eogFD, eMGpV, eWOGN, eQr7L, e6BTe,
+	e3EUk, eP8Hi, eXoN8, ejJMj,
+	eWWxx, eBJbs, e1V1H, emMih,
+	edoPc, ex1yf, eKaFb,
+	erEEv, ezk4y, eTpdl, e6DIB, er549,
+	er7P8, eIWOo, eRO6w,
+	eKzAu, ewizf, evu78, eWqpc,
+	e8BKC, eKzee, eCrVD,
+	er0KQ, eJx3w, eArtd,
+	ehwSa, eIOZz, eX7e4,
+	eAgwk, eF9xI, evLjj,
+	eTHNv, exBuu, evpFJ,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eihc7, e589x, eKQR7, e7Vri, e9GIW, eTaS0, e4dGK, eq0R0,
+	e4Qb1, e4A9r, eqtUg,
+	efiwb, esH6c, eWy8E, ecTA7, e8wbl, e7GnQ,
+	erde7, eBdUV, esKh4, e4KbH, eymOY,
+	evbwb, e8Dmo, e23D6,
+	eOaJK, e89lj, elKia, eIMwt, eVVhJ, eu7dv, eAajA, eziN6, eEvd1, erNaG, eTqb5, e4OvR, eQvDc, eRk8h,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eEltk, eWe2b, eID3I, eJ8Go, eyH97, et73T,
+	e0UxK, eSnPG, e3eWN, elbvs, edk4H,
+	eCJrM, ezHnq, et5rc, eII9p, evHgf,
+	ecMUe, exfVh, eUaym, e8Y1D,
+	eN7jq, eWvLQ, eUTji, ecKOi, eQQao, ehMM4, eLeMF,
+	euHe0, eU48e, eOsBd, elEJA, eWrpd,
+	ee8D7, eoZBy, eKRiy, edubO,
+	egU9q, efxrh, eLWks,
+	eECFL, eCL41, eirTt, efVOn, esUeS, eBpTE, eoNGo, ecIXo, etEVe, eUI3r, eZJ0M,
+	e0P3z, eFH3B, eeAfQ, e8ARI, eXjR0 smithy.SchemaExtensions
+
+var iEYFH = n("AcceptLink")
+var iq6mA = n("AssociateCertificate")
+var iaeMV = n("CreateInboundExternalLink")
+var iB0Y0 = n("CreateLink")
+var i35QW = n("CreateLinkRoutingRule")
+var iP2O8 = n("CreateOutboundExternalLink")
+var iUuDG = n("CreateRequesterGateway")
+var i2xSR = n("CreateResponderGateway")
+var iwAIy = n("DeleteInboundExternalLink")
+var iVsjG = n("DeleteLink")
+var iemIT = n("DeleteLinkRoutingRule")
+var iRef3 = n("DeleteOutboundExternalLink")
+var iyekL = n("DeleteRequesterGateway")
+var i3qxk = n("DeleteResponderGateway")
+var i0aEj = n("DisassociateCertificate")
+var iHihY = n("GetAvailableModule")
+var iFbmm = n("GetAvailableModuleVersion")
+var iLsk4 = n("GetCertificateAssociation")
+var iOaVz = n("GetInboundExternalLink")
+var iypyH = n("GetLink")
+var iFJaQ = n("GetLinkRoutingRule")
+var i1OZE = n("GetOutboundExternalLink")
+var iUxXE = n("GetRequesterGateway")
+var irlRl = n("GetResponderGateway")
+var iAmQr = n("GetUpdate")
+var iNHam = n("ListAvailableModules")
+var iUsYv = n("ListAvailableModuleVersions")
+var ikzQt = n("ListCertificateAssociations")
+var ifICc = n("ListLinkRoutingRules")
+var ia7fd = n("ListLinks")
+var iLSJ9 = n("ListRequesterGateways")
+var i948V = n("ListResponderGateways")
+var iM9Sf = n("ListTagsForResource")
+var iyxKQ = n("ListUpdates")
+var iUbAX = n("PutLinkFlows")
+var i9wVO = n("RejectLink")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iEDoQ = n("UpdateLink")
+var iYWZp = n("UpdateLinkModuleFlow")
+var iEgJm = n("UpdateLinkRoutingRule")
+var ivKPr = n("UpdateRequesterGateway")
+var iqvX6 = n("UpdateResponderGateway")
+var iaUlk = n("RTBFabric")
+var irhKV = n("AccessDeniedException")
+var ijgku = n("AcmCertificateArn")
+var iwjkT = n("Action")
+var igCyk = n("ActivationPercentage")
+var iMbtW = n("AutoScalingGroupName")
+var iOqWx = n("AutoScalingGroupNameList")
+var ioaBW = n("AutoScalingGroupsConfiguration")
+var iyJKj = n("AvailableModuleSummary")
+var iX6ZN = n("AvailableModuleSummaryList")
+var iwV2s = n("AvailableModuleVersionSummary")
+var iJqjK = n("AvailableModuleVersionSummaryList")
+var iL8oM = n("AwsResourceId")
+var i1bLT = n("AwsResourceIdList")
+var iCo07 = n("Base64EncodedCertificateChain")
+var iW4Z7 = n("CertificateAssociationStatus")
+var ibHjp = n("CertificateAssociationSummary")
+var iRonz = n("CertificateAssociationSummaryList")
+var iTPUf = n("CertificateAuthorityCertificates")
+var iLRKt = n("ClientRoutingPolicy")
+var iMQq9 = n("ClientToken")
+var i86xS = n("ConfigurableAction")
+var i6mdM = n("ConfigurableActionList")
+var ifhCq = n("ConfigurationSchema")
+var idJvb = n("ConfigurationValues")
+var irXRE = n("ConflictException")
+var iuaoH = n("ConnectivityType")
+var iNKBh = n("CustomerProvidedId")
+var ivlIr = n("DomainName")
+var iSxcX = n("EksEndpointsConfiguration")
+var iqfQd = n("ErrorCode")
+var iIqub = n("ErrorDetail")
+var ix57A = n("ErrorDetails")
+var iT8gl = n("FailureMode")
+var iq2Rq = n("Filter")
+var iLbtC = n("FilterConfiguration")
+var iafSS = n("FilterCriteria")
+var i8rgu = n("FilterCriterion")
+var iZShn = n("FilterType")
+var i5WqO = n("Flow")
+var iwZRi = n("FlowList")
+var iWuvY = n("FlowModule")
+var idUr7 = n("FlowModuleList")
+var iZkoK = n("FlowModuleName")
+var isUw8 = n("FlowModuleNameList")
+var iMowq = n("FlowName")
+var iPpYj = n("FlowPhase")
+var iOZrj = n("FlowPhaseList")
+var iANlu = n("FlowPipeline")
+var iILXb = n("GatewayId")
+var iUiDh = n("GatewayIdList")
+var i9L72 = n("GatewayType")
+var ieXSR = n("HeaderTagAction")
+var iKsI5 = n("HealthCheckConfig")
+var iw1MU = n("InternalServerException")
+var iMXXJ = n("KubernetesClusterName")
+var izHd4 = n("KubernetesEndpointsResourceName")
+var i9orH = n("KubernetesNamespace")
+var iTG0G = n("LinkApplicationLogConfiguration")
+var i6qCo = n("LinkApplicationLogSampling")
+var ilMhV = n("LinkAttributes")
+var ibpow = n("LinkConfigParameters")
+var iJBLY = n("LinkDirection")
+var iNx8q = n("LinkFlowParameters")
+var iVlGX = n("LinkId")
+var iKIMd = n("LinkList")
+var ikhai = n("LinkLogSettings")
+var isBtB = n("LinkRoutingRuleList")
+var iqREs = n("LinkRoutingRuleSummary")
+var idMEP = n("LinkStatus")
+var iTrEZ = n("LinkTarget")
+var iOndq = n("LinkTimeoutInMillis")
+var iVohs = n("ListenerConfig")
+var ifXph = n("ListLinksResponseStructure")
+var iSweE = n("LockToken")
+var iWEZd = n("ManagedEndpointConfiguration")
+var ihnJO = n("ModuleArn")
+var inbKS = n("ModuleConfiguration")
+var ijCpz = n("ModuleConfigurationList")
+var i77DJ = n("ModuleDescription")
+var iyvdz = n("ModuleId")
+var i1YDI = n("ModuleName")
+var idzVK = n("ModuleParameters")
+var ibkdY = n("ModulePermission")
+var iCeKy = n("ModulePermissionList")
+var i1zJi = n("ModuleVersionArn")
+var ijjQp = n("ModuleVersionStatus")
+var iE2O7 = n("NoBidAction")
+var iW9W7 = n("NoBidModuleParameters")
+var i1Ej6 = n("OpenRtbAttributeModuleParameters")
+var ifjAz = n("PhasedPipeline")
+var ifxsP = n("Protocol")
+var izNo6 = n("ProtocolList")
+var iXvfv = n("QueryStringKeyValuePair")
+var iziMr = n("RateLimiterModuleParameters")
+var iiX0n = n("ReleaseNotes")
+var iqG9H = n("RequesterGatewayStatus")
+var ivunP = n("ResourceNotFoundException")
+var iq199 = n("ResponderErrorMasking")
+var iyg8E = n("ResponderErrorMaskingAction")
+var iBUwl = n("ResponderErrorMaskingForHttpCode")
+var ipLhz = n("ResponderErrorMaskingLoggingType")
+var i1gAb = n("ResponderErrorMaskingLoggingTypes")
+var icF0W = n("ResponderGatewayConfigParameters")
+var iiRcU = n("ResponderGatewayStatus")
+var ideY0 = n("RoutingRuleParameters")
+var iG63b = n("RoutingRuleTarget")
+var iSc2X = n("RtbTaggableResourceArn")
+var iVWnV = n("RuleCondition")
+var i64TD = n("RuleId")
+var i9reb = n("RulePriority")
+var iW48l = n("RuleStatus")
+var iGTa8 = n("SecurityGroupId")
+var iUtfC = n("SecurityGroupIdList")
+var i8Vcx = n("SelectedActionList")
+var iXthf = n("SemanticVersion")
+var ixwJ5 = n("SequentialPipeline")
+var i0a0b = n("ServiceQuotaExceededException")
+var irqsd = n("StatusCodeMatcher")
+var ipeDF = n("SubnetId")
+var ibXvG = n("SubnetIdList")
+var i0gBh = n("SubscriptionStatus")
+var iYUkC = n("SubscriptionType")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var iKRKN = n("TagsMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var i70G9 = n("TrustStoreConfiguration")
+var i97xP = n("Update")
+var irzQa = n("UpdateId")
+var iP4oK = n("UpdateParameters")
+var iESWe = n("UpdateStatus")
+var iMxKP = n("UpdateSummary")
+var ixNaY = n("UpdateSummaryList")
+var iuy0r = n("UpdateTarget")
+var iIfkW = n("UpdateType")
+var iPrAY = n("URI")
+var imidu = n("URL")
+var iOfYK = n("ValidationException")
+var ioPJX = n("ValueList")
+var io6Dg = n("Version")
+var ibhaQ = n("VpcId")
+var iCwmL = n("AcceptLinkRequest")
+var iLpRn = n("AcceptLinkResponse")
+var ipeiu = n("AssociateCertificateRequest")
+var iswg6 = n("AssociateCertificateResponse")
+var iuxZA = n("CreateInboundExternalLinkRequest")
+var inEeS = n("CreateInboundExternalLinkResponse")
+var iiIZo = n("CreateLinkRequest")
+var iTTUb = n("CreateLinkResponse")
+var i79rl = n("CreateLinkRoutingRuleRequest")
+var iCtz4 = n("CreateLinkRoutingRuleResponse")
+var iRRTI = n("CreateOutboundExternalLinkRequest")
+var icfD7 = n("CreateOutboundExternalLinkResponse")
+var iT599 = n("CreateRequesterGatewayRequest")
+var ix6VH = n("CreateRequesterGatewayResponse")
+var ilIFo = n("CreateResponderGatewayRequest")
+var igIhb = n("CreateResponderGatewayResponse")
+var iiPnE = n("DeleteInboundExternalLinkRequest")
+var iAhlf = n("DeleteInboundExternalLinkResponse")
+var iXLug = n("DeleteLinkRequest")
+var iLvF5 = n("DeleteLinkResponse")
+var iUwX4 = n("DeleteLinkRoutingRuleRequest")
+var iTiOL = n("DeleteLinkRoutingRuleResponse")
+var iHPZp = n("DeleteOutboundExternalLinkRequest")
+var iF4F2 = n("DeleteOutboundExternalLinkResponse")
+var ieFbJ = n("DeleteRequesterGatewayRequest")
+var ihPeB = n("DeleteRequesterGatewayResponse")
+var i0zZh = n("DeleteResponderGatewayRequest")
+var iEE5y = n("DeleteResponderGatewayResponse")
+var iCnzB = n("DisassociateCertificateRequest")
+var iErnF = n("DisassociateCertificateResponse")
+var iAo86 = n("GetAvailableModuleRequest")
+var iqse5 = n("GetAvailableModuleResponse")
+var iWwRB = n("GetAvailableModuleVersionRequest")
+var i2DMf = n("GetAvailableModuleVersionResponse")
+var iQ7Kc = n("GetCertificateAssociationRequest")
+var inLiL = n("GetCertificateAssociationResponse")
+var iJUvi = n("GetInboundExternalLinkRequest")
+var iLoQy = n("GetInboundExternalLinkResponse")
+var i34KH = n("GetLinkRequest")
+var iqrg6 = n("GetLinkResponse")
+var iEBfi = n("GetLinkRoutingRuleRequest")
+var iaAsk = n("GetLinkRoutingRuleResponse")
+var i7uzL = n("GetOutboundExternalLinkRequest")
+var i80nr = n("GetOutboundExternalLinkResponse")
+var i9q98 = n("GetRequesterGatewayRequest")
+var ibiAr = n("GetRequesterGatewayResponse")
+var iuFEs = n("GetResponderGatewayRequest")
+var i3N8G = n("GetResponderGatewayResponse")
+var iTPbc = n("GetUpdateRequest")
+var ih9v5 = n("GetUpdateResponse")
+var iv6wg = n("ListAvailableModulesRequest")
+var iTTqE = n("ListAvailableModulesResponse")
+var iogFD = n("ListAvailableModuleVersionsRequest")
+var i3EUk = n("ListAvailableModuleVersionsResponse")
+var iWWxx = n("ListCertificateAssociationsRequest")
+var idoPc = n("ListCertificateAssociationsResponse")
+var irEEv = n("ListLinkRoutingRulesRequest")
+var ir7P8 = n("ListLinkRoutingRulesResponse")
+var iKzAu = n("ListLinksRequest")
+var i8BKC = n("ListLinksResponse")
+var ir0KQ = n("ListRequesterGatewaysRequest")
+var ihwSa = n("ListRequesterGatewaysResponse")
+var iAgwk = n("ListResponderGatewaysRequest")
+var iTHNv = n("ListResponderGatewaysResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iihc7 = n("ListUpdatesRequest")
+var i4Qb1 = n("ListUpdatesResponse")
+var ifiwb = n("PutLinkFlowsRequest")
+var irde7 = n("PutLinkFlowsResponse")
+var ivbwb = n("RejectLinkRequest")
+var iOaJK = n("RejectLinkResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iEltk = n("UpdateLinkRequest")
+var i0UxK = n("UpdateLinkModuleFlowRequest")
+var iCJrM = n("UpdateLinkModuleFlowResponse")
+var icMUe = n("UpdateLinkResponse")
+var iN7jq = n("UpdateLinkRoutingRuleRequest")
+var iuHe0 = n("UpdateLinkRoutingRuleResponse")
+var ie8D7 = n("UpdateRequesterGatewayRequest")
+var igU9q = n("UpdateRequesterGatewayResponse")
+var iECFL = n("UpdateResponderGatewayRequest")
+var i0P3z = n("UpdateResponderGatewayResponse")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+var pDouble = p("Double")
+var pFloat = p("Float")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/gateway/{gatewayId}/link/{linkId}/accept",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/responder-gateway/{gatewayId}/certificate",
-	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/responder-gateway/{gatewayId}/inbound-external-link",
+	URI:  "/responder-gateway/{gatewayId}/certificate",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/gateway/{gatewayId}/create-link",
+	URI:  "/responder-gateway/{gatewayId}/inbound-external-link",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/responder-gateway/{gatewayId}/link/{linkId}/routing-rule",
+	URI:  "/gateway/{gatewayId}/create-link",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/requester-gateway/{gatewayId}/outbound-external-link",
+	URI:  "/responder-gateway/{gatewayId}/link/{linkId}/routing-rule",
 	Code: 200}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/requester-gateway",
+	URI:  "/requester-gateway/{gatewayId}/outbound-external-link",
 	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/requester-gateway",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/responder-gateway",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/responder-gateway/{gatewayId}/inbound-external-link/{linkId}",
-	Code: 200}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/gateway/{gatewayId}/link/{linkId}",
+	URI:  "/responder-gateway/{gatewayId}/inbound-external-link/{linkId}",
 	Code: 200}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/responder-gateway/{gatewayId}/link/{linkId}/routing-rule/{ruleId}",
+	URI:  "/gateway/{gatewayId}/link/{linkId}",
 	Code: 200}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/requester-gateway/{gatewayId}/outbound-external-link/{linkId}",
+	URI:  "/responder-gateway/{gatewayId}/link/{linkId}/routing-rule/{ruleId}",
 	Code: 200}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/requester-gateway/{gatewayId}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/responder-gateway/{gatewayId}",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/responder-gateway/{gatewayId}/certificate",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/available-modules/{moduleId}",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/available-modules/{moduleId}/versions/{version}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/responder-gateway/{gatewayId}/certificate",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/responder-gateway/{gatewayId}/inbound-external-link/{linkId}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/gateway/{gatewayId}/link/{linkId}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/responder-gateway/{gatewayId}/link/{linkId}/routing-rule/{ruleId}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/requester-gateway/{gatewayId}/outbound-external-link/{linkId}",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/requester-gateway/{gatewayId}",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/responder-gateway/{gatewayId}",
 	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/gateway/{gatewayId}/updates/{updateId}",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/responder-gateway/{gatewayId}/certificate",
 	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/available-modules",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/available-modules/{moduleId}",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/available-modules/{moduleId}/versions",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/available-modules/{moduleId}/versions/{version}",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/responder-gateway/{gatewayId}/certificates",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/responder-gateway/{gatewayId}/certificate",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/responder-gateway/{gatewayId}/link/{linkId}/routing-rules",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/responder-gateway/{gatewayId}/inbound-external-link/{linkId}",
 	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/gateway/{gatewayId}/links/",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/requester-gateways",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/responder-gateways",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/gateway/{gatewayId}/updates",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/gateway/{gatewayId}/link/{linkId}/flows",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/gateway/{gatewayId}/link/{linkId}/reject",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/gateway/{gatewayId}/link/{linkId}",
 	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/gateway/{gatewayId}/link/{linkId}/module-flow",
-	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/responder-gateway/{gatewayId}/link/{linkId}/routing-rule/{ruleId}",
 	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/requester-gateway/{gatewayId}/update",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/requester-gateway/{gatewayId}/outbound-external-link/{linkId}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/requester-gateway/{gatewayId}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/responder-gateway/{gatewayId}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/gateway/{gatewayId}/updates/{updateId}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/available-modules",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/available-modules/{moduleId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/responder-gateway/{gatewayId}/certificates",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/responder-gateway/{gatewayId}/link/{linkId}/routing-rules",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/gateway/{gatewayId}/links/",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/requester-gateways",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/responder-gateways",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/gateway/{gatewayId}/updates",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/gateway/{gatewayId}/link/{linkId}/flows",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/gateway/{gatewayId}/link/{linkId}/reject",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/gateway/{gatewayId}/link/{linkId}",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/gateway/{gatewayId}/link/{linkId}/module-flow",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/responder-gateway/{gatewayId}/link/{linkId}/routing-rule/{ruleId}",
 	Code: 200}}, DirectMask: 0x2}
 var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/requester-gateway/{gatewayId}/update",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/responder-gateway/{gatewayId}/update",
 	Code: 200}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "acmCertificateArn"}}, DirectMask: 0x10}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "subscriptionType"}}, DirectMask: 0x10}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "linkId"}}, DirectMask: 0x10}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ruleId"}}, DirectMask: 0x10}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "acmCertificateArn"}}, DirectMask: 0x10}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "subscriptionType"}}, DirectMask: 0x10}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "linkId"}}, DirectMask: 0x10}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ruleId"}}, DirectMask: 0x10}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAction = smithy.SchemaMembers{List: []*smithy.Schema{&sAction_noBid, &sAction_headerTag}}
-var m_AutoScalingGroupNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AutoScalingGroupNameList_member}}
-var mAutoScalingGroupsConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoScalingGroupsConfiguration_autoScalingGroupNames, &sAutoScalingGroupsConfiguration_roleArn, &sAutoScalingGroupsConfiguration_healthCheckConfig}}
-var mAvailableModuleSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAvailableModuleSummary_moduleId, &sAvailableModuleSummary_moduleArn, &sAvailableModuleSummary_moduleName, &sAvailableModuleSummary_subscriptionType, &sAvailableModuleSummary_subscriptionStatus, &sAvailableModuleSummary_marketplaceProductId}}
-var m_AvailableModuleSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AvailableModuleSummaryList_member}}
-var mAvailableModuleVersionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAvailableModuleVersionSummary_version, &sAvailableModuleVersionSummary_moduleVersionArn, &sAvailableModuleVersionSummary_status, &sAvailableModuleVersionSummary_createdAt}}
-var m_AvailableModuleVersionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AvailableModuleVersionSummaryList_member}}
-var m_AwsResourceIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AwsResourceIdList_member}}
-var mCertificateAssociationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateAssociationStatus_PENDING_ASSOCIATION, &sCertificateAssociationStatus_ASSOCIATED, &sCertificateAssociationStatus_PENDING_DISASSOCIATION, &sCertificateAssociationStatus_DISASSOCIATED, &sCertificateAssociationStatus_FAILED}}
-var mCertificateAssociationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateAssociationSummary_acmCertificateArn, &sCertificateAssociationSummary_status, &sCertificateAssociationSummary_associatedAt, &sCertificateAssociationSummary_updatedAt}}
-var m_CertificateAssociationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CertificateAssociationSummaryList_member}}
-var m_CertificateAuthorityCertificates = smithy.SchemaMembers{List: []*smithy.Schema{&s_CertificateAuthorityCertificates_member}}
-var mClientRoutingPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sClientRoutingPolicy_AVAILABILITY_ZONE_AFFINITY, &sClientRoutingPolicy_ANY_AVAILABILITY_ZONE}}
-var mConfigurableAction = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurableAction_FILTER, &sConfigurableAction_ENRICH_REQUEST_EXT, &sConfigurableAction_ENRICH_REQUEST_HEADERS, &sConfigurableAction_OBSERVE}}
-var m_ConfigurableActionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConfigurableActionList_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mConnectivityType = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectivityType_DEFAULT, &sConnectivityType_PUBLIC_INGRESS, &sConnectivityType_PUBLIC_EGRESS, &sConnectivityType_EXTERNAL_INBOUND}}
-var mEksEndpointsConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEksEndpointsConfiguration_endpointsResourceName, &sEksEndpointsConfiguration_endpointsResourceNamespace, &sEksEndpointsConfiguration_clusterApiServerEndpointUri, &sEksEndpointsConfiguration_clusterApiServerCaCertificateChain, &sEksEndpointsConfiguration_clusterName, &sEksEndpointsConfiguration_roleArn}}
-var mErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorCode_VPC_NOT_FOUND, &sErrorCode_EC2_SUBNET_NOT_FOUND, &sErrorCode_EC2_SECURITY_GROUP_NOT_FOUND, &sErrorCode_EC2_SUBNET_IP_EXHAUSTION, &sErrorCode_IAM_ASSUME_ROLE_ACCESS_DENIED, &sErrorCode_INTERNAL_ERROR}}
-var mErrorDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorDetail_code, &sErrorDetail_message, &sErrorDetail_resourceIds}}
-var m_ErrorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_ErrorDetails_member}}
-var mFailureMode = smithy.SchemaMembers{List: []*smithy.Schema{&sFailureMode_OPEN, &sFailureMode_CLOSED}}
-var mFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sFilter_criteria}}
-var m_FilterConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterConfiguration_member}}
-var m_FilterCriteria = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterCriteria_member}}
-var mFilterCriterion = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterCriterion_path, &sFilterCriterion_values}}
-var mFilterType = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterType_INCLUDE, &sFilterType_EXCLUDE}}
-var mFlow = smithy.SchemaMembers{List: []*smithy.Schema{&sFlow_name, &sFlow_pipeline}}
-var m_FlowList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FlowList_member}}
-var mFlowModule = smithy.SchemaMembers{List: []*smithy.Schema{&sFlowModule_name, &sFlowModule_moduleVersionArn, &sFlowModule_selectedActions, &sFlowModule_failureMode, &sFlowModule_activationPercentage, &sFlowModule_configurationValues}}
-var m_FlowModuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FlowModuleList_member}}
-var m_FlowModuleNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FlowModuleNameList_member}}
-var mFlowPhase = smithy.SchemaMembers{List: []*smithy.Schema{&sFlowPhase_modules}}
-var m_FlowPhaseList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FlowPhaseList_member}}
-var mFlowPipeline = smithy.SchemaMembers{List: []*smithy.Schema{&sFlowPipeline_sequential, &sFlowPipeline_phased}}
-var m_GatewayIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GatewayIdList_member}}
-var mGatewayType = smithy.SchemaMembers{List: []*smithy.Schema{&sGatewayType_EXTERNAL, &sGatewayType_INTERNAL}}
-var mHeaderTagAction = smithy.SchemaMembers{List: []*smithy.Schema{&sHeaderTagAction_name, &sHeaderTagAction_value}}
-var mHealthCheckConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sHealthCheckConfig_port, &sHealthCheckConfig_path, &sHealthCheckConfig_protocol, &sHealthCheckConfig_timeoutMs, &sHealthCheckConfig_intervalSeconds, &sHealthCheckConfig_statusCodeMatcher, &sHealthCheckConfig_healthyThresholdCount, &sHealthCheckConfig_unhealthyThresholdCount}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mLinkApplicationLogConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkApplicationLogConfiguration_sampling}}
-var mLinkApplicationLogSampling = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkApplicationLogSampling_errorLog, &sLinkApplicationLogSampling_filterLog}}
-var mLinkAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkAttributes_responderErrorMasking, &sLinkAttributes_customerProvidedId}}
-var mLinkConfigParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkConfigParameters_logSettings, &sLinkConfigParameters_timeoutInMillis}}
-var mLinkDirection = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkDirection_RESPONSE, &sLinkDirection_REQUEST}}
-var mLinkFlowParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkFlowParameters_modules, &sLinkFlowParameters_flows}}
-var m_LinkList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LinkList_member}}
-var mLinkLogSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkLogSettings_applicationLogs}}
-var m_LinkRoutingRuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LinkRoutingRuleList_member}}
-var mLinkRoutingRuleSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkRoutingRuleSummary_ruleId, &sLinkRoutingRuleSummary_priority, &sLinkRoutingRuleSummary_conditions, &sLinkRoutingRuleSummary_status, &sLinkRoutingRuleSummary_createdAt, &sLinkRoutingRuleSummary_updatedAt, &sLinkRoutingRuleSummary_errorDetails}}
-var mLinkStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkStatus_PENDING_CREATION, &sLinkStatus_PENDING_REQUEST, &sLinkStatus_REQUESTED, &sLinkStatus_ACCEPTED, &sLinkStatus_ACTIVE, &sLinkStatus_REJECTED, &sLinkStatus_FAILED, &sLinkStatus_PENDING_DELETION, &sLinkStatus_DELETED, &sLinkStatus_PENDING_UPDATE, &sLinkStatus_PENDING_ISOLATION, &sLinkStatus_ISOLATED, &sLinkStatus_PENDING_RESTORATION, &sLinkStatus_CREATE_FAILED, &sLinkStatus_DELETE_FAILED}, Hash: &hLinkStatus}
-var mLinkTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkTarget_linkId}}
-var mListenerConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sListenerConfig_protocols}}
-var mListLinksResponseStructure = smithy.SchemaMembers{List: []*smithy.Schema{&sListLinksResponseStructure_gatewayId, &sListLinksResponseStructure_peerGatewayId, &sListLinksResponseStructure_status, &sListLinksResponseStructure_createdAt, &sListLinksResponseStructure_updatedAt, &sListLinksResponseStructure_direction, &sListLinksResponseStructure_flowModules, &sListLinksResponseStructure_pendingFlowModules, &sListLinksResponseStructure_attributes, &sListLinksResponseStructure_logSettings, &sListLinksResponseStructure_connectivityType, &sListLinksResponseStructure_errorDetails, &sListLinksResponseStructure_linkId, &sListLinksResponseStructure_tags, &sListLinksResponseStructure_publicEndpoint}, Hash: &hListLinksResponseStructure}
-var mManagedEndpointConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedEndpointConfiguration_autoScalingGroups, &sManagedEndpointConfiguration_eksEndpoints}}
-var mModuleConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sModuleConfiguration_version, &sModuleConfiguration_name, &sModuleConfiguration_dependsOn, &sModuleConfiguration_moduleParameters}}
-var m_ModuleConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ModuleConfigurationList_member}}
-var mModuleParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sModuleParameters_noBid, &sModuleParameters_openRtbAttribute, &sModuleParameters_rateLimiter}}
-var mModulePermission = smithy.SchemaMembers{List: []*smithy.Schema{&sModulePermission_READ_REQUEST_BODY, &sModulePermission_READ_REQUEST_HEADERS, &sModulePermission_MUTATE_REQUEST_BODY, &sModulePermission_ENRICH_REQUEST_HEADERS, &sModulePermission_ENRICH_REQUEST_EXT, &sModulePermission_FILTER}}
-var m_ModulePermissionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ModulePermissionList_member}}
-var mModuleVersionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sModuleVersionStatus_CREATING, &sModuleVersionStatus_CREATE_FAILED, &sModuleVersionStatus_ACTIVE, &sModuleVersionStatus_DEPRECATED}}
-var mNoBidAction = smithy.SchemaMembers{List: []*smithy.Schema{&sNoBidAction_noBidReasonCode}}
-var mNoBidModuleParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sNoBidModuleParameters_reason, &sNoBidModuleParameters_reasonCode, &sNoBidModuleParameters_passThroughPercentage}}
-var mOpenRtbAttributeModuleParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sOpenRtbAttributeModuleParameters_filterType, &sOpenRtbAttributeModuleParameters_filterConfiguration, &sOpenRtbAttributeModuleParameters_action, &sOpenRtbAttributeModuleParameters_holdbackPercentage}}
-var mPhasedPipeline = smithy.SchemaMembers{List: []*smithy.Schema{&sPhasedPipeline_phases}}
-var mProtocol = smithy.SchemaMembers{List: []*smithy.Schema{&sProtocol_HTTP, &sProtocol_HTTPS}}
-var m_ProtocolList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProtocolList_member}}
-var mQueryStringKeyValuePair = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryStringKeyValuePair_key, &sQueryStringKeyValuePair_value}}
-var mRateLimiterModuleParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sRateLimiterModuleParameters_tps}}
-var mRequesterGatewayStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRequesterGatewayStatus_PENDING_CREATION, &sRequesterGatewayStatus_ACTIVE, &sRequesterGatewayStatus_PENDING_DELETION, &sRequesterGatewayStatus_DELETED, &sRequesterGatewayStatus_ERROR, &sRequesterGatewayStatus_PENDING_UPDATE, &sRequesterGatewayStatus_ISOLATED, &sRequesterGatewayStatus_PENDING_ISOLATION, &sRequesterGatewayStatus_PENDING_RESTORATION, &sRequesterGatewayStatus_CREATE_FAILED, &sRequesterGatewayStatus_DELETE_FAILED}, Hash: &hRequesterGatewayStatus}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var m_ResponderErrorMasking = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResponderErrorMasking_member}}
-var mResponderErrorMaskingAction = smithy.SchemaMembers{List: []*smithy.Schema{&sResponderErrorMaskingAction_NO_BID, &sResponderErrorMaskingAction_PASSTHROUGH}}
-var mResponderErrorMaskingForHttpCode = smithy.SchemaMembers{List: []*smithy.Schema{&sResponderErrorMaskingForHttpCode_httpCode, &sResponderErrorMaskingForHttpCode_action, &sResponderErrorMaskingForHttpCode_loggingTypes, &sResponderErrorMaskingForHttpCode_responseLoggingPercentage}}
-var mResponderErrorMaskingLoggingType = smithy.SchemaMembers{List: []*smithy.Schema{&sResponderErrorMaskingLoggingType_NONE, &sResponderErrorMaskingLoggingType_METRIC, &sResponderErrorMaskingLoggingType_RESPONSE}}
-var m_ResponderErrorMaskingLoggingTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResponderErrorMaskingLoggingTypes_member}}
-var mResponderGatewayConfigParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sResponderGatewayConfigParameters_description, &sResponderGatewayConfigParameters_clientRoutingPolicy, &sResponderGatewayConfigParameters_domainName, &sResponderGatewayConfigParameters_port, &sResponderGatewayConfigParameters_protocol, &sResponderGatewayConfigParameters_listenerConfig, &sResponderGatewayConfigParameters_trustStoreConfiguration, &sResponderGatewayConfigParameters_managedEndpointConfiguration}}
-var mResponderGatewayStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sResponderGatewayStatus_PENDING_CREATION, &sResponderGatewayStatus_ACTIVE, &sResponderGatewayStatus_PENDING_DELETION, &sResponderGatewayStatus_DELETED, &sResponderGatewayStatus_ERROR, &sResponderGatewayStatus_PENDING_UPDATE, &sResponderGatewayStatus_ISOLATED, &sResponderGatewayStatus_PENDING_ISOLATION, &sResponderGatewayStatus_PENDING_RESTORATION, &sResponderGatewayStatus_CREATE_FAILED, &sResponderGatewayStatus_DELETE_FAILED}, Hash: &hResponderGatewayStatus}
-var mRoutingRuleParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sRoutingRuleParameters_priority, &sRoutingRuleParameters_conditions}}
-var mRoutingRuleTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sRoutingRuleTarget_linkId, &sRoutingRuleTarget_ruleId}}
-var mRuleCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleCondition_hostHeader, &sRuleCondition_hostHeaderWildcard, &sRuleCondition_pathPrefix, &sRuleCondition_pathExact, &sRuleCondition_queryStringEquals, &sRuleCondition_queryStringExists}}
-var mRuleStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleStatus_CREATION_IN_PROGRESS, &sRuleStatus_ACTIVE, &sRuleStatus_UPDATE_IN_PROGRESS, &sRuleStatus_DELETION_IN_PROGRESS, &sRuleStatus_DELETED, &sRuleStatus_FAILED, &sRuleStatus_CREATE_FAILED, &sRuleStatus_DELETE_FAILED}}
-var m_SecurityGroupIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupIdList_member}}
-var m_SelectedActionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SelectedActionList_member}}
-var mSequentialPipeline = smithy.SchemaMembers{List: []*smithy.Schema{&sSequentialPipeline_modules}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var m_SubnetIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetIdList_member}}
-var mSubscriptionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriptionStatus_ACTIVE, &sSubscriptionStatus_EXPIRED}}
-var mSubscriptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriptionType_MARKETPLACE, &sSubscriptionType_PRIVATE, &sSubscriptionType_AWS_BUILT_IN}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagsMap_key, &s_TagsMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mTrustStoreConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustStoreConfiguration_certificateAuthorityCertificates}}
-var mUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdate_updateId, &sUpdate_type, &sUpdate_status, &sUpdate_target, &sUpdate_createdAt, &sUpdate_parameters, &sUpdate_errorDetails}}
-var mUpdateParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateParameters_responderGatewayConfig, &sUpdateParameters_linkConfig, &sUpdateParameters_linkFlow, &sUpdateParameters_routingRule}}
-var mUpdateStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateStatus_IN_PROGRESS, &sUpdateStatus_SUCCESSFUL, &sUpdateStatus_FAILED}}
-var mUpdateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSummary_updateId, &sUpdateSummary_type, &sUpdateSummary_status, &sUpdateSummary_createdAt}}
-var m_UpdateSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdateSummaryList_member}}
-var mUpdateTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTarget_gateway, &sUpdateTarget_link, &sUpdateTarget_routingRule}}
-var mUpdateType = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateType_GATEWAY_CONFIG_UPDATE, &sUpdateType_LINK_CONFIG_UPDATE, &sUpdateType_LINK_FLOW_UPDATE, &sUpdateType_ROUTING_RULE_UPDATE}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var m_ValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValueList_member}}
-var mAcceptLinkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptLinkRequest_gatewayId, &sAcceptLinkRequest_linkId, &sAcceptLinkRequest_attributes, &sAcceptLinkRequest_logSettings, &sAcceptLinkRequest_timeoutInMillis}}
-var mAcceptLinkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptLinkResponse_gatewayId, &sAcceptLinkResponse_peerGatewayId, &sAcceptLinkResponse_status, &sAcceptLinkResponse_createdAt, &sAcceptLinkResponse_updatedAt, &sAcceptLinkResponse_direction, &sAcceptLinkResponse_flowModules, &sAcceptLinkResponse_pendingFlowModules, &sAcceptLinkResponse_attributes, &sAcceptLinkResponse_logSettings, &sAcceptLinkResponse_connectivityType, &sAcceptLinkResponse_errorDetails, &sAcceptLinkResponse_linkId}, Hash: &hAcceptLinkResponse}
-var mAssociateCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateCertificateRequest_gatewayId, &sAssociateCertificateRequest_acmCertificateArn, &sAssociateCertificateRequest_clientToken}}
-var mAssociateCertificateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateCertificateResponse_gatewayId, &sAssociateCertificateResponse_acmCertificateArn, &sAssociateCertificateResponse_status}}
-var mCreateInboundExternalLinkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateInboundExternalLinkRequest_clientToken, &sCreateInboundExternalLinkRequest_gatewayId, &sCreateInboundExternalLinkRequest_attributes, &sCreateInboundExternalLinkRequest_logSettings, &sCreateInboundExternalLinkRequest_tags}}
-var mCreateInboundExternalLinkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateInboundExternalLinkResponse_gatewayId, &sCreateInboundExternalLinkResponse_linkId, &sCreateInboundExternalLinkResponse_status, &sCreateInboundExternalLinkResponse_domainName}}
-var mCreateLinkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLinkRequest_gatewayId, &sCreateLinkRequest_peerGatewayId, &sCreateLinkRequest_attributes, &sCreateLinkRequest_httpResponderAllowed, &sCreateLinkRequest_tags, &sCreateLinkRequest_logSettings, &sCreateLinkRequest_timeoutInMillis}}
-var mCreateLinkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLinkResponse_gatewayId, &sCreateLinkResponse_peerGatewayId, &sCreateLinkResponse_status, &sCreateLinkResponse_createdAt, &sCreateLinkResponse_updatedAt, &sCreateLinkResponse_direction, &sCreateLinkResponse_flowModules, &sCreateLinkResponse_pendingFlowModules, &sCreateLinkResponse_attributes, &sCreateLinkResponse_logSettings, &sCreateLinkResponse_connectivityType, &sCreateLinkResponse_errorDetails, &sCreateLinkResponse_linkId, &sCreateLinkResponse_customerProvidedId}, Hash: &hCreateLinkResponse}
-var mCreateLinkRoutingRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLinkRoutingRuleRequest_clientToken, &sCreateLinkRoutingRuleRequest_gatewayId, &sCreateLinkRoutingRuleRequest_linkId, &sCreateLinkRoutingRuleRequest_priority, &sCreateLinkRoutingRuleRequest_conditions, &sCreateLinkRoutingRuleRequest_tags}}
-var mCreateLinkRoutingRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLinkRoutingRuleResponse_ruleId, &sCreateLinkRoutingRuleResponse_status, &sCreateLinkRoutingRuleResponse_createdAt}}
-var mCreateOutboundExternalLinkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOutboundExternalLinkRequest_clientToken, &sCreateOutboundExternalLinkRequest_gatewayId, &sCreateOutboundExternalLinkRequest_attributes, &sCreateOutboundExternalLinkRequest_publicEndpoint, &sCreateOutboundExternalLinkRequest_logSettings, &sCreateOutboundExternalLinkRequest_tags}}
-var mCreateOutboundExternalLinkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOutboundExternalLinkResponse_gatewayId, &sCreateOutboundExternalLinkResponse_linkId, &sCreateOutboundExternalLinkResponse_status}}
-var mCreateRequesterGatewayRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRequesterGatewayRequest_vpcId, &sCreateRequesterGatewayRequest_subnetIds, &sCreateRequesterGatewayRequest_securityGroupIds, &sCreateRequesterGatewayRequest_clientToken, &sCreateRequesterGatewayRequest_description, &sCreateRequesterGatewayRequest_tags}}
-var mCreateRequesterGatewayResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRequesterGatewayResponse_gatewayId, &sCreateRequesterGatewayResponse_domainName, &sCreateRequesterGatewayResponse_status}}
-var mCreateResponderGatewayRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateResponderGatewayRequest_vpcId, &sCreateResponderGatewayRequest_subnetIds, &sCreateResponderGatewayRequest_securityGroupIds, &sCreateResponderGatewayRequest_domainName, &sCreateResponderGatewayRequest_port, &sCreateResponderGatewayRequest_protocol, &sCreateResponderGatewayRequest_listenerConfig, &sCreateResponderGatewayRequest_trustStoreConfiguration, &sCreateResponderGatewayRequest_managedEndpointConfiguration, &sCreateResponderGatewayRequest_clientToken, &sCreateResponderGatewayRequest_description, &sCreateResponderGatewayRequest_tags, &sCreateResponderGatewayRequest_gatewayType, &sCreateResponderGatewayRequest_clientRoutingPolicy}, Hash: &hCreateResponderGatewayRequest}
-var mCreateResponderGatewayResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateResponderGatewayResponse_gatewayId, &sCreateResponderGatewayResponse_status, &sCreateResponderGatewayResponse_listenerConfig, &sCreateResponderGatewayResponse_externalInboundEndpoint, &sCreateResponderGatewayResponse_clientRoutingPolicy}}
-var mDeleteInboundExternalLinkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteInboundExternalLinkRequest_gatewayId, &sDeleteInboundExternalLinkRequest_linkId}}
-var mDeleteInboundExternalLinkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteInboundExternalLinkResponse_linkId, &sDeleteInboundExternalLinkResponse_status}}
-var mDeleteLinkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLinkRequest_gatewayId, &sDeleteLinkRequest_linkId}}
-var mDeleteLinkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLinkResponse_linkId, &sDeleteLinkResponse_status}}
-var mDeleteLinkRoutingRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLinkRoutingRuleRequest_gatewayId, &sDeleteLinkRoutingRuleRequest_linkId, &sDeleteLinkRoutingRuleRequest_ruleId}}
-var mDeleteLinkRoutingRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLinkRoutingRuleResponse_ruleId, &sDeleteLinkRoutingRuleResponse_status}}
-var mDeleteOutboundExternalLinkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteOutboundExternalLinkRequest_gatewayId, &sDeleteOutboundExternalLinkRequest_linkId}}
-var mDeleteOutboundExternalLinkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteOutboundExternalLinkResponse_linkId, &sDeleteOutboundExternalLinkResponse_status}}
-var mDeleteRequesterGatewayRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRequesterGatewayRequest_gatewayId}}
-var mDeleteRequesterGatewayResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRequesterGatewayResponse_gatewayId, &sDeleteRequesterGatewayResponse_status}}
-var mDeleteResponderGatewayRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResponderGatewayRequest_gatewayId}}
-var mDeleteResponderGatewayResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResponderGatewayResponse_gatewayId, &sDeleteResponderGatewayResponse_status}}
-var mDisassociateCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateCertificateRequest_gatewayId, &sDisassociateCertificateRequest_acmCertificateArn}}
-var mDisassociateCertificateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateCertificateResponse_gatewayId, &sDisassociateCertificateResponse_acmCertificateArn, &sDisassociateCertificateResponse_status}}
-var mGetAvailableModuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAvailableModuleRequest_moduleId}}
-var mGetAvailableModuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAvailableModuleResponse_moduleId, &sGetAvailableModuleResponse_moduleArn, &sGetAvailableModuleResponse_moduleName, &sGetAvailableModuleResponse_description, &sGetAvailableModuleResponse_subscriptionType, &sGetAvailableModuleResponse_subscriptionStatus, &sGetAvailableModuleResponse_marketplaceProductId, &sGetAvailableModuleResponse_createdAt}}
-var mGetAvailableModuleVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAvailableModuleVersionRequest_moduleId, &sGetAvailableModuleVersionRequest_version}}
-var mGetAvailableModuleVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAvailableModuleVersionResponse_moduleId, &sGetAvailableModuleVersionResponse_version, &sGetAvailableModuleVersionResponse_moduleVersionArn, &sGetAvailableModuleVersionResponse_status, &sGetAvailableModuleVersionResponse_permissions, &sGetAvailableModuleVersionResponse_configurableActions, &sGetAvailableModuleVersionResponse_configurationSchema, &sGetAvailableModuleVersionResponse_releaseNotes, &sGetAvailableModuleVersionResponse_createdAt, &sGetAvailableModuleVersionResponse_updatedAt}, Hash: &hGetAvailableModuleVersionResponse}
-var mGetCertificateAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCertificateAssociationRequest_gatewayId, &sGetCertificateAssociationRequest_acmCertificateArn}}
-var mGetCertificateAssociationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCertificateAssociationResponse_gatewayId, &sGetCertificateAssociationResponse_acmCertificateArn, &sGetCertificateAssociationResponse_status, &sGetCertificateAssociationResponse_associatedAt, &sGetCertificateAssociationResponse_updatedAt, &sGetCertificateAssociationResponse_errorDetails}}
-var mGetInboundExternalLinkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInboundExternalLinkRequest_gatewayId, &sGetInboundExternalLinkRequest_linkId}}
-var mGetInboundExternalLinkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInboundExternalLinkResponse_gatewayId, &sGetInboundExternalLinkResponse_linkId, &sGetInboundExternalLinkResponse_status, &sGetInboundExternalLinkResponse_domainName, &sGetInboundExternalLinkResponse_flowModules, &sGetInboundExternalLinkResponse_pendingFlowModules, &sGetInboundExternalLinkResponse_attributes, &sGetInboundExternalLinkResponse_createdAt, &sGetInboundExternalLinkResponse_updatedAt, &sGetInboundExternalLinkResponse_tags, &sGetInboundExternalLinkResponse_logSettings, &sGetInboundExternalLinkResponse_connectivityType, &sGetInboundExternalLinkResponse_errorDetails, &sGetInboundExternalLinkResponse_lockToken, &sGetInboundExternalLinkResponse_flows}, Hash: &hGetInboundExternalLinkResponse}
-var mGetLinkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLinkRequest_gatewayId, &sGetLinkRequest_linkId}}
-var mGetLinkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLinkResponse_gatewayId, &sGetLinkResponse_peerGatewayId, &sGetLinkResponse_status, &sGetLinkResponse_createdAt, &sGetLinkResponse_updatedAt, &sGetLinkResponse_direction, &sGetLinkResponse_flowModules, &sGetLinkResponse_pendingFlowModules, &sGetLinkResponse_attributes, &sGetLinkResponse_logSettings, &sGetLinkResponse_connectivityType, &sGetLinkResponse_errorDetails, &sGetLinkResponse_linkId, &sGetLinkResponse_tags, &sGetLinkResponse_httpResponderAllowed, &sGetLinkResponse_timeoutInMillis, &sGetLinkResponse_lockToken, &sGetLinkResponse_flows}, Hash: &hGetLinkResponse}
-var mGetLinkRoutingRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLinkRoutingRuleRequest_gatewayId, &sGetLinkRoutingRuleRequest_linkId, &sGetLinkRoutingRuleRequest_ruleId}}
-var mGetLinkRoutingRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLinkRoutingRuleResponse_gatewayId, &sGetLinkRoutingRuleResponse_linkId, &sGetLinkRoutingRuleResponse_ruleId, &sGetLinkRoutingRuleResponse_priority, &sGetLinkRoutingRuleResponse_conditions, &sGetLinkRoutingRuleResponse_status, &sGetLinkRoutingRuleResponse_createdAt, &sGetLinkRoutingRuleResponse_updatedAt, &sGetLinkRoutingRuleResponse_tags, &sGetLinkRoutingRuleResponse_errorDetails}, Hash: &hGetLinkRoutingRuleResponse}
-var mGetOutboundExternalLinkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOutboundExternalLinkRequest_gatewayId, &sGetOutboundExternalLinkRequest_linkId}}
-var mGetOutboundExternalLinkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOutboundExternalLinkResponse_gatewayId, &sGetOutboundExternalLinkResponse_linkId, &sGetOutboundExternalLinkResponse_status, &sGetOutboundExternalLinkResponse_publicEndpoint, &sGetOutboundExternalLinkResponse_flowModules, &sGetOutboundExternalLinkResponse_pendingFlowModules, &sGetOutboundExternalLinkResponse_attributes, &sGetOutboundExternalLinkResponse_createdAt, &sGetOutboundExternalLinkResponse_updatedAt, &sGetOutboundExternalLinkResponse_tags, &sGetOutboundExternalLinkResponse_logSettings, &sGetOutboundExternalLinkResponse_connectivityType, &sGetOutboundExternalLinkResponse_errorDetails, &sGetOutboundExternalLinkResponse_lockToken, &sGetOutboundExternalLinkResponse_flows}, Hash: &hGetOutboundExternalLinkResponse}
-var mGetRequesterGatewayRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRequesterGatewayRequest_gatewayId}}
-var mGetRequesterGatewayResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRequesterGatewayResponse_status, &sGetRequesterGatewayResponse_domainName, &sGetRequesterGatewayResponse_description, &sGetRequesterGatewayResponse_createdAt, &sGetRequesterGatewayResponse_updatedAt, &sGetRequesterGatewayResponse_errorDetails, &sGetRequesterGatewayResponse_vpcId, &sGetRequesterGatewayResponse_subnetIds, &sGetRequesterGatewayResponse_securityGroupIds, &sGetRequesterGatewayResponse_gatewayId, &sGetRequesterGatewayResponse_tags, &sGetRequesterGatewayResponse_activeLinksCount, &sGetRequesterGatewayResponse_totalLinksCount}, Hash: &hGetRequesterGatewayResponse}
-var mGetResponderGatewayRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResponderGatewayRequest_gatewayId}}
-var mGetResponderGatewayResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResponderGatewayResponse_vpcId, &sGetResponderGatewayResponse_subnetIds, &sGetResponderGatewayResponse_securityGroupIds, &sGetResponderGatewayResponse_status, &sGetResponderGatewayResponse_description, &sGetResponderGatewayResponse_createdAt, &sGetResponderGatewayResponse_updatedAt, &sGetResponderGatewayResponse_errorDetails, &sGetResponderGatewayResponse_domainName, &sGetResponderGatewayResponse_port, &sGetResponderGatewayResponse_protocol, &sGetResponderGatewayResponse_listenerConfig, &sGetResponderGatewayResponse_trustStoreConfiguration, &sGetResponderGatewayResponse_managedEndpointConfiguration, &sGetResponderGatewayResponse_gatewayId, &sGetResponderGatewayResponse_tags, &sGetResponderGatewayResponse_activeLinksCount, &sGetResponderGatewayResponse_totalLinksCount, &sGetResponderGatewayResponse_linksRequestedCount, &sGetResponderGatewayResponse_gatewayType, &sGetResponderGatewayResponse_externalInboundEndpoint, &sGetResponderGatewayResponse_clientRoutingPolicy}, Hash: &hGetResponderGatewayResponse}
-var mGetUpdateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetUpdateRequest_gatewayId, &sGetUpdateRequest_updateId}}
-var mGetUpdateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetUpdateResponse_update}}
-var mListAvailableModulesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAvailableModulesRequest_subscriptionType, &sListAvailableModulesRequest_maxResults, &sListAvailableModulesRequest_nextToken}}
-var mListAvailableModulesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAvailableModulesResponse_modules, &sListAvailableModulesResponse_nextToken}}
-var mListAvailableModuleVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAvailableModuleVersionsRequest_moduleId, &sListAvailableModuleVersionsRequest_status, &sListAvailableModuleVersionsRequest_maxResults, &sListAvailableModuleVersionsRequest_nextToken}}
-var mListAvailableModuleVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAvailableModuleVersionsResponse_moduleId, &sListAvailableModuleVersionsResponse_versions, &sListAvailableModuleVersionsResponse_nextToken}}
-var mListCertificateAssociationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCertificateAssociationsRequest_gatewayId, &sListCertificateAssociationsRequest_nextToken, &sListCertificateAssociationsRequest_maxResults}}
-var mListCertificateAssociationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCertificateAssociationsResponse_certificateAssociations, &sListCertificateAssociationsResponse_nextToken}}
-var mListLinkRoutingRulesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLinkRoutingRulesRequest_gatewayId, &sListLinkRoutingRulesRequest_linkId, &sListLinkRoutingRulesRequest_nextToken, &sListLinkRoutingRulesRequest_maxResults}}
-var mListLinkRoutingRulesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListLinkRoutingRulesResponse_rules, &sListLinkRoutingRulesResponse_nextToken}}
-var mListLinksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLinksRequest_gatewayId, &sListLinksRequest_nextToken, &sListLinksRequest_maxResults}}
-var mListLinksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListLinksResponse_links, &sListLinksResponse_nextToken}}
-var mListRequesterGatewaysRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRequesterGatewaysRequest_maxResults, &sListRequesterGatewaysRequest_nextToken}}
-var mListRequesterGatewaysResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRequesterGatewaysResponse_gatewayIds, &sListRequesterGatewaysResponse_nextToken}}
-var mListResponderGatewaysRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListResponderGatewaysRequest_maxResults, &sListResponderGatewaysRequest_nextToken}}
-var mListResponderGatewaysResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListResponderGatewaysResponse_gatewayIds, &sListResponderGatewaysResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mListUpdatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListUpdatesRequest_gatewayId, &sListUpdatesRequest_linkId, &sListUpdatesRequest_ruleId, &sListUpdatesRequest_type, &sListUpdatesRequest_status, &sListUpdatesRequest_nextToken, &sListUpdatesRequest_maxResults}}
-var mListUpdatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListUpdatesResponse_updates, &sListUpdatesResponse_nextToken}}
-var mPutLinkFlowsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutLinkFlowsRequest_gatewayId, &sPutLinkFlowsRequest_linkId, &sPutLinkFlowsRequest_clientToken, &sPutLinkFlowsRequest_lockToken, &sPutLinkFlowsRequest_flows}}
-var mPutLinkFlowsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutLinkFlowsResponse_gatewayId, &sPutLinkFlowsResponse_linkId, &sPutLinkFlowsResponse_status, &sPutLinkFlowsResponse_updateId}}
-var mRejectLinkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectLinkRequest_gatewayId, &sRejectLinkRequest_linkId}}
-var mRejectLinkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectLinkResponse_gatewayId, &sRejectLinkResponse_peerGatewayId, &sRejectLinkResponse_status, &sRejectLinkResponse_createdAt, &sRejectLinkResponse_updatedAt, &sRejectLinkResponse_direction, &sRejectLinkResponse_flowModules, &sRejectLinkResponse_pendingFlowModules, &sRejectLinkResponse_attributes, &sRejectLinkResponse_logSettings, &sRejectLinkResponse_connectivityType, &sRejectLinkResponse_errorDetails, &sRejectLinkResponse_linkId}, Hash: &hRejectLinkResponse}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateLinkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLinkRequest_gatewayId, &sUpdateLinkRequest_linkId, &sUpdateLinkRequest_logSettings, &sUpdateLinkRequest_timeoutInMillis, &sUpdateLinkRequest_clientToken}}
-var mUpdateLinkModuleFlowRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLinkModuleFlowRequest_clientToken, &sUpdateLinkModuleFlowRequest_gatewayId, &sUpdateLinkModuleFlowRequest_linkId, &sUpdateLinkModuleFlowRequest_modules}}
-var mUpdateLinkModuleFlowResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLinkModuleFlowResponse_gatewayId, &sUpdateLinkModuleFlowResponse_linkId, &sUpdateLinkModuleFlowResponse_status, &sUpdateLinkModuleFlowResponse_updateId}}
-var mUpdateLinkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLinkResponse_linkId, &sUpdateLinkResponse_status, &sUpdateLinkResponse_updateId}}
-var mUpdateLinkRoutingRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLinkRoutingRuleRequest_gatewayId, &sUpdateLinkRoutingRuleRequest_linkId, &sUpdateLinkRoutingRuleRequest_ruleId, &sUpdateLinkRoutingRuleRequest_priority, &sUpdateLinkRoutingRuleRequest_conditions, &sUpdateLinkRoutingRuleRequest_clientToken}}
-var mUpdateLinkRoutingRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLinkRoutingRuleResponse_ruleId, &sUpdateLinkRoutingRuleResponse_status, &sUpdateLinkRoutingRuleResponse_updatedAt, &sUpdateLinkRoutingRuleResponse_updateId}}
-var mUpdateRequesterGatewayRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRequesterGatewayRequest_clientToken, &sUpdateRequesterGatewayRequest_gatewayId, &sUpdateRequesterGatewayRequest_description}}
-var mUpdateRequesterGatewayResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRequesterGatewayResponse_gatewayId, &sUpdateRequesterGatewayResponse_status}}
-var mUpdateResponderGatewayRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResponderGatewayRequest_domainName, &sUpdateResponderGatewayRequest_port, &sUpdateResponderGatewayRequest_protocol, &sUpdateResponderGatewayRequest_listenerConfig, &sUpdateResponderGatewayRequest_trustStoreConfiguration, &sUpdateResponderGatewayRequest_managedEndpointConfiguration, &sUpdateResponderGatewayRequest_clientToken, &sUpdateResponderGatewayRequest_gatewayId, &sUpdateResponderGatewayRequest_description, &sUpdateResponderGatewayRequest_clientRoutingPolicy}, Hash: &hUpdateResponderGatewayRequest}
-var mUpdateResponderGatewayResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResponderGatewayResponse_gatewayId, &sUpdateResponderGatewayResponse_status, &sUpdateResponderGatewayResponse_clientRoutingPolicy, &sUpdateResponderGatewayResponse_updateId}}
+var mrhKV = l(&seVOu)
+var mwjkT = l(&sze4D, &sXoT7)
+var mOqWx = l(&saq4B)
+var moaBW = l(&swChF, &szSrw, &s6DRr)
+var myJKj = l(&sULS1, &sRfPZ, &scMUQ, &sXoqC, &sfyZX, &souyG)
+var mX6ZN = l(&soyMP)
+var mwV2s = l(&sSo5u, &sTjuO, &s57mH, &sUlK4)
+var mJqjK = l(&s5d2p)
+var m1bLT = l(&sJZnz)
+var mW4Z7 = l(&sIbxC, &syymS, &sOfE6, &sQOrV, &sMa7I)
+var mbHjp = l(&s568m, &sJdw4, &sbOV1, &sJGbF)
+var mRonz = l(&s4Tcl)
+var mTPUf = l(&sRFZZ)
+var mLRKt = l(&sqEix, &sX4zq)
+var m86xS = l(&sR3lI, &sPrl0, &sfutt, &snsxk)
+var m6mdM = l(&s8z9q)
+var mrXRE = l(&sXdI4)
+var muaoH = l(&s9gzD, &sqDJI, &s8ZBD, &sQwbL)
+var mSxcX = l(&sSDhf, &sneCk, &swxmY, &sn8BO, &smD5s, &s5388)
+var mqfQd = l(&slPhq, &sbqxd, &s6SAt, &sZvtg, &sF0sM, &s7wLq)
+var mIqub = l(&sJqlb, &siBbu, &sPe67)
+var mx57A = l(&sW9wS)
+var mT8gl = l(&s428x, &sMQDw)
+var mq2Rq = l(&s5fGE)
+var mLbtC = l(&spGYh)
+var mafSS = l(&sLqxo)
+var m8rgu = l(&slapb, &sywYk)
+var mZShn = l(&shngd, &sONgv)
+var m5WqO = l(&sNSM2, &seGgC)
+var mwZRi = l(&st0bn)
+var mWuvY = l(&s89Mn, &sqweA, &sYoFf, &s6Ba9, &spWhd, &sLT1E)
+var mdUr7 = l(&sJ9Rz)
+var msUw8 = l(&s1XRY)
+var mPpYj = l(&s16c8)
+var mOZrj = l(&syQGl)
+var mANlu = l(&ssZSz, &sN9oq)
+var mUiDh = l(&sMJS7)
+var m9L72 = l(&scOij, &sIei6)
+var meXSR = l(&sxWRq, &sNTSV)
+var mKsI5 = l(&sKuVC, &sn0yd, &suT7w, &sjgHt, &sxJ2m, &sdYFQ, &sFos0, &sJ5rk)
+var mw1MU = l(&sFXmQ)
+var mTG0G = l(&spSls)
+var m6qCo = l(&shmaV, &szXQR)
+var mlMhV = l(&svJp6, &sR4xt)
+var mbpow = l(&sMEDi, &sWlNo)
+var mJBLY = l(&sNvH3, &s0PRv)
+var mNx8q = l(&sk9fu, &sZ3Dc)
+var mKIMd = l(&se3YQ)
+var mkhai = l(&sGzWH)
+var msBtB = l(&seAdt)
+var mqREs = l(&sVV7r, &sdy2Q, &sk8u1, &sQc9Y, &sMU62, &sktTp, &sT6ZS)
+var mdMEP = lh(&hdMEP, &s6FM3, &sHp42, &sGqFI, &sEXDb, &sUSQF, &sXTGv, &sxYwM, &sEHdn, &smegf, &sga6R, &siEYJ, &syGpb, &s5mEW, &sZvBy, &sXU9d)
+var mTrEZ = l(&sgcyL)
+var mVohs = l(&sTfKB)
+var mfXph = lh(&hfXph, &smnKt, &sgj8E, &sZtdE, &sACuk, &sOM95, &srrjN, &sRpC8, &s4OA6, &sAzLX, &s7TOK, &sQGM2, &sDRLK, &s8nmY, &sCF0y, &sq7aE)
+var mWEZd = l(&sb4Ci, &sirnP)
+var mnbKS = l(&s6z8f, &shFVi, &sBE0G, &sT2lX)
+var mjCpz = l(&sUYrW)
+var mdzVK = l(&sK8Kn, &svnVM, &sb67J)
+var mbkdY = l(&sLevM, &sHXrn, &snJvj, &sMXzP, &saxBk, &sAqFV)
+var mCeKy = l(&s7RRh)
+var mjjQp = l(&sKGnp, &sZ71O, &s0gvm, &slJIj)
+var mE2O7 = l(&sY9jG)
+var mW9W7 = l(&sVVf4, &sgj7u, &sKVXn)
+var m1Ej6 = l(&saVeE, &su4HO, &sA1xe, &sAJEF)
+var mfjAz = l(&sMdCQ)
+var mfxsP = l(&swHFX, &s7a3i)
+var mzNo6 = l(&smUiU)
+var mXvfv = l(&sZKKD, &sIkk3)
+var mziMr = l(&s4jCO)
+var mqG9H = lh(&hqG9H, &syBti, &sjov1, &sP9Qm, &sUcy2, &s8oyZ, &svYWq, &sS3aV, &s43Hf, &sUEzk, &sNWXs, &s1ruI)
+var mvunP = l(&szfzD)
+var mq199 = l(&sBzfz)
+var myg8E = l(&snvxm, &seINU)
+var mBUwl = l(&sWs8D, &sA62a, &sdpBu, &sHZos)
+var mpLhz = l(&somrJ, &sBoFO, &sn6ET)
+var m1gAb = l(&sVTNd)
+var mcF0W = l(&sRZM6, &sTuhW, &s1Vnu, &sJ6E7, &s8X77, &sfzgY, &sHyiY, &sW4G8)
+var miRcU = lh(&hiRcU, &srzpT, &sATVl, &sv3lk, &sSqwB, &sk6cU, &sBzoO, &sIrf2, &sj1wn, &sc4QZ, &sJhZI, &sjT4w)
+var mdeY0 = l(&sZJkt, &sKQPG)
+var mG63b = l(&sBtL4, &sV968)
+var mVWnV = l(&sdkPZ, &ssJFw, &sCXH3, &sR0xx, &sR7iq, &snMcQ)
+var mW48l = l(&svUrj, &sh5WS, &s5wen, &syuZ7, &sL8d6, &sbIHF, &swHOo, &s2iRo)
+var mUtfC = l(&sLJFp)
+var m8Vcx = l(&sPAKX)
+var mxwJ5 = l(&sMgoV)
+var m0a0b = l(&sqpX5)
+var mbXvG = l(&sxg2m)
+var m0gBh = l(&sZD3L, &sV1QY)
+var mYUkC = l(&sMemW, &sV6wU, &sJZYo)
+var mB7IJ = l(&suv5f)
+var mKRKN = l(&sH8Qe, &sr0GT)
+var mOkKV = l(&sJb8b)
+var m70G9 = l(&sEdZw)
+var m97xP = l(&swOP4, &seUFL, &sQlhF, &sz6ys, &sEfl3, &s9KpH, &sUZjw)
+var mP4oK = l(&s454r, &sXWNO, &sqwSH, &sukSy)
+var mESWe = l(&sGIzm, &snZYw, &sI4dT)
+var mMxKP = l(&ssAEI, &sVr0U, &sVMPB, &sGq7P)
+var mxNaY = l(&sDoDY)
+var muy0r = l(&seuQ7, &s6ixq, &srj9l)
+var mIfkW = l(&smnZn, &scghj, &sMQQV, &sFgZ1)
+var mOfYK = l(&sCVAt)
+var moPJX = l(&syWij)
+var mCwmL = l(&sh5p8, &s65IA, &sFQck, &svNQ2, &syVPI)
+var mLpRn = lh(&hLpRn, &sLQHo, &sjy4K, &sCZQj, &sZspj, &sdklF, &sMOVM, &sHyJ7, &somBd, &sTrW9, &skoIT, &si5ez, &s3vqx, &syN5G)
+var mpeiu = l(&sxHlx, &srTBm, &s5rYS)
+var mswg6 = l(&sQLz2, &s3Uuu, &sJ0Zl)
+var muxZA = l(&sglAk, &sRApc, &svGWe, &s5Zum, &sCfyH)
+var mnEeS = l(&sLTMM, &sXcft, &sBWAx, &s59sq)
+var miIZo = l(&sM2b0, &siYvE, &sJMk5, &sKnT3, &sTjht, &s6Dvg, &soxTo)
+var mTTUb = lh(&hTTUb, &sxOgs, &sYc4j, &s7iau, &sBTfn, &szypL, &sVQ4L, &saz8F, &shpie, &sQSwN, &sphFy, &s8ulx, &sIfSM, &sQeeS, &sPW3K)
+var m79rl = l(&sHrZl, &s1gOA, &sh4vS, &szA0u, &sqggr, &s6dnK)
+var mCtz4 = l(&s0quG, &sc3aa, &sUd4B)
+var mRRTI = l(&sqvrw, &sOpJg, &sWcZe, &sHoTw, &syRkI, &sXuA6)
+var mcfD7 = l(&sv3OE, &s0aPd, &sXOFz)
+var mT599 = l(&sIKJ4, &sEbXL, &skspB, &scFOw, &sCLz8, &sUgMU)
+var mx6VH = l(&sJGZs, &sn8KF, &s1iii)
+var mlIFo = lh(&hlIFo, &s3FSI, &srLLs, &sCCRT, &sU5j3, &sYHxp, &sJ4Mm, &sh1VW, &sivV5, &sIWgg, &sG7jr, &s6pol, &st7Ge, &sZ0Ti, &s1eSJ)
+var mgIhb = l(&sJjRY, &sf8kb, &sfeIJ, &srYxt, &sX4DJ)
+var miPnE = l(&sVMiF, &sj8Bu)
+var mAhlf = l(&s5boJ, &sL5bM)
+var mXLug = l(&sUZcq, &sB6pn)
+var mLvF5 = l(&suchD, &s21e0)
+var mUwX4 = l(&ssrKN, &sBiEL, &sfGK5)
+var mTiOL = l(&sedJw, &sfN5G)
+var mHPZp = l(&szI3e, &s7k1g)
+var mF4F2 = l(&sAcOF, &sLBed)
+var meFbJ = l(&stVv1)
+var mhPeB = l(&stnb7, &sD46q)
+var m0zZh = l(&s9Au8)
+var mEE5y = l(&sKbab, &spUmY)
+var mCnzB = l(&sNmPQ, &sjwWj)
+var mErnF = l(&sKkXO, &sK1Yf, &s44a5)
+var mAo86 = l(&s5uIQ)
+var mqse5 = l(&s58W5, &s004I, &sLnrL, &stEOz, &s0eGk, &szuLd, &saLok, &stPWX)
+var mWwRB = l(&s7usJ, &sCMdO)
+var m2DMf = lh(&h2DMf, &sXNBh, &sIC75, &sb1lL, &ssdiC, &s9kt4, &seQL4, &slLt6, &skG1Z, &sSmUf, &soQ5I)
+var mQ7Kc = l(&sCCtJ, &sPFVf)
+var mnLiL = l(&sqA7Q, &s21nB, &suzvT, &sUEBf, &sIdZZ, &sNIx9)
+var mJUvi = l(&suX2x, &s7qvm)
+var mLoQy = lh(&hLoQy, &sUnWq, &sOZ5I, &sFSFL, &sIIKc, &sikAp, &s2RoO, &stE8u, &sIEgk, &sGBGV, &szRM1, &syOSY, &soFVR, &sCauC, &scK4v, &sWZJp)
+var m34KH = l(&sbTL0, &sUCZD)
+var mqrg6 = lh(&hqrg6, &sJM5r, &stKjR, &s9Hre, &sGkNL, &siK2I, &s49oy, &sgv6A, &sq51w, &sVolA, &sNTmW, &shaU6, &snnIW, &sA0UX, &shi50, &snnAT, &sJctm, &skHFH, &s71oA)
+var mEBfi = l(&sqIQg, &sZtw4, &smp1a)
+var maAsk = lh(&haAsk, &sZPRP, &sSzqn, &sFhQY, &s0b4K, &sBlCh, &saRdT, &sUhW6, &sbk1t, &scF5p, &sxsZP)
+var m7uzL = l(&sSjOk, &sbKdB)
+var m80nr = lh(&h80nr, &s8V8Y, &sFnlF, &sKAXc, &sr6T3, &soRl7, &smKbB, &spCId, &sgBE3, &sYYYr, &sQQUf, &swqTD, &sftAc, &sQ1Mp, &s3EJW, &sie2Y)
+var m9q98 = l(&sVilg)
+var mbiAr = lh(&hbiAr, &sfpZ7, &skpi8, &smvg4, &s8XoP, &s2FCU, &sh79X, &syLmn, &smLuX, &sKatf, &sWJZd, &siTpp, &sMrMP, &sgJ1A)
+var muFEs = l(&sZW5V)
+var m3N8G = lh(&h3N8G, &sW4hH, &sCHgb, &sUVLi, &sMipz, &s01ma, &sQhHy, &sbHgJ, &siIG5, &sGYOI, &sSBKp, &s0QnX, &s1iIj, &sjyRw, &sCJFd, &s3VQA, &snnHr, &sRqks, &s6bfm, &sVVpo, &sYyQu, &sTGEY, &sCEuB)
+var mTPbc = l(&scIs3, &srtbJ)
+var mh9v5 = l(&sFTco)
+var mv6wg = l(&sLNNt, &sxJ3g, &sUnNY)
+var mTTqE = l(&sKABa, &sjWlz)
+var mogFD = l(&sMGpV, &sWOGN, &sQr7L, &s6BTe)
+var m3EUk = l(&sP8Hi, &sXoN8, &sjJMj)
+var mWWxx = l(&sBJbs, &s1V1H, &smMih)
+var mdoPc = l(&sx1yf, &sKaFb)
+var mrEEv = l(&szk4y, &sTpdl, &s6DIB, &sr549)
+var mr7P8 = l(&sIWOo, &sRO6w)
+var mKzAu = l(&swizf, &svu78, &sWqpc)
+var m8BKC = l(&sKzee, &sCrVD)
+var mr0KQ = l(&sJx3w, &sArtd)
+var mhwSa = l(&sIOZz, &sX7e4)
+var mAgwk = l(&sF9xI, &svLjj)
+var mTHNv = l(&sxBuu, &svpFJ)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mihc7 = l(&s589x, &sKQR7, &s7Vri, &s9GIW, &sTaS0, &s4dGK, &sq0R0)
+var m4Qb1 = l(&s4A9r, &sqtUg)
+var mfiwb = l(&ssH6c, &sWy8E, &scTA7, &s8wbl, &s7GnQ)
+var mrde7 = l(&sBdUV, &ssKh4, &s4KbH, &symOY)
+var mvbwb = l(&s8Dmo, &s23D6)
+var mOaJK = lh(&hOaJK, &s89lj, &slKia, &sIMwt, &sVVhJ, &su7dv, &sAajA, &sziN6, &sEvd1, &srNaG, &sTqb5, &s4OvR, &sQvDc, &sRk8h)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mEltk = l(&sWe2b, &sID3I, &sJ8Go, &syH97, &st73T)
+var m0UxK = l(&sSnPG, &s3eWN, &slbvs, &sdk4H)
+var mCJrM = l(&szHnq, &st5rc, &sII9p, &svHgf)
+var mcMUe = l(&sxfVh, &sUaym, &s8Y1D)
+var mN7jq = l(&sWvLQ, &sUTji, &scKOi, &sQQao, &shMM4, &sLeMF)
+var muHe0 = l(&sU48e, &sOsBd, &slEJA, &sWrpd)
+var me8D7 = l(&soZBy, &sKRiy, &sdubO)
+var mgU9q = l(&sfxrh, &sLWks)
+var mECFL = lh(&hECFL, &sCL41, &sirTt, &sfVOn, &ssUeS, &sBpTE, &soNGo, &scIXo, &stEVe, &sUI3r, &sZJ0M)
+var m0P3z = l(&sFH3B, &seAfQ, &s8ARI, &sXjR0)
 
-var hLinkStatus = smithy.MemberHash{Seed: 103, Slots: []uint16{
+var hdMEP = smithy.MemberHash{Seed: 103, Slots: []uint16{
 	9, 0, 7, 0, 3, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 6, 12, 1, 13, 0, 8, 10, 0,
 	0, 0, 14, 2, 4, 0, 15, 11,
 }}
-var hListLinksResponseStructure = smithy.MemberHash{Seed: 30, Slots: []uint16{
+var hfXph = smithy.MemberHash{Seed: 30, Slots: []uint16{
 	0, 15, 4, 7, 0, 8, 1, 13, 0, 0, 0, 0, 2, 0, 9, 0, 3, 0, 10, 11, 0, 6, 0, 12,
 	0, 5, 0, 14, 0, 0, 0, 0,
 }}
-var hRequesterGatewayStatus = smithy.MemberHash{Seed: 19, Slots: []uint16{
+var hqG9H = smithy.MemberHash{Seed: 19, Slots: []uint16{
 	9, 5, 0, 0, 10, 0, 0, 0, 0, 0, 1, 0, 11, 2, 0, 0, 0, 0, 0, 0, 3, 0, 6, 8,
 	0, 7, 0, 0, 0, 0, 0, 4,
 }}
-var hResponderGatewayStatus = smithy.MemberHash{Seed: 19, Slots: []uint16{
+var hiRcU = smithy.MemberHash{Seed: 19, Slots: []uint16{
 	9, 5, 0, 0, 10, 0, 0, 0, 0, 0, 1, 0, 11, 2, 0, 0, 0, 0, 0, 0, 3, 0, 6, 8,
 	0, 7, 0, 0, 0, 0, 0, 4,
 }}
-var hAcceptLinkResponse = smithy.MemberHash{Seed: 30, Slots: []uint16{
+var hLpRn = smithy.MemberHash{Seed: 30, Slots: []uint16{
 	0, 0, 4, 7, 0, 8, 1, 13, 0, 0, 0, 0, 2, 0, 9, 0, 3, 0, 10, 11, 0, 6, 0, 12,
 	0, 5, 0, 0, 0, 0, 0, 0,
 }}
-var hCreateLinkResponse = smithy.MemberHash{Seed: 30, Slots: []uint16{
+var hTTUb = smithy.MemberHash{Seed: 30, Slots: []uint16{
 	0, 0, 4, 7, 0, 8, 1, 13, 0, 0, 0, 0, 2, 0, 9, 0, 3, 0, 10, 11, 14, 6, 0, 12,
 	0, 5, 0, 0, 0, 0, 0, 0,
 }}
-var hCreateResponderGatewayRequest = smithy.MemberHash{Seed: 26, Slots: []uint16{
+var hlIFo = smithy.MemberHash{Seed: 26, Slots: []uint16{
 	0, 0, 1, 13, 0, 8, 0, 0, 0, 11, 7, 0, 0, 0, 4, 0, 0, 12, 0, 0, 0, 10, 14, 0,
 	5, 0, 3, 0, 6, 0, 9, 2,
 }}
-var hGetAvailableModuleVersionResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h2DMf = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 9, 0, 0, 0, 0, 0, 10, 0, 8, 0, 0, 0, 3, 0, 0, 0, 6, 0, 7, 4, 0,
 	2, 0, 0, 0, 0, 0, 1, 5,
 }}
-var hGetInboundExternalLinkResponse = smithy.MemberHash{Seed: 30, Slots: []uint16{
+var hLoQy = smithy.MemberHash{Seed: 30, Slots: []uint16{
 	0, 0, 8, 5, 0, 6, 1, 2, 15, 0, 0, 0, 0, 0, 7, 0, 3, 0, 11, 12, 0, 0, 0, 13,
 	14, 9, 0, 10, 0, 4, 0, 0,
 }}
-var hGetLinkResponse = smithy.MemberHash{Seed: 28, Slots: []uint16{
+var hqrg6 = smithy.MemberHash{Seed: 28, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 11, 0, 5, 0, 0, 0, 9, 17, 0, 0, 7,
 	0, 0, 3, 15, 0, 0, 8, 0, 0, 6, 0, 0, 14, 0, 0, 0, 0, 2, 0, 0, 0, 12, 0, 0,
 	0, 0, 0, 10, 4, 1, 0, 0, 0, 0, 0, 18, 0, 0, 16, 0,
 }}
-var hGetLinkRoutingRuleResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var haAsk = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	10, 0, 0, 7, 9, 0, 0, 1, 0, 8, 0, 0, 5, 3, 0, 0, 0, 4, 0, 0, 0, 0, 6, 0,
 	0, 0, 0, 0, 2, 0, 0, 0,
 }}
-var hGetOutboundExternalLinkResponse = smithy.MemberHash{Seed: 30, Slots: []uint16{
+var h80nr = smithy.MemberHash{Seed: 30, Slots: []uint16{
 	0, 4, 8, 5, 0, 6, 1, 2, 15, 0, 0, 0, 0, 0, 7, 0, 3, 0, 11, 12, 0, 0, 0, 13,
 	14, 9, 0, 10, 0, 0, 0, 0,
 }}
-var hGetRequesterGatewayResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hbiAr = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	6, 0, 0, 4, 11, 0, 2, 10, 0, 5, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 9, 1, 0,
 	3, 0, 0, 0, 8, 13, 0, 12,
 }}
-var hGetResponderGatewayResponse = smithy.MemberHash{Seed: 88, Slots: []uint16{
+var h3N8G = smithy.MemberHash{Seed: 88, Slots: []uint16{
 	0, 0, 0, 5, 10, 0, 0, 0, 0, 3, 0, 0, 0, 8, 0, 6, 13, 14, 19, 21, 2, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 15, 12, 0, 22, 0, 7, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 11, 0,
 	0, 0, 20, 0, 0, 0, 1, 18, 17, 0, 0, 0, 4, 0, 16, 0,
 }}
-var hRejectLinkResponse = smithy.MemberHash{Seed: 30, Slots: []uint16{
+var hOaJK = smithy.MemberHash{Seed: 30, Slots: []uint16{
 	0, 0, 4, 7, 0, 8, 1, 13, 0, 0, 0, 0, 2, 0, 9, 0, 3, 0, 10, 11, 0, 6, 0, 12,
 	0, 5, 0, 0, 0, 0, 0, 0,
 }}
-var hUpdateResponderGatewayRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hECFL = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 6, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 4, 0, 0, 7, 0, 0, 2, 3, 0, 0, 0, 0,
 	0, 10, 0, 0, 5, 9, 1, 0,
 }}
 
-var sAcceptLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptLink, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAcceptLink})
-var sAssociateCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateCertificate, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eAssociateCertificate})
-var sCreateInboundExternalLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateInboundExternalLink, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateInboundExternalLink})
-var sCreateLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLink, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateLink})
-var sCreateLinkRoutingRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLinkRoutingRule, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateLinkRoutingRule})
-var sCreateOutboundExternalLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOutboundExternalLink, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateOutboundExternalLink})
-var sCreateRequesterGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRequesterGateway, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateRequesterGateway})
-var sCreateResponderGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResponderGateway, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eCreateResponderGateway})
-var sDeleteInboundExternalLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInboundExternalLink, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteInboundExternalLink})
-var sDeleteLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLink, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLink})
-var sDeleteLinkRoutingRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLinkRoutingRule, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLinkRoutingRule})
-var sDeleteOutboundExternalLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOutboundExternalLink, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteOutboundExternalLink})
-var sDeleteRequesterGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRequesterGateway, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRequesterGateway})
-var sDeleteResponderGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResponderGateway, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResponderGateway})
-var sDisassociateCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateCertificate, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateCertificate})
-var sGetAvailableModule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAvailableModule, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetAvailableModule})
-var sGetAvailableModuleVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAvailableModuleVersion, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetAvailableModuleVersion})
-var sGetCertificateAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCertificateAssociation, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetCertificateAssociation})
-var sGetInboundExternalLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInboundExternalLink, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetInboundExternalLink})
-var sGetLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLink, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eGetLink})
-var sGetLinkRoutingRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkRoutingRule, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eGetLinkRoutingRule})
-var sGetOutboundExternalLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOutboundExternalLink, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eGetOutboundExternalLink})
-var sGetRequesterGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRequesterGateway, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eGetRequesterGateway})
-var sGetResponderGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResponderGateway, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eGetResponderGateway})
-var sGetUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUpdate, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eGetUpdate})
-var sListAvailableModules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAvailableModules, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eListAvailableModules})
-var sListAvailableModuleVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAvailableModuleVersions, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eListAvailableModuleVersions})
-var sListCertificateAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCertificateAssociations, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eListCertificateAssociations})
-var sListLinkRoutingRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinkRoutingRules, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eListLinkRoutingRules})
-var sListLinks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinks, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eListLinks})
-var sListRequesterGateways = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRequesterGateways, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eListRequesterGateways})
-var sListResponderGateways = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResponderGateways, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eListResponderGateways})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUpdates, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eListUpdates})
-var sPutLinkFlows = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLinkFlows, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &ePutLinkFlows})
-var sRejectLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectLink, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eRejectLink})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLink, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLink})
-var sUpdateLinkModuleFlow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkModuleFlow, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLinkModuleFlow})
-var sUpdateLinkRoutingRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkRoutingRule, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLinkRoutingRule})
-var sUpdateRequesterGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRequesterGateway, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRequesterGateway})
-var sUpdateResponderGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResponderGateway, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eUpdateResponderGateway})
-var s_RTBFabric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RTBFabric, Type: smithy.ShapeTypeService, Ext: &e_RTBFabric})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t43, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AcmCertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AcmCertificateArn, Type: smithy.ShapeTypeString, Ext: &e_AcmCertificateArn})
-var sAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeUnion, Ext: &eAction})
-var sAction_noBid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "noBid", ID: &iNoBidAction, Members: &mNoBidAction, Type: smithy.ShapeTypeStructure, Ext: &eAction_noBid})
-var sAction_headerTag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "headerTag", ID: &iHeaderTagAction, Members: &mHeaderTagAction, Type: smithy.ShapeTypeStructure, Ext: &eAction_headerTag})
-var s_ActivationPercentage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActivationPercentage, Type: smithy.ShapeTypeFloat, Ext: &e_ActivationPercentage})
-var s_AutoScalingGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutoScalingGroupName, Type: smithy.ShapeTypeString, Ext: &e_AutoScalingGroupName})
-var s_AutoScalingGroupNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutoScalingGroupNameList, Members: &m_AutoScalingGroupNameList, Type: smithy.ShapeTypeList, Ext: &e_AutoScalingGroupNameList})
-var s_AutoScalingGroupNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AutoScalingGroupName, Type: smithy.ShapeTypeString, Ext: &e_AutoScalingGroupNameList_member})
-var sAutoScalingGroupsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoScalingGroupsConfiguration, Members: &mAutoScalingGroupsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAutoScalingGroupsConfiguration})
-var sAutoScalingGroupsConfiguration_autoScalingGroupNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoScalingGroupNames", ID: &i_AutoScalingGroupNameList, Members: &m_AutoScalingGroupNameList, Type: smithy.ShapeTypeList, Ext: &eAutoScalingGroupsConfiguration_autoScalingGroupNames})
-var sAutoScalingGroupsConfiguration_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAutoScalingGroupsConfiguration_roleArn})
-var sAutoScalingGroupsConfiguration_healthCheckConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "healthCheckConfig", ID: &iHealthCheckConfig, Members: &mHealthCheckConfig, Type: smithy.ShapeTypeStructure, Ext: &eAutoScalingGroupsConfiguration_healthCheckConfig})
-var sAvailableModuleSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAvailableModuleSummary, Members: &mAvailableModuleSummary, Type: smithy.ShapeTypeStructure, Ext: &eAvailableModuleSummary})
-var sAvailableModuleSummary_moduleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moduleId", ID: &i_ModuleId, Type: smithy.ShapeTypeString, Ext: &eAvailableModuleSummary_moduleId})
-var sAvailableModuleSummary_moduleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moduleArn", ID: &i_ModuleArn, Type: smithy.ShapeTypeString, Ext: &eAvailableModuleSummary_moduleArn})
-var sAvailableModuleSummary_moduleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moduleName", ID: &i_ModuleName, Type: smithy.ShapeTypeString, Ext: &eAvailableModuleSummary_moduleName})
-var sAvailableModuleSummary_subscriptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionType", ID: &iSubscriptionType, Members: &mSubscriptionType, Type: smithy.ShapeTypeEnum, Ext: &eAvailableModuleSummary_subscriptionType})
-var sAvailableModuleSummary_subscriptionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionStatus", ID: &iSubscriptionStatus, Members: &mSubscriptionStatus, Type: smithy.ShapeTypeEnum, Ext: &eAvailableModuleSummary_subscriptionStatus})
-var sAvailableModuleSummary_marketplaceProductId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "marketplaceProductId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAvailableModuleSummary_marketplaceProductId})
-var s_AvailableModuleSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailableModuleSummaryList, Members: &m_AvailableModuleSummaryList, Type: smithy.ShapeTypeList, Ext: &e_AvailableModuleSummaryList})
-var s_AvailableModuleSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAvailableModuleSummary, Members: &mAvailableModuleSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AvailableModuleSummaryList_member})
-var sAvailableModuleVersionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAvailableModuleVersionSummary, Members: &mAvailableModuleVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &eAvailableModuleVersionSummary})
-var sAvailableModuleVersionSummary_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_SemanticVersion, Type: smithy.ShapeTypeString, Ext: &eAvailableModuleVersionSummary_version})
-var sAvailableModuleVersionSummary_moduleVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moduleVersionArn", ID: &i_ModuleVersionArn, Type: smithy.ShapeTypeString, Ext: &eAvailableModuleVersionSummary_moduleVersionArn})
-var sAvailableModuleVersionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iModuleVersionStatus, Members: &mModuleVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eAvailableModuleVersionSummary_status})
-var sAvailableModuleVersionSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAvailableModuleVersionSummary_createdAt})
-var s_AvailableModuleVersionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailableModuleVersionSummaryList, Members: &m_AvailableModuleVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_AvailableModuleVersionSummaryList})
-var s_AvailableModuleVersionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAvailableModuleVersionSummary, Members: &mAvailableModuleVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AvailableModuleVersionSummaryList_member})
-var s_AwsResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsResourceId, Type: smithy.ShapeTypeString, Ext: &e_AwsResourceId})
-var s_AwsResourceIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsResourceIdList, Members: &m_AwsResourceIdList, Type: smithy.ShapeTypeList, Ext: &e_AwsResourceIdList})
-var s_AwsResourceIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AwsResourceId, Type: smithy.ShapeTypeString, Ext: &e_AwsResourceIdList_member})
-var s_Base64EncodedCertificateChain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Base64EncodedCertificateChain, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &e_Base64EncodedCertificateChain})
-var sCertificateAssociationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateAssociationStatus, Members: &mCertificateAssociationStatus, Type: smithy.ShapeTypeEnum, Ext: &eCertificateAssociationStatus})
-var sCertificateAssociationStatus_PENDING_ASSOCIATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_ASSOCIATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAssociationStatus_PENDING_ASSOCIATION})
-var sCertificateAssociationStatus_ASSOCIATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAssociationStatus_ASSOCIATED})
-var sCertificateAssociationStatus_PENDING_DISASSOCIATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DISASSOCIATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAssociationStatus_PENDING_DISASSOCIATION})
-var sCertificateAssociationStatus_DISASSOCIATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISASSOCIATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAssociationStatus_DISASSOCIATED})
-var sCertificateAssociationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAssociationStatus_FAILED})
-var sCertificateAssociationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateAssociationSummary, Members: &mCertificateAssociationSummary, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAssociationSummary})
-var sCertificateAssociationSummary_acmCertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acmCertificateArn", ID: &i_AcmCertificateArn, Type: smithy.ShapeTypeString, Ext: &eCertificateAssociationSummary_acmCertificateArn})
-var sCertificateAssociationSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iCertificateAssociationStatus, Members: &mCertificateAssociationStatus, Type: smithy.ShapeTypeEnum, Ext: &eCertificateAssociationSummary_status})
-var sCertificateAssociationSummary_associatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateAssociationSummary_associatedAt})
-var sCertificateAssociationSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateAssociationSummary_updatedAt})
-var s_CertificateAssociationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateAssociationSummaryList, Members: &m_CertificateAssociationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_CertificateAssociationSummaryList})
-var s_CertificateAssociationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCertificateAssociationSummary, Members: &mCertificateAssociationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CertificateAssociationSummaryList_member})
-var s_CertificateAuthorityCertificates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateAuthorityCertificates, Members: &m_CertificateAuthorityCertificates, Type: smithy.ShapeTypeList, Ext: &e_CertificateAuthorityCertificates})
-var s_CertificateAuthorityCertificates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Base64EncodedCertificateChain, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &e_CertificateAuthorityCertificates_member})
-var sClientRoutingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientRoutingPolicy, Members: &mClientRoutingPolicy, Type: smithy.ShapeTypeEnum, Ext: &eClientRoutingPolicy})
-var sClientRoutingPolicy_AVAILABILITY_ZONE_AFFINITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABILITY_ZONE_AFFINITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClientRoutingPolicy_AVAILABILITY_ZONE_AFFINITY})
-var sClientRoutingPolicy_ANY_AVAILABILITY_ZONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANY_AVAILABILITY_ZONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClientRoutingPolicy_ANY_AVAILABILITY_ZONE})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConfigurableAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurableAction, Members: &mConfigurableAction, Type: smithy.ShapeTypeEnum, Ext: &eConfigurableAction})
-var sConfigurableAction_FILTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FILTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurableAction_FILTER})
-var sConfigurableAction_ENRICH_REQUEST_EXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENRICH_REQUEST_EXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurableAction_ENRICH_REQUEST_EXT})
-var sConfigurableAction_ENRICH_REQUEST_HEADERS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENRICH_REQUEST_HEADERS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurableAction_ENRICH_REQUEST_HEADERS})
-var sConfigurableAction_OBSERVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OBSERVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurableAction_OBSERVE})
-var s_ConfigurableActionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurableActionList, Members: &m_ConfigurableActionList, Type: smithy.ShapeTypeList, Ext: &e_ConfigurableActionList})
-var s_ConfigurableActionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iConfigurableAction, Members: &mConfigurableAction, Type: smithy.ShapeTypeEnum, Ext: &e_ConfigurableActionList_member})
-var s_ConfigurationSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationSchema, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationSchema})
-var s_ConfigurationValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationValues, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationValues})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConnectivityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectivityType, Members: &mConnectivityType, Type: smithy.ShapeTypeEnum, Ext: &eConnectivityType})
-var sConnectivityType_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectivityType_DEFAULT})
-var sConnectivityType_PUBLIC_INGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC_INGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectivityType_PUBLIC_INGRESS})
-var sConnectivityType_PUBLIC_EGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC_EGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectivityType_PUBLIC_EGRESS})
-var sConnectivityType_EXTERNAL_INBOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL_INBOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectivityType_EXTERNAL_INBOUND})
-var s_CustomerProvidedId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerProvidedId, Type: smithy.ShapeTypeString, Ext: &e_CustomerProvidedId})
-var s_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainName})
-var sEksEndpointsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEksEndpointsConfiguration, Members: &mEksEndpointsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEksEndpointsConfiguration})
-var sEksEndpointsConfiguration_endpointsResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointsResourceName", ID: &i_KubernetesEndpointsResourceName, Type: smithy.ShapeTypeString, Ext: &eEksEndpointsConfiguration_endpointsResourceName})
-var sEksEndpointsConfiguration_endpointsResourceNamespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointsResourceNamespace", ID: &i_KubernetesNamespace, Type: smithy.ShapeTypeString, Ext: &eEksEndpointsConfiguration_endpointsResourceNamespace})
-var sEksEndpointsConfiguration_clusterApiServerEndpointUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterApiServerEndpointUri", ID: &i_URI, Type: smithy.ShapeTypeString, Ext: &eEksEndpointsConfiguration_clusterApiServerEndpointUri})
-var sEksEndpointsConfiguration_clusterApiServerCaCertificateChain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterApiServerCaCertificateChain", ID: &i_Base64EncodedCertificateChain, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &eEksEndpointsConfiguration_clusterApiServerCaCertificateChain})
-var sEksEndpointsConfiguration_clusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterName", ID: &i_KubernetesClusterName, Type: smithy.ShapeTypeString, Ext: &eEksEndpointsConfiguration_clusterName})
-var sEksEndpointsConfiguration_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEksEndpointsConfiguration_roleArn})
-var sErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eErrorCode})
-var sErrorCode_VPC_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPC_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_VPC_NOT_FOUND})
-var sErrorCode_EC2_SUBNET_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2_SUBNET_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_EC2_SUBNET_NOT_FOUND})
-var sErrorCode_EC2_SECURITY_GROUP_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2_SECURITY_GROUP_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_EC2_SECURITY_GROUP_NOT_FOUND})
-var sErrorCode_EC2_SUBNET_IP_EXHAUSTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2_SUBNET_IP_EXHAUSTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_EC2_SUBNET_IP_EXHAUSTION})
-var sErrorCode_IAM_ASSUME_ROLE_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IAM_ASSUME_ROLE_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_IAM_ASSUME_ROLE_ACCESS_DENIED})
-var sErrorCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_INTERNAL_ERROR})
-var sErrorDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorDetail, Members: &mErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &eErrorDetail})
-var sErrorDetail_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eErrorDetail_code})
-var sErrorDetail_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eErrorDetail_message})
-var sErrorDetail_resourceIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIds", ID: &i_AwsResourceIdList, Members: &m_AwsResourceIdList, Type: smithy.ShapeTypeList, Ext: &eErrorDetail_resourceIds})
-var s_ErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorDetails, Members: &m_ErrorDetails, Type: smithy.ShapeTypeList, Ext: &e_ErrorDetails})
-var s_ErrorDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iErrorDetail, Members: &mErrorDetail, Type: smithy.ShapeTypeStructure, Ext: &e_ErrorDetails_member})
-var sFailureMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailureMode, Members: &mFailureMode, Type: smithy.ShapeTypeEnum, Ext: &eFailureMode})
-var sFailureMode_OPEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureMode_OPEN})
-var sFailureMode_CLOSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureMode_CLOSED})
-var sFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &eFilter})
-var sFilter_criteria = smithy.NewStaticSchema(smithy.StaticSchema{Member: "criteria", ID: &i_FilterCriteria, Members: &m_FilterCriteria, Type: smithy.ShapeTypeList, Ext: &eFilter_criteria})
-var s_FilterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterConfiguration, Members: &m_FilterConfiguration, Type: smithy.ShapeTypeList, Ext: &e_FilterConfiguration})
-var s_FilterConfiguration_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &e_FilterConfiguration_member})
-var s_FilterCriteria = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterCriteria, Members: &m_FilterCriteria, Type: smithy.ShapeTypeList, Ext: &e_FilterCriteria})
-var s_FilterCriteria_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFilterCriterion, Members: &mFilterCriterion, Type: smithy.ShapeTypeStructure, Ext: &e_FilterCriteria_member})
-var sFilterCriterion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterCriterion, Members: &mFilterCriterion, Type: smithy.ShapeTypeStructure, Ext: &eFilterCriterion})
-var sFilterCriterion_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFilterCriterion_path})
-var sFilterCriterion_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_ValueList, Members: &m_ValueList, Type: smithy.ShapeTypeList, Ext: &eFilterCriterion_values})
-var sFilterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterType, Members: &mFilterType, Type: smithy.ShapeTypeEnum, Ext: &eFilterType})
-var sFilterType_INCLUDE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCLUDE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterType_INCLUDE})
-var sFilterType_EXCLUDE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXCLUDE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterType_EXCLUDE})
-var sFlow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlow, Members: &mFlow, Type: smithy.ShapeTypeStructure, Ext: &eFlow})
-var sFlow_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FlowName, Type: smithy.ShapeTypeString, Ext: &eFlow_name})
-var sFlow_pipeline = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipeline", ID: &iFlowPipeline, Members: &mFlowPipeline, Type: smithy.ShapeTypeUnion, Ext: &eFlow_pipeline})
-var s_FlowList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowList, Members: &m_FlowList, Type: smithy.ShapeTypeList, Ext: &e_FlowList})
-var s_FlowList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFlow, Members: &mFlow, Type: smithy.ShapeTypeStructure, Ext: &e_FlowList_member})
-var sFlowModule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlowModule, Members: &mFlowModule, Type: smithy.ShapeTypeStructure, Ext: &eFlowModule})
-var sFlowModule_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ModuleName, Type: smithy.ShapeTypeString, Ext: &eFlowModule_name})
-var sFlowModule_moduleVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moduleVersionArn", ID: &i_ModuleVersionArn, Type: smithy.ShapeTypeString, Ext: &eFlowModule_moduleVersionArn})
-var sFlowModule_selectedActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "selectedActions", ID: &i_SelectedActionList, Members: &m_SelectedActionList, Type: smithy.ShapeTypeList, Ext: &eFlowModule_selectedActions})
-var sFlowModule_failureMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureMode", ID: &iFailureMode, Members: &mFailureMode, Type: smithy.ShapeTypeEnum, Ext: &eFlowModule_failureMode})
-var sFlowModule_activationPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activationPercentage", ID: &i_ActivationPercentage, Type: smithy.ShapeTypeFloat, Ext: &eFlowModule_activationPercentage})
-var sFlowModule_configurationValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationValues", ID: &i_ConfigurationValues, Type: smithy.ShapeTypeString, Ext: &eFlowModule_configurationValues})
-var s_FlowModuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowModuleList, Members: &m_FlowModuleList, Type: smithy.ShapeTypeList, Ext: &e_FlowModuleList})
-var s_FlowModuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFlowModule, Members: &mFlowModule, Type: smithy.ShapeTypeStructure, Ext: &e_FlowModuleList_member})
-var s_FlowModuleName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowModuleName, Type: smithy.ShapeTypeString, Ext: &e_FlowModuleName})
-var s_FlowModuleNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowModuleNameList, Members: &m_FlowModuleNameList, Type: smithy.ShapeTypeList, Ext: &e_FlowModuleNameList})
-var s_FlowModuleNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FlowModuleName, Type: smithy.ShapeTypeString, Ext: &e_FlowModuleNameList_member})
-var s_FlowName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowName, Type: smithy.ShapeTypeString, Ext: &e_FlowName})
-var sFlowPhase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlowPhase, Members: &mFlowPhase, Type: smithy.ShapeTypeStructure, Ext: &eFlowPhase})
-var sFlowPhase_modules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modules", ID: &i_FlowModuleList, Members: &m_FlowModuleList, Type: smithy.ShapeTypeList, Ext: &eFlowPhase_modules})
-var s_FlowPhaseList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowPhaseList, Members: &m_FlowPhaseList, Type: smithy.ShapeTypeList, Ext: &e_FlowPhaseList})
-var s_FlowPhaseList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFlowPhase, Members: &mFlowPhase, Type: smithy.ShapeTypeStructure, Ext: &e_FlowPhaseList_member})
-var sFlowPipeline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlowPipeline, Members: &mFlowPipeline, Type: smithy.ShapeTypeUnion, Ext: &eFlowPipeline})
-var sFlowPipeline_sequential = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sequential", ID: &iSequentialPipeline, Members: &mSequentialPipeline, Type: smithy.ShapeTypeStructure, Ext: &eFlowPipeline_sequential})
-var sFlowPipeline_phased = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phased", ID: &iPhasedPipeline, Members: &mPhasedPipeline, Type: smithy.ShapeTypeStructure, Ext: &eFlowPipeline_phased})
-var s_GatewayId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &e_GatewayId})
-var s_GatewayIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GatewayIdList, Members: &m_GatewayIdList, Type: smithy.ShapeTypeList, Ext: &e_GatewayIdList})
-var s_GatewayIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &e_GatewayIdList_member})
-var sGatewayType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGatewayType, Members: &mGatewayType, Type: smithy.ShapeTypeEnum, Ext: &eGatewayType})
-var sGatewayType_EXTERNAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGatewayType_EXTERNAL})
-var sGatewayType_INTERNAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGatewayType_INTERNAL})
-var sHeaderTagAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHeaderTagAction, Members: &mHeaderTagAction, Type: smithy.ShapeTypeStructure, Ext: &eHeaderTagAction})
-var sHeaderTagAction_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHeaderTagAction_name})
-var sHeaderTagAction_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHeaderTagAction_value})
-var sHealthCheckConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthCheckConfig, Members: &mHealthCheckConfig, Type: smithy.ShapeTypeStructure, Ext: &eHealthCheckConfig})
-var sHealthCheckConfig_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eHealthCheckConfig_port})
-var sHealthCheckConfig_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHealthCheckConfig_path})
-var sHealthCheckConfig_protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eHealthCheckConfig_protocol})
-var sHealthCheckConfig_timeoutMs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutMs", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eHealthCheckConfig_timeoutMs})
-var sHealthCheckConfig_intervalSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intervalSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eHealthCheckConfig_intervalSeconds})
-var sHealthCheckConfig_statusCodeMatcher = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCodeMatcher", ID: &i_StatusCodeMatcher, Type: smithy.ShapeTypeString, Ext: &eHealthCheckConfig_statusCodeMatcher})
-var sHealthCheckConfig_healthyThresholdCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "healthyThresholdCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eHealthCheckConfig_healthyThresholdCount})
-var sHealthCheckConfig_unhealthyThresholdCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unhealthyThresholdCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eHealthCheckConfig_unhealthyThresholdCount})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_KubernetesClusterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KubernetesClusterName, Type: smithy.ShapeTypeString, Ext: &e_KubernetesClusterName})
-var s_KubernetesEndpointsResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KubernetesEndpointsResourceName, Type: smithy.ShapeTypeString, Ext: &e_KubernetesEndpointsResourceName})
-var s_KubernetesNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KubernetesNamespace, Type: smithy.ShapeTypeString, Ext: &e_KubernetesNamespace})
-var sLinkApplicationLogConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkApplicationLogConfiguration, Members: &mLinkApplicationLogConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLinkApplicationLogConfiguration})
-var sLinkApplicationLogConfiguration_sampling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampling", ID: &iLinkApplicationLogSampling, Members: &mLinkApplicationLogSampling, Type: smithy.ShapeTypeStructure, Ext: &eLinkApplicationLogConfiguration_sampling})
-var sLinkApplicationLogSampling = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkApplicationLogSampling, Members: &mLinkApplicationLogSampling, Type: smithy.ShapeTypeStructure, Ext: &eLinkApplicationLogSampling})
-var sLinkApplicationLogSampling_errorLog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorLog", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eLinkApplicationLogSampling_errorLog})
-var sLinkApplicationLogSampling_filterLog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterLog", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eLinkApplicationLogSampling_filterLog})
-var sLinkAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkAttributes, Members: &mLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eLinkAttributes})
-var sLinkAttributes_responderErrorMasking = smithy.NewStaticSchema(smithy.StaticSchema{Member: "responderErrorMasking", ID: &i_ResponderErrorMasking, Members: &m_ResponderErrorMasking, Type: smithy.ShapeTypeList, Ext: &eLinkAttributes_responderErrorMasking})
-var sLinkAttributes_customerProvidedId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerProvidedId", ID: &i_CustomerProvidedId, Type: smithy.ShapeTypeString, Ext: &eLinkAttributes_customerProvidedId})
-var sLinkConfigParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkConfigParameters, Members: &mLinkConfigParameters, Type: smithy.ShapeTypeStructure, Ext: &eLinkConfigParameters})
-var sLinkConfigParameters_logSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logSettings", ID: &iLinkLogSettings, Members: &mLinkLogSettings, Type: smithy.ShapeTypeStructure, Ext: &eLinkConfigParameters_logSettings})
-var sLinkConfigParameters_timeoutInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutInMillis", ID: &i_LinkTimeoutInMillis, Type: smithy.ShapeTypeLong, Ext: &eLinkConfigParameters_timeoutInMillis})
-var sLinkDirection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkDirection, Members: &mLinkDirection, Type: smithy.ShapeTypeEnum, Ext: &eLinkDirection})
-var sLinkDirection_RESPONSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESPONSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkDirection_RESPONSE})
-var sLinkDirection_REQUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkDirection_REQUEST})
-var sLinkFlowParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkFlowParameters, Members: &mLinkFlowParameters, Type: smithy.ShapeTypeUnion, Ext: &eLinkFlowParameters})
-var sLinkFlowParameters_modules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eLinkFlowParameters_modules})
-var sLinkFlowParameters_flows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flows", ID: &i_FlowList, Members: &m_FlowList, Type: smithy.ShapeTypeList, Ext: &eLinkFlowParameters_flows})
-var s_LinkId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &e_LinkId})
-var s_LinkList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinkList, Members: &m_LinkList, Type: smithy.ShapeTypeList, Ext: &e_LinkList})
-var s_LinkList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListLinksResponseStructure, Members: &mListLinksResponseStructure, Type: smithy.ShapeTypeStructure, Ext: &e_LinkList_member})
-var sLinkLogSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkLogSettings, Members: &mLinkLogSettings, Type: smithy.ShapeTypeStructure, Ext: &eLinkLogSettings})
-var sLinkLogSettings_applicationLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationLogs", ID: &iLinkApplicationLogConfiguration, Members: &mLinkApplicationLogConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLinkLogSettings_applicationLogs})
-var s_LinkRoutingRuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinkRoutingRuleList, Members: &m_LinkRoutingRuleList, Type: smithy.ShapeTypeList, Ext: &e_LinkRoutingRuleList})
-var s_LinkRoutingRuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLinkRoutingRuleSummary, Members: &mLinkRoutingRuleSummary, Type: smithy.ShapeTypeStructure, Ext: &e_LinkRoutingRuleList_member})
-var sLinkRoutingRuleSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkRoutingRuleSummary, Members: &mLinkRoutingRuleSummary, Type: smithy.ShapeTypeStructure, Ext: &eLinkRoutingRuleSummary})
-var sLinkRoutingRuleSummary_ruleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleId", ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &eLinkRoutingRuleSummary_ruleId})
-var sLinkRoutingRuleSummary_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_RulePriority, Type: smithy.ShapeTypeInteger, Ext: &eLinkRoutingRuleSummary_priority})
-var sLinkRoutingRuleSummary_conditions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conditions", ID: &iRuleCondition, Members: &mRuleCondition, Type: smithy.ShapeTypeStructure, Ext: &eLinkRoutingRuleSummary_conditions})
-var sLinkRoutingRuleSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRuleStatus, Members: &mRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eLinkRoutingRuleSummary_status})
-var sLinkRoutingRuleSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLinkRoutingRuleSummary_createdAt})
-var sLinkRoutingRuleSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLinkRoutingRuleSummary_updatedAt})
-var sLinkRoutingRuleSummary_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &i_ErrorDetails, Members: &m_ErrorDetails, Type: smithy.ShapeTypeList, Ext: &eLinkRoutingRuleSummary_errorDetails})
-var sLinkStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &eLinkStatus})
-var sLinkStatus_PENDING_CREATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_CREATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkStatus_PENDING_CREATION})
-var sLinkStatus_PENDING_REQUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_REQUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkStatus_PENDING_REQUEST})
-var sLinkStatus_REQUESTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUESTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkStatus_REQUESTED})
-var sLinkStatus_ACCEPTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCEPTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkStatus_ACCEPTED})
-var sLinkStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkStatus_ACTIVE})
-var sLinkStatus_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkStatus_REJECTED})
-var sLinkStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkStatus_FAILED})
-var sLinkStatus_PENDING_DELETION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DELETION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkStatus_PENDING_DELETION})
-var sLinkStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkStatus_DELETED})
-var sLinkStatus_PENDING_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkStatus_PENDING_UPDATE})
-var sLinkStatus_PENDING_ISOLATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_ISOLATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkStatus_PENDING_ISOLATION})
-var sLinkStatus_ISOLATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISOLATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkStatus_ISOLATED})
-var sLinkStatus_PENDING_RESTORATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_RESTORATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkStatus_PENDING_RESTORATION})
-var sLinkStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkStatus_CREATE_FAILED})
-var sLinkStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLinkStatus_DELETE_FAILED})
-var sLinkTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkTarget, Members: &mLinkTarget, Type: smithy.ShapeTypeStructure, Ext: &eLinkTarget})
-var sLinkTarget_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eLinkTarget_linkId})
-var s_LinkTimeoutInMillis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinkTimeoutInMillis, Type: smithy.ShapeTypeLong, Ext: &e_LinkTimeoutInMillis})
-var sListenerConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListenerConfig, Members: &mListenerConfig, Type: smithy.ShapeTypeStructure, Ext: &eListenerConfig})
-var sListenerConfig_protocols = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocols", ID: &i_ProtocolList, Members: &m_ProtocolList, Type: smithy.ShapeTypeList, Ext: &eListenerConfig_protocols})
-var sListLinksResponseStructure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinksResponseStructure, Members: &mListLinksResponseStructure, Type: smithy.ShapeTypeStructure, Ext: &eListLinksResponseStructure})
-var sListLinksResponseStructure_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eListLinksResponseStructure_gatewayId})
-var sListLinksResponseStructure_peerGatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "peerGatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eListLinksResponseStructure_peerGatewayId})
-var sListLinksResponseStructure_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &eListLinksResponseStructure_status})
-var sListLinksResponseStructure_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListLinksResponseStructure_createdAt})
-var sListLinksResponseStructure_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListLinksResponseStructure_updatedAt})
-var sListLinksResponseStructure_direction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "direction", ID: &iLinkDirection, Members: &mLinkDirection, Type: smithy.ShapeTypeEnum, Ext: &eListLinksResponseStructure_direction})
-var sListLinksResponseStructure_flowModules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowModules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eListLinksResponseStructure_flowModules})
-var sListLinksResponseStructure_pendingFlowModules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pendingFlowModules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eListLinksResponseStructure_pendingFlowModules})
-var sListLinksResponseStructure_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &iLinkAttributes, Members: &mLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eListLinksResponseStructure_attributes})
-var sListLinksResponseStructure_logSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logSettings", ID: &iLinkLogSettings, Members: &mLinkLogSettings, Type: smithy.ShapeTypeStructure, Ext: &eListLinksResponseStructure_logSettings})
-var sListLinksResponseStructure_connectivityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectivityType", ID: &iConnectivityType, Members: &mConnectivityType, Type: smithy.ShapeTypeEnum, Ext: &eListLinksResponseStructure_connectivityType})
-var sListLinksResponseStructure_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &i_ErrorDetails, Members: &m_ErrorDetails, Type: smithy.ShapeTypeList, Ext: &eListLinksResponseStructure_errorDetails})
-var sListLinksResponseStructure_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eListLinksResponseStructure_linkId})
-var sListLinksResponseStructure_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eListLinksResponseStructure_tags})
-var sListLinksResponseStructure_publicEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publicEndpoint", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &eListLinksResponseStructure_publicEndpoint})
-var s_LockToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LockToken, Type: smithy.ShapeTypeString, Ext: &e_LockToken})
-var sManagedEndpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedEndpointConfiguration, Members: &mManagedEndpointConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eManagedEndpointConfiguration})
-var sManagedEndpointConfiguration_autoScalingGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoScalingGroups", ID: &iAutoScalingGroupsConfiguration, Members: &mAutoScalingGroupsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eManagedEndpointConfiguration_autoScalingGroups})
-var sManagedEndpointConfiguration_eksEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eksEndpoints", ID: &iEksEndpointsConfiguration, Members: &mEksEndpointsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eManagedEndpointConfiguration_eksEndpoints})
-var s_ModuleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModuleArn, Type: smithy.ShapeTypeString, Ext: &e_ModuleArn})
-var sModuleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModuleConfiguration, Members: &mModuleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eModuleConfiguration})
-var sModuleConfiguration_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eModuleConfiguration_version})
-var sModuleConfiguration_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FlowModuleName, Type: smithy.ShapeTypeString, Ext: &eModuleConfiguration_name})
-var sModuleConfiguration_dependsOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dependsOn", ID: &i_FlowModuleNameList, Members: &m_FlowModuleNameList, Type: smithy.ShapeTypeList, Ext: &eModuleConfiguration_dependsOn})
-var sModuleConfiguration_moduleParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moduleParameters", ID: &iModuleParameters, Members: &mModuleParameters, Type: smithy.ShapeTypeUnion, Ext: &eModuleConfiguration_moduleParameters})
-var s_ModuleConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_ModuleConfigurationList})
-var s_ModuleConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iModuleConfiguration, Members: &mModuleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_ModuleConfigurationList_member})
-var s_ModuleDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModuleDescription, Type: smithy.ShapeTypeString, Ext: &e_ModuleDescription})
-var s_ModuleId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModuleId, Type: smithy.ShapeTypeString, Ext: &e_ModuleId})
-var s_ModuleName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModuleName, Type: smithy.ShapeTypeString, Ext: &e_ModuleName})
-var sModuleParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModuleParameters, Members: &mModuleParameters, Type: smithy.ShapeTypeUnion, Ext: &eModuleParameters})
-var sModuleParameters_noBid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "noBid", ID: &iNoBidModuleParameters, Members: &mNoBidModuleParameters, Type: smithy.ShapeTypeStructure, Ext: &eModuleParameters_noBid})
-var sModuleParameters_openRtbAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "openRtbAttribute", ID: &iOpenRtbAttributeModuleParameters, Members: &mOpenRtbAttributeModuleParameters, Type: smithy.ShapeTypeStructure, Ext: &eModuleParameters_openRtbAttribute})
-var sModuleParameters_rateLimiter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rateLimiter", ID: &iRateLimiterModuleParameters, Members: &mRateLimiterModuleParameters, Type: smithy.ShapeTypeStructure, Ext: &eModuleParameters_rateLimiter})
-var sModulePermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModulePermission, Members: &mModulePermission, Type: smithy.ShapeTypeEnum, Ext: &eModulePermission})
-var sModulePermission_READ_REQUEST_BODY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READ_REQUEST_BODY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModulePermission_READ_REQUEST_BODY})
-var sModulePermission_READ_REQUEST_HEADERS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READ_REQUEST_HEADERS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModulePermission_READ_REQUEST_HEADERS})
-var sModulePermission_MUTATE_REQUEST_BODY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MUTATE_REQUEST_BODY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModulePermission_MUTATE_REQUEST_BODY})
-var sModulePermission_ENRICH_REQUEST_HEADERS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENRICH_REQUEST_HEADERS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModulePermission_ENRICH_REQUEST_HEADERS})
-var sModulePermission_ENRICH_REQUEST_EXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENRICH_REQUEST_EXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModulePermission_ENRICH_REQUEST_EXT})
-var sModulePermission_FILTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FILTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModulePermission_FILTER})
-var s_ModulePermissionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModulePermissionList, Members: &m_ModulePermissionList, Type: smithy.ShapeTypeList, Ext: &e_ModulePermissionList})
-var s_ModulePermissionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iModulePermission, Members: &mModulePermission, Type: smithy.ShapeTypeEnum, Ext: &e_ModulePermissionList_member})
-var s_ModuleVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModuleVersionArn, Type: smithy.ShapeTypeString, Ext: &e_ModuleVersionArn})
-var sModuleVersionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModuleVersionStatus, Members: &mModuleVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eModuleVersionStatus})
-var sModuleVersionStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModuleVersionStatus_CREATING})
-var sModuleVersionStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModuleVersionStatus_CREATE_FAILED})
-var sModuleVersionStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModuleVersionStatus_ACTIVE})
-var sModuleVersionStatus_DEPRECATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPRECATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModuleVersionStatus_DEPRECATED})
-var sNoBidAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoBidAction, Members: &mNoBidAction, Type: smithy.ShapeTypeStructure, Ext: &eNoBidAction})
-var sNoBidAction_noBidReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "noBidReasonCode", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eNoBidAction_noBidReasonCode})
-var sNoBidModuleParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoBidModuleParameters, Members: &mNoBidModuleParameters, Type: smithy.ShapeTypeStructure, Ext: &eNoBidModuleParameters})
-var sNoBidModuleParameters_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eNoBidModuleParameters_reason})
-var sNoBidModuleParameters_reasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reasonCode", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eNoBidModuleParameters_reasonCode})
-var sNoBidModuleParameters_passThroughPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "passThroughPercentage", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eNoBidModuleParameters_passThroughPercentage})
-var sOpenRtbAttributeModuleParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOpenRtbAttributeModuleParameters, Members: &mOpenRtbAttributeModuleParameters, Type: smithy.ShapeTypeStructure, Ext: &eOpenRtbAttributeModuleParameters})
-var sOpenRtbAttributeModuleParameters_filterType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterType", ID: &iFilterType, Members: &mFilterType, Type: smithy.ShapeTypeEnum, Ext: &eOpenRtbAttributeModuleParameters_filterType})
-var sOpenRtbAttributeModuleParameters_filterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterConfiguration", ID: &i_FilterConfiguration, Members: &m_FilterConfiguration, Type: smithy.ShapeTypeList, Ext: &eOpenRtbAttributeModuleParameters_filterConfiguration})
-var sOpenRtbAttributeModuleParameters_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeUnion, Ext: &eOpenRtbAttributeModuleParameters_action})
-var sOpenRtbAttributeModuleParameters_holdbackPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "holdbackPercentage", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eOpenRtbAttributeModuleParameters_holdbackPercentage})
-var sPhasedPipeline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhasedPipeline, Members: &mPhasedPipeline, Type: smithy.ShapeTypeStructure, Ext: &ePhasedPipeline})
-var sPhasedPipeline_phases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phases", ID: &i_FlowPhaseList, Members: &m_FlowPhaseList, Type: smithy.ShapeTypeList, Ext: &ePhasedPipeline_phases})
-var sProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eProtocol})
-var sProtocol_HTTP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtocol_HTTP})
-var sProtocol_HTTPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTPS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtocol_HTTPS})
-var s_ProtocolList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProtocolList, Members: &m_ProtocolList, Type: smithy.ShapeTypeList, Ext: &e_ProtocolList})
-var s_ProtocolList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &e_ProtocolList_member})
-var sQueryStringKeyValuePair = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryStringKeyValuePair, Members: &mQueryStringKeyValuePair, Type: smithy.ShapeTypeStructure, Ext: &eQueryStringKeyValuePair})
-var sQueryStringKeyValuePair_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQueryStringKeyValuePair_key})
-var sQueryStringKeyValuePair_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQueryStringKeyValuePair_value})
-var sRateLimiterModuleParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRateLimiterModuleParameters, Members: &mRateLimiterModuleParameters, Type: smithy.ShapeTypeStructure, Ext: &eRateLimiterModuleParameters})
-var sRateLimiterModuleParameters_tps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tps", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eRateLimiterModuleParameters_tps})
-var s_ReleaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReleaseNotes, Type: smithy.ShapeTypeString, Ext: &e_ReleaseNotes})
-var sRequesterGatewayStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequesterGatewayStatus, Members: &mRequesterGatewayStatus, Type: smithy.ShapeTypeEnum, Ext: &eRequesterGatewayStatus})
-var sRequesterGatewayStatus_PENDING_CREATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_CREATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequesterGatewayStatus_PENDING_CREATION})
-var sRequesterGatewayStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequesterGatewayStatus_ACTIVE})
-var sRequesterGatewayStatus_PENDING_DELETION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DELETION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequesterGatewayStatus_PENDING_DELETION})
-var sRequesterGatewayStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequesterGatewayStatus_DELETED})
-var sRequesterGatewayStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequesterGatewayStatus_ERROR})
-var sRequesterGatewayStatus_PENDING_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequesterGatewayStatus_PENDING_UPDATE})
-var sRequesterGatewayStatus_ISOLATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISOLATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequesterGatewayStatus_ISOLATED})
-var sRequesterGatewayStatus_PENDING_ISOLATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_ISOLATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequesterGatewayStatus_PENDING_ISOLATION})
-var sRequesterGatewayStatus_PENDING_RESTORATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_RESTORATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequesterGatewayStatus_PENDING_RESTORATION})
-var sRequesterGatewayStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequesterGatewayStatus_CREATE_FAILED})
-var sRequesterGatewayStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequesterGatewayStatus_DELETE_FAILED})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_ResponderErrorMasking = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponderErrorMasking, Members: &m_ResponderErrorMasking, Type: smithy.ShapeTypeList, Ext: &e_ResponderErrorMasking})
-var s_ResponderErrorMasking_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResponderErrorMaskingForHttpCode, Members: &mResponderErrorMaskingForHttpCode, Type: smithy.ShapeTypeStructure, Ext: &e_ResponderErrorMasking_member})
-var sResponderErrorMaskingAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponderErrorMaskingAction, Members: &mResponderErrorMaskingAction, Type: smithy.ShapeTypeEnum, Ext: &eResponderErrorMaskingAction})
-var sResponderErrorMaskingAction_NO_BID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_BID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderErrorMaskingAction_NO_BID})
-var sResponderErrorMaskingAction_PASSTHROUGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASSTHROUGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderErrorMaskingAction_PASSTHROUGH})
-var sResponderErrorMaskingForHttpCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponderErrorMaskingForHttpCode, Members: &mResponderErrorMaskingForHttpCode, Type: smithy.ShapeTypeStructure, Ext: &eResponderErrorMaskingForHttpCode})
-var sResponderErrorMaskingForHttpCode_httpCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "httpCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResponderErrorMaskingForHttpCode_httpCode})
-var sResponderErrorMaskingForHttpCode_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &iResponderErrorMaskingAction, Members: &mResponderErrorMaskingAction, Type: smithy.ShapeTypeEnum, Ext: &eResponderErrorMaskingForHttpCode_action})
-var sResponderErrorMaskingForHttpCode_loggingTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loggingTypes", ID: &i_ResponderErrorMaskingLoggingTypes, Members: &m_ResponderErrorMaskingLoggingTypes, Type: smithy.ShapeTypeList, Ext: &eResponderErrorMaskingForHttpCode_loggingTypes})
-var sResponderErrorMaskingForHttpCode_responseLoggingPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "responseLoggingPercentage", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eResponderErrorMaskingForHttpCode_responseLoggingPercentage})
-var sResponderErrorMaskingLoggingType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponderErrorMaskingLoggingType, Members: &mResponderErrorMaskingLoggingType, Type: smithy.ShapeTypeEnum, Ext: &eResponderErrorMaskingLoggingType})
-var sResponderErrorMaskingLoggingType_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderErrorMaskingLoggingType_NONE})
-var sResponderErrorMaskingLoggingType_METRIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "METRIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderErrorMaskingLoggingType_METRIC})
-var sResponderErrorMaskingLoggingType_RESPONSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESPONSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderErrorMaskingLoggingType_RESPONSE})
-var s_ResponderErrorMaskingLoggingTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponderErrorMaskingLoggingTypes, Members: &m_ResponderErrorMaskingLoggingTypes, Type: smithy.ShapeTypeList, Ext: &e_ResponderErrorMaskingLoggingTypes})
-var s_ResponderErrorMaskingLoggingTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResponderErrorMaskingLoggingType, Members: &mResponderErrorMaskingLoggingType, Type: smithy.ShapeTypeEnum, Ext: &e_ResponderErrorMaskingLoggingTypes_member})
-var sResponderGatewayConfigParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponderGatewayConfigParameters, Members: &mResponderGatewayConfigParameters, Type: smithy.ShapeTypeStructure, Ext: &eResponderGatewayConfigParameters})
-var sResponderGatewayConfigParameters_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResponderGatewayConfigParameters_description})
-var sResponderGatewayConfigParameters_clientRoutingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientRoutingPolicy", ID: &iClientRoutingPolicy, Members: &mClientRoutingPolicy, Type: smithy.ShapeTypeEnum, Ext: &eResponderGatewayConfigParameters_clientRoutingPolicy})
-var sResponderGatewayConfigParameters_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eResponderGatewayConfigParameters_domainName})
-var sResponderGatewayConfigParameters_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResponderGatewayConfigParameters_port})
-var sResponderGatewayConfigParameters_protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eResponderGatewayConfigParameters_protocol})
-var sResponderGatewayConfigParameters_listenerConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listenerConfig", ID: &iListenerConfig, Members: &mListenerConfig, Type: smithy.ShapeTypeStructure, Ext: &eResponderGatewayConfigParameters_listenerConfig})
-var sResponderGatewayConfigParameters_trustStoreConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustStoreConfiguration", ID: &iTrustStoreConfiguration, Members: &mTrustStoreConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eResponderGatewayConfigParameters_trustStoreConfiguration})
-var sResponderGatewayConfigParameters_managedEndpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedEndpointConfiguration", ID: &iManagedEndpointConfiguration, Members: &mManagedEndpointConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eResponderGatewayConfigParameters_managedEndpointConfiguration})
-var sResponderGatewayStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponderGatewayStatus, Members: &mResponderGatewayStatus, Type: smithy.ShapeTypeEnum, Ext: &eResponderGatewayStatus})
-var sResponderGatewayStatus_PENDING_CREATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_CREATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderGatewayStatus_PENDING_CREATION})
-var sResponderGatewayStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderGatewayStatus_ACTIVE})
-var sResponderGatewayStatus_PENDING_DELETION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DELETION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderGatewayStatus_PENDING_DELETION})
-var sResponderGatewayStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderGatewayStatus_DELETED})
-var sResponderGatewayStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderGatewayStatus_ERROR})
-var sResponderGatewayStatus_PENDING_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderGatewayStatus_PENDING_UPDATE})
-var sResponderGatewayStatus_ISOLATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISOLATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderGatewayStatus_ISOLATED})
-var sResponderGatewayStatus_PENDING_ISOLATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_ISOLATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderGatewayStatus_PENDING_ISOLATION})
-var sResponderGatewayStatus_PENDING_RESTORATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_RESTORATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderGatewayStatus_PENDING_RESTORATION})
-var sResponderGatewayStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderGatewayStatus_CREATE_FAILED})
-var sResponderGatewayStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponderGatewayStatus_DELETE_FAILED})
-var sRoutingRuleParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoutingRuleParameters, Members: &mRoutingRuleParameters, Type: smithy.ShapeTypeStructure, Ext: &eRoutingRuleParameters})
-var sRoutingRuleParameters_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_RulePriority, Type: smithy.ShapeTypeInteger, Ext: &eRoutingRuleParameters_priority})
-var sRoutingRuleParameters_conditions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conditions", ID: &iRuleCondition, Members: &mRuleCondition, Type: smithy.ShapeTypeStructure, Ext: &eRoutingRuleParameters_conditions})
-var sRoutingRuleTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoutingRuleTarget, Members: &mRoutingRuleTarget, Type: smithy.ShapeTypeStructure, Ext: &eRoutingRuleTarget})
-var sRoutingRuleTarget_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eRoutingRuleTarget_linkId})
-var sRoutingRuleTarget_ruleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleId", ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &eRoutingRuleTarget_ruleId})
-var s_RtbTaggableResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RtbTaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &e_RtbTaggableResourceArn})
-var sRuleCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleCondition, Members: &mRuleCondition, Type: smithy.ShapeTypeStructure, Ext: &eRuleCondition})
-var sRuleCondition_hostHeader = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hostHeader", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRuleCondition_hostHeader})
-var sRuleCondition_hostHeaderWildcard = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hostHeaderWildcard", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRuleCondition_hostHeaderWildcard})
-var sRuleCondition_pathPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pathPrefix", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRuleCondition_pathPrefix})
-var sRuleCondition_pathExact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pathExact", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRuleCondition_pathExact})
-var sRuleCondition_queryStringEquals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryStringEquals", ID: &iQueryStringKeyValuePair, Members: &mQueryStringKeyValuePair, Type: smithy.ShapeTypeStructure, Ext: &eRuleCondition_queryStringEquals})
-var sRuleCondition_queryStringExists = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryStringExists", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRuleCondition_queryStringExists})
-var s_RuleId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &e_RuleId})
-var s_RulePriority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RulePriority, Type: smithy.ShapeTypeInteger, Ext: &e_RulePriority})
-var sRuleStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleStatus, Members: &mRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eRuleStatus})
-var sRuleStatus_CREATION_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATION_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStatus_CREATION_IN_PROGRESS})
-var sRuleStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStatus_ACTIVE})
-var sRuleStatus_UPDATE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStatus_UPDATE_IN_PROGRESS})
-var sRuleStatus_DELETION_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETION_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStatus_DELETION_IN_PROGRESS})
-var sRuleStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStatus_DELETED})
-var sRuleStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStatus_FAILED})
-var sRuleStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStatus_CREATE_FAILED})
-var sRuleStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStatus_DELETE_FAILED})
-var s_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupId})
-var s_SecurityGroupIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupIdList, Members: &m_SecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupIdList})
-var s_SecurityGroupIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupIdList_member})
-var s_SelectedActionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SelectedActionList, Members: &m_SelectedActionList, Type: smithy.ShapeTypeList, Ext: &e_SelectedActionList})
-var s_SelectedActionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iConfigurableAction, Members: &mConfigurableAction, Type: smithy.ShapeTypeEnum, Ext: &e_SelectedActionList_member})
-var s_SemanticVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SemanticVersion, Type: smithy.ShapeTypeString, Ext: &e_SemanticVersion})
-var sSequentialPipeline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSequentialPipeline, Members: &mSequentialPipeline, Type: smithy.ShapeTypeStructure, Ext: &eSequentialPipeline})
-var sSequentialPipeline_modules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modules", ID: &i_FlowModuleList, Members: &m_FlowModuleList, Type: smithy.ShapeTypeList, Ext: &eSequentialPipeline_modules})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var s_StatusCodeMatcher = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusCodeMatcher, Type: smithy.ShapeTypeString, Ext: &e_StatusCodeMatcher})
-var s_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetId})
-var s_SubnetIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetIdList, Members: &m_SubnetIdList, Type: smithy.ShapeTypeList, Ext: &e_SubnetIdList})
-var s_SubnetIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetIdList_member})
-var sSubscriptionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriptionStatus, Members: &mSubscriptionStatus, Type: smithy.ShapeTypeEnum, Ext: &eSubscriptionStatus})
-var sSubscriptionStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionStatus_ACTIVE})
-var sSubscriptionStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionStatus_EXPIRED})
-var sSubscriptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriptionType, Members: &mSubscriptionType, Type: smithy.ShapeTypeEnum, Ext: &eSubscriptionType})
-var sSubscriptionType_MARKETPLACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MARKETPLACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionType_MARKETPLACE})
-var sSubscriptionType_PRIVATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionType_PRIVATE})
-var sSubscriptionType_AWS_BUILT_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_BUILT_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionType_AWS_BUILT_IN})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &e_TagsMap})
-var s_TagsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_key})
-var s_TagsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sTrustStoreConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustStoreConfiguration, Members: &mTrustStoreConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTrustStoreConfiguration})
-var sTrustStoreConfiguration_certificateAuthorityCertificates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateAuthorityCertificates", ID: &i_CertificateAuthorityCertificates, Members: &m_CertificateAuthorityCertificates, Type: smithy.ShapeTypeList, Ext: &eTrustStoreConfiguration_certificateAuthorityCertificates})
-var sUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdate, Members: &mUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdate})
-var sUpdate_updateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateId", ID: &i_UpdateId, Type: smithy.ShapeTypeString, Ext: &eUpdate_updateId})
-var sUpdate_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iUpdateType, Members: &mUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eUpdate_type})
-var sUpdate_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iUpdateStatus, Members: &mUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdate_status})
-var sUpdate_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &iUpdateTarget, Members: &mUpdateTarget, Type: smithy.ShapeTypeUnion, Ext: &eUpdate_target})
-var sUpdate_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdate_createdAt})
-var sUpdate_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &iUpdateParameters, Members: &mUpdateParameters, Type: smithy.ShapeTypeUnion, Ext: &eUpdate_parameters})
-var sUpdate_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &i_ErrorDetails, Members: &m_ErrorDetails, Type: smithy.ShapeTypeList, Ext: &eUpdate_errorDetails})
-var s_UpdateId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateId, Type: smithy.ShapeTypeString, Ext: &e_UpdateId})
-var sUpdateParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateParameters, Members: &mUpdateParameters, Type: smithy.ShapeTypeUnion, Ext: &eUpdateParameters})
-var sUpdateParameters_responderGatewayConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "responderGatewayConfig", ID: &iResponderGatewayConfigParameters, Members: &mResponderGatewayConfigParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateParameters_responderGatewayConfig})
-var sUpdateParameters_linkConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkConfig", ID: &iLinkConfigParameters, Members: &mLinkConfigParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateParameters_linkConfig})
-var sUpdateParameters_linkFlow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkFlow", ID: &iLinkFlowParameters, Members: &mLinkFlowParameters, Type: smithy.ShapeTypeUnion, Ext: &eUpdateParameters_linkFlow})
-var sUpdateParameters_routingRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "routingRule", ID: &iRoutingRuleParameters, Members: &mRoutingRuleParameters, Type: smithy.ShapeTypeStructure, Ext: &eUpdateParameters_routingRule})
-var sUpdateStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateStatus, Members: &mUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateStatus})
-var sUpdateStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_IN_PROGRESS})
-var sUpdateStatus_SUCCESSFUL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESSFUL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_SUCCESSFUL})
-var sUpdateStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_FAILED})
-var sUpdateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSummary, Members: &mUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSummary})
-var sUpdateSummary_updateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateId", ID: &i_UpdateId, Type: smithy.ShapeTypeString, Ext: &eUpdateSummary_updateId})
-var sUpdateSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iUpdateType, Members: &mUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateSummary_type})
-var sUpdateSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iUpdateStatus, Members: &mUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateSummary_status})
-var sUpdateSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateSummary_createdAt})
-var s_UpdateSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateSummaryList, Members: &m_UpdateSummaryList, Type: smithy.ShapeTypeList, Ext: &e_UpdateSummaryList})
-var s_UpdateSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUpdateSummary, Members: &mUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &e_UpdateSummaryList_member})
-var sUpdateTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTarget, Members: &mUpdateTarget, Type: smithy.ShapeTypeUnion, Ext: &eUpdateTarget})
-var sUpdateTarget_gateway = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gateway", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTarget_gateway})
-var sUpdateTarget_link = smithy.NewStaticSchema(smithy.StaticSchema{Member: "link", ID: &iLinkTarget, Members: &mLinkTarget, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTarget_link})
-var sUpdateTarget_routingRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "routingRule", ID: &iRoutingRuleTarget, Members: &mRoutingRuleTarget, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTarget_routingRule})
-var sUpdateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateType, Members: &mUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateType})
-var sUpdateType_GATEWAY_CONFIG_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GATEWAY_CONFIG_UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateType_GATEWAY_CONFIG_UPDATE})
-var sUpdateType_LINK_CONFIG_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINK_CONFIG_UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateType_LINK_CONFIG_UPDATE})
-var sUpdateType_LINK_FLOW_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINK_FLOW_UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateType_LINK_FLOW_UPDATE})
-var sUpdateType_ROUTING_RULE_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROUTING_RULE_UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateType_ROUTING_RULE_UPDATE})
-var s_URI = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_URI, Type: smithy.ShapeTypeString, Ext: &e_URI})
-var s_URL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &e_URL})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var s_ValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValueList, Members: &m_ValueList, Type: smithy.ShapeTypeList, Ext: &e_ValueList})
-var s_ValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ValueList_member})
-var s_Version = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &e_Version})
-var s_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &e_VpcId})
-var sAcceptLinkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptLinkRequest, Members: &mAcceptLinkRequest, Type: smithy.ShapeTypeStructure, Ext: &eAcceptLinkRequest})
-var sAcceptLinkRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eAcceptLinkRequest_gatewayId})
-var sAcceptLinkRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eAcceptLinkRequest_linkId})
-var sAcceptLinkRequest_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &iLinkAttributes, Members: &mLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eAcceptLinkRequest_attributes})
-var sAcceptLinkRequest_logSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logSettings", ID: &iLinkLogSettings, Members: &mLinkLogSettings, Type: smithy.ShapeTypeStructure, Ext: &eAcceptLinkRequest_logSettings})
-var sAcceptLinkRequest_timeoutInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutInMillis", ID: &i_LinkTimeoutInMillis, Type: smithy.ShapeTypeLong, Ext: &eAcceptLinkRequest_timeoutInMillis})
-var sAcceptLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptLinkResponse, Members: &mAcceptLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eAcceptLinkResponse})
-var sAcceptLinkResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eAcceptLinkResponse_gatewayId})
-var sAcceptLinkResponse_peerGatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "peerGatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eAcceptLinkResponse_peerGatewayId})
-var sAcceptLinkResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcceptLinkResponse_status})
-var sAcceptLinkResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcceptLinkResponse_createdAt})
-var sAcceptLinkResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAcceptLinkResponse_updatedAt})
-var sAcceptLinkResponse_direction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "direction", ID: &iLinkDirection, Members: &mLinkDirection, Type: smithy.ShapeTypeEnum, Ext: &eAcceptLinkResponse_direction})
-var sAcceptLinkResponse_flowModules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowModules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eAcceptLinkResponse_flowModules})
-var sAcceptLinkResponse_pendingFlowModules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pendingFlowModules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eAcceptLinkResponse_pendingFlowModules})
-var sAcceptLinkResponse_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &iLinkAttributes, Members: &mLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eAcceptLinkResponse_attributes})
-var sAcceptLinkResponse_logSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logSettings", ID: &iLinkLogSettings, Members: &mLinkLogSettings, Type: smithy.ShapeTypeStructure, Ext: &eAcceptLinkResponse_logSettings})
-var sAcceptLinkResponse_connectivityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectivityType", ID: &iConnectivityType, Members: &mConnectivityType, Type: smithy.ShapeTypeEnum, Ext: &eAcceptLinkResponse_connectivityType})
-var sAcceptLinkResponse_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &i_ErrorDetails, Members: &m_ErrorDetails, Type: smithy.ShapeTypeList, Ext: &eAcceptLinkResponse_errorDetails})
-var sAcceptLinkResponse_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eAcceptLinkResponse_linkId})
-var sAssociateCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateCertificateRequest, Members: &mAssociateCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateCertificateRequest})
-var sAssociateCertificateRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eAssociateCertificateRequest_gatewayId})
-var sAssociateCertificateRequest_acmCertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acmCertificateArn", ID: &i_AcmCertificateArn, Type: smithy.ShapeTypeString, Ext: &eAssociateCertificateRequest_acmCertificateArn})
-var sAssociateCertificateRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssociateCertificateRequest_clientToken})
-var sAssociateCertificateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateCertificateResponse, Members: &mAssociateCertificateResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateCertificateResponse})
-var sAssociateCertificateResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eAssociateCertificateResponse_gatewayId})
-var sAssociateCertificateResponse_acmCertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acmCertificateArn", ID: &i_AcmCertificateArn, Type: smithy.ShapeTypeString, Ext: &eAssociateCertificateResponse_acmCertificateArn})
-var sAssociateCertificateResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iCertificateAssociationStatus, Members: &mCertificateAssociationStatus, Type: smithy.ShapeTypeEnum, Ext: &eAssociateCertificateResponse_status})
-var sCreateInboundExternalLinkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateInboundExternalLinkRequest, Members: &mCreateInboundExternalLinkRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateInboundExternalLinkRequest})
-var sCreateInboundExternalLinkRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateInboundExternalLinkRequest_clientToken})
-var sCreateInboundExternalLinkRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateInboundExternalLinkRequest_gatewayId})
-var sCreateInboundExternalLinkRequest_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &iLinkAttributes, Members: &mLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCreateInboundExternalLinkRequest_attributes})
-var sCreateInboundExternalLinkRequest_logSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logSettings", ID: &iLinkLogSettings, Members: &mLinkLogSettings, Type: smithy.ShapeTypeStructure, Ext: &eCreateInboundExternalLinkRequest_logSettings})
-var sCreateInboundExternalLinkRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateInboundExternalLinkRequest_tags})
-var sCreateInboundExternalLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateInboundExternalLinkResponse, Members: &mCreateInboundExternalLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateInboundExternalLinkResponse})
-var sCreateInboundExternalLinkResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eCreateInboundExternalLinkResponse_gatewayId})
-var sCreateInboundExternalLinkResponse_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eCreateInboundExternalLinkResponse_linkId})
-var sCreateInboundExternalLinkResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateInboundExternalLinkResponse_status})
-var sCreateInboundExternalLinkResponse_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCreateInboundExternalLinkResponse_domainName})
-var sCreateLinkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLinkRequest, Members: &mCreateLinkRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLinkRequest})
-var sCreateLinkRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateLinkRequest_gatewayId})
-var sCreateLinkRequest_peerGatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "peerGatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eCreateLinkRequest_peerGatewayId})
-var sCreateLinkRequest_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &iLinkAttributes, Members: &mLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCreateLinkRequest_attributes})
-var sCreateLinkRequest_httpResponderAllowed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "httpResponderAllowed", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateLinkRequest_httpResponderAllowed})
-var sCreateLinkRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateLinkRequest_tags})
-var sCreateLinkRequest_logSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logSettings", ID: &iLinkLogSettings, Members: &mLinkLogSettings, Type: smithy.ShapeTypeStructure, Ext: &eCreateLinkRequest_logSettings})
-var sCreateLinkRequest_timeoutInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutInMillis", ID: &i_LinkTimeoutInMillis, Type: smithy.ShapeTypeLong, Ext: &eCreateLinkRequest_timeoutInMillis})
-var sCreateLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLinkResponse, Members: &mCreateLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLinkResponse})
-var sCreateLinkResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eCreateLinkResponse_gatewayId})
-var sCreateLinkResponse_peerGatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "peerGatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eCreateLinkResponse_peerGatewayId})
-var sCreateLinkResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateLinkResponse_status})
-var sCreateLinkResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateLinkResponse_createdAt})
-var sCreateLinkResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateLinkResponse_updatedAt})
-var sCreateLinkResponse_direction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "direction", ID: &iLinkDirection, Members: &mLinkDirection, Type: smithy.ShapeTypeEnum, Ext: &eCreateLinkResponse_direction})
-var sCreateLinkResponse_flowModules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowModules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eCreateLinkResponse_flowModules})
-var sCreateLinkResponse_pendingFlowModules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pendingFlowModules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eCreateLinkResponse_pendingFlowModules})
-var sCreateLinkResponse_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &iLinkAttributes, Members: &mLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCreateLinkResponse_attributes})
-var sCreateLinkResponse_logSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logSettings", ID: &iLinkLogSettings, Members: &mLinkLogSettings, Type: smithy.ShapeTypeStructure, Ext: &eCreateLinkResponse_logSettings})
-var sCreateLinkResponse_connectivityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectivityType", ID: &iConnectivityType, Members: &mConnectivityType, Type: smithy.ShapeTypeEnum, Ext: &eCreateLinkResponse_connectivityType})
-var sCreateLinkResponse_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &i_ErrorDetails, Members: &m_ErrorDetails, Type: smithy.ShapeTypeList, Ext: &eCreateLinkResponse_errorDetails})
-var sCreateLinkResponse_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eCreateLinkResponse_linkId})
-var sCreateLinkResponse_customerProvidedId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerProvidedId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateLinkResponse_customerProvidedId})
-var sCreateLinkRoutingRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLinkRoutingRuleRequest, Members: &mCreateLinkRoutingRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLinkRoutingRuleRequest})
-var sCreateLinkRoutingRuleRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateLinkRoutingRuleRequest_clientToken})
-var sCreateLinkRoutingRuleRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateLinkRoutingRuleRequest_gatewayId})
-var sCreateLinkRoutingRuleRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateLinkRoutingRuleRequest_linkId})
-var sCreateLinkRoutingRuleRequest_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_RulePriority, Type: smithy.ShapeTypeInteger, Ext: &eCreateLinkRoutingRuleRequest_priority})
-var sCreateLinkRoutingRuleRequest_conditions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conditions", ID: &iRuleCondition, Members: &mRuleCondition, Type: smithy.ShapeTypeStructure, Ext: &eCreateLinkRoutingRuleRequest_conditions})
-var sCreateLinkRoutingRuleRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateLinkRoutingRuleRequest_tags})
-var sCreateLinkRoutingRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLinkRoutingRuleResponse, Members: &mCreateLinkRoutingRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLinkRoutingRuleResponse})
-var sCreateLinkRoutingRuleResponse_ruleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleId", ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &eCreateLinkRoutingRuleResponse_ruleId})
-var sCreateLinkRoutingRuleResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRuleStatus, Members: &mRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateLinkRoutingRuleResponse_status})
-var sCreateLinkRoutingRuleResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateLinkRoutingRuleResponse_createdAt})
-var sCreateOutboundExternalLinkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOutboundExternalLinkRequest, Members: &mCreateOutboundExternalLinkRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateOutboundExternalLinkRequest})
-var sCreateOutboundExternalLinkRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateOutboundExternalLinkRequest_clientToken})
-var sCreateOutboundExternalLinkRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateOutboundExternalLinkRequest_gatewayId})
-var sCreateOutboundExternalLinkRequest_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &iLinkAttributes, Members: &mLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCreateOutboundExternalLinkRequest_attributes})
-var sCreateOutboundExternalLinkRequest_publicEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publicEndpoint", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &eCreateOutboundExternalLinkRequest_publicEndpoint})
-var sCreateOutboundExternalLinkRequest_logSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logSettings", ID: &iLinkLogSettings, Members: &mLinkLogSettings, Type: smithy.ShapeTypeStructure, Ext: &eCreateOutboundExternalLinkRequest_logSettings})
-var sCreateOutboundExternalLinkRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateOutboundExternalLinkRequest_tags})
-var sCreateOutboundExternalLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOutboundExternalLinkResponse, Members: &mCreateOutboundExternalLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateOutboundExternalLinkResponse})
-var sCreateOutboundExternalLinkResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eCreateOutboundExternalLinkResponse_gatewayId})
-var sCreateOutboundExternalLinkResponse_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eCreateOutboundExternalLinkResponse_linkId})
-var sCreateOutboundExternalLinkResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateOutboundExternalLinkResponse_status})
-var sCreateRequesterGatewayRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRequesterGatewayRequest, Members: &mCreateRequesterGatewayRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRequesterGatewayRequest})
-var sCreateRequesterGatewayRequest_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eCreateRequesterGatewayRequest_vpcId})
-var sCreateRequesterGatewayRequest_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_SubnetIdList, Members: &m_SubnetIdList, Type: smithy.ShapeTypeList, Ext: &eCreateRequesterGatewayRequest_subnetIds})
-var sCreateRequesterGatewayRequest_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIdList, Members: &m_SecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eCreateRequesterGatewayRequest_securityGroupIds})
-var sCreateRequesterGatewayRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateRequesterGatewayRequest_clientToken})
-var sCreateRequesterGatewayRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateRequesterGatewayRequest_description})
-var sCreateRequesterGatewayRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateRequesterGatewayRequest_tags})
-var sCreateRequesterGatewayResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRequesterGatewayResponse, Members: &mCreateRequesterGatewayResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRequesterGatewayResponse})
-var sCreateRequesterGatewayResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eCreateRequesterGatewayResponse_gatewayId})
-var sCreateRequesterGatewayResponse_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCreateRequesterGatewayResponse_domainName})
-var sCreateRequesterGatewayResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRequesterGatewayStatus, Members: &mRequesterGatewayStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateRequesterGatewayResponse_status})
-var sCreateResponderGatewayRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResponderGatewayRequest, Members: &mCreateResponderGatewayRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateResponderGatewayRequest})
-var sCreateResponderGatewayRequest_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eCreateResponderGatewayRequest_vpcId})
-var sCreateResponderGatewayRequest_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_SubnetIdList, Members: &m_SubnetIdList, Type: smithy.ShapeTypeList, Ext: &eCreateResponderGatewayRequest_subnetIds})
-var sCreateResponderGatewayRequest_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIdList, Members: &m_SecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eCreateResponderGatewayRequest_securityGroupIds})
-var sCreateResponderGatewayRequest_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCreateResponderGatewayRequest_domainName})
-var sCreateResponderGatewayRequest_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateResponderGatewayRequest_port})
-var sCreateResponderGatewayRequest_protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eCreateResponderGatewayRequest_protocol})
-var sCreateResponderGatewayRequest_listenerConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listenerConfig", ID: &iListenerConfig, Members: &mListenerConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateResponderGatewayRequest_listenerConfig})
-var sCreateResponderGatewayRequest_trustStoreConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustStoreConfiguration", ID: &iTrustStoreConfiguration, Members: &mTrustStoreConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateResponderGatewayRequest_trustStoreConfiguration})
-var sCreateResponderGatewayRequest_managedEndpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedEndpointConfiguration", ID: &iManagedEndpointConfiguration, Members: &mManagedEndpointConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateResponderGatewayRequest_managedEndpointConfiguration})
-var sCreateResponderGatewayRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateResponderGatewayRequest_clientToken})
-var sCreateResponderGatewayRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateResponderGatewayRequest_description})
-var sCreateResponderGatewayRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateResponderGatewayRequest_tags})
-var sCreateResponderGatewayRequest_gatewayType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayType", ID: &iGatewayType, Members: &mGatewayType, Type: smithy.ShapeTypeEnum, Ext: &eCreateResponderGatewayRequest_gatewayType})
-var sCreateResponderGatewayRequest_clientRoutingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientRoutingPolicy", ID: &iClientRoutingPolicy, Members: &mClientRoutingPolicy, Type: smithy.ShapeTypeEnum, Ext: &eCreateResponderGatewayRequest_clientRoutingPolicy})
-var sCreateResponderGatewayResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResponderGatewayResponse, Members: &mCreateResponderGatewayResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateResponderGatewayResponse})
-var sCreateResponderGatewayResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eCreateResponderGatewayResponse_gatewayId})
-var sCreateResponderGatewayResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iResponderGatewayStatus, Members: &mResponderGatewayStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateResponderGatewayResponse_status})
-var sCreateResponderGatewayResponse_listenerConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listenerConfig", ID: &iListenerConfig, Members: &mListenerConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateResponderGatewayResponse_listenerConfig})
-var sCreateResponderGatewayResponse_externalInboundEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalInboundEndpoint", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCreateResponderGatewayResponse_externalInboundEndpoint})
-var sCreateResponderGatewayResponse_clientRoutingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientRoutingPolicy", ID: &iClientRoutingPolicy, Members: &mClientRoutingPolicy, Type: smithy.ShapeTypeEnum, Ext: &eCreateResponderGatewayResponse_clientRoutingPolicy})
-var sDeleteInboundExternalLinkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInboundExternalLinkRequest, Members: &mDeleteInboundExternalLinkRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInboundExternalLinkRequest})
-var sDeleteInboundExternalLinkRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteInboundExternalLinkRequest_gatewayId})
-var sDeleteInboundExternalLinkRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteInboundExternalLinkRequest_linkId})
-var sDeleteInboundExternalLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInboundExternalLinkResponse, Members: &mDeleteInboundExternalLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInboundExternalLinkResponse})
-var sDeleteInboundExternalLinkResponse_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eDeleteInboundExternalLinkResponse_linkId})
-var sDeleteInboundExternalLinkResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteInboundExternalLinkResponse_status})
-var sDeleteLinkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLinkRequest, Members: &mDeleteLinkRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLinkRequest})
-var sDeleteLinkRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteLinkRequest_gatewayId})
-var sDeleteLinkRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteLinkRequest_linkId})
-var sDeleteLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLinkResponse, Members: &mDeleteLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLinkResponse})
-var sDeleteLinkResponse_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eDeleteLinkResponse_linkId})
-var sDeleteLinkResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteLinkResponse_status})
-var sDeleteLinkRoutingRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLinkRoutingRuleRequest, Members: &mDeleteLinkRoutingRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLinkRoutingRuleRequest})
-var sDeleteLinkRoutingRuleRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteLinkRoutingRuleRequest_gatewayId})
-var sDeleteLinkRoutingRuleRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteLinkRoutingRuleRequest_linkId})
-var sDeleteLinkRoutingRuleRequest_ruleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleId", ID: &i_RuleId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteLinkRoutingRuleRequest_ruleId})
-var sDeleteLinkRoutingRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLinkRoutingRuleResponse, Members: &mDeleteLinkRoutingRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLinkRoutingRuleResponse})
-var sDeleteLinkRoutingRuleResponse_ruleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleId", ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &eDeleteLinkRoutingRuleResponse_ruleId})
-var sDeleteLinkRoutingRuleResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRuleStatus, Members: &mRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteLinkRoutingRuleResponse_status})
-var sDeleteOutboundExternalLinkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOutboundExternalLinkRequest, Members: &mDeleteOutboundExternalLinkRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteOutboundExternalLinkRequest})
-var sDeleteOutboundExternalLinkRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteOutboundExternalLinkRequest_gatewayId})
-var sDeleteOutboundExternalLinkRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteOutboundExternalLinkRequest_linkId})
-var sDeleteOutboundExternalLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOutboundExternalLinkResponse, Members: &mDeleteOutboundExternalLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteOutboundExternalLinkResponse})
-var sDeleteOutboundExternalLinkResponse_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eDeleteOutboundExternalLinkResponse_linkId})
-var sDeleteOutboundExternalLinkResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteOutboundExternalLinkResponse_status})
-var sDeleteRequesterGatewayRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRequesterGatewayRequest, Members: &mDeleteRequesterGatewayRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRequesterGatewayRequest})
-var sDeleteRequesterGatewayRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteRequesterGatewayRequest_gatewayId})
-var sDeleteRequesterGatewayResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRequesterGatewayResponse, Members: &mDeleteRequesterGatewayResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRequesterGatewayResponse})
-var sDeleteRequesterGatewayResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eDeleteRequesterGatewayResponse_gatewayId})
-var sDeleteRequesterGatewayResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRequesterGatewayStatus, Members: &mRequesterGatewayStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteRequesterGatewayResponse_status})
-var sDeleteResponderGatewayRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResponderGatewayRequest, Members: &mDeleteResponderGatewayRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResponderGatewayRequest})
-var sDeleteResponderGatewayRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteResponderGatewayRequest_gatewayId})
-var sDeleteResponderGatewayResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResponderGatewayResponse, Members: &mDeleteResponderGatewayResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResponderGatewayResponse})
-var sDeleteResponderGatewayResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eDeleteResponderGatewayResponse_gatewayId})
-var sDeleteResponderGatewayResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iResponderGatewayStatus, Members: &mResponderGatewayStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteResponderGatewayResponse_status})
-var sDisassociateCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateCertificateRequest, Members: &mDisassociateCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateCertificateRequest})
-var sDisassociateCertificateRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDisassociateCertificateRequest_gatewayId})
-var sDisassociateCertificateRequest_acmCertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acmCertificateArn", ID: &i_AcmCertificateArn, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eDisassociateCertificateRequest_acmCertificateArn})
-var sDisassociateCertificateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateCertificateResponse, Members: &mDisassociateCertificateResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateCertificateResponse})
-var sDisassociateCertificateResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eDisassociateCertificateResponse_gatewayId})
-var sDisassociateCertificateResponse_acmCertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acmCertificateArn", ID: &i_AcmCertificateArn, Type: smithy.ShapeTypeString, Ext: &eDisassociateCertificateResponse_acmCertificateArn})
-var sDisassociateCertificateResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iCertificateAssociationStatus, Members: &mCertificateAssociationStatus, Type: smithy.ShapeTypeEnum, Ext: &eDisassociateCertificateResponse_status})
-var sGetAvailableModuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAvailableModuleRequest, Members: &mGetAvailableModuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAvailableModuleRequest})
-var sGetAvailableModuleRequest_moduleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moduleId", ID: &i_ModuleId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetAvailableModuleRequest_moduleId})
-var sGetAvailableModuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAvailableModuleResponse, Members: &mGetAvailableModuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAvailableModuleResponse})
-var sGetAvailableModuleResponse_moduleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moduleId", ID: &i_ModuleId, Type: smithy.ShapeTypeString, Ext: &eGetAvailableModuleResponse_moduleId})
-var sGetAvailableModuleResponse_moduleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moduleArn", ID: &i_ModuleArn, Type: smithy.ShapeTypeString, Ext: &eGetAvailableModuleResponse_moduleArn})
-var sGetAvailableModuleResponse_moduleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moduleName", ID: &i_ModuleName, Type: smithy.ShapeTypeString, Ext: &eGetAvailableModuleResponse_moduleName})
-var sGetAvailableModuleResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ModuleDescription, Type: smithy.ShapeTypeString, Ext: &eGetAvailableModuleResponse_description})
-var sGetAvailableModuleResponse_subscriptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionType", ID: &iSubscriptionType, Members: &mSubscriptionType, Type: smithy.ShapeTypeEnum, Ext: &eGetAvailableModuleResponse_subscriptionType})
-var sGetAvailableModuleResponse_subscriptionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionStatus", ID: &iSubscriptionStatus, Members: &mSubscriptionStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetAvailableModuleResponse_subscriptionStatus})
-var sGetAvailableModuleResponse_marketplaceProductId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "marketplaceProductId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetAvailableModuleResponse_marketplaceProductId})
-var sGetAvailableModuleResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAvailableModuleResponse_createdAt})
-var sGetAvailableModuleVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAvailableModuleVersionRequest, Members: &mGetAvailableModuleVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAvailableModuleVersionRequest})
-var sGetAvailableModuleVersionRequest_moduleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moduleId", ID: &i_ModuleId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetAvailableModuleVersionRequest_moduleId})
-var sGetAvailableModuleVersionRequest_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_SemanticVersion, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetAvailableModuleVersionRequest_version})
-var sGetAvailableModuleVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAvailableModuleVersionResponse, Members: &mGetAvailableModuleVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAvailableModuleVersionResponse})
-var sGetAvailableModuleVersionResponse_moduleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moduleId", ID: &i_ModuleId, Type: smithy.ShapeTypeString, Ext: &eGetAvailableModuleVersionResponse_moduleId})
-var sGetAvailableModuleVersionResponse_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_SemanticVersion, Type: smithy.ShapeTypeString, Ext: &eGetAvailableModuleVersionResponse_version})
-var sGetAvailableModuleVersionResponse_moduleVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moduleVersionArn", ID: &i_ModuleVersionArn, Type: smithy.ShapeTypeString, Ext: &eGetAvailableModuleVersionResponse_moduleVersionArn})
-var sGetAvailableModuleVersionResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iModuleVersionStatus, Members: &mModuleVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetAvailableModuleVersionResponse_status})
-var sGetAvailableModuleVersionResponse_permissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permissions", ID: &i_ModulePermissionList, Members: &m_ModulePermissionList, Type: smithy.ShapeTypeList, Ext: &eGetAvailableModuleVersionResponse_permissions})
-var sGetAvailableModuleVersionResponse_configurableActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurableActions", ID: &i_ConfigurableActionList, Members: &m_ConfigurableActionList, Type: smithy.ShapeTypeList, Ext: &eGetAvailableModuleVersionResponse_configurableActions})
-var sGetAvailableModuleVersionResponse_configurationSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationSchema", ID: &i_ConfigurationSchema, Type: smithy.ShapeTypeString, Ext: &eGetAvailableModuleVersionResponse_configurationSchema})
-var sGetAvailableModuleVersionResponse_releaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseNotes", ID: &i_ReleaseNotes, Type: smithy.ShapeTypeString, Ext: &eGetAvailableModuleVersionResponse_releaseNotes})
-var sGetAvailableModuleVersionResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAvailableModuleVersionResponse_createdAt})
-var sGetAvailableModuleVersionResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAvailableModuleVersionResponse_updatedAt})
-var sGetCertificateAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCertificateAssociationRequest, Members: &mGetCertificateAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCertificateAssociationRequest})
-var sGetCertificateAssociationRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetCertificateAssociationRequest_gatewayId})
-var sGetCertificateAssociationRequest_acmCertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acmCertificateArn", ID: &i_AcmCertificateArn, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetCertificateAssociationRequest_acmCertificateArn})
-var sGetCertificateAssociationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCertificateAssociationResponse, Members: &mGetCertificateAssociationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCertificateAssociationResponse})
-var sGetCertificateAssociationResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eGetCertificateAssociationResponse_gatewayId})
-var sGetCertificateAssociationResponse_acmCertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acmCertificateArn", ID: &i_AcmCertificateArn, Type: smithy.ShapeTypeString, Ext: &eGetCertificateAssociationResponse_acmCertificateArn})
-var sGetCertificateAssociationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iCertificateAssociationStatus, Members: &mCertificateAssociationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetCertificateAssociationResponse_status})
-var sGetCertificateAssociationResponse_associatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetCertificateAssociationResponse_associatedAt})
-var sGetCertificateAssociationResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetCertificateAssociationResponse_updatedAt})
-var sGetCertificateAssociationResponse_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &i_ErrorDetails, Members: &m_ErrorDetails, Type: smithy.ShapeTypeList, Ext: &eGetCertificateAssociationResponse_errorDetails})
-var sGetInboundExternalLinkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInboundExternalLinkRequest, Members: &mGetInboundExternalLinkRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetInboundExternalLinkRequest})
-var sGetInboundExternalLinkRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetInboundExternalLinkRequest_gatewayId})
-var sGetInboundExternalLinkRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetInboundExternalLinkRequest_linkId})
-var sGetInboundExternalLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInboundExternalLinkResponse, Members: &mGetInboundExternalLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetInboundExternalLinkResponse})
-var sGetInboundExternalLinkResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eGetInboundExternalLinkResponse_gatewayId})
-var sGetInboundExternalLinkResponse_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eGetInboundExternalLinkResponse_linkId})
-var sGetInboundExternalLinkResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetInboundExternalLinkResponse_status})
-var sGetInboundExternalLinkResponse_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGetInboundExternalLinkResponse_domainName})
-var sGetInboundExternalLinkResponse_flowModules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowModules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eGetInboundExternalLinkResponse_flowModules})
-var sGetInboundExternalLinkResponse_pendingFlowModules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pendingFlowModules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eGetInboundExternalLinkResponse_pendingFlowModules})
-var sGetInboundExternalLinkResponse_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &iLinkAttributes, Members: &mLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eGetInboundExternalLinkResponse_attributes})
-var sGetInboundExternalLinkResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetInboundExternalLinkResponse_createdAt})
-var sGetInboundExternalLinkResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetInboundExternalLinkResponse_updatedAt})
-var sGetInboundExternalLinkResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eGetInboundExternalLinkResponse_tags})
-var sGetInboundExternalLinkResponse_logSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logSettings", ID: &iLinkLogSettings, Members: &mLinkLogSettings, Type: smithy.ShapeTypeStructure, Ext: &eGetInboundExternalLinkResponse_logSettings})
-var sGetInboundExternalLinkResponse_connectivityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectivityType", ID: &iConnectivityType, Members: &mConnectivityType, Type: smithy.ShapeTypeEnum, Ext: &eGetInboundExternalLinkResponse_connectivityType})
-var sGetInboundExternalLinkResponse_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &i_ErrorDetails, Members: &m_ErrorDetails, Type: smithy.ShapeTypeList, Ext: &eGetInboundExternalLinkResponse_errorDetails})
-var sGetInboundExternalLinkResponse_lockToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lockToken", ID: &i_LockToken, Type: smithy.ShapeTypeString, Ext: &eGetInboundExternalLinkResponse_lockToken})
-var sGetInboundExternalLinkResponse_flows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flows", ID: &i_FlowList, Members: &m_FlowList, Type: smithy.ShapeTypeList, Ext: &eGetInboundExternalLinkResponse_flows})
-var sGetLinkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkRequest, Members: &mGetLinkRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkRequest})
-var sGetLinkRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetLinkRequest_gatewayId})
-var sGetLinkRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetLinkRequest_linkId})
-var sGetLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkResponse, Members: &mGetLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkResponse})
-var sGetLinkResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eGetLinkResponse_gatewayId})
-var sGetLinkResponse_peerGatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "peerGatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eGetLinkResponse_peerGatewayId})
-var sGetLinkResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetLinkResponse_status})
-var sGetLinkResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetLinkResponse_createdAt})
-var sGetLinkResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetLinkResponse_updatedAt})
-var sGetLinkResponse_direction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "direction", ID: &iLinkDirection, Members: &mLinkDirection, Type: smithy.ShapeTypeEnum, Ext: &eGetLinkResponse_direction})
-var sGetLinkResponse_flowModules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowModules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eGetLinkResponse_flowModules})
-var sGetLinkResponse_pendingFlowModules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pendingFlowModules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eGetLinkResponse_pendingFlowModules})
-var sGetLinkResponse_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &iLinkAttributes, Members: &mLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkResponse_attributes})
-var sGetLinkResponse_logSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logSettings", ID: &iLinkLogSettings, Members: &mLinkLogSettings, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkResponse_logSettings})
-var sGetLinkResponse_connectivityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectivityType", ID: &iConnectivityType, Members: &mConnectivityType, Type: smithy.ShapeTypeEnum, Ext: &eGetLinkResponse_connectivityType})
-var sGetLinkResponse_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &i_ErrorDetails, Members: &m_ErrorDetails, Type: smithy.ShapeTypeList, Ext: &eGetLinkResponse_errorDetails})
-var sGetLinkResponse_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eGetLinkResponse_linkId})
-var sGetLinkResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eGetLinkResponse_tags})
-var sGetLinkResponse_httpResponderAllowed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "httpResponderAllowed", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetLinkResponse_httpResponderAllowed})
-var sGetLinkResponse_timeoutInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutInMillis", ID: &i_LinkTimeoutInMillis, Type: smithy.ShapeTypeLong, Ext: &eGetLinkResponse_timeoutInMillis})
-var sGetLinkResponse_lockToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lockToken", ID: &i_LockToken, Type: smithy.ShapeTypeString, Ext: &eGetLinkResponse_lockToken})
-var sGetLinkResponse_flows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flows", ID: &i_FlowList, Members: &m_FlowList, Type: smithy.ShapeTypeList, Ext: &eGetLinkResponse_flows})
-var sGetLinkRoutingRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkRoutingRuleRequest, Members: &mGetLinkRoutingRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkRoutingRuleRequest})
-var sGetLinkRoutingRuleRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetLinkRoutingRuleRequest_gatewayId})
-var sGetLinkRoutingRuleRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetLinkRoutingRuleRequest_linkId})
-var sGetLinkRoutingRuleRequest_ruleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleId", ID: &i_RuleId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetLinkRoutingRuleRequest_ruleId})
-var sGetLinkRoutingRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkRoutingRuleResponse, Members: &mGetLinkRoutingRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkRoutingRuleResponse})
-var sGetLinkRoutingRuleResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eGetLinkRoutingRuleResponse_gatewayId})
-var sGetLinkRoutingRuleResponse_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eGetLinkRoutingRuleResponse_linkId})
-var sGetLinkRoutingRuleResponse_ruleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleId", ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &eGetLinkRoutingRuleResponse_ruleId})
-var sGetLinkRoutingRuleResponse_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_RulePriority, Type: smithy.ShapeTypeInteger, Ext: &eGetLinkRoutingRuleResponse_priority})
-var sGetLinkRoutingRuleResponse_conditions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conditions", ID: &iRuleCondition, Members: &mRuleCondition, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkRoutingRuleResponse_conditions})
-var sGetLinkRoutingRuleResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRuleStatus, Members: &mRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetLinkRoutingRuleResponse_status})
-var sGetLinkRoutingRuleResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetLinkRoutingRuleResponse_createdAt})
-var sGetLinkRoutingRuleResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetLinkRoutingRuleResponse_updatedAt})
-var sGetLinkRoutingRuleResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eGetLinkRoutingRuleResponse_tags})
-var sGetLinkRoutingRuleResponse_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &i_ErrorDetails, Members: &m_ErrorDetails, Type: smithy.ShapeTypeList, Ext: &eGetLinkRoutingRuleResponse_errorDetails})
-var sGetOutboundExternalLinkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOutboundExternalLinkRequest, Members: &mGetOutboundExternalLinkRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetOutboundExternalLinkRequest})
-var sGetOutboundExternalLinkRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetOutboundExternalLinkRequest_gatewayId})
-var sGetOutboundExternalLinkRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetOutboundExternalLinkRequest_linkId})
-var sGetOutboundExternalLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOutboundExternalLinkResponse, Members: &mGetOutboundExternalLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetOutboundExternalLinkResponse})
-var sGetOutboundExternalLinkResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eGetOutboundExternalLinkResponse_gatewayId})
-var sGetOutboundExternalLinkResponse_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eGetOutboundExternalLinkResponse_linkId})
-var sGetOutboundExternalLinkResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetOutboundExternalLinkResponse_status})
-var sGetOutboundExternalLinkResponse_publicEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publicEndpoint", ID: &i_URL, Type: smithy.ShapeTypeString, Ext: &eGetOutboundExternalLinkResponse_publicEndpoint})
-var sGetOutboundExternalLinkResponse_flowModules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowModules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eGetOutboundExternalLinkResponse_flowModules})
-var sGetOutboundExternalLinkResponse_pendingFlowModules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pendingFlowModules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eGetOutboundExternalLinkResponse_pendingFlowModules})
-var sGetOutboundExternalLinkResponse_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &iLinkAttributes, Members: &mLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eGetOutboundExternalLinkResponse_attributes})
-var sGetOutboundExternalLinkResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOutboundExternalLinkResponse_createdAt})
-var sGetOutboundExternalLinkResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetOutboundExternalLinkResponse_updatedAt})
-var sGetOutboundExternalLinkResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eGetOutboundExternalLinkResponse_tags})
-var sGetOutboundExternalLinkResponse_logSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logSettings", ID: &iLinkLogSettings, Members: &mLinkLogSettings, Type: smithy.ShapeTypeStructure, Ext: &eGetOutboundExternalLinkResponse_logSettings})
-var sGetOutboundExternalLinkResponse_connectivityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectivityType", ID: &iConnectivityType, Members: &mConnectivityType, Type: smithy.ShapeTypeEnum, Ext: &eGetOutboundExternalLinkResponse_connectivityType})
-var sGetOutboundExternalLinkResponse_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &i_ErrorDetails, Members: &m_ErrorDetails, Type: smithy.ShapeTypeList, Ext: &eGetOutboundExternalLinkResponse_errorDetails})
-var sGetOutboundExternalLinkResponse_lockToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lockToken", ID: &i_LockToken, Type: smithy.ShapeTypeString, Ext: &eGetOutboundExternalLinkResponse_lockToken})
-var sGetOutboundExternalLinkResponse_flows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flows", ID: &i_FlowList, Members: &m_FlowList, Type: smithy.ShapeTypeList, Ext: &eGetOutboundExternalLinkResponse_flows})
-var sGetRequesterGatewayRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRequesterGatewayRequest, Members: &mGetRequesterGatewayRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRequesterGatewayRequest})
-var sGetRequesterGatewayRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetRequesterGatewayRequest_gatewayId})
-var sGetRequesterGatewayResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRequesterGatewayResponse, Members: &mGetRequesterGatewayResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRequesterGatewayResponse})
-var sGetRequesterGatewayResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRequesterGatewayStatus, Members: &mRequesterGatewayStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetRequesterGatewayResponse_status})
-var sGetRequesterGatewayResponse_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGetRequesterGatewayResponse_domainName})
-var sGetRequesterGatewayResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRequesterGatewayResponse_description})
-var sGetRequesterGatewayResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRequesterGatewayResponse_createdAt})
-var sGetRequesterGatewayResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRequesterGatewayResponse_updatedAt})
-var sGetRequesterGatewayResponse_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &i_ErrorDetails, Members: &m_ErrorDetails, Type: smithy.ShapeTypeList, Ext: &eGetRequesterGatewayResponse_errorDetails})
-var sGetRequesterGatewayResponse_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eGetRequesterGatewayResponse_vpcId})
-var sGetRequesterGatewayResponse_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_SubnetIdList, Members: &m_SubnetIdList, Type: smithy.ShapeTypeList, Ext: &eGetRequesterGatewayResponse_subnetIds})
-var sGetRequesterGatewayResponse_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIdList, Members: &m_SecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eGetRequesterGatewayResponse_securityGroupIds})
-var sGetRequesterGatewayResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eGetRequesterGatewayResponse_gatewayId})
-var sGetRequesterGatewayResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eGetRequesterGatewayResponse_tags})
-var sGetRequesterGatewayResponse_activeLinksCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activeLinksCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetRequesterGatewayResponse_activeLinksCount})
-var sGetRequesterGatewayResponse_totalLinksCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalLinksCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetRequesterGatewayResponse_totalLinksCount})
-var sGetResponderGatewayRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResponderGatewayRequest, Members: &mGetResponderGatewayRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetResponderGatewayRequest})
-var sGetResponderGatewayRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetResponderGatewayRequest_gatewayId})
-var sGetResponderGatewayResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResponderGatewayResponse, Members: &mGetResponderGatewayResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetResponderGatewayResponse})
-var sGetResponderGatewayResponse_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eGetResponderGatewayResponse_vpcId})
-var sGetResponderGatewayResponse_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_SubnetIdList, Members: &m_SubnetIdList, Type: smithy.ShapeTypeList, Ext: &eGetResponderGatewayResponse_subnetIds})
-var sGetResponderGatewayResponse_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIdList, Members: &m_SecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eGetResponderGatewayResponse_securityGroupIds})
-var sGetResponderGatewayResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iResponderGatewayStatus, Members: &mResponderGatewayStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetResponderGatewayResponse_status})
-var sGetResponderGatewayResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetResponderGatewayResponse_description})
-var sGetResponderGatewayResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetResponderGatewayResponse_createdAt})
-var sGetResponderGatewayResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetResponderGatewayResponse_updatedAt})
-var sGetResponderGatewayResponse_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &i_ErrorDetails, Members: &m_ErrorDetails, Type: smithy.ShapeTypeList, Ext: &eGetResponderGatewayResponse_errorDetails})
-var sGetResponderGatewayResponse_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGetResponderGatewayResponse_domainName})
-var sGetResponderGatewayResponse_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetResponderGatewayResponse_port})
-var sGetResponderGatewayResponse_protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eGetResponderGatewayResponse_protocol})
-var sGetResponderGatewayResponse_listenerConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listenerConfig", ID: &iListenerConfig, Members: &mListenerConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetResponderGatewayResponse_listenerConfig})
-var sGetResponderGatewayResponse_trustStoreConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustStoreConfiguration", ID: &iTrustStoreConfiguration, Members: &mTrustStoreConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetResponderGatewayResponse_trustStoreConfiguration})
-var sGetResponderGatewayResponse_managedEndpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedEndpointConfiguration", ID: &iManagedEndpointConfiguration, Members: &mManagedEndpointConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eGetResponderGatewayResponse_managedEndpointConfiguration})
-var sGetResponderGatewayResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eGetResponderGatewayResponse_gatewayId})
-var sGetResponderGatewayResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eGetResponderGatewayResponse_tags})
-var sGetResponderGatewayResponse_activeLinksCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activeLinksCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetResponderGatewayResponse_activeLinksCount})
-var sGetResponderGatewayResponse_totalLinksCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalLinksCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetResponderGatewayResponse_totalLinksCount})
-var sGetResponderGatewayResponse_linksRequestedCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linksRequestedCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetResponderGatewayResponse_linksRequestedCount})
-var sGetResponderGatewayResponse_gatewayType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayType", ID: &iGatewayType, Members: &mGatewayType, Type: smithy.ShapeTypeEnum, Ext: &eGetResponderGatewayResponse_gatewayType})
-var sGetResponderGatewayResponse_externalInboundEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalInboundEndpoint", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGetResponderGatewayResponse_externalInboundEndpoint})
-var sGetResponderGatewayResponse_clientRoutingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientRoutingPolicy", ID: &iClientRoutingPolicy, Members: &mClientRoutingPolicy, Type: smithy.ShapeTypeEnum, Ext: &eGetResponderGatewayResponse_clientRoutingPolicy})
-var sGetUpdateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUpdateRequest, Members: &mGetUpdateRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetUpdateRequest})
-var sGetUpdateRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetUpdateRequest_gatewayId})
-var sGetUpdateRequest_updateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateId", ID: &i_UpdateId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetUpdateRequest_updateId})
-var sGetUpdateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUpdateResponse, Members: &mGetUpdateResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetUpdateResponse})
-var sGetUpdateResponse_update = smithy.NewStaticSchema(smithy.StaticSchema{Member: "update", ID: &iUpdate, Members: &mUpdate, Type: smithy.ShapeTypeStructure, Ext: &eGetUpdateResponse_update})
-var sListAvailableModulesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAvailableModulesRequest, Members: &mListAvailableModulesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAvailableModulesRequest})
-var sListAvailableModulesRequest_subscriptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionType", ID: &iSubscriptionType, Members: &mSubscriptionType, Traits: &t54, Type: smithy.ShapeTypeEnum, Ext: &eListAvailableModulesRequest_subscriptionType})
-var sListAvailableModulesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListAvailableModulesRequest_maxResults})
-var sListAvailableModulesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListAvailableModulesRequest_nextToken})
-var sListAvailableModulesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAvailableModulesResponse, Members: &mListAvailableModulesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAvailableModulesResponse})
-var sListAvailableModulesResponse_modules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modules", ID: &i_AvailableModuleSummaryList, Members: &m_AvailableModuleSummaryList, Type: smithy.ShapeTypeList, Ext: &eListAvailableModulesResponse_modules})
-var sListAvailableModulesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAvailableModulesResponse_nextToken})
-var sListAvailableModuleVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAvailableModuleVersionsRequest, Members: &mListAvailableModuleVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAvailableModuleVersionsRequest})
-var sListAvailableModuleVersionsRequest_moduleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moduleId", ID: &i_ModuleId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListAvailableModuleVersionsRequest_moduleId})
-var sListAvailableModuleVersionsRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iModuleVersionStatus, Members: &mModuleVersionStatus, Traits: &t57, Type: smithy.ShapeTypeEnum, Ext: &eListAvailableModuleVersionsRequest_status})
-var sListAvailableModuleVersionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListAvailableModuleVersionsRequest_maxResults})
-var sListAvailableModuleVersionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListAvailableModuleVersionsRequest_nextToken})
-var sListAvailableModuleVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAvailableModuleVersionsResponse, Members: &mListAvailableModuleVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAvailableModuleVersionsResponse})
-var sListAvailableModuleVersionsResponse_moduleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moduleId", ID: &i_ModuleId, Type: smithy.ShapeTypeString, Ext: &eListAvailableModuleVersionsResponse_moduleId})
-var sListAvailableModuleVersionsResponse_versions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versions", ID: &i_AvailableModuleVersionSummaryList, Members: &m_AvailableModuleVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListAvailableModuleVersionsResponse_versions})
-var sListAvailableModuleVersionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAvailableModuleVersionsResponse_nextToken})
-var sListCertificateAssociationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCertificateAssociationsRequest, Members: &mListCertificateAssociationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCertificateAssociationsRequest})
-var sListCertificateAssociationsRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListCertificateAssociationsRequest_gatewayId})
-var sListCertificateAssociationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListCertificateAssociationsRequest_nextToken})
-var sListCertificateAssociationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListCertificateAssociationsRequest_maxResults})
-var sListCertificateAssociationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCertificateAssociationsResponse, Members: &mListCertificateAssociationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCertificateAssociationsResponse})
-var sListCertificateAssociationsResponse_certificateAssociations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateAssociations", ID: &i_CertificateAssociationSummaryList, Members: &m_CertificateAssociationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListCertificateAssociationsResponse_certificateAssociations})
-var sListCertificateAssociationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListCertificateAssociationsResponse_nextToken})
-var sListLinkRoutingRulesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinkRoutingRulesRequest, Members: &mListLinkRoutingRulesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLinkRoutingRulesRequest})
-var sListLinkRoutingRulesRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListLinkRoutingRulesRequest_gatewayId})
-var sListLinkRoutingRulesRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListLinkRoutingRulesRequest_linkId})
-var sListLinkRoutingRulesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListLinkRoutingRulesRequest_nextToken})
-var sListLinkRoutingRulesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListLinkRoutingRulesRequest_maxResults})
-var sListLinkRoutingRulesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinkRoutingRulesResponse, Members: &mListLinkRoutingRulesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListLinkRoutingRulesResponse})
-var sListLinkRoutingRulesResponse_rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rules", ID: &i_LinkRoutingRuleList, Members: &m_LinkRoutingRuleList, Type: smithy.ShapeTypeList, Ext: &eListLinkRoutingRulesResponse_rules})
-var sListLinkRoutingRulesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLinkRoutingRulesResponse_nextToken})
-var sListLinksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinksRequest, Members: &mListLinksRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLinksRequest})
-var sListLinksRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListLinksRequest_gatewayId})
-var sListLinksRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListLinksRequest_nextToken})
-var sListLinksRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListLinksRequest_maxResults})
-var sListLinksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinksResponse, Members: &mListLinksResponse, Type: smithy.ShapeTypeStructure, Ext: &eListLinksResponse})
-var sListLinksResponse_links = smithy.NewStaticSchema(smithy.StaticSchema{Member: "links", ID: &i_LinkList, Members: &m_LinkList, Type: smithy.ShapeTypeList, Ext: &eListLinksResponse_links})
-var sListLinksResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLinksResponse_nextToken})
-var sListRequesterGatewaysRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRequesterGatewaysRequest, Members: &mListRequesterGatewaysRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRequesterGatewaysRequest})
-var sListRequesterGatewaysRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListRequesterGatewaysRequest_maxResults})
-var sListRequesterGatewaysRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListRequesterGatewaysRequest_nextToken})
-var sListRequesterGatewaysResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRequesterGatewaysResponse, Members: &mListRequesterGatewaysResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRequesterGatewaysResponse})
-var sListRequesterGatewaysResponse_gatewayIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayIds", ID: &i_GatewayIdList, Members: &m_GatewayIdList, Type: smithy.ShapeTypeList, Ext: &eListRequesterGatewaysResponse_gatewayIds})
-var sListRequesterGatewaysResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRequesterGatewaysResponse_nextToken})
-var sListResponderGatewaysRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResponderGatewaysRequest, Members: &mListResponderGatewaysRequest, Type: smithy.ShapeTypeStructure, Ext: &eListResponderGatewaysRequest})
-var sListResponderGatewaysRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListResponderGatewaysRequest_maxResults})
-var sListResponderGatewaysRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListResponderGatewaysRequest_nextToken})
-var sListResponderGatewaysResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResponderGatewaysResponse, Members: &mListResponderGatewaysResponse, Type: smithy.ShapeTypeStructure, Ext: &eListResponderGatewaysResponse})
-var sListResponderGatewaysResponse_gatewayIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayIds", ID: &i_GatewayIdList, Members: &m_GatewayIdList, Type: smithy.ShapeTypeList, Ext: &eListResponderGatewaysResponse_gatewayIds})
-var sListResponderGatewaysResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListResponderGatewaysResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_RtbTaggableResourceArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sListUpdatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUpdatesRequest, Members: &mListUpdatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListUpdatesRequest})
-var sListUpdatesRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListUpdatesRequest_gatewayId})
-var sListUpdatesRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListUpdatesRequest_linkId})
-var sListUpdatesRequest_ruleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleId", ID: &i_RuleId, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eListUpdatesRequest_ruleId})
-var sListUpdatesRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iUpdateType, Members: &mUpdateType, Traits: &t60, Type: smithy.ShapeTypeEnum, Ext: &eListUpdatesRequest_type})
-var sListUpdatesRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iUpdateStatus, Members: &mUpdateStatus, Traits: &t57, Type: smithy.ShapeTypeEnum, Ext: &eListUpdatesRequest_status})
-var sListUpdatesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListUpdatesRequest_nextToken})
-var sListUpdatesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListUpdatesRequest_maxResults})
-var sListUpdatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUpdatesResponse, Members: &mListUpdatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListUpdatesResponse})
-var sListUpdatesResponse_updates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updates", ID: &i_UpdateSummaryList, Members: &m_UpdateSummaryList, Type: smithy.ShapeTypeList, Ext: &eListUpdatesResponse_updates})
-var sListUpdatesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListUpdatesResponse_nextToken})
-var sPutLinkFlowsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLinkFlowsRequest, Members: &mPutLinkFlowsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutLinkFlowsRequest})
-var sPutLinkFlowsRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePutLinkFlowsRequest_gatewayId})
-var sPutLinkFlowsRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePutLinkFlowsRequest_linkId})
-var sPutLinkFlowsRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &ePutLinkFlowsRequest_clientToken})
-var sPutLinkFlowsRequest_lockToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lockToken", ID: &i_LockToken, Type: smithy.ShapeTypeString, Ext: &ePutLinkFlowsRequest_lockToken})
-var sPutLinkFlowsRequest_flows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flows", ID: &i_FlowList, Members: &m_FlowList, Type: smithy.ShapeTypeList, Ext: &ePutLinkFlowsRequest_flows})
-var sPutLinkFlowsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLinkFlowsResponse, Members: &mPutLinkFlowsResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutLinkFlowsResponse})
-var sPutLinkFlowsResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &ePutLinkFlowsResponse_gatewayId})
-var sPutLinkFlowsResponse_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &ePutLinkFlowsResponse_linkId})
-var sPutLinkFlowsResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &ePutLinkFlowsResponse_status})
-var sPutLinkFlowsResponse_updateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateId", ID: &i_UpdateId, Type: smithy.ShapeTypeString, Ext: &ePutLinkFlowsResponse_updateId})
-var sRejectLinkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectLinkRequest, Members: &mRejectLinkRequest, Type: smithy.ShapeTypeStructure, Ext: &eRejectLinkRequest})
-var sRejectLinkRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eRejectLinkRequest_gatewayId})
-var sRejectLinkRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eRejectLinkRequest_linkId})
-var sRejectLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectLinkResponse, Members: &mRejectLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eRejectLinkResponse})
-var sRejectLinkResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eRejectLinkResponse_gatewayId})
-var sRejectLinkResponse_peerGatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "peerGatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eRejectLinkResponse_peerGatewayId})
-var sRejectLinkResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &eRejectLinkResponse_status})
-var sRejectLinkResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRejectLinkResponse_createdAt})
-var sRejectLinkResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRejectLinkResponse_updatedAt})
-var sRejectLinkResponse_direction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "direction", ID: &iLinkDirection, Members: &mLinkDirection, Type: smithy.ShapeTypeEnum, Ext: &eRejectLinkResponse_direction})
-var sRejectLinkResponse_flowModules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowModules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eRejectLinkResponse_flowModules})
-var sRejectLinkResponse_pendingFlowModules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pendingFlowModules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eRejectLinkResponse_pendingFlowModules})
-var sRejectLinkResponse_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &iLinkAttributes, Members: &mLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eRejectLinkResponse_attributes})
-var sRejectLinkResponse_logSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logSettings", ID: &iLinkLogSettings, Members: &mLinkLogSettings, Type: smithy.ShapeTypeStructure, Ext: &eRejectLinkResponse_logSettings})
-var sRejectLinkResponse_connectivityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectivityType", ID: &iConnectivityType, Members: &mConnectivityType, Type: smithy.ShapeTypeEnum, Ext: &eRejectLinkResponse_connectivityType})
-var sRejectLinkResponse_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &i_ErrorDetails, Members: &m_ErrorDetails, Type: smithy.ShapeTypeList, Ext: &eRejectLinkResponse_errorDetails})
-var sRejectLinkResponse_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eRejectLinkResponse_linkId})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_RtbTaggableResourceArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_RtbTaggableResourceArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t61, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateLinkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkRequest, Members: &mUpdateLinkRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkRequest})
-var sUpdateLinkRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkRequest_gatewayId})
-var sUpdateLinkRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkRequest_linkId})
-var sUpdateLinkRequest_logSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logSettings", ID: &iLinkLogSettings, Members: &mLinkLogSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkRequest_logSettings})
-var sUpdateLinkRequest_timeoutInMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutInMillis", ID: &i_LinkTimeoutInMillis, Type: smithy.ShapeTypeLong, Ext: &eUpdateLinkRequest_timeoutInMillis})
-var sUpdateLinkRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkRequest_clientToken})
-var sUpdateLinkModuleFlowRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkModuleFlowRequest, Members: &mUpdateLinkModuleFlowRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkModuleFlowRequest})
-var sUpdateLinkModuleFlowRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkModuleFlowRequest_clientToken})
-var sUpdateLinkModuleFlowRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkModuleFlowRequest_gatewayId})
-var sUpdateLinkModuleFlowRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkModuleFlowRequest_linkId})
-var sUpdateLinkModuleFlowRequest_modules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modules", ID: &i_ModuleConfigurationList, Members: &m_ModuleConfigurationList, Type: smithy.ShapeTypeList, Ext: &eUpdateLinkModuleFlowRequest_modules})
-var sUpdateLinkModuleFlowResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkModuleFlowResponse, Members: &mUpdateLinkModuleFlowResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkModuleFlowResponse})
-var sUpdateLinkModuleFlowResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkModuleFlowResponse_gatewayId})
-var sUpdateLinkModuleFlowResponse_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkModuleFlowResponse_linkId})
-var sUpdateLinkModuleFlowResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateLinkModuleFlowResponse_status})
-var sUpdateLinkModuleFlowResponse_updateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateId", ID: &i_UpdateId, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkModuleFlowResponse_updateId})
-var sUpdateLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkResponse, Members: &mUpdateLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkResponse})
-var sUpdateLinkResponse_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkResponse_linkId})
-var sUpdateLinkResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLinkStatus, Members: &mLinkStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateLinkResponse_status})
-var sUpdateLinkResponse_updateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateId", ID: &i_UpdateId, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkResponse_updateId})
-var sUpdateLinkRoutingRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkRoutingRuleRequest, Members: &mUpdateLinkRoutingRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkRoutingRuleRequest})
-var sUpdateLinkRoutingRuleRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkRoutingRuleRequest_gatewayId})
-var sUpdateLinkRoutingRuleRequest_linkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linkId", ID: &i_LinkId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkRoutingRuleRequest_linkId})
-var sUpdateLinkRoutingRuleRequest_ruleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleId", ID: &i_RuleId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkRoutingRuleRequest_ruleId})
-var sUpdateLinkRoutingRuleRequest_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_RulePriority, Type: smithy.ShapeTypeInteger, Ext: &eUpdateLinkRoutingRuleRequest_priority})
-var sUpdateLinkRoutingRuleRequest_conditions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conditions", ID: &iRuleCondition, Members: &mRuleCondition, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkRoutingRuleRequest_conditions})
-var sUpdateLinkRoutingRuleRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkRoutingRuleRequest_clientToken})
-var sUpdateLinkRoutingRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkRoutingRuleResponse, Members: &mUpdateLinkRoutingRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkRoutingRuleResponse})
-var sUpdateLinkRoutingRuleResponse_ruleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleId", ID: &i_RuleId, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkRoutingRuleResponse_ruleId})
-var sUpdateLinkRoutingRuleResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRuleStatus, Members: &mRuleStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateLinkRoutingRuleResponse_status})
-var sUpdateLinkRoutingRuleResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateLinkRoutingRuleResponse_updatedAt})
-var sUpdateLinkRoutingRuleResponse_updateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateId", ID: &i_UpdateId, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkRoutingRuleResponse_updateId})
-var sUpdateRequesterGatewayRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRequesterGatewayRequest, Members: &mUpdateRequesterGatewayRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRequesterGatewayRequest})
-var sUpdateRequesterGatewayRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateRequesterGatewayRequest_clientToken})
-var sUpdateRequesterGatewayRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateRequesterGatewayRequest_gatewayId})
-var sUpdateRequesterGatewayRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateRequesterGatewayRequest_description})
-var sUpdateRequesterGatewayResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRequesterGatewayResponse, Members: &mUpdateRequesterGatewayResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRequesterGatewayResponse})
-var sUpdateRequesterGatewayResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eUpdateRequesterGatewayResponse_gatewayId})
-var sUpdateRequesterGatewayResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRequesterGatewayStatus, Members: &mRequesterGatewayStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRequesterGatewayResponse_status})
-var sUpdateResponderGatewayRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResponderGatewayRequest, Members: &mUpdateResponderGatewayRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResponderGatewayRequest})
-var sUpdateResponderGatewayRequest_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eUpdateResponderGatewayRequest_domainName})
-var sUpdateResponderGatewayRequest_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateResponderGatewayRequest_port})
-var sUpdateResponderGatewayRequest_protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eUpdateResponderGatewayRequest_protocol})
-var sUpdateResponderGatewayRequest_listenerConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listenerConfig", ID: &iListenerConfig, Members: &mListenerConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResponderGatewayRequest_listenerConfig})
-var sUpdateResponderGatewayRequest_trustStoreConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustStoreConfiguration", ID: &iTrustStoreConfiguration, Members: &mTrustStoreConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResponderGatewayRequest_trustStoreConfiguration})
-var sUpdateResponderGatewayRequest_managedEndpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedEndpointConfiguration", ID: &iManagedEndpointConfiguration, Members: &mManagedEndpointConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateResponderGatewayRequest_managedEndpointConfiguration})
-var sUpdateResponderGatewayRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateResponderGatewayRequest_clientToken})
-var sUpdateResponderGatewayRequest_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateResponderGatewayRequest_gatewayId})
-var sUpdateResponderGatewayRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateResponderGatewayRequest_description})
-var sUpdateResponderGatewayRequest_clientRoutingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientRoutingPolicy", ID: &iClientRoutingPolicy, Members: &mClientRoutingPolicy, Type: smithy.ShapeTypeEnum, Ext: &eUpdateResponderGatewayRequest_clientRoutingPolicy})
-var sUpdateResponderGatewayResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResponderGatewayResponse, Members: &mUpdateResponderGatewayResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResponderGatewayResponse})
-var sUpdateResponderGatewayResponse_gatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eUpdateResponderGatewayResponse_gatewayId})
-var sUpdateResponderGatewayResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iResponderGatewayStatus, Members: &mResponderGatewayStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateResponderGatewayResponse_status})
-var sUpdateResponderGatewayResponse_clientRoutingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientRoutingPolicy", ID: &iClientRoutingPolicy, Members: &mClientRoutingPolicy, Type: smithy.ShapeTypeEnum, Ext: &eUpdateResponderGatewayResponse_clientRoutingPolicy})
-var sUpdateResponderGatewayResponse_updateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateId", ID: &i_UpdateId, Type: smithy.ShapeTypeString, Ext: &eUpdateResponderGatewayResponse_updateId})
-
-var AcceptLink = &sAcceptLink
-
-var AssociateCertificate = &sAssociateCertificate
-
-var CreateInboundExternalLink = &sCreateInboundExternalLink
-
-var CreateLink = &sCreateLink
-
-var CreateLinkRoutingRule = &sCreateLinkRoutingRule
-
-var CreateOutboundExternalLink = &sCreateOutboundExternalLink
-
-var CreateRequesterGateway = &sCreateRequesterGateway
-
-var CreateResponderGateway = &sCreateResponderGateway
-
-var DeleteInboundExternalLink = &sDeleteInboundExternalLink
-
-var DeleteLink = &sDeleteLink
-
-var DeleteLinkRoutingRule = &sDeleteLinkRoutingRule
-
-var DeleteOutboundExternalLink = &sDeleteOutboundExternalLink
-
-var DeleteRequesterGateway = &sDeleteRequesterGateway
-
-var DeleteResponderGateway = &sDeleteResponderGateway
-
-var DisassociateCertificate = &sDisassociateCertificate
-
-var GetAvailableModule = &sGetAvailableModule
-
-var GetAvailableModuleVersion = &sGetAvailableModuleVersion
-
-var GetCertificateAssociation = &sGetCertificateAssociation
-
-var GetInboundExternalLink = &sGetInboundExternalLink
-
-var GetLink = &sGetLink
-
-var GetLinkRoutingRule = &sGetLinkRoutingRule
-
-var GetOutboundExternalLink = &sGetOutboundExternalLink
-
-var GetRequesterGateway = &sGetRequesterGateway
-
-var GetResponderGateway = &sGetResponderGateway
-
-var GetUpdate = &sGetUpdate
-
-var ListAvailableModules = &sListAvailableModules
-
-var ListAvailableModuleVersions = &sListAvailableModuleVersions
-
-var ListCertificateAssociations = &sListCertificateAssociations
-
-var ListLinkRoutingRules = &sListLinkRoutingRules
-
-var ListLinks = &sListLinks
-
-var ListRequesterGateways = &sListRequesterGateways
-
-var ListResponderGateways = &sListResponderGateways
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListUpdates = &sListUpdates
-
-var PutLinkFlows = &sPutLinkFlows
-
-var RejectLink = &sRejectLink
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateLink = &sUpdateLink
-
-var UpdateLinkModuleFlow = &sUpdateLinkModuleFlow
-
-var UpdateLinkRoutingRule = &sUpdateLinkRoutingRule
-
-var UpdateRequesterGateway = &sUpdateRequesterGateway
-
-var UpdateResponderGateway = &sUpdateResponderGateway
-
-var _RTBFabric = &s_RTBFabric
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AcmCertificateArn = &s_AcmCertificateArn
-
-var Action = &sAction
-var Action_noBid = &sAction_noBid
-var Action_headerTag = &sAction_headerTag
-
-var _ActivationPercentage = &s_ActivationPercentage
-
-var _AutoScalingGroupName = &s_AutoScalingGroupName
-
-var _AutoScalingGroupNameList = &s_AutoScalingGroupNameList
-var _AutoScalingGroupNameList_member = &s_AutoScalingGroupNameList_member
-
-var AutoScalingGroupsConfiguration = &sAutoScalingGroupsConfiguration
-var AutoScalingGroupsConfiguration_autoScalingGroupNames = &sAutoScalingGroupsConfiguration_autoScalingGroupNames
-var AutoScalingGroupsConfiguration_roleArn = &sAutoScalingGroupsConfiguration_roleArn
-var AutoScalingGroupsConfiguration_healthCheckConfig = &sAutoScalingGroupsConfiguration_healthCheckConfig
-
-var AvailableModuleSummary = &sAvailableModuleSummary
-var AvailableModuleSummary_moduleId = &sAvailableModuleSummary_moduleId
-var AvailableModuleSummary_moduleArn = &sAvailableModuleSummary_moduleArn
-var AvailableModuleSummary_moduleName = &sAvailableModuleSummary_moduleName
-var AvailableModuleSummary_subscriptionType = &sAvailableModuleSummary_subscriptionType
-var AvailableModuleSummary_subscriptionStatus = &sAvailableModuleSummary_subscriptionStatus
-var AvailableModuleSummary_marketplaceProductId = &sAvailableModuleSummary_marketplaceProductId
-
-var _AvailableModuleSummaryList = &s_AvailableModuleSummaryList
-var _AvailableModuleSummaryList_member = &s_AvailableModuleSummaryList_member
-
-var AvailableModuleVersionSummary = &sAvailableModuleVersionSummary
-var AvailableModuleVersionSummary_version = &sAvailableModuleVersionSummary_version
-var AvailableModuleVersionSummary_moduleVersionArn = &sAvailableModuleVersionSummary_moduleVersionArn
-var AvailableModuleVersionSummary_status = &sAvailableModuleVersionSummary_status
-var AvailableModuleVersionSummary_createdAt = &sAvailableModuleVersionSummary_createdAt
-
-var _AvailableModuleVersionSummaryList = &s_AvailableModuleVersionSummaryList
-var _AvailableModuleVersionSummaryList_member = &s_AvailableModuleVersionSummaryList_member
-
-var _AwsResourceId = &s_AwsResourceId
-
-var _AwsResourceIdList = &s_AwsResourceIdList
-var _AwsResourceIdList_member = &s_AwsResourceIdList_member
-
-var _Base64EncodedCertificateChain = &s_Base64EncodedCertificateChain
-
-var CertificateAssociationStatus = &sCertificateAssociationStatus
-var CertificateAssociationStatus_PENDING_ASSOCIATION = &sCertificateAssociationStatus_PENDING_ASSOCIATION
-var CertificateAssociationStatus_ASSOCIATED = &sCertificateAssociationStatus_ASSOCIATED
-var CertificateAssociationStatus_PENDING_DISASSOCIATION = &sCertificateAssociationStatus_PENDING_DISASSOCIATION
-var CertificateAssociationStatus_DISASSOCIATED = &sCertificateAssociationStatus_DISASSOCIATED
-var CertificateAssociationStatus_FAILED = &sCertificateAssociationStatus_FAILED
-
-var CertificateAssociationSummary = &sCertificateAssociationSummary
-var CertificateAssociationSummary_acmCertificateArn = &sCertificateAssociationSummary_acmCertificateArn
-var CertificateAssociationSummary_status = &sCertificateAssociationSummary_status
-var CertificateAssociationSummary_associatedAt = &sCertificateAssociationSummary_associatedAt
-var CertificateAssociationSummary_updatedAt = &sCertificateAssociationSummary_updatedAt
-
-var _CertificateAssociationSummaryList = &s_CertificateAssociationSummaryList
-var _CertificateAssociationSummaryList_member = &s_CertificateAssociationSummaryList_member
-
-var _CertificateAuthorityCertificates = &s_CertificateAuthorityCertificates
-var _CertificateAuthorityCertificates_member = &s_CertificateAuthorityCertificates_member
-
-var ClientRoutingPolicy = &sClientRoutingPolicy
-var ClientRoutingPolicy_AVAILABILITY_ZONE_AFFINITY = &sClientRoutingPolicy_AVAILABILITY_ZONE_AFFINITY
-var ClientRoutingPolicy_ANY_AVAILABILITY_ZONE = &sClientRoutingPolicy_ANY_AVAILABILITY_ZONE
-
-var _ClientToken = &s_ClientToken
-
-var ConfigurableAction = &sConfigurableAction
-var ConfigurableAction_FILTER = &sConfigurableAction_FILTER
-var ConfigurableAction_ENRICH_REQUEST_EXT = &sConfigurableAction_ENRICH_REQUEST_EXT
-var ConfigurableAction_ENRICH_REQUEST_HEADERS = &sConfigurableAction_ENRICH_REQUEST_HEADERS
-var ConfigurableAction_OBSERVE = &sConfigurableAction_OBSERVE
-
-var _ConfigurableActionList = &s_ConfigurableActionList
-var _ConfigurableActionList_member = &s_ConfigurableActionList_member
-
-var _ConfigurationSchema = &s_ConfigurationSchema
-
-var _ConfigurationValues = &s_ConfigurationValues
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var ConnectivityType = &sConnectivityType
-var ConnectivityType_DEFAULT = &sConnectivityType_DEFAULT
-var ConnectivityType_PUBLIC_INGRESS = &sConnectivityType_PUBLIC_INGRESS
-var ConnectivityType_PUBLIC_EGRESS = &sConnectivityType_PUBLIC_EGRESS
-var ConnectivityType_EXTERNAL_INBOUND = &sConnectivityType_EXTERNAL_INBOUND
-
-var _CustomerProvidedId = &s_CustomerProvidedId
-
-var _DomainName = &s_DomainName
-
-var EksEndpointsConfiguration = &sEksEndpointsConfiguration
-var EksEndpointsConfiguration_endpointsResourceName = &sEksEndpointsConfiguration_endpointsResourceName
-var EksEndpointsConfiguration_endpointsResourceNamespace = &sEksEndpointsConfiguration_endpointsResourceNamespace
-var EksEndpointsConfiguration_clusterApiServerEndpointUri = &sEksEndpointsConfiguration_clusterApiServerEndpointUri
-var EksEndpointsConfiguration_clusterApiServerCaCertificateChain = &sEksEndpointsConfiguration_clusterApiServerCaCertificateChain
-var EksEndpointsConfiguration_clusterName = &sEksEndpointsConfiguration_clusterName
-var EksEndpointsConfiguration_roleArn = &sEksEndpointsConfiguration_roleArn
-
-var ErrorCode = &sErrorCode
-var ErrorCode_VPC_NOT_FOUND = &sErrorCode_VPC_NOT_FOUND
-var ErrorCode_EC2_SUBNET_NOT_FOUND = &sErrorCode_EC2_SUBNET_NOT_FOUND
-var ErrorCode_EC2_SECURITY_GROUP_NOT_FOUND = &sErrorCode_EC2_SECURITY_GROUP_NOT_FOUND
-var ErrorCode_EC2_SUBNET_IP_EXHAUSTION = &sErrorCode_EC2_SUBNET_IP_EXHAUSTION
-var ErrorCode_IAM_ASSUME_ROLE_ACCESS_DENIED = &sErrorCode_IAM_ASSUME_ROLE_ACCESS_DENIED
-var ErrorCode_INTERNAL_ERROR = &sErrorCode_INTERNAL_ERROR
-
-var ErrorDetail = &sErrorDetail
-var ErrorDetail_code = &sErrorDetail_code
-var ErrorDetail_message = &sErrorDetail_message
-var ErrorDetail_resourceIds = &sErrorDetail_resourceIds
-
-var _ErrorDetails = &s_ErrorDetails
-var _ErrorDetails_member = &s_ErrorDetails_member
-
-var FailureMode = &sFailureMode
-var FailureMode_OPEN = &sFailureMode_OPEN
-var FailureMode_CLOSED = &sFailureMode_CLOSED
-
-var Filter = &sFilter
-var Filter_criteria = &sFilter_criteria
-
-var _FilterConfiguration = &s_FilterConfiguration
-var _FilterConfiguration_member = &s_FilterConfiguration_member
-
-var _FilterCriteria = &s_FilterCriteria
-var _FilterCriteria_member = &s_FilterCriteria_member
-
-var FilterCriterion = &sFilterCriterion
-var FilterCriterion_path = &sFilterCriterion_path
-var FilterCriterion_values = &sFilterCriterion_values
-
-var FilterType = &sFilterType
-var FilterType_INCLUDE = &sFilterType_INCLUDE
-var FilterType_EXCLUDE = &sFilterType_EXCLUDE
-
-var Flow = &sFlow
-var Flow_name = &sFlow_name
-var Flow_pipeline = &sFlow_pipeline
-
-var _FlowList = &s_FlowList
-var _FlowList_member = &s_FlowList_member
-
-var FlowModule = &sFlowModule
-var FlowModule_name = &sFlowModule_name
-var FlowModule_moduleVersionArn = &sFlowModule_moduleVersionArn
-var FlowModule_selectedActions = &sFlowModule_selectedActions
-var FlowModule_failureMode = &sFlowModule_failureMode
-var FlowModule_activationPercentage = &sFlowModule_activationPercentage
-var FlowModule_configurationValues = &sFlowModule_configurationValues
-
-var _FlowModuleList = &s_FlowModuleList
-var _FlowModuleList_member = &s_FlowModuleList_member
-
-var _FlowModuleName = &s_FlowModuleName
-
-var _FlowModuleNameList = &s_FlowModuleNameList
-var _FlowModuleNameList_member = &s_FlowModuleNameList_member
-
-var _FlowName = &s_FlowName
-
-var FlowPhase = &sFlowPhase
-var FlowPhase_modules = &sFlowPhase_modules
-
-var _FlowPhaseList = &s_FlowPhaseList
-var _FlowPhaseList_member = &s_FlowPhaseList_member
-
-var FlowPipeline = &sFlowPipeline
-var FlowPipeline_sequential = &sFlowPipeline_sequential
-var FlowPipeline_phased = &sFlowPipeline_phased
-
-var _GatewayId = &s_GatewayId
-
-var _GatewayIdList = &s_GatewayIdList
-var _GatewayIdList_member = &s_GatewayIdList_member
-
-var GatewayType = &sGatewayType
-var GatewayType_EXTERNAL = &sGatewayType_EXTERNAL
-var GatewayType_INTERNAL = &sGatewayType_INTERNAL
-
-var HeaderTagAction = &sHeaderTagAction
-var HeaderTagAction_name = &sHeaderTagAction_name
-var HeaderTagAction_value = &sHeaderTagAction_value
-
-var HealthCheckConfig = &sHealthCheckConfig
-var HealthCheckConfig_port = &sHealthCheckConfig_port
-var HealthCheckConfig_path = &sHealthCheckConfig_path
-var HealthCheckConfig_protocol = &sHealthCheckConfig_protocol
-var HealthCheckConfig_timeoutMs = &sHealthCheckConfig_timeoutMs
-var HealthCheckConfig_intervalSeconds = &sHealthCheckConfig_intervalSeconds
-var HealthCheckConfig_statusCodeMatcher = &sHealthCheckConfig_statusCodeMatcher
-var HealthCheckConfig_healthyThresholdCount = &sHealthCheckConfig_healthyThresholdCount
-var HealthCheckConfig_unhealthyThresholdCount = &sHealthCheckConfig_unhealthyThresholdCount
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _KubernetesClusterName = &s_KubernetesClusterName
-
-var _KubernetesEndpointsResourceName = &s_KubernetesEndpointsResourceName
-
-var _KubernetesNamespace = &s_KubernetesNamespace
-
-var LinkApplicationLogConfiguration = &sLinkApplicationLogConfiguration
-var LinkApplicationLogConfiguration_sampling = &sLinkApplicationLogConfiguration_sampling
-
-var LinkApplicationLogSampling = &sLinkApplicationLogSampling
-var LinkApplicationLogSampling_errorLog = &sLinkApplicationLogSampling_errorLog
-var LinkApplicationLogSampling_filterLog = &sLinkApplicationLogSampling_filterLog
-
-var LinkAttributes = &sLinkAttributes
-var LinkAttributes_responderErrorMasking = &sLinkAttributes_responderErrorMasking
-var LinkAttributes_customerProvidedId = &sLinkAttributes_customerProvidedId
-
-var LinkConfigParameters = &sLinkConfigParameters
-var LinkConfigParameters_logSettings = &sLinkConfigParameters_logSettings
-var LinkConfigParameters_timeoutInMillis = &sLinkConfigParameters_timeoutInMillis
-
-var LinkDirection = &sLinkDirection
-var LinkDirection_RESPONSE = &sLinkDirection_RESPONSE
-var LinkDirection_REQUEST = &sLinkDirection_REQUEST
-
-var LinkFlowParameters = &sLinkFlowParameters
-var LinkFlowParameters_modules = &sLinkFlowParameters_modules
-var LinkFlowParameters_flows = &sLinkFlowParameters_flows
-
-var _LinkId = &s_LinkId
-
-var _LinkList = &s_LinkList
-var _LinkList_member = &s_LinkList_member
-
-var LinkLogSettings = &sLinkLogSettings
-var LinkLogSettings_applicationLogs = &sLinkLogSettings_applicationLogs
-
-var _LinkRoutingRuleList = &s_LinkRoutingRuleList
-var _LinkRoutingRuleList_member = &s_LinkRoutingRuleList_member
-
-var LinkRoutingRuleSummary = &sLinkRoutingRuleSummary
-var LinkRoutingRuleSummary_ruleId = &sLinkRoutingRuleSummary_ruleId
-var LinkRoutingRuleSummary_priority = &sLinkRoutingRuleSummary_priority
-var LinkRoutingRuleSummary_conditions = &sLinkRoutingRuleSummary_conditions
-var LinkRoutingRuleSummary_status = &sLinkRoutingRuleSummary_status
-var LinkRoutingRuleSummary_createdAt = &sLinkRoutingRuleSummary_createdAt
-var LinkRoutingRuleSummary_updatedAt = &sLinkRoutingRuleSummary_updatedAt
-var LinkRoutingRuleSummary_errorDetails = &sLinkRoutingRuleSummary_errorDetails
-
-var LinkStatus = &sLinkStatus
-var LinkStatus_PENDING_CREATION = &sLinkStatus_PENDING_CREATION
-var LinkStatus_PENDING_REQUEST = &sLinkStatus_PENDING_REQUEST
-var LinkStatus_REQUESTED = &sLinkStatus_REQUESTED
-var LinkStatus_ACCEPTED = &sLinkStatus_ACCEPTED
-var LinkStatus_ACTIVE = &sLinkStatus_ACTIVE
-var LinkStatus_REJECTED = &sLinkStatus_REJECTED
-var LinkStatus_FAILED = &sLinkStatus_FAILED
-var LinkStatus_PENDING_DELETION = &sLinkStatus_PENDING_DELETION
-var LinkStatus_DELETED = &sLinkStatus_DELETED
-var LinkStatus_PENDING_UPDATE = &sLinkStatus_PENDING_UPDATE
-var LinkStatus_PENDING_ISOLATION = &sLinkStatus_PENDING_ISOLATION
-var LinkStatus_ISOLATED = &sLinkStatus_ISOLATED
-var LinkStatus_PENDING_RESTORATION = &sLinkStatus_PENDING_RESTORATION
-var LinkStatus_CREATE_FAILED = &sLinkStatus_CREATE_FAILED
-var LinkStatus_DELETE_FAILED = &sLinkStatus_DELETE_FAILED
-
-var LinkTarget = &sLinkTarget
-var LinkTarget_linkId = &sLinkTarget_linkId
-
-var _LinkTimeoutInMillis = &s_LinkTimeoutInMillis
-
-var ListenerConfig = &sListenerConfig
-var ListenerConfig_protocols = &sListenerConfig_protocols
-
-var ListLinksResponseStructure = &sListLinksResponseStructure
-var ListLinksResponseStructure_gatewayId = &sListLinksResponseStructure_gatewayId
-var ListLinksResponseStructure_peerGatewayId = &sListLinksResponseStructure_peerGatewayId
-var ListLinksResponseStructure_status = &sListLinksResponseStructure_status
-var ListLinksResponseStructure_createdAt = &sListLinksResponseStructure_createdAt
-var ListLinksResponseStructure_updatedAt = &sListLinksResponseStructure_updatedAt
-var ListLinksResponseStructure_direction = &sListLinksResponseStructure_direction
-var ListLinksResponseStructure_flowModules = &sListLinksResponseStructure_flowModules
-var ListLinksResponseStructure_pendingFlowModules = &sListLinksResponseStructure_pendingFlowModules
-var ListLinksResponseStructure_attributes = &sListLinksResponseStructure_attributes
-var ListLinksResponseStructure_logSettings = &sListLinksResponseStructure_logSettings
-var ListLinksResponseStructure_connectivityType = &sListLinksResponseStructure_connectivityType
-var ListLinksResponseStructure_errorDetails = &sListLinksResponseStructure_errorDetails
-var ListLinksResponseStructure_linkId = &sListLinksResponseStructure_linkId
-var ListLinksResponseStructure_tags = &sListLinksResponseStructure_tags
-var ListLinksResponseStructure_publicEndpoint = &sListLinksResponseStructure_publicEndpoint
-
-var _LockToken = &s_LockToken
-
-var ManagedEndpointConfiguration = &sManagedEndpointConfiguration
-var ManagedEndpointConfiguration_autoScalingGroups = &sManagedEndpointConfiguration_autoScalingGroups
-var ManagedEndpointConfiguration_eksEndpoints = &sManagedEndpointConfiguration_eksEndpoints
-
-var _ModuleArn = &s_ModuleArn
-
-var ModuleConfiguration = &sModuleConfiguration
-var ModuleConfiguration_version = &sModuleConfiguration_version
-var ModuleConfiguration_name = &sModuleConfiguration_name
-var ModuleConfiguration_dependsOn = &sModuleConfiguration_dependsOn
-var ModuleConfiguration_moduleParameters = &sModuleConfiguration_moduleParameters
-
-var _ModuleConfigurationList = &s_ModuleConfigurationList
-var _ModuleConfigurationList_member = &s_ModuleConfigurationList_member
-
-var _ModuleDescription = &s_ModuleDescription
-
-var _ModuleId = &s_ModuleId
-
-var _ModuleName = &s_ModuleName
-
-var ModuleParameters = &sModuleParameters
-var ModuleParameters_noBid = &sModuleParameters_noBid
-var ModuleParameters_openRtbAttribute = &sModuleParameters_openRtbAttribute
-var ModuleParameters_rateLimiter = &sModuleParameters_rateLimiter
-
-var ModulePermission = &sModulePermission
-var ModulePermission_READ_REQUEST_BODY = &sModulePermission_READ_REQUEST_BODY
-var ModulePermission_READ_REQUEST_HEADERS = &sModulePermission_READ_REQUEST_HEADERS
-var ModulePermission_MUTATE_REQUEST_BODY = &sModulePermission_MUTATE_REQUEST_BODY
-var ModulePermission_ENRICH_REQUEST_HEADERS = &sModulePermission_ENRICH_REQUEST_HEADERS
-var ModulePermission_ENRICH_REQUEST_EXT = &sModulePermission_ENRICH_REQUEST_EXT
-var ModulePermission_FILTER = &sModulePermission_FILTER
-
-var _ModulePermissionList = &s_ModulePermissionList
-var _ModulePermissionList_member = &s_ModulePermissionList_member
-
-var _ModuleVersionArn = &s_ModuleVersionArn
-
-var ModuleVersionStatus = &sModuleVersionStatus
-var ModuleVersionStatus_CREATING = &sModuleVersionStatus_CREATING
-var ModuleVersionStatus_CREATE_FAILED = &sModuleVersionStatus_CREATE_FAILED
-var ModuleVersionStatus_ACTIVE = &sModuleVersionStatus_ACTIVE
-var ModuleVersionStatus_DEPRECATED = &sModuleVersionStatus_DEPRECATED
-
-var NoBidAction = &sNoBidAction
-var NoBidAction_noBidReasonCode = &sNoBidAction_noBidReasonCode
-
-var NoBidModuleParameters = &sNoBidModuleParameters
-var NoBidModuleParameters_reason = &sNoBidModuleParameters_reason
-var NoBidModuleParameters_reasonCode = &sNoBidModuleParameters_reasonCode
-var NoBidModuleParameters_passThroughPercentage = &sNoBidModuleParameters_passThroughPercentage
-
-var OpenRtbAttributeModuleParameters = &sOpenRtbAttributeModuleParameters
-var OpenRtbAttributeModuleParameters_filterType = &sOpenRtbAttributeModuleParameters_filterType
-var OpenRtbAttributeModuleParameters_filterConfiguration = &sOpenRtbAttributeModuleParameters_filterConfiguration
-var OpenRtbAttributeModuleParameters_action = &sOpenRtbAttributeModuleParameters_action
-var OpenRtbAttributeModuleParameters_holdbackPercentage = &sOpenRtbAttributeModuleParameters_holdbackPercentage
-
-var PhasedPipeline = &sPhasedPipeline
-var PhasedPipeline_phases = &sPhasedPipeline_phases
-
-var Protocol = &sProtocol
-var Protocol_HTTP = &sProtocol_HTTP
-var Protocol_HTTPS = &sProtocol_HTTPS
-
-var _ProtocolList = &s_ProtocolList
-var _ProtocolList_member = &s_ProtocolList_member
-
-var QueryStringKeyValuePair = &sQueryStringKeyValuePair
-var QueryStringKeyValuePair_key = &sQueryStringKeyValuePair_key
-var QueryStringKeyValuePair_value = &sQueryStringKeyValuePair_value
-
-var RateLimiterModuleParameters = &sRateLimiterModuleParameters
-var RateLimiterModuleParameters_tps = &sRateLimiterModuleParameters_tps
-
-var _ReleaseNotes = &s_ReleaseNotes
-
-var RequesterGatewayStatus = &sRequesterGatewayStatus
-var RequesterGatewayStatus_PENDING_CREATION = &sRequesterGatewayStatus_PENDING_CREATION
-var RequesterGatewayStatus_ACTIVE = &sRequesterGatewayStatus_ACTIVE
-var RequesterGatewayStatus_PENDING_DELETION = &sRequesterGatewayStatus_PENDING_DELETION
-var RequesterGatewayStatus_DELETED = &sRequesterGatewayStatus_DELETED
-var RequesterGatewayStatus_ERROR = &sRequesterGatewayStatus_ERROR
-var RequesterGatewayStatus_PENDING_UPDATE = &sRequesterGatewayStatus_PENDING_UPDATE
-var RequesterGatewayStatus_ISOLATED = &sRequesterGatewayStatus_ISOLATED
-var RequesterGatewayStatus_PENDING_ISOLATION = &sRequesterGatewayStatus_PENDING_ISOLATION
-var RequesterGatewayStatus_PENDING_RESTORATION = &sRequesterGatewayStatus_PENDING_RESTORATION
-var RequesterGatewayStatus_CREATE_FAILED = &sRequesterGatewayStatus_CREATE_FAILED
-var RequesterGatewayStatus_DELETE_FAILED = &sRequesterGatewayStatus_DELETE_FAILED
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _ResponderErrorMasking = &s_ResponderErrorMasking
-var _ResponderErrorMasking_member = &s_ResponderErrorMasking_member
-
-var ResponderErrorMaskingAction = &sResponderErrorMaskingAction
-var ResponderErrorMaskingAction_NO_BID = &sResponderErrorMaskingAction_NO_BID
-var ResponderErrorMaskingAction_PASSTHROUGH = &sResponderErrorMaskingAction_PASSTHROUGH
-
-var ResponderErrorMaskingForHttpCode = &sResponderErrorMaskingForHttpCode
-var ResponderErrorMaskingForHttpCode_httpCode = &sResponderErrorMaskingForHttpCode_httpCode
-var ResponderErrorMaskingForHttpCode_action = &sResponderErrorMaskingForHttpCode_action
-var ResponderErrorMaskingForHttpCode_loggingTypes = &sResponderErrorMaskingForHttpCode_loggingTypes
-var ResponderErrorMaskingForHttpCode_responseLoggingPercentage = &sResponderErrorMaskingForHttpCode_responseLoggingPercentage
-
-var ResponderErrorMaskingLoggingType = &sResponderErrorMaskingLoggingType
-var ResponderErrorMaskingLoggingType_NONE = &sResponderErrorMaskingLoggingType_NONE
-var ResponderErrorMaskingLoggingType_METRIC = &sResponderErrorMaskingLoggingType_METRIC
-var ResponderErrorMaskingLoggingType_RESPONSE = &sResponderErrorMaskingLoggingType_RESPONSE
-
-var _ResponderErrorMaskingLoggingTypes = &s_ResponderErrorMaskingLoggingTypes
-var _ResponderErrorMaskingLoggingTypes_member = &s_ResponderErrorMaskingLoggingTypes_member
-
-var ResponderGatewayConfigParameters = &sResponderGatewayConfigParameters
-var ResponderGatewayConfigParameters_description = &sResponderGatewayConfigParameters_description
-var ResponderGatewayConfigParameters_clientRoutingPolicy = &sResponderGatewayConfigParameters_clientRoutingPolicy
-var ResponderGatewayConfigParameters_domainName = &sResponderGatewayConfigParameters_domainName
-var ResponderGatewayConfigParameters_port = &sResponderGatewayConfigParameters_port
-var ResponderGatewayConfigParameters_protocol = &sResponderGatewayConfigParameters_protocol
-var ResponderGatewayConfigParameters_listenerConfig = &sResponderGatewayConfigParameters_listenerConfig
-var ResponderGatewayConfigParameters_trustStoreConfiguration = &sResponderGatewayConfigParameters_trustStoreConfiguration
-var ResponderGatewayConfigParameters_managedEndpointConfiguration = &sResponderGatewayConfigParameters_managedEndpointConfiguration
-
-var ResponderGatewayStatus = &sResponderGatewayStatus
-var ResponderGatewayStatus_PENDING_CREATION = &sResponderGatewayStatus_PENDING_CREATION
-var ResponderGatewayStatus_ACTIVE = &sResponderGatewayStatus_ACTIVE
-var ResponderGatewayStatus_PENDING_DELETION = &sResponderGatewayStatus_PENDING_DELETION
-var ResponderGatewayStatus_DELETED = &sResponderGatewayStatus_DELETED
-var ResponderGatewayStatus_ERROR = &sResponderGatewayStatus_ERROR
-var ResponderGatewayStatus_PENDING_UPDATE = &sResponderGatewayStatus_PENDING_UPDATE
-var ResponderGatewayStatus_ISOLATED = &sResponderGatewayStatus_ISOLATED
-var ResponderGatewayStatus_PENDING_ISOLATION = &sResponderGatewayStatus_PENDING_ISOLATION
-var ResponderGatewayStatus_PENDING_RESTORATION = &sResponderGatewayStatus_PENDING_RESTORATION
-var ResponderGatewayStatus_CREATE_FAILED = &sResponderGatewayStatus_CREATE_FAILED
-var ResponderGatewayStatus_DELETE_FAILED = &sResponderGatewayStatus_DELETE_FAILED
-
-var RoutingRuleParameters = &sRoutingRuleParameters
-var RoutingRuleParameters_priority = &sRoutingRuleParameters_priority
-var RoutingRuleParameters_conditions = &sRoutingRuleParameters_conditions
-
-var RoutingRuleTarget = &sRoutingRuleTarget
-var RoutingRuleTarget_linkId = &sRoutingRuleTarget_linkId
-var RoutingRuleTarget_ruleId = &sRoutingRuleTarget_ruleId
-
-var _RtbTaggableResourceArn = &s_RtbTaggableResourceArn
-
-var RuleCondition = &sRuleCondition
-var RuleCondition_hostHeader = &sRuleCondition_hostHeader
-var RuleCondition_hostHeaderWildcard = &sRuleCondition_hostHeaderWildcard
-var RuleCondition_pathPrefix = &sRuleCondition_pathPrefix
-var RuleCondition_pathExact = &sRuleCondition_pathExact
-var RuleCondition_queryStringEquals = &sRuleCondition_queryStringEquals
-var RuleCondition_queryStringExists = &sRuleCondition_queryStringExists
-
-var _RuleId = &s_RuleId
-
-var _RulePriority = &s_RulePriority
-
-var RuleStatus = &sRuleStatus
-var RuleStatus_CREATION_IN_PROGRESS = &sRuleStatus_CREATION_IN_PROGRESS
-var RuleStatus_ACTIVE = &sRuleStatus_ACTIVE
-var RuleStatus_UPDATE_IN_PROGRESS = &sRuleStatus_UPDATE_IN_PROGRESS
-var RuleStatus_DELETION_IN_PROGRESS = &sRuleStatus_DELETION_IN_PROGRESS
-var RuleStatus_DELETED = &sRuleStatus_DELETED
-var RuleStatus_FAILED = &sRuleStatus_FAILED
-var RuleStatus_CREATE_FAILED = &sRuleStatus_CREATE_FAILED
-var RuleStatus_DELETE_FAILED = &sRuleStatus_DELETE_FAILED
-
-var _SecurityGroupId = &s_SecurityGroupId
-
-var _SecurityGroupIdList = &s_SecurityGroupIdList
-var _SecurityGroupIdList_member = &s_SecurityGroupIdList_member
-
-var _SelectedActionList = &s_SelectedActionList
-var _SelectedActionList_member = &s_SelectedActionList_member
-
-var _SemanticVersion = &s_SemanticVersion
-
-var SequentialPipeline = &sSequentialPipeline
-var SequentialPipeline_modules = &sSequentialPipeline_modules
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var _StatusCodeMatcher = &s_StatusCodeMatcher
-
-var _SubnetId = &s_SubnetId
-
-var _SubnetIdList = &s_SubnetIdList
-var _SubnetIdList_member = &s_SubnetIdList_member
-
-var SubscriptionStatus = &sSubscriptionStatus
-var SubscriptionStatus_ACTIVE = &sSubscriptionStatus_ACTIVE
-var SubscriptionStatus_EXPIRED = &sSubscriptionStatus_EXPIRED
-
-var SubscriptionType = &sSubscriptionType
-var SubscriptionType_MARKETPLACE = &sSubscriptionType_MARKETPLACE
-var SubscriptionType_PRIVATE = &sSubscriptionType_PRIVATE
-var SubscriptionType_AWS_BUILT_IN = &sSubscriptionType_AWS_BUILT_IN
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagsMap = &s_TagsMap
-var _TagsMap_key = &s_TagsMap_key
-var _TagsMap_value = &s_TagsMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var TrustStoreConfiguration = &sTrustStoreConfiguration
-var TrustStoreConfiguration_certificateAuthorityCertificates = &sTrustStoreConfiguration_certificateAuthorityCertificates
-
-var Update = &sUpdate
-var Update_updateId = &sUpdate_updateId
-var Update_type = &sUpdate_type
-var Update_status = &sUpdate_status
-var Update_target = &sUpdate_target
-var Update_createdAt = &sUpdate_createdAt
-var Update_parameters = &sUpdate_parameters
-var Update_errorDetails = &sUpdate_errorDetails
-
-var _UpdateId = &s_UpdateId
-
-var UpdateParameters = &sUpdateParameters
-var UpdateParameters_responderGatewayConfig = &sUpdateParameters_responderGatewayConfig
-var UpdateParameters_linkConfig = &sUpdateParameters_linkConfig
-var UpdateParameters_linkFlow = &sUpdateParameters_linkFlow
-var UpdateParameters_routingRule = &sUpdateParameters_routingRule
-
-var UpdateStatus = &sUpdateStatus
-var UpdateStatus_IN_PROGRESS = &sUpdateStatus_IN_PROGRESS
-var UpdateStatus_SUCCESSFUL = &sUpdateStatus_SUCCESSFUL
-var UpdateStatus_FAILED = &sUpdateStatus_FAILED
-
-var UpdateSummary = &sUpdateSummary
-var UpdateSummary_updateId = &sUpdateSummary_updateId
-var UpdateSummary_type = &sUpdateSummary_type
-var UpdateSummary_status = &sUpdateSummary_status
-var UpdateSummary_createdAt = &sUpdateSummary_createdAt
-
-var _UpdateSummaryList = &s_UpdateSummaryList
-var _UpdateSummaryList_member = &s_UpdateSummaryList_member
-
-var UpdateTarget = &sUpdateTarget
-var UpdateTarget_gateway = &sUpdateTarget_gateway
-var UpdateTarget_link = &sUpdateTarget_link
-var UpdateTarget_routingRule = &sUpdateTarget_routingRule
-
-var UpdateType = &sUpdateType
-var UpdateType_GATEWAY_CONFIG_UPDATE = &sUpdateType_GATEWAY_CONFIG_UPDATE
-var UpdateType_LINK_CONFIG_UPDATE = &sUpdateType_LINK_CONFIG_UPDATE
-var UpdateType_LINK_FLOW_UPDATE = &sUpdateType_LINK_FLOW_UPDATE
-var UpdateType_ROUTING_RULE_UPDATE = &sUpdateType_ROUTING_RULE_UPDATE
-
-var _URI = &s_URI
-
-var _URL = &s_URL
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var _ValueList = &s_ValueList
-var _ValueList_member = &s_ValueList_member
-
-var _Version = &s_Version
-
-var _VpcId = &s_VpcId
-
-var AcceptLinkRequest = &sAcceptLinkRequest
-var AcceptLinkRequest_gatewayId = &sAcceptLinkRequest_gatewayId
-var AcceptLinkRequest_linkId = &sAcceptLinkRequest_linkId
-var AcceptLinkRequest_attributes = &sAcceptLinkRequest_attributes
-var AcceptLinkRequest_logSettings = &sAcceptLinkRequest_logSettings
-var AcceptLinkRequest_timeoutInMillis = &sAcceptLinkRequest_timeoutInMillis
-
-var AcceptLinkResponse = &sAcceptLinkResponse
-var AcceptLinkResponse_gatewayId = &sAcceptLinkResponse_gatewayId
-var AcceptLinkResponse_peerGatewayId = &sAcceptLinkResponse_peerGatewayId
-var AcceptLinkResponse_status = &sAcceptLinkResponse_status
-var AcceptLinkResponse_createdAt = &sAcceptLinkResponse_createdAt
-var AcceptLinkResponse_updatedAt = &sAcceptLinkResponse_updatedAt
-var AcceptLinkResponse_direction = &sAcceptLinkResponse_direction
-var AcceptLinkResponse_flowModules = &sAcceptLinkResponse_flowModules
-var AcceptLinkResponse_pendingFlowModules = &sAcceptLinkResponse_pendingFlowModules
-var AcceptLinkResponse_attributes = &sAcceptLinkResponse_attributes
-var AcceptLinkResponse_logSettings = &sAcceptLinkResponse_logSettings
-var AcceptLinkResponse_connectivityType = &sAcceptLinkResponse_connectivityType
-var AcceptLinkResponse_errorDetails = &sAcceptLinkResponse_errorDetails
-var AcceptLinkResponse_linkId = &sAcceptLinkResponse_linkId
-
-var AssociateCertificateRequest = &sAssociateCertificateRequest
-var AssociateCertificateRequest_gatewayId = &sAssociateCertificateRequest_gatewayId
-var AssociateCertificateRequest_acmCertificateArn = &sAssociateCertificateRequest_acmCertificateArn
-var AssociateCertificateRequest_clientToken = &sAssociateCertificateRequest_clientToken
-
-var AssociateCertificateResponse = &sAssociateCertificateResponse
-var AssociateCertificateResponse_gatewayId = &sAssociateCertificateResponse_gatewayId
-var AssociateCertificateResponse_acmCertificateArn = &sAssociateCertificateResponse_acmCertificateArn
-var AssociateCertificateResponse_status = &sAssociateCertificateResponse_status
-
-var CreateInboundExternalLinkRequest = &sCreateInboundExternalLinkRequest
-var CreateInboundExternalLinkRequest_clientToken = &sCreateInboundExternalLinkRequest_clientToken
-var CreateInboundExternalLinkRequest_gatewayId = &sCreateInboundExternalLinkRequest_gatewayId
-var CreateInboundExternalLinkRequest_attributes = &sCreateInboundExternalLinkRequest_attributes
-var CreateInboundExternalLinkRequest_logSettings = &sCreateInboundExternalLinkRequest_logSettings
-var CreateInboundExternalLinkRequest_tags = &sCreateInboundExternalLinkRequest_tags
-
-var CreateInboundExternalLinkResponse = &sCreateInboundExternalLinkResponse
-var CreateInboundExternalLinkResponse_gatewayId = &sCreateInboundExternalLinkResponse_gatewayId
-var CreateInboundExternalLinkResponse_linkId = &sCreateInboundExternalLinkResponse_linkId
-var CreateInboundExternalLinkResponse_status = &sCreateInboundExternalLinkResponse_status
-var CreateInboundExternalLinkResponse_domainName = &sCreateInboundExternalLinkResponse_domainName
-
-var CreateLinkRequest = &sCreateLinkRequest
-var CreateLinkRequest_gatewayId = &sCreateLinkRequest_gatewayId
-var CreateLinkRequest_peerGatewayId = &sCreateLinkRequest_peerGatewayId
-var CreateLinkRequest_attributes = &sCreateLinkRequest_attributes
-var CreateLinkRequest_httpResponderAllowed = &sCreateLinkRequest_httpResponderAllowed
-var CreateLinkRequest_tags = &sCreateLinkRequest_tags
-var CreateLinkRequest_logSettings = &sCreateLinkRequest_logSettings
-var CreateLinkRequest_timeoutInMillis = &sCreateLinkRequest_timeoutInMillis
-
-var CreateLinkResponse = &sCreateLinkResponse
-var CreateLinkResponse_gatewayId = &sCreateLinkResponse_gatewayId
-var CreateLinkResponse_peerGatewayId = &sCreateLinkResponse_peerGatewayId
-var CreateLinkResponse_status = &sCreateLinkResponse_status
-var CreateLinkResponse_createdAt = &sCreateLinkResponse_createdAt
-var CreateLinkResponse_updatedAt = &sCreateLinkResponse_updatedAt
-var CreateLinkResponse_direction = &sCreateLinkResponse_direction
-var CreateLinkResponse_flowModules = &sCreateLinkResponse_flowModules
-var CreateLinkResponse_pendingFlowModules = &sCreateLinkResponse_pendingFlowModules
-var CreateLinkResponse_attributes = &sCreateLinkResponse_attributes
-var CreateLinkResponse_logSettings = &sCreateLinkResponse_logSettings
-var CreateLinkResponse_connectivityType = &sCreateLinkResponse_connectivityType
-var CreateLinkResponse_errorDetails = &sCreateLinkResponse_errorDetails
-var CreateLinkResponse_linkId = &sCreateLinkResponse_linkId
-var CreateLinkResponse_customerProvidedId = &sCreateLinkResponse_customerProvidedId
-
-var CreateLinkRoutingRuleRequest = &sCreateLinkRoutingRuleRequest
-var CreateLinkRoutingRuleRequest_clientToken = &sCreateLinkRoutingRuleRequest_clientToken
-var CreateLinkRoutingRuleRequest_gatewayId = &sCreateLinkRoutingRuleRequest_gatewayId
-var CreateLinkRoutingRuleRequest_linkId = &sCreateLinkRoutingRuleRequest_linkId
-var CreateLinkRoutingRuleRequest_priority = &sCreateLinkRoutingRuleRequest_priority
-var CreateLinkRoutingRuleRequest_conditions = &sCreateLinkRoutingRuleRequest_conditions
-var CreateLinkRoutingRuleRequest_tags = &sCreateLinkRoutingRuleRequest_tags
-
-var CreateLinkRoutingRuleResponse = &sCreateLinkRoutingRuleResponse
-var CreateLinkRoutingRuleResponse_ruleId = &sCreateLinkRoutingRuleResponse_ruleId
-var CreateLinkRoutingRuleResponse_status = &sCreateLinkRoutingRuleResponse_status
-var CreateLinkRoutingRuleResponse_createdAt = &sCreateLinkRoutingRuleResponse_createdAt
-
-var CreateOutboundExternalLinkRequest = &sCreateOutboundExternalLinkRequest
-var CreateOutboundExternalLinkRequest_clientToken = &sCreateOutboundExternalLinkRequest_clientToken
-var CreateOutboundExternalLinkRequest_gatewayId = &sCreateOutboundExternalLinkRequest_gatewayId
-var CreateOutboundExternalLinkRequest_attributes = &sCreateOutboundExternalLinkRequest_attributes
-var CreateOutboundExternalLinkRequest_publicEndpoint = &sCreateOutboundExternalLinkRequest_publicEndpoint
-var CreateOutboundExternalLinkRequest_logSettings = &sCreateOutboundExternalLinkRequest_logSettings
-var CreateOutboundExternalLinkRequest_tags = &sCreateOutboundExternalLinkRequest_tags
-
-var CreateOutboundExternalLinkResponse = &sCreateOutboundExternalLinkResponse
-var CreateOutboundExternalLinkResponse_gatewayId = &sCreateOutboundExternalLinkResponse_gatewayId
-var CreateOutboundExternalLinkResponse_linkId = &sCreateOutboundExternalLinkResponse_linkId
-var CreateOutboundExternalLinkResponse_status = &sCreateOutboundExternalLinkResponse_status
-
-var CreateRequesterGatewayRequest = &sCreateRequesterGatewayRequest
-var CreateRequesterGatewayRequest_vpcId = &sCreateRequesterGatewayRequest_vpcId
-var CreateRequesterGatewayRequest_subnetIds = &sCreateRequesterGatewayRequest_subnetIds
-var CreateRequesterGatewayRequest_securityGroupIds = &sCreateRequesterGatewayRequest_securityGroupIds
-var CreateRequesterGatewayRequest_clientToken = &sCreateRequesterGatewayRequest_clientToken
-var CreateRequesterGatewayRequest_description = &sCreateRequesterGatewayRequest_description
-var CreateRequesterGatewayRequest_tags = &sCreateRequesterGatewayRequest_tags
-
-var CreateRequesterGatewayResponse = &sCreateRequesterGatewayResponse
-var CreateRequesterGatewayResponse_gatewayId = &sCreateRequesterGatewayResponse_gatewayId
-var CreateRequesterGatewayResponse_domainName = &sCreateRequesterGatewayResponse_domainName
-var CreateRequesterGatewayResponse_status = &sCreateRequesterGatewayResponse_status
-
-var CreateResponderGatewayRequest = &sCreateResponderGatewayRequest
-var CreateResponderGatewayRequest_vpcId = &sCreateResponderGatewayRequest_vpcId
-var CreateResponderGatewayRequest_subnetIds = &sCreateResponderGatewayRequest_subnetIds
-var CreateResponderGatewayRequest_securityGroupIds = &sCreateResponderGatewayRequest_securityGroupIds
-var CreateResponderGatewayRequest_domainName = &sCreateResponderGatewayRequest_domainName
-var CreateResponderGatewayRequest_port = &sCreateResponderGatewayRequest_port
-var CreateResponderGatewayRequest_protocol = &sCreateResponderGatewayRequest_protocol
-var CreateResponderGatewayRequest_listenerConfig = &sCreateResponderGatewayRequest_listenerConfig
-var CreateResponderGatewayRequest_trustStoreConfiguration = &sCreateResponderGatewayRequest_trustStoreConfiguration
-var CreateResponderGatewayRequest_managedEndpointConfiguration = &sCreateResponderGatewayRequest_managedEndpointConfiguration
-var CreateResponderGatewayRequest_clientToken = &sCreateResponderGatewayRequest_clientToken
-var CreateResponderGatewayRequest_description = &sCreateResponderGatewayRequest_description
-var CreateResponderGatewayRequest_tags = &sCreateResponderGatewayRequest_tags
-var CreateResponderGatewayRequest_gatewayType = &sCreateResponderGatewayRequest_gatewayType
-var CreateResponderGatewayRequest_clientRoutingPolicy = &sCreateResponderGatewayRequest_clientRoutingPolicy
-
-var CreateResponderGatewayResponse = &sCreateResponderGatewayResponse
-var CreateResponderGatewayResponse_gatewayId = &sCreateResponderGatewayResponse_gatewayId
-var CreateResponderGatewayResponse_status = &sCreateResponderGatewayResponse_status
-var CreateResponderGatewayResponse_listenerConfig = &sCreateResponderGatewayResponse_listenerConfig
-var CreateResponderGatewayResponse_externalInboundEndpoint = &sCreateResponderGatewayResponse_externalInboundEndpoint
-var CreateResponderGatewayResponse_clientRoutingPolicy = &sCreateResponderGatewayResponse_clientRoutingPolicy
-
-var DeleteInboundExternalLinkRequest = &sDeleteInboundExternalLinkRequest
-var DeleteInboundExternalLinkRequest_gatewayId = &sDeleteInboundExternalLinkRequest_gatewayId
-var DeleteInboundExternalLinkRequest_linkId = &sDeleteInboundExternalLinkRequest_linkId
-
-var DeleteInboundExternalLinkResponse = &sDeleteInboundExternalLinkResponse
-var DeleteInboundExternalLinkResponse_linkId = &sDeleteInboundExternalLinkResponse_linkId
-var DeleteInboundExternalLinkResponse_status = &sDeleteInboundExternalLinkResponse_status
-
-var DeleteLinkRequest = &sDeleteLinkRequest
-var DeleteLinkRequest_gatewayId = &sDeleteLinkRequest_gatewayId
-var DeleteLinkRequest_linkId = &sDeleteLinkRequest_linkId
-
-var DeleteLinkResponse = &sDeleteLinkResponse
-var DeleteLinkResponse_linkId = &sDeleteLinkResponse_linkId
-var DeleteLinkResponse_status = &sDeleteLinkResponse_status
-
-var DeleteLinkRoutingRuleRequest = &sDeleteLinkRoutingRuleRequest
-var DeleteLinkRoutingRuleRequest_gatewayId = &sDeleteLinkRoutingRuleRequest_gatewayId
-var DeleteLinkRoutingRuleRequest_linkId = &sDeleteLinkRoutingRuleRequest_linkId
-var DeleteLinkRoutingRuleRequest_ruleId = &sDeleteLinkRoutingRuleRequest_ruleId
-
-var DeleteLinkRoutingRuleResponse = &sDeleteLinkRoutingRuleResponse
-var DeleteLinkRoutingRuleResponse_ruleId = &sDeleteLinkRoutingRuleResponse_ruleId
-var DeleteLinkRoutingRuleResponse_status = &sDeleteLinkRoutingRuleResponse_status
-
-var DeleteOutboundExternalLinkRequest = &sDeleteOutboundExternalLinkRequest
-var DeleteOutboundExternalLinkRequest_gatewayId = &sDeleteOutboundExternalLinkRequest_gatewayId
-var DeleteOutboundExternalLinkRequest_linkId = &sDeleteOutboundExternalLinkRequest_linkId
-
-var DeleteOutboundExternalLinkResponse = &sDeleteOutboundExternalLinkResponse
-var DeleteOutboundExternalLinkResponse_linkId = &sDeleteOutboundExternalLinkResponse_linkId
-var DeleteOutboundExternalLinkResponse_status = &sDeleteOutboundExternalLinkResponse_status
-
-var DeleteRequesterGatewayRequest = &sDeleteRequesterGatewayRequest
-var DeleteRequesterGatewayRequest_gatewayId = &sDeleteRequesterGatewayRequest_gatewayId
-
-var DeleteRequesterGatewayResponse = &sDeleteRequesterGatewayResponse
-var DeleteRequesterGatewayResponse_gatewayId = &sDeleteRequesterGatewayResponse_gatewayId
-var DeleteRequesterGatewayResponse_status = &sDeleteRequesterGatewayResponse_status
-
-var DeleteResponderGatewayRequest = &sDeleteResponderGatewayRequest
-var DeleteResponderGatewayRequest_gatewayId = &sDeleteResponderGatewayRequest_gatewayId
-
-var DeleteResponderGatewayResponse = &sDeleteResponderGatewayResponse
-var DeleteResponderGatewayResponse_gatewayId = &sDeleteResponderGatewayResponse_gatewayId
-var DeleteResponderGatewayResponse_status = &sDeleteResponderGatewayResponse_status
-
-var DisassociateCertificateRequest = &sDisassociateCertificateRequest
-var DisassociateCertificateRequest_gatewayId = &sDisassociateCertificateRequest_gatewayId
-var DisassociateCertificateRequest_acmCertificateArn = &sDisassociateCertificateRequest_acmCertificateArn
-
-var DisassociateCertificateResponse = &sDisassociateCertificateResponse
-var DisassociateCertificateResponse_gatewayId = &sDisassociateCertificateResponse_gatewayId
-var DisassociateCertificateResponse_acmCertificateArn = &sDisassociateCertificateResponse_acmCertificateArn
-var DisassociateCertificateResponse_status = &sDisassociateCertificateResponse_status
-
-var GetAvailableModuleRequest = &sGetAvailableModuleRequest
-var GetAvailableModuleRequest_moduleId = &sGetAvailableModuleRequest_moduleId
-
-var GetAvailableModuleResponse = &sGetAvailableModuleResponse
-var GetAvailableModuleResponse_moduleId = &sGetAvailableModuleResponse_moduleId
-var GetAvailableModuleResponse_moduleArn = &sGetAvailableModuleResponse_moduleArn
-var GetAvailableModuleResponse_moduleName = &sGetAvailableModuleResponse_moduleName
-var GetAvailableModuleResponse_description = &sGetAvailableModuleResponse_description
-var GetAvailableModuleResponse_subscriptionType = &sGetAvailableModuleResponse_subscriptionType
-var GetAvailableModuleResponse_subscriptionStatus = &sGetAvailableModuleResponse_subscriptionStatus
-var GetAvailableModuleResponse_marketplaceProductId = &sGetAvailableModuleResponse_marketplaceProductId
-var GetAvailableModuleResponse_createdAt = &sGetAvailableModuleResponse_createdAt
-
-var GetAvailableModuleVersionRequest = &sGetAvailableModuleVersionRequest
-var GetAvailableModuleVersionRequest_moduleId = &sGetAvailableModuleVersionRequest_moduleId
-var GetAvailableModuleVersionRequest_version = &sGetAvailableModuleVersionRequest_version
-
-var GetAvailableModuleVersionResponse = &sGetAvailableModuleVersionResponse
-var GetAvailableModuleVersionResponse_moduleId = &sGetAvailableModuleVersionResponse_moduleId
-var GetAvailableModuleVersionResponse_version = &sGetAvailableModuleVersionResponse_version
-var GetAvailableModuleVersionResponse_moduleVersionArn = &sGetAvailableModuleVersionResponse_moduleVersionArn
-var GetAvailableModuleVersionResponse_status = &sGetAvailableModuleVersionResponse_status
-var GetAvailableModuleVersionResponse_permissions = &sGetAvailableModuleVersionResponse_permissions
-var GetAvailableModuleVersionResponse_configurableActions = &sGetAvailableModuleVersionResponse_configurableActions
-var GetAvailableModuleVersionResponse_configurationSchema = &sGetAvailableModuleVersionResponse_configurationSchema
-var GetAvailableModuleVersionResponse_releaseNotes = &sGetAvailableModuleVersionResponse_releaseNotes
-var GetAvailableModuleVersionResponse_createdAt = &sGetAvailableModuleVersionResponse_createdAt
-var GetAvailableModuleVersionResponse_updatedAt = &sGetAvailableModuleVersionResponse_updatedAt
-
-var GetCertificateAssociationRequest = &sGetCertificateAssociationRequest
-var GetCertificateAssociationRequest_gatewayId = &sGetCertificateAssociationRequest_gatewayId
-var GetCertificateAssociationRequest_acmCertificateArn = &sGetCertificateAssociationRequest_acmCertificateArn
-
-var GetCertificateAssociationResponse = &sGetCertificateAssociationResponse
-var GetCertificateAssociationResponse_gatewayId = &sGetCertificateAssociationResponse_gatewayId
-var GetCertificateAssociationResponse_acmCertificateArn = &sGetCertificateAssociationResponse_acmCertificateArn
-var GetCertificateAssociationResponse_status = &sGetCertificateAssociationResponse_status
-var GetCertificateAssociationResponse_associatedAt = &sGetCertificateAssociationResponse_associatedAt
-var GetCertificateAssociationResponse_updatedAt = &sGetCertificateAssociationResponse_updatedAt
-var GetCertificateAssociationResponse_errorDetails = &sGetCertificateAssociationResponse_errorDetails
-
-var GetInboundExternalLinkRequest = &sGetInboundExternalLinkRequest
-var GetInboundExternalLinkRequest_gatewayId = &sGetInboundExternalLinkRequest_gatewayId
-var GetInboundExternalLinkRequest_linkId = &sGetInboundExternalLinkRequest_linkId
-
-var GetInboundExternalLinkResponse = &sGetInboundExternalLinkResponse
-var GetInboundExternalLinkResponse_gatewayId = &sGetInboundExternalLinkResponse_gatewayId
-var GetInboundExternalLinkResponse_linkId = &sGetInboundExternalLinkResponse_linkId
-var GetInboundExternalLinkResponse_status = &sGetInboundExternalLinkResponse_status
-var GetInboundExternalLinkResponse_domainName = &sGetInboundExternalLinkResponse_domainName
-var GetInboundExternalLinkResponse_flowModules = &sGetInboundExternalLinkResponse_flowModules
-var GetInboundExternalLinkResponse_pendingFlowModules = &sGetInboundExternalLinkResponse_pendingFlowModules
-var GetInboundExternalLinkResponse_attributes = &sGetInboundExternalLinkResponse_attributes
-var GetInboundExternalLinkResponse_createdAt = &sGetInboundExternalLinkResponse_createdAt
-var GetInboundExternalLinkResponse_updatedAt = &sGetInboundExternalLinkResponse_updatedAt
-var GetInboundExternalLinkResponse_tags = &sGetInboundExternalLinkResponse_tags
-var GetInboundExternalLinkResponse_logSettings = &sGetInboundExternalLinkResponse_logSettings
-var GetInboundExternalLinkResponse_connectivityType = &sGetInboundExternalLinkResponse_connectivityType
-var GetInboundExternalLinkResponse_errorDetails = &sGetInboundExternalLinkResponse_errorDetails
-var GetInboundExternalLinkResponse_lockToken = &sGetInboundExternalLinkResponse_lockToken
-var GetInboundExternalLinkResponse_flows = &sGetInboundExternalLinkResponse_flows
-
-var GetLinkRequest = &sGetLinkRequest
-var GetLinkRequest_gatewayId = &sGetLinkRequest_gatewayId
-var GetLinkRequest_linkId = &sGetLinkRequest_linkId
-
-var GetLinkResponse = &sGetLinkResponse
-var GetLinkResponse_gatewayId = &sGetLinkResponse_gatewayId
-var GetLinkResponse_peerGatewayId = &sGetLinkResponse_peerGatewayId
-var GetLinkResponse_status = &sGetLinkResponse_status
-var GetLinkResponse_createdAt = &sGetLinkResponse_createdAt
-var GetLinkResponse_updatedAt = &sGetLinkResponse_updatedAt
-var GetLinkResponse_direction = &sGetLinkResponse_direction
-var GetLinkResponse_flowModules = &sGetLinkResponse_flowModules
-var GetLinkResponse_pendingFlowModules = &sGetLinkResponse_pendingFlowModules
-var GetLinkResponse_attributes = &sGetLinkResponse_attributes
-var GetLinkResponse_logSettings = &sGetLinkResponse_logSettings
-var GetLinkResponse_connectivityType = &sGetLinkResponse_connectivityType
-var GetLinkResponse_errorDetails = &sGetLinkResponse_errorDetails
-var GetLinkResponse_linkId = &sGetLinkResponse_linkId
-var GetLinkResponse_tags = &sGetLinkResponse_tags
-var GetLinkResponse_httpResponderAllowed = &sGetLinkResponse_httpResponderAllowed
-var GetLinkResponse_timeoutInMillis = &sGetLinkResponse_timeoutInMillis
-var GetLinkResponse_lockToken = &sGetLinkResponse_lockToken
-var GetLinkResponse_flows = &sGetLinkResponse_flows
-
-var GetLinkRoutingRuleRequest = &sGetLinkRoutingRuleRequest
-var GetLinkRoutingRuleRequest_gatewayId = &sGetLinkRoutingRuleRequest_gatewayId
-var GetLinkRoutingRuleRequest_linkId = &sGetLinkRoutingRuleRequest_linkId
-var GetLinkRoutingRuleRequest_ruleId = &sGetLinkRoutingRuleRequest_ruleId
-
-var GetLinkRoutingRuleResponse = &sGetLinkRoutingRuleResponse
-var GetLinkRoutingRuleResponse_gatewayId = &sGetLinkRoutingRuleResponse_gatewayId
-var GetLinkRoutingRuleResponse_linkId = &sGetLinkRoutingRuleResponse_linkId
-var GetLinkRoutingRuleResponse_ruleId = &sGetLinkRoutingRuleResponse_ruleId
-var GetLinkRoutingRuleResponse_priority = &sGetLinkRoutingRuleResponse_priority
-var GetLinkRoutingRuleResponse_conditions = &sGetLinkRoutingRuleResponse_conditions
-var GetLinkRoutingRuleResponse_status = &sGetLinkRoutingRuleResponse_status
-var GetLinkRoutingRuleResponse_createdAt = &sGetLinkRoutingRuleResponse_createdAt
-var GetLinkRoutingRuleResponse_updatedAt = &sGetLinkRoutingRuleResponse_updatedAt
-var GetLinkRoutingRuleResponse_tags = &sGetLinkRoutingRuleResponse_tags
-var GetLinkRoutingRuleResponse_errorDetails = &sGetLinkRoutingRuleResponse_errorDetails
-
-var GetOutboundExternalLinkRequest = &sGetOutboundExternalLinkRequest
-var GetOutboundExternalLinkRequest_gatewayId = &sGetOutboundExternalLinkRequest_gatewayId
-var GetOutboundExternalLinkRequest_linkId = &sGetOutboundExternalLinkRequest_linkId
-
-var GetOutboundExternalLinkResponse = &sGetOutboundExternalLinkResponse
-var GetOutboundExternalLinkResponse_gatewayId = &sGetOutboundExternalLinkResponse_gatewayId
-var GetOutboundExternalLinkResponse_linkId = &sGetOutboundExternalLinkResponse_linkId
-var GetOutboundExternalLinkResponse_status = &sGetOutboundExternalLinkResponse_status
-var GetOutboundExternalLinkResponse_publicEndpoint = &sGetOutboundExternalLinkResponse_publicEndpoint
-var GetOutboundExternalLinkResponse_flowModules = &sGetOutboundExternalLinkResponse_flowModules
-var GetOutboundExternalLinkResponse_pendingFlowModules = &sGetOutboundExternalLinkResponse_pendingFlowModules
-var GetOutboundExternalLinkResponse_attributes = &sGetOutboundExternalLinkResponse_attributes
-var GetOutboundExternalLinkResponse_createdAt = &sGetOutboundExternalLinkResponse_createdAt
-var GetOutboundExternalLinkResponse_updatedAt = &sGetOutboundExternalLinkResponse_updatedAt
-var GetOutboundExternalLinkResponse_tags = &sGetOutboundExternalLinkResponse_tags
-var GetOutboundExternalLinkResponse_logSettings = &sGetOutboundExternalLinkResponse_logSettings
-var GetOutboundExternalLinkResponse_connectivityType = &sGetOutboundExternalLinkResponse_connectivityType
-var GetOutboundExternalLinkResponse_errorDetails = &sGetOutboundExternalLinkResponse_errorDetails
-var GetOutboundExternalLinkResponse_lockToken = &sGetOutboundExternalLinkResponse_lockToken
-var GetOutboundExternalLinkResponse_flows = &sGetOutboundExternalLinkResponse_flows
-
-var GetRequesterGatewayRequest = &sGetRequesterGatewayRequest
-var GetRequesterGatewayRequest_gatewayId = &sGetRequesterGatewayRequest_gatewayId
-
-var GetRequesterGatewayResponse = &sGetRequesterGatewayResponse
-var GetRequesterGatewayResponse_status = &sGetRequesterGatewayResponse_status
-var GetRequesterGatewayResponse_domainName = &sGetRequesterGatewayResponse_domainName
-var GetRequesterGatewayResponse_description = &sGetRequesterGatewayResponse_description
-var GetRequesterGatewayResponse_createdAt = &sGetRequesterGatewayResponse_createdAt
-var GetRequesterGatewayResponse_updatedAt = &sGetRequesterGatewayResponse_updatedAt
-var GetRequesterGatewayResponse_errorDetails = &sGetRequesterGatewayResponse_errorDetails
-var GetRequesterGatewayResponse_vpcId = &sGetRequesterGatewayResponse_vpcId
-var GetRequesterGatewayResponse_subnetIds = &sGetRequesterGatewayResponse_subnetIds
-var GetRequesterGatewayResponse_securityGroupIds = &sGetRequesterGatewayResponse_securityGroupIds
-var GetRequesterGatewayResponse_gatewayId = &sGetRequesterGatewayResponse_gatewayId
-var GetRequesterGatewayResponse_tags = &sGetRequesterGatewayResponse_tags
-var GetRequesterGatewayResponse_activeLinksCount = &sGetRequesterGatewayResponse_activeLinksCount
-var GetRequesterGatewayResponse_totalLinksCount = &sGetRequesterGatewayResponse_totalLinksCount
-
-var GetResponderGatewayRequest = &sGetResponderGatewayRequest
-var GetResponderGatewayRequest_gatewayId = &sGetResponderGatewayRequest_gatewayId
-
-var GetResponderGatewayResponse = &sGetResponderGatewayResponse
-var GetResponderGatewayResponse_vpcId = &sGetResponderGatewayResponse_vpcId
-var GetResponderGatewayResponse_subnetIds = &sGetResponderGatewayResponse_subnetIds
-var GetResponderGatewayResponse_securityGroupIds = &sGetResponderGatewayResponse_securityGroupIds
-var GetResponderGatewayResponse_status = &sGetResponderGatewayResponse_status
-var GetResponderGatewayResponse_description = &sGetResponderGatewayResponse_description
-var GetResponderGatewayResponse_createdAt = &sGetResponderGatewayResponse_createdAt
-var GetResponderGatewayResponse_updatedAt = &sGetResponderGatewayResponse_updatedAt
-var GetResponderGatewayResponse_errorDetails = &sGetResponderGatewayResponse_errorDetails
-var GetResponderGatewayResponse_domainName = &sGetResponderGatewayResponse_domainName
-var GetResponderGatewayResponse_port = &sGetResponderGatewayResponse_port
-var GetResponderGatewayResponse_protocol = &sGetResponderGatewayResponse_protocol
-var GetResponderGatewayResponse_listenerConfig = &sGetResponderGatewayResponse_listenerConfig
-var GetResponderGatewayResponse_trustStoreConfiguration = &sGetResponderGatewayResponse_trustStoreConfiguration
-var GetResponderGatewayResponse_managedEndpointConfiguration = &sGetResponderGatewayResponse_managedEndpointConfiguration
-var GetResponderGatewayResponse_gatewayId = &sGetResponderGatewayResponse_gatewayId
-var GetResponderGatewayResponse_tags = &sGetResponderGatewayResponse_tags
-var GetResponderGatewayResponse_activeLinksCount = &sGetResponderGatewayResponse_activeLinksCount
-var GetResponderGatewayResponse_totalLinksCount = &sGetResponderGatewayResponse_totalLinksCount
-var GetResponderGatewayResponse_linksRequestedCount = &sGetResponderGatewayResponse_linksRequestedCount
-var GetResponderGatewayResponse_gatewayType = &sGetResponderGatewayResponse_gatewayType
-var GetResponderGatewayResponse_externalInboundEndpoint = &sGetResponderGatewayResponse_externalInboundEndpoint
-var GetResponderGatewayResponse_clientRoutingPolicy = &sGetResponderGatewayResponse_clientRoutingPolicy
-
-var GetUpdateRequest = &sGetUpdateRequest
-var GetUpdateRequest_gatewayId = &sGetUpdateRequest_gatewayId
-var GetUpdateRequest_updateId = &sGetUpdateRequest_updateId
-
-var GetUpdateResponse = &sGetUpdateResponse
-var GetUpdateResponse_update = &sGetUpdateResponse_update
-
-var ListAvailableModulesRequest = &sListAvailableModulesRequest
-var ListAvailableModulesRequest_subscriptionType = &sListAvailableModulesRequest_subscriptionType
-var ListAvailableModulesRequest_maxResults = &sListAvailableModulesRequest_maxResults
-var ListAvailableModulesRequest_nextToken = &sListAvailableModulesRequest_nextToken
-
-var ListAvailableModulesResponse = &sListAvailableModulesResponse
-var ListAvailableModulesResponse_modules = &sListAvailableModulesResponse_modules
-var ListAvailableModulesResponse_nextToken = &sListAvailableModulesResponse_nextToken
-
-var ListAvailableModuleVersionsRequest = &sListAvailableModuleVersionsRequest
-var ListAvailableModuleVersionsRequest_moduleId = &sListAvailableModuleVersionsRequest_moduleId
-var ListAvailableModuleVersionsRequest_status = &sListAvailableModuleVersionsRequest_status
-var ListAvailableModuleVersionsRequest_maxResults = &sListAvailableModuleVersionsRequest_maxResults
-var ListAvailableModuleVersionsRequest_nextToken = &sListAvailableModuleVersionsRequest_nextToken
-
-var ListAvailableModuleVersionsResponse = &sListAvailableModuleVersionsResponse
-var ListAvailableModuleVersionsResponse_moduleId = &sListAvailableModuleVersionsResponse_moduleId
-var ListAvailableModuleVersionsResponse_versions = &sListAvailableModuleVersionsResponse_versions
-var ListAvailableModuleVersionsResponse_nextToken = &sListAvailableModuleVersionsResponse_nextToken
-
-var ListCertificateAssociationsRequest = &sListCertificateAssociationsRequest
-var ListCertificateAssociationsRequest_gatewayId = &sListCertificateAssociationsRequest_gatewayId
-var ListCertificateAssociationsRequest_nextToken = &sListCertificateAssociationsRequest_nextToken
-var ListCertificateAssociationsRequest_maxResults = &sListCertificateAssociationsRequest_maxResults
-
-var ListCertificateAssociationsResponse = &sListCertificateAssociationsResponse
-var ListCertificateAssociationsResponse_certificateAssociations = &sListCertificateAssociationsResponse_certificateAssociations
-var ListCertificateAssociationsResponse_nextToken = &sListCertificateAssociationsResponse_nextToken
-
-var ListLinkRoutingRulesRequest = &sListLinkRoutingRulesRequest
-var ListLinkRoutingRulesRequest_gatewayId = &sListLinkRoutingRulesRequest_gatewayId
-var ListLinkRoutingRulesRequest_linkId = &sListLinkRoutingRulesRequest_linkId
-var ListLinkRoutingRulesRequest_nextToken = &sListLinkRoutingRulesRequest_nextToken
-var ListLinkRoutingRulesRequest_maxResults = &sListLinkRoutingRulesRequest_maxResults
-
-var ListLinkRoutingRulesResponse = &sListLinkRoutingRulesResponse
-var ListLinkRoutingRulesResponse_rules = &sListLinkRoutingRulesResponse_rules
-var ListLinkRoutingRulesResponse_nextToken = &sListLinkRoutingRulesResponse_nextToken
-
-var ListLinksRequest = &sListLinksRequest
-var ListLinksRequest_gatewayId = &sListLinksRequest_gatewayId
-var ListLinksRequest_nextToken = &sListLinksRequest_nextToken
-var ListLinksRequest_maxResults = &sListLinksRequest_maxResults
-
-var ListLinksResponse = &sListLinksResponse
-var ListLinksResponse_links = &sListLinksResponse_links
-var ListLinksResponse_nextToken = &sListLinksResponse_nextToken
-
-var ListRequesterGatewaysRequest = &sListRequesterGatewaysRequest
-var ListRequesterGatewaysRequest_maxResults = &sListRequesterGatewaysRequest_maxResults
-var ListRequesterGatewaysRequest_nextToken = &sListRequesterGatewaysRequest_nextToken
-
-var ListRequesterGatewaysResponse = &sListRequesterGatewaysResponse
-var ListRequesterGatewaysResponse_gatewayIds = &sListRequesterGatewaysResponse_gatewayIds
-var ListRequesterGatewaysResponse_nextToken = &sListRequesterGatewaysResponse_nextToken
-
-var ListResponderGatewaysRequest = &sListResponderGatewaysRequest
-var ListResponderGatewaysRequest_maxResults = &sListResponderGatewaysRequest_maxResults
-var ListResponderGatewaysRequest_nextToken = &sListResponderGatewaysRequest_nextToken
-
-var ListResponderGatewaysResponse = &sListResponderGatewaysResponse
-var ListResponderGatewaysResponse_gatewayIds = &sListResponderGatewaysResponse_gatewayIds
-var ListResponderGatewaysResponse_nextToken = &sListResponderGatewaysResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var ListUpdatesRequest = &sListUpdatesRequest
-var ListUpdatesRequest_gatewayId = &sListUpdatesRequest_gatewayId
-var ListUpdatesRequest_linkId = &sListUpdatesRequest_linkId
-var ListUpdatesRequest_ruleId = &sListUpdatesRequest_ruleId
-var ListUpdatesRequest_type = &sListUpdatesRequest_type
-var ListUpdatesRequest_status = &sListUpdatesRequest_status
-var ListUpdatesRequest_nextToken = &sListUpdatesRequest_nextToken
-var ListUpdatesRequest_maxResults = &sListUpdatesRequest_maxResults
-
-var ListUpdatesResponse = &sListUpdatesResponse
-var ListUpdatesResponse_updates = &sListUpdatesResponse_updates
-var ListUpdatesResponse_nextToken = &sListUpdatesResponse_nextToken
-
-var PutLinkFlowsRequest = &sPutLinkFlowsRequest
-var PutLinkFlowsRequest_gatewayId = &sPutLinkFlowsRequest_gatewayId
-var PutLinkFlowsRequest_linkId = &sPutLinkFlowsRequest_linkId
-var PutLinkFlowsRequest_clientToken = &sPutLinkFlowsRequest_clientToken
-var PutLinkFlowsRequest_lockToken = &sPutLinkFlowsRequest_lockToken
-var PutLinkFlowsRequest_flows = &sPutLinkFlowsRequest_flows
-
-var PutLinkFlowsResponse = &sPutLinkFlowsResponse
-var PutLinkFlowsResponse_gatewayId = &sPutLinkFlowsResponse_gatewayId
-var PutLinkFlowsResponse_linkId = &sPutLinkFlowsResponse_linkId
-var PutLinkFlowsResponse_status = &sPutLinkFlowsResponse_status
-var PutLinkFlowsResponse_updateId = &sPutLinkFlowsResponse_updateId
-
-var RejectLinkRequest = &sRejectLinkRequest
-var RejectLinkRequest_gatewayId = &sRejectLinkRequest_gatewayId
-var RejectLinkRequest_linkId = &sRejectLinkRequest_linkId
-
-var RejectLinkResponse = &sRejectLinkResponse
-var RejectLinkResponse_gatewayId = &sRejectLinkResponse_gatewayId
-var RejectLinkResponse_peerGatewayId = &sRejectLinkResponse_peerGatewayId
-var RejectLinkResponse_status = &sRejectLinkResponse_status
-var RejectLinkResponse_createdAt = &sRejectLinkResponse_createdAt
-var RejectLinkResponse_updatedAt = &sRejectLinkResponse_updatedAt
-var RejectLinkResponse_direction = &sRejectLinkResponse_direction
-var RejectLinkResponse_flowModules = &sRejectLinkResponse_flowModules
-var RejectLinkResponse_pendingFlowModules = &sRejectLinkResponse_pendingFlowModules
-var RejectLinkResponse_attributes = &sRejectLinkResponse_attributes
-var RejectLinkResponse_logSettings = &sRejectLinkResponse_logSettings
-var RejectLinkResponse_connectivityType = &sRejectLinkResponse_connectivityType
-var RejectLinkResponse_errorDetails = &sRejectLinkResponse_errorDetails
-var RejectLinkResponse_linkId = &sRejectLinkResponse_linkId
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateLinkRequest = &sUpdateLinkRequest
-var UpdateLinkRequest_gatewayId = &sUpdateLinkRequest_gatewayId
-var UpdateLinkRequest_linkId = &sUpdateLinkRequest_linkId
-var UpdateLinkRequest_logSettings = &sUpdateLinkRequest_logSettings
-var UpdateLinkRequest_timeoutInMillis = &sUpdateLinkRequest_timeoutInMillis
-var UpdateLinkRequest_clientToken = &sUpdateLinkRequest_clientToken
-
-var UpdateLinkModuleFlowRequest = &sUpdateLinkModuleFlowRequest
-var UpdateLinkModuleFlowRequest_clientToken = &sUpdateLinkModuleFlowRequest_clientToken
-var UpdateLinkModuleFlowRequest_gatewayId = &sUpdateLinkModuleFlowRequest_gatewayId
-var UpdateLinkModuleFlowRequest_linkId = &sUpdateLinkModuleFlowRequest_linkId
-var UpdateLinkModuleFlowRequest_modules = &sUpdateLinkModuleFlowRequest_modules
-
-var UpdateLinkModuleFlowResponse = &sUpdateLinkModuleFlowResponse
-var UpdateLinkModuleFlowResponse_gatewayId = &sUpdateLinkModuleFlowResponse_gatewayId
-var UpdateLinkModuleFlowResponse_linkId = &sUpdateLinkModuleFlowResponse_linkId
-var UpdateLinkModuleFlowResponse_status = &sUpdateLinkModuleFlowResponse_status
-var UpdateLinkModuleFlowResponse_updateId = &sUpdateLinkModuleFlowResponse_updateId
-
-var UpdateLinkResponse = &sUpdateLinkResponse
-var UpdateLinkResponse_linkId = &sUpdateLinkResponse_linkId
-var UpdateLinkResponse_status = &sUpdateLinkResponse_status
-var UpdateLinkResponse_updateId = &sUpdateLinkResponse_updateId
-
-var UpdateLinkRoutingRuleRequest = &sUpdateLinkRoutingRuleRequest
-var UpdateLinkRoutingRuleRequest_gatewayId = &sUpdateLinkRoutingRuleRequest_gatewayId
-var UpdateLinkRoutingRuleRequest_linkId = &sUpdateLinkRoutingRuleRequest_linkId
-var UpdateLinkRoutingRuleRequest_ruleId = &sUpdateLinkRoutingRuleRequest_ruleId
-var UpdateLinkRoutingRuleRequest_priority = &sUpdateLinkRoutingRuleRequest_priority
-var UpdateLinkRoutingRuleRequest_conditions = &sUpdateLinkRoutingRuleRequest_conditions
-var UpdateLinkRoutingRuleRequest_clientToken = &sUpdateLinkRoutingRuleRequest_clientToken
-
-var UpdateLinkRoutingRuleResponse = &sUpdateLinkRoutingRuleResponse
-var UpdateLinkRoutingRuleResponse_ruleId = &sUpdateLinkRoutingRuleResponse_ruleId
-var UpdateLinkRoutingRuleResponse_status = &sUpdateLinkRoutingRuleResponse_status
-var UpdateLinkRoutingRuleResponse_updatedAt = &sUpdateLinkRoutingRuleResponse_updatedAt
-var UpdateLinkRoutingRuleResponse_updateId = &sUpdateLinkRoutingRuleResponse_updateId
-
-var UpdateRequesterGatewayRequest = &sUpdateRequesterGatewayRequest
-var UpdateRequesterGatewayRequest_clientToken = &sUpdateRequesterGatewayRequest_clientToken
-var UpdateRequesterGatewayRequest_gatewayId = &sUpdateRequesterGatewayRequest_gatewayId
-var UpdateRequesterGatewayRequest_description = &sUpdateRequesterGatewayRequest_description
-
-var UpdateRequesterGatewayResponse = &sUpdateRequesterGatewayResponse
-var UpdateRequesterGatewayResponse_gatewayId = &sUpdateRequesterGatewayResponse_gatewayId
-var UpdateRequesterGatewayResponse_status = &sUpdateRequesterGatewayResponse_status
-
-var UpdateResponderGatewayRequest = &sUpdateResponderGatewayRequest
-var UpdateResponderGatewayRequest_domainName = &sUpdateResponderGatewayRequest_domainName
-var UpdateResponderGatewayRequest_port = &sUpdateResponderGatewayRequest_port
-var UpdateResponderGatewayRequest_protocol = &sUpdateResponderGatewayRequest_protocol
-var UpdateResponderGatewayRequest_listenerConfig = &sUpdateResponderGatewayRequest_listenerConfig
-var UpdateResponderGatewayRequest_trustStoreConfiguration = &sUpdateResponderGatewayRequest_trustStoreConfiguration
-var UpdateResponderGatewayRequest_managedEndpointConfiguration = &sUpdateResponderGatewayRequest_managedEndpointConfiguration
-var UpdateResponderGatewayRequest_clientToken = &sUpdateResponderGatewayRequest_clientToken
-var UpdateResponderGatewayRequest_gatewayId = &sUpdateResponderGatewayRequest_gatewayId
-var UpdateResponderGatewayRequest_description = &sUpdateResponderGatewayRequest_description
-var UpdateResponderGatewayRequest_clientRoutingPolicy = &sUpdateResponderGatewayRequest_clientRoutingPolicy
-
-var UpdateResponderGatewayResponse = &sUpdateResponderGatewayResponse
-var UpdateResponderGatewayResponse_gatewayId = &sUpdateResponderGatewayResponse_gatewayId
-var UpdateResponderGatewayResponse_status = &sUpdateResponderGatewayResponse_status
-var UpdateResponderGatewayResponse_clientRoutingPolicy = &sUpdateResponderGatewayResponse_clientRoutingPolicy
-var UpdateResponderGatewayResponse_updateId = &sUpdateResponderGatewayResponse_updateId
-
-var RTBFabric = &smithy.ServiceSchema{Schema: &s_RTBFabric, Version: "2023-05-15"}
+var sEYFH = s(&iEYFH, nil, &t1, kO, &eEYFH)
+var sq6mA = s(&iq6mA, nil, &t2, kO, &eq6mA)
+var saeMV = s(&iaeMV, nil, &t3, kO, &eaeMV)
+var sB0Y0 = s(&iB0Y0, nil, &t4, kO, &eB0Y0)
+var s35QW = s(&i35QW, nil, &t5, kO, &e35QW)
+var sP2O8 = s(&iP2O8, nil, &t6, kO, &eP2O8)
+var sUuDG = s(&iUuDG, nil, &t7, kO, &eUuDG)
+var s2xSR = s(&i2xSR, nil, &t8, kO, &e2xSR)
+var swAIy = s(&iwAIy, nil, &t9, kO, &ewAIy)
+var sVsjG = s(&iVsjG, nil, &t10, kO, &eVsjG)
+var semIT = s(&iemIT, nil, &t11, kO, &eemIT)
+var sRef3 = s(&iRef3, nil, &t12, kO, &eRef3)
+var syekL = s(&iyekL, nil, &t13, kO, &eyekL)
+var s3qxk = s(&i3qxk, nil, &t14, kO, &e3qxk)
+var s0aEj = s(&i0aEj, nil, &t15, kO, &e0aEj)
+var sHihY = s(&iHihY, nil, &t16, kO, &eHihY)
+var sFbmm = s(&iFbmm, nil, &t17, kO, &eFbmm)
+var sLsk4 = s(&iLsk4, nil, &t18, kO, &eLsk4)
+var sOaVz = s(&iOaVz, nil, &t19, kO, &eOaVz)
+var sypyH = s(&iypyH, nil, &t20, kO, &eypyH)
+var sFJaQ = s(&iFJaQ, nil, &t21, kO, &eFJaQ)
+var s1OZE = s(&i1OZE, nil, &t22, kO, &e1OZE)
+var sUxXE = s(&iUxXE, nil, &t23, kO, &eUxXE)
+var srlRl = s(&irlRl, nil, &t24, kO, &erlRl)
+var sAmQr = s(&iAmQr, nil, &t25, kO, &eAmQr)
+var sNHam = s(&iNHam, nil, &t26, kO, &eNHam)
+var sUsYv = s(&iUsYv, nil, &t27, kO, &eUsYv)
+var skzQt = s(&ikzQt, nil, &t28, kO, &ekzQt)
+var sfICc = s(&ifICc, nil, &t29, kO, &efICc)
+var sa7fd = s(&ia7fd, nil, &t30, kO, &ea7fd)
+var sLSJ9 = s(&iLSJ9, nil, &t31, kO, &eLSJ9)
+var s948V = s(&i948V, nil, &t32, kO, &e948V)
+var sM9Sf = s(&iM9Sf, nil, &t33, kO, &eM9Sf)
+var syxKQ = s(&iyxKQ, nil, &t34, kO, &eyxKQ)
+var sUbAX = s(&iUbAX, nil, &t35, kO, &eUbAX)
+var s9wVO = s(&i9wVO, nil, &t36, kO, &e9wVO)
+var sTF9d = s(&iTF9d, nil, &t37, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t38, kO, &edZFM)
+var sEDoQ = s(&iEDoQ, nil, &t39, kO, &eEDoQ)
+var sYWZp = s(&iYWZp, nil, &t40, kO, &eYWZp)
+var sEgJm = s(&iEgJm, nil, &t41, kO, &eEgJm)
+var svKPr = s(&ivKPr, nil, &t42, kO, &evKPr)
+var sqvX6 = s(&iqvX6, nil, &t43, kO, &eqvX6)
+var saUlk = s(&iaUlk, nil, nil, kV, &eaUlk)
+var srhKV = s(&irhKV, &mrhKV, &t44, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sjgku = s(&ijgku, nil, nil, ks, &ejgku)
+var swjkT = s(&iwjkT, &mwjkT, nil, kU, &ewjkT)
+var sze4D = f("noBid", &iE2O7, &mE2O7, nil, kT, &eze4D)
+var sXoT7 = f("headerTag", &ieXSR, &meXSR, nil, kT, &eXoT7)
+var sgCyk = s(&igCyk, nil, nil, kf, &egCyk)
+var sMbtW = s(&iMbtW, nil, nil, ks, &eMbtW)
+var sOqWx = s(&iOqWx, &mOqWx, nil, kL, &eOqWx)
+var saq4B = f("member", &iMbtW, nil, nil, ks, &eaq4B)
+var soaBW = s(&ioaBW, &moaBW, nil, kT, &eoaBW)
+var swChF = f("autoScalingGroupNames", &iOqWx, &mOqWx, nil, kL, &ewChF)
+var szSrw = f("roleArn", &pString, nil, nil, ks, &ezSrw)
+var s6DRr = f("healthCheckConfig", &iKsI5, &mKsI5, nil, kT, &e6DRr)
+var syJKj = s(&iyJKj, &myJKj, nil, kT, &eyJKj)
+var sULS1 = f("moduleId", &iyvdz, nil, nil, ks, &eULS1)
+var sRfPZ = f("moduleArn", &ihnJO, nil, nil, ks, &eRfPZ)
+var scMUQ = f("moduleName", &i1YDI, nil, nil, ks, &ecMUQ)
+var sXoqC = f("subscriptionType", &iYUkC, &mYUkC, nil, ke, &eXoqC)
+var sfyZX = f("subscriptionStatus", &i0gBh, &m0gBh, nil, ke, &efyZX)
+var souyG = f("marketplaceProductId", &pString, nil, nil, ks, &eouyG)
+var sX6ZN = s(&iX6ZN, &mX6ZN, nil, kL, &eX6ZN)
+var soyMP = f("member", &iyJKj, &myJKj, nil, kT, &eoyMP)
+var swV2s = s(&iwV2s, &mwV2s, nil, kT, &ewV2s)
+var sSo5u = f("version", &iXthf, nil, nil, ks, &eSo5u)
+var sTjuO = f("moduleVersionArn", &i1zJi, nil, nil, ks, &eTjuO)
+var s57mH = f("status", &ijjQp, &mjjQp, nil, ke, &e57mH)
+var sUlK4 = f("createdAt", &pTimestamp, nil, nil, kt, &eUlK4)
+var sJqjK = s(&iJqjK, &mJqjK, nil, kL, &eJqjK)
+var s5d2p = f("member", &iwV2s, &mwV2s, nil, kT, &e5d2p)
+var sL8oM = s(&iL8oM, nil, nil, ks, &eL8oM)
+var s1bLT = s(&i1bLT, &m1bLT, nil, kL, &e1bLT)
+var sJZnz = f("member", &iL8oM, nil, nil, ks, &eJZnz)
+var sCo07 = s(&iCo07, nil, &t45, ks, &eCo07)
+var sW4Z7 = s(&iW4Z7, &mW4Z7, nil, ke, &eW4Z7)
+var sIbxC = f("PENDING_ASSOCIATION", &pUnit, nil, nil, kT, &eIbxC)
+var syymS = f("ASSOCIATED", &pUnit, nil, nil, kT, &eyymS)
+var sOfE6 = f("PENDING_DISASSOCIATION", &pUnit, nil, nil, kT, &eOfE6)
+var sQOrV = f("DISASSOCIATED", &pUnit, nil, nil, kT, &eQOrV)
+var sMa7I = f("FAILED", &pUnit, nil, nil, kT, &eMa7I)
+var sbHjp = s(&ibHjp, &mbHjp, nil, kT, &ebHjp)
+var s568m = f("acmCertificateArn", &ijgku, nil, nil, ks, &e568m)
+var sJdw4 = f("status", &iW4Z7, &mW4Z7, nil, ke, &eJdw4)
+var sbOV1 = f("associatedAt", &pTimestamp, nil, nil, kt, &ebOV1)
+var sJGbF = f("updatedAt", &pTimestamp, nil, nil, kt, &eJGbF)
+var sRonz = s(&iRonz, &mRonz, nil, kL, &eRonz)
+var s4Tcl = f("member", &ibHjp, &mbHjp, nil, kT, &e4Tcl)
+var sTPUf = s(&iTPUf, &mTPUf, nil, kL, &eTPUf)
+var sRFZZ = f("member", &iCo07, nil, &t46, ks, &eRFZZ)
+var sLRKt = s(&iLRKt, &mLRKt, nil, ke, &eLRKt)
+var sqEix = f("AVAILABILITY_ZONE_AFFINITY", &pUnit, nil, nil, kT, &eqEix)
+var sX4zq = f("ANY_AVAILABILITY_ZONE", &pUnit, nil, nil, kT, &eX4zq)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var s86xS = s(&i86xS, &m86xS, nil, ke, &e86xS)
+var sR3lI = f("FILTER", &pUnit, nil, nil, kT, &eR3lI)
+var sPrl0 = f("ENRICH_REQUEST_EXT", &pUnit, nil, nil, kT, &ePrl0)
+var sfutt = f("ENRICH_REQUEST_HEADERS", &pUnit, nil, nil, kT, &efutt)
+var snsxk = f("OBSERVE", &pUnit, nil, nil, kT, &ensxk)
+var s6mdM = s(&i6mdM, &m6mdM, nil, kL, &e6mdM)
+var s8z9q = f("member", &i86xS, &m86xS, nil, ke, &e8z9q)
+var sfhCq = s(&ifhCq, nil, nil, ks, &efhCq)
+var sdJvb = s(&idJvb, nil, nil, ks, &edJvb)
+var srXRE = s(&irXRE, &mrXRE, &t47, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suaoH = s(&iuaoH, &muaoH, nil, ke, &euaoH)
+var s9gzD = f("DEFAULT", &pUnit, nil, nil, kT, &e9gzD)
+var sqDJI = f("PUBLIC_INGRESS", &pUnit, nil, nil, kT, &eqDJI)
+var s8ZBD = f("PUBLIC_EGRESS", &pUnit, nil, nil, kT, &e8ZBD)
+var sQwbL = f("EXTERNAL_INBOUND", &pUnit, nil, nil, kT, &eQwbL)
+var sNKBh = s(&iNKBh, nil, nil, ks, &eNKBh)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var sSxcX = s(&iSxcX, &mSxcX, nil, kT, &eSxcX)
+var sSDhf = f("endpointsResourceName", &izHd4, nil, nil, ks, &eSDhf)
+var sneCk = f("endpointsResourceNamespace", &i9orH, nil, nil, ks, &eneCk)
+var swxmY = f("clusterApiServerEndpointUri", &iPrAY, nil, nil, ks, &ewxmY)
+var sn8BO = f("clusterApiServerCaCertificateChain", &iCo07, nil, &t46, ks, &en8BO)
+var smD5s = f("clusterName", &iMXXJ, nil, nil, ks, &emD5s)
+var s5388 = f("roleArn", &pString, nil, nil, ks, &e5388)
+var sqfQd = s(&iqfQd, &mqfQd, nil, ke, &eqfQd)
+var slPhq = f("VPC_NOT_FOUND", &pUnit, nil, nil, kT, &elPhq)
+var sbqxd = f("EC2_SUBNET_NOT_FOUND", &pUnit, nil, nil, kT, &ebqxd)
+var s6SAt = f("EC2_SECURITY_GROUP_NOT_FOUND", &pUnit, nil, nil, kT, &e6SAt)
+var sZvtg = f("EC2_SUBNET_IP_EXHAUSTION", &pUnit, nil, nil, kT, &eZvtg)
+var sF0sM = f("IAM_ASSUME_ROLE_ACCESS_DENIED", &pUnit, nil, nil, kT, &eF0sM)
+var s7wLq = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &e7wLq)
+var sIqub = s(&iIqub, &mIqub, nil, kT, &eIqub)
+var sJqlb = f("code", &iqfQd, &mqfQd, nil, ke, &eJqlb)
+var siBbu = f("message", &pString, nil, nil, ks, &eiBbu)
+var sPe67 = f("resourceIds", &i1bLT, &m1bLT, nil, kL, &ePe67)
+var sx57A = s(&ix57A, &mx57A, nil, kL, &ex57A)
+var sW9wS = f("member", &iIqub, &mIqub, nil, kT, &eW9wS)
+var sT8gl = s(&iT8gl, &mT8gl, nil, ke, &eT8gl)
+var s428x = f("OPEN", &pUnit, nil, nil, kT, &e428x)
+var sMQDw = f("CLOSED", &pUnit, nil, nil, kT, &eMQDw)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var s5fGE = f("criteria", &iafSS, &mafSS, nil, kL, &e5fGE)
+var sLbtC = s(&iLbtC, &mLbtC, nil, kL, &eLbtC)
+var spGYh = f("member", &iq2Rq, &mq2Rq, nil, kT, &epGYh)
+var safSS = s(&iafSS, &mafSS, nil, kL, &eafSS)
+var sLqxo = f("member", &i8rgu, &m8rgu, nil, kT, &eLqxo)
+var s8rgu = s(&i8rgu, &m8rgu, nil, kT, &e8rgu)
+var slapb = f("path", &pString, nil, nil, ks, &elapb)
+var sywYk = f("values", &ioPJX, &moPJX, nil, kL, &eywYk)
+var sZShn = s(&iZShn, &mZShn, nil, ke, &eZShn)
+var shngd = f("INCLUDE", &pUnit, nil, nil, kT, &ehngd)
+var sONgv = f("EXCLUDE", &pUnit, nil, nil, kT, &eONgv)
+var s5WqO = s(&i5WqO, &m5WqO, nil, kT, &e5WqO)
+var sNSM2 = f("name", &iMowq, nil, nil, ks, &eNSM2)
+var seGgC = f("pipeline", &iANlu, &mANlu, nil, kU, &eeGgC)
+var swZRi = s(&iwZRi, &mwZRi, nil, kL, &ewZRi)
+var st0bn = f("member", &i5WqO, &m5WqO, nil, kT, &et0bn)
+var sWuvY = s(&iWuvY, &mWuvY, nil, kT, &eWuvY)
+var s89Mn = f("name", &i1YDI, nil, nil, ks, &e89Mn)
+var sqweA = f("moduleVersionArn", &i1zJi, nil, nil, ks, &eqweA)
+var sYoFf = f("selectedActions", &i8Vcx, &m8Vcx, nil, kL, &eYoFf)
+var s6Ba9 = f("failureMode", &iT8gl, &mT8gl, nil, ke, &e6Ba9)
+var spWhd = f("activationPercentage", &igCyk, nil, nil, kf, &epWhd)
+var sLT1E = f("configurationValues", &idJvb, nil, nil, ks, &eLT1E)
+var sdUr7 = s(&idUr7, &mdUr7, nil, kL, &edUr7)
+var sJ9Rz = f("member", &iWuvY, &mWuvY, nil, kT, &eJ9Rz)
+var sZkoK = s(&iZkoK, nil, nil, ks, &eZkoK)
+var ssUw8 = s(&isUw8, &msUw8, nil, kL, &esUw8)
+var s1XRY = f("member", &iZkoK, nil, nil, ks, &e1XRY)
+var sMowq = s(&iMowq, nil, nil, ks, &eMowq)
+var sPpYj = s(&iPpYj, &mPpYj, nil, kT, &ePpYj)
+var s16c8 = f("modules", &idUr7, &mdUr7, nil, kL, &e16c8)
+var sOZrj = s(&iOZrj, &mOZrj, nil, kL, &eOZrj)
+var syQGl = f("member", &iPpYj, &mPpYj, nil, kT, &eyQGl)
+var sANlu = s(&iANlu, &mANlu, nil, kU, &eANlu)
+var ssZSz = f("sequential", &ixwJ5, &mxwJ5, nil, kT, &esZSz)
+var sN9oq = f("phased", &ifjAz, &mfjAz, nil, kT, &eN9oq)
+var sILXb = s(&iILXb, nil, nil, ks, &eILXb)
+var sUiDh = s(&iUiDh, &mUiDh, nil, kL, &eUiDh)
+var sMJS7 = f("member", &iILXb, nil, nil, ks, &eMJS7)
+var s9L72 = s(&i9L72, &m9L72, nil, ke, &e9L72)
+var scOij = f("EXTERNAL", &pUnit, nil, nil, kT, &ecOij)
+var sIei6 = f("INTERNAL", &pUnit, nil, nil, kT, &eIei6)
+var seXSR = s(&ieXSR, &meXSR, nil, kT, &eeXSR)
+var sxWRq = f("name", &pString, nil, nil, ks, &exWRq)
+var sNTSV = f("value", &pString, nil, nil, ks, &eNTSV)
+var sKsI5 = s(&iKsI5, &mKsI5, nil, kT, &eKsI5)
+var sKuVC = f("port", &pInteger, nil, nil, ki, &eKuVC)
+var sn0yd = f("path", &pString, nil, nil, ks, &en0yd)
+var suT7w = f("protocol", &ifxsP, &mfxsP, nil, ke, &euT7w)
+var sjgHt = f("timeoutMs", &pInteger, nil, nil, ki, &ejgHt)
+var sxJ2m = f("intervalSeconds", &pInteger, nil, nil, ki, &exJ2m)
+var sdYFQ = f("statusCodeMatcher", &irqsd, nil, nil, ks, &edYFQ)
+var sFos0 = f("healthyThresholdCount", &pInteger, nil, nil, ki, &eFos0)
+var sJ5rk = f("unhealthyThresholdCount", &pInteger, nil, nil, ki, &eJ5rk)
+var sw1MU = s(&iw1MU, &mw1MU, &t48, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sMXXJ = s(&iMXXJ, nil, nil, ks, &eMXXJ)
+var szHd4 = s(&izHd4, nil, nil, ks, &ezHd4)
+var s9orH = s(&i9orH, nil, nil, ks, &e9orH)
+var sTG0G = s(&iTG0G, &mTG0G, nil, kT, &eTG0G)
+var spSls = f("sampling", &i6qCo, &m6qCo, nil, kT, &epSls)
+var s6qCo = s(&i6qCo, &m6qCo, nil, kT, &e6qCo)
+var shmaV = f("errorLog", &pDouble, nil, nil, kx, &ehmaV)
+var szXQR = f("filterLog", &pDouble, nil, nil, kx, &ezXQR)
+var slMhV = s(&ilMhV, &mlMhV, nil, kT, &elMhV)
+var svJp6 = f("responderErrorMasking", &iq199, &mq199, nil, kL, &evJp6)
+var sR4xt = f("customerProvidedId", &iNKBh, nil, nil, ks, &eR4xt)
+var sbpow = s(&ibpow, &mbpow, nil, kT, &ebpow)
+var sMEDi = f("logSettings", &ikhai, &mkhai, nil, kT, &eMEDi)
+var sWlNo = f("timeoutInMillis", &iOndq, nil, nil, kl, &eWlNo)
+var sJBLY = s(&iJBLY, &mJBLY, nil, ke, &eJBLY)
+var sNvH3 = f("RESPONSE", &pUnit, nil, nil, kT, &eNvH3)
+var s0PRv = f("REQUEST", &pUnit, nil, nil, kT, &e0PRv)
+var sNx8q = s(&iNx8q, &mNx8q, nil, kU, &eNx8q)
+var sk9fu = f("modules", &ijCpz, &mjCpz, nil, kL, &ek9fu)
+var sZ3Dc = f("flows", &iwZRi, &mwZRi, nil, kL, &eZ3Dc)
+var sVlGX = s(&iVlGX, nil, nil, ks, &eVlGX)
+var sKIMd = s(&iKIMd, &mKIMd, nil, kL, &eKIMd)
+var se3YQ = f("member", &ifXph, &mfXph, nil, kT, &ee3YQ)
+var skhai = s(&ikhai, &mkhai, nil, kT, &ekhai)
+var sGzWH = f("applicationLogs", &iTG0G, &mTG0G, nil, kT, &eGzWH)
+var ssBtB = s(&isBtB, &msBtB, nil, kL, &esBtB)
+var seAdt = f("member", &iqREs, &mqREs, nil, kT, &eeAdt)
+var sqREs = s(&iqREs, &mqREs, nil, kT, &eqREs)
+var sVV7r = f("ruleId", &i64TD, nil, nil, ks, &eVV7r)
+var sdy2Q = f("priority", &i9reb, nil, nil, ki, &edy2Q)
+var sk8u1 = f("conditions", &iVWnV, &mVWnV, nil, kT, &ek8u1)
+var sQc9Y = f("status", &iW48l, &mW48l, nil, ke, &eQc9Y)
+var sMU62 = f("createdAt", &pTimestamp, nil, nil, kt, &eMU62)
+var sktTp = f("updatedAt", &pTimestamp, nil, nil, kt, &ektTp)
+var sT6ZS = f("errorDetails", &ix57A, &mx57A, nil, kL, &eT6ZS)
+var sdMEP = s(&idMEP, &mdMEP, nil, ke, &edMEP)
+var s6FM3 = f("PENDING_CREATION", &pUnit, nil, nil, kT, &e6FM3)
+var sHp42 = f("PENDING_REQUEST", &pUnit, nil, nil, kT, &eHp42)
+var sGqFI = f("REQUESTED", &pUnit, nil, nil, kT, &eGqFI)
+var sEXDb = f("ACCEPTED", &pUnit, nil, nil, kT, &eEXDb)
+var sUSQF = f("ACTIVE", &pUnit, nil, nil, kT, &eUSQF)
+var sXTGv = f("REJECTED", &pUnit, nil, nil, kT, &eXTGv)
+var sxYwM = f("FAILED", &pUnit, nil, nil, kT, &exYwM)
+var sEHdn = f("PENDING_DELETION", &pUnit, nil, nil, kT, &eEHdn)
+var smegf = f("DELETED", &pUnit, nil, nil, kT, &emegf)
+var sga6R = f("PENDING_UPDATE", &pUnit, nil, nil, kT, &ega6R)
+var siEYJ = f("PENDING_ISOLATION", &pUnit, nil, nil, kT, &eiEYJ)
+var syGpb = f("ISOLATED", &pUnit, nil, nil, kT, &eyGpb)
+var s5mEW = f("PENDING_RESTORATION", &pUnit, nil, nil, kT, &e5mEW)
+var sZvBy = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eZvBy)
+var sXU9d = f("DELETE_FAILED", &pUnit, nil, nil, kT, &eXU9d)
+var sTrEZ = s(&iTrEZ, &mTrEZ, nil, kT, &eTrEZ)
+var sgcyL = f("linkId", &iVlGX, nil, nil, ks, &egcyL)
+var sOndq = s(&iOndq, nil, nil, kl, &eOndq)
+var sVohs = s(&iVohs, &mVohs, nil, kT, &eVohs)
+var sTfKB = f("protocols", &izNo6, &mzNo6, nil, kL, &eTfKB)
+var sfXph = s(&ifXph, &mfXph, nil, kT, &efXph)
+var smnKt = f("gatewayId", &iILXb, nil, nil, ks, &emnKt)
+var sgj8E = f("peerGatewayId", &iILXb, nil, nil, ks, &egj8E)
+var sZtdE = f("status", &idMEP, &mdMEP, nil, ke, &eZtdE)
+var sACuk = f("createdAt", &pTimestamp, nil, nil, kt, &eACuk)
+var sOM95 = f("updatedAt", &pTimestamp, nil, nil, kt, &eOM95)
+var srrjN = f("direction", &iJBLY, &mJBLY, nil, ke, &errjN)
+var sRpC8 = f("flowModules", &ijCpz, &mjCpz, nil, kL, &eRpC8)
+var s4OA6 = f("pendingFlowModules", &ijCpz, &mjCpz, nil, kL, &e4OA6)
+var sAzLX = f("attributes", &ilMhV, &mlMhV, nil, kT, &eAzLX)
+var s7TOK = f("logSettings", &ikhai, &mkhai, nil, kT, &e7TOK)
+var sQGM2 = f("connectivityType", &iuaoH, &muaoH, nil, ke, &eQGM2)
+var sDRLK = f("errorDetails", &ix57A, &mx57A, nil, kL, &eDRLK)
+var s8nmY = f("linkId", &iVlGX, nil, nil, ks, &e8nmY)
+var sCF0y = f("tags", &iKRKN, &mKRKN, nil, kM, &eCF0y)
+var sq7aE = f("publicEndpoint", &imidu, nil, nil, ks, &eq7aE)
+var sSweE = s(&iSweE, nil, nil, ks, &eSweE)
+var sWEZd = s(&iWEZd, &mWEZd, nil, kU, &eWEZd)
+var sb4Ci = f("autoScalingGroups", &ioaBW, &moaBW, nil, kT, &eb4Ci)
+var sirnP = f("eksEndpoints", &iSxcX, &mSxcX, nil, kT, &eirnP)
+var shnJO = s(&ihnJO, nil, nil, ks, &ehnJO)
+var snbKS = s(&inbKS, &mnbKS, nil, kT, &enbKS)
+var s6z8f = f("version", &io6Dg, nil, nil, ks, &e6z8f)
+var shFVi = f("name", &iZkoK, nil, nil, ks, &ehFVi)
+var sBE0G = f("dependsOn", &isUw8, &msUw8, nil, kL, &eBE0G)
+var sT2lX = f("moduleParameters", &idzVK, &mdzVK, nil, kU, &eT2lX)
+var sjCpz = s(&ijCpz, &mjCpz, nil, kL, &ejCpz)
+var sUYrW = f("member", &inbKS, &mnbKS, nil, kT, &eUYrW)
+var s77DJ = s(&i77DJ, nil, nil, ks, &e77DJ)
+var syvdz = s(&iyvdz, nil, nil, ks, &eyvdz)
+var s1YDI = s(&i1YDI, nil, nil, ks, &e1YDI)
+var sdzVK = s(&idzVK, &mdzVK, nil, kU, &edzVK)
+var sK8Kn = f("noBid", &iW9W7, &mW9W7, nil, kT, &eK8Kn)
+var svnVM = f("openRtbAttribute", &i1Ej6, &m1Ej6, nil, kT, &evnVM)
+var sb67J = f("rateLimiter", &iziMr, &mziMr, nil, kT, &eb67J)
+var sbkdY = s(&ibkdY, &mbkdY, nil, ke, &ebkdY)
+var sLevM = f("READ_REQUEST_BODY", &pUnit, nil, nil, kT, &eLevM)
+var sHXrn = f("READ_REQUEST_HEADERS", &pUnit, nil, nil, kT, &eHXrn)
+var snJvj = f("MUTATE_REQUEST_BODY", &pUnit, nil, nil, kT, &enJvj)
+var sMXzP = f("ENRICH_REQUEST_HEADERS", &pUnit, nil, nil, kT, &eMXzP)
+var saxBk = f("ENRICH_REQUEST_EXT", &pUnit, nil, nil, kT, &eaxBk)
+var sAqFV = f("FILTER", &pUnit, nil, nil, kT, &eAqFV)
+var sCeKy = s(&iCeKy, &mCeKy, nil, kL, &eCeKy)
+var s7RRh = f("member", &ibkdY, &mbkdY, nil, ke, &e7RRh)
+var s1zJi = s(&i1zJi, nil, nil, ks, &e1zJi)
+var sjjQp = s(&ijjQp, &mjjQp, nil, ke, &ejjQp)
+var sKGnp = f("CREATING", &pUnit, nil, nil, kT, &eKGnp)
+var sZ71O = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eZ71O)
+var s0gvm = f("ACTIVE", &pUnit, nil, nil, kT, &e0gvm)
+var slJIj = f("DEPRECATED", &pUnit, nil, nil, kT, &elJIj)
+var sE2O7 = s(&iE2O7, &mE2O7, nil, kT, &eE2O7)
+var sY9jG = f("noBidReasonCode", &pInteger, nil, nil, ki, &eY9jG)
+var sW9W7 = s(&iW9W7, &mW9W7, nil, kT, &eW9W7)
+var sVVf4 = f("reason", &pString, nil, nil, ks, &eVVf4)
+var sgj7u = f("reasonCode", &pInteger, nil, nil, ki, &egj7u)
+var sKVXn = f("passThroughPercentage", &pFloat, nil, nil, kf, &eKVXn)
+var s1Ej6 = s(&i1Ej6, &m1Ej6, nil, kT, &e1Ej6)
+var saVeE = f("filterType", &iZShn, &mZShn, nil, ke, &eaVeE)
+var su4HO = f("filterConfiguration", &iLbtC, &mLbtC, nil, kL, &eu4HO)
+var sA1xe = f("action", &iwjkT, &mwjkT, nil, kU, &eA1xe)
+var sAJEF = f("holdbackPercentage", &pFloat, nil, nil, kf, &eAJEF)
+var sfjAz = s(&ifjAz, &mfjAz, nil, kT, &efjAz)
+var sMdCQ = f("phases", &iOZrj, &mOZrj, nil, kL, &eMdCQ)
+var sfxsP = s(&ifxsP, &mfxsP, nil, ke, &efxsP)
+var swHFX = f("HTTP", &pUnit, nil, nil, kT, &ewHFX)
+var s7a3i = f("HTTPS", &pUnit, nil, nil, kT, &e7a3i)
+var szNo6 = s(&izNo6, &mzNo6, nil, kL, &ezNo6)
+var smUiU = f("member", &ifxsP, &mfxsP, nil, ke, &emUiU)
+var sXvfv = s(&iXvfv, &mXvfv, nil, kT, &eXvfv)
+var sZKKD = f("key", &pString, nil, nil, ks, &eZKKD)
+var sIkk3 = f("value", &pString, nil, nil, ks, &eIkk3)
+var sziMr = s(&iziMr, &mziMr, nil, kT, &eziMr)
+var s4jCO = f("tps", &pFloat, nil, nil, kf, &e4jCO)
+var siX0n = s(&iiX0n, nil, nil, ks, &eiX0n)
+var sqG9H = s(&iqG9H, &mqG9H, nil, ke, &eqG9H)
+var syBti = f("PENDING_CREATION", &pUnit, nil, nil, kT, &eyBti)
+var sjov1 = f("ACTIVE", &pUnit, nil, nil, kT, &ejov1)
+var sP9Qm = f("PENDING_DELETION", &pUnit, nil, nil, kT, &eP9Qm)
+var sUcy2 = f("DELETED", &pUnit, nil, nil, kT, &eUcy2)
+var s8oyZ = f("ERROR", &pUnit, nil, nil, kT, &e8oyZ)
+var svYWq = f("PENDING_UPDATE", &pUnit, nil, nil, kT, &evYWq)
+var sS3aV = f("ISOLATED", &pUnit, nil, nil, kT, &eS3aV)
+var s43Hf = f("PENDING_ISOLATION", &pUnit, nil, nil, kT, &e43Hf)
+var sUEzk = f("PENDING_RESTORATION", &pUnit, nil, nil, kT, &eUEzk)
+var sNWXs = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eNWXs)
+var s1ruI = f("DELETE_FAILED", &pUnit, nil, nil, kT, &e1ruI)
+var svunP = s(&ivunP, &mvunP, &t49, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sq199 = s(&iq199, &mq199, nil, kL, &eq199)
+var sBzfz = f("member", &iBUwl, &mBUwl, nil, kT, &eBzfz)
+var syg8E = s(&iyg8E, &myg8E, nil, ke, &eyg8E)
+var snvxm = f("NO_BID", &pUnit, nil, nil, kT, &envxm)
+var seINU = f("PASSTHROUGH", &pUnit, nil, nil, kT, &eeINU)
+var sBUwl = s(&iBUwl, &mBUwl, nil, kT, &eBUwl)
+var sWs8D = f("httpCode", &pString, nil, nil, ks, &eWs8D)
+var sA62a = f("action", &iyg8E, &myg8E, nil, ke, &eA62a)
+var sdpBu = f("loggingTypes", &i1gAb, &m1gAb, nil, kL, &edpBu)
+var sHZos = f("responseLoggingPercentage", &pFloat, nil, nil, kf, &eHZos)
+var spLhz = s(&ipLhz, &mpLhz, nil, ke, &epLhz)
+var somrJ = f("NONE", &pUnit, nil, nil, kT, &eomrJ)
+var sBoFO = f("METRIC", &pUnit, nil, nil, kT, &eBoFO)
+var sn6ET = f("RESPONSE", &pUnit, nil, nil, kT, &en6ET)
+var s1gAb = s(&i1gAb, &m1gAb, nil, kL, &e1gAb)
+var sVTNd = f("member", &ipLhz, &mpLhz, nil, ke, &eVTNd)
+var scF0W = s(&icF0W, &mcF0W, nil, kT, &ecF0W)
+var sRZM6 = f("description", &pString, nil, nil, ks, &eRZM6)
+var sTuhW = f("clientRoutingPolicy", &iLRKt, &mLRKt, nil, ke, &eTuhW)
+var s1Vnu = f("domainName", &ivlIr, nil, nil, ks, &e1Vnu)
+var sJ6E7 = f("port", &pInteger, nil, nil, ki, &eJ6E7)
+var s8X77 = f("protocol", &ifxsP, &mfxsP, nil, ke, &e8X77)
+var sfzgY = f("listenerConfig", &iVohs, &mVohs, nil, kT, &efzgY)
+var sHyiY = f("trustStoreConfiguration", &i70G9, &m70G9, nil, kT, &eHyiY)
+var sW4G8 = f("managedEndpointConfiguration", &iWEZd, &mWEZd, nil, kU, &eW4G8)
+var siRcU = s(&iiRcU, &miRcU, nil, ke, &eiRcU)
+var srzpT = f("PENDING_CREATION", &pUnit, nil, nil, kT, &erzpT)
+var sATVl = f("ACTIVE", &pUnit, nil, nil, kT, &eATVl)
+var sv3lk = f("PENDING_DELETION", &pUnit, nil, nil, kT, &ev3lk)
+var sSqwB = f("DELETED", &pUnit, nil, nil, kT, &eSqwB)
+var sk6cU = f("ERROR", &pUnit, nil, nil, kT, &ek6cU)
+var sBzoO = f("PENDING_UPDATE", &pUnit, nil, nil, kT, &eBzoO)
+var sIrf2 = f("ISOLATED", &pUnit, nil, nil, kT, &eIrf2)
+var sj1wn = f("PENDING_ISOLATION", &pUnit, nil, nil, kT, &ej1wn)
+var sc4QZ = f("PENDING_RESTORATION", &pUnit, nil, nil, kT, &ec4QZ)
+var sJhZI = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eJhZI)
+var sjT4w = f("DELETE_FAILED", &pUnit, nil, nil, kT, &ejT4w)
+var sdeY0 = s(&ideY0, &mdeY0, nil, kT, &edeY0)
+var sZJkt = f("priority", &i9reb, nil, nil, ki, &eZJkt)
+var sKQPG = f("conditions", &iVWnV, &mVWnV, nil, kT, &eKQPG)
+var sG63b = s(&iG63b, &mG63b, nil, kT, &eG63b)
+var sBtL4 = f("linkId", &iVlGX, nil, nil, ks, &eBtL4)
+var sV968 = f("ruleId", &i64TD, nil, nil, ks, &eV968)
+var sSc2X = s(&iSc2X, nil, nil, ks, &eSc2X)
+var sVWnV = s(&iVWnV, &mVWnV, nil, kT, &eVWnV)
+var sdkPZ = f("hostHeader", &pString, nil, nil, ks, &edkPZ)
+var ssJFw = f("hostHeaderWildcard", &pString, nil, nil, ks, &esJFw)
+var sCXH3 = f("pathPrefix", &pString, nil, nil, ks, &eCXH3)
+var sR0xx = f("pathExact", &pString, nil, nil, ks, &eR0xx)
+var sR7iq = f("queryStringEquals", &iXvfv, &mXvfv, nil, kT, &eR7iq)
+var snMcQ = f("queryStringExists", &pString, nil, nil, ks, &enMcQ)
+var s64TD = s(&i64TD, nil, nil, ks, &e64TD)
+var s9reb = s(&i9reb, nil, nil, ki, &e9reb)
+var sW48l = s(&iW48l, &mW48l, nil, ke, &eW48l)
+var svUrj = f("CREATION_IN_PROGRESS", &pUnit, nil, nil, kT, &evUrj)
+var sh5WS = f("ACTIVE", &pUnit, nil, nil, kT, &eh5WS)
+var s5wen = f("UPDATE_IN_PROGRESS", &pUnit, nil, nil, kT, &e5wen)
+var syuZ7 = f("DELETION_IN_PROGRESS", &pUnit, nil, nil, kT, &eyuZ7)
+var sL8d6 = f("DELETED", &pUnit, nil, nil, kT, &eL8d6)
+var sbIHF = f("FAILED", &pUnit, nil, nil, kT, &ebIHF)
+var swHOo = f("CREATE_FAILED", &pUnit, nil, nil, kT, &ewHOo)
+var s2iRo = f("DELETE_FAILED", &pUnit, nil, nil, kT, &e2iRo)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sUtfC = s(&iUtfC, &mUtfC, nil, kL, &eUtfC)
+var sLJFp = f("member", &iGTa8, nil, nil, ks, &eLJFp)
+var s8Vcx = s(&i8Vcx, &m8Vcx, nil, kL, &e8Vcx)
+var sPAKX = f("member", &i86xS, &m86xS, nil, ke, &ePAKX)
+var sXthf = s(&iXthf, nil, nil, ks, &eXthf)
+var sxwJ5 = s(&ixwJ5, &mxwJ5, nil, kT, &exwJ5)
+var sMgoV = f("modules", &idUr7, &mdUr7, nil, kL, &eMgoV)
+var s0a0b = s(&i0a0b, &m0a0b, &t50, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var srqsd = s(&irqsd, nil, nil, ks, &erqsd)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sbXvG = s(&ibXvG, &mbXvG, nil, kL, &ebXvG)
+var sxg2m = f("member", &ipeDF, nil, nil, ks, &exg2m)
+var s0gBh = s(&i0gBh, &m0gBh, nil, ke, &e0gBh)
+var sZD3L = f("ACTIVE", &pUnit, nil, nil, kT, &eZD3L)
+var sV1QY = f("EXPIRED", &pUnit, nil, nil, kT, &eV1QY)
+var sYUkC = s(&iYUkC, &mYUkC, nil, ke, &eYUkC)
+var sMemW = f("MARKETPLACE", &pUnit, nil, nil, kT, &eMemW)
+var sV6wU = f("PRIVATE", &pUnit, nil, nil, kT, &eV6wU)
+var sJZYo = f("AWS_BUILT_IN", &pUnit, nil, nil, kT, &eJZYo)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var sKRKN = s(&iKRKN, &mKRKN, nil, kM, &eKRKN)
+var sH8Qe = f("key", &inU9A, nil, nil, ks, &eH8Qe)
+var sr0GT = f("value", &iH8rv, nil, nil, ks, &er0GT)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t51, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s70G9 = s(&i70G9, &m70G9, nil, kT, &e70G9)
+var sEdZw = f("certificateAuthorityCertificates", &iTPUf, &mTPUf, nil, kL, &eEdZw)
+var s97xP = s(&i97xP, &m97xP, nil, kT, &e97xP)
+var swOP4 = f("updateId", &irzQa, nil, nil, ks, &ewOP4)
+var seUFL = f("type", &iIfkW, &mIfkW, nil, ke, &eeUFL)
+var sQlhF = f("status", &iESWe, &mESWe, nil, ke, &eQlhF)
+var sz6ys = f("target", &iuy0r, &muy0r, nil, kU, &ez6ys)
+var sEfl3 = f("createdAt", &pTimestamp, nil, nil, kt, &eEfl3)
+var s9KpH = f("parameters", &iP4oK, &mP4oK, nil, kU, &e9KpH)
+var sUZjw = f("errorDetails", &ix57A, &mx57A, nil, kL, &eUZjw)
+var srzQa = s(&irzQa, nil, nil, ks, &erzQa)
+var sP4oK = s(&iP4oK, &mP4oK, nil, kU, &eP4oK)
+var s454r = f("responderGatewayConfig", &icF0W, &mcF0W, nil, kT, &e454r)
+var sXWNO = f("linkConfig", &ibpow, &mbpow, nil, kT, &eXWNO)
+var sqwSH = f("linkFlow", &iNx8q, &mNx8q, nil, kU, &eqwSH)
+var sukSy = f("routingRule", &ideY0, &mdeY0, nil, kT, &eukSy)
+var sESWe = s(&iESWe, &mESWe, nil, ke, &eESWe)
+var sGIzm = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eGIzm)
+var snZYw = f("SUCCESSFUL", &pUnit, nil, nil, kT, &enZYw)
+var sI4dT = f("FAILED", &pUnit, nil, nil, kT, &eI4dT)
+var sMxKP = s(&iMxKP, &mMxKP, nil, kT, &eMxKP)
+var ssAEI = f("updateId", &irzQa, nil, nil, ks, &esAEI)
+var sVr0U = f("type", &iIfkW, &mIfkW, nil, ke, &eVr0U)
+var sVMPB = f("status", &iESWe, &mESWe, nil, ke, &eVMPB)
+var sGq7P = f("createdAt", &pTimestamp, nil, nil, kt, &eGq7P)
+var sxNaY = s(&ixNaY, &mxNaY, nil, kL, &exNaY)
+var sDoDY = f("member", &iMxKP, &mMxKP, nil, kT, &eDoDY)
+var suy0r = s(&iuy0r, &muy0r, nil, kU, &euy0r)
+var seuQ7 = f("gateway", &pUnit, nil, nil, kT, &eeuQ7)
+var s6ixq = f("link", &iTrEZ, &mTrEZ, nil, kT, &e6ixq)
+var srj9l = f("routingRule", &iG63b, &mG63b, nil, kT, &erj9l)
+var sIfkW = s(&iIfkW, &mIfkW, nil, ke, &eIfkW)
+var smnZn = f("GATEWAY_CONFIG_UPDATE", &pUnit, nil, nil, kT, &emnZn)
+var scghj = f("LINK_CONFIG_UPDATE", &pUnit, nil, nil, kT, &ecghj)
+var sMQQV = f("LINK_FLOW_UPDATE", &pUnit, nil, nil, kT, &eMQQV)
+var sFgZ1 = f("ROUTING_RULE_UPDATE", &pUnit, nil, nil, kT, &eFgZ1)
+var sPrAY = s(&iPrAY, nil, nil, ks, &ePrAY)
+var smidu = s(&imidu, nil, nil, ks, &emidu)
+var sOfYK = s(&iOfYK, &mOfYK, &t52, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var soPJX = s(&ioPJX, &moPJX, nil, kL, &eoPJX)
+var syWij = f("member", &pString, nil, nil, ks, &eyWij)
+var so6Dg = s(&io6Dg, nil, nil, ks, &eo6Dg)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var sCwmL = s(&iCwmL, &mCwmL, nil, kT, &eCwmL)
+var sh5p8 = f("gatewayId", &iILXb, nil, &t53, ks, &eh5p8)
+var s65IA = f("linkId", &iVlGX, nil, &t53, ks, &e65IA)
+var sFQck = f("attributes", &ilMhV, &mlMhV, nil, kT, &eFQck)
+var svNQ2 = f("logSettings", &ikhai, &mkhai, nil, kT, &evNQ2)
+var syVPI = f("timeoutInMillis", &iOndq, nil, nil, kl, &eyVPI)
+var sLpRn = s(&iLpRn, &mLpRn, nil, kT, &eLpRn)
+var sLQHo = f("gatewayId", &iILXb, nil, nil, ks, &eLQHo)
+var sjy4K = f("peerGatewayId", &iILXb, nil, nil, ks, &ejy4K)
+var sCZQj = f("status", &idMEP, &mdMEP, nil, ke, &eCZQj)
+var sZspj = f("createdAt", &pTimestamp, nil, nil, kt, &eZspj)
+var sdklF = f("updatedAt", &pTimestamp, nil, nil, kt, &edklF)
+var sMOVM = f("direction", &iJBLY, &mJBLY, nil, ke, &eMOVM)
+var sHyJ7 = f("flowModules", &ijCpz, &mjCpz, nil, kL, &eHyJ7)
+var somBd = f("pendingFlowModules", &ijCpz, &mjCpz, nil, kL, &eomBd)
+var sTrW9 = f("attributes", &ilMhV, &mlMhV, nil, kT, &eTrW9)
+var skoIT = f("logSettings", &ikhai, &mkhai, nil, kT, &ekoIT)
+var si5ez = f("connectivityType", &iuaoH, &muaoH, nil, ke, &ei5ez)
+var s3vqx = f("errorDetails", &ix57A, &mx57A, nil, kL, &e3vqx)
+var syN5G = f("linkId", &iVlGX, nil, nil, ks, &eyN5G)
+var speiu = s(&ipeiu, &mpeiu, nil, kT, &epeiu)
+var sxHlx = f("gatewayId", &iILXb, nil, &t53, ks, &exHlx)
+var srTBm = f("acmCertificateArn", &ijgku, nil, nil, ks, &erTBm)
+var s5rYS = f("clientToken", &pString, nil, nil, ks, &e5rYS)
+var sswg6 = s(&iswg6, &mswg6, nil, kT, &eswg6)
+var sQLz2 = f("gatewayId", &iILXb, nil, nil, ks, &eQLz2)
+var s3Uuu = f("acmCertificateArn", &ijgku, nil, nil, ks, &e3Uuu)
+var sJ0Zl = f("status", &iW4Z7, &mW4Z7, nil, ke, &eJ0Zl)
+var suxZA = s(&iuxZA, &muxZA, nil, kT, &euxZA)
+var sglAk = f("clientToken", &pString, nil, nil, ks, &eglAk)
+var sRApc = f("gatewayId", &iILXb, nil, &t53, ks, &eRApc)
+var svGWe = f("attributes", &ilMhV, &mlMhV, nil, kT, &evGWe)
+var s5Zum = f("logSettings", &ikhai, &mkhai, nil, kT, &e5Zum)
+var sCfyH = f("tags", &iKRKN, &mKRKN, nil, kM, &eCfyH)
+var snEeS = s(&inEeS, &mnEeS, nil, kT, &enEeS)
+var sLTMM = f("gatewayId", &iILXb, nil, nil, ks, &eLTMM)
+var sXcft = f("linkId", &iVlGX, nil, nil, ks, &eXcft)
+var sBWAx = f("status", &idMEP, &mdMEP, nil, ke, &eBWAx)
+var s59sq = f("domainName", &ivlIr, nil, nil, ks, &e59sq)
+var siIZo = s(&iiIZo, &miIZo, nil, kT, &eiIZo)
+var sM2b0 = f("gatewayId", &iILXb, nil, &t53, ks, &eM2b0)
+var siYvE = f("peerGatewayId", &iILXb, nil, nil, ks, &eiYvE)
+var sJMk5 = f("attributes", &ilMhV, &mlMhV, nil, kT, &eJMk5)
+var sKnT3 = f("httpResponderAllowed", &pBoolean, nil, nil, kz, &eKnT3)
+var sTjht = f("tags", &iKRKN, &mKRKN, nil, kM, &eTjht)
+var s6Dvg = f("logSettings", &ikhai, &mkhai, nil, kT, &e6Dvg)
+var soxTo = f("timeoutInMillis", &iOndq, nil, nil, kl, &eoxTo)
+var sTTUb = s(&iTTUb, &mTTUb, nil, kT, &eTTUb)
+var sxOgs = f("gatewayId", &iILXb, nil, nil, ks, &exOgs)
+var sYc4j = f("peerGatewayId", &iILXb, nil, nil, ks, &eYc4j)
+var s7iau = f("status", &idMEP, &mdMEP, nil, ke, &e7iau)
+var sBTfn = f("createdAt", &pTimestamp, nil, nil, kt, &eBTfn)
+var szypL = f("updatedAt", &pTimestamp, nil, nil, kt, &ezypL)
+var sVQ4L = f("direction", &iJBLY, &mJBLY, nil, ke, &eVQ4L)
+var saz8F = f("flowModules", &ijCpz, &mjCpz, nil, kL, &eaz8F)
+var shpie = f("pendingFlowModules", &ijCpz, &mjCpz, nil, kL, &ehpie)
+var sQSwN = f("attributes", &ilMhV, &mlMhV, nil, kT, &eQSwN)
+var sphFy = f("logSettings", &ikhai, &mkhai, nil, kT, &ephFy)
+var s8ulx = f("connectivityType", &iuaoH, &muaoH, nil, ke, &e8ulx)
+var sIfSM = f("errorDetails", &ix57A, &mx57A, nil, kL, &eIfSM)
+var sQeeS = f("linkId", &iVlGX, nil, nil, ks, &eQeeS)
+var sPW3K = f("customerProvidedId", &pString, nil, nil, ks, &ePW3K)
+var s79rl = s(&i79rl, &m79rl, nil, kT, &e79rl)
+var sHrZl = f("clientToken", &pString, nil, nil, ks, &eHrZl)
+var s1gOA = f("gatewayId", &iILXb, nil, &t53, ks, &e1gOA)
+var sh4vS = f("linkId", &iVlGX, nil, &t53, ks, &eh4vS)
+var szA0u = f("priority", &i9reb, nil, nil, ki, &ezA0u)
+var sqggr = f("conditions", &iVWnV, &mVWnV, nil, kT, &eqggr)
+var s6dnK = f("tags", &iKRKN, &mKRKN, nil, kM, &e6dnK)
+var sCtz4 = s(&iCtz4, &mCtz4, nil, kT, &eCtz4)
+var s0quG = f("ruleId", &i64TD, nil, nil, ks, &e0quG)
+var sc3aa = f("status", &iW48l, &mW48l, nil, ke, &ec3aa)
+var sUd4B = f("createdAt", &pTimestamp, nil, nil, kt, &eUd4B)
+var sRRTI = s(&iRRTI, &mRRTI, nil, kT, &eRRTI)
+var sqvrw = f("clientToken", &pString, nil, nil, ks, &eqvrw)
+var sOpJg = f("gatewayId", &iILXb, nil, &t53, ks, &eOpJg)
+var sWcZe = f("attributes", &ilMhV, &mlMhV, nil, kT, &eWcZe)
+var sHoTw = f("publicEndpoint", &imidu, nil, nil, ks, &eHoTw)
+var syRkI = f("logSettings", &ikhai, &mkhai, nil, kT, &eyRkI)
+var sXuA6 = f("tags", &iKRKN, &mKRKN, nil, kM, &eXuA6)
+var scfD7 = s(&icfD7, &mcfD7, nil, kT, &ecfD7)
+var sv3OE = f("gatewayId", &iILXb, nil, nil, ks, &ev3OE)
+var s0aPd = f("linkId", &iVlGX, nil, nil, ks, &e0aPd)
+var sXOFz = f("status", &idMEP, &mdMEP, nil, ke, &eXOFz)
+var sT599 = s(&iT599, &mT599, nil, kT, &eT599)
+var sIKJ4 = f("vpcId", &ibhaQ, nil, nil, ks, &eIKJ4)
+var sEbXL = f("subnetIds", &ibXvG, &mbXvG, nil, kL, &eEbXL)
+var skspB = f("securityGroupIds", &iUtfC, &mUtfC, nil, kL, &ekspB)
+var scFOw = f("clientToken", &pString, nil, nil, ks, &ecFOw)
+var sCLz8 = f("description", &pString, nil, nil, ks, &eCLz8)
+var sUgMU = f("tags", &iKRKN, &mKRKN, nil, kM, &eUgMU)
+var sx6VH = s(&ix6VH, &mx6VH, nil, kT, &ex6VH)
+var sJGZs = f("gatewayId", &iILXb, nil, nil, ks, &eJGZs)
+var sn8KF = f("domainName", &ivlIr, nil, nil, ks, &en8KF)
+var s1iii = f("status", &iqG9H, &mqG9H, nil, ke, &e1iii)
+var slIFo = s(&ilIFo, &mlIFo, nil, kT, &elIFo)
+var s3FSI = f("vpcId", &ibhaQ, nil, nil, ks, &e3FSI)
+var srLLs = f("subnetIds", &ibXvG, &mbXvG, nil, kL, &erLLs)
+var sCCRT = f("securityGroupIds", &iUtfC, &mUtfC, nil, kL, &eCCRT)
+var sU5j3 = f("domainName", &ivlIr, nil, nil, ks, &eU5j3)
+var sYHxp = f("port", &pInteger, nil, nil, ki, &eYHxp)
+var sJ4Mm = f("protocol", &ifxsP, &mfxsP, nil, ke, &eJ4Mm)
+var sh1VW = f("listenerConfig", &iVohs, &mVohs, nil, kT, &eh1VW)
+var sivV5 = f("trustStoreConfiguration", &i70G9, &m70G9, nil, kT, &eivV5)
+var sIWgg = f("managedEndpointConfiguration", &iWEZd, &mWEZd, nil, kU, &eIWgg)
+var sG7jr = f("clientToken", &pString, nil, nil, ks, &eG7jr)
+var s6pol = f("description", &pString, nil, nil, ks, &e6pol)
+var st7Ge = f("tags", &iKRKN, &mKRKN, nil, kM, &et7Ge)
+var sZ0Ti = f("gatewayType", &i9L72, &m9L72, nil, ke, &eZ0Ti)
+var s1eSJ = f("clientRoutingPolicy", &iLRKt, &mLRKt, nil, ke, &e1eSJ)
+var sgIhb = s(&igIhb, &mgIhb, nil, kT, &egIhb)
+var sJjRY = f("gatewayId", &iILXb, nil, nil, ks, &eJjRY)
+var sf8kb = f("status", &iiRcU, &miRcU, nil, ke, &ef8kb)
+var sfeIJ = f("listenerConfig", &iVohs, &mVohs, nil, kT, &efeIJ)
+var srYxt = f("externalInboundEndpoint", &ivlIr, nil, nil, ks, &erYxt)
+var sX4DJ = f("clientRoutingPolicy", &iLRKt, &mLRKt, nil, ke, &eX4DJ)
+var siPnE = s(&iiPnE, &miPnE, nil, kT, &eiPnE)
+var sVMiF = f("gatewayId", &iILXb, nil, &t53, ks, &eVMiF)
+var sj8Bu = f("linkId", &iVlGX, nil, &t53, ks, &ej8Bu)
+var sAhlf = s(&iAhlf, &mAhlf, nil, kT, &eAhlf)
+var s5boJ = f("linkId", &iVlGX, nil, nil, ks, &e5boJ)
+var sL5bM = f("status", &idMEP, &mdMEP, nil, ke, &eL5bM)
+var sXLug = s(&iXLug, &mXLug, nil, kT, &eXLug)
+var sUZcq = f("gatewayId", &iILXb, nil, &t53, ks, &eUZcq)
+var sB6pn = f("linkId", &iVlGX, nil, &t53, ks, &eB6pn)
+var sLvF5 = s(&iLvF5, &mLvF5, nil, kT, &eLvF5)
+var suchD = f("linkId", &iVlGX, nil, nil, ks, &euchD)
+var s21e0 = f("status", &idMEP, &mdMEP, nil, ke, &e21e0)
+var sUwX4 = s(&iUwX4, &mUwX4, nil, kT, &eUwX4)
+var ssrKN = f("gatewayId", &iILXb, nil, &t53, ks, &esrKN)
+var sBiEL = f("linkId", &iVlGX, nil, &t53, ks, &eBiEL)
+var sfGK5 = f("ruleId", &i64TD, nil, &t53, ks, &efGK5)
+var sTiOL = s(&iTiOL, &mTiOL, nil, kT, &eTiOL)
+var sedJw = f("ruleId", &i64TD, nil, nil, ks, &eedJw)
+var sfN5G = f("status", &iW48l, &mW48l, nil, ke, &efN5G)
+var sHPZp = s(&iHPZp, &mHPZp, nil, kT, &eHPZp)
+var szI3e = f("gatewayId", &iILXb, nil, &t53, ks, &ezI3e)
+var s7k1g = f("linkId", &iVlGX, nil, &t53, ks, &e7k1g)
+var sF4F2 = s(&iF4F2, &mF4F2, nil, kT, &eF4F2)
+var sAcOF = f("linkId", &iVlGX, nil, nil, ks, &eAcOF)
+var sLBed = f("status", &idMEP, &mdMEP, nil, ke, &eLBed)
+var seFbJ = s(&ieFbJ, &meFbJ, nil, kT, &eeFbJ)
+var stVv1 = f("gatewayId", &iILXb, nil, &t53, ks, &etVv1)
+var shPeB = s(&ihPeB, &mhPeB, nil, kT, &ehPeB)
+var stnb7 = f("gatewayId", &iILXb, nil, nil, ks, &etnb7)
+var sD46q = f("status", &iqG9H, &mqG9H, nil, ke, &eD46q)
+var s0zZh = s(&i0zZh, &m0zZh, nil, kT, &e0zZh)
+var s9Au8 = f("gatewayId", &iILXb, nil, &t53, ks, &e9Au8)
+var sEE5y = s(&iEE5y, &mEE5y, nil, kT, &eEE5y)
+var sKbab = f("gatewayId", &iILXb, nil, nil, ks, &eKbab)
+var spUmY = f("status", &iiRcU, &miRcU, nil, ke, &epUmY)
+var sCnzB = s(&iCnzB, &mCnzB, nil, kT, &eCnzB)
+var sNmPQ = f("gatewayId", &iILXb, nil, &t53, ks, &eNmPQ)
+var sjwWj = f("acmCertificateArn", &ijgku, nil, &t54, ks, &ejwWj)
+var sErnF = s(&iErnF, &mErnF, nil, kT, &eErnF)
+var sKkXO = f("gatewayId", &iILXb, nil, nil, ks, &eKkXO)
+var sK1Yf = f("acmCertificateArn", &ijgku, nil, nil, ks, &eK1Yf)
+var s44a5 = f("status", &iW4Z7, &mW4Z7, nil, ke, &e44a5)
+var sAo86 = s(&iAo86, &mAo86, nil, kT, &eAo86)
+var s5uIQ = f("moduleId", &iyvdz, nil, &t53, ks, &e5uIQ)
+var sqse5 = s(&iqse5, &mqse5, nil, kT, &eqse5)
+var s58W5 = f("moduleId", &iyvdz, nil, nil, ks, &e58W5)
+var s004I = f("moduleArn", &ihnJO, nil, nil, ks, &e004I)
+var sLnrL = f("moduleName", &i1YDI, nil, nil, ks, &eLnrL)
+var stEOz = f("description", &i77DJ, nil, nil, ks, &etEOz)
+var s0eGk = f("subscriptionType", &iYUkC, &mYUkC, nil, ke, &e0eGk)
+var szuLd = f("subscriptionStatus", &i0gBh, &m0gBh, nil, ke, &ezuLd)
+var saLok = f("marketplaceProductId", &pString, nil, nil, ks, &eaLok)
+var stPWX = f("createdAt", &pTimestamp, nil, nil, kt, &etPWX)
+var sWwRB = s(&iWwRB, &mWwRB, nil, kT, &eWwRB)
+var s7usJ = f("moduleId", &iyvdz, nil, &t53, ks, &e7usJ)
+var sCMdO = f("version", &iXthf, nil, &t53, ks, &eCMdO)
+var s2DMf = s(&i2DMf, &m2DMf, nil, kT, &e2DMf)
+var sXNBh = f("moduleId", &iyvdz, nil, nil, ks, &eXNBh)
+var sIC75 = f("version", &iXthf, nil, nil, ks, &eIC75)
+var sb1lL = f("moduleVersionArn", &i1zJi, nil, nil, ks, &eb1lL)
+var ssdiC = f("status", &ijjQp, &mjjQp, nil, ke, &esdiC)
+var s9kt4 = f("permissions", &iCeKy, &mCeKy, nil, kL, &e9kt4)
+var seQL4 = f("configurableActions", &i6mdM, &m6mdM, nil, kL, &eeQL4)
+var slLt6 = f("configurationSchema", &ifhCq, nil, nil, ks, &elLt6)
+var skG1Z = f("releaseNotes", &iiX0n, nil, nil, ks, &ekG1Z)
+var sSmUf = f("createdAt", &pTimestamp, nil, nil, kt, &eSmUf)
+var soQ5I = f("updatedAt", &pTimestamp, nil, nil, kt, &eoQ5I)
+var sQ7Kc = s(&iQ7Kc, &mQ7Kc, nil, kT, &eQ7Kc)
+var sCCtJ = f("gatewayId", &iILXb, nil, &t53, ks, &eCCtJ)
+var sPFVf = f("acmCertificateArn", &ijgku, nil, &t54, ks, &ePFVf)
+var snLiL = s(&inLiL, &mnLiL, nil, kT, &enLiL)
+var sqA7Q = f("gatewayId", &iILXb, nil, nil, ks, &eqA7Q)
+var s21nB = f("acmCertificateArn", &ijgku, nil, nil, ks, &e21nB)
+var suzvT = f("status", &iW4Z7, &mW4Z7, nil, ke, &euzvT)
+var sUEBf = f("associatedAt", &pTimestamp, nil, nil, kt, &eUEBf)
+var sIdZZ = f("updatedAt", &pTimestamp, nil, nil, kt, &eIdZZ)
+var sNIx9 = f("errorDetails", &ix57A, &mx57A, nil, kL, &eNIx9)
+var sJUvi = s(&iJUvi, &mJUvi, nil, kT, &eJUvi)
+var suX2x = f("gatewayId", &iILXb, nil, &t53, ks, &euX2x)
+var s7qvm = f("linkId", &iVlGX, nil, &t53, ks, &e7qvm)
+var sLoQy = s(&iLoQy, &mLoQy, nil, kT, &eLoQy)
+var sUnWq = f("gatewayId", &iILXb, nil, nil, ks, &eUnWq)
+var sOZ5I = f("linkId", &iVlGX, nil, nil, ks, &eOZ5I)
+var sFSFL = f("status", &idMEP, &mdMEP, nil, ke, &eFSFL)
+var sIIKc = f("domainName", &ivlIr, nil, nil, ks, &eIIKc)
+var sikAp = f("flowModules", &ijCpz, &mjCpz, nil, kL, &eikAp)
+var s2RoO = f("pendingFlowModules", &ijCpz, &mjCpz, nil, kL, &e2RoO)
+var stE8u = f("attributes", &ilMhV, &mlMhV, nil, kT, &etE8u)
+var sIEgk = f("createdAt", &pTimestamp, nil, nil, kt, &eIEgk)
+var sGBGV = f("updatedAt", &pTimestamp, nil, nil, kt, &eGBGV)
+var szRM1 = f("tags", &iKRKN, &mKRKN, nil, kM, &ezRM1)
+var syOSY = f("logSettings", &ikhai, &mkhai, nil, kT, &eyOSY)
+var soFVR = f("connectivityType", &iuaoH, &muaoH, nil, ke, &eoFVR)
+var sCauC = f("errorDetails", &ix57A, &mx57A, nil, kL, &eCauC)
+var scK4v = f("lockToken", &iSweE, nil, nil, ks, &ecK4v)
+var sWZJp = f("flows", &iwZRi, &mwZRi, nil, kL, &eWZJp)
+var s34KH = s(&i34KH, &m34KH, nil, kT, &e34KH)
+var sbTL0 = f("gatewayId", &iILXb, nil, &t53, ks, &ebTL0)
+var sUCZD = f("linkId", &iVlGX, nil, &t53, ks, &eUCZD)
+var sqrg6 = s(&iqrg6, &mqrg6, nil, kT, &eqrg6)
+var sJM5r = f("gatewayId", &iILXb, nil, nil, ks, &eJM5r)
+var stKjR = f("peerGatewayId", &iILXb, nil, nil, ks, &etKjR)
+var s9Hre = f("status", &idMEP, &mdMEP, nil, ke, &e9Hre)
+var sGkNL = f("createdAt", &pTimestamp, nil, nil, kt, &eGkNL)
+var siK2I = f("updatedAt", &pTimestamp, nil, nil, kt, &eiK2I)
+var s49oy = f("direction", &iJBLY, &mJBLY, nil, ke, &e49oy)
+var sgv6A = f("flowModules", &ijCpz, &mjCpz, nil, kL, &egv6A)
+var sq51w = f("pendingFlowModules", &ijCpz, &mjCpz, nil, kL, &eq51w)
+var sVolA = f("attributes", &ilMhV, &mlMhV, nil, kT, &eVolA)
+var sNTmW = f("logSettings", &ikhai, &mkhai, nil, kT, &eNTmW)
+var shaU6 = f("connectivityType", &iuaoH, &muaoH, nil, ke, &ehaU6)
+var snnIW = f("errorDetails", &ix57A, &mx57A, nil, kL, &ennIW)
+var sA0UX = f("linkId", &iVlGX, nil, nil, ks, &eA0UX)
+var shi50 = f("tags", &iKRKN, &mKRKN, nil, kM, &ehi50)
+var snnAT = f("httpResponderAllowed", &pBoolean, nil, nil, kz, &ennAT)
+var sJctm = f("timeoutInMillis", &iOndq, nil, nil, kl, &eJctm)
+var skHFH = f("lockToken", &iSweE, nil, nil, ks, &ekHFH)
+var s71oA = f("flows", &iwZRi, &mwZRi, nil, kL, &e71oA)
+var sEBfi = s(&iEBfi, &mEBfi, nil, kT, &eEBfi)
+var sqIQg = f("gatewayId", &iILXb, nil, &t53, ks, &eqIQg)
+var sZtw4 = f("linkId", &iVlGX, nil, &t53, ks, &eZtw4)
+var smp1a = f("ruleId", &i64TD, nil, &t53, ks, &emp1a)
+var saAsk = s(&iaAsk, &maAsk, nil, kT, &eaAsk)
+var sZPRP = f("gatewayId", &iILXb, nil, nil, ks, &eZPRP)
+var sSzqn = f("linkId", &iVlGX, nil, nil, ks, &eSzqn)
+var sFhQY = f("ruleId", &i64TD, nil, nil, ks, &eFhQY)
+var s0b4K = f("priority", &i9reb, nil, nil, ki, &e0b4K)
+var sBlCh = f("conditions", &iVWnV, &mVWnV, nil, kT, &eBlCh)
+var saRdT = f("status", &iW48l, &mW48l, nil, ke, &eaRdT)
+var sUhW6 = f("createdAt", &pTimestamp, nil, nil, kt, &eUhW6)
+var sbk1t = f("updatedAt", &pTimestamp, nil, nil, kt, &ebk1t)
+var scF5p = f("tags", &iKRKN, &mKRKN, nil, kM, &ecF5p)
+var sxsZP = f("errorDetails", &ix57A, &mx57A, nil, kL, &exsZP)
+var s7uzL = s(&i7uzL, &m7uzL, nil, kT, &e7uzL)
+var sSjOk = f("gatewayId", &iILXb, nil, &t53, ks, &eSjOk)
+var sbKdB = f("linkId", &iVlGX, nil, &t53, ks, &ebKdB)
+var s80nr = s(&i80nr, &m80nr, nil, kT, &e80nr)
+var s8V8Y = f("gatewayId", &iILXb, nil, nil, ks, &e8V8Y)
+var sFnlF = f("linkId", &iVlGX, nil, nil, ks, &eFnlF)
+var sKAXc = f("status", &idMEP, &mdMEP, nil, ke, &eKAXc)
+var sr6T3 = f("publicEndpoint", &imidu, nil, nil, ks, &er6T3)
+var soRl7 = f("flowModules", &ijCpz, &mjCpz, nil, kL, &eoRl7)
+var smKbB = f("pendingFlowModules", &ijCpz, &mjCpz, nil, kL, &emKbB)
+var spCId = f("attributes", &ilMhV, &mlMhV, nil, kT, &epCId)
+var sgBE3 = f("createdAt", &pTimestamp, nil, nil, kt, &egBE3)
+var sYYYr = f("updatedAt", &pTimestamp, nil, nil, kt, &eYYYr)
+var sQQUf = f("tags", &iKRKN, &mKRKN, nil, kM, &eQQUf)
+var swqTD = f("logSettings", &ikhai, &mkhai, nil, kT, &ewqTD)
+var sftAc = f("connectivityType", &iuaoH, &muaoH, nil, ke, &eftAc)
+var sQ1Mp = f("errorDetails", &ix57A, &mx57A, nil, kL, &eQ1Mp)
+var s3EJW = f("lockToken", &iSweE, nil, nil, ks, &e3EJW)
+var sie2Y = f("flows", &iwZRi, &mwZRi, nil, kL, &eie2Y)
+var s9q98 = s(&i9q98, &m9q98, nil, kT, &e9q98)
+var sVilg = f("gatewayId", &iILXb, nil, &t53, ks, &eVilg)
+var sbiAr = s(&ibiAr, &mbiAr, nil, kT, &ebiAr)
+var sfpZ7 = f("status", &iqG9H, &mqG9H, nil, ke, &efpZ7)
+var skpi8 = f("domainName", &ivlIr, nil, nil, ks, &ekpi8)
+var smvg4 = f("description", &pString, nil, nil, ks, &emvg4)
+var s8XoP = f("createdAt", &pTimestamp, nil, nil, kt, &e8XoP)
+var s2FCU = f("updatedAt", &pTimestamp, nil, nil, kt, &e2FCU)
+var sh79X = f("errorDetails", &ix57A, &mx57A, nil, kL, &eh79X)
+var syLmn = f("vpcId", &ibhaQ, nil, nil, ks, &eyLmn)
+var smLuX = f("subnetIds", &ibXvG, &mbXvG, nil, kL, &emLuX)
+var sKatf = f("securityGroupIds", &iUtfC, &mUtfC, nil, kL, &eKatf)
+var sWJZd = f("gatewayId", &iILXb, nil, nil, ks, &eWJZd)
+var siTpp = f("tags", &iKRKN, &mKRKN, nil, kM, &eiTpp)
+var sMrMP = f("activeLinksCount", &pInteger, nil, nil, ki, &eMrMP)
+var sgJ1A = f("totalLinksCount", &pInteger, nil, nil, ki, &egJ1A)
+var suFEs = s(&iuFEs, &muFEs, nil, kT, &euFEs)
+var sZW5V = f("gatewayId", &iILXb, nil, &t53, ks, &eZW5V)
+var s3N8G = s(&i3N8G, &m3N8G, nil, kT, &e3N8G)
+var sW4hH = f("vpcId", &ibhaQ, nil, nil, ks, &eW4hH)
+var sCHgb = f("subnetIds", &ibXvG, &mbXvG, nil, kL, &eCHgb)
+var sUVLi = f("securityGroupIds", &iUtfC, &mUtfC, nil, kL, &eUVLi)
+var sMipz = f("status", &iiRcU, &miRcU, nil, ke, &eMipz)
+var s01ma = f("description", &pString, nil, nil, ks, &e01ma)
+var sQhHy = f("createdAt", &pTimestamp, nil, nil, kt, &eQhHy)
+var sbHgJ = f("updatedAt", &pTimestamp, nil, nil, kt, &ebHgJ)
+var siIG5 = f("errorDetails", &ix57A, &mx57A, nil, kL, &eiIG5)
+var sGYOI = f("domainName", &ivlIr, nil, nil, ks, &eGYOI)
+var sSBKp = f("port", &pInteger, nil, nil, ki, &eSBKp)
+var s0QnX = f("protocol", &ifxsP, &mfxsP, nil, ke, &e0QnX)
+var s1iIj = f("listenerConfig", &iVohs, &mVohs, nil, kT, &e1iIj)
+var sjyRw = f("trustStoreConfiguration", &i70G9, &m70G9, nil, kT, &ejyRw)
+var sCJFd = f("managedEndpointConfiguration", &iWEZd, &mWEZd, nil, kU, &eCJFd)
+var s3VQA = f("gatewayId", &iILXb, nil, nil, ks, &e3VQA)
+var snnHr = f("tags", &iKRKN, &mKRKN, nil, kM, &ennHr)
+var sRqks = f("activeLinksCount", &pInteger, nil, nil, ki, &eRqks)
+var s6bfm = f("totalLinksCount", &pInteger, nil, nil, ki, &e6bfm)
+var sVVpo = f("linksRequestedCount", &pInteger, nil, nil, ki, &eVVpo)
+var sYyQu = f("gatewayType", &i9L72, &m9L72, nil, ke, &eYyQu)
+var sTGEY = f("externalInboundEndpoint", &ivlIr, nil, nil, ks, &eTGEY)
+var sCEuB = f("clientRoutingPolicy", &iLRKt, &mLRKt, nil, ke, &eCEuB)
+var sTPbc = s(&iTPbc, &mTPbc, nil, kT, &eTPbc)
+var scIs3 = f("gatewayId", &iILXb, nil, &t53, ks, &ecIs3)
+var srtbJ = f("updateId", &irzQa, nil, &t53, ks, &ertbJ)
+var sh9v5 = s(&ih9v5, &mh9v5, nil, kT, &eh9v5)
+var sFTco = f("update", &i97xP, &m97xP, nil, kT, &eFTco)
+var sv6wg = s(&iv6wg, &mv6wg, nil, kT, &ev6wg)
+var sLNNt = f("subscriptionType", &iYUkC, &mYUkC, &t55, ke, &eLNNt)
+var sxJ3g = f("maxResults", &pInteger, nil, &t56, ki, &exJ3g)
+var sUnNY = f("nextToken", &pString, nil, &t57, ks, &eUnNY)
+var sTTqE = s(&iTTqE, &mTTqE, nil, kT, &eTTqE)
+var sKABa = f("modules", &iX6ZN, &mX6ZN, nil, kL, &eKABa)
+var sjWlz = f("nextToken", &pString, nil, nil, ks, &ejWlz)
+var sogFD = s(&iogFD, &mogFD, nil, kT, &eogFD)
+var sMGpV = f("moduleId", &iyvdz, nil, &t53, ks, &eMGpV)
+var sWOGN = f("status", &ijjQp, &mjjQp, &t58, ke, &eWOGN)
+var sQr7L = f("maxResults", &pInteger, nil, &t56, ki, &eQr7L)
+var s6BTe = f("nextToken", &pString, nil, &t57, ks, &e6BTe)
+var s3EUk = s(&i3EUk, &m3EUk, nil, kT, &e3EUk)
+var sP8Hi = f("moduleId", &iyvdz, nil, nil, ks, &eP8Hi)
+var sXoN8 = f("versions", &iJqjK, &mJqjK, nil, kL, &eXoN8)
+var sjJMj = f("nextToken", &pString, nil, nil, ks, &ejJMj)
+var sWWxx = s(&iWWxx, &mWWxx, nil, kT, &eWWxx)
+var sBJbs = f("gatewayId", &iILXb, nil, &t53, ks, &eBJbs)
+var s1V1H = f("nextToken", &pString, nil, &t57, ks, &e1V1H)
+var smMih = f("maxResults", &pInteger, nil, &t56, ki, &emMih)
+var sdoPc = s(&idoPc, &mdoPc, nil, kT, &edoPc)
+var sx1yf = f("certificateAssociations", &iRonz, &mRonz, nil, kL, &ex1yf)
+var sKaFb = f("nextToken", &pString, nil, nil, ks, &eKaFb)
+var srEEv = s(&irEEv, &mrEEv, nil, kT, &erEEv)
+var szk4y = f("gatewayId", &iILXb, nil, &t53, ks, &ezk4y)
+var sTpdl = f("linkId", &iVlGX, nil, &t53, ks, &eTpdl)
+var s6DIB = f("nextToken", &pString, nil, &t57, ks, &e6DIB)
+var sr549 = f("maxResults", &pInteger, nil, &t56, ki, &er549)
+var sr7P8 = s(&ir7P8, &mr7P8, nil, kT, &er7P8)
+var sIWOo = f("rules", &isBtB, &msBtB, nil, kL, &eIWOo)
+var sRO6w = f("nextToken", &pString, nil, nil, ks, &eRO6w)
+var sKzAu = s(&iKzAu, &mKzAu, nil, kT, &eKzAu)
+var swizf = f("gatewayId", &iILXb, nil, &t53, ks, &ewizf)
+var svu78 = f("nextToken", &pString, nil, &t57, ks, &evu78)
+var sWqpc = f("maxResults", &pInteger, nil, &t56, ki, &eWqpc)
+var s8BKC = s(&i8BKC, &m8BKC, nil, kT, &e8BKC)
+var sKzee = f("links", &iKIMd, &mKIMd, nil, kL, &eKzee)
+var sCrVD = f("nextToken", &pString, nil, nil, ks, &eCrVD)
+var sr0KQ = s(&ir0KQ, &mr0KQ, nil, kT, &er0KQ)
+var sJx3w = f("maxResults", &pInteger, nil, &t56, ki, &eJx3w)
+var sArtd = f("nextToken", &pString, nil, &t57, ks, &eArtd)
+var shwSa = s(&ihwSa, &mhwSa, nil, kT, &ehwSa)
+var sIOZz = f("gatewayIds", &iUiDh, &mUiDh, nil, kL, &eIOZz)
+var sX7e4 = f("nextToken", &pString, nil, nil, ks, &eX7e4)
+var sAgwk = s(&iAgwk, &mAgwk, nil, kT, &eAgwk)
+var sF9xI = f("maxResults", &pInteger, nil, &t56, ki, &eF9xI)
+var svLjj = f("nextToken", &pString, nil, &t57, ks, &evLjj)
+var sTHNv = s(&iTHNv, &mTHNv, nil, kT, &eTHNv)
+var sxBuu = f("gatewayIds", &iUiDh, &mUiDh, nil, kL, &exBuu)
+var svpFJ = f("nextToken", &pString, nil, nil, ks, &evpFJ)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iSc2X, nil, &t53, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &iKRKN, &mKRKN, nil, kM, &eHWdi)
+var sihc7 = s(&iihc7, &mihc7, nil, kT, &eihc7)
+var s589x = f("gatewayId", &iILXb, nil, &t53, ks, &e589x)
+var sKQR7 = f("linkId", &iVlGX, nil, &t59, ks, &eKQR7)
+var s7Vri = f("ruleId", &i64TD, nil, &t60, ks, &e7Vri)
+var s9GIW = f("type", &iIfkW, &mIfkW, &t61, ke, &e9GIW)
+var sTaS0 = f("status", &iESWe, &mESWe, &t58, ke, &eTaS0)
+var s4dGK = f("nextToken", &pString, nil, &t57, ks, &e4dGK)
+var sq0R0 = f("maxResults", &pInteger, nil, &t56, ki, &eq0R0)
+var s4Qb1 = s(&i4Qb1, &m4Qb1, nil, kT, &e4Qb1)
+var s4A9r = f("updates", &ixNaY, &mxNaY, nil, kL, &e4A9r)
+var sqtUg = f("nextToken", &pString, nil, nil, ks, &eqtUg)
+var sfiwb = s(&ifiwb, &mfiwb, nil, kT, &efiwb)
+var ssH6c = f("gatewayId", &iILXb, nil, &t53, ks, &esH6c)
+var sWy8E = f("linkId", &iVlGX, nil, &t53, ks, &eWy8E)
+var scTA7 = f("clientToken", &iMQq9, nil, nil, ks, &ecTA7)
+var s8wbl = f("lockToken", &iSweE, nil, nil, ks, &e8wbl)
+var s7GnQ = f("flows", &iwZRi, &mwZRi, nil, kL, &e7GnQ)
+var srde7 = s(&irde7, &mrde7, nil, kT, &erde7)
+var sBdUV = f("gatewayId", &iILXb, nil, nil, ks, &eBdUV)
+var ssKh4 = f("linkId", &iVlGX, nil, nil, ks, &esKh4)
+var s4KbH = f("status", &idMEP, &mdMEP, nil, ke, &e4KbH)
+var symOY = f("updateId", &irzQa, nil, nil, ks, &eymOY)
+var svbwb = s(&ivbwb, &mvbwb, nil, kT, &evbwb)
+var s8Dmo = f("gatewayId", &iILXb, nil, &t53, ks, &e8Dmo)
+var s23D6 = f("linkId", &iVlGX, nil, &t53, ks, &e23D6)
+var sOaJK = s(&iOaJK, &mOaJK, nil, kT, &eOaJK)
+var s89lj = f("gatewayId", &iILXb, nil, nil, ks, &e89lj)
+var slKia = f("peerGatewayId", &iILXb, nil, nil, ks, &elKia)
+var sIMwt = f("status", &idMEP, &mdMEP, nil, ke, &eIMwt)
+var sVVhJ = f("createdAt", &pTimestamp, nil, nil, kt, &eVVhJ)
+var su7dv = f("updatedAt", &pTimestamp, nil, nil, kt, &eu7dv)
+var sAajA = f("direction", &iJBLY, &mJBLY, nil, ke, &eAajA)
+var sziN6 = f("flowModules", &ijCpz, &mjCpz, nil, kL, &eziN6)
+var sEvd1 = f("pendingFlowModules", &ijCpz, &mjCpz, nil, kL, &eEvd1)
+var srNaG = f("attributes", &ilMhV, &mlMhV, nil, kT, &erNaG)
+var sTqb5 = f("logSettings", &ikhai, &mkhai, nil, kT, &eTqb5)
+var s4OvR = f("connectivityType", &iuaoH, &muaoH, nil, ke, &e4OvR)
+var sQvDc = f("errorDetails", &ix57A, &mx57A, nil, kL, &eQvDc)
+var sRk8h = f("linkId", &iVlGX, nil, nil, ks, &eRk8h)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iSc2X, nil, &t53, ks, &eyYnI)
+var sTwZT = f("tags", &iKRKN, &mKRKN, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iSc2X, nil, &t53, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t62, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sEltk = s(&iEltk, &mEltk, nil, kT, &eEltk)
+var sWe2b = f("gatewayId", &iILXb, nil, &t53, ks, &eWe2b)
+var sID3I = f("linkId", &iVlGX, nil, &t53, ks, &eID3I)
+var sJ8Go = f("logSettings", &ikhai, &mkhai, nil, kT, &eJ8Go)
+var syH97 = f("timeoutInMillis", &iOndq, nil, nil, kl, &eyH97)
+var st73T = f("clientToken", &pString, nil, nil, ks, &et73T)
+var s0UxK = s(&i0UxK, &m0UxK, nil, kT, &e0UxK)
+var sSnPG = f("clientToken", &pString, nil, nil, ks, &eSnPG)
+var s3eWN = f("gatewayId", &iILXb, nil, &t53, ks, &e3eWN)
+var slbvs = f("linkId", &iVlGX, nil, &t53, ks, &elbvs)
+var sdk4H = f("modules", &ijCpz, &mjCpz, nil, kL, &edk4H)
+var sCJrM = s(&iCJrM, &mCJrM, nil, kT, &eCJrM)
+var szHnq = f("gatewayId", &iILXb, nil, nil, ks, &ezHnq)
+var st5rc = f("linkId", &iVlGX, nil, nil, ks, &et5rc)
+var sII9p = f("status", &idMEP, &mdMEP, nil, ke, &eII9p)
+var svHgf = f("updateId", &irzQa, nil, nil, ks, &evHgf)
+var scMUe = s(&icMUe, &mcMUe, nil, kT, &ecMUe)
+var sxfVh = f("linkId", &iVlGX, nil, nil, ks, &exfVh)
+var sUaym = f("status", &idMEP, &mdMEP, nil, ke, &eUaym)
+var s8Y1D = f("updateId", &irzQa, nil, nil, ks, &e8Y1D)
+var sN7jq = s(&iN7jq, &mN7jq, nil, kT, &eN7jq)
+var sWvLQ = f("gatewayId", &iILXb, nil, &t53, ks, &eWvLQ)
+var sUTji = f("linkId", &iVlGX, nil, &t53, ks, &eUTji)
+var scKOi = f("ruleId", &i64TD, nil, &t53, ks, &ecKOi)
+var sQQao = f("priority", &i9reb, nil, nil, ki, &eQQao)
+var shMM4 = f("conditions", &iVWnV, &mVWnV, nil, kT, &ehMM4)
+var sLeMF = f("clientToken", &pString, nil, nil, ks, &eLeMF)
+var suHe0 = s(&iuHe0, &muHe0, nil, kT, &euHe0)
+var sU48e = f("ruleId", &i64TD, nil, nil, ks, &eU48e)
+var sOsBd = f("status", &iW48l, &mW48l, nil, ke, &eOsBd)
+var slEJA = f("updatedAt", &pTimestamp, nil, nil, kt, &elEJA)
+var sWrpd = f("updateId", &irzQa, nil, nil, ks, &eWrpd)
+var se8D7 = s(&ie8D7, &me8D7, nil, kT, &ee8D7)
+var soZBy = f("clientToken", &pString, nil, nil, ks, &eoZBy)
+var sKRiy = f("gatewayId", &iILXb, nil, &t53, ks, &eKRiy)
+var sdubO = f("description", &pString, nil, nil, ks, &edubO)
+var sgU9q = s(&igU9q, &mgU9q, nil, kT, &egU9q)
+var sfxrh = f("gatewayId", &iILXb, nil, nil, ks, &efxrh)
+var sLWks = f("status", &iqG9H, &mqG9H, nil, ke, &eLWks)
+var sECFL = s(&iECFL, &mECFL, nil, kT, &eECFL)
+var sCL41 = f("domainName", &ivlIr, nil, nil, ks, &eCL41)
+var sirTt = f("port", &pInteger, nil, nil, ki, &eirTt)
+var sfVOn = f("protocol", &ifxsP, &mfxsP, nil, ke, &efVOn)
+var ssUeS = f("listenerConfig", &iVohs, &mVohs, nil, kT, &esUeS)
+var sBpTE = f("trustStoreConfiguration", &i70G9, &m70G9, nil, kT, &eBpTE)
+var soNGo = f("managedEndpointConfiguration", &iWEZd, &mWEZd, nil, kU, &eoNGo)
+var scIXo = f("clientToken", &pString, nil, nil, ks, &ecIXo)
+var stEVe = f("gatewayId", &iILXb, nil, &t53, ks, &etEVe)
+var sUI3r = f("description", &pString, nil, nil, ks, &eUI3r)
+var sZJ0M = f("clientRoutingPolicy", &iLRKt, &mLRKt, nil, ke, &eZJ0M)
+var s0P3z = s(&i0P3z, &m0P3z, nil, kT, &e0P3z)
+var sFH3B = f("gatewayId", &iILXb, nil, nil, ks, &eFH3B)
+var seAfQ = f("status", &iiRcU, &miRcU, nil, ke, &eeAfQ)
+var s8ARI = f("clientRoutingPolicy", &iLRKt, &mLRKt, nil, ke, &e8ARI)
+var sXjR0 = f("updateId", &irzQa, nil, nil, ks, &eXjR0)
+
+var AcceptLink = &sEYFH
+
+var AssociateCertificate = &sq6mA
+
+var CreateInboundExternalLink = &saeMV
+
+var CreateLink = &sB0Y0
+
+var CreateLinkRoutingRule = &s35QW
+
+var CreateOutboundExternalLink = &sP2O8
+
+var CreateRequesterGateway = &sUuDG
+
+var CreateResponderGateway = &s2xSR
+
+var DeleteInboundExternalLink = &swAIy
+
+var DeleteLink = &sVsjG
+
+var DeleteLinkRoutingRule = &semIT
+
+var DeleteOutboundExternalLink = &sRef3
+
+var DeleteRequesterGateway = &syekL
+
+var DeleteResponderGateway = &s3qxk
+
+var DisassociateCertificate = &s0aEj
+
+var GetAvailableModule = &sHihY
+
+var GetAvailableModuleVersion = &sFbmm
+
+var GetCertificateAssociation = &sLsk4
+
+var GetInboundExternalLink = &sOaVz
+
+var GetLink = &sypyH
+
+var GetLinkRoutingRule = &sFJaQ
+
+var GetOutboundExternalLink = &s1OZE
+
+var GetRequesterGateway = &sUxXE
+
+var GetResponderGateway = &srlRl
+
+var GetUpdate = &sAmQr
+
+var ListAvailableModules = &sNHam
+
+var ListAvailableModuleVersions = &sUsYv
+
+var ListCertificateAssociations = &skzQt
+
+var ListLinkRoutingRules = &sfICc
+
+var ListLinks = &sa7fd
+
+var ListRequesterGateways = &sLSJ9
+
+var ListResponderGateways = &s948V
+
+var ListTagsForResource = &sM9Sf
+
+var ListUpdates = &syxKQ
+
+var PutLinkFlows = &sUbAX
+
+var RejectLink = &s9wVO
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateLink = &sEDoQ
+
+var UpdateLinkModuleFlow = &sYWZp
+
+var UpdateLinkRoutingRule = &sEgJm
+
+var UpdateRequesterGateway = &svKPr
+
+var UpdateResponderGateway = &sqvX6
+
+var _RTBFabric = &saUlk
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AcmCertificateArn = &sjgku
+
+var Action = &swjkT
+var Action_noBid = &sze4D
+var Action_headerTag = &sXoT7
+
+var _ActivationPercentage = &sgCyk
+
+var _AutoScalingGroupName = &sMbtW
+
+var _AutoScalingGroupNameList = &sOqWx
+var _AutoScalingGroupNameList_member = &saq4B
+
+var AutoScalingGroupsConfiguration = &soaBW
+var AutoScalingGroupsConfiguration_autoScalingGroupNames = &swChF
+var AutoScalingGroupsConfiguration_roleArn = &szSrw
+var AutoScalingGroupsConfiguration_healthCheckConfig = &s6DRr
+
+var AvailableModuleSummary = &syJKj
+var AvailableModuleSummary_moduleId = &sULS1
+var AvailableModuleSummary_moduleArn = &sRfPZ
+var AvailableModuleSummary_moduleName = &scMUQ
+var AvailableModuleSummary_subscriptionType = &sXoqC
+var AvailableModuleSummary_subscriptionStatus = &sfyZX
+var AvailableModuleSummary_marketplaceProductId = &souyG
+
+var _AvailableModuleSummaryList = &sX6ZN
+var _AvailableModuleSummaryList_member = &soyMP
+
+var AvailableModuleVersionSummary = &swV2s
+var AvailableModuleVersionSummary_version = &sSo5u
+var AvailableModuleVersionSummary_moduleVersionArn = &sTjuO
+var AvailableModuleVersionSummary_status = &s57mH
+var AvailableModuleVersionSummary_createdAt = &sUlK4
+
+var _AvailableModuleVersionSummaryList = &sJqjK
+var _AvailableModuleVersionSummaryList_member = &s5d2p
+
+var _AwsResourceId = &sL8oM
+
+var _AwsResourceIdList = &s1bLT
+var _AwsResourceIdList_member = &sJZnz
+
+var _Base64EncodedCertificateChain = &sCo07
+
+var CertificateAssociationStatus = &sW4Z7
+var CertificateAssociationStatus_PENDING_ASSOCIATION = &sIbxC
+var CertificateAssociationStatus_ASSOCIATED = &syymS
+var CertificateAssociationStatus_PENDING_DISASSOCIATION = &sOfE6
+var CertificateAssociationStatus_DISASSOCIATED = &sQOrV
+var CertificateAssociationStatus_FAILED = &sMa7I
+
+var CertificateAssociationSummary = &sbHjp
+var CertificateAssociationSummary_acmCertificateArn = &s568m
+var CertificateAssociationSummary_status = &sJdw4
+var CertificateAssociationSummary_associatedAt = &sbOV1
+var CertificateAssociationSummary_updatedAt = &sJGbF
+
+var _CertificateAssociationSummaryList = &sRonz
+var _CertificateAssociationSummaryList_member = &s4Tcl
+
+var _CertificateAuthorityCertificates = &sTPUf
+var _CertificateAuthorityCertificates_member = &sRFZZ
+
+var ClientRoutingPolicy = &sLRKt
+var ClientRoutingPolicy_AVAILABILITY_ZONE_AFFINITY = &sqEix
+var ClientRoutingPolicy_ANY_AVAILABILITY_ZONE = &sX4zq
+
+var _ClientToken = &sMQq9
+
+var ConfigurableAction = &s86xS
+var ConfigurableAction_FILTER = &sR3lI
+var ConfigurableAction_ENRICH_REQUEST_EXT = &sPrl0
+var ConfigurableAction_ENRICH_REQUEST_HEADERS = &sfutt
+var ConfigurableAction_OBSERVE = &snsxk
+
+var _ConfigurableActionList = &s6mdM
+var _ConfigurableActionList_member = &s8z9q
+
+var _ConfigurationSchema = &sfhCq
+
+var _ConfigurationValues = &sdJvb
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var ConnectivityType = &suaoH
+var ConnectivityType_DEFAULT = &s9gzD
+var ConnectivityType_PUBLIC_INGRESS = &sqDJI
+var ConnectivityType_PUBLIC_EGRESS = &s8ZBD
+var ConnectivityType_EXTERNAL_INBOUND = &sQwbL
+
+var _CustomerProvidedId = &sNKBh
+
+var _DomainName = &svlIr
+
+var EksEndpointsConfiguration = &sSxcX
+var EksEndpointsConfiguration_endpointsResourceName = &sSDhf
+var EksEndpointsConfiguration_endpointsResourceNamespace = &sneCk
+var EksEndpointsConfiguration_clusterApiServerEndpointUri = &swxmY
+var EksEndpointsConfiguration_clusterApiServerCaCertificateChain = &sn8BO
+var EksEndpointsConfiguration_clusterName = &smD5s
+var EksEndpointsConfiguration_roleArn = &s5388
+
+var ErrorCode = &sqfQd
+var ErrorCode_VPC_NOT_FOUND = &slPhq
+var ErrorCode_EC2_SUBNET_NOT_FOUND = &sbqxd
+var ErrorCode_EC2_SECURITY_GROUP_NOT_FOUND = &s6SAt
+var ErrorCode_EC2_SUBNET_IP_EXHAUSTION = &sZvtg
+var ErrorCode_IAM_ASSUME_ROLE_ACCESS_DENIED = &sF0sM
+var ErrorCode_INTERNAL_ERROR = &s7wLq
+
+var ErrorDetail = &sIqub
+var ErrorDetail_code = &sJqlb
+var ErrorDetail_message = &siBbu
+var ErrorDetail_resourceIds = &sPe67
+
+var _ErrorDetails = &sx57A
+var _ErrorDetails_member = &sW9wS
+
+var FailureMode = &sT8gl
+var FailureMode_OPEN = &s428x
+var FailureMode_CLOSED = &sMQDw
+
+var Filter = &sq2Rq
+var Filter_criteria = &s5fGE
+
+var _FilterConfiguration = &sLbtC
+var _FilterConfiguration_member = &spGYh
+
+var _FilterCriteria = &safSS
+var _FilterCriteria_member = &sLqxo
+
+var FilterCriterion = &s8rgu
+var FilterCriterion_path = &slapb
+var FilterCriterion_values = &sywYk
+
+var FilterType = &sZShn
+var FilterType_INCLUDE = &shngd
+var FilterType_EXCLUDE = &sONgv
+
+var Flow = &s5WqO
+var Flow_name = &sNSM2
+var Flow_pipeline = &seGgC
+
+var _FlowList = &swZRi
+var _FlowList_member = &st0bn
+
+var FlowModule = &sWuvY
+var FlowModule_name = &s89Mn
+var FlowModule_moduleVersionArn = &sqweA
+var FlowModule_selectedActions = &sYoFf
+var FlowModule_failureMode = &s6Ba9
+var FlowModule_activationPercentage = &spWhd
+var FlowModule_configurationValues = &sLT1E
+
+var _FlowModuleList = &sdUr7
+var _FlowModuleList_member = &sJ9Rz
+
+var _FlowModuleName = &sZkoK
+
+var _FlowModuleNameList = &ssUw8
+var _FlowModuleNameList_member = &s1XRY
+
+var _FlowName = &sMowq
+
+var FlowPhase = &sPpYj
+var FlowPhase_modules = &s16c8
+
+var _FlowPhaseList = &sOZrj
+var _FlowPhaseList_member = &syQGl
+
+var FlowPipeline = &sANlu
+var FlowPipeline_sequential = &ssZSz
+var FlowPipeline_phased = &sN9oq
+
+var _GatewayId = &sILXb
+
+var _GatewayIdList = &sUiDh
+var _GatewayIdList_member = &sMJS7
+
+var GatewayType = &s9L72
+var GatewayType_EXTERNAL = &scOij
+var GatewayType_INTERNAL = &sIei6
+
+var HeaderTagAction = &seXSR
+var HeaderTagAction_name = &sxWRq
+var HeaderTagAction_value = &sNTSV
+
+var HealthCheckConfig = &sKsI5
+var HealthCheckConfig_port = &sKuVC
+var HealthCheckConfig_path = &sn0yd
+var HealthCheckConfig_protocol = &suT7w
+var HealthCheckConfig_timeoutMs = &sjgHt
+var HealthCheckConfig_intervalSeconds = &sxJ2m
+var HealthCheckConfig_statusCodeMatcher = &sdYFQ
+var HealthCheckConfig_healthyThresholdCount = &sFos0
+var HealthCheckConfig_unhealthyThresholdCount = &sJ5rk
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _KubernetesClusterName = &sMXXJ
+
+var _KubernetesEndpointsResourceName = &szHd4
+
+var _KubernetesNamespace = &s9orH
+
+var LinkApplicationLogConfiguration = &sTG0G
+var LinkApplicationLogConfiguration_sampling = &spSls
+
+var LinkApplicationLogSampling = &s6qCo
+var LinkApplicationLogSampling_errorLog = &shmaV
+var LinkApplicationLogSampling_filterLog = &szXQR
+
+var LinkAttributes = &slMhV
+var LinkAttributes_responderErrorMasking = &svJp6
+var LinkAttributes_customerProvidedId = &sR4xt
+
+var LinkConfigParameters = &sbpow
+var LinkConfigParameters_logSettings = &sMEDi
+var LinkConfigParameters_timeoutInMillis = &sWlNo
+
+var LinkDirection = &sJBLY
+var LinkDirection_RESPONSE = &sNvH3
+var LinkDirection_REQUEST = &s0PRv
+
+var LinkFlowParameters = &sNx8q
+var LinkFlowParameters_modules = &sk9fu
+var LinkFlowParameters_flows = &sZ3Dc
+
+var _LinkId = &sVlGX
+
+var _LinkList = &sKIMd
+var _LinkList_member = &se3YQ
+
+var LinkLogSettings = &skhai
+var LinkLogSettings_applicationLogs = &sGzWH
+
+var _LinkRoutingRuleList = &ssBtB
+var _LinkRoutingRuleList_member = &seAdt
+
+var LinkRoutingRuleSummary = &sqREs
+var LinkRoutingRuleSummary_ruleId = &sVV7r
+var LinkRoutingRuleSummary_priority = &sdy2Q
+var LinkRoutingRuleSummary_conditions = &sk8u1
+var LinkRoutingRuleSummary_status = &sQc9Y
+var LinkRoutingRuleSummary_createdAt = &sMU62
+var LinkRoutingRuleSummary_updatedAt = &sktTp
+var LinkRoutingRuleSummary_errorDetails = &sT6ZS
+
+var LinkStatus = &sdMEP
+var LinkStatus_PENDING_CREATION = &s6FM3
+var LinkStatus_PENDING_REQUEST = &sHp42
+var LinkStatus_REQUESTED = &sGqFI
+var LinkStatus_ACCEPTED = &sEXDb
+var LinkStatus_ACTIVE = &sUSQF
+var LinkStatus_REJECTED = &sXTGv
+var LinkStatus_FAILED = &sxYwM
+var LinkStatus_PENDING_DELETION = &sEHdn
+var LinkStatus_DELETED = &smegf
+var LinkStatus_PENDING_UPDATE = &sga6R
+var LinkStatus_PENDING_ISOLATION = &siEYJ
+var LinkStatus_ISOLATED = &syGpb
+var LinkStatus_PENDING_RESTORATION = &s5mEW
+var LinkStatus_CREATE_FAILED = &sZvBy
+var LinkStatus_DELETE_FAILED = &sXU9d
+
+var LinkTarget = &sTrEZ
+var LinkTarget_linkId = &sgcyL
+
+var _LinkTimeoutInMillis = &sOndq
+
+var ListenerConfig = &sVohs
+var ListenerConfig_protocols = &sTfKB
+
+var ListLinksResponseStructure = &sfXph
+var ListLinksResponseStructure_gatewayId = &smnKt
+var ListLinksResponseStructure_peerGatewayId = &sgj8E
+var ListLinksResponseStructure_status = &sZtdE
+var ListLinksResponseStructure_createdAt = &sACuk
+var ListLinksResponseStructure_updatedAt = &sOM95
+var ListLinksResponseStructure_direction = &srrjN
+var ListLinksResponseStructure_flowModules = &sRpC8
+var ListLinksResponseStructure_pendingFlowModules = &s4OA6
+var ListLinksResponseStructure_attributes = &sAzLX
+var ListLinksResponseStructure_logSettings = &s7TOK
+var ListLinksResponseStructure_connectivityType = &sQGM2
+var ListLinksResponseStructure_errorDetails = &sDRLK
+var ListLinksResponseStructure_linkId = &s8nmY
+var ListLinksResponseStructure_tags = &sCF0y
+var ListLinksResponseStructure_publicEndpoint = &sq7aE
+
+var _LockToken = &sSweE
+
+var ManagedEndpointConfiguration = &sWEZd
+var ManagedEndpointConfiguration_autoScalingGroups = &sb4Ci
+var ManagedEndpointConfiguration_eksEndpoints = &sirnP
+
+var _ModuleArn = &shnJO
+
+var ModuleConfiguration = &snbKS
+var ModuleConfiguration_version = &s6z8f
+var ModuleConfiguration_name = &shFVi
+var ModuleConfiguration_dependsOn = &sBE0G
+var ModuleConfiguration_moduleParameters = &sT2lX
+
+var _ModuleConfigurationList = &sjCpz
+var _ModuleConfigurationList_member = &sUYrW
+
+var _ModuleDescription = &s77DJ
+
+var _ModuleId = &syvdz
+
+var _ModuleName = &s1YDI
+
+var ModuleParameters = &sdzVK
+var ModuleParameters_noBid = &sK8Kn
+var ModuleParameters_openRtbAttribute = &svnVM
+var ModuleParameters_rateLimiter = &sb67J
+
+var ModulePermission = &sbkdY
+var ModulePermission_READ_REQUEST_BODY = &sLevM
+var ModulePermission_READ_REQUEST_HEADERS = &sHXrn
+var ModulePermission_MUTATE_REQUEST_BODY = &snJvj
+var ModulePermission_ENRICH_REQUEST_HEADERS = &sMXzP
+var ModulePermission_ENRICH_REQUEST_EXT = &saxBk
+var ModulePermission_FILTER = &sAqFV
+
+var _ModulePermissionList = &sCeKy
+var _ModulePermissionList_member = &s7RRh
+
+var _ModuleVersionArn = &s1zJi
+
+var ModuleVersionStatus = &sjjQp
+var ModuleVersionStatus_CREATING = &sKGnp
+var ModuleVersionStatus_CREATE_FAILED = &sZ71O
+var ModuleVersionStatus_ACTIVE = &s0gvm
+var ModuleVersionStatus_DEPRECATED = &slJIj
+
+var NoBidAction = &sE2O7
+var NoBidAction_noBidReasonCode = &sY9jG
+
+var NoBidModuleParameters = &sW9W7
+var NoBidModuleParameters_reason = &sVVf4
+var NoBidModuleParameters_reasonCode = &sgj7u
+var NoBidModuleParameters_passThroughPercentage = &sKVXn
+
+var OpenRtbAttributeModuleParameters = &s1Ej6
+var OpenRtbAttributeModuleParameters_filterType = &saVeE
+var OpenRtbAttributeModuleParameters_filterConfiguration = &su4HO
+var OpenRtbAttributeModuleParameters_action = &sA1xe
+var OpenRtbAttributeModuleParameters_holdbackPercentage = &sAJEF
+
+var PhasedPipeline = &sfjAz
+var PhasedPipeline_phases = &sMdCQ
+
+var Protocol = &sfxsP
+var Protocol_HTTP = &swHFX
+var Protocol_HTTPS = &s7a3i
+
+var _ProtocolList = &szNo6
+var _ProtocolList_member = &smUiU
+
+var QueryStringKeyValuePair = &sXvfv
+var QueryStringKeyValuePair_key = &sZKKD
+var QueryStringKeyValuePair_value = &sIkk3
+
+var RateLimiterModuleParameters = &sziMr
+var RateLimiterModuleParameters_tps = &s4jCO
+
+var _ReleaseNotes = &siX0n
+
+var RequesterGatewayStatus = &sqG9H
+var RequesterGatewayStatus_PENDING_CREATION = &syBti
+var RequesterGatewayStatus_ACTIVE = &sjov1
+var RequesterGatewayStatus_PENDING_DELETION = &sP9Qm
+var RequesterGatewayStatus_DELETED = &sUcy2
+var RequesterGatewayStatus_ERROR = &s8oyZ
+var RequesterGatewayStatus_PENDING_UPDATE = &svYWq
+var RequesterGatewayStatus_ISOLATED = &sS3aV
+var RequesterGatewayStatus_PENDING_ISOLATION = &s43Hf
+var RequesterGatewayStatus_PENDING_RESTORATION = &sUEzk
+var RequesterGatewayStatus_CREATE_FAILED = &sNWXs
+var RequesterGatewayStatus_DELETE_FAILED = &s1ruI
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _ResponderErrorMasking = &sq199
+var _ResponderErrorMasking_member = &sBzfz
+
+var ResponderErrorMaskingAction = &syg8E
+var ResponderErrorMaskingAction_NO_BID = &snvxm
+var ResponderErrorMaskingAction_PASSTHROUGH = &seINU
+
+var ResponderErrorMaskingForHttpCode = &sBUwl
+var ResponderErrorMaskingForHttpCode_httpCode = &sWs8D
+var ResponderErrorMaskingForHttpCode_action = &sA62a
+var ResponderErrorMaskingForHttpCode_loggingTypes = &sdpBu
+var ResponderErrorMaskingForHttpCode_responseLoggingPercentage = &sHZos
+
+var ResponderErrorMaskingLoggingType = &spLhz
+var ResponderErrorMaskingLoggingType_NONE = &somrJ
+var ResponderErrorMaskingLoggingType_METRIC = &sBoFO
+var ResponderErrorMaskingLoggingType_RESPONSE = &sn6ET
+
+var _ResponderErrorMaskingLoggingTypes = &s1gAb
+var _ResponderErrorMaskingLoggingTypes_member = &sVTNd
+
+var ResponderGatewayConfigParameters = &scF0W
+var ResponderGatewayConfigParameters_description = &sRZM6
+var ResponderGatewayConfigParameters_clientRoutingPolicy = &sTuhW
+var ResponderGatewayConfigParameters_domainName = &s1Vnu
+var ResponderGatewayConfigParameters_port = &sJ6E7
+var ResponderGatewayConfigParameters_protocol = &s8X77
+var ResponderGatewayConfigParameters_listenerConfig = &sfzgY
+var ResponderGatewayConfigParameters_trustStoreConfiguration = &sHyiY
+var ResponderGatewayConfigParameters_managedEndpointConfiguration = &sW4G8
+
+var ResponderGatewayStatus = &siRcU
+var ResponderGatewayStatus_PENDING_CREATION = &srzpT
+var ResponderGatewayStatus_ACTIVE = &sATVl
+var ResponderGatewayStatus_PENDING_DELETION = &sv3lk
+var ResponderGatewayStatus_DELETED = &sSqwB
+var ResponderGatewayStatus_ERROR = &sk6cU
+var ResponderGatewayStatus_PENDING_UPDATE = &sBzoO
+var ResponderGatewayStatus_ISOLATED = &sIrf2
+var ResponderGatewayStatus_PENDING_ISOLATION = &sj1wn
+var ResponderGatewayStatus_PENDING_RESTORATION = &sc4QZ
+var ResponderGatewayStatus_CREATE_FAILED = &sJhZI
+var ResponderGatewayStatus_DELETE_FAILED = &sjT4w
+
+var RoutingRuleParameters = &sdeY0
+var RoutingRuleParameters_priority = &sZJkt
+var RoutingRuleParameters_conditions = &sKQPG
+
+var RoutingRuleTarget = &sG63b
+var RoutingRuleTarget_linkId = &sBtL4
+var RoutingRuleTarget_ruleId = &sV968
+
+var _RtbTaggableResourceArn = &sSc2X
+
+var RuleCondition = &sVWnV
+var RuleCondition_hostHeader = &sdkPZ
+var RuleCondition_hostHeaderWildcard = &ssJFw
+var RuleCondition_pathPrefix = &sCXH3
+var RuleCondition_pathExact = &sR0xx
+var RuleCondition_queryStringEquals = &sR7iq
+var RuleCondition_queryStringExists = &snMcQ
+
+var _RuleId = &s64TD
+
+var _RulePriority = &s9reb
+
+var RuleStatus = &sW48l
+var RuleStatus_CREATION_IN_PROGRESS = &svUrj
+var RuleStatus_ACTIVE = &sh5WS
+var RuleStatus_UPDATE_IN_PROGRESS = &s5wen
+var RuleStatus_DELETION_IN_PROGRESS = &syuZ7
+var RuleStatus_DELETED = &sL8d6
+var RuleStatus_FAILED = &sbIHF
+var RuleStatus_CREATE_FAILED = &swHOo
+var RuleStatus_DELETE_FAILED = &s2iRo
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIdList = &sUtfC
+var _SecurityGroupIdList_member = &sLJFp
+
+var _SelectedActionList = &s8Vcx
+var _SelectedActionList_member = &sPAKX
+
+var _SemanticVersion = &sXthf
+
+var SequentialPipeline = &sxwJ5
+var SequentialPipeline_modules = &sMgoV
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _StatusCodeMatcher = &srqsd
+
+var _SubnetId = &speDF
+
+var _SubnetIdList = &sbXvG
+var _SubnetIdList_member = &sxg2m
+
+var SubscriptionStatus = &s0gBh
+var SubscriptionStatus_ACTIVE = &sZD3L
+var SubscriptionStatus_EXPIRED = &sV1QY
+
+var SubscriptionType = &sYUkC
+var SubscriptionType_MARKETPLACE = &sMemW
+var SubscriptionType_PRIVATE = &sV6wU
+var SubscriptionType_AWS_BUILT_IN = &sJZYo
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagsMap = &sKRKN
+var _TagsMap_key = &sH8Qe
+var _TagsMap_value = &sr0GT
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var TrustStoreConfiguration = &s70G9
+var TrustStoreConfiguration_certificateAuthorityCertificates = &sEdZw
+
+var Update = &s97xP
+var Update_updateId = &swOP4
+var Update_type = &seUFL
+var Update_status = &sQlhF
+var Update_target = &sz6ys
+var Update_createdAt = &sEfl3
+var Update_parameters = &s9KpH
+var Update_errorDetails = &sUZjw
+
+var _UpdateId = &srzQa
+
+var UpdateParameters = &sP4oK
+var UpdateParameters_responderGatewayConfig = &s454r
+var UpdateParameters_linkConfig = &sXWNO
+var UpdateParameters_linkFlow = &sqwSH
+var UpdateParameters_routingRule = &sukSy
+
+var UpdateStatus = &sESWe
+var UpdateStatus_IN_PROGRESS = &sGIzm
+var UpdateStatus_SUCCESSFUL = &snZYw
+var UpdateStatus_FAILED = &sI4dT
+
+var UpdateSummary = &sMxKP
+var UpdateSummary_updateId = &ssAEI
+var UpdateSummary_type = &sVr0U
+var UpdateSummary_status = &sVMPB
+var UpdateSummary_createdAt = &sGq7P
+
+var _UpdateSummaryList = &sxNaY
+var _UpdateSummaryList_member = &sDoDY
+
+var UpdateTarget = &suy0r
+var UpdateTarget_gateway = &seuQ7
+var UpdateTarget_link = &s6ixq
+var UpdateTarget_routingRule = &srj9l
+
+var UpdateType = &sIfkW
+var UpdateType_GATEWAY_CONFIG_UPDATE = &smnZn
+var UpdateType_LINK_CONFIG_UPDATE = &scghj
+var UpdateType_LINK_FLOW_UPDATE = &sMQQV
+var UpdateType_ROUTING_RULE_UPDATE = &sFgZ1
+
+var _URI = &sPrAY
+
+var _URL = &smidu
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _ValueList = &soPJX
+var _ValueList_member = &syWij
+
+var _Version = &so6Dg
+
+var _VpcId = &sbhaQ
+
+var AcceptLinkRequest = &sCwmL
+var AcceptLinkRequest_gatewayId = &sh5p8
+var AcceptLinkRequest_linkId = &s65IA
+var AcceptLinkRequest_attributes = &sFQck
+var AcceptLinkRequest_logSettings = &svNQ2
+var AcceptLinkRequest_timeoutInMillis = &syVPI
+
+var AcceptLinkResponse = &sLpRn
+var AcceptLinkResponse_gatewayId = &sLQHo
+var AcceptLinkResponse_peerGatewayId = &sjy4K
+var AcceptLinkResponse_status = &sCZQj
+var AcceptLinkResponse_createdAt = &sZspj
+var AcceptLinkResponse_updatedAt = &sdklF
+var AcceptLinkResponse_direction = &sMOVM
+var AcceptLinkResponse_flowModules = &sHyJ7
+var AcceptLinkResponse_pendingFlowModules = &somBd
+var AcceptLinkResponse_attributes = &sTrW9
+var AcceptLinkResponse_logSettings = &skoIT
+var AcceptLinkResponse_connectivityType = &si5ez
+var AcceptLinkResponse_errorDetails = &s3vqx
+var AcceptLinkResponse_linkId = &syN5G
+
+var AssociateCertificateRequest = &speiu
+var AssociateCertificateRequest_gatewayId = &sxHlx
+var AssociateCertificateRequest_acmCertificateArn = &srTBm
+var AssociateCertificateRequest_clientToken = &s5rYS
+
+var AssociateCertificateResponse = &sswg6
+var AssociateCertificateResponse_gatewayId = &sQLz2
+var AssociateCertificateResponse_acmCertificateArn = &s3Uuu
+var AssociateCertificateResponse_status = &sJ0Zl
+
+var CreateInboundExternalLinkRequest = &suxZA
+var CreateInboundExternalLinkRequest_clientToken = &sglAk
+var CreateInboundExternalLinkRequest_gatewayId = &sRApc
+var CreateInboundExternalLinkRequest_attributes = &svGWe
+var CreateInboundExternalLinkRequest_logSettings = &s5Zum
+var CreateInboundExternalLinkRequest_tags = &sCfyH
+
+var CreateInboundExternalLinkResponse = &snEeS
+var CreateInboundExternalLinkResponse_gatewayId = &sLTMM
+var CreateInboundExternalLinkResponse_linkId = &sXcft
+var CreateInboundExternalLinkResponse_status = &sBWAx
+var CreateInboundExternalLinkResponse_domainName = &s59sq
+
+var CreateLinkRequest = &siIZo
+var CreateLinkRequest_gatewayId = &sM2b0
+var CreateLinkRequest_peerGatewayId = &siYvE
+var CreateLinkRequest_attributes = &sJMk5
+var CreateLinkRequest_httpResponderAllowed = &sKnT3
+var CreateLinkRequest_tags = &sTjht
+var CreateLinkRequest_logSettings = &s6Dvg
+var CreateLinkRequest_timeoutInMillis = &soxTo
+
+var CreateLinkResponse = &sTTUb
+var CreateLinkResponse_gatewayId = &sxOgs
+var CreateLinkResponse_peerGatewayId = &sYc4j
+var CreateLinkResponse_status = &s7iau
+var CreateLinkResponse_createdAt = &sBTfn
+var CreateLinkResponse_updatedAt = &szypL
+var CreateLinkResponse_direction = &sVQ4L
+var CreateLinkResponse_flowModules = &saz8F
+var CreateLinkResponse_pendingFlowModules = &shpie
+var CreateLinkResponse_attributes = &sQSwN
+var CreateLinkResponse_logSettings = &sphFy
+var CreateLinkResponse_connectivityType = &s8ulx
+var CreateLinkResponse_errorDetails = &sIfSM
+var CreateLinkResponse_linkId = &sQeeS
+var CreateLinkResponse_customerProvidedId = &sPW3K
+
+var CreateLinkRoutingRuleRequest = &s79rl
+var CreateLinkRoutingRuleRequest_clientToken = &sHrZl
+var CreateLinkRoutingRuleRequest_gatewayId = &s1gOA
+var CreateLinkRoutingRuleRequest_linkId = &sh4vS
+var CreateLinkRoutingRuleRequest_priority = &szA0u
+var CreateLinkRoutingRuleRequest_conditions = &sqggr
+var CreateLinkRoutingRuleRequest_tags = &s6dnK
+
+var CreateLinkRoutingRuleResponse = &sCtz4
+var CreateLinkRoutingRuleResponse_ruleId = &s0quG
+var CreateLinkRoutingRuleResponse_status = &sc3aa
+var CreateLinkRoutingRuleResponse_createdAt = &sUd4B
+
+var CreateOutboundExternalLinkRequest = &sRRTI
+var CreateOutboundExternalLinkRequest_clientToken = &sqvrw
+var CreateOutboundExternalLinkRequest_gatewayId = &sOpJg
+var CreateOutboundExternalLinkRequest_attributes = &sWcZe
+var CreateOutboundExternalLinkRequest_publicEndpoint = &sHoTw
+var CreateOutboundExternalLinkRequest_logSettings = &syRkI
+var CreateOutboundExternalLinkRequest_tags = &sXuA6
+
+var CreateOutboundExternalLinkResponse = &scfD7
+var CreateOutboundExternalLinkResponse_gatewayId = &sv3OE
+var CreateOutboundExternalLinkResponse_linkId = &s0aPd
+var CreateOutboundExternalLinkResponse_status = &sXOFz
+
+var CreateRequesterGatewayRequest = &sT599
+var CreateRequesterGatewayRequest_vpcId = &sIKJ4
+var CreateRequesterGatewayRequest_subnetIds = &sEbXL
+var CreateRequesterGatewayRequest_securityGroupIds = &skspB
+var CreateRequesterGatewayRequest_clientToken = &scFOw
+var CreateRequesterGatewayRequest_description = &sCLz8
+var CreateRequesterGatewayRequest_tags = &sUgMU
+
+var CreateRequesterGatewayResponse = &sx6VH
+var CreateRequesterGatewayResponse_gatewayId = &sJGZs
+var CreateRequesterGatewayResponse_domainName = &sn8KF
+var CreateRequesterGatewayResponse_status = &s1iii
+
+var CreateResponderGatewayRequest = &slIFo
+var CreateResponderGatewayRequest_vpcId = &s3FSI
+var CreateResponderGatewayRequest_subnetIds = &srLLs
+var CreateResponderGatewayRequest_securityGroupIds = &sCCRT
+var CreateResponderGatewayRequest_domainName = &sU5j3
+var CreateResponderGatewayRequest_port = &sYHxp
+var CreateResponderGatewayRequest_protocol = &sJ4Mm
+var CreateResponderGatewayRequest_listenerConfig = &sh1VW
+var CreateResponderGatewayRequest_trustStoreConfiguration = &sivV5
+var CreateResponderGatewayRequest_managedEndpointConfiguration = &sIWgg
+var CreateResponderGatewayRequest_clientToken = &sG7jr
+var CreateResponderGatewayRequest_description = &s6pol
+var CreateResponderGatewayRequest_tags = &st7Ge
+var CreateResponderGatewayRequest_gatewayType = &sZ0Ti
+var CreateResponderGatewayRequest_clientRoutingPolicy = &s1eSJ
+
+var CreateResponderGatewayResponse = &sgIhb
+var CreateResponderGatewayResponse_gatewayId = &sJjRY
+var CreateResponderGatewayResponse_status = &sf8kb
+var CreateResponderGatewayResponse_listenerConfig = &sfeIJ
+var CreateResponderGatewayResponse_externalInboundEndpoint = &srYxt
+var CreateResponderGatewayResponse_clientRoutingPolicy = &sX4DJ
+
+var DeleteInboundExternalLinkRequest = &siPnE
+var DeleteInboundExternalLinkRequest_gatewayId = &sVMiF
+var DeleteInboundExternalLinkRequest_linkId = &sj8Bu
+
+var DeleteInboundExternalLinkResponse = &sAhlf
+var DeleteInboundExternalLinkResponse_linkId = &s5boJ
+var DeleteInboundExternalLinkResponse_status = &sL5bM
+
+var DeleteLinkRequest = &sXLug
+var DeleteLinkRequest_gatewayId = &sUZcq
+var DeleteLinkRequest_linkId = &sB6pn
+
+var DeleteLinkResponse = &sLvF5
+var DeleteLinkResponse_linkId = &suchD
+var DeleteLinkResponse_status = &s21e0
+
+var DeleteLinkRoutingRuleRequest = &sUwX4
+var DeleteLinkRoutingRuleRequest_gatewayId = &ssrKN
+var DeleteLinkRoutingRuleRequest_linkId = &sBiEL
+var DeleteLinkRoutingRuleRequest_ruleId = &sfGK5
+
+var DeleteLinkRoutingRuleResponse = &sTiOL
+var DeleteLinkRoutingRuleResponse_ruleId = &sedJw
+var DeleteLinkRoutingRuleResponse_status = &sfN5G
+
+var DeleteOutboundExternalLinkRequest = &sHPZp
+var DeleteOutboundExternalLinkRequest_gatewayId = &szI3e
+var DeleteOutboundExternalLinkRequest_linkId = &s7k1g
+
+var DeleteOutboundExternalLinkResponse = &sF4F2
+var DeleteOutboundExternalLinkResponse_linkId = &sAcOF
+var DeleteOutboundExternalLinkResponse_status = &sLBed
+
+var DeleteRequesterGatewayRequest = &seFbJ
+var DeleteRequesterGatewayRequest_gatewayId = &stVv1
+
+var DeleteRequesterGatewayResponse = &shPeB
+var DeleteRequesterGatewayResponse_gatewayId = &stnb7
+var DeleteRequesterGatewayResponse_status = &sD46q
+
+var DeleteResponderGatewayRequest = &s0zZh
+var DeleteResponderGatewayRequest_gatewayId = &s9Au8
+
+var DeleteResponderGatewayResponse = &sEE5y
+var DeleteResponderGatewayResponse_gatewayId = &sKbab
+var DeleteResponderGatewayResponse_status = &spUmY
+
+var DisassociateCertificateRequest = &sCnzB
+var DisassociateCertificateRequest_gatewayId = &sNmPQ
+var DisassociateCertificateRequest_acmCertificateArn = &sjwWj
+
+var DisassociateCertificateResponse = &sErnF
+var DisassociateCertificateResponse_gatewayId = &sKkXO
+var DisassociateCertificateResponse_acmCertificateArn = &sK1Yf
+var DisassociateCertificateResponse_status = &s44a5
+
+var GetAvailableModuleRequest = &sAo86
+var GetAvailableModuleRequest_moduleId = &s5uIQ
+
+var GetAvailableModuleResponse = &sqse5
+var GetAvailableModuleResponse_moduleId = &s58W5
+var GetAvailableModuleResponse_moduleArn = &s004I
+var GetAvailableModuleResponse_moduleName = &sLnrL
+var GetAvailableModuleResponse_description = &stEOz
+var GetAvailableModuleResponse_subscriptionType = &s0eGk
+var GetAvailableModuleResponse_subscriptionStatus = &szuLd
+var GetAvailableModuleResponse_marketplaceProductId = &saLok
+var GetAvailableModuleResponse_createdAt = &stPWX
+
+var GetAvailableModuleVersionRequest = &sWwRB
+var GetAvailableModuleVersionRequest_moduleId = &s7usJ
+var GetAvailableModuleVersionRequest_version = &sCMdO
+
+var GetAvailableModuleVersionResponse = &s2DMf
+var GetAvailableModuleVersionResponse_moduleId = &sXNBh
+var GetAvailableModuleVersionResponse_version = &sIC75
+var GetAvailableModuleVersionResponse_moduleVersionArn = &sb1lL
+var GetAvailableModuleVersionResponse_status = &ssdiC
+var GetAvailableModuleVersionResponse_permissions = &s9kt4
+var GetAvailableModuleVersionResponse_configurableActions = &seQL4
+var GetAvailableModuleVersionResponse_configurationSchema = &slLt6
+var GetAvailableModuleVersionResponse_releaseNotes = &skG1Z
+var GetAvailableModuleVersionResponse_createdAt = &sSmUf
+var GetAvailableModuleVersionResponse_updatedAt = &soQ5I
+
+var GetCertificateAssociationRequest = &sQ7Kc
+var GetCertificateAssociationRequest_gatewayId = &sCCtJ
+var GetCertificateAssociationRequest_acmCertificateArn = &sPFVf
+
+var GetCertificateAssociationResponse = &snLiL
+var GetCertificateAssociationResponse_gatewayId = &sqA7Q
+var GetCertificateAssociationResponse_acmCertificateArn = &s21nB
+var GetCertificateAssociationResponse_status = &suzvT
+var GetCertificateAssociationResponse_associatedAt = &sUEBf
+var GetCertificateAssociationResponse_updatedAt = &sIdZZ
+var GetCertificateAssociationResponse_errorDetails = &sNIx9
+
+var GetInboundExternalLinkRequest = &sJUvi
+var GetInboundExternalLinkRequest_gatewayId = &suX2x
+var GetInboundExternalLinkRequest_linkId = &s7qvm
+
+var GetInboundExternalLinkResponse = &sLoQy
+var GetInboundExternalLinkResponse_gatewayId = &sUnWq
+var GetInboundExternalLinkResponse_linkId = &sOZ5I
+var GetInboundExternalLinkResponse_status = &sFSFL
+var GetInboundExternalLinkResponse_domainName = &sIIKc
+var GetInboundExternalLinkResponse_flowModules = &sikAp
+var GetInboundExternalLinkResponse_pendingFlowModules = &s2RoO
+var GetInboundExternalLinkResponse_attributes = &stE8u
+var GetInboundExternalLinkResponse_createdAt = &sIEgk
+var GetInboundExternalLinkResponse_updatedAt = &sGBGV
+var GetInboundExternalLinkResponse_tags = &szRM1
+var GetInboundExternalLinkResponse_logSettings = &syOSY
+var GetInboundExternalLinkResponse_connectivityType = &soFVR
+var GetInboundExternalLinkResponse_errorDetails = &sCauC
+var GetInboundExternalLinkResponse_lockToken = &scK4v
+var GetInboundExternalLinkResponse_flows = &sWZJp
+
+var GetLinkRequest = &s34KH
+var GetLinkRequest_gatewayId = &sbTL0
+var GetLinkRequest_linkId = &sUCZD
+
+var GetLinkResponse = &sqrg6
+var GetLinkResponse_gatewayId = &sJM5r
+var GetLinkResponse_peerGatewayId = &stKjR
+var GetLinkResponse_status = &s9Hre
+var GetLinkResponse_createdAt = &sGkNL
+var GetLinkResponse_updatedAt = &siK2I
+var GetLinkResponse_direction = &s49oy
+var GetLinkResponse_flowModules = &sgv6A
+var GetLinkResponse_pendingFlowModules = &sq51w
+var GetLinkResponse_attributes = &sVolA
+var GetLinkResponse_logSettings = &sNTmW
+var GetLinkResponse_connectivityType = &shaU6
+var GetLinkResponse_errorDetails = &snnIW
+var GetLinkResponse_linkId = &sA0UX
+var GetLinkResponse_tags = &shi50
+var GetLinkResponse_httpResponderAllowed = &snnAT
+var GetLinkResponse_timeoutInMillis = &sJctm
+var GetLinkResponse_lockToken = &skHFH
+var GetLinkResponse_flows = &s71oA
+
+var GetLinkRoutingRuleRequest = &sEBfi
+var GetLinkRoutingRuleRequest_gatewayId = &sqIQg
+var GetLinkRoutingRuleRequest_linkId = &sZtw4
+var GetLinkRoutingRuleRequest_ruleId = &smp1a
+
+var GetLinkRoutingRuleResponse = &saAsk
+var GetLinkRoutingRuleResponse_gatewayId = &sZPRP
+var GetLinkRoutingRuleResponse_linkId = &sSzqn
+var GetLinkRoutingRuleResponse_ruleId = &sFhQY
+var GetLinkRoutingRuleResponse_priority = &s0b4K
+var GetLinkRoutingRuleResponse_conditions = &sBlCh
+var GetLinkRoutingRuleResponse_status = &saRdT
+var GetLinkRoutingRuleResponse_createdAt = &sUhW6
+var GetLinkRoutingRuleResponse_updatedAt = &sbk1t
+var GetLinkRoutingRuleResponse_tags = &scF5p
+var GetLinkRoutingRuleResponse_errorDetails = &sxsZP
+
+var GetOutboundExternalLinkRequest = &s7uzL
+var GetOutboundExternalLinkRequest_gatewayId = &sSjOk
+var GetOutboundExternalLinkRequest_linkId = &sbKdB
+
+var GetOutboundExternalLinkResponse = &s80nr
+var GetOutboundExternalLinkResponse_gatewayId = &s8V8Y
+var GetOutboundExternalLinkResponse_linkId = &sFnlF
+var GetOutboundExternalLinkResponse_status = &sKAXc
+var GetOutboundExternalLinkResponse_publicEndpoint = &sr6T3
+var GetOutboundExternalLinkResponse_flowModules = &soRl7
+var GetOutboundExternalLinkResponse_pendingFlowModules = &smKbB
+var GetOutboundExternalLinkResponse_attributes = &spCId
+var GetOutboundExternalLinkResponse_createdAt = &sgBE3
+var GetOutboundExternalLinkResponse_updatedAt = &sYYYr
+var GetOutboundExternalLinkResponse_tags = &sQQUf
+var GetOutboundExternalLinkResponse_logSettings = &swqTD
+var GetOutboundExternalLinkResponse_connectivityType = &sftAc
+var GetOutboundExternalLinkResponse_errorDetails = &sQ1Mp
+var GetOutboundExternalLinkResponse_lockToken = &s3EJW
+var GetOutboundExternalLinkResponse_flows = &sie2Y
+
+var GetRequesterGatewayRequest = &s9q98
+var GetRequesterGatewayRequest_gatewayId = &sVilg
+
+var GetRequesterGatewayResponse = &sbiAr
+var GetRequesterGatewayResponse_status = &sfpZ7
+var GetRequesterGatewayResponse_domainName = &skpi8
+var GetRequesterGatewayResponse_description = &smvg4
+var GetRequesterGatewayResponse_createdAt = &s8XoP
+var GetRequesterGatewayResponse_updatedAt = &s2FCU
+var GetRequesterGatewayResponse_errorDetails = &sh79X
+var GetRequesterGatewayResponse_vpcId = &syLmn
+var GetRequesterGatewayResponse_subnetIds = &smLuX
+var GetRequesterGatewayResponse_securityGroupIds = &sKatf
+var GetRequesterGatewayResponse_gatewayId = &sWJZd
+var GetRequesterGatewayResponse_tags = &siTpp
+var GetRequesterGatewayResponse_activeLinksCount = &sMrMP
+var GetRequesterGatewayResponse_totalLinksCount = &sgJ1A
+
+var GetResponderGatewayRequest = &suFEs
+var GetResponderGatewayRequest_gatewayId = &sZW5V
+
+var GetResponderGatewayResponse = &s3N8G
+var GetResponderGatewayResponse_vpcId = &sW4hH
+var GetResponderGatewayResponse_subnetIds = &sCHgb
+var GetResponderGatewayResponse_securityGroupIds = &sUVLi
+var GetResponderGatewayResponse_status = &sMipz
+var GetResponderGatewayResponse_description = &s01ma
+var GetResponderGatewayResponse_createdAt = &sQhHy
+var GetResponderGatewayResponse_updatedAt = &sbHgJ
+var GetResponderGatewayResponse_errorDetails = &siIG5
+var GetResponderGatewayResponse_domainName = &sGYOI
+var GetResponderGatewayResponse_port = &sSBKp
+var GetResponderGatewayResponse_protocol = &s0QnX
+var GetResponderGatewayResponse_listenerConfig = &s1iIj
+var GetResponderGatewayResponse_trustStoreConfiguration = &sjyRw
+var GetResponderGatewayResponse_managedEndpointConfiguration = &sCJFd
+var GetResponderGatewayResponse_gatewayId = &s3VQA
+var GetResponderGatewayResponse_tags = &snnHr
+var GetResponderGatewayResponse_activeLinksCount = &sRqks
+var GetResponderGatewayResponse_totalLinksCount = &s6bfm
+var GetResponderGatewayResponse_linksRequestedCount = &sVVpo
+var GetResponderGatewayResponse_gatewayType = &sYyQu
+var GetResponderGatewayResponse_externalInboundEndpoint = &sTGEY
+var GetResponderGatewayResponse_clientRoutingPolicy = &sCEuB
+
+var GetUpdateRequest = &sTPbc
+var GetUpdateRequest_gatewayId = &scIs3
+var GetUpdateRequest_updateId = &srtbJ
+
+var GetUpdateResponse = &sh9v5
+var GetUpdateResponse_update = &sFTco
+
+var ListAvailableModulesRequest = &sv6wg
+var ListAvailableModulesRequest_subscriptionType = &sLNNt
+var ListAvailableModulesRequest_maxResults = &sxJ3g
+var ListAvailableModulesRequest_nextToken = &sUnNY
+
+var ListAvailableModulesResponse = &sTTqE
+var ListAvailableModulesResponse_modules = &sKABa
+var ListAvailableModulesResponse_nextToken = &sjWlz
+
+var ListAvailableModuleVersionsRequest = &sogFD
+var ListAvailableModuleVersionsRequest_moduleId = &sMGpV
+var ListAvailableModuleVersionsRequest_status = &sWOGN
+var ListAvailableModuleVersionsRequest_maxResults = &sQr7L
+var ListAvailableModuleVersionsRequest_nextToken = &s6BTe
+
+var ListAvailableModuleVersionsResponse = &s3EUk
+var ListAvailableModuleVersionsResponse_moduleId = &sP8Hi
+var ListAvailableModuleVersionsResponse_versions = &sXoN8
+var ListAvailableModuleVersionsResponse_nextToken = &sjJMj
+
+var ListCertificateAssociationsRequest = &sWWxx
+var ListCertificateAssociationsRequest_gatewayId = &sBJbs
+var ListCertificateAssociationsRequest_nextToken = &s1V1H
+var ListCertificateAssociationsRequest_maxResults = &smMih
+
+var ListCertificateAssociationsResponse = &sdoPc
+var ListCertificateAssociationsResponse_certificateAssociations = &sx1yf
+var ListCertificateAssociationsResponse_nextToken = &sKaFb
+
+var ListLinkRoutingRulesRequest = &srEEv
+var ListLinkRoutingRulesRequest_gatewayId = &szk4y
+var ListLinkRoutingRulesRequest_linkId = &sTpdl
+var ListLinkRoutingRulesRequest_nextToken = &s6DIB
+var ListLinkRoutingRulesRequest_maxResults = &sr549
+
+var ListLinkRoutingRulesResponse = &sr7P8
+var ListLinkRoutingRulesResponse_rules = &sIWOo
+var ListLinkRoutingRulesResponse_nextToken = &sRO6w
+
+var ListLinksRequest = &sKzAu
+var ListLinksRequest_gatewayId = &swizf
+var ListLinksRequest_nextToken = &svu78
+var ListLinksRequest_maxResults = &sWqpc
+
+var ListLinksResponse = &s8BKC
+var ListLinksResponse_links = &sKzee
+var ListLinksResponse_nextToken = &sCrVD
+
+var ListRequesterGatewaysRequest = &sr0KQ
+var ListRequesterGatewaysRequest_maxResults = &sJx3w
+var ListRequesterGatewaysRequest_nextToken = &sArtd
+
+var ListRequesterGatewaysResponse = &shwSa
+var ListRequesterGatewaysResponse_gatewayIds = &sIOZz
+var ListRequesterGatewaysResponse_nextToken = &sX7e4
+
+var ListResponderGatewaysRequest = &sAgwk
+var ListResponderGatewaysRequest_maxResults = &sF9xI
+var ListResponderGatewaysRequest_nextToken = &svLjj
+
+var ListResponderGatewaysResponse = &sTHNv
+var ListResponderGatewaysResponse_gatewayIds = &sxBuu
+var ListResponderGatewaysResponse_nextToken = &svpFJ
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ListUpdatesRequest = &sihc7
+var ListUpdatesRequest_gatewayId = &s589x
+var ListUpdatesRequest_linkId = &sKQR7
+var ListUpdatesRequest_ruleId = &s7Vri
+var ListUpdatesRequest_type = &s9GIW
+var ListUpdatesRequest_status = &sTaS0
+var ListUpdatesRequest_nextToken = &s4dGK
+var ListUpdatesRequest_maxResults = &sq0R0
+
+var ListUpdatesResponse = &s4Qb1
+var ListUpdatesResponse_updates = &s4A9r
+var ListUpdatesResponse_nextToken = &sqtUg
+
+var PutLinkFlowsRequest = &sfiwb
+var PutLinkFlowsRequest_gatewayId = &ssH6c
+var PutLinkFlowsRequest_linkId = &sWy8E
+var PutLinkFlowsRequest_clientToken = &scTA7
+var PutLinkFlowsRequest_lockToken = &s8wbl
+var PutLinkFlowsRequest_flows = &s7GnQ
+
+var PutLinkFlowsResponse = &srde7
+var PutLinkFlowsResponse_gatewayId = &sBdUV
+var PutLinkFlowsResponse_linkId = &ssKh4
+var PutLinkFlowsResponse_status = &s4KbH
+var PutLinkFlowsResponse_updateId = &symOY
+
+var RejectLinkRequest = &svbwb
+var RejectLinkRequest_gatewayId = &s8Dmo
+var RejectLinkRequest_linkId = &s23D6
+
+var RejectLinkResponse = &sOaJK
+var RejectLinkResponse_gatewayId = &s89lj
+var RejectLinkResponse_peerGatewayId = &slKia
+var RejectLinkResponse_status = &sIMwt
+var RejectLinkResponse_createdAt = &sVVhJ
+var RejectLinkResponse_updatedAt = &su7dv
+var RejectLinkResponse_direction = &sAajA
+var RejectLinkResponse_flowModules = &sziN6
+var RejectLinkResponse_pendingFlowModules = &sEvd1
+var RejectLinkResponse_attributes = &srNaG
+var RejectLinkResponse_logSettings = &sTqb5
+var RejectLinkResponse_connectivityType = &s4OvR
+var RejectLinkResponse_errorDetails = &sQvDc
+var RejectLinkResponse_linkId = &sRk8h
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateLinkRequest = &sEltk
+var UpdateLinkRequest_gatewayId = &sWe2b
+var UpdateLinkRequest_linkId = &sID3I
+var UpdateLinkRequest_logSettings = &sJ8Go
+var UpdateLinkRequest_timeoutInMillis = &syH97
+var UpdateLinkRequest_clientToken = &st73T
+
+var UpdateLinkModuleFlowRequest = &s0UxK
+var UpdateLinkModuleFlowRequest_clientToken = &sSnPG
+var UpdateLinkModuleFlowRequest_gatewayId = &s3eWN
+var UpdateLinkModuleFlowRequest_linkId = &slbvs
+var UpdateLinkModuleFlowRequest_modules = &sdk4H
+
+var UpdateLinkModuleFlowResponse = &sCJrM
+var UpdateLinkModuleFlowResponse_gatewayId = &szHnq
+var UpdateLinkModuleFlowResponse_linkId = &st5rc
+var UpdateLinkModuleFlowResponse_status = &sII9p
+var UpdateLinkModuleFlowResponse_updateId = &svHgf
+
+var UpdateLinkResponse = &scMUe
+var UpdateLinkResponse_linkId = &sxfVh
+var UpdateLinkResponse_status = &sUaym
+var UpdateLinkResponse_updateId = &s8Y1D
+
+var UpdateLinkRoutingRuleRequest = &sN7jq
+var UpdateLinkRoutingRuleRequest_gatewayId = &sWvLQ
+var UpdateLinkRoutingRuleRequest_linkId = &sUTji
+var UpdateLinkRoutingRuleRequest_ruleId = &scKOi
+var UpdateLinkRoutingRuleRequest_priority = &sQQao
+var UpdateLinkRoutingRuleRequest_conditions = &shMM4
+var UpdateLinkRoutingRuleRequest_clientToken = &sLeMF
+
+var UpdateLinkRoutingRuleResponse = &suHe0
+var UpdateLinkRoutingRuleResponse_ruleId = &sU48e
+var UpdateLinkRoutingRuleResponse_status = &sOsBd
+var UpdateLinkRoutingRuleResponse_updatedAt = &slEJA
+var UpdateLinkRoutingRuleResponse_updateId = &sWrpd
+
+var UpdateRequesterGatewayRequest = &se8D7
+var UpdateRequesterGatewayRequest_clientToken = &soZBy
+var UpdateRequesterGatewayRequest_gatewayId = &sKRiy
+var UpdateRequesterGatewayRequest_description = &sdubO
+
+var UpdateRequesterGatewayResponse = &sgU9q
+var UpdateRequesterGatewayResponse_gatewayId = &sfxrh
+var UpdateRequesterGatewayResponse_status = &sLWks
+
+var UpdateResponderGatewayRequest = &sECFL
+var UpdateResponderGatewayRequest_domainName = &sCL41
+var UpdateResponderGatewayRequest_port = &sirTt
+var UpdateResponderGatewayRequest_protocol = &sfVOn
+var UpdateResponderGatewayRequest_listenerConfig = &ssUeS
+var UpdateResponderGatewayRequest_trustStoreConfiguration = &sBpTE
+var UpdateResponderGatewayRequest_managedEndpointConfiguration = &soNGo
+var UpdateResponderGatewayRequest_clientToken = &scIXo
+var UpdateResponderGatewayRequest_gatewayId = &stEVe
+var UpdateResponderGatewayRequest_description = &sUI3r
+var UpdateResponderGatewayRequest_clientRoutingPolicy = &sZJ0M
+
+var UpdateResponderGatewayResponse = &s0P3z
+var UpdateResponderGatewayResponse_gatewayId = &sFH3B
+var UpdateResponderGatewayResponse_status = &seAfQ
+var UpdateResponderGatewayResponse_clientRoutingPolicy = &s8ARI
+var UpdateResponderGatewayResponse_updateId = &sXjR0
+
+var RTBFabric = &smithy.ServiceSchema{Schema: &saUlk, Version: "2023-05-15"}

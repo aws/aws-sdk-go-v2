@@ -7,1785 +7,1586 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateAwsLogSource                                                  smithy.SchemaExtensions
-	eCreateCustomLogSource                                               smithy.SchemaExtensions
-	eCreateDataLake                                                      smithy.SchemaExtensions
-	eCreateDataLakeExceptionSubscription                                 smithy.SchemaExtensions
-	eCreateDataLakeOrganizationConfiguration                             smithy.SchemaExtensions
-	eCreateSubscriber                                                    smithy.SchemaExtensions
-	eCreateSubscriberNotification                                        smithy.SchemaExtensions
-	eDeleteAwsLogSource                                                  smithy.SchemaExtensions
-	eDeleteCustomLogSource                                               smithy.SchemaExtensions
-	eDeleteDataLake                                                      smithy.SchemaExtensions
-	eDeleteDataLakeExceptionSubscription                                 smithy.SchemaExtensions
-	eDeleteDataLakeOrganizationConfiguration                             smithy.SchemaExtensions
-	eDeleteSubscriber                                                    smithy.SchemaExtensions
-	eDeleteSubscriberNotification                                        smithy.SchemaExtensions
-	eDeregisterDataLakeDelegatedAdministrator                            smithy.SchemaExtensions
-	eGetDataLakeExceptionSubscription                                    smithy.SchemaExtensions
-	eGetDataLakeOrganizationConfiguration                                smithy.SchemaExtensions
-	eGetDataLakeSources                                                  smithy.SchemaExtensions
-	eGetSubscriber                                                       smithy.SchemaExtensions
-	eListDataLakeExceptions                                              smithy.SchemaExtensions
-	eListDataLakes                                                       smithy.SchemaExtensions
-	eListLogSources                                                      smithy.SchemaExtensions
-	eListSubscribers                                                     smithy.SchemaExtensions
-	eListTagsForResource                                                 smithy.SchemaExtensions
-	eRegisterDataLakeDelegatedAdministrator                              smithy.SchemaExtensions
-	eTagResource                                                         smithy.SchemaExtensions
-	eUntagResource                                                       smithy.SchemaExtensions
-	eUpdateDataLake                                                      smithy.SchemaExtensions
-	eUpdateDataLakeExceptionSubscription                                 smithy.SchemaExtensions
-	eUpdateSubscriber                                                    smithy.SchemaExtensions
-	eUpdateSubscriberNotification                                        smithy.SchemaExtensions
-	e_SecurityLake                                                       smithy.SchemaExtensions
-	eAccessDeniedException                                               smithy.SchemaExtensions
-	eAccessDeniedException_message                                       smithy.SchemaExtensions
-	eAccessDeniedException_errorCode                                     smithy.SchemaExtensions
-	eAccessType                                                          smithy.SchemaExtensions
-	eAccessType_LAKEFORMATION                                            smithy.SchemaExtensions
-	eAccessType_S3                                                       smithy.SchemaExtensions
-	e_AccessTypeList                                                     smithy.SchemaExtensions
-	e_AccessTypeList_member                                              smithy.SchemaExtensions
-	e_AccountList                                                        smithy.SchemaExtensions
-	e_AccountList_member                                                 smithy.SchemaExtensions
-	e_AmazonResourceName                                                 smithy.SchemaExtensions
-	e_AwsAccountId                                                       smithy.SchemaExtensions
-	eAwsIdentity                                                         smithy.SchemaExtensions
-	eAwsIdentity_principal                                               smithy.SchemaExtensions
-	eAwsIdentity_externalId                                              smithy.SchemaExtensions
-	eAwsLogSourceConfiguration                                           smithy.SchemaExtensions
-	eAwsLogSourceConfiguration_accounts                                  smithy.SchemaExtensions
-	eAwsLogSourceConfiguration_regions                                   smithy.SchemaExtensions
-	eAwsLogSourceConfiguration_sourceName                                smithy.SchemaExtensions
-	eAwsLogSourceConfiguration_sourceVersion                             smithy.SchemaExtensions
-	e_AwsLogSourceConfigurationList                                      smithy.SchemaExtensions
-	e_AwsLogSourceConfigurationList_member                               smithy.SchemaExtensions
-	eAwsLogSourceName                                                    smithy.SchemaExtensions
-	eAwsLogSourceName_ROUTE53                                            smithy.SchemaExtensions
-	eAwsLogSourceName_VPC_FLOW                                           smithy.SchemaExtensions
-	eAwsLogSourceName_SH_FINDINGS                                        smithy.SchemaExtensions
-	eAwsLogSourceName_CLOUD_TRAIL_MGMT                                   smithy.SchemaExtensions
-	eAwsLogSourceName_LAMBDA_EXECUTION                                   smithy.SchemaExtensions
-	eAwsLogSourceName_S3_DATA                                            smithy.SchemaExtensions
-	eAwsLogSourceName_EKS_AUDIT                                          smithy.SchemaExtensions
-	eAwsLogSourceName_WAF                                                smithy.SchemaExtensions
-	eAwsLogSourceResource                                                smithy.SchemaExtensions
-	eAwsLogSourceResource_sourceName                                     smithy.SchemaExtensions
-	eAwsLogSourceResource_sourceVersion                                  smithy.SchemaExtensions
-	e_AwsLogSourceResourceList                                           smithy.SchemaExtensions
-	e_AwsLogSourceResourceList_member                                    smithy.SchemaExtensions
-	e_AwsLogSourceVersion                                                smithy.SchemaExtensions
-	e_AwsPrincipal                                                       smithy.SchemaExtensions
-	eBadRequestException                                                 smithy.SchemaExtensions
-	eBadRequestException_message                                         smithy.SchemaExtensions
-	eConflictException                                                   smithy.SchemaExtensions
-	eConflictException_message                                           smithy.SchemaExtensions
-	eConflictException_resourceName                                      smithy.SchemaExtensions
-	eConflictException_resourceType                                      smithy.SchemaExtensions
-	eCustomLogSourceAttributes                                           smithy.SchemaExtensions
-	eCustomLogSourceAttributes_crawlerArn                                smithy.SchemaExtensions
-	eCustomLogSourceAttributes_databaseArn                               smithy.SchemaExtensions
-	eCustomLogSourceAttributes_tableArn                                  smithy.SchemaExtensions
-	eCustomLogSourceConfiguration                                        smithy.SchemaExtensions
-	eCustomLogSourceConfiguration_crawlerConfiguration                   smithy.SchemaExtensions
-	eCustomLogSourceConfiguration_providerIdentity                       smithy.SchemaExtensions
-	eCustomLogSourceCrawlerConfiguration                                 smithy.SchemaExtensions
-	eCustomLogSourceCrawlerConfiguration_roleArn                         smithy.SchemaExtensions
-	e_CustomLogSourceName                                                smithy.SchemaExtensions
-	eCustomLogSourceProvider                                             smithy.SchemaExtensions
-	eCustomLogSourceProvider_roleArn                                     smithy.SchemaExtensions
-	eCustomLogSourceProvider_location                                    smithy.SchemaExtensions
-	eCustomLogSourceResource                                             smithy.SchemaExtensions
-	eCustomLogSourceResource_sourceName                                  smithy.SchemaExtensions
-	eCustomLogSourceResource_sourceVersion                               smithy.SchemaExtensions
-	eCustomLogSourceResource_provider                                    smithy.SchemaExtensions
-	eCustomLogSourceResource_attributes                                  smithy.SchemaExtensions
-	e_CustomLogSourceVersion                                             smithy.SchemaExtensions
-	eDataLakeAutoEnableNewAccountConfiguration                           smithy.SchemaExtensions
-	eDataLakeAutoEnableNewAccountConfiguration_region                    smithy.SchemaExtensions
-	eDataLakeAutoEnableNewAccountConfiguration_sources                   smithy.SchemaExtensions
-	e_DataLakeAutoEnableNewAccountConfigurationList                      smithy.SchemaExtensions
-	e_DataLakeAutoEnableNewAccountConfigurationList_member               smithy.SchemaExtensions
-	eDataLakeConfiguration                                               smithy.SchemaExtensions
-	eDataLakeConfiguration_region                                        smithy.SchemaExtensions
-	eDataLakeConfiguration_encryptionConfiguration                       smithy.SchemaExtensions
-	eDataLakeConfiguration_lifecycleConfiguration                        smithy.SchemaExtensions
-	eDataLakeConfiguration_replicationConfiguration                      smithy.SchemaExtensions
-	e_DataLakeConfigurationList                                          smithy.SchemaExtensions
-	e_DataLakeConfigurationList_member                                   smithy.SchemaExtensions
-	eDataLakeEncryptionConfiguration                                     smithy.SchemaExtensions
-	eDataLakeEncryptionConfiguration_kmsKeyId                            smithy.SchemaExtensions
-	eDataLakeException                                                   smithy.SchemaExtensions
-	eDataLakeException_region                                            smithy.SchemaExtensions
-	eDataLakeException_exception                                         smithy.SchemaExtensions
-	eDataLakeException_remediation                                       smithy.SchemaExtensions
-	eDataLakeException_timestamp                                         smithy.SchemaExtensions
-	e_DataLakeExceptionList                                              smithy.SchemaExtensions
-	e_DataLakeExceptionList_member                                       smithy.SchemaExtensions
-	eDataLakeLifecycleConfiguration                                      smithy.SchemaExtensions
-	eDataLakeLifecycleConfiguration_expiration                           smithy.SchemaExtensions
-	eDataLakeLifecycleConfiguration_transitions                          smithy.SchemaExtensions
-	eDataLakeLifecycleExpiration                                         smithy.SchemaExtensions
-	eDataLakeLifecycleExpiration_days                                    smithy.SchemaExtensions
-	eDataLakeLifecycleTransition                                         smithy.SchemaExtensions
-	eDataLakeLifecycleTransition_storageClass                            smithy.SchemaExtensions
-	eDataLakeLifecycleTransition_days                                    smithy.SchemaExtensions
-	e_DataLakeLifecycleTransitionList                                    smithy.SchemaExtensions
-	e_DataLakeLifecycleTransitionList_member                             smithy.SchemaExtensions
-	eDataLakeReplicationConfiguration                                    smithy.SchemaExtensions
-	eDataLakeReplicationConfiguration_regions                            smithy.SchemaExtensions
-	eDataLakeReplicationConfiguration_roleArn                            smithy.SchemaExtensions
-	eDataLakeResource                                                    smithy.SchemaExtensions
-	eDataLakeResource_dataLakeArn                                        smithy.SchemaExtensions
-	eDataLakeResource_region                                             smithy.SchemaExtensions
-	eDataLakeResource_s3BucketArn                                        smithy.SchemaExtensions
-	eDataLakeResource_encryptionConfiguration                            smithy.SchemaExtensions
-	eDataLakeResource_lifecycleConfiguration                             smithy.SchemaExtensions
-	eDataLakeResource_replicationConfiguration                           smithy.SchemaExtensions
-	eDataLakeResource_createStatus                                       smithy.SchemaExtensions
-	eDataLakeResource_updateStatus                                       smithy.SchemaExtensions
-	e_DataLakeResourceList                                               smithy.SchemaExtensions
-	e_DataLakeResourceList_member                                        smithy.SchemaExtensions
-	eDataLakeSource                                                      smithy.SchemaExtensions
-	eDataLakeSource_account                                              smithy.SchemaExtensions
-	eDataLakeSource_sourceName                                           smithy.SchemaExtensions
-	eDataLakeSource_eventClasses                                         smithy.SchemaExtensions
-	eDataLakeSource_sourceStatuses                                       smithy.SchemaExtensions
-	e_DataLakeSourceList                                                 smithy.SchemaExtensions
-	e_DataLakeSourceList_member                                          smithy.SchemaExtensions
-	eDataLakeSourceStatus                                                smithy.SchemaExtensions
-	eDataLakeSourceStatus_resource                                       smithy.SchemaExtensions
-	eDataLakeSourceStatus_status                                         smithy.SchemaExtensions
-	e_DataLakeSourceStatusList                                           smithy.SchemaExtensions
-	e_DataLakeSourceStatusList_member                                    smithy.SchemaExtensions
-	eDataLakeStatus                                                      smithy.SchemaExtensions
-	eDataLakeStatus_INITIALIZED                                          smithy.SchemaExtensions
-	eDataLakeStatus_PENDING                                              smithy.SchemaExtensions
-	eDataLakeStatus_COMPLETED                                            smithy.SchemaExtensions
-	eDataLakeStatus_FAILED                                               smithy.SchemaExtensions
-	e_DataLakeStorageClass                                               smithy.SchemaExtensions
-	eDataLakeUpdateException                                             smithy.SchemaExtensions
-	eDataLakeUpdateException_reason                                      smithy.SchemaExtensions
-	eDataLakeUpdateException_code                                        smithy.SchemaExtensions
-	eDataLakeUpdateStatus                                                smithy.SchemaExtensions
-	eDataLakeUpdateStatus_requestId                                      smithy.SchemaExtensions
-	eDataLakeUpdateStatus_status                                         smithy.SchemaExtensions
-	eDataLakeUpdateStatus_exception                                      smithy.SchemaExtensions
-	e_DescriptionString                                                  smithy.SchemaExtensions
-	e_ExternalId                                                         smithy.SchemaExtensions
-	eHttpMethod                                                          smithy.SchemaExtensions
-	eHttpMethod_POST                                                     smithy.SchemaExtensions
-	eHttpMethod_PUT                                                      smithy.SchemaExtensions
-	eHttpsNotificationConfiguration                                      smithy.SchemaExtensions
-	eHttpsNotificationConfiguration_endpoint                             smithy.SchemaExtensions
-	eHttpsNotificationConfiguration_authorizationApiKeyName              smithy.SchemaExtensions
-	eHttpsNotificationConfiguration_authorizationApiKeyValue             smithy.SchemaExtensions
-	eHttpsNotificationConfiguration_httpMethod                           smithy.SchemaExtensions
-	eHttpsNotificationConfiguration_targetRoleArn                        smithy.SchemaExtensions
-	eInternalServerException                                             smithy.SchemaExtensions
-	eInternalServerException_message                                     smithy.SchemaExtensions
-	eLogSource                                                           smithy.SchemaExtensions
-	eLogSource_account                                                   smithy.SchemaExtensions
-	eLogSource_region                                                    smithy.SchemaExtensions
-	eLogSource_sources                                                   smithy.SchemaExtensions
-	e_LogSourceList                                                      smithy.SchemaExtensions
-	e_LogSourceList_member                                               smithy.SchemaExtensions
-	eLogSourceResource                                                   smithy.SchemaExtensions
-	eLogSourceResource_awsLogSource                                      smithy.SchemaExtensions
-	eLogSourceResource_customLogSource                                   smithy.SchemaExtensions
-	e_LogSourceResourceList                                              smithy.SchemaExtensions
-	e_LogSourceResourceList_member                                       smithy.SchemaExtensions
-	e_MaxResults                                                         smithy.SchemaExtensions
-	e_NextToken                                                          smithy.SchemaExtensions
-	eNotificationConfiguration                                           smithy.SchemaExtensions
-	eNotificationConfiguration_sqsNotificationConfiguration              smithy.SchemaExtensions
-	eNotificationConfiguration_httpsNotificationConfiguration            smithy.SchemaExtensions
-	e_OcsfEventClass                                                     smithy.SchemaExtensions
-	e_OcsfEventClassList                                                 smithy.SchemaExtensions
-	e_OcsfEventClassList_member                                          smithy.SchemaExtensions
-	e_Region                                                             smithy.SchemaExtensions
-	e_RegionList                                                         smithy.SchemaExtensions
-	e_RegionList_member                                                  smithy.SchemaExtensions
-	eResourceNotFoundException                                           smithy.SchemaExtensions
-	eResourceNotFoundException_message                                   smithy.SchemaExtensions
-	eResourceNotFoundException_resourceName                              smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                              smithy.SchemaExtensions
-	e_ResourceShareArn                                                   smithy.SchemaExtensions
-	e_ResourceShareName                                                  smithy.SchemaExtensions
-	e_RoleArn                                                            smithy.SchemaExtensions
-	e_S3BucketArn                                                        smithy.SchemaExtensions
-	e_S3URI                                                              smithy.SchemaExtensions
-	e_SafeString                                                         smithy.SchemaExtensions
-	eSourceCollectionStatus                                              smithy.SchemaExtensions
-	eSourceCollectionStatus_COLLECTING                                   smithy.SchemaExtensions
-	eSourceCollectionStatus_MISCONFIGURED                                smithy.SchemaExtensions
-	eSourceCollectionStatus_NOT_COLLECTING                               smithy.SchemaExtensions
-	eSqsNotificationConfiguration                                        smithy.SchemaExtensions
-	eSubscriberResource                                                  smithy.SchemaExtensions
-	eSubscriberResource_subscriberId                                     smithy.SchemaExtensions
-	eSubscriberResource_subscriberArn                                    smithy.SchemaExtensions
-	eSubscriberResource_subscriberIdentity                               smithy.SchemaExtensions
-	eSubscriberResource_subscriberName                                   smithy.SchemaExtensions
-	eSubscriberResource_subscriberDescription                            smithy.SchemaExtensions
-	eSubscriberResource_sources                                          smithy.SchemaExtensions
-	eSubscriberResource_accessTypes                                      smithy.SchemaExtensions
-	eSubscriberResource_roleArn                                          smithy.SchemaExtensions
-	eSubscriberResource_s3BucketArn                                      smithy.SchemaExtensions
-	eSubscriberResource_subscriberEndpoint                               smithy.SchemaExtensions
-	eSubscriberResource_subscriberStatus                                 smithy.SchemaExtensions
-	eSubscriberResource_resourceShareArn                                 smithy.SchemaExtensions
-	eSubscriberResource_resourceShareName                                smithy.SchemaExtensions
-	eSubscriberResource_createdAt                                        smithy.SchemaExtensions
-	eSubscriberResource_updatedAt                                        smithy.SchemaExtensions
-	e_SubscriberResourceList                                             smithy.SchemaExtensions
-	e_SubscriberResourceList_member                                      smithy.SchemaExtensions
-	eSubscriberStatus                                                    smithy.SchemaExtensions
-	eSubscriberStatus_ACTIVE                                             smithy.SchemaExtensions
-	eSubscriberStatus_DEACTIVATED                                        smithy.SchemaExtensions
-	eSubscriberStatus_PENDING                                            smithy.SchemaExtensions
-	eSubscriberStatus_READY                                              smithy.SchemaExtensions
-	e_SubscriptionProtocol                                               smithy.SchemaExtensions
-	eTag                                                                 smithy.SchemaExtensions
-	eTag_key                                                             smithy.SchemaExtensions
-	eTag_value                                                           smithy.SchemaExtensions
-	e_TagKey                                                             smithy.SchemaExtensions
-	e_TagKeyList                                                         smithy.SchemaExtensions
-	e_TagKeyList_member                                                  smithy.SchemaExtensions
-	e_TagList                                                            smithy.SchemaExtensions
-	e_TagList_member                                                     smithy.SchemaExtensions
-	e_TagValue                                                           smithy.SchemaExtensions
-	eThrottlingException                                                 smithy.SchemaExtensions
-	eThrottlingException_message                                         smithy.SchemaExtensions
-	eThrottlingException_serviceCode                                     smithy.SchemaExtensions
-	eThrottlingException_quotaCode                                       smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                               smithy.SchemaExtensions
-	e_UUID                                                               smithy.SchemaExtensions
-	eCreateAwsLogSourceRequest                                           smithy.SchemaExtensions
-	eCreateAwsLogSourceRequest_sources                                   smithy.SchemaExtensions
-	eCreateAwsLogSourceResponse                                          smithy.SchemaExtensions
-	eCreateAwsLogSourceResponse_failed                                   smithy.SchemaExtensions
-	eCreateCustomLogSourceRequest                                        smithy.SchemaExtensions
-	eCreateCustomLogSourceRequest_sourceName                             smithy.SchemaExtensions
-	eCreateCustomLogSourceRequest_sourceVersion                          smithy.SchemaExtensions
-	eCreateCustomLogSourceRequest_eventClasses                           smithy.SchemaExtensions
-	eCreateCustomLogSourceRequest_configuration                          smithy.SchemaExtensions
-	eCreateCustomLogSourceResponse                                       smithy.SchemaExtensions
-	eCreateCustomLogSourceResponse_source                                smithy.SchemaExtensions
-	eCreateDataLakeExceptionSubscriptionRequest                          smithy.SchemaExtensions
-	eCreateDataLakeExceptionSubscriptionRequest_subscriptionProtocol     smithy.SchemaExtensions
-	eCreateDataLakeExceptionSubscriptionRequest_notificationEndpoint     smithy.SchemaExtensions
-	eCreateDataLakeExceptionSubscriptionRequest_exceptionTimeToLive      smithy.SchemaExtensions
-	eCreateDataLakeExceptionSubscriptionResponse                         smithy.SchemaExtensions
-	eCreateDataLakeRequest                                               smithy.SchemaExtensions
-	eCreateDataLakeRequest_configurations                                smithy.SchemaExtensions
-	eCreateDataLakeRequest_metaStoreManagerRoleArn                       smithy.SchemaExtensions
-	eCreateDataLakeRequest_tags                                          smithy.SchemaExtensions
-	eCreateDataLakeOrganizationConfigurationRequest                      smithy.SchemaExtensions
-	eCreateDataLakeOrganizationConfigurationRequest_autoEnableNewAccount smithy.SchemaExtensions
-	eCreateDataLakeOrganizationConfigurationResponse                     smithy.SchemaExtensions
-	eCreateDataLakeResponse                                              smithy.SchemaExtensions
-	eCreateDataLakeResponse_dataLakes                                    smithy.SchemaExtensions
-	eCreateSubscriberRequest                                             smithy.SchemaExtensions
-	eCreateSubscriberRequest_subscriberIdentity                          smithy.SchemaExtensions
-	eCreateSubscriberRequest_subscriberName                              smithy.SchemaExtensions
-	eCreateSubscriberRequest_subscriberDescription                       smithy.SchemaExtensions
-	eCreateSubscriberRequest_sources                                     smithy.SchemaExtensions
-	eCreateSubscriberRequest_accessTypes                                 smithy.SchemaExtensions
-	eCreateSubscriberRequest_tags                                        smithy.SchemaExtensions
-	eCreateSubscriberNotificationRequest                                 smithy.SchemaExtensions
-	eCreateSubscriberNotificationRequest_subscriberId                    smithy.SchemaExtensions
-	eCreateSubscriberNotificationRequest_configuration                   smithy.SchemaExtensions
-	eCreateSubscriberNotificationResponse                                smithy.SchemaExtensions
-	eCreateSubscriberNotificationResponse_subscriberEndpoint             smithy.SchemaExtensions
-	eCreateSubscriberResponse                                            smithy.SchemaExtensions
-	eCreateSubscriberResponse_subscriber                                 smithy.SchemaExtensions
-	eDeleteAwsLogSourceRequest                                           smithy.SchemaExtensions
-	eDeleteAwsLogSourceRequest_sources                                   smithy.SchemaExtensions
-	eDeleteAwsLogSourceResponse                                          smithy.SchemaExtensions
-	eDeleteAwsLogSourceResponse_failed                                   smithy.SchemaExtensions
-	eDeleteCustomLogSourceRequest                                        smithy.SchemaExtensions
-	eDeleteCustomLogSourceRequest_sourceName                             smithy.SchemaExtensions
-	eDeleteCustomLogSourceRequest_sourceVersion                          smithy.SchemaExtensions
-	eDeleteCustomLogSourceResponse                                       smithy.SchemaExtensions
-	eDeleteDataLakeExceptionSubscriptionRequest                          smithy.SchemaExtensions
-	eDeleteDataLakeExceptionSubscriptionResponse                         smithy.SchemaExtensions
-	eDeleteDataLakeRequest                                               smithy.SchemaExtensions
-	eDeleteDataLakeRequest_regions                                       smithy.SchemaExtensions
-	eDeleteDataLakeOrganizationConfigurationRequest                      smithy.SchemaExtensions
-	eDeleteDataLakeOrganizationConfigurationRequest_autoEnableNewAccount smithy.SchemaExtensions
-	eDeleteDataLakeOrganizationConfigurationResponse                     smithy.SchemaExtensions
-	eDeleteDataLakeResponse                                              smithy.SchemaExtensions
-	eDeleteSubscriberRequest                                             smithy.SchemaExtensions
-	eDeleteSubscriberRequest_subscriberId                                smithy.SchemaExtensions
-	eDeleteSubscriberNotificationRequest                                 smithy.SchemaExtensions
-	eDeleteSubscriberNotificationRequest_subscriberId                    smithy.SchemaExtensions
-	eDeleteSubscriberNotificationResponse                                smithy.SchemaExtensions
-	eDeleteSubscriberResponse                                            smithy.SchemaExtensions
-	eDeregisterDataLakeDelegatedAdministratorRequest                     smithy.SchemaExtensions
-	eDeregisterDataLakeDelegatedAdministratorResponse                    smithy.SchemaExtensions
-	eGetDataLakeExceptionSubscriptionRequest                             smithy.SchemaExtensions
-	eGetDataLakeExceptionSubscriptionResponse                            smithy.SchemaExtensions
-	eGetDataLakeExceptionSubscriptionResponse_subscriptionProtocol       smithy.SchemaExtensions
-	eGetDataLakeExceptionSubscriptionResponse_notificationEndpoint       smithy.SchemaExtensions
-	eGetDataLakeExceptionSubscriptionResponse_exceptionTimeToLive        smithy.SchemaExtensions
-	eGetDataLakeOrganizationConfigurationRequest                         smithy.SchemaExtensions
-	eGetDataLakeOrganizationConfigurationResponse                        smithy.SchemaExtensions
-	eGetDataLakeOrganizationConfigurationResponse_autoEnableNewAccount   smithy.SchemaExtensions
-	eGetDataLakeSourcesRequest                                           smithy.SchemaExtensions
-	eGetDataLakeSourcesRequest_accounts                                  smithy.SchemaExtensions
-	eGetDataLakeSourcesRequest_maxResults                                smithy.SchemaExtensions
-	eGetDataLakeSourcesRequest_nextToken                                 smithy.SchemaExtensions
-	eGetDataLakeSourcesResponse                                          smithy.SchemaExtensions
-	eGetDataLakeSourcesResponse_dataLakeArn                              smithy.SchemaExtensions
-	eGetDataLakeSourcesResponse_dataLakeSources                          smithy.SchemaExtensions
-	eGetDataLakeSourcesResponse_nextToken                                smithy.SchemaExtensions
-	eGetSubscriberRequest                                                smithy.SchemaExtensions
-	eGetSubscriberRequest_subscriberId                                   smithy.SchemaExtensions
-	eGetSubscriberResponse                                               smithy.SchemaExtensions
-	eGetSubscriberResponse_subscriber                                    smithy.SchemaExtensions
-	eListDataLakeExceptionsRequest                                       smithy.SchemaExtensions
-	eListDataLakeExceptionsRequest_regions                               smithy.SchemaExtensions
-	eListDataLakeExceptionsRequest_maxResults                            smithy.SchemaExtensions
-	eListDataLakeExceptionsRequest_nextToken                             smithy.SchemaExtensions
-	eListDataLakeExceptionsResponse                                      smithy.SchemaExtensions
-	eListDataLakeExceptionsResponse_exceptions                           smithy.SchemaExtensions
-	eListDataLakeExceptionsResponse_nextToken                            smithy.SchemaExtensions
-	eListDataLakesRequest                                                smithy.SchemaExtensions
-	eListDataLakesRequest_regions                                        smithy.SchemaExtensions
-	eListDataLakesResponse                                               smithy.SchemaExtensions
-	eListDataLakesResponse_dataLakes                                     smithy.SchemaExtensions
-	eListLogSourcesRequest                                               smithy.SchemaExtensions
-	eListLogSourcesRequest_accounts                                      smithy.SchemaExtensions
-	eListLogSourcesRequest_regions                                       smithy.SchemaExtensions
-	eListLogSourcesRequest_sources                                       smithy.SchemaExtensions
-	eListLogSourcesRequest_maxResults                                    smithy.SchemaExtensions
-	eListLogSourcesRequest_nextToken                                     smithy.SchemaExtensions
-	eListLogSourcesResponse                                              smithy.SchemaExtensions
-	eListLogSourcesResponse_sources                                      smithy.SchemaExtensions
-	eListLogSourcesResponse_nextToken                                    smithy.SchemaExtensions
-	eListSubscribersRequest                                              smithy.SchemaExtensions
-	eListSubscribersRequest_nextToken                                    smithy.SchemaExtensions
-	eListSubscribersRequest_maxResults                                   smithy.SchemaExtensions
-	eListSubscribersResponse                                             smithy.SchemaExtensions
-	eListSubscribersResponse_subscribers                                 smithy.SchemaExtensions
-	eListSubscribersResponse_nextToken                                   smithy.SchemaExtensions
-	eListTagsForResourceRequest                                          smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                              smithy.SchemaExtensions
-	eListTagsForResourceResponse                                         smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                    smithy.SchemaExtensions
-	eRegisterDataLakeDelegatedAdministratorRequest                       smithy.SchemaExtensions
-	eRegisterDataLakeDelegatedAdministratorRequest_accountId             smithy.SchemaExtensions
-	eRegisterDataLakeDelegatedAdministratorResponse                      smithy.SchemaExtensions
-	eTagResourceRequest                                                  smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                      smithy.SchemaExtensions
-	eTagResourceRequest_tags                                             smithy.SchemaExtensions
-	eTagResourceResponse                                                 smithy.SchemaExtensions
-	eUntagResourceRequest                                                smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                    smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                        smithy.SchemaExtensions
-	eUntagResourceResponse                                               smithy.SchemaExtensions
-	eUpdateDataLakeExceptionSubscriptionRequest                          smithy.SchemaExtensions
-	eUpdateDataLakeExceptionSubscriptionRequest_subscriptionProtocol     smithy.SchemaExtensions
-	eUpdateDataLakeExceptionSubscriptionRequest_notificationEndpoint     smithy.SchemaExtensions
-	eUpdateDataLakeExceptionSubscriptionRequest_exceptionTimeToLive      smithy.SchemaExtensions
-	eUpdateDataLakeExceptionSubscriptionResponse                         smithy.SchemaExtensions
-	eUpdateDataLakeRequest                                               smithy.SchemaExtensions
-	eUpdateDataLakeRequest_configurations                                smithy.SchemaExtensions
-	eUpdateDataLakeRequest_metaStoreManagerRoleArn                       smithy.SchemaExtensions
-	eUpdateDataLakeResponse                                              smithy.SchemaExtensions
-	eUpdateDataLakeResponse_dataLakes                                    smithy.SchemaExtensions
-	eUpdateSubscriberRequest                                             smithy.SchemaExtensions
-	eUpdateSubscriberRequest_subscriberId                                smithy.SchemaExtensions
-	eUpdateSubscriberRequest_subscriberIdentity                          smithy.SchemaExtensions
-	eUpdateSubscriberRequest_subscriberName                              smithy.SchemaExtensions
-	eUpdateSubscriberRequest_subscriberDescription                       smithy.SchemaExtensions
-	eUpdateSubscriberRequest_sources                                     smithy.SchemaExtensions
-	eUpdateSubscriberNotificationRequest                                 smithy.SchemaExtensions
-	eUpdateSubscriberNotificationRequest_subscriberId                    smithy.SchemaExtensions
-	eUpdateSubscriberNotificationRequest_configuration                   smithy.SchemaExtensions
-	eUpdateSubscriberNotificationResponse                                smithy.SchemaExtensions
-	eUpdateSubscriberNotificationResponse_subscriberEndpoint             smithy.SchemaExtensions
-	eUpdateSubscriberResponse                                            smithy.SchemaExtensions
-	eUpdateSubscriberResponse_subscriber                                 smithy.SchemaExtensions
+const ns = "com.amazonaws.securitylake"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateAwsLogSource                               = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateAwsLogSource"}
-	iCreateCustomLogSource                            = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateCustomLogSource"}
-	iCreateDataLake                                   = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateDataLake"}
-	iCreateDataLakeExceptionSubscription              = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateDataLakeExceptionSubscription"}
-	iCreateDataLakeOrganizationConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateDataLakeOrganizationConfiguration"}
-	iCreateSubscriber                                 = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateSubscriber"}
-	iCreateSubscriberNotification                     = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateSubscriberNotification"}
-	iDeleteAwsLogSource                               = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteAwsLogSource"}
-	iDeleteCustomLogSource                            = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteCustomLogSource"}
-	iDeleteDataLake                                   = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteDataLake"}
-	iDeleteDataLakeExceptionSubscription              = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteDataLakeExceptionSubscription"}
-	iDeleteDataLakeOrganizationConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteDataLakeOrganizationConfiguration"}
-	iDeleteSubscriber                                 = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteSubscriber"}
-	iDeleteSubscriberNotification                     = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteSubscriberNotification"}
-	iDeregisterDataLakeDelegatedAdministrator         = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeregisterDataLakeDelegatedAdministrator"}
-	iGetDataLakeExceptionSubscription                 = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "GetDataLakeExceptionSubscription"}
-	iGetDataLakeOrganizationConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "GetDataLakeOrganizationConfiguration"}
-	iGetDataLakeSources                               = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "GetDataLakeSources"}
-	iGetSubscriber                                    = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "GetSubscriber"}
-	iListDataLakeExceptions                           = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ListDataLakeExceptions"}
-	iListDataLakes                                    = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ListDataLakes"}
-	iListLogSources                                   = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ListLogSources"}
-	iListSubscribers                                  = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ListSubscribers"}
-	iListTagsForResource                              = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ListTagsForResource"}
-	iRegisterDataLakeDelegatedAdministrator           = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "RegisterDataLakeDelegatedAdministrator"}
-	iTagResource                                      = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "TagResource"}
-	iUntagResource                                    = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UntagResource"}
-	iUpdateDataLake                                   = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UpdateDataLake"}
-	iUpdateDataLakeExceptionSubscription              = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UpdateDataLakeExceptionSubscription"}
-	iUpdateSubscriber                                 = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UpdateSubscriber"}
-	iUpdateSubscriberNotification                     = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UpdateSubscriberNotification"}
-	i_SecurityLake                                    = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "SecurityLake"}
-	iAccessDeniedException                            = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "AccessDeniedException"}
-	iAccessType                                       = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "AccessType"}
-	i_AccessTypeList                                  = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "AccessTypeList"}
-	i_AccountList                                     = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "AccountList"}
-	i_AmazonResourceName                              = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "AmazonResourceName"}
-	i_AwsAccountId                                    = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "AwsAccountId"}
-	iAwsIdentity                                      = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "AwsIdentity"}
-	iAwsLogSourceConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "AwsLogSourceConfiguration"}
-	i_AwsLogSourceConfigurationList                   = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "AwsLogSourceConfigurationList"}
-	iAwsLogSourceName                                 = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "AwsLogSourceName"}
-	iAwsLogSourceResource                             = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "AwsLogSourceResource"}
-	i_AwsLogSourceResourceList                        = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "AwsLogSourceResourceList"}
-	i_AwsLogSourceVersion                             = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "AwsLogSourceVersion"}
-	i_AwsPrincipal                                    = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "AwsPrincipal"}
-	iBadRequestException                              = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "BadRequestException"}
-	iConflictException                                = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ConflictException"}
-	iCustomLogSourceAttributes                        = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CustomLogSourceAttributes"}
-	iCustomLogSourceConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CustomLogSourceConfiguration"}
-	iCustomLogSourceCrawlerConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CustomLogSourceCrawlerConfiguration"}
-	i_CustomLogSourceName                             = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CustomLogSourceName"}
-	iCustomLogSourceProvider                          = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CustomLogSourceProvider"}
-	iCustomLogSourceResource                          = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CustomLogSourceResource"}
-	i_CustomLogSourceVersion                          = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CustomLogSourceVersion"}
-	iDataLakeAutoEnableNewAccountConfiguration        = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeAutoEnableNewAccountConfiguration"}
-	i_DataLakeAutoEnableNewAccountConfigurationList   = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeAutoEnableNewAccountConfigurationList"}
-	iDataLakeConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeConfiguration"}
-	i_DataLakeConfigurationList                       = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeConfigurationList"}
-	iDataLakeEncryptionConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeEncryptionConfiguration"}
-	iDataLakeException                                = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeException"}
-	i_DataLakeExceptionList                           = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeExceptionList"}
-	iDataLakeLifecycleConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeLifecycleConfiguration"}
-	iDataLakeLifecycleExpiration                      = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeLifecycleExpiration"}
-	iDataLakeLifecycleTransition                      = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeLifecycleTransition"}
-	i_DataLakeLifecycleTransitionList                 = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeLifecycleTransitionList"}
-	iDataLakeReplicationConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeReplicationConfiguration"}
-	iDataLakeResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeResource"}
-	i_DataLakeResourceList                            = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeResourceList"}
-	iDataLakeSource                                   = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeSource"}
-	i_DataLakeSourceList                              = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeSourceList"}
-	iDataLakeSourceStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeSourceStatus"}
-	i_DataLakeSourceStatusList                        = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeSourceStatusList"}
-	iDataLakeStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeStatus"}
-	i_DataLakeStorageClass                            = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeStorageClass"}
-	iDataLakeUpdateException                          = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeUpdateException"}
-	iDataLakeUpdateStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DataLakeUpdateStatus"}
-	i_DescriptionString                               = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DescriptionString"}
-	i_ExternalId                                      = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ExternalId"}
-	iHttpMethod                                       = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "HttpMethod"}
-	iHttpsNotificationConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "HttpsNotificationConfiguration"}
-	iInternalServerException                          = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "InternalServerException"}
-	iLogSource                                        = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "LogSource"}
-	i_LogSourceList                                   = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "LogSourceList"}
-	iLogSourceResource                                = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "LogSourceResource"}
-	i_LogSourceResourceList                           = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "LogSourceResourceList"}
-	i_MaxResults                                      = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "MaxResults"}
-	i_NextToken                                       = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "NextToken"}
-	iNotificationConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "NotificationConfiguration"}
-	i_OcsfEventClass                                  = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "OcsfEventClass"}
-	i_OcsfEventClassList                              = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "OcsfEventClassList"}
-	i_Region                                          = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "Region"}
-	i_RegionList                                      = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "RegionList"}
-	iResourceNotFoundException                        = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ResourceNotFoundException"}
-	i_ResourceShareArn                                = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ResourceShareArn"}
-	i_ResourceShareName                               = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ResourceShareName"}
-	i_RoleArn                                         = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "RoleArn"}
-	i_S3BucketArn                                     = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "S3BucketArn"}
-	i_S3URI                                           = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "S3URI"}
-	i_SafeString                                      = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "SafeString"}
-	iSourceCollectionStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "SourceCollectionStatus"}
-	iSqsNotificationConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "SqsNotificationConfiguration"}
-	iSubscriberResource                               = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "SubscriberResource"}
-	i_SubscriberResourceList                          = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "SubscriberResourceList"}
-	iSubscriberStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "SubscriberStatus"}
-	i_SubscriptionProtocol                            = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "SubscriptionProtocol"}
-	iTag                                              = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "Tag"}
-	i_TagKey                                          = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "TagKey"}
-	i_TagKeyList                                      = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "TagKeyList"}
-	i_TagList                                         = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "TagList"}
-	i_TagValue                                        = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "TagValue"}
-	iThrottlingException                              = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ThrottlingException"}
-	i_UUID                                            = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UUID"}
-	iCreateAwsLogSourceRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateAwsLogSourceRequest"}
-	iCreateAwsLogSourceResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateAwsLogSourceResponse"}
-	iCreateCustomLogSourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateCustomLogSourceRequest"}
-	iCreateCustomLogSourceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateCustomLogSourceResponse"}
-	iCreateDataLakeExceptionSubscriptionRequest       = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateDataLakeExceptionSubscriptionRequest"}
-	iCreateDataLakeExceptionSubscriptionResponse      = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateDataLakeExceptionSubscriptionResponse"}
-	iCreateDataLakeRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateDataLakeRequest"}
-	iCreateDataLakeOrganizationConfigurationRequest   = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateDataLakeOrganizationConfigurationRequest"}
-	iCreateDataLakeOrganizationConfigurationResponse  = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateDataLakeOrganizationConfigurationResponse"}
-	iCreateDataLakeResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateDataLakeResponse"}
-	iCreateSubscriberRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateSubscriberRequest"}
-	iCreateSubscriberNotificationRequest              = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateSubscriberNotificationRequest"}
-	iCreateSubscriberNotificationResponse             = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateSubscriberNotificationResponse"}
-	iCreateSubscriberResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "CreateSubscriberResponse"}
-	iDeleteAwsLogSourceRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteAwsLogSourceRequest"}
-	iDeleteAwsLogSourceResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteAwsLogSourceResponse"}
-	iDeleteCustomLogSourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteCustomLogSourceRequest"}
-	iDeleteCustomLogSourceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteCustomLogSourceResponse"}
-	iDeleteDataLakeExceptionSubscriptionRequest       = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteDataLakeExceptionSubscriptionRequest"}
-	iDeleteDataLakeExceptionSubscriptionResponse      = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteDataLakeExceptionSubscriptionResponse"}
-	iDeleteDataLakeRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteDataLakeRequest"}
-	iDeleteDataLakeOrganizationConfigurationRequest   = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteDataLakeOrganizationConfigurationRequest"}
-	iDeleteDataLakeOrganizationConfigurationResponse  = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteDataLakeOrganizationConfigurationResponse"}
-	iDeleteDataLakeResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteDataLakeResponse"}
-	iDeleteSubscriberRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteSubscriberRequest"}
-	iDeleteSubscriberNotificationRequest              = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteSubscriberNotificationRequest"}
-	iDeleteSubscriberNotificationResponse             = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteSubscriberNotificationResponse"}
-	iDeleteSubscriberResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeleteSubscriberResponse"}
-	iDeregisterDataLakeDelegatedAdministratorRequest  = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeregisterDataLakeDelegatedAdministratorRequest"}
-	iDeregisterDataLakeDelegatedAdministratorResponse = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "DeregisterDataLakeDelegatedAdministratorResponse"}
-	iGetDataLakeExceptionSubscriptionRequest          = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "GetDataLakeExceptionSubscriptionRequest"}
-	iGetDataLakeExceptionSubscriptionResponse         = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "GetDataLakeExceptionSubscriptionResponse"}
-	iGetDataLakeOrganizationConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "GetDataLakeOrganizationConfigurationRequest"}
-	iGetDataLakeOrganizationConfigurationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "GetDataLakeOrganizationConfigurationResponse"}
-	iGetDataLakeSourcesRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "GetDataLakeSourcesRequest"}
-	iGetDataLakeSourcesResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "GetDataLakeSourcesResponse"}
-	iGetSubscriberRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "GetSubscriberRequest"}
-	iGetSubscriberResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "GetSubscriberResponse"}
-	iListDataLakeExceptionsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ListDataLakeExceptionsRequest"}
-	iListDataLakeExceptionsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ListDataLakeExceptionsResponse"}
-	iListDataLakesRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ListDataLakesRequest"}
-	iListDataLakesResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ListDataLakesResponse"}
-	iListLogSourcesRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ListLogSourcesRequest"}
-	iListLogSourcesResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ListLogSourcesResponse"}
-	iListSubscribersRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ListSubscribersRequest"}
-	iListSubscribersResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ListSubscribersResponse"}
-	iListTagsForResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "ListTagsForResourceResponse"}
-	iRegisterDataLakeDelegatedAdministratorRequest    = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "RegisterDataLakeDelegatedAdministratorRequest"}
-	iRegisterDataLakeDelegatedAdministratorResponse   = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "RegisterDataLakeDelegatedAdministratorResponse"}
-	iTagResourceRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "TagResourceRequest"}
-	iTagResourceResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "TagResourceResponse"}
-	iUntagResourceRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UntagResourceResponse"}
-	iUpdateDataLakeExceptionSubscriptionRequest       = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UpdateDataLakeExceptionSubscriptionRequest"}
-	iUpdateDataLakeExceptionSubscriptionResponse      = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UpdateDataLakeExceptionSubscriptionResponse"}
-	iUpdateDataLakeRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UpdateDataLakeRequest"}
-	iUpdateDataLakeResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UpdateDataLakeResponse"}
-	iUpdateSubscriberRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UpdateSubscriberRequest"}
-	iUpdateSubscriberNotificationRequest              = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UpdateSubscriberNotificationRequest"}
-	iUpdateSubscriberNotificationResponse             = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UpdateSubscriberNotificationResponse"}
-	iUpdateSubscriberResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.securitylake", Name: "UpdateSubscriberResponse"}
-	pString                                           = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pLong                                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eu00C,
+	e4w2R,
+	eYx4F,
+	eqxk8,
+	eIWLI,
+	ePMNw,
+	eOtYL,
+	eodWt,
+	eHqPm,
+	eDijj,
+	eA5t8,
+	em9Wp,
+	e9ciq,
+	eWCOZ,
+	eZ6t4,
+	edt9K,
+	ejHt2,
+	eeFi7,
+	evgA6,
+	evbsq,
+	eCBD0,
+	eBjSM,
+	eKLaW,
+	eM9Sf,
+	eh8pi,
+	eTF9d,
+	edZFM,
+	ek5er,
+	esCQA,
+	eVhKb,
+	eJISu,
+	ejkyG,
+	erhKV, eeVOu, eDaXC,
+	e4mSL, eeP9a, elXh5,
+	eXBdM, eYSjF,
+	e7V3s, ecZuf,
+	e5dau,
+	e4vtH,
+	eePO3, eJO9L, eVWXQ,
+	e2DhR, eMofN, eQL7N, ed64q, eGM8H,
+	exEPR, ee5dC,
+	et2pX, e3TsW, e66VY, eeWz2, e2by9, ejWD9, eX21X, eTMEx, eJDjP,
+	eODDF, efrw8, ebgrs,
+	eSMcQ, eOjYb,
+	ePMdk,
+	eqo6u,
+	efMKj, e1v8B,
+	erXRE, eXdI4, eRtnA, erLQn,
+	eau2y, eMp1P, e1G67, etNMc,
+	e4grZ, e5XYd, eIITz,
+	e1un9, eUyxm,
+	eMMPO,
+	eUR0s, e0cOk, eaJri,
+	e04l1, eqOvU, efXTX, eEmyy, eUTPm,
+	eXuvk,
+	e1FMl, eErY7, esw3m,
+	e77ec, er5Bb,
+	eY53w, eapwr, eBl3Q, eqXVV, eKu9L,
+	eTLrl, eANLI,
+	eOtCJ, eRiiz,
+	eCbi6, etJo0, ecFGY, e9Av0, eKbeO,
+	ekFoI, e9eya,
+	eTpiX, eyfwR, e4cAN,
+	ee9bz, eeNQ1,
+	ehHwu, eXfdQ, e9DCN,
+	eZ4ml, e48PW,
+	eIUGq, eLhFy, eXcih,
+	e9ejm, ekvZI, elq4C, eGZI1, eMj6D, eJvbG, eCEv2, eh91b, eChy6,
+	eUmMc, evqMO,
+	eM6uH, ew7sC, eGOik, exEYb, ehNtr,
+	eIe5h, eKxc6,
+	ee3Sw, euUVW, emwZS,
+	etEps, e6j3t,
+	eTwLx, e6Fbq, eQMJi, egqZh, easIM,
+	eZKBx,
+	el50i, eMRmO, e2TUq,
+	ecQc3, eYIN9, eNScK, eueyH,
+	e3uUt,
+	eAbOw,
+	eCNKa, eWWF6, eUSE9,
+	e37w4, e6Cee, eQIkx, e4rxA, e6vJR, epQo5,
+	ew1MU, eFXmQ,
+	efA9D, eC1Mq, e4fKh, ezRtj,
+	epRG0, eKTwq,
+	eQXW0, eKOrx, eqH8o,
+	e6JN7, eTMCT,
+	eXYwW,
+	eEW8R,
+	eRe31, eK30r, eezJO,
+	etrOi,
+	esDFC, eFlY0,
+	esvEb,
+	esdQy, eUvp0,
+	evunP, ezfzD, eQjPN, eG52Y,
+	e5SYN,
+	e4JyR,
+	eRsV6,
+	eNCdc,
+	eCY9o,
+	ewnEk,
+	eJlsa, eN2OL, eSgOM, eZXwD,
+	egYf7,
+	eifuC, eeeid, e7POj, eLLf0, eh5qt, eFhto, eaEHQ, eX9DZ, exEyq, eiD5j, exEkt, eYxGW, e397h, eTOhj, eGqUT, eX87i,
+	eu8cj, eMzEm,
+	eBFVN, ebrQT, ejFAl, eX9JN, eHIox,
+	eKYIs,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	eInXU,
+	er2a6, eW2VS,
+	esTzt, eCqpN,
+	eA4dk, eq9B6, eWHTm, e7wxo, eftSX,
+	ecV1c, eSc9e,
+	eFaV2, e2lqF, eL08I, e7bNT,
+	e6Azf,
+	erCNY, edbT7, e98kZ, eTy4E,
+	eHrI3, eWwco,
+	eqZmN,
+	edgBP, efyMN,
+	es8hu, etAPY, eIF0j, eftPH, eJ5Gn, ejNBv, eeFKR,
+	e3wrq, emXlY, erc1J,
+	eWnjw, eqBEn,
+	eYBH8, e2118,
+	evEsK, eOJ8n,
+	el2ch, eFB7b,
+	eE32y, eGGlV, e1Y2b,
+	enr4U,
+	enP4m,
+	eahdS,
+	eP7YG, e2JNd,
+	ezvBC, eMW9U,
+	euARg,
+	evuPp,
+	egxPB, e8Ynw,
+	eaxeg, ee6fQ,
+	edeFB,
+	e54am,
+	e7SYn,
+	ez4nw,
+	e98uD,
+	eBU8N, ekr8Z, ev8ME, eMIfR,
+	e1NQj,
+	ezv83, e5iWh,
+	ezWz0, e20T5, ekpNZ, e0IFN,
+	ecB5N, ePdQJ, e3Icn, egVrv,
+	eRB9I, ePEMV,
+	eOVrR, eWsda,
+	evuNR, eUZeV, e1hwN, etpKv,
+	eXKob, eJ4vY, ekO4g,
+	eSnJR, eld23,
+	epYEg, eHsaS,
+	ezkLc, elMKD, e729b, e6zAH, e4YtC, eHzMf,
+	e7rsr, eo3vh, eag7W,
+	eRjG3, eU7Ee, eM5s7,
+	emfFc, epCOD, e0qIQ,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	enJ2G, eNJdY,
+	eh5SV,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eurs1, eMGqY, e7MRA, e8jZ6,
+	e7nO7,
+	egPRF, e0EVW, esDh1,
+	eywDx, e3PfO,
+	eOCOr, eyaw1, eFPuW, eJJCG, eumWt, ev0sC,
+	eOxAh, e4gaz, efaBx,
+	eAx06, e4cMS,
+	eBnTY, eWqV6 smithy.SchemaExtensions
+
+var iu00C = n("CreateAwsLogSource")
+var i4w2R = n("CreateCustomLogSource")
+var iYx4F = n("CreateDataLake")
+var iqxk8 = n("CreateDataLakeExceptionSubscription")
+var iIWLI = n("CreateDataLakeOrganizationConfiguration")
+var iPMNw = n("CreateSubscriber")
+var iOtYL = n("CreateSubscriberNotification")
+var iodWt = n("DeleteAwsLogSource")
+var iHqPm = n("DeleteCustomLogSource")
+var iDijj = n("DeleteDataLake")
+var iA5t8 = n("DeleteDataLakeExceptionSubscription")
+var im9Wp = n("DeleteDataLakeOrganizationConfiguration")
+var i9ciq = n("DeleteSubscriber")
+var iWCOZ = n("DeleteSubscriberNotification")
+var iZ6t4 = n("DeregisterDataLakeDelegatedAdministrator")
+var idt9K = n("GetDataLakeExceptionSubscription")
+var ijHt2 = n("GetDataLakeOrganizationConfiguration")
+var ieFi7 = n("GetDataLakeSources")
+var ivgA6 = n("GetSubscriber")
+var ivbsq = n("ListDataLakeExceptions")
+var iCBD0 = n("ListDataLakes")
+var iBjSM = n("ListLogSources")
+var iKLaW = n("ListSubscribers")
+var iM9Sf = n("ListTagsForResource")
+var ih8pi = n("RegisterDataLakeDelegatedAdministrator")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ik5er = n("UpdateDataLake")
+var isCQA = n("UpdateDataLakeExceptionSubscription")
+var iVhKb = n("UpdateSubscriber")
+var iJISu = n("UpdateSubscriberNotification")
+var ijkyG = n("SecurityLake")
+var irhKV = n("AccessDeniedException")
+var i4mSL = n("AccessType")
+var iXBdM = n("AccessTypeList")
+var i7V3s = n("AccountList")
+var i5dau = n("AmazonResourceName")
+var i4vtH = n("AwsAccountId")
+var iePO3 = n("AwsIdentity")
+var i2DhR = n("AwsLogSourceConfiguration")
+var ixEPR = n("AwsLogSourceConfigurationList")
+var it2pX = n("AwsLogSourceName")
+var iODDF = n("AwsLogSourceResource")
+var iSMcQ = n("AwsLogSourceResourceList")
+var iPMdk = n("AwsLogSourceVersion")
+var iqo6u = n("AwsPrincipal")
+var ifMKj = n("BadRequestException")
+var irXRE = n("ConflictException")
+var iau2y = n("CustomLogSourceAttributes")
+var i4grZ = n("CustomLogSourceConfiguration")
+var i1un9 = n("CustomLogSourceCrawlerConfiguration")
+var iMMPO = n("CustomLogSourceName")
+var iUR0s = n("CustomLogSourceProvider")
+var i04l1 = n("CustomLogSourceResource")
+var iXuvk = n("CustomLogSourceVersion")
+var i1FMl = n("DataLakeAutoEnableNewAccountConfiguration")
+var i77ec = n("DataLakeAutoEnableNewAccountConfigurationList")
+var iY53w = n("DataLakeConfiguration")
+var iTLrl = n("DataLakeConfigurationList")
+var iOtCJ = n("DataLakeEncryptionConfiguration")
+var iCbi6 = n("DataLakeException")
+var ikFoI = n("DataLakeExceptionList")
+var iTpiX = n("DataLakeLifecycleConfiguration")
+var ie9bz = n("DataLakeLifecycleExpiration")
+var ihHwu = n("DataLakeLifecycleTransition")
+var iZ4ml = n("DataLakeLifecycleTransitionList")
+var iIUGq = n("DataLakeReplicationConfiguration")
+var i9ejm = n("DataLakeResource")
+var iUmMc = n("DataLakeResourceList")
+var iM6uH = n("DataLakeSource")
+var iIe5h = n("DataLakeSourceList")
+var ie3Sw = n("DataLakeSourceStatus")
+var itEps = n("DataLakeSourceStatusList")
+var iTwLx = n("DataLakeStatus")
+var iZKBx = n("DataLakeStorageClass")
+var il50i = n("DataLakeUpdateException")
+var icQc3 = n("DataLakeUpdateStatus")
+var i3uUt = n("DescriptionString")
+var iAbOw = n("ExternalId")
+var iCNKa = n("HttpMethod")
+var i37w4 = n("HttpsNotificationConfiguration")
+var iw1MU = n("InternalServerException")
+var ifA9D = n("LogSource")
+var ipRG0 = n("LogSourceList")
+var iQXW0 = n("LogSourceResource")
+var i6JN7 = n("LogSourceResourceList")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var iRe31 = n("NotificationConfiguration")
+var itrOi = n("OcsfEventClass")
+var isDFC = n("OcsfEventClassList")
+var isvEb = n("Region")
+var isdQy = n("RegionList")
+var ivunP = n("ResourceNotFoundException")
+var i5SYN = n("ResourceShareArn")
+var i4JyR = n("ResourceShareName")
+var iRsV6 = n("RoleArn")
+var iNCdc = n("S3BucketArn")
+var iCY9o = n("S3URI")
+var iwnEk = n("SafeString")
+var iJlsa = n("SourceCollectionStatus")
+var igYf7 = n("SqsNotificationConfiguration")
+var iifuC = n("SubscriberResource")
+var iu8cj = n("SubscriberResourceList")
+var iBFVN = n("SubscriberStatus")
+var iKYIs = n("SubscriptionProtocol")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iInXU = n("UUID")
+var ir2a6 = n("CreateAwsLogSourceRequest")
+var isTzt = n("CreateAwsLogSourceResponse")
+var iA4dk = n("CreateCustomLogSourceRequest")
+var icV1c = n("CreateCustomLogSourceResponse")
+var iFaV2 = n("CreateDataLakeExceptionSubscriptionRequest")
+var i6Azf = n("CreateDataLakeExceptionSubscriptionResponse")
+var irCNY = n("CreateDataLakeRequest")
+var iHrI3 = n("CreateDataLakeOrganizationConfigurationRequest")
+var iqZmN = n("CreateDataLakeOrganizationConfigurationResponse")
+var idgBP = n("CreateDataLakeResponse")
+var is8hu = n("CreateSubscriberRequest")
+var i3wrq = n("CreateSubscriberNotificationRequest")
+var iWnjw = n("CreateSubscriberNotificationResponse")
+var iYBH8 = n("CreateSubscriberResponse")
+var ivEsK = n("DeleteAwsLogSourceRequest")
+var il2ch = n("DeleteAwsLogSourceResponse")
+var iE32y = n("DeleteCustomLogSourceRequest")
+var inr4U = n("DeleteCustomLogSourceResponse")
+var inP4m = n("DeleteDataLakeExceptionSubscriptionRequest")
+var iahdS = n("DeleteDataLakeExceptionSubscriptionResponse")
+var iP7YG = n("DeleteDataLakeRequest")
+var izvBC = n("DeleteDataLakeOrganizationConfigurationRequest")
+var iuARg = n("DeleteDataLakeOrganizationConfigurationResponse")
+var ivuPp = n("DeleteDataLakeResponse")
+var igxPB = n("DeleteSubscriberRequest")
+var iaxeg = n("DeleteSubscriberNotificationRequest")
+var ideFB = n("DeleteSubscriberNotificationResponse")
+var i54am = n("DeleteSubscriberResponse")
+var i7SYn = n("DeregisterDataLakeDelegatedAdministratorRequest")
+var iz4nw = n("DeregisterDataLakeDelegatedAdministratorResponse")
+var i98uD = n("GetDataLakeExceptionSubscriptionRequest")
+var iBU8N = n("GetDataLakeExceptionSubscriptionResponse")
+var i1NQj = n("GetDataLakeOrganizationConfigurationRequest")
+var izv83 = n("GetDataLakeOrganizationConfigurationResponse")
+var izWz0 = n("GetDataLakeSourcesRequest")
+var icB5N = n("GetDataLakeSourcesResponse")
+var iRB9I = n("GetSubscriberRequest")
+var iOVrR = n("GetSubscriberResponse")
+var ivuNR = n("ListDataLakeExceptionsRequest")
+var iXKob = n("ListDataLakeExceptionsResponse")
+var iSnJR = n("ListDataLakesRequest")
+var ipYEg = n("ListDataLakesResponse")
+var izkLc = n("ListLogSourcesRequest")
+var i7rsr = n("ListLogSourcesResponse")
+var iRjG3 = n("ListSubscribersRequest")
+var imfFc = n("ListSubscribersResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var inJ2G = n("RegisterDataLakeDelegatedAdministratorRequest")
+var ih5SV = n("RegisterDataLakeDelegatedAdministratorResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iurs1 = n("UpdateDataLakeExceptionSubscriptionRequest")
+var i7nO7 = n("UpdateDataLakeExceptionSubscriptionResponse")
+var igPRF = n("UpdateDataLakeRequest")
+var iywDx = n("UpdateDataLakeResponse")
+var iOCOr = n("UpdateSubscriberRequest")
+var iOxAh = n("UpdateSubscriberNotificationRequest")
+var iAx06 = n("UpdateSubscriberNotificationResponse")
+var iBnTY = n("UpdateSubscriberResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+var pLong = p("Long")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/datalake/logsources/aws",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/datalake/logsources/custom",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/datalake",
-	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/datalake/exceptions/subscription",
+	URI:  "/v1/datalake",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/datalake/organization/configuration",
+	URI:  "/v1/datalake/exceptions/subscription",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/subscribers",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/subscribers/{subscriberId}/notification",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/datalake/logsources/aws/delete",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/datalake/logsources/custom/{sourceName}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/datalake/delete",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/datalake/exceptions/subscription",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/datalake/organization/configuration/delete",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/subscribers/{subscriberId}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/subscribers/{subscriberId}/notification",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/datalake/delegate",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/datalake/exceptions/subscription",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/datalake/organization/configuration",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/datalake/sources",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/subscribers/{subscriberId}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/datalake/exceptions",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/datalakes",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/datalake/logsources/list",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/subscribers",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/datalake/delegate",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/datalake",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/datalake/exceptions/subscription",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/subscribers/{subscriberId}",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/subscribers/{subscriberId}/notification",
 	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sourceVersion"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "regions"}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/datalake/logsources/aws/delete",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/datalake/logsources/custom/{sourceName}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/datalake/delete",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/datalake/exceptions/subscription",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/datalake/organization/configuration/delete",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/subscribers/{subscriberId}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/subscribers/{subscriberId}/notification",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/datalake/delegate",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/datalake/exceptions/subscription",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/datalake/organization/configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/datalake/sources",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/subscribers/{subscriberId}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/datalake/exceptions",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/datalakes",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/datalake/logsources/list",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/subscribers",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/datalake/delegate",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/datalake",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/datalake/exceptions/subscription",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/subscribers/{subscriberId}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/subscribers/{subscriberId}/notification",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sourceVersion"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "regions"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message, &sAccessDeniedException_errorCode}}
-var mAccessType = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessType_LAKEFORMATION, &sAccessType_S3}}
-var m_AccessTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccessTypeList_member}}
-var m_AccountList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountList_member}}
-var mAwsIdentity = smithy.SchemaMembers{List: []*smithy.Schema{&sAwsIdentity_principal, &sAwsIdentity_externalId}}
-var mAwsLogSourceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAwsLogSourceConfiguration_accounts, &sAwsLogSourceConfiguration_regions, &sAwsLogSourceConfiguration_sourceName, &sAwsLogSourceConfiguration_sourceVersion}}
-var m_AwsLogSourceConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AwsLogSourceConfigurationList_member}}
-var mAwsLogSourceName = smithy.SchemaMembers{List: []*smithy.Schema{&sAwsLogSourceName_ROUTE53, &sAwsLogSourceName_VPC_FLOW, &sAwsLogSourceName_SH_FINDINGS, &sAwsLogSourceName_CLOUD_TRAIL_MGMT, &sAwsLogSourceName_LAMBDA_EXECUTION, &sAwsLogSourceName_S3_DATA, &sAwsLogSourceName_EKS_AUDIT, &sAwsLogSourceName_WAF}}
-var mAwsLogSourceResource = smithy.SchemaMembers{List: []*smithy.Schema{&sAwsLogSourceResource_sourceName, &sAwsLogSourceResource_sourceVersion}}
-var m_AwsLogSourceResourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AwsLogSourceResourceList_member}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceName, &sConflictException_resourceType}}
-var mCustomLogSourceAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomLogSourceAttributes_crawlerArn, &sCustomLogSourceAttributes_databaseArn, &sCustomLogSourceAttributes_tableArn}}
-var mCustomLogSourceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomLogSourceConfiguration_crawlerConfiguration, &sCustomLogSourceConfiguration_providerIdentity}}
-var mCustomLogSourceCrawlerConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomLogSourceCrawlerConfiguration_roleArn}}
-var mCustomLogSourceProvider = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomLogSourceProvider_roleArn, &sCustomLogSourceProvider_location}}
-var mCustomLogSourceResource = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomLogSourceResource_sourceName, &sCustomLogSourceResource_sourceVersion, &sCustomLogSourceResource_provider, &sCustomLogSourceResource_attributes}}
-var mDataLakeAutoEnableNewAccountConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeAutoEnableNewAccountConfiguration_region, &sDataLakeAutoEnableNewAccountConfiguration_sources}}
-var m_DataLakeAutoEnableNewAccountConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataLakeAutoEnableNewAccountConfigurationList_member}}
-var mDataLakeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeConfiguration_region, &sDataLakeConfiguration_encryptionConfiguration, &sDataLakeConfiguration_lifecycleConfiguration, &sDataLakeConfiguration_replicationConfiguration}}
-var m_DataLakeConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataLakeConfigurationList_member}}
-var mDataLakeEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeEncryptionConfiguration_kmsKeyId}}
-var mDataLakeException = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeException_region, &sDataLakeException_exception, &sDataLakeException_remediation, &sDataLakeException_timestamp}}
-var m_DataLakeExceptionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataLakeExceptionList_member}}
-var mDataLakeLifecycleConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeLifecycleConfiguration_expiration, &sDataLakeLifecycleConfiguration_transitions}}
-var mDataLakeLifecycleExpiration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeLifecycleExpiration_days}}
-var mDataLakeLifecycleTransition = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeLifecycleTransition_storageClass, &sDataLakeLifecycleTransition_days}}
-var m_DataLakeLifecycleTransitionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataLakeLifecycleTransitionList_member}}
-var mDataLakeReplicationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeReplicationConfiguration_regions, &sDataLakeReplicationConfiguration_roleArn}}
-var mDataLakeResource = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeResource_dataLakeArn, &sDataLakeResource_region, &sDataLakeResource_s3BucketArn, &sDataLakeResource_encryptionConfiguration, &sDataLakeResource_lifecycleConfiguration, &sDataLakeResource_replicationConfiguration, &sDataLakeResource_createStatus, &sDataLakeResource_updateStatus}}
-var m_DataLakeResourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataLakeResourceList_member}}
-var mDataLakeSource = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeSource_account, &sDataLakeSource_sourceName, &sDataLakeSource_eventClasses, &sDataLakeSource_sourceStatuses}}
-var m_DataLakeSourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataLakeSourceList_member}}
-var mDataLakeSourceStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeSourceStatus_resource, &sDataLakeSourceStatus_status}}
-var m_DataLakeSourceStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataLakeSourceStatusList_member}}
-var mDataLakeStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeStatus_INITIALIZED, &sDataLakeStatus_PENDING, &sDataLakeStatus_COMPLETED, &sDataLakeStatus_FAILED}}
-var mDataLakeUpdateException = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeUpdateException_reason, &sDataLakeUpdateException_code}}
-var mDataLakeUpdateStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDataLakeUpdateStatus_requestId, &sDataLakeUpdateStatus_status, &sDataLakeUpdateStatus_exception}}
-var mHttpMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpMethod_POST, &sHttpMethod_PUT}}
-var mHttpsNotificationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpsNotificationConfiguration_endpoint, &sHttpsNotificationConfiguration_authorizationApiKeyName, &sHttpsNotificationConfiguration_authorizationApiKeyValue, &sHttpsNotificationConfiguration_httpMethod, &sHttpsNotificationConfiguration_targetRoleArn}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mLogSource = smithy.SchemaMembers{List: []*smithy.Schema{&sLogSource_account, &sLogSource_region, &sLogSource_sources}}
-var m_LogSourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogSourceList_member}}
-var mLogSourceResource = smithy.SchemaMembers{List: []*smithy.Schema{&sLogSourceResource_awsLogSource, &sLogSourceResource_customLogSource}}
-var m_LogSourceResourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogSourceResourceList_member}}
-var mNotificationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationConfiguration_sqsNotificationConfiguration, &sNotificationConfiguration_httpsNotificationConfiguration}}
-var m_OcsfEventClassList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OcsfEventClassList_member}}
-var m_RegionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceName, &sResourceNotFoundException_resourceType}}
-var mSourceCollectionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceCollectionStatus_COLLECTING, &sSourceCollectionStatus_MISCONFIGURED, &sSourceCollectionStatus_NOT_COLLECTING}}
-var mSubscriberResource = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriberResource_subscriberId, &sSubscriberResource_subscriberArn, &sSubscriberResource_subscriberIdentity, &sSubscriberResource_subscriberName, &sSubscriberResource_subscriberDescription, &sSubscriberResource_sources, &sSubscriberResource_accessTypes, &sSubscriberResource_roleArn, &sSubscriberResource_s3BucketArn, &sSubscriberResource_subscriberEndpoint, &sSubscriberResource_subscriberStatus, &sSubscriberResource_resourceShareArn, &sSubscriberResource_resourceShareName, &sSubscriberResource_createdAt, &sSubscriberResource_updatedAt}, Hash: &hSubscriberResource}
-var m_SubscriberResourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubscriberResourceList_member}}
-var mSubscriberStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriberStatus_ACTIVE, &sSubscriberStatus_DEACTIVATED, &sSubscriberStatus_PENDING, &sSubscriberStatus_READY}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
-var mCreateAwsLogSourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAwsLogSourceRequest_sources}}
-var mCreateAwsLogSourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAwsLogSourceResponse_failed}}
-var mCreateCustomLogSourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCustomLogSourceRequest_sourceName, &sCreateCustomLogSourceRequest_sourceVersion, &sCreateCustomLogSourceRequest_eventClasses, &sCreateCustomLogSourceRequest_configuration}}
-var mCreateCustomLogSourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCustomLogSourceResponse_source}}
-var mCreateDataLakeExceptionSubscriptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataLakeExceptionSubscriptionRequest_subscriptionProtocol, &sCreateDataLakeExceptionSubscriptionRequest_notificationEndpoint, &sCreateDataLakeExceptionSubscriptionRequest_exceptionTimeToLive}}
-var mCreateDataLakeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataLakeRequest_configurations, &sCreateDataLakeRequest_metaStoreManagerRoleArn, &sCreateDataLakeRequest_tags}}
-var mCreateDataLakeOrganizationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataLakeOrganizationConfigurationRequest_autoEnableNewAccount}}
-var mCreateDataLakeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataLakeResponse_dataLakes}}
-var mCreateSubscriberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSubscriberRequest_subscriberIdentity, &sCreateSubscriberRequest_subscriberName, &sCreateSubscriberRequest_subscriberDescription, &sCreateSubscriberRequest_sources, &sCreateSubscriberRequest_accessTypes, &sCreateSubscriberRequest_tags}}
-var mCreateSubscriberNotificationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSubscriberNotificationRequest_subscriberId, &sCreateSubscriberNotificationRequest_configuration}}
-var mCreateSubscriberNotificationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSubscriberNotificationResponse_subscriberEndpoint}}
-var mCreateSubscriberResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSubscriberResponse_subscriber}}
-var mDeleteAwsLogSourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAwsLogSourceRequest_sources}}
-var mDeleteAwsLogSourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAwsLogSourceResponse_failed}}
-var mDeleteCustomLogSourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCustomLogSourceRequest_sourceName, &sDeleteCustomLogSourceRequest_sourceVersion}}
-var mDeleteDataLakeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataLakeRequest_regions}}
-var mDeleteDataLakeOrganizationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataLakeOrganizationConfigurationRequest_autoEnableNewAccount}}
-var mDeleteSubscriberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSubscriberRequest_subscriberId}}
-var mDeleteSubscriberNotificationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSubscriberNotificationRequest_subscriberId}}
-var mGetDataLakeExceptionSubscriptionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataLakeExceptionSubscriptionResponse_subscriptionProtocol, &sGetDataLakeExceptionSubscriptionResponse_notificationEndpoint, &sGetDataLakeExceptionSubscriptionResponse_exceptionTimeToLive}}
-var mGetDataLakeOrganizationConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataLakeOrganizationConfigurationResponse_autoEnableNewAccount}}
-var mGetDataLakeSourcesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataLakeSourcesRequest_accounts, &sGetDataLakeSourcesRequest_maxResults, &sGetDataLakeSourcesRequest_nextToken}}
-var mGetDataLakeSourcesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataLakeSourcesResponse_dataLakeArn, &sGetDataLakeSourcesResponse_dataLakeSources, &sGetDataLakeSourcesResponse_nextToken}}
-var mGetSubscriberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSubscriberRequest_subscriberId}}
-var mGetSubscriberResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSubscriberResponse_subscriber}}
-var mListDataLakeExceptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataLakeExceptionsRequest_regions, &sListDataLakeExceptionsRequest_maxResults, &sListDataLakeExceptionsRequest_nextToken}}
-var mListDataLakeExceptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataLakeExceptionsResponse_exceptions, &sListDataLakeExceptionsResponse_nextToken}}
-var mListDataLakesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataLakesRequest_regions}}
-var mListDataLakesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataLakesResponse_dataLakes}}
-var mListLogSourcesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLogSourcesRequest_accounts, &sListLogSourcesRequest_regions, &sListLogSourcesRequest_sources, &sListLogSourcesRequest_maxResults, &sListLogSourcesRequest_nextToken}}
-var mListLogSourcesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListLogSourcesResponse_sources, &sListLogSourcesResponse_nextToken}}
-var mListSubscribersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubscribersRequest_nextToken, &sListSubscribersRequest_maxResults}}
-var mListSubscribersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubscribersResponse_subscribers, &sListSubscribersResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mRegisterDataLakeDelegatedAdministratorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterDataLakeDelegatedAdministratorRequest_accountId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateDataLakeExceptionSubscriptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataLakeExceptionSubscriptionRequest_subscriptionProtocol, &sUpdateDataLakeExceptionSubscriptionRequest_notificationEndpoint, &sUpdateDataLakeExceptionSubscriptionRequest_exceptionTimeToLive}}
-var mUpdateDataLakeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataLakeRequest_configurations, &sUpdateDataLakeRequest_metaStoreManagerRoleArn}}
-var mUpdateDataLakeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataLakeResponse_dataLakes}}
-var mUpdateSubscriberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSubscriberRequest_subscriberId, &sUpdateSubscriberRequest_subscriberIdentity, &sUpdateSubscriberRequest_subscriberName, &sUpdateSubscriberRequest_subscriberDescription, &sUpdateSubscriberRequest_sources}}
-var mUpdateSubscriberNotificationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSubscriberNotificationRequest_subscriberId, &sUpdateSubscriberNotificationRequest_configuration}}
-var mUpdateSubscriberNotificationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSubscriberNotificationResponse_subscriberEndpoint}}
-var mUpdateSubscriberResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSubscriberResponse_subscriber}}
+var mrhKV = l(&seVOu, &sDaXC)
+var m4mSL = l(&seP9a, &slXh5)
+var mXBdM = l(&sYSjF)
+var m7V3s = l(&scZuf)
+var mePO3 = l(&sJO9L, &sVWXQ)
+var m2DhR = l(&sMofN, &sQL7N, &sd64q, &sGM8H)
+var mxEPR = l(&se5dC)
+var mt2pX = l(&s3TsW, &s66VY, &seWz2, &s2by9, &sjWD9, &sX21X, &sTMEx, &sJDjP)
+var mODDF = l(&sfrw8, &sbgrs)
+var mSMcQ = l(&sOjYb)
+var mfMKj = l(&s1v8B)
+var mrXRE = l(&sXdI4, &sRtnA, &srLQn)
+var mau2y = l(&sMp1P, &s1G67, &stNMc)
+var m4grZ = l(&s5XYd, &sIITz)
+var m1un9 = l(&sUyxm)
+var mUR0s = l(&s0cOk, &saJri)
+var m04l1 = l(&sqOvU, &sfXTX, &sEmyy, &sUTPm)
+var m1FMl = l(&sErY7, &ssw3m)
+var m77ec = l(&sr5Bb)
+var mY53w = l(&sapwr, &sBl3Q, &sqXVV, &sKu9L)
+var mTLrl = l(&sANLI)
+var mOtCJ = l(&sRiiz)
+var mCbi6 = l(&stJo0, &scFGY, &s9Av0, &sKbeO)
+var mkFoI = l(&s9eya)
+var mTpiX = l(&syfwR, &s4cAN)
+var me9bz = l(&seNQ1)
+var mhHwu = l(&sXfdQ, &s9DCN)
+var mZ4ml = l(&s48PW)
+var mIUGq = l(&sLhFy, &sXcih)
+var m9ejm = l(&skvZI, &slq4C, &sGZI1, &sMj6D, &sJvbG, &sCEv2, &sh91b, &sChy6)
+var mUmMc = l(&svqMO)
+var mM6uH = l(&sw7sC, &sGOik, &sxEYb, &shNtr)
+var mIe5h = l(&sKxc6)
+var me3Sw = l(&suUVW, &smwZS)
+var mtEps = l(&s6j3t)
+var mTwLx = l(&s6Fbq, &sQMJi, &sgqZh, &sasIM)
+var ml50i = l(&sMRmO, &s2TUq)
+var mcQc3 = l(&sYIN9, &sNScK, &sueyH)
+var mCNKa = l(&sWWF6, &sUSE9)
+var m37w4 = l(&s6Cee, &sQIkx, &s4rxA, &s6vJR, &spQo5)
+var mw1MU = l(&sFXmQ)
+var mfA9D = l(&sC1Mq, &s4fKh, &szRtj)
+var mpRG0 = l(&sKTwq)
+var mQXW0 = l(&sKOrx, &sqH8o)
+var m6JN7 = l(&sTMCT)
+var mRe31 = l(&sK30r, &sezJO)
+var msDFC = l(&sFlY0)
+var msdQy = l(&sUvp0)
+var mvunP = l(&szfzD, &sQjPN, &sG52Y)
+var mJlsa = l(&sN2OL, &sSgOM, &sZXwD)
+var mifuC = lh(&hifuC, &seeid, &s7POj, &sLLf0, &sh5qt, &sFhto, &saEHQ, &sX9DZ, &sxEyq, &siD5j, &sxEkt, &sYxGW, &s397h, &sTOhj, &sGqUT, &sX87i)
+var mu8cj = l(&sMzEm)
+var mBFVN = l(&sbrQT, &sjFAl, &sX9JN, &sHIox)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mr2a6 = l(&sW2VS)
+var msTzt = l(&sCqpN)
+var mA4dk = l(&sq9B6, &sWHTm, &s7wxo, &sftSX)
+var mcV1c = l(&sSc9e)
+var mFaV2 = l(&s2lqF, &sL08I, &s7bNT)
+var mrCNY = l(&sdbT7, &s98kZ, &sTy4E)
+var mHrI3 = l(&sWwco)
+var mdgBP = l(&sfyMN)
+var ms8hu = l(&stAPY, &sIF0j, &sftPH, &sJ5Gn, &sjNBv, &seFKR)
+var m3wrq = l(&smXlY, &src1J)
+var mWnjw = l(&sqBEn)
+var mYBH8 = l(&s2118)
+var mvEsK = l(&sOJ8n)
+var ml2ch = l(&sFB7b)
+var mE32y = l(&sGGlV, &s1Y2b)
+var mP7YG = l(&s2JNd)
+var mzvBC = l(&sMW9U)
+var mgxPB = l(&s8Ynw)
+var maxeg = l(&se6fQ)
+var mBU8N = l(&skr8Z, &sv8ME, &sMIfR)
+var mzv83 = l(&s5iWh)
+var mzWz0 = l(&s20T5, &skpNZ, &s0IFN)
+var mcB5N = l(&sPdQJ, &s3Icn, &sgVrv)
+var mRB9I = l(&sPEMV)
+var mOVrR = l(&sWsda)
+var mvuNR = l(&sUZeV, &s1hwN, &stpKv)
+var mXKob = l(&sJ4vY, &skO4g)
+var mSnJR = l(&sld23)
+var mpYEg = l(&sHsaS)
+var mzkLc = l(&slMKD, &s729b, &s6zAH, &s4YtC, &sHzMf)
+var m7rsr = l(&so3vh, &sag7W)
+var mRjG3 = l(&sU7Ee, &sM5s7)
+var mmfFc = l(&spCOD, &s0qIQ)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mnJ2G = l(&sNJdY)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var murs1 = l(&sMGqY, &s7MRA, &s8jZ6)
+var mgPRF = l(&s0EVW, &ssDh1)
+var mywDx = l(&s3PfO)
+var mOCOr = l(&syaw1, &sFPuW, &sJJCG, &sumWt, &sv0sC)
+var mOxAh = l(&s4gaz, &sfaBx)
+var mAx06 = l(&s4cMS)
+var mBnTY = l(&sWqV6)
 
-var hSubscriberResource = smithy.MemberHash{Seed: 30, Slots: []uint16{
+var hifuC = smithy.MemberHash{Seed: 30, Slots: []uint16{
 	0, 0, 14, 0, 0, 7, 11, 0, 0, 0, 3, 0, 13, 6, 10, 0, 0, 0, 0, 0, 0, 12, 9, 4,
 	5, 15, 0, 0, 0, 2, 1, 8,
 }}
 
-var sCreateAwsLogSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAwsLogSource, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateAwsLogSource})
-var sCreateCustomLogSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCustomLogSource, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateCustomLogSource})
-var sCreateDataLake = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataLake, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataLake})
-var sCreateDataLakeExceptionSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataLakeExceptionSubscription, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataLakeExceptionSubscription})
-var sCreateDataLakeOrganizationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataLakeOrganizationConfiguration, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataLakeOrganizationConfiguration})
-var sCreateSubscriber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubscriber, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateSubscriber})
-var sCreateSubscriberNotification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubscriberNotification, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateSubscriberNotification})
-var sDeleteAwsLogSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAwsLogSource, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAwsLogSource})
-var sDeleteCustomLogSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCustomLogSource, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCustomLogSource})
-var sDeleteDataLake = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataLake, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataLake})
-var sDeleteDataLakeExceptionSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataLakeExceptionSubscription, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataLakeExceptionSubscription})
-var sDeleteDataLakeOrganizationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataLakeOrganizationConfiguration, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataLakeOrganizationConfiguration})
-var sDeleteSubscriber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSubscriber, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSubscriber})
-var sDeleteSubscriberNotification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSubscriberNotification, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSubscriberNotification})
-var sDeregisterDataLakeDelegatedAdministrator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterDataLakeDelegatedAdministrator, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterDataLakeDelegatedAdministrator})
-var sGetDataLakeExceptionSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataLakeExceptionSubscription, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetDataLakeExceptionSubscription})
-var sGetDataLakeOrganizationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataLakeOrganizationConfiguration, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetDataLakeOrganizationConfiguration})
-var sGetDataLakeSources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataLakeSources, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetDataLakeSources})
-var sGetSubscriber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriber, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetSubscriber})
-var sListDataLakeExceptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataLakeExceptions, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListDataLakeExceptions})
-var sListDataLakes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataLakes, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListDataLakes})
-var sListLogSources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLogSources, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListLogSources})
-var sListSubscribers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscribers, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListSubscribers})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sRegisterDataLakeDelegatedAdministrator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterDataLakeDelegatedAdministrator, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eRegisterDataLakeDelegatedAdministrator})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateDataLake = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataLake, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDataLake})
-var sUpdateDataLakeExceptionSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataLakeExceptionSubscription, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDataLakeExceptionSubscription})
-var sUpdateSubscriber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSubscriber, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSubscriber})
-var sUpdateSubscriberNotification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSubscriberNotification, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSubscriberNotification})
-var s_SecurityLake = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityLake, Type: smithy.ShapeTypeService, Ext: &e_SecurityLake})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccessDeniedException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_errorCode})
-var sAccessType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessType, Members: &mAccessType, Type: smithy.ShapeTypeEnum, Ext: &eAccessType})
-var sAccessType_LAKEFORMATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAKEFORMATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessType_LAKEFORMATION})
-var sAccessType_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessType_S3})
-var s_AccessTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessTypeList, Members: &m_AccessTypeList, Type: smithy.ShapeTypeList, Ext: &e_AccessTypeList})
-var s_AccessTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccessType, Members: &mAccessType, Type: smithy.ShapeTypeEnum, Ext: &e_AccessTypeList_member})
-var s_AccountList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountList, Members: &m_AccountList, Type: smithy.ShapeTypeList, Ext: &e_AccountList})
-var s_AccountList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountList_member})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var s_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_AwsAccountId})
-var sAwsIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAwsIdentity, Members: &mAwsIdentity, Type: smithy.ShapeTypeStructure, Ext: &eAwsIdentity})
-var sAwsIdentity_principal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principal", ID: &i_AwsPrincipal, Type: smithy.ShapeTypeString, Ext: &eAwsIdentity_principal})
-var sAwsIdentity_externalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalId", ID: &i_ExternalId, Type: smithy.ShapeTypeString, Ext: &eAwsIdentity_externalId})
-var sAwsLogSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAwsLogSourceConfiguration, Members: &mAwsLogSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAwsLogSourceConfiguration})
-var sAwsLogSourceConfiguration_accounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accounts", ID: &i_AccountList, Members: &m_AccountList, Type: smithy.ShapeTypeList, Ext: &eAwsLogSourceConfiguration_accounts})
-var sAwsLogSourceConfiguration_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eAwsLogSourceConfiguration_regions})
-var sAwsLogSourceConfiguration_sourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceName", ID: &iAwsLogSourceName, Members: &mAwsLogSourceName, Type: smithy.ShapeTypeEnum, Ext: &eAwsLogSourceConfiguration_sourceName})
-var sAwsLogSourceConfiguration_sourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVersion", ID: &i_AwsLogSourceVersion, Type: smithy.ShapeTypeString, Ext: &eAwsLogSourceConfiguration_sourceVersion})
-var s_AwsLogSourceConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsLogSourceConfigurationList, Members: &m_AwsLogSourceConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_AwsLogSourceConfigurationList})
-var s_AwsLogSourceConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAwsLogSourceConfiguration, Members: &mAwsLogSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_AwsLogSourceConfigurationList_member})
-var sAwsLogSourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAwsLogSourceName, Members: &mAwsLogSourceName, Type: smithy.ShapeTypeEnum, Ext: &eAwsLogSourceName})
-var sAwsLogSourceName_ROUTE53 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROUTE53", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAwsLogSourceName_ROUTE53})
-var sAwsLogSourceName_VPC_FLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPC_FLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAwsLogSourceName_VPC_FLOW})
-var sAwsLogSourceName_SH_FINDINGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SH_FINDINGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAwsLogSourceName_SH_FINDINGS})
-var sAwsLogSourceName_CLOUD_TRAIL_MGMT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOUD_TRAIL_MGMT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAwsLogSourceName_CLOUD_TRAIL_MGMT})
-var sAwsLogSourceName_LAMBDA_EXECUTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAMBDA_EXECUTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAwsLogSourceName_LAMBDA_EXECUTION})
-var sAwsLogSourceName_S3_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3_DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAwsLogSourceName_S3_DATA})
-var sAwsLogSourceName_EKS_AUDIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EKS_AUDIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAwsLogSourceName_EKS_AUDIT})
-var sAwsLogSourceName_WAF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WAF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAwsLogSourceName_WAF})
-var sAwsLogSourceResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAwsLogSourceResource, Members: &mAwsLogSourceResource, Type: smithy.ShapeTypeStructure, Ext: &eAwsLogSourceResource})
-var sAwsLogSourceResource_sourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceName", ID: &iAwsLogSourceName, Members: &mAwsLogSourceName, Type: smithy.ShapeTypeEnum, Ext: &eAwsLogSourceResource_sourceName})
-var sAwsLogSourceResource_sourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVersion", ID: &i_AwsLogSourceVersion, Type: smithy.ShapeTypeString, Ext: &eAwsLogSourceResource_sourceVersion})
-var s_AwsLogSourceResourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsLogSourceResourceList, Members: &m_AwsLogSourceResourceList, Type: smithy.ShapeTypeList, Ext: &e_AwsLogSourceResourceList})
-var s_AwsLogSourceResourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAwsLogSourceResource, Members: &mAwsLogSourceResource, Type: smithy.ShapeTypeStructure, Ext: &e_AwsLogSourceResourceList_member})
-var s_AwsLogSourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsLogSourceVersion, Type: smithy.ShapeTypeString, Ext: &e_AwsLogSourceVersion})
-var s_AwsPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsPrincipal, Type: smithy.ShapeTypeString, Ext: &e_AwsPrincipal})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_message})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceName})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sCustomLogSourceAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomLogSourceAttributes, Members: &mCustomLogSourceAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCustomLogSourceAttributes})
-var sCustomLogSourceAttributes_crawlerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "crawlerArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eCustomLogSourceAttributes_crawlerArn})
-var sCustomLogSourceAttributes_databaseArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "databaseArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eCustomLogSourceAttributes_databaseArn})
-var sCustomLogSourceAttributes_tableArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tableArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eCustomLogSourceAttributes_tableArn})
-var sCustomLogSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomLogSourceConfiguration, Members: &mCustomLogSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCustomLogSourceConfiguration})
-var sCustomLogSourceConfiguration_crawlerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "crawlerConfiguration", ID: &iCustomLogSourceCrawlerConfiguration, Members: &mCustomLogSourceCrawlerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCustomLogSourceConfiguration_crawlerConfiguration})
-var sCustomLogSourceConfiguration_providerIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerIdentity", ID: &iAwsIdentity, Members: &mAwsIdentity, Type: smithy.ShapeTypeStructure, Ext: &eCustomLogSourceConfiguration_providerIdentity})
-var sCustomLogSourceCrawlerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomLogSourceCrawlerConfiguration, Members: &mCustomLogSourceCrawlerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCustomLogSourceCrawlerConfiguration})
-var sCustomLogSourceCrawlerConfiguration_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCustomLogSourceCrawlerConfiguration_roleArn})
-var s_CustomLogSourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomLogSourceName, Type: smithy.ShapeTypeString, Ext: &e_CustomLogSourceName})
-var sCustomLogSourceProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomLogSourceProvider, Members: &mCustomLogSourceProvider, Type: smithy.ShapeTypeStructure, Ext: &eCustomLogSourceProvider})
-var sCustomLogSourceProvider_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCustomLogSourceProvider_roleArn})
-var sCustomLogSourceProvider_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_S3URI, Type: smithy.ShapeTypeString, Ext: &eCustomLogSourceProvider_location})
-var sCustomLogSourceResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomLogSourceResource, Members: &mCustomLogSourceResource, Type: smithy.ShapeTypeStructure, Ext: &eCustomLogSourceResource})
-var sCustomLogSourceResource_sourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceName", ID: &i_CustomLogSourceName, Type: smithy.ShapeTypeString, Ext: &eCustomLogSourceResource_sourceName})
-var sCustomLogSourceResource_sourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVersion", ID: &i_CustomLogSourceVersion, Type: smithy.ShapeTypeString, Ext: &eCustomLogSourceResource_sourceVersion})
-var sCustomLogSourceResource_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &iCustomLogSourceProvider, Members: &mCustomLogSourceProvider, Type: smithy.ShapeTypeStructure, Ext: &eCustomLogSourceResource_provider})
-var sCustomLogSourceResource_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &iCustomLogSourceAttributes, Members: &mCustomLogSourceAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCustomLogSourceResource_attributes})
-var s_CustomLogSourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomLogSourceVersion, Type: smithy.ShapeTypeString, Ext: &e_CustomLogSourceVersion})
-var sDataLakeAutoEnableNewAccountConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeAutoEnableNewAccountConfiguration, Members: &mDataLakeAutoEnableNewAccountConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeAutoEnableNewAccountConfiguration})
-var sDataLakeAutoEnableNewAccountConfiguration_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eDataLakeAutoEnableNewAccountConfiguration_region})
-var sDataLakeAutoEnableNewAccountConfiguration_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_AwsLogSourceResourceList, Members: &m_AwsLogSourceResourceList, Type: smithy.ShapeTypeList, Ext: &eDataLakeAutoEnableNewAccountConfiguration_sources})
-var s_DataLakeAutoEnableNewAccountConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeAutoEnableNewAccountConfigurationList, Members: &m_DataLakeAutoEnableNewAccountConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_DataLakeAutoEnableNewAccountConfigurationList})
-var s_DataLakeAutoEnableNewAccountConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataLakeAutoEnableNewAccountConfiguration, Members: &mDataLakeAutoEnableNewAccountConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_DataLakeAutoEnableNewAccountConfigurationList_member})
-var sDataLakeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeConfiguration, Members: &mDataLakeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeConfiguration})
-var sDataLakeConfiguration_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eDataLakeConfiguration_region})
-var sDataLakeConfiguration_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iDataLakeEncryptionConfiguration, Members: &mDataLakeEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeConfiguration_encryptionConfiguration})
-var sDataLakeConfiguration_lifecycleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecycleConfiguration", ID: &iDataLakeLifecycleConfiguration, Members: &mDataLakeLifecycleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeConfiguration_lifecycleConfiguration})
-var sDataLakeConfiguration_replicationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationConfiguration", ID: &iDataLakeReplicationConfiguration, Members: &mDataLakeReplicationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeConfiguration_replicationConfiguration})
-var s_DataLakeConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeConfigurationList, Members: &m_DataLakeConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_DataLakeConfigurationList})
-var s_DataLakeConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataLakeConfiguration, Members: &mDataLakeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_DataLakeConfigurationList_member})
-var sDataLakeEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeEncryptionConfiguration, Members: &mDataLakeEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeEncryptionConfiguration})
-var sDataLakeEncryptionConfiguration_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataLakeEncryptionConfiguration_kmsKeyId})
-var sDataLakeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeException, Members: &mDataLakeException, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeException})
-var sDataLakeException_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eDataLakeException_region})
-var sDataLakeException_exception = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exception", ID: &i_SafeString, Type: smithy.ShapeTypeString, Ext: &eDataLakeException_exception})
-var sDataLakeException_remediation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remediation", ID: &i_SafeString, Type: smithy.ShapeTypeString, Ext: &eDataLakeException_remediation})
-var sDataLakeException_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestamp", ID: &pTimestamp, Traits: &t34, Type: smithy.ShapeTypeTimestamp, Ext: &eDataLakeException_timestamp})
-var s_DataLakeExceptionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeExceptionList, Members: &m_DataLakeExceptionList, Type: smithy.ShapeTypeList, Ext: &e_DataLakeExceptionList})
-var s_DataLakeExceptionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataLakeException, Members: &mDataLakeException, Type: smithy.ShapeTypeStructure, Ext: &e_DataLakeExceptionList_member})
-var sDataLakeLifecycleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeLifecycleConfiguration, Members: &mDataLakeLifecycleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeLifecycleConfiguration})
-var sDataLakeLifecycleConfiguration_expiration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiration", ID: &iDataLakeLifecycleExpiration, Members: &mDataLakeLifecycleExpiration, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeLifecycleConfiguration_expiration})
-var sDataLakeLifecycleConfiguration_transitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transitions", ID: &i_DataLakeLifecycleTransitionList, Members: &m_DataLakeLifecycleTransitionList, Type: smithy.ShapeTypeList, Ext: &eDataLakeLifecycleConfiguration_transitions})
-var sDataLakeLifecycleExpiration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeLifecycleExpiration, Members: &mDataLakeLifecycleExpiration, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeLifecycleExpiration})
-var sDataLakeLifecycleExpiration_days = smithy.NewStaticSchema(smithy.StaticSchema{Member: "days", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDataLakeLifecycleExpiration_days})
-var sDataLakeLifecycleTransition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeLifecycleTransition, Members: &mDataLakeLifecycleTransition, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeLifecycleTransition})
-var sDataLakeLifecycleTransition_storageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageClass", ID: &i_DataLakeStorageClass, Type: smithy.ShapeTypeString, Ext: &eDataLakeLifecycleTransition_storageClass})
-var sDataLakeLifecycleTransition_days = smithy.NewStaticSchema(smithy.StaticSchema{Member: "days", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDataLakeLifecycleTransition_days})
-var s_DataLakeLifecycleTransitionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeLifecycleTransitionList, Members: &m_DataLakeLifecycleTransitionList, Type: smithy.ShapeTypeList, Ext: &e_DataLakeLifecycleTransitionList})
-var s_DataLakeLifecycleTransitionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataLakeLifecycleTransition, Members: &mDataLakeLifecycleTransition, Type: smithy.ShapeTypeStructure, Ext: &e_DataLakeLifecycleTransitionList_member})
-var sDataLakeReplicationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeReplicationConfiguration, Members: &mDataLakeReplicationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeReplicationConfiguration})
-var sDataLakeReplicationConfiguration_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eDataLakeReplicationConfiguration_regions})
-var sDataLakeReplicationConfiguration_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eDataLakeReplicationConfiguration_roleArn})
-var sDataLakeResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeResource, Members: &mDataLakeResource, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeResource})
-var sDataLakeResource_dataLakeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataLakeArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eDataLakeResource_dataLakeArn})
-var sDataLakeResource_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eDataLakeResource_region})
-var sDataLakeResource_s3BucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3BucketArn", ID: &i_S3BucketArn, Type: smithy.ShapeTypeString, Ext: &eDataLakeResource_s3BucketArn})
-var sDataLakeResource_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iDataLakeEncryptionConfiguration, Members: &mDataLakeEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeResource_encryptionConfiguration})
-var sDataLakeResource_lifecycleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecycleConfiguration", ID: &iDataLakeLifecycleConfiguration, Members: &mDataLakeLifecycleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeResource_lifecycleConfiguration})
-var sDataLakeResource_replicationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationConfiguration", ID: &iDataLakeReplicationConfiguration, Members: &mDataLakeReplicationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeResource_replicationConfiguration})
-var sDataLakeResource_createStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createStatus", ID: &iDataLakeStatus, Members: &mDataLakeStatus, Type: smithy.ShapeTypeEnum, Ext: &eDataLakeResource_createStatus})
-var sDataLakeResource_updateStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateStatus", ID: &iDataLakeUpdateStatus, Members: &mDataLakeUpdateStatus, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeResource_updateStatus})
-var s_DataLakeResourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeResourceList, Members: &m_DataLakeResourceList, Type: smithy.ShapeTypeList, Ext: &e_DataLakeResourceList})
-var s_DataLakeResourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataLakeResource, Members: &mDataLakeResource, Type: smithy.ShapeTypeStructure, Ext: &e_DataLakeResourceList_member})
-var sDataLakeSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeSource, Members: &mDataLakeSource, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeSource})
-var sDataLakeSource_account = smithy.NewStaticSchema(smithy.StaticSchema{Member: "account", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataLakeSource_account})
-var sDataLakeSource_sourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataLakeSource_sourceName})
-var sDataLakeSource_eventClasses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventClasses", ID: &i_OcsfEventClassList, Members: &m_OcsfEventClassList, Type: smithy.ShapeTypeList, Ext: &eDataLakeSource_eventClasses})
-var sDataLakeSource_sourceStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceStatuses", ID: &i_DataLakeSourceStatusList, Members: &m_DataLakeSourceStatusList, Type: smithy.ShapeTypeList, Ext: &eDataLakeSource_sourceStatuses})
-var s_DataLakeSourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeSourceList, Members: &m_DataLakeSourceList, Type: smithy.ShapeTypeList, Ext: &e_DataLakeSourceList})
-var s_DataLakeSourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataLakeSource, Members: &mDataLakeSource, Type: smithy.ShapeTypeStructure, Ext: &e_DataLakeSourceList_member})
-var sDataLakeSourceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeSourceStatus, Members: &mDataLakeSourceStatus, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeSourceStatus})
-var sDataLakeSourceStatus_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataLakeSourceStatus_resource})
-var sDataLakeSourceStatus_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSourceCollectionStatus, Members: &mSourceCollectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eDataLakeSourceStatus_status})
-var s_DataLakeSourceStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeSourceStatusList, Members: &m_DataLakeSourceStatusList, Type: smithy.ShapeTypeList, Ext: &e_DataLakeSourceStatusList})
-var s_DataLakeSourceStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataLakeSourceStatus, Members: &mDataLakeSourceStatus, Type: smithy.ShapeTypeStructure, Ext: &e_DataLakeSourceStatusList_member})
-var sDataLakeStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeStatus, Members: &mDataLakeStatus, Type: smithy.ShapeTypeEnum, Ext: &eDataLakeStatus})
-var sDataLakeStatus_INITIALIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INITIALIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeStatus_INITIALIZED})
-var sDataLakeStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeStatus_PENDING})
-var sDataLakeStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeStatus_COMPLETED})
-var sDataLakeStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeStatus_FAILED})
-var s_DataLakeStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataLakeStorageClass, Type: smithy.ShapeTypeString, Ext: &e_DataLakeStorageClass})
-var sDataLakeUpdateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeUpdateException, Members: &mDataLakeUpdateException, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeUpdateException})
-var sDataLakeUpdateException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataLakeUpdateException_reason})
-var sDataLakeUpdateException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataLakeUpdateException_code})
-var sDataLakeUpdateStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataLakeUpdateStatus, Members: &mDataLakeUpdateStatus, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeUpdateStatus})
-var sDataLakeUpdateStatus_requestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDataLakeUpdateStatus_requestId})
-var sDataLakeUpdateStatus_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDataLakeStatus, Members: &mDataLakeStatus, Type: smithy.ShapeTypeEnum, Ext: &eDataLakeUpdateStatus_status})
-var sDataLakeUpdateStatus_exception = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exception", ID: &iDataLakeUpdateException, Members: &mDataLakeUpdateException, Type: smithy.ShapeTypeStructure, Ext: &eDataLakeUpdateStatus_exception})
-var s_DescriptionString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &e_DescriptionString})
-var s_ExternalId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExternalId, Type: smithy.ShapeTypeString, Ext: &e_ExternalId})
-var sHttpMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpMethod, Members: &mHttpMethod, Type: smithy.ShapeTypeEnum, Ext: &eHttpMethod})
-var sHttpMethod_POST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpMethod_POST})
-var sHttpMethod_PUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHttpMethod_PUT})
-var sHttpsNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpsNotificationConfiguration, Members: &mHttpsNotificationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHttpsNotificationConfiguration})
-var sHttpsNotificationConfiguration_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHttpsNotificationConfiguration_endpoint})
-var sHttpsNotificationConfiguration_authorizationApiKeyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorizationApiKeyName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHttpsNotificationConfiguration_authorizationApiKeyName})
-var sHttpsNotificationConfiguration_authorizationApiKeyValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorizationApiKeyValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eHttpsNotificationConfiguration_authorizationApiKeyValue})
-var sHttpsNotificationConfiguration_httpMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "httpMethod", ID: &iHttpMethod, Members: &mHttpMethod, Type: smithy.ShapeTypeEnum, Ext: &eHttpsNotificationConfiguration_httpMethod})
-var sHttpsNotificationConfiguration_targetRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eHttpsNotificationConfiguration_targetRoleArn})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sLogSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogSource, Members: &mLogSource, Type: smithy.ShapeTypeStructure, Ext: &eLogSource})
-var sLogSource_account = smithy.NewStaticSchema(smithy.StaticSchema{Member: "account", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eLogSource_account})
-var sLogSource_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eLogSource_region})
-var sLogSource_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_LogSourceResourceList, Members: &m_LogSourceResourceList, Type: smithy.ShapeTypeList, Ext: &eLogSource_sources})
-var s_LogSourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogSourceList, Members: &m_LogSourceList, Type: smithy.ShapeTypeList, Ext: &e_LogSourceList})
-var s_LogSourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLogSource, Members: &mLogSource, Type: smithy.ShapeTypeStructure, Ext: &e_LogSourceList_member})
-var sLogSourceResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogSourceResource, Members: &mLogSourceResource, Type: smithy.ShapeTypeUnion, Ext: &eLogSourceResource})
-var sLogSourceResource_awsLogSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsLogSource", ID: &iAwsLogSourceResource, Members: &mAwsLogSourceResource, Type: smithy.ShapeTypeStructure, Ext: &eLogSourceResource_awsLogSource})
-var sLogSourceResource_customLogSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customLogSource", ID: &iCustomLogSourceResource, Members: &mCustomLogSourceResource, Type: smithy.ShapeTypeStructure, Ext: &eLogSourceResource_customLogSource})
-var s_LogSourceResourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogSourceResourceList, Members: &m_LogSourceResourceList, Type: smithy.ShapeTypeList, Ext: &e_LogSourceResourceList})
-var s_LogSourceResourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLogSourceResource, Members: &mLogSourceResource, Type: smithy.ShapeTypeUnion, Ext: &e_LogSourceResourceList_member})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationConfiguration, Members: &mNotificationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eNotificationConfiguration})
-var sNotificationConfiguration_sqsNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sqsNotificationConfiguration", ID: &iSqsNotificationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNotificationConfiguration_sqsNotificationConfiguration})
-var sNotificationConfiguration_httpsNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "httpsNotificationConfiguration", ID: &iHttpsNotificationConfiguration, Members: &mHttpsNotificationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNotificationConfiguration_httpsNotificationConfiguration})
-var s_OcsfEventClass = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OcsfEventClass, Type: smithy.ShapeTypeString, Ext: &e_OcsfEventClass})
-var s_OcsfEventClassList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OcsfEventClassList, Members: &m_OcsfEventClassList, Type: smithy.ShapeTypeList, Ext: &e_OcsfEventClassList})
-var s_OcsfEventClassList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_OcsfEventClass, Type: smithy.ShapeTypeString, Ext: &e_OcsfEventClassList_member})
-var s_Region = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_Region})
-var s_RegionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &e_RegionList})
-var s_RegionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_RegionList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceName})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var s_ResourceShareArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceShareArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceShareArn})
-var s_ResourceShareName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceShareName, Type: smithy.ShapeTypeString, Ext: &e_ResourceShareName})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var s_S3BucketArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketArn, Type: smithy.ShapeTypeString, Ext: &e_S3BucketArn})
-var s_S3URI = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3URI, Type: smithy.ShapeTypeString, Ext: &e_S3URI})
-var s_SafeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SafeString, Type: smithy.ShapeTypeString, Ext: &e_SafeString})
-var sSourceCollectionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceCollectionStatus, Members: &mSourceCollectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eSourceCollectionStatus})
-var sSourceCollectionStatus_COLLECTING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COLLECTING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceCollectionStatus_COLLECTING})
-var sSourceCollectionStatus_MISCONFIGURED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISCONFIGURED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceCollectionStatus_MISCONFIGURED})
-var sSourceCollectionStatus_NOT_COLLECTING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_COLLECTING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceCollectionStatus_NOT_COLLECTING})
-var sSqsNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSqsNotificationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSqsNotificationConfiguration})
-var sSubscriberResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriberResource, Members: &mSubscriberResource, Type: smithy.ShapeTypeStructure, Ext: &eSubscriberResource})
-var sSubscriberResource_subscriberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eSubscriberResource_subscriberId})
-var sSubscriberResource_subscriberArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eSubscriberResource_subscriberArn})
-var sSubscriberResource_subscriberIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberIdentity", ID: &iAwsIdentity, Members: &mAwsIdentity, Type: smithy.ShapeTypeStructure, Ext: &eSubscriberResource_subscriberIdentity})
-var sSubscriberResource_subscriberName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberName", ID: &i_SafeString, Type: smithy.ShapeTypeString, Ext: &eSubscriberResource_subscriberName})
-var sSubscriberResource_subscriberDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberDescription", ID: &i_SafeString, Type: smithy.ShapeTypeString, Ext: &eSubscriberResource_subscriberDescription})
-var sSubscriberResource_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_LogSourceResourceList, Members: &m_LogSourceResourceList, Type: smithy.ShapeTypeList, Ext: &eSubscriberResource_sources})
-var sSubscriberResource_accessTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessTypes", ID: &i_AccessTypeList, Members: &m_AccessTypeList, Type: smithy.ShapeTypeList, Ext: &eSubscriberResource_accessTypes})
-var sSubscriberResource_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eSubscriberResource_roleArn})
-var sSubscriberResource_s3BucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3BucketArn", ID: &i_S3BucketArn, Type: smithy.ShapeTypeString, Ext: &eSubscriberResource_s3BucketArn})
-var sSubscriberResource_subscriberEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberEndpoint", ID: &i_SafeString, Type: smithy.ShapeTypeString, Ext: &eSubscriberResource_subscriberEndpoint})
-var sSubscriberResource_subscriberStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberStatus", ID: &iSubscriberStatus, Members: &mSubscriberStatus, Type: smithy.ShapeTypeEnum, Ext: &eSubscriberResource_subscriberStatus})
-var sSubscriberResource_resourceShareArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceShareArn", ID: &i_ResourceShareArn, Type: smithy.ShapeTypeString, Ext: &eSubscriberResource_resourceShareArn})
-var sSubscriberResource_resourceShareName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceShareName", ID: &i_ResourceShareName, Type: smithy.ShapeTypeString, Ext: &eSubscriberResource_resourceShareName})
-var sSubscriberResource_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t34, Type: smithy.ShapeTypeTimestamp, Ext: &eSubscriberResource_createdAt})
-var sSubscriberResource_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Traits: &t34, Type: smithy.ShapeTypeTimestamp, Ext: &eSubscriberResource_updatedAt})
-var s_SubscriberResourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriberResourceList, Members: &m_SubscriberResourceList, Type: smithy.ShapeTypeList, Ext: &e_SubscriberResourceList})
-var s_SubscriberResourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubscriberResource, Members: &mSubscriberResource, Type: smithy.ShapeTypeStructure, Ext: &e_SubscriberResourceList_member})
-var sSubscriberStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriberStatus, Members: &mSubscriberStatus, Type: smithy.ShapeTypeEnum, Ext: &eSubscriberStatus})
-var sSubscriberStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriberStatus_ACTIVE})
-var sSubscriberStatus_DEACTIVATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEACTIVATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriberStatus_DEACTIVATED})
-var sSubscriberStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriberStatus_PENDING})
-var sSubscriberStatus_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriberStatus_READY})
-var s_SubscriptionProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionProtocol, Type: smithy.ShapeTypeString, Ext: &e_SubscriptionProtocol})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t38, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var s_UUID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_UUID})
-var sCreateAwsLogSourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAwsLogSourceRequest, Members: &mCreateAwsLogSourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAwsLogSourceRequest})
-var sCreateAwsLogSourceRequest_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_AwsLogSourceConfigurationList, Members: &m_AwsLogSourceConfigurationList, Type: smithy.ShapeTypeList, Ext: &eCreateAwsLogSourceRequest_sources})
-var sCreateAwsLogSourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAwsLogSourceResponse, Members: &mCreateAwsLogSourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAwsLogSourceResponse})
-var sCreateAwsLogSourceResponse_failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failed", ID: &i_AccountList, Members: &m_AccountList, Type: smithy.ShapeTypeList, Ext: &eCreateAwsLogSourceResponse_failed})
-var sCreateCustomLogSourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCustomLogSourceRequest, Members: &mCreateCustomLogSourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCustomLogSourceRequest})
-var sCreateCustomLogSourceRequest_sourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceName", ID: &i_CustomLogSourceName, Type: smithy.ShapeTypeString, Ext: &eCreateCustomLogSourceRequest_sourceName})
-var sCreateCustomLogSourceRequest_sourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVersion", ID: &i_CustomLogSourceVersion, Type: smithy.ShapeTypeString, Ext: &eCreateCustomLogSourceRequest_sourceVersion})
-var sCreateCustomLogSourceRequest_eventClasses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventClasses", ID: &i_OcsfEventClassList, Members: &m_OcsfEventClassList, Type: smithy.ShapeTypeList, Ext: &eCreateCustomLogSourceRequest_eventClasses})
-var sCreateCustomLogSourceRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iCustomLogSourceConfiguration, Members: &mCustomLogSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateCustomLogSourceRequest_configuration})
-var sCreateCustomLogSourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCustomLogSourceResponse, Members: &mCreateCustomLogSourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCustomLogSourceResponse})
-var sCreateCustomLogSourceResponse_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iCustomLogSourceResource, Members: &mCustomLogSourceResource, Type: smithy.ShapeTypeStructure, Ext: &eCreateCustomLogSourceResponse_source})
-var sCreateDataLakeExceptionSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataLakeExceptionSubscriptionRequest, Members: &mCreateDataLakeExceptionSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataLakeExceptionSubscriptionRequest})
-var sCreateDataLakeExceptionSubscriptionRequest_subscriptionProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionProtocol", ID: &i_SubscriptionProtocol, Type: smithy.ShapeTypeString, Ext: &eCreateDataLakeExceptionSubscriptionRequest_subscriptionProtocol})
-var sCreateDataLakeExceptionSubscriptionRequest_notificationEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationEndpoint", ID: &i_SafeString, Type: smithy.ShapeTypeString, Ext: &eCreateDataLakeExceptionSubscriptionRequest_notificationEndpoint})
-var sCreateDataLakeExceptionSubscriptionRequest_exceptionTimeToLive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exceptionTimeToLive", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eCreateDataLakeExceptionSubscriptionRequest_exceptionTimeToLive})
-var sCreateDataLakeExceptionSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataLakeExceptionSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataLakeExceptionSubscriptionResponse})
-var sCreateDataLakeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataLakeRequest, Members: &mCreateDataLakeRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataLakeRequest})
-var sCreateDataLakeRequest_configurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurations", ID: &i_DataLakeConfigurationList, Members: &m_DataLakeConfigurationList, Type: smithy.ShapeTypeList, Ext: &eCreateDataLakeRequest_configurations})
-var sCreateDataLakeRequest_metaStoreManagerRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaStoreManagerRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateDataLakeRequest_metaStoreManagerRoleArn})
-var sCreateDataLakeRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateDataLakeRequest_tags})
-var sCreateDataLakeOrganizationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataLakeOrganizationConfigurationRequest, Members: &mCreateDataLakeOrganizationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataLakeOrganizationConfigurationRequest})
-var sCreateDataLakeOrganizationConfigurationRequest_autoEnableNewAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoEnableNewAccount", ID: &i_DataLakeAutoEnableNewAccountConfigurationList, Members: &m_DataLakeAutoEnableNewAccountConfigurationList, Type: smithy.ShapeTypeList, Ext: &eCreateDataLakeOrganizationConfigurationRequest_autoEnableNewAccount})
-var sCreateDataLakeOrganizationConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataLakeOrganizationConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataLakeOrganizationConfigurationResponse})
-var sCreateDataLakeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataLakeResponse, Members: &mCreateDataLakeResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataLakeResponse})
-var sCreateDataLakeResponse_dataLakes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataLakes", ID: &i_DataLakeResourceList, Members: &m_DataLakeResourceList, Type: smithy.ShapeTypeList, Ext: &eCreateDataLakeResponse_dataLakes})
-var sCreateSubscriberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubscriberRequest, Members: &mCreateSubscriberRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSubscriberRequest})
-var sCreateSubscriberRequest_subscriberIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberIdentity", ID: &iAwsIdentity, Members: &mAwsIdentity, Type: smithy.ShapeTypeStructure, Ext: &eCreateSubscriberRequest_subscriberIdentity})
-var sCreateSubscriberRequest_subscriberName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateSubscriberRequest_subscriberName})
-var sCreateSubscriberRequest_subscriberDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberDescription", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eCreateSubscriberRequest_subscriberDescription})
-var sCreateSubscriberRequest_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_LogSourceResourceList, Members: &m_LogSourceResourceList, Type: smithy.ShapeTypeList, Ext: &eCreateSubscriberRequest_sources})
-var sCreateSubscriberRequest_accessTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessTypes", ID: &i_AccessTypeList, Members: &m_AccessTypeList, Type: smithy.ShapeTypeList, Ext: &eCreateSubscriberRequest_accessTypes})
-var sCreateSubscriberRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateSubscriberRequest_tags})
-var sCreateSubscriberNotificationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubscriberNotificationRequest, Members: &mCreateSubscriberNotificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSubscriberNotificationRequest})
-var sCreateSubscriberNotificationRequest_subscriberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateSubscriberNotificationRequest_subscriberId})
-var sCreateSubscriberNotificationRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iNotificationConfiguration, Members: &mNotificationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateSubscriberNotificationRequest_configuration})
-var sCreateSubscriberNotificationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubscriberNotificationResponse, Members: &mCreateSubscriberNotificationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSubscriberNotificationResponse})
-var sCreateSubscriberNotificationResponse_subscriberEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberEndpoint", ID: &i_SafeString, Type: smithy.ShapeTypeString, Ext: &eCreateSubscriberNotificationResponse_subscriberEndpoint})
-var sCreateSubscriberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubscriberResponse, Members: &mCreateSubscriberResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSubscriberResponse})
-var sCreateSubscriberResponse_subscriber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriber", ID: &iSubscriberResource, Members: &mSubscriberResource, Type: smithy.ShapeTypeStructure, Ext: &eCreateSubscriberResponse_subscriber})
-var sDeleteAwsLogSourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAwsLogSourceRequest, Members: &mDeleteAwsLogSourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAwsLogSourceRequest})
-var sDeleteAwsLogSourceRequest_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_AwsLogSourceConfigurationList, Members: &m_AwsLogSourceConfigurationList, Type: smithy.ShapeTypeList, Ext: &eDeleteAwsLogSourceRequest_sources})
-var sDeleteAwsLogSourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAwsLogSourceResponse, Members: &mDeleteAwsLogSourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAwsLogSourceResponse})
-var sDeleteAwsLogSourceResponse_failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failed", ID: &i_AccountList, Members: &m_AccountList, Type: smithy.ShapeTypeList, Ext: &eDeleteAwsLogSourceResponse_failed})
-var sDeleteCustomLogSourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCustomLogSourceRequest, Members: &mDeleteCustomLogSourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCustomLogSourceRequest})
-var sDeleteCustomLogSourceRequest_sourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceName", ID: &i_CustomLogSourceName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteCustomLogSourceRequest_sourceName})
-var sDeleteCustomLogSourceRequest_sourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVersion", ID: &i_CustomLogSourceVersion, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eDeleteCustomLogSourceRequest_sourceVersion})
-var sDeleteCustomLogSourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCustomLogSourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCustomLogSourceResponse})
-var sDeleteDataLakeExceptionSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataLakeExceptionSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataLakeExceptionSubscriptionRequest})
-var sDeleteDataLakeExceptionSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataLakeExceptionSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataLakeExceptionSubscriptionResponse})
-var sDeleteDataLakeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataLakeRequest, Members: &mDeleteDataLakeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataLakeRequest})
-var sDeleteDataLakeRequest_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eDeleteDataLakeRequest_regions})
-var sDeleteDataLakeOrganizationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataLakeOrganizationConfigurationRequest, Members: &mDeleteDataLakeOrganizationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataLakeOrganizationConfigurationRequest})
-var sDeleteDataLakeOrganizationConfigurationRequest_autoEnableNewAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoEnableNewAccount", ID: &i_DataLakeAutoEnableNewAccountConfigurationList, Members: &m_DataLakeAutoEnableNewAccountConfigurationList, Type: smithy.ShapeTypeList, Ext: &eDeleteDataLakeOrganizationConfigurationRequest_autoEnableNewAccount})
-var sDeleteDataLakeOrganizationConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataLakeOrganizationConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataLakeOrganizationConfigurationResponse})
-var sDeleteDataLakeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataLakeResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataLakeResponse})
-var sDeleteSubscriberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSubscriberRequest, Members: &mDeleteSubscriberRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSubscriberRequest})
-var sDeleteSubscriberRequest_subscriberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteSubscriberRequest_subscriberId})
-var sDeleteSubscriberNotificationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSubscriberNotificationRequest, Members: &mDeleteSubscriberNotificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSubscriberNotificationRequest})
-var sDeleteSubscriberNotificationRequest_subscriberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteSubscriberNotificationRequest_subscriberId})
-var sDeleteSubscriberNotificationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSubscriberNotificationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSubscriberNotificationResponse})
-var sDeleteSubscriberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSubscriberResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSubscriberResponse})
-var sDeregisterDataLakeDelegatedAdministratorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterDataLakeDelegatedAdministratorRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterDataLakeDelegatedAdministratorRequest})
-var sDeregisterDataLakeDelegatedAdministratorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterDataLakeDelegatedAdministratorResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterDataLakeDelegatedAdministratorResponse})
-var sGetDataLakeExceptionSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataLakeExceptionSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDataLakeExceptionSubscriptionRequest})
-var sGetDataLakeExceptionSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataLakeExceptionSubscriptionResponse, Members: &mGetDataLakeExceptionSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataLakeExceptionSubscriptionResponse})
-var sGetDataLakeExceptionSubscriptionResponse_subscriptionProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionProtocol", ID: &i_SubscriptionProtocol, Type: smithy.ShapeTypeString, Ext: &eGetDataLakeExceptionSubscriptionResponse_subscriptionProtocol})
-var sGetDataLakeExceptionSubscriptionResponse_notificationEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationEndpoint", ID: &i_SafeString, Type: smithy.ShapeTypeString, Ext: &eGetDataLakeExceptionSubscriptionResponse_notificationEndpoint})
-var sGetDataLakeExceptionSubscriptionResponse_exceptionTimeToLive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exceptionTimeToLive", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eGetDataLakeExceptionSubscriptionResponse_exceptionTimeToLive})
-var sGetDataLakeOrganizationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataLakeOrganizationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDataLakeOrganizationConfigurationRequest})
-var sGetDataLakeOrganizationConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataLakeOrganizationConfigurationResponse, Members: &mGetDataLakeOrganizationConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataLakeOrganizationConfigurationResponse})
-var sGetDataLakeOrganizationConfigurationResponse_autoEnableNewAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoEnableNewAccount", ID: &i_DataLakeAutoEnableNewAccountConfigurationList, Members: &m_DataLakeAutoEnableNewAccountConfigurationList, Type: smithy.ShapeTypeList, Ext: &eGetDataLakeOrganizationConfigurationResponse_autoEnableNewAccount})
-var sGetDataLakeSourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataLakeSourcesRequest, Members: &mGetDataLakeSourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDataLakeSourcesRequest})
-var sGetDataLakeSourcesRequest_accounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accounts", ID: &i_AccountList, Members: &m_AccountList, Type: smithy.ShapeTypeList, Ext: &eGetDataLakeSourcesRequest_accounts})
-var sGetDataLakeSourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetDataLakeSourcesRequest_maxResults})
-var sGetDataLakeSourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetDataLakeSourcesRequest_nextToken})
-var sGetDataLakeSourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataLakeSourcesResponse, Members: &mGetDataLakeSourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataLakeSourcesResponse})
-var sGetDataLakeSourcesResponse_dataLakeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataLakeArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eGetDataLakeSourcesResponse_dataLakeArn})
-var sGetDataLakeSourcesResponse_dataLakeSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataLakeSources", ID: &i_DataLakeSourceList, Members: &m_DataLakeSourceList, Type: smithy.ShapeTypeList, Ext: &eGetDataLakeSourcesResponse_dataLakeSources})
-var sGetDataLakeSourcesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetDataLakeSourcesResponse_nextToken})
-var sGetSubscriberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriberRequest, Members: &mGetSubscriberRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriberRequest})
-var sGetSubscriberRequest_subscriberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetSubscriberRequest_subscriberId})
-var sGetSubscriberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriberResponse, Members: &mGetSubscriberResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriberResponse})
-var sGetSubscriberResponse_subscriber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriber", ID: &iSubscriberResource, Members: &mSubscriberResource, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriberResponse_subscriber})
-var sListDataLakeExceptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataLakeExceptionsRequest, Members: &mListDataLakeExceptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataLakeExceptionsRequest})
-var sListDataLakeExceptionsRequest_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eListDataLakeExceptionsRequest_regions})
-var sListDataLakeExceptionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDataLakeExceptionsRequest_maxResults})
-var sListDataLakeExceptionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDataLakeExceptionsRequest_nextToken})
-var sListDataLakeExceptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataLakeExceptionsResponse, Members: &mListDataLakeExceptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataLakeExceptionsResponse})
-var sListDataLakeExceptionsResponse_exceptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exceptions", ID: &i_DataLakeExceptionList, Members: &m_DataLakeExceptionList, Type: smithy.ShapeTypeList, Ext: &eListDataLakeExceptionsResponse_exceptions})
-var sListDataLakeExceptionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDataLakeExceptionsResponse_nextToken})
-var sListDataLakesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataLakesRequest, Members: &mListDataLakesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataLakesRequest})
-var sListDataLakesRequest_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionList, Members: &m_RegionList, Traits: &t41, Type: smithy.ShapeTypeList, Ext: &eListDataLakesRequest_regions})
-var sListDataLakesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataLakesResponse, Members: &mListDataLakesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataLakesResponse})
-var sListDataLakesResponse_dataLakes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataLakes", ID: &i_DataLakeResourceList, Members: &m_DataLakeResourceList, Type: smithy.ShapeTypeList, Ext: &eListDataLakesResponse_dataLakes})
-var sListLogSourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLogSourcesRequest, Members: &mListLogSourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLogSourcesRequest})
-var sListLogSourcesRequest_accounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accounts", ID: &i_AccountList, Members: &m_AccountList, Type: smithy.ShapeTypeList, Ext: &eListLogSourcesRequest_accounts})
-var sListLogSourcesRequest_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eListLogSourcesRequest_regions})
-var sListLogSourcesRequest_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_LogSourceResourceList, Members: &m_LogSourceResourceList, Type: smithy.ShapeTypeList, Ext: &eListLogSourcesRequest_sources})
-var sListLogSourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListLogSourcesRequest_maxResults})
-var sListLogSourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLogSourcesRequest_nextToken})
-var sListLogSourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLogSourcesResponse, Members: &mListLogSourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListLogSourcesResponse})
-var sListLogSourcesResponse_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_LogSourceList, Members: &m_LogSourceList, Type: smithy.ShapeTypeList, Ext: &eListLogSourcesResponse_sources})
-var sListLogSourcesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLogSourcesResponse_nextToken})
-var sListSubscribersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscribersRequest, Members: &mListSubscribersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSubscribersRequest})
-var sListSubscribersRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eListSubscribersRequest_nextToken})
-var sListSubscribersRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t43, Type: smithy.ShapeTypeInteger, Ext: &eListSubscribersRequest_maxResults})
-var sListSubscribersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscribersResponse, Members: &mListSubscribersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSubscribersResponse})
-var sListSubscribersResponse_subscribers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscribers", ID: &i_SubscriberResourceList, Members: &m_SubscriberResourceList, Type: smithy.ShapeTypeList, Ext: &eListSubscribersResponse_subscribers})
-var sListSubscribersResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSubscribersResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_tags})
-var sRegisterDataLakeDelegatedAdministratorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterDataLakeDelegatedAdministratorRequest, Members: &mRegisterDataLakeDelegatedAdministratorRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterDataLakeDelegatedAdministratorRequest})
-var sRegisterDataLakeDelegatedAdministratorRequest_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_SafeString, Type: smithy.ShapeTypeString, Ext: &eRegisterDataLakeDelegatedAdministratorRequest_accountId})
-var sRegisterDataLakeDelegatedAdministratorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterDataLakeDelegatedAdministratorResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegisterDataLakeDelegatedAdministratorResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t44, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateDataLakeExceptionSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataLakeExceptionSubscriptionRequest, Members: &mUpdateDataLakeExceptionSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataLakeExceptionSubscriptionRequest})
-var sUpdateDataLakeExceptionSubscriptionRequest_subscriptionProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionProtocol", ID: &i_SubscriptionProtocol, Type: smithy.ShapeTypeString, Ext: &eUpdateDataLakeExceptionSubscriptionRequest_subscriptionProtocol})
-var sUpdateDataLakeExceptionSubscriptionRequest_notificationEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationEndpoint", ID: &i_SafeString, Type: smithy.ShapeTypeString, Ext: &eUpdateDataLakeExceptionSubscriptionRequest_notificationEndpoint})
-var sUpdateDataLakeExceptionSubscriptionRequest_exceptionTimeToLive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exceptionTimeToLive", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eUpdateDataLakeExceptionSubscriptionRequest_exceptionTimeToLive})
-var sUpdateDataLakeExceptionSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataLakeExceptionSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataLakeExceptionSubscriptionResponse})
-var sUpdateDataLakeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataLakeRequest, Members: &mUpdateDataLakeRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataLakeRequest})
-var sUpdateDataLakeRequest_configurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurations", ID: &i_DataLakeConfigurationList, Members: &m_DataLakeConfigurationList, Type: smithy.ShapeTypeList, Ext: &eUpdateDataLakeRequest_configurations})
-var sUpdateDataLakeRequest_metaStoreManagerRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metaStoreManagerRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateDataLakeRequest_metaStoreManagerRoleArn})
-var sUpdateDataLakeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataLakeResponse, Members: &mUpdateDataLakeResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataLakeResponse})
-var sUpdateDataLakeResponse_dataLakes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataLakes", ID: &i_DataLakeResourceList, Members: &m_DataLakeResourceList, Type: smithy.ShapeTypeList, Ext: &eUpdateDataLakeResponse_dataLakes})
-var sUpdateSubscriberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSubscriberRequest, Members: &mUpdateSubscriberRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSubscriberRequest})
-var sUpdateSubscriberRequest_subscriberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateSubscriberRequest_subscriberId})
-var sUpdateSubscriberRequest_subscriberIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberIdentity", ID: &iAwsIdentity, Members: &mAwsIdentity, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSubscriberRequest_subscriberIdentity})
-var sUpdateSubscriberRequest_subscriberName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberName", ID: &i_SafeString, Type: smithy.ShapeTypeString, Ext: &eUpdateSubscriberRequest_subscriberName})
-var sUpdateSubscriberRequest_subscriberDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberDescription", ID: &i_DescriptionString, Type: smithy.ShapeTypeString, Ext: &eUpdateSubscriberRequest_subscriberDescription})
-var sUpdateSubscriberRequest_sources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sources", ID: &i_LogSourceResourceList, Members: &m_LogSourceResourceList, Type: smithy.ShapeTypeList, Ext: &eUpdateSubscriberRequest_sources})
-var sUpdateSubscriberNotificationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSubscriberNotificationRequest, Members: &mUpdateSubscriberNotificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSubscriberNotificationRequest})
-var sUpdateSubscriberNotificationRequest_subscriberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberId", ID: &i_UUID, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateSubscriberNotificationRequest_subscriberId})
-var sUpdateSubscriberNotificationRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iNotificationConfiguration, Members: &mNotificationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateSubscriberNotificationRequest_configuration})
-var sUpdateSubscriberNotificationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSubscriberNotificationResponse, Members: &mUpdateSubscriberNotificationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSubscriberNotificationResponse})
-var sUpdateSubscriberNotificationResponse_subscriberEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriberEndpoint", ID: &i_SafeString, Type: smithy.ShapeTypeString, Ext: &eUpdateSubscriberNotificationResponse_subscriberEndpoint})
-var sUpdateSubscriberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSubscriberResponse, Members: &mUpdateSubscriberResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSubscriberResponse})
-var sUpdateSubscriberResponse_subscriber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriber", ID: &iSubscriberResource, Members: &mSubscriberResource, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSubscriberResponse_subscriber})
-
-var CreateAwsLogSource = &sCreateAwsLogSource
-
-var CreateCustomLogSource = &sCreateCustomLogSource
-
-var CreateDataLake = &sCreateDataLake
-
-var CreateDataLakeExceptionSubscription = &sCreateDataLakeExceptionSubscription
-
-var CreateDataLakeOrganizationConfiguration = &sCreateDataLakeOrganizationConfiguration
-
-var CreateSubscriber = &sCreateSubscriber
-
-var CreateSubscriberNotification = &sCreateSubscriberNotification
-
-var DeleteAwsLogSource = &sDeleteAwsLogSource
-
-var DeleteCustomLogSource = &sDeleteCustomLogSource
-
-var DeleteDataLake = &sDeleteDataLake
-
-var DeleteDataLakeExceptionSubscription = &sDeleteDataLakeExceptionSubscription
-
-var DeleteDataLakeOrganizationConfiguration = &sDeleteDataLakeOrganizationConfiguration
-
-var DeleteSubscriber = &sDeleteSubscriber
-
-var DeleteSubscriberNotification = &sDeleteSubscriberNotification
-
-var DeregisterDataLakeDelegatedAdministrator = &sDeregisterDataLakeDelegatedAdministrator
-
-var GetDataLakeExceptionSubscription = &sGetDataLakeExceptionSubscription
-
-var GetDataLakeOrganizationConfiguration = &sGetDataLakeOrganizationConfiguration
-
-var GetDataLakeSources = &sGetDataLakeSources
-
-var GetSubscriber = &sGetSubscriber
-
-var ListDataLakeExceptions = &sListDataLakeExceptions
-
-var ListDataLakes = &sListDataLakes
-
-var ListLogSources = &sListLogSources
-
-var ListSubscribers = &sListSubscribers
-
-var ListTagsForResource = &sListTagsForResource
-
-var RegisterDataLakeDelegatedAdministrator = &sRegisterDataLakeDelegatedAdministrator
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateDataLake = &sUpdateDataLake
-
-var UpdateDataLakeExceptionSubscription = &sUpdateDataLakeExceptionSubscription
-
-var UpdateSubscriber = &sUpdateSubscriber
-
-var UpdateSubscriberNotification = &sUpdateSubscriberNotification
-
-var _SecurityLake = &s_SecurityLake
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-var AccessDeniedException_errorCode = &sAccessDeniedException_errorCode
-
-var AccessType = &sAccessType
-var AccessType_LAKEFORMATION = &sAccessType_LAKEFORMATION
-var AccessType_S3 = &sAccessType_S3
-
-var _AccessTypeList = &s_AccessTypeList
-var _AccessTypeList_member = &s_AccessTypeList_member
-
-var _AccountList = &s_AccountList
-var _AccountList_member = &s_AccountList_member
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var _AwsAccountId = &s_AwsAccountId
-
-var AwsIdentity = &sAwsIdentity
-var AwsIdentity_principal = &sAwsIdentity_principal
-var AwsIdentity_externalId = &sAwsIdentity_externalId
-
-var AwsLogSourceConfiguration = &sAwsLogSourceConfiguration
-var AwsLogSourceConfiguration_accounts = &sAwsLogSourceConfiguration_accounts
-var AwsLogSourceConfiguration_regions = &sAwsLogSourceConfiguration_regions
-var AwsLogSourceConfiguration_sourceName = &sAwsLogSourceConfiguration_sourceName
-var AwsLogSourceConfiguration_sourceVersion = &sAwsLogSourceConfiguration_sourceVersion
-
-var _AwsLogSourceConfigurationList = &s_AwsLogSourceConfigurationList
-var _AwsLogSourceConfigurationList_member = &s_AwsLogSourceConfigurationList_member
-
-var AwsLogSourceName = &sAwsLogSourceName
-var AwsLogSourceName_ROUTE53 = &sAwsLogSourceName_ROUTE53
-var AwsLogSourceName_VPC_FLOW = &sAwsLogSourceName_VPC_FLOW
-var AwsLogSourceName_SH_FINDINGS = &sAwsLogSourceName_SH_FINDINGS
-var AwsLogSourceName_CLOUD_TRAIL_MGMT = &sAwsLogSourceName_CLOUD_TRAIL_MGMT
-var AwsLogSourceName_LAMBDA_EXECUTION = &sAwsLogSourceName_LAMBDA_EXECUTION
-var AwsLogSourceName_S3_DATA = &sAwsLogSourceName_S3_DATA
-var AwsLogSourceName_EKS_AUDIT = &sAwsLogSourceName_EKS_AUDIT
-var AwsLogSourceName_WAF = &sAwsLogSourceName_WAF
-
-var AwsLogSourceResource = &sAwsLogSourceResource
-var AwsLogSourceResource_sourceName = &sAwsLogSourceResource_sourceName
-var AwsLogSourceResource_sourceVersion = &sAwsLogSourceResource_sourceVersion
-
-var _AwsLogSourceResourceList = &s_AwsLogSourceResourceList
-var _AwsLogSourceResourceList_member = &s_AwsLogSourceResourceList_member
-
-var _AwsLogSourceVersion = &s_AwsLogSourceVersion
-
-var _AwsPrincipal = &s_AwsPrincipal
-
-var BadRequestException = &sBadRequestException
-var BadRequestException_message = &sBadRequestException_message
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceName = &sConflictException_resourceName
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var CustomLogSourceAttributes = &sCustomLogSourceAttributes
-var CustomLogSourceAttributes_crawlerArn = &sCustomLogSourceAttributes_crawlerArn
-var CustomLogSourceAttributes_databaseArn = &sCustomLogSourceAttributes_databaseArn
-var CustomLogSourceAttributes_tableArn = &sCustomLogSourceAttributes_tableArn
-
-var CustomLogSourceConfiguration = &sCustomLogSourceConfiguration
-var CustomLogSourceConfiguration_crawlerConfiguration = &sCustomLogSourceConfiguration_crawlerConfiguration
-var CustomLogSourceConfiguration_providerIdentity = &sCustomLogSourceConfiguration_providerIdentity
-
-var CustomLogSourceCrawlerConfiguration = &sCustomLogSourceCrawlerConfiguration
-var CustomLogSourceCrawlerConfiguration_roleArn = &sCustomLogSourceCrawlerConfiguration_roleArn
-
-var _CustomLogSourceName = &s_CustomLogSourceName
-
-var CustomLogSourceProvider = &sCustomLogSourceProvider
-var CustomLogSourceProvider_roleArn = &sCustomLogSourceProvider_roleArn
-var CustomLogSourceProvider_location = &sCustomLogSourceProvider_location
-
-var CustomLogSourceResource = &sCustomLogSourceResource
-var CustomLogSourceResource_sourceName = &sCustomLogSourceResource_sourceName
-var CustomLogSourceResource_sourceVersion = &sCustomLogSourceResource_sourceVersion
-var CustomLogSourceResource_provider = &sCustomLogSourceResource_provider
-var CustomLogSourceResource_attributes = &sCustomLogSourceResource_attributes
-
-var _CustomLogSourceVersion = &s_CustomLogSourceVersion
-
-var DataLakeAutoEnableNewAccountConfiguration = &sDataLakeAutoEnableNewAccountConfiguration
-var DataLakeAutoEnableNewAccountConfiguration_region = &sDataLakeAutoEnableNewAccountConfiguration_region
-var DataLakeAutoEnableNewAccountConfiguration_sources = &sDataLakeAutoEnableNewAccountConfiguration_sources
-
-var _DataLakeAutoEnableNewAccountConfigurationList = &s_DataLakeAutoEnableNewAccountConfigurationList
-var _DataLakeAutoEnableNewAccountConfigurationList_member = &s_DataLakeAutoEnableNewAccountConfigurationList_member
-
-var DataLakeConfiguration = &sDataLakeConfiguration
-var DataLakeConfiguration_region = &sDataLakeConfiguration_region
-var DataLakeConfiguration_encryptionConfiguration = &sDataLakeConfiguration_encryptionConfiguration
-var DataLakeConfiguration_lifecycleConfiguration = &sDataLakeConfiguration_lifecycleConfiguration
-var DataLakeConfiguration_replicationConfiguration = &sDataLakeConfiguration_replicationConfiguration
-
-var _DataLakeConfigurationList = &s_DataLakeConfigurationList
-var _DataLakeConfigurationList_member = &s_DataLakeConfigurationList_member
-
-var DataLakeEncryptionConfiguration = &sDataLakeEncryptionConfiguration
-var DataLakeEncryptionConfiguration_kmsKeyId = &sDataLakeEncryptionConfiguration_kmsKeyId
-
-var DataLakeException = &sDataLakeException
-var DataLakeException_region = &sDataLakeException_region
-var DataLakeException_exception = &sDataLakeException_exception
-var DataLakeException_remediation = &sDataLakeException_remediation
-var DataLakeException_timestamp = &sDataLakeException_timestamp
-
-var _DataLakeExceptionList = &s_DataLakeExceptionList
-var _DataLakeExceptionList_member = &s_DataLakeExceptionList_member
-
-var DataLakeLifecycleConfiguration = &sDataLakeLifecycleConfiguration
-var DataLakeLifecycleConfiguration_expiration = &sDataLakeLifecycleConfiguration_expiration
-var DataLakeLifecycleConfiguration_transitions = &sDataLakeLifecycleConfiguration_transitions
-
-var DataLakeLifecycleExpiration = &sDataLakeLifecycleExpiration
-var DataLakeLifecycleExpiration_days = &sDataLakeLifecycleExpiration_days
-
-var DataLakeLifecycleTransition = &sDataLakeLifecycleTransition
-var DataLakeLifecycleTransition_storageClass = &sDataLakeLifecycleTransition_storageClass
-var DataLakeLifecycleTransition_days = &sDataLakeLifecycleTransition_days
-
-var _DataLakeLifecycleTransitionList = &s_DataLakeLifecycleTransitionList
-var _DataLakeLifecycleTransitionList_member = &s_DataLakeLifecycleTransitionList_member
-
-var DataLakeReplicationConfiguration = &sDataLakeReplicationConfiguration
-var DataLakeReplicationConfiguration_regions = &sDataLakeReplicationConfiguration_regions
-var DataLakeReplicationConfiguration_roleArn = &sDataLakeReplicationConfiguration_roleArn
-
-var DataLakeResource = &sDataLakeResource
-var DataLakeResource_dataLakeArn = &sDataLakeResource_dataLakeArn
-var DataLakeResource_region = &sDataLakeResource_region
-var DataLakeResource_s3BucketArn = &sDataLakeResource_s3BucketArn
-var DataLakeResource_encryptionConfiguration = &sDataLakeResource_encryptionConfiguration
-var DataLakeResource_lifecycleConfiguration = &sDataLakeResource_lifecycleConfiguration
-var DataLakeResource_replicationConfiguration = &sDataLakeResource_replicationConfiguration
-var DataLakeResource_createStatus = &sDataLakeResource_createStatus
-var DataLakeResource_updateStatus = &sDataLakeResource_updateStatus
-
-var _DataLakeResourceList = &s_DataLakeResourceList
-var _DataLakeResourceList_member = &s_DataLakeResourceList_member
-
-var DataLakeSource = &sDataLakeSource
-var DataLakeSource_account = &sDataLakeSource_account
-var DataLakeSource_sourceName = &sDataLakeSource_sourceName
-var DataLakeSource_eventClasses = &sDataLakeSource_eventClasses
-var DataLakeSource_sourceStatuses = &sDataLakeSource_sourceStatuses
-
-var _DataLakeSourceList = &s_DataLakeSourceList
-var _DataLakeSourceList_member = &s_DataLakeSourceList_member
-
-var DataLakeSourceStatus = &sDataLakeSourceStatus
-var DataLakeSourceStatus_resource = &sDataLakeSourceStatus_resource
-var DataLakeSourceStatus_status = &sDataLakeSourceStatus_status
-
-var _DataLakeSourceStatusList = &s_DataLakeSourceStatusList
-var _DataLakeSourceStatusList_member = &s_DataLakeSourceStatusList_member
-
-var DataLakeStatus = &sDataLakeStatus
-var DataLakeStatus_INITIALIZED = &sDataLakeStatus_INITIALIZED
-var DataLakeStatus_PENDING = &sDataLakeStatus_PENDING
-var DataLakeStatus_COMPLETED = &sDataLakeStatus_COMPLETED
-var DataLakeStatus_FAILED = &sDataLakeStatus_FAILED
-
-var _DataLakeStorageClass = &s_DataLakeStorageClass
-
-var DataLakeUpdateException = &sDataLakeUpdateException
-var DataLakeUpdateException_reason = &sDataLakeUpdateException_reason
-var DataLakeUpdateException_code = &sDataLakeUpdateException_code
-
-var DataLakeUpdateStatus = &sDataLakeUpdateStatus
-var DataLakeUpdateStatus_requestId = &sDataLakeUpdateStatus_requestId
-var DataLakeUpdateStatus_status = &sDataLakeUpdateStatus_status
-var DataLakeUpdateStatus_exception = &sDataLakeUpdateStatus_exception
-
-var _DescriptionString = &s_DescriptionString
-
-var _ExternalId = &s_ExternalId
-
-var HttpMethod = &sHttpMethod
-var HttpMethod_POST = &sHttpMethod_POST
-var HttpMethod_PUT = &sHttpMethod_PUT
-
-var HttpsNotificationConfiguration = &sHttpsNotificationConfiguration
-var HttpsNotificationConfiguration_endpoint = &sHttpsNotificationConfiguration_endpoint
-var HttpsNotificationConfiguration_authorizationApiKeyName = &sHttpsNotificationConfiguration_authorizationApiKeyName
-var HttpsNotificationConfiguration_authorizationApiKeyValue = &sHttpsNotificationConfiguration_authorizationApiKeyValue
-var HttpsNotificationConfiguration_httpMethod = &sHttpsNotificationConfiguration_httpMethod
-var HttpsNotificationConfiguration_targetRoleArn = &sHttpsNotificationConfiguration_targetRoleArn
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var LogSource = &sLogSource
-var LogSource_account = &sLogSource_account
-var LogSource_region = &sLogSource_region
-var LogSource_sources = &sLogSource_sources
-
-var _LogSourceList = &s_LogSourceList
-var _LogSourceList_member = &s_LogSourceList_member
-
-var LogSourceResource = &sLogSourceResource
-var LogSourceResource_awsLogSource = &sLogSourceResource_awsLogSource
-var LogSourceResource_customLogSource = &sLogSourceResource_customLogSource
-
-var _LogSourceResourceList = &s_LogSourceResourceList
-var _LogSourceResourceList_member = &s_LogSourceResourceList_member
-
-var _MaxResults = &s_MaxResults
-
-var _NextToken = &s_NextToken
-
-var NotificationConfiguration = &sNotificationConfiguration
-var NotificationConfiguration_sqsNotificationConfiguration = &sNotificationConfiguration_sqsNotificationConfiguration
-var NotificationConfiguration_httpsNotificationConfiguration = &sNotificationConfiguration_httpsNotificationConfiguration
-
-var _OcsfEventClass = &s_OcsfEventClass
-
-var _OcsfEventClassList = &s_OcsfEventClassList
-var _OcsfEventClassList_member = &s_OcsfEventClassList_member
-
-var _Region = &s_Region
-
-var _RegionList = &s_RegionList
-var _RegionList_member = &s_RegionList_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceName = &sResourceNotFoundException_resourceName
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var _ResourceShareArn = &s_ResourceShareArn
-
-var _ResourceShareName = &s_ResourceShareName
-
-var _RoleArn = &s_RoleArn
-
-var _S3BucketArn = &s_S3BucketArn
-
-var _S3URI = &s_S3URI
-
-var _SafeString = &s_SafeString
-
-var SourceCollectionStatus = &sSourceCollectionStatus
-var SourceCollectionStatus_COLLECTING = &sSourceCollectionStatus_COLLECTING
-var SourceCollectionStatus_MISCONFIGURED = &sSourceCollectionStatus_MISCONFIGURED
-var SourceCollectionStatus_NOT_COLLECTING = &sSourceCollectionStatus_NOT_COLLECTING
-
-var SqsNotificationConfiguration = &sSqsNotificationConfiguration
-
-var SubscriberResource = &sSubscriberResource
-var SubscriberResource_subscriberId = &sSubscriberResource_subscriberId
-var SubscriberResource_subscriberArn = &sSubscriberResource_subscriberArn
-var SubscriberResource_subscriberIdentity = &sSubscriberResource_subscriberIdentity
-var SubscriberResource_subscriberName = &sSubscriberResource_subscriberName
-var SubscriberResource_subscriberDescription = &sSubscriberResource_subscriberDescription
-var SubscriberResource_sources = &sSubscriberResource_sources
-var SubscriberResource_accessTypes = &sSubscriberResource_accessTypes
-var SubscriberResource_roleArn = &sSubscriberResource_roleArn
-var SubscriberResource_s3BucketArn = &sSubscriberResource_s3BucketArn
-var SubscriberResource_subscriberEndpoint = &sSubscriberResource_subscriberEndpoint
-var SubscriberResource_subscriberStatus = &sSubscriberResource_subscriberStatus
-var SubscriberResource_resourceShareArn = &sSubscriberResource_resourceShareArn
-var SubscriberResource_resourceShareName = &sSubscriberResource_resourceShareName
-var SubscriberResource_createdAt = &sSubscriberResource_createdAt
-var SubscriberResource_updatedAt = &sSubscriberResource_updatedAt
-
-var _SubscriberResourceList = &s_SubscriberResourceList
-var _SubscriberResourceList_member = &s_SubscriberResourceList_member
-
-var SubscriberStatus = &sSubscriberStatus
-var SubscriberStatus_ACTIVE = &sSubscriberStatus_ACTIVE
-var SubscriberStatus_DEACTIVATED = &sSubscriberStatus_DEACTIVATED
-var SubscriberStatus_PENDING = &sSubscriberStatus_PENDING
-var SubscriberStatus_READY = &sSubscriberStatus_READY
-
-var _SubscriptionProtocol = &s_SubscriptionProtocol
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var _UUID = &s_UUID
-
-var CreateAwsLogSourceRequest = &sCreateAwsLogSourceRequest
-var CreateAwsLogSourceRequest_sources = &sCreateAwsLogSourceRequest_sources
-
-var CreateAwsLogSourceResponse = &sCreateAwsLogSourceResponse
-var CreateAwsLogSourceResponse_failed = &sCreateAwsLogSourceResponse_failed
-
-var CreateCustomLogSourceRequest = &sCreateCustomLogSourceRequest
-var CreateCustomLogSourceRequest_sourceName = &sCreateCustomLogSourceRequest_sourceName
-var CreateCustomLogSourceRequest_sourceVersion = &sCreateCustomLogSourceRequest_sourceVersion
-var CreateCustomLogSourceRequest_eventClasses = &sCreateCustomLogSourceRequest_eventClasses
-var CreateCustomLogSourceRequest_configuration = &sCreateCustomLogSourceRequest_configuration
-
-var CreateCustomLogSourceResponse = &sCreateCustomLogSourceResponse
-var CreateCustomLogSourceResponse_source = &sCreateCustomLogSourceResponse_source
-
-var CreateDataLakeExceptionSubscriptionRequest = &sCreateDataLakeExceptionSubscriptionRequest
-var CreateDataLakeExceptionSubscriptionRequest_subscriptionProtocol = &sCreateDataLakeExceptionSubscriptionRequest_subscriptionProtocol
-var CreateDataLakeExceptionSubscriptionRequest_notificationEndpoint = &sCreateDataLakeExceptionSubscriptionRequest_notificationEndpoint
-var CreateDataLakeExceptionSubscriptionRequest_exceptionTimeToLive = &sCreateDataLakeExceptionSubscriptionRequest_exceptionTimeToLive
-
-var CreateDataLakeExceptionSubscriptionResponse = &sCreateDataLakeExceptionSubscriptionResponse
-
-var CreateDataLakeRequest = &sCreateDataLakeRequest
-var CreateDataLakeRequest_configurations = &sCreateDataLakeRequest_configurations
-var CreateDataLakeRequest_metaStoreManagerRoleArn = &sCreateDataLakeRequest_metaStoreManagerRoleArn
-var CreateDataLakeRequest_tags = &sCreateDataLakeRequest_tags
-
-var CreateDataLakeOrganizationConfigurationRequest = &sCreateDataLakeOrganizationConfigurationRequest
-var CreateDataLakeOrganizationConfigurationRequest_autoEnableNewAccount = &sCreateDataLakeOrganizationConfigurationRequest_autoEnableNewAccount
-
-var CreateDataLakeOrganizationConfigurationResponse = &sCreateDataLakeOrganizationConfigurationResponse
-
-var CreateDataLakeResponse = &sCreateDataLakeResponse
-var CreateDataLakeResponse_dataLakes = &sCreateDataLakeResponse_dataLakes
-
-var CreateSubscriberRequest = &sCreateSubscriberRequest
-var CreateSubscriberRequest_subscriberIdentity = &sCreateSubscriberRequest_subscriberIdentity
-var CreateSubscriberRequest_subscriberName = &sCreateSubscriberRequest_subscriberName
-var CreateSubscriberRequest_subscriberDescription = &sCreateSubscriberRequest_subscriberDescription
-var CreateSubscriberRequest_sources = &sCreateSubscriberRequest_sources
-var CreateSubscriberRequest_accessTypes = &sCreateSubscriberRequest_accessTypes
-var CreateSubscriberRequest_tags = &sCreateSubscriberRequest_tags
-
-var CreateSubscriberNotificationRequest = &sCreateSubscriberNotificationRequest
-var CreateSubscriberNotificationRequest_subscriberId = &sCreateSubscriberNotificationRequest_subscriberId
-var CreateSubscriberNotificationRequest_configuration = &sCreateSubscriberNotificationRequest_configuration
-
-var CreateSubscriberNotificationResponse = &sCreateSubscriberNotificationResponse
-var CreateSubscriberNotificationResponse_subscriberEndpoint = &sCreateSubscriberNotificationResponse_subscriberEndpoint
-
-var CreateSubscriberResponse = &sCreateSubscriberResponse
-var CreateSubscriberResponse_subscriber = &sCreateSubscriberResponse_subscriber
-
-var DeleteAwsLogSourceRequest = &sDeleteAwsLogSourceRequest
-var DeleteAwsLogSourceRequest_sources = &sDeleteAwsLogSourceRequest_sources
-
-var DeleteAwsLogSourceResponse = &sDeleteAwsLogSourceResponse
-var DeleteAwsLogSourceResponse_failed = &sDeleteAwsLogSourceResponse_failed
-
-var DeleteCustomLogSourceRequest = &sDeleteCustomLogSourceRequest
-var DeleteCustomLogSourceRequest_sourceName = &sDeleteCustomLogSourceRequest_sourceName
-var DeleteCustomLogSourceRequest_sourceVersion = &sDeleteCustomLogSourceRequest_sourceVersion
-
-var DeleteCustomLogSourceResponse = &sDeleteCustomLogSourceResponse
-
-var DeleteDataLakeExceptionSubscriptionRequest = &sDeleteDataLakeExceptionSubscriptionRequest
-
-var DeleteDataLakeExceptionSubscriptionResponse = &sDeleteDataLakeExceptionSubscriptionResponse
-
-var DeleteDataLakeRequest = &sDeleteDataLakeRequest
-var DeleteDataLakeRequest_regions = &sDeleteDataLakeRequest_regions
-
-var DeleteDataLakeOrganizationConfigurationRequest = &sDeleteDataLakeOrganizationConfigurationRequest
-var DeleteDataLakeOrganizationConfigurationRequest_autoEnableNewAccount = &sDeleteDataLakeOrganizationConfigurationRequest_autoEnableNewAccount
-
-var DeleteDataLakeOrganizationConfigurationResponse = &sDeleteDataLakeOrganizationConfigurationResponse
-
-var DeleteDataLakeResponse = &sDeleteDataLakeResponse
-
-var DeleteSubscriberRequest = &sDeleteSubscriberRequest
-var DeleteSubscriberRequest_subscriberId = &sDeleteSubscriberRequest_subscriberId
-
-var DeleteSubscriberNotificationRequest = &sDeleteSubscriberNotificationRequest
-var DeleteSubscriberNotificationRequest_subscriberId = &sDeleteSubscriberNotificationRequest_subscriberId
-
-var DeleteSubscriberNotificationResponse = &sDeleteSubscriberNotificationResponse
-
-var DeleteSubscriberResponse = &sDeleteSubscriberResponse
-
-var DeregisterDataLakeDelegatedAdministratorRequest = &sDeregisterDataLakeDelegatedAdministratorRequest
-
-var DeregisterDataLakeDelegatedAdministratorResponse = &sDeregisterDataLakeDelegatedAdministratorResponse
-
-var GetDataLakeExceptionSubscriptionRequest = &sGetDataLakeExceptionSubscriptionRequest
-
-var GetDataLakeExceptionSubscriptionResponse = &sGetDataLakeExceptionSubscriptionResponse
-var GetDataLakeExceptionSubscriptionResponse_subscriptionProtocol = &sGetDataLakeExceptionSubscriptionResponse_subscriptionProtocol
-var GetDataLakeExceptionSubscriptionResponse_notificationEndpoint = &sGetDataLakeExceptionSubscriptionResponse_notificationEndpoint
-var GetDataLakeExceptionSubscriptionResponse_exceptionTimeToLive = &sGetDataLakeExceptionSubscriptionResponse_exceptionTimeToLive
-
-var GetDataLakeOrganizationConfigurationRequest = &sGetDataLakeOrganizationConfigurationRequest
-
-var GetDataLakeOrganizationConfigurationResponse = &sGetDataLakeOrganizationConfigurationResponse
-var GetDataLakeOrganizationConfigurationResponse_autoEnableNewAccount = &sGetDataLakeOrganizationConfigurationResponse_autoEnableNewAccount
-
-var GetDataLakeSourcesRequest = &sGetDataLakeSourcesRequest
-var GetDataLakeSourcesRequest_accounts = &sGetDataLakeSourcesRequest_accounts
-var GetDataLakeSourcesRequest_maxResults = &sGetDataLakeSourcesRequest_maxResults
-var GetDataLakeSourcesRequest_nextToken = &sGetDataLakeSourcesRequest_nextToken
-
-var GetDataLakeSourcesResponse = &sGetDataLakeSourcesResponse
-var GetDataLakeSourcesResponse_dataLakeArn = &sGetDataLakeSourcesResponse_dataLakeArn
-var GetDataLakeSourcesResponse_dataLakeSources = &sGetDataLakeSourcesResponse_dataLakeSources
-var GetDataLakeSourcesResponse_nextToken = &sGetDataLakeSourcesResponse_nextToken
-
-var GetSubscriberRequest = &sGetSubscriberRequest
-var GetSubscriberRequest_subscriberId = &sGetSubscriberRequest_subscriberId
-
-var GetSubscriberResponse = &sGetSubscriberResponse
-var GetSubscriberResponse_subscriber = &sGetSubscriberResponse_subscriber
-
-var ListDataLakeExceptionsRequest = &sListDataLakeExceptionsRequest
-var ListDataLakeExceptionsRequest_regions = &sListDataLakeExceptionsRequest_regions
-var ListDataLakeExceptionsRequest_maxResults = &sListDataLakeExceptionsRequest_maxResults
-var ListDataLakeExceptionsRequest_nextToken = &sListDataLakeExceptionsRequest_nextToken
-
-var ListDataLakeExceptionsResponse = &sListDataLakeExceptionsResponse
-var ListDataLakeExceptionsResponse_exceptions = &sListDataLakeExceptionsResponse_exceptions
-var ListDataLakeExceptionsResponse_nextToken = &sListDataLakeExceptionsResponse_nextToken
-
-var ListDataLakesRequest = &sListDataLakesRequest
-var ListDataLakesRequest_regions = &sListDataLakesRequest_regions
-
-var ListDataLakesResponse = &sListDataLakesResponse
-var ListDataLakesResponse_dataLakes = &sListDataLakesResponse_dataLakes
-
-var ListLogSourcesRequest = &sListLogSourcesRequest
-var ListLogSourcesRequest_accounts = &sListLogSourcesRequest_accounts
-var ListLogSourcesRequest_regions = &sListLogSourcesRequest_regions
-var ListLogSourcesRequest_sources = &sListLogSourcesRequest_sources
-var ListLogSourcesRequest_maxResults = &sListLogSourcesRequest_maxResults
-var ListLogSourcesRequest_nextToken = &sListLogSourcesRequest_nextToken
-
-var ListLogSourcesResponse = &sListLogSourcesResponse
-var ListLogSourcesResponse_sources = &sListLogSourcesResponse_sources
-var ListLogSourcesResponse_nextToken = &sListLogSourcesResponse_nextToken
-
-var ListSubscribersRequest = &sListSubscribersRequest
-var ListSubscribersRequest_nextToken = &sListSubscribersRequest_nextToken
-var ListSubscribersRequest_maxResults = &sListSubscribersRequest_maxResults
-
-var ListSubscribersResponse = &sListSubscribersResponse
-var ListSubscribersResponse_subscribers = &sListSubscribersResponse_subscribers
-var ListSubscribersResponse_nextToken = &sListSubscribersResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var RegisterDataLakeDelegatedAdministratorRequest = &sRegisterDataLakeDelegatedAdministratorRequest
-var RegisterDataLakeDelegatedAdministratorRequest_accountId = &sRegisterDataLakeDelegatedAdministratorRequest_accountId
-
-var RegisterDataLakeDelegatedAdministratorResponse = &sRegisterDataLakeDelegatedAdministratorResponse
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateDataLakeExceptionSubscriptionRequest = &sUpdateDataLakeExceptionSubscriptionRequest
-var UpdateDataLakeExceptionSubscriptionRequest_subscriptionProtocol = &sUpdateDataLakeExceptionSubscriptionRequest_subscriptionProtocol
-var UpdateDataLakeExceptionSubscriptionRequest_notificationEndpoint = &sUpdateDataLakeExceptionSubscriptionRequest_notificationEndpoint
-var UpdateDataLakeExceptionSubscriptionRequest_exceptionTimeToLive = &sUpdateDataLakeExceptionSubscriptionRequest_exceptionTimeToLive
-
-var UpdateDataLakeExceptionSubscriptionResponse = &sUpdateDataLakeExceptionSubscriptionResponse
-
-var UpdateDataLakeRequest = &sUpdateDataLakeRequest
-var UpdateDataLakeRequest_configurations = &sUpdateDataLakeRequest_configurations
-var UpdateDataLakeRequest_metaStoreManagerRoleArn = &sUpdateDataLakeRequest_metaStoreManagerRoleArn
-
-var UpdateDataLakeResponse = &sUpdateDataLakeResponse
-var UpdateDataLakeResponse_dataLakes = &sUpdateDataLakeResponse_dataLakes
-
-var UpdateSubscriberRequest = &sUpdateSubscriberRequest
-var UpdateSubscriberRequest_subscriberId = &sUpdateSubscriberRequest_subscriberId
-var UpdateSubscriberRequest_subscriberIdentity = &sUpdateSubscriberRequest_subscriberIdentity
-var UpdateSubscriberRequest_subscriberName = &sUpdateSubscriberRequest_subscriberName
-var UpdateSubscriberRequest_subscriberDescription = &sUpdateSubscriberRequest_subscriberDescription
-var UpdateSubscriberRequest_sources = &sUpdateSubscriberRequest_sources
-
-var UpdateSubscriberNotificationRequest = &sUpdateSubscriberNotificationRequest
-var UpdateSubscriberNotificationRequest_subscriberId = &sUpdateSubscriberNotificationRequest_subscriberId
-var UpdateSubscriberNotificationRequest_configuration = &sUpdateSubscriberNotificationRequest_configuration
-
-var UpdateSubscriberNotificationResponse = &sUpdateSubscriberNotificationResponse
-var UpdateSubscriberNotificationResponse_subscriberEndpoint = &sUpdateSubscriberNotificationResponse_subscriberEndpoint
-
-var UpdateSubscriberResponse = &sUpdateSubscriberResponse
-var UpdateSubscriberResponse_subscriber = &sUpdateSubscriberResponse_subscriber
-
-var SecurityLake = &smithy.ServiceSchema{Schema: &s_SecurityLake, Version: "2018-05-10"}
+var su00C = s(&iu00C, nil, &t1, kO, &eu00C)
+var s4w2R = s(&i4w2R, nil, &t2, kO, &e4w2R)
+var sYx4F = s(&iYx4F, nil, &t3, kO, &eYx4F)
+var sqxk8 = s(&iqxk8, nil, &t4, kO, &eqxk8)
+var sIWLI = s(&iIWLI, nil, &t5, kO, &eIWLI)
+var sPMNw = s(&iPMNw, nil, &t6, kO, &ePMNw)
+var sOtYL = s(&iOtYL, nil, &t7, kO, &eOtYL)
+var sodWt = s(&iodWt, nil, &t8, kO, &eodWt)
+var sHqPm = s(&iHqPm, nil, &t9, kO, &eHqPm)
+var sDijj = s(&iDijj, nil, &t10, kO, &eDijj)
+var sA5t8 = s(&iA5t8, nil, &t11, kO, &eA5t8)
+var sm9Wp = s(&im9Wp, nil, &t12, kO, &em9Wp)
+var s9ciq = s(&i9ciq, nil, &t13, kO, &e9ciq)
+var sWCOZ = s(&iWCOZ, nil, &t14, kO, &eWCOZ)
+var sZ6t4 = s(&iZ6t4, nil, &t15, kO, &eZ6t4)
+var sdt9K = s(&idt9K, nil, &t16, kO, &edt9K)
+var sjHt2 = s(&ijHt2, nil, &t17, kO, &ejHt2)
+var seFi7 = s(&ieFi7, nil, &t18, kO, &eeFi7)
+var svgA6 = s(&ivgA6, nil, &t19, kO, &evgA6)
+var svbsq = s(&ivbsq, nil, &t20, kO, &evbsq)
+var sCBD0 = s(&iCBD0, nil, &t21, kO, &eCBD0)
+var sBjSM = s(&iBjSM, nil, &t22, kO, &eBjSM)
+var sKLaW = s(&iKLaW, nil, &t23, kO, &eKLaW)
+var sM9Sf = s(&iM9Sf, nil, &t24, kO, &eM9Sf)
+var sh8pi = s(&ih8pi, nil, &t25, kO, &eh8pi)
+var sTF9d = s(&iTF9d, nil, &t26, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t27, kO, &edZFM)
+var sk5er = s(&ik5er, nil, &t28, kO, &ek5er)
+var ssCQA = s(&isCQA, nil, &t29, kO, &esCQA)
+var sVhKb = s(&iVhKb, nil, &t30, kO, &eVhKb)
+var sJISu = s(&iJISu, nil, &t31, kO, &eJISu)
+var sjkyG = s(&ijkyG, nil, nil, kV, &ejkyG)
+var srhKV = s(&irhKV, &mrhKV, &t32, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sDaXC = f("errorCode", &pString, nil, nil, ks, &eDaXC)
+var s4mSL = s(&i4mSL, &m4mSL, nil, ke, &e4mSL)
+var seP9a = f("LAKEFORMATION", &pUnit, nil, nil, kT, &eeP9a)
+var slXh5 = f("S3", &pUnit, nil, nil, kT, &elXh5)
+var sXBdM = s(&iXBdM, &mXBdM, nil, kL, &eXBdM)
+var sYSjF = f("member", &i4mSL, &m4mSL, nil, ke, &eYSjF)
+var s7V3s = s(&i7V3s, &m7V3s, nil, kL, &e7V3s)
+var scZuf = f("member", &i4vtH, nil, nil, ks, &ecZuf)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var sePO3 = s(&iePO3, &mePO3, nil, kT, &eePO3)
+var sJO9L = f("principal", &iqo6u, nil, nil, ks, &eJO9L)
+var sVWXQ = f("externalId", &iAbOw, nil, nil, ks, &eVWXQ)
+var s2DhR = s(&i2DhR, &m2DhR, nil, kT, &e2DhR)
+var sMofN = f("accounts", &i7V3s, &m7V3s, nil, kL, &eMofN)
+var sQL7N = f("regions", &isdQy, &msdQy, nil, kL, &eQL7N)
+var sd64q = f("sourceName", &it2pX, &mt2pX, nil, ke, &ed64q)
+var sGM8H = f("sourceVersion", &iPMdk, nil, nil, ks, &eGM8H)
+var sxEPR = s(&ixEPR, &mxEPR, nil, kL, &exEPR)
+var se5dC = f("member", &i2DhR, &m2DhR, nil, kT, &ee5dC)
+var st2pX = s(&it2pX, &mt2pX, nil, ke, &et2pX)
+var s3TsW = f("ROUTE53", &pUnit, nil, nil, kT, &e3TsW)
+var s66VY = f("VPC_FLOW", &pUnit, nil, nil, kT, &e66VY)
+var seWz2 = f("SH_FINDINGS", &pUnit, nil, nil, kT, &eeWz2)
+var s2by9 = f("CLOUD_TRAIL_MGMT", &pUnit, nil, nil, kT, &e2by9)
+var sjWD9 = f("LAMBDA_EXECUTION", &pUnit, nil, nil, kT, &ejWD9)
+var sX21X = f("S3_DATA", &pUnit, nil, nil, kT, &eX21X)
+var sTMEx = f("EKS_AUDIT", &pUnit, nil, nil, kT, &eTMEx)
+var sJDjP = f("WAF", &pUnit, nil, nil, kT, &eJDjP)
+var sODDF = s(&iODDF, &mODDF, nil, kT, &eODDF)
+var sfrw8 = f("sourceName", &it2pX, &mt2pX, nil, ke, &efrw8)
+var sbgrs = f("sourceVersion", &iPMdk, nil, nil, ks, &ebgrs)
+var sSMcQ = s(&iSMcQ, &mSMcQ, nil, kL, &eSMcQ)
+var sOjYb = f("member", &iODDF, &mODDF, nil, kT, &eOjYb)
+var sPMdk = s(&iPMdk, nil, nil, ks, &ePMdk)
+var sqo6u = s(&iqo6u, nil, nil, ks, &eqo6u)
+var sfMKj = s(&ifMKj, &mfMKj, &t33, kT, &efMKj)
+var s1v8B = f("message", &pString, nil, nil, ks, &e1v8B)
+var srXRE = s(&irXRE, &mrXRE, &t34, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sRtnA = f("resourceName", &pString, nil, nil, ks, &eRtnA)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sau2y = s(&iau2y, &mau2y, nil, kT, &eau2y)
+var sMp1P = f("crawlerArn", &i5dau, nil, nil, ks, &eMp1P)
+var s1G67 = f("databaseArn", &i5dau, nil, nil, ks, &e1G67)
+var stNMc = f("tableArn", &i5dau, nil, nil, ks, &etNMc)
+var s4grZ = s(&i4grZ, &m4grZ, nil, kT, &e4grZ)
+var s5XYd = f("crawlerConfiguration", &i1un9, &m1un9, nil, kT, &e5XYd)
+var sIITz = f("providerIdentity", &iePO3, &mePO3, nil, kT, &eIITz)
+var s1un9 = s(&i1un9, &m1un9, nil, kT, &e1un9)
+var sUyxm = f("roleArn", &iRsV6, nil, nil, ks, &eUyxm)
+var sMMPO = s(&iMMPO, nil, nil, ks, &eMMPO)
+var sUR0s = s(&iUR0s, &mUR0s, nil, kT, &eUR0s)
+var s0cOk = f("roleArn", &iRsV6, nil, nil, ks, &e0cOk)
+var saJri = f("location", &iCY9o, nil, nil, ks, &eaJri)
+var s04l1 = s(&i04l1, &m04l1, nil, kT, &e04l1)
+var sqOvU = f("sourceName", &iMMPO, nil, nil, ks, &eqOvU)
+var sfXTX = f("sourceVersion", &iXuvk, nil, nil, ks, &efXTX)
+var sEmyy = f("provider", &iUR0s, &mUR0s, nil, kT, &eEmyy)
+var sUTPm = f("attributes", &iau2y, &mau2y, nil, kT, &eUTPm)
+var sXuvk = s(&iXuvk, nil, nil, ks, &eXuvk)
+var s1FMl = s(&i1FMl, &m1FMl, nil, kT, &e1FMl)
+var sErY7 = f("region", &isvEb, nil, nil, ks, &eErY7)
+var ssw3m = f("sources", &iSMcQ, &mSMcQ, nil, kL, &esw3m)
+var s77ec = s(&i77ec, &m77ec, nil, kL, &e77ec)
+var sr5Bb = f("member", &i1FMl, &m1FMl, nil, kT, &er5Bb)
+var sY53w = s(&iY53w, &mY53w, nil, kT, &eY53w)
+var sapwr = f("region", &isvEb, nil, nil, ks, &eapwr)
+var sBl3Q = f("encryptionConfiguration", &iOtCJ, &mOtCJ, nil, kT, &eBl3Q)
+var sqXVV = f("lifecycleConfiguration", &iTpiX, &mTpiX, nil, kT, &eqXVV)
+var sKu9L = f("replicationConfiguration", &iIUGq, &mIUGq, nil, kT, &eKu9L)
+var sTLrl = s(&iTLrl, &mTLrl, nil, kL, &eTLrl)
+var sANLI = f("member", &iY53w, &mY53w, nil, kT, &eANLI)
+var sOtCJ = s(&iOtCJ, &mOtCJ, nil, kT, &eOtCJ)
+var sRiiz = f("kmsKeyId", &pString, nil, nil, ks, &eRiiz)
+var sCbi6 = s(&iCbi6, &mCbi6, nil, kT, &eCbi6)
+var stJo0 = f("region", &isvEb, nil, nil, ks, &etJo0)
+var scFGY = f("exception", &iwnEk, nil, nil, ks, &ecFGY)
+var s9Av0 = f("remediation", &iwnEk, nil, nil, ks, &e9Av0)
+var sKbeO = f("timestamp", &pTimestamp, nil, &t35, kt, &eKbeO)
+var skFoI = s(&ikFoI, &mkFoI, nil, kL, &ekFoI)
+var s9eya = f("member", &iCbi6, &mCbi6, nil, kT, &e9eya)
+var sTpiX = s(&iTpiX, &mTpiX, nil, kT, &eTpiX)
+var syfwR = f("expiration", &ie9bz, &me9bz, nil, kT, &eyfwR)
+var s4cAN = f("transitions", &iZ4ml, &mZ4ml, nil, kL, &e4cAN)
+var se9bz = s(&ie9bz, &me9bz, nil, kT, &ee9bz)
+var seNQ1 = f("days", &pInteger, nil, nil, ki, &eeNQ1)
+var shHwu = s(&ihHwu, &mhHwu, nil, kT, &ehHwu)
+var sXfdQ = f("storageClass", &iZKBx, nil, nil, ks, &eXfdQ)
+var s9DCN = f("days", &pInteger, nil, nil, ki, &e9DCN)
+var sZ4ml = s(&iZ4ml, &mZ4ml, nil, kL, &eZ4ml)
+var s48PW = f("member", &ihHwu, &mhHwu, nil, kT, &e48PW)
+var sIUGq = s(&iIUGq, &mIUGq, nil, kT, &eIUGq)
+var sLhFy = f("regions", &isdQy, &msdQy, nil, kL, &eLhFy)
+var sXcih = f("roleArn", &iRsV6, nil, nil, ks, &eXcih)
+var s9ejm = s(&i9ejm, &m9ejm, nil, kT, &e9ejm)
+var skvZI = f("dataLakeArn", &i5dau, nil, nil, ks, &ekvZI)
+var slq4C = f("region", &isvEb, nil, nil, ks, &elq4C)
+var sGZI1 = f("s3BucketArn", &iNCdc, nil, nil, ks, &eGZI1)
+var sMj6D = f("encryptionConfiguration", &iOtCJ, &mOtCJ, nil, kT, &eMj6D)
+var sJvbG = f("lifecycleConfiguration", &iTpiX, &mTpiX, nil, kT, &eJvbG)
+var sCEv2 = f("replicationConfiguration", &iIUGq, &mIUGq, nil, kT, &eCEv2)
+var sh91b = f("createStatus", &iTwLx, &mTwLx, nil, ke, &eh91b)
+var sChy6 = f("updateStatus", &icQc3, &mcQc3, nil, kT, &eChy6)
+var sUmMc = s(&iUmMc, &mUmMc, nil, kL, &eUmMc)
+var svqMO = f("member", &i9ejm, &m9ejm, nil, kT, &evqMO)
+var sM6uH = s(&iM6uH, &mM6uH, nil, kT, &eM6uH)
+var sw7sC = f("account", &pString, nil, nil, ks, &ew7sC)
+var sGOik = f("sourceName", &pString, nil, nil, ks, &eGOik)
+var sxEYb = f("eventClasses", &isDFC, &msDFC, nil, kL, &exEYb)
+var shNtr = f("sourceStatuses", &itEps, &mtEps, nil, kL, &ehNtr)
+var sIe5h = s(&iIe5h, &mIe5h, nil, kL, &eIe5h)
+var sKxc6 = f("member", &iM6uH, &mM6uH, nil, kT, &eKxc6)
+var se3Sw = s(&ie3Sw, &me3Sw, nil, kT, &ee3Sw)
+var suUVW = f("resource", &pString, nil, nil, ks, &euUVW)
+var smwZS = f("status", &iJlsa, &mJlsa, nil, ke, &emwZS)
+var stEps = s(&itEps, &mtEps, nil, kL, &etEps)
+var s6j3t = f("member", &ie3Sw, &me3Sw, nil, kT, &e6j3t)
+var sTwLx = s(&iTwLx, &mTwLx, nil, ke, &eTwLx)
+var s6Fbq = f("INITIALIZED", &pUnit, nil, nil, kT, &e6Fbq)
+var sQMJi = f("PENDING", &pUnit, nil, nil, kT, &eQMJi)
+var sgqZh = f("COMPLETED", &pUnit, nil, nil, kT, &egqZh)
+var sasIM = f("FAILED", &pUnit, nil, nil, kT, &easIM)
+var sZKBx = s(&iZKBx, nil, nil, ks, &eZKBx)
+var sl50i = s(&il50i, &ml50i, nil, kT, &el50i)
+var sMRmO = f("reason", &pString, nil, nil, ks, &eMRmO)
+var s2TUq = f("code", &pString, nil, nil, ks, &e2TUq)
+var scQc3 = s(&icQc3, &mcQc3, nil, kT, &ecQc3)
+var sYIN9 = f("requestId", &pString, nil, nil, ks, &eYIN9)
+var sNScK = f("status", &iTwLx, &mTwLx, nil, ke, &eNScK)
+var sueyH = f("exception", &il50i, &ml50i, nil, kT, &eueyH)
+var s3uUt = s(&i3uUt, nil, nil, ks, &e3uUt)
+var sAbOw = s(&iAbOw, nil, nil, ks, &eAbOw)
+var sCNKa = s(&iCNKa, &mCNKa, nil, ke, &eCNKa)
+var sWWF6 = f("POST", &pUnit, nil, nil, kT, &eWWF6)
+var sUSE9 = f("PUT", &pUnit, nil, nil, kT, &eUSE9)
+var s37w4 = s(&i37w4, &m37w4, nil, kT, &e37w4)
+var s6Cee = f("endpoint", &pString, nil, nil, ks, &e6Cee)
+var sQIkx = f("authorizationApiKeyName", &pString, nil, nil, ks, &eQIkx)
+var s4rxA = f("authorizationApiKeyValue", &pString, nil, nil, ks, &e4rxA)
+var s6vJR = f("httpMethod", &iCNKa, &mCNKa, nil, ke, &e6vJR)
+var spQo5 = f("targetRoleArn", &iRsV6, nil, nil, ks, &epQo5)
+var sw1MU = s(&iw1MU, &mw1MU, &t36, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sfA9D = s(&ifA9D, &mfA9D, nil, kT, &efA9D)
+var sC1Mq = f("account", &i4vtH, nil, nil, ks, &eC1Mq)
+var s4fKh = f("region", &isvEb, nil, nil, ks, &e4fKh)
+var szRtj = f("sources", &i6JN7, &m6JN7, nil, kL, &ezRtj)
+var spRG0 = s(&ipRG0, &mpRG0, nil, kL, &epRG0)
+var sKTwq = f("member", &ifA9D, &mfA9D, nil, kT, &eKTwq)
+var sQXW0 = s(&iQXW0, &mQXW0, nil, kU, &eQXW0)
+var sKOrx = f("awsLogSource", &iODDF, &mODDF, nil, kT, &eKOrx)
+var sqH8o = f("customLogSource", &i04l1, &m04l1, nil, kT, &eqH8o)
+var s6JN7 = s(&i6JN7, &m6JN7, nil, kL, &e6JN7)
+var sTMCT = f("member", &iQXW0, &mQXW0, nil, kU, &eTMCT)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sRe31 = s(&iRe31, &mRe31, nil, kU, &eRe31)
+var sK30r = f("sqsNotificationConfiguration", &igYf7, nil, nil, kT, &eK30r)
+var sezJO = f("httpsNotificationConfiguration", &i37w4, &m37w4, nil, kT, &eezJO)
+var strOi = s(&itrOi, nil, nil, ks, &etrOi)
+var ssDFC = s(&isDFC, &msDFC, nil, kL, &esDFC)
+var sFlY0 = f("member", &itrOi, nil, nil, ks, &eFlY0)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var ssdQy = s(&isdQy, &msdQy, nil, kL, &esdQy)
+var sUvp0 = f("member", &isvEb, nil, nil, ks, &eUvp0)
+var svunP = s(&ivunP, &mvunP, &t37, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sQjPN = f("resourceName", &pString, nil, nil, ks, &eQjPN)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var s5SYN = s(&i5SYN, nil, nil, ks, &e5SYN)
+var s4JyR = s(&i4JyR, nil, nil, ks, &e4JyR)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sNCdc = s(&iNCdc, nil, nil, ks, &eNCdc)
+var sCY9o = s(&iCY9o, nil, nil, ks, &eCY9o)
+var swnEk = s(&iwnEk, nil, nil, ks, &ewnEk)
+var sJlsa = s(&iJlsa, &mJlsa, nil, ke, &eJlsa)
+var sN2OL = f("COLLECTING", &pUnit, nil, nil, kT, &eN2OL)
+var sSgOM = f("MISCONFIGURED", &pUnit, nil, nil, kT, &eSgOM)
+var sZXwD = f("NOT_COLLECTING", &pUnit, nil, nil, kT, &eZXwD)
+var sgYf7 = s(&igYf7, nil, nil, kT, &egYf7)
+var sifuC = s(&iifuC, &mifuC, nil, kT, &eifuC)
+var seeid = f("subscriberId", &iInXU, nil, nil, ks, &eeeid)
+var s7POj = f("subscriberArn", &i5dau, nil, nil, ks, &e7POj)
+var sLLf0 = f("subscriberIdentity", &iePO3, &mePO3, nil, kT, &eLLf0)
+var sh5qt = f("subscriberName", &iwnEk, nil, nil, ks, &eh5qt)
+var sFhto = f("subscriberDescription", &iwnEk, nil, nil, ks, &eFhto)
+var saEHQ = f("sources", &i6JN7, &m6JN7, nil, kL, &eaEHQ)
+var sX9DZ = f("accessTypes", &iXBdM, &mXBdM, nil, kL, &eX9DZ)
+var sxEyq = f("roleArn", &iRsV6, nil, nil, ks, &exEyq)
+var siD5j = f("s3BucketArn", &iNCdc, nil, nil, ks, &eiD5j)
+var sxEkt = f("subscriberEndpoint", &iwnEk, nil, nil, ks, &exEkt)
+var sYxGW = f("subscriberStatus", &iBFVN, &mBFVN, nil, ke, &eYxGW)
+var s397h = f("resourceShareArn", &i5SYN, nil, nil, ks, &e397h)
+var sTOhj = f("resourceShareName", &i4JyR, nil, nil, ks, &eTOhj)
+var sGqUT = f("createdAt", &pTimestamp, nil, &t35, kt, &eGqUT)
+var sX87i = f("updatedAt", &pTimestamp, nil, &t35, kt, &eX87i)
+var su8cj = s(&iu8cj, &mu8cj, nil, kL, &eu8cj)
+var sMzEm = f("member", &iifuC, &mifuC, nil, kT, &eMzEm)
+var sBFVN = s(&iBFVN, &mBFVN, nil, ke, &eBFVN)
+var sbrQT = f("ACTIVE", &pUnit, nil, nil, kT, &ebrQT)
+var sjFAl = f("DEACTIVATED", &pUnit, nil, nil, kT, &ejFAl)
+var sX9JN = f("PENDING", &pUnit, nil, nil, kT, &eX9JN)
+var sHIox = f("READY", &pUnit, nil, nil, kT, &eHIox)
+var sKYIs = s(&iKYIs, nil, nil, ks, &eKYIs)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t38, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &pString, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t39, ki, &ezMF9)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var sr2a6 = s(&ir2a6, &mr2a6, nil, kT, &er2a6)
+var sW2VS = f("sources", &ixEPR, &mxEPR, nil, kL, &eW2VS)
+var ssTzt = s(&isTzt, &msTzt, nil, kT, &esTzt)
+var sCqpN = f("failed", &i7V3s, &m7V3s, nil, kL, &eCqpN)
+var sA4dk = s(&iA4dk, &mA4dk, nil, kT, &eA4dk)
+var sq9B6 = f("sourceName", &iMMPO, nil, nil, ks, &eq9B6)
+var sWHTm = f("sourceVersion", &iXuvk, nil, nil, ks, &eWHTm)
+var s7wxo = f("eventClasses", &isDFC, &msDFC, nil, kL, &e7wxo)
+var sftSX = f("configuration", &i4grZ, &m4grZ, nil, kT, &eftSX)
+var scV1c = s(&icV1c, &mcV1c, nil, kT, &ecV1c)
+var sSc9e = f("source", &i04l1, &m04l1, nil, kT, &eSc9e)
+var sFaV2 = s(&iFaV2, &mFaV2, nil, kT, &eFaV2)
+var s2lqF = f("subscriptionProtocol", &iKYIs, nil, nil, ks, &e2lqF)
+var sL08I = f("notificationEndpoint", &iwnEk, nil, nil, ks, &eL08I)
+var s7bNT = f("exceptionTimeToLive", &pLong, nil, nil, kl, &e7bNT)
+var s6Azf = s(&i6Azf, nil, nil, kT, &e6Azf)
+var srCNY = s(&irCNY, &mrCNY, nil, kT, &erCNY)
+var sdbT7 = f("configurations", &iTLrl, &mTLrl, nil, kL, &edbT7)
+var s98kZ = f("metaStoreManagerRoleArn", &iRsV6, nil, nil, ks, &e98kZ)
+var sTy4E = f("tags", &ivT8A, &mvT8A, nil, kL, &eTy4E)
+var sHrI3 = s(&iHrI3, &mHrI3, nil, kT, &eHrI3)
+var sWwco = f("autoEnableNewAccount", &i77ec, &m77ec, nil, kL, &eWwco)
+var sqZmN = s(&iqZmN, nil, nil, kT, &eqZmN)
+var sdgBP = s(&idgBP, &mdgBP, nil, kT, &edgBP)
+var sfyMN = f("dataLakes", &iUmMc, &mUmMc, nil, kL, &efyMN)
+var ss8hu = s(&is8hu, &ms8hu, nil, kT, &es8hu)
+var stAPY = f("subscriberIdentity", &iePO3, &mePO3, nil, kT, &etAPY)
+var sIF0j = f("subscriberName", &pString, nil, nil, ks, &eIF0j)
+var sftPH = f("subscriberDescription", &i3uUt, nil, nil, ks, &eftPH)
+var sJ5Gn = f("sources", &i6JN7, &m6JN7, nil, kL, &eJ5Gn)
+var sjNBv = f("accessTypes", &iXBdM, &mXBdM, nil, kL, &ejNBv)
+var seFKR = f("tags", &ivT8A, &mvT8A, nil, kL, &eeFKR)
+var s3wrq = s(&i3wrq, &m3wrq, nil, kT, &e3wrq)
+var smXlY = f("subscriberId", &iInXU, nil, &t40, ks, &emXlY)
+var src1J = f("configuration", &iRe31, &mRe31, nil, kU, &erc1J)
+var sWnjw = s(&iWnjw, &mWnjw, nil, kT, &eWnjw)
+var sqBEn = f("subscriberEndpoint", &iwnEk, nil, nil, ks, &eqBEn)
+var sYBH8 = s(&iYBH8, &mYBH8, nil, kT, &eYBH8)
+var s2118 = f("subscriber", &iifuC, &mifuC, nil, kT, &e2118)
+var svEsK = s(&ivEsK, &mvEsK, nil, kT, &evEsK)
+var sOJ8n = f("sources", &ixEPR, &mxEPR, nil, kL, &eOJ8n)
+var sl2ch = s(&il2ch, &ml2ch, nil, kT, &el2ch)
+var sFB7b = f("failed", &i7V3s, &m7V3s, nil, kL, &eFB7b)
+var sE32y = s(&iE32y, &mE32y, nil, kT, &eE32y)
+var sGGlV = f("sourceName", &iMMPO, nil, &t40, ks, &eGGlV)
+var s1Y2b = f("sourceVersion", &iXuvk, nil, &t41, ks, &e1Y2b)
+var snr4U = s(&inr4U, nil, nil, kT, &enr4U)
+var snP4m = s(&inP4m, nil, nil, kT, &enP4m)
+var sahdS = s(&iahdS, nil, nil, kT, &eahdS)
+var sP7YG = s(&iP7YG, &mP7YG, nil, kT, &eP7YG)
+var s2JNd = f("regions", &isdQy, &msdQy, nil, kL, &e2JNd)
+var szvBC = s(&izvBC, &mzvBC, nil, kT, &ezvBC)
+var sMW9U = f("autoEnableNewAccount", &i77ec, &m77ec, nil, kL, &eMW9U)
+var suARg = s(&iuARg, nil, nil, kT, &euARg)
+var svuPp = s(&ivuPp, nil, nil, kT, &evuPp)
+var sgxPB = s(&igxPB, &mgxPB, nil, kT, &egxPB)
+var s8Ynw = f("subscriberId", &iInXU, nil, &t40, ks, &e8Ynw)
+var saxeg = s(&iaxeg, &maxeg, nil, kT, &eaxeg)
+var se6fQ = f("subscriberId", &iInXU, nil, &t40, ks, &ee6fQ)
+var sdeFB = s(&ideFB, nil, nil, kT, &edeFB)
+var s54am = s(&i54am, nil, nil, kT, &e54am)
+var s7SYn = s(&i7SYn, nil, nil, kT, &e7SYn)
+var sz4nw = s(&iz4nw, nil, nil, kT, &ez4nw)
+var s98uD = s(&i98uD, nil, nil, kT, &e98uD)
+var sBU8N = s(&iBU8N, &mBU8N, nil, kT, &eBU8N)
+var skr8Z = f("subscriptionProtocol", &iKYIs, nil, nil, ks, &ekr8Z)
+var sv8ME = f("notificationEndpoint", &iwnEk, nil, nil, ks, &ev8ME)
+var sMIfR = f("exceptionTimeToLive", &pLong, nil, nil, kl, &eMIfR)
+var s1NQj = s(&i1NQj, nil, nil, kT, &e1NQj)
+var szv83 = s(&izv83, &mzv83, nil, kT, &ezv83)
+var s5iWh = f("autoEnableNewAccount", &i77ec, &m77ec, nil, kL, &e5iWh)
+var szWz0 = s(&izWz0, &mzWz0, nil, kT, &ezWz0)
+var s20T5 = f("accounts", &i7V3s, &m7V3s, nil, kL, &e20T5)
+var skpNZ = f("maxResults", &iXYwW, nil, nil, ki, &ekpNZ)
+var s0IFN = f("nextToken", &iEW8R, nil, nil, ks, &e0IFN)
+var scB5N = s(&icB5N, &mcB5N, nil, kT, &ecB5N)
+var sPdQJ = f("dataLakeArn", &i5dau, nil, nil, ks, &ePdQJ)
+var s3Icn = f("dataLakeSources", &iIe5h, &mIe5h, nil, kL, &e3Icn)
+var sgVrv = f("nextToken", &iEW8R, nil, nil, ks, &egVrv)
+var sRB9I = s(&iRB9I, &mRB9I, nil, kT, &eRB9I)
+var sPEMV = f("subscriberId", &iInXU, nil, &t40, ks, &ePEMV)
+var sOVrR = s(&iOVrR, &mOVrR, nil, kT, &eOVrR)
+var sWsda = f("subscriber", &iifuC, &mifuC, nil, kT, &eWsda)
+var svuNR = s(&ivuNR, &mvuNR, nil, kT, &evuNR)
+var sUZeV = f("regions", &isdQy, &msdQy, nil, kL, &eUZeV)
+var s1hwN = f("maxResults", &iXYwW, nil, nil, ki, &e1hwN)
+var stpKv = f("nextToken", &iEW8R, nil, nil, ks, &etpKv)
+var sXKob = s(&iXKob, &mXKob, nil, kT, &eXKob)
+var sJ4vY = f("exceptions", &ikFoI, &mkFoI, nil, kL, &eJ4vY)
+var skO4g = f("nextToken", &iEW8R, nil, nil, ks, &ekO4g)
+var sSnJR = s(&iSnJR, &mSnJR, nil, kT, &eSnJR)
+var sld23 = f("regions", &isdQy, &msdQy, &t42, kL, &eld23)
+var spYEg = s(&ipYEg, &mpYEg, nil, kT, &epYEg)
+var sHsaS = f("dataLakes", &iUmMc, &mUmMc, nil, kL, &eHsaS)
+var szkLc = s(&izkLc, &mzkLc, nil, kT, &ezkLc)
+var slMKD = f("accounts", &i7V3s, &m7V3s, nil, kL, &elMKD)
+var s729b = f("regions", &isdQy, &msdQy, nil, kL, &e729b)
+var s6zAH = f("sources", &i6JN7, &m6JN7, nil, kL, &e6zAH)
+var s4YtC = f("maxResults", &iXYwW, nil, nil, ki, &e4YtC)
+var sHzMf = f("nextToken", &iEW8R, nil, nil, ks, &eHzMf)
+var s7rsr = s(&i7rsr, &m7rsr, nil, kT, &e7rsr)
+var so3vh = f("sources", &ipRG0, &mpRG0, nil, kL, &eo3vh)
+var sag7W = f("nextToken", &iEW8R, nil, nil, ks, &eag7W)
+var sRjG3 = s(&iRjG3, &mRjG3, nil, kT, &eRjG3)
+var sU7Ee = f("nextToken", &iEW8R, nil, &t43, ks, &eU7Ee)
+var sM5s7 = f("maxResults", &iXYwW, nil, &t44, ki, &eM5s7)
+var smfFc = s(&imfFc, &mmfFc, nil, kT, &emfFc)
+var spCOD = f("subscribers", &iu8cj, &mu8cj, nil, kL, &epCOD)
+var s0qIQ = f("nextToken", &iEW8R, nil, nil, ks, &e0qIQ)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &i5dau, nil, &t40, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ivT8A, &mvT8A, nil, kL, &eHWdi)
+var snJ2G = s(&inJ2G, &mnJ2G, nil, kT, &enJ2G)
+var sNJdY = f("accountId", &iwnEk, nil, nil, ks, &eNJdY)
+var sh5SV = s(&ih5SV, nil, nil, kT, &eh5SV)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &i5dau, nil, &t40, ks, &eyYnI)
+var sTwZT = f("tags", &ivT8A, &mvT8A, nil, kL, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &i5dau, nil, &t40, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t45, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var surs1 = s(&iurs1, &murs1, nil, kT, &eurs1)
+var sMGqY = f("subscriptionProtocol", &iKYIs, nil, nil, ks, &eMGqY)
+var s7MRA = f("notificationEndpoint", &iwnEk, nil, nil, ks, &e7MRA)
+var s8jZ6 = f("exceptionTimeToLive", &pLong, nil, nil, kl, &e8jZ6)
+var s7nO7 = s(&i7nO7, nil, nil, kT, &e7nO7)
+var sgPRF = s(&igPRF, &mgPRF, nil, kT, &egPRF)
+var s0EVW = f("configurations", &iTLrl, &mTLrl, nil, kL, &e0EVW)
+var ssDh1 = f("metaStoreManagerRoleArn", &iRsV6, nil, nil, ks, &esDh1)
+var sywDx = s(&iywDx, &mywDx, nil, kT, &eywDx)
+var s3PfO = f("dataLakes", &iUmMc, &mUmMc, nil, kL, &e3PfO)
+var sOCOr = s(&iOCOr, &mOCOr, nil, kT, &eOCOr)
+var syaw1 = f("subscriberId", &iInXU, nil, &t40, ks, &eyaw1)
+var sFPuW = f("subscriberIdentity", &iePO3, &mePO3, nil, kT, &eFPuW)
+var sJJCG = f("subscriberName", &iwnEk, nil, nil, ks, &eJJCG)
+var sumWt = f("subscriberDescription", &i3uUt, nil, nil, ks, &eumWt)
+var sv0sC = f("sources", &i6JN7, &m6JN7, nil, kL, &ev0sC)
+var sOxAh = s(&iOxAh, &mOxAh, nil, kT, &eOxAh)
+var s4gaz = f("subscriberId", &iInXU, nil, &t40, ks, &e4gaz)
+var sfaBx = f("configuration", &iRe31, &mRe31, nil, kU, &efaBx)
+var sAx06 = s(&iAx06, &mAx06, nil, kT, &eAx06)
+var s4cMS = f("subscriberEndpoint", &iwnEk, nil, nil, ks, &e4cMS)
+var sBnTY = s(&iBnTY, &mBnTY, nil, kT, &eBnTY)
+var sWqV6 = f("subscriber", &iifuC, &mifuC, nil, kT, &eWqV6)
+
+var CreateAwsLogSource = &su00C
+
+var CreateCustomLogSource = &s4w2R
+
+var CreateDataLake = &sYx4F
+
+var CreateDataLakeExceptionSubscription = &sqxk8
+
+var CreateDataLakeOrganizationConfiguration = &sIWLI
+
+var CreateSubscriber = &sPMNw
+
+var CreateSubscriberNotification = &sOtYL
+
+var DeleteAwsLogSource = &sodWt
+
+var DeleteCustomLogSource = &sHqPm
+
+var DeleteDataLake = &sDijj
+
+var DeleteDataLakeExceptionSubscription = &sA5t8
+
+var DeleteDataLakeOrganizationConfiguration = &sm9Wp
+
+var DeleteSubscriber = &s9ciq
+
+var DeleteSubscriberNotification = &sWCOZ
+
+var DeregisterDataLakeDelegatedAdministrator = &sZ6t4
+
+var GetDataLakeExceptionSubscription = &sdt9K
+
+var GetDataLakeOrganizationConfiguration = &sjHt2
+
+var GetDataLakeSources = &seFi7
+
+var GetSubscriber = &svgA6
+
+var ListDataLakeExceptions = &svbsq
+
+var ListDataLakes = &sCBD0
+
+var ListLogSources = &sBjSM
+
+var ListSubscribers = &sKLaW
+
+var ListTagsForResource = &sM9Sf
+
+var RegisterDataLakeDelegatedAdministrator = &sh8pi
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateDataLake = &sk5er
+
+var UpdateDataLakeExceptionSubscription = &ssCQA
+
+var UpdateSubscriber = &sVhKb
+
+var UpdateSubscriberNotification = &sJISu
+
+var _SecurityLake = &sjkyG
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+var AccessDeniedException_errorCode = &sDaXC
+
+var AccessType = &s4mSL
+var AccessType_LAKEFORMATION = &seP9a
+var AccessType_S3 = &slXh5
+
+var _AccessTypeList = &sXBdM
+var _AccessTypeList_member = &sYSjF
+
+var _AccountList = &s7V3s
+var _AccountList_member = &scZuf
+
+var _AmazonResourceName = &s5dau
+
+var _AwsAccountId = &s4vtH
+
+var AwsIdentity = &sePO3
+var AwsIdentity_principal = &sJO9L
+var AwsIdentity_externalId = &sVWXQ
+
+var AwsLogSourceConfiguration = &s2DhR
+var AwsLogSourceConfiguration_accounts = &sMofN
+var AwsLogSourceConfiguration_regions = &sQL7N
+var AwsLogSourceConfiguration_sourceName = &sd64q
+var AwsLogSourceConfiguration_sourceVersion = &sGM8H
+
+var _AwsLogSourceConfigurationList = &sxEPR
+var _AwsLogSourceConfigurationList_member = &se5dC
+
+var AwsLogSourceName = &st2pX
+var AwsLogSourceName_ROUTE53 = &s3TsW
+var AwsLogSourceName_VPC_FLOW = &s66VY
+var AwsLogSourceName_SH_FINDINGS = &seWz2
+var AwsLogSourceName_CLOUD_TRAIL_MGMT = &s2by9
+var AwsLogSourceName_LAMBDA_EXECUTION = &sjWD9
+var AwsLogSourceName_S3_DATA = &sX21X
+var AwsLogSourceName_EKS_AUDIT = &sTMEx
+var AwsLogSourceName_WAF = &sJDjP
+
+var AwsLogSourceResource = &sODDF
+var AwsLogSourceResource_sourceName = &sfrw8
+var AwsLogSourceResource_sourceVersion = &sbgrs
+
+var _AwsLogSourceResourceList = &sSMcQ
+var _AwsLogSourceResourceList_member = &sOjYb
+
+var _AwsLogSourceVersion = &sPMdk
+
+var _AwsPrincipal = &sqo6u
+
+var BadRequestException = &sfMKj
+var BadRequestException_message = &s1v8B
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceName = &sRtnA
+var ConflictException_resourceType = &srLQn
+
+var CustomLogSourceAttributes = &sau2y
+var CustomLogSourceAttributes_crawlerArn = &sMp1P
+var CustomLogSourceAttributes_databaseArn = &s1G67
+var CustomLogSourceAttributes_tableArn = &stNMc
+
+var CustomLogSourceConfiguration = &s4grZ
+var CustomLogSourceConfiguration_crawlerConfiguration = &s5XYd
+var CustomLogSourceConfiguration_providerIdentity = &sIITz
+
+var CustomLogSourceCrawlerConfiguration = &s1un9
+var CustomLogSourceCrawlerConfiguration_roleArn = &sUyxm
+
+var _CustomLogSourceName = &sMMPO
+
+var CustomLogSourceProvider = &sUR0s
+var CustomLogSourceProvider_roleArn = &s0cOk
+var CustomLogSourceProvider_location = &saJri
+
+var CustomLogSourceResource = &s04l1
+var CustomLogSourceResource_sourceName = &sqOvU
+var CustomLogSourceResource_sourceVersion = &sfXTX
+var CustomLogSourceResource_provider = &sEmyy
+var CustomLogSourceResource_attributes = &sUTPm
+
+var _CustomLogSourceVersion = &sXuvk
+
+var DataLakeAutoEnableNewAccountConfiguration = &s1FMl
+var DataLakeAutoEnableNewAccountConfiguration_region = &sErY7
+var DataLakeAutoEnableNewAccountConfiguration_sources = &ssw3m
+
+var _DataLakeAutoEnableNewAccountConfigurationList = &s77ec
+var _DataLakeAutoEnableNewAccountConfigurationList_member = &sr5Bb
+
+var DataLakeConfiguration = &sY53w
+var DataLakeConfiguration_region = &sapwr
+var DataLakeConfiguration_encryptionConfiguration = &sBl3Q
+var DataLakeConfiguration_lifecycleConfiguration = &sqXVV
+var DataLakeConfiguration_replicationConfiguration = &sKu9L
+
+var _DataLakeConfigurationList = &sTLrl
+var _DataLakeConfigurationList_member = &sANLI
+
+var DataLakeEncryptionConfiguration = &sOtCJ
+var DataLakeEncryptionConfiguration_kmsKeyId = &sRiiz
+
+var DataLakeException = &sCbi6
+var DataLakeException_region = &stJo0
+var DataLakeException_exception = &scFGY
+var DataLakeException_remediation = &s9Av0
+var DataLakeException_timestamp = &sKbeO
+
+var _DataLakeExceptionList = &skFoI
+var _DataLakeExceptionList_member = &s9eya
+
+var DataLakeLifecycleConfiguration = &sTpiX
+var DataLakeLifecycleConfiguration_expiration = &syfwR
+var DataLakeLifecycleConfiguration_transitions = &s4cAN
+
+var DataLakeLifecycleExpiration = &se9bz
+var DataLakeLifecycleExpiration_days = &seNQ1
+
+var DataLakeLifecycleTransition = &shHwu
+var DataLakeLifecycleTransition_storageClass = &sXfdQ
+var DataLakeLifecycleTransition_days = &s9DCN
+
+var _DataLakeLifecycleTransitionList = &sZ4ml
+var _DataLakeLifecycleTransitionList_member = &s48PW
+
+var DataLakeReplicationConfiguration = &sIUGq
+var DataLakeReplicationConfiguration_regions = &sLhFy
+var DataLakeReplicationConfiguration_roleArn = &sXcih
+
+var DataLakeResource = &s9ejm
+var DataLakeResource_dataLakeArn = &skvZI
+var DataLakeResource_region = &slq4C
+var DataLakeResource_s3BucketArn = &sGZI1
+var DataLakeResource_encryptionConfiguration = &sMj6D
+var DataLakeResource_lifecycleConfiguration = &sJvbG
+var DataLakeResource_replicationConfiguration = &sCEv2
+var DataLakeResource_createStatus = &sh91b
+var DataLakeResource_updateStatus = &sChy6
+
+var _DataLakeResourceList = &sUmMc
+var _DataLakeResourceList_member = &svqMO
+
+var DataLakeSource = &sM6uH
+var DataLakeSource_account = &sw7sC
+var DataLakeSource_sourceName = &sGOik
+var DataLakeSource_eventClasses = &sxEYb
+var DataLakeSource_sourceStatuses = &shNtr
+
+var _DataLakeSourceList = &sIe5h
+var _DataLakeSourceList_member = &sKxc6
+
+var DataLakeSourceStatus = &se3Sw
+var DataLakeSourceStatus_resource = &suUVW
+var DataLakeSourceStatus_status = &smwZS
+
+var _DataLakeSourceStatusList = &stEps
+var _DataLakeSourceStatusList_member = &s6j3t
+
+var DataLakeStatus = &sTwLx
+var DataLakeStatus_INITIALIZED = &s6Fbq
+var DataLakeStatus_PENDING = &sQMJi
+var DataLakeStatus_COMPLETED = &sgqZh
+var DataLakeStatus_FAILED = &sasIM
+
+var _DataLakeStorageClass = &sZKBx
+
+var DataLakeUpdateException = &sl50i
+var DataLakeUpdateException_reason = &sMRmO
+var DataLakeUpdateException_code = &s2TUq
+
+var DataLakeUpdateStatus = &scQc3
+var DataLakeUpdateStatus_requestId = &sYIN9
+var DataLakeUpdateStatus_status = &sNScK
+var DataLakeUpdateStatus_exception = &sueyH
+
+var _DescriptionString = &s3uUt
+
+var _ExternalId = &sAbOw
+
+var HttpMethod = &sCNKa
+var HttpMethod_POST = &sWWF6
+var HttpMethod_PUT = &sUSE9
+
+var HttpsNotificationConfiguration = &s37w4
+var HttpsNotificationConfiguration_endpoint = &s6Cee
+var HttpsNotificationConfiguration_authorizationApiKeyName = &sQIkx
+var HttpsNotificationConfiguration_authorizationApiKeyValue = &s4rxA
+var HttpsNotificationConfiguration_httpMethod = &s6vJR
+var HttpsNotificationConfiguration_targetRoleArn = &spQo5
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var LogSource = &sfA9D
+var LogSource_account = &sC1Mq
+var LogSource_region = &s4fKh
+var LogSource_sources = &szRtj
+
+var _LogSourceList = &spRG0
+var _LogSourceList_member = &sKTwq
+
+var LogSourceResource = &sQXW0
+var LogSourceResource_awsLogSource = &sKOrx
+var LogSourceResource_customLogSource = &sqH8o
+
+var _LogSourceResourceList = &s6JN7
+var _LogSourceResourceList_member = &sTMCT
+
+var _MaxResults = &sXYwW
+
+var _NextToken = &sEW8R
+
+var NotificationConfiguration = &sRe31
+var NotificationConfiguration_sqsNotificationConfiguration = &sK30r
+var NotificationConfiguration_httpsNotificationConfiguration = &sezJO
+
+var _OcsfEventClass = &strOi
+
+var _OcsfEventClassList = &ssDFC
+var _OcsfEventClassList_member = &sFlY0
+
+var _Region = &ssvEb
+
+var _RegionList = &ssdQy
+var _RegionList_member = &sUvp0
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceName = &sQjPN
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var _ResourceShareArn = &s5SYN
+
+var _ResourceShareName = &s4JyR
+
+var _RoleArn = &sRsV6
+
+var _S3BucketArn = &sNCdc
+
+var _S3URI = &sCY9o
+
+var _SafeString = &swnEk
+
+var SourceCollectionStatus = &sJlsa
+var SourceCollectionStatus_COLLECTING = &sN2OL
+var SourceCollectionStatus_MISCONFIGURED = &sSgOM
+var SourceCollectionStatus_NOT_COLLECTING = &sZXwD
+
+var SqsNotificationConfiguration = &sgYf7
+
+var SubscriberResource = &sifuC
+var SubscriberResource_subscriberId = &seeid
+var SubscriberResource_subscriberArn = &s7POj
+var SubscriberResource_subscriberIdentity = &sLLf0
+var SubscriberResource_subscriberName = &sh5qt
+var SubscriberResource_subscriberDescription = &sFhto
+var SubscriberResource_sources = &saEHQ
+var SubscriberResource_accessTypes = &sX9DZ
+var SubscriberResource_roleArn = &sxEyq
+var SubscriberResource_s3BucketArn = &siD5j
+var SubscriberResource_subscriberEndpoint = &sxEkt
+var SubscriberResource_subscriberStatus = &sYxGW
+var SubscriberResource_resourceShareArn = &s397h
+var SubscriberResource_resourceShareName = &sTOhj
+var SubscriberResource_createdAt = &sGqUT
+var SubscriberResource_updatedAt = &sX87i
+
+var _SubscriberResourceList = &su8cj
+var _SubscriberResourceList_member = &sMzEm
+
+var SubscriberStatus = &sBFVN
+var SubscriberStatus_ACTIVE = &sbrQT
+var SubscriberStatus_DEACTIVATED = &sjFAl
+var SubscriberStatus_PENDING = &sX9JN
+var SubscriberStatus_READY = &sHIox
+
+var _SubscriptionProtocol = &sKYIs
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _UUID = &sInXU
+
+var CreateAwsLogSourceRequest = &sr2a6
+var CreateAwsLogSourceRequest_sources = &sW2VS
+
+var CreateAwsLogSourceResponse = &ssTzt
+var CreateAwsLogSourceResponse_failed = &sCqpN
+
+var CreateCustomLogSourceRequest = &sA4dk
+var CreateCustomLogSourceRequest_sourceName = &sq9B6
+var CreateCustomLogSourceRequest_sourceVersion = &sWHTm
+var CreateCustomLogSourceRequest_eventClasses = &s7wxo
+var CreateCustomLogSourceRequest_configuration = &sftSX
+
+var CreateCustomLogSourceResponse = &scV1c
+var CreateCustomLogSourceResponse_source = &sSc9e
+
+var CreateDataLakeExceptionSubscriptionRequest = &sFaV2
+var CreateDataLakeExceptionSubscriptionRequest_subscriptionProtocol = &s2lqF
+var CreateDataLakeExceptionSubscriptionRequest_notificationEndpoint = &sL08I
+var CreateDataLakeExceptionSubscriptionRequest_exceptionTimeToLive = &s7bNT
+
+var CreateDataLakeExceptionSubscriptionResponse = &s6Azf
+
+var CreateDataLakeRequest = &srCNY
+var CreateDataLakeRequest_configurations = &sdbT7
+var CreateDataLakeRequest_metaStoreManagerRoleArn = &s98kZ
+var CreateDataLakeRequest_tags = &sTy4E
+
+var CreateDataLakeOrganizationConfigurationRequest = &sHrI3
+var CreateDataLakeOrganizationConfigurationRequest_autoEnableNewAccount = &sWwco
+
+var CreateDataLakeOrganizationConfigurationResponse = &sqZmN
+
+var CreateDataLakeResponse = &sdgBP
+var CreateDataLakeResponse_dataLakes = &sfyMN
+
+var CreateSubscriberRequest = &ss8hu
+var CreateSubscriberRequest_subscriberIdentity = &stAPY
+var CreateSubscriberRequest_subscriberName = &sIF0j
+var CreateSubscriberRequest_subscriberDescription = &sftPH
+var CreateSubscriberRequest_sources = &sJ5Gn
+var CreateSubscriberRequest_accessTypes = &sjNBv
+var CreateSubscriberRequest_tags = &seFKR
+
+var CreateSubscriberNotificationRequest = &s3wrq
+var CreateSubscriberNotificationRequest_subscriberId = &smXlY
+var CreateSubscriberNotificationRequest_configuration = &src1J
+
+var CreateSubscriberNotificationResponse = &sWnjw
+var CreateSubscriberNotificationResponse_subscriberEndpoint = &sqBEn
+
+var CreateSubscriberResponse = &sYBH8
+var CreateSubscriberResponse_subscriber = &s2118
+
+var DeleteAwsLogSourceRequest = &svEsK
+var DeleteAwsLogSourceRequest_sources = &sOJ8n
+
+var DeleteAwsLogSourceResponse = &sl2ch
+var DeleteAwsLogSourceResponse_failed = &sFB7b
+
+var DeleteCustomLogSourceRequest = &sE32y
+var DeleteCustomLogSourceRequest_sourceName = &sGGlV
+var DeleteCustomLogSourceRequest_sourceVersion = &s1Y2b
+
+var DeleteCustomLogSourceResponse = &snr4U
+
+var DeleteDataLakeExceptionSubscriptionRequest = &snP4m
+
+var DeleteDataLakeExceptionSubscriptionResponse = &sahdS
+
+var DeleteDataLakeRequest = &sP7YG
+var DeleteDataLakeRequest_regions = &s2JNd
+
+var DeleteDataLakeOrganizationConfigurationRequest = &szvBC
+var DeleteDataLakeOrganizationConfigurationRequest_autoEnableNewAccount = &sMW9U
+
+var DeleteDataLakeOrganizationConfigurationResponse = &suARg
+
+var DeleteDataLakeResponse = &svuPp
+
+var DeleteSubscriberRequest = &sgxPB
+var DeleteSubscriberRequest_subscriberId = &s8Ynw
+
+var DeleteSubscriberNotificationRequest = &saxeg
+var DeleteSubscriberNotificationRequest_subscriberId = &se6fQ
+
+var DeleteSubscriberNotificationResponse = &sdeFB
+
+var DeleteSubscriberResponse = &s54am
+
+var DeregisterDataLakeDelegatedAdministratorRequest = &s7SYn
+
+var DeregisterDataLakeDelegatedAdministratorResponse = &sz4nw
+
+var GetDataLakeExceptionSubscriptionRequest = &s98uD
+
+var GetDataLakeExceptionSubscriptionResponse = &sBU8N
+var GetDataLakeExceptionSubscriptionResponse_subscriptionProtocol = &skr8Z
+var GetDataLakeExceptionSubscriptionResponse_notificationEndpoint = &sv8ME
+var GetDataLakeExceptionSubscriptionResponse_exceptionTimeToLive = &sMIfR
+
+var GetDataLakeOrganizationConfigurationRequest = &s1NQj
+
+var GetDataLakeOrganizationConfigurationResponse = &szv83
+var GetDataLakeOrganizationConfigurationResponse_autoEnableNewAccount = &s5iWh
+
+var GetDataLakeSourcesRequest = &szWz0
+var GetDataLakeSourcesRequest_accounts = &s20T5
+var GetDataLakeSourcesRequest_maxResults = &skpNZ
+var GetDataLakeSourcesRequest_nextToken = &s0IFN
+
+var GetDataLakeSourcesResponse = &scB5N
+var GetDataLakeSourcesResponse_dataLakeArn = &sPdQJ
+var GetDataLakeSourcesResponse_dataLakeSources = &s3Icn
+var GetDataLakeSourcesResponse_nextToken = &sgVrv
+
+var GetSubscriberRequest = &sRB9I
+var GetSubscriberRequest_subscriberId = &sPEMV
+
+var GetSubscriberResponse = &sOVrR
+var GetSubscriberResponse_subscriber = &sWsda
+
+var ListDataLakeExceptionsRequest = &svuNR
+var ListDataLakeExceptionsRequest_regions = &sUZeV
+var ListDataLakeExceptionsRequest_maxResults = &s1hwN
+var ListDataLakeExceptionsRequest_nextToken = &stpKv
+
+var ListDataLakeExceptionsResponse = &sXKob
+var ListDataLakeExceptionsResponse_exceptions = &sJ4vY
+var ListDataLakeExceptionsResponse_nextToken = &skO4g
+
+var ListDataLakesRequest = &sSnJR
+var ListDataLakesRequest_regions = &sld23
+
+var ListDataLakesResponse = &spYEg
+var ListDataLakesResponse_dataLakes = &sHsaS
+
+var ListLogSourcesRequest = &szkLc
+var ListLogSourcesRequest_accounts = &slMKD
+var ListLogSourcesRequest_regions = &s729b
+var ListLogSourcesRequest_sources = &s6zAH
+var ListLogSourcesRequest_maxResults = &s4YtC
+var ListLogSourcesRequest_nextToken = &sHzMf
+
+var ListLogSourcesResponse = &s7rsr
+var ListLogSourcesResponse_sources = &so3vh
+var ListLogSourcesResponse_nextToken = &sag7W
+
+var ListSubscribersRequest = &sRjG3
+var ListSubscribersRequest_nextToken = &sU7Ee
+var ListSubscribersRequest_maxResults = &sM5s7
+
+var ListSubscribersResponse = &smfFc
+var ListSubscribersResponse_subscribers = &spCOD
+var ListSubscribersResponse_nextToken = &s0qIQ
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var RegisterDataLakeDelegatedAdministratorRequest = &snJ2G
+var RegisterDataLakeDelegatedAdministratorRequest_accountId = &sNJdY
+
+var RegisterDataLakeDelegatedAdministratorResponse = &sh5SV
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateDataLakeExceptionSubscriptionRequest = &surs1
+var UpdateDataLakeExceptionSubscriptionRequest_subscriptionProtocol = &sMGqY
+var UpdateDataLakeExceptionSubscriptionRequest_notificationEndpoint = &s7MRA
+var UpdateDataLakeExceptionSubscriptionRequest_exceptionTimeToLive = &s8jZ6
+
+var UpdateDataLakeExceptionSubscriptionResponse = &s7nO7
+
+var UpdateDataLakeRequest = &sgPRF
+var UpdateDataLakeRequest_configurations = &s0EVW
+var UpdateDataLakeRequest_metaStoreManagerRoleArn = &ssDh1
+
+var UpdateDataLakeResponse = &sywDx
+var UpdateDataLakeResponse_dataLakes = &s3PfO
+
+var UpdateSubscriberRequest = &sOCOr
+var UpdateSubscriberRequest_subscriberId = &syaw1
+var UpdateSubscriberRequest_subscriberIdentity = &sFPuW
+var UpdateSubscriberRequest_subscriberName = &sJJCG
+var UpdateSubscriberRequest_subscriberDescription = &sumWt
+var UpdateSubscriberRequest_sources = &sv0sC
+
+var UpdateSubscriberNotificationRequest = &sOxAh
+var UpdateSubscriberNotificationRequest_subscriberId = &s4gaz
+var UpdateSubscriberNotificationRequest_configuration = &sfaBx
+
+var UpdateSubscriberNotificationResponse = &sAx06
+var UpdateSubscriberNotificationResponse_subscriberEndpoint = &s4cMS
+
+var UpdateSubscriberResponse = &sBnTY
+var UpdateSubscriberResponse_subscriber = &sWqV6
+
+var SecurityLake = &smithy.ServiceSchema{Schema: &sjkyG, Version: "2018-05-10"}

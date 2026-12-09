@@ -7,4849 +7,4138 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateDelegateToResource                                                    smithy.SchemaExtensions
-	eAssociateMemberToGroup                                                         smithy.SchemaExtensions
-	eAssumeImpersonationRole                                                        smithy.SchemaExtensions
-	eCancelMailboxExportJob                                                         smithy.SchemaExtensions
-	eCreateAlias                                                                    smithy.SchemaExtensions
-	eCreateAvailabilityConfiguration                                                smithy.SchemaExtensions
-	eCreateGroup                                                                    smithy.SchemaExtensions
-	eCreateIdentityCenterApplication                                                smithy.SchemaExtensions
-	eCreateImpersonationRole                                                        smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRule                                                   smithy.SchemaExtensions
-	eCreateOrganization                                                             smithy.SchemaExtensions
-	eCreateResource                                                                 smithy.SchemaExtensions
-	eCreateUser                                                                     smithy.SchemaExtensions
-	eDeleteAccessControlRule                                                        smithy.SchemaExtensions
-	eDeleteAlias                                                                    smithy.SchemaExtensions
-	eDeleteAvailabilityConfiguration                                                smithy.SchemaExtensions
-	eDeleteEmailMonitoringConfiguration                                             smithy.SchemaExtensions
-	eDeleteGroup                                                                    smithy.SchemaExtensions
-	eDeleteIdentityCenterApplication                                                smithy.SchemaExtensions
-	eDeleteIdentityProviderConfiguration                                            smithy.SchemaExtensions
-	eDeleteImpersonationRole                                                        smithy.SchemaExtensions
-	eDeleteMailboxPermissions                                                       smithy.SchemaExtensions
-	eDeleteMobileDeviceAccessOverride                                               smithy.SchemaExtensions
-	eDeleteMobileDeviceAccessRule                                                   smithy.SchemaExtensions
-	eDeleteOrganization                                                             smithy.SchemaExtensions
-	eDeletePersonalAccessToken                                                      smithy.SchemaExtensions
-	eDeleteResource                                                                 smithy.SchemaExtensions
-	eDeleteRetentionPolicy                                                          smithy.SchemaExtensions
-	eDeleteUser                                                                     smithy.SchemaExtensions
-	eDeregisterFromWorkMail                                                         smithy.SchemaExtensions
-	eDeregisterMailDomain                                                           smithy.SchemaExtensions
-	eDescribeEmailMonitoringConfiguration                                           smithy.SchemaExtensions
-	eDescribeEntity                                                                 smithy.SchemaExtensions
-	eDescribeGroup                                                                  smithy.SchemaExtensions
-	eDescribeIdentityProviderConfiguration                                          smithy.SchemaExtensions
-	eDescribeInboundDmarcSettings                                                   smithy.SchemaExtensions
-	eDescribeMailboxExportJob                                                       smithy.SchemaExtensions
-	eDescribeOrganization                                                           smithy.SchemaExtensions
-	eDescribeResource                                                               smithy.SchemaExtensions
-	eDescribeUser                                                                   smithy.SchemaExtensions
-	eDisassociateDelegateFromResource                                               smithy.SchemaExtensions
-	eDisassociateMemberFromGroup                                                    smithy.SchemaExtensions
-	eGetAccessControlEffect                                                         smithy.SchemaExtensions
-	eGetDefaultRetentionPolicy                                                      smithy.SchemaExtensions
-	eGetImpersonationRole                                                           smithy.SchemaExtensions
-	eGetImpersonationRoleEffect                                                     smithy.SchemaExtensions
-	eGetMailboxDetails                                                              smithy.SchemaExtensions
-	eGetMailDomain                                                                  smithy.SchemaExtensions
-	eGetMobileDeviceAccessEffect                                                    smithy.SchemaExtensions
-	eGetMobileDeviceAccessOverride                                                  smithy.SchemaExtensions
-	eGetPersonalAccessTokenMetadata                                                 smithy.SchemaExtensions
-	eListAccessControlRules                                                         smithy.SchemaExtensions
-	eListAliases                                                                    smithy.SchemaExtensions
-	eListAvailabilityConfigurations                                                 smithy.SchemaExtensions
-	eListGroupMembers                                                               smithy.SchemaExtensions
-	eListGroups                                                                     smithy.SchemaExtensions
-	eListGroupsForEntity                                                            smithy.SchemaExtensions
-	eListImpersonationRoles                                                         smithy.SchemaExtensions
-	eListMailboxExportJobs                                                          smithy.SchemaExtensions
-	eListMailboxPermissions                                                         smithy.SchemaExtensions
-	eListMailDomains                                                                smithy.SchemaExtensions
-	eListMobileDeviceAccessOverrides                                                smithy.SchemaExtensions
-	eListMobileDeviceAccessRules                                                    smithy.SchemaExtensions
-	eListOrganizations                                                              smithy.SchemaExtensions
-	eListPersonalAccessTokens                                                       smithy.SchemaExtensions
-	eListResourceDelegates                                                          smithy.SchemaExtensions
-	eListResources                                                                  smithy.SchemaExtensions
-	eListTagsForResource                                                            smithy.SchemaExtensions
-	eListUsers                                                                      smithy.SchemaExtensions
-	ePutAccessControlRule                                                           smithy.SchemaExtensions
-	ePutEmailMonitoringConfiguration                                                smithy.SchemaExtensions
-	ePutIdentityProviderConfiguration                                               smithy.SchemaExtensions
-	ePutInboundDmarcSettings                                                        smithy.SchemaExtensions
-	ePutMailboxPermissions                                                          smithy.SchemaExtensions
-	ePutMobileDeviceAccessOverride                                                  smithy.SchemaExtensions
-	ePutRetentionPolicy                                                             smithy.SchemaExtensions
-	eRegisterMailDomain                                                             smithy.SchemaExtensions
-	eRegisterToWorkMail                                                             smithy.SchemaExtensions
-	eResetPassword                                                                  smithy.SchemaExtensions
-	eStartMailboxExportJob                                                          smithy.SchemaExtensions
-	eTagResource                                                                    smithy.SchemaExtensions
-	eTestAvailabilityConfiguration                                                  smithy.SchemaExtensions
-	eUntagResource                                                                  smithy.SchemaExtensions
-	eUpdateAvailabilityConfiguration                                                smithy.SchemaExtensions
-	eUpdateDefaultMailDomain                                                        smithy.SchemaExtensions
-	eUpdateGroup                                                                    smithy.SchemaExtensions
-	eUpdateImpersonationRole                                                        smithy.SchemaExtensions
-	eUpdateMailboxQuota                                                             smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRule                                                   smithy.SchemaExtensions
-	eUpdatePrimaryEmailAddress                                                      smithy.SchemaExtensions
-	eUpdateResource                                                                 smithy.SchemaExtensions
-	eUpdateUser                                                                     smithy.SchemaExtensions
-	e_WorkMailService                                                               smithy.SchemaExtensions
-	eAccessControlRule                                                              smithy.SchemaExtensions
-	eAccessControlRule_Name                                                         smithy.SchemaExtensions
-	eAccessControlRule_Effect                                                       smithy.SchemaExtensions
-	eAccessControlRule_Description                                                  smithy.SchemaExtensions
-	eAccessControlRule_IpRanges                                                     smithy.SchemaExtensions
-	eAccessControlRule_NotIpRanges                                                  smithy.SchemaExtensions
-	eAccessControlRule_Actions                                                      smithy.SchemaExtensions
-	eAccessControlRule_NotActions                                                   smithy.SchemaExtensions
-	eAccessControlRule_UserIds                                                      smithy.SchemaExtensions
-	eAccessControlRule_NotUserIds                                                   smithy.SchemaExtensions
-	eAccessControlRule_DateCreated                                                  smithy.SchemaExtensions
-	eAccessControlRule_DateModified                                                 smithy.SchemaExtensions
-	eAccessControlRule_ImpersonationRoleIds                                         smithy.SchemaExtensions
-	eAccessControlRule_NotImpersonationRoleIds                                      smithy.SchemaExtensions
-	e_AccessControlRuleAction                                                       smithy.SchemaExtensions
-	e_AccessControlRuleDescription                                                  smithy.SchemaExtensions
-	eAccessControlRuleEffect                                                        smithy.SchemaExtensions
-	eAccessControlRuleEffect_ALLOW                                                  smithy.SchemaExtensions
-	eAccessControlRuleEffect_DENY                                                   smithy.SchemaExtensions
-	e_AccessControlRuleName                                                         smithy.SchemaExtensions
-	e_AccessControlRuleNameList                                                     smithy.SchemaExtensions
-	e_AccessControlRuleNameList_member                                              smithy.SchemaExtensions
-	e_AccessControlRulesList                                                        smithy.SchemaExtensions
-	e_AccessControlRulesList_member                                                 smithy.SchemaExtensions
-	eAccessEffect                                                                   smithy.SchemaExtensions
-	eAccessEffect_ALLOW                                                             smithy.SchemaExtensions
-	eAccessEffect_DENY                                                              smithy.SchemaExtensions
-	e_ActionsList                                                                   smithy.SchemaExtensions
-	e_ActionsList_member                                                            smithy.SchemaExtensions
-	e_Aliases                                                                       smithy.SchemaExtensions
-	e_Aliases_member                                                                smithy.SchemaExtensions
-	e_AmazonResourceName                                                            smithy.SchemaExtensions
-	e_ApplicationArn                                                                smithy.SchemaExtensions
-	eAvailabilityConfiguration                                                      smithy.SchemaExtensions
-	eAvailabilityConfiguration_DomainName                                           smithy.SchemaExtensions
-	eAvailabilityConfiguration_ProviderType                                         smithy.SchemaExtensions
-	eAvailabilityConfiguration_EwsProvider                                          smithy.SchemaExtensions
-	eAvailabilityConfiguration_LambdaProvider                                       smithy.SchemaExtensions
-	eAvailabilityConfiguration_DateCreated                                          smithy.SchemaExtensions
-	eAvailabilityConfiguration_DateModified                                         smithy.SchemaExtensions
-	e_AvailabilityConfigurationList                                                 smithy.SchemaExtensions
-	e_AvailabilityConfigurationList_member                                          smithy.SchemaExtensions
-	eAvailabilityProviderType                                                       smithy.SchemaExtensions
-	eAvailabilityProviderType_EWS                                                   smithy.SchemaExtensions
-	eAvailabilityProviderType_LAMBDA                                                smithy.SchemaExtensions
-	eBookingOptions                                                                 smithy.SchemaExtensions
-	eBookingOptions_AutoAcceptRequests                                              smithy.SchemaExtensions
-	eBookingOptions_AutoDeclineRecurringRequests                                    smithy.SchemaExtensions
-	eBookingOptions_AutoDeclineConflictingRequests                                  smithy.SchemaExtensions
-	e_Boolean                                                                       smithy.SchemaExtensions
-	e_BooleanObject                                                                 smithy.SchemaExtensions
-	eDelegate                                                                       smithy.SchemaExtensions
-	eDelegate_Id                                                                    smithy.SchemaExtensions
-	eDelegate_Type                                                                  smithy.SchemaExtensions
-	e_Description                                                                   smithy.SchemaExtensions
-	e_DeviceId                                                                      smithy.SchemaExtensions
-	e_DeviceModel                                                                   smithy.SchemaExtensions
-	e_DeviceModelList                                                               smithy.SchemaExtensions
-	e_DeviceModelList_member                                                        smithy.SchemaExtensions
-	e_DeviceOperatingSystem                                                         smithy.SchemaExtensions
-	e_DeviceOperatingSystemList                                                     smithy.SchemaExtensions
-	e_DeviceOperatingSystemList_member                                              smithy.SchemaExtensions
-	e_DeviceType                                                                    smithy.SchemaExtensions
-	e_DeviceTypeList                                                                smithy.SchemaExtensions
-	e_DeviceTypeList_member                                                         smithy.SchemaExtensions
-	e_DeviceUserAgent                                                               smithy.SchemaExtensions
-	e_DeviceUserAgentList                                                           smithy.SchemaExtensions
-	e_DeviceUserAgentList_member                                                    smithy.SchemaExtensions
-	e_DirectoryId                                                                   smithy.SchemaExtensions
-	eDirectoryInUseException                                                        smithy.SchemaExtensions
-	eDirectoryInUseException_Message                                                smithy.SchemaExtensions
-	eDirectoryServiceAuthenticationFailedException                                  smithy.SchemaExtensions
-	eDirectoryServiceAuthenticationFailedException_Message                          smithy.SchemaExtensions
-	eDirectoryUnavailableException                                                  smithy.SchemaExtensions
-	eDirectoryUnavailableException_Message                                          smithy.SchemaExtensions
-	eDnsRecord                                                                      smithy.SchemaExtensions
-	eDnsRecord_Type                                                                 smithy.SchemaExtensions
-	eDnsRecord_Hostname                                                             smithy.SchemaExtensions
-	eDnsRecord_Value                                                                smithy.SchemaExtensions
-	e_DnsRecords                                                                    smithy.SchemaExtensions
-	e_DnsRecords_member                                                             smithy.SchemaExtensions
-	eDnsRecordVerificationStatus                                                    smithy.SchemaExtensions
-	eDnsRecordVerificationStatus_PENDING                                            smithy.SchemaExtensions
-	eDnsRecordVerificationStatus_VERIFIED                                           smithy.SchemaExtensions
-	eDnsRecordVerificationStatus_FAILED                                             smithy.SchemaExtensions
-	eDomain                                                                         smithy.SchemaExtensions
-	eDomain_DomainName                                                              smithy.SchemaExtensions
-	eDomain_HostedZoneId                                                            smithy.SchemaExtensions
-	e_DomainName                                                                    smithy.SchemaExtensions
-	e_Domains                                                                       smithy.SchemaExtensions
-	e_Domains_member                                                                smithy.SchemaExtensions
-	e_EmailAddress                                                                  smithy.SchemaExtensions
-	eEmailAddressInUseException                                                     smithy.SchemaExtensions
-	eEmailAddressInUseException_Message                                             smithy.SchemaExtensions
-	eEntityAlreadyRegisteredException                                               smithy.SchemaExtensions
-	eEntityAlreadyRegisteredException_Message                                       smithy.SchemaExtensions
-	e_EntityIdentifier                                                              smithy.SchemaExtensions
-	eEntityNotFoundException                                                        smithy.SchemaExtensions
-	eEntityNotFoundException_Message                                                smithy.SchemaExtensions
-	eEntityState                                                                    smithy.SchemaExtensions
-	eEntityState_ENABLED                                                            smithy.SchemaExtensions
-	eEntityState_DISABLED                                                           smithy.SchemaExtensions
-	eEntityState_DELETED                                                            smithy.SchemaExtensions
-	eEntityStateException                                                           smithy.SchemaExtensions
-	eEntityStateException_Message                                                   smithy.SchemaExtensions
-	eEntityType                                                                     smithy.SchemaExtensions
-	eEntityType_GROUP                                                               smithy.SchemaExtensions
-	eEntityType_USER                                                                smithy.SchemaExtensions
-	eEntityType_RESOURCE                                                            smithy.SchemaExtensions
-	eEwsAvailabilityProvider                                                        smithy.SchemaExtensions
-	eEwsAvailabilityProvider_EwsEndpoint                                            smithy.SchemaExtensions
-	eEwsAvailabilityProvider_EwsUsername                                            smithy.SchemaExtensions
-	eEwsAvailabilityProvider_EwsPassword                                            smithy.SchemaExtensions
-	e_ExpiresIn                                                                     smithy.SchemaExtensions
-	e_ExternalUserName                                                              smithy.SchemaExtensions
-	eFolderConfiguration                                                            smithy.SchemaExtensions
-	eFolderConfiguration_Name                                                       smithy.SchemaExtensions
-	eFolderConfiguration_Action                                                     smithy.SchemaExtensions
-	eFolderConfiguration_Period                                                     smithy.SchemaExtensions
-	e_FolderConfigurations                                                          smithy.SchemaExtensions
-	e_FolderConfigurations_member                                                   smithy.SchemaExtensions
-	eFolderName                                                                     smithy.SchemaExtensions
-	eFolderName_INBOX                                                               smithy.SchemaExtensions
-	eFolderName_DELETED_ITEMS                                                       smithy.SchemaExtensions
-	eFolderName_SENT_ITEMS                                                          smithy.SchemaExtensions
-	eFolderName_DRAFTS                                                              smithy.SchemaExtensions
-	eFolderName_JUNK_EMAIL                                                          smithy.SchemaExtensions
-	eGroup                                                                          smithy.SchemaExtensions
-	eGroup_Id                                                                       smithy.SchemaExtensions
-	eGroup_Email                                                                    smithy.SchemaExtensions
-	eGroup_Name                                                                     smithy.SchemaExtensions
-	eGroup_State                                                                    smithy.SchemaExtensions
-	eGroup_EnabledDate                                                              smithy.SchemaExtensions
-	eGroup_DisabledDate                                                             smithy.SchemaExtensions
-	eGroupIdentifier                                                                smithy.SchemaExtensions
-	eGroupIdentifier_GroupId                                                        smithy.SchemaExtensions
-	eGroupIdentifier_GroupName                                                      smithy.SchemaExtensions
-	e_GroupIdentifiers                                                              smithy.SchemaExtensions
-	e_GroupIdentifiers_member                                                       smithy.SchemaExtensions
-	e_GroupName                                                                     smithy.SchemaExtensions
-	e_Groups                                                                        smithy.SchemaExtensions
-	e_Groups_member                                                                 smithy.SchemaExtensions
-	e_HostedZoneId                                                                  smithy.SchemaExtensions
-	e_IdempotencyClientToken                                                        smithy.SchemaExtensions
-	e_IdentityCenterApplicationName                                                 smithy.SchemaExtensions
-	eIdentityCenterConfiguration                                                    smithy.SchemaExtensions
-	eIdentityCenterConfiguration_InstanceArn                                        smithy.SchemaExtensions
-	eIdentityCenterConfiguration_ApplicationArn                                     smithy.SchemaExtensions
-	eIdentityProviderAuthenticationMode                                             smithy.SchemaExtensions
-	eIdentityProviderAuthenticationMode_IDENTITY_PROVIDER_ONLY                      smithy.SchemaExtensions
-	eIdentityProviderAuthenticationMode_IDENTITY_PROVIDER_AND_DIRECTORY             smithy.SchemaExtensions
-	e_IdentityProviderIdentityStoreId                                               smithy.SchemaExtensions
-	e_IdentityProviderUserId                                                        smithy.SchemaExtensions
-	e_IdentityProviderUserIdForUpdate                                               smithy.SchemaExtensions
-	e_IdentityProviderUserIdPrefix                                                  smithy.SchemaExtensions
-	eImpersonationMatchedRule                                                       smithy.SchemaExtensions
-	eImpersonationMatchedRule_ImpersonationRuleId                                   smithy.SchemaExtensions
-	eImpersonationMatchedRule_Name                                                  smithy.SchemaExtensions
-	e_ImpersonationMatchedRuleList                                                  smithy.SchemaExtensions
-	e_ImpersonationMatchedRuleList_member                                           smithy.SchemaExtensions
-	eImpersonationRole                                                              smithy.SchemaExtensions
-	eImpersonationRole_ImpersonationRoleId                                          smithy.SchemaExtensions
-	eImpersonationRole_Name                                                         smithy.SchemaExtensions
-	eImpersonationRole_Type                                                         smithy.SchemaExtensions
-	eImpersonationRole_DateCreated                                                  smithy.SchemaExtensions
-	eImpersonationRole_DateModified                                                 smithy.SchemaExtensions
-	e_ImpersonationRoleDescription                                                  smithy.SchemaExtensions
-	e_ImpersonationRoleId                                                           smithy.SchemaExtensions
-	e_ImpersonationRoleIdList                                                       smithy.SchemaExtensions
-	e_ImpersonationRoleIdList_member                                                smithy.SchemaExtensions
-	e_ImpersonationRoleList                                                         smithy.SchemaExtensions
-	e_ImpersonationRoleList_member                                                  smithy.SchemaExtensions
-	e_ImpersonationRoleName                                                         smithy.SchemaExtensions
-	eImpersonationRoleType                                                          smithy.SchemaExtensions
-	eImpersonationRoleType_FULL_ACCESS                                              smithy.SchemaExtensions
-	eImpersonationRoleType_READ_ONLY                                                smithy.SchemaExtensions
-	eImpersonationRule                                                              smithy.SchemaExtensions
-	eImpersonationRule_ImpersonationRuleId                                          smithy.SchemaExtensions
-	eImpersonationRule_Name                                                         smithy.SchemaExtensions
-	eImpersonationRule_Description                                                  smithy.SchemaExtensions
-	eImpersonationRule_Effect                                                       smithy.SchemaExtensions
-	eImpersonationRule_TargetUsers                                                  smithy.SchemaExtensions
-	eImpersonationRule_NotTargetUsers                                               smithy.SchemaExtensions
-	e_ImpersonationRuleDescription                                                  smithy.SchemaExtensions
-	e_ImpersonationRuleId                                                           smithy.SchemaExtensions
-	e_ImpersonationRuleList                                                         smithy.SchemaExtensions
-	e_ImpersonationRuleList_member                                                  smithy.SchemaExtensions
-	e_ImpersonationRuleName                                                         smithy.SchemaExtensions
-	e_ImpersonationToken                                                            smithy.SchemaExtensions
-	e_InstanceArn                                                                   smithy.SchemaExtensions
-	eInvalidConfigurationException                                                  smithy.SchemaExtensions
-	eInvalidConfigurationException_Message                                          smithy.SchemaExtensions
-	eInvalidCustomSesConfigurationException                                         smithy.SchemaExtensions
-	eInvalidCustomSesConfigurationException_Message                                 smithy.SchemaExtensions
-	eInvalidParameterException                                                      smithy.SchemaExtensions
-	eInvalidParameterException_Message                                              smithy.SchemaExtensions
-	eInvalidPasswordException                                                       smithy.SchemaExtensions
-	eInvalidPasswordException_Message                                               smithy.SchemaExtensions
-	e_IpAddress                                                                     smithy.SchemaExtensions
-	e_IpRange                                                                       smithy.SchemaExtensions
-	e_IpRangeList                                                                   smithy.SchemaExtensions
-	e_IpRangeList_member                                                            smithy.SchemaExtensions
-	e_Jobs                                                                          smithy.SchemaExtensions
-	e_Jobs_member                                                                   smithy.SchemaExtensions
-	e_KmsKeyArn                                                                     smithy.SchemaExtensions
-	e_LambdaArn                                                                     smithy.SchemaExtensions
-	eLambdaAvailabilityProvider                                                     smithy.SchemaExtensions
-	eLambdaAvailabilityProvider_LambdaArn                                           smithy.SchemaExtensions
-	eLimitExceededException                                                         smithy.SchemaExtensions
-	eLimitExceededException_Message                                                 smithy.SchemaExtensions
-	eListGroupsFilters                                                              smithy.SchemaExtensions
-	eListGroupsFilters_NamePrefix                                                   smithy.SchemaExtensions
-	eListGroupsFilters_PrimaryEmailPrefix                                           smithy.SchemaExtensions
-	eListGroupsFilters_State                                                        smithy.SchemaExtensions
-	eListGroupsForEntityFilters                                                     smithy.SchemaExtensions
-	eListGroupsForEntityFilters_GroupNamePrefix                                     smithy.SchemaExtensions
-	eListResourcesFilters                                                           smithy.SchemaExtensions
-	eListResourcesFilters_NamePrefix                                                smithy.SchemaExtensions
-	eListResourcesFilters_PrimaryEmailPrefix                                        smithy.SchemaExtensions
-	eListResourcesFilters_State                                                     smithy.SchemaExtensions
-	eListUsersFilters                                                               smithy.SchemaExtensions
-	eListUsersFilters_UsernamePrefix                                                smithy.SchemaExtensions
-	eListUsersFilters_DisplayNamePrefix                                             smithy.SchemaExtensions
-	eListUsersFilters_PrimaryEmailPrefix                                            smithy.SchemaExtensions
-	eListUsersFilters_State                                                         smithy.SchemaExtensions
-	eListUsersFilters_IdentityProviderUserIdPrefix                                  smithy.SchemaExtensions
-	e_LogGroupArn                                                                   smithy.SchemaExtensions
-	e_MailboxExportErrorInfo                                                        smithy.SchemaExtensions
-	eMailboxExportJob                                                               smithy.SchemaExtensions
-	eMailboxExportJob_JobId                                                         smithy.SchemaExtensions
-	eMailboxExportJob_EntityId                                                      smithy.SchemaExtensions
-	eMailboxExportJob_Description                                                   smithy.SchemaExtensions
-	eMailboxExportJob_S3BucketName                                                  smithy.SchemaExtensions
-	eMailboxExportJob_S3Path                                                        smithy.SchemaExtensions
-	eMailboxExportJob_EstimatedProgress                                             smithy.SchemaExtensions
-	eMailboxExportJob_State                                                         smithy.SchemaExtensions
-	eMailboxExportJob_StartTime                                                     smithy.SchemaExtensions
-	eMailboxExportJob_EndTime                                                       smithy.SchemaExtensions
-	e_MailboxExportJobId                                                            smithy.SchemaExtensions
-	eMailboxExportJobState                                                          smithy.SchemaExtensions
-	eMailboxExportJobState_RUNNING                                                  smithy.SchemaExtensions
-	eMailboxExportJobState_COMPLETED                                                smithy.SchemaExtensions
-	eMailboxExportJobState_FAILED                                                   smithy.SchemaExtensions
-	eMailboxExportJobState_CANCELLED                                                smithy.SchemaExtensions
-	e_MailboxQuota                                                                  smithy.SchemaExtensions
-	e_MailboxSize                                                                   smithy.SchemaExtensions
-	eMailDomainInUseException                                                       smithy.SchemaExtensions
-	eMailDomainInUseException_Message                                               smithy.SchemaExtensions
-	eMailDomainNotFoundException                                                    smithy.SchemaExtensions
-	eMailDomainNotFoundException_Message                                            smithy.SchemaExtensions
-	e_MailDomains                                                                   smithy.SchemaExtensions
-	e_MailDomains_member                                                            smithy.SchemaExtensions
-	eMailDomainStateException                                                       smithy.SchemaExtensions
-	eMailDomainStateException_Message                                               smithy.SchemaExtensions
-	eMailDomainSummary                                                              smithy.SchemaExtensions
-	eMailDomainSummary_DomainName                                                   smithy.SchemaExtensions
-	eMailDomainSummary_DefaultDomain                                                smithy.SchemaExtensions
-	e_MaxResults                                                                    smithy.SchemaExtensions
-	eMember                                                                         smithy.SchemaExtensions
-	eMember_Id                                                                      smithy.SchemaExtensions
-	eMember_Name                                                                    smithy.SchemaExtensions
-	eMember_Type                                                                    smithy.SchemaExtensions
-	eMember_State                                                                   smithy.SchemaExtensions
-	eMember_EnabledDate                                                             smithy.SchemaExtensions
-	eMember_DisabledDate                                                            smithy.SchemaExtensions
-	e_Members                                                                       smithy.SchemaExtensions
-	e_Members_member                                                                smithy.SchemaExtensions
-	eMemberType                                                                     smithy.SchemaExtensions
-	eMemberType_GROUP                                                               smithy.SchemaExtensions
-	eMemberType_USER                                                                smithy.SchemaExtensions
-	eMobileDeviceAccessMatchedRule                                                  smithy.SchemaExtensions
-	eMobileDeviceAccessMatchedRule_MobileDeviceAccessRuleId                         smithy.SchemaExtensions
-	eMobileDeviceAccessMatchedRule_Name                                             smithy.SchemaExtensions
-	e_MobileDeviceAccessMatchedRuleList                                             smithy.SchemaExtensions
-	e_MobileDeviceAccessMatchedRuleList_member                                      smithy.SchemaExtensions
-	eMobileDeviceAccessOverride                                                     smithy.SchemaExtensions
-	eMobileDeviceAccessOverride_UserId                                              smithy.SchemaExtensions
-	eMobileDeviceAccessOverride_DeviceId                                            smithy.SchemaExtensions
-	eMobileDeviceAccessOverride_Effect                                              smithy.SchemaExtensions
-	eMobileDeviceAccessOverride_Description                                         smithy.SchemaExtensions
-	eMobileDeviceAccessOverride_DateCreated                                         smithy.SchemaExtensions
-	eMobileDeviceAccessOverride_DateModified                                        smithy.SchemaExtensions
-	e_MobileDeviceAccessOverridesList                                               smithy.SchemaExtensions
-	e_MobileDeviceAccessOverridesList_member                                        smithy.SchemaExtensions
-	eMobileDeviceAccessRule                                                         smithy.SchemaExtensions
-	eMobileDeviceAccessRule_MobileDeviceAccessRuleId                                smithy.SchemaExtensions
-	eMobileDeviceAccessRule_Name                                                    smithy.SchemaExtensions
-	eMobileDeviceAccessRule_Description                                             smithy.SchemaExtensions
-	eMobileDeviceAccessRule_Effect                                                  smithy.SchemaExtensions
-	eMobileDeviceAccessRule_DeviceTypes                                             smithy.SchemaExtensions
-	eMobileDeviceAccessRule_NotDeviceTypes                                          smithy.SchemaExtensions
-	eMobileDeviceAccessRule_DeviceModels                                            smithy.SchemaExtensions
-	eMobileDeviceAccessRule_NotDeviceModels                                         smithy.SchemaExtensions
-	eMobileDeviceAccessRule_DeviceOperatingSystems                                  smithy.SchemaExtensions
-	eMobileDeviceAccessRule_NotDeviceOperatingSystems                               smithy.SchemaExtensions
-	eMobileDeviceAccessRule_DeviceUserAgents                                        smithy.SchemaExtensions
-	eMobileDeviceAccessRule_NotDeviceUserAgents                                     smithy.SchemaExtensions
-	eMobileDeviceAccessRule_DateCreated                                             smithy.SchemaExtensions
-	eMobileDeviceAccessRule_DateModified                                            smithy.SchemaExtensions
-	e_MobileDeviceAccessRuleDescription                                             smithy.SchemaExtensions
-	eMobileDeviceAccessRuleEffect                                                   smithy.SchemaExtensions
-	eMobileDeviceAccessRuleEffect_ALLOW                                             smithy.SchemaExtensions
-	eMobileDeviceAccessRuleEffect_DENY                                              smithy.SchemaExtensions
-	e_MobileDeviceAccessRuleId                                                      smithy.SchemaExtensions
-	e_MobileDeviceAccessRuleName                                                    smithy.SchemaExtensions
-	e_MobileDeviceAccessRulesList                                                   smithy.SchemaExtensions
-	e_MobileDeviceAccessRulesList_member                                            smithy.SchemaExtensions
-	eNameAvailabilityException                                                      smithy.SchemaExtensions
-	eNameAvailabilityException_Message                                              smithy.SchemaExtensions
-	e_NewResourceDescription                                                        smithy.SchemaExtensions
-	e_NextToken                                                                     smithy.SchemaExtensions
-	e_OrganizationId                                                                smithy.SchemaExtensions
-	e_OrganizationName                                                              smithy.SchemaExtensions
-	eOrganizationNotFoundException                                                  smithy.SchemaExtensions
-	eOrganizationNotFoundException_Message                                          smithy.SchemaExtensions
-	eOrganizationStateException                                                     smithy.SchemaExtensions
-	eOrganizationStateException_Message                                             smithy.SchemaExtensions
-	e_OrganizationSummaries                                                         smithy.SchemaExtensions
-	e_OrganizationSummaries_member                                                  smithy.SchemaExtensions
-	eOrganizationSummary                                                            smithy.SchemaExtensions
-	eOrganizationSummary_OrganizationId                                             smithy.SchemaExtensions
-	eOrganizationSummary_Alias                                                      smithy.SchemaExtensions
-	eOrganizationSummary_DefaultMailDomain                                          smithy.SchemaExtensions
-	eOrganizationSummary_ErrorMessage                                               smithy.SchemaExtensions
-	eOrganizationSummary_State                                                      smithy.SchemaExtensions
-	e_Password                                                                      smithy.SchemaExtensions
-	e_Percentage                                                                    smithy.SchemaExtensions
-	ePermission                                                                     smithy.SchemaExtensions
-	ePermission_GranteeId                                                           smithy.SchemaExtensions
-	ePermission_GranteeType                                                         smithy.SchemaExtensions
-	ePermission_PermissionValues                                                    smithy.SchemaExtensions
-	e_Permissions                                                                   smithy.SchemaExtensions
-	e_Permissions_member                                                            smithy.SchemaExtensions
-	ePermissionType                                                                 smithy.SchemaExtensions
-	ePermissionType_FULL_ACCESS                                                     smithy.SchemaExtensions
-	ePermissionType_SEND_AS                                                         smithy.SchemaExtensions
-	ePermissionType_SEND_ON_BEHALF                                                  smithy.SchemaExtensions
-	e_PermissionValues                                                              smithy.SchemaExtensions
-	e_PermissionValues_member                                                       smithy.SchemaExtensions
-	ePersonalAccessTokenConfiguration                                               smithy.SchemaExtensions
-	ePersonalAccessTokenConfiguration_Status                                        smithy.SchemaExtensions
-	ePersonalAccessTokenConfiguration_LifetimeInDays                                smithy.SchemaExtensions
-	ePersonalAccessTokenConfigurationStatus                                         smithy.SchemaExtensions
-	ePersonalAccessTokenConfigurationStatus_ACTIVE                                  smithy.SchemaExtensions
-	ePersonalAccessTokenConfigurationStatus_INACTIVE                                smithy.SchemaExtensions
-	e_PersonalAccessTokenId                                                         smithy.SchemaExtensions
-	e_PersonalAccessTokenLifetimeInDays                                             smithy.SchemaExtensions
-	e_PersonalAccessTokenName                                                       smithy.SchemaExtensions
-	e_PersonalAccessTokenScope                                                      smithy.SchemaExtensions
-	e_PersonalAccessTokenScopeList                                                  smithy.SchemaExtensions
-	e_PersonalAccessTokenScopeList_member                                           smithy.SchemaExtensions
-	ePersonalAccessTokenSummary                                                     smithy.SchemaExtensions
-	ePersonalAccessTokenSummary_PersonalAccessTokenId                               smithy.SchemaExtensions
-	ePersonalAccessTokenSummary_UserId                                              smithy.SchemaExtensions
-	ePersonalAccessTokenSummary_Name                                                smithy.SchemaExtensions
-	ePersonalAccessTokenSummary_DateCreated                                         smithy.SchemaExtensions
-	ePersonalAccessTokenSummary_DateLastUsed                                        smithy.SchemaExtensions
-	ePersonalAccessTokenSummary_ExpiresTime                                         smithy.SchemaExtensions
-	ePersonalAccessTokenSummary_Scopes                                              smithy.SchemaExtensions
-	e_PersonalAccessTokenSummaryList                                                smithy.SchemaExtensions
-	e_PersonalAccessTokenSummaryList_member                                         smithy.SchemaExtensions
-	e_PolicyDescription                                                             smithy.SchemaExtensions
-	eRedactedEwsAvailabilityProvider                                                smithy.SchemaExtensions
-	eRedactedEwsAvailabilityProvider_EwsEndpoint                                    smithy.SchemaExtensions
-	eRedactedEwsAvailabilityProvider_EwsUsername                                    smithy.SchemaExtensions
-	eReservedNameException                                                          smithy.SchemaExtensions
-	eReservedNameException_Message                                                  smithy.SchemaExtensions
-	eResource                                                                       smithy.SchemaExtensions
-	eResource_Id                                                                    smithy.SchemaExtensions
-	eResource_Email                                                                 smithy.SchemaExtensions
-	eResource_Name                                                                  smithy.SchemaExtensions
-	eResource_Type                                                                  smithy.SchemaExtensions
-	eResource_State                                                                 smithy.SchemaExtensions
-	eResource_EnabledDate                                                           smithy.SchemaExtensions
-	eResource_DisabledDate                                                          smithy.SchemaExtensions
-	eResource_Description                                                           smithy.SchemaExtensions
-	e_ResourceDelegates                                                             smithy.SchemaExtensions
-	e_ResourceDelegates_member                                                      smithy.SchemaExtensions
-	e_ResourceDescription                                                           smithy.SchemaExtensions
-	e_ResourceId                                                                    smithy.SchemaExtensions
-	e_ResourceName                                                                  smithy.SchemaExtensions
-	eResourceNotFoundException                                                      smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                              smithy.SchemaExtensions
-	e_Resources                                                                     smithy.SchemaExtensions
-	e_Resources_member                                                              smithy.SchemaExtensions
-	eResourceType                                                                   smithy.SchemaExtensions
-	eResourceType_ROOM                                                              smithy.SchemaExtensions
-	eResourceType_EQUIPMENT                                                         smithy.SchemaExtensions
-	eRetentionAction                                                                smithy.SchemaExtensions
-	eRetentionAction_NONE                                                           smithy.SchemaExtensions
-	eRetentionAction_DELETE                                                         smithy.SchemaExtensions
-	eRetentionAction_PERMANENTLY_DELETE                                             smithy.SchemaExtensions
-	e_RetentionPeriod                                                               smithy.SchemaExtensions
-	e_RoleArn                                                                       smithy.SchemaExtensions
-	e_S3BucketName                                                                  smithy.SchemaExtensions
-	e_S3ObjectKey                                                                   smithy.SchemaExtensions
-	e_ShortString                                                                   smithy.SchemaExtensions
-	e_String                                                                        smithy.SchemaExtensions
-	eTag                                                                            smithy.SchemaExtensions
-	eTag_Key                                                                        smithy.SchemaExtensions
-	eTag_Value                                                                      smithy.SchemaExtensions
-	e_TagKey                                                                        smithy.SchemaExtensions
-	e_TagKeyList                                                                    smithy.SchemaExtensions
-	e_TagKeyList_member                                                             smithy.SchemaExtensions
-	e_TagList                                                                       smithy.SchemaExtensions
-	e_TagList_member                                                                smithy.SchemaExtensions
-	e_TagValue                                                                      smithy.SchemaExtensions
-	e_TargetUsers                                                                   smithy.SchemaExtensions
-	e_TargetUsers_member                                                            smithy.SchemaExtensions
-	e_Timestamp                                                                     smithy.SchemaExtensions
-	eTooManyTagsException                                                           smithy.SchemaExtensions
-	eTooManyTagsException_Message                                                   smithy.SchemaExtensions
-	eUnsupportedOperationException                                                  smithy.SchemaExtensions
-	eUnsupportedOperationException_Message                                          smithy.SchemaExtensions
-	e_Url                                                                           smithy.SchemaExtensions
-	eUser                                                                           smithy.SchemaExtensions
-	eUser_Id                                                                        smithy.SchemaExtensions
-	eUser_Email                                                                     smithy.SchemaExtensions
-	eUser_Name                                                                      smithy.SchemaExtensions
-	eUser_DisplayName                                                               smithy.SchemaExtensions
-	eUser_State                                                                     smithy.SchemaExtensions
-	eUser_UserRole                                                                  smithy.SchemaExtensions
-	eUser_EnabledDate                                                               smithy.SchemaExtensions
-	eUser_DisabledDate                                                              smithy.SchemaExtensions
-	eUser_IdentityProviderUserId                                                    smithy.SchemaExtensions
-	eUser_IdentityProviderIdentityStoreId                                           smithy.SchemaExtensions
-	e_UserAttribute                                                                 smithy.SchemaExtensions
-	e_UserIdList                                                                    smithy.SchemaExtensions
-	e_UserIdList_member                                                             smithy.SchemaExtensions
-	e_UserName                                                                      smithy.SchemaExtensions
-	eUserRole                                                                       smithy.SchemaExtensions
-	eUserRole_USER                                                                  smithy.SchemaExtensions
-	eUserRole_RESOURCE                                                              smithy.SchemaExtensions
-	eUserRole_SYSTEM_USER                                                           smithy.SchemaExtensions
-	eUserRole_REMOTE_USER                                                           smithy.SchemaExtensions
-	e_Users                                                                         smithy.SchemaExtensions
-	e_Users_member                                                                  smithy.SchemaExtensions
-	e_WorkMailDomainName                                                            smithy.SchemaExtensions
-	e_WorkMailIdentifier                                                            smithy.SchemaExtensions
-	eAssociateDelegateToResourceRequest                                             smithy.SchemaExtensions
-	eAssociateDelegateToResourceRequest_OrganizationId                              smithy.SchemaExtensions
-	eAssociateDelegateToResourceRequest_ResourceId                                  smithy.SchemaExtensions
-	eAssociateDelegateToResourceRequest_EntityId                                    smithy.SchemaExtensions
-	eAssociateDelegateToResourceResponse                                            smithy.SchemaExtensions
-	eAssociateMemberToGroupRequest                                                  smithy.SchemaExtensions
-	eAssociateMemberToGroupRequest_OrganizationId                                   smithy.SchemaExtensions
-	eAssociateMemberToGroupRequest_GroupId                                          smithy.SchemaExtensions
-	eAssociateMemberToGroupRequest_MemberId                                         smithy.SchemaExtensions
-	eAssociateMemberToGroupResponse                                                 smithy.SchemaExtensions
-	eAssumeImpersonationRoleRequest                                                 smithy.SchemaExtensions
-	eAssumeImpersonationRoleRequest_OrganizationId                                  smithy.SchemaExtensions
-	eAssumeImpersonationRoleRequest_ImpersonationRoleId                             smithy.SchemaExtensions
-	eAssumeImpersonationRoleResponse                                                smithy.SchemaExtensions
-	eAssumeImpersonationRoleResponse_Token                                          smithy.SchemaExtensions
-	eAssumeImpersonationRoleResponse_ExpiresIn                                      smithy.SchemaExtensions
-	eCancelMailboxExportJobRequest                                                  smithy.SchemaExtensions
-	eCancelMailboxExportJobRequest_ClientToken                                      smithy.SchemaExtensions
-	eCancelMailboxExportJobRequest_JobId                                            smithy.SchemaExtensions
-	eCancelMailboxExportJobRequest_OrganizationId                                   smithy.SchemaExtensions
-	eCancelMailboxExportJobResponse                                                 smithy.SchemaExtensions
-	eCreateAliasRequest                                                             smithy.SchemaExtensions
-	eCreateAliasRequest_OrganizationId                                              smithy.SchemaExtensions
-	eCreateAliasRequest_EntityId                                                    smithy.SchemaExtensions
-	eCreateAliasRequest_Alias                                                       smithy.SchemaExtensions
-	eCreateAliasResponse                                                            smithy.SchemaExtensions
-	eCreateAvailabilityConfigurationRequest                                         smithy.SchemaExtensions
-	eCreateAvailabilityConfigurationRequest_ClientToken                             smithy.SchemaExtensions
-	eCreateAvailabilityConfigurationRequest_OrganizationId                          smithy.SchemaExtensions
-	eCreateAvailabilityConfigurationRequest_DomainName                              smithy.SchemaExtensions
-	eCreateAvailabilityConfigurationRequest_EwsProvider                             smithy.SchemaExtensions
-	eCreateAvailabilityConfigurationRequest_LambdaProvider                          smithy.SchemaExtensions
-	eCreateAvailabilityConfigurationResponse                                        smithy.SchemaExtensions
-	eCreateGroupRequest                                                             smithy.SchemaExtensions
-	eCreateGroupRequest_OrganizationId                                              smithy.SchemaExtensions
-	eCreateGroupRequest_Name                                                        smithy.SchemaExtensions
-	eCreateGroupRequest_HiddenFromGlobalAddressList                                 smithy.SchemaExtensions
-	eCreateGroupResponse                                                            smithy.SchemaExtensions
-	eCreateGroupResponse_GroupId                                                    smithy.SchemaExtensions
-	eCreateIdentityCenterApplicationRequest                                         smithy.SchemaExtensions
-	eCreateIdentityCenterApplicationRequest_Name                                    smithy.SchemaExtensions
-	eCreateIdentityCenterApplicationRequest_InstanceArn                             smithy.SchemaExtensions
-	eCreateIdentityCenterApplicationRequest_ClientToken                             smithy.SchemaExtensions
-	eCreateIdentityCenterApplicationResponse                                        smithy.SchemaExtensions
-	eCreateIdentityCenterApplicationResponse_ApplicationArn                         smithy.SchemaExtensions
-	eCreateImpersonationRoleRequest                                                 smithy.SchemaExtensions
-	eCreateImpersonationRoleRequest_ClientToken                                     smithy.SchemaExtensions
-	eCreateImpersonationRoleRequest_OrganizationId                                  smithy.SchemaExtensions
-	eCreateImpersonationRoleRequest_Name                                            smithy.SchemaExtensions
-	eCreateImpersonationRoleRequest_Type                                            smithy.SchemaExtensions
-	eCreateImpersonationRoleRequest_Description                                     smithy.SchemaExtensions
-	eCreateImpersonationRoleRequest_Rules                                           smithy.SchemaExtensions
-	eCreateImpersonationRoleResponse                                                smithy.SchemaExtensions
-	eCreateImpersonationRoleResponse_ImpersonationRoleId                            smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleRequest                                            smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleRequest_OrganizationId                             smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleRequest_ClientToken                                smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleRequest_Name                                       smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleRequest_Description                                smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleRequest_Effect                                     smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleRequest_DeviceTypes                                smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleRequest_NotDeviceTypes                             smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleRequest_DeviceModels                               smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleRequest_NotDeviceModels                            smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleRequest_DeviceOperatingSystems                     smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleRequest_NotDeviceOperatingSystems                  smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleRequest_DeviceUserAgents                           smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleRequest_NotDeviceUserAgents                        smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleResponse                                           smithy.SchemaExtensions
-	eCreateMobileDeviceAccessRuleResponse_MobileDeviceAccessRuleId                  smithy.SchemaExtensions
-	eCreateOrganizationRequest                                                      smithy.SchemaExtensions
-	eCreateOrganizationRequest_DirectoryId                                          smithy.SchemaExtensions
-	eCreateOrganizationRequest_Alias                                                smithy.SchemaExtensions
-	eCreateOrganizationRequest_ClientToken                                          smithy.SchemaExtensions
-	eCreateOrganizationRequest_Domains                                              smithy.SchemaExtensions
-	eCreateOrganizationRequest_KmsKeyArn                                            smithy.SchemaExtensions
-	eCreateOrganizationRequest_EnableInteroperability                               smithy.SchemaExtensions
-	eCreateOrganizationResponse                                                     smithy.SchemaExtensions
-	eCreateOrganizationResponse_OrganizationId                                      smithy.SchemaExtensions
-	eCreateResourceRequest                                                          smithy.SchemaExtensions
-	eCreateResourceRequest_OrganizationId                                           smithy.SchemaExtensions
-	eCreateResourceRequest_Name                                                     smithy.SchemaExtensions
-	eCreateResourceRequest_Type                                                     smithy.SchemaExtensions
-	eCreateResourceRequest_Description                                              smithy.SchemaExtensions
-	eCreateResourceRequest_HiddenFromGlobalAddressList                              smithy.SchemaExtensions
-	eCreateResourceResponse                                                         smithy.SchemaExtensions
-	eCreateResourceResponse_ResourceId                                              smithy.SchemaExtensions
-	eCreateUserRequest                                                              smithy.SchemaExtensions
-	eCreateUserRequest_OrganizationId                                               smithy.SchemaExtensions
-	eCreateUserRequest_Name                                                         smithy.SchemaExtensions
-	eCreateUserRequest_DisplayName                                                  smithy.SchemaExtensions
-	eCreateUserRequest_Password                                                     smithy.SchemaExtensions
-	eCreateUserRequest_Role                                                         smithy.SchemaExtensions
-	eCreateUserRequest_FirstName                                                    smithy.SchemaExtensions
-	eCreateUserRequest_LastName                                                     smithy.SchemaExtensions
-	eCreateUserRequest_HiddenFromGlobalAddressList                                  smithy.SchemaExtensions
-	eCreateUserRequest_IdentityProviderUserId                                       smithy.SchemaExtensions
-	eCreateUserResponse                                                             smithy.SchemaExtensions
-	eCreateUserResponse_UserId                                                      smithy.SchemaExtensions
-	eDeleteAccessControlRuleRequest                                                 smithy.SchemaExtensions
-	eDeleteAccessControlRuleRequest_OrganizationId                                  smithy.SchemaExtensions
-	eDeleteAccessControlRuleRequest_Name                                            smithy.SchemaExtensions
-	eDeleteAccessControlRuleResponse                                                smithy.SchemaExtensions
-	eDeleteAliasRequest                                                             smithy.SchemaExtensions
-	eDeleteAliasRequest_OrganizationId                                              smithy.SchemaExtensions
-	eDeleteAliasRequest_EntityId                                                    smithy.SchemaExtensions
-	eDeleteAliasRequest_Alias                                                       smithy.SchemaExtensions
-	eDeleteAliasResponse                                                            smithy.SchemaExtensions
-	eDeleteAvailabilityConfigurationRequest                                         smithy.SchemaExtensions
-	eDeleteAvailabilityConfigurationRequest_OrganizationId                          smithy.SchemaExtensions
-	eDeleteAvailabilityConfigurationRequest_DomainName                              smithy.SchemaExtensions
-	eDeleteAvailabilityConfigurationResponse                                        smithy.SchemaExtensions
-	eDeleteEmailMonitoringConfigurationRequest                                      smithy.SchemaExtensions
-	eDeleteEmailMonitoringConfigurationRequest_OrganizationId                       smithy.SchemaExtensions
-	eDeleteEmailMonitoringConfigurationResponse                                     smithy.SchemaExtensions
-	eDeleteGroupRequest                                                             smithy.SchemaExtensions
-	eDeleteGroupRequest_OrganizationId                                              smithy.SchemaExtensions
-	eDeleteGroupRequest_GroupId                                                     smithy.SchemaExtensions
-	eDeleteGroupResponse                                                            smithy.SchemaExtensions
-	eDeleteIdentityCenterApplicationRequest                                         smithy.SchemaExtensions
-	eDeleteIdentityCenterApplicationRequest_ApplicationArn                          smithy.SchemaExtensions
-	eDeleteIdentityCenterApplicationResponse                                        smithy.SchemaExtensions
-	eDeleteIdentityProviderConfigurationRequest                                     smithy.SchemaExtensions
-	eDeleteIdentityProviderConfigurationRequest_OrganizationId                      smithy.SchemaExtensions
-	eDeleteIdentityProviderConfigurationResponse                                    smithy.SchemaExtensions
-	eDeleteImpersonationRoleRequest                                                 smithy.SchemaExtensions
-	eDeleteImpersonationRoleRequest_OrganizationId                                  smithy.SchemaExtensions
-	eDeleteImpersonationRoleRequest_ImpersonationRoleId                             smithy.SchemaExtensions
-	eDeleteImpersonationRoleResponse                                                smithy.SchemaExtensions
-	eDeleteMailboxPermissionsRequest                                                smithy.SchemaExtensions
-	eDeleteMailboxPermissionsRequest_OrganizationId                                 smithy.SchemaExtensions
-	eDeleteMailboxPermissionsRequest_EntityId                                       smithy.SchemaExtensions
-	eDeleteMailboxPermissionsRequest_GranteeId                                      smithy.SchemaExtensions
-	eDeleteMailboxPermissionsResponse                                               smithy.SchemaExtensions
-	eDeleteMobileDeviceAccessOverrideRequest                                        smithy.SchemaExtensions
-	eDeleteMobileDeviceAccessOverrideRequest_OrganizationId                         smithy.SchemaExtensions
-	eDeleteMobileDeviceAccessOverrideRequest_UserId                                 smithy.SchemaExtensions
-	eDeleteMobileDeviceAccessOverrideRequest_DeviceId                               smithy.SchemaExtensions
-	eDeleteMobileDeviceAccessOverrideResponse                                       smithy.SchemaExtensions
-	eDeleteMobileDeviceAccessRuleRequest                                            smithy.SchemaExtensions
-	eDeleteMobileDeviceAccessRuleRequest_OrganizationId                             smithy.SchemaExtensions
-	eDeleteMobileDeviceAccessRuleRequest_MobileDeviceAccessRuleId                   smithy.SchemaExtensions
-	eDeleteMobileDeviceAccessRuleResponse                                           smithy.SchemaExtensions
-	eDeleteOrganizationRequest                                                      smithy.SchemaExtensions
-	eDeleteOrganizationRequest_ClientToken                                          smithy.SchemaExtensions
-	eDeleteOrganizationRequest_OrganizationId                                       smithy.SchemaExtensions
-	eDeleteOrganizationRequest_DeleteDirectory                                      smithy.SchemaExtensions
-	eDeleteOrganizationRequest_ForceDelete                                          smithy.SchemaExtensions
-	eDeleteOrganizationRequest_DeleteIdentityCenterApplication                      smithy.SchemaExtensions
-	eDeleteOrganizationResponse                                                     smithy.SchemaExtensions
-	eDeleteOrganizationResponse_OrganizationId                                      smithy.SchemaExtensions
-	eDeleteOrganizationResponse_State                                               smithy.SchemaExtensions
-	eDeletePersonalAccessTokenRequest                                               smithy.SchemaExtensions
-	eDeletePersonalAccessTokenRequest_OrganizationId                                smithy.SchemaExtensions
-	eDeletePersonalAccessTokenRequest_PersonalAccessTokenId                         smithy.SchemaExtensions
-	eDeletePersonalAccessTokenResponse                                              smithy.SchemaExtensions
-	eDeleteResourceRequest                                                          smithy.SchemaExtensions
-	eDeleteResourceRequest_OrganizationId                                           smithy.SchemaExtensions
-	eDeleteResourceRequest_ResourceId                                               smithy.SchemaExtensions
-	eDeleteResourceResponse                                                         smithy.SchemaExtensions
-	eDeleteRetentionPolicyRequest                                                   smithy.SchemaExtensions
-	eDeleteRetentionPolicyRequest_OrganizationId                                    smithy.SchemaExtensions
-	eDeleteRetentionPolicyRequest_Id                                                smithy.SchemaExtensions
-	eDeleteRetentionPolicyResponse                                                  smithy.SchemaExtensions
-	eDeleteUserRequest                                                              smithy.SchemaExtensions
-	eDeleteUserRequest_OrganizationId                                               smithy.SchemaExtensions
-	eDeleteUserRequest_UserId                                                       smithy.SchemaExtensions
-	eDeleteUserResponse                                                             smithy.SchemaExtensions
-	eDeregisterFromWorkMailRequest                                                  smithy.SchemaExtensions
-	eDeregisterFromWorkMailRequest_OrganizationId                                   smithy.SchemaExtensions
-	eDeregisterFromWorkMailRequest_EntityId                                         smithy.SchemaExtensions
-	eDeregisterFromWorkMailResponse                                                 smithy.SchemaExtensions
-	eDeregisterMailDomainRequest                                                    smithy.SchemaExtensions
-	eDeregisterMailDomainRequest_OrganizationId                                     smithy.SchemaExtensions
-	eDeregisterMailDomainRequest_DomainName                                         smithy.SchemaExtensions
-	eDeregisterMailDomainResponse                                                   smithy.SchemaExtensions
-	eDescribeEmailMonitoringConfigurationRequest                                    smithy.SchemaExtensions
-	eDescribeEmailMonitoringConfigurationRequest_OrganizationId                     smithy.SchemaExtensions
-	eDescribeEmailMonitoringConfigurationResponse                                   smithy.SchemaExtensions
-	eDescribeEmailMonitoringConfigurationResponse_RoleArn                           smithy.SchemaExtensions
-	eDescribeEmailMonitoringConfigurationResponse_LogGroupArn                       smithy.SchemaExtensions
-	eDescribeEntityRequest                                                          smithy.SchemaExtensions
-	eDescribeEntityRequest_OrganizationId                                           smithy.SchemaExtensions
-	eDescribeEntityRequest_Email                                                    smithy.SchemaExtensions
-	eDescribeEntityResponse                                                         smithy.SchemaExtensions
-	eDescribeEntityResponse_EntityId                                                smithy.SchemaExtensions
-	eDescribeEntityResponse_Name                                                    smithy.SchemaExtensions
-	eDescribeEntityResponse_Type                                                    smithy.SchemaExtensions
-	eDescribeGroupRequest                                                           smithy.SchemaExtensions
-	eDescribeGroupRequest_OrganizationId                                            smithy.SchemaExtensions
-	eDescribeGroupRequest_GroupId                                                   smithy.SchemaExtensions
-	eDescribeGroupResponse                                                          smithy.SchemaExtensions
-	eDescribeGroupResponse_GroupId                                                  smithy.SchemaExtensions
-	eDescribeGroupResponse_Name                                                     smithy.SchemaExtensions
-	eDescribeGroupResponse_Email                                                    smithy.SchemaExtensions
-	eDescribeGroupResponse_State                                                    smithy.SchemaExtensions
-	eDescribeGroupResponse_EnabledDate                                              smithy.SchemaExtensions
-	eDescribeGroupResponse_DisabledDate                                             smithy.SchemaExtensions
-	eDescribeGroupResponse_HiddenFromGlobalAddressList                              smithy.SchemaExtensions
-	eDescribeIdentityProviderConfigurationRequest                                   smithy.SchemaExtensions
-	eDescribeIdentityProviderConfigurationRequest_OrganizationId                    smithy.SchemaExtensions
-	eDescribeIdentityProviderConfigurationResponse                                  smithy.SchemaExtensions
-	eDescribeIdentityProviderConfigurationResponse_AuthenticationMode               smithy.SchemaExtensions
-	eDescribeIdentityProviderConfigurationResponse_IdentityCenterConfiguration      smithy.SchemaExtensions
-	eDescribeIdentityProviderConfigurationResponse_PersonalAccessTokenConfiguration smithy.SchemaExtensions
-	eDescribeInboundDmarcSettingsRequest                                            smithy.SchemaExtensions
-	eDescribeInboundDmarcSettingsRequest_OrganizationId                             smithy.SchemaExtensions
-	eDescribeInboundDmarcSettingsResponse                                           smithy.SchemaExtensions
-	eDescribeInboundDmarcSettingsResponse_Enforced                                  smithy.SchemaExtensions
-	eDescribeMailboxExportJobRequest                                                smithy.SchemaExtensions
-	eDescribeMailboxExportJobRequest_JobId                                          smithy.SchemaExtensions
-	eDescribeMailboxExportJobRequest_OrganizationId                                 smithy.SchemaExtensions
-	eDescribeMailboxExportJobResponse                                               smithy.SchemaExtensions
-	eDescribeMailboxExportJobResponse_EntityId                                      smithy.SchemaExtensions
-	eDescribeMailboxExportJobResponse_Description                                   smithy.SchemaExtensions
-	eDescribeMailboxExportJobResponse_RoleArn                                       smithy.SchemaExtensions
-	eDescribeMailboxExportJobResponse_KmsKeyArn                                     smithy.SchemaExtensions
-	eDescribeMailboxExportJobResponse_S3BucketName                                  smithy.SchemaExtensions
-	eDescribeMailboxExportJobResponse_S3Prefix                                      smithy.SchemaExtensions
-	eDescribeMailboxExportJobResponse_S3Path                                        smithy.SchemaExtensions
-	eDescribeMailboxExportJobResponse_EstimatedProgress                             smithy.SchemaExtensions
-	eDescribeMailboxExportJobResponse_State                                         smithy.SchemaExtensions
-	eDescribeMailboxExportJobResponse_ErrorInfo                                     smithy.SchemaExtensions
-	eDescribeMailboxExportJobResponse_StartTime                                     smithy.SchemaExtensions
-	eDescribeMailboxExportJobResponse_EndTime                                       smithy.SchemaExtensions
-	eDescribeOrganizationRequest                                                    smithy.SchemaExtensions
-	eDescribeOrganizationRequest_OrganizationId                                     smithy.SchemaExtensions
-	eDescribeOrganizationResponse                                                   smithy.SchemaExtensions
-	eDescribeOrganizationResponse_OrganizationId                                    smithy.SchemaExtensions
-	eDescribeOrganizationResponse_Alias                                             smithy.SchemaExtensions
-	eDescribeOrganizationResponse_State                                             smithy.SchemaExtensions
-	eDescribeOrganizationResponse_DirectoryId                                       smithy.SchemaExtensions
-	eDescribeOrganizationResponse_DirectoryType                                     smithy.SchemaExtensions
-	eDescribeOrganizationResponse_DefaultMailDomain                                 smithy.SchemaExtensions
-	eDescribeOrganizationResponse_CompletedDate                                     smithy.SchemaExtensions
-	eDescribeOrganizationResponse_ErrorMessage                                      smithy.SchemaExtensions
-	eDescribeOrganizationResponse_ARN                                               smithy.SchemaExtensions
-	eDescribeOrganizationResponse_MigrationAdmin                                    smithy.SchemaExtensions
-	eDescribeOrganizationResponse_InteroperabilityEnabled                           smithy.SchemaExtensions
-	eDescribeResourceRequest                                                        smithy.SchemaExtensions
-	eDescribeResourceRequest_OrganizationId                                         smithy.SchemaExtensions
-	eDescribeResourceRequest_ResourceId                                             smithy.SchemaExtensions
-	eDescribeResourceResponse                                                       smithy.SchemaExtensions
-	eDescribeResourceResponse_ResourceId                                            smithy.SchemaExtensions
-	eDescribeResourceResponse_Email                                                 smithy.SchemaExtensions
-	eDescribeResourceResponse_Name                                                  smithy.SchemaExtensions
-	eDescribeResourceResponse_Type                                                  smithy.SchemaExtensions
-	eDescribeResourceResponse_BookingOptions                                        smithy.SchemaExtensions
-	eDescribeResourceResponse_State                                                 smithy.SchemaExtensions
-	eDescribeResourceResponse_EnabledDate                                           smithy.SchemaExtensions
-	eDescribeResourceResponse_DisabledDate                                          smithy.SchemaExtensions
-	eDescribeResourceResponse_Description                                           smithy.SchemaExtensions
-	eDescribeResourceResponse_HiddenFromGlobalAddressList                           smithy.SchemaExtensions
-	eDescribeUserRequest                                                            smithy.SchemaExtensions
-	eDescribeUserRequest_OrganizationId                                             smithy.SchemaExtensions
-	eDescribeUserRequest_UserId                                                     smithy.SchemaExtensions
-	eDescribeUserResponse                                                           smithy.SchemaExtensions
-	eDescribeUserResponse_UserId                                                    smithy.SchemaExtensions
-	eDescribeUserResponse_Name                                                      smithy.SchemaExtensions
-	eDescribeUserResponse_Email                                                     smithy.SchemaExtensions
-	eDescribeUserResponse_DisplayName                                               smithy.SchemaExtensions
-	eDescribeUserResponse_State                                                     smithy.SchemaExtensions
-	eDescribeUserResponse_UserRole                                                  smithy.SchemaExtensions
-	eDescribeUserResponse_EnabledDate                                               smithy.SchemaExtensions
-	eDescribeUserResponse_DisabledDate                                              smithy.SchemaExtensions
-	eDescribeUserResponse_MailboxProvisionedDate                                    smithy.SchemaExtensions
-	eDescribeUserResponse_MailboxDeprovisionedDate                                  smithy.SchemaExtensions
-	eDescribeUserResponse_FirstName                                                 smithy.SchemaExtensions
-	eDescribeUserResponse_LastName                                                  smithy.SchemaExtensions
-	eDescribeUserResponse_HiddenFromGlobalAddressList                               smithy.SchemaExtensions
-	eDescribeUserResponse_Initials                                                  smithy.SchemaExtensions
-	eDescribeUserResponse_Telephone                                                 smithy.SchemaExtensions
-	eDescribeUserResponse_Street                                                    smithy.SchemaExtensions
-	eDescribeUserResponse_JobTitle                                                  smithy.SchemaExtensions
-	eDescribeUserResponse_City                                                      smithy.SchemaExtensions
-	eDescribeUserResponse_Company                                                   smithy.SchemaExtensions
-	eDescribeUserResponse_ZipCode                                                   smithy.SchemaExtensions
-	eDescribeUserResponse_Department                                                smithy.SchemaExtensions
-	eDescribeUserResponse_Country                                                   smithy.SchemaExtensions
-	eDescribeUserResponse_Office                                                    smithy.SchemaExtensions
-	eDescribeUserResponse_IdentityProviderUserId                                    smithy.SchemaExtensions
-	eDescribeUserResponse_IdentityProviderIdentityStoreId                           smithy.SchemaExtensions
-	eDisassociateDelegateFromResourceRequest                                        smithy.SchemaExtensions
-	eDisassociateDelegateFromResourceRequest_OrganizationId                         smithy.SchemaExtensions
-	eDisassociateDelegateFromResourceRequest_ResourceId                             smithy.SchemaExtensions
-	eDisassociateDelegateFromResourceRequest_EntityId                               smithy.SchemaExtensions
-	eDisassociateDelegateFromResourceResponse                                       smithy.SchemaExtensions
-	eDisassociateMemberFromGroupRequest                                             smithy.SchemaExtensions
-	eDisassociateMemberFromGroupRequest_OrganizationId                              smithy.SchemaExtensions
-	eDisassociateMemberFromGroupRequest_GroupId                                     smithy.SchemaExtensions
-	eDisassociateMemberFromGroupRequest_MemberId                                    smithy.SchemaExtensions
-	eDisassociateMemberFromGroupResponse                                            smithy.SchemaExtensions
-	eGetAccessControlEffectRequest                                                  smithy.SchemaExtensions
-	eGetAccessControlEffectRequest_OrganizationId                                   smithy.SchemaExtensions
-	eGetAccessControlEffectRequest_IpAddress                                        smithy.SchemaExtensions
-	eGetAccessControlEffectRequest_Action                                           smithy.SchemaExtensions
-	eGetAccessControlEffectRequest_UserId                                           smithy.SchemaExtensions
-	eGetAccessControlEffectRequest_ImpersonationRoleId                              smithy.SchemaExtensions
-	eGetAccessControlEffectResponse                                                 smithy.SchemaExtensions
-	eGetAccessControlEffectResponse_Effect                                          smithy.SchemaExtensions
-	eGetAccessControlEffectResponse_MatchedRules                                    smithy.SchemaExtensions
-	eGetDefaultRetentionPolicyRequest                                               smithy.SchemaExtensions
-	eGetDefaultRetentionPolicyRequest_OrganizationId                                smithy.SchemaExtensions
-	eGetDefaultRetentionPolicyResponse                                              smithy.SchemaExtensions
-	eGetDefaultRetentionPolicyResponse_Id                                           smithy.SchemaExtensions
-	eGetDefaultRetentionPolicyResponse_Name                                         smithy.SchemaExtensions
-	eGetDefaultRetentionPolicyResponse_Description                                  smithy.SchemaExtensions
-	eGetDefaultRetentionPolicyResponse_FolderConfigurations                         smithy.SchemaExtensions
-	eGetImpersonationRoleEffectRequest                                              smithy.SchemaExtensions
-	eGetImpersonationRoleEffectRequest_OrganizationId                               smithy.SchemaExtensions
-	eGetImpersonationRoleEffectRequest_ImpersonationRoleId                          smithy.SchemaExtensions
-	eGetImpersonationRoleEffectRequest_TargetUser                                   smithy.SchemaExtensions
-	eGetImpersonationRoleEffectResponse                                             smithy.SchemaExtensions
-	eGetImpersonationRoleEffectResponse_Type                                        smithy.SchemaExtensions
-	eGetImpersonationRoleEffectResponse_Effect                                      smithy.SchemaExtensions
-	eGetImpersonationRoleEffectResponse_MatchedRules                                smithy.SchemaExtensions
-	eGetImpersonationRoleRequest                                                    smithy.SchemaExtensions
-	eGetImpersonationRoleRequest_OrganizationId                                     smithy.SchemaExtensions
-	eGetImpersonationRoleRequest_ImpersonationRoleId                                smithy.SchemaExtensions
-	eGetImpersonationRoleResponse                                                   smithy.SchemaExtensions
-	eGetImpersonationRoleResponse_ImpersonationRoleId                               smithy.SchemaExtensions
-	eGetImpersonationRoleResponse_Name                                              smithy.SchemaExtensions
-	eGetImpersonationRoleResponse_Type                                              smithy.SchemaExtensions
-	eGetImpersonationRoleResponse_Description                                       smithy.SchemaExtensions
-	eGetImpersonationRoleResponse_Rules                                             smithy.SchemaExtensions
-	eGetImpersonationRoleResponse_DateCreated                                       smithy.SchemaExtensions
-	eGetImpersonationRoleResponse_DateModified                                      smithy.SchemaExtensions
-	eGetMailboxDetailsRequest                                                       smithy.SchemaExtensions
-	eGetMailboxDetailsRequest_OrganizationId                                        smithy.SchemaExtensions
-	eGetMailboxDetailsRequest_UserId                                                smithy.SchemaExtensions
-	eGetMailboxDetailsResponse                                                      smithy.SchemaExtensions
-	eGetMailboxDetailsResponse_MailboxQuota                                         smithy.SchemaExtensions
-	eGetMailboxDetailsResponse_MailboxSize                                          smithy.SchemaExtensions
-	eGetMailDomainRequest                                                           smithy.SchemaExtensions
-	eGetMailDomainRequest_OrganizationId                                            smithy.SchemaExtensions
-	eGetMailDomainRequest_DomainName                                                smithy.SchemaExtensions
-	eGetMailDomainResponse                                                          smithy.SchemaExtensions
-	eGetMailDomainResponse_Records                                                  smithy.SchemaExtensions
-	eGetMailDomainResponse_IsTestDomain                                             smithy.SchemaExtensions
-	eGetMailDomainResponse_IsDefault                                                smithy.SchemaExtensions
-	eGetMailDomainResponse_OwnershipVerificationStatus                              smithy.SchemaExtensions
-	eGetMailDomainResponse_DkimVerificationStatus                                   smithy.SchemaExtensions
-	eGetMobileDeviceAccessEffectRequest                                             smithy.SchemaExtensions
-	eGetMobileDeviceAccessEffectRequest_OrganizationId                              smithy.SchemaExtensions
-	eGetMobileDeviceAccessEffectRequest_DeviceType                                  smithy.SchemaExtensions
-	eGetMobileDeviceAccessEffectRequest_DeviceModel                                 smithy.SchemaExtensions
-	eGetMobileDeviceAccessEffectRequest_DeviceOperatingSystem                       smithy.SchemaExtensions
-	eGetMobileDeviceAccessEffectRequest_DeviceUserAgent                             smithy.SchemaExtensions
-	eGetMobileDeviceAccessEffectResponse                                            smithy.SchemaExtensions
-	eGetMobileDeviceAccessEffectResponse_Effect                                     smithy.SchemaExtensions
-	eGetMobileDeviceAccessEffectResponse_MatchedRules                               smithy.SchemaExtensions
-	eGetMobileDeviceAccessOverrideRequest                                           smithy.SchemaExtensions
-	eGetMobileDeviceAccessOverrideRequest_OrganizationId                            smithy.SchemaExtensions
-	eGetMobileDeviceAccessOverrideRequest_UserId                                    smithy.SchemaExtensions
-	eGetMobileDeviceAccessOverrideRequest_DeviceId                                  smithy.SchemaExtensions
-	eGetMobileDeviceAccessOverrideResponse                                          smithy.SchemaExtensions
-	eGetMobileDeviceAccessOverrideResponse_UserId                                   smithy.SchemaExtensions
-	eGetMobileDeviceAccessOverrideResponse_DeviceId                                 smithy.SchemaExtensions
-	eGetMobileDeviceAccessOverrideResponse_Effect                                   smithy.SchemaExtensions
-	eGetMobileDeviceAccessOverrideResponse_Description                              smithy.SchemaExtensions
-	eGetMobileDeviceAccessOverrideResponse_DateCreated                              smithy.SchemaExtensions
-	eGetMobileDeviceAccessOverrideResponse_DateModified                             smithy.SchemaExtensions
-	eGetPersonalAccessTokenMetadataRequest                                          smithy.SchemaExtensions
-	eGetPersonalAccessTokenMetadataRequest_OrganizationId                           smithy.SchemaExtensions
-	eGetPersonalAccessTokenMetadataRequest_PersonalAccessTokenId                    smithy.SchemaExtensions
-	eGetPersonalAccessTokenMetadataResponse                                         smithy.SchemaExtensions
-	eGetPersonalAccessTokenMetadataResponse_PersonalAccessTokenId                   smithy.SchemaExtensions
-	eGetPersonalAccessTokenMetadataResponse_UserId                                  smithy.SchemaExtensions
-	eGetPersonalAccessTokenMetadataResponse_Name                                    smithy.SchemaExtensions
-	eGetPersonalAccessTokenMetadataResponse_DateCreated                             smithy.SchemaExtensions
-	eGetPersonalAccessTokenMetadataResponse_DateLastUsed                            smithy.SchemaExtensions
-	eGetPersonalAccessTokenMetadataResponse_ExpiresTime                             smithy.SchemaExtensions
-	eGetPersonalAccessTokenMetadataResponse_Scopes                                  smithy.SchemaExtensions
-	eListAccessControlRulesRequest                                                  smithy.SchemaExtensions
-	eListAccessControlRulesRequest_OrganizationId                                   smithy.SchemaExtensions
-	eListAccessControlRulesResponse                                                 smithy.SchemaExtensions
-	eListAccessControlRulesResponse_Rules                                           smithy.SchemaExtensions
-	eListAliasesRequest                                                             smithy.SchemaExtensions
-	eListAliasesRequest_OrganizationId                                              smithy.SchemaExtensions
-	eListAliasesRequest_EntityId                                                    smithy.SchemaExtensions
-	eListAliasesRequest_NextToken                                                   smithy.SchemaExtensions
-	eListAliasesRequest_MaxResults                                                  smithy.SchemaExtensions
-	eListAliasesResponse                                                            smithy.SchemaExtensions
-	eListAliasesResponse_Aliases                                                    smithy.SchemaExtensions
-	eListAliasesResponse_NextToken                                                  smithy.SchemaExtensions
-	eListAvailabilityConfigurationsRequest                                          smithy.SchemaExtensions
-	eListAvailabilityConfigurationsRequest_OrganizationId                           smithy.SchemaExtensions
-	eListAvailabilityConfigurationsRequest_MaxResults                               smithy.SchemaExtensions
-	eListAvailabilityConfigurationsRequest_NextToken                                smithy.SchemaExtensions
-	eListAvailabilityConfigurationsResponse                                         smithy.SchemaExtensions
-	eListAvailabilityConfigurationsResponse_AvailabilityConfigurations              smithy.SchemaExtensions
-	eListAvailabilityConfigurationsResponse_NextToken                               smithy.SchemaExtensions
-	eListGroupMembersRequest                                                        smithy.SchemaExtensions
-	eListGroupMembersRequest_OrganizationId                                         smithy.SchemaExtensions
-	eListGroupMembersRequest_GroupId                                                smithy.SchemaExtensions
-	eListGroupMembersRequest_NextToken                                              smithy.SchemaExtensions
-	eListGroupMembersRequest_MaxResults                                             smithy.SchemaExtensions
-	eListGroupMembersResponse                                                       smithy.SchemaExtensions
-	eListGroupMembersResponse_Members                                               smithy.SchemaExtensions
-	eListGroupMembersResponse_NextToken                                             smithy.SchemaExtensions
-	eListGroupsForEntityRequest                                                     smithy.SchemaExtensions
-	eListGroupsForEntityRequest_OrganizationId                                      smithy.SchemaExtensions
-	eListGroupsForEntityRequest_EntityId                                            smithy.SchemaExtensions
-	eListGroupsForEntityRequest_Filters                                             smithy.SchemaExtensions
-	eListGroupsForEntityRequest_NextToken                                           smithy.SchemaExtensions
-	eListGroupsForEntityRequest_MaxResults                                          smithy.SchemaExtensions
-	eListGroupsForEntityResponse                                                    smithy.SchemaExtensions
-	eListGroupsForEntityResponse_Groups                                             smithy.SchemaExtensions
-	eListGroupsForEntityResponse_NextToken                                          smithy.SchemaExtensions
-	eListGroupsRequest                                                              smithy.SchemaExtensions
-	eListGroupsRequest_OrganizationId                                               smithy.SchemaExtensions
-	eListGroupsRequest_NextToken                                                    smithy.SchemaExtensions
-	eListGroupsRequest_MaxResults                                                   smithy.SchemaExtensions
-	eListGroupsRequest_Filters                                                      smithy.SchemaExtensions
-	eListGroupsResponse                                                             smithy.SchemaExtensions
-	eListGroupsResponse_Groups                                                      smithy.SchemaExtensions
-	eListGroupsResponse_NextToken                                                   smithy.SchemaExtensions
-	eListImpersonationRolesRequest                                                  smithy.SchemaExtensions
-	eListImpersonationRolesRequest_OrganizationId                                   smithy.SchemaExtensions
-	eListImpersonationRolesRequest_NextToken                                        smithy.SchemaExtensions
-	eListImpersonationRolesRequest_MaxResults                                       smithy.SchemaExtensions
-	eListImpersonationRolesResponse                                                 smithy.SchemaExtensions
-	eListImpersonationRolesResponse_Roles                                           smithy.SchemaExtensions
-	eListImpersonationRolesResponse_NextToken                                       smithy.SchemaExtensions
-	eListMailboxExportJobsRequest                                                   smithy.SchemaExtensions
-	eListMailboxExportJobsRequest_OrganizationId                                    smithy.SchemaExtensions
-	eListMailboxExportJobsRequest_NextToken                                         smithy.SchemaExtensions
-	eListMailboxExportJobsRequest_MaxResults                                        smithy.SchemaExtensions
-	eListMailboxExportJobsResponse                                                  smithy.SchemaExtensions
-	eListMailboxExportJobsResponse_Jobs                                             smithy.SchemaExtensions
-	eListMailboxExportJobsResponse_NextToken                                        smithy.SchemaExtensions
-	eListMailboxPermissionsRequest                                                  smithy.SchemaExtensions
-	eListMailboxPermissionsRequest_OrganizationId                                   smithy.SchemaExtensions
-	eListMailboxPermissionsRequest_EntityId                                         smithy.SchemaExtensions
-	eListMailboxPermissionsRequest_NextToken                                        smithy.SchemaExtensions
-	eListMailboxPermissionsRequest_MaxResults                                       smithy.SchemaExtensions
-	eListMailboxPermissionsResponse                                                 smithy.SchemaExtensions
-	eListMailboxPermissionsResponse_Permissions                                     smithy.SchemaExtensions
-	eListMailboxPermissionsResponse_NextToken                                       smithy.SchemaExtensions
-	eListMailDomainsRequest                                                         smithy.SchemaExtensions
-	eListMailDomainsRequest_OrganizationId                                          smithy.SchemaExtensions
-	eListMailDomainsRequest_MaxResults                                              smithy.SchemaExtensions
-	eListMailDomainsRequest_NextToken                                               smithy.SchemaExtensions
-	eListMailDomainsResponse                                                        smithy.SchemaExtensions
-	eListMailDomainsResponse_MailDomains                                            smithy.SchemaExtensions
-	eListMailDomainsResponse_NextToken                                              smithy.SchemaExtensions
-	eListMobileDeviceAccessOverridesRequest                                         smithy.SchemaExtensions
-	eListMobileDeviceAccessOverridesRequest_OrganizationId                          smithy.SchemaExtensions
-	eListMobileDeviceAccessOverridesRequest_UserId                                  smithy.SchemaExtensions
-	eListMobileDeviceAccessOverridesRequest_DeviceId                                smithy.SchemaExtensions
-	eListMobileDeviceAccessOverridesRequest_NextToken                               smithy.SchemaExtensions
-	eListMobileDeviceAccessOverridesRequest_MaxResults                              smithy.SchemaExtensions
-	eListMobileDeviceAccessOverridesResponse                                        smithy.SchemaExtensions
-	eListMobileDeviceAccessOverridesResponse_Overrides                              smithy.SchemaExtensions
-	eListMobileDeviceAccessOverridesResponse_NextToken                              smithy.SchemaExtensions
-	eListMobileDeviceAccessRulesRequest                                             smithy.SchemaExtensions
-	eListMobileDeviceAccessRulesRequest_OrganizationId                              smithy.SchemaExtensions
-	eListMobileDeviceAccessRulesResponse                                            smithy.SchemaExtensions
-	eListMobileDeviceAccessRulesResponse_Rules                                      smithy.SchemaExtensions
-	eListOrganizationsRequest                                                       smithy.SchemaExtensions
-	eListOrganizationsRequest_NextToken                                             smithy.SchemaExtensions
-	eListOrganizationsRequest_MaxResults                                            smithy.SchemaExtensions
-	eListOrganizationsResponse                                                      smithy.SchemaExtensions
-	eListOrganizationsResponse_OrganizationSummaries                                smithy.SchemaExtensions
-	eListOrganizationsResponse_NextToken                                            smithy.SchemaExtensions
-	eListPersonalAccessTokensRequest                                                smithy.SchemaExtensions
-	eListPersonalAccessTokensRequest_OrganizationId                                 smithy.SchemaExtensions
-	eListPersonalAccessTokensRequest_UserId                                         smithy.SchemaExtensions
-	eListPersonalAccessTokensRequest_NextToken                                      smithy.SchemaExtensions
-	eListPersonalAccessTokensRequest_MaxResults                                     smithy.SchemaExtensions
-	eListPersonalAccessTokensResponse                                               smithy.SchemaExtensions
-	eListPersonalAccessTokensResponse_NextToken                                     smithy.SchemaExtensions
-	eListPersonalAccessTokensResponse_PersonalAccessTokenSummaries                  smithy.SchemaExtensions
-	eListResourceDelegatesRequest                                                   smithy.SchemaExtensions
-	eListResourceDelegatesRequest_OrganizationId                                    smithy.SchemaExtensions
-	eListResourceDelegatesRequest_ResourceId                                        smithy.SchemaExtensions
-	eListResourceDelegatesRequest_NextToken                                         smithy.SchemaExtensions
-	eListResourceDelegatesRequest_MaxResults                                        smithy.SchemaExtensions
-	eListResourceDelegatesResponse                                                  smithy.SchemaExtensions
-	eListResourceDelegatesResponse_Delegates                                        smithy.SchemaExtensions
-	eListResourceDelegatesResponse_NextToken                                        smithy.SchemaExtensions
-	eListResourcesRequest                                                           smithy.SchemaExtensions
-	eListResourcesRequest_OrganizationId                                            smithy.SchemaExtensions
-	eListResourcesRequest_NextToken                                                 smithy.SchemaExtensions
-	eListResourcesRequest_MaxResults                                                smithy.SchemaExtensions
-	eListResourcesRequest_Filters                                                   smithy.SchemaExtensions
-	eListResourcesResponse                                                          smithy.SchemaExtensions
-	eListResourcesResponse_Resources                                                smithy.SchemaExtensions
-	eListResourcesResponse_NextToken                                                smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                     smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceARN                                         smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                    smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                               smithy.SchemaExtensions
-	eListUsersRequest                                                               smithy.SchemaExtensions
-	eListUsersRequest_OrganizationId                                                smithy.SchemaExtensions
-	eListUsersRequest_NextToken                                                     smithy.SchemaExtensions
-	eListUsersRequest_MaxResults                                                    smithy.SchemaExtensions
-	eListUsersRequest_Filters                                                       smithy.SchemaExtensions
-	eListUsersResponse                                                              smithy.SchemaExtensions
-	eListUsersResponse_Users                                                        smithy.SchemaExtensions
-	eListUsersResponse_NextToken                                                    smithy.SchemaExtensions
-	ePutAccessControlRuleRequest                                                    smithy.SchemaExtensions
-	ePutAccessControlRuleRequest_Name                                               smithy.SchemaExtensions
-	ePutAccessControlRuleRequest_Effect                                             smithy.SchemaExtensions
-	ePutAccessControlRuleRequest_Description                                        smithy.SchemaExtensions
-	ePutAccessControlRuleRequest_IpRanges                                           smithy.SchemaExtensions
-	ePutAccessControlRuleRequest_NotIpRanges                                        smithy.SchemaExtensions
-	ePutAccessControlRuleRequest_Actions                                            smithy.SchemaExtensions
-	ePutAccessControlRuleRequest_NotActions                                         smithy.SchemaExtensions
-	ePutAccessControlRuleRequest_UserIds                                            smithy.SchemaExtensions
-	ePutAccessControlRuleRequest_NotUserIds                                         smithy.SchemaExtensions
-	ePutAccessControlRuleRequest_OrganizationId                                     smithy.SchemaExtensions
-	ePutAccessControlRuleRequest_ImpersonationRoleIds                               smithy.SchemaExtensions
-	ePutAccessControlRuleRequest_NotImpersonationRoleIds                            smithy.SchemaExtensions
-	ePutAccessControlRuleResponse                                                   smithy.SchemaExtensions
-	ePutEmailMonitoringConfigurationRequest                                         smithy.SchemaExtensions
-	ePutEmailMonitoringConfigurationRequest_OrganizationId                          smithy.SchemaExtensions
-	ePutEmailMonitoringConfigurationRequest_RoleArn                                 smithy.SchemaExtensions
-	ePutEmailMonitoringConfigurationRequest_LogGroupArn                             smithy.SchemaExtensions
-	ePutEmailMonitoringConfigurationResponse                                        smithy.SchemaExtensions
-	ePutIdentityProviderConfigurationRequest                                        smithy.SchemaExtensions
-	ePutIdentityProviderConfigurationRequest_OrganizationId                         smithy.SchemaExtensions
-	ePutIdentityProviderConfigurationRequest_AuthenticationMode                     smithy.SchemaExtensions
-	ePutIdentityProviderConfigurationRequest_IdentityCenterConfiguration            smithy.SchemaExtensions
-	ePutIdentityProviderConfigurationRequest_PersonalAccessTokenConfiguration       smithy.SchemaExtensions
-	ePutIdentityProviderConfigurationResponse                                       smithy.SchemaExtensions
-	ePutInboundDmarcSettingsRequest                                                 smithy.SchemaExtensions
-	ePutInboundDmarcSettingsRequest_OrganizationId                                  smithy.SchemaExtensions
-	ePutInboundDmarcSettingsRequest_Enforced                                        smithy.SchemaExtensions
-	ePutInboundDmarcSettingsResponse                                                smithy.SchemaExtensions
-	ePutMailboxPermissionsRequest                                                   smithy.SchemaExtensions
-	ePutMailboxPermissionsRequest_OrganizationId                                    smithy.SchemaExtensions
-	ePutMailboxPermissionsRequest_EntityId                                          smithy.SchemaExtensions
-	ePutMailboxPermissionsRequest_GranteeId                                         smithy.SchemaExtensions
-	ePutMailboxPermissionsRequest_PermissionValues                                  smithy.SchemaExtensions
-	ePutMailboxPermissionsResponse                                                  smithy.SchemaExtensions
-	ePutMobileDeviceAccessOverrideRequest                                           smithy.SchemaExtensions
-	ePutMobileDeviceAccessOverrideRequest_OrganizationId                            smithy.SchemaExtensions
-	ePutMobileDeviceAccessOverrideRequest_UserId                                    smithy.SchemaExtensions
-	ePutMobileDeviceAccessOverrideRequest_DeviceId                                  smithy.SchemaExtensions
-	ePutMobileDeviceAccessOverrideRequest_Effect                                    smithy.SchemaExtensions
-	ePutMobileDeviceAccessOverrideRequest_Description                               smithy.SchemaExtensions
-	ePutMobileDeviceAccessOverrideResponse                                          smithy.SchemaExtensions
-	ePutRetentionPolicyRequest                                                      smithy.SchemaExtensions
-	ePutRetentionPolicyRequest_OrganizationId                                       smithy.SchemaExtensions
-	ePutRetentionPolicyRequest_Id                                                   smithy.SchemaExtensions
-	ePutRetentionPolicyRequest_Name                                                 smithy.SchemaExtensions
-	ePutRetentionPolicyRequest_Description                                          smithy.SchemaExtensions
-	ePutRetentionPolicyRequest_FolderConfigurations                                 smithy.SchemaExtensions
-	ePutRetentionPolicyResponse                                                     smithy.SchemaExtensions
-	eRegisterMailDomainRequest                                                      smithy.SchemaExtensions
-	eRegisterMailDomainRequest_ClientToken                                          smithy.SchemaExtensions
-	eRegisterMailDomainRequest_OrganizationId                                       smithy.SchemaExtensions
-	eRegisterMailDomainRequest_DomainName                                           smithy.SchemaExtensions
-	eRegisterMailDomainResponse                                                     smithy.SchemaExtensions
-	eRegisterToWorkMailRequest                                                      smithy.SchemaExtensions
-	eRegisterToWorkMailRequest_OrganizationId                                       smithy.SchemaExtensions
-	eRegisterToWorkMailRequest_EntityId                                             smithy.SchemaExtensions
-	eRegisterToWorkMailRequest_Email                                                smithy.SchemaExtensions
-	eRegisterToWorkMailResponse                                                     smithy.SchemaExtensions
-	eResetPasswordRequest                                                           smithy.SchemaExtensions
-	eResetPasswordRequest_OrganizationId                                            smithy.SchemaExtensions
-	eResetPasswordRequest_UserId                                                    smithy.SchemaExtensions
-	eResetPasswordRequest_Password                                                  smithy.SchemaExtensions
-	eResetPasswordResponse                                                          smithy.SchemaExtensions
-	eStartMailboxExportJobRequest                                                   smithy.SchemaExtensions
-	eStartMailboxExportJobRequest_ClientToken                                       smithy.SchemaExtensions
-	eStartMailboxExportJobRequest_OrganizationId                                    smithy.SchemaExtensions
-	eStartMailboxExportJobRequest_EntityId                                          smithy.SchemaExtensions
-	eStartMailboxExportJobRequest_Description                                       smithy.SchemaExtensions
-	eStartMailboxExportJobRequest_RoleArn                                           smithy.SchemaExtensions
-	eStartMailboxExportJobRequest_KmsKeyArn                                         smithy.SchemaExtensions
-	eStartMailboxExportJobRequest_S3BucketName                                      smithy.SchemaExtensions
-	eStartMailboxExportJobRequest_S3Prefix                                          smithy.SchemaExtensions
-	eStartMailboxExportJobResponse                                                  smithy.SchemaExtensions
-	eStartMailboxExportJobResponse_JobId                                            smithy.SchemaExtensions
-	eTagResourceRequest                                                             smithy.SchemaExtensions
-	eTagResourceRequest_ResourceARN                                                 smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                                        smithy.SchemaExtensions
-	eTagResourceResponse                                                            smithy.SchemaExtensions
-	eTestAvailabilityConfigurationRequest                                           smithy.SchemaExtensions
-	eTestAvailabilityConfigurationRequest_OrganizationId                            smithy.SchemaExtensions
-	eTestAvailabilityConfigurationRequest_DomainName                                smithy.SchemaExtensions
-	eTestAvailabilityConfigurationRequest_EwsProvider                               smithy.SchemaExtensions
-	eTestAvailabilityConfigurationRequest_LambdaProvider                            smithy.SchemaExtensions
-	eTestAvailabilityConfigurationResponse                                          smithy.SchemaExtensions
-	eTestAvailabilityConfigurationResponse_TestPassed                               smithy.SchemaExtensions
-	eTestAvailabilityConfigurationResponse_FailureReason                            smithy.SchemaExtensions
-	eUntagResourceRequest                                                           smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceARN                                               smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                                   smithy.SchemaExtensions
-	eUntagResourceResponse                                                          smithy.SchemaExtensions
-	eUpdateAvailabilityConfigurationRequest                                         smithy.SchemaExtensions
-	eUpdateAvailabilityConfigurationRequest_OrganizationId                          smithy.SchemaExtensions
-	eUpdateAvailabilityConfigurationRequest_DomainName                              smithy.SchemaExtensions
-	eUpdateAvailabilityConfigurationRequest_EwsProvider                             smithy.SchemaExtensions
-	eUpdateAvailabilityConfigurationRequest_LambdaProvider                          smithy.SchemaExtensions
-	eUpdateAvailabilityConfigurationResponse                                        smithy.SchemaExtensions
-	eUpdateDefaultMailDomainRequest                                                 smithy.SchemaExtensions
-	eUpdateDefaultMailDomainRequest_OrganizationId                                  smithy.SchemaExtensions
-	eUpdateDefaultMailDomainRequest_DomainName                                      smithy.SchemaExtensions
-	eUpdateDefaultMailDomainResponse                                                smithy.SchemaExtensions
-	eUpdateGroupRequest                                                             smithy.SchemaExtensions
-	eUpdateGroupRequest_OrganizationId                                              smithy.SchemaExtensions
-	eUpdateGroupRequest_GroupId                                                     smithy.SchemaExtensions
-	eUpdateGroupRequest_HiddenFromGlobalAddressList                                 smithy.SchemaExtensions
-	eUpdateGroupResponse                                                            smithy.SchemaExtensions
-	eUpdateImpersonationRoleRequest                                                 smithy.SchemaExtensions
-	eUpdateImpersonationRoleRequest_OrganizationId                                  smithy.SchemaExtensions
-	eUpdateImpersonationRoleRequest_ImpersonationRoleId                             smithy.SchemaExtensions
-	eUpdateImpersonationRoleRequest_Name                                            smithy.SchemaExtensions
-	eUpdateImpersonationRoleRequest_Type                                            smithy.SchemaExtensions
-	eUpdateImpersonationRoleRequest_Description                                     smithy.SchemaExtensions
-	eUpdateImpersonationRoleRequest_Rules                                           smithy.SchemaExtensions
-	eUpdateImpersonationRoleResponse                                                smithy.SchemaExtensions
-	eUpdateMailboxQuotaRequest                                                      smithy.SchemaExtensions
-	eUpdateMailboxQuotaRequest_OrganizationId                                       smithy.SchemaExtensions
-	eUpdateMailboxQuotaRequest_UserId                                               smithy.SchemaExtensions
-	eUpdateMailboxQuotaRequest_MailboxQuota                                         smithy.SchemaExtensions
-	eUpdateMailboxQuotaResponse                                                     smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRuleRequest                                            smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRuleRequest_OrganizationId                             smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRuleRequest_MobileDeviceAccessRuleId                   smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRuleRequest_Name                                       smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRuleRequest_Description                                smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRuleRequest_Effect                                     smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRuleRequest_DeviceTypes                                smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRuleRequest_NotDeviceTypes                             smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRuleRequest_DeviceModels                               smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRuleRequest_NotDeviceModels                            smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRuleRequest_DeviceOperatingSystems                     smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRuleRequest_NotDeviceOperatingSystems                  smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRuleRequest_DeviceUserAgents                           smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRuleRequest_NotDeviceUserAgents                        smithy.SchemaExtensions
-	eUpdateMobileDeviceAccessRuleResponse                                           smithy.SchemaExtensions
-	eUpdatePrimaryEmailAddressRequest                                               smithy.SchemaExtensions
-	eUpdatePrimaryEmailAddressRequest_OrganizationId                                smithy.SchemaExtensions
-	eUpdatePrimaryEmailAddressRequest_EntityId                                      smithy.SchemaExtensions
-	eUpdatePrimaryEmailAddressRequest_Email                                         smithy.SchemaExtensions
-	eUpdatePrimaryEmailAddressResponse                                              smithy.SchemaExtensions
-	eUpdateResourceRequest                                                          smithy.SchemaExtensions
-	eUpdateResourceRequest_OrganizationId                                           smithy.SchemaExtensions
-	eUpdateResourceRequest_ResourceId                                               smithy.SchemaExtensions
-	eUpdateResourceRequest_Name                                                     smithy.SchemaExtensions
-	eUpdateResourceRequest_BookingOptions                                           smithy.SchemaExtensions
-	eUpdateResourceRequest_Description                                              smithy.SchemaExtensions
-	eUpdateResourceRequest_Type                                                     smithy.SchemaExtensions
-	eUpdateResourceRequest_HiddenFromGlobalAddressList                              smithy.SchemaExtensions
-	eUpdateResourceResponse                                                         smithy.SchemaExtensions
-	eUpdateUserRequest                                                              smithy.SchemaExtensions
-	eUpdateUserRequest_OrganizationId                                               smithy.SchemaExtensions
-	eUpdateUserRequest_UserId                                                       smithy.SchemaExtensions
-	eUpdateUserRequest_Role                                                         smithy.SchemaExtensions
-	eUpdateUserRequest_DisplayName                                                  smithy.SchemaExtensions
-	eUpdateUserRequest_FirstName                                                    smithy.SchemaExtensions
-	eUpdateUserRequest_LastName                                                     smithy.SchemaExtensions
-	eUpdateUserRequest_HiddenFromGlobalAddressList                                  smithy.SchemaExtensions
-	eUpdateUserRequest_Initials                                                     smithy.SchemaExtensions
-	eUpdateUserRequest_Telephone                                                    smithy.SchemaExtensions
-	eUpdateUserRequest_Street                                                       smithy.SchemaExtensions
-	eUpdateUserRequest_JobTitle                                                     smithy.SchemaExtensions
-	eUpdateUserRequest_City                                                         smithy.SchemaExtensions
-	eUpdateUserRequest_Company                                                      smithy.SchemaExtensions
-	eUpdateUserRequest_ZipCode                                                      smithy.SchemaExtensions
-	eUpdateUserRequest_Department                                                   smithy.SchemaExtensions
-	eUpdateUserRequest_Country                                                      smithy.SchemaExtensions
-	eUpdateUserRequest_Office                                                       smithy.SchemaExtensions
-	eUpdateUserRequest_IdentityProviderUserId                                       smithy.SchemaExtensions
-	eUpdateUserResponse                                                             smithy.SchemaExtensions
+const ns = "com.amazonaws.workmail"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAssociateDelegateToResource                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AssociateDelegateToResource"}
-	iAssociateMemberToGroup                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AssociateMemberToGroup"}
-	iAssumeImpersonationRole                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AssumeImpersonationRole"}
-	iCancelMailboxExportJob                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CancelMailboxExportJob"}
-	iCreateAlias                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateAlias"}
-	iCreateAvailabilityConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateAvailabilityConfiguration"}
-	iCreateGroup                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateGroup"}
-	iCreateIdentityCenterApplication               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateIdentityCenterApplication"}
-	iCreateImpersonationRole                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateImpersonationRole"}
-	iCreateMobileDeviceAccessRule                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateMobileDeviceAccessRule"}
-	iCreateOrganization                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateOrganization"}
-	iCreateResource                                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateResource"}
-	iCreateUser                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateUser"}
-	iDeleteAccessControlRule                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteAccessControlRule"}
-	iDeleteAlias                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteAlias"}
-	iDeleteAvailabilityConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteAvailabilityConfiguration"}
-	iDeleteEmailMonitoringConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteEmailMonitoringConfiguration"}
-	iDeleteGroup                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteGroup"}
-	iDeleteIdentityCenterApplication               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteIdentityCenterApplication"}
-	iDeleteIdentityProviderConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteIdentityProviderConfiguration"}
-	iDeleteImpersonationRole                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteImpersonationRole"}
-	iDeleteMailboxPermissions                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteMailboxPermissions"}
-	iDeleteMobileDeviceAccessOverride              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteMobileDeviceAccessOverride"}
-	iDeleteMobileDeviceAccessRule                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteMobileDeviceAccessRule"}
-	iDeleteOrganization                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteOrganization"}
-	iDeletePersonalAccessToken                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeletePersonalAccessToken"}
-	iDeleteResource                                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteResource"}
-	iDeleteRetentionPolicy                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteRetentionPolicy"}
-	iDeleteUser                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteUser"}
-	iDeregisterFromWorkMail                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeregisterFromWorkMail"}
-	iDeregisterMailDomain                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeregisterMailDomain"}
-	iDescribeEmailMonitoringConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeEmailMonitoringConfiguration"}
-	iDescribeEntity                                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeEntity"}
-	iDescribeGroup                                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeGroup"}
-	iDescribeIdentityProviderConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeIdentityProviderConfiguration"}
-	iDescribeInboundDmarcSettings                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeInboundDmarcSettings"}
-	iDescribeMailboxExportJob                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeMailboxExportJob"}
-	iDescribeOrganization                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeOrganization"}
-	iDescribeResource                              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeResource"}
-	iDescribeUser                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeUser"}
-	iDisassociateDelegateFromResource              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DisassociateDelegateFromResource"}
-	iDisassociateMemberFromGroup                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DisassociateMemberFromGroup"}
-	iGetAccessControlEffect                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetAccessControlEffect"}
-	iGetDefaultRetentionPolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetDefaultRetentionPolicy"}
-	iGetImpersonationRole                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetImpersonationRole"}
-	iGetImpersonationRoleEffect                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetImpersonationRoleEffect"}
-	iGetMailboxDetails                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetMailboxDetails"}
-	iGetMailDomain                                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetMailDomain"}
-	iGetMobileDeviceAccessEffect                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetMobileDeviceAccessEffect"}
-	iGetMobileDeviceAccessOverride                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetMobileDeviceAccessOverride"}
-	iGetPersonalAccessTokenMetadata                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetPersonalAccessTokenMetadata"}
-	iListAccessControlRules                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListAccessControlRules"}
-	iListAliases                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListAliases"}
-	iListAvailabilityConfigurations                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListAvailabilityConfigurations"}
-	iListGroupMembers                              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListGroupMembers"}
-	iListGroups                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListGroups"}
-	iListGroupsForEntity                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListGroupsForEntity"}
-	iListImpersonationRoles                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListImpersonationRoles"}
-	iListMailboxExportJobs                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListMailboxExportJobs"}
-	iListMailboxPermissions                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListMailboxPermissions"}
-	iListMailDomains                               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListMailDomains"}
-	iListMobileDeviceAccessOverrides               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListMobileDeviceAccessOverrides"}
-	iListMobileDeviceAccessRules                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListMobileDeviceAccessRules"}
-	iListOrganizations                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListOrganizations"}
-	iListPersonalAccessTokens                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListPersonalAccessTokens"}
-	iListResourceDelegates                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListResourceDelegates"}
-	iListResources                                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListResources"}
-	iListTagsForResource                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListTagsForResource"}
-	iListUsers                                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListUsers"}
-	iPutAccessControlRule                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutAccessControlRule"}
-	iPutEmailMonitoringConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutEmailMonitoringConfiguration"}
-	iPutIdentityProviderConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutIdentityProviderConfiguration"}
-	iPutInboundDmarcSettings                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutInboundDmarcSettings"}
-	iPutMailboxPermissions                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutMailboxPermissions"}
-	iPutMobileDeviceAccessOverride                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutMobileDeviceAccessOverride"}
-	iPutRetentionPolicy                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutRetentionPolicy"}
-	iRegisterMailDomain                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "RegisterMailDomain"}
-	iRegisterToWorkMail                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "RegisterToWorkMail"}
-	iResetPassword                                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ResetPassword"}
-	iStartMailboxExportJob                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "StartMailboxExportJob"}
-	iTagResource                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "TagResource"}
-	iTestAvailabilityConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "TestAvailabilityConfiguration"}
-	iUntagResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UntagResource"}
-	iUpdateAvailabilityConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateAvailabilityConfiguration"}
-	iUpdateDefaultMailDomain                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateDefaultMailDomain"}
-	iUpdateGroup                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateGroup"}
-	iUpdateImpersonationRole                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateImpersonationRole"}
-	iUpdateMailboxQuota                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateMailboxQuota"}
-	iUpdateMobileDeviceAccessRule                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateMobileDeviceAccessRule"}
-	iUpdatePrimaryEmailAddress                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdatePrimaryEmailAddress"}
-	iUpdateResource                                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateResource"}
-	iUpdateUser                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateUser"}
-	i_WorkMailService                              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "WorkMailService"}
-	iAccessControlRule                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AccessControlRule"}
-	i_AccessControlRuleAction                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AccessControlRuleAction"}
-	i_AccessControlRuleDescription                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AccessControlRuleDescription"}
-	iAccessControlRuleEffect                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AccessControlRuleEffect"}
-	i_AccessControlRuleName                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AccessControlRuleName"}
-	i_AccessControlRuleNameList                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AccessControlRuleNameList"}
-	i_AccessControlRulesList                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AccessControlRulesList"}
-	iAccessEffect                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AccessEffect"}
-	i_ActionsList                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ActionsList"}
-	i_Aliases                                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Aliases"}
-	i_AmazonResourceName                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AmazonResourceName"}
-	i_ApplicationArn                               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ApplicationArn"}
-	iAvailabilityConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AvailabilityConfiguration"}
-	i_AvailabilityConfigurationList                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AvailabilityConfigurationList"}
-	iAvailabilityProviderType                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AvailabilityProviderType"}
-	iBookingOptions                                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "BookingOptions"}
-	i_Boolean                                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Boolean"}
-	i_BooleanObject                                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "BooleanObject"}
-	iDelegate                                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Delegate"}
-	i_Description                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Description"}
-	i_DeviceId                                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeviceId"}
-	i_DeviceModel                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeviceModel"}
-	i_DeviceModelList                              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeviceModelList"}
-	i_DeviceOperatingSystem                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeviceOperatingSystem"}
-	i_DeviceOperatingSystemList                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeviceOperatingSystemList"}
-	i_DeviceType                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeviceType"}
-	i_DeviceTypeList                               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeviceTypeList"}
-	i_DeviceUserAgent                              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeviceUserAgent"}
-	i_DeviceUserAgentList                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeviceUserAgentList"}
-	i_DirectoryId                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DirectoryId"}
-	iDirectoryInUseException                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DirectoryInUseException"}
-	iDirectoryServiceAuthenticationFailedException = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DirectoryServiceAuthenticationFailedException"}
-	iDirectoryUnavailableException                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DirectoryUnavailableException"}
-	iDnsRecord                                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DnsRecord"}
-	i_DnsRecords                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DnsRecords"}
-	iDnsRecordVerificationStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DnsRecordVerificationStatus"}
-	iDomain                                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Domain"}
-	i_DomainName                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DomainName"}
-	i_Domains                                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Domains"}
-	i_EmailAddress                                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "EmailAddress"}
-	iEmailAddressInUseException                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "EmailAddressInUseException"}
-	iEntityAlreadyRegisteredException              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "EntityAlreadyRegisteredException"}
-	i_EntityIdentifier                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "EntityIdentifier"}
-	iEntityNotFoundException                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "EntityNotFoundException"}
-	iEntityState                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "EntityState"}
-	iEntityStateException                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "EntityStateException"}
-	iEntityType                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "EntityType"}
-	iEwsAvailabilityProvider                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "EwsAvailabilityProvider"}
-	i_ExpiresIn                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ExpiresIn"}
-	i_ExternalUserName                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ExternalUserName"}
-	iFolderConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "FolderConfiguration"}
-	i_FolderConfigurations                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "FolderConfigurations"}
-	iFolderName                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "FolderName"}
-	iGroup                                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Group"}
-	iGroupIdentifier                               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GroupIdentifier"}
-	i_GroupIdentifiers                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GroupIdentifiers"}
-	i_GroupName                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GroupName"}
-	i_Groups                                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Groups"}
-	i_HostedZoneId                                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "HostedZoneId"}
-	i_IdempotencyClientToken                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "IdempotencyClientToken"}
-	i_IdentityCenterApplicationName                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "IdentityCenterApplicationName"}
-	iIdentityCenterConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "IdentityCenterConfiguration"}
-	iIdentityProviderAuthenticationMode            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "IdentityProviderAuthenticationMode"}
-	i_IdentityProviderIdentityStoreId              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "IdentityProviderIdentityStoreId"}
-	i_IdentityProviderUserId                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "IdentityProviderUserId"}
-	i_IdentityProviderUserIdForUpdate              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "IdentityProviderUserIdForUpdate"}
-	i_IdentityProviderUserIdPrefix                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "IdentityProviderUserIdPrefix"}
-	iImpersonationMatchedRule                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ImpersonationMatchedRule"}
-	i_ImpersonationMatchedRuleList                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ImpersonationMatchedRuleList"}
-	iImpersonationRole                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ImpersonationRole"}
-	i_ImpersonationRoleDescription                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ImpersonationRoleDescription"}
-	i_ImpersonationRoleId                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ImpersonationRoleId"}
-	i_ImpersonationRoleIdList                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ImpersonationRoleIdList"}
-	i_ImpersonationRoleList                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ImpersonationRoleList"}
-	i_ImpersonationRoleName                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ImpersonationRoleName"}
-	iImpersonationRoleType                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ImpersonationRoleType"}
-	iImpersonationRule                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ImpersonationRule"}
-	i_ImpersonationRuleDescription                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ImpersonationRuleDescription"}
-	i_ImpersonationRuleId                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ImpersonationRuleId"}
-	i_ImpersonationRuleList                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ImpersonationRuleList"}
-	i_ImpersonationRuleName                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ImpersonationRuleName"}
-	i_ImpersonationToken                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ImpersonationToken"}
-	i_InstanceArn                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "InstanceArn"}
-	iInvalidConfigurationException                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "InvalidConfigurationException"}
-	iInvalidCustomSesConfigurationException        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "InvalidCustomSesConfigurationException"}
-	iInvalidParameterException                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "InvalidParameterException"}
-	iInvalidPasswordException                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "InvalidPasswordException"}
-	i_IpAddress                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "IpAddress"}
-	i_IpRange                                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "IpRange"}
-	i_IpRangeList                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "IpRangeList"}
-	i_Jobs                                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Jobs"}
-	i_KmsKeyArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "KmsKeyArn"}
-	i_LambdaArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "LambdaArn"}
-	iLambdaAvailabilityProvider                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "LambdaAvailabilityProvider"}
-	iLimitExceededException                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "LimitExceededException"}
-	iListGroupsFilters                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListGroupsFilters"}
-	iListGroupsForEntityFilters                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListGroupsForEntityFilters"}
-	iListResourcesFilters                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListResourcesFilters"}
-	iListUsersFilters                              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListUsersFilters"}
-	i_LogGroupArn                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "LogGroupArn"}
-	i_MailboxExportErrorInfo                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MailboxExportErrorInfo"}
-	iMailboxExportJob                              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MailboxExportJob"}
-	i_MailboxExportJobId                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MailboxExportJobId"}
-	iMailboxExportJobState                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MailboxExportJobState"}
-	i_MailboxQuota                                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MailboxQuota"}
-	i_MailboxSize                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MailboxSize"}
-	iMailDomainInUseException                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MailDomainInUseException"}
-	iMailDomainNotFoundException                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MailDomainNotFoundException"}
-	i_MailDomains                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MailDomains"}
-	iMailDomainStateException                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MailDomainStateException"}
-	iMailDomainSummary                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MailDomainSummary"}
-	i_MaxResults                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MaxResults"}
-	iMember                                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Member"}
-	i_Members                                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Members"}
-	iMemberType                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MemberType"}
-	iMobileDeviceAccessMatchedRule                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MobileDeviceAccessMatchedRule"}
-	i_MobileDeviceAccessMatchedRuleList            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MobileDeviceAccessMatchedRuleList"}
-	iMobileDeviceAccessOverride                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MobileDeviceAccessOverride"}
-	i_MobileDeviceAccessOverridesList              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MobileDeviceAccessOverridesList"}
-	iMobileDeviceAccessRule                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MobileDeviceAccessRule"}
-	i_MobileDeviceAccessRuleDescription            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MobileDeviceAccessRuleDescription"}
-	iMobileDeviceAccessRuleEffect                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MobileDeviceAccessRuleEffect"}
-	i_MobileDeviceAccessRuleId                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MobileDeviceAccessRuleId"}
-	i_MobileDeviceAccessRuleName                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MobileDeviceAccessRuleName"}
-	i_MobileDeviceAccessRulesList                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "MobileDeviceAccessRulesList"}
-	iNameAvailabilityException                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "NameAvailabilityException"}
-	i_NewResourceDescription                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "NewResourceDescription"}
-	i_NextToken                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "NextToken"}
-	i_OrganizationId                               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "OrganizationId"}
-	i_OrganizationName                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "OrganizationName"}
-	iOrganizationNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "OrganizationNotFoundException"}
-	iOrganizationStateException                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "OrganizationStateException"}
-	i_OrganizationSummaries                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "OrganizationSummaries"}
-	iOrganizationSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "OrganizationSummary"}
-	i_Password                                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Password"}
-	i_Percentage                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Percentage"}
-	iPermission                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Permission"}
-	i_Permissions                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Permissions"}
-	iPermissionType                                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PermissionType"}
-	i_PermissionValues                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PermissionValues"}
-	iPersonalAccessTokenConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PersonalAccessTokenConfiguration"}
-	iPersonalAccessTokenConfigurationStatus        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PersonalAccessTokenConfigurationStatus"}
-	i_PersonalAccessTokenId                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PersonalAccessTokenId"}
-	i_PersonalAccessTokenLifetimeInDays            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PersonalAccessTokenLifetimeInDays"}
-	i_PersonalAccessTokenName                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PersonalAccessTokenName"}
-	i_PersonalAccessTokenScope                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PersonalAccessTokenScope"}
-	i_PersonalAccessTokenScopeList                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PersonalAccessTokenScopeList"}
-	iPersonalAccessTokenSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PersonalAccessTokenSummary"}
-	i_PersonalAccessTokenSummaryList               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PersonalAccessTokenSummaryList"}
-	i_PolicyDescription                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PolicyDescription"}
-	iRedactedEwsAvailabilityProvider               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "RedactedEwsAvailabilityProvider"}
-	iReservedNameException                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ReservedNameException"}
-	iResource                                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Resource"}
-	i_ResourceDelegates                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ResourceDelegates"}
-	i_ResourceDescription                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ResourceDescription"}
-	i_ResourceId                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ResourceId"}
-	i_ResourceName                                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ResourceName"}
-	iResourceNotFoundException                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ResourceNotFoundException"}
-	i_Resources                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Resources"}
-	iResourceType                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ResourceType"}
-	iRetentionAction                               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "RetentionAction"}
-	i_RetentionPeriod                              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "RetentionPeriod"}
-	i_RoleArn                                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "RoleArn"}
-	i_S3BucketName                                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "S3BucketName"}
-	i_S3ObjectKey                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "S3ObjectKey"}
-	i_ShortString                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ShortString"}
-	i_String                                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "String"}
-	iTag                                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Tag"}
-	i_TagKey                                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "TagKey"}
-	i_TagKeyList                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "TagKeyList"}
-	i_TagList                                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "TagList"}
-	i_TagValue                                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "TagValue"}
-	i_TargetUsers                                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "TargetUsers"}
-	i_Timestamp                                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Timestamp"}
-	iTooManyTagsException                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "TooManyTagsException"}
-	iUnsupportedOperationException                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UnsupportedOperationException"}
-	i_Url                                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Url"}
-	iUser                                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "User"}
-	i_UserAttribute                                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UserAttribute"}
-	i_UserIdList                                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UserIdList"}
-	i_UserName                                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UserName"}
-	iUserRole                                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UserRole"}
-	i_Users                                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "Users"}
-	i_WorkMailDomainName                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "WorkMailDomainName"}
-	i_WorkMailIdentifier                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "WorkMailIdentifier"}
-	iAssociateDelegateToResourceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AssociateDelegateToResourceRequest"}
-	iAssociateDelegateToResourceResponse           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AssociateDelegateToResourceResponse"}
-	iAssociateMemberToGroupRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AssociateMemberToGroupRequest"}
-	iAssociateMemberToGroupResponse                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AssociateMemberToGroupResponse"}
-	iAssumeImpersonationRoleRequest                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AssumeImpersonationRoleRequest"}
-	iAssumeImpersonationRoleResponse               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "AssumeImpersonationRoleResponse"}
-	iCancelMailboxExportJobRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CancelMailboxExportJobRequest"}
-	iCancelMailboxExportJobResponse                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CancelMailboxExportJobResponse"}
-	iCreateAliasRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateAliasRequest"}
-	iCreateAliasResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateAliasResponse"}
-	iCreateAvailabilityConfigurationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateAvailabilityConfigurationRequest"}
-	iCreateAvailabilityConfigurationResponse       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateAvailabilityConfigurationResponse"}
-	iCreateGroupRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateGroupRequest"}
-	iCreateGroupResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateGroupResponse"}
-	iCreateIdentityCenterApplicationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateIdentityCenterApplicationRequest"}
-	iCreateIdentityCenterApplicationResponse       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateIdentityCenterApplicationResponse"}
-	iCreateImpersonationRoleRequest                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateImpersonationRoleRequest"}
-	iCreateImpersonationRoleResponse               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateImpersonationRoleResponse"}
-	iCreateMobileDeviceAccessRuleRequest           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateMobileDeviceAccessRuleRequest"}
-	iCreateMobileDeviceAccessRuleResponse          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateMobileDeviceAccessRuleResponse"}
-	iCreateOrganizationRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateOrganizationRequest"}
-	iCreateOrganizationResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateOrganizationResponse"}
-	iCreateResourceRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateResourceRequest"}
-	iCreateResourceResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateResourceResponse"}
-	iCreateUserRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateUserRequest"}
-	iCreateUserResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "CreateUserResponse"}
-	iDeleteAccessControlRuleRequest                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteAccessControlRuleRequest"}
-	iDeleteAccessControlRuleResponse               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteAccessControlRuleResponse"}
-	iDeleteAliasRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteAliasRequest"}
-	iDeleteAliasResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteAliasResponse"}
-	iDeleteAvailabilityConfigurationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteAvailabilityConfigurationRequest"}
-	iDeleteAvailabilityConfigurationResponse       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteAvailabilityConfigurationResponse"}
-	iDeleteEmailMonitoringConfigurationRequest     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteEmailMonitoringConfigurationRequest"}
-	iDeleteEmailMonitoringConfigurationResponse    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteEmailMonitoringConfigurationResponse"}
-	iDeleteGroupRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteGroupRequest"}
-	iDeleteGroupResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteGroupResponse"}
-	iDeleteIdentityCenterApplicationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteIdentityCenterApplicationRequest"}
-	iDeleteIdentityCenterApplicationResponse       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteIdentityCenterApplicationResponse"}
-	iDeleteIdentityProviderConfigurationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteIdentityProviderConfigurationRequest"}
-	iDeleteIdentityProviderConfigurationResponse   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteIdentityProviderConfigurationResponse"}
-	iDeleteImpersonationRoleRequest                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteImpersonationRoleRequest"}
-	iDeleteImpersonationRoleResponse               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteImpersonationRoleResponse"}
-	iDeleteMailboxPermissionsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteMailboxPermissionsRequest"}
-	iDeleteMailboxPermissionsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteMailboxPermissionsResponse"}
-	iDeleteMobileDeviceAccessOverrideRequest       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteMobileDeviceAccessOverrideRequest"}
-	iDeleteMobileDeviceAccessOverrideResponse      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteMobileDeviceAccessOverrideResponse"}
-	iDeleteMobileDeviceAccessRuleRequest           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteMobileDeviceAccessRuleRequest"}
-	iDeleteMobileDeviceAccessRuleResponse          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteMobileDeviceAccessRuleResponse"}
-	iDeleteOrganizationRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteOrganizationRequest"}
-	iDeleteOrganizationResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteOrganizationResponse"}
-	iDeletePersonalAccessTokenRequest              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeletePersonalAccessTokenRequest"}
-	iDeletePersonalAccessTokenResponse             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeletePersonalAccessTokenResponse"}
-	iDeleteResourceRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteResourceRequest"}
-	iDeleteResourceResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteResourceResponse"}
-	iDeleteRetentionPolicyRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteRetentionPolicyRequest"}
-	iDeleteRetentionPolicyResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteRetentionPolicyResponse"}
-	iDeleteUserRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteUserRequest"}
-	iDeleteUserResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeleteUserResponse"}
-	iDeregisterFromWorkMailRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeregisterFromWorkMailRequest"}
-	iDeregisterFromWorkMailResponse                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeregisterFromWorkMailResponse"}
-	iDeregisterMailDomainRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeregisterMailDomainRequest"}
-	iDeregisterMailDomainResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DeregisterMailDomainResponse"}
-	iDescribeEmailMonitoringConfigurationRequest   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeEmailMonitoringConfigurationRequest"}
-	iDescribeEmailMonitoringConfigurationResponse  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeEmailMonitoringConfigurationResponse"}
-	iDescribeEntityRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeEntityRequest"}
-	iDescribeEntityResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeEntityResponse"}
-	iDescribeGroupRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeGroupRequest"}
-	iDescribeGroupResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeGroupResponse"}
-	iDescribeIdentityProviderConfigurationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeIdentityProviderConfigurationRequest"}
-	iDescribeIdentityProviderConfigurationResponse = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeIdentityProviderConfigurationResponse"}
-	iDescribeInboundDmarcSettingsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeInboundDmarcSettingsRequest"}
-	iDescribeInboundDmarcSettingsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeInboundDmarcSettingsResponse"}
-	iDescribeMailboxExportJobRequest               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeMailboxExportJobRequest"}
-	iDescribeMailboxExportJobResponse              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeMailboxExportJobResponse"}
-	iDescribeOrganizationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeOrganizationRequest"}
-	iDescribeOrganizationResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeOrganizationResponse"}
-	iDescribeResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeResourceRequest"}
-	iDescribeResourceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeResourceResponse"}
-	iDescribeUserRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeUserRequest"}
-	iDescribeUserResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DescribeUserResponse"}
-	iDisassociateDelegateFromResourceRequest       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DisassociateDelegateFromResourceRequest"}
-	iDisassociateDelegateFromResourceResponse      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DisassociateDelegateFromResourceResponse"}
-	iDisassociateMemberFromGroupRequest            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DisassociateMemberFromGroupRequest"}
-	iDisassociateMemberFromGroupResponse           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "DisassociateMemberFromGroupResponse"}
-	iGetAccessControlEffectRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetAccessControlEffectRequest"}
-	iGetAccessControlEffectResponse                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetAccessControlEffectResponse"}
-	iGetDefaultRetentionPolicyRequest              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetDefaultRetentionPolicyRequest"}
-	iGetDefaultRetentionPolicyResponse             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetDefaultRetentionPolicyResponse"}
-	iGetImpersonationRoleEffectRequest             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetImpersonationRoleEffectRequest"}
-	iGetImpersonationRoleEffectResponse            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetImpersonationRoleEffectResponse"}
-	iGetImpersonationRoleRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetImpersonationRoleRequest"}
-	iGetImpersonationRoleResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetImpersonationRoleResponse"}
-	iGetMailboxDetailsRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetMailboxDetailsRequest"}
-	iGetMailboxDetailsResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetMailboxDetailsResponse"}
-	iGetMailDomainRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetMailDomainRequest"}
-	iGetMailDomainResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetMailDomainResponse"}
-	iGetMobileDeviceAccessEffectRequest            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetMobileDeviceAccessEffectRequest"}
-	iGetMobileDeviceAccessEffectResponse           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetMobileDeviceAccessEffectResponse"}
-	iGetMobileDeviceAccessOverrideRequest          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetMobileDeviceAccessOverrideRequest"}
-	iGetMobileDeviceAccessOverrideResponse         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetMobileDeviceAccessOverrideResponse"}
-	iGetPersonalAccessTokenMetadataRequest         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetPersonalAccessTokenMetadataRequest"}
-	iGetPersonalAccessTokenMetadataResponse        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "GetPersonalAccessTokenMetadataResponse"}
-	iListAccessControlRulesRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListAccessControlRulesRequest"}
-	iListAccessControlRulesResponse                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListAccessControlRulesResponse"}
-	iListAliasesRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListAliasesRequest"}
-	iListAliasesResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListAliasesResponse"}
-	iListAvailabilityConfigurationsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListAvailabilityConfigurationsRequest"}
-	iListAvailabilityConfigurationsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListAvailabilityConfigurationsResponse"}
-	iListGroupMembersRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListGroupMembersRequest"}
-	iListGroupMembersResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListGroupMembersResponse"}
-	iListGroupsForEntityRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListGroupsForEntityRequest"}
-	iListGroupsForEntityResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListGroupsForEntityResponse"}
-	iListGroupsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListGroupsRequest"}
-	iListGroupsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListGroupsResponse"}
-	iListImpersonationRolesRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListImpersonationRolesRequest"}
-	iListImpersonationRolesResponse                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListImpersonationRolesResponse"}
-	iListMailboxExportJobsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListMailboxExportJobsRequest"}
-	iListMailboxExportJobsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListMailboxExportJobsResponse"}
-	iListMailboxPermissionsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListMailboxPermissionsRequest"}
-	iListMailboxPermissionsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListMailboxPermissionsResponse"}
-	iListMailDomainsRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListMailDomainsRequest"}
-	iListMailDomainsResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListMailDomainsResponse"}
-	iListMobileDeviceAccessOverridesRequest        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListMobileDeviceAccessOverridesRequest"}
-	iListMobileDeviceAccessOverridesResponse       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListMobileDeviceAccessOverridesResponse"}
-	iListMobileDeviceAccessRulesRequest            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListMobileDeviceAccessRulesRequest"}
-	iListMobileDeviceAccessRulesResponse           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListMobileDeviceAccessRulesResponse"}
-	iListOrganizationsRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListOrganizationsRequest"}
-	iListOrganizationsResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListOrganizationsResponse"}
-	iListPersonalAccessTokensRequest               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListPersonalAccessTokensRequest"}
-	iListPersonalAccessTokensResponse              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListPersonalAccessTokensResponse"}
-	iListResourceDelegatesRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListResourceDelegatesRequest"}
-	iListResourceDelegatesResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListResourceDelegatesResponse"}
-	iListResourcesRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListResourcesRequest"}
-	iListResourcesResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListResourcesResponse"}
-	iListTagsForResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListTagsForResourceResponse"}
-	iListUsersRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListUsersRequest"}
-	iListUsersResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ListUsersResponse"}
-	iPutAccessControlRuleRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutAccessControlRuleRequest"}
-	iPutAccessControlRuleResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutAccessControlRuleResponse"}
-	iPutEmailMonitoringConfigurationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutEmailMonitoringConfigurationRequest"}
-	iPutEmailMonitoringConfigurationResponse       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutEmailMonitoringConfigurationResponse"}
-	iPutIdentityProviderConfigurationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutIdentityProviderConfigurationRequest"}
-	iPutIdentityProviderConfigurationResponse      = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutIdentityProviderConfigurationResponse"}
-	iPutInboundDmarcSettingsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutInboundDmarcSettingsRequest"}
-	iPutInboundDmarcSettingsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutInboundDmarcSettingsResponse"}
-	iPutMailboxPermissionsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutMailboxPermissionsRequest"}
-	iPutMailboxPermissionsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutMailboxPermissionsResponse"}
-	iPutMobileDeviceAccessOverrideRequest          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutMobileDeviceAccessOverrideRequest"}
-	iPutMobileDeviceAccessOverrideResponse         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutMobileDeviceAccessOverrideResponse"}
-	iPutRetentionPolicyRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutRetentionPolicyRequest"}
-	iPutRetentionPolicyResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "PutRetentionPolicyResponse"}
-	iRegisterMailDomainRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "RegisterMailDomainRequest"}
-	iRegisterMailDomainResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "RegisterMailDomainResponse"}
-	iRegisterToWorkMailRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "RegisterToWorkMailRequest"}
-	iRegisterToWorkMailResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "RegisterToWorkMailResponse"}
-	iResetPasswordRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ResetPasswordRequest"}
-	iResetPasswordResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "ResetPasswordResponse"}
-	iStartMailboxExportJobRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "StartMailboxExportJobRequest"}
-	iStartMailboxExportJobResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "StartMailboxExportJobResponse"}
-	iTagResourceRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "TagResourceRequest"}
-	iTagResourceResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "TagResourceResponse"}
-	iTestAvailabilityConfigurationRequest          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "TestAvailabilityConfigurationRequest"}
-	iTestAvailabilityConfigurationResponse         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "TestAvailabilityConfigurationResponse"}
-	iUntagResourceRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UntagResourceResponse"}
-	iUpdateAvailabilityConfigurationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateAvailabilityConfigurationRequest"}
-	iUpdateAvailabilityConfigurationResponse       = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateAvailabilityConfigurationResponse"}
-	iUpdateDefaultMailDomainRequest                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateDefaultMailDomainRequest"}
-	iUpdateDefaultMailDomainResponse               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateDefaultMailDomainResponse"}
-	iUpdateGroupRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateGroupRequest"}
-	iUpdateGroupResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateGroupResponse"}
-	iUpdateImpersonationRoleRequest                = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateImpersonationRoleRequest"}
-	iUpdateImpersonationRoleResponse               = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateImpersonationRoleResponse"}
-	iUpdateMailboxQuotaRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateMailboxQuotaRequest"}
-	iUpdateMailboxQuotaResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateMailboxQuotaResponse"}
-	iUpdateMobileDeviceAccessRuleRequest           = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateMobileDeviceAccessRuleRequest"}
-	iUpdateMobileDeviceAccessRuleResponse          = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateMobileDeviceAccessRuleResponse"}
-	iUpdatePrimaryEmailAddressRequest              = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdatePrimaryEmailAddressRequest"}
-	iUpdatePrimaryEmailAddressResponse             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdatePrimaryEmailAddressResponse"}
-	iUpdateResourceRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateResourceRequest"}
-	iUpdateResourceResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateResourceResponse"}
-	iUpdateUserRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateUserRequest"}
-	iUpdateUserResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.workmail", Name: "UpdateUserResponse"}
-	pUnit                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessControlRule = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessControlRule_Name, &sAccessControlRule_Effect, &sAccessControlRule_Description, &sAccessControlRule_IpRanges, &sAccessControlRule_NotIpRanges, &sAccessControlRule_Actions, &sAccessControlRule_NotActions, &sAccessControlRule_UserIds, &sAccessControlRule_NotUserIds, &sAccessControlRule_DateCreated, &sAccessControlRule_DateModified, &sAccessControlRule_ImpersonationRoleIds, &sAccessControlRule_NotImpersonationRoleIds}, Hash: &hAccessControlRule}
-var mAccessControlRuleEffect = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessControlRuleEffect_ALLOW, &sAccessControlRuleEffect_DENY}}
-var m_AccessControlRuleNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccessControlRuleNameList_member}}
-var m_AccessControlRulesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccessControlRulesList_member}}
-var mAccessEffect = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessEffect_ALLOW, &sAccessEffect_DENY}}
-var m_ActionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActionsList_member}}
-var m_Aliases = smithy.SchemaMembers{List: []*smithy.Schema{&s_Aliases_member}}
-var mAvailabilityConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAvailabilityConfiguration_DomainName, &sAvailabilityConfiguration_ProviderType, &sAvailabilityConfiguration_EwsProvider, &sAvailabilityConfiguration_LambdaProvider, &sAvailabilityConfiguration_DateCreated, &sAvailabilityConfiguration_DateModified}}
-var m_AvailabilityConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AvailabilityConfigurationList_member}}
-var mAvailabilityProviderType = smithy.SchemaMembers{List: []*smithy.Schema{&sAvailabilityProviderType_EWS, &sAvailabilityProviderType_LAMBDA}}
-var mBookingOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sBookingOptions_AutoAcceptRequests, &sBookingOptions_AutoDeclineRecurringRequests, &sBookingOptions_AutoDeclineConflictingRequests}}
-var mDelegate = smithy.SchemaMembers{List: []*smithy.Schema{&sDelegate_Id, &sDelegate_Type}}
-var m_DeviceModelList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeviceModelList_member}}
-var m_DeviceOperatingSystemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeviceOperatingSystemList_member}}
-var m_DeviceTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeviceTypeList_member}}
-var m_DeviceUserAgentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeviceUserAgentList_member}}
-var mDirectoryInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryInUseException_Message}}
-var mDirectoryServiceAuthenticationFailedException = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryServiceAuthenticationFailedException_Message}}
-var mDirectoryUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryUnavailableException_Message}}
-var mDnsRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sDnsRecord_Type, &sDnsRecord_Hostname, &sDnsRecord_Value}}
-var m_DnsRecords = smithy.SchemaMembers{List: []*smithy.Schema{&s_DnsRecords_member}}
-var mDnsRecordVerificationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDnsRecordVerificationStatus_PENDING, &sDnsRecordVerificationStatus_VERIFIED, &sDnsRecordVerificationStatus_FAILED}}
-var mDomain = smithy.SchemaMembers{List: []*smithy.Schema{&sDomain_DomainName, &sDomain_HostedZoneId}}
-var m_Domains = smithy.SchemaMembers{List: []*smithy.Schema{&s_Domains_member}}
-var mEmailAddressInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sEmailAddressInUseException_Message}}
-var mEntityAlreadyRegisteredException = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityAlreadyRegisteredException_Message}}
-var mEntityNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityNotFoundException_Message}}
-var mEntityState = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityState_ENABLED, &sEntityState_DISABLED, &sEntityState_DELETED}}
-var mEntityStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityStateException_Message}}
-var mEntityType = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityType_GROUP, &sEntityType_USER, &sEntityType_RESOURCE}}
-var mEwsAvailabilityProvider = smithy.SchemaMembers{List: []*smithy.Schema{&sEwsAvailabilityProvider_EwsEndpoint, &sEwsAvailabilityProvider_EwsUsername, &sEwsAvailabilityProvider_EwsPassword}}
-var mFolderConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sFolderConfiguration_Name, &sFolderConfiguration_Action, &sFolderConfiguration_Period}}
-var m_FolderConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&s_FolderConfigurations_member}}
-var mFolderName = smithy.SchemaMembers{List: []*smithy.Schema{&sFolderName_INBOX, &sFolderName_DELETED_ITEMS, &sFolderName_SENT_ITEMS, &sFolderName_DRAFTS, &sFolderName_JUNK_EMAIL}}
-var mGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sGroup_Id, &sGroup_Email, &sGroup_Name, &sGroup_State, &sGroup_EnabledDate, &sGroup_DisabledDate}}
-var mGroupIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sGroupIdentifier_GroupId, &sGroupIdentifier_GroupName}}
-var m_GroupIdentifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_GroupIdentifiers_member}}
-var m_Groups = smithy.SchemaMembers{List: []*smithy.Schema{&s_Groups_member}}
-var mIdentityCenterConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityCenterConfiguration_InstanceArn, &sIdentityCenterConfiguration_ApplicationArn}}
-var mIdentityProviderAuthenticationMode = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityProviderAuthenticationMode_IDENTITY_PROVIDER_ONLY, &sIdentityProviderAuthenticationMode_IDENTITY_PROVIDER_AND_DIRECTORY}}
-var mImpersonationMatchedRule = smithy.SchemaMembers{List: []*smithy.Schema{&sImpersonationMatchedRule_ImpersonationRuleId, &sImpersonationMatchedRule_Name}}
-var m_ImpersonationMatchedRuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImpersonationMatchedRuleList_member}}
-var mImpersonationRole = smithy.SchemaMembers{List: []*smithy.Schema{&sImpersonationRole_ImpersonationRoleId, &sImpersonationRole_Name, &sImpersonationRole_Type, &sImpersonationRole_DateCreated, &sImpersonationRole_DateModified}}
-var m_ImpersonationRoleIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImpersonationRoleIdList_member}}
-var m_ImpersonationRoleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImpersonationRoleList_member}}
-var mImpersonationRoleType = smithy.SchemaMembers{List: []*smithy.Schema{&sImpersonationRoleType_FULL_ACCESS, &sImpersonationRoleType_READ_ONLY}}
-var mImpersonationRule = smithy.SchemaMembers{List: []*smithy.Schema{&sImpersonationRule_ImpersonationRuleId, &sImpersonationRule_Name, &sImpersonationRule_Description, &sImpersonationRule_Effect, &sImpersonationRule_TargetUsers, &sImpersonationRule_NotTargetUsers}}
-var m_ImpersonationRuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImpersonationRuleList_member}}
-var mInvalidConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidConfigurationException_Message}}
-var mInvalidCustomSesConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidCustomSesConfigurationException_Message}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_Message}}
-var mInvalidPasswordException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidPasswordException_Message}}
-var m_IpRangeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IpRangeList_member}}
-var m_Jobs = smithy.SchemaMembers{List: []*smithy.Schema{&s_Jobs_member}}
-var mLambdaAvailabilityProvider = smithy.SchemaMembers{List: []*smithy.Schema{&sLambdaAvailabilityProvider_LambdaArn}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Message}}
-var mListGroupsFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sListGroupsFilters_NamePrefix, &sListGroupsFilters_PrimaryEmailPrefix, &sListGroupsFilters_State}}
-var mListGroupsForEntityFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sListGroupsForEntityFilters_GroupNamePrefix}}
-var mListResourcesFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourcesFilters_NamePrefix, &sListResourcesFilters_PrimaryEmailPrefix, &sListResourcesFilters_State}}
-var mListUsersFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sListUsersFilters_UsernamePrefix, &sListUsersFilters_DisplayNamePrefix, &sListUsersFilters_PrimaryEmailPrefix, &sListUsersFilters_State, &sListUsersFilters_IdentityProviderUserIdPrefix}}
-var mMailboxExportJob = smithy.SchemaMembers{List: []*smithy.Schema{&sMailboxExportJob_JobId, &sMailboxExportJob_EntityId, &sMailboxExportJob_Description, &sMailboxExportJob_S3BucketName, &sMailboxExportJob_S3Path, &sMailboxExportJob_EstimatedProgress, &sMailboxExportJob_State, &sMailboxExportJob_StartTime, &sMailboxExportJob_EndTime}, Hash: &hMailboxExportJob}
-var mMailboxExportJobState = smithy.SchemaMembers{List: []*smithy.Schema{&sMailboxExportJobState_RUNNING, &sMailboxExportJobState_COMPLETED, &sMailboxExportJobState_FAILED, &sMailboxExportJobState_CANCELLED}}
-var mMailDomainInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sMailDomainInUseException_Message}}
-var mMailDomainNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sMailDomainNotFoundException_Message}}
-var m_MailDomains = smithy.SchemaMembers{List: []*smithy.Schema{&s_MailDomains_member}}
-var mMailDomainStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sMailDomainStateException_Message}}
-var mMailDomainSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMailDomainSummary_DomainName, &sMailDomainSummary_DefaultDomain}}
-var mMember = smithy.SchemaMembers{List: []*smithy.Schema{&sMember_Id, &sMember_Name, &sMember_Type, &sMember_State, &sMember_EnabledDate, &sMember_DisabledDate}}
-var m_Members = smithy.SchemaMembers{List: []*smithy.Schema{&s_Members_member}}
-var mMemberType = smithy.SchemaMembers{List: []*smithy.Schema{&sMemberType_GROUP, &sMemberType_USER}}
-var mMobileDeviceAccessMatchedRule = smithy.SchemaMembers{List: []*smithy.Schema{&sMobileDeviceAccessMatchedRule_MobileDeviceAccessRuleId, &sMobileDeviceAccessMatchedRule_Name}}
-var m_MobileDeviceAccessMatchedRuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MobileDeviceAccessMatchedRuleList_member}}
-var mMobileDeviceAccessOverride = smithy.SchemaMembers{List: []*smithy.Schema{&sMobileDeviceAccessOverride_UserId, &sMobileDeviceAccessOverride_DeviceId, &sMobileDeviceAccessOverride_Effect, &sMobileDeviceAccessOverride_Description, &sMobileDeviceAccessOverride_DateCreated, &sMobileDeviceAccessOverride_DateModified}}
-var m_MobileDeviceAccessOverridesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MobileDeviceAccessOverridesList_member}}
-var mMobileDeviceAccessRule = smithy.SchemaMembers{List: []*smithy.Schema{&sMobileDeviceAccessRule_MobileDeviceAccessRuleId, &sMobileDeviceAccessRule_Name, &sMobileDeviceAccessRule_Description, &sMobileDeviceAccessRule_Effect, &sMobileDeviceAccessRule_DeviceTypes, &sMobileDeviceAccessRule_NotDeviceTypes, &sMobileDeviceAccessRule_DeviceModels, &sMobileDeviceAccessRule_NotDeviceModels, &sMobileDeviceAccessRule_DeviceOperatingSystems, &sMobileDeviceAccessRule_NotDeviceOperatingSystems, &sMobileDeviceAccessRule_DeviceUserAgents, &sMobileDeviceAccessRule_NotDeviceUserAgents, &sMobileDeviceAccessRule_DateCreated, &sMobileDeviceAccessRule_DateModified}, Hash: &hMobileDeviceAccessRule}
-var mMobileDeviceAccessRuleEffect = smithy.SchemaMembers{List: []*smithy.Schema{&sMobileDeviceAccessRuleEffect_ALLOW, &sMobileDeviceAccessRuleEffect_DENY}}
-var m_MobileDeviceAccessRulesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MobileDeviceAccessRulesList_member}}
-var mNameAvailabilityException = smithy.SchemaMembers{List: []*smithy.Schema{&sNameAvailabilityException_Message}}
-var mOrganizationNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationNotFoundException_Message}}
-var mOrganizationStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationStateException_Message}}
-var m_OrganizationSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationSummaries_member}}
-var mOrganizationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationSummary_OrganizationId, &sOrganizationSummary_Alias, &sOrganizationSummary_DefaultMailDomain, &sOrganizationSummary_ErrorMessage, &sOrganizationSummary_State}}
-var mPermission = smithy.SchemaMembers{List: []*smithy.Schema{&sPermission_GranteeId, &sPermission_GranteeType, &sPermission_PermissionValues}}
-var m_Permissions = smithy.SchemaMembers{List: []*smithy.Schema{&s_Permissions_member}}
-var mPermissionType = smithy.SchemaMembers{List: []*smithy.Schema{&sPermissionType_FULL_ACCESS, &sPermissionType_SEND_AS, &sPermissionType_SEND_ON_BEHALF}}
-var m_PermissionValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_PermissionValues_member}}
-var mPersonalAccessTokenConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPersonalAccessTokenConfiguration_Status, &sPersonalAccessTokenConfiguration_LifetimeInDays}}
-var mPersonalAccessTokenConfigurationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPersonalAccessTokenConfigurationStatus_ACTIVE, &sPersonalAccessTokenConfigurationStatus_INACTIVE}}
-var m_PersonalAccessTokenScopeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PersonalAccessTokenScopeList_member}}
-var mPersonalAccessTokenSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPersonalAccessTokenSummary_PersonalAccessTokenId, &sPersonalAccessTokenSummary_UserId, &sPersonalAccessTokenSummary_Name, &sPersonalAccessTokenSummary_DateCreated, &sPersonalAccessTokenSummary_DateLastUsed, &sPersonalAccessTokenSummary_ExpiresTime, &sPersonalAccessTokenSummary_Scopes}}
-var m_PersonalAccessTokenSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PersonalAccessTokenSummaryList_member}}
-var mRedactedEwsAvailabilityProvider = smithy.SchemaMembers{List: []*smithy.Schema{&sRedactedEwsAvailabilityProvider_EwsEndpoint, &sRedactedEwsAvailabilityProvider_EwsUsername}}
-var mReservedNameException = smithy.SchemaMembers{List: []*smithy.Schema{&sReservedNameException_Message}}
-var mResource = smithy.SchemaMembers{List: []*smithy.Schema{&sResource_Id, &sResource_Email, &sResource_Name, &sResource_Type, &sResource_State, &sResource_EnabledDate, &sResource_DisabledDate, &sResource_Description}}
-var m_ResourceDelegates = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceDelegates_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var m_Resources = smithy.SchemaMembers{List: []*smithy.Schema{&s_Resources_member}}
-var mResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceType_ROOM, &sResourceType_EQUIPMENT}}
-var mRetentionAction = smithy.SchemaMembers{List: []*smithy.Schema{&sRetentionAction_NONE, &sRetentionAction_DELETE, &sRetentionAction_PERMANENTLY_DELETE}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var m_TargetUsers = smithy.SchemaMembers{List: []*smithy.Schema{&s_TargetUsers_member}}
-var mTooManyTagsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyTagsException_Message}}
-var mUnsupportedOperationException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedOperationException_Message}}
-var mUser = smithy.SchemaMembers{List: []*smithy.Schema{&sUser_Id, &sUser_Email, &sUser_Name, &sUser_DisplayName, &sUser_State, &sUser_UserRole, &sUser_EnabledDate, &sUser_DisabledDate, &sUser_IdentityProviderUserId, &sUser_IdentityProviderIdentityStoreId}, Hash: &hUser}
-var m_UserIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserIdList_member}}
-var mUserRole = smithy.SchemaMembers{List: []*smithy.Schema{&sUserRole_USER, &sUserRole_RESOURCE, &sUserRole_SYSTEM_USER, &sUserRole_REMOTE_USER}}
-var m_Users = smithy.SchemaMembers{List: []*smithy.Schema{&s_Users_member}}
-var mAssociateDelegateToResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateDelegateToResourceRequest_OrganizationId, &sAssociateDelegateToResourceRequest_ResourceId, &sAssociateDelegateToResourceRequest_EntityId}}
-var mAssociateMemberToGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateMemberToGroupRequest_OrganizationId, &sAssociateMemberToGroupRequest_GroupId, &sAssociateMemberToGroupRequest_MemberId}}
-var mAssumeImpersonationRoleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssumeImpersonationRoleRequest_OrganizationId, &sAssumeImpersonationRoleRequest_ImpersonationRoleId}}
-var mAssumeImpersonationRoleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAssumeImpersonationRoleResponse_Token, &sAssumeImpersonationRoleResponse_ExpiresIn}}
-var mCancelMailboxExportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelMailboxExportJobRequest_ClientToken, &sCancelMailboxExportJobRequest_JobId, &sCancelMailboxExportJobRequest_OrganizationId}}
-var mCreateAliasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAliasRequest_OrganizationId, &sCreateAliasRequest_EntityId, &sCreateAliasRequest_Alias}}
-var mCreateAvailabilityConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAvailabilityConfigurationRequest_ClientToken, &sCreateAvailabilityConfigurationRequest_OrganizationId, &sCreateAvailabilityConfigurationRequest_DomainName, &sCreateAvailabilityConfigurationRequest_EwsProvider, &sCreateAvailabilityConfigurationRequest_LambdaProvider}}
-var mCreateGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateGroupRequest_OrganizationId, &sCreateGroupRequest_Name, &sCreateGroupRequest_HiddenFromGlobalAddressList}}
-var mCreateGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateGroupResponse_GroupId}}
-var mCreateIdentityCenterApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIdentityCenterApplicationRequest_Name, &sCreateIdentityCenterApplicationRequest_InstanceArn, &sCreateIdentityCenterApplicationRequest_ClientToken}}
-var mCreateIdentityCenterApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIdentityCenterApplicationResponse_ApplicationArn}}
-var mCreateImpersonationRoleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateImpersonationRoleRequest_ClientToken, &sCreateImpersonationRoleRequest_OrganizationId, &sCreateImpersonationRoleRequest_Name, &sCreateImpersonationRoleRequest_Type, &sCreateImpersonationRoleRequest_Description, &sCreateImpersonationRoleRequest_Rules}}
-var mCreateImpersonationRoleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateImpersonationRoleResponse_ImpersonationRoleId}}
-var mCreateMobileDeviceAccessRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMobileDeviceAccessRuleRequest_OrganizationId, &sCreateMobileDeviceAccessRuleRequest_ClientToken, &sCreateMobileDeviceAccessRuleRequest_Name, &sCreateMobileDeviceAccessRuleRequest_Description, &sCreateMobileDeviceAccessRuleRequest_Effect, &sCreateMobileDeviceAccessRuleRequest_DeviceTypes, &sCreateMobileDeviceAccessRuleRequest_NotDeviceTypes, &sCreateMobileDeviceAccessRuleRequest_DeviceModels, &sCreateMobileDeviceAccessRuleRequest_NotDeviceModels, &sCreateMobileDeviceAccessRuleRequest_DeviceOperatingSystems, &sCreateMobileDeviceAccessRuleRequest_NotDeviceOperatingSystems, &sCreateMobileDeviceAccessRuleRequest_DeviceUserAgents, &sCreateMobileDeviceAccessRuleRequest_NotDeviceUserAgents}, Hash: &hCreateMobileDeviceAccessRuleRequest}
-var mCreateMobileDeviceAccessRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMobileDeviceAccessRuleResponse_MobileDeviceAccessRuleId}}
-var mCreateOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOrganizationRequest_DirectoryId, &sCreateOrganizationRequest_Alias, &sCreateOrganizationRequest_ClientToken, &sCreateOrganizationRequest_Domains, &sCreateOrganizationRequest_KmsKeyArn, &sCreateOrganizationRequest_EnableInteroperability}}
-var mCreateOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOrganizationResponse_OrganizationId}}
-var mCreateResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateResourceRequest_OrganizationId, &sCreateResourceRequest_Name, &sCreateResourceRequest_Type, &sCreateResourceRequest_Description, &sCreateResourceRequest_HiddenFromGlobalAddressList}}
-var mCreateResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateResourceResponse_ResourceId}}
-var mCreateUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateUserRequest_OrganizationId, &sCreateUserRequest_Name, &sCreateUserRequest_DisplayName, &sCreateUserRequest_Password, &sCreateUserRequest_Role, &sCreateUserRequest_FirstName, &sCreateUserRequest_LastName, &sCreateUserRequest_HiddenFromGlobalAddressList, &sCreateUserRequest_IdentityProviderUserId}, Hash: &hCreateUserRequest}
-var mCreateUserResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateUserResponse_UserId}}
-var mDeleteAccessControlRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAccessControlRuleRequest_OrganizationId, &sDeleteAccessControlRuleRequest_Name}}
-var mDeleteAliasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAliasRequest_OrganizationId, &sDeleteAliasRequest_EntityId, &sDeleteAliasRequest_Alias}}
-var mDeleteAvailabilityConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAvailabilityConfigurationRequest_OrganizationId, &sDeleteAvailabilityConfigurationRequest_DomainName}}
-var mDeleteEmailMonitoringConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEmailMonitoringConfigurationRequest_OrganizationId}}
-var mDeleteGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteGroupRequest_OrganizationId, &sDeleteGroupRequest_GroupId}}
-var mDeleteIdentityCenterApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIdentityCenterApplicationRequest_ApplicationArn}}
-var mDeleteIdentityProviderConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIdentityProviderConfigurationRequest_OrganizationId}}
-var mDeleteImpersonationRoleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteImpersonationRoleRequest_OrganizationId, &sDeleteImpersonationRoleRequest_ImpersonationRoleId}}
-var mDeleteMailboxPermissionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMailboxPermissionsRequest_OrganizationId, &sDeleteMailboxPermissionsRequest_EntityId, &sDeleteMailboxPermissionsRequest_GranteeId}}
-var mDeleteMobileDeviceAccessOverrideRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMobileDeviceAccessOverrideRequest_OrganizationId, &sDeleteMobileDeviceAccessOverrideRequest_UserId, &sDeleteMobileDeviceAccessOverrideRequest_DeviceId}}
-var mDeleteMobileDeviceAccessRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMobileDeviceAccessRuleRequest_OrganizationId, &sDeleteMobileDeviceAccessRuleRequest_MobileDeviceAccessRuleId}}
-var mDeleteOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteOrganizationRequest_ClientToken, &sDeleteOrganizationRequest_OrganizationId, &sDeleteOrganizationRequest_DeleteDirectory, &sDeleteOrganizationRequest_ForceDelete, &sDeleteOrganizationRequest_DeleteIdentityCenterApplication}}
-var mDeleteOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteOrganizationResponse_OrganizationId, &sDeleteOrganizationResponse_State}}
-var mDeletePersonalAccessTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePersonalAccessTokenRequest_OrganizationId, &sDeletePersonalAccessTokenRequest_PersonalAccessTokenId}}
-var mDeleteResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourceRequest_OrganizationId, &sDeleteResourceRequest_ResourceId}}
-var mDeleteRetentionPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRetentionPolicyRequest_OrganizationId, &sDeleteRetentionPolicyRequest_Id}}
-var mDeleteUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteUserRequest_OrganizationId, &sDeleteUserRequest_UserId}}
-var mDeregisterFromWorkMailRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterFromWorkMailRequest_OrganizationId, &sDeregisterFromWorkMailRequest_EntityId}}
-var mDeregisterMailDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterMailDomainRequest_OrganizationId, &sDeregisterMailDomainRequest_DomainName}}
-var mDescribeEmailMonitoringConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEmailMonitoringConfigurationRequest_OrganizationId}}
-var mDescribeEmailMonitoringConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEmailMonitoringConfigurationResponse_RoleArn, &sDescribeEmailMonitoringConfigurationResponse_LogGroupArn}}
-var mDescribeEntityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEntityRequest_OrganizationId, &sDescribeEntityRequest_Email}}
-var mDescribeEntityResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEntityResponse_EntityId, &sDescribeEntityResponse_Name, &sDescribeEntityResponse_Type}}
-var mDescribeGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeGroupRequest_OrganizationId, &sDescribeGroupRequest_GroupId}}
-var mDescribeGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeGroupResponse_GroupId, &sDescribeGroupResponse_Name, &sDescribeGroupResponse_Email, &sDescribeGroupResponse_State, &sDescribeGroupResponse_EnabledDate, &sDescribeGroupResponse_DisabledDate, &sDescribeGroupResponse_HiddenFromGlobalAddressList}}
-var mDescribeIdentityProviderConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeIdentityProviderConfigurationRequest_OrganizationId}}
-var mDescribeIdentityProviderConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeIdentityProviderConfigurationResponse_AuthenticationMode, &sDescribeIdentityProviderConfigurationResponse_IdentityCenterConfiguration, &sDescribeIdentityProviderConfigurationResponse_PersonalAccessTokenConfiguration}}
-var mDescribeInboundDmarcSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeInboundDmarcSettingsRequest_OrganizationId}}
-var mDescribeInboundDmarcSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeInboundDmarcSettingsResponse_Enforced}}
-var mDescribeMailboxExportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeMailboxExportJobRequest_JobId, &sDescribeMailboxExportJobRequest_OrganizationId}}
-var mDescribeMailboxExportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeMailboxExportJobResponse_EntityId, &sDescribeMailboxExportJobResponse_Description, &sDescribeMailboxExportJobResponse_RoleArn, &sDescribeMailboxExportJobResponse_KmsKeyArn, &sDescribeMailboxExportJobResponse_S3BucketName, &sDescribeMailboxExportJobResponse_S3Prefix, &sDescribeMailboxExportJobResponse_S3Path, &sDescribeMailboxExportJobResponse_EstimatedProgress, &sDescribeMailboxExportJobResponse_State, &sDescribeMailboxExportJobResponse_ErrorInfo, &sDescribeMailboxExportJobResponse_StartTime, &sDescribeMailboxExportJobResponse_EndTime}, Hash: &hDescribeMailboxExportJobResponse}
-var mDescribeOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeOrganizationRequest_OrganizationId}}
-var mDescribeOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeOrganizationResponse_OrganizationId, &sDescribeOrganizationResponse_Alias, &sDescribeOrganizationResponse_State, &sDescribeOrganizationResponse_DirectoryId, &sDescribeOrganizationResponse_DirectoryType, &sDescribeOrganizationResponse_DefaultMailDomain, &sDescribeOrganizationResponse_CompletedDate, &sDescribeOrganizationResponse_ErrorMessage, &sDescribeOrganizationResponse_ARN, &sDescribeOrganizationResponse_MigrationAdmin, &sDescribeOrganizationResponse_InteroperabilityEnabled}, Hash: &hDescribeOrganizationResponse}
-var mDescribeResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeResourceRequest_OrganizationId, &sDescribeResourceRequest_ResourceId}}
-var mDescribeResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeResourceResponse_ResourceId, &sDescribeResourceResponse_Email, &sDescribeResourceResponse_Name, &sDescribeResourceResponse_Type, &sDescribeResourceResponse_BookingOptions, &sDescribeResourceResponse_State, &sDescribeResourceResponse_EnabledDate, &sDescribeResourceResponse_DisabledDate, &sDescribeResourceResponse_Description, &sDescribeResourceResponse_HiddenFromGlobalAddressList}, Hash: &hDescribeResourceResponse}
-var mDescribeUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeUserRequest_OrganizationId, &sDescribeUserRequest_UserId}}
-var mDescribeUserResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeUserResponse_UserId, &sDescribeUserResponse_Name, &sDescribeUserResponse_Email, &sDescribeUserResponse_DisplayName, &sDescribeUserResponse_State, &sDescribeUserResponse_UserRole, &sDescribeUserResponse_EnabledDate, &sDescribeUserResponse_DisabledDate, &sDescribeUserResponse_MailboxProvisionedDate, &sDescribeUserResponse_MailboxDeprovisionedDate, &sDescribeUserResponse_FirstName, &sDescribeUserResponse_LastName, &sDescribeUserResponse_HiddenFromGlobalAddressList, &sDescribeUserResponse_Initials, &sDescribeUserResponse_Telephone, &sDescribeUserResponse_Street, &sDescribeUserResponse_JobTitle, &sDescribeUserResponse_City, &sDescribeUserResponse_Company, &sDescribeUserResponse_ZipCode, &sDescribeUserResponse_Department, &sDescribeUserResponse_Country, &sDescribeUserResponse_Office, &sDescribeUserResponse_IdentityProviderUserId, &sDescribeUserResponse_IdentityProviderIdentityStoreId}, Hash: &hDescribeUserResponse}
-var mDisassociateDelegateFromResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateDelegateFromResourceRequest_OrganizationId, &sDisassociateDelegateFromResourceRequest_ResourceId, &sDisassociateDelegateFromResourceRequest_EntityId}}
-var mDisassociateMemberFromGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateMemberFromGroupRequest_OrganizationId, &sDisassociateMemberFromGroupRequest_GroupId, &sDisassociateMemberFromGroupRequest_MemberId}}
-var mGetAccessControlEffectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccessControlEffectRequest_OrganizationId, &sGetAccessControlEffectRequest_IpAddress, &sGetAccessControlEffectRequest_Action, &sGetAccessControlEffectRequest_UserId, &sGetAccessControlEffectRequest_ImpersonationRoleId}}
-var mGetAccessControlEffectResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccessControlEffectResponse_Effect, &sGetAccessControlEffectResponse_MatchedRules}}
-var mGetDefaultRetentionPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDefaultRetentionPolicyRequest_OrganizationId}}
-var mGetDefaultRetentionPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDefaultRetentionPolicyResponse_Id, &sGetDefaultRetentionPolicyResponse_Name, &sGetDefaultRetentionPolicyResponse_Description, &sGetDefaultRetentionPolicyResponse_FolderConfigurations}}
-var mGetImpersonationRoleEffectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImpersonationRoleEffectRequest_OrganizationId, &sGetImpersonationRoleEffectRequest_ImpersonationRoleId, &sGetImpersonationRoleEffectRequest_TargetUser}}
-var mGetImpersonationRoleEffectResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImpersonationRoleEffectResponse_Type, &sGetImpersonationRoleEffectResponse_Effect, &sGetImpersonationRoleEffectResponse_MatchedRules}}
-var mGetImpersonationRoleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImpersonationRoleRequest_OrganizationId, &sGetImpersonationRoleRequest_ImpersonationRoleId}}
-var mGetImpersonationRoleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImpersonationRoleResponse_ImpersonationRoleId, &sGetImpersonationRoleResponse_Name, &sGetImpersonationRoleResponse_Type, &sGetImpersonationRoleResponse_Description, &sGetImpersonationRoleResponse_Rules, &sGetImpersonationRoleResponse_DateCreated, &sGetImpersonationRoleResponse_DateModified}}
-var mGetMailboxDetailsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMailboxDetailsRequest_OrganizationId, &sGetMailboxDetailsRequest_UserId}}
-var mGetMailboxDetailsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMailboxDetailsResponse_MailboxQuota, &sGetMailboxDetailsResponse_MailboxSize}}
-var mGetMailDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMailDomainRequest_OrganizationId, &sGetMailDomainRequest_DomainName}}
-var mGetMailDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMailDomainResponse_Records, &sGetMailDomainResponse_IsTestDomain, &sGetMailDomainResponse_IsDefault, &sGetMailDomainResponse_OwnershipVerificationStatus, &sGetMailDomainResponse_DkimVerificationStatus}}
-var mGetMobileDeviceAccessEffectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMobileDeviceAccessEffectRequest_OrganizationId, &sGetMobileDeviceAccessEffectRequest_DeviceType, &sGetMobileDeviceAccessEffectRequest_DeviceModel, &sGetMobileDeviceAccessEffectRequest_DeviceOperatingSystem, &sGetMobileDeviceAccessEffectRequest_DeviceUserAgent}}
-var mGetMobileDeviceAccessEffectResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMobileDeviceAccessEffectResponse_Effect, &sGetMobileDeviceAccessEffectResponse_MatchedRules}}
-var mGetMobileDeviceAccessOverrideRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMobileDeviceAccessOverrideRequest_OrganizationId, &sGetMobileDeviceAccessOverrideRequest_UserId, &sGetMobileDeviceAccessOverrideRequest_DeviceId}}
-var mGetMobileDeviceAccessOverrideResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMobileDeviceAccessOverrideResponse_UserId, &sGetMobileDeviceAccessOverrideResponse_DeviceId, &sGetMobileDeviceAccessOverrideResponse_Effect, &sGetMobileDeviceAccessOverrideResponse_Description, &sGetMobileDeviceAccessOverrideResponse_DateCreated, &sGetMobileDeviceAccessOverrideResponse_DateModified}}
-var mGetPersonalAccessTokenMetadataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPersonalAccessTokenMetadataRequest_OrganizationId, &sGetPersonalAccessTokenMetadataRequest_PersonalAccessTokenId}}
-var mGetPersonalAccessTokenMetadataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPersonalAccessTokenMetadataResponse_PersonalAccessTokenId, &sGetPersonalAccessTokenMetadataResponse_UserId, &sGetPersonalAccessTokenMetadataResponse_Name, &sGetPersonalAccessTokenMetadataResponse_DateCreated, &sGetPersonalAccessTokenMetadataResponse_DateLastUsed, &sGetPersonalAccessTokenMetadataResponse_ExpiresTime, &sGetPersonalAccessTokenMetadataResponse_Scopes}}
-var mListAccessControlRulesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccessControlRulesRequest_OrganizationId}}
-var mListAccessControlRulesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccessControlRulesResponse_Rules}}
-var mListAliasesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAliasesRequest_OrganizationId, &sListAliasesRequest_EntityId, &sListAliasesRequest_NextToken, &sListAliasesRequest_MaxResults}}
-var mListAliasesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAliasesResponse_Aliases, &sListAliasesResponse_NextToken}}
-var mListAvailabilityConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAvailabilityConfigurationsRequest_OrganizationId, &sListAvailabilityConfigurationsRequest_MaxResults, &sListAvailabilityConfigurationsRequest_NextToken}}
-var mListAvailabilityConfigurationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAvailabilityConfigurationsResponse_AvailabilityConfigurations, &sListAvailabilityConfigurationsResponse_NextToken}}
-var mListGroupMembersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListGroupMembersRequest_OrganizationId, &sListGroupMembersRequest_GroupId, &sListGroupMembersRequest_NextToken, &sListGroupMembersRequest_MaxResults}}
-var mListGroupMembersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListGroupMembersResponse_Members, &sListGroupMembersResponse_NextToken}}
-var mListGroupsForEntityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListGroupsForEntityRequest_OrganizationId, &sListGroupsForEntityRequest_EntityId, &sListGroupsForEntityRequest_Filters, &sListGroupsForEntityRequest_NextToken, &sListGroupsForEntityRequest_MaxResults}}
-var mListGroupsForEntityResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListGroupsForEntityResponse_Groups, &sListGroupsForEntityResponse_NextToken}}
-var mListGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListGroupsRequest_OrganizationId, &sListGroupsRequest_NextToken, &sListGroupsRequest_MaxResults, &sListGroupsRequest_Filters}}
-var mListGroupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListGroupsResponse_Groups, &sListGroupsResponse_NextToken}}
-var mListImpersonationRolesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListImpersonationRolesRequest_OrganizationId, &sListImpersonationRolesRequest_NextToken, &sListImpersonationRolesRequest_MaxResults}}
-var mListImpersonationRolesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListImpersonationRolesResponse_Roles, &sListImpersonationRolesResponse_NextToken}}
-var mListMailboxExportJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMailboxExportJobsRequest_OrganizationId, &sListMailboxExportJobsRequest_NextToken, &sListMailboxExportJobsRequest_MaxResults}}
-var mListMailboxExportJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMailboxExportJobsResponse_Jobs, &sListMailboxExportJobsResponse_NextToken}}
-var mListMailboxPermissionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMailboxPermissionsRequest_OrganizationId, &sListMailboxPermissionsRequest_EntityId, &sListMailboxPermissionsRequest_NextToken, &sListMailboxPermissionsRequest_MaxResults}}
-var mListMailboxPermissionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMailboxPermissionsResponse_Permissions, &sListMailboxPermissionsResponse_NextToken}}
-var mListMailDomainsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMailDomainsRequest_OrganizationId, &sListMailDomainsRequest_MaxResults, &sListMailDomainsRequest_NextToken}}
-var mListMailDomainsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMailDomainsResponse_MailDomains, &sListMailDomainsResponse_NextToken}}
-var mListMobileDeviceAccessOverridesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMobileDeviceAccessOverridesRequest_OrganizationId, &sListMobileDeviceAccessOverridesRequest_UserId, &sListMobileDeviceAccessOverridesRequest_DeviceId, &sListMobileDeviceAccessOverridesRequest_NextToken, &sListMobileDeviceAccessOverridesRequest_MaxResults}}
-var mListMobileDeviceAccessOverridesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMobileDeviceAccessOverridesResponse_Overrides, &sListMobileDeviceAccessOverridesResponse_NextToken}}
-var mListMobileDeviceAccessRulesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMobileDeviceAccessRulesRequest_OrganizationId}}
-var mListMobileDeviceAccessRulesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMobileDeviceAccessRulesResponse_Rules}}
-var mListOrganizationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOrganizationsRequest_NextToken, &sListOrganizationsRequest_MaxResults}}
-var mListOrganizationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOrganizationsResponse_OrganizationSummaries, &sListOrganizationsResponse_NextToken}}
-var mListPersonalAccessTokensRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPersonalAccessTokensRequest_OrganizationId, &sListPersonalAccessTokensRequest_UserId, &sListPersonalAccessTokensRequest_NextToken, &sListPersonalAccessTokensRequest_MaxResults}}
-var mListPersonalAccessTokensResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPersonalAccessTokensResponse_NextToken, &sListPersonalAccessTokensResponse_PersonalAccessTokenSummaries}}
-var mListResourceDelegatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourceDelegatesRequest_OrganizationId, &sListResourceDelegatesRequest_ResourceId, &sListResourceDelegatesRequest_NextToken, &sListResourceDelegatesRequest_MaxResults}}
-var mListResourceDelegatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourceDelegatesResponse_Delegates, &sListResourceDelegatesResponse_NextToken}}
-var mListResourcesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourcesRequest_OrganizationId, &sListResourcesRequest_NextToken, &sListResourcesRequest_MaxResults, &sListResourcesRequest_Filters}}
-var mListResourcesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourcesResponse_Resources, &sListResourcesResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceARN}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mListUsersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListUsersRequest_OrganizationId, &sListUsersRequest_NextToken, &sListUsersRequest_MaxResults, &sListUsersRequest_Filters}}
-var mListUsersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListUsersResponse_Users, &sListUsersResponse_NextToken}}
-var mPutAccessControlRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAccessControlRuleRequest_Name, &sPutAccessControlRuleRequest_Effect, &sPutAccessControlRuleRequest_Description, &sPutAccessControlRuleRequest_IpRanges, &sPutAccessControlRuleRequest_NotIpRanges, &sPutAccessControlRuleRequest_Actions, &sPutAccessControlRuleRequest_NotActions, &sPutAccessControlRuleRequest_UserIds, &sPutAccessControlRuleRequest_NotUserIds, &sPutAccessControlRuleRequest_OrganizationId, &sPutAccessControlRuleRequest_ImpersonationRoleIds, &sPutAccessControlRuleRequest_NotImpersonationRoleIds}, Hash: &hPutAccessControlRuleRequest}
-var mPutEmailMonitoringConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutEmailMonitoringConfigurationRequest_OrganizationId, &sPutEmailMonitoringConfigurationRequest_RoleArn, &sPutEmailMonitoringConfigurationRequest_LogGroupArn}}
-var mPutIdentityProviderConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutIdentityProviderConfigurationRequest_OrganizationId, &sPutIdentityProviderConfigurationRequest_AuthenticationMode, &sPutIdentityProviderConfigurationRequest_IdentityCenterConfiguration, &sPutIdentityProviderConfigurationRequest_PersonalAccessTokenConfiguration}}
-var mPutInboundDmarcSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutInboundDmarcSettingsRequest_OrganizationId, &sPutInboundDmarcSettingsRequest_Enforced}}
-var mPutMailboxPermissionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutMailboxPermissionsRequest_OrganizationId, &sPutMailboxPermissionsRequest_EntityId, &sPutMailboxPermissionsRequest_GranteeId, &sPutMailboxPermissionsRequest_PermissionValues}}
-var mPutMobileDeviceAccessOverrideRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutMobileDeviceAccessOverrideRequest_OrganizationId, &sPutMobileDeviceAccessOverrideRequest_UserId, &sPutMobileDeviceAccessOverrideRequest_DeviceId, &sPutMobileDeviceAccessOverrideRequest_Effect, &sPutMobileDeviceAccessOverrideRequest_Description}}
-var mPutRetentionPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRetentionPolicyRequest_OrganizationId, &sPutRetentionPolicyRequest_Id, &sPutRetentionPolicyRequest_Name, &sPutRetentionPolicyRequest_Description, &sPutRetentionPolicyRequest_FolderConfigurations}}
-var mRegisterMailDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterMailDomainRequest_ClientToken, &sRegisterMailDomainRequest_OrganizationId, &sRegisterMailDomainRequest_DomainName}}
-var mRegisterToWorkMailRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterToWorkMailRequest_OrganizationId, &sRegisterToWorkMailRequest_EntityId, &sRegisterToWorkMailRequest_Email}}
-var mResetPasswordRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResetPasswordRequest_OrganizationId, &sResetPasswordRequest_UserId, &sResetPasswordRequest_Password}}
-var mStartMailboxExportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartMailboxExportJobRequest_ClientToken, &sStartMailboxExportJobRequest_OrganizationId, &sStartMailboxExportJobRequest_EntityId, &sStartMailboxExportJobRequest_Description, &sStartMailboxExportJobRequest_RoleArn, &sStartMailboxExportJobRequest_KmsKeyArn, &sStartMailboxExportJobRequest_S3BucketName, &sStartMailboxExportJobRequest_S3Prefix}}
-var mStartMailboxExportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartMailboxExportJobResponse_JobId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceARN, &sTagResourceRequest_Tags}}
-var mTestAvailabilityConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTestAvailabilityConfigurationRequest_OrganizationId, &sTestAvailabilityConfigurationRequest_DomainName, &sTestAvailabilityConfigurationRequest_EwsProvider, &sTestAvailabilityConfigurationRequest_LambdaProvider}}
-var mTestAvailabilityConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTestAvailabilityConfigurationResponse_TestPassed, &sTestAvailabilityConfigurationResponse_FailureReason}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceARN, &sUntagResourceRequest_TagKeys}}
-var mUpdateAvailabilityConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAvailabilityConfigurationRequest_OrganizationId, &sUpdateAvailabilityConfigurationRequest_DomainName, &sUpdateAvailabilityConfigurationRequest_EwsProvider, &sUpdateAvailabilityConfigurationRequest_LambdaProvider}}
-var mUpdateDefaultMailDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDefaultMailDomainRequest_OrganizationId, &sUpdateDefaultMailDomainRequest_DomainName}}
-var mUpdateGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGroupRequest_OrganizationId, &sUpdateGroupRequest_GroupId, &sUpdateGroupRequest_HiddenFromGlobalAddressList}}
-var mUpdateImpersonationRoleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateImpersonationRoleRequest_OrganizationId, &sUpdateImpersonationRoleRequest_ImpersonationRoleId, &sUpdateImpersonationRoleRequest_Name, &sUpdateImpersonationRoleRequest_Type, &sUpdateImpersonationRoleRequest_Description, &sUpdateImpersonationRoleRequest_Rules}}
-var mUpdateMailboxQuotaRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMailboxQuotaRequest_OrganizationId, &sUpdateMailboxQuotaRequest_UserId, &sUpdateMailboxQuotaRequest_MailboxQuota}}
-var mUpdateMobileDeviceAccessRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMobileDeviceAccessRuleRequest_OrganizationId, &sUpdateMobileDeviceAccessRuleRequest_MobileDeviceAccessRuleId, &sUpdateMobileDeviceAccessRuleRequest_Name, &sUpdateMobileDeviceAccessRuleRequest_Description, &sUpdateMobileDeviceAccessRuleRequest_Effect, &sUpdateMobileDeviceAccessRuleRequest_DeviceTypes, &sUpdateMobileDeviceAccessRuleRequest_NotDeviceTypes, &sUpdateMobileDeviceAccessRuleRequest_DeviceModels, &sUpdateMobileDeviceAccessRuleRequest_NotDeviceModels, &sUpdateMobileDeviceAccessRuleRequest_DeviceOperatingSystems, &sUpdateMobileDeviceAccessRuleRequest_NotDeviceOperatingSystems, &sUpdateMobileDeviceAccessRuleRequest_DeviceUserAgents, &sUpdateMobileDeviceAccessRuleRequest_NotDeviceUserAgents}, Hash: &hUpdateMobileDeviceAccessRuleRequest}
-var mUpdatePrimaryEmailAddressRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePrimaryEmailAddressRequest_OrganizationId, &sUpdatePrimaryEmailAddressRequest_EntityId, &sUpdatePrimaryEmailAddressRequest_Email}}
-var mUpdateResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResourceRequest_OrganizationId, &sUpdateResourceRequest_ResourceId, &sUpdateResourceRequest_Name, &sUpdateResourceRequest_BookingOptions, &sUpdateResourceRequest_Description, &sUpdateResourceRequest_Type, &sUpdateResourceRequest_HiddenFromGlobalAddressList}}
-var mUpdateUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateUserRequest_OrganizationId, &sUpdateUserRequest_UserId, &sUpdateUserRequest_Role, &sUpdateUserRequest_DisplayName, &sUpdateUserRequest_FirstName, &sUpdateUserRequest_LastName, &sUpdateUserRequest_HiddenFromGlobalAddressList, &sUpdateUserRequest_Initials, &sUpdateUserRequest_Telephone, &sUpdateUserRequest_Street, &sUpdateUserRequest_JobTitle, &sUpdateUserRequest_City, &sUpdateUserRequest_Company, &sUpdateUserRequest_ZipCode, &sUpdateUserRequest_Department, &sUpdateUserRequest_Country, &sUpdateUserRequest_Office, &sUpdateUserRequest_IdentityProviderUserId}, Hash: &hUpdateUserRequest}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hAccessControlRule = smithy.MemberHash{Seed: 11, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eYTGW,
+	eomjH,
+	eYp8v,
+	eRFQd,
+	evstQ,
+	eoeB6,
+	ePU5s,
+	eQspD,
+	eieDX,
+	eF6M5,
+	emjQq,
+	euRAh,
+	easjA,
+	eh8Jo,
+	eqPmR,
+	e7OCy,
+	egN7f,
+	ebPfK,
+	eLSrM,
+	etzzu,
+	epQdP,
+	eo3qt,
+	eLKMF,
+	emsgA,
+	ezr5O,
+	efIEV,
+	eciy0,
+	eayzz,
+	eP3Ut,
+	eIQ9N,
+	ezktN,
+	eSRDC,
+	eWEyg,
+	eG3Qd,
+	eoKS3,
+	ed2MB,
+	evxxc,
+	eDkMg,
+	e0J5H,
+	ewxcZ,
+	eHlvL,
+	evqH9,
+	erHVk,
+	eM9TA,
+	eEmDn,
+	ehVoS,
+	eKyyH,
+	ehKPY,
+	evypd,
+	eM3Oa,
+	eFXs4,
+	e3tDn,
+	eNM4Z,
+	eYyt1,
+	eA1iQ,
+	eS8kT,
+	eVrh9,
+	elQhf,
+	ei448,
+	eLSbv,
+	eIfRO,
+	eOQej,
+	eOAEx,
+	ecJmY,
+	e8bY6,
+	eXFa3,
+	eCXbc,
+	eM9Sf,
+	eTUME,
+	e6yh0,
+	eaJBJ,
+	ew10S,
+	eo2oj,
+	eFCjx,
+	esbdn,
+	egMbc,
+	e0FKN,
+	esNUi,
+	exFNR,
+	eMhbP,
+	eTF9d,
+	eBXT8,
+	edZFM,
+	eDTKW,
+	eOkhh,
+	en7Qa,
+	eqLmh,
+	ec4iV,
+	eMzMV,
+	esGsG,
+	enJGP,
+	eI4rJ,
+	eLDjE,
+	eWXwV, en0qw, eP9ia, e162Z, eXNXl, eDvgL, etnCj, euAs7, eRNtj, eRxhw, eZoDX, e9o4g, elSUe, eeZoG,
+	ewiwS,
+	euftM,
+	euTBL, eSsxU, eBt84,
+	ehUFY,
+	e2dMk, eCp6d,
+	edk9c, eIKzq,
+	eKzWh, eSzml, eH6AS,
+	em9Ez, ehDMX,
+	ek2R3, e9OXP,
+	e5dau,
+	eICym,
+	eZ7NP, eDcZQ, eYu2J, egztO, eJi9o, eXJju, eSVRk,
+	e7Fz6, eXaqD,
+	evKPU, eLbZl, eKthE,
+	ekpcY, egL2k, eFdYo, enlYG,
+	eQ92R,
+	e3f4g,
+	eWlsi, e3rUN, e7xqv,
+	eaKgY,
+	ezueZ,
+	ePmwz,
+	ediDq, eswFX,
+	eCKEe,
+	eJKzC, eneCt,
+	eXXs2,
+	eeA9u, eJp7b,
+	egXiG,
+	eofq7, eSWh3,
+	ePvzt,
+	e3gFB, eO52P,
+	ejxLa, ehFt4,
+	eKmvW, e3HxG,
+	eaBsO, eEDMw, exgoY, e9KWs,
+	e28EP, e67AR,
+	eeZtO, ea203, eOGa5, eFRSh,
+	etoh9, e2VfB, eQSWS,
+	evlIr,
+	e4g3H, ekngV,
+	ejfig,
+	eFVkE, emZgt,
+	e1NMR, e91dN,
+	eplBA,
+	ekryu, eLrKY,
+	ehyL7, eUKDA, eQM2A, eeOVV,
+	eiL45, esbKj,
+	eKOhj, ekSIU, eq4R7, eh32E,
+	esbNl, ehB2R, e6Y8K, e9ijy,
+	efN4i,
+	eRxQy,
+	eDEHT, eCN8h, erMaT, emhT9,
+	e05oo, e1ggb,
+	eRg9V, ef9nZ, ejyDZ, etSWr, eXe9V, e89dS,
+	eNoon, eJWmN, emzLR, e03YW, epTkr, e870t, eOk7X,
+	elxpj, ePiCh, eiRMA,
+	eWMe5, eCzVW,
+	eqcZb,
+	eAnFy, eyUGr,
+	egJfa,
+	eD5x2,
+	eI5gS,
+	eHks5, e4utO, ey44T,
+	ehUJR, eDIpe, e6pcd,
+	e3CrZ,
+	ex7QR,
+	eNCHC,
+	eVJ6f,
+	et47G, e0vqb, egD0j,
+	e1FSJ, e75sS,
+	eP7Bw, e3ltL, eGdSG, ewqHy, e1Fjd, eGYEN,
+	ew70I,
+	eXK23,
+	ef3YW, ek62k,
+	eJjWA, e8BvQ,
+	eG40R,
+	ejM6J, eM6pJ, eMjsv,
+	eh8uN, ebDea, e4E2c, eYVgt, eDh21, eagHc, ez4Ay,
+	eKAwe,
+	eGUIS,
+	e8DXd, eM73X,
+	eFEQ4,
+	ewwbH,
+	ejuBD,
+	eYxdL, ewVWG,
+	e2MoK, eOC0Y,
+	eYGNY, elPnG,
+	e1y6V, ewcGP,
+	eo9yo,
+	elQxV,
+	eJZbX, eIaq1,
+	etxSg, e6tWs,
+	eNyb9,
+	eFToF,
+	edYu3, esP8H,
+	eeC8n, eSrIW,
+	eCa6B, exwfz, eEYHF, eulgg,
+	elVUc, eSUlb,
+	e7NDt, eXksw, eQq08, elcVi,
+	ehkG1, e6Uh4, emhTZ, ejDHg, eTeuc, ezIsr,
+	e99Z9,
+	e6ZCa,
+	ej1Bp, eAtRL, eFi6t, evWqD, e56pT, edO1M, eJqM1, er1kW, eZsD6, eSBdt,
+	enuip,
+	eTAG9, e1UuE, epbn1, eVDip, eNl6h,
+	emRrw,
+	eBQyd,
+	eFP5L, eFRx4,
+	eV464, euyMy,
+	eftlW, e8ozp,
+	eNNqL, egiMz,
+	elejS, ekT4u, eAdyb,
+	eXYwW,
+	eXYLH, e413L, eizJu, eOb5K, ev1Rt, eaWAo, erfa1,
+	ekozA, eR8xN,
+	euztJ, ewcSy, eareX,
+	elzD0, ejTb3, e6AYP,
+	e1mhn, eYCK9,
+	eQrlb, e57Gr, ey63B, eDR99, eoxxb, eEbfU, eIqp4,
+	eux9P, ehcOF,
+	eXKQQ, eZWxq, eVQqx, eePcW, eezEc, eQ0qK, epSMx, ebcj7, eRnfE, eLT3C, eNTqb, eeCQJ, eGKCL, eP23x, erkr7,
+	eswif,
+	eJjQB, eJdU9, e5EOs,
+	exOPS,
+	eqvjD,
+	ek2js, eEews,
+	eaYT3, ep5Co,
+	eB8ys,
+	eEW8R,
+	eLsDb,
+	exRdC,
+	eZl9Q, exR7t,
+	eh0F1, eIKnf,
+	eVijb, ew51M,
+	efE3P, egLCW, eDFnn, e2NLH, eI72t, epXdq,
+	ek0cx,
+	ePEzu,
+	eKCmR, ek5sz, eKJnM, eCvrz,
+	eCLtI, e2rHy,
+	ePCz4, e7Iba, exYx9, eIbCm,
+	eY8gR, eEI0X,
+	eepjj, eH5PW, ethyX,
+	eGBvw, exerm, eWAPO,
+	e8ren,
+	eZPdJ,
+	eByzb,
+	eE13Q,
+	eSL1d, eUXaK,
+	exDkn, etfva, eBJAg, eX7ND, epzsL, eBg20, ejpSQ, ewy4Z,
+	eVyj9, ehXNW,
+	eRw9t,
+	elwDb, eA5hp, eJoqV,
+	eOQGd, e2NIQ,
+	eUqyo, euRvq, ecCXA, eKhWT, eg1x5, eYXKq, eY0Vb, eUEru, eFLsj,
+	eQm2h, exRkA,
+	etFqn,
+	eeUog,
+	eSKtp,
+	evunP, eYgrR,
+	esDox, enxlv,
+	e7i0o, eE8QZ, eq84f,
+	eqdrh, e2clr, eLQ2w, eJd60,
+	eHswq,
+	eRsV6,
+	eoY9E,
+	eTKO7,
+	eNje1,
+	eLdlk,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eC6UM, eUSac,
+	enIVj,
+	eMPOC, e6tpU,
+	e1xfn, eeG7V,
+	e0vDA,
+	ev4Z4, e7eT7, e4kB0, efGB1, eMzWI, eMXYs, e3rWx, etXKK, evoiP, egpl5, ecIG4,
+	e3ZuU,
+	eVJUs, e71fc,
+	ec8tB,
+	emMrN, eeNMg, e04YU, eCHeN, eFBHB,
+	eTjwB, eeCTZ,
+	eBm8t,
+	eogvb,
+	efKti, e43m1, e8pmd, eevin,
+	eEjUo,
+	erPzV, e61OU, eXdKG, eaP0Y,
+	eMmqL,
+	e3wts, ecfOK, eDJwJ,
+	eCvN9, exTTm, eKLrG,
+	e5zlN, evFJc, exZ8T, eCC2Z,
+	epWxO,
+	egPqT, e6s7t, enHki, efM0R,
+	e6tjS,
+	e5pbB, eJbAn, esfKk, edbtG, er08U, efzgE,
+	eMlOR,
+	erbql, eSbMf, eNYsr, e0BGn,
+	eAymr, eXrYZ,
+	eqh9f, epxLx, eYbUB, erQAZ,
+	edcqr, eDEaq,
+	eU9C1, eXsKn, eaAM0, eAKQn, ebL0H, ex3oK, e1Vf9,
+	e0cdM, e6iSA,
+	e25PU, eh1qw, e7g11, e4cTd, eKi1U, ewk6D, e0MNq, eqd2g, eTzHU, eRoIz, ev3f0, eXvXv, en2LC, euiTd,
+	e0oxR, em7W6,
+	eUiQj, ePYpx, eJmF8, eRpYW, eRH5z, en6gL, eybWi,
+	eLMmA, ezslQ,
+	ezVgy, ej8Dv, eow1D, eNg0T, esy1y, e8zqi,
+	eMAP8, eaI81,
+	e76RU, eGeaD, eDvBV, eg5Kj, eS1WW, eWibF, eD5X6, ej4dV, e0oJo, eA51H,
+	exypG, e36it,
+	evOdI, eCEPZ, e17kV,
+	eo9Te,
+	efJne, eIJ1i, ecIUw, eSXFy,
+	eTWMt,
+	e6KgO, ew45F, eeCwy,
+	eWKAf,
+	e5Qtz, ezIuR,
+	eRSv7,
+	e2WgV, e2qs4, eNgPh,
+	ezyMM,
+	ezLYc, e1zeo,
+	eL7SC,
+	ezNVS, ef7ny,
+	exhp7,
+	eAfce, ePCLA, eEaKh,
+	eYm0N,
+	eG1Zs, eIfvB, eGlL3, eTZdp,
+	e44yZ,
+	e0XAY, emsHP, ef1sO, eBkMb,
+	emQqp,
+	eiHJh, emYyi, e2m0E,
+	eF0R0,
+	elFHH, eLTRo, eEDbg, ex5kF, egBw9, exjQY,
+	ehNWh, e4bkf, e4KY9,
+	eNHWe, ekdfT, eQ2V8,
+	evA0N,
+	eVLe6, evoMv, e6fwc,
+	e1nbD,
+	eCtHr, eoqs3, eQnQ0,
+	ewiBW,
+	eVr6d, eBH26, eoYvL,
+	eA8bG,
+	eQKRE, eXuij, eIr0V,
+	ejzLF,
+	eQuuP, e8EnP, eJjJM,
+	esHnc,
+	einKm, eDGKE,
+	ek8Ty, evUI5, e1rIg,
+	eEIer, edxLv, ekD8p,
+	eXzJ3, eF4AK, edoE9, eA3Qu,
+	eHQ9N, eKWLb, e9Aq6,
+	eHZQW, eDxpE, eYJA6, eOv2V, eUnVd, eLb0j, eV1AZ, eRkWb,
+	e3yMi, eK9T1,
+	edi6b, e8NCh, exF6y, eYPmy,
+	e8gVW, eTeS1,
+	eEY9R, eJwWB,
+	eN5JV, epBY5, evPxH,
+	elvFz, e1rZq, ei1Tx, e75rp, emkIK, ec4Dk, exTkN, eyWnz, e4Z8X, eTfVp, elYli, eFJbj, ed0Xa,
+	eotxi, eHoij,
+	ehZI7, e4drM, e7HWW, eBkwM, ekFq2, ePbj8, ehiL5, e1aBs, eRFFb, eOPBo, eJzS6, e25QF,
+	eA4lB, eeZpr, eRLFq,
+	ezOcq, edzbQ, ewuka, eUuSX, eS7dJ, ePd5q, eOWMR, ejx0w, ervG4, ezXvn, esmST,
+	efXMS, eSHbv, eLsv5,
+	eSh2r, eHFH8, ebqWG, exx1m, eZ75d, ejcVP, eCwhN, e2kpk, egaGA, eH0iI, exUII, eIkrg, e77x6, eenc7, etTlF, e7EJ0, eDbhN, eYCF1, ekchA, eYp1x, ebu4F, e6SXo, eB9Va, eBk0o, ecCC7, exmqC,
+	eSjc4, eDI5f, esavd, eI6G9,
+	eYPRc,
+	e8P8T, e8sby, e5jqE, eO7yX,
+	eSh5e,
+	epvQ8, eDCJ5, eI1H0, eCeir, eUwWe, e747Z,
+	e8Llj, efZoL, eUbCh,
+	eT33P, eSBLJ,
+	ehIKY, egmXW, ehnwt, eowiF, ei5yt,
+	e6xa0, eqPco, eRTNr, eAcWk,
+	eMXro, erGPG, eCGWv, eTVw2,
+	eK8s4, eDeuq, eTdNR,
+	eA5My, ejv5Y, eZ5Wv, eLNQH, ePeF2, eTFsH, eF88O, eMyeW,
+	eBOuC, eRY6l, ePuwE,
+	eY1GF, egZDG, eodav,
+	ew2PY, eeaXD, eXxPy,
+	ecy3X, ekvXj, ef5T3, eush1, e8SCO, erEHQ,
+	ecm6N, eql5O, e8f71, ek7J9, e83jr, evR21,
+	eTPKm, eVs07, eNcqV,
+	eVpkZ, eLgRD, estNX, efCox,
+	eEQjV, ednjL, eSwbw, eZE4Z, eP5qt, e5xbd, eoRdg,
+	eY35Z, eW4vR, eUrx8,
+	eVsmm, esuw3, e5xtY, eOty1, exzwm, enPkm, eTZxT, ewmHg,
+	evBkL, eOUTC,
+	e1UKC, eH8LJ,
+	eCC8E, eXClS, ebjEl, eJ0if, eXnqL,
+	ePOHz, eElri, eJTaj,
+	ejhuD, eLajd, e0L8M, elhUg,
+	e2jvb, e3xD0, e0qBy,
+	ewiXI, eHzcL, e75Z3, evPxN, eaxkg,
+	eXXF1, e6giH, e3Psx,
+	e6c6p, eskwu, eKe2x, eQ9og, eYo8t, es0cP,
+	eizRv, eOrEb, eLpqo,
+	elRfA, eVPXC, e7lZ6, eOPuV, eqPpa,
+	eER2J, etXVM, enPxO,
+	eV21U, eBxrA, erPzH, eTim0,
+	etxmj, eGm6d, e3H6X,
+	eLJmg, e1ISx, enNPI, epUaf,
+	eOiSN, eZZbs, eZrXL,
+	ecMEs, edoZH, epuUO, ez3co, eQM3C,
+	eaNUz, emRdG, e1Wti,
+	ee7M3, eSSHj, e51Ki, erlaL,
+	epxui, ekCVq, eSX98,
+	eEBaU, eYmvZ, eYkt4, evDXS, eKAgJ, etlg6,
+	etAP7, eyf47, e0SAJ,
+	ejskb, eZyHz,
+	ehnmw, eIo0V,
+	eWp5e, emg5U, e3Qv1,
+	e7IRE, ey7ze, ewsmq,
+	elv7J, eP5eY, ewVZO, eJjhc, eaWPx,
+	eTyMm, eYvex, ekSDL,
+	eoukf, e547x, ebM8k, e4sbe, eSYg5,
+	ezK8p, eFH6M, e2F7X,
+	e6LoQ, eqJix, em2eP, eTfKm, eZuO6,
+	eAxBx, eVsyD, eSh6Y,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	eSB9s, ePAq3, eajtk, eCXLK, etqoS,
+	e8GFG, eXsaM, ef8JU,
+	eT2Tj, eLuyr, e2fTT, ecY9d, eTYP7, eRunN, elbbM, ezmL1, eZTM8, e4V2C, e5gK4, ejAtd, edJoe,
+	eOYgI,
+	eoS87, ejHrZ, eK1EO, ejoln,
+	eUa5V,
+	e9Wop, ejDXM, ezkPE, ex6QB, edZSQ,
+	ebFx0,
+	eh7IM, eTGGx, eYWF0,
+	ekUEp,
+	e1mCK, eeOZ4, eVr6c, eCRWi, euTqI,
+	egTwT,
+	eS7xs, eyIJE, e5Ala, epyfG, e75gO, eMEOW,
+	ejSQ7,
+	exiQJ, ejKNi, eCv2P, ewj7r, exgWg, e7EKE,
+	eZ3Rg,
+	eCmjP, eQP8i, enMzy, eIHaY,
+	eRw6i,
+	eR5wC, eWfoF, efyA6, eHpG9,
+	erlUI,
+	excuh, eE4rZ, etjXr, euG04,
+	eCPq3,
+	eEzXK, eRR3Q, e4viP, eeTcz, erHgV, eychl, ea4HN, eetnG, ewnSM,
+	eybLh, erqEx,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eInhh, ev0Q0, envLk, ej8IR, e4inR,
+	eLi3a, eBx3p, eYlPy,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	eeB7h, ep2Af, e7q3W, eKxLr, ezZbe,
+	eGvHW,
+	ezx7t, e7riW, eLKwv,
+	ePLbr,
+	epjV1, ehxyB, ehaY1, e7owi,
+	egBYo,
+	e4QHM, eFR75, eFHlG, eKStK, egP8n, exvG2, eqywJ,
+	eIl7c,
+	ecbo4, eGGYt, evSq2, ego6q,
+	eQPZb,
+	eQGWo, eUN4r, ewDtT, eugiH, eM3A7, eJf3B, e2ZCe, e3BVp, eKtyz, eCluA, essl7, eFvwg, eWlA3, edu3W,
+	e4b27,
+	edhvs, e9tL3, esWmD, eQDDT,
+	estvY,
+	eo1Bx, ehROm, eptcQ, eZkRV, e7nS5, ep85R, eQiDT, efLqv,
+	e25jW,
+	e5WOX, eXKtv, e2qfY, emTug, eTDIE, eepnA, eeSuT, ejj2u, eAXH6, eQD6W, eoDkC, edvAM, ewleT, etKB0, eNsl1, eT5RX, eeWFb, e4z95, eIdeJ,
+	efKX3 smithy.SchemaExtensions
+
+var iYTGW = n("AssociateDelegateToResource")
+var iomjH = n("AssociateMemberToGroup")
+var iYp8v = n("AssumeImpersonationRole")
+var iRFQd = n("CancelMailboxExportJob")
+var ivstQ = n("CreateAlias")
+var ioeB6 = n("CreateAvailabilityConfiguration")
+var iPU5s = n("CreateGroup")
+var iQspD = n("CreateIdentityCenterApplication")
+var iieDX = n("CreateImpersonationRole")
+var iF6M5 = n("CreateMobileDeviceAccessRule")
+var imjQq = n("CreateOrganization")
+var iuRAh = n("CreateResource")
+var iasjA = n("CreateUser")
+var ih8Jo = n("DeleteAccessControlRule")
+var iqPmR = n("DeleteAlias")
+var i7OCy = n("DeleteAvailabilityConfiguration")
+var igN7f = n("DeleteEmailMonitoringConfiguration")
+var ibPfK = n("DeleteGroup")
+var iLSrM = n("DeleteIdentityCenterApplication")
+var itzzu = n("DeleteIdentityProviderConfiguration")
+var ipQdP = n("DeleteImpersonationRole")
+var io3qt = n("DeleteMailboxPermissions")
+var iLKMF = n("DeleteMobileDeviceAccessOverride")
+var imsgA = n("DeleteMobileDeviceAccessRule")
+var izr5O = n("DeleteOrganization")
+var ifIEV = n("DeletePersonalAccessToken")
+var iciy0 = n("DeleteResource")
+var iayzz = n("DeleteRetentionPolicy")
+var iP3Ut = n("DeleteUser")
+var iIQ9N = n("DeregisterFromWorkMail")
+var izktN = n("DeregisterMailDomain")
+var iSRDC = n("DescribeEmailMonitoringConfiguration")
+var iWEyg = n("DescribeEntity")
+var iG3Qd = n("DescribeGroup")
+var ioKS3 = n("DescribeIdentityProviderConfiguration")
+var id2MB = n("DescribeInboundDmarcSettings")
+var ivxxc = n("DescribeMailboxExportJob")
+var iDkMg = n("DescribeOrganization")
+var i0J5H = n("DescribeResource")
+var iwxcZ = n("DescribeUser")
+var iHlvL = n("DisassociateDelegateFromResource")
+var ivqH9 = n("DisassociateMemberFromGroup")
+var irHVk = n("GetAccessControlEffect")
+var iM9TA = n("GetDefaultRetentionPolicy")
+var iEmDn = n("GetImpersonationRole")
+var ihVoS = n("GetImpersonationRoleEffect")
+var iKyyH = n("GetMailboxDetails")
+var ihKPY = n("GetMailDomain")
+var ivypd = n("GetMobileDeviceAccessEffect")
+var iM3Oa = n("GetMobileDeviceAccessOverride")
+var iFXs4 = n("GetPersonalAccessTokenMetadata")
+var i3tDn = n("ListAccessControlRules")
+var iNM4Z = n("ListAliases")
+var iYyt1 = n("ListAvailabilityConfigurations")
+var iA1iQ = n("ListGroupMembers")
+var iS8kT = n("ListGroups")
+var iVrh9 = n("ListGroupsForEntity")
+var ilQhf = n("ListImpersonationRoles")
+var ii448 = n("ListMailboxExportJobs")
+var iLSbv = n("ListMailboxPermissions")
+var iIfRO = n("ListMailDomains")
+var iOQej = n("ListMobileDeviceAccessOverrides")
+var iOAEx = n("ListMobileDeviceAccessRules")
+var icJmY = n("ListOrganizations")
+var i8bY6 = n("ListPersonalAccessTokens")
+var iXFa3 = n("ListResourceDelegates")
+var iCXbc = n("ListResources")
+var iM9Sf = n("ListTagsForResource")
+var iTUME = n("ListUsers")
+var i6yh0 = n("PutAccessControlRule")
+var iaJBJ = n("PutEmailMonitoringConfiguration")
+var iw10S = n("PutIdentityProviderConfiguration")
+var io2oj = n("PutInboundDmarcSettings")
+var iFCjx = n("PutMailboxPermissions")
+var isbdn = n("PutMobileDeviceAccessOverride")
+var igMbc = n("PutRetentionPolicy")
+var i0FKN = n("RegisterMailDomain")
+var isNUi = n("RegisterToWorkMail")
+var ixFNR = n("ResetPassword")
+var iMhbP = n("StartMailboxExportJob")
+var iTF9d = n("TagResource")
+var iBXT8 = n("TestAvailabilityConfiguration")
+var idZFM = n("UntagResource")
+var iDTKW = n("UpdateAvailabilityConfiguration")
+var iOkhh = n("UpdateDefaultMailDomain")
+var in7Qa = n("UpdateGroup")
+var iqLmh = n("UpdateImpersonationRole")
+var ic4iV = n("UpdateMailboxQuota")
+var iMzMV = n("UpdateMobileDeviceAccessRule")
+var isGsG = n("UpdatePrimaryEmailAddress")
+var inJGP = n("UpdateResource")
+var iI4rJ = n("UpdateUser")
+var iLDjE = n("WorkMailService")
+var iWXwV = n("AccessControlRule")
+var iwiwS = n("AccessControlRuleAction")
+var iuftM = n("AccessControlRuleDescription")
+var iuTBL = n("AccessControlRuleEffect")
+var ihUFY = n("AccessControlRuleName")
+var i2dMk = n("AccessControlRuleNameList")
+var idk9c = n("AccessControlRulesList")
+var iKzWh = n("AccessEffect")
+var im9Ez = n("ActionsList")
+var ik2R3 = n("Aliases")
+var i5dau = n("AmazonResourceName")
+var iICym = n("ApplicationArn")
+var iZ7NP = n("AvailabilityConfiguration")
+var i7Fz6 = n("AvailabilityConfigurationList")
+var ivKPU = n("AvailabilityProviderType")
+var ikpcY = n("BookingOptions")
+var iQ92R = n("Boolean")
+var i3f4g = n("BooleanObject")
+var iWlsi = n("Delegate")
+var iaKgY = n("Description")
+var izueZ = n("DeviceId")
+var iPmwz = n("DeviceModel")
+var idiDq = n("DeviceModelList")
+var iCKEe = n("DeviceOperatingSystem")
+var iJKzC = n("DeviceOperatingSystemList")
+var iXXs2 = n("DeviceType")
+var ieA9u = n("DeviceTypeList")
+var igXiG = n("DeviceUserAgent")
+var iofq7 = n("DeviceUserAgentList")
+var iPvzt = n("DirectoryId")
+var i3gFB = n("DirectoryInUseException")
+var ijxLa = n("DirectoryServiceAuthenticationFailedException")
+var iKmvW = n("DirectoryUnavailableException")
+var iaBsO = n("DnsRecord")
+var i28EP = n("DnsRecords")
+var ieZtO = n("DnsRecordVerificationStatus")
+var itoh9 = n("Domain")
+var ivlIr = n("DomainName")
+var i4g3H = n("Domains")
+var ijfig = n("EmailAddress")
+var iFVkE = n("EmailAddressInUseException")
+var i1NMR = n("EntityAlreadyRegisteredException")
+var iplBA = n("EntityIdentifier")
+var ikryu = n("EntityNotFoundException")
+var ihyL7 = n("EntityState")
+var iiL45 = n("EntityStateException")
+var iKOhj = n("EntityType")
+var isbNl = n("EwsAvailabilityProvider")
+var ifN4i = n("ExpiresIn")
+var iRxQy = n("ExternalUserName")
+var iDEHT = n("FolderConfiguration")
+var i05oo = n("FolderConfigurations")
+var iRg9V = n("FolderName")
+var iNoon = n("Group")
+var ilxpj = n("GroupIdentifier")
+var iWMe5 = n("GroupIdentifiers")
+var iqcZb = n("GroupName")
+var iAnFy = n("Groups")
+var igJfa = n("HostedZoneId")
+var iD5x2 = n("IdempotencyClientToken")
+var iI5gS = n("IdentityCenterApplicationName")
+var iHks5 = n("IdentityCenterConfiguration")
+var ihUJR = n("IdentityProviderAuthenticationMode")
+var i3CrZ = n("IdentityProviderIdentityStoreId")
+var ix7QR = n("IdentityProviderUserId")
+var iNCHC = n("IdentityProviderUserIdForUpdate")
+var iVJ6f = n("IdentityProviderUserIdPrefix")
+var it47G = n("ImpersonationMatchedRule")
+var i1FSJ = n("ImpersonationMatchedRuleList")
+var iP7Bw = n("ImpersonationRole")
+var iw70I = n("ImpersonationRoleDescription")
+var iXK23 = n("ImpersonationRoleId")
+var if3YW = n("ImpersonationRoleIdList")
+var iJjWA = n("ImpersonationRoleList")
+var iG40R = n("ImpersonationRoleName")
+var ijM6J = n("ImpersonationRoleType")
+var ih8uN = n("ImpersonationRule")
+var iKAwe = n("ImpersonationRuleDescription")
+var iGUIS = n("ImpersonationRuleId")
+var i8DXd = n("ImpersonationRuleList")
+var iFEQ4 = n("ImpersonationRuleName")
+var iwwbH = n("ImpersonationToken")
+var ijuBD = n("InstanceArn")
+var iYxdL = n("InvalidConfigurationException")
+var i2MoK = n("InvalidCustomSesConfigurationException")
+var iYGNY = n("InvalidParameterException")
+var i1y6V = n("InvalidPasswordException")
+var io9yo = n("IpAddress")
+var ilQxV = n("IpRange")
+var iJZbX = n("IpRangeList")
+var itxSg = n("Jobs")
+var iNyb9 = n("KmsKeyArn")
+var iFToF = n("LambdaArn")
+var idYu3 = n("LambdaAvailabilityProvider")
+var ieC8n = n("LimitExceededException")
+var iCa6B = n("ListGroupsFilters")
+var ilVUc = n("ListGroupsForEntityFilters")
+var i7NDt = n("ListResourcesFilters")
+var ihkG1 = n("ListUsersFilters")
+var i99Z9 = n("LogGroupArn")
+var i6ZCa = n("MailboxExportErrorInfo")
+var ij1Bp = n("MailboxExportJob")
+var inuip = n("MailboxExportJobId")
+var iTAG9 = n("MailboxExportJobState")
+var imRrw = n("MailboxQuota")
+var iBQyd = n("MailboxSize")
+var iFP5L = n("MailDomainInUseException")
+var iV464 = n("MailDomainNotFoundException")
+var iftlW = n("MailDomains")
+var iNNqL = n("MailDomainStateException")
+var ilejS = n("MailDomainSummary")
+var iXYwW = n("MaxResults")
+var iXYLH = n("Member")
+var ikozA = n("Members")
+var iuztJ = n("MemberType")
+var ilzD0 = n("MobileDeviceAccessMatchedRule")
+var i1mhn = n("MobileDeviceAccessMatchedRuleList")
+var iQrlb = n("MobileDeviceAccessOverride")
+var iux9P = n("MobileDeviceAccessOverridesList")
+var iXKQQ = n("MobileDeviceAccessRule")
+var iswif = n("MobileDeviceAccessRuleDescription")
+var iJjQB = n("MobileDeviceAccessRuleEffect")
+var ixOPS = n("MobileDeviceAccessRuleId")
+var iqvjD = n("MobileDeviceAccessRuleName")
+var ik2js = n("MobileDeviceAccessRulesList")
+var iaYT3 = n("NameAvailabilityException")
+var iB8ys = n("NewResourceDescription")
+var iEW8R = n("NextToken")
+var iLsDb = n("OrganizationId")
+var ixRdC = n("OrganizationName")
+var iZl9Q = n("OrganizationNotFoundException")
+var ih0F1 = n("OrganizationStateException")
+var iVijb = n("OrganizationSummaries")
+var ifE3P = n("OrganizationSummary")
+var ik0cx = n("Password")
+var iPEzu = n("Percentage")
+var iKCmR = n("Permission")
+var iCLtI = n("Permissions")
+var iPCz4 = n("PermissionType")
+var iY8gR = n("PermissionValues")
+var iepjj = n("PersonalAccessTokenConfiguration")
+var iGBvw = n("PersonalAccessTokenConfigurationStatus")
+var i8ren = n("PersonalAccessTokenId")
+var iZPdJ = n("PersonalAccessTokenLifetimeInDays")
+var iByzb = n("PersonalAccessTokenName")
+var iE13Q = n("PersonalAccessTokenScope")
+var iSL1d = n("PersonalAccessTokenScopeList")
+var ixDkn = n("PersonalAccessTokenSummary")
+var iVyj9 = n("PersonalAccessTokenSummaryList")
+var iRw9t = n("PolicyDescription")
+var ilwDb = n("RedactedEwsAvailabilityProvider")
+var iOQGd = n("ReservedNameException")
+var iUqyo = n("Resource")
+var iQm2h = n("ResourceDelegates")
+var itFqn = n("ResourceDescription")
+var ieUog = n("ResourceId")
+var iSKtp = n("ResourceName")
+var ivunP = n("ResourceNotFoundException")
+var isDox = n("Resources")
+var i7i0o = n("ResourceType")
+var iqdrh = n("RetentionAction")
+var iHswq = n("RetentionPeriod")
+var iRsV6 = n("RoleArn")
+var ioY9E = n("S3BucketName")
+var iTKO7 = n("S3ObjectKey")
+var iNje1 = n("ShortString")
+var iLdlk = n("String")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iC6UM = n("TargetUsers")
+var inIVj = n("Timestamp")
+var iMPOC = n("TooManyTagsException")
+var i1xfn = n("UnsupportedOperationException")
+var i0vDA = n("Url")
+var iv4Z4 = n("User")
+var i3ZuU = n("UserAttribute")
+var iVJUs = n("UserIdList")
+var ic8tB = n("UserName")
+var imMrN = n("UserRole")
+var iTjwB = n("Users")
+var iBm8t = n("WorkMailDomainName")
+var iogvb = n("WorkMailIdentifier")
+var ifKti = n("AssociateDelegateToResourceRequest")
+var iEjUo = n("AssociateDelegateToResourceResponse")
+var irPzV = n("AssociateMemberToGroupRequest")
+var iMmqL = n("AssociateMemberToGroupResponse")
+var i3wts = n("AssumeImpersonationRoleRequest")
+var iCvN9 = n("AssumeImpersonationRoleResponse")
+var i5zlN = n("CancelMailboxExportJobRequest")
+var ipWxO = n("CancelMailboxExportJobResponse")
+var igPqT = n("CreateAliasRequest")
+var i6tjS = n("CreateAliasResponse")
+var i5pbB = n("CreateAvailabilityConfigurationRequest")
+var iMlOR = n("CreateAvailabilityConfigurationResponse")
+var irbql = n("CreateGroupRequest")
+var iAymr = n("CreateGroupResponse")
+var iqh9f = n("CreateIdentityCenterApplicationRequest")
+var idcqr = n("CreateIdentityCenterApplicationResponse")
+var iU9C1 = n("CreateImpersonationRoleRequest")
+var i0cdM = n("CreateImpersonationRoleResponse")
+var i25PU = n("CreateMobileDeviceAccessRuleRequest")
+var i0oxR = n("CreateMobileDeviceAccessRuleResponse")
+var iUiQj = n("CreateOrganizationRequest")
+var iLMmA = n("CreateOrganizationResponse")
+var izVgy = n("CreateResourceRequest")
+var iMAP8 = n("CreateResourceResponse")
+var i76RU = n("CreateUserRequest")
+var ixypG = n("CreateUserResponse")
+var ivOdI = n("DeleteAccessControlRuleRequest")
+var io9Te = n("DeleteAccessControlRuleResponse")
+var ifJne = n("DeleteAliasRequest")
+var iTWMt = n("DeleteAliasResponse")
+var i6KgO = n("DeleteAvailabilityConfigurationRequest")
+var iWKAf = n("DeleteAvailabilityConfigurationResponse")
+var i5Qtz = n("DeleteEmailMonitoringConfigurationRequest")
+var iRSv7 = n("DeleteEmailMonitoringConfigurationResponse")
+var i2WgV = n("DeleteGroupRequest")
+var izyMM = n("DeleteGroupResponse")
+var izLYc = n("DeleteIdentityCenterApplicationRequest")
+var iL7SC = n("DeleteIdentityCenterApplicationResponse")
+var izNVS = n("DeleteIdentityProviderConfigurationRequest")
+var ixhp7 = n("DeleteIdentityProviderConfigurationResponse")
+var iAfce = n("DeleteImpersonationRoleRequest")
+var iYm0N = n("DeleteImpersonationRoleResponse")
+var iG1Zs = n("DeleteMailboxPermissionsRequest")
+var i44yZ = n("DeleteMailboxPermissionsResponse")
+var i0XAY = n("DeleteMobileDeviceAccessOverrideRequest")
+var imQqp = n("DeleteMobileDeviceAccessOverrideResponse")
+var iiHJh = n("DeleteMobileDeviceAccessRuleRequest")
+var iF0R0 = n("DeleteMobileDeviceAccessRuleResponse")
+var ilFHH = n("DeleteOrganizationRequest")
+var ihNWh = n("DeleteOrganizationResponse")
+var iNHWe = n("DeletePersonalAccessTokenRequest")
+var ivA0N = n("DeletePersonalAccessTokenResponse")
+var iVLe6 = n("DeleteResourceRequest")
+var i1nbD = n("DeleteResourceResponse")
+var iCtHr = n("DeleteRetentionPolicyRequest")
+var iwiBW = n("DeleteRetentionPolicyResponse")
+var iVr6d = n("DeleteUserRequest")
+var iA8bG = n("DeleteUserResponse")
+var iQKRE = n("DeregisterFromWorkMailRequest")
+var ijzLF = n("DeregisterFromWorkMailResponse")
+var iQuuP = n("DeregisterMailDomainRequest")
+var isHnc = n("DeregisterMailDomainResponse")
+var iinKm = n("DescribeEmailMonitoringConfigurationRequest")
+var ik8Ty = n("DescribeEmailMonitoringConfigurationResponse")
+var iEIer = n("DescribeEntityRequest")
+var iXzJ3 = n("DescribeEntityResponse")
+var iHQ9N = n("DescribeGroupRequest")
+var iHZQW = n("DescribeGroupResponse")
+var i3yMi = n("DescribeIdentityProviderConfigurationRequest")
+var idi6b = n("DescribeIdentityProviderConfigurationResponse")
+var i8gVW = n("DescribeInboundDmarcSettingsRequest")
+var iEY9R = n("DescribeInboundDmarcSettingsResponse")
+var iN5JV = n("DescribeMailboxExportJobRequest")
+var ilvFz = n("DescribeMailboxExportJobResponse")
+var iotxi = n("DescribeOrganizationRequest")
+var ihZI7 = n("DescribeOrganizationResponse")
+var iA4lB = n("DescribeResourceRequest")
+var izOcq = n("DescribeResourceResponse")
+var ifXMS = n("DescribeUserRequest")
+var iSh2r = n("DescribeUserResponse")
+var iSjc4 = n("DisassociateDelegateFromResourceRequest")
+var iYPRc = n("DisassociateDelegateFromResourceResponse")
+var i8P8T = n("DisassociateMemberFromGroupRequest")
+var iSh5e = n("DisassociateMemberFromGroupResponse")
+var ipvQ8 = n("GetAccessControlEffectRequest")
+var i8Llj = n("GetAccessControlEffectResponse")
+var iT33P = n("GetDefaultRetentionPolicyRequest")
+var ihIKY = n("GetDefaultRetentionPolicyResponse")
+var i6xa0 = n("GetImpersonationRoleEffectRequest")
+var iMXro = n("GetImpersonationRoleEffectResponse")
+var iK8s4 = n("GetImpersonationRoleRequest")
+var iA5My = n("GetImpersonationRoleResponse")
+var iBOuC = n("GetMailboxDetailsRequest")
+var iY1GF = n("GetMailboxDetailsResponse")
+var iw2PY = n("GetMailDomainRequest")
+var icy3X = n("GetMailDomainResponse")
+var icm6N = n("GetMobileDeviceAccessEffectRequest")
+var iTPKm = n("GetMobileDeviceAccessEffectResponse")
+var iVpkZ = n("GetMobileDeviceAccessOverrideRequest")
+var iEQjV = n("GetMobileDeviceAccessOverrideResponse")
+var iY35Z = n("GetPersonalAccessTokenMetadataRequest")
+var iVsmm = n("GetPersonalAccessTokenMetadataResponse")
+var ivBkL = n("ListAccessControlRulesRequest")
+var i1UKC = n("ListAccessControlRulesResponse")
+var iCC8E = n("ListAliasesRequest")
+var iPOHz = n("ListAliasesResponse")
+var ijhuD = n("ListAvailabilityConfigurationsRequest")
+var i2jvb = n("ListAvailabilityConfigurationsResponse")
+var iwiXI = n("ListGroupMembersRequest")
+var iXXF1 = n("ListGroupMembersResponse")
+var i6c6p = n("ListGroupsForEntityRequest")
+var iizRv = n("ListGroupsForEntityResponse")
+var ilRfA = n("ListGroupsRequest")
+var iER2J = n("ListGroupsResponse")
+var iV21U = n("ListImpersonationRolesRequest")
+var itxmj = n("ListImpersonationRolesResponse")
+var iLJmg = n("ListMailboxExportJobsRequest")
+var iOiSN = n("ListMailboxExportJobsResponse")
+var icMEs = n("ListMailboxPermissionsRequest")
+var iaNUz = n("ListMailboxPermissionsResponse")
+var ie7M3 = n("ListMailDomainsRequest")
+var ipxui = n("ListMailDomainsResponse")
+var iEBaU = n("ListMobileDeviceAccessOverridesRequest")
+var itAP7 = n("ListMobileDeviceAccessOverridesResponse")
+var ijskb = n("ListMobileDeviceAccessRulesRequest")
+var ihnmw = n("ListMobileDeviceAccessRulesResponse")
+var iWp5e = n("ListOrganizationsRequest")
+var i7IRE = n("ListOrganizationsResponse")
+var ilv7J = n("ListPersonalAccessTokensRequest")
+var iTyMm = n("ListPersonalAccessTokensResponse")
+var ioukf = n("ListResourceDelegatesRequest")
+var izK8p = n("ListResourceDelegatesResponse")
+var i6LoQ = n("ListResourcesRequest")
+var iAxBx = n("ListResourcesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iSB9s = n("ListUsersRequest")
+var i8GFG = n("ListUsersResponse")
+var iT2Tj = n("PutAccessControlRuleRequest")
+var iOYgI = n("PutAccessControlRuleResponse")
+var ioS87 = n("PutEmailMonitoringConfigurationRequest")
+var iUa5V = n("PutEmailMonitoringConfigurationResponse")
+var i9Wop = n("PutIdentityProviderConfigurationRequest")
+var ibFx0 = n("PutIdentityProviderConfigurationResponse")
+var ih7IM = n("PutInboundDmarcSettingsRequest")
+var ikUEp = n("PutInboundDmarcSettingsResponse")
+var i1mCK = n("PutMailboxPermissionsRequest")
+var igTwT = n("PutMailboxPermissionsResponse")
+var iS7xs = n("PutMobileDeviceAccessOverrideRequest")
+var ijSQ7 = n("PutMobileDeviceAccessOverrideResponse")
+var ixiQJ = n("PutRetentionPolicyRequest")
+var iZ3Rg = n("PutRetentionPolicyResponse")
+var iCmjP = n("RegisterMailDomainRequest")
+var iRw6i = n("RegisterMailDomainResponse")
+var iR5wC = n("RegisterToWorkMailRequest")
+var irlUI = n("RegisterToWorkMailResponse")
+var ixcuh = n("ResetPasswordRequest")
+var iCPq3 = n("ResetPasswordResponse")
+var iEzXK = n("StartMailboxExportJobRequest")
+var iybLh = n("StartMailboxExportJobResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iInhh = n("TestAvailabilityConfigurationRequest")
+var iLi3a = n("TestAvailabilityConfigurationResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ieB7h = n("UpdateAvailabilityConfigurationRequest")
+var iGvHW = n("UpdateAvailabilityConfigurationResponse")
+var izx7t = n("UpdateDefaultMailDomainRequest")
+var iPLbr = n("UpdateDefaultMailDomainResponse")
+var ipjV1 = n("UpdateGroupRequest")
+var igBYo = n("UpdateGroupResponse")
+var i4QHM = n("UpdateImpersonationRoleRequest")
+var iIl7c = n("UpdateImpersonationRoleResponse")
+var icbo4 = n("UpdateMailboxQuotaRequest")
+var iQPZb = n("UpdateMailboxQuotaResponse")
+var iQGWo = n("UpdateMobileDeviceAccessRuleRequest")
+var i4b27 = n("UpdateMobileDeviceAccessRuleResponse")
+var idhvs = n("UpdatePrimaryEmailAddressRequest")
+var istvY = n("UpdatePrimaryEmailAddressResponse")
+var io1Bx = n("UpdateResourceRequest")
+var i25jW = n("UpdateResourceResponse")
+var i5WOX = n("UpdateUserRequest")
+var ifKX3 = n("UpdateUserResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mWXwV = lh(&hWXwV, &sn0qw, &sP9ia, &s162Z, &sXNXl, &sDvgL, &stnCj, &suAs7, &sRNtj, &sRxhw, &sZoDX, &s9o4g, &slSUe, &seZoG)
+var muTBL = l(&sSsxU, &sBt84)
+var m2dMk = l(&sCp6d)
+var mdk9c = l(&sIKzq)
+var mKzWh = l(&sSzml, &sH6AS)
+var mm9Ez = l(&shDMX)
+var mk2R3 = l(&s9OXP)
+var mZ7NP = l(&sDcZQ, &sYu2J, &sgztO, &sJi9o, &sXJju, &sSVRk)
+var m7Fz6 = l(&sXaqD)
+var mvKPU = l(&sLbZl, &sKthE)
+var mkpcY = l(&sgL2k, &sFdYo, &snlYG)
+var mWlsi = l(&s3rUN, &s7xqv)
+var mdiDq = l(&sswFX)
+var mJKzC = l(&sneCt)
+var meA9u = l(&sJp7b)
+var mofq7 = l(&sSWh3)
+var m3gFB = l(&sO52P)
+var mjxLa = l(&shFt4)
+var mKmvW = l(&s3HxG)
+var maBsO = l(&sEDMw, &sxgoY, &s9KWs)
+var m28EP = l(&s67AR)
+var meZtO = l(&sa203, &sOGa5, &sFRSh)
+var mtoh9 = l(&s2VfB, &sQSWS)
+var m4g3H = l(&skngV)
+var mFVkE = l(&smZgt)
+var m1NMR = l(&s91dN)
+var mkryu = l(&sLrKY)
+var mhyL7 = l(&sUKDA, &sQM2A, &seOVV)
+var miL45 = l(&ssbKj)
+var mKOhj = l(&skSIU, &sq4R7, &sh32E)
+var msbNl = l(&shB2R, &s6Y8K, &s9ijy)
+var mDEHT = l(&sCN8h, &srMaT, &smhT9)
+var m05oo = l(&s1ggb)
+var mRg9V = l(&sf9nZ, &sjyDZ, &stSWr, &sXe9V, &s89dS)
+var mNoon = l(&sJWmN, &smzLR, &s03YW, &spTkr, &s870t, &sOk7X)
+var mlxpj = l(&sPiCh, &siRMA)
+var mWMe5 = l(&sCzVW)
+var mAnFy = l(&syUGr)
+var mHks5 = l(&s4utO, &sy44T)
+var mhUJR = l(&sDIpe, &s6pcd)
+var mt47G = l(&s0vqb, &sgD0j)
+var m1FSJ = l(&s75sS)
+var mP7Bw = l(&s3ltL, &sGdSG, &swqHy, &s1Fjd, &sGYEN)
+var mf3YW = l(&sk62k)
+var mJjWA = l(&s8BvQ)
+var mjM6J = l(&sM6pJ, &sMjsv)
+var mh8uN = l(&sbDea, &s4E2c, &sYVgt, &sDh21, &sagHc, &sz4Ay)
+var m8DXd = l(&sM73X)
+var mYxdL = l(&swVWG)
+var m2MoK = l(&sOC0Y)
+var mYGNY = l(&slPnG)
+var m1y6V = l(&swcGP)
+var mJZbX = l(&sIaq1)
+var mtxSg = l(&s6tWs)
+var mdYu3 = l(&ssP8H)
+var meC8n = l(&sSrIW)
+var mCa6B = l(&sxwfz, &sEYHF, &sulgg)
+var mlVUc = l(&sSUlb)
+var m7NDt = l(&sXksw, &sQq08, &slcVi)
+var mhkG1 = l(&s6Uh4, &smhTZ, &sjDHg, &sTeuc, &szIsr)
+var mj1Bp = lh(&hj1Bp, &sAtRL, &sFi6t, &svWqD, &s56pT, &sdO1M, &sJqM1, &sr1kW, &sZsD6, &sSBdt)
+var mTAG9 = l(&s1UuE, &spbn1, &sVDip, &sNl6h)
+var mFP5L = l(&sFRx4)
+var mV464 = l(&suyMy)
+var mftlW = l(&s8ozp)
+var mNNqL = l(&sgiMz)
+var mlejS = l(&skT4u, &sAdyb)
+var mXYLH = l(&s413L, &sizJu, &sOb5K, &sv1Rt, &saWAo, &srfa1)
+var mkozA = l(&sR8xN)
+var muztJ = l(&swcSy, &sareX)
+var mlzD0 = l(&sjTb3, &s6AYP)
+var m1mhn = l(&sYCK9)
+var mQrlb = l(&s57Gr, &sy63B, &sDR99, &soxxb, &sEbfU, &sIqp4)
+var mux9P = l(&shcOF)
+var mXKQQ = lh(&hXKQQ, &sZWxq, &sVQqx, &sePcW, &sezEc, &sQ0qK, &spSMx, &sbcj7, &sRnfE, &sLT3C, &sNTqb, &seCQJ, &sGKCL, &sP23x, &srkr7)
+var mJjQB = l(&sJdU9, &s5EOs)
+var mk2js = l(&sEews)
+var maYT3 = l(&sp5Co)
+var mZl9Q = l(&sxR7t)
+var mh0F1 = l(&sIKnf)
+var mVijb = l(&sw51M)
+var mfE3P = l(&sgLCW, &sDFnn, &s2NLH, &sI72t, &spXdq)
+var mKCmR = l(&sk5sz, &sKJnM, &sCvrz)
+var mCLtI = l(&s2rHy)
+var mPCz4 = l(&s7Iba, &sxYx9, &sIbCm)
+var mY8gR = l(&sEI0X)
+var mepjj = l(&sH5PW, &sthyX)
+var mGBvw = l(&sxerm, &sWAPO)
+var mSL1d = l(&sUXaK)
+var mxDkn = l(&stfva, &sBJAg, &sX7ND, &spzsL, &sBg20, &sjpSQ, &swy4Z)
+var mVyj9 = l(&shXNW)
+var mlwDb = l(&sA5hp, &sJoqV)
+var mOQGd = l(&s2NIQ)
+var mUqyo = l(&suRvq, &scCXA, &sKhWT, &sg1x5, &sYXKq, &sY0Vb, &sUEru, &sFLsj)
+var mQm2h = l(&sxRkA)
+var mvunP = l(&sYgrR)
+var msDox = l(&snxlv)
+var m7i0o = l(&sE8QZ, &sq84f)
+var mqdrh = l(&s2clr, &sLQ2w, &sJd60)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mC6UM = l(&sUSac)
+var mMPOC = l(&s6tpU)
+var m1xfn = l(&seG7V)
+var mv4Z4 = lh(&hv4Z4, &s7eT7, &s4kB0, &sfGB1, &sMzWI, &sMXYs, &s3rWx, &stXKK, &svoiP, &sgpl5, &scIG4)
+var mVJUs = l(&s71fc)
+var mmMrN = l(&seNMg, &s04YU, &sCHeN, &sFBHB)
+var mTjwB = l(&seCTZ)
+var mfKti = l(&s43m1, &s8pmd, &sevin)
+var mrPzV = l(&s61OU, &sXdKG, &saP0Y)
+var m3wts = l(&scfOK, &sDJwJ)
+var mCvN9 = l(&sxTTm, &sKLrG)
+var m5zlN = l(&svFJc, &sxZ8T, &sCC2Z)
+var mgPqT = l(&s6s7t, &snHki, &sfM0R)
+var m5pbB = l(&sJbAn, &ssfKk, &sdbtG, &sr08U, &sfzgE)
+var mrbql = l(&sSbMf, &sNYsr, &s0BGn)
+var mAymr = l(&sXrYZ)
+var mqh9f = l(&spxLx, &sYbUB, &srQAZ)
+var mdcqr = l(&sDEaq)
+var mU9C1 = l(&sXsKn, &saAM0, &sAKQn, &sbL0H, &sx3oK, &s1Vf9)
+var m0cdM = l(&s6iSA)
+var m25PU = lh(&h25PU, &sh1qw, &s7g11, &s4cTd, &sKi1U, &swk6D, &s0MNq, &sqd2g, &sTzHU, &sRoIz, &sv3f0, &sXvXv, &sn2LC, &suiTd)
+var m0oxR = l(&sm7W6)
+var mUiQj = l(&sPYpx, &sJmF8, &sRpYW, &sRH5z, &sn6gL, &sybWi)
+var mLMmA = l(&szslQ)
+var mzVgy = l(&sj8Dv, &sow1D, &sNg0T, &ssy1y, &s8zqi)
+var mMAP8 = l(&saI81)
+var m76RU = lh(&h76RU, &sGeaD, &sDvBV, &sg5Kj, &sS1WW, &sWibF, &sD5X6, &sj4dV, &s0oJo, &sA51H)
+var mxypG = l(&s36it)
+var mvOdI = l(&sCEPZ, &s17kV)
+var mfJne = l(&sIJ1i, &scIUw, &sSXFy)
+var m6KgO = l(&sw45F, &seCwy)
+var m5Qtz = l(&szIuR)
+var m2WgV = l(&s2qs4, &sNgPh)
+var mzLYc = l(&s1zeo)
+var mzNVS = l(&sf7ny)
+var mAfce = l(&sPCLA, &sEaKh)
+var mG1Zs = l(&sIfvB, &sGlL3, &sTZdp)
+var m0XAY = l(&smsHP, &sf1sO, &sBkMb)
+var miHJh = l(&smYyi, &s2m0E)
+var mlFHH = l(&sLTRo, &sEDbg, &sx5kF, &sgBw9, &sxjQY)
+var mhNWh = l(&s4bkf, &s4KY9)
+var mNHWe = l(&skdfT, &sQ2V8)
+var mVLe6 = l(&svoMv, &s6fwc)
+var mCtHr = l(&soqs3, &sQnQ0)
+var mVr6d = l(&sBH26, &soYvL)
+var mQKRE = l(&sXuij, &sIr0V)
+var mQuuP = l(&s8EnP, &sJjJM)
+var minKm = l(&sDGKE)
+var mk8Ty = l(&svUI5, &s1rIg)
+var mEIer = l(&sdxLv, &skD8p)
+var mXzJ3 = l(&sF4AK, &sdoE9, &sA3Qu)
+var mHQ9N = l(&sKWLb, &s9Aq6)
+var mHZQW = l(&sDxpE, &sYJA6, &sOv2V, &sUnVd, &sLb0j, &sV1AZ, &sRkWb)
+var m3yMi = l(&sK9T1)
+var mdi6b = l(&s8NCh, &sxF6y, &sYPmy)
+var m8gVW = l(&sTeS1)
+var mEY9R = l(&sJwWB)
+var mN5JV = l(&spBY5, &svPxH)
+var mlvFz = lh(&hlvFz, &s1rZq, &si1Tx, &s75rp, &smkIK, &sc4Dk, &sxTkN, &syWnz, &s4Z8X, &sTfVp, &slYli, &sFJbj, &sd0Xa)
+var motxi = l(&sHoij)
+var mhZI7 = lh(&hhZI7, &s4drM, &s7HWW, &sBkwM, &skFq2, &sPbj8, &shiL5, &s1aBs, &sRFFb, &sOPBo, &sJzS6, &s25QF)
+var mA4lB = l(&seZpr, &sRLFq)
+var mzOcq = lh(&hzOcq, &sdzbQ, &swuka, &sUuSX, &sS7dJ, &sPd5q, &sOWMR, &sjx0w, &srvG4, &szXvn, &ssmST)
+var mfXMS = l(&sSHbv, &sLsv5)
+var mSh2r = lh(&hSh2r, &sHFH8, &sbqWG, &sxx1m, &sZ75d, &sjcVP, &sCwhN, &s2kpk, &sgaGA, &sH0iI, &sxUII, &sIkrg, &s77x6, &senc7, &stTlF, &s7EJ0, &sDbhN, &sYCF1, &skchA, &sYp1x, &sbu4F, &s6SXo, &sB9Va, &sBk0o, &scCC7, &sxmqC)
+var mSjc4 = l(&sDI5f, &ssavd, &sI6G9)
+var m8P8T = l(&s8sby, &s5jqE, &sO7yX)
+var mpvQ8 = l(&sDCJ5, &sI1H0, &sCeir, &sUwWe, &s747Z)
+var m8Llj = l(&sfZoL, &sUbCh)
+var mT33P = l(&sSBLJ)
+var mhIKY = l(&sgmXW, &shnwt, &sowiF, &si5yt)
+var m6xa0 = l(&sqPco, &sRTNr, &sAcWk)
+var mMXro = l(&srGPG, &sCGWv, &sTVw2)
+var mK8s4 = l(&sDeuq, &sTdNR)
+var mA5My = l(&sjv5Y, &sZ5Wv, &sLNQH, &sPeF2, &sTFsH, &sF88O, &sMyeW)
+var mBOuC = l(&sRY6l, &sPuwE)
+var mY1GF = l(&sgZDG, &sodav)
+var mw2PY = l(&seaXD, &sXxPy)
+var mcy3X = l(&skvXj, &sf5T3, &sush1, &s8SCO, &srEHQ)
+var mcm6N = l(&sql5O, &s8f71, &sk7J9, &s83jr, &svR21)
+var mTPKm = l(&sVs07, &sNcqV)
+var mVpkZ = l(&sLgRD, &sstNX, &sfCox)
+var mEQjV = l(&sdnjL, &sSwbw, &sZE4Z, &sP5qt, &s5xbd, &soRdg)
+var mY35Z = l(&sW4vR, &sUrx8)
+var mVsmm = l(&ssuw3, &s5xtY, &sOty1, &sxzwm, &snPkm, &sTZxT, &swmHg)
+var mvBkL = l(&sOUTC)
+var m1UKC = l(&sH8LJ)
+var mCC8E = l(&sXClS, &sbjEl, &sJ0if, &sXnqL)
+var mPOHz = l(&sElri, &sJTaj)
+var mjhuD = l(&sLajd, &s0L8M, &slhUg)
+var m2jvb = l(&s3xD0, &s0qBy)
+var mwiXI = l(&sHzcL, &s75Z3, &svPxN, &saxkg)
+var mXXF1 = l(&s6giH, &s3Psx)
+var m6c6p = l(&sskwu, &sKe2x, &sQ9og, &sYo8t, &ss0cP)
+var mizRv = l(&sOrEb, &sLpqo)
+var mlRfA = l(&sVPXC, &s7lZ6, &sOPuV, &sqPpa)
+var mER2J = l(&stXVM, &snPxO)
+var mV21U = l(&sBxrA, &srPzH, &sTim0)
+var mtxmj = l(&sGm6d, &s3H6X)
+var mLJmg = l(&s1ISx, &snNPI, &spUaf)
+var mOiSN = l(&sZZbs, &sZrXL)
+var mcMEs = l(&sdoZH, &spuUO, &sz3co, &sQM3C)
+var maNUz = l(&smRdG, &s1Wti)
+var me7M3 = l(&sSSHj, &s51Ki, &srlaL)
+var mpxui = l(&skCVq, &sSX98)
+var mEBaU = l(&sYmvZ, &sYkt4, &svDXS, &sKAgJ, &stlg6)
+var mtAP7 = l(&syf47, &s0SAJ)
+var mjskb = l(&sZyHz)
+var mhnmw = l(&sIo0V)
+var mWp5e = l(&smg5U, &s3Qv1)
+var m7IRE = l(&sy7ze, &swsmq)
+var mlv7J = l(&sP5eY, &swVZO, &sJjhc, &saWPx)
+var mTyMm = l(&sYvex, &skSDL)
+var moukf = l(&s547x, &sbM8k, &s4sbe, &sSYg5)
+var mzK8p = l(&sFH6M, &s2F7X)
+var m6LoQ = l(&sqJix, &sm2eP, &sTfKm, &sZuO6)
+var mAxBx = l(&sVsyD, &sSh6Y)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var mSB9s = l(&sPAq3, &sajtk, &sCXLK, &stqoS)
+var m8GFG = l(&sXsaM, &sf8JU)
+var mT2Tj = lh(&hT2Tj, &sLuyr, &s2fTT, &scY9d, &sTYP7, &sRunN, &slbbM, &szmL1, &sZTM8, &s4V2C, &s5gK4, &sjAtd, &sdJoe)
+var moS87 = l(&sjHrZ, &sK1EO, &sjoln)
+var m9Wop = l(&sjDXM, &szkPE, &sx6QB, &sdZSQ)
+var mh7IM = l(&sTGGx, &sYWF0)
+var m1mCK = l(&seOZ4, &sVr6c, &sCRWi, &suTqI)
+var mS7xs = l(&syIJE, &s5Ala, &spyfG, &s75gO, &sMEOW)
+var mxiQJ = l(&sjKNi, &sCv2P, &swj7r, &sxgWg, &s7EKE)
+var mCmjP = l(&sQP8i, &snMzy, &sIHaY)
+var mR5wC = l(&sWfoF, &sfyA6, &sHpG9)
+var mxcuh = l(&sE4rZ, &stjXr, &suG04)
+var mEzXK = l(&sRR3Q, &s4viP, &seTcz, &srHgV, &sychl, &sa4HN, &setnG, &swnSM)
+var mybLh = l(&srqEx)
+var mHpCO = l(&sdysU, &seLaW)
+var mInhh = l(&sv0Q0, &snvLk, &sj8IR, &s4inR)
+var mLi3a = l(&sBx3p, &sYlPy)
+var mHL0K = l(&sELzD, &sK3Vp)
+var meB7h = l(&sp2Af, &s7q3W, &sKxLr, &szZbe)
+var mzx7t = l(&s7riW, &sLKwv)
+var mpjV1 = l(&shxyB, &shaY1, &s7owi)
+var m4QHM = l(&sFR75, &sFHlG, &sKStK, &sgP8n, &sxvG2, &sqywJ)
+var mcbo4 = l(&sGGYt, &svSq2, &sgo6q)
+var mQGWo = lh(&hQGWo, &sUN4r, &swDtT, &sugiH, &sM3A7, &sJf3B, &s2ZCe, &s3BVp, &sKtyz, &sCluA, &sssl7, &sFvwg, &sWlA3, &sdu3W)
+var mdhvs = l(&s9tL3, &ssWmD, &sQDDT)
+var mo1Bx = l(&shROm, &sptcQ, &sZkRV, &s7nS5, &sp85R, &sQiDT, &sfLqv)
+var m5WOX = lh(&h5WOX, &sXKtv, &s2qfY, &smTug, &sTDIE, &sepnA, &seSuT, &sjj2u, &sAXH6, &sQD6W, &soDkC, &sdvAM, &swleT, &stKB0, &sNsl1, &sT5RX, &seWFb, &s4z95, &sIdeJ)
+
+var hWXwV = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 2, 4, 1, 0, 0, 0, 12, 0, 0, 9, 10, 0, 13, 3, 0, 5, 0, 6, 0, 0, 7, 0, 0,
 	0, 8, 0, 11, 0, 0, 0, 0,
 }}
-var hMailboxExportJob = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hj1Bp = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	7, 0, 0, 0, 0, 0, 0, 8, 2, 0, 9, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 6, 3, 0,
 	0, 5, 0, 0, 0, 0, 0, 0,
 }}
-var hMobileDeviceAccessRule = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hXKQQ = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 2, 10, 7, 1, 8, 13, 0, 9, 0, 0, 0, 0, 3, 0, 0, 12, 0, 0, 0, 0, 0, 0, 14,
 	0, 0, 6, 0, 5, 4, 11, 0,
 }}
-var hUser = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hv4Z4 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 3, 4, 5, 0, 0, 0, 10, 0, 0, 0, 2, 1, 0, 6, 0, 0, 9, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 8, 7,
 }}
-var hCreateMobileDeviceAccessRuleRequest = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var h25PU = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 3, 11, 8, 0, 9, 2, 0, 10, 0, 0, 0, 0, 4, 0, 0, 13, 0, 0, 0, 0, 0, 0, 1,
 	0, 0, 7, 0, 6, 5, 12, 0,
 }}
-var hCreateUserRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h76RU = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 5, 2, 3, 0, 0, 6, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 9, 0, 7, 0, 8,
 	0, 0, 0, 0, 0, 1, 0, 0,
 }}
-var hDescribeMailboxExportJobResponse = smithy.MemberHash{Seed: 32, Slots: []uint16{
+var hlvFz = smithy.MemberHash{Seed: 32, Slots: []uint16{
 	0, 7, 6, 0, 11, 0, 9, 0, 3, 5, 8, 0, 0, 1, 0, 0, 0, 2, 0, 10, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 4, 12, 0,
 }}
-var hDescribeOrganizationResponse = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hhZI7 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 4, 0, 0, 5, 0, 9, 0, 0, 10, 6, 0, 0, 0, 8, 0, 2, 0, 7, 3, 11, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 1, 0,
 }}
-var hDescribeResourceResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hzOcq = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 5, 0, 7, 2, 0, 9, 0, 0, 1, 4, 0, 3, 0, 0, 0, 0, 0, 0, 8, 0, 0,
 	0, 0, 10, 0, 0, 0, 6, 0,
 }}
-var hDescribeUserResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hSh2r = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	16, 0, 0, 2, 0, 5, 0, 11, 0, 0, 1, 10, 0, 3, 0, 19, 0, 0, 0, 24, 9, 12, 0, 0,
 	0, 0, 0, 0, 0, 14, 0, 7, 0, 0, 20, 0, 4, 17, 0, 0, 21, 25, 0, 0, 0, 22, 0, 0,
 	6, 0, 0, 23, 15, 0, 0, 13, 18, 0, 0, 0, 0, 0, 8, 0,
 }}
-var hPutAccessControlRuleRequest = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var hT2Tj = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	12, 0, 0, 1, 0, 0, 0, 0, 2, 0, 11, 6, 0, 8, 4, 9, 0, 5, 0, 0, 10, 0, 0, 0,
 	0, 0, 0, 0, 0, 3, 0, 7,
 }}
-var hUpdateMobileDeviceAccessRuleRequest = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hQGWo = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 3, 11, 8, 2, 9, 0, 0, 10, 0, 0, 0, 0, 4, 0, 0, 13, 0, 0, 0, 0, 0, 0, 1,
 	0, 0, 7, 0, 6, 5, 12, 0,
 }}
-var hUpdateUserRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h5WOX = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	10, 0, 3, 0, 0, 0, 0, 5, 0, 0, 2, 0, 0, 0, 0, 13, 0, 0, 0, 18, 0, 6, 0, 0,
 	0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 14, 0, 4, 11, 0, 0, 15, 0, 0, 0, 0, 16, 0, 0,
 	0, 0, 0, 17, 9, 0, 0, 7, 12, 0, 0, 0, 0, 1, 0, 0,
 }}
 
-var sAssociateDelegateToResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDelegateToResource, Type: smithy.ShapeTypeOperation, Ext: &eAssociateDelegateToResource})
-var sAssociateMemberToGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateMemberToGroup, Type: smithy.ShapeTypeOperation, Ext: &eAssociateMemberToGroup})
-var sAssumeImpersonationRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssumeImpersonationRole, Type: smithy.ShapeTypeOperation, Ext: &eAssumeImpersonationRole})
-var sCancelMailboxExportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelMailboxExportJob, Type: smithy.ShapeTypeOperation, Ext: &eCancelMailboxExportJob})
-var sCreateAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAlias, Type: smithy.ShapeTypeOperation, Ext: &eCreateAlias})
-var sCreateAvailabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAvailabilityConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eCreateAvailabilityConfiguration})
-var sCreateGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGroup, Type: smithy.ShapeTypeOperation, Ext: &eCreateGroup})
-var sCreateIdentityCenterApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIdentityCenterApplication, Type: smithy.ShapeTypeOperation, Ext: &eCreateIdentityCenterApplication})
-var sCreateImpersonationRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateImpersonationRole, Type: smithy.ShapeTypeOperation, Ext: &eCreateImpersonationRole})
-var sCreateMobileDeviceAccessRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMobileDeviceAccessRule, Type: smithy.ShapeTypeOperation, Ext: &eCreateMobileDeviceAccessRule})
-var sCreateOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOrganization, Type: smithy.ShapeTypeOperation, Ext: &eCreateOrganization})
-var sCreateResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResource, Type: smithy.ShapeTypeOperation, Ext: &eCreateResource})
-var sCreateUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateUser, Type: smithy.ShapeTypeOperation, Ext: &eCreateUser})
-var sDeleteAccessControlRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccessControlRule, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAccessControlRule})
-var sDeleteAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAlias, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAlias})
-var sDeleteAvailabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAvailabilityConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAvailabilityConfiguration})
-var sDeleteEmailMonitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEmailMonitoringConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEmailMonitoringConfiguration})
-var sDeleteGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGroup, Type: smithy.ShapeTypeOperation, Ext: &eDeleteGroup})
-var sDeleteIdentityCenterApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIdentityCenterApplication, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIdentityCenterApplication})
-var sDeleteIdentityProviderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIdentityProviderConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIdentityProviderConfiguration})
-var sDeleteImpersonationRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteImpersonationRole, Type: smithy.ShapeTypeOperation, Ext: &eDeleteImpersonationRole})
-var sDeleteMailboxPermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMailboxPermissions, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMailboxPermissions})
-var sDeleteMobileDeviceAccessOverride = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMobileDeviceAccessOverride, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMobileDeviceAccessOverride})
-var sDeleteMobileDeviceAccessRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMobileDeviceAccessRule, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMobileDeviceAccessRule})
-var sDeleteOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOrganization, Type: smithy.ShapeTypeOperation, Ext: &eDeleteOrganization})
-var sDeletePersonalAccessToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePersonalAccessToken, Type: smithy.ShapeTypeOperation, Ext: &eDeletePersonalAccessToken})
-var sDeleteResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResource, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResource})
-var sDeleteRetentionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRetentionPolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRetentionPolicy})
-var sDeleteUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteUser, Type: smithy.ShapeTypeOperation, Ext: &eDeleteUser})
-var sDeregisterFromWorkMail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterFromWorkMail, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterFromWorkMail})
-var sDeregisterMailDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterMailDomain, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterMailDomain})
-var sDescribeEmailMonitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEmailMonitoringConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEmailMonitoringConfiguration})
-var sDescribeEntity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEntity, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEntity})
-var sDescribeGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeGroup, Type: smithy.ShapeTypeOperation, Ext: &eDescribeGroup})
-var sDescribeIdentityProviderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeIdentityProviderConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eDescribeIdentityProviderConfiguration})
-var sDescribeInboundDmarcSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInboundDmarcSettings, Type: smithy.ShapeTypeOperation, Ext: &eDescribeInboundDmarcSettings})
-var sDescribeMailboxExportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMailboxExportJob, Type: smithy.ShapeTypeOperation, Ext: &eDescribeMailboxExportJob})
-var sDescribeOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganization, Type: smithy.ShapeTypeOperation, Ext: &eDescribeOrganization})
-var sDescribeResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResource, Type: smithy.ShapeTypeOperation, Ext: &eDescribeResource})
-var sDescribeUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeUser, Type: smithy.ShapeTypeOperation, Ext: &eDescribeUser})
-var sDisassociateDelegateFromResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateDelegateFromResource, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateDelegateFromResource})
-var sDisassociateMemberFromGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateMemberFromGroup, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateMemberFromGroup})
-var sGetAccessControlEffect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccessControlEffect, Type: smithy.ShapeTypeOperation, Ext: &eGetAccessControlEffect})
-var sGetDefaultRetentionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDefaultRetentionPolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetDefaultRetentionPolicy})
-var sGetImpersonationRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImpersonationRole, Type: smithy.ShapeTypeOperation, Ext: &eGetImpersonationRole})
-var sGetImpersonationRoleEffect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImpersonationRoleEffect, Type: smithy.ShapeTypeOperation, Ext: &eGetImpersonationRoleEffect})
-var sGetMailboxDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMailboxDetails, Type: smithy.ShapeTypeOperation, Ext: &eGetMailboxDetails})
-var sGetMailDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMailDomain, Type: smithy.ShapeTypeOperation, Ext: &eGetMailDomain})
-var sGetMobileDeviceAccessEffect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMobileDeviceAccessEffect, Type: smithy.ShapeTypeOperation, Ext: &eGetMobileDeviceAccessEffect})
-var sGetMobileDeviceAccessOverride = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMobileDeviceAccessOverride, Type: smithy.ShapeTypeOperation, Ext: &eGetMobileDeviceAccessOverride})
-var sGetPersonalAccessTokenMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPersonalAccessTokenMetadata, Type: smithy.ShapeTypeOperation, Ext: &eGetPersonalAccessTokenMetadata})
-var sListAccessControlRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessControlRules, Type: smithy.ShapeTypeOperation, Ext: &eListAccessControlRules})
-var sListAliases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAliases, Type: smithy.ShapeTypeOperation, Ext: &eListAliases})
-var sListAvailabilityConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAvailabilityConfigurations, Type: smithy.ShapeTypeOperation, Ext: &eListAvailabilityConfigurations})
-var sListGroupMembers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupMembers, Type: smithy.ShapeTypeOperation, Ext: &eListGroupMembers})
-var sListGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroups, Type: smithy.ShapeTypeOperation, Ext: &eListGroups})
-var sListGroupsForEntity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupsForEntity, Type: smithy.ShapeTypeOperation, Ext: &eListGroupsForEntity})
-var sListImpersonationRoles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImpersonationRoles, Type: smithy.ShapeTypeOperation, Ext: &eListImpersonationRoles})
-var sListMailboxExportJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMailboxExportJobs, Type: smithy.ShapeTypeOperation, Ext: &eListMailboxExportJobs})
-var sListMailboxPermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMailboxPermissions, Type: smithy.ShapeTypeOperation, Ext: &eListMailboxPermissions})
-var sListMailDomains = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMailDomains, Type: smithy.ShapeTypeOperation, Ext: &eListMailDomains})
-var sListMobileDeviceAccessOverrides = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMobileDeviceAccessOverrides, Type: smithy.ShapeTypeOperation, Ext: &eListMobileDeviceAccessOverrides})
-var sListMobileDeviceAccessRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMobileDeviceAccessRules, Type: smithy.ShapeTypeOperation, Ext: &eListMobileDeviceAccessRules})
-var sListOrganizations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizations, Type: smithy.ShapeTypeOperation, Ext: &eListOrganizations})
-var sListPersonalAccessTokens = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPersonalAccessTokens, Type: smithy.ShapeTypeOperation, Ext: &eListPersonalAccessTokens})
-var sListResourceDelegates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceDelegates, Type: smithy.ShapeTypeOperation, Ext: &eListResourceDelegates})
-var sListResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResources, Type: smithy.ShapeTypeOperation, Ext: &eListResources})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListUsers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUsers, Type: smithy.ShapeTypeOperation, Ext: &eListUsers})
-var sPutAccessControlRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccessControlRule, Type: smithy.ShapeTypeOperation, Ext: &ePutAccessControlRule})
-var sPutEmailMonitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEmailMonitoringConfiguration, Type: smithy.ShapeTypeOperation, Ext: &ePutEmailMonitoringConfiguration})
-var sPutIdentityProviderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutIdentityProviderConfiguration, Type: smithy.ShapeTypeOperation, Ext: &ePutIdentityProviderConfiguration})
-var sPutInboundDmarcSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInboundDmarcSettings, Type: smithy.ShapeTypeOperation, Ext: &ePutInboundDmarcSettings})
-var sPutMailboxPermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMailboxPermissions, Type: smithy.ShapeTypeOperation, Ext: &ePutMailboxPermissions})
-var sPutMobileDeviceAccessOverride = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMobileDeviceAccessOverride, Type: smithy.ShapeTypeOperation, Ext: &ePutMobileDeviceAccessOverride})
-var sPutRetentionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRetentionPolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutRetentionPolicy})
-var sRegisterMailDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterMailDomain, Type: smithy.ShapeTypeOperation, Ext: &eRegisterMailDomain})
-var sRegisterToWorkMail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterToWorkMail, Type: smithy.ShapeTypeOperation, Ext: &eRegisterToWorkMail})
-var sResetPassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetPassword, Type: smithy.ShapeTypeOperation, Ext: &eResetPassword})
-var sStartMailboxExportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMailboxExportJob, Type: smithy.ShapeTypeOperation, Ext: &eStartMailboxExportJob})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sTestAvailabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestAvailabilityConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eTestAvailabilityConfiguration})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateAvailabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAvailabilityConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAvailabilityConfiguration})
-var sUpdateDefaultMailDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDefaultMailDomain, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDefaultMailDomain})
-var sUpdateGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGroup, Type: smithy.ShapeTypeOperation, Ext: &eUpdateGroup})
-var sUpdateImpersonationRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateImpersonationRole, Type: smithy.ShapeTypeOperation, Ext: &eUpdateImpersonationRole})
-var sUpdateMailboxQuota = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMailboxQuota, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMailboxQuota})
-var sUpdateMobileDeviceAccessRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMobileDeviceAccessRule, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMobileDeviceAccessRule})
-var sUpdatePrimaryEmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePrimaryEmailAddress, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePrimaryEmailAddress})
-var sUpdateResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResource, Type: smithy.ShapeTypeOperation, Ext: &eUpdateResource})
-var sUpdateUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUser, Type: smithy.ShapeTypeOperation, Ext: &eUpdateUser})
-var s_WorkMailService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkMailService, Type: smithy.ShapeTypeService, Ext: &e_WorkMailService})
-var sAccessControlRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessControlRule, Members: &mAccessControlRule, Type: smithy.ShapeTypeStructure, Ext: &eAccessControlRule})
-var sAccessControlRule_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AccessControlRuleName, Type: smithy.ShapeTypeString, Ext: &eAccessControlRule_Name})
-var sAccessControlRule_Effect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Effect", ID: &iAccessControlRuleEffect, Members: &mAccessControlRuleEffect, Type: smithy.ShapeTypeEnum, Ext: &eAccessControlRule_Effect})
-var sAccessControlRule_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AccessControlRuleDescription, Type: smithy.ShapeTypeString, Ext: &eAccessControlRule_Description})
-var sAccessControlRule_IpRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpRanges", ID: &i_IpRangeList, Members: &m_IpRangeList, Type: smithy.ShapeTypeList, Ext: &eAccessControlRule_IpRanges})
-var sAccessControlRule_NotIpRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotIpRanges", ID: &i_IpRangeList, Members: &m_IpRangeList, Type: smithy.ShapeTypeList, Ext: &eAccessControlRule_NotIpRanges})
-var sAccessControlRule_Actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Actions", ID: &i_ActionsList, Members: &m_ActionsList, Type: smithy.ShapeTypeList, Ext: &eAccessControlRule_Actions})
-var sAccessControlRule_NotActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotActions", ID: &i_ActionsList, Members: &m_ActionsList, Type: smithy.ShapeTypeList, Ext: &eAccessControlRule_NotActions})
-var sAccessControlRule_UserIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserIds", ID: &i_UserIdList, Members: &m_UserIdList, Type: smithy.ShapeTypeList, Ext: &eAccessControlRule_UserIds})
-var sAccessControlRule_NotUserIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotUserIds", ID: &i_UserIdList, Members: &m_UserIdList, Type: smithy.ShapeTypeList, Ext: &eAccessControlRule_NotUserIds})
-var sAccessControlRule_DateCreated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateCreated", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAccessControlRule_DateCreated})
-var sAccessControlRule_DateModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateModified", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAccessControlRule_DateModified})
-var sAccessControlRule_ImpersonationRoleIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpersonationRoleIds", ID: &i_ImpersonationRoleIdList, Members: &m_ImpersonationRoleIdList, Type: smithy.ShapeTypeList, Ext: &eAccessControlRule_ImpersonationRoleIds})
-var sAccessControlRule_NotImpersonationRoleIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotImpersonationRoleIds", ID: &i_ImpersonationRoleIdList, Members: &m_ImpersonationRoleIdList, Type: smithy.ShapeTypeList, Ext: &eAccessControlRule_NotImpersonationRoleIds})
-var s_AccessControlRuleAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessControlRuleAction, Type: smithy.ShapeTypeString, Ext: &e_AccessControlRuleAction})
-var s_AccessControlRuleDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessControlRuleDescription, Type: smithy.ShapeTypeString, Ext: &e_AccessControlRuleDescription})
-var sAccessControlRuleEffect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessControlRuleEffect, Members: &mAccessControlRuleEffect, Type: smithy.ShapeTypeEnum, Ext: &eAccessControlRuleEffect})
-var sAccessControlRuleEffect_ALLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessControlRuleEffect_ALLOW})
-var sAccessControlRuleEffect_DENY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DENY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessControlRuleEffect_DENY})
-var s_AccessControlRuleName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessControlRuleName, Type: smithy.ShapeTypeString, Ext: &e_AccessControlRuleName})
-var s_AccessControlRuleNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessControlRuleNameList, Members: &m_AccessControlRuleNameList, Type: smithy.ShapeTypeList, Ext: &e_AccessControlRuleNameList})
-var s_AccessControlRuleNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccessControlRuleName, Type: smithy.ShapeTypeString, Ext: &e_AccessControlRuleNameList_member})
-var s_AccessControlRulesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessControlRulesList, Members: &m_AccessControlRulesList, Type: smithy.ShapeTypeList, Ext: &e_AccessControlRulesList})
-var s_AccessControlRulesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccessControlRule, Members: &mAccessControlRule, Type: smithy.ShapeTypeStructure, Ext: &e_AccessControlRulesList_member})
-var sAccessEffect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessEffect, Members: &mAccessEffect, Type: smithy.ShapeTypeEnum, Ext: &eAccessEffect})
-var sAccessEffect_ALLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessEffect_ALLOW})
-var sAccessEffect_DENY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DENY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessEffect_DENY})
-var s_ActionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionsList, Members: &m_ActionsList, Type: smithy.ShapeTypeList, Ext: &e_ActionsList})
-var s_ActionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccessControlRuleAction, Type: smithy.ShapeTypeString, Ext: &e_ActionsList_member})
-var s_Aliases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Aliases, Members: &m_Aliases, Type: smithy.ShapeTypeList, Ext: &e_Aliases})
-var s_Aliases_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &e_Aliases_member})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var s_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &e_ApplicationArn})
-var sAvailabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAvailabilityConfiguration, Members: &mAvailabilityConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAvailabilityConfiguration})
-var sAvailabilityConfiguration_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eAvailabilityConfiguration_DomainName})
-var sAvailabilityConfiguration_ProviderType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderType", ID: &iAvailabilityProviderType, Members: &mAvailabilityProviderType, Type: smithy.ShapeTypeEnum, Ext: &eAvailabilityConfiguration_ProviderType})
-var sAvailabilityConfiguration_EwsProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EwsProvider", ID: &iRedactedEwsAvailabilityProvider, Members: &mRedactedEwsAvailabilityProvider, Type: smithy.ShapeTypeStructure, Ext: &eAvailabilityConfiguration_EwsProvider})
-var sAvailabilityConfiguration_LambdaProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaProvider", ID: &iLambdaAvailabilityProvider, Members: &mLambdaAvailabilityProvider, Type: smithy.ShapeTypeStructure, Ext: &eAvailabilityConfiguration_LambdaProvider})
-var sAvailabilityConfiguration_DateCreated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateCreated", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAvailabilityConfiguration_DateCreated})
-var sAvailabilityConfiguration_DateModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateModified", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAvailabilityConfiguration_DateModified})
-var s_AvailabilityConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityConfigurationList, Members: &m_AvailabilityConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_AvailabilityConfigurationList})
-var s_AvailabilityConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAvailabilityConfiguration, Members: &mAvailabilityConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_AvailabilityConfigurationList_member})
-var sAvailabilityProviderType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAvailabilityProviderType, Members: &mAvailabilityProviderType, Type: smithy.ShapeTypeEnum, Ext: &eAvailabilityProviderType})
-var sAvailabilityProviderType_EWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAvailabilityProviderType_EWS})
-var sAvailabilityProviderType_LAMBDA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAMBDA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAvailabilityProviderType_LAMBDA})
-var sBookingOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBookingOptions, Members: &mBookingOptions, Type: smithy.ShapeTypeStructure, Ext: &eBookingOptions})
-var sBookingOptions_AutoAcceptRequests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoAcceptRequests", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eBookingOptions_AutoAcceptRequests})
-var sBookingOptions_AutoDeclineRecurringRequests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoDeclineRecurringRequests", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eBookingOptions_AutoDeclineRecurringRequests})
-var sBookingOptions_AutoDeclineConflictingRequests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoDeclineConflictingRequests", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eBookingOptions_AutoDeclineConflictingRequests})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var s_BooleanObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &e_BooleanObject})
-var sDelegate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDelegate, Members: &mDelegate, Type: smithy.ShapeTypeStructure, Ext: &eDelegate})
-var sDelegate_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDelegate_Id})
-var sDelegate_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iMemberType, Members: &mMemberType, Type: smithy.ShapeTypeEnum, Ext: &eDelegate_Type})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceId, Type: smithy.ShapeTypeString, Ext: &e_DeviceId})
-var s_DeviceModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceModel, Type: smithy.ShapeTypeString, Ext: &e_DeviceModel})
-var s_DeviceModelList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceModelList, Members: &m_DeviceModelList, Type: smithy.ShapeTypeList, Ext: &e_DeviceModelList})
-var s_DeviceModelList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DeviceModel, Type: smithy.ShapeTypeString, Ext: &e_DeviceModelList_member})
-var s_DeviceOperatingSystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceOperatingSystem, Type: smithy.ShapeTypeString, Ext: &e_DeviceOperatingSystem})
-var s_DeviceOperatingSystemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceOperatingSystemList, Members: &m_DeviceOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &e_DeviceOperatingSystemList})
-var s_DeviceOperatingSystemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DeviceOperatingSystem, Type: smithy.ShapeTypeString, Ext: &e_DeviceOperatingSystemList_member})
-var s_DeviceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceType, Type: smithy.ShapeTypeString, Ext: &e_DeviceType})
-var s_DeviceTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceTypeList, Members: &m_DeviceTypeList, Type: smithy.ShapeTypeList, Ext: &e_DeviceTypeList})
-var s_DeviceTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DeviceType, Type: smithy.ShapeTypeString, Ext: &e_DeviceTypeList_member})
-var s_DeviceUserAgent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceUserAgent, Type: smithy.ShapeTypeString, Ext: &e_DeviceUserAgent})
-var s_DeviceUserAgentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceUserAgentList, Members: &m_DeviceUserAgentList, Type: smithy.ShapeTypeList, Ext: &e_DeviceUserAgentList})
-var s_DeviceUserAgentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DeviceUserAgent, Type: smithy.ShapeTypeString, Ext: &e_DeviceUserAgentList_member})
-var s_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &e_DirectoryId})
-var sDirectoryInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryInUseException, Members: &mDirectoryInUseException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryInUseException})
-var sDirectoryInUseException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDirectoryInUseException_Message})
-var sDirectoryServiceAuthenticationFailedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryServiceAuthenticationFailedException, Members: &mDirectoryServiceAuthenticationFailedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryServiceAuthenticationFailedException})
-var sDirectoryServiceAuthenticationFailedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDirectoryServiceAuthenticationFailedException_Message})
-var sDirectoryUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryUnavailableException, Members: &mDirectoryUnavailableException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryUnavailableException})
-var sDirectoryUnavailableException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDirectoryUnavailableException_Message})
-var sDnsRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDnsRecord, Members: &mDnsRecord, Type: smithy.ShapeTypeStructure, Ext: &eDnsRecord})
-var sDnsRecord_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDnsRecord_Type})
-var sDnsRecord_Hostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Hostname", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDnsRecord_Hostname})
-var sDnsRecord_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDnsRecord_Value})
-var s_DnsRecords = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DnsRecords, Members: &m_DnsRecords, Type: smithy.ShapeTypeList, Ext: &e_DnsRecords})
-var s_DnsRecords_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDnsRecord, Members: &mDnsRecord, Type: smithy.ShapeTypeStructure, Ext: &e_DnsRecords_member})
-var sDnsRecordVerificationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDnsRecordVerificationStatus, Members: &mDnsRecordVerificationStatus, Type: smithy.ShapeTypeEnum, Ext: &eDnsRecordVerificationStatus})
-var sDnsRecordVerificationStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDnsRecordVerificationStatus_PENDING})
-var sDnsRecordVerificationStatus_VERIFIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERIFIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDnsRecordVerificationStatus_VERIFIED})
-var sDnsRecordVerificationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDnsRecordVerificationStatus_FAILED})
-var sDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomain, Members: &mDomain, Type: smithy.ShapeTypeStructure, Ext: &eDomain})
-var sDomain_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDomain_DomainName})
-var sDomain_HostedZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HostedZoneId", ID: &i_HostedZoneId, Type: smithy.ShapeTypeString, Ext: &eDomain_HostedZoneId})
-var s_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainName})
-var s_Domains = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Domains, Members: &m_Domains, Type: smithy.ShapeTypeList, Ext: &e_Domains})
-var s_Domains_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomain, Members: &mDomain, Type: smithy.ShapeTypeStructure, Ext: &e_Domains_member})
-var s_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &e_EmailAddress})
-var sEmailAddressInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmailAddressInUseException, Members: &mEmailAddressInUseException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eEmailAddressInUseException})
-var sEmailAddressInUseException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEmailAddressInUseException_Message})
-var sEntityAlreadyRegisteredException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityAlreadyRegisteredException, Members: &mEntityAlreadyRegisteredException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eEntityAlreadyRegisteredException})
-var sEntityAlreadyRegisteredException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEntityAlreadyRegisteredException_Message})
-var s_EntityIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &e_EntityIdentifier})
-var sEntityNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityNotFoundException, Members: &mEntityNotFoundException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eEntityNotFoundException})
-var sEntityNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEntityNotFoundException_Message})
-var sEntityState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityState, Members: &mEntityState, Type: smithy.ShapeTypeEnum, Ext: &eEntityState})
-var sEntityState_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityState_ENABLED})
-var sEntityState_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityState_DISABLED})
-var sEntityState_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityState_DELETED})
-var sEntityStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityStateException, Members: &mEntityStateException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eEntityStateException})
-var sEntityStateException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEntityStateException_Message})
-var sEntityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityType, Members: &mEntityType, Type: smithy.ShapeTypeEnum, Ext: &eEntityType})
-var sEntityType_GROUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GROUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_GROUP})
-var sEntityType_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_USER})
-var sEntityType_RESOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_RESOURCE})
-var sEwsAvailabilityProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEwsAvailabilityProvider, Members: &mEwsAvailabilityProvider, Type: smithy.ShapeTypeStructure, Ext: &eEwsAvailabilityProvider})
-var sEwsAvailabilityProvider_EwsEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EwsEndpoint", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eEwsAvailabilityProvider_EwsEndpoint})
-var sEwsAvailabilityProvider_EwsUsername = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EwsUsername", ID: &i_ExternalUserName, Type: smithy.ShapeTypeString, Ext: &eEwsAvailabilityProvider_EwsUsername})
-var sEwsAvailabilityProvider_EwsPassword = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EwsPassword", ID: &i_Password, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eEwsAvailabilityProvider_EwsPassword})
-var s_ExpiresIn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExpiresIn, Type: smithy.ShapeTypeLong, Ext: &e_ExpiresIn})
-var s_ExternalUserName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExternalUserName, Type: smithy.ShapeTypeString, Ext: &e_ExternalUserName})
-var sFolderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFolderConfiguration, Members: &mFolderConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eFolderConfiguration})
-var sFolderConfiguration_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iFolderName, Members: &mFolderName, Type: smithy.ShapeTypeEnum, Ext: &eFolderConfiguration_Name})
-var sFolderConfiguration_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iRetentionAction, Members: &mRetentionAction, Type: smithy.ShapeTypeEnum, Ext: &eFolderConfiguration_Action})
-var sFolderConfiguration_Period = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Period", ID: &i_RetentionPeriod, Type: smithy.ShapeTypeInteger, Ext: &eFolderConfiguration_Period})
-var s_FolderConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FolderConfigurations, Members: &m_FolderConfigurations, Type: smithy.ShapeTypeList, Ext: &e_FolderConfigurations})
-var s_FolderConfigurations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFolderConfiguration, Members: &mFolderConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_FolderConfigurations_member})
-var sFolderName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFolderName, Members: &mFolderName, Type: smithy.ShapeTypeEnum, Ext: &eFolderName})
-var sFolderName_INBOX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INBOX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFolderName_INBOX})
-var sFolderName_DELETED_ITEMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED_ITEMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFolderName_DELETED_ITEMS})
-var sFolderName_SENT_ITEMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SENT_ITEMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFolderName_SENT_ITEMS})
-var sFolderName_DRAFTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRAFTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFolderName_DRAFTS})
-var sFolderName_JUNK_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JUNK_EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFolderName_JUNK_EMAIL})
-var sGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGroup, Members: &mGroup, Type: smithy.ShapeTypeStructure, Ext: &eGroup})
-var sGroup_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eGroup_Id})
-var sGroup_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eGroup_Email})
-var sGroup_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eGroup_Name})
-var sGroup_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iEntityState, Members: &mEntityState, Type: smithy.ShapeTypeEnum, Ext: &eGroup_State})
-var sGroup_EnabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGroup_EnabledDate})
-var sGroup_DisabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGroup_DisabledDate})
-var sGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGroupIdentifier, Members: &mGroupIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eGroupIdentifier})
-var sGroupIdentifier_GroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eGroupIdentifier_GroupId})
-var sGroupIdentifier_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupName", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eGroupIdentifier_GroupName})
-var s_GroupIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupIdentifiers, Members: &m_GroupIdentifiers, Type: smithy.ShapeTypeList, Ext: &e_GroupIdentifiers})
-var s_GroupIdentifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGroupIdentifier, Members: &mGroupIdentifier, Type: smithy.ShapeTypeStructure, Ext: &e_GroupIdentifiers_member})
-var s_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &e_GroupName})
-var s_Groups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Groups, Members: &m_Groups, Type: smithy.ShapeTypeList, Ext: &e_Groups})
-var s_Groups_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGroup, Members: &mGroup, Type: smithy.ShapeTypeStructure, Ext: &e_Groups_member})
-var s_HostedZoneId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HostedZoneId, Type: smithy.ShapeTypeString, Ext: &e_HostedZoneId})
-var s_IdempotencyClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdempotencyClientToken, Type: smithy.ShapeTypeString, Ext: &e_IdempotencyClientToken})
-var s_IdentityCenterApplicationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityCenterApplicationName, Type: smithy.ShapeTypeString, Ext: &e_IdentityCenterApplicationName})
-var sIdentityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIdentityCenterConfiguration})
-var sIdentityCenterConfiguration_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eIdentityCenterConfiguration_InstanceArn})
-var sIdentityCenterConfiguration_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eIdentityCenterConfiguration_ApplicationArn})
-var sIdentityProviderAuthenticationMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityProviderAuthenticationMode, Members: &mIdentityProviderAuthenticationMode, Type: smithy.ShapeTypeEnum, Ext: &eIdentityProviderAuthenticationMode})
-var sIdentityProviderAuthenticationMode_IDENTITY_PROVIDER_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDENTITY_PROVIDER_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentityProviderAuthenticationMode_IDENTITY_PROVIDER_ONLY})
-var sIdentityProviderAuthenticationMode_IDENTITY_PROVIDER_AND_DIRECTORY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDENTITY_PROVIDER_AND_DIRECTORY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentityProviderAuthenticationMode_IDENTITY_PROVIDER_AND_DIRECTORY})
-var s_IdentityProviderIdentityStoreId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityProviderIdentityStoreId, Type: smithy.ShapeTypeString, Ext: &e_IdentityProviderIdentityStoreId})
-var s_IdentityProviderUserId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityProviderUserId, Type: smithy.ShapeTypeString, Ext: &e_IdentityProviderUserId})
-var s_IdentityProviderUserIdForUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityProviderUserIdForUpdate, Type: smithy.ShapeTypeString, Ext: &e_IdentityProviderUserIdForUpdate})
-var s_IdentityProviderUserIdPrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityProviderUserIdPrefix, Type: smithy.ShapeTypeString, Ext: &e_IdentityProviderUserIdPrefix})
-var sImpersonationMatchedRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImpersonationMatchedRule, Members: &mImpersonationMatchedRule, Type: smithy.ShapeTypeStructure, Ext: &eImpersonationMatchedRule})
-var sImpersonationMatchedRule_ImpersonationRuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpersonationRuleId", ID: &i_ImpersonationRuleId, Type: smithy.ShapeTypeString, Ext: &eImpersonationMatchedRule_ImpersonationRuleId})
-var sImpersonationMatchedRule_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ImpersonationRuleName, Type: smithy.ShapeTypeString, Ext: &eImpersonationMatchedRule_Name})
-var s_ImpersonationMatchedRuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImpersonationMatchedRuleList, Members: &m_ImpersonationMatchedRuleList, Type: smithy.ShapeTypeList, Ext: &e_ImpersonationMatchedRuleList})
-var s_ImpersonationMatchedRuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImpersonationMatchedRule, Members: &mImpersonationMatchedRule, Type: smithy.ShapeTypeStructure, Ext: &e_ImpersonationMatchedRuleList_member})
-var sImpersonationRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImpersonationRole, Members: &mImpersonationRole, Type: smithy.ShapeTypeStructure, Ext: &eImpersonationRole})
-var sImpersonationRole_ImpersonationRoleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpersonationRoleId", ID: &i_ImpersonationRoleId, Type: smithy.ShapeTypeString, Ext: &eImpersonationRole_ImpersonationRoleId})
-var sImpersonationRole_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ImpersonationRoleName, Type: smithy.ShapeTypeString, Ext: &eImpersonationRole_Name})
-var sImpersonationRole_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iImpersonationRoleType, Members: &mImpersonationRoleType, Type: smithy.ShapeTypeEnum, Ext: &eImpersonationRole_Type})
-var sImpersonationRole_DateCreated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateCreated", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImpersonationRole_DateCreated})
-var sImpersonationRole_DateModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateModified", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImpersonationRole_DateModified})
-var s_ImpersonationRoleDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImpersonationRoleDescription, Type: smithy.ShapeTypeString, Ext: &e_ImpersonationRoleDescription})
-var s_ImpersonationRoleId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImpersonationRoleId, Type: smithy.ShapeTypeString, Ext: &e_ImpersonationRoleId})
-var s_ImpersonationRoleIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImpersonationRoleIdList, Members: &m_ImpersonationRoleIdList, Type: smithy.ShapeTypeList, Ext: &e_ImpersonationRoleIdList})
-var s_ImpersonationRoleIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ImpersonationRoleId, Type: smithy.ShapeTypeString, Ext: &e_ImpersonationRoleIdList_member})
-var s_ImpersonationRoleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImpersonationRoleList, Members: &m_ImpersonationRoleList, Type: smithy.ShapeTypeList, Ext: &e_ImpersonationRoleList})
-var s_ImpersonationRoleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImpersonationRole, Members: &mImpersonationRole, Type: smithy.ShapeTypeStructure, Ext: &e_ImpersonationRoleList_member})
-var s_ImpersonationRoleName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImpersonationRoleName, Type: smithy.ShapeTypeString, Ext: &e_ImpersonationRoleName})
-var sImpersonationRoleType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImpersonationRoleType, Members: &mImpersonationRoleType, Type: smithy.ShapeTypeEnum, Ext: &eImpersonationRoleType})
-var sImpersonationRoleType_FULL_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL_ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImpersonationRoleType_FULL_ACCESS})
-var sImpersonationRoleType_READ_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READ_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImpersonationRoleType_READ_ONLY})
-var sImpersonationRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImpersonationRule, Members: &mImpersonationRule, Type: smithy.ShapeTypeStructure, Ext: &eImpersonationRule})
-var sImpersonationRule_ImpersonationRuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpersonationRuleId", ID: &i_ImpersonationRuleId, Type: smithy.ShapeTypeString, Ext: &eImpersonationRule_ImpersonationRuleId})
-var sImpersonationRule_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ImpersonationRuleName, Type: smithy.ShapeTypeString, Ext: &eImpersonationRule_Name})
-var sImpersonationRule_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ImpersonationRuleDescription, Type: smithy.ShapeTypeString, Ext: &eImpersonationRule_Description})
-var sImpersonationRule_Effect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Effect", ID: &iAccessEffect, Members: &mAccessEffect, Type: smithy.ShapeTypeEnum, Ext: &eImpersonationRule_Effect})
-var sImpersonationRule_TargetUsers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetUsers", ID: &i_TargetUsers, Members: &m_TargetUsers, Type: smithy.ShapeTypeList, Ext: &eImpersonationRule_TargetUsers})
-var sImpersonationRule_NotTargetUsers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotTargetUsers", ID: &i_TargetUsers, Members: &m_TargetUsers, Type: smithy.ShapeTypeList, Ext: &eImpersonationRule_NotTargetUsers})
-var s_ImpersonationRuleDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImpersonationRuleDescription, Type: smithy.ShapeTypeString, Ext: &e_ImpersonationRuleDescription})
-var s_ImpersonationRuleId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImpersonationRuleId, Type: smithy.ShapeTypeString, Ext: &e_ImpersonationRuleId})
-var s_ImpersonationRuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImpersonationRuleList, Members: &m_ImpersonationRuleList, Type: smithy.ShapeTypeList, Ext: &e_ImpersonationRuleList})
-var s_ImpersonationRuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImpersonationRule, Members: &mImpersonationRule, Type: smithy.ShapeTypeStructure, Ext: &e_ImpersonationRuleList_member})
-var s_ImpersonationRuleName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImpersonationRuleName, Type: smithy.ShapeTypeString, Ext: &e_ImpersonationRuleName})
-var s_ImpersonationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImpersonationToken, Type: smithy.ShapeTypeString, Ext: &e_ImpersonationToken})
-var s_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &e_InstanceArn})
-var sInvalidConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidConfigurationException, Members: &mInvalidConfigurationException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidConfigurationException})
-var sInvalidConfigurationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidConfigurationException_Message})
-var sInvalidCustomSesConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidCustomSesConfigurationException, Members: &mInvalidCustomSesConfigurationException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidCustomSesConfigurationException})
-var sInvalidCustomSesConfigurationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidCustomSesConfigurationException_Message})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_Message})
-var sInvalidPasswordException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidPasswordException, Members: &mInvalidPasswordException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidPasswordException})
-var sInvalidPasswordException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidPasswordException_Message})
-var s_IpAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpAddress, Type: smithy.ShapeTypeString, Ext: &e_IpAddress})
-var s_IpRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpRange, Type: smithy.ShapeTypeString, Ext: &e_IpRange})
-var s_IpRangeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpRangeList, Members: &m_IpRangeList, Type: smithy.ShapeTypeList, Ext: &e_IpRangeList})
-var s_IpRangeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_IpRange, Type: smithy.ShapeTypeString, Ext: &e_IpRangeList_member})
-var s_Jobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Jobs, Members: &m_Jobs, Type: smithy.ShapeTypeList, Ext: &e_Jobs})
-var s_Jobs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMailboxExportJob, Members: &mMailboxExportJob, Type: smithy.ShapeTypeStructure, Ext: &e_Jobs_member})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var s_LambdaArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &e_LambdaArn})
-var sLambdaAvailabilityProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLambdaAvailabilityProvider, Members: &mLambdaAvailabilityProvider, Type: smithy.ShapeTypeStructure, Ext: &eLambdaAvailabilityProvider})
-var sLambdaAvailabilityProvider_LambdaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaArn", ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &eLambdaAvailabilityProvider_LambdaArn})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
-var sListGroupsFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupsFilters, Members: &mListGroupsFilters, Type: smithy.ShapeTypeStructure, Ext: &eListGroupsFilters})
-var sListGroupsFilters_NamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamePrefix", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListGroupsFilters_NamePrefix})
-var sListGroupsFilters_PrimaryEmailPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryEmailPrefix", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListGroupsFilters_PrimaryEmailPrefix})
-var sListGroupsFilters_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iEntityState, Members: &mEntityState, Type: smithy.ShapeTypeEnum, Ext: &eListGroupsFilters_State})
-var sListGroupsForEntityFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupsForEntityFilters, Members: &mListGroupsForEntityFilters, Type: smithy.ShapeTypeStructure, Ext: &eListGroupsForEntityFilters})
-var sListGroupsForEntityFilters_GroupNamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupNamePrefix", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListGroupsForEntityFilters_GroupNamePrefix})
-var sListResourcesFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourcesFilters, Members: &mListResourcesFilters, Type: smithy.ShapeTypeStructure, Ext: &eListResourcesFilters})
-var sListResourcesFilters_NamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NamePrefix", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListResourcesFilters_NamePrefix})
-var sListResourcesFilters_PrimaryEmailPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryEmailPrefix", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListResourcesFilters_PrimaryEmailPrefix})
-var sListResourcesFilters_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iEntityState, Members: &mEntityState, Type: smithy.ShapeTypeEnum, Ext: &eListResourcesFilters_State})
-var sListUsersFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUsersFilters, Members: &mListUsersFilters, Type: smithy.ShapeTypeStructure, Ext: &eListUsersFilters})
-var sListUsersFilters_UsernamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsernamePrefix", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListUsersFilters_UsernamePrefix})
-var sListUsersFilters_DisplayNamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayNamePrefix", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eListUsersFilters_DisplayNamePrefix})
-var sListUsersFilters_PrimaryEmailPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryEmailPrefix", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListUsersFilters_PrimaryEmailPrefix})
-var sListUsersFilters_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iEntityState, Members: &mEntityState, Type: smithy.ShapeTypeEnum, Ext: &eListUsersFilters_State})
-var sListUsersFilters_IdentityProviderUserIdPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderUserIdPrefix", ID: &i_IdentityProviderUserIdPrefix, Type: smithy.ShapeTypeString, Ext: &eListUsersFilters_IdentityProviderUserIdPrefix})
-var s_LogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogGroupArn, Type: smithy.ShapeTypeString, Ext: &e_LogGroupArn})
-var s_MailboxExportErrorInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MailboxExportErrorInfo, Type: smithy.ShapeTypeString, Ext: &e_MailboxExportErrorInfo})
-var sMailboxExportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMailboxExportJob, Members: &mMailboxExportJob, Type: smithy.ShapeTypeStructure, Ext: &eMailboxExportJob})
-var sMailboxExportJob_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_MailboxExportJobId, Type: smithy.ShapeTypeString, Ext: &eMailboxExportJob_JobId})
-var sMailboxExportJob_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eMailboxExportJob_EntityId})
-var sMailboxExportJob_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eMailboxExportJob_Description})
-var sMailboxExportJob_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketName", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eMailboxExportJob_S3BucketName})
-var sMailboxExportJob_S3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Path", ID: &i_S3ObjectKey, Type: smithy.ShapeTypeString, Ext: &eMailboxExportJob_S3Path})
-var sMailboxExportJob_EstimatedProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EstimatedProgress", ID: &i_Percentage, Type: smithy.ShapeTypeInteger, Ext: &eMailboxExportJob_EstimatedProgress})
-var sMailboxExportJob_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iMailboxExportJobState, Members: &mMailboxExportJobState, Type: smithy.ShapeTypeEnum, Ext: &eMailboxExportJob_State})
-var sMailboxExportJob_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMailboxExportJob_StartTime})
-var sMailboxExportJob_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMailboxExportJob_EndTime})
-var s_MailboxExportJobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MailboxExportJobId, Type: smithy.ShapeTypeString, Ext: &e_MailboxExportJobId})
-var sMailboxExportJobState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMailboxExportJobState, Members: &mMailboxExportJobState, Type: smithy.ShapeTypeEnum, Ext: &eMailboxExportJobState})
-var sMailboxExportJobState_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMailboxExportJobState_RUNNING})
-var sMailboxExportJobState_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMailboxExportJobState_COMPLETED})
-var sMailboxExportJobState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMailboxExportJobState_FAILED})
-var sMailboxExportJobState_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMailboxExportJobState_CANCELLED})
-var s_MailboxQuota = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MailboxQuota, Type: smithy.ShapeTypeInteger, Ext: &e_MailboxQuota})
-var s_MailboxSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MailboxSize, Type: smithy.ShapeTypeDouble, Ext: &e_MailboxSize})
-var sMailDomainInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMailDomainInUseException, Members: &mMailDomainInUseException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eMailDomainInUseException})
-var sMailDomainInUseException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eMailDomainInUseException_Message})
-var sMailDomainNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMailDomainNotFoundException, Members: &mMailDomainNotFoundException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eMailDomainNotFoundException})
-var sMailDomainNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eMailDomainNotFoundException_Message})
-var s_MailDomains = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MailDomains, Members: &m_MailDomains, Type: smithy.ShapeTypeList, Ext: &e_MailDomains})
-var s_MailDomains_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMailDomainSummary, Members: &mMailDomainSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MailDomains_member})
-var sMailDomainStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMailDomainStateException, Members: &mMailDomainStateException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eMailDomainStateException})
-var sMailDomainStateException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eMailDomainStateException_Message})
-var sMailDomainSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMailDomainSummary, Members: &mMailDomainSummary, Type: smithy.ShapeTypeStructure, Ext: &eMailDomainSummary})
-var sMailDomainSummary_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eMailDomainSummary_DomainName})
-var sMailDomainSummary_DefaultDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultDomain", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eMailDomainSummary_DefaultDomain})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMember = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMember, Members: &mMember, Type: smithy.ShapeTypeStructure, Ext: &eMember})
-var sMember_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eMember_Id})
-var sMember_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eMember_Name})
-var sMember_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iMemberType, Members: &mMemberType, Type: smithy.ShapeTypeEnum, Ext: &eMember_Type})
-var sMember_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iEntityState, Members: &mEntityState, Type: smithy.ShapeTypeEnum, Ext: &eMember_State})
-var sMember_EnabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMember_EnabledDate})
-var sMember_DisabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMember_DisabledDate})
-var s_Members = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Members, Members: &m_Members, Type: smithy.ShapeTypeList, Ext: &e_Members})
-var s_Members_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMember, Members: &mMember, Type: smithy.ShapeTypeStructure, Ext: &e_Members_member})
-var sMemberType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemberType, Members: &mMemberType, Type: smithy.ShapeTypeEnum, Ext: &eMemberType})
-var sMemberType_GROUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GROUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemberType_GROUP})
-var sMemberType_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemberType_USER})
-var sMobileDeviceAccessMatchedRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMobileDeviceAccessMatchedRule, Members: &mMobileDeviceAccessMatchedRule, Type: smithy.ShapeTypeStructure, Ext: &eMobileDeviceAccessMatchedRule})
-var sMobileDeviceAccessMatchedRule_MobileDeviceAccessRuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MobileDeviceAccessRuleId", ID: &i_MobileDeviceAccessRuleId, Type: smithy.ShapeTypeString, Ext: &eMobileDeviceAccessMatchedRule_MobileDeviceAccessRuleId})
-var sMobileDeviceAccessMatchedRule_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_MobileDeviceAccessRuleName, Type: smithy.ShapeTypeString, Ext: &eMobileDeviceAccessMatchedRule_Name})
-var s_MobileDeviceAccessMatchedRuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MobileDeviceAccessMatchedRuleList, Members: &m_MobileDeviceAccessMatchedRuleList, Type: smithy.ShapeTypeList, Ext: &e_MobileDeviceAccessMatchedRuleList})
-var s_MobileDeviceAccessMatchedRuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMobileDeviceAccessMatchedRule, Members: &mMobileDeviceAccessMatchedRule, Type: smithy.ShapeTypeStructure, Ext: &e_MobileDeviceAccessMatchedRuleList_member})
-var sMobileDeviceAccessOverride = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMobileDeviceAccessOverride, Members: &mMobileDeviceAccessOverride, Type: smithy.ShapeTypeStructure, Ext: &eMobileDeviceAccessOverride})
-var sMobileDeviceAccessOverride_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eMobileDeviceAccessOverride_UserId})
-var sMobileDeviceAccessOverride_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_DeviceId, Type: smithy.ShapeTypeString, Ext: &eMobileDeviceAccessOverride_DeviceId})
-var sMobileDeviceAccessOverride_Effect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Effect", ID: &iMobileDeviceAccessRuleEffect, Members: &mMobileDeviceAccessRuleEffect, Type: smithy.ShapeTypeEnum, Ext: &eMobileDeviceAccessOverride_Effect})
-var sMobileDeviceAccessOverride_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_MobileDeviceAccessRuleDescription, Type: smithy.ShapeTypeString, Ext: &eMobileDeviceAccessOverride_Description})
-var sMobileDeviceAccessOverride_DateCreated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateCreated", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMobileDeviceAccessOverride_DateCreated})
-var sMobileDeviceAccessOverride_DateModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateModified", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMobileDeviceAccessOverride_DateModified})
-var s_MobileDeviceAccessOverridesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MobileDeviceAccessOverridesList, Members: &m_MobileDeviceAccessOverridesList, Type: smithy.ShapeTypeList, Ext: &e_MobileDeviceAccessOverridesList})
-var s_MobileDeviceAccessOverridesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMobileDeviceAccessOverride, Members: &mMobileDeviceAccessOverride, Type: smithy.ShapeTypeStructure, Ext: &e_MobileDeviceAccessOverridesList_member})
-var sMobileDeviceAccessRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMobileDeviceAccessRule, Members: &mMobileDeviceAccessRule, Type: smithy.ShapeTypeStructure, Ext: &eMobileDeviceAccessRule})
-var sMobileDeviceAccessRule_MobileDeviceAccessRuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MobileDeviceAccessRuleId", ID: &i_MobileDeviceAccessRuleId, Type: smithy.ShapeTypeString, Ext: &eMobileDeviceAccessRule_MobileDeviceAccessRuleId})
-var sMobileDeviceAccessRule_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_MobileDeviceAccessRuleName, Type: smithy.ShapeTypeString, Ext: &eMobileDeviceAccessRule_Name})
-var sMobileDeviceAccessRule_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_MobileDeviceAccessRuleDescription, Type: smithy.ShapeTypeString, Ext: &eMobileDeviceAccessRule_Description})
-var sMobileDeviceAccessRule_Effect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Effect", ID: &iMobileDeviceAccessRuleEffect, Members: &mMobileDeviceAccessRuleEffect, Type: smithy.ShapeTypeEnum, Ext: &eMobileDeviceAccessRule_Effect})
-var sMobileDeviceAccessRule_DeviceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceTypes", ID: &i_DeviceTypeList, Members: &m_DeviceTypeList, Type: smithy.ShapeTypeList, Ext: &eMobileDeviceAccessRule_DeviceTypes})
-var sMobileDeviceAccessRule_NotDeviceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotDeviceTypes", ID: &i_DeviceTypeList, Members: &m_DeviceTypeList, Type: smithy.ShapeTypeList, Ext: &eMobileDeviceAccessRule_NotDeviceTypes})
-var sMobileDeviceAccessRule_DeviceModels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceModels", ID: &i_DeviceModelList, Members: &m_DeviceModelList, Type: smithy.ShapeTypeList, Ext: &eMobileDeviceAccessRule_DeviceModels})
-var sMobileDeviceAccessRule_NotDeviceModels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotDeviceModels", ID: &i_DeviceModelList, Members: &m_DeviceModelList, Type: smithy.ShapeTypeList, Ext: &eMobileDeviceAccessRule_NotDeviceModels})
-var sMobileDeviceAccessRule_DeviceOperatingSystems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceOperatingSystems", ID: &i_DeviceOperatingSystemList, Members: &m_DeviceOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &eMobileDeviceAccessRule_DeviceOperatingSystems})
-var sMobileDeviceAccessRule_NotDeviceOperatingSystems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotDeviceOperatingSystems", ID: &i_DeviceOperatingSystemList, Members: &m_DeviceOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &eMobileDeviceAccessRule_NotDeviceOperatingSystems})
-var sMobileDeviceAccessRule_DeviceUserAgents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceUserAgents", ID: &i_DeviceUserAgentList, Members: &m_DeviceUserAgentList, Type: smithy.ShapeTypeList, Ext: &eMobileDeviceAccessRule_DeviceUserAgents})
-var sMobileDeviceAccessRule_NotDeviceUserAgents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotDeviceUserAgents", ID: &i_DeviceUserAgentList, Members: &m_DeviceUserAgentList, Type: smithy.ShapeTypeList, Ext: &eMobileDeviceAccessRule_NotDeviceUserAgents})
-var sMobileDeviceAccessRule_DateCreated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateCreated", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMobileDeviceAccessRule_DateCreated})
-var sMobileDeviceAccessRule_DateModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateModified", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMobileDeviceAccessRule_DateModified})
-var s_MobileDeviceAccessRuleDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MobileDeviceAccessRuleDescription, Type: smithy.ShapeTypeString, Ext: &e_MobileDeviceAccessRuleDescription})
-var sMobileDeviceAccessRuleEffect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMobileDeviceAccessRuleEffect, Members: &mMobileDeviceAccessRuleEffect, Type: smithy.ShapeTypeEnum, Ext: &eMobileDeviceAccessRuleEffect})
-var sMobileDeviceAccessRuleEffect_ALLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMobileDeviceAccessRuleEffect_ALLOW})
-var sMobileDeviceAccessRuleEffect_DENY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DENY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMobileDeviceAccessRuleEffect_DENY})
-var s_MobileDeviceAccessRuleId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MobileDeviceAccessRuleId, Type: smithy.ShapeTypeString, Ext: &e_MobileDeviceAccessRuleId})
-var s_MobileDeviceAccessRuleName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MobileDeviceAccessRuleName, Type: smithy.ShapeTypeString, Ext: &e_MobileDeviceAccessRuleName})
-var s_MobileDeviceAccessRulesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MobileDeviceAccessRulesList, Members: &m_MobileDeviceAccessRulesList, Type: smithy.ShapeTypeList, Ext: &e_MobileDeviceAccessRulesList})
-var s_MobileDeviceAccessRulesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMobileDeviceAccessRule, Members: &mMobileDeviceAccessRule, Type: smithy.ShapeTypeStructure, Ext: &e_MobileDeviceAccessRulesList_member})
-var sNameAvailabilityException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNameAvailabilityException, Members: &mNameAvailabilityException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eNameAvailabilityException})
-var sNameAvailabilityException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNameAvailabilityException_Message})
-var s_NewResourceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NewResourceDescription, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_NewResourceDescription})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &e_OrganizationId})
-var s_OrganizationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationName, Type: smithy.ShapeTypeString, Ext: &e_OrganizationName})
-var sOrganizationNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationNotFoundException, Members: &mOrganizationNotFoundException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationNotFoundException})
-var sOrganizationNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eOrganizationNotFoundException_Message})
-var sOrganizationStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationStateException, Members: &mOrganizationStateException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationStateException})
-var sOrganizationStateException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eOrganizationStateException_Message})
-var s_OrganizationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationSummaries, Members: &m_OrganizationSummaries, Type: smithy.ShapeTypeList, Ext: &e_OrganizationSummaries})
-var s_OrganizationSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrganizationSummary, Members: &mOrganizationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_OrganizationSummaries_member})
-var sOrganizationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationSummary, Members: &mOrganizationSummary, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationSummary})
-var sOrganizationSummary_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eOrganizationSummary_OrganizationId})
-var sOrganizationSummary_Alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Alias", ID: &i_OrganizationName, Type: smithy.ShapeTypeString, Ext: &eOrganizationSummary_Alias})
-var sOrganizationSummary_DefaultMailDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultMailDomain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eOrganizationSummary_DefaultMailDomain})
-var sOrganizationSummary_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eOrganizationSummary_ErrorMessage})
-var sOrganizationSummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eOrganizationSummary_State})
-var s_Password = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Password, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_Password})
-var s_Percentage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Percentage, Type: smithy.ShapeTypeInteger, Ext: &e_Percentage})
-var sPermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPermission, Members: &mPermission, Type: smithy.ShapeTypeStructure, Ext: &ePermission})
-var sPermission_GranteeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GranteeId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &ePermission_GranteeId})
-var sPermission_GranteeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GranteeType", ID: &iMemberType, Members: &mMemberType, Type: smithy.ShapeTypeEnum, Ext: &ePermission_GranteeType})
-var sPermission_PermissionValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionValues", ID: &i_PermissionValues, Members: &m_PermissionValues, Type: smithy.ShapeTypeList, Ext: &ePermission_PermissionValues})
-var s_Permissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Permissions, Members: &m_Permissions, Type: smithy.ShapeTypeList, Ext: &e_Permissions})
-var s_Permissions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPermission, Members: &mPermission, Type: smithy.ShapeTypeStructure, Ext: &e_Permissions_member})
-var sPermissionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPermissionType, Members: &mPermissionType, Type: smithy.ShapeTypeEnum, Ext: &ePermissionType})
-var sPermissionType_FULL_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL_ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePermissionType_FULL_ACCESS})
-var sPermissionType_SEND_AS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEND_AS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePermissionType_SEND_AS})
-var sPermissionType_SEND_ON_BEHALF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEND_ON_BEHALF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePermissionType_SEND_ON_BEHALF})
-var s_PermissionValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PermissionValues, Members: &m_PermissionValues, Type: smithy.ShapeTypeList, Ext: &e_PermissionValues})
-var s_PermissionValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPermissionType, Members: &mPermissionType, Type: smithy.ShapeTypeEnum, Ext: &e_PermissionValues_member})
-var sPersonalAccessTokenConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPersonalAccessTokenConfiguration, Members: &mPersonalAccessTokenConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePersonalAccessTokenConfiguration})
-var sPersonalAccessTokenConfiguration_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iPersonalAccessTokenConfigurationStatus, Members: &mPersonalAccessTokenConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &ePersonalAccessTokenConfiguration_Status})
-var sPersonalAccessTokenConfiguration_LifetimeInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LifetimeInDays", ID: &i_PersonalAccessTokenLifetimeInDays, Type: smithy.ShapeTypeInteger, Ext: &ePersonalAccessTokenConfiguration_LifetimeInDays})
-var sPersonalAccessTokenConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPersonalAccessTokenConfigurationStatus, Members: &mPersonalAccessTokenConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &ePersonalAccessTokenConfigurationStatus})
-var sPersonalAccessTokenConfigurationStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePersonalAccessTokenConfigurationStatus_ACTIVE})
-var sPersonalAccessTokenConfigurationStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePersonalAccessTokenConfigurationStatus_INACTIVE})
-var s_PersonalAccessTokenId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PersonalAccessTokenId, Type: smithy.ShapeTypeString, Ext: &e_PersonalAccessTokenId})
-var s_PersonalAccessTokenLifetimeInDays = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PersonalAccessTokenLifetimeInDays, Type: smithy.ShapeTypeInteger, Ext: &e_PersonalAccessTokenLifetimeInDays})
-var s_PersonalAccessTokenName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PersonalAccessTokenName, Type: smithy.ShapeTypeString, Ext: &e_PersonalAccessTokenName})
-var s_PersonalAccessTokenScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PersonalAccessTokenScope, Type: smithy.ShapeTypeString, Ext: &e_PersonalAccessTokenScope})
-var s_PersonalAccessTokenScopeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PersonalAccessTokenScopeList, Members: &m_PersonalAccessTokenScopeList, Type: smithy.ShapeTypeList, Ext: &e_PersonalAccessTokenScopeList})
-var s_PersonalAccessTokenScopeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PersonalAccessTokenScope, Type: smithy.ShapeTypeString, Ext: &e_PersonalAccessTokenScopeList_member})
-var sPersonalAccessTokenSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPersonalAccessTokenSummary, Members: &mPersonalAccessTokenSummary, Type: smithy.ShapeTypeStructure, Ext: &ePersonalAccessTokenSummary})
-var sPersonalAccessTokenSummary_PersonalAccessTokenId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PersonalAccessTokenId", ID: &i_PersonalAccessTokenId, Type: smithy.ShapeTypeString, Ext: &ePersonalAccessTokenSummary_PersonalAccessTokenId})
-var sPersonalAccessTokenSummary_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &ePersonalAccessTokenSummary_UserId})
-var sPersonalAccessTokenSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PersonalAccessTokenName, Type: smithy.ShapeTypeString, Ext: &ePersonalAccessTokenSummary_Name})
-var sPersonalAccessTokenSummary_DateCreated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateCreated", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePersonalAccessTokenSummary_DateCreated})
-var sPersonalAccessTokenSummary_DateLastUsed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateLastUsed", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePersonalAccessTokenSummary_DateLastUsed})
-var sPersonalAccessTokenSummary_ExpiresTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePersonalAccessTokenSummary_ExpiresTime})
-var sPersonalAccessTokenSummary_Scopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scopes", ID: &i_PersonalAccessTokenScopeList, Members: &m_PersonalAccessTokenScopeList, Type: smithy.ShapeTypeList, Ext: &ePersonalAccessTokenSummary_Scopes})
-var s_PersonalAccessTokenSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PersonalAccessTokenSummaryList, Members: &m_PersonalAccessTokenSummaryList, Type: smithy.ShapeTypeList, Ext: &e_PersonalAccessTokenSummaryList})
-var s_PersonalAccessTokenSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPersonalAccessTokenSummary, Members: &mPersonalAccessTokenSummary, Type: smithy.ShapeTypeStructure, Ext: &e_PersonalAccessTokenSummaryList_member})
-var s_PolicyDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyDescription, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_PolicyDescription})
-var sRedactedEwsAvailabilityProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedactedEwsAvailabilityProvider, Members: &mRedactedEwsAvailabilityProvider, Type: smithy.ShapeTypeStructure, Ext: &eRedactedEwsAvailabilityProvider})
-var sRedactedEwsAvailabilityProvider_EwsEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EwsEndpoint", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eRedactedEwsAvailabilityProvider_EwsEndpoint})
-var sRedactedEwsAvailabilityProvider_EwsUsername = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EwsUsername", ID: &i_ExternalUserName, Type: smithy.ShapeTypeString, Ext: &eRedactedEwsAvailabilityProvider_EwsUsername})
-var sReservedNameException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReservedNameException, Members: &mReservedNameException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eReservedNameException})
-var sReservedNameException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReservedNameException_Message})
-var sResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResource, Members: &mResource, Type: smithy.ShapeTypeStructure, Ext: &eResource})
-var sResource_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eResource_Id})
-var sResource_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eResource_Email})
-var sResource_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eResource_Name})
-var sResource_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResource_Type})
-var sResource_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iEntityState, Members: &mEntityState, Type: smithy.ShapeTypeEnum, Ext: &eResource_State})
-var sResource_EnabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResource_EnabledDate})
-var sResource_DisabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResource_DisabledDate})
-var sResource_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eResource_Description})
-var s_ResourceDelegates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceDelegates, Members: &m_ResourceDelegates, Type: smithy.ShapeTypeList, Ext: &e_ResourceDelegates})
-var s_ResourceDelegates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDelegate, Members: &mDelegate, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceDelegates_member})
-var s_ResourceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceDescription, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_ResourceDescription})
-var s_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_ResourceId})
-var s_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceName})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_Resources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Resources, Members: &m_Resources, Type: smithy.ShapeTypeList, Ext: &e_Resources})
-var s_Resources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResource, Members: &mResource, Type: smithy.ShapeTypeStructure, Ext: &e_Resources_member})
-var sResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceType})
-var sResourceType_ROOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_ROOM})
-var sResourceType_EQUIPMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUIPMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_EQUIPMENT})
-var sRetentionAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetentionAction, Members: &mRetentionAction, Type: smithy.ShapeTypeEnum, Ext: &eRetentionAction})
-var sRetentionAction_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionAction_NONE})
-var sRetentionAction_DELETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionAction_DELETE})
-var sRetentionAction_PERMANENTLY_DELETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PERMANENTLY_DELETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionAction_PERMANENTLY_DELETE})
-var s_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetentionPeriod, Type: smithy.ShapeTypeInteger, Ext: &e_RetentionPeriod})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var s_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &e_S3BucketName})
-var s_S3ObjectKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3ObjectKey, Type: smithy.ShapeTypeString, Ext: &e_S3ObjectKey})
-var s_ShortString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ShortString, Type: smithy.ShapeTypeString, Ext: &e_ShortString})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TargetUsers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetUsers, Members: &m_TargetUsers, Type: smithy.ShapeTypeList, Ext: &e_TargetUsers})
-var s_TargetUsers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &e_TargetUsers_member})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTooManyTagsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyTagsException, Members: &mTooManyTagsException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eTooManyTagsException})
-var sTooManyTagsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsException_Message})
-var sUnsupportedOperationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedOperationException, Members: &mUnsupportedOperationException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedOperationException})
-var sUnsupportedOperationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUnsupportedOperationException_Message})
-var s_Url = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &e_Url})
-var sUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eUser})
-var sUser_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eUser_Id})
-var sUser_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eUser_Email})
-var sUser_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eUser_Name})
-var sUser_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUser_DisplayName})
-var sUser_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iEntityState, Members: &mEntityState, Type: smithy.ShapeTypeEnum, Ext: &eUser_State})
-var sUser_UserRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserRole", ID: &iUserRole, Members: &mUserRole, Type: smithy.ShapeTypeEnum, Ext: &eUser_UserRole})
-var sUser_EnabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUser_EnabledDate})
-var sUser_DisabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUser_DisabledDate})
-var sUser_IdentityProviderUserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderUserId", ID: &i_IdentityProviderUserId, Type: smithy.ShapeTypeString, Ext: &eUser_IdentityProviderUserId})
-var sUser_IdentityProviderIdentityStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderIdentityStoreId", ID: &i_IdentityProviderIdentityStoreId, Type: smithy.ShapeTypeString, Ext: &eUser_IdentityProviderIdentityStoreId})
-var s_UserAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserAttribute, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_UserAttribute})
-var s_UserIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserIdList, Members: &m_UserIdList, Type: smithy.ShapeTypeList, Ext: &e_UserIdList})
-var s_UserIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &e_UserIdList_member})
-var s_UserName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &e_UserName})
-var sUserRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserRole, Members: &mUserRole, Type: smithy.ShapeTypeEnum, Ext: &eUserRole})
-var sUserRole_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserRole_USER})
-var sUserRole_RESOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserRole_RESOURCE})
-var sUserRole_SYSTEM_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYSTEM_USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserRole_SYSTEM_USER})
-var sUserRole_REMOTE_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOTE_USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserRole_REMOTE_USER})
-var s_Users = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Users, Members: &m_Users, Type: smithy.ShapeTypeList, Ext: &e_Users})
-var s_Users_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &e_Users_member})
-var s_WorkMailDomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkMailDomainName, Type: smithy.ShapeTypeString, Ext: &e_WorkMailDomainName})
-var s_WorkMailIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &e_WorkMailIdentifier})
-var sAssociateDelegateToResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDelegateToResourceRequest, Members: &mAssociateDelegateToResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateDelegateToResourceRequest})
-var sAssociateDelegateToResourceRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eAssociateDelegateToResourceRequest_OrganizationId})
-var sAssociateDelegateToResourceRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eAssociateDelegateToResourceRequest_ResourceId})
-var sAssociateDelegateToResourceRequest_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eAssociateDelegateToResourceRequest_EntityId})
-var sAssociateDelegateToResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDelegateToResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateDelegateToResourceResponse})
-var sAssociateMemberToGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateMemberToGroupRequest, Members: &mAssociateMemberToGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateMemberToGroupRequest})
-var sAssociateMemberToGroupRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eAssociateMemberToGroupRequest_OrganizationId})
-var sAssociateMemberToGroupRequest_GroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eAssociateMemberToGroupRequest_GroupId})
-var sAssociateMemberToGroupRequest_MemberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eAssociateMemberToGroupRequest_MemberId})
-var sAssociateMemberToGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateMemberToGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateMemberToGroupResponse})
-var sAssumeImpersonationRoleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssumeImpersonationRoleRequest, Members: &mAssumeImpersonationRoleRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssumeImpersonationRoleRequest})
-var sAssumeImpersonationRoleRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eAssumeImpersonationRoleRequest_OrganizationId})
-var sAssumeImpersonationRoleRequest_ImpersonationRoleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpersonationRoleId", ID: &i_ImpersonationRoleId, Type: smithy.ShapeTypeString, Ext: &eAssumeImpersonationRoleRequest_ImpersonationRoleId})
-var sAssumeImpersonationRoleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssumeImpersonationRoleResponse, Members: &mAssumeImpersonationRoleResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssumeImpersonationRoleResponse})
-var sAssumeImpersonationRoleResponse_Token = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Token", ID: &i_ImpersonationToken, Type: smithy.ShapeTypeString, Ext: &eAssumeImpersonationRoleResponse_Token})
-var sAssumeImpersonationRoleResponse_ExpiresIn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresIn", ID: &i_ExpiresIn, Type: smithy.ShapeTypeLong, Ext: &eAssumeImpersonationRoleResponse_ExpiresIn})
-var sCancelMailboxExportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelMailboxExportJobRequest, Members: &mCancelMailboxExportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelMailboxExportJobRequest})
-var sCancelMailboxExportJobRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyClientToken, Type: smithy.ShapeTypeString, Ext: &eCancelMailboxExportJobRequest_ClientToken})
-var sCancelMailboxExportJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_MailboxExportJobId, Type: smithy.ShapeTypeString, Ext: &eCancelMailboxExportJobRequest_JobId})
-var sCancelMailboxExportJobRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eCancelMailboxExportJobRequest_OrganizationId})
-var sCancelMailboxExportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelMailboxExportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelMailboxExportJobResponse})
-var sCreateAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAliasRequest, Members: &mCreateAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAliasRequest})
-var sCreateAliasRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eCreateAliasRequest_OrganizationId})
-var sCreateAliasRequest_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateAliasRequest_EntityId})
-var sCreateAliasRequest_Alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Alias", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eCreateAliasRequest_Alias})
-var sCreateAliasResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAliasResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAliasResponse})
-var sCreateAvailabilityConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAvailabilityConfigurationRequest, Members: &mCreateAvailabilityConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAvailabilityConfigurationRequest})
-var sCreateAvailabilityConfigurationRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateAvailabilityConfigurationRequest_ClientToken})
-var sCreateAvailabilityConfigurationRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eCreateAvailabilityConfigurationRequest_OrganizationId})
-var sCreateAvailabilityConfigurationRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCreateAvailabilityConfigurationRequest_DomainName})
-var sCreateAvailabilityConfigurationRequest_EwsProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EwsProvider", ID: &iEwsAvailabilityProvider, Members: &mEwsAvailabilityProvider, Type: smithy.ShapeTypeStructure, Ext: &eCreateAvailabilityConfigurationRequest_EwsProvider})
-var sCreateAvailabilityConfigurationRequest_LambdaProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaProvider", ID: &iLambdaAvailabilityProvider, Members: &mLambdaAvailabilityProvider, Type: smithy.ShapeTypeStructure, Ext: &eCreateAvailabilityConfigurationRequest_LambdaProvider})
-var sCreateAvailabilityConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAvailabilityConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAvailabilityConfigurationResponse})
-var sCreateGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGroupRequest, Members: &mCreateGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateGroupRequest})
-var sCreateGroupRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eCreateGroupRequest_OrganizationId})
-var sCreateGroupRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eCreateGroupRequest_Name})
-var sCreateGroupRequest_HiddenFromGlobalAddressList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HiddenFromGlobalAddressList", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateGroupRequest_HiddenFromGlobalAddressList})
-var sCreateGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGroupResponse, Members: &mCreateGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateGroupResponse})
-var sCreateGroupResponse_GroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateGroupResponse_GroupId})
-var sCreateIdentityCenterApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIdentityCenterApplicationRequest, Members: &mCreateIdentityCenterApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateIdentityCenterApplicationRequest})
-var sCreateIdentityCenterApplicationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_IdentityCenterApplicationName, Type: smithy.ShapeTypeString, Ext: &eCreateIdentityCenterApplicationRequest_Name})
-var sCreateIdentityCenterApplicationRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eCreateIdentityCenterApplicationRequest_InstanceArn})
-var sCreateIdentityCenterApplicationRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateIdentityCenterApplicationRequest_ClientToken})
-var sCreateIdentityCenterApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIdentityCenterApplicationResponse, Members: &mCreateIdentityCenterApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateIdentityCenterApplicationResponse})
-var sCreateIdentityCenterApplicationResponse_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eCreateIdentityCenterApplicationResponse_ApplicationArn})
-var sCreateImpersonationRoleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateImpersonationRoleRequest, Members: &mCreateImpersonationRoleRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateImpersonationRoleRequest})
-var sCreateImpersonationRoleRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateImpersonationRoleRequest_ClientToken})
-var sCreateImpersonationRoleRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eCreateImpersonationRoleRequest_OrganizationId})
-var sCreateImpersonationRoleRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ImpersonationRoleName, Type: smithy.ShapeTypeString, Ext: &eCreateImpersonationRoleRequest_Name})
-var sCreateImpersonationRoleRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iImpersonationRoleType, Members: &mImpersonationRoleType, Type: smithy.ShapeTypeEnum, Ext: &eCreateImpersonationRoleRequest_Type})
-var sCreateImpersonationRoleRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ImpersonationRoleDescription, Type: smithy.ShapeTypeString, Ext: &eCreateImpersonationRoleRequest_Description})
-var sCreateImpersonationRoleRequest_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_ImpersonationRuleList, Members: &m_ImpersonationRuleList, Type: smithy.ShapeTypeList, Ext: &eCreateImpersonationRoleRequest_Rules})
-var sCreateImpersonationRoleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateImpersonationRoleResponse, Members: &mCreateImpersonationRoleResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateImpersonationRoleResponse})
-var sCreateImpersonationRoleResponse_ImpersonationRoleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpersonationRoleId", ID: &i_ImpersonationRoleId, Type: smithy.ShapeTypeString, Ext: &eCreateImpersonationRoleResponse_ImpersonationRoleId})
-var sCreateMobileDeviceAccessRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMobileDeviceAccessRuleRequest, Members: &mCreateMobileDeviceAccessRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateMobileDeviceAccessRuleRequest})
-var sCreateMobileDeviceAccessRuleRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eCreateMobileDeviceAccessRuleRequest_OrganizationId})
-var sCreateMobileDeviceAccessRuleRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateMobileDeviceAccessRuleRequest_ClientToken})
-var sCreateMobileDeviceAccessRuleRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_MobileDeviceAccessRuleName, Type: smithy.ShapeTypeString, Ext: &eCreateMobileDeviceAccessRuleRequest_Name})
-var sCreateMobileDeviceAccessRuleRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_MobileDeviceAccessRuleDescription, Type: smithy.ShapeTypeString, Ext: &eCreateMobileDeviceAccessRuleRequest_Description})
-var sCreateMobileDeviceAccessRuleRequest_Effect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Effect", ID: &iMobileDeviceAccessRuleEffect, Members: &mMobileDeviceAccessRuleEffect, Type: smithy.ShapeTypeEnum, Ext: &eCreateMobileDeviceAccessRuleRequest_Effect})
-var sCreateMobileDeviceAccessRuleRequest_DeviceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceTypes", ID: &i_DeviceTypeList, Members: &m_DeviceTypeList, Type: smithy.ShapeTypeList, Ext: &eCreateMobileDeviceAccessRuleRequest_DeviceTypes})
-var sCreateMobileDeviceAccessRuleRequest_NotDeviceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotDeviceTypes", ID: &i_DeviceTypeList, Members: &m_DeviceTypeList, Type: smithy.ShapeTypeList, Ext: &eCreateMobileDeviceAccessRuleRequest_NotDeviceTypes})
-var sCreateMobileDeviceAccessRuleRequest_DeviceModels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceModels", ID: &i_DeviceModelList, Members: &m_DeviceModelList, Type: smithy.ShapeTypeList, Ext: &eCreateMobileDeviceAccessRuleRequest_DeviceModels})
-var sCreateMobileDeviceAccessRuleRequest_NotDeviceModels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotDeviceModels", ID: &i_DeviceModelList, Members: &m_DeviceModelList, Type: smithy.ShapeTypeList, Ext: &eCreateMobileDeviceAccessRuleRequest_NotDeviceModels})
-var sCreateMobileDeviceAccessRuleRequest_DeviceOperatingSystems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceOperatingSystems", ID: &i_DeviceOperatingSystemList, Members: &m_DeviceOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &eCreateMobileDeviceAccessRuleRequest_DeviceOperatingSystems})
-var sCreateMobileDeviceAccessRuleRequest_NotDeviceOperatingSystems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotDeviceOperatingSystems", ID: &i_DeviceOperatingSystemList, Members: &m_DeviceOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &eCreateMobileDeviceAccessRuleRequest_NotDeviceOperatingSystems})
-var sCreateMobileDeviceAccessRuleRequest_DeviceUserAgents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceUserAgents", ID: &i_DeviceUserAgentList, Members: &m_DeviceUserAgentList, Type: smithy.ShapeTypeList, Ext: &eCreateMobileDeviceAccessRuleRequest_DeviceUserAgents})
-var sCreateMobileDeviceAccessRuleRequest_NotDeviceUserAgents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotDeviceUserAgents", ID: &i_DeviceUserAgentList, Members: &m_DeviceUserAgentList, Type: smithy.ShapeTypeList, Ext: &eCreateMobileDeviceAccessRuleRequest_NotDeviceUserAgents})
-var sCreateMobileDeviceAccessRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMobileDeviceAccessRuleResponse, Members: &mCreateMobileDeviceAccessRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateMobileDeviceAccessRuleResponse})
-var sCreateMobileDeviceAccessRuleResponse_MobileDeviceAccessRuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MobileDeviceAccessRuleId", ID: &i_MobileDeviceAccessRuleId, Type: smithy.ShapeTypeString, Ext: &eCreateMobileDeviceAccessRuleResponse_MobileDeviceAccessRuleId})
-var sCreateOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOrganizationRequest, Members: &mCreateOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateOrganizationRequest})
-var sCreateOrganizationRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eCreateOrganizationRequest_DirectoryId})
-var sCreateOrganizationRequest_Alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Alias", ID: &i_OrganizationName, Type: smithy.ShapeTypeString, Ext: &eCreateOrganizationRequest_Alias})
-var sCreateOrganizationRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateOrganizationRequest_ClientToken})
-var sCreateOrganizationRequest_Domains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domains", ID: &i_Domains, Members: &m_Domains, Type: smithy.ShapeTypeList, Ext: &eCreateOrganizationRequest_Domains})
-var sCreateOrganizationRequest_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateOrganizationRequest_KmsKeyArn})
-var sCreateOrganizationRequest_EnableInteroperability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableInteroperability", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateOrganizationRequest_EnableInteroperability})
-var sCreateOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOrganizationResponse, Members: &mCreateOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateOrganizationResponse})
-var sCreateOrganizationResponse_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eCreateOrganizationResponse_OrganizationId})
-var sCreateResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResourceRequest, Members: &mCreateResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateResourceRequest})
-var sCreateResourceRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eCreateResourceRequest_OrganizationId})
-var sCreateResourceRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateResourceRequest_Name})
-var sCreateResourceRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eCreateResourceRequest_Type})
-var sCreateResourceRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCreateResourceRequest_Description})
-var sCreateResourceRequest_HiddenFromGlobalAddressList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HiddenFromGlobalAddressList", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateResourceRequest_HiddenFromGlobalAddressList})
-var sCreateResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResourceResponse, Members: &mCreateResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateResourceResponse})
-var sCreateResourceResponse_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eCreateResourceResponse_ResourceId})
-var sCreateUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateUserRequest, Members: &mCreateUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateUserRequest})
-var sCreateUserRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_OrganizationId})
-var sCreateUserRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_Name})
-var sCreateUserRequest_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayName", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_DisplayName})
-var sCreateUserRequest_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_Password, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_Password})
-var sCreateUserRequest_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &iUserRole, Members: &mUserRole, Type: smithy.ShapeTypeEnum, Ext: &eCreateUserRequest_Role})
-var sCreateUserRequest_FirstName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FirstName", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_FirstName})
-var sCreateUserRequest_LastName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastName", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_LastName})
-var sCreateUserRequest_HiddenFromGlobalAddressList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HiddenFromGlobalAddressList", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateUserRequest_HiddenFromGlobalAddressList})
-var sCreateUserRequest_IdentityProviderUserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderUserId", ID: &i_IdentityProviderUserId, Type: smithy.ShapeTypeString, Ext: &eCreateUserRequest_IdentityProviderUserId})
-var sCreateUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateUserResponse, Members: &mCreateUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateUserResponse})
-var sCreateUserResponse_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateUserResponse_UserId})
-var sDeleteAccessControlRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccessControlRuleRequest, Members: &mDeleteAccessControlRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAccessControlRuleRequest})
-var sDeleteAccessControlRuleRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeleteAccessControlRuleRequest_OrganizationId})
-var sDeleteAccessControlRuleRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AccessControlRuleName, Type: smithy.ShapeTypeString, Ext: &eDeleteAccessControlRuleRequest_Name})
-var sDeleteAccessControlRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccessControlRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAccessControlRuleResponse})
-var sDeleteAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAliasRequest, Members: &mDeleteAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAliasRequest})
-var sDeleteAliasRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeleteAliasRequest_OrganizationId})
-var sDeleteAliasRequest_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteAliasRequest_EntityId})
-var sDeleteAliasRequest_Alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Alias", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eDeleteAliasRequest_Alias})
-var sDeleteAliasResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAliasResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAliasResponse})
-var sDeleteAvailabilityConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAvailabilityConfigurationRequest, Members: &mDeleteAvailabilityConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAvailabilityConfigurationRequest})
-var sDeleteAvailabilityConfigurationRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeleteAvailabilityConfigurationRequest_OrganizationId})
-var sDeleteAvailabilityConfigurationRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDeleteAvailabilityConfigurationRequest_DomainName})
-var sDeleteAvailabilityConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAvailabilityConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAvailabilityConfigurationResponse})
-var sDeleteEmailMonitoringConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEmailMonitoringConfigurationRequest, Members: &mDeleteEmailMonitoringConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEmailMonitoringConfigurationRequest})
-var sDeleteEmailMonitoringConfigurationRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeleteEmailMonitoringConfigurationRequest_OrganizationId})
-var sDeleteEmailMonitoringConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEmailMonitoringConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEmailMonitoringConfigurationResponse})
-var sDeleteGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGroupRequest, Members: &mDeleteGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteGroupRequest})
-var sDeleteGroupRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeleteGroupRequest_OrganizationId})
-var sDeleteGroupRequest_GroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteGroupRequest_GroupId})
-var sDeleteGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteGroupResponse})
-var sDeleteIdentityCenterApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIdentityCenterApplicationRequest, Members: &mDeleteIdentityCenterApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIdentityCenterApplicationRequest})
-var sDeleteIdentityCenterApplicationRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteIdentityCenterApplicationRequest_ApplicationArn})
-var sDeleteIdentityCenterApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIdentityCenterApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIdentityCenterApplicationResponse})
-var sDeleteIdentityProviderConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIdentityProviderConfigurationRequest, Members: &mDeleteIdentityProviderConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIdentityProviderConfigurationRequest})
-var sDeleteIdentityProviderConfigurationRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeleteIdentityProviderConfigurationRequest_OrganizationId})
-var sDeleteIdentityProviderConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIdentityProviderConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIdentityProviderConfigurationResponse})
-var sDeleteImpersonationRoleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteImpersonationRoleRequest, Members: &mDeleteImpersonationRoleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteImpersonationRoleRequest})
-var sDeleteImpersonationRoleRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeleteImpersonationRoleRequest_OrganizationId})
-var sDeleteImpersonationRoleRequest_ImpersonationRoleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpersonationRoleId", ID: &i_ImpersonationRoleId, Type: smithy.ShapeTypeString, Ext: &eDeleteImpersonationRoleRequest_ImpersonationRoleId})
-var sDeleteImpersonationRoleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteImpersonationRoleResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteImpersonationRoleResponse})
-var sDeleteMailboxPermissionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMailboxPermissionsRequest, Members: &mDeleteMailboxPermissionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMailboxPermissionsRequest})
-var sDeleteMailboxPermissionsRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeleteMailboxPermissionsRequest_OrganizationId})
-var sDeleteMailboxPermissionsRequest_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteMailboxPermissionsRequest_EntityId})
-var sDeleteMailboxPermissionsRequest_GranteeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GranteeId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteMailboxPermissionsRequest_GranteeId})
-var sDeleteMailboxPermissionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMailboxPermissionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMailboxPermissionsResponse})
-var sDeleteMobileDeviceAccessOverrideRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMobileDeviceAccessOverrideRequest, Members: &mDeleteMobileDeviceAccessOverrideRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMobileDeviceAccessOverrideRequest})
-var sDeleteMobileDeviceAccessOverrideRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeleteMobileDeviceAccessOverrideRequest_OrganizationId})
-var sDeleteMobileDeviceAccessOverrideRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteMobileDeviceAccessOverrideRequest_UserId})
-var sDeleteMobileDeviceAccessOverrideRequest_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_DeviceId, Type: smithy.ShapeTypeString, Ext: &eDeleteMobileDeviceAccessOverrideRequest_DeviceId})
-var sDeleteMobileDeviceAccessOverrideResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMobileDeviceAccessOverrideResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMobileDeviceAccessOverrideResponse})
-var sDeleteMobileDeviceAccessRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMobileDeviceAccessRuleRequest, Members: &mDeleteMobileDeviceAccessRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMobileDeviceAccessRuleRequest})
-var sDeleteMobileDeviceAccessRuleRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeleteMobileDeviceAccessRuleRequest_OrganizationId})
-var sDeleteMobileDeviceAccessRuleRequest_MobileDeviceAccessRuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MobileDeviceAccessRuleId", ID: &i_MobileDeviceAccessRuleId, Type: smithy.ShapeTypeString, Ext: &eDeleteMobileDeviceAccessRuleRequest_MobileDeviceAccessRuleId})
-var sDeleteMobileDeviceAccessRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMobileDeviceAccessRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMobileDeviceAccessRuleResponse})
-var sDeleteOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOrganizationRequest, Members: &mDeleteOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteOrganizationRequest})
-var sDeleteOrganizationRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteOrganizationRequest_ClientToken})
-var sDeleteOrganizationRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeleteOrganizationRequest_OrganizationId})
-var sDeleteOrganizationRequest_DeleteDirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteDirectory", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteOrganizationRequest_DeleteDirectory})
-var sDeleteOrganizationRequest_ForceDelete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceDelete", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteOrganizationRequest_ForceDelete})
-var sDeleteOrganizationRequest_DeleteIdentityCenterApplication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteIdentityCenterApplication", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteOrganizationRequest_DeleteIdentityCenterApplication})
-var sDeleteOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOrganizationResponse, Members: &mDeleteOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteOrganizationResponse})
-var sDeleteOrganizationResponse_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeleteOrganizationResponse_OrganizationId})
-var sDeleteOrganizationResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDeleteOrganizationResponse_State})
-var sDeletePersonalAccessTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePersonalAccessTokenRequest, Members: &mDeletePersonalAccessTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePersonalAccessTokenRequest})
-var sDeletePersonalAccessTokenRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeletePersonalAccessTokenRequest_OrganizationId})
-var sDeletePersonalAccessTokenRequest_PersonalAccessTokenId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PersonalAccessTokenId", ID: &i_PersonalAccessTokenId, Type: smithy.ShapeTypeString, Ext: &eDeletePersonalAccessTokenRequest_PersonalAccessTokenId})
-var sDeletePersonalAccessTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePersonalAccessTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeletePersonalAccessTokenResponse})
-var sDeleteResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourceRequest, Members: &mDeleteResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourceRequest})
-var sDeleteResourceRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeleteResourceRequest_OrganizationId})
-var sDeleteResourceRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteResourceRequest_ResourceId})
-var sDeleteResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourceResponse})
-var sDeleteRetentionPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRetentionPolicyRequest, Members: &mDeleteRetentionPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRetentionPolicyRequest})
-var sDeleteRetentionPolicyRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeleteRetentionPolicyRequest_OrganizationId})
-var sDeleteRetentionPolicyRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ShortString, Type: smithy.ShapeTypeString, Ext: &eDeleteRetentionPolicyRequest_Id})
-var sDeleteRetentionPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRetentionPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRetentionPolicyResponse})
-var sDeleteUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteUserRequest, Members: &mDeleteUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteUserRequest})
-var sDeleteUserRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeleteUserRequest_OrganizationId})
-var sDeleteUserRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteUserRequest_UserId})
-var sDeleteUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteUserResponse})
-var sDeregisterFromWorkMailRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterFromWorkMailRequest, Members: &mDeregisterFromWorkMailRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterFromWorkMailRequest})
-var sDeregisterFromWorkMailRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeregisterFromWorkMailRequest_OrganizationId})
-var sDeregisterFromWorkMailRequest_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeregisterFromWorkMailRequest_EntityId})
-var sDeregisterFromWorkMailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterFromWorkMailResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterFromWorkMailResponse})
-var sDeregisterMailDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterMailDomainRequest, Members: &mDeregisterMailDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterMailDomainRequest})
-var sDeregisterMailDomainRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDeregisterMailDomainRequest_OrganizationId})
-var sDeregisterMailDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_WorkMailDomainName, Type: smithy.ShapeTypeString, Ext: &eDeregisterMailDomainRequest_DomainName})
-var sDeregisterMailDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterMailDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterMailDomainResponse})
-var sDescribeEmailMonitoringConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEmailMonitoringConfigurationRequest, Members: &mDescribeEmailMonitoringConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEmailMonitoringConfigurationRequest})
-var sDescribeEmailMonitoringConfigurationRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDescribeEmailMonitoringConfigurationRequest_OrganizationId})
-var sDescribeEmailMonitoringConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEmailMonitoringConfigurationResponse, Members: &mDescribeEmailMonitoringConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEmailMonitoringConfigurationResponse})
-var sDescribeEmailMonitoringConfigurationResponse_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eDescribeEmailMonitoringConfigurationResponse_RoleArn})
-var sDescribeEmailMonitoringConfigurationResponse_LogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogGroupArn", ID: &i_LogGroupArn, Type: smithy.ShapeTypeString, Ext: &eDescribeEmailMonitoringConfigurationResponse_LogGroupArn})
-var sDescribeEntityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEntityRequest, Members: &mDescribeEntityRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEntityRequest})
-var sDescribeEntityRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDescribeEntityRequest_OrganizationId})
-var sDescribeEntityRequest_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eDescribeEntityRequest_Email})
-var sDescribeEntityResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEntityResponse, Members: &mDescribeEntityResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEntityResponse})
-var sDescribeEntityResponse_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eDescribeEntityResponse_EntityId})
-var sDescribeEntityResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeEntityResponse_Name})
-var sDescribeEntityResponse_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iEntityType, Members: &mEntityType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeEntityResponse_Type})
-var sDescribeGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeGroupRequest, Members: &mDescribeGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeGroupRequest})
-var sDescribeGroupRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupRequest_OrganizationId})
-var sDescribeGroupRequest_GroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupRequest_GroupId})
-var sDescribeGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeGroupResponse, Members: &mDescribeGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeGroupResponse})
-var sDescribeGroupResponse_GroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupResponse_GroupId})
-var sDescribeGroupResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupResponse_Name})
-var sDescribeGroupResponse_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eDescribeGroupResponse_Email})
-var sDescribeGroupResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iEntityState, Members: &mEntityState, Type: smithy.ShapeTypeEnum, Ext: &eDescribeGroupResponse_State})
-var sDescribeGroupResponse_EnabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeGroupResponse_EnabledDate})
-var sDescribeGroupResponse_DisabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeGroupResponse_DisabledDate})
-var sDescribeGroupResponse_HiddenFromGlobalAddressList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HiddenFromGlobalAddressList", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeGroupResponse_HiddenFromGlobalAddressList})
-var sDescribeIdentityProviderConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeIdentityProviderConfigurationRequest, Members: &mDescribeIdentityProviderConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeIdentityProviderConfigurationRequest})
-var sDescribeIdentityProviderConfigurationRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDescribeIdentityProviderConfigurationRequest_OrganizationId})
-var sDescribeIdentityProviderConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeIdentityProviderConfigurationResponse, Members: &mDescribeIdentityProviderConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeIdentityProviderConfigurationResponse})
-var sDescribeIdentityProviderConfigurationResponse_AuthenticationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationMode", ID: &iIdentityProviderAuthenticationMode, Members: &mIdentityProviderAuthenticationMode, Type: smithy.ShapeTypeEnum, Ext: &eDescribeIdentityProviderConfigurationResponse_AuthenticationMode})
-var sDescribeIdentityProviderConfigurationResponse_IdentityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityCenterConfiguration", ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeIdentityProviderConfigurationResponse_IdentityCenterConfiguration})
-var sDescribeIdentityProviderConfigurationResponse_PersonalAccessTokenConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PersonalAccessTokenConfiguration", ID: &iPersonalAccessTokenConfiguration, Members: &mPersonalAccessTokenConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeIdentityProviderConfigurationResponse_PersonalAccessTokenConfiguration})
-var sDescribeInboundDmarcSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInboundDmarcSettingsRequest, Members: &mDescribeInboundDmarcSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInboundDmarcSettingsRequest})
-var sDescribeInboundDmarcSettingsRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDescribeInboundDmarcSettingsRequest_OrganizationId})
-var sDescribeInboundDmarcSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInboundDmarcSettingsResponse, Members: &mDescribeInboundDmarcSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInboundDmarcSettingsResponse})
-var sDescribeInboundDmarcSettingsResponse_Enforced = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enforced", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeInboundDmarcSettingsResponse_Enforced})
-var sDescribeMailboxExportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMailboxExportJobRequest, Members: &mDescribeMailboxExportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMailboxExportJobRequest})
-var sDescribeMailboxExportJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_MailboxExportJobId, Type: smithy.ShapeTypeString, Ext: &eDescribeMailboxExportJobRequest_JobId})
-var sDescribeMailboxExportJobRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDescribeMailboxExportJobRequest_OrganizationId})
-var sDescribeMailboxExportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMailboxExportJobResponse, Members: &mDescribeMailboxExportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMailboxExportJobResponse})
-var sDescribeMailboxExportJobResponse_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eDescribeMailboxExportJobResponse_EntityId})
-var sDescribeMailboxExportJobResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eDescribeMailboxExportJobResponse_Description})
-var sDescribeMailboxExportJobResponse_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eDescribeMailboxExportJobResponse_RoleArn})
-var sDescribeMailboxExportJobResponse_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eDescribeMailboxExportJobResponse_KmsKeyArn})
-var sDescribeMailboxExportJobResponse_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketName", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eDescribeMailboxExportJobResponse_S3BucketName})
-var sDescribeMailboxExportJobResponse_S3Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Prefix", ID: &i_S3ObjectKey, Type: smithy.ShapeTypeString, Ext: &eDescribeMailboxExportJobResponse_S3Prefix})
-var sDescribeMailboxExportJobResponse_S3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Path", ID: &i_S3ObjectKey, Type: smithy.ShapeTypeString, Ext: &eDescribeMailboxExportJobResponse_S3Path})
-var sDescribeMailboxExportJobResponse_EstimatedProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EstimatedProgress", ID: &i_Percentage, Type: smithy.ShapeTypeInteger, Ext: &eDescribeMailboxExportJobResponse_EstimatedProgress})
-var sDescribeMailboxExportJobResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iMailboxExportJobState, Members: &mMailboxExportJobState, Type: smithy.ShapeTypeEnum, Ext: &eDescribeMailboxExportJobResponse_State})
-var sDescribeMailboxExportJobResponse_ErrorInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorInfo", ID: &i_MailboxExportErrorInfo, Type: smithy.ShapeTypeString, Ext: &eDescribeMailboxExportJobResponse_ErrorInfo})
-var sDescribeMailboxExportJobResponse_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeMailboxExportJobResponse_StartTime})
-var sDescribeMailboxExportJobResponse_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeMailboxExportJobResponse_EndTime})
-var sDescribeOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganizationRequest, Members: &mDescribeOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeOrganizationRequest})
-var sDescribeOrganizationRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDescribeOrganizationRequest_OrganizationId})
-var sDescribeOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganizationResponse, Members: &mDescribeOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeOrganizationResponse})
-var sDescribeOrganizationResponse_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDescribeOrganizationResponse_OrganizationId})
-var sDescribeOrganizationResponse_Alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Alias", ID: &i_OrganizationName, Type: smithy.ShapeTypeString, Ext: &eDescribeOrganizationResponse_Alias})
-var sDescribeOrganizationResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeOrganizationResponse_State})
-var sDescribeOrganizationResponse_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeOrganizationResponse_DirectoryId})
-var sDescribeOrganizationResponse_DirectoryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeOrganizationResponse_DirectoryType})
-var sDescribeOrganizationResponse_DefaultMailDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultMailDomain", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeOrganizationResponse_DefaultMailDomain})
-var sDescribeOrganizationResponse_CompletedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeOrganizationResponse_CompletedDate})
-var sDescribeOrganizationResponse_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeOrganizationResponse_ErrorMessage})
-var sDescribeOrganizationResponse_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eDescribeOrganizationResponse_ARN})
-var sDescribeOrganizationResponse_MigrationAdmin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MigrationAdmin", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eDescribeOrganizationResponse_MigrationAdmin})
-var sDescribeOrganizationResponse_InteroperabilityEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InteroperabilityEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeOrganizationResponse_InteroperabilityEnabled})
-var sDescribeResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourceRequest, Members: &mDescribeResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResourceRequest})
-var sDescribeResourceRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDescribeResourceRequest_OrganizationId})
-var sDescribeResourceRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eDescribeResourceRequest_ResourceId})
-var sDescribeResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourceResponse, Members: &mDescribeResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResourceResponse})
-var sDescribeResourceResponse_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eDescribeResourceResponse_ResourceId})
-var sDescribeResourceResponse_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eDescribeResourceResponse_Email})
-var sDescribeResourceResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDescribeResourceResponse_Name})
-var sDescribeResourceResponse_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeResourceResponse_Type})
-var sDescribeResourceResponse_BookingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BookingOptions", ID: &iBookingOptions, Members: &mBookingOptions, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResourceResponse_BookingOptions})
-var sDescribeResourceResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iEntityState, Members: &mEntityState, Type: smithy.ShapeTypeEnum, Ext: &eDescribeResourceResponse_State})
-var sDescribeResourceResponse_EnabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeResourceResponse_EnabledDate})
-var sDescribeResourceResponse_DisabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeResourceResponse_DisabledDate})
-var sDescribeResourceResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eDescribeResourceResponse_Description})
-var sDescribeResourceResponse_HiddenFromGlobalAddressList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HiddenFromGlobalAddressList", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeResourceResponse_HiddenFromGlobalAddressList})
-var sDescribeUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeUserRequest, Members: &mDescribeUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeUserRequest})
-var sDescribeUserRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDescribeUserRequest_OrganizationId})
-var sDescribeUserRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eDescribeUserRequest_UserId})
-var sDescribeUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeUserResponse, Members: &mDescribeUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeUserResponse})
-var sDescribeUserResponse_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_UserId})
-var sDescribeUserResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_Name})
-var sDescribeUserResponse_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_Email})
-var sDescribeUserResponse_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayName", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_DisplayName})
-var sDescribeUserResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iEntityState, Members: &mEntityState, Type: smithy.ShapeTypeEnum, Ext: &eDescribeUserResponse_State})
-var sDescribeUserResponse_UserRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserRole", ID: &iUserRole, Members: &mUserRole, Type: smithy.ShapeTypeEnum, Ext: &eDescribeUserResponse_UserRole})
-var sDescribeUserResponse_EnabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeUserResponse_EnabledDate})
-var sDescribeUserResponse_DisabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeUserResponse_DisabledDate})
-var sDescribeUserResponse_MailboxProvisionedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MailboxProvisionedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeUserResponse_MailboxProvisionedDate})
-var sDescribeUserResponse_MailboxDeprovisionedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MailboxDeprovisionedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeUserResponse_MailboxDeprovisionedDate})
-var sDescribeUserResponse_FirstName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FirstName", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_FirstName})
-var sDescribeUserResponse_LastName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastName", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_LastName})
-var sDescribeUserResponse_HiddenFromGlobalAddressList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HiddenFromGlobalAddressList", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeUserResponse_HiddenFromGlobalAddressList})
-var sDescribeUserResponse_Initials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Initials", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_Initials})
-var sDescribeUserResponse_Telephone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Telephone", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_Telephone})
-var sDescribeUserResponse_Street = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Street", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_Street})
-var sDescribeUserResponse_JobTitle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobTitle", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_JobTitle})
-var sDescribeUserResponse_City = smithy.NewStaticSchema(smithy.StaticSchema{Member: "City", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_City})
-var sDescribeUserResponse_Company = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Company", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_Company})
-var sDescribeUserResponse_ZipCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZipCode", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_ZipCode})
-var sDescribeUserResponse_Department = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Department", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_Department})
-var sDescribeUserResponse_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_Country})
-var sDescribeUserResponse_Office = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Office", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_Office})
-var sDescribeUserResponse_IdentityProviderUserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderUserId", ID: &i_IdentityProviderUserId, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_IdentityProviderUserId})
-var sDescribeUserResponse_IdentityProviderIdentityStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderIdentityStoreId", ID: &i_IdentityProviderIdentityStoreId, Type: smithy.ShapeTypeString, Ext: &eDescribeUserResponse_IdentityProviderIdentityStoreId})
-var sDisassociateDelegateFromResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateDelegateFromResourceRequest, Members: &mDisassociateDelegateFromResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateDelegateFromResourceRequest})
-var sDisassociateDelegateFromResourceRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDisassociateDelegateFromResourceRequest_OrganizationId})
-var sDisassociateDelegateFromResourceRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eDisassociateDelegateFromResourceRequest_ResourceId})
-var sDisassociateDelegateFromResourceRequest_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eDisassociateDelegateFromResourceRequest_EntityId})
-var sDisassociateDelegateFromResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateDelegateFromResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateDelegateFromResourceResponse})
-var sDisassociateMemberFromGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateMemberFromGroupRequest, Members: &mDisassociateMemberFromGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateMemberFromGroupRequest})
-var sDisassociateMemberFromGroupRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eDisassociateMemberFromGroupRequest_OrganizationId})
-var sDisassociateMemberFromGroupRequest_GroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eDisassociateMemberFromGroupRequest_GroupId})
-var sDisassociateMemberFromGroupRequest_MemberId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MemberId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eDisassociateMemberFromGroupRequest_MemberId})
-var sDisassociateMemberFromGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateMemberFromGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateMemberFromGroupResponse})
-var sGetAccessControlEffectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccessControlEffectRequest, Members: &mGetAccessControlEffectRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAccessControlEffectRequest})
-var sGetAccessControlEffectRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eGetAccessControlEffectRequest_OrganizationId})
-var sGetAccessControlEffectRequest_IpAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpAddress", ID: &i_IpAddress, Type: smithy.ShapeTypeString, Ext: &eGetAccessControlEffectRequest_IpAddress})
-var sGetAccessControlEffectRequest_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &i_AccessControlRuleAction, Type: smithy.ShapeTypeString, Ext: &eGetAccessControlEffectRequest_Action})
-var sGetAccessControlEffectRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetAccessControlEffectRequest_UserId})
-var sGetAccessControlEffectRequest_ImpersonationRoleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpersonationRoleId", ID: &i_ImpersonationRoleId, Type: smithy.ShapeTypeString, Ext: &eGetAccessControlEffectRequest_ImpersonationRoleId})
-var sGetAccessControlEffectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccessControlEffectResponse, Members: &mGetAccessControlEffectResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAccessControlEffectResponse})
-var sGetAccessControlEffectResponse_Effect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Effect", ID: &iAccessControlRuleEffect, Members: &mAccessControlRuleEffect, Type: smithy.ShapeTypeEnum, Ext: &eGetAccessControlEffectResponse_Effect})
-var sGetAccessControlEffectResponse_MatchedRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MatchedRules", ID: &i_AccessControlRuleNameList, Members: &m_AccessControlRuleNameList, Type: smithy.ShapeTypeList, Ext: &eGetAccessControlEffectResponse_MatchedRules})
-var sGetDefaultRetentionPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDefaultRetentionPolicyRequest, Members: &mGetDefaultRetentionPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDefaultRetentionPolicyRequest})
-var sGetDefaultRetentionPolicyRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eGetDefaultRetentionPolicyRequest_OrganizationId})
-var sGetDefaultRetentionPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDefaultRetentionPolicyResponse, Members: &mGetDefaultRetentionPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDefaultRetentionPolicyResponse})
-var sGetDefaultRetentionPolicyResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ShortString, Type: smithy.ShapeTypeString, Ext: &eGetDefaultRetentionPolicyResponse_Id})
-var sGetDefaultRetentionPolicyResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ShortString, Type: smithy.ShapeTypeString, Ext: &eGetDefaultRetentionPolicyResponse_Name})
-var sGetDefaultRetentionPolicyResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetDefaultRetentionPolicyResponse_Description})
-var sGetDefaultRetentionPolicyResponse_FolderConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FolderConfigurations", ID: &i_FolderConfigurations, Members: &m_FolderConfigurations, Type: smithy.ShapeTypeList, Ext: &eGetDefaultRetentionPolicyResponse_FolderConfigurations})
-var sGetImpersonationRoleEffectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImpersonationRoleEffectRequest, Members: &mGetImpersonationRoleEffectRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetImpersonationRoleEffectRequest})
-var sGetImpersonationRoleEffectRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eGetImpersonationRoleEffectRequest_OrganizationId})
-var sGetImpersonationRoleEffectRequest_ImpersonationRoleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpersonationRoleId", ID: &i_ImpersonationRoleId, Type: smithy.ShapeTypeString, Ext: &eGetImpersonationRoleEffectRequest_ImpersonationRoleId})
-var sGetImpersonationRoleEffectRequest_TargetUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetUser", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetImpersonationRoleEffectRequest_TargetUser})
-var sGetImpersonationRoleEffectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImpersonationRoleEffectResponse, Members: &mGetImpersonationRoleEffectResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetImpersonationRoleEffectResponse})
-var sGetImpersonationRoleEffectResponse_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iImpersonationRoleType, Members: &mImpersonationRoleType, Type: smithy.ShapeTypeEnum, Ext: &eGetImpersonationRoleEffectResponse_Type})
-var sGetImpersonationRoleEffectResponse_Effect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Effect", ID: &iAccessEffect, Members: &mAccessEffect, Type: smithy.ShapeTypeEnum, Ext: &eGetImpersonationRoleEffectResponse_Effect})
-var sGetImpersonationRoleEffectResponse_MatchedRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MatchedRules", ID: &i_ImpersonationMatchedRuleList, Members: &m_ImpersonationMatchedRuleList, Type: smithy.ShapeTypeList, Ext: &eGetImpersonationRoleEffectResponse_MatchedRules})
-var sGetImpersonationRoleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImpersonationRoleRequest, Members: &mGetImpersonationRoleRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetImpersonationRoleRequest})
-var sGetImpersonationRoleRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eGetImpersonationRoleRequest_OrganizationId})
-var sGetImpersonationRoleRequest_ImpersonationRoleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpersonationRoleId", ID: &i_ImpersonationRoleId, Type: smithy.ShapeTypeString, Ext: &eGetImpersonationRoleRequest_ImpersonationRoleId})
-var sGetImpersonationRoleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImpersonationRoleResponse, Members: &mGetImpersonationRoleResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetImpersonationRoleResponse})
-var sGetImpersonationRoleResponse_ImpersonationRoleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpersonationRoleId", ID: &i_ImpersonationRoleId, Type: smithy.ShapeTypeString, Ext: &eGetImpersonationRoleResponse_ImpersonationRoleId})
-var sGetImpersonationRoleResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ImpersonationRoleName, Type: smithy.ShapeTypeString, Ext: &eGetImpersonationRoleResponse_Name})
-var sGetImpersonationRoleResponse_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iImpersonationRoleType, Members: &mImpersonationRoleType, Type: smithy.ShapeTypeEnum, Ext: &eGetImpersonationRoleResponse_Type})
-var sGetImpersonationRoleResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ImpersonationRoleDescription, Type: smithy.ShapeTypeString, Ext: &eGetImpersonationRoleResponse_Description})
-var sGetImpersonationRoleResponse_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_ImpersonationRuleList, Members: &m_ImpersonationRuleList, Type: smithy.ShapeTypeList, Ext: &eGetImpersonationRoleResponse_Rules})
-var sGetImpersonationRoleResponse_DateCreated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateCreated", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetImpersonationRoleResponse_DateCreated})
-var sGetImpersonationRoleResponse_DateModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateModified", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetImpersonationRoleResponse_DateModified})
-var sGetMailboxDetailsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMailboxDetailsRequest, Members: &mGetMailboxDetailsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMailboxDetailsRequest})
-var sGetMailboxDetailsRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eGetMailboxDetailsRequest_OrganizationId})
-var sGetMailboxDetailsRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetMailboxDetailsRequest_UserId})
-var sGetMailboxDetailsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMailboxDetailsResponse, Members: &mGetMailboxDetailsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMailboxDetailsResponse})
-var sGetMailboxDetailsResponse_MailboxQuota = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MailboxQuota", ID: &i_MailboxQuota, Type: smithy.ShapeTypeInteger, Ext: &eGetMailboxDetailsResponse_MailboxQuota})
-var sGetMailboxDetailsResponse_MailboxSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MailboxSize", ID: &i_MailboxSize, Type: smithy.ShapeTypeDouble, Ext: &eGetMailboxDetailsResponse_MailboxSize})
-var sGetMailDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMailDomainRequest, Members: &mGetMailDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMailDomainRequest})
-var sGetMailDomainRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eGetMailDomainRequest_OrganizationId})
-var sGetMailDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_WorkMailDomainName, Type: smithy.ShapeTypeString, Ext: &eGetMailDomainRequest_DomainName})
-var sGetMailDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMailDomainResponse, Members: &mGetMailDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMailDomainResponse})
-var sGetMailDomainResponse_Records = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Records", ID: &i_DnsRecords, Members: &m_DnsRecords, Type: smithy.ShapeTypeList, Ext: &eGetMailDomainResponse_Records})
-var sGetMailDomainResponse_IsTestDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsTestDomain", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetMailDomainResponse_IsTestDomain})
-var sGetMailDomainResponse_IsDefault = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsDefault", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetMailDomainResponse_IsDefault})
-var sGetMailDomainResponse_OwnershipVerificationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnershipVerificationStatus", ID: &iDnsRecordVerificationStatus, Members: &mDnsRecordVerificationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetMailDomainResponse_OwnershipVerificationStatus})
-var sGetMailDomainResponse_DkimVerificationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DkimVerificationStatus", ID: &iDnsRecordVerificationStatus, Members: &mDnsRecordVerificationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetMailDomainResponse_DkimVerificationStatus})
-var sGetMobileDeviceAccessEffectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMobileDeviceAccessEffectRequest, Members: &mGetMobileDeviceAccessEffectRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMobileDeviceAccessEffectRequest})
-var sGetMobileDeviceAccessEffectRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eGetMobileDeviceAccessEffectRequest_OrganizationId})
-var sGetMobileDeviceAccessEffectRequest_DeviceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceType", ID: &i_DeviceType, Type: smithy.ShapeTypeString, Ext: &eGetMobileDeviceAccessEffectRequest_DeviceType})
-var sGetMobileDeviceAccessEffectRequest_DeviceModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceModel", ID: &i_DeviceModel, Type: smithy.ShapeTypeString, Ext: &eGetMobileDeviceAccessEffectRequest_DeviceModel})
-var sGetMobileDeviceAccessEffectRequest_DeviceOperatingSystem = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceOperatingSystem", ID: &i_DeviceOperatingSystem, Type: smithy.ShapeTypeString, Ext: &eGetMobileDeviceAccessEffectRequest_DeviceOperatingSystem})
-var sGetMobileDeviceAccessEffectRequest_DeviceUserAgent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceUserAgent", ID: &i_DeviceUserAgent, Type: smithy.ShapeTypeString, Ext: &eGetMobileDeviceAccessEffectRequest_DeviceUserAgent})
-var sGetMobileDeviceAccessEffectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMobileDeviceAccessEffectResponse, Members: &mGetMobileDeviceAccessEffectResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMobileDeviceAccessEffectResponse})
-var sGetMobileDeviceAccessEffectResponse_Effect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Effect", ID: &iMobileDeviceAccessRuleEffect, Members: &mMobileDeviceAccessRuleEffect, Type: smithy.ShapeTypeEnum, Ext: &eGetMobileDeviceAccessEffectResponse_Effect})
-var sGetMobileDeviceAccessEffectResponse_MatchedRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MatchedRules", ID: &i_MobileDeviceAccessMatchedRuleList, Members: &m_MobileDeviceAccessMatchedRuleList, Type: smithy.ShapeTypeList, Ext: &eGetMobileDeviceAccessEffectResponse_MatchedRules})
-var sGetMobileDeviceAccessOverrideRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMobileDeviceAccessOverrideRequest, Members: &mGetMobileDeviceAccessOverrideRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMobileDeviceAccessOverrideRequest})
-var sGetMobileDeviceAccessOverrideRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eGetMobileDeviceAccessOverrideRequest_OrganizationId})
-var sGetMobileDeviceAccessOverrideRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetMobileDeviceAccessOverrideRequest_UserId})
-var sGetMobileDeviceAccessOverrideRequest_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_DeviceId, Type: smithy.ShapeTypeString, Ext: &eGetMobileDeviceAccessOverrideRequest_DeviceId})
-var sGetMobileDeviceAccessOverrideResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMobileDeviceAccessOverrideResponse, Members: &mGetMobileDeviceAccessOverrideResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMobileDeviceAccessOverrideResponse})
-var sGetMobileDeviceAccessOverrideResponse_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetMobileDeviceAccessOverrideResponse_UserId})
-var sGetMobileDeviceAccessOverrideResponse_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_DeviceId, Type: smithy.ShapeTypeString, Ext: &eGetMobileDeviceAccessOverrideResponse_DeviceId})
-var sGetMobileDeviceAccessOverrideResponse_Effect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Effect", ID: &iMobileDeviceAccessRuleEffect, Members: &mMobileDeviceAccessRuleEffect, Type: smithy.ShapeTypeEnum, Ext: &eGetMobileDeviceAccessOverrideResponse_Effect})
-var sGetMobileDeviceAccessOverrideResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_MobileDeviceAccessRuleDescription, Type: smithy.ShapeTypeString, Ext: &eGetMobileDeviceAccessOverrideResponse_Description})
-var sGetMobileDeviceAccessOverrideResponse_DateCreated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateCreated", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMobileDeviceAccessOverrideResponse_DateCreated})
-var sGetMobileDeviceAccessOverrideResponse_DateModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateModified", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMobileDeviceAccessOverrideResponse_DateModified})
-var sGetPersonalAccessTokenMetadataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPersonalAccessTokenMetadataRequest, Members: &mGetPersonalAccessTokenMetadataRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPersonalAccessTokenMetadataRequest})
-var sGetPersonalAccessTokenMetadataRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eGetPersonalAccessTokenMetadataRequest_OrganizationId})
-var sGetPersonalAccessTokenMetadataRequest_PersonalAccessTokenId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PersonalAccessTokenId", ID: &i_PersonalAccessTokenId, Type: smithy.ShapeTypeString, Ext: &eGetPersonalAccessTokenMetadataRequest_PersonalAccessTokenId})
-var sGetPersonalAccessTokenMetadataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPersonalAccessTokenMetadataResponse, Members: &mGetPersonalAccessTokenMetadataResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPersonalAccessTokenMetadataResponse})
-var sGetPersonalAccessTokenMetadataResponse_PersonalAccessTokenId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PersonalAccessTokenId", ID: &i_PersonalAccessTokenId, Type: smithy.ShapeTypeString, Ext: &eGetPersonalAccessTokenMetadataResponse_PersonalAccessTokenId})
-var sGetPersonalAccessTokenMetadataResponse_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetPersonalAccessTokenMetadataResponse_UserId})
-var sGetPersonalAccessTokenMetadataResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PersonalAccessTokenName, Type: smithy.ShapeTypeString, Ext: &eGetPersonalAccessTokenMetadataResponse_Name})
-var sGetPersonalAccessTokenMetadataResponse_DateCreated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateCreated", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetPersonalAccessTokenMetadataResponse_DateCreated})
-var sGetPersonalAccessTokenMetadataResponse_DateLastUsed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateLastUsed", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetPersonalAccessTokenMetadataResponse_DateLastUsed})
-var sGetPersonalAccessTokenMetadataResponse_ExpiresTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetPersonalAccessTokenMetadataResponse_ExpiresTime})
-var sGetPersonalAccessTokenMetadataResponse_Scopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scopes", ID: &i_PersonalAccessTokenScopeList, Members: &m_PersonalAccessTokenScopeList, Type: smithy.ShapeTypeList, Ext: &eGetPersonalAccessTokenMetadataResponse_Scopes})
-var sListAccessControlRulesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessControlRulesRequest, Members: &mListAccessControlRulesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAccessControlRulesRequest})
-var sListAccessControlRulesRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListAccessControlRulesRequest_OrganizationId})
-var sListAccessControlRulesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccessControlRulesResponse, Members: &mListAccessControlRulesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAccessControlRulesResponse})
-var sListAccessControlRulesResponse_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_AccessControlRulesList, Members: &m_AccessControlRulesList, Type: smithy.ShapeTypeList, Ext: &eListAccessControlRulesResponse_Rules})
-var sListAliasesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAliasesRequest, Members: &mListAliasesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAliasesRequest})
-var sListAliasesRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListAliasesRequest_OrganizationId})
-var sListAliasesRequest_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eListAliasesRequest_EntityId})
-var sListAliasesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAliasesRequest_NextToken})
-var sListAliasesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAliasesRequest_MaxResults})
-var sListAliasesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAliasesResponse, Members: &mListAliasesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAliasesResponse})
-var sListAliasesResponse_Aliases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Aliases", ID: &i_Aliases, Members: &m_Aliases, Type: smithy.ShapeTypeList, Ext: &eListAliasesResponse_Aliases})
-var sListAliasesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAliasesResponse_NextToken})
-var sListAvailabilityConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAvailabilityConfigurationsRequest, Members: &mListAvailabilityConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAvailabilityConfigurationsRequest})
-var sListAvailabilityConfigurationsRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListAvailabilityConfigurationsRequest_OrganizationId})
-var sListAvailabilityConfigurationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAvailabilityConfigurationsRequest_MaxResults})
-var sListAvailabilityConfigurationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAvailabilityConfigurationsRequest_NextToken})
-var sListAvailabilityConfigurationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAvailabilityConfigurationsResponse, Members: &mListAvailabilityConfigurationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAvailabilityConfigurationsResponse})
-var sListAvailabilityConfigurationsResponse_AvailabilityConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityConfigurations", ID: &i_AvailabilityConfigurationList, Members: &m_AvailabilityConfigurationList, Type: smithy.ShapeTypeList, Ext: &eListAvailabilityConfigurationsResponse_AvailabilityConfigurations})
-var sListAvailabilityConfigurationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAvailabilityConfigurationsResponse_NextToken})
-var sListGroupMembersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupMembersRequest, Members: &mListGroupMembersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListGroupMembersRequest})
-var sListGroupMembersRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListGroupMembersRequest_OrganizationId})
-var sListGroupMembersRequest_GroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eListGroupMembersRequest_GroupId})
-var sListGroupMembersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListGroupMembersRequest_NextToken})
-var sListGroupMembersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListGroupMembersRequest_MaxResults})
-var sListGroupMembersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupMembersResponse, Members: &mListGroupMembersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListGroupMembersResponse})
-var sListGroupMembersResponse_Members = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Members", ID: &i_Members, Members: &m_Members, Type: smithy.ShapeTypeList, Ext: &eListGroupMembersResponse_Members})
-var sListGroupMembersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListGroupMembersResponse_NextToken})
-var sListGroupsForEntityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupsForEntityRequest, Members: &mListGroupsForEntityRequest, Type: smithy.ShapeTypeStructure, Ext: &eListGroupsForEntityRequest})
-var sListGroupsForEntityRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListGroupsForEntityRequest_OrganizationId})
-var sListGroupsForEntityRequest_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eListGroupsForEntityRequest_EntityId})
-var sListGroupsForEntityRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iListGroupsForEntityFilters, Members: &mListGroupsForEntityFilters, Type: smithy.ShapeTypeStructure, Ext: &eListGroupsForEntityRequest_Filters})
-var sListGroupsForEntityRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListGroupsForEntityRequest_NextToken})
-var sListGroupsForEntityRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListGroupsForEntityRequest_MaxResults})
-var sListGroupsForEntityResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupsForEntityResponse, Members: &mListGroupsForEntityResponse, Type: smithy.ShapeTypeStructure, Ext: &eListGroupsForEntityResponse})
-var sListGroupsForEntityResponse_Groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Groups", ID: &i_GroupIdentifiers, Members: &m_GroupIdentifiers, Type: smithy.ShapeTypeList, Ext: &eListGroupsForEntityResponse_Groups})
-var sListGroupsForEntityResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListGroupsForEntityResponse_NextToken})
-var sListGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupsRequest, Members: &mListGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListGroupsRequest})
-var sListGroupsRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListGroupsRequest_OrganizationId})
-var sListGroupsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListGroupsRequest_NextToken})
-var sListGroupsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListGroupsRequest_MaxResults})
-var sListGroupsRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iListGroupsFilters, Members: &mListGroupsFilters, Type: smithy.ShapeTypeStructure, Ext: &eListGroupsRequest_Filters})
-var sListGroupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGroupsResponse, Members: &mListGroupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListGroupsResponse})
-var sListGroupsResponse_Groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Groups", ID: &i_Groups, Members: &m_Groups, Type: smithy.ShapeTypeList, Ext: &eListGroupsResponse_Groups})
-var sListGroupsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListGroupsResponse_NextToken})
-var sListImpersonationRolesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImpersonationRolesRequest, Members: &mListImpersonationRolesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListImpersonationRolesRequest})
-var sListImpersonationRolesRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListImpersonationRolesRequest_OrganizationId})
-var sListImpersonationRolesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListImpersonationRolesRequest_NextToken})
-var sListImpersonationRolesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListImpersonationRolesRequest_MaxResults})
-var sListImpersonationRolesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImpersonationRolesResponse, Members: &mListImpersonationRolesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListImpersonationRolesResponse})
-var sListImpersonationRolesResponse_Roles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Roles", ID: &i_ImpersonationRoleList, Members: &m_ImpersonationRoleList, Type: smithy.ShapeTypeList, Ext: &eListImpersonationRolesResponse_Roles})
-var sListImpersonationRolesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListImpersonationRolesResponse_NextToken})
-var sListMailboxExportJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMailboxExportJobsRequest, Members: &mListMailboxExportJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMailboxExportJobsRequest})
-var sListMailboxExportJobsRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListMailboxExportJobsRequest_OrganizationId})
-var sListMailboxExportJobsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMailboxExportJobsRequest_NextToken})
-var sListMailboxExportJobsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListMailboxExportJobsRequest_MaxResults})
-var sListMailboxExportJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMailboxExportJobsResponse, Members: &mListMailboxExportJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMailboxExportJobsResponse})
-var sListMailboxExportJobsResponse_Jobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Jobs", ID: &i_Jobs, Members: &m_Jobs, Type: smithy.ShapeTypeList, Ext: &eListMailboxExportJobsResponse_Jobs})
-var sListMailboxExportJobsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMailboxExportJobsResponse_NextToken})
-var sListMailboxPermissionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMailboxPermissionsRequest, Members: &mListMailboxPermissionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMailboxPermissionsRequest})
-var sListMailboxPermissionsRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListMailboxPermissionsRequest_OrganizationId})
-var sListMailboxPermissionsRequest_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eListMailboxPermissionsRequest_EntityId})
-var sListMailboxPermissionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMailboxPermissionsRequest_NextToken})
-var sListMailboxPermissionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListMailboxPermissionsRequest_MaxResults})
-var sListMailboxPermissionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMailboxPermissionsResponse, Members: &mListMailboxPermissionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMailboxPermissionsResponse})
-var sListMailboxPermissionsResponse_Permissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Permissions", ID: &i_Permissions, Members: &m_Permissions, Type: smithy.ShapeTypeList, Ext: &eListMailboxPermissionsResponse_Permissions})
-var sListMailboxPermissionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMailboxPermissionsResponse_NextToken})
-var sListMailDomainsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMailDomainsRequest, Members: &mListMailDomainsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMailDomainsRequest})
-var sListMailDomainsRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListMailDomainsRequest_OrganizationId})
-var sListMailDomainsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListMailDomainsRequest_MaxResults})
-var sListMailDomainsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMailDomainsRequest_NextToken})
-var sListMailDomainsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMailDomainsResponse, Members: &mListMailDomainsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMailDomainsResponse})
-var sListMailDomainsResponse_MailDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MailDomains", ID: &i_MailDomains, Members: &m_MailDomains, Type: smithy.ShapeTypeList, Ext: &eListMailDomainsResponse_MailDomains})
-var sListMailDomainsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMailDomainsResponse_NextToken})
-var sListMobileDeviceAccessOverridesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMobileDeviceAccessOverridesRequest, Members: &mListMobileDeviceAccessOverridesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMobileDeviceAccessOverridesRequest})
-var sListMobileDeviceAccessOverridesRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListMobileDeviceAccessOverridesRequest_OrganizationId})
-var sListMobileDeviceAccessOverridesRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eListMobileDeviceAccessOverridesRequest_UserId})
-var sListMobileDeviceAccessOverridesRequest_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_DeviceId, Type: smithy.ShapeTypeString, Ext: &eListMobileDeviceAccessOverridesRequest_DeviceId})
-var sListMobileDeviceAccessOverridesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMobileDeviceAccessOverridesRequest_NextToken})
-var sListMobileDeviceAccessOverridesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListMobileDeviceAccessOverridesRequest_MaxResults})
-var sListMobileDeviceAccessOverridesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMobileDeviceAccessOverridesResponse, Members: &mListMobileDeviceAccessOverridesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMobileDeviceAccessOverridesResponse})
-var sListMobileDeviceAccessOverridesResponse_Overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Overrides", ID: &i_MobileDeviceAccessOverridesList, Members: &m_MobileDeviceAccessOverridesList, Type: smithy.ShapeTypeList, Ext: &eListMobileDeviceAccessOverridesResponse_Overrides})
-var sListMobileDeviceAccessOverridesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMobileDeviceAccessOverridesResponse_NextToken})
-var sListMobileDeviceAccessRulesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMobileDeviceAccessRulesRequest, Members: &mListMobileDeviceAccessRulesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMobileDeviceAccessRulesRequest})
-var sListMobileDeviceAccessRulesRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListMobileDeviceAccessRulesRequest_OrganizationId})
-var sListMobileDeviceAccessRulesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMobileDeviceAccessRulesResponse, Members: &mListMobileDeviceAccessRulesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMobileDeviceAccessRulesResponse})
-var sListMobileDeviceAccessRulesResponse_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_MobileDeviceAccessRulesList, Members: &m_MobileDeviceAccessRulesList, Type: smithy.ShapeTypeList, Ext: &eListMobileDeviceAccessRulesResponse_Rules})
-var sListOrganizationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationsRequest, Members: &mListOrganizationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOrganizationsRequest})
-var sListOrganizationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListOrganizationsRequest_NextToken})
-var sListOrganizationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListOrganizationsRequest_MaxResults})
-var sListOrganizationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationsResponse, Members: &mListOrganizationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOrganizationsResponse})
-var sListOrganizationsResponse_OrganizationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationSummaries", ID: &i_OrganizationSummaries, Members: &m_OrganizationSummaries, Type: smithy.ShapeTypeList, Ext: &eListOrganizationsResponse_OrganizationSummaries})
-var sListOrganizationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListOrganizationsResponse_NextToken})
-var sListPersonalAccessTokensRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPersonalAccessTokensRequest, Members: &mListPersonalAccessTokensRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPersonalAccessTokensRequest})
-var sListPersonalAccessTokensRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListPersonalAccessTokensRequest_OrganizationId})
-var sListPersonalAccessTokensRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eListPersonalAccessTokensRequest_UserId})
-var sListPersonalAccessTokensRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPersonalAccessTokensRequest_NextToken})
-var sListPersonalAccessTokensRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListPersonalAccessTokensRequest_MaxResults})
-var sListPersonalAccessTokensResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPersonalAccessTokensResponse, Members: &mListPersonalAccessTokensResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPersonalAccessTokensResponse})
-var sListPersonalAccessTokensResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPersonalAccessTokensResponse_NextToken})
-var sListPersonalAccessTokensResponse_PersonalAccessTokenSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PersonalAccessTokenSummaries", ID: &i_PersonalAccessTokenSummaryList, Members: &m_PersonalAccessTokenSummaryList, Type: smithy.ShapeTypeList, Ext: &eListPersonalAccessTokensResponse_PersonalAccessTokenSummaries})
-var sListResourceDelegatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceDelegatesRequest, Members: &mListResourceDelegatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListResourceDelegatesRequest})
-var sListResourceDelegatesRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListResourceDelegatesRequest_OrganizationId})
-var sListResourceDelegatesRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eListResourceDelegatesRequest_ResourceId})
-var sListResourceDelegatesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListResourceDelegatesRequest_NextToken})
-var sListResourceDelegatesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListResourceDelegatesRequest_MaxResults})
-var sListResourceDelegatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceDelegatesResponse, Members: &mListResourceDelegatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListResourceDelegatesResponse})
-var sListResourceDelegatesResponse_Delegates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Delegates", ID: &i_ResourceDelegates, Members: &m_ResourceDelegates, Type: smithy.ShapeTypeList, Ext: &eListResourceDelegatesResponse_Delegates})
-var sListResourceDelegatesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListResourceDelegatesResponse_NextToken})
-var sListResourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourcesRequest, Members: &mListResourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListResourcesRequest})
-var sListResourcesRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListResourcesRequest_OrganizationId})
-var sListResourcesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListResourcesRequest_NextToken})
-var sListResourcesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListResourcesRequest_MaxResults})
-var sListResourcesRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iListResourcesFilters, Members: &mListResourcesFilters, Type: smithy.ShapeTypeStructure, Ext: &eListResourcesRequest_Filters})
-var sListResourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourcesResponse, Members: &mListResourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListResourcesResponse})
-var sListResourcesResponse_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i_Resources, Members: &m_Resources, Type: smithy.ShapeTypeList, Ext: &eListResourcesResponse_Resources})
-var sListResourcesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListResourcesResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceARN})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sListUsersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUsersRequest, Members: &mListUsersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListUsersRequest})
-var sListUsersRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eListUsersRequest_OrganizationId})
-var sListUsersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListUsersRequest_NextToken})
-var sListUsersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListUsersRequest_MaxResults})
-var sListUsersRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iListUsersFilters, Members: &mListUsersFilters, Type: smithy.ShapeTypeStructure, Ext: &eListUsersRequest_Filters})
-var sListUsersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUsersResponse, Members: &mListUsersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListUsersResponse})
-var sListUsersResponse_Users = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Users", ID: &i_Users, Members: &m_Users, Type: smithy.ShapeTypeList, Ext: &eListUsersResponse_Users})
-var sListUsersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListUsersResponse_NextToken})
-var sPutAccessControlRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccessControlRuleRequest, Members: &mPutAccessControlRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutAccessControlRuleRequest})
-var sPutAccessControlRuleRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AccessControlRuleName, Type: smithy.ShapeTypeString, Ext: &ePutAccessControlRuleRequest_Name})
-var sPutAccessControlRuleRequest_Effect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Effect", ID: &iAccessControlRuleEffect, Members: &mAccessControlRuleEffect, Type: smithy.ShapeTypeEnum, Ext: &ePutAccessControlRuleRequest_Effect})
-var sPutAccessControlRuleRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AccessControlRuleDescription, Type: smithy.ShapeTypeString, Ext: &ePutAccessControlRuleRequest_Description})
-var sPutAccessControlRuleRequest_IpRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpRanges", ID: &i_IpRangeList, Members: &m_IpRangeList, Type: smithy.ShapeTypeList, Ext: &ePutAccessControlRuleRequest_IpRanges})
-var sPutAccessControlRuleRequest_NotIpRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotIpRanges", ID: &i_IpRangeList, Members: &m_IpRangeList, Type: smithy.ShapeTypeList, Ext: &ePutAccessControlRuleRequest_NotIpRanges})
-var sPutAccessControlRuleRequest_Actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Actions", ID: &i_ActionsList, Members: &m_ActionsList, Type: smithy.ShapeTypeList, Ext: &ePutAccessControlRuleRequest_Actions})
-var sPutAccessControlRuleRequest_NotActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotActions", ID: &i_ActionsList, Members: &m_ActionsList, Type: smithy.ShapeTypeList, Ext: &ePutAccessControlRuleRequest_NotActions})
-var sPutAccessControlRuleRequest_UserIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserIds", ID: &i_UserIdList, Members: &m_UserIdList, Type: smithy.ShapeTypeList, Ext: &ePutAccessControlRuleRequest_UserIds})
-var sPutAccessControlRuleRequest_NotUserIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotUserIds", ID: &i_UserIdList, Members: &m_UserIdList, Type: smithy.ShapeTypeList, Ext: &ePutAccessControlRuleRequest_NotUserIds})
-var sPutAccessControlRuleRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &ePutAccessControlRuleRequest_OrganizationId})
-var sPutAccessControlRuleRequest_ImpersonationRoleIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpersonationRoleIds", ID: &i_ImpersonationRoleIdList, Members: &m_ImpersonationRoleIdList, Type: smithy.ShapeTypeList, Ext: &ePutAccessControlRuleRequest_ImpersonationRoleIds})
-var sPutAccessControlRuleRequest_NotImpersonationRoleIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotImpersonationRoleIds", ID: &i_ImpersonationRoleIdList, Members: &m_ImpersonationRoleIdList, Type: smithy.ShapeTypeList, Ext: &ePutAccessControlRuleRequest_NotImpersonationRoleIds})
-var sPutAccessControlRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccessControlRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutAccessControlRuleResponse})
-var sPutEmailMonitoringConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEmailMonitoringConfigurationRequest, Members: &mPutEmailMonitoringConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutEmailMonitoringConfigurationRequest})
-var sPutEmailMonitoringConfigurationRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &ePutEmailMonitoringConfigurationRequest_OrganizationId})
-var sPutEmailMonitoringConfigurationRequest_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &ePutEmailMonitoringConfigurationRequest_RoleArn})
-var sPutEmailMonitoringConfigurationRequest_LogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogGroupArn", ID: &i_LogGroupArn, Type: smithy.ShapeTypeString, Ext: &ePutEmailMonitoringConfigurationRequest_LogGroupArn})
-var sPutEmailMonitoringConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEmailMonitoringConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutEmailMonitoringConfigurationResponse})
-var sPutIdentityProviderConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutIdentityProviderConfigurationRequest, Members: &mPutIdentityProviderConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutIdentityProviderConfigurationRequest})
-var sPutIdentityProviderConfigurationRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &ePutIdentityProviderConfigurationRequest_OrganizationId})
-var sPutIdentityProviderConfigurationRequest_AuthenticationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationMode", ID: &iIdentityProviderAuthenticationMode, Members: &mIdentityProviderAuthenticationMode, Type: smithy.ShapeTypeEnum, Ext: &ePutIdentityProviderConfigurationRequest_AuthenticationMode})
-var sPutIdentityProviderConfigurationRequest_IdentityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityCenterConfiguration", ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutIdentityProviderConfigurationRequest_IdentityCenterConfiguration})
-var sPutIdentityProviderConfigurationRequest_PersonalAccessTokenConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PersonalAccessTokenConfiguration", ID: &iPersonalAccessTokenConfiguration, Members: &mPersonalAccessTokenConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutIdentityProviderConfigurationRequest_PersonalAccessTokenConfiguration})
-var sPutIdentityProviderConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutIdentityProviderConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutIdentityProviderConfigurationResponse})
-var sPutInboundDmarcSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInboundDmarcSettingsRequest, Members: &mPutInboundDmarcSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutInboundDmarcSettingsRequest})
-var sPutInboundDmarcSettingsRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &ePutInboundDmarcSettingsRequest_OrganizationId})
-var sPutInboundDmarcSettingsRequest_Enforced = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enforced", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &ePutInboundDmarcSettingsRequest_Enforced})
-var sPutInboundDmarcSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInboundDmarcSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutInboundDmarcSettingsResponse})
-var sPutMailboxPermissionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMailboxPermissionsRequest, Members: &mPutMailboxPermissionsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutMailboxPermissionsRequest})
-var sPutMailboxPermissionsRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &ePutMailboxPermissionsRequest_OrganizationId})
-var sPutMailboxPermissionsRequest_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &ePutMailboxPermissionsRequest_EntityId})
-var sPutMailboxPermissionsRequest_GranteeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GranteeId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &ePutMailboxPermissionsRequest_GranteeId})
-var sPutMailboxPermissionsRequest_PermissionValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionValues", ID: &i_PermissionValues, Members: &m_PermissionValues, Type: smithy.ShapeTypeList, Ext: &ePutMailboxPermissionsRequest_PermissionValues})
-var sPutMailboxPermissionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMailboxPermissionsResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutMailboxPermissionsResponse})
-var sPutMobileDeviceAccessOverrideRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMobileDeviceAccessOverrideRequest, Members: &mPutMobileDeviceAccessOverrideRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutMobileDeviceAccessOverrideRequest})
-var sPutMobileDeviceAccessOverrideRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &ePutMobileDeviceAccessOverrideRequest_OrganizationId})
-var sPutMobileDeviceAccessOverrideRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &ePutMobileDeviceAccessOverrideRequest_UserId})
-var sPutMobileDeviceAccessOverrideRequest_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_DeviceId, Type: smithy.ShapeTypeString, Ext: &ePutMobileDeviceAccessOverrideRequest_DeviceId})
-var sPutMobileDeviceAccessOverrideRequest_Effect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Effect", ID: &iMobileDeviceAccessRuleEffect, Members: &mMobileDeviceAccessRuleEffect, Type: smithy.ShapeTypeEnum, Ext: &ePutMobileDeviceAccessOverrideRequest_Effect})
-var sPutMobileDeviceAccessOverrideRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_MobileDeviceAccessRuleDescription, Type: smithy.ShapeTypeString, Ext: &ePutMobileDeviceAccessOverrideRequest_Description})
-var sPutMobileDeviceAccessOverrideResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMobileDeviceAccessOverrideResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutMobileDeviceAccessOverrideResponse})
-var sPutRetentionPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRetentionPolicyRequest, Members: &mPutRetentionPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutRetentionPolicyRequest})
-var sPutRetentionPolicyRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &ePutRetentionPolicyRequest_OrganizationId})
-var sPutRetentionPolicyRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ShortString, Type: smithy.ShapeTypeString, Ext: &ePutRetentionPolicyRequest_Id})
-var sPutRetentionPolicyRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ShortString, Type: smithy.ShapeTypeString, Ext: &ePutRetentionPolicyRequest_Name})
-var sPutRetentionPolicyRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_PolicyDescription, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &ePutRetentionPolicyRequest_Description})
-var sPutRetentionPolicyRequest_FolderConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FolderConfigurations", ID: &i_FolderConfigurations, Members: &m_FolderConfigurations, Type: smithy.ShapeTypeList, Ext: &ePutRetentionPolicyRequest_FolderConfigurations})
-var sPutRetentionPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRetentionPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutRetentionPolicyResponse})
-var sRegisterMailDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterMailDomainRequest, Members: &mRegisterMailDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterMailDomainRequest})
-var sRegisterMailDomainRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyClientToken, Type: smithy.ShapeTypeString, Ext: &eRegisterMailDomainRequest_ClientToken})
-var sRegisterMailDomainRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eRegisterMailDomainRequest_OrganizationId})
-var sRegisterMailDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_WorkMailDomainName, Type: smithy.ShapeTypeString, Ext: &eRegisterMailDomainRequest_DomainName})
-var sRegisterMailDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterMailDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegisterMailDomainResponse})
-var sRegisterToWorkMailRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterToWorkMailRequest, Members: &mRegisterToWorkMailRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterToWorkMailRequest})
-var sRegisterToWorkMailRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eRegisterToWorkMailRequest_OrganizationId})
-var sRegisterToWorkMailRequest_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eRegisterToWorkMailRequest_EntityId})
-var sRegisterToWorkMailRequest_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eRegisterToWorkMailRequest_Email})
-var sRegisterToWorkMailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterToWorkMailResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegisterToWorkMailResponse})
-var sResetPasswordRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetPasswordRequest, Members: &mResetPasswordRequest, Type: smithy.ShapeTypeStructure, Ext: &eResetPasswordRequest})
-var sResetPasswordRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eResetPasswordRequest_OrganizationId})
-var sResetPasswordRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_WorkMailIdentifier, Type: smithy.ShapeTypeString, Ext: &eResetPasswordRequest_UserId})
-var sResetPasswordRequest_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_Password, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eResetPasswordRequest_Password})
-var sResetPasswordResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetPasswordResponse, Type: smithy.ShapeTypeStructure, Ext: &eResetPasswordResponse})
-var sStartMailboxExportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMailboxExportJobRequest, Members: &mStartMailboxExportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartMailboxExportJobRequest})
-var sStartMailboxExportJobRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyClientToken, Type: smithy.ShapeTypeString, Ext: &eStartMailboxExportJobRequest_ClientToken})
-var sStartMailboxExportJobRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eStartMailboxExportJobRequest_OrganizationId})
-var sStartMailboxExportJobRequest_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eStartMailboxExportJobRequest_EntityId})
-var sStartMailboxExportJobRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eStartMailboxExportJobRequest_Description})
-var sStartMailboxExportJobRequest_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eStartMailboxExportJobRequest_RoleArn})
-var sStartMailboxExportJobRequest_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eStartMailboxExportJobRequest_KmsKeyArn})
-var sStartMailboxExportJobRequest_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketName", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eStartMailboxExportJobRequest_S3BucketName})
-var sStartMailboxExportJobRequest_S3Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Prefix", ID: &i_S3ObjectKey, Type: smithy.ShapeTypeString, Ext: &eStartMailboxExportJobRequest_S3Prefix})
-var sStartMailboxExportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMailboxExportJobResponse, Members: &mStartMailboxExportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartMailboxExportJobResponse})
-var sStartMailboxExportJobResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_MailboxExportJobId, Type: smithy.ShapeTypeString, Ext: &eStartMailboxExportJobResponse_JobId})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceARN})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sTestAvailabilityConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestAvailabilityConfigurationRequest, Members: &mTestAvailabilityConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eTestAvailabilityConfigurationRequest})
-var sTestAvailabilityConfigurationRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eTestAvailabilityConfigurationRequest_OrganizationId})
-var sTestAvailabilityConfigurationRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eTestAvailabilityConfigurationRequest_DomainName})
-var sTestAvailabilityConfigurationRequest_EwsProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EwsProvider", ID: &iEwsAvailabilityProvider, Members: &mEwsAvailabilityProvider, Type: smithy.ShapeTypeStructure, Ext: &eTestAvailabilityConfigurationRequest_EwsProvider})
-var sTestAvailabilityConfigurationRequest_LambdaProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaProvider", ID: &iLambdaAvailabilityProvider, Members: &mLambdaAvailabilityProvider, Type: smithy.ShapeTypeStructure, Ext: &eTestAvailabilityConfigurationRequest_LambdaProvider})
-var sTestAvailabilityConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestAvailabilityConfigurationResponse, Members: &mTestAvailabilityConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eTestAvailabilityConfigurationResponse})
-var sTestAvailabilityConfigurationResponse_TestPassed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TestPassed", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTestAvailabilityConfigurationResponse_TestPassed})
-var sTestAvailabilityConfigurationResponse_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTestAvailabilityConfigurationResponse_FailureReason})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceARN})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateAvailabilityConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAvailabilityConfigurationRequest, Members: &mUpdateAvailabilityConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAvailabilityConfigurationRequest})
-var sUpdateAvailabilityConfigurationRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eUpdateAvailabilityConfigurationRequest_OrganizationId})
-var sUpdateAvailabilityConfigurationRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eUpdateAvailabilityConfigurationRequest_DomainName})
-var sUpdateAvailabilityConfigurationRequest_EwsProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EwsProvider", ID: &iEwsAvailabilityProvider, Members: &mEwsAvailabilityProvider, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAvailabilityConfigurationRequest_EwsProvider})
-var sUpdateAvailabilityConfigurationRequest_LambdaProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaProvider", ID: &iLambdaAvailabilityProvider, Members: &mLambdaAvailabilityProvider, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAvailabilityConfigurationRequest_LambdaProvider})
-var sUpdateAvailabilityConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAvailabilityConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAvailabilityConfigurationResponse})
-var sUpdateDefaultMailDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDefaultMailDomainRequest, Members: &mUpdateDefaultMailDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDefaultMailDomainRequest})
-var sUpdateDefaultMailDomainRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eUpdateDefaultMailDomainRequest_OrganizationId})
-var sUpdateDefaultMailDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_WorkMailDomainName, Type: smithy.ShapeTypeString, Ext: &eUpdateDefaultMailDomainRequest_DomainName})
-var sUpdateDefaultMailDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDefaultMailDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDefaultMailDomainResponse})
-var sUpdateGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGroupRequest, Members: &mUpdateGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGroupRequest})
-var sUpdateGroupRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eUpdateGroupRequest_OrganizationId})
-var sUpdateGroupRequest_GroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateGroupRequest_GroupId})
-var sUpdateGroupRequest_HiddenFromGlobalAddressList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HiddenFromGlobalAddressList", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateGroupRequest_HiddenFromGlobalAddressList})
-var sUpdateGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGroupResponse})
-var sUpdateImpersonationRoleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateImpersonationRoleRequest, Members: &mUpdateImpersonationRoleRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateImpersonationRoleRequest})
-var sUpdateImpersonationRoleRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eUpdateImpersonationRoleRequest_OrganizationId})
-var sUpdateImpersonationRoleRequest_ImpersonationRoleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpersonationRoleId", ID: &i_ImpersonationRoleId, Type: smithy.ShapeTypeString, Ext: &eUpdateImpersonationRoleRequest_ImpersonationRoleId})
-var sUpdateImpersonationRoleRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ImpersonationRoleName, Type: smithy.ShapeTypeString, Ext: &eUpdateImpersonationRoleRequest_Name})
-var sUpdateImpersonationRoleRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iImpersonationRoleType, Members: &mImpersonationRoleType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateImpersonationRoleRequest_Type})
-var sUpdateImpersonationRoleRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ImpersonationRoleDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateImpersonationRoleRequest_Description})
-var sUpdateImpersonationRoleRequest_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_ImpersonationRuleList, Members: &m_ImpersonationRuleList, Type: smithy.ShapeTypeList, Ext: &eUpdateImpersonationRoleRequest_Rules})
-var sUpdateImpersonationRoleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateImpersonationRoleResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateImpersonationRoleResponse})
-var sUpdateMailboxQuotaRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMailboxQuotaRequest, Members: &mUpdateMailboxQuotaRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMailboxQuotaRequest})
-var sUpdateMailboxQuotaRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eUpdateMailboxQuotaRequest_OrganizationId})
-var sUpdateMailboxQuotaRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateMailboxQuotaRequest_UserId})
-var sUpdateMailboxQuotaRequest_MailboxQuota = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MailboxQuota", ID: &i_MailboxQuota, Type: smithy.ShapeTypeInteger, Ext: &eUpdateMailboxQuotaRequest_MailboxQuota})
-var sUpdateMailboxQuotaResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMailboxQuotaResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMailboxQuotaResponse})
-var sUpdateMobileDeviceAccessRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMobileDeviceAccessRuleRequest, Members: &mUpdateMobileDeviceAccessRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMobileDeviceAccessRuleRequest})
-var sUpdateMobileDeviceAccessRuleRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eUpdateMobileDeviceAccessRuleRequest_OrganizationId})
-var sUpdateMobileDeviceAccessRuleRequest_MobileDeviceAccessRuleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MobileDeviceAccessRuleId", ID: &i_MobileDeviceAccessRuleId, Type: smithy.ShapeTypeString, Ext: &eUpdateMobileDeviceAccessRuleRequest_MobileDeviceAccessRuleId})
-var sUpdateMobileDeviceAccessRuleRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_MobileDeviceAccessRuleName, Type: smithy.ShapeTypeString, Ext: &eUpdateMobileDeviceAccessRuleRequest_Name})
-var sUpdateMobileDeviceAccessRuleRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_MobileDeviceAccessRuleDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateMobileDeviceAccessRuleRequest_Description})
-var sUpdateMobileDeviceAccessRuleRequest_Effect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Effect", ID: &iMobileDeviceAccessRuleEffect, Members: &mMobileDeviceAccessRuleEffect, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMobileDeviceAccessRuleRequest_Effect})
-var sUpdateMobileDeviceAccessRuleRequest_DeviceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceTypes", ID: &i_DeviceTypeList, Members: &m_DeviceTypeList, Type: smithy.ShapeTypeList, Ext: &eUpdateMobileDeviceAccessRuleRequest_DeviceTypes})
-var sUpdateMobileDeviceAccessRuleRequest_NotDeviceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotDeviceTypes", ID: &i_DeviceTypeList, Members: &m_DeviceTypeList, Type: smithy.ShapeTypeList, Ext: &eUpdateMobileDeviceAccessRuleRequest_NotDeviceTypes})
-var sUpdateMobileDeviceAccessRuleRequest_DeviceModels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceModels", ID: &i_DeviceModelList, Members: &m_DeviceModelList, Type: smithy.ShapeTypeList, Ext: &eUpdateMobileDeviceAccessRuleRequest_DeviceModels})
-var sUpdateMobileDeviceAccessRuleRequest_NotDeviceModels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotDeviceModels", ID: &i_DeviceModelList, Members: &m_DeviceModelList, Type: smithy.ShapeTypeList, Ext: &eUpdateMobileDeviceAccessRuleRequest_NotDeviceModels})
-var sUpdateMobileDeviceAccessRuleRequest_DeviceOperatingSystems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceOperatingSystems", ID: &i_DeviceOperatingSystemList, Members: &m_DeviceOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &eUpdateMobileDeviceAccessRuleRequest_DeviceOperatingSystems})
-var sUpdateMobileDeviceAccessRuleRequest_NotDeviceOperatingSystems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotDeviceOperatingSystems", ID: &i_DeviceOperatingSystemList, Members: &m_DeviceOperatingSystemList, Type: smithy.ShapeTypeList, Ext: &eUpdateMobileDeviceAccessRuleRequest_NotDeviceOperatingSystems})
-var sUpdateMobileDeviceAccessRuleRequest_DeviceUserAgents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceUserAgents", ID: &i_DeviceUserAgentList, Members: &m_DeviceUserAgentList, Type: smithy.ShapeTypeList, Ext: &eUpdateMobileDeviceAccessRuleRequest_DeviceUserAgents})
-var sUpdateMobileDeviceAccessRuleRequest_NotDeviceUserAgents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotDeviceUserAgents", ID: &i_DeviceUserAgentList, Members: &m_DeviceUserAgentList, Type: smithy.ShapeTypeList, Ext: &eUpdateMobileDeviceAccessRuleRequest_NotDeviceUserAgents})
-var sUpdateMobileDeviceAccessRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMobileDeviceAccessRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMobileDeviceAccessRuleResponse})
-var sUpdatePrimaryEmailAddressRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePrimaryEmailAddressRequest, Members: &mUpdatePrimaryEmailAddressRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePrimaryEmailAddressRequest})
-var sUpdatePrimaryEmailAddressRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eUpdatePrimaryEmailAddressRequest_OrganizationId})
-var sUpdatePrimaryEmailAddressRequest_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdatePrimaryEmailAddressRequest_EntityId})
-var sUpdatePrimaryEmailAddressRequest_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eUpdatePrimaryEmailAddressRequest_Email})
-var sUpdatePrimaryEmailAddressResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePrimaryEmailAddressResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePrimaryEmailAddressResponse})
-var sUpdateResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceRequest, Members: &mUpdateResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceRequest})
-var sUpdateResourceRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eUpdateResourceRequest_OrganizationId})
-var sUpdateResourceRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateResourceRequest_ResourceId})
-var sUpdateResourceRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateResourceRequest_Name})
-var sUpdateResourceRequest_BookingOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BookingOptions", ID: &iBookingOptions, Members: &mBookingOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceRequest_BookingOptions})
-var sUpdateResourceRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_NewResourceDescription, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateResourceRequest_Description})
-var sUpdateResourceRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateResourceRequest_Type})
-var sUpdateResourceRequest_HiddenFromGlobalAddressList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HiddenFromGlobalAddressList", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateResourceRequest_HiddenFromGlobalAddressList})
-var sUpdateResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceResponse})
-var sUpdateUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUserRequest, Members: &mUpdateUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserRequest})
-var sUpdateUserRequest_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_OrganizationId})
-var sUpdateUserRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_EntityIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_UserId})
-var sUpdateUserRequest_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &iUserRole, Members: &mUserRole, Type: smithy.ShapeTypeEnum, Ext: &eUpdateUserRequest_Role})
-var sUpdateUserRequest_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayName", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_DisplayName})
-var sUpdateUserRequest_FirstName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FirstName", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_FirstName})
-var sUpdateUserRequest_LastName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastName", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_LastName})
-var sUpdateUserRequest_HiddenFromGlobalAddressList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HiddenFromGlobalAddressList", ID: &i_BooleanObject, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateUserRequest_HiddenFromGlobalAddressList})
-var sUpdateUserRequest_Initials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Initials", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_Initials})
-var sUpdateUserRequest_Telephone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Telephone", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_Telephone})
-var sUpdateUserRequest_Street = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Street", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_Street})
-var sUpdateUserRequest_JobTitle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobTitle", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_JobTitle})
-var sUpdateUserRequest_City = smithy.NewStaticSchema(smithy.StaticSchema{Member: "City", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_City})
-var sUpdateUserRequest_Company = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Company", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_Company})
-var sUpdateUserRequest_ZipCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZipCode", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_ZipCode})
-var sUpdateUserRequest_Department = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Department", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_Department})
-var sUpdateUserRequest_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_Country})
-var sUpdateUserRequest_Office = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Office", ID: &i_UserAttribute, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_Office})
-var sUpdateUserRequest_IdentityProviderUserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderUserId", ID: &i_IdentityProviderUserIdForUpdate, Type: smithy.ShapeTypeString, Ext: &eUpdateUserRequest_IdentityProviderUserId})
-var sUpdateUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateUserResponse})
-
-var AssociateDelegateToResource = &sAssociateDelegateToResource
-
-var AssociateMemberToGroup = &sAssociateMemberToGroup
-
-var AssumeImpersonationRole = &sAssumeImpersonationRole
-
-var CancelMailboxExportJob = &sCancelMailboxExportJob
-
-var CreateAlias = &sCreateAlias
-
-var CreateAvailabilityConfiguration = &sCreateAvailabilityConfiguration
-
-var CreateGroup = &sCreateGroup
-
-var CreateIdentityCenterApplication = &sCreateIdentityCenterApplication
-
-var CreateImpersonationRole = &sCreateImpersonationRole
-
-var CreateMobileDeviceAccessRule = &sCreateMobileDeviceAccessRule
-
-var CreateOrganization = &sCreateOrganization
-
-var CreateResource = &sCreateResource
-
-var CreateUser = &sCreateUser
-
-var DeleteAccessControlRule = &sDeleteAccessControlRule
-
-var DeleteAlias = &sDeleteAlias
-
-var DeleteAvailabilityConfiguration = &sDeleteAvailabilityConfiguration
-
-var DeleteEmailMonitoringConfiguration = &sDeleteEmailMonitoringConfiguration
-
-var DeleteGroup = &sDeleteGroup
-
-var DeleteIdentityCenterApplication = &sDeleteIdentityCenterApplication
-
-var DeleteIdentityProviderConfiguration = &sDeleteIdentityProviderConfiguration
-
-var DeleteImpersonationRole = &sDeleteImpersonationRole
-
-var DeleteMailboxPermissions = &sDeleteMailboxPermissions
-
-var DeleteMobileDeviceAccessOverride = &sDeleteMobileDeviceAccessOverride
-
-var DeleteMobileDeviceAccessRule = &sDeleteMobileDeviceAccessRule
-
-var DeleteOrganization = &sDeleteOrganization
-
-var DeletePersonalAccessToken = &sDeletePersonalAccessToken
-
-var DeleteResource = &sDeleteResource
-
-var DeleteRetentionPolicy = &sDeleteRetentionPolicy
-
-var DeleteUser = &sDeleteUser
-
-var DeregisterFromWorkMail = &sDeregisterFromWorkMail
-
-var DeregisterMailDomain = &sDeregisterMailDomain
-
-var DescribeEmailMonitoringConfiguration = &sDescribeEmailMonitoringConfiguration
-
-var DescribeEntity = &sDescribeEntity
-
-var DescribeGroup = &sDescribeGroup
-
-var DescribeIdentityProviderConfiguration = &sDescribeIdentityProviderConfiguration
-
-var DescribeInboundDmarcSettings = &sDescribeInboundDmarcSettings
-
-var DescribeMailboxExportJob = &sDescribeMailboxExportJob
-
-var DescribeOrganization = &sDescribeOrganization
-
-var DescribeResource = &sDescribeResource
-
-var DescribeUser = &sDescribeUser
-
-var DisassociateDelegateFromResource = &sDisassociateDelegateFromResource
-
-var DisassociateMemberFromGroup = &sDisassociateMemberFromGroup
-
-var GetAccessControlEffect = &sGetAccessControlEffect
-
-var GetDefaultRetentionPolicy = &sGetDefaultRetentionPolicy
-
-var GetImpersonationRole = &sGetImpersonationRole
-
-var GetImpersonationRoleEffect = &sGetImpersonationRoleEffect
-
-var GetMailboxDetails = &sGetMailboxDetails
-
-var GetMailDomain = &sGetMailDomain
-
-var GetMobileDeviceAccessEffect = &sGetMobileDeviceAccessEffect
-
-var GetMobileDeviceAccessOverride = &sGetMobileDeviceAccessOverride
-
-var GetPersonalAccessTokenMetadata = &sGetPersonalAccessTokenMetadata
-
-var ListAccessControlRules = &sListAccessControlRules
-
-var ListAliases = &sListAliases
-
-var ListAvailabilityConfigurations = &sListAvailabilityConfigurations
-
-var ListGroupMembers = &sListGroupMembers
-
-var ListGroups = &sListGroups
-
-var ListGroupsForEntity = &sListGroupsForEntity
-
-var ListImpersonationRoles = &sListImpersonationRoles
-
-var ListMailboxExportJobs = &sListMailboxExportJobs
-
-var ListMailboxPermissions = &sListMailboxPermissions
-
-var ListMailDomains = &sListMailDomains
-
-var ListMobileDeviceAccessOverrides = &sListMobileDeviceAccessOverrides
-
-var ListMobileDeviceAccessRules = &sListMobileDeviceAccessRules
-
-var ListOrganizations = &sListOrganizations
-
-var ListPersonalAccessTokens = &sListPersonalAccessTokens
-
-var ListResourceDelegates = &sListResourceDelegates
-
-var ListResources = &sListResources
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListUsers = &sListUsers
-
-var PutAccessControlRule = &sPutAccessControlRule
-
-var PutEmailMonitoringConfiguration = &sPutEmailMonitoringConfiguration
-
-var PutIdentityProviderConfiguration = &sPutIdentityProviderConfiguration
-
-var PutInboundDmarcSettings = &sPutInboundDmarcSettings
-
-var PutMailboxPermissions = &sPutMailboxPermissions
-
-var PutMobileDeviceAccessOverride = &sPutMobileDeviceAccessOverride
-
-var PutRetentionPolicy = &sPutRetentionPolicy
-
-var RegisterMailDomain = &sRegisterMailDomain
-
-var RegisterToWorkMail = &sRegisterToWorkMail
-
-var ResetPassword = &sResetPassword
-
-var StartMailboxExportJob = &sStartMailboxExportJob
-
-var TagResource = &sTagResource
-
-var TestAvailabilityConfiguration = &sTestAvailabilityConfiguration
-
-var UntagResource = &sUntagResource
-
-var UpdateAvailabilityConfiguration = &sUpdateAvailabilityConfiguration
-
-var UpdateDefaultMailDomain = &sUpdateDefaultMailDomain
-
-var UpdateGroup = &sUpdateGroup
-
-var UpdateImpersonationRole = &sUpdateImpersonationRole
-
-var UpdateMailboxQuota = &sUpdateMailboxQuota
-
-var UpdateMobileDeviceAccessRule = &sUpdateMobileDeviceAccessRule
-
-var UpdatePrimaryEmailAddress = &sUpdatePrimaryEmailAddress
-
-var UpdateResource = &sUpdateResource
-
-var UpdateUser = &sUpdateUser
-
-var _WorkMailService = &s_WorkMailService
-
-var AccessControlRule = &sAccessControlRule
-var AccessControlRule_Name = &sAccessControlRule_Name
-var AccessControlRule_Effect = &sAccessControlRule_Effect
-var AccessControlRule_Description = &sAccessControlRule_Description
-var AccessControlRule_IpRanges = &sAccessControlRule_IpRanges
-var AccessControlRule_NotIpRanges = &sAccessControlRule_NotIpRanges
-var AccessControlRule_Actions = &sAccessControlRule_Actions
-var AccessControlRule_NotActions = &sAccessControlRule_NotActions
-var AccessControlRule_UserIds = &sAccessControlRule_UserIds
-var AccessControlRule_NotUserIds = &sAccessControlRule_NotUserIds
-var AccessControlRule_DateCreated = &sAccessControlRule_DateCreated
-var AccessControlRule_DateModified = &sAccessControlRule_DateModified
-var AccessControlRule_ImpersonationRoleIds = &sAccessControlRule_ImpersonationRoleIds
-var AccessControlRule_NotImpersonationRoleIds = &sAccessControlRule_NotImpersonationRoleIds
-
-var _AccessControlRuleAction = &s_AccessControlRuleAction
-
-var _AccessControlRuleDescription = &s_AccessControlRuleDescription
-
-var AccessControlRuleEffect = &sAccessControlRuleEffect
-var AccessControlRuleEffect_ALLOW = &sAccessControlRuleEffect_ALLOW
-var AccessControlRuleEffect_DENY = &sAccessControlRuleEffect_DENY
-
-var _AccessControlRuleName = &s_AccessControlRuleName
-
-var _AccessControlRuleNameList = &s_AccessControlRuleNameList
-var _AccessControlRuleNameList_member = &s_AccessControlRuleNameList_member
-
-var _AccessControlRulesList = &s_AccessControlRulesList
-var _AccessControlRulesList_member = &s_AccessControlRulesList_member
-
-var AccessEffect = &sAccessEffect
-var AccessEffect_ALLOW = &sAccessEffect_ALLOW
-var AccessEffect_DENY = &sAccessEffect_DENY
-
-var _ActionsList = &s_ActionsList
-var _ActionsList_member = &s_ActionsList_member
-
-var _Aliases = &s_Aliases
-var _Aliases_member = &s_Aliases_member
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var _ApplicationArn = &s_ApplicationArn
-
-var AvailabilityConfiguration = &sAvailabilityConfiguration
-var AvailabilityConfiguration_DomainName = &sAvailabilityConfiguration_DomainName
-var AvailabilityConfiguration_ProviderType = &sAvailabilityConfiguration_ProviderType
-var AvailabilityConfiguration_EwsProvider = &sAvailabilityConfiguration_EwsProvider
-var AvailabilityConfiguration_LambdaProvider = &sAvailabilityConfiguration_LambdaProvider
-var AvailabilityConfiguration_DateCreated = &sAvailabilityConfiguration_DateCreated
-var AvailabilityConfiguration_DateModified = &sAvailabilityConfiguration_DateModified
-
-var _AvailabilityConfigurationList = &s_AvailabilityConfigurationList
-var _AvailabilityConfigurationList_member = &s_AvailabilityConfigurationList_member
-
-var AvailabilityProviderType = &sAvailabilityProviderType
-var AvailabilityProviderType_EWS = &sAvailabilityProviderType_EWS
-var AvailabilityProviderType_LAMBDA = &sAvailabilityProviderType_LAMBDA
-
-var BookingOptions = &sBookingOptions
-var BookingOptions_AutoAcceptRequests = &sBookingOptions_AutoAcceptRequests
-var BookingOptions_AutoDeclineRecurringRequests = &sBookingOptions_AutoDeclineRecurringRequests
-var BookingOptions_AutoDeclineConflictingRequests = &sBookingOptions_AutoDeclineConflictingRequests
-
-var _Boolean = &s_Boolean
-
-var _BooleanObject = &s_BooleanObject
-
-var Delegate = &sDelegate
-var Delegate_Id = &sDelegate_Id
-var Delegate_Type = &sDelegate_Type
-
-var _Description = &s_Description
-
-var _DeviceId = &s_DeviceId
-
-var _DeviceModel = &s_DeviceModel
-
-var _DeviceModelList = &s_DeviceModelList
-var _DeviceModelList_member = &s_DeviceModelList_member
-
-var _DeviceOperatingSystem = &s_DeviceOperatingSystem
-
-var _DeviceOperatingSystemList = &s_DeviceOperatingSystemList
-var _DeviceOperatingSystemList_member = &s_DeviceOperatingSystemList_member
-
-var _DeviceType = &s_DeviceType
-
-var _DeviceTypeList = &s_DeviceTypeList
-var _DeviceTypeList_member = &s_DeviceTypeList_member
-
-var _DeviceUserAgent = &s_DeviceUserAgent
-
-var _DeviceUserAgentList = &s_DeviceUserAgentList
-var _DeviceUserAgentList_member = &s_DeviceUserAgentList_member
-
-var _DirectoryId = &s_DirectoryId
-
-var DirectoryInUseException = &sDirectoryInUseException
-var DirectoryInUseException_Message = &sDirectoryInUseException_Message
-
-var DirectoryServiceAuthenticationFailedException = &sDirectoryServiceAuthenticationFailedException
-var DirectoryServiceAuthenticationFailedException_Message = &sDirectoryServiceAuthenticationFailedException_Message
-
-var DirectoryUnavailableException = &sDirectoryUnavailableException
-var DirectoryUnavailableException_Message = &sDirectoryUnavailableException_Message
-
-var DnsRecord = &sDnsRecord
-var DnsRecord_Type = &sDnsRecord_Type
-var DnsRecord_Hostname = &sDnsRecord_Hostname
-var DnsRecord_Value = &sDnsRecord_Value
-
-var _DnsRecords = &s_DnsRecords
-var _DnsRecords_member = &s_DnsRecords_member
-
-var DnsRecordVerificationStatus = &sDnsRecordVerificationStatus
-var DnsRecordVerificationStatus_PENDING = &sDnsRecordVerificationStatus_PENDING
-var DnsRecordVerificationStatus_VERIFIED = &sDnsRecordVerificationStatus_VERIFIED
-var DnsRecordVerificationStatus_FAILED = &sDnsRecordVerificationStatus_FAILED
-
-var Domain = &sDomain
-var Domain_DomainName = &sDomain_DomainName
-var Domain_HostedZoneId = &sDomain_HostedZoneId
-
-var _DomainName = &s_DomainName
-
-var _Domains = &s_Domains
-var _Domains_member = &s_Domains_member
-
-var _EmailAddress = &s_EmailAddress
-
-var EmailAddressInUseException = &sEmailAddressInUseException
-var EmailAddressInUseException_Message = &sEmailAddressInUseException_Message
-
-var EntityAlreadyRegisteredException = &sEntityAlreadyRegisteredException
-var EntityAlreadyRegisteredException_Message = &sEntityAlreadyRegisteredException_Message
-
-var _EntityIdentifier = &s_EntityIdentifier
-
-var EntityNotFoundException = &sEntityNotFoundException
-var EntityNotFoundException_Message = &sEntityNotFoundException_Message
-
-var EntityState = &sEntityState
-var EntityState_ENABLED = &sEntityState_ENABLED
-var EntityState_DISABLED = &sEntityState_DISABLED
-var EntityState_DELETED = &sEntityState_DELETED
-
-var EntityStateException = &sEntityStateException
-var EntityStateException_Message = &sEntityStateException_Message
-
-var EntityType = &sEntityType
-var EntityType_GROUP = &sEntityType_GROUP
-var EntityType_USER = &sEntityType_USER
-var EntityType_RESOURCE = &sEntityType_RESOURCE
-
-var EwsAvailabilityProvider = &sEwsAvailabilityProvider
-var EwsAvailabilityProvider_EwsEndpoint = &sEwsAvailabilityProvider_EwsEndpoint
-var EwsAvailabilityProvider_EwsUsername = &sEwsAvailabilityProvider_EwsUsername
-var EwsAvailabilityProvider_EwsPassword = &sEwsAvailabilityProvider_EwsPassword
-
-var _ExpiresIn = &s_ExpiresIn
-
-var _ExternalUserName = &s_ExternalUserName
-
-var FolderConfiguration = &sFolderConfiguration
-var FolderConfiguration_Name = &sFolderConfiguration_Name
-var FolderConfiguration_Action = &sFolderConfiguration_Action
-var FolderConfiguration_Period = &sFolderConfiguration_Period
-
-var _FolderConfigurations = &s_FolderConfigurations
-var _FolderConfigurations_member = &s_FolderConfigurations_member
-
-var FolderName = &sFolderName
-var FolderName_INBOX = &sFolderName_INBOX
-var FolderName_DELETED_ITEMS = &sFolderName_DELETED_ITEMS
-var FolderName_SENT_ITEMS = &sFolderName_SENT_ITEMS
-var FolderName_DRAFTS = &sFolderName_DRAFTS
-var FolderName_JUNK_EMAIL = &sFolderName_JUNK_EMAIL
-
-var Group = &sGroup
-var Group_Id = &sGroup_Id
-var Group_Email = &sGroup_Email
-var Group_Name = &sGroup_Name
-var Group_State = &sGroup_State
-var Group_EnabledDate = &sGroup_EnabledDate
-var Group_DisabledDate = &sGroup_DisabledDate
-
-var GroupIdentifier = &sGroupIdentifier
-var GroupIdentifier_GroupId = &sGroupIdentifier_GroupId
-var GroupIdentifier_GroupName = &sGroupIdentifier_GroupName
-
-var _GroupIdentifiers = &s_GroupIdentifiers
-var _GroupIdentifiers_member = &s_GroupIdentifiers_member
-
-var _GroupName = &s_GroupName
-
-var _Groups = &s_Groups
-var _Groups_member = &s_Groups_member
-
-var _HostedZoneId = &s_HostedZoneId
-
-var _IdempotencyClientToken = &s_IdempotencyClientToken
-
-var _IdentityCenterApplicationName = &s_IdentityCenterApplicationName
-
-var IdentityCenterConfiguration = &sIdentityCenterConfiguration
-var IdentityCenterConfiguration_InstanceArn = &sIdentityCenterConfiguration_InstanceArn
-var IdentityCenterConfiguration_ApplicationArn = &sIdentityCenterConfiguration_ApplicationArn
-
-var IdentityProviderAuthenticationMode = &sIdentityProviderAuthenticationMode
-var IdentityProviderAuthenticationMode_IDENTITY_PROVIDER_ONLY = &sIdentityProviderAuthenticationMode_IDENTITY_PROVIDER_ONLY
-var IdentityProviderAuthenticationMode_IDENTITY_PROVIDER_AND_DIRECTORY = &sIdentityProviderAuthenticationMode_IDENTITY_PROVIDER_AND_DIRECTORY
-
-var _IdentityProviderIdentityStoreId = &s_IdentityProviderIdentityStoreId
-
-var _IdentityProviderUserId = &s_IdentityProviderUserId
-
-var _IdentityProviderUserIdForUpdate = &s_IdentityProviderUserIdForUpdate
-
-var _IdentityProviderUserIdPrefix = &s_IdentityProviderUserIdPrefix
-
-var ImpersonationMatchedRule = &sImpersonationMatchedRule
-var ImpersonationMatchedRule_ImpersonationRuleId = &sImpersonationMatchedRule_ImpersonationRuleId
-var ImpersonationMatchedRule_Name = &sImpersonationMatchedRule_Name
-
-var _ImpersonationMatchedRuleList = &s_ImpersonationMatchedRuleList
-var _ImpersonationMatchedRuleList_member = &s_ImpersonationMatchedRuleList_member
-
-var ImpersonationRole = &sImpersonationRole
-var ImpersonationRole_ImpersonationRoleId = &sImpersonationRole_ImpersonationRoleId
-var ImpersonationRole_Name = &sImpersonationRole_Name
-var ImpersonationRole_Type = &sImpersonationRole_Type
-var ImpersonationRole_DateCreated = &sImpersonationRole_DateCreated
-var ImpersonationRole_DateModified = &sImpersonationRole_DateModified
-
-var _ImpersonationRoleDescription = &s_ImpersonationRoleDescription
-
-var _ImpersonationRoleId = &s_ImpersonationRoleId
-
-var _ImpersonationRoleIdList = &s_ImpersonationRoleIdList
-var _ImpersonationRoleIdList_member = &s_ImpersonationRoleIdList_member
-
-var _ImpersonationRoleList = &s_ImpersonationRoleList
-var _ImpersonationRoleList_member = &s_ImpersonationRoleList_member
-
-var _ImpersonationRoleName = &s_ImpersonationRoleName
-
-var ImpersonationRoleType = &sImpersonationRoleType
-var ImpersonationRoleType_FULL_ACCESS = &sImpersonationRoleType_FULL_ACCESS
-var ImpersonationRoleType_READ_ONLY = &sImpersonationRoleType_READ_ONLY
-
-var ImpersonationRule = &sImpersonationRule
-var ImpersonationRule_ImpersonationRuleId = &sImpersonationRule_ImpersonationRuleId
-var ImpersonationRule_Name = &sImpersonationRule_Name
-var ImpersonationRule_Description = &sImpersonationRule_Description
-var ImpersonationRule_Effect = &sImpersonationRule_Effect
-var ImpersonationRule_TargetUsers = &sImpersonationRule_TargetUsers
-var ImpersonationRule_NotTargetUsers = &sImpersonationRule_NotTargetUsers
-
-var _ImpersonationRuleDescription = &s_ImpersonationRuleDescription
-
-var _ImpersonationRuleId = &s_ImpersonationRuleId
-
-var _ImpersonationRuleList = &s_ImpersonationRuleList
-var _ImpersonationRuleList_member = &s_ImpersonationRuleList_member
-
-var _ImpersonationRuleName = &s_ImpersonationRuleName
-
-var _ImpersonationToken = &s_ImpersonationToken
-
-var _InstanceArn = &s_InstanceArn
-
-var InvalidConfigurationException = &sInvalidConfigurationException
-var InvalidConfigurationException_Message = &sInvalidConfigurationException_Message
-
-var InvalidCustomSesConfigurationException = &sInvalidCustomSesConfigurationException
-var InvalidCustomSesConfigurationException_Message = &sInvalidCustomSesConfigurationException_Message
-
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_Message = &sInvalidParameterException_Message
-
-var InvalidPasswordException = &sInvalidPasswordException
-var InvalidPasswordException_Message = &sInvalidPasswordException_Message
-
-var _IpAddress = &s_IpAddress
-
-var _IpRange = &s_IpRange
-
-var _IpRangeList = &s_IpRangeList
-var _IpRangeList_member = &s_IpRangeList_member
-
-var _Jobs = &s_Jobs
-var _Jobs_member = &s_Jobs_member
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var _LambdaArn = &s_LambdaArn
-
-var LambdaAvailabilityProvider = &sLambdaAvailabilityProvider
-var LambdaAvailabilityProvider_LambdaArn = &sLambdaAvailabilityProvider_LambdaArn
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_Message = &sLimitExceededException_Message
-
-var ListGroupsFilters = &sListGroupsFilters
-var ListGroupsFilters_NamePrefix = &sListGroupsFilters_NamePrefix
-var ListGroupsFilters_PrimaryEmailPrefix = &sListGroupsFilters_PrimaryEmailPrefix
-var ListGroupsFilters_State = &sListGroupsFilters_State
-
-var ListGroupsForEntityFilters = &sListGroupsForEntityFilters
-var ListGroupsForEntityFilters_GroupNamePrefix = &sListGroupsForEntityFilters_GroupNamePrefix
-
-var ListResourcesFilters = &sListResourcesFilters
-var ListResourcesFilters_NamePrefix = &sListResourcesFilters_NamePrefix
-var ListResourcesFilters_PrimaryEmailPrefix = &sListResourcesFilters_PrimaryEmailPrefix
-var ListResourcesFilters_State = &sListResourcesFilters_State
-
-var ListUsersFilters = &sListUsersFilters
-var ListUsersFilters_UsernamePrefix = &sListUsersFilters_UsernamePrefix
-var ListUsersFilters_DisplayNamePrefix = &sListUsersFilters_DisplayNamePrefix
-var ListUsersFilters_PrimaryEmailPrefix = &sListUsersFilters_PrimaryEmailPrefix
-var ListUsersFilters_State = &sListUsersFilters_State
-var ListUsersFilters_IdentityProviderUserIdPrefix = &sListUsersFilters_IdentityProviderUserIdPrefix
-
-var _LogGroupArn = &s_LogGroupArn
-
-var _MailboxExportErrorInfo = &s_MailboxExportErrorInfo
-
-var MailboxExportJob = &sMailboxExportJob
-var MailboxExportJob_JobId = &sMailboxExportJob_JobId
-var MailboxExportJob_EntityId = &sMailboxExportJob_EntityId
-var MailboxExportJob_Description = &sMailboxExportJob_Description
-var MailboxExportJob_S3BucketName = &sMailboxExportJob_S3BucketName
-var MailboxExportJob_S3Path = &sMailboxExportJob_S3Path
-var MailboxExportJob_EstimatedProgress = &sMailboxExportJob_EstimatedProgress
-var MailboxExportJob_State = &sMailboxExportJob_State
-var MailboxExportJob_StartTime = &sMailboxExportJob_StartTime
-var MailboxExportJob_EndTime = &sMailboxExportJob_EndTime
-
-var _MailboxExportJobId = &s_MailboxExportJobId
-
-var MailboxExportJobState = &sMailboxExportJobState
-var MailboxExportJobState_RUNNING = &sMailboxExportJobState_RUNNING
-var MailboxExportJobState_COMPLETED = &sMailboxExportJobState_COMPLETED
-var MailboxExportJobState_FAILED = &sMailboxExportJobState_FAILED
-var MailboxExportJobState_CANCELLED = &sMailboxExportJobState_CANCELLED
-
-var _MailboxQuota = &s_MailboxQuota
-
-var _MailboxSize = &s_MailboxSize
-
-var MailDomainInUseException = &sMailDomainInUseException
-var MailDomainInUseException_Message = &sMailDomainInUseException_Message
-
-var MailDomainNotFoundException = &sMailDomainNotFoundException
-var MailDomainNotFoundException_Message = &sMailDomainNotFoundException_Message
-
-var _MailDomains = &s_MailDomains
-var _MailDomains_member = &s_MailDomains_member
-
-var MailDomainStateException = &sMailDomainStateException
-var MailDomainStateException_Message = &sMailDomainStateException_Message
-
-var MailDomainSummary = &sMailDomainSummary
-var MailDomainSummary_DomainName = &sMailDomainSummary_DomainName
-var MailDomainSummary_DefaultDomain = &sMailDomainSummary_DefaultDomain
-
-var _MaxResults = &s_MaxResults
-
-var Member = &sMember
-var Member_Id = &sMember_Id
-var Member_Name = &sMember_Name
-var Member_Type = &sMember_Type
-var Member_State = &sMember_State
-var Member_EnabledDate = &sMember_EnabledDate
-var Member_DisabledDate = &sMember_DisabledDate
-
-var _Members = &s_Members
-var _Members_member = &s_Members_member
-
-var MemberType = &sMemberType
-var MemberType_GROUP = &sMemberType_GROUP
-var MemberType_USER = &sMemberType_USER
-
-var MobileDeviceAccessMatchedRule = &sMobileDeviceAccessMatchedRule
-var MobileDeviceAccessMatchedRule_MobileDeviceAccessRuleId = &sMobileDeviceAccessMatchedRule_MobileDeviceAccessRuleId
-var MobileDeviceAccessMatchedRule_Name = &sMobileDeviceAccessMatchedRule_Name
-
-var _MobileDeviceAccessMatchedRuleList = &s_MobileDeviceAccessMatchedRuleList
-var _MobileDeviceAccessMatchedRuleList_member = &s_MobileDeviceAccessMatchedRuleList_member
-
-var MobileDeviceAccessOverride = &sMobileDeviceAccessOverride
-var MobileDeviceAccessOverride_UserId = &sMobileDeviceAccessOverride_UserId
-var MobileDeviceAccessOverride_DeviceId = &sMobileDeviceAccessOverride_DeviceId
-var MobileDeviceAccessOverride_Effect = &sMobileDeviceAccessOverride_Effect
-var MobileDeviceAccessOverride_Description = &sMobileDeviceAccessOverride_Description
-var MobileDeviceAccessOverride_DateCreated = &sMobileDeviceAccessOverride_DateCreated
-var MobileDeviceAccessOverride_DateModified = &sMobileDeviceAccessOverride_DateModified
-
-var _MobileDeviceAccessOverridesList = &s_MobileDeviceAccessOverridesList
-var _MobileDeviceAccessOverridesList_member = &s_MobileDeviceAccessOverridesList_member
-
-var MobileDeviceAccessRule = &sMobileDeviceAccessRule
-var MobileDeviceAccessRule_MobileDeviceAccessRuleId = &sMobileDeviceAccessRule_MobileDeviceAccessRuleId
-var MobileDeviceAccessRule_Name = &sMobileDeviceAccessRule_Name
-var MobileDeviceAccessRule_Description = &sMobileDeviceAccessRule_Description
-var MobileDeviceAccessRule_Effect = &sMobileDeviceAccessRule_Effect
-var MobileDeviceAccessRule_DeviceTypes = &sMobileDeviceAccessRule_DeviceTypes
-var MobileDeviceAccessRule_NotDeviceTypes = &sMobileDeviceAccessRule_NotDeviceTypes
-var MobileDeviceAccessRule_DeviceModels = &sMobileDeviceAccessRule_DeviceModels
-var MobileDeviceAccessRule_NotDeviceModels = &sMobileDeviceAccessRule_NotDeviceModels
-var MobileDeviceAccessRule_DeviceOperatingSystems = &sMobileDeviceAccessRule_DeviceOperatingSystems
-var MobileDeviceAccessRule_NotDeviceOperatingSystems = &sMobileDeviceAccessRule_NotDeviceOperatingSystems
-var MobileDeviceAccessRule_DeviceUserAgents = &sMobileDeviceAccessRule_DeviceUserAgents
-var MobileDeviceAccessRule_NotDeviceUserAgents = &sMobileDeviceAccessRule_NotDeviceUserAgents
-var MobileDeviceAccessRule_DateCreated = &sMobileDeviceAccessRule_DateCreated
-var MobileDeviceAccessRule_DateModified = &sMobileDeviceAccessRule_DateModified
-
-var _MobileDeviceAccessRuleDescription = &s_MobileDeviceAccessRuleDescription
-
-var MobileDeviceAccessRuleEffect = &sMobileDeviceAccessRuleEffect
-var MobileDeviceAccessRuleEffect_ALLOW = &sMobileDeviceAccessRuleEffect_ALLOW
-var MobileDeviceAccessRuleEffect_DENY = &sMobileDeviceAccessRuleEffect_DENY
-
-var _MobileDeviceAccessRuleId = &s_MobileDeviceAccessRuleId
-
-var _MobileDeviceAccessRuleName = &s_MobileDeviceAccessRuleName
-
-var _MobileDeviceAccessRulesList = &s_MobileDeviceAccessRulesList
-var _MobileDeviceAccessRulesList_member = &s_MobileDeviceAccessRulesList_member
-
-var NameAvailabilityException = &sNameAvailabilityException
-var NameAvailabilityException_Message = &sNameAvailabilityException_Message
-
-var _NewResourceDescription = &s_NewResourceDescription
-
-var _NextToken = &s_NextToken
-
-var _OrganizationId = &s_OrganizationId
-
-var _OrganizationName = &s_OrganizationName
-
-var OrganizationNotFoundException = &sOrganizationNotFoundException
-var OrganizationNotFoundException_Message = &sOrganizationNotFoundException_Message
-
-var OrganizationStateException = &sOrganizationStateException
-var OrganizationStateException_Message = &sOrganizationStateException_Message
-
-var _OrganizationSummaries = &s_OrganizationSummaries
-var _OrganizationSummaries_member = &s_OrganizationSummaries_member
-
-var OrganizationSummary = &sOrganizationSummary
-var OrganizationSummary_OrganizationId = &sOrganizationSummary_OrganizationId
-var OrganizationSummary_Alias = &sOrganizationSummary_Alias
-var OrganizationSummary_DefaultMailDomain = &sOrganizationSummary_DefaultMailDomain
-var OrganizationSummary_ErrorMessage = &sOrganizationSummary_ErrorMessage
-var OrganizationSummary_State = &sOrganizationSummary_State
-
-var _Password = &s_Password
-
-var _Percentage = &s_Percentage
-
-var Permission = &sPermission
-var Permission_GranteeId = &sPermission_GranteeId
-var Permission_GranteeType = &sPermission_GranteeType
-var Permission_PermissionValues = &sPermission_PermissionValues
-
-var _Permissions = &s_Permissions
-var _Permissions_member = &s_Permissions_member
-
-var PermissionType = &sPermissionType
-var PermissionType_FULL_ACCESS = &sPermissionType_FULL_ACCESS
-var PermissionType_SEND_AS = &sPermissionType_SEND_AS
-var PermissionType_SEND_ON_BEHALF = &sPermissionType_SEND_ON_BEHALF
-
-var _PermissionValues = &s_PermissionValues
-var _PermissionValues_member = &s_PermissionValues_member
-
-var PersonalAccessTokenConfiguration = &sPersonalAccessTokenConfiguration
-var PersonalAccessTokenConfiguration_Status = &sPersonalAccessTokenConfiguration_Status
-var PersonalAccessTokenConfiguration_LifetimeInDays = &sPersonalAccessTokenConfiguration_LifetimeInDays
-
-var PersonalAccessTokenConfigurationStatus = &sPersonalAccessTokenConfigurationStatus
-var PersonalAccessTokenConfigurationStatus_ACTIVE = &sPersonalAccessTokenConfigurationStatus_ACTIVE
-var PersonalAccessTokenConfigurationStatus_INACTIVE = &sPersonalAccessTokenConfigurationStatus_INACTIVE
-
-var _PersonalAccessTokenId = &s_PersonalAccessTokenId
-
-var _PersonalAccessTokenLifetimeInDays = &s_PersonalAccessTokenLifetimeInDays
-
-var _PersonalAccessTokenName = &s_PersonalAccessTokenName
-
-var _PersonalAccessTokenScope = &s_PersonalAccessTokenScope
-
-var _PersonalAccessTokenScopeList = &s_PersonalAccessTokenScopeList
-var _PersonalAccessTokenScopeList_member = &s_PersonalAccessTokenScopeList_member
-
-var PersonalAccessTokenSummary = &sPersonalAccessTokenSummary
-var PersonalAccessTokenSummary_PersonalAccessTokenId = &sPersonalAccessTokenSummary_PersonalAccessTokenId
-var PersonalAccessTokenSummary_UserId = &sPersonalAccessTokenSummary_UserId
-var PersonalAccessTokenSummary_Name = &sPersonalAccessTokenSummary_Name
-var PersonalAccessTokenSummary_DateCreated = &sPersonalAccessTokenSummary_DateCreated
-var PersonalAccessTokenSummary_DateLastUsed = &sPersonalAccessTokenSummary_DateLastUsed
-var PersonalAccessTokenSummary_ExpiresTime = &sPersonalAccessTokenSummary_ExpiresTime
-var PersonalAccessTokenSummary_Scopes = &sPersonalAccessTokenSummary_Scopes
-
-var _PersonalAccessTokenSummaryList = &s_PersonalAccessTokenSummaryList
-var _PersonalAccessTokenSummaryList_member = &s_PersonalAccessTokenSummaryList_member
-
-var _PolicyDescription = &s_PolicyDescription
-
-var RedactedEwsAvailabilityProvider = &sRedactedEwsAvailabilityProvider
-var RedactedEwsAvailabilityProvider_EwsEndpoint = &sRedactedEwsAvailabilityProvider_EwsEndpoint
-var RedactedEwsAvailabilityProvider_EwsUsername = &sRedactedEwsAvailabilityProvider_EwsUsername
-
-var ReservedNameException = &sReservedNameException
-var ReservedNameException_Message = &sReservedNameException_Message
-
-var Resource = &sResource
-var Resource_Id = &sResource_Id
-var Resource_Email = &sResource_Email
-var Resource_Name = &sResource_Name
-var Resource_Type = &sResource_Type
-var Resource_State = &sResource_State
-var Resource_EnabledDate = &sResource_EnabledDate
-var Resource_DisabledDate = &sResource_DisabledDate
-var Resource_Description = &sResource_Description
-
-var _ResourceDelegates = &s_ResourceDelegates
-var _ResourceDelegates_member = &s_ResourceDelegates_member
-
-var _ResourceDescription = &s_ResourceDescription
-
-var _ResourceId = &s_ResourceId
-
-var _ResourceName = &s_ResourceName
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _Resources = &s_Resources
-var _Resources_member = &s_Resources_member
-
-var ResourceType = &sResourceType
-var ResourceType_ROOM = &sResourceType_ROOM
-var ResourceType_EQUIPMENT = &sResourceType_EQUIPMENT
-
-var RetentionAction = &sRetentionAction
-var RetentionAction_NONE = &sRetentionAction_NONE
-var RetentionAction_DELETE = &sRetentionAction_DELETE
-var RetentionAction_PERMANENTLY_DELETE = &sRetentionAction_PERMANENTLY_DELETE
-
-var _RetentionPeriod = &s_RetentionPeriod
-
-var _RoleArn = &s_RoleArn
-
-var _S3BucketName = &s_S3BucketName
-
-var _S3ObjectKey = &s_S3ObjectKey
-
-var _ShortString = &s_ShortString
-
-var _String = &s_String
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var _TargetUsers = &s_TargetUsers
-var _TargetUsers_member = &s_TargetUsers_member
-
-var _Timestamp = &s_Timestamp
-
-var TooManyTagsException = &sTooManyTagsException
-var TooManyTagsException_Message = &sTooManyTagsException_Message
-
-var UnsupportedOperationException = &sUnsupportedOperationException
-var UnsupportedOperationException_Message = &sUnsupportedOperationException_Message
-
-var _Url = &s_Url
-
-var User = &sUser
-var User_Id = &sUser_Id
-var User_Email = &sUser_Email
-var User_Name = &sUser_Name
-var User_DisplayName = &sUser_DisplayName
-var User_State = &sUser_State
-var User_UserRole = &sUser_UserRole
-var User_EnabledDate = &sUser_EnabledDate
-var User_DisabledDate = &sUser_DisabledDate
-var User_IdentityProviderUserId = &sUser_IdentityProviderUserId
-var User_IdentityProviderIdentityStoreId = &sUser_IdentityProviderIdentityStoreId
-
-var _UserAttribute = &s_UserAttribute
-
-var _UserIdList = &s_UserIdList
-var _UserIdList_member = &s_UserIdList_member
-
-var _UserName = &s_UserName
-
-var UserRole = &sUserRole
-var UserRole_USER = &sUserRole_USER
-var UserRole_RESOURCE = &sUserRole_RESOURCE
-var UserRole_SYSTEM_USER = &sUserRole_SYSTEM_USER
-var UserRole_REMOTE_USER = &sUserRole_REMOTE_USER
-
-var _Users = &s_Users
-var _Users_member = &s_Users_member
-
-var _WorkMailDomainName = &s_WorkMailDomainName
-
-var _WorkMailIdentifier = &s_WorkMailIdentifier
-
-var AssociateDelegateToResourceRequest = &sAssociateDelegateToResourceRequest
-var AssociateDelegateToResourceRequest_OrganizationId = &sAssociateDelegateToResourceRequest_OrganizationId
-var AssociateDelegateToResourceRequest_ResourceId = &sAssociateDelegateToResourceRequest_ResourceId
-var AssociateDelegateToResourceRequest_EntityId = &sAssociateDelegateToResourceRequest_EntityId
-
-var AssociateDelegateToResourceResponse = &sAssociateDelegateToResourceResponse
-
-var AssociateMemberToGroupRequest = &sAssociateMemberToGroupRequest
-var AssociateMemberToGroupRequest_OrganizationId = &sAssociateMemberToGroupRequest_OrganizationId
-var AssociateMemberToGroupRequest_GroupId = &sAssociateMemberToGroupRequest_GroupId
-var AssociateMemberToGroupRequest_MemberId = &sAssociateMemberToGroupRequest_MemberId
-
-var AssociateMemberToGroupResponse = &sAssociateMemberToGroupResponse
-
-var AssumeImpersonationRoleRequest = &sAssumeImpersonationRoleRequest
-var AssumeImpersonationRoleRequest_OrganizationId = &sAssumeImpersonationRoleRequest_OrganizationId
-var AssumeImpersonationRoleRequest_ImpersonationRoleId = &sAssumeImpersonationRoleRequest_ImpersonationRoleId
-
-var AssumeImpersonationRoleResponse = &sAssumeImpersonationRoleResponse
-var AssumeImpersonationRoleResponse_Token = &sAssumeImpersonationRoleResponse_Token
-var AssumeImpersonationRoleResponse_ExpiresIn = &sAssumeImpersonationRoleResponse_ExpiresIn
-
-var CancelMailboxExportJobRequest = &sCancelMailboxExportJobRequest
-var CancelMailboxExportJobRequest_ClientToken = &sCancelMailboxExportJobRequest_ClientToken
-var CancelMailboxExportJobRequest_JobId = &sCancelMailboxExportJobRequest_JobId
-var CancelMailboxExportJobRequest_OrganizationId = &sCancelMailboxExportJobRequest_OrganizationId
-
-var CancelMailboxExportJobResponse = &sCancelMailboxExportJobResponse
-
-var CreateAliasRequest = &sCreateAliasRequest
-var CreateAliasRequest_OrganizationId = &sCreateAliasRequest_OrganizationId
-var CreateAliasRequest_EntityId = &sCreateAliasRequest_EntityId
-var CreateAliasRequest_Alias = &sCreateAliasRequest_Alias
-
-var CreateAliasResponse = &sCreateAliasResponse
-
-var CreateAvailabilityConfigurationRequest = &sCreateAvailabilityConfigurationRequest
-var CreateAvailabilityConfigurationRequest_ClientToken = &sCreateAvailabilityConfigurationRequest_ClientToken
-var CreateAvailabilityConfigurationRequest_OrganizationId = &sCreateAvailabilityConfigurationRequest_OrganizationId
-var CreateAvailabilityConfigurationRequest_DomainName = &sCreateAvailabilityConfigurationRequest_DomainName
-var CreateAvailabilityConfigurationRequest_EwsProvider = &sCreateAvailabilityConfigurationRequest_EwsProvider
-var CreateAvailabilityConfigurationRequest_LambdaProvider = &sCreateAvailabilityConfigurationRequest_LambdaProvider
-
-var CreateAvailabilityConfigurationResponse = &sCreateAvailabilityConfigurationResponse
-
-var CreateGroupRequest = &sCreateGroupRequest
-var CreateGroupRequest_OrganizationId = &sCreateGroupRequest_OrganizationId
-var CreateGroupRequest_Name = &sCreateGroupRequest_Name
-var CreateGroupRequest_HiddenFromGlobalAddressList = &sCreateGroupRequest_HiddenFromGlobalAddressList
-
-var CreateGroupResponse = &sCreateGroupResponse
-var CreateGroupResponse_GroupId = &sCreateGroupResponse_GroupId
-
-var CreateIdentityCenterApplicationRequest = &sCreateIdentityCenterApplicationRequest
-var CreateIdentityCenterApplicationRequest_Name = &sCreateIdentityCenterApplicationRequest_Name
-var CreateIdentityCenterApplicationRequest_InstanceArn = &sCreateIdentityCenterApplicationRequest_InstanceArn
-var CreateIdentityCenterApplicationRequest_ClientToken = &sCreateIdentityCenterApplicationRequest_ClientToken
-
-var CreateIdentityCenterApplicationResponse = &sCreateIdentityCenterApplicationResponse
-var CreateIdentityCenterApplicationResponse_ApplicationArn = &sCreateIdentityCenterApplicationResponse_ApplicationArn
-
-var CreateImpersonationRoleRequest = &sCreateImpersonationRoleRequest
-var CreateImpersonationRoleRequest_ClientToken = &sCreateImpersonationRoleRequest_ClientToken
-var CreateImpersonationRoleRequest_OrganizationId = &sCreateImpersonationRoleRequest_OrganizationId
-var CreateImpersonationRoleRequest_Name = &sCreateImpersonationRoleRequest_Name
-var CreateImpersonationRoleRequest_Type = &sCreateImpersonationRoleRequest_Type
-var CreateImpersonationRoleRequest_Description = &sCreateImpersonationRoleRequest_Description
-var CreateImpersonationRoleRequest_Rules = &sCreateImpersonationRoleRequest_Rules
-
-var CreateImpersonationRoleResponse = &sCreateImpersonationRoleResponse
-var CreateImpersonationRoleResponse_ImpersonationRoleId = &sCreateImpersonationRoleResponse_ImpersonationRoleId
-
-var CreateMobileDeviceAccessRuleRequest = &sCreateMobileDeviceAccessRuleRequest
-var CreateMobileDeviceAccessRuleRequest_OrganizationId = &sCreateMobileDeviceAccessRuleRequest_OrganizationId
-var CreateMobileDeviceAccessRuleRequest_ClientToken = &sCreateMobileDeviceAccessRuleRequest_ClientToken
-var CreateMobileDeviceAccessRuleRequest_Name = &sCreateMobileDeviceAccessRuleRequest_Name
-var CreateMobileDeviceAccessRuleRequest_Description = &sCreateMobileDeviceAccessRuleRequest_Description
-var CreateMobileDeviceAccessRuleRequest_Effect = &sCreateMobileDeviceAccessRuleRequest_Effect
-var CreateMobileDeviceAccessRuleRequest_DeviceTypes = &sCreateMobileDeviceAccessRuleRequest_DeviceTypes
-var CreateMobileDeviceAccessRuleRequest_NotDeviceTypes = &sCreateMobileDeviceAccessRuleRequest_NotDeviceTypes
-var CreateMobileDeviceAccessRuleRequest_DeviceModels = &sCreateMobileDeviceAccessRuleRequest_DeviceModels
-var CreateMobileDeviceAccessRuleRequest_NotDeviceModels = &sCreateMobileDeviceAccessRuleRequest_NotDeviceModels
-var CreateMobileDeviceAccessRuleRequest_DeviceOperatingSystems = &sCreateMobileDeviceAccessRuleRequest_DeviceOperatingSystems
-var CreateMobileDeviceAccessRuleRequest_NotDeviceOperatingSystems = &sCreateMobileDeviceAccessRuleRequest_NotDeviceOperatingSystems
-var CreateMobileDeviceAccessRuleRequest_DeviceUserAgents = &sCreateMobileDeviceAccessRuleRequest_DeviceUserAgents
-var CreateMobileDeviceAccessRuleRequest_NotDeviceUserAgents = &sCreateMobileDeviceAccessRuleRequest_NotDeviceUserAgents
-
-var CreateMobileDeviceAccessRuleResponse = &sCreateMobileDeviceAccessRuleResponse
-var CreateMobileDeviceAccessRuleResponse_MobileDeviceAccessRuleId = &sCreateMobileDeviceAccessRuleResponse_MobileDeviceAccessRuleId
-
-var CreateOrganizationRequest = &sCreateOrganizationRequest
-var CreateOrganizationRequest_DirectoryId = &sCreateOrganizationRequest_DirectoryId
-var CreateOrganizationRequest_Alias = &sCreateOrganizationRequest_Alias
-var CreateOrganizationRequest_ClientToken = &sCreateOrganizationRequest_ClientToken
-var CreateOrganizationRequest_Domains = &sCreateOrganizationRequest_Domains
-var CreateOrganizationRequest_KmsKeyArn = &sCreateOrganizationRequest_KmsKeyArn
-var CreateOrganizationRequest_EnableInteroperability = &sCreateOrganizationRequest_EnableInteroperability
-
-var CreateOrganizationResponse = &sCreateOrganizationResponse
-var CreateOrganizationResponse_OrganizationId = &sCreateOrganizationResponse_OrganizationId
-
-var CreateResourceRequest = &sCreateResourceRequest
-var CreateResourceRequest_OrganizationId = &sCreateResourceRequest_OrganizationId
-var CreateResourceRequest_Name = &sCreateResourceRequest_Name
-var CreateResourceRequest_Type = &sCreateResourceRequest_Type
-var CreateResourceRequest_Description = &sCreateResourceRequest_Description
-var CreateResourceRequest_HiddenFromGlobalAddressList = &sCreateResourceRequest_HiddenFromGlobalAddressList
-
-var CreateResourceResponse = &sCreateResourceResponse
-var CreateResourceResponse_ResourceId = &sCreateResourceResponse_ResourceId
-
-var CreateUserRequest = &sCreateUserRequest
-var CreateUserRequest_OrganizationId = &sCreateUserRequest_OrganizationId
-var CreateUserRequest_Name = &sCreateUserRequest_Name
-var CreateUserRequest_DisplayName = &sCreateUserRequest_DisplayName
-var CreateUserRequest_Password = &sCreateUserRequest_Password
-var CreateUserRequest_Role = &sCreateUserRequest_Role
-var CreateUserRequest_FirstName = &sCreateUserRequest_FirstName
-var CreateUserRequest_LastName = &sCreateUserRequest_LastName
-var CreateUserRequest_HiddenFromGlobalAddressList = &sCreateUserRequest_HiddenFromGlobalAddressList
-var CreateUserRequest_IdentityProviderUserId = &sCreateUserRequest_IdentityProviderUserId
-
-var CreateUserResponse = &sCreateUserResponse
-var CreateUserResponse_UserId = &sCreateUserResponse_UserId
-
-var DeleteAccessControlRuleRequest = &sDeleteAccessControlRuleRequest
-var DeleteAccessControlRuleRequest_OrganizationId = &sDeleteAccessControlRuleRequest_OrganizationId
-var DeleteAccessControlRuleRequest_Name = &sDeleteAccessControlRuleRequest_Name
-
-var DeleteAccessControlRuleResponse = &sDeleteAccessControlRuleResponse
-
-var DeleteAliasRequest = &sDeleteAliasRequest
-var DeleteAliasRequest_OrganizationId = &sDeleteAliasRequest_OrganizationId
-var DeleteAliasRequest_EntityId = &sDeleteAliasRequest_EntityId
-var DeleteAliasRequest_Alias = &sDeleteAliasRequest_Alias
-
-var DeleteAliasResponse = &sDeleteAliasResponse
-
-var DeleteAvailabilityConfigurationRequest = &sDeleteAvailabilityConfigurationRequest
-var DeleteAvailabilityConfigurationRequest_OrganizationId = &sDeleteAvailabilityConfigurationRequest_OrganizationId
-var DeleteAvailabilityConfigurationRequest_DomainName = &sDeleteAvailabilityConfigurationRequest_DomainName
-
-var DeleteAvailabilityConfigurationResponse = &sDeleteAvailabilityConfigurationResponse
-
-var DeleteEmailMonitoringConfigurationRequest = &sDeleteEmailMonitoringConfigurationRequest
-var DeleteEmailMonitoringConfigurationRequest_OrganizationId = &sDeleteEmailMonitoringConfigurationRequest_OrganizationId
-
-var DeleteEmailMonitoringConfigurationResponse = &sDeleteEmailMonitoringConfigurationResponse
-
-var DeleteGroupRequest = &sDeleteGroupRequest
-var DeleteGroupRequest_OrganizationId = &sDeleteGroupRequest_OrganizationId
-var DeleteGroupRequest_GroupId = &sDeleteGroupRequest_GroupId
-
-var DeleteGroupResponse = &sDeleteGroupResponse
-
-var DeleteIdentityCenterApplicationRequest = &sDeleteIdentityCenterApplicationRequest
-var DeleteIdentityCenterApplicationRequest_ApplicationArn = &sDeleteIdentityCenterApplicationRequest_ApplicationArn
-
-var DeleteIdentityCenterApplicationResponse = &sDeleteIdentityCenterApplicationResponse
-
-var DeleteIdentityProviderConfigurationRequest = &sDeleteIdentityProviderConfigurationRequest
-var DeleteIdentityProviderConfigurationRequest_OrganizationId = &sDeleteIdentityProviderConfigurationRequest_OrganizationId
-
-var DeleteIdentityProviderConfigurationResponse = &sDeleteIdentityProviderConfigurationResponse
-
-var DeleteImpersonationRoleRequest = &sDeleteImpersonationRoleRequest
-var DeleteImpersonationRoleRequest_OrganizationId = &sDeleteImpersonationRoleRequest_OrganizationId
-var DeleteImpersonationRoleRequest_ImpersonationRoleId = &sDeleteImpersonationRoleRequest_ImpersonationRoleId
-
-var DeleteImpersonationRoleResponse = &sDeleteImpersonationRoleResponse
-
-var DeleteMailboxPermissionsRequest = &sDeleteMailboxPermissionsRequest
-var DeleteMailboxPermissionsRequest_OrganizationId = &sDeleteMailboxPermissionsRequest_OrganizationId
-var DeleteMailboxPermissionsRequest_EntityId = &sDeleteMailboxPermissionsRequest_EntityId
-var DeleteMailboxPermissionsRequest_GranteeId = &sDeleteMailboxPermissionsRequest_GranteeId
-
-var DeleteMailboxPermissionsResponse = &sDeleteMailboxPermissionsResponse
-
-var DeleteMobileDeviceAccessOverrideRequest = &sDeleteMobileDeviceAccessOverrideRequest
-var DeleteMobileDeviceAccessOverrideRequest_OrganizationId = &sDeleteMobileDeviceAccessOverrideRequest_OrganizationId
-var DeleteMobileDeviceAccessOverrideRequest_UserId = &sDeleteMobileDeviceAccessOverrideRequest_UserId
-var DeleteMobileDeviceAccessOverrideRequest_DeviceId = &sDeleteMobileDeviceAccessOverrideRequest_DeviceId
-
-var DeleteMobileDeviceAccessOverrideResponse = &sDeleteMobileDeviceAccessOverrideResponse
-
-var DeleteMobileDeviceAccessRuleRequest = &sDeleteMobileDeviceAccessRuleRequest
-var DeleteMobileDeviceAccessRuleRequest_OrganizationId = &sDeleteMobileDeviceAccessRuleRequest_OrganizationId
-var DeleteMobileDeviceAccessRuleRequest_MobileDeviceAccessRuleId = &sDeleteMobileDeviceAccessRuleRequest_MobileDeviceAccessRuleId
-
-var DeleteMobileDeviceAccessRuleResponse = &sDeleteMobileDeviceAccessRuleResponse
-
-var DeleteOrganizationRequest = &sDeleteOrganizationRequest
-var DeleteOrganizationRequest_ClientToken = &sDeleteOrganizationRequest_ClientToken
-var DeleteOrganizationRequest_OrganizationId = &sDeleteOrganizationRequest_OrganizationId
-var DeleteOrganizationRequest_DeleteDirectory = &sDeleteOrganizationRequest_DeleteDirectory
-var DeleteOrganizationRequest_ForceDelete = &sDeleteOrganizationRequest_ForceDelete
-var DeleteOrganizationRequest_DeleteIdentityCenterApplication = &sDeleteOrganizationRequest_DeleteIdentityCenterApplication
-
-var DeleteOrganizationResponse = &sDeleteOrganizationResponse
-var DeleteOrganizationResponse_OrganizationId = &sDeleteOrganizationResponse_OrganizationId
-var DeleteOrganizationResponse_State = &sDeleteOrganizationResponse_State
-
-var DeletePersonalAccessTokenRequest = &sDeletePersonalAccessTokenRequest
-var DeletePersonalAccessTokenRequest_OrganizationId = &sDeletePersonalAccessTokenRequest_OrganizationId
-var DeletePersonalAccessTokenRequest_PersonalAccessTokenId = &sDeletePersonalAccessTokenRequest_PersonalAccessTokenId
-
-var DeletePersonalAccessTokenResponse = &sDeletePersonalAccessTokenResponse
-
-var DeleteResourceRequest = &sDeleteResourceRequest
-var DeleteResourceRequest_OrganizationId = &sDeleteResourceRequest_OrganizationId
-var DeleteResourceRequest_ResourceId = &sDeleteResourceRequest_ResourceId
-
-var DeleteResourceResponse = &sDeleteResourceResponse
-
-var DeleteRetentionPolicyRequest = &sDeleteRetentionPolicyRequest
-var DeleteRetentionPolicyRequest_OrganizationId = &sDeleteRetentionPolicyRequest_OrganizationId
-var DeleteRetentionPolicyRequest_Id = &sDeleteRetentionPolicyRequest_Id
-
-var DeleteRetentionPolicyResponse = &sDeleteRetentionPolicyResponse
-
-var DeleteUserRequest = &sDeleteUserRequest
-var DeleteUserRequest_OrganizationId = &sDeleteUserRequest_OrganizationId
-var DeleteUserRequest_UserId = &sDeleteUserRequest_UserId
-
-var DeleteUserResponse = &sDeleteUserResponse
-
-var DeregisterFromWorkMailRequest = &sDeregisterFromWorkMailRequest
-var DeregisterFromWorkMailRequest_OrganizationId = &sDeregisterFromWorkMailRequest_OrganizationId
-var DeregisterFromWorkMailRequest_EntityId = &sDeregisterFromWorkMailRequest_EntityId
-
-var DeregisterFromWorkMailResponse = &sDeregisterFromWorkMailResponse
-
-var DeregisterMailDomainRequest = &sDeregisterMailDomainRequest
-var DeregisterMailDomainRequest_OrganizationId = &sDeregisterMailDomainRequest_OrganizationId
-var DeregisterMailDomainRequest_DomainName = &sDeregisterMailDomainRequest_DomainName
-
-var DeregisterMailDomainResponse = &sDeregisterMailDomainResponse
-
-var DescribeEmailMonitoringConfigurationRequest = &sDescribeEmailMonitoringConfigurationRequest
-var DescribeEmailMonitoringConfigurationRequest_OrganizationId = &sDescribeEmailMonitoringConfigurationRequest_OrganizationId
-
-var DescribeEmailMonitoringConfigurationResponse = &sDescribeEmailMonitoringConfigurationResponse
-var DescribeEmailMonitoringConfigurationResponse_RoleArn = &sDescribeEmailMonitoringConfigurationResponse_RoleArn
-var DescribeEmailMonitoringConfigurationResponse_LogGroupArn = &sDescribeEmailMonitoringConfigurationResponse_LogGroupArn
-
-var DescribeEntityRequest = &sDescribeEntityRequest
-var DescribeEntityRequest_OrganizationId = &sDescribeEntityRequest_OrganizationId
-var DescribeEntityRequest_Email = &sDescribeEntityRequest_Email
-
-var DescribeEntityResponse = &sDescribeEntityResponse
-var DescribeEntityResponse_EntityId = &sDescribeEntityResponse_EntityId
-var DescribeEntityResponse_Name = &sDescribeEntityResponse_Name
-var DescribeEntityResponse_Type = &sDescribeEntityResponse_Type
-
-var DescribeGroupRequest = &sDescribeGroupRequest
-var DescribeGroupRequest_OrganizationId = &sDescribeGroupRequest_OrganizationId
-var DescribeGroupRequest_GroupId = &sDescribeGroupRequest_GroupId
-
-var DescribeGroupResponse = &sDescribeGroupResponse
-var DescribeGroupResponse_GroupId = &sDescribeGroupResponse_GroupId
-var DescribeGroupResponse_Name = &sDescribeGroupResponse_Name
-var DescribeGroupResponse_Email = &sDescribeGroupResponse_Email
-var DescribeGroupResponse_State = &sDescribeGroupResponse_State
-var DescribeGroupResponse_EnabledDate = &sDescribeGroupResponse_EnabledDate
-var DescribeGroupResponse_DisabledDate = &sDescribeGroupResponse_DisabledDate
-var DescribeGroupResponse_HiddenFromGlobalAddressList = &sDescribeGroupResponse_HiddenFromGlobalAddressList
-
-var DescribeIdentityProviderConfigurationRequest = &sDescribeIdentityProviderConfigurationRequest
-var DescribeIdentityProviderConfigurationRequest_OrganizationId = &sDescribeIdentityProviderConfigurationRequest_OrganizationId
-
-var DescribeIdentityProviderConfigurationResponse = &sDescribeIdentityProviderConfigurationResponse
-var DescribeIdentityProviderConfigurationResponse_AuthenticationMode = &sDescribeIdentityProviderConfigurationResponse_AuthenticationMode
-var DescribeIdentityProviderConfigurationResponse_IdentityCenterConfiguration = &sDescribeIdentityProviderConfigurationResponse_IdentityCenterConfiguration
-var DescribeIdentityProviderConfigurationResponse_PersonalAccessTokenConfiguration = &sDescribeIdentityProviderConfigurationResponse_PersonalAccessTokenConfiguration
-
-var DescribeInboundDmarcSettingsRequest = &sDescribeInboundDmarcSettingsRequest
-var DescribeInboundDmarcSettingsRequest_OrganizationId = &sDescribeInboundDmarcSettingsRequest_OrganizationId
-
-var DescribeInboundDmarcSettingsResponse = &sDescribeInboundDmarcSettingsResponse
-var DescribeInboundDmarcSettingsResponse_Enforced = &sDescribeInboundDmarcSettingsResponse_Enforced
-
-var DescribeMailboxExportJobRequest = &sDescribeMailboxExportJobRequest
-var DescribeMailboxExportJobRequest_JobId = &sDescribeMailboxExportJobRequest_JobId
-var DescribeMailboxExportJobRequest_OrganizationId = &sDescribeMailboxExportJobRequest_OrganizationId
-
-var DescribeMailboxExportJobResponse = &sDescribeMailboxExportJobResponse
-var DescribeMailboxExportJobResponse_EntityId = &sDescribeMailboxExportJobResponse_EntityId
-var DescribeMailboxExportJobResponse_Description = &sDescribeMailboxExportJobResponse_Description
-var DescribeMailboxExportJobResponse_RoleArn = &sDescribeMailboxExportJobResponse_RoleArn
-var DescribeMailboxExportJobResponse_KmsKeyArn = &sDescribeMailboxExportJobResponse_KmsKeyArn
-var DescribeMailboxExportJobResponse_S3BucketName = &sDescribeMailboxExportJobResponse_S3BucketName
-var DescribeMailboxExportJobResponse_S3Prefix = &sDescribeMailboxExportJobResponse_S3Prefix
-var DescribeMailboxExportJobResponse_S3Path = &sDescribeMailboxExportJobResponse_S3Path
-var DescribeMailboxExportJobResponse_EstimatedProgress = &sDescribeMailboxExportJobResponse_EstimatedProgress
-var DescribeMailboxExportJobResponse_State = &sDescribeMailboxExportJobResponse_State
-var DescribeMailboxExportJobResponse_ErrorInfo = &sDescribeMailboxExportJobResponse_ErrorInfo
-var DescribeMailboxExportJobResponse_StartTime = &sDescribeMailboxExportJobResponse_StartTime
-var DescribeMailboxExportJobResponse_EndTime = &sDescribeMailboxExportJobResponse_EndTime
-
-var DescribeOrganizationRequest = &sDescribeOrganizationRequest
-var DescribeOrganizationRequest_OrganizationId = &sDescribeOrganizationRequest_OrganizationId
-
-var DescribeOrganizationResponse = &sDescribeOrganizationResponse
-var DescribeOrganizationResponse_OrganizationId = &sDescribeOrganizationResponse_OrganizationId
-var DescribeOrganizationResponse_Alias = &sDescribeOrganizationResponse_Alias
-var DescribeOrganizationResponse_State = &sDescribeOrganizationResponse_State
-var DescribeOrganizationResponse_DirectoryId = &sDescribeOrganizationResponse_DirectoryId
-var DescribeOrganizationResponse_DirectoryType = &sDescribeOrganizationResponse_DirectoryType
-var DescribeOrganizationResponse_DefaultMailDomain = &sDescribeOrganizationResponse_DefaultMailDomain
-var DescribeOrganizationResponse_CompletedDate = &sDescribeOrganizationResponse_CompletedDate
-var DescribeOrganizationResponse_ErrorMessage = &sDescribeOrganizationResponse_ErrorMessage
-var DescribeOrganizationResponse_ARN = &sDescribeOrganizationResponse_ARN
-var DescribeOrganizationResponse_MigrationAdmin = &sDescribeOrganizationResponse_MigrationAdmin
-var DescribeOrganizationResponse_InteroperabilityEnabled = &sDescribeOrganizationResponse_InteroperabilityEnabled
-
-var DescribeResourceRequest = &sDescribeResourceRequest
-var DescribeResourceRequest_OrganizationId = &sDescribeResourceRequest_OrganizationId
-var DescribeResourceRequest_ResourceId = &sDescribeResourceRequest_ResourceId
-
-var DescribeResourceResponse = &sDescribeResourceResponse
-var DescribeResourceResponse_ResourceId = &sDescribeResourceResponse_ResourceId
-var DescribeResourceResponse_Email = &sDescribeResourceResponse_Email
-var DescribeResourceResponse_Name = &sDescribeResourceResponse_Name
-var DescribeResourceResponse_Type = &sDescribeResourceResponse_Type
-var DescribeResourceResponse_BookingOptions = &sDescribeResourceResponse_BookingOptions
-var DescribeResourceResponse_State = &sDescribeResourceResponse_State
-var DescribeResourceResponse_EnabledDate = &sDescribeResourceResponse_EnabledDate
-var DescribeResourceResponse_DisabledDate = &sDescribeResourceResponse_DisabledDate
-var DescribeResourceResponse_Description = &sDescribeResourceResponse_Description
-var DescribeResourceResponse_HiddenFromGlobalAddressList = &sDescribeResourceResponse_HiddenFromGlobalAddressList
-
-var DescribeUserRequest = &sDescribeUserRequest
-var DescribeUserRequest_OrganizationId = &sDescribeUserRequest_OrganizationId
-var DescribeUserRequest_UserId = &sDescribeUserRequest_UserId
-
-var DescribeUserResponse = &sDescribeUserResponse
-var DescribeUserResponse_UserId = &sDescribeUserResponse_UserId
-var DescribeUserResponse_Name = &sDescribeUserResponse_Name
-var DescribeUserResponse_Email = &sDescribeUserResponse_Email
-var DescribeUserResponse_DisplayName = &sDescribeUserResponse_DisplayName
-var DescribeUserResponse_State = &sDescribeUserResponse_State
-var DescribeUserResponse_UserRole = &sDescribeUserResponse_UserRole
-var DescribeUserResponse_EnabledDate = &sDescribeUserResponse_EnabledDate
-var DescribeUserResponse_DisabledDate = &sDescribeUserResponse_DisabledDate
-var DescribeUserResponse_MailboxProvisionedDate = &sDescribeUserResponse_MailboxProvisionedDate
-var DescribeUserResponse_MailboxDeprovisionedDate = &sDescribeUserResponse_MailboxDeprovisionedDate
-var DescribeUserResponse_FirstName = &sDescribeUserResponse_FirstName
-var DescribeUserResponse_LastName = &sDescribeUserResponse_LastName
-var DescribeUserResponse_HiddenFromGlobalAddressList = &sDescribeUserResponse_HiddenFromGlobalAddressList
-var DescribeUserResponse_Initials = &sDescribeUserResponse_Initials
-var DescribeUserResponse_Telephone = &sDescribeUserResponse_Telephone
-var DescribeUserResponse_Street = &sDescribeUserResponse_Street
-var DescribeUserResponse_JobTitle = &sDescribeUserResponse_JobTitle
-var DescribeUserResponse_City = &sDescribeUserResponse_City
-var DescribeUserResponse_Company = &sDescribeUserResponse_Company
-var DescribeUserResponse_ZipCode = &sDescribeUserResponse_ZipCode
-var DescribeUserResponse_Department = &sDescribeUserResponse_Department
-var DescribeUserResponse_Country = &sDescribeUserResponse_Country
-var DescribeUserResponse_Office = &sDescribeUserResponse_Office
-var DescribeUserResponse_IdentityProviderUserId = &sDescribeUserResponse_IdentityProviderUserId
-var DescribeUserResponse_IdentityProviderIdentityStoreId = &sDescribeUserResponse_IdentityProviderIdentityStoreId
-
-var DisassociateDelegateFromResourceRequest = &sDisassociateDelegateFromResourceRequest
-var DisassociateDelegateFromResourceRequest_OrganizationId = &sDisassociateDelegateFromResourceRequest_OrganizationId
-var DisassociateDelegateFromResourceRequest_ResourceId = &sDisassociateDelegateFromResourceRequest_ResourceId
-var DisassociateDelegateFromResourceRequest_EntityId = &sDisassociateDelegateFromResourceRequest_EntityId
-
-var DisassociateDelegateFromResourceResponse = &sDisassociateDelegateFromResourceResponse
-
-var DisassociateMemberFromGroupRequest = &sDisassociateMemberFromGroupRequest
-var DisassociateMemberFromGroupRequest_OrganizationId = &sDisassociateMemberFromGroupRequest_OrganizationId
-var DisassociateMemberFromGroupRequest_GroupId = &sDisassociateMemberFromGroupRequest_GroupId
-var DisassociateMemberFromGroupRequest_MemberId = &sDisassociateMemberFromGroupRequest_MemberId
-
-var DisassociateMemberFromGroupResponse = &sDisassociateMemberFromGroupResponse
-
-var GetAccessControlEffectRequest = &sGetAccessControlEffectRequest
-var GetAccessControlEffectRequest_OrganizationId = &sGetAccessControlEffectRequest_OrganizationId
-var GetAccessControlEffectRequest_IpAddress = &sGetAccessControlEffectRequest_IpAddress
-var GetAccessControlEffectRequest_Action = &sGetAccessControlEffectRequest_Action
-var GetAccessControlEffectRequest_UserId = &sGetAccessControlEffectRequest_UserId
-var GetAccessControlEffectRequest_ImpersonationRoleId = &sGetAccessControlEffectRequest_ImpersonationRoleId
-
-var GetAccessControlEffectResponse = &sGetAccessControlEffectResponse
-var GetAccessControlEffectResponse_Effect = &sGetAccessControlEffectResponse_Effect
-var GetAccessControlEffectResponse_MatchedRules = &sGetAccessControlEffectResponse_MatchedRules
-
-var GetDefaultRetentionPolicyRequest = &sGetDefaultRetentionPolicyRequest
-var GetDefaultRetentionPolicyRequest_OrganizationId = &sGetDefaultRetentionPolicyRequest_OrganizationId
-
-var GetDefaultRetentionPolicyResponse = &sGetDefaultRetentionPolicyResponse
-var GetDefaultRetentionPolicyResponse_Id = &sGetDefaultRetentionPolicyResponse_Id
-var GetDefaultRetentionPolicyResponse_Name = &sGetDefaultRetentionPolicyResponse_Name
-var GetDefaultRetentionPolicyResponse_Description = &sGetDefaultRetentionPolicyResponse_Description
-var GetDefaultRetentionPolicyResponse_FolderConfigurations = &sGetDefaultRetentionPolicyResponse_FolderConfigurations
-
-var GetImpersonationRoleEffectRequest = &sGetImpersonationRoleEffectRequest
-var GetImpersonationRoleEffectRequest_OrganizationId = &sGetImpersonationRoleEffectRequest_OrganizationId
-var GetImpersonationRoleEffectRequest_ImpersonationRoleId = &sGetImpersonationRoleEffectRequest_ImpersonationRoleId
-var GetImpersonationRoleEffectRequest_TargetUser = &sGetImpersonationRoleEffectRequest_TargetUser
-
-var GetImpersonationRoleEffectResponse = &sGetImpersonationRoleEffectResponse
-var GetImpersonationRoleEffectResponse_Type = &sGetImpersonationRoleEffectResponse_Type
-var GetImpersonationRoleEffectResponse_Effect = &sGetImpersonationRoleEffectResponse_Effect
-var GetImpersonationRoleEffectResponse_MatchedRules = &sGetImpersonationRoleEffectResponse_MatchedRules
-
-var GetImpersonationRoleRequest = &sGetImpersonationRoleRequest
-var GetImpersonationRoleRequest_OrganizationId = &sGetImpersonationRoleRequest_OrganizationId
-var GetImpersonationRoleRequest_ImpersonationRoleId = &sGetImpersonationRoleRequest_ImpersonationRoleId
-
-var GetImpersonationRoleResponse = &sGetImpersonationRoleResponse
-var GetImpersonationRoleResponse_ImpersonationRoleId = &sGetImpersonationRoleResponse_ImpersonationRoleId
-var GetImpersonationRoleResponse_Name = &sGetImpersonationRoleResponse_Name
-var GetImpersonationRoleResponse_Type = &sGetImpersonationRoleResponse_Type
-var GetImpersonationRoleResponse_Description = &sGetImpersonationRoleResponse_Description
-var GetImpersonationRoleResponse_Rules = &sGetImpersonationRoleResponse_Rules
-var GetImpersonationRoleResponse_DateCreated = &sGetImpersonationRoleResponse_DateCreated
-var GetImpersonationRoleResponse_DateModified = &sGetImpersonationRoleResponse_DateModified
-
-var GetMailboxDetailsRequest = &sGetMailboxDetailsRequest
-var GetMailboxDetailsRequest_OrganizationId = &sGetMailboxDetailsRequest_OrganizationId
-var GetMailboxDetailsRequest_UserId = &sGetMailboxDetailsRequest_UserId
-
-var GetMailboxDetailsResponse = &sGetMailboxDetailsResponse
-var GetMailboxDetailsResponse_MailboxQuota = &sGetMailboxDetailsResponse_MailboxQuota
-var GetMailboxDetailsResponse_MailboxSize = &sGetMailboxDetailsResponse_MailboxSize
-
-var GetMailDomainRequest = &sGetMailDomainRequest
-var GetMailDomainRequest_OrganizationId = &sGetMailDomainRequest_OrganizationId
-var GetMailDomainRequest_DomainName = &sGetMailDomainRequest_DomainName
-
-var GetMailDomainResponse = &sGetMailDomainResponse
-var GetMailDomainResponse_Records = &sGetMailDomainResponse_Records
-var GetMailDomainResponse_IsTestDomain = &sGetMailDomainResponse_IsTestDomain
-var GetMailDomainResponse_IsDefault = &sGetMailDomainResponse_IsDefault
-var GetMailDomainResponse_OwnershipVerificationStatus = &sGetMailDomainResponse_OwnershipVerificationStatus
-var GetMailDomainResponse_DkimVerificationStatus = &sGetMailDomainResponse_DkimVerificationStatus
-
-var GetMobileDeviceAccessEffectRequest = &sGetMobileDeviceAccessEffectRequest
-var GetMobileDeviceAccessEffectRequest_OrganizationId = &sGetMobileDeviceAccessEffectRequest_OrganizationId
-var GetMobileDeviceAccessEffectRequest_DeviceType = &sGetMobileDeviceAccessEffectRequest_DeviceType
-var GetMobileDeviceAccessEffectRequest_DeviceModel = &sGetMobileDeviceAccessEffectRequest_DeviceModel
-var GetMobileDeviceAccessEffectRequest_DeviceOperatingSystem = &sGetMobileDeviceAccessEffectRequest_DeviceOperatingSystem
-var GetMobileDeviceAccessEffectRequest_DeviceUserAgent = &sGetMobileDeviceAccessEffectRequest_DeviceUserAgent
-
-var GetMobileDeviceAccessEffectResponse = &sGetMobileDeviceAccessEffectResponse
-var GetMobileDeviceAccessEffectResponse_Effect = &sGetMobileDeviceAccessEffectResponse_Effect
-var GetMobileDeviceAccessEffectResponse_MatchedRules = &sGetMobileDeviceAccessEffectResponse_MatchedRules
-
-var GetMobileDeviceAccessOverrideRequest = &sGetMobileDeviceAccessOverrideRequest
-var GetMobileDeviceAccessOverrideRequest_OrganizationId = &sGetMobileDeviceAccessOverrideRequest_OrganizationId
-var GetMobileDeviceAccessOverrideRequest_UserId = &sGetMobileDeviceAccessOverrideRequest_UserId
-var GetMobileDeviceAccessOverrideRequest_DeviceId = &sGetMobileDeviceAccessOverrideRequest_DeviceId
-
-var GetMobileDeviceAccessOverrideResponse = &sGetMobileDeviceAccessOverrideResponse
-var GetMobileDeviceAccessOverrideResponse_UserId = &sGetMobileDeviceAccessOverrideResponse_UserId
-var GetMobileDeviceAccessOverrideResponse_DeviceId = &sGetMobileDeviceAccessOverrideResponse_DeviceId
-var GetMobileDeviceAccessOverrideResponse_Effect = &sGetMobileDeviceAccessOverrideResponse_Effect
-var GetMobileDeviceAccessOverrideResponse_Description = &sGetMobileDeviceAccessOverrideResponse_Description
-var GetMobileDeviceAccessOverrideResponse_DateCreated = &sGetMobileDeviceAccessOverrideResponse_DateCreated
-var GetMobileDeviceAccessOverrideResponse_DateModified = &sGetMobileDeviceAccessOverrideResponse_DateModified
-
-var GetPersonalAccessTokenMetadataRequest = &sGetPersonalAccessTokenMetadataRequest
-var GetPersonalAccessTokenMetadataRequest_OrganizationId = &sGetPersonalAccessTokenMetadataRequest_OrganizationId
-var GetPersonalAccessTokenMetadataRequest_PersonalAccessTokenId = &sGetPersonalAccessTokenMetadataRequest_PersonalAccessTokenId
-
-var GetPersonalAccessTokenMetadataResponse = &sGetPersonalAccessTokenMetadataResponse
-var GetPersonalAccessTokenMetadataResponse_PersonalAccessTokenId = &sGetPersonalAccessTokenMetadataResponse_PersonalAccessTokenId
-var GetPersonalAccessTokenMetadataResponse_UserId = &sGetPersonalAccessTokenMetadataResponse_UserId
-var GetPersonalAccessTokenMetadataResponse_Name = &sGetPersonalAccessTokenMetadataResponse_Name
-var GetPersonalAccessTokenMetadataResponse_DateCreated = &sGetPersonalAccessTokenMetadataResponse_DateCreated
-var GetPersonalAccessTokenMetadataResponse_DateLastUsed = &sGetPersonalAccessTokenMetadataResponse_DateLastUsed
-var GetPersonalAccessTokenMetadataResponse_ExpiresTime = &sGetPersonalAccessTokenMetadataResponse_ExpiresTime
-var GetPersonalAccessTokenMetadataResponse_Scopes = &sGetPersonalAccessTokenMetadataResponse_Scopes
-
-var ListAccessControlRulesRequest = &sListAccessControlRulesRequest
-var ListAccessControlRulesRequest_OrganizationId = &sListAccessControlRulesRequest_OrganizationId
-
-var ListAccessControlRulesResponse = &sListAccessControlRulesResponse
-var ListAccessControlRulesResponse_Rules = &sListAccessControlRulesResponse_Rules
-
-var ListAliasesRequest = &sListAliasesRequest
-var ListAliasesRequest_OrganizationId = &sListAliasesRequest_OrganizationId
-var ListAliasesRequest_EntityId = &sListAliasesRequest_EntityId
-var ListAliasesRequest_NextToken = &sListAliasesRequest_NextToken
-var ListAliasesRequest_MaxResults = &sListAliasesRequest_MaxResults
-
-var ListAliasesResponse = &sListAliasesResponse
-var ListAliasesResponse_Aliases = &sListAliasesResponse_Aliases
-var ListAliasesResponse_NextToken = &sListAliasesResponse_NextToken
-
-var ListAvailabilityConfigurationsRequest = &sListAvailabilityConfigurationsRequest
-var ListAvailabilityConfigurationsRequest_OrganizationId = &sListAvailabilityConfigurationsRequest_OrganizationId
-var ListAvailabilityConfigurationsRequest_MaxResults = &sListAvailabilityConfigurationsRequest_MaxResults
-var ListAvailabilityConfigurationsRequest_NextToken = &sListAvailabilityConfigurationsRequest_NextToken
-
-var ListAvailabilityConfigurationsResponse = &sListAvailabilityConfigurationsResponse
-var ListAvailabilityConfigurationsResponse_AvailabilityConfigurations = &sListAvailabilityConfigurationsResponse_AvailabilityConfigurations
-var ListAvailabilityConfigurationsResponse_NextToken = &sListAvailabilityConfigurationsResponse_NextToken
-
-var ListGroupMembersRequest = &sListGroupMembersRequest
-var ListGroupMembersRequest_OrganizationId = &sListGroupMembersRequest_OrganizationId
-var ListGroupMembersRequest_GroupId = &sListGroupMembersRequest_GroupId
-var ListGroupMembersRequest_NextToken = &sListGroupMembersRequest_NextToken
-var ListGroupMembersRequest_MaxResults = &sListGroupMembersRequest_MaxResults
-
-var ListGroupMembersResponse = &sListGroupMembersResponse
-var ListGroupMembersResponse_Members = &sListGroupMembersResponse_Members
-var ListGroupMembersResponse_NextToken = &sListGroupMembersResponse_NextToken
-
-var ListGroupsForEntityRequest = &sListGroupsForEntityRequest
-var ListGroupsForEntityRequest_OrganizationId = &sListGroupsForEntityRequest_OrganizationId
-var ListGroupsForEntityRequest_EntityId = &sListGroupsForEntityRequest_EntityId
-var ListGroupsForEntityRequest_Filters = &sListGroupsForEntityRequest_Filters
-var ListGroupsForEntityRequest_NextToken = &sListGroupsForEntityRequest_NextToken
-var ListGroupsForEntityRequest_MaxResults = &sListGroupsForEntityRequest_MaxResults
-
-var ListGroupsForEntityResponse = &sListGroupsForEntityResponse
-var ListGroupsForEntityResponse_Groups = &sListGroupsForEntityResponse_Groups
-var ListGroupsForEntityResponse_NextToken = &sListGroupsForEntityResponse_NextToken
-
-var ListGroupsRequest = &sListGroupsRequest
-var ListGroupsRequest_OrganizationId = &sListGroupsRequest_OrganizationId
-var ListGroupsRequest_NextToken = &sListGroupsRequest_NextToken
-var ListGroupsRequest_MaxResults = &sListGroupsRequest_MaxResults
-var ListGroupsRequest_Filters = &sListGroupsRequest_Filters
-
-var ListGroupsResponse = &sListGroupsResponse
-var ListGroupsResponse_Groups = &sListGroupsResponse_Groups
-var ListGroupsResponse_NextToken = &sListGroupsResponse_NextToken
-
-var ListImpersonationRolesRequest = &sListImpersonationRolesRequest
-var ListImpersonationRolesRequest_OrganizationId = &sListImpersonationRolesRequest_OrganizationId
-var ListImpersonationRolesRequest_NextToken = &sListImpersonationRolesRequest_NextToken
-var ListImpersonationRolesRequest_MaxResults = &sListImpersonationRolesRequest_MaxResults
-
-var ListImpersonationRolesResponse = &sListImpersonationRolesResponse
-var ListImpersonationRolesResponse_Roles = &sListImpersonationRolesResponse_Roles
-var ListImpersonationRolesResponse_NextToken = &sListImpersonationRolesResponse_NextToken
-
-var ListMailboxExportJobsRequest = &sListMailboxExportJobsRequest
-var ListMailboxExportJobsRequest_OrganizationId = &sListMailboxExportJobsRequest_OrganizationId
-var ListMailboxExportJobsRequest_NextToken = &sListMailboxExportJobsRequest_NextToken
-var ListMailboxExportJobsRequest_MaxResults = &sListMailboxExportJobsRequest_MaxResults
-
-var ListMailboxExportJobsResponse = &sListMailboxExportJobsResponse
-var ListMailboxExportJobsResponse_Jobs = &sListMailboxExportJobsResponse_Jobs
-var ListMailboxExportJobsResponse_NextToken = &sListMailboxExportJobsResponse_NextToken
-
-var ListMailboxPermissionsRequest = &sListMailboxPermissionsRequest
-var ListMailboxPermissionsRequest_OrganizationId = &sListMailboxPermissionsRequest_OrganizationId
-var ListMailboxPermissionsRequest_EntityId = &sListMailboxPermissionsRequest_EntityId
-var ListMailboxPermissionsRequest_NextToken = &sListMailboxPermissionsRequest_NextToken
-var ListMailboxPermissionsRequest_MaxResults = &sListMailboxPermissionsRequest_MaxResults
-
-var ListMailboxPermissionsResponse = &sListMailboxPermissionsResponse
-var ListMailboxPermissionsResponse_Permissions = &sListMailboxPermissionsResponse_Permissions
-var ListMailboxPermissionsResponse_NextToken = &sListMailboxPermissionsResponse_NextToken
-
-var ListMailDomainsRequest = &sListMailDomainsRequest
-var ListMailDomainsRequest_OrganizationId = &sListMailDomainsRequest_OrganizationId
-var ListMailDomainsRequest_MaxResults = &sListMailDomainsRequest_MaxResults
-var ListMailDomainsRequest_NextToken = &sListMailDomainsRequest_NextToken
-
-var ListMailDomainsResponse = &sListMailDomainsResponse
-var ListMailDomainsResponse_MailDomains = &sListMailDomainsResponse_MailDomains
-var ListMailDomainsResponse_NextToken = &sListMailDomainsResponse_NextToken
-
-var ListMobileDeviceAccessOverridesRequest = &sListMobileDeviceAccessOverridesRequest
-var ListMobileDeviceAccessOverridesRequest_OrganizationId = &sListMobileDeviceAccessOverridesRequest_OrganizationId
-var ListMobileDeviceAccessOverridesRequest_UserId = &sListMobileDeviceAccessOverridesRequest_UserId
-var ListMobileDeviceAccessOverridesRequest_DeviceId = &sListMobileDeviceAccessOverridesRequest_DeviceId
-var ListMobileDeviceAccessOverridesRequest_NextToken = &sListMobileDeviceAccessOverridesRequest_NextToken
-var ListMobileDeviceAccessOverridesRequest_MaxResults = &sListMobileDeviceAccessOverridesRequest_MaxResults
-
-var ListMobileDeviceAccessOverridesResponse = &sListMobileDeviceAccessOverridesResponse
-var ListMobileDeviceAccessOverridesResponse_Overrides = &sListMobileDeviceAccessOverridesResponse_Overrides
-var ListMobileDeviceAccessOverridesResponse_NextToken = &sListMobileDeviceAccessOverridesResponse_NextToken
-
-var ListMobileDeviceAccessRulesRequest = &sListMobileDeviceAccessRulesRequest
-var ListMobileDeviceAccessRulesRequest_OrganizationId = &sListMobileDeviceAccessRulesRequest_OrganizationId
-
-var ListMobileDeviceAccessRulesResponse = &sListMobileDeviceAccessRulesResponse
-var ListMobileDeviceAccessRulesResponse_Rules = &sListMobileDeviceAccessRulesResponse_Rules
-
-var ListOrganizationsRequest = &sListOrganizationsRequest
-var ListOrganizationsRequest_NextToken = &sListOrganizationsRequest_NextToken
-var ListOrganizationsRequest_MaxResults = &sListOrganizationsRequest_MaxResults
-
-var ListOrganizationsResponse = &sListOrganizationsResponse
-var ListOrganizationsResponse_OrganizationSummaries = &sListOrganizationsResponse_OrganizationSummaries
-var ListOrganizationsResponse_NextToken = &sListOrganizationsResponse_NextToken
-
-var ListPersonalAccessTokensRequest = &sListPersonalAccessTokensRequest
-var ListPersonalAccessTokensRequest_OrganizationId = &sListPersonalAccessTokensRequest_OrganizationId
-var ListPersonalAccessTokensRequest_UserId = &sListPersonalAccessTokensRequest_UserId
-var ListPersonalAccessTokensRequest_NextToken = &sListPersonalAccessTokensRequest_NextToken
-var ListPersonalAccessTokensRequest_MaxResults = &sListPersonalAccessTokensRequest_MaxResults
-
-var ListPersonalAccessTokensResponse = &sListPersonalAccessTokensResponse
-var ListPersonalAccessTokensResponse_NextToken = &sListPersonalAccessTokensResponse_NextToken
-var ListPersonalAccessTokensResponse_PersonalAccessTokenSummaries = &sListPersonalAccessTokensResponse_PersonalAccessTokenSummaries
-
-var ListResourceDelegatesRequest = &sListResourceDelegatesRequest
-var ListResourceDelegatesRequest_OrganizationId = &sListResourceDelegatesRequest_OrganizationId
-var ListResourceDelegatesRequest_ResourceId = &sListResourceDelegatesRequest_ResourceId
-var ListResourceDelegatesRequest_NextToken = &sListResourceDelegatesRequest_NextToken
-var ListResourceDelegatesRequest_MaxResults = &sListResourceDelegatesRequest_MaxResults
-
-var ListResourceDelegatesResponse = &sListResourceDelegatesResponse
-var ListResourceDelegatesResponse_Delegates = &sListResourceDelegatesResponse_Delegates
-var ListResourceDelegatesResponse_NextToken = &sListResourceDelegatesResponse_NextToken
-
-var ListResourcesRequest = &sListResourcesRequest
-var ListResourcesRequest_OrganizationId = &sListResourcesRequest_OrganizationId
-var ListResourcesRequest_NextToken = &sListResourcesRequest_NextToken
-var ListResourcesRequest_MaxResults = &sListResourcesRequest_MaxResults
-var ListResourcesRequest_Filters = &sListResourcesRequest_Filters
-
-var ListResourcesResponse = &sListResourcesResponse
-var ListResourcesResponse_Resources = &sListResourcesResponse_Resources
-var ListResourcesResponse_NextToken = &sListResourcesResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceARN = &sListTagsForResourceRequest_ResourceARN
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var ListUsersRequest = &sListUsersRequest
-var ListUsersRequest_OrganizationId = &sListUsersRequest_OrganizationId
-var ListUsersRequest_NextToken = &sListUsersRequest_NextToken
-var ListUsersRequest_MaxResults = &sListUsersRequest_MaxResults
-var ListUsersRequest_Filters = &sListUsersRequest_Filters
-
-var ListUsersResponse = &sListUsersResponse
-var ListUsersResponse_Users = &sListUsersResponse_Users
-var ListUsersResponse_NextToken = &sListUsersResponse_NextToken
-
-var PutAccessControlRuleRequest = &sPutAccessControlRuleRequest
-var PutAccessControlRuleRequest_Name = &sPutAccessControlRuleRequest_Name
-var PutAccessControlRuleRequest_Effect = &sPutAccessControlRuleRequest_Effect
-var PutAccessControlRuleRequest_Description = &sPutAccessControlRuleRequest_Description
-var PutAccessControlRuleRequest_IpRanges = &sPutAccessControlRuleRequest_IpRanges
-var PutAccessControlRuleRequest_NotIpRanges = &sPutAccessControlRuleRequest_NotIpRanges
-var PutAccessControlRuleRequest_Actions = &sPutAccessControlRuleRequest_Actions
-var PutAccessControlRuleRequest_NotActions = &sPutAccessControlRuleRequest_NotActions
-var PutAccessControlRuleRequest_UserIds = &sPutAccessControlRuleRequest_UserIds
-var PutAccessControlRuleRequest_NotUserIds = &sPutAccessControlRuleRequest_NotUserIds
-var PutAccessControlRuleRequest_OrganizationId = &sPutAccessControlRuleRequest_OrganizationId
-var PutAccessControlRuleRequest_ImpersonationRoleIds = &sPutAccessControlRuleRequest_ImpersonationRoleIds
-var PutAccessControlRuleRequest_NotImpersonationRoleIds = &sPutAccessControlRuleRequest_NotImpersonationRoleIds
-
-var PutAccessControlRuleResponse = &sPutAccessControlRuleResponse
-
-var PutEmailMonitoringConfigurationRequest = &sPutEmailMonitoringConfigurationRequest
-var PutEmailMonitoringConfigurationRequest_OrganizationId = &sPutEmailMonitoringConfigurationRequest_OrganizationId
-var PutEmailMonitoringConfigurationRequest_RoleArn = &sPutEmailMonitoringConfigurationRequest_RoleArn
-var PutEmailMonitoringConfigurationRequest_LogGroupArn = &sPutEmailMonitoringConfigurationRequest_LogGroupArn
-
-var PutEmailMonitoringConfigurationResponse = &sPutEmailMonitoringConfigurationResponse
-
-var PutIdentityProviderConfigurationRequest = &sPutIdentityProviderConfigurationRequest
-var PutIdentityProviderConfigurationRequest_OrganizationId = &sPutIdentityProviderConfigurationRequest_OrganizationId
-var PutIdentityProviderConfigurationRequest_AuthenticationMode = &sPutIdentityProviderConfigurationRequest_AuthenticationMode
-var PutIdentityProviderConfigurationRequest_IdentityCenterConfiguration = &sPutIdentityProviderConfigurationRequest_IdentityCenterConfiguration
-var PutIdentityProviderConfigurationRequest_PersonalAccessTokenConfiguration = &sPutIdentityProviderConfigurationRequest_PersonalAccessTokenConfiguration
-
-var PutIdentityProviderConfigurationResponse = &sPutIdentityProviderConfigurationResponse
-
-var PutInboundDmarcSettingsRequest = &sPutInboundDmarcSettingsRequest
-var PutInboundDmarcSettingsRequest_OrganizationId = &sPutInboundDmarcSettingsRequest_OrganizationId
-var PutInboundDmarcSettingsRequest_Enforced = &sPutInboundDmarcSettingsRequest_Enforced
-
-var PutInboundDmarcSettingsResponse = &sPutInboundDmarcSettingsResponse
-
-var PutMailboxPermissionsRequest = &sPutMailboxPermissionsRequest
-var PutMailboxPermissionsRequest_OrganizationId = &sPutMailboxPermissionsRequest_OrganizationId
-var PutMailboxPermissionsRequest_EntityId = &sPutMailboxPermissionsRequest_EntityId
-var PutMailboxPermissionsRequest_GranteeId = &sPutMailboxPermissionsRequest_GranteeId
-var PutMailboxPermissionsRequest_PermissionValues = &sPutMailboxPermissionsRequest_PermissionValues
-
-var PutMailboxPermissionsResponse = &sPutMailboxPermissionsResponse
-
-var PutMobileDeviceAccessOverrideRequest = &sPutMobileDeviceAccessOverrideRequest
-var PutMobileDeviceAccessOverrideRequest_OrganizationId = &sPutMobileDeviceAccessOverrideRequest_OrganizationId
-var PutMobileDeviceAccessOverrideRequest_UserId = &sPutMobileDeviceAccessOverrideRequest_UserId
-var PutMobileDeviceAccessOverrideRequest_DeviceId = &sPutMobileDeviceAccessOverrideRequest_DeviceId
-var PutMobileDeviceAccessOverrideRequest_Effect = &sPutMobileDeviceAccessOverrideRequest_Effect
-var PutMobileDeviceAccessOverrideRequest_Description = &sPutMobileDeviceAccessOverrideRequest_Description
-
-var PutMobileDeviceAccessOverrideResponse = &sPutMobileDeviceAccessOverrideResponse
-
-var PutRetentionPolicyRequest = &sPutRetentionPolicyRequest
-var PutRetentionPolicyRequest_OrganizationId = &sPutRetentionPolicyRequest_OrganizationId
-var PutRetentionPolicyRequest_Id = &sPutRetentionPolicyRequest_Id
-var PutRetentionPolicyRequest_Name = &sPutRetentionPolicyRequest_Name
-var PutRetentionPolicyRequest_Description = &sPutRetentionPolicyRequest_Description
-var PutRetentionPolicyRequest_FolderConfigurations = &sPutRetentionPolicyRequest_FolderConfigurations
-
-var PutRetentionPolicyResponse = &sPutRetentionPolicyResponse
-
-var RegisterMailDomainRequest = &sRegisterMailDomainRequest
-var RegisterMailDomainRequest_ClientToken = &sRegisterMailDomainRequest_ClientToken
-var RegisterMailDomainRequest_OrganizationId = &sRegisterMailDomainRequest_OrganizationId
-var RegisterMailDomainRequest_DomainName = &sRegisterMailDomainRequest_DomainName
-
-var RegisterMailDomainResponse = &sRegisterMailDomainResponse
-
-var RegisterToWorkMailRequest = &sRegisterToWorkMailRequest
-var RegisterToWorkMailRequest_OrganizationId = &sRegisterToWorkMailRequest_OrganizationId
-var RegisterToWorkMailRequest_EntityId = &sRegisterToWorkMailRequest_EntityId
-var RegisterToWorkMailRequest_Email = &sRegisterToWorkMailRequest_Email
-
-var RegisterToWorkMailResponse = &sRegisterToWorkMailResponse
-
-var ResetPasswordRequest = &sResetPasswordRequest
-var ResetPasswordRequest_OrganizationId = &sResetPasswordRequest_OrganizationId
-var ResetPasswordRequest_UserId = &sResetPasswordRequest_UserId
-var ResetPasswordRequest_Password = &sResetPasswordRequest_Password
-
-var ResetPasswordResponse = &sResetPasswordResponse
-
-var StartMailboxExportJobRequest = &sStartMailboxExportJobRequest
-var StartMailboxExportJobRequest_ClientToken = &sStartMailboxExportJobRequest_ClientToken
-var StartMailboxExportJobRequest_OrganizationId = &sStartMailboxExportJobRequest_OrganizationId
-var StartMailboxExportJobRequest_EntityId = &sStartMailboxExportJobRequest_EntityId
-var StartMailboxExportJobRequest_Description = &sStartMailboxExportJobRequest_Description
-var StartMailboxExportJobRequest_RoleArn = &sStartMailboxExportJobRequest_RoleArn
-var StartMailboxExportJobRequest_KmsKeyArn = &sStartMailboxExportJobRequest_KmsKeyArn
-var StartMailboxExportJobRequest_S3BucketName = &sStartMailboxExportJobRequest_S3BucketName
-var StartMailboxExportJobRequest_S3Prefix = &sStartMailboxExportJobRequest_S3Prefix
-
-var StartMailboxExportJobResponse = &sStartMailboxExportJobResponse
-var StartMailboxExportJobResponse_JobId = &sStartMailboxExportJobResponse_JobId
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceARN = &sTagResourceRequest_ResourceARN
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var TestAvailabilityConfigurationRequest = &sTestAvailabilityConfigurationRequest
-var TestAvailabilityConfigurationRequest_OrganizationId = &sTestAvailabilityConfigurationRequest_OrganizationId
-var TestAvailabilityConfigurationRequest_DomainName = &sTestAvailabilityConfigurationRequest_DomainName
-var TestAvailabilityConfigurationRequest_EwsProvider = &sTestAvailabilityConfigurationRequest_EwsProvider
-var TestAvailabilityConfigurationRequest_LambdaProvider = &sTestAvailabilityConfigurationRequest_LambdaProvider
-
-var TestAvailabilityConfigurationResponse = &sTestAvailabilityConfigurationResponse
-var TestAvailabilityConfigurationResponse_TestPassed = &sTestAvailabilityConfigurationResponse_TestPassed
-var TestAvailabilityConfigurationResponse_FailureReason = &sTestAvailabilityConfigurationResponse_FailureReason
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceARN = &sUntagResourceRequest_ResourceARN
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateAvailabilityConfigurationRequest = &sUpdateAvailabilityConfigurationRequest
-var UpdateAvailabilityConfigurationRequest_OrganizationId = &sUpdateAvailabilityConfigurationRequest_OrganizationId
-var UpdateAvailabilityConfigurationRequest_DomainName = &sUpdateAvailabilityConfigurationRequest_DomainName
-var UpdateAvailabilityConfigurationRequest_EwsProvider = &sUpdateAvailabilityConfigurationRequest_EwsProvider
-var UpdateAvailabilityConfigurationRequest_LambdaProvider = &sUpdateAvailabilityConfigurationRequest_LambdaProvider
-
-var UpdateAvailabilityConfigurationResponse = &sUpdateAvailabilityConfigurationResponse
-
-var UpdateDefaultMailDomainRequest = &sUpdateDefaultMailDomainRequest
-var UpdateDefaultMailDomainRequest_OrganizationId = &sUpdateDefaultMailDomainRequest_OrganizationId
-var UpdateDefaultMailDomainRequest_DomainName = &sUpdateDefaultMailDomainRequest_DomainName
-
-var UpdateDefaultMailDomainResponse = &sUpdateDefaultMailDomainResponse
-
-var UpdateGroupRequest = &sUpdateGroupRequest
-var UpdateGroupRequest_OrganizationId = &sUpdateGroupRequest_OrganizationId
-var UpdateGroupRequest_GroupId = &sUpdateGroupRequest_GroupId
-var UpdateGroupRequest_HiddenFromGlobalAddressList = &sUpdateGroupRequest_HiddenFromGlobalAddressList
-
-var UpdateGroupResponse = &sUpdateGroupResponse
-
-var UpdateImpersonationRoleRequest = &sUpdateImpersonationRoleRequest
-var UpdateImpersonationRoleRequest_OrganizationId = &sUpdateImpersonationRoleRequest_OrganizationId
-var UpdateImpersonationRoleRequest_ImpersonationRoleId = &sUpdateImpersonationRoleRequest_ImpersonationRoleId
-var UpdateImpersonationRoleRequest_Name = &sUpdateImpersonationRoleRequest_Name
-var UpdateImpersonationRoleRequest_Type = &sUpdateImpersonationRoleRequest_Type
-var UpdateImpersonationRoleRequest_Description = &sUpdateImpersonationRoleRequest_Description
-var UpdateImpersonationRoleRequest_Rules = &sUpdateImpersonationRoleRequest_Rules
-
-var UpdateImpersonationRoleResponse = &sUpdateImpersonationRoleResponse
-
-var UpdateMailboxQuotaRequest = &sUpdateMailboxQuotaRequest
-var UpdateMailboxQuotaRequest_OrganizationId = &sUpdateMailboxQuotaRequest_OrganizationId
-var UpdateMailboxQuotaRequest_UserId = &sUpdateMailboxQuotaRequest_UserId
-var UpdateMailboxQuotaRequest_MailboxQuota = &sUpdateMailboxQuotaRequest_MailboxQuota
-
-var UpdateMailboxQuotaResponse = &sUpdateMailboxQuotaResponse
-
-var UpdateMobileDeviceAccessRuleRequest = &sUpdateMobileDeviceAccessRuleRequest
-var UpdateMobileDeviceAccessRuleRequest_OrganizationId = &sUpdateMobileDeviceAccessRuleRequest_OrganizationId
-var UpdateMobileDeviceAccessRuleRequest_MobileDeviceAccessRuleId = &sUpdateMobileDeviceAccessRuleRequest_MobileDeviceAccessRuleId
-var UpdateMobileDeviceAccessRuleRequest_Name = &sUpdateMobileDeviceAccessRuleRequest_Name
-var UpdateMobileDeviceAccessRuleRequest_Description = &sUpdateMobileDeviceAccessRuleRequest_Description
-var UpdateMobileDeviceAccessRuleRequest_Effect = &sUpdateMobileDeviceAccessRuleRequest_Effect
-var UpdateMobileDeviceAccessRuleRequest_DeviceTypes = &sUpdateMobileDeviceAccessRuleRequest_DeviceTypes
-var UpdateMobileDeviceAccessRuleRequest_NotDeviceTypes = &sUpdateMobileDeviceAccessRuleRequest_NotDeviceTypes
-var UpdateMobileDeviceAccessRuleRequest_DeviceModels = &sUpdateMobileDeviceAccessRuleRequest_DeviceModels
-var UpdateMobileDeviceAccessRuleRequest_NotDeviceModels = &sUpdateMobileDeviceAccessRuleRequest_NotDeviceModels
-var UpdateMobileDeviceAccessRuleRequest_DeviceOperatingSystems = &sUpdateMobileDeviceAccessRuleRequest_DeviceOperatingSystems
-var UpdateMobileDeviceAccessRuleRequest_NotDeviceOperatingSystems = &sUpdateMobileDeviceAccessRuleRequest_NotDeviceOperatingSystems
-var UpdateMobileDeviceAccessRuleRequest_DeviceUserAgents = &sUpdateMobileDeviceAccessRuleRequest_DeviceUserAgents
-var UpdateMobileDeviceAccessRuleRequest_NotDeviceUserAgents = &sUpdateMobileDeviceAccessRuleRequest_NotDeviceUserAgents
-
-var UpdateMobileDeviceAccessRuleResponse = &sUpdateMobileDeviceAccessRuleResponse
-
-var UpdatePrimaryEmailAddressRequest = &sUpdatePrimaryEmailAddressRequest
-var UpdatePrimaryEmailAddressRequest_OrganizationId = &sUpdatePrimaryEmailAddressRequest_OrganizationId
-var UpdatePrimaryEmailAddressRequest_EntityId = &sUpdatePrimaryEmailAddressRequest_EntityId
-var UpdatePrimaryEmailAddressRequest_Email = &sUpdatePrimaryEmailAddressRequest_Email
-
-var UpdatePrimaryEmailAddressResponse = &sUpdatePrimaryEmailAddressResponse
-
-var UpdateResourceRequest = &sUpdateResourceRequest
-var UpdateResourceRequest_OrganizationId = &sUpdateResourceRequest_OrganizationId
-var UpdateResourceRequest_ResourceId = &sUpdateResourceRequest_ResourceId
-var UpdateResourceRequest_Name = &sUpdateResourceRequest_Name
-var UpdateResourceRequest_BookingOptions = &sUpdateResourceRequest_BookingOptions
-var UpdateResourceRequest_Description = &sUpdateResourceRequest_Description
-var UpdateResourceRequest_Type = &sUpdateResourceRequest_Type
-var UpdateResourceRequest_HiddenFromGlobalAddressList = &sUpdateResourceRequest_HiddenFromGlobalAddressList
-
-var UpdateResourceResponse = &sUpdateResourceResponse
-
-var UpdateUserRequest = &sUpdateUserRequest
-var UpdateUserRequest_OrganizationId = &sUpdateUserRequest_OrganizationId
-var UpdateUserRequest_UserId = &sUpdateUserRequest_UserId
-var UpdateUserRequest_Role = &sUpdateUserRequest_Role
-var UpdateUserRequest_DisplayName = &sUpdateUserRequest_DisplayName
-var UpdateUserRequest_FirstName = &sUpdateUserRequest_FirstName
-var UpdateUserRequest_LastName = &sUpdateUserRequest_LastName
-var UpdateUserRequest_HiddenFromGlobalAddressList = &sUpdateUserRequest_HiddenFromGlobalAddressList
-var UpdateUserRequest_Initials = &sUpdateUserRequest_Initials
-var UpdateUserRequest_Telephone = &sUpdateUserRequest_Telephone
-var UpdateUserRequest_Street = &sUpdateUserRequest_Street
-var UpdateUserRequest_JobTitle = &sUpdateUserRequest_JobTitle
-var UpdateUserRequest_City = &sUpdateUserRequest_City
-var UpdateUserRequest_Company = &sUpdateUserRequest_Company
-var UpdateUserRequest_ZipCode = &sUpdateUserRequest_ZipCode
-var UpdateUserRequest_Department = &sUpdateUserRequest_Department
-var UpdateUserRequest_Country = &sUpdateUserRequest_Country
-var UpdateUserRequest_Office = &sUpdateUserRequest_Office
-var UpdateUserRequest_IdentityProviderUserId = &sUpdateUserRequest_IdentityProviderUserId
-
-var UpdateUserResponse = &sUpdateUserResponse
-
-var WorkMailService = &smithy.ServiceSchema{Schema: &s_WorkMailService, Version: "2017-10-01"}
+var sYTGW = s(&iYTGW, nil, nil, kO, &eYTGW)
+var somjH = s(&iomjH, nil, nil, kO, &eomjH)
+var sYp8v = s(&iYp8v, nil, nil, kO, &eYp8v)
+var sRFQd = s(&iRFQd, nil, nil, kO, &eRFQd)
+var svstQ = s(&ivstQ, nil, nil, kO, &evstQ)
+var soeB6 = s(&ioeB6, nil, nil, kO, &eoeB6)
+var sPU5s = s(&iPU5s, nil, nil, kO, &ePU5s)
+var sQspD = s(&iQspD, nil, nil, kO, &eQspD)
+var sieDX = s(&iieDX, nil, nil, kO, &eieDX)
+var sF6M5 = s(&iF6M5, nil, nil, kO, &eF6M5)
+var smjQq = s(&imjQq, nil, nil, kO, &emjQq)
+var suRAh = s(&iuRAh, nil, nil, kO, &euRAh)
+var sasjA = s(&iasjA, nil, nil, kO, &easjA)
+var sh8Jo = s(&ih8Jo, nil, nil, kO, &eh8Jo)
+var sqPmR = s(&iqPmR, nil, nil, kO, &eqPmR)
+var s7OCy = s(&i7OCy, nil, nil, kO, &e7OCy)
+var sgN7f = s(&igN7f, nil, nil, kO, &egN7f)
+var sbPfK = s(&ibPfK, nil, nil, kO, &ebPfK)
+var sLSrM = s(&iLSrM, nil, nil, kO, &eLSrM)
+var stzzu = s(&itzzu, nil, nil, kO, &etzzu)
+var spQdP = s(&ipQdP, nil, nil, kO, &epQdP)
+var so3qt = s(&io3qt, nil, nil, kO, &eo3qt)
+var sLKMF = s(&iLKMF, nil, nil, kO, &eLKMF)
+var smsgA = s(&imsgA, nil, nil, kO, &emsgA)
+var szr5O = s(&izr5O, nil, nil, kO, &ezr5O)
+var sfIEV = s(&ifIEV, nil, nil, kO, &efIEV)
+var sciy0 = s(&iciy0, nil, nil, kO, &eciy0)
+var sayzz = s(&iayzz, nil, nil, kO, &eayzz)
+var sP3Ut = s(&iP3Ut, nil, nil, kO, &eP3Ut)
+var sIQ9N = s(&iIQ9N, nil, nil, kO, &eIQ9N)
+var szktN = s(&izktN, nil, nil, kO, &ezktN)
+var sSRDC = s(&iSRDC, nil, nil, kO, &eSRDC)
+var sWEyg = s(&iWEyg, nil, nil, kO, &eWEyg)
+var sG3Qd = s(&iG3Qd, nil, nil, kO, &eG3Qd)
+var soKS3 = s(&ioKS3, nil, nil, kO, &eoKS3)
+var sd2MB = s(&id2MB, nil, nil, kO, &ed2MB)
+var svxxc = s(&ivxxc, nil, nil, kO, &evxxc)
+var sDkMg = s(&iDkMg, nil, nil, kO, &eDkMg)
+var s0J5H = s(&i0J5H, nil, nil, kO, &e0J5H)
+var swxcZ = s(&iwxcZ, nil, nil, kO, &ewxcZ)
+var sHlvL = s(&iHlvL, nil, nil, kO, &eHlvL)
+var svqH9 = s(&ivqH9, nil, nil, kO, &evqH9)
+var srHVk = s(&irHVk, nil, nil, kO, &erHVk)
+var sM9TA = s(&iM9TA, nil, nil, kO, &eM9TA)
+var sEmDn = s(&iEmDn, nil, nil, kO, &eEmDn)
+var shVoS = s(&ihVoS, nil, nil, kO, &ehVoS)
+var sKyyH = s(&iKyyH, nil, nil, kO, &eKyyH)
+var shKPY = s(&ihKPY, nil, nil, kO, &ehKPY)
+var svypd = s(&ivypd, nil, nil, kO, &evypd)
+var sM3Oa = s(&iM3Oa, nil, nil, kO, &eM3Oa)
+var sFXs4 = s(&iFXs4, nil, nil, kO, &eFXs4)
+var s3tDn = s(&i3tDn, nil, nil, kO, &e3tDn)
+var sNM4Z = s(&iNM4Z, nil, nil, kO, &eNM4Z)
+var sYyt1 = s(&iYyt1, nil, nil, kO, &eYyt1)
+var sA1iQ = s(&iA1iQ, nil, nil, kO, &eA1iQ)
+var sS8kT = s(&iS8kT, nil, nil, kO, &eS8kT)
+var sVrh9 = s(&iVrh9, nil, nil, kO, &eVrh9)
+var slQhf = s(&ilQhf, nil, nil, kO, &elQhf)
+var si448 = s(&ii448, nil, nil, kO, &ei448)
+var sLSbv = s(&iLSbv, nil, nil, kO, &eLSbv)
+var sIfRO = s(&iIfRO, nil, nil, kO, &eIfRO)
+var sOQej = s(&iOQej, nil, nil, kO, &eOQej)
+var sOAEx = s(&iOAEx, nil, nil, kO, &eOAEx)
+var scJmY = s(&icJmY, nil, nil, kO, &ecJmY)
+var s8bY6 = s(&i8bY6, nil, nil, kO, &e8bY6)
+var sXFa3 = s(&iXFa3, nil, nil, kO, &eXFa3)
+var sCXbc = s(&iCXbc, nil, nil, kO, &eCXbc)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sTUME = s(&iTUME, nil, nil, kO, &eTUME)
+var s6yh0 = s(&i6yh0, nil, nil, kO, &e6yh0)
+var saJBJ = s(&iaJBJ, nil, nil, kO, &eaJBJ)
+var sw10S = s(&iw10S, nil, nil, kO, &ew10S)
+var so2oj = s(&io2oj, nil, nil, kO, &eo2oj)
+var sFCjx = s(&iFCjx, nil, nil, kO, &eFCjx)
+var ssbdn = s(&isbdn, nil, nil, kO, &esbdn)
+var sgMbc = s(&igMbc, nil, nil, kO, &egMbc)
+var s0FKN = s(&i0FKN, nil, nil, kO, &e0FKN)
+var ssNUi = s(&isNUi, nil, nil, kO, &esNUi)
+var sxFNR = s(&ixFNR, nil, nil, kO, &exFNR)
+var sMhbP = s(&iMhbP, nil, nil, kO, &eMhbP)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sBXT8 = s(&iBXT8, nil, nil, kO, &eBXT8)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sDTKW = s(&iDTKW, nil, nil, kO, &eDTKW)
+var sOkhh = s(&iOkhh, nil, nil, kO, &eOkhh)
+var sn7Qa = s(&in7Qa, nil, nil, kO, &en7Qa)
+var sqLmh = s(&iqLmh, nil, nil, kO, &eqLmh)
+var sc4iV = s(&ic4iV, nil, nil, kO, &ec4iV)
+var sMzMV = s(&iMzMV, nil, nil, kO, &eMzMV)
+var ssGsG = s(&isGsG, nil, nil, kO, &esGsG)
+var snJGP = s(&inJGP, nil, nil, kO, &enJGP)
+var sI4rJ = s(&iI4rJ, nil, nil, kO, &eI4rJ)
+var sLDjE = s(&iLDjE, nil, nil, kV, &eLDjE)
+var sWXwV = s(&iWXwV, &mWXwV, nil, kT, &eWXwV)
+var sn0qw = f("Name", &ihUFY, nil, nil, ks, &en0qw)
+var sP9ia = f("Effect", &iuTBL, &muTBL, nil, ke, &eP9ia)
+var s162Z = f("Description", &iuftM, nil, nil, ks, &e162Z)
+var sXNXl = f("IpRanges", &iJZbX, &mJZbX, nil, kL, &eXNXl)
+var sDvgL = f("NotIpRanges", &iJZbX, &mJZbX, nil, kL, &eDvgL)
+var stnCj = f("Actions", &im9Ez, &mm9Ez, nil, kL, &etnCj)
+var suAs7 = f("NotActions", &im9Ez, &mm9Ez, nil, kL, &euAs7)
+var sRNtj = f("UserIds", &iVJUs, &mVJUs, nil, kL, &eRNtj)
+var sRxhw = f("NotUserIds", &iVJUs, &mVJUs, nil, kL, &eRxhw)
+var sZoDX = f("DateCreated", &inIVj, nil, nil, kt, &eZoDX)
+var s9o4g = f("DateModified", &inIVj, nil, nil, kt, &e9o4g)
+var slSUe = f("ImpersonationRoleIds", &if3YW, &mf3YW, nil, kL, &elSUe)
+var seZoG = f("NotImpersonationRoleIds", &if3YW, &mf3YW, nil, kL, &eeZoG)
+var swiwS = s(&iwiwS, nil, nil, ks, &ewiwS)
+var suftM = s(&iuftM, nil, nil, ks, &euftM)
+var suTBL = s(&iuTBL, &muTBL, nil, ke, &euTBL)
+var sSsxU = f("ALLOW", &pUnit, nil, nil, kT, &eSsxU)
+var sBt84 = f("DENY", &pUnit, nil, nil, kT, &eBt84)
+var shUFY = s(&ihUFY, nil, nil, ks, &ehUFY)
+var s2dMk = s(&i2dMk, &m2dMk, nil, kL, &e2dMk)
+var sCp6d = f("member", &ihUFY, nil, nil, ks, &eCp6d)
+var sdk9c = s(&idk9c, &mdk9c, nil, kL, &edk9c)
+var sIKzq = f("member", &iWXwV, &mWXwV, nil, kT, &eIKzq)
+var sKzWh = s(&iKzWh, &mKzWh, nil, ke, &eKzWh)
+var sSzml = f("ALLOW", &pUnit, nil, nil, kT, &eSzml)
+var sH6AS = f("DENY", &pUnit, nil, nil, kT, &eH6AS)
+var sm9Ez = s(&im9Ez, &mm9Ez, nil, kL, &em9Ez)
+var shDMX = f("member", &iwiwS, nil, nil, ks, &ehDMX)
+var sk2R3 = s(&ik2R3, &mk2R3, nil, kL, &ek2R3)
+var s9OXP = f("member", &ijfig, nil, nil, ks, &e9OXP)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sICym = s(&iICym, nil, nil, ks, &eICym)
+var sZ7NP = s(&iZ7NP, &mZ7NP, nil, kT, &eZ7NP)
+var sDcZQ = f("DomainName", &ivlIr, nil, nil, ks, &eDcZQ)
+var sYu2J = f("ProviderType", &ivKPU, &mvKPU, nil, ke, &eYu2J)
+var sgztO = f("EwsProvider", &ilwDb, &mlwDb, nil, kT, &egztO)
+var sJi9o = f("LambdaProvider", &idYu3, &mdYu3, nil, kT, &eJi9o)
+var sXJju = f("DateCreated", &inIVj, nil, nil, kt, &eXJju)
+var sSVRk = f("DateModified", &inIVj, nil, nil, kt, &eSVRk)
+var s7Fz6 = s(&i7Fz6, &m7Fz6, nil, kL, &e7Fz6)
+var sXaqD = f("member", &iZ7NP, &mZ7NP, nil, kT, &eXaqD)
+var svKPU = s(&ivKPU, &mvKPU, nil, ke, &evKPU)
+var sLbZl = f("EWS", &pUnit, nil, nil, kT, &eLbZl)
+var sKthE = f("LAMBDA", &pUnit, nil, nil, kT, &eKthE)
+var skpcY = s(&ikpcY, &mkpcY, nil, kT, &ekpcY)
+var sgL2k = f("AutoAcceptRequests", &iQ92R, nil, nil, kz, &egL2k)
+var sFdYo = f("AutoDeclineRecurringRequests", &iQ92R, nil, nil, kz, &eFdYo)
+var snlYG = f("AutoDeclineConflictingRequests", &iQ92R, nil, nil, kz, &enlYG)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var s3f4g = s(&i3f4g, nil, nil, kz, &e3f4g)
+var sWlsi = s(&iWlsi, &mWlsi, nil, kT, &eWlsi)
+var s3rUN = f("Id", &iLdlk, nil, nil, ks, &e3rUN)
+var s7xqv = f("Type", &iuztJ, &muztJ, nil, ke, &e7xqv)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var szueZ = s(&izueZ, nil, nil, ks, &ezueZ)
+var sPmwz = s(&iPmwz, nil, nil, ks, &ePmwz)
+var sdiDq = s(&idiDq, &mdiDq, nil, kL, &ediDq)
+var sswFX = f("member", &iPmwz, nil, nil, ks, &eswFX)
+var sCKEe = s(&iCKEe, nil, nil, ks, &eCKEe)
+var sJKzC = s(&iJKzC, &mJKzC, nil, kL, &eJKzC)
+var sneCt = f("member", &iCKEe, nil, nil, ks, &eneCt)
+var sXXs2 = s(&iXXs2, nil, nil, ks, &eXXs2)
+var seA9u = s(&ieA9u, &meA9u, nil, kL, &eeA9u)
+var sJp7b = f("member", &iXXs2, nil, nil, ks, &eJp7b)
+var sgXiG = s(&igXiG, nil, nil, ks, &egXiG)
+var sofq7 = s(&iofq7, &mofq7, nil, kL, &eofq7)
+var sSWh3 = f("member", &igXiG, nil, nil, ks, &eSWh3)
+var sPvzt = s(&iPvzt, nil, nil, ks, &ePvzt)
+var s3gFB = s(&i3gFB, &m3gFB, &t1, kT, &e3gFB)
+var sO52P = f("Message", &iLdlk, nil, nil, ks, &eO52P)
+var sjxLa = s(&ijxLa, &mjxLa, &t1, kT, &ejxLa)
+var shFt4 = f("Message", &iLdlk, nil, nil, ks, &ehFt4)
+var sKmvW = s(&iKmvW, &mKmvW, &t1, kT, &eKmvW)
+var s3HxG = f("Message", &iLdlk, nil, nil, ks, &e3HxG)
+var saBsO = s(&iaBsO, &maBsO, nil, kT, &eaBsO)
+var sEDMw = f("Type", &iLdlk, nil, nil, ks, &eEDMw)
+var sxgoY = f("Hostname", &iLdlk, nil, nil, ks, &exgoY)
+var s9KWs = f("Value", &iLdlk, nil, nil, ks, &e9KWs)
+var s28EP = s(&i28EP, &m28EP, nil, kL, &e28EP)
+var s67AR = f("member", &iaBsO, &maBsO, nil, kT, &e67AR)
+var seZtO = s(&ieZtO, &meZtO, nil, ke, &eeZtO)
+var sa203 = f("PENDING", &pUnit, nil, nil, kT, &ea203)
+var sOGa5 = f("VERIFIED", &pUnit, nil, nil, kT, &eOGa5)
+var sFRSh = f("FAILED", &pUnit, nil, nil, kT, &eFRSh)
+var stoh9 = s(&itoh9, &mtoh9, nil, kT, &etoh9)
+var s2VfB = f("DomainName", &ivlIr, nil, nil, ks, &e2VfB)
+var sQSWS = f("HostedZoneId", &igJfa, nil, nil, ks, &eQSWS)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var s4g3H = s(&i4g3H, &m4g3H, nil, kL, &e4g3H)
+var skngV = f("member", &itoh9, &mtoh9, nil, kT, &ekngV)
+var sjfig = s(&ijfig, nil, nil, ks, &ejfig)
+var sFVkE = s(&iFVkE, &mFVkE, &t1, kT, &eFVkE)
+var smZgt = f("Message", &iLdlk, nil, nil, ks, &emZgt)
+var s1NMR = s(&i1NMR, &m1NMR, &t1, kT, &e1NMR)
+var s91dN = f("Message", &iLdlk, nil, nil, ks, &e91dN)
+var splBA = s(&iplBA, nil, nil, ks, &eplBA)
+var skryu = s(&ikryu, &mkryu, &t1, kT, &ekryu)
+var sLrKY = f("Message", &iLdlk, nil, nil, ks, &eLrKY)
+var shyL7 = s(&ihyL7, &mhyL7, nil, ke, &ehyL7)
+var sUKDA = f("ENABLED", &pUnit, nil, nil, kT, &eUKDA)
+var sQM2A = f("DISABLED", &pUnit, nil, nil, kT, &eQM2A)
+var seOVV = f("DELETED", &pUnit, nil, nil, kT, &eeOVV)
+var siL45 = s(&iiL45, &miL45, &t1, kT, &eiL45)
+var ssbKj = f("Message", &iLdlk, nil, nil, ks, &esbKj)
+var sKOhj = s(&iKOhj, &mKOhj, nil, ke, &eKOhj)
+var skSIU = f("GROUP", &pUnit, nil, nil, kT, &ekSIU)
+var sq4R7 = f("USER", &pUnit, nil, nil, kT, &eq4R7)
+var sh32E = f("RESOURCE", &pUnit, nil, nil, kT, &eh32E)
+var ssbNl = s(&isbNl, &msbNl, nil, kT, &esbNl)
+var shB2R = f("EwsEndpoint", &i0vDA, nil, nil, ks, &ehB2R)
+var s6Y8K = f("EwsUsername", &iRxQy, nil, nil, ks, &e6Y8K)
+var s9ijy = f("EwsPassword", &ik0cx, nil, &t2, ks, &e9ijy)
+var sfN4i = s(&ifN4i, nil, nil, kl, &efN4i)
+var sRxQy = s(&iRxQy, nil, nil, ks, &eRxQy)
+var sDEHT = s(&iDEHT, &mDEHT, nil, kT, &eDEHT)
+var sCN8h = f("Name", &iRg9V, &mRg9V, nil, ke, &eCN8h)
+var srMaT = f("Action", &iqdrh, &mqdrh, nil, ke, &erMaT)
+var smhT9 = f("Period", &iHswq, nil, nil, ki, &emhT9)
+var s05oo = s(&i05oo, &m05oo, nil, kL, &e05oo)
+var s1ggb = f("member", &iDEHT, &mDEHT, nil, kT, &e1ggb)
+var sRg9V = s(&iRg9V, &mRg9V, nil, ke, &eRg9V)
+var sf9nZ = f("INBOX", &pUnit, nil, nil, kT, &ef9nZ)
+var sjyDZ = f("DELETED_ITEMS", &pUnit, nil, nil, kT, &ejyDZ)
+var stSWr = f("SENT_ITEMS", &pUnit, nil, nil, kT, &etSWr)
+var sXe9V = f("DRAFTS", &pUnit, nil, nil, kT, &eXe9V)
+var s89dS = f("JUNK_EMAIL", &pUnit, nil, nil, kT, &e89dS)
+var sNoon = s(&iNoon, &mNoon, nil, kT, &eNoon)
+var sJWmN = f("Id", &iogvb, nil, nil, ks, &eJWmN)
+var smzLR = f("Email", &ijfig, nil, nil, ks, &emzLR)
+var s03YW = f("Name", &iqcZb, nil, nil, ks, &e03YW)
+var spTkr = f("State", &ihyL7, &mhyL7, nil, ke, &epTkr)
+var s870t = f("EnabledDate", &inIVj, nil, nil, kt, &e870t)
+var sOk7X = f("DisabledDate", &inIVj, nil, nil, kt, &eOk7X)
+var slxpj = s(&ilxpj, &mlxpj, nil, kT, &elxpj)
+var sPiCh = f("GroupId", &iogvb, nil, nil, ks, &ePiCh)
+var siRMA = f("GroupName", &iqcZb, nil, nil, ks, &eiRMA)
+var sWMe5 = s(&iWMe5, &mWMe5, nil, kL, &eWMe5)
+var sCzVW = f("member", &ilxpj, &mlxpj, nil, kT, &eCzVW)
+var sqcZb = s(&iqcZb, nil, nil, ks, &eqcZb)
+var sAnFy = s(&iAnFy, &mAnFy, nil, kL, &eAnFy)
+var syUGr = f("member", &iNoon, &mNoon, nil, kT, &eyUGr)
+var sgJfa = s(&igJfa, nil, nil, ks, &egJfa)
+var sD5x2 = s(&iD5x2, nil, nil, ks, &eD5x2)
+var sI5gS = s(&iI5gS, nil, nil, ks, &eI5gS)
+var sHks5 = s(&iHks5, &mHks5, nil, kT, &eHks5)
+var s4utO = f("InstanceArn", &ijuBD, nil, nil, ks, &e4utO)
+var sy44T = f("ApplicationArn", &iICym, nil, nil, ks, &ey44T)
+var shUJR = s(&ihUJR, &mhUJR, nil, ke, &ehUJR)
+var sDIpe = f("IDENTITY_PROVIDER_ONLY", &pUnit, nil, nil, kT, &eDIpe)
+var s6pcd = f("IDENTITY_PROVIDER_AND_DIRECTORY", &pUnit, nil, nil, kT, &e6pcd)
+var s3CrZ = s(&i3CrZ, nil, nil, ks, &e3CrZ)
+var sx7QR = s(&ix7QR, nil, nil, ks, &ex7QR)
+var sNCHC = s(&iNCHC, nil, nil, ks, &eNCHC)
+var sVJ6f = s(&iVJ6f, nil, nil, ks, &eVJ6f)
+var st47G = s(&it47G, &mt47G, nil, kT, &et47G)
+var s0vqb = f("ImpersonationRuleId", &iGUIS, nil, nil, ks, &e0vqb)
+var sgD0j = f("Name", &iFEQ4, nil, nil, ks, &egD0j)
+var s1FSJ = s(&i1FSJ, &m1FSJ, nil, kL, &e1FSJ)
+var s75sS = f("member", &it47G, &mt47G, nil, kT, &e75sS)
+var sP7Bw = s(&iP7Bw, &mP7Bw, nil, kT, &eP7Bw)
+var s3ltL = f("ImpersonationRoleId", &iXK23, nil, nil, ks, &e3ltL)
+var sGdSG = f("Name", &iG40R, nil, nil, ks, &eGdSG)
+var swqHy = f("Type", &ijM6J, &mjM6J, nil, ke, &ewqHy)
+var s1Fjd = f("DateCreated", &inIVj, nil, nil, kt, &e1Fjd)
+var sGYEN = f("DateModified", &inIVj, nil, nil, kt, &eGYEN)
+var sw70I = s(&iw70I, nil, nil, ks, &ew70I)
+var sXK23 = s(&iXK23, nil, nil, ks, &eXK23)
+var sf3YW = s(&if3YW, &mf3YW, nil, kL, &ef3YW)
+var sk62k = f("member", &iXK23, nil, nil, ks, &ek62k)
+var sJjWA = s(&iJjWA, &mJjWA, nil, kL, &eJjWA)
+var s8BvQ = f("member", &iP7Bw, &mP7Bw, nil, kT, &e8BvQ)
+var sG40R = s(&iG40R, nil, nil, ks, &eG40R)
+var sjM6J = s(&ijM6J, &mjM6J, nil, ke, &ejM6J)
+var sM6pJ = f("FULL_ACCESS", &pUnit, nil, nil, kT, &eM6pJ)
+var sMjsv = f("READ_ONLY", &pUnit, nil, nil, kT, &eMjsv)
+var sh8uN = s(&ih8uN, &mh8uN, nil, kT, &eh8uN)
+var sbDea = f("ImpersonationRuleId", &iGUIS, nil, nil, ks, &ebDea)
+var s4E2c = f("Name", &iFEQ4, nil, nil, ks, &e4E2c)
+var sYVgt = f("Description", &iKAwe, nil, nil, ks, &eYVgt)
+var sDh21 = f("Effect", &iKzWh, &mKzWh, nil, ke, &eDh21)
+var sagHc = f("TargetUsers", &iC6UM, &mC6UM, nil, kL, &eagHc)
+var sz4Ay = f("NotTargetUsers", &iC6UM, &mC6UM, nil, kL, &ez4Ay)
+var sKAwe = s(&iKAwe, nil, nil, ks, &eKAwe)
+var sGUIS = s(&iGUIS, nil, nil, ks, &eGUIS)
+var s8DXd = s(&i8DXd, &m8DXd, nil, kL, &e8DXd)
+var sM73X = f("member", &ih8uN, &mh8uN, nil, kT, &eM73X)
+var sFEQ4 = s(&iFEQ4, nil, nil, ks, &eFEQ4)
+var swwbH = s(&iwwbH, nil, nil, ks, &ewwbH)
+var sjuBD = s(&ijuBD, nil, nil, ks, &ejuBD)
+var sYxdL = s(&iYxdL, &mYxdL, &t1, kT, &eYxdL)
+var swVWG = f("Message", &iLdlk, nil, nil, ks, &ewVWG)
+var s2MoK = s(&i2MoK, &m2MoK, &t1, kT, &e2MoK)
+var sOC0Y = f("Message", &iLdlk, nil, nil, ks, &eOC0Y)
+var sYGNY = s(&iYGNY, &mYGNY, &t1, kT, &eYGNY)
+var slPnG = f("Message", &iLdlk, nil, nil, ks, &elPnG)
+var s1y6V = s(&i1y6V, &m1y6V, &t1, kT, &e1y6V)
+var swcGP = f("Message", &iLdlk, nil, nil, ks, &ewcGP)
+var so9yo = s(&io9yo, nil, nil, ks, &eo9yo)
+var slQxV = s(&ilQxV, nil, nil, ks, &elQxV)
+var sJZbX = s(&iJZbX, &mJZbX, nil, kL, &eJZbX)
+var sIaq1 = f("member", &ilQxV, nil, nil, ks, &eIaq1)
+var stxSg = s(&itxSg, &mtxSg, nil, kL, &etxSg)
+var s6tWs = f("member", &ij1Bp, &mj1Bp, nil, kT, &e6tWs)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sFToF = s(&iFToF, nil, nil, ks, &eFToF)
+var sdYu3 = s(&idYu3, &mdYu3, nil, kT, &edYu3)
+var ssP8H = f("LambdaArn", &iFToF, nil, nil, ks, &esP8H)
+var seC8n = s(&ieC8n, &meC8n, &t1, kT, &eeC8n)
+var sSrIW = f("Message", &iLdlk, nil, nil, ks, &eSrIW)
+var sCa6B = s(&iCa6B, &mCa6B, nil, kT, &eCa6B)
+var sxwfz = f("NamePrefix", &iLdlk, nil, nil, ks, &exwfz)
+var sEYHF = f("PrimaryEmailPrefix", &iLdlk, nil, nil, ks, &eEYHF)
+var sulgg = f("State", &ihyL7, &mhyL7, nil, ke, &eulgg)
+var slVUc = s(&ilVUc, &mlVUc, nil, kT, &elVUc)
+var sSUlb = f("GroupNamePrefix", &iLdlk, nil, nil, ks, &eSUlb)
+var s7NDt = s(&i7NDt, &m7NDt, nil, kT, &e7NDt)
+var sXksw = f("NamePrefix", &iLdlk, nil, nil, ks, &eXksw)
+var sQq08 = f("PrimaryEmailPrefix", &iLdlk, nil, nil, ks, &eQq08)
+var slcVi = f("State", &ihyL7, &mhyL7, nil, ke, &elcVi)
+var shkG1 = s(&ihkG1, &mhkG1, nil, kT, &ehkG1)
+var s6Uh4 = f("UsernamePrefix", &iLdlk, nil, nil, ks, &e6Uh4)
+var smhTZ = f("DisplayNamePrefix", &i3ZuU, nil, &t2, ks, &emhTZ)
+var sjDHg = f("PrimaryEmailPrefix", &iLdlk, nil, nil, ks, &ejDHg)
+var sTeuc = f("State", &ihyL7, &mhyL7, nil, ke, &eTeuc)
+var szIsr = f("IdentityProviderUserIdPrefix", &iVJ6f, nil, nil, ks, &ezIsr)
+var s99Z9 = s(&i99Z9, nil, nil, ks, &e99Z9)
+var s6ZCa = s(&i6ZCa, nil, nil, ks, &e6ZCa)
+var sj1Bp = s(&ij1Bp, &mj1Bp, nil, kT, &ej1Bp)
+var sAtRL = f("JobId", &inuip, nil, nil, ks, &eAtRL)
+var sFi6t = f("EntityId", &iogvb, nil, nil, ks, &eFi6t)
+var svWqD = f("Description", &iaKgY, nil, nil, ks, &evWqD)
+var s56pT = f("S3BucketName", &ioY9E, nil, nil, ks, &e56pT)
+var sdO1M = f("S3Path", &iTKO7, nil, nil, ks, &edO1M)
+var sJqM1 = f("EstimatedProgress", &iPEzu, nil, nil, ki, &eJqM1)
+var sr1kW = f("State", &iTAG9, &mTAG9, nil, ke, &er1kW)
+var sZsD6 = f("StartTime", &inIVj, nil, nil, kt, &eZsD6)
+var sSBdt = f("EndTime", &inIVj, nil, nil, kt, &eSBdt)
+var snuip = s(&inuip, nil, nil, ks, &enuip)
+var sTAG9 = s(&iTAG9, &mTAG9, nil, ke, &eTAG9)
+var s1UuE = f("RUNNING", &pUnit, nil, nil, kT, &e1UuE)
+var spbn1 = f("COMPLETED", &pUnit, nil, nil, kT, &epbn1)
+var sVDip = f("FAILED", &pUnit, nil, nil, kT, &eVDip)
+var sNl6h = f("CANCELLED", &pUnit, nil, nil, kT, &eNl6h)
+var smRrw = s(&imRrw, nil, nil, ki, &emRrw)
+var sBQyd = s(&iBQyd, nil, nil, kx, &eBQyd)
+var sFP5L = s(&iFP5L, &mFP5L, &t1, kT, &eFP5L)
+var sFRx4 = f("Message", &iLdlk, nil, nil, ks, &eFRx4)
+var sV464 = s(&iV464, &mV464, &t1, kT, &eV464)
+var suyMy = f("Message", &iLdlk, nil, nil, ks, &euyMy)
+var sftlW = s(&iftlW, &mftlW, nil, kL, &eftlW)
+var s8ozp = f("member", &ilejS, &mlejS, nil, kT, &e8ozp)
+var sNNqL = s(&iNNqL, &mNNqL, &t1, kT, &eNNqL)
+var sgiMz = f("Message", &iLdlk, nil, nil, ks, &egiMz)
+var slejS = s(&ilejS, &mlejS, nil, kT, &elejS)
+var skT4u = f("DomainName", &ivlIr, nil, nil, ks, &ekT4u)
+var sAdyb = f("DefaultDomain", &iQ92R, nil, nil, kz, &eAdyb)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sXYLH = s(&iXYLH, &mXYLH, nil, kT, &eXYLH)
+var s413L = f("Id", &iLdlk, nil, nil, ks, &e413L)
+var sizJu = f("Name", &iLdlk, nil, nil, ks, &eizJu)
+var sOb5K = f("Type", &iuztJ, &muztJ, nil, ke, &eOb5K)
+var sv1Rt = f("State", &ihyL7, &mhyL7, nil, ke, &ev1Rt)
+var saWAo = f("EnabledDate", &inIVj, nil, nil, kt, &eaWAo)
+var srfa1 = f("DisabledDate", &inIVj, nil, nil, kt, &erfa1)
+var skozA = s(&ikozA, &mkozA, nil, kL, &ekozA)
+var sR8xN = f("member", &iXYLH, &mXYLH, nil, kT, &eR8xN)
+var suztJ = s(&iuztJ, &muztJ, nil, ke, &euztJ)
+var swcSy = f("GROUP", &pUnit, nil, nil, kT, &ewcSy)
+var sareX = f("USER", &pUnit, nil, nil, kT, &eareX)
+var slzD0 = s(&ilzD0, &mlzD0, nil, kT, &elzD0)
+var sjTb3 = f("MobileDeviceAccessRuleId", &ixOPS, nil, nil, ks, &ejTb3)
+var s6AYP = f("Name", &iqvjD, nil, nil, ks, &e6AYP)
+var s1mhn = s(&i1mhn, &m1mhn, nil, kL, &e1mhn)
+var sYCK9 = f("member", &ilzD0, &mlzD0, nil, kT, &eYCK9)
+var sQrlb = s(&iQrlb, &mQrlb, nil, kT, &eQrlb)
+var s57Gr = f("UserId", &iogvb, nil, nil, ks, &e57Gr)
+var sy63B = f("DeviceId", &izueZ, nil, nil, ks, &ey63B)
+var sDR99 = f("Effect", &iJjQB, &mJjQB, nil, ke, &eDR99)
+var soxxb = f("Description", &iswif, nil, nil, ks, &eoxxb)
+var sEbfU = f("DateCreated", &inIVj, nil, nil, kt, &eEbfU)
+var sIqp4 = f("DateModified", &inIVj, nil, nil, kt, &eIqp4)
+var sux9P = s(&iux9P, &mux9P, nil, kL, &eux9P)
+var shcOF = f("member", &iQrlb, &mQrlb, nil, kT, &ehcOF)
+var sXKQQ = s(&iXKQQ, &mXKQQ, nil, kT, &eXKQQ)
+var sZWxq = f("MobileDeviceAccessRuleId", &ixOPS, nil, nil, ks, &eZWxq)
+var sVQqx = f("Name", &iqvjD, nil, nil, ks, &eVQqx)
+var sePcW = f("Description", &iswif, nil, nil, ks, &eePcW)
+var sezEc = f("Effect", &iJjQB, &mJjQB, nil, ke, &eezEc)
+var sQ0qK = f("DeviceTypes", &ieA9u, &meA9u, nil, kL, &eQ0qK)
+var spSMx = f("NotDeviceTypes", &ieA9u, &meA9u, nil, kL, &epSMx)
+var sbcj7 = f("DeviceModels", &idiDq, &mdiDq, nil, kL, &ebcj7)
+var sRnfE = f("NotDeviceModels", &idiDq, &mdiDq, nil, kL, &eRnfE)
+var sLT3C = f("DeviceOperatingSystems", &iJKzC, &mJKzC, nil, kL, &eLT3C)
+var sNTqb = f("NotDeviceOperatingSystems", &iJKzC, &mJKzC, nil, kL, &eNTqb)
+var seCQJ = f("DeviceUserAgents", &iofq7, &mofq7, nil, kL, &eeCQJ)
+var sGKCL = f("NotDeviceUserAgents", &iofq7, &mofq7, nil, kL, &eGKCL)
+var sP23x = f("DateCreated", &inIVj, nil, nil, kt, &eP23x)
+var srkr7 = f("DateModified", &inIVj, nil, nil, kt, &erkr7)
+var sswif = s(&iswif, nil, nil, ks, &eswif)
+var sJjQB = s(&iJjQB, &mJjQB, nil, ke, &eJjQB)
+var sJdU9 = f("ALLOW", &pUnit, nil, nil, kT, &eJdU9)
+var s5EOs = f("DENY", &pUnit, nil, nil, kT, &e5EOs)
+var sxOPS = s(&ixOPS, nil, nil, ks, &exOPS)
+var sqvjD = s(&iqvjD, nil, nil, ks, &eqvjD)
+var sk2js = s(&ik2js, &mk2js, nil, kL, &ek2js)
+var sEews = f("member", &iXKQQ, &mXKQQ, nil, kT, &eEews)
+var saYT3 = s(&iaYT3, &maYT3, &t1, kT, &eaYT3)
+var sp5Co = f("Message", &iLdlk, nil, nil, ks, &ep5Co)
+var sB8ys = s(&iB8ys, nil, &t3, ks, &eB8ys)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sLsDb = s(&iLsDb, nil, nil, ks, &eLsDb)
+var sxRdC = s(&ixRdC, nil, nil, ks, &exRdC)
+var sZl9Q = s(&iZl9Q, &mZl9Q, &t1, kT, &eZl9Q)
+var sxR7t = f("Message", &iLdlk, nil, nil, ks, &exR7t)
+var sh0F1 = s(&ih0F1, &mh0F1, &t1, kT, &eh0F1)
+var sIKnf = f("Message", &iLdlk, nil, nil, ks, &eIKnf)
+var sVijb = s(&iVijb, &mVijb, nil, kL, &eVijb)
+var sw51M = f("member", &ifE3P, &mfE3P, nil, kT, &ew51M)
+var sfE3P = s(&ifE3P, &mfE3P, nil, kT, &efE3P)
+var sgLCW = f("OrganizationId", &iLsDb, nil, nil, ks, &egLCW)
+var sDFnn = f("Alias", &ixRdC, nil, nil, ks, &eDFnn)
+var s2NLH = f("DefaultMailDomain", &ivlIr, nil, nil, ks, &e2NLH)
+var sI72t = f("ErrorMessage", &iLdlk, nil, nil, ks, &eI72t)
+var spXdq = f("State", &iLdlk, nil, nil, ks, &epXdq)
+var sk0cx = s(&ik0cx, nil, &t3, ks, &ek0cx)
+var sPEzu = s(&iPEzu, nil, nil, ki, &ePEzu)
+var sKCmR = s(&iKCmR, &mKCmR, nil, kT, &eKCmR)
+var sk5sz = f("GranteeId", &iogvb, nil, nil, ks, &ek5sz)
+var sKJnM = f("GranteeType", &iuztJ, &muztJ, nil, ke, &eKJnM)
+var sCvrz = f("PermissionValues", &iY8gR, &mY8gR, nil, kL, &eCvrz)
+var sCLtI = s(&iCLtI, &mCLtI, nil, kL, &eCLtI)
+var s2rHy = f("member", &iKCmR, &mKCmR, nil, kT, &e2rHy)
+var sPCz4 = s(&iPCz4, &mPCz4, nil, ke, &ePCz4)
+var s7Iba = f("FULL_ACCESS", &pUnit, nil, nil, kT, &e7Iba)
+var sxYx9 = f("SEND_AS", &pUnit, nil, nil, kT, &exYx9)
+var sIbCm = f("SEND_ON_BEHALF", &pUnit, nil, nil, kT, &eIbCm)
+var sY8gR = s(&iY8gR, &mY8gR, nil, kL, &eY8gR)
+var sEI0X = f("member", &iPCz4, &mPCz4, nil, ke, &eEI0X)
+var sepjj = s(&iepjj, &mepjj, nil, kT, &eepjj)
+var sH5PW = f("Status", &iGBvw, &mGBvw, nil, ke, &eH5PW)
+var sthyX = f("LifetimeInDays", &iZPdJ, nil, nil, ki, &ethyX)
+var sGBvw = s(&iGBvw, &mGBvw, nil, ke, &eGBvw)
+var sxerm = f("ACTIVE", &pUnit, nil, nil, kT, &exerm)
+var sWAPO = f("INACTIVE", &pUnit, nil, nil, kT, &eWAPO)
+var s8ren = s(&i8ren, nil, nil, ks, &e8ren)
+var sZPdJ = s(&iZPdJ, nil, nil, ki, &eZPdJ)
+var sByzb = s(&iByzb, nil, nil, ks, &eByzb)
+var sE13Q = s(&iE13Q, nil, nil, ks, &eE13Q)
+var sSL1d = s(&iSL1d, &mSL1d, nil, kL, &eSL1d)
+var sUXaK = f("member", &iE13Q, nil, nil, ks, &eUXaK)
+var sxDkn = s(&ixDkn, &mxDkn, nil, kT, &exDkn)
+var stfva = f("PersonalAccessTokenId", &i8ren, nil, nil, ks, &etfva)
+var sBJAg = f("UserId", &iogvb, nil, nil, ks, &eBJAg)
+var sX7ND = f("Name", &iByzb, nil, nil, ks, &eX7ND)
+var spzsL = f("DateCreated", &inIVj, nil, nil, kt, &epzsL)
+var sBg20 = f("DateLastUsed", &inIVj, nil, nil, kt, &eBg20)
+var sjpSQ = f("ExpiresTime", &inIVj, nil, nil, kt, &ejpSQ)
+var swy4Z = f("Scopes", &iSL1d, &mSL1d, nil, kL, &ewy4Z)
+var sVyj9 = s(&iVyj9, &mVyj9, nil, kL, &eVyj9)
+var shXNW = f("member", &ixDkn, &mxDkn, nil, kT, &ehXNW)
+var sRw9t = s(&iRw9t, nil, &t3, ks, &eRw9t)
+var slwDb = s(&ilwDb, &mlwDb, nil, kT, &elwDb)
+var sA5hp = f("EwsEndpoint", &i0vDA, nil, nil, ks, &eA5hp)
+var sJoqV = f("EwsUsername", &iRxQy, nil, nil, ks, &eJoqV)
+var sOQGd = s(&iOQGd, &mOQGd, &t1, kT, &eOQGd)
+var s2NIQ = f("Message", &iLdlk, nil, nil, ks, &e2NIQ)
+var sUqyo = s(&iUqyo, &mUqyo, nil, kT, &eUqyo)
+var suRvq = f("Id", &iogvb, nil, nil, ks, &euRvq)
+var scCXA = f("Email", &ijfig, nil, nil, ks, &ecCXA)
+var sKhWT = f("Name", &iSKtp, nil, nil, ks, &eKhWT)
+var sg1x5 = f("Type", &i7i0o, &m7i0o, nil, ke, &eg1x5)
+var sYXKq = f("State", &ihyL7, &mhyL7, nil, ke, &eYXKq)
+var sY0Vb = f("EnabledDate", &inIVj, nil, nil, kt, &eY0Vb)
+var sUEru = f("DisabledDate", &inIVj, nil, nil, kt, &eUEru)
+var sFLsj = f("Description", &itFqn, nil, &t2, ks, &eFLsj)
+var sQm2h = s(&iQm2h, &mQm2h, nil, kL, &eQm2h)
+var sxRkA = f("member", &iWlsi, &mWlsi, nil, kT, &exRkA)
+var stFqn = s(&itFqn, nil, &t3, ks, &etFqn)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var svunP = s(&ivunP, &mvunP, &t4, kT, &evunP)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var ssDox = s(&isDox, &msDox, nil, kL, &esDox)
+var snxlv = f("member", &iUqyo, &mUqyo, nil, kT, &enxlv)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sE8QZ = f("ROOM", &pUnit, nil, nil, kT, &eE8QZ)
+var sq84f = f("EQUIPMENT", &pUnit, nil, nil, kT, &eq84f)
+var sqdrh = s(&iqdrh, &mqdrh, nil, ke, &eqdrh)
+var s2clr = f("NONE", &pUnit, nil, nil, kT, &e2clr)
+var sLQ2w = f("DELETE", &pUnit, nil, nil, kT, &eLQ2w)
+var sJd60 = f("PERMANENTLY_DELETE", &pUnit, nil, nil, kT, &eJd60)
+var sHswq = s(&iHswq, nil, nil, ki, &eHswq)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sTKO7 = s(&iTKO7, nil, nil, ks, &eTKO7)
+var sNje1 = s(&iNje1, nil, nil, ks, &eNje1)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sC6UM = s(&iC6UM, &mC6UM, nil, kL, &eC6UM)
+var sUSac = f("member", &iplBA, nil, nil, ks, &eUSac)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sMPOC = s(&iMPOC, &mMPOC, &t5, kT, &eMPOC)
+var s6tpU = f("Message", &iLdlk, nil, nil, ks, &e6tpU)
+var s1xfn = s(&i1xfn, &m1xfn, &t1, kT, &e1xfn)
+var seG7V = f("Message", &iLdlk, nil, nil, ks, &eeG7V)
+var s0vDA = s(&i0vDA, nil, nil, ks, &e0vDA)
+var sv4Z4 = s(&iv4Z4, &mv4Z4, nil, kT, &ev4Z4)
+var s7eT7 = f("Id", &iogvb, nil, nil, ks, &e7eT7)
+var s4kB0 = f("Email", &ijfig, nil, nil, ks, &e4kB0)
+var sfGB1 = f("Name", &ic8tB, nil, nil, ks, &efGB1)
+var sMzWI = f("DisplayName", &iLdlk, nil, nil, ks, &eMzWI)
+var sMXYs = f("State", &ihyL7, &mhyL7, nil, ke, &eMXYs)
+var s3rWx = f("UserRole", &imMrN, &mmMrN, nil, ke, &e3rWx)
+var stXKK = f("EnabledDate", &inIVj, nil, nil, kt, &etXKK)
+var svoiP = f("DisabledDate", &inIVj, nil, nil, kt, &evoiP)
+var sgpl5 = f("IdentityProviderUserId", &ix7QR, nil, nil, ks, &egpl5)
+var scIG4 = f("IdentityProviderIdentityStoreId", &i3CrZ, nil, nil, ks, &ecIG4)
+var s3ZuU = s(&i3ZuU, nil, &t3, ks, &e3ZuU)
+var sVJUs = s(&iVJUs, &mVJUs, nil, kL, &eVJUs)
+var s71fc = f("member", &iogvb, nil, nil, ks, &e71fc)
+var sc8tB = s(&ic8tB, nil, nil, ks, &ec8tB)
+var smMrN = s(&imMrN, &mmMrN, nil, ke, &emMrN)
+var seNMg = f("USER", &pUnit, nil, nil, kT, &eeNMg)
+var s04YU = f("RESOURCE", &pUnit, nil, nil, kT, &e04YU)
+var sCHeN = f("SYSTEM_USER", &pUnit, nil, nil, kT, &eCHeN)
+var sFBHB = f("REMOTE_USER", &pUnit, nil, nil, kT, &eFBHB)
+var sTjwB = s(&iTjwB, &mTjwB, nil, kL, &eTjwB)
+var seCTZ = f("member", &iv4Z4, &mv4Z4, nil, kT, &eeCTZ)
+var sBm8t = s(&iBm8t, nil, nil, ks, &eBm8t)
+var sogvb = s(&iogvb, nil, nil, ks, &eogvb)
+var sfKti = s(&ifKti, &mfKti, nil, kT, &efKti)
+var s43m1 = f("OrganizationId", &iLsDb, nil, nil, ks, &e43m1)
+var s8pmd = f("ResourceId", &iplBA, nil, nil, ks, &e8pmd)
+var sevin = f("EntityId", &iplBA, nil, nil, ks, &eevin)
+var sEjUo = s(&iEjUo, nil, nil, kT, &eEjUo)
+var srPzV = s(&irPzV, &mrPzV, nil, kT, &erPzV)
+var s61OU = f("OrganizationId", &iLsDb, nil, nil, ks, &e61OU)
+var sXdKG = f("GroupId", &iplBA, nil, nil, ks, &eXdKG)
+var saP0Y = f("MemberId", &iplBA, nil, nil, ks, &eaP0Y)
+var sMmqL = s(&iMmqL, nil, nil, kT, &eMmqL)
+var s3wts = s(&i3wts, &m3wts, nil, kT, &e3wts)
+var scfOK = f("OrganizationId", &iLsDb, nil, nil, ks, &ecfOK)
+var sDJwJ = f("ImpersonationRoleId", &iXK23, nil, nil, ks, &eDJwJ)
+var sCvN9 = s(&iCvN9, &mCvN9, nil, kT, &eCvN9)
+var sxTTm = f("Token", &iwwbH, nil, nil, ks, &exTTm)
+var sKLrG = f("ExpiresIn", &ifN4i, nil, nil, kl, &eKLrG)
+var s5zlN = s(&i5zlN, &m5zlN, nil, kT, &e5zlN)
+var svFJc = f("ClientToken", &iD5x2, nil, nil, ks, &evFJc)
+var sxZ8T = f("JobId", &inuip, nil, nil, ks, &exZ8T)
+var sCC2Z = f("OrganizationId", &iLsDb, nil, nil, ks, &eCC2Z)
+var spWxO = s(&ipWxO, nil, nil, kT, &epWxO)
+var sgPqT = s(&igPqT, &mgPqT, nil, kT, &egPqT)
+var s6s7t = f("OrganizationId", &iLsDb, nil, nil, ks, &e6s7t)
+var snHki = f("EntityId", &iogvb, nil, nil, ks, &enHki)
+var sfM0R = f("Alias", &ijfig, nil, nil, ks, &efM0R)
+var s6tjS = s(&i6tjS, nil, nil, kT, &e6tjS)
+var s5pbB = s(&i5pbB, &m5pbB, nil, kT, &e5pbB)
+var sJbAn = f("ClientToken", &iD5x2, nil, nil, ks, &eJbAn)
+var ssfKk = f("OrganizationId", &iLsDb, nil, nil, ks, &esfKk)
+var sdbtG = f("DomainName", &ivlIr, nil, nil, ks, &edbtG)
+var sr08U = f("EwsProvider", &isbNl, &msbNl, nil, kT, &er08U)
+var sfzgE = f("LambdaProvider", &idYu3, &mdYu3, nil, kT, &efzgE)
+var sMlOR = s(&iMlOR, nil, nil, kT, &eMlOR)
+var srbql = s(&irbql, &mrbql, nil, kT, &erbql)
+var sSbMf = f("OrganizationId", &iLsDb, nil, nil, ks, &eSbMf)
+var sNYsr = f("Name", &iqcZb, nil, nil, ks, &eNYsr)
+var s0BGn = f("HiddenFromGlobalAddressList", &iQ92R, nil, nil, kz, &e0BGn)
+var sAymr = s(&iAymr, &mAymr, nil, kT, &eAymr)
+var sXrYZ = f("GroupId", &iogvb, nil, nil, ks, &eXrYZ)
+var sqh9f = s(&iqh9f, &mqh9f, nil, kT, &eqh9f)
+var spxLx = f("Name", &iI5gS, nil, nil, ks, &epxLx)
+var sYbUB = f("InstanceArn", &ijuBD, nil, nil, ks, &eYbUB)
+var srQAZ = f("ClientToken", &iD5x2, nil, nil, ks, &erQAZ)
+var sdcqr = s(&idcqr, &mdcqr, nil, kT, &edcqr)
+var sDEaq = f("ApplicationArn", &iICym, nil, nil, ks, &eDEaq)
+var sU9C1 = s(&iU9C1, &mU9C1, nil, kT, &eU9C1)
+var sXsKn = f("ClientToken", &iD5x2, nil, nil, ks, &eXsKn)
+var saAM0 = f("OrganizationId", &iLsDb, nil, nil, ks, &eaAM0)
+var sAKQn = f("Name", &iG40R, nil, nil, ks, &eAKQn)
+var sbL0H = f("Type", &ijM6J, &mjM6J, nil, ke, &ebL0H)
+var sx3oK = f("Description", &iw70I, nil, nil, ks, &ex3oK)
+var s1Vf9 = f("Rules", &i8DXd, &m8DXd, nil, kL, &e1Vf9)
+var s0cdM = s(&i0cdM, &m0cdM, nil, kT, &e0cdM)
+var s6iSA = f("ImpersonationRoleId", &iXK23, nil, nil, ks, &e6iSA)
+var s25PU = s(&i25PU, &m25PU, nil, kT, &e25PU)
+var sh1qw = f("OrganizationId", &iLsDb, nil, nil, ks, &eh1qw)
+var s7g11 = f("ClientToken", &iD5x2, nil, nil, ks, &e7g11)
+var s4cTd = f("Name", &iqvjD, nil, nil, ks, &e4cTd)
+var sKi1U = f("Description", &iswif, nil, nil, ks, &eKi1U)
+var swk6D = f("Effect", &iJjQB, &mJjQB, nil, ke, &ewk6D)
+var s0MNq = f("DeviceTypes", &ieA9u, &meA9u, nil, kL, &e0MNq)
+var sqd2g = f("NotDeviceTypes", &ieA9u, &meA9u, nil, kL, &eqd2g)
+var sTzHU = f("DeviceModels", &idiDq, &mdiDq, nil, kL, &eTzHU)
+var sRoIz = f("NotDeviceModels", &idiDq, &mdiDq, nil, kL, &eRoIz)
+var sv3f0 = f("DeviceOperatingSystems", &iJKzC, &mJKzC, nil, kL, &ev3f0)
+var sXvXv = f("NotDeviceOperatingSystems", &iJKzC, &mJKzC, nil, kL, &eXvXv)
+var sn2LC = f("DeviceUserAgents", &iofq7, &mofq7, nil, kL, &en2LC)
+var suiTd = f("NotDeviceUserAgents", &iofq7, &mofq7, nil, kL, &euiTd)
+var s0oxR = s(&i0oxR, &m0oxR, nil, kT, &e0oxR)
+var sm7W6 = f("MobileDeviceAccessRuleId", &ixOPS, nil, nil, ks, &em7W6)
+var sUiQj = s(&iUiQj, &mUiQj, nil, kT, &eUiQj)
+var sPYpx = f("DirectoryId", &iPvzt, nil, nil, ks, &ePYpx)
+var sJmF8 = f("Alias", &ixRdC, nil, nil, ks, &eJmF8)
+var sRpYW = f("ClientToken", &iD5x2, nil, nil, ks, &eRpYW)
+var sRH5z = f("Domains", &i4g3H, &m4g3H, nil, kL, &eRH5z)
+var sn6gL = f("KmsKeyArn", &iNyb9, nil, nil, ks, &en6gL)
+var sybWi = f("EnableInteroperability", &iQ92R, nil, nil, kz, &eybWi)
+var sLMmA = s(&iLMmA, &mLMmA, nil, kT, &eLMmA)
+var szslQ = f("OrganizationId", &iLsDb, nil, nil, ks, &ezslQ)
+var szVgy = s(&izVgy, &mzVgy, nil, kT, &ezVgy)
+var sj8Dv = f("OrganizationId", &iLsDb, nil, nil, ks, &ej8Dv)
+var sow1D = f("Name", &iSKtp, nil, nil, ks, &eow1D)
+var sNg0T = f("Type", &i7i0o, &m7i0o, nil, ke, &eNg0T)
+var ssy1y = f("Description", &itFqn, nil, &t2, ks, &esy1y)
+var s8zqi = f("HiddenFromGlobalAddressList", &iQ92R, nil, nil, kz, &e8zqi)
+var sMAP8 = s(&iMAP8, &mMAP8, nil, kT, &eMAP8)
+var saI81 = f("ResourceId", &ieUog, nil, nil, ks, &eaI81)
+var s76RU = s(&i76RU, &m76RU, nil, kT, &e76RU)
+var sGeaD = f("OrganizationId", &iLsDb, nil, nil, ks, &eGeaD)
+var sDvBV = f("Name", &ic8tB, nil, nil, ks, &eDvBV)
+var sg5Kj = f("DisplayName", &i3ZuU, nil, &t2, ks, &eg5Kj)
+var sS1WW = f("Password", &ik0cx, nil, &t2, ks, &eS1WW)
+var sWibF = f("Role", &imMrN, &mmMrN, nil, ke, &eWibF)
+var sD5X6 = f("FirstName", &i3ZuU, nil, &t2, ks, &eD5X6)
+var sj4dV = f("LastName", &i3ZuU, nil, &t2, ks, &ej4dV)
+var s0oJo = f("HiddenFromGlobalAddressList", &iQ92R, nil, nil, kz, &e0oJo)
+var sA51H = f("IdentityProviderUserId", &ix7QR, nil, nil, ks, &eA51H)
+var sxypG = s(&ixypG, &mxypG, nil, kT, &exypG)
+var s36it = f("UserId", &iogvb, nil, nil, ks, &e36it)
+var svOdI = s(&ivOdI, &mvOdI, nil, kT, &evOdI)
+var sCEPZ = f("OrganizationId", &iLsDb, nil, nil, ks, &eCEPZ)
+var s17kV = f("Name", &ihUFY, nil, nil, ks, &e17kV)
+var so9Te = s(&io9Te, nil, nil, kT, &eo9Te)
+var sfJne = s(&ifJne, &mfJne, nil, kT, &efJne)
+var sIJ1i = f("OrganizationId", &iLsDb, nil, nil, ks, &eIJ1i)
+var scIUw = f("EntityId", &iogvb, nil, nil, ks, &ecIUw)
+var sSXFy = f("Alias", &ijfig, nil, nil, ks, &eSXFy)
+var sTWMt = s(&iTWMt, nil, nil, kT, &eTWMt)
+var s6KgO = s(&i6KgO, &m6KgO, nil, kT, &e6KgO)
+var sw45F = f("OrganizationId", &iLsDb, nil, nil, ks, &ew45F)
+var seCwy = f("DomainName", &ivlIr, nil, nil, ks, &eeCwy)
+var sWKAf = s(&iWKAf, nil, nil, kT, &eWKAf)
+var s5Qtz = s(&i5Qtz, &m5Qtz, nil, kT, &e5Qtz)
+var szIuR = f("OrganizationId", &iLsDb, nil, nil, ks, &ezIuR)
+var sRSv7 = s(&iRSv7, nil, nil, kT, &eRSv7)
+var s2WgV = s(&i2WgV, &m2WgV, nil, kT, &e2WgV)
+var s2qs4 = f("OrganizationId", &iLsDb, nil, nil, ks, &e2qs4)
+var sNgPh = f("GroupId", &iplBA, nil, nil, ks, &eNgPh)
+var szyMM = s(&izyMM, nil, nil, kT, &ezyMM)
+var szLYc = s(&izLYc, &mzLYc, nil, kT, &ezLYc)
+var s1zeo = f("ApplicationArn", &iICym, nil, nil, ks, &e1zeo)
+var sL7SC = s(&iL7SC, nil, nil, kT, &eL7SC)
+var szNVS = s(&izNVS, &mzNVS, nil, kT, &ezNVS)
+var sf7ny = f("OrganizationId", &iLsDb, nil, nil, ks, &ef7ny)
+var sxhp7 = s(&ixhp7, nil, nil, kT, &exhp7)
+var sAfce = s(&iAfce, &mAfce, nil, kT, &eAfce)
+var sPCLA = f("OrganizationId", &iLsDb, nil, nil, ks, &ePCLA)
+var sEaKh = f("ImpersonationRoleId", &iXK23, nil, nil, ks, &eEaKh)
+var sYm0N = s(&iYm0N, nil, nil, kT, &eYm0N)
+var sG1Zs = s(&iG1Zs, &mG1Zs, nil, kT, &eG1Zs)
+var sIfvB = f("OrganizationId", &iLsDb, nil, nil, ks, &eIfvB)
+var sGlL3 = f("EntityId", &iplBA, nil, nil, ks, &eGlL3)
+var sTZdp = f("GranteeId", &iplBA, nil, nil, ks, &eTZdp)
+var s44yZ = s(&i44yZ, nil, nil, kT, &e44yZ)
+var s0XAY = s(&i0XAY, &m0XAY, nil, kT, &e0XAY)
+var smsHP = f("OrganizationId", &iLsDb, nil, nil, ks, &emsHP)
+var sf1sO = f("UserId", &iplBA, nil, nil, ks, &ef1sO)
+var sBkMb = f("DeviceId", &izueZ, nil, nil, ks, &eBkMb)
+var smQqp = s(&imQqp, nil, nil, kT, &emQqp)
+var siHJh = s(&iiHJh, &miHJh, nil, kT, &eiHJh)
+var smYyi = f("OrganizationId", &iLsDb, nil, nil, ks, &emYyi)
+var s2m0E = f("MobileDeviceAccessRuleId", &ixOPS, nil, nil, ks, &e2m0E)
+var sF0R0 = s(&iF0R0, nil, nil, kT, &eF0R0)
+var slFHH = s(&ilFHH, &mlFHH, nil, kT, &elFHH)
+var sLTRo = f("ClientToken", &iD5x2, nil, nil, ks, &eLTRo)
+var sEDbg = f("OrganizationId", &iLsDb, nil, nil, ks, &eEDbg)
+var sx5kF = f("DeleteDirectory", &iQ92R, nil, nil, kz, &ex5kF)
+var sgBw9 = f("ForceDelete", &iQ92R, nil, nil, kz, &egBw9)
+var sxjQY = f("DeleteIdentityCenterApplication", &iQ92R, nil, nil, kz, &exjQY)
+var shNWh = s(&ihNWh, &mhNWh, nil, kT, &ehNWh)
+var s4bkf = f("OrganizationId", &iLsDb, nil, nil, ks, &e4bkf)
+var s4KY9 = f("State", &iLdlk, nil, nil, ks, &e4KY9)
+var sNHWe = s(&iNHWe, &mNHWe, nil, kT, &eNHWe)
+var skdfT = f("OrganizationId", &iLsDb, nil, nil, ks, &ekdfT)
+var sQ2V8 = f("PersonalAccessTokenId", &i8ren, nil, nil, ks, &eQ2V8)
+var svA0N = s(&ivA0N, nil, nil, kT, &evA0N)
+var sVLe6 = s(&iVLe6, &mVLe6, nil, kT, &eVLe6)
+var svoMv = f("OrganizationId", &iLsDb, nil, nil, ks, &evoMv)
+var s6fwc = f("ResourceId", &iplBA, nil, nil, ks, &e6fwc)
+var s1nbD = s(&i1nbD, nil, nil, kT, &e1nbD)
+var sCtHr = s(&iCtHr, &mCtHr, nil, kT, &eCtHr)
+var soqs3 = f("OrganizationId", &iLsDb, nil, nil, ks, &eoqs3)
+var sQnQ0 = f("Id", &iNje1, nil, nil, ks, &eQnQ0)
+var swiBW = s(&iwiBW, nil, nil, kT, &ewiBW)
+var sVr6d = s(&iVr6d, &mVr6d, nil, kT, &eVr6d)
+var sBH26 = f("OrganizationId", &iLsDb, nil, nil, ks, &eBH26)
+var soYvL = f("UserId", &iplBA, nil, nil, ks, &eoYvL)
+var sA8bG = s(&iA8bG, nil, nil, kT, &eA8bG)
+var sQKRE = s(&iQKRE, &mQKRE, nil, kT, &eQKRE)
+var sXuij = f("OrganizationId", &iLsDb, nil, nil, ks, &eXuij)
+var sIr0V = f("EntityId", &iplBA, nil, nil, ks, &eIr0V)
+var sjzLF = s(&ijzLF, nil, nil, kT, &ejzLF)
+var sQuuP = s(&iQuuP, &mQuuP, nil, kT, &eQuuP)
+var s8EnP = f("OrganizationId", &iLsDb, nil, nil, ks, &e8EnP)
+var sJjJM = f("DomainName", &iBm8t, nil, nil, ks, &eJjJM)
+var ssHnc = s(&isHnc, nil, nil, kT, &esHnc)
+var sinKm = s(&iinKm, &minKm, nil, kT, &einKm)
+var sDGKE = f("OrganizationId", &iLsDb, nil, nil, ks, &eDGKE)
+var sk8Ty = s(&ik8Ty, &mk8Ty, nil, kT, &ek8Ty)
+var svUI5 = f("RoleArn", &iRsV6, nil, nil, ks, &evUI5)
+var s1rIg = f("LogGroupArn", &i99Z9, nil, nil, ks, &e1rIg)
+var sEIer = s(&iEIer, &mEIer, nil, kT, &eEIer)
+var sdxLv = f("OrganizationId", &iLsDb, nil, nil, ks, &edxLv)
+var skD8p = f("Email", &ijfig, nil, nil, ks, &ekD8p)
+var sXzJ3 = s(&iXzJ3, &mXzJ3, nil, kT, &eXzJ3)
+var sF4AK = f("EntityId", &iogvb, nil, nil, ks, &eF4AK)
+var sdoE9 = f("Name", &iLdlk, nil, nil, ks, &edoE9)
+var sA3Qu = f("Type", &iKOhj, &mKOhj, nil, ke, &eA3Qu)
+var sHQ9N = s(&iHQ9N, &mHQ9N, nil, kT, &eHQ9N)
+var sKWLb = f("OrganizationId", &iLsDb, nil, nil, ks, &eKWLb)
+var s9Aq6 = f("GroupId", &iplBA, nil, nil, ks, &e9Aq6)
+var sHZQW = s(&iHZQW, &mHZQW, nil, kT, &eHZQW)
+var sDxpE = f("GroupId", &iogvb, nil, nil, ks, &eDxpE)
+var sYJA6 = f("Name", &iqcZb, nil, nil, ks, &eYJA6)
+var sOv2V = f("Email", &ijfig, nil, nil, ks, &eOv2V)
+var sUnVd = f("State", &ihyL7, &mhyL7, nil, ke, &eUnVd)
+var sLb0j = f("EnabledDate", &inIVj, nil, nil, kt, &eLb0j)
+var sV1AZ = f("DisabledDate", &inIVj, nil, nil, kt, &eV1AZ)
+var sRkWb = f("HiddenFromGlobalAddressList", &iQ92R, nil, nil, kz, &eRkWb)
+var s3yMi = s(&i3yMi, &m3yMi, nil, kT, &e3yMi)
+var sK9T1 = f("OrganizationId", &iLsDb, nil, nil, ks, &eK9T1)
+var sdi6b = s(&idi6b, &mdi6b, nil, kT, &edi6b)
+var s8NCh = f("AuthenticationMode", &ihUJR, &mhUJR, nil, ke, &e8NCh)
+var sxF6y = f("IdentityCenterConfiguration", &iHks5, &mHks5, nil, kT, &exF6y)
+var sYPmy = f("PersonalAccessTokenConfiguration", &iepjj, &mepjj, nil, kT, &eYPmy)
+var s8gVW = s(&i8gVW, &m8gVW, nil, kT, &e8gVW)
+var sTeS1 = f("OrganizationId", &iLsDb, nil, nil, ks, &eTeS1)
+var sEY9R = s(&iEY9R, &mEY9R, nil, kT, &eEY9R)
+var sJwWB = f("Enforced", &iQ92R, nil, nil, kz, &eJwWB)
+var sN5JV = s(&iN5JV, &mN5JV, nil, kT, &eN5JV)
+var spBY5 = f("JobId", &inuip, nil, nil, ks, &epBY5)
+var svPxH = f("OrganizationId", &iLsDb, nil, nil, ks, &evPxH)
+var slvFz = s(&ilvFz, &mlvFz, nil, kT, &elvFz)
+var s1rZq = f("EntityId", &iogvb, nil, nil, ks, &e1rZq)
+var si1Tx = f("Description", &iaKgY, nil, nil, ks, &ei1Tx)
+var s75rp = f("RoleArn", &iRsV6, nil, nil, ks, &e75rp)
+var smkIK = f("KmsKeyArn", &iNyb9, nil, nil, ks, &emkIK)
+var sc4Dk = f("S3BucketName", &ioY9E, nil, nil, ks, &ec4Dk)
+var sxTkN = f("S3Prefix", &iTKO7, nil, nil, ks, &exTkN)
+var syWnz = f("S3Path", &iTKO7, nil, nil, ks, &eyWnz)
+var s4Z8X = f("EstimatedProgress", &iPEzu, nil, nil, ki, &e4Z8X)
+var sTfVp = f("State", &iTAG9, &mTAG9, nil, ke, &eTfVp)
+var slYli = f("ErrorInfo", &i6ZCa, nil, nil, ks, &elYli)
+var sFJbj = f("StartTime", &inIVj, nil, nil, kt, &eFJbj)
+var sd0Xa = f("EndTime", &inIVj, nil, nil, kt, &ed0Xa)
+var sotxi = s(&iotxi, &motxi, nil, kT, &eotxi)
+var sHoij = f("OrganizationId", &iLsDb, nil, nil, ks, &eHoij)
+var shZI7 = s(&ihZI7, &mhZI7, nil, kT, &ehZI7)
+var s4drM = f("OrganizationId", &iLsDb, nil, nil, ks, &e4drM)
+var s7HWW = f("Alias", &ixRdC, nil, nil, ks, &e7HWW)
+var sBkwM = f("State", &iLdlk, nil, nil, ks, &eBkwM)
+var skFq2 = f("DirectoryId", &iLdlk, nil, nil, ks, &ekFq2)
+var sPbj8 = f("DirectoryType", &iLdlk, nil, nil, ks, &ePbj8)
+var shiL5 = f("DefaultMailDomain", &iLdlk, nil, nil, ks, &ehiL5)
+var s1aBs = f("CompletedDate", &inIVj, nil, nil, kt, &e1aBs)
+var sRFFb = f("ErrorMessage", &iLdlk, nil, nil, ks, &eRFFb)
+var sOPBo = f("ARN", &i5dau, nil, nil, ks, &eOPBo)
+var sJzS6 = f("MigrationAdmin", &iogvb, nil, nil, ks, &eJzS6)
+var s25QF = f("InteroperabilityEnabled", &iQ92R, nil, nil, kz, &e25QF)
+var sA4lB = s(&iA4lB, &mA4lB, nil, kT, &eA4lB)
+var seZpr = f("OrganizationId", &iLsDb, nil, nil, ks, &eeZpr)
+var sRLFq = f("ResourceId", &iplBA, nil, nil, ks, &eRLFq)
+var szOcq = s(&izOcq, &mzOcq, nil, kT, &ezOcq)
+var sdzbQ = f("ResourceId", &ieUog, nil, nil, ks, &edzbQ)
+var swuka = f("Email", &ijfig, nil, nil, ks, &ewuka)
+var sUuSX = f("Name", &iSKtp, nil, nil, ks, &eUuSX)
+var sS7dJ = f("Type", &i7i0o, &m7i0o, nil, ke, &eS7dJ)
+var sPd5q = f("BookingOptions", &ikpcY, &mkpcY, nil, kT, &ePd5q)
+var sOWMR = f("State", &ihyL7, &mhyL7, nil, ke, &eOWMR)
+var sjx0w = f("EnabledDate", &inIVj, nil, nil, kt, &ejx0w)
+var srvG4 = f("DisabledDate", &inIVj, nil, nil, kt, &ervG4)
+var szXvn = f("Description", &itFqn, nil, &t2, ks, &ezXvn)
+var ssmST = f("HiddenFromGlobalAddressList", &iQ92R, nil, nil, kz, &esmST)
+var sfXMS = s(&ifXMS, &mfXMS, nil, kT, &efXMS)
+var sSHbv = f("OrganizationId", &iLsDb, nil, nil, ks, &eSHbv)
+var sLsv5 = f("UserId", &iplBA, nil, nil, ks, &eLsv5)
+var sSh2r = s(&iSh2r, &mSh2r, nil, kT, &eSh2r)
+var sHFH8 = f("UserId", &iogvb, nil, nil, ks, &eHFH8)
+var sbqWG = f("Name", &ic8tB, nil, nil, ks, &ebqWG)
+var sxx1m = f("Email", &ijfig, nil, nil, ks, &exx1m)
+var sZ75d = f("DisplayName", &i3ZuU, nil, &t2, ks, &eZ75d)
+var sjcVP = f("State", &ihyL7, &mhyL7, nil, ke, &ejcVP)
+var sCwhN = f("UserRole", &imMrN, &mmMrN, nil, ke, &eCwhN)
+var s2kpk = f("EnabledDate", &inIVj, nil, nil, kt, &e2kpk)
+var sgaGA = f("DisabledDate", &inIVj, nil, nil, kt, &egaGA)
+var sH0iI = f("MailboxProvisionedDate", &inIVj, nil, nil, kt, &eH0iI)
+var sxUII = f("MailboxDeprovisionedDate", &inIVj, nil, nil, kt, &exUII)
+var sIkrg = f("FirstName", &i3ZuU, nil, &t2, ks, &eIkrg)
+var s77x6 = f("LastName", &i3ZuU, nil, &t2, ks, &e77x6)
+var senc7 = f("HiddenFromGlobalAddressList", &iQ92R, nil, nil, kz, &eenc7)
+var stTlF = f("Initials", &i3ZuU, nil, &t2, ks, &etTlF)
+var s7EJ0 = f("Telephone", &i3ZuU, nil, &t2, ks, &e7EJ0)
+var sDbhN = f("Street", &i3ZuU, nil, &t2, ks, &eDbhN)
+var sYCF1 = f("JobTitle", &i3ZuU, nil, &t2, ks, &eYCF1)
+var skchA = f("City", &i3ZuU, nil, &t2, ks, &ekchA)
+var sYp1x = f("Company", &i3ZuU, nil, &t2, ks, &eYp1x)
+var sbu4F = f("ZipCode", &i3ZuU, nil, &t2, ks, &ebu4F)
+var s6SXo = f("Department", &i3ZuU, nil, &t2, ks, &e6SXo)
+var sB9Va = f("Country", &i3ZuU, nil, &t2, ks, &eB9Va)
+var sBk0o = f("Office", &i3ZuU, nil, &t2, ks, &eBk0o)
+var scCC7 = f("IdentityProviderUserId", &ix7QR, nil, nil, ks, &ecCC7)
+var sxmqC = f("IdentityProviderIdentityStoreId", &i3CrZ, nil, nil, ks, &exmqC)
+var sSjc4 = s(&iSjc4, &mSjc4, nil, kT, &eSjc4)
+var sDI5f = f("OrganizationId", &iLsDb, nil, nil, ks, &eDI5f)
+var ssavd = f("ResourceId", &iplBA, nil, nil, ks, &esavd)
+var sI6G9 = f("EntityId", &iplBA, nil, nil, ks, &eI6G9)
+var sYPRc = s(&iYPRc, nil, nil, kT, &eYPRc)
+var s8P8T = s(&i8P8T, &m8P8T, nil, kT, &e8P8T)
+var s8sby = f("OrganizationId", &iLsDb, nil, nil, ks, &e8sby)
+var s5jqE = f("GroupId", &iplBA, nil, nil, ks, &e5jqE)
+var sO7yX = f("MemberId", &iplBA, nil, nil, ks, &eO7yX)
+var sSh5e = s(&iSh5e, nil, nil, kT, &eSh5e)
+var spvQ8 = s(&ipvQ8, &mpvQ8, nil, kT, &epvQ8)
+var sDCJ5 = f("OrganizationId", &iLsDb, nil, nil, ks, &eDCJ5)
+var sI1H0 = f("IpAddress", &io9yo, nil, nil, ks, &eI1H0)
+var sCeir = f("Action", &iwiwS, nil, nil, ks, &eCeir)
+var sUwWe = f("UserId", &iogvb, nil, nil, ks, &eUwWe)
+var s747Z = f("ImpersonationRoleId", &iXK23, nil, nil, ks, &e747Z)
+var s8Llj = s(&i8Llj, &m8Llj, nil, kT, &e8Llj)
+var sfZoL = f("Effect", &iuTBL, &muTBL, nil, ke, &efZoL)
+var sUbCh = f("MatchedRules", &i2dMk, &m2dMk, nil, kL, &eUbCh)
+var sT33P = s(&iT33P, &mT33P, nil, kT, &eT33P)
+var sSBLJ = f("OrganizationId", &iLsDb, nil, nil, ks, &eSBLJ)
+var shIKY = s(&ihIKY, &mhIKY, nil, kT, &ehIKY)
+var sgmXW = f("Id", &iNje1, nil, nil, ks, &egmXW)
+var shnwt = f("Name", &iNje1, nil, nil, ks, &ehnwt)
+var sowiF = f("Description", &iLdlk, nil, nil, ks, &eowiF)
+var si5yt = f("FolderConfigurations", &i05oo, &m05oo, nil, kL, &ei5yt)
+var s6xa0 = s(&i6xa0, &m6xa0, nil, kT, &e6xa0)
+var sqPco = f("OrganizationId", &iLsDb, nil, nil, ks, &eqPco)
+var sRTNr = f("ImpersonationRoleId", &iXK23, nil, nil, ks, &eRTNr)
+var sAcWk = f("TargetUser", &iplBA, nil, nil, ks, &eAcWk)
+var sMXro = s(&iMXro, &mMXro, nil, kT, &eMXro)
+var srGPG = f("Type", &ijM6J, &mjM6J, nil, ke, &erGPG)
+var sCGWv = f("Effect", &iKzWh, &mKzWh, nil, ke, &eCGWv)
+var sTVw2 = f("MatchedRules", &i1FSJ, &m1FSJ, nil, kL, &eTVw2)
+var sK8s4 = s(&iK8s4, &mK8s4, nil, kT, &eK8s4)
+var sDeuq = f("OrganizationId", &iLsDb, nil, nil, ks, &eDeuq)
+var sTdNR = f("ImpersonationRoleId", &iXK23, nil, nil, ks, &eTdNR)
+var sA5My = s(&iA5My, &mA5My, nil, kT, &eA5My)
+var sjv5Y = f("ImpersonationRoleId", &iXK23, nil, nil, ks, &ejv5Y)
+var sZ5Wv = f("Name", &iG40R, nil, nil, ks, &eZ5Wv)
+var sLNQH = f("Type", &ijM6J, &mjM6J, nil, ke, &eLNQH)
+var sPeF2 = f("Description", &iw70I, nil, nil, ks, &ePeF2)
+var sTFsH = f("Rules", &i8DXd, &m8DXd, nil, kL, &eTFsH)
+var sF88O = f("DateCreated", &inIVj, nil, nil, kt, &eF88O)
+var sMyeW = f("DateModified", &inIVj, nil, nil, kt, &eMyeW)
+var sBOuC = s(&iBOuC, &mBOuC, nil, kT, &eBOuC)
+var sRY6l = f("OrganizationId", &iLsDb, nil, nil, ks, &eRY6l)
+var sPuwE = f("UserId", &iplBA, nil, nil, ks, &ePuwE)
+var sY1GF = s(&iY1GF, &mY1GF, nil, kT, &eY1GF)
+var sgZDG = f("MailboxQuota", &imRrw, nil, nil, ki, &egZDG)
+var sodav = f("MailboxSize", &iBQyd, nil, nil, kx, &eodav)
+var sw2PY = s(&iw2PY, &mw2PY, nil, kT, &ew2PY)
+var seaXD = f("OrganizationId", &iLsDb, nil, nil, ks, &eeaXD)
+var sXxPy = f("DomainName", &iBm8t, nil, nil, ks, &eXxPy)
+var scy3X = s(&icy3X, &mcy3X, nil, kT, &ecy3X)
+var skvXj = f("Records", &i28EP, &m28EP, nil, kL, &ekvXj)
+var sf5T3 = f("IsTestDomain", &iQ92R, nil, nil, kz, &ef5T3)
+var sush1 = f("IsDefault", &iQ92R, nil, nil, kz, &eush1)
+var s8SCO = f("OwnershipVerificationStatus", &ieZtO, &meZtO, nil, ke, &e8SCO)
+var srEHQ = f("DkimVerificationStatus", &ieZtO, &meZtO, nil, ke, &erEHQ)
+var scm6N = s(&icm6N, &mcm6N, nil, kT, &ecm6N)
+var sql5O = f("OrganizationId", &iLsDb, nil, nil, ks, &eql5O)
+var s8f71 = f("DeviceType", &iXXs2, nil, nil, ks, &e8f71)
+var sk7J9 = f("DeviceModel", &iPmwz, nil, nil, ks, &ek7J9)
+var s83jr = f("DeviceOperatingSystem", &iCKEe, nil, nil, ks, &e83jr)
+var svR21 = f("DeviceUserAgent", &igXiG, nil, nil, ks, &evR21)
+var sTPKm = s(&iTPKm, &mTPKm, nil, kT, &eTPKm)
+var sVs07 = f("Effect", &iJjQB, &mJjQB, nil, ke, &eVs07)
+var sNcqV = f("MatchedRules", &i1mhn, &m1mhn, nil, kL, &eNcqV)
+var sVpkZ = s(&iVpkZ, &mVpkZ, nil, kT, &eVpkZ)
+var sLgRD = f("OrganizationId", &iLsDb, nil, nil, ks, &eLgRD)
+var sstNX = f("UserId", &iplBA, nil, nil, ks, &estNX)
+var sfCox = f("DeviceId", &izueZ, nil, nil, ks, &efCox)
+var sEQjV = s(&iEQjV, &mEQjV, nil, kT, &eEQjV)
+var sdnjL = f("UserId", &iogvb, nil, nil, ks, &ednjL)
+var sSwbw = f("DeviceId", &izueZ, nil, nil, ks, &eSwbw)
+var sZE4Z = f("Effect", &iJjQB, &mJjQB, nil, ke, &eZE4Z)
+var sP5qt = f("Description", &iswif, nil, nil, ks, &eP5qt)
+var s5xbd = f("DateCreated", &inIVj, nil, nil, kt, &e5xbd)
+var soRdg = f("DateModified", &inIVj, nil, nil, kt, &eoRdg)
+var sY35Z = s(&iY35Z, &mY35Z, nil, kT, &eY35Z)
+var sW4vR = f("OrganizationId", &iLsDb, nil, nil, ks, &eW4vR)
+var sUrx8 = f("PersonalAccessTokenId", &i8ren, nil, nil, ks, &eUrx8)
+var sVsmm = s(&iVsmm, &mVsmm, nil, kT, &eVsmm)
+var ssuw3 = f("PersonalAccessTokenId", &i8ren, nil, nil, ks, &esuw3)
+var s5xtY = f("UserId", &iogvb, nil, nil, ks, &e5xtY)
+var sOty1 = f("Name", &iByzb, nil, nil, ks, &eOty1)
+var sxzwm = f("DateCreated", &inIVj, nil, nil, kt, &exzwm)
+var snPkm = f("DateLastUsed", &inIVj, nil, nil, kt, &enPkm)
+var sTZxT = f("ExpiresTime", &inIVj, nil, nil, kt, &eTZxT)
+var swmHg = f("Scopes", &iSL1d, &mSL1d, nil, kL, &ewmHg)
+var svBkL = s(&ivBkL, &mvBkL, nil, kT, &evBkL)
+var sOUTC = f("OrganizationId", &iLsDb, nil, nil, ks, &eOUTC)
+var s1UKC = s(&i1UKC, &m1UKC, nil, kT, &e1UKC)
+var sH8LJ = f("Rules", &idk9c, &mdk9c, nil, kL, &eH8LJ)
+var sCC8E = s(&iCC8E, &mCC8E, nil, kT, &eCC8E)
+var sXClS = f("OrganizationId", &iLsDb, nil, nil, ks, &eXClS)
+var sbjEl = f("EntityId", &iogvb, nil, nil, ks, &ebjEl)
+var sJ0if = f("NextToken", &iEW8R, nil, nil, ks, &eJ0if)
+var sXnqL = f("MaxResults", &iXYwW, nil, nil, ki, &eXnqL)
+var sPOHz = s(&iPOHz, &mPOHz, nil, kT, &ePOHz)
+var sElri = f("Aliases", &ik2R3, &mk2R3, nil, kL, &eElri)
+var sJTaj = f("NextToken", &iEW8R, nil, nil, ks, &eJTaj)
+var sjhuD = s(&ijhuD, &mjhuD, nil, kT, &ejhuD)
+var sLajd = f("OrganizationId", &iLsDb, nil, nil, ks, &eLajd)
+var s0L8M = f("MaxResults", &iXYwW, nil, nil, ki, &e0L8M)
+var slhUg = f("NextToken", &iEW8R, nil, nil, ks, &elhUg)
+var s2jvb = s(&i2jvb, &m2jvb, nil, kT, &e2jvb)
+var s3xD0 = f("AvailabilityConfigurations", &i7Fz6, &m7Fz6, nil, kL, &e3xD0)
+var s0qBy = f("NextToken", &iEW8R, nil, nil, ks, &e0qBy)
+var swiXI = s(&iwiXI, &mwiXI, nil, kT, &ewiXI)
+var sHzcL = f("OrganizationId", &iLsDb, nil, nil, ks, &eHzcL)
+var s75Z3 = f("GroupId", &iplBA, nil, nil, ks, &e75Z3)
+var svPxN = f("NextToken", &iEW8R, nil, nil, ks, &evPxN)
+var saxkg = f("MaxResults", &iXYwW, nil, nil, ki, &eaxkg)
+var sXXF1 = s(&iXXF1, &mXXF1, nil, kT, &eXXF1)
+var s6giH = f("Members", &ikozA, &mkozA, nil, kL, &e6giH)
+var s3Psx = f("NextToken", &iEW8R, nil, nil, ks, &e3Psx)
+var s6c6p = s(&i6c6p, &m6c6p, nil, kT, &e6c6p)
+var sskwu = f("OrganizationId", &iLsDb, nil, nil, ks, &eskwu)
+var sKe2x = f("EntityId", &iplBA, nil, nil, ks, &eKe2x)
+var sQ9og = f("Filters", &ilVUc, &mlVUc, nil, kT, &eQ9og)
+var sYo8t = f("NextToken", &iEW8R, nil, nil, ks, &eYo8t)
+var ss0cP = f("MaxResults", &iXYwW, nil, nil, ki, &es0cP)
+var sizRv = s(&iizRv, &mizRv, nil, kT, &eizRv)
+var sOrEb = f("Groups", &iWMe5, &mWMe5, nil, kL, &eOrEb)
+var sLpqo = f("NextToken", &iEW8R, nil, nil, ks, &eLpqo)
+var slRfA = s(&ilRfA, &mlRfA, nil, kT, &elRfA)
+var sVPXC = f("OrganizationId", &iLsDb, nil, nil, ks, &eVPXC)
+var s7lZ6 = f("NextToken", &iEW8R, nil, nil, ks, &e7lZ6)
+var sOPuV = f("MaxResults", &iXYwW, nil, nil, ki, &eOPuV)
+var sqPpa = f("Filters", &iCa6B, &mCa6B, nil, kT, &eqPpa)
+var sER2J = s(&iER2J, &mER2J, nil, kT, &eER2J)
+var stXVM = f("Groups", &iAnFy, &mAnFy, nil, kL, &etXVM)
+var snPxO = f("NextToken", &iEW8R, nil, nil, ks, &enPxO)
+var sV21U = s(&iV21U, &mV21U, nil, kT, &eV21U)
+var sBxrA = f("OrganizationId", &iLsDb, nil, nil, ks, &eBxrA)
+var srPzH = f("NextToken", &iEW8R, nil, nil, ks, &erPzH)
+var sTim0 = f("MaxResults", &iXYwW, nil, nil, ki, &eTim0)
+var stxmj = s(&itxmj, &mtxmj, nil, kT, &etxmj)
+var sGm6d = f("Roles", &iJjWA, &mJjWA, nil, kL, &eGm6d)
+var s3H6X = f("NextToken", &iEW8R, nil, nil, ks, &e3H6X)
+var sLJmg = s(&iLJmg, &mLJmg, nil, kT, &eLJmg)
+var s1ISx = f("OrganizationId", &iLsDb, nil, nil, ks, &e1ISx)
+var snNPI = f("NextToken", &iEW8R, nil, nil, ks, &enNPI)
+var spUaf = f("MaxResults", &iXYwW, nil, nil, ki, &epUaf)
+var sOiSN = s(&iOiSN, &mOiSN, nil, kT, &eOiSN)
+var sZZbs = f("Jobs", &itxSg, &mtxSg, nil, kL, &eZZbs)
+var sZrXL = f("NextToken", &iEW8R, nil, nil, ks, &eZrXL)
+var scMEs = s(&icMEs, &mcMEs, nil, kT, &ecMEs)
+var sdoZH = f("OrganizationId", &iLsDb, nil, nil, ks, &edoZH)
+var spuUO = f("EntityId", &iplBA, nil, nil, ks, &epuUO)
+var sz3co = f("NextToken", &iEW8R, nil, nil, ks, &ez3co)
+var sQM3C = f("MaxResults", &iXYwW, nil, nil, ki, &eQM3C)
+var saNUz = s(&iaNUz, &maNUz, nil, kT, &eaNUz)
+var smRdG = f("Permissions", &iCLtI, &mCLtI, nil, kL, &emRdG)
+var s1Wti = f("NextToken", &iEW8R, nil, nil, ks, &e1Wti)
+var se7M3 = s(&ie7M3, &me7M3, nil, kT, &ee7M3)
+var sSSHj = f("OrganizationId", &iLsDb, nil, nil, ks, &eSSHj)
+var s51Ki = f("MaxResults", &iXYwW, nil, nil, ki, &e51Ki)
+var srlaL = f("NextToken", &iEW8R, nil, nil, ks, &erlaL)
+var spxui = s(&ipxui, &mpxui, nil, kT, &epxui)
+var skCVq = f("MailDomains", &iftlW, &mftlW, nil, kL, &ekCVq)
+var sSX98 = f("NextToken", &iEW8R, nil, nil, ks, &eSX98)
+var sEBaU = s(&iEBaU, &mEBaU, nil, kT, &eEBaU)
+var sYmvZ = f("OrganizationId", &iLsDb, nil, nil, ks, &eYmvZ)
+var sYkt4 = f("UserId", &iplBA, nil, nil, ks, &eYkt4)
+var svDXS = f("DeviceId", &izueZ, nil, nil, ks, &evDXS)
+var sKAgJ = f("NextToken", &iEW8R, nil, nil, ks, &eKAgJ)
+var stlg6 = f("MaxResults", &iXYwW, nil, nil, ki, &etlg6)
+var stAP7 = s(&itAP7, &mtAP7, nil, kT, &etAP7)
+var syf47 = f("Overrides", &iux9P, &mux9P, nil, kL, &eyf47)
+var s0SAJ = f("NextToken", &iEW8R, nil, nil, ks, &e0SAJ)
+var sjskb = s(&ijskb, &mjskb, nil, kT, &ejskb)
+var sZyHz = f("OrganizationId", &iLsDb, nil, nil, ks, &eZyHz)
+var shnmw = s(&ihnmw, &mhnmw, nil, kT, &ehnmw)
+var sIo0V = f("Rules", &ik2js, &mk2js, nil, kL, &eIo0V)
+var sWp5e = s(&iWp5e, &mWp5e, nil, kT, &eWp5e)
+var smg5U = f("NextToken", &iEW8R, nil, nil, ks, &emg5U)
+var s3Qv1 = f("MaxResults", &iXYwW, nil, nil, ki, &e3Qv1)
+var s7IRE = s(&i7IRE, &m7IRE, nil, kT, &e7IRE)
+var sy7ze = f("OrganizationSummaries", &iVijb, &mVijb, nil, kL, &ey7ze)
+var swsmq = f("NextToken", &iEW8R, nil, nil, ks, &ewsmq)
+var slv7J = s(&ilv7J, &mlv7J, nil, kT, &elv7J)
+var sP5eY = f("OrganizationId", &iLsDb, nil, nil, ks, &eP5eY)
+var swVZO = f("UserId", &iplBA, nil, nil, ks, &ewVZO)
+var sJjhc = f("NextToken", &iEW8R, nil, nil, ks, &eJjhc)
+var saWPx = f("MaxResults", &iXYwW, nil, nil, ki, &eaWPx)
+var sTyMm = s(&iTyMm, &mTyMm, nil, kT, &eTyMm)
+var sYvex = f("NextToken", &iEW8R, nil, nil, ks, &eYvex)
+var skSDL = f("PersonalAccessTokenSummaries", &iVyj9, &mVyj9, nil, kL, &ekSDL)
+var soukf = s(&ioukf, &moukf, nil, kT, &eoukf)
+var s547x = f("OrganizationId", &iLsDb, nil, nil, ks, &e547x)
+var sbM8k = f("ResourceId", &iplBA, nil, nil, ks, &ebM8k)
+var s4sbe = f("NextToken", &iEW8R, nil, nil, ks, &e4sbe)
+var sSYg5 = f("MaxResults", &iXYwW, nil, nil, ki, &eSYg5)
+var szK8p = s(&izK8p, &mzK8p, nil, kT, &ezK8p)
+var sFH6M = f("Delegates", &iQm2h, &mQm2h, nil, kL, &eFH6M)
+var s2F7X = f("NextToken", &iEW8R, nil, nil, ks, &e2F7X)
+var s6LoQ = s(&i6LoQ, &m6LoQ, nil, kT, &e6LoQ)
+var sqJix = f("OrganizationId", &iLsDb, nil, nil, ks, &eqJix)
+var sm2eP = f("NextToken", &iEW8R, nil, nil, ks, &em2eP)
+var sTfKm = f("MaxResults", &iXYwW, nil, nil, ki, &eTfKm)
+var sZuO6 = f("Filters", &i7NDt, &m7NDt, nil, kT, &eZuO6)
+var sAxBx = s(&iAxBx, &mAxBx, nil, kT, &eAxBx)
+var sVsyD = f("Resources", &isDox, &msDox, nil, kL, &eVsyD)
+var sSh6Y = f("NextToken", &iEW8R, nil, nil, ks, &eSh6Y)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i5dau, nil, nil, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sSB9s = s(&iSB9s, &mSB9s, nil, kT, &eSB9s)
+var sPAq3 = f("OrganizationId", &iLsDb, nil, nil, ks, &ePAq3)
+var sajtk = f("NextToken", &iEW8R, nil, nil, ks, &eajtk)
+var sCXLK = f("MaxResults", &iXYwW, nil, nil, ki, &eCXLK)
+var stqoS = f("Filters", &ihkG1, &mhkG1, nil, kT, &etqoS)
+var s8GFG = s(&i8GFG, &m8GFG, nil, kT, &e8GFG)
+var sXsaM = f("Users", &iTjwB, &mTjwB, nil, kL, &eXsaM)
+var sf8JU = f("NextToken", &iEW8R, nil, nil, ks, &ef8JU)
+var sT2Tj = s(&iT2Tj, &mT2Tj, nil, kT, &eT2Tj)
+var sLuyr = f("Name", &ihUFY, nil, nil, ks, &eLuyr)
+var s2fTT = f("Effect", &iuTBL, &muTBL, nil, ke, &e2fTT)
+var scY9d = f("Description", &iuftM, nil, nil, ks, &ecY9d)
+var sTYP7 = f("IpRanges", &iJZbX, &mJZbX, nil, kL, &eTYP7)
+var sRunN = f("NotIpRanges", &iJZbX, &mJZbX, nil, kL, &eRunN)
+var slbbM = f("Actions", &im9Ez, &mm9Ez, nil, kL, &elbbM)
+var szmL1 = f("NotActions", &im9Ez, &mm9Ez, nil, kL, &ezmL1)
+var sZTM8 = f("UserIds", &iVJUs, &mVJUs, nil, kL, &eZTM8)
+var s4V2C = f("NotUserIds", &iVJUs, &mVJUs, nil, kL, &e4V2C)
+var s5gK4 = f("OrganizationId", &iLsDb, nil, nil, ks, &e5gK4)
+var sjAtd = f("ImpersonationRoleIds", &if3YW, &mf3YW, nil, kL, &ejAtd)
+var sdJoe = f("NotImpersonationRoleIds", &if3YW, &mf3YW, nil, kL, &edJoe)
+var sOYgI = s(&iOYgI, nil, nil, kT, &eOYgI)
+var soS87 = s(&ioS87, &moS87, nil, kT, &eoS87)
+var sjHrZ = f("OrganizationId", &iLsDb, nil, nil, ks, &ejHrZ)
+var sK1EO = f("RoleArn", &iRsV6, nil, nil, ks, &eK1EO)
+var sjoln = f("LogGroupArn", &i99Z9, nil, nil, ks, &ejoln)
+var sUa5V = s(&iUa5V, nil, nil, kT, &eUa5V)
+var s9Wop = s(&i9Wop, &m9Wop, nil, kT, &e9Wop)
+var sjDXM = f("OrganizationId", &iLsDb, nil, nil, ks, &ejDXM)
+var szkPE = f("AuthenticationMode", &ihUJR, &mhUJR, nil, ke, &ezkPE)
+var sx6QB = f("IdentityCenterConfiguration", &iHks5, &mHks5, nil, kT, &ex6QB)
+var sdZSQ = f("PersonalAccessTokenConfiguration", &iepjj, &mepjj, nil, kT, &edZSQ)
+var sbFx0 = s(&ibFx0, nil, nil, kT, &ebFx0)
+var sh7IM = s(&ih7IM, &mh7IM, nil, kT, &eh7IM)
+var sTGGx = f("OrganizationId", &iLsDb, nil, nil, ks, &eTGGx)
+var sYWF0 = f("Enforced", &i3f4g, nil, nil, kz, &eYWF0)
+var skUEp = s(&ikUEp, nil, nil, kT, &ekUEp)
+var s1mCK = s(&i1mCK, &m1mCK, nil, kT, &e1mCK)
+var seOZ4 = f("OrganizationId", &iLsDb, nil, nil, ks, &eeOZ4)
+var sVr6c = f("EntityId", &iplBA, nil, nil, ks, &eVr6c)
+var sCRWi = f("GranteeId", &iplBA, nil, nil, ks, &eCRWi)
+var suTqI = f("PermissionValues", &iY8gR, &mY8gR, nil, kL, &euTqI)
+var sgTwT = s(&igTwT, nil, nil, kT, &egTwT)
+var sS7xs = s(&iS7xs, &mS7xs, nil, kT, &eS7xs)
+var syIJE = f("OrganizationId", &iLsDb, nil, nil, ks, &eyIJE)
+var s5Ala = f("UserId", &iplBA, nil, nil, ks, &e5Ala)
+var spyfG = f("DeviceId", &izueZ, nil, nil, ks, &epyfG)
+var s75gO = f("Effect", &iJjQB, &mJjQB, nil, ke, &e75gO)
+var sMEOW = f("Description", &iswif, nil, nil, ks, &eMEOW)
+var sjSQ7 = s(&ijSQ7, nil, nil, kT, &ejSQ7)
+var sxiQJ = s(&ixiQJ, &mxiQJ, nil, kT, &exiQJ)
+var sjKNi = f("OrganizationId", &iLsDb, nil, nil, ks, &ejKNi)
+var sCv2P = f("Id", &iNje1, nil, nil, ks, &eCv2P)
+var swj7r = f("Name", &iNje1, nil, nil, ks, &ewj7r)
+var sxgWg = f("Description", &iRw9t, nil, &t2, ks, &exgWg)
+var s7EKE = f("FolderConfigurations", &i05oo, &m05oo, nil, kL, &e7EKE)
+var sZ3Rg = s(&iZ3Rg, nil, nil, kT, &eZ3Rg)
+var sCmjP = s(&iCmjP, &mCmjP, nil, kT, &eCmjP)
+var sQP8i = f("ClientToken", &iD5x2, nil, nil, ks, &eQP8i)
+var snMzy = f("OrganizationId", &iLsDb, nil, nil, ks, &enMzy)
+var sIHaY = f("DomainName", &iBm8t, nil, nil, ks, &eIHaY)
+var sRw6i = s(&iRw6i, nil, nil, kT, &eRw6i)
+var sR5wC = s(&iR5wC, &mR5wC, nil, kT, &eR5wC)
+var sWfoF = f("OrganizationId", &iLsDb, nil, nil, ks, &eWfoF)
+var sfyA6 = f("EntityId", &iplBA, nil, nil, ks, &efyA6)
+var sHpG9 = f("Email", &ijfig, nil, nil, ks, &eHpG9)
+var srlUI = s(&irlUI, nil, nil, kT, &erlUI)
+var sxcuh = s(&ixcuh, &mxcuh, nil, kT, &excuh)
+var sE4rZ = f("OrganizationId", &iLsDb, nil, nil, ks, &eE4rZ)
+var stjXr = f("UserId", &iogvb, nil, nil, ks, &etjXr)
+var suG04 = f("Password", &ik0cx, nil, &t2, ks, &euG04)
+var sCPq3 = s(&iCPq3, nil, nil, kT, &eCPq3)
+var sEzXK = s(&iEzXK, &mEzXK, nil, kT, &eEzXK)
+var sRR3Q = f("ClientToken", &iD5x2, nil, nil, ks, &eRR3Q)
+var s4viP = f("OrganizationId", &iLsDb, nil, nil, ks, &e4viP)
+var seTcz = f("EntityId", &iplBA, nil, nil, ks, &eeTcz)
+var srHgV = f("Description", &iaKgY, nil, nil, ks, &erHgV)
+var sychl = f("RoleArn", &iRsV6, nil, nil, ks, &eychl)
+var sa4HN = f("KmsKeyArn", &iNyb9, nil, nil, ks, &ea4HN)
+var setnG = f("S3BucketName", &ioY9E, nil, nil, ks, &eetnG)
+var swnSM = f("S3Prefix", &iTKO7, nil, nil, ks, &ewnSM)
+var sybLh = s(&iybLh, &mybLh, nil, kT, &eybLh)
+var srqEx = f("JobId", &inuip, nil, nil, ks, &erqEx)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i5dau, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sInhh = s(&iInhh, &mInhh, nil, kT, &eInhh)
+var sv0Q0 = f("OrganizationId", &iLsDb, nil, nil, ks, &ev0Q0)
+var snvLk = f("DomainName", &ivlIr, nil, nil, ks, &envLk)
+var sj8IR = f("EwsProvider", &isbNl, &msbNl, nil, kT, &ej8IR)
+var s4inR = f("LambdaProvider", &idYu3, &mdYu3, nil, kT, &e4inR)
+var sLi3a = s(&iLi3a, &mLi3a, nil, kT, &eLi3a)
+var sBx3p = f("TestPassed", &iQ92R, nil, nil, kz, &eBx3p)
+var sYlPy = f("FailureReason", &iLdlk, nil, nil, ks, &eYlPy)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i5dau, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var seB7h = s(&ieB7h, &meB7h, nil, kT, &eeB7h)
+var sp2Af = f("OrganizationId", &iLsDb, nil, nil, ks, &ep2Af)
+var s7q3W = f("DomainName", &ivlIr, nil, nil, ks, &e7q3W)
+var sKxLr = f("EwsProvider", &isbNl, &msbNl, nil, kT, &eKxLr)
+var szZbe = f("LambdaProvider", &idYu3, &mdYu3, nil, kT, &ezZbe)
+var sGvHW = s(&iGvHW, nil, nil, kT, &eGvHW)
+var szx7t = s(&izx7t, &mzx7t, nil, kT, &ezx7t)
+var s7riW = f("OrganizationId", &iLsDb, nil, nil, ks, &e7riW)
+var sLKwv = f("DomainName", &iBm8t, nil, nil, ks, &eLKwv)
+var sPLbr = s(&iPLbr, nil, nil, kT, &ePLbr)
+var spjV1 = s(&ipjV1, &mpjV1, nil, kT, &epjV1)
+var shxyB = f("OrganizationId", &iLsDb, nil, nil, ks, &ehxyB)
+var shaY1 = f("GroupId", &iplBA, nil, nil, ks, &ehaY1)
+var s7owi = f("HiddenFromGlobalAddressList", &i3f4g, nil, nil, kz, &e7owi)
+var sgBYo = s(&igBYo, nil, nil, kT, &egBYo)
+var s4QHM = s(&i4QHM, &m4QHM, nil, kT, &e4QHM)
+var sFR75 = f("OrganizationId", &iLsDb, nil, nil, ks, &eFR75)
+var sFHlG = f("ImpersonationRoleId", &iXK23, nil, nil, ks, &eFHlG)
+var sKStK = f("Name", &iG40R, nil, nil, ks, &eKStK)
+var sgP8n = f("Type", &ijM6J, &mjM6J, nil, ke, &egP8n)
+var sxvG2 = f("Description", &iw70I, nil, nil, ks, &exvG2)
+var sqywJ = f("Rules", &i8DXd, &m8DXd, nil, kL, &eqywJ)
+var sIl7c = s(&iIl7c, nil, nil, kT, &eIl7c)
+var scbo4 = s(&icbo4, &mcbo4, nil, kT, &ecbo4)
+var sGGYt = f("OrganizationId", &iLsDb, nil, nil, ks, &eGGYt)
+var svSq2 = f("UserId", &iplBA, nil, nil, ks, &evSq2)
+var sgo6q = f("MailboxQuota", &imRrw, nil, nil, ki, &ego6q)
+var sQPZb = s(&iQPZb, nil, nil, kT, &eQPZb)
+var sQGWo = s(&iQGWo, &mQGWo, nil, kT, &eQGWo)
+var sUN4r = f("OrganizationId", &iLsDb, nil, nil, ks, &eUN4r)
+var swDtT = f("MobileDeviceAccessRuleId", &ixOPS, nil, nil, ks, &ewDtT)
+var sugiH = f("Name", &iqvjD, nil, nil, ks, &eugiH)
+var sM3A7 = f("Description", &iswif, nil, nil, ks, &eM3A7)
+var sJf3B = f("Effect", &iJjQB, &mJjQB, nil, ke, &eJf3B)
+var s2ZCe = f("DeviceTypes", &ieA9u, &meA9u, nil, kL, &e2ZCe)
+var s3BVp = f("NotDeviceTypes", &ieA9u, &meA9u, nil, kL, &e3BVp)
+var sKtyz = f("DeviceModels", &idiDq, &mdiDq, nil, kL, &eKtyz)
+var sCluA = f("NotDeviceModels", &idiDq, &mdiDq, nil, kL, &eCluA)
+var sssl7 = f("DeviceOperatingSystems", &iJKzC, &mJKzC, nil, kL, &essl7)
+var sFvwg = f("NotDeviceOperatingSystems", &iJKzC, &mJKzC, nil, kL, &eFvwg)
+var sWlA3 = f("DeviceUserAgents", &iofq7, &mofq7, nil, kL, &eWlA3)
+var sdu3W = f("NotDeviceUserAgents", &iofq7, &mofq7, nil, kL, &edu3W)
+var s4b27 = s(&i4b27, nil, nil, kT, &e4b27)
+var sdhvs = s(&idhvs, &mdhvs, nil, kT, &edhvs)
+var s9tL3 = f("OrganizationId", &iLsDb, nil, nil, ks, &e9tL3)
+var ssWmD = f("EntityId", &iplBA, nil, nil, ks, &esWmD)
+var sQDDT = f("Email", &ijfig, nil, nil, ks, &eQDDT)
+var sstvY = s(&istvY, nil, nil, kT, &estvY)
+var so1Bx = s(&io1Bx, &mo1Bx, nil, kT, &eo1Bx)
+var shROm = f("OrganizationId", &iLsDb, nil, nil, ks, &ehROm)
+var sptcQ = f("ResourceId", &iplBA, nil, nil, ks, &eptcQ)
+var sZkRV = f("Name", &iSKtp, nil, nil, ks, &eZkRV)
+var s7nS5 = f("BookingOptions", &ikpcY, &mkpcY, nil, kT, &e7nS5)
+var sp85R = f("Description", &iB8ys, nil, &t2, ks, &ep85R)
+var sQiDT = f("Type", &i7i0o, &m7i0o, nil, ke, &eQiDT)
+var sfLqv = f("HiddenFromGlobalAddressList", &i3f4g, nil, nil, kz, &efLqv)
+var s25jW = s(&i25jW, nil, nil, kT, &e25jW)
+var s5WOX = s(&i5WOX, &m5WOX, nil, kT, &e5WOX)
+var sXKtv = f("OrganizationId", &iLsDb, nil, nil, ks, &eXKtv)
+var s2qfY = f("UserId", &iplBA, nil, nil, ks, &e2qfY)
+var smTug = f("Role", &imMrN, &mmMrN, nil, ke, &emTug)
+var sTDIE = f("DisplayName", &i3ZuU, nil, &t2, ks, &eTDIE)
+var sepnA = f("FirstName", &i3ZuU, nil, &t2, ks, &eepnA)
+var seSuT = f("LastName", &i3ZuU, nil, &t2, ks, &eeSuT)
+var sjj2u = f("HiddenFromGlobalAddressList", &i3f4g, nil, nil, kz, &ejj2u)
+var sAXH6 = f("Initials", &i3ZuU, nil, &t2, ks, &eAXH6)
+var sQD6W = f("Telephone", &i3ZuU, nil, &t2, ks, &eQD6W)
+var soDkC = f("Street", &i3ZuU, nil, &t2, ks, &eoDkC)
+var sdvAM = f("JobTitle", &i3ZuU, nil, &t2, ks, &edvAM)
+var swleT = f("City", &i3ZuU, nil, &t2, ks, &ewleT)
+var stKB0 = f("Company", &i3ZuU, nil, &t2, ks, &etKB0)
+var sNsl1 = f("ZipCode", &i3ZuU, nil, &t2, ks, &eNsl1)
+var sT5RX = f("Department", &i3ZuU, nil, &t2, ks, &eT5RX)
+var seWFb = f("Country", &i3ZuU, nil, &t2, ks, &eeWFb)
+var s4z95 = f("Office", &i3ZuU, nil, &t2, ks, &e4z95)
+var sIdeJ = f("IdentityProviderUserId", &iNCHC, nil, nil, ks, &eIdeJ)
+var sfKX3 = s(&ifKX3, nil, nil, kT, &efKX3)
+
+var AssociateDelegateToResource = &sYTGW
+
+var AssociateMemberToGroup = &somjH
+
+var AssumeImpersonationRole = &sYp8v
+
+var CancelMailboxExportJob = &sRFQd
+
+var CreateAlias = &svstQ
+
+var CreateAvailabilityConfiguration = &soeB6
+
+var CreateGroup = &sPU5s
+
+var CreateIdentityCenterApplication = &sQspD
+
+var CreateImpersonationRole = &sieDX
+
+var CreateMobileDeviceAccessRule = &sF6M5
+
+var CreateOrganization = &smjQq
+
+var CreateResource = &suRAh
+
+var CreateUser = &sasjA
+
+var DeleteAccessControlRule = &sh8Jo
+
+var DeleteAlias = &sqPmR
+
+var DeleteAvailabilityConfiguration = &s7OCy
+
+var DeleteEmailMonitoringConfiguration = &sgN7f
+
+var DeleteGroup = &sbPfK
+
+var DeleteIdentityCenterApplication = &sLSrM
+
+var DeleteIdentityProviderConfiguration = &stzzu
+
+var DeleteImpersonationRole = &spQdP
+
+var DeleteMailboxPermissions = &so3qt
+
+var DeleteMobileDeviceAccessOverride = &sLKMF
+
+var DeleteMobileDeviceAccessRule = &smsgA
+
+var DeleteOrganization = &szr5O
+
+var DeletePersonalAccessToken = &sfIEV
+
+var DeleteResource = &sciy0
+
+var DeleteRetentionPolicy = &sayzz
+
+var DeleteUser = &sP3Ut
+
+var DeregisterFromWorkMail = &sIQ9N
+
+var DeregisterMailDomain = &szktN
+
+var DescribeEmailMonitoringConfiguration = &sSRDC
+
+var DescribeEntity = &sWEyg
+
+var DescribeGroup = &sG3Qd
+
+var DescribeIdentityProviderConfiguration = &soKS3
+
+var DescribeInboundDmarcSettings = &sd2MB
+
+var DescribeMailboxExportJob = &svxxc
+
+var DescribeOrganization = &sDkMg
+
+var DescribeResource = &s0J5H
+
+var DescribeUser = &swxcZ
+
+var DisassociateDelegateFromResource = &sHlvL
+
+var DisassociateMemberFromGroup = &svqH9
+
+var GetAccessControlEffect = &srHVk
+
+var GetDefaultRetentionPolicy = &sM9TA
+
+var GetImpersonationRole = &sEmDn
+
+var GetImpersonationRoleEffect = &shVoS
+
+var GetMailboxDetails = &sKyyH
+
+var GetMailDomain = &shKPY
+
+var GetMobileDeviceAccessEffect = &svypd
+
+var GetMobileDeviceAccessOverride = &sM3Oa
+
+var GetPersonalAccessTokenMetadata = &sFXs4
+
+var ListAccessControlRules = &s3tDn
+
+var ListAliases = &sNM4Z
+
+var ListAvailabilityConfigurations = &sYyt1
+
+var ListGroupMembers = &sA1iQ
+
+var ListGroups = &sS8kT
+
+var ListGroupsForEntity = &sVrh9
+
+var ListImpersonationRoles = &slQhf
+
+var ListMailboxExportJobs = &si448
+
+var ListMailboxPermissions = &sLSbv
+
+var ListMailDomains = &sIfRO
+
+var ListMobileDeviceAccessOverrides = &sOQej
+
+var ListMobileDeviceAccessRules = &sOAEx
+
+var ListOrganizations = &scJmY
+
+var ListPersonalAccessTokens = &s8bY6
+
+var ListResourceDelegates = &sXFa3
+
+var ListResources = &sCXbc
+
+var ListTagsForResource = &sM9Sf
+
+var ListUsers = &sTUME
+
+var PutAccessControlRule = &s6yh0
+
+var PutEmailMonitoringConfiguration = &saJBJ
+
+var PutIdentityProviderConfiguration = &sw10S
+
+var PutInboundDmarcSettings = &so2oj
+
+var PutMailboxPermissions = &sFCjx
+
+var PutMobileDeviceAccessOverride = &ssbdn
+
+var PutRetentionPolicy = &sgMbc
+
+var RegisterMailDomain = &s0FKN
+
+var RegisterToWorkMail = &ssNUi
+
+var ResetPassword = &sxFNR
+
+var StartMailboxExportJob = &sMhbP
+
+var TagResource = &sTF9d
+
+var TestAvailabilityConfiguration = &sBXT8
+
+var UntagResource = &sdZFM
+
+var UpdateAvailabilityConfiguration = &sDTKW
+
+var UpdateDefaultMailDomain = &sOkhh
+
+var UpdateGroup = &sn7Qa
+
+var UpdateImpersonationRole = &sqLmh
+
+var UpdateMailboxQuota = &sc4iV
+
+var UpdateMobileDeviceAccessRule = &sMzMV
+
+var UpdatePrimaryEmailAddress = &ssGsG
+
+var UpdateResource = &snJGP
+
+var UpdateUser = &sI4rJ
+
+var _WorkMailService = &sLDjE
+
+var AccessControlRule = &sWXwV
+var AccessControlRule_Name = &sn0qw
+var AccessControlRule_Effect = &sP9ia
+var AccessControlRule_Description = &s162Z
+var AccessControlRule_IpRanges = &sXNXl
+var AccessControlRule_NotIpRanges = &sDvgL
+var AccessControlRule_Actions = &stnCj
+var AccessControlRule_NotActions = &suAs7
+var AccessControlRule_UserIds = &sRNtj
+var AccessControlRule_NotUserIds = &sRxhw
+var AccessControlRule_DateCreated = &sZoDX
+var AccessControlRule_DateModified = &s9o4g
+var AccessControlRule_ImpersonationRoleIds = &slSUe
+var AccessControlRule_NotImpersonationRoleIds = &seZoG
+
+var _AccessControlRuleAction = &swiwS
+
+var _AccessControlRuleDescription = &suftM
+
+var AccessControlRuleEffect = &suTBL
+var AccessControlRuleEffect_ALLOW = &sSsxU
+var AccessControlRuleEffect_DENY = &sBt84
+
+var _AccessControlRuleName = &shUFY
+
+var _AccessControlRuleNameList = &s2dMk
+var _AccessControlRuleNameList_member = &sCp6d
+
+var _AccessControlRulesList = &sdk9c
+var _AccessControlRulesList_member = &sIKzq
+
+var AccessEffect = &sKzWh
+var AccessEffect_ALLOW = &sSzml
+var AccessEffect_DENY = &sH6AS
+
+var _ActionsList = &sm9Ez
+var _ActionsList_member = &shDMX
+
+var _Aliases = &sk2R3
+var _Aliases_member = &s9OXP
+
+var _AmazonResourceName = &s5dau
+
+var _ApplicationArn = &sICym
+
+var AvailabilityConfiguration = &sZ7NP
+var AvailabilityConfiguration_DomainName = &sDcZQ
+var AvailabilityConfiguration_ProviderType = &sYu2J
+var AvailabilityConfiguration_EwsProvider = &sgztO
+var AvailabilityConfiguration_LambdaProvider = &sJi9o
+var AvailabilityConfiguration_DateCreated = &sXJju
+var AvailabilityConfiguration_DateModified = &sSVRk
+
+var _AvailabilityConfigurationList = &s7Fz6
+var _AvailabilityConfigurationList_member = &sXaqD
+
+var AvailabilityProviderType = &svKPU
+var AvailabilityProviderType_EWS = &sLbZl
+var AvailabilityProviderType_LAMBDA = &sKthE
+
+var BookingOptions = &skpcY
+var BookingOptions_AutoAcceptRequests = &sgL2k
+var BookingOptions_AutoDeclineRecurringRequests = &sFdYo
+var BookingOptions_AutoDeclineConflictingRequests = &snlYG
+
+var _Boolean = &sQ92R
+
+var _BooleanObject = &s3f4g
+
+var Delegate = &sWlsi
+var Delegate_Id = &s3rUN
+var Delegate_Type = &s7xqv
+
+var _Description = &saKgY
+
+var _DeviceId = &szueZ
+
+var _DeviceModel = &sPmwz
+
+var _DeviceModelList = &sdiDq
+var _DeviceModelList_member = &sswFX
+
+var _DeviceOperatingSystem = &sCKEe
+
+var _DeviceOperatingSystemList = &sJKzC
+var _DeviceOperatingSystemList_member = &sneCt
+
+var _DeviceType = &sXXs2
+
+var _DeviceTypeList = &seA9u
+var _DeviceTypeList_member = &sJp7b
+
+var _DeviceUserAgent = &sgXiG
+
+var _DeviceUserAgentList = &sofq7
+var _DeviceUserAgentList_member = &sSWh3
+
+var _DirectoryId = &sPvzt
+
+var DirectoryInUseException = &s3gFB
+var DirectoryInUseException_Message = &sO52P
+
+var DirectoryServiceAuthenticationFailedException = &sjxLa
+var DirectoryServiceAuthenticationFailedException_Message = &shFt4
+
+var DirectoryUnavailableException = &sKmvW
+var DirectoryUnavailableException_Message = &s3HxG
+
+var DnsRecord = &saBsO
+var DnsRecord_Type = &sEDMw
+var DnsRecord_Hostname = &sxgoY
+var DnsRecord_Value = &s9KWs
+
+var _DnsRecords = &s28EP
+var _DnsRecords_member = &s67AR
+
+var DnsRecordVerificationStatus = &seZtO
+var DnsRecordVerificationStatus_PENDING = &sa203
+var DnsRecordVerificationStatus_VERIFIED = &sOGa5
+var DnsRecordVerificationStatus_FAILED = &sFRSh
+
+var Domain = &stoh9
+var Domain_DomainName = &s2VfB
+var Domain_HostedZoneId = &sQSWS
+
+var _DomainName = &svlIr
+
+var _Domains = &s4g3H
+var _Domains_member = &skngV
+
+var _EmailAddress = &sjfig
+
+var EmailAddressInUseException = &sFVkE
+var EmailAddressInUseException_Message = &smZgt
+
+var EntityAlreadyRegisteredException = &s1NMR
+var EntityAlreadyRegisteredException_Message = &s91dN
+
+var _EntityIdentifier = &splBA
+
+var EntityNotFoundException = &skryu
+var EntityNotFoundException_Message = &sLrKY
+
+var EntityState = &shyL7
+var EntityState_ENABLED = &sUKDA
+var EntityState_DISABLED = &sQM2A
+var EntityState_DELETED = &seOVV
+
+var EntityStateException = &siL45
+var EntityStateException_Message = &ssbKj
+
+var EntityType = &sKOhj
+var EntityType_GROUP = &skSIU
+var EntityType_USER = &sq4R7
+var EntityType_RESOURCE = &sh32E
+
+var EwsAvailabilityProvider = &ssbNl
+var EwsAvailabilityProvider_EwsEndpoint = &shB2R
+var EwsAvailabilityProvider_EwsUsername = &s6Y8K
+var EwsAvailabilityProvider_EwsPassword = &s9ijy
+
+var _ExpiresIn = &sfN4i
+
+var _ExternalUserName = &sRxQy
+
+var FolderConfiguration = &sDEHT
+var FolderConfiguration_Name = &sCN8h
+var FolderConfiguration_Action = &srMaT
+var FolderConfiguration_Period = &smhT9
+
+var _FolderConfigurations = &s05oo
+var _FolderConfigurations_member = &s1ggb
+
+var FolderName = &sRg9V
+var FolderName_INBOX = &sf9nZ
+var FolderName_DELETED_ITEMS = &sjyDZ
+var FolderName_SENT_ITEMS = &stSWr
+var FolderName_DRAFTS = &sXe9V
+var FolderName_JUNK_EMAIL = &s89dS
+
+var Group = &sNoon
+var Group_Id = &sJWmN
+var Group_Email = &smzLR
+var Group_Name = &s03YW
+var Group_State = &spTkr
+var Group_EnabledDate = &s870t
+var Group_DisabledDate = &sOk7X
+
+var GroupIdentifier = &slxpj
+var GroupIdentifier_GroupId = &sPiCh
+var GroupIdentifier_GroupName = &siRMA
+
+var _GroupIdentifiers = &sWMe5
+var _GroupIdentifiers_member = &sCzVW
+
+var _GroupName = &sqcZb
+
+var _Groups = &sAnFy
+var _Groups_member = &syUGr
+
+var _HostedZoneId = &sgJfa
+
+var _IdempotencyClientToken = &sD5x2
+
+var _IdentityCenterApplicationName = &sI5gS
+
+var IdentityCenterConfiguration = &sHks5
+var IdentityCenterConfiguration_InstanceArn = &s4utO
+var IdentityCenterConfiguration_ApplicationArn = &sy44T
+
+var IdentityProviderAuthenticationMode = &shUJR
+var IdentityProviderAuthenticationMode_IDENTITY_PROVIDER_ONLY = &sDIpe
+var IdentityProviderAuthenticationMode_IDENTITY_PROVIDER_AND_DIRECTORY = &s6pcd
+
+var _IdentityProviderIdentityStoreId = &s3CrZ
+
+var _IdentityProviderUserId = &sx7QR
+
+var _IdentityProviderUserIdForUpdate = &sNCHC
+
+var _IdentityProviderUserIdPrefix = &sVJ6f
+
+var ImpersonationMatchedRule = &st47G
+var ImpersonationMatchedRule_ImpersonationRuleId = &s0vqb
+var ImpersonationMatchedRule_Name = &sgD0j
+
+var _ImpersonationMatchedRuleList = &s1FSJ
+var _ImpersonationMatchedRuleList_member = &s75sS
+
+var ImpersonationRole = &sP7Bw
+var ImpersonationRole_ImpersonationRoleId = &s3ltL
+var ImpersonationRole_Name = &sGdSG
+var ImpersonationRole_Type = &swqHy
+var ImpersonationRole_DateCreated = &s1Fjd
+var ImpersonationRole_DateModified = &sGYEN
+
+var _ImpersonationRoleDescription = &sw70I
+
+var _ImpersonationRoleId = &sXK23
+
+var _ImpersonationRoleIdList = &sf3YW
+var _ImpersonationRoleIdList_member = &sk62k
+
+var _ImpersonationRoleList = &sJjWA
+var _ImpersonationRoleList_member = &s8BvQ
+
+var _ImpersonationRoleName = &sG40R
+
+var ImpersonationRoleType = &sjM6J
+var ImpersonationRoleType_FULL_ACCESS = &sM6pJ
+var ImpersonationRoleType_READ_ONLY = &sMjsv
+
+var ImpersonationRule = &sh8uN
+var ImpersonationRule_ImpersonationRuleId = &sbDea
+var ImpersonationRule_Name = &s4E2c
+var ImpersonationRule_Description = &sYVgt
+var ImpersonationRule_Effect = &sDh21
+var ImpersonationRule_TargetUsers = &sagHc
+var ImpersonationRule_NotTargetUsers = &sz4Ay
+
+var _ImpersonationRuleDescription = &sKAwe
+
+var _ImpersonationRuleId = &sGUIS
+
+var _ImpersonationRuleList = &s8DXd
+var _ImpersonationRuleList_member = &sM73X
+
+var _ImpersonationRuleName = &sFEQ4
+
+var _ImpersonationToken = &swwbH
+
+var _InstanceArn = &sjuBD
+
+var InvalidConfigurationException = &sYxdL
+var InvalidConfigurationException_Message = &swVWG
+
+var InvalidCustomSesConfigurationException = &s2MoK
+var InvalidCustomSesConfigurationException_Message = &sOC0Y
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_Message = &slPnG
+
+var InvalidPasswordException = &s1y6V
+var InvalidPasswordException_Message = &swcGP
+
+var _IpAddress = &so9yo
+
+var _IpRange = &slQxV
+
+var _IpRangeList = &sJZbX
+var _IpRangeList_member = &sIaq1
+
+var _Jobs = &stxSg
+var _Jobs_member = &s6tWs
+
+var _KmsKeyArn = &sNyb9
+
+var _LambdaArn = &sFToF
+
+var LambdaAvailabilityProvider = &sdYu3
+var LambdaAvailabilityProvider_LambdaArn = &ssP8H
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var ListGroupsFilters = &sCa6B
+var ListGroupsFilters_NamePrefix = &sxwfz
+var ListGroupsFilters_PrimaryEmailPrefix = &sEYHF
+var ListGroupsFilters_State = &sulgg
+
+var ListGroupsForEntityFilters = &slVUc
+var ListGroupsForEntityFilters_GroupNamePrefix = &sSUlb
+
+var ListResourcesFilters = &s7NDt
+var ListResourcesFilters_NamePrefix = &sXksw
+var ListResourcesFilters_PrimaryEmailPrefix = &sQq08
+var ListResourcesFilters_State = &slcVi
+
+var ListUsersFilters = &shkG1
+var ListUsersFilters_UsernamePrefix = &s6Uh4
+var ListUsersFilters_DisplayNamePrefix = &smhTZ
+var ListUsersFilters_PrimaryEmailPrefix = &sjDHg
+var ListUsersFilters_State = &sTeuc
+var ListUsersFilters_IdentityProviderUserIdPrefix = &szIsr
+
+var _LogGroupArn = &s99Z9
+
+var _MailboxExportErrorInfo = &s6ZCa
+
+var MailboxExportJob = &sj1Bp
+var MailboxExportJob_JobId = &sAtRL
+var MailboxExportJob_EntityId = &sFi6t
+var MailboxExportJob_Description = &svWqD
+var MailboxExportJob_S3BucketName = &s56pT
+var MailboxExportJob_S3Path = &sdO1M
+var MailboxExportJob_EstimatedProgress = &sJqM1
+var MailboxExportJob_State = &sr1kW
+var MailboxExportJob_StartTime = &sZsD6
+var MailboxExportJob_EndTime = &sSBdt
+
+var _MailboxExportJobId = &snuip
+
+var MailboxExportJobState = &sTAG9
+var MailboxExportJobState_RUNNING = &s1UuE
+var MailboxExportJobState_COMPLETED = &spbn1
+var MailboxExportJobState_FAILED = &sVDip
+var MailboxExportJobState_CANCELLED = &sNl6h
+
+var _MailboxQuota = &smRrw
+
+var _MailboxSize = &sBQyd
+
+var MailDomainInUseException = &sFP5L
+var MailDomainInUseException_Message = &sFRx4
+
+var MailDomainNotFoundException = &sV464
+var MailDomainNotFoundException_Message = &suyMy
+
+var _MailDomains = &sftlW
+var _MailDomains_member = &s8ozp
+
+var MailDomainStateException = &sNNqL
+var MailDomainStateException_Message = &sgiMz
+
+var MailDomainSummary = &slejS
+var MailDomainSummary_DomainName = &skT4u
+var MailDomainSummary_DefaultDomain = &sAdyb
+
+var _MaxResults = &sXYwW
+
+var Member = &sXYLH
+var Member_Id = &s413L
+var Member_Name = &sizJu
+var Member_Type = &sOb5K
+var Member_State = &sv1Rt
+var Member_EnabledDate = &saWAo
+var Member_DisabledDate = &srfa1
+
+var _Members = &skozA
+var _Members_member = &sR8xN
+
+var MemberType = &suztJ
+var MemberType_GROUP = &swcSy
+var MemberType_USER = &sareX
+
+var MobileDeviceAccessMatchedRule = &slzD0
+var MobileDeviceAccessMatchedRule_MobileDeviceAccessRuleId = &sjTb3
+var MobileDeviceAccessMatchedRule_Name = &s6AYP
+
+var _MobileDeviceAccessMatchedRuleList = &s1mhn
+var _MobileDeviceAccessMatchedRuleList_member = &sYCK9
+
+var MobileDeviceAccessOverride = &sQrlb
+var MobileDeviceAccessOverride_UserId = &s57Gr
+var MobileDeviceAccessOverride_DeviceId = &sy63B
+var MobileDeviceAccessOverride_Effect = &sDR99
+var MobileDeviceAccessOverride_Description = &soxxb
+var MobileDeviceAccessOverride_DateCreated = &sEbfU
+var MobileDeviceAccessOverride_DateModified = &sIqp4
+
+var _MobileDeviceAccessOverridesList = &sux9P
+var _MobileDeviceAccessOverridesList_member = &shcOF
+
+var MobileDeviceAccessRule = &sXKQQ
+var MobileDeviceAccessRule_MobileDeviceAccessRuleId = &sZWxq
+var MobileDeviceAccessRule_Name = &sVQqx
+var MobileDeviceAccessRule_Description = &sePcW
+var MobileDeviceAccessRule_Effect = &sezEc
+var MobileDeviceAccessRule_DeviceTypes = &sQ0qK
+var MobileDeviceAccessRule_NotDeviceTypes = &spSMx
+var MobileDeviceAccessRule_DeviceModels = &sbcj7
+var MobileDeviceAccessRule_NotDeviceModels = &sRnfE
+var MobileDeviceAccessRule_DeviceOperatingSystems = &sLT3C
+var MobileDeviceAccessRule_NotDeviceOperatingSystems = &sNTqb
+var MobileDeviceAccessRule_DeviceUserAgents = &seCQJ
+var MobileDeviceAccessRule_NotDeviceUserAgents = &sGKCL
+var MobileDeviceAccessRule_DateCreated = &sP23x
+var MobileDeviceAccessRule_DateModified = &srkr7
+
+var _MobileDeviceAccessRuleDescription = &sswif
+
+var MobileDeviceAccessRuleEffect = &sJjQB
+var MobileDeviceAccessRuleEffect_ALLOW = &sJdU9
+var MobileDeviceAccessRuleEffect_DENY = &s5EOs
+
+var _MobileDeviceAccessRuleId = &sxOPS
+
+var _MobileDeviceAccessRuleName = &sqvjD
+
+var _MobileDeviceAccessRulesList = &sk2js
+var _MobileDeviceAccessRulesList_member = &sEews
+
+var NameAvailabilityException = &saYT3
+var NameAvailabilityException_Message = &sp5Co
+
+var _NewResourceDescription = &sB8ys
+
+var _NextToken = &sEW8R
+
+var _OrganizationId = &sLsDb
+
+var _OrganizationName = &sxRdC
+
+var OrganizationNotFoundException = &sZl9Q
+var OrganizationNotFoundException_Message = &sxR7t
+
+var OrganizationStateException = &sh0F1
+var OrganizationStateException_Message = &sIKnf
+
+var _OrganizationSummaries = &sVijb
+var _OrganizationSummaries_member = &sw51M
+
+var OrganizationSummary = &sfE3P
+var OrganizationSummary_OrganizationId = &sgLCW
+var OrganizationSummary_Alias = &sDFnn
+var OrganizationSummary_DefaultMailDomain = &s2NLH
+var OrganizationSummary_ErrorMessage = &sI72t
+var OrganizationSummary_State = &spXdq
+
+var _Password = &sk0cx
+
+var _Percentage = &sPEzu
+
+var Permission = &sKCmR
+var Permission_GranteeId = &sk5sz
+var Permission_GranteeType = &sKJnM
+var Permission_PermissionValues = &sCvrz
+
+var _Permissions = &sCLtI
+var _Permissions_member = &s2rHy
+
+var PermissionType = &sPCz4
+var PermissionType_FULL_ACCESS = &s7Iba
+var PermissionType_SEND_AS = &sxYx9
+var PermissionType_SEND_ON_BEHALF = &sIbCm
+
+var _PermissionValues = &sY8gR
+var _PermissionValues_member = &sEI0X
+
+var PersonalAccessTokenConfiguration = &sepjj
+var PersonalAccessTokenConfiguration_Status = &sH5PW
+var PersonalAccessTokenConfiguration_LifetimeInDays = &sthyX
+
+var PersonalAccessTokenConfigurationStatus = &sGBvw
+var PersonalAccessTokenConfigurationStatus_ACTIVE = &sxerm
+var PersonalAccessTokenConfigurationStatus_INACTIVE = &sWAPO
+
+var _PersonalAccessTokenId = &s8ren
+
+var _PersonalAccessTokenLifetimeInDays = &sZPdJ
+
+var _PersonalAccessTokenName = &sByzb
+
+var _PersonalAccessTokenScope = &sE13Q
+
+var _PersonalAccessTokenScopeList = &sSL1d
+var _PersonalAccessTokenScopeList_member = &sUXaK
+
+var PersonalAccessTokenSummary = &sxDkn
+var PersonalAccessTokenSummary_PersonalAccessTokenId = &stfva
+var PersonalAccessTokenSummary_UserId = &sBJAg
+var PersonalAccessTokenSummary_Name = &sX7ND
+var PersonalAccessTokenSummary_DateCreated = &spzsL
+var PersonalAccessTokenSummary_DateLastUsed = &sBg20
+var PersonalAccessTokenSummary_ExpiresTime = &sjpSQ
+var PersonalAccessTokenSummary_Scopes = &swy4Z
+
+var _PersonalAccessTokenSummaryList = &sVyj9
+var _PersonalAccessTokenSummaryList_member = &shXNW
+
+var _PolicyDescription = &sRw9t
+
+var RedactedEwsAvailabilityProvider = &slwDb
+var RedactedEwsAvailabilityProvider_EwsEndpoint = &sA5hp
+var RedactedEwsAvailabilityProvider_EwsUsername = &sJoqV
+
+var ReservedNameException = &sOQGd
+var ReservedNameException_Message = &s2NIQ
+
+var Resource = &sUqyo
+var Resource_Id = &suRvq
+var Resource_Email = &scCXA
+var Resource_Name = &sKhWT
+var Resource_Type = &sg1x5
+var Resource_State = &sYXKq
+var Resource_EnabledDate = &sY0Vb
+var Resource_DisabledDate = &sUEru
+var Resource_Description = &sFLsj
+
+var _ResourceDelegates = &sQm2h
+var _ResourceDelegates_member = &sxRkA
+
+var _ResourceDescription = &stFqn
+
+var _ResourceId = &seUog
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _Resources = &ssDox
+var _Resources_member = &snxlv
+
+var ResourceType = &s7i0o
+var ResourceType_ROOM = &sE8QZ
+var ResourceType_EQUIPMENT = &sq84f
+
+var RetentionAction = &sqdrh
+var RetentionAction_NONE = &s2clr
+var RetentionAction_DELETE = &sLQ2w
+var RetentionAction_PERMANENTLY_DELETE = &sJd60
+
+var _RetentionPeriod = &sHswq
+
+var _RoleArn = &sRsV6
+
+var _S3BucketName = &soY9E
+
+var _S3ObjectKey = &sTKO7
+
+var _ShortString = &sNje1
+
+var _String = &sLdlk
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _TargetUsers = &sC6UM
+var _TargetUsers_member = &sUSac
+
+var _Timestamp = &snIVj
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_Message = &s6tpU
+
+var UnsupportedOperationException = &s1xfn
+var UnsupportedOperationException_Message = &seG7V
+
+var _Url = &s0vDA
+
+var User = &sv4Z4
+var User_Id = &s7eT7
+var User_Email = &s4kB0
+var User_Name = &sfGB1
+var User_DisplayName = &sMzWI
+var User_State = &sMXYs
+var User_UserRole = &s3rWx
+var User_EnabledDate = &stXKK
+var User_DisabledDate = &svoiP
+var User_IdentityProviderUserId = &sgpl5
+var User_IdentityProviderIdentityStoreId = &scIG4
+
+var _UserAttribute = &s3ZuU
+
+var _UserIdList = &sVJUs
+var _UserIdList_member = &s71fc
+
+var _UserName = &sc8tB
+
+var UserRole = &smMrN
+var UserRole_USER = &seNMg
+var UserRole_RESOURCE = &s04YU
+var UserRole_SYSTEM_USER = &sCHeN
+var UserRole_REMOTE_USER = &sFBHB
+
+var _Users = &sTjwB
+var _Users_member = &seCTZ
+
+var _WorkMailDomainName = &sBm8t
+
+var _WorkMailIdentifier = &sogvb
+
+var AssociateDelegateToResourceRequest = &sfKti
+var AssociateDelegateToResourceRequest_OrganizationId = &s43m1
+var AssociateDelegateToResourceRequest_ResourceId = &s8pmd
+var AssociateDelegateToResourceRequest_EntityId = &sevin
+
+var AssociateDelegateToResourceResponse = &sEjUo
+
+var AssociateMemberToGroupRequest = &srPzV
+var AssociateMemberToGroupRequest_OrganizationId = &s61OU
+var AssociateMemberToGroupRequest_GroupId = &sXdKG
+var AssociateMemberToGroupRequest_MemberId = &saP0Y
+
+var AssociateMemberToGroupResponse = &sMmqL
+
+var AssumeImpersonationRoleRequest = &s3wts
+var AssumeImpersonationRoleRequest_OrganizationId = &scfOK
+var AssumeImpersonationRoleRequest_ImpersonationRoleId = &sDJwJ
+
+var AssumeImpersonationRoleResponse = &sCvN9
+var AssumeImpersonationRoleResponse_Token = &sxTTm
+var AssumeImpersonationRoleResponse_ExpiresIn = &sKLrG
+
+var CancelMailboxExportJobRequest = &s5zlN
+var CancelMailboxExportJobRequest_ClientToken = &svFJc
+var CancelMailboxExportJobRequest_JobId = &sxZ8T
+var CancelMailboxExportJobRequest_OrganizationId = &sCC2Z
+
+var CancelMailboxExportJobResponse = &spWxO
+
+var CreateAliasRequest = &sgPqT
+var CreateAliasRequest_OrganizationId = &s6s7t
+var CreateAliasRequest_EntityId = &snHki
+var CreateAliasRequest_Alias = &sfM0R
+
+var CreateAliasResponse = &s6tjS
+
+var CreateAvailabilityConfigurationRequest = &s5pbB
+var CreateAvailabilityConfigurationRequest_ClientToken = &sJbAn
+var CreateAvailabilityConfigurationRequest_OrganizationId = &ssfKk
+var CreateAvailabilityConfigurationRequest_DomainName = &sdbtG
+var CreateAvailabilityConfigurationRequest_EwsProvider = &sr08U
+var CreateAvailabilityConfigurationRequest_LambdaProvider = &sfzgE
+
+var CreateAvailabilityConfigurationResponse = &sMlOR
+
+var CreateGroupRequest = &srbql
+var CreateGroupRequest_OrganizationId = &sSbMf
+var CreateGroupRequest_Name = &sNYsr
+var CreateGroupRequest_HiddenFromGlobalAddressList = &s0BGn
+
+var CreateGroupResponse = &sAymr
+var CreateGroupResponse_GroupId = &sXrYZ
+
+var CreateIdentityCenterApplicationRequest = &sqh9f
+var CreateIdentityCenterApplicationRequest_Name = &spxLx
+var CreateIdentityCenterApplicationRequest_InstanceArn = &sYbUB
+var CreateIdentityCenterApplicationRequest_ClientToken = &srQAZ
+
+var CreateIdentityCenterApplicationResponse = &sdcqr
+var CreateIdentityCenterApplicationResponse_ApplicationArn = &sDEaq
+
+var CreateImpersonationRoleRequest = &sU9C1
+var CreateImpersonationRoleRequest_ClientToken = &sXsKn
+var CreateImpersonationRoleRequest_OrganizationId = &saAM0
+var CreateImpersonationRoleRequest_Name = &sAKQn
+var CreateImpersonationRoleRequest_Type = &sbL0H
+var CreateImpersonationRoleRequest_Description = &sx3oK
+var CreateImpersonationRoleRequest_Rules = &s1Vf9
+
+var CreateImpersonationRoleResponse = &s0cdM
+var CreateImpersonationRoleResponse_ImpersonationRoleId = &s6iSA
+
+var CreateMobileDeviceAccessRuleRequest = &s25PU
+var CreateMobileDeviceAccessRuleRequest_OrganizationId = &sh1qw
+var CreateMobileDeviceAccessRuleRequest_ClientToken = &s7g11
+var CreateMobileDeviceAccessRuleRequest_Name = &s4cTd
+var CreateMobileDeviceAccessRuleRequest_Description = &sKi1U
+var CreateMobileDeviceAccessRuleRequest_Effect = &swk6D
+var CreateMobileDeviceAccessRuleRequest_DeviceTypes = &s0MNq
+var CreateMobileDeviceAccessRuleRequest_NotDeviceTypes = &sqd2g
+var CreateMobileDeviceAccessRuleRequest_DeviceModels = &sTzHU
+var CreateMobileDeviceAccessRuleRequest_NotDeviceModels = &sRoIz
+var CreateMobileDeviceAccessRuleRequest_DeviceOperatingSystems = &sv3f0
+var CreateMobileDeviceAccessRuleRequest_NotDeviceOperatingSystems = &sXvXv
+var CreateMobileDeviceAccessRuleRequest_DeviceUserAgents = &sn2LC
+var CreateMobileDeviceAccessRuleRequest_NotDeviceUserAgents = &suiTd
+
+var CreateMobileDeviceAccessRuleResponse = &s0oxR
+var CreateMobileDeviceAccessRuleResponse_MobileDeviceAccessRuleId = &sm7W6
+
+var CreateOrganizationRequest = &sUiQj
+var CreateOrganizationRequest_DirectoryId = &sPYpx
+var CreateOrganizationRequest_Alias = &sJmF8
+var CreateOrganizationRequest_ClientToken = &sRpYW
+var CreateOrganizationRequest_Domains = &sRH5z
+var CreateOrganizationRequest_KmsKeyArn = &sn6gL
+var CreateOrganizationRequest_EnableInteroperability = &sybWi
+
+var CreateOrganizationResponse = &sLMmA
+var CreateOrganizationResponse_OrganizationId = &szslQ
+
+var CreateResourceRequest = &szVgy
+var CreateResourceRequest_OrganizationId = &sj8Dv
+var CreateResourceRequest_Name = &sow1D
+var CreateResourceRequest_Type = &sNg0T
+var CreateResourceRequest_Description = &ssy1y
+var CreateResourceRequest_HiddenFromGlobalAddressList = &s8zqi
+
+var CreateResourceResponse = &sMAP8
+var CreateResourceResponse_ResourceId = &saI81
+
+var CreateUserRequest = &s76RU
+var CreateUserRequest_OrganizationId = &sGeaD
+var CreateUserRequest_Name = &sDvBV
+var CreateUserRequest_DisplayName = &sg5Kj
+var CreateUserRequest_Password = &sS1WW
+var CreateUserRequest_Role = &sWibF
+var CreateUserRequest_FirstName = &sD5X6
+var CreateUserRequest_LastName = &sj4dV
+var CreateUserRequest_HiddenFromGlobalAddressList = &s0oJo
+var CreateUserRequest_IdentityProviderUserId = &sA51H
+
+var CreateUserResponse = &sxypG
+var CreateUserResponse_UserId = &s36it
+
+var DeleteAccessControlRuleRequest = &svOdI
+var DeleteAccessControlRuleRequest_OrganizationId = &sCEPZ
+var DeleteAccessControlRuleRequest_Name = &s17kV
+
+var DeleteAccessControlRuleResponse = &so9Te
+
+var DeleteAliasRequest = &sfJne
+var DeleteAliasRequest_OrganizationId = &sIJ1i
+var DeleteAliasRequest_EntityId = &scIUw
+var DeleteAliasRequest_Alias = &sSXFy
+
+var DeleteAliasResponse = &sTWMt
+
+var DeleteAvailabilityConfigurationRequest = &s6KgO
+var DeleteAvailabilityConfigurationRequest_OrganizationId = &sw45F
+var DeleteAvailabilityConfigurationRequest_DomainName = &seCwy
+
+var DeleteAvailabilityConfigurationResponse = &sWKAf
+
+var DeleteEmailMonitoringConfigurationRequest = &s5Qtz
+var DeleteEmailMonitoringConfigurationRequest_OrganizationId = &szIuR
+
+var DeleteEmailMonitoringConfigurationResponse = &sRSv7
+
+var DeleteGroupRequest = &s2WgV
+var DeleteGroupRequest_OrganizationId = &s2qs4
+var DeleteGroupRequest_GroupId = &sNgPh
+
+var DeleteGroupResponse = &szyMM
+
+var DeleteIdentityCenterApplicationRequest = &szLYc
+var DeleteIdentityCenterApplicationRequest_ApplicationArn = &s1zeo
+
+var DeleteIdentityCenterApplicationResponse = &sL7SC
+
+var DeleteIdentityProviderConfigurationRequest = &szNVS
+var DeleteIdentityProviderConfigurationRequest_OrganizationId = &sf7ny
+
+var DeleteIdentityProviderConfigurationResponse = &sxhp7
+
+var DeleteImpersonationRoleRequest = &sAfce
+var DeleteImpersonationRoleRequest_OrganizationId = &sPCLA
+var DeleteImpersonationRoleRequest_ImpersonationRoleId = &sEaKh
+
+var DeleteImpersonationRoleResponse = &sYm0N
+
+var DeleteMailboxPermissionsRequest = &sG1Zs
+var DeleteMailboxPermissionsRequest_OrganizationId = &sIfvB
+var DeleteMailboxPermissionsRequest_EntityId = &sGlL3
+var DeleteMailboxPermissionsRequest_GranteeId = &sTZdp
+
+var DeleteMailboxPermissionsResponse = &s44yZ
+
+var DeleteMobileDeviceAccessOverrideRequest = &s0XAY
+var DeleteMobileDeviceAccessOverrideRequest_OrganizationId = &smsHP
+var DeleteMobileDeviceAccessOverrideRequest_UserId = &sf1sO
+var DeleteMobileDeviceAccessOverrideRequest_DeviceId = &sBkMb
+
+var DeleteMobileDeviceAccessOverrideResponse = &smQqp
+
+var DeleteMobileDeviceAccessRuleRequest = &siHJh
+var DeleteMobileDeviceAccessRuleRequest_OrganizationId = &smYyi
+var DeleteMobileDeviceAccessRuleRequest_MobileDeviceAccessRuleId = &s2m0E
+
+var DeleteMobileDeviceAccessRuleResponse = &sF0R0
+
+var DeleteOrganizationRequest = &slFHH
+var DeleteOrganizationRequest_ClientToken = &sLTRo
+var DeleteOrganizationRequest_OrganizationId = &sEDbg
+var DeleteOrganizationRequest_DeleteDirectory = &sx5kF
+var DeleteOrganizationRequest_ForceDelete = &sgBw9
+var DeleteOrganizationRequest_DeleteIdentityCenterApplication = &sxjQY
+
+var DeleteOrganizationResponse = &shNWh
+var DeleteOrganizationResponse_OrganizationId = &s4bkf
+var DeleteOrganizationResponse_State = &s4KY9
+
+var DeletePersonalAccessTokenRequest = &sNHWe
+var DeletePersonalAccessTokenRequest_OrganizationId = &skdfT
+var DeletePersonalAccessTokenRequest_PersonalAccessTokenId = &sQ2V8
+
+var DeletePersonalAccessTokenResponse = &svA0N
+
+var DeleteResourceRequest = &sVLe6
+var DeleteResourceRequest_OrganizationId = &svoMv
+var DeleteResourceRequest_ResourceId = &s6fwc
+
+var DeleteResourceResponse = &s1nbD
+
+var DeleteRetentionPolicyRequest = &sCtHr
+var DeleteRetentionPolicyRequest_OrganizationId = &soqs3
+var DeleteRetentionPolicyRequest_Id = &sQnQ0
+
+var DeleteRetentionPolicyResponse = &swiBW
+
+var DeleteUserRequest = &sVr6d
+var DeleteUserRequest_OrganizationId = &sBH26
+var DeleteUserRequest_UserId = &soYvL
+
+var DeleteUserResponse = &sA8bG
+
+var DeregisterFromWorkMailRequest = &sQKRE
+var DeregisterFromWorkMailRequest_OrganizationId = &sXuij
+var DeregisterFromWorkMailRequest_EntityId = &sIr0V
+
+var DeregisterFromWorkMailResponse = &sjzLF
+
+var DeregisterMailDomainRequest = &sQuuP
+var DeregisterMailDomainRequest_OrganizationId = &s8EnP
+var DeregisterMailDomainRequest_DomainName = &sJjJM
+
+var DeregisterMailDomainResponse = &ssHnc
+
+var DescribeEmailMonitoringConfigurationRequest = &sinKm
+var DescribeEmailMonitoringConfigurationRequest_OrganizationId = &sDGKE
+
+var DescribeEmailMonitoringConfigurationResponse = &sk8Ty
+var DescribeEmailMonitoringConfigurationResponse_RoleArn = &svUI5
+var DescribeEmailMonitoringConfigurationResponse_LogGroupArn = &s1rIg
+
+var DescribeEntityRequest = &sEIer
+var DescribeEntityRequest_OrganizationId = &sdxLv
+var DescribeEntityRequest_Email = &skD8p
+
+var DescribeEntityResponse = &sXzJ3
+var DescribeEntityResponse_EntityId = &sF4AK
+var DescribeEntityResponse_Name = &sdoE9
+var DescribeEntityResponse_Type = &sA3Qu
+
+var DescribeGroupRequest = &sHQ9N
+var DescribeGroupRequest_OrganizationId = &sKWLb
+var DescribeGroupRequest_GroupId = &s9Aq6
+
+var DescribeGroupResponse = &sHZQW
+var DescribeGroupResponse_GroupId = &sDxpE
+var DescribeGroupResponse_Name = &sYJA6
+var DescribeGroupResponse_Email = &sOv2V
+var DescribeGroupResponse_State = &sUnVd
+var DescribeGroupResponse_EnabledDate = &sLb0j
+var DescribeGroupResponse_DisabledDate = &sV1AZ
+var DescribeGroupResponse_HiddenFromGlobalAddressList = &sRkWb
+
+var DescribeIdentityProviderConfigurationRequest = &s3yMi
+var DescribeIdentityProviderConfigurationRequest_OrganizationId = &sK9T1
+
+var DescribeIdentityProviderConfigurationResponse = &sdi6b
+var DescribeIdentityProviderConfigurationResponse_AuthenticationMode = &s8NCh
+var DescribeIdentityProviderConfigurationResponse_IdentityCenterConfiguration = &sxF6y
+var DescribeIdentityProviderConfigurationResponse_PersonalAccessTokenConfiguration = &sYPmy
+
+var DescribeInboundDmarcSettingsRequest = &s8gVW
+var DescribeInboundDmarcSettingsRequest_OrganizationId = &sTeS1
+
+var DescribeInboundDmarcSettingsResponse = &sEY9R
+var DescribeInboundDmarcSettingsResponse_Enforced = &sJwWB
+
+var DescribeMailboxExportJobRequest = &sN5JV
+var DescribeMailboxExportJobRequest_JobId = &spBY5
+var DescribeMailboxExportJobRequest_OrganizationId = &svPxH
+
+var DescribeMailboxExportJobResponse = &slvFz
+var DescribeMailboxExportJobResponse_EntityId = &s1rZq
+var DescribeMailboxExportJobResponse_Description = &si1Tx
+var DescribeMailboxExportJobResponse_RoleArn = &s75rp
+var DescribeMailboxExportJobResponse_KmsKeyArn = &smkIK
+var DescribeMailboxExportJobResponse_S3BucketName = &sc4Dk
+var DescribeMailboxExportJobResponse_S3Prefix = &sxTkN
+var DescribeMailboxExportJobResponse_S3Path = &syWnz
+var DescribeMailboxExportJobResponse_EstimatedProgress = &s4Z8X
+var DescribeMailboxExportJobResponse_State = &sTfVp
+var DescribeMailboxExportJobResponse_ErrorInfo = &slYli
+var DescribeMailboxExportJobResponse_StartTime = &sFJbj
+var DescribeMailboxExportJobResponse_EndTime = &sd0Xa
+
+var DescribeOrganizationRequest = &sotxi
+var DescribeOrganizationRequest_OrganizationId = &sHoij
+
+var DescribeOrganizationResponse = &shZI7
+var DescribeOrganizationResponse_OrganizationId = &s4drM
+var DescribeOrganizationResponse_Alias = &s7HWW
+var DescribeOrganizationResponse_State = &sBkwM
+var DescribeOrganizationResponse_DirectoryId = &skFq2
+var DescribeOrganizationResponse_DirectoryType = &sPbj8
+var DescribeOrganizationResponse_DefaultMailDomain = &shiL5
+var DescribeOrganizationResponse_CompletedDate = &s1aBs
+var DescribeOrganizationResponse_ErrorMessage = &sRFFb
+var DescribeOrganizationResponse_ARN = &sOPBo
+var DescribeOrganizationResponse_MigrationAdmin = &sJzS6
+var DescribeOrganizationResponse_InteroperabilityEnabled = &s25QF
+
+var DescribeResourceRequest = &sA4lB
+var DescribeResourceRequest_OrganizationId = &seZpr
+var DescribeResourceRequest_ResourceId = &sRLFq
+
+var DescribeResourceResponse = &szOcq
+var DescribeResourceResponse_ResourceId = &sdzbQ
+var DescribeResourceResponse_Email = &swuka
+var DescribeResourceResponse_Name = &sUuSX
+var DescribeResourceResponse_Type = &sS7dJ
+var DescribeResourceResponse_BookingOptions = &sPd5q
+var DescribeResourceResponse_State = &sOWMR
+var DescribeResourceResponse_EnabledDate = &sjx0w
+var DescribeResourceResponse_DisabledDate = &srvG4
+var DescribeResourceResponse_Description = &szXvn
+var DescribeResourceResponse_HiddenFromGlobalAddressList = &ssmST
+
+var DescribeUserRequest = &sfXMS
+var DescribeUserRequest_OrganizationId = &sSHbv
+var DescribeUserRequest_UserId = &sLsv5
+
+var DescribeUserResponse = &sSh2r
+var DescribeUserResponse_UserId = &sHFH8
+var DescribeUserResponse_Name = &sbqWG
+var DescribeUserResponse_Email = &sxx1m
+var DescribeUserResponse_DisplayName = &sZ75d
+var DescribeUserResponse_State = &sjcVP
+var DescribeUserResponse_UserRole = &sCwhN
+var DescribeUserResponse_EnabledDate = &s2kpk
+var DescribeUserResponse_DisabledDate = &sgaGA
+var DescribeUserResponse_MailboxProvisionedDate = &sH0iI
+var DescribeUserResponse_MailboxDeprovisionedDate = &sxUII
+var DescribeUserResponse_FirstName = &sIkrg
+var DescribeUserResponse_LastName = &s77x6
+var DescribeUserResponse_HiddenFromGlobalAddressList = &senc7
+var DescribeUserResponse_Initials = &stTlF
+var DescribeUserResponse_Telephone = &s7EJ0
+var DescribeUserResponse_Street = &sDbhN
+var DescribeUserResponse_JobTitle = &sYCF1
+var DescribeUserResponse_City = &skchA
+var DescribeUserResponse_Company = &sYp1x
+var DescribeUserResponse_ZipCode = &sbu4F
+var DescribeUserResponse_Department = &s6SXo
+var DescribeUserResponse_Country = &sB9Va
+var DescribeUserResponse_Office = &sBk0o
+var DescribeUserResponse_IdentityProviderUserId = &scCC7
+var DescribeUserResponse_IdentityProviderIdentityStoreId = &sxmqC
+
+var DisassociateDelegateFromResourceRequest = &sSjc4
+var DisassociateDelegateFromResourceRequest_OrganizationId = &sDI5f
+var DisassociateDelegateFromResourceRequest_ResourceId = &ssavd
+var DisassociateDelegateFromResourceRequest_EntityId = &sI6G9
+
+var DisassociateDelegateFromResourceResponse = &sYPRc
+
+var DisassociateMemberFromGroupRequest = &s8P8T
+var DisassociateMemberFromGroupRequest_OrganizationId = &s8sby
+var DisassociateMemberFromGroupRequest_GroupId = &s5jqE
+var DisassociateMemberFromGroupRequest_MemberId = &sO7yX
+
+var DisassociateMemberFromGroupResponse = &sSh5e
+
+var GetAccessControlEffectRequest = &spvQ8
+var GetAccessControlEffectRequest_OrganizationId = &sDCJ5
+var GetAccessControlEffectRequest_IpAddress = &sI1H0
+var GetAccessControlEffectRequest_Action = &sCeir
+var GetAccessControlEffectRequest_UserId = &sUwWe
+var GetAccessControlEffectRequest_ImpersonationRoleId = &s747Z
+
+var GetAccessControlEffectResponse = &s8Llj
+var GetAccessControlEffectResponse_Effect = &sfZoL
+var GetAccessControlEffectResponse_MatchedRules = &sUbCh
+
+var GetDefaultRetentionPolicyRequest = &sT33P
+var GetDefaultRetentionPolicyRequest_OrganizationId = &sSBLJ
+
+var GetDefaultRetentionPolicyResponse = &shIKY
+var GetDefaultRetentionPolicyResponse_Id = &sgmXW
+var GetDefaultRetentionPolicyResponse_Name = &shnwt
+var GetDefaultRetentionPolicyResponse_Description = &sowiF
+var GetDefaultRetentionPolicyResponse_FolderConfigurations = &si5yt
+
+var GetImpersonationRoleEffectRequest = &s6xa0
+var GetImpersonationRoleEffectRequest_OrganizationId = &sqPco
+var GetImpersonationRoleEffectRequest_ImpersonationRoleId = &sRTNr
+var GetImpersonationRoleEffectRequest_TargetUser = &sAcWk
+
+var GetImpersonationRoleEffectResponse = &sMXro
+var GetImpersonationRoleEffectResponse_Type = &srGPG
+var GetImpersonationRoleEffectResponse_Effect = &sCGWv
+var GetImpersonationRoleEffectResponse_MatchedRules = &sTVw2
+
+var GetImpersonationRoleRequest = &sK8s4
+var GetImpersonationRoleRequest_OrganizationId = &sDeuq
+var GetImpersonationRoleRequest_ImpersonationRoleId = &sTdNR
+
+var GetImpersonationRoleResponse = &sA5My
+var GetImpersonationRoleResponse_ImpersonationRoleId = &sjv5Y
+var GetImpersonationRoleResponse_Name = &sZ5Wv
+var GetImpersonationRoleResponse_Type = &sLNQH
+var GetImpersonationRoleResponse_Description = &sPeF2
+var GetImpersonationRoleResponse_Rules = &sTFsH
+var GetImpersonationRoleResponse_DateCreated = &sF88O
+var GetImpersonationRoleResponse_DateModified = &sMyeW
+
+var GetMailboxDetailsRequest = &sBOuC
+var GetMailboxDetailsRequest_OrganizationId = &sRY6l
+var GetMailboxDetailsRequest_UserId = &sPuwE
+
+var GetMailboxDetailsResponse = &sY1GF
+var GetMailboxDetailsResponse_MailboxQuota = &sgZDG
+var GetMailboxDetailsResponse_MailboxSize = &sodav
+
+var GetMailDomainRequest = &sw2PY
+var GetMailDomainRequest_OrganizationId = &seaXD
+var GetMailDomainRequest_DomainName = &sXxPy
+
+var GetMailDomainResponse = &scy3X
+var GetMailDomainResponse_Records = &skvXj
+var GetMailDomainResponse_IsTestDomain = &sf5T3
+var GetMailDomainResponse_IsDefault = &sush1
+var GetMailDomainResponse_OwnershipVerificationStatus = &s8SCO
+var GetMailDomainResponse_DkimVerificationStatus = &srEHQ
+
+var GetMobileDeviceAccessEffectRequest = &scm6N
+var GetMobileDeviceAccessEffectRequest_OrganizationId = &sql5O
+var GetMobileDeviceAccessEffectRequest_DeviceType = &s8f71
+var GetMobileDeviceAccessEffectRequest_DeviceModel = &sk7J9
+var GetMobileDeviceAccessEffectRequest_DeviceOperatingSystem = &s83jr
+var GetMobileDeviceAccessEffectRequest_DeviceUserAgent = &svR21
+
+var GetMobileDeviceAccessEffectResponse = &sTPKm
+var GetMobileDeviceAccessEffectResponse_Effect = &sVs07
+var GetMobileDeviceAccessEffectResponse_MatchedRules = &sNcqV
+
+var GetMobileDeviceAccessOverrideRequest = &sVpkZ
+var GetMobileDeviceAccessOverrideRequest_OrganizationId = &sLgRD
+var GetMobileDeviceAccessOverrideRequest_UserId = &sstNX
+var GetMobileDeviceAccessOverrideRequest_DeviceId = &sfCox
+
+var GetMobileDeviceAccessOverrideResponse = &sEQjV
+var GetMobileDeviceAccessOverrideResponse_UserId = &sdnjL
+var GetMobileDeviceAccessOverrideResponse_DeviceId = &sSwbw
+var GetMobileDeviceAccessOverrideResponse_Effect = &sZE4Z
+var GetMobileDeviceAccessOverrideResponse_Description = &sP5qt
+var GetMobileDeviceAccessOverrideResponse_DateCreated = &s5xbd
+var GetMobileDeviceAccessOverrideResponse_DateModified = &soRdg
+
+var GetPersonalAccessTokenMetadataRequest = &sY35Z
+var GetPersonalAccessTokenMetadataRequest_OrganizationId = &sW4vR
+var GetPersonalAccessTokenMetadataRequest_PersonalAccessTokenId = &sUrx8
+
+var GetPersonalAccessTokenMetadataResponse = &sVsmm
+var GetPersonalAccessTokenMetadataResponse_PersonalAccessTokenId = &ssuw3
+var GetPersonalAccessTokenMetadataResponse_UserId = &s5xtY
+var GetPersonalAccessTokenMetadataResponse_Name = &sOty1
+var GetPersonalAccessTokenMetadataResponse_DateCreated = &sxzwm
+var GetPersonalAccessTokenMetadataResponse_DateLastUsed = &snPkm
+var GetPersonalAccessTokenMetadataResponse_ExpiresTime = &sTZxT
+var GetPersonalAccessTokenMetadataResponse_Scopes = &swmHg
+
+var ListAccessControlRulesRequest = &svBkL
+var ListAccessControlRulesRequest_OrganizationId = &sOUTC
+
+var ListAccessControlRulesResponse = &s1UKC
+var ListAccessControlRulesResponse_Rules = &sH8LJ
+
+var ListAliasesRequest = &sCC8E
+var ListAliasesRequest_OrganizationId = &sXClS
+var ListAliasesRequest_EntityId = &sbjEl
+var ListAliasesRequest_NextToken = &sJ0if
+var ListAliasesRequest_MaxResults = &sXnqL
+
+var ListAliasesResponse = &sPOHz
+var ListAliasesResponse_Aliases = &sElri
+var ListAliasesResponse_NextToken = &sJTaj
+
+var ListAvailabilityConfigurationsRequest = &sjhuD
+var ListAvailabilityConfigurationsRequest_OrganizationId = &sLajd
+var ListAvailabilityConfigurationsRequest_MaxResults = &s0L8M
+var ListAvailabilityConfigurationsRequest_NextToken = &slhUg
+
+var ListAvailabilityConfigurationsResponse = &s2jvb
+var ListAvailabilityConfigurationsResponse_AvailabilityConfigurations = &s3xD0
+var ListAvailabilityConfigurationsResponse_NextToken = &s0qBy
+
+var ListGroupMembersRequest = &swiXI
+var ListGroupMembersRequest_OrganizationId = &sHzcL
+var ListGroupMembersRequest_GroupId = &s75Z3
+var ListGroupMembersRequest_NextToken = &svPxN
+var ListGroupMembersRequest_MaxResults = &saxkg
+
+var ListGroupMembersResponse = &sXXF1
+var ListGroupMembersResponse_Members = &s6giH
+var ListGroupMembersResponse_NextToken = &s3Psx
+
+var ListGroupsForEntityRequest = &s6c6p
+var ListGroupsForEntityRequest_OrganizationId = &sskwu
+var ListGroupsForEntityRequest_EntityId = &sKe2x
+var ListGroupsForEntityRequest_Filters = &sQ9og
+var ListGroupsForEntityRequest_NextToken = &sYo8t
+var ListGroupsForEntityRequest_MaxResults = &ss0cP
+
+var ListGroupsForEntityResponse = &sizRv
+var ListGroupsForEntityResponse_Groups = &sOrEb
+var ListGroupsForEntityResponse_NextToken = &sLpqo
+
+var ListGroupsRequest = &slRfA
+var ListGroupsRequest_OrganizationId = &sVPXC
+var ListGroupsRequest_NextToken = &s7lZ6
+var ListGroupsRequest_MaxResults = &sOPuV
+var ListGroupsRequest_Filters = &sqPpa
+
+var ListGroupsResponse = &sER2J
+var ListGroupsResponse_Groups = &stXVM
+var ListGroupsResponse_NextToken = &snPxO
+
+var ListImpersonationRolesRequest = &sV21U
+var ListImpersonationRolesRequest_OrganizationId = &sBxrA
+var ListImpersonationRolesRequest_NextToken = &srPzH
+var ListImpersonationRolesRequest_MaxResults = &sTim0
+
+var ListImpersonationRolesResponse = &stxmj
+var ListImpersonationRolesResponse_Roles = &sGm6d
+var ListImpersonationRolesResponse_NextToken = &s3H6X
+
+var ListMailboxExportJobsRequest = &sLJmg
+var ListMailboxExportJobsRequest_OrganizationId = &s1ISx
+var ListMailboxExportJobsRequest_NextToken = &snNPI
+var ListMailboxExportJobsRequest_MaxResults = &spUaf
+
+var ListMailboxExportJobsResponse = &sOiSN
+var ListMailboxExportJobsResponse_Jobs = &sZZbs
+var ListMailboxExportJobsResponse_NextToken = &sZrXL
+
+var ListMailboxPermissionsRequest = &scMEs
+var ListMailboxPermissionsRequest_OrganizationId = &sdoZH
+var ListMailboxPermissionsRequest_EntityId = &spuUO
+var ListMailboxPermissionsRequest_NextToken = &sz3co
+var ListMailboxPermissionsRequest_MaxResults = &sQM3C
+
+var ListMailboxPermissionsResponse = &saNUz
+var ListMailboxPermissionsResponse_Permissions = &smRdG
+var ListMailboxPermissionsResponse_NextToken = &s1Wti
+
+var ListMailDomainsRequest = &se7M3
+var ListMailDomainsRequest_OrganizationId = &sSSHj
+var ListMailDomainsRequest_MaxResults = &s51Ki
+var ListMailDomainsRequest_NextToken = &srlaL
+
+var ListMailDomainsResponse = &spxui
+var ListMailDomainsResponse_MailDomains = &skCVq
+var ListMailDomainsResponse_NextToken = &sSX98
+
+var ListMobileDeviceAccessOverridesRequest = &sEBaU
+var ListMobileDeviceAccessOverridesRequest_OrganizationId = &sYmvZ
+var ListMobileDeviceAccessOverridesRequest_UserId = &sYkt4
+var ListMobileDeviceAccessOverridesRequest_DeviceId = &svDXS
+var ListMobileDeviceAccessOverridesRequest_NextToken = &sKAgJ
+var ListMobileDeviceAccessOverridesRequest_MaxResults = &stlg6
+
+var ListMobileDeviceAccessOverridesResponse = &stAP7
+var ListMobileDeviceAccessOverridesResponse_Overrides = &syf47
+var ListMobileDeviceAccessOverridesResponse_NextToken = &s0SAJ
+
+var ListMobileDeviceAccessRulesRequest = &sjskb
+var ListMobileDeviceAccessRulesRequest_OrganizationId = &sZyHz
+
+var ListMobileDeviceAccessRulesResponse = &shnmw
+var ListMobileDeviceAccessRulesResponse_Rules = &sIo0V
+
+var ListOrganizationsRequest = &sWp5e
+var ListOrganizationsRequest_NextToken = &smg5U
+var ListOrganizationsRequest_MaxResults = &s3Qv1
+
+var ListOrganizationsResponse = &s7IRE
+var ListOrganizationsResponse_OrganizationSummaries = &sy7ze
+var ListOrganizationsResponse_NextToken = &swsmq
+
+var ListPersonalAccessTokensRequest = &slv7J
+var ListPersonalAccessTokensRequest_OrganizationId = &sP5eY
+var ListPersonalAccessTokensRequest_UserId = &swVZO
+var ListPersonalAccessTokensRequest_NextToken = &sJjhc
+var ListPersonalAccessTokensRequest_MaxResults = &saWPx
+
+var ListPersonalAccessTokensResponse = &sTyMm
+var ListPersonalAccessTokensResponse_NextToken = &sYvex
+var ListPersonalAccessTokensResponse_PersonalAccessTokenSummaries = &skSDL
+
+var ListResourceDelegatesRequest = &soukf
+var ListResourceDelegatesRequest_OrganizationId = &s547x
+var ListResourceDelegatesRequest_ResourceId = &sbM8k
+var ListResourceDelegatesRequest_NextToken = &s4sbe
+var ListResourceDelegatesRequest_MaxResults = &sSYg5
+
+var ListResourceDelegatesResponse = &szK8p
+var ListResourceDelegatesResponse_Delegates = &sFH6M
+var ListResourceDelegatesResponse_NextToken = &s2F7X
+
+var ListResourcesRequest = &s6LoQ
+var ListResourcesRequest_OrganizationId = &sqJix
+var ListResourcesRequest_NextToken = &sm2eP
+var ListResourcesRequest_MaxResults = &sTfKm
+var ListResourcesRequest_Filters = &sZuO6
+
+var ListResourcesResponse = &sAxBx
+var ListResourcesResponse_Resources = &sVsyD
+var ListResourcesResponse_NextToken = &sSh6Y
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListUsersRequest = &sSB9s
+var ListUsersRequest_OrganizationId = &sPAq3
+var ListUsersRequest_NextToken = &sajtk
+var ListUsersRequest_MaxResults = &sCXLK
+var ListUsersRequest_Filters = &stqoS
+
+var ListUsersResponse = &s8GFG
+var ListUsersResponse_Users = &sXsaM
+var ListUsersResponse_NextToken = &sf8JU
+
+var PutAccessControlRuleRequest = &sT2Tj
+var PutAccessControlRuleRequest_Name = &sLuyr
+var PutAccessControlRuleRequest_Effect = &s2fTT
+var PutAccessControlRuleRequest_Description = &scY9d
+var PutAccessControlRuleRequest_IpRanges = &sTYP7
+var PutAccessControlRuleRequest_NotIpRanges = &sRunN
+var PutAccessControlRuleRequest_Actions = &slbbM
+var PutAccessControlRuleRequest_NotActions = &szmL1
+var PutAccessControlRuleRequest_UserIds = &sZTM8
+var PutAccessControlRuleRequest_NotUserIds = &s4V2C
+var PutAccessControlRuleRequest_OrganizationId = &s5gK4
+var PutAccessControlRuleRequest_ImpersonationRoleIds = &sjAtd
+var PutAccessControlRuleRequest_NotImpersonationRoleIds = &sdJoe
+
+var PutAccessControlRuleResponse = &sOYgI
+
+var PutEmailMonitoringConfigurationRequest = &soS87
+var PutEmailMonitoringConfigurationRequest_OrganizationId = &sjHrZ
+var PutEmailMonitoringConfigurationRequest_RoleArn = &sK1EO
+var PutEmailMonitoringConfigurationRequest_LogGroupArn = &sjoln
+
+var PutEmailMonitoringConfigurationResponse = &sUa5V
+
+var PutIdentityProviderConfigurationRequest = &s9Wop
+var PutIdentityProviderConfigurationRequest_OrganizationId = &sjDXM
+var PutIdentityProviderConfigurationRequest_AuthenticationMode = &szkPE
+var PutIdentityProviderConfigurationRequest_IdentityCenterConfiguration = &sx6QB
+var PutIdentityProviderConfigurationRequest_PersonalAccessTokenConfiguration = &sdZSQ
+
+var PutIdentityProviderConfigurationResponse = &sbFx0
+
+var PutInboundDmarcSettingsRequest = &sh7IM
+var PutInboundDmarcSettingsRequest_OrganizationId = &sTGGx
+var PutInboundDmarcSettingsRequest_Enforced = &sYWF0
+
+var PutInboundDmarcSettingsResponse = &skUEp
+
+var PutMailboxPermissionsRequest = &s1mCK
+var PutMailboxPermissionsRequest_OrganizationId = &seOZ4
+var PutMailboxPermissionsRequest_EntityId = &sVr6c
+var PutMailboxPermissionsRequest_GranteeId = &sCRWi
+var PutMailboxPermissionsRequest_PermissionValues = &suTqI
+
+var PutMailboxPermissionsResponse = &sgTwT
+
+var PutMobileDeviceAccessOverrideRequest = &sS7xs
+var PutMobileDeviceAccessOverrideRequest_OrganizationId = &syIJE
+var PutMobileDeviceAccessOverrideRequest_UserId = &s5Ala
+var PutMobileDeviceAccessOverrideRequest_DeviceId = &spyfG
+var PutMobileDeviceAccessOverrideRequest_Effect = &s75gO
+var PutMobileDeviceAccessOverrideRequest_Description = &sMEOW
+
+var PutMobileDeviceAccessOverrideResponse = &sjSQ7
+
+var PutRetentionPolicyRequest = &sxiQJ
+var PutRetentionPolicyRequest_OrganizationId = &sjKNi
+var PutRetentionPolicyRequest_Id = &sCv2P
+var PutRetentionPolicyRequest_Name = &swj7r
+var PutRetentionPolicyRequest_Description = &sxgWg
+var PutRetentionPolicyRequest_FolderConfigurations = &s7EKE
+
+var PutRetentionPolicyResponse = &sZ3Rg
+
+var RegisterMailDomainRequest = &sCmjP
+var RegisterMailDomainRequest_ClientToken = &sQP8i
+var RegisterMailDomainRequest_OrganizationId = &snMzy
+var RegisterMailDomainRequest_DomainName = &sIHaY
+
+var RegisterMailDomainResponse = &sRw6i
+
+var RegisterToWorkMailRequest = &sR5wC
+var RegisterToWorkMailRequest_OrganizationId = &sWfoF
+var RegisterToWorkMailRequest_EntityId = &sfyA6
+var RegisterToWorkMailRequest_Email = &sHpG9
+
+var RegisterToWorkMailResponse = &srlUI
+
+var ResetPasswordRequest = &sxcuh
+var ResetPasswordRequest_OrganizationId = &sE4rZ
+var ResetPasswordRequest_UserId = &stjXr
+var ResetPasswordRequest_Password = &suG04
+
+var ResetPasswordResponse = &sCPq3
+
+var StartMailboxExportJobRequest = &sEzXK
+var StartMailboxExportJobRequest_ClientToken = &sRR3Q
+var StartMailboxExportJobRequest_OrganizationId = &s4viP
+var StartMailboxExportJobRequest_EntityId = &seTcz
+var StartMailboxExportJobRequest_Description = &srHgV
+var StartMailboxExportJobRequest_RoleArn = &sychl
+var StartMailboxExportJobRequest_KmsKeyArn = &sa4HN
+var StartMailboxExportJobRequest_S3BucketName = &setnG
+var StartMailboxExportJobRequest_S3Prefix = &swnSM
+
+var StartMailboxExportJobResponse = &sybLh
+var StartMailboxExportJobResponse_JobId = &srqEx
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var TestAvailabilityConfigurationRequest = &sInhh
+var TestAvailabilityConfigurationRequest_OrganizationId = &sv0Q0
+var TestAvailabilityConfigurationRequest_DomainName = &snvLk
+var TestAvailabilityConfigurationRequest_EwsProvider = &sj8IR
+var TestAvailabilityConfigurationRequest_LambdaProvider = &s4inR
+
+var TestAvailabilityConfigurationResponse = &sLi3a
+var TestAvailabilityConfigurationResponse_TestPassed = &sBx3p
+var TestAvailabilityConfigurationResponse_FailureReason = &sYlPy
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAvailabilityConfigurationRequest = &seB7h
+var UpdateAvailabilityConfigurationRequest_OrganizationId = &sp2Af
+var UpdateAvailabilityConfigurationRequest_DomainName = &s7q3W
+var UpdateAvailabilityConfigurationRequest_EwsProvider = &sKxLr
+var UpdateAvailabilityConfigurationRequest_LambdaProvider = &szZbe
+
+var UpdateAvailabilityConfigurationResponse = &sGvHW
+
+var UpdateDefaultMailDomainRequest = &szx7t
+var UpdateDefaultMailDomainRequest_OrganizationId = &s7riW
+var UpdateDefaultMailDomainRequest_DomainName = &sLKwv
+
+var UpdateDefaultMailDomainResponse = &sPLbr
+
+var UpdateGroupRequest = &spjV1
+var UpdateGroupRequest_OrganizationId = &shxyB
+var UpdateGroupRequest_GroupId = &shaY1
+var UpdateGroupRequest_HiddenFromGlobalAddressList = &s7owi
+
+var UpdateGroupResponse = &sgBYo
+
+var UpdateImpersonationRoleRequest = &s4QHM
+var UpdateImpersonationRoleRequest_OrganizationId = &sFR75
+var UpdateImpersonationRoleRequest_ImpersonationRoleId = &sFHlG
+var UpdateImpersonationRoleRequest_Name = &sKStK
+var UpdateImpersonationRoleRequest_Type = &sgP8n
+var UpdateImpersonationRoleRequest_Description = &sxvG2
+var UpdateImpersonationRoleRequest_Rules = &sqywJ
+
+var UpdateImpersonationRoleResponse = &sIl7c
+
+var UpdateMailboxQuotaRequest = &scbo4
+var UpdateMailboxQuotaRequest_OrganizationId = &sGGYt
+var UpdateMailboxQuotaRequest_UserId = &svSq2
+var UpdateMailboxQuotaRequest_MailboxQuota = &sgo6q
+
+var UpdateMailboxQuotaResponse = &sQPZb
+
+var UpdateMobileDeviceAccessRuleRequest = &sQGWo
+var UpdateMobileDeviceAccessRuleRequest_OrganizationId = &sUN4r
+var UpdateMobileDeviceAccessRuleRequest_MobileDeviceAccessRuleId = &swDtT
+var UpdateMobileDeviceAccessRuleRequest_Name = &sugiH
+var UpdateMobileDeviceAccessRuleRequest_Description = &sM3A7
+var UpdateMobileDeviceAccessRuleRequest_Effect = &sJf3B
+var UpdateMobileDeviceAccessRuleRequest_DeviceTypes = &s2ZCe
+var UpdateMobileDeviceAccessRuleRequest_NotDeviceTypes = &s3BVp
+var UpdateMobileDeviceAccessRuleRequest_DeviceModels = &sKtyz
+var UpdateMobileDeviceAccessRuleRequest_NotDeviceModels = &sCluA
+var UpdateMobileDeviceAccessRuleRequest_DeviceOperatingSystems = &sssl7
+var UpdateMobileDeviceAccessRuleRequest_NotDeviceOperatingSystems = &sFvwg
+var UpdateMobileDeviceAccessRuleRequest_DeviceUserAgents = &sWlA3
+var UpdateMobileDeviceAccessRuleRequest_NotDeviceUserAgents = &sdu3W
+
+var UpdateMobileDeviceAccessRuleResponse = &s4b27
+
+var UpdatePrimaryEmailAddressRequest = &sdhvs
+var UpdatePrimaryEmailAddressRequest_OrganizationId = &s9tL3
+var UpdatePrimaryEmailAddressRequest_EntityId = &ssWmD
+var UpdatePrimaryEmailAddressRequest_Email = &sQDDT
+
+var UpdatePrimaryEmailAddressResponse = &sstvY
+
+var UpdateResourceRequest = &so1Bx
+var UpdateResourceRequest_OrganizationId = &shROm
+var UpdateResourceRequest_ResourceId = &sptcQ
+var UpdateResourceRequest_Name = &sZkRV
+var UpdateResourceRequest_BookingOptions = &s7nS5
+var UpdateResourceRequest_Description = &sp85R
+var UpdateResourceRequest_Type = &sQiDT
+var UpdateResourceRequest_HiddenFromGlobalAddressList = &sfLqv
+
+var UpdateResourceResponse = &s25jW
+
+var UpdateUserRequest = &s5WOX
+var UpdateUserRequest_OrganizationId = &sXKtv
+var UpdateUserRequest_UserId = &s2qfY
+var UpdateUserRequest_Role = &smTug
+var UpdateUserRequest_DisplayName = &sTDIE
+var UpdateUserRequest_FirstName = &sepnA
+var UpdateUserRequest_LastName = &seSuT
+var UpdateUserRequest_HiddenFromGlobalAddressList = &sjj2u
+var UpdateUserRequest_Initials = &sAXH6
+var UpdateUserRequest_Telephone = &sQD6W
+var UpdateUserRequest_Street = &soDkC
+var UpdateUserRequest_JobTitle = &sdvAM
+var UpdateUserRequest_City = &swleT
+var UpdateUserRequest_Company = &stKB0
+var UpdateUserRequest_ZipCode = &sNsl1
+var UpdateUserRequest_Department = &sT5RX
+var UpdateUserRequest_Country = &seWFb
+var UpdateUserRequest_Office = &s4z95
+var UpdateUserRequest_IdentityProviderUserId = &sIdeJ
+
+var UpdateUserResponse = &sfKX3
+
+var WorkMailService = &smithy.ServiceSchema{Schema: &sLDjE, Version: "2017-10-01"}

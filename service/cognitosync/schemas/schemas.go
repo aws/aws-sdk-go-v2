@@ -7,1130 +7,1008 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBulkPublish                                               smithy.SchemaExtensions
-	eDeleteDataset                                             smithy.SchemaExtensions
-	eDescribeDataset                                           smithy.SchemaExtensions
-	eDescribeIdentityPoolUsage                                 smithy.SchemaExtensions
-	eDescribeIdentityUsage                                     smithy.SchemaExtensions
-	eGetBulkPublishDetails                                     smithy.SchemaExtensions
-	eGetCognitoEvents                                          smithy.SchemaExtensions
-	eGetIdentityPoolConfiguration                              smithy.SchemaExtensions
-	eListDatasets                                              smithy.SchemaExtensions
-	eListIdentityPoolUsage                                     smithy.SchemaExtensions
-	eListRecords                                               smithy.SchemaExtensions
-	eRegisterDevice                                            smithy.SchemaExtensions
-	eSetCognitoEvents                                          smithy.SchemaExtensions
-	eSetIdentityPoolConfiguration                              smithy.SchemaExtensions
-	eSubscribeToDataset                                        smithy.SchemaExtensions
-	eUnsubscribeFromDataset                                    smithy.SchemaExtensions
-	eUpdateRecords                                             smithy.SchemaExtensions
-	e_AWSCognitoSyncService                                    smithy.SchemaExtensions
-	eAlreadyStreamedException                                  smithy.SchemaExtensions
-	eAlreadyStreamedException_message                          smithy.SchemaExtensions
-	e_ApplicationArn                                           smithy.SchemaExtensions
-	e_ApplicationArnList                                       smithy.SchemaExtensions
-	e_ApplicationArnList_member                                smithy.SchemaExtensions
-	e_AssumeRoleArn                                            smithy.SchemaExtensions
-	e_Boolean                                                  smithy.SchemaExtensions
-	eBulkPublishStatus                                         smithy.SchemaExtensions
-	eBulkPublishStatus_NOT_STARTED                             smithy.SchemaExtensions
-	eBulkPublishStatus_IN_PROGRESS                             smithy.SchemaExtensions
-	eBulkPublishStatus_FAILED                                  smithy.SchemaExtensions
-	eBulkPublishStatus_SUCCEEDED                               smithy.SchemaExtensions
-	e_ClientContext                                            smithy.SchemaExtensions
-	e_CognitoEventType                                         smithy.SchemaExtensions
-	eCognitoStreams                                            smithy.SchemaExtensions
-	eCognitoStreams_StreamName                                 smithy.SchemaExtensions
-	eCognitoStreams_RoleArn                                    smithy.SchemaExtensions
-	eCognitoStreams_StreamingStatus                            smithy.SchemaExtensions
-	eConcurrentModificationException                           smithy.SchemaExtensions
-	eConcurrentModificationException_message                   smithy.SchemaExtensions
-	eDataset                                                   smithy.SchemaExtensions
-	eDataset_IdentityId                                        smithy.SchemaExtensions
-	eDataset_DatasetName                                       smithy.SchemaExtensions
-	eDataset_CreationDate                                      smithy.SchemaExtensions
-	eDataset_LastModifiedDate                                  smithy.SchemaExtensions
-	eDataset_LastModifiedBy                                    smithy.SchemaExtensions
-	eDataset_DataStorage                                       smithy.SchemaExtensions
-	eDataset_NumRecords                                        smithy.SchemaExtensions
-	e_DatasetList                                              smithy.SchemaExtensions
-	e_DatasetList_member                                       smithy.SchemaExtensions
-	e_DatasetName                                              smithy.SchemaExtensions
-	e_Date                                                     smithy.SchemaExtensions
-	e_DeviceId                                                 smithy.SchemaExtensions
-	eDuplicateRequestException                                 smithy.SchemaExtensions
-	eDuplicateRequestException_message                         smithy.SchemaExtensions
-	e_Events                                                   smithy.SchemaExtensions
-	e_Events_key                                               smithy.SchemaExtensions
-	e_Events_value                                             smithy.SchemaExtensions
-	e_ExceptionMessage                                         smithy.SchemaExtensions
-	e_IdentityId                                               smithy.SchemaExtensions
-	e_IdentityPoolId                                           smithy.SchemaExtensions
-	eIdentityPoolUsage                                         smithy.SchemaExtensions
-	eIdentityPoolUsage_IdentityPoolId                          smithy.SchemaExtensions
-	eIdentityPoolUsage_SyncSessionsCount                       smithy.SchemaExtensions
-	eIdentityPoolUsage_DataStorage                             smithy.SchemaExtensions
-	eIdentityPoolUsage_LastModifiedDate                        smithy.SchemaExtensions
-	e_IdentityPoolUsageList                                    smithy.SchemaExtensions
-	e_IdentityPoolUsageList_member                             smithy.SchemaExtensions
-	eIdentityUsage                                             smithy.SchemaExtensions
-	eIdentityUsage_IdentityId                                  smithy.SchemaExtensions
-	eIdentityUsage_IdentityPoolId                              smithy.SchemaExtensions
-	eIdentityUsage_LastModifiedDate                            smithy.SchemaExtensions
-	eIdentityUsage_DatasetCount                                smithy.SchemaExtensions
-	eIdentityUsage_DataStorage                                 smithy.SchemaExtensions
-	e_Integer                                                  smithy.SchemaExtensions
-	e_IntegerString                                            smithy.SchemaExtensions
-	eInternalErrorException                                    smithy.SchemaExtensions
-	eInternalErrorException_message                            smithy.SchemaExtensions
-	eInvalidConfigurationException                             smithy.SchemaExtensions
-	eInvalidConfigurationException_message                     smithy.SchemaExtensions
-	eInvalidLambdaFunctionOutputException                      smithy.SchemaExtensions
-	eInvalidLambdaFunctionOutputException_message              smithy.SchemaExtensions
-	eInvalidParameterException                                 smithy.SchemaExtensions
-	eInvalidParameterException_message                         smithy.SchemaExtensions
-	e_LambdaFunctionArn                                        smithy.SchemaExtensions
-	eLambdaThrottledException                                  smithy.SchemaExtensions
-	eLambdaThrottledException_message                          smithy.SchemaExtensions
-	eLimitExceededException                                    smithy.SchemaExtensions
-	eLimitExceededException_message                            smithy.SchemaExtensions
-	e_Long                                                     smithy.SchemaExtensions
-	e_MergedDatasetNameList                                    smithy.SchemaExtensions
-	e_MergedDatasetNameList_member                             smithy.SchemaExtensions
-	eNotAuthorizedException                                    smithy.SchemaExtensions
-	eNotAuthorizedException_message                            smithy.SchemaExtensions
-	eOperation                                                 smithy.SchemaExtensions
-	eOperation_replace                                         smithy.SchemaExtensions
-	eOperation_remove                                          smithy.SchemaExtensions
-	ePlatform                                                  smithy.SchemaExtensions
-	ePlatform_APNS                                             smithy.SchemaExtensions
-	ePlatform_APNS_SANDBOX                                     smithy.SchemaExtensions
-	ePlatform_GCM                                              smithy.SchemaExtensions
-	ePlatform_ADM                                              smithy.SchemaExtensions
-	ePushSync                                                  smithy.SchemaExtensions
-	ePushSync_ApplicationArns                                  smithy.SchemaExtensions
-	ePushSync_RoleArn                                          smithy.SchemaExtensions
-	e_PushToken                                                smithy.SchemaExtensions
-	eRecord                                                    smithy.SchemaExtensions
-	eRecord_Key                                                smithy.SchemaExtensions
-	eRecord_Value                                              smithy.SchemaExtensions
-	eRecord_SyncCount                                          smithy.SchemaExtensions
-	eRecord_LastModifiedDate                                   smithy.SchemaExtensions
-	eRecord_LastModifiedBy                                     smithy.SchemaExtensions
-	eRecord_DeviceLastModifiedDate                             smithy.SchemaExtensions
-	e_RecordKey                                                smithy.SchemaExtensions
-	e_RecordList                                               smithy.SchemaExtensions
-	e_RecordList_member                                        smithy.SchemaExtensions
-	eRecordPatch                                               smithy.SchemaExtensions
-	eRecordPatch_Op                                            smithy.SchemaExtensions
-	eRecordPatch_Key                                           smithy.SchemaExtensions
-	eRecordPatch_Value                                         smithy.SchemaExtensions
-	eRecordPatch_SyncCount                                     smithy.SchemaExtensions
-	eRecordPatch_DeviceLastModifiedDate                        smithy.SchemaExtensions
-	e_RecordPatchList                                          smithy.SchemaExtensions
-	e_RecordPatchList_member                                   smithy.SchemaExtensions
-	e_RecordValue                                              smithy.SchemaExtensions
-	eResourceConflictException                                 smithy.SchemaExtensions
-	eResourceConflictException_message                         smithy.SchemaExtensions
-	eResourceNotFoundException                                 smithy.SchemaExtensions
-	eResourceNotFoundException_message                         smithy.SchemaExtensions
-	eStreamingStatus                                           smithy.SchemaExtensions
-	eStreamingStatus_ENABLED                                   smithy.SchemaExtensions
-	eStreamingStatus_DISABLED                                  smithy.SchemaExtensions
-	e_StreamName                                               smithy.SchemaExtensions
-	e_String                                                   smithy.SchemaExtensions
-	e_SyncSessionToken                                         smithy.SchemaExtensions
-	eTooManyRequestsException                                  smithy.SchemaExtensions
-	eTooManyRequestsException_message                          smithy.SchemaExtensions
-	eBulkPublishRequest                                        smithy.SchemaExtensions
-	eBulkPublishRequest_IdentityPoolId                         smithy.SchemaExtensions
-	eBulkPublishResponse                                       smithy.SchemaExtensions
-	eBulkPublishResponse_IdentityPoolId                        smithy.SchemaExtensions
-	eDeleteDatasetRequest                                      smithy.SchemaExtensions
-	eDeleteDatasetRequest_IdentityPoolId                       smithy.SchemaExtensions
-	eDeleteDatasetRequest_IdentityId                           smithy.SchemaExtensions
-	eDeleteDatasetRequest_DatasetName                          smithy.SchemaExtensions
-	eDeleteDatasetResponse                                     smithy.SchemaExtensions
-	eDeleteDatasetResponse_Dataset                             smithy.SchemaExtensions
-	eDescribeDatasetRequest                                    smithy.SchemaExtensions
-	eDescribeDatasetRequest_IdentityPoolId                     smithy.SchemaExtensions
-	eDescribeDatasetRequest_IdentityId                         smithy.SchemaExtensions
-	eDescribeDatasetRequest_DatasetName                        smithy.SchemaExtensions
-	eDescribeDatasetResponse                                   smithy.SchemaExtensions
-	eDescribeDatasetResponse_Dataset                           smithy.SchemaExtensions
-	eDescribeIdentityPoolUsageRequest                          smithy.SchemaExtensions
-	eDescribeIdentityPoolUsageRequest_IdentityPoolId           smithy.SchemaExtensions
-	eDescribeIdentityPoolUsageResponse                         smithy.SchemaExtensions
-	eDescribeIdentityPoolUsageResponse_IdentityPoolUsage       smithy.SchemaExtensions
-	eDescribeIdentityUsageRequest                              smithy.SchemaExtensions
-	eDescribeIdentityUsageRequest_IdentityPoolId               smithy.SchemaExtensions
-	eDescribeIdentityUsageRequest_IdentityId                   smithy.SchemaExtensions
-	eDescribeIdentityUsageResponse                             smithy.SchemaExtensions
-	eDescribeIdentityUsageResponse_IdentityUsage               smithy.SchemaExtensions
-	eGetBulkPublishDetailsRequest                              smithy.SchemaExtensions
-	eGetBulkPublishDetailsRequest_IdentityPoolId               smithy.SchemaExtensions
-	eGetBulkPublishDetailsResponse                             smithy.SchemaExtensions
-	eGetBulkPublishDetailsResponse_IdentityPoolId              smithy.SchemaExtensions
-	eGetBulkPublishDetailsResponse_BulkPublishStartTime        smithy.SchemaExtensions
-	eGetBulkPublishDetailsResponse_BulkPublishCompleteTime     smithy.SchemaExtensions
-	eGetBulkPublishDetailsResponse_BulkPublishStatus           smithy.SchemaExtensions
-	eGetBulkPublishDetailsResponse_FailureMessage              smithy.SchemaExtensions
-	eGetCognitoEventsRequest                                   smithy.SchemaExtensions
-	eGetCognitoEventsRequest_IdentityPoolId                    smithy.SchemaExtensions
-	eGetCognitoEventsResponse                                  smithy.SchemaExtensions
-	eGetCognitoEventsResponse_Events                           smithy.SchemaExtensions
-	eGetIdentityPoolConfigurationRequest                       smithy.SchemaExtensions
-	eGetIdentityPoolConfigurationRequest_IdentityPoolId        smithy.SchemaExtensions
-	eGetIdentityPoolConfigurationResponse                      smithy.SchemaExtensions
-	eGetIdentityPoolConfigurationResponse_IdentityPoolId       smithy.SchemaExtensions
-	eGetIdentityPoolConfigurationResponse_PushSync             smithy.SchemaExtensions
-	eGetIdentityPoolConfigurationResponse_CognitoStreams       smithy.SchemaExtensions
-	eListDatasetsRequest                                       smithy.SchemaExtensions
-	eListDatasetsRequest_IdentityPoolId                        smithy.SchemaExtensions
-	eListDatasetsRequest_IdentityId                            smithy.SchemaExtensions
-	eListDatasetsRequest_NextToken                             smithy.SchemaExtensions
-	eListDatasetsRequest_MaxResults                            smithy.SchemaExtensions
-	eListDatasetsResponse                                      smithy.SchemaExtensions
-	eListDatasetsResponse_Datasets                             smithy.SchemaExtensions
-	eListDatasetsResponse_Count                                smithy.SchemaExtensions
-	eListDatasetsResponse_NextToken                            smithy.SchemaExtensions
-	eListIdentityPoolUsageRequest                              smithy.SchemaExtensions
-	eListIdentityPoolUsageRequest_NextToken                    smithy.SchemaExtensions
-	eListIdentityPoolUsageRequest_MaxResults                   smithy.SchemaExtensions
-	eListIdentityPoolUsageResponse                             smithy.SchemaExtensions
-	eListIdentityPoolUsageResponse_IdentityPoolUsages          smithy.SchemaExtensions
-	eListIdentityPoolUsageResponse_MaxResults                  smithy.SchemaExtensions
-	eListIdentityPoolUsageResponse_Count                       smithy.SchemaExtensions
-	eListIdentityPoolUsageResponse_NextToken                   smithy.SchemaExtensions
-	eListRecordsRequest                                        smithy.SchemaExtensions
-	eListRecordsRequest_IdentityPoolId                         smithy.SchemaExtensions
-	eListRecordsRequest_IdentityId                             smithy.SchemaExtensions
-	eListRecordsRequest_DatasetName                            smithy.SchemaExtensions
-	eListRecordsRequest_LastSyncCount                          smithy.SchemaExtensions
-	eListRecordsRequest_NextToken                              smithy.SchemaExtensions
-	eListRecordsRequest_MaxResults                             smithy.SchemaExtensions
-	eListRecordsRequest_SyncSessionToken                       smithy.SchemaExtensions
-	eListRecordsResponse                                       smithy.SchemaExtensions
-	eListRecordsResponse_Records                               smithy.SchemaExtensions
-	eListRecordsResponse_NextToken                             smithy.SchemaExtensions
-	eListRecordsResponse_Count                                 smithy.SchemaExtensions
-	eListRecordsResponse_DatasetSyncCount                      smithy.SchemaExtensions
-	eListRecordsResponse_LastModifiedBy                        smithy.SchemaExtensions
-	eListRecordsResponse_MergedDatasetNames                    smithy.SchemaExtensions
-	eListRecordsResponse_DatasetExists                         smithy.SchemaExtensions
-	eListRecordsResponse_DatasetDeletedAfterRequestedSyncCount smithy.SchemaExtensions
-	eListRecordsResponse_SyncSessionToken                      smithy.SchemaExtensions
-	eRegisterDeviceRequest                                     smithy.SchemaExtensions
-	eRegisterDeviceRequest_IdentityPoolId                      smithy.SchemaExtensions
-	eRegisterDeviceRequest_IdentityId                          smithy.SchemaExtensions
-	eRegisterDeviceRequest_Platform                            smithy.SchemaExtensions
-	eRegisterDeviceRequest_Token                               smithy.SchemaExtensions
-	eRegisterDeviceResponse                                    smithy.SchemaExtensions
-	eRegisterDeviceResponse_DeviceId                           smithy.SchemaExtensions
-	eSetCognitoEventsRequest                                   smithy.SchemaExtensions
-	eSetCognitoEventsRequest_IdentityPoolId                    smithy.SchemaExtensions
-	eSetCognitoEventsRequest_Events                            smithy.SchemaExtensions
-	eSetIdentityPoolConfigurationRequest                       smithy.SchemaExtensions
-	eSetIdentityPoolConfigurationRequest_IdentityPoolId        smithy.SchemaExtensions
-	eSetIdentityPoolConfigurationRequest_PushSync              smithy.SchemaExtensions
-	eSetIdentityPoolConfigurationRequest_CognitoStreams        smithy.SchemaExtensions
-	eSetIdentityPoolConfigurationResponse                      smithy.SchemaExtensions
-	eSetIdentityPoolConfigurationResponse_IdentityPoolId       smithy.SchemaExtensions
-	eSetIdentityPoolConfigurationResponse_PushSync             smithy.SchemaExtensions
-	eSetIdentityPoolConfigurationResponse_CognitoStreams       smithy.SchemaExtensions
-	eSubscribeToDatasetRequest                                 smithy.SchemaExtensions
-	eSubscribeToDatasetRequest_IdentityPoolId                  smithy.SchemaExtensions
-	eSubscribeToDatasetRequest_IdentityId                      smithy.SchemaExtensions
-	eSubscribeToDatasetRequest_DatasetName                     smithy.SchemaExtensions
-	eSubscribeToDatasetRequest_DeviceId                        smithy.SchemaExtensions
-	eSubscribeToDatasetResponse                                smithy.SchemaExtensions
-	eUnsubscribeFromDatasetRequest                             smithy.SchemaExtensions
-	eUnsubscribeFromDatasetRequest_IdentityPoolId              smithy.SchemaExtensions
-	eUnsubscribeFromDatasetRequest_IdentityId                  smithy.SchemaExtensions
-	eUnsubscribeFromDatasetRequest_DatasetName                 smithy.SchemaExtensions
-	eUnsubscribeFromDatasetRequest_DeviceId                    smithy.SchemaExtensions
-	eUnsubscribeFromDatasetResponse                            smithy.SchemaExtensions
-	eUpdateRecordsRequest                                      smithy.SchemaExtensions
-	eUpdateRecordsRequest_IdentityPoolId                       smithy.SchemaExtensions
-	eUpdateRecordsRequest_IdentityId                           smithy.SchemaExtensions
-	eUpdateRecordsRequest_DatasetName                          smithy.SchemaExtensions
-	eUpdateRecordsRequest_DeviceId                             smithy.SchemaExtensions
-	eUpdateRecordsRequest_RecordPatches                        smithy.SchemaExtensions
-	eUpdateRecordsRequest_SyncSessionToken                     smithy.SchemaExtensions
-	eUpdateRecordsRequest_ClientContext                        smithy.SchemaExtensions
-	eUpdateRecordsResponse                                     smithy.SchemaExtensions
-	eUpdateRecordsResponse_Records                             smithy.SchemaExtensions
+const ns = "com.amazonaws.cognitosync"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iBulkPublish                          = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "BulkPublish"}
-	iDeleteDataset                        = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DeleteDataset"}
-	iDescribeDataset                      = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DescribeDataset"}
-	iDescribeIdentityPoolUsage            = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DescribeIdentityPoolUsage"}
-	iDescribeIdentityUsage                = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DescribeIdentityUsage"}
-	iGetBulkPublishDetails                = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "GetBulkPublishDetails"}
-	iGetCognitoEvents                     = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "GetCognitoEvents"}
-	iGetIdentityPoolConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "GetIdentityPoolConfiguration"}
-	iListDatasets                         = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ListDatasets"}
-	iListIdentityPoolUsage                = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ListIdentityPoolUsage"}
-	iListRecords                          = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ListRecords"}
-	iRegisterDevice                       = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "RegisterDevice"}
-	iSetCognitoEvents                     = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "SetCognitoEvents"}
-	iSetIdentityPoolConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "SetIdentityPoolConfiguration"}
-	iSubscribeToDataset                   = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "SubscribeToDataset"}
-	iUnsubscribeFromDataset               = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "UnsubscribeFromDataset"}
-	iUpdateRecords                        = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "UpdateRecords"}
-	i_AWSCognitoSyncService               = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "AWSCognitoSyncService"}
-	iAlreadyStreamedException             = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "AlreadyStreamedException"}
-	i_ApplicationArn                      = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ApplicationArn"}
-	i_ApplicationArnList                  = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ApplicationArnList"}
-	i_AssumeRoleArn                       = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "AssumeRoleArn"}
-	i_Boolean                             = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "Boolean"}
-	iBulkPublishStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "BulkPublishStatus"}
-	i_ClientContext                       = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ClientContext"}
-	i_CognitoEventType                    = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "CognitoEventType"}
-	iCognitoStreams                       = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "CognitoStreams"}
-	iConcurrentModificationException      = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ConcurrentModificationException"}
-	iDataset                              = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "Dataset"}
-	i_DatasetList                         = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DatasetList"}
-	i_DatasetName                         = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DatasetName"}
-	i_Date                                = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "Date"}
-	i_DeviceId                            = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DeviceId"}
-	iDuplicateRequestException            = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DuplicateRequestException"}
-	i_Events                              = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "Events"}
-	i_ExceptionMessage                    = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ExceptionMessage"}
-	i_IdentityId                          = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "IdentityId"}
-	i_IdentityPoolId                      = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "IdentityPoolId"}
-	iIdentityPoolUsage                    = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "IdentityPoolUsage"}
-	i_IdentityPoolUsageList               = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "IdentityPoolUsageList"}
-	iIdentityUsage                        = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "IdentityUsage"}
-	i_Integer                             = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "Integer"}
-	i_IntegerString                       = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "IntegerString"}
-	iInternalErrorException               = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "InternalErrorException"}
-	iInvalidConfigurationException        = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "InvalidConfigurationException"}
-	iInvalidLambdaFunctionOutputException = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "InvalidLambdaFunctionOutputException"}
-	iInvalidParameterException            = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "InvalidParameterException"}
-	i_LambdaFunctionArn                   = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "LambdaFunctionArn"}
-	iLambdaThrottledException             = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "LambdaThrottledException"}
-	iLimitExceededException               = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "LimitExceededException"}
-	i_Long                                = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "Long"}
-	i_MergedDatasetNameList               = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "MergedDatasetNameList"}
-	iNotAuthorizedException               = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "NotAuthorizedException"}
-	iOperation                            = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "Operation"}
-	iPlatform                             = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "Platform"}
-	iPushSync                             = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "PushSync"}
-	i_PushToken                           = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "PushToken"}
-	iRecord                               = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "Record"}
-	i_RecordKey                           = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "RecordKey"}
-	i_RecordList                          = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "RecordList"}
-	iRecordPatch                          = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "RecordPatch"}
-	i_RecordPatchList                     = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "RecordPatchList"}
-	i_RecordValue                         = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "RecordValue"}
-	iResourceConflictException            = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ResourceConflictException"}
-	iResourceNotFoundException            = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ResourceNotFoundException"}
-	iStreamingStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "StreamingStatus"}
-	i_StreamName                          = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "StreamName"}
-	i_String                              = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "String"}
-	i_SyncSessionToken                    = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "SyncSessionToken"}
-	iTooManyRequestsException             = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "TooManyRequestsException"}
-	iBulkPublishRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "BulkPublishRequest"}
-	iBulkPublishResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "BulkPublishResponse"}
-	iDeleteDatasetRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DeleteDatasetRequest"}
-	iDeleteDatasetResponse                = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DeleteDatasetResponse"}
-	iDescribeDatasetRequest               = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DescribeDatasetRequest"}
-	iDescribeDatasetResponse              = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DescribeDatasetResponse"}
-	iDescribeIdentityPoolUsageRequest     = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DescribeIdentityPoolUsageRequest"}
-	iDescribeIdentityPoolUsageResponse    = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DescribeIdentityPoolUsageResponse"}
-	iDescribeIdentityUsageRequest         = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DescribeIdentityUsageRequest"}
-	iDescribeIdentityUsageResponse        = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "DescribeIdentityUsageResponse"}
-	iGetBulkPublishDetailsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "GetBulkPublishDetailsRequest"}
-	iGetBulkPublishDetailsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "GetBulkPublishDetailsResponse"}
-	iGetCognitoEventsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "GetCognitoEventsRequest"}
-	iGetCognitoEventsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "GetCognitoEventsResponse"}
-	iGetIdentityPoolConfigurationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "GetIdentityPoolConfigurationRequest"}
-	iGetIdentityPoolConfigurationResponse = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "GetIdentityPoolConfigurationResponse"}
-	iListDatasetsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ListDatasetsRequest"}
-	iListDatasetsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ListDatasetsResponse"}
-	iListIdentityPoolUsageRequest         = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ListIdentityPoolUsageRequest"}
-	iListIdentityPoolUsageResponse        = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ListIdentityPoolUsageResponse"}
-	iListRecordsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ListRecordsRequest"}
-	iListRecordsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "ListRecordsResponse"}
-	iRegisterDeviceRequest                = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "RegisterDeviceRequest"}
-	iRegisterDeviceResponse               = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "RegisterDeviceResponse"}
-	iSetCognitoEventsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "SetCognitoEventsRequest"}
-	iSetIdentityPoolConfigurationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "SetIdentityPoolConfigurationRequest"}
-	iSetIdentityPoolConfigurationResponse = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "SetIdentityPoolConfigurationResponse"}
-	iSubscribeToDatasetRequest            = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "SubscribeToDatasetRequest"}
-	iSubscribeToDatasetResponse           = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "SubscribeToDatasetResponse"}
-	iUnsubscribeFromDatasetRequest        = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "UnsubscribeFromDatasetRequest"}
-	iUnsubscribeFromDatasetResponse       = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "UnsubscribeFromDatasetResponse"}
-	iUpdateRecordsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "UpdateRecordsRequest"}
-	iUpdateRecordsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.cognitosync", Name: "UpdateRecordsResponse"}
-	pUnit                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ejGsF,
+	ewXFO,
+	eaShK,
+	exMlI,
+	eZ0BJ,
+	eDwxd,
+	eya3k,
+	e0HxE,
+	eVarM,
+	etMwJ,
+	e1wSl,
+	eNdx1,
+	eBm4x,
+	ezp0i,
+	eDpxX,
+	eYSnt,
+	eMckD,
+	eni2q,
+	ezil1, eI01u,
+	eICym,
+	etZMR, eSEXJ,
+	eCWpZ,
+	eQ92R,
+	e3R9p, eX32Q, eIzDU, e2BIq, e5B2R,
+	erCgW,
+	eAmLK,
+	eYOzg, ezxBh, eHFRx, eFkmO,
+	eXhbY, eUGpQ,
+	eu0WY, eLklH, eQjhl, eL9ft, e9SBY, eRkWe, eY2lJ, eJ5CO,
+	e0ELF, eXRLe,
+	eP0jA,
+	eLagr,
+	ezueZ,
+	eLze2, e7lov,
+	ezw7a, e66Z5, eoauL,
+	e9iqi,
+	eNgEp,
+	eBXzg,
+	e7vvk, eacVB, env3K, e5wab, eEgTp,
+	e44Hg, edGwd,
+	edRyr, e5N8B, eXSCc, eHg9r, eSn9E, eAWRX,
+	eaffA,
+	epOpt,
+	eTIPd, eDNYb,
+	eYxdL, esgB9,
+	eT8zs, e1LON,
+	eYGNY, e0pch,
+	eooAp,
+	ek7lB, efuMK,
+	eeC8n, ejZ9s,
+	ehAv0,
+	eIxk0, eR3l0,
+	e6Yds, egaRT,
+	e9XJI, erA5g, ekhIq,
+	ewEgH, ebp6o, erdg8, eD144, e349t,
+	etgNJ, eG4XJ, el6o8,
+	eUxUf,
+	e9XKP, ejaGT, efl03, eFGwO, e6R2a, eQ7Ka, e46LU,
+	eNkdM,
+	exGZd, eTb3M,
+	elNeO, eUAAI, eJLk0, eWt9y, eMXJA, eyzQp,
+	ejM7P, eY7gC,
+	eCyK7,
+	eaY7k, eFElH,
+	evunP, ezfzD,
+	eRwkb, eDFBK, et9dC,
+	ehuRB,
+	eLdlk,
+	epEuD,
+	erBxz, eYs1K,
+	eEtHB, eixRh,
+	ezx95, evqTL,
+	e9MlC, eBVUf, ezc6u, ewYGZ,
+	eWmt3, eOhcM,
+	eahkt, etErL, eEOIf, eTZjd,
+	e9Ofd, e5ys5,
+	exq8Y, e004Z,
+	eBEQT, evn6q,
+	eq3bQ, eeowy, eix4j,
+	ekmbB, eXjrX,
+	eIvoR, eT2GA,
+	ePoPC, ebOzG, en7Jd, ek8of, etlad, eQzNT,
+	e3Egx, eJnPf,
+	e9dLI, eRypH,
+	eYZPM, eo1u8,
+	eDZKW, esrz7, eyUsu, egiTB,
+	eZ32p, eYsRr, eOfwd, eTSf2, ew2SY,
+	eZljo, eeUq1, ezRPR, eenpG,
+	eJ4Zk, eXTmG, eYOBo,
+	eF1fk, e0YAg, e11zE, ebS97, e4T9p,
+	esRex, eG6mt, e5BLC, eJ59m, euSoF, eumIB, ev6DT, ev0OT,
+	eZFyi, e7zD8, ejAt1, eB76h, eB67q, eITOx, eFO9T, eKaGw, esKoS, eEYAZ,
+	ehOV2, eOllp, eor2H, e6FaY, eqVvi,
+	er4zx, eVUWB,
+	ep0md, ecFEA, emrTg,
+	e7ho9, e0Khd, eTvPN, eRHDw,
+	enZ09, ez8Wi, e93Uw, etvy2,
+	e6mED, eTHXr, emrft, eLAtQ, eLyOD,
+	eJGNh,
+	euA3C, eKPcE, eTzWq, eGX9A, e7dIH,
+	eaEmT,
+	ereTI, ejUQZ, ea8wT, e0Ovk, e0u7D, emOg2, ej0Cy, ewOzl,
+	eBCzp, eMqCS smithy.SchemaExtensions
+
+var ijGsF = n("BulkPublish")
+var iwXFO = n("DeleteDataset")
+var iaShK = n("DescribeDataset")
+var ixMlI = n("DescribeIdentityPoolUsage")
+var iZ0BJ = n("DescribeIdentityUsage")
+var iDwxd = n("GetBulkPublishDetails")
+var iya3k = n("GetCognitoEvents")
+var i0HxE = n("GetIdentityPoolConfiguration")
+var iVarM = n("ListDatasets")
+var itMwJ = n("ListIdentityPoolUsage")
+var i1wSl = n("ListRecords")
+var iNdx1 = n("RegisterDevice")
+var iBm4x = n("SetCognitoEvents")
+var izp0i = n("SetIdentityPoolConfiguration")
+var iDpxX = n("SubscribeToDataset")
+var iYSnt = n("UnsubscribeFromDataset")
+var iMckD = n("UpdateRecords")
+var ini2q = n("AWSCognitoSyncService")
+var izil1 = n("AlreadyStreamedException")
+var iICym = n("ApplicationArn")
+var itZMR = n("ApplicationArnList")
+var iCWpZ = n("AssumeRoleArn")
+var iQ92R = n("Boolean")
+var i3R9p = n("BulkPublishStatus")
+var irCgW = n("ClientContext")
+var iAmLK = n("CognitoEventType")
+var iYOzg = n("CognitoStreams")
+var iXhbY = n("ConcurrentModificationException")
+var iu0WY = n("Dataset")
+var i0ELF = n("DatasetList")
+var iP0jA = n("DatasetName")
+var iLagr = n("Date")
+var izueZ = n("DeviceId")
+var iLze2 = n("DuplicateRequestException")
+var izw7a = n("Events")
+var i9iqi = n("ExceptionMessage")
+var iNgEp = n("IdentityId")
+var iBXzg = n("IdentityPoolId")
+var i7vvk = n("IdentityPoolUsage")
+var i44Hg = n("IdentityPoolUsageList")
+var idRyr = n("IdentityUsage")
+var iaffA = n("Integer")
+var ipOpt = n("IntegerString")
+var iTIPd = n("InternalErrorException")
+var iYxdL = n("InvalidConfigurationException")
+var iT8zs = n("InvalidLambdaFunctionOutputException")
+var iYGNY = n("InvalidParameterException")
+var iooAp = n("LambdaFunctionArn")
+var ik7lB = n("LambdaThrottledException")
+var ieC8n = n("LimitExceededException")
+var ihAv0 = n("Long")
+var iIxk0 = n("MergedDatasetNameList")
+var i6Yds = n("NotAuthorizedException")
+var i9XJI = n("Operation")
+var iwEgH = n("Platform")
+var itgNJ = n("PushSync")
+var iUxUf = n("PushToken")
+var i9XKP = n("Record")
+var iNkdM = n("RecordKey")
+var ixGZd = n("RecordList")
+var ilNeO = n("RecordPatch")
+var ijM7P = n("RecordPatchList")
+var iCyK7 = n("RecordValue")
+var iaY7k = n("ResourceConflictException")
+var ivunP = n("ResourceNotFoundException")
+var iRwkb = n("StreamingStatus")
+var ihuRB = n("StreamName")
+var iLdlk = n("String")
+var ipEuD = n("SyncSessionToken")
+var irBxz = n("TooManyRequestsException")
+var iEtHB = n("BulkPublishRequest")
+var izx95 = n("BulkPublishResponse")
+var i9MlC = n("DeleteDatasetRequest")
+var iWmt3 = n("DeleteDatasetResponse")
+var iahkt = n("DescribeDatasetRequest")
+var i9Ofd = n("DescribeDatasetResponse")
+var ixq8Y = n("DescribeIdentityPoolUsageRequest")
+var iBEQT = n("DescribeIdentityPoolUsageResponse")
+var iq3bQ = n("DescribeIdentityUsageRequest")
+var ikmbB = n("DescribeIdentityUsageResponse")
+var iIvoR = n("GetBulkPublishDetailsRequest")
+var iPoPC = n("GetBulkPublishDetailsResponse")
+var i3Egx = n("GetCognitoEventsRequest")
+var i9dLI = n("GetCognitoEventsResponse")
+var iYZPM = n("GetIdentityPoolConfigurationRequest")
+var iDZKW = n("GetIdentityPoolConfigurationResponse")
+var iZ32p = n("ListDatasetsRequest")
+var iZljo = n("ListDatasetsResponse")
+var iJ4Zk = n("ListIdentityPoolUsageRequest")
+var iF1fk = n("ListIdentityPoolUsageResponse")
+var isRex = n("ListRecordsRequest")
+var iZFyi = n("ListRecordsResponse")
+var ihOV2 = n("RegisterDeviceRequest")
+var ir4zx = n("RegisterDeviceResponse")
+var ip0md = n("SetCognitoEventsRequest")
+var i7ho9 = n("SetIdentityPoolConfigurationRequest")
+var inZ09 = n("SetIdentityPoolConfigurationResponse")
+var i6mED = n("SubscribeToDatasetRequest")
+var iJGNh = n("SubscribeToDatasetResponse")
+var iuA3C = n("UnsubscribeFromDatasetRequest")
+var iaEmT = n("UnsubscribeFromDatasetResponse")
+var ireTI = n("UpdateRecordsRequest")
+var iBCzp = n("UpdateRecordsResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/identitypools/{IdentityPoolId}/bulkpublish",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}",
-	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/identitypools/{IdentityPoolId}",
-	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/identitypools/{IdentityPoolId}/identities/{IdentityId}",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/identitypools/{IdentityPoolId}/getBulkPublishDetails",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/identitypools/{IdentityPoolId}/events",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/identitypools/{IdentityPoolId}/configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/identitypools",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}/records",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/identitypools/{IdentityPoolId}/identity/{IdentityId}/device",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/identitypools/{IdentityPoolId}/events",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/identitypools/{IdentityPoolId}/configuration",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}/subscriptions/{DeviceId}",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}/subscriptions/{DeviceId}",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://cognito-sync.amazonaws.com/doc/2014-06-30/"}}, DirectMask: 0x8000}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AlreadyStreamed",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/identitypools/{IdentityPoolId}",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/identitypools/{IdentityPoolId}/identities/{IdentityId}",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/identitypools/{IdentityPoolId}/getBulkPublishDetails",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/identitypools/{IdentityPoolId}/events",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/identitypools/{IdentityPoolId}/configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/identitypools",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}/records",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/identitypools/{IdentityPoolId}/identity/{IdentityId}/device",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/identitypools/{IdentityPoolId}/events",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/identitypools/{IdentityPoolId}/configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}/subscriptions/{DeviceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}/subscriptions/{DeviceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://cognito-sync.amazonaws.com/doc/2014-06-30/"}}, DirectMask: 0x8000}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AlreadyStreamed",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConcurrentModification",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConcurrentModification",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DuplicateRequest",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DuplicateRequest",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalError",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalError",
 	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidConfiguration",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidConfiguration",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidLambdaFunctionOutput",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidLambdaFunctionOutput",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameter",
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameter",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LambdaThrottled",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LambdaThrottled",
 	StatusCode: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LimitExceeded",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LimitExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NotAuthorizedError",
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NotAuthorizedError",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceConflict",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceConflict",
 	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFound",
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TooManyRequests",
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TooManyRequests",
 	StatusCode: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "lastSyncCount"}}, DirectMask: 0x10}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "syncSessionToken"}}, DirectMask: 0x10}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-Client-Context"}}, DirectMask: 0x80}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "lastSyncCount"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "syncSessionToken"}}, DirectMask: 0x10}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-Client-Context"}}, DirectMask: 0x80}
 
-var mAlreadyStreamedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAlreadyStreamedException_message}}
-var m_ApplicationArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplicationArnList_member}}
-var mBulkPublishStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sBulkPublishStatus_NOT_STARTED, &sBulkPublishStatus_IN_PROGRESS, &sBulkPublishStatus_FAILED, &sBulkPublishStatus_SUCCEEDED}}
-var mCognitoStreams = smithy.SchemaMembers{List: []*smithy.Schema{&sCognitoStreams_StreamName, &sCognitoStreams_RoleArn, &sCognitoStreams_StreamingStatus}}
-var mConcurrentModificationException = smithy.SchemaMembers{List: []*smithy.Schema{&sConcurrentModificationException_message}}
-var mDataset = smithy.SchemaMembers{List: []*smithy.Schema{&sDataset_IdentityId, &sDataset_DatasetName, &sDataset_CreationDate, &sDataset_LastModifiedDate, &sDataset_LastModifiedBy, &sDataset_DataStorage, &sDataset_NumRecords}}
-var m_DatasetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatasetList_member}}
-var mDuplicateRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicateRequestException_message}}
-var m_Events = smithy.SchemaMembers{List: []*smithy.Schema{&s_Events_key, &s_Events_value}}
-var mIdentityPoolUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityPoolUsage_IdentityPoolId, &sIdentityPoolUsage_SyncSessionsCount, &sIdentityPoolUsage_DataStorage, &sIdentityPoolUsage_LastModifiedDate}}
-var m_IdentityPoolUsageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdentityPoolUsageList_member}}
-var mIdentityUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityUsage_IdentityId, &sIdentityUsage_IdentityPoolId, &sIdentityUsage_LastModifiedDate, &sIdentityUsage_DatasetCount, &sIdentityUsage_DataStorage}}
-var mInternalErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalErrorException_message}}
-var mInvalidConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidConfigurationException_message}}
-var mInvalidLambdaFunctionOutputException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidLambdaFunctionOutputException_message}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_message}}
-var mLambdaThrottledException = smithy.SchemaMembers{List: []*smithy.Schema{&sLambdaThrottledException_message}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_message}}
-var m_MergedDatasetNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MergedDatasetNameList_member}}
-var mNotAuthorizedException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotAuthorizedException_message}}
-var mOperation = smithy.SchemaMembers{List: []*smithy.Schema{&sOperation_replace, &sOperation_remove}}
-var mPlatform = smithy.SchemaMembers{List: []*smithy.Schema{&sPlatform_APNS, &sPlatform_APNS_SANDBOX, &sPlatform_GCM, &sPlatform_ADM}}
-var mPushSync = smithy.SchemaMembers{List: []*smithy.Schema{&sPushSync_ApplicationArns, &sPushSync_RoleArn}}
-var mRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sRecord_Key, &sRecord_Value, &sRecord_SyncCount, &sRecord_LastModifiedDate, &sRecord_LastModifiedBy, &sRecord_DeviceLastModifiedDate}}
-var m_RecordList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecordList_member}}
-var mRecordPatch = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordPatch_Op, &sRecordPatch_Key, &sRecordPatch_Value, &sRecordPatch_SyncCount, &sRecordPatch_DeviceLastModifiedDate}}
-var m_RecordPatchList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecordPatchList_member}}
-var mResourceConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceConflictException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mStreamingStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamingStatus_ENABLED, &sStreamingStatus_DISABLED}}
-var mTooManyRequestsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyRequestsException_message}}
-var mBulkPublishRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBulkPublishRequest_IdentityPoolId}}
-var mBulkPublishResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBulkPublishResponse_IdentityPoolId}}
-var mDeleteDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDatasetRequest_IdentityPoolId, &sDeleteDatasetRequest_IdentityId, &sDeleteDatasetRequest_DatasetName}}
-var mDeleteDatasetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDatasetResponse_Dataset}}
-var mDescribeDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDatasetRequest_IdentityPoolId, &sDescribeDatasetRequest_IdentityId, &sDescribeDatasetRequest_DatasetName}}
-var mDescribeDatasetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDatasetResponse_Dataset}}
-var mDescribeIdentityPoolUsageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeIdentityPoolUsageRequest_IdentityPoolId}}
-var mDescribeIdentityPoolUsageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeIdentityPoolUsageResponse_IdentityPoolUsage}}
-var mDescribeIdentityUsageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeIdentityUsageRequest_IdentityPoolId, &sDescribeIdentityUsageRequest_IdentityId}}
-var mDescribeIdentityUsageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeIdentityUsageResponse_IdentityUsage}}
-var mGetBulkPublishDetailsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBulkPublishDetailsRequest_IdentityPoolId}}
-var mGetBulkPublishDetailsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBulkPublishDetailsResponse_IdentityPoolId, &sGetBulkPublishDetailsResponse_BulkPublishStartTime, &sGetBulkPublishDetailsResponse_BulkPublishCompleteTime, &sGetBulkPublishDetailsResponse_BulkPublishStatus, &sGetBulkPublishDetailsResponse_FailureMessage}}
-var mGetCognitoEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCognitoEventsRequest_IdentityPoolId}}
-var mGetCognitoEventsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCognitoEventsResponse_Events}}
-var mGetIdentityPoolConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIdentityPoolConfigurationRequest_IdentityPoolId}}
-var mGetIdentityPoolConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIdentityPoolConfigurationResponse_IdentityPoolId, &sGetIdentityPoolConfigurationResponse_PushSync, &sGetIdentityPoolConfigurationResponse_CognitoStreams}}
-var mListDatasetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatasetsRequest_IdentityPoolId, &sListDatasetsRequest_IdentityId, &sListDatasetsRequest_NextToken, &sListDatasetsRequest_MaxResults}}
-var mListDatasetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatasetsResponse_Datasets, &sListDatasetsResponse_Count, &sListDatasetsResponse_NextToken}}
-var mListIdentityPoolUsageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListIdentityPoolUsageRequest_NextToken, &sListIdentityPoolUsageRequest_MaxResults}}
-var mListIdentityPoolUsageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListIdentityPoolUsageResponse_IdentityPoolUsages, &sListIdentityPoolUsageResponse_MaxResults, &sListIdentityPoolUsageResponse_Count, &sListIdentityPoolUsageResponse_NextToken}}
-var mListRecordsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecordsRequest_IdentityPoolId, &sListRecordsRequest_IdentityId, &sListRecordsRequest_DatasetName, &sListRecordsRequest_LastSyncCount, &sListRecordsRequest_NextToken, &sListRecordsRequest_MaxResults, &sListRecordsRequest_SyncSessionToken}}
-var mListRecordsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecordsResponse_Records, &sListRecordsResponse_NextToken, &sListRecordsResponse_Count, &sListRecordsResponse_DatasetSyncCount, &sListRecordsResponse_LastModifiedBy, &sListRecordsResponse_MergedDatasetNames, &sListRecordsResponse_DatasetExists, &sListRecordsResponse_DatasetDeletedAfterRequestedSyncCount, &sListRecordsResponse_SyncSessionToken}, Hash: &hListRecordsResponse}
-var mRegisterDeviceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterDeviceRequest_IdentityPoolId, &sRegisterDeviceRequest_IdentityId, &sRegisterDeviceRequest_Platform, &sRegisterDeviceRequest_Token}}
-var mRegisterDeviceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterDeviceResponse_DeviceId}}
-var mSetCognitoEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSetCognitoEventsRequest_IdentityPoolId, &sSetCognitoEventsRequest_Events}}
-var mSetIdentityPoolConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSetIdentityPoolConfigurationRequest_IdentityPoolId, &sSetIdentityPoolConfigurationRequest_PushSync, &sSetIdentityPoolConfigurationRequest_CognitoStreams}}
-var mSetIdentityPoolConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSetIdentityPoolConfigurationResponse_IdentityPoolId, &sSetIdentityPoolConfigurationResponse_PushSync, &sSetIdentityPoolConfigurationResponse_CognitoStreams}}
-var mSubscribeToDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscribeToDatasetRequest_IdentityPoolId, &sSubscribeToDatasetRequest_IdentityId, &sSubscribeToDatasetRequest_DatasetName, &sSubscribeToDatasetRequest_DeviceId}}
-var mUnsubscribeFromDatasetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsubscribeFromDatasetRequest_IdentityPoolId, &sUnsubscribeFromDatasetRequest_IdentityId, &sUnsubscribeFromDatasetRequest_DatasetName, &sUnsubscribeFromDatasetRequest_DeviceId}}
-var mUpdateRecordsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecordsRequest_IdentityPoolId, &sUpdateRecordsRequest_IdentityId, &sUpdateRecordsRequest_DatasetName, &sUpdateRecordsRequest_DeviceId, &sUpdateRecordsRequest_RecordPatches, &sUpdateRecordsRequest_SyncSessionToken, &sUpdateRecordsRequest_ClientContext}}
-var mUpdateRecordsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecordsResponse_Records}}
+var mzil1 = l(&sI01u)
+var mtZMR = l(&sSEXJ)
+var m3R9p = l(&sX32Q, &sIzDU, &s2BIq, &s5B2R)
+var mYOzg = l(&szxBh, &sHFRx, &sFkmO)
+var mXhbY = l(&sUGpQ)
+var mu0WY = l(&sLklH, &sQjhl, &sL9ft, &s9SBY, &sRkWe, &sY2lJ, &sJ5CO)
+var m0ELF = l(&sXRLe)
+var mLze2 = l(&s7lov)
+var mzw7a = l(&s66Z5, &soauL)
+var m7vvk = l(&sacVB, &snv3K, &s5wab, &sEgTp)
+var m44Hg = l(&sdGwd)
+var mdRyr = l(&s5N8B, &sXSCc, &sHg9r, &sSn9E, &sAWRX)
+var mTIPd = l(&sDNYb)
+var mYxdL = l(&ssgB9)
+var mT8zs = l(&s1LON)
+var mYGNY = l(&s0pch)
+var mk7lB = l(&sfuMK)
+var meC8n = l(&sjZ9s)
+var mIxk0 = l(&sR3l0)
+var m6Yds = l(&sgaRT)
+var m9XJI = l(&srA5g, &skhIq)
+var mwEgH = l(&sbp6o, &srdg8, &sD144, &s349t)
+var mtgNJ = l(&sG4XJ, &sl6o8)
+var m9XKP = l(&sjaGT, &sfl03, &sFGwO, &s6R2a, &sQ7Ka, &s46LU)
+var mxGZd = l(&sTb3M)
+var mlNeO = l(&sUAAI, &sJLk0, &sWt9y, &sMXJA, &syzQp)
+var mjM7P = l(&sY7gC)
+var maY7k = l(&sFElH)
+var mvunP = l(&szfzD)
+var mRwkb = l(&sDFBK, &st9dC)
+var mrBxz = l(&sYs1K)
+var mEtHB = l(&sixRh)
+var mzx95 = l(&svqTL)
+var m9MlC = l(&sBVUf, &szc6u, &swYGZ)
+var mWmt3 = l(&sOhcM)
+var mahkt = l(&stErL, &sEOIf, &sTZjd)
+var m9Ofd = l(&s5ys5)
+var mxq8Y = l(&s004Z)
+var mBEQT = l(&svn6q)
+var mq3bQ = l(&seowy, &six4j)
+var mkmbB = l(&sXjrX)
+var mIvoR = l(&sT2GA)
+var mPoPC = l(&sbOzG, &sn7Jd, &sk8of, &stlad, &sQzNT)
+var m3Egx = l(&sJnPf)
+var m9dLI = l(&sRypH)
+var mYZPM = l(&so1u8)
+var mDZKW = l(&ssrz7, &syUsu, &sgiTB)
+var mZ32p = l(&sYsRr, &sOfwd, &sTSf2, &sw2SY)
+var mZljo = l(&seUq1, &szRPR, &senpG)
+var mJ4Zk = l(&sXTmG, &sYOBo)
+var mF1fk = l(&s0YAg, &s11zE, &sbS97, &s4T9p)
+var msRex = l(&sG6mt, &s5BLC, &sJ59m, &suSoF, &sumIB, &sv6DT, &sv0OT)
+var mZFyi = lh(&hZFyi, &s7zD8, &sjAt1, &sB76h, &sB67q, &sITOx, &sFO9T, &sKaGw, &ssKoS, &sEYAZ)
+var mhOV2 = l(&sOllp, &sor2H, &s6FaY, &sqVvi)
+var mr4zx = l(&sVUWB)
+var mp0md = l(&scFEA, &smrTg)
+var m7ho9 = l(&s0Khd, &sTvPN, &sRHDw)
+var mnZ09 = l(&sz8Wi, &s93Uw, &stvy2)
+var m6mED = l(&sTHXr, &smrft, &sLAtQ, &sLyOD)
+var muA3C = l(&sKPcE, &sTzWq, &sGX9A, &s7dIH)
+var mreTI = l(&sjUQZ, &sa8wT, &s0Ovk, &s0u7D, &smOg2, &sj0Cy, &swOzl)
+var mBCzp = l(&sMqCS)
 
-var hListRecordsResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hZFyi = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 8, 0, 0, 0, 0, 0, 2, 0, 0, 3, 0, 6, 7, 0, 0, 0, 0, 0, 0, 5, 0, 4, 9,
 	1, 0, 0, 0, 0, 0, 0, 0,
 }}
 
-var sBulkPublish = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBulkPublish, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eBulkPublish})
-var sDeleteDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataset, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataset})
-var sDescribeDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDataset, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDataset})
-var sDescribeIdentityPoolUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeIdentityPoolUsage, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDescribeIdentityPoolUsage})
-var sDescribeIdentityUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeIdentityUsage, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDescribeIdentityUsage})
-var sGetBulkPublishDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBulkPublishDetails, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetBulkPublishDetails})
-var sGetCognitoEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCognitoEvents, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetCognitoEvents})
-var sGetIdentityPoolConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIdentityPoolConfiguration, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetIdentityPoolConfiguration})
-var sListDatasets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasets, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListDatasets})
-var sListIdentityPoolUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdentityPoolUsage, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListIdentityPoolUsage})
-var sListRecords = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecords, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListRecords})
-var sRegisterDevice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterDevice, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eRegisterDevice})
-var sSetCognitoEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetCognitoEvents, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eSetCognitoEvents})
-var sSetIdentityPoolConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetIdentityPoolConfiguration, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eSetIdentityPoolConfiguration})
-var sSubscribeToDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribeToDataset, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eSubscribeToDataset})
-var sUnsubscribeFromDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsubscribeFromDataset, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eUnsubscribeFromDataset})
-var sUpdateRecords = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecords, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRecords})
-var s_AWSCognitoSyncService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSCognitoSyncService, Traits: &t17, Type: smithy.ShapeTypeService, Ext: &e_AWSCognitoSyncService})
-var sAlreadyStreamedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlreadyStreamedException, Members: &mAlreadyStreamedException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eAlreadyStreamedException})
-var sAlreadyStreamedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAlreadyStreamedException_message})
-var s_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &e_ApplicationArn})
-var s_ApplicationArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationArnList, Members: &m_ApplicationArnList, Type: smithy.ShapeTypeList, Ext: &e_ApplicationArnList})
-var s_ApplicationArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &e_ApplicationArnList_member})
-var s_AssumeRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssumeRoleArn, Type: smithy.ShapeTypeString, Ext: &e_AssumeRoleArn})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var sBulkPublishStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBulkPublishStatus, Members: &mBulkPublishStatus, Type: smithy.ShapeTypeEnum, Ext: &eBulkPublishStatus})
-var sBulkPublishStatus_NOT_STARTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_STARTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBulkPublishStatus_NOT_STARTED})
-var sBulkPublishStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBulkPublishStatus_IN_PROGRESS})
-var sBulkPublishStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBulkPublishStatus_FAILED})
-var sBulkPublishStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBulkPublishStatus_SUCCEEDED})
-var s_ClientContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientContext, Type: smithy.ShapeTypeString, Ext: &e_ClientContext})
-var s_CognitoEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CognitoEventType, Type: smithy.ShapeTypeString, Ext: &e_CognitoEventType})
-var sCognitoStreams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCognitoStreams, Members: &mCognitoStreams, Type: smithy.ShapeTypeStructure, Ext: &eCognitoStreams})
-var sCognitoStreams_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eCognitoStreams_StreamName})
-var sCognitoStreams_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_AssumeRoleArn, Type: smithy.ShapeTypeString, Ext: &eCognitoStreams_RoleArn})
-var sCognitoStreams_StreamingStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamingStatus", ID: &iStreamingStatus, Members: &mStreamingStatus, Type: smithy.ShapeTypeEnum, Ext: &eCognitoStreams_StreamingStatus})
-var sConcurrentModificationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConcurrentModificationException, Members: &mConcurrentModificationException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eConcurrentModificationException})
-var sConcurrentModificationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConcurrentModificationException_message})
-var sDataset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataset, Members: &mDataset, Type: smithy.ShapeTypeStructure, Ext: &eDataset})
-var sDataset_IdentityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityId", ID: &i_IdentityId, Type: smithy.ShapeTypeString, Ext: &eDataset_IdentityId})
-var sDataset_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &eDataset_DatasetName})
-var sDataset_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDataset_CreationDate})
-var sDataset_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDataset_LastModifiedDate})
-var sDataset_LastModifiedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedBy", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDataset_LastModifiedBy})
-var sDataset_DataStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataStorage", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eDataset_DataStorage})
-var sDataset_NumRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumRecords", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eDataset_NumRecords})
-var s_DatasetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetList, Members: &m_DatasetList, Type: smithy.ShapeTypeList, Ext: &e_DatasetList})
-var s_DatasetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataset, Members: &mDataset, Type: smithy.ShapeTypeStructure, Ext: &e_DatasetList_member})
-var s_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatasetName, Type: smithy.ShapeTypeString, Ext: &e_DatasetName})
-var s_Date = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &e_Date})
-var s_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceId, Type: smithy.ShapeTypeString, Ext: &e_DeviceId})
-var sDuplicateRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicateRequestException, Members: &mDuplicateRequestException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eDuplicateRequestException})
-var sDuplicateRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDuplicateRequestException_message})
-var s_Events = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Events, Members: &m_Events, Type: smithy.ShapeTypeMap, Ext: &e_Events})
-var s_Events_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_CognitoEventType, Type: smithy.ShapeTypeString, Ext: &e_Events_key})
-var s_Events_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_LambdaFunctionArn, Type: smithy.ShapeTypeString, Ext: &e_Events_value})
-var s_ExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ExceptionMessage})
-var s_IdentityId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityId, Type: smithy.ShapeTypeString, Ext: &e_IdentityId})
-var s_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityPoolId, Type: smithy.ShapeTypeString, Ext: &e_IdentityPoolId})
-var sIdentityPoolUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityPoolUsage, Members: &mIdentityPoolUsage, Type: smithy.ShapeTypeStructure, Ext: &eIdentityPoolUsage})
-var sIdentityPoolUsage_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Type: smithy.ShapeTypeString, Ext: &eIdentityPoolUsage_IdentityPoolId})
-var sIdentityPoolUsage_SyncSessionsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SyncSessionsCount", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eIdentityPoolUsage_SyncSessionsCount})
-var sIdentityPoolUsage_DataStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataStorage", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eIdentityPoolUsage_DataStorage})
-var sIdentityPoolUsage_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eIdentityPoolUsage_LastModifiedDate})
-var s_IdentityPoolUsageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityPoolUsageList, Members: &m_IdentityPoolUsageList, Type: smithy.ShapeTypeList, Ext: &e_IdentityPoolUsageList})
-var s_IdentityPoolUsageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIdentityPoolUsage, Members: &mIdentityPoolUsage, Type: smithy.ShapeTypeStructure, Ext: &e_IdentityPoolUsageList_member})
-var sIdentityUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityUsage, Members: &mIdentityUsage, Type: smithy.ShapeTypeStructure, Ext: &eIdentityUsage})
-var sIdentityUsage_IdentityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityId", ID: &i_IdentityId, Type: smithy.ShapeTypeString, Ext: &eIdentityUsage_IdentityId})
-var sIdentityUsage_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Type: smithy.ShapeTypeString, Ext: &eIdentityUsage_IdentityPoolId})
-var sIdentityUsage_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eIdentityUsage_LastModifiedDate})
-var sIdentityUsage_DatasetCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetCount", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eIdentityUsage_DatasetCount})
-var sIdentityUsage_DataStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataStorage", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eIdentityUsage_DataStorage})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var s_IntegerString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegerString, Type: smithy.ShapeTypeInteger, Ext: &e_IntegerString})
-var sInternalErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalErrorException, Members: &mInternalErrorException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eInternalErrorException})
-var sInternalErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInternalErrorException_message})
-var sInvalidConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidConfigurationException, Members: &mInvalidConfigurationException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eInvalidConfigurationException})
-var sInvalidConfigurationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidConfigurationException_message})
-var sInvalidLambdaFunctionOutputException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidLambdaFunctionOutputException, Members: &mInvalidLambdaFunctionOutputException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eInvalidLambdaFunctionOutputException})
-var sInvalidLambdaFunctionOutputException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidLambdaFunctionOutputException_message})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_message})
-var s_LambdaFunctionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LambdaFunctionArn, Type: smithy.ShapeTypeString, Ext: &e_LambdaFunctionArn})
-var sLambdaThrottledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLambdaThrottledException, Members: &mLambdaThrottledException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eLambdaThrottledException})
-var sLambdaThrottledException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eLambdaThrottledException_message})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var s_Long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &e_Long})
-var s_MergedDatasetNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MergedDatasetNameList, Members: &m_MergedDatasetNameList, Type: smithy.ShapeTypeList, Ext: &e_MergedDatasetNameList})
-var s_MergedDatasetNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_MergedDatasetNameList_member})
-var sNotAuthorizedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotAuthorizedException, Members: &mNotAuthorizedException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eNotAuthorizedException})
-var sNotAuthorizedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eNotAuthorizedException_message})
-var sOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperation, Members: &mOperation, Type: smithy.ShapeTypeEnum, Ext: &eOperation})
-var sOperation_replace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replace", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperation_replace})
-var sOperation_remove = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remove", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperation_remove})
-var sPlatform = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeEnum, Ext: &ePlatform})
-var sPlatform_APNS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APNS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatform_APNS})
-var sPlatform_APNS_SANDBOX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APNS_SANDBOX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatform_APNS_SANDBOX})
-var sPlatform_GCM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GCM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatform_GCM})
-var sPlatform_ADM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatform_ADM})
-var sPushSync = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPushSync, Members: &mPushSync, Type: smithy.ShapeTypeStructure, Ext: &ePushSync})
-var sPushSync_ApplicationArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArns", ID: &i_ApplicationArnList, Members: &m_ApplicationArnList, Type: smithy.ShapeTypeList, Ext: &ePushSync_ApplicationArns})
-var sPushSync_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_AssumeRoleArn, Type: smithy.ShapeTypeString, Ext: &ePushSync_RoleArn})
-var s_PushToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PushToken, Type: smithy.ShapeTypeString, Ext: &e_PushToken})
-var sRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecord, Members: &mRecord, Type: smithy.ShapeTypeStructure, Ext: &eRecord})
-var sRecord_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_RecordKey, Type: smithy.ShapeTypeString, Ext: &eRecord_Key})
-var sRecord_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_RecordValue, Type: smithy.ShapeTypeString, Ext: &eRecord_Value})
-var sRecord_SyncCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SyncCount", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eRecord_SyncCount})
-var sRecord_LastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRecord_LastModifiedDate})
-var sRecord_LastModifiedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedBy", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eRecord_LastModifiedBy})
-var sRecord_DeviceLastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceLastModifiedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRecord_DeviceLastModifiedDate})
-var s_RecordKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordKey, Type: smithy.ShapeTypeString, Ext: &e_RecordKey})
-var s_RecordList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordList, Members: &m_RecordList, Type: smithy.ShapeTypeList, Ext: &e_RecordList})
-var s_RecordList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecord, Members: &mRecord, Type: smithy.ShapeTypeStructure, Ext: &e_RecordList_member})
-var sRecordPatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordPatch, Members: &mRecordPatch, Type: smithy.ShapeTypeStructure, Ext: &eRecordPatch})
-var sRecordPatch_Op = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Op", ID: &iOperation, Members: &mOperation, Type: smithy.ShapeTypeEnum, Ext: &eRecordPatch_Op})
-var sRecordPatch_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_RecordKey, Type: smithy.ShapeTypeString, Ext: &eRecordPatch_Key})
-var sRecordPatch_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_RecordValue, Type: smithy.ShapeTypeString, Ext: &eRecordPatch_Value})
-var sRecordPatch_SyncCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SyncCount", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eRecordPatch_SyncCount})
-var sRecordPatch_DeviceLastModifiedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceLastModifiedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRecordPatch_DeviceLastModifiedDate})
-var s_RecordPatchList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordPatchList, Members: &m_RecordPatchList, Type: smithy.ShapeTypeList, Ext: &e_RecordPatchList})
-var s_RecordPatchList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecordPatch, Members: &mRecordPatch, Type: smithy.ShapeTypeStructure, Ext: &e_RecordPatchList_member})
-var s_RecordValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordValue, Type: smithy.ShapeTypeString, Ext: &e_RecordValue})
-var sResourceConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceConflictException, Members: &mResourceConflictException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eResourceConflictException})
-var sResourceConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eResourceConflictException_message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sStreamingStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamingStatus, Members: &mStreamingStatus, Type: smithy.ShapeTypeEnum, Ext: &eStreamingStatus})
-var sStreamingStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamingStatus_ENABLED})
-var sStreamingStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamingStatus_DISABLED})
-var s_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &e_StreamName})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_SyncSessionToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SyncSessionToken, Type: smithy.ShapeTypeString, Ext: &e_SyncSessionToken})
-var sTooManyRequestsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyRequestsException, Members: &mTooManyRequestsException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eTooManyRequestsException})
-var sTooManyRequestsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_message})
-var sBulkPublishRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBulkPublishRequest, Members: &mBulkPublishRequest, Type: smithy.ShapeTypeStructure, Ext: &eBulkPublishRequest})
-var sBulkPublishRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eBulkPublishRequest_IdentityPoolId})
-var sBulkPublishResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBulkPublishResponse, Members: &mBulkPublishResponse, Type: smithy.ShapeTypeStructure, Ext: &eBulkPublishResponse})
-var sBulkPublishResponse_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Type: smithy.ShapeTypeString, Ext: &eBulkPublishResponse_IdentityPoolId})
-var sDeleteDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDatasetRequest, Members: &mDeleteDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDatasetRequest})
-var sDeleteDatasetRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDeleteDatasetRequest_IdentityPoolId})
-var sDeleteDatasetRequest_IdentityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityId", ID: &i_IdentityId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDeleteDatasetRequest_IdentityId})
-var sDeleteDatasetRequest_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDeleteDatasetRequest_DatasetName})
-var sDeleteDatasetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDatasetResponse, Members: &mDeleteDatasetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDatasetResponse})
-var sDeleteDatasetResponse_Dataset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dataset", ID: &iDataset, Members: &mDataset, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDatasetResponse_Dataset})
-var sDescribeDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDatasetRequest, Members: &mDescribeDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetRequest})
-var sDescribeDatasetRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDescribeDatasetRequest_IdentityPoolId})
-var sDescribeDatasetRequest_IdentityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityId", ID: &i_IdentityId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDescribeDatasetRequest_IdentityId})
-var sDescribeDatasetRequest_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDescribeDatasetRequest_DatasetName})
-var sDescribeDatasetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDatasetResponse, Members: &mDescribeDatasetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetResponse})
-var sDescribeDatasetResponse_Dataset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dataset", ID: &iDataset, Members: &mDataset, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDatasetResponse_Dataset})
-var sDescribeIdentityPoolUsageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeIdentityPoolUsageRequest, Members: &mDescribeIdentityPoolUsageRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeIdentityPoolUsageRequest})
-var sDescribeIdentityPoolUsageRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDescribeIdentityPoolUsageRequest_IdentityPoolId})
-var sDescribeIdentityPoolUsageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeIdentityPoolUsageResponse, Members: &mDescribeIdentityPoolUsageResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeIdentityPoolUsageResponse})
-var sDescribeIdentityPoolUsageResponse_IdentityPoolUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolUsage", ID: &iIdentityPoolUsage, Members: &mIdentityPoolUsage, Type: smithy.ShapeTypeStructure, Ext: &eDescribeIdentityPoolUsageResponse_IdentityPoolUsage})
-var sDescribeIdentityUsageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeIdentityUsageRequest, Members: &mDescribeIdentityUsageRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeIdentityUsageRequest})
-var sDescribeIdentityUsageRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDescribeIdentityUsageRequest_IdentityPoolId})
-var sDescribeIdentityUsageRequest_IdentityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityId", ID: &i_IdentityId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDescribeIdentityUsageRequest_IdentityId})
-var sDescribeIdentityUsageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeIdentityUsageResponse, Members: &mDescribeIdentityUsageResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeIdentityUsageResponse})
-var sDescribeIdentityUsageResponse_IdentityUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityUsage", ID: &iIdentityUsage, Members: &mIdentityUsage, Type: smithy.ShapeTypeStructure, Ext: &eDescribeIdentityUsageResponse_IdentityUsage})
-var sGetBulkPublishDetailsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBulkPublishDetailsRequest, Members: &mGetBulkPublishDetailsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBulkPublishDetailsRequest})
-var sGetBulkPublishDetailsRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eGetBulkPublishDetailsRequest_IdentityPoolId})
-var sGetBulkPublishDetailsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBulkPublishDetailsResponse, Members: &mGetBulkPublishDetailsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBulkPublishDetailsResponse})
-var sGetBulkPublishDetailsResponse_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Type: smithy.ShapeTypeString, Ext: &eGetBulkPublishDetailsResponse_IdentityPoolId})
-var sGetBulkPublishDetailsResponse_BulkPublishStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BulkPublishStartTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBulkPublishDetailsResponse_BulkPublishStartTime})
-var sGetBulkPublishDetailsResponse_BulkPublishCompleteTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BulkPublishCompleteTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBulkPublishDetailsResponse_BulkPublishCompleteTime})
-var sGetBulkPublishDetailsResponse_BulkPublishStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BulkPublishStatus", ID: &iBulkPublishStatus, Members: &mBulkPublishStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetBulkPublishDetailsResponse_BulkPublishStatus})
-var sGetBulkPublishDetailsResponse_FailureMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetBulkPublishDetailsResponse_FailureMessage})
-var sGetCognitoEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCognitoEventsRequest, Members: &mGetCognitoEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCognitoEventsRequest})
-var sGetCognitoEventsRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eGetCognitoEventsRequest_IdentityPoolId})
-var sGetCognitoEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCognitoEventsResponse, Members: &mGetCognitoEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCognitoEventsResponse})
-var sGetCognitoEventsResponse_Events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Events", ID: &i_Events, Members: &m_Events, Type: smithy.ShapeTypeMap, Ext: &eGetCognitoEventsResponse_Events})
-var sGetIdentityPoolConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIdentityPoolConfigurationRequest, Members: &mGetIdentityPoolConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetIdentityPoolConfigurationRequest})
-var sGetIdentityPoolConfigurationRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eGetIdentityPoolConfigurationRequest_IdentityPoolId})
-var sGetIdentityPoolConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIdentityPoolConfigurationResponse, Members: &mGetIdentityPoolConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetIdentityPoolConfigurationResponse})
-var sGetIdentityPoolConfigurationResponse_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Type: smithy.ShapeTypeString, Ext: &eGetIdentityPoolConfigurationResponse_IdentityPoolId})
-var sGetIdentityPoolConfigurationResponse_PushSync = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PushSync", ID: &iPushSync, Members: &mPushSync, Type: smithy.ShapeTypeStructure, Ext: &eGetIdentityPoolConfigurationResponse_PushSync})
-var sGetIdentityPoolConfigurationResponse_CognitoStreams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CognitoStreams", ID: &iCognitoStreams, Members: &mCognitoStreams, Type: smithy.ShapeTypeStructure, Ext: &eGetIdentityPoolConfigurationResponse_CognitoStreams})
-var sListDatasetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetsRequest, Members: &mListDatasetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDatasetsRequest})
-var sListDatasetsRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eListDatasetsRequest_IdentityPoolId})
-var sListDatasetsRequest_IdentityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityId", ID: &i_IdentityId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eListDatasetsRequest_IdentityId})
-var sListDatasetsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eListDatasetsRequest_NextToken})
-var sListDatasetsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_IntegerString, Traits: &t33, Type: smithy.ShapeTypeInteger, Ext: &eListDatasetsRequest_MaxResults})
-var sListDatasetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatasetsResponse, Members: &mListDatasetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDatasetsResponse})
-var sListDatasetsResponse_Datasets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Datasets", ID: &i_DatasetList, Members: &m_DatasetList, Type: smithy.ShapeTypeList, Ext: &eListDatasetsResponse_Datasets})
-var sListDatasetsResponse_Count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Count", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eListDatasetsResponse_Count})
-var sListDatasetsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListDatasetsResponse_NextToken})
-var sListIdentityPoolUsageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdentityPoolUsageRequest, Members: &mListIdentityPoolUsageRequest, Type: smithy.ShapeTypeStructure, Ext: &eListIdentityPoolUsageRequest})
-var sListIdentityPoolUsageRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eListIdentityPoolUsageRequest_NextToken})
-var sListIdentityPoolUsageRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_IntegerString, Traits: &t33, Type: smithy.ShapeTypeInteger, Ext: &eListIdentityPoolUsageRequest_MaxResults})
-var sListIdentityPoolUsageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdentityPoolUsageResponse, Members: &mListIdentityPoolUsageResponse, Type: smithy.ShapeTypeStructure, Ext: &eListIdentityPoolUsageResponse})
-var sListIdentityPoolUsageResponse_IdentityPoolUsages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolUsages", ID: &i_IdentityPoolUsageList, Members: &m_IdentityPoolUsageList, Type: smithy.ShapeTypeList, Ext: &eListIdentityPoolUsageResponse_IdentityPoolUsages})
-var sListIdentityPoolUsageResponse_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eListIdentityPoolUsageResponse_MaxResults})
-var sListIdentityPoolUsageResponse_Count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Count", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eListIdentityPoolUsageResponse_Count})
-var sListIdentityPoolUsageResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListIdentityPoolUsageResponse_NextToken})
-var sListRecordsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecordsRequest, Members: &mListRecordsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecordsRequest})
-var sListRecordsRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eListRecordsRequest_IdentityPoolId})
-var sListRecordsRequest_IdentityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityId", ID: &i_IdentityId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eListRecordsRequest_IdentityId})
-var sListRecordsRequest_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eListRecordsRequest_DatasetName})
-var sListRecordsRequest_LastSyncCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastSyncCount", ID: &i_Long, Traits: &t34, Type: smithy.ShapeTypeLong, Ext: &eListRecordsRequest_LastSyncCount})
-var sListRecordsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eListRecordsRequest_NextToken})
-var sListRecordsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_IntegerString, Traits: &t33, Type: smithy.ShapeTypeInteger, Ext: &eListRecordsRequest_MaxResults})
-var sListRecordsRequest_SyncSessionToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SyncSessionToken", ID: &i_SyncSessionToken, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListRecordsRequest_SyncSessionToken})
-var sListRecordsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecordsResponse, Members: &mListRecordsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecordsResponse})
-var sListRecordsResponse_Records = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Records", ID: &i_RecordList, Members: &m_RecordList, Type: smithy.ShapeTypeList, Ext: &eListRecordsResponse_Records})
-var sListRecordsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListRecordsResponse_NextToken})
-var sListRecordsResponse_Count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Count", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eListRecordsResponse_Count})
-var sListRecordsResponse_DatasetSyncCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetSyncCount", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eListRecordsResponse_DatasetSyncCount})
-var sListRecordsResponse_LastModifiedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedBy", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListRecordsResponse_LastModifiedBy})
-var sListRecordsResponse_MergedDatasetNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MergedDatasetNames", ID: &i_MergedDatasetNameList, Members: &m_MergedDatasetNameList, Type: smithy.ShapeTypeList, Ext: &eListRecordsResponse_MergedDatasetNames})
-var sListRecordsResponse_DatasetExists = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetExists", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eListRecordsResponse_DatasetExists})
-var sListRecordsResponse_DatasetDeletedAfterRequestedSyncCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetDeletedAfterRequestedSyncCount", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eListRecordsResponse_DatasetDeletedAfterRequestedSyncCount})
-var sListRecordsResponse_SyncSessionToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SyncSessionToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListRecordsResponse_SyncSessionToken})
-var sRegisterDeviceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterDeviceRequest, Members: &mRegisterDeviceRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterDeviceRequest})
-var sRegisterDeviceRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eRegisterDeviceRequest_IdentityPoolId})
-var sRegisterDeviceRequest_IdentityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityId", ID: &i_IdentityId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eRegisterDeviceRequest_IdentityId})
-var sRegisterDeviceRequest_Platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platform", ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeEnum, Ext: &eRegisterDeviceRequest_Platform})
-var sRegisterDeviceRequest_Token = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Token", ID: &i_PushToken, Type: smithy.ShapeTypeString, Ext: &eRegisterDeviceRequest_Token})
-var sRegisterDeviceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterDeviceResponse, Members: &mRegisterDeviceResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegisterDeviceResponse})
-var sRegisterDeviceResponse_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_DeviceId, Type: smithy.ShapeTypeString, Ext: &eRegisterDeviceResponse_DeviceId})
-var sSetCognitoEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetCognitoEventsRequest, Members: &mSetCognitoEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eSetCognitoEventsRequest})
-var sSetCognitoEventsRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eSetCognitoEventsRequest_IdentityPoolId})
-var sSetCognitoEventsRequest_Events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Events", ID: &i_Events, Members: &m_Events, Type: smithy.ShapeTypeMap, Ext: &eSetCognitoEventsRequest_Events})
-var sSetIdentityPoolConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetIdentityPoolConfigurationRequest, Members: &mSetIdentityPoolConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eSetIdentityPoolConfigurationRequest})
-var sSetIdentityPoolConfigurationRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eSetIdentityPoolConfigurationRequest_IdentityPoolId})
-var sSetIdentityPoolConfigurationRequest_PushSync = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PushSync", ID: &iPushSync, Members: &mPushSync, Type: smithy.ShapeTypeStructure, Ext: &eSetIdentityPoolConfigurationRequest_PushSync})
-var sSetIdentityPoolConfigurationRequest_CognitoStreams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CognitoStreams", ID: &iCognitoStreams, Members: &mCognitoStreams, Type: smithy.ShapeTypeStructure, Ext: &eSetIdentityPoolConfigurationRequest_CognitoStreams})
-var sSetIdentityPoolConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetIdentityPoolConfigurationResponse, Members: &mSetIdentityPoolConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eSetIdentityPoolConfigurationResponse})
-var sSetIdentityPoolConfigurationResponse_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Type: smithy.ShapeTypeString, Ext: &eSetIdentityPoolConfigurationResponse_IdentityPoolId})
-var sSetIdentityPoolConfigurationResponse_PushSync = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PushSync", ID: &iPushSync, Members: &mPushSync, Type: smithy.ShapeTypeStructure, Ext: &eSetIdentityPoolConfigurationResponse_PushSync})
-var sSetIdentityPoolConfigurationResponse_CognitoStreams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CognitoStreams", ID: &iCognitoStreams, Members: &mCognitoStreams, Type: smithy.ShapeTypeStructure, Ext: &eSetIdentityPoolConfigurationResponse_CognitoStreams})
-var sSubscribeToDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribeToDatasetRequest, Members: &mSubscribeToDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eSubscribeToDatasetRequest})
-var sSubscribeToDatasetRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eSubscribeToDatasetRequest_IdentityPoolId})
-var sSubscribeToDatasetRequest_IdentityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityId", ID: &i_IdentityId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eSubscribeToDatasetRequest_IdentityId})
-var sSubscribeToDatasetRequest_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eSubscribeToDatasetRequest_DatasetName})
-var sSubscribeToDatasetRequest_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_DeviceId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eSubscribeToDatasetRequest_DeviceId})
-var sSubscribeToDatasetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribeToDatasetResponse, Type: smithy.ShapeTypeStructure, Ext: &eSubscribeToDatasetResponse})
-var sUnsubscribeFromDatasetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsubscribeFromDatasetRequest, Members: &mUnsubscribeFromDatasetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUnsubscribeFromDatasetRequest})
-var sUnsubscribeFromDatasetRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eUnsubscribeFromDatasetRequest_IdentityPoolId})
-var sUnsubscribeFromDatasetRequest_IdentityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityId", ID: &i_IdentityId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eUnsubscribeFromDatasetRequest_IdentityId})
-var sUnsubscribeFromDatasetRequest_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eUnsubscribeFromDatasetRequest_DatasetName})
-var sUnsubscribeFromDatasetRequest_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_DeviceId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eUnsubscribeFromDatasetRequest_DeviceId})
-var sUnsubscribeFromDatasetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsubscribeFromDatasetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUnsubscribeFromDatasetResponse})
-var sUpdateRecordsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecordsRequest, Members: &mUpdateRecordsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecordsRequest})
-var sUpdateRecordsRequest_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eUpdateRecordsRequest_IdentityPoolId})
-var sUpdateRecordsRequest_IdentityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityId", ID: &i_IdentityId, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eUpdateRecordsRequest_IdentityId})
-var sUpdateRecordsRequest_DatasetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetName", ID: &i_DatasetName, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eUpdateRecordsRequest_DatasetName})
-var sUpdateRecordsRequest_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_DeviceId, Type: smithy.ShapeTypeString, Ext: &eUpdateRecordsRequest_DeviceId})
-var sUpdateRecordsRequest_RecordPatches = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecordPatches", ID: &i_RecordPatchList, Members: &m_RecordPatchList, Type: smithy.ShapeTypeList, Ext: &eUpdateRecordsRequest_RecordPatches})
-var sUpdateRecordsRequest_SyncSessionToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SyncSessionToken", ID: &i_SyncSessionToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRecordsRequest_SyncSessionToken})
-var sUpdateRecordsRequest_ClientContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientContext", ID: &i_ClientContext, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eUpdateRecordsRequest_ClientContext})
-var sUpdateRecordsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecordsResponse, Members: &mUpdateRecordsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecordsResponse})
-var sUpdateRecordsResponse_Records = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Records", ID: &i_RecordList, Members: &m_RecordList, Type: smithy.ShapeTypeList, Ext: &eUpdateRecordsResponse_Records})
-
-var BulkPublish = &sBulkPublish
-
-var DeleteDataset = &sDeleteDataset
-
-var DescribeDataset = &sDescribeDataset
-
-var DescribeIdentityPoolUsage = &sDescribeIdentityPoolUsage
-
-var DescribeIdentityUsage = &sDescribeIdentityUsage
-
-var GetBulkPublishDetails = &sGetBulkPublishDetails
-
-var GetCognitoEvents = &sGetCognitoEvents
-
-var GetIdentityPoolConfiguration = &sGetIdentityPoolConfiguration
-
-var ListDatasets = &sListDatasets
-
-var ListIdentityPoolUsage = &sListIdentityPoolUsage
-
-var ListRecords = &sListRecords
-
-var RegisterDevice = &sRegisterDevice
-
-var SetCognitoEvents = &sSetCognitoEvents
-
-var SetIdentityPoolConfiguration = &sSetIdentityPoolConfiguration
-
-var SubscribeToDataset = &sSubscribeToDataset
-
-var UnsubscribeFromDataset = &sUnsubscribeFromDataset
-
-var UpdateRecords = &sUpdateRecords
-
-var _AWSCognitoSyncService = &s_AWSCognitoSyncService
-
-var AlreadyStreamedException = &sAlreadyStreamedException
-var AlreadyStreamedException_message = &sAlreadyStreamedException_message
-
-var _ApplicationArn = &s_ApplicationArn
-
-var _ApplicationArnList = &s_ApplicationArnList
-var _ApplicationArnList_member = &s_ApplicationArnList_member
-
-var _AssumeRoleArn = &s_AssumeRoleArn
-
-var _Boolean = &s_Boolean
-
-var BulkPublishStatus = &sBulkPublishStatus
-var BulkPublishStatus_NOT_STARTED = &sBulkPublishStatus_NOT_STARTED
-var BulkPublishStatus_IN_PROGRESS = &sBulkPublishStatus_IN_PROGRESS
-var BulkPublishStatus_FAILED = &sBulkPublishStatus_FAILED
-var BulkPublishStatus_SUCCEEDED = &sBulkPublishStatus_SUCCEEDED
-
-var _ClientContext = &s_ClientContext
-
-var _CognitoEventType = &s_CognitoEventType
-
-var CognitoStreams = &sCognitoStreams
-var CognitoStreams_StreamName = &sCognitoStreams_StreamName
-var CognitoStreams_RoleArn = &sCognitoStreams_RoleArn
-var CognitoStreams_StreamingStatus = &sCognitoStreams_StreamingStatus
-
-var ConcurrentModificationException = &sConcurrentModificationException
-var ConcurrentModificationException_message = &sConcurrentModificationException_message
-
-var Dataset = &sDataset
-var Dataset_IdentityId = &sDataset_IdentityId
-var Dataset_DatasetName = &sDataset_DatasetName
-var Dataset_CreationDate = &sDataset_CreationDate
-var Dataset_LastModifiedDate = &sDataset_LastModifiedDate
-var Dataset_LastModifiedBy = &sDataset_LastModifiedBy
-var Dataset_DataStorage = &sDataset_DataStorage
-var Dataset_NumRecords = &sDataset_NumRecords
-
-var _DatasetList = &s_DatasetList
-var _DatasetList_member = &s_DatasetList_member
-
-var _DatasetName = &s_DatasetName
-
-var _Date = &s_Date
-
-var _DeviceId = &s_DeviceId
-
-var DuplicateRequestException = &sDuplicateRequestException
-var DuplicateRequestException_message = &sDuplicateRequestException_message
-
-var _Events = &s_Events
-var _Events_key = &s_Events_key
-var _Events_value = &s_Events_value
-
-var _ExceptionMessage = &s_ExceptionMessage
-
-var _IdentityId = &s_IdentityId
-
-var _IdentityPoolId = &s_IdentityPoolId
-
-var IdentityPoolUsage = &sIdentityPoolUsage
-var IdentityPoolUsage_IdentityPoolId = &sIdentityPoolUsage_IdentityPoolId
-var IdentityPoolUsage_SyncSessionsCount = &sIdentityPoolUsage_SyncSessionsCount
-var IdentityPoolUsage_DataStorage = &sIdentityPoolUsage_DataStorage
-var IdentityPoolUsage_LastModifiedDate = &sIdentityPoolUsage_LastModifiedDate
-
-var _IdentityPoolUsageList = &s_IdentityPoolUsageList
-var _IdentityPoolUsageList_member = &s_IdentityPoolUsageList_member
-
-var IdentityUsage = &sIdentityUsage
-var IdentityUsage_IdentityId = &sIdentityUsage_IdentityId
-var IdentityUsage_IdentityPoolId = &sIdentityUsage_IdentityPoolId
-var IdentityUsage_LastModifiedDate = &sIdentityUsage_LastModifiedDate
-var IdentityUsage_DatasetCount = &sIdentityUsage_DatasetCount
-var IdentityUsage_DataStorage = &sIdentityUsage_DataStorage
-
-var _Integer = &s_Integer
-
-var _IntegerString = &s_IntegerString
-
-var InternalErrorException = &sInternalErrorException
-var InternalErrorException_message = &sInternalErrorException_message
-
-var InvalidConfigurationException = &sInvalidConfigurationException
-var InvalidConfigurationException_message = &sInvalidConfigurationException_message
-
-var InvalidLambdaFunctionOutputException = &sInvalidLambdaFunctionOutputException
-var InvalidLambdaFunctionOutputException_message = &sInvalidLambdaFunctionOutputException_message
-
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_message = &sInvalidParameterException_message
-
-var _LambdaFunctionArn = &s_LambdaFunctionArn
-
-var LambdaThrottledException = &sLambdaThrottledException
-var LambdaThrottledException_message = &sLambdaThrottledException_message
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_message = &sLimitExceededException_message
-
-var _Long = &s_Long
-
-var _MergedDatasetNameList = &s_MergedDatasetNameList
-var _MergedDatasetNameList_member = &s_MergedDatasetNameList_member
-
-var NotAuthorizedException = &sNotAuthorizedException
-var NotAuthorizedException_message = &sNotAuthorizedException_message
-
-var Operation = &sOperation
-var Operation_replace = &sOperation_replace
-var Operation_remove = &sOperation_remove
-
-var Platform = &sPlatform
-var Platform_APNS = &sPlatform_APNS
-var Platform_APNS_SANDBOX = &sPlatform_APNS_SANDBOX
-var Platform_GCM = &sPlatform_GCM
-var Platform_ADM = &sPlatform_ADM
-
-var PushSync = &sPushSync
-var PushSync_ApplicationArns = &sPushSync_ApplicationArns
-var PushSync_RoleArn = &sPushSync_RoleArn
-
-var _PushToken = &s_PushToken
-
-var Record = &sRecord
-var Record_Key = &sRecord_Key
-var Record_Value = &sRecord_Value
-var Record_SyncCount = &sRecord_SyncCount
-var Record_LastModifiedDate = &sRecord_LastModifiedDate
-var Record_LastModifiedBy = &sRecord_LastModifiedBy
-var Record_DeviceLastModifiedDate = &sRecord_DeviceLastModifiedDate
-
-var _RecordKey = &s_RecordKey
-
-var _RecordList = &s_RecordList
-var _RecordList_member = &s_RecordList_member
-
-var RecordPatch = &sRecordPatch
-var RecordPatch_Op = &sRecordPatch_Op
-var RecordPatch_Key = &sRecordPatch_Key
-var RecordPatch_Value = &sRecordPatch_Value
-var RecordPatch_SyncCount = &sRecordPatch_SyncCount
-var RecordPatch_DeviceLastModifiedDate = &sRecordPatch_DeviceLastModifiedDate
-
-var _RecordPatchList = &s_RecordPatchList
-var _RecordPatchList_member = &s_RecordPatchList_member
-
-var _RecordValue = &s_RecordValue
-
-var ResourceConflictException = &sResourceConflictException
-var ResourceConflictException_message = &sResourceConflictException_message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var StreamingStatus = &sStreamingStatus
-var StreamingStatus_ENABLED = &sStreamingStatus_ENABLED
-var StreamingStatus_DISABLED = &sStreamingStatus_DISABLED
-
-var _StreamName = &s_StreamName
-
-var _String = &s_String
-
-var _SyncSessionToken = &s_SyncSessionToken
-
-var TooManyRequestsException = &sTooManyRequestsException
-var TooManyRequestsException_message = &sTooManyRequestsException_message
-
-var BulkPublishRequest = &sBulkPublishRequest
-var BulkPublishRequest_IdentityPoolId = &sBulkPublishRequest_IdentityPoolId
-
-var BulkPublishResponse = &sBulkPublishResponse
-var BulkPublishResponse_IdentityPoolId = &sBulkPublishResponse_IdentityPoolId
-
-var DeleteDatasetRequest = &sDeleteDatasetRequest
-var DeleteDatasetRequest_IdentityPoolId = &sDeleteDatasetRequest_IdentityPoolId
-var DeleteDatasetRequest_IdentityId = &sDeleteDatasetRequest_IdentityId
-var DeleteDatasetRequest_DatasetName = &sDeleteDatasetRequest_DatasetName
-
-var DeleteDatasetResponse = &sDeleteDatasetResponse
-var DeleteDatasetResponse_Dataset = &sDeleteDatasetResponse_Dataset
-
-var DescribeDatasetRequest = &sDescribeDatasetRequest
-var DescribeDatasetRequest_IdentityPoolId = &sDescribeDatasetRequest_IdentityPoolId
-var DescribeDatasetRequest_IdentityId = &sDescribeDatasetRequest_IdentityId
-var DescribeDatasetRequest_DatasetName = &sDescribeDatasetRequest_DatasetName
-
-var DescribeDatasetResponse = &sDescribeDatasetResponse
-var DescribeDatasetResponse_Dataset = &sDescribeDatasetResponse_Dataset
-
-var DescribeIdentityPoolUsageRequest = &sDescribeIdentityPoolUsageRequest
-var DescribeIdentityPoolUsageRequest_IdentityPoolId = &sDescribeIdentityPoolUsageRequest_IdentityPoolId
-
-var DescribeIdentityPoolUsageResponse = &sDescribeIdentityPoolUsageResponse
-var DescribeIdentityPoolUsageResponse_IdentityPoolUsage = &sDescribeIdentityPoolUsageResponse_IdentityPoolUsage
-
-var DescribeIdentityUsageRequest = &sDescribeIdentityUsageRequest
-var DescribeIdentityUsageRequest_IdentityPoolId = &sDescribeIdentityUsageRequest_IdentityPoolId
-var DescribeIdentityUsageRequest_IdentityId = &sDescribeIdentityUsageRequest_IdentityId
-
-var DescribeIdentityUsageResponse = &sDescribeIdentityUsageResponse
-var DescribeIdentityUsageResponse_IdentityUsage = &sDescribeIdentityUsageResponse_IdentityUsage
-
-var GetBulkPublishDetailsRequest = &sGetBulkPublishDetailsRequest
-var GetBulkPublishDetailsRequest_IdentityPoolId = &sGetBulkPublishDetailsRequest_IdentityPoolId
-
-var GetBulkPublishDetailsResponse = &sGetBulkPublishDetailsResponse
-var GetBulkPublishDetailsResponse_IdentityPoolId = &sGetBulkPublishDetailsResponse_IdentityPoolId
-var GetBulkPublishDetailsResponse_BulkPublishStartTime = &sGetBulkPublishDetailsResponse_BulkPublishStartTime
-var GetBulkPublishDetailsResponse_BulkPublishCompleteTime = &sGetBulkPublishDetailsResponse_BulkPublishCompleteTime
-var GetBulkPublishDetailsResponse_BulkPublishStatus = &sGetBulkPublishDetailsResponse_BulkPublishStatus
-var GetBulkPublishDetailsResponse_FailureMessage = &sGetBulkPublishDetailsResponse_FailureMessage
-
-var GetCognitoEventsRequest = &sGetCognitoEventsRequest
-var GetCognitoEventsRequest_IdentityPoolId = &sGetCognitoEventsRequest_IdentityPoolId
-
-var GetCognitoEventsResponse = &sGetCognitoEventsResponse
-var GetCognitoEventsResponse_Events = &sGetCognitoEventsResponse_Events
-
-var GetIdentityPoolConfigurationRequest = &sGetIdentityPoolConfigurationRequest
-var GetIdentityPoolConfigurationRequest_IdentityPoolId = &sGetIdentityPoolConfigurationRequest_IdentityPoolId
-
-var GetIdentityPoolConfigurationResponse = &sGetIdentityPoolConfigurationResponse
-var GetIdentityPoolConfigurationResponse_IdentityPoolId = &sGetIdentityPoolConfigurationResponse_IdentityPoolId
-var GetIdentityPoolConfigurationResponse_PushSync = &sGetIdentityPoolConfigurationResponse_PushSync
-var GetIdentityPoolConfigurationResponse_CognitoStreams = &sGetIdentityPoolConfigurationResponse_CognitoStreams
-
-var ListDatasetsRequest = &sListDatasetsRequest
-var ListDatasetsRequest_IdentityPoolId = &sListDatasetsRequest_IdentityPoolId
-var ListDatasetsRequest_IdentityId = &sListDatasetsRequest_IdentityId
-var ListDatasetsRequest_NextToken = &sListDatasetsRequest_NextToken
-var ListDatasetsRequest_MaxResults = &sListDatasetsRequest_MaxResults
-
-var ListDatasetsResponse = &sListDatasetsResponse
-var ListDatasetsResponse_Datasets = &sListDatasetsResponse_Datasets
-var ListDatasetsResponse_Count = &sListDatasetsResponse_Count
-var ListDatasetsResponse_NextToken = &sListDatasetsResponse_NextToken
-
-var ListIdentityPoolUsageRequest = &sListIdentityPoolUsageRequest
-var ListIdentityPoolUsageRequest_NextToken = &sListIdentityPoolUsageRequest_NextToken
-var ListIdentityPoolUsageRequest_MaxResults = &sListIdentityPoolUsageRequest_MaxResults
-
-var ListIdentityPoolUsageResponse = &sListIdentityPoolUsageResponse
-var ListIdentityPoolUsageResponse_IdentityPoolUsages = &sListIdentityPoolUsageResponse_IdentityPoolUsages
-var ListIdentityPoolUsageResponse_MaxResults = &sListIdentityPoolUsageResponse_MaxResults
-var ListIdentityPoolUsageResponse_Count = &sListIdentityPoolUsageResponse_Count
-var ListIdentityPoolUsageResponse_NextToken = &sListIdentityPoolUsageResponse_NextToken
-
-var ListRecordsRequest = &sListRecordsRequest
-var ListRecordsRequest_IdentityPoolId = &sListRecordsRequest_IdentityPoolId
-var ListRecordsRequest_IdentityId = &sListRecordsRequest_IdentityId
-var ListRecordsRequest_DatasetName = &sListRecordsRequest_DatasetName
-var ListRecordsRequest_LastSyncCount = &sListRecordsRequest_LastSyncCount
-var ListRecordsRequest_NextToken = &sListRecordsRequest_NextToken
-var ListRecordsRequest_MaxResults = &sListRecordsRequest_MaxResults
-var ListRecordsRequest_SyncSessionToken = &sListRecordsRequest_SyncSessionToken
-
-var ListRecordsResponse = &sListRecordsResponse
-var ListRecordsResponse_Records = &sListRecordsResponse_Records
-var ListRecordsResponse_NextToken = &sListRecordsResponse_NextToken
-var ListRecordsResponse_Count = &sListRecordsResponse_Count
-var ListRecordsResponse_DatasetSyncCount = &sListRecordsResponse_DatasetSyncCount
-var ListRecordsResponse_LastModifiedBy = &sListRecordsResponse_LastModifiedBy
-var ListRecordsResponse_MergedDatasetNames = &sListRecordsResponse_MergedDatasetNames
-var ListRecordsResponse_DatasetExists = &sListRecordsResponse_DatasetExists
-var ListRecordsResponse_DatasetDeletedAfterRequestedSyncCount = &sListRecordsResponse_DatasetDeletedAfterRequestedSyncCount
-var ListRecordsResponse_SyncSessionToken = &sListRecordsResponse_SyncSessionToken
-
-var RegisterDeviceRequest = &sRegisterDeviceRequest
-var RegisterDeviceRequest_IdentityPoolId = &sRegisterDeviceRequest_IdentityPoolId
-var RegisterDeviceRequest_IdentityId = &sRegisterDeviceRequest_IdentityId
-var RegisterDeviceRequest_Platform = &sRegisterDeviceRequest_Platform
-var RegisterDeviceRequest_Token = &sRegisterDeviceRequest_Token
-
-var RegisterDeviceResponse = &sRegisterDeviceResponse
-var RegisterDeviceResponse_DeviceId = &sRegisterDeviceResponse_DeviceId
-
-var SetCognitoEventsRequest = &sSetCognitoEventsRequest
-var SetCognitoEventsRequest_IdentityPoolId = &sSetCognitoEventsRequest_IdentityPoolId
-var SetCognitoEventsRequest_Events = &sSetCognitoEventsRequest_Events
-
-var SetIdentityPoolConfigurationRequest = &sSetIdentityPoolConfigurationRequest
-var SetIdentityPoolConfigurationRequest_IdentityPoolId = &sSetIdentityPoolConfigurationRequest_IdentityPoolId
-var SetIdentityPoolConfigurationRequest_PushSync = &sSetIdentityPoolConfigurationRequest_PushSync
-var SetIdentityPoolConfigurationRequest_CognitoStreams = &sSetIdentityPoolConfigurationRequest_CognitoStreams
-
-var SetIdentityPoolConfigurationResponse = &sSetIdentityPoolConfigurationResponse
-var SetIdentityPoolConfigurationResponse_IdentityPoolId = &sSetIdentityPoolConfigurationResponse_IdentityPoolId
-var SetIdentityPoolConfigurationResponse_PushSync = &sSetIdentityPoolConfigurationResponse_PushSync
-var SetIdentityPoolConfigurationResponse_CognitoStreams = &sSetIdentityPoolConfigurationResponse_CognitoStreams
-
-var SubscribeToDatasetRequest = &sSubscribeToDatasetRequest
-var SubscribeToDatasetRequest_IdentityPoolId = &sSubscribeToDatasetRequest_IdentityPoolId
-var SubscribeToDatasetRequest_IdentityId = &sSubscribeToDatasetRequest_IdentityId
-var SubscribeToDatasetRequest_DatasetName = &sSubscribeToDatasetRequest_DatasetName
-var SubscribeToDatasetRequest_DeviceId = &sSubscribeToDatasetRequest_DeviceId
-
-var SubscribeToDatasetResponse = &sSubscribeToDatasetResponse
-
-var UnsubscribeFromDatasetRequest = &sUnsubscribeFromDatasetRequest
-var UnsubscribeFromDatasetRequest_IdentityPoolId = &sUnsubscribeFromDatasetRequest_IdentityPoolId
-var UnsubscribeFromDatasetRequest_IdentityId = &sUnsubscribeFromDatasetRequest_IdentityId
-var UnsubscribeFromDatasetRequest_DatasetName = &sUnsubscribeFromDatasetRequest_DatasetName
-var UnsubscribeFromDatasetRequest_DeviceId = &sUnsubscribeFromDatasetRequest_DeviceId
-
-var UnsubscribeFromDatasetResponse = &sUnsubscribeFromDatasetResponse
-
-var UpdateRecordsRequest = &sUpdateRecordsRequest
-var UpdateRecordsRequest_IdentityPoolId = &sUpdateRecordsRequest_IdentityPoolId
-var UpdateRecordsRequest_IdentityId = &sUpdateRecordsRequest_IdentityId
-var UpdateRecordsRequest_DatasetName = &sUpdateRecordsRequest_DatasetName
-var UpdateRecordsRequest_DeviceId = &sUpdateRecordsRequest_DeviceId
-var UpdateRecordsRequest_RecordPatches = &sUpdateRecordsRequest_RecordPatches
-var UpdateRecordsRequest_SyncSessionToken = &sUpdateRecordsRequest_SyncSessionToken
-var UpdateRecordsRequest_ClientContext = &sUpdateRecordsRequest_ClientContext
-
-var UpdateRecordsResponse = &sUpdateRecordsResponse
-var UpdateRecordsResponse_Records = &sUpdateRecordsResponse_Records
-
-var AWSCognitoSyncService = &smithy.ServiceSchema{Schema: &s_AWSCognitoSyncService, Version: "2014-06-30"}
+var sjGsF = s(&ijGsF, nil, &t1, kO, &ejGsF)
+var swXFO = s(&iwXFO, nil, &t2, kO, &ewXFO)
+var saShK = s(&iaShK, nil, &t3, kO, &eaShK)
+var sxMlI = s(&ixMlI, nil, &t4, kO, &exMlI)
+var sZ0BJ = s(&iZ0BJ, nil, &t5, kO, &eZ0BJ)
+var sDwxd = s(&iDwxd, nil, &t6, kO, &eDwxd)
+var sya3k = s(&iya3k, nil, &t7, kO, &eya3k)
+var s0HxE = s(&i0HxE, nil, &t8, kO, &e0HxE)
+var sVarM = s(&iVarM, nil, &t9, kO, &eVarM)
+var stMwJ = s(&itMwJ, nil, &t10, kO, &etMwJ)
+var s1wSl = s(&i1wSl, nil, &t11, kO, &e1wSl)
+var sNdx1 = s(&iNdx1, nil, &t12, kO, &eNdx1)
+var sBm4x = s(&iBm4x, nil, &t13, kO, &eBm4x)
+var szp0i = s(&izp0i, nil, &t14, kO, &ezp0i)
+var sDpxX = s(&iDpxX, nil, &t15, kO, &eDpxX)
+var sYSnt = s(&iYSnt, nil, &t16, kO, &eYSnt)
+var sMckD = s(&iMckD, nil, &t17, kO, &eMckD)
+var sni2q = s(&ini2q, nil, &t18, kV, &eni2q)
+var szil1 = s(&izil1, &mzil1, &t19, kT, &ezil1)
+var sI01u = f("message", &i9iqi, nil, nil, ks, &eI01u)
+var sICym = s(&iICym, nil, nil, ks, &eICym)
+var stZMR = s(&itZMR, &mtZMR, nil, kL, &etZMR)
+var sSEXJ = f("member", &iICym, nil, nil, ks, &eSEXJ)
+var sCWpZ = s(&iCWpZ, nil, nil, ks, &eCWpZ)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var s3R9p = s(&i3R9p, &m3R9p, nil, ke, &e3R9p)
+var sX32Q = f("NOT_STARTED", &pUnit, nil, nil, kT, &eX32Q)
+var sIzDU = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eIzDU)
+var s2BIq = f("FAILED", &pUnit, nil, nil, kT, &e2BIq)
+var s5B2R = f("SUCCEEDED", &pUnit, nil, nil, kT, &e5B2R)
+var srCgW = s(&irCgW, nil, nil, ks, &erCgW)
+var sAmLK = s(&iAmLK, nil, nil, ks, &eAmLK)
+var sYOzg = s(&iYOzg, &mYOzg, nil, kT, &eYOzg)
+var szxBh = f("StreamName", &ihuRB, nil, nil, ks, &ezxBh)
+var sHFRx = f("RoleArn", &iCWpZ, nil, nil, ks, &eHFRx)
+var sFkmO = f("StreamingStatus", &iRwkb, &mRwkb, nil, ke, &eFkmO)
+var sXhbY = s(&iXhbY, &mXhbY, &t20, kT, &eXhbY)
+var sUGpQ = f("message", &iLdlk, nil, nil, ks, &eUGpQ)
+var su0WY = s(&iu0WY, &mu0WY, nil, kT, &eu0WY)
+var sLklH = f("IdentityId", &iNgEp, nil, nil, ks, &eLklH)
+var sQjhl = f("DatasetName", &iP0jA, nil, nil, ks, &eQjhl)
+var sL9ft = f("CreationDate", &iLagr, nil, nil, kt, &eL9ft)
+var s9SBY = f("LastModifiedDate", &iLagr, nil, nil, kt, &e9SBY)
+var sRkWe = f("LastModifiedBy", &iLdlk, nil, nil, ks, &eRkWe)
+var sY2lJ = f("DataStorage", &ihAv0, nil, nil, kl, &eY2lJ)
+var sJ5CO = f("NumRecords", &ihAv0, nil, nil, kl, &eJ5CO)
+var s0ELF = s(&i0ELF, &m0ELF, nil, kL, &e0ELF)
+var sXRLe = f("member", &iu0WY, &mu0WY, nil, kT, &eXRLe)
+var sP0jA = s(&iP0jA, nil, nil, ks, &eP0jA)
+var sLagr = s(&iLagr, nil, nil, kt, &eLagr)
+var szueZ = s(&izueZ, nil, nil, ks, &ezueZ)
+var sLze2 = s(&iLze2, &mLze2, &t21, kT, &eLze2)
+var s7lov = f("message", &i9iqi, nil, nil, ks, &e7lov)
+var szw7a = s(&izw7a, &mzw7a, nil, kM, &ezw7a)
+var s66Z5 = f("key", &iAmLK, nil, nil, ks, &e66Z5)
+var soauL = f("value", &iooAp, nil, nil, ks, &eoauL)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sNgEp = s(&iNgEp, nil, nil, ks, &eNgEp)
+var sBXzg = s(&iBXzg, nil, nil, ks, &eBXzg)
+var s7vvk = s(&i7vvk, &m7vvk, nil, kT, &e7vvk)
+var sacVB = f("IdentityPoolId", &iBXzg, nil, nil, ks, &eacVB)
+var snv3K = f("SyncSessionsCount", &ihAv0, nil, nil, kl, &env3K)
+var s5wab = f("DataStorage", &ihAv0, nil, nil, kl, &e5wab)
+var sEgTp = f("LastModifiedDate", &iLagr, nil, nil, kt, &eEgTp)
+var s44Hg = s(&i44Hg, &m44Hg, nil, kL, &e44Hg)
+var sdGwd = f("member", &i7vvk, &m7vvk, nil, kT, &edGwd)
+var sdRyr = s(&idRyr, &mdRyr, nil, kT, &edRyr)
+var s5N8B = f("IdentityId", &iNgEp, nil, nil, ks, &e5N8B)
+var sXSCc = f("IdentityPoolId", &iBXzg, nil, nil, ks, &eXSCc)
+var sHg9r = f("LastModifiedDate", &iLagr, nil, nil, kt, &eHg9r)
+var sSn9E = f("DatasetCount", &iaffA, nil, nil, ki, &eSn9E)
+var sAWRX = f("DataStorage", &ihAv0, nil, nil, kl, &eAWRX)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var spOpt = s(&ipOpt, nil, nil, ki, &epOpt)
+var sTIPd = s(&iTIPd, &mTIPd, &t22, kT, &eTIPd)
+var sDNYb = f("message", &i9iqi, nil, nil, ks, &eDNYb)
+var sYxdL = s(&iYxdL, &mYxdL, &t23, kT, &eYxdL)
+var ssgB9 = f("message", &i9iqi, nil, nil, ks, &esgB9)
+var sT8zs = s(&iT8zs, &mT8zs, &t24, kT, &eT8zs)
+var s1LON = f("message", &i9iqi, nil, nil, ks, &e1LON)
+var sYGNY = s(&iYGNY, &mYGNY, &t25, kT, &eYGNY)
+var s0pch = f("message", &i9iqi, nil, nil, ks, &e0pch)
+var sooAp = s(&iooAp, nil, nil, ks, &eooAp)
+var sk7lB = s(&ik7lB, &mk7lB, &t26, kT, &ek7lB)
+var sfuMK = f("message", &i9iqi, nil, nil, ks, &efuMK)
+var seC8n = s(&ieC8n, &meC8n, &t27, kT, &eeC8n)
+var sjZ9s = f("message", &i9iqi, nil, nil, ks, &ejZ9s)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sIxk0 = s(&iIxk0, &mIxk0, nil, kL, &eIxk0)
+var sR3l0 = f("member", &iLdlk, nil, nil, ks, &eR3l0)
+var s6Yds = s(&i6Yds, &m6Yds, &t28, kT, &e6Yds)
+var sgaRT = f("message", &i9iqi, nil, nil, ks, &egaRT)
+var s9XJI = s(&i9XJI, &m9XJI, nil, ke, &e9XJI)
+var srA5g = f("replace", &pUnit, nil, nil, kT, &erA5g)
+var skhIq = f("remove", &pUnit, nil, nil, kT, &ekhIq)
+var swEgH = s(&iwEgH, &mwEgH, nil, ke, &ewEgH)
+var sbp6o = f("APNS", &pUnit, nil, nil, kT, &ebp6o)
+var srdg8 = f("APNS_SANDBOX", &pUnit, nil, nil, kT, &erdg8)
+var sD144 = f("GCM", &pUnit, nil, nil, kT, &eD144)
+var s349t = f("ADM", &pUnit, nil, nil, kT, &e349t)
+var stgNJ = s(&itgNJ, &mtgNJ, nil, kT, &etgNJ)
+var sG4XJ = f("ApplicationArns", &itZMR, &mtZMR, nil, kL, &eG4XJ)
+var sl6o8 = f("RoleArn", &iCWpZ, nil, nil, ks, &el6o8)
+var sUxUf = s(&iUxUf, nil, nil, ks, &eUxUf)
+var s9XKP = s(&i9XKP, &m9XKP, nil, kT, &e9XKP)
+var sjaGT = f("Key", &iNkdM, nil, nil, ks, &ejaGT)
+var sfl03 = f("Value", &iCyK7, nil, nil, ks, &efl03)
+var sFGwO = f("SyncCount", &ihAv0, nil, nil, kl, &eFGwO)
+var s6R2a = f("LastModifiedDate", &iLagr, nil, nil, kt, &e6R2a)
+var sQ7Ka = f("LastModifiedBy", &iLdlk, nil, nil, ks, &eQ7Ka)
+var s46LU = f("DeviceLastModifiedDate", &iLagr, nil, nil, kt, &e46LU)
+var sNkdM = s(&iNkdM, nil, nil, ks, &eNkdM)
+var sxGZd = s(&ixGZd, &mxGZd, nil, kL, &exGZd)
+var sTb3M = f("member", &i9XKP, &m9XKP, nil, kT, &eTb3M)
+var slNeO = s(&ilNeO, &mlNeO, nil, kT, &elNeO)
+var sUAAI = f("Op", &i9XJI, &m9XJI, nil, ke, &eUAAI)
+var sJLk0 = f("Key", &iNkdM, nil, nil, ks, &eJLk0)
+var sWt9y = f("Value", &iCyK7, nil, nil, ks, &eWt9y)
+var sMXJA = f("SyncCount", &ihAv0, nil, nil, kl, &eMXJA)
+var syzQp = f("DeviceLastModifiedDate", &iLagr, nil, nil, kt, &eyzQp)
+var sjM7P = s(&ijM7P, &mjM7P, nil, kL, &ejM7P)
+var sY7gC = f("member", &ilNeO, &mlNeO, nil, kT, &eY7gC)
+var sCyK7 = s(&iCyK7, nil, nil, ks, &eCyK7)
+var saY7k = s(&iaY7k, &maY7k, &t29, kT, &eaY7k)
+var sFElH = f("message", &i9iqi, nil, nil, ks, &eFElH)
+var svunP = s(&ivunP, &mvunP, &t30, kT, &evunP)
+var szfzD = f("message", &i9iqi, nil, nil, ks, &ezfzD)
+var sRwkb = s(&iRwkb, &mRwkb, nil, ke, &eRwkb)
+var sDFBK = f("ENABLED", &pUnit, nil, nil, kT, &eDFBK)
+var st9dC = f("DISABLED", &pUnit, nil, nil, kT, &et9dC)
+var shuRB = s(&ihuRB, nil, nil, ks, &ehuRB)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var spEuD = s(&ipEuD, nil, nil, ks, &epEuD)
+var srBxz = s(&irBxz, &mrBxz, &t31, kT, &erBxz)
+var sYs1K = f("message", &i9iqi, nil, nil, ks, &eYs1K)
+var sEtHB = s(&iEtHB, &mEtHB, nil, kT, &eEtHB)
+var sixRh = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &eixRh)
+var szx95 = s(&izx95, &mzx95, nil, kT, &ezx95)
+var svqTL = f("IdentityPoolId", &iBXzg, nil, nil, ks, &evqTL)
+var s9MlC = s(&i9MlC, &m9MlC, nil, kT, &e9MlC)
+var sBVUf = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &eBVUf)
+var szc6u = f("IdentityId", &iNgEp, nil, &t32, ks, &ezc6u)
+var swYGZ = f("DatasetName", &iP0jA, nil, &t32, ks, &ewYGZ)
+var sWmt3 = s(&iWmt3, &mWmt3, nil, kT, &eWmt3)
+var sOhcM = f("Dataset", &iu0WY, &mu0WY, nil, kT, &eOhcM)
+var sahkt = s(&iahkt, &mahkt, nil, kT, &eahkt)
+var stErL = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &etErL)
+var sEOIf = f("IdentityId", &iNgEp, nil, &t32, ks, &eEOIf)
+var sTZjd = f("DatasetName", &iP0jA, nil, &t32, ks, &eTZjd)
+var s9Ofd = s(&i9Ofd, &m9Ofd, nil, kT, &e9Ofd)
+var s5ys5 = f("Dataset", &iu0WY, &mu0WY, nil, kT, &e5ys5)
+var sxq8Y = s(&ixq8Y, &mxq8Y, nil, kT, &exq8Y)
+var s004Z = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &e004Z)
+var sBEQT = s(&iBEQT, &mBEQT, nil, kT, &eBEQT)
+var svn6q = f("IdentityPoolUsage", &i7vvk, &m7vvk, nil, kT, &evn6q)
+var sq3bQ = s(&iq3bQ, &mq3bQ, nil, kT, &eq3bQ)
+var seowy = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &eeowy)
+var six4j = f("IdentityId", &iNgEp, nil, &t32, ks, &eix4j)
+var skmbB = s(&ikmbB, &mkmbB, nil, kT, &ekmbB)
+var sXjrX = f("IdentityUsage", &idRyr, &mdRyr, nil, kT, &eXjrX)
+var sIvoR = s(&iIvoR, &mIvoR, nil, kT, &eIvoR)
+var sT2GA = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &eT2GA)
+var sPoPC = s(&iPoPC, &mPoPC, nil, kT, &ePoPC)
+var sbOzG = f("IdentityPoolId", &iBXzg, nil, nil, ks, &ebOzG)
+var sn7Jd = f("BulkPublishStartTime", &iLagr, nil, nil, kt, &en7Jd)
+var sk8of = f("BulkPublishCompleteTime", &iLagr, nil, nil, kt, &ek8of)
+var stlad = f("BulkPublishStatus", &i3R9p, &m3R9p, nil, ke, &etlad)
+var sQzNT = f("FailureMessage", &iLdlk, nil, nil, ks, &eQzNT)
+var s3Egx = s(&i3Egx, &m3Egx, nil, kT, &e3Egx)
+var sJnPf = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &eJnPf)
+var s9dLI = s(&i9dLI, &m9dLI, nil, kT, &e9dLI)
+var sRypH = f("Events", &izw7a, &mzw7a, nil, kM, &eRypH)
+var sYZPM = s(&iYZPM, &mYZPM, nil, kT, &eYZPM)
+var so1u8 = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &eo1u8)
+var sDZKW = s(&iDZKW, &mDZKW, nil, kT, &eDZKW)
+var ssrz7 = f("IdentityPoolId", &iBXzg, nil, nil, ks, &esrz7)
+var syUsu = f("PushSync", &itgNJ, &mtgNJ, nil, kT, &eyUsu)
+var sgiTB = f("CognitoStreams", &iYOzg, &mYOzg, nil, kT, &egiTB)
+var sZ32p = s(&iZ32p, &mZ32p, nil, kT, &eZ32p)
+var sYsRr = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &eYsRr)
+var sOfwd = f("IdentityId", &iNgEp, nil, &t32, ks, &eOfwd)
+var sTSf2 = f("NextToken", &iLdlk, nil, &t33, ks, &eTSf2)
+var sw2SY = f("MaxResults", &ipOpt, nil, &t34, ki, &ew2SY)
+var sZljo = s(&iZljo, &mZljo, nil, kT, &eZljo)
+var seUq1 = f("Datasets", &i0ELF, &m0ELF, nil, kL, &eeUq1)
+var szRPR = f("Count", &iaffA, nil, nil, ki, &ezRPR)
+var senpG = f("NextToken", &iLdlk, nil, nil, ks, &eenpG)
+var sJ4Zk = s(&iJ4Zk, &mJ4Zk, nil, kT, &eJ4Zk)
+var sXTmG = f("NextToken", &iLdlk, nil, &t33, ks, &eXTmG)
+var sYOBo = f("MaxResults", &ipOpt, nil, &t34, ki, &eYOBo)
+var sF1fk = s(&iF1fk, &mF1fk, nil, kT, &eF1fk)
+var s0YAg = f("IdentityPoolUsages", &i44Hg, &m44Hg, nil, kL, &e0YAg)
+var s11zE = f("MaxResults", &iaffA, nil, nil, ki, &e11zE)
+var sbS97 = f("Count", &iaffA, nil, nil, ki, &ebS97)
+var s4T9p = f("NextToken", &iLdlk, nil, nil, ks, &e4T9p)
+var ssRex = s(&isRex, &msRex, nil, kT, &esRex)
+var sG6mt = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &eG6mt)
+var s5BLC = f("IdentityId", &iNgEp, nil, &t32, ks, &e5BLC)
+var sJ59m = f("DatasetName", &iP0jA, nil, &t32, ks, &eJ59m)
+var suSoF = f("LastSyncCount", &ihAv0, nil, &t35, kl, &euSoF)
+var sumIB = f("NextToken", &iLdlk, nil, &t33, ks, &eumIB)
+var sv6DT = f("MaxResults", &ipOpt, nil, &t34, ki, &ev6DT)
+var sv0OT = f("SyncSessionToken", &ipEuD, nil, &t36, ks, &ev0OT)
+var sZFyi = s(&iZFyi, &mZFyi, nil, kT, &eZFyi)
+var s7zD8 = f("Records", &ixGZd, &mxGZd, nil, kL, &e7zD8)
+var sjAt1 = f("NextToken", &iLdlk, nil, nil, ks, &ejAt1)
+var sB76h = f("Count", &iaffA, nil, nil, ki, &eB76h)
+var sB67q = f("DatasetSyncCount", &ihAv0, nil, nil, kl, &eB67q)
+var sITOx = f("LastModifiedBy", &iLdlk, nil, nil, ks, &eITOx)
+var sFO9T = f("MergedDatasetNames", &iIxk0, &mIxk0, nil, kL, &eFO9T)
+var sKaGw = f("DatasetExists", &iQ92R, nil, nil, kz, &eKaGw)
+var ssKoS = f("DatasetDeletedAfterRequestedSyncCount", &iQ92R, nil, nil, kz, &esKoS)
+var sEYAZ = f("SyncSessionToken", &iLdlk, nil, nil, ks, &eEYAZ)
+var shOV2 = s(&ihOV2, &mhOV2, nil, kT, &ehOV2)
+var sOllp = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &eOllp)
+var sor2H = f("IdentityId", &iNgEp, nil, &t32, ks, &eor2H)
+var s6FaY = f("Platform", &iwEgH, &mwEgH, nil, ke, &e6FaY)
+var sqVvi = f("Token", &iUxUf, nil, nil, ks, &eqVvi)
+var sr4zx = s(&ir4zx, &mr4zx, nil, kT, &er4zx)
+var sVUWB = f("DeviceId", &izueZ, nil, nil, ks, &eVUWB)
+var sp0md = s(&ip0md, &mp0md, nil, kT, &ep0md)
+var scFEA = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &ecFEA)
+var smrTg = f("Events", &izw7a, &mzw7a, nil, kM, &emrTg)
+var s7ho9 = s(&i7ho9, &m7ho9, nil, kT, &e7ho9)
+var s0Khd = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &e0Khd)
+var sTvPN = f("PushSync", &itgNJ, &mtgNJ, nil, kT, &eTvPN)
+var sRHDw = f("CognitoStreams", &iYOzg, &mYOzg, nil, kT, &eRHDw)
+var snZ09 = s(&inZ09, &mnZ09, nil, kT, &enZ09)
+var sz8Wi = f("IdentityPoolId", &iBXzg, nil, nil, ks, &ez8Wi)
+var s93Uw = f("PushSync", &itgNJ, &mtgNJ, nil, kT, &e93Uw)
+var stvy2 = f("CognitoStreams", &iYOzg, &mYOzg, nil, kT, &etvy2)
+var s6mED = s(&i6mED, &m6mED, nil, kT, &e6mED)
+var sTHXr = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &eTHXr)
+var smrft = f("IdentityId", &iNgEp, nil, &t32, ks, &emrft)
+var sLAtQ = f("DatasetName", &iP0jA, nil, &t32, ks, &eLAtQ)
+var sLyOD = f("DeviceId", &izueZ, nil, &t32, ks, &eLyOD)
+var sJGNh = s(&iJGNh, nil, nil, kT, &eJGNh)
+var suA3C = s(&iuA3C, &muA3C, nil, kT, &euA3C)
+var sKPcE = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &eKPcE)
+var sTzWq = f("IdentityId", &iNgEp, nil, &t32, ks, &eTzWq)
+var sGX9A = f("DatasetName", &iP0jA, nil, &t32, ks, &eGX9A)
+var s7dIH = f("DeviceId", &izueZ, nil, &t32, ks, &e7dIH)
+var saEmT = s(&iaEmT, nil, nil, kT, &eaEmT)
+var sreTI = s(&ireTI, &mreTI, nil, kT, &ereTI)
+var sjUQZ = f("IdentityPoolId", &iBXzg, nil, &t32, ks, &ejUQZ)
+var sa8wT = f("IdentityId", &iNgEp, nil, &t32, ks, &ea8wT)
+var s0Ovk = f("DatasetName", &iP0jA, nil, &t32, ks, &e0Ovk)
+var s0u7D = f("DeviceId", &izueZ, nil, nil, ks, &e0u7D)
+var smOg2 = f("RecordPatches", &ijM7P, &mjM7P, nil, kL, &emOg2)
+var sj0Cy = f("SyncSessionToken", &ipEuD, nil, nil, ks, &ej0Cy)
+var swOzl = f("ClientContext", &irCgW, nil, &t37, ks, &ewOzl)
+var sBCzp = s(&iBCzp, &mBCzp, nil, kT, &eBCzp)
+var sMqCS = f("Records", &ixGZd, &mxGZd, nil, kL, &eMqCS)
+
+var BulkPublish = &sjGsF
+
+var DeleteDataset = &swXFO
+
+var DescribeDataset = &saShK
+
+var DescribeIdentityPoolUsage = &sxMlI
+
+var DescribeIdentityUsage = &sZ0BJ
+
+var GetBulkPublishDetails = &sDwxd
+
+var GetCognitoEvents = &sya3k
+
+var GetIdentityPoolConfiguration = &s0HxE
+
+var ListDatasets = &sVarM
+
+var ListIdentityPoolUsage = &stMwJ
+
+var ListRecords = &s1wSl
+
+var RegisterDevice = &sNdx1
+
+var SetCognitoEvents = &sBm4x
+
+var SetIdentityPoolConfiguration = &szp0i
+
+var SubscribeToDataset = &sDpxX
+
+var UnsubscribeFromDataset = &sYSnt
+
+var UpdateRecords = &sMckD
+
+var _AWSCognitoSyncService = &sni2q
+
+var AlreadyStreamedException = &szil1
+var AlreadyStreamedException_message = &sI01u
+
+var _ApplicationArn = &sICym
+
+var _ApplicationArnList = &stZMR
+var _ApplicationArnList_member = &sSEXJ
+
+var _AssumeRoleArn = &sCWpZ
+
+var _Boolean = &sQ92R
+
+var BulkPublishStatus = &s3R9p
+var BulkPublishStatus_NOT_STARTED = &sX32Q
+var BulkPublishStatus_IN_PROGRESS = &sIzDU
+var BulkPublishStatus_FAILED = &s2BIq
+var BulkPublishStatus_SUCCEEDED = &s5B2R
+
+var _ClientContext = &srCgW
+
+var _CognitoEventType = &sAmLK
+
+var CognitoStreams = &sYOzg
+var CognitoStreams_StreamName = &szxBh
+var CognitoStreams_RoleArn = &sHFRx
+var CognitoStreams_StreamingStatus = &sFkmO
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_message = &sUGpQ
+
+var Dataset = &su0WY
+var Dataset_IdentityId = &sLklH
+var Dataset_DatasetName = &sQjhl
+var Dataset_CreationDate = &sL9ft
+var Dataset_LastModifiedDate = &s9SBY
+var Dataset_LastModifiedBy = &sRkWe
+var Dataset_DataStorage = &sY2lJ
+var Dataset_NumRecords = &sJ5CO
+
+var _DatasetList = &s0ELF
+var _DatasetList_member = &sXRLe
+
+var _DatasetName = &sP0jA
+
+var _Date = &sLagr
+
+var _DeviceId = &szueZ
+
+var DuplicateRequestException = &sLze2
+var DuplicateRequestException_message = &s7lov
+
+var _Events = &szw7a
+var _Events_key = &s66Z5
+var _Events_value = &soauL
+
+var _ExceptionMessage = &s9iqi
+
+var _IdentityId = &sNgEp
+
+var _IdentityPoolId = &sBXzg
+
+var IdentityPoolUsage = &s7vvk
+var IdentityPoolUsage_IdentityPoolId = &sacVB
+var IdentityPoolUsage_SyncSessionsCount = &snv3K
+var IdentityPoolUsage_DataStorage = &s5wab
+var IdentityPoolUsage_LastModifiedDate = &sEgTp
+
+var _IdentityPoolUsageList = &s44Hg
+var _IdentityPoolUsageList_member = &sdGwd
+
+var IdentityUsage = &sdRyr
+var IdentityUsage_IdentityId = &s5N8B
+var IdentityUsage_IdentityPoolId = &sXSCc
+var IdentityUsage_LastModifiedDate = &sHg9r
+var IdentityUsage_DatasetCount = &sSn9E
+var IdentityUsage_DataStorage = &sAWRX
+
+var _Integer = &saffA
+
+var _IntegerString = &spOpt
+
+var InternalErrorException = &sTIPd
+var InternalErrorException_message = &sDNYb
+
+var InvalidConfigurationException = &sYxdL
+var InvalidConfigurationException_message = &ssgB9
+
+var InvalidLambdaFunctionOutputException = &sT8zs
+var InvalidLambdaFunctionOutputException_message = &s1LON
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_message = &s0pch
+
+var _LambdaFunctionArn = &sooAp
+
+var LambdaThrottledException = &sk7lB
+var LambdaThrottledException_message = &sfuMK
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _Long = &shAv0
+
+var _MergedDatasetNameList = &sIxk0
+var _MergedDatasetNameList_member = &sR3l0
+
+var NotAuthorizedException = &s6Yds
+var NotAuthorizedException_message = &sgaRT
+
+var Operation = &s9XJI
+var Operation_replace = &srA5g
+var Operation_remove = &skhIq
+
+var Platform = &swEgH
+var Platform_APNS = &sbp6o
+var Platform_APNS_SANDBOX = &srdg8
+var Platform_GCM = &sD144
+var Platform_ADM = &s349t
+
+var PushSync = &stgNJ
+var PushSync_ApplicationArns = &sG4XJ
+var PushSync_RoleArn = &sl6o8
+
+var _PushToken = &sUxUf
+
+var Record = &s9XKP
+var Record_Key = &sjaGT
+var Record_Value = &sfl03
+var Record_SyncCount = &sFGwO
+var Record_LastModifiedDate = &s6R2a
+var Record_LastModifiedBy = &sQ7Ka
+var Record_DeviceLastModifiedDate = &s46LU
+
+var _RecordKey = &sNkdM
+
+var _RecordList = &sxGZd
+var _RecordList_member = &sTb3M
+
+var RecordPatch = &slNeO
+var RecordPatch_Op = &sUAAI
+var RecordPatch_Key = &sJLk0
+var RecordPatch_Value = &sWt9y
+var RecordPatch_SyncCount = &sMXJA
+var RecordPatch_DeviceLastModifiedDate = &syzQp
+
+var _RecordPatchList = &sjM7P
+var _RecordPatchList_member = &sY7gC
+
+var _RecordValue = &sCyK7
+
+var ResourceConflictException = &saY7k
+var ResourceConflictException_message = &sFElH
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var StreamingStatus = &sRwkb
+var StreamingStatus_ENABLED = &sDFBK
+var StreamingStatus_DISABLED = &st9dC
+
+var _StreamName = &shuRB
+
+var _String = &sLdlk
+
+var _SyncSessionToken = &spEuD
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_message = &sYs1K
+
+var BulkPublishRequest = &sEtHB
+var BulkPublishRequest_IdentityPoolId = &sixRh
+
+var BulkPublishResponse = &szx95
+var BulkPublishResponse_IdentityPoolId = &svqTL
+
+var DeleteDatasetRequest = &s9MlC
+var DeleteDatasetRequest_IdentityPoolId = &sBVUf
+var DeleteDatasetRequest_IdentityId = &szc6u
+var DeleteDatasetRequest_DatasetName = &swYGZ
+
+var DeleteDatasetResponse = &sWmt3
+var DeleteDatasetResponse_Dataset = &sOhcM
+
+var DescribeDatasetRequest = &sahkt
+var DescribeDatasetRequest_IdentityPoolId = &stErL
+var DescribeDatasetRequest_IdentityId = &sEOIf
+var DescribeDatasetRequest_DatasetName = &sTZjd
+
+var DescribeDatasetResponse = &s9Ofd
+var DescribeDatasetResponse_Dataset = &s5ys5
+
+var DescribeIdentityPoolUsageRequest = &sxq8Y
+var DescribeIdentityPoolUsageRequest_IdentityPoolId = &s004Z
+
+var DescribeIdentityPoolUsageResponse = &sBEQT
+var DescribeIdentityPoolUsageResponse_IdentityPoolUsage = &svn6q
+
+var DescribeIdentityUsageRequest = &sq3bQ
+var DescribeIdentityUsageRequest_IdentityPoolId = &seowy
+var DescribeIdentityUsageRequest_IdentityId = &six4j
+
+var DescribeIdentityUsageResponse = &skmbB
+var DescribeIdentityUsageResponse_IdentityUsage = &sXjrX
+
+var GetBulkPublishDetailsRequest = &sIvoR
+var GetBulkPublishDetailsRequest_IdentityPoolId = &sT2GA
+
+var GetBulkPublishDetailsResponse = &sPoPC
+var GetBulkPublishDetailsResponse_IdentityPoolId = &sbOzG
+var GetBulkPublishDetailsResponse_BulkPublishStartTime = &sn7Jd
+var GetBulkPublishDetailsResponse_BulkPublishCompleteTime = &sk8of
+var GetBulkPublishDetailsResponse_BulkPublishStatus = &stlad
+var GetBulkPublishDetailsResponse_FailureMessage = &sQzNT
+
+var GetCognitoEventsRequest = &s3Egx
+var GetCognitoEventsRequest_IdentityPoolId = &sJnPf
+
+var GetCognitoEventsResponse = &s9dLI
+var GetCognitoEventsResponse_Events = &sRypH
+
+var GetIdentityPoolConfigurationRequest = &sYZPM
+var GetIdentityPoolConfigurationRequest_IdentityPoolId = &so1u8
+
+var GetIdentityPoolConfigurationResponse = &sDZKW
+var GetIdentityPoolConfigurationResponse_IdentityPoolId = &ssrz7
+var GetIdentityPoolConfigurationResponse_PushSync = &syUsu
+var GetIdentityPoolConfigurationResponse_CognitoStreams = &sgiTB
+
+var ListDatasetsRequest = &sZ32p
+var ListDatasetsRequest_IdentityPoolId = &sYsRr
+var ListDatasetsRequest_IdentityId = &sOfwd
+var ListDatasetsRequest_NextToken = &sTSf2
+var ListDatasetsRequest_MaxResults = &sw2SY
+
+var ListDatasetsResponse = &sZljo
+var ListDatasetsResponse_Datasets = &seUq1
+var ListDatasetsResponse_Count = &szRPR
+var ListDatasetsResponse_NextToken = &senpG
+
+var ListIdentityPoolUsageRequest = &sJ4Zk
+var ListIdentityPoolUsageRequest_NextToken = &sXTmG
+var ListIdentityPoolUsageRequest_MaxResults = &sYOBo
+
+var ListIdentityPoolUsageResponse = &sF1fk
+var ListIdentityPoolUsageResponse_IdentityPoolUsages = &s0YAg
+var ListIdentityPoolUsageResponse_MaxResults = &s11zE
+var ListIdentityPoolUsageResponse_Count = &sbS97
+var ListIdentityPoolUsageResponse_NextToken = &s4T9p
+
+var ListRecordsRequest = &ssRex
+var ListRecordsRequest_IdentityPoolId = &sG6mt
+var ListRecordsRequest_IdentityId = &s5BLC
+var ListRecordsRequest_DatasetName = &sJ59m
+var ListRecordsRequest_LastSyncCount = &suSoF
+var ListRecordsRequest_NextToken = &sumIB
+var ListRecordsRequest_MaxResults = &sv6DT
+var ListRecordsRequest_SyncSessionToken = &sv0OT
+
+var ListRecordsResponse = &sZFyi
+var ListRecordsResponse_Records = &s7zD8
+var ListRecordsResponse_NextToken = &sjAt1
+var ListRecordsResponse_Count = &sB76h
+var ListRecordsResponse_DatasetSyncCount = &sB67q
+var ListRecordsResponse_LastModifiedBy = &sITOx
+var ListRecordsResponse_MergedDatasetNames = &sFO9T
+var ListRecordsResponse_DatasetExists = &sKaGw
+var ListRecordsResponse_DatasetDeletedAfterRequestedSyncCount = &ssKoS
+var ListRecordsResponse_SyncSessionToken = &sEYAZ
+
+var RegisterDeviceRequest = &shOV2
+var RegisterDeviceRequest_IdentityPoolId = &sOllp
+var RegisterDeviceRequest_IdentityId = &sor2H
+var RegisterDeviceRequest_Platform = &s6FaY
+var RegisterDeviceRequest_Token = &sqVvi
+
+var RegisterDeviceResponse = &sr4zx
+var RegisterDeviceResponse_DeviceId = &sVUWB
+
+var SetCognitoEventsRequest = &sp0md
+var SetCognitoEventsRequest_IdentityPoolId = &scFEA
+var SetCognitoEventsRequest_Events = &smrTg
+
+var SetIdentityPoolConfigurationRequest = &s7ho9
+var SetIdentityPoolConfigurationRequest_IdentityPoolId = &s0Khd
+var SetIdentityPoolConfigurationRequest_PushSync = &sTvPN
+var SetIdentityPoolConfigurationRequest_CognitoStreams = &sRHDw
+
+var SetIdentityPoolConfigurationResponse = &snZ09
+var SetIdentityPoolConfigurationResponse_IdentityPoolId = &sz8Wi
+var SetIdentityPoolConfigurationResponse_PushSync = &s93Uw
+var SetIdentityPoolConfigurationResponse_CognitoStreams = &stvy2
+
+var SubscribeToDatasetRequest = &s6mED
+var SubscribeToDatasetRequest_IdentityPoolId = &sTHXr
+var SubscribeToDatasetRequest_IdentityId = &smrft
+var SubscribeToDatasetRequest_DatasetName = &sLAtQ
+var SubscribeToDatasetRequest_DeviceId = &sLyOD
+
+var SubscribeToDatasetResponse = &sJGNh
+
+var UnsubscribeFromDatasetRequest = &suA3C
+var UnsubscribeFromDatasetRequest_IdentityPoolId = &sKPcE
+var UnsubscribeFromDatasetRequest_IdentityId = &sTzWq
+var UnsubscribeFromDatasetRequest_DatasetName = &sGX9A
+var UnsubscribeFromDatasetRequest_DeviceId = &s7dIH
+
+var UnsubscribeFromDatasetResponse = &saEmT
+
+var UpdateRecordsRequest = &sreTI
+var UpdateRecordsRequest_IdentityPoolId = &sjUQZ
+var UpdateRecordsRequest_IdentityId = &sa8wT
+var UpdateRecordsRequest_DatasetName = &s0Ovk
+var UpdateRecordsRequest_DeviceId = &s0u7D
+var UpdateRecordsRequest_RecordPatches = &smOg2
+var UpdateRecordsRequest_SyncSessionToken = &sj0Cy
+var UpdateRecordsRequest_ClientContext = &swOzl
+
+var UpdateRecordsResponse = &sBCzp
+var UpdateRecordsResponse_Records = &sMqCS
+
+var AWSCognitoSyncService = &smithy.ServiceSchema{Schema: &sni2q, Version: "2014-06-30"}

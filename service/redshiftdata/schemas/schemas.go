@@ -7,1349 +7,1130 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchExecuteStatement                              smithy.SchemaExtensions
-	eCancelStatement                                    smithy.SchemaExtensions
-	eDescribeStatement                                  smithy.SchemaExtensions
-	eDescribeTable                                      smithy.SchemaExtensions
-	eExecuteStatement                                   smithy.SchemaExtensions
-	eGetStatementResult                                 smithy.SchemaExtensions
-	eGetStatementResultV2                               smithy.SchemaExtensions
-	eListDatabases                                      smithy.SchemaExtensions
-	eListSchemas                                        smithy.SchemaExtensions
-	eListSessions                                       smithy.SchemaExtensions
-	eListStatements                                     smithy.SchemaExtensions
-	eListTables                                         smithy.SchemaExtensions
-	e_RedshiftData                                      smithy.SchemaExtensions
-	eActiveSessionsExceededException                    smithy.SchemaExtensions
-	eActiveSessionsExceededException_Message            smithy.SchemaExtensions
-	eActiveStatementsExceededException                  smithy.SchemaExtensions
-	eActiveStatementsExceededException_Message          smithy.SchemaExtensions
-	eActiveWaitingRequestsExceededException             smithy.SchemaExtensions
-	eActiveWaitingRequestsExceededException_Message     smithy.SchemaExtensions
-	eBatchExecuteStatementException                     smithy.SchemaExtensions
-	eBatchExecuteStatementException_Message             smithy.SchemaExtensions
-	eBatchExecuteStatementException_StatementId         smithy.SchemaExtensions
-	e_Blob                                              smithy.SchemaExtensions
-	e_bool                                              smithy.SchemaExtensions
-	e_BoxedBoolean                                      smithy.SchemaExtensions
-	e_BoxedDouble                                       smithy.SchemaExtensions
-	e_BoxedLong                                         smithy.SchemaExtensions
-	e_ClientToken                                       smithy.SchemaExtensions
-	e_ClusterIdentifierString                           smithy.SchemaExtensions
-	e_ColumnList                                        smithy.SchemaExtensions
-	e_ColumnList_member                                 smithy.SchemaExtensions
-	eColumnMetadata                                     smithy.SchemaExtensions
-	eColumnMetadata_isCaseSensitive                     smithy.SchemaExtensions
-	eColumnMetadata_isCurrency                          smithy.SchemaExtensions
-	eColumnMetadata_isSigned                            smithy.SchemaExtensions
-	eColumnMetadata_label                               smithy.SchemaExtensions
-	eColumnMetadata_name                                smithy.SchemaExtensions
-	eColumnMetadata_nullable                            smithy.SchemaExtensions
-	eColumnMetadata_precision                           smithy.SchemaExtensions
-	eColumnMetadata_scale                               smithy.SchemaExtensions
-	eColumnMetadata_schemaName                          smithy.SchemaExtensions
-	eColumnMetadata_tableName                           smithy.SchemaExtensions
-	eColumnMetadata_typeName                            smithy.SchemaExtensions
-	eColumnMetadata_length                              smithy.SchemaExtensions
-	eColumnMetadata_columnDefault                       smithy.SchemaExtensions
-	e_ColumnMetadataList                                smithy.SchemaExtensions
-	e_ColumnMetadataList_member                         smithy.SchemaExtensions
-	eDatabaseConnectionException                        smithy.SchemaExtensions
-	eDatabaseConnectionException_Message                smithy.SchemaExtensions
-	e_DatabaseList                                      smithy.SchemaExtensions
-	e_DatabaseList_member                               smithy.SchemaExtensions
-	e_DbGroupList                                       smithy.SchemaExtensions
-	e_DbGroupList_member                                smithy.SchemaExtensions
-	eExecuteStatementException                          smithy.SchemaExtensions
-	eExecuteStatementException_Message                  smithy.SchemaExtensions
-	eExecuteStatementException_StatementId              smithy.SchemaExtensions
-	e_ExecutionMode                                     smithy.SchemaExtensions
-	eField                                              smithy.SchemaExtensions
-	eField_isNull                                       smithy.SchemaExtensions
-	eField_booleanValue                                 smithy.SchemaExtensions
-	eField_longValue                                    smithy.SchemaExtensions
-	eField_doubleValue                                  smithy.SchemaExtensions
-	eField_stringValue                                  smithy.SchemaExtensions
-	eField_blobValue                                    smithy.SchemaExtensions
-	e_FieldList                                         smithy.SchemaExtensions
-	e_FieldList_member                                  smithy.SchemaExtensions
-	e_FormattedSqlRecords                               smithy.SchemaExtensions
-	e_FormattedSqlRecords_member                        smithy.SchemaExtensions
-	e_Integer                                           smithy.SchemaExtensions
-	eInternalServerException                            smithy.SchemaExtensions
-	eInternalServerException_Message                    smithy.SchemaExtensions
-	e_ListStatementsLimit                               smithy.SchemaExtensions
-	e_Long                                              smithy.SchemaExtensions
-	e_PageSize                                          smithy.SchemaExtensions
-	e_ParameterName                                     smithy.SchemaExtensions
-	e_ParameterValue                                    smithy.SchemaExtensions
-	eQueryRecords                                       smithy.SchemaExtensions
-	eQueryRecords_CSVRecords                            smithy.SchemaExtensions
-	eQueryTimeoutException                              smithy.SchemaExtensions
-	eQueryTimeoutException_Message                      smithy.SchemaExtensions
-	eResourceNotFoundException                          smithy.SchemaExtensions
-	eResourceNotFoundException_Message                  smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceId               smithy.SchemaExtensions
-	e_ResultFormatString                                smithy.SchemaExtensions
-	e_SchemaList                                        smithy.SchemaExtensions
-	e_SchemaList_member                                 smithy.SchemaExtensions
-	e_SecretArn                                         smithy.SchemaExtensions
-	e_SessionAliveSeconds                               smithy.SchemaExtensions
-	eSessionData                                        smithy.SchemaExtensions
-	eSessionData_SessionId                              smithy.SchemaExtensions
-	eSessionData_Status                                 smithy.SchemaExtensions
-	eSessionData_CreatedAt                              smithy.SchemaExtensions
-	eSessionData_UpdatedAt                              smithy.SchemaExtensions
-	eSessionData_Database                               smithy.SchemaExtensions
-	eSessionData_DbUser                                 smithy.SchemaExtensions
-	eSessionData_ClusterIdentifier                      smithy.SchemaExtensions
-	eSessionData_WorkgroupName                          smithy.SchemaExtensions
-	eSessionData_SessionAliveSeconds                    smithy.SchemaExtensions
-	eSessionData_SessionTtl                             smithy.SchemaExtensions
-	eSessionData_CurrentStatementId                     smithy.SchemaExtensions
-	e_SessionList                                       smithy.SchemaExtensions
-	e_SessionList_member                                smithy.SchemaExtensions
-	e_SessionStatusString                               smithy.SchemaExtensions
-	e_SqlList                                           smithy.SchemaExtensions
-	e_SqlList_member                                    smithy.SchemaExtensions
-	eSqlParameter                                       smithy.SchemaExtensions
-	eSqlParameter_name                                  smithy.SchemaExtensions
-	eSqlParameter_value                                 smithy.SchemaExtensions
-	e_SqlParametersList                                 smithy.SchemaExtensions
-	e_SqlParametersList_member                          smithy.SchemaExtensions
-	e_SqlRecords                                        smithy.SchemaExtensions
-	e_SqlRecords_member                                 smithy.SchemaExtensions
-	eStatementData                                      smithy.SchemaExtensions
-	eStatementData_Id                                   smithy.SchemaExtensions
-	eStatementData_QueryString                          smithy.SchemaExtensions
-	eStatementData_QueryStrings                         smithy.SchemaExtensions
-	eStatementData_SecretArn                            smithy.SchemaExtensions
-	eStatementData_Status                               smithy.SchemaExtensions
-	eStatementData_StatementName                        smithy.SchemaExtensions
-	eStatementData_CreatedAt                            smithy.SchemaExtensions
-	eStatementData_UpdatedAt                            smithy.SchemaExtensions
-	eStatementData_QueryParameters                      smithy.SchemaExtensions
-	eStatementData_IsBatchStatement                     smithy.SchemaExtensions
-	eStatementData_ResultFormat                         smithy.SchemaExtensions
-	eStatementData_SessionId                            smithy.SchemaExtensions
-	e_StatementList                                     smithy.SchemaExtensions
-	e_StatementList_member                              smithy.SchemaExtensions
-	e_StatementNameString                               smithy.SchemaExtensions
-	e_StatementStatusString                             smithy.SchemaExtensions
-	e_StatementString                                   smithy.SchemaExtensions
-	e_StatementStringList                               smithy.SchemaExtensions
-	e_StatementStringList_member                        smithy.SchemaExtensions
-	e_StatusString                                      smithy.SchemaExtensions
-	e_String                                            smithy.SchemaExtensions
-	eSubStatementData                                   smithy.SchemaExtensions
-	eSubStatementData_Id                                smithy.SchemaExtensions
-	eSubStatementData_Duration                          smithy.SchemaExtensions
-	eSubStatementData_Error                             smithy.SchemaExtensions
-	eSubStatementData_Status                            smithy.SchemaExtensions
-	eSubStatementData_CreatedAt                         smithy.SchemaExtensions
-	eSubStatementData_UpdatedAt                         smithy.SchemaExtensions
-	eSubStatementData_QueryString                       smithy.SchemaExtensions
-	eSubStatementData_ResultRows                        smithy.SchemaExtensions
-	eSubStatementData_ResultSize                        smithy.SchemaExtensions
-	eSubStatementData_RedshiftQueryId                   smithy.SchemaExtensions
-	eSubStatementData_RedshiftQueryUuid                 smithy.SchemaExtensions
-	eSubStatementData_HasResultSet                      smithy.SchemaExtensions
-	e_SubStatementList                                  smithy.SchemaExtensions
-	e_SubStatementList_member                           smithy.SchemaExtensions
-	e_TableList                                         smithy.SchemaExtensions
-	e_TableList_member                                  smithy.SchemaExtensions
-	eTableMember                                        smithy.SchemaExtensions
-	eTableMember_name                                   smithy.SchemaExtensions
-	eTableMember_type                                   smithy.SchemaExtensions
-	eTableMember_schema                                 smithy.SchemaExtensions
-	e_UUID                                              smithy.SchemaExtensions
-	eValidationException                                smithy.SchemaExtensions
-	eValidationException_Message                        smithy.SchemaExtensions
-	e_WaitTimeSeconds                                   smithy.SchemaExtensions
-	e_WorkgroupNameString                               smithy.SchemaExtensions
-	eBatchExecuteStatementInput                         smithy.SchemaExtensions
-	eBatchExecuteStatementInput_Sqls                    smithy.SchemaExtensions
-	eBatchExecuteStatementInput_ClusterIdentifier       smithy.SchemaExtensions
-	eBatchExecuteStatementInput_SecretArn               smithy.SchemaExtensions
-	eBatchExecuteStatementInput_DbUser                  smithy.SchemaExtensions
-	eBatchExecuteStatementInput_Database                smithy.SchemaExtensions
-	eBatchExecuteStatementInput_WithEvent               smithy.SchemaExtensions
-	eBatchExecuteStatementInput_StatementName           smithy.SchemaExtensions
-	eBatchExecuteStatementInput_Parameters              smithy.SchemaExtensions
-	eBatchExecuteStatementInput_WorkgroupName           smithy.SchemaExtensions
-	eBatchExecuteStatementInput_ClientToken             smithy.SchemaExtensions
-	eBatchExecuteStatementInput_ResultFormat            smithy.SchemaExtensions
-	eBatchExecuteStatementInput_SessionKeepAliveSeconds smithy.SchemaExtensions
-	eBatchExecuteStatementInput_SessionId               smithy.SchemaExtensions
-	eBatchExecuteStatementInput_ExecutionMode           smithy.SchemaExtensions
-	eBatchExecuteStatementInput_WaitTimeSeconds         smithy.SchemaExtensions
-	eBatchExecuteStatementOutput                        smithy.SchemaExtensions
-	eBatchExecuteStatementOutput_Id                     smithy.SchemaExtensions
-	eBatchExecuteStatementOutput_CreatedAt              smithy.SchemaExtensions
-	eBatchExecuteStatementOutput_ClusterIdentifier      smithy.SchemaExtensions
-	eBatchExecuteStatementOutput_DbUser                 smithy.SchemaExtensions
-	eBatchExecuteStatementOutput_DbGroups               smithy.SchemaExtensions
-	eBatchExecuteStatementOutput_Database               smithy.SchemaExtensions
-	eBatchExecuteStatementOutput_SecretArn              smithy.SchemaExtensions
-	eBatchExecuteStatementOutput_WorkgroupName          smithy.SchemaExtensions
-	eBatchExecuteStatementOutput_SessionId              smithy.SchemaExtensions
-	eBatchExecuteStatementOutput_Status                 smithy.SchemaExtensions
-	eBatchExecuteStatementOutput_RedshiftPid            smithy.SchemaExtensions
-	eBatchExecuteStatementOutput_HasResultSet           smithy.SchemaExtensions
-	eCancelStatementRequest                             smithy.SchemaExtensions
-	eCancelStatementRequest_Id                          smithy.SchemaExtensions
-	eCancelStatementResponse                            smithy.SchemaExtensions
-	eCancelStatementResponse_Status                     smithy.SchemaExtensions
-	eDescribeStatementRequest                           smithy.SchemaExtensions
-	eDescribeStatementRequest_Id                        smithy.SchemaExtensions
-	eDescribeStatementRequest_WaitTimeSeconds           smithy.SchemaExtensions
-	eDescribeStatementResponse                          smithy.SchemaExtensions
-	eDescribeStatementResponse_Id                       smithy.SchemaExtensions
-	eDescribeStatementResponse_SecretArn                smithy.SchemaExtensions
-	eDescribeStatementResponse_DbUser                   smithy.SchemaExtensions
-	eDescribeStatementResponse_Database                 smithy.SchemaExtensions
-	eDescribeStatementResponse_ClusterIdentifier        smithy.SchemaExtensions
-	eDescribeStatementResponse_Duration                 smithy.SchemaExtensions
-	eDescribeStatementResponse_Error                    smithy.SchemaExtensions
-	eDescribeStatementResponse_Status                   smithy.SchemaExtensions
-	eDescribeStatementResponse_CreatedAt                smithy.SchemaExtensions
-	eDescribeStatementResponse_UpdatedAt                smithy.SchemaExtensions
-	eDescribeStatementResponse_RedshiftPid              smithy.SchemaExtensions
-	eDescribeStatementResponse_HasResultSet             smithy.SchemaExtensions
-	eDescribeStatementResponse_QueryString              smithy.SchemaExtensions
-	eDescribeStatementResponse_ResultRows               smithy.SchemaExtensions
-	eDescribeStatementResponse_ResultSize               smithy.SchemaExtensions
-	eDescribeStatementResponse_RedshiftQueryId          smithy.SchemaExtensions
-	eDescribeStatementResponse_RedshiftQueryUuid        smithy.SchemaExtensions
-	eDescribeStatementResponse_QueryParameters          smithy.SchemaExtensions
-	eDescribeStatementResponse_SubStatements            smithy.SchemaExtensions
-	eDescribeStatementResponse_WorkgroupName            smithy.SchemaExtensions
-	eDescribeStatementResponse_ResultFormat             smithy.SchemaExtensions
-	eDescribeStatementResponse_SessionId                smithy.SchemaExtensions
-	eDescribeStatementResponse_ExecutionMode            smithy.SchemaExtensions
-	eDescribeTableRequest                               smithy.SchemaExtensions
-	eDescribeTableRequest_ClusterIdentifier             smithy.SchemaExtensions
-	eDescribeTableRequest_SecretArn                     smithy.SchemaExtensions
-	eDescribeTableRequest_DbUser                        smithy.SchemaExtensions
-	eDescribeTableRequest_Database                      smithy.SchemaExtensions
-	eDescribeTableRequest_ConnectedDatabase             smithy.SchemaExtensions
-	eDescribeTableRequest_Schema                        smithy.SchemaExtensions
-	eDescribeTableRequest_Table                         smithy.SchemaExtensions
-	eDescribeTableRequest_NextToken                     smithy.SchemaExtensions
-	eDescribeTableRequest_MaxResults                    smithy.SchemaExtensions
-	eDescribeTableRequest_WorkgroupName                 smithy.SchemaExtensions
-	eDescribeTableResponse                              smithy.SchemaExtensions
-	eDescribeTableResponse_TableName                    smithy.SchemaExtensions
-	eDescribeTableResponse_ColumnList                   smithy.SchemaExtensions
-	eDescribeTableResponse_NextToken                    smithy.SchemaExtensions
-	eExecuteStatementInput                              smithy.SchemaExtensions
-	eExecuteStatementInput_Sql                          smithy.SchemaExtensions
-	eExecuteStatementInput_ClusterIdentifier            smithy.SchemaExtensions
-	eExecuteStatementInput_SecretArn                    smithy.SchemaExtensions
-	eExecuteStatementInput_DbUser                       smithy.SchemaExtensions
-	eExecuteStatementInput_Database                     smithy.SchemaExtensions
-	eExecuteStatementInput_WithEvent                    smithy.SchemaExtensions
-	eExecuteStatementInput_StatementName                smithy.SchemaExtensions
-	eExecuteStatementInput_Parameters                   smithy.SchemaExtensions
-	eExecuteStatementInput_WorkgroupName                smithy.SchemaExtensions
-	eExecuteStatementInput_ClientToken                  smithy.SchemaExtensions
-	eExecuteStatementInput_ResultFormat                 smithy.SchemaExtensions
-	eExecuteStatementInput_SessionKeepAliveSeconds      smithy.SchemaExtensions
-	eExecuteStatementInput_SessionId                    smithy.SchemaExtensions
-	eExecuteStatementInput_WaitTimeSeconds              smithy.SchemaExtensions
-	eExecuteStatementOutput                             smithy.SchemaExtensions
-	eExecuteStatementOutput_Id                          smithy.SchemaExtensions
-	eExecuteStatementOutput_CreatedAt                   smithy.SchemaExtensions
-	eExecuteStatementOutput_ClusterIdentifier           smithy.SchemaExtensions
-	eExecuteStatementOutput_DbUser                      smithy.SchemaExtensions
-	eExecuteStatementOutput_DbGroups                    smithy.SchemaExtensions
-	eExecuteStatementOutput_Database                    smithy.SchemaExtensions
-	eExecuteStatementOutput_SecretArn                   smithy.SchemaExtensions
-	eExecuteStatementOutput_WorkgroupName               smithy.SchemaExtensions
-	eExecuteStatementOutput_SessionId                   smithy.SchemaExtensions
-	eExecuteStatementOutput_Status                      smithy.SchemaExtensions
-	eExecuteStatementOutput_RedshiftPid                 smithy.SchemaExtensions
-	eExecuteStatementOutput_HasResultSet                smithy.SchemaExtensions
-	eGetStatementResultRequest                          smithy.SchemaExtensions
-	eGetStatementResultRequest_Id                       smithy.SchemaExtensions
-	eGetStatementResultRequest_NextToken                smithy.SchemaExtensions
-	eGetStatementResultRequest_WaitTimeSeconds          smithy.SchemaExtensions
-	eGetStatementResultResponse                         smithy.SchemaExtensions
-	eGetStatementResultResponse_Records                 smithy.SchemaExtensions
-	eGetStatementResultResponse_ColumnMetadata          smithy.SchemaExtensions
-	eGetStatementResultResponse_TotalNumRows            smithy.SchemaExtensions
-	eGetStatementResultResponse_NextToken               smithy.SchemaExtensions
-	eGetStatementResultV2Request                        smithy.SchemaExtensions
-	eGetStatementResultV2Request_Id                     smithy.SchemaExtensions
-	eGetStatementResultV2Request_NextToken              smithy.SchemaExtensions
-	eGetStatementResultV2Request_WaitTimeSeconds        smithy.SchemaExtensions
-	eGetStatementResultV2Response                       smithy.SchemaExtensions
-	eGetStatementResultV2Response_Records               smithy.SchemaExtensions
-	eGetStatementResultV2Response_ColumnMetadata        smithy.SchemaExtensions
-	eGetStatementResultV2Response_TotalNumRows          smithy.SchemaExtensions
-	eGetStatementResultV2Response_ResultFormat          smithy.SchemaExtensions
-	eGetStatementResultV2Response_NextToken             smithy.SchemaExtensions
-	eListDatabasesRequest                               smithy.SchemaExtensions
-	eListDatabasesRequest_ClusterIdentifier             smithy.SchemaExtensions
-	eListDatabasesRequest_Database                      smithy.SchemaExtensions
-	eListDatabasesRequest_SecretArn                     smithy.SchemaExtensions
-	eListDatabasesRequest_DbUser                        smithy.SchemaExtensions
-	eListDatabasesRequest_NextToken                     smithy.SchemaExtensions
-	eListDatabasesRequest_MaxResults                    smithy.SchemaExtensions
-	eListDatabasesRequest_WorkgroupName                 smithy.SchemaExtensions
-	eListDatabasesResponse                              smithy.SchemaExtensions
-	eListDatabasesResponse_Databases                    smithy.SchemaExtensions
-	eListDatabasesResponse_NextToken                    smithy.SchemaExtensions
-	eListSchemasRequest                                 smithy.SchemaExtensions
-	eListSchemasRequest_ClusterIdentifier               smithy.SchemaExtensions
-	eListSchemasRequest_SecretArn                       smithy.SchemaExtensions
-	eListSchemasRequest_DbUser                          smithy.SchemaExtensions
-	eListSchemasRequest_Database                        smithy.SchemaExtensions
-	eListSchemasRequest_ConnectedDatabase               smithy.SchemaExtensions
-	eListSchemasRequest_SchemaPattern                   smithy.SchemaExtensions
-	eListSchemasRequest_NextToken                       smithy.SchemaExtensions
-	eListSchemasRequest_MaxResults                      smithy.SchemaExtensions
-	eListSchemasRequest_WorkgroupName                   smithy.SchemaExtensions
-	eListSchemasResponse                                smithy.SchemaExtensions
-	eListSchemasResponse_Schemas                        smithy.SchemaExtensions
-	eListSchemasResponse_NextToken                      smithy.SchemaExtensions
-	eListSessionsRequest                                smithy.SchemaExtensions
-	eListSessionsRequest_NextToken                      smithy.SchemaExtensions
-	eListSessionsRequest_MaxResults                     smithy.SchemaExtensions
-	eListSessionsRequest_SessionId                      smithy.SchemaExtensions
-	eListSessionsRequest_Status                         smithy.SchemaExtensions
-	eListSessionsRequest_RoleLevel                      smithy.SchemaExtensions
-	eListSessionsRequest_ClusterIdentifier              smithy.SchemaExtensions
-	eListSessionsRequest_WorkgroupName                  smithy.SchemaExtensions
-	eListSessionsRequest_Database                       smithy.SchemaExtensions
-	eListSessionsResponse                               smithy.SchemaExtensions
-	eListSessionsResponse_Sessions                      smithy.SchemaExtensions
-	eListSessionsResponse_NextToken                     smithy.SchemaExtensions
-	eListStatementsRequest                              smithy.SchemaExtensions
-	eListStatementsRequest_NextToken                    smithy.SchemaExtensions
-	eListStatementsRequest_MaxResults                   smithy.SchemaExtensions
-	eListStatementsRequest_StatementName                smithy.SchemaExtensions
-	eListStatementsRequest_Status                       smithy.SchemaExtensions
-	eListStatementsRequest_RoleLevel                    smithy.SchemaExtensions
-	eListStatementsRequest_Database                     smithy.SchemaExtensions
-	eListStatementsRequest_ClusterIdentifier            smithy.SchemaExtensions
-	eListStatementsRequest_WorkgroupName                smithy.SchemaExtensions
-	eListStatementsResponse                             smithy.SchemaExtensions
-	eListStatementsResponse_Statements                  smithy.SchemaExtensions
-	eListStatementsResponse_NextToken                   smithy.SchemaExtensions
-	eListTablesRequest                                  smithy.SchemaExtensions
-	eListTablesRequest_ClusterIdentifier                smithy.SchemaExtensions
-	eListTablesRequest_SecretArn                        smithy.SchemaExtensions
-	eListTablesRequest_DbUser                           smithy.SchemaExtensions
-	eListTablesRequest_Database                         smithy.SchemaExtensions
-	eListTablesRequest_ConnectedDatabase                smithy.SchemaExtensions
-	eListTablesRequest_SchemaPattern                    smithy.SchemaExtensions
-	eListTablesRequest_TablePattern                     smithy.SchemaExtensions
-	eListTablesRequest_NextToken                        smithy.SchemaExtensions
-	eListTablesRequest_MaxResults                       smithy.SchemaExtensions
-	eListTablesRequest_WorkgroupName                    smithy.SchemaExtensions
-	eListTablesResponse                                 smithy.SchemaExtensions
-	eListTablesResponse_Tables                          smithy.SchemaExtensions
-	eListTablesResponse_NextToken                       smithy.SchemaExtensions
+const ns = "com.amazonaws.redshiftdata"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iBatchExecuteStatement                  = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "BatchExecuteStatement"}
-	iCancelStatement                        = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "CancelStatement"}
-	iDescribeStatement                      = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "DescribeStatement"}
-	iDescribeTable                          = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "DescribeTable"}
-	iExecuteStatement                       = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ExecuteStatement"}
-	iGetStatementResult                     = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "GetStatementResult"}
-	iGetStatementResultV2                   = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "GetStatementResultV2"}
-	iListDatabases                          = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListDatabases"}
-	iListSchemas                            = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListSchemas"}
-	iListSessions                           = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListSessions"}
-	iListStatements                         = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListStatements"}
-	iListTables                             = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListTables"}
-	i_RedshiftData                          = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "RedshiftData"}
-	iActiveSessionsExceededException        = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ActiveSessionsExceededException"}
-	iActiveStatementsExceededException      = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ActiveStatementsExceededException"}
-	iActiveWaitingRequestsExceededException = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ActiveWaitingRequestsExceededException"}
-	iBatchExecuteStatementException         = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "BatchExecuteStatementException"}
-	i_Blob                                  = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "Blob"}
-	i_bool                                  = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "bool"}
-	i_BoxedBoolean                          = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "BoxedBoolean"}
-	i_BoxedDouble                           = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "BoxedDouble"}
-	i_BoxedLong                             = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "BoxedLong"}
-	i_ClientToken                           = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ClientToken"}
-	i_ClusterIdentifierString               = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ClusterIdentifierString"}
-	i_ColumnList                            = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ColumnList"}
-	iColumnMetadata                         = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ColumnMetadata"}
-	i_ColumnMetadataList                    = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ColumnMetadataList"}
-	iDatabaseConnectionException            = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "DatabaseConnectionException"}
-	i_DatabaseList                          = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "DatabaseList"}
-	i_DbGroupList                           = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "DbGroupList"}
-	iExecuteStatementException              = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ExecuteStatementException"}
-	i_ExecutionMode                         = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ExecutionMode"}
-	iField                                  = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "Field"}
-	i_FieldList                             = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "FieldList"}
-	i_FormattedSqlRecords                   = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "FormattedSqlRecords"}
-	i_Integer                               = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "Integer"}
-	iInternalServerException                = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "InternalServerException"}
-	i_ListStatementsLimit                   = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListStatementsLimit"}
-	i_Long                                  = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "Long"}
-	i_PageSize                              = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "PageSize"}
-	i_ParameterName                         = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ParameterName"}
-	i_ParameterValue                        = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ParameterValue"}
-	iQueryRecords                           = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "QueryRecords"}
-	iQueryTimeoutException                  = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "QueryTimeoutException"}
-	iResourceNotFoundException              = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ResourceNotFoundException"}
-	i_ResultFormatString                    = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ResultFormatString"}
-	i_SchemaList                            = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "SchemaList"}
-	i_SecretArn                             = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "SecretArn"}
-	i_SessionAliveSeconds                   = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "SessionAliveSeconds"}
-	iSessionData                            = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "SessionData"}
-	i_SessionList                           = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "SessionList"}
-	i_SessionStatusString                   = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "SessionStatusString"}
-	i_SqlList                               = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "SqlList"}
-	iSqlParameter                           = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "SqlParameter"}
-	i_SqlParametersList                     = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "SqlParametersList"}
-	i_SqlRecords                            = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "SqlRecords"}
-	iStatementData                          = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "StatementData"}
-	i_StatementList                         = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "StatementList"}
-	i_StatementNameString                   = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "StatementNameString"}
-	i_StatementStatusString                 = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "StatementStatusString"}
-	i_StatementString                       = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "StatementString"}
-	i_StatementStringList                   = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "StatementStringList"}
-	i_StatusString                          = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "StatusString"}
-	i_String                                = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "String"}
-	iSubStatementData                       = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "SubStatementData"}
-	i_SubStatementList                      = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "SubStatementList"}
-	i_TableList                             = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "TableList"}
-	iTableMember                            = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "TableMember"}
-	i_UUID                                  = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "UUID"}
-	iValidationException                    = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ValidationException"}
-	i_WaitTimeSeconds                       = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "WaitTimeSeconds"}
-	i_WorkgroupNameString                   = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "WorkgroupNameString"}
-	iBatchExecuteStatementInput             = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "BatchExecuteStatementInput"}
-	iBatchExecuteStatementOutput            = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "BatchExecuteStatementOutput"}
-	iCancelStatementRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "CancelStatementRequest"}
-	iCancelStatementResponse                = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "CancelStatementResponse"}
-	iDescribeStatementRequest               = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "DescribeStatementRequest"}
-	iDescribeStatementResponse              = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "DescribeStatementResponse"}
-	iDescribeTableRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "DescribeTableRequest"}
-	iDescribeTableResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "DescribeTableResponse"}
-	iExecuteStatementInput                  = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ExecuteStatementInput"}
-	iExecuteStatementOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ExecuteStatementOutput"}
-	iGetStatementResultRequest              = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "GetStatementResultRequest"}
-	iGetStatementResultResponse             = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "GetStatementResultResponse"}
-	iGetStatementResultV2Request            = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "GetStatementResultV2Request"}
-	iGetStatementResultV2Response           = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "GetStatementResultV2Response"}
-	iListDatabasesRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListDatabasesRequest"}
-	iListDatabasesResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListDatabasesResponse"}
-	iListSchemasRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListSchemasRequest"}
-	iListSchemasResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListSchemasResponse"}
-	iListSessionsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListSessionsRequest"}
-	iListSessionsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListSessionsResponse"}
-	iListStatementsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListStatementsRequest"}
-	iListStatementsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListStatementsResponse"}
-	iListTablesRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListTablesRequest"}
-	iListTablesResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.redshiftdata", Name: "ListTablesResponse"}
-	pTimestamp                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pBoolean                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mActiveSessionsExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sActiveSessionsExceededException_Message}}
-var mActiveStatementsExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sActiveStatementsExceededException_Message}}
-var mActiveWaitingRequestsExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sActiveWaitingRequestsExceededException_Message}}
-var mBatchExecuteStatementException = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchExecuteStatementException_Message, &sBatchExecuteStatementException_StatementId}}
-var m_ColumnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ColumnList_member}}
-var mColumnMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sColumnMetadata_isCaseSensitive, &sColumnMetadata_isCurrency, &sColumnMetadata_isSigned, &sColumnMetadata_label, &sColumnMetadata_name, &sColumnMetadata_nullable, &sColumnMetadata_precision, &sColumnMetadata_scale, &sColumnMetadata_schemaName, &sColumnMetadata_tableName, &sColumnMetadata_typeName, &sColumnMetadata_length, &sColumnMetadata_columnDefault}, Hash: &hColumnMetadata}
-var m_ColumnMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ColumnMetadataList_member}}
-var mDatabaseConnectionException = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseConnectionException_Message}}
-var m_DatabaseList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatabaseList_member}}
-var m_DbGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DbGroupList_member}}
-var mExecuteStatementException = smithy.SchemaMembers{List: []*smithy.Schema{&sExecuteStatementException_Message, &sExecuteStatementException_StatementId}}
-var mField = smithy.SchemaMembers{List: []*smithy.Schema{&sField_isNull, &sField_booleanValue, &sField_longValue, &sField_doubleValue, &sField_stringValue, &sField_blobValue}}
-var m_FieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FieldList_member}}
-var m_FormattedSqlRecords = smithy.SchemaMembers{List: []*smithy.Schema{&s_FormattedSqlRecords_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mQueryRecords = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryRecords_CSVRecords}}
-var mQueryTimeoutException = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryTimeoutException_Message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_ResourceId}}
-var m_SchemaList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SchemaList_member}}
-var mSessionData = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionData_SessionId, &sSessionData_Status, &sSessionData_CreatedAt, &sSessionData_UpdatedAt, &sSessionData_Database, &sSessionData_DbUser, &sSessionData_ClusterIdentifier, &sSessionData_WorkgroupName, &sSessionData_SessionAliveSeconds, &sSessionData_SessionTtl, &sSessionData_CurrentStatementId}, Hash: &hSessionData}
-var m_SessionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SessionList_member}}
-var m_SqlList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SqlList_member}}
-var mSqlParameter = smithy.SchemaMembers{List: []*smithy.Schema{&sSqlParameter_name, &sSqlParameter_value}}
-var m_SqlParametersList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SqlParametersList_member}}
-var m_SqlRecords = smithy.SchemaMembers{List: []*smithy.Schema{&s_SqlRecords_member}}
-var mStatementData = smithy.SchemaMembers{List: []*smithy.Schema{&sStatementData_Id, &sStatementData_QueryString, &sStatementData_QueryStrings, &sStatementData_SecretArn, &sStatementData_Status, &sStatementData_StatementName, &sStatementData_CreatedAt, &sStatementData_UpdatedAt, &sStatementData_QueryParameters, &sStatementData_IsBatchStatement, &sStatementData_ResultFormat, &sStatementData_SessionId}, Hash: &hStatementData}
-var m_StatementList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StatementList_member}}
-var m_StatementStringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StatementStringList_member}}
-var mSubStatementData = smithy.SchemaMembers{List: []*smithy.Schema{&sSubStatementData_Id, &sSubStatementData_Duration, &sSubStatementData_Error, &sSubStatementData_Status, &sSubStatementData_CreatedAt, &sSubStatementData_UpdatedAt, &sSubStatementData_QueryString, &sSubStatementData_ResultRows, &sSubStatementData_ResultSize, &sSubStatementData_RedshiftQueryId, &sSubStatementData_RedshiftQueryUuid, &sSubStatementData_HasResultSet}, Hash: &hSubStatementData}
-var m_SubStatementList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubStatementList_member}}
-var m_TableList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TableList_member}}
-var mTableMember = smithy.SchemaMembers{List: []*smithy.Schema{&sTableMember_name, &sTableMember_type, &sTableMember_schema}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mBatchExecuteStatementInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchExecuteStatementInput_Sqls, &sBatchExecuteStatementInput_ClusterIdentifier, &sBatchExecuteStatementInput_SecretArn, &sBatchExecuteStatementInput_DbUser, &sBatchExecuteStatementInput_Database, &sBatchExecuteStatementInput_WithEvent, &sBatchExecuteStatementInput_StatementName, &sBatchExecuteStatementInput_Parameters, &sBatchExecuteStatementInput_WorkgroupName, &sBatchExecuteStatementInput_ClientToken, &sBatchExecuteStatementInput_ResultFormat, &sBatchExecuteStatementInput_SessionKeepAliveSeconds, &sBatchExecuteStatementInput_SessionId, &sBatchExecuteStatementInput_ExecutionMode, &sBatchExecuteStatementInput_WaitTimeSeconds}, Hash: &hBatchExecuteStatementInput}
-var mBatchExecuteStatementOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchExecuteStatementOutput_Id, &sBatchExecuteStatementOutput_CreatedAt, &sBatchExecuteStatementOutput_ClusterIdentifier, &sBatchExecuteStatementOutput_DbUser, &sBatchExecuteStatementOutput_DbGroups, &sBatchExecuteStatementOutput_Database, &sBatchExecuteStatementOutput_SecretArn, &sBatchExecuteStatementOutput_WorkgroupName, &sBatchExecuteStatementOutput_SessionId, &sBatchExecuteStatementOutput_Status, &sBatchExecuteStatementOutput_RedshiftPid, &sBatchExecuteStatementOutput_HasResultSet}, Hash: &hBatchExecuteStatementOutput}
-var mCancelStatementRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelStatementRequest_Id}}
-var mCancelStatementResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelStatementResponse_Status}}
-var mDescribeStatementRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeStatementRequest_Id, &sDescribeStatementRequest_WaitTimeSeconds}}
-var mDescribeStatementResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeStatementResponse_Id, &sDescribeStatementResponse_SecretArn, &sDescribeStatementResponse_DbUser, &sDescribeStatementResponse_Database, &sDescribeStatementResponse_ClusterIdentifier, &sDescribeStatementResponse_Duration, &sDescribeStatementResponse_Error, &sDescribeStatementResponse_Status, &sDescribeStatementResponse_CreatedAt, &sDescribeStatementResponse_UpdatedAt, &sDescribeStatementResponse_RedshiftPid, &sDescribeStatementResponse_HasResultSet, &sDescribeStatementResponse_QueryString, &sDescribeStatementResponse_ResultRows, &sDescribeStatementResponse_ResultSize, &sDescribeStatementResponse_RedshiftQueryId, &sDescribeStatementResponse_RedshiftQueryUuid, &sDescribeStatementResponse_QueryParameters, &sDescribeStatementResponse_SubStatements, &sDescribeStatementResponse_WorkgroupName, &sDescribeStatementResponse_ResultFormat, &sDescribeStatementResponse_SessionId, &sDescribeStatementResponse_ExecutionMode}, Hash: &hDescribeStatementResponse}
-var mDescribeTableRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTableRequest_ClusterIdentifier, &sDescribeTableRequest_SecretArn, &sDescribeTableRequest_DbUser, &sDescribeTableRequest_Database, &sDescribeTableRequest_ConnectedDatabase, &sDescribeTableRequest_Schema, &sDescribeTableRequest_Table, &sDescribeTableRequest_NextToken, &sDescribeTableRequest_MaxResults, &sDescribeTableRequest_WorkgroupName}, Hash: &hDescribeTableRequest}
-var mDescribeTableResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTableResponse_TableName, &sDescribeTableResponse_ColumnList, &sDescribeTableResponse_NextToken}}
-var mExecuteStatementInput = smithy.SchemaMembers{List: []*smithy.Schema{&sExecuteStatementInput_Sql, &sExecuteStatementInput_ClusterIdentifier, &sExecuteStatementInput_SecretArn, &sExecuteStatementInput_DbUser, &sExecuteStatementInput_Database, &sExecuteStatementInput_WithEvent, &sExecuteStatementInput_StatementName, &sExecuteStatementInput_Parameters, &sExecuteStatementInput_WorkgroupName, &sExecuteStatementInput_ClientToken, &sExecuteStatementInput_ResultFormat, &sExecuteStatementInput_SessionKeepAliveSeconds, &sExecuteStatementInput_SessionId, &sExecuteStatementInput_WaitTimeSeconds}, Hash: &hExecuteStatementInput}
-var mExecuteStatementOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sExecuteStatementOutput_Id, &sExecuteStatementOutput_CreatedAt, &sExecuteStatementOutput_ClusterIdentifier, &sExecuteStatementOutput_DbUser, &sExecuteStatementOutput_DbGroups, &sExecuteStatementOutput_Database, &sExecuteStatementOutput_SecretArn, &sExecuteStatementOutput_WorkgroupName, &sExecuteStatementOutput_SessionId, &sExecuteStatementOutput_Status, &sExecuteStatementOutput_RedshiftPid, &sExecuteStatementOutput_HasResultSet}, Hash: &hExecuteStatementOutput}
-var mGetStatementResultRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStatementResultRequest_Id, &sGetStatementResultRequest_NextToken, &sGetStatementResultRequest_WaitTimeSeconds}}
-var mGetStatementResultResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStatementResultResponse_Records, &sGetStatementResultResponse_ColumnMetadata, &sGetStatementResultResponse_TotalNumRows, &sGetStatementResultResponse_NextToken}}
-var mGetStatementResultV2Request = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStatementResultV2Request_Id, &sGetStatementResultV2Request_NextToken, &sGetStatementResultV2Request_WaitTimeSeconds}}
-var mGetStatementResultV2Response = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStatementResultV2Response_Records, &sGetStatementResultV2Response_ColumnMetadata, &sGetStatementResultV2Response_TotalNumRows, &sGetStatementResultV2Response_ResultFormat, &sGetStatementResultV2Response_NextToken}}
-var mListDatabasesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatabasesRequest_ClusterIdentifier, &sListDatabasesRequest_Database, &sListDatabasesRequest_SecretArn, &sListDatabasesRequest_DbUser, &sListDatabasesRequest_NextToken, &sListDatabasesRequest_MaxResults, &sListDatabasesRequest_WorkgroupName}}
-var mListDatabasesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatabasesResponse_Databases, &sListDatabasesResponse_NextToken}}
-var mListSchemasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSchemasRequest_ClusterIdentifier, &sListSchemasRequest_SecretArn, &sListSchemasRequest_DbUser, &sListSchemasRequest_Database, &sListSchemasRequest_ConnectedDatabase, &sListSchemasRequest_SchemaPattern, &sListSchemasRequest_NextToken, &sListSchemasRequest_MaxResults, &sListSchemasRequest_WorkgroupName}, Hash: &hListSchemasRequest}
-var mListSchemasResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSchemasResponse_Schemas, &sListSchemasResponse_NextToken}}
-var mListSessionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSessionsRequest_NextToken, &sListSessionsRequest_MaxResults, &sListSessionsRequest_SessionId, &sListSessionsRequest_Status, &sListSessionsRequest_RoleLevel, &sListSessionsRequest_ClusterIdentifier, &sListSessionsRequest_WorkgroupName, &sListSessionsRequest_Database}}
-var mListSessionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSessionsResponse_Sessions, &sListSessionsResponse_NextToken}}
-var mListStatementsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListStatementsRequest_NextToken, &sListStatementsRequest_MaxResults, &sListStatementsRequest_StatementName, &sListStatementsRequest_Status, &sListStatementsRequest_RoleLevel, &sListStatementsRequest_Database, &sListStatementsRequest_ClusterIdentifier, &sListStatementsRequest_WorkgroupName}}
-var mListStatementsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListStatementsResponse_Statements, &sListStatementsResponse_NextToken}}
-var mListTablesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTablesRequest_ClusterIdentifier, &sListTablesRequest_SecretArn, &sListTablesRequest_DbUser, &sListTablesRequest_Database, &sListTablesRequest_ConnectedDatabase, &sListTablesRequest_SchemaPattern, &sListTablesRequest_TablePattern, &sListTablesRequest_NextToken, &sListTablesRequest_MaxResults, &sListTablesRequest_WorkgroupName}, Hash: &hListTablesRequest}
-var mListTablesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTablesResponse_Tables, &sListTablesResponse_NextToken}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hColumnMetadata = smithy.MemberHash{Seed: 4, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eKBGI,
+	eLX0v,
+	eRimV,
+	e6g8b,
+	e7Kkj,
+	elQzu,
+	epBen,
+	e8BAR,
+	e2H7g,
+	eR5oh,
+	eL8Hw,
+	e5URR,
+	ed22P,
+	ezku7, exgrx,
+	epGx6, eaOko,
+	eBWTd, e0Rjk,
+	eeQOH, era0q, e3Fpm,
+	eI5ZS,
+	eLbVE,
+	ez1xU,
+	efRcE,
+	eX7ud,
+	eMQq9,
+	erFa5,
+	edqvG, e1OC7,
+	eLHyN, eFzNa, ewtLQ, et4bM, ePlrQ, exQ1G, eSkeQ, eErD3, efRGq, ebvDn, easFi, e6KrT, e8PmF, ebjhR,
+	euZJc, eF4HH,
+	ewWpH, ef7EK,
+	eACHw, e4dRx,
+	ett7p, e7fvm,
+	eqOrL, eAAgU, ePvJQ,
+	eTUmE,
+	eJTOD, esr9U, elV0r, eH5an, ennMj, eL6Mi, e3Su8,
+	e2bHu, eCK4G,
+	eQIjV, eztmw,
+	eaffA,
+	ew1MU, evx6u,
+	euLeN,
+	ehAv0,
+	e8Rgu,
+	e7vPC,
+	eKiVK,
+	eRrLL, esj1y,
+	e61Kg, eYzdw,
+	evunP, eYgrR, ePVt0,
+	eoTVv,
+	evQmH, e2ZsO,
+	eyanT,
+	ekVjI,
+	eKe0W, e7kH8, eKetx, eLsJb, eLxnu, ey8iC, esBAj, elUvC, eLarw, e5Pcl, eU5aY, eIeSf,
+	eL4Vb, e5vNf,
+	eiuxp,
+	eW435, ePl5I,
+	e6BA5, e8rts, eHfP5,
+	eOqEK, eiHFm,
+	eDh9G, eErJS,
+	ek47n, ezSCk, etqCe, eGqHP, eTZIy, eSJ7x, elP46, etno0, eaWSr, eeqCK, edYkY, eYTGu, elo42,
+	eG1FA, eFSoh,
+	erKEM,
+	eV8QK,
+	e0Sj3,
+	er2hr, e2LLR,
+	eln70,
+	eLdlk,
+	eHSLZ, eDJjl, eK3Cy, ezkQd, earCj, ebd9i, eHv48, eEg8n, eTIhc, egTB7, evBUK, eCD6d, e2CyG,
+	euLMd, ejD99,
+	eNDmg, eqDDS,
+	eNC08, eTXD8, eYx59, eU0hV,
+	eInXU,
+	eOfYK, ed9Ix,
+	efxZM,
+	eYdvI,
+	eWp6G, eejIf, emzC2, e20qL, eIfKY, eJSys, eiKdd, eZnmr, eXKox, eFbyp, e5WMH, eNytP, eEXP6, eswGg, eoacz, ePnpp,
+	e5yYC, eoNm0, ehzfx, eqcHP, emp2q, e3Cxm, eZhYJ, ea5TH, e6bj0, eAMlj, e9yBi, eFL2N, eOqNn,
+	e8APi, e9dIK,
+	ee4hn, eAl7l,
+	epoyn, ehyLn, epVNr,
+	ekLvy, eBkoy, e6NLj, eOOcJ, evcFZ, e7Vvn, ejKfh, eT0Do, ecPRc, eI5AJ, eK7rP, e9XWG, emRE5, et5YB, eILmJ, eYJcL, eAEZd, eYJGy, ewm6y, eUgkr, eR24G, eeZPz, eElz2, eTlhT,
+	eL6fP, e8UGe, eMGxa, e3AcU, e2P6K, etnhL, eUGjX, eMaQx, efDbq, eOq1Z, eNlbn,
+	eFTRp, eQ8wu, e4Pbl, ecJ9B,
+	e1Ban, ea6NM, eDk1y, ec60m, egWVR, eqDV5, eIVPA, e0cBg, ebTCm, esjo6, eET1C, eR2dT, el80c, ex26d, e0tz5,
+	eCkiF, egI9K, etm0W, e1SI3, eoUsP, eSDf9, eyrwp, eAV8E, e1FVM, e38ac, eEHdq, eqSQ4, eI2sG,
+	e9M4e, euxCC, eyUny, eEq9p,
+	ejElc, eWJmV, e6xYl, e49ev, eiCRP,
+	ekcLf, eTJiP, eBY15, ejAe2,
+	e3Otz, eUacd, e8bFA, eDmgy, eUjzm, ek5dA,
+	en6aU, eCoZo, elBEL, eky80, eVk4L, eYWpU, eO5SV, elDAi,
+	ekMv9, e4o62, eUvKc,
+	eCnU6, eHr2R, eTplq, e9wPE, e88WO, em31M, e51LE, e56Ou, eJkGk, eyzth,
+	eldS4, eBL1z, eKWuz,
+	eKRoi, e2Rch, ewhvw, e8AFC, esUO8, eqYcr, ePwF7, eWtlV, eD5Nb,
+	eB541, eZpbW, eXU8c,
+	ecPTh, eqWb3, eAnsC, eV5xF, eyDs4, efvdG, ewfb7, eBnDg, eYjOo,
+	euEzG, egzAB, eXLYT,
+	eWriL, eCnw7, e1MHU, e9aiV, ePyLa, e7cNe, eugWn, eJ4KV, etIRK, eibB0, eeDWy,
+	enhC4, erxEv, egKJB smithy.SchemaExtensions
+
+var iKBGI = n("BatchExecuteStatement")
+var iLX0v = n("CancelStatement")
+var iRimV = n("DescribeStatement")
+var i6g8b = n("DescribeTable")
+var i7Kkj = n("ExecuteStatement")
+var ilQzu = n("GetStatementResult")
+var ipBen = n("GetStatementResultV2")
+var i8BAR = n("ListDatabases")
+var i2H7g = n("ListSchemas")
+var iR5oh = n("ListSessions")
+var iL8Hw = n("ListStatements")
+var i5URR = n("ListTables")
+var id22P = n("RedshiftData")
+var izku7 = n("ActiveSessionsExceededException")
+var ipGx6 = n("ActiveStatementsExceededException")
+var iBWTd = n("ActiveWaitingRequestsExceededException")
+var ieQOH = n("BatchExecuteStatementException")
+var iI5ZS = n("Blob")
+var iLbVE = n("bool")
+var iz1xU = n("BoxedBoolean")
+var ifRcE = n("BoxedDouble")
+var iX7ud = n("BoxedLong")
+var iMQq9 = n("ClientToken")
+var irFa5 = n("ClusterIdentifierString")
+var idqvG = n("ColumnList")
+var iLHyN = n("ColumnMetadata")
+var iuZJc = n("ColumnMetadataList")
+var iwWpH = n("DatabaseConnectionException")
+var iACHw = n("DatabaseList")
+var itt7p = n("DbGroupList")
+var iqOrL = n("ExecuteStatementException")
+var iTUmE = n("ExecutionMode")
+var iJTOD = n("Field")
+var i2bHu = n("FieldList")
+var iQIjV = n("FormattedSqlRecords")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var iuLeN = n("ListStatementsLimit")
+var ihAv0 = n("Long")
+var i8Rgu = n("PageSize")
+var i7vPC = n("ParameterName")
+var iKiVK = n("ParameterValue")
+var iRrLL = n("QueryRecords")
+var i61Kg = n("QueryTimeoutException")
+var ivunP = n("ResourceNotFoundException")
+var ioTVv = n("ResultFormatString")
+var ivQmH = n("SchemaList")
+var iyanT = n("SecretArn")
+var ikVjI = n("SessionAliveSeconds")
+var iKe0W = n("SessionData")
+var iL4Vb = n("SessionList")
+var iiuxp = n("SessionStatusString")
+var iW435 = n("SqlList")
+var i6BA5 = n("SqlParameter")
+var iOqEK = n("SqlParametersList")
+var iDh9G = n("SqlRecords")
+var ik47n = n("StatementData")
+var iG1FA = n("StatementList")
+var irKEM = n("StatementNameString")
+var iV8QK = n("StatementStatusString")
+var i0Sj3 = n("StatementString")
+var ir2hr = n("StatementStringList")
+var iln70 = n("StatusString")
+var iLdlk = n("String")
+var iHSLZ = n("SubStatementData")
+var iuLMd = n("SubStatementList")
+var iNDmg = n("TableList")
+var iNC08 = n("TableMember")
+var iInXU = n("UUID")
+var iOfYK = n("ValidationException")
+var ifxZM = n("WaitTimeSeconds")
+var iYdvI = n("WorkgroupNameString")
+var iWp6G = n("BatchExecuteStatementInput")
+var i5yYC = n("BatchExecuteStatementOutput")
+var i8APi = n("CancelStatementRequest")
+var ie4hn = n("CancelStatementResponse")
+var ipoyn = n("DescribeStatementRequest")
+var ikLvy = n("DescribeStatementResponse")
+var iL6fP = n("DescribeTableRequest")
+var iFTRp = n("DescribeTableResponse")
+var i1Ban = n("ExecuteStatementInput")
+var iCkiF = n("ExecuteStatementOutput")
+var i9M4e = n("GetStatementResultRequest")
+var ijElc = n("GetStatementResultResponse")
+var ikcLf = n("GetStatementResultV2Request")
+var i3Otz = n("GetStatementResultV2Response")
+var in6aU = n("ListDatabasesRequest")
+var ikMv9 = n("ListDatabasesResponse")
+var iCnU6 = n("ListSchemasRequest")
+var ildS4 = n("ListSchemasResponse")
+var iKRoi = n("ListSessionsRequest")
+var iB541 = n("ListSessionsResponse")
+var icPTh = n("ListStatementsRequest")
+var iuEzG = n("ListStatementsResponse")
+var iWriL = n("ListTablesRequest")
+var inhC4 = n("ListTablesResponse")
+var pTimestamp = p("Timestamp")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mzku7 = l(&sxgrx)
+var mpGx6 = l(&saOko)
+var mBWTd = l(&s0Rjk)
+var meQOH = l(&sra0q, &s3Fpm)
+var mdqvG = l(&s1OC7)
+var mLHyN = lh(&hLHyN, &sFzNa, &swtLQ, &st4bM, &sPlrQ, &sxQ1G, &sSkeQ, &sErD3, &sfRGq, &sbvDn, &sasFi, &s6KrT, &s8PmF, &sbjhR)
+var muZJc = l(&sF4HH)
+var mwWpH = l(&sf7EK)
+var mACHw = l(&s4dRx)
+var mtt7p = l(&s7fvm)
+var mqOrL = l(&sAAgU, &sPvJQ)
+var mJTOD = l(&ssr9U, &slV0r, &sH5an, &snnMj, &sL6Mi, &s3Su8)
+var m2bHu = l(&sCK4G)
+var mQIjV = l(&sztmw)
+var mw1MU = l(&svx6u)
+var mRrLL = l(&ssj1y)
+var m61Kg = l(&sYzdw)
+var mvunP = l(&sYgrR, &sPVt0)
+var mvQmH = l(&s2ZsO)
+var mKe0W = lh(&hKe0W, &s7kH8, &sKetx, &sLsJb, &sLxnu, &sy8iC, &ssBAj, &slUvC, &sLarw, &s5Pcl, &sU5aY, &sIeSf)
+var mL4Vb = l(&s5vNf)
+var mW435 = l(&sPl5I)
+var m6BA5 = l(&s8rts, &sHfP5)
+var mOqEK = l(&siHFm)
+var mDh9G = l(&sErJS)
+var mk47n = lh(&hk47n, &szSCk, &stqCe, &sGqHP, &sTZIy, &sSJ7x, &slP46, &stno0, &saWSr, &seqCK, &sdYkY, &sYTGu, &slo42)
+var mG1FA = l(&sFSoh)
+var mr2hr = l(&s2LLR)
+var mHSLZ = lh(&hHSLZ, &sDJjl, &sK3Cy, &szkQd, &sarCj, &sbd9i, &sHv48, &sEg8n, &sTIhc, &sgTB7, &svBUK, &sCD6d, &s2CyG)
+var muLMd = l(&sjD99)
+var mNDmg = l(&sqDDS)
+var mNC08 = l(&sTXD8, &sYx59, &sU0hV)
+var mOfYK = l(&sd9Ix)
+var mWp6G = lh(&hWp6G, &sejIf, &smzC2, &s20qL, &sIfKY, &sJSys, &siKdd, &sZnmr, &sXKox, &sFbyp, &s5WMH, &sNytP, &sEXP6, &sswGg, &soacz, &sPnpp)
+var m5yYC = lh(&h5yYC, &soNm0, &shzfx, &sqcHP, &smp2q, &s3Cxm, &sZhYJ, &sa5TH, &s6bj0, &sAMlj, &s9yBi, &sFL2N, &sOqNn)
+var m8APi = l(&s9dIK)
+var me4hn = l(&sAl7l)
+var mpoyn = l(&shyLn, &spVNr)
+var mkLvy = lh(&hkLvy, &sBkoy, &s6NLj, &sOOcJ, &svcFZ, &s7Vvn, &sjKfh, &sT0Do, &scPRc, &sI5AJ, &sK7rP, &s9XWG, &smRE5, &st5YB, &sILmJ, &sYJcL, &sAEZd, &sYJGy, &swm6y, &sUgkr, &sR24G, &seZPz, &sElz2, &sTlhT)
+var mL6fP = lh(&hL6fP, &s8UGe, &sMGxa, &s3AcU, &s2P6K, &stnhL, &sUGjX, &sMaQx, &sfDbq, &sOq1Z, &sNlbn)
+var mFTRp = l(&sQ8wu, &s4Pbl, &scJ9B)
+var m1Ban = lh(&h1Ban, &sa6NM, &sDk1y, &sc60m, &sgWVR, &sqDV5, &sIVPA, &s0cBg, &sbTCm, &ssjo6, &sET1C, &sR2dT, &sl80c, &sx26d, &s0tz5)
+var mCkiF = lh(&hCkiF, &sgI9K, &stm0W, &s1SI3, &soUsP, &sSDf9, &syrwp, &sAV8E, &s1FVM, &s38ac, &sEHdq, &sqSQ4, &sI2sG)
+var m9M4e = l(&suxCC, &syUny, &sEq9p)
+var mjElc = l(&sWJmV, &s6xYl, &s49ev, &siCRP)
+var mkcLf = l(&sTJiP, &sBY15, &sjAe2)
+var m3Otz = l(&sUacd, &s8bFA, &sDmgy, &sUjzm, &sk5dA)
+var mn6aU = l(&sCoZo, &slBEL, &sky80, &sVk4L, &sYWpU, &sO5SV, &slDAi)
+var mkMv9 = l(&s4o62, &sUvKc)
+var mCnU6 = lh(&hCnU6, &sHr2R, &sTplq, &s9wPE, &s88WO, &sm31M, &s51LE, &s56Ou, &sJkGk, &syzth)
+var mldS4 = l(&sBL1z, &sKWuz)
+var mKRoi = l(&s2Rch, &swhvw, &s8AFC, &ssUO8, &sqYcr, &sPwF7, &sWtlV, &sD5Nb)
+var mB541 = l(&sZpbW, &sXU8c)
+var mcPTh = l(&sqWb3, &sAnsC, &sV5xF, &syDs4, &sfvdG, &swfb7, &sBnDg, &sYjOo)
+var muEzG = l(&sgzAB, &sXLYT)
+var mWriL = lh(&hWriL, &sCnw7, &s1MHU, &s9aiV, &sPyLa, &s7cNe, &sugWn, &sJ4KV, &stIRK, &sibB0, &seDWy)
+var mnhC4 = l(&srxEv, &sgKJB)
+
+var hLHyN = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 5, 11, 13, 0, 0, 4, 9, 0, 3, 0, 6, 2, 0, 0, 0, 10, 0, 0, 12, 0, 1, 7, 0,
 	0, 8, 0, 0, 0, 0, 0, 0,
 }}
-var hSessionData = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hKe0W = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 3, 0, 0, 7, 0, 4, 0, 0, 0, 0, 8, 0, 0, 0, 0, 1, 9, 6, 10, 0, 0,
 	0, 11, 0, 0, 5, 2, 0, 0,
 }}
-var hStatementData = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var hk47n = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 0, 0, 0, 2, 7, 0, 6, 0, 0, 0, 3, 0, 10, 0, 0, 0, 0, 0, 4, 9, 0, 1, 0,
 	0, 12, 5, 0, 0, 8, 11, 0,
 }}
-var hSubStatementData = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hHSLZ = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 9, 0, 2, 0, 0, 0, 0, 0, 8, 0, 0, 0, 1, 0, 0, 12, 0, 0, 0, 0, 6, 5, 11,
 	4, 10, 7, 0, 3, 0, 0, 0,
 }}
-var hBatchExecuteStatementInput = smithy.MemberHash{Seed: 16, Slots: []uint16{
+var hWp6G = smithy.MemberHash{Seed: 16, Slots: []uint16{
 	15, 0, 0, 9, 0, 14, 12, 0, 0, 0, 0, 5, 4, 0, 0, 8, 0, 0, 0, 0, 7, 6, 0, 0,
 	0, 3, 0, 11, 2, 10, 13, 1,
 }}
-var hBatchExecuteStatementOutput = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var h5yYC = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 6, 3, 0, 0, 0, 9, 0, 7, 0, 0, 12, 0, 0, 0, 5, 0, 0, 0, 0, 0, 11, 10, 8,
 	2, 1, 4, 0, 0, 0, 0, 0,
 }}
-var hDescribeStatementResponse = smithy.MemberHash{Seed: 37, Slots: []uint16{
+var hkLvy = smithy.MemberHash{Seed: 37, Slots: []uint16{
 	1, 0, 22, 12, 0, 19, 0, 21, 0, 2, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 11, 0, 4, 0, 13, 0, 8, 0, 0, 0, 0, 17, 0, 5, 0, 0, 15, 0, 0, 23, 0, 0, 0,
 	0, 14, 7, 3, 0, 20, 0, 0, 0, 10, 16, 9, 0, 0, 0, 6,
 }}
-var hDescribeTableRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hL6fP = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 1, 8, 0, 0, 5, 0, 0, 10, 0, 0, 7, 0, 0, 0, 3, 0, 6, 0,
 	0, 0, 0, 2, 4, 9, 0, 0,
 }}
-var hExecuteStatementInput = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var h1Ban = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	14, 8, 0, 2, 7, 0, 10, 0, 3, 6, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 13,
 	4, 0, 0, 0, 12, 1, 9, 0,
 }}
-var hExecuteStatementOutput = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hCkiF = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 6, 3, 0, 0, 0, 9, 0, 7, 0, 0, 12, 0, 0, 0, 5, 0, 0, 0, 0, 0, 11, 10, 8,
 	2, 1, 4, 0, 0, 0, 0, 0,
 }}
-var hListSchemasRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hCnU6 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 1, 7, 0, 0, 5, 0, 0, 9, 0, 0, 0, 6, 0, 0, 3, 0, 0, 0,
 	0, 0, 0, 2, 4, 8, 0, 0,
 }}
-var hListTablesRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hWriL = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 7, 0, 1, 8, 0, 0, 5, 0, 0, 10, 0, 0, 0, 6, 0, 0, 3, 0, 0, 0,
 	0, 0, 0, 2, 4, 9, 0, 0,
 }}
 
-var sBatchExecuteStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchExecuteStatement, Type: smithy.ShapeTypeOperation, Ext: &eBatchExecuteStatement})
-var sCancelStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelStatement, Type: smithy.ShapeTypeOperation, Ext: &eCancelStatement})
-var sDescribeStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeStatement, Type: smithy.ShapeTypeOperation, Ext: &eDescribeStatement})
-var sDescribeTable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTable, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTable})
-var sExecuteStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteStatement, Type: smithy.ShapeTypeOperation, Ext: &eExecuteStatement})
-var sGetStatementResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStatementResult, Type: smithy.ShapeTypeOperation, Ext: &eGetStatementResult})
-var sGetStatementResultV2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStatementResultV2, Type: smithy.ShapeTypeOperation, Ext: &eGetStatementResultV2})
-var sListDatabases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatabases, Type: smithy.ShapeTypeOperation, Ext: &eListDatabases})
-var sListSchemas = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchemas, Type: smithy.ShapeTypeOperation, Ext: &eListSchemas})
-var sListSessions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessions, Type: smithy.ShapeTypeOperation, Ext: &eListSessions})
-var sListStatements = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStatements, Type: smithy.ShapeTypeOperation, Ext: &eListStatements})
-var sListTables = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTables, Type: smithy.ShapeTypeOperation, Ext: &eListTables})
-var s_RedshiftData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RedshiftData, Type: smithy.ShapeTypeService, Ext: &e_RedshiftData})
-var sActiveSessionsExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActiveSessionsExceededException, Members: &mActiveSessionsExceededException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eActiveSessionsExceededException})
-var sActiveSessionsExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eActiveSessionsExceededException_Message})
-var sActiveStatementsExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActiveStatementsExceededException, Members: &mActiveStatementsExceededException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eActiveStatementsExceededException})
-var sActiveStatementsExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eActiveStatementsExceededException_Message})
-var sActiveWaitingRequestsExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActiveWaitingRequestsExceededException, Members: &mActiveWaitingRequestsExceededException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eActiveWaitingRequestsExceededException})
-var sActiveWaitingRequestsExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eActiveWaitingRequestsExceededException_Message})
-var sBatchExecuteStatementException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchExecuteStatementException, Members: &mBatchExecuteStatementException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eBatchExecuteStatementException})
-var sBatchExecuteStatementException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementException_Message})
-var sBatchExecuteStatementException_StatementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatementId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementException_StatementId})
-var s_Blob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Blob, Type: smithy.ShapeTypeBlob, Ext: &e_Blob})
-var s_bool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_bool, Type: smithy.ShapeTypeBoolean, Ext: &e_bool})
-var s_BoxedBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_BoxedBoolean})
-var s_BoxedDouble = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoxedDouble, Type: smithy.ShapeTypeDouble, Ext: &e_BoxedDouble})
-var s_BoxedLong = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoxedLong, Type: smithy.ShapeTypeLong, Ext: &e_BoxedLong})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var s_ClusterIdentifierString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClusterIdentifierString, Type: smithy.ShapeTypeString, Ext: &e_ClusterIdentifierString})
-var s_ColumnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ColumnList, Members: &m_ColumnList, Type: smithy.ShapeTypeList, Ext: &e_ColumnList})
-var s_ColumnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iColumnMetadata, Members: &mColumnMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_ColumnList_member})
-var sColumnMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iColumnMetadata, Members: &mColumnMetadata, Type: smithy.ShapeTypeStructure, Ext: &eColumnMetadata})
-var sColumnMetadata_isCaseSensitive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isCaseSensitive", ID: &i_bool, Type: smithy.ShapeTypeBoolean, Ext: &eColumnMetadata_isCaseSensitive})
-var sColumnMetadata_isCurrency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isCurrency", ID: &i_bool, Type: smithy.ShapeTypeBoolean, Ext: &eColumnMetadata_isCurrency})
-var sColumnMetadata_isSigned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSigned", ID: &i_bool, Type: smithy.ShapeTypeBoolean, Ext: &eColumnMetadata_isSigned})
-var sColumnMetadata_label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "label", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnMetadata_label})
-var sColumnMetadata_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnMetadata_name})
-var sColumnMetadata_nullable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nullable", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eColumnMetadata_nullable})
-var sColumnMetadata_precision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "precision", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eColumnMetadata_precision})
-var sColumnMetadata_scale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scale", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eColumnMetadata_scale})
-var sColumnMetadata_schemaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnMetadata_schemaName})
-var sColumnMetadata_tableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tableName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnMetadata_tableName})
-var sColumnMetadata_typeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnMetadata_typeName})
-var sColumnMetadata_length = smithy.NewStaticSchema(smithy.StaticSchema{Member: "length", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eColumnMetadata_length})
-var sColumnMetadata_columnDefault = smithy.NewStaticSchema(smithy.StaticSchema{Member: "columnDefault", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnMetadata_columnDefault})
-var s_ColumnMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ColumnMetadataList, Members: &m_ColumnMetadataList, Type: smithy.ShapeTypeList, Ext: &e_ColumnMetadataList})
-var s_ColumnMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iColumnMetadata, Members: &mColumnMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_ColumnMetadataList_member})
-var sDatabaseConnectionException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseConnectionException, Members: &mDatabaseConnectionException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseConnectionException})
-var sDatabaseConnectionException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDatabaseConnectionException_Message})
-var s_DatabaseList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatabaseList, Members: &m_DatabaseList, Type: smithy.ShapeTypeList, Ext: &e_DatabaseList})
-var s_DatabaseList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_DatabaseList_member})
-var s_DbGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbGroupList, Members: &m_DbGroupList, Type: smithy.ShapeTypeList, Ext: &e_DbGroupList})
-var s_DbGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_DbGroupList_member})
-var sExecuteStatementException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteStatementException, Members: &mExecuteStatementException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eExecuteStatementException})
-var sExecuteStatementException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementException_Message})
-var sExecuteStatementException_StatementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatementId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementException_StatementId})
-var s_ExecutionMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExecutionMode, Type: smithy.ShapeTypeString, Ext: &e_ExecutionMode})
-var sField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iField, Members: &mField, Type: smithy.ShapeTypeUnion, Ext: &eField})
-var sField_isNull = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isNull", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eField_isNull})
-var sField_booleanValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "booleanValue", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eField_booleanValue})
-var sField_longValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "longValue", ID: &i_BoxedLong, Type: smithy.ShapeTypeLong, Ext: &eField_longValue})
-var sField_doubleValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "doubleValue", ID: &i_BoxedDouble, Type: smithy.ShapeTypeDouble, Ext: &eField_doubleValue})
-var sField_stringValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stringValue", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eField_stringValue})
-var sField_blobValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blobValue", ID: &i_Blob, Type: smithy.ShapeTypeBlob, Ext: &eField_blobValue})
-var s_FieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FieldList, Members: &m_FieldList, Type: smithy.ShapeTypeList, Ext: &e_FieldList})
-var s_FieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iField, Members: &mField, Type: smithy.ShapeTypeUnion, Ext: &e_FieldList_member})
-var s_FormattedSqlRecords = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FormattedSqlRecords, Members: &m_FormattedSqlRecords, Type: smithy.ShapeTypeList, Ext: &e_FormattedSqlRecords})
-var s_FormattedSqlRecords_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQueryRecords, Members: &mQueryRecords, Type: smithy.ShapeTypeUnion, Ext: &e_FormattedSqlRecords_member})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var s_ListStatementsLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListStatementsLimit, Type: smithy.ShapeTypeInteger, Ext: &e_ListStatementsLimit})
-var s_Long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &e_Long})
-var s_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &e_PageSize})
-var s_ParameterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &e_ParameterName})
-var s_ParameterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterValue, Type: smithy.ShapeTypeString, Ext: &e_ParameterValue})
-var sQueryRecords = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryRecords, Members: &mQueryRecords, Type: smithy.ShapeTypeUnion, Ext: &eQueryRecords})
-var sQueryRecords_CSVRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CSVRecords", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQueryRecords_CSVRecords})
-var sQueryTimeoutException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryTimeoutException, Members: &mQueryTimeoutException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eQueryTimeoutException})
-var sQueryTimeoutException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eQueryTimeoutException_Message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceId})
-var s_ResultFormatString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResultFormatString, Type: smithy.ShapeTypeString, Ext: &e_ResultFormatString})
-var s_SchemaList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaList, Members: &m_SchemaList, Type: smithy.ShapeTypeList, Ext: &e_SchemaList})
-var s_SchemaList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_SchemaList_member})
-var s_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &e_SecretArn})
-var s_SessionAliveSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionAliveSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_SessionAliveSeconds})
-var sSessionData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionData, Members: &mSessionData, Type: smithy.ShapeTypeStructure, Ext: &eSessionData})
-var sSessionData_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eSessionData_SessionId})
-var sSessionData_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_SessionStatusString, Type: smithy.ShapeTypeString, Ext: &eSessionData_Status})
-var sSessionData_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSessionData_CreatedAt})
-var sSessionData_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSessionData_UpdatedAt})
-var sSessionData_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSessionData_Database})
-var sSessionData_DbUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DbUser", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSessionData_DbUser})
-var sSessionData_ClusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterIdentifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSessionData_ClusterIdentifier})
-var sSessionData_WorkgroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkgroupName", ID: &i_WorkgroupNameString, Type: smithy.ShapeTypeString, Ext: &eSessionData_WorkgroupName})
-var sSessionData_SessionAliveSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionAliveSeconds", ID: &i_SessionAliveSeconds, Type: smithy.ShapeTypeInteger, Ext: &eSessionData_SessionAliveSeconds})
-var sSessionData_SessionTtl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionTtl", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSessionData_SessionTtl})
-var sSessionData_CurrentStatementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentStatementId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eSessionData_CurrentStatementId})
-var s_SessionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionList, Members: &m_SessionList, Type: smithy.ShapeTypeList, Ext: &e_SessionList})
-var s_SessionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSessionData, Members: &mSessionData, Type: smithy.ShapeTypeStructure, Ext: &e_SessionList_member})
-var s_SessionStatusString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionStatusString, Type: smithy.ShapeTypeString, Ext: &e_SessionStatusString})
-var s_SqlList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SqlList, Members: &m_SqlList, Type: smithy.ShapeTypeList, Ext: &e_SqlList})
-var s_SqlList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_StatementString, Type: smithy.ShapeTypeString, Ext: &e_SqlList_member})
-var sSqlParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSqlParameter, Members: &mSqlParameter, Type: smithy.ShapeTypeStructure, Ext: &eSqlParameter})
-var sSqlParameter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &eSqlParameter_name})
-var sSqlParameter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ParameterValue, Type: smithy.ShapeTypeString, Ext: &eSqlParameter_value})
-var s_SqlParametersList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SqlParametersList, Members: &m_SqlParametersList, Type: smithy.ShapeTypeList, Ext: &e_SqlParametersList})
-var s_SqlParametersList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSqlParameter, Members: &mSqlParameter, Type: smithy.ShapeTypeStructure, Ext: &e_SqlParametersList_member})
-var s_SqlRecords = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SqlRecords, Members: &m_SqlRecords, Type: smithy.ShapeTypeList, Ext: &e_SqlRecords})
-var s_SqlRecords_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FieldList, Members: &m_FieldList, Type: smithy.ShapeTypeList, Ext: &e_SqlRecords_member})
-var sStatementData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatementData, Members: &mStatementData, Type: smithy.ShapeTypeStructure, Ext: &eStatementData})
-var sStatementData_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eStatementData_Id})
-var sStatementData_QueryString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryString", ID: &i_StatementString, Type: smithy.ShapeTypeString, Ext: &eStatementData_QueryString})
-var sStatementData_QueryStrings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryStrings", ID: &i_StatementStringList, Members: &m_StatementStringList, Type: smithy.ShapeTypeList, Ext: &eStatementData_QueryStrings})
-var sStatementData_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eStatementData_SecretArn})
-var sStatementData_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_StatusString, Type: smithy.ShapeTypeString, Ext: &eStatementData_Status})
-var sStatementData_StatementName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatementName", ID: &i_StatementNameString, Type: smithy.ShapeTypeString, Ext: &eStatementData_StatementName})
-var sStatementData_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStatementData_CreatedAt})
-var sStatementData_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStatementData_UpdatedAt})
-var sStatementData_QueryParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryParameters", ID: &i_SqlParametersList, Members: &m_SqlParametersList, Type: smithy.ShapeTypeList, Ext: &eStatementData_QueryParameters})
-var sStatementData_IsBatchStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsBatchStatement", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStatementData_IsBatchStatement})
-var sStatementData_ResultFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultFormat", ID: &i_ResultFormatString, Type: smithy.ShapeTypeString, Ext: &eStatementData_ResultFormat})
-var sStatementData_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eStatementData_SessionId})
-var s_StatementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatementList, Members: &m_StatementList, Type: smithy.ShapeTypeList, Ext: &e_StatementList})
-var s_StatementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStatementData, Members: &mStatementData, Type: smithy.ShapeTypeStructure, Ext: &e_StatementList_member})
-var s_StatementNameString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatementNameString, Type: smithy.ShapeTypeString, Ext: &e_StatementNameString})
-var s_StatementStatusString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatementStatusString, Type: smithy.ShapeTypeString, Ext: &e_StatementStatusString})
-var s_StatementString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatementString, Type: smithy.ShapeTypeString, Ext: &e_StatementString})
-var s_StatementStringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatementStringList, Members: &m_StatementStringList, Type: smithy.ShapeTypeList, Ext: &e_StatementStringList})
-var s_StatementStringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_StatementString, Type: smithy.ShapeTypeString, Ext: &e_StatementStringList_member})
-var s_StatusString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusString, Type: smithy.ShapeTypeString, Ext: &e_StatusString})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sSubStatementData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubStatementData, Members: &mSubStatementData, Type: smithy.ShapeTypeStructure, Ext: &eSubStatementData})
-var sSubStatementData_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eSubStatementData_Id})
-var sSubStatementData_Duration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Duration", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eSubStatementData_Duration})
-var sSubStatementData_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSubStatementData_Error})
-var sSubStatementData_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_StatementStatusString, Type: smithy.ShapeTypeString, Ext: &eSubStatementData_Status})
-var sSubStatementData_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSubStatementData_CreatedAt})
-var sSubStatementData_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSubStatementData_UpdatedAt})
-var sSubStatementData_QueryString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryString", ID: &i_StatementString, Type: smithy.ShapeTypeString, Ext: &eSubStatementData_QueryString})
-var sSubStatementData_ResultRows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultRows", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eSubStatementData_ResultRows})
-var sSubStatementData_ResultSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultSize", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eSubStatementData_ResultSize})
-var sSubStatementData_RedshiftQueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedshiftQueryId", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eSubStatementData_RedshiftQueryId})
-var sSubStatementData_RedshiftQueryUuid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedshiftQueryUuid", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSubStatementData_RedshiftQueryUuid})
-var sSubStatementData_HasResultSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HasResultSet", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSubStatementData_HasResultSet})
-var s_SubStatementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubStatementList, Members: &m_SubStatementList, Type: smithy.ShapeTypeList, Ext: &e_SubStatementList})
-var s_SubStatementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubStatementData, Members: &mSubStatementData, Type: smithy.ShapeTypeStructure, Ext: &e_SubStatementList_member})
-var s_TableList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TableList, Members: &m_TableList, Type: smithy.ShapeTypeList, Ext: &e_TableList})
-var s_TableList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTableMember, Members: &mTableMember, Type: smithy.ShapeTypeStructure, Ext: &e_TableList_member})
-var sTableMember = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTableMember, Members: &mTableMember, Type: smithy.ShapeTypeStructure, Ext: &eTableMember})
-var sTableMember_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTableMember_name})
-var sTableMember_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTableMember_type})
-var sTableMember_schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schema", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTableMember_schema})
-var s_UUID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_UUID})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var s_WaitTimeSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WaitTimeSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_WaitTimeSeconds})
-var s_WorkgroupNameString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkgroupNameString, Type: smithy.ShapeTypeString, Ext: &e_WorkgroupNameString})
-var sBatchExecuteStatementInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchExecuteStatementInput, Members: &mBatchExecuteStatementInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchExecuteStatementInput})
-var sBatchExecuteStatementInput_Sqls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sqls", ID: &i_SqlList, Members: &m_SqlList, Type: smithy.ShapeTypeList, Ext: &eBatchExecuteStatementInput_Sqls})
-var sBatchExecuteStatementInput_ClusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterIdentifier", ID: &i_ClusterIdentifierString, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementInput_ClusterIdentifier})
-var sBatchExecuteStatementInput_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementInput_SecretArn})
-var sBatchExecuteStatementInput_DbUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DbUser", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementInput_DbUser})
-var sBatchExecuteStatementInput_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementInput_Database})
-var sBatchExecuteStatementInput_WithEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WithEvent", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eBatchExecuteStatementInput_WithEvent})
-var sBatchExecuteStatementInput_StatementName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatementName", ID: &i_StatementNameString, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementInput_StatementName})
-var sBatchExecuteStatementInput_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &i_SqlParametersList, Members: &m_SqlParametersList, Type: smithy.ShapeTypeList, Ext: &eBatchExecuteStatementInput_Parameters})
-var sBatchExecuteStatementInput_WorkgroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkgroupName", ID: &i_WorkgroupNameString, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementInput_WorkgroupName})
-var sBatchExecuteStatementInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementInput_ClientToken})
-var sBatchExecuteStatementInput_ResultFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultFormat", ID: &i_ResultFormatString, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementInput_ResultFormat})
-var sBatchExecuteStatementInput_SessionKeepAliveSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionKeepAliveSeconds", ID: &i_SessionAliveSeconds, Type: smithy.ShapeTypeInteger, Ext: &eBatchExecuteStatementInput_SessionKeepAliveSeconds})
-var sBatchExecuteStatementInput_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementInput_SessionId})
-var sBatchExecuteStatementInput_ExecutionMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionMode", ID: &i_ExecutionMode, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementInput_ExecutionMode})
-var sBatchExecuteStatementInput_WaitTimeSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WaitTimeSeconds", ID: &i_WaitTimeSeconds, Type: smithy.ShapeTypeInteger, Ext: &eBatchExecuteStatementInput_WaitTimeSeconds})
-var sBatchExecuteStatementOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchExecuteStatementOutput, Members: &mBatchExecuteStatementOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchExecuteStatementOutput})
-var sBatchExecuteStatementOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementOutput_Id})
-var sBatchExecuteStatementOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchExecuteStatementOutput_CreatedAt})
-var sBatchExecuteStatementOutput_ClusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterIdentifier", ID: &i_ClusterIdentifierString, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementOutput_ClusterIdentifier})
-var sBatchExecuteStatementOutput_DbUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DbUser", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementOutput_DbUser})
-var sBatchExecuteStatementOutput_DbGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DbGroups", ID: &i_DbGroupList, Members: &m_DbGroupList, Type: smithy.ShapeTypeList, Ext: &eBatchExecuteStatementOutput_DbGroups})
-var sBatchExecuteStatementOutput_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementOutput_Database})
-var sBatchExecuteStatementOutput_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementOutput_SecretArn})
-var sBatchExecuteStatementOutput_WorkgroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkgroupName", ID: &i_WorkgroupNameString, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementOutput_WorkgroupName})
-var sBatchExecuteStatementOutput_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementOutput_SessionId})
-var sBatchExecuteStatementOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_StatementStatusString, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementOutput_Status})
-var sBatchExecuteStatementOutput_RedshiftPid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedshiftPid", ID: &i_BoxedLong, Type: smithy.ShapeTypeLong, Ext: &eBatchExecuteStatementOutput_RedshiftPid})
-var sBatchExecuteStatementOutput_HasResultSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HasResultSet", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eBatchExecuteStatementOutput_HasResultSet})
-var sCancelStatementRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelStatementRequest, Members: &mCancelStatementRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelStatementRequest})
-var sCancelStatementRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCancelStatementRequest_Id})
-var sCancelStatementResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelStatementResponse, Members: &mCancelStatementResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelStatementResponse})
-var sCancelStatementResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCancelStatementResponse_Status})
-var sDescribeStatementRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeStatementRequest, Members: &mDescribeStatementRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeStatementRequest})
-var sDescribeStatementRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDescribeStatementRequest_Id})
-var sDescribeStatementRequest_WaitTimeSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WaitTimeSeconds", ID: &i_WaitTimeSeconds, Type: smithy.ShapeTypeInteger, Ext: &eDescribeStatementRequest_WaitTimeSeconds})
-var sDescribeStatementResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeStatementResponse, Members: &mDescribeStatementResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeStatementResponse})
-var sDescribeStatementResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDescribeStatementResponse_Id})
-var sDescribeStatementResponse_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eDescribeStatementResponse_SecretArn})
-var sDescribeStatementResponse_DbUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DbUser", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeStatementResponse_DbUser})
-var sDescribeStatementResponse_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeStatementResponse_Database})
-var sDescribeStatementResponse_ClusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterIdentifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeStatementResponse_ClusterIdentifier})
-var sDescribeStatementResponse_Duration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Duration", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eDescribeStatementResponse_Duration})
-var sDescribeStatementResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeStatementResponse_Error})
-var sDescribeStatementResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_StatusString, Type: smithy.ShapeTypeString, Ext: &eDescribeStatementResponse_Status})
-var sDescribeStatementResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeStatementResponse_CreatedAt})
-var sDescribeStatementResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeStatementResponse_UpdatedAt})
-var sDescribeStatementResponse_RedshiftPid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedshiftPid", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eDescribeStatementResponse_RedshiftPid})
-var sDescribeStatementResponse_HasResultSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HasResultSet", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeStatementResponse_HasResultSet})
-var sDescribeStatementResponse_QueryString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryString", ID: &i_StatementString, Type: smithy.ShapeTypeString, Ext: &eDescribeStatementResponse_QueryString})
-var sDescribeStatementResponse_ResultRows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultRows", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eDescribeStatementResponse_ResultRows})
-var sDescribeStatementResponse_ResultSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultSize", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eDescribeStatementResponse_ResultSize})
-var sDescribeStatementResponse_RedshiftQueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedshiftQueryId", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eDescribeStatementResponse_RedshiftQueryId})
-var sDescribeStatementResponse_RedshiftQueryUuid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedshiftQueryUuid", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeStatementResponse_RedshiftQueryUuid})
-var sDescribeStatementResponse_QueryParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryParameters", ID: &i_SqlParametersList, Members: &m_SqlParametersList, Type: smithy.ShapeTypeList, Ext: &eDescribeStatementResponse_QueryParameters})
-var sDescribeStatementResponse_SubStatements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubStatements", ID: &i_SubStatementList, Members: &m_SubStatementList, Type: smithy.ShapeTypeList, Ext: &eDescribeStatementResponse_SubStatements})
-var sDescribeStatementResponse_WorkgroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkgroupName", ID: &i_WorkgroupNameString, Type: smithy.ShapeTypeString, Ext: &eDescribeStatementResponse_WorkgroupName})
-var sDescribeStatementResponse_ResultFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultFormat", ID: &i_ResultFormatString, Type: smithy.ShapeTypeString, Ext: &eDescribeStatementResponse_ResultFormat})
-var sDescribeStatementResponse_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeStatementResponse_SessionId})
-var sDescribeStatementResponse_ExecutionMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionMode", ID: &i_ExecutionMode, Type: smithy.ShapeTypeString, Ext: &eDescribeStatementResponse_ExecutionMode})
-var sDescribeTableRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTableRequest, Members: &mDescribeTableRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTableRequest})
-var sDescribeTableRequest_ClusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterIdentifier", ID: &i_ClusterIdentifierString, Type: smithy.ShapeTypeString, Ext: &eDescribeTableRequest_ClusterIdentifier})
-var sDescribeTableRequest_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eDescribeTableRequest_SecretArn})
-var sDescribeTableRequest_DbUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DbUser", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeTableRequest_DbUser})
-var sDescribeTableRequest_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeTableRequest_Database})
-var sDescribeTableRequest_ConnectedDatabase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectedDatabase", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeTableRequest_ConnectedDatabase})
-var sDescribeTableRequest_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeTableRequest_Schema})
-var sDescribeTableRequest_Table = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Table", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeTableRequest_Table})
-var sDescribeTableRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeTableRequest_NextToken})
-var sDescribeTableRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eDescribeTableRequest_MaxResults})
-var sDescribeTableRequest_WorkgroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkgroupName", ID: &i_WorkgroupNameString, Type: smithy.ShapeTypeString, Ext: &eDescribeTableRequest_WorkgroupName})
-var sDescribeTableResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTableResponse, Members: &mDescribeTableResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTableResponse})
-var sDescribeTableResponse_TableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TableName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeTableResponse_TableName})
-var sDescribeTableResponse_ColumnList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ColumnList", ID: &i_ColumnList, Members: &m_ColumnList, Type: smithy.ShapeTypeList, Ext: &eDescribeTableResponse_ColumnList})
-var sDescribeTableResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeTableResponse_NextToken})
-var sExecuteStatementInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteStatementInput, Members: &mExecuteStatementInput, Type: smithy.ShapeTypeStructure, Ext: &eExecuteStatementInput})
-var sExecuteStatementInput_Sql = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sql", ID: &i_StatementString, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementInput_Sql})
-var sExecuteStatementInput_ClusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterIdentifier", ID: &i_ClusterIdentifierString, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementInput_ClusterIdentifier})
-var sExecuteStatementInput_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementInput_SecretArn})
-var sExecuteStatementInput_DbUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DbUser", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementInput_DbUser})
-var sExecuteStatementInput_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementInput_Database})
-var sExecuteStatementInput_WithEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WithEvent", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eExecuteStatementInput_WithEvent})
-var sExecuteStatementInput_StatementName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatementName", ID: &i_StatementNameString, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementInput_StatementName})
-var sExecuteStatementInput_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &i_SqlParametersList, Members: &m_SqlParametersList, Type: smithy.ShapeTypeList, Ext: &eExecuteStatementInput_Parameters})
-var sExecuteStatementInput_WorkgroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkgroupName", ID: &i_WorkgroupNameString, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementInput_WorkgroupName})
-var sExecuteStatementInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementInput_ClientToken})
-var sExecuteStatementInput_ResultFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultFormat", ID: &i_ResultFormatString, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementInput_ResultFormat})
-var sExecuteStatementInput_SessionKeepAliveSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionKeepAliveSeconds", ID: &i_SessionAliveSeconds, Type: smithy.ShapeTypeInteger, Ext: &eExecuteStatementInput_SessionKeepAliveSeconds})
-var sExecuteStatementInput_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementInput_SessionId})
-var sExecuteStatementInput_WaitTimeSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WaitTimeSeconds", ID: &i_WaitTimeSeconds, Type: smithy.ShapeTypeInteger, Ext: &eExecuteStatementInput_WaitTimeSeconds})
-var sExecuteStatementOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteStatementOutput, Members: &mExecuteStatementOutput, Type: smithy.ShapeTypeStructure, Ext: &eExecuteStatementOutput})
-var sExecuteStatementOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementOutput_Id})
-var sExecuteStatementOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eExecuteStatementOutput_CreatedAt})
-var sExecuteStatementOutput_ClusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterIdentifier", ID: &i_ClusterIdentifierString, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementOutput_ClusterIdentifier})
-var sExecuteStatementOutput_DbUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DbUser", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementOutput_DbUser})
-var sExecuteStatementOutput_DbGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DbGroups", ID: &i_DbGroupList, Members: &m_DbGroupList, Type: smithy.ShapeTypeList, Ext: &eExecuteStatementOutput_DbGroups})
-var sExecuteStatementOutput_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementOutput_Database})
-var sExecuteStatementOutput_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementOutput_SecretArn})
-var sExecuteStatementOutput_WorkgroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkgroupName", ID: &i_WorkgroupNameString, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementOutput_WorkgroupName})
-var sExecuteStatementOutput_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementOutput_SessionId})
-var sExecuteStatementOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_StatementStatusString, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementOutput_Status})
-var sExecuteStatementOutput_RedshiftPid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedshiftPid", ID: &i_BoxedLong, Type: smithy.ShapeTypeLong, Ext: &eExecuteStatementOutput_RedshiftPid})
-var sExecuteStatementOutput_HasResultSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HasResultSet", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eExecuteStatementOutput_HasResultSet})
-var sGetStatementResultRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStatementResultRequest, Members: &mGetStatementResultRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetStatementResultRequest})
-var sGetStatementResultRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eGetStatementResultRequest_Id})
-var sGetStatementResultRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetStatementResultRequest_NextToken})
-var sGetStatementResultRequest_WaitTimeSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WaitTimeSeconds", ID: &i_WaitTimeSeconds, Type: smithy.ShapeTypeInteger, Ext: &eGetStatementResultRequest_WaitTimeSeconds})
-var sGetStatementResultResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStatementResultResponse, Members: &mGetStatementResultResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetStatementResultResponse})
-var sGetStatementResultResponse_Records = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Records", ID: &i_SqlRecords, Members: &m_SqlRecords, Type: smithy.ShapeTypeList, Ext: &eGetStatementResultResponse_Records})
-var sGetStatementResultResponse_ColumnMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ColumnMetadata", ID: &i_ColumnMetadataList, Members: &m_ColumnMetadataList, Type: smithy.ShapeTypeList, Ext: &eGetStatementResultResponse_ColumnMetadata})
-var sGetStatementResultResponse_TotalNumRows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumRows", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eGetStatementResultResponse_TotalNumRows})
-var sGetStatementResultResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetStatementResultResponse_NextToken})
-var sGetStatementResultV2Request = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStatementResultV2Request, Members: &mGetStatementResultV2Request, Type: smithy.ShapeTypeStructure, Ext: &eGetStatementResultV2Request})
-var sGetStatementResultV2Request_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eGetStatementResultV2Request_Id})
-var sGetStatementResultV2Request_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetStatementResultV2Request_NextToken})
-var sGetStatementResultV2Request_WaitTimeSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WaitTimeSeconds", ID: &i_WaitTimeSeconds, Type: smithy.ShapeTypeInteger, Ext: &eGetStatementResultV2Request_WaitTimeSeconds})
-var sGetStatementResultV2Response = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStatementResultV2Response, Members: &mGetStatementResultV2Response, Type: smithy.ShapeTypeStructure, Ext: &eGetStatementResultV2Response})
-var sGetStatementResultV2Response_Records = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Records", ID: &i_FormattedSqlRecords, Members: &m_FormattedSqlRecords, Type: smithy.ShapeTypeList, Ext: &eGetStatementResultV2Response_Records})
-var sGetStatementResultV2Response_ColumnMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ColumnMetadata", ID: &i_ColumnMetadataList, Members: &m_ColumnMetadataList, Type: smithy.ShapeTypeList, Ext: &eGetStatementResultV2Response_ColumnMetadata})
-var sGetStatementResultV2Response_TotalNumRows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumRows", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eGetStatementResultV2Response_TotalNumRows})
-var sGetStatementResultV2Response_ResultFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultFormat", ID: &i_ResultFormatString, Type: smithy.ShapeTypeString, Ext: &eGetStatementResultV2Response_ResultFormat})
-var sGetStatementResultV2Response_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetStatementResultV2Response_NextToken})
-var sListDatabasesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatabasesRequest, Members: &mListDatabasesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDatabasesRequest})
-var sListDatabasesRequest_ClusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterIdentifier", ID: &i_ClusterIdentifierString, Type: smithy.ShapeTypeString, Ext: &eListDatabasesRequest_ClusterIdentifier})
-var sListDatabasesRequest_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListDatabasesRequest_Database})
-var sListDatabasesRequest_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eListDatabasesRequest_SecretArn})
-var sListDatabasesRequest_DbUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DbUser", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListDatabasesRequest_DbUser})
-var sListDatabasesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListDatabasesRequest_NextToken})
-var sListDatabasesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListDatabasesRequest_MaxResults})
-var sListDatabasesRequest_WorkgroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkgroupName", ID: &i_WorkgroupNameString, Type: smithy.ShapeTypeString, Ext: &eListDatabasesRequest_WorkgroupName})
-var sListDatabasesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatabasesResponse, Members: &mListDatabasesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDatabasesResponse})
-var sListDatabasesResponse_Databases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Databases", ID: &i_DatabaseList, Members: &m_DatabaseList, Type: smithy.ShapeTypeList, Ext: &eListDatabasesResponse_Databases})
-var sListDatabasesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListDatabasesResponse_NextToken})
-var sListSchemasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchemasRequest, Members: &mListSchemasRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSchemasRequest})
-var sListSchemasRequest_ClusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterIdentifier", ID: &i_ClusterIdentifierString, Type: smithy.ShapeTypeString, Ext: &eListSchemasRequest_ClusterIdentifier})
-var sListSchemasRequest_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eListSchemasRequest_SecretArn})
-var sListSchemasRequest_DbUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DbUser", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSchemasRequest_DbUser})
-var sListSchemasRequest_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSchemasRequest_Database})
-var sListSchemasRequest_ConnectedDatabase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectedDatabase", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSchemasRequest_ConnectedDatabase})
-var sListSchemasRequest_SchemaPattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaPattern", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSchemasRequest_SchemaPattern})
-var sListSchemasRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSchemasRequest_NextToken})
-var sListSchemasRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListSchemasRequest_MaxResults})
-var sListSchemasRequest_WorkgroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkgroupName", ID: &i_WorkgroupNameString, Type: smithy.ShapeTypeString, Ext: &eListSchemasRequest_WorkgroupName})
-var sListSchemasResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchemasResponse, Members: &mListSchemasResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSchemasResponse})
-var sListSchemasResponse_Schemas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schemas", ID: &i_SchemaList, Members: &m_SchemaList, Type: smithy.ShapeTypeList, Ext: &eListSchemasResponse_Schemas})
-var sListSchemasResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSchemasResponse_NextToken})
-var sListSessionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessionsRequest, Members: &mListSessionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSessionsRequest})
-var sListSessionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSessionsRequest_NextToken})
-var sListSessionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListStatementsLimit, Type: smithy.ShapeTypeInteger, Ext: &eListSessionsRequest_MaxResults})
-var sListSessionsRequest_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eListSessionsRequest_SessionId})
-var sListSessionsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_SessionStatusString, Type: smithy.ShapeTypeString, Ext: &eListSessionsRequest_Status})
-var sListSessionsRequest_RoleLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleLevel", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eListSessionsRequest_RoleLevel})
-var sListSessionsRequest_ClusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterIdentifier", ID: &i_ClusterIdentifierString, Type: smithy.ShapeTypeString, Ext: &eListSessionsRequest_ClusterIdentifier})
-var sListSessionsRequest_WorkgroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkgroupName", ID: &i_WorkgroupNameString, Type: smithy.ShapeTypeString, Ext: &eListSessionsRequest_WorkgroupName})
-var sListSessionsRequest_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSessionsRequest_Database})
-var sListSessionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessionsResponse, Members: &mListSessionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSessionsResponse})
-var sListSessionsResponse_Sessions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sessions", ID: &i_SessionList, Members: &m_SessionList, Type: smithy.ShapeTypeList, Ext: &eListSessionsResponse_Sessions})
-var sListSessionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponse_NextToken})
-var sListStatementsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStatementsRequest, Members: &mListStatementsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListStatementsRequest})
-var sListStatementsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListStatementsRequest_NextToken})
-var sListStatementsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListStatementsLimit, Type: smithy.ShapeTypeInteger, Ext: &eListStatementsRequest_MaxResults})
-var sListStatementsRequest_StatementName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatementName", ID: &i_StatementNameString, Type: smithy.ShapeTypeString, Ext: &eListStatementsRequest_StatementName})
-var sListStatementsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_StatusString, Type: smithy.ShapeTypeString, Ext: &eListStatementsRequest_Status})
-var sListStatementsRequest_RoleLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleLevel", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eListStatementsRequest_RoleLevel})
-var sListStatementsRequest_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListStatementsRequest_Database})
-var sListStatementsRequest_ClusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterIdentifier", ID: &i_ClusterIdentifierString, Type: smithy.ShapeTypeString, Ext: &eListStatementsRequest_ClusterIdentifier})
-var sListStatementsRequest_WorkgroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkgroupName", ID: &i_WorkgroupNameString, Type: smithy.ShapeTypeString, Ext: &eListStatementsRequest_WorkgroupName})
-var sListStatementsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStatementsResponse, Members: &mListStatementsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListStatementsResponse})
-var sListStatementsResponse_Statements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Statements", ID: &i_StatementList, Members: &m_StatementList, Type: smithy.ShapeTypeList, Ext: &eListStatementsResponse_Statements})
-var sListStatementsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListStatementsResponse_NextToken})
-var sListTablesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTablesRequest, Members: &mListTablesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTablesRequest})
-var sListTablesRequest_ClusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterIdentifier", ID: &i_ClusterIdentifierString, Type: smithy.ShapeTypeString, Ext: &eListTablesRequest_ClusterIdentifier})
-var sListTablesRequest_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eListTablesRequest_SecretArn})
-var sListTablesRequest_DbUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DbUser", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListTablesRequest_DbUser})
-var sListTablesRequest_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListTablesRequest_Database})
-var sListTablesRequest_ConnectedDatabase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectedDatabase", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListTablesRequest_ConnectedDatabase})
-var sListTablesRequest_SchemaPattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaPattern", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListTablesRequest_SchemaPattern})
-var sListTablesRequest_TablePattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TablePattern", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListTablesRequest_TablePattern})
-var sListTablesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListTablesRequest_NextToken})
-var sListTablesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListTablesRequest_MaxResults})
-var sListTablesRequest_WorkgroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkgroupName", ID: &i_WorkgroupNameString, Type: smithy.ShapeTypeString, Ext: &eListTablesRequest_WorkgroupName})
-var sListTablesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTablesResponse, Members: &mListTablesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTablesResponse})
-var sListTablesResponse_Tables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tables", ID: &i_TableList, Members: &m_TableList, Type: smithy.ShapeTypeList, Ext: &eListTablesResponse_Tables})
-var sListTablesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListTablesResponse_NextToken})
-
-var BatchExecuteStatement = &sBatchExecuteStatement
-
-var CancelStatement = &sCancelStatement
-
-var DescribeStatement = &sDescribeStatement
-
-var DescribeTable = &sDescribeTable
-
-var ExecuteStatement = &sExecuteStatement
-
-var GetStatementResult = &sGetStatementResult
-
-var GetStatementResultV2 = &sGetStatementResultV2
-
-var ListDatabases = &sListDatabases
-
-var ListSchemas = &sListSchemas
-
-var ListSessions = &sListSessions
-
-var ListStatements = &sListStatements
-
-var ListTables = &sListTables
-
-var _RedshiftData = &s_RedshiftData
-
-var ActiveSessionsExceededException = &sActiveSessionsExceededException
-var ActiveSessionsExceededException_Message = &sActiveSessionsExceededException_Message
-
-var ActiveStatementsExceededException = &sActiveStatementsExceededException
-var ActiveStatementsExceededException_Message = &sActiveStatementsExceededException_Message
-
-var ActiveWaitingRequestsExceededException = &sActiveWaitingRequestsExceededException
-var ActiveWaitingRequestsExceededException_Message = &sActiveWaitingRequestsExceededException_Message
-
-var BatchExecuteStatementException = &sBatchExecuteStatementException
-var BatchExecuteStatementException_Message = &sBatchExecuteStatementException_Message
-var BatchExecuteStatementException_StatementId = &sBatchExecuteStatementException_StatementId
-
-var _Blob = &s_Blob
-
-var _bool = &s_bool
-
-var _BoxedBoolean = &s_BoxedBoolean
-
-var _BoxedDouble = &s_BoxedDouble
-
-var _BoxedLong = &s_BoxedLong
-
-var _ClientToken = &s_ClientToken
-
-var _ClusterIdentifierString = &s_ClusterIdentifierString
-
-var _ColumnList = &s_ColumnList
-var _ColumnList_member = &s_ColumnList_member
-
-var ColumnMetadata = &sColumnMetadata
-var ColumnMetadata_isCaseSensitive = &sColumnMetadata_isCaseSensitive
-var ColumnMetadata_isCurrency = &sColumnMetadata_isCurrency
-var ColumnMetadata_isSigned = &sColumnMetadata_isSigned
-var ColumnMetadata_label = &sColumnMetadata_label
-var ColumnMetadata_name = &sColumnMetadata_name
-var ColumnMetadata_nullable = &sColumnMetadata_nullable
-var ColumnMetadata_precision = &sColumnMetadata_precision
-var ColumnMetadata_scale = &sColumnMetadata_scale
-var ColumnMetadata_schemaName = &sColumnMetadata_schemaName
-var ColumnMetadata_tableName = &sColumnMetadata_tableName
-var ColumnMetadata_typeName = &sColumnMetadata_typeName
-var ColumnMetadata_length = &sColumnMetadata_length
-var ColumnMetadata_columnDefault = &sColumnMetadata_columnDefault
-
-var _ColumnMetadataList = &s_ColumnMetadataList
-var _ColumnMetadataList_member = &s_ColumnMetadataList_member
-
-var DatabaseConnectionException = &sDatabaseConnectionException
-var DatabaseConnectionException_Message = &sDatabaseConnectionException_Message
-
-var _DatabaseList = &s_DatabaseList
-var _DatabaseList_member = &s_DatabaseList_member
-
-var _DbGroupList = &s_DbGroupList
-var _DbGroupList_member = &s_DbGroupList_member
-
-var ExecuteStatementException = &sExecuteStatementException
-var ExecuteStatementException_Message = &sExecuteStatementException_Message
-var ExecuteStatementException_StatementId = &sExecuteStatementException_StatementId
-
-var _ExecutionMode = &s_ExecutionMode
-
-var Field = &sField
-var Field_isNull = &sField_isNull
-var Field_booleanValue = &sField_booleanValue
-var Field_longValue = &sField_longValue
-var Field_doubleValue = &sField_doubleValue
-var Field_stringValue = &sField_stringValue
-var Field_blobValue = &sField_blobValue
-
-var _FieldList = &s_FieldList
-var _FieldList_member = &s_FieldList_member
-
-var _FormattedSqlRecords = &s_FormattedSqlRecords
-var _FormattedSqlRecords_member = &s_FormattedSqlRecords_member
-
-var _Integer = &s_Integer
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var _ListStatementsLimit = &s_ListStatementsLimit
-
-var _Long = &s_Long
-
-var _PageSize = &s_PageSize
-
-var _ParameterName = &s_ParameterName
-
-var _ParameterValue = &s_ParameterValue
-
-var QueryRecords = &sQueryRecords
-var QueryRecords_CSVRecords = &sQueryRecords_CSVRecords
-
-var QueryTimeoutException = &sQueryTimeoutException
-var QueryTimeoutException_Message = &sQueryTimeoutException_Message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_ResourceId = &sResourceNotFoundException_ResourceId
-
-var _ResultFormatString = &s_ResultFormatString
-
-var _SchemaList = &s_SchemaList
-var _SchemaList_member = &s_SchemaList_member
-
-var _SecretArn = &s_SecretArn
-
-var _SessionAliveSeconds = &s_SessionAliveSeconds
-
-var SessionData = &sSessionData
-var SessionData_SessionId = &sSessionData_SessionId
-var SessionData_Status = &sSessionData_Status
-var SessionData_CreatedAt = &sSessionData_CreatedAt
-var SessionData_UpdatedAt = &sSessionData_UpdatedAt
-var SessionData_Database = &sSessionData_Database
-var SessionData_DbUser = &sSessionData_DbUser
-var SessionData_ClusterIdentifier = &sSessionData_ClusterIdentifier
-var SessionData_WorkgroupName = &sSessionData_WorkgroupName
-var SessionData_SessionAliveSeconds = &sSessionData_SessionAliveSeconds
-var SessionData_SessionTtl = &sSessionData_SessionTtl
-var SessionData_CurrentStatementId = &sSessionData_CurrentStatementId
-
-var _SessionList = &s_SessionList
-var _SessionList_member = &s_SessionList_member
-
-var _SessionStatusString = &s_SessionStatusString
-
-var _SqlList = &s_SqlList
-var _SqlList_member = &s_SqlList_member
-
-var SqlParameter = &sSqlParameter
-var SqlParameter_name = &sSqlParameter_name
-var SqlParameter_value = &sSqlParameter_value
-
-var _SqlParametersList = &s_SqlParametersList
-var _SqlParametersList_member = &s_SqlParametersList_member
-
-var _SqlRecords = &s_SqlRecords
-var _SqlRecords_member = &s_SqlRecords_member
-
-var StatementData = &sStatementData
-var StatementData_Id = &sStatementData_Id
-var StatementData_QueryString = &sStatementData_QueryString
-var StatementData_QueryStrings = &sStatementData_QueryStrings
-var StatementData_SecretArn = &sStatementData_SecretArn
-var StatementData_Status = &sStatementData_Status
-var StatementData_StatementName = &sStatementData_StatementName
-var StatementData_CreatedAt = &sStatementData_CreatedAt
-var StatementData_UpdatedAt = &sStatementData_UpdatedAt
-var StatementData_QueryParameters = &sStatementData_QueryParameters
-var StatementData_IsBatchStatement = &sStatementData_IsBatchStatement
-var StatementData_ResultFormat = &sStatementData_ResultFormat
-var StatementData_SessionId = &sStatementData_SessionId
-
-var _StatementList = &s_StatementList
-var _StatementList_member = &s_StatementList_member
-
-var _StatementNameString = &s_StatementNameString
-
-var _StatementStatusString = &s_StatementStatusString
-
-var _StatementString = &s_StatementString
-
-var _StatementStringList = &s_StatementStringList
-var _StatementStringList_member = &s_StatementStringList_member
-
-var _StatusString = &s_StatusString
-
-var _String = &s_String
-
-var SubStatementData = &sSubStatementData
-var SubStatementData_Id = &sSubStatementData_Id
-var SubStatementData_Duration = &sSubStatementData_Duration
-var SubStatementData_Error = &sSubStatementData_Error
-var SubStatementData_Status = &sSubStatementData_Status
-var SubStatementData_CreatedAt = &sSubStatementData_CreatedAt
-var SubStatementData_UpdatedAt = &sSubStatementData_UpdatedAt
-var SubStatementData_QueryString = &sSubStatementData_QueryString
-var SubStatementData_ResultRows = &sSubStatementData_ResultRows
-var SubStatementData_ResultSize = &sSubStatementData_ResultSize
-var SubStatementData_RedshiftQueryId = &sSubStatementData_RedshiftQueryId
-var SubStatementData_RedshiftQueryUuid = &sSubStatementData_RedshiftQueryUuid
-var SubStatementData_HasResultSet = &sSubStatementData_HasResultSet
-
-var _SubStatementList = &s_SubStatementList
-var _SubStatementList_member = &s_SubStatementList_member
-
-var _TableList = &s_TableList
-var _TableList_member = &s_TableList_member
-
-var TableMember = &sTableMember
-var TableMember_name = &sTableMember_name
-var TableMember_type = &sTableMember_type
-var TableMember_schema = &sTableMember_schema
-
-var _UUID = &s_UUID
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var _WaitTimeSeconds = &s_WaitTimeSeconds
-
-var _WorkgroupNameString = &s_WorkgroupNameString
-
-var BatchExecuteStatementInput = &sBatchExecuteStatementInput
-var BatchExecuteStatementInput_Sqls = &sBatchExecuteStatementInput_Sqls
-var BatchExecuteStatementInput_ClusterIdentifier = &sBatchExecuteStatementInput_ClusterIdentifier
-var BatchExecuteStatementInput_SecretArn = &sBatchExecuteStatementInput_SecretArn
-var BatchExecuteStatementInput_DbUser = &sBatchExecuteStatementInput_DbUser
-var BatchExecuteStatementInput_Database = &sBatchExecuteStatementInput_Database
-var BatchExecuteStatementInput_WithEvent = &sBatchExecuteStatementInput_WithEvent
-var BatchExecuteStatementInput_StatementName = &sBatchExecuteStatementInput_StatementName
-var BatchExecuteStatementInput_Parameters = &sBatchExecuteStatementInput_Parameters
-var BatchExecuteStatementInput_WorkgroupName = &sBatchExecuteStatementInput_WorkgroupName
-var BatchExecuteStatementInput_ClientToken = &sBatchExecuteStatementInput_ClientToken
-var BatchExecuteStatementInput_ResultFormat = &sBatchExecuteStatementInput_ResultFormat
-var BatchExecuteStatementInput_SessionKeepAliveSeconds = &sBatchExecuteStatementInput_SessionKeepAliveSeconds
-var BatchExecuteStatementInput_SessionId = &sBatchExecuteStatementInput_SessionId
-var BatchExecuteStatementInput_ExecutionMode = &sBatchExecuteStatementInput_ExecutionMode
-var BatchExecuteStatementInput_WaitTimeSeconds = &sBatchExecuteStatementInput_WaitTimeSeconds
-
-var BatchExecuteStatementOutput = &sBatchExecuteStatementOutput
-var BatchExecuteStatementOutput_Id = &sBatchExecuteStatementOutput_Id
-var BatchExecuteStatementOutput_CreatedAt = &sBatchExecuteStatementOutput_CreatedAt
-var BatchExecuteStatementOutput_ClusterIdentifier = &sBatchExecuteStatementOutput_ClusterIdentifier
-var BatchExecuteStatementOutput_DbUser = &sBatchExecuteStatementOutput_DbUser
-var BatchExecuteStatementOutput_DbGroups = &sBatchExecuteStatementOutput_DbGroups
-var BatchExecuteStatementOutput_Database = &sBatchExecuteStatementOutput_Database
-var BatchExecuteStatementOutput_SecretArn = &sBatchExecuteStatementOutput_SecretArn
-var BatchExecuteStatementOutput_WorkgroupName = &sBatchExecuteStatementOutput_WorkgroupName
-var BatchExecuteStatementOutput_SessionId = &sBatchExecuteStatementOutput_SessionId
-var BatchExecuteStatementOutput_Status = &sBatchExecuteStatementOutput_Status
-var BatchExecuteStatementOutput_RedshiftPid = &sBatchExecuteStatementOutput_RedshiftPid
-var BatchExecuteStatementOutput_HasResultSet = &sBatchExecuteStatementOutput_HasResultSet
-
-var CancelStatementRequest = &sCancelStatementRequest
-var CancelStatementRequest_Id = &sCancelStatementRequest_Id
-
-var CancelStatementResponse = &sCancelStatementResponse
-var CancelStatementResponse_Status = &sCancelStatementResponse_Status
-
-var DescribeStatementRequest = &sDescribeStatementRequest
-var DescribeStatementRequest_Id = &sDescribeStatementRequest_Id
-var DescribeStatementRequest_WaitTimeSeconds = &sDescribeStatementRequest_WaitTimeSeconds
-
-var DescribeStatementResponse = &sDescribeStatementResponse
-var DescribeStatementResponse_Id = &sDescribeStatementResponse_Id
-var DescribeStatementResponse_SecretArn = &sDescribeStatementResponse_SecretArn
-var DescribeStatementResponse_DbUser = &sDescribeStatementResponse_DbUser
-var DescribeStatementResponse_Database = &sDescribeStatementResponse_Database
-var DescribeStatementResponse_ClusterIdentifier = &sDescribeStatementResponse_ClusterIdentifier
-var DescribeStatementResponse_Duration = &sDescribeStatementResponse_Duration
-var DescribeStatementResponse_Error = &sDescribeStatementResponse_Error
-var DescribeStatementResponse_Status = &sDescribeStatementResponse_Status
-var DescribeStatementResponse_CreatedAt = &sDescribeStatementResponse_CreatedAt
-var DescribeStatementResponse_UpdatedAt = &sDescribeStatementResponse_UpdatedAt
-var DescribeStatementResponse_RedshiftPid = &sDescribeStatementResponse_RedshiftPid
-var DescribeStatementResponse_HasResultSet = &sDescribeStatementResponse_HasResultSet
-var DescribeStatementResponse_QueryString = &sDescribeStatementResponse_QueryString
-var DescribeStatementResponse_ResultRows = &sDescribeStatementResponse_ResultRows
-var DescribeStatementResponse_ResultSize = &sDescribeStatementResponse_ResultSize
-var DescribeStatementResponse_RedshiftQueryId = &sDescribeStatementResponse_RedshiftQueryId
-var DescribeStatementResponse_RedshiftQueryUuid = &sDescribeStatementResponse_RedshiftQueryUuid
-var DescribeStatementResponse_QueryParameters = &sDescribeStatementResponse_QueryParameters
-var DescribeStatementResponse_SubStatements = &sDescribeStatementResponse_SubStatements
-var DescribeStatementResponse_WorkgroupName = &sDescribeStatementResponse_WorkgroupName
-var DescribeStatementResponse_ResultFormat = &sDescribeStatementResponse_ResultFormat
-var DescribeStatementResponse_SessionId = &sDescribeStatementResponse_SessionId
-var DescribeStatementResponse_ExecutionMode = &sDescribeStatementResponse_ExecutionMode
-
-var DescribeTableRequest = &sDescribeTableRequest
-var DescribeTableRequest_ClusterIdentifier = &sDescribeTableRequest_ClusterIdentifier
-var DescribeTableRequest_SecretArn = &sDescribeTableRequest_SecretArn
-var DescribeTableRequest_DbUser = &sDescribeTableRequest_DbUser
-var DescribeTableRequest_Database = &sDescribeTableRequest_Database
-var DescribeTableRequest_ConnectedDatabase = &sDescribeTableRequest_ConnectedDatabase
-var DescribeTableRequest_Schema = &sDescribeTableRequest_Schema
-var DescribeTableRequest_Table = &sDescribeTableRequest_Table
-var DescribeTableRequest_NextToken = &sDescribeTableRequest_NextToken
-var DescribeTableRequest_MaxResults = &sDescribeTableRequest_MaxResults
-var DescribeTableRequest_WorkgroupName = &sDescribeTableRequest_WorkgroupName
-
-var DescribeTableResponse = &sDescribeTableResponse
-var DescribeTableResponse_TableName = &sDescribeTableResponse_TableName
-var DescribeTableResponse_ColumnList = &sDescribeTableResponse_ColumnList
-var DescribeTableResponse_NextToken = &sDescribeTableResponse_NextToken
-
-var ExecuteStatementInput = &sExecuteStatementInput
-var ExecuteStatementInput_Sql = &sExecuteStatementInput_Sql
-var ExecuteStatementInput_ClusterIdentifier = &sExecuteStatementInput_ClusterIdentifier
-var ExecuteStatementInput_SecretArn = &sExecuteStatementInput_SecretArn
-var ExecuteStatementInput_DbUser = &sExecuteStatementInput_DbUser
-var ExecuteStatementInput_Database = &sExecuteStatementInput_Database
-var ExecuteStatementInput_WithEvent = &sExecuteStatementInput_WithEvent
-var ExecuteStatementInput_StatementName = &sExecuteStatementInput_StatementName
-var ExecuteStatementInput_Parameters = &sExecuteStatementInput_Parameters
-var ExecuteStatementInput_WorkgroupName = &sExecuteStatementInput_WorkgroupName
-var ExecuteStatementInput_ClientToken = &sExecuteStatementInput_ClientToken
-var ExecuteStatementInput_ResultFormat = &sExecuteStatementInput_ResultFormat
-var ExecuteStatementInput_SessionKeepAliveSeconds = &sExecuteStatementInput_SessionKeepAliveSeconds
-var ExecuteStatementInput_SessionId = &sExecuteStatementInput_SessionId
-var ExecuteStatementInput_WaitTimeSeconds = &sExecuteStatementInput_WaitTimeSeconds
-
-var ExecuteStatementOutput = &sExecuteStatementOutput
-var ExecuteStatementOutput_Id = &sExecuteStatementOutput_Id
-var ExecuteStatementOutput_CreatedAt = &sExecuteStatementOutput_CreatedAt
-var ExecuteStatementOutput_ClusterIdentifier = &sExecuteStatementOutput_ClusterIdentifier
-var ExecuteStatementOutput_DbUser = &sExecuteStatementOutput_DbUser
-var ExecuteStatementOutput_DbGroups = &sExecuteStatementOutput_DbGroups
-var ExecuteStatementOutput_Database = &sExecuteStatementOutput_Database
-var ExecuteStatementOutput_SecretArn = &sExecuteStatementOutput_SecretArn
-var ExecuteStatementOutput_WorkgroupName = &sExecuteStatementOutput_WorkgroupName
-var ExecuteStatementOutput_SessionId = &sExecuteStatementOutput_SessionId
-var ExecuteStatementOutput_Status = &sExecuteStatementOutput_Status
-var ExecuteStatementOutput_RedshiftPid = &sExecuteStatementOutput_RedshiftPid
-var ExecuteStatementOutput_HasResultSet = &sExecuteStatementOutput_HasResultSet
-
-var GetStatementResultRequest = &sGetStatementResultRequest
-var GetStatementResultRequest_Id = &sGetStatementResultRequest_Id
-var GetStatementResultRequest_NextToken = &sGetStatementResultRequest_NextToken
-var GetStatementResultRequest_WaitTimeSeconds = &sGetStatementResultRequest_WaitTimeSeconds
-
-var GetStatementResultResponse = &sGetStatementResultResponse
-var GetStatementResultResponse_Records = &sGetStatementResultResponse_Records
-var GetStatementResultResponse_ColumnMetadata = &sGetStatementResultResponse_ColumnMetadata
-var GetStatementResultResponse_TotalNumRows = &sGetStatementResultResponse_TotalNumRows
-var GetStatementResultResponse_NextToken = &sGetStatementResultResponse_NextToken
-
-var GetStatementResultV2Request = &sGetStatementResultV2Request
-var GetStatementResultV2Request_Id = &sGetStatementResultV2Request_Id
-var GetStatementResultV2Request_NextToken = &sGetStatementResultV2Request_NextToken
-var GetStatementResultV2Request_WaitTimeSeconds = &sGetStatementResultV2Request_WaitTimeSeconds
-
-var GetStatementResultV2Response = &sGetStatementResultV2Response
-var GetStatementResultV2Response_Records = &sGetStatementResultV2Response_Records
-var GetStatementResultV2Response_ColumnMetadata = &sGetStatementResultV2Response_ColumnMetadata
-var GetStatementResultV2Response_TotalNumRows = &sGetStatementResultV2Response_TotalNumRows
-var GetStatementResultV2Response_ResultFormat = &sGetStatementResultV2Response_ResultFormat
-var GetStatementResultV2Response_NextToken = &sGetStatementResultV2Response_NextToken
-
-var ListDatabasesRequest = &sListDatabasesRequest
-var ListDatabasesRequest_ClusterIdentifier = &sListDatabasesRequest_ClusterIdentifier
-var ListDatabasesRequest_Database = &sListDatabasesRequest_Database
-var ListDatabasesRequest_SecretArn = &sListDatabasesRequest_SecretArn
-var ListDatabasesRequest_DbUser = &sListDatabasesRequest_DbUser
-var ListDatabasesRequest_NextToken = &sListDatabasesRequest_NextToken
-var ListDatabasesRequest_MaxResults = &sListDatabasesRequest_MaxResults
-var ListDatabasesRequest_WorkgroupName = &sListDatabasesRequest_WorkgroupName
-
-var ListDatabasesResponse = &sListDatabasesResponse
-var ListDatabasesResponse_Databases = &sListDatabasesResponse_Databases
-var ListDatabasesResponse_NextToken = &sListDatabasesResponse_NextToken
-
-var ListSchemasRequest = &sListSchemasRequest
-var ListSchemasRequest_ClusterIdentifier = &sListSchemasRequest_ClusterIdentifier
-var ListSchemasRequest_SecretArn = &sListSchemasRequest_SecretArn
-var ListSchemasRequest_DbUser = &sListSchemasRequest_DbUser
-var ListSchemasRequest_Database = &sListSchemasRequest_Database
-var ListSchemasRequest_ConnectedDatabase = &sListSchemasRequest_ConnectedDatabase
-var ListSchemasRequest_SchemaPattern = &sListSchemasRequest_SchemaPattern
-var ListSchemasRequest_NextToken = &sListSchemasRequest_NextToken
-var ListSchemasRequest_MaxResults = &sListSchemasRequest_MaxResults
-var ListSchemasRequest_WorkgroupName = &sListSchemasRequest_WorkgroupName
-
-var ListSchemasResponse = &sListSchemasResponse
-var ListSchemasResponse_Schemas = &sListSchemasResponse_Schemas
-var ListSchemasResponse_NextToken = &sListSchemasResponse_NextToken
-
-var ListSessionsRequest = &sListSessionsRequest
-var ListSessionsRequest_NextToken = &sListSessionsRequest_NextToken
-var ListSessionsRequest_MaxResults = &sListSessionsRequest_MaxResults
-var ListSessionsRequest_SessionId = &sListSessionsRequest_SessionId
-var ListSessionsRequest_Status = &sListSessionsRequest_Status
-var ListSessionsRequest_RoleLevel = &sListSessionsRequest_RoleLevel
-var ListSessionsRequest_ClusterIdentifier = &sListSessionsRequest_ClusterIdentifier
-var ListSessionsRequest_WorkgroupName = &sListSessionsRequest_WorkgroupName
-var ListSessionsRequest_Database = &sListSessionsRequest_Database
-
-var ListSessionsResponse = &sListSessionsResponse
-var ListSessionsResponse_Sessions = &sListSessionsResponse_Sessions
-var ListSessionsResponse_NextToken = &sListSessionsResponse_NextToken
-
-var ListStatementsRequest = &sListStatementsRequest
-var ListStatementsRequest_NextToken = &sListStatementsRequest_NextToken
-var ListStatementsRequest_MaxResults = &sListStatementsRequest_MaxResults
-var ListStatementsRequest_StatementName = &sListStatementsRequest_StatementName
-var ListStatementsRequest_Status = &sListStatementsRequest_Status
-var ListStatementsRequest_RoleLevel = &sListStatementsRequest_RoleLevel
-var ListStatementsRequest_Database = &sListStatementsRequest_Database
-var ListStatementsRequest_ClusterIdentifier = &sListStatementsRequest_ClusterIdentifier
-var ListStatementsRequest_WorkgroupName = &sListStatementsRequest_WorkgroupName
-
-var ListStatementsResponse = &sListStatementsResponse
-var ListStatementsResponse_Statements = &sListStatementsResponse_Statements
-var ListStatementsResponse_NextToken = &sListStatementsResponse_NextToken
-
-var ListTablesRequest = &sListTablesRequest
-var ListTablesRequest_ClusterIdentifier = &sListTablesRequest_ClusterIdentifier
-var ListTablesRequest_SecretArn = &sListTablesRequest_SecretArn
-var ListTablesRequest_DbUser = &sListTablesRequest_DbUser
-var ListTablesRequest_Database = &sListTablesRequest_Database
-var ListTablesRequest_ConnectedDatabase = &sListTablesRequest_ConnectedDatabase
-var ListTablesRequest_SchemaPattern = &sListTablesRequest_SchemaPattern
-var ListTablesRequest_TablePattern = &sListTablesRequest_TablePattern
-var ListTablesRequest_NextToken = &sListTablesRequest_NextToken
-var ListTablesRequest_MaxResults = &sListTablesRequest_MaxResults
-var ListTablesRequest_WorkgroupName = &sListTablesRequest_WorkgroupName
-
-var ListTablesResponse = &sListTablesResponse
-var ListTablesResponse_Tables = &sListTablesResponse_Tables
-var ListTablesResponse_NextToken = &sListTablesResponse_NextToken
-
-var RedshiftData = &smithy.ServiceSchema{Schema: &s_RedshiftData, Version: "2019-12-20"}
+var sKBGI = s(&iKBGI, nil, nil, kO, &eKBGI)
+var sLX0v = s(&iLX0v, nil, nil, kO, &eLX0v)
+var sRimV = s(&iRimV, nil, nil, kO, &eRimV)
+var s6g8b = s(&i6g8b, nil, nil, kO, &e6g8b)
+var s7Kkj = s(&i7Kkj, nil, nil, kO, &e7Kkj)
+var slQzu = s(&ilQzu, nil, nil, kO, &elQzu)
+var spBen = s(&ipBen, nil, nil, kO, &epBen)
+var s8BAR = s(&i8BAR, nil, nil, kO, &e8BAR)
+var s2H7g = s(&i2H7g, nil, nil, kO, &e2H7g)
+var sR5oh = s(&iR5oh, nil, nil, kO, &eR5oh)
+var sL8Hw = s(&iL8Hw, nil, nil, kO, &eL8Hw)
+var s5URR = s(&i5URR, nil, nil, kO, &e5URR)
+var sd22P = s(&id22P, nil, nil, kV, &ed22P)
+var szku7 = s(&izku7, &mzku7, &t1, kT, &ezku7)
+var sxgrx = f("Message", &iLdlk, nil, nil, ks, &exgrx)
+var spGx6 = s(&ipGx6, &mpGx6, &t1, kT, &epGx6)
+var saOko = f("Message", &iLdlk, nil, nil, ks, &eaOko)
+var sBWTd = s(&iBWTd, &mBWTd, &t1, kT, &eBWTd)
+var s0Rjk = f("Message", &iLdlk, nil, nil, ks, &e0Rjk)
+var seQOH = s(&ieQOH, &meQOH, &t2, kT, &eeQOH)
+var sra0q = f("Message", &iLdlk, nil, nil, ks, &era0q)
+var s3Fpm = f("StatementId", &iLdlk, nil, nil, ks, &e3Fpm)
+var sI5ZS = s(&iI5ZS, nil, nil, kb, &eI5ZS)
+var sLbVE = s(&iLbVE, nil, nil, kz, &eLbVE)
+var sz1xU = s(&iz1xU, nil, nil, kz, &ez1xU)
+var sfRcE = s(&ifRcE, nil, nil, kx, &efRcE)
+var sX7ud = s(&iX7ud, nil, nil, kl, &eX7ud)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srFa5 = s(&irFa5, nil, nil, ks, &erFa5)
+var sdqvG = s(&idqvG, &mdqvG, nil, kL, &edqvG)
+var s1OC7 = f("member", &iLHyN, &mLHyN, nil, kT, &e1OC7)
+var sLHyN = s(&iLHyN, &mLHyN, nil, kT, &eLHyN)
+var sFzNa = f("isCaseSensitive", &iLbVE, nil, nil, kz, &eFzNa)
+var swtLQ = f("isCurrency", &iLbVE, nil, nil, kz, &ewtLQ)
+var st4bM = f("isSigned", &iLbVE, nil, nil, kz, &et4bM)
+var sPlrQ = f("label", &iLdlk, nil, nil, ks, &ePlrQ)
+var sxQ1G = f("name", &iLdlk, nil, nil, ks, &exQ1G)
+var sSkeQ = f("nullable", &iaffA, nil, nil, ki, &eSkeQ)
+var sErD3 = f("precision", &iaffA, nil, nil, ki, &eErD3)
+var sfRGq = f("scale", &iaffA, nil, nil, ki, &efRGq)
+var sbvDn = f("schemaName", &iLdlk, nil, nil, ks, &ebvDn)
+var sasFi = f("tableName", &iLdlk, nil, nil, ks, &easFi)
+var s6KrT = f("typeName", &iLdlk, nil, nil, ks, &e6KrT)
+var s8PmF = f("length", &iaffA, nil, nil, ki, &e8PmF)
+var sbjhR = f("columnDefault", &iLdlk, nil, nil, ks, &ebjhR)
+var suZJc = s(&iuZJc, &muZJc, nil, kL, &euZJc)
+var sF4HH = f("member", &iLHyN, &mLHyN, nil, kT, &eF4HH)
+var swWpH = s(&iwWpH, &mwWpH, &t2, kT, &ewWpH)
+var sf7EK = f("Message", &iLdlk, nil, nil, ks, &ef7EK)
+var sACHw = s(&iACHw, &mACHw, nil, kL, &eACHw)
+var s4dRx = f("member", &iLdlk, nil, nil, ks, &e4dRx)
+var stt7p = s(&itt7p, &mtt7p, nil, kL, &ett7p)
+var s7fvm = f("member", &iLdlk, nil, nil, ks, &e7fvm)
+var sqOrL = s(&iqOrL, &mqOrL, &t2, kT, &eqOrL)
+var sAAgU = f("Message", &iLdlk, nil, nil, ks, &eAAgU)
+var sPvJQ = f("StatementId", &iLdlk, nil, nil, ks, &ePvJQ)
+var sTUmE = s(&iTUmE, nil, nil, ks, &eTUmE)
+var sJTOD = s(&iJTOD, &mJTOD, nil, kU, &eJTOD)
+var ssr9U = f("isNull", &iz1xU, nil, nil, kz, &esr9U)
+var slV0r = f("booleanValue", &iz1xU, nil, nil, kz, &elV0r)
+var sH5an = f("longValue", &iX7ud, nil, nil, kl, &eH5an)
+var snnMj = f("doubleValue", &ifRcE, nil, nil, kx, &ennMj)
+var sL6Mi = f("stringValue", &iLdlk, nil, nil, ks, &eL6Mi)
+var s3Su8 = f("blobValue", &iI5ZS, nil, nil, kb, &e3Su8)
+var s2bHu = s(&i2bHu, &m2bHu, nil, kL, &e2bHu)
+var sCK4G = f("member", &iJTOD, &mJTOD, nil, kU, &eCK4G)
+var sQIjV = s(&iQIjV, &mQIjV, nil, kL, &eQIjV)
+var sztmw = f("member", &iRrLL, &mRrLL, nil, kU, &eztmw)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t2, kT, &ew1MU)
+var svx6u = f("Message", &iLdlk, nil, nil, ks, &evx6u)
+var suLeN = s(&iuLeN, nil, nil, ki, &euLeN)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var s8Rgu = s(&i8Rgu, nil, nil, ki, &e8Rgu)
+var s7vPC = s(&i7vPC, nil, nil, ks, &e7vPC)
+var sKiVK = s(&iKiVK, nil, nil, ks, &eKiVK)
+var sRrLL = s(&iRrLL, &mRrLL, nil, kU, &eRrLL)
+var ssj1y = f("CSVRecords", &iLdlk, nil, nil, ks, &esj1y)
+var s61Kg = s(&i61Kg, &m61Kg, &t1, kT, &e61Kg)
+var sYzdw = f("Message", &iLdlk, nil, nil, ks, &eYzdw)
+var svunP = s(&ivunP, &mvunP, &t3, kT, &evunP)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var sPVt0 = f("ResourceId", &iLdlk, nil, nil, ks, &ePVt0)
+var soTVv = s(&ioTVv, nil, nil, ks, &eoTVv)
+var svQmH = s(&ivQmH, &mvQmH, nil, kL, &evQmH)
+var s2ZsO = f("member", &iLdlk, nil, nil, ks, &e2ZsO)
+var syanT = s(&iyanT, nil, nil, ks, &eyanT)
+var skVjI = s(&ikVjI, nil, nil, ki, &ekVjI)
+var sKe0W = s(&iKe0W, &mKe0W, nil, kT, &eKe0W)
+var s7kH8 = f("SessionId", &iInXU, nil, nil, ks, &e7kH8)
+var sKetx = f("Status", &iiuxp, nil, nil, ks, &eKetx)
+var sLsJb = f("CreatedAt", &pTimestamp, nil, nil, kt, &eLsJb)
+var sLxnu = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eLxnu)
+var sy8iC = f("Database", &iLdlk, nil, nil, ks, &ey8iC)
+var ssBAj = f("DbUser", &iLdlk, nil, nil, ks, &esBAj)
+var slUvC = f("ClusterIdentifier", &iLdlk, nil, nil, ks, &elUvC)
+var sLarw = f("WorkgroupName", &iYdvI, nil, nil, ks, &eLarw)
+var s5Pcl = f("SessionAliveSeconds", &ikVjI, nil, nil, ki, &e5Pcl)
+var sU5aY = f("SessionTtl", &pTimestamp, nil, nil, kt, &eU5aY)
+var sIeSf = f("CurrentStatementId", &iInXU, nil, nil, ks, &eIeSf)
+var sL4Vb = s(&iL4Vb, &mL4Vb, nil, kL, &eL4Vb)
+var s5vNf = f("member", &iKe0W, &mKe0W, nil, kT, &e5vNf)
+var siuxp = s(&iiuxp, nil, nil, ks, &eiuxp)
+var sW435 = s(&iW435, &mW435, nil, kL, &eW435)
+var sPl5I = f("member", &i0Sj3, nil, nil, ks, &ePl5I)
+var s6BA5 = s(&i6BA5, &m6BA5, nil, kT, &e6BA5)
+var s8rts = f("name", &i7vPC, nil, nil, ks, &e8rts)
+var sHfP5 = f("value", &iKiVK, nil, nil, ks, &eHfP5)
+var sOqEK = s(&iOqEK, &mOqEK, nil, kL, &eOqEK)
+var siHFm = f("member", &i6BA5, &m6BA5, nil, kT, &eiHFm)
+var sDh9G = s(&iDh9G, &mDh9G, nil, kL, &eDh9G)
+var sErJS = f("member", &i2bHu, &m2bHu, nil, kL, &eErJS)
+var sk47n = s(&ik47n, &mk47n, nil, kT, &ek47n)
+var szSCk = f("Id", &iInXU, nil, nil, ks, &ezSCk)
+var stqCe = f("QueryString", &i0Sj3, nil, nil, ks, &etqCe)
+var sGqHP = f("QueryStrings", &ir2hr, &mr2hr, nil, kL, &eGqHP)
+var sTZIy = f("SecretArn", &iyanT, nil, nil, ks, &eTZIy)
+var sSJ7x = f("Status", &iln70, nil, nil, ks, &eSJ7x)
+var slP46 = f("StatementName", &irKEM, nil, nil, ks, &elP46)
+var stno0 = f("CreatedAt", &pTimestamp, nil, nil, kt, &etno0)
+var saWSr = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eaWSr)
+var seqCK = f("QueryParameters", &iOqEK, &mOqEK, nil, kL, &eeqCK)
+var sdYkY = f("IsBatchStatement", &pBoolean, nil, nil, kz, &edYkY)
+var sYTGu = f("ResultFormat", &ioTVv, nil, nil, ks, &eYTGu)
+var slo42 = f("SessionId", &iInXU, nil, nil, ks, &elo42)
+var sG1FA = s(&iG1FA, &mG1FA, nil, kL, &eG1FA)
+var sFSoh = f("member", &ik47n, &mk47n, nil, kT, &eFSoh)
+var srKEM = s(&irKEM, nil, nil, ks, &erKEM)
+var sV8QK = s(&iV8QK, nil, nil, ks, &eV8QK)
+var s0Sj3 = s(&i0Sj3, nil, nil, ks, &e0Sj3)
+var sr2hr = s(&ir2hr, &mr2hr, nil, kL, &er2hr)
+var s2LLR = f("member", &i0Sj3, nil, nil, ks, &e2LLR)
+var sln70 = s(&iln70, nil, nil, ks, &eln70)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sHSLZ = s(&iHSLZ, &mHSLZ, nil, kT, &eHSLZ)
+var sDJjl = f("Id", &iInXU, nil, nil, ks, &eDJjl)
+var sK3Cy = f("Duration", &ihAv0, nil, nil, kl, &eK3Cy)
+var szkQd = f("Error", &iLdlk, nil, nil, ks, &ezkQd)
+var sarCj = f("Status", &iV8QK, nil, nil, ks, &earCj)
+var sbd9i = f("CreatedAt", &pTimestamp, nil, nil, kt, &ebd9i)
+var sHv48 = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eHv48)
+var sEg8n = f("QueryString", &i0Sj3, nil, nil, ks, &eEg8n)
+var sTIhc = f("ResultRows", &ihAv0, nil, nil, kl, &eTIhc)
+var sgTB7 = f("ResultSize", &ihAv0, nil, nil, kl, &egTB7)
+var svBUK = f("RedshiftQueryId", &ihAv0, nil, nil, kl, &evBUK)
+var sCD6d = f("RedshiftQueryUuid", &iLdlk, nil, nil, ks, &eCD6d)
+var s2CyG = f("HasResultSet", &pBoolean, nil, nil, kz, &e2CyG)
+var suLMd = s(&iuLMd, &muLMd, nil, kL, &euLMd)
+var sjD99 = f("member", &iHSLZ, &mHSLZ, nil, kT, &ejD99)
+var sNDmg = s(&iNDmg, &mNDmg, nil, kL, &eNDmg)
+var sqDDS = f("member", &iNC08, &mNC08, nil, kT, &eqDDS)
+var sNC08 = s(&iNC08, &mNC08, nil, kT, &eNC08)
+var sTXD8 = f("name", &iLdlk, nil, nil, ks, &eTXD8)
+var sYx59 = f("type", &iLdlk, nil, nil, ks, &eYx59)
+var sU0hV = f("schema", &iLdlk, nil, nil, ks, &eU0hV)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var sOfYK = s(&iOfYK, &mOfYK, &t1, kT, &eOfYK)
+var sd9Ix = f("Message", &iLdlk, nil, nil, ks, &ed9Ix)
+var sfxZM = s(&ifxZM, nil, nil, ki, &efxZM)
+var sYdvI = s(&iYdvI, nil, nil, ks, &eYdvI)
+var sWp6G = s(&iWp6G, &mWp6G, nil, kT, &eWp6G)
+var sejIf = f("Sqls", &iW435, &mW435, nil, kL, &eejIf)
+var smzC2 = f("ClusterIdentifier", &irFa5, nil, nil, ks, &emzC2)
+var s20qL = f("SecretArn", &iyanT, nil, nil, ks, &e20qL)
+var sIfKY = f("DbUser", &iLdlk, nil, nil, ks, &eIfKY)
+var sJSys = f("Database", &iLdlk, nil, nil, ks, &eJSys)
+var siKdd = f("WithEvent", &pBoolean, nil, nil, kz, &eiKdd)
+var sZnmr = f("StatementName", &irKEM, nil, nil, ks, &eZnmr)
+var sXKox = f("Parameters", &iOqEK, &mOqEK, nil, kL, &eXKox)
+var sFbyp = f("WorkgroupName", &iYdvI, nil, nil, ks, &eFbyp)
+var s5WMH = f("ClientToken", &iMQq9, nil, nil, ks, &e5WMH)
+var sNytP = f("ResultFormat", &ioTVv, nil, nil, ks, &eNytP)
+var sEXP6 = f("SessionKeepAliveSeconds", &ikVjI, nil, nil, ki, &eEXP6)
+var sswGg = f("SessionId", &iInXU, nil, nil, ks, &eswGg)
+var soacz = f("ExecutionMode", &iTUmE, nil, nil, ks, &eoacz)
+var sPnpp = f("WaitTimeSeconds", &ifxZM, nil, nil, ki, &ePnpp)
+var s5yYC = s(&i5yYC, &m5yYC, nil, kT, &e5yYC)
+var soNm0 = f("Id", &iInXU, nil, nil, ks, &eoNm0)
+var shzfx = f("CreatedAt", &pTimestamp, nil, nil, kt, &ehzfx)
+var sqcHP = f("ClusterIdentifier", &irFa5, nil, nil, ks, &eqcHP)
+var smp2q = f("DbUser", &iLdlk, nil, nil, ks, &emp2q)
+var s3Cxm = f("DbGroups", &itt7p, &mtt7p, nil, kL, &e3Cxm)
+var sZhYJ = f("Database", &iLdlk, nil, nil, ks, &eZhYJ)
+var sa5TH = f("SecretArn", &iyanT, nil, nil, ks, &ea5TH)
+var s6bj0 = f("WorkgroupName", &iYdvI, nil, nil, ks, &e6bj0)
+var sAMlj = f("SessionId", &iInXU, nil, nil, ks, &eAMlj)
+var s9yBi = f("Status", &iV8QK, nil, nil, ks, &e9yBi)
+var sFL2N = f("RedshiftPid", &iX7ud, nil, nil, kl, &eFL2N)
+var sOqNn = f("HasResultSet", &iz1xU, nil, nil, kz, &eOqNn)
+var s8APi = s(&i8APi, &m8APi, nil, kT, &e8APi)
+var s9dIK = f("Id", &iInXU, nil, nil, ks, &e9dIK)
+var se4hn = s(&ie4hn, &me4hn, nil, kT, &ee4hn)
+var sAl7l = f("Status", &pBoolean, nil, nil, kz, &eAl7l)
+var spoyn = s(&ipoyn, &mpoyn, nil, kT, &epoyn)
+var shyLn = f("Id", &iInXU, nil, nil, ks, &ehyLn)
+var spVNr = f("WaitTimeSeconds", &ifxZM, nil, nil, ki, &epVNr)
+var skLvy = s(&ikLvy, &mkLvy, nil, kT, &ekLvy)
+var sBkoy = f("Id", &iInXU, nil, nil, ks, &eBkoy)
+var s6NLj = f("SecretArn", &iyanT, nil, nil, ks, &e6NLj)
+var sOOcJ = f("DbUser", &iLdlk, nil, nil, ks, &eOOcJ)
+var svcFZ = f("Database", &iLdlk, nil, nil, ks, &evcFZ)
+var s7Vvn = f("ClusterIdentifier", &iLdlk, nil, nil, ks, &e7Vvn)
+var sjKfh = f("Duration", &ihAv0, nil, nil, kl, &ejKfh)
+var sT0Do = f("Error", &iLdlk, nil, nil, ks, &eT0Do)
+var scPRc = f("Status", &iln70, nil, nil, ks, &ecPRc)
+var sI5AJ = f("CreatedAt", &pTimestamp, nil, nil, kt, &eI5AJ)
+var sK7rP = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eK7rP)
+var s9XWG = f("RedshiftPid", &ihAv0, nil, nil, kl, &e9XWG)
+var smRE5 = f("HasResultSet", &pBoolean, nil, nil, kz, &emRE5)
+var st5YB = f("QueryString", &i0Sj3, nil, nil, ks, &et5YB)
+var sILmJ = f("ResultRows", &ihAv0, nil, nil, kl, &eILmJ)
+var sYJcL = f("ResultSize", &ihAv0, nil, nil, kl, &eYJcL)
+var sAEZd = f("RedshiftQueryId", &ihAv0, nil, nil, kl, &eAEZd)
+var sYJGy = f("RedshiftQueryUuid", &iLdlk, nil, nil, ks, &eYJGy)
+var swm6y = f("QueryParameters", &iOqEK, &mOqEK, nil, kL, &ewm6y)
+var sUgkr = f("SubStatements", &iuLMd, &muLMd, nil, kL, &eUgkr)
+var sR24G = f("WorkgroupName", &iYdvI, nil, nil, ks, &eR24G)
+var seZPz = f("ResultFormat", &ioTVv, nil, nil, ks, &eeZPz)
+var sElz2 = f("SessionId", &iLdlk, nil, nil, ks, &eElz2)
+var sTlhT = f("ExecutionMode", &iTUmE, nil, nil, ks, &eTlhT)
+var sL6fP = s(&iL6fP, &mL6fP, nil, kT, &eL6fP)
+var s8UGe = f("ClusterIdentifier", &irFa5, nil, nil, ks, &e8UGe)
+var sMGxa = f("SecretArn", &iyanT, nil, nil, ks, &eMGxa)
+var s3AcU = f("DbUser", &iLdlk, nil, nil, ks, &e3AcU)
+var s2P6K = f("Database", &iLdlk, nil, nil, ks, &e2P6K)
+var stnhL = f("ConnectedDatabase", &iLdlk, nil, nil, ks, &etnhL)
+var sUGjX = f("Schema", &iLdlk, nil, nil, ks, &eUGjX)
+var sMaQx = f("Table", &iLdlk, nil, nil, ks, &eMaQx)
+var sfDbq = f("NextToken", &iLdlk, nil, nil, ks, &efDbq)
+var sOq1Z = f("MaxResults", &i8Rgu, nil, nil, ki, &eOq1Z)
+var sNlbn = f("WorkgroupName", &iYdvI, nil, nil, ks, &eNlbn)
+var sFTRp = s(&iFTRp, &mFTRp, nil, kT, &eFTRp)
+var sQ8wu = f("TableName", &iLdlk, nil, nil, ks, &eQ8wu)
+var s4Pbl = f("ColumnList", &idqvG, &mdqvG, nil, kL, &e4Pbl)
+var scJ9B = f("NextToken", &iLdlk, nil, nil, ks, &ecJ9B)
+var s1Ban = s(&i1Ban, &m1Ban, nil, kT, &e1Ban)
+var sa6NM = f("Sql", &i0Sj3, nil, nil, ks, &ea6NM)
+var sDk1y = f("ClusterIdentifier", &irFa5, nil, nil, ks, &eDk1y)
+var sc60m = f("SecretArn", &iyanT, nil, nil, ks, &ec60m)
+var sgWVR = f("DbUser", &iLdlk, nil, nil, ks, &egWVR)
+var sqDV5 = f("Database", &iLdlk, nil, nil, ks, &eqDV5)
+var sIVPA = f("WithEvent", &pBoolean, nil, nil, kz, &eIVPA)
+var s0cBg = f("StatementName", &irKEM, nil, nil, ks, &e0cBg)
+var sbTCm = f("Parameters", &iOqEK, &mOqEK, nil, kL, &ebTCm)
+var ssjo6 = f("WorkgroupName", &iYdvI, nil, nil, ks, &esjo6)
+var sET1C = f("ClientToken", &iMQq9, nil, nil, ks, &eET1C)
+var sR2dT = f("ResultFormat", &ioTVv, nil, nil, ks, &eR2dT)
+var sl80c = f("SessionKeepAliveSeconds", &ikVjI, nil, nil, ki, &el80c)
+var sx26d = f("SessionId", &iInXU, nil, nil, ks, &ex26d)
+var s0tz5 = f("WaitTimeSeconds", &ifxZM, nil, nil, ki, &e0tz5)
+var sCkiF = s(&iCkiF, &mCkiF, nil, kT, &eCkiF)
+var sgI9K = f("Id", &iInXU, nil, nil, ks, &egI9K)
+var stm0W = f("CreatedAt", &pTimestamp, nil, nil, kt, &etm0W)
+var s1SI3 = f("ClusterIdentifier", &irFa5, nil, nil, ks, &e1SI3)
+var soUsP = f("DbUser", &iLdlk, nil, nil, ks, &eoUsP)
+var sSDf9 = f("DbGroups", &itt7p, &mtt7p, nil, kL, &eSDf9)
+var syrwp = f("Database", &iLdlk, nil, nil, ks, &eyrwp)
+var sAV8E = f("SecretArn", &iyanT, nil, nil, ks, &eAV8E)
+var s1FVM = f("WorkgroupName", &iYdvI, nil, nil, ks, &e1FVM)
+var s38ac = f("SessionId", &iInXU, nil, nil, ks, &e38ac)
+var sEHdq = f("Status", &iV8QK, nil, nil, ks, &eEHdq)
+var sqSQ4 = f("RedshiftPid", &iX7ud, nil, nil, kl, &eqSQ4)
+var sI2sG = f("HasResultSet", &iz1xU, nil, nil, kz, &eI2sG)
+var s9M4e = s(&i9M4e, &m9M4e, nil, kT, &e9M4e)
+var suxCC = f("Id", &iInXU, nil, nil, ks, &euxCC)
+var syUny = f("NextToken", &iLdlk, nil, nil, ks, &eyUny)
+var sEq9p = f("WaitTimeSeconds", &ifxZM, nil, nil, ki, &eEq9p)
+var sjElc = s(&ijElc, &mjElc, nil, kT, &ejElc)
+var sWJmV = f("Records", &iDh9G, &mDh9G, nil, kL, &eWJmV)
+var s6xYl = f("ColumnMetadata", &iuZJc, &muZJc, nil, kL, &e6xYl)
+var s49ev = f("TotalNumRows", &ihAv0, nil, nil, kl, &e49ev)
+var siCRP = f("NextToken", &iLdlk, nil, nil, ks, &eiCRP)
+var skcLf = s(&ikcLf, &mkcLf, nil, kT, &ekcLf)
+var sTJiP = f("Id", &iInXU, nil, nil, ks, &eTJiP)
+var sBY15 = f("NextToken", &iLdlk, nil, nil, ks, &eBY15)
+var sjAe2 = f("WaitTimeSeconds", &ifxZM, nil, nil, ki, &ejAe2)
+var s3Otz = s(&i3Otz, &m3Otz, nil, kT, &e3Otz)
+var sUacd = f("Records", &iQIjV, &mQIjV, nil, kL, &eUacd)
+var s8bFA = f("ColumnMetadata", &iuZJc, &muZJc, nil, kL, &e8bFA)
+var sDmgy = f("TotalNumRows", &ihAv0, nil, nil, kl, &eDmgy)
+var sUjzm = f("ResultFormat", &ioTVv, nil, nil, ks, &eUjzm)
+var sk5dA = f("NextToken", &iLdlk, nil, nil, ks, &ek5dA)
+var sn6aU = s(&in6aU, &mn6aU, nil, kT, &en6aU)
+var sCoZo = f("ClusterIdentifier", &irFa5, nil, nil, ks, &eCoZo)
+var slBEL = f("Database", &iLdlk, nil, nil, ks, &elBEL)
+var sky80 = f("SecretArn", &iyanT, nil, nil, ks, &eky80)
+var sVk4L = f("DbUser", &iLdlk, nil, nil, ks, &eVk4L)
+var sYWpU = f("NextToken", &iLdlk, nil, nil, ks, &eYWpU)
+var sO5SV = f("MaxResults", &i8Rgu, nil, nil, ki, &eO5SV)
+var slDAi = f("WorkgroupName", &iYdvI, nil, nil, ks, &elDAi)
+var skMv9 = s(&ikMv9, &mkMv9, nil, kT, &ekMv9)
+var s4o62 = f("Databases", &iACHw, &mACHw, nil, kL, &e4o62)
+var sUvKc = f("NextToken", &iLdlk, nil, nil, ks, &eUvKc)
+var sCnU6 = s(&iCnU6, &mCnU6, nil, kT, &eCnU6)
+var sHr2R = f("ClusterIdentifier", &irFa5, nil, nil, ks, &eHr2R)
+var sTplq = f("SecretArn", &iyanT, nil, nil, ks, &eTplq)
+var s9wPE = f("DbUser", &iLdlk, nil, nil, ks, &e9wPE)
+var s88WO = f("Database", &iLdlk, nil, nil, ks, &e88WO)
+var sm31M = f("ConnectedDatabase", &iLdlk, nil, nil, ks, &em31M)
+var s51LE = f("SchemaPattern", &iLdlk, nil, nil, ks, &e51LE)
+var s56Ou = f("NextToken", &iLdlk, nil, nil, ks, &e56Ou)
+var sJkGk = f("MaxResults", &i8Rgu, nil, nil, ki, &eJkGk)
+var syzth = f("WorkgroupName", &iYdvI, nil, nil, ks, &eyzth)
+var sldS4 = s(&ildS4, &mldS4, nil, kT, &eldS4)
+var sBL1z = f("Schemas", &ivQmH, &mvQmH, nil, kL, &eBL1z)
+var sKWuz = f("NextToken", &iLdlk, nil, nil, ks, &eKWuz)
+var sKRoi = s(&iKRoi, &mKRoi, nil, kT, &eKRoi)
+var s2Rch = f("NextToken", &iLdlk, nil, nil, ks, &e2Rch)
+var swhvw = f("MaxResults", &iuLeN, nil, nil, ki, &ewhvw)
+var s8AFC = f("SessionId", &iInXU, nil, nil, ks, &e8AFC)
+var ssUO8 = f("Status", &iiuxp, nil, nil, ks, &esUO8)
+var sqYcr = f("RoleLevel", &pBoolean, nil, nil, kz, &eqYcr)
+var sPwF7 = f("ClusterIdentifier", &irFa5, nil, nil, ks, &ePwF7)
+var sWtlV = f("WorkgroupName", &iYdvI, nil, nil, ks, &eWtlV)
+var sD5Nb = f("Database", &iLdlk, nil, nil, ks, &eD5Nb)
+var sB541 = s(&iB541, &mB541, nil, kT, &eB541)
+var sZpbW = f("Sessions", &iL4Vb, &mL4Vb, nil, kL, &eZpbW)
+var sXU8c = f("NextToken", &iLdlk, nil, nil, ks, &eXU8c)
+var scPTh = s(&icPTh, &mcPTh, nil, kT, &ecPTh)
+var sqWb3 = f("NextToken", &iLdlk, nil, nil, ks, &eqWb3)
+var sAnsC = f("MaxResults", &iuLeN, nil, nil, ki, &eAnsC)
+var sV5xF = f("StatementName", &irKEM, nil, nil, ks, &eV5xF)
+var syDs4 = f("Status", &iln70, nil, nil, ks, &eyDs4)
+var sfvdG = f("RoleLevel", &pBoolean, nil, nil, kz, &efvdG)
+var swfb7 = f("Database", &iLdlk, nil, nil, ks, &ewfb7)
+var sBnDg = f("ClusterIdentifier", &irFa5, nil, nil, ks, &eBnDg)
+var sYjOo = f("WorkgroupName", &iYdvI, nil, nil, ks, &eYjOo)
+var suEzG = s(&iuEzG, &muEzG, nil, kT, &euEzG)
+var sgzAB = f("Statements", &iG1FA, &mG1FA, nil, kL, &egzAB)
+var sXLYT = f("NextToken", &iLdlk, nil, nil, ks, &eXLYT)
+var sWriL = s(&iWriL, &mWriL, nil, kT, &eWriL)
+var sCnw7 = f("ClusterIdentifier", &irFa5, nil, nil, ks, &eCnw7)
+var s1MHU = f("SecretArn", &iyanT, nil, nil, ks, &e1MHU)
+var s9aiV = f("DbUser", &iLdlk, nil, nil, ks, &e9aiV)
+var sPyLa = f("Database", &iLdlk, nil, nil, ks, &ePyLa)
+var s7cNe = f("ConnectedDatabase", &iLdlk, nil, nil, ks, &e7cNe)
+var sugWn = f("SchemaPattern", &iLdlk, nil, nil, ks, &eugWn)
+var sJ4KV = f("TablePattern", &iLdlk, nil, nil, ks, &eJ4KV)
+var stIRK = f("NextToken", &iLdlk, nil, nil, ks, &etIRK)
+var sibB0 = f("MaxResults", &i8Rgu, nil, nil, ki, &eibB0)
+var seDWy = f("WorkgroupName", &iYdvI, nil, nil, ks, &eeDWy)
+var snhC4 = s(&inhC4, &mnhC4, nil, kT, &enhC4)
+var srxEv = f("Tables", &iNDmg, &mNDmg, nil, kL, &erxEv)
+var sgKJB = f("NextToken", &iLdlk, nil, nil, ks, &egKJB)
+
+var BatchExecuteStatement = &sKBGI
+
+var CancelStatement = &sLX0v
+
+var DescribeStatement = &sRimV
+
+var DescribeTable = &s6g8b
+
+var ExecuteStatement = &s7Kkj
+
+var GetStatementResult = &slQzu
+
+var GetStatementResultV2 = &spBen
+
+var ListDatabases = &s8BAR
+
+var ListSchemas = &s2H7g
+
+var ListSessions = &sR5oh
+
+var ListStatements = &sL8Hw
+
+var ListTables = &s5URR
+
+var _RedshiftData = &sd22P
+
+var ActiveSessionsExceededException = &szku7
+var ActiveSessionsExceededException_Message = &sxgrx
+
+var ActiveStatementsExceededException = &spGx6
+var ActiveStatementsExceededException_Message = &saOko
+
+var ActiveWaitingRequestsExceededException = &sBWTd
+var ActiveWaitingRequestsExceededException_Message = &s0Rjk
+
+var BatchExecuteStatementException = &seQOH
+var BatchExecuteStatementException_Message = &sra0q
+var BatchExecuteStatementException_StatementId = &s3Fpm
+
+var _Blob = &sI5ZS
+
+var _bool = &sLbVE
+
+var _BoxedBoolean = &sz1xU
+
+var _BoxedDouble = &sfRcE
+
+var _BoxedLong = &sX7ud
+
+var _ClientToken = &sMQq9
+
+var _ClusterIdentifierString = &srFa5
+
+var _ColumnList = &sdqvG
+var _ColumnList_member = &s1OC7
+
+var ColumnMetadata = &sLHyN
+var ColumnMetadata_isCaseSensitive = &sFzNa
+var ColumnMetadata_isCurrency = &swtLQ
+var ColumnMetadata_isSigned = &st4bM
+var ColumnMetadata_label = &sPlrQ
+var ColumnMetadata_name = &sxQ1G
+var ColumnMetadata_nullable = &sSkeQ
+var ColumnMetadata_precision = &sErD3
+var ColumnMetadata_scale = &sfRGq
+var ColumnMetadata_schemaName = &sbvDn
+var ColumnMetadata_tableName = &sasFi
+var ColumnMetadata_typeName = &s6KrT
+var ColumnMetadata_length = &s8PmF
+var ColumnMetadata_columnDefault = &sbjhR
+
+var _ColumnMetadataList = &suZJc
+var _ColumnMetadataList_member = &sF4HH
+
+var DatabaseConnectionException = &swWpH
+var DatabaseConnectionException_Message = &sf7EK
+
+var _DatabaseList = &sACHw
+var _DatabaseList_member = &s4dRx
+
+var _DbGroupList = &stt7p
+var _DbGroupList_member = &s7fvm
+
+var ExecuteStatementException = &sqOrL
+var ExecuteStatementException_Message = &sAAgU
+var ExecuteStatementException_StatementId = &sPvJQ
+
+var _ExecutionMode = &sTUmE
+
+var Field = &sJTOD
+var Field_isNull = &ssr9U
+var Field_booleanValue = &slV0r
+var Field_longValue = &sH5an
+var Field_doubleValue = &snnMj
+var Field_stringValue = &sL6Mi
+var Field_blobValue = &s3Su8
+
+var _FieldList = &s2bHu
+var _FieldList_member = &sCK4G
+
+var _FormattedSqlRecords = &sQIjV
+var _FormattedSqlRecords_member = &sztmw
+
+var _Integer = &saffA
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _ListStatementsLimit = &suLeN
+
+var _Long = &shAv0
+
+var _PageSize = &s8Rgu
+
+var _ParameterName = &s7vPC
+
+var _ParameterValue = &sKiVK
+
+var QueryRecords = &sRrLL
+var QueryRecords_CSVRecords = &ssj1y
+
+var QueryTimeoutException = &s61Kg
+var QueryTimeoutException_Message = &sYzdw
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceId = &sPVt0
+
+var _ResultFormatString = &soTVv
+
+var _SchemaList = &svQmH
+var _SchemaList_member = &s2ZsO
+
+var _SecretArn = &syanT
+
+var _SessionAliveSeconds = &skVjI
+
+var SessionData = &sKe0W
+var SessionData_SessionId = &s7kH8
+var SessionData_Status = &sKetx
+var SessionData_CreatedAt = &sLsJb
+var SessionData_UpdatedAt = &sLxnu
+var SessionData_Database = &sy8iC
+var SessionData_DbUser = &ssBAj
+var SessionData_ClusterIdentifier = &slUvC
+var SessionData_WorkgroupName = &sLarw
+var SessionData_SessionAliveSeconds = &s5Pcl
+var SessionData_SessionTtl = &sU5aY
+var SessionData_CurrentStatementId = &sIeSf
+
+var _SessionList = &sL4Vb
+var _SessionList_member = &s5vNf
+
+var _SessionStatusString = &siuxp
+
+var _SqlList = &sW435
+var _SqlList_member = &sPl5I
+
+var SqlParameter = &s6BA5
+var SqlParameter_name = &s8rts
+var SqlParameter_value = &sHfP5
+
+var _SqlParametersList = &sOqEK
+var _SqlParametersList_member = &siHFm
+
+var _SqlRecords = &sDh9G
+var _SqlRecords_member = &sErJS
+
+var StatementData = &sk47n
+var StatementData_Id = &szSCk
+var StatementData_QueryString = &stqCe
+var StatementData_QueryStrings = &sGqHP
+var StatementData_SecretArn = &sTZIy
+var StatementData_Status = &sSJ7x
+var StatementData_StatementName = &slP46
+var StatementData_CreatedAt = &stno0
+var StatementData_UpdatedAt = &saWSr
+var StatementData_QueryParameters = &seqCK
+var StatementData_IsBatchStatement = &sdYkY
+var StatementData_ResultFormat = &sYTGu
+var StatementData_SessionId = &slo42
+
+var _StatementList = &sG1FA
+var _StatementList_member = &sFSoh
+
+var _StatementNameString = &srKEM
+
+var _StatementStatusString = &sV8QK
+
+var _StatementString = &s0Sj3
+
+var _StatementStringList = &sr2hr
+var _StatementStringList_member = &s2LLR
+
+var _StatusString = &sln70
+
+var _String = &sLdlk
+
+var SubStatementData = &sHSLZ
+var SubStatementData_Id = &sDJjl
+var SubStatementData_Duration = &sK3Cy
+var SubStatementData_Error = &szkQd
+var SubStatementData_Status = &sarCj
+var SubStatementData_CreatedAt = &sbd9i
+var SubStatementData_UpdatedAt = &sHv48
+var SubStatementData_QueryString = &sEg8n
+var SubStatementData_ResultRows = &sTIhc
+var SubStatementData_ResultSize = &sgTB7
+var SubStatementData_RedshiftQueryId = &svBUK
+var SubStatementData_RedshiftQueryUuid = &sCD6d
+var SubStatementData_HasResultSet = &s2CyG
+
+var _SubStatementList = &suLMd
+var _SubStatementList_member = &sjD99
+
+var _TableList = &sNDmg
+var _TableList_member = &sqDDS
+
+var TableMember = &sNC08
+var TableMember_name = &sTXD8
+var TableMember_type = &sYx59
+var TableMember_schema = &sU0hV
+
+var _UUID = &sInXU
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var _WaitTimeSeconds = &sfxZM
+
+var _WorkgroupNameString = &sYdvI
+
+var BatchExecuteStatementInput = &sWp6G
+var BatchExecuteStatementInput_Sqls = &sejIf
+var BatchExecuteStatementInput_ClusterIdentifier = &smzC2
+var BatchExecuteStatementInput_SecretArn = &s20qL
+var BatchExecuteStatementInput_DbUser = &sIfKY
+var BatchExecuteStatementInput_Database = &sJSys
+var BatchExecuteStatementInput_WithEvent = &siKdd
+var BatchExecuteStatementInput_StatementName = &sZnmr
+var BatchExecuteStatementInput_Parameters = &sXKox
+var BatchExecuteStatementInput_WorkgroupName = &sFbyp
+var BatchExecuteStatementInput_ClientToken = &s5WMH
+var BatchExecuteStatementInput_ResultFormat = &sNytP
+var BatchExecuteStatementInput_SessionKeepAliveSeconds = &sEXP6
+var BatchExecuteStatementInput_SessionId = &sswGg
+var BatchExecuteStatementInput_ExecutionMode = &soacz
+var BatchExecuteStatementInput_WaitTimeSeconds = &sPnpp
+
+var BatchExecuteStatementOutput = &s5yYC
+var BatchExecuteStatementOutput_Id = &soNm0
+var BatchExecuteStatementOutput_CreatedAt = &shzfx
+var BatchExecuteStatementOutput_ClusterIdentifier = &sqcHP
+var BatchExecuteStatementOutput_DbUser = &smp2q
+var BatchExecuteStatementOutput_DbGroups = &s3Cxm
+var BatchExecuteStatementOutput_Database = &sZhYJ
+var BatchExecuteStatementOutput_SecretArn = &sa5TH
+var BatchExecuteStatementOutput_WorkgroupName = &s6bj0
+var BatchExecuteStatementOutput_SessionId = &sAMlj
+var BatchExecuteStatementOutput_Status = &s9yBi
+var BatchExecuteStatementOutput_RedshiftPid = &sFL2N
+var BatchExecuteStatementOutput_HasResultSet = &sOqNn
+
+var CancelStatementRequest = &s8APi
+var CancelStatementRequest_Id = &s9dIK
+
+var CancelStatementResponse = &se4hn
+var CancelStatementResponse_Status = &sAl7l
+
+var DescribeStatementRequest = &spoyn
+var DescribeStatementRequest_Id = &shyLn
+var DescribeStatementRequest_WaitTimeSeconds = &spVNr
+
+var DescribeStatementResponse = &skLvy
+var DescribeStatementResponse_Id = &sBkoy
+var DescribeStatementResponse_SecretArn = &s6NLj
+var DescribeStatementResponse_DbUser = &sOOcJ
+var DescribeStatementResponse_Database = &svcFZ
+var DescribeStatementResponse_ClusterIdentifier = &s7Vvn
+var DescribeStatementResponse_Duration = &sjKfh
+var DescribeStatementResponse_Error = &sT0Do
+var DescribeStatementResponse_Status = &scPRc
+var DescribeStatementResponse_CreatedAt = &sI5AJ
+var DescribeStatementResponse_UpdatedAt = &sK7rP
+var DescribeStatementResponse_RedshiftPid = &s9XWG
+var DescribeStatementResponse_HasResultSet = &smRE5
+var DescribeStatementResponse_QueryString = &st5YB
+var DescribeStatementResponse_ResultRows = &sILmJ
+var DescribeStatementResponse_ResultSize = &sYJcL
+var DescribeStatementResponse_RedshiftQueryId = &sAEZd
+var DescribeStatementResponse_RedshiftQueryUuid = &sYJGy
+var DescribeStatementResponse_QueryParameters = &swm6y
+var DescribeStatementResponse_SubStatements = &sUgkr
+var DescribeStatementResponse_WorkgroupName = &sR24G
+var DescribeStatementResponse_ResultFormat = &seZPz
+var DescribeStatementResponse_SessionId = &sElz2
+var DescribeStatementResponse_ExecutionMode = &sTlhT
+
+var DescribeTableRequest = &sL6fP
+var DescribeTableRequest_ClusterIdentifier = &s8UGe
+var DescribeTableRequest_SecretArn = &sMGxa
+var DescribeTableRequest_DbUser = &s3AcU
+var DescribeTableRequest_Database = &s2P6K
+var DescribeTableRequest_ConnectedDatabase = &stnhL
+var DescribeTableRequest_Schema = &sUGjX
+var DescribeTableRequest_Table = &sMaQx
+var DescribeTableRequest_NextToken = &sfDbq
+var DescribeTableRequest_MaxResults = &sOq1Z
+var DescribeTableRequest_WorkgroupName = &sNlbn
+
+var DescribeTableResponse = &sFTRp
+var DescribeTableResponse_TableName = &sQ8wu
+var DescribeTableResponse_ColumnList = &s4Pbl
+var DescribeTableResponse_NextToken = &scJ9B
+
+var ExecuteStatementInput = &s1Ban
+var ExecuteStatementInput_Sql = &sa6NM
+var ExecuteStatementInput_ClusterIdentifier = &sDk1y
+var ExecuteStatementInput_SecretArn = &sc60m
+var ExecuteStatementInput_DbUser = &sgWVR
+var ExecuteStatementInput_Database = &sqDV5
+var ExecuteStatementInput_WithEvent = &sIVPA
+var ExecuteStatementInput_StatementName = &s0cBg
+var ExecuteStatementInput_Parameters = &sbTCm
+var ExecuteStatementInput_WorkgroupName = &ssjo6
+var ExecuteStatementInput_ClientToken = &sET1C
+var ExecuteStatementInput_ResultFormat = &sR2dT
+var ExecuteStatementInput_SessionKeepAliveSeconds = &sl80c
+var ExecuteStatementInput_SessionId = &sx26d
+var ExecuteStatementInput_WaitTimeSeconds = &s0tz5
+
+var ExecuteStatementOutput = &sCkiF
+var ExecuteStatementOutput_Id = &sgI9K
+var ExecuteStatementOutput_CreatedAt = &stm0W
+var ExecuteStatementOutput_ClusterIdentifier = &s1SI3
+var ExecuteStatementOutput_DbUser = &soUsP
+var ExecuteStatementOutput_DbGroups = &sSDf9
+var ExecuteStatementOutput_Database = &syrwp
+var ExecuteStatementOutput_SecretArn = &sAV8E
+var ExecuteStatementOutput_WorkgroupName = &s1FVM
+var ExecuteStatementOutput_SessionId = &s38ac
+var ExecuteStatementOutput_Status = &sEHdq
+var ExecuteStatementOutput_RedshiftPid = &sqSQ4
+var ExecuteStatementOutput_HasResultSet = &sI2sG
+
+var GetStatementResultRequest = &s9M4e
+var GetStatementResultRequest_Id = &suxCC
+var GetStatementResultRequest_NextToken = &syUny
+var GetStatementResultRequest_WaitTimeSeconds = &sEq9p
+
+var GetStatementResultResponse = &sjElc
+var GetStatementResultResponse_Records = &sWJmV
+var GetStatementResultResponse_ColumnMetadata = &s6xYl
+var GetStatementResultResponse_TotalNumRows = &s49ev
+var GetStatementResultResponse_NextToken = &siCRP
+
+var GetStatementResultV2Request = &skcLf
+var GetStatementResultV2Request_Id = &sTJiP
+var GetStatementResultV2Request_NextToken = &sBY15
+var GetStatementResultV2Request_WaitTimeSeconds = &sjAe2
+
+var GetStatementResultV2Response = &s3Otz
+var GetStatementResultV2Response_Records = &sUacd
+var GetStatementResultV2Response_ColumnMetadata = &s8bFA
+var GetStatementResultV2Response_TotalNumRows = &sDmgy
+var GetStatementResultV2Response_ResultFormat = &sUjzm
+var GetStatementResultV2Response_NextToken = &sk5dA
+
+var ListDatabasesRequest = &sn6aU
+var ListDatabasesRequest_ClusterIdentifier = &sCoZo
+var ListDatabasesRequest_Database = &slBEL
+var ListDatabasesRequest_SecretArn = &sky80
+var ListDatabasesRequest_DbUser = &sVk4L
+var ListDatabasesRequest_NextToken = &sYWpU
+var ListDatabasesRequest_MaxResults = &sO5SV
+var ListDatabasesRequest_WorkgroupName = &slDAi
+
+var ListDatabasesResponse = &skMv9
+var ListDatabasesResponse_Databases = &s4o62
+var ListDatabasesResponse_NextToken = &sUvKc
+
+var ListSchemasRequest = &sCnU6
+var ListSchemasRequest_ClusterIdentifier = &sHr2R
+var ListSchemasRequest_SecretArn = &sTplq
+var ListSchemasRequest_DbUser = &s9wPE
+var ListSchemasRequest_Database = &s88WO
+var ListSchemasRequest_ConnectedDatabase = &sm31M
+var ListSchemasRequest_SchemaPattern = &s51LE
+var ListSchemasRequest_NextToken = &s56Ou
+var ListSchemasRequest_MaxResults = &sJkGk
+var ListSchemasRequest_WorkgroupName = &syzth
+
+var ListSchemasResponse = &sldS4
+var ListSchemasResponse_Schemas = &sBL1z
+var ListSchemasResponse_NextToken = &sKWuz
+
+var ListSessionsRequest = &sKRoi
+var ListSessionsRequest_NextToken = &s2Rch
+var ListSessionsRequest_MaxResults = &swhvw
+var ListSessionsRequest_SessionId = &s8AFC
+var ListSessionsRequest_Status = &ssUO8
+var ListSessionsRequest_RoleLevel = &sqYcr
+var ListSessionsRequest_ClusterIdentifier = &sPwF7
+var ListSessionsRequest_WorkgroupName = &sWtlV
+var ListSessionsRequest_Database = &sD5Nb
+
+var ListSessionsResponse = &sB541
+var ListSessionsResponse_Sessions = &sZpbW
+var ListSessionsResponse_NextToken = &sXU8c
+
+var ListStatementsRequest = &scPTh
+var ListStatementsRequest_NextToken = &sqWb3
+var ListStatementsRequest_MaxResults = &sAnsC
+var ListStatementsRequest_StatementName = &sV5xF
+var ListStatementsRequest_Status = &syDs4
+var ListStatementsRequest_RoleLevel = &sfvdG
+var ListStatementsRequest_Database = &swfb7
+var ListStatementsRequest_ClusterIdentifier = &sBnDg
+var ListStatementsRequest_WorkgroupName = &sYjOo
+
+var ListStatementsResponse = &suEzG
+var ListStatementsResponse_Statements = &sgzAB
+var ListStatementsResponse_NextToken = &sXLYT
+
+var ListTablesRequest = &sWriL
+var ListTablesRequest_ClusterIdentifier = &sCnw7
+var ListTablesRequest_SecretArn = &s1MHU
+var ListTablesRequest_DbUser = &s9aiV
+var ListTablesRequest_Database = &sPyLa
+var ListTablesRequest_ConnectedDatabase = &s7cNe
+var ListTablesRequest_SchemaPattern = &sugWn
+var ListTablesRequest_TablePattern = &sJ4KV
+var ListTablesRequest_NextToken = &stIRK
+var ListTablesRequest_MaxResults = &sibB0
+var ListTablesRequest_WorkgroupName = &seDWy
+
+var ListTablesResponse = &snhC4
+var ListTablesResponse_Tables = &srxEv
+var ListTablesResponse_NextToken = &sgKJB
+
+var RedshiftData = &smithy.ServiceSchema{Schema: &sd22P, Version: "2019-12-20"}

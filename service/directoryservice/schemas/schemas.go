@@ -7,5445 +7,4655 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAcceptSharedDirectory                                                       smithy.SchemaExtensions
-	eAddIpRoutes                                                                 smithy.SchemaExtensions
-	eAddRegion                                                                   smithy.SchemaExtensions
-	eAddTagsToResource                                                           smithy.SchemaExtensions
-	eCancelSchemaExtension                                                       smithy.SchemaExtensions
-	eConnectDirectory                                                            smithy.SchemaExtensions
-	eCreateAlias                                                                 smithy.SchemaExtensions
-	eCreateComputer                                                              smithy.SchemaExtensions
-	eCreateConditionalForwarder                                                  smithy.SchemaExtensions
-	eCreateDirectory                                                             smithy.SchemaExtensions
-	eCreateHybridAD                                                              smithy.SchemaExtensions
-	eCreateLogSubscription                                                       smithy.SchemaExtensions
-	eCreateMicrosoftAD                                                           smithy.SchemaExtensions
-	eCreateSnapshot                                                              smithy.SchemaExtensions
-	eCreateTrust                                                                 smithy.SchemaExtensions
-	eDeleteADAssessment                                                          smithy.SchemaExtensions
-	eDeleteConditionalForwarder                                                  smithy.SchemaExtensions
-	eDeleteDirectory                                                             smithy.SchemaExtensions
-	eDeleteLogSubscription                                                       smithy.SchemaExtensions
-	eDeleteSnapshot                                                              smithy.SchemaExtensions
-	eDeleteTrust                                                                 smithy.SchemaExtensions
-	eDeregisterCertificate                                                       smithy.SchemaExtensions
-	eDeregisterEventTopic                                                        smithy.SchemaExtensions
-	eDescribeADAssessment                                                        smithy.SchemaExtensions
-	eDescribeCAEnrollmentPolicy                                                  smithy.SchemaExtensions
-	eDescribeCertificate                                                         smithy.SchemaExtensions
-	eDescribeClientAuthenticationSettings                                        smithy.SchemaExtensions
-	eDescribeConditionalForwarders                                               smithy.SchemaExtensions
-	eDescribeDirectories                                                         smithy.SchemaExtensions
-	eDescribeDirectoryDataAccess                                                 smithy.SchemaExtensions
-	eDescribeDomainControllers                                                   smithy.SchemaExtensions
-	eDescribeEventTopics                                                         smithy.SchemaExtensions
-	eDescribeHybridADUpdate                                                      smithy.SchemaExtensions
-	eDescribeLDAPSSettings                                                       smithy.SchemaExtensions
-	eDescribeRegions                                                             smithy.SchemaExtensions
-	eDescribeSettings                                                            smithy.SchemaExtensions
-	eDescribeSharedDirectories                                                   smithy.SchemaExtensions
-	eDescribeSnapshots                                                           smithy.SchemaExtensions
-	eDescribeTrusts                                                              smithy.SchemaExtensions
-	eDescribeUpdateDirectory                                                     smithy.SchemaExtensions
-	eDisableCAEnrollmentPolicy                                                   smithy.SchemaExtensions
-	eDisableClientAuthentication                                                 smithy.SchemaExtensions
-	eDisableDirectoryDataAccess                                                  smithy.SchemaExtensions
-	eDisableLDAPS                                                                smithy.SchemaExtensions
-	eDisableRadius                                                               smithy.SchemaExtensions
-	eDisableSso                                                                  smithy.SchemaExtensions
-	eEnableCAEnrollmentPolicy                                                    smithy.SchemaExtensions
-	eEnableClientAuthentication                                                  smithy.SchemaExtensions
-	eEnableDirectoryDataAccess                                                   smithy.SchemaExtensions
-	eEnableLDAPS                                                                 smithy.SchemaExtensions
-	eEnableRadius                                                                smithy.SchemaExtensions
-	eEnableSso                                                                   smithy.SchemaExtensions
-	eGetDirectoryLimits                                                          smithy.SchemaExtensions
-	eGetSnapshotLimits                                                           smithy.SchemaExtensions
-	eListADAssessments                                                           smithy.SchemaExtensions
-	eListCertificates                                                            smithy.SchemaExtensions
-	eListIpRoutes                                                                smithy.SchemaExtensions
-	eListLogSubscriptions                                                        smithy.SchemaExtensions
-	eListSchemaExtensions                                                        smithy.SchemaExtensions
-	eListTagsForResource                                                         smithy.SchemaExtensions
-	eRegisterCertificate                                                         smithy.SchemaExtensions
-	eRegisterEventTopic                                                          smithy.SchemaExtensions
-	eRejectSharedDirectory                                                       smithy.SchemaExtensions
-	eRemoveIpRoutes                                                              smithy.SchemaExtensions
-	eRemoveRegion                                                                smithy.SchemaExtensions
-	eRemoveTagsFromResource                                                      smithy.SchemaExtensions
-	eResetUserPassword                                                           smithy.SchemaExtensions
-	eRestoreFromSnapshot                                                         smithy.SchemaExtensions
-	eShareDirectory                                                              smithy.SchemaExtensions
-	eStartADAssessment                                                           smithy.SchemaExtensions
-	eStartSchemaExtension                                                        smithy.SchemaExtensions
-	eUnshareDirectory                                                            smithy.SchemaExtensions
-	eUpdateConditionalForwarder                                                  smithy.SchemaExtensions
-	eUpdateDirectorySetup                                                        smithy.SchemaExtensions
-	eUpdateHybridAD                                                              smithy.SchemaExtensions
-	eUpdateNumberOfDomainControllers                                             smithy.SchemaExtensions
-	eUpdateRadius                                                                smithy.SchemaExtensions
-	eUpdateSettings                                                              smithy.SchemaExtensions
-	eUpdateTrust                                                                 smithy.SchemaExtensions
-	eVerifyTrust                                                                 smithy.SchemaExtensions
-	e_DirectoryService_20150416                                                  smithy.SchemaExtensions
-	eAccessDeniedException                                                       smithy.SchemaExtensions
-	eAccessDeniedException_Message                                               smithy.SchemaExtensions
-	eAccessDeniedException_RequestId                                             smithy.SchemaExtensions
-	e_AccessUrl                                                                  smithy.SchemaExtensions
-	eADAssessmentLimitExceededException                                          smithy.SchemaExtensions
-	eADAssessmentLimitExceededException_Message                                  smithy.SchemaExtensions
-	eADAssessmentLimitExceededException_RequestId                                smithy.SchemaExtensions
-	e_AddedDateTime                                                              smithy.SchemaExtensions
-	e_AdditionalRegions                                                          smithy.SchemaExtensions
-	e_AdditionalRegions_member                                                   smithy.SchemaExtensions
-	e_AliasName                                                                  smithy.SchemaExtensions
-	eAssessment                                                                  smithy.SchemaExtensions
-	eAssessment_AssessmentId                                                     smithy.SchemaExtensions
-	eAssessment_DirectoryId                                                      smithy.SchemaExtensions
-	eAssessment_DnsName                                                          smithy.SchemaExtensions
-	eAssessment_StartTime                                                        smithy.SchemaExtensions
-	eAssessment_LastUpdateDateTime                                               smithy.SchemaExtensions
-	eAssessment_Status                                                           smithy.SchemaExtensions
-	eAssessment_StatusCode                                                       smithy.SchemaExtensions
-	eAssessment_StatusReason                                                     smithy.SchemaExtensions
-	eAssessment_CustomerDnsIps                                                   smithy.SchemaExtensions
-	eAssessment_VpcId                                                            smithy.SchemaExtensions
-	eAssessment_SubnetIds                                                        smithy.SchemaExtensions
-	eAssessment_SecurityGroupIds                                                 smithy.SchemaExtensions
-	eAssessment_SelfManagedInstanceIds                                           smithy.SchemaExtensions
-	eAssessment_ReportType                                                       smithy.SchemaExtensions
-	eAssessment_Version                                                          smithy.SchemaExtensions
-	eAssessmentConfiguration                                                     smithy.SchemaExtensions
-	eAssessmentConfiguration_CustomerDnsIps                                      smithy.SchemaExtensions
-	eAssessmentConfiguration_DnsName                                             smithy.SchemaExtensions
-	eAssessmentConfiguration_VpcSettings                                         smithy.SchemaExtensions
-	eAssessmentConfiguration_InstanceIds                                         smithy.SchemaExtensions
-	eAssessmentConfiguration_SecurityGroupIds                                    smithy.SchemaExtensions
-	e_AssessmentId                                                               smithy.SchemaExtensions
-	e_AssessmentInstanceId                                                       smithy.SchemaExtensions
-	e_AssessmentInstanceIds                                                      smithy.SchemaExtensions
-	e_AssessmentInstanceIds_member                                               smithy.SchemaExtensions
-	e_AssessmentLimit                                                            smithy.SchemaExtensions
-	eAssessmentReport                                                            smithy.SchemaExtensions
-	eAssessmentReport_DomainControllerIp                                         smithy.SchemaExtensions
-	eAssessmentReport_Validations                                                smithy.SchemaExtensions
-	e_AssessmentReports                                                          smithy.SchemaExtensions
-	e_AssessmentReports_member                                                   smithy.SchemaExtensions
-	e_AssessmentReportType                                                       smithy.SchemaExtensions
-	e_Assessments                                                                smithy.SchemaExtensions
-	e_Assessments_member                                                         smithy.SchemaExtensions
-	e_AssessmentStartTime                                                        smithy.SchemaExtensions
-	e_AssessmentStatus                                                           smithy.SchemaExtensions
-	e_AssessmentStatusCode                                                       smithy.SchemaExtensions
-	e_AssessmentStatusReason                                                     smithy.SchemaExtensions
-	eAssessmentSummary                                                           smithy.SchemaExtensions
-	eAssessmentSummary_AssessmentId                                              smithy.SchemaExtensions
-	eAssessmentSummary_DirectoryId                                               smithy.SchemaExtensions
-	eAssessmentSummary_DnsName                                                   smithy.SchemaExtensions
-	eAssessmentSummary_StartTime                                                 smithy.SchemaExtensions
-	eAssessmentSummary_LastUpdateDateTime                                        smithy.SchemaExtensions
-	eAssessmentSummary_Status                                                    smithy.SchemaExtensions
-	eAssessmentSummary_CustomerDnsIps                                            smithy.SchemaExtensions
-	eAssessmentSummary_ReportType                                                smithy.SchemaExtensions
-	eAssessmentValidation                                                        smithy.SchemaExtensions
-	eAssessmentValidation_Category                                               smithy.SchemaExtensions
-	eAssessmentValidation_Name                                                   smithy.SchemaExtensions
-	eAssessmentValidation_Status                                                 smithy.SchemaExtensions
-	eAssessmentValidation_StatusCode                                             smithy.SchemaExtensions
-	eAssessmentValidation_StatusReason                                           smithy.SchemaExtensions
-	eAssessmentValidation_StartTime                                              smithy.SchemaExtensions
-	eAssessmentValidation_LastUpdateDateTime                                     smithy.SchemaExtensions
-	e_AssessmentValidationCategory                                               smithy.SchemaExtensions
-	e_AssessmentValidationName                                                   smithy.SchemaExtensions
-	e_AssessmentValidations                                                      smithy.SchemaExtensions
-	e_AssessmentValidations_member                                               smithy.SchemaExtensions
-	e_AssessmentValidationStatus                                                 smithy.SchemaExtensions
-	e_AssessmentValidationStatusCode                                             smithy.SchemaExtensions
-	e_AssessmentValidationStatusReason                                           smithy.SchemaExtensions
-	e_AssessmentValidationTimeStamp                                              smithy.SchemaExtensions
-	e_AssessmentVersion                                                          smithy.SchemaExtensions
-	eAttribute                                                                   smithy.SchemaExtensions
-	eAttribute_Name                                                              smithy.SchemaExtensions
-	eAttribute_Value                                                             smithy.SchemaExtensions
-	e_AttributeName                                                              smithy.SchemaExtensions
-	e_Attributes                                                                 smithy.SchemaExtensions
-	e_Attributes_member                                                          smithy.SchemaExtensions
-	e_AttributeValue                                                             smithy.SchemaExtensions
-	eAuthenticationFailedException                                               smithy.SchemaExtensions
-	eAuthenticationFailedException_Message                                       smithy.SchemaExtensions
-	eAuthenticationFailedException_RequestId                                     smithy.SchemaExtensions
-	e_AvailabilityZone                                                           smithy.SchemaExtensions
-	e_AvailabilityZones                                                          smithy.SchemaExtensions
-	e_AvailabilityZones_member                                                   smithy.SchemaExtensions
-	eCaEnrollmentPolicyStatus                                                    smithy.SchemaExtensions
-	eCaEnrollmentPolicyStatus_IN_PROGRESS                                        smithy.SchemaExtensions
-	eCaEnrollmentPolicyStatus_SUCCESS                                            smithy.SchemaExtensions
-	eCaEnrollmentPolicyStatus_FAILED                                             smithy.SchemaExtensions
-	eCaEnrollmentPolicyStatus_DISABLING                                          smithy.SchemaExtensions
-	eCaEnrollmentPolicyStatus_DISABLED                                           smithy.SchemaExtensions
-	eCaEnrollmentPolicyStatus_IMPAIRED                                           smithy.SchemaExtensions
-	e_CaEnrollmentPolicyStatusReason                                             smithy.SchemaExtensions
-	eCertificate                                                                 smithy.SchemaExtensions
-	eCertificate_CertificateId                                                   smithy.SchemaExtensions
-	eCertificate_State                                                           smithy.SchemaExtensions
-	eCertificate_StateReason                                                     smithy.SchemaExtensions
-	eCertificate_CommonName                                                      smithy.SchemaExtensions
-	eCertificate_RegisteredDateTime                                              smithy.SchemaExtensions
-	eCertificate_ExpiryDateTime                                                  smithy.SchemaExtensions
-	eCertificate_Type                                                            smithy.SchemaExtensions
-	eCertificate_ClientCertAuthSettings                                          smithy.SchemaExtensions
-	eCertificateAlreadyExistsException                                           smithy.SchemaExtensions
-	eCertificateAlreadyExistsException_Message                                   smithy.SchemaExtensions
-	eCertificateAlreadyExistsException_RequestId                                 smithy.SchemaExtensions
-	e_CertificateCN                                                              smithy.SchemaExtensions
-	e_CertificateData                                                            smithy.SchemaExtensions
-	eCertificateDoesNotExistException                                            smithy.SchemaExtensions
-	eCertificateDoesNotExistException_Message                                    smithy.SchemaExtensions
-	eCertificateDoesNotExistException_RequestId                                  smithy.SchemaExtensions
-	e_CertificateExpiryDateTime                                                  smithy.SchemaExtensions
-	e_CertificateId                                                              smithy.SchemaExtensions
-	eCertificateInfo                                                             smithy.SchemaExtensions
-	eCertificateInfo_CertificateId                                               smithy.SchemaExtensions
-	eCertificateInfo_CommonName                                                  smithy.SchemaExtensions
-	eCertificateInfo_State                                                       smithy.SchemaExtensions
-	eCertificateInfo_ExpiryDateTime                                              smithy.SchemaExtensions
-	eCertificateInfo_Type                                                        smithy.SchemaExtensions
-	eCertificateInUseException                                                   smithy.SchemaExtensions
-	eCertificateInUseException_Message                                           smithy.SchemaExtensions
-	eCertificateInUseException_RequestId                                         smithy.SchemaExtensions
-	eCertificateLimitExceededException                                           smithy.SchemaExtensions
-	eCertificateLimitExceededException_Message                                   smithy.SchemaExtensions
-	eCertificateLimitExceededException_RequestId                                 smithy.SchemaExtensions
-	e_CertificateRegisteredDateTime                                              smithy.SchemaExtensions
-	e_CertificatesInfo                                                           smithy.SchemaExtensions
-	e_CertificatesInfo_member                                                    smithy.SchemaExtensions
-	eCertificateState                                                            smithy.SchemaExtensions
-	eCertificateState_REGISTERING                                                smithy.SchemaExtensions
-	eCertificateState_REGISTERED                                                 smithy.SchemaExtensions
-	eCertificateState_REGISTER_FAILED                                            smithy.SchemaExtensions
-	eCertificateState_DEREGISTERING                                              smithy.SchemaExtensions
-	eCertificateState_DEREGISTERED                                               smithy.SchemaExtensions
-	eCertificateState_DEREGISTER_FAILED                                          smithy.SchemaExtensions
-	e_CertificateStateReason                                                     smithy.SchemaExtensions
-	eCertificateType                                                             smithy.SchemaExtensions
-	eCertificateType_CLIENT_CERT_AUTH                                            smithy.SchemaExtensions
-	eCertificateType_CLIENT_LDAPS                                                smithy.SchemaExtensions
-	e_CidrIp                                                                     smithy.SchemaExtensions
-	e_CidrIps                                                                    smithy.SchemaExtensions
-	e_CidrIps_member                                                             smithy.SchemaExtensions
-	e_CidrIpv6                                                                   smithy.SchemaExtensions
-	e_CidrIpv6s                                                                  smithy.SchemaExtensions
-	e_CidrIpv6s_member                                                           smithy.SchemaExtensions
-	eClientAuthenticationSettingInfo                                             smithy.SchemaExtensions
-	eClientAuthenticationSettingInfo_Type                                        smithy.SchemaExtensions
-	eClientAuthenticationSettingInfo_Status                                      smithy.SchemaExtensions
-	eClientAuthenticationSettingInfo_LastUpdatedDateTime                         smithy.SchemaExtensions
-	e_ClientAuthenticationSettingsInfo                                           smithy.SchemaExtensions
-	e_ClientAuthenticationSettingsInfo_member                                    smithy.SchemaExtensions
-	eClientAuthenticationStatus                                                  smithy.SchemaExtensions
-	eClientAuthenticationStatus_ENABLED                                          smithy.SchemaExtensions
-	eClientAuthenticationStatus_DISABLED                                         smithy.SchemaExtensions
-	eClientAuthenticationType                                                    smithy.SchemaExtensions
-	eClientAuthenticationType_SMART_CARD                                         smithy.SchemaExtensions
-	eClientAuthenticationType_SMART_CARD_OR_PASSWORD                             smithy.SchemaExtensions
-	eClientCertAuthSettings                                                      smithy.SchemaExtensions
-	eClientCertAuthSettings_OCSPUrl                                              smithy.SchemaExtensions
-	eClientException                                                             smithy.SchemaExtensions
-	eClientException_Message                                                     smithy.SchemaExtensions
-	eClientException_RequestId                                                   smithy.SchemaExtensions
-	e_CloudOnlyDirectoriesLimitReached                                           smithy.SchemaExtensions
-	eComputer                                                                    smithy.SchemaExtensions
-	eComputer_ComputerId                                                         smithy.SchemaExtensions
-	eComputer_ComputerName                                                       smithy.SchemaExtensions
-	eComputer_ComputerAttributes                                                 smithy.SchemaExtensions
-	e_ComputerName                                                               smithy.SchemaExtensions
-	e_ComputerPassword                                                           smithy.SchemaExtensions
-	eConditionalForwarder                                                        smithy.SchemaExtensions
-	eConditionalForwarder_RemoteDomainName                                       smithy.SchemaExtensions
-	eConditionalForwarder_DnsIpAddrs                                             smithy.SchemaExtensions
-	eConditionalForwarder_DnsIpv6Addrs                                           smithy.SchemaExtensions
-	eConditionalForwarder_ReplicationScope                                       smithy.SchemaExtensions
-	e_ConditionalForwarders                                                      smithy.SchemaExtensions
-	e_ConditionalForwarders_member                                               smithy.SchemaExtensions
-	e_ConnectedDirectoriesLimitReached                                           smithy.SchemaExtensions
-	e_ConnectPassword                                                            smithy.SchemaExtensions
-	e_CreatedDateTime                                                            smithy.SchemaExtensions
-	e_CreateSnapshotBeforeSchemaExtension                                        smithy.SchemaExtensions
-	e_CreateSnapshotBeforeUpdate                                                 smithy.SchemaExtensions
-	e_CustomerDnsIps                                                             smithy.SchemaExtensions
-	e_CustomerDnsIps_member                                                      smithy.SchemaExtensions
-	e_CustomerId                                                                 smithy.SchemaExtensions
-	e_CustomerUserName                                                           smithy.SchemaExtensions
-	eDataAccessStatus                                                            smithy.SchemaExtensions
-	eDataAccessStatus_DISABLED                                                   smithy.SchemaExtensions
-	eDataAccessStatus_DISABLING                                                  smithy.SchemaExtensions
-	eDataAccessStatus_ENABLED                                                    smithy.SchemaExtensions
-	eDataAccessStatus_ENABLING                                                   smithy.SchemaExtensions
-	eDataAccessStatus_FAILED                                                     smithy.SchemaExtensions
-	e_DeleteAssociatedConditionalForwarder                                       smithy.SchemaExtensions
-	e_Description                                                                smithy.SchemaExtensions
-	e_DesiredNumberOfDomainControllers                                           smithy.SchemaExtensions
-	eDirectoryAlreadyInRegionException                                           smithy.SchemaExtensions
-	eDirectoryAlreadyInRegionException_Message                                   smithy.SchemaExtensions
-	eDirectoryAlreadyInRegionException_RequestId                                 smithy.SchemaExtensions
-	eDirectoryAlreadySharedException                                             smithy.SchemaExtensions
-	eDirectoryAlreadySharedException_Message                                     smithy.SchemaExtensions
-	eDirectoryAlreadySharedException_RequestId                                   smithy.SchemaExtensions
-	e_DirectoryConfigurationSettingAllowedValues                                 smithy.SchemaExtensions
-	e_DirectoryConfigurationSettingDataType                                      smithy.SchemaExtensions
-	e_DirectoryConfigurationSettingLastRequestedDateTime                         smithy.SchemaExtensions
-	e_DirectoryConfigurationSettingLastUpdatedDateTime                           smithy.SchemaExtensions
-	e_DirectoryConfigurationSettingName                                          smithy.SchemaExtensions
-	e_DirectoryConfigurationSettingRequestDetailedStatus                         smithy.SchemaExtensions
-	e_DirectoryConfigurationSettingRequestDetailedStatus_key                     smithy.SchemaExtensions
-	e_DirectoryConfigurationSettingRequestDetailedStatus_value                   smithy.SchemaExtensions
-	e_DirectoryConfigurationSettingRequestStatusMessage                          smithy.SchemaExtensions
-	e_DirectoryConfigurationSettingType                                          smithy.SchemaExtensions
-	e_DirectoryConfigurationSettingValue                                         smithy.SchemaExtensions
-	eDirectoryConfigurationStatus                                                smithy.SchemaExtensions
-	eDirectoryConfigurationStatus_REQUESTED                                      smithy.SchemaExtensions
-	eDirectoryConfigurationStatus_UPDATING                                       smithy.SchemaExtensions
-	eDirectoryConfigurationStatus_UPDATED                                        smithy.SchemaExtensions
-	eDirectoryConfigurationStatus_FAILED                                         smithy.SchemaExtensions
-	eDirectoryConfigurationStatus_DEFAULT                                        smithy.SchemaExtensions
-	eDirectoryConnectSettings                                                    smithy.SchemaExtensions
-	eDirectoryConnectSettings_VpcId                                              smithy.SchemaExtensions
-	eDirectoryConnectSettings_SubnetIds                                          smithy.SchemaExtensions
-	eDirectoryConnectSettings_CustomerDnsIps                                     smithy.SchemaExtensions
-	eDirectoryConnectSettings_CustomerDnsIpsV6                                   smithy.SchemaExtensions
-	eDirectoryConnectSettings_CustomerUserName                                   smithy.SchemaExtensions
-	eDirectoryConnectSettingsDescription                                         smithy.SchemaExtensions
-	eDirectoryConnectSettingsDescription_VpcId                                   smithy.SchemaExtensions
-	eDirectoryConnectSettingsDescription_SubnetIds                               smithy.SchemaExtensions
-	eDirectoryConnectSettingsDescription_CustomerUserName                        smithy.SchemaExtensions
-	eDirectoryConnectSettingsDescription_SecurityGroupId                         smithy.SchemaExtensions
-	eDirectoryConnectSettingsDescription_AvailabilityZones                       smithy.SchemaExtensions
-	eDirectoryConnectSettingsDescription_ConnectIps                              smithy.SchemaExtensions
-	eDirectoryConnectSettingsDescription_ConnectIpsV6                            smithy.SchemaExtensions
-	eDirectoryDescription                                                        smithy.SchemaExtensions
-	eDirectoryDescription_DirectoryId                                            smithy.SchemaExtensions
-	eDirectoryDescription_Name                                                   smithy.SchemaExtensions
-	eDirectoryDescription_ShortName                                              smithy.SchemaExtensions
-	eDirectoryDescription_Size                                                   smithy.SchemaExtensions
-	eDirectoryDescription_Edition                                                smithy.SchemaExtensions
-	eDirectoryDescription_Alias                                                  smithy.SchemaExtensions
-	eDirectoryDescription_AccessUrl                                              smithy.SchemaExtensions
-	eDirectoryDescription_Description                                            smithy.SchemaExtensions
-	eDirectoryDescription_DnsIpAddrs                                             smithy.SchemaExtensions
-	eDirectoryDescription_DnsIpv6Addrs                                           smithy.SchemaExtensions
-	eDirectoryDescription_Stage                                                  smithy.SchemaExtensions
-	eDirectoryDescription_ShareStatus                                            smithy.SchemaExtensions
-	eDirectoryDescription_ShareMethod                                            smithy.SchemaExtensions
-	eDirectoryDescription_ShareNotes                                             smithy.SchemaExtensions
-	eDirectoryDescription_LaunchTime                                             smithy.SchemaExtensions
-	eDirectoryDescription_StageLastUpdatedDateTime                               smithy.SchemaExtensions
-	eDirectoryDescription_Type                                                   smithy.SchemaExtensions
-	eDirectoryDescription_VpcSettings                                            smithy.SchemaExtensions
-	eDirectoryDescription_ConnectSettings                                        smithy.SchemaExtensions
-	eDirectoryDescription_RadiusSettings                                         smithy.SchemaExtensions
-	eDirectoryDescription_RadiusStatus                                           smithy.SchemaExtensions
-	eDirectoryDescription_StageReason                                            smithy.SchemaExtensions
-	eDirectoryDescription_SsoEnabled                                             smithy.SchemaExtensions
-	eDirectoryDescription_DesiredNumberOfDomainControllers                       smithy.SchemaExtensions
-	eDirectoryDescription_OwnerDirectoryDescription                              smithy.SchemaExtensions
-	eDirectoryDescription_RegionsInfo                                            smithy.SchemaExtensions
-	eDirectoryDescription_OsVersion                                              smithy.SchemaExtensions
-	eDirectoryDescription_HybridSettings                                         smithy.SchemaExtensions
-	eDirectoryDescription_NetworkType                                            smithy.SchemaExtensions
-	e_DirectoryDescriptions                                                      smithy.SchemaExtensions
-	e_DirectoryDescriptions_member                                               smithy.SchemaExtensions
-	eDirectoryDoesNotExistException                                              smithy.SchemaExtensions
-	eDirectoryDoesNotExistException_Message                                      smithy.SchemaExtensions
-	eDirectoryDoesNotExistException_RequestId                                    smithy.SchemaExtensions
-	eDirectoryEdition                                                            smithy.SchemaExtensions
-	eDirectoryEdition_ENTERPRISE                                                 smithy.SchemaExtensions
-	eDirectoryEdition_STANDARD                                                   smithy.SchemaExtensions
-	eDirectoryEdition_HYBRID                                                     smithy.SchemaExtensions
-	e_DirectoryId                                                                smithy.SchemaExtensions
-	e_DirectoryIds                                                               smithy.SchemaExtensions
-	e_DirectoryIds_member                                                        smithy.SchemaExtensions
-	eDirectoryInDesiredStateException                                            smithy.SchemaExtensions
-	eDirectoryInDesiredStateException_Message                                    smithy.SchemaExtensions
-	eDirectoryInDesiredStateException_RequestId                                  smithy.SchemaExtensions
-	eDirectoryLimitExceededException                                             smithy.SchemaExtensions
-	eDirectoryLimitExceededException_Message                                     smithy.SchemaExtensions
-	eDirectoryLimitExceededException_RequestId                                   smithy.SchemaExtensions
-	eDirectoryLimits                                                             smithy.SchemaExtensions
-	eDirectoryLimits_CloudOnlyDirectoriesLimit                                   smithy.SchemaExtensions
-	eDirectoryLimits_CloudOnlyDirectoriesCurrentCount                            smithy.SchemaExtensions
-	eDirectoryLimits_CloudOnlyDirectoriesLimitReached                            smithy.SchemaExtensions
-	eDirectoryLimits_CloudOnlyMicrosoftADLimit                                   smithy.SchemaExtensions
-	eDirectoryLimits_CloudOnlyMicrosoftADCurrentCount                            smithy.SchemaExtensions
-	eDirectoryLimits_CloudOnlyMicrosoftADLimitReached                            smithy.SchemaExtensions
-	eDirectoryLimits_ConnectedDirectoriesLimit                                   smithy.SchemaExtensions
-	eDirectoryLimits_ConnectedDirectoriesCurrentCount                            smithy.SchemaExtensions
-	eDirectoryLimits_ConnectedDirectoriesLimitReached                            smithy.SchemaExtensions
-	e_DirectoryName                                                              smithy.SchemaExtensions
-	eDirectoryNotSharedException                                                 smithy.SchemaExtensions
-	eDirectoryNotSharedException_Message                                         smithy.SchemaExtensions
-	eDirectoryNotSharedException_RequestId                                       smithy.SchemaExtensions
-	e_DirectoryShortName                                                         smithy.SchemaExtensions
-	eDirectorySize                                                               smithy.SchemaExtensions
-	eDirectorySize_SMALL                                                         smithy.SchemaExtensions
-	eDirectorySize_LARGE                                                         smithy.SchemaExtensions
-	eDirectorySizeUpdateSettings                                                 smithy.SchemaExtensions
-	eDirectorySizeUpdateSettings_DirectorySize                                   smithy.SchemaExtensions
-	eDirectoryStage                                                              smithy.SchemaExtensions
-	eDirectoryStage_REQUESTED                                                    smithy.SchemaExtensions
-	eDirectoryStage_CREATING                                                     smithy.SchemaExtensions
-	eDirectoryStage_CREATED                                                      smithy.SchemaExtensions
-	eDirectoryStage_ACTIVE                                                       smithy.SchemaExtensions
-	eDirectoryStage_INOPERABLE                                                   smithy.SchemaExtensions
-	eDirectoryStage_IMPAIRED                                                     smithy.SchemaExtensions
-	eDirectoryStage_RESTORING                                                    smithy.SchemaExtensions
-	eDirectoryStage_RESTOREFAILED                                                smithy.SchemaExtensions
-	eDirectoryStage_DELETING                                                     smithy.SchemaExtensions
-	eDirectoryStage_DELETED                                                      smithy.SchemaExtensions
-	eDirectoryStage_FAILED                                                       smithy.SchemaExtensions
-	eDirectoryStage_UPDATING                                                     smithy.SchemaExtensions
-	eDirectoryType                                                               smithy.SchemaExtensions
-	eDirectoryType_SIMPLE_AD                                                     smithy.SchemaExtensions
-	eDirectoryType_AD_CONNECTOR                                                  smithy.SchemaExtensions
-	eDirectoryType_MICROSOFT_AD                                                  smithy.SchemaExtensions
-	eDirectoryType_SHARED_MICROSOFT_AD                                           smithy.SchemaExtensions
-	eDirectoryUnavailableException                                               smithy.SchemaExtensions
-	eDirectoryUnavailableException_Message                                       smithy.SchemaExtensions
-	eDirectoryUnavailableException_RequestId                                     smithy.SchemaExtensions
-	eDirectoryVpcSettings                                                        smithy.SchemaExtensions
-	eDirectoryVpcSettings_VpcId                                                  smithy.SchemaExtensions
-	eDirectoryVpcSettings_SubnetIds                                              smithy.SchemaExtensions
-	eDirectoryVpcSettingsDescription                                             smithy.SchemaExtensions
-	eDirectoryVpcSettingsDescription_VpcId                                       smithy.SchemaExtensions
-	eDirectoryVpcSettingsDescription_SubnetIds                                   smithy.SchemaExtensions
-	eDirectoryVpcSettingsDescription_SecurityGroupId                             smithy.SchemaExtensions
-	eDirectoryVpcSettingsDescription_AvailabilityZones                           smithy.SchemaExtensions
-	eDisableAlreadyInProgressException                                           smithy.SchemaExtensions
-	eDisableAlreadyInProgressException_Message                                   smithy.SchemaExtensions
-	eDisableAlreadyInProgressException_RequestId                                 smithy.SchemaExtensions
-	e_DnsIpAddrs                                                                 smithy.SchemaExtensions
-	e_DnsIpAddrs_member                                                          smithy.SchemaExtensions
-	e_DnsIpv6Addrs                                                               smithy.SchemaExtensions
-	e_DnsIpv6Addrs_member                                                        smithy.SchemaExtensions
-	eDomainController                                                            smithy.SchemaExtensions
-	eDomainController_DirectoryId                                                smithy.SchemaExtensions
-	eDomainController_DomainControllerId                                         smithy.SchemaExtensions
-	eDomainController_DnsIpAddr                                                  smithy.SchemaExtensions
-	eDomainController_DnsIpv6Addr                                                smithy.SchemaExtensions
-	eDomainController_VpcId                                                      smithy.SchemaExtensions
-	eDomainController_SubnetId                                                   smithy.SchemaExtensions
-	eDomainController_AvailabilityZone                                           smithy.SchemaExtensions
-	eDomainController_Status                                                     smithy.SchemaExtensions
-	eDomainController_StatusReason                                               smithy.SchemaExtensions
-	eDomainController_LaunchTime                                                 smithy.SchemaExtensions
-	eDomainController_StatusLastUpdatedDateTime                                  smithy.SchemaExtensions
-	e_DomainControllerId                                                         smithy.SchemaExtensions
-	e_DomainControllerIds                                                        smithy.SchemaExtensions
-	e_DomainControllerIds_member                                                 smithy.SchemaExtensions
-	eDomainControllerLimitExceededException                                      smithy.SchemaExtensions
-	eDomainControllerLimitExceededException_Message                              smithy.SchemaExtensions
-	eDomainControllerLimitExceededException_RequestId                            smithy.SchemaExtensions
-	e_DomainControllers                                                          smithy.SchemaExtensions
-	e_DomainControllers_member                                                   smithy.SchemaExtensions
-	eDomainControllerStatus                                                      smithy.SchemaExtensions
-	eDomainControllerStatus_CREATING                                             smithy.SchemaExtensions
-	eDomainControllerStatus_ACTIVE                                               smithy.SchemaExtensions
-	eDomainControllerStatus_IMPAIRED                                             smithy.SchemaExtensions
-	eDomainControllerStatus_RESTORING                                            smithy.SchemaExtensions
-	eDomainControllerStatus_DELETING                                             smithy.SchemaExtensions
-	eDomainControllerStatus_DELETED                                              smithy.SchemaExtensions
-	eDomainControllerStatus_FAILED                                               smithy.SchemaExtensions
-	eDomainControllerStatus_UPDATING                                             smithy.SchemaExtensions
-	e_DomainControllerStatusReason                                               smithy.SchemaExtensions
-	eEnableAlreadyInProgressException                                            smithy.SchemaExtensions
-	eEnableAlreadyInProgressException_Message                                    smithy.SchemaExtensions
-	eEnableAlreadyInProgressException_RequestId                                  smithy.SchemaExtensions
-	e_EndDateTime                                                                smithy.SchemaExtensions
-	eEntityAlreadyExistsException                                                smithy.SchemaExtensions
-	eEntityAlreadyExistsException_Message                                        smithy.SchemaExtensions
-	eEntityAlreadyExistsException_RequestId                                      smithy.SchemaExtensions
-	eEntityDoesNotExistException                                                 smithy.SchemaExtensions
-	eEntityDoesNotExistException_Message                                         smithy.SchemaExtensions
-	eEntityDoesNotExistException_RequestId                                       smithy.SchemaExtensions
-	eEventTopic                                                                  smithy.SchemaExtensions
-	eEventTopic_DirectoryId                                                      smithy.SchemaExtensions
-	eEventTopic_TopicName                                                        smithy.SchemaExtensions
-	eEventTopic_TopicArn                                                         smithy.SchemaExtensions
-	eEventTopic_CreatedDateTime                                                  smithy.SchemaExtensions
-	eEventTopic_Status                                                           smithy.SchemaExtensions
-	e_EventTopics                                                                smithy.SchemaExtensions
-	e_EventTopics_member                                                         smithy.SchemaExtensions
-	e_ExceptionMessage                                                           smithy.SchemaExtensions
-	eHybridAdministratorAccountUpdate                                            smithy.SchemaExtensions
-	eHybridAdministratorAccountUpdate_SecretArn                                  smithy.SchemaExtensions
-	eHybridCustomerInstancesSettings                                             smithy.SchemaExtensions
-	eHybridCustomerInstancesSettings_CustomerDnsIps                              smithy.SchemaExtensions
-	eHybridCustomerInstancesSettings_InstanceIds                                 smithy.SchemaExtensions
-	eHybridSettingsDescription                                                   smithy.SchemaExtensions
-	eHybridSettingsDescription_SelfManagedDnsIpAddrs                             smithy.SchemaExtensions
-	eHybridSettingsDescription_SelfManagedInstanceIds                            smithy.SchemaExtensions
-	eHybridUpdateActivities                                                      smithy.SchemaExtensions
-	eHybridUpdateActivities_SelfManagedInstances                                 smithy.SchemaExtensions
-	eHybridUpdateActivities_HybridAdministratorAccount                           smithy.SchemaExtensions
-	e_HybridUpdateInfoEntries                                                    smithy.SchemaExtensions
-	e_HybridUpdateInfoEntries_member                                             smithy.SchemaExtensions
-	eHybridUpdateInfoEntry                                                       smithy.SchemaExtensions
-	eHybridUpdateInfoEntry_Status                                                smithy.SchemaExtensions
-	eHybridUpdateInfoEntry_StatusReason                                          smithy.SchemaExtensions
-	eHybridUpdateInfoEntry_InitiatedBy                                           smithy.SchemaExtensions
-	eHybridUpdateInfoEntry_NewValue                                              smithy.SchemaExtensions
-	eHybridUpdateInfoEntry_PreviousValue                                         smithy.SchemaExtensions
-	eHybridUpdateInfoEntry_StartTime                                             smithy.SchemaExtensions
-	eHybridUpdateInfoEntry_LastUpdatedDateTime                                   smithy.SchemaExtensions
-	eHybridUpdateInfoEntry_AssessmentId                                          smithy.SchemaExtensions
-	eHybridUpdateType                                                            smithy.SchemaExtensions
-	eHybridUpdateType_SELF_MANAGED_INSTANCES                                     smithy.SchemaExtensions
-	eHybridUpdateType_HYBRID_ADMINISTRATOR_ACCOUNT                               smithy.SchemaExtensions
-	eHybridUpdateValue                                                           smithy.SchemaExtensions
-	eHybridUpdateValue_InstanceIds                                               smithy.SchemaExtensions
-	eHybridUpdateValue_DnsIps                                                    smithy.SchemaExtensions
-	eIncompatibleSettingsException                                               smithy.SchemaExtensions
-	eIncompatibleSettingsException_Message                                       smithy.SchemaExtensions
-	eIncompatibleSettingsException_RequestId                                     smithy.SchemaExtensions
-	e_InitiatedBy                                                                smithy.SchemaExtensions
-	eInsufficientPermissionsException                                            smithy.SchemaExtensions
-	eInsufficientPermissionsException_Message                                    smithy.SchemaExtensions
-	eInsufficientPermissionsException_RequestId                                  smithy.SchemaExtensions
-	eInvalidCertificateException                                                 smithy.SchemaExtensions
-	eInvalidCertificateException_Message                                         smithy.SchemaExtensions
-	eInvalidCertificateException_RequestId                                       smithy.SchemaExtensions
-	eInvalidClientAuthStatusException                                            smithy.SchemaExtensions
-	eInvalidClientAuthStatusException_Message                                    smithy.SchemaExtensions
-	eInvalidClientAuthStatusException_RequestId                                  smithy.SchemaExtensions
-	eInvalidLDAPSStatusException                                                 smithy.SchemaExtensions
-	eInvalidLDAPSStatusException_Message                                         smithy.SchemaExtensions
-	eInvalidLDAPSStatusException_RequestId                                       smithy.SchemaExtensions
-	eInvalidNextTokenException                                                   smithy.SchemaExtensions
-	eInvalidNextTokenException_Message                                           smithy.SchemaExtensions
-	eInvalidNextTokenException_RequestId                                         smithy.SchemaExtensions
-	eInvalidParameterException                                                   smithy.SchemaExtensions
-	eInvalidParameterException_Message                                           smithy.SchemaExtensions
-	eInvalidParameterException_RequestId                                         smithy.SchemaExtensions
-	eInvalidPasswordException                                                    smithy.SchemaExtensions
-	eInvalidPasswordException_Message                                            smithy.SchemaExtensions
-	eInvalidPasswordException_RequestId                                          smithy.SchemaExtensions
-	eInvalidTargetException                                                      smithy.SchemaExtensions
-	eInvalidTargetException_Message                                              smithy.SchemaExtensions
-	eInvalidTargetException_RequestId                                            smithy.SchemaExtensions
-	e_IpAddr                                                                     smithy.SchemaExtensions
-	e_IpAddrs                                                                    smithy.SchemaExtensions
-	e_IpAddrs_member                                                             smithy.SchemaExtensions
-	eIpRoute                                                                     smithy.SchemaExtensions
-	eIpRoute_CidrIp                                                              smithy.SchemaExtensions
-	eIpRoute_CidrIpv6                                                            smithy.SchemaExtensions
-	eIpRoute_Description                                                         smithy.SchemaExtensions
-	eIpRouteInfo                                                                 smithy.SchemaExtensions
-	eIpRouteInfo_DirectoryId                                                     smithy.SchemaExtensions
-	eIpRouteInfo_CidrIp                                                          smithy.SchemaExtensions
-	eIpRouteInfo_CidrIpv6                                                        smithy.SchemaExtensions
-	eIpRouteInfo_IpRouteStatusMsg                                                smithy.SchemaExtensions
-	eIpRouteInfo_AddedDateTime                                                   smithy.SchemaExtensions
-	eIpRouteInfo_IpRouteStatusReason                                             smithy.SchemaExtensions
-	eIpRouteInfo_Description                                                     smithy.SchemaExtensions
-	eIpRouteLimitExceededException                                               smithy.SchemaExtensions
-	eIpRouteLimitExceededException_Message                                       smithy.SchemaExtensions
-	eIpRouteLimitExceededException_RequestId                                     smithy.SchemaExtensions
-	e_IpRoutes                                                                   smithy.SchemaExtensions
-	e_IpRoutes_member                                                            smithy.SchemaExtensions
-	e_IpRoutesInfo                                                               smithy.SchemaExtensions
-	e_IpRoutesInfo_member                                                        smithy.SchemaExtensions
-	eIpRouteStatusMsg                                                            smithy.SchemaExtensions
-	eIpRouteStatusMsg_ADDING                                                     smithy.SchemaExtensions
-	eIpRouteStatusMsg_ADDED                                                      smithy.SchemaExtensions
-	eIpRouteStatusMsg_REMOVING                                                   smithy.SchemaExtensions
-	eIpRouteStatusMsg_REMOVED                                                    smithy.SchemaExtensions
-	eIpRouteStatusMsg_ADD_FAILED                                                 smithy.SchemaExtensions
-	eIpRouteStatusMsg_REMOVE_FAILED                                              smithy.SchemaExtensions
-	e_IpRouteStatusReason                                                        smithy.SchemaExtensions
-	e_Ipv6Addr                                                                   smithy.SchemaExtensions
-	e_IpV6Addrs                                                                  smithy.SchemaExtensions
-	e_IpV6Addrs_member                                                           smithy.SchemaExtensions
-	e_LastUpdateDateTime                                                         smithy.SchemaExtensions
-	e_LastUpdatedDateTime                                                        smithy.SchemaExtensions
-	e_LaunchTime                                                                 smithy.SchemaExtensions
-	eLDAPSSettingInfo                                                            smithy.SchemaExtensions
-	eLDAPSSettingInfo_LDAPSStatus                                                smithy.SchemaExtensions
-	eLDAPSSettingInfo_LDAPSStatusReason                                          smithy.SchemaExtensions
-	eLDAPSSettingInfo_LastUpdatedDateTime                                        smithy.SchemaExtensions
-	e_LDAPSSettingsInfo                                                          smithy.SchemaExtensions
-	e_LDAPSSettingsInfo_member                                                   smithy.SchemaExtensions
-	eLDAPSStatus                                                                 smithy.SchemaExtensions
-	eLDAPSStatus_ENABLING                                                        smithy.SchemaExtensions
-	eLDAPSStatus_ENABLED                                                         smithy.SchemaExtensions
-	eLDAPSStatus_ENABLE_FAILED                                                   smithy.SchemaExtensions
-	eLDAPSStatus_DISABLED                                                        smithy.SchemaExtensions
-	e_LDAPSStatusReason                                                          smithy.SchemaExtensions
-	eLDAPSType                                                                   smithy.SchemaExtensions
-	eLDAPSType_CLIENT                                                            smithy.SchemaExtensions
-	e_LdifContent                                                                smithy.SchemaExtensions
-	e_Limit                                                                      smithy.SchemaExtensions
-	e_LogGroupName                                                               smithy.SchemaExtensions
-	eLogSubscription                                                             smithy.SchemaExtensions
-	eLogSubscription_DirectoryId                                                 smithy.SchemaExtensions
-	eLogSubscription_LogGroupName                                                smithy.SchemaExtensions
-	eLogSubscription_SubscriptionCreatedDateTime                                 smithy.SchemaExtensions
-	e_LogSubscriptions                                                           smithy.SchemaExtensions
-	e_LogSubscriptions_member                                                    smithy.SchemaExtensions
-	e_ManualSnapshotsLimitReached                                                smithy.SchemaExtensions
-	eNetworkType                                                                 smithy.SchemaExtensions
-	eNetworkType_DUAL_STACK                                                      smithy.SchemaExtensions
-	eNetworkType_IPV4_ONLY                                                       smithy.SchemaExtensions
-	eNetworkType_IPV6_ONLY                                                       smithy.SchemaExtensions
-	eNetworkUpdateSettings                                                       smithy.SchemaExtensions
-	eNetworkUpdateSettings_NetworkType                                           smithy.SchemaExtensions
-	eNetworkUpdateSettings_CustomerDnsIpsV6                                      smithy.SchemaExtensions
-	e_NextToken                                                                  smithy.SchemaExtensions
-	eNoAvailableCertificateException                                             smithy.SchemaExtensions
-	eNoAvailableCertificateException_Message                                     smithy.SchemaExtensions
-	eNoAvailableCertificateException_RequestId                                   smithy.SchemaExtensions
-	e_Notes                                                                      smithy.SchemaExtensions
-	e_OCSPUrl                                                                    smithy.SchemaExtensions
-	e_OrganizationalUnitDN                                                       smithy.SchemaExtensions
-	eOrganizationsException                                                      smithy.SchemaExtensions
-	eOrganizationsException_Message                                              smithy.SchemaExtensions
-	eOrganizationsException_RequestId                                            smithy.SchemaExtensions
-	eOSUpdateSettings                                                            smithy.SchemaExtensions
-	eOSUpdateSettings_OSVersion                                                  smithy.SchemaExtensions
-	eOSVersion                                                                   smithy.SchemaExtensions
-	eOSVersion_VERSION_2012                                                      smithy.SchemaExtensions
-	eOSVersion_VERSION_2019                                                      smithy.SchemaExtensions
-	eOwnerDirectoryDescription                                                   smithy.SchemaExtensions
-	eOwnerDirectoryDescription_DirectoryId                                       smithy.SchemaExtensions
-	eOwnerDirectoryDescription_AccountId                                         smithy.SchemaExtensions
-	eOwnerDirectoryDescription_DnsIpAddrs                                        smithy.SchemaExtensions
-	eOwnerDirectoryDescription_DnsIpv6Addrs                                      smithy.SchemaExtensions
-	eOwnerDirectoryDescription_VpcSettings                                       smithy.SchemaExtensions
-	eOwnerDirectoryDescription_RadiusSettings                                    smithy.SchemaExtensions
-	eOwnerDirectoryDescription_RadiusStatus                                      smithy.SchemaExtensions
-	eOwnerDirectoryDescription_NetworkType                                       smithy.SchemaExtensions
-	e_PageLimit                                                                  smithy.SchemaExtensions
-	e_Password                                                                   smithy.SchemaExtensions
-	e_PcaConnectorArn                                                            smithy.SchemaExtensions
-	e_PortNumber                                                                 smithy.SchemaExtensions
-	eRadiusAuthenticationProtocol                                                smithy.SchemaExtensions
-	eRadiusAuthenticationProtocol_PAP                                            smithy.SchemaExtensions
-	eRadiusAuthenticationProtocol_CHAP                                           smithy.SchemaExtensions
-	eRadiusAuthenticationProtocol_MSCHAPV1                                       smithy.SchemaExtensions
-	eRadiusAuthenticationProtocol_MSCHAPV2                                       smithy.SchemaExtensions
-	e_RadiusDisplayLabel                                                         smithy.SchemaExtensions
-	e_RadiusRetries                                                              smithy.SchemaExtensions
-	eRadiusSettings                                                              smithy.SchemaExtensions
-	eRadiusSettings_RadiusServers                                                smithy.SchemaExtensions
-	eRadiusSettings_RadiusServersIpv6                                            smithy.SchemaExtensions
-	eRadiusSettings_RadiusPort                                                   smithy.SchemaExtensions
-	eRadiusSettings_RadiusTimeout                                                smithy.SchemaExtensions
-	eRadiusSettings_RadiusRetries                                                smithy.SchemaExtensions
-	eRadiusSettings_SharedSecret                                                 smithy.SchemaExtensions
-	eRadiusSettings_AuthenticationProtocol                                       smithy.SchemaExtensions
-	eRadiusSettings_DisplayLabel                                                 smithy.SchemaExtensions
-	eRadiusSettings_UseSameUsername                                              smithy.SchemaExtensions
-	e_RadiusSharedSecret                                                         smithy.SchemaExtensions
-	eRadiusStatus                                                                smithy.SchemaExtensions
-	eRadiusStatus_CREATING                                                       smithy.SchemaExtensions
-	eRadiusStatus_COMPLETED                                                      smithy.SchemaExtensions
-	eRadiusStatus_FAILED                                                         smithy.SchemaExtensions
-	e_RadiusTimeout                                                              smithy.SchemaExtensions
-	eRegionDescription                                                           smithy.SchemaExtensions
-	eRegionDescription_DirectoryId                                               smithy.SchemaExtensions
-	eRegionDescription_RegionName                                                smithy.SchemaExtensions
-	eRegionDescription_RegionType                                                smithy.SchemaExtensions
-	eRegionDescription_Status                                                    smithy.SchemaExtensions
-	eRegionDescription_VpcSettings                                               smithy.SchemaExtensions
-	eRegionDescription_DesiredNumberOfDomainControllers                          smithy.SchemaExtensions
-	eRegionDescription_LaunchTime                                                smithy.SchemaExtensions
-	eRegionDescription_StatusLastUpdatedDateTime                                 smithy.SchemaExtensions
-	eRegionDescription_LastUpdatedDateTime                                       smithy.SchemaExtensions
-	eRegionLimitExceededException                                                smithy.SchemaExtensions
-	eRegionLimitExceededException_Message                                        smithy.SchemaExtensions
-	eRegionLimitExceededException_RequestId                                      smithy.SchemaExtensions
-	e_RegionName                                                                 smithy.SchemaExtensions
-	e_RegionsDescription                                                         smithy.SchemaExtensions
-	e_RegionsDescription_member                                                  smithy.SchemaExtensions
-	eRegionsInfo                                                                 smithy.SchemaExtensions
-	eRegionsInfo_PrimaryRegion                                                   smithy.SchemaExtensions
-	eRegionsInfo_AdditionalRegions                                               smithy.SchemaExtensions
-	eRegionType                                                                  smithy.SchemaExtensions
-	eRegionType_PRIMARY                                                          smithy.SchemaExtensions
-	eRegionType_ADDITIONAL                                                       smithy.SchemaExtensions
-	e_RemoteDomainName                                                           smithy.SchemaExtensions
-	e_RemoteDomainNames                                                          smithy.SchemaExtensions
-	e_RemoteDomainNames_member                                                   smithy.SchemaExtensions
-	eReplicationScope                                                            smithy.SchemaExtensions
-	eReplicationScope_Domain                                                     smithy.SchemaExtensions
-	e_RequestId                                                                  smithy.SchemaExtensions
-	e_ResourceId                                                                 smithy.SchemaExtensions
-	e_SchemaExtensionId                                                          smithy.SchemaExtensions
-	eSchemaExtensionInfo                                                         smithy.SchemaExtensions
-	eSchemaExtensionInfo_DirectoryId                                             smithy.SchemaExtensions
-	eSchemaExtensionInfo_SchemaExtensionId                                       smithy.SchemaExtensions
-	eSchemaExtensionInfo_Description                                             smithy.SchemaExtensions
-	eSchemaExtensionInfo_SchemaExtensionStatus                                   smithy.SchemaExtensions
-	eSchemaExtensionInfo_SchemaExtensionStatusReason                             smithy.SchemaExtensions
-	eSchemaExtensionInfo_StartDateTime                                           smithy.SchemaExtensions
-	eSchemaExtensionInfo_EndDateTime                                             smithy.SchemaExtensions
-	e_SchemaExtensionsInfo                                                       smithy.SchemaExtensions
-	e_SchemaExtensionsInfo_member                                                smithy.SchemaExtensions
-	eSchemaExtensionStatus                                                       smithy.SchemaExtensions
-	eSchemaExtensionStatus_INITIALIZING                                          smithy.SchemaExtensions
-	eSchemaExtensionStatus_CREATING_SNAPSHOT                                     smithy.SchemaExtensions
-	eSchemaExtensionStatus_UPDATING_SCHEMA                                       smithy.SchemaExtensions
-	eSchemaExtensionStatus_REPLICATING                                           smithy.SchemaExtensions
-	eSchemaExtensionStatus_CANCEL_IN_PROGRESS                                    smithy.SchemaExtensions
-	eSchemaExtensionStatus_ROLLBACK_IN_PROGRESS                                  smithy.SchemaExtensions
-	eSchemaExtensionStatus_CANCELLED                                             smithy.SchemaExtensions
-	eSchemaExtensionStatus_FAILED                                                smithy.SchemaExtensions
-	eSchemaExtensionStatus_COMPLETED                                             smithy.SchemaExtensions
-	e_SchemaExtensionStatusReason                                                smithy.SchemaExtensions
-	e_SecretArn                                                                  smithy.SchemaExtensions
-	e_SecurityGroupId                                                            smithy.SchemaExtensions
-	e_SecurityGroupIds                                                           smithy.SchemaExtensions
-	e_SecurityGroupIds_member                                                    smithy.SchemaExtensions
-	eSelectiveAuth                                                               smithy.SchemaExtensions
-	eSelectiveAuth_ENABLED                                                       smithy.SchemaExtensions
-	eSelectiveAuth_DISABLED                                                      smithy.SchemaExtensions
-	e_Server                                                                     smithy.SchemaExtensions
-	e_Servers                                                                    smithy.SchemaExtensions
-	e_Servers_member                                                             smithy.SchemaExtensions
-	eServiceException                                                            smithy.SchemaExtensions
-	eServiceException_Message                                                    smithy.SchemaExtensions
-	eServiceException_RequestId                                                  smithy.SchemaExtensions
-	eSetting                                                                     smithy.SchemaExtensions
-	eSetting_Name                                                                smithy.SchemaExtensions
-	eSetting_Value                                                               smithy.SchemaExtensions
-	e_SettingEntries                                                             smithy.SchemaExtensions
-	e_SettingEntries_member                                                      smithy.SchemaExtensions
-	eSettingEntry                                                                smithy.SchemaExtensions
-	eSettingEntry_Type                                                           smithy.SchemaExtensions
-	eSettingEntry_Name                                                           smithy.SchemaExtensions
-	eSettingEntry_AllowedValues                                                  smithy.SchemaExtensions
-	eSettingEntry_AppliedValue                                                   smithy.SchemaExtensions
-	eSettingEntry_RequestedValue                                                 smithy.SchemaExtensions
-	eSettingEntry_RequestStatus                                                  smithy.SchemaExtensions
-	eSettingEntry_RequestDetailedStatus                                          smithy.SchemaExtensions
-	eSettingEntry_RequestStatusMessage                                           smithy.SchemaExtensions
-	eSettingEntry_LastUpdatedDateTime                                            smithy.SchemaExtensions
-	eSettingEntry_LastRequestedDateTime                                          smithy.SchemaExtensions
-	eSettingEntry_DataType                                                       smithy.SchemaExtensions
-	e_Settings                                                                   smithy.SchemaExtensions
-	e_Settings_member                                                            smithy.SchemaExtensions
-	e_SharedDirectories                                                          smithy.SchemaExtensions
-	e_SharedDirectories_member                                                   smithy.SchemaExtensions
-	eSharedDirectory                                                             smithy.SchemaExtensions
-	eSharedDirectory_OwnerAccountId                                              smithy.SchemaExtensions
-	eSharedDirectory_OwnerDirectoryId                                            smithy.SchemaExtensions
-	eSharedDirectory_ShareMethod                                                 smithy.SchemaExtensions
-	eSharedDirectory_SharedAccountId                                             smithy.SchemaExtensions
-	eSharedDirectory_SharedDirectoryId                                           smithy.SchemaExtensions
-	eSharedDirectory_ShareStatus                                                 smithy.SchemaExtensions
-	eSharedDirectory_ShareNotes                                                  smithy.SchemaExtensions
-	eSharedDirectory_CreatedDateTime                                             smithy.SchemaExtensions
-	eSharedDirectory_LastUpdatedDateTime                                         smithy.SchemaExtensions
-	eShareLimitExceededException                                                 smithy.SchemaExtensions
-	eShareLimitExceededException_Message                                         smithy.SchemaExtensions
-	eShareLimitExceededException_RequestId                                       smithy.SchemaExtensions
-	eShareMethod                                                                 smithy.SchemaExtensions
-	eShareMethod_ORGANIZATIONS                                                   smithy.SchemaExtensions
-	eShareMethod_HANDSHAKE                                                       smithy.SchemaExtensions
-	eShareStatus                                                                 smithy.SchemaExtensions
-	eShareStatus_SHARED                                                          smithy.SchemaExtensions
-	eShareStatus_PENDING_ACCEPTANCE                                              smithy.SchemaExtensions
-	eShareStatus_REJECTED                                                        smithy.SchemaExtensions
-	eShareStatus_REJECTING                                                       smithy.SchemaExtensions
-	eShareStatus_REJECT_FAILED                                                   smithy.SchemaExtensions
-	eShareStatus_SHARING                                                         smithy.SchemaExtensions
-	eShareStatus_SHARE_FAILED                                                    smithy.SchemaExtensions
-	eShareStatus_DELETED                                                         smithy.SchemaExtensions
-	eShareStatus_DELETING                                                        smithy.SchemaExtensions
-	eShareTarget                                                                 smithy.SchemaExtensions
-	eShareTarget_Id                                                              smithy.SchemaExtensions
-	eShareTarget_Type                                                            smithy.SchemaExtensions
-	e_SID                                                                        smithy.SchemaExtensions
-	eSnapshot                                                                    smithy.SchemaExtensions
-	eSnapshot_DirectoryId                                                        smithy.SchemaExtensions
-	eSnapshot_SnapshotId                                                         smithy.SchemaExtensions
-	eSnapshot_Type                                                               smithy.SchemaExtensions
-	eSnapshot_Name                                                               smithy.SchemaExtensions
-	eSnapshot_Status                                                             smithy.SchemaExtensions
-	eSnapshot_StartTime                                                          smithy.SchemaExtensions
-	e_SnapshotId                                                                 smithy.SchemaExtensions
-	e_SnapshotIds                                                                smithy.SchemaExtensions
-	e_SnapshotIds_member                                                         smithy.SchemaExtensions
-	eSnapshotLimitExceededException                                              smithy.SchemaExtensions
-	eSnapshotLimitExceededException_Message                                      smithy.SchemaExtensions
-	eSnapshotLimitExceededException_RequestId                                    smithy.SchemaExtensions
-	eSnapshotLimits                                                              smithy.SchemaExtensions
-	eSnapshotLimits_ManualSnapshotsLimit                                         smithy.SchemaExtensions
-	eSnapshotLimits_ManualSnapshotsCurrentCount                                  smithy.SchemaExtensions
-	eSnapshotLimits_ManualSnapshotsLimitReached                                  smithy.SchemaExtensions
-	e_SnapshotName                                                               smithy.SchemaExtensions
-	e_Snapshots                                                                  smithy.SchemaExtensions
-	e_Snapshots_member                                                           smithy.SchemaExtensions
-	eSnapshotStatus                                                              smithy.SchemaExtensions
-	eSnapshotStatus_CREATING                                                     smithy.SchemaExtensions
-	eSnapshotStatus_COMPLETED                                                    smithy.SchemaExtensions
-	eSnapshotStatus_FAILED                                                       smithy.SchemaExtensions
-	eSnapshotType                                                                smithy.SchemaExtensions
-	eSnapshotType_AUTO                                                           smithy.SchemaExtensions
-	eSnapshotType_MANUAL                                                         smithy.SchemaExtensions
-	e_SsoEnabled                                                                 smithy.SchemaExtensions
-	e_StageReason                                                                smithy.SchemaExtensions
-	e_StartDateTime                                                              smithy.SchemaExtensions
-	e_StartTime                                                                  smithy.SchemaExtensions
-	e_StateLastUpdatedDateTime                                                   smithy.SchemaExtensions
-	e_SubnetId                                                                   smithy.SchemaExtensions
-	e_SubnetIds                                                                  smithy.SchemaExtensions
-	e_SubnetIds_member                                                           smithy.SchemaExtensions
-	e_SubscriptionCreatedDateTime                                                smithy.SchemaExtensions
-	eTag                                                                         smithy.SchemaExtensions
-	eTag_Key                                                                     smithy.SchemaExtensions
-	eTag_Value                                                                   smithy.SchemaExtensions
-	e_TagKey                                                                     smithy.SchemaExtensions
-	e_TagKeys                                                                    smithy.SchemaExtensions
-	e_TagKeys_member                                                             smithy.SchemaExtensions
-	eTagLimitExceededException                                                   smithy.SchemaExtensions
-	eTagLimitExceededException_Message                                           smithy.SchemaExtensions
-	eTagLimitExceededException_RequestId                                         smithy.SchemaExtensions
-	e_Tags                                                                       smithy.SchemaExtensions
-	e_Tags_member                                                                smithy.SchemaExtensions
-	e_TagValue                                                                   smithy.SchemaExtensions
-	e_TargetId                                                                   smithy.SchemaExtensions
-	eTargetType                                                                  smithy.SchemaExtensions
-	eTargetType_ACCOUNT                                                          smithy.SchemaExtensions
-	e_TopicArn                                                                   smithy.SchemaExtensions
-	e_TopicName                                                                  smithy.SchemaExtensions
-	e_TopicNames                                                                 smithy.SchemaExtensions
-	e_TopicNames_member                                                          smithy.SchemaExtensions
-	eTopicStatus                                                                 smithy.SchemaExtensions
-	eTopicStatus_REGISTERED                                                      smithy.SchemaExtensions
-	eTopicStatus_TOPIC_NOT_FOUND                                                 smithy.SchemaExtensions
-	eTopicStatus_FAILED                                                          smithy.SchemaExtensions
-	eTopicStatus_DELETED                                                         smithy.SchemaExtensions
-	eTrust                                                                       smithy.SchemaExtensions
-	eTrust_DirectoryId                                                           smithy.SchemaExtensions
-	eTrust_TrustId                                                               smithy.SchemaExtensions
-	eTrust_RemoteDomainName                                                      smithy.SchemaExtensions
-	eTrust_TrustType                                                             smithy.SchemaExtensions
-	eTrust_TrustDirection                                                        smithy.SchemaExtensions
-	eTrust_TrustState                                                            smithy.SchemaExtensions
-	eTrust_CreatedDateTime                                                       smithy.SchemaExtensions
-	eTrust_LastUpdatedDateTime                                                   smithy.SchemaExtensions
-	eTrust_StateLastUpdatedDateTime                                              smithy.SchemaExtensions
-	eTrust_TrustStateReason                                                      smithy.SchemaExtensions
-	eTrust_SelectiveAuth                                                         smithy.SchemaExtensions
-	eTrustDirection                                                              smithy.SchemaExtensions
-	eTrustDirection_ONE_WAY_OUTGOING                                             smithy.SchemaExtensions
-	eTrustDirection_ONE_WAY_INCOMING                                             smithy.SchemaExtensions
-	eTrustDirection_TWO_WAY                                                      smithy.SchemaExtensions
-	e_TrustId                                                                    smithy.SchemaExtensions
-	e_TrustIds                                                                   smithy.SchemaExtensions
-	e_TrustIds_member                                                            smithy.SchemaExtensions
-	e_TrustPassword                                                              smithy.SchemaExtensions
-	e_Trusts                                                                     smithy.SchemaExtensions
-	e_Trusts_member                                                              smithy.SchemaExtensions
-	eTrustState                                                                  smithy.SchemaExtensions
-	eTrustState_CREATING                                                         smithy.SchemaExtensions
-	eTrustState_CREATED                                                          smithy.SchemaExtensions
-	eTrustState_VERIFYING                                                        smithy.SchemaExtensions
-	eTrustState_VERIFY_FAILED                                                    smithy.SchemaExtensions
-	eTrustState_VERIFIED                                                         smithy.SchemaExtensions
-	eTrustState_UPDATING                                                         smithy.SchemaExtensions
-	eTrustState_UPDATE_FAILED                                                    smithy.SchemaExtensions
-	eTrustState_UPDATED                                                          smithy.SchemaExtensions
-	eTrustState_DELETING                                                         smithy.SchemaExtensions
-	eTrustState_DELETED                                                          smithy.SchemaExtensions
-	eTrustState_FAILED                                                           smithy.SchemaExtensions
-	e_TrustStateReason                                                           smithy.SchemaExtensions
-	eTrustType                                                                   smithy.SchemaExtensions
-	eTrustType_FOREST                                                            smithy.SchemaExtensions
-	eTrustType_EXTERNAL                                                          smithy.SchemaExtensions
-	eUnshareTarget                                                               smithy.SchemaExtensions
-	eUnshareTarget_Id                                                            smithy.SchemaExtensions
-	eUnshareTarget_Type                                                          smithy.SchemaExtensions
-	eUnsupportedOperationException                                               smithy.SchemaExtensions
-	eUnsupportedOperationException_Message                                       smithy.SchemaExtensions
-	eUnsupportedOperationException_RequestId                                     smithy.SchemaExtensions
-	eUnsupportedSettingsException                                                smithy.SchemaExtensions
-	eUnsupportedSettingsException_Message                                        smithy.SchemaExtensions
-	eUnsupportedSettingsException_RequestId                                      smithy.SchemaExtensions
-	e_UpdateActivities                                                           smithy.SchemaExtensions
-	e_UpdateActivities_member                                                    smithy.SchemaExtensions
-	eUpdateInfoEntry                                                             smithy.SchemaExtensions
-	eUpdateInfoEntry_Region                                                      smithy.SchemaExtensions
-	eUpdateInfoEntry_Status                                                      smithy.SchemaExtensions
-	eUpdateInfoEntry_StatusReason                                                smithy.SchemaExtensions
-	eUpdateInfoEntry_InitiatedBy                                                 smithy.SchemaExtensions
-	eUpdateInfoEntry_NewValue                                                    smithy.SchemaExtensions
-	eUpdateInfoEntry_PreviousValue                                               smithy.SchemaExtensions
-	eUpdateInfoEntry_StartTime                                                   smithy.SchemaExtensions
-	eUpdateInfoEntry_LastUpdatedDateTime                                         smithy.SchemaExtensions
-	e_UpdateSecurityGroupForDirectoryControllers                                 smithy.SchemaExtensions
-	eUpdateStatus                                                                smithy.SchemaExtensions
-	eUpdateStatus_UPDATED                                                        smithy.SchemaExtensions
-	eUpdateStatus_UPDATING                                                       smithy.SchemaExtensions
-	eUpdateStatus_UPDATE_FAILED                                                  smithy.SchemaExtensions
-	e_UpdateStatusReason                                                         smithy.SchemaExtensions
-	eUpdateType                                                                  smithy.SchemaExtensions
-	eUpdateType_OS                                                               smithy.SchemaExtensions
-	eUpdateType_NETWORK                                                          smithy.SchemaExtensions
-	eUpdateType_SIZE                                                             smithy.SchemaExtensions
-	eUpdateValue                                                                 smithy.SchemaExtensions
-	eUpdateValue_OSUpdateSettings                                                smithy.SchemaExtensions
-	eUserDoesNotExistException                                                   smithy.SchemaExtensions
-	eUserDoesNotExistException_Message                                           smithy.SchemaExtensions
-	eUserDoesNotExistException_RequestId                                         smithy.SchemaExtensions
-	e_UserName                                                                   smithy.SchemaExtensions
-	e_UserPassword                                                               smithy.SchemaExtensions
-	e_UseSameUsername                                                            smithy.SchemaExtensions
-	e_VpcId                                                                      smithy.SchemaExtensions
-	eAcceptSharedDirectoryRequest                                                smithy.SchemaExtensions
-	eAcceptSharedDirectoryRequest_SharedDirectoryId                              smithy.SchemaExtensions
-	eAcceptSharedDirectoryResult                                                 smithy.SchemaExtensions
-	eAcceptSharedDirectoryResult_SharedDirectory                                 smithy.SchemaExtensions
-	eAddIpRoutesRequest                                                          smithy.SchemaExtensions
-	eAddIpRoutesRequest_DirectoryId                                              smithy.SchemaExtensions
-	eAddIpRoutesRequest_IpRoutes                                                 smithy.SchemaExtensions
-	eAddIpRoutesRequest_UpdateSecurityGroupForDirectoryControllers               smithy.SchemaExtensions
-	eAddIpRoutesResult                                                           smithy.SchemaExtensions
-	eAddRegionRequest                                                            smithy.SchemaExtensions
-	eAddRegionRequest_DirectoryId                                                smithy.SchemaExtensions
-	eAddRegionRequest_RegionName                                                 smithy.SchemaExtensions
-	eAddRegionRequest_VPCSettings                                                smithy.SchemaExtensions
-	eAddRegionResult                                                             smithy.SchemaExtensions
-	eAddTagsToResourceRequest                                                    smithy.SchemaExtensions
-	eAddTagsToResourceRequest_ResourceId                                         smithy.SchemaExtensions
-	eAddTagsToResourceRequest_Tags                                               smithy.SchemaExtensions
-	eAddTagsToResourceResult                                                     smithy.SchemaExtensions
-	eCancelSchemaExtensionRequest                                                smithy.SchemaExtensions
-	eCancelSchemaExtensionRequest_DirectoryId                                    smithy.SchemaExtensions
-	eCancelSchemaExtensionRequest_SchemaExtensionId                              smithy.SchemaExtensions
-	eCancelSchemaExtensionResult                                                 smithy.SchemaExtensions
-	eConnectDirectoryRequest                                                     smithy.SchemaExtensions
-	eConnectDirectoryRequest_Name                                                smithy.SchemaExtensions
-	eConnectDirectoryRequest_ShortName                                           smithy.SchemaExtensions
-	eConnectDirectoryRequest_Password                                            smithy.SchemaExtensions
-	eConnectDirectoryRequest_Description                                         smithy.SchemaExtensions
-	eConnectDirectoryRequest_Size                                                smithy.SchemaExtensions
-	eConnectDirectoryRequest_ConnectSettings                                     smithy.SchemaExtensions
-	eConnectDirectoryRequest_Tags                                                smithy.SchemaExtensions
-	eConnectDirectoryRequest_NetworkType                                         smithy.SchemaExtensions
-	eConnectDirectoryResult                                                      smithy.SchemaExtensions
-	eConnectDirectoryResult_DirectoryId                                          smithy.SchemaExtensions
-	eCreateAliasRequest                                                          smithy.SchemaExtensions
-	eCreateAliasRequest_DirectoryId                                              smithy.SchemaExtensions
-	eCreateAliasRequest_Alias                                                    smithy.SchemaExtensions
-	eCreateAliasResult                                                           smithy.SchemaExtensions
-	eCreateAliasResult_DirectoryId                                               smithy.SchemaExtensions
-	eCreateAliasResult_Alias                                                     smithy.SchemaExtensions
-	eCreateComputerRequest                                                       smithy.SchemaExtensions
-	eCreateComputerRequest_DirectoryId                                           smithy.SchemaExtensions
-	eCreateComputerRequest_ComputerName                                          smithy.SchemaExtensions
-	eCreateComputerRequest_Password                                              smithy.SchemaExtensions
-	eCreateComputerRequest_OrganizationalUnitDistinguishedName                   smithy.SchemaExtensions
-	eCreateComputerRequest_ComputerAttributes                                    smithy.SchemaExtensions
-	eCreateComputerResult                                                        smithy.SchemaExtensions
-	eCreateComputerResult_Computer                                               smithy.SchemaExtensions
-	eCreateConditionalForwarderRequest                                           smithy.SchemaExtensions
-	eCreateConditionalForwarderRequest_DirectoryId                               smithy.SchemaExtensions
-	eCreateConditionalForwarderRequest_RemoteDomainName                          smithy.SchemaExtensions
-	eCreateConditionalForwarderRequest_DnsIpAddrs                                smithy.SchemaExtensions
-	eCreateConditionalForwarderRequest_DnsIpv6Addrs                              smithy.SchemaExtensions
-	eCreateConditionalForwarderResult                                            smithy.SchemaExtensions
-	eCreateDirectoryRequest                                                      smithy.SchemaExtensions
-	eCreateDirectoryRequest_Name                                                 smithy.SchemaExtensions
-	eCreateDirectoryRequest_ShortName                                            smithy.SchemaExtensions
-	eCreateDirectoryRequest_Password                                             smithy.SchemaExtensions
-	eCreateDirectoryRequest_Description                                          smithy.SchemaExtensions
-	eCreateDirectoryRequest_Size                                                 smithy.SchemaExtensions
-	eCreateDirectoryRequest_VpcSettings                                          smithy.SchemaExtensions
-	eCreateDirectoryRequest_Tags                                                 smithy.SchemaExtensions
-	eCreateDirectoryRequest_NetworkType                                          smithy.SchemaExtensions
-	eCreateDirectoryResult                                                       smithy.SchemaExtensions
-	eCreateDirectoryResult_DirectoryId                                           smithy.SchemaExtensions
-	eCreateHybridADRequest                                                       smithy.SchemaExtensions
-	eCreateHybridADRequest_SecretArn                                             smithy.SchemaExtensions
-	eCreateHybridADRequest_AssessmentId                                          smithy.SchemaExtensions
-	eCreateHybridADRequest_Tags                                                  smithy.SchemaExtensions
-	eCreateHybridADResult                                                        smithy.SchemaExtensions
-	eCreateHybridADResult_DirectoryId                                            smithy.SchemaExtensions
-	eCreateLogSubscriptionRequest                                                smithy.SchemaExtensions
-	eCreateLogSubscriptionRequest_DirectoryId                                    smithy.SchemaExtensions
-	eCreateLogSubscriptionRequest_LogGroupName                                   smithy.SchemaExtensions
-	eCreateLogSubscriptionResult                                                 smithy.SchemaExtensions
-	eCreateMicrosoftADRequest                                                    smithy.SchemaExtensions
-	eCreateMicrosoftADRequest_Name                                               smithy.SchemaExtensions
-	eCreateMicrosoftADRequest_ShortName                                          smithy.SchemaExtensions
-	eCreateMicrosoftADRequest_Password                                           smithy.SchemaExtensions
-	eCreateMicrosoftADRequest_Description                                        smithy.SchemaExtensions
-	eCreateMicrosoftADRequest_VpcSettings                                        smithy.SchemaExtensions
-	eCreateMicrosoftADRequest_Edition                                            smithy.SchemaExtensions
-	eCreateMicrosoftADRequest_Tags                                               smithy.SchemaExtensions
-	eCreateMicrosoftADRequest_NetworkType                                        smithy.SchemaExtensions
-	eCreateMicrosoftADResult                                                     smithy.SchemaExtensions
-	eCreateMicrosoftADResult_DirectoryId                                         smithy.SchemaExtensions
-	eCreateSnapshotRequest                                                       smithy.SchemaExtensions
-	eCreateSnapshotRequest_DirectoryId                                           smithy.SchemaExtensions
-	eCreateSnapshotRequest_Name                                                  smithy.SchemaExtensions
-	eCreateSnapshotResult                                                        smithy.SchemaExtensions
-	eCreateSnapshotResult_SnapshotId                                             smithy.SchemaExtensions
-	eCreateTrustRequest                                                          smithy.SchemaExtensions
-	eCreateTrustRequest_DirectoryId                                              smithy.SchemaExtensions
-	eCreateTrustRequest_RemoteDomainName                                         smithy.SchemaExtensions
-	eCreateTrustRequest_TrustPassword                                            smithy.SchemaExtensions
-	eCreateTrustRequest_TrustDirection                                           smithy.SchemaExtensions
-	eCreateTrustRequest_TrustType                                                smithy.SchemaExtensions
-	eCreateTrustRequest_ConditionalForwarderIpAddrs                              smithy.SchemaExtensions
-	eCreateTrustRequest_ConditionalForwarderIpv6Addrs                            smithy.SchemaExtensions
-	eCreateTrustRequest_SelectiveAuth                                            smithy.SchemaExtensions
-	eCreateTrustResult                                                           smithy.SchemaExtensions
-	eCreateTrustResult_TrustId                                                   smithy.SchemaExtensions
-	eDeleteADAssessmentRequest                                                   smithy.SchemaExtensions
-	eDeleteADAssessmentRequest_AssessmentId                                      smithy.SchemaExtensions
-	eDeleteADAssessmentResult                                                    smithy.SchemaExtensions
-	eDeleteADAssessmentResult_AssessmentId                                       smithy.SchemaExtensions
-	eDeleteConditionalForwarderRequest                                           smithy.SchemaExtensions
-	eDeleteConditionalForwarderRequest_DirectoryId                               smithy.SchemaExtensions
-	eDeleteConditionalForwarderRequest_RemoteDomainName                          smithy.SchemaExtensions
-	eDeleteConditionalForwarderResult                                            smithy.SchemaExtensions
-	eDeleteDirectoryRequest                                                      smithy.SchemaExtensions
-	eDeleteDirectoryRequest_DirectoryId                                          smithy.SchemaExtensions
-	eDeleteDirectoryResult                                                       smithy.SchemaExtensions
-	eDeleteDirectoryResult_DirectoryId                                           smithy.SchemaExtensions
-	eDeleteLogSubscriptionRequest                                                smithy.SchemaExtensions
-	eDeleteLogSubscriptionRequest_DirectoryId                                    smithy.SchemaExtensions
-	eDeleteLogSubscriptionResult                                                 smithy.SchemaExtensions
-	eDeleteSnapshotRequest                                                       smithy.SchemaExtensions
-	eDeleteSnapshotRequest_SnapshotId                                            smithy.SchemaExtensions
-	eDeleteSnapshotResult                                                        smithy.SchemaExtensions
-	eDeleteSnapshotResult_SnapshotId                                             smithy.SchemaExtensions
-	eDeleteTrustRequest                                                          smithy.SchemaExtensions
-	eDeleteTrustRequest_TrustId                                                  smithy.SchemaExtensions
-	eDeleteTrustRequest_DeleteAssociatedConditionalForwarder                     smithy.SchemaExtensions
-	eDeleteTrustResult                                                           smithy.SchemaExtensions
-	eDeleteTrustResult_TrustId                                                   smithy.SchemaExtensions
-	eDeregisterCertificateRequest                                                smithy.SchemaExtensions
-	eDeregisterCertificateRequest_DirectoryId                                    smithy.SchemaExtensions
-	eDeregisterCertificateRequest_CertificateId                                  smithy.SchemaExtensions
-	eDeregisterCertificateResult                                                 smithy.SchemaExtensions
-	eDeregisterEventTopicRequest                                                 smithy.SchemaExtensions
-	eDeregisterEventTopicRequest_DirectoryId                                     smithy.SchemaExtensions
-	eDeregisterEventTopicRequest_TopicName                                       smithy.SchemaExtensions
-	eDeregisterEventTopicResult                                                  smithy.SchemaExtensions
-	eDescribeADAssessmentRequest                                                 smithy.SchemaExtensions
-	eDescribeADAssessmentRequest_AssessmentId                                    smithy.SchemaExtensions
-	eDescribeADAssessmentResult                                                  smithy.SchemaExtensions
-	eDescribeADAssessmentResult_Assessment                                       smithy.SchemaExtensions
-	eDescribeADAssessmentResult_AssessmentReports                                smithy.SchemaExtensions
-	eDescribeCAEnrollmentPolicyRequest                                           smithy.SchemaExtensions
-	eDescribeCAEnrollmentPolicyRequest_DirectoryId                               smithy.SchemaExtensions
-	eDescribeCAEnrollmentPolicyResult                                            smithy.SchemaExtensions
-	eDescribeCAEnrollmentPolicyResult_DirectoryId                                smithy.SchemaExtensions
-	eDescribeCAEnrollmentPolicyResult_PcaConnectorArn                            smithy.SchemaExtensions
-	eDescribeCAEnrollmentPolicyResult_CaEnrollmentPolicyStatus                   smithy.SchemaExtensions
-	eDescribeCAEnrollmentPolicyResult_LastUpdatedDateTime                        smithy.SchemaExtensions
-	eDescribeCAEnrollmentPolicyResult_CaEnrollmentPolicyStatusReason             smithy.SchemaExtensions
-	eDescribeCertificateRequest                                                  smithy.SchemaExtensions
-	eDescribeCertificateRequest_DirectoryId                                      smithy.SchemaExtensions
-	eDescribeCertificateRequest_CertificateId                                    smithy.SchemaExtensions
-	eDescribeCertificateResult                                                   smithy.SchemaExtensions
-	eDescribeCertificateResult_Certificate                                       smithy.SchemaExtensions
-	eDescribeClientAuthenticationSettingsRequest                                 smithy.SchemaExtensions
-	eDescribeClientAuthenticationSettingsRequest_DirectoryId                     smithy.SchemaExtensions
-	eDescribeClientAuthenticationSettingsRequest_Type                            smithy.SchemaExtensions
-	eDescribeClientAuthenticationSettingsRequest_NextToken                       smithy.SchemaExtensions
-	eDescribeClientAuthenticationSettingsRequest_Limit                           smithy.SchemaExtensions
-	eDescribeClientAuthenticationSettingsResult                                  smithy.SchemaExtensions
-	eDescribeClientAuthenticationSettingsResult_ClientAuthenticationSettingsInfo smithy.SchemaExtensions
-	eDescribeClientAuthenticationSettingsResult_NextToken                        smithy.SchemaExtensions
-	eDescribeConditionalForwardersRequest                                        smithy.SchemaExtensions
-	eDescribeConditionalForwardersRequest_DirectoryId                            smithy.SchemaExtensions
-	eDescribeConditionalForwardersRequest_RemoteDomainNames                      smithy.SchemaExtensions
-	eDescribeConditionalForwardersResult                                         smithy.SchemaExtensions
-	eDescribeConditionalForwardersResult_ConditionalForwarders                   smithy.SchemaExtensions
-	eDescribeDirectoriesRequest                                                  smithy.SchemaExtensions
-	eDescribeDirectoriesRequest_DirectoryIds                                     smithy.SchemaExtensions
-	eDescribeDirectoriesRequest_NextToken                                        smithy.SchemaExtensions
-	eDescribeDirectoriesRequest_Limit                                            smithy.SchemaExtensions
-	eDescribeDirectoriesResult                                                   smithy.SchemaExtensions
-	eDescribeDirectoriesResult_DirectoryDescriptions                             smithy.SchemaExtensions
-	eDescribeDirectoriesResult_NextToken                                         smithy.SchemaExtensions
-	eDescribeDirectoryDataAccessRequest                                          smithy.SchemaExtensions
-	eDescribeDirectoryDataAccessRequest_DirectoryId                              smithy.SchemaExtensions
-	eDescribeDirectoryDataAccessResult                                           smithy.SchemaExtensions
-	eDescribeDirectoryDataAccessResult_DataAccessStatus                          smithy.SchemaExtensions
-	eDescribeDomainControllersRequest                                            smithy.SchemaExtensions
-	eDescribeDomainControllersRequest_DirectoryId                                smithy.SchemaExtensions
-	eDescribeDomainControllersRequest_DomainControllerIds                        smithy.SchemaExtensions
-	eDescribeDomainControllersRequest_NextToken                                  smithy.SchemaExtensions
-	eDescribeDomainControllersRequest_Limit                                      smithy.SchemaExtensions
-	eDescribeDomainControllersResult                                             smithy.SchemaExtensions
-	eDescribeDomainControllersResult_DomainControllers                           smithy.SchemaExtensions
-	eDescribeDomainControllersResult_NextToken                                   smithy.SchemaExtensions
-	eDescribeEventTopicsRequest                                                  smithy.SchemaExtensions
-	eDescribeEventTopicsRequest_DirectoryId                                      smithy.SchemaExtensions
-	eDescribeEventTopicsRequest_TopicNames                                       smithy.SchemaExtensions
-	eDescribeEventTopicsResult                                                   smithy.SchemaExtensions
-	eDescribeEventTopicsResult_EventTopics                                       smithy.SchemaExtensions
-	eDescribeHybridADUpdateRequest                                               smithy.SchemaExtensions
-	eDescribeHybridADUpdateRequest_DirectoryId                                   smithy.SchemaExtensions
-	eDescribeHybridADUpdateRequest_UpdateType                                    smithy.SchemaExtensions
-	eDescribeHybridADUpdateRequest_NextToken                                     smithy.SchemaExtensions
-	eDescribeHybridADUpdateResult                                                smithy.SchemaExtensions
-	eDescribeHybridADUpdateResult_UpdateActivities                               smithy.SchemaExtensions
-	eDescribeHybridADUpdateResult_NextToken                                      smithy.SchemaExtensions
-	eDescribeLDAPSSettingsRequest                                                smithy.SchemaExtensions
-	eDescribeLDAPSSettingsRequest_DirectoryId                                    smithy.SchemaExtensions
-	eDescribeLDAPSSettingsRequest_Type                                           smithy.SchemaExtensions
-	eDescribeLDAPSSettingsRequest_NextToken                                      smithy.SchemaExtensions
-	eDescribeLDAPSSettingsRequest_Limit                                          smithy.SchemaExtensions
-	eDescribeLDAPSSettingsResult                                                 smithy.SchemaExtensions
-	eDescribeLDAPSSettingsResult_LDAPSSettingsInfo                               smithy.SchemaExtensions
-	eDescribeLDAPSSettingsResult_NextToken                                       smithy.SchemaExtensions
-	eDescribeRegionsRequest                                                      smithy.SchemaExtensions
-	eDescribeRegionsRequest_DirectoryId                                          smithy.SchemaExtensions
-	eDescribeRegionsRequest_RegionName                                           smithy.SchemaExtensions
-	eDescribeRegionsRequest_NextToken                                            smithy.SchemaExtensions
-	eDescribeRegionsResult                                                       smithy.SchemaExtensions
-	eDescribeRegionsResult_RegionsDescription                                    smithy.SchemaExtensions
-	eDescribeRegionsResult_NextToken                                             smithy.SchemaExtensions
-	eDescribeSettingsRequest                                                     smithy.SchemaExtensions
-	eDescribeSettingsRequest_DirectoryId                                         smithy.SchemaExtensions
-	eDescribeSettingsRequest_Status                                              smithy.SchemaExtensions
-	eDescribeSettingsRequest_NextToken                                           smithy.SchemaExtensions
-	eDescribeSettingsResult                                                      smithy.SchemaExtensions
-	eDescribeSettingsResult_DirectoryId                                          smithy.SchemaExtensions
-	eDescribeSettingsResult_SettingEntries                                       smithy.SchemaExtensions
-	eDescribeSettingsResult_NextToken                                            smithy.SchemaExtensions
-	eDescribeSharedDirectoriesRequest                                            smithy.SchemaExtensions
-	eDescribeSharedDirectoriesRequest_OwnerDirectoryId                           smithy.SchemaExtensions
-	eDescribeSharedDirectoriesRequest_SharedDirectoryIds                         smithy.SchemaExtensions
-	eDescribeSharedDirectoriesRequest_NextToken                                  smithy.SchemaExtensions
-	eDescribeSharedDirectoriesRequest_Limit                                      smithy.SchemaExtensions
-	eDescribeSharedDirectoriesResult                                             smithy.SchemaExtensions
-	eDescribeSharedDirectoriesResult_SharedDirectories                           smithy.SchemaExtensions
-	eDescribeSharedDirectoriesResult_NextToken                                   smithy.SchemaExtensions
-	eDescribeSnapshotsRequest                                                    smithy.SchemaExtensions
-	eDescribeSnapshotsRequest_DirectoryId                                        smithy.SchemaExtensions
-	eDescribeSnapshotsRequest_SnapshotIds                                        smithy.SchemaExtensions
-	eDescribeSnapshotsRequest_NextToken                                          smithy.SchemaExtensions
-	eDescribeSnapshotsRequest_Limit                                              smithy.SchemaExtensions
-	eDescribeSnapshotsResult                                                     smithy.SchemaExtensions
-	eDescribeSnapshotsResult_Snapshots                                           smithy.SchemaExtensions
-	eDescribeSnapshotsResult_NextToken                                           smithy.SchemaExtensions
-	eDescribeTrustsRequest                                                       smithy.SchemaExtensions
-	eDescribeTrustsRequest_DirectoryId                                           smithy.SchemaExtensions
-	eDescribeTrustsRequest_TrustIds                                              smithy.SchemaExtensions
-	eDescribeTrustsRequest_NextToken                                             smithy.SchemaExtensions
-	eDescribeTrustsRequest_Limit                                                 smithy.SchemaExtensions
-	eDescribeTrustsResult                                                        smithy.SchemaExtensions
-	eDescribeTrustsResult_Trusts                                                 smithy.SchemaExtensions
-	eDescribeTrustsResult_NextToken                                              smithy.SchemaExtensions
-	eDescribeUpdateDirectoryRequest                                              smithy.SchemaExtensions
-	eDescribeUpdateDirectoryRequest_DirectoryId                                  smithy.SchemaExtensions
-	eDescribeUpdateDirectoryRequest_UpdateType                                   smithy.SchemaExtensions
-	eDescribeUpdateDirectoryRequest_RegionName                                   smithy.SchemaExtensions
-	eDescribeUpdateDirectoryRequest_NextToken                                    smithy.SchemaExtensions
-	eDescribeUpdateDirectoryResult                                               smithy.SchemaExtensions
-	eDescribeUpdateDirectoryResult_UpdateActivities                              smithy.SchemaExtensions
-	eDescribeUpdateDirectoryResult_NextToken                                     smithy.SchemaExtensions
-	eDisableCAEnrollmentPolicyRequest                                            smithy.SchemaExtensions
-	eDisableCAEnrollmentPolicyRequest_DirectoryId                                smithy.SchemaExtensions
-	eDisableCAEnrollmentPolicyResult                                             smithy.SchemaExtensions
-	eDisableClientAuthenticationRequest                                          smithy.SchemaExtensions
-	eDisableClientAuthenticationRequest_DirectoryId                              smithy.SchemaExtensions
-	eDisableClientAuthenticationRequest_Type                                     smithy.SchemaExtensions
-	eDisableClientAuthenticationResult                                           smithy.SchemaExtensions
-	eDisableDirectoryDataAccessRequest                                           smithy.SchemaExtensions
-	eDisableDirectoryDataAccessRequest_DirectoryId                               smithy.SchemaExtensions
-	eDisableDirectoryDataAccessResult                                            smithy.SchemaExtensions
-	eDisableLDAPSRequest                                                         smithy.SchemaExtensions
-	eDisableLDAPSRequest_DirectoryId                                             smithy.SchemaExtensions
-	eDisableLDAPSRequest_Type                                                    smithy.SchemaExtensions
-	eDisableLDAPSResult                                                          smithy.SchemaExtensions
-	eDisableRadiusRequest                                                        smithy.SchemaExtensions
-	eDisableRadiusRequest_DirectoryId                                            smithy.SchemaExtensions
-	eDisableRadiusResult                                                         smithy.SchemaExtensions
-	eDisableSsoRequest                                                           smithy.SchemaExtensions
-	eDisableSsoRequest_DirectoryId                                               smithy.SchemaExtensions
-	eDisableSsoRequest_UserName                                                  smithy.SchemaExtensions
-	eDisableSsoRequest_Password                                                  smithy.SchemaExtensions
-	eDisableSsoResult                                                            smithy.SchemaExtensions
-	eEnableCAEnrollmentPolicyRequest                                             smithy.SchemaExtensions
-	eEnableCAEnrollmentPolicyRequest_DirectoryId                                 smithy.SchemaExtensions
-	eEnableCAEnrollmentPolicyRequest_PcaConnectorArn                             smithy.SchemaExtensions
-	eEnableCAEnrollmentPolicyResult                                              smithy.SchemaExtensions
-	eEnableClientAuthenticationRequest                                           smithy.SchemaExtensions
-	eEnableClientAuthenticationRequest_DirectoryId                               smithy.SchemaExtensions
-	eEnableClientAuthenticationRequest_Type                                      smithy.SchemaExtensions
-	eEnableClientAuthenticationResult                                            smithy.SchemaExtensions
-	eEnableDirectoryDataAccessRequest                                            smithy.SchemaExtensions
-	eEnableDirectoryDataAccessRequest_DirectoryId                                smithy.SchemaExtensions
-	eEnableDirectoryDataAccessResult                                             smithy.SchemaExtensions
-	eEnableLDAPSRequest                                                          smithy.SchemaExtensions
-	eEnableLDAPSRequest_DirectoryId                                              smithy.SchemaExtensions
-	eEnableLDAPSRequest_Type                                                     smithy.SchemaExtensions
-	eEnableLDAPSResult                                                           smithy.SchemaExtensions
-	eEnableRadiusRequest                                                         smithy.SchemaExtensions
-	eEnableRadiusRequest_DirectoryId                                             smithy.SchemaExtensions
-	eEnableRadiusRequest_RadiusSettings                                          smithy.SchemaExtensions
-	eEnableRadiusResult                                                          smithy.SchemaExtensions
-	eEnableSsoRequest                                                            smithy.SchemaExtensions
-	eEnableSsoRequest_DirectoryId                                                smithy.SchemaExtensions
-	eEnableSsoRequest_UserName                                                   smithy.SchemaExtensions
-	eEnableSsoRequest_Password                                                   smithy.SchemaExtensions
-	eEnableSsoResult                                                             smithy.SchemaExtensions
-	eGetDirectoryLimitsRequest                                                   smithy.SchemaExtensions
-	eGetDirectoryLimitsResult                                                    smithy.SchemaExtensions
-	eGetDirectoryLimitsResult_DirectoryLimits                                    smithy.SchemaExtensions
-	eGetSnapshotLimitsRequest                                                    smithy.SchemaExtensions
-	eGetSnapshotLimitsRequest_DirectoryId                                        smithy.SchemaExtensions
-	eGetSnapshotLimitsResult                                                     smithy.SchemaExtensions
-	eGetSnapshotLimitsResult_SnapshotLimits                                      smithy.SchemaExtensions
-	eListADAssessmentsRequest                                                    smithy.SchemaExtensions
-	eListADAssessmentsRequest_DirectoryId                                        smithy.SchemaExtensions
-	eListADAssessmentsRequest_NextToken                                          smithy.SchemaExtensions
-	eListADAssessmentsRequest_Limit                                              smithy.SchemaExtensions
-	eListADAssessmentsResult                                                     smithy.SchemaExtensions
-	eListADAssessmentsResult_Assessments                                         smithy.SchemaExtensions
-	eListADAssessmentsResult_NextToken                                           smithy.SchemaExtensions
-	eListCertificatesRequest                                                     smithy.SchemaExtensions
-	eListCertificatesRequest_DirectoryId                                         smithy.SchemaExtensions
-	eListCertificatesRequest_NextToken                                           smithy.SchemaExtensions
-	eListCertificatesRequest_Limit                                               smithy.SchemaExtensions
-	eListCertificatesResult                                                      smithy.SchemaExtensions
-	eListCertificatesResult_NextToken                                            smithy.SchemaExtensions
-	eListCertificatesResult_CertificatesInfo                                     smithy.SchemaExtensions
-	eListIpRoutesRequest                                                         smithy.SchemaExtensions
-	eListIpRoutesRequest_DirectoryId                                             smithy.SchemaExtensions
-	eListIpRoutesRequest_NextToken                                               smithy.SchemaExtensions
-	eListIpRoutesRequest_Limit                                                   smithy.SchemaExtensions
-	eListIpRoutesResult                                                          smithy.SchemaExtensions
-	eListIpRoutesResult_IpRoutesInfo                                             smithy.SchemaExtensions
-	eListIpRoutesResult_NextToken                                                smithy.SchemaExtensions
-	eListLogSubscriptionsRequest                                                 smithy.SchemaExtensions
-	eListLogSubscriptionsRequest_DirectoryId                                     smithy.SchemaExtensions
-	eListLogSubscriptionsRequest_NextToken                                       smithy.SchemaExtensions
-	eListLogSubscriptionsRequest_Limit                                           smithy.SchemaExtensions
-	eListLogSubscriptionsResult                                                  smithy.SchemaExtensions
-	eListLogSubscriptionsResult_LogSubscriptions                                 smithy.SchemaExtensions
-	eListLogSubscriptionsResult_NextToken                                        smithy.SchemaExtensions
-	eListSchemaExtensionsRequest                                                 smithy.SchemaExtensions
-	eListSchemaExtensionsRequest_DirectoryId                                     smithy.SchemaExtensions
-	eListSchemaExtensionsRequest_NextToken                                       smithy.SchemaExtensions
-	eListSchemaExtensionsRequest_Limit                                           smithy.SchemaExtensions
-	eListSchemaExtensionsResult                                                  smithy.SchemaExtensions
-	eListSchemaExtensionsResult_SchemaExtensionsInfo                             smithy.SchemaExtensions
-	eListSchemaExtensionsResult_NextToken                                        smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                  smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceId                                       smithy.SchemaExtensions
-	eListTagsForResourceRequest_NextToken                                        smithy.SchemaExtensions
-	eListTagsForResourceRequest_Limit                                            smithy.SchemaExtensions
-	eListTagsForResourceResult                                                   smithy.SchemaExtensions
-	eListTagsForResourceResult_Tags                                              smithy.SchemaExtensions
-	eListTagsForResourceResult_NextToken                                         smithy.SchemaExtensions
-	eRegisterCertificateRequest                                                  smithy.SchemaExtensions
-	eRegisterCertificateRequest_DirectoryId                                      smithy.SchemaExtensions
-	eRegisterCertificateRequest_CertificateData                                  smithy.SchemaExtensions
-	eRegisterCertificateRequest_Type                                             smithy.SchemaExtensions
-	eRegisterCertificateRequest_ClientCertAuthSettings                           smithy.SchemaExtensions
-	eRegisterCertificateResult                                                   smithy.SchemaExtensions
-	eRegisterCertificateResult_CertificateId                                     smithy.SchemaExtensions
-	eRegisterEventTopicRequest                                                   smithy.SchemaExtensions
-	eRegisterEventTopicRequest_DirectoryId                                       smithy.SchemaExtensions
-	eRegisterEventTopicRequest_TopicName                                         smithy.SchemaExtensions
-	eRegisterEventTopicResult                                                    smithy.SchemaExtensions
-	eRejectSharedDirectoryRequest                                                smithy.SchemaExtensions
-	eRejectSharedDirectoryRequest_SharedDirectoryId                              smithy.SchemaExtensions
-	eRejectSharedDirectoryResult                                                 smithy.SchemaExtensions
-	eRejectSharedDirectoryResult_SharedDirectoryId                               smithy.SchemaExtensions
-	eRemoveIpRoutesRequest                                                       smithy.SchemaExtensions
-	eRemoveIpRoutesRequest_DirectoryId                                           smithy.SchemaExtensions
-	eRemoveIpRoutesRequest_CidrIps                                               smithy.SchemaExtensions
-	eRemoveIpRoutesRequest_CidrIpv6s                                             smithy.SchemaExtensions
-	eRemoveIpRoutesResult                                                        smithy.SchemaExtensions
-	eRemoveRegionRequest                                                         smithy.SchemaExtensions
-	eRemoveRegionRequest_DirectoryId                                             smithy.SchemaExtensions
-	eRemoveRegionResult                                                          smithy.SchemaExtensions
-	eRemoveTagsFromResourceRequest                                               smithy.SchemaExtensions
-	eRemoveTagsFromResourceRequest_ResourceId                                    smithy.SchemaExtensions
-	eRemoveTagsFromResourceRequest_TagKeys                                       smithy.SchemaExtensions
-	eRemoveTagsFromResourceResult                                                smithy.SchemaExtensions
-	eResetUserPasswordRequest                                                    smithy.SchemaExtensions
-	eResetUserPasswordRequest_DirectoryId                                        smithy.SchemaExtensions
-	eResetUserPasswordRequest_UserName                                           smithy.SchemaExtensions
-	eResetUserPasswordRequest_NewPassword                                        smithy.SchemaExtensions
-	eResetUserPasswordResult                                                     smithy.SchemaExtensions
-	eRestoreFromSnapshotRequest                                                  smithy.SchemaExtensions
-	eRestoreFromSnapshotRequest_SnapshotId                                       smithy.SchemaExtensions
-	eRestoreFromSnapshotResult                                                   smithy.SchemaExtensions
-	eShareDirectoryRequest                                                       smithy.SchemaExtensions
-	eShareDirectoryRequest_DirectoryId                                           smithy.SchemaExtensions
-	eShareDirectoryRequest_ShareNotes                                            smithy.SchemaExtensions
-	eShareDirectoryRequest_ShareTarget                                           smithy.SchemaExtensions
-	eShareDirectoryRequest_ShareMethod                                           smithy.SchemaExtensions
-	eShareDirectoryResult                                                        smithy.SchemaExtensions
-	eShareDirectoryResult_SharedDirectoryId                                      smithy.SchemaExtensions
-	eStartADAssessmentRequest                                                    smithy.SchemaExtensions
-	eStartADAssessmentRequest_AssessmentConfiguration                            smithy.SchemaExtensions
-	eStartADAssessmentRequest_DirectoryId                                        smithy.SchemaExtensions
-	eStartADAssessmentResult                                                     smithy.SchemaExtensions
-	eStartADAssessmentResult_AssessmentId                                        smithy.SchemaExtensions
-	eStartSchemaExtensionRequest                                                 smithy.SchemaExtensions
-	eStartSchemaExtensionRequest_DirectoryId                                     smithy.SchemaExtensions
-	eStartSchemaExtensionRequest_CreateSnapshotBeforeSchemaExtension             smithy.SchemaExtensions
-	eStartSchemaExtensionRequest_LdifContent                                     smithy.SchemaExtensions
-	eStartSchemaExtensionRequest_Description                                     smithy.SchemaExtensions
-	eStartSchemaExtensionResult                                                  smithy.SchemaExtensions
-	eStartSchemaExtensionResult_SchemaExtensionId                                smithy.SchemaExtensions
-	eUnshareDirectoryRequest                                                     smithy.SchemaExtensions
-	eUnshareDirectoryRequest_DirectoryId                                         smithy.SchemaExtensions
-	eUnshareDirectoryRequest_UnshareTarget                                       smithy.SchemaExtensions
-	eUnshareDirectoryResult                                                      smithy.SchemaExtensions
-	eUnshareDirectoryResult_SharedDirectoryId                                    smithy.SchemaExtensions
-	eUpdateConditionalForwarderRequest                                           smithy.SchemaExtensions
-	eUpdateConditionalForwarderRequest_DirectoryId                               smithy.SchemaExtensions
-	eUpdateConditionalForwarderRequest_RemoteDomainName                          smithy.SchemaExtensions
-	eUpdateConditionalForwarderRequest_DnsIpAddrs                                smithy.SchemaExtensions
-	eUpdateConditionalForwarderRequest_DnsIpv6Addrs                              smithy.SchemaExtensions
-	eUpdateConditionalForwarderResult                                            smithy.SchemaExtensions
-	eUpdateDirectorySetupRequest                                                 smithy.SchemaExtensions
-	eUpdateDirectorySetupRequest_DirectoryId                                     smithy.SchemaExtensions
-	eUpdateDirectorySetupRequest_UpdateType                                      smithy.SchemaExtensions
-	eUpdateDirectorySetupRequest_OSUpdateSettings                                smithy.SchemaExtensions
-	eUpdateDirectorySetupRequest_DirectorySizeUpdateSettings                     smithy.SchemaExtensions
-	eUpdateDirectorySetupRequest_NetworkUpdateSettings                           smithy.SchemaExtensions
-	eUpdateDirectorySetupRequest_CreateSnapshotBeforeUpdate                      smithy.SchemaExtensions
-	eUpdateDirectorySetupResult                                                  smithy.SchemaExtensions
-	eUpdateHybridADRequest                                                       smithy.SchemaExtensions
-	eUpdateHybridADRequest_DirectoryId                                           smithy.SchemaExtensions
-	eUpdateHybridADRequest_HybridAdministratorAccountUpdate                      smithy.SchemaExtensions
-	eUpdateHybridADRequest_SelfManagedInstancesSettings                          smithy.SchemaExtensions
-	eUpdateHybridADResult                                                        smithy.SchemaExtensions
-	eUpdateHybridADResult_DirectoryId                                            smithy.SchemaExtensions
-	eUpdateHybridADResult_AssessmentId                                           smithy.SchemaExtensions
-	eUpdateNumberOfDomainControllersRequest                                      smithy.SchemaExtensions
-	eUpdateNumberOfDomainControllersRequest_DirectoryId                          smithy.SchemaExtensions
-	eUpdateNumberOfDomainControllersRequest_DesiredNumber                        smithy.SchemaExtensions
-	eUpdateNumberOfDomainControllersResult                                       smithy.SchemaExtensions
-	eUpdateRadiusRequest                                                         smithy.SchemaExtensions
-	eUpdateRadiusRequest_DirectoryId                                             smithy.SchemaExtensions
-	eUpdateRadiusRequest_RadiusSettings                                          smithy.SchemaExtensions
-	eUpdateRadiusResult                                                          smithy.SchemaExtensions
-	eUpdateSettingsRequest                                                       smithy.SchemaExtensions
-	eUpdateSettingsRequest_DirectoryId                                           smithy.SchemaExtensions
-	eUpdateSettingsRequest_Settings                                              smithy.SchemaExtensions
-	eUpdateSettingsResult                                                        smithy.SchemaExtensions
-	eUpdateSettingsResult_DirectoryId                                            smithy.SchemaExtensions
-	eUpdateTrustRequest                                                          smithy.SchemaExtensions
-	eUpdateTrustRequest_TrustId                                                  smithy.SchemaExtensions
-	eUpdateTrustRequest_SelectiveAuth                                            smithy.SchemaExtensions
-	eUpdateTrustResult                                                           smithy.SchemaExtensions
-	eUpdateTrustResult_RequestId                                                 smithy.SchemaExtensions
-	eUpdateTrustResult_TrustId                                                   smithy.SchemaExtensions
-	eVerifyTrustRequest                                                          smithy.SchemaExtensions
-	eVerifyTrustRequest_TrustId                                                  smithy.SchemaExtensions
-	eVerifyTrustResult                                                           smithy.SchemaExtensions
-	eVerifyTrustResult_TrustId                                                   smithy.SchemaExtensions
+const ns = "com.amazonaws.directoryservice"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAcceptSharedDirectory                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AcceptSharedDirectory"}
-	iAddIpRoutes                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AddIpRoutes"}
-	iAddRegion                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AddRegion"}
-	iAddTagsToResource                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AddTagsToResource"}
-	iCancelSchemaExtension                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CancelSchemaExtension"}
-	iConnectDirectory                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ConnectDirectory"}
-	iCreateAlias                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateAlias"}
-	iCreateComputer                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateComputer"}
-	iCreateConditionalForwarder                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateConditionalForwarder"}
-	iCreateDirectory                                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateDirectory"}
-	iCreateHybridAD                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateHybridAD"}
-	iCreateLogSubscription                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateLogSubscription"}
-	iCreateMicrosoftAD                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateMicrosoftAD"}
-	iCreateSnapshot                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateSnapshot"}
-	iCreateTrust                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateTrust"}
-	iDeleteADAssessment                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteADAssessment"}
-	iDeleteConditionalForwarder                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteConditionalForwarder"}
-	iDeleteDirectory                                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteDirectory"}
-	iDeleteLogSubscription                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteLogSubscription"}
-	iDeleteSnapshot                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteSnapshot"}
-	iDeleteTrust                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteTrust"}
-	iDeregisterCertificate                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeregisterCertificate"}
-	iDeregisterEventTopic                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeregisterEventTopic"}
-	iDescribeADAssessment                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeADAssessment"}
-	iDescribeCAEnrollmentPolicy                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeCAEnrollmentPolicy"}
-	iDescribeCertificate                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeCertificate"}
-	iDescribeClientAuthenticationSettings                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeClientAuthenticationSettings"}
-	iDescribeConditionalForwarders                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeConditionalForwarders"}
-	iDescribeDirectories                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeDirectories"}
-	iDescribeDirectoryDataAccess                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeDirectoryDataAccess"}
-	iDescribeDomainControllers                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeDomainControllers"}
-	iDescribeEventTopics                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeEventTopics"}
-	iDescribeHybridADUpdate                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeHybridADUpdate"}
-	iDescribeLDAPSSettings                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeLDAPSSettings"}
-	iDescribeRegions                                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeRegions"}
-	iDescribeSettings                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeSettings"}
-	iDescribeSharedDirectories                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeSharedDirectories"}
-	iDescribeSnapshots                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeSnapshots"}
-	iDescribeTrusts                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeTrusts"}
-	iDescribeUpdateDirectory                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeUpdateDirectory"}
-	iDisableCAEnrollmentPolicy                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableCAEnrollmentPolicy"}
-	iDisableClientAuthentication                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableClientAuthentication"}
-	iDisableDirectoryDataAccess                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableDirectoryDataAccess"}
-	iDisableLDAPS                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableLDAPS"}
-	iDisableRadius                                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableRadius"}
-	iDisableSso                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableSso"}
-	iEnableCAEnrollmentPolicy                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableCAEnrollmentPolicy"}
-	iEnableClientAuthentication                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableClientAuthentication"}
-	iEnableDirectoryDataAccess                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableDirectoryDataAccess"}
-	iEnableLDAPS                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableLDAPS"}
-	iEnableRadius                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableRadius"}
-	iEnableSso                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableSso"}
-	iGetDirectoryLimits                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "GetDirectoryLimits"}
-	iGetSnapshotLimits                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "GetSnapshotLimits"}
-	iListADAssessments                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListADAssessments"}
-	iListCertificates                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListCertificates"}
-	iListIpRoutes                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListIpRoutes"}
-	iListLogSubscriptions                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListLogSubscriptions"}
-	iListSchemaExtensions                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListSchemaExtensions"}
-	iListTagsForResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListTagsForResource"}
-	iRegisterCertificate                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RegisterCertificate"}
-	iRegisterEventTopic                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RegisterEventTopic"}
-	iRejectSharedDirectory                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RejectSharedDirectory"}
-	iRemoveIpRoutes                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RemoveIpRoutes"}
-	iRemoveRegion                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RemoveRegion"}
-	iRemoveTagsFromResource                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RemoveTagsFromResource"}
-	iResetUserPassword                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ResetUserPassword"}
-	iRestoreFromSnapshot                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RestoreFromSnapshot"}
-	iShareDirectory                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ShareDirectory"}
-	iStartADAssessment                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "StartADAssessment"}
-	iStartSchemaExtension                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "StartSchemaExtension"}
-	iUnshareDirectory                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UnshareDirectory"}
-	iUpdateConditionalForwarder                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateConditionalForwarder"}
-	iUpdateDirectorySetup                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateDirectorySetup"}
-	iUpdateHybridAD                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateHybridAD"}
-	iUpdateNumberOfDomainControllers                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateNumberOfDomainControllers"}
-	iUpdateRadius                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateRadius"}
-	iUpdateSettings                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateSettings"}
-	iUpdateTrust                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateTrust"}
-	iVerifyTrust                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "VerifyTrust"}
-	i_DirectoryService_20150416                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryService_20150416"}
-	iAccessDeniedException                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AccessDeniedException"}
-	i_AccessUrl                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AccessUrl"}
-	iADAssessmentLimitExceededException                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ADAssessmentLimitExceededException"}
-	i_AddedDateTime                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AddedDateTime"}
-	i_AdditionalRegions                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AdditionalRegions"}
-	i_AliasName                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AliasName"}
-	iAssessment                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Assessment"}
-	iAssessmentConfiguration                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentConfiguration"}
-	i_AssessmentId                                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentId"}
-	i_AssessmentInstanceId                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentInstanceId"}
-	i_AssessmentInstanceIds                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentInstanceIds"}
-	i_AssessmentLimit                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentLimit"}
-	iAssessmentReport                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentReport"}
-	i_AssessmentReports                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentReports"}
-	i_AssessmentReportType                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentReportType"}
-	i_Assessments                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Assessments"}
-	i_AssessmentStartTime                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentStartTime"}
-	i_AssessmentStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentStatus"}
-	i_AssessmentStatusCode                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentStatusCode"}
-	i_AssessmentStatusReason                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentStatusReason"}
-	iAssessmentSummary                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentSummary"}
-	iAssessmentValidation                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentValidation"}
-	i_AssessmentValidationCategory                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentValidationCategory"}
-	i_AssessmentValidationName                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentValidationName"}
-	i_AssessmentValidations                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentValidations"}
-	i_AssessmentValidationStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentValidationStatus"}
-	i_AssessmentValidationStatusCode                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentValidationStatusCode"}
-	i_AssessmentValidationStatusReason                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentValidationStatusReason"}
-	i_AssessmentValidationTimeStamp                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentValidationTimeStamp"}
-	i_AssessmentVersion                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AssessmentVersion"}
-	iAttribute                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Attribute"}
-	i_AttributeName                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AttributeName"}
-	i_Attributes                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Attributes"}
-	i_AttributeValue                                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AttributeValue"}
-	iAuthenticationFailedException                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AuthenticationFailedException"}
-	i_AvailabilityZone                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AvailabilityZone"}
-	i_AvailabilityZones                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AvailabilityZones"}
-	iCaEnrollmentPolicyStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CaEnrollmentPolicyStatus"}
-	i_CaEnrollmentPolicyStatusReason                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CaEnrollmentPolicyStatusReason"}
-	iCertificate                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Certificate"}
-	iCertificateAlreadyExistsException                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CertificateAlreadyExistsException"}
-	i_CertificateCN                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CertificateCN"}
-	i_CertificateData                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CertificateData"}
-	iCertificateDoesNotExistException                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CertificateDoesNotExistException"}
-	i_CertificateExpiryDateTime                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CertificateExpiryDateTime"}
-	i_CertificateId                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CertificateId"}
-	iCertificateInfo                                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CertificateInfo"}
-	iCertificateInUseException                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CertificateInUseException"}
-	iCertificateLimitExceededException                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CertificateLimitExceededException"}
-	i_CertificateRegisteredDateTime                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CertificateRegisteredDateTime"}
-	i_CertificatesInfo                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CertificatesInfo"}
-	iCertificateState                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CertificateState"}
-	i_CertificateStateReason                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CertificateStateReason"}
-	iCertificateType                                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CertificateType"}
-	i_CidrIp                                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CidrIp"}
-	i_CidrIps                                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CidrIps"}
-	i_CidrIpv6                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CidrIpv6"}
-	i_CidrIpv6s                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CidrIpv6s"}
-	iClientAuthenticationSettingInfo                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ClientAuthenticationSettingInfo"}
-	i_ClientAuthenticationSettingsInfo                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ClientAuthenticationSettingsInfo"}
-	iClientAuthenticationStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ClientAuthenticationStatus"}
-	iClientAuthenticationType                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ClientAuthenticationType"}
-	iClientCertAuthSettings                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ClientCertAuthSettings"}
-	iClientException                                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ClientException"}
-	i_CloudOnlyDirectoriesLimitReached                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CloudOnlyDirectoriesLimitReached"}
-	iComputer                                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Computer"}
-	i_ComputerName                                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ComputerName"}
-	i_ComputerPassword                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ComputerPassword"}
-	iConditionalForwarder                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ConditionalForwarder"}
-	i_ConditionalForwarders                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ConditionalForwarders"}
-	i_ConnectedDirectoriesLimitReached                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ConnectedDirectoriesLimitReached"}
-	i_ConnectPassword                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ConnectPassword"}
-	i_CreatedDateTime                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreatedDateTime"}
-	i_CreateSnapshotBeforeSchemaExtension                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateSnapshotBeforeSchemaExtension"}
-	i_CreateSnapshotBeforeUpdate                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateSnapshotBeforeUpdate"}
-	i_CustomerDnsIps                                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CustomerDnsIps"}
-	i_CustomerId                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CustomerId"}
-	i_CustomerUserName                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CustomerUserName"}
-	iDataAccessStatus                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DataAccessStatus"}
-	i_DeleteAssociatedConditionalForwarder               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteAssociatedConditionalForwarder"}
-	i_Description                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Description"}
-	i_DesiredNumberOfDomainControllers                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DesiredNumberOfDomainControllers"}
-	iDirectoryAlreadyInRegionException                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryAlreadyInRegionException"}
-	iDirectoryAlreadySharedException                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryAlreadySharedException"}
-	i_DirectoryConfigurationSettingAllowedValues         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryConfigurationSettingAllowedValues"}
-	i_DirectoryConfigurationSettingDataType              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryConfigurationSettingDataType"}
-	i_DirectoryConfigurationSettingLastRequestedDateTime = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryConfigurationSettingLastRequestedDateTime"}
-	i_DirectoryConfigurationSettingLastUpdatedDateTime   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryConfigurationSettingLastUpdatedDateTime"}
-	i_DirectoryConfigurationSettingName                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryConfigurationSettingName"}
-	i_DirectoryConfigurationSettingRequestDetailedStatus = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryConfigurationSettingRequestDetailedStatus"}
-	i_DirectoryConfigurationSettingRequestStatusMessage  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryConfigurationSettingRequestStatusMessage"}
-	i_DirectoryConfigurationSettingType                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryConfigurationSettingType"}
-	i_DirectoryConfigurationSettingValue                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryConfigurationSettingValue"}
-	iDirectoryConfigurationStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryConfigurationStatus"}
-	iDirectoryConnectSettings                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryConnectSettings"}
-	iDirectoryConnectSettingsDescription                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryConnectSettingsDescription"}
-	iDirectoryDescription                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryDescription"}
-	i_DirectoryDescriptions                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryDescriptions"}
-	iDirectoryDoesNotExistException                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryDoesNotExistException"}
-	iDirectoryEdition                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryEdition"}
-	i_DirectoryId                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryId"}
-	i_DirectoryIds                                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryIds"}
-	iDirectoryInDesiredStateException                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryInDesiredStateException"}
-	iDirectoryLimitExceededException                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryLimitExceededException"}
-	iDirectoryLimits                                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryLimits"}
-	i_DirectoryName                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryName"}
-	iDirectoryNotSharedException                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryNotSharedException"}
-	i_DirectoryShortName                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryShortName"}
-	iDirectorySize                                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectorySize"}
-	iDirectorySizeUpdateSettings                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectorySizeUpdateSettings"}
-	iDirectoryStage                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryStage"}
-	iDirectoryType                                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryType"}
-	iDirectoryUnavailableException                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryUnavailableException"}
-	iDirectoryVpcSettings                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryVpcSettings"}
-	iDirectoryVpcSettingsDescription                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DirectoryVpcSettingsDescription"}
-	iDisableAlreadyInProgressException                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableAlreadyInProgressException"}
-	i_DnsIpAddrs                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DnsIpAddrs"}
-	i_DnsIpv6Addrs                                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DnsIpv6Addrs"}
-	iDomainController                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DomainController"}
-	i_DomainControllerId                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DomainControllerId"}
-	i_DomainControllerIds                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DomainControllerIds"}
-	iDomainControllerLimitExceededException              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DomainControllerLimitExceededException"}
-	i_DomainControllers                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DomainControllers"}
-	iDomainControllerStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DomainControllerStatus"}
-	i_DomainControllerStatusReason                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DomainControllerStatusReason"}
-	iEnableAlreadyInProgressException                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableAlreadyInProgressException"}
-	i_EndDateTime                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EndDateTime"}
-	iEntityAlreadyExistsException                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EntityAlreadyExistsException"}
-	iEntityDoesNotExistException                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EntityDoesNotExistException"}
-	iEventTopic                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EventTopic"}
-	i_EventTopics                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EventTopics"}
-	i_ExceptionMessage                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ExceptionMessage"}
-	iHybridAdministratorAccountUpdate                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "HybridAdministratorAccountUpdate"}
-	iHybridCustomerInstancesSettings                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "HybridCustomerInstancesSettings"}
-	iHybridSettingsDescription                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "HybridSettingsDescription"}
-	iHybridUpdateActivities                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "HybridUpdateActivities"}
-	i_HybridUpdateInfoEntries                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "HybridUpdateInfoEntries"}
-	iHybridUpdateInfoEntry                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "HybridUpdateInfoEntry"}
-	iHybridUpdateType                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "HybridUpdateType"}
-	iHybridUpdateValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "HybridUpdateValue"}
-	iIncompatibleSettingsException                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "IncompatibleSettingsException"}
-	i_InitiatedBy                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "InitiatedBy"}
-	iInsufficientPermissionsException                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "InsufficientPermissionsException"}
-	iInvalidCertificateException                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "InvalidCertificateException"}
-	iInvalidClientAuthStatusException                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "InvalidClientAuthStatusException"}
-	iInvalidLDAPSStatusException                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "InvalidLDAPSStatusException"}
-	iInvalidNextTokenException                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "InvalidNextTokenException"}
-	iInvalidParameterException                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "InvalidParameterException"}
-	iInvalidPasswordException                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "InvalidPasswordException"}
-	iInvalidTargetException                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "InvalidTargetException"}
-	i_IpAddr                                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "IpAddr"}
-	i_IpAddrs                                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "IpAddrs"}
-	iIpRoute                                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "IpRoute"}
-	iIpRouteInfo                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "IpRouteInfo"}
-	iIpRouteLimitExceededException                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "IpRouteLimitExceededException"}
-	i_IpRoutes                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "IpRoutes"}
-	i_IpRoutesInfo                                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "IpRoutesInfo"}
-	iIpRouteStatusMsg                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "IpRouteStatusMsg"}
-	i_IpRouteStatusReason                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "IpRouteStatusReason"}
-	i_Ipv6Addr                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Ipv6Addr"}
-	i_IpV6Addrs                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "IpV6Addrs"}
-	i_LastUpdateDateTime                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "LastUpdateDateTime"}
-	i_LastUpdatedDateTime                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "LastUpdatedDateTime"}
-	i_LaunchTime                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "LaunchTime"}
-	iLDAPSSettingInfo                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "LDAPSSettingInfo"}
-	i_LDAPSSettingsInfo                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "LDAPSSettingsInfo"}
-	iLDAPSStatus                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "LDAPSStatus"}
-	i_LDAPSStatusReason                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "LDAPSStatusReason"}
-	iLDAPSType                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "LDAPSType"}
-	i_LdifContent                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "LdifContent"}
-	i_Limit                                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Limit"}
-	i_LogGroupName                                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "LogGroupName"}
-	iLogSubscription                                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "LogSubscription"}
-	i_LogSubscriptions                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "LogSubscriptions"}
-	i_ManualSnapshotsLimitReached                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ManualSnapshotsLimitReached"}
-	iNetworkType                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "NetworkType"}
-	iNetworkUpdateSettings                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "NetworkUpdateSettings"}
-	i_NextToken                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "NextToken"}
-	iNoAvailableCertificateException                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "NoAvailableCertificateException"}
-	i_Notes                                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Notes"}
-	i_OCSPUrl                                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "OCSPUrl"}
-	i_OrganizationalUnitDN                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "OrganizationalUnitDN"}
-	iOrganizationsException                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "OrganizationsException"}
-	iOSUpdateSettings                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "OSUpdateSettings"}
-	iOSVersion                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "OSVersion"}
-	iOwnerDirectoryDescription                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "OwnerDirectoryDescription"}
-	i_PageLimit                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "PageLimit"}
-	i_Password                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Password"}
-	i_PcaConnectorArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "PcaConnectorArn"}
-	i_PortNumber                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "PortNumber"}
-	iRadiusAuthenticationProtocol                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RadiusAuthenticationProtocol"}
-	i_RadiusDisplayLabel                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RadiusDisplayLabel"}
-	i_RadiusRetries                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RadiusRetries"}
-	iRadiusSettings                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RadiusSettings"}
-	i_RadiusSharedSecret                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RadiusSharedSecret"}
-	iRadiusStatus                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RadiusStatus"}
-	i_RadiusTimeout                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RadiusTimeout"}
-	iRegionDescription                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RegionDescription"}
-	iRegionLimitExceededException                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RegionLimitExceededException"}
-	i_RegionName                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RegionName"}
-	i_RegionsDescription                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RegionsDescription"}
-	iRegionsInfo                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RegionsInfo"}
-	iRegionType                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RegionType"}
-	i_RemoteDomainName                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RemoteDomainName"}
-	i_RemoteDomainNames                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RemoteDomainNames"}
-	iReplicationScope                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ReplicationScope"}
-	i_RequestId                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RequestId"}
-	i_ResourceId                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ResourceId"}
-	i_SchemaExtensionId                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SchemaExtensionId"}
-	iSchemaExtensionInfo                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SchemaExtensionInfo"}
-	i_SchemaExtensionsInfo                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SchemaExtensionsInfo"}
-	iSchemaExtensionStatus                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SchemaExtensionStatus"}
-	i_SchemaExtensionStatusReason                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SchemaExtensionStatusReason"}
-	i_SecretArn                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SecretArn"}
-	i_SecurityGroupId                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SecurityGroupId"}
-	i_SecurityGroupIds                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SecurityGroupIds"}
-	iSelectiveAuth                                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SelectiveAuth"}
-	i_Server                                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Server"}
-	i_Servers                                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Servers"}
-	iServiceException                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ServiceException"}
-	iSetting                                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Setting"}
-	i_SettingEntries                                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SettingEntries"}
-	iSettingEntry                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SettingEntry"}
-	i_Settings                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Settings"}
-	i_SharedDirectories                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SharedDirectories"}
-	iSharedDirectory                                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SharedDirectory"}
-	iShareLimitExceededException                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ShareLimitExceededException"}
-	iShareMethod                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ShareMethod"}
-	iShareStatus                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ShareStatus"}
-	iShareTarget                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ShareTarget"}
-	i_SID                                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SID"}
-	iSnapshot                                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Snapshot"}
-	i_SnapshotId                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SnapshotId"}
-	i_SnapshotIds                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SnapshotIds"}
-	iSnapshotLimitExceededException                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SnapshotLimitExceededException"}
-	iSnapshotLimits                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SnapshotLimits"}
-	i_SnapshotName                                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SnapshotName"}
-	i_Snapshots                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Snapshots"}
-	iSnapshotStatus                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SnapshotStatus"}
-	iSnapshotType                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SnapshotType"}
-	i_SsoEnabled                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SsoEnabled"}
-	i_StageReason                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "StageReason"}
-	i_StartDateTime                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "StartDateTime"}
-	i_StartTime                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "StartTime"}
-	i_StateLastUpdatedDateTime                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "StateLastUpdatedDateTime"}
-	i_SubnetId                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SubnetId"}
-	i_SubnetIds                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SubnetIds"}
-	i_SubscriptionCreatedDateTime                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "SubscriptionCreatedDateTime"}
-	iTag                                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Tag"}
-	i_TagKey                                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TagKey"}
-	i_TagKeys                                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TagKeys"}
-	iTagLimitExceededException                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TagLimitExceededException"}
-	i_Tags                                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Tags"}
-	i_TagValue                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TagValue"}
-	i_TargetId                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TargetId"}
-	iTargetType                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TargetType"}
-	i_TopicArn                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TopicArn"}
-	i_TopicName                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TopicName"}
-	i_TopicNames                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TopicNames"}
-	iTopicStatus                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TopicStatus"}
-	iTrust                                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Trust"}
-	iTrustDirection                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TrustDirection"}
-	i_TrustId                                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TrustId"}
-	i_TrustIds                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TrustIds"}
-	i_TrustPassword                                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TrustPassword"}
-	i_Trusts                                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "Trusts"}
-	iTrustState                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TrustState"}
-	i_TrustStateReason                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TrustStateReason"}
-	iTrustType                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "TrustType"}
-	iUnshareTarget                                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UnshareTarget"}
-	iUnsupportedOperationException                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UnsupportedOperationException"}
-	iUnsupportedSettingsException                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UnsupportedSettingsException"}
-	i_UpdateActivities                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateActivities"}
-	iUpdateInfoEntry                                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateInfoEntry"}
-	i_UpdateSecurityGroupForDirectoryControllers         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateSecurityGroupForDirectoryControllers"}
-	iUpdateStatus                                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateStatus"}
-	i_UpdateStatusReason                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateStatusReason"}
-	iUpdateType                                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateType"}
-	iUpdateValue                                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateValue"}
-	iUserDoesNotExistException                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UserDoesNotExistException"}
-	i_UserName                                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UserName"}
-	i_UserPassword                                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UserPassword"}
-	i_UseSameUsername                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UseSameUsername"}
-	i_VpcId                                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "VpcId"}
-	iAcceptSharedDirectoryRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AcceptSharedDirectoryRequest"}
-	iAcceptSharedDirectoryResult                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AcceptSharedDirectoryResult"}
-	iAddIpRoutesRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AddIpRoutesRequest"}
-	iAddIpRoutesResult                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AddIpRoutesResult"}
-	iAddRegionRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AddRegionRequest"}
-	iAddRegionResult                                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AddRegionResult"}
-	iAddTagsToResourceRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AddTagsToResourceRequest"}
-	iAddTagsToResourceResult                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "AddTagsToResourceResult"}
-	iCancelSchemaExtensionRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CancelSchemaExtensionRequest"}
-	iCancelSchemaExtensionResult                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CancelSchemaExtensionResult"}
-	iConnectDirectoryRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ConnectDirectoryRequest"}
-	iConnectDirectoryResult                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ConnectDirectoryResult"}
-	iCreateAliasRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateAliasRequest"}
-	iCreateAliasResult                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateAliasResult"}
-	iCreateComputerRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateComputerRequest"}
-	iCreateComputerResult                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateComputerResult"}
-	iCreateConditionalForwarderRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateConditionalForwarderRequest"}
-	iCreateConditionalForwarderResult                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateConditionalForwarderResult"}
-	iCreateDirectoryRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateDirectoryRequest"}
-	iCreateDirectoryResult                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateDirectoryResult"}
-	iCreateHybridADRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateHybridADRequest"}
-	iCreateHybridADResult                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateHybridADResult"}
-	iCreateLogSubscriptionRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateLogSubscriptionRequest"}
-	iCreateLogSubscriptionResult                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateLogSubscriptionResult"}
-	iCreateMicrosoftADRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateMicrosoftADRequest"}
-	iCreateMicrosoftADResult                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateMicrosoftADResult"}
-	iCreateSnapshotRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateSnapshotRequest"}
-	iCreateSnapshotResult                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateSnapshotResult"}
-	iCreateTrustRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateTrustRequest"}
-	iCreateTrustResult                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "CreateTrustResult"}
-	iDeleteADAssessmentRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteADAssessmentRequest"}
-	iDeleteADAssessmentResult                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteADAssessmentResult"}
-	iDeleteConditionalForwarderRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteConditionalForwarderRequest"}
-	iDeleteConditionalForwarderResult                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteConditionalForwarderResult"}
-	iDeleteDirectoryRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteDirectoryRequest"}
-	iDeleteDirectoryResult                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteDirectoryResult"}
-	iDeleteLogSubscriptionRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteLogSubscriptionRequest"}
-	iDeleteLogSubscriptionResult                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteLogSubscriptionResult"}
-	iDeleteSnapshotRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteSnapshotRequest"}
-	iDeleteSnapshotResult                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteSnapshotResult"}
-	iDeleteTrustRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteTrustRequest"}
-	iDeleteTrustResult                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeleteTrustResult"}
-	iDeregisterCertificateRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeregisterCertificateRequest"}
-	iDeregisterCertificateResult                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeregisterCertificateResult"}
-	iDeregisterEventTopicRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeregisterEventTopicRequest"}
-	iDeregisterEventTopicResult                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DeregisterEventTopicResult"}
-	iDescribeADAssessmentRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeADAssessmentRequest"}
-	iDescribeADAssessmentResult                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeADAssessmentResult"}
-	iDescribeCAEnrollmentPolicyRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeCAEnrollmentPolicyRequest"}
-	iDescribeCAEnrollmentPolicyResult                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeCAEnrollmentPolicyResult"}
-	iDescribeCertificateRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeCertificateRequest"}
-	iDescribeCertificateResult                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeCertificateResult"}
-	iDescribeClientAuthenticationSettingsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeClientAuthenticationSettingsRequest"}
-	iDescribeClientAuthenticationSettingsResult          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeClientAuthenticationSettingsResult"}
-	iDescribeConditionalForwardersRequest                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeConditionalForwardersRequest"}
-	iDescribeConditionalForwardersResult                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeConditionalForwardersResult"}
-	iDescribeDirectoriesRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeDirectoriesRequest"}
-	iDescribeDirectoriesResult                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeDirectoriesResult"}
-	iDescribeDirectoryDataAccessRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeDirectoryDataAccessRequest"}
-	iDescribeDirectoryDataAccessResult                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeDirectoryDataAccessResult"}
-	iDescribeDomainControllersRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeDomainControllersRequest"}
-	iDescribeDomainControllersResult                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeDomainControllersResult"}
-	iDescribeEventTopicsRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeEventTopicsRequest"}
-	iDescribeEventTopicsResult                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeEventTopicsResult"}
-	iDescribeHybridADUpdateRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeHybridADUpdateRequest"}
-	iDescribeHybridADUpdateResult                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeHybridADUpdateResult"}
-	iDescribeLDAPSSettingsRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeLDAPSSettingsRequest"}
-	iDescribeLDAPSSettingsResult                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeLDAPSSettingsResult"}
-	iDescribeRegionsRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeRegionsRequest"}
-	iDescribeRegionsResult                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeRegionsResult"}
-	iDescribeSettingsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeSettingsRequest"}
-	iDescribeSettingsResult                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeSettingsResult"}
-	iDescribeSharedDirectoriesRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeSharedDirectoriesRequest"}
-	iDescribeSharedDirectoriesResult                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeSharedDirectoriesResult"}
-	iDescribeSnapshotsRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeSnapshotsRequest"}
-	iDescribeSnapshotsResult                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeSnapshotsResult"}
-	iDescribeTrustsRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeTrustsRequest"}
-	iDescribeTrustsResult                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeTrustsResult"}
-	iDescribeUpdateDirectoryRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeUpdateDirectoryRequest"}
-	iDescribeUpdateDirectoryResult                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DescribeUpdateDirectoryResult"}
-	iDisableCAEnrollmentPolicyRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableCAEnrollmentPolicyRequest"}
-	iDisableCAEnrollmentPolicyResult                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableCAEnrollmentPolicyResult"}
-	iDisableClientAuthenticationRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableClientAuthenticationRequest"}
-	iDisableClientAuthenticationResult                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableClientAuthenticationResult"}
-	iDisableDirectoryDataAccessRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableDirectoryDataAccessRequest"}
-	iDisableDirectoryDataAccessResult                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableDirectoryDataAccessResult"}
-	iDisableLDAPSRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableLDAPSRequest"}
-	iDisableLDAPSResult                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableLDAPSResult"}
-	iDisableRadiusRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableRadiusRequest"}
-	iDisableRadiusResult                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableRadiusResult"}
-	iDisableSsoRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableSsoRequest"}
-	iDisableSsoResult                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "DisableSsoResult"}
-	iEnableCAEnrollmentPolicyRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableCAEnrollmentPolicyRequest"}
-	iEnableCAEnrollmentPolicyResult                      = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableCAEnrollmentPolicyResult"}
-	iEnableClientAuthenticationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableClientAuthenticationRequest"}
-	iEnableClientAuthenticationResult                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableClientAuthenticationResult"}
-	iEnableDirectoryDataAccessRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableDirectoryDataAccessRequest"}
-	iEnableDirectoryDataAccessResult                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableDirectoryDataAccessResult"}
-	iEnableLDAPSRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableLDAPSRequest"}
-	iEnableLDAPSResult                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableLDAPSResult"}
-	iEnableRadiusRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableRadiusRequest"}
-	iEnableRadiusResult                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableRadiusResult"}
-	iEnableSsoRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableSsoRequest"}
-	iEnableSsoResult                                     = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "EnableSsoResult"}
-	iGetDirectoryLimitsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "GetDirectoryLimitsRequest"}
-	iGetDirectoryLimitsResult                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "GetDirectoryLimitsResult"}
-	iGetSnapshotLimitsRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "GetSnapshotLimitsRequest"}
-	iGetSnapshotLimitsResult                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "GetSnapshotLimitsResult"}
-	iListADAssessmentsRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListADAssessmentsRequest"}
-	iListADAssessmentsResult                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListADAssessmentsResult"}
-	iListCertificatesRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListCertificatesRequest"}
-	iListCertificatesResult                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListCertificatesResult"}
-	iListIpRoutesRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListIpRoutesRequest"}
-	iListIpRoutesResult                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListIpRoutesResult"}
-	iListLogSubscriptionsRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListLogSubscriptionsRequest"}
-	iListLogSubscriptionsResult                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListLogSubscriptionsResult"}
-	iListSchemaExtensionsRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListSchemaExtensionsRequest"}
-	iListSchemaExtensionsResult                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListSchemaExtensionsResult"}
-	iListTagsForResourceRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResult                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ListTagsForResourceResult"}
-	iRegisterCertificateRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RegisterCertificateRequest"}
-	iRegisterCertificateResult                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RegisterCertificateResult"}
-	iRegisterEventTopicRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RegisterEventTopicRequest"}
-	iRegisterEventTopicResult                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RegisterEventTopicResult"}
-	iRejectSharedDirectoryRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RejectSharedDirectoryRequest"}
-	iRejectSharedDirectoryResult                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RejectSharedDirectoryResult"}
-	iRemoveIpRoutesRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RemoveIpRoutesRequest"}
-	iRemoveIpRoutesResult                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RemoveIpRoutesResult"}
-	iRemoveRegionRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RemoveRegionRequest"}
-	iRemoveRegionResult                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RemoveRegionResult"}
-	iRemoveTagsFromResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RemoveTagsFromResourceRequest"}
-	iRemoveTagsFromResourceResult                        = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RemoveTagsFromResourceResult"}
-	iResetUserPasswordRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ResetUserPasswordRequest"}
-	iResetUserPasswordResult                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ResetUserPasswordResult"}
-	iRestoreFromSnapshotRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RestoreFromSnapshotRequest"}
-	iRestoreFromSnapshotResult                           = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "RestoreFromSnapshotResult"}
-	iShareDirectoryRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ShareDirectoryRequest"}
-	iShareDirectoryResult                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "ShareDirectoryResult"}
-	iStartADAssessmentRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "StartADAssessmentRequest"}
-	iStartADAssessmentResult                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "StartADAssessmentResult"}
-	iStartSchemaExtensionRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "StartSchemaExtensionRequest"}
-	iStartSchemaExtensionResult                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "StartSchemaExtensionResult"}
-	iUnshareDirectoryRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UnshareDirectoryRequest"}
-	iUnshareDirectoryResult                              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UnshareDirectoryResult"}
-	iUpdateConditionalForwarderRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateConditionalForwarderRequest"}
-	iUpdateConditionalForwarderResult                    = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateConditionalForwarderResult"}
-	iUpdateDirectorySetupRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateDirectorySetupRequest"}
-	iUpdateDirectorySetupResult                          = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateDirectorySetupResult"}
-	iUpdateHybridADRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateHybridADRequest"}
-	iUpdateHybridADResult                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateHybridADResult"}
-	iUpdateNumberOfDomainControllersRequest              = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateNumberOfDomainControllersRequest"}
-	iUpdateNumberOfDomainControllersResult               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateNumberOfDomainControllersResult"}
-	iUpdateRadiusRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateRadiusRequest"}
-	iUpdateRadiusResult                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateRadiusResult"}
-	iUpdateSettingsRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateSettingsRequest"}
-	iUpdateSettingsResult                                = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateSettingsResult"}
-	iUpdateTrustRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateTrustRequest"}
-	iUpdateTrustResult                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "UpdateTrustResult"}
-	iVerifyTrustRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "VerifyTrustRequest"}
-	iVerifyTrustResult                                   = smithy.ShapeName{Namespace: "com.amazonaws.directoryservice", Name: "VerifyTrustResult"}
-	pUnit                                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://directoryservice.amazonaws.com/doc/2015-04-16/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t4 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message, &sAccessDeniedException_RequestId}}
-var mADAssessmentLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sADAssessmentLimitExceededException_Message, &sADAssessmentLimitExceededException_RequestId}}
-var m_AdditionalRegions = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdditionalRegions_member}}
-var mAssessment = smithy.SchemaMembers{List: []*smithy.Schema{&sAssessment_AssessmentId, &sAssessment_DirectoryId, &sAssessment_DnsName, &sAssessment_StartTime, &sAssessment_LastUpdateDateTime, &sAssessment_Status, &sAssessment_StatusCode, &sAssessment_StatusReason, &sAssessment_CustomerDnsIps, &sAssessment_VpcId, &sAssessment_SubnetIds, &sAssessment_SecurityGroupIds, &sAssessment_SelfManagedInstanceIds, &sAssessment_ReportType, &sAssessment_Version}, Hash: &hAssessment}
-var mAssessmentConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAssessmentConfiguration_CustomerDnsIps, &sAssessmentConfiguration_DnsName, &sAssessmentConfiguration_VpcSettings, &sAssessmentConfiguration_InstanceIds, &sAssessmentConfiguration_SecurityGroupIds}}
-var m_AssessmentInstanceIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssessmentInstanceIds_member}}
-var mAssessmentReport = smithy.SchemaMembers{List: []*smithy.Schema{&sAssessmentReport_DomainControllerIp, &sAssessmentReport_Validations}}
-var m_AssessmentReports = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssessmentReports_member}}
-var m_Assessments = smithy.SchemaMembers{List: []*smithy.Schema{&s_Assessments_member}}
-var mAssessmentSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAssessmentSummary_AssessmentId, &sAssessmentSummary_DirectoryId, &sAssessmentSummary_DnsName, &sAssessmentSummary_StartTime, &sAssessmentSummary_LastUpdateDateTime, &sAssessmentSummary_Status, &sAssessmentSummary_CustomerDnsIps, &sAssessmentSummary_ReportType}}
-var mAssessmentValidation = smithy.SchemaMembers{List: []*smithy.Schema{&sAssessmentValidation_Category, &sAssessmentValidation_Name, &sAssessmentValidation_Status, &sAssessmentValidation_StatusCode, &sAssessmentValidation_StatusReason, &sAssessmentValidation_StartTime, &sAssessmentValidation_LastUpdateDateTime}}
-var m_AssessmentValidations = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssessmentValidations_member}}
-var mAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sAttribute_Name, &sAttribute_Value}}
-var m_Attributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_Attributes_member}}
-var mAuthenticationFailedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthenticationFailedException_Message, &sAuthenticationFailedException_RequestId}}
-var m_AvailabilityZones = smithy.SchemaMembers{List: []*smithy.Schema{&s_AvailabilityZones_member}}
-var mCaEnrollmentPolicyStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCaEnrollmentPolicyStatus_IN_PROGRESS, &sCaEnrollmentPolicyStatus_SUCCESS, &sCaEnrollmentPolicyStatus_FAILED, &sCaEnrollmentPolicyStatus_DISABLING, &sCaEnrollmentPolicyStatus_DISABLED, &sCaEnrollmentPolicyStatus_IMPAIRED}}
-var mCertificate = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificate_CertificateId, &sCertificate_State, &sCertificate_StateReason, &sCertificate_CommonName, &sCertificate_RegisteredDateTime, &sCertificate_ExpiryDateTime, &sCertificate_Type, &sCertificate_ClientCertAuthSettings}}
-var mCertificateAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateAlreadyExistsException_Message, &sCertificateAlreadyExistsException_RequestId}}
-var mCertificateDoesNotExistException = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateDoesNotExistException_Message, &sCertificateDoesNotExistException_RequestId}}
-var mCertificateInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateInfo_CertificateId, &sCertificateInfo_CommonName, &sCertificateInfo_State, &sCertificateInfo_ExpiryDateTime, &sCertificateInfo_Type}}
-var mCertificateInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateInUseException_Message, &sCertificateInUseException_RequestId}}
-var mCertificateLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateLimitExceededException_Message, &sCertificateLimitExceededException_RequestId}}
-var m_CertificatesInfo = smithy.SchemaMembers{List: []*smithy.Schema{&s_CertificatesInfo_member}}
-var mCertificateState = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateState_REGISTERING, &sCertificateState_REGISTERED, &sCertificateState_REGISTER_FAILED, &sCertificateState_DEREGISTERING, &sCertificateState_DEREGISTERED, &sCertificateState_DEREGISTER_FAILED}}
-var mCertificateType = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateType_CLIENT_CERT_AUTH, &sCertificateType_CLIENT_LDAPS}}
-var m_CidrIps = smithy.SchemaMembers{List: []*smithy.Schema{&s_CidrIps_member}}
-var m_CidrIpv6s = smithy.SchemaMembers{List: []*smithy.Schema{&s_CidrIpv6s_member}}
-var mClientAuthenticationSettingInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sClientAuthenticationSettingInfo_Type, &sClientAuthenticationSettingInfo_Status, &sClientAuthenticationSettingInfo_LastUpdatedDateTime}}
-var m_ClientAuthenticationSettingsInfo = smithy.SchemaMembers{List: []*smithy.Schema{&s_ClientAuthenticationSettingsInfo_member}}
-var mClientAuthenticationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sClientAuthenticationStatus_ENABLED, &sClientAuthenticationStatus_DISABLED}}
-var mClientAuthenticationType = smithy.SchemaMembers{List: []*smithy.Schema{&sClientAuthenticationType_SMART_CARD, &sClientAuthenticationType_SMART_CARD_OR_PASSWORD}}
-var mClientCertAuthSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sClientCertAuthSettings_OCSPUrl}}
-var mClientException = smithy.SchemaMembers{List: []*smithy.Schema{&sClientException_Message, &sClientException_RequestId}}
-var mComputer = smithy.SchemaMembers{List: []*smithy.Schema{&sComputer_ComputerId, &sComputer_ComputerName, &sComputer_ComputerAttributes}}
-var mConditionalForwarder = smithy.SchemaMembers{List: []*smithy.Schema{&sConditionalForwarder_RemoteDomainName, &sConditionalForwarder_DnsIpAddrs, &sConditionalForwarder_DnsIpv6Addrs, &sConditionalForwarder_ReplicationScope}}
-var m_ConditionalForwarders = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConditionalForwarders_member}}
-var m_CustomerDnsIps = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomerDnsIps_member}}
-var mDataAccessStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDataAccessStatus_DISABLED, &sDataAccessStatus_DISABLING, &sDataAccessStatus_ENABLED, &sDataAccessStatus_ENABLING, &sDataAccessStatus_FAILED}}
-var mDirectoryAlreadyInRegionException = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryAlreadyInRegionException_Message, &sDirectoryAlreadyInRegionException_RequestId}}
-var mDirectoryAlreadySharedException = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryAlreadySharedException_Message, &sDirectoryAlreadySharedException_RequestId}}
-var m_DirectoryConfigurationSettingRequestDetailedStatus = smithy.SchemaMembers{List: []*smithy.Schema{&s_DirectoryConfigurationSettingRequestDetailedStatus_key, &s_DirectoryConfigurationSettingRequestDetailedStatus_value}}
-var mDirectoryConfigurationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryConfigurationStatus_REQUESTED, &sDirectoryConfigurationStatus_UPDATING, &sDirectoryConfigurationStatus_UPDATED, &sDirectoryConfigurationStatus_FAILED, &sDirectoryConfigurationStatus_DEFAULT}}
-var mDirectoryConnectSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryConnectSettings_VpcId, &sDirectoryConnectSettings_SubnetIds, &sDirectoryConnectSettings_CustomerDnsIps, &sDirectoryConnectSettings_CustomerDnsIpsV6, &sDirectoryConnectSettings_CustomerUserName}}
-var mDirectoryConnectSettingsDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryConnectSettingsDescription_VpcId, &sDirectoryConnectSettingsDescription_SubnetIds, &sDirectoryConnectSettingsDescription_CustomerUserName, &sDirectoryConnectSettingsDescription_SecurityGroupId, &sDirectoryConnectSettingsDescription_AvailabilityZones, &sDirectoryConnectSettingsDescription_ConnectIps, &sDirectoryConnectSettingsDescription_ConnectIpsV6}}
-var mDirectoryDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryDescription_DirectoryId, &sDirectoryDescription_Name, &sDirectoryDescription_ShortName, &sDirectoryDescription_Size, &sDirectoryDescription_Edition, &sDirectoryDescription_Alias, &sDirectoryDescription_AccessUrl, &sDirectoryDescription_Description, &sDirectoryDescription_DnsIpAddrs, &sDirectoryDescription_DnsIpv6Addrs, &sDirectoryDescription_Stage, &sDirectoryDescription_ShareStatus, &sDirectoryDescription_ShareMethod, &sDirectoryDescription_ShareNotes, &sDirectoryDescription_LaunchTime, &sDirectoryDescription_StageLastUpdatedDateTime, &sDirectoryDescription_Type, &sDirectoryDescription_VpcSettings, &sDirectoryDescription_ConnectSettings, &sDirectoryDescription_RadiusSettings, &sDirectoryDescription_RadiusStatus, &sDirectoryDescription_StageReason, &sDirectoryDescription_SsoEnabled, &sDirectoryDescription_DesiredNumberOfDomainControllers, &sDirectoryDescription_OwnerDirectoryDescription, &sDirectoryDescription_RegionsInfo, &sDirectoryDescription_OsVersion, &sDirectoryDescription_HybridSettings, &sDirectoryDescription_NetworkType}, Hash: &hDirectoryDescription}
-var m_DirectoryDescriptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_DirectoryDescriptions_member}}
-var mDirectoryDoesNotExistException = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryDoesNotExistException_Message, &sDirectoryDoesNotExistException_RequestId}}
-var mDirectoryEdition = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryEdition_ENTERPRISE, &sDirectoryEdition_STANDARD, &sDirectoryEdition_HYBRID}}
-var m_DirectoryIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_DirectoryIds_member}}
-var mDirectoryInDesiredStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryInDesiredStateException_Message, &sDirectoryInDesiredStateException_RequestId}}
-var mDirectoryLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryLimitExceededException_Message, &sDirectoryLimitExceededException_RequestId}}
-var mDirectoryLimits = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryLimits_CloudOnlyDirectoriesLimit, &sDirectoryLimits_CloudOnlyDirectoriesCurrentCount, &sDirectoryLimits_CloudOnlyDirectoriesLimitReached, &sDirectoryLimits_CloudOnlyMicrosoftADLimit, &sDirectoryLimits_CloudOnlyMicrosoftADCurrentCount, &sDirectoryLimits_CloudOnlyMicrosoftADLimitReached, &sDirectoryLimits_ConnectedDirectoriesLimit, &sDirectoryLimits_ConnectedDirectoriesCurrentCount, &sDirectoryLimits_ConnectedDirectoriesLimitReached}, Hash: &hDirectoryLimits}
-var mDirectoryNotSharedException = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryNotSharedException_Message, &sDirectoryNotSharedException_RequestId}}
-var mDirectorySize = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectorySize_SMALL, &sDirectorySize_LARGE}}
-var mDirectorySizeUpdateSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectorySizeUpdateSettings_DirectorySize}}
-var mDirectoryStage = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryStage_REQUESTED, &sDirectoryStage_CREATING, &sDirectoryStage_CREATED, &sDirectoryStage_ACTIVE, &sDirectoryStage_INOPERABLE, &sDirectoryStage_IMPAIRED, &sDirectoryStage_RESTORING, &sDirectoryStage_RESTOREFAILED, &sDirectoryStage_DELETING, &sDirectoryStage_DELETED, &sDirectoryStage_FAILED, &sDirectoryStage_UPDATING}, Hash: &hDirectoryStage}
-var mDirectoryType = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryType_SIMPLE_AD, &sDirectoryType_AD_CONNECTOR, &sDirectoryType_MICROSOFT_AD, &sDirectoryType_SHARED_MICROSOFT_AD}}
-var mDirectoryUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryUnavailableException_Message, &sDirectoryUnavailableException_RequestId}}
-var mDirectoryVpcSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryVpcSettings_VpcId, &sDirectoryVpcSettings_SubnetIds}}
-var mDirectoryVpcSettingsDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryVpcSettingsDescription_VpcId, &sDirectoryVpcSettingsDescription_SubnetIds, &sDirectoryVpcSettingsDescription_SecurityGroupId, &sDirectoryVpcSettingsDescription_AvailabilityZones}}
-var mDisableAlreadyInProgressException = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableAlreadyInProgressException_Message, &sDisableAlreadyInProgressException_RequestId}}
-var m_DnsIpAddrs = smithy.SchemaMembers{List: []*smithy.Schema{&s_DnsIpAddrs_member}}
-var m_DnsIpv6Addrs = smithy.SchemaMembers{List: []*smithy.Schema{&s_DnsIpv6Addrs_member}}
-var mDomainController = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainController_DirectoryId, &sDomainController_DomainControllerId, &sDomainController_DnsIpAddr, &sDomainController_DnsIpv6Addr, &sDomainController_VpcId, &sDomainController_SubnetId, &sDomainController_AvailabilityZone, &sDomainController_Status, &sDomainController_StatusReason, &sDomainController_LaunchTime, &sDomainController_StatusLastUpdatedDateTime}, Hash: &hDomainController}
-var m_DomainControllerIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainControllerIds_member}}
-var mDomainControllerLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainControllerLimitExceededException_Message, &sDomainControllerLimitExceededException_RequestId}}
-var m_DomainControllers = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainControllers_member}}
-var mDomainControllerStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainControllerStatus_CREATING, &sDomainControllerStatus_ACTIVE, &sDomainControllerStatus_IMPAIRED, &sDomainControllerStatus_RESTORING, &sDomainControllerStatus_DELETING, &sDomainControllerStatus_DELETED, &sDomainControllerStatus_FAILED, &sDomainControllerStatus_UPDATING}}
-var mEnableAlreadyInProgressException = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableAlreadyInProgressException_Message, &sEnableAlreadyInProgressException_RequestId}}
-var mEntityAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityAlreadyExistsException_Message, &sEntityAlreadyExistsException_RequestId}}
-var mEntityDoesNotExistException = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityDoesNotExistException_Message, &sEntityDoesNotExistException_RequestId}}
-var mEventTopic = smithy.SchemaMembers{List: []*smithy.Schema{&sEventTopic_DirectoryId, &sEventTopic_TopicName, &sEventTopic_TopicArn, &sEventTopic_CreatedDateTime, &sEventTopic_Status}}
-var m_EventTopics = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventTopics_member}}
-var mHybridAdministratorAccountUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sHybridAdministratorAccountUpdate_SecretArn}}
-var mHybridCustomerInstancesSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sHybridCustomerInstancesSettings_CustomerDnsIps, &sHybridCustomerInstancesSettings_InstanceIds}}
-var mHybridSettingsDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sHybridSettingsDescription_SelfManagedDnsIpAddrs, &sHybridSettingsDescription_SelfManagedInstanceIds}}
-var mHybridUpdateActivities = smithy.SchemaMembers{List: []*smithy.Schema{&sHybridUpdateActivities_SelfManagedInstances, &sHybridUpdateActivities_HybridAdministratorAccount}}
-var m_HybridUpdateInfoEntries = smithy.SchemaMembers{List: []*smithy.Schema{&s_HybridUpdateInfoEntries_member}}
-var mHybridUpdateInfoEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sHybridUpdateInfoEntry_Status, &sHybridUpdateInfoEntry_StatusReason, &sHybridUpdateInfoEntry_InitiatedBy, &sHybridUpdateInfoEntry_NewValue, &sHybridUpdateInfoEntry_PreviousValue, &sHybridUpdateInfoEntry_StartTime, &sHybridUpdateInfoEntry_LastUpdatedDateTime, &sHybridUpdateInfoEntry_AssessmentId}}
-var mHybridUpdateType = smithy.SchemaMembers{List: []*smithy.Schema{&sHybridUpdateType_SELF_MANAGED_INSTANCES, &sHybridUpdateType_HYBRID_ADMINISTRATOR_ACCOUNT}}
-var mHybridUpdateValue = smithy.SchemaMembers{List: []*smithy.Schema{&sHybridUpdateValue_InstanceIds, &sHybridUpdateValue_DnsIps}}
-var mIncompatibleSettingsException = smithy.SchemaMembers{List: []*smithy.Schema{&sIncompatibleSettingsException_Message, &sIncompatibleSettingsException_RequestId}}
-var mInsufficientPermissionsException = smithy.SchemaMembers{List: []*smithy.Schema{&sInsufficientPermissionsException_Message, &sInsufficientPermissionsException_RequestId}}
-var mInvalidCertificateException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidCertificateException_Message, &sInvalidCertificateException_RequestId}}
-var mInvalidClientAuthStatusException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidClientAuthStatusException_Message, &sInvalidClientAuthStatusException_RequestId}}
-var mInvalidLDAPSStatusException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidLDAPSStatusException_Message, &sInvalidLDAPSStatusException_RequestId}}
-var mInvalidNextTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidNextTokenException_Message, &sInvalidNextTokenException_RequestId}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_Message, &sInvalidParameterException_RequestId}}
-var mInvalidPasswordException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidPasswordException_Message, &sInvalidPasswordException_RequestId}}
-var mInvalidTargetException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidTargetException_Message, &sInvalidTargetException_RequestId}}
-var m_IpAddrs = smithy.SchemaMembers{List: []*smithy.Schema{&s_IpAddrs_member}}
-var mIpRoute = smithy.SchemaMembers{List: []*smithy.Schema{&sIpRoute_CidrIp, &sIpRoute_CidrIpv6, &sIpRoute_Description}}
-var mIpRouteInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sIpRouteInfo_DirectoryId, &sIpRouteInfo_CidrIp, &sIpRouteInfo_CidrIpv6, &sIpRouteInfo_IpRouteStatusMsg, &sIpRouteInfo_AddedDateTime, &sIpRouteInfo_IpRouteStatusReason, &sIpRouteInfo_Description}}
-var mIpRouteLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sIpRouteLimitExceededException_Message, &sIpRouteLimitExceededException_RequestId}}
-var m_IpRoutes = smithy.SchemaMembers{List: []*smithy.Schema{&s_IpRoutes_member}}
-var m_IpRoutesInfo = smithy.SchemaMembers{List: []*smithy.Schema{&s_IpRoutesInfo_member}}
-var mIpRouteStatusMsg = smithy.SchemaMembers{List: []*smithy.Schema{&sIpRouteStatusMsg_ADDING, &sIpRouteStatusMsg_ADDED, &sIpRouteStatusMsg_REMOVING, &sIpRouteStatusMsg_REMOVED, &sIpRouteStatusMsg_ADD_FAILED, &sIpRouteStatusMsg_REMOVE_FAILED}}
-var m_IpV6Addrs = smithy.SchemaMembers{List: []*smithy.Schema{&s_IpV6Addrs_member}}
-var mLDAPSSettingInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sLDAPSSettingInfo_LDAPSStatus, &sLDAPSSettingInfo_LDAPSStatusReason, &sLDAPSSettingInfo_LastUpdatedDateTime}}
-var m_LDAPSSettingsInfo = smithy.SchemaMembers{List: []*smithy.Schema{&s_LDAPSSettingsInfo_member}}
-var mLDAPSStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sLDAPSStatus_ENABLING, &sLDAPSStatus_ENABLED, &sLDAPSStatus_ENABLE_FAILED, &sLDAPSStatus_DISABLED}}
-var mLDAPSType = smithy.SchemaMembers{List: []*smithy.Schema{&sLDAPSType_CLIENT}}
-var mLogSubscription = smithy.SchemaMembers{List: []*smithy.Schema{&sLogSubscription_DirectoryId, &sLogSubscription_LogGroupName, &sLogSubscription_SubscriptionCreatedDateTime}}
-var m_LogSubscriptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogSubscriptions_member}}
-var mNetworkType = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkType_DUAL_STACK, &sNetworkType_IPV4_ONLY, &sNetworkType_IPV6_ONLY}}
-var mNetworkUpdateSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkUpdateSettings_NetworkType, &sNetworkUpdateSettings_CustomerDnsIpsV6}}
-var mNoAvailableCertificateException = smithy.SchemaMembers{List: []*smithy.Schema{&sNoAvailableCertificateException_Message, &sNoAvailableCertificateException_RequestId}}
-var mOrganizationsException = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationsException_Message, &sOrganizationsException_RequestId}}
-var mOSUpdateSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sOSUpdateSettings_OSVersion}}
-var mOSVersion = smithy.SchemaMembers{List: []*smithy.Schema{&sOSVersion_VERSION_2012, &sOSVersion_VERSION_2019}}
-var mOwnerDirectoryDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sOwnerDirectoryDescription_DirectoryId, &sOwnerDirectoryDescription_AccountId, &sOwnerDirectoryDescription_DnsIpAddrs, &sOwnerDirectoryDescription_DnsIpv6Addrs, &sOwnerDirectoryDescription_VpcSettings, &sOwnerDirectoryDescription_RadiusSettings, &sOwnerDirectoryDescription_RadiusStatus, &sOwnerDirectoryDescription_NetworkType}}
-var mRadiusAuthenticationProtocol = smithy.SchemaMembers{List: []*smithy.Schema{&sRadiusAuthenticationProtocol_PAP, &sRadiusAuthenticationProtocol_CHAP, &sRadiusAuthenticationProtocol_MSCHAPV1, &sRadiusAuthenticationProtocol_MSCHAPV2}}
-var mRadiusSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sRadiusSettings_RadiusServers, &sRadiusSettings_RadiusServersIpv6, &sRadiusSettings_RadiusPort, &sRadiusSettings_RadiusTimeout, &sRadiusSettings_RadiusRetries, &sRadiusSettings_SharedSecret, &sRadiusSettings_AuthenticationProtocol, &sRadiusSettings_DisplayLabel, &sRadiusSettings_UseSameUsername}, Hash: &hRadiusSettings}
-var mRadiusStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRadiusStatus_CREATING, &sRadiusStatus_COMPLETED, &sRadiusStatus_FAILED}}
-var mRegionDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sRegionDescription_DirectoryId, &sRegionDescription_RegionName, &sRegionDescription_RegionType, &sRegionDescription_Status, &sRegionDescription_VpcSettings, &sRegionDescription_DesiredNumberOfDomainControllers, &sRegionDescription_LaunchTime, &sRegionDescription_StatusLastUpdatedDateTime, &sRegionDescription_LastUpdatedDateTime}, Hash: &hRegionDescription}
-var mRegionLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sRegionLimitExceededException_Message, &sRegionLimitExceededException_RequestId}}
-var m_RegionsDescription = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionsDescription_member}}
-var mRegionsInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sRegionsInfo_PrimaryRegion, &sRegionsInfo_AdditionalRegions}}
-var mRegionType = smithy.SchemaMembers{List: []*smithy.Schema{&sRegionType_PRIMARY, &sRegionType_ADDITIONAL}}
-var m_RemoteDomainNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_RemoteDomainNames_member}}
-var mReplicationScope = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationScope_Domain}}
-var mSchemaExtensionInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaExtensionInfo_DirectoryId, &sSchemaExtensionInfo_SchemaExtensionId, &sSchemaExtensionInfo_Description, &sSchemaExtensionInfo_SchemaExtensionStatus, &sSchemaExtensionInfo_SchemaExtensionStatusReason, &sSchemaExtensionInfo_StartDateTime, &sSchemaExtensionInfo_EndDateTime}}
-var m_SchemaExtensionsInfo = smithy.SchemaMembers{List: []*smithy.Schema{&s_SchemaExtensionsInfo_member}}
-var mSchemaExtensionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaExtensionStatus_INITIALIZING, &sSchemaExtensionStatus_CREATING_SNAPSHOT, &sSchemaExtensionStatus_UPDATING_SCHEMA, &sSchemaExtensionStatus_REPLICATING, &sSchemaExtensionStatus_CANCEL_IN_PROGRESS, &sSchemaExtensionStatus_ROLLBACK_IN_PROGRESS, &sSchemaExtensionStatus_CANCELLED, &sSchemaExtensionStatus_FAILED, &sSchemaExtensionStatus_COMPLETED}, Hash: &hSchemaExtensionStatus}
-var m_SecurityGroupIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupIds_member}}
-var mSelectiveAuth = smithy.SchemaMembers{List: []*smithy.Schema{&sSelectiveAuth_ENABLED, &sSelectiveAuth_DISABLED}}
-var m_Servers = smithy.SchemaMembers{List: []*smithy.Schema{&s_Servers_member}}
-var mServiceException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceException_Message, &sServiceException_RequestId}}
-var mSetting = smithy.SchemaMembers{List: []*smithy.Schema{&sSetting_Name, &sSetting_Value}}
-var m_SettingEntries = smithy.SchemaMembers{List: []*smithy.Schema{&s_SettingEntries_member}}
-var mSettingEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sSettingEntry_Type, &sSettingEntry_Name, &sSettingEntry_AllowedValues, &sSettingEntry_AppliedValue, &sSettingEntry_RequestedValue, &sSettingEntry_RequestStatus, &sSettingEntry_RequestDetailedStatus, &sSettingEntry_RequestStatusMessage, &sSettingEntry_LastUpdatedDateTime, &sSettingEntry_LastRequestedDateTime, &sSettingEntry_DataType}, Hash: &hSettingEntry}
-var m_Settings = smithy.SchemaMembers{List: []*smithy.Schema{&s_Settings_member}}
-var m_SharedDirectories = smithy.SchemaMembers{List: []*smithy.Schema{&s_SharedDirectories_member}}
-var mSharedDirectory = smithy.SchemaMembers{List: []*smithy.Schema{&sSharedDirectory_OwnerAccountId, &sSharedDirectory_OwnerDirectoryId, &sSharedDirectory_ShareMethod, &sSharedDirectory_SharedAccountId, &sSharedDirectory_SharedDirectoryId, &sSharedDirectory_ShareStatus, &sSharedDirectory_ShareNotes, &sSharedDirectory_CreatedDateTime, &sSharedDirectory_LastUpdatedDateTime}, Hash: &hSharedDirectory}
-var mShareLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sShareLimitExceededException_Message, &sShareLimitExceededException_RequestId}}
-var mShareMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sShareMethod_ORGANIZATIONS, &sShareMethod_HANDSHAKE}}
-var mShareStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sShareStatus_SHARED, &sShareStatus_PENDING_ACCEPTANCE, &sShareStatus_REJECTED, &sShareStatus_REJECTING, &sShareStatus_REJECT_FAILED, &sShareStatus_SHARING, &sShareStatus_SHARE_FAILED, &sShareStatus_DELETED, &sShareStatus_DELETING}, Hash: &hShareStatus}
-var mShareTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sShareTarget_Id, &sShareTarget_Type}}
-var mSnapshot = smithy.SchemaMembers{List: []*smithy.Schema{&sSnapshot_DirectoryId, &sSnapshot_SnapshotId, &sSnapshot_Type, &sSnapshot_Name, &sSnapshot_Status, &sSnapshot_StartTime}}
-var m_SnapshotIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_SnapshotIds_member}}
-var mSnapshotLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sSnapshotLimitExceededException_Message, &sSnapshotLimitExceededException_RequestId}}
-var mSnapshotLimits = smithy.SchemaMembers{List: []*smithy.Schema{&sSnapshotLimits_ManualSnapshotsLimit, &sSnapshotLimits_ManualSnapshotsCurrentCount, &sSnapshotLimits_ManualSnapshotsLimitReached}}
-var m_Snapshots = smithy.SchemaMembers{List: []*smithy.Schema{&s_Snapshots_member}}
-var mSnapshotStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSnapshotStatus_CREATING, &sSnapshotStatus_COMPLETED, &sSnapshotStatus_FAILED}}
-var mSnapshotType = smithy.SchemaMembers{List: []*smithy.Schema{&sSnapshotType_AUTO, &sSnapshotType_MANUAL}}
-var m_SubnetIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetIds_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var mTagLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sTagLimitExceededException_Message, &sTagLimitExceededException_RequestId}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_member}}
-var mTargetType = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetType_ACCOUNT}}
-var m_TopicNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_TopicNames_member}}
-var mTopicStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTopicStatus_REGISTERED, &sTopicStatus_TOPIC_NOT_FOUND, &sTopicStatus_FAILED, &sTopicStatus_DELETED}}
-var mTrust = smithy.SchemaMembers{List: []*smithy.Schema{&sTrust_DirectoryId, &sTrust_TrustId, &sTrust_RemoteDomainName, &sTrust_TrustType, &sTrust_TrustDirection, &sTrust_TrustState, &sTrust_CreatedDateTime, &sTrust_LastUpdatedDateTime, &sTrust_StateLastUpdatedDateTime, &sTrust_TrustStateReason, &sTrust_SelectiveAuth}, Hash: &hTrust}
-var mTrustDirection = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustDirection_ONE_WAY_OUTGOING, &sTrustDirection_ONE_WAY_INCOMING, &sTrustDirection_TWO_WAY}}
-var m_TrustIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrustIds_member}}
-var m_Trusts = smithy.SchemaMembers{List: []*smithy.Schema{&s_Trusts_member}}
-var mTrustState = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustState_CREATING, &sTrustState_CREATED, &sTrustState_VERIFYING, &sTrustState_VERIFY_FAILED, &sTrustState_VERIFIED, &sTrustState_UPDATING, &sTrustState_UPDATE_FAILED, &sTrustState_UPDATED, &sTrustState_DELETING, &sTrustState_DELETED, &sTrustState_FAILED}, Hash: &hTrustState}
-var mTrustType = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustType_FOREST, &sTrustType_EXTERNAL}}
-var mUnshareTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sUnshareTarget_Id, &sUnshareTarget_Type}}
-var mUnsupportedOperationException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedOperationException_Message, &sUnsupportedOperationException_RequestId}}
-var mUnsupportedSettingsException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedSettingsException_Message, &sUnsupportedSettingsException_RequestId}}
-var m_UpdateActivities = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdateActivities_member}}
-var mUpdateInfoEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateInfoEntry_Region, &sUpdateInfoEntry_Status, &sUpdateInfoEntry_StatusReason, &sUpdateInfoEntry_InitiatedBy, &sUpdateInfoEntry_NewValue, &sUpdateInfoEntry_PreviousValue, &sUpdateInfoEntry_StartTime, &sUpdateInfoEntry_LastUpdatedDateTime}}
-var mUpdateStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateStatus_UPDATED, &sUpdateStatus_UPDATING, &sUpdateStatus_UPDATE_FAILED}}
-var mUpdateType = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateType_OS, &sUpdateType_NETWORK, &sUpdateType_SIZE}}
-var mUpdateValue = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateValue_OSUpdateSettings}}
-var mUserDoesNotExistException = smithy.SchemaMembers{List: []*smithy.Schema{&sUserDoesNotExistException_Message, &sUserDoesNotExistException_RequestId}}
-var mAcceptSharedDirectoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptSharedDirectoryRequest_SharedDirectoryId}}
-var mAcceptSharedDirectoryResult = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptSharedDirectoryResult_SharedDirectory}}
-var mAddIpRoutesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAddIpRoutesRequest_DirectoryId, &sAddIpRoutesRequest_IpRoutes, &sAddIpRoutesRequest_UpdateSecurityGroupForDirectoryControllers}}
-var mAddRegionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAddRegionRequest_DirectoryId, &sAddRegionRequest_RegionName, &sAddRegionRequest_VPCSettings}}
-var mAddTagsToResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAddTagsToResourceRequest_ResourceId, &sAddTagsToResourceRequest_Tags}}
-var mCancelSchemaExtensionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelSchemaExtensionRequest_DirectoryId, &sCancelSchemaExtensionRequest_SchemaExtensionId}}
-var mConnectDirectoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectDirectoryRequest_Name, &sConnectDirectoryRequest_ShortName, &sConnectDirectoryRequest_Password, &sConnectDirectoryRequest_Description, &sConnectDirectoryRequest_Size, &sConnectDirectoryRequest_ConnectSettings, &sConnectDirectoryRequest_Tags, &sConnectDirectoryRequest_NetworkType}}
-var mConnectDirectoryResult = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectDirectoryResult_DirectoryId}}
-var mCreateAliasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAliasRequest_DirectoryId, &sCreateAliasRequest_Alias}}
-var mCreateAliasResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAliasResult_DirectoryId, &sCreateAliasResult_Alias}}
-var mCreateComputerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateComputerRequest_DirectoryId, &sCreateComputerRequest_ComputerName, &sCreateComputerRequest_Password, &sCreateComputerRequest_OrganizationalUnitDistinguishedName, &sCreateComputerRequest_ComputerAttributes}}
-var mCreateComputerResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateComputerResult_Computer}}
-var mCreateConditionalForwarderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateConditionalForwarderRequest_DirectoryId, &sCreateConditionalForwarderRequest_RemoteDomainName, &sCreateConditionalForwarderRequest_DnsIpAddrs, &sCreateConditionalForwarderRequest_DnsIpv6Addrs}}
-var mCreateDirectoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDirectoryRequest_Name, &sCreateDirectoryRequest_ShortName, &sCreateDirectoryRequest_Password, &sCreateDirectoryRequest_Description, &sCreateDirectoryRequest_Size, &sCreateDirectoryRequest_VpcSettings, &sCreateDirectoryRequest_Tags, &sCreateDirectoryRequest_NetworkType}}
-var mCreateDirectoryResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDirectoryResult_DirectoryId}}
-var mCreateHybridADRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHybridADRequest_SecretArn, &sCreateHybridADRequest_AssessmentId, &sCreateHybridADRequest_Tags}}
-var mCreateHybridADResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHybridADResult_DirectoryId}}
-var mCreateLogSubscriptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLogSubscriptionRequest_DirectoryId, &sCreateLogSubscriptionRequest_LogGroupName}}
-var mCreateMicrosoftADRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMicrosoftADRequest_Name, &sCreateMicrosoftADRequest_ShortName, &sCreateMicrosoftADRequest_Password, &sCreateMicrosoftADRequest_Description, &sCreateMicrosoftADRequest_VpcSettings, &sCreateMicrosoftADRequest_Edition, &sCreateMicrosoftADRequest_Tags, &sCreateMicrosoftADRequest_NetworkType}}
-var mCreateMicrosoftADResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMicrosoftADResult_DirectoryId}}
-var mCreateSnapshotRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSnapshotRequest_DirectoryId, &sCreateSnapshotRequest_Name}}
-var mCreateSnapshotResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSnapshotResult_SnapshotId}}
-var mCreateTrustRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTrustRequest_DirectoryId, &sCreateTrustRequest_RemoteDomainName, &sCreateTrustRequest_TrustPassword, &sCreateTrustRequest_TrustDirection, &sCreateTrustRequest_TrustType, &sCreateTrustRequest_ConditionalForwarderIpAddrs, &sCreateTrustRequest_ConditionalForwarderIpv6Addrs, &sCreateTrustRequest_SelectiveAuth}}
-var mCreateTrustResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTrustResult_TrustId}}
-var mDeleteADAssessmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteADAssessmentRequest_AssessmentId}}
-var mDeleteADAssessmentResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteADAssessmentResult_AssessmentId}}
-var mDeleteConditionalForwarderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteConditionalForwarderRequest_DirectoryId, &sDeleteConditionalForwarderRequest_RemoteDomainName}}
-var mDeleteDirectoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDirectoryRequest_DirectoryId}}
-var mDeleteDirectoryResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDirectoryResult_DirectoryId}}
-var mDeleteLogSubscriptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLogSubscriptionRequest_DirectoryId}}
-var mDeleteSnapshotRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSnapshotRequest_SnapshotId}}
-var mDeleteSnapshotResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSnapshotResult_SnapshotId}}
-var mDeleteTrustRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTrustRequest_TrustId, &sDeleteTrustRequest_DeleteAssociatedConditionalForwarder}}
-var mDeleteTrustResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTrustResult_TrustId}}
-var mDeregisterCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterCertificateRequest_DirectoryId, &sDeregisterCertificateRequest_CertificateId}}
-var mDeregisterEventTopicRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterEventTopicRequest_DirectoryId, &sDeregisterEventTopicRequest_TopicName}}
-var mDescribeADAssessmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeADAssessmentRequest_AssessmentId}}
-var mDescribeADAssessmentResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeADAssessmentResult_Assessment, &sDescribeADAssessmentResult_AssessmentReports}}
-var mDescribeCAEnrollmentPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCAEnrollmentPolicyRequest_DirectoryId}}
-var mDescribeCAEnrollmentPolicyResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCAEnrollmentPolicyResult_DirectoryId, &sDescribeCAEnrollmentPolicyResult_PcaConnectorArn, &sDescribeCAEnrollmentPolicyResult_CaEnrollmentPolicyStatus, &sDescribeCAEnrollmentPolicyResult_LastUpdatedDateTime, &sDescribeCAEnrollmentPolicyResult_CaEnrollmentPolicyStatusReason}}
-var mDescribeCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCertificateRequest_DirectoryId, &sDescribeCertificateRequest_CertificateId}}
-var mDescribeCertificateResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCertificateResult_Certificate}}
-var mDescribeClientAuthenticationSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeClientAuthenticationSettingsRequest_DirectoryId, &sDescribeClientAuthenticationSettingsRequest_Type, &sDescribeClientAuthenticationSettingsRequest_NextToken, &sDescribeClientAuthenticationSettingsRequest_Limit}}
-var mDescribeClientAuthenticationSettingsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeClientAuthenticationSettingsResult_ClientAuthenticationSettingsInfo, &sDescribeClientAuthenticationSettingsResult_NextToken}}
-var mDescribeConditionalForwardersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeConditionalForwardersRequest_DirectoryId, &sDescribeConditionalForwardersRequest_RemoteDomainNames}}
-var mDescribeConditionalForwardersResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeConditionalForwardersResult_ConditionalForwarders}}
-var mDescribeDirectoriesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDirectoriesRequest_DirectoryIds, &sDescribeDirectoriesRequest_NextToken, &sDescribeDirectoriesRequest_Limit}}
-var mDescribeDirectoriesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDirectoriesResult_DirectoryDescriptions, &sDescribeDirectoriesResult_NextToken}}
-var mDescribeDirectoryDataAccessRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDirectoryDataAccessRequest_DirectoryId}}
-var mDescribeDirectoryDataAccessResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDirectoryDataAccessResult_DataAccessStatus}}
-var mDescribeDomainControllersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDomainControllersRequest_DirectoryId, &sDescribeDomainControllersRequest_DomainControllerIds, &sDescribeDomainControllersRequest_NextToken, &sDescribeDomainControllersRequest_Limit}}
-var mDescribeDomainControllersResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDomainControllersResult_DomainControllers, &sDescribeDomainControllersResult_NextToken}}
-var mDescribeEventTopicsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventTopicsRequest_DirectoryId, &sDescribeEventTopicsRequest_TopicNames}}
-var mDescribeEventTopicsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventTopicsResult_EventTopics}}
-var mDescribeHybridADUpdateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeHybridADUpdateRequest_DirectoryId, &sDescribeHybridADUpdateRequest_UpdateType, &sDescribeHybridADUpdateRequest_NextToken}}
-var mDescribeHybridADUpdateResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeHybridADUpdateResult_UpdateActivities, &sDescribeHybridADUpdateResult_NextToken}}
-var mDescribeLDAPSSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLDAPSSettingsRequest_DirectoryId, &sDescribeLDAPSSettingsRequest_Type, &sDescribeLDAPSSettingsRequest_NextToken, &sDescribeLDAPSSettingsRequest_Limit}}
-var mDescribeLDAPSSettingsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLDAPSSettingsResult_LDAPSSettingsInfo, &sDescribeLDAPSSettingsResult_NextToken}}
-var mDescribeRegionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRegionsRequest_DirectoryId, &sDescribeRegionsRequest_RegionName, &sDescribeRegionsRequest_NextToken}}
-var mDescribeRegionsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRegionsResult_RegionsDescription, &sDescribeRegionsResult_NextToken}}
-var mDescribeSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSettingsRequest_DirectoryId, &sDescribeSettingsRequest_Status, &sDescribeSettingsRequest_NextToken}}
-var mDescribeSettingsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSettingsResult_DirectoryId, &sDescribeSettingsResult_SettingEntries, &sDescribeSettingsResult_NextToken}}
-var mDescribeSharedDirectoriesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSharedDirectoriesRequest_OwnerDirectoryId, &sDescribeSharedDirectoriesRequest_SharedDirectoryIds, &sDescribeSharedDirectoriesRequest_NextToken, &sDescribeSharedDirectoriesRequest_Limit}}
-var mDescribeSharedDirectoriesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSharedDirectoriesResult_SharedDirectories, &sDescribeSharedDirectoriesResult_NextToken}}
-var mDescribeSnapshotsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSnapshotsRequest_DirectoryId, &sDescribeSnapshotsRequest_SnapshotIds, &sDescribeSnapshotsRequest_NextToken, &sDescribeSnapshotsRequest_Limit}}
-var mDescribeSnapshotsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSnapshotsResult_Snapshots, &sDescribeSnapshotsResult_NextToken}}
-var mDescribeTrustsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrustsRequest_DirectoryId, &sDescribeTrustsRequest_TrustIds, &sDescribeTrustsRequest_NextToken, &sDescribeTrustsRequest_Limit}}
-var mDescribeTrustsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrustsResult_Trusts, &sDescribeTrustsResult_NextToken}}
-var mDescribeUpdateDirectoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeUpdateDirectoryRequest_DirectoryId, &sDescribeUpdateDirectoryRequest_UpdateType, &sDescribeUpdateDirectoryRequest_RegionName, &sDescribeUpdateDirectoryRequest_NextToken}}
-var mDescribeUpdateDirectoryResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeUpdateDirectoryResult_UpdateActivities, &sDescribeUpdateDirectoryResult_NextToken}}
-var mDisableCAEnrollmentPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableCAEnrollmentPolicyRequest_DirectoryId}}
-var mDisableClientAuthenticationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableClientAuthenticationRequest_DirectoryId, &sDisableClientAuthenticationRequest_Type}}
-var mDisableDirectoryDataAccessRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableDirectoryDataAccessRequest_DirectoryId}}
-var mDisableLDAPSRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableLDAPSRequest_DirectoryId, &sDisableLDAPSRequest_Type}}
-var mDisableRadiusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableRadiusRequest_DirectoryId}}
-var mDisableSsoRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableSsoRequest_DirectoryId, &sDisableSsoRequest_UserName, &sDisableSsoRequest_Password}}
-var mEnableCAEnrollmentPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableCAEnrollmentPolicyRequest_DirectoryId, &sEnableCAEnrollmentPolicyRequest_PcaConnectorArn}}
-var mEnableClientAuthenticationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableClientAuthenticationRequest_DirectoryId, &sEnableClientAuthenticationRequest_Type}}
-var mEnableDirectoryDataAccessRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableDirectoryDataAccessRequest_DirectoryId}}
-var mEnableLDAPSRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableLDAPSRequest_DirectoryId, &sEnableLDAPSRequest_Type}}
-var mEnableRadiusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableRadiusRequest_DirectoryId, &sEnableRadiusRequest_RadiusSettings}}
-var mEnableSsoRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableSsoRequest_DirectoryId, &sEnableSsoRequest_UserName, &sEnableSsoRequest_Password}}
-var mGetDirectoryLimitsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDirectoryLimitsResult_DirectoryLimits}}
-var mGetSnapshotLimitsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSnapshotLimitsRequest_DirectoryId}}
-var mGetSnapshotLimitsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSnapshotLimitsResult_SnapshotLimits}}
-var mListADAssessmentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListADAssessmentsRequest_DirectoryId, &sListADAssessmentsRequest_NextToken, &sListADAssessmentsRequest_Limit}}
-var mListADAssessmentsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListADAssessmentsResult_Assessments, &sListADAssessmentsResult_NextToken}}
-var mListCertificatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCertificatesRequest_DirectoryId, &sListCertificatesRequest_NextToken, &sListCertificatesRequest_Limit}}
-var mListCertificatesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListCertificatesResult_NextToken, &sListCertificatesResult_CertificatesInfo}}
-var mListIpRoutesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListIpRoutesRequest_DirectoryId, &sListIpRoutesRequest_NextToken, &sListIpRoutesRequest_Limit}}
-var mListIpRoutesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListIpRoutesResult_IpRoutesInfo, &sListIpRoutesResult_NextToken}}
-var mListLogSubscriptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLogSubscriptionsRequest_DirectoryId, &sListLogSubscriptionsRequest_NextToken, &sListLogSubscriptionsRequest_Limit}}
-var mListLogSubscriptionsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListLogSubscriptionsResult_LogSubscriptions, &sListLogSubscriptionsResult_NextToken}}
-var mListSchemaExtensionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSchemaExtensionsRequest_DirectoryId, &sListSchemaExtensionsRequest_NextToken, &sListSchemaExtensionsRequest_Limit}}
-var mListSchemaExtensionsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListSchemaExtensionsResult_SchemaExtensionsInfo, &sListSchemaExtensionsResult_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceId, &sListTagsForResourceRequest_NextToken, &sListTagsForResourceRequest_Limit}}
-var mListTagsForResourceResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResult_Tags, &sListTagsForResourceResult_NextToken}}
-var mRegisterCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterCertificateRequest_DirectoryId, &sRegisterCertificateRequest_CertificateData, &sRegisterCertificateRequest_Type, &sRegisterCertificateRequest_ClientCertAuthSettings}}
-var mRegisterCertificateResult = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterCertificateResult_CertificateId}}
-var mRegisterEventTopicRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterEventTopicRequest_DirectoryId, &sRegisterEventTopicRequest_TopicName}}
-var mRejectSharedDirectoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectSharedDirectoryRequest_SharedDirectoryId}}
-var mRejectSharedDirectoryResult = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectSharedDirectoryResult_SharedDirectoryId}}
-var mRemoveIpRoutesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveIpRoutesRequest_DirectoryId, &sRemoveIpRoutesRequest_CidrIps, &sRemoveIpRoutesRequest_CidrIpv6s}}
-var mRemoveRegionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveRegionRequest_DirectoryId}}
-var mRemoveTagsFromResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveTagsFromResourceRequest_ResourceId, &sRemoveTagsFromResourceRequest_TagKeys}}
-var mResetUserPasswordRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResetUserPasswordRequest_DirectoryId, &sResetUserPasswordRequest_UserName, &sResetUserPasswordRequest_NewPassword}}
-var mRestoreFromSnapshotRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreFromSnapshotRequest_SnapshotId}}
-var mShareDirectoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sShareDirectoryRequest_DirectoryId, &sShareDirectoryRequest_ShareNotes, &sShareDirectoryRequest_ShareTarget, &sShareDirectoryRequest_ShareMethod}}
-var mShareDirectoryResult = smithy.SchemaMembers{List: []*smithy.Schema{&sShareDirectoryResult_SharedDirectoryId}}
-var mStartADAssessmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartADAssessmentRequest_AssessmentConfiguration, &sStartADAssessmentRequest_DirectoryId}}
-var mStartADAssessmentResult = smithy.SchemaMembers{List: []*smithy.Schema{&sStartADAssessmentResult_AssessmentId}}
-var mStartSchemaExtensionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSchemaExtensionRequest_DirectoryId, &sStartSchemaExtensionRequest_CreateSnapshotBeforeSchemaExtension, &sStartSchemaExtensionRequest_LdifContent, &sStartSchemaExtensionRequest_Description}}
-var mStartSchemaExtensionResult = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSchemaExtensionResult_SchemaExtensionId}}
-var mUnshareDirectoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUnshareDirectoryRequest_DirectoryId, &sUnshareDirectoryRequest_UnshareTarget}}
-var mUnshareDirectoryResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUnshareDirectoryResult_SharedDirectoryId}}
-var mUpdateConditionalForwarderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateConditionalForwarderRequest_DirectoryId, &sUpdateConditionalForwarderRequest_RemoteDomainName, &sUpdateConditionalForwarderRequest_DnsIpAddrs, &sUpdateConditionalForwarderRequest_DnsIpv6Addrs}}
-var mUpdateDirectorySetupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDirectorySetupRequest_DirectoryId, &sUpdateDirectorySetupRequest_UpdateType, &sUpdateDirectorySetupRequest_OSUpdateSettings, &sUpdateDirectorySetupRequest_DirectorySizeUpdateSettings, &sUpdateDirectorySetupRequest_NetworkUpdateSettings, &sUpdateDirectorySetupRequest_CreateSnapshotBeforeUpdate}}
-var mUpdateHybridADRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateHybridADRequest_DirectoryId, &sUpdateHybridADRequest_HybridAdministratorAccountUpdate, &sUpdateHybridADRequest_SelfManagedInstancesSettings}}
-var mUpdateHybridADResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateHybridADResult_DirectoryId, &sUpdateHybridADResult_AssessmentId}}
-var mUpdateNumberOfDomainControllersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNumberOfDomainControllersRequest_DirectoryId, &sUpdateNumberOfDomainControllersRequest_DesiredNumber}}
-var mUpdateRadiusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRadiusRequest_DirectoryId, &sUpdateRadiusRequest_RadiusSettings}}
-var mUpdateSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSettingsRequest_DirectoryId, &sUpdateSettingsRequest_Settings}}
-var mUpdateSettingsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSettingsResult_DirectoryId}}
-var mUpdateTrustRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTrustRequest_TrustId, &sUpdateTrustRequest_SelectiveAuth}}
-var mUpdateTrustResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTrustResult_RequestId, &sUpdateTrustResult_TrustId}}
-var mVerifyTrustRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyTrustRequest_TrustId}}
-var mVerifyTrustResult = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyTrustResult_TrustId}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hAssessment = smithy.MemberHash{Seed: 237, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var emfdm,
+	eaVVn,
+	eFb97,
+	eFgki,
+	eTGmh,
+	eCvpg,
+	evstQ,
+	eC45V,
+	egsLj,
+	edCiY,
+	ec4Dt,
+	eBccH,
+	eCGCR,
+	eJjzZ,
+	eYbNl,
+	easMv,
+	eoWBg,
+	eKDbL,
+	eXX3h,
+	e8VSY,
+	eSuMK,
+	erATv,
+	ebacH,
+	eS9v8,
+	evd1q,
+	eaDSW,
+	eLP6P,
+	ecisW,
+	eQGYw,
+	ewego,
+	eHC3q,
+	ej09N,
+	eZFXv,
+	e1Fig,
+	eeZwq,
+	eQOzH,
+	eqHTy,
+	eEsFM,
+	e6kf5,
+	eS9NW,
+	e9eFE,
+	eYbvo,
+	e2VYR,
+	eQIbV,
+	eZFTY,
+	eCBok,
+	earcS,
+	eY2QU,
+	ejYYw,
+	eV01L,
+	exb27,
+	e6Et7,
+	edFL6,
+	eVtBj,
+	eaTUX,
+	egfHD,
+	e3ebU,
+	ehXEw,
+	eZrCK,
+	eM9Sf,
+	erRhp,
+	eu8Ko,
+	ejZb3,
+	eVxss,
+	egQvH,
+	e3MxE,
+	eU4ew,
+	ekADl,
+	eeJtZ,
+	eYX2G,
+	eJAtS,
+	eDJkB,
+	eqqMP,
+	eGth3,
+	eOoNS,
+	evtu0,
+	ey3K3,
+	eYbjK,
+	ehXRq,
+	eBrLs,
+	eLx4h,
+	erhKV, exSnA, eEUtv,
+	eHbqq,
+	eHGVn, eWrHV, evqjN,
+	ebQ1c,
+	e02Lc, e3xg7,
+	ekKGj,
+	eib9q, e40ua, eJTPC, eyPOQ, enP1V, eXBze, eayq0, eUTsS, emyEY, ey4JR, eZOrz, e2Ilh, eMphL, ePKNr, e09Do, enutZ,
+	eMDU3, eyMz4, eNNdY, eRPJz, e6YCt, eh1gC,
+	ep24h,
+	e96FE,
+	eZ98B, eE4LU,
+	ehPzi,
+	enf4Q, efz5o, et1sm,
+	eQjuj, euAzH,
+	eixZD,
+	eoEam, ej84w,
+	eCEqn,
+	e1kkV,
+	eg5SH,
+	eAoca,
+	eDAXC, eTxoS, eDBrM, eLTXi, emlZa, eS0X1, eTZpN, eCaZd, encZm,
+	eS73w, euf9t, eWmc4, ehBxw, e9XDF, e876F, egWpJ, eSGwr,
+	eF6jm,
+	eHjEP,
+	ey08K, eEBk4,
+	eSBSC,
+	ePWeC,
+	eknGR,
+	esIQQ,
+	eKloV,
+	e1mJU, eGM4D, edyJT,
+	eZPlI,
+	eOwgy, ei5WA,
+	ee00n,
+	eTFrK, ePySU, e7lAK,
+	e9WlG,
+	etdYk, efJJ5,
+	exfNY, eg4wL, ehaJZ, eqvw5, e3dgK, ewgOO, ejEZe,
+	erkEI,
+	e0cLm, euWR8, euWHN, eUEau, eCKp8, eVEzm, eXY1j, e25W9, eU4SY,
+	ePKEx, e2xVP, efgt0,
+	etCjn,
+	eHUf2,
+	eaONd, eZ8yA, eKKFC,
+	ebRPu,
+	ebB1m,
+	eIHxy, esY51, e5GJ7, eWJgg, eYrcL, eBOwm,
+	eI5Dv, eNtfv, eqyVo,
+	e0bLJ, et8Qy, eVAEi,
+	eunqI,
+	erEc8, eDlqB,
+	e6Os9, evdi4, eqzhx, eaMs2, eYjEi, eE7PJ, eO65v,
+	eTm2g,
+	eApBQ, eXmAt, epWFD,
+	eOBwS,
+	efEpU, eCATz,
+	e5JTU,
+	eGNw4, ebtrK,
+	ebEDW, e6iTs, eLzV7, enYsK,
+	eUakt, eYIvd,
+	e891H, euowX, eAbvF,
+	eKiZo, eAcqo, eaBhD,
+	eZ7v2, eUEFV,
+	eiO5p, eyCp1, elg5D,
+	eA0Ia,
+	eeqA5, e5Br3, eJLBJ, ecJBQ,
+	efCgF,
+	e9UAJ,
+	e9gHe, e7APx, eDSge, eyuvV, ebnPG,
+	eHrI3, eP8lD,
+	eLNhr,
+	evVMZ,
+	eIuXl,
+	e0JEh,
+	e3Tx0,
+	e8bkg, etSgY,
+	ejSm3,
+	eH4cK,
+	eY2I2, esCCO, eDqsq, ekywx, eZvrB, eB2HQ,
+	e9XtT,
+	eaKgY,
+	enkJu,
+	eS7m7, efkBq, eyyrs,
+	e5aie, eGvGM, eLjXa,
+	e278a,
+	enUtW,
+	ecFrt,
+	eOfyp,
+	e7VeB,
+	e46rV, eq1Ci, eeQNR,
+	e1STr,
+	eXKA5,
+	e3MmL,
+	eAH37, erIew, eg3zc, eGwyB, eJlWj, epYcb,
+	eJfv6, eNFOG, eKBzr, ecQ6f, e1T8t, eRCpw,
+	eEJEf, eIweQ, eVbYw, e1ppd, eGDpB, eiR9K, eM7QR, eho1r,
+	e3PUH, eyTje, eaEgK, e7kop, eiWna, ePj3L, eWdaJ, eBMt6, eM7Zs, epNiS, epiJF, enobf, eiMjN, eqc2t, erNrG, esKpT, e4LLQ, eyk0h, ew4bI, etmG9, e6hdQ, ewy0l, eGPbk, esIl3, ePaE5, eZzk7, eK56N, e2yhy, ejCYV, eskt5,
+	ehSbh, eUYzY,
+	eQ7kP, eNE9V, eut7w,
+	eNffv, eSs6h, ebS5M, ehaEn,
+	ePvzt,
+	eGPHa, eRUNO,
+	eOX74, ewph9, eSlKR,
+	eyEm8, epyp8, ea2kD,
+	egdZr, e10VS, egWCS, eHrSh, eciwD, eVYof, eVyQY, em7cX, eyYyn, eX9ca,
+	eApD6,
+	eWYdB, esyBy, ertgl,
+	enVcX,
+	etidm, euQSB, eMK37,
+	e9ioc, edBSO,
+	ec1dd, e5HPN, e6O4w, euZDo, eYobk, eGjFc, eSnOl, ecF2m, eqZPT, exLOH, egCtB, exLnx, ei7nM,
+	e9C4y, eqayE, eZEUw, eumVf, eICqR,
+	eKmvW, e3HxG, eGb6p,
+	ex0qk, eE9zj, epLOK,
+	e4R1o, eRKzw, enGZn, ebpLr, e2p4E,
+	eUucP, emAe9, esEFV,
+	eLyjI, efSTY,
+	e3X4K, eIa3m,
+	eu3G1, eBRMZ, eSt9Q, eOrt5, e2nm1, eIsaI, eVD1X, eA1CL, eOiqf, eEmhT, el534, eB1cH,
+	ebPTc,
+	erN6R, eRQjx,
+	eAUic, e4Rm6, eW3h0,
+	elD20, eaNqH,
+	eInIU, eB36R, eKOhz, ePabe, eQpfZ, ek42E, egSr4, eJKoS, eDzeC,
+	ePKNG,
+	efNDg, elhgT, ezkDz,
+	e0lhr,
+	ehsp3, e3V2w, emidP,
+	eiSnJ, eQyRL, eyGLb,
+	ekzQb, eQQYA, eUl3H, eYAB1, epBlF, ecFp5,
+	enHQi, ex3wQ,
+	e9iqi,
+	ePzXO, e7Ewl,
+	eNhZ1, euhUu, efWAZ,
+	eBKr7, e4IPM, e9j1u,
+	eflku, eHPZm, eWJ6M,
+	eJ6KT, eQPLm,
+	emyNb, edDMx, eHNYA, e3Sbs, eekXz, eZCuo, e45FT, eLJf5, eeLIH,
+	egJ8E, em7qQ, ehcbC,
+	eQYVM, e2jH2, e6l6h,
+	enfo7, eiknp, egtZz,
+	exUYk,
+	epHBg, e6rVx, eRRqc,
+	eRKGg, edS1o, e13Z2,
+	eZLhG, eS0cN, eRmZw,
+	e6dQ2, eQm0A, emk4Z,
+	e5b4x, eWWNk, eZXMN,
+	eYGNY, elPnG, eBNVL,
+	e1y6V, ewcGP, eVfVW,
+	eWB0s, eSvWG, eDF8J,
+	eYWbn,
+	el0JA, eRI3e,
+	eSsJj, esUTH, eN44I, evfhJ,
+	e2PtS, eBPZ5, euhKT, e1M4V, eM1nv, ewlFD, eAH5m, eZ1vp,
+	eA6Oy, exd6v, ewRsR,
+	eFJHo, epvoO,
+	eU50v, epREz,
+	e7f1e, e7hQw, eGzRP, eX5C5, ehs1M, e7ACW, eZN5P,
+	eAGRf,
+	eie67,
+	eFGmW, eQmi0,
+	e9LzS,
+	eEPvI,
+	eKtzh,
+	eTudY, enqdl, eQzOb, ei7xV,
+	eSAf3, eCggB,
+	ejjD8, eFgwq, et4te, eePrA, ejr5S,
+	eN5rq,
+	eHzT6, eaJ5U,
+	eInG1,
+	eDCUW,
+	eVpG3,
+	eWhjN, e0toG, ezLc7, eLBuw,
+	ekovm, eARp8,
+	etQGp,
+	eK960, eqmZy, e9mrd, e2cd2,
+	eLZVi, eH9T4, e4EAT,
+	eEW8R,
+	eFaJ3, ejDcs, ewnSb,
+	et7ph,
+	eYySW,
+	epcrh,
+	eZBjA, elJNh, eSeuW,
+	eajHc, eynF7,
+	eQggF, eXxCK, eleqG,
+	elXRl, e8ohE, eUg1w, eSCXD, eyQXf, ebIXx, ebLdl, eQGvh, e5bL2,
+	efXPS,
+	ek0cx,
+	eePde,
+	e6r39,
+	ehE4K, eSYPQ, esEaI, e584Q, eZqHX,
+	e2G3l,
+	eGE8H,
+	eJ4rK, evsQi, ecuiU, eG49A, e4EdK, e81qX, eYV8I, e4Y1P, e0NbL, e9G2W,
+	eKraj,
+	eZ4V5, eFvmu, exHD9, eWNQa,
+	eDKGK,
+	e2toR, ea8tz, eT0bI, e0kUk, eiYrt, e1UpT, enl01, et8P6, ewiEr, efmpn,
+	eXqnW, ePybJ, eIo0x,
+	eBeaJ,
+	eq7o4, e35w2,
+	evXTQ, eVOgv, eqKvp,
+	ezmzy, eE7kr, eNkc5,
+	e6Ls9,
+	e7dvH, e5aEk,
+	e195c, esLfc,
+	eq0Uy,
+	eeUog,
+	eB8ww,
+	eehPb, ecToa, eP5Rl, eslcd, eguFq, ePTl0, e2Zg6, eKZsx,
+	enqDQ, e06x8,
+	ejn7r, ehDEI, ef463, e0LGb, eGQcF, eBgeJ, ek46G, eRuZH, eLlpj, evN8T,
+	etDCF,
+	eyanT,
+	eGTa8,
+	eP7pJ, e0WCH,
+	ea7Zh, er3CH, e6s8l,
+	eCpVn,
+	eCfdc, e6yIm,
+	efXoh, eWK5v, eG8Iu,
+	ehdAO, eKqUa, eLG95,
+	enZG6, ea2TY,
+	eKWRB, esMp5, egUnT, e9tub, eP4pv, eExzu, ez8fn, eRgRb, eHO5c, e4aWq, eBJZg, e9yOU,
+	ef7Jk, eNyUe,
+	eVpuX, eXenp,
+	eqBgL, eQ0e6, emjYt, eA9NN, eAF2n, eDhd3, eQtjb, ekWls, eKNqR, eFzKr,
+	ePmdc, e9L9b, ezYjr,
+	e02yz, emHAY, eX6Zk,
+	eaYu0, eRWup, eV1og, e97XU, evu0O, eJuH0, eBJdV, e8SxW, egGgL, ePYt1,
+	e4IcG, eEFpE, eRZq6,
+	eBmi5,
+	ea3JT, eGjtt, eHC6I, efxTA, ewoGP, eiFlI, eSCvb,
+	eTo43,
+	eKBRJ, eYcSr,
+	eumpG, e6Qt4, e5QG9,
+	eblsX, errAg, eDHN9, eHr6h,
+	evd2I,
+	eiZQz, eHZ2l,
+	eJr5H, e9iCW, ejEiH, eg0jc,
+	eM2YA, eHahh, eZ1Qd,
+	eax9b,
+	evnuF,
+	eDKkt,
+	eGYCb,
+	eeDb6,
+	epeDF,
+	eOzZV, evkqu,
+	e3138,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eZ7sN, eliN7,
+	eb1kt, eYR8U, eIq43,
+	eoKcR, egBAt,
+	eH8rv,
+	eIs3n,
+	egzm5, e5ERv,
+	eOgSO,
+	eIv3H,
+	ewgbj, ersSz,
+	eWNqY, eg7ra, e0Dx9, emCI9, epqux,
+	e7ZtL, eJBos, epk9E, ewa6f, eB0HK, eNiZo, euTVr, eBDzL, eryzt, esLIy, eYKLQ, eyGVm,
+	eV4E4, erc67, eMI3h, eypQw,
+	eymTR,
+	eeDtC, e8mOY,
+	eOo7d,
+	eHN4q, eq7Yq,
+	e2fet, eouMZ, etRWE, eUpgX, e4f4z, ee9yF, etKld, eoFHt, epZXh, e78Ut, eQh7g, eiwKa,
+	emFgb,
+	e9LF7, eZom0, eAkLB,
+	eFpc9, en6XM, ekYb9,
+	e1xfn, eeG7V, elbvI,
+	efwK2, eIDGm, eutRS,
+	eqpSv, eODkJ,
+	eR2Ml, elw0D, eAOYt, eMZut, ebZRt, eJcKH, euFZq, ejoTb, e8VcP,
+	ePvdp,
+	eESWe, ew2ul, etIJv, e88E7,
+	eITbc,
+	eIfkW, eOK8c, eWTVn, enPRG,
+	es0gB, eHK6X,
+	eY0FS, eJ4Ar, e4X5W,
+	ec8tB,
+	ePsI9,
+	eXVsY,
+	ebhaQ,
+	eMpSx, eM9iu,
+	eLeiA, eHKIm,
+	e569P, eIV5j, esABD, eITXh,
+	ecGCH,
+	edwGg, ehmjl, enFfi, eAlcl,
+	e6doj,
+	e8qPv, e1gnx, eKlDI,
+	eDs0p,
+	ezd6o, eB9UE, e8UqS,
+	eYna6,
+	eCu0M, eSuqW, eYXwM, eRqwk, emEnH, e0Wzh, eX4Ae, ep7Ly, e6bsf,
+	e1d0V, e3tRD,
+	egPqT, eei7c, efM0R,
+	e0IiA, e2Yu4, ehPC5,
+	em3Nx, eTCMi, eSfVQ, eifUg, e8jKB, ehQVC,
+	ekpsx, e3dWX,
+	e79r6, e4d5c, eMcKv, eGzuY, eJNif,
+	er3Tg,
+	epvue, edPzA, eyPIb, et0qc, esnec, eSVjk, etgl5, eMVW1, e1Jw9,
+	eA0kl, eR243,
+	eFHcE, ePH1n, eCmgk, eo5sk,
+	e7ULV, evSgK,
+	exEKA, emZ7w, eKcKj,
+	eO58S,
+	emzda, evdId, esMn3, eGRhp, eFhf5, edzQo, eVPL8, egvnG, ekrwu,
+	evxUI, eXxA8,
+	ebSaV, eruh2, epsgg,
+	eIuct, eKSbQ,
+	eCWmS, e6VA2, eEnBv, ezbTO, e4ZCl, eiwNk, eyz0X, ekEqA, eP33m,
+	edAqn, e0Dcz,
+	eKmoZ, e3Z6g,
+	eBMZy, ewLvG,
+	er1t7, eXdVo, e97NP,
+	eDoqx,
+	eq0BU, e84yw,
+	eCw4C, eDVuE,
+	enlzx, e80Pg,
+	eKtUk,
+	eCIUq, eFBbV,
+	e2uQT, efwGZ,
+	e61Dl, eLMMZ, exsng,
+	eswuR, ess55,
+	es6Pa, eO7Jw, ea7bw,
+	eMxNY,
+	eZuA3, eH3Wy, efKWR,
+	egz4Y,
+	e0VMu, eopXb,
+	eE6Ss, eIDuH, eMzvg,
+	ena0E, ecr1h,
+	e0T4Q, exgjw, etvYv, euYln, eDAOP, eXHqc,
+	evVWh, ezodw, efCW0,
+	e3OeZ, eGY3W,
+	euNk3, eWmV5, e8zTD, eqNWf, eHAqx,
+	edeaZ, eYMi2, ekNle,
+	e6OnL, eCbRU, egyic,
+	eDQwL, exkIr,
+	eUDGa, eOsSC, ebRZC, ek5Uz,
+	erLzo, e7l0X, eeE46,
+	eDlju, exu71,
+	ex9R7, ei82R,
+	eb8gI, e62Vs, e0dZ2, e6byR, eInlB,
+	eoTQs, e9KSX, es6lp,
+	ecklu, eypIS, ex44W,
+	eiN85, e23ll,
+	eSu2z, erQt3, eyKkb, eCgyA,
+	eMH8p, ekD8o, eZkKE,
+	eOZNg, egl3P, eER5m, e24Mc, eYcvh,
+	enGbK, eCbrp, eSht9,
+	eCfm2, egXC2, eD2hU, eECfq,
+	eY6sU, eetF9, eUP0F,
+	eJKN1, eQvQc, eGXaQ, eQOme,
+	eHK9L, eEsVx, euxkR, e8UCT,
+	e5PvU, eK2XE, ekq96, eaQIT, eiTLZ,
+	eeEmI, ebcDU, eLtv6,
+	eVMxS, elUEw, emDiU, eUGWz, eZE3X,
+	eozdA, elz7K, eAnUZ,
+	evbpC, ebzcD, eWGCU, eqq9f, eClYS,
+	eSxlP, eB0g6, eoMoh,
+	e612D, ezbwr, eLyEA, eRQyr, eINxe,
+	ecy8F, eBstK, eBuNd,
+	eNd6J, eaJEL,
+	eQMkM,
+	e9Ebt, eGRpR, eWpms,
+	eAFTc,
+	ecsyB, eCWPf,
+	ehpah,
+	etUP5, eNKp2, eLJRE,
+	e0Q7f,
+	eo7SD, eMbPr,
+	elPEm,
+	eobEy, e3V0V, eDK8Q, eFgMk,
+	eqeRm,
+	eTFFZ, eohiI, eX8qd,
+	e0ddx,
+	eikYG, eKFsE, eyslS,
+	eKOIX,
+	e7rgW, eHqXf,
+	ecoMh,
+	eUQWy, evkSa, eIDGq,
+	elTBZ,
+	eCL1x, eM8t8, e7Bki,
+	eBez7,
+	eKnpJ, eOiKu, ezTlf, ehHWM,
+	ee1Lr,
+	exJSp,
+	e1LJC, ea55g,
+	ek3d4, e1Xkb,
+	eH2N3, eAFLo,
+	eaQ63, e0hCd, eoHz6, e6qXt,
+	em5wu, eVR3c, eBtRb,
+	epAOy, eCqvy, eTr3a, eATm2,
+	ermw4, eUkoD, eJWz6,
+	eiRw9, e6TxQ, e7q8u, eBt55,
+	eAHnT, eQmSM, ehrIw,
+	ehbUy, eN5xM, e5iCY, e01G6,
+	euGKf, eaaV4, ebTdK,
+	ebCCm, er9sc, ewPxS, efqel,
+	eIAW9, e9fmW, eQkSy,
+	ehTxW, eUuCz, efPPX, egVMR,
+	eq0Qz, eKHuR, esQmz,
+	e9AmX, eab3E, eS2M1, eTUqg, eSPjc,
+	eS8tr, ecKly,
+	eFLBA, eG93Z, e1Kvg,
+	eh88P,
+	epj4Q, eVaVQ,
+	eJzbE, edGS1,
+	eBJSx, enPnT, ecEj0, erQqn,
+	eyr9N,
+	eAj44, edFRd,
+	e1tNM,
+	eRRYp, efEGP, eyzVS,
+	eLdNV,
+	ebP2f, e3RfV, eH0WW, eJC7b,
+	eMz61,
+	efZPW, ehYGF,
+	eQ5sH,
+	eKI4L, eNmD8, edh4S, ewu7j, euxoK,
+	eWSWP, e4Eve,
+	evrsU, eDpTx, e1Mzj,
+	eH64s, eSaa2,
+	et6pG, e16RY, eBwww, e7DtU, eeqd9,
+	eNVeY, et732,
+	eu6wZ, eL1Sr, etLPf,
+	eh2fs, ezqmF,
+	eQYsQ, eVQ9o, ehZI4, eSv4T, ezXjh,
+	evXWx,
+	e5sDb, eL1pk, eiiRg, eT8pp, epZws, eRtHJ, et1iO,
+	eXCOb,
+	ePdMp, e0cMy, e93p8, eDIUP,
+	e9tXX, e0mY6, e55ht,
+	ekK3q, etR03, eIBXU,
+	e4FMH,
+	e6HoC, eZudY, eJDK1,
+	emPv4,
+	eJDUH, eey9M, eVyhs,
+	ezmi7, eztRA,
+	e53a5, ebLQs, eAgHe,
+	e3fjU, eZRY5, ezrSG,
+	egjuN, enz4t,
+	eFyUL, efQwF smithy.SchemaExtensions
+
+var imfdm = n("AcceptSharedDirectory")
+var iaVVn = n("AddIpRoutes")
+var iFb97 = n("AddRegion")
+var iFgki = n("AddTagsToResource")
+var iTGmh = n("CancelSchemaExtension")
+var iCvpg = n("ConnectDirectory")
+var ivstQ = n("CreateAlias")
+var iC45V = n("CreateComputer")
+var igsLj = n("CreateConditionalForwarder")
+var idCiY = n("CreateDirectory")
+var ic4Dt = n("CreateHybridAD")
+var iBccH = n("CreateLogSubscription")
+var iCGCR = n("CreateMicrosoftAD")
+var iJjzZ = n("CreateSnapshot")
+var iYbNl = n("CreateTrust")
+var iasMv = n("DeleteADAssessment")
+var ioWBg = n("DeleteConditionalForwarder")
+var iKDbL = n("DeleteDirectory")
+var iXX3h = n("DeleteLogSubscription")
+var i8VSY = n("DeleteSnapshot")
+var iSuMK = n("DeleteTrust")
+var irATv = n("DeregisterCertificate")
+var ibacH = n("DeregisterEventTopic")
+var iS9v8 = n("DescribeADAssessment")
+var ivd1q = n("DescribeCAEnrollmentPolicy")
+var iaDSW = n("DescribeCertificate")
+var iLP6P = n("DescribeClientAuthenticationSettings")
+var icisW = n("DescribeConditionalForwarders")
+var iQGYw = n("DescribeDirectories")
+var iwego = n("DescribeDirectoryDataAccess")
+var iHC3q = n("DescribeDomainControllers")
+var ij09N = n("DescribeEventTopics")
+var iZFXv = n("DescribeHybridADUpdate")
+var i1Fig = n("DescribeLDAPSSettings")
+var ieZwq = n("DescribeRegions")
+var iQOzH = n("DescribeSettings")
+var iqHTy = n("DescribeSharedDirectories")
+var iEsFM = n("DescribeSnapshots")
+var i6kf5 = n("DescribeTrusts")
+var iS9NW = n("DescribeUpdateDirectory")
+var i9eFE = n("DisableCAEnrollmentPolicy")
+var iYbvo = n("DisableClientAuthentication")
+var i2VYR = n("DisableDirectoryDataAccess")
+var iQIbV = n("DisableLDAPS")
+var iZFTY = n("DisableRadius")
+var iCBok = n("DisableSso")
+var iarcS = n("EnableCAEnrollmentPolicy")
+var iY2QU = n("EnableClientAuthentication")
+var ijYYw = n("EnableDirectoryDataAccess")
+var iV01L = n("EnableLDAPS")
+var ixb27 = n("EnableRadius")
+var i6Et7 = n("EnableSso")
+var idFL6 = n("GetDirectoryLimits")
+var iVtBj = n("GetSnapshotLimits")
+var iaTUX = n("ListADAssessments")
+var igfHD = n("ListCertificates")
+var i3ebU = n("ListIpRoutes")
+var ihXEw = n("ListLogSubscriptions")
+var iZrCK = n("ListSchemaExtensions")
+var iM9Sf = n("ListTagsForResource")
+var irRhp = n("RegisterCertificate")
+var iu8Ko = n("RegisterEventTopic")
+var ijZb3 = n("RejectSharedDirectory")
+var iVxss = n("RemoveIpRoutes")
+var igQvH = n("RemoveRegion")
+var i3MxE = n("RemoveTagsFromResource")
+var iU4ew = n("ResetUserPassword")
+var ikADl = n("RestoreFromSnapshot")
+var ieJtZ = n("ShareDirectory")
+var iYX2G = n("StartADAssessment")
+var iJAtS = n("StartSchemaExtension")
+var iDJkB = n("UnshareDirectory")
+var iqqMP = n("UpdateConditionalForwarder")
+var iGth3 = n("UpdateDirectorySetup")
+var iOoNS = n("UpdateHybridAD")
+var ivtu0 = n("UpdateNumberOfDomainControllers")
+var iy3K3 = n("UpdateRadius")
+var iYbjK = n("UpdateSettings")
+var ihXRq = n("UpdateTrust")
+var iBrLs = n("VerifyTrust")
+var iLx4h = n("DirectoryService_20150416")
+var irhKV = n("AccessDeniedException")
+var iHbqq = n("AccessUrl")
+var iHGVn = n("ADAssessmentLimitExceededException")
+var ibQ1c = n("AddedDateTime")
+var i02Lc = n("AdditionalRegions")
+var ikKGj = n("AliasName")
+var iib9q = n("Assessment")
+var iMDU3 = n("AssessmentConfiguration")
+var ip24h = n("AssessmentId")
+var i96FE = n("AssessmentInstanceId")
+var iZ98B = n("AssessmentInstanceIds")
+var ihPzi = n("AssessmentLimit")
+var inf4Q = n("AssessmentReport")
+var iQjuj = n("AssessmentReports")
+var iixZD = n("AssessmentReportType")
+var ioEam = n("Assessments")
+var iCEqn = n("AssessmentStartTime")
+var i1kkV = n("AssessmentStatus")
+var ig5SH = n("AssessmentStatusCode")
+var iAoca = n("AssessmentStatusReason")
+var iDAXC = n("AssessmentSummary")
+var iS73w = n("AssessmentValidation")
+var iF6jm = n("AssessmentValidationCategory")
+var iHjEP = n("AssessmentValidationName")
+var iy08K = n("AssessmentValidations")
+var iSBSC = n("AssessmentValidationStatus")
+var iPWeC = n("AssessmentValidationStatusCode")
+var iknGR = n("AssessmentValidationStatusReason")
+var isIQQ = n("AssessmentValidationTimeStamp")
+var iKloV = n("AssessmentVersion")
+var i1mJU = n("Attribute")
+var iZPlI = n("AttributeName")
+var iOwgy = n("Attributes")
+var ie00n = n("AttributeValue")
+var iTFrK = n("AuthenticationFailedException")
+var i9WlG = n("AvailabilityZone")
+var itdYk = n("AvailabilityZones")
+var ixfNY = n("CaEnrollmentPolicyStatus")
+var irkEI = n("CaEnrollmentPolicyStatusReason")
+var i0cLm = n("Certificate")
+var iPKEx = n("CertificateAlreadyExistsException")
+var itCjn = n("CertificateCN")
+var iHUf2 = n("CertificateData")
+var iaONd = n("CertificateDoesNotExistException")
+var ibRPu = n("CertificateExpiryDateTime")
+var ibB1m = n("CertificateId")
+var iIHxy = n("CertificateInfo")
+var iI5Dv = n("CertificateInUseException")
+var i0bLJ = n("CertificateLimitExceededException")
+var iunqI = n("CertificateRegisteredDateTime")
+var irEc8 = n("CertificatesInfo")
+var i6Os9 = n("CertificateState")
+var iTm2g = n("CertificateStateReason")
+var iApBQ = n("CertificateType")
+var iOBwS = n("CidrIp")
+var ifEpU = n("CidrIps")
+var i5JTU = n("CidrIpv6")
+var iGNw4 = n("CidrIpv6s")
+var ibEDW = n("ClientAuthenticationSettingInfo")
+var iUakt = n("ClientAuthenticationSettingsInfo")
+var i891H = n("ClientAuthenticationStatus")
+var iKiZo = n("ClientAuthenticationType")
+var iZ7v2 = n("ClientCertAuthSettings")
+var iiO5p = n("ClientException")
+var iA0Ia = n("CloudOnlyDirectoriesLimitReached")
+var ieqA5 = n("Computer")
+var ifCgF = n("ComputerName")
+var i9UAJ = n("ComputerPassword")
+var i9gHe = n("ConditionalForwarder")
+var iHrI3 = n("ConditionalForwarders")
+var iLNhr = n("ConnectedDirectoriesLimitReached")
+var ivVMZ = n("ConnectPassword")
+var iIuXl = n("CreatedDateTime")
+var i0JEh = n("CreateSnapshotBeforeSchemaExtension")
+var i3Tx0 = n("CreateSnapshotBeforeUpdate")
+var i8bkg = n("CustomerDnsIps")
+var ijSm3 = n("CustomerId")
+var iH4cK = n("CustomerUserName")
+var iY2I2 = n("DataAccessStatus")
+var i9XtT = n("DeleteAssociatedConditionalForwarder")
+var iaKgY = n("Description")
+var inkJu = n("DesiredNumberOfDomainControllers")
+var iS7m7 = n("DirectoryAlreadyInRegionException")
+var i5aie = n("DirectoryAlreadySharedException")
+var i278a = n("DirectoryConfigurationSettingAllowedValues")
+var inUtW = n("DirectoryConfigurationSettingDataType")
+var icFrt = n("DirectoryConfigurationSettingLastRequestedDateTime")
+var iOfyp = n("DirectoryConfigurationSettingLastUpdatedDateTime")
+var i7VeB = n("DirectoryConfigurationSettingName")
+var i46rV = n("DirectoryConfigurationSettingRequestDetailedStatus")
+var i1STr = n("DirectoryConfigurationSettingRequestStatusMessage")
+var iXKA5 = n("DirectoryConfigurationSettingType")
+var i3MmL = n("DirectoryConfigurationSettingValue")
+var iAH37 = n("DirectoryConfigurationStatus")
+var iJfv6 = n("DirectoryConnectSettings")
+var iEJEf = n("DirectoryConnectSettingsDescription")
+var i3PUH = n("DirectoryDescription")
+var ihSbh = n("DirectoryDescriptions")
+var iQ7kP = n("DirectoryDoesNotExistException")
+var iNffv = n("DirectoryEdition")
+var iPvzt = n("DirectoryId")
+var iGPHa = n("DirectoryIds")
+var iOX74 = n("DirectoryInDesiredStateException")
+var iyEm8 = n("DirectoryLimitExceededException")
+var igdZr = n("DirectoryLimits")
+var iApD6 = n("DirectoryName")
+var iWYdB = n("DirectoryNotSharedException")
+var inVcX = n("DirectoryShortName")
+var itidm = n("DirectorySize")
+var i9ioc = n("DirectorySizeUpdateSettings")
+var ic1dd = n("DirectoryStage")
+var i9C4y = n("DirectoryType")
+var iKmvW = n("DirectoryUnavailableException")
+var ix0qk = n("DirectoryVpcSettings")
+var i4R1o = n("DirectoryVpcSettingsDescription")
+var iUucP = n("DisableAlreadyInProgressException")
+var iLyjI = n("DnsIpAddrs")
+var i3X4K = n("DnsIpv6Addrs")
+var iu3G1 = n("DomainController")
+var ibPTc = n("DomainControllerId")
+var irN6R = n("DomainControllerIds")
+var iAUic = n("DomainControllerLimitExceededException")
+var ilD20 = n("DomainControllers")
+var iInIU = n("DomainControllerStatus")
+var iPKNG = n("DomainControllerStatusReason")
+var ifNDg = n("EnableAlreadyInProgressException")
+var i0lhr = n("EndDateTime")
+var ihsp3 = n("EntityAlreadyExistsException")
+var iiSnJ = n("EntityDoesNotExistException")
+var ikzQb = n("EventTopic")
+var inHQi = n("EventTopics")
+var i9iqi = n("ExceptionMessage")
+var iPzXO = n("HybridAdministratorAccountUpdate")
+var iNhZ1 = n("HybridCustomerInstancesSettings")
+var iBKr7 = n("HybridSettingsDescription")
+var iflku = n("HybridUpdateActivities")
+var iJ6KT = n("HybridUpdateInfoEntries")
+var imyNb = n("HybridUpdateInfoEntry")
+var igJ8E = n("HybridUpdateType")
+var iQYVM = n("HybridUpdateValue")
+var info7 = n("IncompatibleSettingsException")
+var ixUYk = n("InitiatedBy")
+var ipHBg = n("InsufficientPermissionsException")
+var iRKGg = n("InvalidCertificateException")
+var iZLhG = n("InvalidClientAuthStatusException")
+var i6dQ2 = n("InvalidLDAPSStatusException")
+var i5b4x = n("InvalidNextTokenException")
+var iYGNY = n("InvalidParameterException")
+var i1y6V = n("InvalidPasswordException")
+var iWB0s = n("InvalidTargetException")
+var iYWbn = n("IpAddr")
+var il0JA = n("IpAddrs")
+var iSsJj = n("IpRoute")
+var i2PtS = n("IpRouteInfo")
+var iA6Oy = n("IpRouteLimitExceededException")
+var iFJHo = n("IpRoutes")
+var iU50v = n("IpRoutesInfo")
+var i7f1e = n("IpRouteStatusMsg")
+var iAGRf = n("IpRouteStatusReason")
+var iie67 = n("Ipv6Addr")
+var iFGmW = n("IpV6Addrs")
+var i9LzS = n("LastUpdateDateTime")
+var iEPvI = n("LastUpdatedDateTime")
+var iKtzh = n("LaunchTime")
+var iTudY = n("LDAPSSettingInfo")
+var iSAf3 = n("LDAPSSettingsInfo")
+var ijjD8 = n("LDAPSStatus")
+var iN5rq = n("LDAPSStatusReason")
+var iHzT6 = n("LDAPSType")
+var iInG1 = n("LdifContent")
+var iDCUW = n("Limit")
+var iVpG3 = n("LogGroupName")
+var iWhjN = n("LogSubscription")
+var ikovm = n("LogSubscriptions")
+var itQGp = n("ManualSnapshotsLimitReached")
+var iK960 = n("NetworkType")
+var iLZVi = n("NetworkUpdateSettings")
+var iEW8R = n("NextToken")
+var iFaJ3 = n("NoAvailableCertificateException")
+var it7ph = n("Notes")
+var iYySW = n("OCSPUrl")
+var ipcrh = n("OrganizationalUnitDN")
+var iZBjA = n("OrganizationsException")
+var iajHc = n("OSUpdateSettings")
+var iQggF = n("OSVersion")
+var ilXRl = n("OwnerDirectoryDescription")
+var ifXPS = n("PageLimit")
+var ik0cx = n("Password")
+var iePde = n("PcaConnectorArn")
+var i6r39 = n("PortNumber")
+var ihE4K = n("RadiusAuthenticationProtocol")
+var i2G3l = n("RadiusDisplayLabel")
+var iGE8H = n("RadiusRetries")
+var iJ4rK = n("RadiusSettings")
+var iKraj = n("RadiusSharedSecret")
+var iZ4V5 = n("RadiusStatus")
+var iDKGK = n("RadiusTimeout")
+var i2toR = n("RegionDescription")
+var iXqnW = n("RegionLimitExceededException")
+var iBeaJ = n("RegionName")
+var iq7o4 = n("RegionsDescription")
+var ivXTQ = n("RegionsInfo")
+var izmzy = n("RegionType")
+var i6Ls9 = n("RemoteDomainName")
+var i7dvH = n("RemoteDomainNames")
+var i195c = n("ReplicationScope")
+var iq0Uy = n("RequestId")
+var ieUog = n("ResourceId")
+var iB8ww = n("SchemaExtensionId")
+var iehPb = n("SchemaExtensionInfo")
+var inqDQ = n("SchemaExtensionsInfo")
+var ijn7r = n("SchemaExtensionStatus")
+var itDCF = n("SchemaExtensionStatusReason")
+var iyanT = n("SecretArn")
+var iGTa8 = n("SecurityGroupId")
+var iP7pJ = n("SecurityGroupIds")
+var ia7Zh = n("SelectiveAuth")
+var iCpVn = n("Server")
+var iCfdc = n("Servers")
+var ifXoh = n("ServiceException")
+var ihdAO = n("Setting")
+var inZG6 = n("SettingEntries")
+var iKWRB = n("SettingEntry")
+var if7Jk = n("Settings")
+var iVpuX = n("SharedDirectories")
+var iqBgL = n("SharedDirectory")
+var iPmdc = n("ShareLimitExceededException")
+var i02yz = n("ShareMethod")
+var iaYu0 = n("ShareStatus")
+var i4IcG = n("ShareTarget")
+var iBmi5 = n("SID")
+var ia3JT = n("Snapshot")
+var iTo43 = n("SnapshotId")
+var iKBRJ = n("SnapshotIds")
+var iumpG = n("SnapshotLimitExceededException")
+var iblsX = n("SnapshotLimits")
+var ivd2I = n("SnapshotName")
+var iiZQz = n("Snapshots")
+var iJr5H = n("SnapshotStatus")
+var iM2YA = n("SnapshotType")
+var iax9b = n("SsoEnabled")
+var ivnuF = n("StageReason")
+var iDKkt = n("StartDateTime")
+var iGYCb = n("StartTime")
+var ieDb6 = n("StateLastUpdatedDateTime")
+var ipeDF = n("SubnetId")
+var iOzZV = n("SubnetIds")
+var i3138 = n("SubscriptionCreatedDateTime")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ib1kt = n("TagLimitExceededException")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iIs3n = n("TargetId")
+var igzm5 = n("TargetType")
+var iOgSO = n("TopicArn")
+var iIv3H = n("TopicName")
+var iwgbj = n("TopicNames")
+var iWNqY = n("TopicStatus")
+var i7ZtL = n("Trust")
+var iV4E4 = n("TrustDirection")
+var iymTR = n("TrustId")
+var ieDtC = n("TrustIds")
+var iOo7d = n("TrustPassword")
+var iHN4q = n("Trusts")
+var i2fet = n("TrustState")
+var imFgb = n("TrustStateReason")
+var i9LF7 = n("TrustType")
+var iFpc9 = n("UnshareTarget")
+var i1xfn = n("UnsupportedOperationException")
+var ifwK2 = n("UnsupportedSettingsException")
+var iqpSv = n("UpdateActivities")
+var iR2Ml = n("UpdateInfoEntry")
+var iPvdp = n("UpdateSecurityGroupForDirectoryControllers")
+var iESWe = n("UpdateStatus")
+var iITbc = n("UpdateStatusReason")
+var iIfkW = n("UpdateType")
+var is0gB = n("UpdateValue")
+var iY0FS = n("UserDoesNotExistException")
+var ic8tB = n("UserName")
+var iPsI9 = n("UserPassword")
+var iXVsY = n("UseSameUsername")
+var ibhaQ = n("VpcId")
+var iMpSx = n("AcceptSharedDirectoryRequest")
+var iLeiA = n("AcceptSharedDirectoryResult")
+var i569P = n("AddIpRoutesRequest")
+var icGCH = n("AddIpRoutesResult")
+var idwGg = n("AddRegionRequest")
+var i6doj = n("AddRegionResult")
+var i8qPv = n("AddTagsToResourceRequest")
+var iDs0p = n("AddTagsToResourceResult")
+var izd6o = n("CancelSchemaExtensionRequest")
+var iYna6 = n("CancelSchemaExtensionResult")
+var iCu0M = n("ConnectDirectoryRequest")
+var i1d0V = n("ConnectDirectoryResult")
+var igPqT = n("CreateAliasRequest")
+var i0IiA = n("CreateAliasResult")
+var im3Nx = n("CreateComputerRequest")
+var ikpsx = n("CreateComputerResult")
+var i79r6 = n("CreateConditionalForwarderRequest")
+var ir3Tg = n("CreateConditionalForwarderResult")
+var ipvue = n("CreateDirectoryRequest")
+var iA0kl = n("CreateDirectoryResult")
+var iFHcE = n("CreateHybridADRequest")
+var i7ULV = n("CreateHybridADResult")
+var ixEKA = n("CreateLogSubscriptionRequest")
+var iO58S = n("CreateLogSubscriptionResult")
+var imzda = n("CreateMicrosoftADRequest")
+var ivxUI = n("CreateMicrosoftADResult")
+var ibSaV = n("CreateSnapshotRequest")
+var iIuct = n("CreateSnapshotResult")
+var iCWmS = n("CreateTrustRequest")
+var idAqn = n("CreateTrustResult")
+var iKmoZ = n("DeleteADAssessmentRequest")
+var iBMZy = n("DeleteADAssessmentResult")
+var ir1t7 = n("DeleteConditionalForwarderRequest")
+var iDoqx = n("DeleteConditionalForwarderResult")
+var iq0BU = n("DeleteDirectoryRequest")
+var iCw4C = n("DeleteDirectoryResult")
+var inlzx = n("DeleteLogSubscriptionRequest")
+var iKtUk = n("DeleteLogSubscriptionResult")
+var iCIUq = n("DeleteSnapshotRequest")
+var i2uQT = n("DeleteSnapshotResult")
+var i61Dl = n("DeleteTrustRequest")
+var iswuR = n("DeleteTrustResult")
+var is6Pa = n("DeregisterCertificateRequest")
+var iMxNY = n("DeregisterCertificateResult")
+var iZuA3 = n("DeregisterEventTopicRequest")
+var igz4Y = n("DeregisterEventTopicResult")
+var i0VMu = n("DescribeADAssessmentRequest")
+var iE6Ss = n("DescribeADAssessmentResult")
+var ina0E = n("DescribeCAEnrollmentPolicyRequest")
+var i0T4Q = n("DescribeCAEnrollmentPolicyResult")
+var ivVWh = n("DescribeCertificateRequest")
+var i3OeZ = n("DescribeCertificateResult")
+var iuNk3 = n("DescribeClientAuthenticationSettingsRequest")
+var ideaZ = n("DescribeClientAuthenticationSettingsResult")
+var i6OnL = n("DescribeConditionalForwardersRequest")
+var iDQwL = n("DescribeConditionalForwardersResult")
+var iUDGa = n("DescribeDirectoriesRequest")
+var irLzo = n("DescribeDirectoriesResult")
+var iDlju = n("DescribeDirectoryDataAccessRequest")
+var ix9R7 = n("DescribeDirectoryDataAccessResult")
+var ib8gI = n("DescribeDomainControllersRequest")
+var ioTQs = n("DescribeDomainControllersResult")
+var icklu = n("DescribeEventTopicsRequest")
+var iiN85 = n("DescribeEventTopicsResult")
+var iSu2z = n("DescribeHybridADUpdateRequest")
+var iMH8p = n("DescribeHybridADUpdateResult")
+var iOZNg = n("DescribeLDAPSSettingsRequest")
+var inGbK = n("DescribeLDAPSSettingsResult")
+var iCfm2 = n("DescribeRegionsRequest")
+var iY6sU = n("DescribeRegionsResult")
+var iJKN1 = n("DescribeSettingsRequest")
+var iHK9L = n("DescribeSettingsResult")
+var i5PvU = n("DescribeSharedDirectoriesRequest")
+var ieEmI = n("DescribeSharedDirectoriesResult")
+var iVMxS = n("DescribeSnapshotsRequest")
+var iozdA = n("DescribeSnapshotsResult")
+var ivbpC = n("DescribeTrustsRequest")
+var iSxlP = n("DescribeTrustsResult")
+var i612D = n("DescribeUpdateDirectoryRequest")
+var icy8F = n("DescribeUpdateDirectoryResult")
+var iNd6J = n("DisableCAEnrollmentPolicyRequest")
+var iQMkM = n("DisableCAEnrollmentPolicyResult")
+var i9Ebt = n("DisableClientAuthenticationRequest")
+var iAFTc = n("DisableClientAuthenticationResult")
+var icsyB = n("DisableDirectoryDataAccessRequest")
+var ihpah = n("DisableDirectoryDataAccessResult")
+var itUP5 = n("DisableLDAPSRequest")
+var i0Q7f = n("DisableLDAPSResult")
+var io7SD = n("DisableRadiusRequest")
+var ilPEm = n("DisableRadiusResult")
+var iobEy = n("DisableSsoRequest")
+var iqeRm = n("DisableSsoResult")
+var iTFFZ = n("EnableCAEnrollmentPolicyRequest")
+var i0ddx = n("EnableCAEnrollmentPolicyResult")
+var iikYG = n("EnableClientAuthenticationRequest")
+var iKOIX = n("EnableClientAuthenticationResult")
+var i7rgW = n("EnableDirectoryDataAccessRequest")
+var icoMh = n("EnableDirectoryDataAccessResult")
+var iUQWy = n("EnableLDAPSRequest")
+var ilTBZ = n("EnableLDAPSResult")
+var iCL1x = n("EnableRadiusRequest")
+var iBez7 = n("EnableRadiusResult")
+var iKnpJ = n("EnableSsoRequest")
+var ie1Lr = n("EnableSsoResult")
+var ixJSp = n("GetDirectoryLimitsRequest")
+var i1LJC = n("GetDirectoryLimitsResult")
+var ik3d4 = n("GetSnapshotLimitsRequest")
+var iH2N3 = n("GetSnapshotLimitsResult")
+var iaQ63 = n("ListADAssessmentsRequest")
+var im5wu = n("ListADAssessmentsResult")
+var ipAOy = n("ListCertificatesRequest")
+var irmw4 = n("ListCertificatesResult")
+var iiRw9 = n("ListIpRoutesRequest")
+var iAHnT = n("ListIpRoutesResult")
+var ihbUy = n("ListLogSubscriptionsRequest")
+var iuGKf = n("ListLogSubscriptionsResult")
+var ibCCm = n("ListSchemaExtensionsRequest")
+var iIAW9 = n("ListSchemaExtensionsResult")
+var ihTxW = n("ListTagsForResourceRequest")
+var iq0Qz = n("ListTagsForResourceResult")
+var i9AmX = n("RegisterCertificateRequest")
+var iS8tr = n("RegisterCertificateResult")
+var iFLBA = n("RegisterEventTopicRequest")
+var ih88P = n("RegisterEventTopicResult")
+var ipj4Q = n("RejectSharedDirectoryRequest")
+var iJzbE = n("RejectSharedDirectoryResult")
+var iBJSx = n("RemoveIpRoutesRequest")
+var iyr9N = n("RemoveIpRoutesResult")
+var iAj44 = n("RemoveRegionRequest")
+var i1tNM = n("RemoveRegionResult")
+var iRRYp = n("RemoveTagsFromResourceRequest")
+var iLdNV = n("RemoveTagsFromResourceResult")
+var ibP2f = n("ResetUserPasswordRequest")
+var iMz61 = n("ResetUserPasswordResult")
+var ifZPW = n("RestoreFromSnapshotRequest")
+var iQ5sH = n("RestoreFromSnapshotResult")
+var iKI4L = n("ShareDirectoryRequest")
+var iWSWP = n("ShareDirectoryResult")
+var ivrsU = n("StartADAssessmentRequest")
+var iH64s = n("StartADAssessmentResult")
+var it6pG = n("StartSchemaExtensionRequest")
+var iNVeY = n("StartSchemaExtensionResult")
+var iu6wZ = n("UnshareDirectoryRequest")
+var ih2fs = n("UnshareDirectoryResult")
+var iQYsQ = n("UpdateConditionalForwarderRequest")
+var ivXWx = n("UpdateConditionalForwarderResult")
+var i5sDb = n("UpdateDirectorySetupRequest")
+var iXCOb = n("UpdateDirectorySetupResult")
+var iPdMp = n("UpdateHybridADRequest")
+var i9tXX = n("UpdateHybridADResult")
+var ikK3q = n("UpdateNumberOfDomainControllersRequest")
+var i4FMH = n("UpdateNumberOfDomainControllersResult")
+var i6HoC = n("UpdateRadiusRequest")
+var imPv4 = n("UpdateRadiusResult")
+var iJDUH = n("UpdateSettingsRequest")
+var izmi7 = n("UpdateSettingsResult")
+var i53a5 = n("UpdateTrustRequest")
+var i3fjU = n("UpdateTrustResult")
+var igjuN = n("VerifyTrustRequest")
+var iFyUL = n("VerifyTrustResult")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://directoryservice.amazonaws.com/doc/2015-04-16/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t5 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+
+var mrhKV = l(&sxSnA, &sEUtv)
+var mHGVn = l(&sWrHV, &svqjN)
+var m02Lc = l(&s3xg7)
+var mib9q = lh(&hib9q, &s40ua, &sJTPC, &syPOQ, &snP1V, &sXBze, &sayq0, &sUTsS, &smyEY, &sy4JR, &sZOrz, &s2Ilh, &sMphL, &sPKNr, &s09Do, &snutZ)
+var mMDU3 = l(&syMz4, &sNNdY, &sRPJz, &s6YCt, &sh1gC)
+var mZ98B = l(&sE4LU)
+var mnf4Q = l(&sfz5o, &st1sm)
+var mQjuj = l(&suAzH)
+var moEam = l(&sj84w)
+var mDAXC = l(&sTxoS, &sDBrM, &sLTXi, &smlZa, &sS0X1, &sTZpN, &sCaZd, &sncZm)
+var mS73w = l(&suf9t, &sWmc4, &shBxw, &s9XDF, &s876F, &sgWpJ, &sSGwr)
+var my08K = l(&sEBk4)
+var m1mJU = l(&sGM4D, &sdyJT)
+var mOwgy = l(&si5WA)
+var mTFrK = l(&sPySU, &s7lAK)
+var mtdYk = l(&sfJJ5)
+var mxfNY = l(&sg4wL, &shaJZ, &sqvw5, &s3dgK, &swgOO, &sjEZe)
+var m0cLm = l(&suWR8, &suWHN, &sUEau, &sCKp8, &sVEzm, &sXY1j, &s25W9, &sU4SY)
+var mPKEx = l(&s2xVP, &sfgt0)
+var maONd = l(&sZ8yA, &sKKFC)
+var mIHxy = l(&ssY51, &s5GJ7, &sWJgg, &sYrcL, &sBOwm)
+var mI5Dv = l(&sNtfv, &sqyVo)
+var m0bLJ = l(&st8Qy, &sVAEi)
+var mrEc8 = l(&sDlqB)
+var m6Os9 = l(&svdi4, &sqzhx, &saMs2, &sYjEi, &sE7PJ, &sO65v)
+var mApBQ = l(&sXmAt, &spWFD)
+var mfEpU = l(&sCATz)
+var mGNw4 = l(&sbtrK)
+var mbEDW = l(&s6iTs, &sLzV7, &snYsK)
+var mUakt = l(&sYIvd)
+var m891H = l(&suowX, &sAbvF)
+var mKiZo = l(&sAcqo, &saBhD)
+var mZ7v2 = l(&sUEFV)
+var miO5p = l(&syCp1, &slg5D)
+var meqA5 = l(&s5Br3, &sJLBJ, &scJBQ)
+var m9gHe = l(&s7APx, &sDSge, &syuvV, &sbnPG)
+var mHrI3 = l(&sP8lD)
+var m8bkg = l(&stSgY)
+var mY2I2 = l(&ssCCO, &sDqsq, &skywx, &sZvrB, &sB2HQ)
+var mS7m7 = l(&sfkBq, &syyrs)
+var m5aie = l(&sGvGM, &sLjXa)
+var m46rV = l(&sq1Ci, &seQNR)
+var mAH37 = l(&srIew, &sg3zc, &sGwyB, &sJlWj, &spYcb)
+var mJfv6 = l(&sNFOG, &sKBzr, &scQ6f, &s1T8t, &sRCpw)
+var mEJEf = l(&sIweQ, &sVbYw, &s1ppd, &sGDpB, &siR9K, &sM7QR, &sho1r)
+var m3PUH = lh(&h3PUH, &syTje, &saEgK, &s7kop, &siWna, &sPj3L, &sWdaJ, &sBMt6, &sM7Zs, &spNiS, &spiJF, &snobf, &siMjN, &sqc2t, &srNrG, &ssKpT, &s4LLQ, &syk0h, &sw4bI, &stmG9, &s6hdQ, &swy0l, &sGPbk, &ssIl3, &sPaE5, &sZzk7, &sK56N, &s2yhy, &sjCYV, &sskt5)
+var mhSbh = l(&sUYzY)
+var mQ7kP = l(&sNE9V, &sut7w)
+var mNffv = l(&sSs6h, &sbS5M, &shaEn)
+var mGPHa = l(&sRUNO)
+var mOX74 = l(&swph9, &sSlKR)
+var myEm8 = l(&spyp8, &sa2kD)
+var mgdZr = lh(&hgdZr, &s10VS, &sgWCS, &sHrSh, &sciwD, &sVYof, &sVyQY, &sm7cX, &syYyn, &sX9ca)
+var mWYdB = l(&ssyBy, &srtgl)
+var mtidm = l(&suQSB, &sMK37)
+var m9ioc = l(&sdBSO)
+var mc1dd = lh(&hc1dd, &s5HPN, &s6O4w, &suZDo, &sYobk, &sGjFc, &sSnOl, &scF2m, &sqZPT, &sxLOH, &sgCtB, &sxLnx, &si7nM)
+var m9C4y = l(&sqayE, &sZEUw, &sumVf, &sICqR)
+var mKmvW = l(&s3HxG, &sGb6p)
+var mx0qk = l(&sE9zj, &spLOK)
+var m4R1o = l(&sRKzw, &snGZn, &sbpLr, &s2p4E)
+var mUucP = l(&smAe9, &ssEFV)
+var mLyjI = l(&sfSTY)
+var m3X4K = l(&sIa3m)
+var mu3G1 = lh(&hu3G1, &sBRMZ, &sSt9Q, &sOrt5, &s2nm1, &sIsaI, &sVD1X, &sA1CL, &sOiqf, &sEmhT, &sl534, &sB1cH)
+var mrN6R = l(&sRQjx)
+var mAUic = l(&s4Rm6, &sW3h0)
+var mlD20 = l(&saNqH)
+var mInIU = l(&sB36R, &sKOhz, &sPabe, &sQpfZ, &sk42E, &sgSr4, &sJKoS, &sDzeC)
+var mfNDg = l(&slhgT, &szkDz)
+var mhsp3 = l(&s3V2w, &smidP)
+var miSnJ = l(&sQyRL, &syGLb)
+var mkzQb = l(&sQQYA, &sUl3H, &sYAB1, &spBlF, &scFp5)
+var mnHQi = l(&sx3wQ)
+var mPzXO = l(&s7Ewl)
+var mNhZ1 = l(&suhUu, &sfWAZ)
+var mBKr7 = l(&s4IPM, &s9j1u)
+var mflku = l(&sHPZm, &sWJ6M)
+var mJ6KT = l(&sQPLm)
+var mmyNb = l(&sdDMx, &sHNYA, &s3Sbs, &sekXz, &sZCuo, &s45FT, &sLJf5, &seLIH)
+var mgJ8E = l(&sm7qQ, &shcbC)
+var mQYVM = l(&s2jH2, &s6l6h)
+var mnfo7 = l(&siknp, &sgtZz)
+var mpHBg = l(&s6rVx, &sRRqc)
+var mRKGg = l(&sdS1o, &s13Z2)
+var mZLhG = l(&sS0cN, &sRmZw)
+var m6dQ2 = l(&sQm0A, &smk4Z)
+var m5b4x = l(&sWWNk, &sZXMN)
+var mYGNY = l(&slPnG, &sBNVL)
+var m1y6V = l(&swcGP, &sVfVW)
+var mWB0s = l(&sSvWG, &sDF8J)
+var ml0JA = l(&sRI3e)
+var mSsJj = l(&ssUTH, &sN44I, &svfhJ)
+var m2PtS = l(&sBPZ5, &suhKT, &s1M4V, &sM1nv, &swlFD, &sAH5m, &sZ1vp)
+var mA6Oy = l(&sxd6v, &swRsR)
+var mFJHo = l(&spvoO)
+var mU50v = l(&spREz)
+var m7f1e = l(&s7hQw, &sGzRP, &sX5C5, &shs1M, &s7ACW, &sZN5P)
+var mFGmW = l(&sQmi0)
+var mTudY = l(&snqdl, &sQzOb, &si7xV)
+var mSAf3 = l(&sCggB)
+var mjjD8 = l(&sFgwq, &st4te, &sePrA, &sjr5S)
+var mHzT6 = l(&saJ5U)
+var mWhjN = l(&s0toG, &szLc7, &sLBuw)
+var mkovm = l(&sARp8)
+var mK960 = l(&sqmZy, &s9mrd, &s2cd2)
+var mLZVi = l(&sH9T4, &s4EAT)
+var mFaJ3 = l(&sjDcs, &swnSb)
+var mZBjA = l(&slJNh, &sSeuW)
+var majHc = l(&synF7)
+var mQggF = l(&sXxCK, &sleqG)
+var mlXRl = l(&s8ohE, &sUg1w, &sSCXD, &syQXf, &sbIXx, &sbLdl, &sQGvh, &s5bL2)
+var mhE4K = l(&sSYPQ, &ssEaI, &s584Q, &sZqHX)
+var mJ4rK = lh(&hJ4rK, &svsQi, &scuiU, &sG49A, &s4EdK, &s81qX, &sYV8I, &s4Y1P, &s0NbL, &s9G2W)
+var mZ4V5 = l(&sFvmu, &sxHD9, &sWNQa)
+var m2toR = lh(&h2toR, &sa8tz, &sT0bI, &s0kUk, &siYrt, &s1UpT, &snl01, &st8P6, &swiEr, &sfmpn)
+var mXqnW = l(&sPybJ, &sIo0x)
+var mq7o4 = l(&s35w2)
+var mvXTQ = l(&sVOgv, &sqKvp)
+var mzmzy = l(&sE7kr, &sNkc5)
+var m7dvH = l(&s5aEk)
+var m195c = l(&ssLfc)
+var mehPb = l(&scToa, &sP5Rl, &sslcd, &sguFq, &sPTl0, &s2Zg6, &sKZsx)
+var mnqDQ = l(&s06x8)
+var mjn7r = lh(&hjn7r, &shDEI, &sf463, &s0LGb, &sGQcF, &sBgeJ, &sk46G, &sRuZH, &sLlpj, &svN8T)
+var mP7pJ = l(&s0WCH)
+var ma7Zh = l(&sr3CH, &s6s8l)
+var mCfdc = l(&s6yIm)
+var mfXoh = l(&sWK5v, &sG8Iu)
+var mhdAO = l(&sKqUa, &sLG95)
+var mnZG6 = l(&sa2TY)
+var mKWRB = lh(&hKWRB, &ssMp5, &sgUnT, &s9tub, &sP4pv, &sExzu, &sz8fn, &sRgRb, &sHO5c, &s4aWq, &sBJZg, &s9yOU)
+var mf7Jk = l(&sNyUe)
+var mVpuX = l(&sXenp)
+var mqBgL = lh(&hqBgL, &sQ0e6, &smjYt, &sA9NN, &sAF2n, &sDhd3, &sQtjb, &skWls, &sKNqR, &sFzKr)
+var mPmdc = l(&s9L9b, &szYjr)
+var m02yz = l(&smHAY, &sX6Zk)
+var maYu0 = lh(&haYu0, &sRWup, &sV1og, &s97XU, &svu0O, &sJuH0, &sBJdV, &s8SxW, &sgGgL, &sPYt1)
+var m4IcG = l(&sEFpE, &sRZq6)
+var ma3JT = l(&sGjtt, &sHC6I, &sfxTA, &swoGP, &siFlI, &sSCvb)
+var mKBRJ = l(&sYcSr)
+var mumpG = l(&s6Qt4, &s5QG9)
+var mblsX = l(&srrAg, &sDHN9, &sHr6h)
+var miZQz = l(&sHZ2l)
+var mJr5H = l(&s9iCW, &sjEiH, &sg0jc)
+var mM2YA = l(&sHahh, &sZ1Qd)
+var mOzZV = l(&svkqu)
+var m40B7 = l(&stmIz, &sevSQ)
+var mZ7sN = l(&sliN7)
+var mb1kt = l(&sYR8U, &sIq43)
+var moKcR = l(&sgBAt)
+var mgzm5 = l(&s5ERv)
+var mwgbj = l(&srsSz)
+var mWNqY = l(&sg7ra, &s0Dx9, &smCI9, &spqux)
+var m7ZtL = lh(&h7ZtL, &sJBos, &spk9E, &swa6f, &sB0HK, &sNiZo, &suTVr, &sBDzL, &sryzt, &ssLIy, &sYKLQ, &syGVm)
+var mV4E4 = l(&src67, &sMI3h, &sypQw)
+var meDtC = l(&s8mOY)
+var mHN4q = l(&sq7Yq)
+var m2fet = lh(&h2fet, &souMZ, &stRWE, &sUpgX, &s4f4z, &se9yF, &stKld, &soFHt, &spZXh, &s78Ut, &sQh7g, &siwKa)
+var m9LF7 = l(&sZom0, &sAkLB)
+var mFpc9 = l(&sn6XM, &skYb9)
+var m1xfn = l(&seG7V, &slbvI)
+var mfwK2 = l(&sIDGm, &sutRS)
+var mqpSv = l(&sODkJ)
+var mR2Ml = l(&slw0D, &sAOYt, &sMZut, &sbZRt, &sJcKH, &suFZq, &sjoTb, &s8VcP)
+var mESWe = l(&sw2ul, &stIJv, &s88E7)
+var mIfkW = l(&sOK8c, &sWTVn, &snPRG)
+var ms0gB = l(&sHK6X)
+var mY0FS = l(&sJ4Ar, &s4X5W)
+var mMpSx = l(&sM9iu)
+var mLeiA = l(&sHKIm)
+var m569P = l(&sIV5j, &ssABD, &sITXh)
+var mdwGg = l(&shmjl, &snFfi, &sAlcl)
+var m8qPv = l(&s1gnx, &sKlDI)
+var mzd6o = l(&sB9UE, &s8UqS)
+var mCu0M = l(&sSuqW, &sYXwM, &sRqwk, &smEnH, &s0Wzh, &sX4Ae, &sp7Ly, &s6bsf)
+var m1d0V = l(&s3tRD)
+var mgPqT = l(&sei7c, &sfM0R)
+var m0IiA = l(&s2Yu4, &shPC5)
+var mm3Nx = l(&sTCMi, &sSfVQ, &sifUg, &s8jKB, &shQVC)
+var mkpsx = l(&s3dWX)
+var m79r6 = l(&s4d5c, &sMcKv, &sGzuY, &sJNif)
+var mpvue = l(&sdPzA, &syPIb, &st0qc, &ssnec, &sSVjk, &stgl5, &sMVW1, &s1Jw9)
+var mA0kl = l(&sR243)
+var mFHcE = l(&sPH1n, &sCmgk, &so5sk)
+var m7ULV = l(&svSgK)
+var mxEKA = l(&smZ7w, &sKcKj)
+var mmzda = l(&svdId, &ssMn3, &sGRhp, &sFhf5, &sdzQo, &sVPL8, &sgvnG, &skrwu)
+var mvxUI = l(&sXxA8)
+var mbSaV = l(&sruh2, &spsgg)
+var mIuct = l(&sKSbQ)
+var mCWmS = l(&s6VA2, &sEnBv, &szbTO, &s4ZCl, &siwNk, &syz0X, &skEqA, &sP33m)
+var mdAqn = l(&s0Dcz)
+var mKmoZ = l(&s3Z6g)
+var mBMZy = l(&swLvG)
+var mr1t7 = l(&sXdVo, &s97NP)
+var mq0BU = l(&s84yw)
+var mCw4C = l(&sDVuE)
+var mnlzx = l(&s80Pg)
+var mCIUq = l(&sFBbV)
+var m2uQT = l(&sfwGZ)
+var m61Dl = l(&sLMMZ, &sxsng)
+var mswuR = l(&sss55)
+var ms6Pa = l(&sO7Jw, &sa7bw)
+var mZuA3 = l(&sH3Wy, &sfKWR)
+var m0VMu = l(&sopXb)
+var mE6Ss = l(&sIDuH, &sMzvg)
+var mna0E = l(&scr1h)
+var m0T4Q = l(&sxgjw, &stvYv, &suYln, &sDAOP, &sXHqc)
+var mvVWh = l(&szodw, &sfCW0)
+var m3OeZ = l(&sGY3W)
+var muNk3 = l(&sWmV5, &s8zTD, &sqNWf, &sHAqx)
+var mdeaZ = l(&sYMi2, &skNle)
+var m6OnL = l(&sCbRU, &sgyic)
+var mDQwL = l(&sxkIr)
+var mUDGa = l(&sOsSC, &sbRZC, &sk5Uz)
+var mrLzo = l(&s7l0X, &seE46)
+var mDlju = l(&sxu71)
+var mx9R7 = l(&si82R)
+var mb8gI = l(&s62Vs, &s0dZ2, &s6byR, &sInlB)
+var moTQs = l(&s9KSX, &ss6lp)
+var mcklu = l(&sypIS, &sx44W)
+var miN85 = l(&s23ll)
+var mSu2z = l(&srQt3, &syKkb, &sCgyA)
+var mMH8p = l(&skD8o, &sZkKE)
+var mOZNg = l(&sgl3P, &sER5m, &s24Mc, &sYcvh)
+var mnGbK = l(&sCbrp, &sSht9)
+var mCfm2 = l(&sgXC2, &sD2hU, &sECfq)
+var mY6sU = l(&setF9, &sUP0F)
+var mJKN1 = l(&sQvQc, &sGXaQ, &sQOme)
+var mHK9L = l(&sEsVx, &suxkR, &s8UCT)
+var m5PvU = l(&sK2XE, &skq96, &saQIT, &siTLZ)
+var meEmI = l(&sbcDU, &sLtv6)
+var mVMxS = l(&slUEw, &smDiU, &sUGWz, &sZE3X)
+var mozdA = l(&slz7K, &sAnUZ)
+var mvbpC = l(&sbzcD, &sWGCU, &sqq9f, &sClYS)
+var mSxlP = l(&sB0g6, &soMoh)
+var m612D = l(&szbwr, &sLyEA, &sRQyr, &sINxe)
+var mcy8F = l(&sBstK, &sBuNd)
+var mNd6J = l(&saJEL)
+var m9Ebt = l(&sGRpR, &sWpms)
+var mcsyB = l(&sCWPf)
+var mtUP5 = l(&sNKp2, &sLJRE)
+var mo7SD = l(&sMbPr)
+var mobEy = l(&s3V0V, &sDK8Q, &sFgMk)
+var mTFFZ = l(&sohiI, &sX8qd)
+var mikYG = l(&sKFsE, &syslS)
+var m7rgW = l(&sHqXf)
+var mUQWy = l(&svkSa, &sIDGq)
+var mCL1x = l(&sM8t8, &s7Bki)
+var mKnpJ = l(&sOiKu, &szTlf, &shHWM)
+var m1LJC = l(&sa55g)
+var mk3d4 = l(&s1Xkb)
+var mH2N3 = l(&sAFLo)
+var maQ63 = l(&s0hCd, &soHz6, &s6qXt)
+var mm5wu = l(&sVR3c, &sBtRb)
+var mpAOy = l(&sCqvy, &sTr3a, &sATm2)
+var mrmw4 = l(&sUkoD, &sJWz6)
+var miRw9 = l(&s6TxQ, &s7q8u, &sBt55)
+var mAHnT = l(&sQmSM, &shrIw)
+var mhbUy = l(&sN5xM, &s5iCY, &s01G6)
+var muGKf = l(&saaV4, &sbTdK)
+var mbCCm = l(&sr9sc, &swPxS, &sfqel)
+var mIAW9 = l(&s9fmW, &sQkSy)
+var mhTxW = l(&sUuCz, &sfPPX, &sgVMR)
+var mq0Qz = l(&sKHuR, &ssQmz)
+var m9AmX = l(&sab3E, &sS2M1, &sTUqg, &sSPjc)
+var mS8tr = l(&scKly)
+var mFLBA = l(&sG93Z, &s1Kvg)
+var mpj4Q = l(&sVaVQ)
+var mJzbE = l(&sdGS1)
+var mBJSx = l(&snPnT, &scEj0, &srQqn)
+var mAj44 = l(&sdFRd)
+var mRRYp = l(&sfEGP, &syzVS)
+var mbP2f = l(&s3RfV, &sH0WW, &sJC7b)
+var mfZPW = l(&shYGF)
+var mKI4L = l(&sNmD8, &sdh4S, &swu7j, &suxoK)
+var mWSWP = l(&s4Eve)
+var mvrsU = l(&sDpTx, &s1Mzj)
+var mH64s = l(&sSaa2)
+var mt6pG = l(&s16RY, &sBwww, &s7DtU, &seqd9)
+var mNVeY = l(&st732)
+var mu6wZ = l(&sL1Sr, &stLPf)
+var mh2fs = l(&szqmF)
+var mQYsQ = l(&sVQ9o, &shZI4, &sSv4T, &szXjh)
+var m5sDb = l(&sL1pk, &siiRg, &sT8pp, &spZws, &sRtHJ, &st1iO)
+var mPdMp = l(&s0cMy, &s93p8, &sDIUP)
+var m9tXX = l(&s0mY6, &s55ht)
+var mkK3q = l(&stR03, &sIBXU)
+var m6HoC = l(&sZudY, &sJDK1)
+var mJDUH = l(&sey9M, &sVyhs)
+var mzmi7 = l(&sztRA)
+var m53a5 = l(&sbLQs, &sAgHe)
+var m3fjU = l(&sZRY5, &szrSG)
+var mgjuN = l(&snz4t)
+var mFyUL = l(&sfQwF)
+
+var hib9q = smithy.MemberHash{Seed: 237, Slots: []uint16{
 	0, 0, 6, 15, 0, 13, 0, 0, 12, 0, 4, 3, 8, 0, 11, 0, 0, 9, 0, 5, 0, 7, 2, 10,
 	1, 0, 14, 0, 0, 0, 0, 0,
 }}
-var hDirectoryDescription = smithy.MemberHash{Seed: 1056, Slots: []uint16{
+var h3PUH = smithy.MemberHash{Seed: 1056, Slots: []uint16{
 	8, 3, 0, 0, 20, 6, 0, 28, 15, 0, 0, 25, 0, 0, 27, 16, 24, 17, 22, 0, 11, 13, 19, 0,
 	0, 0, 0, 0, 4, 21, 0, 0, 18, 0, 1, 0, 0, 0, 0, 0, 23, 9, 10, 12, 5, 0, 0, 0,
 	0, 0, 0, 0, 2, 7, 26, 0, 0, 0, 0, 0, 0, 29, 0, 14,
 }}
-var hDirectoryLimits = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hgdZr = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 7, 0, 9, 0, 0, 0, 0, 2, 0, 0, 0, 8, 3, 0, 4, 0, 6, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 1, 5,
 }}
-var hDirectoryStage = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hc1dd = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	7, 0, 9, 0, 11, 0, 0, 0, 5, 0, 8, 0, 0, 1, 10, 0, 4, 0, 0, 0, 6, 0, 0, 12,
 	0, 0, 0, 2, 0, 3, 0, 0,
 }}
-var hDomainController = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hu3G1 = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 9, 0, 0, 8, 0, 0, 0, 0, 11, 1, 7, 0, 0, 0, 3, 5, 0, 0, 0, 0, 10, 0, 0,
 	0, 2, 0, 0, 4, 0, 0, 6,
 }}
-var hRadiusSettings = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hJ4rK = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 7, 0, 0, 6, 0, 0, 0, 1, 0, 0, 0, 0, 0, 5, 4, 0, 0, 9, 0, 0, 0, 3,
 	0, 0, 2, 0, 8, 0, 0, 0,
 }}
-var hRegionDescription = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h2toR = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 1, 0, 0, 0, 0, 5, 7, 0, 8, 0, 0, 9, 3, 0, 0, 0, 0, 0, 0, 0, 0, 2,
 	0, 0, 0, 0, 0, 4, 6, 0,
 }}
-var hSchemaExtensionStatus = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hjn7r = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	2, 7, 8, 0, 5, 0, 0, 0, 0, 0, 3, 6, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	1, 9, 0, 0, 0, 0, 0, 0,
 }}
-var hSettingEntry = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hKWRB = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 3, 0, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 6, 0, 0, 11, 8, 0, 0, 7, 5, 0, 0,
 	4, 0, 0, 0, 10, 1, 0, 0,
 }}
-var hSharedDirectory = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hqBgL = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 0, 0, 0, 9, 7, 4, 0, 0, 0, 1, 0, 0, 0, 8, 6, 0, 0, 0, 3, 5, 0, 0,
 	0, 0, 0, 2, 0, 0, 0, 0,
 }}
-var hShareStatus = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var haYu0 = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	8, 0, 0, 0, 0, 5, 0, 0, 0, 1, 9, 0, 4, 0, 0, 0, 0, 0, 3, 0, 2, 0, 0, 0,
 	0, 0, 0, 0, 7, 0, 6, 0,
 }}
-var hTrust = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h7ZtL = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 0, 0, 3, 0, 0, 5, 10, 0,
 	0, 2, 0, 0, 4, 11, 9, 8,
 }}
-var hTrustState = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var h2fet = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 0, 0, 2, 0, 4, 0, 9, 0, 6, 0, 3, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0,
 	0, 1, 7, 8, 5, 0, 0, 11,
 }}
 
-var sAcceptSharedDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptSharedDirectory, Type: smithy.ShapeTypeOperation, Ext: &eAcceptSharedDirectory})
-var sAddIpRoutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddIpRoutes, Type: smithy.ShapeTypeOperation, Ext: &eAddIpRoutes})
-var sAddRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddRegion, Type: smithy.ShapeTypeOperation, Ext: &eAddRegion})
-var sAddTagsToResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsToResource, Type: smithy.ShapeTypeOperation, Ext: &eAddTagsToResource})
-var sCancelSchemaExtension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelSchemaExtension, Type: smithy.ShapeTypeOperation, Ext: &eCancelSchemaExtension})
-var sConnectDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectDirectory, Type: smithy.ShapeTypeOperation, Ext: &eConnectDirectory})
-var sCreateAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAlias, Type: smithy.ShapeTypeOperation, Ext: &eCreateAlias})
-var sCreateComputer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateComputer, Type: smithy.ShapeTypeOperation, Ext: &eCreateComputer})
-var sCreateConditionalForwarder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConditionalForwarder, Type: smithy.ShapeTypeOperation, Ext: &eCreateConditionalForwarder})
-var sCreateDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDirectory, Type: smithy.ShapeTypeOperation, Ext: &eCreateDirectory})
-var sCreateHybridAD = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHybridAD, Type: smithy.ShapeTypeOperation, Ext: &eCreateHybridAD})
-var sCreateLogSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLogSubscription, Type: smithy.ShapeTypeOperation, Ext: &eCreateLogSubscription})
-var sCreateMicrosoftAD = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMicrosoftAD, Type: smithy.ShapeTypeOperation, Ext: &eCreateMicrosoftAD})
-var sCreateSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSnapshot, Type: smithy.ShapeTypeOperation, Ext: &eCreateSnapshot})
-var sCreateTrust = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrust, Type: smithy.ShapeTypeOperation, Ext: &eCreateTrust})
-var sDeleteADAssessment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteADAssessment, Type: smithy.ShapeTypeOperation, Ext: &eDeleteADAssessment})
-var sDeleteConditionalForwarder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConditionalForwarder, Type: smithy.ShapeTypeOperation, Ext: &eDeleteConditionalForwarder})
-var sDeleteDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDirectory, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDirectory})
-var sDeleteLogSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLogSubscription, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLogSubscription})
-var sDeleteSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSnapshot, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSnapshot})
-var sDeleteTrust = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTrust, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTrust})
-var sDeregisterCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterCertificate, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterCertificate})
-var sDeregisterEventTopic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterEventTopic, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterEventTopic})
-var sDescribeADAssessment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeADAssessment, Type: smithy.ShapeTypeOperation, Ext: &eDescribeADAssessment})
-var sDescribeCAEnrollmentPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCAEnrollmentPolicy, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCAEnrollmentPolicy})
-var sDescribeCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCertificate, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCertificate})
-var sDescribeClientAuthenticationSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeClientAuthenticationSettings, Type: smithy.ShapeTypeOperation, Ext: &eDescribeClientAuthenticationSettings})
-var sDescribeConditionalForwarders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeConditionalForwarders, Type: smithy.ShapeTypeOperation, Ext: &eDescribeConditionalForwarders})
-var sDescribeDirectories = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDirectories, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDirectories})
-var sDescribeDirectoryDataAccess = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDirectoryDataAccess, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDirectoryDataAccess})
-var sDescribeDomainControllers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDomainControllers, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDomainControllers})
-var sDescribeEventTopics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventTopics, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEventTopics})
-var sDescribeHybridADUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeHybridADUpdate, Type: smithy.ShapeTypeOperation, Ext: &eDescribeHybridADUpdate})
-var sDescribeLDAPSSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLDAPSSettings, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLDAPSSettings})
-var sDescribeRegions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRegions, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRegions})
-var sDescribeSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSettings, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSettings})
-var sDescribeSharedDirectories = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSharedDirectories, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSharedDirectories})
-var sDescribeSnapshots = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSnapshots, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSnapshots})
-var sDescribeTrusts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrusts, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTrusts})
-var sDescribeUpdateDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeUpdateDirectory, Type: smithy.ShapeTypeOperation, Ext: &eDescribeUpdateDirectory})
-var sDisableCAEnrollmentPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableCAEnrollmentPolicy, Type: smithy.ShapeTypeOperation, Ext: &eDisableCAEnrollmentPolicy})
-var sDisableClientAuthentication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableClientAuthentication, Type: smithy.ShapeTypeOperation, Ext: &eDisableClientAuthentication})
-var sDisableDirectoryDataAccess = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableDirectoryDataAccess, Type: smithy.ShapeTypeOperation, Ext: &eDisableDirectoryDataAccess})
-var sDisableLDAPS = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableLDAPS, Type: smithy.ShapeTypeOperation, Ext: &eDisableLDAPS})
-var sDisableRadius = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableRadius, Type: smithy.ShapeTypeOperation, Ext: &eDisableRadius})
-var sDisableSso = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableSso, Type: smithy.ShapeTypeOperation, Ext: &eDisableSso})
-var sEnableCAEnrollmentPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableCAEnrollmentPolicy, Type: smithy.ShapeTypeOperation, Ext: &eEnableCAEnrollmentPolicy})
-var sEnableClientAuthentication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableClientAuthentication, Type: smithy.ShapeTypeOperation, Ext: &eEnableClientAuthentication})
-var sEnableDirectoryDataAccess = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableDirectoryDataAccess, Type: smithy.ShapeTypeOperation, Ext: &eEnableDirectoryDataAccess})
-var sEnableLDAPS = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableLDAPS, Type: smithy.ShapeTypeOperation, Ext: &eEnableLDAPS})
-var sEnableRadius = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableRadius, Type: smithy.ShapeTypeOperation, Ext: &eEnableRadius})
-var sEnableSso = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableSso, Type: smithy.ShapeTypeOperation, Ext: &eEnableSso})
-var sGetDirectoryLimits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDirectoryLimits, Type: smithy.ShapeTypeOperation, Ext: &eGetDirectoryLimits})
-var sGetSnapshotLimits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSnapshotLimits, Type: smithy.ShapeTypeOperation, Ext: &eGetSnapshotLimits})
-var sListADAssessments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListADAssessments, Type: smithy.ShapeTypeOperation, Ext: &eListADAssessments})
-var sListCertificates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCertificates, Type: smithy.ShapeTypeOperation, Ext: &eListCertificates})
-var sListIpRoutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIpRoutes, Type: smithy.ShapeTypeOperation, Ext: &eListIpRoutes})
-var sListLogSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLogSubscriptions, Type: smithy.ShapeTypeOperation, Ext: &eListLogSubscriptions})
-var sListSchemaExtensions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchemaExtensions, Type: smithy.ShapeTypeOperation, Ext: &eListSchemaExtensions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sRegisterCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterCertificate, Type: smithy.ShapeTypeOperation, Ext: &eRegisterCertificate})
-var sRegisterEventTopic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterEventTopic, Type: smithy.ShapeTypeOperation, Ext: &eRegisterEventTopic})
-var sRejectSharedDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectSharedDirectory, Type: smithy.ShapeTypeOperation, Ext: &eRejectSharedDirectory})
-var sRemoveIpRoutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveIpRoutes, Type: smithy.ShapeTypeOperation, Ext: &eRemoveIpRoutes})
-var sRemoveRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveRegion, Type: smithy.ShapeTypeOperation, Ext: &eRemoveRegion})
-var sRemoveTagsFromResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsFromResource, Type: smithy.ShapeTypeOperation, Ext: &eRemoveTagsFromResource})
-var sResetUserPassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetUserPassword, Type: smithy.ShapeTypeOperation, Ext: &eResetUserPassword})
-var sRestoreFromSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreFromSnapshot, Type: smithy.ShapeTypeOperation, Ext: &eRestoreFromSnapshot})
-var sShareDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShareDirectory, Type: smithy.ShapeTypeOperation, Ext: &eShareDirectory})
-var sStartADAssessment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartADAssessment, Type: smithy.ShapeTypeOperation, Ext: &eStartADAssessment})
-var sStartSchemaExtension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSchemaExtension, Type: smithy.ShapeTypeOperation, Ext: &eStartSchemaExtension})
-var sUnshareDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnshareDirectory, Type: smithy.ShapeTypeOperation, Ext: &eUnshareDirectory})
-var sUpdateConditionalForwarder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConditionalForwarder, Type: smithy.ShapeTypeOperation, Ext: &eUpdateConditionalForwarder})
-var sUpdateDirectorySetup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDirectorySetup, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDirectorySetup})
-var sUpdateHybridAD = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateHybridAD, Type: smithy.ShapeTypeOperation, Ext: &eUpdateHybridAD})
-var sUpdateNumberOfDomainControllers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNumberOfDomainControllers, Type: smithy.ShapeTypeOperation, Ext: &eUpdateNumberOfDomainControllers})
-var sUpdateRadius = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRadius, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRadius})
-var sUpdateSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSettings, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSettings})
-var sUpdateTrust = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrust, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTrust})
-var sVerifyTrust = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyTrust, Type: smithy.ShapeTypeOperation, Ext: &eVerifyTrust})
-var s_DirectoryService_20150416 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryService_20150416, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_DirectoryService_20150416})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAccessDeniedException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_RequestId})
-var s_AccessUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessUrl, Type: smithy.ShapeTypeString, Ext: &e_AccessUrl})
-var sADAssessmentLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iADAssessmentLimitExceededException, Members: &mADAssessmentLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eADAssessmentLimitExceededException})
-var sADAssessmentLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eADAssessmentLimitExceededException_Message})
-var sADAssessmentLimitExceededException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eADAssessmentLimitExceededException_RequestId})
-var s_AddedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_AddedDateTime})
-var s_AdditionalRegions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdditionalRegions, Members: &m_AdditionalRegions, Type: smithy.ShapeTypeList, Ext: &e_AdditionalRegions})
-var s_AdditionalRegions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &e_AdditionalRegions_member})
-var s_AliasName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &e_AliasName})
-var sAssessment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssessment, Members: &mAssessment, Type: smithy.ShapeTypeStructure, Ext: &eAssessment})
-var sAssessment_AssessmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssessmentId", ID: &i_AssessmentId, Type: smithy.ShapeTypeString, Ext: &eAssessment_AssessmentId})
-var sAssessment_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eAssessment_DirectoryId})
-var sAssessment_DnsName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsName", ID: &i_DirectoryName, Type: smithy.ShapeTypeString, Ext: &eAssessment_DnsName})
-var sAssessment_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_AssessmentStartTime, Type: smithy.ShapeTypeTimestamp, Ext: &eAssessment_StartTime})
-var sAssessment_LastUpdateDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateDateTime", ID: &i_LastUpdateDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eAssessment_LastUpdateDateTime})
-var sAssessment_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_AssessmentStatus, Type: smithy.ShapeTypeString, Ext: &eAssessment_Status})
-var sAssessment_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &i_AssessmentStatusCode, Type: smithy.ShapeTypeString, Ext: &eAssessment_StatusCode})
-var sAssessment_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &i_AssessmentStatusReason, Type: smithy.ShapeTypeString, Ext: &eAssessment_StatusReason})
-var sAssessment_CustomerDnsIps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerDnsIps", ID: &i_CustomerDnsIps, Members: &m_CustomerDnsIps, Type: smithy.ShapeTypeList, Ext: &eAssessment_CustomerDnsIps})
-var sAssessment_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eAssessment_VpcId})
-var sAssessment_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetIds", ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &eAssessment_SubnetIds})
-var sAssessment_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupIds", ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eAssessment_SecurityGroupIds})
-var sAssessment_SelfManagedInstanceIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelfManagedInstanceIds", ID: &i_AssessmentInstanceIds, Members: &m_AssessmentInstanceIds, Type: smithy.ShapeTypeList, Ext: &eAssessment_SelfManagedInstanceIds})
-var sAssessment_ReportType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportType", ID: &i_AssessmentReportType, Type: smithy.ShapeTypeString, Ext: &eAssessment_ReportType})
-var sAssessment_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_AssessmentVersion, Type: smithy.ShapeTypeString, Ext: &eAssessment_Version})
-var sAssessmentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssessmentConfiguration, Members: &mAssessmentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAssessmentConfiguration})
-var sAssessmentConfiguration_CustomerDnsIps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerDnsIps", ID: &i_CustomerDnsIps, Members: &m_CustomerDnsIps, Type: smithy.ShapeTypeList, Ext: &eAssessmentConfiguration_CustomerDnsIps})
-var sAssessmentConfiguration_DnsName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsName", ID: &i_DirectoryName, Type: smithy.ShapeTypeString, Ext: &eAssessmentConfiguration_DnsName})
-var sAssessmentConfiguration_VpcSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcSettings", ID: &iDirectoryVpcSettings, Members: &mDirectoryVpcSettings, Type: smithy.ShapeTypeStructure, Ext: &eAssessmentConfiguration_VpcSettings})
-var sAssessmentConfiguration_InstanceIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceIds", ID: &i_AssessmentInstanceIds, Members: &m_AssessmentInstanceIds, Type: smithy.ShapeTypeList, Ext: &eAssessmentConfiguration_InstanceIds})
-var sAssessmentConfiguration_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupIds", ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eAssessmentConfiguration_SecurityGroupIds})
-var s_AssessmentId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentId, Type: smithy.ShapeTypeString, Ext: &e_AssessmentId})
-var s_AssessmentInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentInstanceId, Type: smithy.ShapeTypeString, Ext: &e_AssessmentInstanceId})
-var s_AssessmentInstanceIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentInstanceIds, Members: &m_AssessmentInstanceIds, Type: smithy.ShapeTypeList, Ext: &e_AssessmentInstanceIds})
-var s_AssessmentInstanceIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AssessmentInstanceId, Type: smithy.ShapeTypeString, Ext: &e_AssessmentInstanceIds_member})
-var s_AssessmentLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentLimit, Type: smithy.ShapeTypeInteger, Ext: &e_AssessmentLimit})
-var sAssessmentReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssessmentReport, Members: &mAssessmentReport, Type: smithy.ShapeTypeStructure, Ext: &eAssessmentReport})
-var sAssessmentReport_DomainControllerIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainControllerIp", ID: &i_IpAddr, Type: smithy.ShapeTypeString, Ext: &eAssessmentReport_DomainControllerIp})
-var sAssessmentReport_Validations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Validations", ID: &i_AssessmentValidations, Members: &m_AssessmentValidations, Type: smithy.ShapeTypeList, Ext: &eAssessmentReport_Validations})
-var s_AssessmentReports = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentReports, Members: &m_AssessmentReports, Type: smithy.ShapeTypeList, Ext: &e_AssessmentReports})
-var s_AssessmentReports_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssessmentReport, Members: &mAssessmentReport, Type: smithy.ShapeTypeStructure, Ext: &e_AssessmentReports_member})
-var s_AssessmentReportType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentReportType, Type: smithy.ShapeTypeString, Ext: &e_AssessmentReportType})
-var s_Assessments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Assessments, Members: &m_Assessments, Type: smithy.ShapeTypeList, Ext: &e_Assessments})
-var s_Assessments_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssessmentSummary, Members: &mAssessmentSummary, Type: smithy.ShapeTypeStructure, Ext: &e_Assessments_member})
-var s_AssessmentStartTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentStartTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_AssessmentStartTime})
-var s_AssessmentStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentStatus, Type: smithy.ShapeTypeString, Ext: &e_AssessmentStatus})
-var s_AssessmentStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentStatusCode, Type: smithy.ShapeTypeString, Ext: &e_AssessmentStatusCode})
-var s_AssessmentStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentStatusReason, Type: smithy.ShapeTypeString, Ext: &e_AssessmentStatusReason})
-var sAssessmentSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssessmentSummary, Members: &mAssessmentSummary, Type: smithy.ShapeTypeStructure, Ext: &eAssessmentSummary})
-var sAssessmentSummary_AssessmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssessmentId", ID: &i_AssessmentId, Type: smithy.ShapeTypeString, Ext: &eAssessmentSummary_AssessmentId})
-var sAssessmentSummary_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eAssessmentSummary_DirectoryId})
-var sAssessmentSummary_DnsName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsName", ID: &i_DirectoryName, Type: smithy.ShapeTypeString, Ext: &eAssessmentSummary_DnsName})
-var sAssessmentSummary_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_AssessmentStartTime, Type: smithy.ShapeTypeTimestamp, Ext: &eAssessmentSummary_StartTime})
-var sAssessmentSummary_LastUpdateDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateDateTime", ID: &i_LastUpdateDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eAssessmentSummary_LastUpdateDateTime})
-var sAssessmentSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_AssessmentStatus, Type: smithy.ShapeTypeString, Ext: &eAssessmentSummary_Status})
-var sAssessmentSummary_CustomerDnsIps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerDnsIps", ID: &i_CustomerDnsIps, Members: &m_CustomerDnsIps, Type: smithy.ShapeTypeList, Ext: &eAssessmentSummary_CustomerDnsIps})
-var sAssessmentSummary_ReportType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportType", ID: &i_AssessmentReportType, Type: smithy.ShapeTypeString, Ext: &eAssessmentSummary_ReportType})
-var sAssessmentValidation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssessmentValidation, Members: &mAssessmentValidation, Type: smithy.ShapeTypeStructure, Ext: &eAssessmentValidation})
-var sAssessmentValidation_Category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Category", ID: &i_AssessmentValidationCategory, Type: smithy.ShapeTypeString, Ext: &eAssessmentValidation_Category})
-var sAssessmentValidation_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AssessmentValidationName, Type: smithy.ShapeTypeString, Ext: &eAssessmentValidation_Name})
-var sAssessmentValidation_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_AssessmentValidationStatus, Type: smithy.ShapeTypeString, Ext: &eAssessmentValidation_Status})
-var sAssessmentValidation_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &i_AssessmentValidationStatusCode, Type: smithy.ShapeTypeString, Ext: &eAssessmentValidation_StatusCode})
-var sAssessmentValidation_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &i_AssessmentValidationStatusReason, Type: smithy.ShapeTypeString, Ext: &eAssessmentValidation_StatusReason})
-var sAssessmentValidation_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_AssessmentValidationTimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAssessmentValidation_StartTime})
-var sAssessmentValidation_LastUpdateDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateDateTime", ID: &i_AssessmentValidationTimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAssessmentValidation_LastUpdateDateTime})
-var s_AssessmentValidationCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentValidationCategory, Type: smithy.ShapeTypeString, Ext: &e_AssessmentValidationCategory})
-var s_AssessmentValidationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentValidationName, Type: smithy.ShapeTypeString, Ext: &e_AssessmentValidationName})
-var s_AssessmentValidations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentValidations, Members: &m_AssessmentValidations, Type: smithy.ShapeTypeList, Ext: &e_AssessmentValidations})
-var s_AssessmentValidations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssessmentValidation, Members: &mAssessmentValidation, Type: smithy.ShapeTypeStructure, Ext: &e_AssessmentValidations_member})
-var s_AssessmentValidationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentValidationStatus, Type: smithy.ShapeTypeString, Ext: &e_AssessmentValidationStatus})
-var s_AssessmentValidationStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentValidationStatusCode, Type: smithy.ShapeTypeString, Ext: &e_AssessmentValidationStatusCode})
-var s_AssessmentValidationStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentValidationStatusReason, Type: smithy.ShapeTypeString, Ext: &e_AssessmentValidationStatusReason})
-var s_AssessmentValidationTimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentValidationTimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_AssessmentValidationTimeStamp})
-var s_AssessmentVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssessmentVersion, Type: smithy.ShapeTypeString, Ext: &e_AssessmentVersion})
-var sAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttribute, Members: &mAttribute, Type: smithy.ShapeTypeStructure, Ext: &eAttribute})
-var sAttribute_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &eAttribute_Name})
-var sAttribute_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_AttributeValue, Type: smithy.ShapeTypeString, Ext: &eAttribute_Value})
-var s_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &e_AttributeName})
-var s_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeList, Ext: &e_Attributes})
-var s_Attributes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttribute, Members: &mAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_Attributes_member})
-var s_AttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeValue, Type: smithy.ShapeTypeString, Ext: &e_AttributeValue})
-var sAuthenticationFailedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthenticationFailedException, Members: &mAuthenticationFailedException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticationFailedException})
-var sAuthenticationFailedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAuthenticationFailedException_Message})
-var sAuthenticationFailedException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eAuthenticationFailedException_RequestId})
-var s_AvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityZone})
-var s_AvailabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityZones, Members: &m_AvailabilityZones, Type: smithy.ShapeTypeList, Ext: &e_AvailabilityZones})
-var s_AvailabilityZones_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityZones_member})
-var sCaEnrollmentPolicyStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCaEnrollmentPolicyStatus, Members: &mCaEnrollmentPolicyStatus, Type: smithy.ShapeTypeEnum, Ext: &eCaEnrollmentPolicyStatus})
-var sCaEnrollmentPolicyStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCaEnrollmentPolicyStatus_IN_PROGRESS})
-var sCaEnrollmentPolicyStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCaEnrollmentPolicyStatus_SUCCESS})
-var sCaEnrollmentPolicyStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCaEnrollmentPolicyStatus_FAILED})
-var sCaEnrollmentPolicyStatus_DISABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCaEnrollmentPolicyStatus_DISABLING})
-var sCaEnrollmentPolicyStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCaEnrollmentPolicyStatus_DISABLED})
-var sCaEnrollmentPolicyStatus_IMPAIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPAIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCaEnrollmentPolicyStatus_IMPAIRED})
-var s_CaEnrollmentPolicyStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CaEnrollmentPolicyStatusReason, Type: smithy.ShapeTypeString, Ext: &e_CaEnrollmentPolicyStatusReason})
-var sCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificate, Members: &mCertificate, Type: smithy.ShapeTypeStructure, Ext: &eCertificate})
-var sCertificate_CertificateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateId", ID: &i_CertificateId, Type: smithy.ShapeTypeString, Ext: &eCertificate_CertificateId})
-var sCertificate_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iCertificateState, Members: &mCertificateState, Type: smithy.ShapeTypeEnum, Ext: &eCertificate_State})
-var sCertificate_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &i_CertificateStateReason, Type: smithy.ShapeTypeString, Ext: &eCertificate_StateReason})
-var sCertificate_CommonName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommonName", ID: &i_CertificateCN, Type: smithy.ShapeTypeString, Ext: &eCertificate_CommonName})
-var sCertificate_RegisteredDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegisteredDateTime", ID: &i_CertificateRegisteredDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificate_RegisteredDateTime})
-var sCertificate_ExpiryDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiryDateTime", ID: &i_CertificateExpiryDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificate_ExpiryDateTime})
-var sCertificate_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iCertificateType, Members: &mCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eCertificate_Type})
-var sCertificate_ClientCertAuthSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientCertAuthSettings", ID: &iClientCertAuthSettings, Members: &mClientCertAuthSettings, Type: smithy.ShapeTypeStructure, Ext: &eCertificate_ClientCertAuthSettings})
-var sCertificateAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateAlreadyExistsException, Members: &mCertificateAlreadyExistsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAlreadyExistsException})
-var sCertificateAlreadyExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eCertificateAlreadyExistsException_Message})
-var sCertificateAlreadyExistsException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eCertificateAlreadyExistsException_RequestId})
-var s_CertificateCN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateCN, Type: smithy.ShapeTypeString, Ext: &e_CertificateCN})
-var s_CertificateData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateData, Type: smithy.ShapeTypeString, Ext: &e_CertificateData})
-var sCertificateDoesNotExistException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateDoesNotExistException, Members: &mCertificateDoesNotExistException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eCertificateDoesNotExistException})
-var sCertificateDoesNotExistException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eCertificateDoesNotExistException_Message})
-var sCertificateDoesNotExistException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eCertificateDoesNotExistException_RequestId})
-var s_CertificateExpiryDateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateExpiryDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_CertificateExpiryDateTime})
-var s_CertificateId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateId, Type: smithy.ShapeTypeString, Ext: &e_CertificateId})
-var sCertificateInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateInfo, Members: &mCertificateInfo, Type: smithy.ShapeTypeStructure, Ext: &eCertificateInfo})
-var sCertificateInfo_CertificateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateId", ID: &i_CertificateId, Type: smithy.ShapeTypeString, Ext: &eCertificateInfo_CertificateId})
-var sCertificateInfo_CommonName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommonName", ID: &i_CertificateCN, Type: smithy.ShapeTypeString, Ext: &eCertificateInfo_CommonName})
-var sCertificateInfo_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iCertificateState, Members: &mCertificateState, Type: smithy.ShapeTypeEnum, Ext: &eCertificateInfo_State})
-var sCertificateInfo_ExpiryDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiryDateTime", ID: &i_CertificateExpiryDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateInfo_ExpiryDateTime})
-var sCertificateInfo_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iCertificateType, Members: &mCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eCertificateInfo_Type})
-var sCertificateInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateInUseException, Members: &mCertificateInUseException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eCertificateInUseException})
-var sCertificateInUseException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eCertificateInUseException_Message})
-var sCertificateInUseException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eCertificateInUseException_RequestId})
-var sCertificateLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateLimitExceededException, Members: &mCertificateLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eCertificateLimitExceededException})
-var sCertificateLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eCertificateLimitExceededException_Message})
-var sCertificateLimitExceededException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eCertificateLimitExceededException_RequestId})
-var s_CertificateRegisteredDateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateRegisteredDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_CertificateRegisteredDateTime})
-var s_CertificatesInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificatesInfo, Members: &m_CertificatesInfo, Type: smithy.ShapeTypeList, Ext: &e_CertificatesInfo})
-var s_CertificatesInfo_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCertificateInfo, Members: &mCertificateInfo, Type: smithy.ShapeTypeStructure, Ext: &e_CertificatesInfo_member})
-var sCertificateState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateState, Members: &mCertificateState, Type: smithy.ShapeTypeEnum, Ext: &eCertificateState})
-var sCertificateState_REGISTERING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGISTERING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateState_REGISTERING})
-var sCertificateState_REGISTERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGISTERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateState_REGISTERED})
-var sCertificateState_REGISTER_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGISTER_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateState_REGISTER_FAILED})
-var sCertificateState_DEREGISTERING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEREGISTERING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateState_DEREGISTERING})
-var sCertificateState_DEREGISTERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEREGISTERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateState_DEREGISTERED})
-var sCertificateState_DEREGISTER_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEREGISTER_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateState_DEREGISTER_FAILED})
-var s_CertificateStateReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateStateReason, Type: smithy.ShapeTypeString, Ext: &e_CertificateStateReason})
-var sCertificateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateType, Members: &mCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eCertificateType})
-var sCertificateType_CLIENT_CERT_AUTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLIENT_CERT_AUTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateType_CLIENT_CERT_AUTH})
-var sCertificateType_CLIENT_LDAPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLIENT_LDAPS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateType_CLIENT_LDAPS})
-var s_CidrIp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CidrIp, Type: smithy.ShapeTypeString, Ext: &e_CidrIp})
-var s_CidrIps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CidrIps, Members: &m_CidrIps, Type: smithy.ShapeTypeList, Ext: &e_CidrIps})
-var s_CidrIps_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CidrIp, Type: smithy.ShapeTypeString, Ext: &e_CidrIps_member})
-var s_CidrIpv6 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CidrIpv6, Type: smithy.ShapeTypeString, Ext: &e_CidrIpv6})
-var s_CidrIpv6s = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CidrIpv6s, Members: &m_CidrIpv6s, Type: smithy.ShapeTypeList, Ext: &e_CidrIpv6s})
-var s_CidrIpv6s_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CidrIpv6, Type: smithy.ShapeTypeString, Ext: &e_CidrIpv6s_member})
-var sClientAuthenticationSettingInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientAuthenticationSettingInfo, Members: &mClientAuthenticationSettingInfo, Type: smithy.ShapeTypeStructure, Ext: &eClientAuthenticationSettingInfo})
-var sClientAuthenticationSettingInfo_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iClientAuthenticationType, Members: &mClientAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eClientAuthenticationSettingInfo_Type})
-var sClientAuthenticationSettingInfo_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iClientAuthenticationStatus, Members: &mClientAuthenticationStatus, Type: smithy.ShapeTypeEnum, Ext: &eClientAuthenticationSettingInfo_Status})
-var sClientAuthenticationSettingInfo_LastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedDateTime", ID: &i_LastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eClientAuthenticationSettingInfo_LastUpdatedDateTime})
-var s_ClientAuthenticationSettingsInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientAuthenticationSettingsInfo, Members: &m_ClientAuthenticationSettingsInfo, Type: smithy.ShapeTypeList, Ext: &e_ClientAuthenticationSettingsInfo})
-var s_ClientAuthenticationSettingsInfo_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iClientAuthenticationSettingInfo, Members: &mClientAuthenticationSettingInfo, Type: smithy.ShapeTypeStructure, Ext: &e_ClientAuthenticationSettingsInfo_member})
-var sClientAuthenticationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientAuthenticationStatus, Members: &mClientAuthenticationStatus, Type: smithy.ShapeTypeEnum, Ext: &eClientAuthenticationStatus})
-var sClientAuthenticationStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClientAuthenticationStatus_ENABLED})
-var sClientAuthenticationStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClientAuthenticationStatus_DISABLED})
-var sClientAuthenticationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientAuthenticationType, Members: &mClientAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eClientAuthenticationType})
-var sClientAuthenticationType_SMART_CARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMART_CARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClientAuthenticationType_SMART_CARD})
-var sClientAuthenticationType_SMART_CARD_OR_PASSWORD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMART_CARD_OR_PASSWORD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClientAuthenticationType_SMART_CARD_OR_PASSWORD})
-var sClientCertAuthSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientCertAuthSettings, Members: &mClientCertAuthSettings, Type: smithy.ShapeTypeStructure, Ext: &eClientCertAuthSettings})
-var sClientCertAuthSettings_OCSPUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OCSPUrl", ID: &i_OCSPUrl, Type: smithy.ShapeTypeString, Ext: &eClientCertAuthSettings_OCSPUrl})
-var sClientException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientException, Members: &mClientException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eClientException})
-var sClientException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eClientException_Message})
-var sClientException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eClientException_RequestId})
-var s_CloudOnlyDirectoriesLimitReached = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudOnlyDirectoriesLimitReached, Type: smithy.ShapeTypeBoolean, Ext: &e_CloudOnlyDirectoriesLimitReached})
-var sComputer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComputer, Members: &mComputer, Type: smithy.ShapeTypeStructure, Ext: &eComputer})
-var sComputer_ComputerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputerId", ID: &i_SID, Type: smithy.ShapeTypeString, Ext: &eComputer_ComputerId})
-var sComputer_ComputerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputerName", ID: &i_ComputerName, Type: smithy.ShapeTypeString, Ext: &eComputer_ComputerName})
-var sComputer_ComputerAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputerAttributes", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeList, Ext: &eComputer_ComputerAttributes})
-var s_ComputerName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComputerName, Type: smithy.ShapeTypeString, Ext: &e_ComputerName})
-var s_ComputerPassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComputerPassword, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_ComputerPassword})
-var sConditionalForwarder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConditionalForwarder, Members: &mConditionalForwarder, Type: smithy.ShapeTypeStructure, Ext: &eConditionalForwarder})
-var sConditionalForwarder_RemoteDomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoteDomainName", ID: &i_RemoteDomainName, Type: smithy.ShapeTypeString, Ext: &eConditionalForwarder_RemoteDomainName})
-var sConditionalForwarder_DnsIpAddrs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIpAddrs", ID: &i_DnsIpAddrs, Members: &m_DnsIpAddrs, Type: smithy.ShapeTypeList, Ext: &eConditionalForwarder_DnsIpAddrs})
-var sConditionalForwarder_DnsIpv6Addrs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIpv6Addrs", ID: &i_DnsIpv6Addrs, Members: &m_DnsIpv6Addrs, Type: smithy.ShapeTypeList, Ext: &eConditionalForwarder_DnsIpv6Addrs})
-var sConditionalForwarder_ReplicationScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplicationScope", ID: &iReplicationScope, Members: &mReplicationScope, Type: smithy.ShapeTypeEnum, Ext: &eConditionalForwarder_ReplicationScope})
-var s_ConditionalForwarders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConditionalForwarders, Members: &m_ConditionalForwarders, Type: smithy.ShapeTypeList, Ext: &e_ConditionalForwarders})
-var s_ConditionalForwarders_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iConditionalForwarder, Members: &mConditionalForwarder, Type: smithy.ShapeTypeStructure, Ext: &e_ConditionalForwarders_member})
-var s_ConnectedDirectoriesLimitReached = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectedDirectoriesLimitReached, Type: smithy.ShapeTypeBoolean, Ext: &e_ConnectedDirectoriesLimitReached})
-var s_ConnectPassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectPassword, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_ConnectPassword})
-var s_CreatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_CreatedDateTime})
-var s_CreateSnapshotBeforeSchemaExtension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreateSnapshotBeforeSchemaExtension, Type: smithy.ShapeTypeBoolean, Ext: &e_CreateSnapshotBeforeSchemaExtension})
-var s_CreateSnapshotBeforeUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreateSnapshotBeforeUpdate, Type: smithy.ShapeTypeBoolean, Ext: &e_CreateSnapshotBeforeUpdate})
-var s_CustomerDnsIps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerDnsIps, Members: &m_CustomerDnsIps, Type: smithy.ShapeTypeList, Ext: &e_CustomerDnsIps})
-var s_CustomerDnsIps_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_IpAddr, Type: smithy.ShapeTypeString, Ext: &e_CustomerDnsIps_member})
-var s_CustomerId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &e_CustomerId})
-var s_CustomerUserName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerUserName, Type: smithy.ShapeTypeString, Ext: &e_CustomerUserName})
-var sDataAccessStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataAccessStatus, Members: &mDataAccessStatus, Type: smithy.ShapeTypeEnum, Ext: &eDataAccessStatus})
-var sDataAccessStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataAccessStatus_DISABLED})
-var sDataAccessStatus_DISABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataAccessStatus_DISABLING})
-var sDataAccessStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataAccessStatus_ENABLED})
-var sDataAccessStatus_ENABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataAccessStatus_ENABLING})
-var sDataAccessStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataAccessStatus_FAILED})
-var s_DeleteAssociatedConditionalForwarder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeleteAssociatedConditionalForwarder, Type: smithy.ShapeTypeBoolean, Ext: &e_DeleteAssociatedConditionalForwarder})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_DesiredNumberOfDomainControllers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DesiredNumberOfDomainControllers, Type: smithy.ShapeTypeInteger, Ext: &e_DesiredNumberOfDomainControllers})
-var sDirectoryAlreadyInRegionException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryAlreadyInRegionException, Members: &mDirectoryAlreadyInRegionException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryAlreadyInRegionException})
-var sDirectoryAlreadyInRegionException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDirectoryAlreadyInRegionException_Message})
-var sDirectoryAlreadyInRegionException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eDirectoryAlreadyInRegionException_RequestId})
-var sDirectoryAlreadySharedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryAlreadySharedException, Members: &mDirectoryAlreadySharedException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryAlreadySharedException})
-var sDirectoryAlreadySharedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDirectoryAlreadySharedException_Message})
-var sDirectoryAlreadySharedException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eDirectoryAlreadySharedException_RequestId})
-var s_DirectoryConfigurationSettingAllowedValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryConfigurationSettingAllowedValues, Type: smithy.ShapeTypeString, Ext: &e_DirectoryConfigurationSettingAllowedValues})
-var s_DirectoryConfigurationSettingDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryConfigurationSettingDataType, Type: smithy.ShapeTypeString, Ext: &e_DirectoryConfigurationSettingDataType})
-var s_DirectoryConfigurationSettingLastRequestedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryConfigurationSettingLastRequestedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_DirectoryConfigurationSettingLastRequestedDateTime})
-var s_DirectoryConfigurationSettingLastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryConfigurationSettingLastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_DirectoryConfigurationSettingLastUpdatedDateTime})
-var s_DirectoryConfigurationSettingName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryConfigurationSettingName, Type: smithy.ShapeTypeString, Ext: &e_DirectoryConfigurationSettingName})
-var s_DirectoryConfigurationSettingRequestDetailedStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryConfigurationSettingRequestDetailedStatus, Members: &m_DirectoryConfigurationSettingRequestDetailedStatus, Type: smithy.ShapeTypeMap, Ext: &e_DirectoryConfigurationSettingRequestDetailedStatus})
-var s_DirectoryConfigurationSettingRequestDetailedStatus_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &e_DirectoryConfigurationSettingRequestDetailedStatus_key})
-var s_DirectoryConfigurationSettingRequestDetailedStatus_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iDirectoryConfigurationStatus, Members: &mDirectoryConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &e_DirectoryConfigurationSettingRequestDetailedStatus_value})
-var s_DirectoryConfigurationSettingRequestStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryConfigurationSettingRequestStatusMessage, Type: smithy.ShapeTypeString, Ext: &e_DirectoryConfigurationSettingRequestStatusMessage})
-var s_DirectoryConfigurationSettingType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryConfigurationSettingType, Type: smithy.ShapeTypeString, Ext: &e_DirectoryConfigurationSettingType})
-var s_DirectoryConfigurationSettingValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryConfigurationSettingValue, Type: smithy.ShapeTypeString, Ext: &e_DirectoryConfigurationSettingValue})
-var sDirectoryConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryConfigurationStatus, Members: &mDirectoryConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryConfigurationStatus})
-var sDirectoryConfigurationStatus_REQUESTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUESTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryConfigurationStatus_REQUESTED})
-var sDirectoryConfigurationStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryConfigurationStatus_UPDATING})
-var sDirectoryConfigurationStatus_UPDATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryConfigurationStatus_UPDATED})
-var sDirectoryConfigurationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryConfigurationStatus_FAILED})
-var sDirectoryConfigurationStatus_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryConfigurationStatus_DEFAULT})
-var sDirectoryConnectSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryConnectSettings, Members: &mDirectoryConnectSettings, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryConnectSettings})
-var sDirectoryConnectSettings_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eDirectoryConnectSettings_VpcId})
-var sDirectoryConnectSettings_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetIds", ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &eDirectoryConnectSettings_SubnetIds})
-var sDirectoryConnectSettings_CustomerDnsIps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerDnsIps", ID: &i_DnsIpAddrs, Members: &m_DnsIpAddrs, Type: smithy.ShapeTypeList, Ext: &eDirectoryConnectSettings_CustomerDnsIps})
-var sDirectoryConnectSettings_CustomerDnsIpsV6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerDnsIpsV6", ID: &i_DnsIpv6Addrs, Members: &m_DnsIpv6Addrs, Type: smithy.ShapeTypeList, Ext: &eDirectoryConnectSettings_CustomerDnsIpsV6})
-var sDirectoryConnectSettings_CustomerUserName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerUserName", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eDirectoryConnectSettings_CustomerUserName})
-var sDirectoryConnectSettingsDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryConnectSettingsDescription, Members: &mDirectoryConnectSettingsDescription, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryConnectSettingsDescription})
-var sDirectoryConnectSettingsDescription_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eDirectoryConnectSettingsDescription_VpcId})
-var sDirectoryConnectSettingsDescription_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetIds", ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &eDirectoryConnectSettingsDescription_SubnetIds})
-var sDirectoryConnectSettingsDescription_CustomerUserName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerUserName", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eDirectoryConnectSettingsDescription_CustomerUserName})
-var sDirectoryConnectSettingsDescription_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupId", ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &eDirectoryConnectSettingsDescription_SecurityGroupId})
-var sDirectoryConnectSettingsDescription_AvailabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZones", ID: &i_AvailabilityZones, Members: &m_AvailabilityZones, Type: smithy.ShapeTypeList, Ext: &eDirectoryConnectSettingsDescription_AvailabilityZones})
-var sDirectoryConnectSettingsDescription_ConnectIps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectIps", ID: &i_IpAddrs, Members: &m_IpAddrs, Type: smithy.ShapeTypeList, Ext: &eDirectoryConnectSettingsDescription_ConnectIps})
-var sDirectoryConnectSettingsDescription_ConnectIpsV6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectIpsV6", ID: &i_IpV6Addrs, Members: &m_IpV6Addrs, Type: smithy.ShapeTypeList, Ext: &eDirectoryConnectSettingsDescription_ConnectIpsV6})
-var sDirectoryDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryDescription, Members: &mDirectoryDescription, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryDescription})
-var sDirectoryDescription_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDirectoryDescription_DirectoryId})
-var sDirectoryDescription_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DirectoryName, Type: smithy.ShapeTypeString, Ext: &eDirectoryDescription_Name})
-var sDirectoryDescription_ShortName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShortName", ID: &i_DirectoryShortName, Type: smithy.ShapeTypeString, Ext: &eDirectoryDescription_ShortName})
-var sDirectoryDescription_Size = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Size", ID: &iDirectorySize, Members: &mDirectorySize, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryDescription_Size})
-var sDirectoryDescription_Edition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Edition", ID: &iDirectoryEdition, Members: &mDirectoryEdition, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryDescription_Edition})
-var sDirectoryDescription_Alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Alias", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eDirectoryDescription_Alias})
-var sDirectoryDescription_AccessUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessUrl", ID: &i_AccessUrl, Type: smithy.ShapeTypeString, Ext: &eDirectoryDescription_AccessUrl})
-var sDirectoryDescription_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eDirectoryDescription_Description})
-var sDirectoryDescription_DnsIpAddrs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIpAddrs", ID: &i_DnsIpAddrs, Members: &m_DnsIpAddrs, Type: smithy.ShapeTypeList, Ext: &eDirectoryDescription_DnsIpAddrs})
-var sDirectoryDescription_DnsIpv6Addrs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIpv6Addrs", ID: &i_DnsIpv6Addrs, Members: &m_DnsIpv6Addrs, Type: smithy.ShapeTypeList, Ext: &eDirectoryDescription_DnsIpv6Addrs})
-var sDirectoryDescription_Stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stage", ID: &iDirectoryStage, Members: &mDirectoryStage, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryDescription_Stage})
-var sDirectoryDescription_ShareStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShareStatus", ID: &iShareStatus, Members: &mShareStatus, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryDescription_ShareStatus})
-var sDirectoryDescription_ShareMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShareMethod", ID: &iShareMethod, Members: &mShareMethod, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryDescription_ShareMethod})
-var sDirectoryDescription_ShareNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShareNotes", ID: &i_Notes, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eDirectoryDescription_ShareNotes})
-var sDirectoryDescription_LaunchTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LaunchTime", ID: &i_LaunchTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDirectoryDescription_LaunchTime})
-var sDirectoryDescription_StageLastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StageLastUpdatedDateTime", ID: &i_LastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDirectoryDescription_StageLastUpdatedDateTime})
-var sDirectoryDescription_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iDirectoryType, Members: &mDirectoryType, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryDescription_Type})
-var sDirectoryDescription_VpcSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcSettings", ID: &iDirectoryVpcSettingsDescription, Members: &mDirectoryVpcSettingsDescription, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryDescription_VpcSettings})
-var sDirectoryDescription_ConnectSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectSettings", ID: &iDirectoryConnectSettingsDescription, Members: &mDirectoryConnectSettingsDescription, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryDescription_ConnectSettings})
-var sDirectoryDescription_RadiusSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RadiusSettings", ID: &iRadiusSettings, Members: &mRadiusSettings, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryDescription_RadiusSettings})
-var sDirectoryDescription_RadiusStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RadiusStatus", ID: &iRadiusStatus, Members: &mRadiusStatus, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryDescription_RadiusStatus})
-var sDirectoryDescription_StageReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StageReason", ID: &i_StageReason, Type: smithy.ShapeTypeString, Ext: &eDirectoryDescription_StageReason})
-var sDirectoryDescription_SsoEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SsoEnabled", ID: &i_SsoEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eDirectoryDescription_SsoEnabled})
-var sDirectoryDescription_DesiredNumberOfDomainControllers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DesiredNumberOfDomainControllers", ID: &i_DesiredNumberOfDomainControllers, Type: smithy.ShapeTypeInteger, Ext: &eDirectoryDescription_DesiredNumberOfDomainControllers})
-var sDirectoryDescription_OwnerDirectoryDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerDirectoryDescription", ID: &iOwnerDirectoryDescription, Members: &mOwnerDirectoryDescription, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryDescription_OwnerDirectoryDescription})
-var sDirectoryDescription_RegionsInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionsInfo", ID: &iRegionsInfo, Members: &mRegionsInfo, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryDescription_RegionsInfo})
-var sDirectoryDescription_OsVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OsVersion", ID: &iOSVersion, Members: &mOSVersion, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryDescription_OsVersion})
-var sDirectoryDescription_HybridSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HybridSettings", ID: &iHybridSettingsDescription, Members: &mHybridSettingsDescription, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryDescription_HybridSettings})
-var sDirectoryDescription_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryDescription_NetworkType})
-var s_DirectoryDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryDescriptions, Members: &m_DirectoryDescriptions, Type: smithy.ShapeTypeList, Ext: &e_DirectoryDescriptions})
-var s_DirectoryDescriptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDirectoryDescription, Members: &mDirectoryDescription, Type: smithy.ShapeTypeStructure, Ext: &e_DirectoryDescriptions_member})
-var sDirectoryDoesNotExistException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryDoesNotExistException, Members: &mDirectoryDoesNotExistException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryDoesNotExistException})
-var sDirectoryDoesNotExistException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDirectoryDoesNotExistException_Message})
-var sDirectoryDoesNotExistException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eDirectoryDoesNotExistException_RequestId})
-var sDirectoryEdition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryEdition, Members: &mDirectoryEdition, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryEdition})
-var sDirectoryEdition_ENTERPRISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENTERPRISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryEdition_ENTERPRISE})
-var sDirectoryEdition_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryEdition_STANDARD})
-var sDirectoryEdition_HYBRID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HYBRID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryEdition_HYBRID})
-var s_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &e_DirectoryId})
-var s_DirectoryIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryIds, Members: &m_DirectoryIds, Type: smithy.ShapeTypeList, Ext: &e_DirectoryIds})
-var s_DirectoryIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &e_DirectoryIds_member})
-var sDirectoryInDesiredStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryInDesiredStateException, Members: &mDirectoryInDesiredStateException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryInDesiredStateException})
-var sDirectoryInDesiredStateException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDirectoryInDesiredStateException_Message})
-var sDirectoryInDesiredStateException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eDirectoryInDesiredStateException_RequestId})
-var sDirectoryLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryLimitExceededException, Members: &mDirectoryLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryLimitExceededException})
-var sDirectoryLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDirectoryLimitExceededException_Message})
-var sDirectoryLimitExceededException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eDirectoryLimitExceededException_RequestId})
-var sDirectoryLimits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryLimits, Members: &mDirectoryLimits, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryLimits})
-var sDirectoryLimits_CloudOnlyDirectoriesLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudOnlyDirectoriesLimit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eDirectoryLimits_CloudOnlyDirectoriesLimit})
-var sDirectoryLimits_CloudOnlyDirectoriesCurrentCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudOnlyDirectoriesCurrentCount", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eDirectoryLimits_CloudOnlyDirectoriesCurrentCount})
-var sDirectoryLimits_CloudOnlyDirectoriesLimitReached = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudOnlyDirectoriesLimitReached", ID: &i_CloudOnlyDirectoriesLimitReached, Type: smithy.ShapeTypeBoolean, Ext: &eDirectoryLimits_CloudOnlyDirectoriesLimitReached})
-var sDirectoryLimits_CloudOnlyMicrosoftADLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudOnlyMicrosoftADLimit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eDirectoryLimits_CloudOnlyMicrosoftADLimit})
-var sDirectoryLimits_CloudOnlyMicrosoftADCurrentCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudOnlyMicrosoftADCurrentCount", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eDirectoryLimits_CloudOnlyMicrosoftADCurrentCount})
-var sDirectoryLimits_CloudOnlyMicrosoftADLimitReached = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudOnlyMicrosoftADLimitReached", ID: &i_CloudOnlyDirectoriesLimitReached, Type: smithy.ShapeTypeBoolean, Ext: &eDirectoryLimits_CloudOnlyMicrosoftADLimitReached})
-var sDirectoryLimits_ConnectedDirectoriesLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectedDirectoriesLimit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eDirectoryLimits_ConnectedDirectoriesLimit})
-var sDirectoryLimits_ConnectedDirectoriesCurrentCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectedDirectoriesCurrentCount", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eDirectoryLimits_ConnectedDirectoriesCurrentCount})
-var sDirectoryLimits_ConnectedDirectoriesLimitReached = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectedDirectoriesLimitReached", ID: &i_ConnectedDirectoriesLimitReached, Type: smithy.ShapeTypeBoolean, Ext: &eDirectoryLimits_ConnectedDirectoriesLimitReached})
-var s_DirectoryName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryName, Type: smithy.ShapeTypeString, Ext: &e_DirectoryName})
-var sDirectoryNotSharedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryNotSharedException, Members: &mDirectoryNotSharedException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryNotSharedException})
-var sDirectoryNotSharedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDirectoryNotSharedException_Message})
-var sDirectoryNotSharedException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eDirectoryNotSharedException_RequestId})
-var s_DirectoryShortName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryShortName, Type: smithy.ShapeTypeString, Ext: &e_DirectoryShortName})
-var sDirectorySize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectorySize, Members: &mDirectorySize, Type: smithy.ShapeTypeEnum, Ext: &eDirectorySize})
-var sDirectorySize_SMALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectorySize_SMALL})
-var sDirectorySize_LARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectorySize_LARGE})
-var sDirectorySizeUpdateSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectorySizeUpdateSettings, Members: &mDirectorySizeUpdateSettings, Type: smithy.ShapeTypeStructure, Ext: &eDirectorySizeUpdateSettings})
-var sDirectorySizeUpdateSettings_DirectorySize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectorySize", ID: &iDirectorySize, Members: &mDirectorySize, Type: smithy.ShapeTypeEnum, Ext: &eDirectorySizeUpdateSettings_DirectorySize})
-var sDirectoryStage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryStage, Members: &mDirectoryStage, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryStage})
-var sDirectoryStage_REQUESTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUESTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryStage_REQUESTED})
-var sDirectoryStage_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryStage_CREATING})
-var sDirectoryStage_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryStage_CREATED})
-var sDirectoryStage_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryStage_ACTIVE})
-var sDirectoryStage_INOPERABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INOPERABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryStage_INOPERABLE})
-var sDirectoryStage_IMPAIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPAIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryStage_IMPAIRED})
-var sDirectoryStage_RESTORING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESTORING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryStage_RESTORING})
-var sDirectoryStage_RESTOREFAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESTOREFAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryStage_RESTOREFAILED})
-var sDirectoryStage_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryStage_DELETING})
-var sDirectoryStage_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryStage_DELETED})
-var sDirectoryStage_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryStage_FAILED})
-var sDirectoryStage_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryStage_UPDATING})
-var sDirectoryType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryType, Members: &mDirectoryType, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryType})
-var sDirectoryType_SIMPLE_AD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIMPLE_AD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryType_SIMPLE_AD})
-var sDirectoryType_AD_CONNECTOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AD_CONNECTOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryType_AD_CONNECTOR})
-var sDirectoryType_MICROSOFT_AD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MICROSOFT_AD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryType_MICROSOFT_AD})
-var sDirectoryType_SHARED_MICROSOFT_AD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHARED_MICROSOFT_AD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryType_SHARED_MICROSOFT_AD})
-var sDirectoryUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryUnavailableException, Members: &mDirectoryUnavailableException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryUnavailableException})
-var sDirectoryUnavailableException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDirectoryUnavailableException_Message})
-var sDirectoryUnavailableException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eDirectoryUnavailableException_RequestId})
-var sDirectoryVpcSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryVpcSettings, Members: &mDirectoryVpcSettings, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryVpcSettings})
-var sDirectoryVpcSettings_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eDirectoryVpcSettings_VpcId})
-var sDirectoryVpcSettings_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetIds", ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &eDirectoryVpcSettings_SubnetIds})
-var sDirectoryVpcSettingsDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryVpcSettingsDescription, Members: &mDirectoryVpcSettingsDescription, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryVpcSettingsDescription})
-var sDirectoryVpcSettingsDescription_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eDirectoryVpcSettingsDescription_VpcId})
-var sDirectoryVpcSettingsDescription_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetIds", ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &eDirectoryVpcSettingsDescription_SubnetIds})
-var sDirectoryVpcSettingsDescription_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupId", ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &eDirectoryVpcSettingsDescription_SecurityGroupId})
-var sDirectoryVpcSettingsDescription_AvailabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZones", ID: &i_AvailabilityZones, Members: &m_AvailabilityZones, Type: smithy.ShapeTypeList, Ext: &eDirectoryVpcSettingsDescription_AvailabilityZones})
-var sDisableAlreadyInProgressException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableAlreadyInProgressException, Members: &mDisableAlreadyInProgressException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDisableAlreadyInProgressException})
-var sDisableAlreadyInProgressException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDisableAlreadyInProgressException_Message})
-var sDisableAlreadyInProgressException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eDisableAlreadyInProgressException_RequestId})
-var s_DnsIpAddrs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DnsIpAddrs, Members: &m_DnsIpAddrs, Type: smithy.ShapeTypeList, Ext: &e_DnsIpAddrs})
-var s_DnsIpAddrs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_IpAddr, Type: smithy.ShapeTypeString, Ext: &e_DnsIpAddrs_member})
-var s_DnsIpv6Addrs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DnsIpv6Addrs, Members: &m_DnsIpv6Addrs, Type: smithy.ShapeTypeList, Ext: &e_DnsIpv6Addrs})
-var s_DnsIpv6Addrs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Ipv6Addr, Type: smithy.ShapeTypeString, Ext: &e_DnsIpv6Addrs_member})
-var sDomainController = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainController, Members: &mDomainController, Type: smithy.ShapeTypeStructure, Ext: &eDomainController})
-var sDomainController_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDomainController_DirectoryId})
-var sDomainController_DomainControllerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainControllerId", ID: &i_DomainControllerId, Type: smithy.ShapeTypeString, Ext: &eDomainController_DomainControllerId})
-var sDomainController_DnsIpAddr = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIpAddr", ID: &i_IpAddr, Type: smithy.ShapeTypeString, Ext: &eDomainController_DnsIpAddr})
-var sDomainController_DnsIpv6Addr = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIpv6Addr", ID: &i_Ipv6Addr, Type: smithy.ShapeTypeString, Ext: &eDomainController_DnsIpv6Addr})
-var sDomainController_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eDomainController_VpcId})
-var sDomainController_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eDomainController_SubnetId})
-var sDomainController_AvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZone", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eDomainController_AvailabilityZone})
-var sDomainController_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDomainControllerStatus, Members: &mDomainControllerStatus, Type: smithy.ShapeTypeEnum, Ext: &eDomainController_Status})
-var sDomainController_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &i_DomainControllerStatusReason, Type: smithy.ShapeTypeString, Ext: &eDomainController_StatusReason})
-var sDomainController_LaunchTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LaunchTime", ID: &i_LaunchTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDomainController_LaunchTime})
-var sDomainController_StatusLastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusLastUpdatedDateTime", ID: &i_LastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDomainController_StatusLastUpdatedDateTime})
-var s_DomainControllerId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainControllerId, Type: smithy.ShapeTypeString, Ext: &e_DomainControllerId})
-var s_DomainControllerIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainControllerIds, Members: &m_DomainControllerIds, Type: smithy.ShapeTypeList, Ext: &e_DomainControllerIds})
-var s_DomainControllerIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DomainControllerId, Type: smithy.ShapeTypeString, Ext: &e_DomainControllerIds_member})
-var sDomainControllerLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainControllerLimitExceededException, Members: &mDomainControllerLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDomainControllerLimitExceededException})
-var sDomainControllerLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDomainControllerLimitExceededException_Message})
-var sDomainControllerLimitExceededException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eDomainControllerLimitExceededException_RequestId})
-var s_DomainControllers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainControllers, Members: &m_DomainControllers, Type: smithy.ShapeTypeList, Ext: &e_DomainControllers})
-var s_DomainControllers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainController, Members: &mDomainController, Type: smithy.ShapeTypeStructure, Ext: &e_DomainControllers_member})
-var sDomainControllerStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainControllerStatus, Members: &mDomainControllerStatus, Type: smithy.ShapeTypeEnum, Ext: &eDomainControllerStatus})
-var sDomainControllerStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainControllerStatus_CREATING})
-var sDomainControllerStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainControllerStatus_ACTIVE})
-var sDomainControllerStatus_IMPAIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPAIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainControllerStatus_IMPAIRED})
-var sDomainControllerStatus_RESTORING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESTORING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainControllerStatus_RESTORING})
-var sDomainControllerStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainControllerStatus_DELETING})
-var sDomainControllerStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainControllerStatus_DELETED})
-var sDomainControllerStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainControllerStatus_FAILED})
-var sDomainControllerStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainControllerStatus_UPDATING})
-var s_DomainControllerStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainControllerStatusReason, Type: smithy.ShapeTypeString, Ext: &e_DomainControllerStatusReason})
-var sEnableAlreadyInProgressException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableAlreadyInProgressException, Members: &mEnableAlreadyInProgressException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eEnableAlreadyInProgressException})
-var sEnableAlreadyInProgressException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eEnableAlreadyInProgressException_Message})
-var sEnableAlreadyInProgressException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eEnableAlreadyInProgressException_RequestId})
-var s_EndDateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_EndDateTime})
-var sEntityAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityAlreadyExistsException, Members: &mEntityAlreadyExistsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eEntityAlreadyExistsException})
-var sEntityAlreadyExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eEntityAlreadyExistsException_Message})
-var sEntityAlreadyExistsException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eEntityAlreadyExistsException_RequestId})
-var sEntityDoesNotExistException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityDoesNotExistException, Members: &mEntityDoesNotExistException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eEntityDoesNotExistException})
-var sEntityDoesNotExistException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eEntityDoesNotExistException_Message})
-var sEntityDoesNotExistException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eEntityDoesNotExistException_RequestId})
-var sEventTopic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventTopic, Members: &mEventTopic, Type: smithy.ShapeTypeStructure, Ext: &eEventTopic})
-var sEventTopic_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eEventTopic_DirectoryId})
-var sEventTopic_TopicName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicName", ID: &i_TopicName, Type: smithy.ShapeTypeString, Ext: &eEventTopic_TopicName})
-var sEventTopic_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_TopicArn, Type: smithy.ShapeTypeString, Ext: &eEventTopic_TopicArn})
-var sEventTopic_CreatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDateTime", ID: &i_CreatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eEventTopic_CreatedDateTime})
-var sEventTopic_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iTopicStatus, Members: &mTopicStatus, Type: smithy.ShapeTypeEnum, Ext: &eEventTopic_Status})
-var s_EventTopics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTopics, Members: &m_EventTopics, Type: smithy.ShapeTypeList, Ext: &e_EventTopics})
-var s_EventTopics_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventTopic, Members: &mEventTopic, Type: smithy.ShapeTypeStructure, Ext: &e_EventTopics_member})
-var s_ExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ExceptionMessage})
-var sHybridAdministratorAccountUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHybridAdministratorAccountUpdate, Members: &mHybridAdministratorAccountUpdate, Type: smithy.ShapeTypeStructure, Ext: &eHybridAdministratorAccountUpdate})
-var sHybridAdministratorAccountUpdate_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eHybridAdministratorAccountUpdate_SecretArn})
-var sHybridCustomerInstancesSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHybridCustomerInstancesSettings, Members: &mHybridCustomerInstancesSettings, Type: smithy.ShapeTypeStructure, Ext: &eHybridCustomerInstancesSettings})
-var sHybridCustomerInstancesSettings_CustomerDnsIps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerDnsIps", ID: &i_CustomerDnsIps, Members: &m_CustomerDnsIps, Type: smithy.ShapeTypeList, Ext: &eHybridCustomerInstancesSettings_CustomerDnsIps})
-var sHybridCustomerInstancesSettings_InstanceIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceIds", ID: &i_AssessmentInstanceIds, Members: &m_AssessmentInstanceIds, Type: smithy.ShapeTypeList, Ext: &eHybridCustomerInstancesSettings_InstanceIds})
-var sHybridSettingsDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHybridSettingsDescription, Members: &mHybridSettingsDescription, Type: smithy.ShapeTypeStructure, Ext: &eHybridSettingsDescription})
-var sHybridSettingsDescription_SelfManagedDnsIpAddrs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelfManagedDnsIpAddrs", ID: &i_IpAddrs, Members: &m_IpAddrs, Type: smithy.ShapeTypeList, Ext: &eHybridSettingsDescription_SelfManagedDnsIpAddrs})
-var sHybridSettingsDescription_SelfManagedInstanceIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelfManagedInstanceIds", ID: &i_AssessmentInstanceIds, Members: &m_AssessmentInstanceIds, Type: smithy.ShapeTypeList, Ext: &eHybridSettingsDescription_SelfManagedInstanceIds})
-var sHybridUpdateActivities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHybridUpdateActivities, Members: &mHybridUpdateActivities, Type: smithy.ShapeTypeStructure, Ext: &eHybridUpdateActivities})
-var sHybridUpdateActivities_SelfManagedInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelfManagedInstances", ID: &i_HybridUpdateInfoEntries, Members: &m_HybridUpdateInfoEntries, Type: smithy.ShapeTypeList, Ext: &eHybridUpdateActivities_SelfManagedInstances})
-var sHybridUpdateActivities_HybridAdministratorAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HybridAdministratorAccount", ID: &i_HybridUpdateInfoEntries, Members: &m_HybridUpdateInfoEntries, Type: smithy.ShapeTypeList, Ext: &eHybridUpdateActivities_HybridAdministratorAccount})
-var s_HybridUpdateInfoEntries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HybridUpdateInfoEntries, Members: &m_HybridUpdateInfoEntries, Type: smithy.ShapeTypeList, Ext: &e_HybridUpdateInfoEntries})
-var s_HybridUpdateInfoEntries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHybridUpdateInfoEntry, Members: &mHybridUpdateInfoEntry, Type: smithy.ShapeTypeStructure, Ext: &e_HybridUpdateInfoEntries_member})
-var sHybridUpdateInfoEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHybridUpdateInfoEntry, Members: &mHybridUpdateInfoEntry, Type: smithy.ShapeTypeStructure, Ext: &eHybridUpdateInfoEntry})
-var sHybridUpdateInfoEntry_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iUpdateStatus, Members: &mUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eHybridUpdateInfoEntry_Status})
-var sHybridUpdateInfoEntry_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &i_UpdateStatusReason, Type: smithy.ShapeTypeString, Ext: &eHybridUpdateInfoEntry_StatusReason})
-var sHybridUpdateInfoEntry_InitiatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitiatedBy", ID: &i_InitiatedBy, Type: smithy.ShapeTypeString, Ext: &eHybridUpdateInfoEntry_InitiatedBy})
-var sHybridUpdateInfoEntry_NewValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewValue", ID: &iHybridUpdateValue, Members: &mHybridUpdateValue, Type: smithy.ShapeTypeStructure, Ext: &eHybridUpdateInfoEntry_NewValue})
-var sHybridUpdateInfoEntry_PreviousValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreviousValue", ID: &iHybridUpdateValue, Members: &mHybridUpdateValue, Type: smithy.ShapeTypeStructure, Ext: &eHybridUpdateInfoEntry_PreviousValue})
-var sHybridUpdateInfoEntry_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_StartDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eHybridUpdateInfoEntry_StartTime})
-var sHybridUpdateInfoEntry_LastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedDateTime", ID: &i_LastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eHybridUpdateInfoEntry_LastUpdatedDateTime})
-var sHybridUpdateInfoEntry_AssessmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssessmentId", ID: &i_AssessmentId, Type: smithy.ShapeTypeString, Ext: &eHybridUpdateInfoEntry_AssessmentId})
-var sHybridUpdateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHybridUpdateType, Members: &mHybridUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eHybridUpdateType})
-var sHybridUpdateType_SELF_MANAGED_INSTANCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SELF_MANAGED_INSTANCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHybridUpdateType_SELF_MANAGED_INSTANCES})
-var sHybridUpdateType_HYBRID_ADMINISTRATOR_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HYBRID_ADMINISTRATOR_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHybridUpdateType_HYBRID_ADMINISTRATOR_ACCOUNT})
-var sHybridUpdateValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHybridUpdateValue, Members: &mHybridUpdateValue, Type: smithy.ShapeTypeStructure, Ext: &eHybridUpdateValue})
-var sHybridUpdateValue_InstanceIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceIds", ID: &i_AssessmentInstanceIds, Members: &m_AssessmentInstanceIds, Type: smithy.ShapeTypeList, Ext: &eHybridUpdateValue_InstanceIds})
-var sHybridUpdateValue_DnsIps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIps", ID: &i_CustomerDnsIps, Members: &m_CustomerDnsIps, Type: smithy.ShapeTypeList, Ext: &eHybridUpdateValue_DnsIps})
-var sIncompatibleSettingsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncompatibleSettingsException, Members: &mIncompatibleSettingsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eIncompatibleSettingsException})
-var sIncompatibleSettingsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eIncompatibleSettingsException_Message})
-var sIncompatibleSettingsException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eIncompatibleSettingsException_RequestId})
-var s_InitiatedBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InitiatedBy, Type: smithy.ShapeTypeString, Ext: &e_InitiatedBy})
-var sInsufficientPermissionsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsufficientPermissionsException, Members: &mInsufficientPermissionsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInsufficientPermissionsException})
-var sInsufficientPermissionsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInsufficientPermissionsException_Message})
-var sInsufficientPermissionsException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eInsufficientPermissionsException_RequestId})
-var sInvalidCertificateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidCertificateException, Members: &mInvalidCertificateException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidCertificateException})
-var sInvalidCertificateException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidCertificateException_Message})
-var sInvalidCertificateException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eInvalidCertificateException_RequestId})
-var sInvalidClientAuthStatusException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidClientAuthStatusException, Members: &mInvalidClientAuthStatusException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidClientAuthStatusException})
-var sInvalidClientAuthStatusException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidClientAuthStatusException_Message})
-var sInvalidClientAuthStatusException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eInvalidClientAuthStatusException_RequestId})
-var sInvalidLDAPSStatusException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidLDAPSStatusException, Members: &mInvalidLDAPSStatusException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidLDAPSStatusException})
-var sInvalidLDAPSStatusException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidLDAPSStatusException_Message})
-var sInvalidLDAPSStatusException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eInvalidLDAPSStatusException_RequestId})
-var sInvalidNextTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidNextTokenException, Members: &mInvalidNextTokenException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidNextTokenException})
-var sInvalidNextTokenException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidNextTokenException_Message})
-var sInvalidNextTokenException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eInvalidNextTokenException_RequestId})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_Message})
-var sInvalidParameterException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_RequestId})
-var sInvalidPasswordException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidPasswordException, Members: &mInvalidPasswordException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidPasswordException})
-var sInvalidPasswordException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidPasswordException_Message})
-var sInvalidPasswordException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eInvalidPasswordException_RequestId})
-var sInvalidTargetException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidTargetException, Members: &mInvalidTargetException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidTargetException})
-var sInvalidTargetException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidTargetException_Message})
-var sInvalidTargetException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eInvalidTargetException_RequestId})
-var s_IpAddr = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpAddr, Type: smithy.ShapeTypeString, Ext: &e_IpAddr})
-var s_IpAddrs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpAddrs, Members: &m_IpAddrs, Type: smithy.ShapeTypeList, Ext: &e_IpAddrs})
-var s_IpAddrs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_IpAddr, Type: smithy.ShapeTypeString, Ext: &e_IpAddrs_member})
-var sIpRoute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIpRoute, Members: &mIpRoute, Type: smithy.ShapeTypeStructure, Ext: &eIpRoute})
-var sIpRoute_CidrIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CidrIp", ID: &i_CidrIp, Type: smithy.ShapeTypeString, Ext: &eIpRoute_CidrIp})
-var sIpRoute_CidrIpv6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CidrIpv6", ID: &i_CidrIpv6, Type: smithy.ShapeTypeString, Ext: &eIpRoute_CidrIpv6})
-var sIpRoute_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eIpRoute_Description})
-var sIpRouteInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIpRouteInfo, Members: &mIpRouteInfo, Type: smithy.ShapeTypeStructure, Ext: &eIpRouteInfo})
-var sIpRouteInfo_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eIpRouteInfo_DirectoryId})
-var sIpRouteInfo_CidrIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CidrIp", ID: &i_CidrIp, Type: smithy.ShapeTypeString, Ext: &eIpRouteInfo_CidrIp})
-var sIpRouteInfo_CidrIpv6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CidrIpv6", ID: &i_CidrIpv6, Type: smithy.ShapeTypeString, Ext: &eIpRouteInfo_CidrIpv6})
-var sIpRouteInfo_IpRouteStatusMsg = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpRouteStatusMsg", ID: &iIpRouteStatusMsg, Members: &mIpRouteStatusMsg, Type: smithy.ShapeTypeEnum, Ext: &eIpRouteInfo_IpRouteStatusMsg})
-var sIpRouteInfo_AddedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddedDateTime", ID: &i_AddedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eIpRouteInfo_AddedDateTime})
-var sIpRouteInfo_IpRouteStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpRouteStatusReason", ID: &i_IpRouteStatusReason, Type: smithy.ShapeTypeString, Ext: &eIpRouteInfo_IpRouteStatusReason})
-var sIpRouteInfo_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eIpRouteInfo_Description})
-var sIpRouteLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIpRouteLimitExceededException, Members: &mIpRouteLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eIpRouteLimitExceededException})
-var sIpRouteLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eIpRouteLimitExceededException_Message})
-var sIpRouteLimitExceededException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eIpRouteLimitExceededException_RequestId})
-var s_IpRoutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpRoutes, Members: &m_IpRoutes, Type: smithy.ShapeTypeList, Ext: &e_IpRoutes})
-var s_IpRoutes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIpRoute, Members: &mIpRoute, Type: smithy.ShapeTypeStructure, Ext: &e_IpRoutes_member})
-var s_IpRoutesInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpRoutesInfo, Members: &m_IpRoutesInfo, Type: smithy.ShapeTypeList, Ext: &e_IpRoutesInfo})
-var s_IpRoutesInfo_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIpRouteInfo, Members: &mIpRouteInfo, Type: smithy.ShapeTypeStructure, Ext: &e_IpRoutesInfo_member})
-var sIpRouteStatusMsg = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIpRouteStatusMsg, Members: &mIpRouteStatusMsg, Type: smithy.ShapeTypeEnum, Ext: &eIpRouteStatusMsg})
-var sIpRouteStatusMsg_ADDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpRouteStatusMsg_ADDING})
-var sIpRouteStatusMsg_ADDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpRouteStatusMsg_ADDED})
-var sIpRouteStatusMsg_REMOVING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOVING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpRouteStatusMsg_REMOVING})
-var sIpRouteStatusMsg_REMOVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpRouteStatusMsg_REMOVED})
-var sIpRouteStatusMsg_ADD_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADD_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpRouteStatusMsg_ADD_FAILED})
-var sIpRouteStatusMsg_REMOVE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOVE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpRouteStatusMsg_REMOVE_FAILED})
-var s_IpRouteStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpRouteStatusReason, Type: smithy.ShapeTypeString, Ext: &e_IpRouteStatusReason})
-var s_Ipv6Addr = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv6Addr, Type: smithy.ShapeTypeString, Ext: &e_Ipv6Addr})
-var s_IpV6Addrs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpV6Addrs, Members: &m_IpV6Addrs, Type: smithy.ShapeTypeList, Ext: &e_IpV6Addrs})
-var s_IpV6Addrs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Ipv6Addr, Type: smithy.ShapeTypeString, Ext: &e_IpV6Addrs_member})
-var s_LastUpdateDateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastUpdateDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_LastUpdateDateTime})
-var s_LastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_LastUpdatedDateTime})
-var s_LaunchTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LaunchTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_LaunchTime})
-var sLDAPSSettingInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLDAPSSettingInfo, Members: &mLDAPSSettingInfo, Type: smithy.ShapeTypeStructure, Ext: &eLDAPSSettingInfo})
-var sLDAPSSettingInfo_LDAPSStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LDAPSStatus", ID: &iLDAPSStatus, Members: &mLDAPSStatus, Type: smithy.ShapeTypeEnum, Ext: &eLDAPSSettingInfo_LDAPSStatus})
-var sLDAPSSettingInfo_LDAPSStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LDAPSStatusReason", ID: &i_LDAPSStatusReason, Type: smithy.ShapeTypeString, Ext: &eLDAPSSettingInfo_LDAPSStatusReason})
-var sLDAPSSettingInfo_LastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedDateTime", ID: &i_LastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eLDAPSSettingInfo_LastUpdatedDateTime})
-var s_LDAPSSettingsInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LDAPSSettingsInfo, Members: &m_LDAPSSettingsInfo, Type: smithy.ShapeTypeList, Ext: &e_LDAPSSettingsInfo})
-var s_LDAPSSettingsInfo_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLDAPSSettingInfo, Members: &mLDAPSSettingInfo, Type: smithy.ShapeTypeStructure, Ext: &e_LDAPSSettingsInfo_member})
-var sLDAPSStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLDAPSStatus, Members: &mLDAPSStatus, Type: smithy.ShapeTypeEnum, Ext: &eLDAPSStatus})
-var sLDAPSStatus_ENABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLDAPSStatus_ENABLING})
-var sLDAPSStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLDAPSStatus_ENABLED})
-var sLDAPSStatus_ENABLE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLDAPSStatus_ENABLE_FAILED})
-var sLDAPSStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLDAPSStatus_DISABLED})
-var s_LDAPSStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LDAPSStatusReason, Type: smithy.ShapeTypeString, Ext: &e_LDAPSStatusReason})
-var sLDAPSType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLDAPSType, Members: &mLDAPSType, Type: smithy.ShapeTypeEnum, Ext: &eLDAPSType})
-var sLDAPSType_CLIENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLIENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLDAPSType_CLIENT})
-var s_LdifContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LdifContent, Type: smithy.ShapeTypeString, Ext: &e_LdifContent})
-var s_Limit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &e_Limit})
-var s_LogGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &e_LogGroupName})
-var sLogSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogSubscription, Members: &mLogSubscription, Type: smithy.ShapeTypeStructure, Ext: &eLogSubscription})
-var sLogSubscription_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eLogSubscription_DirectoryId})
-var sLogSubscription_LogGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogGroupName", ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &eLogSubscription_LogGroupName})
-var sLogSubscription_SubscriptionCreatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionCreatedDateTime", ID: &i_SubscriptionCreatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eLogSubscription_SubscriptionCreatedDateTime})
-var s_LogSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogSubscriptions, Members: &m_LogSubscriptions, Type: smithy.ShapeTypeList, Ext: &e_LogSubscriptions})
-var s_LogSubscriptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLogSubscription, Members: &mLogSubscription, Type: smithy.ShapeTypeStructure, Ext: &e_LogSubscriptions_member})
-var s_ManualSnapshotsLimitReached = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManualSnapshotsLimitReached, Type: smithy.ShapeTypeBoolean, Ext: &e_ManualSnapshotsLimitReached})
-var sNetworkType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eNetworkType})
-var sNetworkType_DUAL_STACK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUAL_STACK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_DUAL_STACK})
-var sNetworkType_IPV4_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV4_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_IPV4_ONLY})
-var sNetworkType_IPV6_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV6_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_IPV6_ONLY})
-var sNetworkUpdateSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkUpdateSettings, Members: &mNetworkUpdateSettings, Type: smithy.ShapeTypeStructure, Ext: &eNetworkUpdateSettings})
-var sNetworkUpdateSettings_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eNetworkUpdateSettings_NetworkType})
-var sNetworkUpdateSettings_CustomerDnsIpsV6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerDnsIpsV6", ID: &i_DnsIpv6Addrs, Members: &m_DnsIpv6Addrs, Type: smithy.ShapeTypeList, Ext: &eNetworkUpdateSettings_CustomerDnsIpsV6})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNoAvailableCertificateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoAvailableCertificateException, Members: &mNoAvailableCertificateException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eNoAvailableCertificateException})
-var sNoAvailableCertificateException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eNoAvailableCertificateException_Message})
-var sNoAvailableCertificateException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eNoAvailableCertificateException_RequestId})
-var s_Notes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Notes, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_Notes})
-var s_OCSPUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OCSPUrl, Type: smithy.ShapeTypeString, Ext: &e_OCSPUrl})
-var s_OrganizationalUnitDN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitDN, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnitDN})
-var sOrganizationsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationsException, Members: &mOrganizationsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationsException})
-var sOrganizationsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eOrganizationsException_Message})
-var sOrganizationsException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eOrganizationsException_RequestId})
-var sOSUpdateSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOSUpdateSettings, Members: &mOSUpdateSettings, Type: smithy.ShapeTypeStructure, Ext: &eOSUpdateSettings})
-var sOSUpdateSettings_OSVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OSVersion", ID: &iOSVersion, Members: &mOSVersion, Type: smithy.ShapeTypeEnum, Ext: &eOSUpdateSettings_OSVersion})
-var sOSVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOSVersion, Members: &mOSVersion, Type: smithy.ShapeTypeEnum, Ext: &eOSVersion})
-var sOSVersion_VERSION_2012 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERSION_2012", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOSVersion_VERSION_2012})
-var sOSVersion_VERSION_2019 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERSION_2019", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOSVersion_VERSION_2019})
-var sOwnerDirectoryDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOwnerDirectoryDescription, Members: &mOwnerDirectoryDescription, Type: smithy.ShapeTypeStructure, Ext: &eOwnerDirectoryDescription})
-var sOwnerDirectoryDescription_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eOwnerDirectoryDescription_DirectoryId})
-var sOwnerDirectoryDescription_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &eOwnerDirectoryDescription_AccountId})
-var sOwnerDirectoryDescription_DnsIpAddrs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIpAddrs", ID: &i_DnsIpAddrs, Members: &m_DnsIpAddrs, Type: smithy.ShapeTypeList, Ext: &eOwnerDirectoryDescription_DnsIpAddrs})
-var sOwnerDirectoryDescription_DnsIpv6Addrs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIpv6Addrs", ID: &i_DnsIpv6Addrs, Members: &m_DnsIpv6Addrs, Type: smithy.ShapeTypeList, Ext: &eOwnerDirectoryDescription_DnsIpv6Addrs})
-var sOwnerDirectoryDescription_VpcSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcSettings", ID: &iDirectoryVpcSettingsDescription, Members: &mDirectoryVpcSettingsDescription, Type: smithy.ShapeTypeStructure, Ext: &eOwnerDirectoryDescription_VpcSettings})
-var sOwnerDirectoryDescription_RadiusSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RadiusSettings", ID: &iRadiusSettings, Members: &mRadiusSettings, Type: smithy.ShapeTypeStructure, Ext: &eOwnerDirectoryDescription_RadiusSettings})
-var sOwnerDirectoryDescription_RadiusStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RadiusStatus", ID: &iRadiusStatus, Members: &mRadiusStatus, Type: smithy.ShapeTypeEnum, Ext: &eOwnerDirectoryDescription_RadiusStatus})
-var sOwnerDirectoryDescription_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eOwnerDirectoryDescription_NetworkType})
-var s_PageLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageLimit, Type: smithy.ShapeTypeInteger, Ext: &e_PageLimit})
-var s_Password = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Password, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_Password})
-var s_PcaConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PcaConnectorArn, Type: smithy.ShapeTypeString, Ext: &e_PcaConnectorArn})
-var s_PortNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PortNumber, Type: smithy.ShapeTypeInteger, Ext: &e_PortNumber})
-var sRadiusAuthenticationProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRadiusAuthenticationProtocol, Members: &mRadiusAuthenticationProtocol, Type: smithy.ShapeTypeEnum, Ext: &eRadiusAuthenticationProtocol})
-var sRadiusAuthenticationProtocol_PAP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRadiusAuthenticationProtocol_PAP})
-var sRadiusAuthenticationProtocol_CHAP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHAP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRadiusAuthenticationProtocol_CHAP})
-var sRadiusAuthenticationProtocol_MSCHAPV1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MSCHAPV1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRadiusAuthenticationProtocol_MSCHAPV1})
-var sRadiusAuthenticationProtocol_MSCHAPV2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MSCHAPV2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRadiusAuthenticationProtocol_MSCHAPV2})
-var s_RadiusDisplayLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RadiusDisplayLabel, Type: smithy.ShapeTypeString, Ext: &e_RadiusDisplayLabel})
-var s_RadiusRetries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RadiusRetries, Type: smithy.ShapeTypeInteger, Ext: &e_RadiusRetries})
-var sRadiusSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRadiusSettings, Members: &mRadiusSettings, Type: smithy.ShapeTypeStructure, Ext: &eRadiusSettings})
-var sRadiusSettings_RadiusServers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RadiusServers", ID: &i_Servers, Members: &m_Servers, Type: smithy.ShapeTypeList, Ext: &eRadiusSettings_RadiusServers})
-var sRadiusSettings_RadiusServersIpv6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RadiusServersIpv6", ID: &i_Servers, Members: &m_Servers, Type: smithy.ShapeTypeList, Ext: &eRadiusSettings_RadiusServersIpv6})
-var sRadiusSettings_RadiusPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RadiusPort", ID: &i_PortNumber, Type: smithy.ShapeTypeInteger, Ext: &eRadiusSettings_RadiusPort})
-var sRadiusSettings_RadiusTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RadiusTimeout", ID: &i_RadiusTimeout, Type: smithy.ShapeTypeInteger, Ext: &eRadiusSettings_RadiusTimeout})
-var sRadiusSettings_RadiusRetries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RadiusRetries", ID: &i_RadiusRetries, Type: smithy.ShapeTypeInteger, Ext: &eRadiusSettings_RadiusRetries})
-var sRadiusSettings_SharedSecret = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedSecret", ID: &i_RadiusSharedSecret, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eRadiusSettings_SharedSecret})
-var sRadiusSettings_AuthenticationProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationProtocol", ID: &iRadiusAuthenticationProtocol, Members: &mRadiusAuthenticationProtocol, Type: smithy.ShapeTypeEnum, Ext: &eRadiusSettings_AuthenticationProtocol})
-var sRadiusSettings_DisplayLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayLabel", ID: &i_RadiusDisplayLabel, Type: smithy.ShapeTypeString, Ext: &eRadiusSettings_DisplayLabel})
-var sRadiusSettings_UseSameUsername = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UseSameUsername", ID: &i_UseSameUsername, Type: smithy.ShapeTypeBoolean, Ext: &eRadiusSettings_UseSameUsername})
-var s_RadiusSharedSecret = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RadiusSharedSecret, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_RadiusSharedSecret})
-var sRadiusStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRadiusStatus, Members: &mRadiusStatus, Type: smithy.ShapeTypeEnum, Ext: &eRadiusStatus})
-var sRadiusStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRadiusStatus_CREATING})
-var sRadiusStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRadiusStatus_COMPLETED})
-var sRadiusStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRadiusStatus_FAILED})
-var s_RadiusTimeout = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RadiusTimeout, Type: smithy.ShapeTypeInteger, Ext: &e_RadiusTimeout})
-var sRegionDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegionDescription, Members: &mRegionDescription, Type: smithy.ShapeTypeStructure, Ext: &eRegionDescription})
-var sRegionDescription_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eRegionDescription_DirectoryId})
-var sRegionDescription_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eRegionDescription_RegionName})
-var sRegionDescription_RegionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionType", ID: &iRegionType, Members: &mRegionType, Type: smithy.ShapeTypeEnum, Ext: &eRegionDescription_RegionType})
-var sRegionDescription_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDirectoryStage, Members: &mDirectoryStage, Type: smithy.ShapeTypeEnum, Ext: &eRegionDescription_Status})
-var sRegionDescription_VpcSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcSettings", ID: &iDirectoryVpcSettings, Members: &mDirectoryVpcSettings, Type: smithy.ShapeTypeStructure, Ext: &eRegionDescription_VpcSettings})
-var sRegionDescription_DesiredNumberOfDomainControllers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DesiredNumberOfDomainControllers", ID: &i_DesiredNumberOfDomainControllers, Type: smithy.ShapeTypeInteger, Ext: &eRegionDescription_DesiredNumberOfDomainControllers})
-var sRegionDescription_LaunchTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LaunchTime", ID: &i_LaunchTime, Type: smithy.ShapeTypeTimestamp, Ext: &eRegionDescription_LaunchTime})
-var sRegionDescription_StatusLastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusLastUpdatedDateTime", ID: &i_StateLastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eRegionDescription_StatusLastUpdatedDateTime})
-var sRegionDescription_LastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedDateTime", ID: &i_LastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eRegionDescription_LastUpdatedDateTime})
-var sRegionLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegionLimitExceededException, Members: &mRegionLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eRegionLimitExceededException})
-var sRegionLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eRegionLimitExceededException_Message})
-var sRegionLimitExceededException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eRegionLimitExceededException_RequestId})
-var s_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &e_RegionName})
-var s_RegionsDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionsDescription, Members: &m_RegionsDescription, Type: smithy.ShapeTypeList, Ext: &e_RegionsDescription})
-var s_RegionsDescription_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegionDescription, Members: &mRegionDescription, Type: smithy.ShapeTypeStructure, Ext: &e_RegionsDescription_member})
-var sRegionsInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegionsInfo, Members: &mRegionsInfo, Type: smithy.ShapeTypeStructure, Ext: &eRegionsInfo})
-var sRegionsInfo_PrimaryRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryRegion", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eRegionsInfo_PrimaryRegion})
-var sRegionsInfo_AdditionalRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalRegions", ID: &i_AdditionalRegions, Members: &m_AdditionalRegions, Type: smithy.ShapeTypeList, Ext: &eRegionsInfo_AdditionalRegions})
-var sRegionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegionType, Members: &mRegionType, Type: smithy.ShapeTypeEnum, Ext: &eRegionType})
-var sRegionType_PRIMARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIMARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegionType_PRIMARY})
-var sRegionType_ADDITIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDITIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegionType_ADDITIONAL})
-var s_RemoteDomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RemoteDomainName, Type: smithy.ShapeTypeString, Ext: &e_RemoteDomainName})
-var s_RemoteDomainNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RemoteDomainNames, Members: &m_RemoteDomainNames, Type: smithy.ShapeTypeList, Ext: &e_RemoteDomainNames})
-var s_RemoteDomainNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RemoteDomainName, Type: smithy.ShapeTypeString, Ext: &e_RemoteDomainNames_member})
-var sReplicationScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationScope, Members: &mReplicationScope, Type: smithy.ShapeTypeEnum, Ext: &eReplicationScope})
-var sReplicationScope_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationScope_Domain})
-var s_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &e_RequestId})
-var s_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_ResourceId})
-var s_SchemaExtensionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaExtensionId, Type: smithy.ShapeTypeString, Ext: &e_SchemaExtensionId})
-var sSchemaExtensionInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaExtensionInfo, Members: &mSchemaExtensionInfo, Type: smithy.ShapeTypeStructure, Ext: &eSchemaExtensionInfo})
-var sSchemaExtensionInfo_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eSchemaExtensionInfo_DirectoryId})
-var sSchemaExtensionInfo_SchemaExtensionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaExtensionId", ID: &i_SchemaExtensionId, Type: smithy.ShapeTypeString, Ext: &eSchemaExtensionInfo_SchemaExtensionId})
-var sSchemaExtensionInfo_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eSchemaExtensionInfo_Description})
-var sSchemaExtensionInfo_SchemaExtensionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaExtensionStatus", ID: &iSchemaExtensionStatus, Members: &mSchemaExtensionStatus, Type: smithy.ShapeTypeEnum, Ext: &eSchemaExtensionInfo_SchemaExtensionStatus})
-var sSchemaExtensionInfo_SchemaExtensionStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaExtensionStatusReason", ID: &i_SchemaExtensionStatusReason, Type: smithy.ShapeTypeString, Ext: &eSchemaExtensionInfo_SchemaExtensionStatusReason})
-var sSchemaExtensionInfo_StartDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDateTime", ID: &i_StartDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eSchemaExtensionInfo_StartDateTime})
-var sSchemaExtensionInfo_EndDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndDateTime", ID: &i_EndDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eSchemaExtensionInfo_EndDateTime})
-var s_SchemaExtensionsInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaExtensionsInfo, Members: &m_SchemaExtensionsInfo, Type: smithy.ShapeTypeList, Ext: &e_SchemaExtensionsInfo})
-var s_SchemaExtensionsInfo_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSchemaExtensionInfo, Members: &mSchemaExtensionInfo, Type: smithy.ShapeTypeStructure, Ext: &e_SchemaExtensionsInfo_member})
-var sSchemaExtensionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaExtensionStatus, Members: &mSchemaExtensionStatus, Type: smithy.ShapeTypeEnum, Ext: &eSchemaExtensionStatus})
-var sSchemaExtensionStatus_INITIALIZING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INITIALIZING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaExtensionStatus_INITIALIZING})
-var sSchemaExtensionStatus_CREATING_SNAPSHOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING_SNAPSHOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaExtensionStatus_CREATING_SNAPSHOT})
-var sSchemaExtensionStatus_UPDATING_SCHEMA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING_SCHEMA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaExtensionStatus_UPDATING_SCHEMA})
-var sSchemaExtensionStatus_REPLICATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLICATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaExtensionStatus_REPLICATING})
-var sSchemaExtensionStatus_CANCEL_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCEL_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaExtensionStatus_CANCEL_IN_PROGRESS})
-var sSchemaExtensionStatus_ROLLBACK_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROLLBACK_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaExtensionStatus_ROLLBACK_IN_PROGRESS})
-var sSchemaExtensionStatus_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaExtensionStatus_CANCELLED})
-var sSchemaExtensionStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaExtensionStatus_FAILED})
-var sSchemaExtensionStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaExtensionStatus_COMPLETED})
-var s_SchemaExtensionStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaExtensionStatusReason, Type: smithy.ShapeTypeString, Ext: &e_SchemaExtensionStatusReason})
-var s_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &e_SecretArn})
-var s_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupId})
-var s_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupIds})
-var s_SecurityGroupIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupIds_member})
-var sSelectiveAuth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSelectiveAuth, Members: &mSelectiveAuth, Type: smithy.ShapeTypeEnum, Ext: &eSelectiveAuth})
-var sSelectiveAuth_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSelectiveAuth_ENABLED})
-var sSelectiveAuth_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSelectiveAuth_DISABLED})
-var s_Server = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Server, Type: smithy.ShapeTypeString, Ext: &e_Server})
-var s_Servers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Servers, Members: &m_Servers, Type: smithy.ShapeTypeList, Ext: &e_Servers})
-var s_Servers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Server, Type: smithy.ShapeTypeString, Ext: &e_Servers_member})
-var sServiceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceException, Members: &mServiceException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eServiceException})
-var sServiceException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eServiceException_Message})
-var sServiceException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eServiceException_RequestId})
-var sSetting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetting, Members: &mSetting, Type: smithy.ShapeTypeStructure, Ext: &eSetting})
-var sSetting_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DirectoryConfigurationSettingName, Type: smithy.ShapeTypeString, Ext: &eSetting_Name})
-var sSetting_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_DirectoryConfigurationSettingValue, Type: smithy.ShapeTypeString, Ext: &eSetting_Value})
-var s_SettingEntries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SettingEntries, Members: &m_SettingEntries, Type: smithy.ShapeTypeList, Ext: &e_SettingEntries})
-var s_SettingEntries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSettingEntry, Members: &mSettingEntry, Type: smithy.ShapeTypeStructure, Ext: &e_SettingEntries_member})
-var sSettingEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSettingEntry, Members: &mSettingEntry, Type: smithy.ShapeTypeStructure, Ext: &eSettingEntry})
-var sSettingEntry_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_DirectoryConfigurationSettingType, Type: smithy.ShapeTypeString, Ext: &eSettingEntry_Type})
-var sSettingEntry_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DirectoryConfigurationSettingName, Type: smithy.ShapeTypeString, Ext: &eSettingEntry_Name})
-var sSettingEntry_AllowedValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowedValues", ID: &i_DirectoryConfigurationSettingAllowedValues, Type: smithy.ShapeTypeString, Ext: &eSettingEntry_AllowedValues})
-var sSettingEntry_AppliedValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppliedValue", ID: &i_DirectoryConfigurationSettingValue, Type: smithy.ShapeTypeString, Ext: &eSettingEntry_AppliedValue})
-var sSettingEntry_RequestedValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestedValue", ID: &i_DirectoryConfigurationSettingValue, Type: smithy.ShapeTypeString, Ext: &eSettingEntry_RequestedValue})
-var sSettingEntry_RequestStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestStatus", ID: &iDirectoryConfigurationStatus, Members: &mDirectoryConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eSettingEntry_RequestStatus})
-var sSettingEntry_RequestDetailedStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestDetailedStatus", ID: &i_DirectoryConfigurationSettingRequestDetailedStatus, Members: &m_DirectoryConfigurationSettingRequestDetailedStatus, Type: smithy.ShapeTypeMap, Ext: &eSettingEntry_RequestDetailedStatus})
-var sSettingEntry_RequestStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestStatusMessage", ID: &i_DirectoryConfigurationSettingRequestStatusMessage, Type: smithy.ShapeTypeString, Ext: &eSettingEntry_RequestStatusMessage})
-var sSettingEntry_LastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedDateTime", ID: &i_DirectoryConfigurationSettingLastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eSettingEntry_LastUpdatedDateTime})
-var sSettingEntry_LastRequestedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastRequestedDateTime", ID: &i_DirectoryConfigurationSettingLastRequestedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eSettingEntry_LastRequestedDateTime})
-var sSettingEntry_DataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataType", ID: &i_DirectoryConfigurationSettingDataType, Type: smithy.ShapeTypeString, Ext: &eSettingEntry_DataType})
-var s_Settings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Settings, Members: &m_Settings, Type: smithy.ShapeTypeList, Ext: &e_Settings})
-var s_Settings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSetting, Members: &mSetting, Type: smithy.ShapeTypeStructure, Ext: &e_Settings_member})
-var s_SharedDirectories = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SharedDirectories, Members: &m_SharedDirectories, Type: smithy.ShapeTypeList, Ext: &e_SharedDirectories})
-var s_SharedDirectories_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSharedDirectory, Members: &mSharedDirectory, Type: smithy.ShapeTypeStructure, Ext: &e_SharedDirectories_member})
-var sSharedDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSharedDirectory, Members: &mSharedDirectory, Type: smithy.ShapeTypeStructure, Ext: &eSharedDirectory})
-var sSharedDirectory_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &eSharedDirectory_OwnerAccountId})
-var sSharedDirectory_OwnerDirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerDirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eSharedDirectory_OwnerDirectoryId})
-var sSharedDirectory_ShareMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShareMethod", ID: &iShareMethod, Members: &mShareMethod, Type: smithy.ShapeTypeEnum, Ext: &eSharedDirectory_ShareMethod})
-var sSharedDirectory_SharedAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedAccountId", ID: &i_CustomerId, Type: smithy.ShapeTypeString, Ext: &eSharedDirectory_SharedAccountId})
-var sSharedDirectory_SharedDirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedDirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eSharedDirectory_SharedDirectoryId})
-var sSharedDirectory_ShareStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShareStatus", ID: &iShareStatus, Members: &mShareStatus, Type: smithy.ShapeTypeEnum, Ext: &eSharedDirectory_ShareStatus})
-var sSharedDirectory_ShareNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShareNotes", ID: &i_Notes, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSharedDirectory_ShareNotes})
-var sSharedDirectory_CreatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDateTime", ID: &i_CreatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eSharedDirectory_CreatedDateTime})
-var sSharedDirectory_LastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedDateTime", ID: &i_LastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eSharedDirectory_LastUpdatedDateTime})
-var sShareLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShareLimitExceededException, Members: &mShareLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eShareLimitExceededException})
-var sShareLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eShareLimitExceededException_Message})
-var sShareLimitExceededException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eShareLimitExceededException_RequestId})
-var sShareMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShareMethod, Members: &mShareMethod, Type: smithy.ShapeTypeEnum, Ext: &eShareMethod})
-var sShareMethod_ORGANIZATIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareMethod_ORGANIZATIONS})
-var sShareMethod_HANDSHAKE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HANDSHAKE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareMethod_HANDSHAKE})
-var sShareStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShareStatus, Members: &mShareStatus, Type: smithy.ShapeTypeEnum, Ext: &eShareStatus})
-var sShareStatus_SHARED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHARED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareStatus_SHARED})
-var sShareStatus_PENDING_ACCEPTANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_ACCEPTANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareStatus_PENDING_ACCEPTANCE})
-var sShareStatus_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareStatus_REJECTED})
-var sShareStatus_REJECTING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECTING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareStatus_REJECTING})
-var sShareStatus_REJECT_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECT_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareStatus_REJECT_FAILED})
-var sShareStatus_SHARING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHARING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareStatus_SHARING})
-var sShareStatus_SHARE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHARE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareStatus_SHARE_FAILED})
-var sShareStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareStatus_DELETED})
-var sShareStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShareStatus_DELETING})
-var sShareTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShareTarget, Members: &mShareTarget, Type: smithy.ShapeTypeStructure, Ext: &eShareTarget})
-var sShareTarget_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_TargetId, Type: smithy.ShapeTypeString, Ext: &eShareTarget_Id})
-var sShareTarget_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iTargetType, Members: &mTargetType, Type: smithy.ShapeTypeEnum, Ext: &eShareTarget_Type})
-var s_SID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SID, Type: smithy.ShapeTypeString, Ext: &e_SID})
-var sSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnapshot, Members: &mSnapshot, Type: smithy.ShapeTypeStructure, Ext: &eSnapshot})
-var sSnapshot_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eSnapshot_DirectoryId})
-var sSnapshot_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotId", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &eSnapshot_SnapshotId})
-var sSnapshot_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iSnapshotType, Members: &mSnapshotType, Type: smithy.ShapeTypeEnum, Ext: &eSnapshot_Type})
-var sSnapshot_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SnapshotName, Type: smithy.ShapeTypeString, Ext: &eSnapshot_Name})
-var sSnapshot_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iSnapshotStatus, Members: &mSnapshotStatus, Type: smithy.ShapeTypeEnum, Ext: &eSnapshot_Status})
-var sSnapshot_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_StartTime, Type: smithy.ShapeTypeTimestamp, Ext: &eSnapshot_StartTime})
-var s_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &e_SnapshotId})
-var s_SnapshotIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnapshotIds, Members: &m_SnapshotIds, Type: smithy.ShapeTypeList, Ext: &e_SnapshotIds})
-var s_SnapshotIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &e_SnapshotIds_member})
-var sSnapshotLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnapshotLimitExceededException, Members: &mSnapshotLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eSnapshotLimitExceededException})
-var sSnapshotLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eSnapshotLimitExceededException_Message})
-var sSnapshotLimitExceededException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eSnapshotLimitExceededException_RequestId})
-var sSnapshotLimits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnapshotLimits, Members: &mSnapshotLimits, Type: smithy.ShapeTypeStructure, Ext: &eSnapshotLimits})
-var sSnapshotLimits_ManualSnapshotsLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManualSnapshotsLimit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eSnapshotLimits_ManualSnapshotsLimit})
-var sSnapshotLimits_ManualSnapshotsCurrentCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManualSnapshotsCurrentCount", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eSnapshotLimits_ManualSnapshotsCurrentCount})
-var sSnapshotLimits_ManualSnapshotsLimitReached = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManualSnapshotsLimitReached", ID: &i_ManualSnapshotsLimitReached, Type: smithy.ShapeTypeBoolean, Ext: &eSnapshotLimits_ManualSnapshotsLimitReached})
-var s_SnapshotName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnapshotName, Type: smithy.ShapeTypeString, Ext: &e_SnapshotName})
-var s_Snapshots = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Snapshots, Members: &m_Snapshots, Type: smithy.ShapeTypeList, Ext: &e_Snapshots})
-var s_Snapshots_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSnapshot, Members: &mSnapshot, Type: smithy.ShapeTypeStructure, Ext: &e_Snapshots_member})
-var sSnapshotStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnapshotStatus, Members: &mSnapshotStatus, Type: smithy.ShapeTypeEnum, Ext: &eSnapshotStatus})
-var sSnapshotStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnapshotStatus_CREATING})
-var sSnapshotStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnapshotStatus_COMPLETED})
-var sSnapshotStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnapshotStatus_FAILED})
-var sSnapshotType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnapshotType, Members: &mSnapshotType, Type: smithy.ShapeTypeEnum, Ext: &eSnapshotType})
-var sSnapshotType_AUTO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnapshotType_AUTO})
-var sSnapshotType_MANUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnapshotType_MANUAL})
-var s_SsoEnabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SsoEnabled, Type: smithy.ShapeTypeBoolean, Ext: &e_SsoEnabled})
-var s_StageReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StageReason, Type: smithy.ShapeTypeString, Ext: &e_StageReason})
-var s_StartDateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_StartDateTime})
-var s_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_StartTime})
-var s_StateLastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StateLastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_StateLastUpdatedDateTime})
-var s_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetId})
-var s_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &e_SubnetIds})
-var s_SubnetIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetIds_member})
-var s_SubscriptionCreatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionCreatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_SubscriptionCreatedDateTime})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var sTagLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagLimitExceededException, Members: &mTagLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eTagLimitExceededException})
-var sTagLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eTagLimitExceededException_Message})
-var sTagLimitExceededException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eTagLimitExceededException_RequestId})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &e_Tags})
-var s_Tags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_Tags_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetId, Type: smithy.ShapeTypeString, Ext: &e_TargetId})
-var sTargetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetType, Members: &mTargetType, Type: smithy.ShapeTypeEnum, Ext: &eTargetType})
-var sTargetType_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetType_ACCOUNT})
-var s_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TopicArn, Type: smithy.ShapeTypeString, Ext: &e_TopicArn})
-var s_TopicName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TopicName, Type: smithy.ShapeTypeString, Ext: &e_TopicName})
-var s_TopicNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TopicNames, Members: &m_TopicNames, Type: smithy.ShapeTypeList, Ext: &e_TopicNames})
-var s_TopicNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TopicName, Type: smithy.ShapeTypeString, Ext: &e_TopicNames_member})
-var sTopicStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTopicStatus, Members: &mTopicStatus, Type: smithy.ShapeTypeEnum, Ext: &eTopicStatus})
-var sTopicStatus_REGISTERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGISTERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTopicStatus_REGISTERED})
-var sTopicStatus_TOPIC_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOPIC_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTopicStatus_TOPIC_NOT_FOUND})
-var sTopicStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTopicStatus_FAILED})
-var sTopicStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTopicStatus_DELETED})
-var sTrust = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrust, Members: &mTrust, Type: smithy.ShapeTypeStructure, Ext: &eTrust})
-var sTrust_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eTrust_DirectoryId})
-var sTrust_TrustId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustId", ID: &i_TrustId, Type: smithy.ShapeTypeString, Ext: &eTrust_TrustId})
-var sTrust_RemoteDomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoteDomainName", ID: &i_RemoteDomainName, Type: smithy.ShapeTypeString, Ext: &eTrust_RemoteDomainName})
-var sTrust_TrustType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustType", ID: &iTrustType, Members: &mTrustType, Type: smithy.ShapeTypeEnum, Ext: &eTrust_TrustType})
-var sTrust_TrustDirection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustDirection", ID: &iTrustDirection, Members: &mTrustDirection, Type: smithy.ShapeTypeEnum, Ext: &eTrust_TrustDirection})
-var sTrust_TrustState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustState", ID: &iTrustState, Members: &mTrustState, Type: smithy.ShapeTypeEnum, Ext: &eTrust_TrustState})
-var sTrust_CreatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDateTime", ID: &i_CreatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eTrust_CreatedDateTime})
-var sTrust_LastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedDateTime", ID: &i_LastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eTrust_LastUpdatedDateTime})
-var sTrust_StateLastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateLastUpdatedDateTime", ID: &i_StateLastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eTrust_StateLastUpdatedDateTime})
-var sTrust_TrustStateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustStateReason", ID: &i_TrustStateReason, Type: smithy.ShapeTypeString, Ext: &eTrust_TrustStateReason})
-var sTrust_SelectiveAuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelectiveAuth", ID: &iSelectiveAuth, Members: &mSelectiveAuth, Type: smithy.ShapeTypeEnum, Ext: &eTrust_SelectiveAuth})
-var sTrustDirection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustDirection, Members: &mTrustDirection, Type: smithy.ShapeTypeEnum, Ext: &eTrustDirection})
-var sTrustDirection_ONE_WAY_OUTGOING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_WAY_OUTGOING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustDirection_ONE_WAY_OUTGOING})
-var sTrustDirection_ONE_WAY_INCOMING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_WAY_INCOMING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustDirection_ONE_WAY_INCOMING})
-var sTrustDirection_TWO_WAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TWO_WAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustDirection_TWO_WAY})
-var s_TrustId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustId, Type: smithy.ShapeTypeString, Ext: &e_TrustId})
-var s_TrustIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustIds, Members: &m_TrustIds, Type: smithy.ShapeTypeList, Ext: &e_TrustIds})
-var s_TrustIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TrustId, Type: smithy.ShapeTypeString, Ext: &e_TrustIds_member})
-var s_TrustPassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustPassword, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_TrustPassword})
-var s_Trusts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Trusts, Members: &m_Trusts, Type: smithy.ShapeTypeList, Ext: &e_Trusts})
-var s_Trusts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrust, Members: &mTrust, Type: smithy.ShapeTypeStructure, Ext: &e_Trusts_member})
-var sTrustState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustState, Members: &mTrustState, Type: smithy.ShapeTypeEnum, Ext: &eTrustState})
-var sTrustState_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustState_CREATING})
-var sTrustState_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustState_CREATED})
-var sTrustState_VERIFYING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERIFYING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustState_VERIFYING})
-var sTrustState_VERIFY_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERIFY_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustState_VERIFY_FAILED})
-var sTrustState_VERIFIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERIFIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustState_VERIFIED})
-var sTrustState_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustState_UPDATING})
-var sTrustState_UPDATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustState_UPDATE_FAILED})
-var sTrustState_UPDATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustState_UPDATED})
-var sTrustState_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustState_DELETING})
-var sTrustState_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustState_DELETED})
-var sTrustState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustState_FAILED})
-var s_TrustStateReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustStateReason, Type: smithy.ShapeTypeString, Ext: &e_TrustStateReason})
-var sTrustType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustType, Members: &mTrustType, Type: smithy.ShapeTypeEnum, Ext: &eTrustType})
-var sTrustType_FOREST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOREST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustType_FOREST})
-var sTrustType_EXTERNAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustType_EXTERNAL})
-var sUnshareTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnshareTarget, Members: &mUnshareTarget, Type: smithy.ShapeTypeStructure, Ext: &eUnshareTarget})
-var sUnshareTarget_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_TargetId, Type: smithy.ShapeTypeString, Ext: &eUnshareTarget_Id})
-var sUnshareTarget_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iTargetType, Members: &mTargetType, Type: smithy.ShapeTypeEnum, Ext: &eUnshareTarget_Type})
-var sUnsupportedOperationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedOperationException, Members: &mUnsupportedOperationException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedOperationException})
-var sUnsupportedOperationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eUnsupportedOperationException_Message})
-var sUnsupportedOperationException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eUnsupportedOperationException_RequestId})
-var sUnsupportedSettingsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedSettingsException, Members: &mUnsupportedSettingsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedSettingsException})
-var sUnsupportedSettingsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eUnsupportedSettingsException_Message})
-var sUnsupportedSettingsException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eUnsupportedSettingsException_RequestId})
-var s_UpdateActivities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateActivities, Members: &m_UpdateActivities, Type: smithy.ShapeTypeList, Ext: &e_UpdateActivities})
-var s_UpdateActivities_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUpdateInfoEntry, Members: &mUpdateInfoEntry, Type: smithy.ShapeTypeStructure, Ext: &e_UpdateActivities_member})
-var sUpdateInfoEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInfoEntry, Members: &mUpdateInfoEntry, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInfoEntry})
-var sUpdateInfoEntry_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eUpdateInfoEntry_Region})
-var sUpdateInfoEntry_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iUpdateStatus, Members: &mUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateInfoEntry_Status})
-var sUpdateInfoEntry_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &i_UpdateStatusReason, Type: smithy.ShapeTypeString, Ext: &eUpdateInfoEntry_StatusReason})
-var sUpdateInfoEntry_InitiatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitiatedBy", ID: &i_InitiatedBy, Type: smithy.ShapeTypeString, Ext: &eUpdateInfoEntry_InitiatedBy})
-var sUpdateInfoEntry_NewValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewValue", ID: &iUpdateValue, Members: &mUpdateValue, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInfoEntry_NewValue})
-var sUpdateInfoEntry_PreviousValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreviousValue", ID: &iUpdateValue, Members: &mUpdateValue, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInfoEntry_PreviousValue})
-var sUpdateInfoEntry_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_StartDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateInfoEntry_StartTime})
-var sUpdateInfoEntry_LastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedDateTime", ID: &i_LastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateInfoEntry_LastUpdatedDateTime})
-var s_UpdateSecurityGroupForDirectoryControllers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateSecurityGroupForDirectoryControllers, Type: smithy.ShapeTypeBoolean, Ext: &e_UpdateSecurityGroupForDirectoryControllers})
-var sUpdateStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateStatus, Members: &mUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateStatus})
-var sUpdateStatus_UPDATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_UPDATED})
-var sUpdateStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_UPDATING})
-var sUpdateStatus_UPDATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_UPDATE_FAILED})
-var s_UpdateStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateStatusReason, Type: smithy.ShapeTypeString, Ext: &e_UpdateStatusReason})
-var sUpdateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateType, Members: &mUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateType})
-var sUpdateType_OS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateType_OS})
-var sUpdateType_NETWORK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NETWORK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateType_NETWORK})
-var sUpdateType_SIZE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIZE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateType_SIZE})
-var sUpdateValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateValue, Members: &mUpdateValue, Type: smithy.ShapeTypeStructure, Ext: &eUpdateValue})
-var sUpdateValue_OSUpdateSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OSUpdateSettings", ID: &iOSUpdateSettings, Members: &mOSUpdateSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateValue_OSUpdateSettings})
-var sUserDoesNotExistException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserDoesNotExistException, Members: &mUserDoesNotExistException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUserDoesNotExistException})
-var sUserDoesNotExistException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eUserDoesNotExistException_Message})
-var sUserDoesNotExistException_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eUserDoesNotExistException_RequestId})
-var s_UserName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &e_UserName})
-var s_UserPassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserPassword, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_UserPassword})
-var s_UseSameUsername = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UseSameUsername, Type: smithy.ShapeTypeBoolean, Ext: &e_UseSameUsername})
-var s_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &e_VpcId})
-var sAcceptSharedDirectoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptSharedDirectoryRequest, Members: &mAcceptSharedDirectoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eAcceptSharedDirectoryRequest})
-var sAcceptSharedDirectoryRequest_SharedDirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedDirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eAcceptSharedDirectoryRequest_SharedDirectoryId})
-var sAcceptSharedDirectoryResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptSharedDirectoryResult, Members: &mAcceptSharedDirectoryResult, Type: smithy.ShapeTypeStructure, Ext: &eAcceptSharedDirectoryResult})
-var sAcceptSharedDirectoryResult_SharedDirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedDirectory", ID: &iSharedDirectory, Members: &mSharedDirectory, Type: smithy.ShapeTypeStructure, Ext: &eAcceptSharedDirectoryResult_SharedDirectory})
-var sAddIpRoutesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddIpRoutesRequest, Members: &mAddIpRoutesRequest, Type: smithy.ShapeTypeStructure, Ext: &eAddIpRoutesRequest})
-var sAddIpRoutesRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eAddIpRoutesRequest_DirectoryId})
-var sAddIpRoutesRequest_IpRoutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpRoutes", ID: &i_IpRoutes, Members: &m_IpRoutes, Type: smithy.ShapeTypeList, Ext: &eAddIpRoutesRequest_IpRoutes})
-var sAddIpRoutesRequest_UpdateSecurityGroupForDirectoryControllers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateSecurityGroupForDirectoryControllers", ID: &i_UpdateSecurityGroupForDirectoryControllers, Type: smithy.ShapeTypeBoolean, Ext: &eAddIpRoutesRequest_UpdateSecurityGroupForDirectoryControllers})
-var sAddIpRoutesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddIpRoutesResult, Type: smithy.ShapeTypeStructure, Ext: &eAddIpRoutesResult})
-var sAddRegionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddRegionRequest, Members: &mAddRegionRequest, Type: smithy.ShapeTypeStructure, Ext: &eAddRegionRequest})
-var sAddRegionRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eAddRegionRequest_DirectoryId})
-var sAddRegionRequest_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eAddRegionRequest_RegionName})
-var sAddRegionRequest_VPCSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPCSettings", ID: &iDirectoryVpcSettings, Members: &mDirectoryVpcSettings, Type: smithy.ShapeTypeStructure, Ext: &eAddRegionRequest_VPCSettings})
-var sAddRegionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddRegionResult, Type: smithy.ShapeTypeStructure, Ext: &eAddRegionResult})
-var sAddTagsToResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsToResourceRequest, Members: &mAddTagsToResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eAddTagsToResourceRequest})
-var sAddTagsToResourceRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eAddTagsToResourceRequest_ResourceId})
-var sAddTagsToResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eAddTagsToResourceRequest_Tags})
-var sAddTagsToResourceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsToResourceResult, Type: smithy.ShapeTypeStructure, Ext: &eAddTagsToResourceResult})
-var sCancelSchemaExtensionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelSchemaExtensionRequest, Members: &mCancelSchemaExtensionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelSchemaExtensionRequest})
-var sCancelSchemaExtensionRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eCancelSchemaExtensionRequest_DirectoryId})
-var sCancelSchemaExtensionRequest_SchemaExtensionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaExtensionId", ID: &i_SchemaExtensionId, Type: smithy.ShapeTypeString, Ext: &eCancelSchemaExtensionRequest_SchemaExtensionId})
-var sCancelSchemaExtensionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelSchemaExtensionResult, Type: smithy.ShapeTypeStructure, Ext: &eCancelSchemaExtensionResult})
-var sConnectDirectoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectDirectoryRequest, Members: &mConnectDirectoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eConnectDirectoryRequest})
-var sConnectDirectoryRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DirectoryName, Type: smithy.ShapeTypeString, Ext: &eConnectDirectoryRequest_Name})
-var sConnectDirectoryRequest_ShortName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShortName", ID: &i_DirectoryShortName, Type: smithy.ShapeTypeString, Ext: &eConnectDirectoryRequest_ShortName})
-var sConnectDirectoryRequest_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_ConnectPassword, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eConnectDirectoryRequest_Password})
-var sConnectDirectoryRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eConnectDirectoryRequest_Description})
-var sConnectDirectoryRequest_Size = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Size", ID: &iDirectorySize, Members: &mDirectorySize, Type: smithy.ShapeTypeEnum, Ext: &eConnectDirectoryRequest_Size})
-var sConnectDirectoryRequest_ConnectSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectSettings", ID: &iDirectoryConnectSettings, Members: &mDirectoryConnectSettings, Type: smithy.ShapeTypeStructure, Ext: &eConnectDirectoryRequest_ConnectSettings})
-var sConnectDirectoryRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eConnectDirectoryRequest_Tags})
-var sConnectDirectoryRequest_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eConnectDirectoryRequest_NetworkType})
-var sConnectDirectoryResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectDirectoryResult, Members: &mConnectDirectoryResult, Type: smithy.ShapeTypeStructure, Ext: &eConnectDirectoryResult})
-var sConnectDirectoryResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eConnectDirectoryResult_DirectoryId})
-var sCreateAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAliasRequest, Members: &mCreateAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAliasRequest})
-var sCreateAliasRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eCreateAliasRequest_DirectoryId})
-var sCreateAliasRequest_Alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Alias", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eCreateAliasRequest_Alias})
-var sCreateAliasResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAliasResult, Members: &mCreateAliasResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateAliasResult})
-var sCreateAliasResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eCreateAliasResult_DirectoryId})
-var sCreateAliasResult_Alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Alias", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eCreateAliasResult_Alias})
-var sCreateComputerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateComputerRequest, Members: &mCreateComputerRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateComputerRequest})
-var sCreateComputerRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eCreateComputerRequest_DirectoryId})
-var sCreateComputerRequest_ComputerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputerName", ID: &i_ComputerName, Type: smithy.ShapeTypeString, Ext: &eCreateComputerRequest_ComputerName})
-var sCreateComputerRequest_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_ComputerPassword, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eCreateComputerRequest_Password})
-var sCreateComputerRequest_OrganizationalUnitDistinguishedName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnitDistinguishedName", ID: &i_OrganizationalUnitDN, Type: smithy.ShapeTypeString, Ext: &eCreateComputerRequest_OrganizationalUnitDistinguishedName})
-var sCreateComputerRequest_ComputerAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputerAttributes", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeList, Ext: &eCreateComputerRequest_ComputerAttributes})
-var sCreateComputerResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateComputerResult, Members: &mCreateComputerResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateComputerResult})
-var sCreateComputerResult_Computer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Computer", ID: &iComputer, Members: &mComputer, Type: smithy.ShapeTypeStructure, Ext: &eCreateComputerResult_Computer})
-var sCreateConditionalForwarderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConditionalForwarderRequest, Members: &mCreateConditionalForwarderRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateConditionalForwarderRequest})
-var sCreateConditionalForwarderRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eCreateConditionalForwarderRequest_DirectoryId})
-var sCreateConditionalForwarderRequest_RemoteDomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoteDomainName", ID: &i_RemoteDomainName, Type: smithy.ShapeTypeString, Ext: &eCreateConditionalForwarderRequest_RemoteDomainName})
-var sCreateConditionalForwarderRequest_DnsIpAddrs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIpAddrs", ID: &i_DnsIpAddrs, Members: &m_DnsIpAddrs, Type: smithy.ShapeTypeList, Ext: &eCreateConditionalForwarderRequest_DnsIpAddrs})
-var sCreateConditionalForwarderRequest_DnsIpv6Addrs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIpv6Addrs", ID: &i_DnsIpv6Addrs, Members: &m_DnsIpv6Addrs, Type: smithy.ShapeTypeList, Ext: &eCreateConditionalForwarderRequest_DnsIpv6Addrs})
-var sCreateConditionalForwarderResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConditionalForwarderResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateConditionalForwarderResult})
-var sCreateDirectoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDirectoryRequest, Members: &mCreateDirectoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDirectoryRequest})
-var sCreateDirectoryRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DirectoryName, Type: smithy.ShapeTypeString, Ext: &eCreateDirectoryRequest_Name})
-var sCreateDirectoryRequest_ShortName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShortName", ID: &i_DirectoryShortName, Type: smithy.ShapeTypeString, Ext: &eCreateDirectoryRequest_ShortName})
-var sCreateDirectoryRequest_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_Password, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eCreateDirectoryRequest_Password})
-var sCreateDirectoryRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateDirectoryRequest_Description})
-var sCreateDirectoryRequest_Size = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Size", ID: &iDirectorySize, Members: &mDirectorySize, Type: smithy.ShapeTypeEnum, Ext: &eCreateDirectoryRequest_Size})
-var sCreateDirectoryRequest_VpcSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcSettings", ID: &iDirectoryVpcSettings, Members: &mDirectoryVpcSettings, Type: smithy.ShapeTypeStructure, Ext: &eCreateDirectoryRequest_VpcSettings})
-var sCreateDirectoryRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateDirectoryRequest_Tags})
-var sCreateDirectoryRequest_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDirectoryRequest_NetworkType})
-var sCreateDirectoryResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDirectoryResult, Members: &mCreateDirectoryResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateDirectoryResult})
-var sCreateDirectoryResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eCreateDirectoryResult_DirectoryId})
-var sCreateHybridADRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHybridADRequest, Members: &mCreateHybridADRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateHybridADRequest})
-var sCreateHybridADRequest_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eCreateHybridADRequest_SecretArn})
-var sCreateHybridADRequest_AssessmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssessmentId", ID: &i_AssessmentId, Type: smithy.ShapeTypeString, Ext: &eCreateHybridADRequest_AssessmentId})
-var sCreateHybridADRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateHybridADRequest_Tags})
-var sCreateHybridADResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHybridADResult, Members: &mCreateHybridADResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateHybridADResult})
-var sCreateHybridADResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eCreateHybridADResult_DirectoryId})
-var sCreateLogSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLogSubscriptionRequest, Members: &mCreateLogSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLogSubscriptionRequest})
-var sCreateLogSubscriptionRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eCreateLogSubscriptionRequest_DirectoryId})
-var sCreateLogSubscriptionRequest_LogGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogGroupName", ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateLogSubscriptionRequest_LogGroupName})
-var sCreateLogSubscriptionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLogSubscriptionResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateLogSubscriptionResult})
-var sCreateMicrosoftADRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMicrosoftADRequest, Members: &mCreateMicrosoftADRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateMicrosoftADRequest})
-var sCreateMicrosoftADRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DirectoryName, Type: smithy.ShapeTypeString, Ext: &eCreateMicrosoftADRequest_Name})
-var sCreateMicrosoftADRequest_ShortName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShortName", ID: &i_DirectoryShortName, Type: smithy.ShapeTypeString, Ext: &eCreateMicrosoftADRequest_ShortName})
-var sCreateMicrosoftADRequest_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_Password, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eCreateMicrosoftADRequest_Password})
-var sCreateMicrosoftADRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateMicrosoftADRequest_Description})
-var sCreateMicrosoftADRequest_VpcSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcSettings", ID: &iDirectoryVpcSettings, Members: &mDirectoryVpcSettings, Type: smithy.ShapeTypeStructure, Ext: &eCreateMicrosoftADRequest_VpcSettings})
-var sCreateMicrosoftADRequest_Edition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Edition", ID: &iDirectoryEdition, Members: &mDirectoryEdition, Type: smithy.ShapeTypeEnum, Ext: &eCreateMicrosoftADRequest_Edition})
-var sCreateMicrosoftADRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateMicrosoftADRequest_Tags})
-var sCreateMicrosoftADRequest_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eCreateMicrosoftADRequest_NetworkType})
-var sCreateMicrosoftADResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMicrosoftADResult, Members: &mCreateMicrosoftADResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateMicrosoftADResult})
-var sCreateMicrosoftADResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eCreateMicrosoftADResult_DirectoryId})
-var sCreateSnapshotRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSnapshotRequest, Members: &mCreateSnapshotRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSnapshotRequest})
-var sCreateSnapshotRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eCreateSnapshotRequest_DirectoryId})
-var sCreateSnapshotRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SnapshotName, Type: smithy.ShapeTypeString, Ext: &eCreateSnapshotRequest_Name})
-var sCreateSnapshotResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSnapshotResult, Members: &mCreateSnapshotResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateSnapshotResult})
-var sCreateSnapshotResult_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotId", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &eCreateSnapshotResult_SnapshotId})
-var sCreateTrustRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrustRequest, Members: &mCreateTrustRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateTrustRequest})
-var sCreateTrustRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eCreateTrustRequest_DirectoryId})
-var sCreateTrustRequest_RemoteDomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoteDomainName", ID: &i_RemoteDomainName, Type: smithy.ShapeTypeString, Ext: &eCreateTrustRequest_RemoteDomainName})
-var sCreateTrustRequest_TrustPassword = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustPassword", ID: &i_TrustPassword, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eCreateTrustRequest_TrustPassword})
-var sCreateTrustRequest_TrustDirection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustDirection", ID: &iTrustDirection, Members: &mTrustDirection, Type: smithy.ShapeTypeEnum, Ext: &eCreateTrustRequest_TrustDirection})
-var sCreateTrustRequest_TrustType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustType", ID: &iTrustType, Members: &mTrustType, Type: smithy.ShapeTypeEnum, Ext: &eCreateTrustRequest_TrustType})
-var sCreateTrustRequest_ConditionalForwarderIpAddrs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConditionalForwarderIpAddrs", ID: &i_DnsIpAddrs, Members: &m_DnsIpAddrs, Type: smithy.ShapeTypeList, Ext: &eCreateTrustRequest_ConditionalForwarderIpAddrs})
-var sCreateTrustRequest_ConditionalForwarderIpv6Addrs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConditionalForwarderIpv6Addrs", ID: &i_DnsIpv6Addrs, Members: &m_DnsIpv6Addrs, Type: smithy.ShapeTypeList, Ext: &eCreateTrustRequest_ConditionalForwarderIpv6Addrs})
-var sCreateTrustRequest_SelectiveAuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelectiveAuth", ID: &iSelectiveAuth, Members: &mSelectiveAuth, Type: smithy.ShapeTypeEnum, Ext: &eCreateTrustRequest_SelectiveAuth})
-var sCreateTrustResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrustResult, Members: &mCreateTrustResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateTrustResult})
-var sCreateTrustResult_TrustId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustId", ID: &i_TrustId, Type: smithy.ShapeTypeString, Ext: &eCreateTrustResult_TrustId})
-var sDeleteADAssessmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteADAssessmentRequest, Members: &mDeleteADAssessmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteADAssessmentRequest})
-var sDeleteADAssessmentRequest_AssessmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssessmentId", ID: &i_AssessmentId, Type: smithy.ShapeTypeString, Ext: &eDeleteADAssessmentRequest_AssessmentId})
-var sDeleteADAssessmentResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteADAssessmentResult, Members: &mDeleteADAssessmentResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteADAssessmentResult})
-var sDeleteADAssessmentResult_AssessmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssessmentId", ID: &i_AssessmentId, Type: smithy.ShapeTypeString, Ext: &eDeleteADAssessmentResult_AssessmentId})
-var sDeleteConditionalForwarderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConditionalForwarderRequest, Members: &mDeleteConditionalForwarderRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConditionalForwarderRequest})
-var sDeleteConditionalForwarderRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDeleteConditionalForwarderRequest_DirectoryId})
-var sDeleteConditionalForwarderRequest_RemoteDomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoteDomainName", ID: &i_RemoteDomainName, Type: smithy.ShapeTypeString, Ext: &eDeleteConditionalForwarderRequest_RemoteDomainName})
-var sDeleteConditionalForwarderResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConditionalForwarderResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConditionalForwarderResult})
-var sDeleteDirectoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDirectoryRequest, Members: &mDeleteDirectoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDirectoryRequest})
-var sDeleteDirectoryRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDeleteDirectoryRequest_DirectoryId})
-var sDeleteDirectoryResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDirectoryResult, Members: &mDeleteDirectoryResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDirectoryResult})
-var sDeleteDirectoryResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDeleteDirectoryResult_DirectoryId})
-var sDeleteLogSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLogSubscriptionRequest, Members: &mDeleteLogSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLogSubscriptionRequest})
-var sDeleteLogSubscriptionRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDeleteLogSubscriptionRequest_DirectoryId})
-var sDeleteLogSubscriptionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLogSubscriptionResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLogSubscriptionResult})
-var sDeleteSnapshotRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSnapshotRequest, Members: &mDeleteSnapshotRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSnapshotRequest})
-var sDeleteSnapshotRequest_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotId", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &eDeleteSnapshotRequest_SnapshotId})
-var sDeleteSnapshotResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSnapshotResult, Members: &mDeleteSnapshotResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSnapshotResult})
-var sDeleteSnapshotResult_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotId", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &eDeleteSnapshotResult_SnapshotId})
-var sDeleteTrustRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTrustRequest, Members: &mDeleteTrustRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTrustRequest})
-var sDeleteTrustRequest_TrustId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustId", ID: &i_TrustId, Type: smithy.ShapeTypeString, Ext: &eDeleteTrustRequest_TrustId})
-var sDeleteTrustRequest_DeleteAssociatedConditionalForwarder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteAssociatedConditionalForwarder", ID: &i_DeleteAssociatedConditionalForwarder, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteTrustRequest_DeleteAssociatedConditionalForwarder})
-var sDeleteTrustResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTrustResult, Members: &mDeleteTrustResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTrustResult})
-var sDeleteTrustResult_TrustId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustId", ID: &i_TrustId, Type: smithy.ShapeTypeString, Ext: &eDeleteTrustResult_TrustId})
-var sDeregisterCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterCertificateRequest, Members: &mDeregisterCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterCertificateRequest})
-var sDeregisterCertificateRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDeregisterCertificateRequest_DirectoryId})
-var sDeregisterCertificateRequest_CertificateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateId", ID: &i_CertificateId, Type: smithy.ShapeTypeString, Ext: &eDeregisterCertificateRequest_CertificateId})
-var sDeregisterCertificateResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterCertificateResult, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterCertificateResult})
-var sDeregisterEventTopicRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterEventTopicRequest, Members: &mDeregisterEventTopicRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterEventTopicRequest})
-var sDeregisterEventTopicRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDeregisterEventTopicRequest_DirectoryId})
-var sDeregisterEventTopicRequest_TopicName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicName", ID: &i_TopicName, Type: smithy.ShapeTypeString, Ext: &eDeregisterEventTopicRequest_TopicName})
-var sDeregisterEventTopicResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterEventTopicResult, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterEventTopicResult})
-var sDescribeADAssessmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeADAssessmentRequest, Members: &mDescribeADAssessmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeADAssessmentRequest})
-var sDescribeADAssessmentRequest_AssessmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssessmentId", ID: &i_AssessmentId, Type: smithy.ShapeTypeString, Ext: &eDescribeADAssessmentRequest_AssessmentId})
-var sDescribeADAssessmentResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeADAssessmentResult, Members: &mDescribeADAssessmentResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeADAssessmentResult})
-var sDescribeADAssessmentResult_Assessment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Assessment", ID: &iAssessment, Members: &mAssessment, Type: smithy.ShapeTypeStructure, Ext: &eDescribeADAssessmentResult_Assessment})
-var sDescribeADAssessmentResult_AssessmentReports = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssessmentReports", ID: &i_AssessmentReports, Members: &m_AssessmentReports, Type: smithy.ShapeTypeList, Ext: &eDescribeADAssessmentResult_AssessmentReports})
-var sDescribeCAEnrollmentPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCAEnrollmentPolicyRequest, Members: &mDescribeCAEnrollmentPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCAEnrollmentPolicyRequest})
-var sDescribeCAEnrollmentPolicyRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeCAEnrollmentPolicyRequest_DirectoryId})
-var sDescribeCAEnrollmentPolicyResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCAEnrollmentPolicyResult, Members: &mDescribeCAEnrollmentPolicyResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCAEnrollmentPolicyResult})
-var sDescribeCAEnrollmentPolicyResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeCAEnrollmentPolicyResult_DirectoryId})
-var sDescribeCAEnrollmentPolicyResult_PcaConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PcaConnectorArn", ID: &i_PcaConnectorArn, Type: smithy.ShapeTypeString, Ext: &eDescribeCAEnrollmentPolicyResult_PcaConnectorArn})
-var sDescribeCAEnrollmentPolicyResult_CaEnrollmentPolicyStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CaEnrollmentPolicyStatus", ID: &iCaEnrollmentPolicyStatus, Members: &mCaEnrollmentPolicyStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeCAEnrollmentPolicyResult_CaEnrollmentPolicyStatus})
-var sDescribeCAEnrollmentPolicyResult_LastUpdatedDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedDateTime", ID: &i_LastUpdatedDateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeCAEnrollmentPolicyResult_LastUpdatedDateTime})
-var sDescribeCAEnrollmentPolicyResult_CaEnrollmentPolicyStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CaEnrollmentPolicyStatusReason", ID: &i_CaEnrollmentPolicyStatusReason, Type: smithy.ShapeTypeString, Ext: &eDescribeCAEnrollmentPolicyResult_CaEnrollmentPolicyStatusReason})
-var sDescribeCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCertificateRequest, Members: &mDescribeCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCertificateRequest})
-var sDescribeCertificateRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeCertificateRequest_DirectoryId})
-var sDescribeCertificateRequest_CertificateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateId", ID: &i_CertificateId, Type: smithy.ShapeTypeString, Ext: &eDescribeCertificateRequest_CertificateId})
-var sDescribeCertificateResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCertificateResult, Members: &mDescribeCertificateResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCertificateResult})
-var sDescribeCertificateResult_Certificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Certificate", ID: &iCertificate, Members: &mCertificate, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCertificateResult_Certificate})
-var sDescribeClientAuthenticationSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeClientAuthenticationSettingsRequest, Members: &mDescribeClientAuthenticationSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeClientAuthenticationSettingsRequest})
-var sDescribeClientAuthenticationSettingsRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeClientAuthenticationSettingsRequest_DirectoryId})
-var sDescribeClientAuthenticationSettingsRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iClientAuthenticationType, Members: &mClientAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeClientAuthenticationSettingsRequest_Type})
-var sDescribeClientAuthenticationSettingsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeClientAuthenticationSettingsRequest_NextToken})
-var sDescribeClientAuthenticationSettingsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PageLimit, Type: smithy.ShapeTypeInteger, Ext: &eDescribeClientAuthenticationSettingsRequest_Limit})
-var sDescribeClientAuthenticationSettingsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeClientAuthenticationSettingsResult, Members: &mDescribeClientAuthenticationSettingsResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeClientAuthenticationSettingsResult})
-var sDescribeClientAuthenticationSettingsResult_ClientAuthenticationSettingsInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientAuthenticationSettingsInfo", ID: &i_ClientAuthenticationSettingsInfo, Members: &m_ClientAuthenticationSettingsInfo, Type: smithy.ShapeTypeList, Ext: &eDescribeClientAuthenticationSettingsResult_ClientAuthenticationSettingsInfo})
-var sDescribeClientAuthenticationSettingsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeClientAuthenticationSettingsResult_NextToken})
-var sDescribeConditionalForwardersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeConditionalForwardersRequest, Members: &mDescribeConditionalForwardersRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeConditionalForwardersRequest})
-var sDescribeConditionalForwardersRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeConditionalForwardersRequest_DirectoryId})
-var sDescribeConditionalForwardersRequest_RemoteDomainNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoteDomainNames", ID: &i_RemoteDomainNames, Members: &m_RemoteDomainNames, Type: smithy.ShapeTypeList, Ext: &eDescribeConditionalForwardersRequest_RemoteDomainNames})
-var sDescribeConditionalForwardersResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeConditionalForwardersResult, Members: &mDescribeConditionalForwardersResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeConditionalForwardersResult})
-var sDescribeConditionalForwardersResult_ConditionalForwarders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConditionalForwarders", ID: &i_ConditionalForwarders, Members: &m_ConditionalForwarders, Type: smithy.ShapeTypeList, Ext: &eDescribeConditionalForwardersResult_ConditionalForwarders})
-var sDescribeDirectoriesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDirectoriesRequest, Members: &mDescribeDirectoriesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDirectoriesRequest})
-var sDescribeDirectoriesRequest_DirectoryIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryIds", ID: &i_DirectoryIds, Members: &m_DirectoryIds, Type: smithy.ShapeTypeList, Ext: &eDescribeDirectoriesRequest_DirectoryIds})
-var sDescribeDirectoriesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeDirectoriesRequest_NextToken})
-var sDescribeDirectoriesRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eDescribeDirectoriesRequest_Limit})
-var sDescribeDirectoriesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDirectoriesResult, Members: &mDescribeDirectoriesResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDirectoriesResult})
-var sDescribeDirectoriesResult_DirectoryDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryDescriptions", ID: &i_DirectoryDescriptions, Members: &m_DirectoryDescriptions, Type: smithy.ShapeTypeList, Ext: &eDescribeDirectoriesResult_DirectoryDescriptions})
-var sDescribeDirectoriesResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeDirectoriesResult_NextToken})
-var sDescribeDirectoryDataAccessRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDirectoryDataAccessRequest, Members: &mDescribeDirectoryDataAccessRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDirectoryDataAccessRequest})
-var sDescribeDirectoryDataAccessRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeDirectoryDataAccessRequest_DirectoryId})
-var sDescribeDirectoryDataAccessResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDirectoryDataAccessResult, Members: &mDescribeDirectoryDataAccessResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDirectoryDataAccessResult})
-var sDescribeDirectoryDataAccessResult_DataAccessStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessStatus", ID: &iDataAccessStatus, Members: &mDataAccessStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeDirectoryDataAccessResult_DataAccessStatus})
-var sDescribeDomainControllersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDomainControllersRequest, Members: &mDescribeDomainControllersRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDomainControllersRequest})
-var sDescribeDomainControllersRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeDomainControllersRequest_DirectoryId})
-var sDescribeDomainControllersRequest_DomainControllerIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainControllerIds", ID: &i_DomainControllerIds, Members: &m_DomainControllerIds, Type: smithy.ShapeTypeList, Ext: &eDescribeDomainControllersRequest_DomainControllerIds})
-var sDescribeDomainControllersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeDomainControllersRequest_NextToken})
-var sDescribeDomainControllersRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eDescribeDomainControllersRequest_Limit})
-var sDescribeDomainControllersResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDomainControllersResult, Members: &mDescribeDomainControllersResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDomainControllersResult})
-var sDescribeDomainControllersResult_DomainControllers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainControllers", ID: &i_DomainControllers, Members: &m_DomainControllers, Type: smithy.ShapeTypeList, Ext: &eDescribeDomainControllersResult_DomainControllers})
-var sDescribeDomainControllersResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeDomainControllersResult_NextToken})
-var sDescribeEventTopicsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventTopicsRequest, Members: &mDescribeEventTopicsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventTopicsRequest})
-var sDescribeEventTopicsRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeEventTopicsRequest_DirectoryId})
-var sDescribeEventTopicsRequest_TopicNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicNames", ID: &i_TopicNames, Members: &m_TopicNames, Type: smithy.ShapeTypeList, Ext: &eDescribeEventTopicsRequest_TopicNames})
-var sDescribeEventTopicsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventTopicsResult, Members: &mDescribeEventTopicsResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventTopicsResult})
-var sDescribeEventTopicsResult_EventTopics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventTopics", ID: &i_EventTopics, Members: &m_EventTopics, Type: smithy.ShapeTypeList, Ext: &eDescribeEventTopicsResult_EventTopics})
-var sDescribeHybridADUpdateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeHybridADUpdateRequest, Members: &mDescribeHybridADUpdateRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeHybridADUpdateRequest})
-var sDescribeHybridADUpdateRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeHybridADUpdateRequest_DirectoryId})
-var sDescribeHybridADUpdateRequest_UpdateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateType", ID: &iHybridUpdateType, Members: &mHybridUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeHybridADUpdateRequest_UpdateType})
-var sDescribeHybridADUpdateRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeHybridADUpdateRequest_NextToken})
-var sDescribeHybridADUpdateResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeHybridADUpdateResult, Members: &mDescribeHybridADUpdateResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeHybridADUpdateResult})
-var sDescribeHybridADUpdateResult_UpdateActivities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateActivities", ID: &iHybridUpdateActivities, Members: &mHybridUpdateActivities, Type: smithy.ShapeTypeStructure, Ext: &eDescribeHybridADUpdateResult_UpdateActivities})
-var sDescribeHybridADUpdateResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeHybridADUpdateResult_NextToken})
-var sDescribeLDAPSSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLDAPSSettingsRequest, Members: &mDescribeLDAPSSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLDAPSSettingsRequest})
-var sDescribeLDAPSSettingsRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeLDAPSSettingsRequest_DirectoryId})
-var sDescribeLDAPSSettingsRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iLDAPSType, Members: &mLDAPSType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeLDAPSSettingsRequest_Type})
-var sDescribeLDAPSSettingsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeLDAPSSettingsRequest_NextToken})
-var sDescribeLDAPSSettingsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PageLimit, Type: smithy.ShapeTypeInteger, Ext: &eDescribeLDAPSSettingsRequest_Limit})
-var sDescribeLDAPSSettingsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLDAPSSettingsResult, Members: &mDescribeLDAPSSettingsResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLDAPSSettingsResult})
-var sDescribeLDAPSSettingsResult_LDAPSSettingsInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LDAPSSettingsInfo", ID: &i_LDAPSSettingsInfo, Members: &m_LDAPSSettingsInfo, Type: smithy.ShapeTypeList, Ext: &eDescribeLDAPSSettingsResult_LDAPSSettingsInfo})
-var sDescribeLDAPSSettingsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeLDAPSSettingsResult_NextToken})
-var sDescribeRegionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRegionsRequest, Members: &mDescribeRegionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRegionsRequest})
-var sDescribeRegionsRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeRegionsRequest_DirectoryId})
-var sDescribeRegionsRequest_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eDescribeRegionsRequest_RegionName})
-var sDescribeRegionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeRegionsRequest_NextToken})
-var sDescribeRegionsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRegionsResult, Members: &mDescribeRegionsResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRegionsResult})
-var sDescribeRegionsResult_RegionsDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionsDescription", ID: &i_RegionsDescription, Members: &m_RegionsDescription, Type: smithy.ShapeTypeList, Ext: &eDescribeRegionsResult_RegionsDescription})
-var sDescribeRegionsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeRegionsResult_NextToken})
-var sDescribeSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSettingsRequest, Members: &mDescribeSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSettingsRequest})
-var sDescribeSettingsRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeSettingsRequest_DirectoryId})
-var sDescribeSettingsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDirectoryConfigurationStatus, Members: &mDirectoryConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeSettingsRequest_Status})
-var sDescribeSettingsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSettingsRequest_NextToken})
-var sDescribeSettingsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSettingsResult, Members: &mDescribeSettingsResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSettingsResult})
-var sDescribeSettingsResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeSettingsResult_DirectoryId})
-var sDescribeSettingsResult_SettingEntries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SettingEntries", ID: &i_SettingEntries, Members: &m_SettingEntries, Type: smithy.ShapeTypeList, Ext: &eDescribeSettingsResult_SettingEntries})
-var sDescribeSettingsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSettingsResult_NextToken})
-var sDescribeSharedDirectoriesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSharedDirectoriesRequest, Members: &mDescribeSharedDirectoriesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSharedDirectoriesRequest})
-var sDescribeSharedDirectoriesRequest_OwnerDirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerDirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeSharedDirectoriesRequest_OwnerDirectoryId})
-var sDescribeSharedDirectoriesRequest_SharedDirectoryIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedDirectoryIds", ID: &i_DirectoryIds, Members: &m_DirectoryIds, Type: smithy.ShapeTypeList, Ext: &eDescribeSharedDirectoriesRequest_SharedDirectoryIds})
-var sDescribeSharedDirectoriesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSharedDirectoriesRequest_NextToken})
-var sDescribeSharedDirectoriesRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eDescribeSharedDirectoriesRequest_Limit})
-var sDescribeSharedDirectoriesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSharedDirectoriesResult, Members: &mDescribeSharedDirectoriesResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSharedDirectoriesResult})
-var sDescribeSharedDirectoriesResult_SharedDirectories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedDirectories", ID: &i_SharedDirectories, Members: &m_SharedDirectories, Type: smithy.ShapeTypeList, Ext: &eDescribeSharedDirectoriesResult_SharedDirectories})
-var sDescribeSharedDirectoriesResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSharedDirectoriesResult_NextToken})
-var sDescribeSnapshotsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSnapshotsRequest, Members: &mDescribeSnapshotsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSnapshotsRequest})
-var sDescribeSnapshotsRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeSnapshotsRequest_DirectoryId})
-var sDescribeSnapshotsRequest_SnapshotIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotIds", ID: &i_SnapshotIds, Members: &m_SnapshotIds, Type: smithy.ShapeTypeList, Ext: &eDescribeSnapshotsRequest_SnapshotIds})
-var sDescribeSnapshotsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSnapshotsRequest_NextToken})
-var sDescribeSnapshotsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eDescribeSnapshotsRequest_Limit})
-var sDescribeSnapshotsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSnapshotsResult, Members: &mDescribeSnapshotsResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSnapshotsResult})
-var sDescribeSnapshotsResult_Snapshots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Snapshots", ID: &i_Snapshots, Members: &m_Snapshots, Type: smithy.ShapeTypeList, Ext: &eDescribeSnapshotsResult_Snapshots})
-var sDescribeSnapshotsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSnapshotsResult_NextToken})
-var sDescribeTrustsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustsRequest, Members: &mDescribeTrustsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrustsRequest})
-var sDescribeTrustsRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeTrustsRequest_DirectoryId})
-var sDescribeTrustsRequest_TrustIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustIds", ID: &i_TrustIds, Members: &m_TrustIds, Type: smithy.ShapeTypeList, Ext: &eDescribeTrustsRequest_TrustIds})
-var sDescribeTrustsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeTrustsRequest_NextToken})
-var sDescribeTrustsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eDescribeTrustsRequest_Limit})
-var sDescribeTrustsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustsResult, Members: &mDescribeTrustsResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrustsResult})
-var sDescribeTrustsResult_Trusts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Trusts", ID: &i_Trusts, Members: &m_Trusts, Type: smithy.ShapeTypeList, Ext: &eDescribeTrustsResult_Trusts})
-var sDescribeTrustsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeTrustsResult_NextToken})
-var sDescribeUpdateDirectoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeUpdateDirectoryRequest, Members: &mDescribeUpdateDirectoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeUpdateDirectoryRequest})
-var sDescribeUpdateDirectoryRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDescribeUpdateDirectoryRequest_DirectoryId})
-var sDescribeUpdateDirectoryRequest_UpdateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateType", ID: &iUpdateType, Members: &mUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeUpdateDirectoryRequest_UpdateType})
-var sDescribeUpdateDirectoryRequest_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eDescribeUpdateDirectoryRequest_RegionName})
-var sDescribeUpdateDirectoryRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeUpdateDirectoryRequest_NextToken})
-var sDescribeUpdateDirectoryResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeUpdateDirectoryResult, Members: &mDescribeUpdateDirectoryResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeUpdateDirectoryResult})
-var sDescribeUpdateDirectoryResult_UpdateActivities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateActivities", ID: &i_UpdateActivities, Members: &m_UpdateActivities, Type: smithy.ShapeTypeList, Ext: &eDescribeUpdateDirectoryResult_UpdateActivities})
-var sDescribeUpdateDirectoryResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeUpdateDirectoryResult_NextToken})
-var sDisableCAEnrollmentPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableCAEnrollmentPolicyRequest, Members: &mDisableCAEnrollmentPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableCAEnrollmentPolicyRequest})
-var sDisableCAEnrollmentPolicyRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDisableCAEnrollmentPolicyRequest_DirectoryId})
-var sDisableCAEnrollmentPolicyResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableCAEnrollmentPolicyResult, Type: smithy.ShapeTypeStructure, Ext: &eDisableCAEnrollmentPolicyResult})
-var sDisableClientAuthenticationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableClientAuthenticationRequest, Members: &mDisableClientAuthenticationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableClientAuthenticationRequest})
-var sDisableClientAuthenticationRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDisableClientAuthenticationRequest_DirectoryId})
-var sDisableClientAuthenticationRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iClientAuthenticationType, Members: &mClientAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eDisableClientAuthenticationRequest_Type})
-var sDisableClientAuthenticationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableClientAuthenticationResult, Type: smithy.ShapeTypeStructure, Ext: &eDisableClientAuthenticationResult})
-var sDisableDirectoryDataAccessRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableDirectoryDataAccessRequest, Members: &mDisableDirectoryDataAccessRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableDirectoryDataAccessRequest})
-var sDisableDirectoryDataAccessRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDisableDirectoryDataAccessRequest_DirectoryId})
-var sDisableDirectoryDataAccessResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableDirectoryDataAccessResult, Type: smithy.ShapeTypeStructure, Ext: &eDisableDirectoryDataAccessResult})
-var sDisableLDAPSRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableLDAPSRequest, Members: &mDisableLDAPSRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableLDAPSRequest})
-var sDisableLDAPSRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDisableLDAPSRequest_DirectoryId})
-var sDisableLDAPSRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iLDAPSType, Members: &mLDAPSType, Type: smithy.ShapeTypeEnum, Ext: &eDisableLDAPSRequest_Type})
-var sDisableLDAPSResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableLDAPSResult, Type: smithy.ShapeTypeStructure, Ext: &eDisableLDAPSResult})
-var sDisableRadiusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableRadiusRequest, Members: &mDisableRadiusRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableRadiusRequest})
-var sDisableRadiusRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDisableRadiusRequest_DirectoryId})
-var sDisableRadiusResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableRadiusResult, Type: smithy.ShapeTypeStructure, Ext: &eDisableRadiusResult})
-var sDisableSsoRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableSsoRequest, Members: &mDisableSsoRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableSsoRequest})
-var sDisableSsoRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eDisableSsoRequest_DirectoryId})
-var sDisableSsoRequest_UserName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserName", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eDisableSsoRequest_UserName})
-var sDisableSsoRequest_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_ConnectPassword, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eDisableSsoRequest_Password})
-var sDisableSsoResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableSsoResult, Type: smithy.ShapeTypeStructure, Ext: &eDisableSsoResult})
-var sEnableCAEnrollmentPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableCAEnrollmentPolicyRequest, Members: &mEnableCAEnrollmentPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableCAEnrollmentPolicyRequest})
-var sEnableCAEnrollmentPolicyRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eEnableCAEnrollmentPolicyRequest_DirectoryId})
-var sEnableCAEnrollmentPolicyRequest_PcaConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PcaConnectorArn", ID: &i_PcaConnectorArn, Type: smithy.ShapeTypeString, Ext: &eEnableCAEnrollmentPolicyRequest_PcaConnectorArn})
-var sEnableCAEnrollmentPolicyResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableCAEnrollmentPolicyResult, Type: smithy.ShapeTypeStructure, Ext: &eEnableCAEnrollmentPolicyResult})
-var sEnableClientAuthenticationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableClientAuthenticationRequest, Members: &mEnableClientAuthenticationRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableClientAuthenticationRequest})
-var sEnableClientAuthenticationRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eEnableClientAuthenticationRequest_DirectoryId})
-var sEnableClientAuthenticationRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iClientAuthenticationType, Members: &mClientAuthenticationType, Type: smithy.ShapeTypeEnum, Ext: &eEnableClientAuthenticationRequest_Type})
-var sEnableClientAuthenticationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableClientAuthenticationResult, Type: smithy.ShapeTypeStructure, Ext: &eEnableClientAuthenticationResult})
-var sEnableDirectoryDataAccessRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableDirectoryDataAccessRequest, Members: &mEnableDirectoryDataAccessRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableDirectoryDataAccessRequest})
-var sEnableDirectoryDataAccessRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eEnableDirectoryDataAccessRequest_DirectoryId})
-var sEnableDirectoryDataAccessResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableDirectoryDataAccessResult, Type: smithy.ShapeTypeStructure, Ext: &eEnableDirectoryDataAccessResult})
-var sEnableLDAPSRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableLDAPSRequest, Members: &mEnableLDAPSRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableLDAPSRequest})
-var sEnableLDAPSRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eEnableLDAPSRequest_DirectoryId})
-var sEnableLDAPSRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iLDAPSType, Members: &mLDAPSType, Type: smithy.ShapeTypeEnum, Ext: &eEnableLDAPSRequest_Type})
-var sEnableLDAPSResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableLDAPSResult, Type: smithy.ShapeTypeStructure, Ext: &eEnableLDAPSResult})
-var sEnableRadiusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableRadiusRequest, Members: &mEnableRadiusRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableRadiusRequest})
-var sEnableRadiusRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eEnableRadiusRequest_DirectoryId})
-var sEnableRadiusRequest_RadiusSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RadiusSettings", ID: &iRadiusSettings, Members: &mRadiusSettings, Type: smithy.ShapeTypeStructure, Ext: &eEnableRadiusRequest_RadiusSettings})
-var sEnableRadiusResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableRadiusResult, Type: smithy.ShapeTypeStructure, Ext: &eEnableRadiusResult})
-var sEnableSsoRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableSsoRequest, Members: &mEnableSsoRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableSsoRequest})
-var sEnableSsoRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eEnableSsoRequest_DirectoryId})
-var sEnableSsoRequest_UserName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserName", ID: &i_UserName, Type: smithy.ShapeTypeString, Ext: &eEnableSsoRequest_UserName})
-var sEnableSsoRequest_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_ConnectPassword, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eEnableSsoRequest_Password})
-var sEnableSsoResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableSsoResult, Type: smithy.ShapeTypeStructure, Ext: &eEnableSsoResult})
-var sGetDirectoryLimitsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDirectoryLimitsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDirectoryLimitsRequest})
-var sGetDirectoryLimitsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDirectoryLimitsResult, Members: &mGetDirectoryLimitsResult, Type: smithy.ShapeTypeStructure, Ext: &eGetDirectoryLimitsResult})
-var sGetDirectoryLimitsResult_DirectoryLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryLimits", ID: &iDirectoryLimits, Members: &mDirectoryLimits, Type: smithy.ShapeTypeStructure, Ext: &eGetDirectoryLimitsResult_DirectoryLimits})
-var sGetSnapshotLimitsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSnapshotLimitsRequest, Members: &mGetSnapshotLimitsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSnapshotLimitsRequest})
-var sGetSnapshotLimitsRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eGetSnapshotLimitsRequest_DirectoryId})
-var sGetSnapshotLimitsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSnapshotLimitsResult, Members: &mGetSnapshotLimitsResult, Type: smithy.ShapeTypeStructure, Ext: &eGetSnapshotLimitsResult})
-var sGetSnapshotLimitsResult_SnapshotLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotLimits", ID: &iSnapshotLimits, Members: &mSnapshotLimits, Type: smithy.ShapeTypeStructure, Ext: &eGetSnapshotLimitsResult_SnapshotLimits})
-var sListADAssessmentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListADAssessmentsRequest, Members: &mListADAssessmentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListADAssessmentsRequest})
-var sListADAssessmentsRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eListADAssessmentsRequest_DirectoryId})
-var sListADAssessmentsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListADAssessmentsRequest_NextToken})
-var sListADAssessmentsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_AssessmentLimit, Type: smithy.ShapeTypeInteger, Ext: &eListADAssessmentsRequest_Limit})
-var sListADAssessmentsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListADAssessmentsResult, Members: &mListADAssessmentsResult, Type: smithy.ShapeTypeStructure, Ext: &eListADAssessmentsResult})
-var sListADAssessmentsResult_Assessments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Assessments", ID: &i_Assessments, Members: &m_Assessments, Type: smithy.ShapeTypeList, Ext: &eListADAssessmentsResult_Assessments})
-var sListADAssessmentsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListADAssessmentsResult_NextToken})
-var sListCertificatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCertificatesRequest, Members: &mListCertificatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCertificatesRequest})
-var sListCertificatesRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eListCertificatesRequest_DirectoryId})
-var sListCertificatesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCertificatesRequest_NextToken})
-var sListCertificatesRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PageLimit, Type: smithy.ShapeTypeInteger, Ext: &eListCertificatesRequest_Limit})
-var sListCertificatesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCertificatesResult, Members: &mListCertificatesResult, Type: smithy.ShapeTypeStructure, Ext: &eListCertificatesResult})
-var sListCertificatesResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCertificatesResult_NextToken})
-var sListCertificatesResult_CertificatesInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificatesInfo", ID: &i_CertificatesInfo, Members: &m_CertificatesInfo, Type: smithy.ShapeTypeList, Ext: &eListCertificatesResult_CertificatesInfo})
-var sListIpRoutesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIpRoutesRequest, Members: &mListIpRoutesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListIpRoutesRequest})
-var sListIpRoutesRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eListIpRoutesRequest_DirectoryId})
-var sListIpRoutesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListIpRoutesRequest_NextToken})
-var sListIpRoutesRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eListIpRoutesRequest_Limit})
-var sListIpRoutesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIpRoutesResult, Members: &mListIpRoutesResult, Type: smithy.ShapeTypeStructure, Ext: &eListIpRoutesResult})
-var sListIpRoutesResult_IpRoutesInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpRoutesInfo", ID: &i_IpRoutesInfo, Members: &m_IpRoutesInfo, Type: smithy.ShapeTypeList, Ext: &eListIpRoutesResult_IpRoutesInfo})
-var sListIpRoutesResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListIpRoutesResult_NextToken})
-var sListLogSubscriptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLogSubscriptionsRequest, Members: &mListLogSubscriptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLogSubscriptionsRequest})
-var sListLogSubscriptionsRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eListLogSubscriptionsRequest_DirectoryId})
-var sListLogSubscriptionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLogSubscriptionsRequest_NextToken})
-var sListLogSubscriptionsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eListLogSubscriptionsRequest_Limit})
-var sListLogSubscriptionsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLogSubscriptionsResult, Members: &mListLogSubscriptionsResult, Type: smithy.ShapeTypeStructure, Ext: &eListLogSubscriptionsResult})
-var sListLogSubscriptionsResult_LogSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogSubscriptions", ID: &i_LogSubscriptions, Members: &m_LogSubscriptions, Type: smithy.ShapeTypeList, Ext: &eListLogSubscriptionsResult_LogSubscriptions})
-var sListLogSubscriptionsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLogSubscriptionsResult_NextToken})
-var sListSchemaExtensionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchemaExtensionsRequest, Members: &mListSchemaExtensionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSchemaExtensionsRequest})
-var sListSchemaExtensionsRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eListSchemaExtensionsRequest_DirectoryId})
-var sListSchemaExtensionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSchemaExtensionsRequest_NextToken})
-var sListSchemaExtensionsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eListSchemaExtensionsRequest_Limit})
-var sListSchemaExtensionsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchemaExtensionsResult, Members: &mListSchemaExtensionsResult, Type: smithy.ShapeTypeStructure, Ext: &eListSchemaExtensionsResult})
-var sListSchemaExtensionsResult_SchemaExtensionsInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaExtensionsInfo", ID: &i_SchemaExtensionsInfo, Members: &m_SchemaExtensionsInfo, Type: smithy.ShapeTypeList, Ext: &eListSchemaExtensionsResult_SchemaExtensionsInfo})
-var sListSchemaExtensionsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSchemaExtensionsResult_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceId})
-var sListTagsForResourceRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_NextToken})
-var sListTagsForResourceRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eListTagsForResourceRequest_Limit})
-var sListTagsForResourceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResult, Members: &mListTagsForResourceResult, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResult})
-var sListTagsForResourceResult_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResult_Tags})
-var sListTagsForResourceResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceResult_NextToken})
-var sRegisterCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterCertificateRequest, Members: &mRegisterCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterCertificateRequest})
-var sRegisterCertificateRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eRegisterCertificateRequest_DirectoryId})
-var sRegisterCertificateRequest_CertificateData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateData", ID: &i_CertificateData, Type: smithy.ShapeTypeString, Ext: &eRegisterCertificateRequest_CertificateData})
-var sRegisterCertificateRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iCertificateType, Members: &mCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eRegisterCertificateRequest_Type})
-var sRegisterCertificateRequest_ClientCertAuthSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientCertAuthSettings", ID: &iClientCertAuthSettings, Members: &mClientCertAuthSettings, Type: smithy.ShapeTypeStructure, Ext: &eRegisterCertificateRequest_ClientCertAuthSettings})
-var sRegisterCertificateResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterCertificateResult, Members: &mRegisterCertificateResult, Type: smithy.ShapeTypeStructure, Ext: &eRegisterCertificateResult})
-var sRegisterCertificateResult_CertificateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateId", ID: &i_CertificateId, Type: smithy.ShapeTypeString, Ext: &eRegisterCertificateResult_CertificateId})
-var sRegisterEventTopicRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterEventTopicRequest, Members: &mRegisterEventTopicRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterEventTopicRequest})
-var sRegisterEventTopicRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eRegisterEventTopicRequest_DirectoryId})
-var sRegisterEventTopicRequest_TopicName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicName", ID: &i_TopicName, Type: smithy.ShapeTypeString, Ext: &eRegisterEventTopicRequest_TopicName})
-var sRegisterEventTopicResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterEventTopicResult, Type: smithy.ShapeTypeStructure, Ext: &eRegisterEventTopicResult})
-var sRejectSharedDirectoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectSharedDirectoryRequest, Members: &mRejectSharedDirectoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eRejectSharedDirectoryRequest})
-var sRejectSharedDirectoryRequest_SharedDirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedDirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eRejectSharedDirectoryRequest_SharedDirectoryId})
-var sRejectSharedDirectoryResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectSharedDirectoryResult, Members: &mRejectSharedDirectoryResult, Type: smithy.ShapeTypeStructure, Ext: &eRejectSharedDirectoryResult})
-var sRejectSharedDirectoryResult_SharedDirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedDirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eRejectSharedDirectoryResult_SharedDirectoryId})
-var sRemoveIpRoutesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveIpRoutesRequest, Members: &mRemoveIpRoutesRequest, Type: smithy.ShapeTypeStructure, Ext: &eRemoveIpRoutesRequest})
-var sRemoveIpRoutesRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eRemoveIpRoutesRequest_DirectoryId})
-var sRemoveIpRoutesRequest_CidrIps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CidrIps", ID: &i_CidrIps, Members: &m_CidrIps, Type: smithy.ShapeTypeList, Ext: &eRemoveIpRoutesRequest_CidrIps})
-var sRemoveIpRoutesRequest_CidrIpv6s = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CidrIpv6s", ID: &i_CidrIpv6s, Members: &m_CidrIpv6s, Type: smithy.ShapeTypeList, Ext: &eRemoveIpRoutesRequest_CidrIpv6s})
-var sRemoveIpRoutesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveIpRoutesResult, Type: smithy.ShapeTypeStructure, Ext: &eRemoveIpRoutesResult})
-var sRemoveRegionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveRegionRequest, Members: &mRemoveRegionRequest, Type: smithy.ShapeTypeStructure, Ext: &eRemoveRegionRequest})
-var sRemoveRegionRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eRemoveRegionRequest_DirectoryId})
-var sRemoveRegionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveRegionResult, Type: smithy.ShapeTypeStructure, Ext: &eRemoveRegionResult})
-var sRemoveTagsFromResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsFromResourceRequest, Members: &mRemoveTagsFromResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eRemoveTagsFromResourceRequest})
-var sRemoveTagsFromResourceRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eRemoveTagsFromResourceRequest_ResourceId})
-var sRemoveTagsFromResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &eRemoveTagsFromResourceRequest_TagKeys})
-var sRemoveTagsFromResourceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsFromResourceResult, Type: smithy.ShapeTypeStructure, Ext: &eRemoveTagsFromResourceResult})
-var sResetUserPasswordRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetUserPasswordRequest, Members: &mResetUserPasswordRequest, Type: smithy.ShapeTypeStructure, Ext: &eResetUserPasswordRequest})
-var sResetUserPasswordRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eResetUserPasswordRequest_DirectoryId})
-var sResetUserPasswordRequest_UserName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserName", ID: &i_CustomerUserName, Type: smithy.ShapeTypeString, Ext: &eResetUserPasswordRequest_UserName})
-var sResetUserPasswordRequest_NewPassword = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewPassword", ID: &i_UserPassword, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eResetUserPasswordRequest_NewPassword})
-var sResetUserPasswordResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetUserPasswordResult, Type: smithy.ShapeTypeStructure, Ext: &eResetUserPasswordResult})
-var sRestoreFromSnapshotRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreFromSnapshotRequest, Members: &mRestoreFromSnapshotRequest, Type: smithy.ShapeTypeStructure, Ext: &eRestoreFromSnapshotRequest})
-var sRestoreFromSnapshotRequest_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotId", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &eRestoreFromSnapshotRequest_SnapshotId})
-var sRestoreFromSnapshotResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreFromSnapshotResult, Type: smithy.ShapeTypeStructure, Ext: &eRestoreFromSnapshotResult})
-var sShareDirectoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShareDirectoryRequest, Members: &mShareDirectoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eShareDirectoryRequest})
-var sShareDirectoryRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eShareDirectoryRequest_DirectoryId})
-var sShareDirectoryRequest_ShareNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShareNotes", ID: &i_Notes, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eShareDirectoryRequest_ShareNotes})
-var sShareDirectoryRequest_ShareTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShareTarget", ID: &iShareTarget, Members: &mShareTarget, Type: smithy.ShapeTypeStructure, Ext: &eShareDirectoryRequest_ShareTarget})
-var sShareDirectoryRequest_ShareMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShareMethod", ID: &iShareMethod, Members: &mShareMethod, Type: smithy.ShapeTypeEnum, Ext: &eShareDirectoryRequest_ShareMethod})
-var sShareDirectoryResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShareDirectoryResult, Members: &mShareDirectoryResult, Type: smithy.ShapeTypeStructure, Ext: &eShareDirectoryResult})
-var sShareDirectoryResult_SharedDirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedDirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eShareDirectoryResult_SharedDirectoryId})
-var sStartADAssessmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartADAssessmentRequest, Members: &mStartADAssessmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartADAssessmentRequest})
-var sStartADAssessmentRequest_AssessmentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssessmentConfiguration", ID: &iAssessmentConfiguration, Members: &mAssessmentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartADAssessmentRequest_AssessmentConfiguration})
-var sStartADAssessmentRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eStartADAssessmentRequest_DirectoryId})
-var sStartADAssessmentResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartADAssessmentResult, Members: &mStartADAssessmentResult, Type: smithy.ShapeTypeStructure, Ext: &eStartADAssessmentResult})
-var sStartADAssessmentResult_AssessmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssessmentId", ID: &i_AssessmentId, Type: smithy.ShapeTypeString, Ext: &eStartADAssessmentResult_AssessmentId})
-var sStartSchemaExtensionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSchemaExtensionRequest, Members: &mStartSchemaExtensionRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartSchemaExtensionRequest})
-var sStartSchemaExtensionRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eStartSchemaExtensionRequest_DirectoryId})
-var sStartSchemaExtensionRequest_CreateSnapshotBeforeSchemaExtension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateSnapshotBeforeSchemaExtension", ID: &i_CreateSnapshotBeforeSchemaExtension, Type: smithy.ShapeTypeBoolean, Ext: &eStartSchemaExtensionRequest_CreateSnapshotBeforeSchemaExtension})
-var sStartSchemaExtensionRequest_LdifContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LdifContent", ID: &i_LdifContent, Type: smithy.ShapeTypeString, Ext: &eStartSchemaExtensionRequest_LdifContent})
-var sStartSchemaExtensionRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eStartSchemaExtensionRequest_Description})
-var sStartSchemaExtensionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSchemaExtensionResult, Members: &mStartSchemaExtensionResult, Type: smithy.ShapeTypeStructure, Ext: &eStartSchemaExtensionResult})
-var sStartSchemaExtensionResult_SchemaExtensionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaExtensionId", ID: &i_SchemaExtensionId, Type: smithy.ShapeTypeString, Ext: &eStartSchemaExtensionResult_SchemaExtensionId})
-var sUnshareDirectoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnshareDirectoryRequest, Members: &mUnshareDirectoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eUnshareDirectoryRequest})
-var sUnshareDirectoryRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eUnshareDirectoryRequest_DirectoryId})
-var sUnshareDirectoryRequest_UnshareTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnshareTarget", ID: &iUnshareTarget, Members: &mUnshareTarget, Type: smithy.ShapeTypeStructure, Ext: &eUnshareDirectoryRequest_UnshareTarget})
-var sUnshareDirectoryResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnshareDirectoryResult, Members: &mUnshareDirectoryResult, Type: smithy.ShapeTypeStructure, Ext: &eUnshareDirectoryResult})
-var sUnshareDirectoryResult_SharedDirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedDirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eUnshareDirectoryResult_SharedDirectoryId})
-var sUpdateConditionalForwarderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConditionalForwarderRequest, Members: &mUpdateConditionalForwarderRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConditionalForwarderRequest})
-var sUpdateConditionalForwarderRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eUpdateConditionalForwarderRequest_DirectoryId})
-var sUpdateConditionalForwarderRequest_RemoteDomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoteDomainName", ID: &i_RemoteDomainName, Type: smithy.ShapeTypeString, Ext: &eUpdateConditionalForwarderRequest_RemoteDomainName})
-var sUpdateConditionalForwarderRequest_DnsIpAddrs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIpAddrs", ID: &i_DnsIpAddrs, Members: &m_DnsIpAddrs, Type: smithy.ShapeTypeList, Ext: &eUpdateConditionalForwarderRequest_DnsIpAddrs})
-var sUpdateConditionalForwarderRequest_DnsIpv6Addrs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsIpv6Addrs", ID: &i_DnsIpv6Addrs, Members: &m_DnsIpv6Addrs, Type: smithy.ShapeTypeList, Ext: &eUpdateConditionalForwarderRequest_DnsIpv6Addrs})
-var sUpdateConditionalForwarderResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConditionalForwarderResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConditionalForwarderResult})
-var sUpdateDirectorySetupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDirectorySetupRequest, Members: &mUpdateDirectorySetupRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDirectorySetupRequest})
-var sUpdateDirectorySetupRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eUpdateDirectorySetupRequest_DirectoryId})
-var sUpdateDirectorySetupRequest_UpdateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateType", ID: &iUpdateType, Members: &mUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDirectorySetupRequest_UpdateType})
-var sUpdateDirectorySetupRequest_OSUpdateSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OSUpdateSettings", ID: &iOSUpdateSettings, Members: &mOSUpdateSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDirectorySetupRequest_OSUpdateSettings})
-var sUpdateDirectorySetupRequest_DirectorySizeUpdateSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectorySizeUpdateSettings", ID: &iDirectorySizeUpdateSettings, Members: &mDirectorySizeUpdateSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDirectorySetupRequest_DirectorySizeUpdateSettings})
-var sUpdateDirectorySetupRequest_NetworkUpdateSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkUpdateSettings", ID: &iNetworkUpdateSettings, Members: &mNetworkUpdateSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDirectorySetupRequest_NetworkUpdateSettings})
-var sUpdateDirectorySetupRequest_CreateSnapshotBeforeUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateSnapshotBeforeUpdate", ID: &i_CreateSnapshotBeforeUpdate, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateDirectorySetupRequest_CreateSnapshotBeforeUpdate})
-var sUpdateDirectorySetupResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDirectorySetupResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDirectorySetupResult})
-var sUpdateHybridADRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateHybridADRequest, Members: &mUpdateHybridADRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateHybridADRequest})
-var sUpdateHybridADRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eUpdateHybridADRequest_DirectoryId})
-var sUpdateHybridADRequest_HybridAdministratorAccountUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HybridAdministratorAccountUpdate", ID: &iHybridAdministratorAccountUpdate, Members: &mHybridAdministratorAccountUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateHybridADRequest_HybridAdministratorAccountUpdate})
-var sUpdateHybridADRequest_SelfManagedInstancesSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelfManagedInstancesSettings", ID: &iHybridCustomerInstancesSettings, Members: &mHybridCustomerInstancesSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateHybridADRequest_SelfManagedInstancesSettings})
-var sUpdateHybridADResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateHybridADResult, Members: &mUpdateHybridADResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateHybridADResult})
-var sUpdateHybridADResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eUpdateHybridADResult_DirectoryId})
-var sUpdateHybridADResult_AssessmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssessmentId", ID: &i_AssessmentId, Type: smithy.ShapeTypeString, Ext: &eUpdateHybridADResult_AssessmentId})
-var sUpdateNumberOfDomainControllersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNumberOfDomainControllersRequest, Members: &mUpdateNumberOfDomainControllersRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNumberOfDomainControllersRequest})
-var sUpdateNumberOfDomainControllersRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eUpdateNumberOfDomainControllersRequest_DirectoryId})
-var sUpdateNumberOfDomainControllersRequest_DesiredNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DesiredNumber", ID: &i_DesiredNumberOfDomainControllers, Type: smithy.ShapeTypeInteger, Ext: &eUpdateNumberOfDomainControllersRequest_DesiredNumber})
-var sUpdateNumberOfDomainControllersResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNumberOfDomainControllersResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNumberOfDomainControllersResult})
-var sUpdateRadiusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRadiusRequest, Members: &mUpdateRadiusRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRadiusRequest})
-var sUpdateRadiusRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eUpdateRadiusRequest_DirectoryId})
-var sUpdateRadiusRequest_RadiusSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RadiusSettings", ID: &iRadiusSettings, Members: &mRadiusSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRadiusRequest_RadiusSettings})
-var sUpdateRadiusResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRadiusResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRadiusResult})
-var sUpdateSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSettingsRequest, Members: &mUpdateSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSettingsRequest})
-var sUpdateSettingsRequest_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eUpdateSettingsRequest_DirectoryId})
-var sUpdateSettingsRequest_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &i_Settings, Members: &m_Settings, Type: smithy.ShapeTypeList, Ext: &eUpdateSettingsRequest_Settings})
-var sUpdateSettingsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSettingsResult, Members: &mUpdateSettingsResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSettingsResult})
-var sUpdateSettingsResult_DirectoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryId", ID: &i_DirectoryId, Type: smithy.ShapeTypeString, Ext: &eUpdateSettingsResult_DirectoryId})
-var sUpdateTrustRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrustRequest, Members: &mUpdateTrustRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTrustRequest})
-var sUpdateTrustRequest_TrustId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustId", ID: &i_TrustId, Type: smithy.ShapeTypeString, Ext: &eUpdateTrustRequest_TrustId})
-var sUpdateTrustRequest_SelectiveAuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelectiveAuth", ID: &iSelectiveAuth, Members: &mSelectiveAuth, Type: smithy.ShapeTypeEnum, Ext: &eUpdateTrustRequest_SelectiveAuth})
-var sUpdateTrustResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrustResult, Members: &mUpdateTrustResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTrustResult})
-var sUpdateTrustResult_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_RequestId, Type: smithy.ShapeTypeString, Ext: &eUpdateTrustResult_RequestId})
-var sUpdateTrustResult_TrustId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustId", ID: &i_TrustId, Type: smithy.ShapeTypeString, Ext: &eUpdateTrustResult_TrustId})
-var sVerifyTrustRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyTrustRequest, Members: &mVerifyTrustRequest, Type: smithy.ShapeTypeStructure, Ext: &eVerifyTrustRequest})
-var sVerifyTrustRequest_TrustId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustId", ID: &i_TrustId, Type: smithy.ShapeTypeString, Ext: &eVerifyTrustRequest_TrustId})
-var sVerifyTrustResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyTrustResult, Members: &mVerifyTrustResult, Type: smithy.ShapeTypeStructure, Ext: &eVerifyTrustResult})
-var sVerifyTrustResult_TrustId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustId", ID: &i_TrustId, Type: smithy.ShapeTypeString, Ext: &eVerifyTrustResult_TrustId})
-
-var AcceptSharedDirectory = &sAcceptSharedDirectory
-
-var AddIpRoutes = &sAddIpRoutes
-
-var AddRegion = &sAddRegion
-
-var AddTagsToResource = &sAddTagsToResource
-
-var CancelSchemaExtension = &sCancelSchemaExtension
-
-var ConnectDirectory = &sConnectDirectory
-
-var CreateAlias = &sCreateAlias
-
-var CreateComputer = &sCreateComputer
-
-var CreateConditionalForwarder = &sCreateConditionalForwarder
-
-var CreateDirectory = &sCreateDirectory
-
-var CreateHybridAD = &sCreateHybridAD
-
-var CreateLogSubscription = &sCreateLogSubscription
-
-var CreateMicrosoftAD = &sCreateMicrosoftAD
-
-var CreateSnapshot = &sCreateSnapshot
-
-var CreateTrust = &sCreateTrust
-
-var DeleteADAssessment = &sDeleteADAssessment
-
-var DeleteConditionalForwarder = &sDeleteConditionalForwarder
-
-var DeleteDirectory = &sDeleteDirectory
-
-var DeleteLogSubscription = &sDeleteLogSubscription
-
-var DeleteSnapshot = &sDeleteSnapshot
-
-var DeleteTrust = &sDeleteTrust
-
-var DeregisterCertificate = &sDeregisterCertificate
-
-var DeregisterEventTopic = &sDeregisterEventTopic
-
-var DescribeADAssessment = &sDescribeADAssessment
-
-var DescribeCAEnrollmentPolicy = &sDescribeCAEnrollmentPolicy
-
-var DescribeCertificate = &sDescribeCertificate
-
-var DescribeClientAuthenticationSettings = &sDescribeClientAuthenticationSettings
-
-var DescribeConditionalForwarders = &sDescribeConditionalForwarders
-
-var DescribeDirectories = &sDescribeDirectories
-
-var DescribeDirectoryDataAccess = &sDescribeDirectoryDataAccess
-
-var DescribeDomainControllers = &sDescribeDomainControllers
-
-var DescribeEventTopics = &sDescribeEventTopics
-
-var DescribeHybridADUpdate = &sDescribeHybridADUpdate
-
-var DescribeLDAPSSettings = &sDescribeLDAPSSettings
-
-var DescribeRegions = &sDescribeRegions
-
-var DescribeSettings = &sDescribeSettings
-
-var DescribeSharedDirectories = &sDescribeSharedDirectories
-
-var DescribeSnapshots = &sDescribeSnapshots
-
-var DescribeTrusts = &sDescribeTrusts
-
-var DescribeUpdateDirectory = &sDescribeUpdateDirectory
-
-var DisableCAEnrollmentPolicy = &sDisableCAEnrollmentPolicy
-
-var DisableClientAuthentication = &sDisableClientAuthentication
-
-var DisableDirectoryDataAccess = &sDisableDirectoryDataAccess
-
-var DisableLDAPS = &sDisableLDAPS
-
-var DisableRadius = &sDisableRadius
-
-var DisableSso = &sDisableSso
-
-var EnableCAEnrollmentPolicy = &sEnableCAEnrollmentPolicy
-
-var EnableClientAuthentication = &sEnableClientAuthentication
-
-var EnableDirectoryDataAccess = &sEnableDirectoryDataAccess
-
-var EnableLDAPS = &sEnableLDAPS
-
-var EnableRadius = &sEnableRadius
-
-var EnableSso = &sEnableSso
-
-var GetDirectoryLimits = &sGetDirectoryLimits
-
-var GetSnapshotLimits = &sGetSnapshotLimits
-
-var ListADAssessments = &sListADAssessments
-
-var ListCertificates = &sListCertificates
-
-var ListIpRoutes = &sListIpRoutes
-
-var ListLogSubscriptions = &sListLogSubscriptions
-
-var ListSchemaExtensions = &sListSchemaExtensions
-
-var ListTagsForResource = &sListTagsForResource
-
-var RegisterCertificate = &sRegisterCertificate
-
-var RegisterEventTopic = &sRegisterEventTopic
-
-var RejectSharedDirectory = &sRejectSharedDirectory
-
-var RemoveIpRoutes = &sRemoveIpRoutes
-
-var RemoveRegion = &sRemoveRegion
-
-var RemoveTagsFromResource = &sRemoveTagsFromResource
-
-var ResetUserPassword = &sResetUserPassword
-
-var RestoreFromSnapshot = &sRestoreFromSnapshot
-
-var ShareDirectory = &sShareDirectory
-
-var StartADAssessment = &sStartADAssessment
-
-var StartSchemaExtension = &sStartSchemaExtension
-
-var UnshareDirectory = &sUnshareDirectory
-
-var UpdateConditionalForwarder = &sUpdateConditionalForwarder
-
-var UpdateDirectorySetup = &sUpdateDirectorySetup
-
-var UpdateHybridAD = &sUpdateHybridAD
-
-var UpdateNumberOfDomainControllers = &sUpdateNumberOfDomainControllers
-
-var UpdateRadius = &sUpdateRadius
-
-var UpdateSettings = &sUpdateSettings
-
-var UpdateTrust = &sUpdateTrust
-
-var VerifyTrust = &sVerifyTrust
-
-var _DirectoryService_20150416 = &s_DirectoryService_20150416
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-var AccessDeniedException_RequestId = &sAccessDeniedException_RequestId
-
-var _AccessUrl = &s_AccessUrl
-
-var ADAssessmentLimitExceededException = &sADAssessmentLimitExceededException
-var ADAssessmentLimitExceededException_Message = &sADAssessmentLimitExceededException_Message
-var ADAssessmentLimitExceededException_RequestId = &sADAssessmentLimitExceededException_RequestId
-
-var _AddedDateTime = &s_AddedDateTime
-
-var _AdditionalRegions = &s_AdditionalRegions
-var _AdditionalRegions_member = &s_AdditionalRegions_member
-
-var _AliasName = &s_AliasName
-
-var Assessment = &sAssessment
-var Assessment_AssessmentId = &sAssessment_AssessmentId
-var Assessment_DirectoryId = &sAssessment_DirectoryId
-var Assessment_DnsName = &sAssessment_DnsName
-var Assessment_StartTime = &sAssessment_StartTime
-var Assessment_LastUpdateDateTime = &sAssessment_LastUpdateDateTime
-var Assessment_Status = &sAssessment_Status
-var Assessment_StatusCode = &sAssessment_StatusCode
-var Assessment_StatusReason = &sAssessment_StatusReason
-var Assessment_CustomerDnsIps = &sAssessment_CustomerDnsIps
-var Assessment_VpcId = &sAssessment_VpcId
-var Assessment_SubnetIds = &sAssessment_SubnetIds
-var Assessment_SecurityGroupIds = &sAssessment_SecurityGroupIds
-var Assessment_SelfManagedInstanceIds = &sAssessment_SelfManagedInstanceIds
-var Assessment_ReportType = &sAssessment_ReportType
-var Assessment_Version = &sAssessment_Version
-
-var AssessmentConfiguration = &sAssessmentConfiguration
-var AssessmentConfiguration_CustomerDnsIps = &sAssessmentConfiguration_CustomerDnsIps
-var AssessmentConfiguration_DnsName = &sAssessmentConfiguration_DnsName
-var AssessmentConfiguration_VpcSettings = &sAssessmentConfiguration_VpcSettings
-var AssessmentConfiguration_InstanceIds = &sAssessmentConfiguration_InstanceIds
-var AssessmentConfiguration_SecurityGroupIds = &sAssessmentConfiguration_SecurityGroupIds
-
-var _AssessmentId = &s_AssessmentId
-
-var _AssessmentInstanceId = &s_AssessmentInstanceId
-
-var _AssessmentInstanceIds = &s_AssessmentInstanceIds
-var _AssessmentInstanceIds_member = &s_AssessmentInstanceIds_member
-
-var _AssessmentLimit = &s_AssessmentLimit
-
-var AssessmentReport = &sAssessmentReport
-var AssessmentReport_DomainControllerIp = &sAssessmentReport_DomainControllerIp
-var AssessmentReport_Validations = &sAssessmentReport_Validations
-
-var _AssessmentReports = &s_AssessmentReports
-var _AssessmentReports_member = &s_AssessmentReports_member
-
-var _AssessmentReportType = &s_AssessmentReportType
-
-var _Assessments = &s_Assessments
-var _Assessments_member = &s_Assessments_member
-
-var _AssessmentStartTime = &s_AssessmentStartTime
-
-var _AssessmentStatus = &s_AssessmentStatus
-
-var _AssessmentStatusCode = &s_AssessmentStatusCode
-
-var _AssessmentStatusReason = &s_AssessmentStatusReason
-
-var AssessmentSummary = &sAssessmentSummary
-var AssessmentSummary_AssessmentId = &sAssessmentSummary_AssessmentId
-var AssessmentSummary_DirectoryId = &sAssessmentSummary_DirectoryId
-var AssessmentSummary_DnsName = &sAssessmentSummary_DnsName
-var AssessmentSummary_StartTime = &sAssessmentSummary_StartTime
-var AssessmentSummary_LastUpdateDateTime = &sAssessmentSummary_LastUpdateDateTime
-var AssessmentSummary_Status = &sAssessmentSummary_Status
-var AssessmentSummary_CustomerDnsIps = &sAssessmentSummary_CustomerDnsIps
-var AssessmentSummary_ReportType = &sAssessmentSummary_ReportType
-
-var AssessmentValidation = &sAssessmentValidation
-var AssessmentValidation_Category = &sAssessmentValidation_Category
-var AssessmentValidation_Name = &sAssessmentValidation_Name
-var AssessmentValidation_Status = &sAssessmentValidation_Status
-var AssessmentValidation_StatusCode = &sAssessmentValidation_StatusCode
-var AssessmentValidation_StatusReason = &sAssessmentValidation_StatusReason
-var AssessmentValidation_StartTime = &sAssessmentValidation_StartTime
-var AssessmentValidation_LastUpdateDateTime = &sAssessmentValidation_LastUpdateDateTime
-
-var _AssessmentValidationCategory = &s_AssessmentValidationCategory
-
-var _AssessmentValidationName = &s_AssessmentValidationName
-
-var _AssessmentValidations = &s_AssessmentValidations
-var _AssessmentValidations_member = &s_AssessmentValidations_member
-
-var _AssessmentValidationStatus = &s_AssessmentValidationStatus
-
-var _AssessmentValidationStatusCode = &s_AssessmentValidationStatusCode
-
-var _AssessmentValidationStatusReason = &s_AssessmentValidationStatusReason
-
-var _AssessmentValidationTimeStamp = &s_AssessmentValidationTimeStamp
-
-var _AssessmentVersion = &s_AssessmentVersion
-
-var Attribute = &sAttribute
-var Attribute_Name = &sAttribute_Name
-var Attribute_Value = &sAttribute_Value
-
-var _AttributeName = &s_AttributeName
-
-var _Attributes = &s_Attributes
-var _Attributes_member = &s_Attributes_member
-
-var _AttributeValue = &s_AttributeValue
-
-var AuthenticationFailedException = &sAuthenticationFailedException
-var AuthenticationFailedException_Message = &sAuthenticationFailedException_Message
-var AuthenticationFailedException_RequestId = &sAuthenticationFailedException_RequestId
-
-var _AvailabilityZone = &s_AvailabilityZone
-
-var _AvailabilityZones = &s_AvailabilityZones
-var _AvailabilityZones_member = &s_AvailabilityZones_member
-
-var CaEnrollmentPolicyStatus = &sCaEnrollmentPolicyStatus
-var CaEnrollmentPolicyStatus_IN_PROGRESS = &sCaEnrollmentPolicyStatus_IN_PROGRESS
-var CaEnrollmentPolicyStatus_SUCCESS = &sCaEnrollmentPolicyStatus_SUCCESS
-var CaEnrollmentPolicyStatus_FAILED = &sCaEnrollmentPolicyStatus_FAILED
-var CaEnrollmentPolicyStatus_DISABLING = &sCaEnrollmentPolicyStatus_DISABLING
-var CaEnrollmentPolicyStatus_DISABLED = &sCaEnrollmentPolicyStatus_DISABLED
-var CaEnrollmentPolicyStatus_IMPAIRED = &sCaEnrollmentPolicyStatus_IMPAIRED
-
-var _CaEnrollmentPolicyStatusReason = &s_CaEnrollmentPolicyStatusReason
-
-var Certificate = &sCertificate
-var Certificate_CertificateId = &sCertificate_CertificateId
-var Certificate_State = &sCertificate_State
-var Certificate_StateReason = &sCertificate_StateReason
-var Certificate_CommonName = &sCertificate_CommonName
-var Certificate_RegisteredDateTime = &sCertificate_RegisteredDateTime
-var Certificate_ExpiryDateTime = &sCertificate_ExpiryDateTime
-var Certificate_Type = &sCertificate_Type
-var Certificate_ClientCertAuthSettings = &sCertificate_ClientCertAuthSettings
-
-var CertificateAlreadyExistsException = &sCertificateAlreadyExistsException
-var CertificateAlreadyExistsException_Message = &sCertificateAlreadyExistsException_Message
-var CertificateAlreadyExistsException_RequestId = &sCertificateAlreadyExistsException_RequestId
-
-var _CertificateCN = &s_CertificateCN
-
-var _CertificateData = &s_CertificateData
-
-var CertificateDoesNotExistException = &sCertificateDoesNotExistException
-var CertificateDoesNotExistException_Message = &sCertificateDoesNotExistException_Message
-var CertificateDoesNotExistException_RequestId = &sCertificateDoesNotExistException_RequestId
-
-var _CertificateExpiryDateTime = &s_CertificateExpiryDateTime
-
-var _CertificateId = &s_CertificateId
-
-var CertificateInfo = &sCertificateInfo
-var CertificateInfo_CertificateId = &sCertificateInfo_CertificateId
-var CertificateInfo_CommonName = &sCertificateInfo_CommonName
-var CertificateInfo_State = &sCertificateInfo_State
-var CertificateInfo_ExpiryDateTime = &sCertificateInfo_ExpiryDateTime
-var CertificateInfo_Type = &sCertificateInfo_Type
-
-var CertificateInUseException = &sCertificateInUseException
-var CertificateInUseException_Message = &sCertificateInUseException_Message
-var CertificateInUseException_RequestId = &sCertificateInUseException_RequestId
-
-var CertificateLimitExceededException = &sCertificateLimitExceededException
-var CertificateLimitExceededException_Message = &sCertificateLimitExceededException_Message
-var CertificateLimitExceededException_RequestId = &sCertificateLimitExceededException_RequestId
-
-var _CertificateRegisteredDateTime = &s_CertificateRegisteredDateTime
-
-var _CertificatesInfo = &s_CertificatesInfo
-var _CertificatesInfo_member = &s_CertificatesInfo_member
-
-var CertificateState = &sCertificateState
-var CertificateState_REGISTERING = &sCertificateState_REGISTERING
-var CertificateState_REGISTERED = &sCertificateState_REGISTERED
-var CertificateState_REGISTER_FAILED = &sCertificateState_REGISTER_FAILED
-var CertificateState_DEREGISTERING = &sCertificateState_DEREGISTERING
-var CertificateState_DEREGISTERED = &sCertificateState_DEREGISTERED
-var CertificateState_DEREGISTER_FAILED = &sCertificateState_DEREGISTER_FAILED
-
-var _CertificateStateReason = &s_CertificateStateReason
-
-var CertificateType = &sCertificateType
-var CertificateType_CLIENT_CERT_AUTH = &sCertificateType_CLIENT_CERT_AUTH
-var CertificateType_CLIENT_LDAPS = &sCertificateType_CLIENT_LDAPS
-
-var _CidrIp = &s_CidrIp
-
-var _CidrIps = &s_CidrIps
-var _CidrIps_member = &s_CidrIps_member
-
-var _CidrIpv6 = &s_CidrIpv6
-
-var _CidrIpv6s = &s_CidrIpv6s
-var _CidrIpv6s_member = &s_CidrIpv6s_member
-
-var ClientAuthenticationSettingInfo = &sClientAuthenticationSettingInfo
-var ClientAuthenticationSettingInfo_Type = &sClientAuthenticationSettingInfo_Type
-var ClientAuthenticationSettingInfo_Status = &sClientAuthenticationSettingInfo_Status
-var ClientAuthenticationSettingInfo_LastUpdatedDateTime = &sClientAuthenticationSettingInfo_LastUpdatedDateTime
-
-var _ClientAuthenticationSettingsInfo = &s_ClientAuthenticationSettingsInfo
-var _ClientAuthenticationSettingsInfo_member = &s_ClientAuthenticationSettingsInfo_member
-
-var ClientAuthenticationStatus = &sClientAuthenticationStatus
-var ClientAuthenticationStatus_ENABLED = &sClientAuthenticationStatus_ENABLED
-var ClientAuthenticationStatus_DISABLED = &sClientAuthenticationStatus_DISABLED
-
-var ClientAuthenticationType = &sClientAuthenticationType
-var ClientAuthenticationType_SMART_CARD = &sClientAuthenticationType_SMART_CARD
-var ClientAuthenticationType_SMART_CARD_OR_PASSWORD = &sClientAuthenticationType_SMART_CARD_OR_PASSWORD
-
-var ClientCertAuthSettings = &sClientCertAuthSettings
-var ClientCertAuthSettings_OCSPUrl = &sClientCertAuthSettings_OCSPUrl
-
-var ClientException = &sClientException
-var ClientException_Message = &sClientException_Message
-var ClientException_RequestId = &sClientException_RequestId
-
-var _CloudOnlyDirectoriesLimitReached = &s_CloudOnlyDirectoriesLimitReached
-
-var Computer = &sComputer
-var Computer_ComputerId = &sComputer_ComputerId
-var Computer_ComputerName = &sComputer_ComputerName
-var Computer_ComputerAttributes = &sComputer_ComputerAttributes
-
-var _ComputerName = &s_ComputerName
-
-var _ComputerPassword = &s_ComputerPassword
-
-var ConditionalForwarder = &sConditionalForwarder
-var ConditionalForwarder_RemoteDomainName = &sConditionalForwarder_RemoteDomainName
-var ConditionalForwarder_DnsIpAddrs = &sConditionalForwarder_DnsIpAddrs
-var ConditionalForwarder_DnsIpv6Addrs = &sConditionalForwarder_DnsIpv6Addrs
-var ConditionalForwarder_ReplicationScope = &sConditionalForwarder_ReplicationScope
-
-var _ConditionalForwarders = &s_ConditionalForwarders
-var _ConditionalForwarders_member = &s_ConditionalForwarders_member
-
-var _ConnectedDirectoriesLimitReached = &s_ConnectedDirectoriesLimitReached
-
-var _ConnectPassword = &s_ConnectPassword
-
-var _CreatedDateTime = &s_CreatedDateTime
-
-var _CreateSnapshotBeforeSchemaExtension = &s_CreateSnapshotBeforeSchemaExtension
-
-var _CreateSnapshotBeforeUpdate = &s_CreateSnapshotBeforeUpdate
-
-var _CustomerDnsIps = &s_CustomerDnsIps
-var _CustomerDnsIps_member = &s_CustomerDnsIps_member
-
-var _CustomerId = &s_CustomerId
-
-var _CustomerUserName = &s_CustomerUserName
-
-var DataAccessStatus = &sDataAccessStatus
-var DataAccessStatus_DISABLED = &sDataAccessStatus_DISABLED
-var DataAccessStatus_DISABLING = &sDataAccessStatus_DISABLING
-var DataAccessStatus_ENABLED = &sDataAccessStatus_ENABLED
-var DataAccessStatus_ENABLING = &sDataAccessStatus_ENABLING
-var DataAccessStatus_FAILED = &sDataAccessStatus_FAILED
-
-var _DeleteAssociatedConditionalForwarder = &s_DeleteAssociatedConditionalForwarder
-
-var _Description = &s_Description
-
-var _DesiredNumberOfDomainControllers = &s_DesiredNumberOfDomainControllers
-
-var DirectoryAlreadyInRegionException = &sDirectoryAlreadyInRegionException
-var DirectoryAlreadyInRegionException_Message = &sDirectoryAlreadyInRegionException_Message
-var DirectoryAlreadyInRegionException_RequestId = &sDirectoryAlreadyInRegionException_RequestId
-
-var DirectoryAlreadySharedException = &sDirectoryAlreadySharedException
-var DirectoryAlreadySharedException_Message = &sDirectoryAlreadySharedException_Message
-var DirectoryAlreadySharedException_RequestId = &sDirectoryAlreadySharedException_RequestId
-
-var _DirectoryConfigurationSettingAllowedValues = &s_DirectoryConfigurationSettingAllowedValues
-
-var _DirectoryConfigurationSettingDataType = &s_DirectoryConfigurationSettingDataType
-
-var _DirectoryConfigurationSettingLastRequestedDateTime = &s_DirectoryConfigurationSettingLastRequestedDateTime
-
-var _DirectoryConfigurationSettingLastUpdatedDateTime = &s_DirectoryConfigurationSettingLastUpdatedDateTime
-
-var _DirectoryConfigurationSettingName = &s_DirectoryConfigurationSettingName
-
-var _DirectoryConfigurationSettingRequestDetailedStatus = &s_DirectoryConfigurationSettingRequestDetailedStatus
-var _DirectoryConfigurationSettingRequestDetailedStatus_key = &s_DirectoryConfigurationSettingRequestDetailedStatus_key
-var _DirectoryConfigurationSettingRequestDetailedStatus_value = &s_DirectoryConfigurationSettingRequestDetailedStatus_value
-
-var _DirectoryConfigurationSettingRequestStatusMessage = &s_DirectoryConfigurationSettingRequestStatusMessage
-
-var _DirectoryConfigurationSettingType = &s_DirectoryConfigurationSettingType
-
-var _DirectoryConfigurationSettingValue = &s_DirectoryConfigurationSettingValue
-
-var DirectoryConfigurationStatus = &sDirectoryConfigurationStatus
-var DirectoryConfigurationStatus_REQUESTED = &sDirectoryConfigurationStatus_REQUESTED
-var DirectoryConfigurationStatus_UPDATING = &sDirectoryConfigurationStatus_UPDATING
-var DirectoryConfigurationStatus_UPDATED = &sDirectoryConfigurationStatus_UPDATED
-var DirectoryConfigurationStatus_FAILED = &sDirectoryConfigurationStatus_FAILED
-var DirectoryConfigurationStatus_DEFAULT = &sDirectoryConfigurationStatus_DEFAULT
-
-var DirectoryConnectSettings = &sDirectoryConnectSettings
-var DirectoryConnectSettings_VpcId = &sDirectoryConnectSettings_VpcId
-var DirectoryConnectSettings_SubnetIds = &sDirectoryConnectSettings_SubnetIds
-var DirectoryConnectSettings_CustomerDnsIps = &sDirectoryConnectSettings_CustomerDnsIps
-var DirectoryConnectSettings_CustomerDnsIpsV6 = &sDirectoryConnectSettings_CustomerDnsIpsV6
-var DirectoryConnectSettings_CustomerUserName = &sDirectoryConnectSettings_CustomerUserName
-
-var DirectoryConnectSettingsDescription = &sDirectoryConnectSettingsDescription
-var DirectoryConnectSettingsDescription_VpcId = &sDirectoryConnectSettingsDescription_VpcId
-var DirectoryConnectSettingsDescription_SubnetIds = &sDirectoryConnectSettingsDescription_SubnetIds
-var DirectoryConnectSettingsDescription_CustomerUserName = &sDirectoryConnectSettingsDescription_CustomerUserName
-var DirectoryConnectSettingsDescription_SecurityGroupId = &sDirectoryConnectSettingsDescription_SecurityGroupId
-var DirectoryConnectSettingsDescription_AvailabilityZones = &sDirectoryConnectSettingsDescription_AvailabilityZones
-var DirectoryConnectSettingsDescription_ConnectIps = &sDirectoryConnectSettingsDescription_ConnectIps
-var DirectoryConnectSettingsDescription_ConnectIpsV6 = &sDirectoryConnectSettingsDescription_ConnectIpsV6
-
-var DirectoryDescription = &sDirectoryDescription
-var DirectoryDescription_DirectoryId = &sDirectoryDescription_DirectoryId
-var DirectoryDescription_Name = &sDirectoryDescription_Name
-var DirectoryDescription_ShortName = &sDirectoryDescription_ShortName
-var DirectoryDescription_Size = &sDirectoryDescription_Size
-var DirectoryDescription_Edition = &sDirectoryDescription_Edition
-var DirectoryDescription_Alias = &sDirectoryDescription_Alias
-var DirectoryDescription_AccessUrl = &sDirectoryDescription_AccessUrl
-var DirectoryDescription_Description = &sDirectoryDescription_Description
-var DirectoryDescription_DnsIpAddrs = &sDirectoryDescription_DnsIpAddrs
-var DirectoryDescription_DnsIpv6Addrs = &sDirectoryDescription_DnsIpv6Addrs
-var DirectoryDescription_Stage = &sDirectoryDescription_Stage
-var DirectoryDescription_ShareStatus = &sDirectoryDescription_ShareStatus
-var DirectoryDescription_ShareMethod = &sDirectoryDescription_ShareMethod
-var DirectoryDescription_ShareNotes = &sDirectoryDescription_ShareNotes
-var DirectoryDescription_LaunchTime = &sDirectoryDescription_LaunchTime
-var DirectoryDescription_StageLastUpdatedDateTime = &sDirectoryDescription_StageLastUpdatedDateTime
-var DirectoryDescription_Type = &sDirectoryDescription_Type
-var DirectoryDescription_VpcSettings = &sDirectoryDescription_VpcSettings
-var DirectoryDescription_ConnectSettings = &sDirectoryDescription_ConnectSettings
-var DirectoryDescription_RadiusSettings = &sDirectoryDescription_RadiusSettings
-var DirectoryDescription_RadiusStatus = &sDirectoryDescription_RadiusStatus
-var DirectoryDescription_StageReason = &sDirectoryDescription_StageReason
-var DirectoryDescription_SsoEnabled = &sDirectoryDescription_SsoEnabled
-var DirectoryDescription_DesiredNumberOfDomainControllers = &sDirectoryDescription_DesiredNumberOfDomainControllers
-var DirectoryDescription_OwnerDirectoryDescription = &sDirectoryDescription_OwnerDirectoryDescription
-var DirectoryDescription_RegionsInfo = &sDirectoryDescription_RegionsInfo
-var DirectoryDescription_OsVersion = &sDirectoryDescription_OsVersion
-var DirectoryDescription_HybridSettings = &sDirectoryDescription_HybridSettings
-var DirectoryDescription_NetworkType = &sDirectoryDescription_NetworkType
-
-var _DirectoryDescriptions = &s_DirectoryDescriptions
-var _DirectoryDescriptions_member = &s_DirectoryDescriptions_member
-
-var DirectoryDoesNotExistException = &sDirectoryDoesNotExistException
-var DirectoryDoesNotExistException_Message = &sDirectoryDoesNotExistException_Message
-var DirectoryDoesNotExistException_RequestId = &sDirectoryDoesNotExistException_RequestId
-
-var DirectoryEdition = &sDirectoryEdition
-var DirectoryEdition_ENTERPRISE = &sDirectoryEdition_ENTERPRISE
-var DirectoryEdition_STANDARD = &sDirectoryEdition_STANDARD
-var DirectoryEdition_HYBRID = &sDirectoryEdition_HYBRID
-
-var _DirectoryId = &s_DirectoryId
-
-var _DirectoryIds = &s_DirectoryIds
-var _DirectoryIds_member = &s_DirectoryIds_member
-
-var DirectoryInDesiredStateException = &sDirectoryInDesiredStateException
-var DirectoryInDesiredStateException_Message = &sDirectoryInDesiredStateException_Message
-var DirectoryInDesiredStateException_RequestId = &sDirectoryInDesiredStateException_RequestId
-
-var DirectoryLimitExceededException = &sDirectoryLimitExceededException
-var DirectoryLimitExceededException_Message = &sDirectoryLimitExceededException_Message
-var DirectoryLimitExceededException_RequestId = &sDirectoryLimitExceededException_RequestId
-
-var DirectoryLimits = &sDirectoryLimits
-var DirectoryLimits_CloudOnlyDirectoriesLimit = &sDirectoryLimits_CloudOnlyDirectoriesLimit
-var DirectoryLimits_CloudOnlyDirectoriesCurrentCount = &sDirectoryLimits_CloudOnlyDirectoriesCurrentCount
-var DirectoryLimits_CloudOnlyDirectoriesLimitReached = &sDirectoryLimits_CloudOnlyDirectoriesLimitReached
-var DirectoryLimits_CloudOnlyMicrosoftADLimit = &sDirectoryLimits_CloudOnlyMicrosoftADLimit
-var DirectoryLimits_CloudOnlyMicrosoftADCurrentCount = &sDirectoryLimits_CloudOnlyMicrosoftADCurrentCount
-var DirectoryLimits_CloudOnlyMicrosoftADLimitReached = &sDirectoryLimits_CloudOnlyMicrosoftADLimitReached
-var DirectoryLimits_ConnectedDirectoriesLimit = &sDirectoryLimits_ConnectedDirectoriesLimit
-var DirectoryLimits_ConnectedDirectoriesCurrentCount = &sDirectoryLimits_ConnectedDirectoriesCurrentCount
-var DirectoryLimits_ConnectedDirectoriesLimitReached = &sDirectoryLimits_ConnectedDirectoriesLimitReached
-
-var _DirectoryName = &s_DirectoryName
-
-var DirectoryNotSharedException = &sDirectoryNotSharedException
-var DirectoryNotSharedException_Message = &sDirectoryNotSharedException_Message
-var DirectoryNotSharedException_RequestId = &sDirectoryNotSharedException_RequestId
-
-var _DirectoryShortName = &s_DirectoryShortName
-
-var DirectorySize = &sDirectorySize
-var DirectorySize_SMALL = &sDirectorySize_SMALL
-var DirectorySize_LARGE = &sDirectorySize_LARGE
-
-var DirectorySizeUpdateSettings = &sDirectorySizeUpdateSettings
-var DirectorySizeUpdateSettings_DirectorySize = &sDirectorySizeUpdateSettings_DirectorySize
-
-var DirectoryStage = &sDirectoryStage
-var DirectoryStage_REQUESTED = &sDirectoryStage_REQUESTED
-var DirectoryStage_CREATING = &sDirectoryStage_CREATING
-var DirectoryStage_CREATED = &sDirectoryStage_CREATED
-var DirectoryStage_ACTIVE = &sDirectoryStage_ACTIVE
-var DirectoryStage_INOPERABLE = &sDirectoryStage_INOPERABLE
-var DirectoryStage_IMPAIRED = &sDirectoryStage_IMPAIRED
-var DirectoryStage_RESTORING = &sDirectoryStage_RESTORING
-var DirectoryStage_RESTOREFAILED = &sDirectoryStage_RESTOREFAILED
-var DirectoryStage_DELETING = &sDirectoryStage_DELETING
-var DirectoryStage_DELETED = &sDirectoryStage_DELETED
-var DirectoryStage_FAILED = &sDirectoryStage_FAILED
-var DirectoryStage_UPDATING = &sDirectoryStage_UPDATING
-
-var DirectoryType = &sDirectoryType
-var DirectoryType_SIMPLE_AD = &sDirectoryType_SIMPLE_AD
-var DirectoryType_AD_CONNECTOR = &sDirectoryType_AD_CONNECTOR
-var DirectoryType_MICROSOFT_AD = &sDirectoryType_MICROSOFT_AD
-var DirectoryType_SHARED_MICROSOFT_AD = &sDirectoryType_SHARED_MICROSOFT_AD
-
-var DirectoryUnavailableException = &sDirectoryUnavailableException
-var DirectoryUnavailableException_Message = &sDirectoryUnavailableException_Message
-var DirectoryUnavailableException_RequestId = &sDirectoryUnavailableException_RequestId
-
-var DirectoryVpcSettings = &sDirectoryVpcSettings
-var DirectoryVpcSettings_VpcId = &sDirectoryVpcSettings_VpcId
-var DirectoryVpcSettings_SubnetIds = &sDirectoryVpcSettings_SubnetIds
-
-var DirectoryVpcSettingsDescription = &sDirectoryVpcSettingsDescription
-var DirectoryVpcSettingsDescription_VpcId = &sDirectoryVpcSettingsDescription_VpcId
-var DirectoryVpcSettingsDescription_SubnetIds = &sDirectoryVpcSettingsDescription_SubnetIds
-var DirectoryVpcSettingsDescription_SecurityGroupId = &sDirectoryVpcSettingsDescription_SecurityGroupId
-var DirectoryVpcSettingsDescription_AvailabilityZones = &sDirectoryVpcSettingsDescription_AvailabilityZones
-
-var DisableAlreadyInProgressException = &sDisableAlreadyInProgressException
-var DisableAlreadyInProgressException_Message = &sDisableAlreadyInProgressException_Message
-var DisableAlreadyInProgressException_RequestId = &sDisableAlreadyInProgressException_RequestId
-
-var _DnsIpAddrs = &s_DnsIpAddrs
-var _DnsIpAddrs_member = &s_DnsIpAddrs_member
-
-var _DnsIpv6Addrs = &s_DnsIpv6Addrs
-var _DnsIpv6Addrs_member = &s_DnsIpv6Addrs_member
-
-var DomainController = &sDomainController
-var DomainController_DirectoryId = &sDomainController_DirectoryId
-var DomainController_DomainControllerId = &sDomainController_DomainControllerId
-var DomainController_DnsIpAddr = &sDomainController_DnsIpAddr
-var DomainController_DnsIpv6Addr = &sDomainController_DnsIpv6Addr
-var DomainController_VpcId = &sDomainController_VpcId
-var DomainController_SubnetId = &sDomainController_SubnetId
-var DomainController_AvailabilityZone = &sDomainController_AvailabilityZone
-var DomainController_Status = &sDomainController_Status
-var DomainController_StatusReason = &sDomainController_StatusReason
-var DomainController_LaunchTime = &sDomainController_LaunchTime
-var DomainController_StatusLastUpdatedDateTime = &sDomainController_StatusLastUpdatedDateTime
-
-var _DomainControllerId = &s_DomainControllerId
-
-var _DomainControllerIds = &s_DomainControllerIds
-var _DomainControllerIds_member = &s_DomainControllerIds_member
-
-var DomainControllerLimitExceededException = &sDomainControllerLimitExceededException
-var DomainControllerLimitExceededException_Message = &sDomainControllerLimitExceededException_Message
-var DomainControllerLimitExceededException_RequestId = &sDomainControllerLimitExceededException_RequestId
-
-var _DomainControllers = &s_DomainControllers
-var _DomainControllers_member = &s_DomainControllers_member
-
-var DomainControllerStatus = &sDomainControllerStatus
-var DomainControllerStatus_CREATING = &sDomainControllerStatus_CREATING
-var DomainControllerStatus_ACTIVE = &sDomainControllerStatus_ACTIVE
-var DomainControllerStatus_IMPAIRED = &sDomainControllerStatus_IMPAIRED
-var DomainControllerStatus_RESTORING = &sDomainControllerStatus_RESTORING
-var DomainControllerStatus_DELETING = &sDomainControllerStatus_DELETING
-var DomainControllerStatus_DELETED = &sDomainControllerStatus_DELETED
-var DomainControllerStatus_FAILED = &sDomainControllerStatus_FAILED
-var DomainControllerStatus_UPDATING = &sDomainControllerStatus_UPDATING
-
-var _DomainControllerStatusReason = &s_DomainControllerStatusReason
-
-var EnableAlreadyInProgressException = &sEnableAlreadyInProgressException
-var EnableAlreadyInProgressException_Message = &sEnableAlreadyInProgressException_Message
-var EnableAlreadyInProgressException_RequestId = &sEnableAlreadyInProgressException_RequestId
-
-var _EndDateTime = &s_EndDateTime
-
-var EntityAlreadyExistsException = &sEntityAlreadyExistsException
-var EntityAlreadyExistsException_Message = &sEntityAlreadyExistsException_Message
-var EntityAlreadyExistsException_RequestId = &sEntityAlreadyExistsException_RequestId
-
-var EntityDoesNotExistException = &sEntityDoesNotExistException
-var EntityDoesNotExistException_Message = &sEntityDoesNotExistException_Message
-var EntityDoesNotExistException_RequestId = &sEntityDoesNotExistException_RequestId
-
-var EventTopic = &sEventTopic
-var EventTopic_DirectoryId = &sEventTopic_DirectoryId
-var EventTopic_TopicName = &sEventTopic_TopicName
-var EventTopic_TopicArn = &sEventTopic_TopicArn
-var EventTopic_CreatedDateTime = &sEventTopic_CreatedDateTime
-var EventTopic_Status = &sEventTopic_Status
-
-var _EventTopics = &s_EventTopics
-var _EventTopics_member = &s_EventTopics_member
-
-var _ExceptionMessage = &s_ExceptionMessage
-
-var HybridAdministratorAccountUpdate = &sHybridAdministratorAccountUpdate
-var HybridAdministratorAccountUpdate_SecretArn = &sHybridAdministratorAccountUpdate_SecretArn
-
-var HybridCustomerInstancesSettings = &sHybridCustomerInstancesSettings
-var HybridCustomerInstancesSettings_CustomerDnsIps = &sHybridCustomerInstancesSettings_CustomerDnsIps
-var HybridCustomerInstancesSettings_InstanceIds = &sHybridCustomerInstancesSettings_InstanceIds
-
-var HybridSettingsDescription = &sHybridSettingsDescription
-var HybridSettingsDescription_SelfManagedDnsIpAddrs = &sHybridSettingsDescription_SelfManagedDnsIpAddrs
-var HybridSettingsDescription_SelfManagedInstanceIds = &sHybridSettingsDescription_SelfManagedInstanceIds
-
-var HybridUpdateActivities = &sHybridUpdateActivities
-var HybridUpdateActivities_SelfManagedInstances = &sHybridUpdateActivities_SelfManagedInstances
-var HybridUpdateActivities_HybridAdministratorAccount = &sHybridUpdateActivities_HybridAdministratorAccount
-
-var _HybridUpdateInfoEntries = &s_HybridUpdateInfoEntries
-var _HybridUpdateInfoEntries_member = &s_HybridUpdateInfoEntries_member
-
-var HybridUpdateInfoEntry = &sHybridUpdateInfoEntry
-var HybridUpdateInfoEntry_Status = &sHybridUpdateInfoEntry_Status
-var HybridUpdateInfoEntry_StatusReason = &sHybridUpdateInfoEntry_StatusReason
-var HybridUpdateInfoEntry_InitiatedBy = &sHybridUpdateInfoEntry_InitiatedBy
-var HybridUpdateInfoEntry_NewValue = &sHybridUpdateInfoEntry_NewValue
-var HybridUpdateInfoEntry_PreviousValue = &sHybridUpdateInfoEntry_PreviousValue
-var HybridUpdateInfoEntry_StartTime = &sHybridUpdateInfoEntry_StartTime
-var HybridUpdateInfoEntry_LastUpdatedDateTime = &sHybridUpdateInfoEntry_LastUpdatedDateTime
-var HybridUpdateInfoEntry_AssessmentId = &sHybridUpdateInfoEntry_AssessmentId
-
-var HybridUpdateType = &sHybridUpdateType
-var HybridUpdateType_SELF_MANAGED_INSTANCES = &sHybridUpdateType_SELF_MANAGED_INSTANCES
-var HybridUpdateType_HYBRID_ADMINISTRATOR_ACCOUNT = &sHybridUpdateType_HYBRID_ADMINISTRATOR_ACCOUNT
-
-var HybridUpdateValue = &sHybridUpdateValue
-var HybridUpdateValue_InstanceIds = &sHybridUpdateValue_InstanceIds
-var HybridUpdateValue_DnsIps = &sHybridUpdateValue_DnsIps
-
-var IncompatibleSettingsException = &sIncompatibleSettingsException
-var IncompatibleSettingsException_Message = &sIncompatibleSettingsException_Message
-var IncompatibleSettingsException_RequestId = &sIncompatibleSettingsException_RequestId
-
-var _InitiatedBy = &s_InitiatedBy
-
-var InsufficientPermissionsException = &sInsufficientPermissionsException
-var InsufficientPermissionsException_Message = &sInsufficientPermissionsException_Message
-var InsufficientPermissionsException_RequestId = &sInsufficientPermissionsException_RequestId
-
-var InvalidCertificateException = &sInvalidCertificateException
-var InvalidCertificateException_Message = &sInvalidCertificateException_Message
-var InvalidCertificateException_RequestId = &sInvalidCertificateException_RequestId
-
-var InvalidClientAuthStatusException = &sInvalidClientAuthStatusException
-var InvalidClientAuthStatusException_Message = &sInvalidClientAuthStatusException_Message
-var InvalidClientAuthStatusException_RequestId = &sInvalidClientAuthStatusException_RequestId
-
-var InvalidLDAPSStatusException = &sInvalidLDAPSStatusException
-var InvalidLDAPSStatusException_Message = &sInvalidLDAPSStatusException_Message
-var InvalidLDAPSStatusException_RequestId = &sInvalidLDAPSStatusException_RequestId
-
-var InvalidNextTokenException = &sInvalidNextTokenException
-var InvalidNextTokenException_Message = &sInvalidNextTokenException_Message
-var InvalidNextTokenException_RequestId = &sInvalidNextTokenException_RequestId
-
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_Message = &sInvalidParameterException_Message
-var InvalidParameterException_RequestId = &sInvalidParameterException_RequestId
-
-var InvalidPasswordException = &sInvalidPasswordException
-var InvalidPasswordException_Message = &sInvalidPasswordException_Message
-var InvalidPasswordException_RequestId = &sInvalidPasswordException_RequestId
-
-var InvalidTargetException = &sInvalidTargetException
-var InvalidTargetException_Message = &sInvalidTargetException_Message
-var InvalidTargetException_RequestId = &sInvalidTargetException_RequestId
-
-var _IpAddr = &s_IpAddr
-
-var _IpAddrs = &s_IpAddrs
-var _IpAddrs_member = &s_IpAddrs_member
-
-var IpRoute = &sIpRoute
-var IpRoute_CidrIp = &sIpRoute_CidrIp
-var IpRoute_CidrIpv6 = &sIpRoute_CidrIpv6
-var IpRoute_Description = &sIpRoute_Description
-
-var IpRouteInfo = &sIpRouteInfo
-var IpRouteInfo_DirectoryId = &sIpRouteInfo_DirectoryId
-var IpRouteInfo_CidrIp = &sIpRouteInfo_CidrIp
-var IpRouteInfo_CidrIpv6 = &sIpRouteInfo_CidrIpv6
-var IpRouteInfo_IpRouteStatusMsg = &sIpRouteInfo_IpRouteStatusMsg
-var IpRouteInfo_AddedDateTime = &sIpRouteInfo_AddedDateTime
-var IpRouteInfo_IpRouteStatusReason = &sIpRouteInfo_IpRouteStatusReason
-var IpRouteInfo_Description = &sIpRouteInfo_Description
-
-var IpRouteLimitExceededException = &sIpRouteLimitExceededException
-var IpRouteLimitExceededException_Message = &sIpRouteLimitExceededException_Message
-var IpRouteLimitExceededException_RequestId = &sIpRouteLimitExceededException_RequestId
-
-var _IpRoutes = &s_IpRoutes
-var _IpRoutes_member = &s_IpRoutes_member
-
-var _IpRoutesInfo = &s_IpRoutesInfo
-var _IpRoutesInfo_member = &s_IpRoutesInfo_member
-
-var IpRouteStatusMsg = &sIpRouteStatusMsg
-var IpRouteStatusMsg_ADDING = &sIpRouteStatusMsg_ADDING
-var IpRouteStatusMsg_ADDED = &sIpRouteStatusMsg_ADDED
-var IpRouteStatusMsg_REMOVING = &sIpRouteStatusMsg_REMOVING
-var IpRouteStatusMsg_REMOVED = &sIpRouteStatusMsg_REMOVED
-var IpRouteStatusMsg_ADD_FAILED = &sIpRouteStatusMsg_ADD_FAILED
-var IpRouteStatusMsg_REMOVE_FAILED = &sIpRouteStatusMsg_REMOVE_FAILED
-
-var _IpRouteStatusReason = &s_IpRouteStatusReason
-
-var _Ipv6Addr = &s_Ipv6Addr
-
-var _IpV6Addrs = &s_IpV6Addrs
-var _IpV6Addrs_member = &s_IpV6Addrs_member
-
-var _LastUpdateDateTime = &s_LastUpdateDateTime
-
-var _LastUpdatedDateTime = &s_LastUpdatedDateTime
-
-var _LaunchTime = &s_LaunchTime
-
-var LDAPSSettingInfo = &sLDAPSSettingInfo
-var LDAPSSettingInfo_LDAPSStatus = &sLDAPSSettingInfo_LDAPSStatus
-var LDAPSSettingInfo_LDAPSStatusReason = &sLDAPSSettingInfo_LDAPSStatusReason
-var LDAPSSettingInfo_LastUpdatedDateTime = &sLDAPSSettingInfo_LastUpdatedDateTime
-
-var _LDAPSSettingsInfo = &s_LDAPSSettingsInfo
-var _LDAPSSettingsInfo_member = &s_LDAPSSettingsInfo_member
-
-var LDAPSStatus = &sLDAPSStatus
-var LDAPSStatus_ENABLING = &sLDAPSStatus_ENABLING
-var LDAPSStatus_ENABLED = &sLDAPSStatus_ENABLED
-var LDAPSStatus_ENABLE_FAILED = &sLDAPSStatus_ENABLE_FAILED
-var LDAPSStatus_DISABLED = &sLDAPSStatus_DISABLED
-
-var _LDAPSStatusReason = &s_LDAPSStatusReason
-
-var LDAPSType = &sLDAPSType
-var LDAPSType_CLIENT = &sLDAPSType_CLIENT
-
-var _LdifContent = &s_LdifContent
-
-var _Limit = &s_Limit
-
-var _LogGroupName = &s_LogGroupName
-
-var LogSubscription = &sLogSubscription
-var LogSubscription_DirectoryId = &sLogSubscription_DirectoryId
-var LogSubscription_LogGroupName = &sLogSubscription_LogGroupName
-var LogSubscription_SubscriptionCreatedDateTime = &sLogSubscription_SubscriptionCreatedDateTime
-
-var _LogSubscriptions = &s_LogSubscriptions
-var _LogSubscriptions_member = &s_LogSubscriptions_member
-
-var _ManualSnapshotsLimitReached = &s_ManualSnapshotsLimitReached
-
-var NetworkType = &sNetworkType
-var NetworkType_DUAL_STACK = &sNetworkType_DUAL_STACK
-var NetworkType_IPV4_ONLY = &sNetworkType_IPV4_ONLY
-var NetworkType_IPV6_ONLY = &sNetworkType_IPV6_ONLY
-
-var NetworkUpdateSettings = &sNetworkUpdateSettings
-var NetworkUpdateSettings_NetworkType = &sNetworkUpdateSettings_NetworkType
-var NetworkUpdateSettings_CustomerDnsIpsV6 = &sNetworkUpdateSettings_CustomerDnsIpsV6
-
-var _NextToken = &s_NextToken
-
-var NoAvailableCertificateException = &sNoAvailableCertificateException
-var NoAvailableCertificateException_Message = &sNoAvailableCertificateException_Message
-var NoAvailableCertificateException_RequestId = &sNoAvailableCertificateException_RequestId
-
-var _Notes = &s_Notes
-
-var _OCSPUrl = &s_OCSPUrl
-
-var _OrganizationalUnitDN = &s_OrganizationalUnitDN
-
-var OrganizationsException = &sOrganizationsException
-var OrganizationsException_Message = &sOrganizationsException_Message
-var OrganizationsException_RequestId = &sOrganizationsException_RequestId
-
-var OSUpdateSettings = &sOSUpdateSettings
-var OSUpdateSettings_OSVersion = &sOSUpdateSettings_OSVersion
-
-var OSVersion = &sOSVersion
-var OSVersion_VERSION_2012 = &sOSVersion_VERSION_2012
-var OSVersion_VERSION_2019 = &sOSVersion_VERSION_2019
-
-var OwnerDirectoryDescription = &sOwnerDirectoryDescription
-var OwnerDirectoryDescription_DirectoryId = &sOwnerDirectoryDescription_DirectoryId
-var OwnerDirectoryDescription_AccountId = &sOwnerDirectoryDescription_AccountId
-var OwnerDirectoryDescription_DnsIpAddrs = &sOwnerDirectoryDescription_DnsIpAddrs
-var OwnerDirectoryDescription_DnsIpv6Addrs = &sOwnerDirectoryDescription_DnsIpv6Addrs
-var OwnerDirectoryDescription_VpcSettings = &sOwnerDirectoryDescription_VpcSettings
-var OwnerDirectoryDescription_RadiusSettings = &sOwnerDirectoryDescription_RadiusSettings
-var OwnerDirectoryDescription_RadiusStatus = &sOwnerDirectoryDescription_RadiusStatus
-var OwnerDirectoryDescription_NetworkType = &sOwnerDirectoryDescription_NetworkType
-
-var _PageLimit = &s_PageLimit
-
-var _Password = &s_Password
-
-var _PcaConnectorArn = &s_PcaConnectorArn
-
-var _PortNumber = &s_PortNumber
-
-var RadiusAuthenticationProtocol = &sRadiusAuthenticationProtocol
-var RadiusAuthenticationProtocol_PAP = &sRadiusAuthenticationProtocol_PAP
-var RadiusAuthenticationProtocol_CHAP = &sRadiusAuthenticationProtocol_CHAP
-var RadiusAuthenticationProtocol_MSCHAPV1 = &sRadiusAuthenticationProtocol_MSCHAPV1
-var RadiusAuthenticationProtocol_MSCHAPV2 = &sRadiusAuthenticationProtocol_MSCHAPV2
-
-var _RadiusDisplayLabel = &s_RadiusDisplayLabel
-
-var _RadiusRetries = &s_RadiusRetries
-
-var RadiusSettings = &sRadiusSettings
-var RadiusSettings_RadiusServers = &sRadiusSettings_RadiusServers
-var RadiusSettings_RadiusServersIpv6 = &sRadiusSettings_RadiusServersIpv6
-var RadiusSettings_RadiusPort = &sRadiusSettings_RadiusPort
-var RadiusSettings_RadiusTimeout = &sRadiusSettings_RadiusTimeout
-var RadiusSettings_RadiusRetries = &sRadiusSettings_RadiusRetries
-var RadiusSettings_SharedSecret = &sRadiusSettings_SharedSecret
-var RadiusSettings_AuthenticationProtocol = &sRadiusSettings_AuthenticationProtocol
-var RadiusSettings_DisplayLabel = &sRadiusSettings_DisplayLabel
-var RadiusSettings_UseSameUsername = &sRadiusSettings_UseSameUsername
-
-var _RadiusSharedSecret = &s_RadiusSharedSecret
-
-var RadiusStatus = &sRadiusStatus
-var RadiusStatus_CREATING = &sRadiusStatus_CREATING
-var RadiusStatus_COMPLETED = &sRadiusStatus_COMPLETED
-var RadiusStatus_FAILED = &sRadiusStatus_FAILED
-
-var _RadiusTimeout = &s_RadiusTimeout
-
-var RegionDescription = &sRegionDescription
-var RegionDescription_DirectoryId = &sRegionDescription_DirectoryId
-var RegionDescription_RegionName = &sRegionDescription_RegionName
-var RegionDescription_RegionType = &sRegionDescription_RegionType
-var RegionDescription_Status = &sRegionDescription_Status
-var RegionDescription_VpcSettings = &sRegionDescription_VpcSettings
-var RegionDescription_DesiredNumberOfDomainControllers = &sRegionDescription_DesiredNumberOfDomainControllers
-var RegionDescription_LaunchTime = &sRegionDescription_LaunchTime
-var RegionDescription_StatusLastUpdatedDateTime = &sRegionDescription_StatusLastUpdatedDateTime
-var RegionDescription_LastUpdatedDateTime = &sRegionDescription_LastUpdatedDateTime
-
-var RegionLimitExceededException = &sRegionLimitExceededException
-var RegionLimitExceededException_Message = &sRegionLimitExceededException_Message
-var RegionLimitExceededException_RequestId = &sRegionLimitExceededException_RequestId
-
-var _RegionName = &s_RegionName
-
-var _RegionsDescription = &s_RegionsDescription
-var _RegionsDescription_member = &s_RegionsDescription_member
-
-var RegionsInfo = &sRegionsInfo
-var RegionsInfo_PrimaryRegion = &sRegionsInfo_PrimaryRegion
-var RegionsInfo_AdditionalRegions = &sRegionsInfo_AdditionalRegions
-
-var RegionType = &sRegionType
-var RegionType_PRIMARY = &sRegionType_PRIMARY
-var RegionType_ADDITIONAL = &sRegionType_ADDITIONAL
-
-var _RemoteDomainName = &s_RemoteDomainName
-
-var _RemoteDomainNames = &s_RemoteDomainNames
-var _RemoteDomainNames_member = &s_RemoteDomainNames_member
-
-var ReplicationScope = &sReplicationScope
-var ReplicationScope_Domain = &sReplicationScope_Domain
-
-var _RequestId = &s_RequestId
-
-var _ResourceId = &s_ResourceId
-
-var _SchemaExtensionId = &s_SchemaExtensionId
-
-var SchemaExtensionInfo = &sSchemaExtensionInfo
-var SchemaExtensionInfo_DirectoryId = &sSchemaExtensionInfo_DirectoryId
-var SchemaExtensionInfo_SchemaExtensionId = &sSchemaExtensionInfo_SchemaExtensionId
-var SchemaExtensionInfo_Description = &sSchemaExtensionInfo_Description
-var SchemaExtensionInfo_SchemaExtensionStatus = &sSchemaExtensionInfo_SchemaExtensionStatus
-var SchemaExtensionInfo_SchemaExtensionStatusReason = &sSchemaExtensionInfo_SchemaExtensionStatusReason
-var SchemaExtensionInfo_StartDateTime = &sSchemaExtensionInfo_StartDateTime
-var SchemaExtensionInfo_EndDateTime = &sSchemaExtensionInfo_EndDateTime
-
-var _SchemaExtensionsInfo = &s_SchemaExtensionsInfo
-var _SchemaExtensionsInfo_member = &s_SchemaExtensionsInfo_member
-
-var SchemaExtensionStatus = &sSchemaExtensionStatus
-var SchemaExtensionStatus_INITIALIZING = &sSchemaExtensionStatus_INITIALIZING
-var SchemaExtensionStatus_CREATING_SNAPSHOT = &sSchemaExtensionStatus_CREATING_SNAPSHOT
-var SchemaExtensionStatus_UPDATING_SCHEMA = &sSchemaExtensionStatus_UPDATING_SCHEMA
-var SchemaExtensionStatus_REPLICATING = &sSchemaExtensionStatus_REPLICATING
-var SchemaExtensionStatus_CANCEL_IN_PROGRESS = &sSchemaExtensionStatus_CANCEL_IN_PROGRESS
-var SchemaExtensionStatus_ROLLBACK_IN_PROGRESS = &sSchemaExtensionStatus_ROLLBACK_IN_PROGRESS
-var SchemaExtensionStatus_CANCELLED = &sSchemaExtensionStatus_CANCELLED
-var SchemaExtensionStatus_FAILED = &sSchemaExtensionStatus_FAILED
-var SchemaExtensionStatus_COMPLETED = &sSchemaExtensionStatus_COMPLETED
-
-var _SchemaExtensionStatusReason = &s_SchemaExtensionStatusReason
-
-var _SecretArn = &s_SecretArn
-
-var _SecurityGroupId = &s_SecurityGroupId
-
-var _SecurityGroupIds = &s_SecurityGroupIds
-var _SecurityGroupIds_member = &s_SecurityGroupIds_member
-
-var SelectiveAuth = &sSelectiveAuth
-var SelectiveAuth_ENABLED = &sSelectiveAuth_ENABLED
-var SelectiveAuth_DISABLED = &sSelectiveAuth_DISABLED
-
-var _Server = &s_Server
-
-var _Servers = &s_Servers
-var _Servers_member = &s_Servers_member
-
-var ServiceException = &sServiceException
-var ServiceException_Message = &sServiceException_Message
-var ServiceException_RequestId = &sServiceException_RequestId
-
-var Setting = &sSetting
-var Setting_Name = &sSetting_Name
-var Setting_Value = &sSetting_Value
-
-var _SettingEntries = &s_SettingEntries
-var _SettingEntries_member = &s_SettingEntries_member
-
-var SettingEntry = &sSettingEntry
-var SettingEntry_Type = &sSettingEntry_Type
-var SettingEntry_Name = &sSettingEntry_Name
-var SettingEntry_AllowedValues = &sSettingEntry_AllowedValues
-var SettingEntry_AppliedValue = &sSettingEntry_AppliedValue
-var SettingEntry_RequestedValue = &sSettingEntry_RequestedValue
-var SettingEntry_RequestStatus = &sSettingEntry_RequestStatus
-var SettingEntry_RequestDetailedStatus = &sSettingEntry_RequestDetailedStatus
-var SettingEntry_RequestStatusMessage = &sSettingEntry_RequestStatusMessage
-var SettingEntry_LastUpdatedDateTime = &sSettingEntry_LastUpdatedDateTime
-var SettingEntry_LastRequestedDateTime = &sSettingEntry_LastRequestedDateTime
-var SettingEntry_DataType = &sSettingEntry_DataType
-
-var _Settings = &s_Settings
-var _Settings_member = &s_Settings_member
-
-var _SharedDirectories = &s_SharedDirectories
-var _SharedDirectories_member = &s_SharedDirectories_member
-
-var SharedDirectory = &sSharedDirectory
-var SharedDirectory_OwnerAccountId = &sSharedDirectory_OwnerAccountId
-var SharedDirectory_OwnerDirectoryId = &sSharedDirectory_OwnerDirectoryId
-var SharedDirectory_ShareMethod = &sSharedDirectory_ShareMethod
-var SharedDirectory_SharedAccountId = &sSharedDirectory_SharedAccountId
-var SharedDirectory_SharedDirectoryId = &sSharedDirectory_SharedDirectoryId
-var SharedDirectory_ShareStatus = &sSharedDirectory_ShareStatus
-var SharedDirectory_ShareNotes = &sSharedDirectory_ShareNotes
-var SharedDirectory_CreatedDateTime = &sSharedDirectory_CreatedDateTime
-var SharedDirectory_LastUpdatedDateTime = &sSharedDirectory_LastUpdatedDateTime
-
-var ShareLimitExceededException = &sShareLimitExceededException
-var ShareLimitExceededException_Message = &sShareLimitExceededException_Message
-var ShareLimitExceededException_RequestId = &sShareLimitExceededException_RequestId
-
-var ShareMethod = &sShareMethod
-var ShareMethod_ORGANIZATIONS = &sShareMethod_ORGANIZATIONS
-var ShareMethod_HANDSHAKE = &sShareMethod_HANDSHAKE
-
-var ShareStatus = &sShareStatus
-var ShareStatus_SHARED = &sShareStatus_SHARED
-var ShareStatus_PENDING_ACCEPTANCE = &sShareStatus_PENDING_ACCEPTANCE
-var ShareStatus_REJECTED = &sShareStatus_REJECTED
-var ShareStatus_REJECTING = &sShareStatus_REJECTING
-var ShareStatus_REJECT_FAILED = &sShareStatus_REJECT_FAILED
-var ShareStatus_SHARING = &sShareStatus_SHARING
-var ShareStatus_SHARE_FAILED = &sShareStatus_SHARE_FAILED
-var ShareStatus_DELETED = &sShareStatus_DELETED
-var ShareStatus_DELETING = &sShareStatus_DELETING
-
-var ShareTarget = &sShareTarget
-var ShareTarget_Id = &sShareTarget_Id
-var ShareTarget_Type = &sShareTarget_Type
-
-var _SID = &s_SID
-
-var Snapshot = &sSnapshot
-var Snapshot_DirectoryId = &sSnapshot_DirectoryId
-var Snapshot_SnapshotId = &sSnapshot_SnapshotId
-var Snapshot_Type = &sSnapshot_Type
-var Snapshot_Name = &sSnapshot_Name
-var Snapshot_Status = &sSnapshot_Status
-var Snapshot_StartTime = &sSnapshot_StartTime
-
-var _SnapshotId = &s_SnapshotId
-
-var _SnapshotIds = &s_SnapshotIds
-var _SnapshotIds_member = &s_SnapshotIds_member
-
-var SnapshotLimitExceededException = &sSnapshotLimitExceededException
-var SnapshotLimitExceededException_Message = &sSnapshotLimitExceededException_Message
-var SnapshotLimitExceededException_RequestId = &sSnapshotLimitExceededException_RequestId
-
-var SnapshotLimits = &sSnapshotLimits
-var SnapshotLimits_ManualSnapshotsLimit = &sSnapshotLimits_ManualSnapshotsLimit
-var SnapshotLimits_ManualSnapshotsCurrentCount = &sSnapshotLimits_ManualSnapshotsCurrentCount
-var SnapshotLimits_ManualSnapshotsLimitReached = &sSnapshotLimits_ManualSnapshotsLimitReached
-
-var _SnapshotName = &s_SnapshotName
-
-var _Snapshots = &s_Snapshots
-var _Snapshots_member = &s_Snapshots_member
-
-var SnapshotStatus = &sSnapshotStatus
-var SnapshotStatus_CREATING = &sSnapshotStatus_CREATING
-var SnapshotStatus_COMPLETED = &sSnapshotStatus_COMPLETED
-var SnapshotStatus_FAILED = &sSnapshotStatus_FAILED
-
-var SnapshotType = &sSnapshotType
-var SnapshotType_AUTO = &sSnapshotType_AUTO
-var SnapshotType_MANUAL = &sSnapshotType_MANUAL
-
-var _SsoEnabled = &s_SsoEnabled
-
-var _StageReason = &s_StageReason
-
-var _StartDateTime = &s_StartDateTime
-
-var _StartTime = &s_StartTime
-
-var _StateLastUpdatedDateTime = &s_StateLastUpdatedDateTime
-
-var _SubnetId = &s_SubnetId
-
-var _SubnetIds = &s_SubnetIds
-var _SubnetIds_member = &s_SubnetIds_member
-
-var _SubscriptionCreatedDateTime = &s_SubscriptionCreatedDateTime
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var TagLimitExceededException = &sTagLimitExceededException
-var TagLimitExceededException_Message = &sTagLimitExceededException_Message
-var TagLimitExceededException_RequestId = &sTagLimitExceededException_RequestId
-
-var _Tags = &s_Tags
-var _Tags_member = &s_Tags_member
-
-var _TagValue = &s_TagValue
-
-var _TargetId = &s_TargetId
-
-var TargetType = &sTargetType
-var TargetType_ACCOUNT = &sTargetType_ACCOUNT
-
-var _TopicArn = &s_TopicArn
-
-var _TopicName = &s_TopicName
-
-var _TopicNames = &s_TopicNames
-var _TopicNames_member = &s_TopicNames_member
-
-var TopicStatus = &sTopicStatus
-var TopicStatus_REGISTERED = &sTopicStatus_REGISTERED
-var TopicStatus_TOPIC_NOT_FOUND = &sTopicStatus_TOPIC_NOT_FOUND
-var TopicStatus_FAILED = &sTopicStatus_FAILED
-var TopicStatus_DELETED = &sTopicStatus_DELETED
-
-var Trust = &sTrust
-var Trust_DirectoryId = &sTrust_DirectoryId
-var Trust_TrustId = &sTrust_TrustId
-var Trust_RemoteDomainName = &sTrust_RemoteDomainName
-var Trust_TrustType = &sTrust_TrustType
-var Trust_TrustDirection = &sTrust_TrustDirection
-var Trust_TrustState = &sTrust_TrustState
-var Trust_CreatedDateTime = &sTrust_CreatedDateTime
-var Trust_LastUpdatedDateTime = &sTrust_LastUpdatedDateTime
-var Trust_StateLastUpdatedDateTime = &sTrust_StateLastUpdatedDateTime
-var Trust_TrustStateReason = &sTrust_TrustStateReason
-var Trust_SelectiveAuth = &sTrust_SelectiveAuth
-
-var TrustDirection = &sTrustDirection
-var TrustDirection_ONE_WAY_OUTGOING = &sTrustDirection_ONE_WAY_OUTGOING
-var TrustDirection_ONE_WAY_INCOMING = &sTrustDirection_ONE_WAY_INCOMING
-var TrustDirection_TWO_WAY = &sTrustDirection_TWO_WAY
-
-var _TrustId = &s_TrustId
-
-var _TrustIds = &s_TrustIds
-var _TrustIds_member = &s_TrustIds_member
-
-var _TrustPassword = &s_TrustPassword
-
-var _Trusts = &s_Trusts
-var _Trusts_member = &s_Trusts_member
-
-var TrustState = &sTrustState
-var TrustState_CREATING = &sTrustState_CREATING
-var TrustState_CREATED = &sTrustState_CREATED
-var TrustState_VERIFYING = &sTrustState_VERIFYING
-var TrustState_VERIFY_FAILED = &sTrustState_VERIFY_FAILED
-var TrustState_VERIFIED = &sTrustState_VERIFIED
-var TrustState_UPDATING = &sTrustState_UPDATING
-var TrustState_UPDATE_FAILED = &sTrustState_UPDATE_FAILED
-var TrustState_UPDATED = &sTrustState_UPDATED
-var TrustState_DELETING = &sTrustState_DELETING
-var TrustState_DELETED = &sTrustState_DELETED
-var TrustState_FAILED = &sTrustState_FAILED
-
-var _TrustStateReason = &s_TrustStateReason
-
-var TrustType = &sTrustType
-var TrustType_FOREST = &sTrustType_FOREST
-var TrustType_EXTERNAL = &sTrustType_EXTERNAL
-
-var UnshareTarget = &sUnshareTarget
-var UnshareTarget_Id = &sUnshareTarget_Id
-var UnshareTarget_Type = &sUnshareTarget_Type
-
-var UnsupportedOperationException = &sUnsupportedOperationException
-var UnsupportedOperationException_Message = &sUnsupportedOperationException_Message
-var UnsupportedOperationException_RequestId = &sUnsupportedOperationException_RequestId
-
-var UnsupportedSettingsException = &sUnsupportedSettingsException
-var UnsupportedSettingsException_Message = &sUnsupportedSettingsException_Message
-var UnsupportedSettingsException_RequestId = &sUnsupportedSettingsException_RequestId
-
-var _UpdateActivities = &s_UpdateActivities
-var _UpdateActivities_member = &s_UpdateActivities_member
-
-var UpdateInfoEntry = &sUpdateInfoEntry
-var UpdateInfoEntry_Region = &sUpdateInfoEntry_Region
-var UpdateInfoEntry_Status = &sUpdateInfoEntry_Status
-var UpdateInfoEntry_StatusReason = &sUpdateInfoEntry_StatusReason
-var UpdateInfoEntry_InitiatedBy = &sUpdateInfoEntry_InitiatedBy
-var UpdateInfoEntry_NewValue = &sUpdateInfoEntry_NewValue
-var UpdateInfoEntry_PreviousValue = &sUpdateInfoEntry_PreviousValue
-var UpdateInfoEntry_StartTime = &sUpdateInfoEntry_StartTime
-var UpdateInfoEntry_LastUpdatedDateTime = &sUpdateInfoEntry_LastUpdatedDateTime
-
-var _UpdateSecurityGroupForDirectoryControllers = &s_UpdateSecurityGroupForDirectoryControllers
-
-var UpdateStatus = &sUpdateStatus
-var UpdateStatus_UPDATED = &sUpdateStatus_UPDATED
-var UpdateStatus_UPDATING = &sUpdateStatus_UPDATING
-var UpdateStatus_UPDATE_FAILED = &sUpdateStatus_UPDATE_FAILED
-
-var _UpdateStatusReason = &s_UpdateStatusReason
-
-var UpdateType = &sUpdateType
-var UpdateType_OS = &sUpdateType_OS
-var UpdateType_NETWORK = &sUpdateType_NETWORK
-var UpdateType_SIZE = &sUpdateType_SIZE
-
-var UpdateValue = &sUpdateValue
-var UpdateValue_OSUpdateSettings = &sUpdateValue_OSUpdateSettings
-
-var UserDoesNotExistException = &sUserDoesNotExistException
-var UserDoesNotExistException_Message = &sUserDoesNotExistException_Message
-var UserDoesNotExistException_RequestId = &sUserDoesNotExistException_RequestId
-
-var _UserName = &s_UserName
-
-var _UserPassword = &s_UserPassword
-
-var _UseSameUsername = &s_UseSameUsername
-
-var _VpcId = &s_VpcId
-
-var AcceptSharedDirectoryRequest = &sAcceptSharedDirectoryRequest
-var AcceptSharedDirectoryRequest_SharedDirectoryId = &sAcceptSharedDirectoryRequest_SharedDirectoryId
-
-var AcceptSharedDirectoryResult = &sAcceptSharedDirectoryResult
-var AcceptSharedDirectoryResult_SharedDirectory = &sAcceptSharedDirectoryResult_SharedDirectory
-
-var AddIpRoutesRequest = &sAddIpRoutesRequest
-var AddIpRoutesRequest_DirectoryId = &sAddIpRoutesRequest_DirectoryId
-var AddIpRoutesRequest_IpRoutes = &sAddIpRoutesRequest_IpRoutes
-var AddIpRoutesRequest_UpdateSecurityGroupForDirectoryControllers = &sAddIpRoutesRequest_UpdateSecurityGroupForDirectoryControllers
-
-var AddIpRoutesResult = &sAddIpRoutesResult
-
-var AddRegionRequest = &sAddRegionRequest
-var AddRegionRequest_DirectoryId = &sAddRegionRequest_DirectoryId
-var AddRegionRequest_RegionName = &sAddRegionRequest_RegionName
-var AddRegionRequest_VPCSettings = &sAddRegionRequest_VPCSettings
-
-var AddRegionResult = &sAddRegionResult
-
-var AddTagsToResourceRequest = &sAddTagsToResourceRequest
-var AddTagsToResourceRequest_ResourceId = &sAddTagsToResourceRequest_ResourceId
-var AddTagsToResourceRequest_Tags = &sAddTagsToResourceRequest_Tags
-
-var AddTagsToResourceResult = &sAddTagsToResourceResult
-
-var CancelSchemaExtensionRequest = &sCancelSchemaExtensionRequest
-var CancelSchemaExtensionRequest_DirectoryId = &sCancelSchemaExtensionRequest_DirectoryId
-var CancelSchemaExtensionRequest_SchemaExtensionId = &sCancelSchemaExtensionRequest_SchemaExtensionId
-
-var CancelSchemaExtensionResult = &sCancelSchemaExtensionResult
-
-var ConnectDirectoryRequest = &sConnectDirectoryRequest
-var ConnectDirectoryRequest_Name = &sConnectDirectoryRequest_Name
-var ConnectDirectoryRequest_ShortName = &sConnectDirectoryRequest_ShortName
-var ConnectDirectoryRequest_Password = &sConnectDirectoryRequest_Password
-var ConnectDirectoryRequest_Description = &sConnectDirectoryRequest_Description
-var ConnectDirectoryRequest_Size = &sConnectDirectoryRequest_Size
-var ConnectDirectoryRequest_ConnectSettings = &sConnectDirectoryRequest_ConnectSettings
-var ConnectDirectoryRequest_Tags = &sConnectDirectoryRequest_Tags
-var ConnectDirectoryRequest_NetworkType = &sConnectDirectoryRequest_NetworkType
-
-var ConnectDirectoryResult = &sConnectDirectoryResult
-var ConnectDirectoryResult_DirectoryId = &sConnectDirectoryResult_DirectoryId
-
-var CreateAliasRequest = &sCreateAliasRequest
-var CreateAliasRequest_DirectoryId = &sCreateAliasRequest_DirectoryId
-var CreateAliasRequest_Alias = &sCreateAliasRequest_Alias
-
-var CreateAliasResult = &sCreateAliasResult
-var CreateAliasResult_DirectoryId = &sCreateAliasResult_DirectoryId
-var CreateAliasResult_Alias = &sCreateAliasResult_Alias
-
-var CreateComputerRequest = &sCreateComputerRequest
-var CreateComputerRequest_DirectoryId = &sCreateComputerRequest_DirectoryId
-var CreateComputerRequest_ComputerName = &sCreateComputerRequest_ComputerName
-var CreateComputerRequest_Password = &sCreateComputerRequest_Password
-var CreateComputerRequest_OrganizationalUnitDistinguishedName = &sCreateComputerRequest_OrganizationalUnitDistinguishedName
-var CreateComputerRequest_ComputerAttributes = &sCreateComputerRequest_ComputerAttributes
-
-var CreateComputerResult = &sCreateComputerResult
-var CreateComputerResult_Computer = &sCreateComputerResult_Computer
-
-var CreateConditionalForwarderRequest = &sCreateConditionalForwarderRequest
-var CreateConditionalForwarderRequest_DirectoryId = &sCreateConditionalForwarderRequest_DirectoryId
-var CreateConditionalForwarderRequest_RemoteDomainName = &sCreateConditionalForwarderRequest_RemoteDomainName
-var CreateConditionalForwarderRequest_DnsIpAddrs = &sCreateConditionalForwarderRequest_DnsIpAddrs
-var CreateConditionalForwarderRequest_DnsIpv6Addrs = &sCreateConditionalForwarderRequest_DnsIpv6Addrs
-
-var CreateConditionalForwarderResult = &sCreateConditionalForwarderResult
-
-var CreateDirectoryRequest = &sCreateDirectoryRequest
-var CreateDirectoryRequest_Name = &sCreateDirectoryRequest_Name
-var CreateDirectoryRequest_ShortName = &sCreateDirectoryRequest_ShortName
-var CreateDirectoryRequest_Password = &sCreateDirectoryRequest_Password
-var CreateDirectoryRequest_Description = &sCreateDirectoryRequest_Description
-var CreateDirectoryRequest_Size = &sCreateDirectoryRequest_Size
-var CreateDirectoryRequest_VpcSettings = &sCreateDirectoryRequest_VpcSettings
-var CreateDirectoryRequest_Tags = &sCreateDirectoryRequest_Tags
-var CreateDirectoryRequest_NetworkType = &sCreateDirectoryRequest_NetworkType
-
-var CreateDirectoryResult = &sCreateDirectoryResult
-var CreateDirectoryResult_DirectoryId = &sCreateDirectoryResult_DirectoryId
-
-var CreateHybridADRequest = &sCreateHybridADRequest
-var CreateHybridADRequest_SecretArn = &sCreateHybridADRequest_SecretArn
-var CreateHybridADRequest_AssessmentId = &sCreateHybridADRequest_AssessmentId
-var CreateHybridADRequest_Tags = &sCreateHybridADRequest_Tags
-
-var CreateHybridADResult = &sCreateHybridADResult
-var CreateHybridADResult_DirectoryId = &sCreateHybridADResult_DirectoryId
-
-var CreateLogSubscriptionRequest = &sCreateLogSubscriptionRequest
-var CreateLogSubscriptionRequest_DirectoryId = &sCreateLogSubscriptionRequest_DirectoryId
-var CreateLogSubscriptionRequest_LogGroupName = &sCreateLogSubscriptionRequest_LogGroupName
-
-var CreateLogSubscriptionResult = &sCreateLogSubscriptionResult
-
-var CreateMicrosoftADRequest = &sCreateMicrosoftADRequest
-var CreateMicrosoftADRequest_Name = &sCreateMicrosoftADRequest_Name
-var CreateMicrosoftADRequest_ShortName = &sCreateMicrosoftADRequest_ShortName
-var CreateMicrosoftADRequest_Password = &sCreateMicrosoftADRequest_Password
-var CreateMicrosoftADRequest_Description = &sCreateMicrosoftADRequest_Description
-var CreateMicrosoftADRequest_VpcSettings = &sCreateMicrosoftADRequest_VpcSettings
-var CreateMicrosoftADRequest_Edition = &sCreateMicrosoftADRequest_Edition
-var CreateMicrosoftADRequest_Tags = &sCreateMicrosoftADRequest_Tags
-var CreateMicrosoftADRequest_NetworkType = &sCreateMicrosoftADRequest_NetworkType
-
-var CreateMicrosoftADResult = &sCreateMicrosoftADResult
-var CreateMicrosoftADResult_DirectoryId = &sCreateMicrosoftADResult_DirectoryId
-
-var CreateSnapshotRequest = &sCreateSnapshotRequest
-var CreateSnapshotRequest_DirectoryId = &sCreateSnapshotRequest_DirectoryId
-var CreateSnapshotRequest_Name = &sCreateSnapshotRequest_Name
-
-var CreateSnapshotResult = &sCreateSnapshotResult
-var CreateSnapshotResult_SnapshotId = &sCreateSnapshotResult_SnapshotId
-
-var CreateTrustRequest = &sCreateTrustRequest
-var CreateTrustRequest_DirectoryId = &sCreateTrustRequest_DirectoryId
-var CreateTrustRequest_RemoteDomainName = &sCreateTrustRequest_RemoteDomainName
-var CreateTrustRequest_TrustPassword = &sCreateTrustRequest_TrustPassword
-var CreateTrustRequest_TrustDirection = &sCreateTrustRequest_TrustDirection
-var CreateTrustRequest_TrustType = &sCreateTrustRequest_TrustType
-var CreateTrustRequest_ConditionalForwarderIpAddrs = &sCreateTrustRequest_ConditionalForwarderIpAddrs
-var CreateTrustRequest_ConditionalForwarderIpv6Addrs = &sCreateTrustRequest_ConditionalForwarderIpv6Addrs
-var CreateTrustRequest_SelectiveAuth = &sCreateTrustRequest_SelectiveAuth
-
-var CreateTrustResult = &sCreateTrustResult
-var CreateTrustResult_TrustId = &sCreateTrustResult_TrustId
-
-var DeleteADAssessmentRequest = &sDeleteADAssessmentRequest
-var DeleteADAssessmentRequest_AssessmentId = &sDeleteADAssessmentRequest_AssessmentId
-
-var DeleteADAssessmentResult = &sDeleteADAssessmentResult
-var DeleteADAssessmentResult_AssessmentId = &sDeleteADAssessmentResult_AssessmentId
-
-var DeleteConditionalForwarderRequest = &sDeleteConditionalForwarderRequest
-var DeleteConditionalForwarderRequest_DirectoryId = &sDeleteConditionalForwarderRequest_DirectoryId
-var DeleteConditionalForwarderRequest_RemoteDomainName = &sDeleteConditionalForwarderRequest_RemoteDomainName
-
-var DeleteConditionalForwarderResult = &sDeleteConditionalForwarderResult
-
-var DeleteDirectoryRequest = &sDeleteDirectoryRequest
-var DeleteDirectoryRequest_DirectoryId = &sDeleteDirectoryRequest_DirectoryId
-
-var DeleteDirectoryResult = &sDeleteDirectoryResult
-var DeleteDirectoryResult_DirectoryId = &sDeleteDirectoryResult_DirectoryId
-
-var DeleteLogSubscriptionRequest = &sDeleteLogSubscriptionRequest
-var DeleteLogSubscriptionRequest_DirectoryId = &sDeleteLogSubscriptionRequest_DirectoryId
-
-var DeleteLogSubscriptionResult = &sDeleteLogSubscriptionResult
-
-var DeleteSnapshotRequest = &sDeleteSnapshotRequest
-var DeleteSnapshotRequest_SnapshotId = &sDeleteSnapshotRequest_SnapshotId
-
-var DeleteSnapshotResult = &sDeleteSnapshotResult
-var DeleteSnapshotResult_SnapshotId = &sDeleteSnapshotResult_SnapshotId
-
-var DeleteTrustRequest = &sDeleteTrustRequest
-var DeleteTrustRequest_TrustId = &sDeleteTrustRequest_TrustId
-var DeleteTrustRequest_DeleteAssociatedConditionalForwarder = &sDeleteTrustRequest_DeleteAssociatedConditionalForwarder
-
-var DeleteTrustResult = &sDeleteTrustResult
-var DeleteTrustResult_TrustId = &sDeleteTrustResult_TrustId
-
-var DeregisterCertificateRequest = &sDeregisterCertificateRequest
-var DeregisterCertificateRequest_DirectoryId = &sDeregisterCertificateRequest_DirectoryId
-var DeregisterCertificateRequest_CertificateId = &sDeregisterCertificateRequest_CertificateId
-
-var DeregisterCertificateResult = &sDeregisterCertificateResult
-
-var DeregisterEventTopicRequest = &sDeregisterEventTopicRequest
-var DeregisterEventTopicRequest_DirectoryId = &sDeregisterEventTopicRequest_DirectoryId
-var DeregisterEventTopicRequest_TopicName = &sDeregisterEventTopicRequest_TopicName
-
-var DeregisterEventTopicResult = &sDeregisterEventTopicResult
-
-var DescribeADAssessmentRequest = &sDescribeADAssessmentRequest
-var DescribeADAssessmentRequest_AssessmentId = &sDescribeADAssessmentRequest_AssessmentId
-
-var DescribeADAssessmentResult = &sDescribeADAssessmentResult
-var DescribeADAssessmentResult_Assessment = &sDescribeADAssessmentResult_Assessment
-var DescribeADAssessmentResult_AssessmentReports = &sDescribeADAssessmentResult_AssessmentReports
-
-var DescribeCAEnrollmentPolicyRequest = &sDescribeCAEnrollmentPolicyRequest
-var DescribeCAEnrollmentPolicyRequest_DirectoryId = &sDescribeCAEnrollmentPolicyRequest_DirectoryId
-
-var DescribeCAEnrollmentPolicyResult = &sDescribeCAEnrollmentPolicyResult
-var DescribeCAEnrollmentPolicyResult_DirectoryId = &sDescribeCAEnrollmentPolicyResult_DirectoryId
-var DescribeCAEnrollmentPolicyResult_PcaConnectorArn = &sDescribeCAEnrollmentPolicyResult_PcaConnectorArn
-var DescribeCAEnrollmentPolicyResult_CaEnrollmentPolicyStatus = &sDescribeCAEnrollmentPolicyResult_CaEnrollmentPolicyStatus
-var DescribeCAEnrollmentPolicyResult_LastUpdatedDateTime = &sDescribeCAEnrollmentPolicyResult_LastUpdatedDateTime
-var DescribeCAEnrollmentPolicyResult_CaEnrollmentPolicyStatusReason = &sDescribeCAEnrollmentPolicyResult_CaEnrollmentPolicyStatusReason
-
-var DescribeCertificateRequest = &sDescribeCertificateRequest
-var DescribeCertificateRequest_DirectoryId = &sDescribeCertificateRequest_DirectoryId
-var DescribeCertificateRequest_CertificateId = &sDescribeCertificateRequest_CertificateId
-
-var DescribeCertificateResult = &sDescribeCertificateResult
-var DescribeCertificateResult_Certificate = &sDescribeCertificateResult_Certificate
-
-var DescribeClientAuthenticationSettingsRequest = &sDescribeClientAuthenticationSettingsRequest
-var DescribeClientAuthenticationSettingsRequest_DirectoryId = &sDescribeClientAuthenticationSettingsRequest_DirectoryId
-var DescribeClientAuthenticationSettingsRequest_Type = &sDescribeClientAuthenticationSettingsRequest_Type
-var DescribeClientAuthenticationSettingsRequest_NextToken = &sDescribeClientAuthenticationSettingsRequest_NextToken
-var DescribeClientAuthenticationSettingsRequest_Limit = &sDescribeClientAuthenticationSettingsRequest_Limit
-
-var DescribeClientAuthenticationSettingsResult = &sDescribeClientAuthenticationSettingsResult
-var DescribeClientAuthenticationSettingsResult_ClientAuthenticationSettingsInfo = &sDescribeClientAuthenticationSettingsResult_ClientAuthenticationSettingsInfo
-var DescribeClientAuthenticationSettingsResult_NextToken = &sDescribeClientAuthenticationSettingsResult_NextToken
-
-var DescribeConditionalForwardersRequest = &sDescribeConditionalForwardersRequest
-var DescribeConditionalForwardersRequest_DirectoryId = &sDescribeConditionalForwardersRequest_DirectoryId
-var DescribeConditionalForwardersRequest_RemoteDomainNames = &sDescribeConditionalForwardersRequest_RemoteDomainNames
-
-var DescribeConditionalForwardersResult = &sDescribeConditionalForwardersResult
-var DescribeConditionalForwardersResult_ConditionalForwarders = &sDescribeConditionalForwardersResult_ConditionalForwarders
-
-var DescribeDirectoriesRequest = &sDescribeDirectoriesRequest
-var DescribeDirectoriesRequest_DirectoryIds = &sDescribeDirectoriesRequest_DirectoryIds
-var DescribeDirectoriesRequest_NextToken = &sDescribeDirectoriesRequest_NextToken
-var DescribeDirectoriesRequest_Limit = &sDescribeDirectoriesRequest_Limit
-
-var DescribeDirectoriesResult = &sDescribeDirectoriesResult
-var DescribeDirectoriesResult_DirectoryDescriptions = &sDescribeDirectoriesResult_DirectoryDescriptions
-var DescribeDirectoriesResult_NextToken = &sDescribeDirectoriesResult_NextToken
-
-var DescribeDirectoryDataAccessRequest = &sDescribeDirectoryDataAccessRequest
-var DescribeDirectoryDataAccessRequest_DirectoryId = &sDescribeDirectoryDataAccessRequest_DirectoryId
-
-var DescribeDirectoryDataAccessResult = &sDescribeDirectoryDataAccessResult
-var DescribeDirectoryDataAccessResult_DataAccessStatus = &sDescribeDirectoryDataAccessResult_DataAccessStatus
-
-var DescribeDomainControllersRequest = &sDescribeDomainControllersRequest
-var DescribeDomainControllersRequest_DirectoryId = &sDescribeDomainControllersRequest_DirectoryId
-var DescribeDomainControllersRequest_DomainControllerIds = &sDescribeDomainControllersRequest_DomainControllerIds
-var DescribeDomainControllersRequest_NextToken = &sDescribeDomainControllersRequest_NextToken
-var DescribeDomainControllersRequest_Limit = &sDescribeDomainControllersRequest_Limit
-
-var DescribeDomainControllersResult = &sDescribeDomainControllersResult
-var DescribeDomainControllersResult_DomainControllers = &sDescribeDomainControllersResult_DomainControllers
-var DescribeDomainControllersResult_NextToken = &sDescribeDomainControllersResult_NextToken
-
-var DescribeEventTopicsRequest = &sDescribeEventTopicsRequest
-var DescribeEventTopicsRequest_DirectoryId = &sDescribeEventTopicsRequest_DirectoryId
-var DescribeEventTopicsRequest_TopicNames = &sDescribeEventTopicsRequest_TopicNames
-
-var DescribeEventTopicsResult = &sDescribeEventTopicsResult
-var DescribeEventTopicsResult_EventTopics = &sDescribeEventTopicsResult_EventTopics
-
-var DescribeHybridADUpdateRequest = &sDescribeHybridADUpdateRequest
-var DescribeHybridADUpdateRequest_DirectoryId = &sDescribeHybridADUpdateRequest_DirectoryId
-var DescribeHybridADUpdateRequest_UpdateType = &sDescribeHybridADUpdateRequest_UpdateType
-var DescribeHybridADUpdateRequest_NextToken = &sDescribeHybridADUpdateRequest_NextToken
-
-var DescribeHybridADUpdateResult = &sDescribeHybridADUpdateResult
-var DescribeHybridADUpdateResult_UpdateActivities = &sDescribeHybridADUpdateResult_UpdateActivities
-var DescribeHybridADUpdateResult_NextToken = &sDescribeHybridADUpdateResult_NextToken
-
-var DescribeLDAPSSettingsRequest = &sDescribeLDAPSSettingsRequest
-var DescribeLDAPSSettingsRequest_DirectoryId = &sDescribeLDAPSSettingsRequest_DirectoryId
-var DescribeLDAPSSettingsRequest_Type = &sDescribeLDAPSSettingsRequest_Type
-var DescribeLDAPSSettingsRequest_NextToken = &sDescribeLDAPSSettingsRequest_NextToken
-var DescribeLDAPSSettingsRequest_Limit = &sDescribeLDAPSSettingsRequest_Limit
-
-var DescribeLDAPSSettingsResult = &sDescribeLDAPSSettingsResult
-var DescribeLDAPSSettingsResult_LDAPSSettingsInfo = &sDescribeLDAPSSettingsResult_LDAPSSettingsInfo
-var DescribeLDAPSSettingsResult_NextToken = &sDescribeLDAPSSettingsResult_NextToken
-
-var DescribeRegionsRequest = &sDescribeRegionsRequest
-var DescribeRegionsRequest_DirectoryId = &sDescribeRegionsRequest_DirectoryId
-var DescribeRegionsRequest_RegionName = &sDescribeRegionsRequest_RegionName
-var DescribeRegionsRequest_NextToken = &sDescribeRegionsRequest_NextToken
-
-var DescribeRegionsResult = &sDescribeRegionsResult
-var DescribeRegionsResult_RegionsDescription = &sDescribeRegionsResult_RegionsDescription
-var DescribeRegionsResult_NextToken = &sDescribeRegionsResult_NextToken
-
-var DescribeSettingsRequest = &sDescribeSettingsRequest
-var DescribeSettingsRequest_DirectoryId = &sDescribeSettingsRequest_DirectoryId
-var DescribeSettingsRequest_Status = &sDescribeSettingsRequest_Status
-var DescribeSettingsRequest_NextToken = &sDescribeSettingsRequest_NextToken
-
-var DescribeSettingsResult = &sDescribeSettingsResult
-var DescribeSettingsResult_DirectoryId = &sDescribeSettingsResult_DirectoryId
-var DescribeSettingsResult_SettingEntries = &sDescribeSettingsResult_SettingEntries
-var DescribeSettingsResult_NextToken = &sDescribeSettingsResult_NextToken
-
-var DescribeSharedDirectoriesRequest = &sDescribeSharedDirectoriesRequest
-var DescribeSharedDirectoriesRequest_OwnerDirectoryId = &sDescribeSharedDirectoriesRequest_OwnerDirectoryId
-var DescribeSharedDirectoriesRequest_SharedDirectoryIds = &sDescribeSharedDirectoriesRequest_SharedDirectoryIds
-var DescribeSharedDirectoriesRequest_NextToken = &sDescribeSharedDirectoriesRequest_NextToken
-var DescribeSharedDirectoriesRequest_Limit = &sDescribeSharedDirectoriesRequest_Limit
-
-var DescribeSharedDirectoriesResult = &sDescribeSharedDirectoriesResult
-var DescribeSharedDirectoriesResult_SharedDirectories = &sDescribeSharedDirectoriesResult_SharedDirectories
-var DescribeSharedDirectoriesResult_NextToken = &sDescribeSharedDirectoriesResult_NextToken
-
-var DescribeSnapshotsRequest = &sDescribeSnapshotsRequest
-var DescribeSnapshotsRequest_DirectoryId = &sDescribeSnapshotsRequest_DirectoryId
-var DescribeSnapshotsRequest_SnapshotIds = &sDescribeSnapshotsRequest_SnapshotIds
-var DescribeSnapshotsRequest_NextToken = &sDescribeSnapshotsRequest_NextToken
-var DescribeSnapshotsRequest_Limit = &sDescribeSnapshotsRequest_Limit
-
-var DescribeSnapshotsResult = &sDescribeSnapshotsResult
-var DescribeSnapshotsResult_Snapshots = &sDescribeSnapshotsResult_Snapshots
-var DescribeSnapshotsResult_NextToken = &sDescribeSnapshotsResult_NextToken
-
-var DescribeTrustsRequest = &sDescribeTrustsRequest
-var DescribeTrustsRequest_DirectoryId = &sDescribeTrustsRequest_DirectoryId
-var DescribeTrustsRequest_TrustIds = &sDescribeTrustsRequest_TrustIds
-var DescribeTrustsRequest_NextToken = &sDescribeTrustsRequest_NextToken
-var DescribeTrustsRequest_Limit = &sDescribeTrustsRequest_Limit
-
-var DescribeTrustsResult = &sDescribeTrustsResult
-var DescribeTrustsResult_Trusts = &sDescribeTrustsResult_Trusts
-var DescribeTrustsResult_NextToken = &sDescribeTrustsResult_NextToken
-
-var DescribeUpdateDirectoryRequest = &sDescribeUpdateDirectoryRequest
-var DescribeUpdateDirectoryRequest_DirectoryId = &sDescribeUpdateDirectoryRequest_DirectoryId
-var DescribeUpdateDirectoryRequest_UpdateType = &sDescribeUpdateDirectoryRequest_UpdateType
-var DescribeUpdateDirectoryRequest_RegionName = &sDescribeUpdateDirectoryRequest_RegionName
-var DescribeUpdateDirectoryRequest_NextToken = &sDescribeUpdateDirectoryRequest_NextToken
-
-var DescribeUpdateDirectoryResult = &sDescribeUpdateDirectoryResult
-var DescribeUpdateDirectoryResult_UpdateActivities = &sDescribeUpdateDirectoryResult_UpdateActivities
-var DescribeUpdateDirectoryResult_NextToken = &sDescribeUpdateDirectoryResult_NextToken
-
-var DisableCAEnrollmentPolicyRequest = &sDisableCAEnrollmentPolicyRequest
-var DisableCAEnrollmentPolicyRequest_DirectoryId = &sDisableCAEnrollmentPolicyRequest_DirectoryId
-
-var DisableCAEnrollmentPolicyResult = &sDisableCAEnrollmentPolicyResult
-
-var DisableClientAuthenticationRequest = &sDisableClientAuthenticationRequest
-var DisableClientAuthenticationRequest_DirectoryId = &sDisableClientAuthenticationRequest_DirectoryId
-var DisableClientAuthenticationRequest_Type = &sDisableClientAuthenticationRequest_Type
-
-var DisableClientAuthenticationResult = &sDisableClientAuthenticationResult
-
-var DisableDirectoryDataAccessRequest = &sDisableDirectoryDataAccessRequest
-var DisableDirectoryDataAccessRequest_DirectoryId = &sDisableDirectoryDataAccessRequest_DirectoryId
-
-var DisableDirectoryDataAccessResult = &sDisableDirectoryDataAccessResult
-
-var DisableLDAPSRequest = &sDisableLDAPSRequest
-var DisableLDAPSRequest_DirectoryId = &sDisableLDAPSRequest_DirectoryId
-var DisableLDAPSRequest_Type = &sDisableLDAPSRequest_Type
-
-var DisableLDAPSResult = &sDisableLDAPSResult
-
-var DisableRadiusRequest = &sDisableRadiusRequest
-var DisableRadiusRequest_DirectoryId = &sDisableRadiusRequest_DirectoryId
-
-var DisableRadiusResult = &sDisableRadiusResult
-
-var DisableSsoRequest = &sDisableSsoRequest
-var DisableSsoRequest_DirectoryId = &sDisableSsoRequest_DirectoryId
-var DisableSsoRequest_UserName = &sDisableSsoRequest_UserName
-var DisableSsoRequest_Password = &sDisableSsoRequest_Password
-
-var DisableSsoResult = &sDisableSsoResult
-
-var EnableCAEnrollmentPolicyRequest = &sEnableCAEnrollmentPolicyRequest
-var EnableCAEnrollmentPolicyRequest_DirectoryId = &sEnableCAEnrollmentPolicyRequest_DirectoryId
-var EnableCAEnrollmentPolicyRequest_PcaConnectorArn = &sEnableCAEnrollmentPolicyRequest_PcaConnectorArn
-
-var EnableCAEnrollmentPolicyResult = &sEnableCAEnrollmentPolicyResult
-
-var EnableClientAuthenticationRequest = &sEnableClientAuthenticationRequest
-var EnableClientAuthenticationRequest_DirectoryId = &sEnableClientAuthenticationRequest_DirectoryId
-var EnableClientAuthenticationRequest_Type = &sEnableClientAuthenticationRequest_Type
-
-var EnableClientAuthenticationResult = &sEnableClientAuthenticationResult
-
-var EnableDirectoryDataAccessRequest = &sEnableDirectoryDataAccessRequest
-var EnableDirectoryDataAccessRequest_DirectoryId = &sEnableDirectoryDataAccessRequest_DirectoryId
-
-var EnableDirectoryDataAccessResult = &sEnableDirectoryDataAccessResult
-
-var EnableLDAPSRequest = &sEnableLDAPSRequest
-var EnableLDAPSRequest_DirectoryId = &sEnableLDAPSRequest_DirectoryId
-var EnableLDAPSRequest_Type = &sEnableLDAPSRequest_Type
-
-var EnableLDAPSResult = &sEnableLDAPSResult
-
-var EnableRadiusRequest = &sEnableRadiusRequest
-var EnableRadiusRequest_DirectoryId = &sEnableRadiusRequest_DirectoryId
-var EnableRadiusRequest_RadiusSettings = &sEnableRadiusRequest_RadiusSettings
-
-var EnableRadiusResult = &sEnableRadiusResult
-
-var EnableSsoRequest = &sEnableSsoRequest
-var EnableSsoRequest_DirectoryId = &sEnableSsoRequest_DirectoryId
-var EnableSsoRequest_UserName = &sEnableSsoRequest_UserName
-var EnableSsoRequest_Password = &sEnableSsoRequest_Password
-
-var EnableSsoResult = &sEnableSsoResult
-
-var GetDirectoryLimitsRequest = &sGetDirectoryLimitsRequest
-
-var GetDirectoryLimitsResult = &sGetDirectoryLimitsResult
-var GetDirectoryLimitsResult_DirectoryLimits = &sGetDirectoryLimitsResult_DirectoryLimits
-
-var GetSnapshotLimitsRequest = &sGetSnapshotLimitsRequest
-var GetSnapshotLimitsRequest_DirectoryId = &sGetSnapshotLimitsRequest_DirectoryId
-
-var GetSnapshotLimitsResult = &sGetSnapshotLimitsResult
-var GetSnapshotLimitsResult_SnapshotLimits = &sGetSnapshotLimitsResult_SnapshotLimits
-
-var ListADAssessmentsRequest = &sListADAssessmentsRequest
-var ListADAssessmentsRequest_DirectoryId = &sListADAssessmentsRequest_DirectoryId
-var ListADAssessmentsRequest_NextToken = &sListADAssessmentsRequest_NextToken
-var ListADAssessmentsRequest_Limit = &sListADAssessmentsRequest_Limit
-
-var ListADAssessmentsResult = &sListADAssessmentsResult
-var ListADAssessmentsResult_Assessments = &sListADAssessmentsResult_Assessments
-var ListADAssessmentsResult_NextToken = &sListADAssessmentsResult_NextToken
-
-var ListCertificatesRequest = &sListCertificatesRequest
-var ListCertificatesRequest_DirectoryId = &sListCertificatesRequest_DirectoryId
-var ListCertificatesRequest_NextToken = &sListCertificatesRequest_NextToken
-var ListCertificatesRequest_Limit = &sListCertificatesRequest_Limit
-
-var ListCertificatesResult = &sListCertificatesResult
-var ListCertificatesResult_NextToken = &sListCertificatesResult_NextToken
-var ListCertificatesResult_CertificatesInfo = &sListCertificatesResult_CertificatesInfo
-
-var ListIpRoutesRequest = &sListIpRoutesRequest
-var ListIpRoutesRequest_DirectoryId = &sListIpRoutesRequest_DirectoryId
-var ListIpRoutesRequest_NextToken = &sListIpRoutesRequest_NextToken
-var ListIpRoutesRequest_Limit = &sListIpRoutesRequest_Limit
-
-var ListIpRoutesResult = &sListIpRoutesResult
-var ListIpRoutesResult_IpRoutesInfo = &sListIpRoutesResult_IpRoutesInfo
-var ListIpRoutesResult_NextToken = &sListIpRoutesResult_NextToken
-
-var ListLogSubscriptionsRequest = &sListLogSubscriptionsRequest
-var ListLogSubscriptionsRequest_DirectoryId = &sListLogSubscriptionsRequest_DirectoryId
-var ListLogSubscriptionsRequest_NextToken = &sListLogSubscriptionsRequest_NextToken
-var ListLogSubscriptionsRequest_Limit = &sListLogSubscriptionsRequest_Limit
-
-var ListLogSubscriptionsResult = &sListLogSubscriptionsResult
-var ListLogSubscriptionsResult_LogSubscriptions = &sListLogSubscriptionsResult_LogSubscriptions
-var ListLogSubscriptionsResult_NextToken = &sListLogSubscriptionsResult_NextToken
-
-var ListSchemaExtensionsRequest = &sListSchemaExtensionsRequest
-var ListSchemaExtensionsRequest_DirectoryId = &sListSchemaExtensionsRequest_DirectoryId
-var ListSchemaExtensionsRequest_NextToken = &sListSchemaExtensionsRequest_NextToken
-var ListSchemaExtensionsRequest_Limit = &sListSchemaExtensionsRequest_Limit
-
-var ListSchemaExtensionsResult = &sListSchemaExtensionsResult
-var ListSchemaExtensionsResult_SchemaExtensionsInfo = &sListSchemaExtensionsResult_SchemaExtensionsInfo
-var ListSchemaExtensionsResult_NextToken = &sListSchemaExtensionsResult_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceId = &sListTagsForResourceRequest_ResourceId
-var ListTagsForResourceRequest_NextToken = &sListTagsForResourceRequest_NextToken
-var ListTagsForResourceRequest_Limit = &sListTagsForResourceRequest_Limit
-
-var ListTagsForResourceResult = &sListTagsForResourceResult
-var ListTagsForResourceResult_Tags = &sListTagsForResourceResult_Tags
-var ListTagsForResourceResult_NextToken = &sListTagsForResourceResult_NextToken
-
-var RegisterCertificateRequest = &sRegisterCertificateRequest
-var RegisterCertificateRequest_DirectoryId = &sRegisterCertificateRequest_DirectoryId
-var RegisterCertificateRequest_CertificateData = &sRegisterCertificateRequest_CertificateData
-var RegisterCertificateRequest_Type = &sRegisterCertificateRequest_Type
-var RegisterCertificateRequest_ClientCertAuthSettings = &sRegisterCertificateRequest_ClientCertAuthSettings
-
-var RegisterCertificateResult = &sRegisterCertificateResult
-var RegisterCertificateResult_CertificateId = &sRegisterCertificateResult_CertificateId
-
-var RegisterEventTopicRequest = &sRegisterEventTopicRequest
-var RegisterEventTopicRequest_DirectoryId = &sRegisterEventTopicRequest_DirectoryId
-var RegisterEventTopicRequest_TopicName = &sRegisterEventTopicRequest_TopicName
-
-var RegisterEventTopicResult = &sRegisterEventTopicResult
-
-var RejectSharedDirectoryRequest = &sRejectSharedDirectoryRequest
-var RejectSharedDirectoryRequest_SharedDirectoryId = &sRejectSharedDirectoryRequest_SharedDirectoryId
-
-var RejectSharedDirectoryResult = &sRejectSharedDirectoryResult
-var RejectSharedDirectoryResult_SharedDirectoryId = &sRejectSharedDirectoryResult_SharedDirectoryId
-
-var RemoveIpRoutesRequest = &sRemoveIpRoutesRequest
-var RemoveIpRoutesRequest_DirectoryId = &sRemoveIpRoutesRequest_DirectoryId
-var RemoveIpRoutesRequest_CidrIps = &sRemoveIpRoutesRequest_CidrIps
-var RemoveIpRoutesRequest_CidrIpv6s = &sRemoveIpRoutesRequest_CidrIpv6s
-
-var RemoveIpRoutesResult = &sRemoveIpRoutesResult
-
-var RemoveRegionRequest = &sRemoveRegionRequest
-var RemoveRegionRequest_DirectoryId = &sRemoveRegionRequest_DirectoryId
-
-var RemoveRegionResult = &sRemoveRegionResult
-
-var RemoveTagsFromResourceRequest = &sRemoveTagsFromResourceRequest
-var RemoveTagsFromResourceRequest_ResourceId = &sRemoveTagsFromResourceRequest_ResourceId
-var RemoveTagsFromResourceRequest_TagKeys = &sRemoveTagsFromResourceRequest_TagKeys
-
-var RemoveTagsFromResourceResult = &sRemoveTagsFromResourceResult
-
-var ResetUserPasswordRequest = &sResetUserPasswordRequest
-var ResetUserPasswordRequest_DirectoryId = &sResetUserPasswordRequest_DirectoryId
-var ResetUserPasswordRequest_UserName = &sResetUserPasswordRequest_UserName
-var ResetUserPasswordRequest_NewPassword = &sResetUserPasswordRequest_NewPassword
-
-var ResetUserPasswordResult = &sResetUserPasswordResult
-
-var RestoreFromSnapshotRequest = &sRestoreFromSnapshotRequest
-var RestoreFromSnapshotRequest_SnapshotId = &sRestoreFromSnapshotRequest_SnapshotId
-
-var RestoreFromSnapshotResult = &sRestoreFromSnapshotResult
-
-var ShareDirectoryRequest = &sShareDirectoryRequest
-var ShareDirectoryRequest_DirectoryId = &sShareDirectoryRequest_DirectoryId
-var ShareDirectoryRequest_ShareNotes = &sShareDirectoryRequest_ShareNotes
-var ShareDirectoryRequest_ShareTarget = &sShareDirectoryRequest_ShareTarget
-var ShareDirectoryRequest_ShareMethod = &sShareDirectoryRequest_ShareMethod
-
-var ShareDirectoryResult = &sShareDirectoryResult
-var ShareDirectoryResult_SharedDirectoryId = &sShareDirectoryResult_SharedDirectoryId
-
-var StartADAssessmentRequest = &sStartADAssessmentRequest
-var StartADAssessmentRequest_AssessmentConfiguration = &sStartADAssessmentRequest_AssessmentConfiguration
-var StartADAssessmentRequest_DirectoryId = &sStartADAssessmentRequest_DirectoryId
-
-var StartADAssessmentResult = &sStartADAssessmentResult
-var StartADAssessmentResult_AssessmentId = &sStartADAssessmentResult_AssessmentId
-
-var StartSchemaExtensionRequest = &sStartSchemaExtensionRequest
-var StartSchemaExtensionRequest_DirectoryId = &sStartSchemaExtensionRequest_DirectoryId
-var StartSchemaExtensionRequest_CreateSnapshotBeforeSchemaExtension = &sStartSchemaExtensionRequest_CreateSnapshotBeforeSchemaExtension
-var StartSchemaExtensionRequest_LdifContent = &sStartSchemaExtensionRequest_LdifContent
-var StartSchemaExtensionRequest_Description = &sStartSchemaExtensionRequest_Description
-
-var StartSchemaExtensionResult = &sStartSchemaExtensionResult
-var StartSchemaExtensionResult_SchemaExtensionId = &sStartSchemaExtensionResult_SchemaExtensionId
-
-var UnshareDirectoryRequest = &sUnshareDirectoryRequest
-var UnshareDirectoryRequest_DirectoryId = &sUnshareDirectoryRequest_DirectoryId
-var UnshareDirectoryRequest_UnshareTarget = &sUnshareDirectoryRequest_UnshareTarget
-
-var UnshareDirectoryResult = &sUnshareDirectoryResult
-var UnshareDirectoryResult_SharedDirectoryId = &sUnshareDirectoryResult_SharedDirectoryId
-
-var UpdateConditionalForwarderRequest = &sUpdateConditionalForwarderRequest
-var UpdateConditionalForwarderRequest_DirectoryId = &sUpdateConditionalForwarderRequest_DirectoryId
-var UpdateConditionalForwarderRequest_RemoteDomainName = &sUpdateConditionalForwarderRequest_RemoteDomainName
-var UpdateConditionalForwarderRequest_DnsIpAddrs = &sUpdateConditionalForwarderRequest_DnsIpAddrs
-var UpdateConditionalForwarderRequest_DnsIpv6Addrs = &sUpdateConditionalForwarderRequest_DnsIpv6Addrs
-
-var UpdateConditionalForwarderResult = &sUpdateConditionalForwarderResult
-
-var UpdateDirectorySetupRequest = &sUpdateDirectorySetupRequest
-var UpdateDirectorySetupRequest_DirectoryId = &sUpdateDirectorySetupRequest_DirectoryId
-var UpdateDirectorySetupRequest_UpdateType = &sUpdateDirectorySetupRequest_UpdateType
-var UpdateDirectorySetupRequest_OSUpdateSettings = &sUpdateDirectorySetupRequest_OSUpdateSettings
-var UpdateDirectorySetupRequest_DirectorySizeUpdateSettings = &sUpdateDirectorySetupRequest_DirectorySizeUpdateSettings
-var UpdateDirectorySetupRequest_NetworkUpdateSettings = &sUpdateDirectorySetupRequest_NetworkUpdateSettings
-var UpdateDirectorySetupRequest_CreateSnapshotBeforeUpdate = &sUpdateDirectorySetupRequest_CreateSnapshotBeforeUpdate
-
-var UpdateDirectorySetupResult = &sUpdateDirectorySetupResult
-
-var UpdateHybridADRequest = &sUpdateHybridADRequest
-var UpdateHybridADRequest_DirectoryId = &sUpdateHybridADRequest_DirectoryId
-var UpdateHybridADRequest_HybridAdministratorAccountUpdate = &sUpdateHybridADRequest_HybridAdministratorAccountUpdate
-var UpdateHybridADRequest_SelfManagedInstancesSettings = &sUpdateHybridADRequest_SelfManagedInstancesSettings
-
-var UpdateHybridADResult = &sUpdateHybridADResult
-var UpdateHybridADResult_DirectoryId = &sUpdateHybridADResult_DirectoryId
-var UpdateHybridADResult_AssessmentId = &sUpdateHybridADResult_AssessmentId
-
-var UpdateNumberOfDomainControllersRequest = &sUpdateNumberOfDomainControllersRequest
-var UpdateNumberOfDomainControllersRequest_DirectoryId = &sUpdateNumberOfDomainControllersRequest_DirectoryId
-var UpdateNumberOfDomainControllersRequest_DesiredNumber = &sUpdateNumberOfDomainControllersRequest_DesiredNumber
-
-var UpdateNumberOfDomainControllersResult = &sUpdateNumberOfDomainControllersResult
-
-var UpdateRadiusRequest = &sUpdateRadiusRequest
-var UpdateRadiusRequest_DirectoryId = &sUpdateRadiusRequest_DirectoryId
-var UpdateRadiusRequest_RadiusSettings = &sUpdateRadiusRequest_RadiusSettings
-
-var UpdateRadiusResult = &sUpdateRadiusResult
-
-var UpdateSettingsRequest = &sUpdateSettingsRequest
-var UpdateSettingsRequest_DirectoryId = &sUpdateSettingsRequest_DirectoryId
-var UpdateSettingsRequest_Settings = &sUpdateSettingsRequest_Settings
-
-var UpdateSettingsResult = &sUpdateSettingsResult
-var UpdateSettingsResult_DirectoryId = &sUpdateSettingsResult_DirectoryId
-
-var UpdateTrustRequest = &sUpdateTrustRequest
-var UpdateTrustRequest_TrustId = &sUpdateTrustRequest_TrustId
-var UpdateTrustRequest_SelectiveAuth = &sUpdateTrustRequest_SelectiveAuth
-
-var UpdateTrustResult = &sUpdateTrustResult
-var UpdateTrustResult_RequestId = &sUpdateTrustResult_RequestId
-var UpdateTrustResult_TrustId = &sUpdateTrustResult_TrustId
-
-var VerifyTrustRequest = &sVerifyTrustRequest
-var VerifyTrustRequest_TrustId = &sVerifyTrustRequest_TrustId
-
-var VerifyTrustResult = &sVerifyTrustResult
-var VerifyTrustResult_TrustId = &sVerifyTrustResult_TrustId
-
-var DirectoryService_20150416 = &smithy.ServiceSchema{Schema: &s_DirectoryService_20150416, Version: "2015-04-16"}
+var smfdm = s(&imfdm, nil, nil, kO, &emfdm)
+var saVVn = s(&iaVVn, nil, nil, kO, &eaVVn)
+var sFb97 = s(&iFb97, nil, nil, kO, &eFb97)
+var sFgki = s(&iFgki, nil, nil, kO, &eFgki)
+var sTGmh = s(&iTGmh, nil, nil, kO, &eTGmh)
+var sCvpg = s(&iCvpg, nil, nil, kO, &eCvpg)
+var svstQ = s(&ivstQ, nil, nil, kO, &evstQ)
+var sC45V = s(&iC45V, nil, nil, kO, &eC45V)
+var sgsLj = s(&igsLj, nil, nil, kO, &egsLj)
+var sdCiY = s(&idCiY, nil, nil, kO, &edCiY)
+var sc4Dt = s(&ic4Dt, nil, nil, kO, &ec4Dt)
+var sBccH = s(&iBccH, nil, nil, kO, &eBccH)
+var sCGCR = s(&iCGCR, nil, nil, kO, &eCGCR)
+var sJjzZ = s(&iJjzZ, nil, nil, kO, &eJjzZ)
+var sYbNl = s(&iYbNl, nil, nil, kO, &eYbNl)
+var sasMv = s(&iasMv, nil, nil, kO, &easMv)
+var soWBg = s(&ioWBg, nil, nil, kO, &eoWBg)
+var sKDbL = s(&iKDbL, nil, nil, kO, &eKDbL)
+var sXX3h = s(&iXX3h, nil, nil, kO, &eXX3h)
+var s8VSY = s(&i8VSY, nil, nil, kO, &e8VSY)
+var sSuMK = s(&iSuMK, nil, nil, kO, &eSuMK)
+var srATv = s(&irATv, nil, nil, kO, &erATv)
+var sbacH = s(&ibacH, nil, nil, kO, &ebacH)
+var sS9v8 = s(&iS9v8, nil, nil, kO, &eS9v8)
+var svd1q = s(&ivd1q, nil, nil, kO, &evd1q)
+var saDSW = s(&iaDSW, nil, nil, kO, &eaDSW)
+var sLP6P = s(&iLP6P, nil, nil, kO, &eLP6P)
+var scisW = s(&icisW, nil, nil, kO, &ecisW)
+var sQGYw = s(&iQGYw, nil, nil, kO, &eQGYw)
+var swego = s(&iwego, nil, nil, kO, &ewego)
+var sHC3q = s(&iHC3q, nil, nil, kO, &eHC3q)
+var sj09N = s(&ij09N, nil, nil, kO, &ej09N)
+var sZFXv = s(&iZFXv, nil, nil, kO, &eZFXv)
+var s1Fig = s(&i1Fig, nil, nil, kO, &e1Fig)
+var seZwq = s(&ieZwq, nil, nil, kO, &eeZwq)
+var sQOzH = s(&iQOzH, nil, nil, kO, &eQOzH)
+var sqHTy = s(&iqHTy, nil, nil, kO, &eqHTy)
+var sEsFM = s(&iEsFM, nil, nil, kO, &eEsFM)
+var s6kf5 = s(&i6kf5, nil, nil, kO, &e6kf5)
+var sS9NW = s(&iS9NW, nil, nil, kO, &eS9NW)
+var s9eFE = s(&i9eFE, nil, nil, kO, &e9eFE)
+var sYbvo = s(&iYbvo, nil, nil, kO, &eYbvo)
+var s2VYR = s(&i2VYR, nil, nil, kO, &e2VYR)
+var sQIbV = s(&iQIbV, nil, nil, kO, &eQIbV)
+var sZFTY = s(&iZFTY, nil, nil, kO, &eZFTY)
+var sCBok = s(&iCBok, nil, nil, kO, &eCBok)
+var sarcS = s(&iarcS, nil, nil, kO, &earcS)
+var sY2QU = s(&iY2QU, nil, nil, kO, &eY2QU)
+var sjYYw = s(&ijYYw, nil, nil, kO, &ejYYw)
+var sV01L = s(&iV01L, nil, nil, kO, &eV01L)
+var sxb27 = s(&ixb27, nil, nil, kO, &exb27)
+var s6Et7 = s(&i6Et7, nil, nil, kO, &e6Et7)
+var sdFL6 = s(&idFL6, nil, nil, kO, &edFL6)
+var sVtBj = s(&iVtBj, nil, nil, kO, &eVtBj)
+var saTUX = s(&iaTUX, nil, nil, kO, &eaTUX)
+var sgfHD = s(&igfHD, nil, nil, kO, &egfHD)
+var s3ebU = s(&i3ebU, nil, nil, kO, &e3ebU)
+var shXEw = s(&ihXEw, nil, nil, kO, &ehXEw)
+var sZrCK = s(&iZrCK, nil, nil, kO, &eZrCK)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var srRhp = s(&irRhp, nil, nil, kO, &erRhp)
+var su8Ko = s(&iu8Ko, nil, nil, kO, &eu8Ko)
+var sjZb3 = s(&ijZb3, nil, nil, kO, &ejZb3)
+var sVxss = s(&iVxss, nil, nil, kO, &eVxss)
+var sgQvH = s(&igQvH, nil, nil, kO, &egQvH)
+var s3MxE = s(&i3MxE, nil, nil, kO, &e3MxE)
+var sU4ew = s(&iU4ew, nil, nil, kO, &eU4ew)
+var skADl = s(&ikADl, nil, nil, kO, &ekADl)
+var seJtZ = s(&ieJtZ, nil, nil, kO, &eeJtZ)
+var sYX2G = s(&iYX2G, nil, nil, kO, &eYX2G)
+var sJAtS = s(&iJAtS, nil, nil, kO, &eJAtS)
+var sDJkB = s(&iDJkB, nil, nil, kO, &eDJkB)
+var sqqMP = s(&iqqMP, nil, nil, kO, &eqqMP)
+var sGth3 = s(&iGth3, nil, nil, kO, &eGth3)
+var sOoNS = s(&iOoNS, nil, nil, kO, &eOoNS)
+var svtu0 = s(&ivtu0, nil, nil, kO, &evtu0)
+var sy3K3 = s(&iy3K3, nil, nil, kO, &ey3K3)
+var sYbjK = s(&iYbjK, nil, nil, kO, &eYbjK)
+var shXRq = s(&ihXRq, nil, nil, kO, &ehXRq)
+var sBrLs = s(&iBrLs, nil, nil, kO, &eBrLs)
+var sLx4h = s(&iLx4h, nil, &t1, kV, &eLx4h)
+var srhKV = s(&irhKV, &mrhKV, &t2, kT, &erhKV)
+var sxSnA = f("Message", &i9iqi, nil, nil, ks, &exSnA)
+var sEUtv = f("RequestId", &iq0Uy, nil, nil, ks, &eEUtv)
+var sHbqq = s(&iHbqq, nil, nil, ks, &eHbqq)
+var sHGVn = s(&iHGVn, &mHGVn, &t2, kT, &eHGVn)
+var sWrHV = f("Message", &i9iqi, nil, nil, ks, &eWrHV)
+var svqjN = f("RequestId", &iq0Uy, nil, nil, ks, &evqjN)
+var sbQ1c = s(&ibQ1c, nil, nil, kt, &ebQ1c)
+var s02Lc = s(&i02Lc, &m02Lc, nil, kL, &e02Lc)
+var s3xg7 = f("member", &iBeaJ, nil, nil, ks, &e3xg7)
+var skKGj = s(&ikKGj, nil, nil, ks, &ekKGj)
+var sib9q = s(&iib9q, &mib9q, nil, kT, &eib9q)
+var s40ua = f("AssessmentId", &ip24h, nil, nil, ks, &e40ua)
+var sJTPC = f("DirectoryId", &iPvzt, nil, nil, ks, &eJTPC)
+var syPOQ = f("DnsName", &iApD6, nil, nil, ks, &eyPOQ)
+var snP1V = f("StartTime", &iCEqn, nil, nil, kt, &enP1V)
+var sXBze = f("LastUpdateDateTime", &i9LzS, nil, nil, kt, &eXBze)
+var sayq0 = f("Status", &i1kkV, nil, nil, ks, &eayq0)
+var sUTsS = f("StatusCode", &ig5SH, nil, nil, ks, &eUTsS)
+var smyEY = f("StatusReason", &iAoca, nil, nil, ks, &emyEY)
+var sy4JR = f("CustomerDnsIps", &i8bkg, &m8bkg, nil, kL, &ey4JR)
+var sZOrz = f("VpcId", &ibhaQ, nil, nil, ks, &eZOrz)
+var s2Ilh = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &e2Ilh)
+var sMphL = f("SecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eMphL)
+var sPKNr = f("SelfManagedInstanceIds", &iZ98B, &mZ98B, nil, kL, &ePKNr)
+var s09Do = f("ReportType", &iixZD, nil, nil, ks, &e09Do)
+var snutZ = f("Version", &iKloV, nil, nil, ks, &enutZ)
+var sMDU3 = s(&iMDU3, &mMDU3, nil, kT, &eMDU3)
+var syMz4 = f("CustomerDnsIps", &i8bkg, &m8bkg, nil, kL, &eyMz4)
+var sNNdY = f("DnsName", &iApD6, nil, nil, ks, &eNNdY)
+var sRPJz = f("VpcSettings", &ix0qk, &mx0qk, nil, kT, &eRPJz)
+var s6YCt = f("InstanceIds", &iZ98B, &mZ98B, nil, kL, &e6YCt)
+var sh1gC = f("SecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eh1gC)
+var sp24h = s(&ip24h, nil, nil, ks, &ep24h)
+var s96FE = s(&i96FE, nil, nil, ks, &e96FE)
+var sZ98B = s(&iZ98B, &mZ98B, nil, kL, &eZ98B)
+var sE4LU = f("member", &i96FE, nil, nil, ks, &eE4LU)
+var shPzi = s(&ihPzi, nil, nil, ki, &ehPzi)
+var snf4Q = s(&inf4Q, &mnf4Q, nil, kT, &enf4Q)
+var sfz5o = f("DomainControllerIp", &iYWbn, nil, nil, ks, &efz5o)
+var st1sm = f("Validations", &iy08K, &my08K, nil, kL, &et1sm)
+var sQjuj = s(&iQjuj, &mQjuj, nil, kL, &eQjuj)
+var suAzH = f("member", &inf4Q, &mnf4Q, nil, kT, &euAzH)
+var sixZD = s(&iixZD, nil, nil, ks, &eixZD)
+var soEam = s(&ioEam, &moEam, nil, kL, &eoEam)
+var sj84w = f("member", &iDAXC, &mDAXC, nil, kT, &ej84w)
+var sCEqn = s(&iCEqn, nil, nil, kt, &eCEqn)
+var s1kkV = s(&i1kkV, nil, nil, ks, &e1kkV)
+var sg5SH = s(&ig5SH, nil, nil, ks, &eg5SH)
+var sAoca = s(&iAoca, nil, nil, ks, &eAoca)
+var sDAXC = s(&iDAXC, &mDAXC, nil, kT, &eDAXC)
+var sTxoS = f("AssessmentId", &ip24h, nil, nil, ks, &eTxoS)
+var sDBrM = f("DirectoryId", &iPvzt, nil, nil, ks, &eDBrM)
+var sLTXi = f("DnsName", &iApD6, nil, nil, ks, &eLTXi)
+var smlZa = f("StartTime", &iCEqn, nil, nil, kt, &emlZa)
+var sS0X1 = f("LastUpdateDateTime", &i9LzS, nil, nil, kt, &eS0X1)
+var sTZpN = f("Status", &i1kkV, nil, nil, ks, &eTZpN)
+var sCaZd = f("CustomerDnsIps", &i8bkg, &m8bkg, nil, kL, &eCaZd)
+var sncZm = f("ReportType", &iixZD, nil, nil, ks, &encZm)
+var sS73w = s(&iS73w, &mS73w, nil, kT, &eS73w)
+var suf9t = f("Category", &iF6jm, nil, nil, ks, &euf9t)
+var sWmc4 = f("Name", &iHjEP, nil, nil, ks, &eWmc4)
+var shBxw = f("Status", &iSBSC, nil, nil, ks, &ehBxw)
+var s9XDF = f("StatusCode", &iPWeC, nil, nil, ks, &e9XDF)
+var s876F = f("StatusReason", &iknGR, nil, nil, ks, &e876F)
+var sgWpJ = f("StartTime", &isIQQ, nil, nil, kt, &egWpJ)
+var sSGwr = f("LastUpdateDateTime", &isIQQ, nil, nil, kt, &eSGwr)
+var sF6jm = s(&iF6jm, nil, nil, ks, &eF6jm)
+var sHjEP = s(&iHjEP, nil, nil, ks, &eHjEP)
+var sy08K = s(&iy08K, &my08K, nil, kL, &ey08K)
+var sEBk4 = f("member", &iS73w, &mS73w, nil, kT, &eEBk4)
+var sSBSC = s(&iSBSC, nil, nil, ks, &eSBSC)
+var sPWeC = s(&iPWeC, nil, nil, ks, &ePWeC)
+var sknGR = s(&iknGR, nil, nil, ks, &eknGR)
+var ssIQQ = s(&isIQQ, nil, nil, kt, &esIQQ)
+var sKloV = s(&iKloV, nil, nil, ks, &eKloV)
+var s1mJU = s(&i1mJU, &m1mJU, nil, kT, &e1mJU)
+var sGM4D = f("Name", &iZPlI, nil, nil, ks, &eGM4D)
+var sdyJT = f("Value", &ie00n, nil, nil, ks, &edyJT)
+var sZPlI = s(&iZPlI, nil, nil, ks, &eZPlI)
+var sOwgy = s(&iOwgy, &mOwgy, nil, kL, &eOwgy)
+var si5WA = f("member", &i1mJU, &m1mJU, nil, kT, &ei5WA)
+var se00n = s(&ie00n, nil, nil, ks, &ee00n)
+var sTFrK = s(&iTFrK, &mTFrK, &t2, kT, &eTFrK)
+var sPySU = f("Message", &i9iqi, nil, nil, ks, &ePySU)
+var s7lAK = f("RequestId", &iq0Uy, nil, nil, ks, &e7lAK)
+var s9WlG = s(&i9WlG, nil, nil, ks, &e9WlG)
+var stdYk = s(&itdYk, &mtdYk, nil, kL, &etdYk)
+var sfJJ5 = f("member", &i9WlG, nil, nil, ks, &efJJ5)
+var sxfNY = s(&ixfNY, &mxfNY, nil, ke, &exfNY)
+var sg4wL = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eg4wL)
+var shaJZ = f("SUCCESS", &pUnit, nil, nil, kT, &ehaJZ)
+var sqvw5 = f("FAILED", &pUnit, nil, nil, kT, &eqvw5)
+var s3dgK = f("DISABLING", &pUnit, nil, nil, kT, &e3dgK)
+var swgOO = f("DISABLED", &pUnit, nil, nil, kT, &ewgOO)
+var sjEZe = f("IMPAIRED", &pUnit, nil, nil, kT, &ejEZe)
+var srkEI = s(&irkEI, nil, nil, ks, &erkEI)
+var s0cLm = s(&i0cLm, &m0cLm, nil, kT, &e0cLm)
+var suWR8 = f("CertificateId", &ibB1m, nil, nil, ks, &euWR8)
+var suWHN = f("State", &i6Os9, &m6Os9, nil, ke, &euWHN)
+var sUEau = f("StateReason", &iTm2g, nil, nil, ks, &eUEau)
+var sCKp8 = f("CommonName", &itCjn, nil, nil, ks, &eCKp8)
+var sVEzm = f("RegisteredDateTime", &iunqI, nil, nil, kt, &eVEzm)
+var sXY1j = f("ExpiryDateTime", &ibRPu, nil, nil, kt, &eXY1j)
+var s25W9 = f("Type", &iApBQ, &mApBQ, nil, ke, &e25W9)
+var sU4SY = f("ClientCertAuthSettings", &iZ7v2, &mZ7v2, nil, kT, &eU4SY)
+var sPKEx = s(&iPKEx, &mPKEx, &t2, kT, &ePKEx)
+var s2xVP = f("Message", &i9iqi, nil, nil, ks, &e2xVP)
+var sfgt0 = f("RequestId", &iq0Uy, nil, nil, ks, &efgt0)
+var stCjn = s(&itCjn, nil, nil, ks, &etCjn)
+var sHUf2 = s(&iHUf2, nil, nil, ks, &eHUf2)
+var saONd = s(&iaONd, &maONd, &t2, kT, &eaONd)
+var sZ8yA = f("Message", &i9iqi, nil, nil, ks, &eZ8yA)
+var sKKFC = f("RequestId", &iq0Uy, nil, nil, ks, &eKKFC)
+var sbRPu = s(&ibRPu, nil, nil, kt, &ebRPu)
+var sbB1m = s(&ibB1m, nil, nil, ks, &ebB1m)
+var sIHxy = s(&iIHxy, &mIHxy, nil, kT, &eIHxy)
+var ssY51 = f("CertificateId", &ibB1m, nil, nil, ks, &esY51)
+var s5GJ7 = f("CommonName", &itCjn, nil, nil, ks, &e5GJ7)
+var sWJgg = f("State", &i6Os9, &m6Os9, nil, ke, &eWJgg)
+var sYrcL = f("ExpiryDateTime", &ibRPu, nil, nil, kt, &eYrcL)
+var sBOwm = f("Type", &iApBQ, &mApBQ, nil, ke, &eBOwm)
+var sI5Dv = s(&iI5Dv, &mI5Dv, &t2, kT, &eI5Dv)
+var sNtfv = f("Message", &i9iqi, nil, nil, ks, &eNtfv)
+var sqyVo = f("RequestId", &iq0Uy, nil, nil, ks, &eqyVo)
+var s0bLJ = s(&i0bLJ, &m0bLJ, &t2, kT, &e0bLJ)
+var st8Qy = f("Message", &i9iqi, nil, nil, ks, &et8Qy)
+var sVAEi = f("RequestId", &iq0Uy, nil, nil, ks, &eVAEi)
+var sunqI = s(&iunqI, nil, nil, kt, &eunqI)
+var srEc8 = s(&irEc8, &mrEc8, nil, kL, &erEc8)
+var sDlqB = f("member", &iIHxy, &mIHxy, nil, kT, &eDlqB)
+var s6Os9 = s(&i6Os9, &m6Os9, nil, ke, &e6Os9)
+var svdi4 = f("REGISTERING", &pUnit, nil, nil, kT, &evdi4)
+var sqzhx = f("REGISTERED", &pUnit, nil, nil, kT, &eqzhx)
+var saMs2 = f("REGISTER_FAILED", &pUnit, nil, nil, kT, &eaMs2)
+var sYjEi = f("DEREGISTERING", &pUnit, nil, nil, kT, &eYjEi)
+var sE7PJ = f("DEREGISTERED", &pUnit, nil, nil, kT, &eE7PJ)
+var sO65v = f("DEREGISTER_FAILED", &pUnit, nil, nil, kT, &eO65v)
+var sTm2g = s(&iTm2g, nil, nil, ks, &eTm2g)
+var sApBQ = s(&iApBQ, &mApBQ, nil, ke, &eApBQ)
+var sXmAt = f("CLIENT_CERT_AUTH", &pUnit, nil, nil, kT, &eXmAt)
+var spWFD = f("CLIENT_LDAPS", &pUnit, nil, nil, kT, &epWFD)
+var sOBwS = s(&iOBwS, nil, nil, ks, &eOBwS)
+var sfEpU = s(&ifEpU, &mfEpU, nil, kL, &efEpU)
+var sCATz = f("member", &iOBwS, nil, nil, ks, &eCATz)
+var s5JTU = s(&i5JTU, nil, nil, ks, &e5JTU)
+var sGNw4 = s(&iGNw4, &mGNw4, nil, kL, &eGNw4)
+var sbtrK = f("member", &i5JTU, nil, nil, ks, &ebtrK)
+var sbEDW = s(&ibEDW, &mbEDW, nil, kT, &ebEDW)
+var s6iTs = f("Type", &iKiZo, &mKiZo, nil, ke, &e6iTs)
+var sLzV7 = f("Status", &i891H, &m891H, nil, ke, &eLzV7)
+var snYsK = f("LastUpdatedDateTime", &iEPvI, nil, nil, kt, &enYsK)
+var sUakt = s(&iUakt, &mUakt, nil, kL, &eUakt)
+var sYIvd = f("member", &ibEDW, &mbEDW, nil, kT, &eYIvd)
+var s891H = s(&i891H, &m891H, nil, ke, &e891H)
+var suowX = f("ENABLED", &pUnit, nil, nil, kT, &euowX)
+var sAbvF = f("DISABLED", &pUnit, nil, nil, kT, &eAbvF)
+var sKiZo = s(&iKiZo, &mKiZo, nil, ke, &eKiZo)
+var sAcqo = f("SMART_CARD", &pUnit, nil, nil, kT, &eAcqo)
+var saBhD = f("SMART_CARD_OR_PASSWORD", &pUnit, nil, nil, kT, &eaBhD)
+var sZ7v2 = s(&iZ7v2, &mZ7v2, nil, kT, &eZ7v2)
+var sUEFV = f("OCSPUrl", &iYySW, nil, nil, ks, &eUEFV)
+var siO5p = s(&iiO5p, &miO5p, &t2, kT, &eiO5p)
+var syCp1 = f("Message", &i9iqi, nil, nil, ks, &eyCp1)
+var slg5D = f("RequestId", &iq0Uy, nil, nil, ks, &elg5D)
+var sA0Ia = s(&iA0Ia, nil, nil, kz, &eA0Ia)
+var seqA5 = s(&ieqA5, &meqA5, nil, kT, &eeqA5)
+var s5Br3 = f("ComputerId", &iBmi5, nil, nil, ks, &e5Br3)
+var sJLBJ = f("ComputerName", &ifCgF, nil, nil, ks, &eJLBJ)
+var scJBQ = f("ComputerAttributes", &iOwgy, &mOwgy, nil, kL, &ecJBQ)
+var sfCgF = s(&ifCgF, nil, nil, ks, &efCgF)
+var s9UAJ = s(&i9UAJ, nil, &t3, ks, &e9UAJ)
+var s9gHe = s(&i9gHe, &m9gHe, nil, kT, &e9gHe)
+var s7APx = f("RemoteDomainName", &i6Ls9, nil, nil, ks, &e7APx)
+var sDSge = f("DnsIpAddrs", &iLyjI, &mLyjI, nil, kL, &eDSge)
+var syuvV = f("DnsIpv6Addrs", &i3X4K, &m3X4K, nil, kL, &eyuvV)
+var sbnPG = f("ReplicationScope", &i195c, &m195c, nil, ke, &ebnPG)
+var sHrI3 = s(&iHrI3, &mHrI3, nil, kL, &eHrI3)
+var sP8lD = f("member", &i9gHe, &m9gHe, nil, kT, &eP8lD)
+var sLNhr = s(&iLNhr, nil, nil, kz, &eLNhr)
+var svVMZ = s(&ivVMZ, nil, &t3, ks, &evVMZ)
+var sIuXl = s(&iIuXl, nil, nil, kt, &eIuXl)
+var s0JEh = s(&i0JEh, nil, nil, kz, &e0JEh)
+var s3Tx0 = s(&i3Tx0, nil, nil, kz, &e3Tx0)
+var s8bkg = s(&i8bkg, &m8bkg, nil, kL, &e8bkg)
+var stSgY = f("member", &iYWbn, nil, nil, ks, &etSgY)
+var sjSm3 = s(&ijSm3, nil, nil, ks, &ejSm3)
+var sH4cK = s(&iH4cK, nil, nil, ks, &eH4cK)
+var sY2I2 = s(&iY2I2, &mY2I2, nil, ke, &eY2I2)
+var ssCCO = f("DISABLED", &pUnit, nil, nil, kT, &esCCO)
+var sDqsq = f("DISABLING", &pUnit, nil, nil, kT, &eDqsq)
+var skywx = f("ENABLED", &pUnit, nil, nil, kT, &ekywx)
+var sZvrB = f("ENABLING", &pUnit, nil, nil, kT, &eZvrB)
+var sB2HQ = f("FAILED", &pUnit, nil, nil, kT, &eB2HQ)
+var s9XtT = s(&i9XtT, nil, nil, kz, &e9XtT)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var snkJu = s(&inkJu, nil, nil, ki, &enkJu)
+var sS7m7 = s(&iS7m7, &mS7m7, &t2, kT, &eS7m7)
+var sfkBq = f("Message", &i9iqi, nil, nil, ks, &efkBq)
+var syyrs = f("RequestId", &iq0Uy, nil, nil, ks, &eyyrs)
+var s5aie = s(&i5aie, &m5aie, &t2, kT, &e5aie)
+var sGvGM = f("Message", &i9iqi, nil, nil, ks, &eGvGM)
+var sLjXa = f("RequestId", &iq0Uy, nil, nil, ks, &eLjXa)
+var s278a = s(&i278a, nil, nil, ks, &e278a)
+var snUtW = s(&inUtW, nil, nil, ks, &enUtW)
+var scFrt = s(&icFrt, nil, nil, kt, &ecFrt)
+var sOfyp = s(&iOfyp, nil, nil, kt, &eOfyp)
+var s7VeB = s(&i7VeB, nil, nil, ks, &e7VeB)
+var s46rV = s(&i46rV, &m46rV, nil, kM, &e46rV)
+var sq1Ci = f("key", &iBeaJ, nil, nil, ks, &eq1Ci)
+var seQNR = f("value", &iAH37, &mAH37, nil, ke, &eeQNR)
+var s1STr = s(&i1STr, nil, nil, ks, &e1STr)
+var sXKA5 = s(&iXKA5, nil, nil, ks, &eXKA5)
+var s3MmL = s(&i3MmL, nil, nil, ks, &e3MmL)
+var sAH37 = s(&iAH37, &mAH37, nil, ke, &eAH37)
+var srIew = f("REQUESTED", &pUnit, nil, nil, kT, &erIew)
+var sg3zc = f("UPDATING", &pUnit, nil, nil, kT, &eg3zc)
+var sGwyB = f("UPDATED", &pUnit, nil, nil, kT, &eGwyB)
+var sJlWj = f("FAILED", &pUnit, nil, nil, kT, &eJlWj)
+var spYcb = f("DEFAULT", &pUnit, nil, nil, kT, &epYcb)
+var sJfv6 = s(&iJfv6, &mJfv6, nil, kT, &eJfv6)
+var sNFOG = f("VpcId", &ibhaQ, nil, nil, ks, &eNFOG)
+var sKBzr = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &eKBzr)
+var scQ6f = f("CustomerDnsIps", &iLyjI, &mLyjI, nil, kL, &ecQ6f)
+var s1T8t = f("CustomerDnsIpsV6", &i3X4K, &m3X4K, nil, kL, &e1T8t)
+var sRCpw = f("CustomerUserName", &ic8tB, nil, nil, ks, &eRCpw)
+var sEJEf = s(&iEJEf, &mEJEf, nil, kT, &eEJEf)
+var sIweQ = f("VpcId", &ibhaQ, nil, nil, ks, &eIweQ)
+var sVbYw = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &eVbYw)
+var s1ppd = f("CustomerUserName", &ic8tB, nil, nil, ks, &e1ppd)
+var sGDpB = f("SecurityGroupId", &iGTa8, nil, nil, ks, &eGDpB)
+var siR9K = f("AvailabilityZones", &itdYk, &mtdYk, nil, kL, &eiR9K)
+var sM7QR = f("ConnectIps", &il0JA, &ml0JA, nil, kL, &eM7QR)
+var sho1r = f("ConnectIpsV6", &iFGmW, &mFGmW, nil, kL, &eho1r)
+var s3PUH = s(&i3PUH, &m3PUH, nil, kT, &e3PUH)
+var syTje = f("DirectoryId", &iPvzt, nil, nil, ks, &eyTje)
+var saEgK = f("Name", &iApD6, nil, nil, ks, &eaEgK)
+var s7kop = f("ShortName", &inVcX, nil, nil, ks, &e7kop)
+var siWna = f("Size", &itidm, &mtidm, nil, ke, &eiWna)
+var sPj3L = f("Edition", &iNffv, &mNffv, nil, ke, &ePj3L)
+var sWdaJ = f("Alias", &ikKGj, nil, nil, ks, &eWdaJ)
+var sBMt6 = f("AccessUrl", &iHbqq, nil, nil, ks, &eBMt6)
+var sM7Zs = f("Description", &iaKgY, nil, nil, ks, &eM7Zs)
+var spNiS = f("DnsIpAddrs", &iLyjI, &mLyjI, nil, kL, &epNiS)
+var spiJF = f("DnsIpv6Addrs", &i3X4K, &m3X4K, nil, kL, &epiJF)
+var snobf = f("Stage", &ic1dd, &mc1dd, nil, ke, &enobf)
+var siMjN = f("ShareStatus", &iaYu0, &maYu0, nil, ke, &eiMjN)
+var sqc2t = f("ShareMethod", &i02yz, &m02yz, nil, ke, &eqc2t)
+var srNrG = f("ShareNotes", &it7ph, nil, &t4, ks, &erNrG)
+var ssKpT = f("LaunchTime", &iKtzh, nil, nil, kt, &esKpT)
+var s4LLQ = f("StageLastUpdatedDateTime", &iEPvI, nil, nil, kt, &e4LLQ)
+var syk0h = f("Type", &i9C4y, &m9C4y, nil, ke, &eyk0h)
+var sw4bI = f("VpcSettings", &i4R1o, &m4R1o, nil, kT, &ew4bI)
+var stmG9 = f("ConnectSettings", &iEJEf, &mEJEf, nil, kT, &etmG9)
+var s6hdQ = f("RadiusSettings", &iJ4rK, &mJ4rK, nil, kT, &e6hdQ)
+var swy0l = f("RadiusStatus", &iZ4V5, &mZ4V5, nil, ke, &ewy0l)
+var sGPbk = f("StageReason", &ivnuF, nil, nil, ks, &eGPbk)
+var ssIl3 = f("SsoEnabled", &iax9b, nil, nil, kz, &esIl3)
+var sPaE5 = f("DesiredNumberOfDomainControllers", &inkJu, nil, nil, ki, &ePaE5)
+var sZzk7 = f("OwnerDirectoryDescription", &ilXRl, &mlXRl, nil, kT, &eZzk7)
+var sK56N = f("RegionsInfo", &ivXTQ, &mvXTQ, nil, kT, &eK56N)
+var s2yhy = f("OsVersion", &iQggF, &mQggF, nil, ke, &e2yhy)
+var sjCYV = f("HybridSettings", &iBKr7, &mBKr7, nil, kT, &ejCYV)
+var sskt5 = f("NetworkType", &iK960, &mK960, nil, ke, &eskt5)
+var shSbh = s(&ihSbh, &mhSbh, nil, kL, &ehSbh)
+var sUYzY = f("member", &i3PUH, &m3PUH, nil, kT, &eUYzY)
+var sQ7kP = s(&iQ7kP, &mQ7kP, &t2, kT, &eQ7kP)
+var sNE9V = f("Message", &i9iqi, nil, nil, ks, &eNE9V)
+var sut7w = f("RequestId", &iq0Uy, nil, nil, ks, &eut7w)
+var sNffv = s(&iNffv, &mNffv, nil, ke, &eNffv)
+var sSs6h = f("ENTERPRISE", &pUnit, nil, nil, kT, &eSs6h)
+var sbS5M = f("STANDARD", &pUnit, nil, nil, kT, &ebS5M)
+var shaEn = f("HYBRID", &pUnit, nil, nil, kT, &ehaEn)
+var sPvzt = s(&iPvzt, nil, nil, ks, &ePvzt)
+var sGPHa = s(&iGPHa, &mGPHa, nil, kL, &eGPHa)
+var sRUNO = f("member", &iPvzt, nil, nil, ks, &eRUNO)
+var sOX74 = s(&iOX74, &mOX74, &t2, kT, &eOX74)
+var swph9 = f("Message", &i9iqi, nil, nil, ks, &ewph9)
+var sSlKR = f("RequestId", &iq0Uy, nil, nil, ks, &eSlKR)
+var syEm8 = s(&iyEm8, &myEm8, &t2, kT, &eyEm8)
+var spyp8 = f("Message", &i9iqi, nil, nil, ks, &epyp8)
+var sa2kD = f("RequestId", &iq0Uy, nil, nil, ks, &ea2kD)
+var sgdZr = s(&igdZr, &mgdZr, nil, kT, &egdZr)
+var s10VS = f("CloudOnlyDirectoriesLimit", &iDCUW, nil, nil, ki, &e10VS)
+var sgWCS = f("CloudOnlyDirectoriesCurrentCount", &iDCUW, nil, nil, ki, &egWCS)
+var sHrSh = f("CloudOnlyDirectoriesLimitReached", &iA0Ia, nil, nil, kz, &eHrSh)
+var sciwD = f("CloudOnlyMicrosoftADLimit", &iDCUW, nil, nil, ki, &eciwD)
+var sVYof = f("CloudOnlyMicrosoftADCurrentCount", &iDCUW, nil, nil, ki, &eVYof)
+var sVyQY = f("CloudOnlyMicrosoftADLimitReached", &iA0Ia, nil, nil, kz, &eVyQY)
+var sm7cX = f("ConnectedDirectoriesLimit", &iDCUW, nil, nil, ki, &em7cX)
+var syYyn = f("ConnectedDirectoriesCurrentCount", &iDCUW, nil, nil, ki, &eyYyn)
+var sX9ca = f("ConnectedDirectoriesLimitReached", &iLNhr, nil, nil, kz, &eX9ca)
+var sApD6 = s(&iApD6, nil, nil, ks, &eApD6)
+var sWYdB = s(&iWYdB, &mWYdB, &t2, kT, &eWYdB)
+var ssyBy = f("Message", &i9iqi, nil, nil, ks, &esyBy)
+var srtgl = f("RequestId", &iq0Uy, nil, nil, ks, &ertgl)
+var snVcX = s(&inVcX, nil, nil, ks, &enVcX)
+var stidm = s(&itidm, &mtidm, nil, ke, &etidm)
+var suQSB = f("SMALL", &pUnit, nil, nil, kT, &euQSB)
+var sMK37 = f("LARGE", &pUnit, nil, nil, kT, &eMK37)
+var s9ioc = s(&i9ioc, &m9ioc, nil, kT, &e9ioc)
+var sdBSO = f("DirectorySize", &itidm, &mtidm, nil, ke, &edBSO)
+var sc1dd = s(&ic1dd, &mc1dd, nil, ke, &ec1dd)
+var s5HPN = f("REQUESTED", &pUnit, nil, nil, kT, &e5HPN)
+var s6O4w = f("CREATING", &pUnit, nil, nil, kT, &e6O4w)
+var suZDo = f("CREATED", &pUnit, nil, nil, kT, &euZDo)
+var sYobk = f("ACTIVE", &pUnit, nil, nil, kT, &eYobk)
+var sGjFc = f("INOPERABLE", &pUnit, nil, nil, kT, &eGjFc)
+var sSnOl = f("IMPAIRED", &pUnit, nil, nil, kT, &eSnOl)
+var scF2m = f("RESTORING", &pUnit, nil, nil, kT, &ecF2m)
+var sqZPT = f("RESTOREFAILED", &pUnit, nil, nil, kT, &eqZPT)
+var sxLOH = f("DELETING", &pUnit, nil, nil, kT, &exLOH)
+var sgCtB = f("DELETED", &pUnit, nil, nil, kT, &egCtB)
+var sxLnx = f("FAILED", &pUnit, nil, nil, kT, &exLnx)
+var si7nM = f("UPDATING", &pUnit, nil, nil, kT, &ei7nM)
+var s9C4y = s(&i9C4y, &m9C4y, nil, ke, &e9C4y)
+var sqayE = f("SIMPLE_AD", &pUnit, nil, nil, kT, &eqayE)
+var sZEUw = f("AD_CONNECTOR", &pUnit, nil, nil, kT, &eZEUw)
+var sumVf = f("MICROSOFT_AD", &pUnit, nil, nil, kT, &eumVf)
+var sICqR = f("SHARED_MICROSOFT_AD", &pUnit, nil, nil, kT, &eICqR)
+var sKmvW = s(&iKmvW, &mKmvW, &t2, kT, &eKmvW)
+var s3HxG = f("Message", &i9iqi, nil, nil, ks, &e3HxG)
+var sGb6p = f("RequestId", &iq0Uy, nil, nil, ks, &eGb6p)
+var sx0qk = s(&ix0qk, &mx0qk, nil, kT, &ex0qk)
+var sE9zj = f("VpcId", &ibhaQ, nil, nil, ks, &eE9zj)
+var spLOK = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &epLOK)
+var s4R1o = s(&i4R1o, &m4R1o, nil, kT, &e4R1o)
+var sRKzw = f("VpcId", &ibhaQ, nil, nil, ks, &eRKzw)
+var snGZn = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &enGZn)
+var sbpLr = f("SecurityGroupId", &iGTa8, nil, nil, ks, &ebpLr)
+var s2p4E = f("AvailabilityZones", &itdYk, &mtdYk, nil, kL, &e2p4E)
+var sUucP = s(&iUucP, &mUucP, &t2, kT, &eUucP)
+var smAe9 = f("Message", &i9iqi, nil, nil, ks, &emAe9)
+var ssEFV = f("RequestId", &iq0Uy, nil, nil, ks, &esEFV)
+var sLyjI = s(&iLyjI, &mLyjI, nil, kL, &eLyjI)
+var sfSTY = f("member", &iYWbn, nil, nil, ks, &efSTY)
+var s3X4K = s(&i3X4K, &m3X4K, nil, kL, &e3X4K)
+var sIa3m = f("member", &iie67, nil, nil, ks, &eIa3m)
+var su3G1 = s(&iu3G1, &mu3G1, nil, kT, &eu3G1)
+var sBRMZ = f("DirectoryId", &iPvzt, nil, nil, ks, &eBRMZ)
+var sSt9Q = f("DomainControllerId", &ibPTc, nil, nil, ks, &eSt9Q)
+var sOrt5 = f("DnsIpAddr", &iYWbn, nil, nil, ks, &eOrt5)
+var s2nm1 = f("DnsIpv6Addr", &iie67, nil, nil, ks, &e2nm1)
+var sIsaI = f("VpcId", &ibhaQ, nil, nil, ks, &eIsaI)
+var sVD1X = f("SubnetId", &ipeDF, nil, nil, ks, &eVD1X)
+var sA1CL = f("AvailabilityZone", &i9WlG, nil, nil, ks, &eA1CL)
+var sOiqf = f("Status", &iInIU, &mInIU, nil, ke, &eOiqf)
+var sEmhT = f("StatusReason", &iPKNG, nil, nil, ks, &eEmhT)
+var sl534 = f("LaunchTime", &iKtzh, nil, nil, kt, &el534)
+var sB1cH = f("StatusLastUpdatedDateTime", &iEPvI, nil, nil, kt, &eB1cH)
+var sbPTc = s(&ibPTc, nil, nil, ks, &ebPTc)
+var srN6R = s(&irN6R, &mrN6R, nil, kL, &erN6R)
+var sRQjx = f("member", &ibPTc, nil, nil, ks, &eRQjx)
+var sAUic = s(&iAUic, &mAUic, &t2, kT, &eAUic)
+var s4Rm6 = f("Message", &i9iqi, nil, nil, ks, &e4Rm6)
+var sW3h0 = f("RequestId", &iq0Uy, nil, nil, ks, &eW3h0)
+var slD20 = s(&ilD20, &mlD20, nil, kL, &elD20)
+var saNqH = f("member", &iu3G1, &mu3G1, nil, kT, &eaNqH)
+var sInIU = s(&iInIU, &mInIU, nil, ke, &eInIU)
+var sB36R = f("CREATING", &pUnit, nil, nil, kT, &eB36R)
+var sKOhz = f("ACTIVE", &pUnit, nil, nil, kT, &eKOhz)
+var sPabe = f("IMPAIRED", &pUnit, nil, nil, kT, &ePabe)
+var sQpfZ = f("RESTORING", &pUnit, nil, nil, kT, &eQpfZ)
+var sk42E = f("DELETING", &pUnit, nil, nil, kT, &ek42E)
+var sgSr4 = f("DELETED", &pUnit, nil, nil, kT, &egSr4)
+var sJKoS = f("FAILED", &pUnit, nil, nil, kT, &eJKoS)
+var sDzeC = f("UPDATING", &pUnit, nil, nil, kT, &eDzeC)
+var sPKNG = s(&iPKNG, nil, nil, ks, &ePKNG)
+var sfNDg = s(&ifNDg, &mfNDg, &t2, kT, &efNDg)
+var slhgT = f("Message", &i9iqi, nil, nil, ks, &elhgT)
+var szkDz = f("RequestId", &iq0Uy, nil, nil, ks, &ezkDz)
+var s0lhr = s(&i0lhr, nil, nil, kt, &e0lhr)
+var shsp3 = s(&ihsp3, &mhsp3, &t2, kT, &ehsp3)
+var s3V2w = f("Message", &i9iqi, nil, nil, ks, &e3V2w)
+var smidP = f("RequestId", &iq0Uy, nil, nil, ks, &emidP)
+var siSnJ = s(&iiSnJ, &miSnJ, &t2, kT, &eiSnJ)
+var sQyRL = f("Message", &i9iqi, nil, nil, ks, &eQyRL)
+var syGLb = f("RequestId", &iq0Uy, nil, nil, ks, &eyGLb)
+var skzQb = s(&ikzQb, &mkzQb, nil, kT, &ekzQb)
+var sQQYA = f("DirectoryId", &iPvzt, nil, nil, ks, &eQQYA)
+var sUl3H = f("TopicName", &iIv3H, nil, nil, ks, &eUl3H)
+var sYAB1 = f("TopicArn", &iOgSO, nil, nil, ks, &eYAB1)
+var spBlF = f("CreatedDateTime", &iIuXl, nil, nil, kt, &epBlF)
+var scFp5 = f("Status", &iWNqY, &mWNqY, nil, ke, &ecFp5)
+var snHQi = s(&inHQi, &mnHQi, nil, kL, &enHQi)
+var sx3wQ = f("member", &ikzQb, &mkzQb, nil, kT, &ex3wQ)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sPzXO = s(&iPzXO, &mPzXO, nil, kT, &ePzXO)
+var s7Ewl = f("SecretArn", &iyanT, nil, nil, ks, &e7Ewl)
+var sNhZ1 = s(&iNhZ1, &mNhZ1, nil, kT, &eNhZ1)
+var suhUu = f("CustomerDnsIps", &i8bkg, &m8bkg, nil, kL, &euhUu)
+var sfWAZ = f("InstanceIds", &iZ98B, &mZ98B, nil, kL, &efWAZ)
+var sBKr7 = s(&iBKr7, &mBKr7, nil, kT, &eBKr7)
+var s4IPM = f("SelfManagedDnsIpAddrs", &il0JA, &ml0JA, nil, kL, &e4IPM)
+var s9j1u = f("SelfManagedInstanceIds", &iZ98B, &mZ98B, nil, kL, &e9j1u)
+var sflku = s(&iflku, &mflku, nil, kT, &eflku)
+var sHPZm = f("SelfManagedInstances", &iJ6KT, &mJ6KT, nil, kL, &eHPZm)
+var sWJ6M = f("HybridAdministratorAccount", &iJ6KT, &mJ6KT, nil, kL, &eWJ6M)
+var sJ6KT = s(&iJ6KT, &mJ6KT, nil, kL, &eJ6KT)
+var sQPLm = f("member", &imyNb, &mmyNb, nil, kT, &eQPLm)
+var smyNb = s(&imyNb, &mmyNb, nil, kT, &emyNb)
+var sdDMx = f("Status", &iESWe, &mESWe, nil, ke, &edDMx)
+var sHNYA = f("StatusReason", &iITbc, nil, nil, ks, &eHNYA)
+var s3Sbs = f("InitiatedBy", &ixUYk, nil, nil, ks, &e3Sbs)
+var sekXz = f("NewValue", &iQYVM, &mQYVM, nil, kT, &eekXz)
+var sZCuo = f("PreviousValue", &iQYVM, &mQYVM, nil, kT, &eZCuo)
+var s45FT = f("StartTime", &iDKkt, nil, nil, kt, &e45FT)
+var sLJf5 = f("LastUpdatedDateTime", &iEPvI, nil, nil, kt, &eLJf5)
+var seLIH = f("AssessmentId", &ip24h, nil, nil, ks, &eeLIH)
+var sgJ8E = s(&igJ8E, &mgJ8E, nil, ke, &egJ8E)
+var sm7qQ = f("SELF_MANAGED_INSTANCES", &pUnit, nil, nil, kT, &em7qQ)
+var shcbC = f("HYBRID_ADMINISTRATOR_ACCOUNT", &pUnit, nil, nil, kT, &ehcbC)
+var sQYVM = s(&iQYVM, &mQYVM, nil, kT, &eQYVM)
+var s2jH2 = f("InstanceIds", &iZ98B, &mZ98B, nil, kL, &e2jH2)
+var s6l6h = f("DnsIps", &i8bkg, &m8bkg, nil, kL, &e6l6h)
+var snfo7 = s(&info7, &mnfo7, &t2, kT, &enfo7)
+var siknp = f("Message", &i9iqi, nil, nil, ks, &eiknp)
+var sgtZz = f("RequestId", &iq0Uy, nil, nil, ks, &egtZz)
+var sxUYk = s(&ixUYk, nil, nil, ks, &exUYk)
+var spHBg = s(&ipHBg, &mpHBg, &t2, kT, &epHBg)
+var s6rVx = f("Message", &i9iqi, nil, nil, ks, &e6rVx)
+var sRRqc = f("RequestId", &iq0Uy, nil, nil, ks, &eRRqc)
+var sRKGg = s(&iRKGg, &mRKGg, &t2, kT, &eRKGg)
+var sdS1o = f("Message", &i9iqi, nil, nil, ks, &edS1o)
+var s13Z2 = f("RequestId", &iq0Uy, nil, nil, ks, &e13Z2)
+var sZLhG = s(&iZLhG, &mZLhG, &t2, kT, &eZLhG)
+var sS0cN = f("Message", &i9iqi, nil, nil, ks, &eS0cN)
+var sRmZw = f("RequestId", &iq0Uy, nil, nil, ks, &eRmZw)
+var s6dQ2 = s(&i6dQ2, &m6dQ2, &t2, kT, &e6dQ2)
+var sQm0A = f("Message", &i9iqi, nil, nil, ks, &eQm0A)
+var smk4Z = f("RequestId", &iq0Uy, nil, nil, ks, &emk4Z)
+var s5b4x = s(&i5b4x, &m5b4x, &t2, kT, &e5b4x)
+var sWWNk = f("Message", &i9iqi, nil, nil, ks, &eWWNk)
+var sZXMN = f("RequestId", &iq0Uy, nil, nil, ks, &eZXMN)
+var sYGNY = s(&iYGNY, &mYGNY, &t2, kT, &eYGNY)
+var slPnG = f("Message", &i9iqi, nil, nil, ks, &elPnG)
+var sBNVL = f("RequestId", &iq0Uy, nil, nil, ks, &eBNVL)
+var s1y6V = s(&i1y6V, &m1y6V, &t2, kT, &e1y6V)
+var swcGP = f("Message", &i9iqi, nil, nil, ks, &ewcGP)
+var sVfVW = f("RequestId", &iq0Uy, nil, nil, ks, &eVfVW)
+var sWB0s = s(&iWB0s, &mWB0s, &t2, kT, &eWB0s)
+var sSvWG = f("Message", &i9iqi, nil, nil, ks, &eSvWG)
+var sDF8J = f("RequestId", &iq0Uy, nil, nil, ks, &eDF8J)
+var sYWbn = s(&iYWbn, nil, nil, ks, &eYWbn)
+var sl0JA = s(&il0JA, &ml0JA, nil, kL, &el0JA)
+var sRI3e = f("member", &iYWbn, nil, nil, ks, &eRI3e)
+var sSsJj = s(&iSsJj, &mSsJj, nil, kT, &eSsJj)
+var ssUTH = f("CidrIp", &iOBwS, nil, nil, ks, &esUTH)
+var sN44I = f("CidrIpv6", &i5JTU, nil, nil, ks, &eN44I)
+var svfhJ = f("Description", &iaKgY, nil, nil, ks, &evfhJ)
+var s2PtS = s(&i2PtS, &m2PtS, nil, kT, &e2PtS)
+var sBPZ5 = f("DirectoryId", &iPvzt, nil, nil, ks, &eBPZ5)
+var suhKT = f("CidrIp", &iOBwS, nil, nil, ks, &euhKT)
+var s1M4V = f("CidrIpv6", &i5JTU, nil, nil, ks, &e1M4V)
+var sM1nv = f("IpRouteStatusMsg", &i7f1e, &m7f1e, nil, ke, &eM1nv)
+var swlFD = f("AddedDateTime", &ibQ1c, nil, nil, kt, &ewlFD)
+var sAH5m = f("IpRouteStatusReason", &iAGRf, nil, nil, ks, &eAH5m)
+var sZ1vp = f("Description", &iaKgY, nil, nil, ks, &eZ1vp)
+var sA6Oy = s(&iA6Oy, &mA6Oy, &t2, kT, &eA6Oy)
+var sxd6v = f("Message", &i9iqi, nil, nil, ks, &exd6v)
+var swRsR = f("RequestId", &iq0Uy, nil, nil, ks, &ewRsR)
+var sFJHo = s(&iFJHo, &mFJHo, nil, kL, &eFJHo)
+var spvoO = f("member", &iSsJj, &mSsJj, nil, kT, &epvoO)
+var sU50v = s(&iU50v, &mU50v, nil, kL, &eU50v)
+var spREz = f("member", &i2PtS, &m2PtS, nil, kT, &epREz)
+var s7f1e = s(&i7f1e, &m7f1e, nil, ke, &e7f1e)
+var s7hQw = f("ADDING", &pUnit, nil, nil, kT, &e7hQw)
+var sGzRP = f("ADDED", &pUnit, nil, nil, kT, &eGzRP)
+var sX5C5 = f("REMOVING", &pUnit, nil, nil, kT, &eX5C5)
+var shs1M = f("REMOVED", &pUnit, nil, nil, kT, &ehs1M)
+var s7ACW = f("ADD_FAILED", &pUnit, nil, nil, kT, &e7ACW)
+var sZN5P = f("REMOVE_FAILED", &pUnit, nil, nil, kT, &eZN5P)
+var sAGRf = s(&iAGRf, nil, nil, ks, &eAGRf)
+var sie67 = s(&iie67, nil, nil, ks, &eie67)
+var sFGmW = s(&iFGmW, &mFGmW, nil, kL, &eFGmW)
+var sQmi0 = f("member", &iie67, nil, nil, ks, &eQmi0)
+var s9LzS = s(&i9LzS, nil, nil, kt, &e9LzS)
+var sEPvI = s(&iEPvI, nil, nil, kt, &eEPvI)
+var sKtzh = s(&iKtzh, nil, nil, kt, &eKtzh)
+var sTudY = s(&iTudY, &mTudY, nil, kT, &eTudY)
+var snqdl = f("LDAPSStatus", &ijjD8, &mjjD8, nil, ke, &enqdl)
+var sQzOb = f("LDAPSStatusReason", &iN5rq, nil, nil, ks, &eQzOb)
+var si7xV = f("LastUpdatedDateTime", &iEPvI, nil, nil, kt, &ei7xV)
+var sSAf3 = s(&iSAf3, &mSAf3, nil, kL, &eSAf3)
+var sCggB = f("member", &iTudY, &mTudY, nil, kT, &eCggB)
+var sjjD8 = s(&ijjD8, &mjjD8, nil, ke, &ejjD8)
+var sFgwq = f("ENABLING", &pUnit, nil, nil, kT, &eFgwq)
+var st4te = f("ENABLED", &pUnit, nil, nil, kT, &et4te)
+var sePrA = f("ENABLE_FAILED", &pUnit, nil, nil, kT, &eePrA)
+var sjr5S = f("DISABLED", &pUnit, nil, nil, kT, &ejr5S)
+var sN5rq = s(&iN5rq, nil, nil, ks, &eN5rq)
+var sHzT6 = s(&iHzT6, &mHzT6, nil, ke, &eHzT6)
+var saJ5U = f("CLIENT", &pUnit, nil, nil, kT, &eaJ5U)
+var sInG1 = s(&iInG1, nil, nil, ks, &eInG1)
+var sDCUW = s(&iDCUW, nil, nil, ki, &eDCUW)
+var sVpG3 = s(&iVpG3, nil, nil, ks, &eVpG3)
+var sWhjN = s(&iWhjN, &mWhjN, nil, kT, &eWhjN)
+var s0toG = f("DirectoryId", &iPvzt, nil, nil, ks, &e0toG)
+var szLc7 = f("LogGroupName", &iVpG3, nil, nil, ks, &ezLc7)
+var sLBuw = f("SubscriptionCreatedDateTime", &i3138, nil, nil, kt, &eLBuw)
+var skovm = s(&ikovm, &mkovm, nil, kL, &ekovm)
+var sARp8 = f("member", &iWhjN, &mWhjN, nil, kT, &eARp8)
+var stQGp = s(&itQGp, nil, nil, kz, &etQGp)
+var sK960 = s(&iK960, &mK960, nil, ke, &eK960)
+var sqmZy = f("DUAL_STACK", &pUnit, nil, nil, kT, &eqmZy)
+var s9mrd = f("IPV4_ONLY", &pUnit, nil, nil, kT, &e9mrd)
+var s2cd2 = f("IPV6_ONLY", &pUnit, nil, nil, kT, &e2cd2)
+var sLZVi = s(&iLZVi, &mLZVi, nil, kT, &eLZVi)
+var sH9T4 = f("NetworkType", &iK960, &mK960, nil, ke, &eH9T4)
+var s4EAT = f("CustomerDnsIpsV6", &i3X4K, &m3X4K, nil, kL, &e4EAT)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sFaJ3 = s(&iFaJ3, &mFaJ3, &t2, kT, &eFaJ3)
+var sjDcs = f("Message", &i9iqi, nil, nil, ks, &ejDcs)
+var swnSb = f("RequestId", &iq0Uy, nil, nil, ks, &ewnSb)
+var st7ph = s(&it7ph, nil, &t3, ks, &et7ph)
+var sYySW = s(&iYySW, nil, nil, ks, &eYySW)
+var spcrh = s(&ipcrh, nil, nil, ks, &epcrh)
+var sZBjA = s(&iZBjA, &mZBjA, &t2, kT, &eZBjA)
+var slJNh = f("Message", &i9iqi, nil, nil, ks, &elJNh)
+var sSeuW = f("RequestId", &iq0Uy, nil, nil, ks, &eSeuW)
+var sajHc = s(&iajHc, &majHc, nil, kT, &eajHc)
+var synF7 = f("OSVersion", &iQggF, &mQggF, nil, ke, &eynF7)
+var sQggF = s(&iQggF, &mQggF, nil, ke, &eQggF)
+var sXxCK = f("VERSION_2012", &pUnit, nil, nil, kT, &eXxCK)
+var sleqG = f("VERSION_2019", &pUnit, nil, nil, kT, &eleqG)
+var slXRl = s(&ilXRl, &mlXRl, nil, kT, &elXRl)
+var s8ohE = f("DirectoryId", &iPvzt, nil, nil, ks, &e8ohE)
+var sUg1w = f("AccountId", &ijSm3, nil, nil, ks, &eUg1w)
+var sSCXD = f("DnsIpAddrs", &iLyjI, &mLyjI, nil, kL, &eSCXD)
+var syQXf = f("DnsIpv6Addrs", &i3X4K, &m3X4K, nil, kL, &eyQXf)
+var sbIXx = f("VpcSettings", &i4R1o, &m4R1o, nil, kT, &ebIXx)
+var sbLdl = f("RadiusSettings", &iJ4rK, &mJ4rK, nil, kT, &ebLdl)
+var sQGvh = f("RadiusStatus", &iZ4V5, &mZ4V5, nil, ke, &eQGvh)
+var s5bL2 = f("NetworkType", &iK960, &mK960, nil, ke, &e5bL2)
+var sfXPS = s(&ifXPS, nil, nil, ki, &efXPS)
+var sk0cx = s(&ik0cx, nil, &t3, ks, &ek0cx)
+var sePde = s(&iePde, nil, nil, ks, &eePde)
+var s6r39 = s(&i6r39, nil, nil, ki, &e6r39)
+var shE4K = s(&ihE4K, &mhE4K, nil, ke, &ehE4K)
+var sSYPQ = f("PAP", &pUnit, nil, nil, kT, &eSYPQ)
+var ssEaI = f("CHAP", &pUnit, nil, nil, kT, &esEaI)
+var s584Q = f("MSCHAPV1", &pUnit, nil, nil, kT, &e584Q)
+var sZqHX = f("MSCHAPV2", &pUnit, nil, nil, kT, &eZqHX)
+var s2G3l = s(&i2G3l, nil, nil, ks, &e2G3l)
+var sGE8H = s(&iGE8H, nil, nil, ki, &eGE8H)
+var sJ4rK = s(&iJ4rK, &mJ4rK, nil, kT, &eJ4rK)
+var svsQi = f("RadiusServers", &iCfdc, &mCfdc, nil, kL, &evsQi)
+var scuiU = f("RadiusServersIpv6", &iCfdc, &mCfdc, nil, kL, &ecuiU)
+var sG49A = f("RadiusPort", &i6r39, nil, nil, ki, &eG49A)
+var s4EdK = f("RadiusTimeout", &iDKGK, nil, nil, ki, &e4EdK)
+var s81qX = f("RadiusRetries", &iGE8H, nil, nil, ki, &e81qX)
+var sYV8I = f("SharedSecret", &iKraj, nil, &t4, ks, &eYV8I)
+var s4Y1P = f("AuthenticationProtocol", &ihE4K, &mhE4K, nil, ke, &e4Y1P)
+var s0NbL = f("DisplayLabel", &i2G3l, nil, nil, ks, &e0NbL)
+var s9G2W = f("UseSameUsername", &iXVsY, nil, nil, kz, &e9G2W)
+var sKraj = s(&iKraj, nil, &t3, ks, &eKraj)
+var sZ4V5 = s(&iZ4V5, &mZ4V5, nil, ke, &eZ4V5)
+var sFvmu = f("CREATING", &pUnit, nil, nil, kT, &eFvmu)
+var sxHD9 = f("COMPLETED", &pUnit, nil, nil, kT, &exHD9)
+var sWNQa = f("FAILED", &pUnit, nil, nil, kT, &eWNQa)
+var sDKGK = s(&iDKGK, nil, nil, ki, &eDKGK)
+var s2toR = s(&i2toR, &m2toR, nil, kT, &e2toR)
+var sa8tz = f("DirectoryId", &iPvzt, nil, nil, ks, &ea8tz)
+var sT0bI = f("RegionName", &iBeaJ, nil, nil, ks, &eT0bI)
+var s0kUk = f("RegionType", &izmzy, &mzmzy, nil, ke, &e0kUk)
+var siYrt = f("Status", &ic1dd, &mc1dd, nil, ke, &eiYrt)
+var s1UpT = f("VpcSettings", &ix0qk, &mx0qk, nil, kT, &e1UpT)
+var snl01 = f("DesiredNumberOfDomainControllers", &inkJu, nil, nil, ki, &enl01)
+var st8P6 = f("LaunchTime", &iKtzh, nil, nil, kt, &et8P6)
+var swiEr = f("StatusLastUpdatedDateTime", &ieDb6, nil, nil, kt, &ewiEr)
+var sfmpn = f("LastUpdatedDateTime", &iEPvI, nil, nil, kt, &efmpn)
+var sXqnW = s(&iXqnW, &mXqnW, &t2, kT, &eXqnW)
+var sPybJ = f("Message", &i9iqi, nil, nil, ks, &ePybJ)
+var sIo0x = f("RequestId", &iq0Uy, nil, nil, ks, &eIo0x)
+var sBeaJ = s(&iBeaJ, nil, nil, ks, &eBeaJ)
+var sq7o4 = s(&iq7o4, &mq7o4, nil, kL, &eq7o4)
+var s35w2 = f("member", &i2toR, &m2toR, nil, kT, &e35w2)
+var svXTQ = s(&ivXTQ, &mvXTQ, nil, kT, &evXTQ)
+var sVOgv = f("PrimaryRegion", &iBeaJ, nil, nil, ks, &eVOgv)
+var sqKvp = f("AdditionalRegions", &i02Lc, &m02Lc, nil, kL, &eqKvp)
+var szmzy = s(&izmzy, &mzmzy, nil, ke, &ezmzy)
+var sE7kr = f("PRIMARY", &pUnit, nil, nil, kT, &eE7kr)
+var sNkc5 = f("ADDITIONAL", &pUnit, nil, nil, kT, &eNkc5)
+var s6Ls9 = s(&i6Ls9, nil, nil, ks, &e6Ls9)
+var s7dvH = s(&i7dvH, &m7dvH, nil, kL, &e7dvH)
+var s5aEk = f("member", &i6Ls9, nil, nil, ks, &e5aEk)
+var s195c = s(&i195c, &m195c, nil, ke, &e195c)
+var ssLfc = f("Domain", &pUnit, nil, nil, kT, &esLfc)
+var sq0Uy = s(&iq0Uy, nil, nil, ks, &eq0Uy)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var sB8ww = s(&iB8ww, nil, nil, ks, &eB8ww)
+var sehPb = s(&iehPb, &mehPb, nil, kT, &eehPb)
+var scToa = f("DirectoryId", &iPvzt, nil, nil, ks, &ecToa)
+var sP5Rl = f("SchemaExtensionId", &iB8ww, nil, nil, ks, &eP5Rl)
+var sslcd = f("Description", &iaKgY, nil, nil, ks, &eslcd)
+var sguFq = f("SchemaExtensionStatus", &ijn7r, &mjn7r, nil, ke, &eguFq)
+var sPTl0 = f("SchemaExtensionStatusReason", &itDCF, nil, nil, ks, &ePTl0)
+var s2Zg6 = f("StartDateTime", &iDKkt, nil, nil, kt, &e2Zg6)
+var sKZsx = f("EndDateTime", &i0lhr, nil, nil, kt, &eKZsx)
+var snqDQ = s(&inqDQ, &mnqDQ, nil, kL, &enqDQ)
+var s06x8 = f("member", &iehPb, &mehPb, nil, kT, &e06x8)
+var sjn7r = s(&ijn7r, &mjn7r, nil, ke, &ejn7r)
+var shDEI = f("INITIALIZING", &pUnit, nil, nil, kT, &ehDEI)
+var sf463 = f("CREATING_SNAPSHOT", &pUnit, nil, nil, kT, &ef463)
+var s0LGb = f("UPDATING_SCHEMA", &pUnit, nil, nil, kT, &e0LGb)
+var sGQcF = f("REPLICATING", &pUnit, nil, nil, kT, &eGQcF)
+var sBgeJ = f("CANCEL_IN_PROGRESS", &pUnit, nil, nil, kT, &eBgeJ)
+var sk46G = f("ROLLBACK_IN_PROGRESS", &pUnit, nil, nil, kT, &ek46G)
+var sRuZH = f("CANCELLED", &pUnit, nil, nil, kT, &eRuZH)
+var sLlpj = f("FAILED", &pUnit, nil, nil, kT, &eLlpj)
+var svN8T = f("COMPLETED", &pUnit, nil, nil, kT, &evN8T)
+var stDCF = s(&itDCF, nil, nil, ks, &etDCF)
+var syanT = s(&iyanT, nil, nil, ks, &eyanT)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &iGTa8, nil, nil, ks, &e0WCH)
+var sa7Zh = s(&ia7Zh, &ma7Zh, nil, ke, &ea7Zh)
+var sr3CH = f("ENABLED", &pUnit, nil, nil, kT, &er3CH)
+var s6s8l = f("DISABLED", &pUnit, nil, nil, kT, &e6s8l)
+var sCpVn = s(&iCpVn, nil, nil, ks, &eCpVn)
+var sCfdc = s(&iCfdc, &mCfdc, nil, kL, &eCfdc)
+var s6yIm = f("member", &iCpVn, nil, nil, ks, &e6yIm)
+var sfXoh = s(&ifXoh, &mfXoh, &t5, kT, &efXoh)
+var sWK5v = f("Message", &i9iqi, nil, nil, ks, &eWK5v)
+var sG8Iu = f("RequestId", &iq0Uy, nil, nil, ks, &eG8Iu)
+var shdAO = s(&ihdAO, &mhdAO, nil, kT, &ehdAO)
+var sKqUa = f("Name", &i7VeB, nil, nil, ks, &eKqUa)
+var sLG95 = f("Value", &i3MmL, nil, nil, ks, &eLG95)
+var snZG6 = s(&inZG6, &mnZG6, nil, kL, &enZG6)
+var sa2TY = f("member", &iKWRB, &mKWRB, nil, kT, &ea2TY)
+var sKWRB = s(&iKWRB, &mKWRB, nil, kT, &eKWRB)
+var ssMp5 = f("Type", &iXKA5, nil, nil, ks, &esMp5)
+var sgUnT = f("Name", &i7VeB, nil, nil, ks, &egUnT)
+var s9tub = f("AllowedValues", &i278a, nil, nil, ks, &e9tub)
+var sP4pv = f("AppliedValue", &i3MmL, nil, nil, ks, &eP4pv)
+var sExzu = f("RequestedValue", &i3MmL, nil, nil, ks, &eExzu)
+var sz8fn = f("RequestStatus", &iAH37, &mAH37, nil, ke, &ez8fn)
+var sRgRb = f("RequestDetailedStatus", &i46rV, &m46rV, nil, kM, &eRgRb)
+var sHO5c = f("RequestStatusMessage", &i1STr, nil, nil, ks, &eHO5c)
+var s4aWq = f("LastUpdatedDateTime", &iOfyp, nil, nil, kt, &e4aWq)
+var sBJZg = f("LastRequestedDateTime", &icFrt, nil, nil, kt, &eBJZg)
+var s9yOU = f("DataType", &inUtW, nil, nil, ks, &e9yOU)
+var sf7Jk = s(&if7Jk, &mf7Jk, nil, kL, &ef7Jk)
+var sNyUe = f("member", &ihdAO, &mhdAO, nil, kT, &eNyUe)
+var sVpuX = s(&iVpuX, &mVpuX, nil, kL, &eVpuX)
+var sXenp = f("member", &iqBgL, &mqBgL, nil, kT, &eXenp)
+var sqBgL = s(&iqBgL, &mqBgL, nil, kT, &eqBgL)
+var sQ0e6 = f("OwnerAccountId", &ijSm3, nil, nil, ks, &eQ0e6)
+var smjYt = f("OwnerDirectoryId", &iPvzt, nil, nil, ks, &emjYt)
+var sA9NN = f("ShareMethod", &i02yz, &m02yz, nil, ke, &eA9NN)
+var sAF2n = f("SharedAccountId", &ijSm3, nil, nil, ks, &eAF2n)
+var sDhd3 = f("SharedDirectoryId", &iPvzt, nil, nil, ks, &eDhd3)
+var sQtjb = f("ShareStatus", &iaYu0, &maYu0, nil, ke, &eQtjb)
+var skWls = f("ShareNotes", &it7ph, nil, &t4, ks, &ekWls)
+var sKNqR = f("CreatedDateTime", &iIuXl, nil, nil, kt, &eKNqR)
+var sFzKr = f("LastUpdatedDateTime", &iEPvI, nil, nil, kt, &eFzKr)
+var sPmdc = s(&iPmdc, &mPmdc, &t2, kT, &ePmdc)
+var s9L9b = f("Message", &i9iqi, nil, nil, ks, &e9L9b)
+var szYjr = f("RequestId", &iq0Uy, nil, nil, ks, &ezYjr)
+var s02yz = s(&i02yz, &m02yz, nil, ke, &e02yz)
+var smHAY = f("ORGANIZATIONS", &pUnit, nil, nil, kT, &emHAY)
+var sX6Zk = f("HANDSHAKE", &pUnit, nil, nil, kT, &eX6Zk)
+var saYu0 = s(&iaYu0, &maYu0, nil, ke, &eaYu0)
+var sRWup = f("SHARED", &pUnit, nil, nil, kT, &eRWup)
+var sV1og = f("PENDING_ACCEPTANCE", &pUnit, nil, nil, kT, &eV1og)
+var s97XU = f("REJECTED", &pUnit, nil, nil, kT, &e97XU)
+var svu0O = f("REJECTING", &pUnit, nil, nil, kT, &evu0O)
+var sJuH0 = f("REJECT_FAILED", &pUnit, nil, nil, kT, &eJuH0)
+var sBJdV = f("SHARING", &pUnit, nil, nil, kT, &eBJdV)
+var s8SxW = f("SHARE_FAILED", &pUnit, nil, nil, kT, &e8SxW)
+var sgGgL = f("DELETED", &pUnit, nil, nil, kT, &egGgL)
+var sPYt1 = f("DELETING", &pUnit, nil, nil, kT, &ePYt1)
+var s4IcG = s(&i4IcG, &m4IcG, nil, kT, &e4IcG)
+var sEFpE = f("Id", &iIs3n, nil, nil, ks, &eEFpE)
+var sRZq6 = f("Type", &igzm5, &mgzm5, nil, ke, &eRZq6)
+var sBmi5 = s(&iBmi5, nil, nil, ks, &eBmi5)
+var sa3JT = s(&ia3JT, &ma3JT, nil, kT, &ea3JT)
+var sGjtt = f("DirectoryId", &iPvzt, nil, nil, ks, &eGjtt)
+var sHC6I = f("SnapshotId", &iTo43, nil, nil, ks, &eHC6I)
+var sfxTA = f("Type", &iM2YA, &mM2YA, nil, ke, &efxTA)
+var swoGP = f("Name", &ivd2I, nil, nil, ks, &ewoGP)
+var siFlI = f("Status", &iJr5H, &mJr5H, nil, ke, &eiFlI)
+var sSCvb = f("StartTime", &iGYCb, nil, nil, kt, &eSCvb)
+var sTo43 = s(&iTo43, nil, nil, ks, &eTo43)
+var sKBRJ = s(&iKBRJ, &mKBRJ, nil, kL, &eKBRJ)
+var sYcSr = f("member", &iTo43, nil, nil, ks, &eYcSr)
+var sumpG = s(&iumpG, &mumpG, &t2, kT, &eumpG)
+var s6Qt4 = f("Message", &i9iqi, nil, nil, ks, &e6Qt4)
+var s5QG9 = f("RequestId", &iq0Uy, nil, nil, ks, &e5QG9)
+var sblsX = s(&iblsX, &mblsX, nil, kT, &eblsX)
+var srrAg = f("ManualSnapshotsLimit", &iDCUW, nil, nil, ki, &errAg)
+var sDHN9 = f("ManualSnapshotsCurrentCount", &iDCUW, nil, nil, ki, &eDHN9)
+var sHr6h = f("ManualSnapshotsLimitReached", &itQGp, nil, nil, kz, &eHr6h)
+var svd2I = s(&ivd2I, nil, nil, ks, &evd2I)
+var siZQz = s(&iiZQz, &miZQz, nil, kL, &eiZQz)
+var sHZ2l = f("member", &ia3JT, &ma3JT, nil, kT, &eHZ2l)
+var sJr5H = s(&iJr5H, &mJr5H, nil, ke, &eJr5H)
+var s9iCW = f("CREATING", &pUnit, nil, nil, kT, &e9iCW)
+var sjEiH = f("COMPLETED", &pUnit, nil, nil, kT, &ejEiH)
+var sg0jc = f("FAILED", &pUnit, nil, nil, kT, &eg0jc)
+var sM2YA = s(&iM2YA, &mM2YA, nil, ke, &eM2YA)
+var sHahh = f("AUTO", &pUnit, nil, nil, kT, &eHahh)
+var sZ1Qd = f("MANUAL", &pUnit, nil, nil, kT, &eZ1Qd)
+var sax9b = s(&iax9b, nil, nil, kz, &eax9b)
+var svnuF = s(&ivnuF, nil, nil, ks, &evnuF)
+var sDKkt = s(&iDKkt, nil, nil, kt, &eDKkt)
+var sGYCb = s(&iGYCb, nil, nil, kt, &eGYCb)
+var seDb6 = s(&ieDb6, nil, nil, kt, &eeDb6)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
+var svkqu = f("member", &ipeDF, nil, nil, ks, &evkqu)
+var s3138 = s(&i3138, nil, nil, kt, &e3138)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var sb1kt = s(&ib1kt, &mb1kt, &t2, kT, &eb1kt)
+var sYR8U = f("Message", &i9iqi, nil, nil, ks, &eYR8U)
+var sIq43 = f("RequestId", &iq0Uy, nil, nil, ks, &eIq43)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sIs3n = s(&iIs3n, nil, nil, ks, &eIs3n)
+var sgzm5 = s(&igzm5, &mgzm5, nil, ke, &egzm5)
+var s5ERv = f("ACCOUNT", &pUnit, nil, nil, kT, &e5ERv)
+var sOgSO = s(&iOgSO, nil, nil, ks, &eOgSO)
+var sIv3H = s(&iIv3H, nil, nil, ks, &eIv3H)
+var swgbj = s(&iwgbj, &mwgbj, nil, kL, &ewgbj)
+var srsSz = f("member", &iIv3H, nil, nil, ks, &ersSz)
+var sWNqY = s(&iWNqY, &mWNqY, nil, ke, &eWNqY)
+var sg7ra = f("REGISTERED", &pUnit, nil, nil, kT, &eg7ra)
+var s0Dx9 = f("TOPIC_NOT_FOUND", &pUnit, nil, nil, kT, &e0Dx9)
+var smCI9 = f("FAILED", &pUnit, nil, nil, kT, &emCI9)
+var spqux = f("DELETED", &pUnit, nil, nil, kT, &epqux)
+var s7ZtL = s(&i7ZtL, &m7ZtL, nil, kT, &e7ZtL)
+var sJBos = f("DirectoryId", &iPvzt, nil, nil, ks, &eJBos)
+var spk9E = f("TrustId", &iymTR, nil, nil, ks, &epk9E)
+var swa6f = f("RemoteDomainName", &i6Ls9, nil, nil, ks, &ewa6f)
+var sB0HK = f("TrustType", &i9LF7, &m9LF7, nil, ke, &eB0HK)
+var sNiZo = f("TrustDirection", &iV4E4, &mV4E4, nil, ke, &eNiZo)
+var suTVr = f("TrustState", &i2fet, &m2fet, nil, ke, &euTVr)
+var sBDzL = f("CreatedDateTime", &iIuXl, nil, nil, kt, &eBDzL)
+var sryzt = f("LastUpdatedDateTime", &iEPvI, nil, nil, kt, &eryzt)
+var ssLIy = f("StateLastUpdatedDateTime", &ieDb6, nil, nil, kt, &esLIy)
+var sYKLQ = f("TrustStateReason", &imFgb, nil, nil, ks, &eYKLQ)
+var syGVm = f("SelectiveAuth", &ia7Zh, &ma7Zh, nil, ke, &eyGVm)
+var sV4E4 = s(&iV4E4, &mV4E4, nil, ke, &eV4E4)
+var src67 = f("ONE_WAY_OUTGOING", &pUnit, nil, nil, kT, &erc67)
+var sMI3h = f("ONE_WAY_INCOMING", &pUnit, nil, nil, kT, &eMI3h)
+var sypQw = f("TWO_WAY", &pUnit, nil, nil, kT, &eypQw)
+var symTR = s(&iymTR, nil, nil, ks, &eymTR)
+var seDtC = s(&ieDtC, &meDtC, nil, kL, &eeDtC)
+var s8mOY = f("member", &iymTR, nil, nil, ks, &e8mOY)
+var sOo7d = s(&iOo7d, nil, &t3, ks, &eOo7d)
+var sHN4q = s(&iHN4q, &mHN4q, nil, kL, &eHN4q)
+var sq7Yq = f("member", &i7ZtL, &m7ZtL, nil, kT, &eq7Yq)
+var s2fet = s(&i2fet, &m2fet, nil, ke, &e2fet)
+var souMZ = f("CREATING", &pUnit, nil, nil, kT, &eouMZ)
+var stRWE = f("CREATED", &pUnit, nil, nil, kT, &etRWE)
+var sUpgX = f("VERIFYING", &pUnit, nil, nil, kT, &eUpgX)
+var s4f4z = f("VERIFY_FAILED", &pUnit, nil, nil, kT, &e4f4z)
+var se9yF = f("VERIFIED", &pUnit, nil, nil, kT, &ee9yF)
+var stKld = f("UPDATING", &pUnit, nil, nil, kT, &etKld)
+var soFHt = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &eoFHt)
+var spZXh = f("UPDATED", &pUnit, nil, nil, kT, &epZXh)
+var s78Ut = f("DELETING", &pUnit, nil, nil, kT, &e78Ut)
+var sQh7g = f("DELETED", &pUnit, nil, nil, kT, &eQh7g)
+var siwKa = f("FAILED", &pUnit, nil, nil, kT, &eiwKa)
+var smFgb = s(&imFgb, nil, nil, ks, &emFgb)
+var s9LF7 = s(&i9LF7, &m9LF7, nil, ke, &e9LF7)
+var sZom0 = f("FOREST", &pUnit, nil, nil, kT, &eZom0)
+var sAkLB = f("EXTERNAL", &pUnit, nil, nil, kT, &eAkLB)
+var sFpc9 = s(&iFpc9, &mFpc9, nil, kT, &eFpc9)
+var sn6XM = f("Id", &iIs3n, nil, nil, ks, &en6XM)
+var skYb9 = f("Type", &igzm5, &mgzm5, nil, ke, &ekYb9)
+var s1xfn = s(&i1xfn, &m1xfn, &t2, kT, &e1xfn)
+var seG7V = f("Message", &i9iqi, nil, nil, ks, &eeG7V)
+var slbvI = f("RequestId", &iq0Uy, nil, nil, ks, &elbvI)
+var sfwK2 = s(&ifwK2, &mfwK2, &t2, kT, &efwK2)
+var sIDGm = f("Message", &i9iqi, nil, nil, ks, &eIDGm)
+var sutRS = f("RequestId", &iq0Uy, nil, nil, ks, &eutRS)
+var sqpSv = s(&iqpSv, &mqpSv, nil, kL, &eqpSv)
+var sODkJ = f("member", &iR2Ml, &mR2Ml, nil, kT, &eODkJ)
+var sR2Ml = s(&iR2Ml, &mR2Ml, nil, kT, &eR2Ml)
+var slw0D = f("Region", &iBeaJ, nil, nil, ks, &elw0D)
+var sAOYt = f("Status", &iESWe, &mESWe, nil, ke, &eAOYt)
+var sMZut = f("StatusReason", &iITbc, nil, nil, ks, &eMZut)
+var sbZRt = f("InitiatedBy", &ixUYk, nil, nil, ks, &ebZRt)
+var sJcKH = f("NewValue", &is0gB, &ms0gB, nil, kT, &eJcKH)
+var suFZq = f("PreviousValue", &is0gB, &ms0gB, nil, kT, &euFZq)
+var sjoTb = f("StartTime", &iDKkt, nil, nil, kt, &ejoTb)
+var s8VcP = f("LastUpdatedDateTime", &iEPvI, nil, nil, kt, &e8VcP)
+var sPvdp = s(&iPvdp, nil, nil, kz, &ePvdp)
+var sESWe = s(&iESWe, &mESWe, nil, ke, &eESWe)
+var sw2ul = f("UPDATED", &pUnit, nil, nil, kT, &ew2ul)
+var stIJv = f("UPDATING", &pUnit, nil, nil, kT, &etIJv)
+var s88E7 = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &e88E7)
+var sITbc = s(&iITbc, nil, nil, ks, &eITbc)
+var sIfkW = s(&iIfkW, &mIfkW, nil, ke, &eIfkW)
+var sOK8c = f("OS", &pUnit, nil, nil, kT, &eOK8c)
+var sWTVn = f("NETWORK", &pUnit, nil, nil, kT, &eWTVn)
+var snPRG = f("SIZE", &pUnit, nil, nil, kT, &enPRG)
+var ss0gB = s(&is0gB, &ms0gB, nil, kT, &es0gB)
+var sHK6X = f("OSUpdateSettings", &iajHc, &majHc, nil, kT, &eHK6X)
+var sY0FS = s(&iY0FS, &mY0FS, &t2, kT, &eY0FS)
+var sJ4Ar = f("Message", &i9iqi, nil, nil, ks, &eJ4Ar)
+var s4X5W = f("RequestId", &iq0Uy, nil, nil, ks, &e4X5W)
+var sc8tB = s(&ic8tB, nil, nil, ks, &ec8tB)
+var sPsI9 = s(&iPsI9, nil, &t3, ks, &ePsI9)
+var sXVsY = s(&iXVsY, nil, nil, kz, &eXVsY)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var sMpSx = s(&iMpSx, &mMpSx, nil, kT, &eMpSx)
+var sM9iu = f("SharedDirectoryId", &iPvzt, nil, nil, ks, &eM9iu)
+var sLeiA = s(&iLeiA, &mLeiA, nil, kT, &eLeiA)
+var sHKIm = f("SharedDirectory", &iqBgL, &mqBgL, nil, kT, &eHKIm)
+var s569P = s(&i569P, &m569P, nil, kT, &e569P)
+var sIV5j = f("DirectoryId", &iPvzt, nil, nil, ks, &eIV5j)
+var ssABD = f("IpRoutes", &iFJHo, &mFJHo, nil, kL, &esABD)
+var sITXh = f("UpdateSecurityGroupForDirectoryControllers", &iPvdp, nil, nil, kz, &eITXh)
+var scGCH = s(&icGCH, nil, nil, kT, &ecGCH)
+var sdwGg = s(&idwGg, &mdwGg, nil, kT, &edwGg)
+var shmjl = f("DirectoryId", &iPvzt, nil, nil, ks, &ehmjl)
+var snFfi = f("RegionName", &iBeaJ, nil, nil, ks, &enFfi)
+var sAlcl = f("VPCSettings", &ix0qk, &mx0qk, nil, kT, &eAlcl)
+var s6doj = s(&i6doj, nil, nil, kT, &e6doj)
+var s8qPv = s(&i8qPv, &m8qPv, nil, kT, &e8qPv)
+var s1gnx = f("ResourceId", &ieUog, nil, nil, ks, &e1gnx)
+var sKlDI = f("Tags", &ioKcR, &moKcR, nil, kL, &eKlDI)
+var sDs0p = s(&iDs0p, nil, nil, kT, &eDs0p)
+var szd6o = s(&izd6o, &mzd6o, nil, kT, &ezd6o)
+var sB9UE = f("DirectoryId", &iPvzt, nil, nil, ks, &eB9UE)
+var s8UqS = f("SchemaExtensionId", &iB8ww, nil, nil, ks, &e8UqS)
+var sYna6 = s(&iYna6, nil, nil, kT, &eYna6)
+var sCu0M = s(&iCu0M, &mCu0M, nil, kT, &eCu0M)
+var sSuqW = f("Name", &iApD6, nil, nil, ks, &eSuqW)
+var sYXwM = f("ShortName", &inVcX, nil, nil, ks, &eYXwM)
+var sRqwk = f("Password", &ivVMZ, nil, &t4, ks, &eRqwk)
+var smEnH = f("Description", &iaKgY, nil, nil, ks, &emEnH)
+var s0Wzh = f("Size", &itidm, &mtidm, nil, ke, &e0Wzh)
+var sX4Ae = f("ConnectSettings", &iJfv6, &mJfv6, nil, kT, &eX4Ae)
+var sp7Ly = f("Tags", &ioKcR, &moKcR, nil, kL, &ep7Ly)
+var s6bsf = f("NetworkType", &iK960, &mK960, nil, ke, &e6bsf)
+var s1d0V = s(&i1d0V, &m1d0V, nil, kT, &e1d0V)
+var s3tRD = f("DirectoryId", &iPvzt, nil, nil, ks, &e3tRD)
+var sgPqT = s(&igPqT, &mgPqT, nil, kT, &egPqT)
+var sei7c = f("DirectoryId", &iPvzt, nil, nil, ks, &eei7c)
+var sfM0R = f("Alias", &ikKGj, nil, nil, ks, &efM0R)
+var s0IiA = s(&i0IiA, &m0IiA, nil, kT, &e0IiA)
+var s2Yu4 = f("DirectoryId", &iPvzt, nil, nil, ks, &e2Yu4)
+var shPC5 = f("Alias", &ikKGj, nil, nil, ks, &ehPC5)
+var sm3Nx = s(&im3Nx, &mm3Nx, nil, kT, &em3Nx)
+var sTCMi = f("DirectoryId", &iPvzt, nil, nil, ks, &eTCMi)
+var sSfVQ = f("ComputerName", &ifCgF, nil, nil, ks, &eSfVQ)
+var sifUg = f("Password", &i9UAJ, nil, &t4, ks, &eifUg)
+var s8jKB = f("OrganizationalUnitDistinguishedName", &ipcrh, nil, nil, ks, &e8jKB)
+var shQVC = f("ComputerAttributes", &iOwgy, &mOwgy, nil, kL, &ehQVC)
+var skpsx = s(&ikpsx, &mkpsx, nil, kT, &ekpsx)
+var s3dWX = f("Computer", &ieqA5, &meqA5, nil, kT, &e3dWX)
+var s79r6 = s(&i79r6, &m79r6, nil, kT, &e79r6)
+var s4d5c = f("DirectoryId", &iPvzt, nil, nil, ks, &e4d5c)
+var sMcKv = f("RemoteDomainName", &i6Ls9, nil, nil, ks, &eMcKv)
+var sGzuY = f("DnsIpAddrs", &iLyjI, &mLyjI, nil, kL, &eGzuY)
+var sJNif = f("DnsIpv6Addrs", &i3X4K, &m3X4K, nil, kL, &eJNif)
+var sr3Tg = s(&ir3Tg, nil, nil, kT, &er3Tg)
+var spvue = s(&ipvue, &mpvue, nil, kT, &epvue)
+var sdPzA = f("Name", &iApD6, nil, nil, ks, &edPzA)
+var syPIb = f("ShortName", &inVcX, nil, nil, ks, &eyPIb)
+var st0qc = f("Password", &ik0cx, nil, &t4, ks, &et0qc)
+var ssnec = f("Description", &iaKgY, nil, nil, ks, &esnec)
+var sSVjk = f("Size", &itidm, &mtidm, nil, ke, &eSVjk)
+var stgl5 = f("VpcSettings", &ix0qk, &mx0qk, nil, kT, &etgl5)
+var sMVW1 = f("Tags", &ioKcR, &moKcR, nil, kL, &eMVW1)
+var s1Jw9 = f("NetworkType", &iK960, &mK960, nil, ke, &e1Jw9)
+var sA0kl = s(&iA0kl, &mA0kl, nil, kT, &eA0kl)
+var sR243 = f("DirectoryId", &iPvzt, nil, nil, ks, &eR243)
+var sFHcE = s(&iFHcE, &mFHcE, nil, kT, &eFHcE)
+var sPH1n = f("SecretArn", &iyanT, nil, nil, ks, &ePH1n)
+var sCmgk = f("AssessmentId", &ip24h, nil, nil, ks, &eCmgk)
+var so5sk = f("Tags", &ioKcR, &moKcR, nil, kL, &eo5sk)
+var s7ULV = s(&i7ULV, &m7ULV, nil, kT, &e7ULV)
+var svSgK = f("DirectoryId", &iPvzt, nil, nil, ks, &evSgK)
+var sxEKA = s(&ixEKA, &mxEKA, nil, kT, &exEKA)
+var smZ7w = f("DirectoryId", &iPvzt, nil, nil, ks, &emZ7w)
+var sKcKj = f("LogGroupName", &iVpG3, nil, nil, ks, &eKcKj)
+var sO58S = s(&iO58S, nil, nil, kT, &eO58S)
+var smzda = s(&imzda, &mmzda, nil, kT, &emzda)
+var svdId = f("Name", &iApD6, nil, nil, ks, &evdId)
+var ssMn3 = f("ShortName", &inVcX, nil, nil, ks, &esMn3)
+var sGRhp = f("Password", &ik0cx, nil, &t4, ks, &eGRhp)
+var sFhf5 = f("Description", &iaKgY, nil, nil, ks, &eFhf5)
+var sdzQo = f("VpcSettings", &ix0qk, &mx0qk, nil, kT, &edzQo)
+var sVPL8 = f("Edition", &iNffv, &mNffv, nil, ke, &eVPL8)
+var sgvnG = f("Tags", &ioKcR, &moKcR, nil, kL, &egvnG)
+var skrwu = f("NetworkType", &iK960, &mK960, nil, ke, &ekrwu)
+var svxUI = s(&ivxUI, &mvxUI, nil, kT, &evxUI)
+var sXxA8 = f("DirectoryId", &iPvzt, nil, nil, ks, &eXxA8)
+var sbSaV = s(&ibSaV, &mbSaV, nil, kT, &ebSaV)
+var sruh2 = f("DirectoryId", &iPvzt, nil, nil, ks, &eruh2)
+var spsgg = f("Name", &ivd2I, nil, nil, ks, &epsgg)
+var sIuct = s(&iIuct, &mIuct, nil, kT, &eIuct)
+var sKSbQ = f("SnapshotId", &iTo43, nil, nil, ks, &eKSbQ)
+var sCWmS = s(&iCWmS, &mCWmS, nil, kT, &eCWmS)
+var s6VA2 = f("DirectoryId", &iPvzt, nil, nil, ks, &e6VA2)
+var sEnBv = f("RemoteDomainName", &i6Ls9, nil, nil, ks, &eEnBv)
+var szbTO = f("TrustPassword", &iOo7d, nil, &t4, ks, &ezbTO)
+var s4ZCl = f("TrustDirection", &iV4E4, &mV4E4, nil, ke, &e4ZCl)
+var siwNk = f("TrustType", &i9LF7, &m9LF7, nil, ke, &eiwNk)
+var syz0X = f("ConditionalForwarderIpAddrs", &iLyjI, &mLyjI, nil, kL, &eyz0X)
+var skEqA = f("ConditionalForwarderIpv6Addrs", &i3X4K, &m3X4K, nil, kL, &ekEqA)
+var sP33m = f("SelectiveAuth", &ia7Zh, &ma7Zh, nil, ke, &eP33m)
+var sdAqn = s(&idAqn, &mdAqn, nil, kT, &edAqn)
+var s0Dcz = f("TrustId", &iymTR, nil, nil, ks, &e0Dcz)
+var sKmoZ = s(&iKmoZ, &mKmoZ, nil, kT, &eKmoZ)
+var s3Z6g = f("AssessmentId", &ip24h, nil, nil, ks, &e3Z6g)
+var sBMZy = s(&iBMZy, &mBMZy, nil, kT, &eBMZy)
+var swLvG = f("AssessmentId", &ip24h, nil, nil, ks, &ewLvG)
+var sr1t7 = s(&ir1t7, &mr1t7, nil, kT, &er1t7)
+var sXdVo = f("DirectoryId", &iPvzt, nil, nil, ks, &eXdVo)
+var s97NP = f("RemoteDomainName", &i6Ls9, nil, nil, ks, &e97NP)
+var sDoqx = s(&iDoqx, nil, nil, kT, &eDoqx)
+var sq0BU = s(&iq0BU, &mq0BU, nil, kT, &eq0BU)
+var s84yw = f("DirectoryId", &iPvzt, nil, nil, ks, &e84yw)
+var sCw4C = s(&iCw4C, &mCw4C, nil, kT, &eCw4C)
+var sDVuE = f("DirectoryId", &iPvzt, nil, nil, ks, &eDVuE)
+var snlzx = s(&inlzx, &mnlzx, nil, kT, &enlzx)
+var s80Pg = f("DirectoryId", &iPvzt, nil, nil, ks, &e80Pg)
+var sKtUk = s(&iKtUk, nil, nil, kT, &eKtUk)
+var sCIUq = s(&iCIUq, &mCIUq, nil, kT, &eCIUq)
+var sFBbV = f("SnapshotId", &iTo43, nil, nil, ks, &eFBbV)
+var s2uQT = s(&i2uQT, &m2uQT, nil, kT, &e2uQT)
+var sfwGZ = f("SnapshotId", &iTo43, nil, nil, ks, &efwGZ)
+var s61Dl = s(&i61Dl, &m61Dl, nil, kT, &e61Dl)
+var sLMMZ = f("TrustId", &iymTR, nil, nil, ks, &eLMMZ)
+var sxsng = f("DeleteAssociatedConditionalForwarder", &i9XtT, nil, nil, kz, &exsng)
+var sswuR = s(&iswuR, &mswuR, nil, kT, &eswuR)
+var sss55 = f("TrustId", &iymTR, nil, nil, ks, &ess55)
+var ss6Pa = s(&is6Pa, &ms6Pa, nil, kT, &es6Pa)
+var sO7Jw = f("DirectoryId", &iPvzt, nil, nil, ks, &eO7Jw)
+var sa7bw = f("CertificateId", &ibB1m, nil, nil, ks, &ea7bw)
+var sMxNY = s(&iMxNY, nil, nil, kT, &eMxNY)
+var sZuA3 = s(&iZuA3, &mZuA3, nil, kT, &eZuA3)
+var sH3Wy = f("DirectoryId", &iPvzt, nil, nil, ks, &eH3Wy)
+var sfKWR = f("TopicName", &iIv3H, nil, nil, ks, &efKWR)
+var sgz4Y = s(&igz4Y, nil, nil, kT, &egz4Y)
+var s0VMu = s(&i0VMu, &m0VMu, nil, kT, &e0VMu)
+var sopXb = f("AssessmentId", &ip24h, nil, nil, ks, &eopXb)
+var sE6Ss = s(&iE6Ss, &mE6Ss, nil, kT, &eE6Ss)
+var sIDuH = f("Assessment", &iib9q, &mib9q, nil, kT, &eIDuH)
+var sMzvg = f("AssessmentReports", &iQjuj, &mQjuj, nil, kL, &eMzvg)
+var sna0E = s(&ina0E, &mna0E, nil, kT, &ena0E)
+var scr1h = f("DirectoryId", &iPvzt, nil, nil, ks, &ecr1h)
+var s0T4Q = s(&i0T4Q, &m0T4Q, nil, kT, &e0T4Q)
+var sxgjw = f("DirectoryId", &iPvzt, nil, nil, ks, &exgjw)
+var stvYv = f("PcaConnectorArn", &iePde, nil, nil, ks, &etvYv)
+var suYln = f("CaEnrollmentPolicyStatus", &ixfNY, &mxfNY, nil, ke, &euYln)
+var sDAOP = f("LastUpdatedDateTime", &iEPvI, nil, nil, kt, &eDAOP)
+var sXHqc = f("CaEnrollmentPolicyStatusReason", &irkEI, nil, nil, ks, &eXHqc)
+var svVWh = s(&ivVWh, &mvVWh, nil, kT, &evVWh)
+var szodw = f("DirectoryId", &iPvzt, nil, nil, ks, &ezodw)
+var sfCW0 = f("CertificateId", &ibB1m, nil, nil, ks, &efCW0)
+var s3OeZ = s(&i3OeZ, &m3OeZ, nil, kT, &e3OeZ)
+var sGY3W = f("Certificate", &i0cLm, &m0cLm, nil, kT, &eGY3W)
+var suNk3 = s(&iuNk3, &muNk3, nil, kT, &euNk3)
+var sWmV5 = f("DirectoryId", &iPvzt, nil, nil, ks, &eWmV5)
+var s8zTD = f("Type", &iKiZo, &mKiZo, nil, ke, &e8zTD)
+var sqNWf = f("NextToken", &iEW8R, nil, nil, ks, &eqNWf)
+var sHAqx = f("Limit", &ifXPS, nil, nil, ki, &eHAqx)
+var sdeaZ = s(&ideaZ, &mdeaZ, nil, kT, &edeaZ)
+var sYMi2 = f("ClientAuthenticationSettingsInfo", &iUakt, &mUakt, nil, kL, &eYMi2)
+var skNle = f("NextToken", &iEW8R, nil, nil, ks, &ekNle)
+var s6OnL = s(&i6OnL, &m6OnL, nil, kT, &e6OnL)
+var sCbRU = f("DirectoryId", &iPvzt, nil, nil, ks, &eCbRU)
+var sgyic = f("RemoteDomainNames", &i7dvH, &m7dvH, nil, kL, &egyic)
+var sDQwL = s(&iDQwL, &mDQwL, nil, kT, &eDQwL)
+var sxkIr = f("ConditionalForwarders", &iHrI3, &mHrI3, nil, kL, &exkIr)
+var sUDGa = s(&iUDGa, &mUDGa, nil, kT, &eUDGa)
+var sOsSC = f("DirectoryIds", &iGPHa, &mGPHa, nil, kL, &eOsSC)
+var sbRZC = f("NextToken", &iEW8R, nil, nil, ks, &ebRZC)
+var sk5Uz = f("Limit", &iDCUW, nil, nil, ki, &ek5Uz)
+var srLzo = s(&irLzo, &mrLzo, nil, kT, &erLzo)
+var s7l0X = f("DirectoryDescriptions", &ihSbh, &mhSbh, nil, kL, &e7l0X)
+var seE46 = f("NextToken", &iEW8R, nil, nil, ks, &eeE46)
+var sDlju = s(&iDlju, &mDlju, nil, kT, &eDlju)
+var sxu71 = f("DirectoryId", &iPvzt, nil, nil, ks, &exu71)
+var sx9R7 = s(&ix9R7, &mx9R7, nil, kT, &ex9R7)
+var si82R = f("DataAccessStatus", &iY2I2, &mY2I2, nil, ke, &ei82R)
+var sb8gI = s(&ib8gI, &mb8gI, nil, kT, &eb8gI)
+var s62Vs = f("DirectoryId", &iPvzt, nil, nil, ks, &e62Vs)
+var s0dZ2 = f("DomainControllerIds", &irN6R, &mrN6R, nil, kL, &e0dZ2)
+var s6byR = f("NextToken", &iEW8R, nil, nil, ks, &e6byR)
+var sInlB = f("Limit", &iDCUW, nil, nil, ki, &eInlB)
+var soTQs = s(&ioTQs, &moTQs, nil, kT, &eoTQs)
+var s9KSX = f("DomainControllers", &ilD20, &mlD20, nil, kL, &e9KSX)
+var ss6lp = f("NextToken", &iEW8R, nil, nil, ks, &es6lp)
+var scklu = s(&icklu, &mcklu, nil, kT, &ecklu)
+var sypIS = f("DirectoryId", &iPvzt, nil, nil, ks, &eypIS)
+var sx44W = f("TopicNames", &iwgbj, &mwgbj, nil, kL, &ex44W)
+var siN85 = s(&iiN85, &miN85, nil, kT, &eiN85)
+var s23ll = f("EventTopics", &inHQi, &mnHQi, nil, kL, &e23ll)
+var sSu2z = s(&iSu2z, &mSu2z, nil, kT, &eSu2z)
+var srQt3 = f("DirectoryId", &iPvzt, nil, nil, ks, &erQt3)
+var syKkb = f("UpdateType", &igJ8E, &mgJ8E, nil, ke, &eyKkb)
+var sCgyA = f("NextToken", &iEW8R, nil, nil, ks, &eCgyA)
+var sMH8p = s(&iMH8p, &mMH8p, nil, kT, &eMH8p)
+var skD8o = f("UpdateActivities", &iflku, &mflku, nil, kT, &ekD8o)
+var sZkKE = f("NextToken", &iEW8R, nil, nil, ks, &eZkKE)
+var sOZNg = s(&iOZNg, &mOZNg, nil, kT, &eOZNg)
+var sgl3P = f("DirectoryId", &iPvzt, nil, nil, ks, &egl3P)
+var sER5m = f("Type", &iHzT6, &mHzT6, nil, ke, &eER5m)
+var s24Mc = f("NextToken", &iEW8R, nil, nil, ks, &e24Mc)
+var sYcvh = f("Limit", &ifXPS, nil, nil, ki, &eYcvh)
+var snGbK = s(&inGbK, &mnGbK, nil, kT, &enGbK)
+var sCbrp = f("LDAPSSettingsInfo", &iSAf3, &mSAf3, nil, kL, &eCbrp)
+var sSht9 = f("NextToken", &iEW8R, nil, nil, ks, &eSht9)
+var sCfm2 = s(&iCfm2, &mCfm2, nil, kT, &eCfm2)
+var sgXC2 = f("DirectoryId", &iPvzt, nil, nil, ks, &egXC2)
+var sD2hU = f("RegionName", &iBeaJ, nil, nil, ks, &eD2hU)
+var sECfq = f("NextToken", &iEW8R, nil, nil, ks, &eECfq)
+var sY6sU = s(&iY6sU, &mY6sU, nil, kT, &eY6sU)
+var setF9 = f("RegionsDescription", &iq7o4, &mq7o4, nil, kL, &eetF9)
+var sUP0F = f("NextToken", &iEW8R, nil, nil, ks, &eUP0F)
+var sJKN1 = s(&iJKN1, &mJKN1, nil, kT, &eJKN1)
+var sQvQc = f("DirectoryId", &iPvzt, nil, nil, ks, &eQvQc)
+var sGXaQ = f("Status", &iAH37, &mAH37, nil, ke, &eGXaQ)
+var sQOme = f("NextToken", &iEW8R, nil, nil, ks, &eQOme)
+var sHK9L = s(&iHK9L, &mHK9L, nil, kT, &eHK9L)
+var sEsVx = f("DirectoryId", &iPvzt, nil, nil, ks, &eEsVx)
+var suxkR = f("SettingEntries", &inZG6, &mnZG6, nil, kL, &euxkR)
+var s8UCT = f("NextToken", &iEW8R, nil, nil, ks, &e8UCT)
+var s5PvU = s(&i5PvU, &m5PvU, nil, kT, &e5PvU)
+var sK2XE = f("OwnerDirectoryId", &iPvzt, nil, nil, ks, &eK2XE)
+var skq96 = f("SharedDirectoryIds", &iGPHa, &mGPHa, nil, kL, &ekq96)
+var saQIT = f("NextToken", &iEW8R, nil, nil, ks, &eaQIT)
+var siTLZ = f("Limit", &iDCUW, nil, nil, ki, &eiTLZ)
+var seEmI = s(&ieEmI, &meEmI, nil, kT, &eeEmI)
+var sbcDU = f("SharedDirectories", &iVpuX, &mVpuX, nil, kL, &ebcDU)
+var sLtv6 = f("NextToken", &iEW8R, nil, nil, ks, &eLtv6)
+var sVMxS = s(&iVMxS, &mVMxS, nil, kT, &eVMxS)
+var slUEw = f("DirectoryId", &iPvzt, nil, nil, ks, &elUEw)
+var smDiU = f("SnapshotIds", &iKBRJ, &mKBRJ, nil, kL, &emDiU)
+var sUGWz = f("NextToken", &iEW8R, nil, nil, ks, &eUGWz)
+var sZE3X = f("Limit", &iDCUW, nil, nil, ki, &eZE3X)
+var sozdA = s(&iozdA, &mozdA, nil, kT, &eozdA)
+var slz7K = f("Snapshots", &iiZQz, &miZQz, nil, kL, &elz7K)
+var sAnUZ = f("NextToken", &iEW8R, nil, nil, ks, &eAnUZ)
+var svbpC = s(&ivbpC, &mvbpC, nil, kT, &evbpC)
+var sbzcD = f("DirectoryId", &iPvzt, nil, nil, ks, &ebzcD)
+var sWGCU = f("TrustIds", &ieDtC, &meDtC, nil, kL, &eWGCU)
+var sqq9f = f("NextToken", &iEW8R, nil, nil, ks, &eqq9f)
+var sClYS = f("Limit", &iDCUW, nil, nil, ki, &eClYS)
+var sSxlP = s(&iSxlP, &mSxlP, nil, kT, &eSxlP)
+var sB0g6 = f("Trusts", &iHN4q, &mHN4q, nil, kL, &eB0g6)
+var soMoh = f("NextToken", &iEW8R, nil, nil, ks, &eoMoh)
+var s612D = s(&i612D, &m612D, nil, kT, &e612D)
+var szbwr = f("DirectoryId", &iPvzt, nil, nil, ks, &ezbwr)
+var sLyEA = f("UpdateType", &iIfkW, &mIfkW, nil, ke, &eLyEA)
+var sRQyr = f("RegionName", &iBeaJ, nil, nil, ks, &eRQyr)
+var sINxe = f("NextToken", &iEW8R, nil, nil, ks, &eINxe)
+var scy8F = s(&icy8F, &mcy8F, nil, kT, &ecy8F)
+var sBstK = f("UpdateActivities", &iqpSv, &mqpSv, nil, kL, &eBstK)
+var sBuNd = f("NextToken", &iEW8R, nil, nil, ks, &eBuNd)
+var sNd6J = s(&iNd6J, &mNd6J, nil, kT, &eNd6J)
+var saJEL = f("DirectoryId", &iPvzt, nil, nil, ks, &eaJEL)
+var sQMkM = s(&iQMkM, nil, nil, kT, &eQMkM)
+var s9Ebt = s(&i9Ebt, &m9Ebt, nil, kT, &e9Ebt)
+var sGRpR = f("DirectoryId", &iPvzt, nil, nil, ks, &eGRpR)
+var sWpms = f("Type", &iKiZo, &mKiZo, nil, ke, &eWpms)
+var sAFTc = s(&iAFTc, nil, nil, kT, &eAFTc)
+var scsyB = s(&icsyB, &mcsyB, nil, kT, &ecsyB)
+var sCWPf = f("DirectoryId", &iPvzt, nil, nil, ks, &eCWPf)
+var shpah = s(&ihpah, nil, nil, kT, &ehpah)
+var stUP5 = s(&itUP5, &mtUP5, nil, kT, &etUP5)
+var sNKp2 = f("DirectoryId", &iPvzt, nil, nil, ks, &eNKp2)
+var sLJRE = f("Type", &iHzT6, &mHzT6, nil, ke, &eLJRE)
+var s0Q7f = s(&i0Q7f, nil, nil, kT, &e0Q7f)
+var so7SD = s(&io7SD, &mo7SD, nil, kT, &eo7SD)
+var sMbPr = f("DirectoryId", &iPvzt, nil, nil, ks, &eMbPr)
+var slPEm = s(&ilPEm, nil, nil, kT, &elPEm)
+var sobEy = s(&iobEy, &mobEy, nil, kT, &eobEy)
+var s3V0V = f("DirectoryId", &iPvzt, nil, nil, ks, &e3V0V)
+var sDK8Q = f("UserName", &ic8tB, nil, nil, ks, &eDK8Q)
+var sFgMk = f("Password", &ivVMZ, nil, &t4, ks, &eFgMk)
+var sqeRm = s(&iqeRm, nil, nil, kT, &eqeRm)
+var sTFFZ = s(&iTFFZ, &mTFFZ, nil, kT, &eTFFZ)
+var sohiI = f("DirectoryId", &iPvzt, nil, nil, ks, &eohiI)
+var sX8qd = f("PcaConnectorArn", &iePde, nil, nil, ks, &eX8qd)
+var s0ddx = s(&i0ddx, nil, nil, kT, &e0ddx)
+var sikYG = s(&iikYG, &mikYG, nil, kT, &eikYG)
+var sKFsE = f("DirectoryId", &iPvzt, nil, nil, ks, &eKFsE)
+var syslS = f("Type", &iKiZo, &mKiZo, nil, ke, &eyslS)
+var sKOIX = s(&iKOIX, nil, nil, kT, &eKOIX)
+var s7rgW = s(&i7rgW, &m7rgW, nil, kT, &e7rgW)
+var sHqXf = f("DirectoryId", &iPvzt, nil, nil, ks, &eHqXf)
+var scoMh = s(&icoMh, nil, nil, kT, &ecoMh)
+var sUQWy = s(&iUQWy, &mUQWy, nil, kT, &eUQWy)
+var svkSa = f("DirectoryId", &iPvzt, nil, nil, ks, &evkSa)
+var sIDGq = f("Type", &iHzT6, &mHzT6, nil, ke, &eIDGq)
+var slTBZ = s(&ilTBZ, nil, nil, kT, &elTBZ)
+var sCL1x = s(&iCL1x, &mCL1x, nil, kT, &eCL1x)
+var sM8t8 = f("DirectoryId", &iPvzt, nil, nil, ks, &eM8t8)
+var s7Bki = f("RadiusSettings", &iJ4rK, &mJ4rK, nil, kT, &e7Bki)
+var sBez7 = s(&iBez7, nil, nil, kT, &eBez7)
+var sKnpJ = s(&iKnpJ, &mKnpJ, nil, kT, &eKnpJ)
+var sOiKu = f("DirectoryId", &iPvzt, nil, nil, ks, &eOiKu)
+var szTlf = f("UserName", &ic8tB, nil, nil, ks, &ezTlf)
+var shHWM = f("Password", &ivVMZ, nil, &t4, ks, &ehHWM)
+var se1Lr = s(&ie1Lr, nil, nil, kT, &ee1Lr)
+var sxJSp = s(&ixJSp, nil, nil, kT, &exJSp)
+var s1LJC = s(&i1LJC, &m1LJC, nil, kT, &e1LJC)
+var sa55g = f("DirectoryLimits", &igdZr, &mgdZr, nil, kT, &ea55g)
+var sk3d4 = s(&ik3d4, &mk3d4, nil, kT, &ek3d4)
+var s1Xkb = f("DirectoryId", &iPvzt, nil, nil, ks, &e1Xkb)
+var sH2N3 = s(&iH2N3, &mH2N3, nil, kT, &eH2N3)
+var sAFLo = f("SnapshotLimits", &iblsX, &mblsX, nil, kT, &eAFLo)
+var saQ63 = s(&iaQ63, &maQ63, nil, kT, &eaQ63)
+var s0hCd = f("DirectoryId", &iPvzt, nil, nil, ks, &e0hCd)
+var soHz6 = f("NextToken", &iEW8R, nil, nil, ks, &eoHz6)
+var s6qXt = f("Limit", &ihPzi, nil, nil, ki, &e6qXt)
+var sm5wu = s(&im5wu, &mm5wu, nil, kT, &em5wu)
+var sVR3c = f("Assessments", &ioEam, &moEam, nil, kL, &eVR3c)
+var sBtRb = f("NextToken", &iEW8R, nil, nil, ks, &eBtRb)
+var spAOy = s(&ipAOy, &mpAOy, nil, kT, &epAOy)
+var sCqvy = f("DirectoryId", &iPvzt, nil, nil, ks, &eCqvy)
+var sTr3a = f("NextToken", &iEW8R, nil, nil, ks, &eTr3a)
+var sATm2 = f("Limit", &ifXPS, nil, nil, ki, &eATm2)
+var srmw4 = s(&irmw4, &mrmw4, nil, kT, &ermw4)
+var sUkoD = f("NextToken", &iEW8R, nil, nil, ks, &eUkoD)
+var sJWz6 = f("CertificatesInfo", &irEc8, &mrEc8, nil, kL, &eJWz6)
+var siRw9 = s(&iiRw9, &miRw9, nil, kT, &eiRw9)
+var s6TxQ = f("DirectoryId", &iPvzt, nil, nil, ks, &e6TxQ)
+var s7q8u = f("NextToken", &iEW8R, nil, nil, ks, &e7q8u)
+var sBt55 = f("Limit", &iDCUW, nil, nil, ki, &eBt55)
+var sAHnT = s(&iAHnT, &mAHnT, nil, kT, &eAHnT)
+var sQmSM = f("IpRoutesInfo", &iU50v, &mU50v, nil, kL, &eQmSM)
+var shrIw = f("NextToken", &iEW8R, nil, nil, ks, &ehrIw)
+var shbUy = s(&ihbUy, &mhbUy, nil, kT, &ehbUy)
+var sN5xM = f("DirectoryId", &iPvzt, nil, nil, ks, &eN5xM)
+var s5iCY = f("NextToken", &iEW8R, nil, nil, ks, &e5iCY)
+var s01G6 = f("Limit", &iDCUW, nil, nil, ki, &e01G6)
+var suGKf = s(&iuGKf, &muGKf, nil, kT, &euGKf)
+var saaV4 = f("LogSubscriptions", &ikovm, &mkovm, nil, kL, &eaaV4)
+var sbTdK = f("NextToken", &iEW8R, nil, nil, ks, &ebTdK)
+var sbCCm = s(&ibCCm, &mbCCm, nil, kT, &ebCCm)
+var sr9sc = f("DirectoryId", &iPvzt, nil, nil, ks, &er9sc)
+var swPxS = f("NextToken", &iEW8R, nil, nil, ks, &ewPxS)
+var sfqel = f("Limit", &iDCUW, nil, nil, ki, &efqel)
+var sIAW9 = s(&iIAW9, &mIAW9, nil, kT, &eIAW9)
+var s9fmW = f("SchemaExtensionsInfo", &inqDQ, &mnqDQ, nil, kL, &e9fmW)
+var sQkSy = f("NextToken", &iEW8R, nil, nil, ks, &eQkSy)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sUuCz = f("ResourceId", &ieUog, nil, nil, ks, &eUuCz)
+var sfPPX = f("NextToken", &iEW8R, nil, nil, ks, &efPPX)
+var sgVMR = f("Limit", &iDCUW, nil, nil, ki, &egVMR)
+var sq0Qz = s(&iq0Qz, &mq0Qz, nil, kT, &eq0Qz)
+var sKHuR = f("Tags", &ioKcR, &moKcR, nil, kL, &eKHuR)
+var ssQmz = f("NextToken", &iEW8R, nil, nil, ks, &esQmz)
+var s9AmX = s(&i9AmX, &m9AmX, nil, kT, &e9AmX)
+var sab3E = f("DirectoryId", &iPvzt, nil, nil, ks, &eab3E)
+var sS2M1 = f("CertificateData", &iHUf2, nil, nil, ks, &eS2M1)
+var sTUqg = f("Type", &iApBQ, &mApBQ, nil, ke, &eTUqg)
+var sSPjc = f("ClientCertAuthSettings", &iZ7v2, &mZ7v2, nil, kT, &eSPjc)
+var sS8tr = s(&iS8tr, &mS8tr, nil, kT, &eS8tr)
+var scKly = f("CertificateId", &ibB1m, nil, nil, ks, &ecKly)
+var sFLBA = s(&iFLBA, &mFLBA, nil, kT, &eFLBA)
+var sG93Z = f("DirectoryId", &iPvzt, nil, nil, ks, &eG93Z)
+var s1Kvg = f("TopicName", &iIv3H, nil, nil, ks, &e1Kvg)
+var sh88P = s(&ih88P, nil, nil, kT, &eh88P)
+var spj4Q = s(&ipj4Q, &mpj4Q, nil, kT, &epj4Q)
+var sVaVQ = f("SharedDirectoryId", &iPvzt, nil, nil, ks, &eVaVQ)
+var sJzbE = s(&iJzbE, &mJzbE, nil, kT, &eJzbE)
+var sdGS1 = f("SharedDirectoryId", &iPvzt, nil, nil, ks, &edGS1)
+var sBJSx = s(&iBJSx, &mBJSx, nil, kT, &eBJSx)
+var snPnT = f("DirectoryId", &iPvzt, nil, nil, ks, &enPnT)
+var scEj0 = f("CidrIps", &ifEpU, &mfEpU, nil, kL, &ecEj0)
+var srQqn = f("CidrIpv6s", &iGNw4, &mGNw4, nil, kL, &erQqn)
+var syr9N = s(&iyr9N, nil, nil, kT, &eyr9N)
+var sAj44 = s(&iAj44, &mAj44, nil, kT, &eAj44)
+var sdFRd = f("DirectoryId", &iPvzt, nil, nil, ks, &edFRd)
+var s1tNM = s(&i1tNM, nil, nil, kT, &e1tNM)
+var sRRYp = s(&iRRYp, &mRRYp, nil, kT, &eRRYp)
+var sfEGP = f("ResourceId", &ieUog, nil, nil, ks, &efEGP)
+var syzVS = f("TagKeys", &iZ7sN, &mZ7sN, nil, kL, &eyzVS)
+var sLdNV = s(&iLdNV, nil, nil, kT, &eLdNV)
+var sbP2f = s(&ibP2f, &mbP2f, nil, kT, &ebP2f)
+var s3RfV = f("DirectoryId", &iPvzt, nil, nil, ks, &e3RfV)
+var sH0WW = f("UserName", &iH4cK, nil, nil, ks, &eH0WW)
+var sJC7b = f("NewPassword", &iPsI9, nil, &t4, ks, &eJC7b)
+var sMz61 = s(&iMz61, nil, nil, kT, &eMz61)
+var sfZPW = s(&ifZPW, &mfZPW, nil, kT, &efZPW)
+var shYGF = f("SnapshotId", &iTo43, nil, nil, ks, &ehYGF)
+var sQ5sH = s(&iQ5sH, nil, nil, kT, &eQ5sH)
+var sKI4L = s(&iKI4L, &mKI4L, nil, kT, &eKI4L)
+var sNmD8 = f("DirectoryId", &iPvzt, nil, nil, ks, &eNmD8)
+var sdh4S = f("ShareNotes", &it7ph, nil, &t4, ks, &edh4S)
+var swu7j = f("ShareTarget", &i4IcG, &m4IcG, nil, kT, &ewu7j)
+var suxoK = f("ShareMethod", &i02yz, &m02yz, nil, ke, &euxoK)
+var sWSWP = s(&iWSWP, &mWSWP, nil, kT, &eWSWP)
+var s4Eve = f("SharedDirectoryId", &iPvzt, nil, nil, ks, &e4Eve)
+var svrsU = s(&ivrsU, &mvrsU, nil, kT, &evrsU)
+var sDpTx = f("AssessmentConfiguration", &iMDU3, &mMDU3, nil, kT, &eDpTx)
+var s1Mzj = f("DirectoryId", &iPvzt, nil, nil, ks, &e1Mzj)
+var sH64s = s(&iH64s, &mH64s, nil, kT, &eH64s)
+var sSaa2 = f("AssessmentId", &ip24h, nil, nil, ks, &eSaa2)
+var st6pG = s(&it6pG, &mt6pG, nil, kT, &et6pG)
+var s16RY = f("DirectoryId", &iPvzt, nil, nil, ks, &e16RY)
+var sBwww = f("CreateSnapshotBeforeSchemaExtension", &i0JEh, nil, nil, kz, &eBwww)
+var s7DtU = f("LdifContent", &iInG1, nil, nil, ks, &e7DtU)
+var seqd9 = f("Description", &iaKgY, nil, nil, ks, &eeqd9)
+var sNVeY = s(&iNVeY, &mNVeY, nil, kT, &eNVeY)
+var st732 = f("SchemaExtensionId", &iB8ww, nil, nil, ks, &et732)
+var su6wZ = s(&iu6wZ, &mu6wZ, nil, kT, &eu6wZ)
+var sL1Sr = f("DirectoryId", &iPvzt, nil, nil, ks, &eL1Sr)
+var stLPf = f("UnshareTarget", &iFpc9, &mFpc9, nil, kT, &etLPf)
+var sh2fs = s(&ih2fs, &mh2fs, nil, kT, &eh2fs)
+var szqmF = f("SharedDirectoryId", &iPvzt, nil, nil, ks, &ezqmF)
+var sQYsQ = s(&iQYsQ, &mQYsQ, nil, kT, &eQYsQ)
+var sVQ9o = f("DirectoryId", &iPvzt, nil, nil, ks, &eVQ9o)
+var shZI4 = f("RemoteDomainName", &i6Ls9, nil, nil, ks, &ehZI4)
+var sSv4T = f("DnsIpAddrs", &iLyjI, &mLyjI, nil, kL, &eSv4T)
+var szXjh = f("DnsIpv6Addrs", &i3X4K, &m3X4K, nil, kL, &ezXjh)
+var svXWx = s(&ivXWx, nil, nil, kT, &evXWx)
+var s5sDb = s(&i5sDb, &m5sDb, nil, kT, &e5sDb)
+var sL1pk = f("DirectoryId", &iPvzt, nil, nil, ks, &eL1pk)
+var siiRg = f("UpdateType", &iIfkW, &mIfkW, nil, ke, &eiiRg)
+var sT8pp = f("OSUpdateSettings", &iajHc, &majHc, nil, kT, &eT8pp)
+var spZws = f("DirectorySizeUpdateSettings", &i9ioc, &m9ioc, nil, kT, &epZws)
+var sRtHJ = f("NetworkUpdateSettings", &iLZVi, &mLZVi, nil, kT, &eRtHJ)
+var st1iO = f("CreateSnapshotBeforeUpdate", &i3Tx0, nil, nil, kz, &et1iO)
+var sXCOb = s(&iXCOb, nil, nil, kT, &eXCOb)
+var sPdMp = s(&iPdMp, &mPdMp, nil, kT, &ePdMp)
+var s0cMy = f("DirectoryId", &iPvzt, nil, nil, ks, &e0cMy)
+var s93p8 = f("HybridAdministratorAccountUpdate", &iPzXO, &mPzXO, nil, kT, &e93p8)
+var sDIUP = f("SelfManagedInstancesSettings", &iNhZ1, &mNhZ1, nil, kT, &eDIUP)
+var s9tXX = s(&i9tXX, &m9tXX, nil, kT, &e9tXX)
+var s0mY6 = f("DirectoryId", &iPvzt, nil, nil, ks, &e0mY6)
+var s55ht = f("AssessmentId", &ip24h, nil, nil, ks, &e55ht)
+var skK3q = s(&ikK3q, &mkK3q, nil, kT, &ekK3q)
+var stR03 = f("DirectoryId", &iPvzt, nil, nil, ks, &etR03)
+var sIBXU = f("DesiredNumber", &inkJu, nil, nil, ki, &eIBXU)
+var s4FMH = s(&i4FMH, nil, nil, kT, &e4FMH)
+var s6HoC = s(&i6HoC, &m6HoC, nil, kT, &e6HoC)
+var sZudY = f("DirectoryId", &iPvzt, nil, nil, ks, &eZudY)
+var sJDK1 = f("RadiusSettings", &iJ4rK, &mJ4rK, nil, kT, &eJDK1)
+var smPv4 = s(&imPv4, nil, nil, kT, &emPv4)
+var sJDUH = s(&iJDUH, &mJDUH, nil, kT, &eJDUH)
+var sey9M = f("DirectoryId", &iPvzt, nil, nil, ks, &eey9M)
+var sVyhs = f("Settings", &if7Jk, &mf7Jk, nil, kL, &eVyhs)
+var szmi7 = s(&izmi7, &mzmi7, nil, kT, &ezmi7)
+var sztRA = f("DirectoryId", &iPvzt, nil, nil, ks, &eztRA)
+var s53a5 = s(&i53a5, &m53a5, nil, kT, &e53a5)
+var sbLQs = f("TrustId", &iymTR, nil, nil, ks, &ebLQs)
+var sAgHe = f("SelectiveAuth", &ia7Zh, &ma7Zh, nil, ke, &eAgHe)
+var s3fjU = s(&i3fjU, &m3fjU, nil, kT, &e3fjU)
+var sZRY5 = f("RequestId", &iq0Uy, nil, nil, ks, &eZRY5)
+var szrSG = f("TrustId", &iymTR, nil, nil, ks, &ezrSG)
+var sgjuN = s(&igjuN, &mgjuN, nil, kT, &egjuN)
+var snz4t = f("TrustId", &iymTR, nil, nil, ks, &enz4t)
+var sFyUL = s(&iFyUL, &mFyUL, nil, kT, &eFyUL)
+var sfQwF = f("TrustId", &iymTR, nil, nil, ks, &efQwF)
+
+var AcceptSharedDirectory = &smfdm
+
+var AddIpRoutes = &saVVn
+
+var AddRegion = &sFb97
+
+var AddTagsToResource = &sFgki
+
+var CancelSchemaExtension = &sTGmh
+
+var ConnectDirectory = &sCvpg
+
+var CreateAlias = &svstQ
+
+var CreateComputer = &sC45V
+
+var CreateConditionalForwarder = &sgsLj
+
+var CreateDirectory = &sdCiY
+
+var CreateHybridAD = &sc4Dt
+
+var CreateLogSubscription = &sBccH
+
+var CreateMicrosoftAD = &sCGCR
+
+var CreateSnapshot = &sJjzZ
+
+var CreateTrust = &sYbNl
+
+var DeleteADAssessment = &sasMv
+
+var DeleteConditionalForwarder = &soWBg
+
+var DeleteDirectory = &sKDbL
+
+var DeleteLogSubscription = &sXX3h
+
+var DeleteSnapshot = &s8VSY
+
+var DeleteTrust = &sSuMK
+
+var DeregisterCertificate = &srATv
+
+var DeregisterEventTopic = &sbacH
+
+var DescribeADAssessment = &sS9v8
+
+var DescribeCAEnrollmentPolicy = &svd1q
+
+var DescribeCertificate = &saDSW
+
+var DescribeClientAuthenticationSettings = &sLP6P
+
+var DescribeConditionalForwarders = &scisW
+
+var DescribeDirectories = &sQGYw
+
+var DescribeDirectoryDataAccess = &swego
+
+var DescribeDomainControllers = &sHC3q
+
+var DescribeEventTopics = &sj09N
+
+var DescribeHybridADUpdate = &sZFXv
+
+var DescribeLDAPSSettings = &s1Fig
+
+var DescribeRegions = &seZwq
+
+var DescribeSettings = &sQOzH
+
+var DescribeSharedDirectories = &sqHTy
+
+var DescribeSnapshots = &sEsFM
+
+var DescribeTrusts = &s6kf5
+
+var DescribeUpdateDirectory = &sS9NW
+
+var DisableCAEnrollmentPolicy = &s9eFE
+
+var DisableClientAuthentication = &sYbvo
+
+var DisableDirectoryDataAccess = &s2VYR
+
+var DisableLDAPS = &sQIbV
+
+var DisableRadius = &sZFTY
+
+var DisableSso = &sCBok
+
+var EnableCAEnrollmentPolicy = &sarcS
+
+var EnableClientAuthentication = &sY2QU
+
+var EnableDirectoryDataAccess = &sjYYw
+
+var EnableLDAPS = &sV01L
+
+var EnableRadius = &sxb27
+
+var EnableSso = &s6Et7
+
+var GetDirectoryLimits = &sdFL6
+
+var GetSnapshotLimits = &sVtBj
+
+var ListADAssessments = &saTUX
+
+var ListCertificates = &sgfHD
+
+var ListIpRoutes = &s3ebU
+
+var ListLogSubscriptions = &shXEw
+
+var ListSchemaExtensions = &sZrCK
+
+var ListTagsForResource = &sM9Sf
+
+var RegisterCertificate = &srRhp
+
+var RegisterEventTopic = &su8Ko
+
+var RejectSharedDirectory = &sjZb3
+
+var RemoveIpRoutes = &sVxss
+
+var RemoveRegion = &sgQvH
+
+var RemoveTagsFromResource = &s3MxE
+
+var ResetUserPassword = &sU4ew
+
+var RestoreFromSnapshot = &skADl
+
+var ShareDirectory = &seJtZ
+
+var StartADAssessment = &sYX2G
+
+var StartSchemaExtension = &sJAtS
+
+var UnshareDirectory = &sDJkB
+
+var UpdateConditionalForwarder = &sqqMP
+
+var UpdateDirectorySetup = &sGth3
+
+var UpdateHybridAD = &sOoNS
+
+var UpdateNumberOfDomainControllers = &svtu0
+
+var UpdateRadius = &sy3K3
+
+var UpdateSettings = &sYbjK
+
+var UpdateTrust = &shXRq
+
+var VerifyTrust = &sBrLs
+
+var _DirectoryService_20150416 = &sLx4h
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+var AccessDeniedException_RequestId = &sEUtv
+
+var _AccessUrl = &sHbqq
+
+var ADAssessmentLimitExceededException = &sHGVn
+var ADAssessmentLimitExceededException_Message = &sWrHV
+var ADAssessmentLimitExceededException_RequestId = &svqjN
+
+var _AddedDateTime = &sbQ1c
+
+var _AdditionalRegions = &s02Lc
+var _AdditionalRegions_member = &s3xg7
+
+var _AliasName = &skKGj
+
+var Assessment = &sib9q
+var Assessment_AssessmentId = &s40ua
+var Assessment_DirectoryId = &sJTPC
+var Assessment_DnsName = &syPOQ
+var Assessment_StartTime = &snP1V
+var Assessment_LastUpdateDateTime = &sXBze
+var Assessment_Status = &sayq0
+var Assessment_StatusCode = &sUTsS
+var Assessment_StatusReason = &smyEY
+var Assessment_CustomerDnsIps = &sy4JR
+var Assessment_VpcId = &sZOrz
+var Assessment_SubnetIds = &s2Ilh
+var Assessment_SecurityGroupIds = &sMphL
+var Assessment_SelfManagedInstanceIds = &sPKNr
+var Assessment_ReportType = &s09Do
+var Assessment_Version = &snutZ
+
+var AssessmentConfiguration = &sMDU3
+var AssessmentConfiguration_CustomerDnsIps = &syMz4
+var AssessmentConfiguration_DnsName = &sNNdY
+var AssessmentConfiguration_VpcSettings = &sRPJz
+var AssessmentConfiguration_InstanceIds = &s6YCt
+var AssessmentConfiguration_SecurityGroupIds = &sh1gC
+
+var _AssessmentId = &sp24h
+
+var _AssessmentInstanceId = &s96FE
+
+var _AssessmentInstanceIds = &sZ98B
+var _AssessmentInstanceIds_member = &sE4LU
+
+var _AssessmentLimit = &shPzi
+
+var AssessmentReport = &snf4Q
+var AssessmentReport_DomainControllerIp = &sfz5o
+var AssessmentReport_Validations = &st1sm
+
+var _AssessmentReports = &sQjuj
+var _AssessmentReports_member = &suAzH
+
+var _AssessmentReportType = &sixZD
+
+var _Assessments = &soEam
+var _Assessments_member = &sj84w
+
+var _AssessmentStartTime = &sCEqn
+
+var _AssessmentStatus = &s1kkV
+
+var _AssessmentStatusCode = &sg5SH
+
+var _AssessmentStatusReason = &sAoca
+
+var AssessmentSummary = &sDAXC
+var AssessmentSummary_AssessmentId = &sTxoS
+var AssessmentSummary_DirectoryId = &sDBrM
+var AssessmentSummary_DnsName = &sLTXi
+var AssessmentSummary_StartTime = &smlZa
+var AssessmentSummary_LastUpdateDateTime = &sS0X1
+var AssessmentSummary_Status = &sTZpN
+var AssessmentSummary_CustomerDnsIps = &sCaZd
+var AssessmentSummary_ReportType = &sncZm
+
+var AssessmentValidation = &sS73w
+var AssessmentValidation_Category = &suf9t
+var AssessmentValidation_Name = &sWmc4
+var AssessmentValidation_Status = &shBxw
+var AssessmentValidation_StatusCode = &s9XDF
+var AssessmentValidation_StatusReason = &s876F
+var AssessmentValidation_StartTime = &sgWpJ
+var AssessmentValidation_LastUpdateDateTime = &sSGwr
+
+var _AssessmentValidationCategory = &sF6jm
+
+var _AssessmentValidationName = &sHjEP
+
+var _AssessmentValidations = &sy08K
+var _AssessmentValidations_member = &sEBk4
+
+var _AssessmentValidationStatus = &sSBSC
+
+var _AssessmentValidationStatusCode = &sPWeC
+
+var _AssessmentValidationStatusReason = &sknGR
+
+var _AssessmentValidationTimeStamp = &ssIQQ
+
+var _AssessmentVersion = &sKloV
+
+var Attribute = &s1mJU
+var Attribute_Name = &sGM4D
+var Attribute_Value = &sdyJT
+
+var _AttributeName = &sZPlI
+
+var _Attributes = &sOwgy
+var _Attributes_member = &si5WA
+
+var _AttributeValue = &se00n
+
+var AuthenticationFailedException = &sTFrK
+var AuthenticationFailedException_Message = &sPySU
+var AuthenticationFailedException_RequestId = &s7lAK
+
+var _AvailabilityZone = &s9WlG
+
+var _AvailabilityZones = &stdYk
+var _AvailabilityZones_member = &sfJJ5
+
+var CaEnrollmentPolicyStatus = &sxfNY
+var CaEnrollmentPolicyStatus_IN_PROGRESS = &sg4wL
+var CaEnrollmentPolicyStatus_SUCCESS = &shaJZ
+var CaEnrollmentPolicyStatus_FAILED = &sqvw5
+var CaEnrollmentPolicyStatus_DISABLING = &s3dgK
+var CaEnrollmentPolicyStatus_DISABLED = &swgOO
+var CaEnrollmentPolicyStatus_IMPAIRED = &sjEZe
+
+var _CaEnrollmentPolicyStatusReason = &srkEI
+
+var Certificate = &s0cLm
+var Certificate_CertificateId = &suWR8
+var Certificate_State = &suWHN
+var Certificate_StateReason = &sUEau
+var Certificate_CommonName = &sCKp8
+var Certificate_RegisteredDateTime = &sVEzm
+var Certificate_ExpiryDateTime = &sXY1j
+var Certificate_Type = &s25W9
+var Certificate_ClientCertAuthSettings = &sU4SY
+
+var CertificateAlreadyExistsException = &sPKEx
+var CertificateAlreadyExistsException_Message = &s2xVP
+var CertificateAlreadyExistsException_RequestId = &sfgt0
+
+var _CertificateCN = &stCjn
+
+var _CertificateData = &sHUf2
+
+var CertificateDoesNotExistException = &saONd
+var CertificateDoesNotExistException_Message = &sZ8yA
+var CertificateDoesNotExistException_RequestId = &sKKFC
+
+var _CertificateExpiryDateTime = &sbRPu
+
+var _CertificateId = &sbB1m
+
+var CertificateInfo = &sIHxy
+var CertificateInfo_CertificateId = &ssY51
+var CertificateInfo_CommonName = &s5GJ7
+var CertificateInfo_State = &sWJgg
+var CertificateInfo_ExpiryDateTime = &sYrcL
+var CertificateInfo_Type = &sBOwm
+
+var CertificateInUseException = &sI5Dv
+var CertificateInUseException_Message = &sNtfv
+var CertificateInUseException_RequestId = &sqyVo
+
+var CertificateLimitExceededException = &s0bLJ
+var CertificateLimitExceededException_Message = &st8Qy
+var CertificateLimitExceededException_RequestId = &sVAEi
+
+var _CertificateRegisteredDateTime = &sunqI
+
+var _CertificatesInfo = &srEc8
+var _CertificatesInfo_member = &sDlqB
+
+var CertificateState = &s6Os9
+var CertificateState_REGISTERING = &svdi4
+var CertificateState_REGISTERED = &sqzhx
+var CertificateState_REGISTER_FAILED = &saMs2
+var CertificateState_DEREGISTERING = &sYjEi
+var CertificateState_DEREGISTERED = &sE7PJ
+var CertificateState_DEREGISTER_FAILED = &sO65v
+
+var _CertificateStateReason = &sTm2g
+
+var CertificateType = &sApBQ
+var CertificateType_CLIENT_CERT_AUTH = &sXmAt
+var CertificateType_CLIENT_LDAPS = &spWFD
+
+var _CidrIp = &sOBwS
+
+var _CidrIps = &sfEpU
+var _CidrIps_member = &sCATz
+
+var _CidrIpv6 = &s5JTU
+
+var _CidrIpv6s = &sGNw4
+var _CidrIpv6s_member = &sbtrK
+
+var ClientAuthenticationSettingInfo = &sbEDW
+var ClientAuthenticationSettingInfo_Type = &s6iTs
+var ClientAuthenticationSettingInfo_Status = &sLzV7
+var ClientAuthenticationSettingInfo_LastUpdatedDateTime = &snYsK
+
+var _ClientAuthenticationSettingsInfo = &sUakt
+var _ClientAuthenticationSettingsInfo_member = &sYIvd
+
+var ClientAuthenticationStatus = &s891H
+var ClientAuthenticationStatus_ENABLED = &suowX
+var ClientAuthenticationStatus_DISABLED = &sAbvF
+
+var ClientAuthenticationType = &sKiZo
+var ClientAuthenticationType_SMART_CARD = &sAcqo
+var ClientAuthenticationType_SMART_CARD_OR_PASSWORD = &saBhD
+
+var ClientCertAuthSettings = &sZ7v2
+var ClientCertAuthSettings_OCSPUrl = &sUEFV
+
+var ClientException = &siO5p
+var ClientException_Message = &syCp1
+var ClientException_RequestId = &slg5D
+
+var _CloudOnlyDirectoriesLimitReached = &sA0Ia
+
+var Computer = &seqA5
+var Computer_ComputerId = &s5Br3
+var Computer_ComputerName = &sJLBJ
+var Computer_ComputerAttributes = &scJBQ
+
+var _ComputerName = &sfCgF
+
+var _ComputerPassword = &s9UAJ
+
+var ConditionalForwarder = &s9gHe
+var ConditionalForwarder_RemoteDomainName = &s7APx
+var ConditionalForwarder_DnsIpAddrs = &sDSge
+var ConditionalForwarder_DnsIpv6Addrs = &syuvV
+var ConditionalForwarder_ReplicationScope = &sbnPG
+
+var _ConditionalForwarders = &sHrI3
+var _ConditionalForwarders_member = &sP8lD
+
+var _ConnectedDirectoriesLimitReached = &sLNhr
+
+var _ConnectPassword = &svVMZ
+
+var _CreatedDateTime = &sIuXl
+
+var _CreateSnapshotBeforeSchemaExtension = &s0JEh
+
+var _CreateSnapshotBeforeUpdate = &s3Tx0
+
+var _CustomerDnsIps = &s8bkg
+var _CustomerDnsIps_member = &stSgY
+
+var _CustomerId = &sjSm3
+
+var _CustomerUserName = &sH4cK
+
+var DataAccessStatus = &sY2I2
+var DataAccessStatus_DISABLED = &ssCCO
+var DataAccessStatus_DISABLING = &sDqsq
+var DataAccessStatus_ENABLED = &skywx
+var DataAccessStatus_ENABLING = &sZvrB
+var DataAccessStatus_FAILED = &sB2HQ
+
+var _DeleteAssociatedConditionalForwarder = &s9XtT
+
+var _Description = &saKgY
+
+var _DesiredNumberOfDomainControllers = &snkJu
+
+var DirectoryAlreadyInRegionException = &sS7m7
+var DirectoryAlreadyInRegionException_Message = &sfkBq
+var DirectoryAlreadyInRegionException_RequestId = &syyrs
+
+var DirectoryAlreadySharedException = &s5aie
+var DirectoryAlreadySharedException_Message = &sGvGM
+var DirectoryAlreadySharedException_RequestId = &sLjXa
+
+var _DirectoryConfigurationSettingAllowedValues = &s278a
+
+var _DirectoryConfigurationSettingDataType = &snUtW
+
+var _DirectoryConfigurationSettingLastRequestedDateTime = &scFrt
+
+var _DirectoryConfigurationSettingLastUpdatedDateTime = &sOfyp
+
+var _DirectoryConfigurationSettingName = &s7VeB
+
+var _DirectoryConfigurationSettingRequestDetailedStatus = &s46rV
+var _DirectoryConfigurationSettingRequestDetailedStatus_key = &sq1Ci
+var _DirectoryConfigurationSettingRequestDetailedStatus_value = &seQNR
+
+var _DirectoryConfigurationSettingRequestStatusMessage = &s1STr
+
+var _DirectoryConfigurationSettingType = &sXKA5
+
+var _DirectoryConfigurationSettingValue = &s3MmL
+
+var DirectoryConfigurationStatus = &sAH37
+var DirectoryConfigurationStatus_REQUESTED = &srIew
+var DirectoryConfigurationStatus_UPDATING = &sg3zc
+var DirectoryConfigurationStatus_UPDATED = &sGwyB
+var DirectoryConfigurationStatus_FAILED = &sJlWj
+var DirectoryConfigurationStatus_DEFAULT = &spYcb
+
+var DirectoryConnectSettings = &sJfv6
+var DirectoryConnectSettings_VpcId = &sNFOG
+var DirectoryConnectSettings_SubnetIds = &sKBzr
+var DirectoryConnectSettings_CustomerDnsIps = &scQ6f
+var DirectoryConnectSettings_CustomerDnsIpsV6 = &s1T8t
+var DirectoryConnectSettings_CustomerUserName = &sRCpw
+
+var DirectoryConnectSettingsDescription = &sEJEf
+var DirectoryConnectSettingsDescription_VpcId = &sIweQ
+var DirectoryConnectSettingsDescription_SubnetIds = &sVbYw
+var DirectoryConnectSettingsDescription_CustomerUserName = &s1ppd
+var DirectoryConnectSettingsDescription_SecurityGroupId = &sGDpB
+var DirectoryConnectSettingsDescription_AvailabilityZones = &siR9K
+var DirectoryConnectSettingsDescription_ConnectIps = &sM7QR
+var DirectoryConnectSettingsDescription_ConnectIpsV6 = &sho1r
+
+var DirectoryDescription = &s3PUH
+var DirectoryDescription_DirectoryId = &syTje
+var DirectoryDescription_Name = &saEgK
+var DirectoryDescription_ShortName = &s7kop
+var DirectoryDescription_Size = &siWna
+var DirectoryDescription_Edition = &sPj3L
+var DirectoryDescription_Alias = &sWdaJ
+var DirectoryDescription_AccessUrl = &sBMt6
+var DirectoryDescription_Description = &sM7Zs
+var DirectoryDescription_DnsIpAddrs = &spNiS
+var DirectoryDescription_DnsIpv6Addrs = &spiJF
+var DirectoryDescription_Stage = &snobf
+var DirectoryDescription_ShareStatus = &siMjN
+var DirectoryDescription_ShareMethod = &sqc2t
+var DirectoryDescription_ShareNotes = &srNrG
+var DirectoryDescription_LaunchTime = &ssKpT
+var DirectoryDescription_StageLastUpdatedDateTime = &s4LLQ
+var DirectoryDescription_Type = &syk0h
+var DirectoryDescription_VpcSettings = &sw4bI
+var DirectoryDescription_ConnectSettings = &stmG9
+var DirectoryDescription_RadiusSettings = &s6hdQ
+var DirectoryDescription_RadiusStatus = &swy0l
+var DirectoryDescription_StageReason = &sGPbk
+var DirectoryDescription_SsoEnabled = &ssIl3
+var DirectoryDescription_DesiredNumberOfDomainControllers = &sPaE5
+var DirectoryDescription_OwnerDirectoryDescription = &sZzk7
+var DirectoryDescription_RegionsInfo = &sK56N
+var DirectoryDescription_OsVersion = &s2yhy
+var DirectoryDescription_HybridSettings = &sjCYV
+var DirectoryDescription_NetworkType = &sskt5
+
+var _DirectoryDescriptions = &shSbh
+var _DirectoryDescriptions_member = &sUYzY
+
+var DirectoryDoesNotExistException = &sQ7kP
+var DirectoryDoesNotExistException_Message = &sNE9V
+var DirectoryDoesNotExistException_RequestId = &sut7w
+
+var DirectoryEdition = &sNffv
+var DirectoryEdition_ENTERPRISE = &sSs6h
+var DirectoryEdition_STANDARD = &sbS5M
+var DirectoryEdition_HYBRID = &shaEn
+
+var _DirectoryId = &sPvzt
+
+var _DirectoryIds = &sGPHa
+var _DirectoryIds_member = &sRUNO
+
+var DirectoryInDesiredStateException = &sOX74
+var DirectoryInDesiredStateException_Message = &swph9
+var DirectoryInDesiredStateException_RequestId = &sSlKR
+
+var DirectoryLimitExceededException = &syEm8
+var DirectoryLimitExceededException_Message = &spyp8
+var DirectoryLimitExceededException_RequestId = &sa2kD
+
+var DirectoryLimits = &sgdZr
+var DirectoryLimits_CloudOnlyDirectoriesLimit = &s10VS
+var DirectoryLimits_CloudOnlyDirectoriesCurrentCount = &sgWCS
+var DirectoryLimits_CloudOnlyDirectoriesLimitReached = &sHrSh
+var DirectoryLimits_CloudOnlyMicrosoftADLimit = &sciwD
+var DirectoryLimits_CloudOnlyMicrosoftADCurrentCount = &sVYof
+var DirectoryLimits_CloudOnlyMicrosoftADLimitReached = &sVyQY
+var DirectoryLimits_ConnectedDirectoriesLimit = &sm7cX
+var DirectoryLimits_ConnectedDirectoriesCurrentCount = &syYyn
+var DirectoryLimits_ConnectedDirectoriesLimitReached = &sX9ca
+
+var _DirectoryName = &sApD6
+
+var DirectoryNotSharedException = &sWYdB
+var DirectoryNotSharedException_Message = &ssyBy
+var DirectoryNotSharedException_RequestId = &srtgl
+
+var _DirectoryShortName = &snVcX
+
+var DirectorySize = &stidm
+var DirectorySize_SMALL = &suQSB
+var DirectorySize_LARGE = &sMK37
+
+var DirectorySizeUpdateSettings = &s9ioc
+var DirectorySizeUpdateSettings_DirectorySize = &sdBSO
+
+var DirectoryStage = &sc1dd
+var DirectoryStage_REQUESTED = &s5HPN
+var DirectoryStage_CREATING = &s6O4w
+var DirectoryStage_CREATED = &suZDo
+var DirectoryStage_ACTIVE = &sYobk
+var DirectoryStage_INOPERABLE = &sGjFc
+var DirectoryStage_IMPAIRED = &sSnOl
+var DirectoryStage_RESTORING = &scF2m
+var DirectoryStage_RESTOREFAILED = &sqZPT
+var DirectoryStage_DELETING = &sxLOH
+var DirectoryStage_DELETED = &sgCtB
+var DirectoryStage_FAILED = &sxLnx
+var DirectoryStage_UPDATING = &si7nM
+
+var DirectoryType = &s9C4y
+var DirectoryType_SIMPLE_AD = &sqayE
+var DirectoryType_AD_CONNECTOR = &sZEUw
+var DirectoryType_MICROSOFT_AD = &sumVf
+var DirectoryType_SHARED_MICROSOFT_AD = &sICqR
+
+var DirectoryUnavailableException = &sKmvW
+var DirectoryUnavailableException_Message = &s3HxG
+var DirectoryUnavailableException_RequestId = &sGb6p
+
+var DirectoryVpcSettings = &sx0qk
+var DirectoryVpcSettings_VpcId = &sE9zj
+var DirectoryVpcSettings_SubnetIds = &spLOK
+
+var DirectoryVpcSettingsDescription = &s4R1o
+var DirectoryVpcSettingsDescription_VpcId = &sRKzw
+var DirectoryVpcSettingsDescription_SubnetIds = &snGZn
+var DirectoryVpcSettingsDescription_SecurityGroupId = &sbpLr
+var DirectoryVpcSettingsDescription_AvailabilityZones = &s2p4E
+
+var DisableAlreadyInProgressException = &sUucP
+var DisableAlreadyInProgressException_Message = &smAe9
+var DisableAlreadyInProgressException_RequestId = &ssEFV
+
+var _DnsIpAddrs = &sLyjI
+var _DnsIpAddrs_member = &sfSTY
+
+var _DnsIpv6Addrs = &s3X4K
+var _DnsIpv6Addrs_member = &sIa3m
+
+var DomainController = &su3G1
+var DomainController_DirectoryId = &sBRMZ
+var DomainController_DomainControllerId = &sSt9Q
+var DomainController_DnsIpAddr = &sOrt5
+var DomainController_DnsIpv6Addr = &s2nm1
+var DomainController_VpcId = &sIsaI
+var DomainController_SubnetId = &sVD1X
+var DomainController_AvailabilityZone = &sA1CL
+var DomainController_Status = &sOiqf
+var DomainController_StatusReason = &sEmhT
+var DomainController_LaunchTime = &sl534
+var DomainController_StatusLastUpdatedDateTime = &sB1cH
+
+var _DomainControllerId = &sbPTc
+
+var _DomainControllerIds = &srN6R
+var _DomainControllerIds_member = &sRQjx
+
+var DomainControllerLimitExceededException = &sAUic
+var DomainControllerLimitExceededException_Message = &s4Rm6
+var DomainControllerLimitExceededException_RequestId = &sW3h0
+
+var _DomainControllers = &slD20
+var _DomainControllers_member = &saNqH
+
+var DomainControllerStatus = &sInIU
+var DomainControllerStatus_CREATING = &sB36R
+var DomainControllerStatus_ACTIVE = &sKOhz
+var DomainControllerStatus_IMPAIRED = &sPabe
+var DomainControllerStatus_RESTORING = &sQpfZ
+var DomainControllerStatus_DELETING = &sk42E
+var DomainControllerStatus_DELETED = &sgSr4
+var DomainControllerStatus_FAILED = &sJKoS
+var DomainControllerStatus_UPDATING = &sDzeC
+
+var _DomainControllerStatusReason = &sPKNG
+
+var EnableAlreadyInProgressException = &sfNDg
+var EnableAlreadyInProgressException_Message = &slhgT
+var EnableAlreadyInProgressException_RequestId = &szkDz
+
+var _EndDateTime = &s0lhr
+
+var EntityAlreadyExistsException = &shsp3
+var EntityAlreadyExistsException_Message = &s3V2w
+var EntityAlreadyExistsException_RequestId = &smidP
+
+var EntityDoesNotExistException = &siSnJ
+var EntityDoesNotExistException_Message = &sQyRL
+var EntityDoesNotExistException_RequestId = &syGLb
+
+var EventTopic = &skzQb
+var EventTopic_DirectoryId = &sQQYA
+var EventTopic_TopicName = &sUl3H
+var EventTopic_TopicArn = &sYAB1
+var EventTopic_CreatedDateTime = &spBlF
+var EventTopic_Status = &scFp5
+
+var _EventTopics = &snHQi
+var _EventTopics_member = &sx3wQ
+
+var _ExceptionMessage = &s9iqi
+
+var HybridAdministratorAccountUpdate = &sPzXO
+var HybridAdministratorAccountUpdate_SecretArn = &s7Ewl
+
+var HybridCustomerInstancesSettings = &sNhZ1
+var HybridCustomerInstancesSettings_CustomerDnsIps = &suhUu
+var HybridCustomerInstancesSettings_InstanceIds = &sfWAZ
+
+var HybridSettingsDescription = &sBKr7
+var HybridSettingsDescription_SelfManagedDnsIpAddrs = &s4IPM
+var HybridSettingsDescription_SelfManagedInstanceIds = &s9j1u
+
+var HybridUpdateActivities = &sflku
+var HybridUpdateActivities_SelfManagedInstances = &sHPZm
+var HybridUpdateActivities_HybridAdministratorAccount = &sWJ6M
+
+var _HybridUpdateInfoEntries = &sJ6KT
+var _HybridUpdateInfoEntries_member = &sQPLm
+
+var HybridUpdateInfoEntry = &smyNb
+var HybridUpdateInfoEntry_Status = &sdDMx
+var HybridUpdateInfoEntry_StatusReason = &sHNYA
+var HybridUpdateInfoEntry_InitiatedBy = &s3Sbs
+var HybridUpdateInfoEntry_NewValue = &sekXz
+var HybridUpdateInfoEntry_PreviousValue = &sZCuo
+var HybridUpdateInfoEntry_StartTime = &s45FT
+var HybridUpdateInfoEntry_LastUpdatedDateTime = &sLJf5
+var HybridUpdateInfoEntry_AssessmentId = &seLIH
+
+var HybridUpdateType = &sgJ8E
+var HybridUpdateType_SELF_MANAGED_INSTANCES = &sm7qQ
+var HybridUpdateType_HYBRID_ADMINISTRATOR_ACCOUNT = &shcbC
+
+var HybridUpdateValue = &sQYVM
+var HybridUpdateValue_InstanceIds = &s2jH2
+var HybridUpdateValue_DnsIps = &s6l6h
+
+var IncompatibleSettingsException = &snfo7
+var IncompatibleSettingsException_Message = &siknp
+var IncompatibleSettingsException_RequestId = &sgtZz
+
+var _InitiatedBy = &sxUYk
+
+var InsufficientPermissionsException = &spHBg
+var InsufficientPermissionsException_Message = &s6rVx
+var InsufficientPermissionsException_RequestId = &sRRqc
+
+var InvalidCertificateException = &sRKGg
+var InvalidCertificateException_Message = &sdS1o
+var InvalidCertificateException_RequestId = &s13Z2
+
+var InvalidClientAuthStatusException = &sZLhG
+var InvalidClientAuthStatusException_Message = &sS0cN
+var InvalidClientAuthStatusException_RequestId = &sRmZw
+
+var InvalidLDAPSStatusException = &s6dQ2
+var InvalidLDAPSStatusException_Message = &sQm0A
+var InvalidLDAPSStatusException_RequestId = &smk4Z
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_Message = &sWWNk
+var InvalidNextTokenException_RequestId = &sZXMN
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_Message = &slPnG
+var InvalidParameterException_RequestId = &sBNVL
+
+var InvalidPasswordException = &s1y6V
+var InvalidPasswordException_Message = &swcGP
+var InvalidPasswordException_RequestId = &sVfVW
+
+var InvalidTargetException = &sWB0s
+var InvalidTargetException_Message = &sSvWG
+var InvalidTargetException_RequestId = &sDF8J
+
+var _IpAddr = &sYWbn
+
+var _IpAddrs = &sl0JA
+var _IpAddrs_member = &sRI3e
+
+var IpRoute = &sSsJj
+var IpRoute_CidrIp = &ssUTH
+var IpRoute_CidrIpv6 = &sN44I
+var IpRoute_Description = &svfhJ
+
+var IpRouteInfo = &s2PtS
+var IpRouteInfo_DirectoryId = &sBPZ5
+var IpRouteInfo_CidrIp = &suhKT
+var IpRouteInfo_CidrIpv6 = &s1M4V
+var IpRouteInfo_IpRouteStatusMsg = &sM1nv
+var IpRouteInfo_AddedDateTime = &swlFD
+var IpRouteInfo_IpRouteStatusReason = &sAH5m
+var IpRouteInfo_Description = &sZ1vp
+
+var IpRouteLimitExceededException = &sA6Oy
+var IpRouteLimitExceededException_Message = &sxd6v
+var IpRouteLimitExceededException_RequestId = &swRsR
+
+var _IpRoutes = &sFJHo
+var _IpRoutes_member = &spvoO
+
+var _IpRoutesInfo = &sU50v
+var _IpRoutesInfo_member = &spREz
+
+var IpRouteStatusMsg = &s7f1e
+var IpRouteStatusMsg_ADDING = &s7hQw
+var IpRouteStatusMsg_ADDED = &sGzRP
+var IpRouteStatusMsg_REMOVING = &sX5C5
+var IpRouteStatusMsg_REMOVED = &shs1M
+var IpRouteStatusMsg_ADD_FAILED = &s7ACW
+var IpRouteStatusMsg_REMOVE_FAILED = &sZN5P
+
+var _IpRouteStatusReason = &sAGRf
+
+var _Ipv6Addr = &sie67
+
+var _IpV6Addrs = &sFGmW
+var _IpV6Addrs_member = &sQmi0
+
+var _LastUpdateDateTime = &s9LzS
+
+var _LastUpdatedDateTime = &sEPvI
+
+var _LaunchTime = &sKtzh
+
+var LDAPSSettingInfo = &sTudY
+var LDAPSSettingInfo_LDAPSStatus = &snqdl
+var LDAPSSettingInfo_LDAPSStatusReason = &sQzOb
+var LDAPSSettingInfo_LastUpdatedDateTime = &si7xV
+
+var _LDAPSSettingsInfo = &sSAf3
+var _LDAPSSettingsInfo_member = &sCggB
+
+var LDAPSStatus = &sjjD8
+var LDAPSStatus_ENABLING = &sFgwq
+var LDAPSStatus_ENABLED = &st4te
+var LDAPSStatus_ENABLE_FAILED = &sePrA
+var LDAPSStatus_DISABLED = &sjr5S
+
+var _LDAPSStatusReason = &sN5rq
+
+var LDAPSType = &sHzT6
+var LDAPSType_CLIENT = &saJ5U
+
+var _LdifContent = &sInG1
+
+var _Limit = &sDCUW
+
+var _LogGroupName = &sVpG3
+
+var LogSubscription = &sWhjN
+var LogSubscription_DirectoryId = &s0toG
+var LogSubscription_LogGroupName = &szLc7
+var LogSubscription_SubscriptionCreatedDateTime = &sLBuw
+
+var _LogSubscriptions = &skovm
+var _LogSubscriptions_member = &sARp8
+
+var _ManualSnapshotsLimitReached = &stQGp
+
+var NetworkType = &sK960
+var NetworkType_DUAL_STACK = &sqmZy
+var NetworkType_IPV4_ONLY = &s9mrd
+var NetworkType_IPV6_ONLY = &s2cd2
+
+var NetworkUpdateSettings = &sLZVi
+var NetworkUpdateSettings_NetworkType = &sH9T4
+var NetworkUpdateSettings_CustomerDnsIpsV6 = &s4EAT
+
+var _NextToken = &sEW8R
+
+var NoAvailableCertificateException = &sFaJ3
+var NoAvailableCertificateException_Message = &sjDcs
+var NoAvailableCertificateException_RequestId = &swnSb
+
+var _Notes = &st7ph
+
+var _OCSPUrl = &sYySW
+
+var _OrganizationalUnitDN = &spcrh
+
+var OrganizationsException = &sZBjA
+var OrganizationsException_Message = &slJNh
+var OrganizationsException_RequestId = &sSeuW
+
+var OSUpdateSettings = &sajHc
+var OSUpdateSettings_OSVersion = &synF7
+
+var OSVersion = &sQggF
+var OSVersion_VERSION_2012 = &sXxCK
+var OSVersion_VERSION_2019 = &sleqG
+
+var OwnerDirectoryDescription = &slXRl
+var OwnerDirectoryDescription_DirectoryId = &s8ohE
+var OwnerDirectoryDescription_AccountId = &sUg1w
+var OwnerDirectoryDescription_DnsIpAddrs = &sSCXD
+var OwnerDirectoryDescription_DnsIpv6Addrs = &syQXf
+var OwnerDirectoryDescription_VpcSettings = &sbIXx
+var OwnerDirectoryDescription_RadiusSettings = &sbLdl
+var OwnerDirectoryDescription_RadiusStatus = &sQGvh
+var OwnerDirectoryDescription_NetworkType = &s5bL2
+
+var _PageLimit = &sfXPS
+
+var _Password = &sk0cx
+
+var _PcaConnectorArn = &sePde
+
+var _PortNumber = &s6r39
+
+var RadiusAuthenticationProtocol = &shE4K
+var RadiusAuthenticationProtocol_PAP = &sSYPQ
+var RadiusAuthenticationProtocol_CHAP = &ssEaI
+var RadiusAuthenticationProtocol_MSCHAPV1 = &s584Q
+var RadiusAuthenticationProtocol_MSCHAPV2 = &sZqHX
+
+var _RadiusDisplayLabel = &s2G3l
+
+var _RadiusRetries = &sGE8H
+
+var RadiusSettings = &sJ4rK
+var RadiusSettings_RadiusServers = &svsQi
+var RadiusSettings_RadiusServersIpv6 = &scuiU
+var RadiusSettings_RadiusPort = &sG49A
+var RadiusSettings_RadiusTimeout = &s4EdK
+var RadiusSettings_RadiusRetries = &s81qX
+var RadiusSettings_SharedSecret = &sYV8I
+var RadiusSettings_AuthenticationProtocol = &s4Y1P
+var RadiusSettings_DisplayLabel = &s0NbL
+var RadiusSettings_UseSameUsername = &s9G2W
+
+var _RadiusSharedSecret = &sKraj
+
+var RadiusStatus = &sZ4V5
+var RadiusStatus_CREATING = &sFvmu
+var RadiusStatus_COMPLETED = &sxHD9
+var RadiusStatus_FAILED = &sWNQa
+
+var _RadiusTimeout = &sDKGK
+
+var RegionDescription = &s2toR
+var RegionDescription_DirectoryId = &sa8tz
+var RegionDescription_RegionName = &sT0bI
+var RegionDescription_RegionType = &s0kUk
+var RegionDescription_Status = &siYrt
+var RegionDescription_VpcSettings = &s1UpT
+var RegionDescription_DesiredNumberOfDomainControllers = &snl01
+var RegionDescription_LaunchTime = &st8P6
+var RegionDescription_StatusLastUpdatedDateTime = &swiEr
+var RegionDescription_LastUpdatedDateTime = &sfmpn
+
+var RegionLimitExceededException = &sXqnW
+var RegionLimitExceededException_Message = &sPybJ
+var RegionLimitExceededException_RequestId = &sIo0x
+
+var _RegionName = &sBeaJ
+
+var _RegionsDescription = &sq7o4
+var _RegionsDescription_member = &s35w2
+
+var RegionsInfo = &svXTQ
+var RegionsInfo_PrimaryRegion = &sVOgv
+var RegionsInfo_AdditionalRegions = &sqKvp
+
+var RegionType = &szmzy
+var RegionType_PRIMARY = &sE7kr
+var RegionType_ADDITIONAL = &sNkc5
+
+var _RemoteDomainName = &s6Ls9
+
+var _RemoteDomainNames = &s7dvH
+var _RemoteDomainNames_member = &s5aEk
+
+var ReplicationScope = &s195c
+var ReplicationScope_Domain = &ssLfc
+
+var _RequestId = &sq0Uy
+
+var _ResourceId = &seUog
+
+var _SchemaExtensionId = &sB8ww
+
+var SchemaExtensionInfo = &sehPb
+var SchemaExtensionInfo_DirectoryId = &scToa
+var SchemaExtensionInfo_SchemaExtensionId = &sP5Rl
+var SchemaExtensionInfo_Description = &sslcd
+var SchemaExtensionInfo_SchemaExtensionStatus = &sguFq
+var SchemaExtensionInfo_SchemaExtensionStatusReason = &sPTl0
+var SchemaExtensionInfo_StartDateTime = &s2Zg6
+var SchemaExtensionInfo_EndDateTime = &sKZsx
+
+var _SchemaExtensionsInfo = &snqDQ
+var _SchemaExtensionsInfo_member = &s06x8
+
+var SchemaExtensionStatus = &sjn7r
+var SchemaExtensionStatus_INITIALIZING = &shDEI
+var SchemaExtensionStatus_CREATING_SNAPSHOT = &sf463
+var SchemaExtensionStatus_UPDATING_SCHEMA = &s0LGb
+var SchemaExtensionStatus_REPLICATING = &sGQcF
+var SchemaExtensionStatus_CANCEL_IN_PROGRESS = &sBgeJ
+var SchemaExtensionStatus_ROLLBACK_IN_PROGRESS = &sk46G
+var SchemaExtensionStatus_CANCELLED = &sRuZH
+var SchemaExtensionStatus_FAILED = &sLlpj
+var SchemaExtensionStatus_COMPLETED = &svN8T
+
+var _SchemaExtensionStatusReason = &stDCF
+
+var _SecretArn = &syanT
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
+
+var SelectiveAuth = &sa7Zh
+var SelectiveAuth_ENABLED = &sr3CH
+var SelectiveAuth_DISABLED = &s6s8l
+
+var _Server = &sCpVn
+
+var _Servers = &sCfdc
+var _Servers_member = &s6yIm
+
+var ServiceException = &sfXoh
+var ServiceException_Message = &sWK5v
+var ServiceException_RequestId = &sG8Iu
+
+var Setting = &shdAO
+var Setting_Name = &sKqUa
+var Setting_Value = &sLG95
+
+var _SettingEntries = &snZG6
+var _SettingEntries_member = &sa2TY
+
+var SettingEntry = &sKWRB
+var SettingEntry_Type = &ssMp5
+var SettingEntry_Name = &sgUnT
+var SettingEntry_AllowedValues = &s9tub
+var SettingEntry_AppliedValue = &sP4pv
+var SettingEntry_RequestedValue = &sExzu
+var SettingEntry_RequestStatus = &sz8fn
+var SettingEntry_RequestDetailedStatus = &sRgRb
+var SettingEntry_RequestStatusMessage = &sHO5c
+var SettingEntry_LastUpdatedDateTime = &s4aWq
+var SettingEntry_LastRequestedDateTime = &sBJZg
+var SettingEntry_DataType = &s9yOU
+
+var _Settings = &sf7Jk
+var _Settings_member = &sNyUe
+
+var _SharedDirectories = &sVpuX
+var _SharedDirectories_member = &sXenp
+
+var SharedDirectory = &sqBgL
+var SharedDirectory_OwnerAccountId = &sQ0e6
+var SharedDirectory_OwnerDirectoryId = &smjYt
+var SharedDirectory_ShareMethod = &sA9NN
+var SharedDirectory_SharedAccountId = &sAF2n
+var SharedDirectory_SharedDirectoryId = &sDhd3
+var SharedDirectory_ShareStatus = &sQtjb
+var SharedDirectory_ShareNotes = &skWls
+var SharedDirectory_CreatedDateTime = &sKNqR
+var SharedDirectory_LastUpdatedDateTime = &sFzKr
+
+var ShareLimitExceededException = &sPmdc
+var ShareLimitExceededException_Message = &s9L9b
+var ShareLimitExceededException_RequestId = &szYjr
+
+var ShareMethod = &s02yz
+var ShareMethod_ORGANIZATIONS = &smHAY
+var ShareMethod_HANDSHAKE = &sX6Zk
+
+var ShareStatus = &saYu0
+var ShareStatus_SHARED = &sRWup
+var ShareStatus_PENDING_ACCEPTANCE = &sV1og
+var ShareStatus_REJECTED = &s97XU
+var ShareStatus_REJECTING = &svu0O
+var ShareStatus_REJECT_FAILED = &sJuH0
+var ShareStatus_SHARING = &sBJdV
+var ShareStatus_SHARE_FAILED = &s8SxW
+var ShareStatus_DELETED = &sgGgL
+var ShareStatus_DELETING = &sPYt1
+
+var ShareTarget = &s4IcG
+var ShareTarget_Id = &sEFpE
+var ShareTarget_Type = &sRZq6
+
+var _SID = &sBmi5
+
+var Snapshot = &sa3JT
+var Snapshot_DirectoryId = &sGjtt
+var Snapshot_SnapshotId = &sHC6I
+var Snapshot_Type = &sfxTA
+var Snapshot_Name = &swoGP
+var Snapshot_Status = &siFlI
+var Snapshot_StartTime = &sSCvb
+
+var _SnapshotId = &sTo43
+
+var _SnapshotIds = &sKBRJ
+var _SnapshotIds_member = &sYcSr
+
+var SnapshotLimitExceededException = &sumpG
+var SnapshotLimitExceededException_Message = &s6Qt4
+var SnapshotLimitExceededException_RequestId = &s5QG9
+
+var SnapshotLimits = &sblsX
+var SnapshotLimits_ManualSnapshotsLimit = &srrAg
+var SnapshotLimits_ManualSnapshotsCurrentCount = &sDHN9
+var SnapshotLimits_ManualSnapshotsLimitReached = &sHr6h
+
+var _SnapshotName = &svd2I
+
+var _Snapshots = &siZQz
+var _Snapshots_member = &sHZ2l
+
+var SnapshotStatus = &sJr5H
+var SnapshotStatus_CREATING = &s9iCW
+var SnapshotStatus_COMPLETED = &sjEiH
+var SnapshotStatus_FAILED = &sg0jc
+
+var SnapshotType = &sM2YA
+var SnapshotType_AUTO = &sHahh
+var SnapshotType_MANUAL = &sZ1Qd
+
+var _SsoEnabled = &sax9b
+
+var _StageReason = &svnuF
+
+var _StartDateTime = &sDKkt
+
+var _StartTime = &sGYCb
+
+var _StateLastUpdatedDateTime = &seDb6
+
+var _SubnetId = &speDF
+
+var _SubnetIds = &sOzZV
+var _SubnetIds_member = &svkqu
+
+var _SubscriptionCreatedDateTime = &s3138
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var TagLimitExceededException = &sb1kt
+var TagLimitExceededException_Message = &sYR8U
+var TagLimitExceededException_RequestId = &sIq43
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var _TargetId = &sIs3n
+
+var TargetType = &sgzm5
+var TargetType_ACCOUNT = &s5ERv
+
+var _TopicArn = &sOgSO
+
+var _TopicName = &sIv3H
+
+var _TopicNames = &swgbj
+var _TopicNames_member = &srsSz
+
+var TopicStatus = &sWNqY
+var TopicStatus_REGISTERED = &sg7ra
+var TopicStatus_TOPIC_NOT_FOUND = &s0Dx9
+var TopicStatus_FAILED = &smCI9
+var TopicStatus_DELETED = &spqux
+
+var Trust = &s7ZtL
+var Trust_DirectoryId = &sJBos
+var Trust_TrustId = &spk9E
+var Trust_RemoteDomainName = &swa6f
+var Trust_TrustType = &sB0HK
+var Trust_TrustDirection = &sNiZo
+var Trust_TrustState = &suTVr
+var Trust_CreatedDateTime = &sBDzL
+var Trust_LastUpdatedDateTime = &sryzt
+var Trust_StateLastUpdatedDateTime = &ssLIy
+var Trust_TrustStateReason = &sYKLQ
+var Trust_SelectiveAuth = &syGVm
+
+var TrustDirection = &sV4E4
+var TrustDirection_ONE_WAY_OUTGOING = &src67
+var TrustDirection_ONE_WAY_INCOMING = &sMI3h
+var TrustDirection_TWO_WAY = &sypQw
+
+var _TrustId = &symTR
+
+var _TrustIds = &seDtC
+var _TrustIds_member = &s8mOY
+
+var _TrustPassword = &sOo7d
+
+var _Trusts = &sHN4q
+var _Trusts_member = &sq7Yq
+
+var TrustState = &s2fet
+var TrustState_CREATING = &souMZ
+var TrustState_CREATED = &stRWE
+var TrustState_VERIFYING = &sUpgX
+var TrustState_VERIFY_FAILED = &s4f4z
+var TrustState_VERIFIED = &se9yF
+var TrustState_UPDATING = &stKld
+var TrustState_UPDATE_FAILED = &soFHt
+var TrustState_UPDATED = &spZXh
+var TrustState_DELETING = &s78Ut
+var TrustState_DELETED = &sQh7g
+var TrustState_FAILED = &siwKa
+
+var _TrustStateReason = &smFgb
+
+var TrustType = &s9LF7
+var TrustType_FOREST = &sZom0
+var TrustType_EXTERNAL = &sAkLB
+
+var UnshareTarget = &sFpc9
+var UnshareTarget_Id = &sn6XM
+var UnshareTarget_Type = &skYb9
+
+var UnsupportedOperationException = &s1xfn
+var UnsupportedOperationException_Message = &seG7V
+var UnsupportedOperationException_RequestId = &slbvI
+
+var UnsupportedSettingsException = &sfwK2
+var UnsupportedSettingsException_Message = &sIDGm
+var UnsupportedSettingsException_RequestId = &sutRS
+
+var _UpdateActivities = &sqpSv
+var _UpdateActivities_member = &sODkJ
+
+var UpdateInfoEntry = &sR2Ml
+var UpdateInfoEntry_Region = &slw0D
+var UpdateInfoEntry_Status = &sAOYt
+var UpdateInfoEntry_StatusReason = &sMZut
+var UpdateInfoEntry_InitiatedBy = &sbZRt
+var UpdateInfoEntry_NewValue = &sJcKH
+var UpdateInfoEntry_PreviousValue = &suFZq
+var UpdateInfoEntry_StartTime = &sjoTb
+var UpdateInfoEntry_LastUpdatedDateTime = &s8VcP
+
+var _UpdateSecurityGroupForDirectoryControllers = &sPvdp
+
+var UpdateStatus = &sESWe
+var UpdateStatus_UPDATED = &sw2ul
+var UpdateStatus_UPDATING = &stIJv
+var UpdateStatus_UPDATE_FAILED = &s88E7
+
+var _UpdateStatusReason = &sITbc
+
+var UpdateType = &sIfkW
+var UpdateType_OS = &sOK8c
+var UpdateType_NETWORK = &sWTVn
+var UpdateType_SIZE = &snPRG
+
+var UpdateValue = &ss0gB
+var UpdateValue_OSUpdateSettings = &sHK6X
+
+var UserDoesNotExistException = &sY0FS
+var UserDoesNotExistException_Message = &sJ4Ar
+var UserDoesNotExistException_RequestId = &s4X5W
+
+var _UserName = &sc8tB
+
+var _UserPassword = &sPsI9
+
+var _UseSameUsername = &sXVsY
+
+var _VpcId = &sbhaQ
+
+var AcceptSharedDirectoryRequest = &sMpSx
+var AcceptSharedDirectoryRequest_SharedDirectoryId = &sM9iu
+
+var AcceptSharedDirectoryResult = &sLeiA
+var AcceptSharedDirectoryResult_SharedDirectory = &sHKIm
+
+var AddIpRoutesRequest = &s569P
+var AddIpRoutesRequest_DirectoryId = &sIV5j
+var AddIpRoutesRequest_IpRoutes = &ssABD
+var AddIpRoutesRequest_UpdateSecurityGroupForDirectoryControllers = &sITXh
+
+var AddIpRoutesResult = &scGCH
+
+var AddRegionRequest = &sdwGg
+var AddRegionRequest_DirectoryId = &shmjl
+var AddRegionRequest_RegionName = &snFfi
+var AddRegionRequest_VPCSettings = &sAlcl
+
+var AddRegionResult = &s6doj
+
+var AddTagsToResourceRequest = &s8qPv
+var AddTagsToResourceRequest_ResourceId = &s1gnx
+var AddTagsToResourceRequest_Tags = &sKlDI
+
+var AddTagsToResourceResult = &sDs0p
+
+var CancelSchemaExtensionRequest = &szd6o
+var CancelSchemaExtensionRequest_DirectoryId = &sB9UE
+var CancelSchemaExtensionRequest_SchemaExtensionId = &s8UqS
+
+var CancelSchemaExtensionResult = &sYna6
+
+var ConnectDirectoryRequest = &sCu0M
+var ConnectDirectoryRequest_Name = &sSuqW
+var ConnectDirectoryRequest_ShortName = &sYXwM
+var ConnectDirectoryRequest_Password = &sRqwk
+var ConnectDirectoryRequest_Description = &smEnH
+var ConnectDirectoryRequest_Size = &s0Wzh
+var ConnectDirectoryRequest_ConnectSettings = &sX4Ae
+var ConnectDirectoryRequest_Tags = &sp7Ly
+var ConnectDirectoryRequest_NetworkType = &s6bsf
+
+var ConnectDirectoryResult = &s1d0V
+var ConnectDirectoryResult_DirectoryId = &s3tRD
+
+var CreateAliasRequest = &sgPqT
+var CreateAliasRequest_DirectoryId = &sei7c
+var CreateAliasRequest_Alias = &sfM0R
+
+var CreateAliasResult = &s0IiA
+var CreateAliasResult_DirectoryId = &s2Yu4
+var CreateAliasResult_Alias = &shPC5
+
+var CreateComputerRequest = &sm3Nx
+var CreateComputerRequest_DirectoryId = &sTCMi
+var CreateComputerRequest_ComputerName = &sSfVQ
+var CreateComputerRequest_Password = &sifUg
+var CreateComputerRequest_OrganizationalUnitDistinguishedName = &s8jKB
+var CreateComputerRequest_ComputerAttributes = &shQVC
+
+var CreateComputerResult = &skpsx
+var CreateComputerResult_Computer = &s3dWX
+
+var CreateConditionalForwarderRequest = &s79r6
+var CreateConditionalForwarderRequest_DirectoryId = &s4d5c
+var CreateConditionalForwarderRequest_RemoteDomainName = &sMcKv
+var CreateConditionalForwarderRequest_DnsIpAddrs = &sGzuY
+var CreateConditionalForwarderRequest_DnsIpv6Addrs = &sJNif
+
+var CreateConditionalForwarderResult = &sr3Tg
+
+var CreateDirectoryRequest = &spvue
+var CreateDirectoryRequest_Name = &sdPzA
+var CreateDirectoryRequest_ShortName = &syPIb
+var CreateDirectoryRequest_Password = &st0qc
+var CreateDirectoryRequest_Description = &ssnec
+var CreateDirectoryRequest_Size = &sSVjk
+var CreateDirectoryRequest_VpcSettings = &stgl5
+var CreateDirectoryRequest_Tags = &sMVW1
+var CreateDirectoryRequest_NetworkType = &s1Jw9
+
+var CreateDirectoryResult = &sA0kl
+var CreateDirectoryResult_DirectoryId = &sR243
+
+var CreateHybridADRequest = &sFHcE
+var CreateHybridADRequest_SecretArn = &sPH1n
+var CreateHybridADRequest_AssessmentId = &sCmgk
+var CreateHybridADRequest_Tags = &so5sk
+
+var CreateHybridADResult = &s7ULV
+var CreateHybridADResult_DirectoryId = &svSgK
+
+var CreateLogSubscriptionRequest = &sxEKA
+var CreateLogSubscriptionRequest_DirectoryId = &smZ7w
+var CreateLogSubscriptionRequest_LogGroupName = &sKcKj
+
+var CreateLogSubscriptionResult = &sO58S
+
+var CreateMicrosoftADRequest = &smzda
+var CreateMicrosoftADRequest_Name = &svdId
+var CreateMicrosoftADRequest_ShortName = &ssMn3
+var CreateMicrosoftADRequest_Password = &sGRhp
+var CreateMicrosoftADRequest_Description = &sFhf5
+var CreateMicrosoftADRequest_VpcSettings = &sdzQo
+var CreateMicrosoftADRequest_Edition = &sVPL8
+var CreateMicrosoftADRequest_Tags = &sgvnG
+var CreateMicrosoftADRequest_NetworkType = &skrwu
+
+var CreateMicrosoftADResult = &svxUI
+var CreateMicrosoftADResult_DirectoryId = &sXxA8
+
+var CreateSnapshotRequest = &sbSaV
+var CreateSnapshotRequest_DirectoryId = &sruh2
+var CreateSnapshotRequest_Name = &spsgg
+
+var CreateSnapshotResult = &sIuct
+var CreateSnapshotResult_SnapshotId = &sKSbQ
+
+var CreateTrustRequest = &sCWmS
+var CreateTrustRequest_DirectoryId = &s6VA2
+var CreateTrustRequest_RemoteDomainName = &sEnBv
+var CreateTrustRequest_TrustPassword = &szbTO
+var CreateTrustRequest_TrustDirection = &s4ZCl
+var CreateTrustRequest_TrustType = &siwNk
+var CreateTrustRequest_ConditionalForwarderIpAddrs = &syz0X
+var CreateTrustRequest_ConditionalForwarderIpv6Addrs = &skEqA
+var CreateTrustRequest_SelectiveAuth = &sP33m
+
+var CreateTrustResult = &sdAqn
+var CreateTrustResult_TrustId = &s0Dcz
+
+var DeleteADAssessmentRequest = &sKmoZ
+var DeleteADAssessmentRequest_AssessmentId = &s3Z6g
+
+var DeleteADAssessmentResult = &sBMZy
+var DeleteADAssessmentResult_AssessmentId = &swLvG
+
+var DeleteConditionalForwarderRequest = &sr1t7
+var DeleteConditionalForwarderRequest_DirectoryId = &sXdVo
+var DeleteConditionalForwarderRequest_RemoteDomainName = &s97NP
+
+var DeleteConditionalForwarderResult = &sDoqx
+
+var DeleteDirectoryRequest = &sq0BU
+var DeleteDirectoryRequest_DirectoryId = &s84yw
+
+var DeleteDirectoryResult = &sCw4C
+var DeleteDirectoryResult_DirectoryId = &sDVuE
+
+var DeleteLogSubscriptionRequest = &snlzx
+var DeleteLogSubscriptionRequest_DirectoryId = &s80Pg
+
+var DeleteLogSubscriptionResult = &sKtUk
+
+var DeleteSnapshotRequest = &sCIUq
+var DeleteSnapshotRequest_SnapshotId = &sFBbV
+
+var DeleteSnapshotResult = &s2uQT
+var DeleteSnapshotResult_SnapshotId = &sfwGZ
+
+var DeleteTrustRequest = &s61Dl
+var DeleteTrustRequest_TrustId = &sLMMZ
+var DeleteTrustRequest_DeleteAssociatedConditionalForwarder = &sxsng
+
+var DeleteTrustResult = &sswuR
+var DeleteTrustResult_TrustId = &sss55
+
+var DeregisterCertificateRequest = &ss6Pa
+var DeregisterCertificateRequest_DirectoryId = &sO7Jw
+var DeregisterCertificateRequest_CertificateId = &sa7bw
+
+var DeregisterCertificateResult = &sMxNY
+
+var DeregisterEventTopicRequest = &sZuA3
+var DeregisterEventTopicRequest_DirectoryId = &sH3Wy
+var DeregisterEventTopicRequest_TopicName = &sfKWR
+
+var DeregisterEventTopicResult = &sgz4Y
+
+var DescribeADAssessmentRequest = &s0VMu
+var DescribeADAssessmentRequest_AssessmentId = &sopXb
+
+var DescribeADAssessmentResult = &sE6Ss
+var DescribeADAssessmentResult_Assessment = &sIDuH
+var DescribeADAssessmentResult_AssessmentReports = &sMzvg
+
+var DescribeCAEnrollmentPolicyRequest = &sna0E
+var DescribeCAEnrollmentPolicyRequest_DirectoryId = &scr1h
+
+var DescribeCAEnrollmentPolicyResult = &s0T4Q
+var DescribeCAEnrollmentPolicyResult_DirectoryId = &sxgjw
+var DescribeCAEnrollmentPolicyResult_PcaConnectorArn = &stvYv
+var DescribeCAEnrollmentPolicyResult_CaEnrollmentPolicyStatus = &suYln
+var DescribeCAEnrollmentPolicyResult_LastUpdatedDateTime = &sDAOP
+var DescribeCAEnrollmentPolicyResult_CaEnrollmentPolicyStatusReason = &sXHqc
+
+var DescribeCertificateRequest = &svVWh
+var DescribeCertificateRequest_DirectoryId = &szodw
+var DescribeCertificateRequest_CertificateId = &sfCW0
+
+var DescribeCertificateResult = &s3OeZ
+var DescribeCertificateResult_Certificate = &sGY3W
+
+var DescribeClientAuthenticationSettingsRequest = &suNk3
+var DescribeClientAuthenticationSettingsRequest_DirectoryId = &sWmV5
+var DescribeClientAuthenticationSettingsRequest_Type = &s8zTD
+var DescribeClientAuthenticationSettingsRequest_NextToken = &sqNWf
+var DescribeClientAuthenticationSettingsRequest_Limit = &sHAqx
+
+var DescribeClientAuthenticationSettingsResult = &sdeaZ
+var DescribeClientAuthenticationSettingsResult_ClientAuthenticationSettingsInfo = &sYMi2
+var DescribeClientAuthenticationSettingsResult_NextToken = &skNle
+
+var DescribeConditionalForwardersRequest = &s6OnL
+var DescribeConditionalForwardersRequest_DirectoryId = &sCbRU
+var DescribeConditionalForwardersRequest_RemoteDomainNames = &sgyic
+
+var DescribeConditionalForwardersResult = &sDQwL
+var DescribeConditionalForwardersResult_ConditionalForwarders = &sxkIr
+
+var DescribeDirectoriesRequest = &sUDGa
+var DescribeDirectoriesRequest_DirectoryIds = &sOsSC
+var DescribeDirectoriesRequest_NextToken = &sbRZC
+var DescribeDirectoriesRequest_Limit = &sk5Uz
+
+var DescribeDirectoriesResult = &srLzo
+var DescribeDirectoriesResult_DirectoryDescriptions = &s7l0X
+var DescribeDirectoriesResult_NextToken = &seE46
+
+var DescribeDirectoryDataAccessRequest = &sDlju
+var DescribeDirectoryDataAccessRequest_DirectoryId = &sxu71
+
+var DescribeDirectoryDataAccessResult = &sx9R7
+var DescribeDirectoryDataAccessResult_DataAccessStatus = &si82R
+
+var DescribeDomainControllersRequest = &sb8gI
+var DescribeDomainControllersRequest_DirectoryId = &s62Vs
+var DescribeDomainControllersRequest_DomainControllerIds = &s0dZ2
+var DescribeDomainControllersRequest_NextToken = &s6byR
+var DescribeDomainControllersRequest_Limit = &sInlB
+
+var DescribeDomainControllersResult = &soTQs
+var DescribeDomainControllersResult_DomainControllers = &s9KSX
+var DescribeDomainControllersResult_NextToken = &ss6lp
+
+var DescribeEventTopicsRequest = &scklu
+var DescribeEventTopicsRequest_DirectoryId = &sypIS
+var DescribeEventTopicsRequest_TopicNames = &sx44W
+
+var DescribeEventTopicsResult = &siN85
+var DescribeEventTopicsResult_EventTopics = &s23ll
+
+var DescribeHybridADUpdateRequest = &sSu2z
+var DescribeHybridADUpdateRequest_DirectoryId = &srQt3
+var DescribeHybridADUpdateRequest_UpdateType = &syKkb
+var DescribeHybridADUpdateRequest_NextToken = &sCgyA
+
+var DescribeHybridADUpdateResult = &sMH8p
+var DescribeHybridADUpdateResult_UpdateActivities = &skD8o
+var DescribeHybridADUpdateResult_NextToken = &sZkKE
+
+var DescribeLDAPSSettingsRequest = &sOZNg
+var DescribeLDAPSSettingsRequest_DirectoryId = &sgl3P
+var DescribeLDAPSSettingsRequest_Type = &sER5m
+var DescribeLDAPSSettingsRequest_NextToken = &s24Mc
+var DescribeLDAPSSettingsRequest_Limit = &sYcvh
+
+var DescribeLDAPSSettingsResult = &snGbK
+var DescribeLDAPSSettingsResult_LDAPSSettingsInfo = &sCbrp
+var DescribeLDAPSSettingsResult_NextToken = &sSht9
+
+var DescribeRegionsRequest = &sCfm2
+var DescribeRegionsRequest_DirectoryId = &sgXC2
+var DescribeRegionsRequest_RegionName = &sD2hU
+var DescribeRegionsRequest_NextToken = &sECfq
+
+var DescribeRegionsResult = &sY6sU
+var DescribeRegionsResult_RegionsDescription = &setF9
+var DescribeRegionsResult_NextToken = &sUP0F
+
+var DescribeSettingsRequest = &sJKN1
+var DescribeSettingsRequest_DirectoryId = &sQvQc
+var DescribeSettingsRequest_Status = &sGXaQ
+var DescribeSettingsRequest_NextToken = &sQOme
+
+var DescribeSettingsResult = &sHK9L
+var DescribeSettingsResult_DirectoryId = &sEsVx
+var DescribeSettingsResult_SettingEntries = &suxkR
+var DescribeSettingsResult_NextToken = &s8UCT
+
+var DescribeSharedDirectoriesRequest = &s5PvU
+var DescribeSharedDirectoriesRequest_OwnerDirectoryId = &sK2XE
+var DescribeSharedDirectoriesRequest_SharedDirectoryIds = &skq96
+var DescribeSharedDirectoriesRequest_NextToken = &saQIT
+var DescribeSharedDirectoriesRequest_Limit = &siTLZ
+
+var DescribeSharedDirectoriesResult = &seEmI
+var DescribeSharedDirectoriesResult_SharedDirectories = &sbcDU
+var DescribeSharedDirectoriesResult_NextToken = &sLtv6
+
+var DescribeSnapshotsRequest = &sVMxS
+var DescribeSnapshotsRequest_DirectoryId = &slUEw
+var DescribeSnapshotsRequest_SnapshotIds = &smDiU
+var DescribeSnapshotsRequest_NextToken = &sUGWz
+var DescribeSnapshotsRequest_Limit = &sZE3X
+
+var DescribeSnapshotsResult = &sozdA
+var DescribeSnapshotsResult_Snapshots = &slz7K
+var DescribeSnapshotsResult_NextToken = &sAnUZ
+
+var DescribeTrustsRequest = &svbpC
+var DescribeTrustsRequest_DirectoryId = &sbzcD
+var DescribeTrustsRequest_TrustIds = &sWGCU
+var DescribeTrustsRequest_NextToken = &sqq9f
+var DescribeTrustsRequest_Limit = &sClYS
+
+var DescribeTrustsResult = &sSxlP
+var DescribeTrustsResult_Trusts = &sB0g6
+var DescribeTrustsResult_NextToken = &soMoh
+
+var DescribeUpdateDirectoryRequest = &s612D
+var DescribeUpdateDirectoryRequest_DirectoryId = &szbwr
+var DescribeUpdateDirectoryRequest_UpdateType = &sLyEA
+var DescribeUpdateDirectoryRequest_RegionName = &sRQyr
+var DescribeUpdateDirectoryRequest_NextToken = &sINxe
+
+var DescribeUpdateDirectoryResult = &scy8F
+var DescribeUpdateDirectoryResult_UpdateActivities = &sBstK
+var DescribeUpdateDirectoryResult_NextToken = &sBuNd
+
+var DisableCAEnrollmentPolicyRequest = &sNd6J
+var DisableCAEnrollmentPolicyRequest_DirectoryId = &saJEL
+
+var DisableCAEnrollmentPolicyResult = &sQMkM
+
+var DisableClientAuthenticationRequest = &s9Ebt
+var DisableClientAuthenticationRequest_DirectoryId = &sGRpR
+var DisableClientAuthenticationRequest_Type = &sWpms
+
+var DisableClientAuthenticationResult = &sAFTc
+
+var DisableDirectoryDataAccessRequest = &scsyB
+var DisableDirectoryDataAccessRequest_DirectoryId = &sCWPf
+
+var DisableDirectoryDataAccessResult = &shpah
+
+var DisableLDAPSRequest = &stUP5
+var DisableLDAPSRequest_DirectoryId = &sNKp2
+var DisableLDAPSRequest_Type = &sLJRE
+
+var DisableLDAPSResult = &s0Q7f
+
+var DisableRadiusRequest = &so7SD
+var DisableRadiusRequest_DirectoryId = &sMbPr
+
+var DisableRadiusResult = &slPEm
+
+var DisableSsoRequest = &sobEy
+var DisableSsoRequest_DirectoryId = &s3V0V
+var DisableSsoRequest_UserName = &sDK8Q
+var DisableSsoRequest_Password = &sFgMk
+
+var DisableSsoResult = &sqeRm
+
+var EnableCAEnrollmentPolicyRequest = &sTFFZ
+var EnableCAEnrollmentPolicyRequest_DirectoryId = &sohiI
+var EnableCAEnrollmentPolicyRequest_PcaConnectorArn = &sX8qd
+
+var EnableCAEnrollmentPolicyResult = &s0ddx
+
+var EnableClientAuthenticationRequest = &sikYG
+var EnableClientAuthenticationRequest_DirectoryId = &sKFsE
+var EnableClientAuthenticationRequest_Type = &syslS
+
+var EnableClientAuthenticationResult = &sKOIX
+
+var EnableDirectoryDataAccessRequest = &s7rgW
+var EnableDirectoryDataAccessRequest_DirectoryId = &sHqXf
+
+var EnableDirectoryDataAccessResult = &scoMh
+
+var EnableLDAPSRequest = &sUQWy
+var EnableLDAPSRequest_DirectoryId = &svkSa
+var EnableLDAPSRequest_Type = &sIDGq
+
+var EnableLDAPSResult = &slTBZ
+
+var EnableRadiusRequest = &sCL1x
+var EnableRadiusRequest_DirectoryId = &sM8t8
+var EnableRadiusRequest_RadiusSettings = &s7Bki
+
+var EnableRadiusResult = &sBez7
+
+var EnableSsoRequest = &sKnpJ
+var EnableSsoRequest_DirectoryId = &sOiKu
+var EnableSsoRequest_UserName = &szTlf
+var EnableSsoRequest_Password = &shHWM
+
+var EnableSsoResult = &se1Lr
+
+var GetDirectoryLimitsRequest = &sxJSp
+
+var GetDirectoryLimitsResult = &s1LJC
+var GetDirectoryLimitsResult_DirectoryLimits = &sa55g
+
+var GetSnapshotLimitsRequest = &sk3d4
+var GetSnapshotLimitsRequest_DirectoryId = &s1Xkb
+
+var GetSnapshotLimitsResult = &sH2N3
+var GetSnapshotLimitsResult_SnapshotLimits = &sAFLo
+
+var ListADAssessmentsRequest = &saQ63
+var ListADAssessmentsRequest_DirectoryId = &s0hCd
+var ListADAssessmentsRequest_NextToken = &soHz6
+var ListADAssessmentsRequest_Limit = &s6qXt
+
+var ListADAssessmentsResult = &sm5wu
+var ListADAssessmentsResult_Assessments = &sVR3c
+var ListADAssessmentsResult_NextToken = &sBtRb
+
+var ListCertificatesRequest = &spAOy
+var ListCertificatesRequest_DirectoryId = &sCqvy
+var ListCertificatesRequest_NextToken = &sTr3a
+var ListCertificatesRequest_Limit = &sATm2
+
+var ListCertificatesResult = &srmw4
+var ListCertificatesResult_NextToken = &sUkoD
+var ListCertificatesResult_CertificatesInfo = &sJWz6
+
+var ListIpRoutesRequest = &siRw9
+var ListIpRoutesRequest_DirectoryId = &s6TxQ
+var ListIpRoutesRequest_NextToken = &s7q8u
+var ListIpRoutesRequest_Limit = &sBt55
+
+var ListIpRoutesResult = &sAHnT
+var ListIpRoutesResult_IpRoutesInfo = &sQmSM
+var ListIpRoutesResult_NextToken = &shrIw
+
+var ListLogSubscriptionsRequest = &shbUy
+var ListLogSubscriptionsRequest_DirectoryId = &sN5xM
+var ListLogSubscriptionsRequest_NextToken = &s5iCY
+var ListLogSubscriptionsRequest_Limit = &s01G6
+
+var ListLogSubscriptionsResult = &suGKf
+var ListLogSubscriptionsResult_LogSubscriptions = &saaV4
+var ListLogSubscriptionsResult_NextToken = &sbTdK
+
+var ListSchemaExtensionsRequest = &sbCCm
+var ListSchemaExtensionsRequest_DirectoryId = &sr9sc
+var ListSchemaExtensionsRequest_NextToken = &swPxS
+var ListSchemaExtensionsRequest_Limit = &sfqel
+
+var ListSchemaExtensionsResult = &sIAW9
+var ListSchemaExtensionsResult_SchemaExtensionsInfo = &s9fmW
+var ListSchemaExtensionsResult_NextToken = &sQkSy
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceId = &sUuCz
+var ListTagsForResourceRequest_NextToken = &sfPPX
+var ListTagsForResourceRequest_Limit = &sgVMR
+
+var ListTagsForResourceResult = &sq0Qz
+var ListTagsForResourceResult_Tags = &sKHuR
+var ListTagsForResourceResult_NextToken = &ssQmz
+
+var RegisterCertificateRequest = &s9AmX
+var RegisterCertificateRequest_DirectoryId = &sab3E
+var RegisterCertificateRequest_CertificateData = &sS2M1
+var RegisterCertificateRequest_Type = &sTUqg
+var RegisterCertificateRequest_ClientCertAuthSettings = &sSPjc
+
+var RegisterCertificateResult = &sS8tr
+var RegisterCertificateResult_CertificateId = &scKly
+
+var RegisterEventTopicRequest = &sFLBA
+var RegisterEventTopicRequest_DirectoryId = &sG93Z
+var RegisterEventTopicRequest_TopicName = &s1Kvg
+
+var RegisterEventTopicResult = &sh88P
+
+var RejectSharedDirectoryRequest = &spj4Q
+var RejectSharedDirectoryRequest_SharedDirectoryId = &sVaVQ
+
+var RejectSharedDirectoryResult = &sJzbE
+var RejectSharedDirectoryResult_SharedDirectoryId = &sdGS1
+
+var RemoveIpRoutesRequest = &sBJSx
+var RemoveIpRoutesRequest_DirectoryId = &snPnT
+var RemoveIpRoutesRequest_CidrIps = &scEj0
+var RemoveIpRoutesRequest_CidrIpv6s = &srQqn
+
+var RemoveIpRoutesResult = &syr9N
+
+var RemoveRegionRequest = &sAj44
+var RemoveRegionRequest_DirectoryId = &sdFRd
+
+var RemoveRegionResult = &s1tNM
+
+var RemoveTagsFromResourceRequest = &sRRYp
+var RemoveTagsFromResourceRequest_ResourceId = &sfEGP
+var RemoveTagsFromResourceRequest_TagKeys = &syzVS
+
+var RemoveTagsFromResourceResult = &sLdNV
+
+var ResetUserPasswordRequest = &sbP2f
+var ResetUserPasswordRequest_DirectoryId = &s3RfV
+var ResetUserPasswordRequest_UserName = &sH0WW
+var ResetUserPasswordRequest_NewPassword = &sJC7b
+
+var ResetUserPasswordResult = &sMz61
+
+var RestoreFromSnapshotRequest = &sfZPW
+var RestoreFromSnapshotRequest_SnapshotId = &shYGF
+
+var RestoreFromSnapshotResult = &sQ5sH
+
+var ShareDirectoryRequest = &sKI4L
+var ShareDirectoryRequest_DirectoryId = &sNmD8
+var ShareDirectoryRequest_ShareNotes = &sdh4S
+var ShareDirectoryRequest_ShareTarget = &swu7j
+var ShareDirectoryRequest_ShareMethod = &suxoK
+
+var ShareDirectoryResult = &sWSWP
+var ShareDirectoryResult_SharedDirectoryId = &s4Eve
+
+var StartADAssessmentRequest = &svrsU
+var StartADAssessmentRequest_AssessmentConfiguration = &sDpTx
+var StartADAssessmentRequest_DirectoryId = &s1Mzj
+
+var StartADAssessmentResult = &sH64s
+var StartADAssessmentResult_AssessmentId = &sSaa2
+
+var StartSchemaExtensionRequest = &st6pG
+var StartSchemaExtensionRequest_DirectoryId = &s16RY
+var StartSchemaExtensionRequest_CreateSnapshotBeforeSchemaExtension = &sBwww
+var StartSchemaExtensionRequest_LdifContent = &s7DtU
+var StartSchemaExtensionRequest_Description = &seqd9
+
+var StartSchemaExtensionResult = &sNVeY
+var StartSchemaExtensionResult_SchemaExtensionId = &st732
+
+var UnshareDirectoryRequest = &su6wZ
+var UnshareDirectoryRequest_DirectoryId = &sL1Sr
+var UnshareDirectoryRequest_UnshareTarget = &stLPf
+
+var UnshareDirectoryResult = &sh2fs
+var UnshareDirectoryResult_SharedDirectoryId = &szqmF
+
+var UpdateConditionalForwarderRequest = &sQYsQ
+var UpdateConditionalForwarderRequest_DirectoryId = &sVQ9o
+var UpdateConditionalForwarderRequest_RemoteDomainName = &shZI4
+var UpdateConditionalForwarderRequest_DnsIpAddrs = &sSv4T
+var UpdateConditionalForwarderRequest_DnsIpv6Addrs = &szXjh
+
+var UpdateConditionalForwarderResult = &svXWx
+
+var UpdateDirectorySetupRequest = &s5sDb
+var UpdateDirectorySetupRequest_DirectoryId = &sL1pk
+var UpdateDirectorySetupRequest_UpdateType = &siiRg
+var UpdateDirectorySetupRequest_OSUpdateSettings = &sT8pp
+var UpdateDirectorySetupRequest_DirectorySizeUpdateSettings = &spZws
+var UpdateDirectorySetupRequest_NetworkUpdateSettings = &sRtHJ
+var UpdateDirectorySetupRequest_CreateSnapshotBeforeUpdate = &st1iO
+
+var UpdateDirectorySetupResult = &sXCOb
+
+var UpdateHybridADRequest = &sPdMp
+var UpdateHybridADRequest_DirectoryId = &s0cMy
+var UpdateHybridADRequest_HybridAdministratorAccountUpdate = &s93p8
+var UpdateHybridADRequest_SelfManagedInstancesSettings = &sDIUP
+
+var UpdateHybridADResult = &s9tXX
+var UpdateHybridADResult_DirectoryId = &s0mY6
+var UpdateHybridADResult_AssessmentId = &s55ht
+
+var UpdateNumberOfDomainControllersRequest = &skK3q
+var UpdateNumberOfDomainControllersRequest_DirectoryId = &stR03
+var UpdateNumberOfDomainControllersRequest_DesiredNumber = &sIBXU
+
+var UpdateNumberOfDomainControllersResult = &s4FMH
+
+var UpdateRadiusRequest = &s6HoC
+var UpdateRadiusRequest_DirectoryId = &sZudY
+var UpdateRadiusRequest_RadiusSettings = &sJDK1
+
+var UpdateRadiusResult = &smPv4
+
+var UpdateSettingsRequest = &sJDUH
+var UpdateSettingsRequest_DirectoryId = &sey9M
+var UpdateSettingsRequest_Settings = &sVyhs
+
+var UpdateSettingsResult = &szmi7
+var UpdateSettingsResult_DirectoryId = &sztRA
+
+var UpdateTrustRequest = &s53a5
+var UpdateTrustRequest_TrustId = &sbLQs
+var UpdateTrustRequest_SelectiveAuth = &sAgHe
+
+var UpdateTrustResult = &s3fjU
+var UpdateTrustResult_RequestId = &sZRY5
+var UpdateTrustResult_TrustId = &szrSG
+
+var VerifyTrustRequest = &sgjuN
+var VerifyTrustRequest_TrustId = &snz4t
+
+var VerifyTrustResult = &sFyUL
+var VerifyTrustResult_TrustId = &sfQwF
+
+var DirectoryService_20150416 = &smithy.ServiceSchema{Schema: &sLx4h, Version: "2015-04-16"}

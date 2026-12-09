@@ -7,1600 +7,1390 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateLifecyclePolicy                                     smithy.SchemaExtensions
-	eDeleteLifecyclePolicy                                     smithy.SchemaExtensions
-	eGetLifecyclePolicies                                      smithy.SchemaExtensions
-	eGetLifecyclePolicy                                        smithy.SchemaExtensions
-	eListTagsForResource                                       smithy.SchemaExtensions
-	eTagResource                                               smithy.SchemaExtensions
-	eUntagResource                                             smithy.SchemaExtensions
-	eUpdateLifecyclePolicy                                     smithy.SchemaExtensions
-	e_dlm_20180112                                             smithy.SchemaExtensions
-	eAction                                                    smithy.SchemaExtensions
-	eAction_Name                                               smithy.SchemaExtensions
-	eAction_CrossRegionCopy                                    smithy.SchemaExtensions
-	e_ActionList                                               smithy.SchemaExtensions
-	e_ActionList_member                                        smithy.SchemaExtensions
-	e_ActionName                                               smithy.SchemaExtensions
-	eArchiveRetainRule                                         smithy.SchemaExtensions
-	eArchiveRetainRule_RetentionArchiveTier                    smithy.SchemaExtensions
-	eArchiveRule                                               smithy.SchemaExtensions
-	eArchiveRule_RetainRule                                    smithy.SchemaExtensions
-	e_AvailabilityZone                                         smithy.SchemaExtensions
-	e_AvailabilityZoneId                                       smithy.SchemaExtensions
-	e_AvailabilityZoneIdList                                   smithy.SchemaExtensions
-	e_AvailabilityZoneIdList_member                            smithy.SchemaExtensions
-	e_AvailabilityZoneList                                     smithy.SchemaExtensions
-	e_AvailabilityZoneList_member                              smithy.SchemaExtensions
-	e_AwsAccountId                                             smithy.SchemaExtensions
-	e_CmkArn                                                   smithy.SchemaExtensions
-	eCopyInterval                                              smithy.SchemaExtensions
-	eCopyInterval_Interval                                     smithy.SchemaExtensions
-	eCopyInterval_IntervalUnit                                 smithy.SchemaExtensions
-	eCopyIntervalUnitValues                                    smithy.SchemaExtensions
-	eCopyIntervalUnitValues_HOURS                              smithy.SchemaExtensions
-	eCopyIntervalUnitValues_DAYS                               smithy.SchemaExtensions
-	e_CopyTags                                                 smithy.SchemaExtensions
-	e_CopyTagsNullable                                         smithy.SchemaExtensions
-	e_Count                                                    smithy.SchemaExtensions
-	e_CreateInterval                                           smithy.SchemaExtensions
-	eCreateRule                                                smithy.SchemaExtensions
-	eCreateRule_Location                                       smithy.SchemaExtensions
-	eCreateRule_Interval                                       smithy.SchemaExtensions
-	eCreateRule_IntervalUnit                                   smithy.SchemaExtensions
-	eCreateRule_Times                                          smithy.SchemaExtensions
-	eCreateRule_CronExpression                                 smithy.SchemaExtensions
-	eCreateRule_Scripts                                        smithy.SchemaExtensions
-	e_CronExpression                                           smithy.SchemaExtensions
-	eCrossRegionCopyAction                                     smithy.SchemaExtensions
-	eCrossRegionCopyAction_Target                              smithy.SchemaExtensions
-	eCrossRegionCopyAction_EncryptionConfiguration             smithy.SchemaExtensions
-	eCrossRegionCopyAction_RetainRule                          smithy.SchemaExtensions
-	e_CrossRegionCopyActionList                                smithy.SchemaExtensions
-	e_CrossRegionCopyActionList_member                         smithy.SchemaExtensions
-	eCrossRegionCopyConfiguration                              smithy.SchemaExtensions
-	eCrossRegionCopyConfiguration_CopyInterval                 smithy.SchemaExtensions
-	eCrossRegionCopyConfiguration_Destinations                 smithy.SchemaExtensions
-	eCrossRegionCopyDeprecateRule                              smithy.SchemaExtensions
-	eCrossRegionCopyDeprecateRule_Interval                     smithy.SchemaExtensions
-	eCrossRegionCopyDeprecateRule_IntervalUnit                 smithy.SchemaExtensions
-	e_CrossRegionCopyDestinationList                           smithy.SchemaExtensions
-	e_CrossRegionCopyDestinationList_member                    smithy.SchemaExtensions
-	eCrossRegionCopyRetainRule                                 smithy.SchemaExtensions
-	eCrossRegionCopyRetainRule_Interval                        smithy.SchemaExtensions
-	eCrossRegionCopyRetainRule_IntervalUnit                    smithy.SchemaExtensions
-	eCrossRegionCopyRule                                       smithy.SchemaExtensions
-	eCrossRegionCopyRule_TargetRegion                          smithy.SchemaExtensions
-	eCrossRegionCopyRule_Target                                smithy.SchemaExtensions
-	eCrossRegionCopyRule_Encrypted                             smithy.SchemaExtensions
-	eCrossRegionCopyRule_CmkArn                                smithy.SchemaExtensions
-	eCrossRegionCopyRule_CopyTags                              smithy.SchemaExtensions
-	eCrossRegionCopyRule_RetainRule                            smithy.SchemaExtensions
-	eCrossRegionCopyRule_DeprecateRule                         smithy.SchemaExtensions
-	e_CrossRegionCopyRules                                     smithy.SchemaExtensions
-	e_CrossRegionCopyRules_member                              smithy.SchemaExtensions
-	eCrossRegionCopyTarget                                     smithy.SchemaExtensions
-	eCrossRegionCopyTarget_TargetRegion                        smithy.SchemaExtensions
-	e_CrossRegionCopyTargetList                                smithy.SchemaExtensions
-	e_CrossRegionCopyTargetList_member                         smithy.SchemaExtensions
-	eDefaultPoliciesTypeValues                                 smithy.SchemaExtensions
-	eDefaultPoliciesTypeValues_VOLUME                          smithy.SchemaExtensions
-	eDefaultPoliciesTypeValues_INSTANCE                        smithy.SchemaExtensions
-	eDefaultPoliciesTypeValues_ALL                             smithy.SchemaExtensions
-	e_DefaultPolicy                                            smithy.SchemaExtensions
-	eDefaultPolicyTypeValues                                   smithy.SchemaExtensions
-	eDefaultPolicyTypeValues_VOLUME                            smithy.SchemaExtensions
-	eDefaultPolicyTypeValues_INSTANCE                          smithy.SchemaExtensions
-	eDeprecateRule                                             smithy.SchemaExtensions
-	eDeprecateRule_Count                                       smithy.SchemaExtensions
-	eDeprecateRule_Interval                                    smithy.SchemaExtensions
-	eDeprecateRule_IntervalUnit                                smithy.SchemaExtensions
-	e_DescriptionRegex                                         smithy.SchemaExtensions
-	e_Encrypted                                                smithy.SchemaExtensions
-	eEncryptionConfiguration                                   smithy.SchemaExtensions
-	eEncryptionConfiguration_Encrypted                         smithy.SchemaExtensions
-	eEncryptionConfiguration_CmkArn                            smithy.SchemaExtensions
-	e_ErrorCode                                                smithy.SchemaExtensions
-	e_ErrorMessage                                             smithy.SchemaExtensions
-	eEventParameters                                           smithy.SchemaExtensions
-	eEventParameters_EventType                                 smithy.SchemaExtensions
-	eEventParameters_SnapshotOwner                             smithy.SchemaExtensions
-	eEventParameters_DescriptionRegex                          smithy.SchemaExtensions
-	eEventSource                                               smithy.SchemaExtensions
-	eEventSource_Type                                          smithy.SchemaExtensions
-	eEventSource_Parameters                                    smithy.SchemaExtensions
-	eEventSourceValues                                         smithy.SchemaExtensions
-	eEventSourceValues_MANAGED_CWE                             smithy.SchemaExtensions
-	eEventTypeValues                                           smithy.SchemaExtensions
-	eEventTypeValues_SHARE_SNAPSHOT                            smithy.SchemaExtensions
-	e_ExcludeBootVolume                                        smithy.SchemaExtensions
-	e_ExcludeBootVolumes                                       smithy.SchemaExtensions
-	e_ExcludeDataVolumeTagList                                 smithy.SchemaExtensions
-	e_ExcludeDataVolumeTagList_member                          smithy.SchemaExtensions
-	e_ExcludeTagsList                                          smithy.SchemaExtensions
-	e_ExcludeTagsList_member                                   smithy.SchemaExtensions
-	e_ExcludeVolumeTypesList                                   smithy.SchemaExtensions
-	e_ExcludeVolumeTypesList_member                            smithy.SchemaExtensions
-	eExclusions                                                smithy.SchemaExtensions
-	eExclusions_ExcludeBootVolumes                             smithy.SchemaExtensions
-	eExclusions_ExcludeVolumeTypes                             smithy.SchemaExtensions
-	eExclusions_ExcludeTags                                    smithy.SchemaExtensions
-	e_ExecuteOperationOnScriptFailure                          smithy.SchemaExtensions
-	e_ExecutionHandler                                         smithy.SchemaExtensions
-	eExecutionHandlerServiceValues                             smithy.SchemaExtensions
-	eExecutionHandlerServiceValues_AWS_SYSTEMS_MANAGER         smithy.SchemaExtensions
-	e_ExecutionRoleArn                                         smithy.SchemaExtensions
-	e_ExtendDeletion                                           smithy.SchemaExtensions
-	eFastRestoreRule                                           smithy.SchemaExtensions
-	eFastRestoreRule_Count                                     smithy.SchemaExtensions
-	eFastRestoreRule_Interval                                  smithy.SchemaExtensions
-	eFastRestoreRule_IntervalUnit                              smithy.SchemaExtensions
-	eFastRestoreRule_AvailabilityZones                         smithy.SchemaExtensions
-	eFastRestoreRule_AvailabilityZoneIds                       smithy.SchemaExtensions
-	eGettablePolicyStateValues                                 smithy.SchemaExtensions
-	eGettablePolicyStateValues_ENABLED                         smithy.SchemaExtensions
-	eGettablePolicyStateValues_DISABLED                        smithy.SchemaExtensions
-	eGettablePolicyStateValues_ERROR                           smithy.SchemaExtensions
-	eInternalServerException                                   smithy.SchemaExtensions
-	eInternalServerException_Message                           smithy.SchemaExtensions
-	eInternalServerException_Code                              smithy.SchemaExtensions
-	e_Interval                                                 smithy.SchemaExtensions
-	eIntervalUnitValues                                        smithy.SchemaExtensions
-	eIntervalUnitValues_HOURS                                  smithy.SchemaExtensions
-	eInvalidRequestException                                   smithy.SchemaExtensions
-	eInvalidRequestException_Message                           smithy.SchemaExtensions
-	eInvalidRequestException_Code                              smithy.SchemaExtensions
-	eInvalidRequestException_RequiredParameters                smithy.SchemaExtensions
-	eInvalidRequestException_MutuallyExclusiveParameters       smithy.SchemaExtensions
-	eLifecyclePolicy                                           smithy.SchemaExtensions
-	eLifecyclePolicy_PolicyId                                  smithy.SchemaExtensions
-	eLifecyclePolicy_Description                               smithy.SchemaExtensions
-	eLifecyclePolicy_State                                     smithy.SchemaExtensions
-	eLifecyclePolicy_StatusMessage                             smithy.SchemaExtensions
-	eLifecyclePolicy_ExecutionRoleArn                          smithy.SchemaExtensions
-	eLifecyclePolicy_DateCreated                               smithy.SchemaExtensions
-	eLifecyclePolicy_DateModified                              smithy.SchemaExtensions
-	eLifecyclePolicy_PolicyDetails                             smithy.SchemaExtensions
-	eLifecyclePolicy_Tags                                      smithy.SchemaExtensions
-	eLifecyclePolicy_PolicyArn                                 smithy.SchemaExtensions
-	eLifecyclePolicy_DefaultPolicy                             smithy.SchemaExtensions
-	eLifecyclePolicy_PolicyClass                               smithy.SchemaExtensions
-	eLifecyclePolicySummary                                    smithy.SchemaExtensions
-	eLifecyclePolicySummary_PolicyId                           smithy.SchemaExtensions
-	eLifecyclePolicySummary_Description                        smithy.SchemaExtensions
-	eLifecyclePolicySummary_State                              smithy.SchemaExtensions
-	eLifecyclePolicySummary_Tags                               smithy.SchemaExtensions
-	eLifecyclePolicySummary_PolicyType                         smithy.SchemaExtensions
-	eLifecyclePolicySummary_DefaultPolicy                      smithy.SchemaExtensions
-	eLifecyclePolicySummary_PolicyClass                        smithy.SchemaExtensions
-	e_LifecyclePolicySummaryList                               smithy.SchemaExtensions
-	e_LifecyclePolicySummaryList_member                        smithy.SchemaExtensions
-	eLimitExceededException                                    smithy.SchemaExtensions
-	eLimitExceededException_Message                            smithy.SchemaExtensions
-	eLimitExceededException_Code                               smithy.SchemaExtensions
-	eLimitExceededException_ResourceType                       smithy.SchemaExtensions
-	eLocationValues                                            smithy.SchemaExtensions
-	eLocationValues_CLOUD                                      smithy.SchemaExtensions
-	eLocationValues_OUTPOST_LOCAL                              smithy.SchemaExtensions
-	eLocationValues_LOCAL_ZONE                                 smithy.SchemaExtensions
-	e_NoReboot                                                 smithy.SchemaExtensions
-	e_Parameter                                                smithy.SchemaExtensions
-	e_ParameterList                                            smithy.SchemaExtensions
-	e_ParameterList_member                                     smithy.SchemaExtensions
-	eParameters                                                smithy.SchemaExtensions
-	eParameters_ExcludeBootVolume                              smithy.SchemaExtensions
-	eParameters_NoReboot                                       smithy.SchemaExtensions
-	eParameters_ExcludeDataVolumeTags                          smithy.SchemaExtensions
-	e_PolicyArn                                                smithy.SchemaExtensions
-	ePolicyClassValues                                         smithy.SchemaExtensions
-	ePolicyClassValues_MULTI_AVAILABILITY_ZONE_POLICY          smithy.SchemaExtensions
-	e_PolicyDescription                                        smithy.SchemaExtensions
-	ePolicyDetails                                             smithy.SchemaExtensions
-	ePolicyDetails_PolicyType                                  smithy.SchemaExtensions
-	ePolicyDetails_ResourceTypes                               smithy.SchemaExtensions
-	ePolicyDetails_ResourceLocations                           smithy.SchemaExtensions
-	ePolicyDetails_TargetTags                                  smithy.SchemaExtensions
-	ePolicyDetails_Schedules                                   smithy.SchemaExtensions
-	ePolicyDetails_Parameters                                  smithy.SchemaExtensions
-	ePolicyDetails_EventSource                                 smithy.SchemaExtensions
-	ePolicyDetails_Actions                                     smithy.SchemaExtensions
-	ePolicyDetails_PolicyLanguage                              smithy.SchemaExtensions
-	ePolicyDetails_ResourceType                                smithy.SchemaExtensions
-	ePolicyDetails_CreateInterval                              smithy.SchemaExtensions
-	ePolicyDetails_RetainInterval                              smithy.SchemaExtensions
-	ePolicyDetails_CopyTags                                    smithy.SchemaExtensions
-	ePolicyDetails_CrossRegionCopyTargets                      smithy.SchemaExtensions
-	ePolicyDetails_CrossRegionCopyConfiguration                smithy.SchemaExtensions
-	ePolicyDetails_ExtendDeletion                              smithy.SchemaExtensions
-	ePolicyDetails_Exclusions                                  smithy.SchemaExtensions
-	e_PolicyId                                                 smithy.SchemaExtensions
-	e_PolicyIdList                                             smithy.SchemaExtensions
-	e_PolicyIdList_member                                      smithy.SchemaExtensions
-	ePolicyLanguageValues                                      smithy.SchemaExtensions
-	ePolicyLanguageValues_SIMPLIFIED                           smithy.SchemaExtensions
-	ePolicyLanguageValues_STANDARD                             smithy.SchemaExtensions
-	ePolicyTypeValues                                          smithy.SchemaExtensions
-	ePolicyTypeValues_EBS_SNAPSHOT_MANAGEMENT                  smithy.SchemaExtensions
-	ePolicyTypeValues_IMAGE_MANAGEMENT                         smithy.SchemaExtensions
-	ePolicyTypeValues_EVENT_BASED_POLICY                       smithy.SchemaExtensions
-	e_ResourceLocationList                                     smithy.SchemaExtensions
-	e_ResourceLocationList_member                              smithy.SchemaExtensions
-	eResourceLocationValues                                    smithy.SchemaExtensions
-	eResourceLocationValues_CLOUD                              smithy.SchemaExtensions
-	eResourceLocationValues_OUTPOST                            smithy.SchemaExtensions
-	eResourceLocationValues_LOCAL_ZONE                         smithy.SchemaExtensions
-	eResourceNotFoundException                                 smithy.SchemaExtensions
-	eResourceNotFoundException_Message                         smithy.SchemaExtensions
-	eResourceNotFoundException_Code                            smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceType                    smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceIds                     smithy.SchemaExtensions
-	eResourceTypeValues                                        smithy.SchemaExtensions
-	eResourceTypeValues_VOLUME                                 smithy.SchemaExtensions
-	eResourceTypeValues_INSTANCE                               smithy.SchemaExtensions
-	e_ResourceTypeValuesList                                   smithy.SchemaExtensions
-	e_ResourceTypeValuesList_member                            smithy.SchemaExtensions
-	e_RetainInterval                                           smithy.SchemaExtensions
-	eRetainRule                                                smithy.SchemaExtensions
-	eRetainRule_Count                                          smithy.SchemaExtensions
-	eRetainRule_Interval                                       smithy.SchemaExtensions
-	eRetainRule_IntervalUnit                                   smithy.SchemaExtensions
-	eRetentionArchiveTier                                      smithy.SchemaExtensions
-	eRetentionArchiveTier_Count                                smithy.SchemaExtensions
-	eRetentionArchiveTier_Interval                             smithy.SchemaExtensions
-	eRetentionArchiveTier_IntervalUnit                         smithy.SchemaExtensions
-	eRetentionIntervalUnitValues                               smithy.SchemaExtensions
-	eRetentionIntervalUnitValues_DAYS                          smithy.SchemaExtensions
-	eRetentionIntervalUnitValues_WEEKS                         smithy.SchemaExtensions
-	eRetentionIntervalUnitValues_MONTHS                        smithy.SchemaExtensions
-	eRetentionIntervalUnitValues_YEARS                         smithy.SchemaExtensions
-	eSchedule                                                  smithy.SchemaExtensions
-	eSchedule_Name                                             smithy.SchemaExtensions
-	eSchedule_CopyTags                                         smithy.SchemaExtensions
-	eSchedule_TagsToAdd                                        smithy.SchemaExtensions
-	eSchedule_VariableTags                                     smithy.SchemaExtensions
-	eSchedule_CreateRule                                       smithy.SchemaExtensions
-	eSchedule_RetainRule                                       smithy.SchemaExtensions
-	eSchedule_FastRestoreRule                                  smithy.SchemaExtensions
-	eSchedule_CrossRegionCopyRules                             smithy.SchemaExtensions
-	eSchedule_ShareRules                                       smithy.SchemaExtensions
-	eSchedule_DeprecateRule                                    smithy.SchemaExtensions
-	eSchedule_ArchiveRule                                      smithy.SchemaExtensions
-	e_ScheduleList                                             smithy.SchemaExtensions
-	e_ScheduleList_member                                      smithy.SchemaExtensions
-	e_ScheduleName                                             smithy.SchemaExtensions
-	eScript                                                    smithy.SchemaExtensions
-	eScript_Stages                                             smithy.SchemaExtensions
-	eScript_ExecutionHandlerService                            smithy.SchemaExtensions
-	eScript_ExecutionHandler                                   smithy.SchemaExtensions
-	eScript_ExecuteOperationOnScriptFailure                    smithy.SchemaExtensions
-	eScript_ExecutionTimeout                                   smithy.SchemaExtensions
-	eScript_MaximumRetryCount                                  smithy.SchemaExtensions
-	e_ScriptExecutionTimeout                                   smithy.SchemaExtensions
-	e_ScriptMaximumRetryCount                                  smithy.SchemaExtensions
-	e_ScriptsList                                              smithy.SchemaExtensions
-	e_ScriptsList_member                                       smithy.SchemaExtensions
-	eSettablePolicyStateValues                                 smithy.SchemaExtensions
-	eSettablePolicyStateValues_ENABLED                         smithy.SchemaExtensions
-	eSettablePolicyStateValues_DISABLED                        smithy.SchemaExtensions
-	eShareRule                                                 smithy.SchemaExtensions
-	eShareRule_TargetAccounts                                  smithy.SchemaExtensions
-	eShareRule_UnshareInterval                                 smithy.SchemaExtensions
-	eShareRule_UnshareIntervalUnit                             smithy.SchemaExtensions
-	e_ShareRules                                               smithy.SchemaExtensions
-	e_ShareRules_member                                        smithy.SchemaExtensions
-	e_ShareTargetAccountList                                   smithy.SchemaExtensions
-	e_ShareTargetAccountList_member                            smithy.SchemaExtensions
-	e_SnapshotOwnerList                                        smithy.SchemaExtensions
-	e_SnapshotOwnerList_member                                 smithy.SchemaExtensions
-	e_StagesList                                               smithy.SchemaExtensions
-	e_StagesList_member                                        smithy.SchemaExtensions
-	eStageValues                                               smithy.SchemaExtensions
-	eStageValues_PRE                                           smithy.SchemaExtensions
-	eStageValues_POST                                          smithy.SchemaExtensions
-	e_StandardTierRetainRuleCount                              smithy.SchemaExtensions
-	e_StandardTierRetainRuleInterval                           smithy.SchemaExtensions
-	e_StatusMessage                                            smithy.SchemaExtensions
-	e_String                                                   smithy.SchemaExtensions
-	eTag                                                       smithy.SchemaExtensions
-	eTag_Key                                                   smithy.SchemaExtensions
-	eTag_Value                                                 smithy.SchemaExtensions
-	e_TagFilter                                                smithy.SchemaExtensions
-	e_TagKey                                                   smithy.SchemaExtensions
-	e_TagKeyList                                               smithy.SchemaExtensions
-	e_TagKeyList_member                                        smithy.SchemaExtensions
-	e_TagMap                                                   smithy.SchemaExtensions
-	e_TagMap_key                                               smithy.SchemaExtensions
-	e_TagMap_value                                             smithy.SchemaExtensions
-	e_TagsToAddFilterList                                      smithy.SchemaExtensions
-	e_TagsToAddFilterList_member                               smithy.SchemaExtensions
-	e_TagsToAddList                                            smithy.SchemaExtensions
-	e_TagsToAddList_member                                     smithy.SchemaExtensions
-	e_TagValue                                                 smithy.SchemaExtensions
-	e_Target                                                   smithy.SchemaExtensions
-	e_TargetRegion                                             smithy.SchemaExtensions
-	e_TargetTagList                                            smithy.SchemaExtensions
-	e_TargetTagList_member                                     smithy.SchemaExtensions
-	e_TargetTagsFilterList                                     smithy.SchemaExtensions
-	e_TargetTagsFilterList_member                              smithy.SchemaExtensions
-	e_Time                                                     smithy.SchemaExtensions
-	e_TimesList                                                smithy.SchemaExtensions
-	e_TimesList_member                                         smithy.SchemaExtensions
-	e_Timestamp                                                smithy.SchemaExtensions
-	e_VariableTagsList                                         smithy.SchemaExtensions
-	e_VariableTagsList_member                                  smithy.SchemaExtensions
-	e_VolumeTypeValues                                         smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest                              smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_ExecutionRoleArn             smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_Description                  smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_State                        smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_PolicyDetails                smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_Tags                         smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_DefaultPolicy                smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_PolicyClass                  smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_CreateInterval               smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_RetainInterval               smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_CopyTags                     smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_ExtendDeletion               smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_CrossRegionCopyTargets       smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_CrossRegionCopyConfiguration smithy.SchemaExtensions
-	eCreateLifecyclePolicyRequest_Exclusions                   smithy.SchemaExtensions
-	eCreateLifecyclePolicyResponse                             smithy.SchemaExtensions
-	eCreateLifecyclePolicyResponse_PolicyId                    smithy.SchemaExtensions
-	eDeleteLifecyclePolicyRequest                              smithy.SchemaExtensions
-	eDeleteLifecyclePolicyRequest_PolicyId                     smithy.SchemaExtensions
-	eDeleteLifecyclePolicyResponse                             smithy.SchemaExtensions
-	eGetLifecyclePoliciesRequest                               smithy.SchemaExtensions
-	eGetLifecyclePoliciesRequest_PolicyIds                     smithy.SchemaExtensions
-	eGetLifecyclePoliciesRequest_State                         smithy.SchemaExtensions
-	eGetLifecyclePoliciesRequest_ResourceTypes                 smithy.SchemaExtensions
-	eGetLifecyclePoliciesRequest_TargetTags                    smithy.SchemaExtensions
-	eGetLifecyclePoliciesRequest_TagsToAdd                     smithy.SchemaExtensions
-	eGetLifecyclePoliciesRequest_DefaultPolicyType             smithy.SchemaExtensions
-	eGetLifecyclePoliciesRequest_PolicyClass                   smithy.SchemaExtensions
-	eGetLifecyclePoliciesResponse                              smithy.SchemaExtensions
-	eGetLifecyclePoliciesResponse_Policies                     smithy.SchemaExtensions
-	eGetLifecyclePolicyRequest                                 smithy.SchemaExtensions
-	eGetLifecyclePolicyRequest_PolicyId                        smithy.SchemaExtensions
-	eGetLifecyclePolicyResponse                                smithy.SchemaExtensions
-	eGetLifecyclePolicyResponse_Policy                         smithy.SchemaExtensions
-	eListTagsForResourceRequest                                smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                    smithy.SchemaExtensions
-	eListTagsForResourceResponse                               smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                          smithy.SchemaExtensions
-	eTagResourceRequest                                        smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                            smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                   smithy.SchemaExtensions
-	eTagResourceResponse                                       smithy.SchemaExtensions
-	eUntagResourceRequest                                      smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                          smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                              smithy.SchemaExtensions
-	eUntagResourceResponse                                     smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest                              smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_PolicyId                     smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_ExecutionRoleArn             smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_State                        smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_Description                  smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_PolicyDetails                smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_CreateInterval               smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_RetainInterval               smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_CopyTags                     smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_ExtendDeletion               smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_CrossRegionCopyTargets       smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_CrossRegionCopyConfiguration smithy.SchemaExtensions
-	eUpdateLifecyclePolicyRequest_Exclusions                   smithy.SchemaExtensions
-	eUpdateLifecyclePolicyResponse                             smithy.SchemaExtensions
+const ns = "com.amazonaws.dlm"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateLifecyclePolicy            = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CreateLifecyclePolicy"}
-	iDeleteLifecyclePolicy            = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "DeleteLifecyclePolicy"}
-	iGetLifecyclePolicies             = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "GetLifecyclePolicies"}
-	iGetLifecyclePolicy               = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "GetLifecyclePolicy"}
-	iListTagsForResource              = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ListTagsForResource"}
-	iTagResource                      = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "TagResource"}
-	iUntagResource                    = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "UntagResource"}
-	iUpdateLifecyclePolicy            = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "UpdateLifecyclePolicy"}
-	i_dlm_20180112                    = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "dlm_20180112"}
-	iAction                           = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "Action"}
-	i_ActionList                      = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ActionList"}
-	i_ActionName                      = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ActionName"}
-	iArchiveRetainRule                = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ArchiveRetainRule"}
-	iArchiveRule                      = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ArchiveRule"}
-	i_AvailabilityZone                = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "AvailabilityZone"}
-	i_AvailabilityZoneId              = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "AvailabilityZoneId"}
-	i_AvailabilityZoneIdList          = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "AvailabilityZoneIdList"}
-	i_AvailabilityZoneList            = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "AvailabilityZoneList"}
-	i_AwsAccountId                    = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "AwsAccountId"}
-	i_CmkArn                          = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CmkArn"}
-	iCopyInterval                     = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CopyInterval"}
-	iCopyIntervalUnitValues           = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CopyIntervalUnitValues"}
-	i_CopyTags                        = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CopyTags"}
-	i_CopyTagsNullable                = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CopyTagsNullable"}
-	i_Count                           = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "Count"}
-	i_CreateInterval                  = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CreateInterval"}
-	iCreateRule                       = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CreateRule"}
-	i_CronExpression                  = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CronExpression"}
-	iCrossRegionCopyAction            = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CrossRegionCopyAction"}
-	i_CrossRegionCopyActionList       = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CrossRegionCopyActionList"}
-	iCrossRegionCopyConfiguration     = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CrossRegionCopyConfiguration"}
-	iCrossRegionCopyDeprecateRule     = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CrossRegionCopyDeprecateRule"}
-	i_CrossRegionCopyDestinationList  = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CrossRegionCopyDestinationList"}
-	iCrossRegionCopyRetainRule        = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CrossRegionCopyRetainRule"}
-	iCrossRegionCopyRule              = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CrossRegionCopyRule"}
-	i_CrossRegionCopyRules            = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CrossRegionCopyRules"}
-	iCrossRegionCopyTarget            = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CrossRegionCopyTarget"}
-	i_CrossRegionCopyTargetList       = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CrossRegionCopyTargetList"}
-	iDefaultPoliciesTypeValues        = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "DefaultPoliciesTypeValues"}
-	i_DefaultPolicy                   = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "DefaultPolicy"}
-	iDefaultPolicyTypeValues          = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "DefaultPolicyTypeValues"}
-	iDeprecateRule                    = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "DeprecateRule"}
-	i_DescriptionRegex                = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "DescriptionRegex"}
-	i_Encrypted                       = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "Encrypted"}
-	iEncryptionConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "EncryptionConfiguration"}
-	i_ErrorCode                       = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ErrorCode"}
-	i_ErrorMessage                    = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ErrorMessage"}
-	iEventParameters                  = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "EventParameters"}
-	iEventSource                      = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "EventSource"}
-	iEventSourceValues                = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "EventSourceValues"}
-	iEventTypeValues                  = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "EventTypeValues"}
-	i_ExcludeBootVolume               = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ExcludeBootVolume"}
-	i_ExcludeBootVolumes              = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ExcludeBootVolumes"}
-	i_ExcludeDataVolumeTagList        = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ExcludeDataVolumeTagList"}
-	i_ExcludeTagsList                 = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ExcludeTagsList"}
-	i_ExcludeVolumeTypesList          = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ExcludeVolumeTypesList"}
-	iExclusions                       = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "Exclusions"}
-	i_ExecuteOperationOnScriptFailure = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ExecuteOperationOnScriptFailure"}
-	i_ExecutionHandler                = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ExecutionHandler"}
-	iExecutionHandlerServiceValues    = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ExecutionHandlerServiceValues"}
-	i_ExecutionRoleArn                = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ExecutionRoleArn"}
-	i_ExtendDeletion                  = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ExtendDeletion"}
-	iFastRestoreRule                  = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "FastRestoreRule"}
-	iGettablePolicyStateValues        = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "GettablePolicyStateValues"}
-	iInternalServerException          = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "InternalServerException"}
-	i_Interval                        = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "Interval"}
-	iIntervalUnitValues               = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "IntervalUnitValues"}
-	iInvalidRequestException          = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "InvalidRequestException"}
-	iLifecyclePolicy                  = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "LifecyclePolicy"}
-	iLifecyclePolicySummary           = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "LifecyclePolicySummary"}
-	i_LifecyclePolicySummaryList      = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "LifecyclePolicySummaryList"}
-	iLimitExceededException           = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "LimitExceededException"}
-	iLocationValues                   = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "LocationValues"}
-	i_NoReboot                        = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "NoReboot"}
-	i_Parameter                       = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "Parameter"}
-	i_ParameterList                   = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ParameterList"}
-	iParameters                       = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "Parameters"}
-	i_PolicyArn                       = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "PolicyArn"}
-	iPolicyClassValues                = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "PolicyClassValues"}
-	i_PolicyDescription               = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "PolicyDescription"}
-	iPolicyDetails                    = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "PolicyDetails"}
-	i_PolicyId                        = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "PolicyId"}
-	i_PolicyIdList                    = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "PolicyIdList"}
-	iPolicyLanguageValues             = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "PolicyLanguageValues"}
-	iPolicyTypeValues                 = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "PolicyTypeValues"}
-	i_ResourceLocationList            = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ResourceLocationList"}
-	iResourceLocationValues           = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ResourceLocationValues"}
-	iResourceNotFoundException        = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ResourceNotFoundException"}
-	iResourceTypeValues               = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ResourceTypeValues"}
-	i_ResourceTypeValuesList          = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ResourceTypeValuesList"}
-	i_RetainInterval                  = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "RetainInterval"}
-	iRetainRule                       = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "RetainRule"}
-	iRetentionArchiveTier             = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "RetentionArchiveTier"}
-	iRetentionIntervalUnitValues      = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "RetentionIntervalUnitValues"}
-	iSchedule                         = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "Schedule"}
-	i_ScheduleList                    = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ScheduleList"}
-	i_ScheduleName                    = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ScheduleName"}
-	iScript                           = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "Script"}
-	i_ScriptExecutionTimeout          = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ScriptExecutionTimeout"}
-	i_ScriptMaximumRetryCount         = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ScriptMaximumRetryCount"}
-	i_ScriptsList                     = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ScriptsList"}
-	iSettablePolicyStateValues        = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "SettablePolicyStateValues"}
-	iShareRule                        = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ShareRule"}
-	i_ShareRules                      = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ShareRules"}
-	i_ShareTargetAccountList          = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ShareTargetAccountList"}
-	i_SnapshotOwnerList               = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "SnapshotOwnerList"}
-	i_StagesList                      = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "StagesList"}
-	iStageValues                      = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "StageValues"}
-	i_StandardTierRetainRuleCount     = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "StandardTierRetainRuleCount"}
-	i_StandardTierRetainRuleInterval  = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "StandardTierRetainRuleInterval"}
-	i_StatusMessage                   = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "StatusMessage"}
-	i_String                          = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "String"}
-	iTag                              = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "Tag"}
-	i_TagFilter                       = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "TagFilter"}
-	i_TagKey                          = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "TagKey"}
-	i_TagKeyList                      = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "TagKeyList"}
-	i_TagMap                          = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "TagMap"}
-	i_TagsToAddFilterList             = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "TagsToAddFilterList"}
-	i_TagsToAddList                   = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "TagsToAddList"}
-	i_TagValue                        = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "TagValue"}
-	i_Target                          = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "Target"}
-	i_TargetRegion                    = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "TargetRegion"}
-	i_TargetTagList                   = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "TargetTagList"}
-	i_TargetTagsFilterList            = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "TargetTagsFilterList"}
-	i_Time                            = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "Time"}
-	i_TimesList                       = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "TimesList"}
-	i_Timestamp                       = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "Timestamp"}
-	i_VariableTagsList                = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "VariableTagsList"}
-	i_VolumeTypeValues                = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "VolumeTypeValues"}
-	iCreateLifecyclePolicyRequest     = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CreateLifecyclePolicyRequest"}
-	iCreateLifecyclePolicyResponse    = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "CreateLifecyclePolicyResponse"}
-	iDeleteLifecyclePolicyRequest     = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "DeleteLifecyclePolicyRequest"}
-	iDeleteLifecyclePolicyResponse    = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "DeleteLifecyclePolicyResponse"}
-	iGetLifecyclePoliciesRequest      = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "GetLifecyclePoliciesRequest"}
-	iGetLifecyclePoliciesResponse     = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "GetLifecyclePoliciesResponse"}
-	iGetLifecyclePolicyRequest        = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "GetLifecyclePolicyRequest"}
-	iGetLifecyclePolicyResponse       = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "GetLifecyclePolicyResponse"}
-	iListTagsForResourceRequest       = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse      = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "ListTagsForResourceResponse"}
-	iTagResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "TagResourceRequest"}
-	iTagResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "TagResourceResponse"}
-	iUntagResourceRequest             = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "UntagResourceRequest"}
-	iUntagResourceResponse            = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "UntagResourceResponse"}
-	iUpdateLifecyclePolicyRequest     = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "UpdateLifecyclePolicyRequest"}
-	iUpdateLifecyclePolicyResponse    = smithy.ShapeName{Namespace: "com.amazonaws.dlm", Name: "UpdateLifecyclePolicyResponse"}
-	pUnit                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eAMqP,
+	etbPW,
+	eTYLe,
+	eVdcV,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	eyLfA,
+	ehN3v,
+	ewjkT, ei9Oh, egVmK,
+	elTWH, e3IQv,
+	eLBcq,
+	eiS5Q, eeA7n,
+	esXb6, etOQn,
+	e9WlG,
+	eQYlq,
+	eD0wR, eQ3cX,
+	efiTh, eIK6h,
+	e4vtH,
+	eEYME,
+	emkTl, esR2P, ekVWU,
+	eWVHw, e3W6l, etySL,
+	eLbBT,
+	eGYBB,
+	eLJM3,
+	eDRsc,
+	ebkne, efpS9, e589F, eNZr8, e5bc7, evubb, eJkKQ,
+	ezfvY,
+	e8VyF, e0Pjl, eyLWM, eILMt,
+	eJdj8, eiNnf,
+	ehrgE, eCYtm, elXQl,
+	e9X6O, enfWG, eJY0m,
+	erSXs, eEPSn,
+	eiQDY, eYzNT, eeGSO,
+	ecZRC, eFMub, efx6A, ea6H7, eXLh4, eijb9, etQsm, eDGem,
+	eWkzC, es55i,
+	e2fZa, e5Sc6,
+	e5mBd, eFeBt,
+	eqWrT, ewonq, e6EzP, encJy,
+	egvvp,
+	eI9dO, exBZ0, e8vBq,
+	egzBc, eW1pH, eYBiT, erGnI,
+	eVqFf,
+	ezGjJ,
+	eNS4F, eDXsd, eaMb1,
+	ew8IN,
+	euPT3,
+	ef4O3, eNpWj, eDQ9g, eeLEy,
+	e1TZv, eISpK, ecm1o,
+	eh3fU, eFbNL,
+	es3Bf, eyNFc,
+	eEtUK,
+	eidDk,
+	eC80n, ejkJW,
+	eAASC, es2pz,
+	eikV8, eP3mn,
+	eadAQ, eZxX9, e9Z82, ecYUZ,
+	eU2vA,
+	ecnya,
+	eza4i, eRrLb,
+	e8l7X,
+	eCPcG,
+	ejfvy, eRnZK, eDFwR, epDCp, ewQVo, e7rBu,
+	eOb8f, evTX7, eogb9, ecaTi,
+	ew1MU, evx6u, eyZom,
+	enbsU,
+	eLky7, echad,
+	eZR0K, eiqIo, evxAd, e2ced, ewXm0,
+	eqqCT, eiol7, ed3mB, eqIzM, epCg9, efmpj, ebXXA, eRufF, eS4bh, ewpdk, eXbjP, erMov, ewpHn,
+	ekbLk, eLvA2, eqqIZ, ecNhn, e4MYr, eeT8K, eRPof, eX9jZ,
+	egiCZ, epirs,
+	eeC8n, eSrIW, erXKc, eczXH,
+	eIcjr, em9EZ, eqkMM, e42BX,
+	erdz6,
+	e1q3u,
+	evB2M, eDGen,
+	ekmjC, eu7zp, eMpOa, e6Ovp,
+	eE8uE,
+	e2lQi, e1iOc,
+	eRw9t,
+	eZgOy, eomBM, eMoAK, eMBaZ, eUp7k, eKu7A, eJ8QQ, e8eYF, ejkZt, eUaTf, eCWSB, e8yG7, eADvi, eYeoe, eh5zr, eNsQo, eWEjz, eEZrU,
+	eIkLb,
+	er3Dx, eU9CC,
+	eODOq, eAkqw, eqW8V,
+	eIndV, eNInU, e8gPz, eEHpS,
+	eWbCH, euNeO,
+	epYMG, eTUbA, enfdh, eSHyC,
+	evunP, eYgrR, e40ow, ezgDS, eApkp,
+	ezgJf, ewUWn, eEWnb,
+	eyA5y, etyXU,
+	eNWSU,
+	ekZL0, eGL04, eya0n, eQNhx,
+	eGyk1, eDAYo, erFYf, eNg1Z,
+	en2b0, eEcPV, elr8e, epc24, enD7Z,
+	e70CE, e1z1x, ec8Np, exESF, eJOgJ, eCVOg, e83LN, eVPVb, e2Gqk, eTLVX, ew8F2, ejIO2,
+	ecCbR, eWfbd,
+	e8sr5,
+	erx2R, ek7nn, e5jBu, ee1VW, eugev, eUBlz, eAoVS,
+	ez9m4,
+	emrML,
+	erLs2, eZi6S,
+	em4ql, eJWNi, etd1l,
+	eg9vB, eKnj6, erg5G, eELkd,
+	eHA4J, e6Fot,
+	eCfdP, eqvI8,
+	e3pT3, ezdpP,
+	eOGs4, eMy87,
+	ejOBV, e59PB, eV1sp,
+	eJZys,
+	eZ0K9,
+	ebS30,
+	eLdlk,
+	e40B7, etmIz, eevSQ,
+	exqZt,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	ebFNO, eYbee,
+	eml5N, ejaOQ,
+	eH8rv,
+	eh94q,
+	eYguC,
+	eFIyr, ejNqT,
+	ejnrJ, eztbF,
+	elmv1,
+	ekX8g, eSiKl,
+	enIVj,
+	eGhrR, eVFDQ,
+	eqR1x,
+	eBlS0, enaQZ, eZngg, e0jcI, ettNb, euDBp, ebCRp, eMxWz, e6i0z, eHeLg, eQtCi, ehVYP, e2XpL, eP2Lu, ed8kQ,
+	eZZCK, engq5,
+	eODyc, eOsAd,
+	e6mO0,
+	eJNtt, eQfp0, ekcZv, e67Hh, evHiS, ezQN3, eLmPY, ejLsq,
+	ewvfH, elcbp,
+	eVAX2, eo4Gi,
+	exhQ0, eKQmT,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eCCtm, eJmEL, eWBMi, ezrJR, eevnX, epCvj, eYO5d, eWNej, ekKPp, ekYrk, eLIYt, ezJIY, eCD5l,
+	edv1j smithy.SchemaExtensions
+
+var iAMqP = n("CreateLifecyclePolicy")
+var itbPW = n("DeleteLifecyclePolicy")
+var iTYLe = n("GetLifecyclePolicies")
+var iVdcV = n("GetLifecyclePolicy")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iyLfA = n("UpdateLifecyclePolicy")
+var ihN3v = n("dlm_20180112")
+var iwjkT = n("Action")
+var ilTWH = n("ActionList")
+var iLBcq = n("ActionName")
+var iiS5Q = n("ArchiveRetainRule")
+var isXb6 = n("ArchiveRule")
+var i9WlG = n("AvailabilityZone")
+var iQYlq = n("AvailabilityZoneId")
+var iD0wR = n("AvailabilityZoneIdList")
+var ifiTh = n("AvailabilityZoneList")
+var i4vtH = n("AwsAccountId")
+var iEYME = n("CmkArn")
+var imkTl = n("CopyInterval")
+var iWVHw = n("CopyIntervalUnitValues")
+var iLbBT = n("CopyTags")
+var iGYBB = n("CopyTagsNullable")
+var iLJM3 = n("Count")
+var iDRsc = n("CreateInterval")
+var ibkne = n("CreateRule")
+var izfvY = n("CronExpression")
+var i8VyF = n("CrossRegionCopyAction")
+var iJdj8 = n("CrossRegionCopyActionList")
+var ihrgE = n("CrossRegionCopyConfiguration")
+var i9X6O = n("CrossRegionCopyDeprecateRule")
+var irSXs = n("CrossRegionCopyDestinationList")
+var iiQDY = n("CrossRegionCopyRetainRule")
+var icZRC = n("CrossRegionCopyRule")
+var iWkzC = n("CrossRegionCopyRules")
+var i2fZa = n("CrossRegionCopyTarget")
+var i5mBd = n("CrossRegionCopyTargetList")
+var iqWrT = n("DefaultPoliciesTypeValues")
+var igvvp = n("DefaultPolicy")
+var iI9dO = n("DefaultPolicyTypeValues")
+var igzBc = n("DeprecateRule")
+var iVqFf = n("DescriptionRegex")
+var izGjJ = n("Encrypted")
+var iNS4F = n("EncryptionConfiguration")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var if4O3 = n("EventParameters")
+var i1TZv = n("EventSource")
+var ih3fU = n("EventSourceValues")
+var is3Bf = n("EventTypeValues")
+var iEtUK = n("ExcludeBootVolume")
+var iidDk = n("ExcludeBootVolumes")
+var iC80n = n("ExcludeDataVolumeTagList")
+var iAASC = n("ExcludeTagsList")
+var iikV8 = n("ExcludeVolumeTypesList")
+var iadAQ = n("Exclusions")
+var iU2vA = n("ExecuteOperationOnScriptFailure")
+var icnya = n("ExecutionHandler")
+var iza4i = n("ExecutionHandlerServiceValues")
+var i8l7X = n("ExecutionRoleArn")
+var iCPcG = n("ExtendDeletion")
+var ijfvy = n("FastRestoreRule")
+var iOb8f = n("GettablePolicyStateValues")
+var iw1MU = n("InternalServerException")
+var inbsU = n("Interval")
+var iLky7 = n("IntervalUnitValues")
+var iZR0K = n("InvalidRequestException")
+var iqqCT = n("LifecyclePolicy")
+var ikbLk = n("LifecyclePolicySummary")
+var igiCZ = n("LifecyclePolicySummaryList")
+var ieC8n = n("LimitExceededException")
+var iIcjr = n("LocationValues")
+var irdz6 = n("NoReboot")
+var i1q3u = n("Parameter")
+var ivB2M = n("ParameterList")
+var ikmjC = n("Parameters")
+var iE8uE = n("PolicyArn")
+var i2lQi = n("PolicyClassValues")
+var iRw9t = n("PolicyDescription")
+var iZgOy = n("PolicyDetails")
+var iIkLb = n("PolicyId")
+var ir3Dx = n("PolicyIdList")
+var iODOq = n("PolicyLanguageValues")
+var iIndV = n("PolicyTypeValues")
+var iWbCH = n("ResourceLocationList")
+var ipYMG = n("ResourceLocationValues")
+var ivunP = n("ResourceNotFoundException")
+var izgJf = n("ResourceTypeValues")
+var iyA5y = n("ResourceTypeValuesList")
+var iNWSU = n("RetainInterval")
+var ikZL0 = n("RetainRule")
+var iGyk1 = n("RetentionArchiveTier")
+var in2b0 = n("RetentionIntervalUnitValues")
+var i70CE = n("Schedule")
+var icCbR = n("ScheduleList")
+var i8sr5 = n("ScheduleName")
+var irx2R = n("Script")
+var iz9m4 = n("ScriptExecutionTimeout")
+var imrML = n("ScriptMaximumRetryCount")
+var irLs2 = n("ScriptsList")
+var im4ql = n("SettablePolicyStateValues")
+var ig9vB = n("ShareRule")
+var iHA4J = n("ShareRules")
+var iCfdP = n("ShareTargetAccountList")
+var i3pT3 = n("SnapshotOwnerList")
+var iOGs4 = n("StagesList")
+var ijOBV = n("StageValues")
+var iJZys = n("StandardTierRetainRuleCount")
+var iZ0K9 = n("StandardTierRetainRuleInterval")
+var ibS30 = n("StatusMessage")
+var iLdlk = n("String")
+var i40B7 = n("Tag")
+var ixqZt = n("TagFilter")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var ibFNO = n("TagsToAddFilterList")
+var iml5N = n("TagsToAddList")
+var iH8rv = n("TagValue")
+var ih94q = n("Target")
+var iYguC = n("TargetRegion")
+var iFIyr = n("TargetTagList")
+var ijnrJ = n("TargetTagsFilterList")
+var ilmv1 = n("Time")
+var ikX8g = n("TimesList")
+var inIVj = n("Timestamp")
+var iGhrR = n("VariableTagsList")
+var iqR1x = n("VolumeTypeValues")
+var iBlS0 = n("CreateLifecyclePolicyRequest")
+var iZZCK = n("CreateLifecyclePolicyResponse")
+var iODyc = n("DeleteLifecyclePolicyRequest")
+var i6mO0 = n("DeleteLifecyclePolicyResponse")
+var iJNtt = n("GetLifecyclePoliciesRequest")
+var iwvfH = n("GetLifecyclePoliciesResponse")
+var iVAX2 = n("GetLifecyclePolicyRequest")
+var ixhQ0 = n("GetLifecyclePolicyResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iCCtm = n("UpdateLifecyclePolicyRequest")
+var idv1j = n("UpdateLifecyclePolicyResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/policies",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/policies/{PolicyId}",
-	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/policies",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/policies/{PolicyId}",
+	URI:  "/policies",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/policies/{PolicyId}",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policyIds"}}, DirectMask: 0x10}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "state"}}, DirectMask: 0x10}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceTypes"}}, DirectMask: 0x10}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "targetTags"}}, DirectMask: 0x10}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagsToAdd"}}, DirectMask: 0x10}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "defaultPolicyType"}}, DirectMask: 0x10}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policyClass"}}, DirectMask: 0x10}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/policies/{PolicyId}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policyIds"}}, DirectMask: 0x10}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "state"}}, DirectMask: 0x10}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceTypes"}}, DirectMask: 0x10}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "targetTags"}}, DirectMask: 0x10}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagsToAdd"}}, DirectMask: 0x10}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "defaultPolicyType"}}, DirectMask: 0x10}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policyClass"}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAction = smithy.SchemaMembers{List: []*smithy.Schema{&sAction_Name, &sAction_CrossRegionCopy}}
-var m_ActionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActionList_member}}
-var mArchiveRetainRule = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveRetainRule_RetentionArchiveTier}}
-var mArchiveRule = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveRule_RetainRule}}
-var m_AvailabilityZoneIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AvailabilityZoneIdList_member}}
-var m_AvailabilityZoneList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AvailabilityZoneList_member}}
-var mCopyInterval = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyInterval_Interval, &sCopyInterval_IntervalUnit}}
-var mCopyIntervalUnitValues = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyIntervalUnitValues_HOURS, &sCopyIntervalUnitValues_DAYS}}
-var mCreateRule = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRule_Location, &sCreateRule_Interval, &sCreateRule_IntervalUnit, &sCreateRule_Times, &sCreateRule_CronExpression, &sCreateRule_Scripts}}
-var mCrossRegionCopyAction = smithy.SchemaMembers{List: []*smithy.Schema{&sCrossRegionCopyAction_Target, &sCrossRegionCopyAction_EncryptionConfiguration, &sCrossRegionCopyAction_RetainRule}}
-var m_CrossRegionCopyActionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CrossRegionCopyActionList_member}}
-var mCrossRegionCopyConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCrossRegionCopyConfiguration_CopyInterval, &sCrossRegionCopyConfiguration_Destinations}}
-var mCrossRegionCopyDeprecateRule = smithy.SchemaMembers{List: []*smithy.Schema{&sCrossRegionCopyDeprecateRule_Interval, &sCrossRegionCopyDeprecateRule_IntervalUnit}}
-var m_CrossRegionCopyDestinationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CrossRegionCopyDestinationList_member}}
-var mCrossRegionCopyRetainRule = smithy.SchemaMembers{List: []*smithy.Schema{&sCrossRegionCopyRetainRule_Interval, &sCrossRegionCopyRetainRule_IntervalUnit}}
-var mCrossRegionCopyRule = smithy.SchemaMembers{List: []*smithy.Schema{&sCrossRegionCopyRule_TargetRegion, &sCrossRegionCopyRule_Target, &sCrossRegionCopyRule_Encrypted, &sCrossRegionCopyRule_CmkArn, &sCrossRegionCopyRule_CopyTags, &sCrossRegionCopyRule_RetainRule, &sCrossRegionCopyRule_DeprecateRule}}
-var m_CrossRegionCopyRules = smithy.SchemaMembers{List: []*smithy.Schema{&s_CrossRegionCopyRules_member}}
-var mCrossRegionCopyTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sCrossRegionCopyTarget_TargetRegion}}
-var m_CrossRegionCopyTargetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CrossRegionCopyTargetList_member}}
-var mDefaultPoliciesTypeValues = smithy.SchemaMembers{List: []*smithy.Schema{&sDefaultPoliciesTypeValues_VOLUME, &sDefaultPoliciesTypeValues_INSTANCE, &sDefaultPoliciesTypeValues_ALL}}
-var mDefaultPolicyTypeValues = smithy.SchemaMembers{List: []*smithy.Schema{&sDefaultPolicyTypeValues_VOLUME, &sDefaultPolicyTypeValues_INSTANCE}}
-var mDeprecateRule = smithy.SchemaMembers{List: []*smithy.Schema{&sDeprecateRule_Count, &sDeprecateRule_Interval, &sDeprecateRule_IntervalUnit}}
-var mEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfiguration_Encrypted, &sEncryptionConfiguration_CmkArn}}
-var mEventParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sEventParameters_EventType, &sEventParameters_SnapshotOwner, &sEventParameters_DescriptionRegex}}
-var mEventSource = smithy.SchemaMembers{List: []*smithy.Schema{&sEventSource_Type, &sEventSource_Parameters}}
-var mEventSourceValues = smithy.SchemaMembers{List: []*smithy.Schema{&sEventSourceValues_MANAGED_CWE}}
-var mEventTypeValues = smithy.SchemaMembers{List: []*smithy.Schema{&sEventTypeValues_SHARE_SNAPSHOT}}
-var m_ExcludeDataVolumeTagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExcludeDataVolumeTagList_member}}
-var m_ExcludeTagsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExcludeTagsList_member}}
-var m_ExcludeVolumeTypesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExcludeVolumeTypesList_member}}
-var mExclusions = smithy.SchemaMembers{List: []*smithy.Schema{&sExclusions_ExcludeBootVolumes, &sExclusions_ExcludeVolumeTypes, &sExclusions_ExcludeTags}}
-var mExecutionHandlerServiceValues = smithy.SchemaMembers{List: []*smithy.Schema{&sExecutionHandlerServiceValues_AWS_SYSTEMS_MANAGER}}
-var mFastRestoreRule = smithy.SchemaMembers{List: []*smithy.Schema{&sFastRestoreRule_Count, &sFastRestoreRule_Interval, &sFastRestoreRule_IntervalUnit, &sFastRestoreRule_AvailabilityZones, &sFastRestoreRule_AvailabilityZoneIds}}
-var mGettablePolicyStateValues = smithy.SchemaMembers{List: []*smithy.Schema{&sGettablePolicyStateValues_ENABLED, &sGettablePolicyStateValues_DISABLED, &sGettablePolicyStateValues_ERROR}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message, &sInternalServerException_Code}}
-var mIntervalUnitValues = smithy.SchemaMembers{List: []*smithy.Schema{&sIntervalUnitValues_HOURS}}
-var mInvalidRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidRequestException_Message, &sInvalidRequestException_Code, &sInvalidRequestException_RequiredParameters, &sInvalidRequestException_MutuallyExclusiveParameters}}
-var mLifecyclePolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicy_PolicyId, &sLifecyclePolicy_Description, &sLifecyclePolicy_State, &sLifecyclePolicy_StatusMessage, &sLifecyclePolicy_ExecutionRoleArn, &sLifecyclePolicy_DateCreated, &sLifecyclePolicy_DateModified, &sLifecyclePolicy_PolicyDetails, &sLifecyclePolicy_Tags, &sLifecyclePolicy_PolicyArn, &sLifecyclePolicy_DefaultPolicy, &sLifecyclePolicy_PolicyClass}, Hash: &hLifecyclePolicy}
-var mLifecyclePolicySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicySummary_PolicyId, &sLifecyclePolicySummary_Description, &sLifecyclePolicySummary_State, &sLifecyclePolicySummary_Tags, &sLifecyclePolicySummary_PolicyType, &sLifecyclePolicySummary_DefaultPolicy, &sLifecyclePolicySummary_PolicyClass}}
-var m_LifecyclePolicySummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LifecyclePolicySummaryList_member}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Message, &sLimitExceededException_Code, &sLimitExceededException_ResourceType}}
-var mLocationValues = smithy.SchemaMembers{List: []*smithy.Schema{&sLocationValues_CLOUD, &sLocationValues_OUTPOST_LOCAL, &sLocationValues_LOCAL_ZONE}}
-var m_ParameterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParameterList_member}}
-var mParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sParameters_ExcludeBootVolume, &sParameters_NoReboot, &sParameters_ExcludeDataVolumeTags}}
-var mPolicyClassValues = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyClassValues_MULTI_AVAILABILITY_ZONE_POLICY}}
-var mPolicyDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyDetails_PolicyType, &sPolicyDetails_ResourceTypes, &sPolicyDetails_ResourceLocations, &sPolicyDetails_TargetTags, &sPolicyDetails_Schedules, &sPolicyDetails_Parameters, &sPolicyDetails_EventSource, &sPolicyDetails_Actions, &sPolicyDetails_PolicyLanguage, &sPolicyDetails_ResourceType, &sPolicyDetails_CreateInterval, &sPolicyDetails_RetainInterval, &sPolicyDetails_CopyTags, &sPolicyDetails_CrossRegionCopyTargets, &sPolicyDetails_CrossRegionCopyConfiguration, &sPolicyDetails_ExtendDeletion, &sPolicyDetails_Exclusions}, Hash: &hPolicyDetails}
-var m_PolicyIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyIdList_member}}
-var mPolicyLanguageValues = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyLanguageValues_SIMPLIFIED, &sPolicyLanguageValues_STANDARD}}
-var mPolicyTypeValues = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyTypeValues_EBS_SNAPSHOT_MANAGEMENT, &sPolicyTypeValues_IMAGE_MANAGEMENT, &sPolicyTypeValues_EVENT_BASED_POLICY}}
-var m_ResourceLocationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceLocationList_member}}
-var mResourceLocationValues = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceLocationValues_CLOUD, &sResourceLocationValues_OUTPOST, &sResourceLocationValues_LOCAL_ZONE}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_Code, &sResourceNotFoundException_ResourceType, &sResourceNotFoundException_ResourceIds}}
-var mResourceTypeValues = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTypeValues_VOLUME, &sResourceTypeValues_INSTANCE}}
-var m_ResourceTypeValuesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTypeValuesList_member}}
-var mRetainRule = smithy.SchemaMembers{List: []*smithy.Schema{&sRetainRule_Count, &sRetainRule_Interval, &sRetainRule_IntervalUnit}}
-var mRetentionArchiveTier = smithy.SchemaMembers{List: []*smithy.Schema{&sRetentionArchiveTier_Count, &sRetentionArchiveTier_Interval, &sRetentionArchiveTier_IntervalUnit}}
-var mRetentionIntervalUnitValues = smithy.SchemaMembers{List: []*smithy.Schema{&sRetentionIntervalUnitValues_DAYS, &sRetentionIntervalUnitValues_WEEKS, &sRetentionIntervalUnitValues_MONTHS, &sRetentionIntervalUnitValues_YEARS}}
-var mSchedule = smithy.SchemaMembers{List: []*smithy.Schema{&sSchedule_Name, &sSchedule_CopyTags, &sSchedule_TagsToAdd, &sSchedule_VariableTags, &sSchedule_CreateRule, &sSchedule_RetainRule, &sSchedule_FastRestoreRule, &sSchedule_CrossRegionCopyRules, &sSchedule_ShareRules, &sSchedule_DeprecateRule, &sSchedule_ArchiveRule}, Hash: &hSchedule}
-var m_ScheduleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScheduleList_member}}
-var mScript = smithy.SchemaMembers{List: []*smithy.Schema{&sScript_Stages, &sScript_ExecutionHandlerService, &sScript_ExecutionHandler, &sScript_ExecuteOperationOnScriptFailure, &sScript_ExecutionTimeout, &sScript_MaximumRetryCount}}
-var m_ScriptsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScriptsList_member}}
-var mSettablePolicyStateValues = smithy.SchemaMembers{List: []*smithy.Schema{&sSettablePolicyStateValues_ENABLED, &sSettablePolicyStateValues_DISABLED}}
-var mShareRule = smithy.SchemaMembers{List: []*smithy.Schema{&sShareRule_TargetAccounts, &sShareRule_UnshareInterval, &sShareRule_UnshareIntervalUnit}}
-var m_ShareRules = smithy.SchemaMembers{List: []*smithy.Schema{&s_ShareRules_member}}
-var m_ShareTargetAccountList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ShareTargetAccountList_member}}
-var m_SnapshotOwnerList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SnapshotOwnerList_member}}
-var m_StagesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StagesList_member}}
-var mStageValues = smithy.SchemaMembers{List: []*smithy.Schema{&sStageValues_PRE, &sStageValues_POST}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var m_TagsToAddFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagsToAddFilterList_member}}
-var m_TagsToAddList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagsToAddList_member}}
-var m_TargetTagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TargetTagList_member}}
-var m_TargetTagsFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TargetTagsFilterList_member}}
-var m_TimesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TimesList_member}}
-var m_VariableTagsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VariableTagsList_member}}
-var mCreateLifecyclePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLifecyclePolicyRequest_ExecutionRoleArn, &sCreateLifecyclePolicyRequest_Description, &sCreateLifecyclePolicyRequest_State, &sCreateLifecyclePolicyRequest_PolicyDetails, &sCreateLifecyclePolicyRequest_Tags, &sCreateLifecyclePolicyRequest_DefaultPolicy, &sCreateLifecyclePolicyRequest_PolicyClass, &sCreateLifecyclePolicyRequest_CreateInterval, &sCreateLifecyclePolicyRequest_RetainInterval, &sCreateLifecyclePolicyRequest_CopyTags, &sCreateLifecyclePolicyRequest_ExtendDeletion, &sCreateLifecyclePolicyRequest_CrossRegionCopyTargets, &sCreateLifecyclePolicyRequest_CrossRegionCopyConfiguration, &sCreateLifecyclePolicyRequest_Exclusions}, Hash: &hCreateLifecyclePolicyRequest}
-var mCreateLifecyclePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLifecyclePolicyResponse_PolicyId}}
-var mDeleteLifecyclePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLifecyclePolicyRequest_PolicyId}}
-var mGetLifecyclePoliciesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLifecyclePoliciesRequest_PolicyIds, &sGetLifecyclePoliciesRequest_State, &sGetLifecyclePoliciesRequest_ResourceTypes, &sGetLifecyclePoliciesRequest_TargetTags, &sGetLifecyclePoliciesRequest_TagsToAdd, &sGetLifecyclePoliciesRequest_DefaultPolicyType, &sGetLifecyclePoliciesRequest_PolicyClass}}
-var mGetLifecyclePoliciesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLifecyclePoliciesResponse_Policies}}
-var mGetLifecyclePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLifecyclePolicyRequest_PolicyId}}
-var mGetLifecyclePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLifecyclePolicyResponse_Policy}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateLifecyclePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLifecyclePolicyRequest_PolicyId, &sUpdateLifecyclePolicyRequest_ExecutionRoleArn, &sUpdateLifecyclePolicyRequest_State, &sUpdateLifecyclePolicyRequest_Description, &sUpdateLifecyclePolicyRequest_PolicyDetails, &sUpdateLifecyclePolicyRequest_CreateInterval, &sUpdateLifecyclePolicyRequest_RetainInterval, &sUpdateLifecyclePolicyRequest_CopyTags, &sUpdateLifecyclePolicyRequest_ExtendDeletion, &sUpdateLifecyclePolicyRequest_CrossRegionCopyTargets, &sUpdateLifecyclePolicyRequest_CrossRegionCopyConfiguration, &sUpdateLifecyclePolicyRequest_Exclusions}, Hash: &hUpdateLifecyclePolicyRequest}
+var mwjkT = l(&si9Oh, &sgVmK)
+var mlTWH = l(&s3IQv)
+var miS5Q = l(&seA7n)
+var msXb6 = l(&stOQn)
+var mD0wR = l(&sQ3cX)
+var mfiTh = l(&sIK6h)
+var mmkTl = l(&ssR2P, &skVWU)
+var mWVHw = l(&s3W6l, &stySL)
+var mbkne = l(&sfpS9, &s589F, &sNZr8, &s5bc7, &svubb, &sJkKQ)
+var m8VyF = l(&s0Pjl, &syLWM, &sILMt)
+var mJdj8 = l(&siNnf)
+var mhrgE = l(&sCYtm, &slXQl)
+var m9X6O = l(&snfWG, &sJY0m)
+var mrSXs = l(&sEPSn)
+var miQDY = l(&sYzNT, &seGSO)
+var mcZRC = l(&sFMub, &sfx6A, &sa6H7, &sXLh4, &sijb9, &stQsm, &sDGem)
+var mWkzC = l(&ss55i)
+var m2fZa = l(&s5Sc6)
+var m5mBd = l(&sFeBt)
+var mqWrT = l(&swonq, &s6EzP, &sncJy)
+var mI9dO = l(&sxBZ0, &s8vBq)
+var mgzBc = l(&sW1pH, &sYBiT, &srGnI)
+var mNS4F = l(&sDXsd, &saMb1)
+var mf4O3 = l(&sNpWj, &sDQ9g, &seLEy)
+var m1TZv = l(&sISpK, &scm1o)
+var mh3fU = l(&sFbNL)
+var ms3Bf = l(&syNFc)
+var mC80n = l(&sjkJW)
+var mAASC = l(&ss2pz)
+var mikV8 = l(&sP3mn)
+var madAQ = l(&sZxX9, &s9Z82, &scYUZ)
+var mza4i = l(&sRrLb)
+var mjfvy = l(&sRnZK, &sDFwR, &spDCp, &swQVo, &s7rBu)
+var mOb8f = l(&svTX7, &sogb9, &scaTi)
+var mw1MU = l(&svx6u, &syZom)
+var mLky7 = l(&schad)
+var mZR0K = l(&siqIo, &svxAd, &s2ced, &swXm0)
+var mqqCT = lh(&hqqCT, &siol7, &sd3mB, &sqIzM, &spCg9, &sfmpj, &sbXXA, &sRufF, &sS4bh, &swpdk, &sXbjP, &srMov, &swpHn)
+var mkbLk = l(&sLvA2, &sqqIZ, &scNhn, &s4MYr, &seT8K, &sRPof, &sX9jZ)
+var mgiCZ = l(&spirs)
+var meC8n = l(&sSrIW, &srXKc, &sczXH)
+var mIcjr = l(&sm9EZ, &sqkMM, &s42BX)
+var mvB2M = l(&sDGen)
+var mkmjC = l(&su7zp, &sMpOa, &s6Ovp)
+var m2lQi = l(&s1iOc)
+var mZgOy = lh(&hZgOy, &somBM, &sMoAK, &sMBaZ, &sUp7k, &sKu7A, &sJ8QQ, &s8eYF, &sjkZt, &sUaTf, &sCWSB, &s8yG7, &sADvi, &sYeoe, &sh5zr, &sNsQo, &sWEjz, &sEZrU)
+var mr3Dx = l(&sU9CC)
+var mODOq = l(&sAkqw, &sqW8V)
+var mIndV = l(&sNInU, &s8gPz, &sEHpS)
+var mWbCH = l(&suNeO)
+var mpYMG = l(&sTUbA, &snfdh, &sSHyC)
+var mvunP = l(&sYgrR, &s40ow, &szgDS, &sApkp)
+var mzgJf = l(&swUWn, &sEWnb)
+var myA5y = l(&styXU)
+var mkZL0 = l(&sGL04, &sya0n, &sQNhx)
+var mGyk1 = l(&sDAYo, &srFYf, &sNg1Z)
+var mn2b0 = l(&sEcPV, &slr8e, &spc24, &snD7Z)
+var m70CE = lh(&h70CE, &s1z1x, &sc8Np, &sxESF, &sJOgJ, &sCVOg, &s83LN, &sVPVb, &s2Gqk, &sTLVX, &sw8F2, &sjIO2)
+var mcCbR = l(&sWfbd)
+var mrx2R = l(&sk7nn, &s5jBu, &se1VW, &sugev, &sUBlz, &sAoVS)
+var mrLs2 = l(&sZi6S)
+var mm4ql = l(&sJWNi, &std1l)
+var mg9vB = l(&sKnj6, &srg5G, &sELkd)
+var mHA4J = l(&s6Fot)
+var mCfdP = l(&sqvI8)
+var m3pT3 = l(&szdpP)
+var mOGs4 = l(&sMy87)
+var mjOBV = l(&s59PB, &sV1sp)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mbFNO = l(&sYbee)
+var mml5N = l(&sjaOQ)
+var mFIyr = l(&sjNqT)
+var mjnrJ = l(&sztbF)
+var mkX8g = l(&sSiKl)
+var mGhrR = l(&sVFDQ)
+var mBlS0 = lh(&hBlS0, &snaQZ, &sZngg, &s0jcI, &sttNb, &suDBp, &sbCRp, &sMxWz, &s6i0z, &sHeLg, &sQtCi, &shVYP, &s2XpL, &sP2Lu, &sd8kQ)
+var mZZCK = l(&sngq5)
+var mODyc = l(&sOsAd)
+var mJNtt = l(&sQfp0, &skcZv, &s67Hh, &svHiS, &szQN3, &sLmPY, &sjLsq)
+var mwvfH = l(&slcbp)
+var mVAX2 = l(&so4Gi)
+var mxhQ0 = l(&sKQmT)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mCCtm = lh(&hCCtm, &sJmEL, &sWBMi, &szrJR, &sevnX, &spCvj, &sYO5d, &sWNej, &skKPp, &skYrk, &sLIYt, &szJIY, &sCD5l)
 
-var hLifecyclePolicy = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hqqCT = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 6, 0, 4, 0, 11, 2, 1, 0, 0, 0, 0, 0, 9, 7, 0, 0, 10, 0, 3, 0, 5, 0, 0,
 	12, 0, 0, 0, 0, 0, 0, 8,
 }}
-var hPolicyDetails = smithy.MemberHash{Seed: 16, Slots: []uint16{
+var hZgOy = smithy.MemberHash{Seed: 16, Slots: []uint16{
 	0, 0, 0, 0, 14, 0, 0, 0, 4, 0, 0, 13, 3, 10, 0, 6, 0, 0, 0, 0, 8, 0, 0, 17,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 2, 9, 0, 0, 5, 0, 0, 0, 12,
 	0, 16, 1, 11, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hSchedule = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h70CE = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 10, 4, 0, 0, 0, 0, 0, 0, 0, 5, 2, 0, 1, 0, 7, 6, 0, 11, 0, 0, 0, 3,
 	0, 0, 9, 0, 0, 8, 0, 0,
 }}
-var hCreateLifecyclePolicyRequest = smithy.MemberHash{Seed: 19, Slots: []uint16{
+var hBlS0 = smithy.MemberHash{Seed: 19, Slots: []uint16{
 	0, 0, 1, 0, 3, 13, 9, 5, 0, 0, 14, 0, 12, 10, 11, 2, 0, 0, 0, 4, 0, 8, 0, 0,
 	0, 7, 6, 0, 0, 0, 0, 0,
 }}
-var hUpdateLifecyclePolicyRequest = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hCCtm = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	1, 0, 2, 0, 12, 0, 0, 0, 0, 0, 0, 4, 0, 8, 6, 0, 0, 0, 3, 0, 0, 11, 0, 0,
 	5, 7, 0, 9, 0, 0, 10, 0,
 }}
 
-var sCreateLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLifecyclePolicy, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateLifecyclePolicy})
-var sDeleteLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLifecyclePolicy, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLifecyclePolicy})
-var sGetLifecyclePolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLifecyclePolicies, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetLifecyclePolicies})
-var sGetLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLifecyclePolicy, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetLifecyclePolicy})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLifecyclePolicy, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLifecyclePolicy})
-var s_dlm_20180112 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_dlm_20180112, Type: smithy.ShapeTypeService, Ext: &e_dlm_20180112})
-var sAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeStructure, Ext: &eAction})
-var sAction_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ActionName, Type: smithy.ShapeTypeString, Ext: &eAction_Name})
-var sAction_CrossRegionCopy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossRegionCopy", ID: &i_CrossRegionCopyActionList, Members: &m_CrossRegionCopyActionList, Type: smithy.ShapeTypeList, Ext: &eAction_CrossRegionCopy})
-var s_ActionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionList, Members: &m_ActionList, Type: smithy.ShapeTypeList, Ext: &e_ActionList})
-var s_ActionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeStructure, Ext: &e_ActionList_member})
-var s_ActionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionName, Type: smithy.ShapeTypeString, Ext: &e_ActionName})
-var sArchiveRetainRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveRetainRule, Members: &mArchiveRetainRule, Type: smithy.ShapeTypeStructure, Ext: &eArchiveRetainRule})
-var sArchiveRetainRule_RetentionArchiveTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionArchiveTier", ID: &iRetentionArchiveTier, Members: &mRetentionArchiveTier, Type: smithy.ShapeTypeStructure, Ext: &eArchiveRetainRule_RetentionArchiveTier})
-var sArchiveRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveRule, Members: &mArchiveRule, Type: smithy.ShapeTypeStructure, Ext: &eArchiveRule})
-var sArchiveRule_RetainRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetainRule", ID: &iArchiveRetainRule, Members: &mArchiveRetainRule, Type: smithy.ShapeTypeStructure, Ext: &eArchiveRule_RetainRule})
-var s_AvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityZone})
-var s_AvailabilityZoneId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityZoneId, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityZoneId})
-var s_AvailabilityZoneIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityZoneIdList, Members: &m_AvailabilityZoneIdList, Type: smithy.ShapeTypeList, Ext: &e_AvailabilityZoneIdList})
-var s_AvailabilityZoneIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AvailabilityZoneId, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityZoneIdList_member})
-var s_AvailabilityZoneList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityZoneList, Members: &m_AvailabilityZoneList, Type: smithy.ShapeTypeList, Ext: &e_AvailabilityZoneList})
-var s_AvailabilityZoneList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityZoneList_member})
-var s_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_AwsAccountId})
-var s_CmkArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CmkArn, Type: smithy.ShapeTypeString, Ext: &e_CmkArn})
-var sCopyInterval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyInterval, Members: &mCopyInterval, Type: smithy.ShapeTypeStructure, Ext: &eCopyInterval})
-var sCopyInterval_Interval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Interval", ID: &i_Interval, Type: smithy.ShapeTypeInteger, Ext: &eCopyInterval_Interval})
-var sCopyInterval_IntervalUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalUnit", ID: &iCopyIntervalUnitValues, Members: &mCopyIntervalUnitValues, Type: smithy.ShapeTypeEnum, Ext: &eCopyInterval_IntervalUnit})
-var sCopyIntervalUnitValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyIntervalUnitValues, Members: &mCopyIntervalUnitValues, Type: smithy.ShapeTypeEnum, Ext: &eCopyIntervalUnitValues})
-var sCopyIntervalUnitValues_HOURS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOURS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCopyIntervalUnitValues_HOURS})
-var sCopyIntervalUnitValues_DAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCopyIntervalUnitValues_DAYS})
-var s_CopyTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CopyTags, Type: smithy.ShapeTypeBoolean, Ext: &e_CopyTags})
-var s_CopyTagsNullable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CopyTagsNullable, Type: smithy.ShapeTypeBoolean, Ext: &e_CopyTagsNullable})
-var s_Count = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &e_Count})
-var s_CreateInterval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreateInterval, Type: smithy.ShapeTypeInteger, Ext: &e_CreateInterval})
-var sCreateRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRule, Members: &mCreateRule, Type: smithy.ShapeTypeStructure, Ext: &eCreateRule})
-var sCreateRule_Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Location", ID: &iLocationValues, Members: &mLocationValues, Type: smithy.ShapeTypeEnum, Ext: &eCreateRule_Location})
-var sCreateRule_Interval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Interval", ID: &i_Interval, Type: smithy.ShapeTypeInteger, Ext: &eCreateRule_Interval})
-var sCreateRule_IntervalUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalUnit", ID: &iIntervalUnitValues, Members: &mIntervalUnitValues, Type: smithy.ShapeTypeEnum, Ext: &eCreateRule_IntervalUnit})
-var sCreateRule_Times = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Times", ID: &i_TimesList, Members: &m_TimesList, Type: smithy.ShapeTypeList, Ext: &eCreateRule_Times})
-var sCreateRule_CronExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CronExpression", ID: &i_CronExpression, Type: smithy.ShapeTypeString, Ext: &eCreateRule_CronExpression})
-var sCreateRule_Scripts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scripts", ID: &i_ScriptsList, Members: &m_ScriptsList, Type: smithy.ShapeTypeList, Ext: &eCreateRule_Scripts})
-var s_CronExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CronExpression, Type: smithy.ShapeTypeString, Ext: &e_CronExpression})
-var sCrossRegionCopyAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCrossRegionCopyAction, Members: &mCrossRegionCopyAction, Type: smithy.ShapeTypeStructure, Ext: &eCrossRegionCopyAction})
-var sCrossRegionCopyAction_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &i_Target, Type: smithy.ShapeTypeString, Ext: &eCrossRegionCopyAction_Target})
-var sCrossRegionCopyAction_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCrossRegionCopyAction_EncryptionConfiguration})
-var sCrossRegionCopyAction_RetainRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetainRule", ID: &iCrossRegionCopyRetainRule, Members: &mCrossRegionCopyRetainRule, Type: smithy.ShapeTypeStructure, Ext: &eCrossRegionCopyAction_RetainRule})
-var s_CrossRegionCopyActionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CrossRegionCopyActionList, Members: &m_CrossRegionCopyActionList, Type: smithy.ShapeTypeList, Ext: &e_CrossRegionCopyActionList})
-var s_CrossRegionCopyActionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCrossRegionCopyAction, Members: &mCrossRegionCopyAction, Type: smithy.ShapeTypeStructure, Ext: &e_CrossRegionCopyActionList_member})
-var sCrossRegionCopyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCrossRegionCopyConfiguration, Members: &mCrossRegionCopyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCrossRegionCopyConfiguration})
-var sCrossRegionCopyConfiguration_CopyInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopyInterval", ID: &iCopyInterval, Members: &mCopyInterval, Type: smithy.ShapeTypeStructure, Ext: &eCrossRegionCopyConfiguration_CopyInterval})
-var sCrossRegionCopyConfiguration_Destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destinations", ID: &i_CrossRegionCopyDestinationList, Members: &m_CrossRegionCopyDestinationList, Type: smithy.ShapeTypeList, Ext: &eCrossRegionCopyConfiguration_Destinations})
-var sCrossRegionCopyDeprecateRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCrossRegionCopyDeprecateRule, Members: &mCrossRegionCopyDeprecateRule, Type: smithy.ShapeTypeStructure, Ext: &eCrossRegionCopyDeprecateRule})
-var sCrossRegionCopyDeprecateRule_Interval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Interval", ID: &i_Interval, Type: smithy.ShapeTypeInteger, Ext: &eCrossRegionCopyDeprecateRule_Interval})
-var sCrossRegionCopyDeprecateRule_IntervalUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalUnit", ID: &iRetentionIntervalUnitValues, Members: &mRetentionIntervalUnitValues, Type: smithy.ShapeTypeEnum, Ext: &eCrossRegionCopyDeprecateRule_IntervalUnit})
-var s_CrossRegionCopyDestinationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CrossRegionCopyDestinationList, Members: &m_CrossRegionCopyDestinationList, Type: smithy.ShapeTypeList, Ext: &e_CrossRegionCopyDestinationList})
-var s_CrossRegionCopyDestinationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCrossRegionCopyTarget, Members: &mCrossRegionCopyTarget, Type: smithy.ShapeTypeStructure, Ext: &e_CrossRegionCopyDestinationList_member})
-var sCrossRegionCopyRetainRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCrossRegionCopyRetainRule, Members: &mCrossRegionCopyRetainRule, Type: smithy.ShapeTypeStructure, Ext: &eCrossRegionCopyRetainRule})
-var sCrossRegionCopyRetainRule_Interval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Interval", ID: &i_Interval, Type: smithy.ShapeTypeInteger, Ext: &eCrossRegionCopyRetainRule_Interval})
-var sCrossRegionCopyRetainRule_IntervalUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalUnit", ID: &iRetentionIntervalUnitValues, Members: &mRetentionIntervalUnitValues, Type: smithy.ShapeTypeEnum, Ext: &eCrossRegionCopyRetainRule_IntervalUnit})
-var sCrossRegionCopyRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCrossRegionCopyRule, Members: &mCrossRegionCopyRule, Type: smithy.ShapeTypeStructure, Ext: &eCrossRegionCopyRule})
-var sCrossRegionCopyRule_TargetRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetRegion", ID: &i_TargetRegion, Type: smithy.ShapeTypeString, Ext: &eCrossRegionCopyRule_TargetRegion})
-var sCrossRegionCopyRule_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &i_Target, Type: smithy.ShapeTypeString, Ext: &eCrossRegionCopyRule_Target})
-var sCrossRegionCopyRule_Encrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encrypted", ID: &i_Encrypted, Type: smithy.ShapeTypeBoolean, Ext: &eCrossRegionCopyRule_Encrypted})
-var sCrossRegionCopyRule_CmkArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkArn", ID: &i_CmkArn, Type: smithy.ShapeTypeString, Ext: &eCrossRegionCopyRule_CmkArn})
-var sCrossRegionCopyRule_CopyTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopyTags", ID: &i_CopyTagsNullable, Type: smithy.ShapeTypeBoolean, Ext: &eCrossRegionCopyRule_CopyTags})
-var sCrossRegionCopyRule_RetainRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetainRule", ID: &iCrossRegionCopyRetainRule, Members: &mCrossRegionCopyRetainRule, Type: smithy.ShapeTypeStructure, Ext: &eCrossRegionCopyRule_RetainRule})
-var sCrossRegionCopyRule_DeprecateRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeprecateRule", ID: &iCrossRegionCopyDeprecateRule, Members: &mCrossRegionCopyDeprecateRule, Type: smithy.ShapeTypeStructure, Ext: &eCrossRegionCopyRule_DeprecateRule})
-var s_CrossRegionCopyRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CrossRegionCopyRules, Members: &m_CrossRegionCopyRules, Type: smithy.ShapeTypeList, Ext: &e_CrossRegionCopyRules})
-var s_CrossRegionCopyRules_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCrossRegionCopyRule, Members: &mCrossRegionCopyRule, Type: smithy.ShapeTypeStructure, Ext: &e_CrossRegionCopyRules_member})
-var sCrossRegionCopyTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCrossRegionCopyTarget, Members: &mCrossRegionCopyTarget, Type: smithy.ShapeTypeStructure, Ext: &eCrossRegionCopyTarget})
-var sCrossRegionCopyTarget_TargetRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetRegion", ID: &i_TargetRegion, Type: smithy.ShapeTypeString, Ext: &eCrossRegionCopyTarget_TargetRegion})
-var s_CrossRegionCopyTargetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CrossRegionCopyTargetList, Members: &m_CrossRegionCopyTargetList, Type: smithy.ShapeTypeList, Ext: &e_CrossRegionCopyTargetList})
-var s_CrossRegionCopyTargetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCrossRegionCopyTarget, Members: &mCrossRegionCopyTarget, Type: smithy.ShapeTypeStructure, Ext: &e_CrossRegionCopyTargetList_member})
-var sDefaultPoliciesTypeValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefaultPoliciesTypeValues, Members: &mDefaultPoliciesTypeValues, Type: smithy.ShapeTypeEnum, Ext: &eDefaultPoliciesTypeValues})
-var sDefaultPoliciesTypeValues_VOLUME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VOLUME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDefaultPoliciesTypeValues_VOLUME})
-var sDefaultPoliciesTypeValues_INSTANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSTANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDefaultPoliciesTypeValues_INSTANCE})
-var sDefaultPoliciesTypeValues_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDefaultPoliciesTypeValues_ALL})
-var s_DefaultPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DefaultPolicy, Type: smithy.ShapeTypeBoolean, Ext: &e_DefaultPolicy})
-var sDefaultPolicyTypeValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefaultPolicyTypeValues, Members: &mDefaultPolicyTypeValues, Type: smithy.ShapeTypeEnum, Ext: &eDefaultPolicyTypeValues})
-var sDefaultPolicyTypeValues_VOLUME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VOLUME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDefaultPolicyTypeValues_VOLUME})
-var sDefaultPolicyTypeValues_INSTANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSTANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDefaultPolicyTypeValues_INSTANCE})
-var sDeprecateRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateRule, Members: &mDeprecateRule, Type: smithy.ShapeTypeStructure, Ext: &eDeprecateRule})
-var sDeprecateRule_Count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Count", ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &eDeprecateRule_Count})
-var sDeprecateRule_Interval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Interval", ID: &i_Interval, Type: smithy.ShapeTypeInteger, Ext: &eDeprecateRule_Interval})
-var sDeprecateRule_IntervalUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalUnit", ID: &iRetentionIntervalUnitValues, Members: &mRetentionIntervalUnitValues, Type: smithy.ShapeTypeEnum, Ext: &eDeprecateRule_IntervalUnit})
-var s_DescriptionRegex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescriptionRegex, Type: smithy.ShapeTypeString, Ext: &e_DescriptionRegex})
-var s_Encrypted = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Encrypted, Type: smithy.ShapeTypeBoolean, Ext: &e_Encrypted})
-var sEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfiguration})
-var sEncryptionConfiguration_Encrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encrypted", ID: &i_Encrypted, Type: smithy.ShapeTypeBoolean, Ext: &eEncryptionConfiguration_Encrypted})
-var sEncryptionConfiguration_CmkArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkArn", ID: &i_CmkArn, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfiguration_CmkArn})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ErrorCode})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sEventParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventParameters, Members: &mEventParameters, Type: smithy.ShapeTypeStructure, Ext: &eEventParameters})
-var sEventParameters_EventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventType", ID: &iEventTypeValues, Members: &mEventTypeValues, Type: smithy.ShapeTypeEnum, Ext: &eEventParameters_EventType})
-var sEventParameters_SnapshotOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotOwner", ID: &i_SnapshotOwnerList, Members: &m_SnapshotOwnerList, Type: smithy.ShapeTypeList, Ext: &eEventParameters_SnapshotOwner})
-var sEventParameters_DescriptionRegex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DescriptionRegex", ID: &i_DescriptionRegex, Type: smithy.ShapeTypeString, Ext: &eEventParameters_DescriptionRegex})
-var sEventSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventSource, Members: &mEventSource, Type: smithy.ShapeTypeStructure, Ext: &eEventSource})
-var sEventSource_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iEventSourceValues, Members: &mEventSourceValues, Type: smithy.ShapeTypeEnum, Ext: &eEventSource_Type})
-var sEventSource_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &iEventParameters, Members: &mEventParameters, Type: smithy.ShapeTypeStructure, Ext: &eEventSource_Parameters})
-var sEventSourceValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventSourceValues, Members: &mEventSourceValues, Type: smithy.ShapeTypeEnum, Ext: &eEventSourceValues})
-var sEventSourceValues_MANAGED_CWE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED_CWE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventSourceValues_MANAGED_CWE})
-var sEventTypeValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventTypeValues, Members: &mEventTypeValues, Type: smithy.ShapeTypeEnum, Ext: &eEventTypeValues})
-var sEventTypeValues_SHARE_SNAPSHOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHARE_SNAPSHOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventTypeValues_SHARE_SNAPSHOT})
-var s_ExcludeBootVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExcludeBootVolume, Type: smithy.ShapeTypeBoolean, Ext: &e_ExcludeBootVolume})
-var s_ExcludeBootVolumes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExcludeBootVolumes, Type: smithy.ShapeTypeBoolean, Ext: &e_ExcludeBootVolumes})
-var s_ExcludeDataVolumeTagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExcludeDataVolumeTagList, Members: &m_ExcludeDataVolumeTagList, Type: smithy.ShapeTypeList, Ext: &e_ExcludeDataVolumeTagList})
-var s_ExcludeDataVolumeTagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_ExcludeDataVolumeTagList_member})
-var s_ExcludeTagsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExcludeTagsList, Members: &m_ExcludeTagsList, Type: smithy.ShapeTypeList, Ext: &e_ExcludeTagsList})
-var s_ExcludeTagsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_ExcludeTagsList_member})
-var s_ExcludeVolumeTypesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExcludeVolumeTypesList, Members: &m_ExcludeVolumeTypesList, Type: smithy.ShapeTypeList, Ext: &e_ExcludeVolumeTypesList})
-var s_ExcludeVolumeTypesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_VolumeTypeValues, Type: smithy.ShapeTypeString, Ext: &e_ExcludeVolumeTypesList_member})
-var sExclusions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExclusions, Members: &mExclusions, Type: smithy.ShapeTypeStructure, Ext: &eExclusions})
-var sExclusions_ExcludeBootVolumes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeBootVolumes", ID: &i_ExcludeBootVolumes, Type: smithy.ShapeTypeBoolean, Ext: &eExclusions_ExcludeBootVolumes})
-var sExclusions_ExcludeVolumeTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeVolumeTypes", ID: &i_ExcludeVolumeTypesList, Members: &m_ExcludeVolumeTypesList, Type: smithy.ShapeTypeList, Ext: &eExclusions_ExcludeVolumeTypes})
-var sExclusions_ExcludeTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeTags", ID: &i_ExcludeTagsList, Members: &m_ExcludeTagsList, Type: smithy.ShapeTypeList, Ext: &eExclusions_ExcludeTags})
-var s_ExecuteOperationOnScriptFailure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExecuteOperationOnScriptFailure, Type: smithy.ShapeTypeBoolean, Ext: &e_ExecuteOperationOnScriptFailure})
-var s_ExecutionHandler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExecutionHandler, Type: smithy.ShapeTypeString, Ext: &e_ExecutionHandler})
-var sExecutionHandlerServiceValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecutionHandlerServiceValues, Members: &mExecutionHandlerServiceValues, Type: smithy.ShapeTypeEnum, Ext: &eExecutionHandlerServiceValues})
-var sExecutionHandlerServiceValues_AWS_SYSTEMS_MANAGER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_SYSTEMS_MANAGER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutionHandlerServiceValues_AWS_SYSTEMS_MANAGER})
-var s_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExecutionRoleArn, Type: smithy.ShapeTypeString, Ext: &e_ExecutionRoleArn})
-var s_ExtendDeletion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtendDeletion, Type: smithy.ShapeTypeBoolean, Ext: &e_ExtendDeletion})
-var sFastRestoreRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFastRestoreRule, Members: &mFastRestoreRule, Type: smithy.ShapeTypeStructure, Ext: &eFastRestoreRule})
-var sFastRestoreRule_Count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Count", ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &eFastRestoreRule_Count})
-var sFastRestoreRule_Interval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Interval", ID: &i_Interval, Type: smithy.ShapeTypeInteger, Ext: &eFastRestoreRule_Interval})
-var sFastRestoreRule_IntervalUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalUnit", ID: &iRetentionIntervalUnitValues, Members: &mRetentionIntervalUnitValues, Type: smithy.ShapeTypeEnum, Ext: &eFastRestoreRule_IntervalUnit})
-var sFastRestoreRule_AvailabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZones", ID: &i_AvailabilityZoneList, Members: &m_AvailabilityZoneList, Type: smithy.ShapeTypeList, Ext: &eFastRestoreRule_AvailabilityZones})
-var sFastRestoreRule_AvailabilityZoneIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZoneIds", ID: &i_AvailabilityZoneIdList, Members: &m_AvailabilityZoneIdList, Type: smithy.ShapeTypeList, Ext: &eFastRestoreRule_AvailabilityZoneIds})
-var sGettablePolicyStateValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGettablePolicyStateValues, Members: &mGettablePolicyStateValues, Type: smithy.ShapeTypeEnum, Ext: &eGettablePolicyStateValues})
-var sGettablePolicyStateValues_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGettablePolicyStateValues_ENABLED})
-var sGettablePolicyStateValues_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGettablePolicyStateValues_DISABLED})
-var sGettablePolicyStateValues_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGettablePolicyStateValues_ERROR})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sInternalServerException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Code})
-var s_Interval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Interval, Type: smithy.ShapeTypeInteger, Ext: &e_Interval})
-var sIntervalUnitValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIntervalUnitValues, Members: &mIntervalUnitValues, Type: smithy.ShapeTypeEnum, Ext: &eIntervalUnitValues})
-var sIntervalUnitValues_HOURS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOURS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIntervalUnitValues_HOURS})
-var sInvalidRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidRequestException, Members: &mInvalidRequestException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eInvalidRequestException})
-var sInvalidRequestException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_Message})
-var sInvalidRequestException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_Code})
-var sInvalidRequestException_RequiredParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequiredParameters", ID: &i_ParameterList, Members: &m_ParameterList, Type: smithy.ShapeTypeList, Ext: &eInvalidRequestException_RequiredParameters})
-var sInvalidRequestException_MutuallyExclusiveParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MutuallyExclusiveParameters", ID: &i_ParameterList, Members: &m_ParameterList, Type: smithy.ShapeTypeList, Ext: &eInvalidRequestException_MutuallyExclusiveParameters})
-var sLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicy, Members: &mLifecyclePolicy, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicy})
-var sLifecyclePolicy_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicy_PolicyId})
-var sLifecyclePolicy_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicy_Description})
-var sLifecyclePolicy_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iGettablePolicyStateValues, Members: &mGettablePolicyStateValues, Type: smithy.ShapeTypeEnum, Ext: &eLifecyclePolicy_State})
-var sLifecyclePolicy_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicy_StatusMessage})
-var sLifecyclePolicy_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_ExecutionRoleArn, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicy_ExecutionRoleArn})
-var sLifecyclePolicy_DateCreated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateCreated", ID: &i_Timestamp, Traits: &t10, Type: smithy.ShapeTypeTimestamp, Ext: &eLifecyclePolicy_DateCreated})
-var sLifecyclePolicy_DateModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateModified", ID: &i_Timestamp, Traits: &t10, Type: smithy.ShapeTypeTimestamp, Ext: &eLifecyclePolicy_DateModified})
-var sLifecyclePolicy_PolicyDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyDetails", ID: &iPolicyDetails, Members: &mPolicyDetails, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicy_PolicyDetails})
-var sLifecyclePolicy_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eLifecyclePolicy_Tags})
-var sLifecyclePolicy_PolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyArn", ID: &i_PolicyArn, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicy_PolicyArn})
-var sLifecyclePolicy_DefaultPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultPolicy", ID: &i_DefaultPolicy, Type: smithy.ShapeTypeBoolean, Ext: &eLifecyclePolicy_DefaultPolicy})
-var sLifecyclePolicy_PolicyClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyClass", ID: &iPolicyClassValues, Members: &mPolicyClassValues, Type: smithy.ShapeTypeEnum, Ext: &eLifecyclePolicy_PolicyClass})
-var sLifecyclePolicySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicySummary, Members: &mLifecyclePolicySummary, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicySummary})
-var sLifecyclePolicySummary_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicySummary_PolicyId})
-var sLifecyclePolicySummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicySummary_Description})
-var sLifecyclePolicySummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iGettablePolicyStateValues, Members: &mGettablePolicyStateValues, Type: smithy.ShapeTypeEnum, Ext: &eLifecyclePolicySummary_State})
-var sLifecyclePolicySummary_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eLifecyclePolicySummary_Tags})
-var sLifecyclePolicySummary_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iPolicyTypeValues, Members: &mPolicyTypeValues, Type: smithy.ShapeTypeEnum, Ext: &eLifecyclePolicySummary_PolicyType})
-var sLifecyclePolicySummary_DefaultPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultPolicy", ID: &i_DefaultPolicy, Type: smithy.ShapeTypeBoolean, Ext: &eLifecyclePolicySummary_DefaultPolicy})
-var sLifecyclePolicySummary_PolicyClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyClass", ID: &iPolicyClassValues, Members: &mPolicyClassValues, Type: smithy.ShapeTypeEnum, Ext: &eLifecyclePolicySummary_PolicyClass})
-var s_LifecyclePolicySummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecyclePolicySummaryList, Members: &m_LifecyclePolicySummaryList, Type: smithy.ShapeTypeList, Ext: &e_LifecyclePolicySummaryList})
-var s_LifecyclePolicySummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLifecyclePolicySummary, Members: &mLifecyclePolicySummary, Type: smithy.ShapeTypeStructure, Ext: &e_LifecyclePolicySummaryList_member})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
-var sLimitExceededException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Code})
-var sLimitExceededException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_ResourceType})
-var sLocationValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLocationValues, Members: &mLocationValues, Type: smithy.ShapeTypeEnum, Ext: &eLocationValues})
-var sLocationValues_CLOUD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOUD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocationValues_CLOUD})
-var sLocationValues_OUTPOST_LOCAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OUTPOST_LOCAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocationValues_OUTPOST_LOCAL})
-var sLocationValues_LOCAL_ZONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCAL_ZONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocationValues_LOCAL_ZONE})
-var s_NoReboot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NoReboot, Type: smithy.ShapeTypeBoolean, Ext: &e_NoReboot})
-var s_Parameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Parameter, Type: smithy.ShapeTypeString, Ext: &e_Parameter})
-var s_ParameterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterList, Members: &m_ParameterList, Type: smithy.ShapeTypeList, Ext: &e_ParameterList})
-var s_ParameterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Parameter, Type: smithy.ShapeTypeString, Ext: &e_ParameterList_member})
-var sParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameters, Members: &mParameters, Type: smithy.ShapeTypeStructure, Ext: &eParameters})
-var sParameters_ExcludeBootVolume = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeBootVolume", ID: &i_ExcludeBootVolume, Type: smithy.ShapeTypeBoolean, Ext: &eParameters_ExcludeBootVolume})
-var sParameters_NoReboot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NoReboot", ID: &i_NoReboot, Type: smithy.ShapeTypeBoolean, Ext: &eParameters_NoReboot})
-var sParameters_ExcludeDataVolumeTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeDataVolumeTags", ID: &i_ExcludeDataVolumeTagList, Members: &m_ExcludeDataVolumeTagList, Type: smithy.ShapeTypeList, Ext: &eParameters_ExcludeDataVolumeTags})
-var s_PolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyArn, Type: smithy.ShapeTypeString, Ext: &e_PolicyArn})
-var sPolicyClassValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyClassValues, Members: &mPolicyClassValues, Type: smithy.ShapeTypeEnum, Ext: &ePolicyClassValues})
-var sPolicyClassValues_MULTI_AVAILABILITY_ZONE_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTI_AVAILABILITY_ZONE_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyClassValues_MULTI_AVAILABILITY_ZONE_POLICY})
-var s_PolicyDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &e_PolicyDescription})
-var sPolicyDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyDetails, Members: &mPolicyDetails, Type: smithy.ShapeTypeStructure, Ext: &ePolicyDetails})
-var sPolicyDetails_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iPolicyTypeValues, Members: &mPolicyTypeValues, Type: smithy.ShapeTypeEnum, Ext: &ePolicyDetails_PolicyType})
-var sPolicyDetails_ResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypes", ID: &i_ResourceTypeValuesList, Members: &m_ResourceTypeValuesList, Type: smithy.ShapeTypeList, Ext: &ePolicyDetails_ResourceTypes})
-var sPolicyDetails_ResourceLocations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceLocations", ID: &i_ResourceLocationList, Members: &m_ResourceLocationList, Type: smithy.ShapeTypeList, Ext: &ePolicyDetails_ResourceLocations})
-var sPolicyDetails_TargetTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetTags", ID: &i_TargetTagList, Members: &m_TargetTagList, Type: smithy.ShapeTypeList, Ext: &ePolicyDetails_TargetTags})
-var sPolicyDetails_Schedules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schedules", ID: &i_ScheduleList, Members: &m_ScheduleList, Type: smithy.ShapeTypeList, Ext: &ePolicyDetails_Schedules})
-var sPolicyDetails_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &iParameters, Members: &mParameters, Type: smithy.ShapeTypeStructure, Ext: &ePolicyDetails_Parameters})
-var sPolicyDetails_EventSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventSource", ID: &iEventSource, Members: &mEventSource, Type: smithy.ShapeTypeStructure, Ext: &ePolicyDetails_EventSource})
-var sPolicyDetails_Actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Actions", ID: &i_ActionList, Members: &m_ActionList, Type: smithy.ShapeTypeList, Ext: &ePolicyDetails_Actions})
-var sPolicyDetails_PolicyLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyLanguage", ID: &iPolicyLanguageValues, Members: &mPolicyLanguageValues, Type: smithy.ShapeTypeEnum, Ext: &ePolicyDetails_PolicyLanguage})
-var sPolicyDetails_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iResourceTypeValues, Members: &mResourceTypeValues, Type: smithy.ShapeTypeEnum, Ext: &ePolicyDetails_ResourceType})
-var sPolicyDetails_CreateInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateInterval", ID: &i_CreateInterval, Type: smithy.ShapeTypeInteger, Ext: &ePolicyDetails_CreateInterval})
-var sPolicyDetails_RetainInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetainInterval", ID: &i_RetainInterval, Type: smithy.ShapeTypeInteger, Ext: &ePolicyDetails_RetainInterval})
-var sPolicyDetails_CopyTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopyTags", ID: &i_CopyTagsNullable, Type: smithy.ShapeTypeBoolean, Ext: &ePolicyDetails_CopyTags})
-var sPolicyDetails_CrossRegionCopyTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossRegionCopyTargets", ID: &i_CrossRegionCopyTargetList, Members: &m_CrossRegionCopyTargetList, Type: smithy.ShapeTypeList, Ext: &ePolicyDetails_CrossRegionCopyTargets})
-var sPolicyDetails_CrossRegionCopyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossRegionCopyConfiguration", ID: &iCrossRegionCopyConfiguration, Members: &mCrossRegionCopyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePolicyDetails_CrossRegionCopyConfiguration})
-var sPolicyDetails_ExtendDeletion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtendDeletion", ID: &i_ExtendDeletion, Type: smithy.ShapeTypeBoolean, Ext: &ePolicyDetails_ExtendDeletion})
-var sPolicyDetails_Exclusions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Exclusions", ID: &iExclusions, Members: &mExclusions, Type: smithy.ShapeTypeStructure, Ext: &ePolicyDetails_Exclusions})
-var s_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &e_PolicyId})
-var s_PolicyIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyIdList, Members: &m_PolicyIdList, Type: smithy.ShapeTypeList, Ext: &e_PolicyIdList})
-var s_PolicyIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &e_PolicyIdList_member})
-var sPolicyLanguageValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyLanguageValues, Members: &mPolicyLanguageValues, Type: smithy.ShapeTypeEnum, Ext: &ePolicyLanguageValues})
-var sPolicyLanguageValues_SIMPLIFIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIMPLIFIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyLanguageValues_SIMPLIFIED})
-var sPolicyLanguageValues_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyLanguageValues_STANDARD})
-var sPolicyTypeValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyTypeValues, Members: &mPolicyTypeValues, Type: smithy.ShapeTypeEnum, Ext: &ePolicyTypeValues})
-var sPolicyTypeValues_EBS_SNAPSHOT_MANAGEMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EBS_SNAPSHOT_MANAGEMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyTypeValues_EBS_SNAPSHOT_MANAGEMENT})
-var sPolicyTypeValues_IMAGE_MANAGEMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMAGE_MANAGEMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyTypeValues_IMAGE_MANAGEMENT})
-var sPolicyTypeValues_EVENT_BASED_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT_BASED_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyTypeValues_EVENT_BASED_POLICY})
-var s_ResourceLocationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceLocationList, Members: &m_ResourceLocationList, Type: smithy.ShapeTypeList, Ext: &e_ResourceLocationList})
-var s_ResourceLocationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceLocationValues, Members: &mResourceLocationValues, Type: smithy.ShapeTypeEnum, Ext: &e_ResourceLocationList_member})
-var sResourceLocationValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceLocationValues, Members: &mResourceLocationValues, Type: smithy.ShapeTypeEnum, Ext: &eResourceLocationValues})
-var sResourceLocationValues_CLOUD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOUD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceLocationValues_CLOUD})
-var sResourceLocationValues_OUTPOST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OUTPOST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceLocationValues_OUTPOST})
-var sResourceLocationValues_LOCAL_ZONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCAL_ZONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceLocationValues_LOCAL_ZONE})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Code})
-var sResourceNotFoundException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceType})
-var sResourceNotFoundException_ResourceIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceIds", ID: &i_PolicyIdList, Members: &m_PolicyIdList, Type: smithy.ShapeTypeList, Ext: &eResourceNotFoundException_ResourceIds})
-var sResourceTypeValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTypeValues, Members: &mResourceTypeValues, Type: smithy.ShapeTypeEnum, Ext: &eResourceTypeValues})
-var sResourceTypeValues_VOLUME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VOLUME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeValues_VOLUME})
-var sResourceTypeValues_INSTANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSTANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTypeValues_INSTANCE})
-var s_ResourceTypeValuesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTypeValuesList, Members: &m_ResourceTypeValuesList, Type: smithy.ShapeTypeList, Ext: &e_ResourceTypeValuesList})
-var s_ResourceTypeValuesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceTypeValues, Members: &mResourceTypeValues, Type: smithy.ShapeTypeEnum, Ext: &e_ResourceTypeValuesList_member})
-var s_RetainInterval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetainInterval, Type: smithy.ShapeTypeInteger, Ext: &e_RetainInterval})
-var sRetainRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetainRule, Members: &mRetainRule, Type: smithy.ShapeTypeStructure, Ext: &eRetainRule})
-var sRetainRule_Count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Count", ID: &i_StandardTierRetainRuleCount, Type: smithy.ShapeTypeInteger, Ext: &eRetainRule_Count})
-var sRetainRule_Interval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Interval", ID: &i_StandardTierRetainRuleInterval, Type: smithy.ShapeTypeInteger, Ext: &eRetainRule_Interval})
-var sRetainRule_IntervalUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalUnit", ID: &iRetentionIntervalUnitValues, Members: &mRetentionIntervalUnitValues, Type: smithy.ShapeTypeEnum, Ext: &eRetainRule_IntervalUnit})
-var sRetentionArchiveTier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetentionArchiveTier, Members: &mRetentionArchiveTier, Type: smithy.ShapeTypeStructure, Ext: &eRetentionArchiveTier})
-var sRetentionArchiveTier_Count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Count", ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &eRetentionArchiveTier_Count})
-var sRetentionArchiveTier_Interval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Interval", ID: &i_Interval, Type: smithy.ShapeTypeInteger, Ext: &eRetentionArchiveTier_Interval})
-var sRetentionArchiveTier_IntervalUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntervalUnit", ID: &iRetentionIntervalUnitValues, Members: &mRetentionIntervalUnitValues, Type: smithy.ShapeTypeEnum, Ext: &eRetentionArchiveTier_IntervalUnit})
-var sRetentionIntervalUnitValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetentionIntervalUnitValues, Members: &mRetentionIntervalUnitValues, Type: smithy.ShapeTypeEnum, Ext: &eRetentionIntervalUnitValues})
-var sRetentionIntervalUnitValues_DAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionIntervalUnitValues_DAYS})
-var sRetentionIntervalUnitValues_WEEKS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEEKS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionIntervalUnitValues_WEEKS})
-var sRetentionIntervalUnitValues_MONTHS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionIntervalUnitValues_MONTHS})
-var sRetentionIntervalUnitValues_YEARS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "YEARS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionIntervalUnitValues_YEARS})
-var sSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchedule, Members: &mSchedule, Type: smithy.ShapeTypeStructure, Ext: &eSchedule})
-var sSchedule_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ScheduleName, Type: smithy.ShapeTypeString, Ext: &eSchedule_Name})
-var sSchedule_CopyTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopyTags", ID: &i_CopyTags, Type: smithy.ShapeTypeBoolean, Ext: &eSchedule_CopyTags})
-var sSchedule_TagsToAdd = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagsToAdd", ID: &i_TagsToAddList, Members: &m_TagsToAddList, Type: smithy.ShapeTypeList, Ext: &eSchedule_TagsToAdd})
-var sSchedule_VariableTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VariableTags", ID: &i_VariableTagsList, Members: &m_VariableTagsList, Type: smithy.ShapeTypeList, Ext: &eSchedule_VariableTags})
-var sSchedule_CreateRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateRule", ID: &iCreateRule, Members: &mCreateRule, Type: smithy.ShapeTypeStructure, Ext: &eSchedule_CreateRule})
-var sSchedule_RetainRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetainRule", ID: &iRetainRule, Members: &mRetainRule, Type: smithy.ShapeTypeStructure, Ext: &eSchedule_RetainRule})
-var sSchedule_FastRestoreRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FastRestoreRule", ID: &iFastRestoreRule, Members: &mFastRestoreRule, Type: smithy.ShapeTypeStructure, Ext: &eSchedule_FastRestoreRule})
-var sSchedule_CrossRegionCopyRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossRegionCopyRules", ID: &i_CrossRegionCopyRules, Members: &m_CrossRegionCopyRules, Type: smithy.ShapeTypeList, Ext: &eSchedule_CrossRegionCopyRules})
-var sSchedule_ShareRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShareRules", ID: &i_ShareRules, Members: &m_ShareRules, Type: smithy.ShapeTypeList, Ext: &eSchedule_ShareRules})
-var sSchedule_DeprecateRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeprecateRule", ID: &iDeprecateRule, Members: &mDeprecateRule, Type: smithy.ShapeTypeStructure, Ext: &eSchedule_DeprecateRule})
-var sSchedule_ArchiveRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveRule", ID: &iArchiveRule, Members: &mArchiveRule, Type: smithy.ShapeTypeStructure, Ext: &eSchedule_ArchiveRule})
-var s_ScheduleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleList, Members: &m_ScheduleList, Type: smithy.ShapeTypeList, Ext: &e_ScheduleList})
-var s_ScheduleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSchedule, Members: &mSchedule, Type: smithy.ShapeTypeStructure, Ext: &e_ScheduleList_member})
-var s_ScheduleName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleName, Type: smithy.ShapeTypeString, Ext: &e_ScheduleName})
-var sScript = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScript, Members: &mScript, Type: smithy.ShapeTypeStructure, Ext: &eScript})
-var sScript_Stages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stages", ID: &i_StagesList, Members: &m_StagesList, Type: smithy.ShapeTypeList, Ext: &eScript_Stages})
-var sScript_ExecutionHandlerService = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionHandlerService", ID: &iExecutionHandlerServiceValues, Members: &mExecutionHandlerServiceValues, Type: smithy.ShapeTypeEnum, Ext: &eScript_ExecutionHandlerService})
-var sScript_ExecutionHandler = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionHandler", ID: &i_ExecutionHandler, Type: smithy.ShapeTypeString, Ext: &eScript_ExecutionHandler})
-var sScript_ExecuteOperationOnScriptFailure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecuteOperationOnScriptFailure", ID: &i_ExecuteOperationOnScriptFailure, Type: smithy.ShapeTypeBoolean, Ext: &eScript_ExecuteOperationOnScriptFailure})
-var sScript_ExecutionTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionTimeout", ID: &i_ScriptExecutionTimeout, Type: smithy.ShapeTypeInteger, Ext: &eScript_ExecutionTimeout})
-var sScript_MaximumRetryCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaximumRetryCount", ID: &i_ScriptMaximumRetryCount, Type: smithy.ShapeTypeInteger, Ext: &eScript_MaximumRetryCount})
-var s_ScriptExecutionTimeout = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScriptExecutionTimeout, Type: smithy.ShapeTypeInteger, Ext: &e_ScriptExecutionTimeout})
-var s_ScriptMaximumRetryCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScriptMaximumRetryCount, Type: smithy.ShapeTypeInteger, Ext: &e_ScriptMaximumRetryCount})
-var s_ScriptsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScriptsList, Members: &m_ScriptsList, Type: smithy.ShapeTypeList, Ext: &e_ScriptsList})
-var s_ScriptsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScript, Members: &mScript, Type: smithy.ShapeTypeStructure, Ext: &e_ScriptsList_member})
-var sSettablePolicyStateValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSettablePolicyStateValues, Members: &mSettablePolicyStateValues, Type: smithy.ShapeTypeEnum, Ext: &eSettablePolicyStateValues})
-var sSettablePolicyStateValues_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSettablePolicyStateValues_ENABLED})
-var sSettablePolicyStateValues_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSettablePolicyStateValues_DISABLED})
-var sShareRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShareRule, Members: &mShareRule, Type: smithy.ShapeTypeStructure, Ext: &eShareRule})
-var sShareRule_TargetAccounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetAccounts", ID: &i_ShareTargetAccountList, Members: &m_ShareTargetAccountList, Type: smithy.ShapeTypeList, Ext: &eShareRule_TargetAccounts})
-var sShareRule_UnshareInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnshareInterval", ID: &i_Interval, Type: smithy.ShapeTypeInteger, Ext: &eShareRule_UnshareInterval})
-var sShareRule_UnshareIntervalUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnshareIntervalUnit", ID: &iRetentionIntervalUnitValues, Members: &mRetentionIntervalUnitValues, Type: smithy.ShapeTypeEnum, Ext: &eShareRule_UnshareIntervalUnit})
-var s_ShareRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ShareRules, Members: &m_ShareRules, Type: smithy.ShapeTypeList, Ext: &e_ShareRules})
-var s_ShareRules_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iShareRule, Members: &mShareRule, Type: smithy.ShapeTypeStructure, Ext: &e_ShareRules_member})
-var s_ShareTargetAccountList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ShareTargetAccountList, Members: &m_ShareTargetAccountList, Type: smithy.ShapeTypeList, Ext: &e_ShareTargetAccountList})
-var s_ShareTargetAccountList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_ShareTargetAccountList_member})
-var s_SnapshotOwnerList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnapshotOwnerList, Members: &m_SnapshotOwnerList, Type: smithy.ShapeTypeList, Ext: &e_SnapshotOwnerList})
-var s_SnapshotOwnerList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_SnapshotOwnerList_member})
-var s_StagesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StagesList, Members: &m_StagesList, Type: smithy.ShapeTypeList, Ext: &e_StagesList})
-var s_StagesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStageValues, Members: &mStageValues, Type: smithy.ShapeTypeEnum, Ext: &e_StagesList_member})
-var sStageValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStageValues, Members: &mStageValues, Type: smithy.ShapeTypeEnum, Ext: &eStageValues})
-var sStageValues_PRE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStageValues_PRE})
-var sStageValues_POST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStageValues_POST})
-var s_StandardTierRetainRuleCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StandardTierRetainRuleCount, Type: smithy.ShapeTypeInteger, Ext: &e_StandardTierRetainRuleCount})
-var s_StandardTierRetainRuleInterval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StandardTierRetainRuleInterval, Type: smithy.ShapeTypeInteger, Ext: &e_StandardTierRetainRuleInterval})
-var s_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &e_StatusMessage})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagFilter, Type: smithy.ShapeTypeString, Ext: &e_TagFilter})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagsToAddFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagsToAddFilterList, Members: &m_TagsToAddFilterList, Type: smithy.ShapeTypeList, Ext: &e_TagsToAddFilterList})
-var s_TagsToAddFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagFilter, Type: smithy.ShapeTypeString, Ext: &e_TagsToAddFilterList_member})
-var s_TagsToAddList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagsToAddList, Members: &m_TagsToAddList, Type: smithy.ShapeTypeList, Ext: &e_TagsToAddList})
-var s_TagsToAddList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagsToAddList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_Target = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Target, Type: smithy.ShapeTypeString, Ext: &e_Target})
-var s_TargetRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetRegion, Type: smithy.ShapeTypeString, Ext: &e_TargetRegion})
-var s_TargetTagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetTagList, Members: &m_TargetTagList, Type: smithy.ShapeTypeList, Ext: &e_TargetTagList})
-var s_TargetTagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TargetTagList_member})
-var s_TargetTagsFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetTagsFilterList, Members: &m_TargetTagsFilterList, Type: smithy.ShapeTypeList, Ext: &e_TargetTagsFilterList})
-var s_TargetTagsFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagFilter, Type: smithy.ShapeTypeString, Ext: &e_TargetTagsFilterList_member})
-var s_Time = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Time, Type: smithy.ShapeTypeString, Ext: &e_Time})
-var s_TimesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimesList, Members: &m_TimesList, Type: smithy.ShapeTypeList, Ext: &e_TimesList})
-var s_TimesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Time, Type: smithy.ShapeTypeString, Ext: &e_TimesList_member})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Traits: &t13, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_VariableTagsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VariableTagsList, Members: &m_VariableTagsList, Type: smithy.ShapeTypeList, Ext: &e_VariableTagsList})
-var s_VariableTagsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_VariableTagsList_member})
-var s_VolumeTypeValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeTypeValues, Type: smithy.ShapeTypeString, Ext: &e_VolumeTypeValues})
-var sCreateLifecyclePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLifecyclePolicyRequest, Members: &mCreateLifecyclePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLifecyclePolicyRequest})
-var sCreateLifecyclePolicyRequest_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_ExecutionRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateLifecyclePolicyRequest_ExecutionRoleArn})
-var sCreateLifecyclePolicyRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eCreateLifecyclePolicyRequest_Description})
-var sCreateLifecyclePolicyRequest_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iSettablePolicyStateValues, Members: &mSettablePolicyStateValues, Type: smithy.ShapeTypeEnum, Ext: &eCreateLifecyclePolicyRequest_State})
-var sCreateLifecyclePolicyRequest_PolicyDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyDetails", ID: &iPolicyDetails, Members: &mPolicyDetails, Type: smithy.ShapeTypeStructure, Ext: &eCreateLifecyclePolicyRequest_PolicyDetails})
-var sCreateLifecyclePolicyRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateLifecyclePolicyRequest_Tags})
-var sCreateLifecyclePolicyRequest_DefaultPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultPolicy", ID: &iDefaultPolicyTypeValues, Members: &mDefaultPolicyTypeValues, Type: smithy.ShapeTypeEnum, Ext: &eCreateLifecyclePolicyRequest_DefaultPolicy})
-var sCreateLifecyclePolicyRequest_PolicyClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyClass", ID: &iPolicyClassValues, Members: &mPolicyClassValues, Type: smithy.ShapeTypeEnum, Ext: &eCreateLifecyclePolicyRequest_PolicyClass})
-var sCreateLifecyclePolicyRequest_CreateInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateInterval", ID: &i_CreateInterval, Type: smithy.ShapeTypeInteger, Ext: &eCreateLifecyclePolicyRequest_CreateInterval})
-var sCreateLifecyclePolicyRequest_RetainInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetainInterval", ID: &i_RetainInterval, Type: smithy.ShapeTypeInteger, Ext: &eCreateLifecyclePolicyRequest_RetainInterval})
-var sCreateLifecyclePolicyRequest_CopyTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopyTags", ID: &i_CopyTagsNullable, Type: smithy.ShapeTypeBoolean, Ext: &eCreateLifecyclePolicyRequest_CopyTags})
-var sCreateLifecyclePolicyRequest_ExtendDeletion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtendDeletion", ID: &i_ExtendDeletion, Type: smithy.ShapeTypeBoolean, Ext: &eCreateLifecyclePolicyRequest_ExtendDeletion})
-var sCreateLifecyclePolicyRequest_CrossRegionCopyTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossRegionCopyTargets", ID: &i_CrossRegionCopyTargetList, Members: &m_CrossRegionCopyTargetList, Type: smithy.ShapeTypeList, Ext: &eCreateLifecyclePolicyRequest_CrossRegionCopyTargets})
-var sCreateLifecyclePolicyRequest_CrossRegionCopyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossRegionCopyConfiguration", ID: &iCrossRegionCopyConfiguration, Members: &mCrossRegionCopyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateLifecyclePolicyRequest_CrossRegionCopyConfiguration})
-var sCreateLifecyclePolicyRequest_Exclusions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Exclusions", ID: &iExclusions, Members: &mExclusions, Type: smithy.ShapeTypeStructure, Ext: &eCreateLifecyclePolicyRequest_Exclusions})
-var sCreateLifecyclePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLifecyclePolicyResponse, Members: &mCreateLifecyclePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLifecyclePolicyResponse})
-var sCreateLifecyclePolicyResponse_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &eCreateLifecyclePolicyResponse_PolicyId})
-var sDeleteLifecyclePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLifecyclePolicyRequest, Members: &mDeleteLifecyclePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLifecyclePolicyRequest})
-var sDeleteLifecyclePolicyRequest_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyId", ID: &i_PolicyId, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eDeleteLifecyclePolicyRequest_PolicyId})
-var sDeleteLifecyclePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLifecyclePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLifecyclePolicyResponse})
-var sGetLifecyclePoliciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLifecyclePoliciesRequest, Members: &mGetLifecyclePoliciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetLifecyclePoliciesRequest})
-var sGetLifecyclePoliciesRequest_PolicyIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyIds", ID: &i_PolicyIdList, Members: &m_PolicyIdList, Traits: &t15, Type: smithy.ShapeTypeList, Ext: &eGetLifecyclePoliciesRequest_PolicyIds})
-var sGetLifecyclePoliciesRequest_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iGettablePolicyStateValues, Members: &mGettablePolicyStateValues, Traits: &t16, Type: smithy.ShapeTypeEnum, Ext: &eGetLifecyclePoliciesRequest_State})
-var sGetLifecyclePoliciesRequest_ResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypes", ID: &i_ResourceTypeValuesList, Members: &m_ResourceTypeValuesList, Traits: &t17, Type: smithy.ShapeTypeList, Ext: &eGetLifecyclePoliciesRequest_ResourceTypes})
-var sGetLifecyclePoliciesRequest_TargetTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetTags", ID: &i_TargetTagsFilterList, Members: &m_TargetTagsFilterList, Traits: &t18, Type: smithy.ShapeTypeList, Ext: &eGetLifecyclePoliciesRequest_TargetTags})
-var sGetLifecyclePoliciesRequest_TagsToAdd = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagsToAdd", ID: &i_TagsToAddFilterList, Members: &m_TagsToAddFilterList, Traits: &t19, Type: smithy.ShapeTypeList, Ext: &eGetLifecyclePoliciesRequest_TagsToAdd})
-var sGetLifecyclePoliciesRequest_DefaultPolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultPolicyType", ID: &iDefaultPoliciesTypeValues, Members: &mDefaultPoliciesTypeValues, Traits: &t20, Type: smithy.ShapeTypeEnum, Ext: &eGetLifecyclePoliciesRequest_DefaultPolicyType})
-var sGetLifecyclePoliciesRequest_PolicyClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyClass", ID: &iPolicyClassValues, Members: &mPolicyClassValues, Traits: &t21, Type: smithy.ShapeTypeEnum, Ext: &eGetLifecyclePoliciesRequest_PolicyClass})
-var sGetLifecyclePoliciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLifecyclePoliciesResponse, Members: &mGetLifecyclePoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetLifecyclePoliciesResponse})
-var sGetLifecyclePoliciesResponse_Policies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policies", ID: &i_LifecyclePolicySummaryList, Members: &m_LifecyclePolicySummaryList, Type: smithy.ShapeTypeList, Ext: &eGetLifecyclePoliciesResponse_Policies})
-var sGetLifecyclePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLifecyclePolicyRequest, Members: &mGetLifecyclePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetLifecyclePolicyRequest})
-var sGetLifecyclePolicyRequest_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyId", ID: &i_PolicyId, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eGetLifecyclePolicyRequest_PolicyId})
-var sGetLifecyclePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLifecyclePolicyResponse, Members: &mGetLifecyclePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetLifecyclePolicyResponse})
-var sGetLifecyclePolicyResponse_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &iLifecyclePolicy, Members: &mLifecyclePolicy, Type: smithy.ShapeTypeStructure, Ext: &eGetLifecyclePolicyResponse_Policy})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_PolicyArn, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_PolicyArn, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_PolicyArn, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t22, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateLifecyclePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLifecyclePolicyRequest, Members: &mUpdateLifecyclePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLifecyclePolicyRequest})
-var sUpdateLifecyclePolicyRequest_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyId", ID: &i_PolicyId, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eUpdateLifecyclePolicyRequest_PolicyId})
-var sUpdateLifecyclePolicyRequest_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_ExecutionRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLifecyclePolicyRequest_ExecutionRoleArn})
-var sUpdateLifecyclePolicyRequest_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iSettablePolicyStateValues, Members: &mSettablePolicyStateValues, Type: smithy.ShapeTypeEnum, Ext: &eUpdateLifecyclePolicyRequest_State})
-var sUpdateLifecyclePolicyRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateLifecyclePolicyRequest_Description})
-var sUpdateLifecyclePolicyRequest_PolicyDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyDetails", ID: &iPolicyDetails, Members: &mPolicyDetails, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLifecyclePolicyRequest_PolicyDetails})
-var sUpdateLifecyclePolicyRequest_CreateInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateInterval", ID: &i_CreateInterval, Type: smithy.ShapeTypeInteger, Ext: &eUpdateLifecyclePolicyRequest_CreateInterval})
-var sUpdateLifecyclePolicyRequest_RetainInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetainInterval", ID: &i_RetainInterval, Type: smithy.ShapeTypeInteger, Ext: &eUpdateLifecyclePolicyRequest_RetainInterval})
-var sUpdateLifecyclePolicyRequest_CopyTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CopyTags", ID: &i_CopyTagsNullable, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateLifecyclePolicyRequest_CopyTags})
-var sUpdateLifecyclePolicyRequest_ExtendDeletion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtendDeletion", ID: &i_ExtendDeletion, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateLifecyclePolicyRequest_ExtendDeletion})
-var sUpdateLifecyclePolicyRequest_CrossRegionCopyTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossRegionCopyTargets", ID: &i_CrossRegionCopyTargetList, Members: &m_CrossRegionCopyTargetList, Type: smithy.ShapeTypeList, Ext: &eUpdateLifecyclePolicyRequest_CrossRegionCopyTargets})
-var sUpdateLifecyclePolicyRequest_CrossRegionCopyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossRegionCopyConfiguration", ID: &iCrossRegionCopyConfiguration, Members: &mCrossRegionCopyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLifecyclePolicyRequest_CrossRegionCopyConfiguration})
-var sUpdateLifecyclePolicyRequest_Exclusions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Exclusions", ID: &iExclusions, Members: &mExclusions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLifecyclePolicyRequest_Exclusions})
-var sUpdateLifecyclePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLifecyclePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLifecyclePolicyResponse})
-
-var CreateLifecyclePolicy = &sCreateLifecyclePolicy
-
-var DeleteLifecyclePolicy = &sDeleteLifecyclePolicy
-
-var GetLifecyclePolicies = &sGetLifecyclePolicies
-
-var GetLifecyclePolicy = &sGetLifecyclePolicy
-
-var ListTagsForResource = &sListTagsForResource
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateLifecyclePolicy = &sUpdateLifecyclePolicy
-
-var _dlm_20180112 = &s_dlm_20180112
-
-var Action = &sAction
-var Action_Name = &sAction_Name
-var Action_CrossRegionCopy = &sAction_CrossRegionCopy
-
-var _ActionList = &s_ActionList
-var _ActionList_member = &s_ActionList_member
-
-var _ActionName = &s_ActionName
-
-var ArchiveRetainRule = &sArchiveRetainRule
-var ArchiveRetainRule_RetentionArchiveTier = &sArchiveRetainRule_RetentionArchiveTier
-
-var ArchiveRule = &sArchiveRule
-var ArchiveRule_RetainRule = &sArchiveRule_RetainRule
-
-var _AvailabilityZone = &s_AvailabilityZone
-
-var _AvailabilityZoneId = &s_AvailabilityZoneId
-
-var _AvailabilityZoneIdList = &s_AvailabilityZoneIdList
-var _AvailabilityZoneIdList_member = &s_AvailabilityZoneIdList_member
-
-var _AvailabilityZoneList = &s_AvailabilityZoneList
-var _AvailabilityZoneList_member = &s_AvailabilityZoneList_member
-
-var _AwsAccountId = &s_AwsAccountId
-
-var _CmkArn = &s_CmkArn
-
-var CopyInterval = &sCopyInterval
-var CopyInterval_Interval = &sCopyInterval_Interval
-var CopyInterval_IntervalUnit = &sCopyInterval_IntervalUnit
-
-var CopyIntervalUnitValues = &sCopyIntervalUnitValues
-var CopyIntervalUnitValues_HOURS = &sCopyIntervalUnitValues_HOURS
-var CopyIntervalUnitValues_DAYS = &sCopyIntervalUnitValues_DAYS
-
-var _CopyTags = &s_CopyTags
-
-var _CopyTagsNullable = &s_CopyTagsNullable
-
-var _Count = &s_Count
-
-var _CreateInterval = &s_CreateInterval
-
-var CreateRule = &sCreateRule
-var CreateRule_Location = &sCreateRule_Location
-var CreateRule_Interval = &sCreateRule_Interval
-var CreateRule_IntervalUnit = &sCreateRule_IntervalUnit
-var CreateRule_Times = &sCreateRule_Times
-var CreateRule_CronExpression = &sCreateRule_CronExpression
-var CreateRule_Scripts = &sCreateRule_Scripts
-
-var _CronExpression = &s_CronExpression
-
-var CrossRegionCopyAction = &sCrossRegionCopyAction
-var CrossRegionCopyAction_Target = &sCrossRegionCopyAction_Target
-var CrossRegionCopyAction_EncryptionConfiguration = &sCrossRegionCopyAction_EncryptionConfiguration
-var CrossRegionCopyAction_RetainRule = &sCrossRegionCopyAction_RetainRule
-
-var _CrossRegionCopyActionList = &s_CrossRegionCopyActionList
-var _CrossRegionCopyActionList_member = &s_CrossRegionCopyActionList_member
-
-var CrossRegionCopyConfiguration = &sCrossRegionCopyConfiguration
-var CrossRegionCopyConfiguration_CopyInterval = &sCrossRegionCopyConfiguration_CopyInterval
-var CrossRegionCopyConfiguration_Destinations = &sCrossRegionCopyConfiguration_Destinations
-
-var CrossRegionCopyDeprecateRule = &sCrossRegionCopyDeprecateRule
-var CrossRegionCopyDeprecateRule_Interval = &sCrossRegionCopyDeprecateRule_Interval
-var CrossRegionCopyDeprecateRule_IntervalUnit = &sCrossRegionCopyDeprecateRule_IntervalUnit
-
-var _CrossRegionCopyDestinationList = &s_CrossRegionCopyDestinationList
-var _CrossRegionCopyDestinationList_member = &s_CrossRegionCopyDestinationList_member
-
-var CrossRegionCopyRetainRule = &sCrossRegionCopyRetainRule
-var CrossRegionCopyRetainRule_Interval = &sCrossRegionCopyRetainRule_Interval
-var CrossRegionCopyRetainRule_IntervalUnit = &sCrossRegionCopyRetainRule_IntervalUnit
-
-var CrossRegionCopyRule = &sCrossRegionCopyRule
-var CrossRegionCopyRule_TargetRegion = &sCrossRegionCopyRule_TargetRegion
-var CrossRegionCopyRule_Target = &sCrossRegionCopyRule_Target
-var CrossRegionCopyRule_Encrypted = &sCrossRegionCopyRule_Encrypted
-var CrossRegionCopyRule_CmkArn = &sCrossRegionCopyRule_CmkArn
-var CrossRegionCopyRule_CopyTags = &sCrossRegionCopyRule_CopyTags
-var CrossRegionCopyRule_RetainRule = &sCrossRegionCopyRule_RetainRule
-var CrossRegionCopyRule_DeprecateRule = &sCrossRegionCopyRule_DeprecateRule
-
-var _CrossRegionCopyRules = &s_CrossRegionCopyRules
-var _CrossRegionCopyRules_member = &s_CrossRegionCopyRules_member
-
-var CrossRegionCopyTarget = &sCrossRegionCopyTarget
-var CrossRegionCopyTarget_TargetRegion = &sCrossRegionCopyTarget_TargetRegion
-
-var _CrossRegionCopyTargetList = &s_CrossRegionCopyTargetList
-var _CrossRegionCopyTargetList_member = &s_CrossRegionCopyTargetList_member
-
-var DefaultPoliciesTypeValues = &sDefaultPoliciesTypeValues
-var DefaultPoliciesTypeValues_VOLUME = &sDefaultPoliciesTypeValues_VOLUME
-var DefaultPoliciesTypeValues_INSTANCE = &sDefaultPoliciesTypeValues_INSTANCE
-var DefaultPoliciesTypeValues_ALL = &sDefaultPoliciesTypeValues_ALL
-
-var _DefaultPolicy = &s_DefaultPolicy
-
-var DefaultPolicyTypeValues = &sDefaultPolicyTypeValues
-var DefaultPolicyTypeValues_VOLUME = &sDefaultPolicyTypeValues_VOLUME
-var DefaultPolicyTypeValues_INSTANCE = &sDefaultPolicyTypeValues_INSTANCE
-
-var DeprecateRule = &sDeprecateRule
-var DeprecateRule_Count = &sDeprecateRule_Count
-var DeprecateRule_Interval = &sDeprecateRule_Interval
-var DeprecateRule_IntervalUnit = &sDeprecateRule_IntervalUnit
-
-var _DescriptionRegex = &s_DescriptionRegex
-
-var _Encrypted = &s_Encrypted
-
-var EncryptionConfiguration = &sEncryptionConfiguration
-var EncryptionConfiguration_Encrypted = &sEncryptionConfiguration_Encrypted
-var EncryptionConfiguration_CmkArn = &sEncryptionConfiguration_CmkArn
-
-var _ErrorCode = &s_ErrorCode
-
-var _ErrorMessage = &s_ErrorMessage
-
-var EventParameters = &sEventParameters
-var EventParameters_EventType = &sEventParameters_EventType
-var EventParameters_SnapshotOwner = &sEventParameters_SnapshotOwner
-var EventParameters_DescriptionRegex = &sEventParameters_DescriptionRegex
-
-var EventSource = &sEventSource
-var EventSource_Type = &sEventSource_Type
-var EventSource_Parameters = &sEventSource_Parameters
-
-var EventSourceValues = &sEventSourceValues
-var EventSourceValues_MANAGED_CWE = &sEventSourceValues_MANAGED_CWE
-
-var EventTypeValues = &sEventTypeValues
-var EventTypeValues_SHARE_SNAPSHOT = &sEventTypeValues_SHARE_SNAPSHOT
-
-var _ExcludeBootVolume = &s_ExcludeBootVolume
-
-var _ExcludeBootVolumes = &s_ExcludeBootVolumes
-
-var _ExcludeDataVolumeTagList = &s_ExcludeDataVolumeTagList
-var _ExcludeDataVolumeTagList_member = &s_ExcludeDataVolumeTagList_member
-
-var _ExcludeTagsList = &s_ExcludeTagsList
-var _ExcludeTagsList_member = &s_ExcludeTagsList_member
-
-var _ExcludeVolumeTypesList = &s_ExcludeVolumeTypesList
-var _ExcludeVolumeTypesList_member = &s_ExcludeVolumeTypesList_member
-
-var Exclusions = &sExclusions
-var Exclusions_ExcludeBootVolumes = &sExclusions_ExcludeBootVolumes
-var Exclusions_ExcludeVolumeTypes = &sExclusions_ExcludeVolumeTypes
-var Exclusions_ExcludeTags = &sExclusions_ExcludeTags
-
-var _ExecuteOperationOnScriptFailure = &s_ExecuteOperationOnScriptFailure
-
-var _ExecutionHandler = &s_ExecutionHandler
-
-var ExecutionHandlerServiceValues = &sExecutionHandlerServiceValues
-var ExecutionHandlerServiceValues_AWS_SYSTEMS_MANAGER = &sExecutionHandlerServiceValues_AWS_SYSTEMS_MANAGER
-
-var _ExecutionRoleArn = &s_ExecutionRoleArn
-
-var _ExtendDeletion = &s_ExtendDeletion
-
-var FastRestoreRule = &sFastRestoreRule
-var FastRestoreRule_Count = &sFastRestoreRule_Count
-var FastRestoreRule_Interval = &sFastRestoreRule_Interval
-var FastRestoreRule_IntervalUnit = &sFastRestoreRule_IntervalUnit
-var FastRestoreRule_AvailabilityZones = &sFastRestoreRule_AvailabilityZones
-var FastRestoreRule_AvailabilityZoneIds = &sFastRestoreRule_AvailabilityZoneIds
-
-var GettablePolicyStateValues = &sGettablePolicyStateValues
-var GettablePolicyStateValues_ENABLED = &sGettablePolicyStateValues_ENABLED
-var GettablePolicyStateValues_DISABLED = &sGettablePolicyStateValues_DISABLED
-var GettablePolicyStateValues_ERROR = &sGettablePolicyStateValues_ERROR
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-var InternalServerException_Code = &sInternalServerException_Code
-
-var _Interval = &s_Interval
-
-var IntervalUnitValues = &sIntervalUnitValues
-var IntervalUnitValues_HOURS = &sIntervalUnitValues_HOURS
-
-var InvalidRequestException = &sInvalidRequestException
-var InvalidRequestException_Message = &sInvalidRequestException_Message
-var InvalidRequestException_Code = &sInvalidRequestException_Code
-var InvalidRequestException_RequiredParameters = &sInvalidRequestException_RequiredParameters
-var InvalidRequestException_MutuallyExclusiveParameters = &sInvalidRequestException_MutuallyExclusiveParameters
-
-var LifecyclePolicy = &sLifecyclePolicy
-var LifecyclePolicy_PolicyId = &sLifecyclePolicy_PolicyId
-var LifecyclePolicy_Description = &sLifecyclePolicy_Description
-var LifecyclePolicy_State = &sLifecyclePolicy_State
-var LifecyclePolicy_StatusMessage = &sLifecyclePolicy_StatusMessage
-var LifecyclePolicy_ExecutionRoleArn = &sLifecyclePolicy_ExecutionRoleArn
-var LifecyclePolicy_DateCreated = &sLifecyclePolicy_DateCreated
-var LifecyclePolicy_DateModified = &sLifecyclePolicy_DateModified
-var LifecyclePolicy_PolicyDetails = &sLifecyclePolicy_PolicyDetails
-var LifecyclePolicy_Tags = &sLifecyclePolicy_Tags
-var LifecyclePolicy_PolicyArn = &sLifecyclePolicy_PolicyArn
-var LifecyclePolicy_DefaultPolicy = &sLifecyclePolicy_DefaultPolicy
-var LifecyclePolicy_PolicyClass = &sLifecyclePolicy_PolicyClass
-
-var LifecyclePolicySummary = &sLifecyclePolicySummary
-var LifecyclePolicySummary_PolicyId = &sLifecyclePolicySummary_PolicyId
-var LifecyclePolicySummary_Description = &sLifecyclePolicySummary_Description
-var LifecyclePolicySummary_State = &sLifecyclePolicySummary_State
-var LifecyclePolicySummary_Tags = &sLifecyclePolicySummary_Tags
-var LifecyclePolicySummary_PolicyType = &sLifecyclePolicySummary_PolicyType
-var LifecyclePolicySummary_DefaultPolicy = &sLifecyclePolicySummary_DefaultPolicy
-var LifecyclePolicySummary_PolicyClass = &sLifecyclePolicySummary_PolicyClass
-
-var _LifecyclePolicySummaryList = &s_LifecyclePolicySummaryList
-var _LifecyclePolicySummaryList_member = &s_LifecyclePolicySummaryList_member
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_Message = &sLimitExceededException_Message
-var LimitExceededException_Code = &sLimitExceededException_Code
-var LimitExceededException_ResourceType = &sLimitExceededException_ResourceType
-
-var LocationValues = &sLocationValues
-var LocationValues_CLOUD = &sLocationValues_CLOUD
-var LocationValues_OUTPOST_LOCAL = &sLocationValues_OUTPOST_LOCAL
-var LocationValues_LOCAL_ZONE = &sLocationValues_LOCAL_ZONE
-
-var _NoReboot = &s_NoReboot
-
-var _Parameter = &s_Parameter
-
-var _ParameterList = &s_ParameterList
-var _ParameterList_member = &s_ParameterList_member
-
-var Parameters = &sParameters
-var Parameters_ExcludeBootVolume = &sParameters_ExcludeBootVolume
-var Parameters_NoReboot = &sParameters_NoReboot
-var Parameters_ExcludeDataVolumeTags = &sParameters_ExcludeDataVolumeTags
-
-var _PolicyArn = &s_PolicyArn
-
-var PolicyClassValues = &sPolicyClassValues
-var PolicyClassValues_MULTI_AVAILABILITY_ZONE_POLICY = &sPolicyClassValues_MULTI_AVAILABILITY_ZONE_POLICY
-
-var _PolicyDescription = &s_PolicyDescription
-
-var PolicyDetails = &sPolicyDetails
-var PolicyDetails_PolicyType = &sPolicyDetails_PolicyType
-var PolicyDetails_ResourceTypes = &sPolicyDetails_ResourceTypes
-var PolicyDetails_ResourceLocations = &sPolicyDetails_ResourceLocations
-var PolicyDetails_TargetTags = &sPolicyDetails_TargetTags
-var PolicyDetails_Schedules = &sPolicyDetails_Schedules
-var PolicyDetails_Parameters = &sPolicyDetails_Parameters
-var PolicyDetails_EventSource = &sPolicyDetails_EventSource
-var PolicyDetails_Actions = &sPolicyDetails_Actions
-var PolicyDetails_PolicyLanguage = &sPolicyDetails_PolicyLanguage
-var PolicyDetails_ResourceType = &sPolicyDetails_ResourceType
-var PolicyDetails_CreateInterval = &sPolicyDetails_CreateInterval
-var PolicyDetails_RetainInterval = &sPolicyDetails_RetainInterval
-var PolicyDetails_CopyTags = &sPolicyDetails_CopyTags
-var PolicyDetails_CrossRegionCopyTargets = &sPolicyDetails_CrossRegionCopyTargets
-var PolicyDetails_CrossRegionCopyConfiguration = &sPolicyDetails_CrossRegionCopyConfiguration
-var PolicyDetails_ExtendDeletion = &sPolicyDetails_ExtendDeletion
-var PolicyDetails_Exclusions = &sPolicyDetails_Exclusions
-
-var _PolicyId = &s_PolicyId
-
-var _PolicyIdList = &s_PolicyIdList
-var _PolicyIdList_member = &s_PolicyIdList_member
-
-var PolicyLanguageValues = &sPolicyLanguageValues
-var PolicyLanguageValues_SIMPLIFIED = &sPolicyLanguageValues_SIMPLIFIED
-var PolicyLanguageValues_STANDARD = &sPolicyLanguageValues_STANDARD
-
-var PolicyTypeValues = &sPolicyTypeValues
-var PolicyTypeValues_EBS_SNAPSHOT_MANAGEMENT = &sPolicyTypeValues_EBS_SNAPSHOT_MANAGEMENT
-var PolicyTypeValues_IMAGE_MANAGEMENT = &sPolicyTypeValues_IMAGE_MANAGEMENT
-var PolicyTypeValues_EVENT_BASED_POLICY = &sPolicyTypeValues_EVENT_BASED_POLICY
-
-var _ResourceLocationList = &s_ResourceLocationList
-var _ResourceLocationList_member = &s_ResourceLocationList_member
-
-var ResourceLocationValues = &sResourceLocationValues
-var ResourceLocationValues_CLOUD = &sResourceLocationValues_CLOUD
-var ResourceLocationValues_OUTPOST = &sResourceLocationValues_OUTPOST
-var ResourceLocationValues_LOCAL_ZONE = &sResourceLocationValues_LOCAL_ZONE
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_Code = &sResourceNotFoundException_Code
-var ResourceNotFoundException_ResourceType = &sResourceNotFoundException_ResourceType
-var ResourceNotFoundException_ResourceIds = &sResourceNotFoundException_ResourceIds
-
-var ResourceTypeValues = &sResourceTypeValues
-var ResourceTypeValues_VOLUME = &sResourceTypeValues_VOLUME
-var ResourceTypeValues_INSTANCE = &sResourceTypeValues_INSTANCE
-
-var _ResourceTypeValuesList = &s_ResourceTypeValuesList
-var _ResourceTypeValuesList_member = &s_ResourceTypeValuesList_member
-
-var _RetainInterval = &s_RetainInterval
-
-var RetainRule = &sRetainRule
-var RetainRule_Count = &sRetainRule_Count
-var RetainRule_Interval = &sRetainRule_Interval
-var RetainRule_IntervalUnit = &sRetainRule_IntervalUnit
-
-var RetentionArchiveTier = &sRetentionArchiveTier
-var RetentionArchiveTier_Count = &sRetentionArchiveTier_Count
-var RetentionArchiveTier_Interval = &sRetentionArchiveTier_Interval
-var RetentionArchiveTier_IntervalUnit = &sRetentionArchiveTier_IntervalUnit
-
-var RetentionIntervalUnitValues = &sRetentionIntervalUnitValues
-var RetentionIntervalUnitValues_DAYS = &sRetentionIntervalUnitValues_DAYS
-var RetentionIntervalUnitValues_WEEKS = &sRetentionIntervalUnitValues_WEEKS
-var RetentionIntervalUnitValues_MONTHS = &sRetentionIntervalUnitValues_MONTHS
-var RetentionIntervalUnitValues_YEARS = &sRetentionIntervalUnitValues_YEARS
-
-var Schedule = &sSchedule
-var Schedule_Name = &sSchedule_Name
-var Schedule_CopyTags = &sSchedule_CopyTags
-var Schedule_TagsToAdd = &sSchedule_TagsToAdd
-var Schedule_VariableTags = &sSchedule_VariableTags
-var Schedule_CreateRule = &sSchedule_CreateRule
-var Schedule_RetainRule = &sSchedule_RetainRule
-var Schedule_FastRestoreRule = &sSchedule_FastRestoreRule
-var Schedule_CrossRegionCopyRules = &sSchedule_CrossRegionCopyRules
-var Schedule_ShareRules = &sSchedule_ShareRules
-var Schedule_DeprecateRule = &sSchedule_DeprecateRule
-var Schedule_ArchiveRule = &sSchedule_ArchiveRule
-
-var _ScheduleList = &s_ScheduleList
-var _ScheduleList_member = &s_ScheduleList_member
-
-var _ScheduleName = &s_ScheduleName
-
-var Script = &sScript
-var Script_Stages = &sScript_Stages
-var Script_ExecutionHandlerService = &sScript_ExecutionHandlerService
-var Script_ExecutionHandler = &sScript_ExecutionHandler
-var Script_ExecuteOperationOnScriptFailure = &sScript_ExecuteOperationOnScriptFailure
-var Script_ExecutionTimeout = &sScript_ExecutionTimeout
-var Script_MaximumRetryCount = &sScript_MaximumRetryCount
-
-var _ScriptExecutionTimeout = &s_ScriptExecutionTimeout
-
-var _ScriptMaximumRetryCount = &s_ScriptMaximumRetryCount
-
-var _ScriptsList = &s_ScriptsList
-var _ScriptsList_member = &s_ScriptsList_member
-
-var SettablePolicyStateValues = &sSettablePolicyStateValues
-var SettablePolicyStateValues_ENABLED = &sSettablePolicyStateValues_ENABLED
-var SettablePolicyStateValues_DISABLED = &sSettablePolicyStateValues_DISABLED
-
-var ShareRule = &sShareRule
-var ShareRule_TargetAccounts = &sShareRule_TargetAccounts
-var ShareRule_UnshareInterval = &sShareRule_UnshareInterval
-var ShareRule_UnshareIntervalUnit = &sShareRule_UnshareIntervalUnit
-
-var _ShareRules = &s_ShareRules
-var _ShareRules_member = &s_ShareRules_member
-
-var _ShareTargetAccountList = &s_ShareTargetAccountList
-var _ShareTargetAccountList_member = &s_ShareTargetAccountList_member
-
-var _SnapshotOwnerList = &s_SnapshotOwnerList
-var _SnapshotOwnerList_member = &s_SnapshotOwnerList_member
-
-var _StagesList = &s_StagesList
-var _StagesList_member = &s_StagesList_member
-
-var StageValues = &sStageValues
-var StageValues_PRE = &sStageValues_PRE
-var StageValues_POST = &sStageValues_POST
-
-var _StandardTierRetainRuleCount = &s_StandardTierRetainRuleCount
-
-var _StandardTierRetainRuleInterval = &s_StandardTierRetainRuleInterval
-
-var _StatusMessage = &s_StatusMessage
-
-var _String = &s_String
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagFilter = &s_TagFilter
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagsToAddFilterList = &s_TagsToAddFilterList
-var _TagsToAddFilterList_member = &s_TagsToAddFilterList_member
-
-var _TagsToAddList = &s_TagsToAddList
-var _TagsToAddList_member = &s_TagsToAddList_member
-
-var _TagValue = &s_TagValue
-
-var _Target = &s_Target
-
-var _TargetRegion = &s_TargetRegion
-
-var _TargetTagList = &s_TargetTagList
-var _TargetTagList_member = &s_TargetTagList_member
-
-var _TargetTagsFilterList = &s_TargetTagsFilterList
-var _TargetTagsFilterList_member = &s_TargetTagsFilterList_member
-
-var _Time = &s_Time
-
-var _TimesList = &s_TimesList
-var _TimesList_member = &s_TimesList_member
-
-var _Timestamp = &s_Timestamp
-
-var _VariableTagsList = &s_VariableTagsList
-var _VariableTagsList_member = &s_VariableTagsList_member
-
-var _VolumeTypeValues = &s_VolumeTypeValues
-
-var CreateLifecyclePolicyRequest = &sCreateLifecyclePolicyRequest
-var CreateLifecyclePolicyRequest_ExecutionRoleArn = &sCreateLifecyclePolicyRequest_ExecutionRoleArn
-var CreateLifecyclePolicyRequest_Description = &sCreateLifecyclePolicyRequest_Description
-var CreateLifecyclePolicyRequest_State = &sCreateLifecyclePolicyRequest_State
-var CreateLifecyclePolicyRequest_PolicyDetails = &sCreateLifecyclePolicyRequest_PolicyDetails
-var CreateLifecyclePolicyRequest_Tags = &sCreateLifecyclePolicyRequest_Tags
-var CreateLifecyclePolicyRequest_DefaultPolicy = &sCreateLifecyclePolicyRequest_DefaultPolicy
-var CreateLifecyclePolicyRequest_PolicyClass = &sCreateLifecyclePolicyRequest_PolicyClass
-var CreateLifecyclePolicyRequest_CreateInterval = &sCreateLifecyclePolicyRequest_CreateInterval
-var CreateLifecyclePolicyRequest_RetainInterval = &sCreateLifecyclePolicyRequest_RetainInterval
-var CreateLifecyclePolicyRequest_CopyTags = &sCreateLifecyclePolicyRequest_CopyTags
-var CreateLifecyclePolicyRequest_ExtendDeletion = &sCreateLifecyclePolicyRequest_ExtendDeletion
-var CreateLifecyclePolicyRequest_CrossRegionCopyTargets = &sCreateLifecyclePolicyRequest_CrossRegionCopyTargets
-var CreateLifecyclePolicyRequest_CrossRegionCopyConfiguration = &sCreateLifecyclePolicyRequest_CrossRegionCopyConfiguration
-var CreateLifecyclePolicyRequest_Exclusions = &sCreateLifecyclePolicyRequest_Exclusions
-
-var CreateLifecyclePolicyResponse = &sCreateLifecyclePolicyResponse
-var CreateLifecyclePolicyResponse_PolicyId = &sCreateLifecyclePolicyResponse_PolicyId
-
-var DeleteLifecyclePolicyRequest = &sDeleteLifecyclePolicyRequest
-var DeleteLifecyclePolicyRequest_PolicyId = &sDeleteLifecyclePolicyRequest_PolicyId
-
-var DeleteLifecyclePolicyResponse = &sDeleteLifecyclePolicyResponse
-
-var GetLifecyclePoliciesRequest = &sGetLifecyclePoliciesRequest
-var GetLifecyclePoliciesRequest_PolicyIds = &sGetLifecyclePoliciesRequest_PolicyIds
-var GetLifecyclePoliciesRequest_State = &sGetLifecyclePoliciesRequest_State
-var GetLifecyclePoliciesRequest_ResourceTypes = &sGetLifecyclePoliciesRequest_ResourceTypes
-var GetLifecyclePoliciesRequest_TargetTags = &sGetLifecyclePoliciesRequest_TargetTags
-var GetLifecyclePoliciesRequest_TagsToAdd = &sGetLifecyclePoliciesRequest_TagsToAdd
-var GetLifecyclePoliciesRequest_DefaultPolicyType = &sGetLifecyclePoliciesRequest_DefaultPolicyType
-var GetLifecyclePoliciesRequest_PolicyClass = &sGetLifecyclePoliciesRequest_PolicyClass
-
-var GetLifecyclePoliciesResponse = &sGetLifecyclePoliciesResponse
-var GetLifecyclePoliciesResponse_Policies = &sGetLifecyclePoliciesResponse_Policies
-
-var GetLifecyclePolicyRequest = &sGetLifecyclePolicyRequest
-var GetLifecyclePolicyRequest_PolicyId = &sGetLifecyclePolicyRequest_PolicyId
-
-var GetLifecyclePolicyResponse = &sGetLifecyclePolicyResponse
-var GetLifecyclePolicyResponse_Policy = &sGetLifecyclePolicyResponse_Policy
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateLifecyclePolicyRequest = &sUpdateLifecyclePolicyRequest
-var UpdateLifecyclePolicyRequest_PolicyId = &sUpdateLifecyclePolicyRequest_PolicyId
-var UpdateLifecyclePolicyRequest_ExecutionRoleArn = &sUpdateLifecyclePolicyRequest_ExecutionRoleArn
-var UpdateLifecyclePolicyRequest_State = &sUpdateLifecyclePolicyRequest_State
-var UpdateLifecyclePolicyRequest_Description = &sUpdateLifecyclePolicyRequest_Description
-var UpdateLifecyclePolicyRequest_PolicyDetails = &sUpdateLifecyclePolicyRequest_PolicyDetails
-var UpdateLifecyclePolicyRequest_CreateInterval = &sUpdateLifecyclePolicyRequest_CreateInterval
-var UpdateLifecyclePolicyRequest_RetainInterval = &sUpdateLifecyclePolicyRequest_RetainInterval
-var UpdateLifecyclePolicyRequest_CopyTags = &sUpdateLifecyclePolicyRequest_CopyTags
-var UpdateLifecyclePolicyRequest_ExtendDeletion = &sUpdateLifecyclePolicyRequest_ExtendDeletion
-var UpdateLifecyclePolicyRequest_CrossRegionCopyTargets = &sUpdateLifecyclePolicyRequest_CrossRegionCopyTargets
-var UpdateLifecyclePolicyRequest_CrossRegionCopyConfiguration = &sUpdateLifecyclePolicyRequest_CrossRegionCopyConfiguration
-var UpdateLifecyclePolicyRequest_Exclusions = &sUpdateLifecyclePolicyRequest_Exclusions
-
-var UpdateLifecyclePolicyResponse = &sUpdateLifecyclePolicyResponse
-
-var Dlm_20180112 = &smithy.ServiceSchema{Schema: &s_dlm_20180112, Version: "2018-01-12"}
+var sAMqP = s(&iAMqP, nil, &t1, kO, &eAMqP)
+var stbPW = s(&itbPW, nil, &t2, kO, &etbPW)
+var sTYLe = s(&iTYLe, nil, &t3, kO, &eTYLe)
+var sVdcV = s(&iVdcV, nil, &t4, kO, &eVdcV)
+var sM9Sf = s(&iM9Sf, nil, &t5, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, &t6, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t7, kO, &edZFM)
+var syLfA = s(&iyLfA, nil, &t8, kO, &eyLfA)
+var shN3v = s(&ihN3v, nil, nil, kV, &ehN3v)
+var swjkT = s(&iwjkT, &mwjkT, nil, kT, &ewjkT)
+var si9Oh = f("Name", &iLBcq, nil, nil, ks, &ei9Oh)
+var sgVmK = f("CrossRegionCopy", &iJdj8, &mJdj8, nil, kL, &egVmK)
+var slTWH = s(&ilTWH, &mlTWH, nil, kL, &elTWH)
+var s3IQv = f("member", &iwjkT, &mwjkT, nil, kT, &e3IQv)
+var sLBcq = s(&iLBcq, nil, nil, ks, &eLBcq)
+var siS5Q = s(&iiS5Q, &miS5Q, nil, kT, &eiS5Q)
+var seA7n = f("RetentionArchiveTier", &iGyk1, &mGyk1, nil, kT, &eeA7n)
+var ssXb6 = s(&isXb6, &msXb6, nil, kT, &esXb6)
+var stOQn = f("RetainRule", &iiS5Q, &miS5Q, nil, kT, &etOQn)
+var s9WlG = s(&i9WlG, nil, nil, ks, &e9WlG)
+var sQYlq = s(&iQYlq, nil, nil, ks, &eQYlq)
+var sD0wR = s(&iD0wR, &mD0wR, nil, kL, &eD0wR)
+var sQ3cX = f("member", &iQYlq, nil, nil, ks, &eQ3cX)
+var sfiTh = s(&ifiTh, &mfiTh, nil, kL, &efiTh)
+var sIK6h = f("member", &i9WlG, nil, nil, ks, &eIK6h)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var sEYME = s(&iEYME, nil, nil, ks, &eEYME)
+var smkTl = s(&imkTl, &mmkTl, nil, kT, &emkTl)
+var ssR2P = f("Interval", &inbsU, nil, nil, ki, &esR2P)
+var skVWU = f("IntervalUnit", &iWVHw, &mWVHw, nil, ke, &ekVWU)
+var sWVHw = s(&iWVHw, &mWVHw, nil, ke, &eWVHw)
+var s3W6l = f("HOURS", &pUnit, nil, nil, kT, &e3W6l)
+var stySL = f("DAYS", &pUnit, nil, nil, kT, &etySL)
+var sLbBT = s(&iLbBT, nil, nil, kz, &eLbBT)
+var sGYBB = s(&iGYBB, nil, nil, kz, &eGYBB)
+var sLJM3 = s(&iLJM3, nil, nil, ki, &eLJM3)
+var sDRsc = s(&iDRsc, nil, nil, ki, &eDRsc)
+var sbkne = s(&ibkne, &mbkne, nil, kT, &ebkne)
+var sfpS9 = f("Location", &iIcjr, &mIcjr, nil, ke, &efpS9)
+var s589F = f("Interval", &inbsU, nil, nil, ki, &e589F)
+var sNZr8 = f("IntervalUnit", &iLky7, &mLky7, nil, ke, &eNZr8)
+var s5bc7 = f("Times", &ikX8g, &mkX8g, nil, kL, &e5bc7)
+var svubb = f("CronExpression", &izfvY, nil, nil, ks, &evubb)
+var sJkKQ = f("Scripts", &irLs2, &mrLs2, nil, kL, &eJkKQ)
+var szfvY = s(&izfvY, nil, nil, ks, &ezfvY)
+var s8VyF = s(&i8VyF, &m8VyF, nil, kT, &e8VyF)
+var s0Pjl = f("Target", &ih94q, nil, nil, ks, &e0Pjl)
+var syLWM = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eyLWM)
+var sILMt = f("RetainRule", &iiQDY, &miQDY, nil, kT, &eILMt)
+var sJdj8 = s(&iJdj8, &mJdj8, nil, kL, &eJdj8)
+var siNnf = f("member", &i8VyF, &m8VyF, nil, kT, &eiNnf)
+var shrgE = s(&ihrgE, &mhrgE, nil, kT, &ehrgE)
+var sCYtm = f("CopyInterval", &imkTl, &mmkTl, nil, kT, &eCYtm)
+var slXQl = f("Destinations", &irSXs, &mrSXs, nil, kL, &elXQl)
+var s9X6O = s(&i9X6O, &m9X6O, nil, kT, &e9X6O)
+var snfWG = f("Interval", &inbsU, nil, nil, ki, &enfWG)
+var sJY0m = f("IntervalUnit", &in2b0, &mn2b0, nil, ke, &eJY0m)
+var srSXs = s(&irSXs, &mrSXs, nil, kL, &erSXs)
+var sEPSn = f("member", &i2fZa, &m2fZa, nil, kT, &eEPSn)
+var siQDY = s(&iiQDY, &miQDY, nil, kT, &eiQDY)
+var sYzNT = f("Interval", &inbsU, nil, nil, ki, &eYzNT)
+var seGSO = f("IntervalUnit", &in2b0, &mn2b0, nil, ke, &eeGSO)
+var scZRC = s(&icZRC, &mcZRC, nil, kT, &ecZRC)
+var sFMub = f("TargetRegion", &iYguC, nil, nil, ks, &eFMub)
+var sfx6A = f("Target", &ih94q, nil, nil, ks, &efx6A)
+var sa6H7 = f("Encrypted", &izGjJ, nil, nil, kz, &ea6H7)
+var sXLh4 = f("CmkArn", &iEYME, nil, nil, ks, &eXLh4)
+var sijb9 = f("CopyTags", &iGYBB, nil, nil, kz, &eijb9)
+var stQsm = f("RetainRule", &iiQDY, &miQDY, nil, kT, &etQsm)
+var sDGem = f("DeprecateRule", &i9X6O, &m9X6O, nil, kT, &eDGem)
+var sWkzC = s(&iWkzC, &mWkzC, nil, kL, &eWkzC)
+var ss55i = f("member", &icZRC, &mcZRC, nil, kT, &es55i)
+var s2fZa = s(&i2fZa, &m2fZa, nil, kT, &e2fZa)
+var s5Sc6 = f("TargetRegion", &iYguC, nil, nil, ks, &e5Sc6)
+var s5mBd = s(&i5mBd, &m5mBd, nil, kL, &e5mBd)
+var sFeBt = f("member", &i2fZa, &m2fZa, nil, kT, &eFeBt)
+var sqWrT = s(&iqWrT, &mqWrT, nil, ke, &eqWrT)
+var swonq = f("VOLUME", &pUnit, nil, nil, kT, &ewonq)
+var s6EzP = f("INSTANCE", &pUnit, nil, nil, kT, &e6EzP)
+var sncJy = f("ALL", &pUnit, nil, nil, kT, &encJy)
+var sgvvp = s(&igvvp, nil, nil, kz, &egvvp)
+var sI9dO = s(&iI9dO, &mI9dO, nil, ke, &eI9dO)
+var sxBZ0 = f("VOLUME", &pUnit, nil, nil, kT, &exBZ0)
+var s8vBq = f("INSTANCE", &pUnit, nil, nil, kT, &e8vBq)
+var sgzBc = s(&igzBc, &mgzBc, nil, kT, &egzBc)
+var sW1pH = f("Count", &iLJM3, nil, nil, ki, &eW1pH)
+var sYBiT = f("Interval", &inbsU, nil, nil, ki, &eYBiT)
+var srGnI = f("IntervalUnit", &in2b0, &mn2b0, nil, ke, &erGnI)
+var sVqFf = s(&iVqFf, nil, nil, ks, &eVqFf)
+var szGjJ = s(&izGjJ, nil, nil, kz, &ezGjJ)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kT, &eNS4F)
+var sDXsd = f("Encrypted", &izGjJ, nil, nil, kz, &eDXsd)
+var saMb1 = f("CmkArn", &iEYME, nil, nil, ks, &eaMb1)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sf4O3 = s(&if4O3, &mf4O3, nil, kT, &ef4O3)
+var sNpWj = f("EventType", &is3Bf, &ms3Bf, nil, ke, &eNpWj)
+var sDQ9g = f("SnapshotOwner", &i3pT3, &m3pT3, nil, kL, &eDQ9g)
+var seLEy = f("DescriptionRegex", &iVqFf, nil, nil, ks, &eeLEy)
+var s1TZv = s(&i1TZv, &m1TZv, nil, kT, &e1TZv)
+var sISpK = f("Type", &ih3fU, &mh3fU, nil, ke, &eISpK)
+var scm1o = f("Parameters", &if4O3, &mf4O3, nil, kT, &ecm1o)
+var sh3fU = s(&ih3fU, &mh3fU, nil, ke, &eh3fU)
+var sFbNL = f("MANAGED_CWE", &pUnit, nil, nil, kT, &eFbNL)
+var ss3Bf = s(&is3Bf, &ms3Bf, nil, ke, &es3Bf)
+var syNFc = f("SHARE_SNAPSHOT", &pUnit, nil, nil, kT, &eyNFc)
+var sEtUK = s(&iEtUK, nil, nil, kz, &eEtUK)
+var sidDk = s(&iidDk, nil, nil, kz, &eidDk)
+var sC80n = s(&iC80n, &mC80n, nil, kL, &eC80n)
+var sjkJW = f("member", &i40B7, &m40B7, nil, kT, &ejkJW)
+var sAASC = s(&iAASC, &mAASC, nil, kL, &eAASC)
+var ss2pz = f("member", &i40B7, &m40B7, nil, kT, &es2pz)
+var sikV8 = s(&iikV8, &mikV8, nil, kL, &eikV8)
+var sP3mn = f("member", &iqR1x, nil, nil, ks, &eP3mn)
+var sadAQ = s(&iadAQ, &madAQ, nil, kT, &eadAQ)
+var sZxX9 = f("ExcludeBootVolumes", &iidDk, nil, nil, kz, &eZxX9)
+var s9Z82 = f("ExcludeVolumeTypes", &iikV8, &mikV8, nil, kL, &e9Z82)
+var scYUZ = f("ExcludeTags", &iAASC, &mAASC, nil, kL, &ecYUZ)
+var sU2vA = s(&iU2vA, nil, nil, kz, &eU2vA)
+var scnya = s(&icnya, nil, nil, ks, &ecnya)
+var sza4i = s(&iza4i, &mza4i, nil, ke, &eza4i)
+var sRrLb = f("AWS_SYSTEMS_MANAGER", &pUnit, nil, nil, kT, &eRrLb)
+var s8l7X = s(&i8l7X, nil, nil, ks, &e8l7X)
+var sCPcG = s(&iCPcG, nil, nil, kz, &eCPcG)
+var sjfvy = s(&ijfvy, &mjfvy, nil, kT, &ejfvy)
+var sRnZK = f("Count", &iLJM3, nil, nil, ki, &eRnZK)
+var sDFwR = f("Interval", &inbsU, nil, nil, ki, &eDFwR)
+var spDCp = f("IntervalUnit", &in2b0, &mn2b0, nil, ke, &epDCp)
+var swQVo = f("AvailabilityZones", &ifiTh, &mfiTh, nil, kL, &ewQVo)
+var s7rBu = f("AvailabilityZoneIds", &iD0wR, &mD0wR, nil, kL, &e7rBu)
+var sOb8f = s(&iOb8f, &mOb8f, nil, ke, &eOb8f)
+var svTX7 = f("ENABLED", &pUnit, nil, nil, kT, &evTX7)
+var sogb9 = f("DISABLED", &pUnit, nil, nil, kT, &eogb9)
+var scaTi = f("ERROR", &pUnit, nil, nil, kT, &ecaTi)
+var sw1MU = s(&iw1MU, &mw1MU, &t9, kT, &ew1MU)
+var svx6u = f("Message", &iuPT3, nil, nil, ks, &evx6u)
+var syZom = f("Code", &iw8IN, nil, nil, ks, &eyZom)
+var snbsU = s(&inbsU, nil, nil, ki, &enbsU)
+var sLky7 = s(&iLky7, &mLky7, nil, ke, &eLky7)
+var schad = f("HOURS", &pUnit, nil, nil, kT, &echad)
+var sZR0K = s(&iZR0K, &mZR0K, &t10, kT, &eZR0K)
+var siqIo = f("Message", &iuPT3, nil, nil, ks, &eiqIo)
+var svxAd = f("Code", &iw8IN, nil, nil, ks, &evxAd)
+var s2ced = f("RequiredParameters", &ivB2M, &mvB2M, nil, kL, &e2ced)
+var swXm0 = f("MutuallyExclusiveParameters", &ivB2M, &mvB2M, nil, kL, &ewXm0)
+var sqqCT = s(&iqqCT, &mqqCT, nil, kT, &eqqCT)
+var siol7 = f("PolicyId", &iIkLb, nil, nil, ks, &eiol7)
+var sd3mB = f("Description", &iRw9t, nil, nil, ks, &ed3mB)
+var sqIzM = f("State", &iOb8f, &mOb8f, nil, ke, &eqIzM)
+var spCg9 = f("StatusMessage", &ibS30, nil, nil, ks, &epCg9)
+var sfmpj = f("ExecutionRoleArn", &i8l7X, nil, nil, ks, &efmpj)
+var sbXXA = f("DateCreated", &inIVj, nil, &t11, kt, &ebXXA)
+var sRufF = f("DateModified", &inIVj, nil, &t11, kt, &eRufF)
+var sS4bh = f("PolicyDetails", &iZgOy, &mZgOy, nil, kT, &eS4bh)
+var swpdk = f("Tags", &i3suJ, &m3suJ, nil, kM, &ewpdk)
+var sXbjP = f("PolicyArn", &iE8uE, nil, nil, ks, &eXbjP)
+var srMov = f("DefaultPolicy", &igvvp, nil, nil, kz, &erMov)
+var swpHn = f("PolicyClass", &i2lQi, &m2lQi, nil, ke, &ewpHn)
+var skbLk = s(&ikbLk, &mkbLk, nil, kT, &ekbLk)
+var sLvA2 = f("PolicyId", &iIkLb, nil, nil, ks, &eLvA2)
+var sqqIZ = f("Description", &iRw9t, nil, nil, ks, &eqqIZ)
+var scNhn = f("State", &iOb8f, &mOb8f, nil, ke, &ecNhn)
+var s4MYr = f("Tags", &i3suJ, &m3suJ, nil, kM, &e4MYr)
+var seT8K = f("PolicyType", &iIndV, &mIndV, nil, ke, &eeT8K)
+var sRPof = f("DefaultPolicy", &igvvp, nil, nil, kz, &eRPof)
+var sX9jZ = f("PolicyClass", &i2lQi, &m2lQi, nil, ke, &eX9jZ)
+var sgiCZ = s(&igiCZ, &mgiCZ, nil, kL, &egiCZ)
+var spirs = f("member", &ikbLk, &mkbLk, nil, kT, &epirs)
+var seC8n = s(&ieC8n, &meC8n, &t12, kT, &eeC8n)
+var sSrIW = f("Message", &iuPT3, nil, nil, ks, &eSrIW)
+var srXKc = f("Code", &iw8IN, nil, nil, ks, &erXKc)
+var sczXH = f("ResourceType", &iLdlk, nil, nil, ks, &eczXH)
+var sIcjr = s(&iIcjr, &mIcjr, nil, ke, &eIcjr)
+var sm9EZ = f("CLOUD", &pUnit, nil, nil, kT, &em9EZ)
+var sqkMM = f("OUTPOST_LOCAL", &pUnit, nil, nil, kT, &eqkMM)
+var s42BX = f("LOCAL_ZONE", &pUnit, nil, nil, kT, &e42BX)
+var srdz6 = s(&irdz6, nil, nil, kz, &erdz6)
+var s1q3u = s(&i1q3u, nil, nil, ks, &e1q3u)
+var svB2M = s(&ivB2M, &mvB2M, nil, kL, &evB2M)
+var sDGen = f("member", &i1q3u, nil, nil, ks, &eDGen)
+var skmjC = s(&ikmjC, &mkmjC, nil, kT, &ekmjC)
+var su7zp = f("ExcludeBootVolume", &iEtUK, nil, nil, kz, &eu7zp)
+var sMpOa = f("NoReboot", &irdz6, nil, nil, kz, &eMpOa)
+var s6Ovp = f("ExcludeDataVolumeTags", &iC80n, &mC80n, nil, kL, &e6Ovp)
+var sE8uE = s(&iE8uE, nil, nil, ks, &eE8uE)
+var s2lQi = s(&i2lQi, &m2lQi, nil, ke, &e2lQi)
+var s1iOc = f("MULTI_AVAILABILITY_ZONE_POLICY", &pUnit, nil, nil, kT, &e1iOc)
+var sRw9t = s(&iRw9t, nil, nil, ks, &eRw9t)
+var sZgOy = s(&iZgOy, &mZgOy, nil, kT, &eZgOy)
+var somBM = f("PolicyType", &iIndV, &mIndV, nil, ke, &eomBM)
+var sMoAK = f("ResourceTypes", &iyA5y, &myA5y, nil, kL, &eMoAK)
+var sMBaZ = f("ResourceLocations", &iWbCH, &mWbCH, nil, kL, &eMBaZ)
+var sUp7k = f("TargetTags", &iFIyr, &mFIyr, nil, kL, &eUp7k)
+var sKu7A = f("Schedules", &icCbR, &mcCbR, nil, kL, &eKu7A)
+var sJ8QQ = f("Parameters", &ikmjC, &mkmjC, nil, kT, &eJ8QQ)
+var s8eYF = f("EventSource", &i1TZv, &m1TZv, nil, kT, &e8eYF)
+var sjkZt = f("Actions", &ilTWH, &mlTWH, nil, kL, &ejkZt)
+var sUaTf = f("PolicyLanguage", &iODOq, &mODOq, nil, ke, &eUaTf)
+var sCWSB = f("ResourceType", &izgJf, &mzgJf, nil, ke, &eCWSB)
+var s8yG7 = f("CreateInterval", &iDRsc, nil, nil, ki, &e8yG7)
+var sADvi = f("RetainInterval", &iNWSU, nil, nil, ki, &eADvi)
+var sYeoe = f("CopyTags", &iGYBB, nil, nil, kz, &eYeoe)
+var sh5zr = f("CrossRegionCopyTargets", &i5mBd, &m5mBd, nil, kL, &eh5zr)
+var sNsQo = f("CrossRegionCopyConfiguration", &ihrgE, &mhrgE, nil, kT, &eNsQo)
+var sWEjz = f("ExtendDeletion", &iCPcG, nil, nil, kz, &eWEjz)
+var sEZrU = f("Exclusions", &iadAQ, &madAQ, nil, kT, &eEZrU)
+var sIkLb = s(&iIkLb, nil, nil, ks, &eIkLb)
+var sr3Dx = s(&ir3Dx, &mr3Dx, nil, kL, &er3Dx)
+var sU9CC = f("member", &iIkLb, nil, nil, ks, &eU9CC)
+var sODOq = s(&iODOq, &mODOq, nil, ke, &eODOq)
+var sAkqw = f("SIMPLIFIED", &pUnit, nil, nil, kT, &eAkqw)
+var sqW8V = f("STANDARD", &pUnit, nil, nil, kT, &eqW8V)
+var sIndV = s(&iIndV, &mIndV, nil, ke, &eIndV)
+var sNInU = f("EBS_SNAPSHOT_MANAGEMENT", &pUnit, nil, nil, kT, &eNInU)
+var s8gPz = f("IMAGE_MANAGEMENT", &pUnit, nil, nil, kT, &e8gPz)
+var sEHpS = f("EVENT_BASED_POLICY", &pUnit, nil, nil, kT, &eEHpS)
+var sWbCH = s(&iWbCH, &mWbCH, nil, kL, &eWbCH)
+var suNeO = f("member", &ipYMG, &mpYMG, nil, ke, &euNeO)
+var spYMG = s(&ipYMG, &mpYMG, nil, ke, &epYMG)
+var sTUbA = f("CLOUD", &pUnit, nil, nil, kT, &eTUbA)
+var snfdh = f("OUTPOST", &pUnit, nil, nil, kT, &enfdh)
+var sSHyC = f("LOCAL_ZONE", &pUnit, nil, nil, kT, &eSHyC)
+var svunP = s(&ivunP, &mvunP, &t13, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var s40ow = f("Code", &iw8IN, nil, nil, ks, &e40ow)
+var szgDS = f("ResourceType", &iLdlk, nil, nil, ks, &ezgDS)
+var sApkp = f("ResourceIds", &ir3Dx, &mr3Dx, nil, kL, &eApkp)
+var szgJf = s(&izgJf, &mzgJf, nil, ke, &ezgJf)
+var swUWn = f("VOLUME", &pUnit, nil, nil, kT, &ewUWn)
+var sEWnb = f("INSTANCE", &pUnit, nil, nil, kT, &eEWnb)
+var syA5y = s(&iyA5y, &myA5y, nil, kL, &eyA5y)
+var styXU = f("member", &izgJf, &mzgJf, nil, ke, &etyXU)
+var sNWSU = s(&iNWSU, nil, nil, ki, &eNWSU)
+var skZL0 = s(&ikZL0, &mkZL0, nil, kT, &ekZL0)
+var sGL04 = f("Count", &iJZys, nil, nil, ki, &eGL04)
+var sya0n = f("Interval", &iZ0K9, nil, nil, ki, &eya0n)
+var sQNhx = f("IntervalUnit", &in2b0, &mn2b0, nil, ke, &eQNhx)
+var sGyk1 = s(&iGyk1, &mGyk1, nil, kT, &eGyk1)
+var sDAYo = f("Count", &iLJM3, nil, nil, ki, &eDAYo)
+var srFYf = f("Interval", &inbsU, nil, nil, ki, &erFYf)
+var sNg1Z = f("IntervalUnit", &in2b0, &mn2b0, nil, ke, &eNg1Z)
+var sn2b0 = s(&in2b0, &mn2b0, nil, ke, &en2b0)
+var sEcPV = f("DAYS", &pUnit, nil, nil, kT, &eEcPV)
+var slr8e = f("WEEKS", &pUnit, nil, nil, kT, &elr8e)
+var spc24 = f("MONTHS", &pUnit, nil, nil, kT, &epc24)
+var snD7Z = f("YEARS", &pUnit, nil, nil, kT, &enD7Z)
+var s70CE = s(&i70CE, &m70CE, nil, kT, &e70CE)
+var s1z1x = f("Name", &i8sr5, nil, nil, ks, &e1z1x)
+var sc8Np = f("CopyTags", &iLbBT, nil, nil, kz, &ec8Np)
+var sxESF = f("TagsToAdd", &iml5N, &mml5N, nil, kL, &exESF)
+var sJOgJ = f("VariableTags", &iGhrR, &mGhrR, nil, kL, &eJOgJ)
+var sCVOg = f("CreateRule", &ibkne, &mbkne, nil, kT, &eCVOg)
+var s83LN = f("RetainRule", &ikZL0, &mkZL0, nil, kT, &e83LN)
+var sVPVb = f("FastRestoreRule", &ijfvy, &mjfvy, nil, kT, &eVPVb)
+var s2Gqk = f("CrossRegionCopyRules", &iWkzC, &mWkzC, nil, kL, &e2Gqk)
+var sTLVX = f("ShareRules", &iHA4J, &mHA4J, nil, kL, &eTLVX)
+var sw8F2 = f("DeprecateRule", &igzBc, &mgzBc, nil, kT, &ew8F2)
+var sjIO2 = f("ArchiveRule", &isXb6, &msXb6, nil, kT, &ejIO2)
+var scCbR = s(&icCbR, &mcCbR, nil, kL, &ecCbR)
+var sWfbd = f("member", &i70CE, &m70CE, nil, kT, &eWfbd)
+var s8sr5 = s(&i8sr5, nil, nil, ks, &e8sr5)
+var srx2R = s(&irx2R, &mrx2R, nil, kT, &erx2R)
+var sk7nn = f("Stages", &iOGs4, &mOGs4, nil, kL, &ek7nn)
+var s5jBu = f("ExecutionHandlerService", &iza4i, &mza4i, nil, ke, &e5jBu)
+var se1VW = f("ExecutionHandler", &icnya, nil, nil, ks, &ee1VW)
+var sugev = f("ExecuteOperationOnScriptFailure", &iU2vA, nil, nil, kz, &eugev)
+var sUBlz = f("ExecutionTimeout", &iz9m4, nil, nil, ki, &eUBlz)
+var sAoVS = f("MaximumRetryCount", &imrML, nil, nil, ki, &eAoVS)
+var sz9m4 = s(&iz9m4, nil, nil, ki, &ez9m4)
+var smrML = s(&imrML, nil, nil, ki, &emrML)
+var srLs2 = s(&irLs2, &mrLs2, nil, kL, &erLs2)
+var sZi6S = f("member", &irx2R, &mrx2R, nil, kT, &eZi6S)
+var sm4ql = s(&im4ql, &mm4ql, nil, ke, &em4ql)
+var sJWNi = f("ENABLED", &pUnit, nil, nil, kT, &eJWNi)
+var std1l = f("DISABLED", &pUnit, nil, nil, kT, &etd1l)
+var sg9vB = s(&ig9vB, &mg9vB, nil, kT, &eg9vB)
+var sKnj6 = f("TargetAccounts", &iCfdP, &mCfdP, nil, kL, &eKnj6)
+var srg5G = f("UnshareInterval", &inbsU, nil, nil, ki, &erg5G)
+var sELkd = f("UnshareIntervalUnit", &in2b0, &mn2b0, nil, ke, &eELkd)
+var sHA4J = s(&iHA4J, &mHA4J, nil, kL, &eHA4J)
+var s6Fot = f("member", &ig9vB, &mg9vB, nil, kT, &e6Fot)
+var sCfdP = s(&iCfdP, &mCfdP, nil, kL, &eCfdP)
+var sqvI8 = f("member", &i4vtH, nil, nil, ks, &eqvI8)
+var s3pT3 = s(&i3pT3, &m3pT3, nil, kL, &e3pT3)
+var szdpP = f("member", &i4vtH, nil, nil, ks, &ezdpP)
+var sOGs4 = s(&iOGs4, &mOGs4, nil, kL, &eOGs4)
+var sMy87 = f("member", &ijOBV, &mjOBV, nil, ke, &eMy87)
+var sjOBV = s(&ijOBV, &mjOBV, nil, ke, &ejOBV)
+var s59PB = f("PRE", &pUnit, nil, nil, kT, &e59PB)
+var sV1sp = f("POST", &pUnit, nil, nil, kT, &eV1sp)
+var sJZys = s(&iJZys, nil, nil, ki, &eJZys)
+var sZ0K9 = s(&iZ0K9, nil, nil, ki, &eZ0K9)
+var sbS30 = s(&ibS30, nil, nil, ks, &ebS30)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &iLdlk, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iLdlk, nil, nil, ks, &eevSQ)
+var sxqZt = s(&ixqZt, nil, nil, ks, &exqZt)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sbFNO = s(&ibFNO, &mbFNO, nil, kL, &ebFNO)
+var sYbee = f("member", &ixqZt, nil, nil, ks, &eYbee)
+var sml5N = s(&iml5N, &mml5N, nil, kL, &eml5N)
+var sjaOQ = f("member", &i40B7, &m40B7, nil, kT, &ejaOQ)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sh94q = s(&ih94q, nil, nil, ks, &eh94q)
+var sYguC = s(&iYguC, nil, nil, ks, &eYguC)
+var sFIyr = s(&iFIyr, &mFIyr, nil, kL, &eFIyr)
+var sjNqT = f("member", &i40B7, &m40B7, nil, kT, &ejNqT)
+var sjnrJ = s(&ijnrJ, &mjnrJ, nil, kL, &ejnrJ)
+var sztbF = f("member", &ixqZt, nil, nil, ks, &eztbF)
+var slmv1 = s(&ilmv1, nil, nil, ks, &elmv1)
+var skX8g = s(&ikX8g, &mkX8g, nil, kL, &ekX8g)
+var sSiKl = f("member", &ilmv1, nil, nil, ks, &eSiKl)
+var snIVj = s(&inIVj, nil, &t14, kt, &enIVj)
+var sGhrR = s(&iGhrR, &mGhrR, nil, kL, &eGhrR)
+var sVFDQ = f("member", &i40B7, &m40B7, nil, kT, &eVFDQ)
+var sqR1x = s(&iqR1x, nil, nil, ks, &eqR1x)
+var sBlS0 = s(&iBlS0, &mBlS0, nil, kT, &eBlS0)
+var snaQZ = f("ExecutionRoleArn", &i8l7X, nil, nil, ks, &enaQZ)
+var sZngg = f("Description", &iRw9t, nil, nil, ks, &eZngg)
+var s0jcI = f("State", &im4ql, &mm4ql, nil, ke, &e0jcI)
+var sttNb = f("PolicyDetails", &iZgOy, &mZgOy, nil, kT, &ettNb)
+var suDBp = f("Tags", &i3suJ, &m3suJ, nil, kM, &euDBp)
+var sbCRp = f("DefaultPolicy", &iI9dO, &mI9dO, nil, ke, &ebCRp)
+var sMxWz = f("PolicyClass", &i2lQi, &m2lQi, nil, ke, &eMxWz)
+var s6i0z = f("CreateInterval", &iDRsc, nil, nil, ki, &e6i0z)
+var sHeLg = f("RetainInterval", &iNWSU, nil, nil, ki, &eHeLg)
+var sQtCi = f("CopyTags", &iGYBB, nil, nil, kz, &eQtCi)
+var shVYP = f("ExtendDeletion", &iCPcG, nil, nil, kz, &ehVYP)
+var s2XpL = f("CrossRegionCopyTargets", &i5mBd, &m5mBd, nil, kL, &e2XpL)
+var sP2Lu = f("CrossRegionCopyConfiguration", &ihrgE, &mhrgE, nil, kT, &eP2Lu)
+var sd8kQ = f("Exclusions", &iadAQ, &madAQ, nil, kT, &ed8kQ)
+var sZZCK = s(&iZZCK, &mZZCK, nil, kT, &eZZCK)
+var sngq5 = f("PolicyId", &iIkLb, nil, nil, ks, &engq5)
+var sODyc = s(&iODyc, &mODyc, nil, kT, &eODyc)
+var sOsAd = f("PolicyId", &iIkLb, nil, &t15, ks, &eOsAd)
+var s6mO0 = s(&i6mO0, nil, nil, kT, &e6mO0)
+var sJNtt = s(&iJNtt, &mJNtt, nil, kT, &eJNtt)
+var sQfp0 = f("PolicyIds", &ir3Dx, &mr3Dx, &t16, kL, &eQfp0)
+var skcZv = f("State", &iOb8f, &mOb8f, &t17, ke, &ekcZv)
+var s67Hh = f("ResourceTypes", &iyA5y, &myA5y, &t18, kL, &e67Hh)
+var svHiS = f("TargetTags", &ijnrJ, &mjnrJ, &t19, kL, &evHiS)
+var szQN3 = f("TagsToAdd", &ibFNO, &mbFNO, &t20, kL, &ezQN3)
+var sLmPY = f("DefaultPolicyType", &iqWrT, &mqWrT, &t21, ke, &eLmPY)
+var sjLsq = f("PolicyClass", &i2lQi, &m2lQi, &t22, ke, &ejLsq)
+var swvfH = s(&iwvfH, &mwvfH, nil, kT, &ewvfH)
+var slcbp = f("Policies", &igiCZ, &mgiCZ, nil, kL, &elcbp)
+var sVAX2 = s(&iVAX2, &mVAX2, nil, kT, &eVAX2)
+var so4Gi = f("PolicyId", &iIkLb, nil, &t15, ks, &eo4Gi)
+var sxhQ0 = s(&ixhQ0, &mxhQ0, nil, kT, &exhQ0)
+var sKQmT = f("Policy", &iqqCT, &mqqCT, nil, kT, &eKQmT)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &iE8uE, nil, &t15, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &i3suJ, &m3suJ, nil, kM, &eXaSM)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &iE8uE, nil, &t15, ks, &eRXzc)
+var seLaW = f("Tags", &i3suJ, &m3suJ, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &iE8uE, nil, &t15, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t23, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sCCtm = s(&iCCtm, &mCCtm, nil, kT, &eCCtm)
+var sJmEL = f("PolicyId", &iIkLb, nil, &t15, ks, &eJmEL)
+var sWBMi = f("ExecutionRoleArn", &i8l7X, nil, nil, ks, &eWBMi)
+var szrJR = f("State", &im4ql, &mm4ql, nil, ke, &ezrJR)
+var sevnX = f("Description", &iRw9t, nil, nil, ks, &eevnX)
+var spCvj = f("PolicyDetails", &iZgOy, &mZgOy, nil, kT, &epCvj)
+var sYO5d = f("CreateInterval", &iDRsc, nil, nil, ki, &eYO5d)
+var sWNej = f("RetainInterval", &iNWSU, nil, nil, ki, &eWNej)
+var skKPp = f("CopyTags", &iGYBB, nil, nil, kz, &ekKPp)
+var skYrk = f("ExtendDeletion", &iCPcG, nil, nil, kz, &ekYrk)
+var sLIYt = f("CrossRegionCopyTargets", &i5mBd, &m5mBd, nil, kL, &eLIYt)
+var szJIY = f("CrossRegionCopyConfiguration", &ihrgE, &mhrgE, nil, kT, &ezJIY)
+var sCD5l = f("Exclusions", &iadAQ, &madAQ, nil, kT, &eCD5l)
+var sdv1j = s(&idv1j, nil, nil, kT, &edv1j)
+
+var CreateLifecyclePolicy = &sAMqP
+
+var DeleteLifecyclePolicy = &stbPW
+
+var GetLifecyclePolicies = &sTYLe
+
+var GetLifecyclePolicy = &sVdcV
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateLifecyclePolicy = &syLfA
+
+var _dlm_20180112 = &shN3v
+
+var Action = &swjkT
+var Action_Name = &si9Oh
+var Action_CrossRegionCopy = &sgVmK
+
+var _ActionList = &slTWH
+var _ActionList_member = &s3IQv
+
+var _ActionName = &sLBcq
+
+var ArchiveRetainRule = &siS5Q
+var ArchiveRetainRule_RetentionArchiveTier = &seA7n
+
+var ArchiveRule = &ssXb6
+var ArchiveRule_RetainRule = &stOQn
+
+var _AvailabilityZone = &s9WlG
+
+var _AvailabilityZoneId = &sQYlq
+
+var _AvailabilityZoneIdList = &sD0wR
+var _AvailabilityZoneIdList_member = &sQ3cX
+
+var _AvailabilityZoneList = &sfiTh
+var _AvailabilityZoneList_member = &sIK6h
+
+var _AwsAccountId = &s4vtH
+
+var _CmkArn = &sEYME
+
+var CopyInterval = &smkTl
+var CopyInterval_Interval = &ssR2P
+var CopyInterval_IntervalUnit = &skVWU
+
+var CopyIntervalUnitValues = &sWVHw
+var CopyIntervalUnitValues_HOURS = &s3W6l
+var CopyIntervalUnitValues_DAYS = &stySL
+
+var _CopyTags = &sLbBT
+
+var _CopyTagsNullable = &sGYBB
+
+var _Count = &sLJM3
+
+var _CreateInterval = &sDRsc
+
+var CreateRule = &sbkne
+var CreateRule_Location = &sfpS9
+var CreateRule_Interval = &s589F
+var CreateRule_IntervalUnit = &sNZr8
+var CreateRule_Times = &s5bc7
+var CreateRule_CronExpression = &svubb
+var CreateRule_Scripts = &sJkKQ
+
+var _CronExpression = &szfvY
+
+var CrossRegionCopyAction = &s8VyF
+var CrossRegionCopyAction_Target = &s0Pjl
+var CrossRegionCopyAction_EncryptionConfiguration = &syLWM
+var CrossRegionCopyAction_RetainRule = &sILMt
+
+var _CrossRegionCopyActionList = &sJdj8
+var _CrossRegionCopyActionList_member = &siNnf
+
+var CrossRegionCopyConfiguration = &shrgE
+var CrossRegionCopyConfiguration_CopyInterval = &sCYtm
+var CrossRegionCopyConfiguration_Destinations = &slXQl
+
+var CrossRegionCopyDeprecateRule = &s9X6O
+var CrossRegionCopyDeprecateRule_Interval = &snfWG
+var CrossRegionCopyDeprecateRule_IntervalUnit = &sJY0m
+
+var _CrossRegionCopyDestinationList = &srSXs
+var _CrossRegionCopyDestinationList_member = &sEPSn
+
+var CrossRegionCopyRetainRule = &siQDY
+var CrossRegionCopyRetainRule_Interval = &sYzNT
+var CrossRegionCopyRetainRule_IntervalUnit = &seGSO
+
+var CrossRegionCopyRule = &scZRC
+var CrossRegionCopyRule_TargetRegion = &sFMub
+var CrossRegionCopyRule_Target = &sfx6A
+var CrossRegionCopyRule_Encrypted = &sa6H7
+var CrossRegionCopyRule_CmkArn = &sXLh4
+var CrossRegionCopyRule_CopyTags = &sijb9
+var CrossRegionCopyRule_RetainRule = &stQsm
+var CrossRegionCopyRule_DeprecateRule = &sDGem
+
+var _CrossRegionCopyRules = &sWkzC
+var _CrossRegionCopyRules_member = &ss55i
+
+var CrossRegionCopyTarget = &s2fZa
+var CrossRegionCopyTarget_TargetRegion = &s5Sc6
+
+var _CrossRegionCopyTargetList = &s5mBd
+var _CrossRegionCopyTargetList_member = &sFeBt
+
+var DefaultPoliciesTypeValues = &sqWrT
+var DefaultPoliciesTypeValues_VOLUME = &swonq
+var DefaultPoliciesTypeValues_INSTANCE = &s6EzP
+var DefaultPoliciesTypeValues_ALL = &sncJy
+
+var _DefaultPolicy = &sgvvp
+
+var DefaultPolicyTypeValues = &sI9dO
+var DefaultPolicyTypeValues_VOLUME = &sxBZ0
+var DefaultPolicyTypeValues_INSTANCE = &s8vBq
+
+var DeprecateRule = &sgzBc
+var DeprecateRule_Count = &sW1pH
+var DeprecateRule_Interval = &sYBiT
+var DeprecateRule_IntervalUnit = &srGnI
+
+var _DescriptionRegex = &sVqFf
+
+var _Encrypted = &szGjJ
+
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_Encrypted = &sDXsd
+var EncryptionConfiguration_CmkArn = &saMb1
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var EventParameters = &sf4O3
+var EventParameters_EventType = &sNpWj
+var EventParameters_SnapshotOwner = &sDQ9g
+var EventParameters_DescriptionRegex = &seLEy
+
+var EventSource = &s1TZv
+var EventSource_Type = &sISpK
+var EventSource_Parameters = &scm1o
+
+var EventSourceValues = &sh3fU
+var EventSourceValues_MANAGED_CWE = &sFbNL
+
+var EventTypeValues = &ss3Bf
+var EventTypeValues_SHARE_SNAPSHOT = &syNFc
+
+var _ExcludeBootVolume = &sEtUK
+
+var _ExcludeBootVolumes = &sidDk
+
+var _ExcludeDataVolumeTagList = &sC80n
+var _ExcludeDataVolumeTagList_member = &sjkJW
+
+var _ExcludeTagsList = &sAASC
+var _ExcludeTagsList_member = &ss2pz
+
+var _ExcludeVolumeTypesList = &sikV8
+var _ExcludeVolumeTypesList_member = &sP3mn
+
+var Exclusions = &sadAQ
+var Exclusions_ExcludeBootVolumes = &sZxX9
+var Exclusions_ExcludeVolumeTypes = &s9Z82
+var Exclusions_ExcludeTags = &scYUZ
+
+var _ExecuteOperationOnScriptFailure = &sU2vA
+
+var _ExecutionHandler = &scnya
+
+var ExecutionHandlerServiceValues = &sza4i
+var ExecutionHandlerServiceValues_AWS_SYSTEMS_MANAGER = &sRrLb
+
+var _ExecutionRoleArn = &s8l7X
+
+var _ExtendDeletion = &sCPcG
+
+var FastRestoreRule = &sjfvy
+var FastRestoreRule_Count = &sRnZK
+var FastRestoreRule_Interval = &sDFwR
+var FastRestoreRule_IntervalUnit = &spDCp
+var FastRestoreRule_AvailabilityZones = &swQVo
+var FastRestoreRule_AvailabilityZoneIds = &s7rBu
+
+var GettablePolicyStateValues = &sOb8f
+var GettablePolicyStateValues_ENABLED = &svTX7
+var GettablePolicyStateValues_DISABLED = &sogb9
+var GettablePolicyStateValues_ERROR = &scaTi
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+var InternalServerException_Code = &syZom
+
+var _Interval = &snbsU
+
+var IntervalUnitValues = &sLky7
+var IntervalUnitValues_HOURS = &schad
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+var InvalidRequestException_Code = &svxAd
+var InvalidRequestException_RequiredParameters = &s2ced
+var InvalidRequestException_MutuallyExclusiveParameters = &swXm0
+
+var LifecyclePolicy = &sqqCT
+var LifecyclePolicy_PolicyId = &siol7
+var LifecyclePolicy_Description = &sd3mB
+var LifecyclePolicy_State = &sqIzM
+var LifecyclePolicy_StatusMessage = &spCg9
+var LifecyclePolicy_ExecutionRoleArn = &sfmpj
+var LifecyclePolicy_DateCreated = &sbXXA
+var LifecyclePolicy_DateModified = &sRufF
+var LifecyclePolicy_PolicyDetails = &sS4bh
+var LifecyclePolicy_Tags = &swpdk
+var LifecyclePolicy_PolicyArn = &sXbjP
+var LifecyclePolicy_DefaultPolicy = &srMov
+var LifecyclePolicy_PolicyClass = &swpHn
+
+var LifecyclePolicySummary = &skbLk
+var LifecyclePolicySummary_PolicyId = &sLvA2
+var LifecyclePolicySummary_Description = &sqqIZ
+var LifecyclePolicySummary_State = &scNhn
+var LifecyclePolicySummary_Tags = &s4MYr
+var LifecyclePolicySummary_PolicyType = &seT8K
+var LifecyclePolicySummary_DefaultPolicy = &sRPof
+var LifecyclePolicySummary_PolicyClass = &sX9jZ
+
+var _LifecyclePolicySummaryList = &sgiCZ
+var _LifecyclePolicySummaryList_member = &spirs
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+var LimitExceededException_Code = &srXKc
+var LimitExceededException_ResourceType = &sczXH
+
+var LocationValues = &sIcjr
+var LocationValues_CLOUD = &sm9EZ
+var LocationValues_OUTPOST_LOCAL = &sqkMM
+var LocationValues_LOCAL_ZONE = &s42BX
+
+var _NoReboot = &srdz6
+
+var _Parameter = &s1q3u
+
+var _ParameterList = &svB2M
+var _ParameterList_member = &sDGen
+
+var Parameters = &skmjC
+var Parameters_ExcludeBootVolume = &su7zp
+var Parameters_NoReboot = &sMpOa
+var Parameters_ExcludeDataVolumeTags = &s6Ovp
+
+var _PolicyArn = &sE8uE
+
+var PolicyClassValues = &s2lQi
+var PolicyClassValues_MULTI_AVAILABILITY_ZONE_POLICY = &s1iOc
+
+var _PolicyDescription = &sRw9t
+
+var PolicyDetails = &sZgOy
+var PolicyDetails_PolicyType = &somBM
+var PolicyDetails_ResourceTypes = &sMoAK
+var PolicyDetails_ResourceLocations = &sMBaZ
+var PolicyDetails_TargetTags = &sUp7k
+var PolicyDetails_Schedules = &sKu7A
+var PolicyDetails_Parameters = &sJ8QQ
+var PolicyDetails_EventSource = &s8eYF
+var PolicyDetails_Actions = &sjkZt
+var PolicyDetails_PolicyLanguage = &sUaTf
+var PolicyDetails_ResourceType = &sCWSB
+var PolicyDetails_CreateInterval = &s8yG7
+var PolicyDetails_RetainInterval = &sADvi
+var PolicyDetails_CopyTags = &sYeoe
+var PolicyDetails_CrossRegionCopyTargets = &sh5zr
+var PolicyDetails_CrossRegionCopyConfiguration = &sNsQo
+var PolicyDetails_ExtendDeletion = &sWEjz
+var PolicyDetails_Exclusions = &sEZrU
+
+var _PolicyId = &sIkLb
+
+var _PolicyIdList = &sr3Dx
+var _PolicyIdList_member = &sU9CC
+
+var PolicyLanguageValues = &sODOq
+var PolicyLanguageValues_SIMPLIFIED = &sAkqw
+var PolicyLanguageValues_STANDARD = &sqW8V
+
+var PolicyTypeValues = &sIndV
+var PolicyTypeValues_EBS_SNAPSHOT_MANAGEMENT = &sNInU
+var PolicyTypeValues_IMAGE_MANAGEMENT = &s8gPz
+var PolicyTypeValues_EVENT_BASED_POLICY = &sEHpS
+
+var _ResourceLocationList = &sWbCH
+var _ResourceLocationList_member = &suNeO
+
+var ResourceLocationValues = &spYMG
+var ResourceLocationValues_CLOUD = &sTUbA
+var ResourceLocationValues_OUTPOST = &snfdh
+var ResourceLocationValues_LOCAL_ZONE = &sSHyC
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_Code = &s40ow
+var ResourceNotFoundException_ResourceType = &szgDS
+var ResourceNotFoundException_ResourceIds = &sApkp
+
+var ResourceTypeValues = &szgJf
+var ResourceTypeValues_VOLUME = &swUWn
+var ResourceTypeValues_INSTANCE = &sEWnb
+
+var _ResourceTypeValuesList = &syA5y
+var _ResourceTypeValuesList_member = &styXU
+
+var _RetainInterval = &sNWSU
+
+var RetainRule = &skZL0
+var RetainRule_Count = &sGL04
+var RetainRule_Interval = &sya0n
+var RetainRule_IntervalUnit = &sQNhx
+
+var RetentionArchiveTier = &sGyk1
+var RetentionArchiveTier_Count = &sDAYo
+var RetentionArchiveTier_Interval = &srFYf
+var RetentionArchiveTier_IntervalUnit = &sNg1Z
+
+var RetentionIntervalUnitValues = &sn2b0
+var RetentionIntervalUnitValues_DAYS = &sEcPV
+var RetentionIntervalUnitValues_WEEKS = &slr8e
+var RetentionIntervalUnitValues_MONTHS = &spc24
+var RetentionIntervalUnitValues_YEARS = &snD7Z
+
+var Schedule = &s70CE
+var Schedule_Name = &s1z1x
+var Schedule_CopyTags = &sc8Np
+var Schedule_TagsToAdd = &sxESF
+var Schedule_VariableTags = &sJOgJ
+var Schedule_CreateRule = &sCVOg
+var Schedule_RetainRule = &s83LN
+var Schedule_FastRestoreRule = &sVPVb
+var Schedule_CrossRegionCopyRules = &s2Gqk
+var Schedule_ShareRules = &sTLVX
+var Schedule_DeprecateRule = &sw8F2
+var Schedule_ArchiveRule = &sjIO2
+
+var _ScheduleList = &scCbR
+var _ScheduleList_member = &sWfbd
+
+var _ScheduleName = &s8sr5
+
+var Script = &srx2R
+var Script_Stages = &sk7nn
+var Script_ExecutionHandlerService = &s5jBu
+var Script_ExecutionHandler = &se1VW
+var Script_ExecuteOperationOnScriptFailure = &sugev
+var Script_ExecutionTimeout = &sUBlz
+var Script_MaximumRetryCount = &sAoVS
+
+var _ScriptExecutionTimeout = &sz9m4
+
+var _ScriptMaximumRetryCount = &smrML
+
+var _ScriptsList = &srLs2
+var _ScriptsList_member = &sZi6S
+
+var SettablePolicyStateValues = &sm4ql
+var SettablePolicyStateValues_ENABLED = &sJWNi
+var SettablePolicyStateValues_DISABLED = &std1l
+
+var ShareRule = &sg9vB
+var ShareRule_TargetAccounts = &sKnj6
+var ShareRule_UnshareInterval = &srg5G
+var ShareRule_UnshareIntervalUnit = &sELkd
+
+var _ShareRules = &sHA4J
+var _ShareRules_member = &s6Fot
+
+var _ShareTargetAccountList = &sCfdP
+var _ShareTargetAccountList_member = &sqvI8
+
+var _SnapshotOwnerList = &s3pT3
+var _SnapshotOwnerList_member = &szdpP
+
+var _StagesList = &sOGs4
+var _StagesList_member = &sMy87
+
+var StageValues = &sjOBV
+var StageValues_PRE = &s59PB
+var StageValues_POST = &sV1sp
+
+var _StandardTierRetainRuleCount = &sJZys
+
+var _StandardTierRetainRuleInterval = &sZ0K9
+
+var _StatusMessage = &sbS30
+
+var _String = &sLdlk
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagFilter = &sxqZt
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagsToAddFilterList = &sbFNO
+var _TagsToAddFilterList_member = &sYbee
+
+var _TagsToAddList = &sml5N
+var _TagsToAddList_member = &sjaOQ
+
+var _TagValue = &sH8rv
+
+var _Target = &sh94q
+
+var _TargetRegion = &sYguC
+
+var _TargetTagList = &sFIyr
+var _TargetTagList_member = &sjNqT
+
+var _TargetTagsFilterList = &sjnrJ
+var _TargetTagsFilterList_member = &sztbF
+
+var _Time = &slmv1
+
+var _TimesList = &skX8g
+var _TimesList_member = &sSiKl
+
+var _Timestamp = &snIVj
+
+var _VariableTagsList = &sGhrR
+var _VariableTagsList_member = &sVFDQ
+
+var _VolumeTypeValues = &sqR1x
+
+var CreateLifecyclePolicyRequest = &sBlS0
+var CreateLifecyclePolicyRequest_ExecutionRoleArn = &snaQZ
+var CreateLifecyclePolicyRequest_Description = &sZngg
+var CreateLifecyclePolicyRequest_State = &s0jcI
+var CreateLifecyclePolicyRequest_PolicyDetails = &sttNb
+var CreateLifecyclePolicyRequest_Tags = &suDBp
+var CreateLifecyclePolicyRequest_DefaultPolicy = &sbCRp
+var CreateLifecyclePolicyRequest_PolicyClass = &sMxWz
+var CreateLifecyclePolicyRequest_CreateInterval = &s6i0z
+var CreateLifecyclePolicyRequest_RetainInterval = &sHeLg
+var CreateLifecyclePolicyRequest_CopyTags = &sQtCi
+var CreateLifecyclePolicyRequest_ExtendDeletion = &shVYP
+var CreateLifecyclePolicyRequest_CrossRegionCopyTargets = &s2XpL
+var CreateLifecyclePolicyRequest_CrossRegionCopyConfiguration = &sP2Lu
+var CreateLifecyclePolicyRequest_Exclusions = &sd8kQ
+
+var CreateLifecyclePolicyResponse = &sZZCK
+var CreateLifecyclePolicyResponse_PolicyId = &sngq5
+
+var DeleteLifecyclePolicyRequest = &sODyc
+var DeleteLifecyclePolicyRequest_PolicyId = &sOsAd
+
+var DeleteLifecyclePolicyResponse = &s6mO0
+
+var GetLifecyclePoliciesRequest = &sJNtt
+var GetLifecyclePoliciesRequest_PolicyIds = &sQfp0
+var GetLifecyclePoliciesRequest_State = &skcZv
+var GetLifecyclePoliciesRequest_ResourceTypes = &s67Hh
+var GetLifecyclePoliciesRequest_TargetTags = &svHiS
+var GetLifecyclePoliciesRequest_TagsToAdd = &szQN3
+var GetLifecyclePoliciesRequest_DefaultPolicyType = &sLmPY
+var GetLifecyclePoliciesRequest_PolicyClass = &sjLsq
+
+var GetLifecyclePoliciesResponse = &swvfH
+var GetLifecyclePoliciesResponse_Policies = &slcbp
+
+var GetLifecyclePolicyRequest = &sVAX2
+var GetLifecyclePolicyRequest_PolicyId = &so4Gi
+
+var GetLifecyclePolicyResponse = &sxhQ0
+var GetLifecyclePolicyResponse_Policy = &sKQmT
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateLifecyclePolicyRequest = &sCCtm
+var UpdateLifecyclePolicyRequest_PolicyId = &sJmEL
+var UpdateLifecyclePolicyRequest_ExecutionRoleArn = &sWBMi
+var UpdateLifecyclePolicyRequest_State = &szrJR
+var UpdateLifecyclePolicyRequest_Description = &sevnX
+var UpdateLifecyclePolicyRequest_PolicyDetails = &spCvj
+var UpdateLifecyclePolicyRequest_CreateInterval = &sYO5d
+var UpdateLifecyclePolicyRequest_RetainInterval = &sWNej
+var UpdateLifecyclePolicyRequest_CopyTags = &skKPp
+var UpdateLifecyclePolicyRequest_ExtendDeletion = &skYrk
+var UpdateLifecyclePolicyRequest_CrossRegionCopyTargets = &sLIYt
+var UpdateLifecyclePolicyRequest_CrossRegionCopyConfiguration = &szJIY
+var UpdateLifecyclePolicyRequest_Exclusions = &sCD5l
+
+var UpdateLifecyclePolicyResponse = &sdv1j
+
+var Dlm_20180112 = &smithy.ServiceSchema{Schema: &shN3v, Version: "2018-01-12"}

@@ -6,21 +6,30 @@ import (
 	smithy "github.com/aws/smithy-go"
 )
 
-var (
-	eNonQueryCompatibleOperation      smithy.SchemaExtensions
-	e_NonQueryCompatibleRpcV2Protocol smithy.SchemaExtensions
+const ns = "aws.protocoltests.rpcv2cbor"
+
+const (
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
 )
 
-var (
-	iNonQueryCompatibleOperation      = smithy.ShapeName{Namespace: "aws.protocoltests.rpcv2cbor", Name: "NonQueryCompatibleOperation"}
-	i_NonQueryCompatibleRpcV2Protocol = smithy.ShapeName{Namespace: "aws.protocoltests.rpcv2cbor", Name: "NonQueryCompatibleRpcV2Protocol"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
 
-var sNonQueryCompatibleOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNonQueryCompatibleOperation, Type: smithy.ShapeTypeOperation, Ext: &eNonQueryCompatibleOperation})
-var s_NonQueryCompatibleRpcV2Protocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonQueryCompatibleRpcV2Protocol, Type: smithy.ShapeTypeService, Ext: &e_NonQueryCompatibleRpcV2Protocol})
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var NonQueryCompatibleOperation = &sNonQueryCompatibleOperation
+var eYvda,
+	eS1EY smithy.SchemaExtensions
 
-var _NonQueryCompatibleRpcV2Protocol = &s_NonQueryCompatibleRpcV2Protocol
+var iYvda = n("NonQueryCompatibleOperation")
+var iS1EY = n("NonQueryCompatibleRpcV2Protocol")
 
-var NonQueryCompatibleRpcV2Protocol = &smithy.ServiceSchema{Schema: &s_NonQueryCompatibleRpcV2Protocol, Version: "2025-06-20"}
+var sYvda = s(&iYvda, nil, nil, kO, &eYvda)
+var sS1EY = s(&iS1EY, nil, nil, kV, &eS1EY)
+
+var NonQueryCompatibleOperation = &sYvda
+
+var _NonQueryCompatibleRpcV2Protocol = &sS1EY
+
+var NonQueryCompatibleRpcV2Protocol = &smithy.ServiceSchema{Schema: &sS1EY, Version: "2025-06-20"}

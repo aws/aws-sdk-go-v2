@@ -7,5328 +7,4532 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchCheckLayerAvailability                                                smithy.SchemaExtensions
-	eBatchDeleteImage                                                           smithy.SchemaExtensions
-	eBatchGetImage                                                              smithy.SchemaExtensions
-	eBatchGetRepositoryScanningConfiguration                                    smithy.SchemaExtensions
-	eCompleteLayerUpload                                                        smithy.SchemaExtensions
-	eCreatePullThroughCacheRule                                                 smithy.SchemaExtensions
-	eCreateRepository                                                           smithy.SchemaExtensions
-	eCreateRepositoryCreationTemplate                                           smithy.SchemaExtensions
-	eDeleteLifecyclePolicy                                                      smithy.SchemaExtensions
-	eDeletePullThroughCacheRule                                                 smithy.SchemaExtensions
-	eDeleteRegistryPolicy                                                       smithy.SchemaExtensions
-	eDeleteRepository                                                           smithy.SchemaExtensions
-	eDeleteRepositoryCreationTemplate                                           smithy.SchemaExtensions
-	eDeleteRepositoryPolicy                                                     smithy.SchemaExtensions
-	eDeleteSigningConfiguration                                                 smithy.SchemaExtensions
-	eDeregisterPullTimeUpdateExclusion                                          smithy.SchemaExtensions
-	eDescribeImageReplicationStatus                                             smithy.SchemaExtensions
-	eDescribeImages                                                             smithy.SchemaExtensions
-	eDescribeImageScanFindings                                                  smithy.SchemaExtensions
-	eDescribeImageSigningStatus                                                 smithy.SchemaExtensions
-	eDescribePullThroughCacheRules                                              smithy.SchemaExtensions
-	eDescribeRegistry                                                           smithy.SchemaExtensions
-	eDescribeReplicationBackfillResults                                         smithy.SchemaExtensions
-	eDescribeRepositories                                                       smithy.SchemaExtensions
-	eDescribeRepositoryCreationTemplates                                        smithy.SchemaExtensions
-	eGetAccountSetting                                                          smithy.SchemaExtensions
-	eGetAuthorizationToken                                                      smithy.SchemaExtensions
-	eGetDownloadUrlForLayer                                                     smithy.SchemaExtensions
-	eGetLifecyclePolicy                                                         smithy.SchemaExtensions
-	eGetLifecyclePolicyPreview                                                  smithy.SchemaExtensions
-	eGetRegistryPolicy                                                          smithy.SchemaExtensions
-	eGetRegistryScanningConfiguration                                           smithy.SchemaExtensions
-	eGetRepositoryPolicy                                                        smithy.SchemaExtensions
-	eGetSigningConfiguration                                                    smithy.SchemaExtensions
-	eInitiateLayerUpload                                                        smithy.SchemaExtensions
-	eListImageReferrers                                                         smithy.SchemaExtensions
-	eListImages                                                                 smithy.SchemaExtensions
-	eListPullTimeUpdateExclusions                                               smithy.SchemaExtensions
-	eListReplicationBackfills                                                   smithy.SchemaExtensions
-	eListTagsForResource                                                        smithy.SchemaExtensions
-	ePutAccountSetting                                                          smithy.SchemaExtensions
-	ePutImage                                                                   smithy.SchemaExtensions
-	ePutImageScanningConfiguration                                              smithy.SchemaExtensions
-	ePutImageTagMutability                                                      smithy.SchemaExtensions
-	ePutLifecyclePolicy                                                         smithy.SchemaExtensions
-	ePutRegistryPolicy                                                          smithy.SchemaExtensions
-	ePutRegistryScanningConfiguration                                           smithy.SchemaExtensions
-	ePutReplicationConfiguration                                                smithy.SchemaExtensions
-	ePutSigningConfiguration                                                    smithy.SchemaExtensions
-	eRegisterPullTimeUpdateExclusion                                            smithy.SchemaExtensions
-	eSetRepositoryPolicy                                                        smithy.SchemaExtensions
-	eStartImageScan                                                             smithy.SchemaExtensions
-	eStartLifecyclePolicyPreview                                                smithy.SchemaExtensions
-	eStartReplicationBackfill                                                   smithy.SchemaExtensions
-	eStopReplicationBackfill                                                    smithy.SchemaExtensions
-	eTagResource                                                                smithy.SchemaExtensions
-	eUntagResource                                                              smithy.SchemaExtensions
-	eUpdateImageStorageClass                                                    smithy.SchemaExtensions
-	eUpdatePullThroughCacheRule                                                 smithy.SchemaExtensions
-	eUpdateRepositoryCreationTemplate                                           smithy.SchemaExtensions
-	eUploadLayerPart                                                            smithy.SchemaExtensions
-	eValidatePullThroughCacheRule                                               smithy.SchemaExtensions
-	e_AmazonEC2ContainerRegistry_V20150921                                      smithy.SchemaExtensions
-	e_AccountSettingName                                                        smithy.SchemaExtensions
-	e_AccountSettingValue                                                       smithy.SchemaExtensions
-	e_Annotations                                                               smithy.SchemaExtensions
-	e_Annotations_key                                                           smithy.SchemaExtensions
-	e_Annotations_value                                                         smithy.SchemaExtensions
-	e_Arch                                                                      smithy.SchemaExtensions
-	e_Arn                                                                       smithy.SchemaExtensions
-	eArtifactStatus                                                             smithy.SchemaExtensions
-	eArtifactStatus_ACTIVE                                                      smithy.SchemaExtensions
-	eArtifactStatus_ARCHIVED                                                    smithy.SchemaExtensions
-	eArtifactStatus_ACTIVATING                                                  smithy.SchemaExtensions
-	eArtifactStatusFilter                                                       smithy.SchemaExtensions
-	eArtifactStatusFilter_ACTIVE                                                smithy.SchemaExtensions
-	eArtifactStatusFilter_ARCHIVED                                              smithy.SchemaExtensions
-	eArtifactStatusFilter_ACTIVATING                                            smithy.SchemaExtensions
-	eArtifactStatusFilter_ANY                                                   smithy.SchemaExtensions
-	e_ArtifactType                                                              smithy.SchemaExtensions
-	e_ArtifactTypeList                                                          smithy.SchemaExtensions
-	e_ArtifactTypeList_member                                                   smithy.SchemaExtensions
-	eAttribute                                                                  smithy.SchemaExtensions
-	eAttribute_key                                                              smithy.SchemaExtensions
-	eAttribute_value                                                            smithy.SchemaExtensions
-	e_AttributeKey                                                              smithy.SchemaExtensions
-	e_AttributeList                                                             smithy.SchemaExtensions
-	e_AttributeList_member                                                      smithy.SchemaExtensions
-	e_AttributeValue                                                            smithy.SchemaExtensions
-	e_Author                                                                    smithy.SchemaExtensions
-	eAuthorizationData                                                          smithy.SchemaExtensions
-	eAuthorizationData_authorizationToken                                       smithy.SchemaExtensions
-	eAuthorizationData_expiresAt                                                smithy.SchemaExtensions
-	eAuthorizationData_proxyEndpoint                                            smithy.SchemaExtensions
-	e_AuthorizationDataList                                                     smithy.SchemaExtensions
-	e_AuthorizationDataList_member                                              smithy.SchemaExtensions
-	eAwsEcrContainerImageDetails                                                smithy.SchemaExtensions
-	eAwsEcrContainerImageDetails_architecture                                   smithy.SchemaExtensions
-	eAwsEcrContainerImageDetails_author                                         smithy.SchemaExtensions
-	eAwsEcrContainerImageDetails_imageHash                                      smithy.SchemaExtensions
-	eAwsEcrContainerImageDetails_imageTags                                      smithy.SchemaExtensions
-	eAwsEcrContainerImageDetails_platform                                       smithy.SchemaExtensions
-	eAwsEcrContainerImageDetails_pushedAt                                       smithy.SchemaExtensions
-	eAwsEcrContainerImageDetails_lastInUseAt                                    smithy.SchemaExtensions
-	eAwsEcrContainerImageDetails_inUseCount                                     smithy.SchemaExtensions
-	eAwsEcrContainerImageDetails_registry                                       smithy.SchemaExtensions
-	eAwsEcrContainerImageDetails_repositoryName                                 smithy.SchemaExtensions
-	e_Base64                                                                    smithy.SchemaExtensions
-	e_BaseScore                                                                 smithy.SchemaExtensions
-	e_BatchedOperationLayerDigest                                               smithy.SchemaExtensions
-	e_BatchedOperationLayerDigestList                                           smithy.SchemaExtensions
-	e_BatchedOperationLayerDigestList_member                                    smithy.SchemaExtensions
-	eBlockedByOrganizationPolicyException                                       smithy.SchemaExtensions
-	eBlockedByOrganizationPolicyException_message                               smithy.SchemaExtensions
-	e_CreationTimestamp                                                         smithy.SchemaExtensions
-	e_CredentialArn                                                             smithy.SchemaExtensions
-	e_CustomRoleArn                                                             smithy.SchemaExtensions
-	eCvssScore                                                                  smithy.SchemaExtensions
-	eCvssScore_baseScore                                                        smithy.SchemaExtensions
-	eCvssScore_scoringVector                                                    smithy.SchemaExtensions
-	eCvssScore_source                                                           smithy.SchemaExtensions
-	eCvssScore_version                                                          smithy.SchemaExtensions
-	eCvssScoreAdjustment                                                        smithy.SchemaExtensions
-	eCvssScoreAdjustment_metric                                                 smithy.SchemaExtensions
-	eCvssScoreAdjustment_reason                                                 smithy.SchemaExtensions
-	e_CvssScoreAdjustmentList                                                   smithy.SchemaExtensions
-	e_CvssScoreAdjustmentList_member                                            smithy.SchemaExtensions
-	eCvssScoreDetails                                                           smithy.SchemaExtensions
-	eCvssScoreDetails_adjustments                                               smithy.SchemaExtensions
-	eCvssScoreDetails_score                                                     smithy.SchemaExtensions
-	eCvssScoreDetails_scoreSource                                               smithy.SchemaExtensions
-	eCvssScoreDetails_scoringVector                                             smithy.SchemaExtensions
-	eCvssScoreDetails_version                                                   smithy.SchemaExtensions
-	e_CvssScoreList                                                             smithy.SchemaExtensions
-	e_CvssScoreList_member                                                      smithy.SchemaExtensions
-	e_Date                                                                      smithy.SchemaExtensions
-	eDeleteReplication                                                          smithy.SchemaExtensions
-	eDeleteReplication_enabled                                                  smithy.SchemaExtensions
-	e_DeleteReplicationFlag                                                     smithy.SchemaExtensions
-	eDescribeImagesFilter                                                       smithy.SchemaExtensions
-	eDescribeImagesFilter_tagStatus                                             smithy.SchemaExtensions
-	eDescribeImagesFilter_imageStatus                                           smithy.SchemaExtensions
-	eEmptyUploadException                                                       smithy.SchemaExtensions
-	eEmptyUploadException_message                                               smithy.SchemaExtensions
-	eEncryptionConfiguration                                                    smithy.SchemaExtensions
-	eEncryptionConfiguration_encryptionType                                     smithy.SchemaExtensions
-	eEncryptionConfiguration_kmsKey                                             smithy.SchemaExtensions
-	eEncryptionConfigurationForRepositoryCreationTemplate                       smithy.SchemaExtensions
-	eEncryptionConfigurationForRepositoryCreationTemplate_encryptionType        smithy.SchemaExtensions
-	eEncryptionConfigurationForRepositoryCreationTemplate_kmsKey                smithy.SchemaExtensions
-	eEncryptionType                                                             smithy.SchemaExtensions
-	eEncryptionType_AES256                                                      smithy.SchemaExtensions
-	eEncryptionType_KMS                                                         smithy.SchemaExtensions
-	eEncryptionType_KMS_DSSE                                                    smithy.SchemaExtensions
-	eEnhancedImageScanFinding                                                   smithy.SchemaExtensions
-	eEnhancedImageScanFinding_awsAccountId                                      smithy.SchemaExtensions
-	eEnhancedImageScanFinding_description                                       smithy.SchemaExtensions
-	eEnhancedImageScanFinding_findingArn                                        smithy.SchemaExtensions
-	eEnhancedImageScanFinding_firstObservedAt                                   smithy.SchemaExtensions
-	eEnhancedImageScanFinding_lastObservedAt                                    smithy.SchemaExtensions
-	eEnhancedImageScanFinding_packageVulnerabilityDetails                       smithy.SchemaExtensions
-	eEnhancedImageScanFinding_remediation                                       smithy.SchemaExtensions
-	eEnhancedImageScanFinding_resources                                         smithy.SchemaExtensions
-	eEnhancedImageScanFinding_score                                             smithy.SchemaExtensions
-	eEnhancedImageScanFinding_scoreDetails                                      smithy.SchemaExtensions
-	eEnhancedImageScanFinding_severity                                          smithy.SchemaExtensions
-	eEnhancedImageScanFinding_status                                            smithy.SchemaExtensions
-	eEnhancedImageScanFinding_title                                             smithy.SchemaExtensions
-	eEnhancedImageScanFinding_type                                              smithy.SchemaExtensions
-	eEnhancedImageScanFinding_updatedAt                                         smithy.SchemaExtensions
-	eEnhancedImageScanFinding_fixAvailable                                      smithy.SchemaExtensions
-	eEnhancedImageScanFinding_exploitAvailable                                  smithy.SchemaExtensions
-	e_EnhancedImageScanFindingList                                              smithy.SchemaExtensions
-	e_EnhancedImageScanFindingList_member                                       smithy.SchemaExtensions
-	e_Epoch                                                                     smithy.SchemaExtensions
-	e_EvaluationTimestamp                                                       smithy.SchemaExtensions
-	e_ExceptionMessage                                                          smithy.SchemaExtensions
-	eExclusionAlreadyExistsException                                            smithy.SchemaExtensions
-	eExclusionAlreadyExistsException_message                                    smithy.SchemaExtensions
-	eExclusionNotFoundException                                                 smithy.SchemaExtensions
-	eExclusionNotFoundException_message                                         smithy.SchemaExtensions
-	e_ExpirationTimestamp                                                       smithy.SchemaExtensions
-	e_ExploitAvailable                                                          smithy.SchemaExtensions
-	e_FiftyMaxResults                                                           smithy.SchemaExtensions
-	e_FilePath                                                                  smithy.SchemaExtensions
-	e_FindingArn                                                                smithy.SchemaExtensions
-	e_FindingDescription                                                        smithy.SchemaExtensions
-	e_FindingName                                                               smithy.SchemaExtensions
-	eFindingSeverity                                                            smithy.SchemaExtensions
-	eFindingSeverity_INFORMATIONAL                                              smithy.SchemaExtensions
-	eFindingSeverity_LOW                                                        smithy.SchemaExtensions
-	eFindingSeverity_MEDIUM                                                     smithy.SchemaExtensions
-	eFindingSeverity_HIGH                                                       smithy.SchemaExtensions
-	eFindingSeverity_CRITICAL                                                   smithy.SchemaExtensions
-	eFindingSeverity_UNDEFINED                                                  smithy.SchemaExtensions
-	e_FindingSeverityCounts                                                     smithy.SchemaExtensions
-	e_FindingSeverityCounts_key                                                 smithy.SchemaExtensions
-	e_FindingSeverityCounts_value                                               smithy.SchemaExtensions
-	e_FixAvailable                                                              smithy.SchemaExtensions
-	e_FixedInVersion                                                            smithy.SchemaExtensions
-	e_ForceFlag                                                                 smithy.SchemaExtensions
-	e_GetAuthorizationTokenRegistryIdList                                       smithy.SchemaExtensions
-	e_GetAuthorizationTokenRegistryIdList_member                                smithy.SchemaExtensions
-	eImage                                                                      smithy.SchemaExtensions
-	eImage_registryId                                                           smithy.SchemaExtensions
-	eImage_repositoryName                                                       smithy.SchemaExtensions
-	eImage_imageId                                                              smithy.SchemaExtensions
-	eImage_imageManifest                                                        smithy.SchemaExtensions
-	eImage_imageManifestMediaType                                               smithy.SchemaExtensions
-	eImageActionType                                                            smithy.SchemaExtensions
-	eImageActionType_EXPIRE                                                     smithy.SchemaExtensions
-	eImageActionType_TRANSITION                                                 smithy.SchemaExtensions
-	eImageAlreadyExistsException                                                smithy.SchemaExtensions
-	eImageAlreadyExistsException_message                                        smithy.SchemaExtensions
-	eImageArchivedException                                                     smithy.SchemaExtensions
-	eImageArchivedException_message                                             smithy.SchemaExtensions
-	e_ImageCount                                                                smithy.SchemaExtensions
-	eImageDetail                                                                smithy.SchemaExtensions
-	eImageDetail_registryId                                                     smithy.SchemaExtensions
-	eImageDetail_repositoryName                                                 smithy.SchemaExtensions
-	eImageDetail_imageDigest                                                    smithy.SchemaExtensions
-	eImageDetail_imageTags                                                      smithy.SchemaExtensions
-	eImageDetail_imageSizeInBytes                                               smithy.SchemaExtensions
-	eImageDetail_imagePushedAt                                                  smithy.SchemaExtensions
-	eImageDetail_imageScanStatus                                                smithy.SchemaExtensions
-	eImageDetail_imageScanFindingsSummary                                       smithy.SchemaExtensions
-	eImageDetail_imageManifestMediaType                                         smithy.SchemaExtensions
-	eImageDetail_artifactMediaType                                              smithy.SchemaExtensions
-	eImageDetail_lastRecordedPullTime                                           smithy.SchemaExtensions
-	eImageDetail_subjectManifestDigest                                          smithy.SchemaExtensions
-	eImageDetail_imageStatus                                                    smithy.SchemaExtensions
-	eImageDetail_lastArchivedAt                                                 smithy.SchemaExtensions
-	eImageDetail_lastActivatedAt                                                smithy.SchemaExtensions
-	e_ImageDetailList                                                           smithy.SchemaExtensions
-	e_ImageDetailList_member                                                    smithy.SchemaExtensions
-	e_ImageDigest                                                               smithy.SchemaExtensions
-	eImageDigestDoesNotMatchException                                           smithy.SchemaExtensions
-	eImageDigestDoesNotMatchException_message                                   smithy.SchemaExtensions
-	eImageFailure                                                               smithy.SchemaExtensions
-	eImageFailure_imageId                                                       smithy.SchemaExtensions
-	eImageFailure_failureCode                                                   smithy.SchemaExtensions
-	eImageFailure_failureReason                                                 smithy.SchemaExtensions
-	eImageFailureCode                                                           smithy.SchemaExtensions
-	eImageFailureCode_InvalidImageDigest                                        smithy.SchemaExtensions
-	eImageFailureCode_InvalidImageTag                                           smithy.SchemaExtensions
-	eImageFailureCode_ImageTagDoesNotMatchDigest                                smithy.SchemaExtensions
-	eImageFailureCode_ImageNotFound                                             smithy.SchemaExtensions
-	eImageFailureCode_MissingDigestAndTag                                       smithy.SchemaExtensions
-	eImageFailureCode_ImageReferencedByManifestList                             smithy.SchemaExtensions
-	eImageFailureCode_KmsError                                                  smithy.SchemaExtensions
-	eImageFailureCode_UpstreamAccessDenied                                      smithy.SchemaExtensions
-	eImageFailureCode_UpstreamTooManyRequests                                   smithy.SchemaExtensions
-	eImageFailureCode_UpstreamUnavailable                                       smithy.SchemaExtensions
-	eImageFailureCode_ImageInaccessible                                         smithy.SchemaExtensions
-	e_ImageFailureList                                                          smithy.SchemaExtensions
-	e_ImageFailureList_member                                                   smithy.SchemaExtensions
-	e_ImageFailureReason                                                        smithy.SchemaExtensions
-	eImageIdentifier                                                            smithy.SchemaExtensions
-	eImageIdentifier_imageDigest                                                smithy.SchemaExtensions
-	eImageIdentifier_imageTag                                                   smithy.SchemaExtensions
-	e_ImageIdentifierList                                                       smithy.SchemaExtensions
-	e_ImageIdentifierList_member                                                smithy.SchemaExtensions
-	e_ImageList                                                                 smithy.SchemaExtensions
-	e_ImageList_member                                                          smithy.SchemaExtensions
-	e_ImageManifest                                                             smithy.SchemaExtensions
-	eImageNotFoundException                                                     smithy.SchemaExtensions
-	eImageNotFoundException_message                                             smithy.SchemaExtensions
-	eImageReferrer                                                              smithy.SchemaExtensions
-	eImageReferrer_digest                                                       smithy.SchemaExtensions
-	eImageReferrer_mediaType                                                    smithy.SchemaExtensions
-	eImageReferrer_artifactType                                                 smithy.SchemaExtensions
-	eImageReferrer_size                                                         smithy.SchemaExtensions
-	eImageReferrer_annotations                                                  smithy.SchemaExtensions
-	eImageReferrer_artifactStatus                                               smithy.SchemaExtensions
-	e_ImageReferrerList                                                         smithy.SchemaExtensions
-	e_ImageReferrerList_member                                                  smithy.SchemaExtensions
-	eImageReplicationStatus                                                     smithy.SchemaExtensions
-	eImageReplicationStatus_region                                              smithy.SchemaExtensions
-	eImageReplicationStatus_registryId                                          smithy.SchemaExtensions
-	eImageReplicationStatus_status                                              smithy.SchemaExtensions
-	eImageReplicationStatus_failureCode                                         smithy.SchemaExtensions
-	e_ImageReplicationStatusList                                                smithy.SchemaExtensions
-	e_ImageReplicationStatusList_member                                         smithy.SchemaExtensions
-	eImageScanFinding                                                           smithy.SchemaExtensions
-	eImageScanFinding_name                                                      smithy.SchemaExtensions
-	eImageScanFinding_description                                               smithy.SchemaExtensions
-	eImageScanFinding_uri                                                       smithy.SchemaExtensions
-	eImageScanFinding_severity                                                  smithy.SchemaExtensions
-	eImageScanFinding_attributes                                                smithy.SchemaExtensions
-	e_ImageScanFindingList                                                      smithy.SchemaExtensions
-	e_ImageScanFindingList_member                                               smithy.SchemaExtensions
-	eImageScanFindings                                                          smithy.SchemaExtensions
-	eImageScanFindings_imageScanCompletedAt                                     smithy.SchemaExtensions
-	eImageScanFindings_vulnerabilitySourceUpdatedAt                             smithy.SchemaExtensions
-	eImageScanFindings_findingSeverityCounts                                    smithy.SchemaExtensions
-	eImageScanFindings_findings                                                 smithy.SchemaExtensions
-	eImageScanFindings_enhancedFindings                                         smithy.SchemaExtensions
-	eImageScanFindingsSummary                                                   smithy.SchemaExtensions
-	eImageScanFindingsSummary_imageScanCompletedAt                              smithy.SchemaExtensions
-	eImageScanFindingsSummary_vulnerabilitySourceUpdatedAt                      smithy.SchemaExtensions
-	eImageScanFindingsSummary_findingSeverityCounts                             smithy.SchemaExtensions
-	eImageScanningConfiguration                                                 smithy.SchemaExtensions
-	eImageScanningConfiguration_scanOnPush                                      smithy.SchemaExtensions
-	eImageScanStatus                                                            smithy.SchemaExtensions
-	eImageScanStatus_status                                                     smithy.SchemaExtensions
-	eImageScanStatus_description                                                smithy.SchemaExtensions
-	eImageSigningStatus                                                         smithy.SchemaExtensions
-	eImageSigningStatus_signingProfileArn                                       smithy.SchemaExtensions
-	eImageSigningStatus_failureCode                                             smithy.SchemaExtensions
-	eImageSigningStatus_failureReason                                           smithy.SchemaExtensions
-	eImageSigningStatus_status                                                  smithy.SchemaExtensions
-	e_ImageSigningStatusList                                                    smithy.SchemaExtensions
-	e_ImageSigningStatusList_member                                             smithy.SchemaExtensions
-	e_ImageSizeInBytes                                                          smithy.SchemaExtensions
-	eImageStatus                                                                smithy.SchemaExtensions
-	eImageStatus_ACTIVE                                                         smithy.SchemaExtensions
-	eImageStatus_ARCHIVED                                                       smithy.SchemaExtensions
-	eImageStatus_ACTIVATING                                                     smithy.SchemaExtensions
-	eImageStatusFilter                                                          smithy.SchemaExtensions
-	eImageStatusFilter_ACTIVE                                                   smithy.SchemaExtensions
-	eImageStatusFilter_ARCHIVED                                                 smithy.SchemaExtensions
-	eImageStatusFilter_ACTIVATING                                               smithy.SchemaExtensions
-	eImageStatusFilter_ANY                                                      smithy.SchemaExtensions
-	eImageStorageClassUpdateNotSupportedException                               smithy.SchemaExtensions
-	eImageStorageClassUpdateNotSupportedException_message                       smithy.SchemaExtensions
-	e_ImageTag                                                                  smithy.SchemaExtensions
-	eImageTagAlreadyExistsException                                             smithy.SchemaExtensions
-	eImageTagAlreadyExistsException_message                                     smithy.SchemaExtensions
-	e_ImageTagList                                                              smithy.SchemaExtensions
-	e_ImageTagList_member                                                       smithy.SchemaExtensions
-	eImageTagMutability                                                         smithy.SchemaExtensions
-	eImageTagMutability_MUTABLE                                                 smithy.SchemaExtensions
-	eImageTagMutability_IMMUTABLE                                               smithy.SchemaExtensions
-	eImageTagMutability_IMMUTABLE_WITH_EXCLUSION                                smithy.SchemaExtensions
-	eImageTagMutability_MUTABLE_WITH_EXCLUSION                                  smithy.SchemaExtensions
-	eImageTagMutabilityExclusionFilter                                          smithy.SchemaExtensions
-	eImageTagMutabilityExclusionFilter_filterType                               smithy.SchemaExtensions
-	eImageTagMutabilityExclusionFilter_filter                                   smithy.SchemaExtensions
-	e_ImageTagMutabilityExclusionFilters                                        smithy.SchemaExtensions
-	e_ImageTagMutabilityExclusionFilters_member                                 smithy.SchemaExtensions
-	eImageTagMutabilityExclusionFilterType                                      smithy.SchemaExtensions
-	eImageTagMutabilityExclusionFilterType_WILDCARD                             smithy.SchemaExtensions
-	e_ImageTagMutabilityExclusionFilterValue                                    smithy.SchemaExtensions
-	e_ImageTagsList                                                             smithy.SchemaExtensions
-	e_ImageTagsList_member                                                      smithy.SchemaExtensions
-	e_InUseCount                                                                smithy.SchemaExtensions
-	eInvalidLayerException                                                      smithy.SchemaExtensions
-	eInvalidLayerException_message                                              smithy.SchemaExtensions
-	eInvalidLayerPartException                                                  smithy.SchemaExtensions
-	eInvalidLayerPartException_registryId                                       smithy.SchemaExtensions
-	eInvalidLayerPartException_repositoryName                                   smithy.SchemaExtensions
-	eInvalidLayerPartException_uploadId                                         smithy.SchemaExtensions
-	eInvalidLayerPartException_lastValidByteReceived                            smithy.SchemaExtensions
-	eInvalidLayerPartException_message                                          smithy.SchemaExtensions
-	eInvalidParameterException                                                  smithy.SchemaExtensions
-	eInvalidParameterException_message                                          smithy.SchemaExtensions
-	eInvalidTagParameterException                                               smithy.SchemaExtensions
-	eInvalidTagParameterException_message                                       smithy.SchemaExtensions
-	e_IsPTCRuleValid                                                            smithy.SchemaExtensions
-	e_KmsError                                                                  smithy.SchemaExtensions
-	eKmsException                                                               smithy.SchemaExtensions
-	eKmsException_message                                                       smithy.SchemaExtensions
-	eKmsException_kmsError                                                      smithy.SchemaExtensions
-	e_KmsKey                                                                    smithy.SchemaExtensions
-	e_KmsKeyForRepositoryCreationTemplate                                       smithy.SchemaExtensions
-	e_LastActivatedAtTimestamp                                                  smithy.SchemaExtensions
-	e_LastArchivedAtTimestamp                                                   smithy.SchemaExtensions
-	eLayer                                                                      smithy.SchemaExtensions
-	eLayer_layerDigest                                                          smithy.SchemaExtensions
-	eLayer_layerAvailability                                                    smithy.SchemaExtensions
-	eLayer_layerSize                                                            smithy.SchemaExtensions
-	eLayer_mediaType                                                            smithy.SchemaExtensions
-	eLayerAlreadyExistsException                                                smithy.SchemaExtensions
-	eLayerAlreadyExistsException_message                                        smithy.SchemaExtensions
-	eLayerAvailability                                                          smithy.SchemaExtensions
-	eLayerAvailability_AVAILABLE                                                smithy.SchemaExtensions
-	eLayerAvailability_UNAVAILABLE                                              smithy.SchemaExtensions
-	eLayerAvailability_ARCHIVED                                                 smithy.SchemaExtensions
-	e_LayerDigest                                                               smithy.SchemaExtensions
-	e_LayerDigestList                                                           smithy.SchemaExtensions
-	e_LayerDigestList_member                                                    smithy.SchemaExtensions
-	eLayerFailure                                                               smithy.SchemaExtensions
-	eLayerFailure_layerDigest                                                   smithy.SchemaExtensions
-	eLayerFailure_failureCode                                                   smithy.SchemaExtensions
-	eLayerFailure_failureReason                                                 smithy.SchemaExtensions
-	eLayerFailureCode                                                           smithy.SchemaExtensions
-	eLayerFailureCode_InvalidLayerDigest                                        smithy.SchemaExtensions
-	eLayerFailureCode_MissingLayerDigest                                        smithy.SchemaExtensions
-	e_LayerFailureList                                                          smithy.SchemaExtensions
-	e_LayerFailureList_member                                                   smithy.SchemaExtensions
-	e_LayerFailureReason                                                        smithy.SchemaExtensions
-	eLayerInaccessibleException                                                 smithy.SchemaExtensions
-	eLayerInaccessibleException_message                                         smithy.SchemaExtensions
-	e_LayerList                                                                 smithy.SchemaExtensions
-	e_LayerList_member                                                          smithy.SchemaExtensions
-	e_LayerPartBlob                                                             smithy.SchemaExtensions
-	eLayerPartTooSmallException                                                 smithy.SchemaExtensions
-	eLayerPartTooSmallException_message                                         smithy.SchemaExtensions
-	e_LayerSizeInBytes                                                          smithy.SchemaExtensions
-	eLayersNotFoundException                                                    smithy.SchemaExtensions
-	eLayersNotFoundException_message                                            smithy.SchemaExtensions
-	eLifecyclePolicyNotFoundException                                           smithy.SchemaExtensions
-	eLifecyclePolicyNotFoundException_message                                   smithy.SchemaExtensions
-	eLifecyclePolicyPreviewFilter                                               smithy.SchemaExtensions
-	eLifecyclePolicyPreviewFilter_tagStatus                                     smithy.SchemaExtensions
-	eLifecyclePolicyPreviewInProgressException                                  smithy.SchemaExtensions
-	eLifecyclePolicyPreviewInProgressException_message                          smithy.SchemaExtensions
-	eLifecyclePolicyPreviewNotFoundException                                    smithy.SchemaExtensions
-	eLifecyclePolicyPreviewNotFoundException_message                            smithy.SchemaExtensions
-	eLifecyclePolicyPreviewResult                                               smithy.SchemaExtensions
-	eLifecyclePolicyPreviewResult_imageTags                                     smithy.SchemaExtensions
-	eLifecyclePolicyPreviewResult_imageDigest                                   smithy.SchemaExtensions
-	eLifecyclePolicyPreviewResult_imagePushedAt                                 smithy.SchemaExtensions
-	eLifecyclePolicyPreviewResult_action                                        smithy.SchemaExtensions
-	eLifecyclePolicyPreviewResult_appliedRulePriority                           smithy.SchemaExtensions
-	eLifecyclePolicyPreviewResult_storageClass                                  smithy.SchemaExtensions
-	e_LifecyclePolicyPreviewResultList                                          smithy.SchemaExtensions
-	e_LifecyclePolicyPreviewResultList_member                                   smithy.SchemaExtensions
-	eLifecyclePolicyPreviewStatus                                               smithy.SchemaExtensions
-	eLifecyclePolicyPreviewStatus_IN_PROGRESS                                   smithy.SchemaExtensions
-	eLifecyclePolicyPreviewStatus_COMPLETE                                      smithy.SchemaExtensions
-	eLifecyclePolicyPreviewStatus_EXPIRED                                       smithy.SchemaExtensions
-	eLifecyclePolicyPreviewStatus_FAILED                                        smithy.SchemaExtensions
-	eLifecyclePolicyPreviewSummary                                              smithy.SchemaExtensions
-	eLifecyclePolicyPreviewSummary_expiringImageTotalCount                      smithy.SchemaExtensions
-	eLifecyclePolicyPreviewSummary_transitioningImageTotalCounts                smithy.SchemaExtensions
-	eLifecyclePolicyRuleAction                                                  smithy.SchemaExtensions
-	eLifecyclePolicyRuleAction_type                                             smithy.SchemaExtensions
-	eLifecyclePolicyRuleAction_targetStorageClass                               smithy.SchemaExtensions
-	e_LifecyclePolicyRulePriority                                               smithy.SchemaExtensions
-	eLifecyclePolicyStorageClass                                                smithy.SchemaExtensions
-	eLifecyclePolicyStorageClass_ARCHIVE                                        smithy.SchemaExtensions
-	eLifecyclePolicyStorageClass_STANDARD                                       smithy.SchemaExtensions
-	eLifecyclePolicyTargetStorageClass                                          smithy.SchemaExtensions
-	eLifecyclePolicyTargetStorageClass_ARCHIVE                                  smithy.SchemaExtensions
-	e_LifecyclePolicyText                                                       smithy.SchemaExtensions
-	e_LifecyclePolicyTextForRepositoryCreationTemplate                          smithy.SchemaExtensions
-	e_LifecyclePreviewMaxResults                                                smithy.SchemaExtensions
-	eLimitExceededException                                                     smithy.SchemaExtensions
-	eLimitExceededException_message                                             smithy.SchemaExtensions
-	eListImageReferrersFilter                                                   smithy.SchemaExtensions
-	eListImageReferrersFilter_artifactTypes                                     smithy.SchemaExtensions
-	eListImageReferrersFilter_artifactStatus                                    smithy.SchemaExtensions
-	eListImagesFilter                                                           smithy.SchemaExtensions
-	eListImagesFilter_tagStatus                                                 smithy.SchemaExtensions
-	eListImagesFilter_imageStatus                                               smithy.SchemaExtensions
-	e_MaxResults                                                                smithy.SchemaExtensions
-	e_MediaType                                                                 smithy.SchemaExtensions
-	e_MediaTypeList                                                             smithy.SchemaExtensions
-	e_MediaTypeList_member                                                      smithy.SchemaExtensions
-	e_Metric                                                                    smithy.SchemaExtensions
-	e_NextToken                                                                 smithy.SchemaExtensions
-	e_NonNegativeInteger                                                        smithy.SchemaExtensions
-	e_PackageManager                                                            smithy.SchemaExtensions
-	ePackageVulnerabilityDetails                                                smithy.SchemaExtensions
-	ePackageVulnerabilityDetails_cvss                                           smithy.SchemaExtensions
-	ePackageVulnerabilityDetails_referenceUrls                                  smithy.SchemaExtensions
-	ePackageVulnerabilityDetails_relatedVulnerabilities                         smithy.SchemaExtensions
-	ePackageVulnerabilityDetails_source                                         smithy.SchemaExtensions
-	ePackageVulnerabilityDetails_sourceUrl                                      smithy.SchemaExtensions
-	ePackageVulnerabilityDetails_vendorCreatedAt                                smithy.SchemaExtensions
-	ePackageVulnerabilityDetails_vendorSeverity                                 smithy.SchemaExtensions
-	ePackageVulnerabilityDetails_vendorUpdatedAt                                smithy.SchemaExtensions
-	ePackageVulnerabilityDetails_vulnerabilityId                                smithy.SchemaExtensions
-	ePackageVulnerabilityDetails_vulnerablePackages                             smithy.SchemaExtensions
-	e_PartSize                                                                  smithy.SchemaExtensions
-	e_Platform                                                                  smithy.SchemaExtensions
-	e_Prefix                                                                    smithy.SchemaExtensions
-	e_PrefixList                                                                smithy.SchemaExtensions
-	e_PrefixList_member                                                         smithy.SchemaExtensions
-	e_PrincipalArn                                                              smithy.SchemaExtensions
-	e_ProxyEndpoint                                                             smithy.SchemaExtensions
-	e_PTCValidateFailure                                                        smithy.SchemaExtensions
-	ePullThroughCacheRule                                                       smithy.SchemaExtensions
-	ePullThroughCacheRule_ecrRepositoryPrefix                                   smithy.SchemaExtensions
-	ePullThroughCacheRule_upstreamRegistryUrl                                   smithy.SchemaExtensions
-	ePullThroughCacheRule_createdAt                                             smithy.SchemaExtensions
-	ePullThroughCacheRule_registryId                                            smithy.SchemaExtensions
-	ePullThroughCacheRule_credentialArn                                         smithy.SchemaExtensions
-	ePullThroughCacheRule_customRoleArn                                         smithy.SchemaExtensions
-	ePullThroughCacheRule_upstreamRoleArn                                       smithy.SchemaExtensions
-	ePullThroughCacheRule_upstreamRepositoryPrefix                              smithy.SchemaExtensions
-	ePullThroughCacheRule_upstreamRegistry                                      smithy.SchemaExtensions
-	ePullThroughCacheRule_updatedAt                                             smithy.SchemaExtensions
-	ePullThroughCacheRuleAlreadyExistsException                                 smithy.SchemaExtensions
-	ePullThroughCacheRuleAlreadyExistsException_message                         smithy.SchemaExtensions
-	e_PullThroughCacheRuleList                                                  smithy.SchemaExtensions
-	e_PullThroughCacheRuleList_member                                           smithy.SchemaExtensions
-	ePullThroughCacheRuleNotFoundException                                      smithy.SchemaExtensions
-	ePullThroughCacheRuleNotFoundException_message                              smithy.SchemaExtensions
-	e_PullThroughCacheRuleRepositoryPrefix                                      smithy.SchemaExtensions
-	e_PullThroughCacheRuleRepositoryPrefixList                                  smithy.SchemaExtensions
-	e_PullThroughCacheRuleRepositoryPrefixList_member                           smithy.SchemaExtensions
-	e_PullTimeUpdateExclusionList                                               smithy.SchemaExtensions
-	e_PullTimeUpdateExclusionList_member                                        smithy.SchemaExtensions
-	e_PushTimestamp                                                             smithy.SchemaExtensions
-	eRCTAppliedFor                                                              smithy.SchemaExtensions
-	eRCTAppliedFor_REPLICATION                                                  smithy.SchemaExtensions
-	eRCTAppliedFor_PULL_THROUGH_CACHE                                           smithy.SchemaExtensions
-	eRCTAppliedFor_CREATE_ON_PUSH                                               smithy.SchemaExtensions
-	e_RCTAppliedForList                                                         smithy.SchemaExtensions
-	e_RCTAppliedForList_member                                                  smithy.SchemaExtensions
-	e_Reason                                                                    smithy.SchemaExtensions
-	eRecommendation                                                             smithy.SchemaExtensions
-	eRecommendation_url                                                         smithy.SchemaExtensions
-	eRecommendation_text                                                        smithy.SchemaExtensions
-	e_RecommendationText                                                        smithy.SchemaExtensions
-	e_RecordedPullTimestamp                                                     smithy.SchemaExtensions
-	eReferencedImagesNotFoundException                                          smithy.SchemaExtensions
-	eReferencedImagesNotFoundException_message                                  smithy.SchemaExtensions
-	e_ReferenceUrlsList                                                         smithy.SchemaExtensions
-	e_ReferenceUrlsList_member                                                  smithy.SchemaExtensions
-	e_Region                                                                    smithy.SchemaExtensions
-	e_RegistryId                                                                smithy.SchemaExtensions
-	eRegistryPolicyNotFoundException                                            smithy.SchemaExtensions
-	eRegistryPolicyNotFoundException_message                                    smithy.SchemaExtensions
-	e_RegistryPolicyText                                                        smithy.SchemaExtensions
-	eRegistryScanningConfiguration                                              smithy.SchemaExtensions
-	eRegistryScanningConfiguration_scanType                                     smithy.SchemaExtensions
-	eRegistryScanningConfiguration_rules                                        smithy.SchemaExtensions
-	eRegistryScanningRule                                                       smithy.SchemaExtensions
-	eRegistryScanningRule_scanFrequency                                         smithy.SchemaExtensions
-	eRegistryScanningRule_repositoryFilters                                     smithy.SchemaExtensions
-	e_RegistryScanningRuleList                                                  smithy.SchemaExtensions
-	e_RegistryScanningRuleList_member                                           smithy.SchemaExtensions
-	e_RelatedVulnerabilitiesList                                                smithy.SchemaExtensions
-	e_RelatedVulnerabilitiesList_member                                         smithy.SchemaExtensions
-	e_RelatedVulnerability                                                      smithy.SchemaExtensions
-	e_Release                                                                   smithy.SchemaExtensions
-	eRemediation                                                                smithy.SchemaExtensions
-	eRemediation_recommendation                                                 smithy.SchemaExtensions
-	e_ReplicationBackfillError                                                  smithy.SchemaExtensions
-	e_ReplicationBackfillId                                                     smithy.SchemaExtensions
-	eReplicationBackfillInProgressException                                     smithy.SchemaExtensions
-	eReplicationBackfillInProgressException_message                             smithy.SchemaExtensions
-	eReplicationBackfillInvalidStatusException                                  smithy.SchemaExtensions
-	eReplicationBackfillInvalidStatusException_message                          smithy.SchemaExtensions
-	eReplicationBackfillNotFoundException                                       smithy.SchemaExtensions
-	eReplicationBackfillNotFoundException_message                               smithy.SchemaExtensions
-	eReplicationBackfillProgress                                                smithy.SchemaExtensions
-	eReplicationBackfillProgress_totalReplicationCount                          smithy.SchemaExtensions
-	eReplicationBackfillProgress_completedReplicationCount                      smithy.SchemaExtensions
-	eReplicationBackfillProgress_failedReplicationCount                         smithy.SchemaExtensions
-	eReplicationBackfillProgress_failureCodes                                   smithy.SchemaExtensions
-	eReplicationBackfillResult                                                  smithy.SchemaExtensions
-	eReplicationBackfillResult_repositoryName                                   smithy.SchemaExtensions
-	eReplicationBackfillResult_imageId                                          smithy.SchemaExtensions
-	eReplicationBackfillResult_status                                           smithy.SchemaExtensions
-	eReplicationBackfillResult_failureCode                                      smithy.SchemaExtensions
-	eReplicationBackfillResult_subImageFailureCodes                             smithy.SchemaExtensions
-	e_ReplicationBackfillResultList                                             smithy.SchemaExtensions
-	e_ReplicationBackfillResultList_member                                      smithy.SchemaExtensions
-	eReplicationBackfillResultStatus                                            smithy.SchemaExtensions
-	eReplicationBackfillResultStatus_COMPLETE                                   smithy.SchemaExtensions
-	eReplicationBackfillResultStatus_FAILED                                     smithy.SchemaExtensions
-	eReplicationBackfillStatus                                                  smithy.SchemaExtensions
-	eReplicationBackfillStatus_PREPARING                                        smithy.SchemaExtensions
-	eReplicationBackfillStatus_IN_PROGRESS                                      smithy.SchemaExtensions
-	eReplicationBackfillStatus_COMPLETE                                         smithy.SchemaExtensions
-	eReplicationBackfillStatus_FAILED                                           smithy.SchemaExtensions
-	eReplicationBackfillStatus_STOPPING                                         smithy.SchemaExtensions
-	eReplicationBackfillStatus_STOPPED                                          smithy.SchemaExtensions
-	eReplicationBackfillSummary                                                 smithy.SchemaExtensions
-	eReplicationBackfillSummary_replicationBackfillId                           smithy.SchemaExtensions
-	eReplicationBackfillSummary_destination                                     smithy.SchemaExtensions
-	eReplicationBackfillSummary_status                                          smithy.SchemaExtensions
-	eReplicationBackfillSummary_failureCode                                     smithy.SchemaExtensions
-	eReplicationBackfillSummary_progress                                        smithy.SchemaExtensions
-	eReplicationBackfillSummary_startedAt                                       smithy.SchemaExtensions
-	eReplicationBackfillSummary_endedAt                                         smithy.SchemaExtensions
-	e_ReplicationBackfillSummaryList                                            smithy.SchemaExtensions
-	e_ReplicationBackfillSummaryList_member                                     smithy.SchemaExtensions
-	eReplicationConfiguration                                                   smithy.SchemaExtensions
-	eReplicationConfiguration_rules                                             smithy.SchemaExtensions
-	eReplicationDestination                                                     smithy.SchemaExtensions
-	eReplicationDestination_region                                              smithy.SchemaExtensions
-	eReplicationDestination_registryId                                          smithy.SchemaExtensions
-	e_ReplicationDestinationList                                                smithy.SchemaExtensions
-	e_ReplicationDestinationList_member                                         smithy.SchemaExtensions
-	e_ReplicationError                                                          smithy.SchemaExtensions
-	e_ReplicationErrorList                                                      smithy.SchemaExtensions
-	e_ReplicationErrorList_member                                               smithy.SchemaExtensions
-	eReplicationRule                                                            smithy.SchemaExtensions
-	eReplicationRule_destinations                                               smithy.SchemaExtensions
-	eReplicationRule_repositoryFilters                                          smithy.SchemaExtensions
-	eReplicationRule_deleteReplication                                          smithy.SchemaExtensions
-	e_ReplicationRuleList                                                       smithy.SchemaExtensions
-	e_ReplicationRuleList_member                                                smithy.SchemaExtensions
-	eReplicationStatus                                                          smithy.SchemaExtensions
-	eReplicationStatus_IN_PROGRESS                                              smithy.SchemaExtensions
-	eReplicationStatus_COMPLETE                                                 smithy.SchemaExtensions
-	eReplicationStatus_FAILED                                                   smithy.SchemaExtensions
-	eRepository                                                                 smithy.SchemaExtensions
-	eRepository_repositoryArn                                                   smithy.SchemaExtensions
-	eRepository_registryId                                                      smithy.SchemaExtensions
-	eRepository_repositoryName                                                  smithy.SchemaExtensions
-	eRepository_repositoryUri                                                   smithy.SchemaExtensions
-	eRepository_createdAt                                                       smithy.SchemaExtensions
-	eRepository_imageTagMutability                                              smithy.SchemaExtensions
-	eRepository_imageTagMutabilityExclusionFilters                              smithy.SchemaExtensions
-	eRepository_imageScanningConfiguration                                      smithy.SchemaExtensions
-	eRepository_encryptionConfiguration                                         smithy.SchemaExtensions
-	eRepositoryAlreadyExistsException                                           smithy.SchemaExtensions
-	eRepositoryAlreadyExistsException_message                                   smithy.SchemaExtensions
-	eRepositoryCreationTemplate                                                 smithy.SchemaExtensions
-	eRepositoryCreationTemplate_prefix                                          smithy.SchemaExtensions
-	eRepositoryCreationTemplate_description                                     smithy.SchemaExtensions
-	eRepositoryCreationTemplate_encryptionConfiguration                         smithy.SchemaExtensions
-	eRepositoryCreationTemplate_resourceTags                                    smithy.SchemaExtensions
-	eRepositoryCreationTemplate_imageTagMutability                              smithy.SchemaExtensions
-	eRepositoryCreationTemplate_imageTagMutabilityExclusionFilters              smithy.SchemaExtensions
-	eRepositoryCreationTemplate_repositoryPolicy                                smithy.SchemaExtensions
-	eRepositoryCreationTemplate_lifecyclePolicy                                 smithy.SchemaExtensions
-	eRepositoryCreationTemplate_appliedFor                                      smithy.SchemaExtensions
-	eRepositoryCreationTemplate_customRoleArn                                   smithy.SchemaExtensions
-	eRepositoryCreationTemplate_createdAt                                       smithy.SchemaExtensions
-	eRepositoryCreationTemplate_updatedAt                                       smithy.SchemaExtensions
-	e_RepositoryCreationTemplateList                                            smithy.SchemaExtensions
-	e_RepositoryCreationTemplateList_member                                     smithy.SchemaExtensions
-	eRepositoryFilter                                                           smithy.SchemaExtensions
-	eRepositoryFilter_filter                                                    smithy.SchemaExtensions
-	eRepositoryFilter_filterType                                                smithy.SchemaExtensions
-	e_RepositoryFilterList                                                      smithy.SchemaExtensions
-	e_RepositoryFilterList_member                                               smithy.SchemaExtensions
-	eRepositoryFilterType                                                       smithy.SchemaExtensions
-	eRepositoryFilterType_PREFIX_MATCH                                          smithy.SchemaExtensions
-	e_RepositoryFilterValue                                                     smithy.SchemaExtensions
-	e_RepositoryList                                                            smithy.SchemaExtensions
-	e_RepositoryList_member                                                     smithy.SchemaExtensions
-	e_RepositoryName                                                            smithy.SchemaExtensions
-	e_RepositoryNameList                                                        smithy.SchemaExtensions
-	e_RepositoryNameList_member                                                 smithy.SchemaExtensions
-	eRepositoryNotEmptyException                                                smithy.SchemaExtensions
-	eRepositoryNotEmptyException_message                                        smithy.SchemaExtensions
-	eRepositoryNotFoundException                                                smithy.SchemaExtensions
-	eRepositoryNotFoundException_message                                        smithy.SchemaExtensions
-	eRepositoryPolicyNotFoundException                                          smithy.SchemaExtensions
-	eRepositoryPolicyNotFoundException_message                                  smithy.SchemaExtensions
-	e_RepositoryPolicyText                                                      smithy.SchemaExtensions
-	eRepositoryScanningConfiguration                                            smithy.SchemaExtensions
-	eRepositoryScanningConfiguration_repositoryArn                              smithy.SchemaExtensions
-	eRepositoryScanningConfiguration_repositoryName                             smithy.SchemaExtensions
-	eRepositoryScanningConfiguration_scanOnPush                                 smithy.SchemaExtensions
-	eRepositoryScanningConfiguration_scanFrequency                              smithy.SchemaExtensions
-	eRepositoryScanningConfiguration_appliedScanFilters                         smithy.SchemaExtensions
-	eRepositoryScanningConfigurationFailure                                     smithy.SchemaExtensions
-	eRepositoryScanningConfigurationFailure_repositoryName                      smithy.SchemaExtensions
-	eRepositoryScanningConfigurationFailure_failureCode                         smithy.SchemaExtensions
-	eRepositoryScanningConfigurationFailure_failureReason                       smithy.SchemaExtensions
-	e_RepositoryScanningConfigurationFailureList                                smithy.SchemaExtensions
-	e_RepositoryScanningConfigurationFailureList_member                         smithy.SchemaExtensions
-	e_RepositoryScanningConfigurationList                                       smithy.SchemaExtensions
-	e_RepositoryScanningConfigurationList_member                                smithy.SchemaExtensions
-	e_RepositoryTemplateDescription                                             smithy.SchemaExtensions
-	eResource                                                                   smithy.SchemaExtensions
-	eResource_details                                                           smithy.SchemaExtensions
-	eResource_id                                                                smithy.SchemaExtensions
-	eResource_tags                                                              smithy.SchemaExtensions
-	eResource_type                                                              smithy.SchemaExtensions
-	eResourceDetails                                                            smithy.SchemaExtensions
-	eResourceDetails_awsEcrContainerImage                                       smithy.SchemaExtensions
-	e_ResourceId                                                                smithy.SchemaExtensions
-	e_ResourceList                                                              smithy.SchemaExtensions
-	e_ResourceList_member                                                       smithy.SchemaExtensions
-	eScanFrequency                                                              smithy.SchemaExtensions
-	eScanFrequency_SCAN_ON_PUSH                                                 smithy.SchemaExtensions
-	eScanFrequency_CONTINUOUS_SCAN                                              smithy.SchemaExtensions
-	eScanFrequency_MANUAL                                                       smithy.SchemaExtensions
-	eScanningConfigurationFailureCode                                           smithy.SchemaExtensions
-	eScanningConfigurationFailureCode_REPOSITORY_NOT_FOUND                      smithy.SchemaExtensions
-	e_ScanningConfigurationFailureReason                                        smithy.SchemaExtensions
-	e_ScanningConfigurationRepositoryNameList                                   smithy.SchemaExtensions
-	e_ScanningConfigurationRepositoryNameList_member                            smithy.SchemaExtensions
-	eScanningRepositoryFilter                                                   smithy.SchemaExtensions
-	eScanningRepositoryFilter_filter                                            smithy.SchemaExtensions
-	eScanningRepositoryFilter_filterType                                        smithy.SchemaExtensions
-	e_ScanningRepositoryFilterList                                              smithy.SchemaExtensions
-	e_ScanningRepositoryFilterList_member                                       smithy.SchemaExtensions
-	eScanningRepositoryFilterType                                               smithy.SchemaExtensions
-	eScanningRepositoryFilterType_WILDCARD                                      smithy.SchemaExtensions
-	e_ScanningRepositoryFilterValue                                             smithy.SchemaExtensions
-	eScanNotFoundException                                                      smithy.SchemaExtensions
-	eScanNotFoundException_message                                              smithy.SchemaExtensions
-	e_ScanOnPushFlag                                                            smithy.SchemaExtensions
-	eScanStatus                                                                 smithy.SchemaExtensions
-	eScanStatus_IN_PROGRESS                                                     smithy.SchemaExtensions
-	eScanStatus_COMPLETE                                                        smithy.SchemaExtensions
-	eScanStatus_FAILED                                                          smithy.SchemaExtensions
-	eScanStatus_UNSUPPORTED_IMAGE                                               smithy.SchemaExtensions
-	eScanStatus_ACTIVE                                                          smithy.SchemaExtensions
-	eScanStatus_PENDING                                                         smithy.SchemaExtensions
-	eScanStatus_SCAN_ELIGIBILITY_EXPIRED                                        smithy.SchemaExtensions
-	eScanStatus_FINDINGS_UNAVAILABLE                                            smithy.SchemaExtensions
-	eScanStatus_LIMIT_EXCEEDED                                                  smithy.SchemaExtensions
-	eScanStatus_IMAGE_ARCHIVED                                                  smithy.SchemaExtensions
-	eScanStatus_IMAGE_SIZE_EXCEEDED                                             smithy.SchemaExtensions
-	e_ScanStatusDescription                                                     smithy.SchemaExtensions
-	e_ScanTimestamp                                                             smithy.SchemaExtensions
-	eScanType                                                                   smithy.SchemaExtensions
-	eScanType_BASIC                                                             smithy.SchemaExtensions
-	eScanType_ENHANCED                                                          smithy.SchemaExtensions
-	e_Score                                                                     smithy.SchemaExtensions
-	eScoreDetails                                                               smithy.SchemaExtensions
-	eScoreDetails_cvss                                                          smithy.SchemaExtensions
-	e_ScoringVector                                                             smithy.SchemaExtensions
-	eSecretNotFoundException                                                    smithy.SchemaExtensions
-	eSecretNotFoundException_message                                            smithy.SchemaExtensions
-	eServerException                                                            smithy.SchemaExtensions
-	eServerException_message                                                    smithy.SchemaExtensions
-	e_Severity                                                                  smithy.SchemaExtensions
-	e_SeverityCount                                                             smithy.SchemaExtensions
-	eSigningConfiguration                                                       smithy.SchemaExtensions
-	eSigningConfiguration_rules                                                 smithy.SchemaExtensions
-	eSigningConfigurationNotFoundException                                      smithy.SchemaExtensions
-	eSigningConfigurationNotFoundException_message                              smithy.SchemaExtensions
-	e_SigningProfileArn                                                         smithy.SchemaExtensions
-	eSigningRepositoryFilter                                                    smithy.SchemaExtensions
-	eSigningRepositoryFilter_filter                                             smithy.SchemaExtensions
-	eSigningRepositoryFilter_filterType                                         smithy.SchemaExtensions
-	e_SigningRepositoryFilterList                                               smithy.SchemaExtensions
-	e_SigningRepositoryFilterList_member                                        smithy.SchemaExtensions
-	eSigningRepositoryFilterType                                                smithy.SchemaExtensions
-	eSigningRepositoryFilterType_WILDCARD_MATCH                                 smithy.SchemaExtensions
-	e_SigningRepositoryFilterValue                                              smithy.SchemaExtensions
-	eSigningRule                                                                smithy.SchemaExtensions
-	eSigningRule_signingProfileArn                                              smithy.SchemaExtensions
-	eSigningRule_repositoryFilters                                              smithy.SchemaExtensions
-	e_SigningRuleList                                                           smithy.SchemaExtensions
-	e_SigningRuleList_member                                                    smithy.SchemaExtensions
-	eSigningStatus                                                              smithy.SchemaExtensions
-	eSigningStatus_IN_PROGRESS                                                  smithy.SchemaExtensions
-	eSigningStatus_COMPLETE                                                     smithy.SchemaExtensions
-	eSigningStatus_FAILED                                                       smithy.SchemaExtensions
-	e_SigningStatusFailureCode                                                  smithy.SchemaExtensions
-	e_SigningStatusFailureReason                                                smithy.SchemaExtensions
-	e_Source                                                                    smithy.SchemaExtensions
-	e_SourceLayerHash                                                           smithy.SchemaExtensions
-	e_Status                                                                    smithy.SchemaExtensions
-	e_String                                                                    smithy.SchemaExtensions
-	eSubjectIdentifier                                                          smithy.SchemaExtensions
-	eSubjectIdentifier_imageDigest                                              smithy.SchemaExtensions
-	eTag                                                                        smithy.SchemaExtensions
-	eTag_Key                                                                    smithy.SchemaExtensions
-	eTag_Value                                                                  smithy.SchemaExtensions
-	e_TagKey                                                                    smithy.SchemaExtensions
-	e_TagKeyList                                                                smithy.SchemaExtensions
-	e_TagKeyList_member                                                         smithy.SchemaExtensions
-	e_TagList                                                                   smithy.SchemaExtensions
-	e_TagList_member                                                            smithy.SchemaExtensions
-	e_Tags                                                                      smithy.SchemaExtensions
-	e_Tags_key                                                                  smithy.SchemaExtensions
-	e_Tags_value                                                                smithy.SchemaExtensions
-	eTagStatus                                                                  smithy.SchemaExtensions
-	eTagStatus_TAGGED                                                           smithy.SchemaExtensions
-	eTagStatus_UNTAGGED                                                         smithy.SchemaExtensions
-	eTagStatus_ANY                                                              smithy.SchemaExtensions
-	e_TagValue                                                                  smithy.SchemaExtensions
-	eTargetStorageClass                                                         smithy.SchemaExtensions
-	eTargetStorageClass_STANDARD                                                smithy.SchemaExtensions
-	eTargetStorageClass_ARCHIVE                                                 smithy.SchemaExtensions
-	eTemplateAlreadyExistsException                                             smithy.SchemaExtensions
-	eTemplateAlreadyExistsException_message                                     smithy.SchemaExtensions
-	eTemplateNotFoundException                                                  smithy.SchemaExtensions
-	eTemplateNotFoundException_message                                          smithy.SchemaExtensions
-	e_Title                                                                     smithy.SchemaExtensions
-	eTooManyTagsException                                                       smithy.SchemaExtensions
-	eTooManyTagsException_message                                               smithy.SchemaExtensions
-	eTransitioningImageTotalCount                                               smithy.SchemaExtensions
-	eTransitioningImageTotalCount_targetStorageClass                            smithy.SchemaExtensions
-	eTransitioningImageTotalCount_imageTotalCount                               smithy.SchemaExtensions
-	e_TransitioningImageTotalCounts                                             smithy.SchemaExtensions
-	e_TransitioningImageTotalCounts_member                                      smithy.SchemaExtensions
-	e_Type                                                                      smithy.SchemaExtensions
-	eUnableToAccessSecretException                                              smithy.SchemaExtensions
-	eUnableToAccessSecretException_message                                      smithy.SchemaExtensions
-	eUnableToDecryptSecretValueException                                        smithy.SchemaExtensions
-	eUnableToDecryptSecretValueException_message                                smithy.SchemaExtensions
-	eUnableToGetUpstreamImageException                                          smithy.SchemaExtensions
-	eUnableToGetUpstreamImageException_message                                  smithy.SchemaExtensions
-	eUnableToGetUpstreamLayerException                                          smithy.SchemaExtensions
-	eUnableToGetUpstreamLayerException_message                                  smithy.SchemaExtensions
-	eUnableToListUpstreamImageReferrersException                                smithy.SchemaExtensions
-	eUnableToListUpstreamImageReferrersException_message                        smithy.SchemaExtensions
-	eUnsupportedImageTypeException                                              smithy.SchemaExtensions
-	eUnsupportedImageTypeException_message                                      smithy.SchemaExtensions
-	eUnsupportedUpstreamRegistryException                                       smithy.SchemaExtensions
-	eUnsupportedUpstreamRegistryException_message                               smithy.SchemaExtensions
-	e_UpdatedTimestamp                                                          smithy.SchemaExtensions
-	e_UploadId                                                                  smithy.SchemaExtensions
-	eUploadNotFoundException                                                    smithy.SchemaExtensions
-	eUploadNotFoundException_message                                            smithy.SchemaExtensions
-	eUpstreamRegistry                                                           smithy.SchemaExtensions
-	eUpstreamRegistry_Ecr                                                       smithy.SchemaExtensions
-	eUpstreamRegistry_EcrPublic                                                 smithy.SchemaExtensions
-	eUpstreamRegistry_EcrPublicPremium                                          smithy.SchemaExtensions
-	eUpstreamRegistry_Quay                                                      smithy.SchemaExtensions
-	eUpstreamRegistry_K8s                                                       smithy.SchemaExtensions
-	eUpstreamRegistry_DockerHub                                                 smithy.SchemaExtensions
-	eUpstreamRegistry_GitHubContainerRegistry                                   smithy.SchemaExtensions
-	eUpstreamRegistry_AzureContainerRegistry                                    smithy.SchemaExtensions
-	eUpstreamRegistry_GitLabContainerRegistry                                   smithy.SchemaExtensions
-	eUpstreamRegistry_Chainguard                                                smithy.SchemaExtensions
-	e_Url                                                                       smithy.SchemaExtensions
-	eValidationException                                                        smithy.SchemaExtensions
-	eValidationException_message                                                smithy.SchemaExtensions
-	e_Version                                                                   smithy.SchemaExtensions
-	e_VulnerabilityId                                                           smithy.SchemaExtensions
-	e_VulnerabilitySourceUpdateTimestamp                                        smithy.SchemaExtensions
-	eVulnerablePackage                                                          smithy.SchemaExtensions
-	eVulnerablePackage_arch                                                     smithy.SchemaExtensions
-	eVulnerablePackage_epoch                                                    smithy.SchemaExtensions
-	eVulnerablePackage_filePath                                                 smithy.SchemaExtensions
-	eVulnerablePackage_name                                                     smithy.SchemaExtensions
-	eVulnerablePackage_packageManager                                           smithy.SchemaExtensions
-	eVulnerablePackage_release                                                  smithy.SchemaExtensions
-	eVulnerablePackage_sourceLayerHash                                          smithy.SchemaExtensions
-	eVulnerablePackage_version                                                  smithy.SchemaExtensions
-	eVulnerablePackage_fixedInVersion                                           smithy.SchemaExtensions
-	e_VulnerablePackageName                                                     smithy.SchemaExtensions
-	e_VulnerablePackagesList                                                    smithy.SchemaExtensions
-	e_VulnerablePackagesList_member                                             smithy.SchemaExtensions
-	eBatchCheckLayerAvailabilityRequest                                         smithy.SchemaExtensions
-	eBatchCheckLayerAvailabilityRequest_registryId                              smithy.SchemaExtensions
-	eBatchCheckLayerAvailabilityRequest_repositoryName                          smithy.SchemaExtensions
-	eBatchCheckLayerAvailabilityRequest_layerDigests                            smithy.SchemaExtensions
-	eBatchCheckLayerAvailabilityResponse                                        smithy.SchemaExtensions
-	eBatchCheckLayerAvailabilityResponse_layers                                 smithy.SchemaExtensions
-	eBatchCheckLayerAvailabilityResponse_failures                               smithy.SchemaExtensions
-	eBatchDeleteImageRequest                                                    smithy.SchemaExtensions
-	eBatchDeleteImageRequest_registryId                                         smithy.SchemaExtensions
-	eBatchDeleteImageRequest_repositoryName                                     smithy.SchemaExtensions
-	eBatchDeleteImageRequest_imageIds                                           smithy.SchemaExtensions
-	eBatchDeleteImageResponse                                                   smithy.SchemaExtensions
-	eBatchDeleteImageResponse_imageIds                                          smithy.SchemaExtensions
-	eBatchDeleteImageResponse_failures                                          smithy.SchemaExtensions
-	eBatchGetImageRequest                                                       smithy.SchemaExtensions
-	eBatchGetImageRequest_registryId                                            smithy.SchemaExtensions
-	eBatchGetImageRequest_repositoryName                                        smithy.SchemaExtensions
-	eBatchGetImageRequest_imageIds                                              smithy.SchemaExtensions
-	eBatchGetImageRequest_acceptedMediaTypes                                    smithy.SchemaExtensions
-	eBatchGetImageResponse                                                      smithy.SchemaExtensions
-	eBatchGetImageResponse_images                                               smithy.SchemaExtensions
-	eBatchGetImageResponse_failures                                             smithy.SchemaExtensions
-	eBatchGetRepositoryScanningConfigurationRequest                             smithy.SchemaExtensions
-	eBatchGetRepositoryScanningConfigurationRequest_repositoryNames             smithy.SchemaExtensions
-	eBatchGetRepositoryScanningConfigurationResponse                            smithy.SchemaExtensions
-	eBatchGetRepositoryScanningConfigurationResponse_scanningConfigurations     smithy.SchemaExtensions
-	eBatchGetRepositoryScanningConfigurationResponse_failures                   smithy.SchemaExtensions
-	eCompleteLayerUploadRequest                                                 smithy.SchemaExtensions
-	eCompleteLayerUploadRequest_registryId                                      smithy.SchemaExtensions
-	eCompleteLayerUploadRequest_repositoryName                                  smithy.SchemaExtensions
-	eCompleteLayerUploadRequest_uploadId                                        smithy.SchemaExtensions
-	eCompleteLayerUploadRequest_layerDigests                                    smithy.SchemaExtensions
-	eCompleteLayerUploadResponse                                                smithy.SchemaExtensions
-	eCompleteLayerUploadResponse_registryId                                     smithy.SchemaExtensions
-	eCompleteLayerUploadResponse_repositoryName                                 smithy.SchemaExtensions
-	eCompleteLayerUploadResponse_uploadId                                       smithy.SchemaExtensions
-	eCompleteLayerUploadResponse_layerDigest                                    smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleRequest                                          smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleRequest_ecrRepositoryPrefix                      smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleRequest_upstreamRegistryUrl                      smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleRequest_registryId                               smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleRequest_upstreamRegistry                         smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleRequest_credentialArn                            smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleRequest_customRoleArn                            smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleRequest_upstreamRoleArn                          smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleRequest_upstreamRepositoryPrefix                 smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleResponse                                         smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleResponse_ecrRepositoryPrefix                     smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleResponse_upstreamRegistryUrl                     smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleResponse_createdAt                               smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleResponse_registryId                              smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleResponse_upstreamRegistry                        smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleResponse_credentialArn                           smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleResponse_customRoleArn                           smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleResponse_upstreamRoleArn                         smithy.SchemaExtensions
-	eCreatePullThroughCacheRuleResponse_upstreamRepositoryPrefix                smithy.SchemaExtensions
-	eCreateRepositoryCreationTemplateRequest                                    smithy.SchemaExtensions
-	eCreateRepositoryCreationTemplateRequest_prefix                             smithy.SchemaExtensions
-	eCreateRepositoryCreationTemplateRequest_description                        smithy.SchemaExtensions
-	eCreateRepositoryCreationTemplateRequest_encryptionConfiguration            smithy.SchemaExtensions
-	eCreateRepositoryCreationTemplateRequest_resourceTags                       smithy.SchemaExtensions
-	eCreateRepositoryCreationTemplateRequest_imageTagMutability                 smithy.SchemaExtensions
-	eCreateRepositoryCreationTemplateRequest_imageTagMutabilityExclusionFilters smithy.SchemaExtensions
-	eCreateRepositoryCreationTemplateRequest_repositoryPolicy                   smithy.SchemaExtensions
-	eCreateRepositoryCreationTemplateRequest_lifecyclePolicy                    smithy.SchemaExtensions
-	eCreateRepositoryCreationTemplateRequest_appliedFor                         smithy.SchemaExtensions
-	eCreateRepositoryCreationTemplateRequest_customRoleArn                      smithy.SchemaExtensions
-	eCreateRepositoryCreationTemplateResponse                                   smithy.SchemaExtensions
-	eCreateRepositoryCreationTemplateResponse_registryId                        smithy.SchemaExtensions
-	eCreateRepositoryCreationTemplateResponse_repositoryCreationTemplate        smithy.SchemaExtensions
-	eCreateRepositoryRequest                                                    smithy.SchemaExtensions
-	eCreateRepositoryRequest_registryId                                         smithy.SchemaExtensions
-	eCreateRepositoryRequest_repositoryName                                     smithy.SchemaExtensions
-	eCreateRepositoryRequest_tags                                               smithy.SchemaExtensions
-	eCreateRepositoryRequest_imageTagMutability                                 smithy.SchemaExtensions
-	eCreateRepositoryRequest_imageTagMutabilityExclusionFilters                 smithy.SchemaExtensions
-	eCreateRepositoryRequest_imageScanningConfiguration                         smithy.SchemaExtensions
-	eCreateRepositoryRequest_encryptionConfiguration                            smithy.SchemaExtensions
-	eCreateRepositoryResponse                                                   smithy.SchemaExtensions
-	eCreateRepositoryResponse_repository                                        smithy.SchemaExtensions
-	eDeleteLifecyclePolicyRequest                                               smithy.SchemaExtensions
-	eDeleteLifecyclePolicyRequest_registryId                                    smithy.SchemaExtensions
-	eDeleteLifecyclePolicyRequest_repositoryName                                smithy.SchemaExtensions
-	eDeleteLifecyclePolicyResponse                                              smithy.SchemaExtensions
-	eDeleteLifecyclePolicyResponse_registryId                                   smithy.SchemaExtensions
-	eDeleteLifecyclePolicyResponse_repositoryName                               smithy.SchemaExtensions
-	eDeleteLifecyclePolicyResponse_lifecyclePolicyText                          smithy.SchemaExtensions
-	eDeleteLifecyclePolicyResponse_lastEvaluatedAt                              smithy.SchemaExtensions
-	eDeletePullThroughCacheRuleRequest                                          smithy.SchemaExtensions
-	eDeletePullThroughCacheRuleRequest_ecrRepositoryPrefix                      smithy.SchemaExtensions
-	eDeletePullThroughCacheRuleRequest_registryId                               smithy.SchemaExtensions
-	eDeletePullThroughCacheRuleResponse                                         smithy.SchemaExtensions
-	eDeletePullThroughCacheRuleResponse_ecrRepositoryPrefix                     smithy.SchemaExtensions
-	eDeletePullThroughCacheRuleResponse_upstreamRegistryUrl                     smithy.SchemaExtensions
-	eDeletePullThroughCacheRuleResponse_createdAt                               smithy.SchemaExtensions
-	eDeletePullThroughCacheRuleResponse_registryId                              smithy.SchemaExtensions
-	eDeletePullThroughCacheRuleResponse_credentialArn                           smithy.SchemaExtensions
-	eDeletePullThroughCacheRuleResponse_customRoleArn                           smithy.SchemaExtensions
-	eDeletePullThroughCacheRuleResponse_upstreamRoleArn                         smithy.SchemaExtensions
-	eDeletePullThroughCacheRuleResponse_upstreamRepositoryPrefix                smithy.SchemaExtensions
-	eDeleteRegistryPolicyRequest                                                smithy.SchemaExtensions
-	eDeleteRegistryPolicyResponse                                               smithy.SchemaExtensions
-	eDeleteRegistryPolicyResponse_registryId                                    smithy.SchemaExtensions
-	eDeleteRegistryPolicyResponse_policyText                                    smithy.SchemaExtensions
-	eDeleteRepositoryCreationTemplateRequest                                    smithy.SchemaExtensions
-	eDeleteRepositoryCreationTemplateRequest_prefix                             smithy.SchemaExtensions
-	eDeleteRepositoryCreationTemplateResponse                                   smithy.SchemaExtensions
-	eDeleteRepositoryCreationTemplateResponse_registryId                        smithy.SchemaExtensions
-	eDeleteRepositoryCreationTemplateResponse_repositoryCreationTemplate        smithy.SchemaExtensions
-	eDeleteRepositoryRequest                                                    smithy.SchemaExtensions
-	eDeleteRepositoryRequest_registryId                                         smithy.SchemaExtensions
-	eDeleteRepositoryRequest_repositoryName                                     smithy.SchemaExtensions
-	eDeleteRepositoryRequest_force                                              smithy.SchemaExtensions
-	eDeleteRepositoryResponse                                                   smithy.SchemaExtensions
-	eDeleteRepositoryResponse_repository                                        smithy.SchemaExtensions
-	eDeleteRepositoryPolicyRequest                                              smithy.SchemaExtensions
-	eDeleteRepositoryPolicyRequest_registryId                                   smithy.SchemaExtensions
-	eDeleteRepositoryPolicyRequest_repositoryName                               smithy.SchemaExtensions
-	eDeleteRepositoryPolicyResponse                                             smithy.SchemaExtensions
-	eDeleteRepositoryPolicyResponse_registryId                                  smithy.SchemaExtensions
-	eDeleteRepositoryPolicyResponse_repositoryName                              smithy.SchemaExtensions
-	eDeleteRepositoryPolicyResponse_policyText                                  smithy.SchemaExtensions
-	eDeleteSigningConfigurationRequest                                          smithy.SchemaExtensions
-	eDeleteSigningConfigurationResponse                                         smithy.SchemaExtensions
-	eDeleteSigningConfigurationResponse_registryId                              smithy.SchemaExtensions
-	eDeleteSigningConfigurationResponse_signingConfiguration                    smithy.SchemaExtensions
-	eDeregisterPullTimeUpdateExclusionRequest                                   smithy.SchemaExtensions
-	eDeregisterPullTimeUpdateExclusionRequest_principalArn                      smithy.SchemaExtensions
-	eDeregisterPullTimeUpdateExclusionResponse                                  smithy.SchemaExtensions
-	eDeregisterPullTimeUpdateExclusionResponse_principalArn                     smithy.SchemaExtensions
-	eDescribeImageReplicationStatusRequest                                      smithy.SchemaExtensions
-	eDescribeImageReplicationStatusRequest_repositoryName                       smithy.SchemaExtensions
-	eDescribeImageReplicationStatusRequest_imageId                              smithy.SchemaExtensions
-	eDescribeImageReplicationStatusRequest_registryId                           smithy.SchemaExtensions
-	eDescribeImageReplicationStatusResponse                                     smithy.SchemaExtensions
-	eDescribeImageReplicationStatusResponse_repositoryName                      smithy.SchemaExtensions
-	eDescribeImageReplicationStatusResponse_imageId                             smithy.SchemaExtensions
-	eDescribeImageReplicationStatusResponse_replicationStatuses                 smithy.SchemaExtensions
-	eDescribeImageScanFindingsRequest                                           smithy.SchemaExtensions
-	eDescribeImageScanFindingsRequest_registryId                                smithy.SchemaExtensions
-	eDescribeImageScanFindingsRequest_repositoryName                            smithy.SchemaExtensions
-	eDescribeImageScanFindingsRequest_imageId                                   smithy.SchemaExtensions
-	eDescribeImageScanFindingsRequest_nextToken                                 smithy.SchemaExtensions
-	eDescribeImageScanFindingsRequest_maxResults                                smithy.SchemaExtensions
-	eDescribeImageScanFindingsResponse                                          smithy.SchemaExtensions
-	eDescribeImageScanFindingsResponse_registryId                               smithy.SchemaExtensions
-	eDescribeImageScanFindingsResponse_repositoryName                           smithy.SchemaExtensions
-	eDescribeImageScanFindingsResponse_imageId                                  smithy.SchemaExtensions
-	eDescribeImageScanFindingsResponse_imageScanStatus                          smithy.SchemaExtensions
-	eDescribeImageScanFindingsResponse_imageScanFindings                        smithy.SchemaExtensions
-	eDescribeImageScanFindingsResponse_nextToken                                smithy.SchemaExtensions
-	eDescribeImageSigningStatusRequest                                          smithy.SchemaExtensions
-	eDescribeImageSigningStatusRequest_repositoryName                           smithy.SchemaExtensions
-	eDescribeImageSigningStatusRequest_imageId                                  smithy.SchemaExtensions
-	eDescribeImageSigningStatusRequest_registryId                               smithy.SchemaExtensions
-	eDescribeImageSigningStatusResponse                                         smithy.SchemaExtensions
-	eDescribeImageSigningStatusResponse_repositoryName                          smithy.SchemaExtensions
-	eDescribeImageSigningStatusResponse_imageId                                 smithy.SchemaExtensions
-	eDescribeImageSigningStatusResponse_registryId                              smithy.SchemaExtensions
-	eDescribeImageSigningStatusResponse_signingStatuses                         smithy.SchemaExtensions
-	eDescribeImagesRequest                                                      smithy.SchemaExtensions
-	eDescribeImagesRequest_registryId                                           smithy.SchemaExtensions
-	eDescribeImagesRequest_repositoryName                                       smithy.SchemaExtensions
-	eDescribeImagesRequest_imageIds                                             smithy.SchemaExtensions
-	eDescribeImagesRequest_nextToken                                            smithy.SchemaExtensions
-	eDescribeImagesRequest_maxResults                                           smithy.SchemaExtensions
-	eDescribeImagesRequest_filter                                               smithy.SchemaExtensions
-	eDescribeImagesResponse                                                     smithy.SchemaExtensions
-	eDescribeImagesResponse_imageDetails                                        smithy.SchemaExtensions
-	eDescribeImagesResponse_nextToken                                           smithy.SchemaExtensions
-	eDescribePullThroughCacheRulesRequest                                       smithy.SchemaExtensions
-	eDescribePullThroughCacheRulesRequest_registryId                            smithy.SchemaExtensions
-	eDescribePullThroughCacheRulesRequest_ecrRepositoryPrefixes                 smithy.SchemaExtensions
-	eDescribePullThroughCacheRulesRequest_nextToken                             smithy.SchemaExtensions
-	eDescribePullThroughCacheRulesRequest_maxResults                            smithy.SchemaExtensions
-	eDescribePullThroughCacheRulesResponse                                      smithy.SchemaExtensions
-	eDescribePullThroughCacheRulesResponse_pullThroughCacheRules                smithy.SchemaExtensions
-	eDescribePullThroughCacheRulesResponse_nextToken                            smithy.SchemaExtensions
-	eDescribeRegistryRequest                                                    smithy.SchemaExtensions
-	eDescribeRegistryResponse                                                   smithy.SchemaExtensions
-	eDescribeRegistryResponse_registryId                                        smithy.SchemaExtensions
-	eDescribeRegistryResponse_replicationConfiguration                          smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsRequest                                  smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsRequest_registryId                       smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsRequest_replicationBackfillId            smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsRequest_resultStatusFilter               smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsRequest_maxResults                       smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsRequest_nextToken                        smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsResponse                                 smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsResponse_registryId                      smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsResponse_replicationBackfillId           smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsResponse_destination                     smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsResponse_status                          smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsResponse_failureCode                     smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsResponse_progress                        smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsResponse_results                         smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsResponse_startedAt                       smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsResponse_endedAt                         smithy.SchemaExtensions
-	eDescribeReplicationBackfillResultsResponse_nextToken                       smithy.SchemaExtensions
-	eDescribeRepositoriesRequest                                                smithy.SchemaExtensions
-	eDescribeRepositoriesRequest_registryId                                     smithy.SchemaExtensions
-	eDescribeRepositoriesRequest_repositoryNames                                smithy.SchemaExtensions
-	eDescribeRepositoriesRequest_nextToken                                      smithy.SchemaExtensions
-	eDescribeRepositoriesRequest_maxResults                                     smithy.SchemaExtensions
-	eDescribeRepositoriesResponse                                               smithy.SchemaExtensions
-	eDescribeRepositoriesResponse_repositories                                  smithy.SchemaExtensions
-	eDescribeRepositoriesResponse_nextToken                                     smithy.SchemaExtensions
-	eDescribeRepositoryCreationTemplatesRequest                                 smithy.SchemaExtensions
-	eDescribeRepositoryCreationTemplatesRequest_prefixes                        smithy.SchemaExtensions
-	eDescribeRepositoryCreationTemplatesRequest_nextToken                       smithy.SchemaExtensions
-	eDescribeRepositoryCreationTemplatesRequest_maxResults                      smithy.SchemaExtensions
-	eDescribeRepositoryCreationTemplatesResponse                                smithy.SchemaExtensions
-	eDescribeRepositoryCreationTemplatesResponse_registryId                     smithy.SchemaExtensions
-	eDescribeRepositoryCreationTemplatesResponse_repositoryCreationTemplates    smithy.SchemaExtensions
-	eDescribeRepositoryCreationTemplatesResponse_nextToken                      smithy.SchemaExtensions
-	eGetAccountSettingRequest                                                   smithy.SchemaExtensions
-	eGetAccountSettingRequest_name                                              smithy.SchemaExtensions
-	eGetAccountSettingResponse                                                  smithy.SchemaExtensions
-	eGetAccountSettingResponse_name                                             smithy.SchemaExtensions
-	eGetAccountSettingResponse_value                                            smithy.SchemaExtensions
-	eGetAuthorizationTokenRequest                                               smithy.SchemaExtensions
-	eGetAuthorizationTokenRequest_registryIds                                   smithy.SchemaExtensions
-	eGetAuthorizationTokenResponse                                              smithy.SchemaExtensions
-	eGetAuthorizationTokenResponse_authorizationData                            smithy.SchemaExtensions
-	eGetDownloadUrlForLayerRequest                                              smithy.SchemaExtensions
-	eGetDownloadUrlForLayerRequest_registryId                                   smithy.SchemaExtensions
-	eGetDownloadUrlForLayerRequest_repositoryName                               smithy.SchemaExtensions
-	eGetDownloadUrlForLayerRequest_layerDigest                                  smithy.SchemaExtensions
-	eGetDownloadUrlForLayerResponse                                             smithy.SchemaExtensions
-	eGetDownloadUrlForLayerResponse_downloadUrl                                 smithy.SchemaExtensions
-	eGetDownloadUrlForLayerResponse_layerDigest                                 smithy.SchemaExtensions
-	eGetLifecyclePolicyRequest                                                  smithy.SchemaExtensions
-	eGetLifecyclePolicyRequest_registryId                                       smithy.SchemaExtensions
-	eGetLifecyclePolicyRequest_repositoryName                                   smithy.SchemaExtensions
-	eGetLifecyclePolicyResponse                                                 smithy.SchemaExtensions
-	eGetLifecyclePolicyResponse_registryId                                      smithy.SchemaExtensions
-	eGetLifecyclePolicyResponse_repositoryName                                  smithy.SchemaExtensions
-	eGetLifecyclePolicyResponse_lifecyclePolicyText                             smithy.SchemaExtensions
-	eGetLifecyclePolicyResponse_lastEvaluatedAt                                 smithy.SchemaExtensions
-	eGetLifecyclePolicyPreviewRequest                                           smithy.SchemaExtensions
-	eGetLifecyclePolicyPreviewRequest_registryId                                smithy.SchemaExtensions
-	eGetLifecyclePolicyPreviewRequest_repositoryName                            smithy.SchemaExtensions
-	eGetLifecyclePolicyPreviewRequest_imageIds                                  smithy.SchemaExtensions
-	eGetLifecyclePolicyPreviewRequest_nextToken                                 smithy.SchemaExtensions
-	eGetLifecyclePolicyPreviewRequest_maxResults                                smithy.SchemaExtensions
-	eGetLifecyclePolicyPreviewRequest_filter                                    smithy.SchemaExtensions
-	eGetLifecyclePolicyPreviewResponse                                          smithy.SchemaExtensions
-	eGetLifecyclePolicyPreviewResponse_registryId                               smithy.SchemaExtensions
-	eGetLifecyclePolicyPreviewResponse_repositoryName                           smithy.SchemaExtensions
-	eGetLifecyclePolicyPreviewResponse_lifecyclePolicyText                      smithy.SchemaExtensions
-	eGetLifecyclePolicyPreviewResponse_status                                   smithy.SchemaExtensions
-	eGetLifecyclePolicyPreviewResponse_nextToken                                smithy.SchemaExtensions
-	eGetLifecyclePolicyPreviewResponse_previewResults                           smithy.SchemaExtensions
-	eGetLifecyclePolicyPreviewResponse_summary                                  smithy.SchemaExtensions
-	eGetRegistryPolicyRequest                                                   smithy.SchemaExtensions
-	eGetRegistryPolicyResponse                                                  smithy.SchemaExtensions
-	eGetRegistryPolicyResponse_registryId                                       smithy.SchemaExtensions
-	eGetRegistryPolicyResponse_policyText                                       smithy.SchemaExtensions
-	eGetRegistryScanningConfigurationRequest                                    smithy.SchemaExtensions
-	eGetRegistryScanningConfigurationResponse                                   smithy.SchemaExtensions
-	eGetRegistryScanningConfigurationResponse_registryId                        smithy.SchemaExtensions
-	eGetRegistryScanningConfigurationResponse_scanningConfiguration             smithy.SchemaExtensions
-	eGetRepositoryPolicyRequest                                                 smithy.SchemaExtensions
-	eGetRepositoryPolicyRequest_registryId                                      smithy.SchemaExtensions
-	eGetRepositoryPolicyRequest_repositoryName                                  smithy.SchemaExtensions
-	eGetRepositoryPolicyResponse                                                smithy.SchemaExtensions
-	eGetRepositoryPolicyResponse_registryId                                     smithy.SchemaExtensions
-	eGetRepositoryPolicyResponse_repositoryName                                 smithy.SchemaExtensions
-	eGetRepositoryPolicyResponse_policyText                                     smithy.SchemaExtensions
-	eGetSigningConfigurationRequest                                             smithy.SchemaExtensions
-	eGetSigningConfigurationResponse                                            smithy.SchemaExtensions
-	eGetSigningConfigurationResponse_registryId                                 smithy.SchemaExtensions
-	eGetSigningConfigurationResponse_signingConfiguration                       smithy.SchemaExtensions
-	eInitiateLayerUploadRequest                                                 smithy.SchemaExtensions
-	eInitiateLayerUploadRequest_registryId                                      smithy.SchemaExtensions
-	eInitiateLayerUploadRequest_repositoryName                                  smithy.SchemaExtensions
-	eInitiateLayerUploadResponse                                                smithy.SchemaExtensions
-	eInitiateLayerUploadResponse_uploadId                                       smithy.SchemaExtensions
-	eInitiateLayerUploadResponse_partSize                                       smithy.SchemaExtensions
-	eListImageReferrersRequest                                                  smithy.SchemaExtensions
-	eListImageReferrersRequest_registryId                                       smithy.SchemaExtensions
-	eListImageReferrersRequest_repositoryName                                   smithy.SchemaExtensions
-	eListImageReferrersRequest_subjectId                                        smithy.SchemaExtensions
-	eListImageReferrersRequest_filter                                           smithy.SchemaExtensions
-	eListImageReferrersRequest_nextToken                                        smithy.SchemaExtensions
-	eListImageReferrersRequest_maxResults                                       smithy.SchemaExtensions
-	eListImageReferrersResponse                                                 smithy.SchemaExtensions
-	eListImageReferrersResponse_referrers                                       smithy.SchemaExtensions
-	eListImageReferrersResponse_nextToken                                       smithy.SchemaExtensions
-	eListImagesRequest                                                          smithy.SchemaExtensions
-	eListImagesRequest_registryId                                               smithy.SchemaExtensions
-	eListImagesRequest_repositoryName                                           smithy.SchemaExtensions
-	eListImagesRequest_nextToken                                                smithy.SchemaExtensions
-	eListImagesRequest_maxResults                                               smithy.SchemaExtensions
-	eListImagesRequest_filter                                                   smithy.SchemaExtensions
-	eListImagesResponse                                                         smithy.SchemaExtensions
-	eListImagesResponse_imageIds                                                smithy.SchemaExtensions
-	eListImagesResponse_nextToken                                               smithy.SchemaExtensions
-	eListPullTimeUpdateExclusionsRequest                                        smithy.SchemaExtensions
-	eListPullTimeUpdateExclusionsRequest_maxResults                             smithy.SchemaExtensions
-	eListPullTimeUpdateExclusionsRequest_nextToken                              smithy.SchemaExtensions
-	eListPullTimeUpdateExclusionsResponse                                       smithy.SchemaExtensions
-	eListPullTimeUpdateExclusionsResponse_pullTimeUpdateExclusions              smithy.SchemaExtensions
-	eListPullTimeUpdateExclusionsResponse_nextToken                             smithy.SchemaExtensions
-	eListReplicationBackfillsRequest                                            smithy.SchemaExtensions
-	eListReplicationBackfillsRequest_registryId                                 smithy.SchemaExtensions
-	eListReplicationBackfillsRequest_maxResults                                 smithy.SchemaExtensions
-	eListReplicationBackfillsRequest_nextToken                                  smithy.SchemaExtensions
-	eListReplicationBackfillsResponse                                           smithy.SchemaExtensions
-	eListReplicationBackfillsResponse_registryId                                smithy.SchemaExtensions
-	eListReplicationBackfillsResponse_backfills                                 smithy.SchemaExtensions
-	eListReplicationBackfillsResponse_nextToken                                 smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                 smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                                     smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                           smithy.SchemaExtensions
-	ePutAccountSettingRequest                                                   smithy.SchemaExtensions
-	ePutAccountSettingRequest_name                                              smithy.SchemaExtensions
-	ePutAccountSettingRequest_value                                             smithy.SchemaExtensions
-	ePutAccountSettingResponse                                                  smithy.SchemaExtensions
-	ePutAccountSettingResponse_name                                             smithy.SchemaExtensions
-	ePutAccountSettingResponse_value                                            smithy.SchemaExtensions
-	ePutImageRequest                                                            smithy.SchemaExtensions
-	ePutImageRequest_registryId                                                 smithy.SchemaExtensions
-	ePutImageRequest_repositoryName                                             smithy.SchemaExtensions
-	ePutImageRequest_imageManifest                                              smithy.SchemaExtensions
-	ePutImageRequest_imageManifestMediaType                                     smithy.SchemaExtensions
-	ePutImageRequest_imageTag                                                   smithy.SchemaExtensions
-	ePutImageRequest_imageDigest                                                smithy.SchemaExtensions
-	ePutImageResponse                                                           smithy.SchemaExtensions
-	ePutImageResponse_image                                                     smithy.SchemaExtensions
-	ePutImageScanningConfigurationRequest                                       smithy.SchemaExtensions
-	ePutImageScanningConfigurationRequest_registryId                            smithy.SchemaExtensions
-	ePutImageScanningConfigurationRequest_repositoryName                        smithy.SchemaExtensions
-	ePutImageScanningConfigurationRequest_imageScanningConfiguration            smithy.SchemaExtensions
-	ePutImageScanningConfigurationResponse                                      smithy.SchemaExtensions
-	ePutImageScanningConfigurationResponse_registryId                           smithy.SchemaExtensions
-	ePutImageScanningConfigurationResponse_repositoryName                       smithy.SchemaExtensions
-	ePutImageScanningConfigurationResponse_imageScanningConfiguration           smithy.SchemaExtensions
-	ePutImageTagMutabilityRequest                                               smithy.SchemaExtensions
-	ePutImageTagMutabilityRequest_registryId                                    smithy.SchemaExtensions
-	ePutImageTagMutabilityRequest_repositoryName                                smithy.SchemaExtensions
-	ePutImageTagMutabilityRequest_imageTagMutability                            smithy.SchemaExtensions
-	ePutImageTagMutabilityRequest_imageTagMutabilityExclusionFilters            smithy.SchemaExtensions
-	ePutImageTagMutabilityResponse                                              smithy.SchemaExtensions
-	ePutImageTagMutabilityResponse_registryId                                   smithy.SchemaExtensions
-	ePutImageTagMutabilityResponse_repositoryName                               smithy.SchemaExtensions
-	ePutImageTagMutabilityResponse_imageTagMutability                           smithy.SchemaExtensions
-	ePutImageTagMutabilityResponse_imageTagMutabilityExclusionFilters           smithy.SchemaExtensions
-	ePutLifecyclePolicyRequest                                                  smithy.SchemaExtensions
-	ePutLifecyclePolicyRequest_registryId                                       smithy.SchemaExtensions
-	ePutLifecyclePolicyRequest_repositoryName                                   smithy.SchemaExtensions
-	ePutLifecyclePolicyRequest_lifecyclePolicyText                              smithy.SchemaExtensions
-	ePutLifecyclePolicyResponse                                                 smithy.SchemaExtensions
-	ePutLifecyclePolicyResponse_registryId                                      smithy.SchemaExtensions
-	ePutLifecyclePolicyResponse_repositoryName                                  smithy.SchemaExtensions
-	ePutLifecyclePolicyResponse_lifecyclePolicyText                             smithy.SchemaExtensions
-	ePutRegistryPolicyRequest                                                   smithy.SchemaExtensions
-	ePutRegistryPolicyRequest_policyText                                        smithy.SchemaExtensions
-	ePutRegistryPolicyResponse                                                  smithy.SchemaExtensions
-	ePutRegistryPolicyResponse_registryId                                       smithy.SchemaExtensions
-	ePutRegistryPolicyResponse_policyText                                       smithy.SchemaExtensions
-	ePutRegistryScanningConfigurationRequest                                    smithy.SchemaExtensions
-	ePutRegistryScanningConfigurationRequest_scanType                           smithy.SchemaExtensions
-	ePutRegistryScanningConfigurationRequest_rules                              smithy.SchemaExtensions
-	ePutRegistryScanningConfigurationResponse                                   smithy.SchemaExtensions
-	ePutRegistryScanningConfigurationResponse_registryScanningConfiguration     smithy.SchemaExtensions
-	ePutReplicationConfigurationRequest                                         smithy.SchemaExtensions
-	ePutReplicationConfigurationRequest_replicationConfiguration                smithy.SchemaExtensions
-	ePutReplicationConfigurationResponse                                        smithy.SchemaExtensions
-	ePutReplicationConfigurationResponse_replicationConfiguration               smithy.SchemaExtensions
-	ePutSigningConfigurationRequest                                             smithy.SchemaExtensions
-	ePutSigningConfigurationRequest_signingConfiguration                        smithy.SchemaExtensions
-	ePutSigningConfigurationResponse                                            smithy.SchemaExtensions
-	ePutSigningConfigurationResponse_signingConfiguration                       smithy.SchemaExtensions
-	eRegisterPullTimeUpdateExclusionRequest                                     smithy.SchemaExtensions
-	eRegisterPullTimeUpdateExclusionRequest_principalArn                        smithy.SchemaExtensions
-	eRegisterPullTimeUpdateExclusionResponse                                    smithy.SchemaExtensions
-	eRegisterPullTimeUpdateExclusionResponse_principalArn                       smithy.SchemaExtensions
-	eRegisterPullTimeUpdateExclusionResponse_createdAt                          smithy.SchemaExtensions
-	eSetRepositoryPolicyRequest                                                 smithy.SchemaExtensions
-	eSetRepositoryPolicyRequest_registryId                                      smithy.SchemaExtensions
-	eSetRepositoryPolicyRequest_repositoryName                                  smithy.SchemaExtensions
-	eSetRepositoryPolicyRequest_policyText                                      smithy.SchemaExtensions
-	eSetRepositoryPolicyRequest_force                                           smithy.SchemaExtensions
-	eSetRepositoryPolicyResponse                                                smithy.SchemaExtensions
-	eSetRepositoryPolicyResponse_registryId                                     smithy.SchemaExtensions
-	eSetRepositoryPolicyResponse_repositoryName                                 smithy.SchemaExtensions
-	eSetRepositoryPolicyResponse_policyText                                     smithy.SchemaExtensions
-	eStartImageScanRequest                                                      smithy.SchemaExtensions
-	eStartImageScanRequest_registryId                                           smithy.SchemaExtensions
-	eStartImageScanRequest_repositoryName                                       smithy.SchemaExtensions
-	eStartImageScanRequest_imageId                                              smithy.SchemaExtensions
-	eStartImageScanResponse                                                     smithy.SchemaExtensions
-	eStartImageScanResponse_registryId                                          smithy.SchemaExtensions
-	eStartImageScanResponse_repositoryName                                      smithy.SchemaExtensions
-	eStartImageScanResponse_imageId                                             smithy.SchemaExtensions
-	eStartImageScanResponse_imageScanStatus                                     smithy.SchemaExtensions
-	eStartLifecyclePolicyPreviewRequest                                         smithy.SchemaExtensions
-	eStartLifecyclePolicyPreviewRequest_registryId                              smithy.SchemaExtensions
-	eStartLifecyclePolicyPreviewRequest_repositoryName                          smithy.SchemaExtensions
-	eStartLifecyclePolicyPreviewRequest_lifecyclePolicyText                     smithy.SchemaExtensions
-	eStartLifecyclePolicyPreviewResponse                                        smithy.SchemaExtensions
-	eStartLifecyclePolicyPreviewResponse_registryId                             smithy.SchemaExtensions
-	eStartLifecyclePolicyPreviewResponse_repositoryName                         smithy.SchemaExtensions
-	eStartLifecyclePolicyPreviewResponse_lifecyclePolicyText                    smithy.SchemaExtensions
-	eStartLifecyclePolicyPreviewResponse_status                                 smithy.SchemaExtensions
-	eStartReplicationBackfillRequest                                            smithy.SchemaExtensions
-	eStartReplicationBackfillRequest_registryId                                 smithy.SchemaExtensions
-	eStartReplicationBackfillRequest_destination                                smithy.SchemaExtensions
-	eStartReplicationBackfillResponse                                           smithy.SchemaExtensions
-	eStartReplicationBackfillResponse_replicationBackfillId                     smithy.SchemaExtensions
-	eStartReplicationBackfillResponse_registryId                                smithy.SchemaExtensions
-	eStartReplicationBackfillResponse_destination                               smithy.SchemaExtensions
-	eStartReplicationBackfillResponse_status                                    smithy.SchemaExtensions
-	eStartReplicationBackfillResponse_startedAt                                 smithy.SchemaExtensions
-	eStopReplicationBackfillRequest                                             smithy.SchemaExtensions
-	eStopReplicationBackfillRequest_registryId                                  smithy.SchemaExtensions
-	eStopReplicationBackfillRequest_replicationBackfillId                       smithy.SchemaExtensions
-	eStopReplicationBackfillResponse                                            smithy.SchemaExtensions
-	eStopReplicationBackfillResponse_registryId                                 smithy.SchemaExtensions
-	eStopReplicationBackfillResponse_replicationBackfillId                      smithy.SchemaExtensions
-	eStopReplicationBackfillResponse_destination                                smithy.SchemaExtensions
-	eStopReplicationBackfillResponse_status                                     smithy.SchemaExtensions
-	eStopReplicationBackfillResponse_startedAt                                  smithy.SchemaExtensions
-	eTagResourceRequest                                                         smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                             smithy.SchemaExtensions
-	eTagResourceRequest_tags                                                    smithy.SchemaExtensions
-	eTagResourceResponse                                                        smithy.SchemaExtensions
-	eUntagResourceRequest                                                       smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                           smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                               smithy.SchemaExtensions
-	eUntagResourceResponse                                                      smithy.SchemaExtensions
-	eUpdateImageStorageClassRequest                                             smithy.SchemaExtensions
-	eUpdateImageStorageClassRequest_registryId                                  smithy.SchemaExtensions
-	eUpdateImageStorageClassRequest_repositoryName                              smithy.SchemaExtensions
-	eUpdateImageStorageClassRequest_imageId                                     smithy.SchemaExtensions
-	eUpdateImageStorageClassRequest_targetStorageClass                          smithy.SchemaExtensions
-	eUpdateImageStorageClassResponse                                            smithy.SchemaExtensions
-	eUpdateImageStorageClassResponse_registryId                                 smithy.SchemaExtensions
-	eUpdateImageStorageClassResponse_repositoryName                             smithy.SchemaExtensions
-	eUpdateImageStorageClassResponse_imageId                                    smithy.SchemaExtensions
-	eUpdateImageStorageClassResponse_imageStatus                                smithy.SchemaExtensions
-	eUpdatePullThroughCacheRuleRequest                                          smithy.SchemaExtensions
-	eUpdatePullThroughCacheRuleRequest_registryId                               smithy.SchemaExtensions
-	eUpdatePullThroughCacheRuleRequest_ecrRepositoryPrefix                      smithy.SchemaExtensions
-	eUpdatePullThroughCacheRuleRequest_credentialArn                            smithy.SchemaExtensions
-	eUpdatePullThroughCacheRuleRequest_customRoleArn                            smithy.SchemaExtensions
-	eUpdatePullThroughCacheRuleRequest_upstreamRoleArn                          smithy.SchemaExtensions
-	eUpdatePullThroughCacheRuleResponse                                         smithy.SchemaExtensions
-	eUpdatePullThroughCacheRuleResponse_ecrRepositoryPrefix                     smithy.SchemaExtensions
-	eUpdatePullThroughCacheRuleResponse_registryId                              smithy.SchemaExtensions
-	eUpdatePullThroughCacheRuleResponse_updatedAt                               smithy.SchemaExtensions
-	eUpdatePullThroughCacheRuleResponse_credentialArn                           smithy.SchemaExtensions
-	eUpdatePullThroughCacheRuleResponse_customRoleArn                           smithy.SchemaExtensions
-	eUpdatePullThroughCacheRuleResponse_upstreamRoleArn                         smithy.SchemaExtensions
-	eUpdatePullThroughCacheRuleResponse_upstreamRepositoryPrefix                smithy.SchemaExtensions
-	eUpdateRepositoryCreationTemplateRequest                                    smithy.SchemaExtensions
-	eUpdateRepositoryCreationTemplateRequest_prefix                             smithy.SchemaExtensions
-	eUpdateRepositoryCreationTemplateRequest_description                        smithy.SchemaExtensions
-	eUpdateRepositoryCreationTemplateRequest_encryptionConfiguration            smithy.SchemaExtensions
-	eUpdateRepositoryCreationTemplateRequest_resourceTags                       smithy.SchemaExtensions
-	eUpdateRepositoryCreationTemplateRequest_imageTagMutability                 smithy.SchemaExtensions
-	eUpdateRepositoryCreationTemplateRequest_imageTagMutabilityExclusionFilters smithy.SchemaExtensions
-	eUpdateRepositoryCreationTemplateRequest_repositoryPolicy                   smithy.SchemaExtensions
-	eUpdateRepositoryCreationTemplateRequest_lifecyclePolicy                    smithy.SchemaExtensions
-	eUpdateRepositoryCreationTemplateRequest_appliedFor                         smithy.SchemaExtensions
-	eUpdateRepositoryCreationTemplateRequest_customRoleArn                      smithy.SchemaExtensions
-	eUpdateRepositoryCreationTemplateResponse                                   smithy.SchemaExtensions
-	eUpdateRepositoryCreationTemplateResponse_registryId                        smithy.SchemaExtensions
-	eUpdateRepositoryCreationTemplateResponse_repositoryCreationTemplate        smithy.SchemaExtensions
-	eUploadLayerPartRequest                                                     smithy.SchemaExtensions
-	eUploadLayerPartRequest_registryId                                          smithy.SchemaExtensions
-	eUploadLayerPartRequest_repositoryName                                      smithy.SchemaExtensions
-	eUploadLayerPartRequest_uploadId                                            smithy.SchemaExtensions
-	eUploadLayerPartRequest_partFirstByte                                       smithy.SchemaExtensions
-	eUploadLayerPartRequest_partLastByte                                        smithy.SchemaExtensions
-	eUploadLayerPartRequest_layerPartBlob                                       smithy.SchemaExtensions
-	eUploadLayerPartResponse                                                    smithy.SchemaExtensions
-	eUploadLayerPartResponse_registryId                                         smithy.SchemaExtensions
-	eUploadLayerPartResponse_repositoryName                                     smithy.SchemaExtensions
-	eUploadLayerPartResponse_uploadId                                           smithy.SchemaExtensions
-	eUploadLayerPartResponse_lastByteReceived                                   smithy.SchemaExtensions
-	eValidatePullThroughCacheRuleRequest                                        smithy.SchemaExtensions
-	eValidatePullThroughCacheRuleRequest_ecrRepositoryPrefix                    smithy.SchemaExtensions
-	eValidatePullThroughCacheRuleRequest_registryId                             smithy.SchemaExtensions
-	eValidatePullThroughCacheRuleResponse                                       smithy.SchemaExtensions
-	eValidatePullThroughCacheRuleResponse_ecrRepositoryPrefix                   smithy.SchemaExtensions
-	eValidatePullThroughCacheRuleResponse_registryId                            smithy.SchemaExtensions
-	eValidatePullThroughCacheRuleResponse_upstreamRegistryUrl                   smithy.SchemaExtensions
-	eValidatePullThroughCacheRuleResponse_credentialArn                         smithy.SchemaExtensions
-	eValidatePullThroughCacheRuleResponse_customRoleArn                         smithy.SchemaExtensions
-	eValidatePullThroughCacheRuleResponse_upstreamRoleArn                       smithy.SchemaExtensions
-	eValidatePullThroughCacheRuleResponse_upstreamRepositoryPrefix              smithy.SchemaExtensions
-	eValidatePullThroughCacheRuleResponse_isValid                               smithy.SchemaExtensions
-	eValidatePullThroughCacheRuleResponse_failure                               smithy.SchemaExtensions
+const ns = "com.amazonaws.ecr"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iBatchCheckLayerAvailability                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BatchCheckLayerAvailability"}
-	iBatchDeleteImage                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BatchDeleteImage"}
-	iBatchGetImage                                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BatchGetImage"}
-	iBatchGetRepositoryScanningConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BatchGetRepositoryScanningConfiguration"}
-	iCompleteLayerUpload                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CompleteLayerUpload"}
-	iCreatePullThroughCacheRule                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CreatePullThroughCacheRule"}
-	iCreateRepository                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CreateRepository"}
-	iCreateRepositoryCreationTemplate                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CreateRepositoryCreationTemplate"}
-	iDeleteLifecyclePolicy                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteLifecyclePolicy"}
-	iDeletePullThroughCacheRule                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeletePullThroughCacheRule"}
-	iDeleteRegistryPolicy                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteRegistryPolicy"}
-	iDeleteRepository                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteRepository"}
-	iDeleteRepositoryCreationTemplate                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteRepositoryCreationTemplate"}
-	iDeleteRepositoryPolicy                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteRepositoryPolicy"}
-	iDeleteSigningConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteSigningConfiguration"}
-	iDeregisterPullTimeUpdateExclusion                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeregisterPullTimeUpdateExclusion"}
-	iDescribeImageReplicationStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeImageReplicationStatus"}
-	iDescribeImages                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeImages"}
-	iDescribeImageScanFindings                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeImageScanFindings"}
-	iDescribeImageSigningStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeImageSigningStatus"}
-	iDescribePullThroughCacheRules                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribePullThroughCacheRules"}
-	iDescribeRegistry                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeRegistry"}
-	iDescribeReplicationBackfillResults                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeReplicationBackfillResults"}
-	iDescribeRepositories                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeRepositories"}
-	iDescribeRepositoryCreationTemplates                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeRepositoryCreationTemplates"}
-	iGetAccountSetting                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetAccountSetting"}
-	iGetAuthorizationToken                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetAuthorizationToken"}
-	iGetDownloadUrlForLayer                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetDownloadUrlForLayer"}
-	iGetLifecyclePolicy                                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetLifecyclePolicy"}
-	iGetLifecyclePolicyPreview                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetLifecyclePolicyPreview"}
-	iGetRegistryPolicy                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetRegistryPolicy"}
-	iGetRegistryScanningConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetRegistryScanningConfiguration"}
-	iGetRepositoryPolicy                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetRepositoryPolicy"}
-	iGetSigningConfiguration                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetSigningConfiguration"}
-	iInitiateLayerUpload                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "InitiateLayerUpload"}
-	iListImageReferrers                                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListImageReferrers"}
-	iListImages                                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListImages"}
-	iListPullTimeUpdateExclusions                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListPullTimeUpdateExclusions"}
-	iListReplicationBackfills                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListReplicationBackfills"}
-	iListTagsForResource                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListTagsForResource"}
-	iPutAccountSetting                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutAccountSetting"}
-	iPutImage                                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutImage"}
-	iPutImageScanningConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutImageScanningConfiguration"}
-	iPutImageTagMutability                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutImageTagMutability"}
-	iPutLifecyclePolicy                                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutLifecyclePolicy"}
-	iPutRegistryPolicy                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutRegistryPolicy"}
-	iPutRegistryScanningConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutRegistryScanningConfiguration"}
-	iPutReplicationConfiguration                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutReplicationConfiguration"}
-	iPutSigningConfiguration                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutSigningConfiguration"}
-	iRegisterPullTimeUpdateExclusion                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RegisterPullTimeUpdateExclusion"}
-	iSetRepositoryPolicy                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SetRepositoryPolicy"}
-	iStartImageScan                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "StartImageScan"}
-	iStartLifecyclePolicyPreview                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "StartLifecyclePolicyPreview"}
-	iStartReplicationBackfill                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "StartReplicationBackfill"}
-	iStopReplicationBackfill                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "StopReplicationBackfill"}
-	iTagResource                                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "TagResource"}
-	iUntagResource                                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UntagResource"}
-	iUpdateImageStorageClass                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UpdateImageStorageClass"}
-	iUpdatePullThroughCacheRule                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UpdatePullThroughCacheRule"}
-	iUpdateRepositoryCreationTemplate                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UpdateRepositoryCreationTemplate"}
-	iUploadLayerPart                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UploadLayerPart"}
-	iValidatePullThroughCacheRule                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ValidatePullThroughCacheRule"}
-	i_AmazonEC2ContainerRegistry_V20150921                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "AmazonEC2ContainerRegistry_V20150921"}
-	i_AccountSettingName                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "AccountSettingName"}
-	i_AccountSettingValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "AccountSettingValue"}
-	i_Annotations                                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Annotations"}
-	i_Arch                                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Arch"}
-	i_Arn                                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Arn"}
-	iArtifactStatus                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ArtifactStatus"}
-	iArtifactStatusFilter                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ArtifactStatusFilter"}
-	i_ArtifactType                                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ArtifactType"}
-	i_ArtifactTypeList                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ArtifactTypeList"}
-	iAttribute                                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Attribute"}
-	i_AttributeKey                                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "AttributeKey"}
-	i_AttributeList                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "AttributeList"}
-	i_AttributeValue                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "AttributeValue"}
-	i_Author                                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Author"}
-	iAuthorizationData                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "AuthorizationData"}
-	i_AuthorizationDataList                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "AuthorizationDataList"}
-	iAwsEcrContainerImageDetails                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "AwsEcrContainerImageDetails"}
-	i_Base64                                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Base64"}
-	i_BaseScore                                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BaseScore"}
-	i_BatchedOperationLayerDigest                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BatchedOperationLayerDigest"}
-	i_BatchedOperationLayerDigestList                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BatchedOperationLayerDigestList"}
-	iBlockedByOrganizationPolicyException                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BlockedByOrganizationPolicyException"}
-	i_CreationTimestamp                                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CreationTimestamp"}
-	i_CredentialArn                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CredentialArn"}
-	i_CustomRoleArn                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CustomRoleArn"}
-	iCvssScore                                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CvssScore"}
-	iCvssScoreAdjustment                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CvssScoreAdjustment"}
-	i_CvssScoreAdjustmentList                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CvssScoreAdjustmentList"}
-	iCvssScoreDetails                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CvssScoreDetails"}
-	i_CvssScoreList                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CvssScoreList"}
-	i_Date                                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Date"}
-	iDeleteReplication                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteReplication"}
-	i_DeleteReplicationFlag                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteReplicationFlag"}
-	iDescribeImagesFilter                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeImagesFilter"}
-	iEmptyUploadException                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "EmptyUploadException"}
-	iEncryptionConfiguration                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "EncryptionConfiguration"}
-	iEncryptionConfigurationForRepositoryCreationTemplate = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "EncryptionConfigurationForRepositoryCreationTemplate"}
-	iEncryptionType                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "EncryptionType"}
-	iEnhancedImageScanFinding                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "EnhancedImageScanFinding"}
-	i_EnhancedImageScanFindingList                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "EnhancedImageScanFindingList"}
-	i_Epoch                                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Epoch"}
-	i_EvaluationTimestamp                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "EvaluationTimestamp"}
-	i_ExceptionMessage                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ExceptionMessage"}
-	iExclusionAlreadyExistsException                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ExclusionAlreadyExistsException"}
-	iExclusionNotFoundException                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ExclusionNotFoundException"}
-	i_ExpirationTimestamp                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ExpirationTimestamp"}
-	i_ExploitAvailable                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ExploitAvailable"}
-	i_FiftyMaxResults                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "FiftyMaxResults"}
-	i_FilePath                                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "FilePath"}
-	i_FindingArn                                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "FindingArn"}
-	i_FindingDescription                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "FindingDescription"}
-	i_FindingName                                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "FindingName"}
-	iFindingSeverity                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "FindingSeverity"}
-	i_FindingSeverityCounts                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "FindingSeverityCounts"}
-	i_FixAvailable                                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "FixAvailable"}
-	i_FixedInVersion                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "FixedInVersion"}
-	i_ForceFlag                                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ForceFlag"}
-	i_GetAuthorizationTokenRegistryIdList                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetAuthorizationTokenRegistryIdList"}
-	iImage                                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Image"}
-	iImageActionType                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageActionType"}
-	iImageAlreadyExistsException                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageAlreadyExistsException"}
-	iImageArchivedException                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageArchivedException"}
-	i_ImageCount                                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageCount"}
-	iImageDetail                                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageDetail"}
-	i_ImageDetailList                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageDetailList"}
-	i_ImageDigest                                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageDigest"}
-	iImageDigestDoesNotMatchException                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageDigestDoesNotMatchException"}
-	iImageFailure                                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageFailure"}
-	iImageFailureCode                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageFailureCode"}
-	i_ImageFailureList                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageFailureList"}
-	i_ImageFailureReason                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageFailureReason"}
-	iImageIdentifier                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageIdentifier"}
-	i_ImageIdentifierList                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageIdentifierList"}
-	i_ImageList                                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageList"}
-	i_ImageManifest                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageManifest"}
-	iImageNotFoundException                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageNotFoundException"}
-	iImageReferrer                                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageReferrer"}
-	i_ImageReferrerList                                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageReferrerList"}
-	iImageReplicationStatus                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageReplicationStatus"}
-	i_ImageReplicationStatusList                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageReplicationStatusList"}
-	iImageScanFinding                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageScanFinding"}
-	i_ImageScanFindingList                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageScanFindingList"}
-	iImageScanFindings                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageScanFindings"}
-	iImageScanFindingsSummary                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageScanFindingsSummary"}
-	iImageScanningConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageScanningConfiguration"}
-	iImageScanStatus                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageScanStatus"}
-	iImageSigningStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageSigningStatus"}
-	i_ImageSigningStatusList                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageSigningStatusList"}
-	i_ImageSizeInBytes                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageSizeInBytes"}
-	iImageStatus                                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageStatus"}
-	iImageStatusFilter                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageStatusFilter"}
-	iImageStorageClassUpdateNotSupportedException         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageStorageClassUpdateNotSupportedException"}
-	i_ImageTag                                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageTag"}
-	iImageTagAlreadyExistsException                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageTagAlreadyExistsException"}
-	i_ImageTagList                                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageTagList"}
-	iImageTagMutability                                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageTagMutability"}
-	iImageTagMutabilityExclusionFilter                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageTagMutabilityExclusionFilter"}
-	i_ImageTagMutabilityExclusionFilters                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageTagMutabilityExclusionFilters"}
-	iImageTagMutabilityExclusionFilterType                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageTagMutabilityExclusionFilterType"}
-	i_ImageTagMutabilityExclusionFilterValue              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageTagMutabilityExclusionFilterValue"}
-	i_ImageTagsList                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ImageTagsList"}
-	i_InUseCount                                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "InUseCount"}
-	iInvalidLayerException                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "InvalidLayerException"}
-	iInvalidLayerPartException                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "InvalidLayerPartException"}
-	iInvalidParameterException                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "InvalidParameterException"}
-	iInvalidTagParameterException                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "InvalidTagParameterException"}
-	i_IsPTCRuleValid                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "IsPTCRuleValid"}
-	i_KmsError                                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "KmsError"}
-	iKmsException                                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "KmsException"}
-	i_KmsKey                                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "KmsKey"}
-	i_KmsKeyForRepositoryCreationTemplate                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "KmsKeyForRepositoryCreationTemplate"}
-	i_LastActivatedAtTimestamp                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LastActivatedAtTimestamp"}
-	i_LastArchivedAtTimestamp                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LastArchivedAtTimestamp"}
-	iLayer                                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Layer"}
-	iLayerAlreadyExistsException                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LayerAlreadyExistsException"}
-	iLayerAvailability                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LayerAvailability"}
-	i_LayerDigest                                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LayerDigest"}
-	i_LayerDigestList                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LayerDigestList"}
-	iLayerFailure                                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LayerFailure"}
-	iLayerFailureCode                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LayerFailureCode"}
-	i_LayerFailureList                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LayerFailureList"}
-	i_LayerFailureReason                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LayerFailureReason"}
-	iLayerInaccessibleException                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LayerInaccessibleException"}
-	i_LayerList                                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LayerList"}
-	i_LayerPartBlob                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LayerPartBlob"}
-	iLayerPartTooSmallException                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LayerPartTooSmallException"}
-	i_LayerSizeInBytes                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LayerSizeInBytes"}
-	iLayersNotFoundException                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LayersNotFoundException"}
-	iLifecyclePolicyNotFoundException                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LifecyclePolicyNotFoundException"}
-	iLifecyclePolicyPreviewFilter                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LifecyclePolicyPreviewFilter"}
-	iLifecyclePolicyPreviewInProgressException            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LifecyclePolicyPreviewInProgressException"}
-	iLifecyclePolicyPreviewNotFoundException              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LifecyclePolicyPreviewNotFoundException"}
-	iLifecyclePolicyPreviewResult                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LifecyclePolicyPreviewResult"}
-	i_LifecyclePolicyPreviewResultList                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LifecyclePolicyPreviewResultList"}
-	iLifecyclePolicyPreviewStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LifecyclePolicyPreviewStatus"}
-	iLifecyclePolicyPreviewSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LifecyclePolicyPreviewSummary"}
-	iLifecyclePolicyRuleAction                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LifecyclePolicyRuleAction"}
-	i_LifecyclePolicyRulePriority                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LifecyclePolicyRulePriority"}
-	iLifecyclePolicyStorageClass                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LifecyclePolicyStorageClass"}
-	iLifecyclePolicyTargetStorageClass                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LifecyclePolicyTargetStorageClass"}
-	i_LifecyclePolicyText                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LifecyclePolicyText"}
-	i_LifecyclePolicyTextForRepositoryCreationTemplate    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LifecyclePolicyTextForRepositoryCreationTemplate"}
-	i_LifecyclePreviewMaxResults                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LifecyclePreviewMaxResults"}
-	iLimitExceededException                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "LimitExceededException"}
-	iListImageReferrersFilter                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListImageReferrersFilter"}
-	iListImagesFilter                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListImagesFilter"}
-	i_MaxResults                                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "MaxResults"}
-	i_MediaType                                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "MediaType"}
-	i_MediaTypeList                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "MediaTypeList"}
-	i_Metric                                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Metric"}
-	i_NextToken                                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "NextToken"}
-	i_NonNegativeInteger                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "NonNegativeInteger"}
-	i_PackageManager                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PackageManager"}
-	iPackageVulnerabilityDetails                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PackageVulnerabilityDetails"}
-	i_PartSize                                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PartSize"}
-	i_Platform                                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Platform"}
-	i_Prefix                                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Prefix"}
-	i_PrefixList                                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PrefixList"}
-	i_PrincipalArn                                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PrincipalArn"}
-	i_ProxyEndpoint                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ProxyEndpoint"}
-	i_PTCValidateFailure                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PTCValidateFailure"}
-	iPullThroughCacheRule                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PullThroughCacheRule"}
-	iPullThroughCacheRuleAlreadyExistsException           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PullThroughCacheRuleAlreadyExistsException"}
-	i_PullThroughCacheRuleList                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PullThroughCacheRuleList"}
-	iPullThroughCacheRuleNotFoundException                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PullThroughCacheRuleNotFoundException"}
-	i_PullThroughCacheRuleRepositoryPrefix                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PullThroughCacheRuleRepositoryPrefix"}
-	i_PullThroughCacheRuleRepositoryPrefixList            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PullThroughCacheRuleRepositoryPrefixList"}
-	i_PullTimeUpdateExclusionList                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PullTimeUpdateExclusionList"}
-	i_PushTimestamp                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PushTimestamp"}
-	iRCTAppliedFor                                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RCTAppliedFor"}
-	i_RCTAppliedForList                                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RCTAppliedForList"}
-	i_Reason                                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Reason"}
-	iRecommendation                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Recommendation"}
-	i_RecommendationText                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RecommendationText"}
-	i_RecordedPullTimestamp                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RecordedPullTimestamp"}
-	iReferencedImagesNotFoundException                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReferencedImagesNotFoundException"}
-	i_ReferenceUrlsList                                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReferenceUrlsList"}
-	i_Region                                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Region"}
-	i_RegistryId                                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RegistryId"}
-	iRegistryPolicyNotFoundException                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RegistryPolicyNotFoundException"}
-	i_RegistryPolicyText                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RegistryPolicyText"}
-	iRegistryScanningConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RegistryScanningConfiguration"}
-	iRegistryScanningRule                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RegistryScanningRule"}
-	i_RegistryScanningRuleList                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RegistryScanningRuleList"}
-	i_RelatedVulnerabilitiesList                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RelatedVulnerabilitiesList"}
-	i_RelatedVulnerability                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RelatedVulnerability"}
-	i_Release                                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Release"}
-	iRemediation                                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Remediation"}
-	i_ReplicationBackfillError                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationBackfillError"}
-	i_ReplicationBackfillId                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationBackfillId"}
-	iReplicationBackfillInProgressException               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationBackfillInProgressException"}
-	iReplicationBackfillInvalidStatusException            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationBackfillInvalidStatusException"}
-	iReplicationBackfillNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationBackfillNotFoundException"}
-	iReplicationBackfillProgress                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationBackfillProgress"}
-	iReplicationBackfillResult                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationBackfillResult"}
-	i_ReplicationBackfillResultList                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationBackfillResultList"}
-	iReplicationBackfillResultStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationBackfillResultStatus"}
-	iReplicationBackfillStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationBackfillStatus"}
-	iReplicationBackfillSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationBackfillSummary"}
-	i_ReplicationBackfillSummaryList                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationBackfillSummaryList"}
-	iReplicationConfiguration                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationConfiguration"}
-	iReplicationDestination                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationDestination"}
-	i_ReplicationDestinationList                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationDestinationList"}
-	i_ReplicationError                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationError"}
-	i_ReplicationErrorList                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationErrorList"}
-	iReplicationRule                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationRule"}
-	i_ReplicationRuleList                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationRuleList"}
-	iReplicationStatus                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ReplicationStatus"}
-	iRepository                                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Repository"}
-	iRepositoryAlreadyExistsException                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryAlreadyExistsException"}
-	iRepositoryCreationTemplate                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryCreationTemplate"}
-	i_RepositoryCreationTemplateList                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryCreationTemplateList"}
-	iRepositoryFilter                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryFilter"}
-	i_RepositoryFilterList                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryFilterList"}
-	iRepositoryFilterType                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryFilterType"}
-	i_RepositoryFilterValue                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryFilterValue"}
-	i_RepositoryList                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryList"}
-	i_RepositoryName                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryName"}
-	i_RepositoryNameList                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryNameList"}
-	iRepositoryNotEmptyException                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryNotEmptyException"}
-	iRepositoryNotFoundException                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryNotFoundException"}
-	iRepositoryPolicyNotFoundException                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryPolicyNotFoundException"}
-	i_RepositoryPolicyText                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryPolicyText"}
-	iRepositoryScanningConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryScanningConfiguration"}
-	iRepositoryScanningConfigurationFailure               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryScanningConfigurationFailure"}
-	i_RepositoryScanningConfigurationFailureList          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryScanningConfigurationFailureList"}
-	i_RepositoryScanningConfigurationList                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryScanningConfigurationList"}
-	i_RepositoryTemplateDescription                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RepositoryTemplateDescription"}
-	iResource                                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Resource"}
-	iResourceDetails                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ResourceDetails"}
-	i_ResourceId                                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ResourceId"}
-	i_ResourceList                                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ResourceList"}
-	iScanFrequency                                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScanFrequency"}
-	iScanningConfigurationFailureCode                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScanningConfigurationFailureCode"}
-	i_ScanningConfigurationFailureReason                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScanningConfigurationFailureReason"}
-	i_ScanningConfigurationRepositoryNameList             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScanningConfigurationRepositoryNameList"}
-	iScanningRepositoryFilter                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScanningRepositoryFilter"}
-	i_ScanningRepositoryFilterList                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScanningRepositoryFilterList"}
-	iScanningRepositoryFilterType                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScanningRepositoryFilterType"}
-	i_ScanningRepositoryFilterValue                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScanningRepositoryFilterValue"}
-	iScanNotFoundException                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScanNotFoundException"}
-	i_ScanOnPushFlag                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScanOnPushFlag"}
-	iScanStatus                                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScanStatus"}
-	i_ScanStatusDescription                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScanStatusDescription"}
-	i_ScanTimestamp                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScanTimestamp"}
-	iScanType                                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScanType"}
-	i_Score                                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Score"}
-	iScoreDetails                                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScoreDetails"}
-	i_ScoringVector                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ScoringVector"}
-	iSecretNotFoundException                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SecretNotFoundException"}
-	iServerException                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ServerException"}
-	i_Severity                                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Severity"}
-	i_SeverityCount                                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SeverityCount"}
-	iSigningConfiguration                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SigningConfiguration"}
-	iSigningConfigurationNotFoundException                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SigningConfigurationNotFoundException"}
-	i_SigningProfileArn                                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SigningProfileArn"}
-	iSigningRepositoryFilter                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SigningRepositoryFilter"}
-	i_SigningRepositoryFilterList                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SigningRepositoryFilterList"}
-	iSigningRepositoryFilterType                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SigningRepositoryFilterType"}
-	i_SigningRepositoryFilterValue                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SigningRepositoryFilterValue"}
-	iSigningRule                                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SigningRule"}
-	i_SigningRuleList                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SigningRuleList"}
-	iSigningStatus                                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SigningStatus"}
-	i_SigningStatusFailureCode                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SigningStatusFailureCode"}
-	i_SigningStatusFailureReason                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SigningStatusFailureReason"}
-	i_Source                                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Source"}
-	i_SourceLayerHash                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SourceLayerHash"}
-	i_Status                                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Status"}
-	i_String                                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "String"}
-	iSubjectIdentifier                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SubjectIdentifier"}
-	iTag                                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Tag"}
-	i_TagKey                                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "TagKey"}
-	i_TagKeyList                                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "TagKeyList"}
-	i_TagList                                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "TagList"}
-	i_Tags                                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Tags"}
-	iTagStatus                                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "TagStatus"}
-	i_TagValue                                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "TagValue"}
-	iTargetStorageClass                                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "TargetStorageClass"}
-	iTemplateAlreadyExistsException                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "TemplateAlreadyExistsException"}
-	iTemplateNotFoundException                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "TemplateNotFoundException"}
-	i_Title                                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Title"}
-	iTooManyTagsException                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "TooManyTagsException"}
-	iTransitioningImageTotalCount                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "TransitioningImageTotalCount"}
-	i_TransitioningImageTotalCounts                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "TransitioningImageTotalCounts"}
-	i_Type                                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Type"}
-	iUnableToAccessSecretException                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UnableToAccessSecretException"}
-	iUnableToDecryptSecretValueException                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UnableToDecryptSecretValueException"}
-	iUnableToGetUpstreamImageException                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UnableToGetUpstreamImageException"}
-	iUnableToGetUpstreamLayerException                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UnableToGetUpstreamLayerException"}
-	iUnableToListUpstreamImageReferrersException          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UnableToListUpstreamImageReferrersException"}
-	iUnsupportedImageTypeException                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UnsupportedImageTypeException"}
-	iUnsupportedUpstreamRegistryException                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UnsupportedUpstreamRegistryException"}
-	i_UpdatedTimestamp                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UpdatedTimestamp"}
-	i_UploadId                                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UploadId"}
-	iUploadNotFoundException                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UploadNotFoundException"}
-	iUpstreamRegistry                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UpstreamRegistry"}
-	i_Url                                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Url"}
-	iValidationException                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ValidationException"}
-	i_Version                                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "Version"}
-	i_VulnerabilityId                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "VulnerabilityId"}
-	i_VulnerabilitySourceUpdateTimestamp                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "VulnerabilitySourceUpdateTimestamp"}
-	iVulnerablePackage                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "VulnerablePackage"}
-	i_VulnerablePackageName                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "VulnerablePackageName"}
-	i_VulnerablePackagesList                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "VulnerablePackagesList"}
-	iBatchCheckLayerAvailabilityRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BatchCheckLayerAvailabilityRequest"}
-	iBatchCheckLayerAvailabilityResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BatchCheckLayerAvailabilityResponse"}
-	iBatchDeleteImageRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BatchDeleteImageRequest"}
-	iBatchDeleteImageResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BatchDeleteImageResponse"}
-	iBatchGetImageRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BatchGetImageRequest"}
-	iBatchGetImageResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BatchGetImageResponse"}
-	iBatchGetRepositoryScanningConfigurationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BatchGetRepositoryScanningConfigurationRequest"}
-	iBatchGetRepositoryScanningConfigurationResponse      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "BatchGetRepositoryScanningConfigurationResponse"}
-	iCompleteLayerUploadRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CompleteLayerUploadRequest"}
-	iCompleteLayerUploadResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CompleteLayerUploadResponse"}
-	iCreatePullThroughCacheRuleRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CreatePullThroughCacheRuleRequest"}
-	iCreatePullThroughCacheRuleResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CreatePullThroughCacheRuleResponse"}
-	iCreateRepositoryCreationTemplateRequest              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CreateRepositoryCreationTemplateRequest"}
-	iCreateRepositoryCreationTemplateResponse             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CreateRepositoryCreationTemplateResponse"}
-	iCreateRepositoryRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CreateRepositoryRequest"}
-	iCreateRepositoryResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "CreateRepositoryResponse"}
-	iDeleteLifecyclePolicyRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteLifecyclePolicyRequest"}
-	iDeleteLifecyclePolicyResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteLifecyclePolicyResponse"}
-	iDeletePullThroughCacheRuleRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeletePullThroughCacheRuleRequest"}
-	iDeletePullThroughCacheRuleResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeletePullThroughCacheRuleResponse"}
-	iDeleteRegistryPolicyRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteRegistryPolicyRequest"}
-	iDeleteRegistryPolicyResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteRegistryPolicyResponse"}
-	iDeleteRepositoryCreationTemplateRequest              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteRepositoryCreationTemplateRequest"}
-	iDeleteRepositoryCreationTemplateResponse             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteRepositoryCreationTemplateResponse"}
-	iDeleteRepositoryRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteRepositoryRequest"}
-	iDeleteRepositoryResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteRepositoryResponse"}
-	iDeleteRepositoryPolicyRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteRepositoryPolicyRequest"}
-	iDeleteRepositoryPolicyResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteRepositoryPolicyResponse"}
-	iDeleteSigningConfigurationRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteSigningConfigurationRequest"}
-	iDeleteSigningConfigurationResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeleteSigningConfigurationResponse"}
-	iDeregisterPullTimeUpdateExclusionRequest             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeregisterPullTimeUpdateExclusionRequest"}
-	iDeregisterPullTimeUpdateExclusionResponse            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DeregisterPullTimeUpdateExclusionResponse"}
-	iDescribeImageReplicationStatusRequest                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeImageReplicationStatusRequest"}
-	iDescribeImageReplicationStatusResponse               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeImageReplicationStatusResponse"}
-	iDescribeImageScanFindingsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeImageScanFindingsRequest"}
-	iDescribeImageScanFindingsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeImageScanFindingsResponse"}
-	iDescribeImageSigningStatusRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeImageSigningStatusRequest"}
-	iDescribeImageSigningStatusResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeImageSigningStatusResponse"}
-	iDescribeImagesRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeImagesRequest"}
-	iDescribeImagesResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeImagesResponse"}
-	iDescribePullThroughCacheRulesRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribePullThroughCacheRulesRequest"}
-	iDescribePullThroughCacheRulesResponse                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribePullThroughCacheRulesResponse"}
-	iDescribeRegistryRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeRegistryRequest"}
-	iDescribeRegistryResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeRegistryResponse"}
-	iDescribeReplicationBackfillResultsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeReplicationBackfillResultsRequest"}
-	iDescribeReplicationBackfillResultsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeReplicationBackfillResultsResponse"}
-	iDescribeRepositoriesRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeRepositoriesRequest"}
-	iDescribeRepositoriesResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeRepositoriesResponse"}
-	iDescribeRepositoryCreationTemplatesRequest           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeRepositoryCreationTemplatesRequest"}
-	iDescribeRepositoryCreationTemplatesResponse          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "DescribeRepositoryCreationTemplatesResponse"}
-	iGetAccountSettingRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetAccountSettingRequest"}
-	iGetAccountSettingResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetAccountSettingResponse"}
-	iGetAuthorizationTokenRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetAuthorizationTokenRequest"}
-	iGetAuthorizationTokenResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetAuthorizationTokenResponse"}
-	iGetDownloadUrlForLayerRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetDownloadUrlForLayerRequest"}
-	iGetDownloadUrlForLayerResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetDownloadUrlForLayerResponse"}
-	iGetLifecyclePolicyRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetLifecyclePolicyRequest"}
-	iGetLifecyclePolicyResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetLifecyclePolicyResponse"}
-	iGetLifecyclePolicyPreviewRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetLifecyclePolicyPreviewRequest"}
-	iGetLifecyclePolicyPreviewResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetLifecyclePolicyPreviewResponse"}
-	iGetRegistryPolicyRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetRegistryPolicyRequest"}
-	iGetRegistryPolicyResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetRegistryPolicyResponse"}
-	iGetRegistryScanningConfigurationRequest              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetRegistryScanningConfigurationRequest"}
-	iGetRegistryScanningConfigurationResponse             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetRegistryScanningConfigurationResponse"}
-	iGetRepositoryPolicyRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetRepositoryPolicyRequest"}
-	iGetRepositoryPolicyResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetRepositoryPolicyResponse"}
-	iGetSigningConfigurationRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetSigningConfigurationRequest"}
-	iGetSigningConfigurationResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "GetSigningConfigurationResponse"}
-	iInitiateLayerUploadRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "InitiateLayerUploadRequest"}
-	iInitiateLayerUploadResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "InitiateLayerUploadResponse"}
-	iListImageReferrersRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListImageReferrersRequest"}
-	iListImageReferrersResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListImageReferrersResponse"}
-	iListImagesRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListImagesRequest"}
-	iListImagesResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListImagesResponse"}
-	iListPullTimeUpdateExclusionsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListPullTimeUpdateExclusionsRequest"}
-	iListPullTimeUpdateExclusionsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListPullTimeUpdateExclusionsResponse"}
-	iListReplicationBackfillsRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListReplicationBackfillsRequest"}
-	iListReplicationBackfillsResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListReplicationBackfillsResponse"}
-	iListTagsForResourceRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ListTagsForResourceResponse"}
-	iPutAccountSettingRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutAccountSettingRequest"}
-	iPutAccountSettingResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutAccountSettingResponse"}
-	iPutImageRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutImageRequest"}
-	iPutImageResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutImageResponse"}
-	iPutImageScanningConfigurationRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutImageScanningConfigurationRequest"}
-	iPutImageScanningConfigurationResponse                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutImageScanningConfigurationResponse"}
-	iPutImageTagMutabilityRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutImageTagMutabilityRequest"}
-	iPutImageTagMutabilityResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutImageTagMutabilityResponse"}
-	iPutLifecyclePolicyRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutLifecyclePolicyRequest"}
-	iPutLifecyclePolicyResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutLifecyclePolicyResponse"}
-	iPutRegistryPolicyRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutRegistryPolicyRequest"}
-	iPutRegistryPolicyResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutRegistryPolicyResponse"}
-	iPutRegistryScanningConfigurationRequest              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutRegistryScanningConfigurationRequest"}
-	iPutRegistryScanningConfigurationResponse             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutRegistryScanningConfigurationResponse"}
-	iPutReplicationConfigurationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutReplicationConfigurationRequest"}
-	iPutReplicationConfigurationResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutReplicationConfigurationResponse"}
-	iPutSigningConfigurationRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutSigningConfigurationRequest"}
-	iPutSigningConfigurationResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "PutSigningConfigurationResponse"}
-	iRegisterPullTimeUpdateExclusionRequest               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RegisterPullTimeUpdateExclusionRequest"}
-	iRegisterPullTimeUpdateExclusionResponse              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "RegisterPullTimeUpdateExclusionResponse"}
-	iSetRepositoryPolicyRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SetRepositoryPolicyRequest"}
-	iSetRepositoryPolicyResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "SetRepositoryPolicyResponse"}
-	iStartImageScanRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "StartImageScanRequest"}
-	iStartImageScanResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "StartImageScanResponse"}
-	iStartLifecyclePolicyPreviewRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "StartLifecyclePolicyPreviewRequest"}
-	iStartLifecyclePolicyPreviewResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "StartLifecyclePolicyPreviewResponse"}
-	iStartReplicationBackfillRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "StartReplicationBackfillRequest"}
-	iStartReplicationBackfillResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "StartReplicationBackfillResponse"}
-	iStopReplicationBackfillRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "StopReplicationBackfillRequest"}
-	iStopReplicationBackfillResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "StopReplicationBackfillResponse"}
-	iTagResourceRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "TagResourceRequest"}
-	iTagResourceResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "TagResourceResponse"}
-	iUntagResourceRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UntagResourceResponse"}
-	iUpdateImageStorageClassRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UpdateImageStorageClassRequest"}
-	iUpdateImageStorageClassResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UpdateImageStorageClassResponse"}
-	iUpdatePullThroughCacheRuleRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UpdatePullThroughCacheRuleRequest"}
-	iUpdatePullThroughCacheRuleResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UpdatePullThroughCacheRuleResponse"}
-	iUpdateRepositoryCreationTemplateRequest              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UpdateRepositoryCreationTemplateRequest"}
-	iUpdateRepositoryCreationTemplateResponse             = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UpdateRepositoryCreationTemplateResponse"}
-	iUploadLayerPartRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UploadLayerPartRequest"}
-	iUploadLayerPartResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "UploadLayerPartResponse"}
-	iValidatePullThroughCacheRuleRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ValidatePullThroughCacheRuleRequest"}
-	iValidatePullThroughCacheRuleResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.ecr", Name: "ValidatePullThroughCacheRuleResponse"}
-	pUnit                                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://ecr.amazonaws.com/doc/2015-09-21/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var m_Annotations = smithy.SchemaMembers{List: []*smithy.Schema{&s_Annotations_key, &s_Annotations_value}}
-var mArtifactStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sArtifactStatus_ACTIVE, &sArtifactStatus_ARCHIVED, &sArtifactStatus_ACTIVATING}}
-var mArtifactStatusFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sArtifactStatusFilter_ACTIVE, &sArtifactStatusFilter_ARCHIVED, &sArtifactStatusFilter_ACTIVATING, &sArtifactStatusFilter_ANY}}
-var m_ArtifactTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ArtifactTypeList_member}}
-var mAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sAttribute_key, &sAttribute_value}}
-var m_AttributeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttributeList_member}}
-var mAuthorizationData = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthorizationData_authorizationToken, &sAuthorizationData_expiresAt, &sAuthorizationData_proxyEndpoint}}
-var m_AuthorizationDataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AuthorizationDataList_member}}
-var mAwsEcrContainerImageDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sAwsEcrContainerImageDetails_architecture, &sAwsEcrContainerImageDetails_author, &sAwsEcrContainerImageDetails_imageHash, &sAwsEcrContainerImageDetails_imageTags, &sAwsEcrContainerImageDetails_platform, &sAwsEcrContainerImageDetails_pushedAt, &sAwsEcrContainerImageDetails_lastInUseAt, &sAwsEcrContainerImageDetails_inUseCount, &sAwsEcrContainerImageDetails_registry, &sAwsEcrContainerImageDetails_repositoryName}, Hash: &hAwsEcrContainerImageDetails}
-var m_BatchedOperationLayerDigestList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchedOperationLayerDigestList_member}}
-var mBlockedByOrganizationPolicyException = smithy.SchemaMembers{List: []*smithy.Schema{&sBlockedByOrganizationPolicyException_message}}
-var mCvssScore = smithy.SchemaMembers{List: []*smithy.Schema{&sCvssScore_baseScore, &sCvssScore_scoringVector, &sCvssScore_source, &sCvssScore_version}}
-var mCvssScoreAdjustment = smithy.SchemaMembers{List: []*smithy.Schema{&sCvssScoreAdjustment_metric, &sCvssScoreAdjustment_reason}}
-var m_CvssScoreAdjustmentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CvssScoreAdjustmentList_member}}
-var mCvssScoreDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sCvssScoreDetails_adjustments, &sCvssScoreDetails_score, &sCvssScoreDetails_scoreSource, &sCvssScoreDetails_scoringVector, &sCvssScoreDetails_version}}
-var m_CvssScoreList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CvssScoreList_member}}
-var mDeleteReplication = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteReplication_enabled}}
-var mDescribeImagesFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeImagesFilter_tagStatus, &sDescribeImagesFilter_imageStatus}}
-var mEmptyUploadException = smithy.SchemaMembers{List: []*smithy.Schema{&sEmptyUploadException_message}}
-var mEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfiguration_encryptionType, &sEncryptionConfiguration_kmsKey}}
-var mEncryptionConfigurationForRepositoryCreationTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfigurationForRepositoryCreationTemplate_encryptionType, &sEncryptionConfigurationForRepositoryCreationTemplate_kmsKey}}
-var mEncryptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionType_AES256, &sEncryptionType_KMS, &sEncryptionType_KMS_DSSE}}
-var mEnhancedImageScanFinding = smithy.SchemaMembers{List: []*smithy.Schema{&sEnhancedImageScanFinding_awsAccountId, &sEnhancedImageScanFinding_description, &sEnhancedImageScanFinding_findingArn, &sEnhancedImageScanFinding_firstObservedAt, &sEnhancedImageScanFinding_lastObservedAt, &sEnhancedImageScanFinding_packageVulnerabilityDetails, &sEnhancedImageScanFinding_remediation, &sEnhancedImageScanFinding_resources, &sEnhancedImageScanFinding_score, &sEnhancedImageScanFinding_scoreDetails, &sEnhancedImageScanFinding_severity, &sEnhancedImageScanFinding_status, &sEnhancedImageScanFinding_title, &sEnhancedImageScanFinding_type, &sEnhancedImageScanFinding_updatedAt, &sEnhancedImageScanFinding_fixAvailable, &sEnhancedImageScanFinding_exploitAvailable}, Hash: &hEnhancedImageScanFinding}
-var m_EnhancedImageScanFindingList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnhancedImageScanFindingList_member}}
-var mExclusionAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sExclusionAlreadyExistsException_message}}
-var mExclusionNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sExclusionNotFoundException_message}}
-var mFindingSeverity = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingSeverity_INFORMATIONAL, &sFindingSeverity_LOW, &sFindingSeverity_MEDIUM, &sFindingSeverity_HIGH, &sFindingSeverity_CRITICAL, &sFindingSeverity_UNDEFINED}}
-var m_FindingSeverityCounts = smithy.SchemaMembers{List: []*smithy.Schema{&s_FindingSeverityCounts_key, &s_FindingSeverityCounts_value}}
-var m_GetAuthorizationTokenRegistryIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GetAuthorizationTokenRegistryIdList_member}}
-var mImage = smithy.SchemaMembers{List: []*smithy.Schema{&sImage_registryId, &sImage_repositoryName, &sImage_imageId, &sImage_imageManifest, &sImage_imageManifestMediaType}}
-var mImageActionType = smithy.SchemaMembers{List: []*smithy.Schema{&sImageActionType_EXPIRE, &sImageActionType_TRANSITION}}
-var mImageAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sImageAlreadyExistsException_message}}
-var mImageArchivedException = smithy.SchemaMembers{List: []*smithy.Schema{&sImageArchivedException_message}}
-var mImageDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sImageDetail_registryId, &sImageDetail_repositoryName, &sImageDetail_imageDigest, &sImageDetail_imageTags, &sImageDetail_imageSizeInBytes, &sImageDetail_imagePushedAt, &sImageDetail_imageScanStatus, &sImageDetail_imageScanFindingsSummary, &sImageDetail_imageManifestMediaType, &sImageDetail_artifactMediaType, &sImageDetail_lastRecordedPullTime, &sImageDetail_subjectManifestDigest, &sImageDetail_imageStatus, &sImageDetail_lastArchivedAt, &sImageDetail_lastActivatedAt}, Hash: &hImageDetail}
-var m_ImageDetailList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageDetailList_member}}
-var mImageDigestDoesNotMatchException = smithy.SchemaMembers{List: []*smithy.Schema{&sImageDigestDoesNotMatchException_message}}
-var mImageFailure = smithy.SchemaMembers{List: []*smithy.Schema{&sImageFailure_imageId, &sImageFailure_failureCode, &sImageFailure_failureReason}}
-var mImageFailureCode = smithy.SchemaMembers{List: []*smithy.Schema{&sImageFailureCode_InvalidImageDigest, &sImageFailureCode_InvalidImageTag, &sImageFailureCode_ImageTagDoesNotMatchDigest, &sImageFailureCode_ImageNotFound, &sImageFailureCode_MissingDigestAndTag, &sImageFailureCode_ImageReferencedByManifestList, &sImageFailureCode_KmsError, &sImageFailureCode_UpstreamAccessDenied, &sImageFailureCode_UpstreamTooManyRequests, &sImageFailureCode_UpstreamUnavailable, &sImageFailureCode_ImageInaccessible}, Hash: &hImageFailureCode}
-var m_ImageFailureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageFailureList_member}}
-var mImageIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sImageIdentifier_imageDigest, &sImageIdentifier_imageTag}}
-var m_ImageIdentifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageIdentifierList_member}}
-var m_ImageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageList_member}}
-var mImageNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sImageNotFoundException_message}}
-var mImageReferrer = smithy.SchemaMembers{List: []*smithy.Schema{&sImageReferrer_digest, &sImageReferrer_mediaType, &sImageReferrer_artifactType, &sImageReferrer_size, &sImageReferrer_annotations, &sImageReferrer_artifactStatus}}
-var m_ImageReferrerList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageReferrerList_member}}
-var mImageReplicationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sImageReplicationStatus_region, &sImageReplicationStatus_registryId, &sImageReplicationStatus_status, &sImageReplicationStatus_failureCode}}
-var m_ImageReplicationStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageReplicationStatusList_member}}
-var mImageScanFinding = smithy.SchemaMembers{List: []*smithy.Schema{&sImageScanFinding_name, &sImageScanFinding_description, &sImageScanFinding_uri, &sImageScanFinding_severity, &sImageScanFinding_attributes}}
-var m_ImageScanFindingList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageScanFindingList_member}}
-var mImageScanFindings = smithy.SchemaMembers{List: []*smithy.Schema{&sImageScanFindings_imageScanCompletedAt, &sImageScanFindings_vulnerabilitySourceUpdatedAt, &sImageScanFindings_findingSeverityCounts, &sImageScanFindings_findings, &sImageScanFindings_enhancedFindings}}
-var mImageScanFindingsSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sImageScanFindingsSummary_imageScanCompletedAt, &sImageScanFindingsSummary_vulnerabilitySourceUpdatedAt, &sImageScanFindingsSummary_findingSeverityCounts}}
-var mImageScanningConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sImageScanningConfiguration_scanOnPush}}
-var mImageScanStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sImageScanStatus_status, &sImageScanStatus_description}}
-var mImageSigningStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sImageSigningStatus_signingProfileArn, &sImageSigningStatus_failureCode, &sImageSigningStatus_failureReason, &sImageSigningStatus_status}}
-var m_ImageSigningStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageSigningStatusList_member}}
-var mImageStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sImageStatus_ACTIVE, &sImageStatus_ARCHIVED, &sImageStatus_ACTIVATING}}
-var mImageStatusFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sImageStatusFilter_ACTIVE, &sImageStatusFilter_ARCHIVED, &sImageStatusFilter_ACTIVATING, &sImageStatusFilter_ANY}}
-var mImageStorageClassUpdateNotSupportedException = smithy.SchemaMembers{List: []*smithy.Schema{&sImageStorageClassUpdateNotSupportedException_message}}
-var mImageTagAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sImageTagAlreadyExistsException_message}}
-var m_ImageTagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageTagList_member}}
-var mImageTagMutability = smithy.SchemaMembers{List: []*smithy.Schema{&sImageTagMutability_MUTABLE, &sImageTagMutability_IMMUTABLE, &sImageTagMutability_IMMUTABLE_WITH_EXCLUSION, &sImageTagMutability_MUTABLE_WITH_EXCLUSION}}
-var mImageTagMutabilityExclusionFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sImageTagMutabilityExclusionFilter_filterType, &sImageTagMutabilityExclusionFilter_filter}}
-var m_ImageTagMutabilityExclusionFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageTagMutabilityExclusionFilters_member}}
-var mImageTagMutabilityExclusionFilterType = smithy.SchemaMembers{List: []*smithy.Schema{&sImageTagMutabilityExclusionFilterType_WILDCARD}}
-var m_ImageTagsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageTagsList_member}}
-var mInvalidLayerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidLayerException_message}}
-var mInvalidLayerPartException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidLayerPartException_registryId, &sInvalidLayerPartException_repositoryName, &sInvalidLayerPartException_uploadId, &sInvalidLayerPartException_lastValidByteReceived, &sInvalidLayerPartException_message}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_message}}
-var mInvalidTagParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidTagParameterException_message}}
-var mKmsException = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsException_message, &sKmsException_kmsError}}
-var mLayer = smithy.SchemaMembers{List: []*smithy.Schema{&sLayer_layerDigest, &sLayer_layerAvailability, &sLayer_layerSize, &sLayer_mediaType}}
-var mLayerAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sLayerAlreadyExistsException_message}}
-var mLayerAvailability = smithy.SchemaMembers{List: []*smithy.Schema{&sLayerAvailability_AVAILABLE, &sLayerAvailability_UNAVAILABLE, &sLayerAvailability_ARCHIVED}}
-var m_LayerDigestList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LayerDigestList_member}}
-var mLayerFailure = smithy.SchemaMembers{List: []*smithy.Schema{&sLayerFailure_layerDigest, &sLayerFailure_failureCode, &sLayerFailure_failureReason}}
-var mLayerFailureCode = smithy.SchemaMembers{List: []*smithy.Schema{&sLayerFailureCode_InvalidLayerDigest, &sLayerFailureCode_MissingLayerDigest}}
-var m_LayerFailureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LayerFailureList_member}}
-var mLayerInaccessibleException = smithy.SchemaMembers{List: []*smithy.Schema{&sLayerInaccessibleException_message}}
-var m_LayerList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LayerList_member}}
-var mLayerPartTooSmallException = smithy.SchemaMembers{List: []*smithy.Schema{&sLayerPartTooSmallException_message}}
-var mLayersNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sLayersNotFoundException_message}}
-var mLifecyclePolicyNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicyNotFoundException_message}}
-var mLifecyclePolicyPreviewFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicyPreviewFilter_tagStatus}}
-var mLifecyclePolicyPreviewInProgressException = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicyPreviewInProgressException_message}}
-var mLifecyclePolicyPreviewNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicyPreviewNotFoundException_message}}
-var mLifecyclePolicyPreviewResult = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicyPreviewResult_imageTags, &sLifecyclePolicyPreviewResult_imageDigest, &sLifecyclePolicyPreviewResult_imagePushedAt, &sLifecyclePolicyPreviewResult_action, &sLifecyclePolicyPreviewResult_appliedRulePriority, &sLifecyclePolicyPreviewResult_storageClass}}
-var m_LifecyclePolicyPreviewResultList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LifecyclePolicyPreviewResultList_member}}
-var mLifecyclePolicyPreviewStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicyPreviewStatus_IN_PROGRESS, &sLifecyclePolicyPreviewStatus_COMPLETE, &sLifecyclePolicyPreviewStatus_EXPIRED, &sLifecyclePolicyPreviewStatus_FAILED}}
-var mLifecyclePolicyPreviewSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicyPreviewSummary_expiringImageTotalCount, &sLifecyclePolicyPreviewSummary_transitioningImageTotalCounts}}
-var mLifecyclePolicyRuleAction = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicyRuleAction_type, &sLifecyclePolicyRuleAction_targetStorageClass}}
-var mLifecyclePolicyStorageClass = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicyStorageClass_ARCHIVE, &sLifecyclePolicyStorageClass_STANDARD}}
-var mLifecyclePolicyTargetStorageClass = smithy.SchemaMembers{List: []*smithy.Schema{&sLifecyclePolicyTargetStorageClass_ARCHIVE}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_message}}
-var mListImageReferrersFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sListImageReferrersFilter_artifactTypes, &sListImageReferrersFilter_artifactStatus}}
-var mListImagesFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sListImagesFilter_tagStatus, &sListImagesFilter_imageStatus}}
-var m_MediaTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MediaTypeList_member}}
-var mPackageVulnerabilityDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageVulnerabilityDetails_cvss, &sPackageVulnerabilityDetails_referenceUrls, &sPackageVulnerabilityDetails_relatedVulnerabilities, &sPackageVulnerabilityDetails_source, &sPackageVulnerabilityDetails_sourceUrl, &sPackageVulnerabilityDetails_vendorCreatedAt, &sPackageVulnerabilityDetails_vendorSeverity, &sPackageVulnerabilityDetails_vendorUpdatedAt, &sPackageVulnerabilityDetails_vulnerabilityId, &sPackageVulnerabilityDetails_vulnerablePackages}, Hash: &hPackageVulnerabilityDetails}
-var m_PrefixList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PrefixList_member}}
-var mPullThroughCacheRule = smithy.SchemaMembers{List: []*smithy.Schema{&sPullThroughCacheRule_ecrRepositoryPrefix, &sPullThroughCacheRule_upstreamRegistryUrl, &sPullThroughCacheRule_createdAt, &sPullThroughCacheRule_registryId, &sPullThroughCacheRule_credentialArn, &sPullThroughCacheRule_customRoleArn, &sPullThroughCacheRule_upstreamRoleArn, &sPullThroughCacheRule_upstreamRepositoryPrefix, &sPullThroughCacheRule_upstreamRegistry, &sPullThroughCacheRule_updatedAt}, Hash: &hPullThroughCacheRule}
-var mPullThroughCacheRuleAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sPullThroughCacheRuleAlreadyExistsException_message}}
-var m_PullThroughCacheRuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PullThroughCacheRuleList_member}}
-var mPullThroughCacheRuleNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sPullThroughCacheRuleNotFoundException_message}}
-var m_PullThroughCacheRuleRepositoryPrefixList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PullThroughCacheRuleRepositoryPrefixList_member}}
-var m_PullTimeUpdateExclusionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PullTimeUpdateExclusionList_member}}
-var mRCTAppliedFor = smithy.SchemaMembers{List: []*smithy.Schema{&sRCTAppliedFor_REPLICATION, &sRCTAppliedFor_PULL_THROUGH_CACHE, &sRCTAppliedFor_CREATE_ON_PUSH}}
-var m_RCTAppliedForList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RCTAppliedForList_member}}
-var mRecommendation = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendation_url, &sRecommendation_text}}
-var mReferencedImagesNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sReferencedImagesNotFoundException_message}}
-var m_ReferenceUrlsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReferenceUrlsList_member}}
-var mRegistryPolicyNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sRegistryPolicyNotFoundException_message}}
-var mRegistryScanningConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRegistryScanningConfiguration_scanType, &sRegistryScanningConfiguration_rules}}
-var mRegistryScanningRule = smithy.SchemaMembers{List: []*smithy.Schema{&sRegistryScanningRule_scanFrequency, &sRegistryScanningRule_repositoryFilters}}
-var m_RegistryScanningRuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegistryScanningRuleList_member}}
-var m_RelatedVulnerabilitiesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RelatedVulnerabilitiesList_member}}
-var mRemediation = smithy.SchemaMembers{List: []*smithy.Schema{&sRemediation_recommendation}}
-var mReplicationBackfillInProgressException = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationBackfillInProgressException_message}}
-var mReplicationBackfillInvalidStatusException = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationBackfillInvalidStatusException_message}}
-var mReplicationBackfillNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationBackfillNotFoundException_message}}
-var mReplicationBackfillProgress = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationBackfillProgress_totalReplicationCount, &sReplicationBackfillProgress_completedReplicationCount, &sReplicationBackfillProgress_failedReplicationCount, &sReplicationBackfillProgress_failureCodes}}
-var mReplicationBackfillResult = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationBackfillResult_repositoryName, &sReplicationBackfillResult_imageId, &sReplicationBackfillResult_status, &sReplicationBackfillResult_failureCode, &sReplicationBackfillResult_subImageFailureCodes}}
-var m_ReplicationBackfillResultList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicationBackfillResultList_member}}
-var mReplicationBackfillResultStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationBackfillResultStatus_COMPLETE, &sReplicationBackfillResultStatus_FAILED}}
-var mReplicationBackfillStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationBackfillStatus_PREPARING, &sReplicationBackfillStatus_IN_PROGRESS, &sReplicationBackfillStatus_COMPLETE, &sReplicationBackfillStatus_FAILED, &sReplicationBackfillStatus_STOPPING, &sReplicationBackfillStatus_STOPPED}}
-var mReplicationBackfillSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationBackfillSummary_replicationBackfillId, &sReplicationBackfillSummary_destination, &sReplicationBackfillSummary_status, &sReplicationBackfillSummary_failureCode, &sReplicationBackfillSummary_progress, &sReplicationBackfillSummary_startedAt, &sReplicationBackfillSummary_endedAt}}
-var m_ReplicationBackfillSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicationBackfillSummaryList_member}}
-var mReplicationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationConfiguration_rules}}
-var mReplicationDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationDestination_region, &sReplicationDestination_registryId}}
-var m_ReplicationDestinationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicationDestinationList_member}}
-var m_ReplicationErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicationErrorList_member}}
-var mReplicationRule = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationRule_destinations, &sReplicationRule_repositoryFilters, &sReplicationRule_deleteReplication}}
-var m_ReplicationRuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicationRuleList_member}}
-var mReplicationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationStatus_IN_PROGRESS, &sReplicationStatus_COMPLETE, &sReplicationStatus_FAILED}}
-var mRepository = smithy.SchemaMembers{List: []*smithy.Schema{&sRepository_repositoryArn, &sRepository_registryId, &sRepository_repositoryName, &sRepository_repositoryUri, &sRepository_createdAt, &sRepository_imageTagMutability, &sRepository_imageTagMutabilityExclusionFilters, &sRepository_imageScanningConfiguration, &sRepository_encryptionConfiguration}, Hash: &hRepository}
-var mRepositoryAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryAlreadyExistsException_message}}
-var mRepositoryCreationTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryCreationTemplate_prefix, &sRepositoryCreationTemplate_description, &sRepositoryCreationTemplate_encryptionConfiguration, &sRepositoryCreationTemplate_resourceTags, &sRepositoryCreationTemplate_imageTagMutability, &sRepositoryCreationTemplate_imageTagMutabilityExclusionFilters, &sRepositoryCreationTemplate_repositoryPolicy, &sRepositoryCreationTemplate_lifecyclePolicy, &sRepositoryCreationTemplate_appliedFor, &sRepositoryCreationTemplate_customRoleArn, &sRepositoryCreationTemplate_createdAt, &sRepositoryCreationTemplate_updatedAt}, Hash: &hRepositoryCreationTemplate}
-var m_RepositoryCreationTemplateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RepositoryCreationTemplateList_member}}
-var mRepositoryFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryFilter_filter, &sRepositoryFilter_filterType}}
-var m_RepositoryFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RepositoryFilterList_member}}
-var mRepositoryFilterType = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryFilterType_PREFIX_MATCH}}
-var m_RepositoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RepositoryList_member}}
-var m_RepositoryNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RepositoryNameList_member}}
-var mRepositoryNotEmptyException = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryNotEmptyException_message}}
-var mRepositoryNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryNotFoundException_message}}
-var mRepositoryPolicyNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryPolicyNotFoundException_message}}
-var mRepositoryScanningConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryScanningConfiguration_repositoryArn, &sRepositoryScanningConfiguration_repositoryName, &sRepositoryScanningConfiguration_scanOnPush, &sRepositoryScanningConfiguration_scanFrequency, &sRepositoryScanningConfiguration_appliedScanFilters}}
-var mRepositoryScanningConfigurationFailure = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryScanningConfigurationFailure_repositoryName, &sRepositoryScanningConfigurationFailure_failureCode, &sRepositoryScanningConfigurationFailure_failureReason}}
-var m_RepositoryScanningConfigurationFailureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RepositoryScanningConfigurationFailureList_member}}
-var m_RepositoryScanningConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RepositoryScanningConfigurationList_member}}
-var mResource = smithy.SchemaMembers{List: []*smithy.Schema{&sResource_details, &sResource_id, &sResource_tags, &sResource_type}}
-var mResourceDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceDetails_awsEcrContainerImage}}
-var m_ResourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceList_member}}
-var mScanFrequency = smithy.SchemaMembers{List: []*smithy.Schema{&sScanFrequency_SCAN_ON_PUSH, &sScanFrequency_CONTINUOUS_SCAN, &sScanFrequency_MANUAL}}
-var mScanningConfigurationFailureCode = smithy.SchemaMembers{List: []*smithy.Schema{&sScanningConfigurationFailureCode_REPOSITORY_NOT_FOUND}}
-var m_ScanningConfigurationRepositoryNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScanningConfigurationRepositoryNameList_member}}
-var mScanningRepositoryFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sScanningRepositoryFilter_filter, &sScanningRepositoryFilter_filterType}}
-var m_ScanningRepositoryFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScanningRepositoryFilterList_member}}
-var mScanningRepositoryFilterType = smithy.SchemaMembers{List: []*smithy.Schema{&sScanningRepositoryFilterType_WILDCARD}}
-var mScanNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sScanNotFoundException_message}}
-var mScanStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sScanStatus_IN_PROGRESS, &sScanStatus_COMPLETE, &sScanStatus_FAILED, &sScanStatus_UNSUPPORTED_IMAGE, &sScanStatus_ACTIVE, &sScanStatus_PENDING, &sScanStatus_SCAN_ELIGIBILITY_EXPIRED, &sScanStatus_FINDINGS_UNAVAILABLE, &sScanStatus_LIMIT_EXCEEDED, &sScanStatus_IMAGE_ARCHIVED, &sScanStatus_IMAGE_SIZE_EXCEEDED}, Hash: &hScanStatus}
-var mScanType = smithy.SchemaMembers{List: []*smithy.Schema{&sScanType_BASIC, &sScanType_ENHANCED}}
-var mScoreDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sScoreDetails_cvss}}
-var mSecretNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sSecretNotFoundException_message}}
-var mServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sServerException_message}}
-var mSigningConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningConfiguration_rules}}
-var mSigningConfigurationNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningConfigurationNotFoundException_message}}
-var mSigningRepositoryFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningRepositoryFilter_filter, &sSigningRepositoryFilter_filterType}}
-var m_SigningRepositoryFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SigningRepositoryFilterList_member}}
-var mSigningRepositoryFilterType = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningRepositoryFilterType_WILDCARD_MATCH}}
-var mSigningRule = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningRule_signingProfileArn, &sSigningRule_repositoryFilters}}
-var m_SigningRuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SigningRuleList_member}}
-var mSigningStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningStatus_IN_PROGRESS, &sSigningStatus_COMPLETE, &sSigningStatus_FAILED}}
-var mSubjectIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sSubjectIdentifier_imageDigest}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mTagStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTagStatus_TAGGED, &sTagStatus_UNTAGGED, &sTagStatus_ANY}}
-var mTargetStorageClass = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetStorageClass_STANDARD, &sTargetStorageClass_ARCHIVE}}
-var mTemplateAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTemplateAlreadyExistsException_message}}
-var mTemplateNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sTemplateNotFoundException_message}}
-var mTooManyTagsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyTagsException_message}}
-var mTransitioningImageTotalCount = smithy.SchemaMembers{List: []*smithy.Schema{&sTransitioningImageTotalCount_targetStorageClass, &sTransitioningImageTotalCount_imageTotalCount}}
-var m_TransitioningImageTotalCounts = smithy.SchemaMembers{List: []*smithy.Schema{&s_TransitioningImageTotalCounts_member}}
-var mUnableToAccessSecretException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnableToAccessSecretException_message}}
-var mUnableToDecryptSecretValueException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnableToDecryptSecretValueException_message}}
-var mUnableToGetUpstreamImageException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnableToGetUpstreamImageException_message}}
-var mUnableToGetUpstreamLayerException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnableToGetUpstreamLayerException_message}}
-var mUnableToListUpstreamImageReferrersException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnableToListUpstreamImageReferrersException_message}}
-var mUnsupportedImageTypeException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedImageTypeException_message}}
-var mUnsupportedUpstreamRegistryException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedUpstreamRegistryException_message}}
-var mUploadNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadNotFoundException_message}}
-var mUpstreamRegistry = smithy.SchemaMembers{List: []*smithy.Schema{&sUpstreamRegistry_Ecr, &sUpstreamRegistry_EcrPublic, &sUpstreamRegistry_EcrPublicPremium, &sUpstreamRegistry_Quay, &sUpstreamRegistry_K8s, &sUpstreamRegistry_DockerHub, &sUpstreamRegistry_GitHubContainerRegistry, &sUpstreamRegistry_AzureContainerRegistry, &sUpstreamRegistry_GitLabContainerRegistry, &sUpstreamRegistry_Chainguard}, Hash: &hUpstreamRegistry}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mVulnerablePackage = smithy.SchemaMembers{List: []*smithy.Schema{&sVulnerablePackage_arch, &sVulnerablePackage_epoch, &sVulnerablePackage_filePath, &sVulnerablePackage_name, &sVulnerablePackage_packageManager, &sVulnerablePackage_release, &sVulnerablePackage_sourceLayerHash, &sVulnerablePackage_version, &sVulnerablePackage_fixedInVersion}, Hash: &hVulnerablePackage}
-var m_VulnerablePackagesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VulnerablePackagesList_member}}
-var mBatchCheckLayerAvailabilityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCheckLayerAvailabilityRequest_registryId, &sBatchCheckLayerAvailabilityRequest_repositoryName, &sBatchCheckLayerAvailabilityRequest_layerDigests}}
-var mBatchCheckLayerAvailabilityResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCheckLayerAvailabilityResponse_layers, &sBatchCheckLayerAvailabilityResponse_failures}}
-var mBatchDeleteImageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteImageRequest_registryId, &sBatchDeleteImageRequest_repositoryName, &sBatchDeleteImageRequest_imageIds}}
-var mBatchDeleteImageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteImageResponse_imageIds, &sBatchDeleteImageResponse_failures}}
-var mBatchGetImageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetImageRequest_registryId, &sBatchGetImageRequest_repositoryName, &sBatchGetImageRequest_imageIds, &sBatchGetImageRequest_acceptedMediaTypes}}
-var mBatchGetImageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetImageResponse_images, &sBatchGetImageResponse_failures}}
-var mBatchGetRepositoryScanningConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetRepositoryScanningConfigurationRequest_repositoryNames}}
-var mBatchGetRepositoryScanningConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetRepositoryScanningConfigurationResponse_scanningConfigurations, &sBatchGetRepositoryScanningConfigurationResponse_failures}}
-var mCompleteLayerUploadRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCompleteLayerUploadRequest_registryId, &sCompleteLayerUploadRequest_repositoryName, &sCompleteLayerUploadRequest_uploadId, &sCompleteLayerUploadRequest_layerDigests}}
-var mCompleteLayerUploadResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCompleteLayerUploadResponse_registryId, &sCompleteLayerUploadResponse_repositoryName, &sCompleteLayerUploadResponse_uploadId, &sCompleteLayerUploadResponse_layerDigest}}
-var mCreatePullThroughCacheRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePullThroughCacheRuleRequest_ecrRepositoryPrefix, &sCreatePullThroughCacheRuleRequest_upstreamRegistryUrl, &sCreatePullThroughCacheRuleRequest_registryId, &sCreatePullThroughCacheRuleRequest_upstreamRegistry, &sCreatePullThroughCacheRuleRequest_credentialArn, &sCreatePullThroughCacheRuleRequest_customRoleArn, &sCreatePullThroughCacheRuleRequest_upstreamRoleArn, &sCreatePullThroughCacheRuleRequest_upstreamRepositoryPrefix}}
-var mCreatePullThroughCacheRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePullThroughCacheRuleResponse_ecrRepositoryPrefix, &sCreatePullThroughCacheRuleResponse_upstreamRegistryUrl, &sCreatePullThroughCacheRuleResponse_createdAt, &sCreatePullThroughCacheRuleResponse_registryId, &sCreatePullThroughCacheRuleResponse_upstreamRegistry, &sCreatePullThroughCacheRuleResponse_credentialArn, &sCreatePullThroughCacheRuleResponse_customRoleArn, &sCreatePullThroughCacheRuleResponse_upstreamRoleArn, &sCreatePullThroughCacheRuleResponse_upstreamRepositoryPrefix}, Hash: &hCreatePullThroughCacheRuleResponse}
-var mCreateRepositoryCreationTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRepositoryCreationTemplateRequest_prefix, &sCreateRepositoryCreationTemplateRequest_description, &sCreateRepositoryCreationTemplateRequest_encryptionConfiguration, &sCreateRepositoryCreationTemplateRequest_resourceTags, &sCreateRepositoryCreationTemplateRequest_imageTagMutability, &sCreateRepositoryCreationTemplateRequest_imageTagMutabilityExclusionFilters, &sCreateRepositoryCreationTemplateRequest_repositoryPolicy, &sCreateRepositoryCreationTemplateRequest_lifecyclePolicy, &sCreateRepositoryCreationTemplateRequest_appliedFor, &sCreateRepositoryCreationTemplateRequest_customRoleArn}, Hash: &hCreateRepositoryCreationTemplateRequest}
-var mCreateRepositoryCreationTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRepositoryCreationTemplateResponse_registryId, &sCreateRepositoryCreationTemplateResponse_repositoryCreationTemplate}}
-var mCreateRepositoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRepositoryRequest_registryId, &sCreateRepositoryRequest_repositoryName, &sCreateRepositoryRequest_tags, &sCreateRepositoryRequest_imageTagMutability, &sCreateRepositoryRequest_imageTagMutabilityExclusionFilters, &sCreateRepositoryRequest_imageScanningConfiguration, &sCreateRepositoryRequest_encryptionConfiguration}}
-var mCreateRepositoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRepositoryResponse_repository}}
-var mDeleteLifecyclePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLifecyclePolicyRequest_registryId, &sDeleteLifecyclePolicyRequest_repositoryName}}
-var mDeleteLifecyclePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLifecyclePolicyResponse_registryId, &sDeleteLifecyclePolicyResponse_repositoryName, &sDeleteLifecyclePolicyResponse_lifecyclePolicyText, &sDeleteLifecyclePolicyResponse_lastEvaluatedAt}}
-var mDeletePullThroughCacheRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePullThroughCacheRuleRequest_ecrRepositoryPrefix, &sDeletePullThroughCacheRuleRequest_registryId}}
-var mDeletePullThroughCacheRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePullThroughCacheRuleResponse_ecrRepositoryPrefix, &sDeletePullThroughCacheRuleResponse_upstreamRegistryUrl, &sDeletePullThroughCacheRuleResponse_createdAt, &sDeletePullThroughCacheRuleResponse_registryId, &sDeletePullThroughCacheRuleResponse_credentialArn, &sDeletePullThroughCacheRuleResponse_customRoleArn, &sDeletePullThroughCacheRuleResponse_upstreamRoleArn, &sDeletePullThroughCacheRuleResponse_upstreamRepositoryPrefix}}
-var mDeleteRegistryPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRegistryPolicyResponse_registryId, &sDeleteRegistryPolicyResponse_policyText}}
-var mDeleteRepositoryCreationTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRepositoryCreationTemplateRequest_prefix}}
-var mDeleteRepositoryCreationTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRepositoryCreationTemplateResponse_registryId, &sDeleteRepositoryCreationTemplateResponse_repositoryCreationTemplate}}
-var mDeleteRepositoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRepositoryRequest_registryId, &sDeleteRepositoryRequest_repositoryName, &sDeleteRepositoryRequest_force}}
-var mDeleteRepositoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRepositoryResponse_repository}}
-var mDeleteRepositoryPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRepositoryPolicyRequest_registryId, &sDeleteRepositoryPolicyRequest_repositoryName}}
-var mDeleteRepositoryPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRepositoryPolicyResponse_registryId, &sDeleteRepositoryPolicyResponse_repositoryName, &sDeleteRepositoryPolicyResponse_policyText}}
-var mDeleteSigningConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSigningConfigurationResponse_registryId, &sDeleteSigningConfigurationResponse_signingConfiguration}}
-var mDeregisterPullTimeUpdateExclusionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterPullTimeUpdateExclusionRequest_principalArn}}
-var mDeregisterPullTimeUpdateExclusionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterPullTimeUpdateExclusionResponse_principalArn}}
-var mDescribeImageReplicationStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeImageReplicationStatusRequest_repositoryName, &sDescribeImageReplicationStatusRequest_imageId, &sDescribeImageReplicationStatusRequest_registryId}}
-var mDescribeImageReplicationStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeImageReplicationStatusResponse_repositoryName, &sDescribeImageReplicationStatusResponse_imageId, &sDescribeImageReplicationStatusResponse_replicationStatuses}}
-var mDescribeImageScanFindingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeImageScanFindingsRequest_registryId, &sDescribeImageScanFindingsRequest_repositoryName, &sDescribeImageScanFindingsRequest_imageId, &sDescribeImageScanFindingsRequest_nextToken, &sDescribeImageScanFindingsRequest_maxResults}}
-var mDescribeImageScanFindingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeImageScanFindingsResponse_registryId, &sDescribeImageScanFindingsResponse_repositoryName, &sDescribeImageScanFindingsResponse_imageId, &sDescribeImageScanFindingsResponse_imageScanStatus, &sDescribeImageScanFindingsResponse_imageScanFindings, &sDescribeImageScanFindingsResponse_nextToken}}
-var mDescribeImageSigningStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeImageSigningStatusRequest_repositoryName, &sDescribeImageSigningStatusRequest_imageId, &sDescribeImageSigningStatusRequest_registryId}}
-var mDescribeImageSigningStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeImageSigningStatusResponse_repositoryName, &sDescribeImageSigningStatusResponse_imageId, &sDescribeImageSigningStatusResponse_registryId, &sDescribeImageSigningStatusResponse_signingStatuses}}
-var mDescribeImagesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeImagesRequest_registryId, &sDescribeImagesRequest_repositoryName, &sDescribeImagesRequest_imageIds, &sDescribeImagesRequest_nextToken, &sDescribeImagesRequest_maxResults, &sDescribeImagesRequest_filter}}
-var mDescribeImagesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeImagesResponse_imageDetails, &sDescribeImagesResponse_nextToken}}
-var mDescribePullThroughCacheRulesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePullThroughCacheRulesRequest_registryId, &sDescribePullThroughCacheRulesRequest_ecrRepositoryPrefixes, &sDescribePullThroughCacheRulesRequest_nextToken, &sDescribePullThroughCacheRulesRequest_maxResults}}
-var mDescribePullThroughCacheRulesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePullThroughCacheRulesResponse_pullThroughCacheRules, &sDescribePullThroughCacheRulesResponse_nextToken}}
-var mDescribeRegistryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRegistryResponse_registryId, &sDescribeRegistryResponse_replicationConfiguration}}
-var mDescribeReplicationBackfillResultsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeReplicationBackfillResultsRequest_registryId, &sDescribeReplicationBackfillResultsRequest_replicationBackfillId, &sDescribeReplicationBackfillResultsRequest_resultStatusFilter, &sDescribeReplicationBackfillResultsRequest_maxResults, &sDescribeReplicationBackfillResultsRequest_nextToken}}
-var mDescribeReplicationBackfillResultsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeReplicationBackfillResultsResponse_registryId, &sDescribeReplicationBackfillResultsResponse_replicationBackfillId, &sDescribeReplicationBackfillResultsResponse_destination, &sDescribeReplicationBackfillResultsResponse_status, &sDescribeReplicationBackfillResultsResponse_failureCode, &sDescribeReplicationBackfillResultsResponse_progress, &sDescribeReplicationBackfillResultsResponse_results, &sDescribeReplicationBackfillResultsResponse_startedAt, &sDescribeReplicationBackfillResultsResponse_endedAt, &sDescribeReplicationBackfillResultsResponse_nextToken}, Hash: &hDescribeReplicationBackfillResultsResponse}
-var mDescribeRepositoriesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRepositoriesRequest_registryId, &sDescribeRepositoriesRequest_repositoryNames, &sDescribeRepositoriesRequest_nextToken, &sDescribeRepositoriesRequest_maxResults}}
-var mDescribeRepositoriesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRepositoriesResponse_repositories, &sDescribeRepositoriesResponse_nextToken}}
-var mDescribeRepositoryCreationTemplatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRepositoryCreationTemplatesRequest_prefixes, &sDescribeRepositoryCreationTemplatesRequest_nextToken, &sDescribeRepositoryCreationTemplatesRequest_maxResults}}
-var mDescribeRepositoryCreationTemplatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRepositoryCreationTemplatesResponse_registryId, &sDescribeRepositoryCreationTemplatesResponse_repositoryCreationTemplates, &sDescribeRepositoryCreationTemplatesResponse_nextToken}}
-var mGetAccountSettingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountSettingRequest_name}}
-var mGetAccountSettingResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountSettingResponse_name, &sGetAccountSettingResponse_value}}
-var mGetAuthorizationTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAuthorizationTokenRequest_registryIds}}
-var mGetAuthorizationTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAuthorizationTokenResponse_authorizationData}}
-var mGetDownloadUrlForLayerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDownloadUrlForLayerRequest_registryId, &sGetDownloadUrlForLayerRequest_repositoryName, &sGetDownloadUrlForLayerRequest_layerDigest}}
-var mGetDownloadUrlForLayerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDownloadUrlForLayerResponse_downloadUrl, &sGetDownloadUrlForLayerResponse_layerDigest}}
-var mGetLifecyclePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLifecyclePolicyRequest_registryId, &sGetLifecyclePolicyRequest_repositoryName}}
-var mGetLifecyclePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLifecyclePolicyResponse_registryId, &sGetLifecyclePolicyResponse_repositoryName, &sGetLifecyclePolicyResponse_lifecyclePolicyText, &sGetLifecyclePolicyResponse_lastEvaluatedAt}}
-var mGetLifecyclePolicyPreviewRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLifecyclePolicyPreviewRequest_registryId, &sGetLifecyclePolicyPreviewRequest_repositoryName, &sGetLifecyclePolicyPreviewRequest_imageIds, &sGetLifecyclePolicyPreviewRequest_nextToken, &sGetLifecyclePolicyPreviewRequest_maxResults, &sGetLifecyclePolicyPreviewRequest_filter}}
-var mGetLifecyclePolicyPreviewResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLifecyclePolicyPreviewResponse_registryId, &sGetLifecyclePolicyPreviewResponse_repositoryName, &sGetLifecyclePolicyPreviewResponse_lifecyclePolicyText, &sGetLifecyclePolicyPreviewResponse_status, &sGetLifecyclePolicyPreviewResponse_nextToken, &sGetLifecyclePolicyPreviewResponse_previewResults, &sGetLifecyclePolicyPreviewResponse_summary}}
-var mGetRegistryPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRegistryPolicyResponse_registryId, &sGetRegistryPolicyResponse_policyText}}
-var mGetRegistryScanningConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRegistryScanningConfigurationResponse_registryId, &sGetRegistryScanningConfigurationResponse_scanningConfiguration}}
-var mGetRepositoryPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRepositoryPolicyRequest_registryId, &sGetRepositoryPolicyRequest_repositoryName}}
-var mGetRepositoryPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRepositoryPolicyResponse_registryId, &sGetRepositoryPolicyResponse_repositoryName, &sGetRepositoryPolicyResponse_policyText}}
-var mGetSigningConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSigningConfigurationResponse_registryId, &sGetSigningConfigurationResponse_signingConfiguration}}
-var mInitiateLayerUploadRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInitiateLayerUploadRequest_registryId, &sInitiateLayerUploadRequest_repositoryName}}
-var mInitiateLayerUploadResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sInitiateLayerUploadResponse_uploadId, &sInitiateLayerUploadResponse_partSize}}
-var mListImageReferrersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListImageReferrersRequest_registryId, &sListImageReferrersRequest_repositoryName, &sListImageReferrersRequest_subjectId, &sListImageReferrersRequest_filter, &sListImageReferrersRequest_nextToken, &sListImageReferrersRequest_maxResults}}
-var mListImageReferrersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListImageReferrersResponse_referrers, &sListImageReferrersResponse_nextToken}}
-var mListImagesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListImagesRequest_registryId, &sListImagesRequest_repositoryName, &sListImagesRequest_nextToken, &sListImagesRequest_maxResults, &sListImagesRequest_filter}}
-var mListImagesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListImagesResponse_imageIds, &sListImagesResponse_nextToken}}
-var mListPullTimeUpdateExclusionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPullTimeUpdateExclusionsRequest_maxResults, &sListPullTimeUpdateExclusionsRequest_nextToken}}
-var mListPullTimeUpdateExclusionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPullTimeUpdateExclusionsResponse_pullTimeUpdateExclusions, &sListPullTimeUpdateExclusionsResponse_nextToken}}
-var mListReplicationBackfillsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListReplicationBackfillsRequest_registryId, &sListReplicationBackfillsRequest_maxResults, &sListReplicationBackfillsRequest_nextToken}}
-var mListReplicationBackfillsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListReplicationBackfillsResponse_registryId, &sListReplicationBackfillsResponse_backfills, &sListReplicationBackfillsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mPutAccountSettingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAccountSettingRequest_name, &sPutAccountSettingRequest_value}}
-var mPutAccountSettingResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAccountSettingResponse_name, &sPutAccountSettingResponse_value}}
-var mPutImageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutImageRequest_registryId, &sPutImageRequest_repositoryName, &sPutImageRequest_imageManifest, &sPutImageRequest_imageManifestMediaType, &sPutImageRequest_imageTag, &sPutImageRequest_imageDigest}}
-var mPutImageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutImageResponse_image}}
-var mPutImageScanningConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutImageScanningConfigurationRequest_registryId, &sPutImageScanningConfigurationRequest_repositoryName, &sPutImageScanningConfigurationRequest_imageScanningConfiguration}}
-var mPutImageScanningConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutImageScanningConfigurationResponse_registryId, &sPutImageScanningConfigurationResponse_repositoryName, &sPutImageScanningConfigurationResponse_imageScanningConfiguration}}
-var mPutImageTagMutabilityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutImageTagMutabilityRequest_registryId, &sPutImageTagMutabilityRequest_repositoryName, &sPutImageTagMutabilityRequest_imageTagMutability, &sPutImageTagMutabilityRequest_imageTagMutabilityExclusionFilters}}
-var mPutImageTagMutabilityResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutImageTagMutabilityResponse_registryId, &sPutImageTagMutabilityResponse_repositoryName, &sPutImageTagMutabilityResponse_imageTagMutability, &sPutImageTagMutabilityResponse_imageTagMutabilityExclusionFilters}}
-var mPutLifecyclePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutLifecyclePolicyRequest_registryId, &sPutLifecyclePolicyRequest_repositoryName, &sPutLifecyclePolicyRequest_lifecyclePolicyText}}
-var mPutLifecyclePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutLifecyclePolicyResponse_registryId, &sPutLifecyclePolicyResponse_repositoryName, &sPutLifecyclePolicyResponse_lifecyclePolicyText}}
-var mPutRegistryPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRegistryPolicyRequest_policyText}}
-var mPutRegistryPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRegistryPolicyResponse_registryId, &sPutRegistryPolicyResponse_policyText}}
-var mPutRegistryScanningConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRegistryScanningConfigurationRequest_scanType, &sPutRegistryScanningConfigurationRequest_rules}}
-var mPutRegistryScanningConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRegistryScanningConfigurationResponse_registryScanningConfiguration}}
-var mPutReplicationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutReplicationConfigurationRequest_replicationConfiguration}}
-var mPutReplicationConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutReplicationConfigurationResponse_replicationConfiguration}}
-var mPutSigningConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSigningConfigurationRequest_signingConfiguration}}
-var mPutSigningConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSigningConfigurationResponse_signingConfiguration}}
-var mRegisterPullTimeUpdateExclusionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterPullTimeUpdateExclusionRequest_principalArn}}
-var mRegisterPullTimeUpdateExclusionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterPullTimeUpdateExclusionResponse_principalArn, &sRegisterPullTimeUpdateExclusionResponse_createdAt}}
-var mSetRepositoryPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSetRepositoryPolicyRequest_registryId, &sSetRepositoryPolicyRequest_repositoryName, &sSetRepositoryPolicyRequest_policyText, &sSetRepositoryPolicyRequest_force}}
-var mSetRepositoryPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSetRepositoryPolicyResponse_registryId, &sSetRepositoryPolicyResponse_repositoryName, &sSetRepositoryPolicyResponse_policyText}}
-var mStartImageScanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartImageScanRequest_registryId, &sStartImageScanRequest_repositoryName, &sStartImageScanRequest_imageId}}
-var mStartImageScanResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartImageScanResponse_registryId, &sStartImageScanResponse_repositoryName, &sStartImageScanResponse_imageId, &sStartImageScanResponse_imageScanStatus}}
-var mStartLifecyclePolicyPreviewRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartLifecyclePolicyPreviewRequest_registryId, &sStartLifecyclePolicyPreviewRequest_repositoryName, &sStartLifecyclePolicyPreviewRequest_lifecyclePolicyText}}
-var mStartLifecyclePolicyPreviewResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartLifecyclePolicyPreviewResponse_registryId, &sStartLifecyclePolicyPreviewResponse_repositoryName, &sStartLifecyclePolicyPreviewResponse_lifecyclePolicyText, &sStartLifecyclePolicyPreviewResponse_status}}
-var mStartReplicationBackfillRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartReplicationBackfillRequest_registryId, &sStartReplicationBackfillRequest_destination}}
-var mStartReplicationBackfillResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartReplicationBackfillResponse_replicationBackfillId, &sStartReplicationBackfillResponse_registryId, &sStartReplicationBackfillResponse_destination, &sStartReplicationBackfillResponse_status, &sStartReplicationBackfillResponse_startedAt}}
-var mStopReplicationBackfillRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopReplicationBackfillRequest_registryId, &sStopReplicationBackfillRequest_replicationBackfillId}}
-var mStopReplicationBackfillResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStopReplicationBackfillResponse_registryId, &sStopReplicationBackfillResponse_replicationBackfillId, &sStopReplicationBackfillResponse_destination, &sStopReplicationBackfillResponse_status, &sStopReplicationBackfillResponse_startedAt}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateImageStorageClassRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateImageStorageClassRequest_registryId, &sUpdateImageStorageClassRequest_repositoryName, &sUpdateImageStorageClassRequest_imageId, &sUpdateImageStorageClassRequest_targetStorageClass}}
-var mUpdateImageStorageClassResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateImageStorageClassResponse_registryId, &sUpdateImageStorageClassResponse_repositoryName, &sUpdateImageStorageClassResponse_imageId, &sUpdateImageStorageClassResponse_imageStatus}}
-var mUpdatePullThroughCacheRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePullThroughCacheRuleRequest_registryId, &sUpdatePullThroughCacheRuleRequest_ecrRepositoryPrefix, &sUpdatePullThroughCacheRuleRequest_credentialArn, &sUpdatePullThroughCacheRuleRequest_customRoleArn, &sUpdatePullThroughCacheRuleRequest_upstreamRoleArn}}
-var mUpdatePullThroughCacheRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePullThroughCacheRuleResponse_ecrRepositoryPrefix, &sUpdatePullThroughCacheRuleResponse_registryId, &sUpdatePullThroughCacheRuleResponse_updatedAt, &sUpdatePullThroughCacheRuleResponse_credentialArn, &sUpdatePullThroughCacheRuleResponse_customRoleArn, &sUpdatePullThroughCacheRuleResponse_upstreamRoleArn, &sUpdatePullThroughCacheRuleResponse_upstreamRepositoryPrefix}}
-var mUpdateRepositoryCreationTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRepositoryCreationTemplateRequest_prefix, &sUpdateRepositoryCreationTemplateRequest_description, &sUpdateRepositoryCreationTemplateRequest_encryptionConfiguration, &sUpdateRepositoryCreationTemplateRequest_resourceTags, &sUpdateRepositoryCreationTemplateRequest_imageTagMutability, &sUpdateRepositoryCreationTemplateRequest_imageTagMutabilityExclusionFilters, &sUpdateRepositoryCreationTemplateRequest_repositoryPolicy, &sUpdateRepositoryCreationTemplateRequest_lifecyclePolicy, &sUpdateRepositoryCreationTemplateRequest_appliedFor, &sUpdateRepositoryCreationTemplateRequest_customRoleArn}, Hash: &hUpdateRepositoryCreationTemplateRequest}
-var mUpdateRepositoryCreationTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRepositoryCreationTemplateResponse_registryId, &sUpdateRepositoryCreationTemplateResponse_repositoryCreationTemplate}}
-var mUploadLayerPartRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadLayerPartRequest_registryId, &sUploadLayerPartRequest_repositoryName, &sUploadLayerPartRequest_uploadId, &sUploadLayerPartRequest_partFirstByte, &sUploadLayerPartRequest_partLastByte, &sUploadLayerPartRequest_layerPartBlob}}
-var mUploadLayerPartResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadLayerPartResponse_registryId, &sUploadLayerPartResponse_repositoryName, &sUploadLayerPartResponse_uploadId, &sUploadLayerPartResponse_lastByteReceived}}
-var mValidatePullThroughCacheRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sValidatePullThroughCacheRuleRequest_ecrRepositoryPrefix, &sValidatePullThroughCacheRuleRequest_registryId}}
-var mValidatePullThroughCacheRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sValidatePullThroughCacheRuleResponse_ecrRepositoryPrefix, &sValidatePullThroughCacheRuleResponse_registryId, &sValidatePullThroughCacheRuleResponse_upstreamRegistryUrl, &sValidatePullThroughCacheRuleResponse_credentialArn, &sValidatePullThroughCacheRuleResponse_customRoleArn, &sValidatePullThroughCacheRuleResponse_upstreamRoleArn, &sValidatePullThroughCacheRuleResponse_upstreamRepositoryPrefix, &sValidatePullThroughCacheRuleResponse_isValid, &sValidatePullThroughCacheRuleResponse_failure}, Hash: &hValidatePullThroughCacheRuleResponse}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hAwsEcrContainerImageDetails = smithy.MemberHash{Seed: 2, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var elV7X,
+	e3BF9,
+	est4P,
+	eyXwc,
+	eqcu4,
+	esNPb,
+	ewxYa,
+	eqq4N,
+	etbPW,
+	esrvb,
+	eC7OT,
+	eSWaB,
+	eCy9e,
+	ePhc1,
+	eHZ6G,
+	eRTWI,
+	e3u5f,
+	eTdwu,
+	emKGv,
+	e0cLT,
+	eaOQH,
+	eztoU,
+	eUNbo,
+	eKjfz,
+	eacn3,
+	eYdeE,
+	erR3Y,
+	exKp6,
+	eVdcV,
+	eBFaQ,
+	eXJzr,
+	eWjbe,
+	eZW3H,
+	eM3Bs,
+	eqd6N,
+	eMuio,
+	eWuze,
+	eamAI,
+	e0Nv8,
+	eM9Sf,
+	er1Y2,
+	eAmI2,
+	eZdrT,
+	eB2Aq,
+	eTEDd,
+	eNqdm,
+	er9cv,
+	etAfl,
+	ef3ni,
+	emkSU,
+	e2DHE,
+	eB88O,
+	ek2DH,
+	eV3T1,
+	eX4hA,
+	eTF9d,
+	edZFM,
+	eHYtv,
+	etSgi,
+	eww4n,
+	ei5fH,
+	eu1Wx,
+	ezBF7,
+	eJ70q,
+	eGZ8y,
+	eCFo6, eZI3T, emkRj,
+	exhMD,
+	ec9eP,
+	esUjg, e6Ajp, elBxm, ecbAt,
+	eeNJ5, eKdqJ, eCnLT, eIYMx, eMhgG,
+	eTZsP,
+	ejVZc, e2NyO,
+	e1mJU, eIe0b, eqhzm,
+	eLhWu,
+	ecYzc, eHmbJ,
+	ee00n,
+	eBh5S,
+	ey2V1, e5NVK, eKJXa, eFV9o,
+	elfNA, esVyK,
+	eI8i1, eWY36, eHbQB, ef20r, eSQZV, exS7H, eFAT2, efgdY, eiVdt, e7IRH, elfDH,
+	ea3JI,
+	ePPCV,
+	eLGQ3,
+	er1ym, eRluQ,
+	eEtkK, eYzJr,
+	eTBP5,
+	ek4LL,
+	ebPDP,
+	e6Wdd, euSge, eWaPM, egWH3, e9PoN,
+	e91VC, e8q8x, eSpVc,
+	eXTJ5, e9y8E,
+	eMf2j, ehT85, eik66, eLAJP, ecUhM, eoYzL,
+	eCegY, eMHy2,
+	eLagr,
+	eomh4, eax9F,
+	eS0ZG,
+	eIdIy, eE3ii, eF9Fp,
+	eMuUJ, eSdwV,
+	eNS4F, e8g5y, exi9r,
+	eZGIn, epR3o, emzx5,
+	eg8Uk, ePsAc, e5zAH, eqAgn,
+	eYxLy, e8fQT, eHVEU, emtWp, ewJ4X, ez6om, er1ol, eDuwQ, eenng, efdfi, efVEo, e4SN1, e4PfM, ebkXy, e41rQ, e2LTy, edahL, ewBr6,
+	e8F5i, ellsG,
+	eL9fF,
+	eBzXZ,
+	e9iqi,
+	efWQv, erfaP,
+	eJpUH, eGMKZ,
+	eLzOV,
+	ek3Jl,
+	ebK40,
+	evDVM,
+	eVhff,
+	ecqE4,
+	eXjf2,
+	eOPna, eDabv, eLeCv, eYX15, e10Ym, eDdBf, eOhaf,
+	e1lA9, eksWU, eQTho,
+	eogSt,
+	etEvf,
+	eriuN,
+	eQgDs, eE0a4,
+	eOwp4, eUEOd, eRWm4, ec2WI, eZ2x2, eYSLL,
+	epmpy, eOBSd, eBE1r,
+	epw69, eBfZV,
+	egEcC, eRQcx,
+	eOqqK,
+	eZC12, e562M, eomHj, emeKQ, e8gKI, eFaNv, e9SKU, eFsVd, eRRYP, eNpjV, etReu, e97lA, edCu0, e316q, eCmsM, ey2ZJ,
+	egUFC, eDIOV,
+	eAs9x,
+	eAzrY, eX5fn,
+	eBNVo, eeqUM, eTD01, elOin,
+	e5ovV, ebS6l, e7xDL, ezL9N, ea9ox, euli4, esxlP, eDZZy, etvY0, etM0A, egjI5, ejIEE,
+	eIXcC, eXkFT,
+	eJ8N7,
+	e0MY2, eFrVv, e4sN3,
+	e2yTY, eXZrh,
+	euaSK, eDTVp,
+	e3oeF,
+	ekZdF, erqcw,
+	eA15v, eQMTX, etD8p, eq1ip, eO6J5, eAFYU, eWcil,
+	e7btp, e0g6u,
+	eJzmr, eUGGk, eIblK, eGPoU, enn2h,
+	e5JzR, e1Xwt,
+	eBZZT, eZnyU, evWd8, e2Xby, eqNCT, euLZ4,
+	e9Ein, eYXwo,
+	eOva1, eL5ol, ekPCd, eselD, ettJw, ejn0j,
+	eqnmm, eogIF, ehsO2, ei2wN,
+	ei0Yz, esqxs,
+	eWYNi, euMH0, emIbV,
+	eJugu, eVaMM, eqeJ0, ewj1B, eeMgb,
+	eULPc, eCurf,
+	eqyJJ,
+	ezbdt, eEFDu, eZOVZ, e9lZs,
+	eiGHJ, eIthR, eBqlE, etwf3, eOc1v,
+	eCJzH, emUJo,
+	etorv,
+	eMCXA, e1K7m,
+	eKvdo, e2G2X,
+	exGoD, eIWLV, eXE0E, eA61d, eMiBc,
+	e61Ya, e9LwF, eaMKq,
+	exJx0, ecQQA,
+	esIuh, eEeoo,
+	eqgbh,
+	ez85B, eKpaZ,
+	e5CRF,
+	eIz5A, euIsP,
+	elYri, eRHfH, eauLo, eClSO, e3r54, e5pJz,
+	eYGNY, e0pch,
+	e9LOS, eIJlz,
+	eOIMX,
+	eKQL7,
+	eJfdc, e3Yho, eVLtT,
+	eyG8G,
+	e2A1m,
+	eRlIv,
+	emLc2,
+	eR5GN, eQw0N, e2Y23, eI2pF, eET9P,
+	efjNa, eaT4u,
+	egXs0, eKNFO, esO4f, eVsDA,
+	eilcn,
+	epMxY, e36Kp,
+	eFJDL, eCnJ9, eKYl1, e7jUr,
+	eNENY, eZl3K, eNPzY,
+	eSRri, eyNdB,
+	eUHCt,
+	eDk5u, edWPn,
+	eXaGC, e2Dam,
+	eRxsp,
+	eop34, eOqUQ,
+	eqaKd,
+	ek4TI, efR52,
+	eLplc, etN6X,
+	eh7cY, eZEDE,
+	eJj3E, eL260,
+	eTr7M, eVGTo,
+	eJN2Y, e4pI4, eixZ4, eZ6ws, eC0v3, et18d, eqmjW,
+	e0Oxy, ecg20,
+	ehNKV, epYix, e6HBo, eoICe, eK8wd,
+	eNDUP, etSTW, eHl17,
+	e2agT, eIDnf, e52g3,
+	eGUkY,
+	eVFEx, eltOv, e1Tw2,
+	eKerH, eN79i,
+	eEzn7,
+	eaUXp,
+	eDcWe,
+	eeC8n, ejZ9s,
+	edulC, eDkQ1, eA1U1,
+	eT3s7, e9YBo, eI3mu,
+	eXYwW,
+	e55Hd,
+	ezdor, eE7Ss,
+	ekC6l,
+	eEW8R,
+	e1bn6,
+	eUxFQ,
+	eo1x5, evkRs, e2GxU, eHxQs, eyeMQ, eUZqC, es9Tf, eOjbx, eEZ78, e8wka, e786Q,
+	ese6g,
+	ewKAt,
+	eQp43,
+	efx8t, exDq7,
+	eZeYj,
+	eGYZN,
+	eDBGB,
+	eMntq, edYSZ, evu2b, eK5Oi, e9TQ3, ejTvx, ebQJs, eJXpZ, e7gT7, eiGqD, ePFPu,
+	ebcJi, eRl2v,
+	ewhF1, eHOa4,
+	egH21, eMFM2,
+	eaYGL,
+	eemTZ, esbrH,
+	e4Nio, eJDlB,
+	efxj3,
+	esUQE, ej5Ow, eVv4E, ebzlL,
+	eUqaN, e7ePI,
+	eciLx,
+	eQRQl, eseeZ, evaGz,
+	eXJuf,
+	e86PQ,
+	eREBK, e17Xe,
+	eQQBZ, eO1Ht,
+	esvEb,
+	e8Ble,
+	evHsD, e1Fiy,
+	e9PbB,
+	eQ68t, eHDSk, e6tYQ,
+	eaSxF, eod8J, eC4QL,
+	emFBC, ev7dZ,
+	exmmm, e5FQF,
+	eMd92,
+	eLnbm,
+	efr3m, eR0Zx,
+	eJhyB,
+	e5how,
+	etBxK, eBtQp,
+	eIMrd, e8mNB,
+	eVqCD, eP4y2,
+	eKCdN, ep7C5, emu6z, e0zvA, e9wAD,
+	esXNB, eQ1WY, eoqTz, eGtcv, eBlov, eHsSc,
+	e9Vyy, eFCw9,
+	eanWC, eALPJ, eb6Kg,
+	eKzHz, e71CO, epU2A, eML1y, eV7HA, elwyt, eqa5k,
+	evPmn, eF1l1, eXqVS, eiz7B, eOZ6e, e9vTf, egk80, eHM6m,
+	eOFzg, eSjyV,
+	e98v2, eEbOT,
+	eLYHn, ekH0b, eWN0B,
+	exyOy, eoELh,
+	eI4aD,
+	eCi9t, eQ4Za,
+	edNdH, eUZkN, e76nt, egZZe,
+	ejMML, eIRCl,
+	enHC0, eFnf6, evkdI, eeEtA,
+	e8hnc, e5Mt2, eRMg1, eKGMb, e3q8l, eStYr, evGMr, exwoK, eEaec, eEsRm,
+	ebg9B, exhj8,
+	eJi5Y, eOQji, eYxWT, efwUD, eYjqI, e0Xax, ecfAW, eFAMO, eFj8O, esJy4, erdIw, eY8KM, eIVuK,
+	e96fL, ewmdE,
+	e8PSm, e21DV, e5iaj,
+	eDZOs, eDSDp,
+	eVQqW, esLdr,
+	eDLEr,
+	e5Frw, eCevi,
+	e0SVp,
+	eyW72, eLYCC,
+	eB09w, ejOBG,
+	eRWHp, eYg8n,
+	eDWRN, eabs9,
+	e7dIn,
+	elnae, er2Mr, eGmTY, e3FPf, etcZW, eo67X,
+	eG4My, eOLBo, eTXH3, eYg8J,
+	etRZb, eSysf,
+	e5WrE, ekBo9,
+	e5RmJ,
+	eUqyo, eETep, eoPwQ, eJzjk, e9uun,
+	ePu96, eXHWm,
+	eeUog,
+	enbaC, eDzJt,
+	esnQx, eRBFO, e04TB, eHNKj,
+	e8gfD, eFJeu,
+	eG9HZ,
+	eik8t, enc8U,
+	ehKGk, eQ8Se, eNBwL,
+	ej1Kf, evwPp,
+	e4GK0, euoiH,
+	eepMQ,
+	e205d, e7Zb7,
+	ecHgF,
+	epgoW, erNGa, eAAbH, e0A4v, euP1T, es6Nd, e8OSz, eV3Pl, e4YN7, eicLI, eXJAR, e1ra9,
+	eu0od,
+	ecT4q,
+	eBQOK, ehL3A, e4Zkb,
+	egdSR,
+	eFLIW, eCE0A,
+	eOqsR,
+	eUvwN, e6Sd6,
+	eq8DI, eAlQ6,
+	efrA8,
+	eghtV,
+	eTpnR, esG31,
+	eFmY7, eQEF3,
+	euvTd,
+	eXbWJ, eJPh0, eIzeu,
+	e0Taa, eTZJU,
+	eKMg4, eZqhk,
+	e5d7d,
+	epJ3i, entMq, e2P9Z,
+	eDITM, eNIlj,
+	eGBlw, eEK5z, eFkwC, ebPD0,
+	ewiKt,
+	eyj42,
+	eaOad,
+	eSoRH,
+	eMUhg,
+	eLdlk,
+	eDTnS, eYCDU,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eoKcR, eprvF, edVqP,
+	ePeIu, eyyz8, eGN6j, eBKZj,
+	eH8rv,
+	ezGuX, evYIW, eCqr4,
+	e5CRp, e84AM,
+	ehARl, eqwiX,
+	eD9wj,
+	eMPOC, ej1Vo,
+	eyPYg, eWC3R, eD4cH,
+	eFCEa, ejDeN,
+	exmMB,
+	eYI8O, eRnuw,
+	eIYJL, eSH0o,
+	esse5, ek5g6,
+	eBuMl, ekYY5,
+	eKbnY, e0POY,
+	eG65H, eRXGa,
+	ex8BX, eNvmd,
+	e56oT,
+	eFeO2,
+	efdxJ, eIl6D,
+	eszQh, eTXKL, eyuKr, eBRCp, eXMcg, etgRV, e9oSF, e6dDj, exTaV, ecpKw, eZFz8,
+	e0vDA,
+	eOfYK, eCVAt,
+	eo6Dg,
+	e7G24,
+	e1Atk,
+	euYIK, egBpa, ekqSl, eKuAV, eef3a, eF5Hr, eAmSf, eDOW3, eZ8lD, eCQJJ,
+	eLaWL,
+	eHWYK, eyJyz,
+	eYler, emCYb, efWFE, ekHLo,
+	elgbu, evyBJ, eTaXQ,
+	ejxN6, eoaGU, eiId7, e2xYg,
+	efQ6w, eFZ3f, emJ9D,
+	ej55j, ersYd, eNcNs, eMQQg, eQ2WH,
+	eJbrB, eupJ9, eWvU3,
+	e5SnY, eNnKK,
+	ekjSp, e3HuY, ekZLK,
+	eKhdf, eJQD9, eYqMI, eXriQ, eGphU,
+	eBuSw, eut9G, etSuv, e67tY, eqgms,
+	evbxs, eV7xr, eZTxm, ewzbo, eduFK, eQNky, eMDHR, e06CS, eYwnJ,
+	eLUt5, eZEUy, eoxrc, ekxzt, eaoIS, eSQpV, e7WEa, emEV0, eZ7J0, enMEb,
+	eyQOl, eOt3h, eWjPw, evhd2, esB4t, ecbZN, eWhxe, ebKgD, e2Bra, ecRBG, eNVrN,
+	ePiug, e5KSW, e5I9R,
+	eeqW7, etzbe, eI6Li, efRKe, e2ejl, eoHtU, ea7p1, eG7JO,
+	eWNNM, eTyNx,
+	eODyc, euZs7, e6gEm,
+	e6mO0, eb1zZ, erbPb, eqNFt, e7DSn,
+	eevZV, eAtP1, eatrD,
+	e0KFH, eoi2I, eBzOs, eiqJH, eqGrL, eTRvY, eeWq1, eIZ2L, ekUTd,
+	eWDDU,
+	eBlSq, e5zDa, ev20p,
+	e8SDK, e2jQQ,
+	emBDi, e1vMx, e7fcY,
+	ewvrc, e7LSr, e5fPJ, eyjpM,
+	ekkWx, eJuGS,
+	eTDeJ, emF57, eNbM8,
+	eZnMA, e3TXW, ejtJf, e0Hc9,
+	eIAeN,
+	eogF2, eFq8Z, eg5cy,
+	escLM, exTGa,
+	epovy, eskSK,
+	exLe1, eyamr, eAr0R, eDL20,
+	eoguy, eyF4E, e8L97, eTCWm,
+	ejgVe, epzzU, eLeVZ, erEbR, eN4Ik, eeKma,
+	e9crc, eG7rh, eaX2Q, eyzOE, eO7UF, eO1Ol, eYiSm,
+	eJZDm, eH2CB, eZvKq, eazZU,
+	eaQ1p, ezP8b, ejKkc, eivlP, e4Bwi,
+	ezIHl, eKCVe, eL9zZ, eAq5Q, ekjb1, e3pQ5, e64fI,
+	eNvSE, eUzbY, e2bow,
+	eJTZz, eqgGE, eK6Mn, eUNMS, e7Iyi,
+	eA6TJ, eag57, eanKR,
+	eTRJ9,
+	edKif, ekL37, euSqD,
+	edx4g, eJNOX, e5YY6, e1lSI, exJy1, eMLeK,
+	edYXp, ehwAh, eVBn9, ecGsY, eeRGE, eHU0A, eHh4Z, ehfyH, e1aKp, eichX, emfyX,
+	eMPwo, eyOsA, e6OMi, eGBxY, et7a4,
+	ey3Ba, e5lqJ, eu9cV,
+	ezwtH, eZuAG, eRKNo, ephCL,
+	ejTUw, eKwen, eLhUR, exQOq,
+	eDkwP, eYSGC,
+	eK2Bm, efWk6, equQp,
+	et12p, eIfDy,
+	e04HF, e8n3M,
+	eoz6x, eQFKB, eIsn7, eyL65,
+	eml1M, efmbn, ea1xF,
+	eVAX2, eDejZ, exAJa,
+	exhQ0, eNmue, eKxjT, e0jEw, e3jPj,
+	etwbT, eLbV4, eBmy5, eoai9, eP8CL, eiwcJ, e9fkf,
+	eeB7p, e5180, eEtsN, eYH6C, ea6R2, eUrN6, ejMdJ, ed1bB,
+	eyvJV,
+	ejG6N, ewKmR, ejFCp,
+	eJS32,
+	ecwPS, e9QuA, e2SZp,
+	eZ6p5, ewRyr, eJ2LV,
+	eojxH, eiLRE, ewzAC, eNkXt,
+	eLgKJ,
+	ezHQ4, exvy2, er92d,
+	ez4Dl, e70yH, eKYxu,
+	eq4BF, eQhxJ, e7EaP,
+	e7MzJ, eSviH, eAb8u, eGSg7, eB1zs, ersjG, ez8YB,
+	eIAFc, ecovo, eFKXF,
+	eK9gF, ejutO, eli3e, e654P, eS4Um, erCyE,
+	efLJ0, eukDw, eBdiC,
+	e1Ymd, eVxhp, e92PP,
+	ewJEi, eGfAD, eP6Bd,
+	eOJ5s, ef1hR, eoRCw, eZMAs,
+	eurcV, e0wkS, eQKp1, eyTer,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eNSK9, el0pB, eWKwe,
+	eCGbe, eynl7, ezw4Z,
+	eD76d, eHefV, eh8Td, eD9gj, eJman, eXlFt, eXeJb,
+	eKX3M, ei0hv,
+	eaL3V, emzTw, ecSAy, eKSSS,
+	esYNA, eYP6v, eJRCX, eH2BO,
+	eaqQX, e5Kg9, eJVYU, eX11P, enRFC,
+	ew0RI, exgiZ, eEvGW, eTamW, eB12D,
+	eoXvW, eocZq, eLwcW, eFhqq,
+	e5XQY, es7Ji, eX4C0, e0Xe2,
+	eqkKp, eHOE4,
+	etEW9, eHYyx, eHN9S,
+	eZEkO, eEOIp, eMwxz,
+	eq4vo, eYL4K,
+	e5QqK, eRYUI,
+	ek1YE, eGQkU,
+	ehbtu, eEplQ,
+	erBrd, ep4km,
+	eskVA, eEtxj,
+	eMYaD, eOtHE, eFoPj,
+	ecPWs, e58G3, eHzcT, erzLC, ewRP5,
+	egiqe, eML8F, eCmKd, eVEJH,
+	e5azB, eAHOR, eHV43, e1D54,
+	ehIgB, eA0Sb, ejv2S, ePLod, ek8Zj,
+	eAfDP, eRgju, ebPjJ, eJQlr,
+	eVr7P, eHSQ4, eTsru, eeIK0, einJK,
+	eC6tv, eCabi, eAHXI,
+	eu7qC, enf52, ejKqT, eKtwb, eKWTc, efdqx,
+	eivhv, e1uyX, e7rUs,
+	eJKTK, euWPI, ejPKj, eXd8j, e16mB, eRqTH,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eibJN, eoCUW, eFhKe, eNiqE, eg7iy,
+	e9dq7, e0eXz, eaGoL, e0Juy, etNPV,
+	e9pGi, e4ZK6, ePoBJ, eVMUH, eVTui, eoYkd,
+	e6k7C, e1i7v, eIcha, eB9m7, eSMRa, ePxrt, e7d8K, e5fdK,
+	eJJQJ, esLkO, e7AWh, e5YIm, eamYe, esxJW, epu5V, eBvpw, e8Iqc, e9Xq9, eW0GL,
+	ecjFr, eJqaW, eyVDw,
+	e5QZh, ersvU, eAL0I, ew62i, ed9KB, e4fR4, edAQn,
+	eWvf5, em215, eawWI, e1GQo, eBls8,
+	e3BYD, e9oOf, enjBe,
+	ekPFt, e7GCi, eLdXk, eXwZq, ePMS6, eQEoT, exAXH, ez4el, e1S19, eOBiQ smithy.SchemaExtensions
+
+var ilV7X = n("BatchCheckLayerAvailability")
+var i3BF9 = n("BatchDeleteImage")
+var ist4P = n("BatchGetImage")
+var iyXwc = n("BatchGetRepositoryScanningConfiguration")
+var iqcu4 = n("CompleteLayerUpload")
+var isNPb = n("CreatePullThroughCacheRule")
+var iwxYa = n("CreateRepository")
+var iqq4N = n("CreateRepositoryCreationTemplate")
+var itbPW = n("DeleteLifecyclePolicy")
+var isrvb = n("DeletePullThroughCacheRule")
+var iC7OT = n("DeleteRegistryPolicy")
+var iSWaB = n("DeleteRepository")
+var iCy9e = n("DeleteRepositoryCreationTemplate")
+var iPhc1 = n("DeleteRepositoryPolicy")
+var iHZ6G = n("DeleteSigningConfiguration")
+var iRTWI = n("DeregisterPullTimeUpdateExclusion")
+var i3u5f = n("DescribeImageReplicationStatus")
+var iTdwu = n("DescribeImages")
+var imKGv = n("DescribeImageScanFindings")
+var i0cLT = n("DescribeImageSigningStatus")
+var iaOQH = n("DescribePullThroughCacheRules")
+var iztoU = n("DescribeRegistry")
+var iUNbo = n("DescribeReplicationBackfillResults")
+var iKjfz = n("DescribeRepositories")
+var iacn3 = n("DescribeRepositoryCreationTemplates")
+var iYdeE = n("GetAccountSetting")
+var irR3Y = n("GetAuthorizationToken")
+var ixKp6 = n("GetDownloadUrlForLayer")
+var iVdcV = n("GetLifecyclePolicy")
+var iBFaQ = n("GetLifecyclePolicyPreview")
+var iXJzr = n("GetRegistryPolicy")
+var iWjbe = n("GetRegistryScanningConfiguration")
+var iZW3H = n("GetRepositoryPolicy")
+var iM3Bs = n("GetSigningConfiguration")
+var iqd6N = n("InitiateLayerUpload")
+var iMuio = n("ListImageReferrers")
+var iWuze = n("ListImages")
+var iamAI = n("ListPullTimeUpdateExclusions")
+var i0Nv8 = n("ListReplicationBackfills")
+var iM9Sf = n("ListTagsForResource")
+var ir1Y2 = n("PutAccountSetting")
+var iAmI2 = n("PutImage")
+var iZdrT = n("PutImageScanningConfiguration")
+var iB2Aq = n("PutImageTagMutability")
+var iTEDd = n("PutLifecyclePolicy")
+var iNqdm = n("PutRegistryPolicy")
+var ir9cv = n("PutRegistryScanningConfiguration")
+var itAfl = n("PutReplicationConfiguration")
+var if3ni = n("PutSigningConfiguration")
+var imkSU = n("RegisterPullTimeUpdateExclusion")
+var i2DHE = n("SetRepositoryPolicy")
+var iB88O = n("StartImageScan")
+var ik2DH = n("StartLifecyclePolicyPreview")
+var iV3T1 = n("StartReplicationBackfill")
+var iX4hA = n("StopReplicationBackfill")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iHYtv = n("UpdateImageStorageClass")
+var itSgi = n("UpdatePullThroughCacheRule")
+var iww4n = n("UpdateRepositoryCreationTemplate")
+var ii5fH = n("UploadLayerPart")
+var iu1Wx = n("ValidatePullThroughCacheRule")
+var izBF7 = n("AmazonEC2ContainerRegistry_V20150921")
+var iJ70q = n("AccountSettingName")
+var iGZ8y = n("AccountSettingValue")
+var iCFo6 = n("Annotations")
+var ixhMD = n("Arch")
+var ic9eP = n("Arn")
+var isUjg = n("ArtifactStatus")
+var ieNJ5 = n("ArtifactStatusFilter")
+var iTZsP = n("ArtifactType")
+var ijVZc = n("ArtifactTypeList")
+var i1mJU = n("Attribute")
+var iLhWu = n("AttributeKey")
+var icYzc = n("AttributeList")
+var ie00n = n("AttributeValue")
+var iBh5S = n("Author")
+var iy2V1 = n("AuthorizationData")
+var ilfNA = n("AuthorizationDataList")
+var iI8i1 = n("AwsEcrContainerImageDetails")
+var ia3JI = n("Base64")
+var iPPCV = n("BaseScore")
+var iLGQ3 = n("BatchedOperationLayerDigest")
+var ir1ym = n("BatchedOperationLayerDigestList")
+var iEtkK = n("BlockedByOrganizationPolicyException")
+var iTBP5 = n("CreationTimestamp")
+var ik4LL = n("CredentialArn")
+var ibPDP = n("CustomRoleArn")
+var i6Wdd = n("CvssScore")
+var i91VC = n("CvssScoreAdjustment")
+var iXTJ5 = n("CvssScoreAdjustmentList")
+var iMf2j = n("CvssScoreDetails")
+var iCegY = n("CvssScoreList")
+var iLagr = n("Date")
+var iomh4 = n("DeleteReplication")
+var iS0ZG = n("DeleteReplicationFlag")
+var iIdIy = n("DescribeImagesFilter")
+var iMuUJ = n("EmptyUploadException")
+var iNS4F = n("EncryptionConfiguration")
+var iZGIn = n("EncryptionConfigurationForRepositoryCreationTemplate")
+var ig8Uk = n("EncryptionType")
+var iYxLy = n("EnhancedImageScanFinding")
+var i8F5i = n("EnhancedImageScanFindingList")
+var iL9fF = n("Epoch")
+var iBzXZ = n("EvaluationTimestamp")
+var i9iqi = n("ExceptionMessage")
+var ifWQv = n("ExclusionAlreadyExistsException")
+var iJpUH = n("ExclusionNotFoundException")
+var iLzOV = n("ExpirationTimestamp")
+var ik3Jl = n("ExploitAvailable")
+var ibK40 = n("FiftyMaxResults")
+var ivDVM = n("FilePath")
+var iVhff = n("FindingArn")
+var icqE4 = n("FindingDescription")
+var iXjf2 = n("FindingName")
+var iOPna = n("FindingSeverity")
+var i1lA9 = n("FindingSeverityCounts")
+var iogSt = n("FixAvailable")
+var itEvf = n("FixedInVersion")
+var iriuN = n("ForceFlag")
+var iQgDs = n("GetAuthorizationTokenRegistryIdList")
+var iOwp4 = n("Image")
+var ipmpy = n("ImageActionType")
+var ipw69 = n("ImageAlreadyExistsException")
+var igEcC = n("ImageArchivedException")
+var iOqqK = n("ImageCount")
+var iZC12 = n("ImageDetail")
+var igUFC = n("ImageDetailList")
+var iAs9x = n("ImageDigest")
+var iAzrY = n("ImageDigestDoesNotMatchException")
+var iBNVo = n("ImageFailure")
+var i5ovV = n("ImageFailureCode")
+var iIXcC = n("ImageFailureList")
+var iJ8N7 = n("ImageFailureReason")
+var i0MY2 = n("ImageIdentifier")
+var i2yTY = n("ImageIdentifierList")
+var iuaSK = n("ImageList")
+var i3oeF = n("ImageManifest")
+var ikZdF = n("ImageNotFoundException")
+var iA15v = n("ImageReferrer")
+var i7btp = n("ImageReferrerList")
+var iJzmr = n("ImageReplicationStatus")
+var i5JzR = n("ImageReplicationStatusList")
+var iBZZT = n("ImageScanFinding")
+var i9Ein = n("ImageScanFindingList")
+var iOva1 = n("ImageScanFindings")
+var iqnmm = n("ImageScanFindingsSummary")
+var ii0Yz = n("ImageScanningConfiguration")
+var iWYNi = n("ImageScanStatus")
+var iJugu = n("ImageSigningStatus")
+var iULPc = n("ImageSigningStatusList")
+var iqyJJ = n("ImageSizeInBytes")
+var izbdt = n("ImageStatus")
+var iiGHJ = n("ImageStatusFilter")
+var iCJzH = n("ImageStorageClassUpdateNotSupportedException")
+var itorv = n("ImageTag")
+var iMCXA = n("ImageTagAlreadyExistsException")
+var iKvdo = n("ImageTagList")
+var ixGoD = n("ImageTagMutability")
+var i61Ya = n("ImageTagMutabilityExclusionFilter")
+var ixJx0 = n("ImageTagMutabilityExclusionFilters")
+var isIuh = n("ImageTagMutabilityExclusionFilterType")
+var iqgbh = n("ImageTagMutabilityExclusionFilterValue")
+var iz85B = n("ImageTagsList")
+var i5CRF = n("InUseCount")
+var iIz5A = n("InvalidLayerException")
+var ilYri = n("InvalidLayerPartException")
+var iYGNY = n("InvalidParameterException")
+var i9LOS = n("InvalidTagParameterException")
+var iOIMX = n("IsPTCRuleValid")
+var iKQL7 = n("KmsError")
+var iJfdc = n("KmsException")
+var iyG8G = n("KmsKey")
+var i2A1m = n("KmsKeyForRepositoryCreationTemplate")
+var iRlIv = n("LastActivatedAtTimestamp")
+var imLc2 = n("LastArchivedAtTimestamp")
+var iR5GN = n("Layer")
+var ifjNa = n("LayerAlreadyExistsException")
+var igXs0 = n("LayerAvailability")
+var iilcn = n("LayerDigest")
+var ipMxY = n("LayerDigestList")
+var iFJDL = n("LayerFailure")
+var iNENY = n("LayerFailureCode")
+var iSRri = n("LayerFailureList")
+var iUHCt = n("LayerFailureReason")
+var iDk5u = n("LayerInaccessibleException")
+var iXaGC = n("LayerList")
+var iRxsp = n("LayerPartBlob")
+var iop34 = n("LayerPartTooSmallException")
+var iqaKd = n("LayerSizeInBytes")
+var ik4TI = n("LayersNotFoundException")
+var iLplc = n("LifecyclePolicyNotFoundException")
+var ih7cY = n("LifecyclePolicyPreviewFilter")
+var iJj3E = n("LifecyclePolicyPreviewInProgressException")
+var iTr7M = n("LifecyclePolicyPreviewNotFoundException")
+var iJN2Y = n("LifecyclePolicyPreviewResult")
+var i0Oxy = n("LifecyclePolicyPreviewResultList")
+var ihNKV = n("LifecyclePolicyPreviewStatus")
+var iNDUP = n("LifecyclePolicyPreviewSummary")
+var i2agT = n("LifecyclePolicyRuleAction")
+var iGUkY = n("LifecyclePolicyRulePriority")
+var iVFEx = n("LifecyclePolicyStorageClass")
+var iKerH = n("LifecyclePolicyTargetStorageClass")
+var iEzn7 = n("LifecyclePolicyText")
+var iaUXp = n("LifecyclePolicyTextForRepositoryCreationTemplate")
+var iDcWe = n("LifecyclePreviewMaxResults")
+var ieC8n = n("LimitExceededException")
+var idulC = n("ListImageReferrersFilter")
+var iT3s7 = n("ListImagesFilter")
+var iXYwW = n("MaxResults")
+var i55Hd = n("MediaType")
+var izdor = n("MediaTypeList")
+var ikC6l = n("Metric")
+var iEW8R = n("NextToken")
+var i1bn6 = n("NonNegativeInteger")
+var iUxFQ = n("PackageManager")
+var io1x5 = n("PackageVulnerabilityDetails")
+var ise6g = n("PartSize")
+var iwKAt = n("Platform")
+var iQp43 = n("Prefix")
+var ifx8t = n("PrefixList")
+var iZeYj = n("PrincipalArn")
+var iGYZN = n("ProxyEndpoint")
+var iDBGB = n("PTCValidateFailure")
+var iMntq = n("PullThroughCacheRule")
+var ibcJi = n("PullThroughCacheRuleAlreadyExistsException")
+var iwhF1 = n("PullThroughCacheRuleList")
+var igH21 = n("PullThroughCacheRuleNotFoundException")
+var iaYGL = n("PullThroughCacheRuleRepositoryPrefix")
+var iemTZ = n("PullThroughCacheRuleRepositoryPrefixList")
+var i4Nio = n("PullTimeUpdateExclusionList")
+var ifxj3 = n("PushTimestamp")
+var isUQE = n("RCTAppliedFor")
+var iUqaN = n("RCTAppliedForList")
+var iciLx = n("Reason")
+var iQRQl = n("Recommendation")
+var iXJuf = n("RecommendationText")
+var i86PQ = n("RecordedPullTimestamp")
+var iREBK = n("ReferencedImagesNotFoundException")
+var iQQBZ = n("ReferenceUrlsList")
+var isvEb = n("Region")
+var i8Ble = n("RegistryId")
+var ivHsD = n("RegistryPolicyNotFoundException")
+var i9PbB = n("RegistryPolicyText")
+var iQ68t = n("RegistryScanningConfiguration")
+var iaSxF = n("RegistryScanningRule")
+var imFBC = n("RegistryScanningRuleList")
+var ixmmm = n("RelatedVulnerabilitiesList")
+var iMd92 = n("RelatedVulnerability")
+var iLnbm = n("Release")
+var ifr3m = n("Remediation")
+var iJhyB = n("ReplicationBackfillError")
+var i5how = n("ReplicationBackfillId")
+var itBxK = n("ReplicationBackfillInProgressException")
+var iIMrd = n("ReplicationBackfillInvalidStatusException")
+var iVqCD = n("ReplicationBackfillNotFoundException")
+var iKCdN = n("ReplicationBackfillProgress")
+var isXNB = n("ReplicationBackfillResult")
+var i9Vyy = n("ReplicationBackfillResultList")
+var ianWC = n("ReplicationBackfillResultStatus")
+var iKzHz = n("ReplicationBackfillStatus")
+var ivPmn = n("ReplicationBackfillSummary")
+var iOFzg = n("ReplicationBackfillSummaryList")
+var i98v2 = n("ReplicationConfiguration")
+var iLYHn = n("ReplicationDestination")
+var ixyOy = n("ReplicationDestinationList")
+var iI4aD = n("ReplicationError")
+var iCi9t = n("ReplicationErrorList")
+var idNdH = n("ReplicationRule")
+var ijMML = n("ReplicationRuleList")
+var inHC0 = n("ReplicationStatus")
+var i8hnc = n("Repository")
+var ibg9B = n("RepositoryAlreadyExistsException")
+var iJi5Y = n("RepositoryCreationTemplate")
+var i96fL = n("RepositoryCreationTemplateList")
+var i8PSm = n("RepositoryFilter")
+var iDZOs = n("RepositoryFilterList")
+var iVQqW = n("RepositoryFilterType")
+var iDLEr = n("RepositoryFilterValue")
+var i5Frw = n("RepositoryList")
+var i0SVp = n("RepositoryName")
+var iyW72 = n("RepositoryNameList")
+var iB09w = n("RepositoryNotEmptyException")
+var iRWHp = n("RepositoryNotFoundException")
+var iDWRN = n("RepositoryPolicyNotFoundException")
+var i7dIn = n("RepositoryPolicyText")
+var ilnae = n("RepositoryScanningConfiguration")
+var iG4My = n("RepositoryScanningConfigurationFailure")
+var itRZb = n("RepositoryScanningConfigurationFailureList")
+var i5WrE = n("RepositoryScanningConfigurationList")
+var i5RmJ = n("RepositoryTemplateDescription")
+var iUqyo = n("Resource")
+var iPu96 = n("ResourceDetails")
+var ieUog = n("ResourceId")
+var inbaC = n("ResourceList")
+var isnQx = n("ScanFrequency")
+var i8gfD = n("ScanningConfigurationFailureCode")
+var iG9HZ = n("ScanningConfigurationFailureReason")
+var iik8t = n("ScanningConfigurationRepositoryNameList")
+var ihKGk = n("ScanningRepositoryFilter")
+var ij1Kf = n("ScanningRepositoryFilterList")
+var i4GK0 = n("ScanningRepositoryFilterType")
+var iepMQ = n("ScanningRepositoryFilterValue")
+var i205d = n("ScanNotFoundException")
+var icHgF = n("ScanOnPushFlag")
+var ipgoW = n("ScanStatus")
+var iu0od = n("ScanStatusDescription")
+var icT4q = n("ScanTimestamp")
+var iBQOK = n("ScanType")
+var igdSR = n("Score")
+var iFLIW = n("ScoreDetails")
+var iOqsR = n("ScoringVector")
+var iUvwN = n("SecretNotFoundException")
+var iq8DI = n("ServerException")
+var ifrA8 = n("Severity")
+var ightV = n("SeverityCount")
+var iTpnR = n("SigningConfiguration")
+var iFmY7 = n("SigningConfigurationNotFoundException")
+var iuvTd = n("SigningProfileArn")
+var iXbWJ = n("SigningRepositoryFilter")
+var i0Taa = n("SigningRepositoryFilterList")
+var iKMg4 = n("SigningRepositoryFilterType")
+var i5d7d = n("SigningRepositoryFilterValue")
+var ipJ3i = n("SigningRule")
+var iDITM = n("SigningRuleList")
+var iGBlw = n("SigningStatus")
+var iwiKt = n("SigningStatusFailureCode")
+var iyj42 = n("SigningStatusFailureReason")
+var iaOad = n("Source")
+var iSoRH = n("SourceLayerHash")
+var iMUhg = n("Status")
+var iLdlk = n("String")
+var iDTnS = n("SubjectIdentifier")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var ioKcR = n("Tags")
+var iPeIu = n("TagStatus")
+var iH8rv = n("TagValue")
+var izGuX = n("TargetStorageClass")
+var i5CRp = n("TemplateAlreadyExistsException")
+var ihARl = n("TemplateNotFoundException")
+var iD9wj = n("Title")
+var iMPOC = n("TooManyTagsException")
+var iyPYg = n("TransitioningImageTotalCount")
+var iFCEa = n("TransitioningImageTotalCounts")
+var ixmMB = n("Type")
+var iYI8O = n("UnableToAccessSecretException")
+var iIYJL = n("UnableToDecryptSecretValueException")
+var isse5 = n("UnableToGetUpstreamImageException")
+var iBuMl = n("UnableToGetUpstreamLayerException")
+var iKbnY = n("UnableToListUpstreamImageReferrersException")
+var iG65H = n("UnsupportedImageTypeException")
+var ix8BX = n("UnsupportedUpstreamRegistryException")
+var i56oT = n("UpdatedTimestamp")
+var iFeO2 = n("UploadId")
+var ifdxJ = n("UploadNotFoundException")
+var iszQh = n("UpstreamRegistry")
+var i0vDA = n("Url")
+var iOfYK = n("ValidationException")
+var io6Dg = n("Version")
+var i7G24 = n("VulnerabilityId")
+var i1Atk = n("VulnerabilitySourceUpdateTimestamp")
+var iuYIK = n("VulnerablePackage")
+var iLaWL = n("VulnerablePackageName")
+var iHWYK = n("VulnerablePackagesList")
+var iYler = n("BatchCheckLayerAvailabilityRequest")
+var ilgbu = n("BatchCheckLayerAvailabilityResponse")
+var ijxN6 = n("BatchDeleteImageRequest")
+var ifQ6w = n("BatchDeleteImageResponse")
+var ij55j = n("BatchGetImageRequest")
+var iJbrB = n("BatchGetImageResponse")
+var i5SnY = n("BatchGetRepositoryScanningConfigurationRequest")
+var ikjSp = n("BatchGetRepositoryScanningConfigurationResponse")
+var iKhdf = n("CompleteLayerUploadRequest")
+var iBuSw = n("CompleteLayerUploadResponse")
+var ivbxs = n("CreatePullThroughCacheRuleRequest")
+var iLUt5 = n("CreatePullThroughCacheRuleResponse")
+var iyQOl = n("CreateRepositoryCreationTemplateRequest")
+var iPiug = n("CreateRepositoryCreationTemplateResponse")
+var ieqW7 = n("CreateRepositoryRequest")
+var iWNNM = n("CreateRepositoryResponse")
+var iODyc = n("DeleteLifecyclePolicyRequest")
+var i6mO0 = n("DeleteLifecyclePolicyResponse")
+var ievZV = n("DeletePullThroughCacheRuleRequest")
+var i0KFH = n("DeletePullThroughCacheRuleResponse")
+var iWDDU = n("DeleteRegistryPolicyRequest")
+var iBlSq = n("DeleteRegistryPolicyResponse")
+var i8SDK = n("DeleteRepositoryCreationTemplateRequest")
+var imBDi = n("DeleteRepositoryCreationTemplateResponse")
+var iwvrc = n("DeleteRepositoryRequest")
+var ikkWx = n("DeleteRepositoryResponse")
+var iTDeJ = n("DeleteRepositoryPolicyRequest")
+var iZnMA = n("DeleteRepositoryPolicyResponse")
+var iIAeN = n("DeleteSigningConfigurationRequest")
+var iogF2 = n("DeleteSigningConfigurationResponse")
+var iscLM = n("DeregisterPullTimeUpdateExclusionRequest")
+var ipovy = n("DeregisterPullTimeUpdateExclusionResponse")
+var ixLe1 = n("DescribeImageReplicationStatusRequest")
+var ioguy = n("DescribeImageReplicationStatusResponse")
+var ijgVe = n("DescribeImageScanFindingsRequest")
+var i9crc = n("DescribeImageScanFindingsResponse")
+var iJZDm = n("DescribeImageSigningStatusRequest")
+var iaQ1p = n("DescribeImageSigningStatusResponse")
+var izIHl = n("DescribeImagesRequest")
+var iNvSE = n("DescribeImagesResponse")
+var iJTZz = n("DescribePullThroughCacheRulesRequest")
+var iA6TJ = n("DescribePullThroughCacheRulesResponse")
+var iTRJ9 = n("DescribeRegistryRequest")
+var idKif = n("DescribeRegistryResponse")
+var idx4g = n("DescribeReplicationBackfillResultsRequest")
+var idYXp = n("DescribeReplicationBackfillResultsResponse")
+var iMPwo = n("DescribeRepositoriesRequest")
+var iy3Ba = n("DescribeRepositoriesResponse")
+var izwtH = n("DescribeRepositoryCreationTemplatesRequest")
+var ijTUw = n("DescribeRepositoryCreationTemplatesResponse")
+var iDkwP = n("GetAccountSettingRequest")
+var iK2Bm = n("GetAccountSettingResponse")
+var it12p = n("GetAuthorizationTokenRequest")
+var i04HF = n("GetAuthorizationTokenResponse")
+var ioz6x = n("GetDownloadUrlForLayerRequest")
+var iml1M = n("GetDownloadUrlForLayerResponse")
+var iVAX2 = n("GetLifecyclePolicyRequest")
+var ixhQ0 = n("GetLifecyclePolicyResponse")
+var itwbT = n("GetLifecyclePolicyPreviewRequest")
+var ieB7p = n("GetLifecyclePolicyPreviewResponse")
+var iyvJV = n("GetRegistryPolicyRequest")
+var ijG6N = n("GetRegistryPolicyResponse")
+var iJS32 = n("GetRegistryScanningConfigurationRequest")
+var icwPS = n("GetRegistryScanningConfigurationResponse")
+var iZ6p5 = n("GetRepositoryPolicyRequest")
+var iojxH = n("GetRepositoryPolicyResponse")
+var iLgKJ = n("GetSigningConfigurationRequest")
+var izHQ4 = n("GetSigningConfigurationResponse")
+var iz4Dl = n("InitiateLayerUploadRequest")
+var iq4BF = n("InitiateLayerUploadResponse")
+var i7MzJ = n("ListImageReferrersRequest")
+var iIAFc = n("ListImageReferrersResponse")
+var iK9gF = n("ListImagesRequest")
+var ifLJ0 = n("ListImagesResponse")
+var i1Ymd = n("ListPullTimeUpdateExclusionsRequest")
+var iwJEi = n("ListPullTimeUpdateExclusionsResponse")
+var iOJ5s = n("ListReplicationBackfillsRequest")
+var iurcV = n("ListReplicationBackfillsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iNSK9 = n("PutAccountSettingRequest")
+var iCGbe = n("PutAccountSettingResponse")
+var iD76d = n("PutImageRequest")
+var iKX3M = n("PutImageResponse")
+var iaL3V = n("PutImageScanningConfigurationRequest")
+var isYNA = n("PutImageScanningConfigurationResponse")
+var iaqQX = n("PutImageTagMutabilityRequest")
+var iw0RI = n("PutImageTagMutabilityResponse")
+var ioXvW = n("PutLifecyclePolicyRequest")
+var i5XQY = n("PutLifecyclePolicyResponse")
+var iqkKp = n("PutRegistryPolicyRequest")
+var itEW9 = n("PutRegistryPolicyResponse")
+var iZEkO = n("PutRegistryScanningConfigurationRequest")
+var iq4vo = n("PutRegistryScanningConfigurationResponse")
+var i5QqK = n("PutReplicationConfigurationRequest")
+var ik1YE = n("PutReplicationConfigurationResponse")
+var ihbtu = n("PutSigningConfigurationRequest")
+var irBrd = n("PutSigningConfigurationResponse")
+var iskVA = n("RegisterPullTimeUpdateExclusionRequest")
+var iMYaD = n("RegisterPullTimeUpdateExclusionResponse")
+var icPWs = n("SetRepositoryPolicyRequest")
+var igiqe = n("SetRepositoryPolicyResponse")
+var i5azB = n("StartImageScanRequest")
+var ihIgB = n("StartImageScanResponse")
+var iAfDP = n("StartLifecyclePolicyPreviewRequest")
+var iVr7P = n("StartLifecyclePolicyPreviewResponse")
+var iC6tv = n("StartReplicationBackfillRequest")
+var iu7qC = n("StartReplicationBackfillResponse")
+var iivhv = n("StopReplicationBackfillRequest")
+var iJKTK = n("StopReplicationBackfillResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iibJN = n("UpdateImageStorageClassRequest")
+var i9dq7 = n("UpdateImageStorageClassResponse")
+var i9pGi = n("UpdatePullThroughCacheRuleRequest")
+var i6k7C = n("UpdatePullThroughCacheRuleResponse")
+var iJJQJ = n("UpdateRepositoryCreationTemplateRequest")
+var icjFr = n("UpdateRepositoryCreationTemplateResponse")
+var i5QZh = n("UploadLayerPartRequest")
+var iWvf5 = n("UploadLayerPartResponse")
+var i3BYD = n("ValidatePullThroughCacheRuleRequest")
+var ikPFt = n("ValidatePullThroughCacheRuleResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://ecr.amazonaws.com/doc/2015-09-21/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mCFo6 = l(&sZI3T, &smkRj)
+var msUjg = l(&s6Ajp, &slBxm, &scbAt)
+var meNJ5 = l(&sKdqJ, &sCnLT, &sIYMx, &sMhgG)
+var mjVZc = l(&s2NyO)
+var m1mJU = l(&sIe0b, &sqhzm)
+var mcYzc = l(&sHmbJ)
+var my2V1 = l(&s5NVK, &sKJXa, &sFV9o)
+var mlfNA = l(&ssVyK)
+var mI8i1 = lh(&hI8i1, &sWY36, &sHbQB, &sf20r, &sSQZV, &sxS7H, &sFAT2, &sfgdY, &siVdt, &s7IRH, &slfDH)
+var mr1ym = l(&sRluQ)
+var mEtkK = l(&sYzJr)
+var m6Wdd = l(&suSge, &sWaPM, &sgWH3, &s9PoN)
+var m91VC = l(&s8q8x, &sSpVc)
+var mXTJ5 = l(&s9y8E)
+var mMf2j = l(&shT85, &sik66, &sLAJP, &scUhM, &soYzL)
+var mCegY = l(&sMHy2)
+var momh4 = l(&sax9F)
+var mIdIy = l(&sE3ii, &sF9Fp)
+var mMuUJ = l(&sSdwV)
+var mNS4F = l(&s8g5y, &sxi9r)
+var mZGIn = l(&spR3o, &smzx5)
+var mg8Uk = l(&sPsAc, &s5zAH, &sqAgn)
+var mYxLy = lh(&hYxLy, &s8fQT, &sHVEU, &smtWp, &swJ4X, &sz6om, &sr1ol, &sDuwQ, &senng, &sfdfi, &sfVEo, &s4SN1, &s4PfM, &sbkXy, &s41rQ, &s2LTy, &sdahL, &swBr6)
+var m8F5i = l(&sllsG)
+var mfWQv = l(&srfaP)
+var mJpUH = l(&sGMKZ)
+var mOPna = l(&sDabv, &sLeCv, &sYX15, &s10Ym, &sDdBf, &sOhaf)
+var m1lA9 = l(&sksWU, &sQTho)
+var mQgDs = l(&sE0a4)
+var mOwp4 = l(&sUEOd, &sRWm4, &sc2WI, &sZ2x2, &sYSLL)
+var mpmpy = l(&sOBSd, &sBE1r)
+var mpw69 = l(&sBfZV)
+var mgEcC = l(&sRQcx)
+var mZC12 = lh(&hZC12, &s562M, &somHj, &smeKQ, &s8gKI, &sFaNv, &s9SKU, &sFsVd, &sRRYP, &sNpjV, &stReu, &s97lA, &sdCu0, &s316q, &sCmsM, &sy2ZJ)
+var mgUFC = l(&sDIOV)
+var mAzrY = l(&sX5fn)
+var mBNVo = l(&seqUM, &sTD01, &slOin)
+var m5ovV = lh(&h5ovV, &sbS6l, &s7xDL, &szL9N, &sa9ox, &suli4, &ssxlP, &sDZZy, &stvY0, &stM0A, &sgjI5, &sjIEE)
+var mIXcC = l(&sXkFT)
+var m0MY2 = l(&sFrVv, &s4sN3)
+var m2yTY = l(&sXZrh)
+var muaSK = l(&sDTVp)
+var mkZdF = l(&srqcw)
+var mA15v = l(&sQMTX, &stD8p, &sq1ip, &sO6J5, &sAFYU, &sWcil)
+var m7btp = l(&s0g6u)
+var mJzmr = l(&sUGGk, &sIblK, &sGPoU, &snn2h)
+var m5JzR = l(&s1Xwt)
+var mBZZT = l(&sZnyU, &svWd8, &s2Xby, &sqNCT, &suLZ4)
+var m9Ein = l(&sYXwo)
+var mOva1 = l(&sL5ol, &skPCd, &sselD, &sttJw, &sjn0j)
+var mqnmm = l(&sogIF, &shsO2, &si2wN)
+var mi0Yz = l(&ssqxs)
+var mWYNi = l(&suMH0, &smIbV)
+var mJugu = l(&sVaMM, &sqeJ0, &swj1B, &seMgb)
+var mULPc = l(&sCurf)
+var mzbdt = l(&sEFDu, &sZOVZ, &s9lZs)
+var miGHJ = l(&sIthR, &sBqlE, &stwf3, &sOc1v)
+var mCJzH = l(&smUJo)
+var mMCXA = l(&s1K7m)
+var mKvdo = l(&s2G2X)
+var mxGoD = l(&sIWLV, &sXE0E, &sA61d, &sMiBc)
+var m61Ya = l(&s9LwF, &saMKq)
+var mxJx0 = l(&scQQA)
+var msIuh = l(&sEeoo)
+var mz85B = l(&sKpaZ)
+var mIz5A = l(&suIsP)
+var mlYri = l(&sRHfH, &sauLo, &sClSO, &s3r54, &s5pJz)
+var mYGNY = l(&s0pch)
+var m9LOS = l(&sIJlz)
+var mJfdc = l(&s3Yho, &sVLtT)
+var mR5GN = l(&sQw0N, &s2Y23, &sI2pF, &sET9P)
+var mfjNa = l(&saT4u)
+var mgXs0 = l(&sKNFO, &ssO4f, &sVsDA)
+var mpMxY = l(&s36Kp)
+var mFJDL = l(&sCnJ9, &sKYl1, &s7jUr)
+var mNENY = l(&sZl3K, &sNPzY)
+var mSRri = l(&syNdB)
+var mDk5u = l(&sdWPn)
+var mXaGC = l(&s2Dam)
+var mop34 = l(&sOqUQ)
+var mk4TI = l(&sfR52)
+var mLplc = l(&stN6X)
+var mh7cY = l(&sZEDE)
+var mJj3E = l(&sL260)
+var mTr7M = l(&sVGTo)
+var mJN2Y = l(&s4pI4, &sixZ4, &sZ6ws, &sC0v3, &st18d, &sqmjW)
+var m0Oxy = l(&scg20)
+var mhNKV = l(&spYix, &s6HBo, &soICe, &sK8wd)
+var mNDUP = l(&stSTW, &sHl17)
+var m2agT = l(&sIDnf, &s52g3)
+var mVFEx = l(&sltOv, &s1Tw2)
+var mKerH = l(&sN79i)
+var meC8n = l(&sjZ9s)
+var mdulC = l(&sDkQ1, &sA1U1)
+var mT3s7 = l(&s9YBo, &sI3mu)
+var mzdor = l(&sE7Ss)
+var mo1x5 = lh(&ho1x5, &svkRs, &s2GxU, &sHxQs, &syeMQ, &sUZqC, &ss9Tf, &sOjbx, &sEZ78, &s8wka, &s786Q)
+var mfx8t = l(&sxDq7)
+var mMntq = lh(&hMntq, &sdYSZ, &svu2b, &sK5Oi, &s9TQ3, &sjTvx, &sbQJs, &sJXpZ, &s7gT7, &siGqD, &sPFPu)
+var mbcJi = l(&sRl2v)
+var mwhF1 = l(&sHOa4)
+var mgH21 = l(&sMFM2)
+var memTZ = l(&ssbrH)
+var m4Nio = l(&sJDlB)
+var msUQE = l(&sj5Ow, &sVv4E, &sbzlL)
+var mUqaN = l(&s7ePI)
+var mQRQl = l(&sseeZ, &svaGz)
+var mREBK = l(&s17Xe)
+var mQQBZ = l(&sO1Ht)
+var mvHsD = l(&s1Fiy)
+var mQ68t = l(&sHDSk, &s6tYQ)
+var maSxF = l(&sod8J, &sC4QL)
+var mmFBC = l(&sv7dZ)
+var mxmmm = l(&s5FQF)
+var mfr3m = l(&sR0Zx)
+var mtBxK = l(&sBtQp)
+var mIMrd = l(&s8mNB)
+var mVqCD = l(&sP4y2)
+var mKCdN = l(&sp7C5, &smu6z, &s0zvA, &s9wAD)
+var msXNB = l(&sQ1WY, &soqTz, &sGtcv, &sBlov, &sHsSc)
+var m9Vyy = l(&sFCw9)
+var manWC = l(&sALPJ, &sb6Kg)
+var mKzHz = l(&s71CO, &spU2A, &sML1y, &sV7HA, &slwyt, &sqa5k)
+var mvPmn = l(&sF1l1, &sXqVS, &siz7B, &sOZ6e, &s9vTf, &sgk80, &sHM6m)
+var mOFzg = l(&sSjyV)
+var m98v2 = l(&sEbOT)
+var mLYHn = l(&skH0b, &sWN0B)
+var mxyOy = l(&soELh)
+var mCi9t = l(&sQ4Za)
+var mdNdH = l(&sUZkN, &s76nt, &sgZZe)
+var mjMML = l(&sIRCl)
+var mnHC0 = l(&sFnf6, &svkdI, &seEtA)
+var m8hnc = lh(&h8hnc, &s5Mt2, &sRMg1, &sKGMb, &s3q8l, &sStYr, &svGMr, &sxwoK, &sEaec, &sEsRm)
+var mbg9B = l(&sxhj8)
+var mJi5Y = lh(&hJi5Y, &sOQji, &sYxWT, &sfwUD, &sYjqI, &s0Xax, &scfAW, &sFAMO, &sFj8O, &ssJy4, &srdIw, &sY8KM, &sIVuK)
+var m96fL = l(&swmdE)
+var m8PSm = l(&s21DV, &s5iaj)
+var mDZOs = l(&sDSDp)
+var mVQqW = l(&ssLdr)
+var m5Frw = l(&sCevi)
+var myW72 = l(&sLYCC)
+var mB09w = l(&sjOBG)
+var mRWHp = l(&sYg8n)
+var mDWRN = l(&sabs9)
+var mlnae = l(&sr2Mr, &sGmTY, &s3FPf, &stcZW, &so67X)
+var mG4My = l(&sOLBo, &sTXH3, &sYg8J)
+var mtRZb = l(&sSysf)
+var m5WrE = l(&skBo9)
+var mUqyo = l(&sETep, &soPwQ, &sJzjk, &s9uun)
+var mPu96 = l(&sXHWm)
+var mnbaC = l(&sDzJt)
+var msnQx = l(&sRBFO, &s04TB, &sHNKj)
+var m8gfD = l(&sFJeu)
+var mik8t = l(&snc8U)
+var mhKGk = l(&sQ8Se, &sNBwL)
+var mj1Kf = l(&svwPp)
+var m4GK0 = l(&suoiH)
+var m205d = l(&s7Zb7)
+var mpgoW = lh(&hpgoW, &srNGa, &sAAbH, &s0A4v, &suP1T, &ss6Nd, &s8OSz, &sV3Pl, &s4YN7, &sicLI, &sXJAR, &s1ra9)
+var mBQOK = l(&shL3A, &s4Zkb)
+var mFLIW = l(&sCE0A)
+var mUvwN = l(&s6Sd6)
+var mq8DI = l(&sAlQ6)
+var mTpnR = l(&ssG31)
+var mFmY7 = l(&sQEF3)
+var mXbWJ = l(&sJPh0, &sIzeu)
+var m0Taa = l(&sTZJU)
+var mKMg4 = l(&sZqhk)
+var mpJ3i = l(&sntMq, &s2P9Z)
+var mDITM = l(&sNIlj)
+var mGBlw = l(&sEK5z, &sFkwC, &sbPD0)
+var mDTnS = l(&sYCDU)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var moKcR = l(&sprvF, &sdVqP)
+var mPeIu = l(&syyz8, &sGN6j, &sBKZj)
+var mzGuX = l(&svYIW, &sCqr4)
+var m5CRp = l(&s84AM)
+var mhARl = l(&sqwiX)
+var mMPOC = l(&sj1Vo)
+var myPYg = l(&sWC3R, &sD4cH)
+var mFCEa = l(&sjDeN)
+var mYI8O = l(&sRnuw)
+var mIYJL = l(&sSH0o)
+var msse5 = l(&sk5g6)
+var mBuMl = l(&skYY5)
+var mKbnY = l(&s0POY)
+var mG65H = l(&sRXGa)
+var mx8BX = l(&sNvmd)
+var mfdxJ = l(&sIl6D)
+var mszQh = lh(&hszQh, &sTXKL, &syuKr, &sBRCp, &sXMcg, &stgRV, &s9oSF, &s6dDj, &sxTaV, &scpKw, &sZFz8)
+var mOfYK = l(&sCVAt)
+var muYIK = lh(&huYIK, &sgBpa, &skqSl, &sKuAV, &sef3a, &sF5Hr, &sAmSf, &sDOW3, &sZ8lD, &sCQJJ)
+var mHWYK = l(&syJyz)
+var mYler = l(&smCYb, &sfWFE, &skHLo)
+var mlgbu = l(&svyBJ, &sTaXQ)
+var mjxN6 = l(&soaGU, &siId7, &s2xYg)
+var mfQ6w = l(&sFZ3f, &smJ9D)
+var mj55j = l(&srsYd, &sNcNs, &sMQQg, &sQ2WH)
+var mJbrB = l(&supJ9, &sWvU3)
+var m5SnY = l(&sNnKK)
+var mkjSp = l(&s3HuY, &skZLK)
+var mKhdf = l(&sJQD9, &sYqMI, &sXriQ, &sGphU)
+var mBuSw = l(&sut9G, &stSuv, &s67tY, &sqgms)
+var mvbxs = l(&sV7xr, &sZTxm, &swzbo, &sduFK, &sQNky, &sMDHR, &s06CS, &sYwnJ)
+var mLUt5 = lh(&hLUt5, &sZEUy, &soxrc, &skxzt, &saoIS, &sSQpV, &s7WEa, &smEV0, &sZ7J0, &snMEb)
+var myQOl = lh(&hyQOl, &sOt3h, &sWjPw, &svhd2, &ssB4t, &scbZN, &sWhxe, &sbKgD, &s2Bra, &scRBG, &sNVrN)
+var mPiug = l(&s5KSW, &s5I9R)
+var meqW7 = l(&stzbe, &sI6Li, &sfRKe, &s2ejl, &soHtU, &sa7p1, &sG7JO)
+var mWNNM = l(&sTyNx)
+var mODyc = l(&suZs7, &s6gEm)
+var m6mO0 = l(&sb1zZ, &srbPb, &sqNFt, &s7DSn)
+var mevZV = l(&sAtP1, &satrD)
+var m0KFH = l(&soi2I, &sBzOs, &siqJH, &sqGrL, &sTRvY, &seWq1, &sIZ2L, &skUTd)
+var mBlSq = l(&s5zDa, &sv20p)
+var m8SDK = l(&s2jQQ)
+var mmBDi = l(&s1vMx, &s7fcY)
+var mwvrc = l(&s7LSr, &s5fPJ, &syjpM)
+var mkkWx = l(&sJuGS)
+var mTDeJ = l(&smF57, &sNbM8)
+var mZnMA = l(&s3TXW, &sjtJf, &s0Hc9)
+var mogF2 = l(&sFq8Z, &sg5cy)
+var mscLM = l(&sxTGa)
+var mpovy = l(&sskSK)
+var mxLe1 = l(&syamr, &sAr0R, &sDL20)
+var moguy = l(&syF4E, &s8L97, &sTCWm)
+var mjgVe = l(&spzzU, &sLeVZ, &srEbR, &sN4Ik, &seKma)
+var m9crc = l(&sG7rh, &saX2Q, &syzOE, &sO7UF, &sO1Ol, &sYiSm)
+var mJZDm = l(&sH2CB, &sZvKq, &sazZU)
+var maQ1p = l(&szP8b, &sjKkc, &sivlP, &s4Bwi)
+var mzIHl = l(&sKCVe, &sL9zZ, &sAq5Q, &skjb1, &s3pQ5, &s64fI)
+var mNvSE = l(&sUzbY, &s2bow)
+var mJTZz = l(&sqgGE, &sK6Mn, &sUNMS, &s7Iyi)
+var mA6TJ = l(&sag57, &sanKR)
+var mdKif = l(&skL37, &suSqD)
+var mdx4g = l(&sJNOX, &s5YY6, &s1lSI, &sxJy1, &sMLeK)
+var mdYXp = lh(&hdYXp, &shwAh, &sVBn9, &scGsY, &seRGE, &sHU0A, &sHh4Z, &shfyH, &s1aKp, &sichX, &smfyX)
+var mMPwo = l(&syOsA, &s6OMi, &sGBxY, &st7a4)
+var my3Ba = l(&s5lqJ, &su9cV)
+var mzwtH = l(&sZuAG, &sRKNo, &sphCL)
+var mjTUw = l(&sKwen, &sLhUR, &sxQOq)
+var mDkwP = l(&sYSGC)
+var mK2Bm = l(&sfWk6, &squQp)
+var mt12p = l(&sIfDy)
+var m04HF = l(&s8n3M)
+var moz6x = l(&sQFKB, &sIsn7, &syL65)
+var mml1M = l(&sfmbn, &sa1xF)
+var mVAX2 = l(&sDejZ, &sxAJa)
+var mxhQ0 = l(&sNmue, &sKxjT, &s0jEw, &s3jPj)
+var mtwbT = l(&sLbV4, &sBmy5, &soai9, &sP8CL, &siwcJ, &s9fkf)
+var meB7p = l(&s5180, &sEtsN, &sYH6C, &sa6R2, &sUrN6, &sjMdJ, &sd1bB)
+var mjG6N = l(&swKmR, &sjFCp)
+var mcwPS = l(&s9QuA, &s2SZp)
+var mZ6p5 = l(&swRyr, &sJ2LV)
+var mojxH = l(&siLRE, &swzAC, &sNkXt)
+var mzHQ4 = l(&sxvy2, &sr92d)
+var mz4Dl = l(&s70yH, &sKYxu)
+var mq4BF = l(&sQhxJ, &s7EaP)
+var m7MzJ = l(&sSviH, &sAb8u, &sGSg7, &sB1zs, &srsjG, &sz8YB)
+var mIAFc = l(&scovo, &sFKXF)
+var mK9gF = l(&sjutO, &sli3e, &s654P, &sS4Um, &srCyE)
+var mfLJ0 = l(&sukDw, &sBdiC)
+var m1Ymd = l(&sVxhp, &s92PP)
+var mwJEi = l(&sGfAD, &sP6Bd)
+var mOJ5s = l(&sf1hR, &soRCw, &sZMAs)
+var murcV = l(&s0wkS, &sQKp1, &syTer)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mNSK9 = l(&sl0pB, &sWKwe)
+var mCGbe = l(&synl7, &szw4Z)
+var mD76d = l(&sHefV, &sh8Td, &sD9gj, &sJman, &sXlFt, &sXeJb)
+var mKX3M = l(&si0hv)
+var maL3V = l(&smzTw, &scSAy, &sKSSS)
+var msYNA = l(&sYP6v, &sJRCX, &sH2BO)
+var maqQX = l(&s5Kg9, &sJVYU, &sX11P, &snRFC)
+var mw0RI = l(&sxgiZ, &sEvGW, &sTamW, &sB12D)
+var moXvW = l(&socZq, &sLwcW, &sFhqq)
+var m5XQY = l(&ss7Ji, &sX4C0, &s0Xe2)
+var mqkKp = l(&sHOE4)
+var mtEW9 = l(&sHYyx, &sHN9S)
+var mZEkO = l(&sEOIp, &sMwxz)
+var mq4vo = l(&sYL4K)
+var m5QqK = l(&sRYUI)
+var mk1YE = l(&sGQkU)
+var mhbtu = l(&sEplQ)
+var mrBrd = l(&sp4km)
+var mskVA = l(&sEtxj)
+var mMYaD = l(&sOtHE, &sFoPj)
+var mcPWs = l(&s58G3, &sHzcT, &srzLC, &swRP5)
+var mgiqe = l(&sML8F, &sCmKd, &sVEJH)
+var m5azB = l(&sAHOR, &sHV43, &s1D54)
+var mhIgB = l(&sA0Sb, &sjv2S, &sPLod, &sk8Zj)
+var mAfDP = l(&sRgju, &sbPjJ, &sJQlr)
+var mVr7P = l(&sHSQ4, &sTsru, &seIK0, &sinJK)
+var mC6tv = l(&sCabi, &sAHXI)
+var mu7qC = l(&snf52, &sjKqT, &sKtwb, &sKWTc, &sfdqx)
+var mivhv = l(&s1uyX, &s7rUs)
+var mJKTK = l(&suWPI, &sjPKj, &sXd8j, &s16mB, &sRqTH)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mibJN = l(&soCUW, &sFhKe, &sNiqE, &sg7iy)
+var m9dq7 = l(&s0eXz, &saGoL, &s0Juy, &stNPV)
+var m9pGi = l(&s4ZK6, &sPoBJ, &sVMUH, &sVTui, &soYkd)
+var m6k7C = l(&s1i7v, &sIcha, &sB9m7, &sSMRa, &sPxrt, &s7d8K, &s5fdK)
+var mJJQJ = lh(&hJJQJ, &ssLkO, &s7AWh, &s5YIm, &samYe, &ssxJW, &spu5V, &sBvpw, &s8Iqc, &s9Xq9, &sW0GL)
+var mcjFr = l(&sJqaW, &syVDw)
+var m5QZh = l(&srsvU, &sAL0I, &sw62i, &sd9KB, &s4fR4, &sdAQn)
+var mWvf5 = l(&sm215, &sawWI, &s1GQo, &sBls8)
+var m3BYD = l(&s9oOf, &snjBe)
+var mkPFt = lh(&hkPFt, &s7GCi, &sLdXk, &sXwZq, &sPMS6, &sQEoT, &sxAXH, &sz4el, &s1S19, &sOBiQ)
+
+var hI8i1 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 8, 0, 0, 0, 0, 0, 1, 0, 9, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3,
 	7, 6, 10, 0, 0, 4, 0, 0,
 }}
-var hEnhancedImageScanFinding = smithy.MemberHash{Seed: 15, Slots: []uint16{
+var hYxLy = smithy.MemberHash{Seed: 15, Slots: []uint16{
 	0, 8, 0, 0, 0, 0, 0, 1, 0, 0, 7, 0, 5, 2, 0, 0, 0, 9, 0, 0, 0, 0, 12, 0,
 	0, 0, 0, 0, 15, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 6, 0, 0, 17, 0, 0,
 	4, 0, 0, 0, 10, 0, 0, 0, 0, 3, 16, 0, 0, 0, 13, 0,
 }}
-var hImageDetail = smithy.MemberHash{Seed: 26, Slots: []uint16{
+var hZC12 = smithy.MemberHash{Seed: 26, Slots: []uint16{
 	3, 0, 0, 11, 7, 0, 0, 13, 0, 6, 0, 0, 2, 14, 10, 0, 0, 5, 0, 15, 0, 1, 0, 4,
 	8, 12, 0, 0, 0, 9, 0, 0,
 }}
-var hImageFailureCode = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h5ovV = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 2, 0, 0, 0, 0, 4, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 7, 11,
 	6, 3, 5, 0, 0, 0, 9, 8,
 }}
-var hPackageVulnerabilityDetails = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var ho1x5 = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 8, 0, 0, 0, 0, 6, 5, 0, 0, 0, 4, 2, 0,
 	1, 0, 10, 7, 3, 0, 0, 0,
 }}
-var hPullThroughCacheRule = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hMntq = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	7, 0, 0, 3, 0, 0, 1, 0, 0, 10, 0, 0, 0, 5, 4, 9, 0, 0, 0, 0, 2, 0, 0, 0,
 	0, 8, 0, 0, 0, 0, 6, 0,
 }}
-var hRepository = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var h8hnc = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	3, 0, 0, 0, 0, 0, 6, 4, 0, 0, 0, 9, 0, 0, 0, 0, 1, 5, 0, 0, 0, 0, 0, 0,
 	2, 8, 0, 0, 0, 0, 7, 0,
 }}
-var hRepositoryCreationTemplate = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hJi5Y = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 6, 12, 0, 0, 0, 3, 10, 0, 8, 0, 9, 11, 0, 0, 0, 0, 7, 0, 5, 0, 4, 0, 0,
 	0, 0, 2, 0, 0, 0, 1, 0,
 }}
-var hScanStatus = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hpgoW = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 0, 9, 1, 0, 0, 2, 10, 6, 0, 0, 0, 0, 0, 0, 4, 0, 0, 7, 0, 8, 0,
 	5, 0, 0, 0, 0, 11, 0, 3,
 }}
-var hUpstreamRegistry = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hszQh = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	8, 0, 3, 0, 4, 7, 0, 0, 0, 0, 0, 0, 2, 0, 10, 0, 9, 0, 0, 0, 5, 1, 6, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hVulnerablePackage = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var huYIK = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	2, 6, 1, 0, 0, 4, 0, 0, 0, 8, 0, 0, 0, 0, 3, 0, 0, 9, 0, 0, 0, 0, 0, 7,
 	0, 0, 0, 5, 0, 0, 0, 0,
 }}
-var hCreatePullThroughCacheRuleResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hLUt5 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	8, 0, 0, 3, 0, 0, 1, 0, 0, 0, 0, 0, 0, 6, 4, 5, 0, 0, 0, 0, 2, 0, 0, 0,
 	0, 9, 0, 0, 0, 0, 7, 0,
 }}
-var hCreateRepositoryCreationTemplateRequest = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hyQOl = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 5, 0, 4, 8, 10, 3, 0, 0, 0, 7, 2, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 9, 1, 6, 0,
 }}
-var hDescribeReplicationBackfillResultsResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hdYXp = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 8, 0, 0, 9, 5, 0, 0, 0, 2, 0, 7, 1, 0, 0, 6, 3, 0, 0, 0, 4, 0,
 	0, 0, 0, 10, 0, 0, 0, 0,
 }}
-var hUpdateRepositoryCreationTemplateRequest = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hJJQJ = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 5, 0, 4, 8, 10, 3, 0, 0, 0, 7, 2, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 9, 1, 6, 0,
 }}
-var hValidatePullThroughCacheRuleResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hkPFt = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	6, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 4, 2, 9, 0, 0, 0, 0, 3, 0, 8, 0,
 	0, 7, 0, 0, 0, 0, 5, 0,
 }}
 
-var sBatchCheckLayerAvailability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCheckLayerAvailability, Type: smithy.ShapeTypeOperation, Ext: &eBatchCheckLayerAvailability})
-var sBatchDeleteImage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteImage, Type: smithy.ShapeTypeOperation, Ext: &eBatchDeleteImage})
-var sBatchGetImage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetImage, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetImage})
-var sBatchGetRepositoryScanningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetRepositoryScanningConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetRepositoryScanningConfiguration})
-var sCompleteLayerUpload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteLayerUpload, Type: smithy.ShapeTypeOperation, Ext: &eCompleteLayerUpload})
-var sCreatePullThroughCacheRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePullThroughCacheRule, Type: smithy.ShapeTypeOperation, Ext: &eCreatePullThroughCacheRule})
-var sCreateRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRepository, Type: smithy.ShapeTypeOperation, Ext: &eCreateRepository})
-var sCreateRepositoryCreationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRepositoryCreationTemplate, Type: smithy.ShapeTypeOperation, Ext: &eCreateRepositoryCreationTemplate})
-var sDeleteLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLifecyclePolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLifecyclePolicy})
-var sDeletePullThroughCacheRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePullThroughCacheRule, Type: smithy.ShapeTypeOperation, Ext: &eDeletePullThroughCacheRule})
-var sDeleteRegistryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRegistryPolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRegistryPolicy})
-var sDeleteRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepository, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRepository})
-var sDeleteRepositoryCreationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepositoryCreationTemplate, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRepositoryCreationTemplate})
-var sDeleteRepositoryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepositoryPolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRepositoryPolicy})
-var sDeleteSigningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSigningConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSigningConfiguration})
-var sDeregisterPullTimeUpdateExclusion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterPullTimeUpdateExclusion, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterPullTimeUpdateExclusion})
-var sDescribeImageReplicationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImageReplicationStatus, Type: smithy.ShapeTypeOperation, Ext: &eDescribeImageReplicationStatus})
-var sDescribeImages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImages, Type: smithy.ShapeTypeOperation, Ext: &eDescribeImages})
-var sDescribeImageScanFindings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImageScanFindings, Type: smithy.ShapeTypeOperation, Ext: &eDescribeImageScanFindings})
-var sDescribeImageSigningStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImageSigningStatus, Type: smithy.ShapeTypeOperation, Ext: &eDescribeImageSigningStatus})
-var sDescribePullThroughCacheRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePullThroughCacheRules, Type: smithy.ShapeTypeOperation, Ext: &eDescribePullThroughCacheRules})
-var sDescribeRegistry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRegistry, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRegistry})
-var sDescribeReplicationBackfillResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeReplicationBackfillResults, Type: smithy.ShapeTypeOperation, Ext: &eDescribeReplicationBackfillResults})
-var sDescribeRepositories = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRepositories, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRepositories})
-var sDescribeRepositoryCreationTemplates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRepositoryCreationTemplates, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRepositoryCreationTemplates})
-var sGetAccountSetting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountSetting, Type: smithy.ShapeTypeOperation, Ext: &eGetAccountSetting})
-var sGetAuthorizationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAuthorizationToken, Type: smithy.ShapeTypeOperation, Ext: &eGetAuthorizationToken})
-var sGetDownloadUrlForLayer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDownloadUrlForLayer, Type: smithy.ShapeTypeOperation, Ext: &eGetDownloadUrlForLayer})
-var sGetLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLifecyclePolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetLifecyclePolicy})
-var sGetLifecyclePolicyPreview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLifecyclePolicyPreview, Type: smithy.ShapeTypeOperation, Ext: &eGetLifecyclePolicyPreview})
-var sGetRegistryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegistryPolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetRegistryPolicy})
-var sGetRegistryScanningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegistryScanningConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eGetRegistryScanningConfiguration})
-var sGetRepositoryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRepositoryPolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetRepositoryPolicy})
-var sGetSigningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSigningConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eGetSigningConfiguration})
-var sInitiateLayerUpload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitiateLayerUpload, Type: smithy.ShapeTypeOperation, Ext: &eInitiateLayerUpload})
-var sListImageReferrers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImageReferrers, Type: smithy.ShapeTypeOperation, Ext: &eListImageReferrers})
-var sListImages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImages, Type: smithy.ShapeTypeOperation, Ext: &eListImages})
-var sListPullTimeUpdateExclusions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPullTimeUpdateExclusions, Type: smithy.ShapeTypeOperation, Ext: &eListPullTimeUpdateExclusions})
-var sListReplicationBackfills = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReplicationBackfills, Type: smithy.ShapeTypeOperation, Ext: &eListReplicationBackfills})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutAccountSetting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountSetting, Type: smithy.ShapeTypeOperation, Ext: &ePutAccountSetting})
-var sPutImage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutImage, Type: smithy.ShapeTypeOperation, Ext: &ePutImage})
-var sPutImageScanningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutImageScanningConfiguration, Type: smithy.ShapeTypeOperation, Ext: &ePutImageScanningConfiguration})
-var sPutImageTagMutability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutImageTagMutability, Type: smithy.ShapeTypeOperation, Ext: &ePutImageTagMutability})
-var sPutLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLifecyclePolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutLifecyclePolicy})
-var sPutRegistryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRegistryPolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutRegistryPolicy})
-var sPutRegistryScanningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRegistryScanningConfiguration, Type: smithy.ShapeTypeOperation, Ext: &ePutRegistryScanningConfiguration})
-var sPutReplicationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutReplicationConfiguration, Type: smithy.ShapeTypeOperation, Ext: &ePutReplicationConfiguration})
-var sPutSigningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSigningConfiguration, Type: smithy.ShapeTypeOperation, Ext: &ePutSigningConfiguration})
-var sRegisterPullTimeUpdateExclusion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterPullTimeUpdateExclusion, Type: smithy.ShapeTypeOperation, Ext: &eRegisterPullTimeUpdateExclusion})
-var sSetRepositoryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetRepositoryPolicy, Type: smithy.ShapeTypeOperation, Ext: &eSetRepositoryPolicy})
-var sStartImageScan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartImageScan, Type: smithy.ShapeTypeOperation, Ext: &eStartImageScan})
-var sStartLifecyclePolicyPreview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartLifecyclePolicyPreview, Type: smithy.ShapeTypeOperation, Ext: &eStartLifecyclePolicyPreview})
-var sStartReplicationBackfill = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartReplicationBackfill, Type: smithy.ShapeTypeOperation, Ext: &eStartReplicationBackfill})
-var sStopReplicationBackfill = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopReplicationBackfill, Type: smithy.ShapeTypeOperation, Ext: &eStopReplicationBackfill})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateImageStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateImageStorageClass, Type: smithy.ShapeTypeOperation, Ext: &eUpdateImageStorageClass})
-var sUpdatePullThroughCacheRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePullThroughCacheRule, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePullThroughCacheRule})
-var sUpdateRepositoryCreationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRepositoryCreationTemplate, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRepositoryCreationTemplate})
-var sUploadLayerPart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadLayerPart, Type: smithy.ShapeTypeOperation, Ext: &eUploadLayerPart})
-var sValidatePullThroughCacheRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidatePullThroughCacheRule, Type: smithy.ShapeTypeOperation, Ext: &eValidatePullThroughCacheRule})
-var s_AmazonEC2ContainerRegistry_V20150921 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonEC2ContainerRegistry_V20150921, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_AmazonEC2ContainerRegistry_V20150921})
-var s_AccountSettingName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountSettingName, Type: smithy.ShapeTypeString, Ext: &e_AccountSettingName})
-var s_AccountSettingValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountSettingValue, Type: smithy.ShapeTypeString, Ext: &e_AccountSettingValue})
-var s_Annotations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Annotations, Members: &m_Annotations, Type: smithy.ShapeTypeMap, Ext: &e_Annotations})
-var s_Annotations_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_Annotations_key})
-var s_Annotations_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_Annotations_value})
-var s_Arch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arch, Type: smithy.ShapeTypeString, Ext: &e_Arch})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var sArtifactStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArtifactStatus, Members: &mArtifactStatus, Type: smithy.ShapeTypeEnum, Ext: &eArtifactStatus})
-var sArtifactStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArtifactStatus_ACTIVE})
-var sArtifactStatus_ARCHIVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARCHIVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArtifactStatus_ARCHIVED})
-var sArtifactStatus_ACTIVATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArtifactStatus_ACTIVATING})
-var sArtifactStatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArtifactStatusFilter, Members: &mArtifactStatusFilter, Type: smithy.ShapeTypeEnum, Ext: &eArtifactStatusFilter})
-var sArtifactStatusFilter_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArtifactStatusFilter_ACTIVE})
-var sArtifactStatusFilter_ARCHIVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARCHIVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArtifactStatusFilter_ARCHIVED})
-var sArtifactStatusFilter_ACTIVATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArtifactStatusFilter_ACTIVATING})
-var sArtifactStatusFilter_ANY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArtifactStatusFilter_ANY})
-var s_ArtifactType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArtifactType, Type: smithy.ShapeTypeString, Ext: &e_ArtifactType})
-var s_ArtifactTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArtifactTypeList, Members: &m_ArtifactTypeList, Type: smithy.ShapeTypeList, Ext: &e_ArtifactTypeList})
-var s_ArtifactTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ArtifactType, Type: smithy.ShapeTypeString, Ext: &e_ArtifactTypeList_member})
-var sAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttribute, Members: &mAttribute, Type: smithy.ShapeTypeStructure, Ext: &eAttribute})
-var sAttribute_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_AttributeKey, Type: smithy.ShapeTypeString, Ext: &eAttribute_key})
-var sAttribute_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_AttributeValue, Type: smithy.ShapeTypeString, Ext: &eAttribute_value})
-var s_AttributeKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeKey, Type: smithy.ShapeTypeString, Ext: &e_AttributeKey})
-var s_AttributeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeList, Members: &m_AttributeList, Type: smithy.ShapeTypeList, Ext: &e_AttributeList})
-var s_AttributeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttribute, Members: &mAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_AttributeList_member})
-var s_AttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeValue, Type: smithy.ShapeTypeString, Ext: &e_AttributeValue})
-var s_Author = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Author, Type: smithy.ShapeTypeString, Ext: &e_Author})
-var sAuthorizationData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthorizationData, Members: &mAuthorizationData, Type: smithy.ShapeTypeStructure, Ext: &eAuthorizationData})
-var sAuthorizationData_authorizationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorizationToken", ID: &i_Base64, Type: smithy.ShapeTypeString, Ext: &eAuthorizationData_authorizationToken})
-var sAuthorizationData_expiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresAt", ID: &i_ExpirationTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAuthorizationData_expiresAt})
-var sAuthorizationData_proxyEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyEndpoint", ID: &i_ProxyEndpoint, Type: smithy.ShapeTypeString, Ext: &eAuthorizationData_proxyEndpoint})
-var s_AuthorizationDataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthorizationDataList, Members: &m_AuthorizationDataList, Type: smithy.ShapeTypeList, Ext: &e_AuthorizationDataList})
-var s_AuthorizationDataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAuthorizationData, Members: &mAuthorizationData, Type: smithy.ShapeTypeStructure, Ext: &e_AuthorizationDataList_member})
-var sAwsEcrContainerImageDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAwsEcrContainerImageDetails, Members: &mAwsEcrContainerImageDetails, Type: smithy.ShapeTypeStructure, Ext: &eAwsEcrContainerImageDetails})
-var sAwsEcrContainerImageDetails_architecture = smithy.NewStaticSchema(smithy.StaticSchema{Member: "architecture", ID: &i_Arch, Type: smithy.ShapeTypeString, Ext: &eAwsEcrContainerImageDetails_architecture})
-var sAwsEcrContainerImageDetails_author = smithy.NewStaticSchema(smithy.StaticSchema{Member: "author", ID: &i_Author, Type: smithy.ShapeTypeString, Ext: &eAwsEcrContainerImageDetails_author})
-var sAwsEcrContainerImageDetails_imageHash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageHash", ID: &i_ImageDigest, Type: smithy.ShapeTypeString, Ext: &eAwsEcrContainerImageDetails_imageHash})
-var sAwsEcrContainerImageDetails_imageTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTags", ID: &i_ImageTagsList, Members: &m_ImageTagsList, Type: smithy.ShapeTypeList, Ext: &eAwsEcrContainerImageDetails_imageTags})
-var sAwsEcrContainerImageDetails_platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platform", ID: &i_Platform, Type: smithy.ShapeTypeString, Ext: &eAwsEcrContainerImageDetails_platform})
-var sAwsEcrContainerImageDetails_pushedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pushedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eAwsEcrContainerImageDetails_pushedAt})
-var sAwsEcrContainerImageDetails_lastInUseAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastInUseAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eAwsEcrContainerImageDetails_lastInUseAt})
-var sAwsEcrContainerImageDetails_inUseCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inUseCount", ID: &i_InUseCount, Type: smithy.ShapeTypeLong, Ext: &eAwsEcrContainerImageDetails_inUseCount})
-var sAwsEcrContainerImageDetails_registry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registry", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eAwsEcrContainerImageDetails_registry})
-var sAwsEcrContainerImageDetails_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eAwsEcrContainerImageDetails_repositoryName})
-var s_Base64 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Base64, Type: smithy.ShapeTypeString, Ext: &e_Base64})
-var s_BaseScore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BaseScore, Type: smithy.ShapeTypeDouble, Ext: &e_BaseScore})
-var s_BatchedOperationLayerDigest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchedOperationLayerDigest, Type: smithy.ShapeTypeString, Ext: &e_BatchedOperationLayerDigest})
-var s_BatchedOperationLayerDigestList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchedOperationLayerDigestList, Members: &m_BatchedOperationLayerDigestList, Type: smithy.ShapeTypeList, Ext: &e_BatchedOperationLayerDigestList})
-var s_BatchedOperationLayerDigestList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_BatchedOperationLayerDigest, Type: smithy.ShapeTypeString, Ext: &e_BatchedOperationLayerDigestList_member})
-var sBlockedByOrganizationPolicyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlockedByOrganizationPolicyException, Members: &mBlockedByOrganizationPolicyException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eBlockedByOrganizationPolicyException})
-var sBlockedByOrganizationPolicyException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eBlockedByOrganizationPolicyException_message})
-var s_CreationTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreationTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_CreationTimestamp})
-var s_CredentialArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CredentialArn, Type: smithy.ShapeTypeString, Ext: &e_CredentialArn})
-var s_CustomRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &e_CustomRoleArn})
-var sCvssScore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCvssScore, Members: &mCvssScore, Type: smithy.ShapeTypeStructure, Ext: &eCvssScore})
-var sCvssScore_baseScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseScore", ID: &i_BaseScore, Type: smithy.ShapeTypeDouble, Ext: &eCvssScore_baseScore})
-var sCvssScore_scoringVector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scoringVector", ID: &i_ScoringVector, Type: smithy.ShapeTypeString, Ext: &eCvssScore_scoringVector})
-var sCvssScore_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &eCvssScore_source})
-var sCvssScore_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eCvssScore_version})
-var sCvssScoreAdjustment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCvssScoreAdjustment, Members: &mCvssScoreAdjustment, Type: smithy.ShapeTypeStructure, Ext: &eCvssScoreAdjustment})
-var sCvssScoreAdjustment_metric = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metric", ID: &i_Metric, Type: smithy.ShapeTypeString, Ext: &eCvssScoreAdjustment_metric})
-var sCvssScoreAdjustment_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_Reason, Type: smithy.ShapeTypeString, Ext: &eCvssScoreAdjustment_reason})
-var s_CvssScoreAdjustmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CvssScoreAdjustmentList, Members: &m_CvssScoreAdjustmentList, Type: smithy.ShapeTypeList, Ext: &e_CvssScoreAdjustmentList})
-var s_CvssScoreAdjustmentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCvssScoreAdjustment, Members: &mCvssScoreAdjustment, Type: smithy.ShapeTypeStructure, Ext: &e_CvssScoreAdjustmentList_member})
-var sCvssScoreDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCvssScoreDetails, Members: &mCvssScoreDetails, Type: smithy.ShapeTypeStructure, Ext: &eCvssScoreDetails})
-var sCvssScoreDetails_adjustments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adjustments", ID: &i_CvssScoreAdjustmentList, Members: &m_CvssScoreAdjustmentList, Type: smithy.ShapeTypeList, Ext: &eCvssScoreDetails_adjustments})
-var sCvssScoreDetails_score = smithy.NewStaticSchema(smithy.StaticSchema{Member: "score", ID: &i_Score, Type: smithy.ShapeTypeDouble, Ext: &eCvssScoreDetails_score})
-var sCvssScoreDetails_scoreSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scoreSource", ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &eCvssScoreDetails_scoreSource})
-var sCvssScoreDetails_scoringVector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scoringVector", ID: &i_ScoringVector, Type: smithy.ShapeTypeString, Ext: &eCvssScoreDetails_scoringVector})
-var sCvssScoreDetails_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eCvssScoreDetails_version})
-var s_CvssScoreList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CvssScoreList, Members: &m_CvssScoreList, Type: smithy.ShapeTypeList, Ext: &e_CvssScoreList})
-var s_CvssScoreList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCvssScore, Members: &mCvssScore, Type: smithy.ShapeTypeStructure, Ext: &e_CvssScoreList_member})
-var s_Date = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &e_Date})
-var sDeleteReplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReplication, Members: &mDeleteReplication, Type: smithy.ShapeTypeStructure, Ext: &eDeleteReplication})
-var sDeleteReplication_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &i_DeleteReplicationFlag, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteReplication_enabled})
-var s_DeleteReplicationFlag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeleteReplicationFlag, Type: smithy.ShapeTypeBoolean, Ext: &e_DeleteReplicationFlag})
-var sDescribeImagesFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImagesFilter, Members: &mDescribeImagesFilter, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImagesFilter})
-var sDescribeImagesFilter_tagStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagStatus", ID: &iTagStatus, Members: &mTagStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeImagesFilter_tagStatus})
-var sDescribeImagesFilter_imageStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageStatus", ID: &iImageStatusFilter, Members: &mImageStatusFilter, Type: smithy.ShapeTypeEnum, Ext: &eDescribeImagesFilter_imageStatus})
-var sEmptyUploadException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmptyUploadException, Members: &mEmptyUploadException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eEmptyUploadException})
-var sEmptyUploadException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eEmptyUploadException_message})
-var sEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfiguration})
-var sEncryptionConfiguration_encryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionType", ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionConfiguration_encryptionType})
-var sEncryptionConfiguration_kmsKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKey", ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfiguration_kmsKey})
-var sEncryptionConfigurationForRepositoryCreationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfigurationForRepositoryCreationTemplate, Members: &mEncryptionConfigurationForRepositoryCreationTemplate, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfigurationForRepositoryCreationTemplate})
-var sEncryptionConfigurationForRepositoryCreationTemplate_encryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionType", ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionConfigurationForRepositoryCreationTemplate_encryptionType})
-var sEncryptionConfigurationForRepositoryCreationTemplate_kmsKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKey", ID: &i_KmsKeyForRepositoryCreationTemplate, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfigurationForRepositoryCreationTemplate_kmsKey})
-var sEncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionType})
-var sEncryptionType_AES256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AES256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionType_AES256})
-var sEncryptionType_KMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionType_KMS})
-var sEncryptionType_KMS_DSSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_DSSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionType_KMS_DSSE})
-var sEnhancedImageScanFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnhancedImageScanFinding, Members: &mEnhancedImageScanFinding, Type: smithy.ShapeTypeStructure, Ext: &eEnhancedImageScanFinding})
-var sEnhancedImageScanFinding_awsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsAccountId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eEnhancedImageScanFinding_awsAccountId})
-var sEnhancedImageScanFinding_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_FindingDescription, Type: smithy.ShapeTypeString, Ext: &eEnhancedImageScanFinding_description})
-var sEnhancedImageScanFinding_findingArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findingArn", ID: &i_FindingArn, Type: smithy.ShapeTypeString, Ext: &eEnhancedImageScanFinding_findingArn})
-var sEnhancedImageScanFinding_firstObservedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firstObservedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eEnhancedImageScanFinding_firstObservedAt})
-var sEnhancedImageScanFinding_lastObservedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastObservedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eEnhancedImageScanFinding_lastObservedAt})
-var sEnhancedImageScanFinding_packageVulnerabilityDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageVulnerabilityDetails", ID: &iPackageVulnerabilityDetails, Members: &mPackageVulnerabilityDetails, Type: smithy.ShapeTypeStructure, Ext: &eEnhancedImageScanFinding_packageVulnerabilityDetails})
-var sEnhancedImageScanFinding_remediation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remediation", ID: &iRemediation, Members: &mRemediation, Type: smithy.ShapeTypeStructure, Ext: &eEnhancedImageScanFinding_remediation})
-var sEnhancedImageScanFinding_resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resources", ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &eEnhancedImageScanFinding_resources})
-var sEnhancedImageScanFinding_score = smithy.NewStaticSchema(smithy.StaticSchema{Member: "score", ID: &i_Score, Type: smithy.ShapeTypeDouble, Ext: &eEnhancedImageScanFinding_score})
-var sEnhancedImageScanFinding_scoreDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scoreDetails", ID: &iScoreDetails, Members: &mScoreDetails, Type: smithy.ShapeTypeStructure, Ext: &eEnhancedImageScanFinding_scoreDetails})
-var sEnhancedImageScanFinding_severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "severity", ID: &i_Severity, Type: smithy.ShapeTypeString, Ext: &eEnhancedImageScanFinding_severity})
-var sEnhancedImageScanFinding_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eEnhancedImageScanFinding_status})
-var sEnhancedImageScanFinding_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eEnhancedImageScanFinding_title})
-var sEnhancedImageScanFinding_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &eEnhancedImageScanFinding_type})
-var sEnhancedImageScanFinding_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eEnhancedImageScanFinding_updatedAt})
-var sEnhancedImageScanFinding_fixAvailable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fixAvailable", ID: &i_FixAvailable, Type: smithy.ShapeTypeString, Ext: &eEnhancedImageScanFinding_fixAvailable})
-var sEnhancedImageScanFinding_exploitAvailable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exploitAvailable", ID: &i_ExploitAvailable, Type: smithy.ShapeTypeString, Ext: &eEnhancedImageScanFinding_exploitAvailable})
-var s_EnhancedImageScanFindingList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnhancedImageScanFindingList, Members: &m_EnhancedImageScanFindingList, Type: smithy.ShapeTypeList, Ext: &e_EnhancedImageScanFindingList})
-var s_EnhancedImageScanFindingList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnhancedImageScanFinding, Members: &mEnhancedImageScanFinding, Type: smithy.ShapeTypeStructure, Ext: &e_EnhancedImageScanFindingList_member})
-var s_Epoch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Epoch, Type: smithy.ShapeTypeInteger, Ext: &e_Epoch})
-var s_EvaluationTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EvaluationTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_EvaluationTimestamp})
-var s_ExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ExceptionMessage})
-var sExclusionAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExclusionAlreadyExistsException, Members: &mExclusionAlreadyExistsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eExclusionAlreadyExistsException})
-var sExclusionAlreadyExistsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eExclusionAlreadyExistsException_message})
-var sExclusionNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExclusionNotFoundException, Members: &mExclusionNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eExclusionNotFoundException})
-var sExclusionNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eExclusionNotFoundException_message})
-var s_ExpirationTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExpirationTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_ExpirationTimestamp})
-var s_ExploitAvailable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExploitAvailable, Type: smithy.ShapeTypeString, Ext: &e_ExploitAvailable})
-var s_FiftyMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FiftyMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_FiftyMaxResults})
-var s_FilePath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilePath, Type: smithy.ShapeTypeString, Ext: &e_FilePath})
-var s_FindingArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingArn, Type: smithy.ShapeTypeString, Ext: &e_FindingArn})
-var s_FindingDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingDescription, Type: smithy.ShapeTypeString, Ext: &e_FindingDescription})
-var s_FindingName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingName, Type: smithy.ShapeTypeString, Ext: &e_FindingName})
-var sFindingSeverity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingSeverity, Members: &mFindingSeverity, Type: smithy.ShapeTypeEnum, Ext: &eFindingSeverity})
-var sFindingSeverity_INFORMATIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFORMATIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingSeverity_INFORMATIONAL})
-var sFindingSeverity_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingSeverity_LOW})
-var sFindingSeverity_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingSeverity_MEDIUM})
-var sFindingSeverity_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingSeverity_HIGH})
-var sFindingSeverity_CRITICAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRITICAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingSeverity_CRITICAL})
-var sFindingSeverity_UNDEFINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNDEFINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFindingSeverity_UNDEFINED})
-var s_FindingSeverityCounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingSeverityCounts, Members: &m_FindingSeverityCounts, Type: smithy.ShapeTypeMap, Ext: &e_FindingSeverityCounts})
-var s_FindingSeverityCounts_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iFindingSeverity, Members: &mFindingSeverity, Type: smithy.ShapeTypeEnum, Ext: &e_FindingSeverityCounts_key})
-var s_FindingSeverityCounts_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_SeverityCount, Type: smithy.ShapeTypeInteger, Ext: &e_FindingSeverityCounts_value})
-var s_FixAvailable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FixAvailable, Type: smithy.ShapeTypeString, Ext: &e_FixAvailable})
-var s_FixedInVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FixedInVersion, Type: smithy.ShapeTypeString, Ext: &e_FixedInVersion})
-var s_ForceFlag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ForceFlag, Type: smithy.ShapeTypeBoolean, Ext: &e_ForceFlag})
-var s_GetAuthorizationTokenRegistryIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetAuthorizationTokenRegistryIdList, Members: &m_GetAuthorizationTokenRegistryIdList, Type: smithy.ShapeTypeList, Ext: &e_GetAuthorizationTokenRegistryIdList})
-var s_GetAuthorizationTokenRegistryIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &e_GetAuthorizationTokenRegistryIdList_member})
-var sImage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImage, Members: &mImage, Type: smithy.ShapeTypeStructure, Ext: &eImage})
-var sImage_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eImage_registryId})
-var sImage_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eImage_repositoryName})
-var sImage_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &iImageIdentifier, Members: &mImageIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eImage_imageId})
-var sImage_imageManifest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageManifest", ID: &i_ImageManifest, Type: smithy.ShapeTypeString, Ext: &eImage_imageManifest})
-var sImage_imageManifestMediaType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageManifestMediaType", ID: &i_MediaType, Type: smithy.ShapeTypeString, Ext: &eImage_imageManifestMediaType})
-var sImageActionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageActionType, Members: &mImageActionType, Type: smithy.ShapeTypeEnum, Ext: &eImageActionType})
-var sImageActionType_EXPIRE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageActionType_EXPIRE})
-var sImageActionType_TRANSITION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSITION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageActionType_TRANSITION})
-var sImageAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageAlreadyExistsException, Members: &mImageAlreadyExistsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eImageAlreadyExistsException})
-var sImageAlreadyExistsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eImageAlreadyExistsException_message})
-var sImageArchivedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageArchivedException, Members: &mImageArchivedException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eImageArchivedException})
-var sImageArchivedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eImageArchivedException_message})
-var s_ImageCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageCount, Type: smithy.ShapeTypeInteger, Ext: &e_ImageCount})
-var sImageDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageDetail, Members: &mImageDetail, Type: smithy.ShapeTypeStructure, Ext: &eImageDetail})
-var sImageDetail_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eImageDetail_registryId})
-var sImageDetail_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eImageDetail_repositoryName})
-var sImageDetail_imageDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageDigest", ID: &i_ImageDigest, Type: smithy.ShapeTypeString, Ext: &eImageDetail_imageDigest})
-var sImageDetail_imageTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTags", ID: &i_ImageTagList, Members: &m_ImageTagList, Type: smithy.ShapeTypeList, Ext: &eImageDetail_imageTags})
-var sImageDetail_imageSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSizeInBytes", ID: &i_ImageSizeInBytes, Type: smithy.ShapeTypeLong, Ext: &eImageDetail_imageSizeInBytes})
-var sImageDetail_imagePushedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imagePushedAt", ID: &i_PushTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImageDetail_imagePushedAt})
-var sImageDetail_imageScanStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageScanStatus", ID: &iImageScanStatus, Members: &mImageScanStatus, Type: smithy.ShapeTypeStructure, Ext: &eImageDetail_imageScanStatus})
-var sImageDetail_imageScanFindingsSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageScanFindingsSummary", ID: &iImageScanFindingsSummary, Members: &mImageScanFindingsSummary, Type: smithy.ShapeTypeStructure, Ext: &eImageDetail_imageScanFindingsSummary})
-var sImageDetail_imageManifestMediaType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageManifestMediaType", ID: &i_MediaType, Type: smithy.ShapeTypeString, Ext: &eImageDetail_imageManifestMediaType})
-var sImageDetail_artifactMediaType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactMediaType", ID: &i_MediaType, Type: smithy.ShapeTypeString, Ext: &eImageDetail_artifactMediaType})
-var sImageDetail_lastRecordedPullTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastRecordedPullTime", ID: &i_RecordedPullTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImageDetail_lastRecordedPullTime})
-var sImageDetail_subjectManifestDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subjectManifestDigest", ID: &i_ImageDigest, Type: smithy.ShapeTypeString, Ext: &eImageDetail_subjectManifestDigest})
-var sImageDetail_imageStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageStatus", ID: &iImageStatus, Members: &mImageStatus, Type: smithy.ShapeTypeEnum, Ext: &eImageDetail_imageStatus})
-var sImageDetail_lastArchivedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastArchivedAt", ID: &i_LastArchivedAtTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImageDetail_lastArchivedAt})
-var sImageDetail_lastActivatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastActivatedAt", ID: &i_LastActivatedAtTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImageDetail_lastActivatedAt})
-var s_ImageDetailList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageDetailList, Members: &m_ImageDetailList, Type: smithy.ShapeTypeList, Ext: &e_ImageDetailList})
-var s_ImageDetailList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImageDetail, Members: &mImageDetail, Type: smithy.ShapeTypeStructure, Ext: &e_ImageDetailList_member})
-var s_ImageDigest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageDigest, Type: smithy.ShapeTypeString, Ext: &e_ImageDigest})
-var sImageDigestDoesNotMatchException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageDigestDoesNotMatchException, Members: &mImageDigestDoesNotMatchException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eImageDigestDoesNotMatchException})
-var sImageDigestDoesNotMatchException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eImageDigestDoesNotMatchException_message})
-var sImageFailure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageFailure, Members: &mImageFailure, Type: smithy.ShapeTypeStructure, Ext: &eImageFailure})
-var sImageFailure_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &iImageIdentifier, Members: &mImageIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eImageFailure_imageId})
-var sImageFailure_failureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCode", ID: &iImageFailureCode, Members: &mImageFailureCode, Type: smithy.ShapeTypeEnum, Ext: &eImageFailure_failureCode})
-var sImageFailure_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_ImageFailureReason, Type: smithy.ShapeTypeString, Ext: &eImageFailure_failureReason})
-var sImageFailureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageFailureCode, Members: &mImageFailureCode, Type: smithy.ShapeTypeEnum, Ext: &eImageFailureCode})
-var sImageFailureCode_InvalidImageDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidImageDigest", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFailureCode_InvalidImageDigest})
-var sImageFailureCode_InvalidImageTag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidImageTag", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFailureCode_InvalidImageTag})
-var sImageFailureCode_ImageTagDoesNotMatchDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageTagDoesNotMatchDigest", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFailureCode_ImageTagDoesNotMatchDigest})
-var sImageFailureCode_ImageNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageNotFound", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFailureCode_ImageNotFound})
-var sImageFailureCode_MissingDigestAndTag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MissingDigestAndTag", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFailureCode_MissingDigestAndTag})
-var sImageFailureCode_ImageReferencedByManifestList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageReferencedByManifestList", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFailureCode_ImageReferencedByManifestList})
-var sImageFailureCode_KmsError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsError", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFailureCode_KmsError})
-var sImageFailureCode_UpstreamAccessDenied = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpstreamAccessDenied", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFailureCode_UpstreamAccessDenied})
-var sImageFailureCode_UpstreamTooManyRequests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpstreamTooManyRequests", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFailureCode_UpstreamTooManyRequests})
-var sImageFailureCode_UpstreamUnavailable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpstreamUnavailable", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFailureCode_UpstreamUnavailable})
-var sImageFailureCode_ImageInaccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageInaccessible", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFailureCode_ImageInaccessible})
-var s_ImageFailureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageFailureList, Members: &m_ImageFailureList, Type: smithy.ShapeTypeList, Ext: &e_ImageFailureList})
-var s_ImageFailureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImageFailure, Members: &mImageFailure, Type: smithy.ShapeTypeStructure, Ext: &e_ImageFailureList_member})
-var s_ImageFailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageFailureReason, Type: smithy.ShapeTypeString, Ext: &e_ImageFailureReason})
-var sImageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageIdentifier, Members: &mImageIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eImageIdentifier})
-var sImageIdentifier_imageDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageDigest", ID: &i_ImageDigest, Type: smithy.ShapeTypeString, Ext: &eImageIdentifier_imageDigest})
-var sImageIdentifier_imageTag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTag", ID: &i_ImageTag, Type: smithy.ShapeTypeString, Ext: &eImageIdentifier_imageTag})
-var s_ImageIdentifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageIdentifierList, Members: &m_ImageIdentifierList, Type: smithy.ShapeTypeList, Ext: &e_ImageIdentifierList})
-var s_ImageIdentifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImageIdentifier, Members: &mImageIdentifier, Type: smithy.ShapeTypeStructure, Ext: &e_ImageIdentifierList_member})
-var s_ImageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageList, Members: &m_ImageList, Type: smithy.ShapeTypeList, Ext: &e_ImageList})
-var s_ImageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImage, Members: &mImage, Type: smithy.ShapeTypeStructure, Ext: &e_ImageList_member})
-var s_ImageManifest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageManifest, Type: smithy.ShapeTypeString, Ext: &e_ImageManifest})
-var sImageNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageNotFoundException, Members: &mImageNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eImageNotFoundException})
-var sImageNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eImageNotFoundException_message})
-var sImageReferrer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageReferrer, Members: &mImageReferrer, Type: smithy.ShapeTypeStructure, Ext: &eImageReferrer})
-var sImageReferrer_digest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "digest", ID: &i_ImageDigest, Type: smithy.ShapeTypeString, Ext: &eImageReferrer_digest})
-var sImageReferrer_mediaType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaType", ID: &i_MediaType, Type: smithy.ShapeTypeString, Ext: &eImageReferrer_mediaType})
-var sImageReferrer_artifactType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactType", ID: &i_ArtifactType, Type: smithy.ShapeTypeString, Ext: &eImageReferrer_artifactType})
-var sImageReferrer_size = smithy.NewStaticSchema(smithy.StaticSchema{Member: "size", ID: &i_ImageSizeInBytes, Type: smithy.ShapeTypeLong, Ext: &eImageReferrer_size})
-var sImageReferrer_annotations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "annotations", ID: &i_Annotations, Members: &m_Annotations, Type: smithy.ShapeTypeMap, Ext: &eImageReferrer_annotations})
-var sImageReferrer_artifactStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactStatus", ID: &iArtifactStatus, Members: &mArtifactStatus, Type: smithy.ShapeTypeEnum, Ext: &eImageReferrer_artifactStatus})
-var s_ImageReferrerList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageReferrerList, Members: &m_ImageReferrerList, Type: smithy.ShapeTypeList, Ext: &e_ImageReferrerList})
-var s_ImageReferrerList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImageReferrer, Members: &mImageReferrer, Type: smithy.ShapeTypeStructure, Ext: &e_ImageReferrerList_member})
-var sImageReplicationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageReplicationStatus, Members: &mImageReplicationStatus, Type: smithy.ShapeTypeStructure, Ext: &eImageReplicationStatus})
-var sImageReplicationStatus_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eImageReplicationStatus_region})
-var sImageReplicationStatus_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eImageReplicationStatus_registryId})
-var sImageReplicationStatus_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iReplicationStatus, Members: &mReplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eImageReplicationStatus_status})
-var sImageReplicationStatus_failureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCode", ID: &i_ReplicationError, Type: smithy.ShapeTypeString, Ext: &eImageReplicationStatus_failureCode})
-var s_ImageReplicationStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageReplicationStatusList, Members: &m_ImageReplicationStatusList, Type: smithy.ShapeTypeList, Ext: &e_ImageReplicationStatusList})
-var s_ImageReplicationStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImageReplicationStatus, Members: &mImageReplicationStatus, Type: smithy.ShapeTypeStructure, Ext: &e_ImageReplicationStatusList_member})
-var sImageScanFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageScanFinding, Members: &mImageScanFinding, Type: smithy.ShapeTypeStructure, Ext: &eImageScanFinding})
-var sImageScanFinding_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FindingName, Type: smithy.ShapeTypeString, Ext: &eImageScanFinding_name})
-var sImageScanFinding_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_FindingDescription, Type: smithy.ShapeTypeString, Ext: &eImageScanFinding_description})
-var sImageScanFinding_uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uri", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eImageScanFinding_uri})
-var sImageScanFinding_severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "severity", ID: &iFindingSeverity, Members: &mFindingSeverity, Type: smithy.ShapeTypeEnum, Ext: &eImageScanFinding_severity})
-var sImageScanFinding_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_AttributeList, Members: &m_AttributeList, Type: smithy.ShapeTypeList, Ext: &eImageScanFinding_attributes})
-var s_ImageScanFindingList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageScanFindingList, Members: &m_ImageScanFindingList, Type: smithy.ShapeTypeList, Ext: &e_ImageScanFindingList})
-var s_ImageScanFindingList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImageScanFinding, Members: &mImageScanFinding, Type: smithy.ShapeTypeStructure, Ext: &e_ImageScanFindingList_member})
-var sImageScanFindings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageScanFindings, Members: &mImageScanFindings, Type: smithy.ShapeTypeStructure, Ext: &eImageScanFindings})
-var sImageScanFindings_imageScanCompletedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageScanCompletedAt", ID: &i_ScanTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImageScanFindings_imageScanCompletedAt})
-var sImageScanFindings_vulnerabilitySourceUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vulnerabilitySourceUpdatedAt", ID: &i_VulnerabilitySourceUpdateTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImageScanFindings_vulnerabilitySourceUpdatedAt})
-var sImageScanFindings_findingSeverityCounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findingSeverityCounts", ID: &i_FindingSeverityCounts, Members: &m_FindingSeverityCounts, Type: smithy.ShapeTypeMap, Ext: &eImageScanFindings_findingSeverityCounts})
-var sImageScanFindings_findings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findings", ID: &i_ImageScanFindingList, Members: &m_ImageScanFindingList, Type: smithy.ShapeTypeList, Ext: &eImageScanFindings_findings})
-var sImageScanFindings_enhancedFindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enhancedFindings", ID: &i_EnhancedImageScanFindingList, Members: &m_EnhancedImageScanFindingList, Type: smithy.ShapeTypeList, Ext: &eImageScanFindings_enhancedFindings})
-var sImageScanFindingsSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageScanFindingsSummary, Members: &mImageScanFindingsSummary, Type: smithy.ShapeTypeStructure, Ext: &eImageScanFindingsSummary})
-var sImageScanFindingsSummary_imageScanCompletedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageScanCompletedAt", ID: &i_ScanTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImageScanFindingsSummary_imageScanCompletedAt})
-var sImageScanFindingsSummary_vulnerabilitySourceUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vulnerabilitySourceUpdatedAt", ID: &i_VulnerabilitySourceUpdateTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImageScanFindingsSummary_vulnerabilitySourceUpdatedAt})
-var sImageScanFindingsSummary_findingSeverityCounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findingSeverityCounts", ID: &i_FindingSeverityCounts, Members: &m_FindingSeverityCounts, Type: smithy.ShapeTypeMap, Ext: &eImageScanFindingsSummary_findingSeverityCounts})
-var sImageScanningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageScanningConfiguration, Members: &mImageScanningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eImageScanningConfiguration})
-var sImageScanningConfiguration_scanOnPush = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scanOnPush", ID: &i_ScanOnPushFlag, Type: smithy.ShapeTypeBoolean, Ext: &eImageScanningConfiguration_scanOnPush})
-var sImageScanStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageScanStatus, Members: &mImageScanStatus, Type: smithy.ShapeTypeStructure, Ext: &eImageScanStatus})
-var sImageScanStatus_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iScanStatus, Members: &mScanStatus, Type: smithy.ShapeTypeEnum, Ext: &eImageScanStatus_status})
-var sImageScanStatus_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ScanStatusDescription, Type: smithy.ShapeTypeString, Ext: &eImageScanStatus_description})
-var sImageSigningStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageSigningStatus, Members: &mImageSigningStatus, Type: smithy.ShapeTypeStructure, Ext: &eImageSigningStatus})
-var sImageSigningStatus_signingProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingProfileArn", ID: &i_SigningProfileArn, Type: smithy.ShapeTypeString, Ext: &eImageSigningStatus_signingProfileArn})
-var sImageSigningStatus_failureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCode", ID: &i_SigningStatusFailureCode, Type: smithy.ShapeTypeString, Ext: &eImageSigningStatus_failureCode})
-var sImageSigningStatus_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_SigningStatusFailureReason, Type: smithy.ShapeTypeString, Ext: &eImageSigningStatus_failureReason})
-var sImageSigningStatus_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSigningStatus, Members: &mSigningStatus, Type: smithy.ShapeTypeEnum, Ext: &eImageSigningStatus_status})
-var s_ImageSigningStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageSigningStatusList, Members: &m_ImageSigningStatusList, Type: smithy.ShapeTypeList, Ext: &e_ImageSigningStatusList})
-var s_ImageSigningStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImageSigningStatus, Members: &mImageSigningStatus, Type: smithy.ShapeTypeStructure, Ext: &e_ImageSigningStatusList_member})
-var s_ImageSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageSizeInBytes, Type: smithy.ShapeTypeLong, Ext: &e_ImageSizeInBytes})
-var sImageStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageStatus, Members: &mImageStatus, Type: smithy.ShapeTypeEnum, Ext: &eImageStatus})
-var sImageStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageStatus_ACTIVE})
-var sImageStatus_ARCHIVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARCHIVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageStatus_ARCHIVED})
-var sImageStatus_ACTIVATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageStatus_ACTIVATING})
-var sImageStatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageStatusFilter, Members: &mImageStatusFilter, Type: smithy.ShapeTypeEnum, Ext: &eImageStatusFilter})
-var sImageStatusFilter_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageStatusFilter_ACTIVE})
-var sImageStatusFilter_ARCHIVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARCHIVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageStatusFilter_ARCHIVED})
-var sImageStatusFilter_ACTIVATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageStatusFilter_ACTIVATING})
-var sImageStatusFilter_ANY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageStatusFilter_ANY})
-var sImageStorageClassUpdateNotSupportedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageStorageClassUpdateNotSupportedException, Members: &mImageStorageClassUpdateNotSupportedException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eImageStorageClassUpdateNotSupportedException})
-var sImageStorageClassUpdateNotSupportedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eImageStorageClassUpdateNotSupportedException_message})
-var s_ImageTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageTag, Type: smithy.ShapeTypeString, Ext: &e_ImageTag})
-var sImageTagAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageTagAlreadyExistsException, Members: &mImageTagAlreadyExistsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eImageTagAlreadyExistsException})
-var sImageTagAlreadyExistsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eImageTagAlreadyExistsException_message})
-var s_ImageTagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageTagList, Members: &m_ImageTagList, Type: smithy.ShapeTypeList, Ext: &e_ImageTagList})
-var s_ImageTagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ImageTag, Type: smithy.ShapeTypeString, Ext: &e_ImageTagList_member})
-var sImageTagMutability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageTagMutability, Members: &mImageTagMutability, Type: smithy.ShapeTypeEnum, Ext: &eImageTagMutability})
-var sImageTagMutability_MUTABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MUTABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageTagMutability_MUTABLE})
-var sImageTagMutability_IMMUTABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMMUTABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageTagMutability_IMMUTABLE})
-var sImageTagMutability_IMMUTABLE_WITH_EXCLUSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMMUTABLE_WITH_EXCLUSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageTagMutability_IMMUTABLE_WITH_EXCLUSION})
-var sImageTagMutability_MUTABLE_WITH_EXCLUSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MUTABLE_WITH_EXCLUSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageTagMutability_MUTABLE_WITH_EXCLUSION})
-var sImageTagMutabilityExclusionFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageTagMutabilityExclusionFilter, Members: &mImageTagMutabilityExclusionFilter, Type: smithy.ShapeTypeStructure, Ext: &eImageTagMutabilityExclusionFilter})
-var sImageTagMutabilityExclusionFilter_filterType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterType", ID: &iImageTagMutabilityExclusionFilterType, Members: &mImageTagMutabilityExclusionFilterType, Type: smithy.ShapeTypeEnum, Ext: &eImageTagMutabilityExclusionFilter_filterType})
-var sImageTagMutabilityExclusionFilter_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &i_ImageTagMutabilityExclusionFilterValue, Type: smithy.ShapeTypeString, Ext: &eImageTagMutabilityExclusionFilter_filter})
-var s_ImageTagMutabilityExclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageTagMutabilityExclusionFilters, Members: &m_ImageTagMutabilityExclusionFilters, Type: smithy.ShapeTypeList, Ext: &e_ImageTagMutabilityExclusionFilters})
-var s_ImageTagMutabilityExclusionFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImageTagMutabilityExclusionFilter, Members: &mImageTagMutabilityExclusionFilter, Type: smithy.ShapeTypeStructure, Ext: &e_ImageTagMutabilityExclusionFilters_member})
-var sImageTagMutabilityExclusionFilterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageTagMutabilityExclusionFilterType, Members: &mImageTagMutabilityExclusionFilterType, Type: smithy.ShapeTypeEnum, Ext: &eImageTagMutabilityExclusionFilterType})
-var sImageTagMutabilityExclusionFilterType_WILDCARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WILDCARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageTagMutabilityExclusionFilterType_WILDCARD})
-var s_ImageTagMutabilityExclusionFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageTagMutabilityExclusionFilterValue, Type: smithy.ShapeTypeString, Ext: &e_ImageTagMutabilityExclusionFilterValue})
-var s_ImageTagsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageTagsList, Members: &m_ImageTagsList, Type: smithy.ShapeTypeList, Ext: &e_ImageTagsList})
-var s_ImageTagsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ImageTag, Type: smithy.ShapeTypeString, Ext: &e_ImageTagsList_member})
-var s_InUseCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InUseCount, Type: smithy.ShapeTypeLong, Ext: &e_InUseCount})
-var sInvalidLayerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidLayerException, Members: &mInvalidLayerException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidLayerException})
-var sInvalidLayerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidLayerException_message})
-var sInvalidLayerPartException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidLayerPartException, Members: &mInvalidLayerPartException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidLayerPartException})
-var sInvalidLayerPartException_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eInvalidLayerPartException_registryId})
-var sInvalidLayerPartException_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eInvalidLayerPartException_repositoryName})
-var sInvalidLayerPartException_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &eInvalidLayerPartException_uploadId})
-var sInvalidLayerPartException_lastValidByteReceived = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastValidByteReceived", ID: &i_PartSize, Type: smithy.ShapeTypeLong, Ext: &eInvalidLayerPartException_lastValidByteReceived})
-var sInvalidLayerPartException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidLayerPartException_message})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_message})
-var sInvalidTagParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidTagParameterException, Members: &mInvalidTagParameterException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidTagParameterException})
-var sInvalidTagParameterException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidTagParameterException_message})
-var s_IsPTCRuleValid = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IsPTCRuleValid, Type: smithy.ShapeTypeBoolean, Ext: &e_IsPTCRuleValid})
-var s_KmsError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsError, Type: smithy.ShapeTypeString, Ext: &e_KmsError})
-var sKmsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsException, Members: &mKmsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eKmsException})
-var sKmsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eKmsException_message})
-var sKmsException_kmsError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsError", ID: &i_KmsError, Type: smithy.ShapeTypeString, Ext: &eKmsException_kmsError})
-var s_KmsKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKey, Type: smithy.ShapeTypeString, Ext: &e_KmsKey})
-var s_KmsKeyForRepositoryCreationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyForRepositoryCreationTemplate, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyForRepositoryCreationTemplate})
-var s_LastActivatedAtTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastActivatedAtTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_LastActivatedAtTimestamp})
-var s_LastArchivedAtTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastArchivedAtTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_LastArchivedAtTimestamp})
-var sLayer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLayer, Members: &mLayer, Type: smithy.ShapeTypeStructure, Ext: &eLayer})
-var sLayer_layerDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "layerDigest", ID: &i_LayerDigest, Type: smithy.ShapeTypeString, Ext: &eLayer_layerDigest})
-var sLayer_layerAvailability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "layerAvailability", ID: &iLayerAvailability, Members: &mLayerAvailability, Type: smithy.ShapeTypeEnum, Ext: &eLayer_layerAvailability})
-var sLayer_layerSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "layerSize", ID: &i_LayerSizeInBytes, Type: smithy.ShapeTypeLong, Ext: &eLayer_layerSize})
-var sLayer_mediaType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaType", ID: &i_MediaType, Type: smithy.ShapeTypeString, Ext: &eLayer_mediaType})
-var sLayerAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLayerAlreadyExistsException, Members: &mLayerAlreadyExistsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eLayerAlreadyExistsException})
-var sLayerAlreadyExistsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eLayerAlreadyExistsException_message})
-var sLayerAvailability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLayerAvailability, Members: &mLayerAvailability, Type: smithy.ShapeTypeEnum, Ext: &eLayerAvailability})
-var sLayerAvailability_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLayerAvailability_AVAILABLE})
-var sLayerAvailability_UNAVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNAVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLayerAvailability_UNAVAILABLE})
-var sLayerAvailability_ARCHIVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARCHIVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLayerAvailability_ARCHIVED})
-var s_LayerDigest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LayerDigest, Type: smithy.ShapeTypeString, Ext: &e_LayerDigest})
-var s_LayerDigestList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LayerDigestList, Members: &m_LayerDigestList, Type: smithy.ShapeTypeList, Ext: &e_LayerDigestList})
-var s_LayerDigestList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LayerDigest, Type: smithy.ShapeTypeString, Ext: &e_LayerDigestList_member})
-var sLayerFailure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLayerFailure, Members: &mLayerFailure, Type: smithy.ShapeTypeStructure, Ext: &eLayerFailure})
-var sLayerFailure_layerDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "layerDigest", ID: &i_BatchedOperationLayerDigest, Type: smithy.ShapeTypeString, Ext: &eLayerFailure_layerDigest})
-var sLayerFailure_failureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCode", ID: &iLayerFailureCode, Members: &mLayerFailureCode, Type: smithy.ShapeTypeEnum, Ext: &eLayerFailure_failureCode})
-var sLayerFailure_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_LayerFailureReason, Type: smithy.ShapeTypeString, Ext: &eLayerFailure_failureReason})
-var sLayerFailureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLayerFailureCode, Members: &mLayerFailureCode, Type: smithy.ShapeTypeEnum, Ext: &eLayerFailureCode})
-var sLayerFailureCode_InvalidLayerDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidLayerDigest", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLayerFailureCode_InvalidLayerDigest})
-var sLayerFailureCode_MissingLayerDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MissingLayerDigest", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLayerFailureCode_MissingLayerDigest})
-var s_LayerFailureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LayerFailureList, Members: &m_LayerFailureList, Type: smithy.ShapeTypeList, Ext: &e_LayerFailureList})
-var s_LayerFailureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLayerFailure, Members: &mLayerFailure, Type: smithy.ShapeTypeStructure, Ext: &e_LayerFailureList_member})
-var s_LayerFailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LayerFailureReason, Type: smithy.ShapeTypeString, Ext: &e_LayerFailureReason})
-var sLayerInaccessibleException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLayerInaccessibleException, Members: &mLayerInaccessibleException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eLayerInaccessibleException})
-var sLayerInaccessibleException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eLayerInaccessibleException_message})
-var s_LayerList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LayerList, Members: &m_LayerList, Type: smithy.ShapeTypeList, Ext: &e_LayerList})
-var s_LayerList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLayer, Members: &mLayer, Type: smithy.ShapeTypeStructure, Ext: &e_LayerList_member})
-var s_LayerPartBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LayerPartBlob, Type: smithy.ShapeTypeBlob, Ext: &e_LayerPartBlob})
-var sLayerPartTooSmallException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLayerPartTooSmallException, Members: &mLayerPartTooSmallException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eLayerPartTooSmallException})
-var sLayerPartTooSmallException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eLayerPartTooSmallException_message})
-var s_LayerSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LayerSizeInBytes, Type: smithy.ShapeTypeLong, Ext: &e_LayerSizeInBytes})
-var sLayersNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLayersNotFoundException, Members: &mLayersNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eLayersNotFoundException})
-var sLayersNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eLayersNotFoundException_message})
-var sLifecyclePolicyNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicyNotFoundException, Members: &mLifecyclePolicyNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyNotFoundException})
-var sLifecyclePolicyNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyNotFoundException_message})
-var sLifecyclePolicyPreviewFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicyPreviewFilter, Members: &mLifecyclePolicyPreviewFilter, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyPreviewFilter})
-var sLifecyclePolicyPreviewFilter_tagStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagStatus", ID: &iTagStatus, Members: &mTagStatus, Type: smithy.ShapeTypeEnum, Ext: &eLifecyclePolicyPreviewFilter_tagStatus})
-var sLifecyclePolicyPreviewInProgressException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicyPreviewInProgressException, Members: &mLifecyclePolicyPreviewInProgressException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyPreviewInProgressException})
-var sLifecyclePolicyPreviewInProgressException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyPreviewInProgressException_message})
-var sLifecyclePolicyPreviewNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicyPreviewNotFoundException, Members: &mLifecyclePolicyPreviewNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyPreviewNotFoundException})
-var sLifecyclePolicyPreviewNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyPreviewNotFoundException_message})
-var sLifecyclePolicyPreviewResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicyPreviewResult, Members: &mLifecyclePolicyPreviewResult, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyPreviewResult})
-var sLifecyclePolicyPreviewResult_imageTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTags", ID: &i_ImageTagList, Members: &m_ImageTagList, Type: smithy.ShapeTypeList, Ext: &eLifecyclePolicyPreviewResult_imageTags})
-var sLifecyclePolicyPreviewResult_imageDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageDigest", ID: &i_ImageDigest, Type: smithy.ShapeTypeString, Ext: &eLifecyclePolicyPreviewResult_imageDigest})
-var sLifecyclePolicyPreviewResult_imagePushedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imagePushedAt", ID: &i_PushTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLifecyclePolicyPreviewResult_imagePushedAt})
-var sLifecyclePolicyPreviewResult_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &iLifecyclePolicyRuleAction, Members: &mLifecyclePolicyRuleAction, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyPreviewResult_action})
-var sLifecyclePolicyPreviewResult_appliedRulePriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appliedRulePriority", ID: &i_LifecyclePolicyRulePriority, Type: smithy.ShapeTypeInteger, Ext: &eLifecyclePolicyPreviewResult_appliedRulePriority})
-var sLifecyclePolicyPreviewResult_storageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageClass", ID: &iLifecyclePolicyStorageClass, Members: &mLifecyclePolicyStorageClass, Type: smithy.ShapeTypeEnum, Ext: &eLifecyclePolicyPreviewResult_storageClass})
-var s_LifecyclePolicyPreviewResultList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecyclePolicyPreviewResultList, Members: &m_LifecyclePolicyPreviewResultList, Type: smithy.ShapeTypeList, Ext: &e_LifecyclePolicyPreviewResultList})
-var s_LifecyclePolicyPreviewResultList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLifecyclePolicyPreviewResult, Members: &mLifecyclePolicyPreviewResult, Type: smithy.ShapeTypeStructure, Ext: &e_LifecyclePolicyPreviewResultList_member})
-var sLifecyclePolicyPreviewStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicyPreviewStatus, Members: &mLifecyclePolicyPreviewStatus, Type: smithy.ShapeTypeEnum, Ext: &eLifecyclePolicyPreviewStatus})
-var sLifecyclePolicyPreviewStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyPreviewStatus_IN_PROGRESS})
-var sLifecyclePolicyPreviewStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyPreviewStatus_COMPLETE})
-var sLifecyclePolicyPreviewStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyPreviewStatus_EXPIRED})
-var sLifecyclePolicyPreviewStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyPreviewStatus_FAILED})
-var sLifecyclePolicyPreviewSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicyPreviewSummary, Members: &mLifecyclePolicyPreviewSummary, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyPreviewSummary})
-var sLifecyclePolicyPreviewSummary_expiringImageTotalCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiringImageTotalCount", ID: &i_ImageCount, Type: smithy.ShapeTypeInteger, Ext: &eLifecyclePolicyPreviewSummary_expiringImageTotalCount})
-var sLifecyclePolicyPreviewSummary_transitioningImageTotalCounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transitioningImageTotalCounts", ID: &i_TransitioningImageTotalCounts, Members: &m_TransitioningImageTotalCounts, Type: smithy.ShapeTypeList, Ext: &eLifecyclePolicyPreviewSummary_transitioningImageTotalCounts})
-var sLifecyclePolicyRuleAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicyRuleAction, Members: &mLifecyclePolicyRuleAction, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyRuleAction})
-var sLifecyclePolicyRuleAction_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iImageActionType, Members: &mImageActionType, Type: smithy.ShapeTypeEnum, Ext: &eLifecyclePolicyRuleAction_type})
-var sLifecyclePolicyRuleAction_targetStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetStorageClass", ID: &iLifecyclePolicyTargetStorageClass, Members: &mLifecyclePolicyTargetStorageClass, Type: smithy.ShapeTypeEnum, Ext: &eLifecyclePolicyRuleAction_targetStorageClass})
-var s_LifecyclePolicyRulePriority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecyclePolicyRulePriority, Type: smithy.ShapeTypeInteger, Ext: &e_LifecyclePolicyRulePriority})
-var sLifecyclePolicyStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicyStorageClass, Members: &mLifecyclePolicyStorageClass, Type: smithy.ShapeTypeEnum, Ext: &eLifecyclePolicyStorageClass})
-var sLifecyclePolicyStorageClass_ARCHIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARCHIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyStorageClass_ARCHIVE})
-var sLifecyclePolicyStorageClass_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyStorageClass_STANDARD})
-var sLifecyclePolicyTargetStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLifecyclePolicyTargetStorageClass, Members: &mLifecyclePolicyTargetStorageClass, Type: smithy.ShapeTypeEnum, Ext: &eLifecyclePolicyTargetStorageClass})
-var sLifecyclePolicyTargetStorageClass_ARCHIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARCHIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLifecyclePolicyTargetStorageClass_ARCHIVE})
-var s_LifecyclePolicyText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecyclePolicyText, Type: smithy.ShapeTypeString, Ext: &e_LifecyclePolicyText})
-var s_LifecyclePolicyTextForRepositoryCreationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecyclePolicyTextForRepositoryCreationTemplate, Type: smithy.ShapeTypeString, Ext: &e_LifecyclePolicyTextForRepositoryCreationTemplate})
-var s_LifecyclePreviewMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecyclePreviewMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_LifecyclePreviewMaxResults})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var sListImageReferrersFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImageReferrersFilter, Members: &mListImageReferrersFilter, Type: smithy.ShapeTypeStructure, Ext: &eListImageReferrersFilter})
-var sListImageReferrersFilter_artifactTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactTypes", ID: &i_ArtifactTypeList, Members: &m_ArtifactTypeList, Type: smithy.ShapeTypeList, Ext: &eListImageReferrersFilter_artifactTypes})
-var sListImageReferrersFilter_artifactStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactStatus", ID: &iArtifactStatusFilter, Members: &mArtifactStatusFilter, Type: smithy.ShapeTypeEnum, Ext: &eListImageReferrersFilter_artifactStatus})
-var sListImagesFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImagesFilter, Members: &mListImagesFilter, Type: smithy.ShapeTypeStructure, Ext: &eListImagesFilter})
-var sListImagesFilter_tagStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagStatus", ID: &iTagStatus, Members: &mTagStatus, Type: smithy.ShapeTypeEnum, Ext: &eListImagesFilter_tagStatus})
-var sListImagesFilter_imageStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageStatus", ID: &iImageStatusFilter, Members: &mImageStatusFilter, Type: smithy.ShapeTypeEnum, Ext: &eListImagesFilter_imageStatus})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MediaType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MediaType, Type: smithy.ShapeTypeString, Ext: &e_MediaType})
-var s_MediaTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MediaTypeList, Members: &m_MediaTypeList, Type: smithy.ShapeTypeList, Ext: &e_MediaTypeList})
-var s_MediaTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MediaType, Type: smithy.ShapeTypeString, Ext: &e_MediaTypeList_member})
-var s_Metric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Metric, Type: smithy.ShapeTypeString, Ext: &e_Metric})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_NonNegativeInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &e_NonNegativeInteger})
-var s_PackageManager = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageManager, Type: smithy.ShapeTypeString, Ext: &e_PackageManager})
-var sPackageVulnerabilityDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageVulnerabilityDetails, Members: &mPackageVulnerabilityDetails, Type: smithy.ShapeTypeStructure, Ext: &ePackageVulnerabilityDetails})
-var sPackageVulnerabilityDetails_cvss = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cvss", ID: &i_CvssScoreList, Members: &m_CvssScoreList, Type: smithy.ShapeTypeList, Ext: &ePackageVulnerabilityDetails_cvss})
-var sPackageVulnerabilityDetails_referenceUrls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "referenceUrls", ID: &i_ReferenceUrlsList, Members: &m_ReferenceUrlsList, Type: smithy.ShapeTypeList, Ext: &ePackageVulnerabilityDetails_referenceUrls})
-var sPackageVulnerabilityDetails_relatedVulnerabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedVulnerabilities", ID: &i_RelatedVulnerabilitiesList, Members: &m_RelatedVulnerabilitiesList, Type: smithy.ShapeTypeList, Ext: &ePackageVulnerabilityDetails_relatedVulnerabilities})
-var sPackageVulnerabilityDetails_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &ePackageVulnerabilityDetails_source})
-var sPackageVulnerabilityDetails_sourceUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &ePackageVulnerabilityDetails_sourceUrl})
-var sPackageVulnerabilityDetails_vendorCreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vendorCreatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &ePackageVulnerabilityDetails_vendorCreatedAt})
-var sPackageVulnerabilityDetails_vendorSeverity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vendorSeverity", ID: &i_Severity, Type: smithy.ShapeTypeString, Ext: &ePackageVulnerabilityDetails_vendorSeverity})
-var sPackageVulnerabilityDetails_vendorUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vendorUpdatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &ePackageVulnerabilityDetails_vendorUpdatedAt})
-var sPackageVulnerabilityDetails_vulnerabilityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vulnerabilityId", ID: &i_VulnerabilityId, Type: smithy.ShapeTypeString, Ext: &ePackageVulnerabilityDetails_vulnerabilityId})
-var sPackageVulnerabilityDetails_vulnerablePackages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vulnerablePackages", ID: &i_VulnerablePackagesList, Members: &m_VulnerablePackagesList, Type: smithy.ShapeTypeList, Ext: &ePackageVulnerabilityDetails_vulnerablePackages})
-var s_PartSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartSize, Type: smithy.ShapeTypeLong, Ext: &e_PartSize})
-var s_Platform = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Platform, Type: smithy.ShapeTypeString, Ext: &e_Platform})
-var s_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Prefix, Type: smithy.ShapeTypeString, Ext: &e_Prefix})
-var s_PrefixList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrefixList, Members: &m_PrefixList, Type: smithy.ShapeTypeList, Ext: &e_PrefixList})
-var s_PrefixList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Prefix, Type: smithy.ShapeTypeString, Ext: &e_PrefixList_member})
-var s_PrincipalArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrincipalArn, Type: smithy.ShapeTypeString, Ext: &e_PrincipalArn})
-var s_ProxyEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxyEndpoint, Type: smithy.ShapeTypeString, Ext: &e_ProxyEndpoint})
-var s_PTCValidateFailure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PTCValidateFailure, Type: smithy.ShapeTypeString, Ext: &e_PTCValidateFailure})
-var sPullThroughCacheRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPullThroughCacheRule, Members: &mPullThroughCacheRule, Type: smithy.ShapeTypeStructure, Ext: &ePullThroughCacheRule})
-var sPullThroughCacheRule_ecrRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ecrRepositoryPrefix", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &ePullThroughCacheRule_ecrRepositoryPrefix})
-var sPullThroughCacheRule_upstreamRegistryUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRegistryUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &ePullThroughCacheRule_upstreamRegistryUrl})
-var sPullThroughCacheRule_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreationTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePullThroughCacheRule_createdAt})
-var sPullThroughCacheRule_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &ePullThroughCacheRule_registryId})
-var sPullThroughCacheRule_credentialArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialArn", ID: &i_CredentialArn, Type: smithy.ShapeTypeString, Ext: &ePullThroughCacheRule_credentialArn})
-var sPullThroughCacheRule_customRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &ePullThroughCacheRule_customRoleArn})
-var sPullThroughCacheRule_upstreamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &ePullThroughCacheRule_upstreamRoleArn})
-var sPullThroughCacheRule_upstreamRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRepositoryPrefix", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &ePullThroughCacheRule_upstreamRepositoryPrefix})
-var sPullThroughCacheRule_upstreamRegistry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRegistry", ID: &iUpstreamRegistry, Members: &mUpstreamRegistry, Type: smithy.ShapeTypeEnum, Ext: &ePullThroughCacheRule_upstreamRegistry})
-var sPullThroughCacheRule_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_UpdatedTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePullThroughCacheRule_updatedAt})
-var sPullThroughCacheRuleAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPullThroughCacheRuleAlreadyExistsException, Members: &mPullThroughCacheRuleAlreadyExistsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &ePullThroughCacheRuleAlreadyExistsException})
-var sPullThroughCacheRuleAlreadyExistsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &ePullThroughCacheRuleAlreadyExistsException_message})
-var s_PullThroughCacheRuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PullThroughCacheRuleList, Members: &m_PullThroughCacheRuleList, Type: smithy.ShapeTypeList, Ext: &e_PullThroughCacheRuleList})
-var s_PullThroughCacheRuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPullThroughCacheRule, Members: &mPullThroughCacheRule, Type: smithy.ShapeTypeStructure, Ext: &e_PullThroughCacheRuleList_member})
-var sPullThroughCacheRuleNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPullThroughCacheRuleNotFoundException, Members: &mPullThroughCacheRuleNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &ePullThroughCacheRuleNotFoundException})
-var sPullThroughCacheRuleNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &ePullThroughCacheRuleNotFoundException_message})
-var s_PullThroughCacheRuleRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &e_PullThroughCacheRuleRepositoryPrefix})
-var s_PullThroughCacheRuleRepositoryPrefixList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PullThroughCacheRuleRepositoryPrefixList, Members: &m_PullThroughCacheRuleRepositoryPrefixList, Type: smithy.ShapeTypeList, Ext: &e_PullThroughCacheRuleRepositoryPrefixList})
-var s_PullThroughCacheRuleRepositoryPrefixList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &e_PullThroughCacheRuleRepositoryPrefixList_member})
-var s_PullTimeUpdateExclusionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PullTimeUpdateExclusionList, Members: &m_PullTimeUpdateExclusionList, Type: smithy.ShapeTypeList, Ext: &e_PullTimeUpdateExclusionList})
-var s_PullTimeUpdateExclusionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PrincipalArn, Type: smithy.ShapeTypeString, Ext: &e_PullTimeUpdateExclusionList_member})
-var s_PushTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PushTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_PushTimestamp})
-var sRCTAppliedFor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRCTAppliedFor, Members: &mRCTAppliedFor, Type: smithy.ShapeTypeEnum, Ext: &eRCTAppliedFor})
-var sRCTAppliedFor_REPLICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRCTAppliedFor_REPLICATION})
-var sRCTAppliedFor_PULL_THROUGH_CACHE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PULL_THROUGH_CACHE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRCTAppliedFor_PULL_THROUGH_CACHE})
-var sRCTAppliedFor_CREATE_ON_PUSH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_ON_PUSH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRCTAppliedFor_CREATE_ON_PUSH})
-var s_RCTAppliedForList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RCTAppliedForList, Members: &m_RCTAppliedForList, Type: smithy.ShapeTypeList, Ext: &e_RCTAppliedForList})
-var s_RCTAppliedForList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRCTAppliedFor, Members: &mRCTAppliedFor, Type: smithy.ShapeTypeEnum, Ext: &e_RCTAppliedForList_member})
-var s_Reason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Reason, Type: smithy.ShapeTypeString, Ext: &e_Reason})
-var sRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendation, Members: &mRecommendation, Type: smithy.ShapeTypeStructure, Ext: &eRecommendation})
-var sRecommendation_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eRecommendation_url})
-var sRecommendation_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &i_RecommendationText, Type: smithy.ShapeTypeString, Ext: &eRecommendation_text})
-var s_RecommendationText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationText, Type: smithy.ShapeTypeString, Ext: &e_RecommendationText})
-var s_RecordedPullTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordedPullTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_RecordedPullTimestamp})
-var sReferencedImagesNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReferencedImagesNotFoundException, Members: &mReferencedImagesNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eReferencedImagesNotFoundException})
-var sReferencedImagesNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eReferencedImagesNotFoundException_message})
-var s_ReferenceUrlsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReferenceUrlsList, Members: &m_ReferenceUrlsList, Type: smithy.ShapeTypeList, Ext: &e_ReferenceUrlsList})
-var s_ReferenceUrlsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &e_ReferenceUrlsList_member})
-var s_Region = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_Region})
-var s_RegistryId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &e_RegistryId})
-var sRegistryPolicyNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegistryPolicyNotFoundException, Members: &mRegistryPolicyNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eRegistryPolicyNotFoundException})
-var sRegistryPolicyNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eRegistryPolicyNotFoundException_message})
-var s_RegistryPolicyText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryPolicyText, Type: smithy.ShapeTypeString, Ext: &e_RegistryPolicyText})
-var sRegistryScanningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegistryScanningConfiguration, Members: &mRegistryScanningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRegistryScanningConfiguration})
-var sRegistryScanningConfiguration_scanType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scanType", ID: &iScanType, Members: &mScanType, Type: smithy.ShapeTypeEnum, Ext: &eRegistryScanningConfiguration_scanType})
-var sRegistryScanningConfiguration_rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rules", ID: &i_RegistryScanningRuleList, Members: &m_RegistryScanningRuleList, Type: smithy.ShapeTypeList, Ext: &eRegistryScanningConfiguration_rules})
-var sRegistryScanningRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegistryScanningRule, Members: &mRegistryScanningRule, Type: smithy.ShapeTypeStructure, Ext: &eRegistryScanningRule})
-var sRegistryScanningRule_scanFrequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scanFrequency", ID: &iScanFrequency, Members: &mScanFrequency, Type: smithy.ShapeTypeEnum, Ext: &eRegistryScanningRule_scanFrequency})
-var sRegistryScanningRule_repositoryFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryFilters", ID: &i_ScanningRepositoryFilterList, Members: &m_ScanningRepositoryFilterList, Type: smithy.ShapeTypeList, Ext: &eRegistryScanningRule_repositoryFilters})
-var s_RegistryScanningRuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryScanningRuleList, Members: &m_RegistryScanningRuleList, Type: smithy.ShapeTypeList, Ext: &e_RegistryScanningRuleList})
-var s_RegistryScanningRuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegistryScanningRule, Members: &mRegistryScanningRule, Type: smithy.ShapeTypeStructure, Ext: &e_RegistryScanningRuleList_member})
-var s_RelatedVulnerabilitiesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelatedVulnerabilitiesList, Members: &m_RelatedVulnerabilitiesList, Type: smithy.ShapeTypeList, Ext: &e_RelatedVulnerabilitiesList})
-var s_RelatedVulnerabilitiesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RelatedVulnerability, Type: smithy.ShapeTypeString, Ext: &e_RelatedVulnerabilitiesList_member})
-var s_RelatedVulnerability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelatedVulnerability, Type: smithy.ShapeTypeString, Ext: &e_RelatedVulnerability})
-var s_Release = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Release, Type: smithy.ShapeTypeString, Ext: &e_Release})
-var sRemediation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemediation, Members: &mRemediation, Type: smithy.ShapeTypeStructure, Ext: &eRemediation})
-var sRemediation_recommendation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendation", ID: &iRecommendation, Members: &mRecommendation, Type: smithy.ShapeTypeStructure, Ext: &eRemediation_recommendation})
-var s_ReplicationBackfillError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationBackfillError, Type: smithy.ShapeTypeString, Ext: &e_ReplicationBackfillError})
-var s_ReplicationBackfillId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationBackfillId, Type: smithy.ShapeTypeString, Ext: &e_ReplicationBackfillId})
-var sReplicationBackfillInProgressException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationBackfillInProgressException, Members: &mReplicationBackfillInProgressException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillInProgressException})
-var sReplicationBackfillInProgressException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eReplicationBackfillInProgressException_message})
-var sReplicationBackfillInvalidStatusException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationBackfillInvalidStatusException, Members: &mReplicationBackfillInvalidStatusException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillInvalidStatusException})
-var sReplicationBackfillInvalidStatusException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eReplicationBackfillInvalidStatusException_message})
-var sReplicationBackfillNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationBackfillNotFoundException, Members: &mReplicationBackfillNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillNotFoundException})
-var sReplicationBackfillNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eReplicationBackfillNotFoundException_message})
-var sReplicationBackfillProgress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationBackfillProgress, Members: &mReplicationBackfillProgress, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillProgress})
-var sReplicationBackfillProgress_totalReplicationCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalReplicationCount", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eReplicationBackfillProgress_totalReplicationCount})
-var sReplicationBackfillProgress_completedReplicationCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completedReplicationCount", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eReplicationBackfillProgress_completedReplicationCount})
-var sReplicationBackfillProgress_failedReplicationCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failedReplicationCount", ID: &i_NonNegativeInteger, Type: smithy.ShapeTypeInteger, Ext: &eReplicationBackfillProgress_failedReplicationCount})
-var sReplicationBackfillProgress_failureCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCodes", ID: &i_ReplicationErrorList, Members: &m_ReplicationErrorList, Type: smithy.ShapeTypeList, Ext: &eReplicationBackfillProgress_failureCodes})
-var sReplicationBackfillResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationBackfillResult, Members: &mReplicationBackfillResult, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillResult})
-var sReplicationBackfillResult_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eReplicationBackfillResult_repositoryName})
-var sReplicationBackfillResult_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &iImageIdentifier, Members: &mImageIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillResult_imageId})
-var sReplicationBackfillResult_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iReplicationBackfillResultStatus, Members: &mReplicationBackfillResultStatus, Type: smithy.ShapeTypeEnum, Ext: &eReplicationBackfillResult_status})
-var sReplicationBackfillResult_failureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCode", ID: &i_ReplicationError, Type: smithy.ShapeTypeString, Ext: &eReplicationBackfillResult_failureCode})
-var sReplicationBackfillResult_subImageFailureCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subImageFailureCodes", ID: &i_ReplicationErrorList, Members: &m_ReplicationErrorList, Type: smithy.ShapeTypeList, Ext: &eReplicationBackfillResult_subImageFailureCodes})
-var s_ReplicationBackfillResultList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationBackfillResultList, Members: &m_ReplicationBackfillResultList, Type: smithy.ShapeTypeList, Ext: &e_ReplicationBackfillResultList})
-var s_ReplicationBackfillResultList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReplicationBackfillResult, Members: &mReplicationBackfillResult, Type: smithy.ShapeTypeStructure, Ext: &e_ReplicationBackfillResultList_member})
-var sReplicationBackfillResultStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationBackfillResultStatus, Members: &mReplicationBackfillResultStatus, Type: smithy.ShapeTypeEnum, Ext: &eReplicationBackfillResultStatus})
-var sReplicationBackfillResultStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillResultStatus_COMPLETE})
-var sReplicationBackfillResultStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillResultStatus_FAILED})
-var sReplicationBackfillStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationBackfillStatus, Members: &mReplicationBackfillStatus, Type: smithy.ShapeTypeEnum, Ext: &eReplicationBackfillStatus})
-var sReplicationBackfillStatus_PREPARING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PREPARING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillStatus_PREPARING})
-var sReplicationBackfillStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillStatus_IN_PROGRESS})
-var sReplicationBackfillStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillStatus_COMPLETE})
-var sReplicationBackfillStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillStatus_FAILED})
-var sReplicationBackfillStatus_STOPPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillStatus_STOPPING})
-var sReplicationBackfillStatus_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillStatus_STOPPED})
-var sReplicationBackfillSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationBackfillSummary, Members: &mReplicationBackfillSummary, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillSummary})
-var sReplicationBackfillSummary_replicationBackfillId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationBackfillId", ID: &i_ReplicationBackfillId, Type: smithy.ShapeTypeString, Ext: &eReplicationBackfillSummary_replicationBackfillId})
-var sReplicationBackfillSummary_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &iReplicationDestination, Members: &mReplicationDestination, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillSummary_destination})
-var sReplicationBackfillSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iReplicationBackfillStatus, Members: &mReplicationBackfillStatus, Type: smithy.ShapeTypeEnum, Ext: &eReplicationBackfillSummary_status})
-var sReplicationBackfillSummary_failureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCode", ID: &i_ReplicationBackfillError, Type: smithy.ShapeTypeString, Ext: &eReplicationBackfillSummary_failureCode})
-var sReplicationBackfillSummary_progress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "progress", ID: &iReplicationBackfillProgress, Members: &mReplicationBackfillProgress, Type: smithy.ShapeTypeStructure, Ext: &eReplicationBackfillSummary_progress})
-var sReplicationBackfillSummary_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eReplicationBackfillSummary_startedAt})
-var sReplicationBackfillSummary_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eReplicationBackfillSummary_endedAt})
-var s_ReplicationBackfillSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationBackfillSummaryList, Members: &m_ReplicationBackfillSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ReplicationBackfillSummaryList})
-var s_ReplicationBackfillSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReplicationBackfillSummary, Members: &mReplicationBackfillSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ReplicationBackfillSummaryList_member})
-var sReplicationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationConfiguration, Members: &mReplicationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eReplicationConfiguration})
-var sReplicationConfiguration_rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rules", ID: &i_ReplicationRuleList, Members: &m_ReplicationRuleList, Type: smithy.ShapeTypeList, Ext: &eReplicationConfiguration_rules})
-var sReplicationDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationDestination, Members: &mReplicationDestination, Type: smithy.ShapeTypeStructure, Ext: &eReplicationDestination})
-var sReplicationDestination_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eReplicationDestination_region})
-var sReplicationDestination_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eReplicationDestination_registryId})
-var s_ReplicationDestinationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationDestinationList, Members: &m_ReplicationDestinationList, Type: smithy.ShapeTypeList, Ext: &e_ReplicationDestinationList})
-var s_ReplicationDestinationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReplicationDestination, Members: &mReplicationDestination, Type: smithy.ShapeTypeStructure, Ext: &e_ReplicationDestinationList_member})
-var s_ReplicationError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationError, Type: smithy.ShapeTypeString, Ext: &e_ReplicationError})
-var s_ReplicationErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationErrorList, Members: &m_ReplicationErrorList, Type: smithy.ShapeTypeList, Ext: &e_ReplicationErrorList})
-var s_ReplicationErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ReplicationError, Type: smithy.ShapeTypeString, Ext: &e_ReplicationErrorList_member})
-var sReplicationRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationRule, Members: &mReplicationRule, Type: smithy.ShapeTypeStructure, Ext: &eReplicationRule})
-var sReplicationRule_destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinations", ID: &i_ReplicationDestinationList, Members: &m_ReplicationDestinationList, Type: smithy.ShapeTypeList, Ext: &eReplicationRule_destinations})
-var sReplicationRule_repositoryFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryFilters", ID: &i_RepositoryFilterList, Members: &m_RepositoryFilterList, Type: smithy.ShapeTypeList, Ext: &eReplicationRule_repositoryFilters})
-var sReplicationRule_deleteReplication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleteReplication", ID: &iDeleteReplication, Members: &mDeleteReplication, Type: smithy.ShapeTypeStructure, Ext: &eReplicationRule_deleteReplication})
-var s_ReplicationRuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationRuleList, Members: &m_ReplicationRuleList, Type: smithy.ShapeTypeList, Ext: &e_ReplicationRuleList})
-var s_ReplicationRuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReplicationRule, Members: &mReplicationRule, Type: smithy.ShapeTypeStructure, Ext: &e_ReplicationRuleList_member})
-var sReplicationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationStatus, Members: &mReplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eReplicationStatus})
-var sReplicationStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationStatus_IN_PROGRESS})
-var sReplicationStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationStatus_COMPLETE})
-var sReplicationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationStatus_FAILED})
-var sRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepository, Members: &mRepository, Type: smithy.ShapeTypeStructure, Ext: &eRepository})
-var sRepository_repositoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRepository_repositoryArn})
-var sRepository_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eRepository_registryId})
-var sRepository_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eRepository_repositoryName})
-var sRepository_repositoryUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryUri", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eRepository_repositoryUri})
-var sRepository_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreationTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRepository_createdAt})
-var sRepository_imageTagMutability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTagMutability", ID: &iImageTagMutability, Members: &mImageTagMutability, Type: smithy.ShapeTypeEnum, Ext: &eRepository_imageTagMutability})
-var sRepository_imageTagMutabilityExclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTagMutabilityExclusionFilters", ID: &i_ImageTagMutabilityExclusionFilters, Members: &m_ImageTagMutabilityExclusionFilters, Type: smithy.ShapeTypeList, Ext: &eRepository_imageTagMutabilityExclusionFilters})
-var sRepository_imageScanningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageScanningConfiguration", ID: &iImageScanningConfiguration, Members: &mImageScanningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRepository_imageScanningConfiguration})
-var sRepository_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRepository_encryptionConfiguration})
-var sRepositoryAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryAlreadyExistsException, Members: &mRepositoryAlreadyExistsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryAlreadyExistsException})
-var sRepositoryAlreadyExistsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eRepositoryAlreadyExistsException_message})
-var sRepositoryCreationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryCreationTemplate, Members: &mRepositoryCreationTemplate, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryCreationTemplate})
-var sRepositoryCreationTemplate_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_Prefix, Type: smithy.ShapeTypeString, Ext: &eRepositoryCreationTemplate_prefix})
-var sRepositoryCreationTemplate_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_RepositoryTemplateDescription, Type: smithy.ShapeTypeString, Ext: &eRepositoryCreationTemplate_description})
-var sRepositoryCreationTemplate_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfigurationForRepositoryCreationTemplate, Members: &mEncryptionConfigurationForRepositoryCreationTemplate, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryCreationTemplate_encryptionConfiguration})
-var sRepositoryCreationTemplate_resourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceTags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eRepositoryCreationTemplate_resourceTags})
-var sRepositoryCreationTemplate_imageTagMutability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTagMutability", ID: &iImageTagMutability, Members: &mImageTagMutability, Type: smithy.ShapeTypeEnum, Ext: &eRepositoryCreationTemplate_imageTagMutability})
-var sRepositoryCreationTemplate_imageTagMutabilityExclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTagMutabilityExclusionFilters", ID: &i_ImageTagMutabilityExclusionFilters, Members: &m_ImageTagMutabilityExclusionFilters, Type: smithy.ShapeTypeList, Ext: &eRepositoryCreationTemplate_imageTagMutabilityExclusionFilters})
-var sRepositoryCreationTemplate_repositoryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryPolicy", ID: &i_RepositoryPolicyText, Type: smithy.ShapeTypeString, Ext: &eRepositoryCreationTemplate_repositoryPolicy})
-var sRepositoryCreationTemplate_lifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecyclePolicy", ID: &i_LifecyclePolicyTextForRepositoryCreationTemplate, Type: smithy.ShapeTypeString, Ext: &eRepositoryCreationTemplate_lifecyclePolicy})
-var sRepositoryCreationTemplate_appliedFor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appliedFor", ID: &i_RCTAppliedForList, Members: &m_RCTAppliedForList, Type: smithy.ShapeTypeList, Ext: &eRepositoryCreationTemplate_appliedFor})
-var sRepositoryCreationTemplate_customRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &eRepositoryCreationTemplate_customRoleArn})
-var sRepositoryCreationTemplate_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRepositoryCreationTemplate_createdAt})
-var sRepositoryCreationTemplate_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRepositoryCreationTemplate_updatedAt})
-var s_RepositoryCreationTemplateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryCreationTemplateList, Members: &m_RepositoryCreationTemplateList, Type: smithy.ShapeTypeList, Ext: &e_RepositoryCreationTemplateList})
-var s_RepositoryCreationTemplateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRepositoryCreationTemplate, Members: &mRepositoryCreationTemplate, Type: smithy.ShapeTypeStructure, Ext: &e_RepositoryCreationTemplateList_member})
-var sRepositoryFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryFilter, Members: &mRepositoryFilter, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryFilter})
-var sRepositoryFilter_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &i_RepositoryFilterValue, Type: smithy.ShapeTypeString, Ext: &eRepositoryFilter_filter})
-var sRepositoryFilter_filterType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterType", ID: &iRepositoryFilterType, Members: &mRepositoryFilterType, Type: smithy.ShapeTypeEnum, Ext: &eRepositoryFilter_filterType})
-var s_RepositoryFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryFilterList, Members: &m_RepositoryFilterList, Type: smithy.ShapeTypeList, Ext: &e_RepositoryFilterList})
-var s_RepositoryFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRepositoryFilter, Members: &mRepositoryFilter, Type: smithy.ShapeTypeStructure, Ext: &e_RepositoryFilterList_member})
-var sRepositoryFilterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryFilterType, Members: &mRepositoryFilterType, Type: smithy.ShapeTypeEnum, Ext: &eRepositoryFilterType})
-var sRepositoryFilterType_PREFIX_MATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PREFIX_MATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryFilterType_PREFIX_MATCH})
-var s_RepositoryFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryFilterValue, Type: smithy.ShapeTypeString, Ext: &e_RepositoryFilterValue})
-var s_RepositoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryList, Members: &m_RepositoryList, Type: smithy.ShapeTypeList, Ext: &e_RepositoryList})
-var s_RepositoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRepository, Members: &mRepository, Type: smithy.ShapeTypeStructure, Ext: &e_RepositoryList_member})
-var s_RepositoryName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &e_RepositoryName})
-var s_RepositoryNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryNameList, Members: &m_RepositoryNameList, Type: smithy.ShapeTypeList, Ext: &e_RepositoryNameList})
-var s_RepositoryNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &e_RepositoryNameList_member})
-var sRepositoryNotEmptyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryNotEmptyException, Members: &mRepositoryNotEmptyException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryNotEmptyException})
-var sRepositoryNotEmptyException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eRepositoryNotEmptyException_message})
-var sRepositoryNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryNotFoundException, Members: &mRepositoryNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryNotFoundException})
-var sRepositoryNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eRepositoryNotFoundException_message})
-var sRepositoryPolicyNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryPolicyNotFoundException, Members: &mRepositoryPolicyNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryPolicyNotFoundException})
-var sRepositoryPolicyNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eRepositoryPolicyNotFoundException_message})
-var s_RepositoryPolicyText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryPolicyText, Type: smithy.ShapeTypeString, Ext: &e_RepositoryPolicyText})
-var sRepositoryScanningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryScanningConfiguration, Members: &mRepositoryScanningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryScanningConfiguration})
-var sRepositoryScanningConfiguration_repositoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRepositoryScanningConfiguration_repositoryArn})
-var sRepositoryScanningConfiguration_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eRepositoryScanningConfiguration_repositoryName})
-var sRepositoryScanningConfiguration_scanOnPush = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scanOnPush", ID: &i_ScanOnPushFlag, Type: smithy.ShapeTypeBoolean, Ext: &eRepositoryScanningConfiguration_scanOnPush})
-var sRepositoryScanningConfiguration_scanFrequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scanFrequency", ID: &iScanFrequency, Members: &mScanFrequency, Type: smithy.ShapeTypeEnum, Ext: &eRepositoryScanningConfiguration_scanFrequency})
-var sRepositoryScanningConfiguration_appliedScanFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appliedScanFilters", ID: &i_ScanningRepositoryFilterList, Members: &m_ScanningRepositoryFilterList, Type: smithy.ShapeTypeList, Ext: &eRepositoryScanningConfiguration_appliedScanFilters})
-var sRepositoryScanningConfigurationFailure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryScanningConfigurationFailure, Members: &mRepositoryScanningConfigurationFailure, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryScanningConfigurationFailure})
-var sRepositoryScanningConfigurationFailure_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eRepositoryScanningConfigurationFailure_repositoryName})
-var sRepositoryScanningConfigurationFailure_failureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCode", ID: &iScanningConfigurationFailureCode, Members: &mScanningConfigurationFailureCode, Type: smithy.ShapeTypeEnum, Ext: &eRepositoryScanningConfigurationFailure_failureCode})
-var sRepositoryScanningConfigurationFailure_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_ScanningConfigurationFailureReason, Type: smithy.ShapeTypeString, Ext: &eRepositoryScanningConfigurationFailure_failureReason})
-var s_RepositoryScanningConfigurationFailureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryScanningConfigurationFailureList, Members: &m_RepositoryScanningConfigurationFailureList, Type: smithy.ShapeTypeList, Ext: &e_RepositoryScanningConfigurationFailureList})
-var s_RepositoryScanningConfigurationFailureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRepositoryScanningConfigurationFailure, Members: &mRepositoryScanningConfigurationFailure, Type: smithy.ShapeTypeStructure, Ext: &e_RepositoryScanningConfigurationFailureList_member})
-var s_RepositoryScanningConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryScanningConfigurationList, Members: &m_RepositoryScanningConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_RepositoryScanningConfigurationList})
-var s_RepositoryScanningConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRepositoryScanningConfiguration, Members: &mRepositoryScanningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_RepositoryScanningConfigurationList_member})
-var s_RepositoryTemplateDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryTemplateDescription, Type: smithy.ShapeTypeString, Ext: &e_RepositoryTemplateDescription})
-var sResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResource, Members: &mResource, Type: smithy.ShapeTypeStructure, Ext: &eResource})
-var sResource_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &iResourceDetails, Members: &mResourceDetails, Type: smithy.ShapeTypeStructure, Ext: &eResource_details})
-var sResource_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eResource_id})
-var sResource_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eResource_tags})
-var sResource_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &eResource_type})
-var sResourceDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceDetails, Members: &mResourceDetails, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails})
-var sResourceDetails_awsEcrContainerImage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsEcrContainerImage", ID: &iAwsEcrContainerImageDetails, Members: &mAwsEcrContainerImageDetails, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_awsEcrContainerImage})
-var s_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_ResourceId})
-var s_ResourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &e_ResourceList})
-var s_ResourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResource, Members: &mResource, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceList_member})
-var sScanFrequency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScanFrequency, Members: &mScanFrequency, Type: smithy.ShapeTypeEnum, Ext: &eScanFrequency})
-var sScanFrequency_SCAN_ON_PUSH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCAN_ON_PUSH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanFrequency_SCAN_ON_PUSH})
-var sScanFrequency_CONTINUOUS_SCAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTINUOUS_SCAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanFrequency_CONTINUOUS_SCAN})
-var sScanFrequency_MANUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanFrequency_MANUAL})
-var sScanningConfigurationFailureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScanningConfigurationFailureCode, Members: &mScanningConfigurationFailureCode, Type: smithy.ShapeTypeEnum, Ext: &eScanningConfigurationFailureCode})
-var sScanningConfigurationFailureCode_REPOSITORY_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPOSITORY_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanningConfigurationFailureCode_REPOSITORY_NOT_FOUND})
-var s_ScanningConfigurationFailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScanningConfigurationFailureReason, Type: smithy.ShapeTypeString, Ext: &e_ScanningConfigurationFailureReason})
-var s_ScanningConfigurationRepositoryNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScanningConfigurationRepositoryNameList, Members: &m_ScanningConfigurationRepositoryNameList, Type: smithy.ShapeTypeList, Ext: &e_ScanningConfigurationRepositoryNameList})
-var s_ScanningConfigurationRepositoryNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &e_ScanningConfigurationRepositoryNameList_member})
-var sScanningRepositoryFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScanningRepositoryFilter, Members: &mScanningRepositoryFilter, Type: smithy.ShapeTypeStructure, Ext: &eScanningRepositoryFilter})
-var sScanningRepositoryFilter_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &i_ScanningRepositoryFilterValue, Type: smithy.ShapeTypeString, Ext: &eScanningRepositoryFilter_filter})
-var sScanningRepositoryFilter_filterType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterType", ID: &iScanningRepositoryFilterType, Members: &mScanningRepositoryFilterType, Type: smithy.ShapeTypeEnum, Ext: &eScanningRepositoryFilter_filterType})
-var s_ScanningRepositoryFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScanningRepositoryFilterList, Members: &m_ScanningRepositoryFilterList, Type: smithy.ShapeTypeList, Ext: &e_ScanningRepositoryFilterList})
-var s_ScanningRepositoryFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScanningRepositoryFilter, Members: &mScanningRepositoryFilter, Type: smithy.ShapeTypeStructure, Ext: &e_ScanningRepositoryFilterList_member})
-var sScanningRepositoryFilterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScanningRepositoryFilterType, Members: &mScanningRepositoryFilterType, Type: smithy.ShapeTypeEnum, Ext: &eScanningRepositoryFilterType})
-var sScanningRepositoryFilterType_WILDCARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WILDCARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanningRepositoryFilterType_WILDCARD})
-var s_ScanningRepositoryFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScanningRepositoryFilterValue, Type: smithy.ShapeTypeString, Ext: &e_ScanningRepositoryFilterValue})
-var sScanNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScanNotFoundException, Members: &mScanNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eScanNotFoundException})
-var sScanNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eScanNotFoundException_message})
-var s_ScanOnPushFlag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScanOnPushFlag, Type: smithy.ShapeTypeBoolean, Ext: &e_ScanOnPushFlag})
-var sScanStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScanStatus, Members: &mScanStatus, Type: smithy.ShapeTypeEnum, Ext: &eScanStatus})
-var sScanStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanStatus_IN_PROGRESS})
-var sScanStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanStatus_COMPLETE})
-var sScanStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanStatus_FAILED})
-var sScanStatus_UNSUPPORTED_IMAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_IMAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanStatus_UNSUPPORTED_IMAGE})
-var sScanStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanStatus_ACTIVE})
-var sScanStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanStatus_PENDING})
-var sScanStatus_SCAN_ELIGIBILITY_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCAN_ELIGIBILITY_EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanStatus_SCAN_ELIGIBILITY_EXPIRED})
-var sScanStatus_FINDINGS_UNAVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FINDINGS_UNAVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanStatus_FINDINGS_UNAVAILABLE})
-var sScanStatus_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanStatus_LIMIT_EXCEEDED})
-var sScanStatus_IMAGE_ARCHIVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMAGE_ARCHIVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanStatus_IMAGE_ARCHIVED})
-var sScanStatus_IMAGE_SIZE_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMAGE_SIZE_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanStatus_IMAGE_SIZE_EXCEEDED})
-var s_ScanStatusDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScanStatusDescription, Type: smithy.ShapeTypeString, Ext: &e_ScanStatusDescription})
-var s_ScanTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScanTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_ScanTimestamp})
-var sScanType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScanType, Members: &mScanType, Type: smithy.ShapeTypeEnum, Ext: &eScanType})
-var sScanType_BASIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BASIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanType_BASIC})
-var sScanType_ENHANCED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENHANCED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanType_ENHANCED})
-var s_Score = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Score, Type: smithy.ShapeTypeDouble, Ext: &e_Score})
-var sScoreDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScoreDetails, Members: &mScoreDetails, Type: smithy.ShapeTypeStructure, Ext: &eScoreDetails})
-var sScoreDetails_cvss = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cvss", ID: &iCvssScoreDetails, Members: &mCvssScoreDetails, Type: smithy.ShapeTypeStructure, Ext: &eScoreDetails_cvss})
-var s_ScoringVector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScoringVector, Type: smithy.ShapeTypeString, Ext: &e_ScoringVector})
-var sSecretNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecretNotFoundException, Members: &mSecretNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eSecretNotFoundException})
-var sSecretNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eSecretNotFoundException_message})
-var sServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServerException, Members: &mServerException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eServerException})
-var sServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eServerException_message})
-var s_Severity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Severity, Type: smithy.ShapeTypeString, Ext: &e_Severity})
-var s_SeverityCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SeverityCount, Type: smithy.ShapeTypeInteger, Ext: &e_SeverityCount})
-var sSigningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningConfiguration, Members: &mSigningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSigningConfiguration})
-var sSigningConfiguration_rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rules", ID: &i_SigningRuleList, Members: &m_SigningRuleList, Type: smithy.ShapeTypeList, Ext: &eSigningConfiguration_rules})
-var sSigningConfigurationNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningConfigurationNotFoundException, Members: &mSigningConfigurationNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eSigningConfigurationNotFoundException})
-var sSigningConfigurationNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eSigningConfigurationNotFoundException_message})
-var s_SigningProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SigningProfileArn, Type: smithy.ShapeTypeString, Ext: &e_SigningProfileArn})
-var sSigningRepositoryFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningRepositoryFilter, Members: &mSigningRepositoryFilter, Type: smithy.ShapeTypeStructure, Ext: &eSigningRepositoryFilter})
-var sSigningRepositoryFilter_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &i_SigningRepositoryFilterValue, Type: smithy.ShapeTypeString, Ext: &eSigningRepositoryFilter_filter})
-var sSigningRepositoryFilter_filterType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterType", ID: &iSigningRepositoryFilterType, Members: &mSigningRepositoryFilterType, Type: smithy.ShapeTypeEnum, Ext: &eSigningRepositoryFilter_filterType})
-var s_SigningRepositoryFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SigningRepositoryFilterList, Members: &m_SigningRepositoryFilterList, Type: smithy.ShapeTypeList, Ext: &e_SigningRepositoryFilterList})
-var s_SigningRepositoryFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSigningRepositoryFilter, Members: &mSigningRepositoryFilter, Type: smithy.ShapeTypeStructure, Ext: &e_SigningRepositoryFilterList_member})
-var sSigningRepositoryFilterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningRepositoryFilterType, Members: &mSigningRepositoryFilterType, Type: smithy.ShapeTypeEnum, Ext: &eSigningRepositoryFilterType})
-var sSigningRepositoryFilterType_WILDCARD_MATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WILDCARD_MATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningRepositoryFilterType_WILDCARD_MATCH})
-var s_SigningRepositoryFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SigningRepositoryFilterValue, Type: smithy.ShapeTypeString, Ext: &e_SigningRepositoryFilterValue})
-var sSigningRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningRule, Members: &mSigningRule, Type: smithy.ShapeTypeStructure, Ext: &eSigningRule})
-var sSigningRule_signingProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingProfileArn", ID: &i_SigningProfileArn, Type: smithy.ShapeTypeString, Ext: &eSigningRule_signingProfileArn})
-var sSigningRule_repositoryFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryFilters", ID: &i_SigningRepositoryFilterList, Members: &m_SigningRepositoryFilterList, Type: smithy.ShapeTypeList, Ext: &eSigningRule_repositoryFilters})
-var s_SigningRuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SigningRuleList, Members: &m_SigningRuleList, Type: smithy.ShapeTypeList, Ext: &e_SigningRuleList})
-var s_SigningRuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSigningRule, Members: &mSigningRule, Type: smithy.ShapeTypeStructure, Ext: &e_SigningRuleList_member})
-var sSigningStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningStatus, Members: &mSigningStatus, Type: smithy.ShapeTypeEnum, Ext: &eSigningStatus})
-var sSigningStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningStatus_IN_PROGRESS})
-var sSigningStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningStatus_COMPLETE})
-var sSigningStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningStatus_FAILED})
-var s_SigningStatusFailureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SigningStatusFailureCode, Type: smithy.ShapeTypeString, Ext: &e_SigningStatusFailureCode})
-var s_SigningStatusFailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SigningStatusFailureReason, Type: smithy.ShapeTypeString, Ext: &e_SigningStatusFailureReason})
-var s_Source = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &e_Source})
-var s_SourceLayerHash = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceLayerHash, Type: smithy.ShapeTypeString, Ext: &e_SourceLayerHash})
-var s_Status = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &e_Status})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sSubjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubjectIdentifier, Members: &mSubjectIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eSubjectIdentifier})
-var sSubjectIdentifier_imageDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageDigest", ID: &i_ImageDigest, Type: smithy.ShapeTypeString, Ext: &eSubjectIdentifier_imageDigest})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var sTagStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagStatus, Members: &mTagStatus, Type: smithy.ShapeTypeEnum, Ext: &eTagStatus})
-var sTagStatus_TAGGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAGGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTagStatus_TAGGED})
-var sTagStatus_UNTAGGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNTAGGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTagStatus_UNTAGGED})
-var sTagStatus_ANY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTagStatus_ANY})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTargetStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetStorageClass, Members: &mTargetStorageClass, Type: smithy.ShapeTypeEnum, Ext: &eTargetStorageClass})
-var sTargetStorageClass_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetStorageClass_STANDARD})
-var sTargetStorageClass_ARCHIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARCHIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetStorageClass_ARCHIVE})
-var sTemplateAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemplateAlreadyExistsException, Members: &mTemplateAlreadyExistsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eTemplateAlreadyExistsException})
-var sTemplateAlreadyExistsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eTemplateAlreadyExistsException_message})
-var sTemplateNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemplateNotFoundException, Members: &mTemplateNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eTemplateNotFoundException})
-var sTemplateNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eTemplateNotFoundException_message})
-var s_Title = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &e_Title})
-var sTooManyTagsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyTagsException, Members: &mTooManyTagsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eTooManyTagsException})
-var sTooManyTagsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsException_message})
-var sTransitioningImageTotalCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransitioningImageTotalCount, Members: &mTransitioningImageTotalCount, Type: smithy.ShapeTypeStructure, Ext: &eTransitioningImageTotalCount})
-var sTransitioningImageTotalCount_targetStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetStorageClass", ID: &iLifecyclePolicyTargetStorageClass, Members: &mLifecyclePolicyTargetStorageClass, Type: smithy.ShapeTypeEnum, Ext: &eTransitioningImageTotalCount_targetStorageClass})
-var sTransitioningImageTotalCount_imageTotalCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTotalCount", ID: &i_ImageCount, Type: smithy.ShapeTypeInteger, Ext: &eTransitioningImageTotalCount_imageTotalCount})
-var s_TransitioningImageTotalCounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TransitioningImageTotalCounts, Members: &m_TransitioningImageTotalCounts, Type: smithy.ShapeTypeList, Ext: &e_TransitioningImageTotalCounts})
-var s_TransitioningImageTotalCounts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTransitioningImageTotalCount, Members: &mTransitioningImageTotalCount, Type: smithy.ShapeTypeStructure, Ext: &e_TransitioningImageTotalCounts_member})
-var s_Type = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &e_Type})
-var sUnableToAccessSecretException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnableToAccessSecretException, Members: &mUnableToAccessSecretException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUnableToAccessSecretException})
-var sUnableToAccessSecretException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eUnableToAccessSecretException_message})
-var sUnableToDecryptSecretValueException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnableToDecryptSecretValueException, Members: &mUnableToDecryptSecretValueException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUnableToDecryptSecretValueException})
-var sUnableToDecryptSecretValueException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eUnableToDecryptSecretValueException_message})
-var sUnableToGetUpstreamImageException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnableToGetUpstreamImageException, Members: &mUnableToGetUpstreamImageException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUnableToGetUpstreamImageException})
-var sUnableToGetUpstreamImageException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eUnableToGetUpstreamImageException_message})
-var sUnableToGetUpstreamLayerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnableToGetUpstreamLayerException, Members: &mUnableToGetUpstreamLayerException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUnableToGetUpstreamLayerException})
-var sUnableToGetUpstreamLayerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eUnableToGetUpstreamLayerException_message})
-var sUnableToListUpstreamImageReferrersException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnableToListUpstreamImageReferrersException, Members: &mUnableToListUpstreamImageReferrersException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUnableToListUpstreamImageReferrersException})
-var sUnableToListUpstreamImageReferrersException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eUnableToListUpstreamImageReferrersException_message})
-var sUnsupportedImageTypeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedImageTypeException, Members: &mUnsupportedImageTypeException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedImageTypeException})
-var sUnsupportedImageTypeException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eUnsupportedImageTypeException_message})
-var sUnsupportedUpstreamRegistryException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedUpstreamRegistryException, Members: &mUnsupportedUpstreamRegistryException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedUpstreamRegistryException})
-var sUnsupportedUpstreamRegistryException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eUnsupportedUpstreamRegistryException_message})
-var s_UpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdatedTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_UpdatedTimestamp})
-var s_UploadId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &e_UploadId})
-var sUploadNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadNotFoundException, Members: &mUploadNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUploadNotFoundException})
-var sUploadNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eUploadNotFoundException_message})
-var sUpstreamRegistry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpstreamRegistry, Members: &mUpstreamRegistry, Type: smithy.ShapeTypeEnum, Ext: &eUpstreamRegistry})
-var sUpstreamRegistry_Ecr = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ecr", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpstreamRegistry_Ecr})
-var sUpstreamRegistry_EcrPublic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EcrPublic", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpstreamRegistry_EcrPublic})
-var sUpstreamRegistry_EcrPublicPremium = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EcrPublicPremium", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpstreamRegistry_EcrPublicPremium})
-var sUpstreamRegistry_Quay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Quay", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpstreamRegistry_Quay})
-var sUpstreamRegistry_K8s = smithy.NewStaticSchema(smithy.StaticSchema{Member: "K8s", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpstreamRegistry_K8s})
-var sUpstreamRegistry_DockerHub = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DockerHub", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpstreamRegistry_DockerHub})
-var sUpstreamRegistry_GitHubContainerRegistry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GitHubContainerRegistry", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpstreamRegistry_GitHubContainerRegistry})
-var sUpstreamRegistry_AzureContainerRegistry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AzureContainerRegistry", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpstreamRegistry_AzureContainerRegistry})
-var sUpstreamRegistry_GitLabContainerRegistry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GitLabContainerRegistry", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpstreamRegistry_GitLabContainerRegistry})
-var sUpstreamRegistry_Chainguard = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Chainguard", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpstreamRegistry_Chainguard})
-var s_Url = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &e_Url})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var s_Version = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &e_Version})
-var s_VulnerabilityId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VulnerabilityId, Type: smithy.ShapeTypeString, Ext: &e_VulnerabilityId})
-var s_VulnerabilitySourceUpdateTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VulnerabilitySourceUpdateTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_VulnerabilitySourceUpdateTimestamp})
-var sVulnerablePackage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVulnerablePackage, Members: &mVulnerablePackage, Type: smithy.ShapeTypeStructure, Ext: &eVulnerablePackage})
-var sVulnerablePackage_arch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arch", ID: &i_Arch, Type: smithy.ShapeTypeString, Ext: &eVulnerablePackage_arch})
-var sVulnerablePackage_epoch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "epoch", ID: &i_Epoch, Type: smithy.ShapeTypeInteger, Ext: &eVulnerablePackage_epoch})
-var sVulnerablePackage_filePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filePath", ID: &i_FilePath, Type: smithy.ShapeTypeString, Ext: &eVulnerablePackage_filePath})
-var sVulnerablePackage_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_VulnerablePackageName, Type: smithy.ShapeTypeString, Ext: &eVulnerablePackage_name})
-var sVulnerablePackage_packageManager = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageManager", ID: &i_PackageManager, Type: smithy.ShapeTypeString, Ext: &eVulnerablePackage_packageManager})
-var sVulnerablePackage_release = smithy.NewStaticSchema(smithy.StaticSchema{Member: "release", ID: &i_Release, Type: smithy.ShapeTypeString, Ext: &eVulnerablePackage_release})
-var sVulnerablePackage_sourceLayerHash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceLayerHash", ID: &i_SourceLayerHash, Type: smithy.ShapeTypeString, Ext: &eVulnerablePackage_sourceLayerHash})
-var sVulnerablePackage_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eVulnerablePackage_version})
-var sVulnerablePackage_fixedInVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fixedInVersion", ID: &i_FixedInVersion, Type: smithy.ShapeTypeString, Ext: &eVulnerablePackage_fixedInVersion})
-var s_VulnerablePackageName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VulnerablePackageName, Type: smithy.ShapeTypeString, Ext: &e_VulnerablePackageName})
-var s_VulnerablePackagesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VulnerablePackagesList, Members: &m_VulnerablePackagesList, Type: smithy.ShapeTypeList, Ext: &e_VulnerablePackagesList})
-var s_VulnerablePackagesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVulnerablePackage, Members: &mVulnerablePackage, Type: smithy.ShapeTypeStructure, Ext: &e_VulnerablePackagesList_member})
-var sBatchCheckLayerAvailabilityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCheckLayerAvailabilityRequest, Members: &mBatchCheckLayerAvailabilityRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchCheckLayerAvailabilityRequest})
-var sBatchCheckLayerAvailabilityRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eBatchCheckLayerAvailabilityRequest_registryId})
-var sBatchCheckLayerAvailabilityRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eBatchCheckLayerAvailabilityRequest_repositoryName})
-var sBatchCheckLayerAvailabilityRequest_layerDigests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "layerDigests", ID: &i_BatchedOperationLayerDigestList, Members: &m_BatchedOperationLayerDigestList, Type: smithy.ShapeTypeList, Ext: &eBatchCheckLayerAvailabilityRequest_layerDigests})
-var sBatchCheckLayerAvailabilityResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCheckLayerAvailabilityResponse, Members: &mBatchCheckLayerAvailabilityResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchCheckLayerAvailabilityResponse})
-var sBatchCheckLayerAvailabilityResponse_layers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "layers", ID: &i_LayerList, Members: &m_LayerList, Type: smithy.ShapeTypeList, Ext: &eBatchCheckLayerAvailabilityResponse_layers})
-var sBatchCheckLayerAvailabilityResponse_failures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failures", ID: &i_LayerFailureList, Members: &m_LayerFailureList, Type: smithy.ShapeTypeList, Ext: &eBatchCheckLayerAvailabilityResponse_failures})
-var sBatchDeleteImageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteImageRequest, Members: &mBatchDeleteImageRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteImageRequest})
-var sBatchDeleteImageRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteImageRequest_registryId})
-var sBatchDeleteImageRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteImageRequest_repositoryName})
-var sBatchDeleteImageRequest_imageIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIds", ID: &i_ImageIdentifierList, Members: &m_ImageIdentifierList, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteImageRequest_imageIds})
-var sBatchDeleteImageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteImageResponse, Members: &mBatchDeleteImageResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteImageResponse})
-var sBatchDeleteImageResponse_imageIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIds", ID: &i_ImageIdentifierList, Members: &m_ImageIdentifierList, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteImageResponse_imageIds})
-var sBatchDeleteImageResponse_failures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failures", ID: &i_ImageFailureList, Members: &m_ImageFailureList, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteImageResponse_failures})
-var sBatchGetImageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetImageRequest, Members: &mBatchGetImageRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetImageRequest})
-var sBatchGetImageRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eBatchGetImageRequest_registryId})
-var sBatchGetImageRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eBatchGetImageRequest_repositoryName})
-var sBatchGetImageRequest_imageIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIds", ID: &i_ImageIdentifierList, Members: &m_ImageIdentifierList, Type: smithy.ShapeTypeList, Ext: &eBatchGetImageRequest_imageIds})
-var sBatchGetImageRequest_acceptedMediaTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acceptedMediaTypes", ID: &i_MediaTypeList, Members: &m_MediaTypeList, Type: smithy.ShapeTypeList, Ext: &eBatchGetImageRequest_acceptedMediaTypes})
-var sBatchGetImageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetImageResponse, Members: &mBatchGetImageResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetImageResponse})
-var sBatchGetImageResponse_images = smithy.NewStaticSchema(smithy.StaticSchema{Member: "images", ID: &i_ImageList, Members: &m_ImageList, Type: smithy.ShapeTypeList, Ext: &eBatchGetImageResponse_images})
-var sBatchGetImageResponse_failures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failures", ID: &i_ImageFailureList, Members: &m_ImageFailureList, Type: smithy.ShapeTypeList, Ext: &eBatchGetImageResponse_failures})
-var sBatchGetRepositoryScanningConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetRepositoryScanningConfigurationRequest, Members: &mBatchGetRepositoryScanningConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetRepositoryScanningConfigurationRequest})
-var sBatchGetRepositoryScanningConfigurationRequest_repositoryNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryNames", ID: &i_ScanningConfigurationRepositoryNameList, Members: &m_ScanningConfigurationRepositoryNameList, Type: smithy.ShapeTypeList, Ext: &eBatchGetRepositoryScanningConfigurationRequest_repositoryNames})
-var sBatchGetRepositoryScanningConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetRepositoryScanningConfigurationResponse, Members: &mBatchGetRepositoryScanningConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetRepositoryScanningConfigurationResponse})
-var sBatchGetRepositoryScanningConfigurationResponse_scanningConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scanningConfigurations", ID: &i_RepositoryScanningConfigurationList, Members: &m_RepositoryScanningConfigurationList, Type: smithy.ShapeTypeList, Ext: &eBatchGetRepositoryScanningConfigurationResponse_scanningConfigurations})
-var sBatchGetRepositoryScanningConfigurationResponse_failures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failures", ID: &i_RepositoryScanningConfigurationFailureList, Members: &m_RepositoryScanningConfigurationFailureList, Type: smithy.ShapeTypeList, Ext: &eBatchGetRepositoryScanningConfigurationResponse_failures})
-var sCompleteLayerUploadRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteLayerUploadRequest, Members: &mCompleteLayerUploadRequest, Type: smithy.ShapeTypeStructure, Ext: &eCompleteLayerUploadRequest})
-var sCompleteLayerUploadRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eCompleteLayerUploadRequest_registryId})
-var sCompleteLayerUploadRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eCompleteLayerUploadRequest_repositoryName})
-var sCompleteLayerUploadRequest_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &eCompleteLayerUploadRequest_uploadId})
-var sCompleteLayerUploadRequest_layerDigests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "layerDigests", ID: &i_LayerDigestList, Members: &m_LayerDigestList, Type: smithy.ShapeTypeList, Ext: &eCompleteLayerUploadRequest_layerDigests})
-var sCompleteLayerUploadResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteLayerUploadResponse, Members: &mCompleteLayerUploadResponse, Type: smithy.ShapeTypeStructure, Ext: &eCompleteLayerUploadResponse})
-var sCompleteLayerUploadResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eCompleteLayerUploadResponse_registryId})
-var sCompleteLayerUploadResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eCompleteLayerUploadResponse_repositoryName})
-var sCompleteLayerUploadResponse_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &eCompleteLayerUploadResponse_uploadId})
-var sCompleteLayerUploadResponse_layerDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "layerDigest", ID: &i_LayerDigest, Type: smithy.ShapeTypeString, Ext: &eCompleteLayerUploadResponse_layerDigest})
-var sCreatePullThroughCacheRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePullThroughCacheRuleRequest, Members: &mCreatePullThroughCacheRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePullThroughCacheRuleRequest})
-var sCreatePullThroughCacheRuleRequest_ecrRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ecrRepositoryPrefix", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &eCreatePullThroughCacheRuleRequest_ecrRepositoryPrefix})
-var sCreatePullThroughCacheRuleRequest_upstreamRegistryUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRegistryUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eCreatePullThroughCacheRuleRequest_upstreamRegistryUrl})
-var sCreatePullThroughCacheRuleRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eCreatePullThroughCacheRuleRequest_registryId})
-var sCreatePullThroughCacheRuleRequest_upstreamRegistry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRegistry", ID: &iUpstreamRegistry, Members: &mUpstreamRegistry, Type: smithy.ShapeTypeEnum, Ext: &eCreatePullThroughCacheRuleRequest_upstreamRegistry})
-var sCreatePullThroughCacheRuleRequest_credentialArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialArn", ID: &i_CredentialArn, Type: smithy.ShapeTypeString, Ext: &eCreatePullThroughCacheRuleRequest_credentialArn})
-var sCreatePullThroughCacheRuleRequest_customRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreatePullThroughCacheRuleRequest_customRoleArn})
-var sCreatePullThroughCacheRuleRequest_upstreamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreatePullThroughCacheRuleRequest_upstreamRoleArn})
-var sCreatePullThroughCacheRuleRequest_upstreamRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRepositoryPrefix", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &eCreatePullThroughCacheRuleRequest_upstreamRepositoryPrefix})
-var sCreatePullThroughCacheRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePullThroughCacheRuleResponse, Members: &mCreatePullThroughCacheRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePullThroughCacheRuleResponse})
-var sCreatePullThroughCacheRuleResponse_ecrRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ecrRepositoryPrefix", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &eCreatePullThroughCacheRuleResponse_ecrRepositoryPrefix})
-var sCreatePullThroughCacheRuleResponse_upstreamRegistryUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRegistryUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eCreatePullThroughCacheRuleResponse_upstreamRegistryUrl})
-var sCreatePullThroughCacheRuleResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreationTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreatePullThroughCacheRuleResponse_createdAt})
-var sCreatePullThroughCacheRuleResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eCreatePullThroughCacheRuleResponse_registryId})
-var sCreatePullThroughCacheRuleResponse_upstreamRegistry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRegistry", ID: &iUpstreamRegistry, Members: &mUpstreamRegistry, Type: smithy.ShapeTypeEnum, Ext: &eCreatePullThroughCacheRuleResponse_upstreamRegistry})
-var sCreatePullThroughCacheRuleResponse_credentialArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialArn", ID: &i_CredentialArn, Type: smithy.ShapeTypeString, Ext: &eCreatePullThroughCacheRuleResponse_credentialArn})
-var sCreatePullThroughCacheRuleResponse_customRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreatePullThroughCacheRuleResponse_customRoleArn})
-var sCreatePullThroughCacheRuleResponse_upstreamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreatePullThroughCacheRuleResponse_upstreamRoleArn})
-var sCreatePullThroughCacheRuleResponse_upstreamRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRepositoryPrefix", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &eCreatePullThroughCacheRuleResponse_upstreamRepositoryPrefix})
-var sCreateRepositoryCreationTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRepositoryCreationTemplateRequest, Members: &mCreateRepositoryCreationTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRepositoryCreationTemplateRequest})
-var sCreateRepositoryCreationTemplateRequest_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_Prefix, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryCreationTemplateRequest_prefix})
-var sCreateRepositoryCreationTemplateRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_RepositoryTemplateDescription, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryCreationTemplateRequest_description})
-var sCreateRepositoryCreationTemplateRequest_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfigurationForRepositoryCreationTemplate, Members: &mEncryptionConfigurationForRepositoryCreationTemplate, Type: smithy.ShapeTypeStructure, Ext: &eCreateRepositoryCreationTemplateRequest_encryptionConfiguration})
-var sCreateRepositoryCreationTemplateRequest_resourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceTags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateRepositoryCreationTemplateRequest_resourceTags})
-var sCreateRepositoryCreationTemplateRequest_imageTagMutability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTagMutability", ID: &iImageTagMutability, Members: &mImageTagMutability, Type: smithy.ShapeTypeEnum, Ext: &eCreateRepositoryCreationTemplateRequest_imageTagMutability})
-var sCreateRepositoryCreationTemplateRequest_imageTagMutabilityExclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTagMutabilityExclusionFilters", ID: &i_ImageTagMutabilityExclusionFilters, Members: &m_ImageTagMutabilityExclusionFilters, Type: smithy.ShapeTypeList, Ext: &eCreateRepositoryCreationTemplateRequest_imageTagMutabilityExclusionFilters})
-var sCreateRepositoryCreationTemplateRequest_repositoryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryPolicy", ID: &i_RepositoryPolicyText, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryCreationTemplateRequest_repositoryPolicy})
-var sCreateRepositoryCreationTemplateRequest_lifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecyclePolicy", ID: &i_LifecyclePolicyTextForRepositoryCreationTemplate, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryCreationTemplateRequest_lifecyclePolicy})
-var sCreateRepositoryCreationTemplateRequest_appliedFor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appliedFor", ID: &i_RCTAppliedForList, Members: &m_RCTAppliedForList, Type: smithy.ShapeTypeList, Ext: &eCreateRepositoryCreationTemplateRequest_appliedFor})
-var sCreateRepositoryCreationTemplateRequest_customRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryCreationTemplateRequest_customRoleArn})
-var sCreateRepositoryCreationTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRepositoryCreationTemplateResponse, Members: &mCreateRepositoryCreationTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRepositoryCreationTemplateResponse})
-var sCreateRepositoryCreationTemplateResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryCreationTemplateResponse_registryId})
-var sCreateRepositoryCreationTemplateResponse_repositoryCreationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryCreationTemplate", ID: &iRepositoryCreationTemplate, Members: &mRepositoryCreationTemplate, Type: smithy.ShapeTypeStructure, Ext: &eCreateRepositoryCreationTemplateResponse_repositoryCreationTemplate})
-var sCreateRepositoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRepositoryRequest, Members: &mCreateRepositoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRepositoryRequest})
-var sCreateRepositoryRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryRequest_registryId})
-var sCreateRepositoryRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryRequest_repositoryName})
-var sCreateRepositoryRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateRepositoryRequest_tags})
-var sCreateRepositoryRequest_imageTagMutability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTagMutability", ID: &iImageTagMutability, Members: &mImageTagMutability, Type: smithy.ShapeTypeEnum, Ext: &eCreateRepositoryRequest_imageTagMutability})
-var sCreateRepositoryRequest_imageTagMutabilityExclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTagMutabilityExclusionFilters", ID: &i_ImageTagMutabilityExclusionFilters, Members: &m_ImageTagMutabilityExclusionFilters, Type: smithy.ShapeTypeList, Ext: &eCreateRepositoryRequest_imageTagMutabilityExclusionFilters})
-var sCreateRepositoryRequest_imageScanningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageScanningConfiguration", ID: &iImageScanningConfiguration, Members: &mImageScanningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateRepositoryRequest_imageScanningConfiguration})
-var sCreateRepositoryRequest_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateRepositoryRequest_encryptionConfiguration})
-var sCreateRepositoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRepositoryResponse, Members: &mCreateRepositoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRepositoryResponse})
-var sCreateRepositoryResponse_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &iRepository, Members: &mRepository, Type: smithy.ShapeTypeStructure, Ext: &eCreateRepositoryResponse_repository})
-var sDeleteLifecyclePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLifecyclePolicyRequest, Members: &mDeleteLifecyclePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLifecyclePolicyRequest})
-var sDeleteLifecyclePolicyRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDeleteLifecyclePolicyRequest_registryId})
-var sDeleteLifecyclePolicyRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eDeleteLifecyclePolicyRequest_repositoryName})
-var sDeleteLifecyclePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLifecyclePolicyResponse, Members: &mDeleteLifecyclePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLifecyclePolicyResponse})
-var sDeleteLifecyclePolicyResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDeleteLifecyclePolicyResponse_registryId})
-var sDeleteLifecyclePolicyResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eDeleteLifecyclePolicyResponse_repositoryName})
-var sDeleteLifecyclePolicyResponse_lifecyclePolicyText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecyclePolicyText", ID: &i_LifecyclePolicyText, Type: smithy.ShapeTypeString, Ext: &eDeleteLifecyclePolicyResponse_lifecyclePolicyText})
-var sDeleteLifecyclePolicyResponse_lastEvaluatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastEvaluatedAt", ID: &i_EvaluationTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeleteLifecyclePolicyResponse_lastEvaluatedAt})
-var sDeletePullThroughCacheRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePullThroughCacheRuleRequest, Members: &mDeletePullThroughCacheRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePullThroughCacheRuleRequest})
-var sDeletePullThroughCacheRuleRequest_ecrRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ecrRepositoryPrefix", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &eDeletePullThroughCacheRuleRequest_ecrRepositoryPrefix})
-var sDeletePullThroughCacheRuleRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDeletePullThroughCacheRuleRequest_registryId})
-var sDeletePullThroughCacheRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePullThroughCacheRuleResponse, Members: &mDeletePullThroughCacheRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeletePullThroughCacheRuleResponse})
-var sDeletePullThroughCacheRuleResponse_ecrRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ecrRepositoryPrefix", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &eDeletePullThroughCacheRuleResponse_ecrRepositoryPrefix})
-var sDeletePullThroughCacheRuleResponse_upstreamRegistryUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRegistryUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eDeletePullThroughCacheRuleResponse_upstreamRegistryUrl})
-var sDeletePullThroughCacheRuleResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreationTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeletePullThroughCacheRuleResponse_createdAt})
-var sDeletePullThroughCacheRuleResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDeletePullThroughCacheRuleResponse_registryId})
-var sDeletePullThroughCacheRuleResponse_credentialArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialArn", ID: &i_CredentialArn, Type: smithy.ShapeTypeString, Ext: &eDeletePullThroughCacheRuleResponse_credentialArn})
-var sDeletePullThroughCacheRuleResponse_customRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &eDeletePullThroughCacheRuleResponse_customRoleArn})
-var sDeletePullThroughCacheRuleResponse_upstreamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &eDeletePullThroughCacheRuleResponse_upstreamRoleArn})
-var sDeletePullThroughCacheRuleResponse_upstreamRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRepositoryPrefix", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &eDeletePullThroughCacheRuleResponse_upstreamRepositoryPrefix})
-var sDeleteRegistryPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRegistryPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRegistryPolicyRequest})
-var sDeleteRegistryPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRegistryPolicyResponse, Members: &mDeleteRegistryPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRegistryPolicyResponse})
-var sDeleteRegistryPolicyResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDeleteRegistryPolicyResponse_registryId})
-var sDeleteRegistryPolicyResponse_policyText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyText", ID: &i_RegistryPolicyText, Type: smithy.ShapeTypeString, Ext: &eDeleteRegistryPolicyResponse_policyText})
-var sDeleteRepositoryCreationTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepositoryCreationTemplateRequest, Members: &mDeleteRepositoryCreationTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryCreationTemplateRequest})
-var sDeleteRepositoryCreationTemplateRequest_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_Prefix, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryCreationTemplateRequest_prefix})
-var sDeleteRepositoryCreationTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepositoryCreationTemplateResponse, Members: &mDeleteRepositoryCreationTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryCreationTemplateResponse})
-var sDeleteRepositoryCreationTemplateResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryCreationTemplateResponse_registryId})
-var sDeleteRepositoryCreationTemplateResponse_repositoryCreationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryCreationTemplate", ID: &iRepositoryCreationTemplate, Members: &mRepositoryCreationTemplate, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryCreationTemplateResponse_repositoryCreationTemplate})
-var sDeleteRepositoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepositoryRequest, Members: &mDeleteRepositoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryRequest})
-var sDeleteRepositoryRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryRequest_registryId})
-var sDeleteRepositoryRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryRequest_repositoryName})
-var sDeleteRepositoryRequest_force = smithy.NewStaticSchema(smithy.StaticSchema{Member: "force", ID: &i_ForceFlag, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteRepositoryRequest_force})
-var sDeleteRepositoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepositoryResponse, Members: &mDeleteRepositoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryResponse})
-var sDeleteRepositoryResponse_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &iRepository, Members: &mRepository, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryResponse_repository})
-var sDeleteRepositoryPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepositoryPolicyRequest, Members: &mDeleteRepositoryPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryPolicyRequest})
-var sDeleteRepositoryPolicyRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryPolicyRequest_registryId})
-var sDeleteRepositoryPolicyRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryPolicyRequest_repositoryName})
-var sDeleteRepositoryPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepositoryPolicyResponse, Members: &mDeleteRepositoryPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryPolicyResponse})
-var sDeleteRepositoryPolicyResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryPolicyResponse_registryId})
-var sDeleteRepositoryPolicyResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryPolicyResponse_repositoryName})
-var sDeleteRepositoryPolicyResponse_policyText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyText", ID: &i_RepositoryPolicyText, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryPolicyResponse_policyText})
-var sDeleteSigningConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSigningConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSigningConfigurationRequest})
-var sDeleteSigningConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSigningConfigurationResponse, Members: &mDeleteSigningConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSigningConfigurationResponse})
-var sDeleteSigningConfigurationResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDeleteSigningConfigurationResponse_registryId})
-var sDeleteSigningConfigurationResponse_signingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingConfiguration", ID: &iSigningConfiguration, Members: &mSigningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSigningConfigurationResponse_signingConfiguration})
-var sDeregisterPullTimeUpdateExclusionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterPullTimeUpdateExclusionRequest, Members: &mDeregisterPullTimeUpdateExclusionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterPullTimeUpdateExclusionRequest})
-var sDeregisterPullTimeUpdateExclusionRequest_principalArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principalArn", ID: &i_PrincipalArn, Type: smithy.ShapeTypeString, Ext: &eDeregisterPullTimeUpdateExclusionRequest_principalArn})
-var sDeregisterPullTimeUpdateExclusionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterPullTimeUpdateExclusionResponse, Members: &mDeregisterPullTimeUpdateExclusionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterPullTimeUpdateExclusionResponse})
-var sDeregisterPullTimeUpdateExclusionResponse_principalArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principalArn", ID: &i_PrincipalArn, Type: smithy.ShapeTypeString, Ext: &eDeregisterPullTimeUpdateExclusionResponse_principalArn})
-var sDescribeImageReplicationStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImageReplicationStatusRequest, Members: &mDescribeImageReplicationStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageReplicationStatusRequest})
-var sDescribeImageReplicationStatusRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eDescribeImageReplicationStatusRequest_repositoryName})
-var sDescribeImageReplicationStatusRequest_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &iImageIdentifier, Members: &mImageIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageReplicationStatusRequest_imageId})
-var sDescribeImageReplicationStatusRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDescribeImageReplicationStatusRequest_registryId})
-var sDescribeImageReplicationStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImageReplicationStatusResponse, Members: &mDescribeImageReplicationStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageReplicationStatusResponse})
-var sDescribeImageReplicationStatusResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eDescribeImageReplicationStatusResponse_repositoryName})
-var sDescribeImageReplicationStatusResponse_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &iImageIdentifier, Members: &mImageIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageReplicationStatusResponse_imageId})
-var sDescribeImageReplicationStatusResponse_replicationStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationStatuses", ID: &i_ImageReplicationStatusList, Members: &m_ImageReplicationStatusList, Type: smithy.ShapeTypeList, Ext: &eDescribeImageReplicationStatusResponse_replicationStatuses})
-var sDescribeImageScanFindingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImageScanFindingsRequest, Members: &mDescribeImageScanFindingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageScanFindingsRequest})
-var sDescribeImageScanFindingsRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDescribeImageScanFindingsRequest_registryId})
-var sDescribeImageScanFindingsRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eDescribeImageScanFindingsRequest_repositoryName})
-var sDescribeImageScanFindingsRequest_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &iImageIdentifier, Members: &mImageIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageScanFindingsRequest_imageId})
-var sDescribeImageScanFindingsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeImageScanFindingsRequest_nextToken})
-var sDescribeImageScanFindingsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeImageScanFindingsRequest_maxResults})
-var sDescribeImageScanFindingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImageScanFindingsResponse, Members: &mDescribeImageScanFindingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageScanFindingsResponse})
-var sDescribeImageScanFindingsResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDescribeImageScanFindingsResponse_registryId})
-var sDescribeImageScanFindingsResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eDescribeImageScanFindingsResponse_repositoryName})
-var sDescribeImageScanFindingsResponse_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &iImageIdentifier, Members: &mImageIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageScanFindingsResponse_imageId})
-var sDescribeImageScanFindingsResponse_imageScanStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageScanStatus", ID: &iImageScanStatus, Members: &mImageScanStatus, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageScanFindingsResponse_imageScanStatus})
-var sDescribeImageScanFindingsResponse_imageScanFindings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageScanFindings", ID: &iImageScanFindings, Members: &mImageScanFindings, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageScanFindingsResponse_imageScanFindings})
-var sDescribeImageScanFindingsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeImageScanFindingsResponse_nextToken})
-var sDescribeImageSigningStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImageSigningStatusRequest, Members: &mDescribeImageSigningStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageSigningStatusRequest})
-var sDescribeImageSigningStatusRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eDescribeImageSigningStatusRequest_repositoryName})
-var sDescribeImageSigningStatusRequest_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &iImageIdentifier, Members: &mImageIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageSigningStatusRequest_imageId})
-var sDescribeImageSigningStatusRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDescribeImageSigningStatusRequest_registryId})
-var sDescribeImageSigningStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImageSigningStatusResponse, Members: &mDescribeImageSigningStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageSigningStatusResponse})
-var sDescribeImageSigningStatusResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eDescribeImageSigningStatusResponse_repositoryName})
-var sDescribeImageSigningStatusResponse_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &iImageIdentifier, Members: &mImageIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageSigningStatusResponse_imageId})
-var sDescribeImageSigningStatusResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDescribeImageSigningStatusResponse_registryId})
-var sDescribeImageSigningStatusResponse_signingStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingStatuses", ID: &i_ImageSigningStatusList, Members: &m_ImageSigningStatusList, Type: smithy.ShapeTypeList, Ext: &eDescribeImageSigningStatusResponse_signingStatuses})
-var sDescribeImagesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImagesRequest, Members: &mDescribeImagesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImagesRequest})
-var sDescribeImagesRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDescribeImagesRequest_registryId})
-var sDescribeImagesRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eDescribeImagesRequest_repositoryName})
-var sDescribeImagesRequest_imageIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIds", ID: &i_ImageIdentifierList, Members: &m_ImageIdentifierList, Type: smithy.ShapeTypeList, Ext: &eDescribeImagesRequest_imageIds})
-var sDescribeImagesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeImagesRequest_nextToken})
-var sDescribeImagesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeImagesRequest_maxResults})
-var sDescribeImagesRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iDescribeImagesFilter, Members: &mDescribeImagesFilter, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImagesRequest_filter})
-var sDescribeImagesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImagesResponse, Members: &mDescribeImagesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImagesResponse})
-var sDescribeImagesResponse_imageDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageDetails", ID: &i_ImageDetailList, Members: &m_ImageDetailList, Type: smithy.ShapeTypeList, Ext: &eDescribeImagesResponse_imageDetails})
-var sDescribeImagesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeImagesResponse_nextToken})
-var sDescribePullThroughCacheRulesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePullThroughCacheRulesRequest, Members: &mDescribePullThroughCacheRulesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribePullThroughCacheRulesRequest})
-var sDescribePullThroughCacheRulesRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDescribePullThroughCacheRulesRequest_registryId})
-var sDescribePullThroughCacheRulesRequest_ecrRepositoryPrefixes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ecrRepositoryPrefixes", ID: &i_PullThroughCacheRuleRepositoryPrefixList, Members: &m_PullThroughCacheRuleRepositoryPrefixList, Type: smithy.ShapeTypeList, Ext: &eDescribePullThroughCacheRulesRequest_ecrRepositoryPrefixes})
-var sDescribePullThroughCacheRulesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribePullThroughCacheRulesRequest_nextToken})
-var sDescribePullThroughCacheRulesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribePullThroughCacheRulesRequest_maxResults})
-var sDescribePullThroughCacheRulesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePullThroughCacheRulesResponse, Members: &mDescribePullThroughCacheRulesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribePullThroughCacheRulesResponse})
-var sDescribePullThroughCacheRulesResponse_pullThroughCacheRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pullThroughCacheRules", ID: &i_PullThroughCacheRuleList, Members: &m_PullThroughCacheRuleList, Type: smithy.ShapeTypeList, Ext: &eDescribePullThroughCacheRulesResponse_pullThroughCacheRules})
-var sDescribePullThroughCacheRulesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribePullThroughCacheRulesResponse_nextToken})
-var sDescribeRegistryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRegistryRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRegistryRequest})
-var sDescribeRegistryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRegistryResponse, Members: &mDescribeRegistryResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRegistryResponse})
-var sDescribeRegistryResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDescribeRegistryResponse_registryId})
-var sDescribeRegistryResponse_replicationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationConfiguration", ID: &iReplicationConfiguration, Members: &mReplicationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRegistryResponse_replicationConfiguration})
-var sDescribeReplicationBackfillResultsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeReplicationBackfillResultsRequest, Members: &mDescribeReplicationBackfillResultsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeReplicationBackfillResultsRequest})
-var sDescribeReplicationBackfillResultsRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDescribeReplicationBackfillResultsRequest_registryId})
-var sDescribeReplicationBackfillResultsRequest_replicationBackfillId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationBackfillId", ID: &i_ReplicationBackfillId, Type: smithy.ShapeTypeString, Ext: &eDescribeReplicationBackfillResultsRequest_replicationBackfillId})
-var sDescribeReplicationBackfillResultsRequest_resultStatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resultStatusFilter", ID: &iReplicationBackfillResultStatus, Members: &mReplicationBackfillResultStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeReplicationBackfillResultsRequest_resultStatusFilter})
-var sDescribeReplicationBackfillResultsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeReplicationBackfillResultsRequest_maxResults})
-var sDescribeReplicationBackfillResultsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeReplicationBackfillResultsRequest_nextToken})
-var sDescribeReplicationBackfillResultsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeReplicationBackfillResultsResponse, Members: &mDescribeReplicationBackfillResultsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeReplicationBackfillResultsResponse})
-var sDescribeReplicationBackfillResultsResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDescribeReplicationBackfillResultsResponse_registryId})
-var sDescribeReplicationBackfillResultsResponse_replicationBackfillId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationBackfillId", ID: &i_ReplicationBackfillId, Type: smithy.ShapeTypeString, Ext: &eDescribeReplicationBackfillResultsResponse_replicationBackfillId})
-var sDescribeReplicationBackfillResultsResponse_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &iReplicationDestination, Members: &mReplicationDestination, Type: smithy.ShapeTypeStructure, Ext: &eDescribeReplicationBackfillResultsResponse_destination})
-var sDescribeReplicationBackfillResultsResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iReplicationBackfillStatus, Members: &mReplicationBackfillStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeReplicationBackfillResultsResponse_status})
-var sDescribeReplicationBackfillResultsResponse_failureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCode", ID: &i_ReplicationBackfillError, Type: smithy.ShapeTypeString, Ext: &eDescribeReplicationBackfillResultsResponse_failureCode})
-var sDescribeReplicationBackfillResultsResponse_progress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "progress", ID: &iReplicationBackfillProgress, Members: &mReplicationBackfillProgress, Type: smithy.ShapeTypeStructure, Ext: &eDescribeReplicationBackfillResultsResponse_progress})
-var sDescribeReplicationBackfillResultsResponse_results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "results", ID: &i_ReplicationBackfillResultList, Members: &m_ReplicationBackfillResultList, Type: smithy.ShapeTypeList, Ext: &eDescribeReplicationBackfillResultsResponse_results})
-var sDescribeReplicationBackfillResultsResponse_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeReplicationBackfillResultsResponse_startedAt})
-var sDescribeReplicationBackfillResultsResponse_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeReplicationBackfillResultsResponse_endedAt})
-var sDescribeReplicationBackfillResultsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeReplicationBackfillResultsResponse_nextToken})
-var sDescribeRepositoriesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRepositoriesRequest, Members: &mDescribeRepositoriesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRepositoriesRequest})
-var sDescribeRepositoriesRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDescribeRepositoriesRequest_registryId})
-var sDescribeRepositoriesRequest_repositoryNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryNames", ID: &i_RepositoryNameList, Members: &m_RepositoryNameList, Type: smithy.ShapeTypeList, Ext: &eDescribeRepositoriesRequest_repositoryNames})
-var sDescribeRepositoriesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeRepositoriesRequest_nextToken})
-var sDescribeRepositoriesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeRepositoriesRequest_maxResults})
-var sDescribeRepositoriesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRepositoriesResponse, Members: &mDescribeRepositoriesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRepositoriesResponse})
-var sDescribeRepositoriesResponse_repositories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositories", ID: &i_RepositoryList, Members: &m_RepositoryList, Type: smithy.ShapeTypeList, Ext: &eDescribeRepositoriesResponse_repositories})
-var sDescribeRepositoriesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeRepositoriesResponse_nextToken})
-var sDescribeRepositoryCreationTemplatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRepositoryCreationTemplatesRequest, Members: &mDescribeRepositoryCreationTemplatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRepositoryCreationTemplatesRequest})
-var sDescribeRepositoryCreationTemplatesRequest_prefixes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefixes", ID: &i_PrefixList, Members: &m_PrefixList, Type: smithy.ShapeTypeList, Ext: &eDescribeRepositoryCreationTemplatesRequest_prefixes})
-var sDescribeRepositoryCreationTemplatesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeRepositoryCreationTemplatesRequest_nextToken})
-var sDescribeRepositoryCreationTemplatesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeRepositoryCreationTemplatesRequest_maxResults})
-var sDescribeRepositoryCreationTemplatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRepositoryCreationTemplatesResponse, Members: &mDescribeRepositoryCreationTemplatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRepositoryCreationTemplatesResponse})
-var sDescribeRepositoryCreationTemplatesResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eDescribeRepositoryCreationTemplatesResponse_registryId})
-var sDescribeRepositoryCreationTemplatesResponse_repositoryCreationTemplates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryCreationTemplates", ID: &i_RepositoryCreationTemplateList, Members: &m_RepositoryCreationTemplateList, Type: smithy.ShapeTypeList, Ext: &eDescribeRepositoryCreationTemplatesResponse_repositoryCreationTemplates})
-var sDescribeRepositoryCreationTemplatesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeRepositoryCreationTemplatesResponse_nextToken})
-var sGetAccountSettingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountSettingRequest, Members: &mGetAccountSettingRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountSettingRequest})
-var sGetAccountSettingRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AccountSettingName, Type: smithy.ShapeTypeString, Ext: &eGetAccountSettingRequest_name})
-var sGetAccountSettingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountSettingResponse, Members: &mGetAccountSettingResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountSettingResponse})
-var sGetAccountSettingResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AccountSettingName, Type: smithy.ShapeTypeString, Ext: &eGetAccountSettingResponse_name})
-var sGetAccountSettingResponse_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_AccountSettingName, Type: smithy.ShapeTypeString, Ext: &eGetAccountSettingResponse_value})
-var sGetAuthorizationTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAuthorizationTokenRequest, Members: &mGetAuthorizationTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAuthorizationTokenRequest})
-var sGetAuthorizationTokenRequest_registryIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryIds", ID: &i_GetAuthorizationTokenRegistryIdList, Members: &m_GetAuthorizationTokenRegistryIdList, Type: smithy.ShapeTypeList, Ext: &eGetAuthorizationTokenRequest_registryIds})
-var sGetAuthorizationTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAuthorizationTokenResponse, Members: &mGetAuthorizationTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAuthorizationTokenResponse})
-var sGetAuthorizationTokenResponse_authorizationData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorizationData", ID: &i_AuthorizationDataList, Members: &m_AuthorizationDataList, Type: smithy.ShapeTypeList, Ext: &eGetAuthorizationTokenResponse_authorizationData})
-var sGetDownloadUrlForLayerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDownloadUrlForLayerRequest, Members: &mGetDownloadUrlForLayerRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDownloadUrlForLayerRequest})
-var sGetDownloadUrlForLayerRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eGetDownloadUrlForLayerRequest_registryId})
-var sGetDownloadUrlForLayerRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eGetDownloadUrlForLayerRequest_repositoryName})
-var sGetDownloadUrlForLayerRequest_layerDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "layerDigest", ID: &i_LayerDigest, Type: smithy.ShapeTypeString, Ext: &eGetDownloadUrlForLayerRequest_layerDigest})
-var sGetDownloadUrlForLayerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDownloadUrlForLayerResponse, Members: &mGetDownloadUrlForLayerResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDownloadUrlForLayerResponse})
-var sGetDownloadUrlForLayerResponse_downloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "downloadUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eGetDownloadUrlForLayerResponse_downloadUrl})
-var sGetDownloadUrlForLayerResponse_layerDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "layerDigest", ID: &i_LayerDigest, Type: smithy.ShapeTypeString, Ext: &eGetDownloadUrlForLayerResponse_layerDigest})
-var sGetLifecyclePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLifecyclePolicyRequest, Members: &mGetLifecyclePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetLifecyclePolicyRequest})
-var sGetLifecyclePolicyRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eGetLifecyclePolicyRequest_registryId})
-var sGetLifecyclePolicyRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eGetLifecyclePolicyRequest_repositoryName})
-var sGetLifecyclePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLifecyclePolicyResponse, Members: &mGetLifecyclePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetLifecyclePolicyResponse})
-var sGetLifecyclePolicyResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eGetLifecyclePolicyResponse_registryId})
-var sGetLifecyclePolicyResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eGetLifecyclePolicyResponse_repositoryName})
-var sGetLifecyclePolicyResponse_lifecyclePolicyText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecyclePolicyText", ID: &i_LifecyclePolicyText, Type: smithy.ShapeTypeString, Ext: &eGetLifecyclePolicyResponse_lifecyclePolicyText})
-var sGetLifecyclePolicyResponse_lastEvaluatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastEvaluatedAt", ID: &i_EvaluationTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetLifecyclePolicyResponse_lastEvaluatedAt})
-var sGetLifecyclePolicyPreviewRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLifecyclePolicyPreviewRequest, Members: &mGetLifecyclePolicyPreviewRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetLifecyclePolicyPreviewRequest})
-var sGetLifecyclePolicyPreviewRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eGetLifecyclePolicyPreviewRequest_registryId})
-var sGetLifecyclePolicyPreviewRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eGetLifecyclePolicyPreviewRequest_repositoryName})
-var sGetLifecyclePolicyPreviewRequest_imageIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIds", ID: &i_ImageIdentifierList, Members: &m_ImageIdentifierList, Type: smithy.ShapeTypeList, Ext: &eGetLifecyclePolicyPreviewRequest_imageIds})
-var sGetLifecyclePolicyPreviewRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetLifecyclePolicyPreviewRequest_nextToken})
-var sGetLifecyclePolicyPreviewRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_LifecyclePreviewMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetLifecyclePolicyPreviewRequest_maxResults})
-var sGetLifecyclePolicyPreviewRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iLifecyclePolicyPreviewFilter, Members: &mLifecyclePolicyPreviewFilter, Type: smithy.ShapeTypeStructure, Ext: &eGetLifecyclePolicyPreviewRequest_filter})
-var sGetLifecyclePolicyPreviewResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLifecyclePolicyPreviewResponse, Members: &mGetLifecyclePolicyPreviewResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetLifecyclePolicyPreviewResponse})
-var sGetLifecyclePolicyPreviewResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eGetLifecyclePolicyPreviewResponse_registryId})
-var sGetLifecyclePolicyPreviewResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eGetLifecyclePolicyPreviewResponse_repositoryName})
-var sGetLifecyclePolicyPreviewResponse_lifecyclePolicyText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecyclePolicyText", ID: &i_LifecyclePolicyText, Type: smithy.ShapeTypeString, Ext: &eGetLifecyclePolicyPreviewResponse_lifecyclePolicyText})
-var sGetLifecyclePolicyPreviewResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLifecyclePolicyPreviewStatus, Members: &mLifecyclePolicyPreviewStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetLifecyclePolicyPreviewResponse_status})
-var sGetLifecyclePolicyPreviewResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetLifecyclePolicyPreviewResponse_nextToken})
-var sGetLifecyclePolicyPreviewResponse_previewResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "previewResults", ID: &i_LifecyclePolicyPreviewResultList, Members: &m_LifecyclePolicyPreviewResultList, Type: smithy.ShapeTypeList, Ext: &eGetLifecyclePolicyPreviewResponse_previewResults})
-var sGetLifecyclePolicyPreviewResponse_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iLifecyclePolicyPreviewSummary, Members: &mLifecyclePolicyPreviewSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetLifecyclePolicyPreviewResponse_summary})
-var sGetRegistryPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegistryPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRegistryPolicyRequest})
-var sGetRegistryPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegistryPolicyResponse, Members: &mGetRegistryPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRegistryPolicyResponse})
-var sGetRegistryPolicyResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eGetRegistryPolicyResponse_registryId})
-var sGetRegistryPolicyResponse_policyText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyText", ID: &i_RegistryPolicyText, Type: smithy.ShapeTypeString, Ext: &eGetRegistryPolicyResponse_policyText})
-var sGetRegistryScanningConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegistryScanningConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRegistryScanningConfigurationRequest})
-var sGetRegistryScanningConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegistryScanningConfigurationResponse, Members: &mGetRegistryScanningConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRegistryScanningConfigurationResponse})
-var sGetRegistryScanningConfigurationResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eGetRegistryScanningConfigurationResponse_registryId})
-var sGetRegistryScanningConfigurationResponse_scanningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scanningConfiguration", ID: &iRegistryScanningConfiguration, Members: &mRegistryScanningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetRegistryScanningConfigurationResponse_scanningConfiguration})
-var sGetRepositoryPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRepositoryPolicyRequest, Members: &mGetRepositoryPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRepositoryPolicyRequest})
-var sGetRepositoryPolicyRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eGetRepositoryPolicyRequest_registryId})
-var sGetRepositoryPolicyRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eGetRepositoryPolicyRequest_repositoryName})
-var sGetRepositoryPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRepositoryPolicyResponse, Members: &mGetRepositoryPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRepositoryPolicyResponse})
-var sGetRepositoryPolicyResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eGetRepositoryPolicyResponse_registryId})
-var sGetRepositoryPolicyResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eGetRepositoryPolicyResponse_repositoryName})
-var sGetRepositoryPolicyResponse_policyText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyText", ID: &i_RepositoryPolicyText, Type: smithy.ShapeTypeString, Ext: &eGetRepositoryPolicyResponse_policyText})
-var sGetSigningConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSigningConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSigningConfigurationRequest})
-var sGetSigningConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSigningConfigurationResponse, Members: &mGetSigningConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSigningConfigurationResponse})
-var sGetSigningConfigurationResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eGetSigningConfigurationResponse_registryId})
-var sGetSigningConfigurationResponse_signingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingConfiguration", ID: &iSigningConfiguration, Members: &mSigningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetSigningConfigurationResponse_signingConfiguration})
-var sInitiateLayerUploadRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitiateLayerUploadRequest, Members: &mInitiateLayerUploadRequest, Type: smithy.ShapeTypeStructure, Ext: &eInitiateLayerUploadRequest})
-var sInitiateLayerUploadRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eInitiateLayerUploadRequest_registryId})
-var sInitiateLayerUploadRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eInitiateLayerUploadRequest_repositoryName})
-var sInitiateLayerUploadResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitiateLayerUploadResponse, Members: &mInitiateLayerUploadResponse, Type: smithy.ShapeTypeStructure, Ext: &eInitiateLayerUploadResponse})
-var sInitiateLayerUploadResponse_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &eInitiateLayerUploadResponse_uploadId})
-var sInitiateLayerUploadResponse_partSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partSize", ID: &i_PartSize, Type: smithy.ShapeTypeLong, Ext: &eInitiateLayerUploadResponse_partSize})
-var sListImageReferrersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImageReferrersRequest, Members: &mListImageReferrersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListImageReferrersRequest})
-var sListImageReferrersRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eListImageReferrersRequest_registryId})
-var sListImageReferrersRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eListImageReferrersRequest_repositoryName})
-var sListImageReferrersRequest_subjectId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subjectId", ID: &iSubjectIdentifier, Members: &mSubjectIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eListImageReferrersRequest_subjectId})
-var sListImageReferrersRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iListImageReferrersFilter, Members: &mListImageReferrersFilter, Type: smithy.ShapeTypeStructure, Ext: &eListImageReferrersRequest_filter})
-var sListImageReferrersRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListImageReferrersRequest_nextToken})
-var sListImageReferrersRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_FiftyMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListImageReferrersRequest_maxResults})
-var sListImageReferrersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImageReferrersResponse, Members: &mListImageReferrersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListImageReferrersResponse})
-var sListImageReferrersResponse_referrers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "referrers", ID: &i_ImageReferrerList, Members: &m_ImageReferrerList, Type: smithy.ShapeTypeList, Ext: &eListImageReferrersResponse_referrers})
-var sListImageReferrersResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListImageReferrersResponse_nextToken})
-var sListImagesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImagesRequest, Members: &mListImagesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListImagesRequest})
-var sListImagesRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eListImagesRequest_registryId})
-var sListImagesRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eListImagesRequest_repositoryName})
-var sListImagesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListImagesRequest_nextToken})
-var sListImagesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListImagesRequest_maxResults})
-var sListImagesRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iListImagesFilter, Members: &mListImagesFilter, Type: smithy.ShapeTypeStructure, Ext: &eListImagesRequest_filter})
-var sListImagesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImagesResponse, Members: &mListImagesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListImagesResponse})
-var sListImagesResponse_imageIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageIds", ID: &i_ImageIdentifierList, Members: &m_ImageIdentifierList, Type: smithy.ShapeTypeList, Ext: &eListImagesResponse_imageIds})
-var sListImagesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListImagesResponse_nextToken})
-var sListPullTimeUpdateExclusionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPullTimeUpdateExclusionsRequest, Members: &mListPullTimeUpdateExclusionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPullTimeUpdateExclusionsRequest})
-var sListPullTimeUpdateExclusionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListPullTimeUpdateExclusionsRequest_maxResults})
-var sListPullTimeUpdateExclusionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPullTimeUpdateExclusionsRequest_nextToken})
-var sListPullTimeUpdateExclusionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPullTimeUpdateExclusionsResponse, Members: &mListPullTimeUpdateExclusionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPullTimeUpdateExclusionsResponse})
-var sListPullTimeUpdateExclusionsResponse_pullTimeUpdateExclusions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pullTimeUpdateExclusions", ID: &i_PullTimeUpdateExclusionList, Members: &m_PullTimeUpdateExclusionList, Type: smithy.ShapeTypeList, Ext: &eListPullTimeUpdateExclusionsResponse_pullTimeUpdateExclusions})
-var sListPullTimeUpdateExclusionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPullTimeUpdateExclusionsResponse_nextToken})
-var sListReplicationBackfillsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReplicationBackfillsRequest, Members: &mListReplicationBackfillsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListReplicationBackfillsRequest})
-var sListReplicationBackfillsRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eListReplicationBackfillsRequest_registryId})
-var sListReplicationBackfillsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_FiftyMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListReplicationBackfillsRequest_maxResults})
-var sListReplicationBackfillsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListReplicationBackfillsRequest_nextToken})
-var sListReplicationBackfillsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReplicationBackfillsResponse, Members: &mListReplicationBackfillsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListReplicationBackfillsResponse})
-var sListReplicationBackfillsResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eListReplicationBackfillsResponse_registryId})
-var sListReplicationBackfillsResponse_backfills = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backfills", ID: &i_ReplicationBackfillSummaryList, Members: &m_ReplicationBackfillSummaryList, Type: smithy.ShapeTypeList, Ext: &eListReplicationBackfillsResponse_backfills})
-var sListReplicationBackfillsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListReplicationBackfillsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_tags})
-var sPutAccountSettingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountSettingRequest, Members: &mPutAccountSettingRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutAccountSettingRequest})
-var sPutAccountSettingRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AccountSettingName, Type: smithy.ShapeTypeString, Ext: &ePutAccountSettingRequest_name})
-var sPutAccountSettingRequest_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_AccountSettingValue, Type: smithy.ShapeTypeString, Ext: &ePutAccountSettingRequest_value})
-var sPutAccountSettingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountSettingResponse, Members: &mPutAccountSettingResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutAccountSettingResponse})
-var sPutAccountSettingResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AccountSettingName, Type: smithy.ShapeTypeString, Ext: &ePutAccountSettingResponse_name})
-var sPutAccountSettingResponse_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_AccountSettingValue, Type: smithy.ShapeTypeString, Ext: &ePutAccountSettingResponse_value})
-var sPutImageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutImageRequest, Members: &mPutImageRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutImageRequest})
-var sPutImageRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &ePutImageRequest_registryId})
-var sPutImageRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &ePutImageRequest_repositoryName})
-var sPutImageRequest_imageManifest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageManifest", ID: &i_ImageManifest, Type: smithy.ShapeTypeString, Ext: &ePutImageRequest_imageManifest})
-var sPutImageRequest_imageManifestMediaType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageManifestMediaType", ID: &i_MediaType, Type: smithy.ShapeTypeString, Ext: &ePutImageRequest_imageManifestMediaType})
-var sPutImageRequest_imageTag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTag", ID: &i_ImageTag, Type: smithy.ShapeTypeString, Ext: &ePutImageRequest_imageTag})
-var sPutImageRequest_imageDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageDigest", ID: &i_ImageDigest, Type: smithy.ShapeTypeString, Ext: &ePutImageRequest_imageDigest})
-var sPutImageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutImageResponse, Members: &mPutImageResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutImageResponse})
-var sPutImageResponse_image = smithy.NewStaticSchema(smithy.StaticSchema{Member: "image", ID: &iImage, Members: &mImage, Type: smithy.ShapeTypeStructure, Ext: &ePutImageResponse_image})
-var sPutImageScanningConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutImageScanningConfigurationRequest, Members: &mPutImageScanningConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutImageScanningConfigurationRequest})
-var sPutImageScanningConfigurationRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &ePutImageScanningConfigurationRequest_registryId})
-var sPutImageScanningConfigurationRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &ePutImageScanningConfigurationRequest_repositoryName})
-var sPutImageScanningConfigurationRequest_imageScanningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageScanningConfiguration", ID: &iImageScanningConfiguration, Members: &mImageScanningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutImageScanningConfigurationRequest_imageScanningConfiguration})
-var sPutImageScanningConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutImageScanningConfigurationResponse, Members: &mPutImageScanningConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutImageScanningConfigurationResponse})
-var sPutImageScanningConfigurationResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &ePutImageScanningConfigurationResponse_registryId})
-var sPutImageScanningConfigurationResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &ePutImageScanningConfigurationResponse_repositoryName})
-var sPutImageScanningConfigurationResponse_imageScanningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageScanningConfiguration", ID: &iImageScanningConfiguration, Members: &mImageScanningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutImageScanningConfigurationResponse_imageScanningConfiguration})
-var sPutImageTagMutabilityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutImageTagMutabilityRequest, Members: &mPutImageTagMutabilityRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutImageTagMutabilityRequest})
-var sPutImageTagMutabilityRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &ePutImageTagMutabilityRequest_registryId})
-var sPutImageTagMutabilityRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &ePutImageTagMutabilityRequest_repositoryName})
-var sPutImageTagMutabilityRequest_imageTagMutability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTagMutability", ID: &iImageTagMutability, Members: &mImageTagMutability, Type: smithy.ShapeTypeEnum, Ext: &ePutImageTagMutabilityRequest_imageTagMutability})
-var sPutImageTagMutabilityRequest_imageTagMutabilityExclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTagMutabilityExclusionFilters", ID: &i_ImageTagMutabilityExclusionFilters, Members: &m_ImageTagMutabilityExclusionFilters, Type: smithy.ShapeTypeList, Ext: &ePutImageTagMutabilityRequest_imageTagMutabilityExclusionFilters})
-var sPutImageTagMutabilityResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutImageTagMutabilityResponse, Members: &mPutImageTagMutabilityResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutImageTagMutabilityResponse})
-var sPutImageTagMutabilityResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &ePutImageTagMutabilityResponse_registryId})
-var sPutImageTagMutabilityResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &ePutImageTagMutabilityResponse_repositoryName})
-var sPutImageTagMutabilityResponse_imageTagMutability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTagMutability", ID: &iImageTagMutability, Members: &mImageTagMutability, Type: smithy.ShapeTypeEnum, Ext: &ePutImageTagMutabilityResponse_imageTagMutability})
-var sPutImageTagMutabilityResponse_imageTagMutabilityExclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTagMutabilityExclusionFilters", ID: &i_ImageTagMutabilityExclusionFilters, Members: &m_ImageTagMutabilityExclusionFilters, Type: smithy.ShapeTypeList, Ext: &ePutImageTagMutabilityResponse_imageTagMutabilityExclusionFilters})
-var sPutLifecyclePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLifecyclePolicyRequest, Members: &mPutLifecyclePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutLifecyclePolicyRequest})
-var sPutLifecyclePolicyRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &ePutLifecyclePolicyRequest_registryId})
-var sPutLifecyclePolicyRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &ePutLifecyclePolicyRequest_repositoryName})
-var sPutLifecyclePolicyRequest_lifecyclePolicyText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecyclePolicyText", ID: &i_LifecyclePolicyText, Type: smithy.ShapeTypeString, Ext: &ePutLifecyclePolicyRequest_lifecyclePolicyText})
-var sPutLifecyclePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLifecyclePolicyResponse, Members: &mPutLifecyclePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutLifecyclePolicyResponse})
-var sPutLifecyclePolicyResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &ePutLifecyclePolicyResponse_registryId})
-var sPutLifecyclePolicyResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &ePutLifecyclePolicyResponse_repositoryName})
-var sPutLifecyclePolicyResponse_lifecyclePolicyText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecyclePolicyText", ID: &i_LifecyclePolicyText, Type: smithy.ShapeTypeString, Ext: &ePutLifecyclePolicyResponse_lifecyclePolicyText})
-var sPutRegistryPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRegistryPolicyRequest, Members: &mPutRegistryPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutRegistryPolicyRequest})
-var sPutRegistryPolicyRequest_policyText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyText", ID: &i_RegistryPolicyText, Type: smithy.ShapeTypeString, Ext: &ePutRegistryPolicyRequest_policyText})
-var sPutRegistryPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRegistryPolicyResponse, Members: &mPutRegistryPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutRegistryPolicyResponse})
-var sPutRegistryPolicyResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &ePutRegistryPolicyResponse_registryId})
-var sPutRegistryPolicyResponse_policyText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyText", ID: &i_RegistryPolicyText, Type: smithy.ShapeTypeString, Ext: &ePutRegistryPolicyResponse_policyText})
-var sPutRegistryScanningConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRegistryScanningConfigurationRequest, Members: &mPutRegistryScanningConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutRegistryScanningConfigurationRequest})
-var sPutRegistryScanningConfigurationRequest_scanType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scanType", ID: &iScanType, Members: &mScanType, Type: smithy.ShapeTypeEnum, Ext: &ePutRegistryScanningConfigurationRequest_scanType})
-var sPutRegistryScanningConfigurationRequest_rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rules", ID: &i_RegistryScanningRuleList, Members: &m_RegistryScanningRuleList, Type: smithy.ShapeTypeList, Ext: &ePutRegistryScanningConfigurationRequest_rules})
-var sPutRegistryScanningConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRegistryScanningConfigurationResponse, Members: &mPutRegistryScanningConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutRegistryScanningConfigurationResponse})
-var sPutRegistryScanningConfigurationResponse_registryScanningConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryScanningConfiguration", ID: &iRegistryScanningConfiguration, Members: &mRegistryScanningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutRegistryScanningConfigurationResponse_registryScanningConfiguration})
-var sPutReplicationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutReplicationConfigurationRequest, Members: &mPutReplicationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutReplicationConfigurationRequest})
-var sPutReplicationConfigurationRequest_replicationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationConfiguration", ID: &iReplicationConfiguration, Members: &mReplicationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutReplicationConfigurationRequest_replicationConfiguration})
-var sPutReplicationConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutReplicationConfigurationResponse, Members: &mPutReplicationConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutReplicationConfigurationResponse})
-var sPutReplicationConfigurationResponse_replicationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationConfiguration", ID: &iReplicationConfiguration, Members: &mReplicationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutReplicationConfigurationResponse_replicationConfiguration})
-var sPutSigningConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSigningConfigurationRequest, Members: &mPutSigningConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutSigningConfigurationRequest})
-var sPutSigningConfigurationRequest_signingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingConfiguration", ID: &iSigningConfiguration, Members: &mSigningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutSigningConfigurationRequest_signingConfiguration})
-var sPutSigningConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSigningConfigurationResponse, Members: &mPutSigningConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutSigningConfigurationResponse})
-var sPutSigningConfigurationResponse_signingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signingConfiguration", ID: &iSigningConfiguration, Members: &mSigningConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutSigningConfigurationResponse_signingConfiguration})
-var sRegisterPullTimeUpdateExclusionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterPullTimeUpdateExclusionRequest, Members: &mRegisterPullTimeUpdateExclusionRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterPullTimeUpdateExclusionRequest})
-var sRegisterPullTimeUpdateExclusionRequest_principalArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principalArn", ID: &i_PrincipalArn, Type: smithy.ShapeTypeString, Ext: &eRegisterPullTimeUpdateExclusionRequest_principalArn})
-var sRegisterPullTimeUpdateExclusionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterPullTimeUpdateExclusionResponse, Members: &mRegisterPullTimeUpdateExclusionResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegisterPullTimeUpdateExclusionResponse})
-var sRegisterPullTimeUpdateExclusionResponse_principalArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principalArn", ID: &i_PrincipalArn, Type: smithy.ShapeTypeString, Ext: &eRegisterPullTimeUpdateExclusionResponse_principalArn})
-var sRegisterPullTimeUpdateExclusionResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_CreationTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRegisterPullTimeUpdateExclusionResponse_createdAt})
-var sSetRepositoryPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetRepositoryPolicyRequest, Members: &mSetRepositoryPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eSetRepositoryPolicyRequest})
-var sSetRepositoryPolicyRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eSetRepositoryPolicyRequest_registryId})
-var sSetRepositoryPolicyRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eSetRepositoryPolicyRequest_repositoryName})
-var sSetRepositoryPolicyRequest_policyText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyText", ID: &i_RepositoryPolicyText, Type: smithy.ShapeTypeString, Ext: &eSetRepositoryPolicyRequest_policyText})
-var sSetRepositoryPolicyRequest_force = smithy.NewStaticSchema(smithy.StaticSchema{Member: "force", ID: &i_ForceFlag, Type: smithy.ShapeTypeBoolean, Ext: &eSetRepositoryPolicyRequest_force})
-var sSetRepositoryPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetRepositoryPolicyResponse, Members: &mSetRepositoryPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eSetRepositoryPolicyResponse})
-var sSetRepositoryPolicyResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eSetRepositoryPolicyResponse_registryId})
-var sSetRepositoryPolicyResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eSetRepositoryPolicyResponse_repositoryName})
-var sSetRepositoryPolicyResponse_policyText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyText", ID: &i_RepositoryPolicyText, Type: smithy.ShapeTypeString, Ext: &eSetRepositoryPolicyResponse_policyText})
-var sStartImageScanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartImageScanRequest, Members: &mStartImageScanRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartImageScanRequest})
-var sStartImageScanRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eStartImageScanRequest_registryId})
-var sStartImageScanRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eStartImageScanRequest_repositoryName})
-var sStartImageScanRequest_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &iImageIdentifier, Members: &mImageIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eStartImageScanRequest_imageId})
-var sStartImageScanResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartImageScanResponse, Members: &mStartImageScanResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartImageScanResponse})
-var sStartImageScanResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eStartImageScanResponse_registryId})
-var sStartImageScanResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eStartImageScanResponse_repositoryName})
-var sStartImageScanResponse_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &iImageIdentifier, Members: &mImageIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eStartImageScanResponse_imageId})
-var sStartImageScanResponse_imageScanStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageScanStatus", ID: &iImageScanStatus, Members: &mImageScanStatus, Type: smithy.ShapeTypeStructure, Ext: &eStartImageScanResponse_imageScanStatus})
-var sStartLifecyclePolicyPreviewRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartLifecyclePolicyPreviewRequest, Members: &mStartLifecyclePolicyPreviewRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartLifecyclePolicyPreviewRequest})
-var sStartLifecyclePolicyPreviewRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eStartLifecyclePolicyPreviewRequest_registryId})
-var sStartLifecyclePolicyPreviewRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eStartLifecyclePolicyPreviewRequest_repositoryName})
-var sStartLifecyclePolicyPreviewRequest_lifecyclePolicyText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecyclePolicyText", ID: &i_LifecyclePolicyText, Type: smithy.ShapeTypeString, Ext: &eStartLifecyclePolicyPreviewRequest_lifecyclePolicyText})
-var sStartLifecyclePolicyPreviewResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartLifecyclePolicyPreviewResponse, Members: &mStartLifecyclePolicyPreviewResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartLifecyclePolicyPreviewResponse})
-var sStartLifecyclePolicyPreviewResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eStartLifecyclePolicyPreviewResponse_registryId})
-var sStartLifecyclePolicyPreviewResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eStartLifecyclePolicyPreviewResponse_repositoryName})
-var sStartLifecyclePolicyPreviewResponse_lifecyclePolicyText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecyclePolicyText", ID: &i_LifecyclePolicyText, Type: smithy.ShapeTypeString, Ext: &eStartLifecyclePolicyPreviewResponse_lifecyclePolicyText})
-var sStartLifecyclePolicyPreviewResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLifecyclePolicyPreviewStatus, Members: &mLifecyclePolicyPreviewStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartLifecyclePolicyPreviewResponse_status})
-var sStartReplicationBackfillRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartReplicationBackfillRequest, Members: &mStartReplicationBackfillRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartReplicationBackfillRequest})
-var sStartReplicationBackfillRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eStartReplicationBackfillRequest_registryId})
-var sStartReplicationBackfillRequest_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &iReplicationDestination, Members: &mReplicationDestination, Type: smithy.ShapeTypeStructure, Ext: &eStartReplicationBackfillRequest_destination})
-var sStartReplicationBackfillResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartReplicationBackfillResponse, Members: &mStartReplicationBackfillResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartReplicationBackfillResponse})
-var sStartReplicationBackfillResponse_replicationBackfillId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationBackfillId", ID: &i_ReplicationBackfillId, Type: smithy.ShapeTypeString, Ext: &eStartReplicationBackfillResponse_replicationBackfillId})
-var sStartReplicationBackfillResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eStartReplicationBackfillResponse_registryId})
-var sStartReplicationBackfillResponse_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &iReplicationDestination, Members: &mReplicationDestination, Type: smithy.ShapeTypeStructure, Ext: &eStartReplicationBackfillResponse_destination})
-var sStartReplicationBackfillResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iReplicationBackfillStatus, Members: &mReplicationBackfillStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartReplicationBackfillResponse_status})
-var sStartReplicationBackfillResponse_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eStartReplicationBackfillResponse_startedAt})
-var sStopReplicationBackfillRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopReplicationBackfillRequest, Members: &mStopReplicationBackfillRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopReplicationBackfillRequest})
-var sStopReplicationBackfillRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eStopReplicationBackfillRequest_registryId})
-var sStopReplicationBackfillRequest_replicationBackfillId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationBackfillId", ID: &i_ReplicationBackfillId, Type: smithy.ShapeTypeString, Ext: &eStopReplicationBackfillRequest_replicationBackfillId})
-var sStopReplicationBackfillResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopReplicationBackfillResponse, Members: &mStopReplicationBackfillResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopReplicationBackfillResponse})
-var sStopReplicationBackfillResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eStopReplicationBackfillResponse_registryId})
-var sStopReplicationBackfillResponse_replicationBackfillId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationBackfillId", ID: &i_ReplicationBackfillId, Type: smithy.ShapeTypeString, Ext: &eStopReplicationBackfillResponse_replicationBackfillId})
-var sStopReplicationBackfillResponse_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &iReplicationDestination, Members: &mReplicationDestination, Type: smithy.ShapeTypeStructure, Ext: &eStopReplicationBackfillResponse_destination})
-var sStopReplicationBackfillResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iReplicationBackfillStatus, Members: &mReplicationBackfillStatus, Type: smithy.ShapeTypeEnum, Ext: &eStopReplicationBackfillResponse_status})
-var sStopReplicationBackfillResponse_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eStopReplicationBackfillResponse_startedAt})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateImageStorageClassRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateImageStorageClassRequest, Members: &mUpdateImageStorageClassRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateImageStorageClassRequest})
-var sUpdateImageStorageClassRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eUpdateImageStorageClassRequest_registryId})
-var sUpdateImageStorageClassRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eUpdateImageStorageClassRequest_repositoryName})
-var sUpdateImageStorageClassRequest_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &iImageIdentifier, Members: &mImageIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eUpdateImageStorageClassRequest_imageId})
-var sUpdateImageStorageClassRequest_targetStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetStorageClass", ID: &iTargetStorageClass, Members: &mTargetStorageClass, Type: smithy.ShapeTypeEnum, Ext: &eUpdateImageStorageClassRequest_targetStorageClass})
-var sUpdateImageStorageClassResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateImageStorageClassResponse, Members: &mUpdateImageStorageClassResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateImageStorageClassResponse})
-var sUpdateImageStorageClassResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eUpdateImageStorageClassResponse_registryId})
-var sUpdateImageStorageClassResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eUpdateImageStorageClassResponse_repositoryName})
-var sUpdateImageStorageClassResponse_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &iImageIdentifier, Members: &mImageIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eUpdateImageStorageClassResponse_imageId})
-var sUpdateImageStorageClassResponse_imageStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageStatus", ID: &iImageStatus, Members: &mImageStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateImageStorageClassResponse_imageStatus})
-var sUpdatePullThroughCacheRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePullThroughCacheRuleRequest, Members: &mUpdatePullThroughCacheRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePullThroughCacheRuleRequest})
-var sUpdatePullThroughCacheRuleRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eUpdatePullThroughCacheRuleRequest_registryId})
-var sUpdatePullThroughCacheRuleRequest_ecrRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ecrRepositoryPrefix", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &eUpdatePullThroughCacheRuleRequest_ecrRepositoryPrefix})
-var sUpdatePullThroughCacheRuleRequest_credentialArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialArn", ID: &i_CredentialArn, Type: smithy.ShapeTypeString, Ext: &eUpdatePullThroughCacheRuleRequest_credentialArn})
-var sUpdatePullThroughCacheRuleRequest_customRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdatePullThroughCacheRuleRequest_customRoleArn})
-var sUpdatePullThroughCacheRuleRequest_upstreamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdatePullThroughCacheRuleRequest_upstreamRoleArn})
-var sUpdatePullThroughCacheRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePullThroughCacheRuleResponse, Members: &mUpdatePullThroughCacheRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePullThroughCacheRuleResponse})
-var sUpdatePullThroughCacheRuleResponse_ecrRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ecrRepositoryPrefix", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &eUpdatePullThroughCacheRuleResponse_ecrRepositoryPrefix})
-var sUpdatePullThroughCacheRuleResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eUpdatePullThroughCacheRuleResponse_registryId})
-var sUpdatePullThroughCacheRuleResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_UpdatedTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdatePullThroughCacheRuleResponse_updatedAt})
-var sUpdatePullThroughCacheRuleResponse_credentialArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialArn", ID: &i_CredentialArn, Type: smithy.ShapeTypeString, Ext: &eUpdatePullThroughCacheRuleResponse_credentialArn})
-var sUpdatePullThroughCacheRuleResponse_customRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdatePullThroughCacheRuleResponse_customRoleArn})
-var sUpdatePullThroughCacheRuleResponse_upstreamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdatePullThroughCacheRuleResponse_upstreamRoleArn})
-var sUpdatePullThroughCacheRuleResponse_upstreamRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRepositoryPrefix", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &eUpdatePullThroughCacheRuleResponse_upstreamRepositoryPrefix})
-var sUpdateRepositoryCreationTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRepositoryCreationTemplateRequest, Members: &mUpdateRepositoryCreationTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRepositoryCreationTemplateRequest})
-var sUpdateRepositoryCreationTemplateRequest_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_Prefix, Type: smithy.ShapeTypeString, Ext: &eUpdateRepositoryCreationTemplateRequest_prefix})
-var sUpdateRepositoryCreationTemplateRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_RepositoryTemplateDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateRepositoryCreationTemplateRequest_description})
-var sUpdateRepositoryCreationTemplateRequest_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfigurationForRepositoryCreationTemplate, Members: &mEncryptionConfigurationForRepositoryCreationTemplate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRepositoryCreationTemplateRequest_encryptionConfiguration})
-var sUpdateRepositoryCreationTemplateRequest_resourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceTags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eUpdateRepositoryCreationTemplateRequest_resourceTags})
-var sUpdateRepositoryCreationTemplateRequest_imageTagMutability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTagMutability", ID: &iImageTagMutability, Members: &mImageTagMutability, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRepositoryCreationTemplateRequest_imageTagMutability})
-var sUpdateRepositoryCreationTemplateRequest_imageTagMutabilityExclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageTagMutabilityExclusionFilters", ID: &i_ImageTagMutabilityExclusionFilters, Members: &m_ImageTagMutabilityExclusionFilters, Type: smithy.ShapeTypeList, Ext: &eUpdateRepositoryCreationTemplateRequest_imageTagMutabilityExclusionFilters})
-var sUpdateRepositoryCreationTemplateRequest_repositoryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryPolicy", ID: &i_RepositoryPolicyText, Type: smithy.ShapeTypeString, Ext: &eUpdateRepositoryCreationTemplateRequest_repositoryPolicy})
-var sUpdateRepositoryCreationTemplateRequest_lifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecyclePolicy", ID: &i_LifecyclePolicyTextForRepositoryCreationTemplate, Type: smithy.ShapeTypeString, Ext: &eUpdateRepositoryCreationTemplateRequest_lifecyclePolicy})
-var sUpdateRepositoryCreationTemplateRequest_appliedFor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appliedFor", ID: &i_RCTAppliedForList, Members: &m_RCTAppliedForList, Type: smithy.ShapeTypeList, Ext: &eUpdateRepositoryCreationTemplateRequest_appliedFor})
-var sUpdateRepositoryCreationTemplateRequest_customRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateRepositoryCreationTemplateRequest_customRoleArn})
-var sUpdateRepositoryCreationTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRepositoryCreationTemplateResponse, Members: &mUpdateRepositoryCreationTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRepositoryCreationTemplateResponse})
-var sUpdateRepositoryCreationTemplateResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eUpdateRepositoryCreationTemplateResponse_registryId})
-var sUpdateRepositoryCreationTemplateResponse_repositoryCreationTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryCreationTemplate", ID: &iRepositoryCreationTemplate, Members: &mRepositoryCreationTemplate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRepositoryCreationTemplateResponse_repositoryCreationTemplate})
-var sUploadLayerPartRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadLayerPartRequest, Members: &mUploadLayerPartRequest, Type: smithy.ShapeTypeStructure, Ext: &eUploadLayerPartRequest})
-var sUploadLayerPartRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eUploadLayerPartRequest_registryId})
-var sUploadLayerPartRequest_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eUploadLayerPartRequest_repositoryName})
-var sUploadLayerPartRequest_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &eUploadLayerPartRequest_uploadId})
-var sUploadLayerPartRequest_partFirstByte = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partFirstByte", ID: &i_PartSize, Type: smithy.ShapeTypeLong, Ext: &eUploadLayerPartRequest_partFirstByte})
-var sUploadLayerPartRequest_partLastByte = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partLastByte", ID: &i_PartSize, Type: smithy.ShapeTypeLong, Ext: &eUploadLayerPartRequest_partLastByte})
-var sUploadLayerPartRequest_layerPartBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "layerPartBlob", ID: &i_LayerPartBlob, Type: smithy.ShapeTypeBlob, Ext: &eUploadLayerPartRequest_layerPartBlob})
-var sUploadLayerPartResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadLayerPartResponse, Members: &mUploadLayerPartResponse, Type: smithy.ShapeTypeStructure, Ext: &eUploadLayerPartResponse})
-var sUploadLayerPartResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eUploadLayerPartResponse_registryId})
-var sUploadLayerPartResponse_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eUploadLayerPartResponse_repositoryName})
-var sUploadLayerPartResponse_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &eUploadLayerPartResponse_uploadId})
-var sUploadLayerPartResponse_lastByteReceived = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastByteReceived", ID: &i_PartSize, Type: smithy.ShapeTypeLong, Ext: &eUploadLayerPartResponse_lastByteReceived})
-var sValidatePullThroughCacheRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidatePullThroughCacheRuleRequest, Members: &mValidatePullThroughCacheRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eValidatePullThroughCacheRuleRequest})
-var sValidatePullThroughCacheRuleRequest_ecrRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ecrRepositoryPrefix", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &eValidatePullThroughCacheRuleRequest_ecrRepositoryPrefix})
-var sValidatePullThroughCacheRuleRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eValidatePullThroughCacheRuleRequest_registryId})
-var sValidatePullThroughCacheRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidatePullThroughCacheRuleResponse, Members: &mValidatePullThroughCacheRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eValidatePullThroughCacheRuleResponse})
-var sValidatePullThroughCacheRuleResponse_ecrRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ecrRepositoryPrefix", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &eValidatePullThroughCacheRuleResponse_ecrRepositoryPrefix})
-var sValidatePullThroughCacheRuleResponse_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryId, Type: smithy.ShapeTypeString, Ext: &eValidatePullThroughCacheRuleResponse_registryId})
-var sValidatePullThroughCacheRuleResponse_upstreamRegistryUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRegistryUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eValidatePullThroughCacheRuleResponse_upstreamRegistryUrl})
-var sValidatePullThroughCacheRuleResponse_credentialArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialArn", ID: &i_CredentialArn, Type: smithy.ShapeTypeString, Ext: &eValidatePullThroughCacheRuleResponse_credentialArn})
-var sValidatePullThroughCacheRuleResponse_customRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &eValidatePullThroughCacheRuleResponse_customRoleArn})
-var sValidatePullThroughCacheRuleResponse_upstreamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRoleArn", ID: &i_CustomRoleArn, Type: smithy.ShapeTypeString, Ext: &eValidatePullThroughCacheRuleResponse_upstreamRoleArn})
-var sValidatePullThroughCacheRuleResponse_upstreamRepositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreamRepositoryPrefix", ID: &i_PullThroughCacheRuleRepositoryPrefix, Type: smithy.ShapeTypeString, Ext: &eValidatePullThroughCacheRuleResponse_upstreamRepositoryPrefix})
-var sValidatePullThroughCacheRuleResponse_isValid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isValid", ID: &i_IsPTCRuleValid, Type: smithy.ShapeTypeBoolean, Ext: &eValidatePullThroughCacheRuleResponse_isValid})
-var sValidatePullThroughCacheRuleResponse_failure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failure", ID: &i_PTCValidateFailure, Type: smithy.ShapeTypeString, Ext: &eValidatePullThroughCacheRuleResponse_failure})
-
-var BatchCheckLayerAvailability = &sBatchCheckLayerAvailability
-
-var BatchDeleteImage = &sBatchDeleteImage
-
-var BatchGetImage = &sBatchGetImage
-
-var BatchGetRepositoryScanningConfiguration = &sBatchGetRepositoryScanningConfiguration
-
-var CompleteLayerUpload = &sCompleteLayerUpload
-
-var CreatePullThroughCacheRule = &sCreatePullThroughCacheRule
-
-var CreateRepository = &sCreateRepository
-
-var CreateRepositoryCreationTemplate = &sCreateRepositoryCreationTemplate
-
-var DeleteLifecyclePolicy = &sDeleteLifecyclePolicy
-
-var DeletePullThroughCacheRule = &sDeletePullThroughCacheRule
-
-var DeleteRegistryPolicy = &sDeleteRegistryPolicy
-
-var DeleteRepository = &sDeleteRepository
-
-var DeleteRepositoryCreationTemplate = &sDeleteRepositoryCreationTemplate
-
-var DeleteRepositoryPolicy = &sDeleteRepositoryPolicy
-
-var DeleteSigningConfiguration = &sDeleteSigningConfiguration
-
-var DeregisterPullTimeUpdateExclusion = &sDeregisterPullTimeUpdateExclusion
-
-var DescribeImageReplicationStatus = &sDescribeImageReplicationStatus
-
-var DescribeImages = &sDescribeImages
-
-var DescribeImageScanFindings = &sDescribeImageScanFindings
-
-var DescribeImageSigningStatus = &sDescribeImageSigningStatus
-
-var DescribePullThroughCacheRules = &sDescribePullThroughCacheRules
-
-var DescribeRegistry = &sDescribeRegistry
-
-var DescribeReplicationBackfillResults = &sDescribeReplicationBackfillResults
-
-var DescribeRepositories = &sDescribeRepositories
-
-var DescribeRepositoryCreationTemplates = &sDescribeRepositoryCreationTemplates
-
-var GetAccountSetting = &sGetAccountSetting
-
-var GetAuthorizationToken = &sGetAuthorizationToken
-
-var GetDownloadUrlForLayer = &sGetDownloadUrlForLayer
-
-var GetLifecyclePolicy = &sGetLifecyclePolicy
-
-var GetLifecyclePolicyPreview = &sGetLifecyclePolicyPreview
-
-var GetRegistryPolicy = &sGetRegistryPolicy
-
-var GetRegistryScanningConfiguration = &sGetRegistryScanningConfiguration
-
-var GetRepositoryPolicy = &sGetRepositoryPolicy
-
-var GetSigningConfiguration = &sGetSigningConfiguration
-
-var InitiateLayerUpload = &sInitiateLayerUpload
-
-var ListImageReferrers = &sListImageReferrers
-
-var ListImages = &sListImages
-
-var ListPullTimeUpdateExclusions = &sListPullTimeUpdateExclusions
-
-var ListReplicationBackfills = &sListReplicationBackfills
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutAccountSetting = &sPutAccountSetting
-
-var PutImage = &sPutImage
-
-var PutImageScanningConfiguration = &sPutImageScanningConfiguration
-
-var PutImageTagMutability = &sPutImageTagMutability
-
-var PutLifecyclePolicy = &sPutLifecyclePolicy
-
-var PutRegistryPolicy = &sPutRegistryPolicy
-
-var PutRegistryScanningConfiguration = &sPutRegistryScanningConfiguration
-
-var PutReplicationConfiguration = &sPutReplicationConfiguration
-
-var PutSigningConfiguration = &sPutSigningConfiguration
-
-var RegisterPullTimeUpdateExclusion = &sRegisterPullTimeUpdateExclusion
-
-var SetRepositoryPolicy = &sSetRepositoryPolicy
-
-var StartImageScan = &sStartImageScan
-
-var StartLifecyclePolicyPreview = &sStartLifecyclePolicyPreview
-
-var StartReplicationBackfill = &sStartReplicationBackfill
-
-var StopReplicationBackfill = &sStopReplicationBackfill
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateImageStorageClass = &sUpdateImageStorageClass
-
-var UpdatePullThroughCacheRule = &sUpdatePullThroughCacheRule
-
-var UpdateRepositoryCreationTemplate = &sUpdateRepositoryCreationTemplate
-
-var UploadLayerPart = &sUploadLayerPart
-
-var ValidatePullThroughCacheRule = &sValidatePullThroughCacheRule
-
-var _AmazonEC2ContainerRegistry_V20150921 = &s_AmazonEC2ContainerRegistry_V20150921
-
-var _AccountSettingName = &s_AccountSettingName
-
-var _AccountSettingValue = &s_AccountSettingValue
-
-var _Annotations = &s_Annotations
-var _Annotations_key = &s_Annotations_key
-var _Annotations_value = &s_Annotations_value
-
-var _Arch = &s_Arch
-
-var _Arn = &s_Arn
-
-var ArtifactStatus = &sArtifactStatus
-var ArtifactStatus_ACTIVE = &sArtifactStatus_ACTIVE
-var ArtifactStatus_ARCHIVED = &sArtifactStatus_ARCHIVED
-var ArtifactStatus_ACTIVATING = &sArtifactStatus_ACTIVATING
-
-var ArtifactStatusFilter = &sArtifactStatusFilter
-var ArtifactStatusFilter_ACTIVE = &sArtifactStatusFilter_ACTIVE
-var ArtifactStatusFilter_ARCHIVED = &sArtifactStatusFilter_ARCHIVED
-var ArtifactStatusFilter_ACTIVATING = &sArtifactStatusFilter_ACTIVATING
-var ArtifactStatusFilter_ANY = &sArtifactStatusFilter_ANY
-
-var _ArtifactType = &s_ArtifactType
-
-var _ArtifactTypeList = &s_ArtifactTypeList
-var _ArtifactTypeList_member = &s_ArtifactTypeList_member
-
-var Attribute = &sAttribute
-var Attribute_key = &sAttribute_key
-var Attribute_value = &sAttribute_value
-
-var _AttributeKey = &s_AttributeKey
-
-var _AttributeList = &s_AttributeList
-var _AttributeList_member = &s_AttributeList_member
-
-var _AttributeValue = &s_AttributeValue
-
-var _Author = &s_Author
-
-var AuthorizationData = &sAuthorizationData
-var AuthorizationData_authorizationToken = &sAuthorizationData_authorizationToken
-var AuthorizationData_expiresAt = &sAuthorizationData_expiresAt
-var AuthorizationData_proxyEndpoint = &sAuthorizationData_proxyEndpoint
-
-var _AuthorizationDataList = &s_AuthorizationDataList
-var _AuthorizationDataList_member = &s_AuthorizationDataList_member
-
-var AwsEcrContainerImageDetails = &sAwsEcrContainerImageDetails
-var AwsEcrContainerImageDetails_architecture = &sAwsEcrContainerImageDetails_architecture
-var AwsEcrContainerImageDetails_author = &sAwsEcrContainerImageDetails_author
-var AwsEcrContainerImageDetails_imageHash = &sAwsEcrContainerImageDetails_imageHash
-var AwsEcrContainerImageDetails_imageTags = &sAwsEcrContainerImageDetails_imageTags
-var AwsEcrContainerImageDetails_platform = &sAwsEcrContainerImageDetails_platform
-var AwsEcrContainerImageDetails_pushedAt = &sAwsEcrContainerImageDetails_pushedAt
-var AwsEcrContainerImageDetails_lastInUseAt = &sAwsEcrContainerImageDetails_lastInUseAt
-var AwsEcrContainerImageDetails_inUseCount = &sAwsEcrContainerImageDetails_inUseCount
-var AwsEcrContainerImageDetails_registry = &sAwsEcrContainerImageDetails_registry
-var AwsEcrContainerImageDetails_repositoryName = &sAwsEcrContainerImageDetails_repositoryName
-
-var _Base64 = &s_Base64
-
-var _BaseScore = &s_BaseScore
-
-var _BatchedOperationLayerDigest = &s_BatchedOperationLayerDigest
-
-var _BatchedOperationLayerDigestList = &s_BatchedOperationLayerDigestList
-var _BatchedOperationLayerDigestList_member = &s_BatchedOperationLayerDigestList_member
-
-var BlockedByOrganizationPolicyException = &sBlockedByOrganizationPolicyException
-var BlockedByOrganizationPolicyException_message = &sBlockedByOrganizationPolicyException_message
-
-var _CreationTimestamp = &s_CreationTimestamp
-
-var _CredentialArn = &s_CredentialArn
-
-var _CustomRoleArn = &s_CustomRoleArn
-
-var CvssScore = &sCvssScore
-var CvssScore_baseScore = &sCvssScore_baseScore
-var CvssScore_scoringVector = &sCvssScore_scoringVector
-var CvssScore_source = &sCvssScore_source
-var CvssScore_version = &sCvssScore_version
-
-var CvssScoreAdjustment = &sCvssScoreAdjustment
-var CvssScoreAdjustment_metric = &sCvssScoreAdjustment_metric
-var CvssScoreAdjustment_reason = &sCvssScoreAdjustment_reason
-
-var _CvssScoreAdjustmentList = &s_CvssScoreAdjustmentList
-var _CvssScoreAdjustmentList_member = &s_CvssScoreAdjustmentList_member
-
-var CvssScoreDetails = &sCvssScoreDetails
-var CvssScoreDetails_adjustments = &sCvssScoreDetails_adjustments
-var CvssScoreDetails_score = &sCvssScoreDetails_score
-var CvssScoreDetails_scoreSource = &sCvssScoreDetails_scoreSource
-var CvssScoreDetails_scoringVector = &sCvssScoreDetails_scoringVector
-var CvssScoreDetails_version = &sCvssScoreDetails_version
-
-var _CvssScoreList = &s_CvssScoreList
-var _CvssScoreList_member = &s_CvssScoreList_member
-
-var _Date = &s_Date
-
-var DeleteReplication = &sDeleteReplication
-var DeleteReplication_enabled = &sDeleteReplication_enabled
-
-var _DeleteReplicationFlag = &s_DeleteReplicationFlag
-
-var DescribeImagesFilter = &sDescribeImagesFilter
-var DescribeImagesFilter_tagStatus = &sDescribeImagesFilter_tagStatus
-var DescribeImagesFilter_imageStatus = &sDescribeImagesFilter_imageStatus
-
-var EmptyUploadException = &sEmptyUploadException
-var EmptyUploadException_message = &sEmptyUploadException_message
-
-var EncryptionConfiguration = &sEncryptionConfiguration
-var EncryptionConfiguration_encryptionType = &sEncryptionConfiguration_encryptionType
-var EncryptionConfiguration_kmsKey = &sEncryptionConfiguration_kmsKey
-
-var EncryptionConfigurationForRepositoryCreationTemplate = &sEncryptionConfigurationForRepositoryCreationTemplate
-var EncryptionConfigurationForRepositoryCreationTemplate_encryptionType = &sEncryptionConfigurationForRepositoryCreationTemplate_encryptionType
-var EncryptionConfigurationForRepositoryCreationTemplate_kmsKey = &sEncryptionConfigurationForRepositoryCreationTemplate_kmsKey
-
-var EncryptionType = &sEncryptionType
-var EncryptionType_AES256 = &sEncryptionType_AES256
-var EncryptionType_KMS = &sEncryptionType_KMS
-var EncryptionType_KMS_DSSE = &sEncryptionType_KMS_DSSE
-
-var EnhancedImageScanFinding = &sEnhancedImageScanFinding
-var EnhancedImageScanFinding_awsAccountId = &sEnhancedImageScanFinding_awsAccountId
-var EnhancedImageScanFinding_description = &sEnhancedImageScanFinding_description
-var EnhancedImageScanFinding_findingArn = &sEnhancedImageScanFinding_findingArn
-var EnhancedImageScanFinding_firstObservedAt = &sEnhancedImageScanFinding_firstObservedAt
-var EnhancedImageScanFinding_lastObservedAt = &sEnhancedImageScanFinding_lastObservedAt
-var EnhancedImageScanFinding_packageVulnerabilityDetails = &sEnhancedImageScanFinding_packageVulnerabilityDetails
-var EnhancedImageScanFinding_remediation = &sEnhancedImageScanFinding_remediation
-var EnhancedImageScanFinding_resources = &sEnhancedImageScanFinding_resources
-var EnhancedImageScanFinding_score = &sEnhancedImageScanFinding_score
-var EnhancedImageScanFinding_scoreDetails = &sEnhancedImageScanFinding_scoreDetails
-var EnhancedImageScanFinding_severity = &sEnhancedImageScanFinding_severity
-var EnhancedImageScanFinding_status = &sEnhancedImageScanFinding_status
-var EnhancedImageScanFinding_title = &sEnhancedImageScanFinding_title
-var EnhancedImageScanFinding_type = &sEnhancedImageScanFinding_type
-var EnhancedImageScanFinding_updatedAt = &sEnhancedImageScanFinding_updatedAt
-var EnhancedImageScanFinding_fixAvailable = &sEnhancedImageScanFinding_fixAvailable
-var EnhancedImageScanFinding_exploitAvailable = &sEnhancedImageScanFinding_exploitAvailable
-
-var _EnhancedImageScanFindingList = &s_EnhancedImageScanFindingList
-var _EnhancedImageScanFindingList_member = &s_EnhancedImageScanFindingList_member
-
-var _Epoch = &s_Epoch
-
-var _EvaluationTimestamp = &s_EvaluationTimestamp
-
-var _ExceptionMessage = &s_ExceptionMessage
-
-var ExclusionAlreadyExistsException = &sExclusionAlreadyExistsException
-var ExclusionAlreadyExistsException_message = &sExclusionAlreadyExistsException_message
-
-var ExclusionNotFoundException = &sExclusionNotFoundException
-var ExclusionNotFoundException_message = &sExclusionNotFoundException_message
-
-var _ExpirationTimestamp = &s_ExpirationTimestamp
-
-var _ExploitAvailable = &s_ExploitAvailable
-
-var _FiftyMaxResults = &s_FiftyMaxResults
-
-var _FilePath = &s_FilePath
-
-var _FindingArn = &s_FindingArn
-
-var _FindingDescription = &s_FindingDescription
-
-var _FindingName = &s_FindingName
-
-var FindingSeverity = &sFindingSeverity
-var FindingSeverity_INFORMATIONAL = &sFindingSeverity_INFORMATIONAL
-var FindingSeverity_LOW = &sFindingSeverity_LOW
-var FindingSeverity_MEDIUM = &sFindingSeverity_MEDIUM
-var FindingSeverity_HIGH = &sFindingSeverity_HIGH
-var FindingSeverity_CRITICAL = &sFindingSeverity_CRITICAL
-var FindingSeverity_UNDEFINED = &sFindingSeverity_UNDEFINED
-
-var _FindingSeverityCounts = &s_FindingSeverityCounts
-var _FindingSeverityCounts_key = &s_FindingSeverityCounts_key
-var _FindingSeverityCounts_value = &s_FindingSeverityCounts_value
-
-var _FixAvailable = &s_FixAvailable
-
-var _FixedInVersion = &s_FixedInVersion
-
-var _ForceFlag = &s_ForceFlag
-
-var _GetAuthorizationTokenRegistryIdList = &s_GetAuthorizationTokenRegistryIdList
-var _GetAuthorizationTokenRegistryIdList_member = &s_GetAuthorizationTokenRegistryIdList_member
-
-var Image = &sImage
-var Image_registryId = &sImage_registryId
-var Image_repositoryName = &sImage_repositoryName
-var Image_imageId = &sImage_imageId
-var Image_imageManifest = &sImage_imageManifest
-var Image_imageManifestMediaType = &sImage_imageManifestMediaType
-
-var ImageActionType = &sImageActionType
-var ImageActionType_EXPIRE = &sImageActionType_EXPIRE
-var ImageActionType_TRANSITION = &sImageActionType_TRANSITION
-
-var ImageAlreadyExistsException = &sImageAlreadyExistsException
-var ImageAlreadyExistsException_message = &sImageAlreadyExistsException_message
-
-var ImageArchivedException = &sImageArchivedException
-var ImageArchivedException_message = &sImageArchivedException_message
-
-var _ImageCount = &s_ImageCount
-
-var ImageDetail = &sImageDetail
-var ImageDetail_registryId = &sImageDetail_registryId
-var ImageDetail_repositoryName = &sImageDetail_repositoryName
-var ImageDetail_imageDigest = &sImageDetail_imageDigest
-var ImageDetail_imageTags = &sImageDetail_imageTags
-var ImageDetail_imageSizeInBytes = &sImageDetail_imageSizeInBytes
-var ImageDetail_imagePushedAt = &sImageDetail_imagePushedAt
-var ImageDetail_imageScanStatus = &sImageDetail_imageScanStatus
-var ImageDetail_imageScanFindingsSummary = &sImageDetail_imageScanFindingsSummary
-var ImageDetail_imageManifestMediaType = &sImageDetail_imageManifestMediaType
-var ImageDetail_artifactMediaType = &sImageDetail_artifactMediaType
-var ImageDetail_lastRecordedPullTime = &sImageDetail_lastRecordedPullTime
-var ImageDetail_subjectManifestDigest = &sImageDetail_subjectManifestDigest
-var ImageDetail_imageStatus = &sImageDetail_imageStatus
-var ImageDetail_lastArchivedAt = &sImageDetail_lastArchivedAt
-var ImageDetail_lastActivatedAt = &sImageDetail_lastActivatedAt
-
-var _ImageDetailList = &s_ImageDetailList
-var _ImageDetailList_member = &s_ImageDetailList_member
-
-var _ImageDigest = &s_ImageDigest
-
-var ImageDigestDoesNotMatchException = &sImageDigestDoesNotMatchException
-var ImageDigestDoesNotMatchException_message = &sImageDigestDoesNotMatchException_message
-
-var ImageFailure = &sImageFailure
-var ImageFailure_imageId = &sImageFailure_imageId
-var ImageFailure_failureCode = &sImageFailure_failureCode
-var ImageFailure_failureReason = &sImageFailure_failureReason
-
-var ImageFailureCode = &sImageFailureCode
-var ImageFailureCode_InvalidImageDigest = &sImageFailureCode_InvalidImageDigest
-var ImageFailureCode_InvalidImageTag = &sImageFailureCode_InvalidImageTag
-var ImageFailureCode_ImageTagDoesNotMatchDigest = &sImageFailureCode_ImageTagDoesNotMatchDigest
-var ImageFailureCode_ImageNotFound = &sImageFailureCode_ImageNotFound
-var ImageFailureCode_MissingDigestAndTag = &sImageFailureCode_MissingDigestAndTag
-var ImageFailureCode_ImageReferencedByManifestList = &sImageFailureCode_ImageReferencedByManifestList
-var ImageFailureCode_KmsError = &sImageFailureCode_KmsError
-var ImageFailureCode_UpstreamAccessDenied = &sImageFailureCode_UpstreamAccessDenied
-var ImageFailureCode_UpstreamTooManyRequests = &sImageFailureCode_UpstreamTooManyRequests
-var ImageFailureCode_UpstreamUnavailable = &sImageFailureCode_UpstreamUnavailable
-var ImageFailureCode_ImageInaccessible = &sImageFailureCode_ImageInaccessible
-
-var _ImageFailureList = &s_ImageFailureList
-var _ImageFailureList_member = &s_ImageFailureList_member
-
-var _ImageFailureReason = &s_ImageFailureReason
-
-var ImageIdentifier = &sImageIdentifier
-var ImageIdentifier_imageDigest = &sImageIdentifier_imageDigest
-var ImageIdentifier_imageTag = &sImageIdentifier_imageTag
-
-var _ImageIdentifierList = &s_ImageIdentifierList
-var _ImageIdentifierList_member = &s_ImageIdentifierList_member
-
-var _ImageList = &s_ImageList
-var _ImageList_member = &s_ImageList_member
-
-var _ImageManifest = &s_ImageManifest
-
-var ImageNotFoundException = &sImageNotFoundException
-var ImageNotFoundException_message = &sImageNotFoundException_message
-
-var ImageReferrer = &sImageReferrer
-var ImageReferrer_digest = &sImageReferrer_digest
-var ImageReferrer_mediaType = &sImageReferrer_mediaType
-var ImageReferrer_artifactType = &sImageReferrer_artifactType
-var ImageReferrer_size = &sImageReferrer_size
-var ImageReferrer_annotations = &sImageReferrer_annotations
-var ImageReferrer_artifactStatus = &sImageReferrer_artifactStatus
-
-var _ImageReferrerList = &s_ImageReferrerList
-var _ImageReferrerList_member = &s_ImageReferrerList_member
-
-var ImageReplicationStatus = &sImageReplicationStatus
-var ImageReplicationStatus_region = &sImageReplicationStatus_region
-var ImageReplicationStatus_registryId = &sImageReplicationStatus_registryId
-var ImageReplicationStatus_status = &sImageReplicationStatus_status
-var ImageReplicationStatus_failureCode = &sImageReplicationStatus_failureCode
-
-var _ImageReplicationStatusList = &s_ImageReplicationStatusList
-var _ImageReplicationStatusList_member = &s_ImageReplicationStatusList_member
-
-var ImageScanFinding = &sImageScanFinding
-var ImageScanFinding_name = &sImageScanFinding_name
-var ImageScanFinding_description = &sImageScanFinding_description
-var ImageScanFinding_uri = &sImageScanFinding_uri
-var ImageScanFinding_severity = &sImageScanFinding_severity
-var ImageScanFinding_attributes = &sImageScanFinding_attributes
-
-var _ImageScanFindingList = &s_ImageScanFindingList
-var _ImageScanFindingList_member = &s_ImageScanFindingList_member
-
-var ImageScanFindings = &sImageScanFindings
-var ImageScanFindings_imageScanCompletedAt = &sImageScanFindings_imageScanCompletedAt
-var ImageScanFindings_vulnerabilitySourceUpdatedAt = &sImageScanFindings_vulnerabilitySourceUpdatedAt
-var ImageScanFindings_findingSeverityCounts = &sImageScanFindings_findingSeverityCounts
-var ImageScanFindings_findings = &sImageScanFindings_findings
-var ImageScanFindings_enhancedFindings = &sImageScanFindings_enhancedFindings
-
-var ImageScanFindingsSummary = &sImageScanFindingsSummary
-var ImageScanFindingsSummary_imageScanCompletedAt = &sImageScanFindingsSummary_imageScanCompletedAt
-var ImageScanFindingsSummary_vulnerabilitySourceUpdatedAt = &sImageScanFindingsSummary_vulnerabilitySourceUpdatedAt
-var ImageScanFindingsSummary_findingSeverityCounts = &sImageScanFindingsSummary_findingSeverityCounts
-
-var ImageScanningConfiguration = &sImageScanningConfiguration
-var ImageScanningConfiguration_scanOnPush = &sImageScanningConfiguration_scanOnPush
-
-var ImageScanStatus = &sImageScanStatus
-var ImageScanStatus_status = &sImageScanStatus_status
-var ImageScanStatus_description = &sImageScanStatus_description
-
-var ImageSigningStatus = &sImageSigningStatus
-var ImageSigningStatus_signingProfileArn = &sImageSigningStatus_signingProfileArn
-var ImageSigningStatus_failureCode = &sImageSigningStatus_failureCode
-var ImageSigningStatus_failureReason = &sImageSigningStatus_failureReason
-var ImageSigningStatus_status = &sImageSigningStatus_status
-
-var _ImageSigningStatusList = &s_ImageSigningStatusList
-var _ImageSigningStatusList_member = &s_ImageSigningStatusList_member
-
-var _ImageSizeInBytes = &s_ImageSizeInBytes
-
-var ImageStatus = &sImageStatus
-var ImageStatus_ACTIVE = &sImageStatus_ACTIVE
-var ImageStatus_ARCHIVED = &sImageStatus_ARCHIVED
-var ImageStatus_ACTIVATING = &sImageStatus_ACTIVATING
-
-var ImageStatusFilter = &sImageStatusFilter
-var ImageStatusFilter_ACTIVE = &sImageStatusFilter_ACTIVE
-var ImageStatusFilter_ARCHIVED = &sImageStatusFilter_ARCHIVED
-var ImageStatusFilter_ACTIVATING = &sImageStatusFilter_ACTIVATING
-var ImageStatusFilter_ANY = &sImageStatusFilter_ANY
-
-var ImageStorageClassUpdateNotSupportedException = &sImageStorageClassUpdateNotSupportedException
-var ImageStorageClassUpdateNotSupportedException_message = &sImageStorageClassUpdateNotSupportedException_message
-
-var _ImageTag = &s_ImageTag
-
-var ImageTagAlreadyExistsException = &sImageTagAlreadyExistsException
-var ImageTagAlreadyExistsException_message = &sImageTagAlreadyExistsException_message
-
-var _ImageTagList = &s_ImageTagList
-var _ImageTagList_member = &s_ImageTagList_member
-
-var ImageTagMutability = &sImageTagMutability
-var ImageTagMutability_MUTABLE = &sImageTagMutability_MUTABLE
-var ImageTagMutability_IMMUTABLE = &sImageTagMutability_IMMUTABLE
-var ImageTagMutability_IMMUTABLE_WITH_EXCLUSION = &sImageTagMutability_IMMUTABLE_WITH_EXCLUSION
-var ImageTagMutability_MUTABLE_WITH_EXCLUSION = &sImageTagMutability_MUTABLE_WITH_EXCLUSION
-
-var ImageTagMutabilityExclusionFilter = &sImageTagMutabilityExclusionFilter
-var ImageTagMutabilityExclusionFilter_filterType = &sImageTagMutabilityExclusionFilter_filterType
-var ImageTagMutabilityExclusionFilter_filter = &sImageTagMutabilityExclusionFilter_filter
-
-var _ImageTagMutabilityExclusionFilters = &s_ImageTagMutabilityExclusionFilters
-var _ImageTagMutabilityExclusionFilters_member = &s_ImageTagMutabilityExclusionFilters_member
-
-var ImageTagMutabilityExclusionFilterType = &sImageTagMutabilityExclusionFilterType
-var ImageTagMutabilityExclusionFilterType_WILDCARD = &sImageTagMutabilityExclusionFilterType_WILDCARD
-
-var _ImageTagMutabilityExclusionFilterValue = &s_ImageTagMutabilityExclusionFilterValue
-
-var _ImageTagsList = &s_ImageTagsList
-var _ImageTagsList_member = &s_ImageTagsList_member
-
-var _InUseCount = &s_InUseCount
-
-var InvalidLayerException = &sInvalidLayerException
-var InvalidLayerException_message = &sInvalidLayerException_message
-
-var InvalidLayerPartException = &sInvalidLayerPartException
-var InvalidLayerPartException_registryId = &sInvalidLayerPartException_registryId
-var InvalidLayerPartException_repositoryName = &sInvalidLayerPartException_repositoryName
-var InvalidLayerPartException_uploadId = &sInvalidLayerPartException_uploadId
-var InvalidLayerPartException_lastValidByteReceived = &sInvalidLayerPartException_lastValidByteReceived
-var InvalidLayerPartException_message = &sInvalidLayerPartException_message
-
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_message = &sInvalidParameterException_message
-
-var InvalidTagParameterException = &sInvalidTagParameterException
-var InvalidTagParameterException_message = &sInvalidTagParameterException_message
-
-var _IsPTCRuleValid = &s_IsPTCRuleValid
-
-var _KmsError = &s_KmsError
-
-var KmsException = &sKmsException
-var KmsException_message = &sKmsException_message
-var KmsException_kmsError = &sKmsException_kmsError
-
-var _KmsKey = &s_KmsKey
-
-var _KmsKeyForRepositoryCreationTemplate = &s_KmsKeyForRepositoryCreationTemplate
-
-var _LastActivatedAtTimestamp = &s_LastActivatedAtTimestamp
-
-var _LastArchivedAtTimestamp = &s_LastArchivedAtTimestamp
-
-var Layer = &sLayer
-var Layer_layerDigest = &sLayer_layerDigest
-var Layer_layerAvailability = &sLayer_layerAvailability
-var Layer_layerSize = &sLayer_layerSize
-var Layer_mediaType = &sLayer_mediaType
-
-var LayerAlreadyExistsException = &sLayerAlreadyExistsException
-var LayerAlreadyExistsException_message = &sLayerAlreadyExistsException_message
-
-var LayerAvailability = &sLayerAvailability
-var LayerAvailability_AVAILABLE = &sLayerAvailability_AVAILABLE
-var LayerAvailability_UNAVAILABLE = &sLayerAvailability_UNAVAILABLE
-var LayerAvailability_ARCHIVED = &sLayerAvailability_ARCHIVED
-
-var _LayerDigest = &s_LayerDigest
-
-var _LayerDigestList = &s_LayerDigestList
-var _LayerDigestList_member = &s_LayerDigestList_member
-
-var LayerFailure = &sLayerFailure
-var LayerFailure_layerDigest = &sLayerFailure_layerDigest
-var LayerFailure_failureCode = &sLayerFailure_failureCode
-var LayerFailure_failureReason = &sLayerFailure_failureReason
-
-var LayerFailureCode = &sLayerFailureCode
-var LayerFailureCode_InvalidLayerDigest = &sLayerFailureCode_InvalidLayerDigest
-var LayerFailureCode_MissingLayerDigest = &sLayerFailureCode_MissingLayerDigest
-
-var _LayerFailureList = &s_LayerFailureList
-var _LayerFailureList_member = &s_LayerFailureList_member
-
-var _LayerFailureReason = &s_LayerFailureReason
-
-var LayerInaccessibleException = &sLayerInaccessibleException
-var LayerInaccessibleException_message = &sLayerInaccessibleException_message
-
-var _LayerList = &s_LayerList
-var _LayerList_member = &s_LayerList_member
-
-var _LayerPartBlob = &s_LayerPartBlob
-
-var LayerPartTooSmallException = &sLayerPartTooSmallException
-var LayerPartTooSmallException_message = &sLayerPartTooSmallException_message
-
-var _LayerSizeInBytes = &s_LayerSizeInBytes
-
-var LayersNotFoundException = &sLayersNotFoundException
-var LayersNotFoundException_message = &sLayersNotFoundException_message
-
-var LifecyclePolicyNotFoundException = &sLifecyclePolicyNotFoundException
-var LifecyclePolicyNotFoundException_message = &sLifecyclePolicyNotFoundException_message
-
-var LifecyclePolicyPreviewFilter = &sLifecyclePolicyPreviewFilter
-var LifecyclePolicyPreviewFilter_tagStatus = &sLifecyclePolicyPreviewFilter_tagStatus
-
-var LifecyclePolicyPreviewInProgressException = &sLifecyclePolicyPreviewInProgressException
-var LifecyclePolicyPreviewInProgressException_message = &sLifecyclePolicyPreviewInProgressException_message
-
-var LifecyclePolicyPreviewNotFoundException = &sLifecyclePolicyPreviewNotFoundException
-var LifecyclePolicyPreviewNotFoundException_message = &sLifecyclePolicyPreviewNotFoundException_message
-
-var LifecyclePolicyPreviewResult = &sLifecyclePolicyPreviewResult
-var LifecyclePolicyPreviewResult_imageTags = &sLifecyclePolicyPreviewResult_imageTags
-var LifecyclePolicyPreviewResult_imageDigest = &sLifecyclePolicyPreviewResult_imageDigest
-var LifecyclePolicyPreviewResult_imagePushedAt = &sLifecyclePolicyPreviewResult_imagePushedAt
-var LifecyclePolicyPreviewResult_action = &sLifecyclePolicyPreviewResult_action
-var LifecyclePolicyPreviewResult_appliedRulePriority = &sLifecyclePolicyPreviewResult_appliedRulePriority
-var LifecyclePolicyPreviewResult_storageClass = &sLifecyclePolicyPreviewResult_storageClass
-
-var _LifecyclePolicyPreviewResultList = &s_LifecyclePolicyPreviewResultList
-var _LifecyclePolicyPreviewResultList_member = &s_LifecyclePolicyPreviewResultList_member
-
-var LifecyclePolicyPreviewStatus = &sLifecyclePolicyPreviewStatus
-var LifecyclePolicyPreviewStatus_IN_PROGRESS = &sLifecyclePolicyPreviewStatus_IN_PROGRESS
-var LifecyclePolicyPreviewStatus_COMPLETE = &sLifecyclePolicyPreviewStatus_COMPLETE
-var LifecyclePolicyPreviewStatus_EXPIRED = &sLifecyclePolicyPreviewStatus_EXPIRED
-var LifecyclePolicyPreviewStatus_FAILED = &sLifecyclePolicyPreviewStatus_FAILED
-
-var LifecyclePolicyPreviewSummary = &sLifecyclePolicyPreviewSummary
-var LifecyclePolicyPreviewSummary_expiringImageTotalCount = &sLifecyclePolicyPreviewSummary_expiringImageTotalCount
-var LifecyclePolicyPreviewSummary_transitioningImageTotalCounts = &sLifecyclePolicyPreviewSummary_transitioningImageTotalCounts
-
-var LifecyclePolicyRuleAction = &sLifecyclePolicyRuleAction
-var LifecyclePolicyRuleAction_type = &sLifecyclePolicyRuleAction_type
-var LifecyclePolicyRuleAction_targetStorageClass = &sLifecyclePolicyRuleAction_targetStorageClass
-
-var _LifecyclePolicyRulePriority = &s_LifecyclePolicyRulePriority
-
-var LifecyclePolicyStorageClass = &sLifecyclePolicyStorageClass
-var LifecyclePolicyStorageClass_ARCHIVE = &sLifecyclePolicyStorageClass_ARCHIVE
-var LifecyclePolicyStorageClass_STANDARD = &sLifecyclePolicyStorageClass_STANDARD
-
-var LifecyclePolicyTargetStorageClass = &sLifecyclePolicyTargetStorageClass
-var LifecyclePolicyTargetStorageClass_ARCHIVE = &sLifecyclePolicyTargetStorageClass_ARCHIVE
-
-var _LifecyclePolicyText = &s_LifecyclePolicyText
-
-var _LifecyclePolicyTextForRepositoryCreationTemplate = &s_LifecyclePolicyTextForRepositoryCreationTemplate
-
-var _LifecyclePreviewMaxResults = &s_LifecyclePreviewMaxResults
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_message = &sLimitExceededException_message
-
-var ListImageReferrersFilter = &sListImageReferrersFilter
-var ListImageReferrersFilter_artifactTypes = &sListImageReferrersFilter_artifactTypes
-var ListImageReferrersFilter_artifactStatus = &sListImageReferrersFilter_artifactStatus
-
-var ListImagesFilter = &sListImagesFilter
-var ListImagesFilter_tagStatus = &sListImagesFilter_tagStatus
-var ListImagesFilter_imageStatus = &sListImagesFilter_imageStatus
-
-var _MaxResults = &s_MaxResults
-
-var _MediaType = &s_MediaType
-
-var _MediaTypeList = &s_MediaTypeList
-var _MediaTypeList_member = &s_MediaTypeList_member
-
-var _Metric = &s_Metric
-
-var _NextToken = &s_NextToken
-
-var _NonNegativeInteger = &s_NonNegativeInteger
-
-var _PackageManager = &s_PackageManager
-
-var PackageVulnerabilityDetails = &sPackageVulnerabilityDetails
-var PackageVulnerabilityDetails_cvss = &sPackageVulnerabilityDetails_cvss
-var PackageVulnerabilityDetails_referenceUrls = &sPackageVulnerabilityDetails_referenceUrls
-var PackageVulnerabilityDetails_relatedVulnerabilities = &sPackageVulnerabilityDetails_relatedVulnerabilities
-var PackageVulnerabilityDetails_source = &sPackageVulnerabilityDetails_source
-var PackageVulnerabilityDetails_sourceUrl = &sPackageVulnerabilityDetails_sourceUrl
-var PackageVulnerabilityDetails_vendorCreatedAt = &sPackageVulnerabilityDetails_vendorCreatedAt
-var PackageVulnerabilityDetails_vendorSeverity = &sPackageVulnerabilityDetails_vendorSeverity
-var PackageVulnerabilityDetails_vendorUpdatedAt = &sPackageVulnerabilityDetails_vendorUpdatedAt
-var PackageVulnerabilityDetails_vulnerabilityId = &sPackageVulnerabilityDetails_vulnerabilityId
-var PackageVulnerabilityDetails_vulnerablePackages = &sPackageVulnerabilityDetails_vulnerablePackages
-
-var _PartSize = &s_PartSize
-
-var _Platform = &s_Platform
-
-var _Prefix = &s_Prefix
-
-var _PrefixList = &s_PrefixList
-var _PrefixList_member = &s_PrefixList_member
-
-var _PrincipalArn = &s_PrincipalArn
-
-var _ProxyEndpoint = &s_ProxyEndpoint
-
-var _PTCValidateFailure = &s_PTCValidateFailure
-
-var PullThroughCacheRule = &sPullThroughCacheRule
-var PullThroughCacheRule_ecrRepositoryPrefix = &sPullThroughCacheRule_ecrRepositoryPrefix
-var PullThroughCacheRule_upstreamRegistryUrl = &sPullThroughCacheRule_upstreamRegistryUrl
-var PullThroughCacheRule_createdAt = &sPullThroughCacheRule_createdAt
-var PullThroughCacheRule_registryId = &sPullThroughCacheRule_registryId
-var PullThroughCacheRule_credentialArn = &sPullThroughCacheRule_credentialArn
-var PullThroughCacheRule_customRoleArn = &sPullThroughCacheRule_customRoleArn
-var PullThroughCacheRule_upstreamRoleArn = &sPullThroughCacheRule_upstreamRoleArn
-var PullThroughCacheRule_upstreamRepositoryPrefix = &sPullThroughCacheRule_upstreamRepositoryPrefix
-var PullThroughCacheRule_upstreamRegistry = &sPullThroughCacheRule_upstreamRegistry
-var PullThroughCacheRule_updatedAt = &sPullThroughCacheRule_updatedAt
-
-var PullThroughCacheRuleAlreadyExistsException = &sPullThroughCacheRuleAlreadyExistsException
-var PullThroughCacheRuleAlreadyExistsException_message = &sPullThroughCacheRuleAlreadyExistsException_message
-
-var _PullThroughCacheRuleList = &s_PullThroughCacheRuleList
-var _PullThroughCacheRuleList_member = &s_PullThroughCacheRuleList_member
-
-var PullThroughCacheRuleNotFoundException = &sPullThroughCacheRuleNotFoundException
-var PullThroughCacheRuleNotFoundException_message = &sPullThroughCacheRuleNotFoundException_message
-
-var _PullThroughCacheRuleRepositoryPrefix = &s_PullThroughCacheRuleRepositoryPrefix
-
-var _PullThroughCacheRuleRepositoryPrefixList = &s_PullThroughCacheRuleRepositoryPrefixList
-var _PullThroughCacheRuleRepositoryPrefixList_member = &s_PullThroughCacheRuleRepositoryPrefixList_member
-
-var _PullTimeUpdateExclusionList = &s_PullTimeUpdateExclusionList
-var _PullTimeUpdateExclusionList_member = &s_PullTimeUpdateExclusionList_member
-
-var _PushTimestamp = &s_PushTimestamp
-
-var RCTAppliedFor = &sRCTAppliedFor
-var RCTAppliedFor_REPLICATION = &sRCTAppliedFor_REPLICATION
-var RCTAppliedFor_PULL_THROUGH_CACHE = &sRCTAppliedFor_PULL_THROUGH_CACHE
-var RCTAppliedFor_CREATE_ON_PUSH = &sRCTAppliedFor_CREATE_ON_PUSH
-
-var _RCTAppliedForList = &s_RCTAppliedForList
-var _RCTAppliedForList_member = &s_RCTAppliedForList_member
-
-var _Reason = &s_Reason
-
-var Recommendation = &sRecommendation
-var Recommendation_url = &sRecommendation_url
-var Recommendation_text = &sRecommendation_text
-
-var _RecommendationText = &s_RecommendationText
-
-var _RecordedPullTimestamp = &s_RecordedPullTimestamp
-
-var ReferencedImagesNotFoundException = &sReferencedImagesNotFoundException
-var ReferencedImagesNotFoundException_message = &sReferencedImagesNotFoundException_message
-
-var _ReferenceUrlsList = &s_ReferenceUrlsList
-var _ReferenceUrlsList_member = &s_ReferenceUrlsList_member
-
-var _Region = &s_Region
-
-var _RegistryId = &s_RegistryId
-
-var RegistryPolicyNotFoundException = &sRegistryPolicyNotFoundException
-var RegistryPolicyNotFoundException_message = &sRegistryPolicyNotFoundException_message
-
-var _RegistryPolicyText = &s_RegistryPolicyText
-
-var RegistryScanningConfiguration = &sRegistryScanningConfiguration
-var RegistryScanningConfiguration_scanType = &sRegistryScanningConfiguration_scanType
-var RegistryScanningConfiguration_rules = &sRegistryScanningConfiguration_rules
-
-var RegistryScanningRule = &sRegistryScanningRule
-var RegistryScanningRule_scanFrequency = &sRegistryScanningRule_scanFrequency
-var RegistryScanningRule_repositoryFilters = &sRegistryScanningRule_repositoryFilters
-
-var _RegistryScanningRuleList = &s_RegistryScanningRuleList
-var _RegistryScanningRuleList_member = &s_RegistryScanningRuleList_member
-
-var _RelatedVulnerabilitiesList = &s_RelatedVulnerabilitiesList
-var _RelatedVulnerabilitiesList_member = &s_RelatedVulnerabilitiesList_member
-
-var _RelatedVulnerability = &s_RelatedVulnerability
-
-var _Release = &s_Release
-
-var Remediation = &sRemediation
-var Remediation_recommendation = &sRemediation_recommendation
-
-var _ReplicationBackfillError = &s_ReplicationBackfillError
-
-var _ReplicationBackfillId = &s_ReplicationBackfillId
-
-var ReplicationBackfillInProgressException = &sReplicationBackfillInProgressException
-var ReplicationBackfillInProgressException_message = &sReplicationBackfillInProgressException_message
-
-var ReplicationBackfillInvalidStatusException = &sReplicationBackfillInvalidStatusException
-var ReplicationBackfillInvalidStatusException_message = &sReplicationBackfillInvalidStatusException_message
-
-var ReplicationBackfillNotFoundException = &sReplicationBackfillNotFoundException
-var ReplicationBackfillNotFoundException_message = &sReplicationBackfillNotFoundException_message
-
-var ReplicationBackfillProgress = &sReplicationBackfillProgress
-var ReplicationBackfillProgress_totalReplicationCount = &sReplicationBackfillProgress_totalReplicationCount
-var ReplicationBackfillProgress_completedReplicationCount = &sReplicationBackfillProgress_completedReplicationCount
-var ReplicationBackfillProgress_failedReplicationCount = &sReplicationBackfillProgress_failedReplicationCount
-var ReplicationBackfillProgress_failureCodes = &sReplicationBackfillProgress_failureCodes
-
-var ReplicationBackfillResult = &sReplicationBackfillResult
-var ReplicationBackfillResult_repositoryName = &sReplicationBackfillResult_repositoryName
-var ReplicationBackfillResult_imageId = &sReplicationBackfillResult_imageId
-var ReplicationBackfillResult_status = &sReplicationBackfillResult_status
-var ReplicationBackfillResult_failureCode = &sReplicationBackfillResult_failureCode
-var ReplicationBackfillResult_subImageFailureCodes = &sReplicationBackfillResult_subImageFailureCodes
-
-var _ReplicationBackfillResultList = &s_ReplicationBackfillResultList
-var _ReplicationBackfillResultList_member = &s_ReplicationBackfillResultList_member
-
-var ReplicationBackfillResultStatus = &sReplicationBackfillResultStatus
-var ReplicationBackfillResultStatus_COMPLETE = &sReplicationBackfillResultStatus_COMPLETE
-var ReplicationBackfillResultStatus_FAILED = &sReplicationBackfillResultStatus_FAILED
-
-var ReplicationBackfillStatus = &sReplicationBackfillStatus
-var ReplicationBackfillStatus_PREPARING = &sReplicationBackfillStatus_PREPARING
-var ReplicationBackfillStatus_IN_PROGRESS = &sReplicationBackfillStatus_IN_PROGRESS
-var ReplicationBackfillStatus_COMPLETE = &sReplicationBackfillStatus_COMPLETE
-var ReplicationBackfillStatus_FAILED = &sReplicationBackfillStatus_FAILED
-var ReplicationBackfillStatus_STOPPING = &sReplicationBackfillStatus_STOPPING
-var ReplicationBackfillStatus_STOPPED = &sReplicationBackfillStatus_STOPPED
-
-var ReplicationBackfillSummary = &sReplicationBackfillSummary
-var ReplicationBackfillSummary_replicationBackfillId = &sReplicationBackfillSummary_replicationBackfillId
-var ReplicationBackfillSummary_destination = &sReplicationBackfillSummary_destination
-var ReplicationBackfillSummary_status = &sReplicationBackfillSummary_status
-var ReplicationBackfillSummary_failureCode = &sReplicationBackfillSummary_failureCode
-var ReplicationBackfillSummary_progress = &sReplicationBackfillSummary_progress
-var ReplicationBackfillSummary_startedAt = &sReplicationBackfillSummary_startedAt
-var ReplicationBackfillSummary_endedAt = &sReplicationBackfillSummary_endedAt
-
-var _ReplicationBackfillSummaryList = &s_ReplicationBackfillSummaryList
-var _ReplicationBackfillSummaryList_member = &s_ReplicationBackfillSummaryList_member
-
-var ReplicationConfiguration = &sReplicationConfiguration
-var ReplicationConfiguration_rules = &sReplicationConfiguration_rules
-
-var ReplicationDestination = &sReplicationDestination
-var ReplicationDestination_region = &sReplicationDestination_region
-var ReplicationDestination_registryId = &sReplicationDestination_registryId
-
-var _ReplicationDestinationList = &s_ReplicationDestinationList
-var _ReplicationDestinationList_member = &s_ReplicationDestinationList_member
-
-var _ReplicationError = &s_ReplicationError
-
-var _ReplicationErrorList = &s_ReplicationErrorList
-var _ReplicationErrorList_member = &s_ReplicationErrorList_member
-
-var ReplicationRule = &sReplicationRule
-var ReplicationRule_destinations = &sReplicationRule_destinations
-var ReplicationRule_repositoryFilters = &sReplicationRule_repositoryFilters
-var ReplicationRule_deleteReplication = &sReplicationRule_deleteReplication
-
-var _ReplicationRuleList = &s_ReplicationRuleList
-var _ReplicationRuleList_member = &s_ReplicationRuleList_member
-
-var ReplicationStatus = &sReplicationStatus
-var ReplicationStatus_IN_PROGRESS = &sReplicationStatus_IN_PROGRESS
-var ReplicationStatus_COMPLETE = &sReplicationStatus_COMPLETE
-var ReplicationStatus_FAILED = &sReplicationStatus_FAILED
-
-var Repository = &sRepository
-var Repository_repositoryArn = &sRepository_repositoryArn
-var Repository_registryId = &sRepository_registryId
-var Repository_repositoryName = &sRepository_repositoryName
-var Repository_repositoryUri = &sRepository_repositoryUri
-var Repository_createdAt = &sRepository_createdAt
-var Repository_imageTagMutability = &sRepository_imageTagMutability
-var Repository_imageTagMutabilityExclusionFilters = &sRepository_imageTagMutabilityExclusionFilters
-var Repository_imageScanningConfiguration = &sRepository_imageScanningConfiguration
-var Repository_encryptionConfiguration = &sRepository_encryptionConfiguration
-
-var RepositoryAlreadyExistsException = &sRepositoryAlreadyExistsException
-var RepositoryAlreadyExistsException_message = &sRepositoryAlreadyExistsException_message
-
-var RepositoryCreationTemplate = &sRepositoryCreationTemplate
-var RepositoryCreationTemplate_prefix = &sRepositoryCreationTemplate_prefix
-var RepositoryCreationTemplate_description = &sRepositoryCreationTemplate_description
-var RepositoryCreationTemplate_encryptionConfiguration = &sRepositoryCreationTemplate_encryptionConfiguration
-var RepositoryCreationTemplate_resourceTags = &sRepositoryCreationTemplate_resourceTags
-var RepositoryCreationTemplate_imageTagMutability = &sRepositoryCreationTemplate_imageTagMutability
-var RepositoryCreationTemplate_imageTagMutabilityExclusionFilters = &sRepositoryCreationTemplate_imageTagMutabilityExclusionFilters
-var RepositoryCreationTemplate_repositoryPolicy = &sRepositoryCreationTemplate_repositoryPolicy
-var RepositoryCreationTemplate_lifecyclePolicy = &sRepositoryCreationTemplate_lifecyclePolicy
-var RepositoryCreationTemplate_appliedFor = &sRepositoryCreationTemplate_appliedFor
-var RepositoryCreationTemplate_customRoleArn = &sRepositoryCreationTemplate_customRoleArn
-var RepositoryCreationTemplate_createdAt = &sRepositoryCreationTemplate_createdAt
-var RepositoryCreationTemplate_updatedAt = &sRepositoryCreationTemplate_updatedAt
-
-var _RepositoryCreationTemplateList = &s_RepositoryCreationTemplateList
-var _RepositoryCreationTemplateList_member = &s_RepositoryCreationTemplateList_member
-
-var RepositoryFilter = &sRepositoryFilter
-var RepositoryFilter_filter = &sRepositoryFilter_filter
-var RepositoryFilter_filterType = &sRepositoryFilter_filterType
-
-var _RepositoryFilterList = &s_RepositoryFilterList
-var _RepositoryFilterList_member = &s_RepositoryFilterList_member
-
-var RepositoryFilterType = &sRepositoryFilterType
-var RepositoryFilterType_PREFIX_MATCH = &sRepositoryFilterType_PREFIX_MATCH
-
-var _RepositoryFilterValue = &s_RepositoryFilterValue
-
-var _RepositoryList = &s_RepositoryList
-var _RepositoryList_member = &s_RepositoryList_member
-
-var _RepositoryName = &s_RepositoryName
-
-var _RepositoryNameList = &s_RepositoryNameList
-var _RepositoryNameList_member = &s_RepositoryNameList_member
-
-var RepositoryNotEmptyException = &sRepositoryNotEmptyException
-var RepositoryNotEmptyException_message = &sRepositoryNotEmptyException_message
-
-var RepositoryNotFoundException = &sRepositoryNotFoundException
-var RepositoryNotFoundException_message = &sRepositoryNotFoundException_message
-
-var RepositoryPolicyNotFoundException = &sRepositoryPolicyNotFoundException
-var RepositoryPolicyNotFoundException_message = &sRepositoryPolicyNotFoundException_message
-
-var _RepositoryPolicyText = &s_RepositoryPolicyText
-
-var RepositoryScanningConfiguration = &sRepositoryScanningConfiguration
-var RepositoryScanningConfiguration_repositoryArn = &sRepositoryScanningConfiguration_repositoryArn
-var RepositoryScanningConfiguration_repositoryName = &sRepositoryScanningConfiguration_repositoryName
-var RepositoryScanningConfiguration_scanOnPush = &sRepositoryScanningConfiguration_scanOnPush
-var RepositoryScanningConfiguration_scanFrequency = &sRepositoryScanningConfiguration_scanFrequency
-var RepositoryScanningConfiguration_appliedScanFilters = &sRepositoryScanningConfiguration_appliedScanFilters
-
-var RepositoryScanningConfigurationFailure = &sRepositoryScanningConfigurationFailure
-var RepositoryScanningConfigurationFailure_repositoryName = &sRepositoryScanningConfigurationFailure_repositoryName
-var RepositoryScanningConfigurationFailure_failureCode = &sRepositoryScanningConfigurationFailure_failureCode
-var RepositoryScanningConfigurationFailure_failureReason = &sRepositoryScanningConfigurationFailure_failureReason
-
-var _RepositoryScanningConfigurationFailureList = &s_RepositoryScanningConfigurationFailureList
-var _RepositoryScanningConfigurationFailureList_member = &s_RepositoryScanningConfigurationFailureList_member
-
-var _RepositoryScanningConfigurationList = &s_RepositoryScanningConfigurationList
-var _RepositoryScanningConfigurationList_member = &s_RepositoryScanningConfigurationList_member
-
-var _RepositoryTemplateDescription = &s_RepositoryTemplateDescription
-
-var Resource = &sResource
-var Resource_details = &sResource_details
-var Resource_id = &sResource_id
-var Resource_tags = &sResource_tags
-var Resource_type = &sResource_type
-
-var ResourceDetails = &sResourceDetails
-var ResourceDetails_awsEcrContainerImage = &sResourceDetails_awsEcrContainerImage
-
-var _ResourceId = &s_ResourceId
-
-var _ResourceList = &s_ResourceList
-var _ResourceList_member = &s_ResourceList_member
-
-var ScanFrequency = &sScanFrequency
-var ScanFrequency_SCAN_ON_PUSH = &sScanFrequency_SCAN_ON_PUSH
-var ScanFrequency_CONTINUOUS_SCAN = &sScanFrequency_CONTINUOUS_SCAN
-var ScanFrequency_MANUAL = &sScanFrequency_MANUAL
-
-var ScanningConfigurationFailureCode = &sScanningConfigurationFailureCode
-var ScanningConfigurationFailureCode_REPOSITORY_NOT_FOUND = &sScanningConfigurationFailureCode_REPOSITORY_NOT_FOUND
-
-var _ScanningConfigurationFailureReason = &s_ScanningConfigurationFailureReason
-
-var _ScanningConfigurationRepositoryNameList = &s_ScanningConfigurationRepositoryNameList
-var _ScanningConfigurationRepositoryNameList_member = &s_ScanningConfigurationRepositoryNameList_member
-
-var ScanningRepositoryFilter = &sScanningRepositoryFilter
-var ScanningRepositoryFilter_filter = &sScanningRepositoryFilter_filter
-var ScanningRepositoryFilter_filterType = &sScanningRepositoryFilter_filterType
-
-var _ScanningRepositoryFilterList = &s_ScanningRepositoryFilterList
-var _ScanningRepositoryFilterList_member = &s_ScanningRepositoryFilterList_member
-
-var ScanningRepositoryFilterType = &sScanningRepositoryFilterType
-var ScanningRepositoryFilterType_WILDCARD = &sScanningRepositoryFilterType_WILDCARD
-
-var _ScanningRepositoryFilterValue = &s_ScanningRepositoryFilterValue
-
-var ScanNotFoundException = &sScanNotFoundException
-var ScanNotFoundException_message = &sScanNotFoundException_message
-
-var _ScanOnPushFlag = &s_ScanOnPushFlag
-
-var ScanStatus = &sScanStatus
-var ScanStatus_IN_PROGRESS = &sScanStatus_IN_PROGRESS
-var ScanStatus_COMPLETE = &sScanStatus_COMPLETE
-var ScanStatus_FAILED = &sScanStatus_FAILED
-var ScanStatus_UNSUPPORTED_IMAGE = &sScanStatus_UNSUPPORTED_IMAGE
-var ScanStatus_ACTIVE = &sScanStatus_ACTIVE
-var ScanStatus_PENDING = &sScanStatus_PENDING
-var ScanStatus_SCAN_ELIGIBILITY_EXPIRED = &sScanStatus_SCAN_ELIGIBILITY_EXPIRED
-var ScanStatus_FINDINGS_UNAVAILABLE = &sScanStatus_FINDINGS_UNAVAILABLE
-var ScanStatus_LIMIT_EXCEEDED = &sScanStatus_LIMIT_EXCEEDED
-var ScanStatus_IMAGE_ARCHIVED = &sScanStatus_IMAGE_ARCHIVED
-var ScanStatus_IMAGE_SIZE_EXCEEDED = &sScanStatus_IMAGE_SIZE_EXCEEDED
-
-var _ScanStatusDescription = &s_ScanStatusDescription
-
-var _ScanTimestamp = &s_ScanTimestamp
-
-var ScanType = &sScanType
-var ScanType_BASIC = &sScanType_BASIC
-var ScanType_ENHANCED = &sScanType_ENHANCED
-
-var _Score = &s_Score
-
-var ScoreDetails = &sScoreDetails
-var ScoreDetails_cvss = &sScoreDetails_cvss
-
-var _ScoringVector = &s_ScoringVector
-
-var SecretNotFoundException = &sSecretNotFoundException
-var SecretNotFoundException_message = &sSecretNotFoundException_message
-
-var ServerException = &sServerException
-var ServerException_message = &sServerException_message
-
-var _Severity = &s_Severity
-
-var _SeverityCount = &s_SeverityCount
-
-var SigningConfiguration = &sSigningConfiguration
-var SigningConfiguration_rules = &sSigningConfiguration_rules
-
-var SigningConfigurationNotFoundException = &sSigningConfigurationNotFoundException
-var SigningConfigurationNotFoundException_message = &sSigningConfigurationNotFoundException_message
-
-var _SigningProfileArn = &s_SigningProfileArn
-
-var SigningRepositoryFilter = &sSigningRepositoryFilter
-var SigningRepositoryFilter_filter = &sSigningRepositoryFilter_filter
-var SigningRepositoryFilter_filterType = &sSigningRepositoryFilter_filterType
-
-var _SigningRepositoryFilterList = &s_SigningRepositoryFilterList
-var _SigningRepositoryFilterList_member = &s_SigningRepositoryFilterList_member
-
-var SigningRepositoryFilterType = &sSigningRepositoryFilterType
-var SigningRepositoryFilterType_WILDCARD_MATCH = &sSigningRepositoryFilterType_WILDCARD_MATCH
-
-var _SigningRepositoryFilterValue = &s_SigningRepositoryFilterValue
-
-var SigningRule = &sSigningRule
-var SigningRule_signingProfileArn = &sSigningRule_signingProfileArn
-var SigningRule_repositoryFilters = &sSigningRule_repositoryFilters
-
-var _SigningRuleList = &s_SigningRuleList
-var _SigningRuleList_member = &s_SigningRuleList_member
-
-var SigningStatus = &sSigningStatus
-var SigningStatus_IN_PROGRESS = &sSigningStatus_IN_PROGRESS
-var SigningStatus_COMPLETE = &sSigningStatus_COMPLETE
-var SigningStatus_FAILED = &sSigningStatus_FAILED
-
-var _SigningStatusFailureCode = &s_SigningStatusFailureCode
-
-var _SigningStatusFailureReason = &s_SigningStatusFailureReason
-
-var _Source = &s_Source
-
-var _SourceLayerHash = &s_SourceLayerHash
-
-var _Status = &s_Status
-
-var _String = &s_String
-
-var SubjectIdentifier = &sSubjectIdentifier
-var SubjectIdentifier_imageDigest = &sSubjectIdentifier_imageDigest
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var TagStatus = &sTagStatus
-var TagStatus_TAGGED = &sTagStatus_TAGGED
-var TagStatus_UNTAGGED = &sTagStatus_UNTAGGED
-var TagStatus_ANY = &sTagStatus_ANY
-
-var _TagValue = &s_TagValue
-
-var TargetStorageClass = &sTargetStorageClass
-var TargetStorageClass_STANDARD = &sTargetStorageClass_STANDARD
-var TargetStorageClass_ARCHIVE = &sTargetStorageClass_ARCHIVE
-
-var TemplateAlreadyExistsException = &sTemplateAlreadyExistsException
-var TemplateAlreadyExistsException_message = &sTemplateAlreadyExistsException_message
-
-var TemplateNotFoundException = &sTemplateNotFoundException
-var TemplateNotFoundException_message = &sTemplateNotFoundException_message
-
-var _Title = &s_Title
-
-var TooManyTagsException = &sTooManyTagsException
-var TooManyTagsException_message = &sTooManyTagsException_message
-
-var TransitioningImageTotalCount = &sTransitioningImageTotalCount
-var TransitioningImageTotalCount_targetStorageClass = &sTransitioningImageTotalCount_targetStorageClass
-var TransitioningImageTotalCount_imageTotalCount = &sTransitioningImageTotalCount_imageTotalCount
-
-var _TransitioningImageTotalCounts = &s_TransitioningImageTotalCounts
-var _TransitioningImageTotalCounts_member = &s_TransitioningImageTotalCounts_member
-
-var _Type = &s_Type
-
-var UnableToAccessSecretException = &sUnableToAccessSecretException
-var UnableToAccessSecretException_message = &sUnableToAccessSecretException_message
-
-var UnableToDecryptSecretValueException = &sUnableToDecryptSecretValueException
-var UnableToDecryptSecretValueException_message = &sUnableToDecryptSecretValueException_message
-
-var UnableToGetUpstreamImageException = &sUnableToGetUpstreamImageException
-var UnableToGetUpstreamImageException_message = &sUnableToGetUpstreamImageException_message
-
-var UnableToGetUpstreamLayerException = &sUnableToGetUpstreamLayerException
-var UnableToGetUpstreamLayerException_message = &sUnableToGetUpstreamLayerException_message
-
-var UnableToListUpstreamImageReferrersException = &sUnableToListUpstreamImageReferrersException
-var UnableToListUpstreamImageReferrersException_message = &sUnableToListUpstreamImageReferrersException_message
-
-var UnsupportedImageTypeException = &sUnsupportedImageTypeException
-var UnsupportedImageTypeException_message = &sUnsupportedImageTypeException_message
-
-var UnsupportedUpstreamRegistryException = &sUnsupportedUpstreamRegistryException
-var UnsupportedUpstreamRegistryException_message = &sUnsupportedUpstreamRegistryException_message
-
-var _UpdatedTimestamp = &s_UpdatedTimestamp
-
-var _UploadId = &s_UploadId
-
-var UploadNotFoundException = &sUploadNotFoundException
-var UploadNotFoundException_message = &sUploadNotFoundException_message
-
-var UpstreamRegistry = &sUpstreamRegistry
-var UpstreamRegistry_Ecr = &sUpstreamRegistry_Ecr
-var UpstreamRegistry_EcrPublic = &sUpstreamRegistry_EcrPublic
-var UpstreamRegistry_EcrPublicPremium = &sUpstreamRegistry_EcrPublicPremium
-var UpstreamRegistry_Quay = &sUpstreamRegistry_Quay
-var UpstreamRegistry_K8s = &sUpstreamRegistry_K8s
-var UpstreamRegistry_DockerHub = &sUpstreamRegistry_DockerHub
-var UpstreamRegistry_GitHubContainerRegistry = &sUpstreamRegistry_GitHubContainerRegistry
-var UpstreamRegistry_AzureContainerRegistry = &sUpstreamRegistry_AzureContainerRegistry
-var UpstreamRegistry_GitLabContainerRegistry = &sUpstreamRegistry_GitLabContainerRegistry
-var UpstreamRegistry_Chainguard = &sUpstreamRegistry_Chainguard
-
-var _Url = &s_Url
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var _Version = &s_Version
-
-var _VulnerabilityId = &s_VulnerabilityId
-
-var _VulnerabilitySourceUpdateTimestamp = &s_VulnerabilitySourceUpdateTimestamp
-
-var VulnerablePackage = &sVulnerablePackage
-var VulnerablePackage_arch = &sVulnerablePackage_arch
-var VulnerablePackage_epoch = &sVulnerablePackage_epoch
-var VulnerablePackage_filePath = &sVulnerablePackage_filePath
-var VulnerablePackage_name = &sVulnerablePackage_name
-var VulnerablePackage_packageManager = &sVulnerablePackage_packageManager
-var VulnerablePackage_release = &sVulnerablePackage_release
-var VulnerablePackage_sourceLayerHash = &sVulnerablePackage_sourceLayerHash
-var VulnerablePackage_version = &sVulnerablePackage_version
-var VulnerablePackage_fixedInVersion = &sVulnerablePackage_fixedInVersion
-
-var _VulnerablePackageName = &s_VulnerablePackageName
-
-var _VulnerablePackagesList = &s_VulnerablePackagesList
-var _VulnerablePackagesList_member = &s_VulnerablePackagesList_member
-
-var BatchCheckLayerAvailabilityRequest = &sBatchCheckLayerAvailabilityRequest
-var BatchCheckLayerAvailabilityRequest_registryId = &sBatchCheckLayerAvailabilityRequest_registryId
-var BatchCheckLayerAvailabilityRequest_repositoryName = &sBatchCheckLayerAvailabilityRequest_repositoryName
-var BatchCheckLayerAvailabilityRequest_layerDigests = &sBatchCheckLayerAvailabilityRequest_layerDigests
-
-var BatchCheckLayerAvailabilityResponse = &sBatchCheckLayerAvailabilityResponse
-var BatchCheckLayerAvailabilityResponse_layers = &sBatchCheckLayerAvailabilityResponse_layers
-var BatchCheckLayerAvailabilityResponse_failures = &sBatchCheckLayerAvailabilityResponse_failures
-
-var BatchDeleteImageRequest = &sBatchDeleteImageRequest
-var BatchDeleteImageRequest_registryId = &sBatchDeleteImageRequest_registryId
-var BatchDeleteImageRequest_repositoryName = &sBatchDeleteImageRequest_repositoryName
-var BatchDeleteImageRequest_imageIds = &sBatchDeleteImageRequest_imageIds
-
-var BatchDeleteImageResponse = &sBatchDeleteImageResponse
-var BatchDeleteImageResponse_imageIds = &sBatchDeleteImageResponse_imageIds
-var BatchDeleteImageResponse_failures = &sBatchDeleteImageResponse_failures
-
-var BatchGetImageRequest = &sBatchGetImageRequest
-var BatchGetImageRequest_registryId = &sBatchGetImageRequest_registryId
-var BatchGetImageRequest_repositoryName = &sBatchGetImageRequest_repositoryName
-var BatchGetImageRequest_imageIds = &sBatchGetImageRequest_imageIds
-var BatchGetImageRequest_acceptedMediaTypes = &sBatchGetImageRequest_acceptedMediaTypes
-
-var BatchGetImageResponse = &sBatchGetImageResponse
-var BatchGetImageResponse_images = &sBatchGetImageResponse_images
-var BatchGetImageResponse_failures = &sBatchGetImageResponse_failures
-
-var BatchGetRepositoryScanningConfigurationRequest = &sBatchGetRepositoryScanningConfigurationRequest
-var BatchGetRepositoryScanningConfigurationRequest_repositoryNames = &sBatchGetRepositoryScanningConfigurationRequest_repositoryNames
-
-var BatchGetRepositoryScanningConfigurationResponse = &sBatchGetRepositoryScanningConfigurationResponse
-var BatchGetRepositoryScanningConfigurationResponse_scanningConfigurations = &sBatchGetRepositoryScanningConfigurationResponse_scanningConfigurations
-var BatchGetRepositoryScanningConfigurationResponse_failures = &sBatchGetRepositoryScanningConfigurationResponse_failures
-
-var CompleteLayerUploadRequest = &sCompleteLayerUploadRequest
-var CompleteLayerUploadRequest_registryId = &sCompleteLayerUploadRequest_registryId
-var CompleteLayerUploadRequest_repositoryName = &sCompleteLayerUploadRequest_repositoryName
-var CompleteLayerUploadRequest_uploadId = &sCompleteLayerUploadRequest_uploadId
-var CompleteLayerUploadRequest_layerDigests = &sCompleteLayerUploadRequest_layerDigests
-
-var CompleteLayerUploadResponse = &sCompleteLayerUploadResponse
-var CompleteLayerUploadResponse_registryId = &sCompleteLayerUploadResponse_registryId
-var CompleteLayerUploadResponse_repositoryName = &sCompleteLayerUploadResponse_repositoryName
-var CompleteLayerUploadResponse_uploadId = &sCompleteLayerUploadResponse_uploadId
-var CompleteLayerUploadResponse_layerDigest = &sCompleteLayerUploadResponse_layerDigest
-
-var CreatePullThroughCacheRuleRequest = &sCreatePullThroughCacheRuleRequest
-var CreatePullThroughCacheRuleRequest_ecrRepositoryPrefix = &sCreatePullThroughCacheRuleRequest_ecrRepositoryPrefix
-var CreatePullThroughCacheRuleRequest_upstreamRegistryUrl = &sCreatePullThroughCacheRuleRequest_upstreamRegistryUrl
-var CreatePullThroughCacheRuleRequest_registryId = &sCreatePullThroughCacheRuleRequest_registryId
-var CreatePullThroughCacheRuleRequest_upstreamRegistry = &sCreatePullThroughCacheRuleRequest_upstreamRegistry
-var CreatePullThroughCacheRuleRequest_credentialArn = &sCreatePullThroughCacheRuleRequest_credentialArn
-var CreatePullThroughCacheRuleRequest_customRoleArn = &sCreatePullThroughCacheRuleRequest_customRoleArn
-var CreatePullThroughCacheRuleRequest_upstreamRoleArn = &sCreatePullThroughCacheRuleRequest_upstreamRoleArn
-var CreatePullThroughCacheRuleRequest_upstreamRepositoryPrefix = &sCreatePullThroughCacheRuleRequest_upstreamRepositoryPrefix
-
-var CreatePullThroughCacheRuleResponse = &sCreatePullThroughCacheRuleResponse
-var CreatePullThroughCacheRuleResponse_ecrRepositoryPrefix = &sCreatePullThroughCacheRuleResponse_ecrRepositoryPrefix
-var CreatePullThroughCacheRuleResponse_upstreamRegistryUrl = &sCreatePullThroughCacheRuleResponse_upstreamRegistryUrl
-var CreatePullThroughCacheRuleResponse_createdAt = &sCreatePullThroughCacheRuleResponse_createdAt
-var CreatePullThroughCacheRuleResponse_registryId = &sCreatePullThroughCacheRuleResponse_registryId
-var CreatePullThroughCacheRuleResponse_upstreamRegistry = &sCreatePullThroughCacheRuleResponse_upstreamRegistry
-var CreatePullThroughCacheRuleResponse_credentialArn = &sCreatePullThroughCacheRuleResponse_credentialArn
-var CreatePullThroughCacheRuleResponse_customRoleArn = &sCreatePullThroughCacheRuleResponse_customRoleArn
-var CreatePullThroughCacheRuleResponse_upstreamRoleArn = &sCreatePullThroughCacheRuleResponse_upstreamRoleArn
-var CreatePullThroughCacheRuleResponse_upstreamRepositoryPrefix = &sCreatePullThroughCacheRuleResponse_upstreamRepositoryPrefix
-
-var CreateRepositoryCreationTemplateRequest = &sCreateRepositoryCreationTemplateRequest
-var CreateRepositoryCreationTemplateRequest_prefix = &sCreateRepositoryCreationTemplateRequest_prefix
-var CreateRepositoryCreationTemplateRequest_description = &sCreateRepositoryCreationTemplateRequest_description
-var CreateRepositoryCreationTemplateRequest_encryptionConfiguration = &sCreateRepositoryCreationTemplateRequest_encryptionConfiguration
-var CreateRepositoryCreationTemplateRequest_resourceTags = &sCreateRepositoryCreationTemplateRequest_resourceTags
-var CreateRepositoryCreationTemplateRequest_imageTagMutability = &sCreateRepositoryCreationTemplateRequest_imageTagMutability
-var CreateRepositoryCreationTemplateRequest_imageTagMutabilityExclusionFilters = &sCreateRepositoryCreationTemplateRequest_imageTagMutabilityExclusionFilters
-var CreateRepositoryCreationTemplateRequest_repositoryPolicy = &sCreateRepositoryCreationTemplateRequest_repositoryPolicy
-var CreateRepositoryCreationTemplateRequest_lifecyclePolicy = &sCreateRepositoryCreationTemplateRequest_lifecyclePolicy
-var CreateRepositoryCreationTemplateRequest_appliedFor = &sCreateRepositoryCreationTemplateRequest_appliedFor
-var CreateRepositoryCreationTemplateRequest_customRoleArn = &sCreateRepositoryCreationTemplateRequest_customRoleArn
-
-var CreateRepositoryCreationTemplateResponse = &sCreateRepositoryCreationTemplateResponse
-var CreateRepositoryCreationTemplateResponse_registryId = &sCreateRepositoryCreationTemplateResponse_registryId
-var CreateRepositoryCreationTemplateResponse_repositoryCreationTemplate = &sCreateRepositoryCreationTemplateResponse_repositoryCreationTemplate
-
-var CreateRepositoryRequest = &sCreateRepositoryRequest
-var CreateRepositoryRequest_registryId = &sCreateRepositoryRequest_registryId
-var CreateRepositoryRequest_repositoryName = &sCreateRepositoryRequest_repositoryName
-var CreateRepositoryRequest_tags = &sCreateRepositoryRequest_tags
-var CreateRepositoryRequest_imageTagMutability = &sCreateRepositoryRequest_imageTagMutability
-var CreateRepositoryRequest_imageTagMutabilityExclusionFilters = &sCreateRepositoryRequest_imageTagMutabilityExclusionFilters
-var CreateRepositoryRequest_imageScanningConfiguration = &sCreateRepositoryRequest_imageScanningConfiguration
-var CreateRepositoryRequest_encryptionConfiguration = &sCreateRepositoryRequest_encryptionConfiguration
-
-var CreateRepositoryResponse = &sCreateRepositoryResponse
-var CreateRepositoryResponse_repository = &sCreateRepositoryResponse_repository
-
-var DeleteLifecyclePolicyRequest = &sDeleteLifecyclePolicyRequest
-var DeleteLifecyclePolicyRequest_registryId = &sDeleteLifecyclePolicyRequest_registryId
-var DeleteLifecyclePolicyRequest_repositoryName = &sDeleteLifecyclePolicyRequest_repositoryName
-
-var DeleteLifecyclePolicyResponse = &sDeleteLifecyclePolicyResponse
-var DeleteLifecyclePolicyResponse_registryId = &sDeleteLifecyclePolicyResponse_registryId
-var DeleteLifecyclePolicyResponse_repositoryName = &sDeleteLifecyclePolicyResponse_repositoryName
-var DeleteLifecyclePolicyResponse_lifecyclePolicyText = &sDeleteLifecyclePolicyResponse_lifecyclePolicyText
-var DeleteLifecyclePolicyResponse_lastEvaluatedAt = &sDeleteLifecyclePolicyResponse_lastEvaluatedAt
-
-var DeletePullThroughCacheRuleRequest = &sDeletePullThroughCacheRuleRequest
-var DeletePullThroughCacheRuleRequest_ecrRepositoryPrefix = &sDeletePullThroughCacheRuleRequest_ecrRepositoryPrefix
-var DeletePullThroughCacheRuleRequest_registryId = &sDeletePullThroughCacheRuleRequest_registryId
-
-var DeletePullThroughCacheRuleResponse = &sDeletePullThroughCacheRuleResponse
-var DeletePullThroughCacheRuleResponse_ecrRepositoryPrefix = &sDeletePullThroughCacheRuleResponse_ecrRepositoryPrefix
-var DeletePullThroughCacheRuleResponse_upstreamRegistryUrl = &sDeletePullThroughCacheRuleResponse_upstreamRegistryUrl
-var DeletePullThroughCacheRuleResponse_createdAt = &sDeletePullThroughCacheRuleResponse_createdAt
-var DeletePullThroughCacheRuleResponse_registryId = &sDeletePullThroughCacheRuleResponse_registryId
-var DeletePullThroughCacheRuleResponse_credentialArn = &sDeletePullThroughCacheRuleResponse_credentialArn
-var DeletePullThroughCacheRuleResponse_customRoleArn = &sDeletePullThroughCacheRuleResponse_customRoleArn
-var DeletePullThroughCacheRuleResponse_upstreamRoleArn = &sDeletePullThroughCacheRuleResponse_upstreamRoleArn
-var DeletePullThroughCacheRuleResponse_upstreamRepositoryPrefix = &sDeletePullThroughCacheRuleResponse_upstreamRepositoryPrefix
-
-var DeleteRegistryPolicyRequest = &sDeleteRegistryPolicyRequest
-
-var DeleteRegistryPolicyResponse = &sDeleteRegistryPolicyResponse
-var DeleteRegistryPolicyResponse_registryId = &sDeleteRegistryPolicyResponse_registryId
-var DeleteRegistryPolicyResponse_policyText = &sDeleteRegistryPolicyResponse_policyText
-
-var DeleteRepositoryCreationTemplateRequest = &sDeleteRepositoryCreationTemplateRequest
-var DeleteRepositoryCreationTemplateRequest_prefix = &sDeleteRepositoryCreationTemplateRequest_prefix
-
-var DeleteRepositoryCreationTemplateResponse = &sDeleteRepositoryCreationTemplateResponse
-var DeleteRepositoryCreationTemplateResponse_registryId = &sDeleteRepositoryCreationTemplateResponse_registryId
-var DeleteRepositoryCreationTemplateResponse_repositoryCreationTemplate = &sDeleteRepositoryCreationTemplateResponse_repositoryCreationTemplate
-
-var DeleteRepositoryRequest = &sDeleteRepositoryRequest
-var DeleteRepositoryRequest_registryId = &sDeleteRepositoryRequest_registryId
-var DeleteRepositoryRequest_repositoryName = &sDeleteRepositoryRequest_repositoryName
-var DeleteRepositoryRequest_force = &sDeleteRepositoryRequest_force
-
-var DeleteRepositoryResponse = &sDeleteRepositoryResponse
-var DeleteRepositoryResponse_repository = &sDeleteRepositoryResponse_repository
-
-var DeleteRepositoryPolicyRequest = &sDeleteRepositoryPolicyRequest
-var DeleteRepositoryPolicyRequest_registryId = &sDeleteRepositoryPolicyRequest_registryId
-var DeleteRepositoryPolicyRequest_repositoryName = &sDeleteRepositoryPolicyRequest_repositoryName
-
-var DeleteRepositoryPolicyResponse = &sDeleteRepositoryPolicyResponse
-var DeleteRepositoryPolicyResponse_registryId = &sDeleteRepositoryPolicyResponse_registryId
-var DeleteRepositoryPolicyResponse_repositoryName = &sDeleteRepositoryPolicyResponse_repositoryName
-var DeleteRepositoryPolicyResponse_policyText = &sDeleteRepositoryPolicyResponse_policyText
-
-var DeleteSigningConfigurationRequest = &sDeleteSigningConfigurationRequest
-
-var DeleteSigningConfigurationResponse = &sDeleteSigningConfigurationResponse
-var DeleteSigningConfigurationResponse_registryId = &sDeleteSigningConfigurationResponse_registryId
-var DeleteSigningConfigurationResponse_signingConfiguration = &sDeleteSigningConfigurationResponse_signingConfiguration
-
-var DeregisterPullTimeUpdateExclusionRequest = &sDeregisterPullTimeUpdateExclusionRequest
-var DeregisterPullTimeUpdateExclusionRequest_principalArn = &sDeregisterPullTimeUpdateExclusionRequest_principalArn
-
-var DeregisterPullTimeUpdateExclusionResponse = &sDeregisterPullTimeUpdateExclusionResponse
-var DeregisterPullTimeUpdateExclusionResponse_principalArn = &sDeregisterPullTimeUpdateExclusionResponse_principalArn
-
-var DescribeImageReplicationStatusRequest = &sDescribeImageReplicationStatusRequest
-var DescribeImageReplicationStatusRequest_repositoryName = &sDescribeImageReplicationStatusRequest_repositoryName
-var DescribeImageReplicationStatusRequest_imageId = &sDescribeImageReplicationStatusRequest_imageId
-var DescribeImageReplicationStatusRequest_registryId = &sDescribeImageReplicationStatusRequest_registryId
-
-var DescribeImageReplicationStatusResponse = &sDescribeImageReplicationStatusResponse
-var DescribeImageReplicationStatusResponse_repositoryName = &sDescribeImageReplicationStatusResponse_repositoryName
-var DescribeImageReplicationStatusResponse_imageId = &sDescribeImageReplicationStatusResponse_imageId
-var DescribeImageReplicationStatusResponse_replicationStatuses = &sDescribeImageReplicationStatusResponse_replicationStatuses
-
-var DescribeImageScanFindingsRequest = &sDescribeImageScanFindingsRequest
-var DescribeImageScanFindingsRequest_registryId = &sDescribeImageScanFindingsRequest_registryId
-var DescribeImageScanFindingsRequest_repositoryName = &sDescribeImageScanFindingsRequest_repositoryName
-var DescribeImageScanFindingsRequest_imageId = &sDescribeImageScanFindingsRequest_imageId
-var DescribeImageScanFindingsRequest_nextToken = &sDescribeImageScanFindingsRequest_nextToken
-var DescribeImageScanFindingsRequest_maxResults = &sDescribeImageScanFindingsRequest_maxResults
-
-var DescribeImageScanFindingsResponse = &sDescribeImageScanFindingsResponse
-var DescribeImageScanFindingsResponse_registryId = &sDescribeImageScanFindingsResponse_registryId
-var DescribeImageScanFindingsResponse_repositoryName = &sDescribeImageScanFindingsResponse_repositoryName
-var DescribeImageScanFindingsResponse_imageId = &sDescribeImageScanFindingsResponse_imageId
-var DescribeImageScanFindingsResponse_imageScanStatus = &sDescribeImageScanFindingsResponse_imageScanStatus
-var DescribeImageScanFindingsResponse_imageScanFindings = &sDescribeImageScanFindingsResponse_imageScanFindings
-var DescribeImageScanFindingsResponse_nextToken = &sDescribeImageScanFindingsResponse_nextToken
-
-var DescribeImageSigningStatusRequest = &sDescribeImageSigningStatusRequest
-var DescribeImageSigningStatusRequest_repositoryName = &sDescribeImageSigningStatusRequest_repositoryName
-var DescribeImageSigningStatusRequest_imageId = &sDescribeImageSigningStatusRequest_imageId
-var DescribeImageSigningStatusRequest_registryId = &sDescribeImageSigningStatusRequest_registryId
-
-var DescribeImageSigningStatusResponse = &sDescribeImageSigningStatusResponse
-var DescribeImageSigningStatusResponse_repositoryName = &sDescribeImageSigningStatusResponse_repositoryName
-var DescribeImageSigningStatusResponse_imageId = &sDescribeImageSigningStatusResponse_imageId
-var DescribeImageSigningStatusResponse_registryId = &sDescribeImageSigningStatusResponse_registryId
-var DescribeImageSigningStatusResponse_signingStatuses = &sDescribeImageSigningStatusResponse_signingStatuses
-
-var DescribeImagesRequest = &sDescribeImagesRequest
-var DescribeImagesRequest_registryId = &sDescribeImagesRequest_registryId
-var DescribeImagesRequest_repositoryName = &sDescribeImagesRequest_repositoryName
-var DescribeImagesRequest_imageIds = &sDescribeImagesRequest_imageIds
-var DescribeImagesRequest_nextToken = &sDescribeImagesRequest_nextToken
-var DescribeImagesRequest_maxResults = &sDescribeImagesRequest_maxResults
-var DescribeImagesRequest_filter = &sDescribeImagesRequest_filter
-
-var DescribeImagesResponse = &sDescribeImagesResponse
-var DescribeImagesResponse_imageDetails = &sDescribeImagesResponse_imageDetails
-var DescribeImagesResponse_nextToken = &sDescribeImagesResponse_nextToken
-
-var DescribePullThroughCacheRulesRequest = &sDescribePullThroughCacheRulesRequest
-var DescribePullThroughCacheRulesRequest_registryId = &sDescribePullThroughCacheRulesRequest_registryId
-var DescribePullThroughCacheRulesRequest_ecrRepositoryPrefixes = &sDescribePullThroughCacheRulesRequest_ecrRepositoryPrefixes
-var DescribePullThroughCacheRulesRequest_nextToken = &sDescribePullThroughCacheRulesRequest_nextToken
-var DescribePullThroughCacheRulesRequest_maxResults = &sDescribePullThroughCacheRulesRequest_maxResults
-
-var DescribePullThroughCacheRulesResponse = &sDescribePullThroughCacheRulesResponse
-var DescribePullThroughCacheRulesResponse_pullThroughCacheRules = &sDescribePullThroughCacheRulesResponse_pullThroughCacheRules
-var DescribePullThroughCacheRulesResponse_nextToken = &sDescribePullThroughCacheRulesResponse_nextToken
-
-var DescribeRegistryRequest = &sDescribeRegistryRequest
-
-var DescribeRegistryResponse = &sDescribeRegistryResponse
-var DescribeRegistryResponse_registryId = &sDescribeRegistryResponse_registryId
-var DescribeRegistryResponse_replicationConfiguration = &sDescribeRegistryResponse_replicationConfiguration
-
-var DescribeReplicationBackfillResultsRequest = &sDescribeReplicationBackfillResultsRequest
-var DescribeReplicationBackfillResultsRequest_registryId = &sDescribeReplicationBackfillResultsRequest_registryId
-var DescribeReplicationBackfillResultsRequest_replicationBackfillId = &sDescribeReplicationBackfillResultsRequest_replicationBackfillId
-var DescribeReplicationBackfillResultsRequest_resultStatusFilter = &sDescribeReplicationBackfillResultsRequest_resultStatusFilter
-var DescribeReplicationBackfillResultsRequest_maxResults = &sDescribeReplicationBackfillResultsRequest_maxResults
-var DescribeReplicationBackfillResultsRequest_nextToken = &sDescribeReplicationBackfillResultsRequest_nextToken
-
-var DescribeReplicationBackfillResultsResponse = &sDescribeReplicationBackfillResultsResponse
-var DescribeReplicationBackfillResultsResponse_registryId = &sDescribeReplicationBackfillResultsResponse_registryId
-var DescribeReplicationBackfillResultsResponse_replicationBackfillId = &sDescribeReplicationBackfillResultsResponse_replicationBackfillId
-var DescribeReplicationBackfillResultsResponse_destination = &sDescribeReplicationBackfillResultsResponse_destination
-var DescribeReplicationBackfillResultsResponse_status = &sDescribeReplicationBackfillResultsResponse_status
-var DescribeReplicationBackfillResultsResponse_failureCode = &sDescribeReplicationBackfillResultsResponse_failureCode
-var DescribeReplicationBackfillResultsResponse_progress = &sDescribeReplicationBackfillResultsResponse_progress
-var DescribeReplicationBackfillResultsResponse_results = &sDescribeReplicationBackfillResultsResponse_results
-var DescribeReplicationBackfillResultsResponse_startedAt = &sDescribeReplicationBackfillResultsResponse_startedAt
-var DescribeReplicationBackfillResultsResponse_endedAt = &sDescribeReplicationBackfillResultsResponse_endedAt
-var DescribeReplicationBackfillResultsResponse_nextToken = &sDescribeReplicationBackfillResultsResponse_nextToken
-
-var DescribeRepositoriesRequest = &sDescribeRepositoriesRequest
-var DescribeRepositoriesRequest_registryId = &sDescribeRepositoriesRequest_registryId
-var DescribeRepositoriesRequest_repositoryNames = &sDescribeRepositoriesRequest_repositoryNames
-var DescribeRepositoriesRequest_nextToken = &sDescribeRepositoriesRequest_nextToken
-var DescribeRepositoriesRequest_maxResults = &sDescribeRepositoriesRequest_maxResults
-
-var DescribeRepositoriesResponse = &sDescribeRepositoriesResponse
-var DescribeRepositoriesResponse_repositories = &sDescribeRepositoriesResponse_repositories
-var DescribeRepositoriesResponse_nextToken = &sDescribeRepositoriesResponse_nextToken
-
-var DescribeRepositoryCreationTemplatesRequest = &sDescribeRepositoryCreationTemplatesRequest
-var DescribeRepositoryCreationTemplatesRequest_prefixes = &sDescribeRepositoryCreationTemplatesRequest_prefixes
-var DescribeRepositoryCreationTemplatesRequest_nextToken = &sDescribeRepositoryCreationTemplatesRequest_nextToken
-var DescribeRepositoryCreationTemplatesRequest_maxResults = &sDescribeRepositoryCreationTemplatesRequest_maxResults
-
-var DescribeRepositoryCreationTemplatesResponse = &sDescribeRepositoryCreationTemplatesResponse
-var DescribeRepositoryCreationTemplatesResponse_registryId = &sDescribeRepositoryCreationTemplatesResponse_registryId
-var DescribeRepositoryCreationTemplatesResponse_repositoryCreationTemplates = &sDescribeRepositoryCreationTemplatesResponse_repositoryCreationTemplates
-var DescribeRepositoryCreationTemplatesResponse_nextToken = &sDescribeRepositoryCreationTemplatesResponse_nextToken
-
-var GetAccountSettingRequest = &sGetAccountSettingRequest
-var GetAccountSettingRequest_name = &sGetAccountSettingRequest_name
-
-var GetAccountSettingResponse = &sGetAccountSettingResponse
-var GetAccountSettingResponse_name = &sGetAccountSettingResponse_name
-var GetAccountSettingResponse_value = &sGetAccountSettingResponse_value
-
-var GetAuthorizationTokenRequest = &sGetAuthorizationTokenRequest
-var GetAuthorizationTokenRequest_registryIds = &sGetAuthorizationTokenRequest_registryIds
-
-var GetAuthorizationTokenResponse = &sGetAuthorizationTokenResponse
-var GetAuthorizationTokenResponse_authorizationData = &sGetAuthorizationTokenResponse_authorizationData
-
-var GetDownloadUrlForLayerRequest = &sGetDownloadUrlForLayerRequest
-var GetDownloadUrlForLayerRequest_registryId = &sGetDownloadUrlForLayerRequest_registryId
-var GetDownloadUrlForLayerRequest_repositoryName = &sGetDownloadUrlForLayerRequest_repositoryName
-var GetDownloadUrlForLayerRequest_layerDigest = &sGetDownloadUrlForLayerRequest_layerDigest
-
-var GetDownloadUrlForLayerResponse = &sGetDownloadUrlForLayerResponse
-var GetDownloadUrlForLayerResponse_downloadUrl = &sGetDownloadUrlForLayerResponse_downloadUrl
-var GetDownloadUrlForLayerResponse_layerDigest = &sGetDownloadUrlForLayerResponse_layerDigest
-
-var GetLifecyclePolicyRequest = &sGetLifecyclePolicyRequest
-var GetLifecyclePolicyRequest_registryId = &sGetLifecyclePolicyRequest_registryId
-var GetLifecyclePolicyRequest_repositoryName = &sGetLifecyclePolicyRequest_repositoryName
-
-var GetLifecyclePolicyResponse = &sGetLifecyclePolicyResponse
-var GetLifecyclePolicyResponse_registryId = &sGetLifecyclePolicyResponse_registryId
-var GetLifecyclePolicyResponse_repositoryName = &sGetLifecyclePolicyResponse_repositoryName
-var GetLifecyclePolicyResponse_lifecyclePolicyText = &sGetLifecyclePolicyResponse_lifecyclePolicyText
-var GetLifecyclePolicyResponse_lastEvaluatedAt = &sGetLifecyclePolicyResponse_lastEvaluatedAt
-
-var GetLifecyclePolicyPreviewRequest = &sGetLifecyclePolicyPreviewRequest
-var GetLifecyclePolicyPreviewRequest_registryId = &sGetLifecyclePolicyPreviewRequest_registryId
-var GetLifecyclePolicyPreviewRequest_repositoryName = &sGetLifecyclePolicyPreviewRequest_repositoryName
-var GetLifecyclePolicyPreviewRequest_imageIds = &sGetLifecyclePolicyPreviewRequest_imageIds
-var GetLifecyclePolicyPreviewRequest_nextToken = &sGetLifecyclePolicyPreviewRequest_nextToken
-var GetLifecyclePolicyPreviewRequest_maxResults = &sGetLifecyclePolicyPreviewRequest_maxResults
-var GetLifecyclePolicyPreviewRequest_filter = &sGetLifecyclePolicyPreviewRequest_filter
-
-var GetLifecyclePolicyPreviewResponse = &sGetLifecyclePolicyPreviewResponse
-var GetLifecyclePolicyPreviewResponse_registryId = &sGetLifecyclePolicyPreviewResponse_registryId
-var GetLifecyclePolicyPreviewResponse_repositoryName = &sGetLifecyclePolicyPreviewResponse_repositoryName
-var GetLifecyclePolicyPreviewResponse_lifecyclePolicyText = &sGetLifecyclePolicyPreviewResponse_lifecyclePolicyText
-var GetLifecyclePolicyPreviewResponse_status = &sGetLifecyclePolicyPreviewResponse_status
-var GetLifecyclePolicyPreviewResponse_nextToken = &sGetLifecyclePolicyPreviewResponse_nextToken
-var GetLifecyclePolicyPreviewResponse_previewResults = &sGetLifecyclePolicyPreviewResponse_previewResults
-var GetLifecyclePolicyPreviewResponse_summary = &sGetLifecyclePolicyPreviewResponse_summary
-
-var GetRegistryPolicyRequest = &sGetRegistryPolicyRequest
-
-var GetRegistryPolicyResponse = &sGetRegistryPolicyResponse
-var GetRegistryPolicyResponse_registryId = &sGetRegistryPolicyResponse_registryId
-var GetRegistryPolicyResponse_policyText = &sGetRegistryPolicyResponse_policyText
-
-var GetRegistryScanningConfigurationRequest = &sGetRegistryScanningConfigurationRequest
-
-var GetRegistryScanningConfigurationResponse = &sGetRegistryScanningConfigurationResponse
-var GetRegistryScanningConfigurationResponse_registryId = &sGetRegistryScanningConfigurationResponse_registryId
-var GetRegistryScanningConfigurationResponse_scanningConfiguration = &sGetRegistryScanningConfigurationResponse_scanningConfiguration
-
-var GetRepositoryPolicyRequest = &sGetRepositoryPolicyRequest
-var GetRepositoryPolicyRequest_registryId = &sGetRepositoryPolicyRequest_registryId
-var GetRepositoryPolicyRequest_repositoryName = &sGetRepositoryPolicyRequest_repositoryName
-
-var GetRepositoryPolicyResponse = &sGetRepositoryPolicyResponse
-var GetRepositoryPolicyResponse_registryId = &sGetRepositoryPolicyResponse_registryId
-var GetRepositoryPolicyResponse_repositoryName = &sGetRepositoryPolicyResponse_repositoryName
-var GetRepositoryPolicyResponse_policyText = &sGetRepositoryPolicyResponse_policyText
-
-var GetSigningConfigurationRequest = &sGetSigningConfigurationRequest
-
-var GetSigningConfigurationResponse = &sGetSigningConfigurationResponse
-var GetSigningConfigurationResponse_registryId = &sGetSigningConfigurationResponse_registryId
-var GetSigningConfigurationResponse_signingConfiguration = &sGetSigningConfigurationResponse_signingConfiguration
-
-var InitiateLayerUploadRequest = &sInitiateLayerUploadRequest
-var InitiateLayerUploadRequest_registryId = &sInitiateLayerUploadRequest_registryId
-var InitiateLayerUploadRequest_repositoryName = &sInitiateLayerUploadRequest_repositoryName
-
-var InitiateLayerUploadResponse = &sInitiateLayerUploadResponse
-var InitiateLayerUploadResponse_uploadId = &sInitiateLayerUploadResponse_uploadId
-var InitiateLayerUploadResponse_partSize = &sInitiateLayerUploadResponse_partSize
-
-var ListImageReferrersRequest = &sListImageReferrersRequest
-var ListImageReferrersRequest_registryId = &sListImageReferrersRequest_registryId
-var ListImageReferrersRequest_repositoryName = &sListImageReferrersRequest_repositoryName
-var ListImageReferrersRequest_subjectId = &sListImageReferrersRequest_subjectId
-var ListImageReferrersRequest_filter = &sListImageReferrersRequest_filter
-var ListImageReferrersRequest_nextToken = &sListImageReferrersRequest_nextToken
-var ListImageReferrersRequest_maxResults = &sListImageReferrersRequest_maxResults
-
-var ListImageReferrersResponse = &sListImageReferrersResponse
-var ListImageReferrersResponse_referrers = &sListImageReferrersResponse_referrers
-var ListImageReferrersResponse_nextToken = &sListImageReferrersResponse_nextToken
-
-var ListImagesRequest = &sListImagesRequest
-var ListImagesRequest_registryId = &sListImagesRequest_registryId
-var ListImagesRequest_repositoryName = &sListImagesRequest_repositoryName
-var ListImagesRequest_nextToken = &sListImagesRequest_nextToken
-var ListImagesRequest_maxResults = &sListImagesRequest_maxResults
-var ListImagesRequest_filter = &sListImagesRequest_filter
-
-var ListImagesResponse = &sListImagesResponse
-var ListImagesResponse_imageIds = &sListImagesResponse_imageIds
-var ListImagesResponse_nextToken = &sListImagesResponse_nextToken
-
-var ListPullTimeUpdateExclusionsRequest = &sListPullTimeUpdateExclusionsRequest
-var ListPullTimeUpdateExclusionsRequest_maxResults = &sListPullTimeUpdateExclusionsRequest_maxResults
-var ListPullTimeUpdateExclusionsRequest_nextToken = &sListPullTimeUpdateExclusionsRequest_nextToken
-
-var ListPullTimeUpdateExclusionsResponse = &sListPullTimeUpdateExclusionsResponse
-var ListPullTimeUpdateExclusionsResponse_pullTimeUpdateExclusions = &sListPullTimeUpdateExclusionsResponse_pullTimeUpdateExclusions
-var ListPullTimeUpdateExclusionsResponse_nextToken = &sListPullTimeUpdateExclusionsResponse_nextToken
-
-var ListReplicationBackfillsRequest = &sListReplicationBackfillsRequest
-var ListReplicationBackfillsRequest_registryId = &sListReplicationBackfillsRequest_registryId
-var ListReplicationBackfillsRequest_maxResults = &sListReplicationBackfillsRequest_maxResults
-var ListReplicationBackfillsRequest_nextToken = &sListReplicationBackfillsRequest_nextToken
-
-var ListReplicationBackfillsResponse = &sListReplicationBackfillsResponse
-var ListReplicationBackfillsResponse_registryId = &sListReplicationBackfillsResponse_registryId
-var ListReplicationBackfillsResponse_backfills = &sListReplicationBackfillsResponse_backfills
-var ListReplicationBackfillsResponse_nextToken = &sListReplicationBackfillsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var PutAccountSettingRequest = &sPutAccountSettingRequest
-var PutAccountSettingRequest_name = &sPutAccountSettingRequest_name
-var PutAccountSettingRequest_value = &sPutAccountSettingRequest_value
-
-var PutAccountSettingResponse = &sPutAccountSettingResponse
-var PutAccountSettingResponse_name = &sPutAccountSettingResponse_name
-var PutAccountSettingResponse_value = &sPutAccountSettingResponse_value
-
-var PutImageRequest = &sPutImageRequest
-var PutImageRequest_registryId = &sPutImageRequest_registryId
-var PutImageRequest_repositoryName = &sPutImageRequest_repositoryName
-var PutImageRequest_imageManifest = &sPutImageRequest_imageManifest
-var PutImageRequest_imageManifestMediaType = &sPutImageRequest_imageManifestMediaType
-var PutImageRequest_imageTag = &sPutImageRequest_imageTag
-var PutImageRequest_imageDigest = &sPutImageRequest_imageDigest
-
-var PutImageResponse = &sPutImageResponse
-var PutImageResponse_image = &sPutImageResponse_image
-
-var PutImageScanningConfigurationRequest = &sPutImageScanningConfigurationRequest
-var PutImageScanningConfigurationRequest_registryId = &sPutImageScanningConfigurationRequest_registryId
-var PutImageScanningConfigurationRequest_repositoryName = &sPutImageScanningConfigurationRequest_repositoryName
-var PutImageScanningConfigurationRequest_imageScanningConfiguration = &sPutImageScanningConfigurationRequest_imageScanningConfiguration
-
-var PutImageScanningConfigurationResponse = &sPutImageScanningConfigurationResponse
-var PutImageScanningConfigurationResponse_registryId = &sPutImageScanningConfigurationResponse_registryId
-var PutImageScanningConfigurationResponse_repositoryName = &sPutImageScanningConfigurationResponse_repositoryName
-var PutImageScanningConfigurationResponse_imageScanningConfiguration = &sPutImageScanningConfigurationResponse_imageScanningConfiguration
-
-var PutImageTagMutabilityRequest = &sPutImageTagMutabilityRequest
-var PutImageTagMutabilityRequest_registryId = &sPutImageTagMutabilityRequest_registryId
-var PutImageTagMutabilityRequest_repositoryName = &sPutImageTagMutabilityRequest_repositoryName
-var PutImageTagMutabilityRequest_imageTagMutability = &sPutImageTagMutabilityRequest_imageTagMutability
-var PutImageTagMutabilityRequest_imageTagMutabilityExclusionFilters = &sPutImageTagMutabilityRequest_imageTagMutabilityExclusionFilters
-
-var PutImageTagMutabilityResponse = &sPutImageTagMutabilityResponse
-var PutImageTagMutabilityResponse_registryId = &sPutImageTagMutabilityResponse_registryId
-var PutImageTagMutabilityResponse_repositoryName = &sPutImageTagMutabilityResponse_repositoryName
-var PutImageTagMutabilityResponse_imageTagMutability = &sPutImageTagMutabilityResponse_imageTagMutability
-var PutImageTagMutabilityResponse_imageTagMutabilityExclusionFilters = &sPutImageTagMutabilityResponse_imageTagMutabilityExclusionFilters
-
-var PutLifecyclePolicyRequest = &sPutLifecyclePolicyRequest
-var PutLifecyclePolicyRequest_registryId = &sPutLifecyclePolicyRequest_registryId
-var PutLifecyclePolicyRequest_repositoryName = &sPutLifecyclePolicyRequest_repositoryName
-var PutLifecyclePolicyRequest_lifecyclePolicyText = &sPutLifecyclePolicyRequest_lifecyclePolicyText
-
-var PutLifecyclePolicyResponse = &sPutLifecyclePolicyResponse
-var PutLifecyclePolicyResponse_registryId = &sPutLifecyclePolicyResponse_registryId
-var PutLifecyclePolicyResponse_repositoryName = &sPutLifecyclePolicyResponse_repositoryName
-var PutLifecyclePolicyResponse_lifecyclePolicyText = &sPutLifecyclePolicyResponse_lifecyclePolicyText
-
-var PutRegistryPolicyRequest = &sPutRegistryPolicyRequest
-var PutRegistryPolicyRequest_policyText = &sPutRegistryPolicyRequest_policyText
-
-var PutRegistryPolicyResponse = &sPutRegistryPolicyResponse
-var PutRegistryPolicyResponse_registryId = &sPutRegistryPolicyResponse_registryId
-var PutRegistryPolicyResponse_policyText = &sPutRegistryPolicyResponse_policyText
-
-var PutRegistryScanningConfigurationRequest = &sPutRegistryScanningConfigurationRequest
-var PutRegistryScanningConfigurationRequest_scanType = &sPutRegistryScanningConfigurationRequest_scanType
-var PutRegistryScanningConfigurationRequest_rules = &sPutRegistryScanningConfigurationRequest_rules
-
-var PutRegistryScanningConfigurationResponse = &sPutRegistryScanningConfigurationResponse
-var PutRegistryScanningConfigurationResponse_registryScanningConfiguration = &sPutRegistryScanningConfigurationResponse_registryScanningConfiguration
-
-var PutReplicationConfigurationRequest = &sPutReplicationConfigurationRequest
-var PutReplicationConfigurationRequest_replicationConfiguration = &sPutReplicationConfigurationRequest_replicationConfiguration
-
-var PutReplicationConfigurationResponse = &sPutReplicationConfigurationResponse
-var PutReplicationConfigurationResponse_replicationConfiguration = &sPutReplicationConfigurationResponse_replicationConfiguration
-
-var PutSigningConfigurationRequest = &sPutSigningConfigurationRequest
-var PutSigningConfigurationRequest_signingConfiguration = &sPutSigningConfigurationRequest_signingConfiguration
-
-var PutSigningConfigurationResponse = &sPutSigningConfigurationResponse
-var PutSigningConfigurationResponse_signingConfiguration = &sPutSigningConfigurationResponse_signingConfiguration
-
-var RegisterPullTimeUpdateExclusionRequest = &sRegisterPullTimeUpdateExclusionRequest
-var RegisterPullTimeUpdateExclusionRequest_principalArn = &sRegisterPullTimeUpdateExclusionRequest_principalArn
-
-var RegisterPullTimeUpdateExclusionResponse = &sRegisterPullTimeUpdateExclusionResponse
-var RegisterPullTimeUpdateExclusionResponse_principalArn = &sRegisterPullTimeUpdateExclusionResponse_principalArn
-var RegisterPullTimeUpdateExclusionResponse_createdAt = &sRegisterPullTimeUpdateExclusionResponse_createdAt
-
-var SetRepositoryPolicyRequest = &sSetRepositoryPolicyRequest
-var SetRepositoryPolicyRequest_registryId = &sSetRepositoryPolicyRequest_registryId
-var SetRepositoryPolicyRequest_repositoryName = &sSetRepositoryPolicyRequest_repositoryName
-var SetRepositoryPolicyRequest_policyText = &sSetRepositoryPolicyRequest_policyText
-var SetRepositoryPolicyRequest_force = &sSetRepositoryPolicyRequest_force
-
-var SetRepositoryPolicyResponse = &sSetRepositoryPolicyResponse
-var SetRepositoryPolicyResponse_registryId = &sSetRepositoryPolicyResponse_registryId
-var SetRepositoryPolicyResponse_repositoryName = &sSetRepositoryPolicyResponse_repositoryName
-var SetRepositoryPolicyResponse_policyText = &sSetRepositoryPolicyResponse_policyText
-
-var StartImageScanRequest = &sStartImageScanRequest
-var StartImageScanRequest_registryId = &sStartImageScanRequest_registryId
-var StartImageScanRequest_repositoryName = &sStartImageScanRequest_repositoryName
-var StartImageScanRequest_imageId = &sStartImageScanRequest_imageId
-
-var StartImageScanResponse = &sStartImageScanResponse
-var StartImageScanResponse_registryId = &sStartImageScanResponse_registryId
-var StartImageScanResponse_repositoryName = &sStartImageScanResponse_repositoryName
-var StartImageScanResponse_imageId = &sStartImageScanResponse_imageId
-var StartImageScanResponse_imageScanStatus = &sStartImageScanResponse_imageScanStatus
-
-var StartLifecyclePolicyPreviewRequest = &sStartLifecyclePolicyPreviewRequest
-var StartLifecyclePolicyPreviewRequest_registryId = &sStartLifecyclePolicyPreviewRequest_registryId
-var StartLifecyclePolicyPreviewRequest_repositoryName = &sStartLifecyclePolicyPreviewRequest_repositoryName
-var StartLifecyclePolicyPreviewRequest_lifecyclePolicyText = &sStartLifecyclePolicyPreviewRequest_lifecyclePolicyText
-
-var StartLifecyclePolicyPreviewResponse = &sStartLifecyclePolicyPreviewResponse
-var StartLifecyclePolicyPreviewResponse_registryId = &sStartLifecyclePolicyPreviewResponse_registryId
-var StartLifecyclePolicyPreviewResponse_repositoryName = &sStartLifecyclePolicyPreviewResponse_repositoryName
-var StartLifecyclePolicyPreviewResponse_lifecyclePolicyText = &sStartLifecyclePolicyPreviewResponse_lifecyclePolicyText
-var StartLifecyclePolicyPreviewResponse_status = &sStartLifecyclePolicyPreviewResponse_status
-
-var StartReplicationBackfillRequest = &sStartReplicationBackfillRequest
-var StartReplicationBackfillRequest_registryId = &sStartReplicationBackfillRequest_registryId
-var StartReplicationBackfillRequest_destination = &sStartReplicationBackfillRequest_destination
-
-var StartReplicationBackfillResponse = &sStartReplicationBackfillResponse
-var StartReplicationBackfillResponse_replicationBackfillId = &sStartReplicationBackfillResponse_replicationBackfillId
-var StartReplicationBackfillResponse_registryId = &sStartReplicationBackfillResponse_registryId
-var StartReplicationBackfillResponse_destination = &sStartReplicationBackfillResponse_destination
-var StartReplicationBackfillResponse_status = &sStartReplicationBackfillResponse_status
-var StartReplicationBackfillResponse_startedAt = &sStartReplicationBackfillResponse_startedAt
-
-var StopReplicationBackfillRequest = &sStopReplicationBackfillRequest
-var StopReplicationBackfillRequest_registryId = &sStopReplicationBackfillRequest_registryId
-var StopReplicationBackfillRequest_replicationBackfillId = &sStopReplicationBackfillRequest_replicationBackfillId
-
-var StopReplicationBackfillResponse = &sStopReplicationBackfillResponse
-var StopReplicationBackfillResponse_registryId = &sStopReplicationBackfillResponse_registryId
-var StopReplicationBackfillResponse_replicationBackfillId = &sStopReplicationBackfillResponse_replicationBackfillId
-var StopReplicationBackfillResponse_destination = &sStopReplicationBackfillResponse_destination
-var StopReplicationBackfillResponse_status = &sStopReplicationBackfillResponse_status
-var StopReplicationBackfillResponse_startedAt = &sStopReplicationBackfillResponse_startedAt
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateImageStorageClassRequest = &sUpdateImageStorageClassRequest
-var UpdateImageStorageClassRequest_registryId = &sUpdateImageStorageClassRequest_registryId
-var UpdateImageStorageClassRequest_repositoryName = &sUpdateImageStorageClassRequest_repositoryName
-var UpdateImageStorageClassRequest_imageId = &sUpdateImageStorageClassRequest_imageId
-var UpdateImageStorageClassRequest_targetStorageClass = &sUpdateImageStorageClassRequest_targetStorageClass
-
-var UpdateImageStorageClassResponse = &sUpdateImageStorageClassResponse
-var UpdateImageStorageClassResponse_registryId = &sUpdateImageStorageClassResponse_registryId
-var UpdateImageStorageClassResponse_repositoryName = &sUpdateImageStorageClassResponse_repositoryName
-var UpdateImageStorageClassResponse_imageId = &sUpdateImageStorageClassResponse_imageId
-var UpdateImageStorageClassResponse_imageStatus = &sUpdateImageStorageClassResponse_imageStatus
-
-var UpdatePullThroughCacheRuleRequest = &sUpdatePullThroughCacheRuleRequest
-var UpdatePullThroughCacheRuleRequest_registryId = &sUpdatePullThroughCacheRuleRequest_registryId
-var UpdatePullThroughCacheRuleRequest_ecrRepositoryPrefix = &sUpdatePullThroughCacheRuleRequest_ecrRepositoryPrefix
-var UpdatePullThroughCacheRuleRequest_credentialArn = &sUpdatePullThroughCacheRuleRequest_credentialArn
-var UpdatePullThroughCacheRuleRequest_customRoleArn = &sUpdatePullThroughCacheRuleRequest_customRoleArn
-var UpdatePullThroughCacheRuleRequest_upstreamRoleArn = &sUpdatePullThroughCacheRuleRequest_upstreamRoleArn
-
-var UpdatePullThroughCacheRuleResponse = &sUpdatePullThroughCacheRuleResponse
-var UpdatePullThroughCacheRuleResponse_ecrRepositoryPrefix = &sUpdatePullThroughCacheRuleResponse_ecrRepositoryPrefix
-var UpdatePullThroughCacheRuleResponse_registryId = &sUpdatePullThroughCacheRuleResponse_registryId
-var UpdatePullThroughCacheRuleResponse_updatedAt = &sUpdatePullThroughCacheRuleResponse_updatedAt
-var UpdatePullThroughCacheRuleResponse_credentialArn = &sUpdatePullThroughCacheRuleResponse_credentialArn
-var UpdatePullThroughCacheRuleResponse_customRoleArn = &sUpdatePullThroughCacheRuleResponse_customRoleArn
-var UpdatePullThroughCacheRuleResponse_upstreamRoleArn = &sUpdatePullThroughCacheRuleResponse_upstreamRoleArn
-var UpdatePullThroughCacheRuleResponse_upstreamRepositoryPrefix = &sUpdatePullThroughCacheRuleResponse_upstreamRepositoryPrefix
-
-var UpdateRepositoryCreationTemplateRequest = &sUpdateRepositoryCreationTemplateRequest
-var UpdateRepositoryCreationTemplateRequest_prefix = &sUpdateRepositoryCreationTemplateRequest_prefix
-var UpdateRepositoryCreationTemplateRequest_description = &sUpdateRepositoryCreationTemplateRequest_description
-var UpdateRepositoryCreationTemplateRequest_encryptionConfiguration = &sUpdateRepositoryCreationTemplateRequest_encryptionConfiguration
-var UpdateRepositoryCreationTemplateRequest_resourceTags = &sUpdateRepositoryCreationTemplateRequest_resourceTags
-var UpdateRepositoryCreationTemplateRequest_imageTagMutability = &sUpdateRepositoryCreationTemplateRequest_imageTagMutability
-var UpdateRepositoryCreationTemplateRequest_imageTagMutabilityExclusionFilters = &sUpdateRepositoryCreationTemplateRequest_imageTagMutabilityExclusionFilters
-var UpdateRepositoryCreationTemplateRequest_repositoryPolicy = &sUpdateRepositoryCreationTemplateRequest_repositoryPolicy
-var UpdateRepositoryCreationTemplateRequest_lifecyclePolicy = &sUpdateRepositoryCreationTemplateRequest_lifecyclePolicy
-var UpdateRepositoryCreationTemplateRequest_appliedFor = &sUpdateRepositoryCreationTemplateRequest_appliedFor
-var UpdateRepositoryCreationTemplateRequest_customRoleArn = &sUpdateRepositoryCreationTemplateRequest_customRoleArn
-
-var UpdateRepositoryCreationTemplateResponse = &sUpdateRepositoryCreationTemplateResponse
-var UpdateRepositoryCreationTemplateResponse_registryId = &sUpdateRepositoryCreationTemplateResponse_registryId
-var UpdateRepositoryCreationTemplateResponse_repositoryCreationTemplate = &sUpdateRepositoryCreationTemplateResponse_repositoryCreationTemplate
-
-var UploadLayerPartRequest = &sUploadLayerPartRequest
-var UploadLayerPartRequest_registryId = &sUploadLayerPartRequest_registryId
-var UploadLayerPartRequest_repositoryName = &sUploadLayerPartRequest_repositoryName
-var UploadLayerPartRequest_uploadId = &sUploadLayerPartRequest_uploadId
-var UploadLayerPartRequest_partFirstByte = &sUploadLayerPartRequest_partFirstByte
-var UploadLayerPartRequest_partLastByte = &sUploadLayerPartRequest_partLastByte
-var UploadLayerPartRequest_layerPartBlob = &sUploadLayerPartRequest_layerPartBlob
-
-var UploadLayerPartResponse = &sUploadLayerPartResponse
-var UploadLayerPartResponse_registryId = &sUploadLayerPartResponse_registryId
-var UploadLayerPartResponse_repositoryName = &sUploadLayerPartResponse_repositoryName
-var UploadLayerPartResponse_uploadId = &sUploadLayerPartResponse_uploadId
-var UploadLayerPartResponse_lastByteReceived = &sUploadLayerPartResponse_lastByteReceived
-
-var ValidatePullThroughCacheRuleRequest = &sValidatePullThroughCacheRuleRequest
-var ValidatePullThroughCacheRuleRequest_ecrRepositoryPrefix = &sValidatePullThroughCacheRuleRequest_ecrRepositoryPrefix
-var ValidatePullThroughCacheRuleRequest_registryId = &sValidatePullThroughCacheRuleRequest_registryId
-
-var ValidatePullThroughCacheRuleResponse = &sValidatePullThroughCacheRuleResponse
-var ValidatePullThroughCacheRuleResponse_ecrRepositoryPrefix = &sValidatePullThroughCacheRuleResponse_ecrRepositoryPrefix
-var ValidatePullThroughCacheRuleResponse_registryId = &sValidatePullThroughCacheRuleResponse_registryId
-var ValidatePullThroughCacheRuleResponse_upstreamRegistryUrl = &sValidatePullThroughCacheRuleResponse_upstreamRegistryUrl
-var ValidatePullThroughCacheRuleResponse_credentialArn = &sValidatePullThroughCacheRuleResponse_credentialArn
-var ValidatePullThroughCacheRuleResponse_customRoleArn = &sValidatePullThroughCacheRuleResponse_customRoleArn
-var ValidatePullThroughCacheRuleResponse_upstreamRoleArn = &sValidatePullThroughCacheRuleResponse_upstreamRoleArn
-var ValidatePullThroughCacheRuleResponse_upstreamRepositoryPrefix = &sValidatePullThroughCacheRuleResponse_upstreamRepositoryPrefix
-var ValidatePullThroughCacheRuleResponse_isValid = &sValidatePullThroughCacheRuleResponse_isValid
-var ValidatePullThroughCacheRuleResponse_failure = &sValidatePullThroughCacheRuleResponse_failure
-
-var AmazonEC2ContainerRegistry_V20150921 = &smithy.ServiceSchema{Schema: &s_AmazonEC2ContainerRegistry_V20150921, Version: "2015-09-21"}
+var slV7X = s(&ilV7X, nil, nil, kO, &elV7X)
+var s3BF9 = s(&i3BF9, nil, nil, kO, &e3BF9)
+var sst4P = s(&ist4P, nil, nil, kO, &est4P)
+var syXwc = s(&iyXwc, nil, nil, kO, &eyXwc)
+var sqcu4 = s(&iqcu4, nil, nil, kO, &eqcu4)
+var ssNPb = s(&isNPb, nil, nil, kO, &esNPb)
+var swxYa = s(&iwxYa, nil, nil, kO, &ewxYa)
+var sqq4N = s(&iqq4N, nil, nil, kO, &eqq4N)
+var stbPW = s(&itbPW, nil, nil, kO, &etbPW)
+var ssrvb = s(&isrvb, nil, nil, kO, &esrvb)
+var sC7OT = s(&iC7OT, nil, nil, kO, &eC7OT)
+var sSWaB = s(&iSWaB, nil, nil, kO, &eSWaB)
+var sCy9e = s(&iCy9e, nil, nil, kO, &eCy9e)
+var sPhc1 = s(&iPhc1, nil, nil, kO, &ePhc1)
+var sHZ6G = s(&iHZ6G, nil, nil, kO, &eHZ6G)
+var sRTWI = s(&iRTWI, nil, nil, kO, &eRTWI)
+var s3u5f = s(&i3u5f, nil, nil, kO, &e3u5f)
+var sTdwu = s(&iTdwu, nil, nil, kO, &eTdwu)
+var smKGv = s(&imKGv, nil, nil, kO, &emKGv)
+var s0cLT = s(&i0cLT, nil, nil, kO, &e0cLT)
+var saOQH = s(&iaOQH, nil, nil, kO, &eaOQH)
+var sztoU = s(&iztoU, nil, nil, kO, &eztoU)
+var sUNbo = s(&iUNbo, nil, nil, kO, &eUNbo)
+var sKjfz = s(&iKjfz, nil, nil, kO, &eKjfz)
+var sacn3 = s(&iacn3, nil, nil, kO, &eacn3)
+var sYdeE = s(&iYdeE, nil, nil, kO, &eYdeE)
+var srR3Y = s(&irR3Y, nil, nil, kO, &erR3Y)
+var sxKp6 = s(&ixKp6, nil, nil, kO, &exKp6)
+var sVdcV = s(&iVdcV, nil, nil, kO, &eVdcV)
+var sBFaQ = s(&iBFaQ, nil, nil, kO, &eBFaQ)
+var sXJzr = s(&iXJzr, nil, nil, kO, &eXJzr)
+var sWjbe = s(&iWjbe, nil, nil, kO, &eWjbe)
+var sZW3H = s(&iZW3H, nil, nil, kO, &eZW3H)
+var sM3Bs = s(&iM3Bs, nil, nil, kO, &eM3Bs)
+var sqd6N = s(&iqd6N, nil, nil, kO, &eqd6N)
+var sMuio = s(&iMuio, nil, nil, kO, &eMuio)
+var sWuze = s(&iWuze, nil, nil, kO, &eWuze)
+var samAI = s(&iamAI, nil, nil, kO, &eamAI)
+var s0Nv8 = s(&i0Nv8, nil, nil, kO, &e0Nv8)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sr1Y2 = s(&ir1Y2, nil, nil, kO, &er1Y2)
+var sAmI2 = s(&iAmI2, nil, nil, kO, &eAmI2)
+var sZdrT = s(&iZdrT, nil, nil, kO, &eZdrT)
+var sB2Aq = s(&iB2Aq, nil, nil, kO, &eB2Aq)
+var sTEDd = s(&iTEDd, nil, nil, kO, &eTEDd)
+var sNqdm = s(&iNqdm, nil, nil, kO, &eNqdm)
+var sr9cv = s(&ir9cv, nil, nil, kO, &er9cv)
+var stAfl = s(&itAfl, nil, nil, kO, &etAfl)
+var sf3ni = s(&if3ni, nil, nil, kO, &ef3ni)
+var smkSU = s(&imkSU, nil, nil, kO, &emkSU)
+var s2DHE = s(&i2DHE, nil, nil, kO, &e2DHE)
+var sB88O = s(&iB88O, nil, nil, kO, &eB88O)
+var sk2DH = s(&ik2DH, nil, nil, kO, &ek2DH)
+var sV3T1 = s(&iV3T1, nil, nil, kO, &eV3T1)
+var sX4hA = s(&iX4hA, nil, nil, kO, &eX4hA)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sHYtv = s(&iHYtv, nil, nil, kO, &eHYtv)
+var stSgi = s(&itSgi, nil, nil, kO, &etSgi)
+var sww4n = s(&iww4n, nil, nil, kO, &eww4n)
+var si5fH = s(&ii5fH, nil, nil, kO, &ei5fH)
+var su1Wx = s(&iu1Wx, nil, nil, kO, &eu1Wx)
+var szBF7 = s(&izBF7, nil, &t1, kV, &ezBF7)
+var sJ70q = s(&iJ70q, nil, nil, ks, &eJ70q)
+var sGZ8y = s(&iGZ8y, nil, nil, ks, &eGZ8y)
+var sCFo6 = s(&iCFo6, &mCFo6, nil, kM, &eCFo6)
+var sZI3T = f("key", &iLdlk, nil, nil, ks, &eZI3T)
+var smkRj = f("value", &iLdlk, nil, nil, ks, &emkRj)
+var sxhMD = s(&ixhMD, nil, nil, ks, &exhMD)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var ssUjg = s(&isUjg, &msUjg, nil, ke, &esUjg)
+var s6Ajp = f("ACTIVE", &pUnit, nil, nil, kT, &e6Ajp)
+var slBxm = f("ARCHIVED", &pUnit, nil, nil, kT, &elBxm)
+var scbAt = f("ACTIVATING", &pUnit, nil, nil, kT, &ecbAt)
+var seNJ5 = s(&ieNJ5, &meNJ5, nil, ke, &eeNJ5)
+var sKdqJ = f("ACTIVE", &pUnit, nil, nil, kT, &eKdqJ)
+var sCnLT = f("ARCHIVED", &pUnit, nil, nil, kT, &eCnLT)
+var sIYMx = f("ACTIVATING", &pUnit, nil, nil, kT, &eIYMx)
+var sMhgG = f("ANY", &pUnit, nil, nil, kT, &eMhgG)
+var sTZsP = s(&iTZsP, nil, nil, ks, &eTZsP)
+var sjVZc = s(&ijVZc, &mjVZc, nil, kL, &ejVZc)
+var s2NyO = f("member", &iTZsP, nil, nil, ks, &e2NyO)
+var s1mJU = s(&i1mJU, &m1mJU, nil, kT, &e1mJU)
+var sIe0b = f("key", &iLhWu, nil, nil, ks, &eIe0b)
+var sqhzm = f("value", &ie00n, nil, nil, ks, &eqhzm)
+var sLhWu = s(&iLhWu, nil, nil, ks, &eLhWu)
+var scYzc = s(&icYzc, &mcYzc, nil, kL, &ecYzc)
+var sHmbJ = f("member", &i1mJU, &m1mJU, nil, kT, &eHmbJ)
+var se00n = s(&ie00n, nil, nil, ks, &ee00n)
+var sBh5S = s(&iBh5S, nil, nil, ks, &eBh5S)
+var sy2V1 = s(&iy2V1, &my2V1, nil, kT, &ey2V1)
+var s5NVK = f("authorizationToken", &ia3JI, nil, nil, ks, &e5NVK)
+var sKJXa = f("expiresAt", &iLzOV, nil, nil, kt, &eKJXa)
+var sFV9o = f("proxyEndpoint", &iGYZN, nil, nil, ks, &eFV9o)
+var slfNA = s(&ilfNA, &mlfNA, nil, kL, &elfNA)
+var ssVyK = f("member", &iy2V1, &my2V1, nil, kT, &esVyK)
+var sI8i1 = s(&iI8i1, &mI8i1, nil, kT, &eI8i1)
+var sWY36 = f("architecture", &ixhMD, nil, nil, ks, &eWY36)
+var sHbQB = f("author", &iBh5S, nil, nil, ks, &eHbQB)
+var sf20r = f("imageHash", &iAs9x, nil, nil, ks, &ef20r)
+var sSQZV = f("imageTags", &iz85B, &mz85B, nil, kL, &eSQZV)
+var sxS7H = f("platform", &iwKAt, nil, nil, ks, &exS7H)
+var sFAT2 = f("pushedAt", &iLagr, nil, nil, kt, &eFAT2)
+var sfgdY = f("lastInUseAt", &iLagr, nil, nil, kt, &efgdY)
+var siVdt = f("inUseCount", &i5CRF, nil, nil, kl, &eiVdt)
+var s7IRH = f("registry", &i8Ble, nil, nil, ks, &e7IRH)
+var slfDH = f("repositoryName", &i0SVp, nil, nil, ks, &elfDH)
+var sa3JI = s(&ia3JI, nil, nil, ks, &ea3JI)
+var sPPCV = s(&iPPCV, nil, nil, kx, &ePPCV)
+var sLGQ3 = s(&iLGQ3, nil, nil, ks, &eLGQ3)
+var sr1ym = s(&ir1ym, &mr1ym, nil, kL, &er1ym)
+var sRluQ = f("member", &iLGQ3, nil, nil, ks, &eRluQ)
+var sEtkK = s(&iEtkK, &mEtkK, &t2, kT, &eEtkK)
+var sYzJr = f("message", &i9iqi, nil, nil, ks, &eYzJr)
+var sTBP5 = s(&iTBP5, nil, nil, kt, &eTBP5)
+var sk4LL = s(&ik4LL, nil, nil, ks, &ek4LL)
+var sbPDP = s(&ibPDP, nil, nil, ks, &ebPDP)
+var s6Wdd = s(&i6Wdd, &m6Wdd, nil, kT, &e6Wdd)
+var suSge = f("baseScore", &iPPCV, nil, nil, kx, &euSge)
+var sWaPM = f("scoringVector", &iOqsR, nil, nil, ks, &eWaPM)
+var sgWH3 = f("source", &iaOad, nil, nil, ks, &egWH3)
+var s9PoN = f("version", &io6Dg, nil, nil, ks, &e9PoN)
+var s91VC = s(&i91VC, &m91VC, nil, kT, &e91VC)
+var s8q8x = f("metric", &ikC6l, nil, nil, ks, &e8q8x)
+var sSpVc = f("reason", &iciLx, nil, nil, ks, &eSpVc)
+var sXTJ5 = s(&iXTJ5, &mXTJ5, nil, kL, &eXTJ5)
+var s9y8E = f("member", &i91VC, &m91VC, nil, kT, &e9y8E)
+var sMf2j = s(&iMf2j, &mMf2j, nil, kT, &eMf2j)
+var shT85 = f("adjustments", &iXTJ5, &mXTJ5, nil, kL, &ehT85)
+var sik66 = f("score", &igdSR, nil, nil, kx, &eik66)
+var sLAJP = f("scoreSource", &iaOad, nil, nil, ks, &eLAJP)
+var scUhM = f("scoringVector", &iOqsR, nil, nil, ks, &ecUhM)
+var soYzL = f("version", &io6Dg, nil, nil, ks, &eoYzL)
+var sCegY = s(&iCegY, &mCegY, nil, kL, &eCegY)
+var sMHy2 = f("member", &i6Wdd, &m6Wdd, nil, kT, &eMHy2)
+var sLagr = s(&iLagr, nil, nil, kt, &eLagr)
+var somh4 = s(&iomh4, &momh4, nil, kT, &eomh4)
+var sax9F = f("enabled", &iS0ZG, nil, nil, kz, &eax9F)
+var sS0ZG = s(&iS0ZG, nil, nil, kz, &eS0ZG)
+var sIdIy = s(&iIdIy, &mIdIy, nil, kT, &eIdIy)
+var sE3ii = f("tagStatus", &iPeIu, &mPeIu, nil, ke, &eE3ii)
+var sF9Fp = f("imageStatus", &iiGHJ, &miGHJ, nil, ke, &eF9Fp)
+var sMuUJ = s(&iMuUJ, &mMuUJ, &t2, kT, &eMuUJ)
+var sSdwV = f("message", &i9iqi, nil, nil, ks, &eSdwV)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kT, &eNS4F)
+var s8g5y = f("encryptionType", &ig8Uk, &mg8Uk, nil, ke, &e8g5y)
+var sxi9r = f("kmsKey", &iyG8G, nil, nil, ks, &exi9r)
+var sZGIn = s(&iZGIn, &mZGIn, nil, kT, &eZGIn)
+var spR3o = f("encryptionType", &ig8Uk, &mg8Uk, nil, ke, &epR3o)
+var smzx5 = f("kmsKey", &i2A1m, nil, nil, ks, &emzx5)
+var sg8Uk = s(&ig8Uk, &mg8Uk, nil, ke, &eg8Uk)
+var sPsAc = f("AES256", &pUnit, nil, nil, kT, &ePsAc)
+var s5zAH = f("KMS", &pUnit, nil, nil, kT, &e5zAH)
+var sqAgn = f("KMS_DSSE", &pUnit, nil, nil, kT, &eqAgn)
+var sYxLy = s(&iYxLy, &mYxLy, nil, kT, &eYxLy)
+var s8fQT = f("awsAccountId", &i8Ble, nil, nil, ks, &e8fQT)
+var sHVEU = f("description", &icqE4, nil, nil, ks, &eHVEU)
+var smtWp = f("findingArn", &iVhff, nil, nil, ks, &emtWp)
+var swJ4X = f("firstObservedAt", &iLagr, nil, nil, kt, &ewJ4X)
+var sz6om = f("lastObservedAt", &iLagr, nil, nil, kt, &ez6om)
+var sr1ol = f("packageVulnerabilityDetails", &io1x5, &mo1x5, nil, kT, &er1ol)
+var sDuwQ = f("remediation", &ifr3m, &mfr3m, nil, kT, &eDuwQ)
+var senng = f("resources", &inbaC, &mnbaC, nil, kL, &eenng)
+var sfdfi = f("score", &igdSR, nil, nil, kx, &efdfi)
+var sfVEo = f("scoreDetails", &iFLIW, &mFLIW, nil, kT, &efVEo)
+var s4SN1 = f("severity", &ifrA8, nil, nil, ks, &e4SN1)
+var s4PfM = f("status", &iMUhg, nil, nil, ks, &e4PfM)
+var sbkXy = f("title", &iD9wj, nil, nil, ks, &ebkXy)
+var s41rQ = f("type", &ixmMB, nil, nil, ks, &e41rQ)
+var s2LTy = f("updatedAt", &iLagr, nil, nil, kt, &e2LTy)
+var sdahL = f("fixAvailable", &iogSt, nil, nil, ks, &edahL)
+var swBr6 = f("exploitAvailable", &ik3Jl, nil, nil, ks, &ewBr6)
+var s8F5i = s(&i8F5i, &m8F5i, nil, kL, &e8F5i)
+var sllsG = f("member", &iYxLy, &mYxLy, nil, kT, &ellsG)
+var sL9fF = s(&iL9fF, nil, nil, ki, &eL9fF)
+var sBzXZ = s(&iBzXZ, nil, nil, kt, &eBzXZ)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sfWQv = s(&ifWQv, &mfWQv, &t2, kT, &efWQv)
+var srfaP = f("message", &i9iqi, nil, nil, ks, &erfaP)
+var sJpUH = s(&iJpUH, &mJpUH, &t2, kT, &eJpUH)
+var sGMKZ = f("message", &i9iqi, nil, nil, ks, &eGMKZ)
+var sLzOV = s(&iLzOV, nil, nil, kt, &eLzOV)
+var sk3Jl = s(&ik3Jl, nil, nil, ks, &ek3Jl)
+var sbK40 = s(&ibK40, nil, nil, ki, &ebK40)
+var svDVM = s(&ivDVM, nil, nil, ks, &evDVM)
+var sVhff = s(&iVhff, nil, nil, ks, &eVhff)
+var scqE4 = s(&icqE4, nil, nil, ks, &ecqE4)
+var sXjf2 = s(&iXjf2, nil, nil, ks, &eXjf2)
+var sOPna = s(&iOPna, &mOPna, nil, ke, &eOPna)
+var sDabv = f("INFORMATIONAL", &pUnit, nil, nil, kT, &eDabv)
+var sLeCv = f("LOW", &pUnit, nil, nil, kT, &eLeCv)
+var sYX15 = f("MEDIUM", &pUnit, nil, nil, kT, &eYX15)
+var s10Ym = f("HIGH", &pUnit, nil, nil, kT, &e10Ym)
+var sDdBf = f("CRITICAL", &pUnit, nil, nil, kT, &eDdBf)
+var sOhaf = f("UNDEFINED", &pUnit, nil, nil, kT, &eOhaf)
+var s1lA9 = s(&i1lA9, &m1lA9, nil, kM, &e1lA9)
+var sksWU = f("key", &iOPna, &mOPna, nil, ke, &eksWU)
+var sQTho = f("value", &ightV, nil, nil, ki, &eQTho)
+var sogSt = s(&iogSt, nil, nil, ks, &eogSt)
+var stEvf = s(&itEvf, nil, nil, ks, &etEvf)
+var sriuN = s(&iriuN, nil, nil, kz, &eriuN)
+var sQgDs = s(&iQgDs, &mQgDs, nil, kL, &eQgDs)
+var sE0a4 = f("member", &i8Ble, nil, nil, ks, &eE0a4)
+var sOwp4 = s(&iOwp4, &mOwp4, nil, kT, &eOwp4)
+var sUEOd = f("registryId", &i8Ble, nil, nil, ks, &eUEOd)
+var sRWm4 = f("repositoryName", &i0SVp, nil, nil, ks, &eRWm4)
+var sc2WI = f("imageId", &i0MY2, &m0MY2, nil, kT, &ec2WI)
+var sZ2x2 = f("imageManifest", &i3oeF, nil, nil, ks, &eZ2x2)
+var sYSLL = f("imageManifestMediaType", &i55Hd, nil, nil, ks, &eYSLL)
+var spmpy = s(&ipmpy, &mpmpy, nil, ke, &epmpy)
+var sOBSd = f("EXPIRE", &pUnit, nil, nil, kT, &eOBSd)
+var sBE1r = f("TRANSITION", &pUnit, nil, nil, kT, &eBE1r)
+var spw69 = s(&ipw69, &mpw69, &t2, kT, &epw69)
+var sBfZV = f("message", &i9iqi, nil, nil, ks, &eBfZV)
+var sgEcC = s(&igEcC, &mgEcC, &t2, kT, &egEcC)
+var sRQcx = f("message", &i9iqi, nil, nil, ks, &eRQcx)
+var sOqqK = s(&iOqqK, nil, nil, ki, &eOqqK)
+var sZC12 = s(&iZC12, &mZC12, nil, kT, &eZC12)
+var s562M = f("registryId", &i8Ble, nil, nil, ks, &e562M)
+var somHj = f("repositoryName", &i0SVp, nil, nil, ks, &eomHj)
+var smeKQ = f("imageDigest", &iAs9x, nil, nil, ks, &emeKQ)
+var s8gKI = f("imageTags", &iKvdo, &mKvdo, nil, kL, &e8gKI)
+var sFaNv = f("imageSizeInBytes", &iqyJJ, nil, nil, kl, &eFaNv)
+var s9SKU = f("imagePushedAt", &ifxj3, nil, nil, kt, &e9SKU)
+var sFsVd = f("imageScanStatus", &iWYNi, &mWYNi, nil, kT, &eFsVd)
+var sRRYP = f("imageScanFindingsSummary", &iqnmm, &mqnmm, nil, kT, &eRRYP)
+var sNpjV = f("imageManifestMediaType", &i55Hd, nil, nil, ks, &eNpjV)
+var stReu = f("artifactMediaType", &i55Hd, nil, nil, ks, &etReu)
+var s97lA = f("lastRecordedPullTime", &i86PQ, nil, nil, kt, &e97lA)
+var sdCu0 = f("subjectManifestDigest", &iAs9x, nil, nil, ks, &edCu0)
+var s316q = f("imageStatus", &izbdt, &mzbdt, nil, ke, &e316q)
+var sCmsM = f("lastArchivedAt", &imLc2, nil, nil, kt, &eCmsM)
+var sy2ZJ = f("lastActivatedAt", &iRlIv, nil, nil, kt, &ey2ZJ)
+var sgUFC = s(&igUFC, &mgUFC, nil, kL, &egUFC)
+var sDIOV = f("member", &iZC12, &mZC12, nil, kT, &eDIOV)
+var sAs9x = s(&iAs9x, nil, nil, ks, &eAs9x)
+var sAzrY = s(&iAzrY, &mAzrY, &t2, kT, &eAzrY)
+var sX5fn = f("message", &i9iqi, nil, nil, ks, &eX5fn)
+var sBNVo = s(&iBNVo, &mBNVo, nil, kT, &eBNVo)
+var seqUM = f("imageId", &i0MY2, &m0MY2, nil, kT, &eeqUM)
+var sTD01 = f("failureCode", &i5ovV, &m5ovV, nil, ke, &eTD01)
+var slOin = f("failureReason", &iJ8N7, nil, nil, ks, &elOin)
+var s5ovV = s(&i5ovV, &m5ovV, nil, ke, &e5ovV)
+var sbS6l = f("InvalidImageDigest", &pUnit, nil, nil, kT, &ebS6l)
+var s7xDL = f("InvalidImageTag", &pUnit, nil, nil, kT, &e7xDL)
+var szL9N = f("ImageTagDoesNotMatchDigest", &pUnit, nil, nil, kT, &ezL9N)
+var sa9ox = f("ImageNotFound", &pUnit, nil, nil, kT, &ea9ox)
+var suli4 = f("MissingDigestAndTag", &pUnit, nil, nil, kT, &euli4)
+var ssxlP = f("ImageReferencedByManifestList", &pUnit, nil, nil, kT, &esxlP)
+var sDZZy = f("KmsError", &pUnit, nil, nil, kT, &eDZZy)
+var stvY0 = f("UpstreamAccessDenied", &pUnit, nil, nil, kT, &etvY0)
+var stM0A = f("UpstreamTooManyRequests", &pUnit, nil, nil, kT, &etM0A)
+var sgjI5 = f("UpstreamUnavailable", &pUnit, nil, nil, kT, &egjI5)
+var sjIEE = f("ImageInaccessible", &pUnit, nil, nil, kT, &ejIEE)
+var sIXcC = s(&iIXcC, &mIXcC, nil, kL, &eIXcC)
+var sXkFT = f("member", &iBNVo, &mBNVo, nil, kT, &eXkFT)
+var sJ8N7 = s(&iJ8N7, nil, nil, ks, &eJ8N7)
+var s0MY2 = s(&i0MY2, &m0MY2, nil, kT, &e0MY2)
+var sFrVv = f("imageDigest", &iAs9x, nil, nil, ks, &eFrVv)
+var s4sN3 = f("imageTag", &itorv, nil, nil, ks, &e4sN3)
+var s2yTY = s(&i2yTY, &m2yTY, nil, kL, &e2yTY)
+var sXZrh = f("member", &i0MY2, &m0MY2, nil, kT, &eXZrh)
+var suaSK = s(&iuaSK, &muaSK, nil, kL, &euaSK)
+var sDTVp = f("member", &iOwp4, &mOwp4, nil, kT, &eDTVp)
+var s3oeF = s(&i3oeF, nil, nil, ks, &e3oeF)
+var skZdF = s(&ikZdF, &mkZdF, &t2, kT, &ekZdF)
+var srqcw = f("message", &i9iqi, nil, nil, ks, &erqcw)
+var sA15v = s(&iA15v, &mA15v, nil, kT, &eA15v)
+var sQMTX = f("digest", &iAs9x, nil, nil, ks, &eQMTX)
+var stD8p = f("mediaType", &i55Hd, nil, nil, ks, &etD8p)
+var sq1ip = f("artifactType", &iTZsP, nil, nil, ks, &eq1ip)
+var sO6J5 = f("size", &iqyJJ, nil, nil, kl, &eO6J5)
+var sAFYU = f("annotations", &iCFo6, &mCFo6, nil, kM, &eAFYU)
+var sWcil = f("artifactStatus", &isUjg, &msUjg, nil, ke, &eWcil)
+var s7btp = s(&i7btp, &m7btp, nil, kL, &e7btp)
+var s0g6u = f("member", &iA15v, &mA15v, nil, kT, &e0g6u)
+var sJzmr = s(&iJzmr, &mJzmr, nil, kT, &eJzmr)
+var sUGGk = f("region", &isvEb, nil, nil, ks, &eUGGk)
+var sIblK = f("registryId", &i8Ble, nil, nil, ks, &eIblK)
+var sGPoU = f("status", &inHC0, &mnHC0, nil, ke, &eGPoU)
+var snn2h = f("failureCode", &iI4aD, nil, nil, ks, &enn2h)
+var s5JzR = s(&i5JzR, &m5JzR, nil, kL, &e5JzR)
+var s1Xwt = f("member", &iJzmr, &mJzmr, nil, kT, &e1Xwt)
+var sBZZT = s(&iBZZT, &mBZZT, nil, kT, &eBZZT)
+var sZnyU = f("name", &iXjf2, nil, nil, ks, &eZnyU)
+var svWd8 = f("description", &icqE4, nil, nil, ks, &evWd8)
+var s2Xby = f("uri", &i0vDA, nil, nil, ks, &e2Xby)
+var sqNCT = f("severity", &iOPna, &mOPna, nil, ke, &eqNCT)
+var suLZ4 = f("attributes", &icYzc, &mcYzc, nil, kL, &euLZ4)
+var s9Ein = s(&i9Ein, &m9Ein, nil, kL, &e9Ein)
+var sYXwo = f("member", &iBZZT, &mBZZT, nil, kT, &eYXwo)
+var sOva1 = s(&iOva1, &mOva1, nil, kT, &eOva1)
+var sL5ol = f("imageScanCompletedAt", &icT4q, nil, nil, kt, &eL5ol)
+var skPCd = f("vulnerabilitySourceUpdatedAt", &i1Atk, nil, nil, kt, &ekPCd)
+var sselD = f("findingSeverityCounts", &i1lA9, &m1lA9, nil, kM, &eselD)
+var sttJw = f("findings", &i9Ein, &m9Ein, nil, kL, &ettJw)
+var sjn0j = f("enhancedFindings", &i8F5i, &m8F5i, nil, kL, &ejn0j)
+var sqnmm = s(&iqnmm, &mqnmm, nil, kT, &eqnmm)
+var sogIF = f("imageScanCompletedAt", &icT4q, nil, nil, kt, &eogIF)
+var shsO2 = f("vulnerabilitySourceUpdatedAt", &i1Atk, nil, nil, kt, &ehsO2)
+var si2wN = f("findingSeverityCounts", &i1lA9, &m1lA9, nil, kM, &ei2wN)
+var si0Yz = s(&ii0Yz, &mi0Yz, nil, kT, &ei0Yz)
+var ssqxs = f("scanOnPush", &icHgF, nil, nil, kz, &esqxs)
+var sWYNi = s(&iWYNi, &mWYNi, nil, kT, &eWYNi)
+var suMH0 = f("status", &ipgoW, &mpgoW, nil, ke, &euMH0)
+var smIbV = f("description", &iu0od, nil, nil, ks, &emIbV)
+var sJugu = s(&iJugu, &mJugu, nil, kT, &eJugu)
+var sVaMM = f("signingProfileArn", &iuvTd, nil, nil, ks, &eVaMM)
+var sqeJ0 = f("failureCode", &iwiKt, nil, nil, ks, &eqeJ0)
+var swj1B = f("failureReason", &iyj42, nil, nil, ks, &ewj1B)
+var seMgb = f("status", &iGBlw, &mGBlw, nil, ke, &eeMgb)
+var sULPc = s(&iULPc, &mULPc, nil, kL, &eULPc)
+var sCurf = f("member", &iJugu, &mJugu, nil, kT, &eCurf)
+var sqyJJ = s(&iqyJJ, nil, nil, kl, &eqyJJ)
+var szbdt = s(&izbdt, &mzbdt, nil, ke, &ezbdt)
+var sEFDu = f("ACTIVE", &pUnit, nil, nil, kT, &eEFDu)
+var sZOVZ = f("ARCHIVED", &pUnit, nil, nil, kT, &eZOVZ)
+var s9lZs = f("ACTIVATING", &pUnit, nil, nil, kT, &e9lZs)
+var siGHJ = s(&iiGHJ, &miGHJ, nil, ke, &eiGHJ)
+var sIthR = f("ACTIVE", &pUnit, nil, nil, kT, &eIthR)
+var sBqlE = f("ARCHIVED", &pUnit, nil, nil, kT, &eBqlE)
+var stwf3 = f("ACTIVATING", &pUnit, nil, nil, kT, &etwf3)
+var sOc1v = f("ANY", &pUnit, nil, nil, kT, &eOc1v)
+var sCJzH = s(&iCJzH, &mCJzH, &t2, kT, &eCJzH)
+var smUJo = f("message", &i9iqi, nil, nil, ks, &emUJo)
+var storv = s(&itorv, nil, nil, ks, &etorv)
+var sMCXA = s(&iMCXA, &mMCXA, &t2, kT, &eMCXA)
+var s1K7m = f("message", &i9iqi, nil, nil, ks, &e1K7m)
+var sKvdo = s(&iKvdo, &mKvdo, nil, kL, &eKvdo)
+var s2G2X = f("member", &itorv, nil, nil, ks, &e2G2X)
+var sxGoD = s(&ixGoD, &mxGoD, nil, ke, &exGoD)
+var sIWLV = f("MUTABLE", &pUnit, nil, nil, kT, &eIWLV)
+var sXE0E = f("IMMUTABLE", &pUnit, nil, nil, kT, &eXE0E)
+var sA61d = f("IMMUTABLE_WITH_EXCLUSION", &pUnit, nil, nil, kT, &eA61d)
+var sMiBc = f("MUTABLE_WITH_EXCLUSION", &pUnit, nil, nil, kT, &eMiBc)
+var s61Ya = s(&i61Ya, &m61Ya, nil, kT, &e61Ya)
+var s9LwF = f("filterType", &isIuh, &msIuh, nil, ke, &e9LwF)
+var saMKq = f("filter", &iqgbh, nil, nil, ks, &eaMKq)
+var sxJx0 = s(&ixJx0, &mxJx0, nil, kL, &exJx0)
+var scQQA = f("member", &i61Ya, &m61Ya, nil, kT, &ecQQA)
+var ssIuh = s(&isIuh, &msIuh, nil, ke, &esIuh)
+var sEeoo = f("WILDCARD", &pUnit, nil, nil, kT, &eEeoo)
+var sqgbh = s(&iqgbh, nil, nil, ks, &eqgbh)
+var sz85B = s(&iz85B, &mz85B, nil, kL, &ez85B)
+var sKpaZ = f("member", &itorv, nil, nil, ks, &eKpaZ)
+var s5CRF = s(&i5CRF, nil, nil, kl, &e5CRF)
+var sIz5A = s(&iIz5A, &mIz5A, &t2, kT, &eIz5A)
+var suIsP = f("message", &i9iqi, nil, nil, ks, &euIsP)
+var slYri = s(&ilYri, &mlYri, &t2, kT, &elYri)
+var sRHfH = f("registryId", &i8Ble, nil, nil, ks, &eRHfH)
+var sauLo = f("repositoryName", &i0SVp, nil, nil, ks, &eauLo)
+var sClSO = f("uploadId", &iFeO2, nil, nil, ks, &eClSO)
+var s3r54 = f("lastValidByteReceived", &ise6g, nil, nil, kl, &e3r54)
+var s5pJz = f("message", &i9iqi, nil, nil, ks, &e5pJz)
+var sYGNY = s(&iYGNY, &mYGNY, &t2, kT, &eYGNY)
+var s0pch = f("message", &i9iqi, nil, nil, ks, &e0pch)
+var s9LOS = s(&i9LOS, &m9LOS, &t2, kT, &e9LOS)
+var sIJlz = f("message", &i9iqi, nil, nil, ks, &eIJlz)
+var sOIMX = s(&iOIMX, nil, nil, kz, &eOIMX)
+var sKQL7 = s(&iKQL7, nil, nil, ks, &eKQL7)
+var sJfdc = s(&iJfdc, &mJfdc, &t2, kT, &eJfdc)
+var s3Yho = f("message", &i9iqi, nil, nil, ks, &e3Yho)
+var sVLtT = f("kmsError", &iKQL7, nil, nil, ks, &eVLtT)
+var syG8G = s(&iyG8G, nil, nil, ks, &eyG8G)
+var s2A1m = s(&i2A1m, nil, nil, ks, &e2A1m)
+var sRlIv = s(&iRlIv, nil, nil, kt, &eRlIv)
+var smLc2 = s(&imLc2, nil, nil, kt, &emLc2)
+var sR5GN = s(&iR5GN, &mR5GN, nil, kT, &eR5GN)
+var sQw0N = f("layerDigest", &iilcn, nil, nil, ks, &eQw0N)
+var s2Y23 = f("layerAvailability", &igXs0, &mgXs0, nil, ke, &e2Y23)
+var sI2pF = f("layerSize", &iqaKd, nil, nil, kl, &eI2pF)
+var sET9P = f("mediaType", &i55Hd, nil, nil, ks, &eET9P)
+var sfjNa = s(&ifjNa, &mfjNa, &t2, kT, &efjNa)
+var saT4u = f("message", &i9iqi, nil, nil, ks, &eaT4u)
+var sgXs0 = s(&igXs0, &mgXs0, nil, ke, &egXs0)
+var sKNFO = f("AVAILABLE", &pUnit, nil, nil, kT, &eKNFO)
+var ssO4f = f("UNAVAILABLE", &pUnit, nil, nil, kT, &esO4f)
+var sVsDA = f("ARCHIVED", &pUnit, nil, nil, kT, &eVsDA)
+var silcn = s(&iilcn, nil, nil, ks, &eilcn)
+var spMxY = s(&ipMxY, &mpMxY, nil, kL, &epMxY)
+var s36Kp = f("member", &iilcn, nil, nil, ks, &e36Kp)
+var sFJDL = s(&iFJDL, &mFJDL, nil, kT, &eFJDL)
+var sCnJ9 = f("layerDigest", &iLGQ3, nil, nil, ks, &eCnJ9)
+var sKYl1 = f("failureCode", &iNENY, &mNENY, nil, ke, &eKYl1)
+var s7jUr = f("failureReason", &iUHCt, nil, nil, ks, &e7jUr)
+var sNENY = s(&iNENY, &mNENY, nil, ke, &eNENY)
+var sZl3K = f("InvalidLayerDigest", &pUnit, nil, nil, kT, &eZl3K)
+var sNPzY = f("MissingLayerDigest", &pUnit, nil, nil, kT, &eNPzY)
+var sSRri = s(&iSRri, &mSRri, nil, kL, &eSRri)
+var syNdB = f("member", &iFJDL, &mFJDL, nil, kT, &eyNdB)
+var sUHCt = s(&iUHCt, nil, nil, ks, &eUHCt)
+var sDk5u = s(&iDk5u, &mDk5u, &t2, kT, &eDk5u)
+var sdWPn = f("message", &i9iqi, nil, nil, ks, &edWPn)
+var sXaGC = s(&iXaGC, &mXaGC, nil, kL, &eXaGC)
+var s2Dam = f("member", &iR5GN, &mR5GN, nil, kT, &e2Dam)
+var sRxsp = s(&iRxsp, nil, nil, kb, &eRxsp)
+var sop34 = s(&iop34, &mop34, &t2, kT, &eop34)
+var sOqUQ = f("message", &i9iqi, nil, nil, ks, &eOqUQ)
+var sqaKd = s(&iqaKd, nil, nil, kl, &eqaKd)
+var sk4TI = s(&ik4TI, &mk4TI, &t2, kT, &ek4TI)
+var sfR52 = f("message", &i9iqi, nil, nil, ks, &efR52)
+var sLplc = s(&iLplc, &mLplc, &t2, kT, &eLplc)
+var stN6X = f("message", &i9iqi, nil, nil, ks, &etN6X)
+var sh7cY = s(&ih7cY, &mh7cY, nil, kT, &eh7cY)
+var sZEDE = f("tagStatus", &iPeIu, &mPeIu, nil, ke, &eZEDE)
+var sJj3E = s(&iJj3E, &mJj3E, &t2, kT, &eJj3E)
+var sL260 = f("message", &i9iqi, nil, nil, ks, &eL260)
+var sTr7M = s(&iTr7M, &mTr7M, &t2, kT, &eTr7M)
+var sVGTo = f("message", &i9iqi, nil, nil, ks, &eVGTo)
+var sJN2Y = s(&iJN2Y, &mJN2Y, nil, kT, &eJN2Y)
+var s4pI4 = f("imageTags", &iKvdo, &mKvdo, nil, kL, &e4pI4)
+var sixZ4 = f("imageDigest", &iAs9x, nil, nil, ks, &eixZ4)
+var sZ6ws = f("imagePushedAt", &ifxj3, nil, nil, kt, &eZ6ws)
+var sC0v3 = f("action", &i2agT, &m2agT, nil, kT, &eC0v3)
+var st18d = f("appliedRulePriority", &iGUkY, nil, nil, ki, &et18d)
+var sqmjW = f("storageClass", &iVFEx, &mVFEx, nil, ke, &eqmjW)
+var s0Oxy = s(&i0Oxy, &m0Oxy, nil, kL, &e0Oxy)
+var scg20 = f("member", &iJN2Y, &mJN2Y, nil, kT, &ecg20)
+var shNKV = s(&ihNKV, &mhNKV, nil, ke, &ehNKV)
+var spYix = f("IN_PROGRESS", &pUnit, nil, nil, kT, &epYix)
+var s6HBo = f("COMPLETE", &pUnit, nil, nil, kT, &e6HBo)
+var soICe = f("EXPIRED", &pUnit, nil, nil, kT, &eoICe)
+var sK8wd = f("FAILED", &pUnit, nil, nil, kT, &eK8wd)
+var sNDUP = s(&iNDUP, &mNDUP, nil, kT, &eNDUP)
+var stSTW = f("expiringImageTotalCount", &iOqqK, nil, nil, ki, &etSTW)
+var sHl17 = f("transitioningImageTotalCounts", &iFCEa, &mFCEa, nil, kL, &eHl17)
+var s2agT = s(&i2agT, &m2agT, nil, kT, &e2agT)
+var sIDnf = f("type", &ipmpy, &mpmpy, nil, ke, &eIDnf)
+var s52g3 = f("targetStorageClass", &iKerH, &mKerH, nil, ke, &e52g3)
+var sGUkY = s(&iGUkY, nil, nil, ki, &eGUkY)
+var sVFEx = s(&iVFEx, &mVFEx, nil, ke, &eVFEx)
+var sltOv = f("ARCHIVE", &pUnit, nil, nil, kT, &eltOv)
+var s1Tw2 = f("STANDARD", &pUnit, nil, nil, kT, &e1Tw2)
+var sKerH = s(&iKerH, &mKerH, nil, ke, &eKerH)
+var sN79i = f("ARCHIVE", &pUnit, nil, nil, kT, &eN79i)
+var sEzn7 = s(&iEzn7, nil, nil, ks, &eEzn7)
+var saUXp = s(&iaUXp, nil, nil, ks, &eaUXp)
+var sDcWe = s(&iDcWe, nil, nil, ki, &eDcWe)
+var seC8n = s(&ieC8n, &meC8n, &t2, kT, &eeC8n)
+var sjZ9s = f("message", &i9iqi, nil, nil, ks, &ejZ9s)
+var sdulC = s(&idulC, &mdulC, nil, kT, &edulC)
+var sDkQ1 = f("artifactTypes", &ijVZc, &mjVZc, nil, kL, &eDkQ1)
+var sA1U1 = f("artifactStatus", &ieNJ5, &meNJ5, nil, ke, &eA1U1)
+var sT3s7 = s(&iT3s7, &mT3s7, nil, kT, &eT3s7)
+var s9YBo = f("tagStatus", &iPeIu, &mPeIu, nil, ke, &e9YBo)
+var sI3mu = f("imageStatus", &iiGHJ, &miGHJ, nil, ke, &eI3mu)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s55Hd = s(&i55Hd, nil, nil, ks, &e55Hd)
+var szdor = s(&izdor, &mzdor, nil, kL, &ezdor)
+var sE7Ss = f("member", &i55Hd, nil, nil, ks, &eE7Ss)
+var skC6l = s(&ikC6l, nil, nil, ks, &ekC6l)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s1bn6 = s(&i1bn6, nil, nil, ki, &e1bn6)
+var sUxFQ = s(&iUxFQ, nil, nil, ks, &eUxFQ)
+var so1x5 = s(&io1x5, &mo1x5, nil, kT, &eo1x5)
+var svkRs = f("cvss", &iCegY, &mCegY, nil, kL, &evkRs)
+var s2GxU = f("referenceUrls", &iQQBZ, &mQQBZ, nil, kL, &e2GxU)
+var sHxQs = f("relatedVulnerabilities", &ixmmm, &mxmmm, nil, kL, &eHxQs)
+var syeMQ = f("source", &iaOad, nil, nil, ks, &eyeMQ)
+var sUZqC = f("sourceUrl", &i0vDA, nil, nil, ks, &eUZqC)
+var ss9Tf = f("vendorCreatedAt", &iLagr, nil, nil, kt, &es9Tf)
+var sOjbx = f("vendorSeverity", &ifrA8, nil, nil, ks, &eOjbx)
+var sEZ78 = f("vendorUpdatedAt", &iLagr, nil, nil, kt, &eEZ78)
+var s8wka = f("vulnerabilityId", &i7G24, nil, nil, ks, &e8wka)
+var s786Q = f("vulnerablePackages", &iHWYK, &mHWYK, nil, kL, &e786Q)
+var sse6g = s(&ise6g, nil, nil, kl, &ese6g)
+var swKAt = s(&iwKAt, nil, nil, ks, &ewKAt)
+var sQp43 = s(&iQp43, nil, nil, ks, &eQp43)
+var sfx8t = s(&ifx8t, &mfx8t, nil, kL, &efx8t)
+var sxDq7 = f("member", &iQp43, nil, nil, ks, &exDq7)
+var sZeYj = s(&iZeYj, nil, nil, ks, &eZeYj)
+var sGYZN = s(&iGYZN, nil, nil, ks, &eGYZN)
+var sDBGB = s(&iDBGB, nil, nil, ks, &eDBGB)
+var sMntq = s(&iMntq, &mMntq, nil, kT, &eMntq)
+var sdYSZ = f("ecrRepositoryPrefix", &iaYGL, nil, nil, ks, &edYSZ)
+var svu2b = f("upstreamRegistryUrl", &i0vDA, nil, nil, ks, &evu2b)
+var sK5Oi = f("createdAt", &iTBP5, nil, nil, kt, &eK5Oi)
+var s9TQ3 = f("registryId", &i8Ble, nil, nil, ks, &e9TQ3)
+var sjTvx = f("credentialArn", &ik4LL, nil, nil, ks, &ejTvx)
+var sbQJs = f("customRoleArn", &ibPDP, nil, nil, ks, &ebQJs)
+var sJXpZ = f("upstreamRoleArn", &ibPDP, nil, nil, ks, &eJXpZ)
+var s7gT7 = f("upstreamRepositoryPrefix", &iaYGL, nil, nil, ks, &e7gT7)
+var siGqD = f("upstreamRegistry", &iszQh, &mszQh, nil, ke, &eiGqD)
+var sPFPu = f("updatedAt", &i56oT, nil, nil, kt, &ePFPu)
+var sbcJi = s(&ibcJi, &mbcJi, &t2, kT, &ebcJi)
+var sRl2v = f("message", &i9iqi, nil, nil, ks, &eRl2v)
+var swhF1 = s(&iwhF1, &mwhF1, nil, kL, &ewhF1)
+var sHOa4 = f("member", &iMntq, &mMntq, nil, kT, &eHOa4)
+var sgH21 = s(&igH21, &mgH21, &t2, kT, &egH21)
+var sMFM2 = f("message", &i9iqi, nil, nil, ks, &eMFM2)
+var saYGL = s(&iaYGL, nil, nil, ks, &eaYGL)
+var semTZ = s(&iemTZ, &memTZ, nil, kL, &eemTZ)
+var ssbrH = f("member", &iaYGL, nil, nil, ks, &esbrH)
+var s4Nio = s(&i4Nio, &m4Nio, nil, kL, &e4Nio)
+var sJDlB = f("member", &iZeYj, nil, nil, ks, &eJDlB)
+var sfxj3 = s(&ifxj3, nil, nil, kt, &efxj3)
+var ssUQE = s(&isUQE, &msUQE, nil, ke, &esUQE)
+var sj5Ow = f("REPLICATION", &pUnit, nil, nil, kT, &ej5Ow)
+var sVv4E = f("PULL_THROUGH_CACHE", &pUnit, nil, nil, kT, &eVv4E)
+var sbzlL = f("CREATE_ON_PUSH", &pUnit, nil, nil, kT, &ebzlL)
+var sUqaN = s(&iUqaN, &mUqaN, nil, kL, &eUqaN)
+var s7ePI = f("member", &isUQE, &msUQE, nil, ke, &e7ePI)
+var sciLx = s(&iciLx, nil, nil, ks, &eciLx)
+var sQRQl = s(&iQRQl, &mQRQl, nil, kT, &eQRQl)
+var sseeZ = f("url", &i0vDA, nil, nil, ks, &eseeZ)
+var svaGz = f("text", &iXJuf, nil, nil, ks, &evaGz)
+var sXJuf = s(&iXJuf, nil, nil, ks, &eXJuf)
+var s86PQ = s(&i86PQ, nil, nil, kt, &e86PQ)
+var sREBK = s(&iREBK, &mREBK, &t2, kT, &eREBK)
+var s17Xe = f("message", &i9iqi, nil, nil, ks, &e17Xe)
+var sQQBZ = s(&iQQBZ, &mQQBZ, nil, kL, &eQQBZ)
+var sO1Ht = f("member", &i0vDA, nil, nil, ks, &eO1Ht)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var s8Ble = s(&i8Ble, nil, nil, ks, &e8Ble)
+var svHsD = s(&ivHsD, &mvHsD, &t2, kT, &evHsD)
+var s1Fiy = f("message", &i9iqi, nil, nil, ks, &e1Fiy)
+var s9PbB = s(&i9PbB, nil, nil, ks, &e9PbB)
+var sQ68t = s(&iQ68t, &mQ68t, nil, kT, &eQ68t)
+var sHDSk = f("scanType", &iBQOK, &mBQOK, nil, ke, &eHDSk)
+var s6tYQ = f("rules", &imFBC, &mmFBC, nil, kL, &e6tYQ)
+var saSxF = s(&iaSxF, &maSxF, nil, kT, &eaSxF)
+var sod8J = f("scanFrequency", &isnQx, &msnQx, nil, ke, &eod8J)
+var sC4QL = f("repositoryFilters", &ij1Kf, &mj1Kf, nil, kL, &eC4QL)
+var smFBC = s(&imFBC, &mmFBC, nil, kL, &emFBC)
+var sv7dZ = f("member", &iaSxF, &maSxF, nil, kT, &ev7dZ)
+var sxmmm = s(&ixmmm, &mxmmm, nil, kL, &exmmm)
+var s5FQF = f("member", &iMd92, nil, nil, ks, &e5FQF)
+var sMd92 = s(&iMd92, nil, nil, ks, &eMd92)
+var sLnbm = s(&iLnbm, nil, nil, ks, &eLnbm)
+var sfr3m = s(&ifr3m, &mfr3m, nil, kT, &efr3m)
+var sR0Zx = f("recommendation", &iQRQl, &mQRQl, nil, kT, &eR0Zx)
+var sJhyB = s(&iJhyB, nil, nil, ks, &eJhyB)
+var s5how = s(&i5how, nil, nil, ks, &e5how)
+var stBxK = s(&itBxK, &mtBxK, &t2, kT, &etBxK)
+var sBtQp = f("message", &i9iqi, nil, nil, ks, &eBtQp)
+var sIMrd = s(&iIMrd, &mIMrd, &t2, kT, &eIMrd)
+var s8mNB = f("message", &i9iqi, nil, nil, ks, &e8mNB)
+var sVqCD = s(&iVqCD, &mVqCD, &t2, kT, &eVqCD)
+var sP4y2 = f("message", &i9iqi, nil, nil, ks, &eP4y2)
+var sKCdN = s(&iKCdN, &mKCdN, nil, kT, &eKCdN)
+var sp7C5 = f("totalReplicationCount", &i1bn6, nil, nil, ki, &ep7C5)
+var smu6z = f("completedReplicationCount", &i1bn6, nil, nil, ki, &emu6z)
+var s0zvA = f("failedReplicationCount", &i1bn6, nil, nil, ki, &e0zvA)
+var s9wAD = f("failureCodes", &iCi9t, &mCi9t, nil, kL, &e9wAD)
+var ssXNB = s(&isXNB, &msXNB, nil, kT, &esXNB)
+var sQ1WY = f("repositoryName", &i0SVp, nil, nil, ks, &eQ1WY)
+var soqTz = f("imageId", &i0MY2, &m0MY2, nil, kT, &eoqTz)
+var sGtcv = f("status", &ianWC, &manWC, nil, ke, &eGtcv)
+var sBlov = f("failureCode", &iI4aD, nil, nil, ks, &eBlov)
+var sHsSc = f("subImageFailureCodes", &iCi9t, &mCi9t, nil, kL, &eHsSc)
+var s9Vyy = s(&i9Vyy, &m9Vyy, nil, kL, &e9Vyy)
+var sFCw9 = f("member", &isXNB, &msXNB, nil, kT, &eFCw9)
+var sanWC = s(&ianWC, &manWC, nil, ke, &eanWC)
+var sALPJ = f("COMPLETE", &pUnit, nil, nil, kT, &eALPJ)
+var sb6Kg = f("FAILED", &pUnit, nil, nil, kT, &eb6Kg)
+var sKzHz = s(&iKzHz, &mKzHz, nil, ke, &eKzHz)
+var s71CO = f("PREPARING", &pUnit, nil, nil, kT, &e71CO)
+var spU2A = f("IN_PROGRESS", &pUnit, nil, nil, kT, &epU2A)
+var sML1y = f("COMPLETE", &pUnit, nil, nil, kT, &eML1y)
+var sV7HA = f("FAILED", &pUnit, nil, nil, kT, &eV7HA)
+var slwyt = f("STOPPING", &pUnit, nil, nil, kT, &elwyt)
+var sqa5k = f("STOPPED", &pUnit, nil, nil, kT, &eqa5k)
+var svPmn = s(&ivPmn, &mvPmn, nil, kT, &evPmn)
+var sF1l1 = f("replicationBackfillId", &i5how, nil, nil, ks, &eF1l1)
+var sXqVS = f("destination", &iLYHn, &mLYHn, nil, kT, &eXqVS)
+var siz7B = f("status", &iKzHz, &mKzHz, nil, ke, &eiz7B)
+var sOZ6e = f("failureCode", &iJhyB, nil, nil, ks, &eOZ6e)
+var s9vTf = f("progress", &iKCdN, &mKCdN, nil, kT, &e9vTf)
+var sgk80 = f("startedAt", &iLagr, nil, nil, kt, &egk80)
+var sHM6m = f("endedAt", &iLagr, nil, nil, kt, &eHM6m)
+var sOFzg = s(&iOFzg, &mOFzg, nil, kL, &eOFzg)
+var sSjyV = f("member", &ivPmn, &mvPmn, nil, kT, &eSjyV)
+var s98v2 = s(&i98v2, &m98v2, nil, kT, &e98v2)
+var sEbOT = f("rules", &ijMML, &mjMML, nil, kL, &eEbOT)
+var sLYHn = s(&iLYHn, &mLYHn, nil, kT, &eLYHn)
+var skH0b = f("region", &isvEb, nil, nil, ks, &ekH0b)
+var sWN0B = f("registryId", &i8Ble, nil, nil, ks, &eWN0B)
+var sxyOy = s(&ixyOy, &mxyOy, nil, kL, &exyOy)
+var soELh = f("member", &iLYHn, &mLYHn, nil, kT, &eoELh)
+var sI4aD = s(&iI4aD, nil, nil, ks, &eI4aD)
+var sCi9t = s(&iCi9t, &mCi9t, nil, kL, &eCi9t)
+var sQ4Za = f("member", &iI4aD, nil, nil, ks, &eQ4Za)
+var sdNdH = s(&idNdH, &mdNdH, nil, kT, &edNdH)
+var sUZkN = f("destinations", &ixyOy, &mxyOy, nil, kL, &eUZkN)
+var s76nt = f("repositoryFilters", &iDZOs, &mDZOs, nil, kL, &e76nt)
+var sgZZe = f("deleteReplication", &iomh4, &momh4, nil, kT, &egZZe)
+var sjMML = s(&ijMML, &mjMML, nil, kL, &ejMML)
+var sIRCl = f("member", &idNdH, &mdNdH, nil, kT, &eIRCl)
+var snHC0 = s(&inHC0, &mnHC0, nil, ke, &enHC0)
+var sFnf6 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eFnf6)
+var svkdI = f("COMPLETE", &pUnit, nil, nil, kT, &evkdI)
+var seEtA = f("FAILED", &pUnit, nil, nil, kT, &eeEtA)
+var s8hnc = s(&i8hnc, &m8hnc, nil, kT, &e8hnc)
+var s5Mt2 = f("repositoryArn", &ic9eP, nil, nil, ks, &e5Mt2)
+var sRMg1 = f("registryId", &i8Ble, nil, nil, ks, &eRMg1)
+var sKGMb = f("repositoryName", &i0SVp, nil, nil, ks, &eKGMb)
+var s3q8l = f("repositoryUri", &i0vDA, nil, nil, ks, &e3q8l)
+var sStYr = f("createdAt", &iTBP5, nil, nil, kt, &eStYr)
+var svGMr = f("imageTagMutability", &ixGoD, &mxGoD, nil, ke, &evGMr)
+var sxwoK = f("imageTagMutabilityExclusionFilters", &ixJx0, &mxJx0, nil, kL, &exwoK)
+var sEaec = f("imageScanningConfiguration", &ii0Yz, &mi0Yz, nil, kT, &eEaec)
+var sEsRm = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eEsRm)
+var sbg9B = s(&ibg9B, &mbg9B, &t2, kT, &ebg9B)
+var sxhj8 = f("message", &i9iqi, nil, nil, ks, &exhj8)
+var sJi5Y = s(&iJi5Y, &mJi5Y, nil, kT, &eJi5Y)
+var sOQji = f("prefix", &iQp43, nil, nil, ks, &eOQji)
+var sYxWT = f("description", &i5RmJ, nil, nil, ks, &eYxWT)
+var sfwUD = f("encryptionConfiguration", &iZGIn, &mZGIn, nil, kT, &efwUD)
+var sYjqI = f("resourceTags", &ivT8A, &mvT8A, nil, kL, &eYjqI)
+var s0Xax = f("imageTagMutability", &ixGoD, &mxGoD, nil, ke, &e0Xax)
+var scfAW = f("imageTagMutabilityExclusionFilters", &ixJx0, &mxJx0, nil, kL, &ecfAW)
+var sFAMO = f("repositoryPolicy", &i7dIn, nil, nil, ks, &eFAMO)
+var sFj8O = f("lifecyclePolicy", &iaUXp, nil, nil, ks, &eFj8O)
+var ssJy4 = f("appliedFor", &iUqaN, &mUqaN, nil, kL, &esJy4)
+var srdIw = f("customRoleArn", &ibPDP, nil, nil, ks, &erdIw)
+var sY8KM = f("createdAt", &iLagr, nil, nil, kt, &eY8KM)
+var sIVuK = f("updatedAt", &iLagr, nil, nil, kt, &eIVuK)
+var s96fL = s(&i96fL, &m96fL, nil, kL, &e96fL)
+var swmdE = f("member", &iJi5Y, &mJi5Y, nil, kT, &ewmdE)
+var s8PSm = s(&i8PSm, &m8PSm, nil, kT, &e8PSm)
+var s21DV = f("filter", &iDLEr, nil, nil, ks, &e21DV)
+var s5iaj = f("filterType", &iVQqW, &mVQqW, nil, ke, &e5iaj)
+var sDZOs = s(&iDZOs, &mDZOs, nil, kL, &eDZOs)
+var sDSDp = f("member", &i8PSm, &m8PSm, nil, kT, &eDSDp)
+var sVQqW = s(&iVQqW, &mVQqW, nil, ke, &eVQqW)
+var ssLdr = f("PREFIX_MATCH", &pUnit, nil, nil, kT, &esLdr)
+var sDLEr = s(&iDLEr, nil, nil, ks, &eDLEr)
+var s5Frw = s(&i5Frw, &m5Frw, nil, kL, &e5Frw)
+var sCevi = f("member", &i8hnc, &m8hnc, nil, kT, &eCevi)
+var s0SVp = s(&i0SVp, nil, nil, ks, &e0SVp)
+var syW72 = s(&iyW72, &myW72, nil, kL, &eyW72)
+var sLYCC = f("member", &i0SVp, nil, nil, ks, &eLYCC)
+var sB09w = s(&iB09w, &mB09w, &t2, kT, &eB09w)
+var sjOBG = f("message", &i9iqi, nil, nil, ks, &ejOBG)
+var sRWHp = s(&iRWHp, &mRWHp, &t2, kT, &eRWHp)
+var sYg8n = f("message", &i9iqi, nil, nil, ks, &eYg8n)
+var sDWRN = s(&iDWRN, &mDWRN, &t2, kT, &eDWRN)
+var sabs9 = f("message", &i9iqi, nil, nil, ks, &eabs9)
+var s7dIn = s(&i7dIn, nil, nil, ks, &e7dIn)
+var slnae = s(&ilnae, &mlnae, nil, kT, &elnae)
+var sr2Mr = f("repositoryArn", &ic9eP, nil, nil, ks, &er2Mr)
+var sGmTY = f("repositoryName", &i0SVp, nil, nil, ks, &eGmTY)
+var s3FPf = f("scanOnPush", &icHgF, nil, nil, kz, &e3FPf)
+var stcZW = f("scanFrequency", &isnQx, &msnQx, nil, ke, &etcZW)
+var so67X = f("appliedScanFilters", &ij1Kf, &mj1Kf, nil, kL, &eo67X)
+var sG4My = s(&iG4My, &mG4My, nil, kT, &eG4My)
+var sOLBo = f("repositoryName", &i0SVp, nil, nil, ks, &eOLBo)
+var sTXH3 = f("failureCode", &i8gfD, &m8gfD, nil, ke, &eTXH3)
+var sYg8J = f("failureReason", &iG9HZ, nil, nil, ks, &eYg8J)
+var stRZb = s(&itRZb, &mtRZb, nil, kL, &etRZb)
+var sSysf = f("member", &iG4My, &mG4My, nil, kT, &eSysf)
+var s5WrE = s(&i5WrE, &m5WrE, nil, kL, &e5WrE)
+var skBo9 = f("member", &ilnae, &mlnae, nil, kT, &ekBo9)
+var s5RmJ = s(&i5RmJ, nil, nil, ks, &e5RmJ)
+var sUqyo = s(&iUqyo, &mUqyo, nil, kT, &eUqyo)
+var sETep = f("details", &iPu96, &mPu96, nil, kT, &eETep)
+var soPwQ = f("id", &ieUog, nil, nil, ks, &eoPwQ)
+var sJzjk = f("tags", &ioKcR, &moKcR, nil, kM, &eJzjk)
+var s9uun = f("type", &ixmMB, nil, nil, ks, &e9uun)
+var sPu96 = s(&iPu96, &mPu96, nil, kT, &ePu96)
+var sXHWm = f("awsEcrContainerImage", &iI8i1, &mI8i1, nil, kT, &eXHWm)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var snbaC = s(&inbaC, &mnbaC, nil, kL, &enbaC)
+var sDzJt = f("member", &iUqyo, &mUqyo, nil, kT, &eDzJt)
+var ssnQx = s(&isnQx, &msnQx, nil, ke, &esnQx)
+var sRBFO = f("SCAN_ON_PUSH", &pUnit, nil, nil, kT, &eRBFO)
+var s04TB = f("CONTINUOUS_SCAN", &pUnit, nil, nil, kT, &e04TB)
+var sHNKj = f("MANUAL", &pUnit, nil, nil, kT, &eHNKj)
+var s8gfD = s(&i8gfD, &m8gfD, nil, ke, &e8gfD)
+var sFJeu = f("REPOSITORY_NOT_FOUND", &pUnit, nil, nil, kT, &eFJeu)
+var sG9HZ = s(&iG9HZ, nil, nil, ks, &eG9HZ)
+var sik8t = s(&iik8t, &mik8t, nil, kL, &eik8t)
+var snc8U = f("member", &i0SVp, nil, nil, ks, &enc8U)
+var shKGk = s(&ihKGk, &mhKGk, nil, kT, &ehKGk)
+var sQ8Se = f("filter", &iepMQ, nil, nil, ks, &eQ8Se)
+var sNBwL = f("filterType", &i4GK0, &m4GK0, nil, ke, &eNBwL)
+var sj1Kf = s(&ij1Kf, &mj1Kf, nil, kL, &ej1Kf)
+var svwPp = f("member", &ihKGk, &mhKGk, nil, kT, &evwPp)
+var s4GK0 = s(&i4GK0, &m4GK0, nil, ke, &e4GK0)
+var suoiH = f("WILDCARD", &pUnit, nil, nil, kT, &euoiH)
+var sepMQ = s(&iepMQ, nil, nil, ks, &eepMQ)
+var s205d = s(&i205d, &m205d, &t2, kT, &e205d)
+var s7Zb7 = f("message", &i9iqi, nil, nil, ks, &e7Zb7)
+var scHgF = s(&icHgF, nil, nil, kz, &ecHgF)
+var spgoW = s(&ipgoW, &mpgoW, nil, ke, &epgoW)
+var srNGa = f("IN_PROGRESS", &pUnit, nil, nil, kT, &erNGa)
+var sAAbH = f("COMPLETE", &pUnit, nil, nil, kT, &eAAbH)
+var s0A4v = f("FAILED", &pUnit, nil, nil, kT, &e0A4v)
+var suP1T = f("UNSUPPORTED_IMAGE", &pUnit, nil, nil, kT, &euP1T)
+var ss6Nd = f("ACTIVE", &pUnit, nil, nil, kT, &es6Nd)
+var s8OSz = f("PENDING", &pUnit, nil, nil, kT, &e8OSz)
+var sV3Pl = f("SCAN_ELIGIBILITY_EXPIRED", &pUnit, nil, nil, kT, &eV3Pl)
+var s4YN7 = f("FINDINGS_UNAVAILABLE", &pUnit, nil, nil, kT, &e4YN7)
+var sicLI = f("LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eicLI)
+var sXJAR = f("IMAGE_ARCHIVED", &pUnit, nil, nil, kT, &eXJAR)
+var s1ra9 = f("IMAGE_SIZE_EXCEEDED", &pUnit, nil, nil, kT, &e1ra9)
+var su0od = s(&iu0od, nil, nil, ks, &eu0od)
+var scT4q = s(&icT4q, nil, nil, kt, &ecT4q)
+var sBQOK = s(&iBQOK, &mBQOK, nil, ke, &eBQOK)
+var shL3A = f("BASIC", &pUnit, nil, nil, kT, &ehL3A)
+var s4Zkb = f("ENHANCED", &pUnit, nil, nil, kT, &e4Zkb)
+var sgdSR = s(&igdSR, nil, nil, kx, &egdSR)
+var sFLIW = s(&iFLIW, &mFLIW, nil, kT, &eFLIW)
+var sCE0A = f("cvss", &iMf2j, &mMf2j, nil, kT, &eCE0A)
+var sOqsR = s(&iOqsR, nil, nil, ks, &eOqsR)
+var sUvwN = s(&iUvwN, &mUvwN, &t2, kT, &eUvwN)
+var s6Sd6 = f("message", &i9iqi, nil, nil, ks, &e6Sd6)
+var sq8DI = s(&iq8DI, &mq8DI, &t3, kT, &eq8DI)
+var sAlQ6 = f("message", &i9iqi, nil, nil, ks, &eAlQ6)
+var sfrA8 = s(&ifrA8, nil, nil, ks, &efrA8)
+var sghtV = s(&ightV, nil, nil, ki, &eghtV)
+var sTpnR = s(&iTpnR, &mTpnR, nil, kT, &eTpnR)
+var ssG31 = f("rules", &iDITM, &mDITM, nil, kL, &esG31)
+var sFmY7 = s(&iFmY7, &mFmY7, &t2, kT, &eFmY7)
+var sQEF3 = f("message", &i9iqi, nil, nil, ks, &eQEF3)
+var suvTd = s(&iuvTd, nil, nil, ks, &euvTd)
+var sXbWJ = s(&iXbWJ, &mXbWJ, nil, kT, &eXbWJ)
+var sJPh0 = f("filter", &i5d7d, nil, nil, ks, &eJPh0)
+var sIzeu = f("filterType", &iKMg4, &mKMg4, nil, ke, &eIzeu)
+var s0Taa = s(&i0Taa, &m0Taa, nil, kL, &e0Taa)
+var sTZJU = f("member", &iXbWJ, &mXbWJ, nil, kT, &eTZJU)
+var sKMg4 = s(&iKMg4, &mKMg4, nil, ke, &eKMg4)
+var sZqhk = f("WILDCARD_MATCH", &pUnit, nil, nil, kT, &eZqhk)
+var s5d7d = s(&i5d7d, nil, nil, ks, &e5d7d)
+var spJ3i = s(&ipJ3i, &mpJ3i, nil, kT, &epJ3i)
+var sntMq = f("signingProfileArn", &iuvTd, nil, nil, ks, &entMq)
+var s2P9Z = f("repositoryFilters", &i0Taa, &m0Taa, nil, kL, &e2P9Z)
+var sDITM = s(&iDITM, &mDITM, nil, kL, &eDITM)
+var sNIlj = f("member", &ipJ3i, &mpJ3i, nil, kT, &eNIlj)
+var sGBlw = s(&iGBlw, &mGBlw, nil, ke, &eGBlw)
+var sEK5z = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eEK5z)
+var sFkwC = f("COMPLETE", &pUnit, nil, nil, kT, &eFkwC)
+var sbPD0 = f("FAILED", &pUnit, nil, nil, kT, &ebPD0)
+var swiKt = s(&iwiKt, nil, nil, ks, &ewiKt)
+var syj42 = s(&iyj42, nil, nil, ks, &eyj42)
+var saOad = s(&iaOad, nil, nil, ks, &eaOad)
+var sSoRH = s(&iSoRH, nil, nil, ks, &eSoRH)
+var sMUhg = s(&iMUhg, nil, nil, ks, &eMUhg)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sDTnS = s(&iDTnS, &mDTnS, nil, kT, &eDTnS)
+var sYCDU = f("imageDigest", &iAs9x, nil, nil, ks, &eYCDU)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sPeIu = s(&iPeIu, &mPeIu, nil, ke, &ePeIu)
+var syyz8 = f("TAGGED", &pUnit, nil, nil, kT, &eyyz8)
+var sGN6j = f("UNTAGGED", &pUnit, nil, nil, kT, &eGN6j)
+var sBKZj = f("ANY", &pUnit, nil, nil, kT, &eBKZj)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var szGuX = s(&izGuX, &mzGuX, nil, ke, &ezGuX)
+var svYIW = f("STANDARD", &pUnit, nil, nil, kT, &evYIW)
+var sCqr4 = f("ARCHIVE", &pUnit, nil, nil, kT, &eCqr4)
+var s5CRp = s(&i5CRp, &m5CRp, &t2, kT, &e5CRp)
+var s84AM = f("message", &i9iqi, nil, nil, ks, &e84AM)
+var shARl = s(&ihARl, &mhARl, &t2, kT, &ehARl)
+var sqwiX = f("message", &i9iqi, nil, nil, ks, &eqwiX)
+var sD9wj = s(&iD9wj, nil, nil, ks, &eD9wj)
+var sMPOC = s(&iMPOC, &mMPOC, &t2, kT, &eMPOC)
+var sj1Vo = f("message", &i9iqi, nil, nil, ks, &ej1Vo)
+var syPYg = s(&iyPYg, &myPYg, nil, kT, &eyPYg)
+var sWC3R = f("targetStorageClass", &iKerH, &mKerH, nil, ke, &eWC3R)
+var sD4cH = f("imageTotalCount", &iOqqK, nil, nil, ki, &eD4cH)
+var sFCEa = s(&iFCEa, &mFCEa, nil, kL, &eFCEa)
+var sjDeN = f("member", &iyPYg, &myPYg, nil, kT, &ejDeN)
+var sxmMB = s(&ixmMB, nil, nil, ks, &exmMB)
+var sYI8O = s(&iYI8O, &mYI8O, &t2, kT, &eYI8O)
+var sRnuw = f("message", &i9iqi, nil, nil, ks, &eRnuw)
+var sIYJL = s(&iIYJL, &mIYJL, &t2, kT, &eIYJL)
+var sSH0o = f("message", &i9iqi, nil, nil, ks, &eSH0o)
+var ssse5 = s(&isse5, &msse5, &t2, kT, &esse5)
+var sk5g6 = f("message", &i9iqi, nil, nil, ks, &ek5g6)
+var sBuMl = s(&iBuMl, &mBuMl, &t2, kT, &eBuMl)
+var skYY5 = f("message", &i9iqi, nil, nil, ks, &ekYY5)
+var sKbnY = s(&iKbnY, &mKbnY, &t2, kT, &eKbnY)
+var s0POY = f("message", &i9iqi, nil, nil, ks, &e0POY)
+var sG65H = s(&iG65H, &mG65H, &t2, kT, &eG65H)
+var sRXGa = f("message", &i9iqi, nil, nil, ks, &eRXGa)
+var sx8BX = s(&ix8BX, &mx8BX, &t2, kT, &ex8BX)
+var sNvmd = f("message", &i9iqi, nil, nil, ks, &eNvmd)
+var s56oT = s(&i56oT, nil, nil, kt, &e56oT)
+var sFeO2 = s(&iFeO2, nil, nil, ks, &eFeO2)
+var sfdxJ = s(&ifdxJ, &mfdxJ, &t2, kT, &efdxJ)
+var sIl6D = f("message", &i9iqi, nil, nil, ks, &eIl6D)
+var sszQh = s(&iszQh, &mszQh, nil, ke, &eszQh)
+var sTXKL = f("Ecr", &pUnit, nil, nil, kT, &eTXKL)
+var syuKr = f("EcrPublic", &pUnit, nil, nil, kT, &eyuKr)
+var sBRCp = f("EcrPublicPremium", &pUnit, nil, nil, kT, &eBRCp)
+var sXMcg = f("Quay", &pUnit, nil, nil, kT, &eXMcg)
+var stgRV = f("K8s", &pUnit, nil, nil, kT, &etgRV)
+var s9oSF = f("DockerHub", &pUnit, nil, nil, kT, &e9oSF)
+var s6dDj = f("GitHubContainerRegistry", &pUnit, nil, nil, kT, &e6dDj)
+var sxTaV = f("AzureContainerRegistry", &pUnit, nil, nil, kT, &exTaV)
+var scpKw = f("GitLabContainerRegistry", &pUnit, nil, nil, kT, &ecpKw)
+var sZFz8 = f("Chainguard", &pUnit, nil, nil, kT, &eZFz8)
+var s0vDA = s(&i0vDA, nil, nil, ks, &e0vDA)
+var sOfYK = s(&iOfYK, &mOfYK, &t4, kT, &eOfYK)
+var sCVAt = f("message", &i9iqi, nil, nil, ks, &eCVAt)
+var so6Dg = s(&io6Dg, nil, nil, ks, &eo6Dg)
+var s7G24 = s(&i7G24, nil, nil, ks, &e7G24)
+var s1Atk = s(&i1Atk, nil, nil, kt, &e1Atk)
+var suYIK = s(&iuYIK, &muYIK, nil, kT, &euYIK)
+var sgBpa = f("arch", &ixhMD, nil, nil, ks, &egBpa)
+var skqSl = f("epoch", &iL9fF, nil, nil, ki, &ekqSl)
+var sKuAV = f("filePath", &ivDVM, nil, nil, ks, &eKuAV)
+var sef3a = f("name", &iLaWL, nil, nil, ks, &eef3a)
+var sF5Hr = f("packageManager", &iUxFQ, nil, nil, ks, &eF5Hr)
+var sAmSf = f("release", &iLnbm, nil, nil, ks, &eAmSf)
+var sDOW3 = f("sourceLayerHash", &iSoRH, nil, nil, ks, &eDOW3)
+var sZ8lD = f("version", &io6Dg, nil, nil, ks, &eZ8lD)
+var sCQJJ = f("fixedInVersion", &itEvf, nil, nil, ks, &eCQJJ)
+var sLaWL = s(&iLaWL, nil, nil, ks, &eLaWL)
+var sHWYK = s(&iHWYK, &mHWYK, nil, kL, &eHWYK)
+var syJyz = f("member", &iuYIK, &muYIK, nil, kT, &eyJyz)
+var sYler = s(&iYler, &mYler, nil, kT, &eYler)
+var smCYb = f("registryId", &i8Ble, nil, nil, ks, &emCYb)
+var sfWFE = f("repositoryName", &i0SVp, nil, nil, ks, &efWFE)
+var skHLo = f("layerDigests", &ir1ym, &mr1ym, nil, kL, &ekHLo)
+var slgbu = s(&ilgbu, &mlgbu, nil, kT, &elgbu)
+var svyBJ = f("layers", &iXaGC, &mXaGC, nil, kL, &evyBJ)
+var sTaXQ = f("failures", &iSRri, &mSRri, nil, kL, &eTaXQ)
+var sjxN6 = s(&ijxN6, &mjxN6, nil, kT, &ejxN6)
+var soaGU = f("registryId", &i8Ble, nil, nil, ks, &eoaGU)
+var siId7 = f("repositoryName", &i0SVp, nil, nil, ks, &eiId7)
+var s2xYg = f("imageIds", &i2yTY, &m2yTY, nil, kL, &e2xYg)
+var sfQ6w = s(&ifQ6w, &mfQ6w, nil, kT, &efQ6w)
+var sFZ3f = f("imageIds", &i2yTY, &m2yTY, nil, kL, &eFZ3f)
+var smJ9D = f("failures", &iIXcC, &mIXcC, nil, kL, &emJ9D)
+var sj55j = s(&ij55j, &mj55j, nil, kT, &ej55j)
+var srsYd = f("registryId", &i8Ble, nil, nil, ks, &ersYd)
+var sNcNs = f("repositoryName", &i0SVp, nil, nil, ks, &eNcNs)
+var sMQQg = f("imageIds", &i2yTY, &m2yTY, nil, kL, &eMQQg)
+var sQ2WH = f("acceptedMediaTypes", &izdor, &mzdor, nil, kL, &eQ2WH)
+var sJbrB = s(&iJbrB, &mJbrB, nil, kT, &eJbrB)
+var supJ9 = f("images", &iuaSK, &muaSK, nil, kL, &eupJ9)
+var sWvU3 = f("failures", &iIXcC, &mIXcC, nil, kL, &eWvU3)
+var s5SnY = s(&i5SnY, &m5SnY, nil, kT, &e5SnY)
+var sNnKK = f("repositoryNames", &iik8t, &mik8t, nil, kL, &eNnKK)
+var skjSp = s(&ikjSp, &mkjSp, nil, kT, &ekjSp)
+var s3HuY = f("scanningConfigurations", &i5WrE, &m5WrE, nil, kL, &e3HuY)
+var skZLK = f("failures", &itRZb, &mtRZb, nil, kL, &ekZLK)
+var sKhdf = s(&iKhdf, &mKhdf, nil, kT, &eKhdf)
+var sJQD9 = f("registryId", &i8Ble, nil, nil, ks, &eJQD9)
+var sYqMI = f("repositoryName", &i0SVp, nil, nil, ks, &eYqMI)
+var sXriQ = f("uploadId", &iFeO2, nil, nil, ks, &eXriQ)
+var sGphU = f("layerDigests", &ipMxY, &mpMxY, nil, kL, &eGphU)
+var sBuSw = s(&iBuSw, &mBuSw, nil, kT, &eBuSw)
+var sut9G = f("registryId", &i8Ble, nil, nil, ks, &eut9G)
+var stSuv = f("repositoryName", &i0SVp, nil, nil, ks, &etSuv)
+var s67tY = f("uploadId", &iFeO2, nil, nil, ks, &e67tY)
+var sqgms = f("layerDigest", &iilcn, nil, nil, ks, &eqgms)
+var svbxs = s(&ivbxs, &mvbxs, nil, kT, &evbxs)
+var sV7xr = f("ecrRepositoryPrefix", &iaYGL, nil, nil, ks, &eV7xr)
+var sZTxm = f("upstreamRegistryUrl", &i0vDA, nil, nil, ks, &eZTxm)
+var swzbo = f("registryId", &i8Ble, nil, nil, ks, &ewzbo)
+var sduFK = f("upstreamRegistry", &iszQh, &mszQh, nil, ke, &eduFK)
+var sQNky = f("credentialArn", &ik4LL, nil, nil, ks, &eQNky)
+var sMDHR = f("customRoleArn", &ibPDP, nil, nil, ks, &eMDHR)
+var s06CS = f("upstreamRoleArn", &ibPDP, nil, nil, ks, &e06CS)
+var sYwnJ = f("upstreamRepositoryPrefix", &iaYGL, nil, nil, ks, &eYwnJ)
+var sLUt5 = s(&iLUt5, &mLUt5, nil, kT, &eLUt5)
+var sZEUy = f("ecrRepositoryPrefix", &iaYGL, nil, nil, ks, &eZEUy)
+var soxrc = f("upstreamRegistryUrl", &i0vDA, nil, nil, ks, &eoxrc)
+var skxzt = f("createdAt", &iTBP5, nil, nil, kt, &ekxzt)
+var saoIS = f("registryId", &i8Ble, nil, nil, ks, &eaoIS)
+var sSQpV = f("upstreamRegistry", &iszQh, &mszQh, nil, ke, &eSQpV)
+var s7WEa = f("credentialArn", &ik4LL, nil, nil, ks, &e7WEa)
+var smEV0 = f("customRoleArn", &ibPDP, nil, nil, ks, &emEV0)
+var sZ7J0 = f("upstreamRoleArn", &ibPDP, nil, nil, ks, &eZ7J0)
+var snMEb = f("upstreamRepositoryPrefix", &iaYGL, nil, nil, ks, &enMEb)
+var syQOl = s(&iyQOl, &myQOl, nil, kT, &eyQOl)
+var sOt3h = f("prefix", &iQp43, nil, nil, ks, &eOt3h)
+var sWjPw = f("description", &i5RmJ, nil, nil, ks, &eWjPw)
+var svhd2 = f("encryptionConfiguration", &iZGIn, &mZGIn, nil, kT, &evhd2)
+var ssB4t = f("resourceTags", &ivT8A, &mvT8A, nil, kL, &esB4t)
+var scbZN = f("imageTagMutability", &ixGoD, &mxGoD, nil, ke, &ecbZN)
+var sWhxe = f("imageTagMutabilityExclusionFilters", &ixJx0, &mxJx0, nil, kL, &eWhxe)
+var sbKgD = f("repositoryPolicy", &i7dIn, nil, nil, ks, &ebKgD)
+var s2Bra = f("lifecyclePolicy", &iaUXp, nil, nil, ks, &e2Bra)
+var scRBG = f("appliedFor", &iUqaN, &mUqaN, nil, kL, &ecRBG)
+var sNVrN = f("customRoleArn", &ibPDP, nil, nil, ks, &eNVrN)
+var sPiug = s(&iPiug, &mPiug, nil, kT, &ePiug)
+var s5KSW = f("registryId", &i8Ble, nil, nil, ks, &e5KSW)
+var s5I9R = f("repositoryCreationTemplate", &iJi5Y, &mJi5Y, nil, kT, &e5I9R)
+var seqW7 = s(&ieqW7, &meqW7, nil, kT, &eeqW7)
+var stzbe = f("registryId", &i8Ble, nil, nil, ks, &etzbe)
+var sI6Li = f("repositoryName", &i0SVp, nil, nil, ks, &eI6Li)
+var sfRKe = f("tags", &ivT8A, &mvT8A, nil, kL, &efRKe)
+var s2ejl = f("imageTagMutability", &ixGoD, &mxGoD, nil, ke, &e2ejl)
+var soHtU = f("imageTagMutabilityExclusionFilters", &ixJx0, &mxJx0, nil, kL, &eoHtU)
+var sa7p1 = f("imageScanningConfiguration", &ii0Yz, &mi0Yz, nil, kT, &ea7p1)
+var sG7JO = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eG7JO)
+var sWNNM = s(&iWNNM, &mWNNM, nil, kT, &eWNNM)
+var sTyNx = f("repository", &i8hnc, &m8hnc, nil, kT, &eTyNx)
+var sODyc = s(&iODyc, &mODyc, nil, kT, &eODyc)
+var suZs7 = f("registryId", &i8Ble, nil, nil, ks, &euZs7)
+var s6gEm = f("repositoryName", &i0SVp, nil, nil, ks, &e6gEm)
+var s6mO0 = s(&i6mO0, &m6mO0, nil, kT, &e6mO0)
+var sb1zZ = f("registryId", &i8Ble, nil, nil, ks, &eb1zZ)
+var srbPb = f("repositoryName", &i0SVp, nil, nil, ks, &erbPb)
+var sqNFt = f("lifecyclePolicyText", &iEzn7, nil, nil, ks, &eqNFt)
+var s7DSn = f("lastEvaluatedAt", &iBzXZ, nil, nil, kt, &e7DSn)
+var sevZV = s(&ievZV, &mevZV, nil, kT, &eevZV)
+var sAtP1 = f("ecrRepositoryPrefix", &iaYGL, nil, nil, ks, &eAtP1)
+var satrD = f("registryId", &i8Ble, nil, nil, ks, &eatrD)
+var s0KFH = s(&i0KFH, &m0KFH, nil, kT, &e0KFH)
+var soi2I = f("ecrRepositoryPrefix", &iaYGL, nil, nil, ks, &eoi2I)
+var sBzOs = f("upstreamRegistryUrl", &i0vDA, nil, nil, ks, &eBzOs)
+var siqJH = f("createdAt", &iTBP5, nil, nil, kt, &eiqJH)
+var sqGrL = f("registryId", &i8Ble, nil, nil, ks, &eqGrL)
+var sTRvY = f("credentialArn", &ik4LL, nil, nil, ks, &eTRvY)
+var seWq1 = f("customRoleArn", &ibPDP, nil, nil, ks, &eeWq1)
+var sIZ2L = f("upstreamRoleArn", &ibPDP, nil, nil, ks, &eIZ2L)
+var skUTd = f("upstreamRepositoryPrefix", &iaYGL, nil, nil, ks, &ekUTd)
+var sWDDU = s(&iWDDU, nil, nil, kT, &eWDDU)
+var sBlSq = s(&iBlSq, &mBlSq, nil, kT, &eBlSq)
+var s5zDa = f("registryId", &i8Ble, nil, nil, ks, &e5zDa)
+var sv20p = f("policyText", &i9PbB, nil, nil, ks, &ev20p)
+var s8SDK = s(&i8SDK, &m8SDK, nil, kT, &e8SDK)
+var s2jQQ = f("prefix", &iQp43, nil, nil, ks, &e2jQQ)
+var smBDi = s(&imBDi, &mmBDi, nil, kT, &emBDi)
+var s1vMx = f("registryId", &i8Ble, nil, nil, ks, &e1vMx)
+var s7fcY = f("repositoryCreationTemplate", &iJi5Y, &mJi5Y, nil, kT, &e7fcY)
+var swvrc = s(&iwvrc, &mwvrc, nil, kT, &ewvrc)
+var s7LSr = f("registryId", &i8Ble, nil, nil, ks, &e7LSr)
+var s5fPJ = f("repositoryName", &i0SVp, nil, nil, ks, &e5fPJ)
+var syjpM = f("force", &iriuN, nil, nil, kz, &eyjpM)
+var skkWx = s(&ikkWx, &mkkWx, nil, kT, &ekkWx)
+var sJuGS = f("repository", &i8hnc, &m8hnc, nil, kT, &eJuGS)
+var sTDeJ = s(&iTDeJ, &mTDeJ, nil, kT, &eTDeJ)
+var smF57 = f("registryId", &i8Ble, nil, nil, ks, &emF57)
+var sNbM8 = f("repositoryName", &i0SVp, nil, nil, ks, &eNbM8)
+var sZnMA = s(&iZnMA, &mZnMA, nil, kT, &eZnMA)
+var s3TXW = f("registryId", &i8Ble, nil, nil, ks, &e3TXW)
+var sjtJf = f("repositoryName", &i0SVp, nil, nil, ks, &ejtJf)
+var s0Hc9 = f("policyText", &i7dIn, nil, nil, ks, &e0Hc9)
+var sIAeN = s(&iIAeN, nil, nil, kT, &eIAeN)
+var sogF2 = s(&iogF2, &mogF2, nil, kT, &eogF2)
+var sFq8Z = f("registryId", &i8Ble, nil, nil, ks, &eFq8Z)
+var sg5cy = f("signingConfiguration", &iTpnR, &mTpnR, nil, kT, &eg5cy)
+var sscLM = s(&iscLM, &mscLM, nil, kT, &escLM)
+var sxTGa = f("principalArn", &iZeYj, nil, nil, ks, &exTGa)
+var spovy = s(&ipovy, &mpovy, nil, kT, &epovy)
+var sskSK = f("principalArn", &iZeYj, nil, nil, ks, &eskSK)
+var sxLe1 = s(&ixLe1, &mxLe1, nil, kT, &exLe1)
+var syamr = f("repositoryName", &i0SVp, nil, nil, ks, &eyamr)
+var sAr0R = f("imageId", &i0MY2, &m0MY2, nil, kT, &eAr0R)
+var sDL20 = f("registryId", &i8Ble, nil, nil, ks, &eDL20)
+var soguy = s(&ioguy, &moguy, nil, kT, &eoguy)
+var syF4E = f("repositoryName", &i0SVp, nil, nil, ks, &eyF4E)
+var s8L97 = f("imageId", &i0MY2, &m0MY2, nil, kT, &e8L97)
+var sTCWm = f("replicationStatuses", &i5JzR, &m5JzR, nil, kL, &eTCWm)
+var sjgVe = s(&ijgVe, &mjgVe, nil, kT, &ejgVe)
+var spzzU = f("registryId", &i8Ble, nil, nil, ks, &epzzU)
+var sLeVZ = f("repositoryName", &i0SVp, nil, nil, ks, &eLeVZ)
+var srEbR = f("imageId", &i0MY2, &m0MY2, nil, kT, &erEbR)
+var sN4Ik = f("nextToken", &iEW8R, nil, nil, ks, &eN4Ik)
+var seKma = f("maxResults", &iXYwW, nil, nil, ki, &eeKma)
+var s9crc = s(&i9crc, &m9crc, nil, kT, &e9crc)
+var sG7rh = f("registryId", &i8Ble, nil, nil, ks, &eG7rh)
+var saX2Q = f("repositoryName", &i0SVp, nil, nil, ks, &eaX2Q)
+var syzOE = f("imageId", &i0MY2, &m0MY2, nil, kT, &eyzOE)
+var sO7UF = f("imageScanStatus", &iWYNi, &mWYNi, nil, kT, &eO7UF)
+var sO1Ol = f("imageScanFindings", &iOva1, &mOva1, nil, kT, &eO1Ol)
+var sYiSm = f("nextToken", &iEW8R, nil, nil, ks, &eYiSm)
+var sJZDm = s(&iJZDm, &mJZDm, nil, kT, &eJZDm)
+var sH2CB = f("repositoryName", &i0SVp, nil, nil, ks, &eH2CB)
+var sZvKq = f("imageId", &i0MY2, &m0MY2, nil, kT, &eZvKq)
+var sazZU = f("registryId", &i8Ble, nil, nil, ks, &eazZU)
+var saQ1p = s(&iaQ1p, &maQ1p, nil, kT, &eaQ1p)
+var szP8b = f("repositoryName", &i0SVp, nil, nil, ks, &ezP8b)
+var sjKkc = f("imageId", &i0MY2, &m0MY2, nil, kT, &ejKkc)
+var sivlP = f("registryId", &i8Ble, nil, nil, ks, &eivlP)
+var s4Bwi = f("signingStatuses", &iULPc, &mULPc, nil, kL, &e4Bwi)
+var szIHl = s(&izIHl, &mzIHl, nil, kT, &ezIHl)
+var sKCVe = f("registryId", &i8Ble, nil, nil, ks, &eKCVe)
+var sL9zZ = f("repositoryName", &i0SVp, nil, nil, ks, &eL9zZ)
+var sAq5Q = f("imageIds", &i2yTY, &m2yTY, nil, kL, &eAq5Q)
+var skjb1 = f("nextToken", &iEW8R, nil, nil, ks, &ekjb1)
+var s3pQ5 = f("maxResults", &iXYwW, nil, nil, ki, &e3pQ5)
+var s64fI = f("filter", &iIdIy, &mIdIy, nil, kT, &e64fI)
+var sNvSE = s(&iNvSE, &mNvSE, nil, kT, &eNvSE)
+var sUzbY = f("imageDetails", &igUFC, &mgUFC, nil, kL, &eUzbY)
+var s2bow = f("nextToken", &iEW8R, nil, nil, ks, &e2bow)
+var sJTZz = s(&iJTZz, &mJTZz, nil, kT, &eJTZz)
+var sqgGE = f("registryId", &i8Ble, nil, nil, ks, &eqgGE)
+var sK6Mn = f("ecrRepositoryPrefixes", &iemTZ, &memTZ, nil, kL, &eK6Mn)
+var sUNMS = f("nextToken", &iEW8R, nil, nil, ks, &eUNMS)
+var s7Iyi = f("maxResults", &iXYwW, nil, nil, ki, &e7Iyi)
+var sA6TJ = s(&iA6TJ, &mA6TJ, nil, kT, &eA6TJ)
+var sag57 = f("pullThroughCacheRules", &iwhF1, &mwhF1, nil, kL, &eag57)
+var sanKR = f("nextToken", &iEW8R, nil, nil, ks, &eanKR)
+var sTRJ9 = s(&iTRJ9, nil, nil, kT, &eTRJ9)
+var sdKif = s(&idKif, &mdKif, nil, kT, &edKif)
+var skL37 = f("registryId", &i8Ble, nil, nil, ks, &ekL37)
+var suSqD = f("replicationConfiguration", &i98v2, &m98v2, nil, kT, &euSqD)
+var sdx4g = s(&idx4g, &mdx4g, nil, kT, &edx4g)
+var sJNOX = f("registryId", &i8Ble, nil, nil, ks, &eJNOX)
+var s5YY6 = f("replicationBackfillId", &i5how, nil, nil, ks, &e5YY6)
+var s1lSI = f("resultStatusFilter", &ianWC, &manWC, nil, ke, &e1lSI)
+var sxJy1 = f("maxResults", &iXYwW, nil, nil, ki, &exJy1)
+var sMLeK = f("nextToken", &iEW8R, nil, nil, ks, &eMLeK)
+var sdYXp = s(&idYXp, &mdYXp, nil, kT, &edYXp)
+var shwAh = f("registryId", &i8Ble, nil, nil, ks, &ehwAh)
+var sVBn9 = f("replicationBackfillId", &i5how, nil, nil, ks, &eVBn9)
+var scGsY = f("destination", &iLYHn, &mLYHn, nil, kT, &ecGsY)
+var seRGE = f("status", &iKzHz, &mKzHz, nil, ke, &eeRGE)
+var sHU0A = f("failureCode", &iJhyB, nil, nil, ks, &eHU0A)
+var sHh4Z = f("progress", &iKCdN, &mKCdN, nil, kT, &eHh4Z)
+var shfyH = f("results", &i9Vyy, &m9Vyy, nil, kL, &ehfyH)
+var s1aKp = f("startedAt", &iLagr, nil, nil, kt, &e1aKp)
+var sichX = f("endedAt", &iLagr, nil, nil, kt, &eichX)
+var smfyX = f("nextToken", &iEW8R, nil, nil, ks, &emfyX)
+var sMPwo = s(&iMPwo, &mMPwo, nil, kT, &eMPwo)
+var syOsA = f("registryId", &i8Ble, nil, nil, ks, &eyOsA)
+var s6OMi = f("repositoryNames", &iyW72, &myW72, nil, kL, &e6OMi)
+var sGBxY = f("nextToken", &iEW8R, nil, nil, ks, &eGBxY)
+var st7a4 = f("maxResults", &iXYwW, nil, nil, ki, &et7a4)
+var sy3Ba = s(&iy3Ba, &my3Ba, nil, kT, &ey3Ba)
+var s5lqJ = f("repositories", &i5Frw, &m5Frw, nil, kL, &e5lqJ)
+var su9cV = f("nextToken", &iEW8R, nil, nil, ks, &eu9cV)
+var szwtH = s(&izwtH, &mzwtH, nil, kT, &ezwtH)
+var sZuAG = f("prefixes", &ifx8t, &mfx8t, nil, kL, &eZuAG)
+var sRKNo = f("nextToken", &iEW8R, nil, nil, ks, &eRKNo)
+var sphCL = f("maxResults", &iXYwW, nil, nil, ki, &ephCL)
+var sjTUw = s(&ijTUw, &mjTUw, nil, kT, &ejTUw)
+var sKwen = f("registryId", &i8Ble, nil, nil, ks, &eKwen)
+var sLhUR = f("repositoryCreationTemplates", &i96fL, &m96fL, nil, kL, &eLhUR)
+var sxQOq = f("nextToken", &iEW8R, nil, nil, ks, &exQOq)
+var sDkwP = s(&iDkwP, &mDkwP, nil, kT, &eDkwP)
+var sYSGC = f("name", &iJ70q, nil, nil, ks, &eYSGC)
+var sK2Bm = s(&iK2Bm, &mK2Bm, nil, kT, &eK2Bm)
+var sfWk6 = f("name", &iJ70q, nil, nil, ks, &efWk6)
+var squQp = f("value", &iJ70q, nil, nil, ks, &equQp)
+var st12p = s(&it12p, &mt12p, nil, kT, &et12p)
+var sIfDy = f("registryIds", &iQgDs, &mQgDs, nil, kL, &eIfDy)
+var s04HF = s(&i04HF, &m04HF, nil, kT, &e04HF)
+var s8n3M = f("authorizationData", &ilfNA, &mlfNA, nil, kL, &e8n3M)
+var soz6x = s(&ioz6x, &moz6x, nil, kT, &eoz6x)
+var sQFKB = f("registryId", &i8Ble, nil, nil, ks, &eQFKB)
+var sIsn7 = f("repositoryName", &i0SVp, nil, nil, ks, &eIsn7)
+var syL65 = f("layerDigest", &iilcn, nil, nil, ks, &eyL65)
+var sml1M = s(&iml1M, &mml1M, nil, kT, &eml1M)
+var sfmbn = f("downloadUrl", &i0vDA, nil, nil, ks, &efmbn)
+var sa1xF = f("layerDigest", &iilcn, nil, nil, ks, &ea1xF)
+var sVAX2 = s(&iVAX2, &mVAX2, nil, kT, &eVAX2)
+var sDejZ = f("registryId", &i8Ble, nil, nil, ks, &eDejZ)
+var sxAJa = f("repositoryName", &i0SVp, nil, nil, ks, &exAJa)
+var sxhQ0 = s(&ixhQ0, &mxhQ0, nil, kT, &exhQ0)
+var sNmue = f("registryId", &i8Ble, nil, nil, ks, &eNmue)
+var sKxjT = f("repositoryName", &i0SVp, nil, nil, ks, &eKxjT)
+var s0jEw = f("lifecyclePolicyText", &iEzn7, nil, nil, ks, &e0jEw)
+var s3jPj = f("lastEvaluatedAt", &iBzXZ, nil, nil, kt, &e3jPj)
+var stwbT = s(&itwbT, &mtwbT, nil, kT, &etwbT)
+var sLbV4 = f("registryId", &i8Ble, nil, nil, ks, &eLbV4)
+var sBmy5 = f("repositoryName", &i0SVp, nil, nil, ks, &eBmy5)
+var soai9 = f("imageIds", &i2yTY, &m2yTY, nil, kL, &eoai9)
+var sP8CL = f("nextToken", &iEW8R, nil, nil, ks, &eP8CL)
+var siwcJ = f("maxResults", &iDcWe, nil, nil, ki, &eiwcJ)
+var s9fkf = f("filter", &ih7cY, &mh7cY, nil, kT, &e9fkf)
+var seB7p = s(&ieB7p, &meB7p, nil, kT, &eeB7p)
+var s5180 = f("registryId", &i8Ble, nil, nil, ks, &e5180)
+var sEtsN = f("repositoryName", &i0SVp, nil, nil, ks, &eEtsN)
+var sYH6C = f("lifecyclePolicyText", &iEzn7, nil, nil, ks, &eYH6C)
+var sa6R2 = f("status", &ihNKV, &mhNKV, nil, ke, &ea6R2)
+var sUrN6 = f("nextToken", &iEW8R, nil, nil, ks, &eUrN6)
+var sjMdJ = f("previewResults", &i0Oxy, &m0Oxy, nil, kL, &ejMdJ)
+var sd1bB = f("summary", &iNDUP, &mNDUP, nil, kT, &ed1bB)
+var syvJV = s(&iyvJV, nil, nil, kT, &eyvJV)
+var sjG6N = s(&ijG6N, &mjG6N, nil, kT, &ejG6N)
+var swKmR = f("registryId", &i8Ble, nil, nil, ks, &ewKmR)
+var sjFCp = f("policyText", &i9PbB, nil, nil, ks, &ejFCp)
+var sJS32 = s(&iJS32, nil, nil, kT, &eJS32)
+var scwPS = s(&icwPS, &mcwPS, nil, kT, &ecwPS)
+var s9QuA = f("registryId", &i8Ble, nil, nil, ks, &e9QuA)
+var s2SZp = f("scanningConfiguration", &iQ68t, &mQ68t, nil, kT, &e2SZp)
+var sZ6p5 = s(&iZ6p5, &mZ6p5, nil, kT, &eZ6p5)
+var swRyr = f("registryId", &i8Ble, nil, nil, ks, &ewRyr)
+var sJ2LV = f("repositoryName", &i0SVp, nil, nil, ks, &eJ2LV)
+var sojxH = s(&iojxH, &mojxH, nil, kT, &eojxH)
+var siLRE = f("registryId", &i8Ble, nil, nil, ks, &eiLRE)
+var swzAC = f("repositoryName", &i0SVp, nil, nil, ks, &ewzAC)
+var sNkXt = f("policyText", &i7dIn, nil, nil, ks, &eNkXt)
+var sLgKJ = s(&iLgKJ, nil, nil, kT, &eLgKJ)
+var szHQ4 = s(&izHQ4, &mzHQ4, nil, kT, &ezHQ4)
+var sxvy2 = f("registryId", &i8Ble, nil, nil, ks, &exvy2)
+var sr92d = f("signingConfiguration", &iTpnR, &mTpnR, nil, kT, &er92d)
+var sz4Dl = s(&iz4Dl, &mz4Dl, nil, kT, &ez4Dl)
+var s70yH = f("registryId", &i8Ble, nil, nil, ks, &e70yH)
+var sKYxu = f("repositoryName", &i0SVp, nil, nil, ks, &eKYxu)
+var sq4BF = s(&iq4BF, &mq4BF, nil, kT, &eq4BF)
+var sQhxJ = f("uploadId", &iFeO2, nil, nil, ks, &eQhxJ)
+var s7EaP = f("partSize", &ise6g, nil, nil, kl, &e7EaP)
+var s7MzJ = s(&i7MzJ, &m7MzJ, nil, kT, &e7MzJ)
+var sSviH = f("registryId", &i8Ble, nil, nil, ks, &eSviH)
+var sAb8u = f("repositoryName", &i0SVp, nil, nil, ks, &eAb8u)
+var sGSg7 = f("subjectId", &iDTnS, &mDTnS, nil, kT, &eGSg7)
+var sB1zs = f("filter", &idulC, &mdulC, nil, kT, &eB1zs)
+var srsjG = f("nextToken", &iEW8R, nil, nil, ks, &ersjG)
+var sz8YB = f("maxResults", &ibK40, nil, nil, ki, &ez8YB)
+var sIAFc = s(&iIAFc, &mIAFc, nil, kT, &eIAFc)
+var scovo = f("referrers", &i7btp, &m7btp, nil, kL, &ecovo)
+var sFKXF = f("nextToken", &iEW8R, nil, nil, ks, &eFKXF)
+var sK9gF = s(&iK9gF, &mK9gF, nil, kT, &eK9gF)
+var sjutO = f("registryId", &i8Ble, nil, nil, ks, &ejutO)
+var sli3e = f("repositoryName", &i0SVp, nil, nil, ks, &eli3e)
+var s654P = f("nextToken", &iEW8R, nil, nil, ks, &e654P)
+var sS4Um = f("maxResults", &iXYwW, nil, nil, ki, &eS4Um)
+var srCyE = f("filter", &iT3s7, &mT3s7, nil, kT, &erCyE)
+var sfLJ0 = s(&ifLJ0, &mfLJ0, nil, kT, &efLJ0)
+var sukDw = f("imageIds", &i2yTY, &m2yTY, nil, kL, &eukDw)
+var sBdiC = f("nextToken", &iEW8R, nil, nil, ks, &eBdiC)
+var s1Ymd = s(&i1Ymd, &m1Ymd, nil, kT, &e1Ymd)
+var sVxhp = f("maxResults", &iXYwW, nil, nil, ki, &eVxhp)
+var s92PP = f("nextToken", &iEW8R, nil, nil, ks, &e92PP)
+var swJEi = s(&iwJEi, &mwJEi, nil, kT, &ewJEi)
+var sGfAD = f("pullTimeUpdateExclusions", &i4Nio, &m4Nio, nil, kL, &eGfAD)
+var sP6Bd = f("nextToken", &iEW8R, nil, nil, ks, &eP6Bd)
+var sOJ5s = s(&iOJ5s, &mOJ5s, nil, kT, &eOJ5s)
+var sf1hR = f("registryId", &i8Ble, nil, nil, ks, &ef1hR)
+var soRCw = f("maxResults", &ibK40, nil, nil, ki, &eoRCw)
+var sZMAs = f("nextToken", &iEW8R, nil, nil, ks, &eZMAs)
+var surcV = s(&iurcV, &murcV, nil, kT, &eurcV)
+var s0wkS = f("registryId", &i8Ble, nil, nil, ks, &e0wkS)
+var sQKp1 = f("backfills", &iOFzg, &mOFzg, nil, kL, &eQKp1)
+var syTer = f("nextToken", &iEW8R, nil, nil, ks, &eyTer)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ic9eP, nil, nil, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ivT8A, &mvT8A, nil, kL, &eHWdi)
+var sNSK9 = s(&iNSK9, &mNSK9, nil, kT, &eNSK9)
+var sl0pB = f("name", &iJ70q, nil, nil, ks, &el0pB)
+var sWKwe = f("value", &iGZ8y, nil, nil, ks, &eWKwe)
+var sCGbe = s(&iCGbe, &mCGbe, nil, kT, &eCGbe)
+var synl7 = f("name", &iJ70q, nil, nil, ks, &eynl7)
+var szw4Z = f("value", &iGZ8y, nil, nil, ks, &ezw4Z)
+var sD76d = s(&iD76d, &mD76d, nil, kT, &eD76d)
+var sHefV = f("registryId", &i8Ble, nil, nil, ks, &eHefV)
+var sh8Td = f("repositoryName", &i0SVp, nil, nil, ks, &eh8Td)
+var sD9gj = f("imageManifest", &i3oeF, nil, nil, ks, &eD9gj)
+var sJman = f("imageManifestMediaType", &i55Hd, nil, nil, ks, &eJman)
+var sXlFt = f("imageTag", &itorv, nil, nil, ks, &eXlFt)
+var sXeJb = f("imageDigest", &iAs9x, nil, nil, ks, &eXeJb)
+var sKX3M = s(&iKX3M, &mKX3M, nil, kT, &eKX3M)
+var si0hv = f("image", &iOwp4, &mOwp4, nil, kT, &ei0hv)
+var saL3V = s(&iaL3V, &maL3V, nil, kT, &eaL3V)
+var smzTw = f("registryId", &i8Ble, nil, nil, ks, &emzTw)
+var scSAy = f("repositoryName", &i0SVp, nil, nil, ks, &ecSAy)
+var sKSSS = f("imageScanningConfiguration", &ii0Yz, &mi0Yz, nil, kT, &eKSSS)
+var ssYNA = s(&isYNA, &msYNA, nil, kT, &esYNA)
+var sYP6v = f("registryId", &i8Ble, nil, nil, ks, &eYP6v)
+var sJRCX = f("repositoryName", &i0SVp, nil, nil, ks, &eJRCX)
+var sH2BO = f("imageScanningConfiguration", &ii0Yz, &mi0Yz, nil, kT, &eH2BO)
+var saqQX = s(&iaqQX, &maqQX, nil, kT, &eaqQX)
+var s5Kg9 = f("registryId", &i8Ble, nil, nil, ks, &e5Kg9)
+var sJVYU = f("repositoryName", &i0SVp, nil, nil, ks, &eJVYU)
+var sX11P = f("imageTagMutability", &ixGoD, &mxGoD, nil, ke, &eX11P)
+var snRFC = f("imageTagMutabilityExclusionFilters", &ixJx0, &mxJx0, nil, kL, &enRFC)
+var sw0RI = s(&iw0RI, &mw0RI, nil, kT, &ew0RI)
+var sxgiZ = f("registryId", &i8Ble, nil, nil, ks, &exgiZ)
+var sEvGW = f("repositoryName", &i0SVp, nil, nil, ks, &eEvGW)
+var sTamW = f("imageTagMutability", &ixGoD, &mxGoD, nil, ke, &eTamW)
+var sB12D = f("imageTagMutabilityExclusionFilters", &ixJx0, &mxJx0, nil, kL, &eB12D)
+var soXvW = s(&ioXvW, &moXvW, nil, kT, &eoXvW)
+var socZq = f("registryId", &i8Ble, nil, nil, ks, &eocZq)
+var sLwcW = f("repositoryName", &i0SVp, nil, nil, ks, &eLwcW)
+var sFhqq = f("lifecyclePolicyText", &iEzn7, nil, nil, ks, &eFhqq)
+var s5XQY = s(&i5XQY, &m5XQY, nil, kT, &e5XQY)
+var ss7Ji = f("registryId", &i8Ble, nil, nil, ks, &es7Ji)
+var sX4C0 = f("repositoryName", &i0SVp, nil, nil, ks, &eX4C0)
+var s0Xe2 = f("lifecyclePolicyText", &iEzn7, nil, nil, ks, &e0Xe2)
+var sqkKp = s(&iqkKp, &mqkKp, nil, kT, &eqkKp)
+var sHOE4 = f("policyText", &i9PbB, nil, nil, ks, &eHOE4)
+var stEW9 = s(&itEW9, &mtEW9, nil, kT, &etEW9)
+var sHYyx = f("registryId", &i8Ble, nil, nil, ks, &eHYyx)
+var sHN9S = f("policyText", &i9PbB, nil, nil, ks, &eHN9S)
+var sZEkO = s(&iZEkO, &mZEkO, nil, kT, &eZEkO)
+var sEOIp = f("scanType", &iBQOK, &mBQOK, nil, ke, &eEOIp)
+var sMwxz = f("rules", &imFBC, &mmFBC, nil, kL, &eMwxz)
+var sq4vo = s(&iq4vo, &mq4vo, nil, kT, &eq4vo)
+var sYL4K = f("registryScanningConfiguration", &iQ68t, &mQ68t, nil, kT, &eYL4K)
+var s5QqK = s(&i5QqK, &m5QqK, nil, kT, &e5QqK)
+var sRYUI = f("replicationConfiguration", &i98v2, &m98v2, nil, kT, &eRYUI)
+var sk1YE = s(&ik1YE, &mk1YE, nil, kT, &ek1YE)
+var sGQkU = f("replicationConfiguration", &i98v2, &m98v2, nil, kT, &eGQkU)
+var shbtu = s(&ihbtu, &mhbtu, nil, kT, &ehbtu)
+var sEplQ = f("signingConfiguration", &iTpnR, &mTpnR, nil, kT, &eEplQ)
+var srBrd = s(&irBrd, &mrBrd, nil, kT, &erBrd)
+var sp4km = f("signingConfiguration", &iTpnR, &mTpnR, nil, kT, &ep4km)
+var sskVA = s(&iskVA, &mskVA, nil, kT, &eskVA)
+var sEtxj = f("principalArn", &iZeYj, nil, nil, ks, &eEtxj)
+var sMYaD = s(&iMYaD, &mMYaD, nil, kT, &eMYaD)
+var sOtHE = f("principalArn", &iZeYj, nil, nil, ks, &eOtHE)
+var sFoPj = f("createdAt", &iTBP5, nil, nil, kt, &eFoPj)
+var scPWs = s(&icPWs, &mcPWs, nil, kT, &ecPWs)
+var s58G3 = f("registryId", &i8Ble, nil, nil, ks, &e58G3)
+var sHzcT = f("repositoryName", &i0SVp, nil, nil, ks, &eHzcT)
+var srzLC = f("policyText", &i7dIn, nil, nil, ks, &erzLC)
+var swRP5 = f("force", &iriuN, nil, nil, kz, &ewRP5)
+var sgiqe = s(&igiqe, &mgiqe, nil, kT, &egiqe)
+var sML8F = f("registryId", &i8Ble, nil, nil, ks, &eML8F)
+var sCmKd = f("repositoryName", &i0SVp, nil, nil, ks, &eCmKd)
+var sVEJH = f("policyText", &i7dIn, nil, nil, ks, &eVEJH)
+var s5azB = s(&i5azB, &m5azB, nil, kT, &e5azB)
+var sAHOR = f("registryId", &i8Ble, nil, nil, ks, &eAHOR)
+var sHV43 = f("repositoryName", &i0SVp, nil, nil, ks, &eHV43)
+var s1D54 = f("imageId", &i0MY2, &m0MY2, nil, kT, &e1D54)
+var shIgB = s(&ihIgB, &mhIgB, nil, kT, &ehIgB)
+var sA0Sb = f("registryId", &i8Ble, nil, nil, ks, &eA0Sb)
+var sjv2S = f("repositoryName", &i0SVp, nil, nil, ks, &ejv2S)
+var sPLod = f("imageId", &i0MY2, &m0MY2, nil, kT, &ePLod)
+var sk8Zj = f("imageScanStatus", &iWYNi, &mWYNi, nil, kT, &ek8Zj)
+var sAfDP = s(&iAfDP, &mAfDP, nil, kT, &eAfDP)
+var sRgju = f("registryId", &i8Ble, nil, nil, ks, &eRgju)
+var sbPjJ = f("repositoryName", &i0SVp, nil, nil, ks, &ebPjJ)
+var sJQlr = f("lifecyclePolicyText", &iEzn7, nil, nil, ks, &eJQlr)
+var sVr7P = s(&iVr7P, &mVr7P, nil, kT, &eVr7P)
+var sHSQ4 = f("registryId", &i8Ble, nil, nil, ks, &eHSQ4)
+var sTsru = f("repositoryName", &i0SVp, nil, nil, ks, &eTsru)
+var seIK0 = f("lifecyclePolicyText", &iEzn7, nil, nil, ks, &eeIK0)
+var sinJK = f("status", &ihNKV, &mhNKV, nil, ke, &einJK)
+var sC6tv = s(&iC6tv, &mC6tv, nil, kT, &eC6tv)
+var sCabi = f("registryId", &i8Ble, nil, nil, ks, &eCabi)
+var sAHXI = f("destination", &iLYHn, &mLYHn, nil, kT, &eAHXI)
+var su7qC = s(&iu7qC, &mu7qC, nil, kT, &eu7qC)
+var snf52 = f("replicationBackfillId", &i5how, nil, nil, ks, &enf52)
+var sjKqT = f("registryId", &i8Ble, nil, nil, ks, &ejKqT)
+var sKtwb = f("destination", &iLYHn, &mLYHn, nil, kT, &eKtwb)
+var sKWTc = f("status", &iKzHz, &mKzHz, nil, ke, &eKWTc)
+var sfdqx = f("startedAt", &iLagr, nil, nil, kt, &efdqx)
+var sivhv = s(&iivhv, &mivhv, nil, kT, &eivhv)
+var s1uyX = f("registryId", &i8Ble, nil, nil, ks, &e1uyX)
+var s7rUs = f("replicationBackfillId", &i5how, nil, nil, ks, &e7rUs)
+var sJKTK = s(&iJKTK, &mJKTK, nil, kT, &eJKTK)
+var suWPI = f("registryId", &i8Ble, nil, nil, ks, &euWPI)
+var sjPKj = f("replicationBackfillId", &i5how, nil, nil, ks, &ejPKj)
+var sXd8j = f("destination", &iLYHn, &mLYHn, nil, kT, &eXd8j)
+var s16mB = f("status", &iKzHz, &mKzHz, nil, ke, &e16mB)
+var sRqTH = f("startedAt", &iLagr, nil, nil, kt, &eRqTH)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ic9eP, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &ivT8A, &mvT8A, nil, kL, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ic9eP, nil, nil, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sibJN = s(&iibJN, &mibJN, nil, kT, &eibJN)
+var soCUW = f("registryId", &i8Ble, nil, nil, ks, &eoCUW)
+var sFhKe = f("repositoryName", &i0SVp, nil, nil, ks, &eFhKe)
+var sNiqE = f("imageId", &i0MY2, &m0MY2, nil, kT, &eNiqE)
+var sg7iy = f("targetStorageClass", &izGuX, &mzGuX, nil, ke, &eg7iy)
+var s9dq7 = s(&i9dq7, &m9dq7, nil, kT, &e9dq7)
+var s0eXz = f("registryId", &i8Ble, nil, nil, ks, &e0eXz)
+var saGoL = f("repositoryName", &i0SVp, nil, nil, ks, &eaGoL)
+var s0Juy = f("imageId", &i0MY2, &m0MY2, nil, kT, &e0Juy)
+var stNPV = f("imageStatus", &izbdt, &mzbdt, nil, ke, &etNPV)
+var s9pGi = s(&i9pGi, &m9pGi, nil, kT, &e9pGi)
+var s4ZK6 = f("registryId", &i8Ble, nil, nil, ks, &e4ZK6)
+var sPoBJ = f("ecrRepositoryPrefix", &iaYGL, nil, nil, ks, &ePoBJ)
+var sVMUH = f("credentialArn", &ik4LL, nil, nil, ks, &eVMUH)
+var sVTui = f("customRoleArn", &ibPDP, nil, nil, ks, &eVTui)
+var soYkd = f("upstreamRoleArn", &ibPDP, nil, nil, ks, &eoYkd)
+var s6k7C = s(&i6k7C, &m6k7C, nil, kT, &e6k7C)
+var s1i7v = f("ecrRepositoryPrefix", &iaYGL, nil, nil, ks, &e1i7v)
+var sIcha = f("registryId", &i8Ble, nil, nil, ks, &eIcha)
+var sB9m7 = f("updatedAt", &i56oT, nil, nil, kt, &eB9m7)
+var sSMRa = f("credentialArn", &ik4LL, nil, nil, ks, &eSMRa)
+var sPxrt = f("customRoleArn", &ibPDP, nil, nil, ks, &ePxrt)
+var s7d8K = f("upstreamRoleArn", &ibPDP, nil, nil, ks, &e7d8K)
+var s5fdK = f("upstreamRepositoryPrefix", &iaYGL, nil, nil, ks, &e5fdK)
+var sJJQJ = s(&iJJQJ, &mJJQJ, nil, kT, &eJJQJ)
+var ssLkO = f("prefix", &iQp43, nil, nil, ks, &esLkO)
+var s7AWh = f("description", &i5RmJ, nil, nil, ks, &e7AWh)
+var s5YIm = f("encryptionConfiguration", &iZGIn, &mZGIn, nil, kT, &e5YIm)
+var samYe = f("resourceTags", &ivT8A, &mvT8A, nil, kL, &eamYe)
+var ssxJW = f("imageTagMutability", &ixGoD, &mxGoD, nil, ke, &esxJW)
+var spu5V = f("imageTagMutabilityExclusionFilters", &ixJx0, &mxJx0, nil, kL, &epu5V)
+var sBvpw = f("repositoryPolicy", &i7dIn, nil, nil, ks, &eBvpw)
+var s8Iqc = f("lifecyclePolicy", &iaUXp, nil, nil, ks, &e8Iqc)
+var s9Xq9 = f("appliedFor", &iUqaN, &mUqaN, nil, kL, &e9Xq9)
+var sW0GL = f("customRoleArn", &ibPDP, nil, nil, ks, &eW0GL)
+var scjFr = s(&icjFr, &mcjFr, nil, kT, &ecjFr)
+var sJqaW = f("registryId", &i8Ble, nil, nil, ks, &eJqaW)
+var syVDw = f("repositoryCreationTemplate", &iJi5Y, &mJi5Y, nil, kT, &eyVDw)
+var s5QZh = s(&i5QZh, &m5QZh, nil, kT, &e5QZh)
+var srsvU = f("registryId", &i8Ble, nil, nil, ks, &ersvU)
+var sAL0I = f("repositoryName", &i0SVp, nil, nil, ks, &eAL0I)
+var sw62i = f("uploadId", &iFeO2, nil, nil, ks, &ew62i)
+var sd9KB = f("partFirstByte", &ise6g, nil, nil, kl, &ed9KB)
+var s4fR4 = f("partLastByte", &ise6g, nil, nil, kl, &e4fR4)
+var sdAQn = f("layerPartBlob", &iRxsp, nil, nil, kb, &edAQn)
+var sWvf5 = s(&iWvf5, &mWvf5, nil, kT, &eWvf5)
+var sm215 = f("registryId", &i8Ble, nil, nil, ks, &em215)
+var sawWI = f("repositoryName", &i0SVp, nil, nil, ks, &eawWI)
+var s1GQo = f("uploadId", &iFeO2, nil, nil, ks, &e1GQo)
+var sBls8 = f("lastByteReceived", &ise6g, nil, nil, kl, &eBls8)
+var s3BYD = s(&i3BYD, &m3BYD, nil, kT, &e3BYD)
+var s9oOf = f("ecrRepositoryPrefix", &iaYGL, nil, nil, ks, &e9oOf)
+var snjBe = f("registryId", &i8Ble, nil, nil, ks, &enjBe)
+var skPFt = s(&ikPFt, &mkPFt, nil, kT, &ekPFt)
+var s7GCi = f("ecrRepositoryPrefix", &iaYGL, nil, nil, ks, &e7GCi)
+var sLdXk = f("registryId", &i8Ble, nil, nil, ks, &eLdXk)
+var sXwZq = f("upstreamRegistryUrl", &i0vDA, nil, nil, ks, &eXwZq)
+var sPMS6 = f("credentialArn", &ik4LL, nil, nil, ks, &ePMS6)
+var sQEoT = f("customRoleArn", &ibPDP, nil, nil, ks, &eQEoT)
+var sxAXH = f("upstreamRoleArn", &ibPDP, nil, nil, ks, &exAXH)
+var sz4el = f("upstreamRepositoryPrefix", &iaYGL, nil, nil, ks, &ez4el)
+var s1S19 = f("isValid", &iOIMX, nil, nil, kz, &e1S19)
+var sOBiQ = f("failure", &iDBGB, nil, nil, ks, &eOBiQ)
+
+var BatchCheckLayerAvailability = &slV7X
+
+var BatchDeleteImage = &s3BF9
+
+var BatchGetImage = &sst4P
+
+var BatchGetRepositoryScanningConfiguration = &syXwc
+
+var CompleteLayerUpload = &sqcu4
+
+var CreatePullThroughCacheRule = &ssNPb
+
+var CreateRepository = &swxYa
+
+var CreateRepositoryCreationTemplate = &sqq4N
+
+var DeleteLifecyclePolicy = &stbPW
+
+var DeletePullThroughCacheRule = &ssrvb
+
+var DeleteRegistryPolicy = &sC7OT
+
+var DeleteRepository = &sSWaB
+
+var DeleteRepositoryCreationTemplate = &sCy9e
+
+var DeleteRepositoryPolicy = &sPhc1
+
+var DeleteSigningConfiguration = &sHZ6G
+
+var DeregisterPullTimeUpdateExclusion = &sRTWI
+
+var DescribeImageReplicationStatus = &s3u5f
+
+var DescribeImages = &sTdwu
+
+var DescribeImageScanFindings = &smKGv
+
+var DescribeImageSigningStatus = &s0cLT
+
+var DescribePullThroughCacheRules = &saOQH
+
+var DescribeRegistry = &sztoU
+
+var DescribeReplicationBackfillResults = &sUNbo
+
+var DescribeRepositories = &sKjfz
+
+var DescribeRepositoryCreationTemplates = &sacn3
+
+var GetAccountSetting = &sYdeE
+
+var GetAuthorizationToken = &srR3Y
+
+var GetDownloadUrlForLayer = &sxKp6
+
+var GetLifecyclePolicy = &sVdcV
+
+var GetLifecyclePolicyPreview = &sBFaQ
+
+var GetRegistryPolicy = &sXJzr
+
+var GetRegistryScanningConfiguration = &sWjbe
+
+var GetRepositoryPolicy = &sZW3H
+
+var GetSigningConfiguration = &sM3Bs
+
+var InitiateLayerUpload = &sqd6N
+
+var ListImageReferrers = &sMuio
+
+var ListImages = &sWuze
+
+var ListPullTimeUpdateExclusions = &samAI
+
+var ListReplicationBackfills = &s0Nv8
+
+var ListTagsForResource = &sM9Sf
+
+var PutAccountSetting = &sr1Y2
+
+var PutImage = &sAmI2
+
+var PutImageScanningConfiguration = &sZdrT
+
+var PutImageTagMutability = &sB2Aq
+
+var PutLifecyclePolicy = &sTEDd
+
+var PutRegistryPolicy = &sNqdm
+
+var PutRegistryScanningConfiguration = &sr9cv
+
+var PutReplicationConfiguration = &stAfl
+
+var PutSigningConfiguration = &sf3ni
+
+var RegisterPullTimeUpdateExclusion = &smkSU
+
+var SetRepositoryPolicy = &s2DHE
+
+var StartImageScan = &sB88O
+
+var StartLifecyclePolicyPreview = &sk2DH
+
+var StartReplicationBackfill = &sV3T1
+
+var StopReplicationBackfill = &sX4hA
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateImageStorageClass = &sHYtv
+
+var UpdatePullThroughCacheRule = &stSgi
+
+var UpdateRepositoryCreationTemplate = &sww4n
+
+var UploadLayerPart = &si5fH
+
+var ValidatePullThroughCacheRule = &su1Wx
+
+var _AmazonEC2ContainerRegistry_V20150921 = &szBF7
+
+var _AccountSettingName = &sJ70q
+
+var _AccountSettingValue = &sGZ8y
+
+var _Annotations = &sCFo6
+var _Annotations_key = &sZI3T
+var _Annotations_value = &smkRj
+
+var _Arch = &sxhMD
+
+var _Arn = &sc9eP
+
+var ArtifactStatus = &ssUjg
+var ArtifactStatus_ACTIVE = &s6Ajp
+var ArtifactStatus_ARCHIVED = &slBxm
+var ArtifactStatus_ACTIVATING = &scbAt
+
+var ArtifactStatusFilter = &seNJ5
+var ArtifactStatusFilter_ACTIVE = &sKdqJ
+var ArtifactStatusFilter_ARCHIVED = &sCnLT
+var ArtifactStatusFilter_ACTIVATING = &sIYMx
+var ArtifactStatusFilter_ANY = &sMhgG
+
+var _ArtifactType = &sTZsP
+
+var _ArtifactTypeList = &sjVZc
+var _ArtifactTypeList_member = &s2NyO
+
+var Attribute = &s1mJU
+var Attribute_key = &sIe0b
+var Attribute_value = &sqhzm
+
+var _AttributeKey = &sLhWu
+
+var _AttributeList = &scYzc
+var _AttributeList_member = &sHmbJ
+
+var _AttributeValue = &se00n
+
+var _Author = &sBh5S
+
+var AuthorizationData = &sy2V1
+var AuthorizationData_authorizationToken = &s5NVK
+var AuthorizationData_expiresAt = &sKJXa
+var AuthorizationData_proxyEndpoint = &sFV9o
+
+var _AuthorizationDataList = &slfNA
+var _AuthorizationDataList_member = &ssVyK
+
+var AwsEcrContainerImageDetails = &sI8i1
+var AwsEcrContainerImageDetails_architecture = &sWY36
+var AwsEcrContainerImageDetails_author = &sHbQB
+var AwsEcrContainerImageDetails_imageHash = &sf20r
+var AwsEcrContainerImageDetails_imageTags = &sSQZV
+var AwsEcrContainerImageDetails_platform = &sxS7H
+var AwsEcrContainerImageDetails_pushedAt = &sFAT2
+var AwsEcrContainerImageDetails_lastInUseAt = &sfgdY
+var AwsEcrContainerImageDetails_inUseCount = &siVdt
+var AwsEcrContainerImageDetails_registry = &s7IRH
+var AwsEcrContainerImageDetails_repositoryName = &slfDH
+
+var _Base64 = &sa3JI
+
+var _BaseScore = &sPPCV
+
+var _BatchedOperationLayerDigest = &sLGQ3
+
+var _BatchedOperationLayerDigestList = &sr1ym
+var _BatchedOperationLayerDigestList_member = &sRluQ
+
+var BlockedByOrganizationPolicyException = &sEtkK
+var BlockedByOrganizationPolicyException_message = &sYzJr
+
+var _CreationTimestamp = &sTBP5
+
+var _CredentialArn = &sk4LL
+
+var _CustomRoleArn = &sbPDP
+
+var CvssScore = &s6Wdd
+var CvssScore_baseScore = &suSge
+var CvssScore_scoringVector = &sWaPM
+var CvssScore_source = &sgWH3
+var CvssScore_version = &s9PoN
+
+var CvssScoreAdjustment = &s91VC
+var CvssScoreAdjustment_metric = &s8q8x
+var CvssScoreAdjustment_reason = &sSpVc
+
+var _CvssScoreAdjustmentList = &sXTJ5
+var _CvssScoreAdjustmentList_member = &s9y8E
+
+var CvssScoreDetails = &sMf2j
+var CvssScoreDetails_adjustments = &shT85
+var CvssScoreDetails_score = &sik66
+var CvssScoreDetails_scoreSource = &sLAJP
+var CvssScoreDetails_scoringVector = &scUhM
+var CvssScoreDetails_version = &soYzL
+
+var _CvssScoreList = &sCegY
+var _CvssScoreList_member = &sMHy2
+
+var _Date = &sLagr
+
+var DeleteReplication = &somh4
+var DeleteReplication_enabled = &sax9F
+
+var _DeleteReplicationFlag = &sS0ZG
+
+var DescribeImagesFilter = &sIdIy
+var DescribeImagesFilter_tagStatus = &sE3ii
+var DescribeImagesFilter_imageStatus = &sF9Fp
+
+var EmptyUploadException = &sMuUJ
+var EmptyUploadException_message = &sSdwV
+
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_encryptionType = &s8g5y
+var EncryptionConfiguration_kmsKey = &sxi9r
+
+var EncryptionConfigurationForRepositoryCreationTemplate = &sZGIn
+var EncryptionConfigurationForRepositoryCreationTemplate_encryptionType = &spR3o
+var EncryptionConfigurationForRepositoryCreationTemplate_kmsKey = &smzx5
+
+var EncryptionType = &sg8Uk
+var EncryptionType_AES256 = &sPsAc
+var EncryptionType_KMS = &s5zAH
+var EncryptionType_KMS_DSSE = &sqAgn
+
+var EnhancedImageScanFinding = &sYxLy
+var EnhancedImageScanFinding_awsAccountId = &s8fQT
+var EnhancedImageScanFinding_description = &sHVEU
+var EnhancedImageScanFinding_findingArn = &smtWp
+var EnhancedImageScanFinding_firstObservedAt = &swJ4X
+var EnhancedImageScanFinding_lastObservedAt = &sz6om
+var EnhancedImageScanFinding_packageVulnerabilityDetails = &sr1ol
+var EnhancedImageScanFinding_remediation = &sDuwQ
+var EnhancedImageScanFinding_resources = &senng
+var EnhancedImageScanFinding_score = &sfdfi
+var EnhancedImageScanFinding_scoreDetails = &sfVEo
+var EnhancedImageScanFinding_severity = &s4SN1
+var EnhancedImageScanFinding_status = &s4PfM
+var EnhancedImageScanFinding_title = &sbkXy
+var EnhancedImageScanFinding_type = &s41rQ
+var EnhancedImageScanFinding_updatedAt = &s2LTy
+var EnhancedImageScanFinding_fixAvailable = &sdahL
+var EnhancedImageScanFinding_exploitAvailable = &swBr6
+
+var _EnhancedImageScanFindingList = &s8F5i
+var _EnhancedImageScanFindingList_member = &sllsG
+
+var _Epoch = &sL9fF
+
+var _EvaluationTimestamp = &sBzXZ
+
+var _ExceptionMessage = &s9iqi
+
+var ExclusionAlreadyExistsException = &sfWQv
+var ExclusionAlreadyExistsException_message = &srfaP
+
+var ExclusionNotFoundException = &sJpUH
+var ExclusionNotFoundException_message = &sGMKZ
+
+var _ExpirationTimestamp = &sLzOV
+
+var _ExploitAvailable = &sk3Jl
+
+var _FiftyMaxResults = &sbK40
+
+var _FilePath = &svDVM
+
+var _FindingArn = &sVhff
+
+var _FindingDescription = &scqE4
+
+var _FindingName = &sXjf2
+
+var FindingSeverity = &sOPna
+var FindingSeverity_INFORMATIONAL = &sDabv
+var FindingSeverity_LOW = &sLeCv
+var FindingSeverity_MEDIUM = &sYX15
+var FindingSeverity_HIGH = &s10Ym
+var FindingSeverity_CRITICAL = &sDdBf
+var FindingSeverity_UNDEFINED = &sOhaf
+
+var _FindingSeverityCounts = &s1lA9
+var _FindingSeverityCounts_key = &sksWU
+var _FindingSeverityCounts_value = &sQTho
+
+var _FixAvailable = &sogSt
+
+var _FixedInVersion = &stEvf
+
+var _ForceFlag = &sriuN
+
+var _GetAuthorizationTokenRegistryIdList = &sQgDs
+var _GetAuthorizationTokenRegistryIdList_member = &sE0a4
+
+var Image = &sOwp4
+var Image_registryId = &sUEOd
+var Image_repositoryName = &sRWm4
+var Image_imageId = &sc2WI
+var Image_imageManifest = &sZ2x2
+var Image_imageManifestMediaType = &sYSLL
+
+var ImageActionType = &spmpy
+var ImageActionType_EXPIRE = &sOBSd
+var ImageActionType_TRANSITION = &sBE1r
+
+var ImageAlreadyExistsException = &spw69
+var ImageAlreadyExistsException_message = &sBfZV
+
+var ImageArchivedException = &sgEcC
+var ImageArchivedException_message = &sRQcx
+
+var _ImageCount = &sOqqK
+
+var ImageDetail = &sZC12
+var ImageDetail_registryId = &s562M
+var ImageDetail_repositoryName = &somHj
+var ImageDetail_imageDigest = &smeKQ
+var ImageDetail_imageTags = &s8gKI
+var ImageDetail_imageSizeInBytes = &sFaNv
+var ImageDetail_imagePushedAt = &s9SKU
+var ImageDetail_imageScanStatus = &sFsVd
+var ImageDetail_imageScanFindingsSummary = &sRRYP
+var ImageDetail_imageManifestMediaType = &sNpjV
+var ImageDetail_artifactMediaType = &stReu
+var ImageDetail_lastRecordedPullTime = &s97lA
+var ImageDetail_subjectManifestDigest = &sdCu0
+var ImageDetail_imageStatus = &s316q
+var ImageDetail_lastArchivedAt = &sCmsM
+var ImageDetail_lastActivatedAt = &sy2ZJ
+
+var _ImageDetailList = &sgUFC
+var _ImageDetailList_member = &sDIOV
+
+var _ImageDigest = &sAs9x
+
+var ImageDigestDoesNotMatchException = &sAzrY
+var ImageDigestDoesNotMatchException_message = &sX5fn
+
+var ImageFailure = &sBNVo
+var ImageFailure_imageId = &seqUM
+var ImageFailure_failureCode = &sTD01
+var ImageFailure_failureReason = &slOin
+
+var ImageFailureCode = &s5ovV
+var ImageFailureCode_InvalidImageDigest = &sbS6l
+var ImageFailureCode_InvalidImageTag = &s7xDL
+var ImageFailureCode_ImageTagDoesNotMatchDigest = &szL9N
+var ImageFailureCode_ImageNotFound = &sa9ox
+var ImageFailureCode_MissingDigestAndTag = &suli4
+var ImageFailureCode_ImageReferencedByManifestList = &ssxlP
+var ImageFailureCode_KmsError = &sDZZy
+var ImageFailureCode_UpstreamAccessDenied = &stvY0
+var ImageFailureCode_UpstreamTooManyRequests = &stM0A
+var ImageFailureCode_UpstreamUnavailable = &sgjI5
+var ImageFailureCode_ImageInaccessible = &sjIEE
+
+var _ImageFailureList = &sIXcC
+var _ImageFailureList_member = &sXkFT
+
+var _ImageFailureReason = &sJ8N7
+
+var ImageIdentifier = &s0MY2
+var ImageIdentifier_imageDigest = &sFrVv
+var ImageIdentifier_imageTag = &s4sN3
+
+var _ImageIdentifierList = &s2yTY
+var _ImageIdentifierList_member = &sXZrh
+
+var _ImageList = &suaSK
+var _ImageList_member = &sDTVp
+
+var _ImageManifest = &s3oeF
+
+var ImageNotFoundException = &skZdF
+var ImageNotFoundException_message = &srqcw
+
+var ImageReferrer = &sA15v
+var ImageReferrer_digest = &sQMTX
+var ImageReferrer_mediaType = &stD8p
+var ImageReferrer_artifactType = &sq1ip
+var ImageReferrer_size = &sO6J5
+var ImageReferrer_annotations = &sAFYU
+var ImageReferrer_artifactStatus = &sWcil
+
+var _ImageReferrerList = &s7btp
+var _ImageReferrerList_member = &s0g6u
+
+var ImageReplicationStatus = &sJzmr
+var ImageReplicationStatus_region = &sUGGk
+var ImageReplicationStatus_registryId = &sIblK
+var ImageReplicationStatus_status = &sGPoU
+var ImageReplicationStatus_failureCode = &snn2h
+
+var _ImageReplicationStatusList = &s5JzR
+var _ImageReplicationStatusList_member = &s1Xwt
+
+var ImageScanFinding = &sBZZT
+var ImageScanFinding_name = &sZnyU
+var ImageScanFinding_description = &svWd8
+var ImageScanFinding_uri = &s2Xby
+var ImageScanFinding_severity = &sqNCT
+var ImageScanFinding_attributes = &suLZ4
+
+var _ImageScanFindingList = &s9Ein
+var _ImageScanFindingList_member = &sYXwo
+
+var ImageScanFindings = &sOva1
+var ImageScanFindings_imageScanCompletedAt = &sL5ol
+var ImageScanFindings_vulnerabilitySourceUpdatedAt = &skPCd
+var ImageScanFindings_findingSeverityCounts = &sselD
+var ImageScanFindings_findings = &sttJw
+var ImageScanFindings_enhancedFindings = &sjn0j
+
+var ImageScanFindingsSummary = &sqnmm
+var ImageScanFindingsSummary_imageScanCompletedAt = &sogIF
+var ImageScanFindingsSummary_vulnerabilitySourceUpdatedAt = &shsO2
+var ImageScanFindingsSummary_findingSeverityCounts = &si2wN
+
+var ImageScanningConfiguration = &si0Yz
+var ImageScanningConfiguration_scanOnPush = &ssqxs
+
+var ImageScanStatus = &sWYNi
+var ImageScanStatus_status = &suMH0
+var ImageScanStatus_description = &smIbV
+
+var ImageSigningStatus = &sJugu
+var ImageSigningStatus_signingProfileArn = &sVaMM
+var ImageSigningStatus_failureCode = &sqeJ0
+var ImageSigningStatus_failureReason = &swj1B
+var ImageSigningStatus_status = &seMgb
+
+var _ImageSigningStatusList = &sULPc
+var _ImageSigningStatusList_member = &sCurf
+
+var _ImageSizeInBytes = &sqyJJ
+
+var ImageStatus = &szbdt
+var ImageStatus_ACTIVE = &sEFDu
+var ImageStatus_ARCHIVED = &sZOVZ
+var ImageStatus_ACTIVATING = &s9lZs
+
+var ImageStatusFilter = &siGHJ
+var ImageStatusFilter_ACTIVE = &sIthR
+var ImageStatusFilter_ARCHIVED = &sBqlE
+var ImageStatusFilter_ACTIVATING = &stwf3
+var ImageStatusFilter_ANY = &sOc1v
+
+var ImageStorageClassUpdateNotSupportedException = &sCJzH
+var ImageStorageClassUpdateNotSupportedException_message = &smUJo
+
+var _ImageTag = &storv
+
+var ImageTagAlreadyExistsException = &sMCXA
+var ImageTagAlreadyExistsException_message = &s1K7m
+
+var _ImageTagList = &sKvdo
+var _ImageTagList_member = &s2G2X
+
+var ImageTagMutability = &sxGoD
+var ImageTagMutability_MUTABLE = &sIWLV
+var ImageTagMutability_IMMUTABLE = &sXE0E
+var ImageTagMutability_IMMUTABLE_WITH_EXCLUSION = &sA61d
+var ImageTagMutability_MUTABLE_WITH_EXCLUSION = &sMiBc
+
+var ImageTagMutabilityExclusionFilter = &s61Ya
+var ImageTagMutabilityExclusionFilter_filterType = &s9LwF
+var ImageTagMutabilityExclusionFilter_filter = &saMKq
+
+var _ImageTagMutabilityExclusionFilters = &sxJx0
+var _ImageTagMutabilityExclusionFilters_member = &scQQA
+
+var ImageTagMutabilityExclusionFilterType = &ssIuh
+var ImageTagMutabilityExclusionFilterType_WILDCARD = &sEeoo
+
+var _ImageTagMutabilityExclusionFilterValue = &sqgbh
+
+var _ImageTagsList = &sz85B
+var _ImageTagsList_member = &sKpaZ
+
+var _InUseCount = &s5CRF
+
+var InvalidLayerException = &sIz5A
+var InvalidLayerException_message = &suIsP
+
+var InvalidLayerPartException = &slYri
+var InvalidLayerPartException_registryId = &sRHfH
+var InvalidLayerPartException_repositoryName = &sauLo
+var InvalidLayerPartException_uploadId = &sClSO
+var InvalidLayerPartException_lastValidByteReceived = &s3r54
+var InvalidLayerPartException_message = &s5pJz
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_message = &s0pch
+
+var InvalidTagParameterException = &s9LOS
+var InvalidTagParameterException_message = &sIJlz
+
+var _IsPTCRuleValid = &sOIMX
+
+var _KmsError = &sKQL7
+
+var KmsException = &sJfdc
+var KmsException_message = &s3Yho
+var KmsException_kmsError = &sVLtT
+
+var _KmsKey = &syG8G
+
+var _KmsKeyForRepositoryCreationTemplate = &s2A1m
+
+var _LastActivatedAtTimestamp = &sRlIv
+
+var _LastArchivedAtTimestamp = &smLc2
+
+var Layer = &sR5GN
+var Layer_layerDigest = &sQw0N
+var Layer_layerAvailability = &s2Y23
+var Layer_layerSize = &sI2pF
+var Layer_mediaType = &sET9P
+
+var LayerAlreadyExistsException = &sfjNa
+var LayerAlreadyExistsException_message = &saT4u
+
+var LayerAvailability = &sgXs0
+var LayerAvailability_AVAILABLE = &sKNFO
+var LayerAvailability_UNAVAILABLE = &ssO4f
+var LayerAvailability_ARCHIVED = &sVsDA
+
+var _LayerDigest = &silcn
+
+var _LayerDigestList = &spMxY
+var _LayerDigestList_member = &s36Kp
+
+var LayerFailure = &sFJDL
+var LayerFailure_layerDigest = &sCnJ9
+var LayerFailure_failureCode = &sKYl1
+var LayerFailure_failureReason = &s7jUr
+
+var LayerFailureCode = &sNENY
+var LayerFailureCode_InvalidLayerDigest = &sZl3K
+var LayerFailureCode_MissingLayerDigest = &sNPzY
+
+var _LayerFailureList = &sSRri
+var _LayerFailureList_member = &syNdB
+
+var _LayerFailureReason = &sUHCt
+
+var LayerInaccessibleException = &sDk5u
+var LayerInaccessibleException_message = &sdWPn
+
+var _LayerList = &sXaGC
+var _LayerList_member = &s2Dam
+
+var _LayerPartBlob = &sRxsp
+
+var LayerPartTooSmallException = &sop34
+var LayerPartTooSmallException_message = &sOqUQ
+
+var _LayerSizeInBytes = &sqaKd
+
+var LayersNotFoundException = &sk4TI
+var LayersNotFoundException_message = &sfR52
+
+var LifecyclePolicyNotFoundException = &sLplc
+var LifecyclePolicyNotFoundException_message = &stN6X
+
+var LifecyclePolicyPreviewFilter = &sh7cY
+var LifecyclePolicyPreviewFilter_tagStatus = &sZEDE
+
+var LifecyclePolicyPreviewInProgressException = &sJj3E
+var LifecyclePolicyPreviewInProgressException_message = &sL260
+
+var LifecyclePolicyPreviewNotFoundException = &sTr7M
+var LifecyclePolicyPreviewNotFoundException_message = &sVGTo
+
+var LifecyclePolicyPreviewResult = &sJN2Y
+var LifecyclePolicyPreviewResult_imageTags = &s4pI4
+var LifecyclePolicyPreviewResult_imageDigest = &sixZ4
+var LifecyclePolicyPreviewResult_imagePushedAt = &sZ6ws
+var LifecyclePolicyPreviewResult_action = &sC0v3
+var LifecyclePolicyPreviewResult_appliedRulePriority = &st18d
+var LifecyclePolicyPreviewResult_storageClass = &sqmjW
+
+var _LifecyclePolicyPreviewResultList = &s0Oxy
+var _LifecyclePolicyPreviewResultList_member = &scg20
+
+var LifecyclePolicyPreviewStatus = &shNKV
+var LifecyclePolicyPreviewStatus_IN_PROGRESS = &spYix
+var LifecyclePolicyPreviewStatus_COMPLETE = &s6HBo
+var LifecyclePolicyPreviewStatus_EXPIRED = &soICe
+var LifecyclePolicyPreviewStatus_FAILED = &sK8wd
+
+var LifecyclePolicyPreviewSummary = &sNDUP
+var LifecyclePolicyPreviewSummary_expiringImageTotalCount = &stSTW
+var LifecyclePolicyPreviewSummary_transitioningImageTotalCounts = &sHl17
+
+var LifecyclePolicyRuleAction = &s2agT
+var LifecyclePolicyRuleAction_type = &sIDnf
+var LifecyclePolicyRuleAction_targetStorageClass = &s52g3
+
+var _LifecyclePolicyRulePriority = &sGUkY
+
+var LifecyclePolicyStorageClass = &sVFEx
+var LifecyclePolicyStorageClass_ARCHIVE = &sltOv
+var LifecyclePolicyStorageClass_STANDARD = &s1Tw2
+
+var LifecyclePolicyTargetStorageClass = &sKerH
+var LifecyclePolicyTargetStorageClass_ARCHIVE = &sN79i
+
+var _LifecyclePolicyText = &sEzn7
+
+var _LifecyclePolicyTextForRepositoryCreationTemplate = &saUXp
+
+var _LifecyclePreviewMaxResults = &sDcWe
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var ListImageReferrersFilter = &sdulC
+var ListImageReferrersFilter_artifactTypes = &sDkQ1
+var ListImageReferrersFilter_artifactStatus = &sA1U1
+
+var ListImagesFilter = &sT3s7
+var ListImagesFilter_tagStatus = &s9YBo
+var ListImagesFilter_imageStatus = &sI3mu
+
+var _MaxResults = &sXYwW
+
+var _MediaType = &s55Hd
+
+var _MediaTypeList = &szdor
+var _MediaTypeList_member = &sE7Ss
+
+var _Metric = &skC6l
+
+var _NextToken = &sEW8R
+
+var _NonNegativeInteger = &s1bn6
+
+var _PackageManager = &sUxFQ
+
+var PackageVulnerabilityDetails = &so1x5
+var PackageVulnerabilityDetails_cvss = &svkRs
+var PackageVulnerabilityDetails_referenceUrls = &s2GxU
+var PackageVulnerabilityDetails_relatedVulnerabilities = &sHxQs
+var PackageVulnerabilityDetails_source = &syeMQ
+var PackageVulnerabilityDetails_sourceUrl = &sUZqC
+var PackageVulnerabilityDetails_vendorCreatedAt = &ss9Tf
+var PackageVulnerabilityDetails_vendorSeverity = &sOjbx
+var PackageVulnerabilityDetails_vendorUpdatedAt = &sEZ78
+var PackageVulnerabilityDetails_vulnerabilityId = &s8wka
+var PackageVulnerabilityDetails_vulnerablePackages = &s786Q
+
+var _PartSize = &sse6g
+
+var _Platform = &swKAt
+
+var _Prefix = &sQp43
+
+var _PrefixList = &sfx8t
+var _PrefixList_member = &sxDq7
+
+var _PrincipalArn = &sZeYj
+
+var _ProxyEndpoint = &sGYZN
+
+var _PTCValidateFailure = &sDBGB
+
+var PullThroughCacheRule = &sMntq
+var PullThroughCacheRule_ecrRepositoryPrefix = &sdYSZ
+var PullThroughCacheRule_upstreamRegistryUrl = &svu2b
+var PullThroughCacheRule_createdAt = &sK5Oi
+var PullThroughCacheRule_registryId = &s9TQ3
+var PullThroughCacheRule_credentialArn = &sjTvx
+var PullThroughCacheRule_customRoleArn = &sbQJs
+var PullThroughCacheRule_upstreamRoleArn = &sJXpZ
+var PullThroughCacheRule_upstreamRepositoryPrefix = &s7gT7
+var PullThroughCacheRule_upstreamRegistry = &siGqD
+var PullThroughCacheRule_updatedAt = &sPFPu
+
+var PullThroughCacheRuleAlreadyExistsException = &sbcJi
+var PullThroughCacheRuleAlreadyExistsException_message = &sRl2v
+
+var _PullThroughCacheRuleList = &swhF1
+var _PullThroughCacheRuleList_member = &sHOa4
+
+var PullThroughCacheRuleNotFoundException = &sgH21
+var PullThroughCacheRuleNotFoundException_message = &sMFM2
+
+var _PullThroughCacheRuleRepositoryPrefix = &saYGL
+
+var _PullThroughCacheRuleRepositoryPrefixList = &semTZ
+var _PullThroughCacheRuleRepositoryPrefixList_member = &ssbrH
+
+var _PullTimeUpdateExclusionList = &s4Nio
+var _PullTimeUpdateExclusionList_member = &sJDlB
+
+var _PushTimestamp = &sfxj3
+
+var RCTAppliedFor = &ssUQE
+var RCTAppliedFor_REPLICATION = &sj5Ow
+var RCTAppliedFor_PULL_THROUGH_CACHE = &sVv4E
+var RCTAppliedFor_CREATE_ON_PUSH = &sbzlL
+
+var _RCTAppliedForList = &sUqaN
+var _RCTAppliedForList_member = &s7ePI
+
+var _Reason = &sciLx
+
+var Recommendation = &sQRQl
+var Recommendation_url = &sseeZ
+var Recommendation_text = &svaGz
+
+var _RecommendationText = &sXJuf
+
+var _RecordedPullTimestamp = &s86PQ
+
+var ReferencedImagesNotFoundException = &sREBK
+var ReferencedImagesNotFoundException_message = &s17Xe
+
+var _ReferenceUrlsList = &sQQBZ
+var _ReferenceUrlsList_member = &sO1Ht
+
+var _Region = &ssvEb
+
+var _RegistryId = &s8Ble
+
+var RegistryPolicyNotFoundException = &svHsD
+var RegistryPolicyNotFoundException_message = &s1Fiy
+
+var _RegistryPolicyText = &s9PbB
+
+var RegistryScanningConfiguration = &sQ68t
+var RegistryScanningConfiguration_scanType = &sHDSk
+var RegistryScanningConfiguration_rules = &s6tYQ
+
+var RegistryScanningRule = &saSxF
+var RegistryScanningRule_scanFrequency = &sod8J
+var RegistryScanningRule_repositoryFilters = &sC4QL
+
+var _RegistryScanningRuleList = &smFBC
+var _RegistryScanningRuleList_member = &sv7dZ
+
+var _RelatedVulnerabilitiesList = &sxmmm
+var _RelatedVulnerabilitiesList_member = &s5FQF
+
+var _RelatedVulnerability = &sMd92
+
+var _Release = &sLnbm
+
+var Remediation = &sfr3m
+var Remediation_recommendation = &sR0Zx
+
+var _ReplicationBackfillError = &sJhyB
+
+var _ReplicationBackfillId = &s5how
+
+var ReplicationBackfillInProgressException = &stBxK
+var ReplicationBackfillInProgressException_message = &sBtQp
+
+var ReplicationBackfillInvalidStatusException = &sIMrd
+var ReplicationBackfillInvalidStatusException_message = &s8mNB
+
+var ReplicationBackfillNotFoundException = &sVqCD
+var ReplicationBackfillNotFoundException_message = &sP4y2
+
+var ReplicationBackfillProgress = &sKCdN
+var ReplicationBackfillProgress_totalReplicationCount = &sp7C5
+var ReplicationBackfillProgress_completedReplicationCount = &smu6z
+var ReplicationBackfillProgress_failedReplicationCount = &s0zvA
+var ReplicationBackfillProgress_failureCodes = &s9wAD
+
+var ReplicationBackfillResult = &ssXNB
+var ReplicationBackfillResult_repositoryName = &sQ1WY
+var ReplicationBackfillResult_imageId = &soqTz
+var ReplicationBackfillResult_status = &sGtcv
+var ReplicationBackfillResult_failureCode = &sBlov
+var ReplicationBackfillResult_subImageFailureCodes = &sHsSc
+
+var _ReplicationBackfillResultList = &s9Vyy
+var _ReplicationBackfillResultList_member = &sFCw9
+
+var ReplicationBackfillResultStatus = &sanWC
+var ReplicationBackfillResultStatus_COMPLETE = &sALPJ
+var ReplicationBackfillResultStatus_FAILED = &sb6Kg
+
+var ReplicationBackfillStatus = &sKzHz
+var ReplicationBackfillStatus_PREPARING = &s71CO
+var ReplicationBackfillStatus_IN_PROGRESS = &spU2A
+var ReplicationBackfillStatus_COMPLETE = &sML1y
+var ReplicationBackfillStatus_FAILED = &sV7HA
+var ReplicationBackfillStatus_STOPPING = &slwyt
+var ReplicationBackfillStatus_STOPPED = &sqa5k
+
+var ReplicationBackfillSummary = &svPmn
+var ReplicationBackfillSummary_replicationBackfillId = &sF1l1
+var ReplicationBackfillSummary_destination = &sXqVS
+var ReplicationBackfillSummary_status = &siz7B
+var ReplicationBackfillSummary_failureCode = &sOZ6e
+var ReplicationBackfillSummary_progress = &s9vTf
+var ReplicationBackfillSummary_startedAt = &sgk80
+var ReplicationBackfillSummary_endedAt = &sHM6m
+
+var _ReplicationBackfillSummaryList = &sOFzg
+var _ReplicationBackfillSummaryList_member = &sSjyV
+
+var ReplicationConfiguration = &s98v2
+var ReplicationConfiguration_rules = &sEbOT
+
+var ReplicationDestination = &sLYHn
+var ReplicationDestination_region = &skH0b
+var ReplicationDestination_registryId = &sWN0B
+
+var _ReplicationDestinationList = &sxyOy
+var _ReplicationDestinationList_member = &soELh
+
+var _ReplicationError = &sI4aD
+
+var _ReplicationErrorList = &sCi9t
+var _ReplicationErrorList_member = &sQ4Za
+
+var ReplicationRule = &sdNdH
+var ReplicationRule_destinations = &sUZkN
+var ReplicationRule_repositoryFilters = &s76nt
+var ReplicationRule_deleteReplication = &sgZZe
+
+var _ReplicationRuleList = &sjMML
+var _ReplicationRuleList_member = &sIRCl
+
+var ReplicationStatus = &snHC0
+var ReplicationStatus_IN_PROGRESS = &sFnf6
+var ReplicationStatus_COMPLETE = &svkdI
+var ReplicationStatus_FAILED = &seEtA
+
+var Repository = &s8hnc
+var Repository_repositoryArn = &s5Mt2
+var Repository_registryId = &sRMg1
+var Repository_repositoryName = &sKGMb
+var Repository_repositoryUri = &s3q8l
+var Repository_createdAt = &sStYr
+var Repository_imageTagMutability = &svGMr
+var Repository_imageTagMutabilityExclusionFilters = &sxwoK
+var Repository_imageScanningConfiguration = &sEaec
+var Repository_encryptionConfiguration = &sEsRm
+
+var RepositoryAlreadyExistsException = &sbg9B
+var RepositoryAlreadyExistsException_message = &sxhj8
+
+var RepositoryCreationTemplate = &sJi5Y
+var RepositoryCreationTemplate_prefix = &sOQji
+var RepositoryCreationTemplate_description = &sYxWT
+var RepositoryCreationTemplate_encryptionConfiguration = &sfwUD
+var RepositoryCreationTemplate_resourceTags = &sYjqI
+var RepositoryCreationTemplate_imageTagMutability = &s0Xax
+var RepositoryCreationTemplate_imageTagMutabilityExclusionFilters = &scfAW
+var RepositoryCreationTemplate_repositoryPolicy = &sFAMO
+var RepositoryCreationTemplate_lifecyclePolicy = &sFj8O
+var RepositoryCreationTemplate_appliedFor = &ssJy4
+var RepositoryCreationTemplate_customRoleArn = &srdIw
+var RepositoryCreationTemplate_createdAt = &sY8KM
+var RepositoryCreationTemplate_updatedAt = &sIVuK
+
+var _RepositoryCreationTemplateList = &s96fL
+var _RepositoryCreationTemplateList_member = &swmdE
+
+var RepositoryFilter = &s8PSm
+var RepositoryFilter_filter = &s21DV
+var RepositoryFilter_filterType = &s5iaj
+
+var _RepositoryFilterList = &sDZOs
+var _RepositoryFilterList_member = &sDSDp
+
+var RepositoryFilterType = &sVQqW
+var RepositoryFilterType_PREFIX_MATCH = &ssLdr
+
+var _RepositoryFilterValue = &sDLEr
+
+var _RepositoryList = &s5Frw
+var _RepositoryList_member = &sCevi
+
+var _RepositoryName = &s0SVp
+
+var _RepositoryNameList = &syW72
+var _RepositoryNameList_member = &sLYCC
+
+var RepositoryNotEmptyException = &sB09w
+var RepositoryNotEmptyException_message = &sjOBG
+
+var RepositoryNotFoundException = &sRWHp
+var RepositoryNotFoundException_message = &sYg8n
+
+var RepositoryPolicyNotFoundException = &sDWRN
+var RepositoryPolicyNotFoundException_message = &sabs9
+
+var _RepositoryPolicyText = &s7dIn
+
+var RepositoryScanningConfiguration = &slnae
+var RepositoryScanningConfiguration_repositoryArn = &sr2Mr
+var RepositoryScanningConfiguration_repositoryName = &sGmTY
+var RepositoryScanningConfiguration_scanOnPush = &s3FPf
+var RepositoryScanningConfiguration_scanFrequency = &stcZW
+var RepositoryScanningConfiguration_appliedScanFilters = &so67X
+
+var RepositoryScanningConfigurationFailure = &sG4My
+var RepositoryScanningConfigurationFailure_repositoryName = &sOLBo
+var RepositoryScanningConfigurationFailure_failureCode = &sTXH3
+var RepositoryScanningConfigurationFailure_failureReason = &sYg8J
+
+var _RepositoryScanningConfigurationFailureList = &stRZb
+var _RepositoryScanningConfigurationFailureList_member = &sSysf
+
+var _RepositoryScanningConfigurationList = &s5WrE
+var _RepositoryScanningConfigurationList_member = &skBo9
+
+var _RepositoryTemplateDescription = &s5RmJ
+
+var Resource = &sUqyo
+var Resource_details = &sETep
+var Resource_id = &soPwQ
+var Resource_tags = &sJzjk
+var Resource_type = &s9uun
+
+var ResourceDetails = &sPu96
+var ResourceDetails_awsEcrContainerImage = &sXHWm
+
+var _ResourceId = &seUog
+
+var _ResourceList = &snbaC
+var _ResourceList_member = &sDzJt
+
+var ScanFrequency = &ssnQx
+var ScanFrequency_SCAN_ON_PUSH = &sRBFO
+var ScanFrequency_CONTINUOUS_SCAN = &s04TB
+var ScanFrequency_MANUAL = &sHNKj
+
+var ScanningConfigurationFailureCode = &s8gfD
+var ScanningConfigurationFailureCode_REPOSITORY_NOT_FOUND = &sFJeu
+
+var _ScanningConfigurationFailureReason = &sG9HZ
+
+var _ScanningConfigurationRepositoryNameList = &sik8t
+var _ScanningConfigurationRepositoryNameList_member = &snc8U
+
+var ScanningRepositoryFilter = &shKGk
+var ScanningRepositoryFilter_filter = &sQ8Se
+var ScanningRepositoryFilter_filterType = &sNBwL
+
+var _ScanningRepositoryFilterList = &sj1Kf
+var _ScanningRepositoryFilterList_member = &svwPp
+
+var ScanningRepositoryFilterType = &s4GK0
+var ScanningRepositoryFilterType_WILDCARD = &suoiH
+
+var _ScanningRepositoryFilterValue = &sepMQ
+
+var ScanNotFoundException = &s205d
+var ScanNotFoundException_message = &s7Zb7
+
+var _ScanOnPushFlag = &scHgF
+
+var ScanStatus = &spgoW
+var ScanStatus_IN_PROGRESS = &srNGa
+var ScanStatus_COMPLETE = &sAAbH
+var ScanStatus_FAILED = &s0A4v
+var ScanStatus_UNSUPPORTED_IMAGE = &suP1T
+var ScanStatus_ACTIVE = &ss6Nd
+var ScanStatus_PENDING = &s8OSz
+var ScanStatus_SCAN_ELIGIBILITY_EXPIRED = &sV3Pl
+var ScanStatus_FINDINGS_UNAVAILABLE = &s4YN7
+var ScanStatus_LIMIT_EXCEEDED = &sicLI
+var ScanStatus_IMAGE_ARCHIVED = &sXJAR
+var ScanStatus_IMAGE_SIZE_EXCEEDED = &s1ra9
+
+var _ScanStatusDescription = &su0od
+
+var _ScanTimestamp = &scT4q
+
+var ScanType = &sBQOK
+var ScanType_BASIC = &shL3A
+var ScanType_ENHANCED = &s4Zkb
+
+var _Score = &sgdSR
+
+var ScoreDetails = &sFLIW
+var ScoreDetails_cvss = &sCE0A
+
+var _ScoringVector = &sOqsR
+
+var SecretNotFoundException = &sUvwN
+var SecretNotFoundException_message = &s6Sd6
+
+var ServerException = &sq8DI
+var ServerException_message = &sAlQ6
+
+var _Severity = &sfrA8
+
+var _SeverityCount = &sghtV
+
+var SigningConfiguration = &sTpnR
+var SigningConfiguration_rules = &ssG31
+
+var SigningConfigurationNotFoundException = &sFmY7
+var SigningConfigurationNotFoundException_message = &sQEF3
+
+var _SigningProfileArn = &suvTd
+
+var SigningRepositoryFilter = &sXbWJ
+var SigningRepositoryFilter_filter = &sJPh0
+var SigningRepositoryFilter_filterType = &sIzeu
+
+var _SigningRepositoryFilterList = &s0Taa
+var _SigningRepositoryFilterList_member = &sTZJU
+
+var SigningRepositoryFilterType = &sKMg4
+var SigningRepositoryFilterType_WILDCARD_MATCH = &sZqhk
+
+var _SigningRepositoryFilterValue = &s5d7d
+
+var SigningRule = &spJ3i
+var SigningRule_signingProfileArn = &sntMq
+var SigningRule_repositoryFilters = &s2P9Z
+
+var _SigningRuleList = &sDITM
+var _SigningRuleList_member = &sNIlj
+
+var SigningStatus = &sGBlw
+var SigningStatus_IN_PROGRESS = &sEK5z
+var SigningStatus_COMPLETE = &sFkwC
+var SigningStatus_FAILED = &sbPD0
+
+var _SigningStatusFailureCode = &swiKt
+
+var _SigningStatusFailureReason = &syj42
+
+var _Source = &saOad
+
+var _SourceLayerHash = &sSoRH
+
+var _Status = &sMUhg
+
+var _String = &sLdlk
+
+var SubjectIdentifier = &sDTnS
+var SubjectIdentifier_imageDigest = &sYCDU
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var TagStatus = &sPeIu
+var TagStatus_TAGGED = &syyz8
+var TagStatus_UNTAGGED = &sGN6j
+var TagStatus_ANY = &sBKZj
+
+var _TagValue = &sH8rv
+
+var TargetStorageClass = &szGuX
+var TargetStorageClass_STANDARD = &svYIW
+var TargetStorageClass_ARCHIVE = &sCqr4
+
+var TemplateAlreadyExistsException = &s5CRp
+var TemplateAlreadyExistsException_message = &s84AM
+
+var TemplateNotFoundException = &shARl
+var TemplateNotFoundException_message = &sqwiX
+
+var _Title = &sD9wj
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_message = &sj1Vo
+
+var TransitioningImageTotalCount = &syPYg
+var TransitioningImageTotalCount_targetStorageClass = &sWC3R
+var TransitioningImageTotalCount_imageTotalCount = &sD4cH
+
+var _TransitioningImageTotalCounts = &sFCEa
+var _TransitioningImageTotalCounts_member = &sjDeN
+
+var _Type = &sxmMB
+
+var UnableToAccessSecretException = &sYI8O
+var UnableToAccessSecretException_message = &sRnuw
+
+var UnableToDecryptSecretValueException = &sIYJL
+var UnableToDecryptSecretValueException_message = &sSH0o
+
+var UnableToGetUpstreamImageException = &ssse5
+var UnableToGetUpstreamImageException_message = &sk5g6
+
+var UnableToGetUpstreamLayerException = &sBuMl
+var UnableToGetUpstreamLayerException_message = &skYY5
+
+var UnableToListUpstreamImageReferrersException = &sKbnY
+var UnableToListUpstreamImageReferrersException_message = &s0POY
+
+var UnsupportedImageTypeException = &sG65H
+var UnsupportedImageTypeException_message = &sRXGa
+
+var UnsupportedUpstreamRegistryException = &sx8BX
+var UnsupportedUpstreamRegistryException_message = &sNvmd
+
+var _UpdatedTimestamp = &s56oT
+
+var _UploadId = &sFeO2
+
+var UploadNotFoundException = &sfdxJ
+var UploadNotFoundException_message = &sIl6D
+
+var UpstreamRegistry = &sszQh
+var UpstreamRegistry_Ecr = &sTXKL
+var UpstreamRegistry_EcrPublic = &syuKr
+var UpstreamRegistry_EcrPublicPremium = &sBRCp
+var UpstreamRegistry_Quay = &sXMcg
+var UpstreamRegistry_K8s = &stgRV
+var UpstreamRegistry_DockerHub = &s9oSF
+var UpstreamRegistry_GitHubContainerRegistry = &s6dDj
+var UpstreamRegistry_AzureContainerRegistry = &sxTaV
+var UpstreamRegistry_GitLabContainerRegistry = &scpKw
+var UpstreamRegistry_Chainguard = &sZFz8
+
+var _Url = &s0vDA
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _Version = &so6Dg
+
+var _VulnerabilityId = &s7G24
+
+var _VulnerabilitySourceUpdateTimestamp = &s1Atk
+
+var VulnerablePackage = &suYIK
+var VulnerablePackage_arch = &sgBpa
+var VulnerablePackage_epoch = &skqSl
+var VulnerablePackage_filePath = &sKuAV
+var VulnerablePackage_name = &sef3a
+var VulnerablePackage_packageManager = &sF5Hr
+var VulnerablePackage_release = &sAmSf
+var VulnerablePackage_sourceLayerHash = &sDOW3
+var VulnerablePackage_version = &sZ8lD
+var VulnerablePackage_fixedInVersion = &sCQJJ
+
+var _VulnerablePackageName = &sLaWL
+
+var _VulnerablePackagesList = &sHWYK
+var _VulnerablePackagesList_member = &syJyz
+
+var BatchCheckLayerAvailabilityRequest = &sYler
+var BatchCheckLayerAvailabilityRequest_registryId = &smCYb
+var BatchCheckLayerAvailabilityRequest_repositoryName = &sfWFE
+var BatchCheckLayerAvailabilityRequest_layerDigests = &skHLo
+
+var BatchCheckLayerAvailabilityResponse = &slgbu
+var BatchCheckLayerAvailabilityResponse_layers = &svyBJ
+var BatchCheckLayerAvailabilityResponse_failures = &sTaXQ
+
+var BatchDeleteImageRequest = &sjxN6
+var BatchDeleteImageRequest_registryId = &soaGU
+var BatchDeleteImageRequest_repositoryName = &siId7
+var BatchDeleteImageRequest_imageIds = &s2xYg
+
+var BatchDeleteImageResponse = &sfQ6w
+var BatchDeleteImageResponse_imageIds = &sFZ3f
+var BatchDeleteImageResponse_failures = &smJ9D
+
+var BatchGetImageRequest = &sj55j
+var BatchGetImageRequest_registryId = &srsYd
+var BatchGetImageRequest_repositoryName = &sNcNs
+var BatchGetImageRequest_imageIds = &sMQQg
+var BatchGetImageRequest_acceptedMediaTypes = &sQ2WH
+
+var BatchGetImageResponse = &sJbrB
+var BatchGetImageResponse_images = &supJ9
+var BatchGetImageResponse_failures = &sWvU3
+
+var BatchGetRepositoryScanningConfigurationRequest = &s5SnY
+var BatchGetRepositoryScanningConfigurationRequest_repositoryNames = &sNnKK
+
+var BatchGetRepositoryScanningConfigurationResponse = &skjSp
+var BatchGetRepositoryScanningConfigurationResponse_scanningConfigurations = &s3HuY
+var BatchGetRepositoryScanningConfigurationResponse_failures = &skZLK
+
+var CompleteLayerUploadRequest = &sKhdf
+var CompleteLayerUploadRequest_registryId = &sJQD9
+var CompleteLayerUploadRequest_repositoryName = &sYqMI
+var CompleteLayerUploadRequest_uploadId = &sXriQ
+var CompleteLayerUploadRequest_layerDigests = &sGphU
+
+var CompleteLayerUploadResponse = &sBuSw
+var CompleteLayerUploadResponse_registryId = &sut9G
+var CompleteLayerUploadResponse_repositoryName = &stSuv
+var CompleteLayerUploadResponse_uploadId = &s67tY
+var CompleteLayerUploadResponse_layerDigest = &sqgms
+
+var CreatePullThroughCacheRuleRequest = &svbxs
+var CreatePullThroughCacheRuleRequest_ecrRepositoryPrefix = &sV7xr
+var CreatePullThroughCacheRuleRequest_upstreamRegistryUrl = &sZTxm
+var CreatePullThroughCacheRuleRequest_registryId = &swzbo
+var CreatePullThroughCacheRuleRequest_upstreamRegistry = &sduFK
+var CreatePullThroughCacheRuleRequest_credentialArn = &sQNky
+var CreatePullThroughCacheRuleRequest_customRoleArn = &sMDHR
+var CreatePullThroughCacheRuleRequest_upstreamRoleArn = &s06CS
+var CreatePullThroughCacheRuleRequest_upstreamRepositoryPrefix = &sYwnJ
+
+var CreatePullThroughCacheRuleResponse = &sLUt5
+var CreatePullThroughCacheRuleResponse_ecrRepositoryPrefix = &sZEUy
+var CreatePullThroughCacheRuleResponse_upstreamRegistryUrl = &soxrc
+var CreatePullThroughCacheRuleResponse_createdAt = &skxzt
+var CreatePullThroughCacheRuleResponse_registryId = &saoIS
+var CreatePullThroughCacheRuleResponse_upstreamRegistry = &sSQpV
+var CreatePullThroughCacheRuleResponse_credentialArn = &s7WEa
+var CreatePullThroughCacheRuleResponse_customRoleArn = &smEV0
+var CreatePullThroughCacheRuleResponse_upstreamRoleArn = &sZ7J0
+var CreatePullThroughCacheRuleResponse_upstreamRepositoryPrefix = &snMEb
+
+var CreateRepositoryCreationTemplateRequest = &syQOl
+var CreateRepositoryCreationTemplateRequest_prefix = &sOt3h
+var CreateRepositoryCreationTemplateRequest_description = &sWjPw
+var CreateRepositoryCreationTemplateRequest_encryptionConfiguration = &svhd2
+var CreateRepositoryCreationTemplateRequest_resourceTags = &ssB4t
+var CreateRepositoryCreationTemplateRequest_imageTagMutability = &scbZN
+var CreateRepositoryCreationTemplateRequest_imageTagMutabilityExclusionFilters = &sWhxe
+var CreateRepositoryCreationTemplateRequest_repositoryPolicy = &sbKgD
+var CreateRepositoryCreationTemplateRequest_lifecyclePolicy = &s2Bra
+var CreateRepositoryCreationTemplateRequest_appliedFor = &scRBG
+var CreateRepositoryCreationTemplateRequest_customRoleArn = &sNVrN
+
+var CreateRepositoryCreationTemplateResponse = &sPiug
+var CreateRepositoryCreationTemplateResponse_registryId = &s5KSW
+var CreateRepositoryCreationTemplateResponse_repositoryCreationTemplate = &s5I9R
+
+var CreateRepositoryRequest = &seqW7
+var CreateRepositoryRequest_registryId = &stzbe
+var CreateRepositoryRequest_repositoryName = &sI6Li
+var CreateRepositoryRequest_tags = &sfRKe
+var CreateRepositoryRequest_imageTagMutability = &s2ejl
+var CreateRepositoryRequest_imageTagMutabilityExclusionFilters = &soHtU
+var CreateRepositoryRequest_imageScanningConfiguration = &sa7p1
+var CreateRepositoryRequest_encryptionConfiguration = &sG7JO
+
+var CreateRepositoryResponse = &sWNNM
+var CreateRepositoryResponse_repository = &sTyNx
+
+var DeleteLifecyclePolicyRequest = &sODyc
+var DeleteLifecyclePolicyRequest_registryId = &suZs7
+var DeleteLifecyclePolicyRequest_repositoryName = &s6gEm
+
+var DeleteLifecyclePolicyResponse = &s6mO0
+var DeleteLifecyclePolicyResponse_registryId = &sb1zZ
+var DeleteLifecyclePolicyResponse_repositoryName = &srbPb
+var DeleteLifecyclePolicyResponse_lifecyclePolicyText = &sqNFt
+var DeleteLifecyclePolicyResponse_lastEvaluatedAt = &s7DSn
+
+var DeletePullThroughCacheRuleRequest = &sevZV
+var DeletePullThroughCacheRuleRequest_ecrRepositoryPrefix = &sAtP1
+var DeletePullThroughCacheRuleRequest_registryId = &satrD
+
+var DeletePullThroughCacheRuleResponse = &s0KFH
+var DeletePullThroughCacheRuleResponse_ecrRepositoryPrefix = &soi2I
+var DeletePullThroughCacheRuleResponse_upstreamRegistryUrl = &sBzOs
+var DeletePullThroughCacheRuleResponse_createdAt = &siqJH
+var DeletePullThroughCacheRuleResponse_registryId = &sqGrL
+var DeletePullThroughCacheRuleResponse_credentialArn = &sTRvY
+var DeletePullThroughCacheRuleResponse_customRoleArn = &seWq1
+var DeletePullThroughCacheRuleResponse_upstreamRoleArn = &sIZ2L
+var DeletePullThroughCacheRuleResponse_upstreamRepositoryPrefix = &skUTd
+
+var DeleteRegistryPolicyRequest = &sWDDU
+
+var DeleteRegistryPolicyResponse = &sBlSq
+var DeleteRegistryPolicyResponse_registryId = &s5zDa
+var DeleteRegistryPolicyResponse_policyText = &sv20p
+
+var DeleteRepositoryCreationTemplateRequest = &s8SDK
+var DeleteRepositoryCreationTemplateRequest_prefix = &s2jQQ
+
+var DeleteRepositoryCreationTemplateResponse = &smBDi
+var DeleteRepositoryCreationTemplateResponse_registryId = &s1vMx
+var DeleteRepositoryCreationTemplateResponse_repositoryCreationTemplate = &s7fcY
+
+var DeleteRepositoryRequest = &swvrc
+var DeleteRepositoryRequest_registryId = &s7LSr
+var DeleteRepositoryRequest_repositoryName = &s5fPJ
+var DeleteRepositoryRequest_force = &syjpM
+
+var DeleteRepositoryResponse = &skkWx
+var DeleteRepositoryResponse_repository = &sJuGS
+
+var DeleteRepositoryPolicyRequest = &sTDeJ
+var DeleteRepositoryPolicyRequest_registryId = &smF57
+var DeleteRepositoryPolicyRequest_repositoryName = &sNbM8
+
+var DeleteRepositoryPolicyResponse = &sZnMA
+var DeleteRepositoryPolicyResponse_registryId = &s3TXW
+var DeleteRepositoryPolicyResponse_repositoryName = &sjtJf
+var DeleteRepositoryPolicyResponse_policyText = &s0Hc9
+
+var DeleteSigningConfigurationRequest = &sIAeN
+
+var DeleteSigningConfigurationResponse = &sogF2
+var DeleteSigningConfigurationResponse_registryId = &sFq8Z
+var DeleteSigningConfigurationResponse_signingConfiguration = &sg5cy
+
+var DeregisterPullTimeUpdateExclusionRequest = &sscLM
+var DeregisterPullTimeUpdateExclusionRequest_principalArn = &sxTGa
+
+var DeregisterPullTimeUpdateExclusionResponse = &spovy
+var DeregisterPullTimeUpdateExclusionResponse_principalArn = &sskSK
+
+var DescribeImageReplicationStatusRequest = &sxLe1
+var DescribeImageReplicationStatusRequest_repositoryName = &syamr
+var DescribeImageReplicationStatusRequest_imageId = &sAr0R
+var DescribeImageReplicationStatusRequest_registryId = &sDL20
+
+var DescribeImageReplicationStatusResponse = &soguy
+var DescribeImageReplicationStatusResponse_repositoryName = &syF4E
+var DescribeImageReplicationStatusResponse_imageId = &s8L97
+var DescribeImageReplicationStatusResponse_replicationStatuses = &sTCWm
+
+var DescribeImageScanFindingsRequest = &sjgVe
+var DescribeImageScanFindingsRequest_registryId = &spzzU
+var DescribeImageScanFindingsRequest_repositoryName = &sLeVZ
+var DescribeImageScanFindingsRequest_imageId = &srEbR
+var DescribeImageScanFindingsRequest_nextToken = &sN4Ik
+var DescribeImageScanFindingsRequest_maxResults = &seKma
+
+var DescribeImageScanFindingsResponse = &s9crc
+var DescribeImageScanFindingsResponse_registryId = &sG7rh
+var DescribeImageScanFindingsResponse_repositoryName = &saX2Q
+var DescribeImageScanFindingsResponse_imageId = &syzOE
+var DescribeImageScanFindingsResponse_imageScanStatus = &sO7UF
+var DescribeImageScanFindingsResponse_imageScanFindings = &sO1Ol
+var DescribeImageScanFindingsResponse_nextToken = &sYiSm
+
+var DescribeImageSigningStatusRequest = &sJZDm
+var DescribeImageSigningStatusRequest_repositoryName = &sH2CB
+var DescribeImageSigningStatusRequest_imageId = &sZvKq
+var DescribeImageSigningStatusRequest_registryId = &sazZU
+
+var DescribeImageSigningStatusResponse = &saQ1p
+var DescribeImageSigningStatusResponse_repositoryName = &szP8b
+var DescribeImageSigningStatusResponse_imageId = &sjKkc
+var DescribeImageSigningStatusResponse_registryId = &sivlP
+var DescribeImageSigningStatusResponse_signingStatuses = &s4Bwi
+
+var DescribeImagesRequest = &szIHl
+var DescribeImagesRequest_registryId = &sKCVe
+var DescribeImagesRequest_repositoryName = &sL9zZ
+var DescribeImagesRequest_imageIds = &sAq5Q
+var DescribeImagesRequest_nextToken = &skjb1
+var DescribeImagesRequest_maxResults = &s3pQ5
+var DescribeImagesRequest_filter = &s64fI
+
+var DescribeImagesResponse = &sNvSE
+var DescribeImagesResponse_imageDetails = &sUzbY
+var DescribeImagesResponse_nextToken = &s2bow
+
+var DescribePullThroughCacheRulesRequest = &sJTZz
+var DescribePullThroughCacheRulesRequest_registryId = &sqgGE
+var DescribePullThroughCacheRulesRequest_ecrRepositoryPrefixes = &sK6Mn
+var DescribePullThroughCacheRulesRequest_nextToken = &sUNMS
+var DescribePullThroughCacheRulesRequest_maxResults = &s7Iyi
+
+var DescribePullThroughCacheRulesResponse = &sA6TJ
+var DescribePullThroughCacheRulesResponse_pullThroughCacheRules = &sag57
+var DescribePullThroughCacheRulesResponse_nextToken = &sanKR
+
+var DescribeRegistryRequest = &sTRJ9
+
+var DescribeRegistryResponse = &sdKif
+var DescribeRegistryResponse_registryId = &skL37
+var DescribeRegistryResponse_replicationConfiguration = &suSqD
+
+var DescribeReplicationBackfillResultsRequest = &sdx4g
+var DescribeReplicationBackfillResultsRequest_registryId = &sJNOX
+var DescribeReplicationBackfillResultsRequest_replicationBackfillId = &s5YY6
+var DescribeReplicationBackfillResultsRequest_resultStatusFilter = &s1lSI
+var DescribeReplicationBackfillResultsRequest_maxResults = &sxJy1
+var DescribeReplicationBackfillResultsRequest_nextToken = &sMLeK
+
+var DescribeReplicationBackfillResultsResponse = &sdYXp
+var DescribeReplicationBackfillResultsResponse_registryId = &shwAh
+var DescribeReplicationBackfillResultsResponse_replicationBackfillId = &sVBn9
+var DescribeReplicationBackfillResultsResponse_destination = &scGsY
+var DescribeReplicationBackfillResultsResponse_status = &seRGE
+var DescribeReplicationBackfillResultsResponse_failureCode = &sHU0A
+var DescribeReplicationBackfillResultsResponse_progress = &sHh4Z
+var DescribeReplicationBackfillResultsResponse_results = &shfyH
+var DescribeReplicationBackfillResultsResponse_startedAt = &s1aKp
+var DescribeReplicationBackfillResultsResponse_endedAt = &sichX
+var DescribeReplicationBackfillResultsResponse_nextToken = &smfyX
+
+var DescribeRepositoriesRequest = &sMPwo
+var DescribeRepositoriesRequest_registryId = &syOsA
+var DescribeRepositoriesRequest_repositoryNames = &s6OMi
+var DescribeRepositoriesRequest_nextToken = &sGBxY
+var DescribeRepositoriesRequest_maxResults = &st7a4
+
+var DescribeRepositoriesResponse = &sy3Ba
+var DescribeRepositoriesResponse_repositories = &s5lqJ
+var DescribeRepositoriesResponse_nextToken = &su9cV
+
+var DescribeRepositoryCreationTemplatesRequest = &szwtH
+var DescribeRepositoryCreationTemplatesRequest_prefixes = &sZuAG
+var DescribeRepositoryCreationTemplatesRequest_nextToken = &sRKNo
+var DescribeRepositoryCreationTemplatesRequest_maxResults = &sphCL
+
+var DescribeRepositoryCreationTemplatesResponse = &sjTUw
+var DescribeRepositoryCreationTemplatesResponse_registryId = &sKwen
+var DescribeRepositoryCreationTemplatesResponse_repositoryCreationTemplates = &sLhUR
+var DescribeRepositoryCreationTemplatesResponse_nextToken = &sxQOq
+
+var GetAccountSettingRequest = &sDkwP
+var GetAccountSettingRequest_name = &sYSGC
+
+var GetAccountSettingResponse = &sK2Bm
+var GetAccountSettingResponse_name = &sfWk6
+var GetAccountSettingResponse_value = &squQp
+
+var GetAuthorizationTokenRequest = &st12p
+var GetAuthorizationTokenRequest_registryIds = &sIfDy
+
+var GetAuthorizationTokenResponse = &s04HF
+var GetAuthorizationTokenResponse_authorizationData = &s8n3M
+
+var GetDownloadUrlForLayerRequest = &soz6x
+var GetDownloadUrlForLayerRequest_registryId = &sQFKB
+var GetDownloadUrlForLayerRequest_repositoryName = &sIsn7
+var GetDownloadUrlForLayerRequest_layerDigest = &syL65
+
+var GetDownloadUrlForLayerResponse = &sml1M
+var GetDownloadUrlForLayerResponse_downloadUrl = &sfmbn
+var GetDownloadUrlForLayerResponse_layerDigest = &sa1xF
+
+var GetLifecyclePolicyRequest = &sVAX2
+var GetLifecyclePolicyRequest_registryId = &sDejZ
+var GetLifecyclePolicyRequest_repositoryName = &sxAJa
+
+var GetLifecyclePolicyResponse = &sxhQ0
+var GetLifecyclePolicyResponse_registryId = &sNmue
+var GetLifecyclePolicyResponse_repositoryName = &sKxjT
+var GetLifecyclePolicyResponse_lifecyclePolicyText = &s0jEw
+var GetLifecyclePolicyResponse_lastEvaluatedAt = &s3jPj
+
+var GetLifecyclePolicyPreviewRequest = &stwbT
+var GetLifecyclePolicyPreviewRequest_registryId = &sLbV4
+var GetLifecyclePolicyPreviewRequest_repositoryName = &sBmy5
+var GetLifecyclePolicyPreviewRequest_imageIds = &soai9
+var GetLifecyclePolicyPreviewRequest_nextToken = &sP8CL
+var GetLifecyclePolicyPreviewRequest_maxResults = &siwcJ
+var GetLifecyclePolicyPreviewRequest_filter = &s9fkf
+
+var GetLifecyclePolicyPreviewResponse = &seB7p
+var GetLifecyclePolicyPreviewResponse_registryId = &s5180
+var GetLifecyclePolicyPreviewResponse_repositoryName = &sEtsN
+var GetLifecyclePolicyPreviewResponse_lifecyclePolicyText = &sYH6C
+var GetLifecyclePolicyPreviewResponse_status = &sa6R2
+var GetLifecyclePolicyPreviewResponse_nextToken = &sUrN6
+var GetLifecyclePolicyPreviewResponse_previewResults = &sjMdJ
+var GetLifecyclePolicyPreviewResponse_summary = &sd1bB
+
+var GetRegistryPolicyRequest = &syvJV
+
+var GetRegistryPolicyResponse = &sjG6N
+var GetRegistryPolicyResponse_registryId = &swKmR
+var GetRegistryPolicyResponse_policyText = &sjFCp
+
+var GetRegistryScanningConfigurationRequest = &sJS32
+
+var GetRegistryScanningConfigurationResponse = &scwPS
+var GetRegistryScanningConfigurationResponse_registryId = &s9QuA
+var GetRegistryScanningConfigurationResponse_scanningConfiguration = &s2SZp
+
+var GetRepositoryPolicyRequest = &sZ6p5
+var GetRepositoryPolicyRequest_registryId = &swRyr
+var GetRepositoryPolicyRequest_repositoryName = &sJ2LV
+
+var GetRepositoryPolicyResponse = &sojxH
+var GetRepositoryPolicyResponse_registryId = &siLRE
+var GetRepositoryPolicyResponse_repositoryName = &swzAC
+var GetRepositoryPolicyResponse_policyText = &sNkXt
+
+var GetSigningConfigurationRequest = &sLgKJ
+
+var GetSigningConfigurationResponse = &szHQ4
+var GetSigningConfigurationResponse_registryId = &sxvy2
+var GetSigningConfigurationResponse_signingConfiguration = &sr92d
+
+var InitiateLayerUploadRequest = &sz4Dl
+var InitiateLayerUploadRequest_registryId = &s70yH
+var InitiateLayerUploadRequest_repositoryName = &sKYxu
+
+var InitiateLayerUploadResponse = &sq4BF
+var InitiateLayerUploadResponse_uploadId = &sQhxJ
+var InitiateLayerUploadResponse_partSize = &s7EaP
+
+var ListImageReferrersRequest = &s7MzJ
+var ListImageReferrersRequest_registryId = &sSviH
+var ListImageReferrersRequest_repositoryName = &sAb8u
+var ListImageReferrersRequest_subjectId = &sGSg7
+var ListImageReferrersRequest_filter = &sB1zs
+var ListImageReferrersRequest_nextToken = &srsjG
+var ListImageReferrersRequest_maxResults = &sz8YB
+
+var ListImageReferrersResponse = &sIAFc
+var ListImageReferrersResponse_referrers = &scovo
+var ListImageReferrersResponse_nextToken = &sFKXF
+
+var ListImagesRequest = &sK9gF
+var ListImagesRequest_registryId = &sjutO
+var ListImagesRequest_repositoryName = &sli3e
+var ListImagesRequest_nextToken = &s654P
+var ListImagesRequest_maxResults = &sS4Um
+var ListImagesRequest_filter = &srCyE
+
+var ListImagesResponse = &sfLJ0
+var ListImagesResponse_imageIds = &sukDw
+var ListImagesResponse_nextToken = &sBdiC
+
+var ListPullTimeUpdateExclusionsRequest = &s1Ymd
+var ListPullTimeUpdateExclusionsRequest_maxResults = &sVxhp
+var ListPullTimeUpdateExclusionsRequest_nextToken = &s92PP
+
+var ListPullTimeUpdateExclusionsResponse = &swJEi
+var ListPullTimeUpdateExclusionsResponse_pullTimeUpdateExclusions = &sGfAD
+var ListPullTimeUpdateExclusionsResponse_nextToken = &sP6Bd
+
+var ListReplicationBackfillsRequest = &sOJ5s
+var ListReplicationBackfillsRequest_registryId = &sf1hR
+var ListReplicationBackfillsRequest_maxResults = &soRCw
+var ListReplicationBackfillsRequest_nextToken = &sZMAs
+
+var ListReplicationBackfillsResponse = &surcV
+var ListReplicationBackfillsResponse_registryId = &s0wkS
+var ListReplicationBackfillsResponse_backfills = &sQKp1
+var ListReplicationBackfillsResponse_nextToken = &syTer
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var PutAccountSettingRequest = &sNSK9
+var PutAccountSettingRequest_name = &sl0pB
+var PutAccountSettingRequest_value = &sWKwe
+
+var PutAccountSettingResponse = &sCGbe
+var PutAccountSettingResponse_name = &synl7
+var PutAccountSettingResponse_value = &szw4Z
+
+var PutImageRequest = &sD76d
+var PutImageRequest_registryId = &sHefV
+var PutImageRequest_repositoryName = &sh8Td
+var PutImageRequest_imageManifest = &sD9gj
+var PutImageRequest_imageManifestMediaType = &sJman
+var PutImageRequest_imageTag = &sXlFt
+var PutImageRequest_imageDigest = &sXeJb
+
+var PutImageResponse = &sKX3M
+var PutImageResponse_image = &si0hv
+
+var PutImageScanningConfigurationRequest = &saL3V
+var PutImageScanningConfigurationRequest_registryId = &smzTw
+var PutImageScanningConfigurationRequest_repositoryName = &scSAy
+var PutImageScanningConfigurationRequest_imageScanningConfiguration = &sKSSS
+
+var PutImageScanningConfigurationResponse = &ssYNA
+var PutImageScanningConfigurationResponse_registryId = &sYP6v
+var PutImageScanningConfigurationResponse_repositoryName = &sJRCX
+var PutImageScanningConfigurationResponse_imageScanningConfiguration = &sH2BO
+
+var PutImageTagMutabilityRequest = &saqQX
+var PutImageTagMutabilityRequest_registryId = &s5Kg9
+var PutImageTagMutabilityRequest_repositoryName = &sJVYU
+var PutImageTagMutabilityRequest_imageTagMutability = &sX11P
+var PutImageTagMutabilityRequest_imageTagMutabilityExclusionFilters = &snRFC
+
+var PutImageTagMutabilityResponse = &sw0RI
+var PutImageTagMutabilityResponse_registryId = &sxgiZ
+var PutImageTagMutabilityResponse_repositoryName = &sEvGW
+var PutImageTagMutabilityResponse_imageTagMutability = &sTamW
+var PutImageTagMutabilityResponse_imageTagMutabilityExclusionFilters = &sB12D
+
+var PutLifecyclePolicyRequest = &soXvW
+var PutLifecyclePolicyRequest_registryId = &socZq
+var PutLifecyclePolicyRequest_repositoryName = &sLwcW
+var PutLifecyclePolicyRequest_lifecyclePolicyText = &sFhqq
+
+var PutLifecyclePolicyResponse = &s5XQY
+var PutLifecyclePolicyResponse_registryId = &ss7Ji
+var PutLifecyclePolicyResponse_repositoryName = &sX4C0
+var PutLifecyclePolicyResponse_lifecyclePolicyText = &s0Xe2
+
+var PutRegistryPolicyRequest = &sqkKp
+var PutRegistryPolicyRequest_policyText = &sHOE4
+
+var PutRegistryPolicyResponse = &stEW9
+var PutRegistryPolicyResponse_registryId = &sHYyx
+var PutRegistryPolicyResponse_policyText = &sHN9S
+
+var PutRegistryScanningConfigurationRequest = &sZEkO
+var PutRegistryScanningConfigurationRequest_scanType = &sEOIp
+var PutRegistryScanningConfigurationRequest_rules = &sMwxz
+
+var PutRegistryScanningConfigurationResponse = &sq4vo
+var PutRegistryScanningConfigurationResponse_registryScanningConfiguration = &sYL4K
+
+var PutReplicationConfigurationRequest = &s5QqK
+var PutReplicationConfigurationRequest_replicationConfiguration = &sRYUI
+
+var PutReplicationConfigurationResponse = &sk1YE
+var PutReplicationConfigurationResponse_replicationConfiguration = &sGQkU
+
+var PutSigningConfigurationRequest = &shbtu
+var PutSigningConfigurationRequest_signingConfiguration = &sEplQ
+
+var PutSigningConfigurationResponse = &srBrd
+var PutSigningConfigurationResponse_signingConfiguration = &sp4km
+
+var RegisterPullTimeUpdateExclusionRequest = &sskVA
+var RegisterPullTimeUpdateExclusionRequest_principalArn = &sEtxj
+
+var RegisterPullTimeUpdateExclusionResponse = &sMYaD
+var RegisterPullTimeUpdateExclusionResponse_principalArn = &sOtHE
+var RegisterPullTimeUpdateExclusionResponse_createdAt = &sFoPj
+
+var SetRepositoryPolicyRequest = &scPWs
+var SetRepositoryPolicyRequest_registryId = &s58G3
+var SetRepositoryPolicyRequest_repositoryName = &sHzcT
+var SetRepositoryPolicyRequest_policyText = &srzLC
+var SetRepositoryPolicyRequest_force = &swRP5
+
+var SetRepositoryPolicyResponse = &sgiqe
+var SetRepositoryPolicyResponse_registryId = &sML8F
+var SetRepositoryPolicyResponse_repositoryName = &sCmKd
+var SetRepositoryPolicyResponse_policyText = &sVEJH
+
+var StartImageScanRequest = &s5azB
+var StartImageScanRequest_registryId = &sAHOR
+var StartImageScanRequest_repositoryName = &sHV43
+var StartImageScanRequest_imageId = &s1D54
+
+var StartImageScanResponse = &shIgB
+var StartImageScanResponse_registryId = &sA0Sb
+var StartImageScanResponse_repositoryName = &sjv2S
+var StartImageScanResponse_imageId = &sPLod
+var StartImageScanResponse_imageScanStatus = &sk8Zj
+
+var StartLifecyclePolicyPreviewRequest = &sAfDP
+var StartLifecyclePolicyPreviewRequest_registryId = &sRgju
+var StartLifecyclePolicyPreviewRequest_repositoryName = &sbPjJ
+var StartLifecyclePolicyPreviewRequest_lifecyclePolicyText = &sJQlr
+
+var StartLifecyclePolicyPreviewResponse = &sVr7P
+var StartLifecyclePolicyPreviewResponse_registryId = &sHSQ4
+var StartLifecyclePolicyPreviewResponse_repositoryName = &sTsru
+var StartLifecyclePolicyPreviewResponse_lifecyclePolicyText = &seIK0
+var StartLifecyclePolicyPreviewResponse_status = &sinJK
+
+var StartReplicationBackfillRequest = &sC6tv
+var StartReplicationBackfillRequest_registryId = &sCabi
+var StartReplicationBackfillRequest_destination = &sAHXI
+
+var StartReplicationBackfillResponse = &su7qC
+var StartReplicationBackfillResponse_replicationBackfillId = &snf52
+var StartReplicationBackfillResponse_registryId = &sjKqT
+var StartReplicationBackfillResponse_destination = &sKtwb
+var StartReplicationBackfillResponse_status = &sKWTc
+var StartReplicationBackfillResponse_startedAt = &sfdqx
+
+var StopReplicationBackfillRequest = &sivhv
+var StopReplicationBackfillRequest_registryId = &s1uyX
+var StopReplicationBackfillRequest_replicationBackfillId = &s7rUs
+
+var StopReplicationBackfillResponse = &sJKTK
+var StopReplicationBackfillResponse_registryId = &suWPI
+var StopReplicationBackfillResponse_replicationBackfillId = &sjPKj
+var StopReplicationBackfillResponse_destination = &sXd8j
+var StopReplicationBackfillResponse_status = &s16mB
+var StopReplicationBackfillResponse_startedAt = &sRqTH
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateImageStorageClassRequest = &sibJN
+var UpdateImageStorageClassRequest_registryId = &soCUW
+var UpdateImageStorageClassRequest_repositoryName = &sFhKe
+var UpdateImageStorageClassRequest_imageId = &sNiqE
+var UpdateImageStorageClassRequest_targetStorageClass = &sg7iy
+
+var UpdateImageStorageClassResponse = &s9dq7
+var UpdateImageStorageClassResponse_registryId = &s0eXz
+var UpdateImageStorageClassResponse_repositoryName = &saGoL
+var UpdateImageStorageClassResponse_imageId = &s0Juy
+var UpdateImageStorageClassResponse_imageStatus = &stNPV
+
+var UpdatePullThroughCacheRuleRequest = &s9pGi
+var UpdatePullThroughCacheRuleRequest_registryId = &s4ZK6
+var UpdatePullThroughCacheRuleRequest_ecrRepositoryPrefix = &sPoBJ
+var UpdatePullThroughCacheRuleRequest_credentialArn = &sVMUH
+var UpdatePullThroughCacheRuleRequest_customRoleArn = &sVTui
+var UpdatePullThroughCacheRuleRequest_upstreamRoleArn = &soYkd
+
+var UpdatePullThroughCacheRuleResponse = &s6k7C
+var UpdatePullThroughCacheRuleResponse_ecrRepositoryPrefix = &s1i7v
+var UpdatePullThroughCacheRuleResponse_registryId = &sIcha
+var UpdatePullThroughCacheRuleResponse_updatedAt = &sB9m7
+var UpdatePullThroughCacheRuleResponse_credentialArn = &sSMRa
+var UpdatePullThroughCacheRuleResponse_customRoleArn = &sPxrt
+var UpdatePullThroughCacheRuleResponse_upstreamRoleArn = &s7d8K
+var UpdatePullThroughCacheRuleResponse_upstreamRepositoryPrefix = &s5fdK
+
+var UpdateRepositoryCreationTemplateRequest = &sJJQJ
+var UpdateRepositoryCreationTemplateRequest_prefix = &ssLkO
+var UpdateRepositoryCreationTemplateRequest_description = &s7AWh
+var UpdateRepositoryCreationTemplateRequest_encryptionConfiguration = &s5YIm
+var UpdateRepositoryCreationTemplateRequest_resourceTags = &samYe
+var UpdateRepositoryCreationTemplateRequest_imageTagMutability = &ssxJW
+var UpdateRepositoryCreationTemplateRequest_imageTagMutabilityExclusionFilters = &spu5V
+var UpdateRepositoryCreationTemplateRequest_repositoryPolicy = &sBvpw
+var UpdateRepositoryCreationTemplateRequest_lifecyclePolicy = &s8Iqc
+var UpdateRepositoryCreationTemplateRequest_appliedFor = &s9Xq9
+var UpdateRepositoryCreationTemplateRequest_customRoleArn = &sW0GL
+
+var UpdateRepositoryCreationTemplateResponse = &scjFr
+var UpdateRepositoryCreationTemplateResponse_registryId = &sJqaW
+var UpdateRepositoryCreationTemplateResponse_repositoryCreationTemplate = &syVDw
+
+var UploadLayerPartRequest = &s5QZh
+var UploadLayerPartRequest_registryId = &srsvU
+var UploadLayerPartRequest_repositoryName = &sAL0I
+var UploadLayerPartRequest_uploadId = &sw62i
+var UploadLayerPartRequest_partFirstByte = &sd9KB
+var UploadLayerPartRequest_partLastByte = &s4fR4
+var UploadLayerPartRequest_layerPartBlob = &sdAQn
+
+var UploadLayerPartResponse = &sWvf5
+var UploadLayerPartResponse_registryId = &sm215
+var UploadLayerPartResponse_repositoryName = &sawWI
+var UploadLayerPartResponse_uploadId = &s1GQo
+var UploadLayerPartResponse_lastByteReceived = &sBls8
+
+var ValidatePullThroughCacheRuleRequest = &s3BYD
+var ValidatePullThroughCacheRuleRequest_ecrRepositoryPrefix = &s9oOf
+var ValidatePullThroughCacheRuleRequest_registryId = &snjBe
+
+var ValidatePullThroughCacheRuleResponse = &skPFt
+var ValidatePullThroughCacheRuleResponse_ecrRepositoryPrefix = &s7GCi
+var ValidatePullThroughCacheRuleResponse_registryId = &sLdXk
+var ValidatePullThroughCacheRuleResponse_upstreamRegistryUrl = &sXwZq
+var ValidatePullThroughCacheRuleResponse_credentialArn = &sPMS6
+var ValidatePullThroughCacheRuleResponse_customRoleArn = &sQEoT
+var ValidatePullThroughCacheRuleResponse_upstreamRoleArn = &sxAXH
+var ValidatePullThroughCacheRuleResponse_upstreamRepositoryPrefix = &sz4el
+var ValidatePullThroughCacheRuleResponse_isValid = &s1S19
+var ValidatePullThroughCacheRuleResponse_failure = &sOBiQ
+
+var AmazonEC2ContainerRegistry_V20150921 = &smithy.ServiceSchema{Schema: &szBF7, Version: "2015-09-21"}

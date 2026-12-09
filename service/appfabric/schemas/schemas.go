@@ -7,1653 +7,1446 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchGetUserAccessTasks                                          smithy.SchemaExtensions
-	eConnectAppAuthorization                                          smithy.SchemaExtensions
-	eCreateAppAuthorization                                           smithy.SchemaExtensions
-	eCreateAppBundle                                                  smithy.SchemaExtensions
-	eCreateIngestion                                                  smithy.SchemaExtensions
-	eCreateIngestionDestination                                       smithy.SchemaExtensions
-	eDeleteAppAuthorization                                           smithy.SchemaExtensions
-	eDeleteAppBundle                                                  smithy.SchemaExtensions
-	eDeleteIngestion                                                  smithy.SchemaExtensions
-	eDeleteIngestionDestination                                       smithy.SchemaExtensions
-	eGetAppAuthorization                                              smithy.SchemaExtensions
-	eGetAppBundle                                                     smithy.SchemaExtensions
-	eGetIngestion                                                     smithy.SchemaExtensions
-	eGetIngestionDestination                                          smithy.SchemaExtensions
-	eListAppAuthorizations                                            smithy.SchemaExtensions
-	eListAppBundles                                                   smithy.SchemaExtensions
-	eListIngestionDestinations                                        smithy.SchemaExtensions
-	eListIngestions                                                   smithy.SchemaExtensions
-	eListTagsForResource                                              smithy.SchemaExtensions
-	eStartIngestion                                                   smithy.SchemaExtensions
-	eStartUserAccessTasks                                             smithy.SchemaExtensions
-	eStopIngestion                                                    smithy.SchemaExtensions
-	eTagResource                                                      smithy.SchemaExtensions
-	eUntagResource                                                    smithy.SchemaExtensions
-	eUpdateAppAuthorization                                           smithy.SchemaExtensions
-	eUpdateIngestionDestination                                       smithy.SchemaExtensions
-	e_FabricFrontEndService                                           smithy.SchemaExtensions
-	eAccessDeniedException                                            smithy.SchemaExtensions
-	eAccessDeniedException_message                                    smithy.SchemaExtensions
-	eApiKeyCredential                                                 smithy.SchemaExtensions
-	eApiKeyCredential_apiKey                                          smithy.SchemaExtensions
-	eAppAuthorization                                                 smithy.SchemaExtensions
-	eAppAuthorization_appAuthorizationArn                             smithy.SchemaExtensions
-	eAppAuthorization_appBundleArn                                    smithy.SchemaExtensions
-	eAppAuthorization_app                                             smithy.SchemaExtensions
-	eAppAuthorization_tenant                                          smithy.SchemaExtensions
-	eAppAuthorization_authType                                        smithy.SchemaExtensions
-	eAppAuthorization_status                                          smithy.SchemaExtensions
-	eAppAuthorization_createdAt                                       smithy.SchemaExtensions
-	eAppAuthorization_updatedAt                                       smithy.SchemaExtensions
-	eAppAuthorization_persona                                         smithy.SchemaExtensions
-	eAppAuthorization_authUrl                                         smithy.SchemaExtensions
-	eAppAuthorizationStatus                                           smithy.SchemaExtensions
-	eAppAuthorizationStatus_PENDING_CONNECT                           smithy.SchemaExtensions
-	eAppAuthorizationStatus_CONNECTED                                 smithy.SchemaExtensions
-	eAppAuthorizationStatus_CONNECTION_VALIDATION_FAILED              smithy.SchemaExtensions
-	eAppAuthorizationStatus_TOKEN_AUTO_ROTATION_FAILED                smithy.SchemaExtensions
-	eAppAuthorizationSummary                                          smithy.SchemaExtensions
-	eAppAuthorizationSummary_appAuthorizationArn                      smithy.SchemaExtensions
-	eAppAuthorizationSummary_appBundleArn                             smithy.SchemaExtensions
-	eAppAuthorizationSummary_app                                      smithy.SchemaExtensions
-	eAppAuthorizationSummary_tenant                                   smithy.SchemaExtensions
-	eAppAuthorizationSummary_status                                   smithy.SchemaExtensions
-	eAppAuthorizationSummary_updatedAt                                smithy.SchemaExtensions
-	e_AppAuthorizationSummaryList                                     smithy.SchemaExtensions
-	e_AppAuthorizationSummaryList_member                              smithy.SchemaExtensions
-	eAppBundle                                                        smithy.SchemaExtensions
-	eAppBundle_arn                                                    smithy.SchemaExtensions
-	eAppBundle_customerManagedKeyArn                                  smithy.SchemaExtensions
-	eAppBundleSummary                                                 smithy.SchemaExtensions
-	eAppBundleSummary_arn                                             smithy.SchemaExtensions
-	e_AppBundleSummaryList                                            smithy.SchemaExtensions
-	e_AppBundleSummaryList_member                                     smithy.SchemaExtensions
-	e_Arn                                                             smithy.SchemaExtensions
-	eAuditLogDestinationConfiguration                                 smithy.SchemaExtensions
-	eAuditLogDestinationConfiguration_destination                     smithy.SchemaExtensions
-	eAuditLogProcessingConfiguration                                  smithy.SchemaExtensions
-	eAuditLogProcessingConfiguration_schema                           smithy.SchemaExtensions
-	eAuditLogProcessingConfiguration_format                           smithy.SchemaExtensions
-	eAuthRequest                                                      smithy.SchemaExtensions
-	eAuthRequest_redirectUri                                          smithy.SchemaExtensions
-	eAuthRequest_code                                                 smithy.SchemaExtensions
-	eAuthType                                                         smithy.SchemaExtensions
-	eAuthType_OAUTH2                                                  smithy.SchemaExtensions
-	eAuthType_API_KEY                                                 smithy.SchemaExtensions
-	eConflictException                                                smithy.SchemaExtensions
-	eConflictException_message                                        smithy.SchemaExtensions
-	eConflictException_resourceId                                     smithy.SchemaExtensions
-	eConflictException_resourceType                                   smithy.SchemaExtensions
-	eCredential                                                       smithy.SchemaExtensions
-	eCredential_oauth2Credential                                      smithy.SchemaExtensions
-	eCredential_apiKeyCredential                                      smithy.SchemaExtensions
-	e_DateTime                                                        smithy.SchemaExtensions
-	eDestination                                                      smithy.SchemaExtensions
-	eDestination_s3Bucket                                             smithy.SchemaExtensions
-	eDestination_firehoseStream                                       smithy.SchemaExtensions
-	eDestinationConfiguration                                         smithy.SchemaExtensions
-	eDestinationConfiguration_auditLog                                smithy.SchemaExtensions
-	e_Email                                                           smithy.SchemaExtensions
-	eFirehoseStream                                                   smithy.SchemaExtensions
-	eFirehoseStream_streamName                                        smithy.SchemaExtensions
-	eFormat                                                           smithy.SchemaExtensions
-	eFormat_JSON                                                      smithy.SchemaExtensions
-	eFormat_PARQUET                                                   smithy.SchemaExtensions
-	e_Identifier                                                      smithy.SchemaExtensions
-	eIngestion                                                        smithy.SchemaExtensions
-	eIngestion_arn                                                    smithy.SchemaExtensions
-	eIngestion_appBundleArn                                           smithy.SchemaExtensions
-	eIngestion_app                                                    smithy.SchemaExtensions
-	eIngestion_tenantId                                               smithy.SchemaExtensions
-	eIngestion_createdAt                                              smithy.SchemaExtensions
-	eIngestion_updatedAt                                              smithy.SchemaExtensions
-	eIngestion_state                                                  smithy.SchemaExtensions
-	eIngestion_ingestionType                                          smithy.SchemaExtensions
-	eIngestionDestination                                             smithy.SchemaExtensions
-	eIngestionDestination_arn                                         smithy.SchemaExtensions
-	eIngestionDestination_ingestionArn                                smithy.SchemaExtensions
-	eIngestionDestination_processingConfiguration                     smithy.SchemaExtensions
-	eIngestionDestination_destinationConfiguration                    smithy.SchemaExtensions
-	eIngestionDestination_status                                      smithy.SchemaExtensions
-	eIngestionDestination_statusReason                                smithy.SchemaExtensions
-	eIngestionDestination_createdAt                                   smithy.SchemaExtensions
-	eIngestionDestination_updatedAt                                   smithy.SchemaExtensions
-	e_IngestionDestinationList                                        smithy.SchemaExtensions
-	e_IngestionDestinationList_member                                 smithy.SchemaExtensions
-	eIngestionDestinationStatus                                       smithy.SchemaExtensions
-	eIngestionDestinationStatus_ACTIVE                                smithy.SchemaExtensions
-	eIngestionDestinationStatus_FAILED                                smithy.SchemaExtensions
-	eIngestionDestinationSummary                                      smithy.SchemaExtensions
-	eIngestionDestinationSummary_arn                                  smithy.SchemaExtensions
-	e_IngestionList                                                   smithy.SchemaExtensions
-	e_IngestionList_member                                            smithy.SchemaExtensions
-	eIngestionState                                                   smithy.SchemaExtensions
-	eIngestionState_ENABLED                                           smithy.SchemaExtensions
-	eIngestionState_DISABLED                                          smithy.SchemaExtensions
-	eIngestionSummary                                                 smithy.SchemaExtensions
-	eIngestionSummary_arn                                             smithy.SchemaExtensions
-	eIngestionSummary_app                                             smithy.SchemaExtensions
-	eIngestionSummary_tenantId                                        smithy.SchemaExtensions
-	eIngestionSummary_state                                           smithy.SchemaExtensions
-	eIngestionType                                                    smithy.SchemaExtensions
-	eIngestionType_AUDIT_LOG                                          smithy.SchemaExtensions
-	e_Integer                                                         smithy.SchemaExtensions
-	eInternalServerException                                          smithy.SchemaExtensions
-	eInternalServerException_message                                  smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds                        smithy.SchemaExtensions
-	e_MaxResults                                                      smithy.SchemaExtensions
-	eOauth2Credential                                                 smithy.SchemaExtensions
-	eOauth2Credential_clientId                                        smithy.SchemaExtensions
-	eOauth2Credential_clientSecret                                    smithy.SchemaExtensions
-	ePersona                                                          smithy.SchemaExtensions
-	ePersona_ADMIN                                                    smithy.SchemaExtensions
-	ePersona_ENDUSER                                                  smithy.SchemaExtensions
-	eProcessingConfiguration                                          smithy.SchemaExtensions
-	eProcessingConfiguration_auditLog                                 smithy.SchemaExtensions
-	e_RedirectUri                                                     smithy.SchemaExtensions
-	eResourceNotFoundException                                        smithy.SchemaExtensions
-	eResourceNotFoundException_message                                smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                             smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                           smithy.SchemaExtensions
-	eResultStatus                                                     smithy.SchemaExtensions
-	eResultStatus_IN_PROGRESS                                         smithy.SchemaExtensions
-	eResultStatus_COMPLETED                                           smithy.SchemaExtensions
-	eResultStatus_FAILED                                              smithy.SchemaExtensions
-	eResultStatus_EXPIRED                                             smithy.SchemaExtensions
-	eS3Bucket                                                         smithy.SchemaExtensions
-	eS3Bucket_bucketName                                              smithy.SchemaExtensions
-	eS3Bucket_prefix                                                  smithy.SchemaExtensions
-	eSchema                                                           smithy.SchemaExtensions
-	eSchema_OCSF                                                      smithy.SchemaExtensions
-	eSchema_RAW                                                       smithy.SchemaExtensions
-	e_SensitiveString2048                                             smithy.SchemaExtensions
-	eServiceQuotaExceededException                                    smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                            smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                       smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                        smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                          smithy.SchemaExtensions
-	e_String120                                                       smithy.SchemaExtensions
-	e_String2048                                                      smithy.SchemaExtensions
-	e_String255                                                       smithy.SchemaExtensions
-	e_String63                                                        smithy.SchemaExtensions
-	e_String64                                                        smithy.SchemaExtensions
-	eTag                                                              smithy.SchemaExtensions
-	eTag_key                                                          smithy.SchemaExtensions
-	eTag_value                                                        smithy.SchemaExtensions
-	e_TagKey                                                          smithy.SchemaExtensions
-	e_TagKeyList                                                      smithy.SchemaExtensions
-	e_TagKeyList_member                                               smithy.SchemaExtensions
-	e_TagList                                                         smithy.SchemaExtensions
-	e_TagList_member                                                  smithy.SchemaExtensions
-	e_TagValue                                                        smithy.SchemaExtensions
-	eTaskError                                                        smithy.SchemaExtensions
-	eTaskError_errorCode                                              smithy.SchemaExtensions
-	eTaskError_errorMessage                                           smithy.SchemaExtensions
-	e_TaskIdList                                                      smithy.SchemaExtensions
-	e_TaskIdList_member                                               smithy.SchemaExtensions
-	eTenant                                                           smithy.SchemaExtensions
-	eTenant_tenantIdentifier                                          smithy.SchemaExtensions
-	eTenant_tenantDisplayName                                         smithy.SchemaExtensions
-	e_TenantIdentifier                                                smithy.SchemaExtensions
-	eThrottlingException                                              smithy.SchemaExtensions
-	eThrottlingException_message                                      smithy.SchemaExtensions
-	eThrottlingException_serviceCode                                  smithy.SchemaExtensions
-	eThrottlingException_quotaCode                                    smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                            smithy.SchemaExtensions
-	eUserAccessResultItem                                             smithy.SchemaExtensions
-	eUserAccessResultItem_app                                         smithy.SchemaExtensions
-	eUserAccessResultItem_tenantId                                    smithy.SchemaExtensions
-	eUserAccessResultItem_tenantDisplayName                           smithy.SchemaExtensions
-	eUserAccessResultItem_taskId                                      smithy.SchemaExtensions
-	eUserAccessResultItem_resultStatus                                smithy.SchemaExtensions
-	eUserAccessResultItem_email                                       smithy.SchemaExtensions
-	eUserAccessResultItem_userId                                      smithy.SchemaExtensions
-	eUserAccessResultItem_userFullName                                smithy.SchemaExtensions
-	eUserAccessResultItem_userFirstName                               smithy.SchemaExtensions
-	eUserAccessResultItem_userLastName                                smithy.SchemaExtensions
-	eUserAccessResultItem_userStatus                                  smithy.SchemaExtensions
-	eUserAccessResultItem_taskError                                   smithy.SchemaExtensions
-	e_UserAccessResultsList                                           smithy.SchemaExtensions
-	e_UserAccessResultsList_member                                    smithy.SchemaExtensions
-	eUserAccessTaskItem                                               smithy.SchemaExtensions
-	eUserAccessTaskItem_app                                           smithy.SchemaExtensions
-	eUserAccessTaskItem_tenantId                                      smithy.SchemaExtensions
-	eUserAccessTaskItem_taskId                                        smithy.SchemaExtensions
-	eUserAccessTaskItem_error                                         smithy.SchemaExtensions
-	e_UserAccessTasksList                                             smithy.SchemaExtensions
-	e_UserAccessTasksList_member                                      smithy.SchemaExtensions
-	e_UUID                                                            smithy.SchemaExtensions
-	eValidationException                                              smithy.SchemaExtensions
-	eValidationException_message                                      smithy.SchemaExtensions
-	eValidationException_reason                                       smithy.SchemaExtensions
-	eValidationException_fieldList                                    smithy.SchemaExtensions
-	eValidationExceptionField                                         smithy.SchemaExtensions
-	eValidationExceptionField_name                                    smithy.SchemaExtensions
-	eValidationExceptionField_message                                 smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                    smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                             smithy.SchemaExtensions
-	eValidationExceptionReason                                        smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_OPERATION                      smithy.SchemaExtensions
-	eValidationExceptionReason_CANNOT_PARSE                           smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED                smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                                  smithy.SchemaExtensions
-	eBatchGetUserAccessTasksRequest                                   smithy.SchemaExtensions
-	eBatchGetUserAccessTasksRequest_appBundleIdentifier               smithy.SchemaExtensions
-	eBatchGetUserAccessTasksRequest_taskIdList                        smithy.SchemaExtensions
-	eBatchGetUserAccessTasksResponse                                  smithy.SchemaExtensions
-	eBatchGetUserAccessTasksResponse_userAccessResultsList            smithy.SchemaExtensions
-	eConnectAppAuthorizationRequest                                   smithy.SchemaExtensions
-	eConnectAppAuthorizationRequest_appBundleIdentifier               smithy.SchemaExtensions
-	eConnectAppAuthorizationRequest_appAuthorizationIdentifier        smithy.SchemaExtensions
-	eConnectAppAuthorizationRequest_authRequest                       smithy.SchemaExtensions
-	eConnectAppAuthorizationResponse                                  smithy.SchemaExtensions
-	eConnectAppAuthorizationResponse_appAuthorizationSummary          smithy.SchemaExtensions
-	eCreateAppAuthorizationRequest                                    smithy.SchemaExtensions
-	eCreateAppAuthorizationRequest_appBundleIdentifier                smithy.SchemaExtensions
-	eCreateAppAuthorizationRequest_app                                smithy.SchemaExtensions
-	eCreateAppAuthorizationRequest_credential                         smithy.SchemaExtensions
-	eCreateAppAuthorizationRequest_tenant                             smithy.SchemaExtensions
-	eCreateAppAuthorizationRequest_authType                           smithy.SchemaExtensions
-	eCreateAppAuthorizationRequest_clientToken                        smithy.SchemaExtensions
-	eCreateAppAuthorizationRequest_tags                               smithy.SchemaExtensions
-	eCreateAppAuthorizationResponse                                   smithy.SchemaExtensions
-	eCreateAppAuthorizationResponse_appAuthorization                  smithy.SchemaExtensions
-	eCreateAppBundleRequest                                           smithy.SchemaExtensions
-	eCreateAppBundleRequest_clientToken                               smithy.SchemaExtensions
-	eCreateAppBundleRequest_customerManagedKeyIdentifier              smithy.SchemaExtensions
-	eCreateAppBundleRequest_tags                                      smithy.SchemaExtensions
-	eCreateAppBundleResponse                                          smithy.SchemaExtensions
-	eCreateAppBundleResponse_appBundle                                smithy.SchemaExtensions
-	eCreateIngestionDestinationRequest                                smithy.SchemaExtensions
-	eCreateIngestionDestinationRequest_appBundleIdentifier            smithy.SchemaExtensions
-	eCreateIngestionDestinationRequest_ingestionIdentifier            smithy.SchemaExtensions
-	eCreateIngestionDestinationRequest_processingConfiguration        smithy.SchemaExtensions
-	eCreateIngestionDestinationRequest_destinationConfiguration       smithy.SchemaExtensions
-	eCreateIngestionDestinationRequest_clientToken                    smithy.SchemaExtensions
-	eCreateIngestionDestinationRequest_tags                           smithy.SchemaExtensions
-	eCreateIngestionDestinationResponse                               smithy.SchemaExtensions
-	eCreateIngestionDestinationResponse_ingestionDestination          smithy.SchemaExtensions
-	eCreateIngestionRequest                                           smithy.SchemaExtensions
-	eCreateIngestionRequest_appBundleIdentifier                       smithy.SchemaExtensions
-	eCreateIngestionRequest_app                                       smithy.SchemaExtensions
-	eCreateIngestionRequest_tenantId                                  smithy.SchemaExtensions
-	eCreateIngestionRequest_ingestionType                             smithy.SchemaExtensions
-	eCreateIngestionRequest_clientToken                               smithy.SchemaExtensions
-	eCreateIngestionRequest_tags                                      smithy.SchemaExtensions
-	eCreateIngestionResponse                                          smithy.SchemaExtensions
-	eCreateIngestionResponse_ingestion                                smithy.SchemaExtensions
-	eDeleteAppAuthorizationRequest                                    smithy.SchemaExtensions
-	eDeleteAppAuthorizationRequest_appBundleIdentifier                smithy.SchemaExtensions
-	eDeleteAppAuthorizationRequest_appAuthorizationIdentifier         smithy.SchemaExtensions
-	eDeleteAppAuthorizationResponse                                   smithy.SchemaExtensions
-	eDeleteAppBundleRequest                                           smithy.SchemaExtensions
-	eDeleteAppBundleRequest_appBundleIdentifier                       smithy.SchemaExtensions
-	eDeleteAppBundleResponse                                          smithy.SchemaExtensions
-	eDeleteIngestionDestinationRequest                                smithy.SchemaExtensions
-	eDeleteIngestionDestinationRequest_appBundleIdentifier            smithy.SchemaExtensions
-	eDeleteIngestionDestinationRequest_ingestionIdentifier            smithy.SchemaExtensions
-	eDeleteIngestionDestinationRequest_ingestionDestinationIdentifier smithy.SchemaExtensions
-	eDeleteIngestionDestinationResponse                               smithy.SchemaExtensions
-	eDeleteIngestionRequest                                           smithy.SchemaExtensions
-	eDeleteIngestionRequest_appBundleIdentifier                       smithy.SchemaExtensions
-	eDeleteIngestionRequest_ingestionIdentifier                       smithy.SchemaExtensions
-	eDeleteIngestionResponse                                          smithy.SchemaExtensions
-	eGetAppAuthorizationRequest                                       smithy.SchemaExtensions
-	eGetAppAuthorizationRequest_appBundleIdentifier                   smithy.SchemaExtensions
-	eGetAppAuthorizationRequest_appAuthorizationIdentifier            smithy.SchemaExtensions
-	eGetAppAuthorizationResponse                                      smithy.SchemaExtensions
-	eGetAppAuthorizationResponse_appAuthorization                     smithy.SchemaExtensions
-	eGetAppBundleRequest                                              smithy.SchemaExtensions
-	eGetAppBundleRequest_appBundleIdentifier                          smithy.SchemaExtensions
-	eGetAppBundleResponse                                             smithy.SchemaExtensions
-	eGetAppBundleResponse_appBundle                                   smithy.SchemaExtensions
-	eGetIngestionDestinationRequest                                   smithy.SchemaExtensions
-	eGetIngestionDestinationRequest_appBundleIdentifier               smithy.SchemaExtensions
-	eGetIngestionDestinationRequest_ingestionIdentifier               smithy.SchemaExtensions
-	eGetIngestionDestinationRequest_ingestionDestinationIdentifier    smithy.SchemaExtensions
-	eGetIngestionDestinationResponse                                  smithy.SchemaExtensions
-	eGetIngestionDestinationResponse_ingestionDestination             smithy.SchemaExtensions
-	eGetIngestionRequest                                              smithy.SchemaExtensions
-	eGetIngestionRequest_appBundleIdentifier                          smithy.SchemaExtensions
-	eGetIngestionRequest_ingestionIdentifier                          smithy.SchemaExtensions
-	eGetIngestionResponse                                             smithy.SchemaExtensions
-	eGetIngestionResponse_ingestion                                   smithy.SchemaExtensions
-	eListAppAuthorizationsRequest                                     smithy.SchemaExtensions
-	eListAppAuthorizationsRequest_appBundleIdentifier                 smithy.SchemaExtensions
-	eListAppAuthorizationsRequest_maxResults                          smithy.SchemaExtensions
-	eListAppAuthorizationsRequest_nextToken                           smithy.SchemaExtensions
-	eListAppAuthorizationsResponse                                    smithy.SchemaExtensions
-	eListAppAuthorizationsResponse_appAuthorizationSummaryList        smithy.SchemaExtensions
-	eListAppAuthorizationsResponse_nextToken                          smithy.SchemaExtensions
-	eListAppBundlesRequest                                            smithy.SchemaExtensions
-	eListAppBundlesRequest_maxResults                                 smithy.SchemaExtensions
-	eListAppBundlesRequest_nextToken                                  smithy.SchemaExtensions
-	eListAppBundlesResponse                                           smithy.SchemaExtensions
-	eListAppBundlesResponse_appBundleSummaryList                      smithy.SchemaExtensions
-	eListAppBundlesResponse_nextToken                                 smithy.SchemaExtensions
-	eListIngestionDestinationsRequest                                 smithy.SchemaExtensions
-	eListIngestionDestinationsRequest_appBundleIdentifier             smithy.SchemaExtensions
-	eListIngestionDestinationsRequest_ingestionIdentifier             smithy.SchemaExtensions
-	eListIngestionDestinationsRequest_maxResults                      smithy.SchemaExtensions
-	eListIngestionDestinationsRequest_nextToken                       smithy.SchemaExtensions
-	eListIngestionDestinationsResponse                                smithy.SchemaExtensions
-	eListIngestionDestinationsResponse_ingestionDestinations          smithy.SchemaExtensions
-	eListIngestionDestinationsResponse_nextToken                      smithy.SchemaExtensions
-	eListIngestionsRequest                                            smithy.SchemaExtensions
-	eListIngestionsRequest_appBundleIdentifier                        smithy.SchemaExtensions
-	eListIngestionsRequest_maxResults                                 smithy.SchemaExtensions
-	eListIngestionsRequest_nextToken                                  smithy.SchemaExtensions
-	eListIngestionsResponse                                           smithy.SchemaExtensions
-	eListIngestionsResponse_ingestions                                smithy.SchemaExtensions
-	eListIngestionsResponse_nextToken                                 smithy.SchemaExtensions
-	eListTagsForResourceRequest                                       smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                           smithy.SchemaExtensions
-	eListTagsForResourceResponse                                      smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                 smithy.SchemaExtensions
-	eStartIngestionRequest                                            smithy.SchemaExtensions
-	eStartIngestionRequest_ingestionIdentifier                        smithy.SchemaExtensions
-	eStartIngestionRequest_appBundleIdentifier                        smithy.SchemaExtensions
-	eStartIngestionResponse                                           smithy.SchemaExtensions
-	eStartUserAccessTasksRequest                                      smithy.SchemaExtensions
-	eStartUserAccessTasksRequest_appBundleIdentifier                  smithy.SchemaExtensions
-	eStartUserAccessTasksRequest_email                                smithy.SchemaExtensions
-	eStartUserAccessTasksResponse                                     smithy.SchemaExtensions
-	eStartUserAccessTasksResponse_userAccessTasksList                 smithy.SchemaExtensions
-	eStopIngestionRequest                                             smithy.SchemaExtensions
-	eStopIngestionRequest_ingestionIdentifier                         smithy.SchemaExtensions
-	eStopIngestionRequest_appBundleIdentifier                         smithy.SchemaExtensions
-	eStopIngestionResponse                                            smithy.SchemaExtensions
-	eTagResourceRequest                                               smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                   smithy.SchemaExtensions
-	eTagResourceRequest_tags                                          smithy.SchemaExtensions
-	eTagResourceResponse                                              smithy.SchemaExtensions
-	eUntagResourceRequest                                             smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                 smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                     smithy.SchemaExtensions
-	eUntagResourceResponse                                            smithy.SchemaExtensions
-	eUpdateAppAuthorizationRequest                                    smithy.SchemaExtensions
-	eUpdateAppAuthorizationRequest_appBundleIdentifier                smithy.SchemaExtensions
-	eUpdateAppAuthorizationRequest_appAuthorizationIdentifier         smithy.SchemaExtensions
-	eUpdateAppAuthorizationRequest_credential                         smithy.SchemaExtensions
-	eUpdateAppAuthorizationRequest_tenant                             smithy.SchemaExtensions
-	eUpdateAppAuthorizationResponse                                   smithy.SchemaExtensions
-	eUpdateAppAuthorizationResponse_appAuthorization                  smithy.SchemaExtensions
-	eUpdateIngestionDestinationRequest                                smithy.SchemaExtensions
-	eUpdateIngestionDestinationRequest_appBundleIdentifier            smithy.SchemaExtensions
-	eUpdateIngestionDestinationRequest_ingestionIdentifier            smithy.SchemaExtensions
-	eUpdateIngestionDestinationRequest_ingestionDestinationIdentifier smithy.SchemaExtensions
-	eUpdateIngestionDestinationRequest_destinationConfiguration       smithy.SchemaExtensions
-	eUpdateIngestionDestinationResponse                               smithy.SchemaExtensions
-	eUpdateIngestionDestinationResponse_ingestionDestination          smithy.SchemaExtensions
+const ns = "com.amazonaws.appfabric"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iBatchGetUserAccessTasks            = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "BatchGetUserAccessTasks"}
-	iConnectAppAuthorization            = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ConnectAppAuthorization"}
-	iCreateAppAuthorization             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "CreateAppAuthorization"}
-	iCreateAppBundle                    = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "CreateAppBundle"}
-	iCreateIngestion                    = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "CreateIngestion"}
-	iCreateIngestionDestination         = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "CreateIngestionDestination"}
-	iDeleteAppAuthorization             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "DeleteAppAuthorization"}
-	iDeleteAppBundle                    = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "DeleteAppBundle"}
-	iDeleteIngestion                    = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "DeleteIngestion"}
-	iDeleteIngestionDestination         = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "DeleteIngestionDestination"}
-	iGetAppAuthorization                = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "GetAppAuthorization"}
-	iGetAppBundle                       = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "GetAppBundle"}
-	iGetIngestion                       = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "GetIngestion"}
-	iGetIngestionDestination            = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "GetIngestionDestination"}
-	iListAppAuthorizations              = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ListAppAuthorizations"}
-	iListAppBundles                     = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ListAppBundles"}
-	iListIngestionDestinations          = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ListIngestionDestinations"}
-	iListIngestions                     = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ListIngestions"}
-	iListTagsForResource                = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ListTagsForResource"}
-	iStartIngestion                     = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "StartIngestion"}
-	iStartUserAccessTasks               = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "StartUserAccessTasks"}
-	iStopIngestion                      = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "StopIngestion"}
-	iTagResource                        = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "TagResource"}
-	iUntagResource                      = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "UntagResource"}
-	iUpdateAppAuthorization             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "UpdateAppAuthorization"}
-	iUpdateIngestionDestination         = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "UpdateIngestionDestination"}
-	i_FabricFrontEndService             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "FabricFrontEndService"}
-	iAccessDeniedException              = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "AccessDeniedException"}
-	iApiKeyCredential                   = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ApiKeyCredential"}
-	iAppAuthorization                   = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "AppAuthorization"}
-	iAppAuthorizationStatus             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "AppAuthorizationStatus"}
-	iAppAuthorizationSummary            = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "AppAuthorizationSummary"}
-	i_AppAuthorizationSummaryList       = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "AppAuthorizationSummaryList"}
-	iAppBundle                          = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "AppBundle"}
-	iAppBundleSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "AppBundleSummary"}
-	i_AppBundleSummaryList              = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "AppBundleSummaryList"}
-	i_Arn                               = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "Arn"}
-	iAuditLogDestinationConfiguration   = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "AuditLogDestinationConfiguration"}
-	iAuditLogProcessingConfiguration    = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "AuditLogProcessingConfiguration"}
-	iAuthRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "AuthRequest"}
-	iAuthType                           = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "AuthType"}
-	iConflictException                  = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ConflictException"}
-	iCredential                         = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "Credential"}
-	i_DateTime                          = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "DateTime"}
-	iDestination                        = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "Destination"}
-	iDestinationConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "DestinationConfiguration"}
-	i_Email                             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "Email"}
-	iFirehoseStream                     = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "FirehoseStream"}
-	iFormat                             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "Format"}
-	i_Identifier                        = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "Identifier"}
-	iIngestion                          = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "Ingestion"}
-	iIngestionDestination               = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "IngestionDestination"}
-	i_IngestionDestinationList          = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "IngestionDestinationList"}
-	iIngestionDestinationStatus         = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "IngestionDestinationStatus"}
-	iIngestionDestinationSummary        = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "IngestionDestinationSummary"}
-	i_IngestionList                     = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "IngestionList"}
-	iIngestionState                     = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "IngestionState"}
-	iIngestionSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "IngestionSummary"}
-	iIngestionType                      = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "IngestionType"}
-	i_Integer                           = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "Integer"}
-	iInternalServerException            = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "InternalServerException"}
-	i_MaxResults                        = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "MaxResults"}
-	iOauth2Credential                   = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "Oauth2Credential"}
-	iPersona                            = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "Persona"}
-	iProcessingConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ProcessingConfiguration"}
-	i_RedirectUri                       = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "RedirectUri"}
-	iResourceNotFoundException          = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ResourceNotFoundException"}
-	iResultStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ResultStatus"}
-	iS3Bucket                           = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "S3Bucket"}
-	iSchema                             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "Schema"}
-	i_SensitiveString2048               = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "SensitiveString2048"}
-	iServiceQuotaExceededException      = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ServiceQuotaExceededException"}
-	i_String120                         = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "String120"}
-	i_String2048                        = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "String2048"}
-	i_String255                         = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "String255"}
-	i_String63                          = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "String63"}
-	i_String64                          = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "String64"}
-	iTag                                = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "Tag"}
-	i_TagKey                            = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "TagKey"}
-	i_TagKeyList                        = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "TagKeyList"}
-	i_TagList                           = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "TagList"}
-	i_TagValue                          = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "TagValue"}
-	iTaskError                          = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "TaskError"}
-	i_TaskIdList                        = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "TaskIdList"}
-	iTenant                             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "Tenant"}
-	i_TenantIdentifier                  = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "TenantIdentifier"}
-	iThrottlingException                = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ThrottlingException"}
-	iUserAccessResultItem               = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "UserAccessResultItem"}
-	i_UserAccessResultsList             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "UserAccessResultsList"}
-	iUserAccessTaskItem                 = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "UserAccessTaskItem"}
-	i_UserAccessTasksList               = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "UserAccessTasksList"}
-	i_UUID                              = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "UUID"}
-	iValidationException                = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ValidationException"}
-	iValidationExceptionField           = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList      = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason          = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ValidationExceptionReason"}
-	iBatchGetUserAccessTasksRequest     = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "BatchGetUserAccessTasksRequest"}
-	iBatchGetUserAccessTasksResponse    = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "BatchGetUserAccessTasksResponse"}
-	iConnectAppAuthorizationRequest     = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ConnectAppAuthorizationRequest"}
-	iConnectAppAuthorizationResponse    = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ConnectAppAuthorizationResponse"}
-	iCreateAppAuthorizationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "CreateAppAuthorizationRequest"}
-	iCreateAppAuthorizationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "CreateAppAuthorizationResponse"}
-	iCreateAppBundleRequest             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "CreateAppBundleRequest"}
-	iCreateAppBundleResponse            = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "CreateAppBundleResponse"}
-	iCreateIngestionDestinationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "CreateIngestionDestinationRequest"}
-	iCreateIngestionDestinationResponse = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "CreateIngestionDestinationResponse"}
-	iCreateIngestionRequest             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "CreateIngestionRequest"}
-	iCreateIngestionResponse            = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "CreateIngestionResponse"}
-	iDeleteAppAuthorizationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "DeleteAppAuthorizationRequest"}
-	iDeleteAppAuthorizationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "DeleteAppAuthorizationResponse"}
-	iDeleteAppBundleRequest             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "DeleteAppBundleRequest"}
-	iDeleteAppBundleResponse            = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "DeleteAppBundleResponse"}
-	iDeleteIngestionDestinationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "DeleteIngestionDestinationRequest"}
-	iDeleteIngestionDestinationResponse = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "DeleteIngestionDestinationResponse"}
-	iDeleteIngestionRequest             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "DeleteIngestionRequest"}
-	iDeleteIngestionResponse            = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "DeleteIngestionResponse"}
-	iGetAppAuthorizationRequest         = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "GetAppAuthorizationRequest"}
-	iGetAppAuthorizationResponse        = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "GetAppAuthorizationResponse"}
-	iGetAppBundleRequest                = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "GetAppBundleRequest"}
-	iGetAppBundleResponse               = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "GetAppBundleResponse"}
-	iGetIngestionDestinationRequest     = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "GetIngestionDestinationRequest"}
-	iGetIngestionDestinationResponse    = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "GetIngestionDestinationResponse"}
-	iGetIngestionRequest                = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "GetIngestionRequest"}
-	iGetIngestionResponse               = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "GetIngestionResponse"}
-	iListAppAuthorizationsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ListAppAuthorizationsRequest"}
-	iListAppAuthorizationsResponse      = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ListAppAuthorizationsResponse"}
-	iListAppBundlesRequest              = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ListAppBundlesRequest"}
-	iListAppBundlesResponse             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ListAppBundlesResponse"}
-	iListIngestionDestinationsRequest   = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ListIngestionDestinationsRequest"}
-	iListIngestionDestinationsResponse  = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ListIngestionDestinationsResponse"}
-	iListIngestionsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ListIngestionsRequest"}
-	iListIngestionsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ListIngestionsResponse"}
-	iListTagsForResourceRequest         = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse        = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "ListTagsForResourceResponse"}
-	iStartIngestionRequest              = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "StartIngestionRequest"}
-	iStartIngestionResponse             = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "StartIngestionResponse"}
-	iStartUserAccessTasksRequest        = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "StartUserAccessTasksRequest"}
-	iStartUserAccessTasksResponse       = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "StartUserAccessTasksResponse"}
-	iStopIngestionRequest               = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "StopIngestionRequest"}
-	iStopIngestionResponse              = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "StopIngestionResponse"}
-	iTagResourceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "TagResourceRequest"}
-	iTagResourceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "TagResourceResponse"}
-	iUntagResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "UntagResourceRequest"}
-	iUntagResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "UntagResourceResponse"}
-	iUpdateAppAuthorizationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "UpdateAppAuthorizationRequest"}
-	iUpdateAppAuthorizationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "UpdateAppAuthorizationResponse"}
-	iUpdateIngestionDestinationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "UpdateIngestionDestinationRequest"}
-	iUpdateIngestionDestinationResponse = smithy.ShapeName{Namespace: "com.amazonaws.appfabric", Name: "UpdateIngestionDestinationResponse"}
-	pString                             = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eUwye,
+	eWKhp,
+	enYsg,
+	eQea6,
+	eXE0x,
+	eyh0K,
+	efvx7,
+	e5aIc,
+	e83gY,
+	eDS8C,
+	eYRAW,
+	ebreb,
+	ekKJK,
+	epqzU,
+	eofil,
+	et5UC,
+	e7ste,
+	ef3YU,
+	eM9Sf,
+	e0LvD,
+	eJMtU,
+	eEbwP,
+	eTF9d,
+	edZFM,
+	ekxIy,
+	eng86,
+	edeyt,
+	erhKV, eeVOu,
+	eP9vx, e0vEl,
+	eF0ay, epmOD, e43Um, eKYUT, eN4le, eDWg1, eFPcM, eTa6B, e5Lrq, eAvCS, eRBIR,
+	enb88, eeEHO, eVidz, ekpRE, eoqoz,
+	ey8dq, eHKr3, eBLqB, ehzEE, eNZPH, eSfeJ, e3zFd,
+	eP8zw, eCptV,
+	e4wAW, eKyUH, emVUr,
+	exKof, ettsp,
+	eTs0a, emJ6y,
+	ec9eP,
+	esB2K, eYkiz,
+	eWFyH, eba0V, eEvor,
+	etjwr, eXaov, eMSZv,
+	eoJTG, eNtb8, e2wuY,
+	erXRE, eXdI4, euFRI, erLQn,
+	eLNh1, ee96M, et7Jf,
+	eQBxG,
+	eQg6S, egf4Z, ewX9v,
+	ebQK4, eKwly,
+	eBLO0,
+	evN72, e0e7J,
+	eZ5w8, eOl9S, ed9TI,
+	egsCd,
+	eaRS2, eO3S5, ei7DP, ewpNS, e7ETk, eLxvV, euIwN, ehXMO, eG83s,
+	eeTNe, eASd1, eVj6z, eV9pk, euvIY, eTbhv, eM3I0, eUtA5, eu4Ml,
+	e9la8, exbnA,
+	eIr51, eUmHw, eOSJf,
+	eMsfl, e6Bro,
+	eduCl, e4Nl9,
+	eLg8g, el36h, eAw4C,
+	eW9jf, e9QEG, eSGae, edbJc, e2D2P,
+	eerxR, epd2P,
+	eaffA,
+	ew1MU, eFXmQ, eYgVK,
+	eXYwW,
+	ehIcy, eQ3U6, e57UM,
+	ehFdq, eQzWP, eCq8q,
+	es5xT, eDHNC,
+	eUZnu,
+	evunP, ezfzD, eZmpz, eG52Y,
+	eiYaP, efoDO, ej9Zf, edz2l, esdX6,
+	eOLeQ, eiSjF, e1S8X,
+	eSd7q, et5PH, eXkgq,
+	eTMM5,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	exzAB,
+	efC9p,
+	ep8XU,
+	ekVAW,
+	elL6k,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	ee0B1, eBbce, eKziT,
+	eCoXV, eOQH4,
+	et4tu, e6fXI, e3NK4,
+	eBooL,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	eUtFN, e0FR4, eh3js, eb5LS, eW5VR, e6Epp, e2AcL, eOYMG, egJI3, efvWh, eZfN1, ePM2X, eqsi5,
+	egnHm, eyIzz,
+	eaXCo, eY9jb, eaLEM, e9ZW7, ehsGA,
+	eJXYB, ePyKl,
+	eInXU,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, eSppT, e8IQy, eY0BF, eaUct,
+	epL8B, eY6v8, eMuzx,
+	euxa9, e0uqH,
+	ezs70, exejO, elvaB, eNNID,
+	egy1E, eP8Ix,
+	eBuzh, e9trM, eZdas, eZEqI, en3vr, etLEc, e7VDb, ea6qu,
+	ejeqA, eVZyz,
+	eUbGv, e8UKv, eDOkD, efKpU,
+	eK5ph, eGutS,
+	eAQEZ, eaSOb, ecZFP, eWXTQ, etsMi, e2st8, edB82,
+	eOMzI, e07rG,
+	e8uAz, enWoe, e3d5F, e1TTB, eLeg2, eVDtI, eANCM,
+	eZmuZ, elYPN,
+	efmUl, ehrfT, eRUGu,
+	ekEdx,
+	e9ilx, eC74m,
+	eyMQX,
+	ehkiw, elg2w, eI0fP, eAiTn,
+	eRICQ,
+	ecn6Z, e5oRE, emKW0,
+	eY8xz,
+	eAKC7, ecxZ9, erut6,
+	enBss, eojgQ,
+	eaZXj, eqfIX,
+	ej2JI, eU9f8,
+	enlT0, eDSt2, ebPkY, eviy2,
+	eTYA3, e0c3K,
+	e9kWF, eNpjU, ezOaE,
+	ej0Cz, eGEAU,
+	e0c6E, eSZ9y, e4fkY, edIRo,
+	eXW8a, eSq9I, eUdxJ,
+	emz2T, eDPc8, ecgff,
+	e8Xx8, eDVMv, eutJM,
+	eNDTT, eQyEB, eNhEF, eFktr, eObYZ,
+	ex1uA, eUzyH, e2CpG,
+	eeMSE, eWVwt, eMopX, eJoPw,
+	eM1YO, eJQp1, eoCWH,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	e9XaG, eE5kf, ev9Af,
+	e3Qkm,
+	ezAdA, eOjwc, esIx9,
+	eYsm0, eCEaG,
+	etiU0, eIbIQ, e9hm3,
+	eSpK5,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	erayB, enkEK, eG4X6, esmc3, ehr34,
+	e3vfY, eduXG,
+	eFceC, e8mdO, eaO9e, esX1x, eIaJq,
+	eEyUO, ehtiv smithy.SchemaExtensions
+
+var iUwye = n("BatchGetUserAccessTasks")
+var iWKhp = n("ConnectAppAuthorization")
+var inYsg = n("CreateAppAuthorization")
+var iQea6 = n("CreateAppBundle")
+var iXE0x = n("CreateIngestion")
+var iyh0K = n("CreateIngestionDestination")
+var ifvx7 = n("DeleteAppAuthorization")
+var i5aIc = n("DeleteAppBundle")
+var i83gY = n("DeleteIngestion")
+var iDS8C = n("DeleteIngestionDestination")
+var iYRAW = n("GetAppAuthorization")
+var ibreb = n("GetAppBundle")
+var ikKJK = n("GetIngestion")
+var ipqzU = n("GetIngestionDestination")
+var iofil = n("ListAppAuthorizations")
+var it5UC = n("ListAppBundles")
+var i7ste = n("ListIngestionDestinations")
+var if3YU = n("ListIngestions")
+var iM9Sf = n("ListTagsForResource")
+var i0LvD = n("StartIngestion")
+var iJMtU = n("StartUserAccessTasks")
+var iEbwP = n("StopIngestion")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ikxIy = n("UpdateAppAuthorization")
+var ing86 = n("UpdateIngestionDestination")
+var ideyt = n("FabricFrontEndService")
+var irhKV = n("AccessDeniedException")
+var iP9vx = n("ApiKeyCredential")
+var iF0ay = n("AppAuthorization")
+var inb88 = n("AppAuthorizationStatus")
+var iy8dq = n("AppAuthorizationSummary")
+var iP8zw = n("AppAuthorizationSummaryList")
+var i4wAW = n("AppBundle")
+var ixKof = n("AppBundleSummary")
+var iTs0a = n("AppBundleSummaryList")
+var ic9eP = n("Arn")
+var isB2K = n("AuditLogDestinationConfiguration")
+var iWFyH = n("AuditLogProcessingConfiguration")
+var itjwr = n("AuthRequest")
+var ioJTG = n("AuthType")
+var irXRE = n("ConflictException")
+var iLNh1 = n("Credential")
+var iQBxG = n("DateTime")
+var iQg6S = n("Destination")
+var ibQK4 = n("DestinationConfiguration")
+var iBLO0 = n("Email")
+var ivN72 = n("FirehoseStream")
+var iZ5w8 = n("Format")
+var igsCd = n("Identifier")
+var iaRS2 = n("Ingestion")
+var ieTNe = n("IngestionDestination")
+var i9la8 = n("IngestionDestinationList")
+var iIr51 = n("IngestionDestinationStatus")
+var iMsfl = n("IngestionDestinationSummary")
+var iduCl = n("IngestionList")
+var iLg8g = n("IngestionState")
+var iW9jf = n("IngestionSummary")
+var ierxR = n("IngestionType")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var iXYwW = n("MaxResults")
+var ihIcy = n("Oauth2Credential")
+var ihFdq = n("Persona")
+var is5xT = n("ProcessingConfiguration")
+var iUZnu = n("RedirectUri")
+var ivunP = n("ResourceNotFoundException")
+var iiYaP = n("ResultStatus")
+var iOLeQ = n("S3Bucket")
+var iSd7q = n("Schema")
+var iTMM5 = n("SensitiveString2048")
+var i0a0b = n("ServiceQuotaExceededException")
+var ixzAB = n("String120")
+var ifC9p = n("String2048")
+var ip8XU = n("String255")
+var ikVAW = n("String63")
+var ilL6k = n("String64")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var ie0B1 = n("TaskError")
+var iCoXV = n("TaskIdList")
+var it4tu = n("Tenant")
+var iBooL = n("TenantIdentifier")
+var iOkKV = n("ThrottlingException")
+var iUtFN = n("UserAccessResultItem")
+var ignHm = n("UserAccessResultsList")
+var iaXCo = n("UserAccessTaskItem")
+var iJXYB = n("UserAccessTasksList")
+var iInXU = n("UUID")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var ipL8B = n("BatchGetUserAccessTasksRequest")
+var iuxa9 = n("BatchGetUserAccessTasksResponse")
+var izs70 = n("ConnectAppAuthorizationRequest")
+var igy1E = n("ConnectAppAuthorizationResponse")
+var iBuzh = n("CreateAppAuthorizationRequest")
+var ijeqA = n("CreateAppAuthorizationResponse")
+var iUbGv = n("CreateAppBundleRequest")
+var iK5ph = n("CreateAppBundleResponse")
+var iAQEZ = n("CreateIngestionDestinationRequest")
+var iOMzI = n("CreateIngestionDestinationResponse")
+var i8uAz = n("CreateIngestionRequest")
+var iZmuZ = n("CreateIngestionResponse")
+var ifmUl = n("DeleteAppAuthorizationRequest")
+var ikEdx = n("DeleteAppAuthorizationResponse")
+var i9ilx = n("DeleteAppBundleRequest")
+var iyMQX = n("DeleteAppBundleResponse")
+var ihkiw = n("DeleteIngestionDestinationRequest")
+var iRICQ = n("DeleteIngestionDestinationResponse")
+var icn6Z = n("DeleteIngestionRequest")
+var iY8xz = n("DeleteIngestionResponse")
+var iAKC7 = n("GetAppAuthorizationRequest")
+var inBss = n("GetAppAuthorizationResponse")
+var iaZXj = n("GetAppBundleRequest")
+var ij2JI = n("GetAppBundleResponse")
+var inlT0 = n("GetIngestionDestinationRequest")
+var iTYA3 = n("GetIngestionDestinationResponse")
+var i9kWF = n("GetIngestionRequest")
+var ij0Cz = n("GetIngestionResponse")
+var i0c6E = n("ListAppAuthorizationsRequest")
+var iXW8a = n("ListAppAuthorizationsResponse")
+var imz2T = n("ListAppBundlesRequest")
+var i8Xx8 = n("ListAppBundlesResponse")
+var iNDTT = n("ListIngestionDestinationsRequest")
+var ix1uA = n("ListIngestionDestinationsResponse")
+var ieMSE = n("ListIngestionsRequest")
+var iM1YO = n("ListIngestionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i9XaG = n("StartIngestionRequest")
+var i3Qkm = n("StartIngestionResponse")
+var izAdA = n("StartUserAccessTasksRequest")
+var iYsm0 = n("StartUserAccessTasksResponse")
+var itiU0 = n("StopIngestionRequest")
+var iSpK5 = n("StopIngestionResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var irayB = n("UpdateAppAuthorizationRequest")
+var i3vfY = n("UpdateAppAuthorizationResponse")
+var iFceC = n("UpdateIngestionDestinationRequest")
+var iEyUO = n("UpdateIngestionDestinationResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/useraccess/batchget",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}/connect",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/appbundles/{appBundleIdentifier}/appauthorizations",
-	Code: 201}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/appbundles",
+	URI:  "/appbundles/{appBundleIdentifier}/appauthorizations",
 	Code: 201}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/appbundles/{appBundleIdentifier}/ingestions",
+	URI:  "/appbundles",
 	Code: 201}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/appbundles/{appBundleIdentifier}/ingestions",
+	Code: 201}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations",
 	Code: 201}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}",
-	Code: 204}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/appbundles/{appBundleIdentifier}",
+	URI:  "/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}",
 	Code: 204}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}",
+	URI:  "/appbundles/{appBundleIdentifier}",
 	Code: 204}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations/{ingestionDestinationIdentifier}",
 	Code: 204}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/appbundles/{appBundleIdentifier}",
+	URI:  "/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}",
+	URI:  "/appbundles/{appBundleIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations/{ingestionDestinationIdentifier}",
+	URI:  "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/appbundles/{appBundleIdentifier}/appauthorizations",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/appbundles",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/appbundles/{appBundleIdentifier}/ingestions",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/start",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/useraccess/start",
-	Code: 201}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/stop",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations/{ingestionDestinationIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/appbundles/{appBundleIdentifier}/appauthorizations",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/appbundles",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/appbundles/{appBundleIdentifier}/ingestions",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/start",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/useraccess/start",
+	Code: 201}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations/{ingestionDestinationIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mApiKeyCredential = smithy.SchemaMembers{List: []*smithy.Schema{&sApiKeyCredential_apiKey}}
-var mAppAuthorization = smithy.SchemaMembers{List: []*smithy.Schema{&sAppAuthorization_appAuthorizationArn, &sAppAuthorization_appBundleArn, &sAppAuthorization_app, &sAppAuthorization_tenant, &sAppAuthorization_authType, &sAppAuthorization_status, &sAppAuthorization_createdAt, &sAppAuthorization_updatedAt, &sAppAuthorization_persona, &sAppAuthorization_authUrl}, Hash: &hAppAuthorization}
-var mAppAuthorizationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAppAuthorizationStatus_PENDING_CONNECT, &sAppAuthorizationStatus_CONNECTED, &sAppAuthorizationStatus_CONNECTION_VALIDATION_FAILED, &sAppAuthorizationStatus_TOKEN_AUTO_ROTATION_FAILED}}
-var mAppAuthorizationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAppAuthorizationSummary_appAuthorizationArn, &sAppAuthorizationSummary_appBundleArn, &sAppAuthorizationSummary_app, &sAppAuthorizationSummary_tenant, &sAppAuthorizationSummary_status, &sAppAuthorizationSummary_updatedAt}}
-var m_AppAuthorizationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AppAuthorizationSummaryList_member}}
-var mAppBundle = smithy.SchemaMembers{List: []*smithy.Schema{&sAppBundle_arn, &sAppBundle_customerManagedKeyArn}}
-var mAppBundleSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAppBundleSummary_arn}}
-var m_AppBundleSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AppBundleSummaryList_member}}
-var mAuditLogDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAuditLogDestinationConfiguration_destination}}
-var mAuditLogProcessingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAuditLogProcessingConfiguration_schema, &sAuditLogProcessingConfiguration_format}}
-var mAuthRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthRequest_redirectUri, &sAuthRequest_code}}
-var mAuthType = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthType_OAUTH2, &sAuthType_API_KEY}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mCredential = smithy.SchemaMembers{List: []*smithy.Schema{&sCredential_oauth2Credential, &sCredential_apiKeyCredential}}
-var mDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sDestination_s3Bucket, &sDestination_firehoseStream}}
-var mDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDestinationConfiguration_auditLog}}
-var mFirehoseStream = smithy.SchemaMembers{List: []*smithy.Schema{&sFirehoseStream_streamName}}
-var mFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sFormat_JSON, &sFormat_PARQUET}}
-var mIngestion = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestion_arn, &sIngestion_appBundleArn, &sIngestion_app, &sIngestion_tenantId, &sIngestion_createdAt, &sIngestion_updatedAt, &sIngestion_state, &sIngestion_ingestionType}}
-var mIngestionDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionDestination_arn, &sIngestionDestination_ingestionArn, &sIngestionDestination_processingConfiguration, &sIngestionDestination_destinationConfiguration, &sIngestionDestination_status, &sIngestionDestination_statusReason, &sIngestionDestination_createdAt, &sIngestionDestination_updatedAt}}
-var m_IngestionDestinationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IngestionDestinationList_member}}
-var mIngestionDestinationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionDestinationStatus_ACTIVE, &sIngestionDestinationStatus_FAILED}}
-var mIngestionDestinationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionDestinationSummary_arn}}
-var m_IngestionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IngestionList_member}}
-var mIngestionState = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionState_ENABLED, &sIngestionState_DISABLED}}
-var mIngestionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionSummary_arn, &sIngestionSummary_app, &sIngestionSummary_tenantId, &sIngestionSummary_state}}
-var mIngestionType = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestionType_AUDIT_LOG}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var mOauth2Credential = smithy.SchemaMembers{List: []*smithy.Schema{&sOauth2Credential_clientId, &sOauth2Credential_clientSecret}}
-var mPersona = smithy.SchemaMembers{List: []*smithy.Schema{&sPersona_ADMIN, &sPersona_ENDUSER}}
-var mProcessingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProcessingConfiguration_auditLog}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mResultStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sResultStatus_IN_PROGRESS, &sResultStatus_COMPLETED, &sResultStatus_FAILED, &sResultStatus_EXPIRED}}
-var mS3Bucket = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Bucket_bucketName, &sS3Bucket_prefix}}
-var mSchema = smithy.SchemaMembers{List: []*smithy.Schema{&sSchema_OCSF, &sSchema_RAW}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTaskError = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskError_errorCode, &sTaskError_errorMessage}}
-var m_TaskIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TaskIdList_member}}
-var mTenant = smithy.SchemaMembers{List: []*smithy.Schema{&sTenant_tenantIdentifier, &sTenant_tenantDisplayName}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
-var mUserAccessResultItem = smithy.SchemaMembers{List: []*smithy.Schema{&sUserAccessResultItem_app, &sUserAccessResultItem_tenantId, &sUserAccessResultItem_tenantDisplayName, &sUserAccessResultItem_taskId, &sUserAccessResultItem_resultStatus, &sUserAccessResultItem_email, &sUserAccessResultItem_userId, &sUserAccessResultItem_userFullName, &sUserAccessResultItem_userFirstName, &sUserAccessResultItem_userLastName, &sUserAccessResultItem_userStatus, &sUserAccessResultItem_taskError}, Hash: &hUserAccessResultItem}
-var m_UserAccessResultsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserAccessResultsList_member}}
-var mUserAccessTaskItem = smithy.SchemaMembers{List: []*smithy.Schema{&sUserAccessTaskItem_app, &sUserAccessTaskItem_tenantId, &sUserAccessTaskItem_taskId, &sUserAccessTaskItem_error}}
-var m_UserAccessTasksList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserAccessTasksList_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER}}
-var mBatchGetUserAccessTasksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetUserAccessTasksRequest_appBundleIdentifier, &sBatchGetUserAccessTasksRequest_taskIdList}}
-var mBatchGetUserAccessTasksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetUserAccessTasksResponse_userAccessResultsList}}
-var mConnectAppAuthorizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectAppAuthorizationRequest_appBundleIdentifier, &sConnectAppAuthorizationRequest_appAuthorizationIdentifier, &sConnectAppAuthorizationRequest_authRequest}}
-var mConnectAppAuthorizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectAppAuthorizationResponse_appAuthorizationSummary}}
-var mCreateAppAuthorizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAppAuthorizationRequest_appBundleIdentifier, &sCreateAppAuthorizationRequest_app, &sCreateAppAuthorizationRequest_credential, &sCreateAppAuthorizationRequest_tenant, &sCreateAppAuthorizationRequest_authType, &sCreateAppAuthorizationRequest_clientToken, &sCreateAppAuthorizationRequest_tags}}
-var mCreateAppAuthorizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAppAuthorizationResponse_appAuthorization}}
-var mCreateAppBundleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAppBundleRequest_clientToken, &sCreateAppBundleRequest_customerManagedKeyIdentifier, &sCreateAppBundleRequest_tags}}
-var mCreateAppBundleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAppBundleResponse_appBundle}}
-var mCreateIngestionDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIngestionDestinationRequest_appBundleIdentifier, &sCreateIngestionDestinationRequest_ingestionIdentifier, &sCreateIngestionDestinationRequest_processingConfiguration, &sCreateIngestionDestinationRequest_destinationConfiguration, &sCreateIngestionDestinationRequest_clientToken, &sCreateIngestionDestinationRequest_tags}}
-var mCreateIngestionDestinationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIngestionDestinationResponse_ingestionDestination}}
-var mCreateIngestionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIngestionRequest_appBundleIdentifier, &sCreateIngestionRequest_app, &sCreateIngestionRequest_tenantId, &sCreateIngestionRequest_ingestionType, &sCreateIngestionRequest_clientToken, &sCreateIngestionRequest_tags}}
-var mCreateIngestionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIngestionResponse_ingestion}}
-var mDeleteAppAuthorizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAppAuthorizationRequest_appBundleIdentifier, &sDeleteAppAuthorizationRequest_appAuthorizationIdentifier}}
-var mDeleteAppBundleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAppBundleRequest_appBundleIdentifier}}
-var mDeleteIngestionDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIngestionDestinationRequest_appBundleIdentifier, &sDeleteIngestionDestinationRequest_ingestionIdentifier, &sDeleteIngestionDestinationRequest_ingestionDestinationIdentifier}}
-var mDeleteIngestionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIngestionRequest_appBundleIdentifier, &sDeleteIngestionRequest_ingestionIdentifier}}
-var mGetAppAuthorizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppAuthorizationRequest_appBundleIdentifier, &sGetAppAuthorizationRequest_appAuthorizationIdentifier}}
-var mGetAppAuthorizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppAuthorizationResponse_appAuthorization}}
-var mGetAppBundleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppBundleRequest_appBundleIdentifier}}
-var mGetAppBundleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppBundleResponse_appBundle}}
-var mGetIngestionDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIngestionDestinationRequest_appBundleIdentifier, &sGetIngestionDestinationRequest_ingestionIdentifier, &sGetIngestionDestinationRequest_ingestionDestinationIdentifier}}
-var mGetIngestionDestinationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIngestionDestinationResponse_ingestionDestination}}
-var mGetIngestionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIngestionRequest_appBundleIdentifier, &sGetIngestionRequest_ingestionIdentifier}}
-var mGetIngestionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIngestionResponse_ingestion}}
-var mListAppAuthorizationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAppAuthorizationsRequest_appBundleIdentifier, &sListAppAuthorizationsRequest_maxResults, &sListAppAuthorizationsRequest_nextToken}}
-var mListAppAuthorizationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAppAuthorizationsResponse_appAuthorizationSummaryList, &sListAppAuthorizationsResponse_nextToken}}
-var mListAppBundlesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAppBundlesRequest_maxResults, &sListAppBundlesRequest_nextToken}}
-var mListAppBundlesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAppBundlesResponse_appBundleSummaryList, &sListAppBundlesResponse_nextToken}}
-var mListIngestionDestinationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListIngestionDestinationsRequest_appBundleIdentifier, &sListIngestionDestinationsRequest_ingestionIdentifier, &sListIngestionDestinationsRequest_maxResults, &sListIngestionDestinationsRequest_nextToken}}
-var mListIngestionDestinationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListIngestionDestinationsResponse_ingestionDestinations, &sListIngestionDestinationsResponse_nextToken}}
-var mListIngestionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListIngestionsRequest_appBundleIdentifier, &sListIngestionsRequest_maxResults, &sListIngestionsRequest_nextToken}}
-var mListIngestionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListIngestionsResponse_ingestions, &sListIngestionsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mStartIngestionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartIngestionRequest_ingestionIdentifier, &sStartIngestionRequest_appBundleIdentifier}}
-var mStartUserAccessTasksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartUserAccessTasksRequest_appBundleIdentifier, &sStartUserAccessTasksRequest_email}}
-var mStartUserAccessTasksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartUserAccessTasksResponse_userAccessTasksList}}
-var mStopIngestionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopIngestionRequest_ingestionIdentifier, &sStopIngestionRequest_appBundleIdentifier}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateAppAuthorizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAppAuthorizationRequest_appBundleIdentifier, &sUpdateAppAuthorizationRequest_appAuthorizationIdentifier, &sUpdateAppAuthorizationRequest_credential, &sUpdateAppAuthorizationRequest_tenant}}
-var mUpdateAppAuthorizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAppAuthorizationResponse_appAuthorization}}
-var mUpdateIngestionDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateIngestionDestinationRequest_appBundleIdentifier, &sUpdateIngestionDestinationRequest_ingestionIdentifier, &sUpdateIngestionDestinationRequest_ingestionDestinationIdentifier, &sUpdateIngestionDestinationRequest_destinationConfiguration}}
-var mUpdateIngestionDestinationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateIngestionDestinationResponse_ingestionDestination}}
+var mrhKV = l(&seVOu)
+var mP9vx = l(&s0vEl)
+var mF0ay = lh(&hF0ay, &spmOD, &s43Um, &sKYUT, &sN4le, &sDWg1, &sFPcM, &sTa6B, &s5Lrq, &sAvCS, &sRBIR)
+var mnb88 = l(&seEHO, &sVidz, &skpRE, &soqoz)
+var my8dq = l(&sHKr3, &sBLqB, &shzEE, &sNZPH, &sSfeJ, &s3zFd)
+var mP8zw = l(&sCptV)
+var m4wAW = l(&sKyUH, &smVUr)
+var mxKof = l(&sttsp)
+var mTs0a = l(&smJ6y)
+var msB2K = l(&sYkiz)
+var mWFyH = l(&sba0V, &sEvor)
+var mtjwr = l(&sXaov, &sMSZv)
+var moJTG = l(&sNtb8, &s2wuY)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mLNh1 = l(&se96M, &st7Jf)
+var mQg6S = l(&sgf4Z, &swX9v)
+var mbQK4 = l(&sKwly)
+var mvN72 = l(&s0e7J)
+var mZ5w8 = l(&sOl9S, &sd9TI)
+var maRS2 = l(&sO3S5, &si7DP, &swpNS, &s7ETk, &sLxvV, &suIwN, &shXMO, &sG83s)
+var meTNe = l(&sASd1, &sVj6z, &sV9pk, &suvIY, &sTbhv, &sM3I0, &sUtA5, &su4Ml)
+var m9la8 = l(&sxbnA)
+var mIr51 = l(&sUmHw, &sOSJf)
+var mMsfl = l(&s6Bro)
+var mduCl = l(&s4Nl9)
+var mLg8g = l(&sl36h, &sAw4C)
+var mW9jf = l(&s9QEG, &sSGae, &sdbJc, &s2D2P)
+var merxR = l(&spd2P)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mhIcy = l(&sQ3U6, &s57UM)
+var mhFdq = l(&sQzWP, &sCq8q)
+var ms5xT = l(&sDHNC)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var miYaP = l(&sfoDO, &sj9Zf, &sdz2l, &ssdX6)
+var mOLeQ = l(&siSjF, &s1S8X)
+var mSd7q = l(&st5PH, &sXkgq)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var me0B1 = l(&sBbce, &sKziT)
+var mCoXV = l(&sOQH4)
+var mt4tu = l(&s6fXI, &s3NK4)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mUtFN = lh(&hUtFN, &s0FR4, &sh3js, &sb5LS, &sW5VR, &s6Epp, &s2AcL, &sOYMG, &sgJI3, &sfvWh, &sZfN1, &sPM2X, &sqsi5)
+var mgnHm = l(&syIzz)
+var maXCo = l(&sY9jb, &saLEM, &s9ZW7, &shsGA)
+var mJXYB = l(&sPyKl)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &saUct)
+var mpL8B = l(&sY6v8, &sMuzx)
+var muxa9 = l(&s0uqH)
+var mzs70 = l(&sxejO, &slvaB, &sNNID)
+var mgy1E = l(&sP8Ix)
+var mBuzh = l(&s9trM, &sZdas, &sZEqI, &sn3vr, &stLEc, &s7VDb, &sa6qu)
+var mjeqA = l(&sVZyz)
+var mUbGv = l(&s8UKv, &sDOkD, &sfKpU)
+var mK5ph = l(&sGutS)
+var mAQEZ = l(&saSOb, &scZFP, &sWXTQ, &stsMi, &s2st8, &sdB82)
+var mOMzI = l(&s07rG)
+var m8uAz = l(&snWoe, &s3d5F, &s1TTB, &sLeg2, &sVDtI, &sANCM)
+var mZmuZ = l(&slYPN)
+var mfmUl = l(&shrfT, &sRUGu)
+var m9ilx = l(&sC74m)
+var mhkiw = l(&slg2w, &sI0fP, &sAiTn)
+var mcn6Z = l(&s5oRE, &smKW0)
+var mAKC7 = l(&scxZ9, &srut6)
+var mnBss = l(&sojgQ)
+var maZXj = l(&sqfIX)
+var mj2JI = l(&sU9f8)
+var mnlT0 = l(&sDSt2, &sbPkY, &sviy2)
+var mTYA3 = l(&s0c3K)
+var m9kWF = l(&sNpjU, &szOaE)
+var mj0Cz = l(&sGEAU)
+var m0c6E = l(&sSZ9y, &s4fkY, &sdIRo)
+var mXW8a = l(&sSq9I, &sUdxJ)
+var mmz2T = l(&sDPc8, &scgff)
+var m8Xx8 = l(&sDVMv, &sutJM)
+var mNDTT = l(&sQyEB, &sNhEF, &sFktr, &sObYZ)
+var mx1uA = l(&sUzyH, &s2CpG)
+var meMSE = l(&sWVwt, &sMopX, &sJoPw)
+var mM1YO = l(&sJQp1, &soCWH)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var m9XaG = l(&sE5kf, &sv9Af)
+var mzAdA = l(&sOjwc, &ssIx9)
+var mYsm0 = l(&sCEaG)
+var mtiU0 = l(&sIbIQ, &s9hm3)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mrayB = l(&snkEK, &sG4X6, &ssmc3, &shr34)
+var m3vfY = l(&sduXG)
+var mFceC = l(&s8mdO, &saO9e, &ssX1x, &sIaJq)
+var mEyUO = l(&shtiv)
 
-var hAppAuthorization = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hF0ay = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 0, 6, 0, 3, 0, 5, 0, 10, 0, 0, 0, 0, 0, 7, 0, 0, 2, 0, 0, 9, 0,
 	4, 0, 0, 0, 0, 8, 0, 1,
 }}
-var hUserAccessResultItem = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hUtFN = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 0, 0, 0, 5, 0, 10, 0, 0, 0, 11, 9, 8, 0, 6, 2, 0, 0, 0, 0, 0, 0, 4, 12,
 	0, 0, 0, 0, 7, 3, 0, 0,
 }}
 
-var sBatchGetUserAccessTasks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetUserAccessTasks, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetUserAccessTasks})
-var sConnectAppAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectAppAuthorization, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eConnectAppAuthorization})
-var sCreateAppAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppAuthorization, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateAppAuthorization})
-var sCreateAppBundle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppBundle, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateAppBundle})
-var sCreateIngestion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIngestion, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateIngestion})
-var sCreateIngestionDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIngestionDestination, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateIngestionDestination})
-var sDeleteAppAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAppAuthorization, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAppAuthorization})
-var sDeleteAppBundle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAppBundle, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAppBundle})
-var sDeleteIngestion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIngestion, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIngestion})
-var sDeleteIngestionDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIngestionDestination, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIngestionDestination})
-var sGetAppAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppAuthorization, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetAppAuthorization})
-var sGetAppBundle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppBundle, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetAppBundle})
-var sGetIngestion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIngestion, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetIngestion})
-var sGetIngestionDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIngestionDestination, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetIngestionDestination})
-var sListAppAuthorizations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppAuthorizations, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eListAppAuthorizations})
-var sListAppBundles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppBundles, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListAppBundles})
-var sListIngestionDestinations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIngestionDestinations, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListIngestionDestinations})
-var sListIngestions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIngestions, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListIngestions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sStartIngestion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartIngestion, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eStartIngestion})
-var sStartUserAccessTasks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartUserAccessTasks, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eStartUserAccessTasks})
-var sStopIngestion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopIngestion, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eStopIngestion})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateAppAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAppAuthorization, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAppAuthorization})
-var sUpdateIngestionDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIngestionDestination, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eUpdateIngestionDestination})
-var s_FabricFrontEndService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FabricFrontEndService, Type: smithy.ShapeTypeService, Ext: &e_FabricFrontEndService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sApiKeyCredential = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiKeyCredential, Members: &mApiKeyCredential, Type: smithy.ShapeTypeStructure, Ext: &eApiKeyCredential})
-var sApiKeyCredential_apiKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiKey", ID: &i_SensitiveString2048, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eApiKeyCredential_apiKey})
-var sAppAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppAuthorization, Members: &mAppAuthorization, Type: smithy.ShapeTypeStructure, Ext: &eAppAuthorization})
-var sAppAuthorization_appAuthorizationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appAuthorizationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAppAuthorization_appAuthorizationArn})
-var sAppAuthorization_appBundleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAppAuthorization_appBundleArn})
-var sAppAuthorization_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &i_String255, Type: smithy.ShapeTypeString, Ext: &eAppAuthorization_app})
-var sAppAuthorization_tenant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenant", ID: &iTenant, Members: &mTenant, Type: smithy.ShapeTypeStructure, Ext: &eAppAuthorization_tenant})
-var sAppAuthorization_authType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authType", ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eAppAuthorization_authType})
-var sAppAuthorization_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAppAuthorizationStatus, Members: &mAppAuthorizationStatus, Type: smithy.ShapeTypeEnum, Ext: &eAppAuthorization_status})
-var sAppAuthorization_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eAppAuthorization_createdAt})
-var sAppAuthorization_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eAppAuthorization_updatedAt})
-var sAppAuthorization_persona = smithy.NewStaticSchema(smithy.StaticSchema{Member: "persona", ID: &iPersona, Members: &mPersona, Type: smithy.ShapeTypeEnum, Ext: &eAppAuthorization_persona})
-var sAppAuthorization_authUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAppAuthorization_authUrl})
-var sAppAuthorizationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppAuthorizationStatus, Members: &mAppAuthorizationStatus, Type: smithy.ShapeTypeEnum, Ext: &eAppAuthorizationStatus})
-var sAppAuthorizationStatus_PENDING_CONNECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_CONNECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppAuthorizationStatus_PENDING_CONNECT})
-var sAppAuthorizationStatus_CONNECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONNECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppAuthorizationStatus_CONNECTED})
-var sAppAuthorizationStatus_CONNECTION_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONNECTION_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppAuthorizationStatus_CONNECTION_VALIDATION_FAILED})
-var sAppAuthorizationStatus_TOKEN_AUTO_ROTATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOKEN_AUTO_ROTATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppAuthorizationStatus_TOKEN_AUTO_ROTATION_FAILED})
-var sAppAuthorizationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppAuthorizationSummary, Members: &mAppAuthorizationSummary, Type: smithy.ShapeTypeStructure, Ext: &eAppAuthorizationSummary})
-var sAppAuthorizationSummary_appAuthorizationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appAuthorizationArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAppAuthorizationSummary_appAuthorizationArn})
-var sAppAuthorizationSummary_appBundleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAppAuthorizationSummary_appBundleArn})
-var sAppAuthorizationSummary_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &i_String255, Type: smithy.ShapeTypeString, Ext: &eAppAuthorizationSummary_app})
-var sAppAuthorizationSummary_tenant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenant", ID: &iTenant, Members: &mTenant, Type: smithy.ShapeTypeStructure, Ext: &eAppAuthorizationSummary_tenant})
-var sAppAuthorizationSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAppAuthorizationStatus, Members: &mAppAuthorizationStatus, Type: smithy.ShapeTypeEnum, Ext: &eAppAuthorizationSummary_status})
-var sAppAuthorizationSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eAppAuthorizationSummary_updatedAt})
-var s_AppAuthorizationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppAuthorizationSummaryList, Members: &m_AppAuthorizationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_AppAuthorizationSummaryList})
-var s_AppAuthorizationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAppAuthorizationSummary, Members: &mAppAuthorizationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AppAuthorizationSummaryList_member})
-var sAppBundle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppBundle, Members: &mAppBundle, Type: smithy.ShapeTypeStructure, Ext: &eAppBundle})
-var sAppBundle_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAppBundle_arn})
-var sAppBundle_customerManagedKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerManagedKeyArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAppBundle_customerManagedKeyArn})
-var sAppBundleSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppBundleSummary, Members: &mAppBundleSummary, Type: smithy.ShapeTypeStructure, Ext: &eAppBundleSummary})
-var sAppBundleSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAppBundleSummary_arn})
-var s_AppBundleSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppBundleSummaryList, Members: &m_AppBundleSummaryList, Type: smithy.ShapeTypeList, Ext: &e_AppBundleSummaryList})
-var s_AppBundleSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAppBundleSummary, Members: &mAppBundleSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AppBundleSummaryList_member})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var sAuditLogDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuditLogDestinationConfiguration, Members: &mAuditLogDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAuditLogDestinationConfiguration})
-var sAuditLogDestinationConfiguration_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeUnion, Ext: &eAuditLogDestinationConfiguration_destination})
-var sAuditLogProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuditLogProcessingConfiguration, Members: &mAuditLogProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAuditLogProcessingConfiguration})
-var sAuditLogProcessingConfiguration_schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schema", ID: &iSchema, Members: &mSchema, Type: smithy.ShapeTypeEnum, Ext: &eAuditLogProcessingConfiguration_schema})
-var sAuditLogProcessingConfiguration_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iFormat, Members: &mFormat, Type: smithy.ShapeTypeEnum, Ext: &eAuditLogProcessingConfiguration_format})
-var sAuthRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthRequest, Members: &mAuthRequest, Type: smithy.ShapeTypeStructure, Ext: &eAuthRequest})
-var sAuthRequest_redirectUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "redirectUri", ID: &i_RedirectUri, Type: smithy.ShapeTypeString, Ext: &eAuthRequest_redirectUri})
-var sAuthRequest_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_SensitiveString2048, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eAuthRequest_code})
-var sAuthType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eAuthType})
-var sAuthType_OAUTH2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAUTH2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthType_OAUTH2})
-var sAuthType_API_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "API_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthType_API_KEY})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sCredential = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCredential, Members: &mCredential, Type: smithy.ShapeTypeUnion, Ext: &eCredential})
-var sCredential_oauth2Credential = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauth2Credential", ID: &iOauth2Credential, Members: &mOauth2Credential, Type: smithy.ShapeTypeStructure, Ext: &eCredential_oauth2Credential})
-var sCredential_apiKeyCredential = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apiKeyCredential", ID: &iApiKeyCredential, Members: &mApiKeyCredential, Type: smithy.ShapeTypeStructure, Ext: &eCredential_apiKeyCredential})
-var s_DateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateTime, Traits: &t30, Type: smithy.ShapeTypeTimestamp, Ext: &e_DateTime})
-var sDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeUnion, Ext: &eDestination})
-var sDestination_s3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Bucket", ID: &iS3Bucket, Members: &mS3Bucket, Type: smithy.ShapeTypeStructure, Ext: &eDestination_s3Bucket})
-var sDestination_firehoseStream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firehoseStream", ID: &iFirehoseStream, Members: &mFirehoseStream, Type: smithy.ShapeTypeStructure, Ext: &eDestination_firehoseStream})
-var sDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestinationConfiguration, Members: &mDestinationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eDestinationConfiguration})
-var sDestinationConfiguration_auditLog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "auditLog", ID: &iAuditLogDestinationConfiguration, Members: &mAuditLogDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDestinationConfiguration_auditLog})
-var s_Email = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Email, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &e_Email})
-var sFirehoseStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFirehoseStream, Members: &mFirehoseStream, Type: smithy.ShapeTypeStructure, Ext: &eFirehoseStream})
-var sFirehoseStream_streamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamName", ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &eFirehoseStream_streamName})
-var sFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormat, Members: &mFormat, Type: smithy.ShapeTypeEnum, Ext: &eFormat})
-var sFormat_JSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormat_JSON})
-var sFormat_PARQUET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARQUET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormat_PARQUET})
-var s_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &e_Identifier})
-var sIngestion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestion, Members: &mIngestion, Type: smithy.ShapeTypeStructure, Ext: &eIngestion})
-var sIngestion_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eIngestion_arn})
-var sIngestion_appBundleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eIngestion_appBundleArn})
-var sIngestion_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &i_String255, Type: smithy.ShapeTypeString, Ext: &eIngestion_app})
-var sIngestion_tenantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenantId", ID: &i_TenantIdentifier, Type: smithy.ShapeTypeString, Ext: &eIngestion_tenantId})
-var sIngestion_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eIngestion_createdAt})
-var sIngestion_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eIngestion_updatedAt})
-var sIngestion_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iIngestionState, Members: &mIngestionState, Type: smithy.ShapeTypeEnum, Ext: &eIngestion_state})
-var sIngestion_ingestionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionType", ID: &iIngestionType, Members: &mIngestionType, Type: smithy.ShapeTypeEnum, Ext: &eIngestion_ingestionType})
-var sIngestionDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionDestination, Members: &mIngestionDestination, Type: smithy.ShapeTypeStructure, Ext: &eIngestionDestination})
-var sIngestionDestination_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eIngestionDestination_arn})
-var sIngestionDestination_ingestionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eIngestionDestination_ingestionArn})
-var sIngestionDestination_processingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "processingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eIngestionDestination_processingConfiguration})
-var sIngestionDestination_destinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConfiguration", ID: &iDestinationConfiguration, Members: &mDestinationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eIngestionDestination_destinationConfiguration})
-var sIngestionDestination_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iIngestionDestinationStatus, Members: &mIngestionDestinationStatus, Type: smithy.ShapeTypeEnum, Ext: &eIngestionDestination_status})
-var sIngestionDestination_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIngestionDestination_statusReason})
-var sIngestionDestination_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eIngestionDestination_createdAt})
-var sIngestionDestination_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eIngestionDestination_updatedAt})
-var s_IngestionDestinationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionDestinationList, Members: &m_IngestionDestinationList, Type: smithy.ShapeTypeList, Ext: &e_IngestionDestinationList})
-var s_IngestionDestinationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIngestionDestinationSummary, Members: &mIngestionDestinationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_IngestionDestinationList_member})
-var sIngestionDestinationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionDestinationStatus, Members: &mIngestionDestinationStatus, Type: smithy.ShapeTypeEnum, Ext: &eIngestionDestinationStatus})
-var sIngestionDestinationStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngestionDestinationStatus_ACTIVE})
-var sIngestionDestinationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngestionDestinationStatus_FAILED})
-var sIngestionDestinationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionDestinationSummary, Members: &mIngestionDestinationSummary, Type: smithy.ShapeTypeStructure, Ext: &eIngestionDestinationSummary})
-var sIngestionDestinationSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eIngestionDestinationSummary_arn})
-var s_IngestionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestionList, Members: &m_IngestionList, Type: smithy.ShapeTypeList, Ext: &e_IngestionList})
-var s_IngestionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIngestionSummary, Members: &mIngestionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_IngestionList_member})
-var sIngestionState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionState, Members: &mIngestionState, Type: smithy.ShapeTypeEnum, Ext: &eIngestionState})
-var sIngestionState_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngestionState_ENABLED})
-var sIngestionState_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngestionState_DISABLED})
-var sIngestionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionSummary, Members: &mIngestionSummary, Type: smithy.ShapeTypeStructure, Ext: &eIngestionSummary})
-var sIngestionSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eIngestionSummary_arn})
-var sIngestionSummary_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &i_String255, Type: smithy.ShapeTypeString, Ext: &eIngestionSummary_app})
-var sIngestionSummary_tenantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenantId", ID: &i_TenantIdentifier, Type: smithy.ShapeTypeString, Ext: &eIngestionSummary_tenantId})
-var sIngestionSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iIngestionState, Members: &mIngestionState, Type: smithy.ShapeTypeEnum, Ext: &eIngestionSummary_state})
-var sIngestionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestionType, Members: &mIngestionType, Type: smithy.ShapeTypeEnum, Ext: &eIngestionType})
-var sIngestionType_AUDIT_LOG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUDIT_LOG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngestionType_AUDIT_LOG})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &i_Integer, Traits: &t33, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sOauth2Credential = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOauth2Credential, Members: &mOauth2Credential, Type: smithy.ShapeTypeStructure, Ext: &eOauth2Credential})
-var sOauth2Credential_clientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientId", ID: &i_String2048, Type: smithy.ShapeTypeString, Ext: &eOauth2Credential_clientId})
-var sOauth2Credential_clientSecret = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientSecret", ID: &i_SensitiveString2048, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eOauth2Credential_clientSecret})
-var sPersona = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPersona, Members: &mPersona, Type: smithy.ShapeTypeEnum, Ext: &ePersona})
-var sPersona_ADMIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADMIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePersona_ADMIN})
-var sPersona_ENDUSER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENDUSER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePersona_ENDUSER})
-var sProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eProcessingConfiguration})
-var sProcessingConfiguration_auditLog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "auditLog", ID: &iAuditLogProcessingConfiguration, Members: &mAuditLogProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProcessingConfiguration_auditLog})
-var s_RedirectUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RedirectUri, Type: smithy.ShapeTypeString, Ext: &e_RedirectUri})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sResultStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResultStatus, Members: &mResultStatus, Type: smithy.ShapeTypeEnum, Ext: &eResultStatus})
-var sResultStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResultStatus_IN_PROGRESS})
-var sResultStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResultStatus_COMPLETED})
-var sResultStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResultStatus_FAILED})
-var sResultStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResultStatus_EXPIRED})
-var sS3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Bucket, Members: &mS3Bucket, Type: smithy.ShapeTypeStructure, Ext: &eS3Bucket})
-var sS3Bucket_bucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketName", ID: &i_String63, Type: smithy.ShapeTypeString, Ext: &eS3Bucket_bucketName})
-var sS3Bucket_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_String120, Type: smithy.ShapeTypeString, Ext: &eS3Bucket_prefix})
-var sSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchema, Members: &mSchema, Type: smithy.ShapeTypeEnum, Ext: &eSchema})
-var sSchema_OCSF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OCSF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchema_OCSF})
-var sSchema_RAW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RAW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchema_RAW})
-var s_SensitiveString2048 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveString2048, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &e_SensitiveString2048})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var s_String120 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String120, Type: smithy.ShapeTypeString, Ext: &e_String120})
-var s_String2048 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String2048, Type: smithy.ShapeTypeString, Ext: &e_String2048})
-var s_String255 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String255, Type: smithy.ShapeTypeString, Ext: &e_String255})
-var s_String63 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String63, Type: smithy.ShapeTypeString, Ext: &e_String63})
-var s_String64 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String64, Type: smithy.ShapeTypeString, Ext: &e_String64})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTaskError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskError, Members: &mTaskError, Type: smithy.ShapeTypeStructure, Ext: &eTaskError})
-var sTaskError_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTaskError_errorCode})
-var sTaskError_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTaskError_errorMessage})
-var s_TaskIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaskIdList, Members: &m_TaskIdList, Type: smithy.ShapeTypeList, Ext: &e_TaskIdList})
-var s_TaskIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_TaskIdList_member})
-var sTenant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTenant, Members: &mTenant, Type: smithy.ShapeTypeStructure, Ext: &eTenant})
-var sTenant_tenantIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenantIdentifier", ID: &i_TenantIdentifier, Type: smithy.ShapeTypeString, Ext: &eTenant_tenantIdentifier})
-var sTenant_tenantDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenantDisplayName", ID: &i_String2048, Type: smithy.ShapeTypeString, Ext: &eTenant_tenantDisplayName})
-var s_TenantIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TenantIdentifier, Type: smithy.ShapeTypeString, Ext: &e_TenantIdentifier})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &i_Integer, Traits: &t33, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var sUserAccessResultItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserAccessResultItem, Members: &mUserAccessResultItem, Type: smithy.ShapeTypeStructure, Ext: &eUserAccessResultItem})
-var sUserAccessResultItem_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &i_String255, Type: smithy.ShapeTypeString, Ext: &eUserAccessResultItem_app})
-var sUserAccessResultItem_tenantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenantId", ID: &i_TenantIdentifier, Type: smithy.ShapeTypeString, Ext: &eUserAccessResultItem_tenantId})
-var sUserAccessResultItem_tenantDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenantDisplayName", ID: &i_String2048, Type: smithy.ShapeTypeString, Ext: &eUserAccessResultItem_tenantDisplayName})
-var sUserAccessResultItem_taskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUserAccessResultItem_taskId})
-var sUserAccessResultItem_resultStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resultStatus", ID: &iResultStatus, Members: &mResultStatus, Type: smithy.ShapeTypeEnum, Ext: &eUserAccessResultItem_resultStatus})
-var sUserAccessResultItem_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_Email, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eUserAccessResultItem_email})
-var sUserAccessResultItem_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_SensitiveString2048, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eUserAccessResultItem_userId})
-var sUserAccessResultItem_userFullName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userFullName", ID: &i_SensitiveString2048, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eUserAccessResultItem_userFullName})
-var sUserAccessResultItem_userFirstName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userFirstName", ID: &i_SensitiveString2048, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eUserAccessResultItem_userFirstName})
-var sUserAccessResultItem_userLastName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userLastName", ID: &i_SensitiveString2048, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eUserAccessResultItem_userLastName})
-var sUserAccessResultItem_userStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userStatus", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUserAccessResultItem_userStatus})
-var sUserAccessResultItem_taskError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskError", ID: &iTaskError, Members: &mTaskError, Type: smithy.ShapeTypeStructure, Ext: &eUserAccessResultItem_taskError})
-var s_UserAccessResultsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserAccessResultsList, Members: &m_UserAccessResultsList, Type: smithy.ShapeTypeList, Ext: &e_UserAccessResultsList})
-var s_UserAccessResultsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUserAccessResultItem, Members: &mUserAccessResultItem, Type: smithy.ShapeTypeStructure, Ext: &e_UserAccessResultsList_member})
-var sUserAccessTaskItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserAccessTaskItem, Members: &mUserAccessTaskItem, Type: smithy.ShapeTypeStructure, Ext: &eUserAccessTaskItem})
-var sUserAccessTaskItem_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &i_String255, Type: smithy.ShapeTypeString, Ext: &eUserAccessTaskItem_app})
-var sUserAccessTaskItem_tenantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenantId", ID: &i_TenantIdentifier, Type: smithy.ShapeTypeString, Ext: &eUserAccessTaskItem_tenantId})
-var sUserAccessTaskItem_taskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUserAccessTaskItem_taskId})
-var sUserAccessTaskItem_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &iTaskError, Members: &mTaskError, Type: smithy.ShapeTypeStructure, Ext: &eUserAccessTaskItem_error})
-var s_UserAccessTasksList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserAccessTasksList, Members: &m_UserAccessTasksList, Type: smithy.ShapeTypeList, Ext: &e_UserAccessTasksList})
-var s_UserAccessTasksList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUserAccessTaskItem, Members: &mUserAccessTaskItem, Type: smithy.ShapeTypeStructure, Ext: &e_UserAccessTasksList_member})
-var s_UUID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_UUID})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
-var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sBatchGetUserAccessTasksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetUserAccessTasksRequest, Members: &mBatchGetUserAccessTasksRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetUserAccessTasksRequest})
-var sBatchGetUserAccessTasksRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eBatchGetUserAccessTasksRequest_appBundleIdentifier})
-var sBatchGetUserAccessTasksRequest_taskIdList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskIdList", ID: &i_TaskIdList, Members: &m_TaskIdList, Type: smithy.ShapeTypeList, Ext: &eBatchGetUserAccessTasksRequest_taskIdList})
-var sBatchGetUserAccessTasksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetUserAccessTasksResponse, Members: &mBatchGetUserAccessTasksResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetUserAccessTasksResponse})
-var sBatchGetUserAccessTasksResponse_userAccessResultsList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userAccessResultsList", ID: &i_UserAccessResultsList, Members: &m_UserAccessResultsList, Type: smithy.ShapeTypeList, Ext: &eBatchGetUserAccessTasksResponse_userAccessResultsList})
-var sConnectAppAuthorizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectAppAuthorizationRequest, Members: &mConnectAppAuthorizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eConnectAppAuthorizationRequest})
-var sConnectAppAuthorizationRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eConnectAppAuthorizationRequest_appBundleIdentifier})
-var sConnectAppAuthorizationRequest_appAuthorizationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appAuthorizationIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eConnectAppAuthorizationRequest_appAuthorizationIdentifier})
-var sConnectAppAuthorizationRequest_authRequest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authRequest", ID: &iAuthRequest, Members: &mAuthRequest, Type: smithy.ShapeTypeStructure, Ext: &eConnectAppAuthorizationRequest_authRequest})
-var sConnectAppAuthorizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectAppAuthorizationResponse, Members: &mConnectAppAuthorizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eConnectAppAuthorizationResponse})
-var sConnectAppAuthorizationResponse_appAuthorizationSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appAuthorizationSummary", ID: &iAppAuthorizationSummary, Members: &mAppAuthorizationSummary, Type: smithy.ShapeTypeStructure, Ext: &eConnectAppAuthorizationResponse_appAuthorizationSummary})
-var sCreateAppAuthorizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppAuthorizationRequest, Members: &mCreateAppAuthorizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppAuthorizationRequest})
-var sCreateAppAuthorizationRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateAppAuthorizationRequest_appBundleIdentifier})
-var sCreateAppAuthorizationRequest_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &i_String255, Type: smithy.ShapeTypeString, Ext: &eCreateAppAuthorizationRequest_app})
-var sCreateAppAuthorizationRequest_credential = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credential", ID: &iCredential, Members: &mCredential, Type: smithy.ShapeTypeUnion, Ext: &eCreateAppAuthorizationRequest_credential})
-var sCreateAppAuthorizationRequest_tenant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenant", ID: &iTenant, Members: &mTenant, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppAuthorizationRequest_tenant})
-var sCreateAppAuthorizationRequest_authType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authType", ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eCreateAppAuthorizationRequest_authType})
-var sCreateAppAuthorizationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreateAppAuthorizationRequest_clientToken})
-var sCreateAppAuthorizationRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateAppAuthorizationRequest_tags})
-var sCreateAppAuthorizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppAuthorizationResponse, Members: &mCreateAppAuthorizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppAuthorizationResponse})
-var sCreateAppAuthorizationResponse_appAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appAuthorization", ID: &iAppAuthorization, Members: &mAppAuthorization, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppAuthorizationResponse_appAuthorization})
-var sCreateAppBundleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppBundleRequest, Members: &mCreateAppBundleRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppBundleRequest})
-var sCreateAppBundleRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreateAppBundleRequest_clientToken})
-var sCreateAppBundleRequest_customerManagedKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerManagedKeyIdentifier", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eCreateAppBundleRequest_customerManagedKeyIdentifier})
-var sCreateAppBundleRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateAppBundleRequest_tags})
-var sCreateAppBundleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppBundleResponse, Members: &mCreateAppBundleResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppBundleResponse})
-var sCreateAppBundleResponse_appBundle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundle", ID: &iAppBundle, Members: &mAppBundle, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppBundleResponse_appBundle})
-var sCreateIngestionDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIngestionDestinationRequest, Members: &mCreateIngestionDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngestionDestinationRequest})
-var sCreateIngestionDestinationRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionDestinationRequest_appBundleIdentifier})
-var sCreateIngestionDestinationRequest_ingestionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionDestinationRequest_ingestionIdentifier})
-var sCreateIngestionDestinationRequest_processingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "processingConfiguration", ID: &iProcessingConfiguration, Members: &mProcessingConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateIngestionDestinationRequest_processingConfiguration})
-var sCreateIngestionDestinationRequest_destinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConfiguration", ID: &iDestinationConfiguration, Members: &mDestinationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateIngestionDestinationRequest_destinationConfiguration})
-var sCreateIngestionDestinationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionDestinationRequest_clientToken})
-var sCreateIngestionDestinationRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateIngestionDestinationRequest_tags})
-var sCreateIngestionDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIngestionDestinationResponse, Members: &mCreateIngestionDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngestionDestinationResponse})
-var sCreateIngestionDestinationResponse_ingestionDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionDestination", ID: &iIngestionDestination, Members: &mIngestionDestination, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngestionDestinationResponse_ingestionDestination})
-var sCreateIngestionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIngestionRequest, Members: &mCreateIngestionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngestionRequest})
-var sCreateIngestionRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionRequest_appBundleIdentifier})
-var sCreateIngestionRequest_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &i_String255, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionRequest_app})
-var sCreateIngestionRequest_tenantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenantId", ID: &i_TenantIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionRequest_tenantId})
-var sCreateIngestionRequest_ingestionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionType", ID: &iIngestionType, Members: &mIngestionType, Type: smithy.ShapeTypeEnum, Ext: &eCreateIngestionRequest_ingestionType})
-var sCreateIngestionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreateIngestionRequest_clientToken})
-var sCreateIngestionRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateIngestionRequest_tags})
-var sCreateIngestionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIngestionResponse, Members: &mCreateIngestionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngestionResponse})
-var sCreateIngestionResponse_ingestion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestion", ID: &iIngestion, Members: &mIngestion, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngestionResponse_ingestion})
-var sDeleteAppAuthorizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAppAuthorizationRequest, Members: &mDeleteAppAuthorizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAppAuthorizationRequest})
-var sDeleteAppAuthorizationRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteAppAuthorizationRequest_appBundleIdentifier})
-var sDeleteAppAuthorizationRequest_appAuthorizationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appAuthorizationIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteAppAuthorizationRequest_appAuthorizationIdentifier})
-var sDeleteAppAuthorizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAppAuthorizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAppAuthorizationResponse})
-var sDeleteAppBundleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAppBundleRequest, Members: &mDeleteAppBundleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAppBundleRequest})
-var sDeleteAppBundleRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteAppBundleRequest_appBundleIdentifier})
-var sDeleteAppBundleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAppBundleResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAppBundleResponse})
-var sDeleteIngestionDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIngestionDestinationRequest, Members: &mDeleteIngestionDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIngestionDestinationRequest})
-var sDeleteIngestionDestinationRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteIngestionDestinationRequest_appBundleIdentifier})
-var sDeleteIngestionDestinationRequest_ingestionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteIngestionDestinationRequest_ingestionIdentifier})
-var sDeleteIngestionDestinationRequest_ingestionDestinationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionDestinationIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteIngestionDestinationRequest_ingestionDestinationIdentifier})
-var sDeleteIngestionDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIngestionDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIngestionDestinationResponse})
-var sDeleteIngestionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIngestionRequest, Members: &mDeleteIngestionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIngestionRequest})
-var sDeleteIngestionRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteIngestionRequest_appBundleIdentifier})
-var sDeleteIngestionRequest_ingestionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteIngestionRequest_ingestionIdentifier})
-var sDeleteIngestionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIngestionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIngestionResponse})
-var sGetAppAuthorizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppAuthorizationRequest, Members: &mGetAppAuthorizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAppAuthorizationRequest})
-var sGetAppAuthorizationRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetAppAuthorizationRequest_appBundleIdentifier})
-var sGetAppAuthorizationRequest_appAuthorizationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appAuthorizationIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetAppAuthorizationRequest_appAuthorizationIdentifier})
-var sGetAppAuthorizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppAuthorizationResponse, Members: &mGetAppAuthorizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAppAuthorizationResponse})
-var sGetAppAuthorizationResponse_appAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appAuthorization", ID: &iAppAuthorization, Members: &mAppAuthorization, Type: smithy.ShapeTypeStructure, Ext: &eGetAppAuthorizationResponse_appAuthorization})
-var sGetAppBundleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppBundleRequest, Members: &mGetAppBundleRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAppBundleRequest})
-var sGetAppBundleRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetAppBundleRequest_appBundleIdentifier})
-var sGetAppBundleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppBundleResponse, Members: &mGetAppBundleResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAppBundleResponse})
-var sGetAppBundleResponse_appBundle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundle", ID: &iAppBundle, Members: &mAppBundle, Type: smithy.ShapeTypeStructure, Ext: &eGetAppBundleResponse_appBundle})
-var sGetIngestionDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIngestionDestinationRequest, Members: &mGetIngestionDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetIngestionDestinationRequest})
-var sGetIngestionDestinationRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetIngestionDestinationRequest_appBundleIdentifier})
-var sGetIngestionDestinationRequest_ingestionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetIngestionDestinationRequest_ingestionIdentifier})
-var sGetIngestionDestinationRequest_ingestionDestinationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionDestinationIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetIngestionDestinationRequest_ingestionDestinationIdentifier})
-var sGetIngestionDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIngestionDestinationResponse, Members: &mGetIngestionDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetIngestionDestinationResponse})
-var sGetIngestionDestinationResponse_ingestionDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionDestination", ID: &iIngestionDestination, Members: &mIngestionDestination, Type: smithy.ShapeTypeStructure, Ext: &eGetIngestionDestinationResponse_ingestionDestination})
-var sGetIngestionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIngestionRequest, Members: &mGetIngestionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetIngestionRequest})
-var sGetIngestionRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetIngestionRequest_appBundleIdentifier})
-var sGetIngestionRequest_ingestionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetIngestionRequest_ingestionIdentifier})
-var sGetIngestionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIngestionResponse, Members: &mGetIngestionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetIngestionResponse})
-var sGetIngestionResponse_ingestion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestion", ID: &iIngestion, Members: &mIngestion, Type: smithy.ShapeTypeStructure, Ext: &eGetIngestionResponse_ingestion})
-var sListAppAuthorizationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppAuthorizationsRequest, Members: &mListAppAuthorizationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAppAuthorizationsRequest})
-var sListAppAuthorizationsRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListAppAuthorizationsRequest_appBundleIdentifier})
-var sListAppAuthorizationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListAppAuthorizationsRequest_maxResults})
-var sListAppAuthorizationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String2048, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListAppAuthorizationsRequest_nextToken})
-var sListAppAuthorizationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppAuthorizationsResponse, Members: &mListAppAuthorizationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAppAuthorizationsResponse})
-var sListAppAuthorizationsResponse_appAuthorizationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appAuthorizationSummaryList", ID: &i_AppAuthorizationSummaryList, Members: &m_AppAuthorizationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListAppAuthorizationsResponse_appAuthorizationSummaryList})
-var sListAppAuthorizationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String2048, Type: smithy.ShapeTypeString, Ext: &eListAppAuthorizationsResponse_nextToken})
-var sListAppBundlesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppBundlesRequest, Members: &mListAppBundlesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAppBundlesRequest})
-var sListAppBundlesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListAppBundlesRequest_maxResults})
-var sListAppBundlesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String2048, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListAppBundlesRequest_nextToken})
-var sListAppBundlesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppBundlesResponse, Members: &mListAppBundlesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAppBundlesResponse})
-var sListAppBundlesResponse_appBundleSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleSummaryList", ID: &i_AppBundleSummaryList, Members: &m_AppBundleSummaryList, Type: smithy.ShapeTypeList, Ext: &eListAppBundlesResponse_appBundleSummaryList})
-var sListAppBundlesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String2048, Type: smithy.ShapeTypeString, Ext: &eListAppBundlesResponse_nextToken})
-var sListIngestionDestinationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIngestionDestinationsRequest, Members: &mListIngestionDestinationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListIngestionDestinationsRequest})
-var sListIngestionDestinationsRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListIngestionDestinationsRequest_appBundleIdentifier})
-var sListIngestionDestinationsRequest_ingestionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListIngestionDestinationsRequest_ingestionIdentifier})
-var sListIngestionDestinationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListIngestionDestinationsRequest_maxResults})
-var sListIngestionDestinationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListIngestionDestinationsRequest_nextToken})
-var sListIngestionDestinationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIngestionDestinationsResponse, Members: &mListIngestionDestinationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListIngestionDestinationsResponse})
-var sListIngestionDestinationsResponse_ingestionDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionDestinations", ID: &i_IngestionDestinationList, Members: &m_IngestionDestinationList, Type: smithy.ShapeTypeList, Ext: &eListIngestionDestinationsResponse_ingestionDestinations})
-var sListIngestionDestinationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListIngestionDestinationsResponse_nextToken})
-var sListIngestionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIngestionsRequest, Members: &mListIngestionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListIngestionsRequest})
-var sListIngestionsRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListIngestionsRequest_appBundleIdentifier})
-var sListIngestionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListIngestionsRequest_maxResults})
-var sListIngestionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListIngestionsRequest_nextToken})
-var sListIngestionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIngestionsResponse, Members: &mListIngestionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListIngestionsResponse})
-var sListIngestionsResponse_ingestions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestions", ID: &i_IngestionList, Members: &m_IngestionList, Type: smithy.ShapeTypeList, Ext: &eListIngestionsResponse_ingestions})
-var sListIngestionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListIngestionsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_tags})
-var sStartIngestionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartIngestionRequest, Members: &mStartIngestionRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartIngestionRequest})
-var sStartIngestionRequest_ingestionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eStartIngestionRequest_ingestionIdentifier})
-var sStartIngestionRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eStartIngestionRequest_appBundleIdentifier})
-var sStartIngestionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartIngestionResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartIngestionResponse})
-var sStartUserAccessTasksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartUserAccessTasksRequest, Members: &mStartUserAccessTasksRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartUserAccessTasksRequest})
-var sStartUserAccessTasksRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eStartUserAccessTasksRequest_appBundleIdentifier})
-var sStartUserAccessTasksRequest_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_Email, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eStartUserAccessTasksRequest_email})
-var sStartUserAccessTasksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartUserAccessTasksResponse, Members: &mStartUserAccessTasksResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartUserAccessTasksResponse})
-var sStartUserAccessTasksResponse_userAccessTasksList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userAccessTasksList", ID: &i_UserAccessTasksList, Members: &m_UserAccessTasksList, Type: smithy.ShapeTypeList, Ext: &eStartUserAccessTasksResponse_userAccessTasksList})
-var sStopIngestionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopIngestionRequest, Members: &mStopIngestionRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopIngestionRequest})
-var sStopIngestionRequest_ingestionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eStopIngestionRequest_ingestionIdentifier})
-var sStopIngestionRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eStopIngestionRequest_appBundleIdentifier})
-var sStopIngestionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopIngestionResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopIngestionResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t41, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateAppAuthorizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAppAuthorizationRequest, Members: &mUpdateAppAuthorizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppAuthorizationRequest})
-var sUpdateAppAuthorizationRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateAppAuthorizationRequest_appBundleIdentifier})
-var sUpdateAppAuthorizationRequest_appAuthorizationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appAuthorizationIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateAppAuthorizationRequest_appAuthorizationIdentifier})
-var sUpdateAppAuthorizationRequest_credential = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credential", ID: &iCredential, Members: &mCredential, Type: smithy.ShapeTypeUnion, Ext: &eUpdateAppAuthorizationRequest_credential})
-var sUpdateAppAuthorizationRequest_tenant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenant", ID: &iTenant, Members: &mTenant, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppAuthorizationRequest_tenant})
-var sUpdateAppAuthorizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAppAuthorizationResponse, Members: &mUpdateAppAuthorizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppAuthorizationResponse})
-var sUpdateAppAuthorizationResponse_appAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appAuthorization", ID: &iAppAuthorization, Members: &mAppAuthorization, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppAuthorizationResponse_appAuthorization})
-var sUpdateIngestionDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIngestionDestinationRequest, Members: &mUpdateIngestionDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIngestionDestinationRequest})
-var sUpdateIngestionDestinationRequest_appBundleIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appBundleIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateIngestionDestinationRequest_appBundleIdentifier})
-var sUpdateIngestionDestinationRequest_ingestionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateIngestionDestinationRequest_ingestionIdentifier})
-var sUpdateIngestionDestinationRequest_ingestionDestinationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionDestinationIdentifier", ID: &i_Identifier, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eUpdateIngestionDestinationRequest_ingestionDestinationIdentifier})
-var sUpdateIngestionDestinationRequest_destinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConfiguration", ID: &iDestinationConfiguration, Members: &mDestinationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateIngestionDestinationRequest_destinationConfiguration})
-var sUpdateIngestionDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIngestionDestinationResponse, Members: &mUpdateIngestionDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIngestionDestinationResponse})
-var sUpdateIngestionDestinationResponse_ingestionDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestionDestination", ID: &iIngestionDestination, Members: &mIngestionDestination, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIngestionDestinationResponse_ingestionDestination})
-
-var BatchGetUserAccessTasks = &sBatchGetUserAccessTasks
-
-var ConnectAppAuthorization = &sConnectAppAuthorization
-
-var CreateAppAuthorization = &sCreateAppAuthorization
-
-var CreateAppBundle = &sCreateAppBundle
-
-var CreateIngestion = &sCreateIngestion
-
-var CreateIngestionDestination = &sCreateIngestionDestination
-
-var DeleteAppAuthorization = &sDeleteAppAuthorization
-
-var DeleteAppBundle = &sDeleteAppBundle
-
-var DeleteIngestion = &sDeleteIngestion
-
-var DeleteIngestionDestination = &sDeleteIngestionDestination
-
-var GetAppAuthorization = &sGetAppAuthorization
-
-var GetAppBundle = &sGetAppBundle
-
-var GetIngestion = &sGetIngestion
-
-var GetIngestionDestination = &sGetIngestionDestination
-
-var ListAppAuthorizations = &sListAppAuthorizations
-
-var ListAppBundles = &sListAppBundles
-
-var ListIngestionDestinations = &sListIngestionDestinations
-
-var ListIngestions = &sListIngestions
-
-var ListTagsForResource = &sListTagsForResource
-
-var StartIngestion = &sStartIngestion
-
-var StartUserAccessTasks = &sStartUserAccessTasks
-
-var StopIngestion = &sStopIngestion
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateAppAuthorization = &sUpdateAppAuthorization
-
-var UpdateIngestionDestination = &sUpdateIngestionDestination
-
-var _FabricFrontEndService = &s_FabricFrontEndService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var ApiKeyCredential = &sApiKeyCredential
-var ApiKeyCredential_apiKey = &sApiKeyCredential_apiKey
-
-var AppAuthorization = &sAppAuthorization
-var AppAuthorization_appAuthorizationArn = &sAppAuthorization_appAuthorizationArn
-var AppAuthorization_appBundleArn = &sAppAuthorization_appBundleArn
-var AppAuthorization_app = &sAppAuthorization_app
-var AppAuthorization_tenant = &sAppAuthorization_tenant
-var AppAuthorization_authType = &sAppAuthorization_authType
-var AppAuthorization_status = &sAppAuthorization_status
-var AppAuthorization_createdAt = &sAppAuthorization_createdAt
-var AppAuthorization_updatedAt = &sAppAuthorization_updatedAt
-var AppAuthorization_persona = &sAppAuthorization_persona
-var AppAuthorization_authUrl = &sAppAuthorization_authUrl
-
-var AppAuthorizationStatus = &sAppAuthorizationStatus
-var AppAuthorizationStatus_PENDING_CONNECT = &sAppAuthorizationStatus_PENDING_CONNECT
-var AppAuthorizationStatus_CONNECTED = &sAppAuthorizationStatus_CONNECTED
-var AppAuthorizationStatus_CONNECTION_VALIDATION_FAILED = &sAppAuthorizationStatus_CONNECTION_VALIDATION_FAILED
-var AppAuthorizationStatus_TOKEN_AUTO_ROTATION_FAILED = &sAppAuthorizationStatus_TOKEN_AUTO_ROTATION_FAILED
-
-var AppAuthorizationSummary = &sAppAuthorizationSummary
-var AppAuthorizationSummary_appAuthorizationArn = &sAppAuthorizationSummary_appAuthorizationArn
-var AppAuthorizationSummary_appBundleArn = &sAppAuthorizationSummary_appBundleArn
-var AppAuthorizationSummary_app = &sAppAuthorizationSummary_app
-var AppAuthorizationSummary_tenant = &sAppAuthorizationSummary_tenant
-var AppAuthorizationSummary_status = &sAppAuthorizationSummary_status
-var AppAuthorizationSummary_updatedAt = &sAppAuthorizationSummary_updatedAt
-
-var _AppAuthorizationSummaryList = &s_AppAuthorizationSummaryList
-var _AppAuthorizationSummaryList_member = &s_AppAuthorizationSummaryList_member
-
-var AppBundle = &sAppBundle
-var AppBundle_arn = &sAppBundle_arn
-var AppBundle_customerManagedKeyArn = &sAppBundle_customerManagedKeyArn
-
-var AppBundleSummary = &sAppBundleSummary
-var AppBundleSummary_arn = &sAppBundleSummary_arn
-
-var _AppBundleSummaryList = &s_AppBundleSummaryList
-var _AppBundleSummaryList_member = &s_AppBundleSummaryList_member
-
-var _Arn = &s_Arn
-
-var AuditLogDestinationConfiguration = &sAuditLogDestinationConfiguration
-var AuditLogDestinationConfiguration_destination = &sAuditLogDestinationConfiguration_destination
-
-var AuditLogProcessingConfiguration = &sAuditLogProcessingConfiguration
-var AuditLogProcessingConfiguration_schema = &sAuditLogProcessingConfiguration_schema
-var AuditLogProcessingConfiguration_format = &sAuditLogProcessingConfiguration_format
-
-var AuthRequest = &sAuthRequest
-var AuthRequest_redirectUri = &sAuthRequest_redirectUri
-var AuthRequest_code = &sAuthRequest_code
-
-var AuthType = &sAuthType
-var AuthType_OAUTH2 = &sAuthType_OAUTH2
-var AuthType_API_KEY = &sAuthType_API_KEY
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var Credential = &sCredential
-var Credential_oauth2Credential = &sCredential_oauth2Credential
-var Credential_apiKeyCredential = &sCredential_apiKeyCredential
-
-var _DateTime = &s_DateTime
-
-var Destination = &sDestination
-var Destination_s3Bucket = &sDestination_s3Bucket
-var Destination_firehoseStream = &sDestination_firehoseStream
-
-var DestinationConfiguration = &sDestinationConfiguration
-var DestinationConfiguration_auditLog = &sDestinationConfiguration_auditLog
-
-var _Email = &s_Email
-
-var FirehoseStream = &sFirehoseStream
-var FirehoseStream_streamName = &sFirehoseStream_streamName
-
-var Format = &sFormat
-var Format_JSON = &sFormat_JSON
-var Format_PARQUET = &sFormat_PARQUET
-
-var _Identifier = &s_Identifier
-
-var Ingestion = &sIngestion
-var Ingestion_arn = &sIngestion_arn
-var Ingestion_appBundleArn = &sIngestion_appBundleArn
-var Ingestion_app = &sIngestion_app
-var Ingestion_tenantId = &sIngestion_tenantId
-var Ingestion_createdAt = &sIngestion_createdAt
-var Ingestion_updatedAt = &sIngestion_updatedAt
-var Ingestion_state = &sIngestion_state
-var Ingestion_ingestionType = &sIngestion_ingestionType
-
-var IngestionDestination = &sIngestionDestination
-var IngestionDestination_arn = &sIngestionDestination_arn
-var IngestionDestination_ingestionArn = &sIngestionDestination_ingestionArn
-var IngestionDestination_processingConfiguration = &sIngestionDestination_processingConfiguration
-var IngestionDestination_destinationConfiguration = &sIngestionDestination_destinationConfiguration
-var IngestionDestination_status = &sIngestionDestination_status
-var IngestionDestination_statusReason = &sIngestionDestination_statusReason
-var IngestionDestination_createdAt = &sIngestionDestination_createdAt
-var IngestionDestination_updatedAt = &sIngestionDestination_updatedAt
-
-var _IngestionDestinationList = &s_IngestionDestinationList
-var _IngestionDestinationList_member = &s_IngestionDestinationList_member
-
-var IngestionDestinationStatus = &sIngestionDestinationStatus
-var IngestionDestinationStatus_ACTIVE = &sIngestionDestinationStatus_ACTIVE
-var IngestionDestinationStatus_FAILED = &sIngestionDestinationStatus_FAILED
-
-var IngestionDestinationSummary = &sIngestionDestinationSummary
-var IngestionDestinationSummary_arn = &sIngestionDestinationSummary_arn
-
-var _IngestionList = &s_IngestionList
-var _IngestionList_member = &s_IngestionList_member
-
-var IngestionState = &sIngestionState
-var IngestionState_ENABLED = &sIngestionState_ENABLED
-var IngestionState_DISABLED = &sIngestionState_DISABLED
-
-var IngestionSummary = &sIngestionSummary
-var IngestionSummary_arn = &sIngestionSummary_arn
-var IngestionSummary_app = &sIngestionSummary_app
-var IngestionSummary_tenantId = &sIngestionSummary_tenantId
-var IngestionSummary_state = &sIngestionSummary_state
-
-var IngestionType = &sIngestionType
-var IngestionType_AUDIT_LOG = &sIngestionType_AUDIT_LOG
-
-var _Integer = &s_Integer
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-
-var _MaxResults = &s_MaxResults
-
-var Oauth2Credential = &sOauth2Credential
-var Oauth2Credential_clientId = &sOauth2Credential_clientId
-var Oauth2Credential_clientSecret = &sOauth2Credential_clientSecret
-
-var Persona = &sPersona
-var Persona_ADMIN = &sPersona_ADMIN
-var Persona_ENDUSER = &sPersona_ENDUSER
-
-var ProcessingConfiguration = &sProcessingConfiguration
-var ProcessingConfiguration_auditLog = &sProcessingConfiguration_auditLog
-
-var _RedirectUri = &s_RedirectUri
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var ResultStatus = &sResultStatus
-var ResultStatus_IN_PROGRESS = &sResultStatus_IN_PROGRESS
-var ResultStatus_COMPLETED = &sResultStatus_COMPLETED
-var ResultStatus_FAILED = &sResultStatus_FAILED
-var ResultStatus_EXPIRED = &sResultStatus_EXPIRED
-
-var S3Bucket = &sS3Bucket
-var S3Bucket_bucketName = &sS3Bucket_bucketName
-var S3Bucket_prefix = &sS3Bucket_prefix
-
-var Schema = &sSchema
-var Schema_OCSF = &sSchema_OCSF
-var Schema_RAW = &sSchema_RAW
-
-var _SensitiveString2048 = &s_SensitiveString2048
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var _String120 = &s_String120
-
-var _String2048 = &s_String2048
-
-var _String255 = &s_String255
-
-var _String63 = &s_String63
-
-var _String64 = &s_String64
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var TaskError = &sTaskError
-var TaskError_errorCode = &sTaskError_errorCode
-var TaskError_errorMessage = &sTaskError_errorMessage
-
-var _TaskIdList = &s_TaskIdList
-var _TaskIdList_member = &s_TaskIdList_member
-
-var Tenant = &sTenant
-var Tenant_tenantIdentifier = &sTenant_tenantIdentifier
-var Tenant_tenantDisplayName = &sTenant_tenantDisplayName
-
-var _TenantIdentifier = &s_TenantIdentifier
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var UserAccessResultItem = &sUserAccessResultItem
-var UserAccessResultItem_app = &sUserAccessResultItem_app
-var UserAccessResultItem_tenantId = &sUserAccessResultItem_tenantId
-var UserAccessResultItem_tenantDisplayName = &sUserAccessResultItem_tenantDisplayName
-var UserAccessResultItem_taskId = &sUserAccessResultItem_taskId
-var UserAccessResultItem_resultStatus = &sUserAccessResultItem_resultStatus
-var UserAccessResultItem_email = &sUserAccessResultItem_email
-var UserAccessResultItem_userId = &sUserAccessResultItem_userId
-var UserAccessResultItem_userFullName = &sUserAccessResultItem_userFullName
-var UserAccessResultItem_userFirstName = &sUserAccessResultItem_userFirstName
-var UserAccessResultItem_userLastName = &sUserAccessResultItem_userLastName
-var UserAccessResultItem_userStatus = &sUserAccessResultItem_userStatus
-var UserAccessResultItem_taskError = &sUserAccessResultItem_taskError
-
-var _UserAccessResultsList = &s_UserAccessResultsList
-var _UserAccessResultsList_member = &s_UserAccessResultsList_member
-
-var UserAccessTaskItem = &sUserAccessTaskItem
-var UserAccessTaskItem_app = &sUserAccessTaskItem_app
-var UserAccessTaskItem_tenantId = &sUserAccessTaskItem_tenantId
-var UserAccessTaskItem_taskId = &sUserAccessTaskItem_taskId
-var UserAccessTaskItem_error = &sUserAccessTaskItem_error
-
-var _UserAccessTasksList = &s_UserAccessTasksList
-var _UserAccessTasksList_member = &s_UserAccessTasksList_member
-
-var _UUID = &s_UUID
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
-var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-
-var BatchGetUserAccessTasksRequest = &sBatchGetUserAccessTasksRequest
-var BatchGetUserAccessTasksRequest_appBundleIdentifier = &sBatchGetUserAccessTasksRequest_appBundleIdentifier
-var BatchGetUserAccessTasksRequest_taskIdList = &sBatchGetUserAccessTasksRequest_taskIdList
-
-var BatchGetUserAccessTasksResponse = &sBatchGetUserAccessTasksResponse
-var BatchGetUserAccessTasksResponse_userAccessResultsList = &sBatchGetUserAccessTasksResponse_userAccessResultsList
-
-var ConnectAppAuthorizationRequest = &sConnectAppAuthorizationRequest
-var ConnectAppAuthorizationRequest_appBundleIdentifier = &sConnectAppAuthorizationRequest_appBundleIdentifier
-var ConnectAppAuthorizationRequest_appAuthorizationIdentifier = &sConnectAppAuthorizationRequest_appAuthorizationIdentifier
-var ConnectAppAuthorizationRequest_authRequest = &sConnectAppAuthorizationRequest_authRequest
-
-var ConnectAppAuthorizationResponse = &sConnectAppAuthorizationResponse
-var ConnectAppAuthorizationResponse_appAuthorizationSummary = &sConnectAppAuthorizationResponse_appAuthorizationSummary
-
-var CreateAppAuthorizationRequest = &sCreateAppAuthorizationRequest
-var CreateAppAuthorizationRequest_appBundleIdentifier = &sCreateAppAuthorizationRequest_appBundleIdentifier
-var CreateAppAuthorizationRequest_app = &sCreateAppAuthorizationRequest_app
-var CreateAppAuthorizationRequest_credential = &sCreateAppAuthorizationRequest_credential
-var CreateAppAuthorizationRequest_tenant = &sCreateAppAuthorizationRequest_tenant
-var CreateAppAuthorizationRequest_authType = &sCreateAppAuthorizationRequest_authType
-var CreateAppAuthorizationRequest_clientToken = &sCreateAppAuthorizationRequest_clientToken
-var CreateAppAuthorizationRequest_tags = &sCreateAppAuthorizationRequest_tags
-
-var CreateAppAuthorizationResponse = &sCreateAppAuthorizationResponse
-var CreateAppAuthorizationResponse_appAuthorization = &sCreateAppAuthorizationResponse_appAuthorization
-
-var CreateAppBundleRequest = &sCreateAppBundleRequest
-var CreateAppBundleRequest_clientToken = &sCreateAppBundleRequest_clientToken
-var CreateAppBundleRequest_customerManagedKeyIdentifier = &sCreateAppBundleRequest_customerManagedKeyIdentifier
-var CreateAppBundleRequest_tags = &sCreateAppBundleRequest_tags
-
-var CreateAppBundleResponse = &sCreateAppBundleResponse
-var CreateAppBundleResponse_appBundle = &sCreateAppBundleResponse_appBundle
-
-var CreateIngestionDestinationRequest = &sCreateIngestionDestinationRequest
-var CreateIngestionDestinationRequest_appBundleIdentifier = &sCreateIngestionDestinationRequest_appBundleIdentifier
-var CreateIngestionDestinationRequest_ingestionIdentifier = &sCreateIngestionDestinationRequest_ingestionIdentifier
-var CreateIngestionDestinationRequest_processingConfiguration = &sCreateIngestionDestinationRequest_processingConfiguration
-var CreateIngestionDestinationRequest_destinationConfiguration = &sCreateIngestionDestinationRequest_destinationConfiguration
-var CreateIngestionDestinationRequest_clientToken = &sCreateIngestionDestinationRequest_clientToken
-var CreateIngestionDestinationRequest_tags = &sCreateIngestionDestinationRequest_tags
-
-var CreateIngestionDestinationResponse = &sCreateIngestionDestinationResponse
-var CreateIngestionDestinationResponse_ingestionDestination = &sCreateIngestionDestinationResponse_ingestionDestination
-
-var CreateIngestionRequest = &sCreateIngestionRequest
-var CreateIngestionRequest_appBundleIdentifier = &sCreateIngestionRequest_appBundleIdentifier
-var CreateIngestionRequest_app = &sCreateIngestionRequest_app
-var CreateIngestionRequest_tenantId = &sCreateIngestionRequest_tenantId
-var CreateIngestionRequest_ingestionType = &sCreateIngestionRequest_ingestionType
-var CreateIngestionRequest_clientToken = &sCreateIngestionRequest_clientToken
-var CreateIngestionRequest_tags = &sCreateIngestionRequest_tags
-
-var CreateIngestionResponse = &sCreateIngestionResponse
-var CreateIngestionResponse_ingestion = &sCreateIngestionResponse_ingestion
-
-var DeleteAppAuthorizationRequest = &sDeleteAppAuthorizationRequest
-var DeleteAppAuthorizationRequest_appBundleIdentifier = &sDeleteAppAuthorizationRequest_appBundleIdentifier
-var DeleteAppAuthorizationRequest_appAuthorizationIdentifier = &sDeleteAppAuthorizationRequest_appAuthorizationIdentifier
-
-var DeleteAppAuthorizationResponse = &sDeleteAppAuthorizationResponse
-
-var DeleteAppBundleRequest = &sDeleteAppBundleRequest
-var DeleteAppBundleRequest_appBundleIdentifier = &sDeleteAppBundleRequest_appBundleIdentifier
-
-var DeleteAppBundleResponse = &sDeleteAppBundleResponse
-
-var DeleteIngestionDestinationRequest = &sDeleteIngestionDestinationRequest
-var DeleteIngestionDestinationRequest_appBundleIdentifier = &sDeleteIngestionDestinationRequest_appBundleIdentifier
-var DeleteIngestionDestinationRequest_ingestionIdentifier = &sDeleteIngestionDestinationRequest_ingestionIdentifier
-var DeleteIngestionDestinationRequest_ingestionDestinationIdentifier = &sDeleteIngestionDestinationRequest_ingestionDestinationIdentifier
-
-var DeleteIngestionDestinationResponse = &sDeleteIngestionDestinationResponse
-
-var DeleteIngestionRequest = &sDeleteIngestionRequest
-var DeleteIngestionRequest_appBundleIdentifier = &sDeleteIngestionRequest_appBundleIdentifier
-var DeleteIngestionRequest_ingestionIdentifier = &sDeleteIngestionRequest_ingestionIdentifier
-
-var DeleteIngestionResponse = &sDeleteIngestionResponse
-
-var GetAppAuthorizationRequest = &sGetAppAuthorizationRequest
-var GetAppAuthorizationRequest_appBundleIdentifier = &sGetAppAuthorizationRequest_appBundleIdentifier
-var GetAppAuthorizationRequest_appAuthorizationIdentifier = &sGetAppAuthorizationRequest_appAuthorizationIdentifier
-
-var GetAppAuthorizationResponse = &sGetAppAuthorizationResponse
-var GetAppAuthorizationResponse_appAuthorization = &sGetAppAuthorizationResponse_appAuthorization
-
-var GetAppBundleRequest = &sGetAppBundleRequest
-var GetAppBundleRequest_appBundleIdentifier = &sGetAppBundleRequest_appBundleIdentifier
-
-var GetAppBundleResponse = &sGetAppBundleResponse
-var GetAppBundleResponse_appBundle = &sGetAppBundleResponse_appBundle
-
-var GetIngestionDestinationRequest = &sGetIngestionDestinationRequest
-var GetIngestionDestinationRequest_appBundleIdentifier = &sGetIngestionDestinationRequest_appBundleIdentifier
-var GetIngestionDestinationRequest_ingestionIdentifier = &sGetIngestionDestinationRequest_ingestionIdentifier
-var GetIngestionDestinationRequest_ingestionDestinationIdentifier = &sGetIngestionDestinationRequest_ingestionDestinationIdentifier
-
-var GetIngestionDestinationResponse = &sGetIngestionDestinationResponse
-var GetIngestionDestinationResponse_ingestionDestination = &sGetIngestionDestinationResponse_ingestionDestination
-
-var GetIngestionRequest = &sGetIngestionRequest
-var GetIngestionRequest_appBundleIdentifier = &sGetIngestionRequest_appBundleIdentifier
-var GetIngestionRequest_ingestionIdentifier = &sGetIngestionRequest_ingestionIdentifier
-
-var GetIngestionResponse = &sGetIngestionResponse
-var GetIngestionResponse_ingestion = &sGetIngestionResponse_ingestion
-
-var ListAppAuthorizationsRequest = &sListAppAuthorizationsRequest
-var ListAppAuthorizationsRequest_appBundleIdentifier = &sListAppAuthorizationsRequest_appBundleIdentifier
-var ListAppAuthorizationsRequest_maxResults = &sListAppAuthorizationsRequest_maxResults
-var ListAppAuthorizationsRequest_nextToken = &sListAppAuthorizationsRequest_nextToken
-
-var ListAppAuthorizationsResponse = &sListAppAuthorizationsResponse
-var ListAppAuthorizationsResponse_appAuthorizationSummaryList = &sListAppAuthorizationsResponse_appAuthorizationSummaryList
-var ListAppAuthorizationsResponse_nextToken = &sListAppAuthorizationsResponse_nextToken
-
-var ListAppBundlesRequest = &sListAppBundlesRequest
-var ListAppBundlesRequest_maxResults = &sListAppBundlesRequest_maxResults
-var ListAppBundlesRequest_nextToken = &sListAppBundlesRequest_nextToken
-
-var ListAppBundlesResponse = &sListAppBundlesResponse
-var ListAppBundlesResponse_appBundleSummaryList = &sListAppBundlesResponse_appBundleSummaryList
-var ListAppBundlesResponse_nextToken = &sListAppBundlesResponse_nextToken
-
-var ListIngestionDestinationsRequest = &sListIngestionDestinationsRequest
-var ListIngestionDestinationsRequest_appBundleIdentifier = &sListIngestionDestinationsRequest_appBundleIdentifier
-var ListIngestionDestinationsRequest_ingestionIdentifier = &sListIngestionDestinationsRequest_ingestionIdentifier
-var ListIngestionDestinationsRequest_maxResults = &sListIngestionDestinationsRequest_maxResults
-var ListIngestionDestinationsRequest_nextToken = &sListIngestionDestinationsRequest_nextToken
-
-var ListIngestionDestinationsResponse = &sListIngestionDestinationsResponse
-var ListIngestionDestinationsResponse_ingestionDestinations = &sListIngestionDestinationsResponse_ingestionDestinations
-var ListIngestionDestinationsResponse_nextToken = &sListIngestionDestinationsResponse_nextToken
-
-var ListIngestionsRequest = &sListIngestionsRequest
-var ListIngestionsRequest_appBundleIdentifier = &sListIngestionsRequest_appBundleIdentifier
-var ListIngestionsRequest_maxResults = &sListIngestionsRequest_maxResults
-var ListIngestionsRequest_nextToken = &sListIngestionsRequest_nextToken
-
-var ListIngestionsResponse = &sListIngestionsResponse
-var ListIngestionsResponse_ingestions = &sListIngestionsResponse_ingestions
-var ListIngestionsResponse_nextToken = &sListIngestionsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var StartIngestionRequest = &sStartIngestionRequest
-var StartIngestionRequest_ingestionIdentifier = &sStartIngestionRequest_ingestionIdentifier
-var StartIngestionRequest_appBundleIdentifier = &sStartIngestionRequest_appBundleIdentifier
-
-var StartIngestionResponse = &sStartIngestionResponse
-
-var StartUserAccessTasksRequest = &sStartUserAccessTasksRequest
-var StartUserAccessTasksRequest_appBundleIdentifier = &sStartUserAccessTasksRequest_appBundleIdentifier
-var StartUserAccessTasksRequest_email = &sStartUserAccessTasksRequest_email
-
-var StartUserAccessTasksResponse = &sStartUserAccessTasksResponse
-var StartUserAccessTasksResponse_userAccessTasksList = &sStartUserAccessTasksResponse_userAccessTasksList
-
-var StopIngestionRequest = &sStopIngestionRequest
-var StopIngestionRequest_ingestionIdentifier = &sStopIngestionRequest_ingestionIdentifier
-var StopIngestionRequest_appBundleIdentifier = &sStopIngestionRequest_appBundleIdentifier
-
-var StopIngestionResponse = &sStopIngestionResponse
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateAppAuthorizationRequest = &sUpdateAppAuthorizationRequest
-var UpdateAppAuthorizationRequest_appBundleIdentifier = &sUpdateAppAuthorizationRequest_appBundleIdentifier
-var UpdateAppAuthorizationRequest_appAuthorizationIdentifier = &sUpdateAppAuthorizationRequest_appAuthorizationIdentifier
-var UpdateAppAuthorizationRequest_credential = &sUpdateAppAuthorizationRequest_credential
-var UpdateAppAuthorizationRequest_tenant = &sUpdateAppAuthorizationRequest_tenant
-
-var UpdateAppAuthorizationResponse = &sUpdateAppAuthorizationResponse
-var UpdateAppAuthorizationResponse_appAuthorization = &sUpdateAppAuthorizationResponse_appAuthorization
-
-var UpdateIngestionDestinationRequest = &sUpdateIngestionDestinationRequest
-var UpdateIngestionDestinationRequest_appBundleIdentifier = &sUpdateIngestionDestinationRequest_appBundleIdentifier
-var UpdateIngestionDestinationRequest_ingestionIdentifier = &sUpdateIngestionDestinationRequest_ingestionIdentifier
-var UpdateIngestionDestinationRequest_ingestionDestinationIdentifier = &sUpdateIngestionDestinationRequest_ingestionDestinationIdentifier
-var UpdateIngestionDestinationRequest_destinationConfiguration = &sUpdateIngestionDestinationRequest_destinationConfiguration
-
-var UpdateIngestionDestinationResponse = &sUpdateIngestionDestinationResponse
-var UpdateIngestionDestinationResponse_ingestionDestination = &sUpdateIngestionDestinationResponse_ingestionDestination
-
-var FabricFrontEndService = &smithy.ServiceSchema{Schema: &s_FabricFrontEndService, Version: "2023-05-19"}
+var sUwye = s(&iUwye, nil, &t1, kO, &eUwye)
+var sWKhp = s(&iWKhp, nil, &t2, kO, &eWKhp)
+var snYsg = s(&inYsg, nil, &t3, kO, &enYsg)
+var sQea6 = s(&iQea6, nil, &t4, kO, &eQea6)
+var sXE0x = s(&iXE0x, nil, &t5, kO, &eXE0x)
+var syh0K = s(&iyh0K, nil, &t6, kO, &eyh0K)
+var sfvx7 = s(&ifvx7, nil, &t7, kO, &efvx7)
+var s5aIc = s(&i5aIc, nil, &t8, kO, &e5aIc)
+var s83gY = s(&i83gY, nil, &t9, kO, &e83gY)
+var sDS8C = s(&iDS8C, nil, &t10, kO, &eDS8C)
+var sYRAW = s(&iYRAW, nil, &t11, kO, &eYRAW)
+var sbreb = s(&ibreb, nil, &t12, kO, &ebreb)
+var skKJK = s(&ikKJK, nil, &t13, kO, &ekKJK)
+var spqzU = s(&ipqzU, nil, &t14, kO, &epqzU)
+var sofil = s(&iofil, nil, &t15, kO, &eofil)
+var st5UC = s(&it5UC, nil, &t16, kO, &et5UC)
+var s7ste = s(&i7ste, nil, &t17, kO, &e7ste)
+var sf3YU = s(&if3YU, nil, &t18, kO, &ef3YU)
+var sM9Sf = s(&iM9Sf, nil, &t19, kO, &eM9Sf)
+var s0LvD = s(&i0LvD, nil, &t20, kO, &e0LvD)
+var sJMtU = s(&iJMtU, nil, &t21, kO, &eJMtU)
+var sEbwP = s(&iEbwP, nil, &t22, kO, &eEbwP)
+var sTF9d = s(&iTF9d, nil, &t23, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t24, kO, &edZFM)
+var skxIy = s(&ikxIy, nil, &t25, kO, &ekxIy)
+var sng86 = s(&ing86, nil, &t26, kO, &eng86)
+var sdeyt = s(&ideyt, nil, nil, kV, &edeyt)
+var srhKV = s(&irhKV, &mrhKV, &t27, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sP9vx = s(&iP9vx, &mP9vx, nil, kT, &eP9vx)
+var s0vEl = f("apiKey", &iTMM5, nil, &t28, ks, &e0vEl)
+var sF0ay = s(&iF0ay, &mF0ay, nil, kT, &eF0ay)
+var spmOD = f("appAuthorizationArn", &ic9eP, nil, nil, ks, &epmOD)
+var s43Um = f("appBundleArn", &ic9eP, nil, nil, ks, &e43Um)
+var sKYUT = f("app", &ip8XU, nil, nil, ks, &eKYUT)
+var sN4le = f("tenant", &it4tu, &mt4tu, nil, kT, &eN4le)
+var sDWg1 = f("authType", &ioJTG, &moJTG, nil, ke, &eDWg1)
+var sFPcM = f("status", &inb88, &mnb88, nil, ke, &eFPcM)
+var sTa6B = f("createdAt", &iQBxG, nil, &t29, kt, &eTa6B)
+var s5Lrq = f("updatedAt", &iQBxG, nil, &t29, kt, &e5Lrq)
+var sAvCS = f("persona", &ihFdq, &mhFdq, nil, ke, &eAvCS)
+var sRBIR = f("authUrl", &pString, nil, nil, ks, &eRBIR)
+var snb88 = s(&inb88, &mnb88, nil, ke, &enb88)
+var seEHO = f("PENDING_CONNECT", &pUnit, nil, nil, kT, &eeEHO)
+var sVidz = f("CONNECTED", &pUnit, nil, nil, kT, &eVidz)
+var skpRE = f("CONNECTION_VALIDATION_FAILED", &pUnit, nil, nil, kT, &ekpRE)
+var soqoz = f("TOKEN_AUTO_ROTATION_FAILED", &pUnit, nil, nil, kT, &eoqoz)
+var sy8dq = s(&iy8dq, &my8dq, nil, kT, &ey8dq)
+var sHKr3 = f("appAuthorizationArn", &ic9eP, nil, nil, ks, &eHKr3)
+var sBLqB = f("appBundleArn", &ic9eP, nil, nil, ks, &eBLqB)
+var shzEE = f("app", &ip8XU, nil, nil, ks, &ehzEE)
+var sNZPH = f("tenant", &it4tu, &mt4tu, nil, kT, &eNZPH)
+var sSfeJ = f("status", &inb88, &mnb88, nil, ke, &eSfeJ)
+var s3zFd = f("updatedAt", &iQBxG, nil, &t29, kt, &e3zFd)
+var sP8zw = s(&iP8zw, &mP8zw, nil, kL, &eP8zw)
+var sCptV = f("member", &iy8dq, &my8dq, nil, kT, &eCptV)
+var s4wAW = s(&i4wAW, &m4wAW, nil, kT, &e4wAW)
+var sKyUH = f("arn", &ic9eP, nil, nil, ks, &eKyUH)
+var smVUr = f("customerManagedKeyArn", &ic9eP, nil, nil, ks, &emVUr)
+var sxKof = s(&ixKof, &mxKof, nil, kT, &exKof)
+var sttsp = f("arn", &ic9eP, nil, nil, ks, &ettsp)
+var sTs0a = s(&iTs0a, &mTs0a, nil, kL, &eTs0a)
+var smJ6y = f("member", &ixKof, &mxKof, nil, kT, &emJ6y)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var ssB2K = s(&isB2K, &msB2K, nil, kT, &esB2K)
+var sYkiz = f("destination", &iQg6S, &mQg6S, nil, kU, &eYkiz)
+var sWFyH = s(&iWFyH, &mWFyH, nil, kT, &eWFyH)
+var sba0V = f("schema", &iSd7q, &mSd7q, nil, ke, &eba0V)
+var sEvor = f("format", &iZ5w8, &mZ5w8, nil, ke, &eEvor)
+var stjwr = s(&itjwr, &mtjwr, nil, kT, &etjwr)
+var sXaov = f("redirectUri", &iUZnu, nil, nil, ks, &eXaov)
+var sMSZv = f("code", &iTMM5, nil, &t28, ks, &eMSZv)
+var soJTG = s(&ioJTG, &moJTG, nil, ke, &eoJTG)
+var sNtb8 = f("OAUTH2", &pUnit, nil, nil, kT, &eNtb8)
+var s2wuY = f("API_KEY", &pUnit, nil, nil, kT, &e2wuY)
+var srXRE = s(&irXRE, &mrXRE, &t30, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sLNh1 = s(&iLNh1, &mLNh1, nil, kU, &eLNh1)
+var se96M = f("oauth2Credential", &ihIcy, &mhIcy, nil, kT, &ee96M)
+var st7Jf = f("apiKeyCredential", &iP9vx, &mP9vx, nil, kT, &et7Jf)
+var sQBxG = s(&iQBxG, nil, &t31, kt, &eQBxG)
+var sQg6S = s(&iQg6S, &mQg6S, nil, kU, &eQg6S)
+var sgf4Z = f("s3Bucket", &iOLeQ, &mOLeQ, nil, kT, &egf4Z)
+var swX9v = f("firehoseStream", &ivN72, &mvN72, nil, kT, &ewX9v)
+var sbQK4 = s(&ibQK4, &mbQK4, nil, kU, &ebQK4)
+var sKwly = f("auditLog", &isB2K, &msB2K, nil, kT, &eKwly)
+var sBLO0 = s(&iBLO0, nil, &t32, ks, &eBLO0)
+var svN72 = s(&ivN72, &mvN72, nil, kT, &evN72)
+var s0e7J = f("streamName", &ilL6k, nil, nil, ks, &e0e7J)
+var sZ5w8 = s(&iZ5w8, &mZ5w8, nil, ke, &eZ5w8)
+var sOl9S = f("JSON", &pUnit, nil, nil, kT, &eOl9S)
+var sd9TI = f("PARQUET", &pUnit, nil, nil, kT, &ed9TI)
+var sgsCd = s(&igsCd, nil, nil, ks, &egsCd)
+var saRS2 = s(&iaRS2, &maRS2, nil, kT, &eaRS2)
+var sO3S5 = f("arn", &ic9eP, nil, nil, ks, &eO3S5)
+var si7DP = f("appBundleArn", &ic9eP, nil, nil, ks, &ei7DP)
+var swpNS = f("app", &ip8XU, nil, nil, ks, &ewpNS)
+var s7ETk = f("tenantId", &iBooL, nil, nil, ks, &e7ETk)
+var sLxvV = f("createdAt", &iQBxG, nil, &t29, kt, &eLxvV)
+var suIwN = f("updatedAt", &iQBxG, nil, &t29, kt, &euIwN)
+var shXMO = f("state", &iLg8g, &mLg8g, nil, ke, &ehXMO)
+var sG83s = f("ingestionType", &ierxR, &merxR, nil, ke, &eG83s)
+var seTNe = s(&ieTNe, &meTNe, nil, kT, &eeTNe)
+var sASd1 = f("arn", &ic9eP, nil, nil, ks, &eASd1)
+var sVj6z = f("ingestionArn", &ic9eP, nil, nil, ks, &eVj6z)
+var sV9pk = f("processingConfiguration", &is5xT, &ms5xT, nil, kU, &eV9pk)
+var suvIY = f("destinationConfiguration", &ibQK4, &mbQK4, nil, kU, &euvIY)
+var sTbhv = f("status", &iIr51, &mIr51, nil, ke, &eTbhv)
+var sM3I0 = f("statusReason", &pString, nil, nil, ks, &eM3I0)
+var sUtA5 = f("createdAt", &iQBxG, nil, &t29, kt, &eUtA5)
+var su4Ml = f("updatedAt", &iQBxG, nil, &t29, kt, &eu4Ml)
+var s9la8 = s(&i9la8, &m9la8, nil, kL, &e9la8)
+var sxbnA = f("member", &iMsfl, &mMsfl, nil, kT, &exbnA)
+var sIr51 = s(&iIr51, &mIr51, nil, ke, &eIr51)
+var sUmHw = f("ACTIVE", &pUnit, nil, nil, kT, &eUmHw)
+var sOSJf = f("FAILED", &pUnit, nil, nil, kT, &eOSJf)
+var sMsfl = s(&iMsfl, &mMsfl, nil, kT, &eMsfl)
+var s6Bro = f("arn", &ic9eP, nil, nil, ks, &e6Bro)
+var sduCl = s(&iduCl, &mduCl, nil, kL, &eduCl)
+var s4Nl9 = f("member", &iW9jf, &mW9jf, nil, kT, &e4Nl9)
+var sLg8g = s(&iLg8g, &mLg8g, nil, ke, &eLg8g)
+var sl36h = f("ENABLED", &pUnit, nil, nil, kT, &el36h)
+var sAw4C = f("DISABLED", &pUnit, nil, nil, kT, &eAw4C)
+var sW9jf = s(&iW9jf, &mW9jf, nil, kT, &eW9jf)
+var s9QEG = f("arn", &ic9eP, nil, nil, ks, &e9QEG)
+var sSGae = f("app", &ip8XU, nil, nil, ks, &eSGae)
+var sdbJc = f("tenantId", &iBooL, nil, nil, ks, &edbJc)
+var s2D2P = f("state", &iLg8g, &mLg8g, nil, ke, &e2D2P)
+var serxR = s(&ierxR, &merxR, nil, ke, &eerxR)
+var spd2P = f("AUDIT_LOG", &pUnit, nil, nil, kT, &epd2P)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t33, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &iaffA, nil, &t34, ki, &eYgVK)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var shIcy = s(&ihIcy, &mhIcy, nil, kT, &ehIcy)
+var sQ3U6 = f("clientId", &ifC9p, nil, nil, ks, &eQ3U6)
+var s57UM = f("clientSecret", &iTMM5, nil, &t28, ks, &e57UM)
+var shFdq = s(&ihFdq, &mhFdq, nil, ke, &ehFdq)
+var sQzWP = f("ADMIN", &pUnit, nil, nil, kT, &eQzWP)
+var sCq8q = f("ENDUSER", &pUnit, nil, nil, kT, &eCq8q)
+var ss5xT = s(&is5xT, &ms5xT, nil, kU, &es5xT)
+var sDHNC = f("auditLog", &iWFyH, &mWFyH, nil, kT, &eDHNC)
+var sUZnu = s(&iUZnu, nil, nil, ks, &eUZnu)
+var svunP = s(&ivunP, &mvunP, &t35, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var siYaP = s(&iiYaP, &miYaP, nil, ke, &eiYaP)
+var sfoDO = f("IN_PROGRESS", &pUnit, nil, nil, kT, &efoDO)
+var sj9Zf = f("COMPLETED", &pUnit, nil, nil, kT, &ej9Zf)
+var sdz2l = f("FAILED", &pUnit, nil, nil, kT, &edz2l)
+var ssdX6 = f("EXPIRED", &pUnit, nil, nil, kT, &esdX6)
+var sOLeQ = s(&iOLeQ, &mOLeQ, nil, kT, &eOLeQ)
+var siSjF = f("bucketName", &ikVAW, nil, nil, ks, &eiSjF)
+var s1S8X = f("prefix", &ixzAB, nil, nil, ks, &e1S8X)
+var sSd7q = s(&iSd7q, &mSd7q, nil, ke, &eSd7q)
+var st5PH = f("OCSF", &pUnit, nil, nil, kT, &et5PH)
+var sXkgq = f("RAW", &pUnit, nil, nil, kT, &eXkgq)
+var sTMM5 = s(&iTMM5, nil, &t32, ks, &eTMM5)
+var s0a0b = s(&i0a0b, &m0a0b, &t36, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var sxzAB = s(&ixzAB, nil, nil, ks, &exzAB)
+var sfC9p = s(&ifC9p, nil, nil, ks, &efC9p)
+var sp8XU = s(&ip8XU, nil, nil, ks, &ep8XU)
+var skVAW = s(&ikVAW, nil, nil, ks, &ekVAW)
+var slL6k = s(&ilL6k, nil, nil, ks, &elL6k)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var se0B1 = s(&ie0B1, &me0B1, nil, kT, &ee0B1)
+var sBbce = f("errorCode", &pString, nil, nil, ks, &eBbce)
+var sKziT = f("errorMessage", &pString, nil, nil, ks, &eKziT)
+var sCoXV = s(&iCoXV, &mCoXV, nil, kL, &eCoXV)
+var sOQH4 = f("member", &iInXU, nil, nil, ks, &eOQH4)
+var st4tu = s(&it4tu, &mt4tu, nil, kT, &et4tu)
+var s6fXI = f("tenantIdentifier", &iBooL, nil, nil, ks, &e6fXI)
+var s3NK4 = f("tenantDisplayName", &ifC9p, nil, nil, ks, &e3NK4)
+var sBooL = s(&iBooL, nil, nil, ks, &eBooL)
+var sOkKV = s(&iOkKV, &mOkKV, &t37, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &pString, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &iaffA, nil, &t34, ki, &ezMF9)
+var sUtFN = s(&iUtFN, &mUtFN, nil, kT, &eUtFN)
+var s0FR4 = f("app", &ip8XU, nil, nil, ks, &e0FR4)
+var sh3js = f("tenantId", &iBooL, nil, nil, ks, &eh3js)
+var sb5LS = f("tenantDisplayName", &ifC9p, nil, nil, ks, &eb5LS)
+var sW5VR = f("taskId", &iInXU, nil, nil, ks, &eW5VR)
+var s6Epp = f("resultStatus", &iiYaP, &miYaP, nil, ke, &e6Epp)
+var s2AcL = f("email", &iBLO0, nil, &t28, ks, &e2AcL)
+var sOYMG = f("userId", &iTMM5, nil, &t28, ks, &eOYMG)
+var sgJI3 = f("userFullName", &iTMM5, nil, &t28, ks, &egJI3)
+var sfvWh = f("userFirstName", &iTMM5, nil, &t28, ks, &efvWh)
+var sZfN1 = f("userLastName", &iTMM5, nil, &t28, ks, &eZfN1)
+var sPM2X = f("userStatus", &pString, nil, nil, ks, &ePM2X)
+var sqsi5 = f("taskError", &ie0B1, &me0B1, nil, kT, &eqsi5)
+var sgnHm = s(&ignHm, &mgnHm, nil, kL, &egnHm)
+var syIzz = f("member", &iUtFN, &mUtFN, nil, kT, &eyIzz)
+var saXCo = s(&iaXCo, &maXCo, nil, kT, &eaXCo)
+var sY9jb = f("app", &ip8XU, nil, nil, ks, &eY9jb)
+var saLEM = f("tenantId", &iBooL, nil, nil, ks, &eaLEM)
+var s9ZW7 = f("taskId", &iInXU, nil, nil, ks, &e9ZW7)
+var shsGA = f("error", &ie0B1, &me0B1, nil, kT, &ehsGA)
+var sJXYB = s(&iJXYB, &mJXYB, nil, kL, &eJXYB)
+var sPyKl = f("member", &iaXCo, &maXCo, nil, kT, &ePyKl)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var sOfYK = s(&iOfYK, &mOfYK, &t38, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var spL8B = s(&ipL8B, &mpL8B, nil, kT, &epL8B)
+var sY6v8 = f("appBundleIdentifier", &igsCd, nil, nil, ks, &eY6v8)
+var sMuzx = f("taskIdList", &iCoXV, &mCoXV, nil, kL, &eMuzx)
+var suxa9 = s(&iuxa9, &muxa9, nil, kT, &euxa9)
+var s0uqH = f("userAccessResultsList", &ignHm, &mgnHm, nil, kL, &e0uqH)
+var szs70 = s(&izs70, &mzs70, nil, kT, &ezs70)
+var sxejO = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &exejO)
+var slvaB = f("appAuthorizationIdentifier", &igsCd, nil, &t39, ks, &elvaB)
+var sNNID = f("authRequest", &itjwr, &mtjwr, nil, kT, &eNNID)
+var sgy1E = s(&igy1E, &mgy1E, nil, kT, &egy1E)
+var sP8Ix = f("appAuthorizationSummary", &iy8dq, &my8dq, nil, kT, &eP8Ix)
+var sBuzh = s(&iBuzh, &mBuzh, nil, kT, &eBuzh)
+var s9trM = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &e9trM)
+var sZdas = f("app", &ip8XU, nil, nil, ks, &eZdas)
+var sZEqI = f("credential", &iLNh1, &mLNh1, nil, kU, &eZEqI)
+var sn3vr = f("tenant", &it4tu, &mt4tu, nil, kT, &en3vr)
+var stLEc = f("authType", &ioJTG, &moJTG, nil, ke, &etLEc)
+var s7VDb = f("clientToken", &iInXU, nil, nil, ks, &e7VDb)
+var sa6qu = f("tags", &ivT8A, &mvT8A, nil, kL, &ea6qu)
+var sjeqA = s(&ijeqA, &mjeqA, nil, kT, &ejeqA)
+var sVZyz = f("appAuthorization", &iF0ay, &mF0ay, nil, kT, &eVZyz)
+var sUbGv = s(&iUbGv, &mUbGv, nil, kT, &eUbGv)
+var s8UKv = f("clientToken", &iInXU, nil, nil, ks, &e8UKv)
+var sDOkD = f("customerManagedKeyIdentifier", &igsCd, nil, nil, ks, &eDOkD)
+var sfKpU = f("tags", &ivT8A, &mvT8A, nil, kL, &efKpU)
+var sK5ph = s(&iK5ph, &mK5ph, nil, kT, &eK5ph)
+var sGutS = f("appBundle", &i4wAW, &m4wAW, nil, kT, &eGutS)
+var sAQEZ = s(&iAQEZ, &mAQEZ, nil, kT, &eAQEZ)
+var saSOb = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &eaSOb)
+var scZFP = f("ingestionIdentifier", &igsCd, nil, &t39, ks, &ecZFP)
+var sWXTQ = f("processingConfiguration", &is5xT, &ms5xT, nil, kU, &eWXTQ)
+var stsMi = f("destinationConfiguration", &ibQK4, &mbQK4, nil, kU, &etsMi)
+var s2st8 = f("clientToken", &iInXU, nil, nil, ks, &e2st8)
+var sdB82 = f("tags", &ivT8A, &mvT8A, nil, kL, &edB82)
+var sOMzI = s(&iOMzI, &mOMzI, nil, kT, &eOMzI)
+var s07rG = f("ingestionDestination", &ieTNe, &meTNe, nil, kT, &e07rG)
+var s8uAz = s(&i8uAz, &m8uAz, nil, kT, &e8uAz)
+var snWoe = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &enWoe)
+var s3d5F = f("app", &ip8XU, nil, nil, ks, &e3d5F)
+var s1TTB = f("tenantId", &iBooL, nil, nil, ks, &e1TTB)
+var sLeg2 = f("ingestionType", &ierxR, &merxR, nil, ke, &eLeg2)
+var sVDtI = f("clientToken", &iInXU, nil, nil, ks, &eVDtI)
+var sANCM = f("tags", &ivT8A, &mvT8A, nil, kL, &eANCM)
+var sZmuZ = s(&iZmuZ, &mZmuZ, nil, kT, &eZmuZ)
+var slYPN = f("ingestion", &iaRS2, &maRS2, nil, kT, &elYPN)
+var sfmUl = s(&ifmUl, &mfmUl, nil, kT, &efmUl)
+var shrfT = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &ehrfT)
+var sRUGu = f("appAuthorizationIdentifier", &igsCd, nil, &t39, ks, &eRUGu)
+var skEdx = s(&ikEdx, nil, nil, kT, &ekEdx)
+var s9ilx = s(&i9ilx, &m9ilx, nil, kT, &e9ilx)
+var sC74m = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &eC74m)
+var syMQX = s(&iyMQX, nil, nil, kT, &eyMQX)
+var shkiw = s(&ihkiw, &mhkiw, nil, kT, &ehkiw)
+var slg2w = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &elg2w)
+var sI0fP = f("ingestionIdentifier", &igsCd, nil, &t39, ks, &eI0fP)
+var sAiTn = f("ingestionDestinationIdentifier", &igsCd, nil, &t39, ks, &eAiTn)
+var sRICQ = s(&iRICQ, nil, nil, kT, &eRICQ)
+var scn6Z = s(&icn6Z, &mcn6Z, nil, kT, &ecn6Z)
+var s5oRE = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &e5oRE)
+var smKW0 = f("ingestionIdentifier", &igsCd, nil, &t39, ks, &emKW0)
+var sY8xz = s(&iY8xz, nil, nil, kT, &eY8xz)
+var sAKC7 = s(&iAKC7, &mAKC7, nil, kT, &eAKC7)
+var scxZ9 = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &ecxZ9)
+var srut6 = f("appAuthorizationIdentifier", &igsCd, nil, &t39, ks, &erut6)
+var snBss = s(&inBss, &mnBss, nil, kT, &enBss)
+var sojgQ = f("appAuthorization", &iF0ay, &mF0ay, nil, kT, &eojgQ)
+var saZXj = s(&iaZXj, &maZXj, nil, kT, &eaZXj)
+var sqfIX = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &eqfIX)
+var sj2JI = s(&ij2JI, &mj2JI, nil, kT, &ej2JI)
+var sU9f8 = f("appBundle", &i4wAW, &m4wAW, nil, kT, &eU9f8)
+var snlT0 = s(&inlT0, &mnlT0, nil, kT, &enlT0)
+var sDSt2 = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &eDSt2)
+var sbPkY = f("ingestionIdentifier", &igsCd, nil, &t39, ks, &ebPkY)
+var sviy2 = f("ingestionDestinationIdentifier", &igsCd, nil, &t39, ks, &eviy2)
+var sTYA3 = s(&iTYA3, &mTYA3, nil, kT, &eTYA3)
+var s0c3K = f("ingestionDestination", &ieTNe, &meTNe, nil, kT, &e0c3K)
+var s9kWF = s(&i9kWF, &m9kWF, nil, kT, &e9kWF)
+var sNpjU = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &eNpjU)
+var szOaE = f("ingestionIdentifier", &igsCd, nil, &t39, ks, &ezOaE)
+var sj0Cz = s(&ij0Cz, &mj0Cz, nil, kT, &ej0Cz)
+var sGEAU = f("ingestion", &iaRS2, &maRS2, nil, kT, &eGEAU)
+var s0c6E = s(&i0c6E, &m0c6E, nil, kT, &e0c6E)
+var sSZ9y = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &eSZ9y)
+var s4fkY = f("maxResults", &iXYwW, nil, &t40, ki, &e4fkY)
+var sdIRo = f("nextToken", &ifC9p, nil, &t41, ks, &edIRo)
+var sXW8a = s(&iXW8a, &mXW8a, nil, kT, &eXW8a)
+var sSq9I = f("appAuthorizationSummaryList", &iP8zw, &mP8zw, nil, kL, &eSq9I)
+var sUdxJ = f("nextToken", &ifC9p, nil, nil, ks, &eUdxJ)
+var smz2T = s(&imz2T, &mmz2T, nil, kT, &emz2T)
+var sDPc8 = f("maxResults", &iXYwW, nil, &t40, ki, &eDPc8)
+var scgff = f("nextToken", &ifC9p, nil, &t41, ks, &ecgff)
+var s8Xx8 = s(&i8Xx8, &m8Xx8, nil, kT, &e8Xx8)
+var sDVMv = f("appBundleSummaryList", &iTs0a, &mTs0a, nil, kL, &eDVMv)
+var sutJM = f("nextToken", &ifC9p, nil, nil, ks, &eutJM)
+var sNDTT = s(&iNDTT, &mNDTT, nil, kT, &eNDTT)
+var sQyEB = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &eQyEB)
+var sNhEF = f("ingestionIdentifier", &igsCd, nil, &t39, ks, &eNhEF)
+var sFktr = f("maxResults", &iXYwW, nil, &t40, ki, &eFktr)
+var sObYZ = f("nextToken", &pString, nil, &t41, ks, &eObYZ)
+var sx1uA = s(&ix1uA, &mx1uA, nil, kT, &ex1uA)
+var sUzyH = f("ingestionDestinations", &i9la8, &m9la8, nil, kL, &eUzyH)
+var s2CpG = f("nextToken", &pString, nil, nil, ks, &e2CpG)
+var seMSE = s(&ieMSE, &meMSE, nil, kT, &eeMSE)
+var sWVwt = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &eWVwt)
+var sMopX = f("maxResults", &iXYwW, nil, &t40, ki, &eMopX)
+var sJoPw = f("nextToken", &pString, nil, &t41, ks, &eJoPw)
+var sM1YO = s(&iM1YO, &mM1YO, nil, kT, &eM1YO)
+var sJQp1 = f("ingestions", &iduCl, &mduCl, nil, kL, &eJQp1)
+var soCWH = f("nextToken", &pString, nil, nil, ks, &eoCWH)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ic9eP, nil, &t39, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ivT8A, &mvT8A, nil, kL, &eHWdi)
+var s9XaG = s(&i9XaG, &m9XaG, nil, kT, &e9XaG)
+var sE5kf = f("ingestionIdentifier", &igsCd, nil, &t39, ks, &eE5kf)
+var sv9Af = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &ev9Af)
+var s3Qkm = s(&i3Qkm, nil, nil, kT, &e3Qkm)
+var szAdA = s(&izAdA, &mzAdA, nil, kT, &ezAdA)
+var sOjwc = f("appBundleIdentifier", &igsCd, nil, nil, ks, &eOjwc)
+var ssIx9 = f("email", &iBLO0, nil, &t28, ks, &esIx9)
+var sYsm0 = s(&iYsm0, &mYsm0, nil, kT, &eYsm0)
+var sCEaG = f("userAccessTasksList", &iJXYB, &mJXYB, nil, kL, &eCEaG)
+var stiU0 = s(&itiU0, &mtiU0, nil, kT, &etiU0)
+var sIbIQ = f("ingestionIdentifier", &igsCd, nil, &t39, ks, &eIbIQ)
+var s9hm3 = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &e9hm3)
+var sSpK5 = s(&iSpK5, nil, nil, kT, &eSpK5)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ic9eP, nil, &t39, ks, &eyYnI)
+var sTwZT = f("tags", &ivT8A, &mvT8A, nil, kL, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ic9eP, nil, &t39, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t42, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var srayB = s(&irayB, &mrayB, nil, kT, &erayB)
+var snkEK = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &enkEK)
+var sG4X6 = f("appAuthorizationIdentifier", &igsCd, nil, &t39, ks, &eG4X6)
+var ssmc3 = f("credential", &iLNh1, &mLNh1, nil, kU, &esmc3)
+var shr34 = f("tenant", &it4tu, &mt4tu, nil, kT, &ehr34)
+var s3vfY = s(&i3vfY, &m3vfY, nil, kT, &e3vfY)
+var sduXG = f("appAuthorization", &iF0ay, &mF0ay, nil, kT, &eduXG)
+var sFceC = s(&iFceC, &mFceC, nil, kT, &eFceC)
+var s8mdO = f("appBundleIdentifier", &igsCd, nil, &t39, ks, &e8mdO)
+var saO9e = f("ingestionIdentifier", &igsCd, nil, &t39, ks, &eaO9e)
+var ssX1x = f("ingestionDestinationIdentifier", &igsCd, nil, &t39, ks, &esX1x)
+var sIaJq = f("destinationConfiguration", &ibQK4, &mbQK4, nil, kU, &eIaJq)
+var sEyUO = s(&iEyUO, &mEyUO, nil, kT, &eEyUO)
+var shtiv = f("ingestionDestination", &ieTNe, &meTNe, nil, kT, &ehtiv)
+
+var BatchGetUserAccessTasks = &sUwye
+
+var ConnectAppAuthorization = &sWKhp
+
+var CreateAppAuthorization = &snYsg
+
+var CreateAppBundle = &sQea6
+
+var CreateIngestion = &sXE0x
+
+var CreateIngestionDestination = &syh0K
+
+var DeleteAppAuthorization = &sfvx7
+
+var DeleteAppBundle = &s5aIc
+
+var DeleteIngestion = &s83gY
+
+var DeleteIngestionDestination = &sDS8C
+
+var GetAppAuthorization = &sYRAW
+
+var GetAppBundle = &sbreb
+
+var GetIngestion = &skKJK
+
+var GetIngestionDestination = &spqzU
+
+var ListAppAuthorizations = &sofil
+
+var ListAppBundles = &st5UC
+
+var ListIngestionDestinations = &s7ste
+
+var ListIngestions = &sf3YU
+
+var ListTagsForResource = &sM9Sf
+
+var StartIngestion = &s0LvD
+
+var StartUserAccessTasks = &sJMtU
+
+var StopIngestion = &sEbwP
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAppAuthorization = &skxIy
+
+var UpdateIngestionDestination = &sng86
+
+var _FabricFrontEndService = &sdeyt
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var ApiKeyCredential = &sP9vx
+var ApiKeyCredential_apiKey = &s0vEl
+
+var AppAuthorization = &sF0ay
+var AppAuthorization_appAuthorizationArn = &spmOD
+var AppAuthorization_appBundleArn = &s43Um
+var AppAuthorization_app = &sKYUT
+var AppAuthorization_tenant = &sN4le
+var AppAuthorization_authType = &sDWg1
+var AppAuthorization_status = &sFPcM
+var AppAuthorization_createdAt = &sTa6B
+var AppAuthorization_updatedAt = &s5Lrq
+var AppAuthorization_persona = &sAvCS
+var AppAuthorization_authUrl = &sRBIR
+
+var AppAuthorizationStatus = &snb88
+var AppAuthorizationStatus_PENDING_CONNECT = &seEHO
+var AppAuthorizationStatus_CONNECTED = &sVidz
+var AppAuthorizationStatus_CONNECTION_VALIDATION_FAILED = &skpRE
+var AppAuthorizationStatus_TOKEN_AUTO_ROTATION_FAILED = &soqoz
+
+var AppAuthorizationSummary = &sy8dq
+var AppAuthorizationSummary_appAuthorizationArn = &sHKr3
+var AppAuthorizationSummary_appBundleArn = &sBLqB
+var AppAuthorizationSummary_app = &shzEE
+var AppAuthorizationSummary_tenant = &sNZPH
+var AppAuthorizationSummary_status = &sSfeJ
+var AppAuthorizationSummary_updatedAt = &s3zFd
+
+var _AppAuthorizationSummaryList = &sP8zw
+var _AppAuthorizationSummaryList_member = &sCptV
+
+var AppBundle = &s4wAW
+var AppBundle_arn = &sKyUH
+var AppBundle_customerManagedKeyArn = &smVUr
+
+var AppBundleSummary = &sxKof
+var AppBundleSummary_arn = &sttsp
+
+var _AppBundleSummaryList = &sTs0a
+var _AppBundleSummaryList_member = &smJ6y
+
+var _Arn = &sc9eP
+
+var AuditLogDestinationConfiguration = &ssB2K
+var AuditLogDestinationConfiguration_destination = &sYkiz
+
+var AuditLogProcessingConfiguration = &sWFyH
+var AuditLogProcessingConfiguration_schema = &sba0V
+var AuditLogProcessingConfiguration_format = &sEvor
+
+var AuthRequest = &stjwr
+var AuthRequest_redirectUri = &sXaov
+var AuthRequest_code = &sMSZv
+
+var AuthType = &soJTG
+var AuthType_OAUTH2 = &sNtb8
+var AuthType_API_KEY = &s2wuY
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var Credential = &sLNh1
+var Credential_oauth2Credential = &se96M
+var Credential_apiKeyCredential = &st7Jf
+
+var _DateTime = &sQBxG
+
+var Destination = &sQg6S
+var Destination_s3Bucket = &sgf4Z
+var Destination_firehoseStream = &swX9v
+
+var DestinationConfiguration = &sbQK4
+var DestinationConfiguration_auditLog = &sKwly
+
+var _Email = &sBLO0
+
+var FirehoseStream = &svN72
+var FirehoseStream_streamName = &s0e7J
+
+var Format = &sZ5w8
+var Format_JSON = &sOl9S
+var Format_PARQUET = &sd9TI
+
+var _Identifier = &sgsCd
+
+var Ingestion = &saRS2
+var Ingestion_arn = &sO3S5
+var Ingestion_appBundleArn = &si7DP
+var Ingestion_app = &swpNS
+var Ingestion_tenantId = &s7ETk
+var Ingestion_createdAt = &sLxvV
+var Ingestion_updatedAt = &suIwN
+var Ingestion_state = &shXMO
+var Ingestion_ingestionType = &sG83s
+
+var IngestionDestination = &seTNe
+var IngestionDestination_arn = &sASd1
+var IngestionDestination_ingestionArn = &sVj6z
+var IngestionDestination_processingConfiguration = &sV9pk
+var IngestionDestination_destinationConfiguration = &suvIY
+var IngestionDestination_status = &sTbhv
+var IngestionDestination_statusReason = &sM3I0
+var IngestionDestination_createdAt = &sUtA5
+var IngestionDestination_updatedAt = &su4Ml
+
+var _IngestionDestinationList = &s9la8
+var _IngestionDestinationList_member = &sxbnA
+
+var IngestionDestinationStatus = &sIr51
+var IngestionDestinationStatus_ACTIVE = &sUmHw
+var IngestionDestinationStatus_FAILED = &sOSJf
+
+var IngestionDestinationSummary = &sMsfl
+var IngestionDestinationSummary_arn = &s6Bro
+
+var _IngestionList = &sduCl
+var _IngestionList_member = &s4Nl9
+
+var IngestionState = &sLg8g
+var IngestionState_ENABLED = &sl36h
+var IngestionState_DISABLED = &sAw4C
+
+var IngestionSummary = &sW9jf
+var IngestionSummary_arn = &s9QEG
+var IngestionSummary_app = &sSGae
+var IngestionSummary_tenantId = &sdbJc
+var IngestionSummary_state = &s2D2P
+
+var IngestionType = &serxR
+var IngestionType_AUDIT_LOG = &spd2P
+
+var _Integer = &saffA
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var _MaxResults = &sXYwW
+
+var Oauth2Credential = &shIcy
+var Oauth2Credential_clientId = &sQ3U6
+var Oauth2Credential_clientSecret = &s57UM
+
+var Persona = &shFdq
+var Persona_ADMIN = &sQzWP
+var Persona_ENDUSER = &sCq8q
+
+var ProcessingConfiguration = &ss5xT
+var ProcessingConfiguration_auditLog = &sDHNC
+
+var _RedirectUri = &sUZnu
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var ResultStatus = &siYaP
+var ResultStatus_IN_PROGRESS = &sfoDO
+var ResultStatus_COMPLETED = &sj9Zf
+var ResultStatus_FAILED = &sdz2l
+var ResultStatus_EXPIRED = &ssdX6
+
+var S3Bucket = &sOLeQ
+var S3Bucket_bucketName = &siSjF
+var S3Bucket_prefix = &s1S8X
+
+var Schema = &sSd7q
+var Schema_OCSF = &st5PH
+var Schema_RAW = &sXkgq
+
+var _SensitiveString2048 = &sTMM5
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _String120 = &sxzAB
+
+var _String2048 = &sfC9p
+
+var _String255 = &sp8XU
+
+var _String63 = &skVAW
+
+var _String64 = &slL6k
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TaskError = &se0B1
+var TaskError_errorCode = &sBbce
+var TaskError_errorMessage = &sKziT
+
+var _TaskIdList = &sCoXV
+var _TaskIdList_member = &sOQH4
+
+var Tenant = &st4tu
+var Tenant_tenantIdentifier = &s6fXI
+var Tenant_tenantDisplayName = &s3NK4
+
+var _TenantIdentifier = &sBooL
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var UserAccessResultItem = &sUtFN
+var UserAccessResultItem_app = &s0FR4
+var UserAccessResultItem_tenantId = &sh3js
+var UserAccessResultItem_tenantDisplayName = &sb5LS
+var UserAccessResultItem_taskId = &sW5VR
+var UserAccessResultItem_resultStatus = &s6Epp
+var UserAccessResultItem_email = &s2AcL
+var UserAccessResultItem_userId = &sOYMG
+var UserAccessResultItem_userFullName = &sgJI3
+var UserAccessResultItem_userFirstName = &sfvWh
+var UserAccessResultItem_userLastName = &sZfN1
+var UserAccessResultItem_userStatus = &sPM2X
+var UserAccessResultItem_taskError = &sqsi5
+
+var _UserAccessResultsList = &sgnHm
+var _UserAccessResultsList_member = &syIzz
+
+var UserAccessTaskItem = &saXCo
+var UserAccessTaskItem_app = &sY9jb
+var UserAccessTaskItem_tenantId = &saLEM
+var UserAccessTaskItem_taskId = &s9ZW7
+var UserAccessTaskItem_error = &shsGA
+
+var _UserAccessTasksList = &sJXYB
+var _UserAccessTasksList_member = &sPyKl
+
+var _UUID = &sInXU
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+
+var BatchGetUserAccessTasksRequest = &spL8B
+var BatchGetUserAccessTasksRequest_appBundleIdentifier = &sY6v8
+var BatchGetUserAccessTasksRequest_taskIdList = &sMuzx
+
+var BatchGetUserAccessTasksResponse = &suxa9
+var BatchGetUserAccessTasksResponse_userAccessResultsList = &s0uqH
+
+var ConnectAppAuthorizationRequest = &szs70
+var ConnectAppAuthorizationRequest_appBundleIdentifier = &sxejO
+var ConnectAppAuthorizationRequest_appAuthorizationIdentifier = &slvaB
+var ConnectAppAuthorizationRequest_authRequest = &sNNID
+
+var ConnectAppAuthorizationResponse = &sgy1E
+var ConnectAppAuthorizationResponse_appAuthorizationSummary = &sP8Ix
+
+var CreateAppAuthorizationRequest = &sBuzh
+var CreateAppAuthorizationRequest_appBundleIdentifier = &s9trM
+var CreateAppAuthorizationRequest_app = &sZdas
+var CreateAppAuthorizationRequest_credential = &sZEqI
+var CreateAppAuthorizationRequest_tenant = &sn3vr
+var CreateAppAuthorizationRequest_authType = &stLEc
+var CreateAppAuthorizationRequest_clientToken = &s7VDb
+var CreateAppAuthorizationRequest_tags = &sa6qu
+
+var CreateAppAuthorizationResponse = &sjeqA
+var CreateAppAuthorizationResponse_appAuthorization = &sVZyz
+
+var CreateAppBundleRequest = &sUbGv
+var CreateAppBundleRequest_clientToken = &s8UKv
+var CreateAppBundleRequest_customerManagedKeyIdentifier = &sDOkD
+var CreateAppBundleRequest_tags = &sfKpU
+
+var CreateAppBundleResponse = &sK5ph
+var CreateAppBundleResponse_appBundle = &sGutS
+
+var CreateIngestionDestinationRequest = &sAQEZ
+var CreateIngestionDestinationRequest_appBundleIdentifier = &saSOb
+var CreateIngestionDestinationRequest_ingestionIdentifier = &scZFP
+var CreateIngestionDestinationRequest_processingConfiguration = &sWXTQ
+var CreateIngestionDestinationRequest_destinationConfiguration = &stsMi
+var CreateIngestionDestinationRequest_clientToken = &s2st8
+var CreateIngestionDestinationRequest_tags = &sdB82
+
+var CreateIngestionDestinationResponse = &sOMzI
+var CreateIngestionDestinationResponse_ingestionDestination = &s07rG
+
+var CreateIngestionRequest = &s8uAz
+var CreateIngestionRequest_appBundleIdentifier = &snWoe
+var CreateIngestionRequest_app = &s3d5F
+var CreateIngestionRequest_tenantId = &s1TTB
+var CreateIngestionRequest_ingestionType = &sLeg2
+var CreateIngestionRequest_clientToken = &sVDtI
+var CreateIngestionRequest_tags = &sANCM
+
+var CreateIngestionResponse = &sZmuZ
+var CreateIngestionResponse_ingestion = &slYPN
+
+var DeleteAppAuthorizationRequest = &sfmUl
+var DeleteAppAuthorizationRequest_appBundleIdentifier = &shrfT
+var DeleteAppAuthorizationRequest_appAuthorizationIdentifier = &sRUGu
+
+var DeleteAppAuthorizationResponse = &skEdx
+
+var DeleteAppBundleRequest = &s9ilx
+var DeleteAppBundleRequest_appBundleIdentifier = &sC74m
+
+var DeleteAppBundleResponse = &syMQX
+
+var DeleteIngestionDestinationRequest = &shkiw
+var DeleteIngestionDestinationRequest_appBundleIdentifier = &slg2w
+var DeleteIngestionDestinationRequest_ingestionIdentifier = &sI0fP
+var DeleteIngestionDestinationRequest_ingestionDestinationIdentifier = &sAiTn
+
+var DeleteIngestionDestinationResponse = &sRICQ
+
+var DeleteIngestionRequest = &scn6Z
+var DeleteIngestionRequest_appBundleIdentifier = &s5oRE
+var DeleteIngestionRequest_ingestionIdentifier = &smKW0
+
+var DeleteIngestionResponse = &sY8xz
+
+var GetAppAuthorizationRequest = &sAKC7
+var GetAppAuthorizationRequest_appBundleIdentifier = &scxZ9
+var GetAppAuthorizationRequest_appAuthorizationIdentifier = &srut6
+
+var GetAppAuthorizationResponse = &snBss
+var GetAppAuthorizationResponse_appAuthorization = &sojgQ
+
+var GetAppBundleRequest = &saZXj
+var GetAppBundleRequest_appBundleIdentifier = &sqfIX
+
+var GetAppBundleResponse = &sj2JI
+var GetAppBundleResponse_appBundle = &sU9f8
+
+var GetIngestionDestinationRequest = &snlT0
+var GetIngestionDestinationRequest_appBundleIdentifier = &sDSt2
+var GetIngestionDestinationRequest_ingestionIdentifier = &sbPkY
+var GetIngestionDestinationRequest_ingestionDestinationIdentifier = &sviy2
+
+var GetIngestionDestinationResponse = &sTYA3
+var GetIngestionDestinationResponse_ingestionDestination = &s0c3K
+
+var GetIngestionRequest = &s9kWF
+var GetIngestionRequest_appBundleIdentifier = &sNpjU
+var GetIngestionRequest_ingestionIdentifier = &szOaE
+
+var GetIngestionResponse = &sj0Cz
+var GetIngestionResponse_ingestion = &sGEAU
+
+var ListAppAuthorizationsRequest = &s0c6E
+var ListAppAuthorizationsRequest_appBundleIdentifier = &sSZ9y
+var ListAppAuthorizationsRequest_maxResults = &s4fkY
+var ListAppAuthorizationsRequest_nextToken = &sdIRo
+
+var ListAppAuthorizationsResponse = &sXW8a
+var ListAppAuthorizationsResponse_appAuthorizationSummaryList = &sSq9I
+var ListAppAuthorizationsResponse_nextToken = &sUdxJ
+
+var ListAppBundlesRequest = &smz2T
+var ListAppBundlesRequest_maxResults = &sDPc8
+var ListAppBundlesRequest_nextToken = &scgff
+
+var ListAppBundlesResponse = &s8Xx8
+var ListAppBundlesResponse_appBundleSummaryList = &sDVMv
+var ListAppBundlesResponse_nextToken = &sutJM
+
+var ListIngestionDestinationsRequest = &sNDTT
+var ListIngestionDestinationsRequest_appBundleIdentifier = &sQyEB
+var ListIngestionDestinationsRequest_ingestionIdentifier = &sNhEF
+var ListIngestionDestinationsRequest_maxResults = &sFktr
+var ListIngestionDestinationsRequest_nextToken = &sObYZ
+
+var ListIngestionDestinationsResponse = &sx1uA
+var ListIngestionDestinationsResponse_ingestionDestinations = &sUzyH
+var ListIngestionDestinationsResponse_nextToken = &s2CpG
+
+var ListIngestionsRequest = &seMSE
+var ListIngestionsRequest_appBundleIdentifier = &sWVwt
+var ListIngestionsRequest_maxResults = &sMopX
+var ListIngestionsRequest_nextToken = &sJoPw
+
+var ListIngestionsResponse = &sM1YO
+var ListIngestionsResponse_ingestions = &sJQp1
+var ListIngestionsResponse_nextToken = &soCWH
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var StartIngestionRequest = &s9XaG
+var StartIngestionRequest_ingestionIdentifier = &sE5kf
+var StartIngestionRequest_appBundleIdentifier = &sv9Af
+
+var StartIngestionResponse = &s3Qkm
+
+var StartUserAccessTasksRequest = &szAdA
+var StartUserAccessTasksRequest_appBundleIdentifier = &sOjwc
+var StartUserAccessTasksRequest_email = &ssIx9
+
+var StartUserAccessTasksResponse = &sYsm0
+var StartUserAccessTasksResponse_userAccessTasksList = &sCEaG
+
+var StopIngestionRequest = &stiU0
+var StopIngestionRequest_ingestionIdentifier = &sIbIQ
+var StopIngestionRequest_appBundleIdentifier = &s9hm3
+
+var StopIngestionResponse = &sSpK5
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAppAuthorizationRequest = &srayB
+var UpdateAppAuthorizationRequest_appBundleIdentifier = &snkEK
+var UpdateAppAuthorizationRequest_appAuthorizationIdentifier = &sG4X6
+var UpdateAppAuthorizationRequest_credential = &ssmc3
+var UpdateAppAuthorizationRequest_tenant = &shr34
+
+var UpdateAppAuthorizationResponse = &s3vfY
+var UpdateAppAuthorizationResponse_appAuthorization = &sduXG
+
+var UpdateIngestionDestinationRequest = &sFceC
+var UpdateIngestionDestinationRequest_appBundleIdentifier = &s8mdO
+var UpdateIngestionDestinationRequest_ingestionIdentifier = &saO9e
+var UpdateIngestionDestinationRequest_ingestionDestinationIdentifier = &ssX1x
+var UpdateIngestionDestinationRequest_destinationConfiguration = &sIaJq
+
+var UpdateIngestionDestinationResponse = &sEyUO
+var UpdateIngestionDestinationResponse_ingestionDestination = &shtiv
+
+var FabricFrontEndService = &smithy.ServiceSchema{Schema: &sdeyt, Version: "2023-05-19"}

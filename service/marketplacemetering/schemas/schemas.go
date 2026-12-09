@@ -7,565 +7,521 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchMeterUsage                                 smithy.SchemaExtensions
-	eMeterUsage                                      smithy.SchemaExtensions
-	eRegisterUsage                                   smithy.SchemaExtensions
-	eResolveCustomer                                 smithy.SchemaExtensions
-	e_AWSMPMeteringService                           smithy.SchemaExtensions
-	e_AgreementId                                    smithy.SchemaExtensions
-	e_AllocatedUsageQuantity                         smithy.SchemaExtensions
-	e_AllocatedUsageQuantityAsDecimalString          smithy.SchemaExtensions
-	e_Boolean                                        smithy.SchemaExtensions
-	e_ClientToken                                    smithy.SchemaExtensions
-	e_CustomerAWSAccountId                           smithy.SchemaExtensions
-	e_CustomerIdentifier                             smithy.SchemaExtensions
-	eCustomerNotEntitledException                    smithy.SchemaExtensions
-	eCustomerNotEntitledException_message            smithy.SchemaExtensions
-	eDisabledApiException                            smithy.SchemaExtensions
-	eDisabledApiException_message                    smithy.SchemaExtensions
-	eDuplicateRequestException                       smithy.SchemaExtensions
-	eDuplicateRequestException_message               smithy.SchemaExtensions
-	e_errorMessage                                   smithy.SchemaExtensions
-	eExpiredTokenException                           smithy.SchemaExtensions
-	eExpiredTokenException_message                   smithy.SchemaExtensions
-	eIdempotencyConflictException                    smithy.SchemaExtensions
-	eIdempotencyConflictException_message            smithy.SchemaExtensions
-	eInternalServiceErrorException                   smithy.SchemaExtensions
-	eInternalServiceErrorException_message           smithy.SchemaExtensions
-	eInvalidCustomerIdentifierException              smithy.SchemaExtensions
-	eInvalidCustomerIdentifierException_message      smithy.SchemaExtensions
-	eInvalidEndpointRegionException                  smithy.SchemaExtensions
-	eInvalidEndpointRegionException_message          smithy.SchemaExtensions
-	eInvalidLicenseException                         smithy.SchemaExtensions
-	eInvalidLicenseException_message                 smithy.SchemaExtensions
-	eInvalidProductCodeException                     smithy.SchemaExtensions
-	eInvalidProductCodeException_message             smithy.SchemaExtensions
-	eInvalidPublicKeyVersionException                smithy.SchemaExtensions
-	eInvalidPublicKeyVersionException_message        smithy.SchemaExtensions
-	eInvalidRegionException                          smithy.SchemaExtensions
-	eInvalidRegionException_message                  smithy.SchemaExtensions
-	eInvalidTagException                             smithy.SchemaExtensions
-	eInvalidTagException_message                     smithy.SchemaExtensions
-	eInvalidTokenException                           smithy.SchemaExtensions
-	eInvalidTokenException_message                   smithy.SchemaExtensions
-	eInvalidUsageAllocationsException                smithy.SchemaExtensions
-	eInvalidUsageAllocationsException_message        smithy.SchemaExtensions
-	eInvalidUsageDimensionException                  smithy.SchemaExtensions
-	eInvalidUsageDimensionException_message          smithy.SchemaExtensions
-	e_LicenseArn                                     smithy.SchemaExtensions
-	eMetadata                                        smithy.SchemaExtensions
-	eMetadata_AgreementId                            smithy.SchemaExtensions
-	e_Nonce                                          smithy.SchemaExtensions
-	e_NonEmptyString                                 smithy.SchemaExtensions
-	ePlatformNotSupportedException                   smithy.SchemaExtensions
-	ePlatformNotSupportedException_message           smithy.SchemaExtensions
-	e_ProductCode                                    smithy.SchemaExtensions
-	e_String                                         smithy.SchemaExtensions
-	eTag                                             smithy.SchemaExtensions
-	eTag_Key                                         smithy.SchemaExtensions
-	eTag_Value                                       smithy.SchemaExtensions
-	e_TagKey                                         smithy.SchemaExtensions
-	e_TagList                                        smithy.SchemaExtensions
-	e_TagList_member                                 smithy.SchemaExtensions
-	e_TagValue                                       smithy.SchemaExtensions
-	eThrottlingException                             smithy.SchemaExtensions
-	eThrottlingException_message                     smithy.SchemaExtensions
-	e_Timestamp                                      smithy.SchemaExtensions
-	eTimestampOutOfBoundsException                   smithy.SchemaExtensions
-	eTimestampOutOfBoundsException_message           smithy.SchemaExtensions
-	eUsageAllocation                                 smithy.SchemaExtensions
-	eUsageAllocation_AllocatedUsageQuantity          smithy.SchemaExtensions
-	eUsageAllocation_AllocatedUsageQuantityAsDecimal smithy.SchemaExtensions
-	eUsageAllocation_Tags                            smithy.SchemaExtensions
-	e_UsageAllocations                               smithy.SchemaExtensions
-	e_UsageAllocations_member                        smithy.SchemaExtensions
-	e_UsageDimension                                 smithy.SchemaExtensions
-	e_UsageQuantity                                  smithy.SchemaExtensions
-	e_UsageQuantityAsDecimalString                   smithy.SchemaExtensions
-	eUsageRecord                                     smithy.SchemaExtensions
-	eUsageRecord_Timestamp                           smithy.SchemaExtensions
-	eUsageRecord_CustomerIdentifier                  smithy.SchemaExtensions
-	eUsageRecord_Dimension                           smithy.SchemaExtensions
-	eUsageRecord_Quantity                            smithy.SchemaExtensions
-	eUsageRecord_QuantityAsDecimal                   smithy.SchemaExtensions
-	eUsageRecord_UsageAllocations                    smithy.SchemaExtensions
-	eUsageRecord_CustomerAWSAccountId                smithy.SchemaExtensions
-	eUsageRecord_LicenseArn                          smithy.SchemaExtensions
-	e_UsageRecordList                                smithy.SchemaExtensions
-	e_UsageRecordList_member                         smithy.SchemaExtensions
-	eUsageRecordResult                               smithy.SchemaExtensions
-	eUsageRecordResult_UsageRecord                   smithy.SchemaExtensions
-	eUsageRecordResult_MeteringRecordId              smithy.SchemaExtensions
-	eUsageRecordResult_Status                        smithy.SchemaExtensions
-	e_UsageRecordResultList                          smithy.SchemaExtensions
-	e_UsageRecordResultList_member                   smithy.SchemaExtensions
-	eUsageRecordResultStatus                         smithy.SchemaExtensions
-	eUsageRecordResultStatus_SUCCESS                 smithy.SchemaExtensions
-	eUsageRecordResultStatus_CUSTOMER_NOT_SUBSCRIBED smithy.SchemaExtensions
-	eUsageRecordResultStatus_DUPLICATE_RECORD        smithy.SchemaExtensions
-	e_VersionInteger                                 smithy.SchemaExtensions
-	eBatchMeterUsageRequest                          smithy.SchemaExtensions
-	eBatchMeterUsageRequest_UsageRecords             smithy.SchemaExtensions
-	eBatchMeterUsageRequest_ProductCode              smithy.SchemaExtensions
-	eBatchMeterUsageResult                           smithy.SchemaExtensions
-	eBatchMeterUsageResult_Results                   smithy.SchemaExtensions
-	eBatchMeterUsageResult_UnprocessedRecords        smithy.SchemaExtensions
-	eMeterUsageRequest                               smithy.SchemaExtensions
-	eMeterUsageRequest_ProductCode                   smithy.SchemaExtensions
-	eMeterUsageRequest_Timestamp                     smithy.SchemaExtensions
-	eMeterUsageRequest_UsageDimension                smithy.SchemaExtensions
-	eMeterUsageRequest_UsageQuantity                 smithy.SchemaExtensions
-	eMeterUsageRequest_UsageQuantityAsDecimal        smithy.SchemaExtensions
-	eMeterUsageRequest_DryRun                        smithy.SchemaExtensions
-	eMeterUsageRequest_UsageAllocations              smithy.SchemaExtensions
-	eMeterUsageRequest_ClientToken                   smithy.SchemaExtensions
-	eMeterUsageResult                                smithy.SchemaExtensions
-	eMeterUsageResult_MeteringRecordId               smithy.SchemaExtensions
-	eRegisterUsageRequest                            smithy.SchemaExtensions
-	eRegisterUsageRequest_ProductCode                smithy.SchemaExtensions
-	eRegisterUsageRequest_PublicKeyVersion           smithy.SchemaExtensions
-	eRegisterUsageRequest_Nonce                      smithy.SchemaExtensions
-	eRegisterUsageResult                             smithy.SchemaExtensions
-	eRegisterUsageResult_PublicKeyRotationTimestamp  smithy.SchemaExtensions
-	eRegisterUsageResult_Signature                   smithy.SchemaExtensions
-	eResolveCustomerRequest                          smithy.SchemaExtensions
-	eResolveCustomerRequest_RegistrationToken        smithy.SchemaExtensions
-	eResolveCustomerResult                           smithy.SchemaExtensions
-	eResolveCustomerResult_CustomerIdentifier        smithy.SchemaExtensions
-	eResolveCustomerResult_ProductCode               smithy.SchemaExtensions
-	eResolveCustomerResult_CustomerAWSAccountId      smithy.SchemaExtensions
-	eResolveCustomerResult_LicenseArn                smithy.SchemaExtensions
-	eResolveCustomerResult_Metadata                  smithy.SchemaExtensions
+const ns = "com.amazonaws.marketplacemetering"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iBatchMeterUsage                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "BatchMeterUsage"}
-	iMeterUsage                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "MeterUsage"}
-	iRegisterUsage                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "RegisterUsage"}
-	iResolveCustomer                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "ResolveCustomer"}
-	i_AWSMPMeteringService                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "AWSMPMeteringService"}
-	i_AgreementId                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "AgreementId"}
-	i_AllocatedUsageQuantity                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "AllocatedUsageQuantity"}
-	i_AllocatedUsageQuantityAsDecimalString = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "AllocatedUsageQuantityAsDecimalString"}
-	i_Boolean                               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "Boolean"}
-	i_ClientToken                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "ClientToken"}
-	i_CustomerAWSAccountId                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "CustomerAWSAccountId"}
-	i_CustomerIdentifier                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "CustomerIdentifier"}
-	iCustomerNotEntitledException           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "CustomerNotEntitledException"}
-	iDisabledApiException                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "DisabledApiException"}
-	iDuplicateRequestException              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "DuplicateRequestException"}
-	i_errorMessage                          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "errorMessage"}
-	iExpiredTokenException                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "ExpiredTokenException"}
-	iIdempotencyConflictException           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "IdempotencyConflictException"}
-	iInternalServiceErrorException          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "InternalServiceErrorException"}
-	iInvalidCustomerIdentifierException     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "InvalidCustomerIdentifierException"}
-	iInvalidEndpointRegionException         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "InvalidEndpointRegionException"}
-	iInvalidLicenseException                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "InvalidLicenseException"}
-	iInvalidProductCodeException            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "InvalidProductCodeException"}
-	iInvalidPublicKeyVersionException       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "InvalidPublicKeyVersionException"}
-	iInvalidRegionException                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "InvalidRegionException"}
-	iInvalidTagException                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "InvalidTagException"}
-	iInvalidTokenException                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "InvalidTokenException"}
-	iInvalidUsageAllocationsException       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "InvalidUsageAllocationsException"}
-	iInvalidUsageDimensionException         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "InvalidUsageDimensionException"}
-	i_LicenseArn                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "LicenseArn"}
-	iMetadata                               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "Metadata"}
-	i_Nonce                                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "Nonce"}
-	i_NonEmptyString                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "NonEmptyString"}
-	iPlatformNotSupportedException          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "PlatformNotSupportedException"}
-	i_ProductCode                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "ProductCode"}
-	i_String                                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "String"}
-	iTag                                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "Tag"}
-	i_TagKey                                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "TagKey"}
-	i_TagList                               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "TagList"}
-	i_TagValue                              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "TagValue"}
-	iThrottlingException                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "ThrottlingException"}
-	i_Timestamp                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "Timestamp"}
-	iTimestampOutOfBoundsException          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "TimestampOutOfBoundsException"}
-	iUsageAllocation                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "UsageAllocation"}
-	i_UsageAllocations                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "UsageAllocations"}
-	i_UsageDimension                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "UsageDimension"}
-	i_UsageQuantity                         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "UsageQuantity"}
-	i_UsageQuantityAsDecimalString          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "UsageQuantityAsDecimalString"}
-	iUsageRecord                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "UsageRecord"}
-	i_UsageRecordList                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "UsageRecordList"}
-	iUsageRecordResult                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "UsageRecordResult"}
-	i_UsageRecordResultList                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "UsageRecordResultList"}
-	iUsageRecordResultStatus                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "UsageRecordResultStatus"}
-	i_VersionInteger                        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "VersionInteger"}
-	iBatchMeterUsageRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "BatchMeterUsageRequest"}
-	iBatchMeterUsageResult                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "BatchMeterUsageResult"}
-	iMeterUsageRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "MeterUsageRequest"}
-	iMeterUsageResult                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "MeterUsageResult"}
-	iRegisterUsageRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "RegisterUsageRequest"}
-	iRegisterUsageResult                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "RegisterUsageResult"}
-	iResolveCustomerRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "ResolveCustomerRequest"}
-	iResolveCustomerResult                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacemetering", Name: "ResolveCustomerResult"}
-	pUnit                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
-
-var t0 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-
-var mCustomerNotEntitledException = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomerNotEntitledException_message}}
-var mDisabledApiException = smithy.SchemaMembers{List: []*smithy.Schema{&sDisabledApiException_message}}
-var mDuplicateRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicateRequestException_message}}
-var mExpiredTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sExpiredTokenException_message}}
-var mIdempotencyConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sIdempotencyConflictException_message}}
-var mInternalServiceErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceErrorException_message}}
-var mInvalidCustomerIdentifierException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidCustomerIdentifierException_message}}
-var mInvalidEndpointRegionException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidEndpointRegionException_message}}
-var mInvalidLicenseException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidLicenseException_message}}
-var mInvalidProductCodeException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidProductCodeException_message}}
-var mInvalidPublicKeyVersionException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidPublicKeyVersionException_message}}
-var mInvalidRegionException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidRegionException_message}}
-var mInvalidTagException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidTagException_message}}
-var mInvalidTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidTokenException_message}}
-var mInvalidUsageAllocationsException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidUsageAllocationsException_message}}
-var mInvalidUsageDimensionException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidUsageDimensionException_message}}
-var mMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sMetadata_AgreementId}}
-var mPlatformNotSupportedException = smithy.SchemaMembers{List: []*smithy.Schema{&sPlatformNotSupportedException_message}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mTimestampOutOfBoundsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTimestampOutOfBoundsException_message}}
-var mUsageAllocation = smithy.SchemaMembers{List: []*smithy.Schema{&sUsageAllocation_AllocatedUsageQuantity, &sUsageAllocation_AllocatedUsageQuantityAsDecimal, &sUsageAllocation_Tags}}
-var m_UsageAllocations = smithy.SchemaMembers{List: []*smithy.Schema{&s_UsageAllocations_member}}
-var mUsageRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sUsageRecord_Timestamp, &sUsageRecord_CustomerIdentifier, &sUsageRecord_Dimension, &sUsageRecord_Quantity, &sUsageRecord_QuantityAsDecimal, &sUsageRecord_UsageAllocations, &sUsageRecord_CustomerAWSAccountId, &sUsageRecord_LicenseArn}}
-var m_UsageRecordList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UsageRecordList_member}}
-var mUsageRecordResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUsageRecordResult_UsageRecord, &sUsageRecordResult_MeteringRecordId, &sUsageRecordResult_Status}}
-var m_UsageRecordResultList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UsageRecordResultList_member}}
-var mUsageRecordResultStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sUsageRecordResultStatus_SUCCESS, &sUsageRecordResultStatus_CUSTOMER_NOT_SUBSCRIBED, &sUsageRecordResultStatus_DUPLICATE_RECORD}}
-var mBatchMeterUsageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchMeterUsageRequest_UsageRecords, &sBatchMeterUsageRequest_ProductCode}}
-var mBatchMeterUsageResult = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchMeterUsageResult_Results, &sBatchMeterUsageResult_UnprocessedRecords}}
-var mMeterUsageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sMeterUsageRequest_ProductCode, &sMeterUsageRequest_Timestamp, &sMeterUsageRequest_UsageDimension, &sMeterUsageRequest_UsageQuantity, &sMeterUsageRequest_UsageQuantityAsDecimal, &sMeterUsageRequest_DryRun, &sMeterUsageRequest_UsageAllocations, &sMeterUsageRequest_ClientToken}}
-var mMeterUsageResult = smithy.SchemaMembers{List: []*smithy.Schema{&sMeterUsageResult_MeteringRecordId}}
-var mRegisterUsageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterUsageRequest_ProductCode, &sRegisterUsageRequest_PublicKeyVersion, &sRegisterUsageRequest_Nonce}}
-var mRegisterUsageResult = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterUsageResult_PublicKeyRotationTimestamp, &sRegisterUsageResult_Signature}}
-var mResolveCustomerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResolveCustomerRequest_RegistrationToken}}
-var mResolveCustomerResult = smithy.SchemaMembers{List: []*smithy.Schema{&sResolveCustomerResult_CustomerIdentifier, &sResolveCustomerResult_ProductCode, &sResolveCustomerResult_CustomerAWSAccountId, &sResolveCustomerResult_LicenseArn, &sResolveCustomerResult_Metadata}}
-
-var sBatchMeterUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchMeterUsage, Type: smithy.ShapeTypeOperation, Ext: &eBatchMeterUsage})
-var sMeterUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMeterUsage, Type: smithy.ShapeTypeOperation, Ext: &eMeterUsage})
-var sRegisterUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterUsage, Type: smithy.ShapeTypeOperation, Ext: &eRegisterUsage})
-var sResolveCustomer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResolveCustomer, Type: smithy.ShapeTypeOperation, Ext: &eResolveCustomer})
-var s_AWSMPMeteringService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSMPMeteringService, Type: smithy.ShapeTypeService, Ext: &e_AWSMPMeteringService})
-var s_AgreementId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AgreementId, Type: smithy.ShapeTypeString, Ext: &e_AgreementId})
-var s_AllocatedUsageQuantity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllocatedUsageQuantity, Type: smithy.ShapeTypeInteger, Ext: &e_AllocatedUsageQuantity})
-var s_AllocatedUsageQuantityAsDecimalString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllocatedUsageQuantityAsDecimalString, Type: smithy.ShapeTypeString, Ext: &e_AllocatedUsageQuantityAsDecimalString})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var s_CustomerAWSAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerAWSAccountId, Type: smithy.ShapeTypeString, Ext: &e_CustomerAWSAccountId})
-var s_CustomerIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerIdentifier, Type: smithy.ShapeTypeString, Ext: &e_CustomerIdentifier})
-var sCustomerNotEntitledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomerNotEntitledException, Members: &mCustomerNotEntitledException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eCustomerNotEntitledException})
-var sCustomerNotEntitledException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eCustomerNotEntitledException_message})
-var sDisabledApiException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisabledApiException, Members: &mDisabledApiException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eDisabledApiException})
-var sDisabledApiException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eDisabledApiException_message})
-var sDuplicateRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicateRequestException, Members: &mDuplicateRequestException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eDuplicateRequestException})
-var sDuplicateRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eDuplicateRequestException_message})
-var s_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &e_errorMessage})
-var sExpiredTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpiredTokenException, Members: &mExpiredTokenException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eExpiredTokenException})
-var sExpiredTokenException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eExpiredTokenException_message})
-var sIdempotencyConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdempotencyConflictException, Members: &mIdempotencyConflictException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eIdempotencyConflictException})
-var sIdempotencyConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eIdempotencyConflictException_message})
-var sInternalServiceErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceErrorException, Members: &mInternalServiceErrorException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceErrorException})
-var sInternalServiceErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServiceErrorException_message})
-var sInvalidCustomerIdentifierException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidCustomerIdentifierException, Members: &mInvalidCustomerIdentifierException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidCustomerIdentifierException})
-var sInvalidCustomerIdentifierException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidCustomerIdentifierException_message})
-var sInvalidEndpointRegionException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidEndpointRegionException, Members: &mInvalidEndpointRegionException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidEndpointRegionException})
-var sInvalidEndpointRegionException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidEndpointRegionException_message})
-var sInvalidLicenseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidLicenseException, Members: &mInvalidLicenseException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidLicenseException})
-var sInvalidLicenseException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidLicenseException_message})
-var sInvalidProductCodeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidProductCodeException, Members: &mInvalidProductCodeException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidProductCodeException})
-var sInvalidProductCodeException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidProductCodeException_message})
-var sInvalidPublicKeyVersionException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidPublicKeyVersionException, Members: &mInvalidPublicKeyVersionException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidPublicKeyVersionException})
-var sInvalidPublicKeyVersionException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidPublicKeyVersionException_message})
-var sInvalidRegionException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidRegionException, Members: &mInvalidRegionException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidRegionException})
-var sInvalidRegionException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidRegionException_message})
-var sInvalidTagException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidTagException, Members: &mInvalidTagException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidTagException})
-var sInvalidTagException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidTagException_message})
-var sInvalidTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidTokenException, Members: &mInvalidTokenException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidTokenException})
-var sInvalidTokenException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidTokenException_message})
-var sInvalidUsageAllocationsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidUsageAllocationsException, Members: &mInvalidUsageAllocationsException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidUsageAllocationsException})
-var sInvalidUsageAllocationsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidUsageAllocationsException_message})
-var sInvalidUsageDimensionException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidUsageDimensionException, Members: &mInvalidUsageDimensionException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidUsageDimensionException})
-var sInvalidUsageDimensionException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidUsageDimensionException_message})
-var s_LicenseArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LicenseArn, Type: smithy.ShapeTypeString, Ext: &e_LicenseArn})
-var sMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetadata, Members: &mMetadata, Type: smithy.ShapeTypeStructure, Ext: &eMetadata})
-var sMetadata_AgreementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgreementId", ID: &i_AgreementId, Type: smithy.ShapeTypeString, Ext: &eMetadata_AgreementId})
-var s_Nonce = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Nonce, Type: smithy.ShapeTypeString, Ext: &e_Nonce})
-var s_NonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyString})
-var sPlatformNotSupportedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlatformNotSupportedException, Members: &mPlatformNotSupportedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &ePlatformNotSupportedException})
-var sPlatformNotSupportedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &ePlatformNotSupportedException_message})
-var s_ProductCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductCode, Type: smithy.ShapeTypeString, Ext: &e_ProductCode})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTimestampOutOfBoundsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimestampOutOfBoundsException, Members: &mTimestampOutOfBoundsException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eTimestampOutOfBoundsException})
-var sTimestampOutOfBoundsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eTimestampOutOfBoundsException_message})
-var sUsageAllocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUsageAllocation, Members: &mUsageAllocation, Type: smithy.ShapeTypeStructure, Ext: &eUsageAllocation})
-var sUsageAllocation_AllocatedUsageQuantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllocatedUsageQuantity", ID: &i_AllocatedUsageQuantity, Type: smithy.ShapeTypeInteger, Ext: &eUsageAllocation_AllocatedUsageQuantity})
-var sUsageAllocation_AllocatedUsageQuantityAsDecimal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllocatedUsageQuantityAsDecimal", ID: &i_AllocatedUsageQuantityAsDecimalString, Type: smithy.ShapeTypeString, Ext: &eUsageAllocation_AllocatedUsageQuantityAsDecimal})
-var sUsageAllocation_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eUsageAllocation_Tags})
-var s_UsageAllocations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UsageAllocations, Members: &m_UsageAllocations, Type: smithy.ShapeTypeList, Ext: &e_UsageAllocations})
-var s_UsageAllocations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUsageAllocation, Members: &mUsageAllocation, Type: smithy.ShapeTypeStructure, Ext: &e_UsageAllocations_member})
-var s_UsageDimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UsageDimension, Type: smithy.ShapeTypeString, Ext: &e_UsageDimension})
-var s_UsageQuantity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UsageQuantity, Type: smithy.ShapeTypeInteger, Ext: &e_UsageQuantity})
-var s_UsageQuantityAsDecimalString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UsageQuantityAsDecimalString, Type: smithy.ShapeTypeString, Ext: &e_UsageQuantityAsDecimalString})
-var sUsageRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUsageRecord, Members: &mUsageRecord, Type: smithy.ShapeTypeStructure, Ext: &eUsageRecord})
-var sUsageRecord_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUsageRecord_Timestamp})
-var sUsageRecord_CustomerIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerIdentifier", ID: &i_CustomerIdentifier, Type: smithy.ShapeTypeString, Ext: &eUsageRecord_CustomerIdentifier})
-var sUsageRecord_Dimension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimension", ID: &i_UsageDimension, Type: smithy.ShapeTypeString, Ext: &eUsageRecord_Dimension})
-var sUsageRecord_Quantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Quantity", ID: &i_UsageQuantity, Type: smithy.ShapeTypeInteger, Ext: &eUsageRecord_Quantity})
-var sUsageRecord_QuantityAsDecimal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuantityAsDecimal", ID: &i_UsageQuantityAsDecimalString, Type: smithy.ShapeTypeString, Ext: &eUsageRecord_QuantityAsDecimal})
-var sUsageRecord_UsageAllocations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsageAllocations", ID: &i_UsageAllocations, Members: &m_UsageAllocations, Type: smithy.ShapeTypeList, Ext: &eUsageRecord_UsageAllocations})
-var sUsageRecord_CustomerAWSAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerAWSAccountId", ID: &i_CustomerAWSAccountId, Type: smithy.ShapeTypeString, Ext: &eUsageRecord_CustomerAWSAccountId})
-var sUsageRecord_LicenseArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseArn", ID: &i_LicenseArn, Type: smithy.ShapeTypeString, Ext: &eUsageRecord_LicenseArn})
-var s_UsageRecordList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UsageRecordList, Members: &m_UsageRecordList, Type: smithy.ShapeTypeList, Ext: &e_UsageRecordList})
-var s_UsageRecordList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUsageRecord, Members: &mUsageRecord, Type: smithy.ShapeTypeStructure, Ext: &e_UsageRecordList_member})
-var sUsageRecordResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUsageRecordResult, Members: &mUsageRecordResult, Type: smithy.ShapeTypeStructure, Ext: &eUsageRecordResult})
-var sUsageRecordResult_UsageRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsageRecord", ID: &iUsageRecord, Members: &mUsageRecord, Type: smithy.ShapeTypeStructure, Ext: &eUsageRecordResult_UsageRecord})
-var sUsageRecordResult_MeteringRecordId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MeteringRecordId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUsageRecordResult_MeteringRecordId})
-var sUsageRecordResult_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iUsageRecordResultStatus, Members: &mUsageRecordResultStatus, Type: smithy.ShapeTypeEnum, Ext: &eUsageRecordResult_Status})
-var s_UsageRecordResultList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UsageRecordResultList, Members: &m_UsageRecordResultList, Type: smithy.ShapeTypeList, Ext: &e_UsageRecordResultList})
-var s_UsageRecordResultList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUsageRecordResult, Members: &mUsageRecordResult, Type: smithy.ShapeTypeStructure, Ext: &e_UsageRecordResultList_member})
-var sUsageRecordResultStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUsageRecordResultStatus, Members: &mUsageRecordResultStatus, Type: smithy.ShapeTypeEnum, Ext: &eUsageRecordResultStatus})
-var sUsageRecordResultStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUsageRecordResultStatus_SUCCESS})
-var sUsageRecordResultStatus_CUSTOMER_NOT_SUBSCRIBED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_NOT_SUBSCRIBED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUsageRecordResultStatus_CUSTOMER_NOT_SUBSCRIBED})
-var sUsageRecordResultStatus_DUPLICATE_RECORD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUPLICATE_RECORD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUsageRecordResultStatus_DUPLICATE_RECORD})
-var s_VersionInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VersionInteger, Type: smithy.ShapeTypeInteger, Ext: &e_VersionInteger})
-var sBatchMeterUsageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchMeterUsageRequest, Members: &mBatchMeterUsageRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchMeterUsageRequest})
-var sBatchMeterUsageRequest_UsageRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsageRecords", ID: &i_UsageRecordList, Members: &m_UsageRecordList, Type: smithy.ShapeTypeList, Ext: &eBatchMeterUsageRequest_UsageRecords})
-var sBatchMeterUsageRequest_ProductCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductCode", ID: &i_ProductCode, Type: smithy.ShapeTypeString, Ext: &eBatchMeterUsageRequest_ProductCode})
-var sBatchMeterUsageResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchMeterUsageResult, Members: &mBatchMeterUsageResult, Type: smithy.ShapeTypeStructure, Ext: &eBatchMeterUsageResult})
-var sBatchMeterUsageResult_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_UsageRecordResultList, Members: &m_UsageRecordResultList, Type: smithy.ShapeTypeList, Ext: &eBatchMeterUsageResult_Results})
-var sBatchMeterUsageResult_UnprocessedRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnprocessedRecords", ID: &i_UsageRecordList, Members: &m_UsageRecordList, Type: smithy.ShapeTypeList, Ext: &eBatchMeterUsageResult_UnprocessedRecords})
-var sMeterUsageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMeterUsageRequest, Members: &mMeterUsageRequest, Type: smithy.ShapeTypeStructure, Ext: &eMeterUsageRequest})
-var sMeterUsageRequest_ProductCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductCode", ID: &i_ProductCode, Type: smithy.ShapeTypeString, Ext: &eMeterUsageRequest_ProductCode})
-var sMeterUsageRequest_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMeterUsageRequest_Timestamp})
-var sMeterUsageRequest_UsageDimension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsageDimension", ID: &i_UsageDimension, Type: smithy.ShapeTypeString, Ext: &eMeterUsageRequest_UsageDimension})
-var sMeterUsageRequest_UsageQuantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsageQuantity", ID: &i_UsageQuantity, Type: smithy.ShapeTypeInteger, Ext: &eMeterUsageRequest_UsageQuantity})
-var sMeterUsageRequest_UsageQuantityAsDecimal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsageQuantityAsDecimal", ID: &i_UsageQuantityAsDecimalString, Type: smithy.ShapeTypeString, Ext: &eMeterUsageRequest_UsageQuantityAsDecimal})
-var sMeterUsageRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eMeterUsageRequest_DryRun})
-var sMeterUsageRequest_UsageAllocations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsageAllocations", ID: &i_UsageAllocations, Members: &m_UsageAllocations, Type: smithy.ShapeTypeList, Ext: &eMeterUsageRequest_UsageAllocations})
-var sMeterUsageRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eMeterUsageRequest_ClientToken})
-var sMeterUsageResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMeterUsageResult, Members: &mMeterUsageResult, Type: smithy.ShapeTypeStructure, Ext: &eMeterUsageResult})
-var sMeterUsageResult_MeteringRecordId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MeteringRecordId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eMeterUsageResult_MeteringRecordId})
-var sRegisterUsageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterUsageRequest, Members: &mRegisterUsageRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterUsageRequest})
-var sRegisterUsageRequest_ProductCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductCode", ID: &i_ProductCode, Type: smithy.ShapeTypeString, Ext: &eRegisterUsageRequest_ProductCode})
-var sRegisterUsageRequest_PublicKeyVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicKeyVersion", ID: &i_VersionInteger, Type: smithy.ShapeTypeInteger, Ext: &eRegisterUsageRequest_PublicKeyVersion})
-var sRegisterUsageRequest_Nonce = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Nonce", ID: &i_Nonce, Type: smithy.ShapeTypeString, Ext: &eRegisterUsageRequest_Nonce})
-var sRegisterUsageResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterUsageResult, Members: &mRegisterUsageResult, Type: smithy.ShapeTypeStructure, Ext: &eRegisterUsageResult})
-var sRegisterUsageResult_PublicKeyRotationTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicKeyRotationTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRegisterUsageResult_PublicKeyRotationTimestamp})
-var sRegisterUsageResult_Signature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Signature", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eRegisterUsageResult_Signature})
-var sResolveCustomerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResolveCustomerRequest, Members: &mResolveCustomerRequest, Type: smithy.ShapeTypeStructure, Ext: &eResolveCustomerRequest})
-var sResolveCustomerRequest_RegistrationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegistrationToken", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eResolveCustomerRequest_RegistrationToken})
-var sResolveCustomerResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResolveCustomerResult, Members: &mResolveCustomerResult, Type: smithy.ShapeTypeStructure, Ext: &eResolveCustomerResult})
-var sResolveCustomerResult_CustomerIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerIdentifier", ID: &i_CustomerIdentifier, Type: smithy.ShapeTypeString, Ext: &eResolveCustomerResult_CustomerIdentifier})
-var sResolveCustomerResult_ProductCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductCode", ID: &i_ProductCode, Type: smithy.ShapeTypeString, Ext: &eResolveCustomerResult_ProductCode})
-var sResolveCustomerResult_CustomerAWSAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerAWSAccountId", ID: &i_CustomerAWSAccountId, Type: smithy.ShapeTypeString, Ext: &eResolveCustomerResult_CustomerAWSAccountId})
-var sResolveCustomerResult_LicenseArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseArn", ID: &i_LicenseArn, Type: smithy.ShapeTypeString, Ext: &eResolveCustomerResult_LicenseArn})
-var sResolveCustomerResult_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metadata", ID: &iMetadata, Members: &mMetadata, Type: smithy.ShapeTypeStructure, Ext: &eResolveCustomerResult_Metadata})
-
-var BatchMeterUsage = &sBatchMeterUsage
-
-var MeterUsage = &sMeterUsage
-
-var RegisterUsage = &sRegisterUsage
-
-var ResolveCustomer = &sResolveCustomer
-
-var _AWSMPMeteringService = &s_AWSMPMeteringService
-
-var _AgreementId = &s_AgreementId
-
-var _AllocatedUsageQuantity = &s_AllocatedUsageQuantity
-
-var _AllocatedUsageQuantityAsDecimalString = &s_AllocatedUsageQuantityAsDecimalString
-
-var _Boolean = &s_Boolean
-
-var _ClientToken = &s_ClientToken
-
-var _CustomerAWSAccountId = &s_CustomerAWSAccountId
-
-var _CustomerIdentifier = &s_CustomerIdentifier
-
-var CustomerNotEntitledException = &sCustomerNotEntitledException
-var CustomerNotEntitledException_message = &sCustomerNotEntitledException_message
-
-var DisabledApiException = &sDisabledApiException
-var DisabledApiException_message = &sDisabledApiException_message
-
-var DuplicateRequestException = &sDuplicateRequestException
-var DuplicateRequestException_message = &sDuplicateRequestException_message
-
-var _errorMessage = &s_errorMessage
-
-var ExpiredTokenException = &sExpiredTokenException
-var ExpiredTokenException_message = &sExpiredTokenException_message
-
-var IdempotencyConflictException = &sIdempotencyConflictException
-var IdempotencyConflictException_message = &sIdempotencyConflictException_message
-
-var InternalServiceErrorException = &sInternalServiceErrorException
-var InternalServiceErrorException_message = &sInternalServiceErrorException_message
-
-var InvalidCustomerIdentifierException = &sInvalidCustomerIdentifierException
-var InvalidCustomerIdentifierException_message = &sInvalidCustomerIdentifierException_message
-
-var InvalidEndpointRegionException = &sInvalidEndpointRegionException
-var InvalidEndpointRegionException_message = &sInvalidEndpointRegionException_message
-
-var InvalidLicenseException = &sInvalidLicenseException
-var InvalidLicenseException_message = &sInvalidLicenseException_message
-
-var InvalidProductCodeException = &sInvalidProductCodeException
-var InvalidProductCodeException_message = &sInvalidProductCodeException_message
-
-var InvalidPublicKeyVersionException = &sInvalidPublicKeyVersionException
-var InvalidPublicKeyVersionException_message = &sInvalidPublicKeyVersionException_message
-
-var InvalidRegionException = &sInvalidRegionException
-var InvalidRegionException_message = &sInvalidRegionException_message
-
-var InvalidTagException = &sInvalidTagException
-var InvalidTagException_message = &sInvalidTagException_message
-
-var InvalidTokenException = &sInvalidTokenException
-var InvalidTokenException_message = &sInvalidTokenException_message
-
-var InvalidUsageAllocationsException = &sInvalidUsageAllocationsException
-var InvalidUsageAllocationsException_message = &sInvalidUsageAllocationsException_message
-
-var InvalidUsageDimensionException = &sInvalidUsageDimensionException
-var InvalidUsageDimensionException_message = &sInvalidUsageDimensionException_message
-
-var _LicenseArn = &s_LicenseArn
-
-var Metadata = &sMetadata
-var Metadata_AgreementId = &sMetadata_AgreementId
-
-var _Nonce = &s_Nonce
-
-var _NonEmptyString = &s_NonEmptyString
-
-var PlatformNotSupportedException = &sPlatformNotSupportedException
-var PlatformNotSupportedException_message = &sPlatformNotSupportedException_message
-
-var _ProductCode = &s_ProductCode
-
-var _String = &s_String
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var _Timestamp = &s_Timestamp
-
-var TimestampOutOfBoundsException = &sTimestampOutOfBoundsException
-var TimestampOutOfBoundsException_message = &sTimestampOutOfBoundsException_message
-
-var UsageAllocation = &sUsageAllocation
-var UsageAllocation_AllocatedUsageQuantity = &sUsageAllocation_AllocatedUsageQuantity
-var UsageAllocation_AllocatedUsageQuantityAsDecimal = &sUsageAllocation_AllocatedUsageQuantityAsDecimal
-var UsageAllocation_Tags = &sUsageAllocation_Tags
-
-var _UsageAllocations = &s_UsageAllocations
-var _UsageAllocations_member = &s_UsageAllocations_member
-
-var _UsageDimension = &s_UsageDimension
-
-var _UsageQuantity = &s_UsageQuantity
-
-var _UsageQuantityAsDecimalString = &s_UsageQuantityAsDecimalString
-
-var UsageRecord = &sUsageRecord
-var UsageRecord_Timestamp = &sUsageRecord_Timestamp
-var UsageRecord_CustomerIdentifier = &sUsageRecord_CustomerIdentifier
-var UsageRecord_Dimension = &sUsageRecord_Dimension
-var UsageRecord_Quantity = &sUsageRecord_Quantity
-var UsageRecord_QuantityAsDecimal = &sUsageRecord_QuantityAsDecimal
-var UsageRecord_UsageAllocations = &sUsageRecord_UsageAllocations
-var UsageRecord_CustomerAWSAccountId = &sUsageRecord_CustomerAWSAccountId
-var UsageRecord_LicenseArn = &sUsageRecord_LicenseArn
-
-var _UsageRecordList = &s_UsageRecordList
-var _UsageRecordList_member = &s_UsageRecordList_member
-
-var UsageRecordResult = &sUsageRecordResult
-var UsageRecordResult_UsageRecord = &sUsageRecordResult_UsageRecord
-var UsageRecordResult_MeteringRecordId = &sUsageRecordResult_MeteringRecordId
-var UsageRecordResult_Status = &sUsageRecordResult_Status
-
-var _UsageRecordResultList = &s_UsageRecordResultList
-var _UsageRecordResultList_member = &s_UsageRecordResultList_member
-
-var UsageRecordResultStatus = &sUsageRecordResultStatus
-var UsageRecordResultStatus_SUCCESS = &sUsageRecordResultStatus_SUCCESS
-var UsageRecordResultStatus_CUSTOMER_NOT_SUBSCRIBED = &sUsageRecordResultStatus_CUSTOMER_NOT_SUBSCRIBED
-var UsageRecordResultStatus_DUPLICATE_RECORD = &sUsageRecordResultStatus_DUPLICATE_RECORD
-
-var _VersionInteger = &s_VersionInteger
-
-var BatchMeterUsageRequest = &sBatchMeterUsageRequest
-var BatchMeterUsageRequest_UsageRecords = &sBatchMeterUsageRequest_UsageRecords
-var BatchMeterUsageRequest_ProductCode = &sBatchMeterUsageRequest_ProductCode
-
-var BatchMeterUsageResult = &sBatchMeterUsageResult
-var BatchMeterUsageResult_Results = &sBatchMeterUsageResult_Results
-var BatchMeterUsageResult_UnprocessedRecords = &sBatchMeterUsageResult_UnprocessedRecords
-
-var MeterUsageRequest = &sMeterUsageRequest
-var MeterUsageRequest_ProductCode = &sMeterUsageRequest_ProductCode
-var MeterUsageRequest_Timestamp = &sMeterUsageRequest_Timestamp
-var MeterUsageRequest_UsageDimension = &sMeterUsageRequest_UsageDimension
-var MeterUsageRequest_UsageQuantity = &sMeterUsageRequest_UsageQuantity
-var MeterUsageRequest_UsageQuantityAsDecimal = &sMeterUsageRequest_UsageQuantityAsDecimal
-var MeterUsageRequest_DryRun = &sMeterUsageRequest_DryRun
-var MeterUsageRequest_UsageAllocations = &sMeterUsageRequest_UsageAllocations
-var MeterUsageRequest_ClientToken = &sMeterUsageRequest_ClientToken
-
-var MeterUsageResult = &sMeterUsageResult
-var MeterUsageResult_MeteringRecordId = &sMeterUsageResult_MeteringRecordId
-
-var RegisterUsageRequest = &sRegisterUsageRequest
-var RegisterUsageRequest_ProductCode = &sRegisterUsageRequest_ProductCode
-var RegisterUsageRequest_PublicKeyVersion = &sRegisterUsageRequest_PublicKeyVersion
-var RegisterUsageRequest_Nonce = &sRegisterUsageRequest_Nonce
-
-var RegisterUsageResult = &sRegisterUsageResult
-var RegisterUsageResult_PublicKeyRotationTimestamp = &sRegisterUsageResult_PublicKeyRotationTimestamp
-var RegisterUsageResult_Signature = &sRegisterUsageResult_Signature
-
-var ResolveCustomerRequest = &sResolveCustomerRequest
-var ResolveCustomerRequest_RegistrationToken = &sResolveCustomerRequest_RegistrationToken
-
-var ResolveCustomerResult = &sResolveCustomerResult
-var ResolveCustomerResult_CustomerIdentifier = &sResolveCustomerResult_CustomerIdentifier
-var ResolveCustomerResult_ProductCode = &sResolveCustomerResult_ProductCode
-var ResolveCustomerResult_CustomerAWSAccountId = &sResolveCustomerResult_CustomerAWSAccountId
-var ResolveCustomerResult_LicenseArn = &sResolveCustomerResult_LicenseArn
-var ResolveCustomerResult_Metadata = &sResolveCustomerResult_Metadata
-
-var AWSMPMeteringService = &smithy.ServiceSchema{Schema: &s_AWSMPMeteringService, Version: "2016-01-14"}
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var ew154,
+	ewTie,
+	eXPtD,
+	ekgKM,
+	eeo81,
+	eVBGh,
+	eMmj2,
+	eD7NM,
+	eQ92R,
+	eMQq9,
+	ejJl5,
+	esSMx,
+	eJbg7, eQUgc,
+	efcFp, ek3Qh,
+	eLze2, e7lov,
+	elIeI,
+	esqvO, ecNb3,
+	eSR1c, e6NbV,
+	eoRfl, eFVzU,
+	etbXg, e7WRD,
+	eBJMG, ejAlR,
+	epiCI, ehCK4,
+	eJSVY, eFScL,
+	e08QG, eBwCE,
+	eVGeO, evY2c,
+	eeSpK, e7fxX,
+	ezIee, eiJC2,
+	extTG, emSJI,
+	eQRxu, eFsu5,
+	eNdwT,
+	efr1t, eJ6l5,
+	elSor,
+	e5PaG,
+	ePCZA, en04q,
+	e5VXx,
+	eLdlk,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, eJb8b,
+	enIVj,
+	eEO98, e0Vd2,
+	ei4M8, eizHL, eM1LI, eKRxO,
+	ekfLV, eXYK9,
+	eFXZq,
+	e2Q7M,
+	ePKhG,
+	e10RW, eOx6o, eY7OC, eDefF, ezhMq, exJko, ekXiJ, ejibm, em1hK,
+	eB89i, eVpbx,
+	egqdo, eOf1J, eGl87, eu3JW,
+	eLK2r, e23dK,
+	eG9Ua, ezBiy, e5qu1, eoeIO,
+	e5eGG,
+	ewbBu, eNeA6, elyQX,
+	eEASl, eO0Bh, ebw8K,
+	eU7Zh, eC6jQ, ewSqk, e7uzv, en4L5, erlap, eK614, eVI8M, e0aNc,
+	ebOtF, eVf49,
+	eBggy, eH4fK, eiBoq, exsT6,
+	e1swu, emEVW, eTZvO,
+	ePJ9i, eUjlP,
+	eX2LZ, e0Eda, ee9ed, eWiS0, ejVwx, eGNjU smithy.SchemaExtensions
+
+var iw154 = n("BatchMeterUsage")
+var iwTie = n("MeterUsage")
+var iXPtD = n("RegisterUsage")
+var ikgKM = n("ResolveCustomer")
+var ieo81 = n("AWSMPMeteringService")
+var iVBGh = n("AgreementId")
+var iMmj2 = n("AllocatedUsageQuantity")
+var iD7NM = n("AllocatedUsageQuantityAsDecimalString")
+var iQ92R = n("Boolean")
+var iMQq9 = n("ClientToken")
+var ijJl5 = n("CustomerAWSAccountId")
+var isSMx = n("CustomerIdentifier")
+var iJbg7 = n("CustomerNotEntitledException")
+var ifcFp = n("DisabledApiException")
+var iLze2 = n("DuplicateRequestException")
+var ilIeI = n("errorMessage")
+var isqvO = n("ExpiredTokenException")
+var iSR1c = n("IdempotencyConflictException")
+var ioRfl = n("InternalServiceErrorException")
+var itbXg = n("InvalidCustomerIdentifierException")
+var iBJMG = n("InvalidEndpointRegionException")
+var ipiCI = n("InvalidLicenseException")
+var iJSVY = n("InvalidProductCodeException")
+var i08QG = n("InvalidPublicKeyVersionException")
+var iVGeO = n("InvalidRegionException")
+var ieSpK = n("InvalidTagException")
+var izIee = n("InvalidTokenException")
+var ixtTG = n("InvalidUsageAllocationsException")
+var iQRxu = n("InvalidUsageDimensionException")
+var iNdwT = n("LicenseArn")
+var ifr1t = n("Metadata")
+var ilSor = n("Nonce")
+var i5PaG = n("NonEmptyString")
+var iPCZA = n("PlatformNotSupportedException")
+var i5VXx = n("ProductCode")
+var iLdlk = n("String")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iEO98 = n("TimestampOutOfBoundsException")
+var ii4M8 = n("UsageAllocation")
+var ikfLV = n("UsageAllocations")
+var iFXZq = n("UsageDimension")
+var i2Q7M = n("UsageQuantity")
+var iPKhG = n("UsageQuantityAsDecimalString")
+var i10RW = n("UsageRecord")
+var iB89i = n("UsageRecordList")
+var igqdo = n("UsageRecordResult")
+var iLK2r = n("UsageRecordResultList")
+var iG9Ua = n("UsageRecordResultStatus")
+var i5eGG = n("VersionInteger")
+var iwbBu = n("BatchMeterUsageRequest")
+var iEASl = n("BatchMeterUsageResult")
+var iU7Zh = n("MeterUsageRequest")
+var ibOtF = n("MeterUsageResult")
+var iBggy = n("RegisterUsageRequest")
+var i1swu = n("RegisterUsageResult")
+var iPJ9i = n("ResolveCustomerRequest")
+var iX2LZ = n("ResolveCustomerResult")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+
+var mJbg7 = l(&sQUgc)
+var mfcFp = l(&sk3Qh)
+var mLze2 = l(&s7lov)
+var msqvO = l(&scNb3)
+var mSR1c = l(&s6NbV)
+var moRfl = l(&sFVzU)
+var mtbXg = l(&s7WRD)
+var mBJMG = l(&sjAlR)
+var mpiCI = l(&shCK4)
+var mJSVY = l(&sFScL)
+var m08QG = l(&sBwCE)
+var mVGeO = l(&svY2c)
+var meSpK = l(&s7fxX)
+var mzIee = l(&siJC2)
+var mxtTG = l(&smSJI)
+var mQRxu = l(&sFsu5)
+var mfr1t = l(&sJ6l5)
+var mPCZA = l(&sn04q)
+var m40B7 = l(&stmIz, &sevSQ)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&sJb8b)
+var mEO98 = l(&s0Vd2)
+var mi4M8 = l(&sizHL, &sM1LI, &sKRxO)
+var mkfLV = l(&sXYK9)
+var m10RW = l(&sOx6o, &sY7OC, &sDefF, &szhMq, &sxJko, &skXiJ, &sjibm, &sm1hK)
+var mB89i = l(&sVpbx)
+var mgqdo = l(&sOf1J, &sGl87, &su3JW)
+var mLK2r = l(&s23dK)
+var mG9Ua = l(&szBiy, &s5qu1, &soeIO)
+var mwbBu = l(&sNeA6, &slyQX)
+var mEASl = l(&sO0Bh, &sbw8K)
+var mU7Zh = l(&sC6jQ, &swSqk, &s7uzv, &sn4L5, &srlap, &sK614, &sVI8M, &s0aNc)
+var mbOtF = l(&sVf49)
+var mBggy = l(&sH4fK, &siBoq, &sxsT6)
+var m1swu = l(&smEVW, &sTZvO)
+var mPJ9i = l(&sUjlP)
+var mX2LZ = l(&s0Eda, &se9ed, &sWiS0, &sjVwx, &sGNjU)
+
+var sw154 = s(&iw154, nil, nil, kO, &ew154)
+var swTie = s(&iwTie, nil, nil, kO, &ewTie)
+var sXPtD = s(&iXPtD, nil, nil, kO, &eXPtD)
+var skgKM = s(&ikgKM, nil, nil, kO, &ekgKM)
+var seo81 = s(&ieo81, nil, nil, kV, &eeo81)
+var sVBGh = s(&iVBGh, nil, nil, ks, &eVBGh)
+var sMmj2 = s(&iMmj2, nil, nil, ki, &eMmj2)
+var sD7NM = s(&iD7NM, nil, nil, ks, &eD7NM)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sjJl5 = s(&ijJl5, nil, nil, ks, &ejJl5)
+var ssSMx = s(&isSMx, nil, nil, ks, &esSMx)
+var sJbg7 = s(&iJbg7, &mJbg7, &t1, kT, &eJbg7)
+var sQUgc = f("message", &ilIeI, nil, nil, ks, &eQUgc)
+var sfcFp = s(&ifcFp, &mfcFp, &t1, kT, &efcFp)
+var sk3Qh = f("message", &ilIeI, nil, nil, ks, &ek3Qh)
+var sLze2 = s(&iLze2, &mLze2, &t1, kT, &eLze2)
+var s7lov = f("message", &ilIeI, nil, nil, ks, &e7lov)
+var slIeI = s(&ilIeI, nil, nil, ks, &elIeI)
+var ssqvO = s(&isqvO, &msqvO, &t1, kT, &esqvO)
+var scNb3 = f("message", &ilIeI, nil, nil, ks, &ecNb3)
+var sSR1c = s(&iSR1c, &mSR1c, &t2, kT, &eSR1c)
+var s6NbV = f("message", &ilIeI, nil, nil, ks, &e6NbV)
+var soRfl = s(&ioRfl, &moRfl, &t3, kT, &eoRfl)
+var sFVzU = f("message", &ilIeI, nil, nil, ks, &eFVzU)
+var stbXg = s(&itbXg, &mtbXg, &t1, kT, &etbXg)
+var s7WRD = f("message", &ilIeI, nil, nil, ks, &e7WRD)
+var sBJMG = s(&iBJMG, &mBJMG, &t1, kT, &eBJMG)
+var sjAlR = f("message", &ilIeI, nil, nil, ks, &ejAlR)
+var spiCI = s(&ipiCI, &mpiCI, &t1, kT, &epiCI)
+var shCK4 = f("message", &ilIeI, nil, nil, ks, &ehCK4)
+var sJSVY = s(&iJSVY, &mJSVY, &t1, kT, &eJSVY)
+var sFScL = f("message", &ilIeI, nil, nil, ks, &eFScL)
+var s08QG = s(&i08QG, &m08QG, &t1, kT, &e08QG)
+var sBwCE = f("message", &ilIeI, nil, nil, ks, &eBwCE)
+var sVGeO = s(&iVGeO, &mVGeO, &t1, kT, &eVGeO)
+var svY2c = f("message", &ilIeI, nil, nil, ks, &evY2c)
+var seSpK = s(&ieSpK, &meSpK, &t1, kT, &eeSpK)
+var s7fxX = f("message", &ilIeI, nil, nil, ks, &e7fxX)
+var szIee = s(&izIee, &mzIee, &t1, kT, &ezIee)
+var siJC2 = f("message", &ilIeI, nil, nil, ks, &eiJC2)
+var sxtTG = s(&ixtTG, &mxtTG, &t1, kT, &extTG)
+var smSJI = f("message", &ilIeI, nil, nil, ks, &emSJI)
+var sQRxu = s(&iQRxu, &mQRxu, &t1, kT, &eQRxu)
+var sFsu5 = f("message", &ilIeI, nil, nil, ks, &eFsu5)
+var sNdwT = s(&iNdwT, nil, nil, ks, &eNdwT)
+var sfr1t = s(&ifr1t, &mfr1t, nil, kT, &efr1t)
+var sJ6l5 = f("AgreementId", &iVBGh, nil, nil, ks, &eJ6l5)
+var slSor = s(&ilSor, nil, nil, ks, &elSor)
+var s5PaG = s(&i5PaG, nil, nil, ks, &e5PaG)
+var sPCZA = s(&iPCZA, &mPCZA, &t1, kT, &ePCZA)
+var sn04q = f("message", &ilIeI, nil, nil, ks, &en04q)
+var s5VXx = s(&i5VXx, nil, nil, ks, &e5VXx)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t1, kT, &eOkKV)
+var sJb8b = f("message", &ilIeI, nil, nil, ks, &eJb8b)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sEO98 = s(&iEO98, &mEO98, &t1, kT, &eEO98)
+var s0Vd2 = f("message", &ilIeI, nil, nil, ks, &e0Vd2)
+var si4M8 = s(&ii4M8, &mi4M8, nil, kT, &ei4M8)
+var sizHL = f("AllocatedUsageQuantity", &iMmj2, nil, nil, ki, &eizHL)
+var sM1LI = f("AllocatedUsageQuantityAsDecimal", &iD7NM, nil, nil, ks, &eM1LI)
+var sKRxO = f("Tags", &ivT8A, &mvT8A, nil, kL, &eKRxO)
+var skfLV = s(&ikfLV, &mkfLV, nil, kL, &ekfLV)
+var sXYK9 = f("member", &ii4M8, &mi4M8, nil, kT, &eXYK9)
+var sFXZq = s(&iFXZq, nil, nil, ks, &eFXZq)
+var s2Q7M = s(&i2Q7M, nil, nil, ki, &e2Q7M)
+var sPKhG = s(&iPKhG, nil, nil, ks, &ePKhG)
+var s10RW = s(&i10RW, &m10RW, nil, kT, &e10RW)
+var sOx6o = f("Timestamp", &inIVj, nil, nil, kt, &eOx6o)
+var sY7OC = f("CustomerIdentifier", &isSMx, nil, nil, ks, &eY7OC)
+var sDefF = f("Dimension", &iFXZq, nil, nil, ks, &eDefF)
+var szhMq = f("Quantity", &i2Q7M, nil, nil, ki, &ezhMq)
+var sxJko = f("QuantityAsDecimal", &iPKhG, nil, nil, ks, &exJko)
+var skXiJ = f("UsageAllocations", &ikfLV, &mkfLV, nil, kL, &ekXiJ)
+var sjibm = f("CustomerAWSAccountId", &ijJl5, nil, nil, ks, &ejibm)
+var sm1hK = f("LicenseArn", &iNdwT, nil, nil, ks, &em1hK)
+var sB89i = s(&iB89i, &mB89i, nil, kL, &eB89i)
+var sVpbx = f("member", &i10RW, &m10RW, nil, kT, &eVpbx)
+var sgqdo = s(&igqdo, &mgqdo, nil, kT, &egqdo)
+var sOf1J = f("UsageRecord", &i10RW, &m10RW, nil, kT, &eOf1J)
+var sGl87 = f("MeteringRecordId", &iLdlk, nil, nil, ks, &eGl87)
+var su3JW = f("Status", &iG9Ua, &mG9Ua, nil, ke, &eu3JW)
+var sLK2r = s(&iLK2r, &mLK2r, nil, kL, &eLK2r)
+var s23dK = f("member", &igqdo, &mgqdo, nil, kT, &e23dK)
+var sG9Ua = s(&iG9Ua, &mG9Ua, nil, ke, &eG9Ua)
+var szBiy = f("SUCCESS", &pUnit, nil, nil, kT, &ezBiy)
+var s5qu1 = f("CUSTOMER_NOT_SUBSCRIBED", &pUnit, nil, nil, kT, &e5qu1)
+var soeIO = f("DUPLICATE_RECORD", &pUnit, nil, nil, kT, &eoeIO)
+var s5eGG = s(&i5eGG, nil, nil, ki, &e5eGG)
+var swbBu = s(&iwbBu, &mwbBu, nil, kT, &ewbBu)
+var sNeA6 = f("UsageRecords", &iB89i, &mB89i, nil, kL, &eNeA6)
+var slyQX = f("ProductCode", &i5VXx, nil, nil, ks, &elyQX)
+var sEASl = s(&iEASl, &mEASl, nil, kT, &eEASl)
+var sO0Bh = f("Results", &iLK2r, &mLK2r, nil, kL, &eO0Bh)
+var sbw8K = f("UnprocessedRecords", &iB89i, &mB89i, nil, kL, &ebw8K)
+var sU7Zh = s(&iU7Zh, &mU7Zh, nil, kT, &eU7Zh)
+var sC6jQ = f("ProductCode", &i5VXx, nil, nil, ks, &eC6jQ)
+var swSqk = f("Timestamp", &inIVj, nil, nil, kt, &ewSqk)
+var s7uzv = f("UsageDimension", &iFXZq, nil, nil, ks, &e7uzv)
+var sn4L5 = f("UsageQuantity", &i2Q7M, nil, nil, ki, &en4L5)
+var srlap = f("UsageQuantityAsDecimal", &iPKhG, nil, nil, ks, &erlap)
+var sK614 = f("DryRun", &iQ92R, nil, nil, kz, &eK614)
+var sVI8M = f("UsageAllocations", &ikfLV, &mkfLV, nil, kL, &eVI8M)
+var s0aNc = f("ClientToken", &iMQq9, nil, nil, ks, &e0aNc)
+var sbOtF = s(&ibOtF, &mbOtF, nil, kT, &ebOtF)
+var sVf49 = f("MeteringRecordId", &iLdlk, nil, nil, ks, &eVf49)
+var sBggy = s(&iBggy, &mBggy, nil, kT, &eBggy)
+var sH4fK = f("ProductCode", &i5VXx, nil, nil, ks, &eH4fK)
+var siBoq = f("PublicKeyVersion", &i5eGG, nil, nil, ki, &eiBoq)
+var sxsT6 = f("Nonce", &ilSor, nil, nil, ks, &exsT6)
+var s1swu = s(&i1swu, &m1swu, nil, kT, &e1swu)
+var smEVW = f("PublicKeyRotationTimestamp", &inIVj, nil, nil, kt, &emEVW)
+var sTZvO = f("Signature", &i5PaG, nil, nil, ks, &eTZvO)
+var sPJ9i = s(&iPJ9i, &mPJ9i, nil, kT, &ePJ9i)
+var sUjlP = f("RegistrationToken", &i5PaG, nil, nil, ks, &eUjlP)
+var sX2LZ = s(&iX2LZ, &mX2LZ, nil, kT, &eX2LZ)
+var s0Eda = f("CustomerIdentifier", &isSMx, nil, nil, ks, &e0Eda)
+var se9ed = f("ProductCode", &i5VXx, nil, nil, ks, &ee9ed)
+var sWiS0 = f("CustomerAWSAccountId", &ijJl5, nil, nil, ks, &eWiS0)
+var sjVwx = f("LicenseArn", &iNdwT, nil, nil, ks, &ejVwx)
+var sGNjU = f("Metadata", &ifr1t, &mfr1t, nil, kT, &eGNjU)
+
+var BatchMeterUsage = &sw154
+
+var MeterUsage = &swTie
+
+var RegisterUsage = &sXPtD
+
+var ResolveCustomer = &skgKM
+
+var _AWSMPMeteringService = &seo81
+
+var _AgreementId = &sVBGh
+
+var _AllocatedUsageQuantity = &sMmj2
+
+var _AllocatedUsageQuantityAsDecimalString = &sD7NM
+
+var _Boolean = &sQ92R
+
+var _ClientToken = &sMQq9
+
+var _CustomerAWSAccountId = &sjJl5
+
+var _CustomerIdentifier = &ssSMx
+
+var CustomerNotEntitledException = &sJbg7
+var CustomerNotEntitledException_message = &sQUgc
+
+var DisabledApiException = &sfcFp
+var DisabledApiException_message = &sk3Qh
+
+var DuplicateRequestException = &sLze2
+var DuplicateRequestException_message = &s7lov
+
+var _errorMessage = &slIeI
+
+var ExpiredTokenException = &ssqvO
+var ExpiredTokenException_message = &scNb3
+
+var IdempotencyConflictException = &sSR1c
+var IdempotencyConflictException_message = &s6NbV
+
+var InternalServiceErrorException = &soRfl
+var InternalServiceErrorException_message = &sFVzU
+
+var InvalidCustomerIdentifierException = &stbXg
+var InvalidCustomerIdentifierException_message = &s7WRD
+
+var InvalidEndpointRegionException = &sBJMG
+var InvalidEndpointRegionException_message = &sjAlR
+
+var InvalidLicenseException = &spiCI
+var InvalidLicenseException_message = &shCK4
+
+var InvalidProductCodeException = &sJSVY
+var InvalidProductCodeException_message = &sFScL
+
+var InvalidPublicKeyVersionException = &s08QG
+var InvalidPublicKeyVersionException_message = &sBwCE
+
+var InvalidRegionException = &sVGeO
+var InvalidRegionException_message = &svY2c
+
+var InvalidTagException = &seSpK
+var InvalidTagException_message = &s7fxX
+
+var InvalidTokenException = &szIee
+var InvalidTokenException_message = &siJC2
+
+var InvalidUsageAllocationsException = &sxtTG
+var InvalidUsageAllocationsException_message = &smSJI
+
+var InvalidUsageDimensionException = &sQRxu
+var InvalidUsageDimensionException_message = &sFsu5
+
+var _LicenseArn = &sNdwT
+
+var Metadata = &sfr1t
+var Metadata_AgreementId = &sJ6l5
+
+var _Nonce = &slSor
+
+var _NonEmptyString = &s5PaG
+
+var PlatformNotSupportedException = &sPCZA
+var PlatformNotSupportedException_message = &sn04q
+
+var _ProductCode = &s5VXx
+
+var _String = &sLdlk
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _Timestamp = &snIVj
+
+var TimestampOutOfBoundsException = &sEO98
+var TimestampOutOfBoundsException_message = &s0Vd2
+
+var UsageAllocation = &si4M8
+var UsageAllocation_AllocatedUsageQuantity = &sizHL
+var UsageAllocation_AllocatedUsageQuantityAsDecimal = &sM1LI
+var UsageAllocation_Tags = &sKRxO
+
+var _UsageAllocations = &skfLV
+var _UsageAllocations_member = &sXYK9
+
+var _UsageDimension = &sFXZq
+
+var _UsageQuantity = &s2Q7M
+
+var _UsageQuantityAsDecimalString = &sPKhG
+
+var UsageRecord = &s10RW
+var UsageRecord_Timestamp = &sOx6o
+var UsageRecord_CustomerIdentifier = &sY7OC
+var UsageRecord_Dimension = &sDefF
+var UsageRecord_Quantity = &szhMq
+var UsageRecord_QuantityAsDecimal = &sxJko
+var UsageRecord_UsageAllocations = &skXiJ
+var UsageRecord_CustomerAWSAccountId = &sjibm
+var UsageRecord_LicenseArn = &sm1hK
+
+var _UsageRecordList = &sB89i
+var _UsageRecordList_member = &sVpbx
+
+var UsageRecordResult = &sgqdo
+var UsageRecordResult_UsageRecord = &sOf1J
+var UsageRecordResult_MeteringRecordId = &sGl87
+var UsageRecordResult_Status = &su3JW
+
+var _UsageRecordResultList = &sLK2r
+var _UsageRecordResultList_member = &s23dK
+
+var UsageRecordResultStatus = &sG9Ua
+var UsageRecordResultStatus_SUCCESS = &szBiy
+var UsageRecordResultStatus_CUSTOMER_NOT_SUBSCRIBED = &s5qu1
+var UsageRecordResultStatus_DUPLICATE_RECORD = &soeIO
+
+var _VersionInteger = &s5eGG
+
+var BatchMeterUsageRequest = &swbBu
+var BatchMeterUsageRequest_UsageRecords = &sNeA6
+var BatchMeterUsageRequest_ProductCode = &slyQX
+
+var BatchMeterUsageResult = &sEASl
+var BatchMeterUsageResult_Results = &sO0Bh
+var BatchMeterUsageResult_UnprocessedRecords = &sbw8K
+
+var MeterUsageRequest = &sU7Zh
+var MeterUsageRequest_ProductCode = &sC6jQ
+var MeterUsageRequest_Timestamp = &swSqk
+var MeterUsageRequest_UsageDimension = &s7uzv
+var MeterUsageRequest_UsageQuantity = &sn4L5
+var MeterUsageRequest_UsageQuantityAsDecimal = &srlap
+var MeterUsageRequest_DryRun = &sK614
+var MeterUsageRequest_UsageAllocations = &sVI8M
+var MeterUsageRequest_ClientToken = &s0aNc
+
+var MeterUsageResult = &sbOtF
+var MeterUsageResult_MeteringRecordId = &sVf49
+
+var RegisterUsageRequest = &sBggy
+var RegisterUsageRequest_ProductCode = &sH4fK
+var RegisterUsageRequest_PublicKeyVersion = &siBoq
+var RegisterUsageRequest_Nonce = &sxsT6
+
+var RegisterUsageResult = &s1swu
+var RegisterUsageResult_PublicKeyRotationTimestamp = &smEVW
+var RegisterUsageResult_Signature = &sTZvO
+
+var ResolveCustomerRequest = &sPJ9i
+var ResolveCustomerRequest_RegistrationToken = &sUjlP
+
+var ResolveCustomerResult = &sX2LZ
+var ResolveCustomerResult_CustomerIdentifier = &s0Eda
+var ResolveCustomerResult_ProductCode = &se9ed
+var ResolveCustomerResult_CustomerAWSAccountId = &sWiS0
+var ResolveCustomerResult_LicenseArn = &sjVwx
+var ResolveCustomerResult_Metadata = &sGNjU
+
+var AWSMPMeteringService = &smithy.ServiceSchema{Schema: &seo81, Version: "2016-01-14"}

@@ -7,422 +7,373 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eListRecommendedActions                                smithy.SchemaExtensions
-	e_AWSBillingAndCostManagementRecommendedActions        smithy.SchemaExtensions
-	eAccessDeniedException                                 smithy.SchemaExtensions
-	eAccessDeniedException_message                         smithy.SchemaExtensions
-	e_AccountId                                            smithy.SchemaExtensions
-	eActionFilter                                          smithy.SchemaExtensions
-	eActionFilter_key                                      smithy.SchemaExtensions
-	eActionFilter_matchOption                              smithy.SchemaExtensions
-	eActionFilter_values                                   smithy.SchemaExtensions
-	e_ActionFilterList                                     smithy.SchemaExtensions
-	e_ActionFilterList_member                              smithy.SchemaExtensions
-	eActionType                                            smithy.SchemaExtensions
-	eActionType_ADD_ALTERNATE_BILLING_CONTACT              smithy.SchemaExtensions
-	eActionType_CREATE_ANOMALY_MONITOR                     smithy.SchemaExtensions
-	eActionType_CREATE_BUDGET                              smithy.SchemaExtensions
-	eActionType_ENABLE_COST_OPTIMIZATION_HUB               smithy.SchemaExtensions
-	eActionType_MIGRATE_TO_GRANULAR_PERMISSIONS            smithy.SchemaExtensions
-	eActionType_PAYMENTS_DUE                               smithy.SchemaExtensions
-	eActionType_PAYMENTS_PAST_DUE                          smithy.SchemaExtensions
-	eActionType_REVIEW_ANOMALIES                           smithy.SchemaExtensions
-	eActionType_REVIEW_BUDGET_ALERTS                       smithy.SchemaExtensions
-	eActionType_REVIEW_BUDGETS_EXCEEDED                    smithy.SchemaExtensions
-	eActionType_REVIEW_EXPIRING_RI                         smithy.SchemaExtensions
-	eActionType_REVIEW_EXPIRING_SP                         smithy.SchemaExtensions
-	eActionType_REVIEW_FREETIER_USAGE_ALERTS               smithy.SchemaExtensions
-	eActionType_REVIEW_FREETIER_CREDITS_REMAINING          smithy.SchemaExtensions
-	eActionType_REVIEW_FREETIER_DAYS_REMAINING             smithy.SchemaExtensions
-	eActionType_REVIEW_SAVINGS_OPPORTUNITY_RECOMMENDATIONS smithy.SchemaExtensions
-	eActionType_UPDATE_EXPIRED_PAYMENT_METHOD              smithy.SchemaExtensions
-	eActionType_UPDATE_INVALID_PAYMENT_METHOD              smithy.SchemaExtensions
-	eActionType_UPDATE_TAX_EXEMPTION_CERTIFICATE           smithy.SchemaExtensions
-	eActionType_UPDATE_TAX_REGISTRATION_NUMBER             smithy.SchemaExtensions
-	e_Context                                              smithy.SchemaExtensions
-	e_Context_key                                          smithy.SchemaExtensions
-	e_Context_value                                        smithy.SchemaExtensions
-	eFeature                                               smithy.SchemaExtensions
-	eFeature_ACCOUNT                                       smithy.SchemaExtensions
-	eFeature_BUDGETS                                       smithy.SchemaExtensions
-	eFeature_COST_ANOMALY_DETECTION                        smithy.SchemaExtensions
-	eFeature_COST_OPTIMIZATION_HUB                         smithy.SchemaExtensions
-	eFeature_FREE_TIER                                     smithy.SchemaExtensions
-	eFeature_IAM                                           smithy.SchemaExtensions
-	eFeature_PAYMENTS                                      smithy.SchemaExtensions
-	eFeature_RESERVATIONS                                  smithy.SchemaExtensions
-	eFeature_SAVINGS_PLANS                                 smithy.SchemaExtensions
-	eFeature_TAX_SETTINGS                                  smithy.SchemaExtensions
-	eFilterName                                            smithy.SchemaExtensions
-	eFilterName_FEATURE                                    smithy.SchemaExtensions
-	eFilterName_SEVERITY                                   smithy.SchemaExtensions
-	eFilterName_TYPE                                       smithy.SchemaExtensions
-	e_FilterValue                                          smithy.SchemaExtensions
-	e_FilterValues                                         smithy.SchemaExtensions
-	e_FilterValues_member                                  smithy.SchemaExtensions
-	eInternalServerException                               smithy.SchemaExtensions
-	eInternalServerException_message                       smithy.SchemaExtensions
-	eMatchOption                                           smithy.SchemaExtensions
-	eMatchOption_EQUALS                                    smithy.SchemaExtensions
-	eMatchOption_NOT_EQUALS                                smithy.SchemaExtensions
-	e_MaxResults                                           smithy.SchemaExtensions
-	e_NextStep                                             smithy.SchemaExtensions
-	e_NextSteps                                            smithy.SchemaExtensions
-	e_NextSteps_member                                     smithy.SchemaExtensions
-	e_NextToken                                            smithy.SchemaExtensions
-	eRecommendedAction                                     smithy.SchemaExtensions
-	eRecommendedAction_id                                  smithy.SchemaExtensions
-	eRecommendedAction_type                                smithy.SchemaExtensions
-	eRecommendedAction_accountId                           smithy.SchemaExtensions
-	eRecommendedAction_severity                            smithy.SchemaExtensions
-	eRecommendedAction_feature                             smithy.SchemaExtensions
-	eRecommendedAction_context                             smithy.SchemaExtensions
-	eRecommendedAction_nextSteps                           smithy.SchemaExtensions
-	eRecommendedAction_lastUpdatedTimeStamp                smithy.SchemaExtensions
-	e_RecommendedActions                                   smithy.SchemaExtensions
-	e_RecommendedActions_member                            smithy.SchemaExtensions
-	eRequestFilter                                         smithy.SchemaExtensions
-	eRequestFilter_actions                                 smithy.SchemaExtensions
-	eSeverity                                              smithy.SchemaExtensions
-	eSeverity_INFO                                         smithy.SchemaExtensions
-	eSeverity_WARNING                                      smithy.SchemaExtensions
-	eSeverity_CRITICAL                                     smithy.SchemaExtensions
-	eThrottlingException                                   smithy.SchemaExtensions
-	eThrottlingException_message                           smithy.SchemaExtensions
-	eValidationException                                   smithy.SchemaExtensions
-	eValidationException_message                           smithy.SchemaExtensions
-	eValidationException_reason                            smithy.SchemaExtensions
-	eValidationException_fieldList                         smithy.SchemaExtensions
-	eValidationExceptionField                              smithy.SchemaExtensions
-	eValidationExceptionField_name                         smithy.SchemaExtensions
-	eValidationExceptionField_message                      smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                         smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                  smithy.SchemaExtensions
-	eValidationExceptionReason                             smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_OPERATION           smithy.SchemaExtensions
-	eValidationExceptionReason_CANNOT_PARSE                smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED     smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                       smithy.SchemaExtensions
-	eListRecommendedActionsRequest                         smithy.SchemaExtensions
-	eListRecommendedActionsRequest_filter                  smithy.SchemaExtensions
-	eListRecommendedActionsRequest_maxResults              smithy.SchemaExtensions
-	eListRecommendedActionsRequest_nextToken               smithy.SchemaExtensions
-	eListRecommendedActionsResponse                        smithy.SchemaExtensions
-	eListRecommendedActionsResponse_recommendedActions     smithy.SchemaExtensions
-	eListRecommendedActionsResponse_nextToken              smithy.SchemaExtensions
+const ns = "com.amazonaws.bcmrecommendedactions"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iListRecommendedActions                         = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "ListRecommendedActions"}
-	i_AWSBillingAndCostManagementRecommendedActions = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "AWSBillingAndCostManagementRecommendedActions"}
-	iAccessDeniedException                          = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "AccessDeniedException"}
-	i_AccountId                                     = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "AccountId"}
-	iActionFilter                                   = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "ActionFilter"}
-	i_ActionFilterList                              = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "ActionFilterList"}
-	iActionType                                     = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "ActionType"}
-	i_Context                                       = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "Context"}
-	iFeature                                        = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "Feature"}
-	iFilterName                                     = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "FilterName"}
-	i_FilterValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "FilterValue"}
-	i_FilterValues                                  = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "FilterValues"}
-	iInternalServerException                        = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "InternalServerException"}
-	iMatchOption                                    = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "MatchOption"}
-	i_MaxResults                                    = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "MaxResults"}
-	i_NextStep                                      = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "NextStep"}
-	i_NextSteps                                     = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "NextSteps"}
-	i_NextToken                                     = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "NextToken"}
-	iRecommendedAction                              = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "RecommendedAction"}
-	i_RecommendedActions                            = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "RecommendedActions"}
-	iRequestFilter                                  = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "RequestFilter"}
-	iSeverity                                       = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "Severity"}
-	iThrottlingException                            = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "ThrottlingException"}
-	iValidationException                            = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "ValidationException"}
-	iValidationExceptionField                       = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList                  = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason                      = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "ValidationExceptionReason"}
-	iListRecommendedActionsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "ListRecommendedActionsRequest"}
-	iListRecommendedActionsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.bcmrecommendedactions", Name: "ListRecommendedActionsResponse"}
-	pString                                         = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "BCMRecommendedActionsAccessDenied",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eovSx,
+	euPou,
+	erhKV, eeVOu,
+	eB6R6,
+	eRhYZ, ecNKu, eFAWs, efaRA,
+	eruYM, e2MxV,
+	ei7lp, e7YnK, eqtBw, ePRl6, e8opx, ehTXi, eeOrW, eIPnn, ejq8Y, efWa5, eLIBP, eSGRQ, efWmb, euDFW, eQcld, eguLM, eoWe4, epLlP, eTm9d, eoo22, epUUi,
+	eAs7N, eXwrw, e33mI,
+	eBbF8, e5H7Z, ek2yY, eVPdp, eJ2V6, eLpaU, e7vbz, eOJHZ, eoe51, eJ9wv, ekcnv,
+	emTzE, ecNgM, eULjg, ethZb,
+	eRotc,
+	eCagl, egy5m,
+	ew1MU, eFXmQ,
+	eiPEs, enk9B, eWmPS,
+	eXYwW,
+	eXfOg,
+	eccRV, eeQ9A,
+	eEW8R,
+	e9izF, eGrho, evr1f, e5QK7, ekOYl, erEw4, eT6T1, ejTju, eeGjp,
+	ezuLc, ezyPt,
+	ekDrW, evxjG,
+	e9OxQ, eJROj, eytTX, e9wpI,
+	eOkKV, eJb8b,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, eSppT, e8IQy, eY0BF, eaUct,
+	e22DC, enk2P, egPhG, eeYJ1,
+	eo7SM, epwKY, efJrt smithy.SchemaExtensions
+
+var iovSx = n("ListRecommendedActions")
+var iuPou = n("AWSBillingAndCostManagementRecommendedActions")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var iRhYZ = n("ActionFilter")
+var iruYM = n("ActionFilterList")
+var ii7lp = n("ActionType")
+var iAs7N = n("Context")
+var iBbF8 = n("Feature")
+var imTzE = n("FilterName")
+var iRotc = n("FilterValue")
+var iCagl = n("FilterValues")
+var iw1MU = n("InternalServerException")
+var iiPEs = n("MatchOption")
+var iXYwW = n("MaxResults")
+var iXfOg = n("NextStep")
+var iccRV = n("NextSteps")
+var iEW8R = n("NextToken")
+var i9izF = n("RecommendedAction")
+var izuLc = n("RecommendedActions")
+var ikDrW = n("RequestFilter")
+var i9OxQ = n("Severity")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var i22DC = n("ListRecommendedActionsRequest")
+var io7SM = n("ListRecommendedActionsResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "BCMRecommendedActionsAccessDenied",
 	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "BCMRecommendedActionsInternalServer",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "BCMRecommendedActionsInternalServer",
 	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "BCMRecommendedActionsThrottling",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "BCMRecommendedActionsThrottling",
 	StatusCode: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "BCMRecommendedActionsValidation",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "BCMRecommendedActionsValidation",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mActionFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sActionFilter_key, &sActionFilter_matchOption, &sActionFilter_values}}
-var m_ActionFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActionFilterList_member}}
-var mActionType = smithy.SchemaMembers{List: []*smithy.Schema{&sActionType_ADD_ALTERNATE_BILLING_CONTACT, &sActionType_CREATE_ANOMALY_MONITOR, &sActionType_CREATE_BUDGET, &sActionType_ENABLE_COST_OPTIMIZATION_HUB, &sActionType_MIGRATE_TO_GRANULAR_PERMISSIONS, &sActionType_PAYMENTS_DUE, &sActionType_PAYMENTS_PAST_DUE, &sActionType_REVIEW_ANOMALIES, &sActionType_REVIEW_BUDGET_ALERTS, &sActionType_REVIEW_BUDGETS_EXCEEDED, &sActionType_REVIEW_EXPIRING_RI, &sActionType_REVIEW_EXPIRING_SP, &sActionType_REVIEW_FREETIER_USAGE_ALERTS, &sActionType_REVIEW_FREETIER_CREDITS_REMAINING, &sActionType_REVIEW_FREETIER_DAYS_REMAINING, &sActionType_REVIEW_SAVINGS_OPPORTUNITY_RECOMMENDATIONS, &sActionType_UPDATE_EXPIRED_PAYMENT_METHOD, &sActionType_UPDATE_INVALID_PAYMENT_METHOD, &sActionType_UPDATE_TAX_EXEMPTION_CERTIFICATE, &sActionType_UPDATE_TAX_REGISTRATION_NUMBER}, Hash: &hActionType}
-var m_Context = smithy.SchemaMembers{List: []*smithy.Schema{&s_Context_key, &s_Context_value}}
-var mFeature = smithy.SchemaMembers{List: []*smithy.Schema{&sFeature_ACCOUNT, &sFeature_BUDGETS, &sFeature_COST_ANOMALY_DETECTION, &sFeature_COST_OPTIMIZATION_HUB, &sFeature_FREE_TIER, &sFeature_IAM, &sFeature_PAYMENTS, &sFeature_RESERVATIONS, &sFeature_SAVINGS_PLANS, &sFeature_TAX_SETTINGS}, Hash: &hFeature}
-var mFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterName_FEATURE, &sFilterName_SEVERITY, &sFilterName_TYPE}}
-var m_FilterValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterValues_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mMatchOption = smithy.SchemaMembers{List: []*smithy.Schema{&sMatchOption_EQUALS, &sMatchOption_NOT_EQUALS}}
-var m_NextSteps = smithy.SchemaMembers{List: []*smithy.Schema{&s_NextSteps_member}}
-var mRecommendedAction = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendedAction_id, &sRecommendedAction_type, &sRecommendedAction_accountId, &sRecommendedAction_severity, &sRecommendedAction_feature, &sRecommendedAction_context, &sRecommendedAction_nextSteps, &sRecommendedAction_lastUpdatedTimeStamp}}
-var m_RecommendedActions = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendedActions_member}}
-var mRequestFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestFilter_actions}}
-var mSeverity = smithy.SchemaMembers{List: []*smithy.Schema{&sSeverity_INFO, &sSeverity_WARNING, &sSeverity_CRITICAL}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER}}
-var mListRecommendedActionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendedActionsRequest_filter, &sListRecommendedActionsRequest_maxResults, &sListRecommendedActionsRequest_nextToken}}
-var mListRecommendedActionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendedActionsResponse_recommendedActions, &sListRecommendedActionsResponse_nextToken}}
+var mrhKV = l(&seVOu)
+var mRhYZ = l(&scNKu, &sFAWs, &sfaRA)
+var mruYM = l(&s2MxV)
+var mi7lp = lh(&hi7lp, &s7YnK, &sqtBw, &sPRl6, &s8opx, &shTXi, &seOrW, &sIPnn, &sjq8Y, &sfWa5, &sLIBP, &sSGRQ, &sfWmb, &suDFW, &sQcld, &sguLM, &soWe4, &spLlP, &sTm9d, &soo22, &spUUi)
+var mAs7N = l(&sXwrw, &s33mI)
+var mBbF8 = lh(&hBbF8, &s5H7Z, &sk2yY, &sVPdp, &sJ2V6, &sLpaU, &s7vbz, &sOJHZ, &soe51, &sJ9wv, &skcnv)
+var mmTzE = l(&scNgM, &sULjg, &sthZb)
+var mCagl = l(&sgy5m)
+var mw1MU = l(&sFXmQ)
+var miPEs = l(&snk9B, &sWmPS)
+var mccRV = l(&seQ9A)
+var m9izF = l(&sGrho, &svr1f, &s5QK7, &skOYl, &srEw4, &sT6T1, &sjTju, &seGjp)
+var mzuLc = l(&szyPt)
+var mkDrW = l(&svxjG)
+var m9OxQ = l(&sJROj, &sytTX, &s9wpI)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &saUct)
+var m22DC = l(&snk2P, &sgPhG, &seYJ1)
+var mo7SM = l(&spwKY, &sfJrt)
 
-var hActionType = smithy.MemberHash{Seed: 21, Slots: []uint16{
+var hi7lp = smithy.MemberHash{Seed: 21, Slots: []uint16{
 	0, 0, 0, 0, 3, 0, 7, 10, 0, 19, 0, 0, 0, 0, 16, 14, 18, 0, 0, 0, 0, 0, 5, 0,
 	4, 1, 0, 0, 0, 6, 17, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 0, 9,
 	0, 0, 0, 0, 0, 15, 12, 20, 0, 0, 0, 0, 0, 0, 2, 8,
 }}
-var hFeature = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var hBbF8 = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	0, 0, 0, 6, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 8, 7, 9, 2,
 	4, 0, 0, 1, 0, 5, 0, 0,
 }}
 
-var sListRecommendedActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendedActions, Type: smithy.ShapeTypeOperation, Ext: &eListRecommendedActions})
-var s_AWSBillingAndCostManagementRecommendedActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSBillingAndCostManagementRecommendedActions, Type: smithy.ShapeTypeService, Ext: &e_AWSBillingAndCostManagementRecommendedActions})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var sActionFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActionFilter, Members: &mActionFilter, Type: smithy.ShapeTypeStructure, Ext: &eActionFilter})
-var sActionFilter_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iFilterName, Members: &mFilterName, Type: smithy.ShapeTypeEnum, Ext: &eActionFilter_key})
-var sActionFilter_matchOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchOption", ID: &iMatchOption, Members: &mMatchOption, Type: smithy.ShapeTypeEnum, Ext: &eActionFilter_matchOption})
-var sActionFilter_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &eActionFilter_values})
-var s_ActionFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionFilterList, Members: &m_ActionFilterList, Type: smithy.ShapeTypeList, Ext: &e_ActionFilterList})
-var s_ActionFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iActionFilter, Members: &mActionFilter, Type: smithy.ShapeTypeStructure, Ext: &e_ActionFilterList_member})
-var sActionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActionType, Members: &mActionType, Type: smithy.ShapeTypeEnum, Ext: &eActionType})
-var sActionType_ADD_ALTERNATE_BILLING_CONTACT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADD_ALTERNATE_BILLING_CONTACT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_ADD_ALTERNATE_BILLING_CONTACT})
-var sActionType_CREATE_ANOMALY_MONITOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_ANOMALY_MONITOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_CREATE_ANOMALY_MONITOR})
-var sActionType_CREATE_BUDGET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_BUDGET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_CREATE_BUDGET})
-var sActionType_ENABLE_COST_OPTIMIZATION_HUB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLE_COST_OPTIMIZATION_HUB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_ENABLE_COST_OPTIMIZATION_HUB})
-var sActionType_MIGRATE_TO_GRANULAR_PERMISSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MIGRATE_TO_GRANULAR_PERMISSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_MIGRATE_TO_GRANULAR_PERMISSIONS})
-var sActionType_PAYMENTS_DUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAYMENTS_DUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_PAYMENTS_DUE})
-var sActionType_PAYMENTS_PAST_DUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAYMENTS_PAST_DUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_PAYMENTS_PAST_DUE})
-var sActionType_REVIEW_ANOMALIES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVIEW_ANOMALIES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_REVIEW_ANOMALIES})
-var sActionType_REVIEW_BUDGET_ALERTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVIEW_BUDGET_ALERTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_REVIEW_BUDGET_ALERTS})
-var sActionType_REVIEW_BUDGETS_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVIEW_BUDGETS_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_REVIEW_BUDGETS_EXCEEDED})
-var sActionType_REVIEW_EXPIRING_RI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVIEW_EXPIRING_RI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_REVIEW_EXPIRING_RI})
-var sActionType_REVIEW_EXPIRING_SP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVIEW_EXPIRING_SP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_REVIEW_EXPIRING_SP})
-var sActionType_REVIEW_FREETIER_USAGE_ALERTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVIEW_FREETIER_USAGE_ALERTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_REVIEW_FREETIER_USAGE_ALERTS})
-var sActionType_REVIEW_FREETIER_CREDITS_REMAINING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVIEW_FREETIER_CREDITS_REMAINING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_REVIEW_FREETIER_CREDITS_REMAINING})
-var sActionType_REVIEW_FREETIER_DAYS_REMAINING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVIEW_FREETIER_DAYS_REMAINING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_REVIEW_FREETIER_DAYS_REMAINING})
-var sActionType_REVIEW_SAVINGS_OPPORTUNITY_RECOMMENDATIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVIEW_SAVINGS_OPPORTUNITY_RECOMMENDATIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_REVIEW_SAVINGS_OPPORTUNITY_RECOMMENDATIONS})
-var sActionType_UPDATE_EXPIRED_PAYMENT_METHOD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_EXPIRED_PAYMENT_METHOD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_UPDATE_EXPIRED_PAYMENT_METHOD})
-var sActionType_UPDATE_INVALID_PAYMENT_METHOD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_INVALID_PAYMENT_METHOD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_UPDATE_INVALID_PAYMENT_METHOD})
-var sActionType_UPDATE_TAX_EXEMPTION_CERTIFICATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_TAX_EXEMPTION_CERTIFICATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_UPDATE_TAX_EXEMPTION_CERTIFICATE})
-var sActionType_UPDATE_TAX_REGISTRATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_TAX_REGISTRATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_UPDATE_TAX_REGISTRATION_NUMBER})
-var s_Context = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Context, Members: &m_Context, Type: smithy.ShapeTypeMap, Ext: &e_Context})
-var s_Context_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Context_key})
-var s_Context_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Context_value})
-var sFeature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFeature, Members: &mFeature, Type: smithy.ShapeTypeEnum, Ext: &eFeature})
-var sFeature_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeature_ACCOUNT})
-var sFeature_BUDGETS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUDGETS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeature_BUDGETS})
-var sFeature_COST_ANOMALY_DETECTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COST_ANOMALY_DETECTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeature_COST_ANOMALY_DETECTION})
-var sFeature_COST_OPTIMIZATION_HUB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COST_OPTIMIZATION_HUB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeature_COST_OPTIMIZATION_HUB})
-var sFeature_FREE_TIER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FREE_TIER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeature_FREE_TIER})
-var sFeature_IAM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IAM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeature_IAM})
-var sFeature_PAYMENTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAYMENTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeature_PAYMENTS})
-var sFeature_RESERVATIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESERVATIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeature_RESERVATIONS})
-var sFeature_SAVINGS_PLANS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAVINGS_PLANS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeature_SAVINGS_PLANS})
-var sFeature_TAX_SETTINGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAX_SETTINGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeature_TAX_SETTINGS})
-var sFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterName, Members: &mFilterName, Type: smithy.ShapeTypeEnum, Ext: &eFilterName})
-var sFilterName_FEATURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FEATURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterName_FEATURE})
-var sFilterName_SEVERITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEVERITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterName_SEVERITY})
-var sFilterName_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterName_TYPE})
-var s_FilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValue, Type: smithy.ShapeTypeString, Ext: &e_FilterValue})
-var s_FilterValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &e_FilterValues})
-var s_FilterValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FilterValue, Type: smithy.ShapeTypeString, Ext: &e_FilterValues_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sMatchOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatchOption, Members: &mMatchOption, Type: smithy.ShapeTypeEnum, Ext: &eMatchOption})
-var sMatchOption_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMatchOption_EQUALS})
-var sMatchOption_NOT_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMatchOption_NOT_EQUALS})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextStep, Type: smithy.ShapeTypeString, Ext: &e_NextStep})
-var s_NextSteps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextSteps, Members: &m_NextSteps, Type: smithy.ShapeTypeList, Ext: &e_NextSteps})
-var s_NextSteps_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NextStep, Type: smithy.ShapeTypeString, Ext: &e_NextSteps_member})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sRecommendedAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendedAction, Members: &mRecommendedAction, Type: smithy.ShapeTypeStructure, Ext: &eRecommendedAction})
-var sRecommendedAction_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendedAction_id})
-var sRecommendedAction_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iActionType, Members: &mActionType, Type: smithy.ShapeTypeEnum, Ext: &eRecommendedAction_type})
-var sRecommendedAction_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eRecommendedAction_accountId})
-var sRecommendedAction_severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "severity", ID: &iSeverity, Members: &mSeverity, Type: smithy.ShapeTypeEnum, Ext: &eRecommendedAction_severity})
-var sRecommendedAction_feature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "feature", ID: &iFeature, Members: &mFeature, Type: smithy.ShapeTypeEnum, Ext: &eRecommendedAction_feature})
-var sRecommendedAction_context = smithy.NewStaticSchema(smithy.StaticSchema{Member: "context", ID: &i_Context, Members: &m_Context, Type: smithy.ShapeTypeMap, Ext: &eRecommendedAction_context})
-var sRecommendedAction_nextSteps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextSteps", ID: &i_NextSteps, Members: &m_NextSteps, Type: smithy.ShapeTypeList, Ext: &eRecommendedAction_nextSteps})
-var sRecommendedAction_lastUpdatedTimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedTimeStamp", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendedAction_lastUpdatedTimeStamp})
-var s_RecommendedActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendedActions, Members: &m_RecommendedActions, Type: smithy.ShapeTypeList, Ext: &e_RecommendedActions})
-var s_RecommendedActions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendedAction, Members: &mRecommendedAction, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendedActions_member})
-var sRequestFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestFilter, Members: &mRequestFilter, Type: smithy.ShapeTypeStructure, Ext: &eRequestFilter})
-var sRequestFilter_actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actions", ID: &i_ActionFilterList, Members: &m_ActionFilterList, Type: smithy.ShapeTypeList, Ext: &eRequestFilter_actions})
-var sSeverity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSeverity, Members: &mSeverity, Type: smithy.ShapeTypeEnum, Ext: &eSeverity})
-var sSeverity_INFO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSeverity_INFO})
-var sSeverity_WARNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WARNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSeverity_WARNING})
-var sSeverity_CRITICAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRITICAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSeverity_CRITICAL})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
-var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sListRecommendedActionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendedActionsRequest, Members: &mListRecommendedActionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendedActionsRequest})
-var sListRecommendedActionsRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iRequestFilter, Members: &mRequestFilter, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendedActionsRequest_filter})
-var sListRecommendedActionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRecommendedActionsRequest_maxResults})
-var sListRecommendedActionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRecommendedActionsRequest_nextToken})
-var sListRecommendedActionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendedActionsResponse, Members: &mListRecommendedActionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendedActionsResponse})
-var sListRecommendedActionsResponse_recommendedActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedActions", ID: &i_RecommendedActions, Members: &m_RecommendedActions, Type: smithy.ShapeTypeList, Ext: &eListRecommendedActionsResponse_recommendedActions})
-var sListRecommendedActionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRecommendedActionsResponse_nextToken})
+var sovSx = s(&iovSx, nil, nil, kO, &eovSx)
+var suPou = s(&iuPou, nil, nil, kV, &euPou)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var sRhYZ = s(&iRhYZ, &mRhYZ, nil, kT, &eRhYZ)
+var scNKu = f("key", &imTzE, &mmTzE, nil, ke, &ecNKu)
+var sFAWs = f("matchOption", &iiPEs, &miPEs, nil, ke, &eFAWs)
+var sfaRA = f("values", &iCagl, &mCagl, nil, kL, &efaRA)
+var sruYM = s(&iruYM, &mruYM, nil, kL, &eruYM)
+var s2MxV = f("member", &iRhYZ, &mRhYZ, nil, kT, &e2MxV)
+var si7lp = s(&ii7lp, &mi7lp, nil, ke, &ei7lp)
+var s7YnK = f("ADD_ALTERNATE_BILLING_CONTACT", &pUnit, nil, nil, kT, &e7YnK)
+var sqtBw = f("CREATE_ANOMALY_MONITOR", &pUnit, nil, nil, kT, &eqtBw)
+var sPRl6 = f("CREATE_BUDGET", &pUnit, nil, nil, kT, &ePRl6)
+var s8opx = f("ENABLE_COST_OPTIMIZATION_HUB", &pUnit, nil, nil, kT, &e8opx)
+var shTXi = f("MIGRATE_TO_GRANULAR_PERMISSIONS", &pUnit, nil, nil, kT, &ehTXi)
+var seOrW = f("PAYMENTS_DUE", &pUnit, nil, nil, kT, &eeOrW)
+var sIPnn = f("PAYMENTS_PAST_DUE", &pUnit, nil, nil, kT, &eIPnn)
+var sjq8Y = f("REVIEW_ANOMALIES", &pUnit, nil, nil, kT, &ejq8Y)
+var sfWa5 = f("REVIEW_BUDGET_ALERTS", &pUnit, nil, nil, kT, &efWa5)
+var sLIBP = f("REVIEW_BUDGETS_EXCEEDED", &pUnit, nil, nil, kT, &eLIBP)
+var sSGRQ = f("REVIEW_EXPIRING_RI", &pUnit, nil, nil, kT, &eSGRQ)
+var sfWmb = f("REVIEW_EXPIRING_SP", &pUnit, nil, nil, kT, &efWmb)
+var suDFW = f("REVIEW_FREETIER_USAGE_ALERTS", &pUnit, nil, nil, kT, &euDFW)
+var sQcld = f("REVIEW_FREETIER_CREDITS_REMAINING", &pUnit, nil, nil, kT, &eQcld)
+var sguLM = f("REVIEW_FREETIER_DAYS_REMAINING", &pUnit, nil, nil, kT, &eguLM)
+var soWe4 = f("REVIEW_SAVINGS_OPPORTUNITY_RECOMMENDATIONS", &pUnit, nil, nil, kT, &eoWe4)
+var spLlP = f("UPDATE_EXPIRED_PAYMENT_METHOD", &pUnit, nil, nil, kT, &epLlP)
+var sTm9d = f("UPDATE_INVALID_PAYMENT_METHOD", &pUnit, nil, nil, kT, &eTm9d)
+var soo22 = f("UPDATE_TAX_EXEMPTION_CERTIFICATE", &pUnit, nil, nil, kT, &eoo22)
+var spUUi = f("UPDATE_TAX_REGISTRATION_NUMBER", &pUnit, nil, nil, kT, &epUUi)
+var sAs7N = s(&iAs7N, &mAs7N, nil, kM, &eAs7N)
+var sXwrw = f("key", &pString, nil, nil, ks, &eXwrw)
+var s33mI = f("value", &pString, nil, nil, ks, &e33mI)
+var sBbF8 = s(&iBbF8, &mBbF8, nil, ke, &eBbF8)
+var s5H7Z = f("ACCOUNT", &pUnit, nil, nil, kT, &e5H7Z)
+var sk2yY = f("BUDGETS", &pUnit, nil, nil, kT, &ek2yY)
+var sVPdp = f("COST_ANOMALY_DETECTION", &pUnit, nil, nil, kT, &eVPdp)
+var sJ2V6 = f("COST_OPTIMIZATION_HUB", &pUnit, nil, nil, kT, &eJ2V6)
+var sLpaU = f("FREE_TIER", &pUnit, nil, nil, kT, &eLpaU)
+var s7vbz = f("IAM", &pUnit, nil, nil, kT, &e7vbz)
+var sOJHZ = f("PAYMENTS", &pUnit, nil, nil, kT, &eOJHZ)
+var soe51 = f("RESERVATIONS", &pUnit, nil, nil, kT, &eoe51)
+var sJ9wv = f("SAVINGS_PLANS", &pUnit, nil, nil, kT, &eJ9wv)
+var skcnv = f("TAX_SETTINGS", &pUnit, nil, nil, kT, &ekcnv)
+var smTzE = s(&imTzE, &mmTzE, nil, ke, &emTzE)
+var scNgM = f("FEATURE", &pUnit, nil, nil, kT, &ecNgM)
+var sULjg = f("SEVERITY", &pUnit, nil, nil, kT, &eULjg)
+var sthZb = f("TYPE", &pUnit, nil, nil, kT, &ethZb)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sCagl = s(&iCagl, &mCagl, nil, kL, &eCagl)
+var sgy5m = f("member", &iRotc, nil, nil, ks, &egy5m)
+var sw1MU = s(&iw1MU, &mw1MU, &t2, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var siPEs = s(&iiPEs, &miPEs, nil, ke, &eiPEs)
+var snk9B = f("EQUALS", &pUnit, nil, nil, kT, &enk9B)
+var sWmPS = f("NOT_EQUALS", &pUnit, nil, nil, kT, &eWmPS)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sXfOg = s(&iXfOg, nil, nil, ks, &eXfOg)
+var sccRV = s(&iccRV, &mccRV, nil, kL, &eccRV)
+var seQ9A = f("member", &iXfOg, nil, nil, ks, &eeQ9A)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s9izF = s(&i9izF, &m9izF, nil, kT, &e9izF)
+var sGrho = f("id", &pString, nil, nil, ks, &eGrho)
+var svr1f = f("type", &ii7lp, &mi7lp, nil, ke, &evr1f)
+var s5QK7 = f("accountId", &iB6R6, nil, nil, ks, &e5QK7)
+var skOYl = f("severity", &i9OxQ, &m9OxQ, nil, ke, &ekOYl)
+var srEw4 = f("feature", &iBbF8, &mBbF8, nil, ke, &erEw4)
+var sT6T1 = f("context", &iAs7N, &mAs7N, nil, kM, &eT6T1)
+var sjTju = f("nextSteps", &iccRV, &mccRV, nil, kL, &ejTju)
+var seGjp = f("lastUpdatedTimeStamp", &pString, nil, nil, ks, &eeGjp)
+var szuLc = s(&izuLc, &mzuLc, nil, kL, &ezuLc)
+var szyPt = f("member", &i9izF, &m9izF, nil, kT, &ezyPt)
+var skDrW = s(&ikDrW, &mkDrW, nil, kT, &ekDrW)
+var svxjG = f("actions", &iruYM, &mruYM, nil, kL, &evxjG)
+var s9OxQ = s(&i9OxQ, &m9OxQ, nil, ke, &e9OxQ)
+var sJROj = f("INFO", &pUnit, nil, nil, kT, &eJROj)
+var sytTX = f("WARNING", &pUnit, nil, nil, kT, &eytTX)
+var s9wpI = f("CRITICAL", &pUnit, nil, nil, kT, &e9wpI)
+var sOkKV = s(&iOkKV, &mOkKV, &t3, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sOfYK = s(&iOfYK, &mOfYK, &t4, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var s22DC = s(&i22DC, &m22DC, nil, kT, &e22DC)
+var snk2P = f("filter", &ikDrW, &mkDrW, nil, kT, &enk2P)
+var sgPhG = f("maxResults", &iXYwW, nil, nil, ki, &egPhG)
+var seYJ1 = f("nextToken", &iEW8R, nil, nil, ks, &eeYJ1)
+var so7SM = s(&io7SM, &mo7SM, nil, kT, &eo7SM)
+var spwKY = f("recommendedActions", &izuLc, &mzuLc, nil, kL, &epwKY)
+var sfJrt = f("nextToken", &iEW8R, nil, nil, ks, &efJrt)
 
-var ListRecommendedActions = &sListRecommendedActions
+var ListRecommendedActions = &sovSx
 
-var _AWSBillingAndCostManagementRecommendedActions = &s_AWSBillingAndCostManagementRecommendedActions
+var _AWSBillingAndCostManagementRecommendedActions = &suPou
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var _AccountId = &s_AccountId
+var _AccountId = &sB6R6
 
-var ActionFilter = &sActionFilter
-var ActionFilter_key = &sActionFilter_key
-var ActionFilter_matchOption = &sActionFilter_matchOption
-var ActionFilter_values = &sActionFilter_values
+var ActionFilter = &sRhYZ
+var ActionFilter_key = &scNKu
+var ActionFilter_matchOption = &sFAWs
+var ActionFilter_values = &sfaRA
 
-var _ActionFilterList = &s_ActionFilterList
-var _ActionFilterList_member = &s_ActionFilterList_member
+var _ActionFilterList = &sruYM
+var _ActionFilterList_member = &s2MxV
 
-var ActionType = &sActionType
-var ActionType_ADD_ALTERNATE_BILLING_CONTACT = &sActionType_ADD_ALTERNATE_BILLING_CONTACT
-var ActionType_CREATE_ANOMALY_MONITOR = &sActionType_CREATE_ANOMALY_MONITOR
-var ActionType_CREATE_BUDGET = &sActionType_CREATE_BUDGET
-var ActionType_ENABLE_COST_OPTIMIZATION_HUB = &sActionType_ENABLE_COST_OPTIMIZATION_HUB
-var ActionType_MIGRATE_TO_GRANULAR_PERMISSIONS = &sActionType_MIGRATE_TO_GRANULAR_PERMISSIONS
-var ActionType_PAYMENTS_DUE = &sActionType_PAYMENTS_DUE
-var ActionType_PAYMENTS_PAST_DUE = &sActionType_PAYMENTS_PAST_DUE
-var ActionType_REVIEW_ANOMALIES = &sActionType_REVIEW_ANOMALIES
-var ActionType_REVIEW_BUDGET_ALERTS = &sActionType_REVIEW_BUDGET_ALERTS
-var ActionType_REVIEW_BUDGETS_EXCEEDED = &sActionType_REVIEW_BUDGETS_EXCEEDED
-var ActionType_REVIEW_EXPIRING_RI = &sActionType_REVIEW_EXPIRING_RI
-var ActionType_REVIEW_EXPIRING_SP = &sActionType_REVIEW_EXPIRING_SP
-var ActionType_REVIEW_FREETIER_USAGE_ALERTS = &sActionType_REVIEW_FREETIER_USAGE_ALERTS
-var ActionType_REVIEW_FREETIER_CREDITS_REMAINING = &sActionType_REVIEW_FREETIER_CREDITS_REMAINING
-var ActionType_REVIEW_FREETIER_DAYS_REMAINING = &sActionType_REVIEW_FREETIER_DAYS_REMAINING
-var ActionType_REVIEW_SAVINGS_OPPORTUNITY_RECOMMENDATIONS = &sActionType_REVIEW_SAVINGS_OPPORTUNITY_RECOMMENDATIONS
-var ActionType_UPDATE_EXPIRED_PAYMENT_METHOD = &sActionType_UPDATE_EXPIRED_PAYMENT_METHOD
-var ActionType_UPDATE_INVALID_PAYMENT_METHOD = &sActionType_UPDATE_INVALID_PAYMENT_METHOD
-var ActionType_UPDATE_TAX_EXEMPTION_CERTIFICATE = &sActionType_UPDATE_TAX_EXEMPTION_CERTIFICATE
-var ActionType_UPDATE_TAX_REGISTRATION_NUMBER = &sActionType_UPDATE_TAX_REGISTRATION_NUMBER
+var ActionType = &si7lp
+var ActionType_ADD_ALTERNATE_BILLING_CONTACT = &s7YnK
+var ActionType_CREATE_ANOMALY_MONITOR = &sqtBw
+var ActionType_CREATE_BUDGET = &sPRl6
+var ActionType_ENABLE_COST_OPTIMIZATION_HUB = &s8opx
+var ActionType_MIGRATE_TO_GRANULAR_PERMISSIONS = &shTXi
+var ActionType_PAYMENTS_DUE = &seOrW
+var ActionType_PAYMENTS_PAST_DUE = &sIPnn
+var ActionType_REVIEW_ANOMALIES = &sjq8Y
+var ActionType_REVIEW_BUDGET_ALERTS = &sfWa5
+var ActionType_REVIEW_BUDGETS_EXCEEDED = &sLIBP
+var ActionType_REVIEW_EXPIRING_RI = &sSGRQ
+var ActionType_REVIEW_EXPIRING_SP = &sfWmb
+var ActionType_REVIEW_FREETIER_USAGE_ALERTS = &suDFW
+var ActionType_REVIEW_FREETIER_CREDITS_REMAINING = &sQcld
+var ActionType_REVIEW_FREETIER_DAYS_REMAINING = &sguLM
+var ActionType_REVIEW_SAVINGS_OPPORTUNITY_RECOMMENDATIONS = &soWe4
+var ActionType_UPDATE_EXPIRED_PAYMENT_METHOD = &spLlP
+var ActionType_UPDATE_INVALID_PAYMENT_METHOD = &sTm9d
+var ActionType_UPDATE_TAX_EXEMPTION_CERTIFICATE = &soo22
+var ActionType_UPDATE_TAX_REGISTRATION_NUMBER = &spUUi
 
-var _Context = &s_Context
-var _Context_key = &s_Context_key
-var _Context_value = &s_Context_value
+var _Context = &sAs7N
+var _Context_key = &sXwrw
+var _Context_value = &s33mI
 
-var Feature = &sFeature
-var Feature_ACCOUNT = &sFeature_ACCOUNT
-var Feature_BUDGETS = &sFeature_BUDGETS
-var Feature_COST_ANOMALY_DETECTION = &sFeature_COST_ANOMALY_DETECTION
-var Feature_COST_OPTIMIZATION_HUB = &sFeature_COST_OPTIMIZATION_HUB
-var Feature_FREE_TIER = &sFeature_FREE_TIER
-var Feature_IAM = &sFeature_IAM
-var Feature_PAYMENTS = &sFeature_PAYMENTS
-var Feature_RESERVATIONS = &sFeature_RESERVATIONS
-var Feature_SAVINGS_PLANS = &sFeature_SAVINGS_PLANS
-var Feature_TAX_SETTINGS = &sFeature_TAX_SETTINGS
+var Feature = &sBbF8
+var Feature_ACCOUNT = &s5H7Z
+var Feature_BUDGETS = &sk2yY
+var Feature_COST_ANOMALY_DETECTION = &sVPdp
+var Feature_COST_OPTIMIZATION_HUB = &sJ2V6
+var Feature_FREE_TIER = &sLpaU
+var Feature_IAM = &s7vbz
+var Feature_PAYMENTS = &sOJHZ
+var Feature_RESERVATIONS = &soe51
+var Feature_SAVINGS_PLANS = &sJ9wv
+var Feature_TAX_SETTINGS = &skcnv
 
-var FilterName = &sFilterName
-var FilterName_FEATURE = &sFilterName_FEATURE
-var FilterName_SEVERITY = &sFilterName_SEVERITY
-var FilterName_TYPE = &sFilterName_TYPE
+var FilterName = &smTzE
+var FilterName_FEATURE = &scNgM
+var FilterName_SEVERITY = &sULjg
+var FilterName_TYPE = &sthZb
 
-var _FilterValue = &s_FilterValue
+var _FilterValue = &sRotc
 
-var _FilterValues = &s_FilterValues
-var _FilterValues_member = &s_FilterValues_member
+var _FilterValues = &sCagl
+var _FilterValues_member = &sgy5m
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
 
-var MatchOption = &sMatchOption
-var MatchOption_EQUALS = &sMatchOption_EQUALS
-var MatchOption_NOT_EQUALS = &sMatchOption_NOT_EQUALS
+var MatchOption = &siPEs
+var MatchOption_EQUALS = &snk9B
+var MatchOption_NOT_EQUALS = &sWmPS
 
-var _MaxResults = &s_MaxResults
+var _MaxResults = &sXYwW
 
-var _NextStep = &s_NextStep
+var _NextStep = &sXfOg
 
-var _NextSteps = &s_NextSteps
-var _NextSteps_member = &s_NextSteps_member
+var _NextSteps = &sccRV
+var _NextSteps_member = &seQ9A
 
-var _NextToken = &s_NextToken
+var _NextToken = &sEW8R
 
-var RecommendedAction = &sRecommendedAction
-var RecommendedAction_id = &sRecommendedAction_id
-var RecommendedAction_type = &sRecommendedAction_type
-var RecommendedAction_accountId = &sRecommendedAction_accountId
-var RecommendedAction_severity = &sRecommendedAction_severity
-var RecommendedAction_feature = &sRecommendedAction_feature
-var RecommendedAction_context = &sRecommendedAction_context
-var RecommendedAction_nextSteps = &sRecommendedAction_nextSteps
-var RecommendedAction_lastUpdatedTimeStamp = &sRecommendedAction_lastUpdatedTimeStamp
+var RecommendedAction = &s9izF
+var RecommendedAction_id = &sGrho
+var RecommendedAction_type = &svr1f
+var RecommendedAction_accountId = &s5QK7
+var RecommendedAction_severity = &skOYl
+var RecommendedAction_feature = &srEw4
+var RecommendedAction_context = &sT6T1
+var RecommendedAction_nextSteps = &sjTju
+var RecommendedAction_lastUpdatedTimeStamp = &seGjp
 
-var _RecommendedActions = &s_RecommendedActions
-var _RecommendedActions_member = &s_RecommendedActions_member
+var _RecommendedActions = &szuLc
+var _RecommendedActions_member = &szyPt
 
-var RequestFilter = &sRequestFilter
-var RequestFilter_actions = &sRequestFilter_actions
+var RequestFilter = &skDrW
+var RequestFilter_actions = &svxjG
 
-var Severity = &sSeverity
-var Severity_INFO = &sSeverity_INFO
-var Severity_WARNING = &sSeverity_WARNING
-var Severity_CRITICAL = &sSeverity_CRITICAL
+var Severity = &s9OxQ
+var Severity_INFO = &sJROj
+var Severity_WARNING = &sytTX
+var Severity_CRITICAL = &s9wpI
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
 
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
 
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
 
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
 
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
-var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
 
-var ListRecommendedActionsRequest = &sListRecommendedActionsRequest
-var ListRecommendedActionsRequest_filter = &sListRecommendedActionsRequest_filter
-var ListRecommendedActionsRequest_maxResults = &sListRecommendedActionsRequest_maxResults
-var ListRecommendedActionsRequest_nextToken = &sListRecommendedActionsRequest_nextToken
+var ListRecommendedActionsRequest = &s22DC
+var ListRecommendedActionsRequest_filter = &snk2P
+var ListRecommendedActionsRequest_maxResults = &sgPhG
+var ListRecommendedActionsRequest_nextToken = &seYJ1
 
-var ListRecommendedActionsResponse = &sListRecommendedActionsResponse
-var ListRecommendedActionsResponse_recommendedActions = &sListRecommendedActionsResponse_recommendedActions
-var ListRecommendedActionsResponse_nextToken = &sListRecommendedActionsResponse_nextToken
+var ListRecommendedActionsResponse = &so7SM
+var ListRecommendedActionsResponse_recommendedActions = &spwKY
+var ListRecommendedActionsResponse_nextToken = &sfJrt
 
-var AWSBillingAndCostManagementRecommendedActions = &smithy.ServiceSchema{Schema: &s_AWSBillingAndCostManagementRecommendedActions, Version: "2024-11-14"}
+var AWSBillingAndCostManagementRecommendedActions = &smithy.ServiceSchema{Schema: &suPou, Version: "2024-11-14"}

@@ -7,690 +7,623 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eDeregisterSubscriptionProvider                                              smithy.SchemaExtensions
-	eGetRegisteredSubscriptionProvider                                           smithy.SchemaExtensions
-	eGetServiceSettings                                                          smithy.SchemaExtensions
-	eListLinuxSubscriptionInstances                                              smithy.SchemaExtensions
-	eListLinuxSubscriptions                                                      smithy.SchemaExtensions
-	eListRegisteredSubscriptionProviders                                         smithy.SchemaExtensions
-	eListTagsForResource                                                         smithy.SchemaExtensions
-	eRegisterSubscriptionProvider                                                smithy.SchemaExtensions
-	eTagResource                                                                 smithy.SchemaExtensions
-	eUntagResource                                                               smithy.SchemaExtensions
-	eUpdateServiceSettings                                                       smithy.SchemaExtensions
-	e_LicenseManagerLinuxSubscriptions                                           smithy.SchemaExtensions
-	e_BoxInteger                                                                 smithy.SchemaExtensions
-	e_BoxLong                                                                    smithy.SchemaExtensions
-	eFilter                                                                      smithy.SchemaExtensions
-	eFilter_Name                                                                 smithy.SchemaExtensions
-	eFilter_Values                                                               smithy.SchemaExtensions
-	eFilter_Operator                                                             smithy.SchemaExtensions
-	e_FilterList                                                                 smithy.SchemaExtensions
-	e_FilterList_member                                                          smithy.SchemaExtensions
-	eInstance                                                                    smithy.SchemaExtensions
-	eInstance_AmiId                                                              smithy.SchemaExtensions
-	eInstance_InstanceID                                                         smithy.SchemaExtensions
-	eInstance_InstanceType                                                       smithy.SchemaExtensions
-	eInstance_AccountID                                                          smithy.SchemaExtensions
-	eInstance_Status                                                             smithy.SchemaExtensions
-	eInstance_Region                                                             smithy.SchemaExtensions
-	eInstance_UsageOperation                                                     smithy.SchemaExtensions
-	eInstance_ProductCode                                                        smithy.SchemaExtensions
-	eInstance_LastUpdatedTime                                                    smithy.SchemaExtensions
-	eInstance_SubscriptionName                                                   smithy.SchemaExtensions
-	eInstance_OsVersion                                                          smithy.SchemaExtensions
-	eInstance_SubscriptionProviderCreateTime                                     smithy.SchemaExtensions
-	eInstance_SubscriptionProviderUpdateTime                                     smithy.SchemaExtensions
-	eInstance_DualSubscription                                                   smithy.SchemaExtensions
-	eInstance_RegisteredWithSubscriptionProvider                                 smithy.SchemaExtensions
-	e_InstanceList                                                               smithy.SchemaExtensions
-	e_InstanceList_member                                                        smithy.SchemaExtensions
-	eInternalServerException                                                     smithy.SchemaExtensions
-	eInternalServerException_message                                             smithy.SchemaExtensions
-	e_LinuxSubscriptionsDiscovery                                                smithy.SchemaExtensions
-	eLinuxSubscriptionsDiscoverySettings                                         smithy.SchemaExtensions
-	eLinuxSubscriptionsDiscoverySettings_SourceRegions                           smithy.SchemaExtensions
-	eLinuxSubscriptionsDiscoverySettings_OrganizationIntegration                 smithy.SchemaExtensions
-	e_Operator                                                                   smithy.SchemaExtensions
-	e_OrganizationIntegration                                                    smithy.SchemaExtensions
-	e_ProductCodeList                                                            smithy.SchemaExtensions
-	e_ProductCodeList_member                                                     smithy.SchemaExtensions
-	eRegisteredSubscriptionProvider                                              smithy.SchemaExtensions
-	eRegisteredSubscriptionProvider_SubscriptionProviderArn                      smithy.SchemaExtensions
-	eRegisteredSubscriptionProvider_SubscriptionProviderSource                   smithy.SchemaExtensions
-	eRegisteredSubscriptionProvider_SecretArn                                    smithy.SchemaExtensions
-	eRegisteredSubscriptionProvider_SubscriptionProviderStatus                   smithy.SchemaExtensions
-	eRegisteredSubscriptionProvider_SubscriptionProviderStatusMessage            smithy.SchemaExtensions
-	eRegisteredSubscriptionProvider_LastSuccessfulDataRetrievalTime              smithy.SchemaExtensions
-	e_RegisteredSubscriptionProviderList                                         smithy.SchemaExtensions
-	e_RegisteredSubscriptionProviderList_member                                  smithy.SchemaExtensions
-	eResourceNotFoundException                                                   smithy.SchemaExtensions
-	eResourceNotFoundException_message                                           smithy.SchemaExtensions
-	e_SecretArn                                                                  smithy.SchemaExtensions
-	e_Status                                                                     smithy.SchemaExtensions
-	e_StringList                                                                 smithy.SchemaExtensions
-	e_StringList_member                                                          smithy.SchemaExtensions
-	e_StringMap                                                                  smithy.SchemaExtensions
-	e_StringMap_key                                                              smithy.SchemaExtensions
-	e_StringMap_value                                                            smithy.SchemaExtensions
-	eSubscription                                                                smithy.SchemaExtensions
-	eSubscription_Name                                                           smithy.SchemaExtensions
-	eSubscription_Type                                                           smithy.SchemaExtensions
-	eSubscription_InstanceCount                                                  smithy.SchemaExtensions
-	e_SubscriptionList                                                           smithy.SchemaExtensions
-	e_SubscriptionList_member                                                    smithy.SchemaExtensions
-	e_SubscriptionProviderArn                                                    smithy.SchemaExtensions
-	e_SubscriptionProviderSource                                                 smithy.SchemaExtensions
-	e_SubscriptionProviderSourceList                                             smithy.SchemaExtensions
-	e_SubscriptionProviderSourceList_member                                      smithy.SchemaExtensions
-	e_SubscriptionProviderStatus                                                 smithy.SchemaExtensions
-	e_TagKeyList                                                                 smithy.SchemaExtensions
-	e_TagKeyList_member                                                          smithy.SchemaExtensions
-	e_Tags                                                                       smithy.SchemaExtensions
-	e_Tags_key                                                                   smithy.SchemaExtensions
-	e_Tags_value                                                                 smithy.SchemaExtensions
-	eThrottlingException                                                         smithy.SchemaExtensions
-	eThrottlingException_message                                                 smithy.SchemaExtensions
-	eValidationException                                                         smithy.SchemaExtensions
-	eValidationException_message                                                 smithy.SchemaExtensions
-	eDeregisterSubscriptionProviderRequest                                       smithy.SchemaExtensions
-	eDeregisterSubscriptionProviderRequest_SubscriptionProviderArn               smithy.SchemaExtensions
-	eDeregisterSubscriptionProviderResponse                                      smithy.SchemaExtensions
-	eGetRegisteredSubscriptionProviderRequest                                    smithy.SchemaExtensions
-	eGetRegisteredSubscriptionProviderRequest_SubscriptionProviderArn            smithy.SchemaExtensions
-	eGetRegisteredSubscriptionProviderResponse                                   smithy.SchemaExtensions
-	eGetRegisteredSubscriptionProviderResponse_SubscriptionProviderArn           smithy.SchemaExtensions
-	eGetRegisteredSubscriptionProviderResponse_SubscriptionProviderSource        smithy.SchemaExtensions
-	eGetRegisteredSubscriptionProviderResponse_SecretArn                         smithy.SchemaExtensions
-	eGetRegisteredSubscriptionProviderResponse_SubscriptionProviderStatus        smithy.SchemaExtensions
-	eGetRegisteredSubscriptionProviderResponse_SubscriptionProviderStatusMessage smithy.SchemaExtensions
-	eGetRegisteredSubscriptionProviderResponse_LastSuccessfulDataRetrievalTime   smithy.SchemaExtensions
-	eGetServiceSettingsRequest                                                   smithy.SchemaExtensions
-	eGetServiceSettingsResponse                                                  smithy.SchemaExtensions
-	eGetServiceSettingsResponse_LinuxSubscriptionsDiscovery                      smithy.SchemaExtensions
-	eGetServiceSettingsResponse_LinuxSubscriptionsDiscoverySettings              smithy.SchemaExtensions
-	eGetServiceSettingsResponse_Status                                           smithy.SchemaExtensions
-	eGetServiceSettingsResponse_StatusMessage                                    smithy.SchemaExtensions
-	eGetServiceSettingsResponse_HomeRegions                                      smithy.SchemaExtensions
-	eListLinuxSubscriptionInstancesRequest                                       smithy.SchemaExtensions
-	eListLinuxSubscriptionInstancesRequest_Filters                               smithy.SchemaExtensions
-	eListLinuxSubscriptionInstancesRequest_MaxResults                            smithy.SchemaExtensions
-	eListLinuxSubscriptionInstancesRequest_NextToken                             smithy.SchemaExtensions
-	eListLinuxSubscriptionInstancesResponse                                      smithy.SchemaExtensions
-	eListLinuxSubscriptionInstancesResponse_Instances                            smithy.SchemaExtensions
-	eListLinuxSubscriptionInstancesResponse_NextToken                            smithy.SchemaExtensions
-	eListLinuxSubscriptionsRequest                                               smithy.SchemaExtensions
-	eListLinuxSubscriptionsRequest_Filters                                       smithy.SchemaExtensions
-	eListLinuxSubscriptionsRequest_MaxResults                                    smithy.SchemaExtensions
-	eListLinuxSubscriptionsRequest_NextToken                                     smithy.SchemaExtensions
-	eListLinuxSubscriptionsResponse                                              smithy.SchemaExtensions
-	eListLinuxSubscriptionsResponse_Subscriptions                                smithy.SchemaExtensions
-	eListLinuxSubscriptionsResponse_NextToken                                    smithy.SchemaExtensions
-	eListRegisteredSubscriptionProvidersRequest                                  smithy.SchemaExtensions
-	eListRegisteredSubscriptionProvidersRequest_SubscriptionProviderSources      smithy.SchemaExtensions
-	eListRegisteredSubscriptionProvidersRequest_MaxResults                       smithy.SchemaExtensions
-	eListRegisteredSubscriptionProvidersRequest_NextToken                        smithy.SchemaExtensions
-	eListRegisteredSubscriptionProvidersResponse                                 smithy.SchemaExtensions
-	eListRegisteredSubscriptionProvidersResponse_RegisteredSubscriptionProviders smithy.SchemaExtensions
-	eListRegisteredSubscriptionProvidersResponse_NextToken                       smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                  smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                                      smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                 smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                            smithy.SchemaExtensions
-	eRegisterSubscriptionProviderRequest                                         smithy.SchemaExtensions
-	eRegisterSubscriptionProviderRequest_SubscriptionProviderSource              smithy.SchemaExtensions
-	eRegisterSubscriptionProviderRequest_SecretArn                               smithy.SchemaExtensions
-	eRegisterSubscriptionProviderRequest_Tags                                    smithy.SchemaExtensions
-	eRegisterSubscriptionProviderResponse                                        smithy.SchemaExtensions
-	eRegisterSubscriptionProviderResponse_SubscriptionProviderSource             smithy.SchemaExtensions
-	eRegisterSubscriptionProviderResponse_SubscriptionProviderArn                smithy.SchemaExtensions
-	eRegisterSubscriptionProviderResponse_SubscriptionProviderStatus             smithy.SchemaExtensions
-	eTagResourceRequest                                                          smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                              smithy.SchemaExtensions
-	eTagResourceRequest_tags                                                     smithy.SchemaExtensions
-	eTagResourceResponse                                                         smithy.SchemaExtensions
-	eUntagResourceRequest                                                        smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                            smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                                smithy.SchemaExtensions
-	eUntagResourceResponse                                                       smithy.SchemaExtensions
-	eUpdateServiceSettingsRequest                                                smithy.SchemaExtensions
-	eUpdateServiceSettingsRequest_LinuxSubscriptionsDiscovery                    smithy.SchemaExtensions
-	eUpdateServiceSettingsRequest_LinuxSubscriptionsDiscoverySettings            smithy.SchemaExtensions
-	eUpdateServiceSettingsRequest_AllowUpdate                                    smithy.SchemaExtensions
-	eUpdateServiceSettingsResponse                                               smithy.SchemaExtensions
-	eUpdateServiceSettingsResponse_LinuxSubscriptionsDiscovery                   smithy.SchemaExtensions
-	eUpdateServiceSettingsResponse_LinuxSubscriptionsDiscoverySettings           smithy.SchemaExtensions
-	eUpdateServiceSettingsResponse_Status                                        smithy.SchemaExtensions
-	eUpdateServiceSettingsResponse_StatusMessage                                 smithy.SchemaExtensions
-	eUpdateServiceSettingsResponse_HomeRegions                                   smithy.SchemaExtensions
+const ns = "com.amazonaws.licensemanagerlinuxsubscriptions"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iDeregisterSubscriptionProvider              = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "DeregisterSubscriptionProvider"}
-	iGetRegisteredSubscriptionProvider           = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "GetRegisteredSubscriptionProvider"}
-	iGetServiceSettings                          = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "GetServiceSettings"}
-	iListLinuxSubscriptionInstances              = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ListLinuxSubscriptionInstances"}
-	iListLinuxSubscriptions                      = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ListLinuxSubscriptions"}
-	iListRegisteredSubscriptionProviders         = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ListRegisteredSubscriptionProviders"}
-	iListTagsForResource                         = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ListTagsForResource"}
-	iRegisterSubscriptionProvider                = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "RegisterSubscriptionProvider"}
-	iTagResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "TagResource"}
-	iUntagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "UntagResource"}
-	iUpdateServiceSettings                       = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "UpdateServiceSettings"}
-	i_LicenseManagerLinuxSubscriptions           = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "LicenseManagerLinuxSubscriptions"}
-	i_BoxInteger                                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "BoxInteger"}
-	i_BoxLong                                    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "BoxLong"}
-	iFilter                                      = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "Filter"}
-	i_FilterList                                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "FilterList"}
-	iInstance                                    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "Instance"}
-	i_InstanceList                               = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "InstanceList"}
-	iInternalServerException                     = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "InternalServerException"}
-	i_LinuxSubscriptionsDiscovery                = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "LinuxSubscriptionsDiscovery"}
-	iLinuxSubscriptionsDiscoverySettings         = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "LinuxSubscriptionsDiscoverySettings"}
-	i_Operator                                   = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "Operator"}
-	i_OrganizationIntegration                    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "OrganizationIntegration"}
-	i_ProductCodeList                            = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ProductCodeList"}
-	iRegisteredSubscriptionProvider              = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "RegisteredSubscriptionProvider"}
-	i_RegisteredSubscriptionProviderList         = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "RegisteredSubscriptionProviderList"}
-	iResourceNotFoundException                   = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ResourceNotFoundException"}
-	i_SecretArn                                  = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "SecretArn"}
-	i_Status                                     = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "Status"}
-	i_StringList                                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "StringList"}
-	i_StringMap                                  = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "StringMap"}
-	iSubscription                                = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "Subscription"}
-	i_SubscriptionList                           = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "SubscriptionList"}
-	i_SubscriptionProviderArn                    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "SubscriptionProviderArn"}
-	i_SubscriptionProviderSource                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "SubscriptionProviderSource"}
-	i_SubscriptionProviderSourceList             = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "SubscriptionProviderSourceList"}
-	i_SubscriptionProviderStatus                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "SubscriptionProviderStatus"}
-	i_TagKeyList                                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "TagKeyList"}
-	i_Tags                                       = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "Tags"}
-	iThrottlingException                         = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ThrottlingException"}
-	iValidationException                         = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ValidationException"}
-	iDeregisterSubscriptionProviderRequest       = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "DeregisterSubscriptionProviderRequest"}
-	iDeregisterSubscriptionProviderResponse      = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "DeregisterSubscriptionProviderResponse"}
-	iGetRegisteredSubscriptionProviderRequest    = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "GetRegisteredSubscriptionProviderRequest"}
-	iGetRegisteredSubscriptionProviderResponse   = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "GetRegisteredSubscriptionProviderResponse"}
-	iGetServiceSettingsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "GetServiceSettingsRequest"}
-	iGetServiceSettingsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "GetServiceSettingsResponse"}
-	iListLinuxSubscriptionInstancesRequest       = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ListLinuxSubscriptionInstancesRequest"}
-	iListLinuxSubscriptionInstancesResponse      = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ListLinuxSubscriptionInstancesResponse"}
-	iListLinuxSubscriptionsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ListLinuxSubscriptionsRequest"}
-	iListLinuxSubscriptionsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ListLinuxSubscriptionsResponse"}
-	iListRegisteredSubscriptionProvidersRequest  = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ListRegisteredSubscriptionProvidersRequest"}
-	iListRegisteredSubscriptionProvidersResponse = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ListRegisteredSubscriptionProvidersResponse"}
-	iListTagsForResourceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "ListTagsForResourceResponse"}
-	iRegisterSubscriptionProviderRequest         = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "RegisterSubscriptionProviderRequest"}
-	iRegisterSubscriptionProviderResponse        = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "RegisterSubscriptionProviderResponse"}
-	iTagResourceRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "TagResourceRequest"}
-	iTagResourceResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "TagResourceResponse"}
-	iUntagResourceRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "UntagResourceResponse"}
-	iUpdateServiceSettingsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "UpdateServiceSettingsRequest"}
-	iUpdateServiceSettingsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.licensemanagerlinuxsubscriptions", Name: "UpdateServiceSettingsResponse"}
-	pString                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pBoolean                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var edIwI,
+	eXGTC,
+	eAQ9q,
+	eL4GP,
+	eiW2p,
+	eD20W,
+	eM9Sf,
+	eRLUs,
+	eTF9d,
+	edZFM,
+	ehAan,
+	ehA9k,
+	edHqx,
+	eyMxK,
+	eq2Rq, eioYp, eezw1, ejKJU,
+	eWXeG, eYLE4,
+	ekKj0, eSiq7, e4CbK, eZowU, ellrk, eiPJN, exm7K, eTCF3, eUDLo, epkwR, eCexg, esUKJ, eS1K7, eKBsN, eutyG, eGaaf,
+	eoo4W, e8beU,
+	ew1MU, eFXmQ,
+	eJZgE,
+	ePsWC, eWPMD, eRPK7,
+	e2kLy,
+	eQgB8,
+	eZzI4, evS6z,
+	eAckC, egYCq, e0JFe, eHXmZ, eaUgS, eIw2k, ehTfu,
+	eChZ2, e4D65,
+	evunP, ezfzD,
+	eyanT,
+	eMUhg,
+	e8AwC, eC1Gl,
+	e5fqj, eitSt, eSF18,
+	eBSvj, eUJ6r, eBwi2, eDst1,
+	egwLe, eNGcs,
+	evcsj,
+	ej9mO,
+	ee4S1, egD02,
+	ey1i6,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eOkKV, eJb8b,
+	eOfYK, eCVAt,
+	e3AY8, exyaG,
+	eWuqo,
+	eZPt4, eNYf1,
+	ek9M7, eqXQG, eo5qM, e0TEZ, eruYX, erT8r, er3yo,
+	e247Z,
+	eC7ix, eOO1S, eGH2N, eLByW, eDV2R, eMQdU,
+	eITZX, eat2F, e9Y9K, eQTbQ,
+	eRUVV, eA87d, emcaK,
+	es2e1, eNEP1, ebdUL, ekIvO,
+	eehI0, e4ZKa, eppHt,
+	emjgW, eti9U, epr2c, eMxcR,
+	edUpI, eBShR, e01sa,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	ecb5N, ebo37, eO4Wz, e0oRD,
+	ebOMG, e2TQC, epvEM, emg6x,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eDVne, eho2H, eALXb, eU7RB,
+	eIIOz, e7LOs, ewoAf, ez4Oh, eEYqd, eQmtW smithy.SchemaExtensions
+
+var idIwI = n("DeregisterSubscriptionProvider")
+var iXGTC = n("GetRegisteredSubscriptionProvider")
+var iAQ9q = n("GetServiceSettings")
+var iL4GP = n("ListLinuxSubscriptionInstances")
+var iiW2p = n("ListLinuxSubscriptions")
+var iD20W = n("ListRegisteredSubscriptionProviders")
+var iM9Sf = n("ListTagsForResource")
+var iRLUs = n("RegisterSubscriptionProvider")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ihAan = n("UpdateServiceSettings")
+var ihA9k = n("LicenseManagerLinuxSubscriptions")
+var idHqx = n("BoxInteger")
+var iyMxK = n("BoxLong")
+var iq2Rq = n("Filter")
+var iWXeG = n("FilterList")
+var ikKj0 = n("Instance")
+var ioo4W = n("InstanceList")
+var iw1MU = n("InternalServerException")
+var iJZgE = n("LinuxSubscriptionsDiscovery")
+var iPsWC = n("LinuxSubscriptionsDiscoverySettings")
+var i2kLy = n("Operator")
+var iQgB8 = n("OrganizationIntegration")
+var iZzI4 = n("ProductCodeList")
+var iAckC = n("RegisteredSubscriptionProvider")
+var iChZ2 = n("RegisteredSubscriptionProviderList")
+var ivunP = n("ResourceNotFoundException")
+var iyanT = n("SecretArn")
+var iMUhg = n("Status")
+var i8AwC = n("StringList")
+var i5fqj = n("StringMap")
+var iBSvj = n("Subscription")
+var igwLe = n("SubscriptionList")
+var ivcsj = n("SubscriptionProviderArn")
+var ij9mO = n("SubscriptionProviderSource")
+var ie4S1 = n("SubscriptionProviderSourceList")
+var iy1i6 = n("SubscriptionProviderStatus")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var i3AY8 = n("DeregisterSubscriptionProviderRequest")
+var iWuqo = n("DeregisterSubscriptionProviderResponse")
+var iZPt4 = n("GetRegisteredSubscriptionProviderRequest")
+var ik9M7 = n("GetRegisteredSubscriptionProviderResponse")
+var i247Z = n("GetServiceSettingsRequest")
+var iC7ix = n("GetServiceSettingsResponse")
+var iITZX = n("ListLinuxSubscriptionInstancesRequest")
+var iRUVV = n("ListLinuxSubscriptionInstancesResponse")
+var is2e1 = n("ListLinuxSubscriptionsRequest")
+var iehI0 = n("ListLinuxSubscriptionsResponse")
+var imjgW = n("ListRegisteredSubscriptionProvidersRequest")
+var idUpI = n("ListRegisteredSubscriptionProvidersResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var icb5N = n("RegisterSubscriptionProviderRequest")
+var ibOMG = n("RegisterSubscriptionProviderResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iDVne = n("UpdateServiceSettingsRequest")
+var iIIOz = n("UpdateServiceSettingsResponse")
+var pString = p("String")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/subscription/DeregisterSubscriptionProvider",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/subscription/GetRegisteredSubscriptionProvider",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/subscription/GetServiceSettings",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/subscription/ListLinuxSubscriptionInstances",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/subscription/ListLinuxSubscriptions",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/subscription/ListRegisteredSubscriptionProviders",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/subscription/RegisterSubscriptionProvider",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/subscription/UpdateServiceSettings",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t12 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t12 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t13 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
 
-var mFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sFilter_Name, &sFilter_Values, &sFilter_Operator}}
-var m_FilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterList_member}}
-var mInstance = smithy.SchemaMembers{List: []*smithy.Schema{&sInstance_AmiId, &sInstance_InstanceID, &sInstance_InstanceType, &sInstance_AccountID, &sInstance_Status, &sInstance_Region, &sInstance_UsageOperation, &sInstance_ProductCode, &sInstance_LastUpdatedTime, &sInstance_SubscriptionName, &sInstance_OsVersion, &sInstance_SubscriptionProviderCreateTime, &sInstance_SubscriptionProviderUpdateTime, &sInstance_DualSubscription, &sInstance_RegisteredWithSubscriptionProvider}, Hash: &hInstance}
-var m_InstanceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mLinuxSubscriptionsDiscoverySettings = smithy.SchemaMembers{List: []*smithy.Schema{&sLinuxSubscriptionsDiscoverySettings_SourceRegions, &sLinuxSubscriptionsDiscoverySettings_OrganizationIntegration}}
-var m_ProductCodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProductCodeList_member}}
-var mRegisteredSubscriptionProvider = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisteredSubscriptionProvider_SubscriptionProviderArn, &sRegisteredSubscriptionProvider_SubscriptionProviderSource, &sRegisteredSubscriptionProvider_SecretArn, &sRegisteredSubscriptionProvider_SubscriptionProviderStatus, &sRegisteredSubscriptionProvider_SubscriptionProviderStatusMessage, &sRegisteredSubscriptionProvider_LastSuccessfulDataRetrievalTime}}
-var m_RegisteredSubscriptionProviderList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegisteredSubscriptionProviderList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var m_StringMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringMap_key, &s_StringMap_value}}
-var mSubscription = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscription_Name, &sSubscription_Type, &sSubscription_InstanceCount}}
-var m_SubscriptionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubscriptionList_member}}
-var m_SubscriptionProviderSourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubscriptionProviderSourceList_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mDeregisterSubscriptionProviderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterSubscriptionProviderRequest_SubscriptionProviderArn}}
-var mGetRegisteredSubscriptionProviderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRegisteredSubscriptionProviderRequest_SubscriptionProviderArn}}
-var mGetRegisteredSubscriptionProviderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRegisteredSubscriptionProviderResponse_SubscriptionProviderArn, &sGetRegisteredSubscriptionProviderResponse_SubscriptionProviderSource, &sGetRegisteredSubscriptionProviderResponse_SecretArn, &sGetRegisteredSubscriptionProviderResponse_SubscriptionProviderStatus, &sGetRegisteredSubscriptionProviderResponse_SubscriptionProviderStatusMessage, &sGetRegisteredSubscriptionProviderResponse_LastSuccessfulDataRetrievalTime}}
-var mGetServiceSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceSettingsResponse_LinuxSubscriptionsDiscovery, &sGetServiceSettingsResponse_LinuxSubscriptionsDiscoverySettings, &sGetServiceSettingsResponse_Status, &sGetServiceSettingsResponse_StatusMessage, &sGetServiceSettingsResponse_HomeRegions}}
-var mListLinuxSubscriptionInstancesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLinuxSubscriptionInstancesRequest_Filters, &sListLinuxSubscriptionInstancesRequest_MaxResults, &sListLinuxSubscriptionInstancesRequest_NextToken}}
-var mListLinuxSubscriptionInstancesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListLinuxSubscriptionInstancesResponse_Instances, &sListLinuxSubscriptionInstancesResponse_NextToken}}
-var mListLinuxSubscriptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLinuxSubscriptionsRequest_Filters, &sListLinuxSubscriptionsRequest_MaxResults, &sListLinuxSubscriptionsRequest_NextToken}}
-var mListLinuxSubscriptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListLinuxSubscriptionsResponse_Subscriptions, &sListLinuxSubscriptionsResponse_NextToken}}
-var mListRegisteredSubscriptionProvidersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRegisteredSubscriptionProvidersRequest_SubscriptionProviderSources, &sListRegisteredSubscriptionProvidersRequest_MaxResults, &sListRegisteredSubscriptionProvidersRequest_NextToken}}
-var mListRegisteredSubscriptionProvidersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRegisteredSubscriptionProvidersResponse_RegisteredSubscriptionProviders, &sListRegisteredSubscriptionProvidersResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mRegisterSubscriptionProviderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterSubscriptionProviderRequest_SubscriptionProviderSource, &sRegisterSubscriptionProviderRequest_SecretArn, &sRegisterSubscriptionProviderRequest_Tags}}
-var mRegisterSubscriptionProviderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterSubscriptionProviderResponse_SubscriptionProviderSource, &sRegisterSubscriptionProviderResponse_SubscriptionProviderArn, &sRegisterSubscriptionProviderResponse_SubscriptionProviderStatus}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateServiceSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceSettingsRequest_LinuxSubscriptionsDiscovery, &sUpdateServiceSettingsRequest_LinuxSubscriptionsDiscoverySettings, &sUpdateServiceSettingsRequest_AllowUpdate}}
-var mUpdateServiceSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceSettingsResponse_LinuxSubscriptionsDiscovery, &sUpdateServiceSettingsResponse_LinuxSubscriptionsDiscoverySettings, &sUpdateServiceSettingsResponse_Status, &sUpdateServiceSettingsResponse_StatusMessage, &sUpdateServiceSettingsResponse_HomeRegions}}
+var mq2Rq = l(&sioYp, &sezw1, &sjKJU)
+var mWXeG = l(&sYLE4)
+var mkKj0 = lh(&hkKj0, &sSiq7, &s4CbK, &sZowU, &sllrk, &siPJN, &sxm7K, &sTCF3, &sUDLo, &spkwR, &sCexg, &ssUKJ, &sS1K7, &sKBsN, &sutyG, &sGaaf)
+var moo4W = l(&s8beU)
+var mw1MU = l(&sFXmQ)
+var mPsWC = l(&sWPMD, &sRPK7)
+var mZzI4 = l(&svS6z)
+var mAckC = l(&sgYCq, &s0JFe, &sHXmZ, &saUgS, &sIw2k, &shTfu)
+var mChZ2 = l(&s4D65)
+var mvunP = l(&szfzD)
+var m8AwC = l(&sC1Gl)
+var m5fqj = l(&sitSt, &sSF18)
+var mBSvj = l(&sUJ6r, &sBwi2, &sDst1)
+var mgwLe = l(&sNGcs)
+var me4S1 = l(&sgD02)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt)
+var m3AY8 = l(&sxyaG)
+var mZPt4 = l(&sNYf1)
+var mk9M7 = l(&sqXQG, &so5qM, &s0TEZ, &sruYX, &srT8r, &sr3yo)
+var mC7ix = l(&sOO1S, &sGH2N, &sLByW, &sDV2R, &sMQdU)
+var mITZX = l(&sat2F, &s9Y9K, &sQTbQ)
+var mRUVV = l(&sA87d, &smcaK)
+var ms2e1 = l(&sNEP1, &sbdUL, &skIvO)
+var mehI0 = l(&s4ZKa, &sppHt)
+var mmjgW = l(&sti9U, &spr2c, &sMxcR)
+var mdUpI = l(&sBShR, &s01sa)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mcb5N = l(&sbo37, &sO4Wz, &s0oRD)
+var mbOMG = l(&s2TQC, &spvEM, &smg6x)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mDVne = l(&sho2H, &sALXb, &sU7RB)
+var mIIOz = l(&s7LOs, &swoAf, &sz4Oh, &sEYqd, &sQmtW)
 
-var hInstance = smithy.MemberHash{Seed: 60, Slots: []uint16{
+var hkKj0 = smithy.MemberHash{Seed: 60, Slots: []uint16{
 	10, 3, 0, 1, 0, 9, 2, 0, 0, 12, 6, 0, 5, 0, 7, 0, 0, 14, 0, 13, 8, 11, 15, 0,
 	0, 0, 0, 0, 4, 0, 0, 0,
 }}
 
-var sDeregisterSubscriptionProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterSubscriptionProvider, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterSubscriptionProvider})
-var sGetRegisteredSubscriptionProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegisteredSubscriptionProvider, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetRegisteredSubscriptionProvider})
-var sGetServiceSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceSettings, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetServiceSettings})
-var sListLinuxSubscriptionInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinuxSubscriptionInstances, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eListLinuxSubscriptionInstances})
-var sListLinuxSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinuxSubscriptions, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eListLinuxSubscriptions})
-var sListRegisteredSubscriptionProviders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegisteredSubscriptionProviders, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListRegisteredSubscriptionProviders})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sRegisterSubscriptionProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterSubscriptionProvider, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eRegisterSubscriptionProvider})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateServiceSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceSettings, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eUpdateServiceSettings})
-var s_LicenseManagerLinuxSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LicenseManagerLinuxSubscriptions, Type: smithy.ShapeTypeService, Ext: &e_LicenseManagerLinuxSubscriptions})
-var s_BoxInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoxInteger, Type: smithy.ShapeTypeInteger, Ext: &e_BoxInteger})
-var s_BoxLong = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoxLong, Type: smithy.ShapeTypeLong, Ext: &e_BoxLong})
-var sFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &eFilter})
-var sFilter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFilter_Name})
-var sFilter_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eFilter_Values})
-var sFilter_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &i_Operator, Type: smithy.ShapeTypeString, Ext: &eFilter_Operator})
-var s_FilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &e_FilterList})
-var s_FilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &e_FilterList_member})
-var sInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstance, Members: &mInstance, Type: smithy.ShapeTypeStructure, Ext: &eInstance})
-var sInstance_AmiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmiId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstance_AmiId})
-var sInstance_InstanceID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceID", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstance_InstanceID})
-var sInstance_InstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstance_InstanceType})
-var sInstance_AccountID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountID", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstance_AccountID})
-var sInstance_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstance_Status})
-var sInstance_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstance_Region})
-var sInstance_UsageOperation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UsageOperation", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstance_UsageOperation})
-var sInstance_ProductCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductCode", ID: &i_ProductCodeList, Members: &m_ProductCodeList, Type: smithy.ShapeTypeList, Ext: &eInstance_ProductCode})
-var sInstance_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstance_LastUpdatedTime})
-var sInstance_SubscriptionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstance_SubscriptionName})
-var sInstance_OsVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OsVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstance_OsVersion})
-var sInstance_SubscriptionProviderCreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderCreateTime", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstance_SubscriptionProviderCreateTime})
-var sInstance_SubscriptionProviderUpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderUpdateTime", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstance_SubscriptionProviderUpdateTime})
-var sInstance_DualSubscription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DualSubscription", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstance_DualSubscription})
-var sInstance_RegisteredWithSubscriptionProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegisteredWithSubscriptionProvider", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstance_RegisteredWithSubscriptionProvider})
-var s_InstanceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceList, Members: &m_InstanceList, Type: smithy.ShapeTypeList, Ext: &e_InstanceList})
-var s_InstanceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInstance, Members: &mInstance, Type: smithy.ShapeTypeStructure, Ext: &e_InstanceList_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_LinuxSubscriptionsDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinuxSubscriptionsDiscovery, Type: smithy.ShapeTypeString, Ext: &e_LinuxSubscriptionsDiscovery})
-var sLinuxSubscriptionsDiscoverySettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinuxSubscriptionsDiscoverySettings, Members: &mLinuxSubscriptionsDiscoverySettings, Type: smithy.ShapeTypeStructure, Ext: &eLinuxSubscriptionsDiscoverySettings})
-var sLinuxSubscriptionsDiscoverySettings_SourceRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceRegions", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eLinuxSubscriptionsDiscoverySettings_SourceRegions})
-var sLinuxSubscriptionsDiscoverySettings_OrganizationIntegration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationIntegration", ID: &i_OrganizationIntegration, Type: smithy.ShapeTypeString, Ext: &eLinuxSubscriptionsDiscoverySettings_OrganizationIntegration})
-var s_Operator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Operator, Type: smithy.ShapeTypeString, Ext: &e_Operator})
-var s_OrganizationIntegration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationIntegration, Type: smithy.ShapeTypeString, Ext: &e_OrganizationIntegration})
-var s_ProductCodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductCodeList, Members: &m_ProductCodeList, Type: smithy.ShapeTypeList, Ext: &e_ProductCodeList})
-var s_ProductCodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ProductCodeList_member})
-var sRegisteredSubscriptionProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisteredSubscriptionProvider, Members: &mRegisteredSubscriptionProvider, Type: smithy.ShapeTypeStructure, Ext: &eRegisteredSubscriptionProvider})
-var sRegisteredSubscriptionProvider_SubscriptionProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderArn", ID: &i_SubscriptionProviderArn, Type: smithy.ShapeTypeString, Ext: &eRegisteredSubscriptionProvider_SubscriptionProviderArn})
-var sRegisteredSubscriptionProvider_SubscriptionProviderSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderSource", ID: &i_SubscriptionProviderSource, Type: smithy.ShapeTypeString, Ext: &eRegisteredSubscriptionProvider_SubscriptionProviderSource})
-var sRegisteredSubscriptionProvider_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eRegisteredSubscriptionProvider_SecretArn})
-var sRegisteredSubscriptionProvider_SubscriptionProviderStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderStatus", ID: &i_SubscriptionProviderStatus, Type: smithy.ShapeTypeString, Ext: &eRegisteredSubscriptionProvider_SubscriptionProviderStatus})
-var sRegisteredSubscriptionProvider_SubscriptionProviderStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderStatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRegisteredSubscriptionProvider_SubscriptionProviderStatusMessage})
-var sRegisteredSubscriptionProvider_LastSuccessfulDataRetrievalTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastSuccessfulDataRetrievalTime", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRegisteredSubscriptionProvider_LastSuccessfulDataRetrievalTime})
-var s_RegisteredSubscriptionProviderList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegisteredSubscriptionProviderList, Members: &m_RegisteredSubscriptionProviderList, Type: smithy.ShapeTypeList, Ext: &e_RegisteredSubscriptionProviderList})
-var s_RegisteredSubscriptionProviderList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegisteredSubscriptionProvider, Members: &mRegisteredSubscriptionProvider, Type: smithy.ShapeTypeStructure, Ext: &e_RegisteredSubscriptionProviderList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &e_SecretArn})
-var s_Status = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &e_Status})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var s_StringMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &e_StringMap})
-var s_StringMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringMap_key})
-var s_StringMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringMap_value})
-var sSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscription, Members: &mSubscription, Type: smithy.ShapeTypeStructure, Ext: &eSubscription})
-var sSubscription_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSubscription_Name})
-var sSubscription_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSubscription_Type})
-var sSubscription_InstanceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceCount", ID: &i_BoxLong, Type: smithy.ShapeTypeLong, Ext: &eSubscription_InstanceCount})
-var s_SubscriptionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionList, Members: &m_SubscriptionList, Type: smithy.ShapeTypeList, Ext: &e_SubscriptionList})
-var s_SubscriptionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubscription, Members: &mSubscription, Type: smithy.ShapeTypeStructure, Ext: &e_SubscriptionList_member})
-var s_SubscriptionProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionProviderArn, Type: smithy.ShapeTypeString, Ext: &e_SubscriptionProviderArn})
-var s_SubscriptionProviderSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionProviderSource, Type: smithy.ShapeTypeString, Ext: &e_SubscriptionProviderSource})
-var s_SubscriptionProviderSourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionProviderSourceList, Members: &m_SubscriptionProviderSourceList, Type: smithy.ShapeTypeList, Ext: &e_SubscriptionProviderSourceList})
-var s_SubscriptionProviderSourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SubscriptionProviderSource, Type: smithy.ShapeTypeString, Ext: &e_SubscriptionProviderSourceList_member})
-var s_SubscriptionProviderStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionProviderStatus, Type: smithy.ShapeTypeString, Ext: &e_SubscriptionProviderStatus})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t13, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Traits: &t13, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sDeregisterSubscriptionProviderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterSubscriptionProviderRequest, Members: &mDeregisterSubscriptionProviderRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterSubscriptionProviderRequest})
-var sDeregisterSubscriptionProviderRequest_SubscriptionProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderArn", ID: &i_SubscriptionProviderArn, Type: smithy.ShapeTypeString, Ext: &eDeregisterSubscriptionProviderRequest_SubscriptionProviderArn})
-var sDeregisterSubscriptionProviderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterSubscriptionProviderResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterSubscriptionProviderResponse})
-var sGetRegisteredSubscriptionProviderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegisteredSubscriptionProviderRequest, Members: &mGetRegisteredSubscriptionProviderRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRegisteredSubscriptionProviderRequest})
-var sGetRegisteredSubscriptionProviderRequest_SubscriptionProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderArn", ID: &i_SubscriptionProviderArn, Type: smithy.ShapeTypeString, Ext: &eGetRegisteredSubscriptionProviderRequest_SubscriptionProviderArn})
-var sGetRegisteredSubscriptionProviderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegisteredSubscriptionProviderResponse, Members: &mGetRegisteredSubscriptionProviderResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRegisteredSubscriptionProviderResponse})
-var sGetRegisteredSubscriptionProviderResponse_SubscriptionProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderArn", ID: &i_SubscriptionProviderArn, Type: smithy.ShapeTypeString, Ext: &eGetRegisteredSubscriptionProviderResponse_SubscriptionProviderArn})
-var sGetRegisteredSubscriptionProviderResponse_SubscriptionProviderSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderSource", ID: &i_SubscriptionProviderSource, Type: smithy.ShapeTypeString, Ext: &eGetRegisteredSubscriptionProviderResponse_SubscriptionProviderSource})
-var sGetRegisteredSubscriptionProviderResponse_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eGetRegisteredSubscriptionProviderResponse_SecretArn})
-var sGetRegisteredSubscriptionProviderResponse_SubscriptionProviderStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderStatus", ID: &i_SubscriptionProviderStatus, Type: smithy.ShapeTypeString, Ext: &eGetRegisteredSubscriptionProviderResponse_SubscriptionProviderStatus})
-var sGetRegisteredSubscriptionProviderResponse_SubscriptionProviderStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderStatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRegisteredSubscriptionProviderResponse_SubscriptionProviderStatusMessage})
-var sGetRegisteredSubscriptionProviderResponse_LastSuccessfulDataRetrievalTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastSuccessfulDataRetrievalTime", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRegisteredSubscriptionProviderResponse_LastSuccessfulDataRetrievalTime})
-var sGetServiceSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceSettingsRequest})
-var sGetServiceSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceSettingsResponse, Members: &mGetServiceSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceSettingsResponse})
-var sGetServiceSettingsResponse_LinuxSubscriptionsDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinuxSubscriptionsDiscovery", ID: &i_LinuxSubscriptionsDiscovery, Type: smithy.ShapeTypeString, Ext: &eGetServiceSettingsResponse_LinuxSubscriptionsDiscovery})
-var sGetServiceSettingsResponse_LinuxSubscriptionsDiscoverySettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinuxSubscriptionsDiscoverySettings", ID: &iLinuxSubscriptionsDiscoverySettings, Members: &mLinuxSubscriptionsDiscoverySettings, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceSettingsResponse_LinuxSubscriptionsDiscoverySettings})
-var sGetServiceSettingsResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eGetServiceSettingsResponse_Status})
-var sGetServiceSettingsResponse_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &eGetServiceSettingsResponse_StatusMessage})
-var sGetServiceSettingsResponse_HomeRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HomeRegions", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eGetServiceSettingsResponse_HomeRegions})
-var sListLinuxSubscriptionInstancesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinuxSubscriptionInstancesRequest, Members: &mListLinuxSubscriptionInstancesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLinuxSubscriptionInstancesRequest})
-var sListLinuxSubscriptionInstancesRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eListLinuxSubscriptionInstancesRequest_Filters})
-var sListLinuxSubscriptionInstancesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_BoxInteger, Type: smithy.ShapeTypeInteger, Ext: &eListLinuxSubscriptionInstancesRequest_MaxResults})
-var sListLinuxSubscriptionInstancesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLinuxSubscriptionInstancesRequest_NextToken})
-var sListLinuxSubscriptionInstancesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinuxSubscriptionInstancesResponse, Members: &mListLinuxSubscriptionInstancesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListLinuxSubscriptionInstancesResponse})
-var sListLinuxSubscriptionInstancesResponse_Instances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Instances", ID: &i_InstanceList, Members: &m_InstanceList, Type: smithy.ShapeTypeList, Ext: &eListLinuxSubscriptionInstancesResponse_Instances})
-var sListLinuxSubscriptionInstancesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLinuxSubscriptionInstancesResponse_NextToken})
-var sListLinuxSubscriptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinuxSubscriptionsRequest, Members: &mListLinuxSubscriptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLinuxSubscriptionsRequest})
-var sListLinuxSubscriptionsRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eListLinuxSubscriptionsRequest_Filters})
-var sListLinuxSubscriptionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_BoxInteger, Type: smithy.ShapeTypeInteger, Ext: &eListLinuxSubscriptionsRequest_MaxResults})
-var sListLinuxSubscriptionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLinuxSubscriptionsRequest_NextToken})
-var sListLinuxSubscriptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLinuxSubscriptionsResponse, Members: &mListLinuxSubscriptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListLinuxSubscriptionsResponse})
-var sListLinuxSubscriptionsResponse_Subscriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subscriptions", ID: &i_SubscriptionList, Members: &m_SubscriptionList, Type: smithy.ShapeTypeList, Ext: &eListLinuxSubscriptionsResponse_Subscriptions})
-var sListLinuxSubscriptionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLinuxSubscriptionsResponse_NextToken})
-var sListRegisteredSubscriptionProvidersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegisteredSubscriptionProvidersRequest, Members: &mListRegisteredSubscriptionProvidersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRegisteredSubscriptionProvidersRequest})
-var sListRegisteredSubscriptionProvidersRequest_SubscriptionProviderSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderSources", ID: &i_SubscriptionProviderSourceList, Members: &m_SubscriptionProviderSourceList, Type: smithy.ShapeTypeList, Ext: &eListRegisteredSubscriptionProvidersRequest_SubscriptionProviderSources})
-var sListRegisteredSubscriptionProvidersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_BoxInteger, Type: smithy.ShapeTypeInteger, Ext: &eListRegisteredSubscriptionProvidersRequest_MaxResults})
-var sListRegisteredSubscriptionProvidersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRegisteredSubscriptionProvidersRequest_NextToken})
-var sListRegisteredSubscriptionProvidersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegisteredSubscriptionProvidersResponse, Members: &mListRegisteredSubscriptionProvidersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRegisteredSubscriptionProvidersResponse})
-var sListRegisteredSubscriptionProvidersResponse_RegisteredSubscriptionProviders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegisteredSubscriptionProviders", ID: &i_RegisteredSubscriptionProviderList, Members: &m_RegisteredSubscriptionProviderList, Type: smithy.ShapeTypeList, Ext: &eListRegisteredSubscriptionProvidersResponse_RegisteredSubscriptionProviders})
-var sListRegisteredSubscriptionProvidersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRegisteredSubscriptionProvidersResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_SubscriptionProviderArn, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Traits: &t15, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sRegisterSubscriptionProviderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterSubscriptionProviderRequest, Members: &mRegisterSubscriptionProviderRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterSubscriptionProviderRequest})
-var sRegisterSubscriptionProviderRequest_SubscriptionProviderSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderSource", ID: &i_SubscriptionProviderSource, Type: smithy.ShapeTypeString, Ext: &eRegisterSubscriptionProviderRequest_SubscriptionProviderSource})
-var sRegisterSubscriptionProviderRequest_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eRegisterSubscriptionProviderRequest_SecretArn})
-var sRegisterSubscriptionProviderRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t15, Type: smithy.ShapeTypeMap, Ext: &eRegisterSubscriptionProviderRequest_Tags})
-var sRegisterSubscriptionProviderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterSubscriptionProviderResponse, Members: &mRegisterSubscriptionProviderResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegisterSubscriptionProviderResponse})
-var sRegisterSubscriptionProviderResponse_SubscriptionProviderSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderSource", ID: &i_SubscriptionProviderSource, Type: smithy.ShapeTypeString, Ext: &eRegisterSubscriptionProviderResponse_SubscriptionProviderSource})
-var sRegisterSubscriptionProviderResponse_SubscriptionProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRegisterSubscriptionProviderResponse_SubscriptionProviderArn})
-var sRegisterSubscriptionProviderResponse_SubscriptionProviderStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionProviderStatus", ID: &i_SubscriptionProviderStatus, Type: smithy.ShapeTypeString, Ext: &eRegisterSubscriptionProviderResponse_SubscriptionProviderStatus})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_SubscriptionProviderArn, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Traits: &t15, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_SubscriptionProviderArn, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t16, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateServiceSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceSettingsRequest, Members: &mUpdateServiceSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceSettingsRequest})
-var sUpdateServiceSettingsRequest_LinuxSubscriptionsDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinuxSubscriptionsDiscovery", ID: &i_LinuxSubscriptionsDiscovery, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceSettingsRequest_LinuxSubscriptionsDiscovery})
-var sUpdateServiceSettingsRequest_LinuxSubscriptionsDiscoverySettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinuxSubscriptionsDiscoverySettings", ID: &iLinuxSubscriptionsDiscoverySettings, Members: &mLinuxSubscriptionsDiscoverySettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceSettingsRequest_LinuxSubscriptionsDiscoverySettings})
-var sUpdateServiceSettingsRequest_AllowUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowUpdate", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateServiceSettingsRequest_AllowUpdate})
-var sUpdateServiceSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceSettingsResponse, Members: &mUpdateServiceSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceSettingsResponse})
-var sUpdateServiceSettingsResponse_LinuxSubscriptionsDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinuxSubscriptionsDiscovery", ID: &i_LinuxSubscriptionsDiscovery, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceSettingsResponse_LinuxSubscriptionsDiscovery})
-var sUpdateServiceSettingsResponse_LinuxSubscriptionsDiscoverySettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinuxSubscriptionsDiscoverySettings", ID: &iLinuxSubscriptionsDiscoverySettings, Members: &mLinuxSubscriptionsDiscoverySettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceSettingsResponse_LinuxSubscriptionsDiscoverySettings})
-var sUpdateServiceSettingsResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceSettingsResponse_Status})
-var sUpdateServiceSettingsResponse_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateServiceSettingsResponse_StatusMessage})
-var sUpdateServiceSettingsResponse_HomeRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HomeRegions", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eUpdateServiceSettingsResponse_HomeRegions})
-
-var DeregisterSubscriptionProvider = &sDeregisterSubscriptionProvider
-
-var GetRegisteredSubscriptionProvider = &sGetRegisteredSubscriptionProvider
-
-var GetServiceSettings = &sGetServiceSettings
-
-var ListLinuxSubscriptionInstances = &sListLinuxSubscriptionInstances
-
-var ListLinuxSubscriptions = &sListLinuxSubscriptions
-
-var ListRegisteredSubscriptionProviders = &sListRegisteredSubscriptionProviders
-
-var ListTagsForResource = &sListTagsForResource
-
-var RegisterSubscriptionProvider = &sRegisterSubscriptionProvider
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateServiceSettings = &sUpdateServiceSettings
-
-var _LicenseManagerLinuxSubscriptions = &s_LicenseManagerLinuxSubscriptions
-
-var _BoxInteger = &s_BoxInteger
-
-var _BoxLong = &s_BoxLong
-
-var Filter = &sFilter
-var Filter_Name = &sFilter_Name
-var Filter_Values = &sFilter_Values
-var Filter_Operator = &sFilter_Operator
-
-var _FilterList = &s_FilterList
-var _FilterList_member = &s_FilterList_member
-
-var Instance = &sInstance
-var Instance_AmiId = &sInstance_AmiId
-var Instance_InstanceID = &sInstance_InstanceID
-var Instance_InstanceType = &sInstance_InstanceType
-var Instance_AccountID = &sInstance_AccountID
-var Instance_Status = &sInstance_Status
-var Instance_Region = &sInstance_Region
-var Instance_UsageOperation = &sInstance_UsageOperation
-var Instance_ProductCode = &sInstance_ProductCode
-var Instance_LastUpdatedTime = &sInstance_LastUpdatedTime
-var Instance_SubscriptionName = &sInstance_SubscriptionName
-var Instance_OsVersion = &sInstance_OsVersion
-var Instance_SubscriptionProviderCreateTime = &sInstance_SubscriptionProviderCreateTime
-var Instance_SubscriptionProviderUpdateTime = &sInstance_SubscriptionProviderUpdateTime
-var Instance_DualSubscription = &sInstance_DualSubscription
-var Instance_RegisteredWithSubscriptionProvider = &sInstance_RegisteredWithSubscriptionProvider
-
-var _InstanceList = &s_InstanceList
-var _InstanceList_member = &s_InstanceList_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _LinuxSubscriptionsDiscovery = &s_LinuxSubscriptionsDiscovery
-
-var LinuxSubscriptionsDiscoverySettings = &sLinuxSubscriptionsDiscoverySettings
-var LinuxSubscriptionsDiscoverySettings_SourceRegions = &sLinuxSubscriptionsDiscoverySettings_SourceRegions
-var LinuxSubscriptionsDiscoverySettings_OrganizationIntegration = &sLinuxSubscriptionsDiscoverySettings_OrganizationIntegration
-
-var _Operator = &s_Operator
-
-var _OrganizationIntegration = &s_OrganizationIntegration
-
-var _ProductCodeList = &s_ProductCodeList
-var _ProductCodeList_member = &s_ProductCodeList_member
-
-var RegisteredSubscriptionProvider = &sRegisteredSubscriptionProvider
-var RegisteredSubscriptionProvider_SubscriptionProviderArn = &sRegisteredSubscriptionProvider_SubscriptionProviderArn
-var RegisteredSubscriptionProvider_SubscriptionProviderSource = &sRegisteredSubscriptionProvider_SubscriptionProviderSource
-var RegisteredSubscriptionProvider_SecretArn = &sRegisteredSubscriptionProvider_SecretArn
-var RegisteredSubscriptionProvider_SubscriptionProviderStatus = &sRegisteredSubscriptionProvider_SubscriptionProviderStatus
-var RegisteredSubscriptionProvider_SubscriptionProviderStatusMessage = &sRegisteredSubscriptionProvider_SubscriptionProviderStatusMessage
-var RegisteredSubscriptionProvider_LastSuccessfulDataRetrievalTime = &sRegisteredSubscriptionProvider_LastSuccessfulDataRetrievalTime
-
-var _RegisteredSubscriptionProviderList = &s_RegisteredSubscriptionProviderList
-var _RegisteredSubscriptionProviderList_member = &s_RegisteredSubscriptionProviderList_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _SecretArn = &s_SecretArn
-
-var _Status = &s_Status
-
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
-
-var _StringMap = &s_StringMap
-var _StringMap_key = &s_StringMap_key
-var _StringMap_value = &s_StringMap_value
-
-var Subscription = &sSubscription
-var Subscription_Name = &sSubscription_Name
-var Subscription_Type = &sSubscription_Type
-var Subscription_InstanceCount = &sSubscription_InstanceCount
-
-var _SubscriptionList = &s_SubscriptionList
-var _SubscriptionList_member = &s_SubscriptionList_member
-
-var _SubscriptionProviderArn = &s_SubscriptionProviderArn
-
-var _SubscriptionProviderSource = &s_SubscriptionProviderSource
-
-var _SubscriptionProviderSourceList = &s_SubscriptionProviderSourceList
-var _SubscriptionProviderSourceList_member = &s_SubscriptionProviderSourceList_member
-
-var _SubscriptionProviderStatus = &s_SubscriptionProviderStatus
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var DeregisterSubscriptionProviderRequest = &sDeregisterSubscriptionProviderRequest
-var DeregisterSubscriptionProviderRequest_SubscriptionProviderArn = &sDeregisterSubscriptionProviderRequest_SubscriptionProviderArn
-
-var DeregisterSubscriptionProviderResponse = &sDeregisterSubscriptionProviderResponse
-
-var GetRegisteredSubscriptionProviderRequest = &sGetRegisteredSubscriptionProviderRequest
-var GetRegisteredSubscriptionProviderRequest_SubscriptionProviderArn = &sGetRegisteredSubscriptionProviderRequest_SubscriptionProviderArn
-
-var GetRegisteredSubscriptionProviderResponse = &sGetRegisteredSubscriptionProviderResponse
-var GetRegisteredSubscriptionProviderResponse_SubscriptionProviderArn = &sGetRegisteredSubscriptionProviderResponse_SubscriptionProviderArn
-var GetRegisteredSubscriptionProviderResponse_SubscriptionProviderSource = &sGetRegisteredSubscriptionProviderResponse_SubscriptionProviderSource
-var GetRegisteredSubscriptionProviderResponse_SecretArn = &sGetRegisteredSubscriptionProviderResponse_SecretArn
-var GetRegisteredSubscriptionProviderResponse_SubscriptionProviderStatus = &sGetRegisteredSubscriptionProviderResponse_SubscriptionProviderStatus
-var GetRegisteredSubscriptionProviderResponse_SubscriptionProviderStatusMessage = &sGetRegisteredSubscriptionProviderResponse_SubscriptionProviderStatusMessage
-var GetRegisteredSubscriptionProviderResponse_LastSuccessfulDataRetrievalTime = &sGetRegisteredSubscriptionProviderResponse_LastSuccessfulDataRetrievalTime
-
-var GetServiceSettingsRequest = &sGetServiceSettingsRequest
-
-var GetServiceSettingsResponse = &sGetServiceSettingsResponse
-var GetServiceSettingsResponse_LinuxSubscriptionsDiscovery = &sGetServiceSettingsResponse_LinuxSubscriptionsDiscovery
-var GetServiceSettingsResponse_LinuxSubscriptionsDiscoverySettings = &sGetServiceSettingsResponse_LinuxSubscriptionsDiscoverySettings
-var GetServiceSettingsResponse_Status = &sGetServiceSettingsResponse_Status
-var GetServiceSettingsResponse_StatusMessage = &sGetServiceSettingsResponse_StatusMessage
-var GetServiceSettingsResponse_HomeRegions = &sGetServiceSettingsResponse_HomeRegions
-
-var ListLinuxSubscriptionInstancesRequest = &sListLinuxSubscriptionInstancesRequest
-var ListLinuxSubscriptionInstancesRequest_Filters = &sListLinuxSubscriptionInstancesRequest_Filters
-var ListLinuxSubscriptionInstancesRequest_MaxResults = &sListLinuxSubscriptionInstancesRequest_MaxResults
-var ListLinuxSubscriptionInstancesRequest_NextToken = &sListLinuxSubscriptionInstancesRequest_NextToken
-
-var ListLinuxSubscriptionInstancesResponse = &sListLinuxSubscriptionInstancesResponse
-var ListLinuxSubscriptionInstancesResponse_Instances = &sListLinuxSubscriptionInstancesResponse_Instances
-var ListLinuxSubscriptionInstancesResponse_NextToken = &sListLinuxSubscriptionInstancesResponse_NextToken
-
-var ListLinuxSubscriptionsRequest = &sListLinuxSubscriptionsRequest
-var ListLinuxSubscriptionsRequest_Filters = &sListLinuxSubscriptionsRequest_Filters
-var ListLinuxSubscriptionsRequest_MaxResults = &sListLinuxSubscriptionsRequest_MaxResults
-var ListLinuxSubscriptionsRequest_NextToken = &sListLinuxSubscriptionsRequest_NextToken
-
-var ListLinuxSubscriptionsResponse = &sListLinuxSubscriptionsResponse
-var ListLinuxSubscriptionsResponse_Subscriptions = &sListLinuxSubscriptionsResponse_Subscriptions
-var ListLinuxSubscriptionsResponse_NextToken = &sListLinuxSubscriptionsResponse_NextToken
-
-var ListRegisteredSubscriptionProvidersRequest = &sListRegisteredSubscriptionProvidersRequest
-var ListRegisteredSubscriptionProvidersRequest_SubscriptionProviderSources = &sListRegisteredSubscriptionProvidersRequest_SubscriptionProviderSources
-var ListRegisteredSubscriptionProvidersRequest_MaxResults = &sListRegisteredSubscriptionProvidersRequest_MaxResults
-var ListRegisteredSubscriptionProvidersRequest_NextToken = &sListRegisteredSubscriptionProvidersRequest_NextToken
-
-var ListRegisteredSubscriptionProvidersResponse = &sListRegisteredSubscriptionProvidersResponse
-var ListRegisteredSubscriptionProvidersResponse_RegisteredSubscriptionProviders = &sListRegisteredSubscriptionProvidersResponse_RegisteredSubscriptionProviders
-var ListRegisteredSubscriptionProvidersResponse_NextToken = &sListRegisteredSubscriptionProvidersResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var RegisterSubscriptionProviderRequest = &sRegisterSubscriptionProviderRequest
-var RegisterSubscriptionProviderRequest_SubscriptionProviderSource = &sRegisterSubscriptionProviderRequest_SubscriptionProviderSource
-var RegisterSubscriptionProviderRequest_SecretArn = &sRegisterSubscriptionProviderRequest_SecretArn
-var RegisterSubscriptionProviderRequest_Tags = &sRegisterSubscriptionProviderRequest_Tags
-
-var RegisterSubscriptionProviderResponse = &sRegisterSubscriptionProviderResponse
-var RegisterSubscriptionProviderResponse_SubscriptionProviderSource = &sRegisterSubscriptionProviderResponse_SubscriptionProviderSource
-var RegisterSubscriptionProviderResponse_SubscriptionProviderArn = &sRegisterSubscriptionProviderResponse_SubscriptionProviderArn
-var RegisterSubscriptionProviderResponse_SubscriptionProviderStatus = &sRegisterSubscriptionProviderResponse_SubscriptionProviderStatus
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateServiceSettingsRequest = &sUpdateServiceSettingsRequest
-var UpdateServiceSettingsRequest_LinuxSubscriptionsDiscovery = &sUpdateServiceSettingsRequest_LinuxSubscriptionsDiscovery
-var UpdateServiceSettingsRequest_LinuxSubscriptionsDiscoverySettings = &sUpdateServiceSettingsRequest_LinuxSubscriptionsDiscoverySettings
-var UpdateServiceSettingsRequest_AllowUpdate = &sUpdateServiceSettingsRequest_AllowUpdate
-
-var UpdateServiceSettingsResponse = &sUpdateServiceSettingsResponse
-var UpdateServiceSettingsResponse_LinuxSubscriptionsDiscovery = &sUpdateServiceSettingsResponse_LinuxSubscriptionsDiscovery
-var UpdateServiceSettingsResponse_LinuxSubscriptionsDiscoverySettings = &sUpdateServiceSettingsResponse_LinuxSubscriptionsDiscoverySettings
-var UpdateServiceSettingsResponse_Status = &sUpdateServiceSettingsResponse_Status
-var UpdateServiceSettingsResponse_StatusMessage = &sUpdateServiceSettingsResponse_StatusMessage
-var UpdateServiceSettingsResponse_HomeRegions = &sUpdateServiceSettingsResponse_HomeRegions
-
-var LicenseManagerLinuxSubscriptions = &smithy.ServiceSchema{Schema: &s_LicenseManagerLinuxSubscriptions, Version: "2018-05-10"}
+var sdIwI = s(&idIwI, nil, &t1, kO, &edIwI)
+var sXGTC = s(&iXGTC, nil, &t2, kO, &eXGTC)
+var sAQ9q = s(&iAQ9q, nil, &t3, kO, &eAQ9q)
+var sL4GP = s(&iL4GP, nil, &t4, kO, &eL4GP)
+var siW2p = s(&iiW2p, nil, &t5, kO, &eiW2p)
+var sD20W = s(&iD20W, nil, &t6, kO, &eD20W)
+var sM9Sf = s(&iM9Sf, nil, &t7, kO, &eM9Sf)
+var sRLUs = s(&iRLUs, nil, &t8, kO, &eRLUs)
+var sTF9d = s(&iTF9d, nil, &t9, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t10, kO, &edZFM)
+var shAan = s(&ihAan, nil, &t11, kO, &ehAan)
+var shA9k = s(&ihA9k, nil, nil, kV, &ehA9k)
+var sdHqx = s(&idHqx, nil, nil, ki, &edHqx)
+var syMxK = s(&iyMxK, nil, nil, kl, &eyMxK)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var sioYp = f("Name", &pString, nil, nil, ks, &eioYp)
+var sezw1 = f("Values", &i8AwC, &m8AwC, nil, kL, &eezw1)
+var sjKJU = f("Operator", &i2kLy, nil, nil, ks, &ejKJU)
+var sWXeG = s(&iWXeG, &mWXeG, nil, kL, &eWXeG)
+var sYLE4 = f("member", &iq2Rq, &mq2Rq, nil, kT, &eYLE4)
+var skKj0 = s(&ikKj0, &mkKj0, nil, kT, &ekKj0)
+var sSiq7 = f("AmiId", &pString, nil, nil, ks, &eSiq7)
+var s4CbK = f("InstanceID", &pString, nil, nil, ks, &e4CbK)
+var sZowU = f("InstanceType", &pString, nil, nil, ks, &eZowU)
+var sllrk = f("AccountID", &pString, nil, nil, ks, &ellrk)
+var siPJN = f("Status", &pString, nil, nil, ks, &eiPJN)
+var sxm7K = f("Region", &pString, nil, nil, ks, &exm7K)
+var sTCF3 = f("UsageOperation", &pString, nil, nil, ks, &eTCF3)
+var sUDLo = f("ProductCode", &iZzI4, &mZzI4, nil, kL, &eUDLo)
+var spkwR = f("LastUpdatedTime", &pString, nil, nil, ks, &epkwR)
+var sCexg = f("SubscriptionName", &pString, nil, nil, ks, &eCexg)
+var ssUKJ = f("OsVersion", &pString, nil, nil, ks, &esUKJ)
+var sS1K7 = f("SubscriptionProviderCreateTime", &pString, nil, nil, ks, &eS1K7)
+var sKBsN = f("SubscriptionProviderUpdateTime", &pString, nil, nil, ks, &eKBsN)
+var sutyG = f("DualSubscription", &pString, nil, nil, ks, &eutyG)
+var sGaaf = f("RegisteredWithSubscriptionProvider", &pString, nil, nil, ks, &eGaaf)
+var soo4W = s(&ioo4W, &moo4W, nil, kL, &eoo4W)
+var s8beU = f("member", &ikKj0, &mkKj0, nil, kT, &e8beU)
+var sw1MU = s(&iw1MU, &mw1MU, &t12, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sJZgE = s(&iJZgE, nil, nil, ks, &eJZgE)
+var sPsWC = s(&iPsWC, &mPsWC, nil, kT, &ePsWC)
+var sWPMD = f("SourceRegions", &i8AwC, &m8AwC, nil, kL, &eWPMD)
+var sRPK7 = f("OrganizationIntegration", &iQgB8, nil, nil, ks, &eRPK7)
+var s2kLy = s(&i2kLy, nil, nil, ks, &e2kLy)
+var sQgB8 = s(&iQgB8, nil, nil, ks, &eQgB8)
+var sZzI4 = s(&iZzI4, &mZzI4, nil, kL, &eZzI4)
+var svS6z = f("member", &pString, nil, nil, ks, &evS6z)
+var sAckC = s(&iAckC, &mAckC, nil, kT, &eAckC)
+var sgYCq = f("SubscriptionProviderArn", &ivcsj, nil, nil, ks, &egYCq)
+var s0JFe = f("SubscriptionProviderSource", &ij9mO, nil, nil, ks, &e0JFe)
+var sHXmZ = f("SecretArn", &iyanT, nil, nil, ks, &eHXmZ)
+var saUgS = f("SubscriptionProviderStatus", &iy1i6, nil, nil, ks, &eaUgS)
+var sIw2k = f("SubscriptionProviderStatusMessage", &pString, nil, nil, ks, &eIw2k)
+var shTfu = f("LastSuccessfulDataRetrievalTime", &pString, nil, nil, ks, &ehTfu)
+var sChZ2 = s(&iChZ2, &mChZ2, nil, kL, &eChZ2)
+var s4D65 = f("member", &iAckC, &mAckC, nil, kT, &e4D65)
+var svunP = s(&ivunP, &mvunP, &t13, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var syanT = s(&iyanT, nil, nil, ks, &eyanT)
+var sMUhg = s(&iMUhg, nil, nil, ks, &eMUhg)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var s5fqj = s(&i5fqj, &m5fqj, nil, kM, &e5fqj)
+var sitSt = f("key", &pString, nil, nil, ks, &eitSt)
+var sSF18 = f("value", &pString, nil, nil, ks, &eSF18)
+var sBSvj = s(&iBSvj, &mBSvj, nil, kT, &eBSvj)
+var sUJ6r = f("Name", &pString, nil, nil, ks, &eUJ6r)
+var sBwi2 = f("Type", &pString, nil, nil, ks, &eBwi2)
+var sDst1 = f("InstanceCount", &iyMxK, nil, nil, kl, &eDst1)
+var sgwLe = s(&igwLe, &mgwLe, nil, kL, &egwLe)
+var sNGcs = f("member", &iBSvj, &mBSvj, nil, kT, &eNGcs)
+var svcsj = s(&ivcsj, nil, nil, ks, &evcsj)
+var sj9mO = s(&ij9mO, nil, nil, ks, &ej9mO)
+var se4S1 = s(&ie4S1, &me4S1, nil, kL, &ee4S1)
+var sgD02 = f("member", &ij9mO, nil, nil, ks, &egD02)
+var sy1i6 = s(&iy1i6, nil, nil, ks, &ey1i6)
+var sB7IJ = s(&iB7IJ, &mB7IJ, &t14, kL, &eB7IJ)
+var suv5f = f("member", &pString, nil, nil, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, &t14, kM, &eoKcR)
+var sprvF = f("key", &pString, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &pString, nil, nil, ks, &edVqP)
+var sOkKV = s(&iOkKV, &mOkKV, &t13, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sOfYK = s(&iOfYK, &mOfYK, &t13, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var s3AY8 = s(&i3AY8, &m3AY8, nil, kT, &e3AY8)
+var sxyaG = f("SubscriptionProviderArn", &ivcsj, nil, nil, ks, &exyaG)
+var sWuqo = s(&iWuqo, nil, nil, kT, &eWuqo)
+var sZPt4 = s(&iZPt4, &mZPt4, nil, kT, &eZPt4)
+var sNYf1 = f("SubscriptionProviderArn", &ivcsj, nil, nil, ks, &eNYf1)
+var sk9M7 = s(&ik9M7, &mk9M7, nil, kT, &ek9M7)
+var sqXQG = f("SubscriptionProviderArn", &ivcsj, nil, nil, ks, &eqXQG)
+var so5qM = f("SubscriptionProviderSource", &ij9mO, nil, nil, ks, &eo5qM)
+var s0TEZ = f("SecretArn", &iyanT, nil, nil, ks, &e0TEZ)
+var sruYX = f("SubscriptionProviderStatus", &iy1i6, nil, nil, ks, &eruYX)
+var srT8r = f("SubscriptionProviderStatusMessage", &pString, nil, nil, ks, &erT8r)
+var sr3yo = f("LastSuccessfulDataRetrievalTime", &pString, nil, nil, ks, &er3yo)
+var s247Z = s(&i247Z, nil, nil, kT, &e247Z)
+var sC7ix = s(&iC7ix, &mC7ix, nil, kT, &eC7ix)
+var sOO1S = f("LinuxSubscriptionsDiscovery", &iJZgE, nil, nil, ks, &eOO1S)
+var sGH2N = f("LinuxSubscriptionsDiscoverySettings", &iPsWC, &mPsWC, nil, kT, &eGH2N)
+var sLByW = f("Status", &iMUhg, nil, nil, ks, &eLByW)
+var sDV2R = f("StatusMessage", &i5fqj, &m5fqj, nil, kM, &eDV2R)
+var sMQdU = f("HomeRegions", &i8AwC, &m8AwC, nil, kL, &eMQdU)
+var sITZX = s(&iITZX, &mITZX, nil, kT, &eITZX)
+var sat2F = f("Filters", &iWXeG, &mWXeG, nil, kL, &eat2F)
+var s9Y9K = f("MaxResults", &idHqx, nil, nil, ki, &e9Y9K)
+var sQTbQ = f("NextToken", &pString, nil, nil, ks, &eQTbQ)
+var sRUVV = s(&iRUVV, &mRUVV, nil, kT, &eRUVV)
+var sA87d = f("Instances", &ioo4W, &moo4W, nil, kL, &eA87d)
+var smcaK = f("NextToken", &pString, nil, nil, ks, &emcaK)
+var ss2e1 = s(&is2e1, &ms2e1, nil, kT, &es2e1)
+var sNEP1 = f("Filters", &iWXeG, &mWXeG, nil, kL, &eNEP1)
+var sbdUL = f("MaxResults", &idHqx, nil, nil, ki, &ebdUL)
+var skIvO = f("NextToken", &pString, nil, nil, ks, &ekIvO)
+var sehI0 = s(&iehI0, &mehI0, nil, kT, &eehI0)
+var s4ZKa = f("Subscriptions", &igwLe, &mgwLe, nil, kL, &e4ZKa)
+var sppHt = f("NextToken", &pString, nil, nil, ks, &eppHt)
+var smjgW = s(&imjgW, &mmjgW, nil, kT, &emjgW)
+var sti9U = f("SubscriptionProviderSources", &ie4S1, &me4S1, nil, kL, &eti9U)
+var spr2c = f("MaxResults", &idHqx, nil, nil, ki, &epr2c)
+var sMxcR = f("NextToken", &pString, nil, nil, ks, &eMxcR)
+var sdUpI = s(&idUpI, &mdUpI, nil, kT, &edUpI)
+var sBShR = f("RegisteredSubscriptionProviders", &iChZ2, &mChZ2, nil, kL, &eBShR)
+var s01sa = f("NextToken", &pString, nil, nil, ks, &e01sa)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ivcsj, nil, &t15, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, &t16, kM, &eHWdi)
+var scb5N = s(&icb5N, &mcb5N, nil, kT, &ecb5N)
+var sbo37 = f("SubscriptionProviderSource", &ij9mO, nil, nil, ks, &ebo37)
+var sO4Wz = f("SecretArn", &iyanT, nil, nil, ks, &eO4Wz)
+var s0oRD = f("Tags", &ioKcR, &moKcR, &t16, kM, &e0oRD)
+var sbOMG = s(&ibOMG, &mbOMG, nil, kT, &ebOMG)
+var s2TQC = f("SubscriptionProviderSource", &ij9mO, nil, nil, ks, &e2TQC)
+var spvEM = f("SubscriptionProviderArn", &pString, nil, nil, ks, &epvEM)
+var smg6x = f("SubscriptionProviderStatus", &iy1i6, nil, nil, ks, &emg6x)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ivcsj, nil, &t15, ks, &eyYnI)
+var sTwZT = f("tags", &ioKcR, &moKcR, &t16, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ivcsj, nil, &t15, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t17, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sDVne = s(&iDVne, &mDVne, nil, kT, &eDVne)
+var sho2H = f("LinuxSubscriptionsDiscovery", &iJZgE, nil, nil, ks, &eho2H)
+var sALXb = f("LinuxSubscriptionsDiscoverySettings", &iPsWC, &mPsWC, nil, kT, &eALXb)
+var sU7RB = f("AllowUpdate", &pBoolean, nil, nil, kz, &eU7RB)
+var sIIOz = s(&iIIOz, &mIIOz, nil, kT, &eIIOz)
+var s7LOs = f("LinuxSubscriptionsDiscovery", &iJZgE, nil, nil, ks, &e7LOs)
+var swoAf = f("LinuxSubscriptionsDiscoverySettings", &iPsWC, &mPsWC, nil, kT, &ewoAf)
+var sz4Oh = f("Status", &iMUhg, nil, nil, ks, &ez4Oh)
+var sEYqd = f("StatusMessage", &i5fqj, &m5fqj, nil, kM, &eEYqd)
+var sQmtW = f("HomeRegions", &i8AwC, &m8AwC, nil, kL, &eQmtW)
+
+var DeregisterSubscriptionProvider = &sdIwI
+
+var GetRegisteredSubscriptionProvider = &sXGTC
+
+var GetServiceSettings = &sAQ9q
+
+var ListLinuxSubscriptionInstances = &sL4GP
+
+var ListLinuxSubscriptions = &siW2p
+
+var ListRegisteredSubscriptionProviders = &sD20W
+
+var ListTagsForResource = &sM9Sf
+
+var RegisterSubscriptionProvider = &sRLUs
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateServiceSettings = &shAan
+
+var _LicenseManagerLinuxSubscriptions = &shA9k
+
+var _BoxInteger = &sdHqx
+
+var _BoxLong = &syMxK
+
+var Filter = &sq2Rq
+var Filter_Name = &sioYp
+var Filter_Values = &sezw1
+var Filter_Operator = &sjKJU
+
+var _FilterList = &sWXeG
+var _FilterList_member = &sYLE4
+
+var Instance = &skKj0
+var Instance_AmiId = &sSiq7
+var Instance_InstanceID = &s4CbK
+var Instance_InstanceType = &sZowU
+var Instance_AccountID = &sllrk
+var Instance_Status = &siPJN
+var Instance_Region = &sxm7K
+var Instance_UsageOperation = &sTCF3
+var Instance_ProductCode = &sUDLo
+var Instance_LastUpdatedTime = &spkwR
+var Instance_SubscriptionName = &sCexg
+var Instance_OsVersion = &ssUKJ
+var Instance_SubscriptionProviderCreateTime = &sS1K7
+var Instance_SubscriptionProviderUpdateTime = &sKBsN
+var Instance_DualSubscription = &sutyG
+var Instance_RegisteredWithSubscriptionProvider = &sGaaf
+
+var _InstanceList = &soo4W
+var _InstanceList_member = &s8beU
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _LinuxSubscriptionsDiscovery = &sJZgE
+
+var LinuxSubscriptionsDiscoverySettings = &sPsWC
+var LinuxSubscriptionsDiscoverySettings_SourceRegions = &sWPMD
+var LinuxSubscriptionsDiscoverySettings_OrganizationIntegration = &sRPK7
+
+var _Operator = &s2kLy
+
+var _OrganizationIntegration = &sQgB8
+
+var _ProductCodeList = &sZzI4
+var _ProductCodeList_member = &svS6z
+
+var RegisteredSubscriptionProvider = &sAckC
+var RegisteredSubscriptionProvider_SubscriptionProviderArn = &sgYCq
+var RegisteredSubscriptionProvider_SubscriptionProviderSource = &s0JFe
+var RegisteredSubscriptionProvider_SecretArn = &sHXmZ
+var RegisteredSubscriptionProvider_SubscriptionProviderStatus = &saUgS
+var RegisteredSubscriptionProvider_SubscriptionProviderStatusMessage = &sIw2k
+var RegisteredSubscriptionProvider_LastSuccessfulDataRetrievalTime = &shTfu
+
+var _RegisteredSubscriptionProviderList = &sChZ2
+var _RegisteredSubscriptionProviderList_member = &s4D65
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _SecretArn = &syanT
+
+var _Status = &sMUhg
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _StringMap = &s5fqj
+var _StringMap_key = &sitSt
+var _StringMap_value = &sSF18
+
+var Subscription = &sBSvj
+var Subscription_Name = &sUJ6r
+var Subscription_Type = &sBwi2
+var Subscription_InstanceCount = &sDst1
+
+var _SubscriptionList = &sgwLe
+var _SubscriptionList_member = &sNGcs
+
+var _SubscriptionProviderArn = &svcsj
+
+var _SubscriptionProviderSource = &sj9mO
+
+var _SubscriptionProviderSourceList = &se4S1
+var _SubscriptionProviderSourceList_member = &sgD02
+
+var _SubscriptionProviderStatus = &sy1i6
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var DeregisterSubscriptionProviderRequest = &s3AY8
+var DeregisterSubscriptionProviderRequest_SubscriptionProviderArn = &sxyaG
+
+var DeregisterSubscriptionProviderResponse = &sWuqo
+
+var GetRegisteredSubscriptionProviderRequest = &sZPt4
+var GetRegisteredSubscriptionProviderRequest_SubscriptionProviderArn = &sNYf1
+
+var GetRegisteredSubscriptionProviderResponse = &sk9M7
+var GetRegisteredSubscriptionProviderResponse_SubscriptionProviderArn = &sqXQG
+var GetRegisteredSubscriptionProviderResponse_SubscriptionProviderSource = &so5qM
+var GetRegisteredSubscriptionProviderResponse_SecretArn = &s0TEZ
+var GetRegisteredSubscriptionProviderResponse_SubscriptionProviderStatus = &sruYX
+var GetRegisteredSubscriptionProviderResponse_SubscriptionProviderStatusMessage = &srT8r
+var GetRegisteredSubscriptionProviderResponse_LastSuccessfulDataRetrievalTime = &sr3yo
+
+var GetServiceSettingsRequest = &s247Z
+
+var GetServiceSettingsResponse = &sC7ix
+var GetServiceSettingsResponse_LinuxSubscriptionsDiscovery = &sOO1S
+var GetServiceSettingsResponse_LinuxSubscriptionsDiscoverySettings = &sGH2N
+var GetServiceSettingsResponse_Status = &sLByW
+var GetServiceSettingsResponse_StatusMessage = &sDV2R
+var GetServiceSettingsResponse_HomeRegions = &sMQdU
+
+var ListLinuxSubscriptionInstancesRequest = &sITZX
+var ListLinuxSubscriptionInstancesRequest_Filters = &sat2F
+var ListLinuxSubscriptionInstancesRequest_MaxResults = &s9Y9K
+var ListLinuxSubscriptionInstancesRequest_NextToken = &sQTbQ
+
+var ListLinuxSubscriptionInstancesResponse = &sRUVV
+var ListLinuxSubscriptionInstancesResponse_Instances = &sA87d
+var ListLinuxSubscriptionInstancesResponse_NextToken = &smcaK
+
+var ListLinuxSubscriptionsRequest = &ss2e1
+var ListLinuxSubscriptionsRequest_Filters = &sNEP1
+var ListLinuxSubscriptionsRequest_MaxResults = &sbdUL
+var ListLinuxSubscriptionsRequest_NextToken = &skIvO
+
+var ListLinuxSubscriptionsResponse = &sehI0
+var ListLinuxSubscriptionsResponse_Subscriptions = &s4ZKa
+var ListLinuxSubscriptionsResponse_NextToken = &sppHt
+
+var ListRegisteredSubscriptionProvidersRequest = &smjgW
+var ListRegisteredSubscriptionProvidersRequest_SubscriptionProviderSources = &sti9U
+var ListRegisteredSubscriptionProvidersRequest_MaxResults = &spr2c
+var ListRegisteredSubscriptionProvidersRequest_NextToken = &sMxcR
+
+var ListRegisteredSubscriptionProvidersResponse = &sdUpI
+var ListRegisteredSubscriptionProvidersResponse_RegisteredSubscriptionProviders = &sBShR
+var ListRegisteredSubscriptionProvidersResponse_NextToken = &s01sa
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var RegisterSubscriptionProviderRequest = &scb5N
+var RegisterSubscriptionProviderRequest_SubscriptionProviderSource = &sbo37
+var RegisterSubscriptionProviderRequest_SecretArn = &sO4Wz
+var RegisterSubscriptionProviderRequest_Tags = &s0oRD
+
+var RegisterSubscriptionProviderResponse = &sbOMG
+var RegisterSubscriptionProviderResponse_SubscriptionProviderSource = &s2TQC
+var RegisterSubscriptionProviderResponse_SubscriptionProviderArn = &spvEM
+var RegisterSubscriptionProviderResponse_SubscriptionProviderStatus = &smg6x
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateServiceSettingsRequest = &sDVne
+var UpdateServiceSettingsRequest_LinuxSubscriptionsDiscovery = &sho2H
+var UpdateServiceSettingsRequest_LinuxSubscriptionsDiscoverySettings = &sALXb
+var UpdateServiceSettingsRequest_AllowUpdate = &sU7RB
+
+var UpdateServiceSettingsResponse = &sIIOz
+var UpdateServiceSettingsResponse_LinuxSubscriptionsDiscovery = &s7LOs
+var UpdateServiceSettingsResponse_LinuxSubscriptionsDiscoverySettings = &swoAf
+var UpdateServiceSettingsResponse_Status = &sz4Oh
+var UpdateServiceSettingsResponse_StatusMessage = &sEYqd
+var UpdateServiceSettingsResponse_HomeRegions = &sQmtW
+
+var LicenseManagerLinuxSubscriptions = &smithy.ServiceSchema{Schema: &shA9k, Version: "2018-05-10"}

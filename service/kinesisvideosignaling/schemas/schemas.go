@@ -7,233 +7,232 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetIceServerConfig                           smithy.SchemaExtensions
-	eSendAlexaOfferToMaster                       smithy.SchemaExtensions
-	e_AWSAcuitySignalingService                   smithy.SchemaExtensions
-	e_Answer                                      smithy.SchemaExtensions
-	e_ClientId                                    smithy.SchemaExtensions
-	eClientLimitExceededException                 smithy.SchemaExtensions
-	eClientLimitExceededException_Message         smithy.SchemaExtensions
-	e_ErrorMessage                                smithy.SchemaExtensions
-	eIceServer                                    smithy.SchemaExtensions
-	eIceServer_Uris                               smithy.SchemaExtensions
-	eIceServer_Username                           smithy.SchemaExtensions
-	eIceServer_Password                           smithy.SchemaExtensions
-	eIceServer_Ttl                                smithy.SchemaExtensions
-	e_IceServerList                               smithy.SchemaExtensions
-	e_IceServerList_member                        smithy.SchemaExtensions
-	eInvalidArgumentException                     smithy.SchemaExtensions
-	eInvalidArgumentException_Message             smithy.SchemaExtensions
-	eInvalidClientException                       smithy.SchemaExtensions
-	eInvalidClientException_message               smithy.SchemaExtensions
-	e_MessagePayload                              smithy.SchemaExtensions
-	eNotAuthorizedException                       smithy.SchemaExtensions
-	eNotAuthorizedException_Message               smithy.SchemaExtensions
-	e_Password                                    smithy.SchemaExtensions
-	e_ResourceARN                                 smithy.SchemaExtensions
-	eResourceNotFoundException                    smithy.SchemaExtensions
-	eResourceNotFoundException_Message            smithy.SchemaExtensions
-	eService                                      smithy.SchemaExtensions
-	eService_TURN                                 smithy.SchemaExtensions
-	eSessionExpiredException                      smithy.SchemaExtensions
-	eSessionExpiredException_message              smithy.SchemaExtensions
-	e_Ttl                                         smithy.SchemaExtensions
-	e_Uri                                         smithy.SchemaExtensions
-	e_Uris                                        smithy.SchemaExtensions
-	e_Uris_member                                 smithy.SchemaExtensions
-	e_Username                                    smithy.SchemaExtensions
-	eGetIceServerConfigRequest                    smithy.SchemaExtensions
-	eGetIceServerConfigRequest_ChannelARN         smithy.SchemaExtensions
-	eGetIceServerConfigRequest_ClientId           smithy.SchemaExtensions
-	eGetIceServerConfigRequest_Service            smithy.SchemaExtensions
-	eGetIceServerConfigRequest_Username           smithy.SchemaExtensions
-	eGetIceServerConfigResponse                   smithy.SchemaExtensions
-	eGetIceServerConfigResponse_IceServerList     smithy.SchemaExtensions
-	eSendAlexaOfferToMasterRequest                smithy.SchemaExtensions
-	eSendAlexaOfferToMasterRequest_ChannelARN     smithy.SchemaExtensions
-	eSendAlexaOfferToMasterRequest_SenderClientId smithy.SchemaExtensions
-	eSendAlexaOfferToMasterRequest_MessagePayload smithy.SchemaExtensions
-	eSendAlexaOfferToMasterResponse               smithy.SchemaExtensions
-	eSendAlexaOfferToMasterResponse_Answer        smithy.SchemaExtensions
+const ns = "com.amazonaws.kinesisvideosignaling"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iGetIceServerConfig             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "GetIceServerConfig"}
-	iSendAlexaOfferToMaster         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "SendAlexaOfferToMaster"}
-	i_AWSAcuitySignalingService     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "AWSAcuitySignalingService"}
-	i_Answer                        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "Answer"}
-	i_ClientId                      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "ClientId"}
-	iClientLimitExceededException   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "ClientLimitExceededException"}
-	i_ErrorMessage                  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "ErrorMessage"}
-	iIceServer                      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "IceServer"}
-	i_IceServerList                 = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "IceServerList"}
-	iInvalidArgumentException       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "InvalidArgumentException"}
-	iInvalidClientException         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "InvalidClientException"}
-	i_MessagePayload                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "MessagePayload"}
-	iNotAuthorizedException         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "NotAuthorizedException"}
-	i_Password                      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "Password"}
-	i_ResourceARN                   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "ResourceARN"}
-	iResourceNotFoundException      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "ResourceNotFoundException"}
-	iService                        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "Service"}
-	iSessionExpiredException        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "SessionExpiredException"}
-	i_Ttl                           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "Ttl"}
-	i_Uri                           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "Uri"}
-	i_Uris                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "Uris"}
-	i_Username                      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "Username"}
-	iGetIceServerConfigRequest      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "GetIceServerConfigRequest"}
-	iGetIceServerConfigResponse     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "GetIceServerConfigResponse"}
-	iSendAlexaOfferToMasterRequest  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "SendAlexaOfferToMasterRequest"}
-	iSendAlexaOfferToMasterResponse = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideosignaling", Name: "SendAlexaOfferToMasterResponse"}
-	pUnit                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var ezZ86,
+	ei4W7,
+	eL2JF,
+	edHUg,
+	eMLTc,
+	eZlOy, eAnMV,
+	euPT3,
+	e5UNe, eJWOe, eexPr, emfFP, e7RK4,
+	edcRu, eUE4f,
+	eUyIE, eaPvg,
+	eB5F2, eAkkr,
+	eHO4o,
+	e6Yds, eCe6I,
+	ek0cx,
+	eOvvl,
+	evunP, eYgrR,
+	eiqQT, eS64z,
+	ely9r, es5Wk,
+	eUsXz,
+	e2NH3,
+	eQv25, erMfO,
+	eDHqJ,
+	ecZGX, eZcxh, eUQMP, eNxMx, ebrlu,
+	eoKAY, eKGQr,
+	eH259, eJZzy, ePYKa, exQ8j,
+	ewv07, eyXss smithy.SchemaExtensions
+
+var izZ86 = n("GetIceServerConfig")
+var ii4W7 = n("SendAlexaOfferToMaster")
+var iL2JF = n("AWSAcuitySignalingService")
+var idHUg = n("Answer")
+var iMLTc = n("ClientId")
+var iZlOy = n("ClientLimitExceededException")
+var iuPT3 = n("ErrorMessage")
+var i5UNe = n("IceServer")
+var idcRu = n("IceServerList")
+var iUyIE = n("InvalidArgumentException")
+var iB5F2 = n("InvalidClientException")
+var iHO4o = n("MessagePayload")
+var i6Yds = n("NotAuthorizedException")
+var ik0cx = n("Password")
+var iOvvl = n("ResourceARN")
+var ivunP = n("ResourceNotFoundException")
+var iiqQT = n("Service")
+var ily9r = n("SessionExpiredException")
+var iUsXz = n("Ttl")
+var i2NH3 = n("Uri")
+var iQv25 = n("Uris")
+var iDHqJ = n("Username")
+var icZGX = n("GetIceServerConfigRequest")
+var ioKAY = n("GetIceServerConfigResponse")
+var iH259 = n("SendAlexaOfferToMasterRequest")
+var iwv07 = n("SendAlexaOfferToMasterResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/get-ice-server-config",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/send-alexa-offer-to-master",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mClientLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sClientLimitExceededException_Message}}
-var mIceServer = smithy.SchemaMembers{List: []*smithy.Schema{&sIceServer_Uris, &sIceServer_Username, &sIceServer_Password, &sIceServer_Ttl}}
-var m_IceServerList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IceServerList_member}}
-var mInvalidArgumentException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidArgumentException_Message}}
-var mInvalidClientException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidClientException_message}}
-var mNotAuthorizedException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotAuthorizedException_Message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mService = smithy.SchemaMembers{List: []*smithy.Schema{&sService_TURN}}
-var mSessionExpiredException = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionExpiredException_message}}
-var m_Uris = smithy.SchemaMembers{List: []*smithy.Schema{&s_Uris_member}}
-var mGetIceServerConfigRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIceServerConfigRequest_ChannelARN, &sGetIceServerConfigRequest_ClientId, &sGetIceServerConfigRequest_Service, &sGetIceServerConfigRequest_Username}}
-var mGetIceServerConfigResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIceServerConfigResponse_IceServerList}}
-var mSendAlexaOfferToMasterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendAlexaOfferToMasterRequest_ChannelARN, &sSendAlexaOfferToMasterRequest_SenderClientId, &sSendAlexaOfferToMasterRequest_MessagePayload}}
-var mSendAlexaOfferToMasterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSendAlexaOfferToMasterResponse_Answer}}
+var mZlOy = l(&sAnMV)
+var m5UNe = l(&sJWOe, &sexPr, &smfFP, &s7RK4)
+var mdcRu = l(&sUE4f)
+var mUyIE = l(&saPvg)
+var mB5F2 = l(&sAkkr)
+var m6Yds = l(&sCe6I)
+var mvunP = l(&sYgrR)
+var miqQT = l(&sS64z)
+var mly9r = l(&ss5Wk)
+var mQv25 = l(&srMfO)
+var mcZGX = l(&sZcxh, &sUQMP, &sNxMx, &sbrlu)
+var moKAY = l(&sKGQr)
+var mH259 = l(&sJZzy, &sPYKa, &sxQ8j)
+var mwv07 = l(&syXss)
 
-var sGetIceServerConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIceServerConfig, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetIceServerConfig})
-var sSendAlexaOfferToMaster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendAlexaOfferToMaster, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eSendAlexaOfferToMaster})
-var s_AWSAcuitySignalingService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSAcuitySignalingService, Type: smithy.ShapeTypeService, Ext: &e_AWSAcuitySignalingService})
-var s_Answer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Answer, Type: smithy.ShapeTypeString, Ext: &e_Answer})
-var s_ClientId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientId, Type: smithy.ShapeTypeString, Ext: &e_ClientId})
-var sClientLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientLimitExceededException, Members: &mClientLimitExceededException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eClientLimitExceededException})
-var sClientLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eClientLimitExceededException_Message})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sIceServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIceServer, Members: &mIceServer, Type: smithy.ShapeTypeStructure, Ext: &eIceServer})
-var sIceServer_Uris = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Uris", ID: &i_Uris, Members: &m_Uris, Type: smithy.ShapeTypeList, Ext: &eIceServer_Uris})
-var sIceServer_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_Username, Type: smithy.ShapeTypeString, Ext: &eIceServer_Username})
-var sIceServer_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_Password, Type: smithy.ShapeTypeString, Ext: &eIceServer_Password})
-var sIceServer_Ttl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ttl", ID: &i_Ttl, Type: smithy.ShapeTypeInteger, Ext: &eIceServer_Ttl})
-var s_IceServerList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IceServerList, Members: &m_IceServerList, Type: smithy.ShapeTypeList, Ext: &e_IceServerList})
-var s_IceServerList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIceServer, Members: &mIceServer, Type: smithy.ShapeTypeStructure, Ext: &e_IceServerList_member})
-var sInvalidArgumentException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidArgumentException, Members: &mInvalidArgumentException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInvalidArgumentException})
-var sInvalidArgumentException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidArgumentException_Message})
-var sInvalidClientException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidClientException, Members: &mInvalidClientException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInvalidClientException})
-var sInvalidClientException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidClientException_message})
-var s_MessagePayload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessagePayload, Type: smithy.ShapeTypeString, Ext: &e_MessagePayload})
-var sNotAuthorizedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotAuthorizedException, Members: &mNotAuthorizedException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eNotAuthorizedException})
-var sNotAuthorizedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNotAuthorizedException_Message})
-var s_Password = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Password, Type: smithy.ShapeTypeString, Ext: &e_Password})
-var s_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &e_ResourceARN})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iService, Members: &mService, Type: smithy.ShapeTypeEnum, Ext: &eService})
-var sService_TURN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TURN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eService_TURN})
-var sSessionExpiredException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionExpiredException, Members: &mSessionExpiredException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eSessionExpiredException})
-var sSessionExpiredException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eSessionExpiredException_message})
-var s_Ttl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ttl, Type: smithy.ShapeTypeInteger, Ext: &e_Ttl})
-var s_Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &e_Uri})
-var s_Uris = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Uris, Members: &m_Uris, Type: smithy.ShapeTypeList, Ext: &e_Uris})
-var s_Uris_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &e_Uris_member})
-var s_Username = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Username, Type: smithy.ShapeTypeString, Ext: &e_Username})
-var sGetIceServerConfigRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIceServerConfigRequest, Members: &mGetIceServerConfigRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetIceServerConfigRequest})
-var sGetIceServerConfigRequest_ChannelARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eGetIceServerConfigRequest_ChannelARN})
-var sGetIceServerConfigRequest_ClientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientId", ID: &i_ClientId, Type: smithy.ShapeTypeString, Ext: &eGetIceServerConfigRequest_ClientId})
-var sGetIceServerConfigRequest_Service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeEnum, Ext: &eGetIceServerConfigRequest_Service})
-var sGetIceServerConfigRequest_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_Username, Type: smithy.ShapeTypeString, Ext: &eGetIceServerConfigRequest_Username})
-var sGetIceServerConfigResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIceServerConfigResponse, Members: &mGetIceServerConfigResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetIceServerConfigResponse})
-var sGetIceServerConfigResponse_IceServerList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IceServerList", ID: &i_IceServerList, Members: &m_IceServerList, Type: smithy.ShapeTypeList, Ext: &eGetIceServerConfigResponse_IceServerList})
-var sSendAlexaOfferToMasterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendAlexaOfferToMasterRequest, Members: &mSendAlexaOfferToMasterRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendAlexaOfferToMasterRequest})
-var sSendAlexaOfferToMasterRequest_ChannelARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eSendAlexaOfferToMasterRequest_ChannelARN})
-var sSendAlexaOfferToMasterRequest_SenderClientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SenderClientId", ID: &i_ClientId, Type: smithy.ShapeTypeString, Ext: &eSendAlexaOfferToMasterRequest_SenderClientId})
-var sSendAlexaOfferToMasterRequest_MessagePayload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessagePayload", ID: &i_MessagePayload, Type: smithy.ShapeTypeString, Ext: &eSendAlexaOfferToMasterRequest_MessagePayload})
-var sSendAlexaOfferToMasterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendAlexaOfferToMasterResponse, Members: &mSendAlexaOfferToMasterResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendAlexaOfferToMasterResponse})
-var sSendAlexaOfferToMasterResponse_Answer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Answer", ID: &i_Answer, Type: smithy.ShapeTypeString, Ext: &eSendAlexaOfferToMasterResponse_Answer})
+var szZ86 = s(&izZ86, nil, &t1, kO, &ezZ86)
+var si4W7 = s(&ii4W7, nil, &t2, kO, &ei4W7)
+var sL2JF = s(&iL2JF, nil, nil, kV, &eL2JF)
+var sdHUg = s(&idHUg, nil, nil, ks, &edHUg)
+var sMLTc = s(&iMLTc, nil, nil, ks, &eMLTc)
+var sZlOy = s(&iZlOy, &mZlOy, &t3, kT, &eZlOy)
+var sAnMV = f("Message", &iuPT3, nil, nil, ks, &eAnMV)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var s5UNe = s(&i5UNe, &m5UNe, nil, kT, &e5UNe)
+var sJWOe = f("Uris", &iQv25, &mQv25, nil, kL, &eJWOe)
+var sexPr = f("Username", &iDHqJ, nil, nil, ks, &eexPr)
+var smfFP = f("Password", &ik0cx, nil, nil, ks, &emfFP)
+var s7RK4 = f("Ttl", &iUsXz, nil, nil, ki, &e7RK4)
+var sdcRu = s(&idcRu, &mdcRu, nil, kL, &edcRu)
+var sUE4f = f("member", &i5UNe, &m5UNe, nil, kT, &eUE4f)
+var sUyIE = s(&iUyIE, &mUyIE, &t3, kT, &eUyIE)
+var saPvg = f("Message", &iuPT3, nil, nil, ks, &eaPvg)
+var sB5F2 = s(&iB5F2, &mB5F2, &t3, kT, &eB5F2)
+var sAkkr = f("message", &iuPT3, nil, nil, ks, &eAkkr)
+var sHO4o = s(&iHO4o, nil, nil, ks, &eHO4o)
+var s6Yds = s(&i6Yds, &m6Yds, &t4, kT, &e6Yds)
+var sCe6I = f("Message", &iuPT3, nil, nil, ks, &eCe6I)
+var sk0cx = s(&ik0cx, nil, nil, ks, &ek0cx)
+var sOvvl = s(&iOvvl, nil, nil, ks, &eOvvl)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var siqQT = s(&iiqQT, &miqQT, nil, ke, &eiqQT)
+var sS64z = f("TURN", &pUnit, nil, nil, kT, &eS64z)
+var sly9r = s(&ily9r, &mly9r, &t3, kT, &ely9r)
+var ss5Wk = f("message", &iuPT3, nil, nil, ks, &es5Wk)
+var sUsXz = s(&iUsXz, nil, nil, ki, &eUsXz)
+var s2NH3 = s(&i2NH3, nil, nil, ks, &e2NH3)
+var sQv25 = s(&iQv25, &mQv25, nil, kL, &eQv25)
+var srMfO = f("member", &i2NH3, nil, nil, ks, &erMfO)
+var sDHqJ = s(&iDHqJ, nil, nil, ks, &eDHqJ)
+var scZGX = s(&icZGX, &mcZGX, nil, kT, &ecZGX)
+var sZcxh = f("ChannelARN", &iOvvl, nil, nil, ks, &eZcxh)
+var sUQMP = f("ClientId", &iMLTc, nil, nil, ks, &eUQMP)
+var sNxMx = f("Service", &iiqQT, &miqQT, nil, ke, &eNxMx)
+var sbrlu = f("Username", &iDHqJ, nil, nil, ks, &ebrlu)
+var soKAY = s(&ioKAY, &moKAY, nil, kT, &eoKAY)
+var sKGQr = f("IceServerList", &idcRu, &mdcRu, nil, kL, &eKGQr)
+var sH259 = s(&iH259, &mH259, nil, kT, &eH259)
+var sJZzy = f("ChannelARN", &iOvvl, nil, nil, ks, &eJZzy)
+var sPYKa = f("SenderClientId", &iMLTc, nil, nil, ks, &ePYKa)
+var sxQ8j = f("MessagePayload", &iHO4o, nil, nil, ks, &exQ8j)
+var swv07 = s(&iwv07, &mwv07, nil, kT, &ewv07)
+var syXss = f("Answer", &idHUg, nil, nil, ks, &eyXss)
 
-var GetIceServerConfig = &sGetIceServerConfig
+var GetIceServerConfig = &szZ86
 
-var SendAlexaOfferToMaster = &sSendAlexaOfferToMaster
+var SendAlexaOfferToMaster = &si4W7
 
-var _AWSAcuitySignalingService = &s_AWSAcuitySignalingService
+var _AWSAcuitySignalingService = &sL2JF
 
-var _Answer = &s_Answer
+var _Answer = &sdHUg
 
-var _ClientId = &s_ClientId
+var _ClientId = &sMLTc
 
-var ClientLimitExceededException = &sClientLimitExceededException
-var ClientLimitExceededException_Message = &sClientLimitExceededException_Message
+var ClientLimitExceededException = &sZlOy
+var ClientLimitExceededException_Message = &sAnMV
 
-var _ErrorMessage = &s_ErrorMessage
+var _ErrorMessage = &suPT3
 
-var IceServer = &sIceServer
-var IceServer_Uris = &sIceServer_Uris
-var IceServer_Username = &sIceServer_Username
-var IceServer_Password = &sIceServer_Password
-var IceServer_Ttl = &sIceServer_Ttl
+var IceServer = &s5UNe
+var IceServer_Uris = &sJWOe
+var IceServer_Username = &sexPr
+var IceServer_Password = &smfFP
+var IceServer_Ttl = &s7RK4
 
-var _IceServerList = &s_IceServerList
-var _IceServerList_member = &s_IceServerList_member
+var _IceServerList = &sdcRu
+var _IceServerList_member = &sUE4f
 
-var InvalidArgumentException = &sInvalidArgumentException
-var InvalidArgumentException_Message = &sInvalidArgumentException_Message
+var InvalidArgumentException = &sUyIE
+var InvalidArgumentException_Message = &saPvg
 
-var InvalidClientException = &sInvalidClientException
-var InvalidClientException_message = &sInvalidClientException_message
+var InvalidClientException = &sB5F2
+var InvalidClientException_message = &sAkkr
 
-var _MessagePayload = &s_MessagePayload
+var _MessagePayload = &sHO4o
 
-var NotAuthorizedException = &sNotAuthorizedException
-var NotAuthorizedException_Message = &sNotAuthorizedException_Message
+var NotAuthorizedException = &s6Yds
+var NotAuthorizedException_Message = &sCe6I
 
-var _Password = &s_Password
+var _Password = &sk0cx
 
-var _ResourceARN = &s_ResourceARN
+var _ResourceARN = &sOvvl
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
 
-var Service = &sService
-var Service_TURN = &sService_TURN
+var Service = &siqQT
+var Service_TURN = &sS64z
 
-var SessionExpiredException = &sSessionExpiredException
-var SessionExpiredException_message = &sSessionExpiredException_message
+var SessionExpiredException = &sly9r
+var SessionExpiredException_message = &ss5Wk
 
-var _Ttl = &s_Ttl
+var _Ttl = &sUsXz
 
-var _Uri = &s_Uri
+var _Uri = &s2NH3
 
-var _Uris = &s_Uris
-var _Uris_member = &s_Uris_member
+var _Uris = &sQv25
+var _Uris_member = &srMfO
 
-var _Username = &s_Username
+var _Username = &sDHqJ
 
-var GetIceServerConfigRequest = &sGetIceServerConfigRequest
-var GetIceServerConfigRequest_ChannelARN = &sGetIceServerConfigRequest_ChannelARN
-var GetIceServerConfigRequest_ClientId = &sGetIceServerConfigRequest_ClientId
-var GetIceServerConfigRequest_Service = &sGetIceServerConfigRequest_Service
-var GetIceServerConfigRequest_Username = &sGetIceServerConfigRequest_Username
+var GetIceServerConfigRequest = &scZGX
+var GetIceServerConfigRequest_ChannelARN = &sZcxh
+var GetIceServerConfigRequest_ClientId = &sUQMP
+var GetIceServerConfigRequest_Service = &sNxMx
+var GetIceServerConfigRequest_Username = &sbrlu
 
-var GetIceServerConfigResponse = &sGetIceServerConfigResponse
-var GetIceServerConfigResponse_IceServerList = &sGetIceServerConfigResponse_IceServerList
+var GetIceServerConfigResponse = &soKAY
+var GetIceServerConfigResponse_IceServerList = &sKGQr
 
-var SendAlexaOfferToMasterRequest = &sSendAlexaOfferToMasterRequest
-var SendAlexaOfferToMasterRequest_ChannelARN = &sSendAlexaOfferToMasterRequest_ChannelARN
-var SendAlexaOfferToMasterRequest_SenderClientId = &sSendAlexaOfferToMasterRequest_SenderClientId
-var SendAlexaOfferToMasterRequest_MessagePayload = &sSendAlexaOfferToMasterRequest_MessagePayload
+var SendAlexaOfferToMasterRequest = &sH259
+var SendAlexaOfferToMasterRequest_ChannelARN = &sJZzy
+var SendAlexaOfferToMasterRequest_SenderClientId = &sPYKa
+var SendAlexaOfferToMasterRequest_MessagePayload = &sxQ8j
 
-var SendAlexaOfferToMasterResponse = &sSendAlexaOfferToMasterResponse
-var SendAlexaOfferToMasterResponse_Answer = &sSendAlexaOfferToMasterResponse_Answer
+var SendAlexaOfferToMasterResponse = &swv07
+var SendAlexaOfferToMasterResponse_Answer = &syXss
 
-var AWSAcuitySignalingService = &smithy.ServiceSchema{Schema: &s_AWSAcuitySignalingService, Version: "2019-12-04"}
+var AWSAcuitySignalingService = &smithy.ServiceSchema{Schema: &sL2JF, Version: "2019-12-04"}

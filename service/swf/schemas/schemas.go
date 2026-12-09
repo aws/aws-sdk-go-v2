@@ -7,1539 +7,795 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCountClosedWorkflowExecutions                                                                              smithy.SchemaExtensions
-	eCountOpenWorkflowExecutions                                                                                smithy.SchemaExtensions
-	eCountPendingActivityTasks                                                                                  smithy.SchemaExtensions
-	eCountPendingDecisionTasks                                                                                  smithy.SchemaExtensions
-	eDeleteActivityType                                                                                         smithy.SchemaExtensions
-	eDeleteWorkflowType                                                                                         smithy.SchemaExtensions
-	eDeprecateActivityType                                                                                      smithy.SchemaExtensions
-	eDeprecateDomain                                                                                            smithy.SchemaExtensions
-	eDeprecateWorkflowType                                                                                      smithy.SchemaExtensions
-	eDescribeActivityType                                                                                       smithy.SchemaExtensions
-	eDescribeDomain                                                                                             smithy.SchemaExtensions
-	eDescribeWorkflowExecution                                                                                  smithy.SchemaExtensions
-	eDescribeWorkflowType                                                                                       smithy.SchemaExtensions
-	eGetWorkflowExecutionHistory                                                                                smithy.SchemaExtensions
-	eListActivityTypes                                                                                          smithy.SchemaExtensions
-	eListClosedWorkflowExecutions                                                                               smithy.SchemaExtensions
-	eListDomains                                                                                                smithy.SchemaExtensions
-	eListOpenWorkflowExecutions                                                                                 smithy.SchemaExtensions
-	eListTagsForResource                                                                                        smithy.SchemaExtensions
-	eListWorkflowTypes                                                                                          smithy.SchemaExtensions
-	ePollForActivityTask                                                                                        smithy.SchemaExtensions
-	ePollForDecisionTask                                                                                        smithy.SchemaExtensions
-	eRecordActivityTaskHeartbeat                                                                                smithy.SchemaExtensions
-	eRegisterActivityType                                                                                       smithy.SchemaExtensions
-	eRegisterDomain                                                                                             smithy.SchemaExtensions
-	eRegisterWorkflowType                                                                                       smithy.SchemaExtensions
-	eRequestCancelWorkflowExecution                                                                             smithy.SchemaExtensions
-	eRespondActivityTaskCanceled                                                                                smithy.SchemaExtensions
-	eRespondActivityTaskCompleted                                                                               smithy.SchemaExtensions
-	eRespondActivityTaskFailed                                                                                  smithy.SchemaExtensions
-	eRespondDecisionTaskCompleted                                                                               smithy.SchemaExtensions
-	eSignalWorkflowExecution                                                                                    smithy.SchemaExtensions
-	eStartWorkflowExecution                                                                                     smithy.SchemaExtensions
-	eTagResource                                                                                                smithy.SchemaExtensions
-	eTerminateWorkflowExecution                                                                                 smithy.SchemaExtensions
-	eUndeprecateActivityType                                                                                    smithy.SchemaExtensions
-	eUndeprecateDomain                                                                                          smithy.SchemaExtensions
-	eUndeprecateWorkflowType                                                                                    smithy.SchemaExtensions
-	eUntagResource                                                                                              smithy.SchemaExtensions
-	e_SimpleWorkflowService                                                                                     smithy.SchemaExtensions
-	e_ActivityId                                                                                                smithy.SchemaExtensions
-	eActivityTaskCanceledEventAttributes                                                                        smithy.SchemaExtensions
-	eActivityTaskCanceledEventAttributes_details                                                                smithy.SchemaExtensions
-	eActivityTaskCanceledEventAttributes_scheduledEventId                                                       smithy.SchemaExtensions
-	eActivityTaskCanceledEventAttributes_startedEventId                                                         smithy.SchemaExtensions
-	eActivityTaskCanceledEventAttributes_latestCancelRequestedEventId                                           smithy.SchemaExtensions
-	eActivityTaskCancelRequestedEventAttributes                                                                 smithy.SchemaExtensions
-	eActivityTaskCancelRequestedEventAttributes_decisionTaskCompletedEventId                                    smithy.SchemaExtensions
-	eActivityTaskCancelRequestedEventAttributes_activityId                                                      smithy.SchemaExtensions
-	eActivityTaskCompletedEventAttributes                                                                       smithy.SchemaExtensions
-	eActivityTaskCompletedEventAttributes_result                                                                smithy.SchemaExtensions
-	eActivityTaskCompletedEventAttributes_scheduledEventId                                                      smithy.SchemaExtensions
-	eActivityTaskCompletedEventAttributes_startedEventId                                                        smithy.SchemaExtensions
-	eActivityTaskFailedEventAttributes                                                                          smithy.SchemaExtensions
-	eActivityTaskFailedEventAttributes_reason                                                                   smithy.SchemaExtensions
-	eActivityTaskFailedEventAttributes_details                                                                  smithy.SchemaExtensions
-	eActivityTaskFailedEventAttributes_scheduledEventId                                                         smithy.SchemaExtensions
-	eActivityTaskFailedEventAttributes_startedEventId                                                           smithy.SchemaExtensions
-	eActivityTaskScheduledEventAttributes                                                                       smithy.SchemaExtensions
-	eActivityTaskScheduledEventAttributes_activityType                                                          smithy.SchemaExtensions
-	eActivityTaskScheduledEventAttributes_activityId                                                            smithy.SchemaExtensions
-	eActivityTaskScheduledEventAttributes_input                                                                 smithy.SchemaExtensions
-	eActivityTaskScheduledEventAttributes_control                                                               smithy.SchemaExtensions
-	eActivityTaskScheduledEventAttributes_scheduleToStartTimeout                                                smithy.SchemaExtensions
-	eActivityTaskScheduledEventAttributes_scheduleToCloseTimeout                                                smithy.SchemaExtensions
-	eActivityTaskScheduledEventAttributes_startToCloseTimeout                                                   smithy.SchemaExtensions
-	eActivityTaskScheduledEventAttributes_taskList                                                              smithy.SchemaExtensions
-	eActivityTaskScheduledEventAttributes_taskPriority                                                          smithy.SchemaExtensions
-	eActivityTaskScheduledEventAttributes_decisionTaskCompletedEventId                                          smithy.SchemaExtensions
-	eActivityTaskScheduledEventAttributes_heartbeatTimeout                                                      smithy.SchemaExtensions
-	eActivityTaskStartedEventAttributes                                                                         smithy.SchemaExtensions
-	eActivityTaskStartedEventAttributes_identity                                                                smithy.SchemaExtensions
-	eActivityTaskStartedEventAttributes_scheduledEventId                                                        smithy.SchemaExtensions
-	eActivityTaskTimedOutEventAttributes                                                                        smithy.SchemaExtensions
-	eActivityTaskTimedOutEventAttributes_timeoutType                                                            smithy.SchemaExtensions
-	eActivityTaskTimedOutEventAttributes_scheduledEventId                                                       smithy.SchemaExtensions
-	eActivityTaskTimedOutEventAttributes_startedEventId                                                         smithy.SchemaExtensions
-	eActivityTaskTimedOutEventAttributes_details                                                                smithy.SchemaExtensions
-	eActivityTaskTimeoutType                                                                                    smithy.SchemaExtensions
-	eActivityTaskTimeoutType_START_TO_CLOSE                                                                     smithy.SchemaExtensions
-	eActivityTaskTimeoutType_SCHEDULE_TO_START                                                                  smithy.SchemaExtensions
-	eActivityTaskTimeoutType_SCHEDULE_TO_CLOSE                                                                  smithy.SchemaExtensions
-	eActivityTaskTimeoutType_HEARTBEAT                                                                          smithy.SchemaExtensions
-	eActivityType                                                                                               smithy.SchemaExtensions
-	eActivityType_name                                                                                          smithy.SchemaExtensions
-	eActivityType_version                                                                                       smithy.SchemaExtensions
-	eActivityTypeConfiguration                                                                                  smithy.SchemaExtensions
-	eActivityTypeConfiguration_defaultTaskStartToCloseTimeout                                                   smithy.SchemaExtensions
-	eActivityTypeConfiguration_defaultTaskHeartbeatTimeout                                                      smithy.SchemaExtensions
-	eActivityTypeConfiguration_defaultTaskList                                                                  smithy.SchemaExtensions
-	eActivityTypeConfiguration_defaultTaskPriority                                                              smithy.SchemaExtensions
-	eActivityTypeConfiguration_defaultTaskScheduleToStartTimeout                                                smithy.SchemaExtensions
-	eActivityTypeConfiguration_defaultTaskScheduleToCloseTimeout                                                smithy.SchemaExtensions
-	eActivityTypeInfo                                                                                           smithy.SchemaExtensions
-	eActivityTypeInfo_activityType                                                                              smithy.SchemaExtensions
-	eActivityTypeInfo_status                                                                                    smithy.SchemaExtensions
-	eActivityTypeInfo_description                                                                               smithy.SchemaExtensions
-	eActivityTypeInfo_creationDate                                                                              smithy.SchemaExtensions
-	eActivityTypeInfo_deprecationDate                                                                           smithy.SchemaExtensions
-	e_ActivityTypeInfoList                                                                                      smithy.SchemaExtensions
-	e_ActivityTypeInfoList_member                                                                               smithy.SchemaExtensions
-	e_Arn                                                                                                       smithy.SchemaExtensions
-	e_Canceled                                                                                                  smithy.SchemaExtensions
-	eCancelTimerDecisionAttributes                                                                              smithy.SchemaExtensions
-	eCancelTimerDecisionAttributes_timerId                                                                      smithy.SchemaExtensions
-	eCancelTimerFailedCause                                                                                     smithy.SchemaExtensions
-	eCancelTimerFailedCause_TIMER_ID_UNKNOWN                                                                    smithy.SchemaExtensions
-	eCancelTimerFailedCause_OPERATION_NOT_PERMITTED                                                             smithy.SchemaExtensions
-	eCancelTimerFailedEventAttributes                                                                           smithy.SchemaExtensions
-	eCancelTimerFailedEventAttributes_timerId                                                                   smithy.SchemaExtensions
-	eCancelTimerFailedEventAttributes_cause                                                                     smithy.SchemaExtensions
-	eCancelTimerFailedEventAttributes_decisionTaskCompletedEventId                                              smithy.SchemaExtensions
-	eCancelWorkflowExecutionDecisionAttributes                                                                  smithy.SchemaExtensions
-	eCancelWorkflowExecutionDecisionAttributes_details                                                          smithy.SchemaExtensions
-	eCancelWorkflowExecutionFailedCause                                                                         smithy.SchemaExtensions
-	eCancelWorkflowExecutionFailedCause_UNHANDLED_DECISION                                                      smithy.SchemaExtensions
-	eCancelWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED                                                 smithy.SchemaExtensions
-	eCancelWorkflowExecutionFailedEventAttributes                                                               smithy.SchemaExtensions
-	eCancelWorkflowExecutionFailedEventAttributes_cause                                                         smithy.SchemaExtensions
-	eCancelWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId                                  smithy.SchemaExtensions
-	e_CauseMessage                                                                                              smithy.SchemaExtensions
-	eChildPolicy                                                                                                smithy.SchemaExtensions
-	eChildPolicy_TERMINATE                                                                                      smithy.SchemaExtensions
-	eChildPolicy_REQUEST_CANCEL                                                                                 smithy.SchemaExtensions
-	eChildPolicy_ABANDON                                                                                        smithy.SchemaExtensions
-	eChildWorkflowExecutionCanceledEventAttributes                                                              smithy.SchemaExtensions
-	eChildWorkflowExecutionCanceledEventAttributes_workflowExecution                                            smithy.SchemaExtensions
-	eChildWorkflowExecutionCanceledEventAttributes_workflowType                                                 smithy.SchemaExtensions
-	eChildWorkflowExecutionCanceledEventAttributes_details                                                      smithy.SchemaExtensions
-	eChildWorkflowExecutionCanceledEventAttributes_initiatedEventId                                             smithy.SchemaExtensions
-	eChildWorkflowExecutionCanceledEventAttributes_startedEventId                                               smithy.SchemaExtensions
-	eChildWorkflowExecutionCompletedEventAttributes                                                             smithy.SchemaExtensions
-	eChildWorkflowExecutionCompletedEventAttributes_workflowExecution                                           smithy.SchemaExtensions
-	eChildWorkflowExecutionCompletedEventAttributes_workflowType                                                smithy.SchemaExtensions
-	eChildWorkflowExecutionCompletedEventAttributes_result                                                      smithy.SchemaExtensions
-	eChildWorkflowExecutionCompletedEventAttributes_initiatedEventId                                            smithy.SchemaExtensions
-	eChildWorkflowExecutionCompletedEventAttributes_startedEventId                                              smithy.SchemaExtensions
-	eChildWorkflowExecutionFailedEventAttributes                                                                smithy.SchemaExtensions
-	eChildWorkflowExecutionFailedEventAttributes_workflowExecution                                              smithy.SchemaExtensions
-	eChildWorkflowExecutionFailedEventAttributes_workflowType                                                   smithy.SchemaExtensions
-	eChildWorkflowExecutionFailedEventAttributes_reason                                                         smithy.SchemaExtensions
-	eChildWorkflowExecutionFailedEventAttributes_details                                                        smithy.SchemaExtensions
-	eChildWorkflowExecutionFailedEventAttributes_initiatedEventId                                               smithy.SchemaExtensions
-	eChildWorkflowExecutionFailedEventAttributes_startedEventId                                                 smithy.SchemaExtensions
-	eChildWorkflowExecutionStartedEventAttributes                                                               smithy.SchemaExtensions
-	eChildWorkflowExecutionStartedEventAttributes_workflowExecution                                             smithy.SchemaExtensions
-	eChildWorkflowExecutionStartedEventAttributes_workflowType                                                  smithy.SchemaExtensions
-	eChildWorkflowExecutionStartedEventAttributes_initiatedEventId                                              smithy.SchemaExtensions
-	eChildWorkflowExecutionTerminatedEventAttributes                                                            smithy.SchemaExtensions
-	eChildWorkflowExecutionTerminatedEventAttributes_workflowExecution                                          smithy.SchemaExtensions
-	eChildWorkflowExecutionTerminatedEventAttributes_workflowType                                               smithy.SchemaExtensions
-	eChildWorkflowExecutionTerminatedEventAttributes_initiatedEventId                                           smithy.SchemaExtensions
-	eChildWorkflowExecutionTerminatedEventAttributes_startedEventId                                             smithy.SchemaExtensions
-	eChildWorkflowExecutionTimedOutEventAttributes                                                              smithy.SchemaExtensions
-	eChildWorkflowExecutionTimedOutEventAttributes_workflowExecution                                            smithy.SchemaExtensions
-	eChildWorkflowExecutionTimedOutEventAttributes_workflowType                                                 smithy.SchemaExtensions
-	eChildWorkflowExecutionTimedOutEventAttributes_timeoutType                                                  smithy.SchemaExtensions
-	eChildWorkflowExecutionTimedOutEventAttributes_initiatedEventId                                             smithy.SchemaExtensions
-	eChildWorkflowExecutionTimedOutEventAttributes_startedEventId                                               smithy.SchemaExtensions
-	eCloseStatus                                                                                                smithy.SchemaExtensions
-	eCloseStatus_COMPLETED                                                                                      smithy.SchemaExtensions
-	eCloseStatus_FAILED                                                                                         smithy.SchemaExtensions
-	eCloseStatus_CANCELED                                                                                       smithy.SchemaExtensions
-	eCloseStatus_TERMINATED                                                                                     smithy.SchemaExtensions
-	eCloseStatus_CONTINUED_AS_NEW                                                                               smithy.SchemaExtensions
-	eCloseStatus_TIMED_OUT                                                                                      smithy.SchemaExtensions
-	eCloseStatusFilter                                                                                          smithy.SchemaExtensions
-	eCloseStatusFilter_status                                                                                   smithy.SchemaExtensions
-	eCompleteWorkflowExecutionDecisionAttributes                                                                smithy.SchemaExtensions
-	eCompleteWorkflowExecutionDecisionAttributes_result                                                         smithy.SchemaExtensions
-	eCompleteWorkflowExecutionFailedCause                                                                       smithy.SchemaExtensions
-	eCompleteWorkflowExecutionFailedCause_UNHANDLED_DECISION                                                    smithy.SchemaExtensions
-	eCompleteWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED                                               smithy.SchemaExtensions
-	eCompleteWorkflowExecutionFailedEventAttributes                                                             smithy.SchemaExtensions
-	eCompleteWorkflowExecutionFailedEventAttributes_cause                                                       smithy.SchemaExtensions
-	eCompleteWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId                                smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionDecisionAttributes                                                           smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionDecisionAttributes_input                                                     smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionDecisionAttributes_executionStartToCloseTimeout                              smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionDecisionAttributes_taskList                                                  smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionDecisionAttributes_taskPriority                                              smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionDecisionAttributes_taskStartToCloseTimeout                                   smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionDecisionAttributes_childPolicy                                               smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionDecisionAttributes_tagList                                                   smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionDecisionAttributes_workflowTypeVersion                                       smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionDecisionAttributes_lambdaRole                                                smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionFailedCause                                                                  smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionFailedCause_UNHANDLED_DECISION                                               smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionFailedCause_WORKFLOW_TYPE_DEPRECATED                                         smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionFailedCause_WORKFLOW_TYPE_DOES_NOT_EXIST                                     smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionFailedCause_DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED               smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionFailedCause_DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED                    smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionFailedCause_DEFAULT_TASK_LIST_UNDEFINED                                      smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionFailedCause_DEFAULT_CHILD_POLICY_UNDEFINED                                   smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionFailedCause_CONTINUE_AS_NEW_WORKFLOW_EXECUTION_RATE_EXCEEDED                 smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED                                          smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionFailedEventAttributes                                                        smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionFailedEventAttributes_cause                                                  smithy.SchemaExtensions
-	eContinueAsNewWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId                           smithy.SchemaExtensions
-	e_Count                                                                                                     smithy.SchemaExtensions
-	e_Data                                                                                                      smithy.SchemaExtensions
-	eDecision                                                                                                   smithy.SchemaExtensions
-	eDecision_decisionType                                                                                      smithy.SchemaExtensions
-	eDecision_scheduleActivityTaskDecisionAttributes                                                            smithy.SchemaExtensions
-	eDecision_requestCancelActivityTaskDecisionAttributes                                                       smithy.SchemaExtensions
-	eDecision_completeWorkflowExecutionDecisionAttributes                                                       smithy.SchemaExtensions
-	eDecision_failWorkflowExecutionDecisionAttributes                                                           smithy.SchemaExtensions
-	eDecision_cancelWorkflowExecutionDecisionAttributes                                                         smithy.SchemaExtensions
-	eDecision_continueAsNewWorkflowExecutionDecisionAttributes                                                  smithy.SchemaExtensions
-	eDecision_recordMarkerDecisionAttributes                                                                    smithy.SchemaExtensions
-	eDecision_startTimerDecisionAttributes                                                                      smithy.SchemaExtensions
-	eDecision_cancelTimerDecisionAttributes                                                                     smithy.SchemaExtensions
-	eDecision_signalExternalWorkflowExecutionDecisionAttributes                                                 smithy.SchemaExtensions
-	eDecision_requestCancelExternalWorkflowExecutionDecisionAttributes                                          smithy.SchemaExtensions
-	eDecision_startChildWorkflowExecutionDecisionAttributes                                                     smithy.SchemaExtensions
-	eDecision_scheduleLambdaFunctionDecisionAttributes                                                          smithy.SchemaExtensions
-	e_DecisionList                                                                                              smithy.SchemaExtensions
-	e_DecisionList_member                                                                                       smithy.SchemaExtensions
-	eDecisionTaskCompletedEventAttributes                                                                       smithy.SchemaExtensions
-	eDecisionTaskCompletedEventAttributes_executionContext                                                      smithy.SchemaExtensions
-	eDecisionTaskCompletedEventAttributes_scheduledEventId                                                      smithy.SchemaExtensions
-	eDecisionTaskCompletedEventAttributes_startedEventId                                                        smithy.SchemaExtensions
-	eDecisionTaskCompletedEventAttributes_taskList                                                              smithy.SchemaExtensions
-	eDecisionTaskCompletedEventAttributes_taskListScheduleToStartTimeout                                        smithy.SchemaExtensions
-	eDecisionTaskScheduledEventAttributes                                                                       smithy.SchemaExtensions
-	eDecisionTaskScheduledEventAttributes_taskList                                                              smithy.SchemaExtensions
-	eDecisionTaskScheduledEventAttributes_taskPriority                                                          smithy.SchemaExtensions
-	eDecisionTaskScheduledEventAttributes_startToCloseTimeout                                                   smithy.SchemaExtensions
-	eDecisionTaskScheduledEventAttributes_scheduleToStartTimeout                                                smithy.SchemaExtensions
-	eDecisionTaskStartedEventAttributes                                                                         smithy.SchemaExtensions
-	eDecisionTaskStartedEventAttributes_identity                                                                smithy.SchemaExtensions
-	eDecisionTaskStartedEventAttributes_scheduledEventId                                                        smithy.SchemaExtensions
-	eDecisionTaskTimedOutEventAttributes                                                                        smithy.SchemaExtensions
-	eDecisionTaskTimedOutEventAttributes_timeoutType                                                            smithy.SchemaExtensions
-	eDecisionTaskTimedOutEventAttributes_scheduledEventId                                                       smithy.SchemaExtensions
-	eDecisionTaskTimedOutEventAttributes_startedEventId                                                         smithy.SchemaExtensions
-	eDecisionTaskTimeoutType                                                                                    smithy.SchemaExtensions
-	eDecisionTaskTimeoutType_START_TO_CLOSE                                                                     smithy.SchemaExtensions
-	eDecisionTaskTimeoutType_SCHEDULE_TO_START                                                                  smithy.SchemaExtensions
-	eDecisionType                                                                                               smithy.SchemaExtensions
-	eDecisionType_ScheduleActivityTask                                                                          smithy.SchemaExtensions
-	eDecisionType_RequestCancelActivityTask                                                                     smithy.SchemaExtensions
-	eDecisionType_CompleteWorkflowExecution                                                                     smithy.SchemaExtensions
-	eDecisionType_FailWorkflowExecution                                                                         smithy.SchemaExtensions
-	eDecisionType_CancelWorkflowExecution                                                                       smithy.SchemaExtensions
-	eDecisionType_ContinueAsNewWorkflowExecution                                                                smithy.SchemaExtensions
-	eDecisionType_RecordMarker                                                                                  smithy.SchemaExtensions
-	eDecisionType_StartTimer                                                                                    smithy.SchemaExtensions
-	eDecisionType_CancelTimer                                                                                   smithy.SchemaExtensions
-	eDecisionType_SignalExternalWorkflowExecution                                                               smithy.SchemaExtensions
-	eDecisionType_RequestCancelExternalWorkflowExecution                                                        smithy.SchemaExtensions
-	eDecisionType_StartChildWorkflowExecution                                                                   smithy.SchemaExtensions
-	eDecisionType_ScheduleLambdaFunction                                                                        smithy.SchemaExtensions
-	eDefaultUndefinedFault                                                                                      smithy.SchemaExtensions
-	eDefaultUndefinedFault_message                                                                              smithy.SchemaExtensions
-	e_Description                                                                                               smithy.SchemaExtensions
-	eDomainAlreadyExistsFault                                                                                   smithy.SchemaExtensions
-	eDomainAlreadyExistsFault_message                                                                           smithy.SchemaExtensions
-	eDomainConfiguration                                                                                        smithy.SchemaExtensions
-	eDomainConfiguration_workflowExecutionRetentionPeriodInDays                                                 smithy.SchemaExtensions
-	eDomainDeprecatedFault                                                                                      smithy.SchemaExtensions
-	eDomainDeprecatedFault_message                                                                              smithy.SchemaExtensions
-	eDomainInfo                                                                                                 smithy.SchemaExtensions
-	eDomainInfo_name                                                                                            smithy.SchemaExtensions
-	eDomainInfo_status                                                                                          smithy.SchemaExtensions
-	eDomainInfo_description                                                                                     smithy.SchemaExtensions
-	eDomainInfo_arn                                                                                             smithy.SchemaExtensions
-	e_DomainInfoList                                                                                            smithy.SchemaExtensions
-	e_DomainInfoList_member                                                                                     smithy.SchemaExtensions
-	e_DomainName                                                                                                smithy.SchemaExtensions
-	e_DurationInDays                                                                                            smithy.SchemaExtensions
-	e_DurationInSeconds                                                                                         smithy.SchemaExtensions
-	e_DurationInSecondsOptional                                                                                 smithy.SchemaExtensions
-	e_ErrorMessage                                                                                              smithy.SchemaExtensions
-	e_EventId                                                                                                   smithy.SchemaExtensions
-	eEventType                                                                                                  smithy.SchemaExtensions
-	eEventType_WorkflowExecutionStarted                                                                         smithy.SchemaExtensions
-	eEventType_WorkflowExecutionCancelRequested                                                                 smithy.SchemaExtensions
-	eEventType_WorkflowExecutionCompleted                                                                       smithy.SchemaExtensions
-	eEventType_CompleteWorkflowExecutionFailed                                                                  smithy.SchemaExtensions
-	eEventType_WorkflowExecutionFailed                                                                          smithy.SchemaExtensions
-	eEventType_FailWorkflowExecutionFailed                                                                      smithy.SchemaExtensions
-	eEventType_WorkflowExecutionTimedOut                                                                        smithy.SchemaExtensions
-	eEventType_WorkflowExecutionCanceled                                                                        smithy.SchemaExtensions
-	eEventType_CancelWorkflowExecutionFailed                                                                    smithy.SchemaExtensions
-	eEventType_WorkflowExecutionContinuedAsNew                                                                  smithy.SchemaExtensions
-	eEventType_ContinueAsNewWorkflowExecutionFailed                                                             smithy.SchemaExtensions
-	eEventType_WorkflowExecutionTerminated                                                                      smithy.SchemaExtensions
-	eEventType_DecisionTaskScheduled                                                                            smithy.SchemaExtensions
-	eEventType_DecisionTaskStarted                                                                              smithy.SchemaExtensions
-	eEventType_DecisionTaskCompleted                                                                            smithy.SchemaExtensions
-	eEventType_DecisionTaskTimedOut                                                                             smithy.SchemaExtensions
-	eEventType_ActivityTaskScheduled                                                                            smithy.SchemaExtensions
-	eEventType_ScheduleActivityTaskFailed                                                                       smithy.SchemaExtensions
-	eEventType_ActivityTaskStarted                                                                              smithy.SchemaExtensions
-	eEventType_ActivityTaskCompleted                                                                            smithy.SchemaExtensions
-	eEventType_ActivityTaskFailed                                                                               smithy.SchemaExtensions
-	eEventType_ActivityTaskTimedOut                                                                             smithy.SchemaExtensions
-	eEventType_ActivityTaskCanceled                                                                             smithy.SchemaExtensions
-	eEventType_ActivityTaskCancelRequested                                                                      smithy.SchemaExtensions
-	eEventType_RequestCancelActivityTaskFailed                                                                  smithy.SchemaExtensions
-	eEventType_WorkflowExecutionSignaled                                                                        smithy.SchemaExtensions
-	eEventType_MarkerRecorded                                                                                   smithy.SchemaExtensions
-	eEventType_RecordMarkerFailed                                                                               smithy.SchemaExtensions
-	eEventType_TimerStarted                                                                                     smithy.SchemaExtensions
-	eEventType_StartTimerFailed                                                                                 smithy.SchemaExtensions
-	eEventType_TimerFired                                                                                       smithy.SchemaExtensions
-	eEventType_TimerCanceled                                                                                    smithy.SchemaExtensions
-	eEventType_CancelTimerFailed                                                                                smithy.SchemaExtensions
-	eEventType_StartChildWorkflowExecutionInitiated                                                             smithy.SchemaExtensions
-	eEventType_StartChildWorkflowExecutionFailed                                                                smithy.SchemaExtensions
-	eEventType_ChildWorkflowExecutionStarted                                                                    smithy.SchemaExtensions
-	eEventType_ChildWorkflowExecutionCompleted                                                                  smithy.SchemaExtensions
-	eEventType_ChildWorkflowExecutionFailed                                                                     smithy.SchemaExtensions
-	eEventType_ChildWorkflowExecutionTimedOut                                                                   smithy.SchemaExtensions
-	eEventType_ChildWorkflowExecutionCanceled                                                                   smithy.SchemaExtensions
-	eEventType_ChildWorkflowExecutionTerminated                                                                 smithy.SchemaExtensions
-	eEventType_SignalExternalWorkflowExecutionInitiated                                                         smithy.SchemaExtensions
-	eEventType_SignalExternalWorkflowExecutionFailed                                                            smithy.SchemaExtensions
-	eEventType_ExternalWorkflowExecutionSignaled                                                                smithy.SchemaExtensions
-	eEventType_RequestCancelExternalWorkflowExecutionInitiated                                                  smithy.SchemaExtensions
-	eEventType_RequestCancelExternalWorkflowExecutionFailed                                                     smithy.SchemaExtensions
-	eEventType_ExternalWorkflowExecutionCancelRequested                                                         smithy.SchemaExtensions
-	eEventType_LambdaFunctionScheduled                                                                          smithy.SchemaExtensions
-	eEventType_LambdaFunctionStarted                                                                            smithy.SchemaExtensions
-	eEventType_LambdaFunctionCompleted                                                                          smithy.SchemaExtensions
-	eEventType_LambdaFunctionFailed                                                                             smithy.SchemaExtensions
-	eEventType_LambdaFunctionTimedOut                                                                           smithy.SchemaExtensions
-	eEventType_ScheduleLambdaFunctionFailed                                                                     smithy.SchemaExtensions
-	eEventType_StartLambdaFunctionFailed                                                                        smithy.SchemaExtensions
-	eExecutionStatus                                                                                            smithy.SchemaExtensions
-	eExecutionStatus_OPEN                                                                                       smithy.SchemaExtensions
-	eExecutionStatus_CLOSED                                                                                     smithy.SchemaExtensions
-	eExecutionTimeFilter                                                                                        smithy.SchemaExtensions
-	eExecutionTimeFilter_oldestDate                                                                             smithy.SchemaExtensions
-	eExecutionTimeFilter_latestDate                                                                             smithy.SchemaExtensions
-	eExternalWorkflowExecutionCancelRequestedEventAttributes                                                    smithy.SchemaExtensions
-	eExternalWorkflowExecutionCancelRequestedEventAttributes_workflowExecution                                  smithy.SchemaExtensions
-	eExternalWorkflowExecutionCancelRequestedEventAttributes_initiatedEventId                                   smithy.SchemaExtensions
-	eExternalWorkflowExecutionSignaledEventAttributes                                                           smithy.SchemaExtensions
-	eExternalWorkflowExecutionSignaledEventAttributes_workflowExecution                                         smithy.SchemaExtensions
-	eExternalWorkflowExecutionSignaledEventAttributes_initiatedEventId                                          smithy.SchemaExtensions
-	e_FailureReason                                                                                             smithy.SchemaExtensions
-	eFailWorkflowExecutionDecisionAttributes                                                                    smithy.SchemaExtensions
-	eFailWorkflowExecutionDecisionAttributes_reason                                                             smithy.SchemaExtensions
-	eFailWorkflowExecutionDecisionAttributes_details                                                            smithy.SchemaExtensions
-	eFailWorkflowExecutionFailedCause                                                                           smithy.SchemaExtensions
-	eFailWorkflowExecutionFailedCause_UNHANDLED_DECISION                                                        smithy.SchemaExtensions
-	eFailWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED                                                   smithy.SchemaExtensions
-	eFailWorkflowExecutionFailedEventAttributes                                                                 smithy.SchemaExtensions
-	eFailWorkflowExecutionFailedEventAttributes_cause                                                           smithy.SchemaExtensions
-	eFailWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId                                    smithy.SchemaExtensions
-	e_FunctionId                                                                                                smithy.SchemaExtensions
-	e_FunctionInput                                                                                             smithy.SchemaExtensions
-	e_FunctionName                                                                                              smithy.SchemaExtensions
-	eHistoryEvent                                                                                               smithy.SchemaExtensions
-	eHistoryEvent_eventTimestamp                                                                                smithy.SchemaExtensions
-	eHistoryEvent_eventType                                                                                     smithy.SchemaExtensions
-	eHistoryEvent_eventId                                                                                       smithy.SchemaExtensions
-	eHistoryEvent_workflowExecutionStartedEventAttributes                                                       smithy.SchemaExtensions
-	eHistoryEvent_workflowExecutionCompletedEventAttributes                                                     smithy.SchemaExtensions
-	eHistoryEvent_completeWorkflowExecutionFailedEventAttributes                                                smithy.SchemaExtensions
-	eHistoryEvent_workflowExecutionFailedEventAttributes                                                        smithy.SchemaExtensions
-	eHistoryEvent_failWorkflowExecutionFailedEventAttributes                                                    smithy.SchemaExtensions
-	eHistoryEvent_workflowExecutionTimedOutEventAttributes                                                      smithy.SchemaExtensions
-	eHistoryEvent_workflowExecutionCanceledEventAttributes                                                      smithy.SchemaExtensions
-	eHistoryEvent_cancelWorkflowExecutionFailedEventAttributes                                                  smithy.SchemaExtensions
-	eHistoryEvent_workflowExecutionContinuedAsNewEventAttributes                                                smithy.SchemaExtensions
-	eHistoryEvent_continueAsNewWorkflowExecutionFailedEventAttributes                                           smithy.SchemaExtensions
-	eHistoryEvent_workflowExecutionTerminatedEventAttributes                                                    smithy.SchemaExtensions
-	eHistoryEvent_workflowExecutionCancelRequestedEventAttributes                                               smithy.SchemaExtensions
-	eHistoryEvent_decisionTaskScheduledEventAttributes                                                          smithy.SchemaExtensions
-	eHistoryEvent_decisionTaskStartedEventAttributes                                                            smithy.SchemaExtensions
-	eHistoryEvent_decisionTaskCompletedEventAttributes                                                          smithy.SchemaExtensions
-	eHistoryEvent_decisionTaskTimedOutEventAttributes                                                           smithy.SchemaExtensions
-	eHistoryEvent_activityTaskScheduledEventAttributes                                                          smithy.SchemaExtensions
-	eHistoryEvent_activityTaskStartedEventAttributes                                                            smithy.SchemaExtensions
-	eHistoryEvent_activityTaskCompletedEventAttributes                                                          smithy.SchemaExtensions
-	eHistoryEvent_activityTaskFailedEventAttributes                                                             smithy.SchemaExtensions
-	eHistoryEvent_activityTaskTimedOutEventAttributes                                                           smithy.SchemaExtensions
-	eHistoryEvent_activityTaskCanceledEventAttributes                                                           smithy.SchemaExtensions
-	eHistoryEvent_activityTaskCancelRequestedEventAttributes                                                    smithy.SchemaExtensions
-	eHistoryEvent_workflowExecutionSignaledEventAttributes                                                      smithy.SchemaExtensions
-	eHistoryEvent_markerRecordedEventAttributes                                                                 smithy.SchemaExtensions
-	eHistoryEvent_recordMarkerFailedEventAttributes                                                             smithy.SchemaExtensions
-	eHistoryEvent_timerStartedEventAttributes                                                                   smithy.SchemaExtensions
-	eHistoryEvent_timerFiredEventAttributes                                                                     smithy.SchemaExtensions
-	eHistoryEvent_timerCanceledEventAttributes                                                                  smithy.SchemaExtensions
-	eHistoryEvent_startChildWorkflowExecutionInitiatedEventAttributes                                           smithy.SchemaExtensions
-	eHistoryEvent_childWorkflowExecutionStartedEventAttributes                                                  smithy.SchemaExtensions
-	eHistoryEvent_childWorkflowExecutionCompletedEventAttributes                                                smithy.SchemaExtensions
-	eHistoryEvent_childWorkflowExecutionFailedEventAttributes                                                   smithy.SchemaExtensions
-	eHistoryEvent_childWorkflowExecutionTimedOutEventAttributes                                                 smithy.SchemaExtensions
-	eHistoryEvent_childWorkflowExecutionCanceledEventAttributes                                                 smithy.SchemaExtensions
-	eHistoryEvent_childWorkflowExecutionTerminatedEventAttributes                                               smithy.SchemaExtensions
-	eHistoryEvent_signalExternalWorkflowExecutionInitiatedEventAttributes                                       smithy.SchemaExtensions
-	eHistoryEvent_externalWorkflowExecutionSignaledEventAttributes                                              smithy.SchemaExtensions
-	eHistoryEvent_signalExternalWorkflowExecutionFailedEventAttributes                                          smithy.SchemaExtensions
-	eHistoryEvent_externalWorkflowExecutionCancelRequestedEventAttributes                                       smithy.SchemaExtensions
-	eHistoryEvent_requestCancelExternalWorkflowExecutionInitiatedEventAttributes                                smithy.SchemaExtensions
-	eHistoryEvent_requestCancelExternalWorkflowExecutionFailedEventAttributes                                   smithy.SchemaExtensions
-	eHistoryEvent_scheduleActivityTaskFailedEventAttributes                                                     smithy.SchemaExtensions
-	eHistoryEvent_requestCancelActivityTaskFailedEventAttributes                                                smithy.SchemaExtensions
-	eHistoryEvent_startTimerFailedEventAttributes                                                               smithy.SchemaExtensions
-	eHistoryEvent_cancelTimerFailedEventAttributes                                                              smithy.SchemaExtensions
-	eHistoryEvent_startChildWorkflowExecutionFailedEventAttributes                                              smithy.SchemaExtensions
-	eHistoryEvent_lambdaFunctionScheduledEventAttributes                                                        smithy.SchemaExtensions
-	eHistoryEvent_lambdaFunctionStartedEventAttributes                                                          smithy.SchemaExtensions
-	eHistoryEvent_lambdaFunctionCompletedEventAttributes                                                        smithy.SchemaExtensions
-	eHistoryEvent_lambdaFunctionFailedEventAttributes                                                           smithy.SchemaExtensions
-	eHistoryEvent_lambdaFunctionTimedOutEventAttributes                                                         smithy.SchemaExtensions
-	eHistoryEvent_scheduleLambdaFunctionFailedEventAttributes                                                   smithy.SchemaExtensions
-	eHistoryEvent_startLambdaFunctionFailedEventAttributes                                                      smithy.SchemaExtensions
-	e_HistoryEventList                                                                                          smithy.SchemaExtensions
-	e_HistoryEventList_member                                                                                   smithy.SchemaExtensions
-	e_Identity                                                                                                  smithy.SchemaExtensions
-	eLambdaFunctionCompletedEventAttributes                                                                     smithy.SchemaExtensions
-	eLambdaFunctionCompletedEventAttributes_scheduledEventId                                                    smithy.SchemaExtensions
-	eLambdaFunctionCompletedEventAttributes_startedEventId                                                      smithy.SchemaExtensions
-	eLambdaFunctionCompletedEventAttributes_result                                                              smithy.SchemaExtensions
-	eLambdaFunctionFailedEventAttributes                                                                        smithy.SchemaExtensions
-	eLambdaFunctionFailedEventAttributes_scheduledEventId                                                       smithy.SchemaExtensions
-	eLambdaFunctionFailedEventAttributes_startedEventId                                                         smithy.SchemaExtensions
-	eLambdaFunctionFailedEventAttributes_reason                                                                 smithy.SchemaExtensions
-	eLambdaFunctionFailedEventAttributes_details                                                                smithy.SchemaExtensions
-	eLambdaFunctionScheduledEventAttributes                                                                     smithy.SchemaExtensions
-	eLambdaFunctionScheduledEventAttributes_id                                                                  smithy.SchemaExtensions
-	eLambdaFunctionScheduledEventAttributes_name                                                                smithy.SchemaExtensions
-	eLambdaFunctionScheduledEventAttributes_control                                                             smithy.SchemaExtensions
-	eLambdaFunctionScheduledEventAttributes_input                                                               smithy.SchemaExtensions
-	eLambdaFunctionScheduledEventAttributes_startToCloseTimeout                                                 smithy.SchemaExtensions
-	eLambdaFunctionScheduledEventAttributes_decisionTaskCompletedEventId                                        smithy.SchemaExtensions
-	eLambdaFunctionStartedEventAttributes                                                                       smithy.SchemaExtensions
-	eLambdaFunctionStartedEventAttributes_scheduledEventId                                                      smithy.SchemaExtensions
-	eLambdaFunctionTimedOutEventAttributes                                                                      smithy.SchemaExtensions
-	eLambdaFunctionTimedOutEventAttributes_scheduledEventId                                                     smithy.SchemaExtensions
-	eLambdaFunctionTimedOutEventAttributes_startedEventId                                                       smithy.SchemaExtensions
-	eLambdaFunctionTimedOutEventAttributes_timeoutType                                                          smithy.SchemaExtensions
-	eLambdaFunctionTimeoutType                                                                                  smithy.SchemaExtensions
-	eLambdaFunctionTimeoutType_START_TO_CLOSE                                                                   smithy.SchemaExtensions
-	e_LimitedData                                                                                               smithy.SchemaExtensions
-	eLimitExceededFault                                                                                         smithy.SchemaExtensions
-	eLimitExceededFault_message                                                                                 smithy.SchemaExtensions
-	e_MarkerName                                                                                                smithy.SchemaExtensions
-	eMarkerRecordedEventAttributes                                                                              smithy.SchemaExtensions
-	eMarkerRecordedEventAttributes_markerName                                                                   smithy.SchemaExtensions
-	eMarkerRecordedEventAttributes_details                                                                      smithy.SchemaExtensions
-	eMarkerRecordedEventAttributes_decisionTaskCompletedEventId                                                 smithy.SchemaExtensions
-	e_Name                                                                                                      smithy.SchemaExtensions
-	e_OpenDecisionTasksCount                                                                                    smithy.SchemaExtensions
-	eOperationNotPermittedFault                                                                                 smithy.SchemaExtensions
-	eOperationNotPermittedFault_message                                                                         smithy.SchemaExtensions
-	e_PageSize                                                                                                  smithy.SchemaExtensions
-	e_PageToken                                                                                                 smithy.SchemaExtensions
-	eRecordMarkerDecisionAttributes                                                                             smithy.SchemaExtensions
-	eRecordMarkerDecisionAttributes_markerName                                                                  smithy.SchemaExtensions
-	eRecordMarkerDecisionAttributes_details                                                                     smithy.SchemaExtensions
-	eRecordMarkerFailedCause                                                                                    smithy.SchemaExtensions
-	eRecordMarkerFailedCause_OPERATION_NOT_PERMITTED                                                            smithy.SchemaExtensions
-	eRecordMarkerFailedEventAttributes                                                                          smithy.SchemaExtensions
-	eRecordMarkerFailedEventAttributes_markerName                                                               smithy.SchemaExtensions
-	eRecordMarkerFailedEventAttributes_cause                                                                    smithy.SchemaExtensions
-	eRecordMarkerFailedEventAttributes_decisionTaskCompletedEventId                                             smithy.SchemaExtensions
-	eRegistrationStatus                                                                                         smithy.SchemaExtensions
-	eRegistrationStatus_REGISTERED                                                                              smithy.SchemaExtensions
-	eRegistrationStatus_DEPRECATED                                                                              smithy.SchemaExtensions
-	eRequestCancelActivityTaskDecisionAttributes                                                                smithy.SchemaExtensions
-	eRequestCancelActivityTaskDecisionAttributes_activityId                                                     smithy.SchemaExtensions
-	eRequestCancelActivityTaskFailedCause                                                                       smithy.SchemaExtensions
-	eRequestCancelActivityTaskFailedCause_ACTIVITY_ID_UNKNOWN                                                   smithy.SchemaExtensions
-	eRequestCancelActivityTaskFailedCause_OPERATION_NOT_PERMITTED                                               smithy.SchemaExtensions
-	eRequestCancelActivityTaskFailedEventAttributes                                                             smithy.SchemaExtensions
-	eRequestCancelActivityTaskFailedEventAttributes_activityId                                                  smithy.SchemaExtensions
-	eRequestCancelActivityTaskFailedEventAttributes_cause                                                       smithy.SchemaExtensions
-	eRequestCancelActivityTaskFailedEventAttributes_decisionTaskCompletedEventId                                smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionDecisionAttributes                                                   smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionDecisionAttributes_workflowId                                        smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionDecisionAttributes_runId                                             smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionDecisionAttributes_control                                           smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionFailedCause                                                          smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionFailedCause_UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION                      smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionFailedCause_REQUEST_CANCEL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED                                  smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionFailedEventAttributes                                                smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionFailedEventAttributes_workflowId                                     smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionFailedEventAttributes_runId                                          smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionFailedEventAttributes_cause                                          smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionFailedEventAttributes_initiatedEventId                               smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId                   smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionFailedEventAttributes_control                                        smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionInitiatedEventAttributes                                             smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_workflowId                                  smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_runId                                       smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId                smithy.SchemaExtensions
-	eRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_control                                     smithy.SchemaExtensions
-	eResourceTag                                                                                                smithy.SchemaExtensions
-	eResourceTag_key                                                                                            smithy.SchemaExtensions
-	eResourceTag_value                                                                                          smithy.SchemaExtensions
-	e_ResourceTagKey                                                                                            smithy.SchemaExtensions
-	e_ResourceTagKeyList                                                                                        smithy.SchemaExtensions
-	e_ResourceTagKeyList_member                                                                                 smithy.SchemaExtensions
-	e_ResourceTagList                                                                                           smithy.SchemaExtensions
-	e_ResourceTagList_member                                                                                    smithy.SchemaExtensions
-	e_ResourceTagValue                                                                                          smithy.SchemaExtensions
-	e_ReverseOrder                                                                                              smithy.SchemaExtensions
-	eScheduleActivityTaskDecisionAttributes                                                                     smithy.SchemaExtensions
-	eScheduleActivityTaskDecisionAttributes_activityType                                                        smithy.SchemaExtensions
-	eScheduleActivityTaskDecisionAttributes_activityId                                                          smithy.SchemaExtensions
-	eScheduleActivityTaskDecisionAttributes_control                                                             smithy.SchemaExtensions
-	eScheduleActivityTaskDecisionAttributes_input                                                               smithy.SchemaExtensions
-	eScheduleActivityTaskDecisionAttributes_scheduleToCloseTimeout                                              smithy.SchemaExtensions
-	eScheduleActivityTaskDecisionAttributes_taskList                                                            smithy.SchemaExtensions
-	eScheduleActivityTaskDecisionAttributes_taskPriority                                                        smithy.SchemaExtensions
-	eScheduleActivityTaskDecisionAttributes_scheduleToStartTimeout                                              smithy.SchemaExtensions
-	eScheduleActivityTaskDecisionAttributes_startToCloseTimeout                                                 smithy.SchemaExtensions
-	eScheduleActivityTaskDecisionAttributes_heartbeatTimeout                                                    smithy.SchemaExtensions
-	eScheduleActivityTaskFailedCause                                                                            smithy.SchemaExtensions
-	eScheduleActivityTaskFailedCause_ACTIVITY_TYPE_DEPRECATED                                                   smithy.SchemaExtensions
-	eScheduleActivityTaskFailedCause_ACTIVITY_TYPE_DOES_NOT_EXIST                                               smithy.SchemaExtensions
-	eScheduleActivityTaskFailedCause_ACTIVITY_ID_ALREADY_IN_USE                                                 smithy.SchemaExtensions
-	eScheduleActivityTaskFailedCause_OPEN_ACTIVITIES_LIMIT_EXCEEDED                                             smithy.SchemaExtensions
-	eScheduleActivityTaskFailedCause_ACTIVITY_CREATION_RATE_EXCEEDED                                            smithy.SchemaExtensions
-	eScheduleActivityTaskFailedCause_DEFAULT_SCHEDULE_TO_CLOSE_TIMEOUT_UNDEFINED                                smithy.SchemaExtensions
-	eScheduleActivityTaskFailedCause_DEFAULT_TASK_LIST_UNDEFINED                                                smithy.SchemaExtensions
-	eScheduleActivityTaskFailedCause_DEFAULT_SCHEDULE_TO_START_TIMEOUT_UNDEFINED                                smithy.SchemaExtensions
-	eScheduleActivityTaskFailedCause_DEFAULT_START_TO_CLOSE_TIMEOUT_UNDEFINED                                   smithy.SchemaExtensions
-	eScheduleActivityTaskFailedCause_DEFAULT_HEARTBEAT_TIMEOUT_UNDEFINED                                        smithy.SchemaExtensions
-	eScheduleActivityTaskFailedCause_OPERATION_NOT_PERMITTED                                                    smithy.SchemaExtensions
-	eScheduleActivityTaskFailedEventAttributes                                                                  smithy.SchemaExtensions
-	eScheduleActivityTaskFailedEventAttributes_activityType                                                     smithy.SchemaExtensions
-	eScheduleActivityTaskFailedEventAttributes_activityId                                                       smithy.SchemaExtensions
-	eScheduleActivityTaskFailedEventAttributes_cause                                                            smithy.SchemaExtensions
-	eScheduleActivityTaskFailedEventAttributes_decisionTaskCompletedEventId                                     smithy.SchemaExtensions
-	eScheduleLambdaFunctionDecisionAttributes                                                                   smithy.SchemaExtensions
-	eScheduleLambdaFunctionDecisionAttributes_id                                                                smithy.SchemaExtensions
-	eScheduleLambdaFunctionDecisionAttributes_name                                                              smithy.SchemaExtensions
-	eScheduleLambdaFunctionDecisionAttributes_control                                                           smithy.SchemaExtensions
-	eScheduleLambdaFunctionDecisionAttributes_input                                                             smithy.SchemaExtensions
-	eScheduleLambdaFunctionDecisionAttributes_startToCloseTimeout                                               smithy.SchemaExtensions
-	eScheduleLambdaFunctionFailedCause                                                                          smithy.SchemaExtensions
-	eScheduleLambdaFunctionFailedCause_ID_ALREADY_IN_USE                                                        smithy.SchemaExtensions
-	eScheduleLambdaFunctionFailedCause_OPEN_LAMBDA_FUNCTIONS_LIMIT_EXCEEDED                                     smithy.SchemaExtensions
-	eScheduleLambdaFunctionFailedCause_LAMBDA_FUNCTION_CREATION_RATE_EXCEEDED                                   smithy.SchemaExtensions
-	eScheduleLambdaFunctionFailedCause_LAMBDA_SERVICE_NOT_AVAILABLE_IN_REGION                                   smithy.SchemaExtensions
-	eScheduleLambdaFunctionFailedEventAttributes                                                                smithy.SchemaExtensions
-	eScheduleLambdaFunctionFailedEventAttributes_id                                                             smithy.SchemaExtensions
-	eScheduleLambdaFunctionFailedEventAttributes_name                                                           smithy.SchemaExtensions
-	eScheduleLambdaFunctionFailedEventAttributes_cause                                                          smithy.SchemaExtensions
-	eScheduleLambdaFunctionFailedEventAttributes_decisionTaskCompletedEventId                                   smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionDecisionAttributes                                                          smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionDecisionAttributes_workflowId                                               smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionDecisionAttributes_runId                                                    smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionDecisionAttributes_signalName                                               smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionDecisionAttributes_input                                                    smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionDecisionAttributes_control                                                  smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionFailedCause                                                                 smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionFailedCause_UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION                             smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionFailedCause_SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED                smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED                                         smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionFailedEventAttributes                                                       smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionFailedEventAttributes_workflowId                                            smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionFailedEventAttributes_runId                                                 smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionFailedEventAttributes_cause                                                 smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionFailedEventAttributes_initiatedEventId                                      smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId                          smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionFailedEventAttributes_control                                               smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionInitiatedEventAttributes                                                    smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionInitiatedEventAttributes_workflowId                                         smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionInitiatedEventAttributes_runId                                              smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionInitiatedEventAttributes_signalName                                         smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionInitiatedEventAttributes_input                                              smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId                       smithy.SchemaExtensions
-	eSignalExternalWorkflowExecutionInitiatedEventAttributes_control                                            smithy.SchemaExtensions
-	e_SignalName                                                                                                smithy.SchemaExtensions
-	e_StartAtPreviousStartedEvent                                                                               smithy.SchemaExtensions
-	eStartChildWorkflowExecutionDecisionAttributes                                                              smithy.SchemaExtensions
-	eStartChildWorkflowExecutionDecisionAttributes_workflowType                                                 smithy.SchemaExtensions
-	eStartChildWorkflowExecutionDecisionAttributes_workflowId                                                   smithy.SchemaExtensions
-	eStartChildWorkflowExecutionDecisionAttributes_control                                                      smithy.SchemaExtensions
-	eStartChildWorkflowExecutionDecisionAttributes_input                                                        smithy.SchemaExtensions
-	eStartChildWorkflowExecutionDecisionAttributes_executionStartToCloseTimeout                                 smithy.SchemaExtensions
-	eStartChildWorkflowExecutionDecisionAttributes_taskList                                                     smithy.SchemaExtensions
-	eStartChildWorkflowExecutionDecisionAttributes_taskPriority                                                 smithy.SchemaExtensions
-	eStartChildWorkflowExecutionDecisionAttributes_taskStartToCloseTimeout                                      smithy.SchemaExtensions
-	eStartChildWorkflowExecutionDecisionAttributes_childPolicy                                                  smithy.SchemaExtensions
-	eStartChildWorkflowExecutionDecisionAttributes_tagList                                                      smithy.SchemaExtensions
-	eStartChildWorkflowExecutionDecisionAttributes_lambdaRole                                                   smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedCause                                                                     smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedCause_WORKFLOW_TYPE_DOES_NOT_EXIST                                        smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedCause_WORKFLOW_TYPE_DEPRECATED                                            smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedCause_OPEN_CHILDREN_LIMIT_EXCEEDED                                        smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedCause_OPEN_WORKFLOWS_LIMIT_EXCEEDED                                       smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedCause_CHILD_CREATION_RATE_EXCEEDED                                        smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedCause_WORKFLOW_ALREADY_RUNNING                                            smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedCause_DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED                  smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedCause_DEFAULT_TASK_LIST_UNDEFINED                                         smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedCause_DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED                       smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedCause_DEFAULT_CHILD_POLICY_UNDEFINED                                      smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED                                             smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedEventAttributes                                                           smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedEventAttributes_workflowType                                              smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedEventAttributes_cause                                                     smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedEventAttributes_workflowId                                                smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedEventAttributes_initiatedEventId                                          smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId                              smithy.SchemaExtensions
-	eStartChildWorkflowExecutionFailedEventAttributes_control                                                   smithy.SchemaExtensions
-	eStartChildWorkflowExecutionInitiatedEventAttributes                                                        smithy.SchemaExtensions
-	eStartChildWorkflowExecutionInitiatedEventAttributes_workflowId                                             smithy.SchemaExtensions
-	eStartChildWorkflowExecutionInitiatedEventAttributes_workflowType                                           smithy.SchemaExtensions
-	eStartChildWorkflowExecutionInitiatedEventAttributes_control                                                smithy.SchemaExtensions
-	eStartChildWorkflowExecutionInitiatedEventAttributes_input                                                  smithy.SchemaExtensions
-	eStartChildWorkflowExecutionInitiatedEventAttributes_executionStartToCloseTimeout                           smithy.SchemaExtensions
-	eStartChildWorkflowExecutionInitiatedEventAttributes_taskList                                               smithy.SchemaExtensions
-	eStartChildWorkflowExecutionInitiatedEventAttributes_taskPriority                                           smithy.SchemaExtensions
-	eStartChildWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId                           smithy.SchemaExtensions
-	eStartChildWorkflowExecutionInitiatedEventAttributes_childPolicy                                            smithy.SchemaExtensions
-	eStartChildWorkflowExecutionInitiatedEventAttributes_taskStartToCloseTimeout                                smithy.SchemaExtensions
-	eStartChildWorkflowExecutionInitiatedEventAttributes_tagList                                                smithy.SchemaExtensions
-	eStartChildWorkflowExecutionInitiatedEventAttributes_lambdaRole                                             smithy.SchemaExtensions
-	eStartLambdaFunctionFailedCause                                                                             smithy.SchemaExtensions
-	eStartLambdaFunctionFailedCause_ASSUME_ROLE_FAILED                                                          smithy.SchemaExtensions
-	eStartLambdaFunctionFailedEventAttributes                                                                   smithy.SchemaExtensions
-	eStartLambdaFunctionFailedEventAttributes_scheduledEventId                                                  smithy.SchemaExtensions
-	eStartLambdaFunctionFailedEventAttributes_cause                                                             smithy.SchemaExtensions
-	eStartLambdaFunctionFailedEventAttributes_message                                                           smithy.SchemaExtensions
-	eStartTimerDecisionAttributes                                                                               smithy.SchemaExtensions
-	eStartTimerDecisionAttributes_timerId                                                                       smithy.SchemaExtensions
-	eStartTimerDecisionAttributes_control                                                                       smithy.SchemaExtensions
-	eStartTimerDecisionAttributes_startToFireTimeout                                                            smithy.SchemaExtensions
-	eStartTimerFailedCause                                                                                      smithy.SchemaExtensions
-	eStartTimerFailedCause_TIMER_ID_ALREADY_IN_USE                                                              smithy.SchemaExtensions
-	eStartTimerFailedCause_OPEN_TIMERS_LIMIT_EXCEEDED                                                           smithy.SchemaExtensions
-	eStartTimerFailedCause_TIMER_CREATION_RATE_EXCEEDED                                                         smithy.SchemaExtensions
-	eStartTimerFailedCause_OPERATION_NOT_PERMITTED                                                              smithy.SchemaExtensions
-	eStartTimerFailedEventAttributes                                                                            smithy.SchemaExtensions
-	eStartTimerFailedEventAttributes_timerId                                                                    smithy.SchemaExtensions
-	eStartTimerFailedEventAttributes_cause                                                                      smithy.SchemaExtensions
-	eStartTimerFailedEventAttributes_decisionTaskCompletedEventId                                               smithy.SchemaExtensions
-	e_Tag                                                                                                       smithy.SchemaExtensions
-	eTagFilter                                                                                                  smithy.SchemaExtensions
-	eTagFilter_tag                                                                                              smithy.SchemaExtensions
-	e_TagList                                                                                                   smithy.SchemaExtensions
-	e_TagList_member                                                                                            smithy.SchemaExtensions
-	eTaskList                                                                                                   smithy.SchemaExtensions
-	eTaskList_name                                                                                              smithy.SchemaExtensions
-	e_TaskPriority                                                                                              smithy.SchemaExtensions
-	e_TaskToken                                                                                                 smithy.SchemaExtensions
-	e_TerminateReason                                                                                           smithy.SchemaExtensions
-	eTimerCanceledEventAttributes                                                                               smithy.SchemaExtensions
-	eTimerCanceledEventAttributes_timerId                                                                       smithy.SchemaExtensions
-	eTimerCanceledEventAttributes_startedEventId                                                                smithy.SchemaExtensions
-	eTimerCanceledEventAttributes_decisionTaskCompletedEventId                                                  smithy.SchemaExtensions
-	eTimerFiredEventAttributes                                                                                  smithy.SchemaExtensions
-	eTimerFiredEventAttributes_timerId                                                                          smithy.SchemaExtensions
-	eTimerFiredEventAttributes_startedEventId                                                                   smithy.SchemaExtensions
-	e_TimerId                                                                                                   smithy.SchemaExtensions
-	eTimerStartedEventAttributes                                                                                smithy.SchemaExtensions
-	eTimerStartedEventAttributes_timerId                                                                        smithy.SchemaExtensions
-	eTimerStartedEventAttributes_control                                                                        smithy.SchemaExtensions
-	eTimerStartedEventAttributes_startToFireTimeout                                                             smithy.SchemaExtensions
-	eTimerStartedEventAttributes_decisionTaskCompletedEventId                                                   smithy.SchemaExtensions
-	e_Timestamp                                                                                                 smithy.SchemaExtensions
-	eTooManyTagsFault                                                                                           smithy.SchemaExtensions
-	eTooManyTagsFault_message                                                                                   smithy.SchemaExtensions
-	e_Truncated                                                                                                 smithy.SchemaExtensions
-	eTypeAlreadyExistsFault                                                                                     smithy.SchemaExtensions
-	eTypeAlreadyExistsFault_message                                                                             smithy.SchemaExtensions
-	eTypeDeprecatedFault                                                                                        smithy.SchemaExtensions
-	eTypeDeprecatedFault_message                                                                                smithy.SchemaExtensions
-	eTypeNotDeprecatedFault                                                                                     smithy.SchemaExtensions
-	eTypeNotDeprecatedFault_message                                                                             smithy.SchemaExtensions
-	eUnknownResourceFault                                                                                       smithy.SchemaExtensions
-	eUnknownResourceFault_message                                                                               smithy.SchemaExtensions
-	e_Version                                                                                                   smithy.SchemaExtensions
-	e_VersionOptional                                                                                           smithy.SchemaExtensions
-	eWorkflowExecution                                                                                          smithy.SchemaExtensions
-	eWorkflowExecution_workflowId                                                                               smithy.SchemaExtensions
-	eWorkflowExecution_runId                                                                                    smithy.SchemaExtensions
-	eWorkflowExecutionAlreadyStartedFault                                                                       smithy.SchemaExtensions
-	eWorkflowExecutionAlreadyStartedFault_message                                                               smithy.SchemaExtensions
-	eWorkflowExecutionCanceledEventAttributes                                                                   smithy.SchemaExtensions
-	eWorkflowExecutionCanceledEventAttributes_details                                                           smithy.SchemaExtensions
-	eWorkflowExecutionCanceledEventAttributes_decisionTaskCompletedEventId                                      smithy.SchemaExtensions
-	eWorkflowExecutionCancelRequestedCause                                                                      smithy.SchemaExtensions
-	eWorkflowExecutionCancelRequestedCause_CHILD_POLICY_APPLIED                                                 smithy.SchemaExtensions
-	eWorkflowExecutionCancelRequestedEventAttributes                                                            smithy.SchemaExtensions
-	eWorkflowExecutionCancelRequestedEventAttributes_externalWorkflowExecution                                  smithy.SchemaExtensions
-	eWorkflowExecutionCancelRequestedEventAttributes_externalInitiatedEventId                                   smithy.SchemaExtensions
-	eWorkflowExecutionCancelRequestedEventAttributes_cause                                                      smithy.SchemaExtensions
-	eWorkflowExecutionCompletedEventAttributes                                                                  smithy.SchemaExtensions
-	eWorkflowExecutionCompletedEventAttributes_result                                                           smithy.SchemaExtensions
-	eWorkflowExecutionCompletedEventAttributes_decisionTaskCompletedEventId                                     smithy.SchemaExtensions
-	eWorkflowExecutionConfiguration                                                                             smithy.SchemaExtensions
-	eWorkflowExecutionConfiguration_taskStartToCloseTimeout                                                     smithy.SchemaExtensions
-	eWorkflowExecutionConfiguration_executionStartToCloseTimeout                                                smithy.SchemaExtensions
-	eWorkflowExecutionConfiguration_taskList                                                                    smithy.SchemaExtensions
-	eWorkflowExecutionConfiguration_taskPriority                                                                smithy.SchemaExtensions
-	eWorkflowExecutionConfiguration_childPolicy                                                                 smithy.SchemaExtensions
-	eWorkflowExecutionConfiguration_lambdaRole                                                                  smithy.SchemaExtensions
-	eWorkflowExecutionContinuedAsNewEventAttributes                                                             smithy.SchemaExtensions
-	eWorkflowExecutionContinuedAsNewEventAttributes_input                                                       smithy.SchemaExtensions
-	eWorkflowExecutionContinuedAsNewEventAttributes_decisionTaskCompletedEventId                                smithy.SchemaExtensions
-	eWorkflowExecutionContinuedAsNewEventAttributes_newExecutionRunId                                           smithy.SchemaExtensions
-	eWorkflowExecutionContinuedAsNewEventAttributes_executionStartToCloseTimeout                                smithy.SchemaExtensions
-	eWorkflowExecutionContinuedAsNewEventAttributes_taskList                                                    smithy.SchemaExtensions
-	eWorkflowExecutionContinuedAsNewEventAttributes_taskPriority                                                smithy.SchemaExtensions
-	eWorkflowExecutionContinuedAsNewEventAttributes_taskStartToCloseTimeout                                     smithy.SchemaExtensions
-	eWorkflowExecutionContinuedAsNewEventAttributes_childPolicy                                                 smithy.SchemaExtensions
-	eWorkflowExecutionContinuedAsNewEventAttributes_tagList                                                     smithy.SchemaExtensions
-	eWorkflowExecutionContinuedAsNewEventAttributes_workflowType                                                smithy.SchemaExtensions
-	eWorkflowExecutionContinuedAsNewEventAttributes_lambdaRole                                                  smithy.SchemaExtensions
-	eWorkflowExecutionFailedEventAttributes                                                                     smithy.SchemaExtensions
-	eWorkflowExecutionFailedEventAttributes_reason                                                              smithy.SchemaExtensions
-	eWorkflowExecutionFailedEventAttributes_details                                                             smithy.SchemaExtensions
-	eWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId                                        smithy.SchemaExtensions
-	eWorkflowExecutionFilter                                                                                    smithy.SchemaExtensions
-	eWorkflowExecutionFilter_workflowId                                                                         smithy.SchemaExtensions
-	eWorkflowExecutionInfo                                                                                      smithy.SchemaExtensions
-	eWorkflowExecutionInfo_execution                                                                            smithy.SchemaExtensions
-	eWorkflowExecutionInfo_workflowType                                                                         smithy.SchemaExtensions
-	eWorkflowExecutionInfo_startTimestamp                                                                       smithy.SchemaExtensions
-	eWorkflowExecutionInfo_closeTimestamp                                                                       smithy.SchemaExtensions
-	eWorkflowExecutionInfo_executionStatus                                                                      smithy.SchemaExtensions
-	eWorkflowExecutionInfo_closeStatus                                                                          smithy.SchemaExtensions
-	eWorkflowExecutionInfo_parent                                                                               smithy.SchemaExtensions
-	eWorkflowExecutionInfo_tagList                                                                              smithy.SchemaExtensions
-	eWorkflowExecutionInfo_cancelRequested                                                                      smithy.SchemaExtensions
-	e_WorkflowExecutionInfoList                                                                                 smithy.SchemaExtensions
-	e_WorkflowExecutionInfoList_member                                                                          smithy.SchemaExtensions
-	eWorkflowExecutionOpenCounts                                                                                smithy.SchemaExtensions
-	eWorkflowExecutionOpenCounts_openActivityTasks                                                              smithy.SchemaExtensions
-	eWorkflowExecutionOpenCounts_openDecisionTasks                                                              smithy.SchemaExtensions
-	eWorkflowExecutionOpenCounts_openTimers                                                                     smithy.SchemaExtensions
-	eWorkflowExecutionOpenCounts_openChildWorkflowExecutions                                                    smithy.SchemaExtensions
-	eWorkflowExecutionOpenCounts_openLambdaFunctions                                                            smithy.SchemaExtensions
-	eWorkflowExecutionSignaledEventAttributes                                                                   smithy.SchemaExtensions
-	eWorkflowExecutionSignaledEventAttributes_signalName                                                        smithy.SchemaExtensions
-	eWorkflowExecutionSignaledEventAttributes_input                                                             smithy.SchemaExtensions
-	eWorkflowExecutionSignaledEventAttributes_externalWorkflowExecution                                         smithy.SchemaExtensions
-	eWorkflowExecutionSignaledEventAttributes_externalInitiatedEventId                                          smithy.SchemaExtensions
-	eWorkflowExecutionStartedEventAttributes                                                                    smithy.SchemaExtensions
-	eWorkflowExecutionStartedEventAttributes_input                                                              smithy.SchemaExtensions
-	eWorkflowExecutionStartedEventAttributes_executionStartToCloseTimeout                                       smithy.SchemaExtensions
-	eWorkflowExecutionStartedEventAttributes_taskStartToCloseTimeout                                            smithy.SchemaExtensions
-	eWorkflowExecutionStartedEventAttributes_childPolicy                                                        smithy.SchemaExtensions
-	eWorkflowExecutionStartedEventAttributes_taskList                                                           smithy.SchemaExtensions
-	eWorkflowExecutionStartedEventAttributes_taskPriority                                                       smithy.SchemaExtensions
-	eWorkflowExecutionStartedEventAttributes_workflowType                                                       smithy.SchemaExtensions
-	eWorkflowExecutionStartedEventAttributes_tagList                                                            smithy.SchemaExtensions
-	eWorkflowExecutionStartedEventAttributes_continuedExecutionRunId                                            smithy.SchemaExtensions
-	eWorkflowExecutionStartedEventAttributes_parentWorkflowExecution                                            smithy.SchemaExtensions
-	eWorkflowExecutionStartedEventAttributes_parentInitiatedEventId                                             smithy.SchemaExtensions
-	eWorkflowExecutionStartedEventAttributes_lambdaRole                                                         smithy.SchemaExtensions
-	eWorkflowExecutionTerminatedCause                                                                           smithy.SchemaExtensions
-	eWorkflowExecutionTerminatedCause_CHILD_POLICY_APPLIED                                                      smithy.SchemaExtensions
-	eWorkflowExecutionTerminatedCause_EVENT_LIMIT_EXCEEDED                                                      smithy.SchemaExtensions
-	eWorkflowExecutionTerminatedCause_OPERATOR_INITIATED                                                        smithy.SchemaExtensions
-	eWorkflowExecutionTerminatedEventAttributes                                                                 smithy.SchemaExtensions
-	eWorkflowExecutionTerminatedEventAttributes_reason                                                          smithy.SchemaExtensions
-	eWorkflowExecutionTerminatedEventAttributes_details                                                         smithy.SchemaExtensions
-	eWorkflowExecutionTerminatedEventAttributes_childPolicy                                                     smithy.SchemaExtensions
-	eWorkflowExecutionTerminatedEventAttributes_cause                                                           smithy.SchemaExtensions
-	eWorkflowExecutionTimedOutEventAttributes                                                                   smithy.SchemaExtensions
-	eWorkflowExecutionTimedOutEventAttributes_timeoutType                                                       smithy.SchemaExtensions
-	eWorkflowExecutionTimedOutEventAttributes_childPolicy                                                       smithy.SchemaExtensions
-	eWorkflowExecutionTimeoutType                                                                               smithy.SchemaExtensions
-	eWorkflowExecutionTimeoutType_START_TO_CLOSE                                                                smithy.SchemaExtensions
-	e_WorkflowId                                                                                                smithy.SchemaExtensions
-	e_WorkflowRunId                                                                                             smithy.SchemaExtensions
-	e_WorkflowRunIdOptional                                                                                     smithy.SchemaExtensions
-	eWorkflowType                                                                                               smithy.SchemaExtensions
-	eWorkflowType_name                                                                                          smithy.SchemaExtensions
-	eWorkflowType_version                                                                                       smithy.SchemaExtensions
-	eWorkflowTypeConfiguration                                                                                  smithy.SchemaExtensions
-	eWorkflowTypeConfiguration_defaultTaskStartToCloseTimeout                                                   smithy.SchemaExtensions
-	eWorkflowTypeConfiguration_defaultExecutionStartToCloseTimeout                                              smithy.SchemaExtensions
-	eWorkflowTypeConfiguration_defaultTaskList                                                                  smithy.SchemaExtensions
-	eWorkflowTypeConfiguration_defaultTaskPriority                                                              smithy.SchemaExtensions
-	eWorkflowTypeConfiguration_defaultChildPolicy                                                               smithy.SchemaExtensions
-	eWorkflowTypeConfiguration_defaultLambdaRole                                                                smithy.SchemaExtensions
-	eWorkflowTypeFilter                                                                                         smithy.SchemaExtensions
-	eWorkflowTypeFilter_name                                                                                    smithy.SchemaExtensions
-	eWorkflowTypeFilter_version                                                                                 smithy.SchemaExtensions
-	eWorkflowTypeInfo                                                                                           smithy.SchemaExtensions
-	eWorkflowTypeInfo_workflowType                                                                              smithy.SchemaExtensions
-	eWorkflowTypeInfo_status                                                                                    smithy.SchemaExtensions
-	eWorkflowTypeInfo_description                                                                               smithy.SchemaExtensions
-	eWorkflowTypeInfo_creationDate                                                                              smithy.SchemaExtensions
-	eWorkflowTypeInfo_deprecationDate                                                                           smithy.SchemaExtensions
-	e_WorkflowTypeInfoList                                                                                      smithy.SchemaExtensions
-	e_WorkflowTypeInfoList_member                                                                               smithy.SchemaExtensions
-	eCountClosedWorkflowExecutionsInput                                                                         smithy.SchemaExtensions
-	eCountClosedWorkflowExecutionsInput_domain                                                                  smithy.SchemaExtensions
-	eCountClosedWorkflowExecutionsInput_startTimeFilter                                                         smithy.SchemaExtensions
-	eCountClosedWorkflowExecutionsInput_closeTimeFilter                                                         smithy.SchemaExtensions
-	eCountClosedWorkflowExecutionsInput_executionFilter                                                         smithy.SchemaExtensions
-	eCountClosedWorkflowExecutionsInput_typeFilter                                                              smithy.SchemaExtensions
-	eCountClosedWorkflowExecutionsInput_tagFilter                                                               smithy.SchemaExtensions
-	eCountClosedWorkflowExecutionsInput_closeStatusFilter                                                       smithy.SchemaExtensions
-	eWorkflowExecutionCount                                                                                     smithy.SchemaExtensions
-	eWorkflowExecutionCount_count                                                                               smithy.SchemaExtensions
-	eWorkflowExecutionCount_truncated                                                                           smithy.SchemaExtensions
-	eCountOpenWorkflowExecutionsInput                                                                           smithy.SchemaExtensions
-	eCountOpenWorkflowExecutionsInput_domain                                                                    smithy.SchemaExtensions
-	eCountOpenWorkflowExecutionsInput_startTimeFilter                                                           smithy.SchemaExtensions
-	eCountOpenWorkflowExecutionsInput_typeFilter                                                                smithy.SchemaExtensions
-	eCountOpenWorkflowExecutionsInput_tagFilter                                                                 smithy.SchemaExtensions
-	eCountOpenWorkflowExecutionsInput_executionFilter                                                           smithy.SchemaExtensions
-	eCountPendingActivityTasksInput                                                                             smithy.SchemaExtensions
-	eCountPendingActivityTasksInput_domain                                                                      smithy.SchemaExtensions
-	eCountPendingActivityTasksInput_taskList                                                                    smithy.SchemaExtensions
-	ePendingTaskCount                                                                                           smithy.SchemaExtensions
-	ePendingTaskCount_count                                                                                     smithy.SchemaExtensions
-	ePendingTaskCount_truncated                                                                                 smithy.SchemaExtensions
-	eCountPendingDecisionTasksInput                                                                             smithy.SchemaExtensions
-	eCountPendingDecisionTasksInput_domain                                                                      smithy.SchemaExtensions
-	eCountPendingDecisionTasksInput_taskList                                                                    smithy.SchemaExtensions
-	eDeleteActivityTypeInput                                                                                    smithy.SchemaExtensions
-	eDeleteActivityTypeInput_domain                                                                             smithy.SchemaExtensions
-	eDeleteActivityTypeInput_activityType                                                                       smithy.SchemaExtensions
-	eDeleteWorkflowTypeInput                                                                                    smithy.SchemaExtensions
-	eDeleteWorkflowTypeInput_domain                                                                             smithy.SchemaExtensions
-	eDeleteWorkflowTypeInput_workflowType                                                                       smithy.SchemaExtensions
-	eDeprecateActivityTypeInput                                                                                 smithy.SchemaExtensions
-	eDeprecateActivityTypeInput_domain                                                                          smithy.SchemaExtensions
-	eDeprecateActivityTypeInput_activityType                                                                    smithy.SchemaExtensions
-	eDeprecateDomainInput                                                                                       smithy.SchemaExtensions
-	eDeprecateDomainInput_name                                                                                  smithy.SchemaExtensions
-	eDeprecateWorkflowTypeInput                                                                                 smithy.SchemaExtensions
-	eDeprecateWorkflowTypeInput_domain                                                                          smithy.SchemaExtensions
-	eDeprecateWorkflowTypeInput_workflowType                                                                    smithy.SchemaExtensions
-	eDescribeActivityTypeInput                                                                                  smithy.SchemaExtensions
-	eDescribeActivityTypeInput_domain                                                                           smithy.SchemaExtensions
-	eDescribeActivityTypeInput_activityType                                                                     smithy.SchemaExtensions
-	eActivityTypeDetail                                                                                         smithy.SchemaExtensions
-	eActivityTypeDetail_typeInfo                                                                                smithy.SchemaExtensions
-	eActivityTypeDetail_configuration                                                                           smithy.SchemaExtensions
-	eDescribeDomainInput                                                                                        smithy.SchemaExtensions
-	eDescribeDomainInput_name                                                                                   smithy.SchemaExtensions
-	eDomainDetail                                                                                               smithy.SchemaExtensions
-	eDomainDetail_domainInfo                                                                                    smithy.SchemaExtensions
-	eDomainDetail_configuration                                                                                 smithy.SchemaExtensions
-	eDescribeWorkflowExecutionInput                                                                             smithy.SchemaExtensions
-	eDescribeWorkflowExecutionInput_domain                                                                      smithy.SchemaExtensions
-	eDescribeWorkflowExecutionInput_execution                                                                   smithy.SchemaExtensions
-	eWorkflowExecutionDetail                                                                                    smithy.SchemaExtensions
-	eWorkflowExecutionDetail_executionInfo                                                                      smithy.SchemaExtensions
-	eWorkflowExecutionDetail_executionConfiguration                                                             smithy.SchemaExtensions
-	eWorkflowExecutionDetail_openCounts                                                                         smithy.SchemaExtensions
-	eWorkflowExecutionDetail_latestActivityTaskTimestamp                                                        smithy.SchemaExtensions
-	eWorkflowExecutionDetail_latestExecutionContext                                                             smithy.SchemaExtensions
-	eDescribeWorkflowTypeInput                                                                                  smithy.SchemaExtensions
-	eDescribeWorkflowTypeInput_domain                                                                           smithy.SchemaExtensions
-	eDescribeWorkflowTypeInput_workflowType                                                                     smithy.SchemaExtensions
-	eWorkflowTypeDetail                                                                                         smithy.SchemaExtensions
-	eWorkflowTypeDetail_typeInfo                                                                                smithy.SchemaExtensions
-	eWorkflowTypeDetail_configuration                                                                           smithy.SchemaExtensions
-	eGetWorkflowExecutionHistoryInput                                                                           smithy.SchemaExtensions
-	eGetWorkflowExecutionHistoryInput_domain                                                                    smithy.SchemaExtensions
-	eGetWorkflowExecutionHistoryInput_execution                                                                 smithy.SchemaExtensions
-	eGetWorkflowExecutionHistoryInput_nextPageToken                                                             smithy.SchemaExtensions
-	eGetWorkflowExecutionHistoryInput_maximumPageSize                                                           smithy.SchemaExtensions
-	eGetWorkflowExecutionHistoryInput_reverseOrder                                                              smithy.SchemaExtensions
-	eHistory                                                                                                    smithy.SchemaExtensions
-	eHistory_events                                                                                             smithy.SchemaExtensions
-	eHistory_nextPageToken                                                                                      smithy.SchemaExtensions
-	eListActivityTypesInput                                                                                     smithy.SchemaExtensions
-	eListActivityTypesInput_domain                                                                              smithy.SchemaExtensions
-	eListActivityTypesInput_name                                                                                smithy.SchemaExtensions
-	eListActivityTypesInput_registrationStatus                                                                  smithy.SchemaExtensions
-	eListActivityTypesInput_nextPageToken                                                                       smithy.SchemaExtensions
-	eListActivityTypesInput_maximumPageSize                                                                     smithy.SchemaExtensions
-	eListActivityTypesInput_reverseOrder                                                                        smithy.SchemaExtensions
-	eActivityTypeInfos                                                                                          smithy.SchemaExtensions
-	eActivityTypeInfos_typeInfos                                                                                smithy.SchemaExtensions
-	eActivityTypeInfos_nextPageToken                                                                            smithy.SchemaExtensions
-	eListClosedWorkflowExecutionsInput                                                                          smithy.SchemaExtensions
-	eListClosedWorkflowExecutionsInput_domain                                                                   smithy.SchemaExtensions
-	eListClosedWorkflowExecutionsInput_startTimeFilter                                                          smithy.SchemaExtensions
-	eListClosedWorkflowExecutionsInput_closeTimeFilter                                                          smithy.SchemaExtensions
-	eListClosedWorkflowExecutionsInput_executionFilter                                                          smithy.SchemaExtensions
-	eListClosedWorkflowExecutionsInput_closeStatusFilter                                                        smithy.SchemaExtensions
-	eListClosedWorkflowExecutionsInput_typeFilter                                                               smithy.SchemaExtensions
-	eListClosedWorkflowExecutionsInput_tagFilter                                                                smithy.SchemaExtensions
-	eListClosedWorkflowExecutionsInput_nextPageToken                                                            smithy.SchemaExtensions
-	eListClosedWorkflowExecutionsInput_maximumPageSize                                                          smithy.SchemaExtensions
-	eListClosedWorkflowExecutionsInput_reverseOrder                                                             smithy.SchemaExtensions
-	eWorkflowExecutionInfos                                                                                     smithy.SchemaExtensions
-	eWorkflowExecutionInfos_executionInfos                                                                      smithy.SchemaExtensions
-	eWorkflowExecutionInfos_nextPageToken                                                                       smithy.SchemaExtensions
-	eListDomainsInput                                                                                           smithy.SchemaExtensions
-	eListDomainsInput_nextPageToken                                                                             smithy.SchemaExtensions
-	eListDomainsInput_registrationStatus                                                                        smithy.SchemaExtensions
-	eListDomainsInput_maximumPageSize                                                                           smithy.SchemaExtensions
-	eListDomainsInput_reverseOrder                                                                              smithy.SchemaExtensions
-	eDomainInfos                                                                                                smithy.SchemaExtensions
-	eDomainInfos_domainInfos                                                                                    smithy.SchemaExtensions
-	eDomainInfos_nextPageToken                                                                                  smithy.SchemaExtensions
-	eListOpenWorkflowExecutionsInput                                                                            smithy.SchemaExtensions
-	eListOpenWorkflowExecutionsInput_domain                                                                     smithy.SchemaExtensions
-	eListOpenWorkflowExecutionsInput_startTimeFilter                                                            smithy.SchemaExtensions
-	eListOpenWorkflowExecutionsInput_typeFilter                                                                 smithy.SchemaExtensions
-	eListOpenWorkflowExecutionsInput_tagFilter                                                                  smithy.SchemaExtensions
-	eListOpenWorkflowExecutionsInput_nextPageToken                                                              smithy.SchemaExtensions
-	eListOpenWorkflowExecutionsInput_maximumPageSize                                                            smithy.SchemaExtensions
-	eListOpenWorkflowExecutionsInput_reverseOrder                                                               smithy.SchemaExtensions
-	eListOpenWorkflowExecutionsInput_executionFilter                                                            smithy.SchemaExtensions
-	eListTagsForResourceInput                                                                                   smithy.SchemaExtensions
-	eListTagsForResourceInput_resourceArn                                                                       smithy.SchemaExtensions
-	eListTagsForResourceOutput                                                                                  smithy.SchemaExtensions
-	eListTagsForResourceOutput_tags                                                                             smithy.SchemaExtensions
-	eListWorkflowTypesInput                                                                                     smithy.SchemaExtensions
-	eListWorkflowTypesInput_domain                                                                              smithy.SchemaExtensions
-	eListWorkflowTypesInput_name                                                                                smithy.SchemaExtensions
-	eListWorkflowTypesInput_registrationStatus                                                                  smithy.SchemaExtensions
-	eListWorkflowTypesInput_nextPageToken                                                                       smithy.SchemaExtensions
-	eListWorkflowTypesInput_maximumPageSize                                                                     smithy.SchemaExtensions
-	eListWorkflowTypesInput_reverseOrder                                                                        smithy.SchemaExtensions
-	eWorkflowTypeInfos                                                                                          smithy.SchemaExtensions
-	eWorkflowTypeInfos_typeInfos                                                                                smithy.SchemaExtensions
-	eWorkflowTypeInfos_nextPageToken                                                                            smithy.SchemaExtensions
-	ePollForActivityTaskInput                                                                                   smithy.SchemaExtensions
-	ePollForActivityTaskInput_domain                                                                            smithy.SchemaExtensions
-	ePollForActivityTaskInput_taskList                                                                          smithy.SchemaExtensions
-	ePollForActivityTaskInput_identity                                                                          smithy.SchemaExtensions
-	eActivityTask                                                                                               smithy.SchemaExtensions
-	eActivityTask_taskToken                                                                                     smithy.SchemaExtensions
-	eActivityTask_activityId                                                                                    smithy.SchemaExtensions
-	eActivityTask_startedEventId                                                                                smithy.SchemaExtensions
-	eActivityTask_workflowExecution                                                                             smithy.SchemaExtensions
-	eActivityTask_activityType                                                                                  smithy.SchemaExtensions
-	eActivityTask_input                                                                                         smithy.SchemaExtensions
-	ePollForDecisionTaskInput                                                                                   smithy.SchemaExtensions
-	ePollForDecisionTaskInput_domain                                                                            smithy.SchemaExtensions
-	ePollForDecisionTaskInput_taskList                                                                          smithy.SchemaExtensions
-	ePollForDecisionTaskInput_identity                                                                          smithy.SchemaExtensions
-	ePollForDecisionTaskInput_nextPageToken                                                                     smithy.SchemaExtensions
-	ePollForDecisionTaskInput_maximumPageSize                                                                   smithy.SchemaExtensions
-	ePollForDecisionTaskInput_reverseOrder                                                                      smithy.SchemaExtensions
-	ePollForDecisionTaskInput_startAtPreviousStartedEvent                                                       smithy.SchemaExtensions
-	eDecisionTask                                                                                               smithy.SchemaExtensions
-	eDecisionTask_taskToken                                                                                     smithy.SchemaExtensions
-	eDecisionTask_startedEventId                                                                                smithy.SchemaExtensions
-	eDecisionTask_workflowExecution                                                                             smithy.SchemaExtensions
-	eDecisionTask_workflowType                                                                                  smithy.SchemaExtensions
-	eDecisionTask_events                                                                                        smithy.SchemaExtensions
-	eDecisionTask_nextPageToken                                                                                 smithy.SchemaExtensions
-	eDecisionTask_previousStartedEventId                                                                        smithy.SchemaExtensions
-	eRecordActivityTaskHeartbeatInput                                                                           smithy.SchemaExtensions
-	eRecordActivityTaskHeartbeatInput_taskToken                                                                 smithy.SchemaExtensions
-	eRecordActivityTaskHeartbeatInput_details                                                                   smithy.SchemaExtensions
-	eActivityTaskStatus                                                                                         smithy.SchemaExtensions
-	eActivityTaskStatus_cancelRequested                                                                         smithy.SchemaExtensions
-	eRegisterActivityTypeInput                                                                                  smithy.SchemaExtensions
-	eRegisterActivityTypeInput_domain                                                                           smithy.SchemaExtensions
-	eRegisterActivityTypeInput_name                                                                             smithy.SchemaExtensions
-	eRegisterActivityTypeInput_version                                                                          smithy.SchemaExtensions
-	eRegisterActivityTypeInput_description                                                                      smithy.SchemaExtensions
-	eRegisterActivityTypeInput_defaultTaskStartToCloseTimeout                                                   smithy.SchemaExtensions
-	eRegisterActivityTypeInput_defaultTaskHeartbeatTimeout                                                      smithy.SchemaExtensions
-	eRegisterActivityTypeInput_defaultTaskList                                                                  smithy.SchemaExtensions
-	eRegisterActivityTypeInput_defaultTaskPriority                                                              smithy.SchemaExtensions
-	eRegisterActivityTypeInput_defaultTaskScheduleToStartTimeout                                                smithy.SchemaExtensions
-	eRegisterActivityTypeInput_defaultTaskScheduleToCloseTimeout                                                smithy.SchemaExtensions
-	eRegisterDomainInput                                                                                        smithy.SchemaExtensions
-	eRegisterDomainInput_name                                                                                   smithy.SchemaExtensions
-	eRegisterDomainInput_description                                                                            smithy.SchemaExtensions
-	eRegisterDomainInput_workflowExecutionRetentionPeriodInDays                                                 smithy.SchemaExtensions
-	eRegisterDomainInput_tags                                                                                   smithy.SchemaExtensions
-	eRegisterWorkflowTypeInput                                                                                  smithy.SchemaExtensions
-	eRegisterWorkflowTypeInput_domain                                                                           smithy.SchemaExtensions
-	eRegisterWorkflowTypeInput_name                                                                             smithy.SchemaExtensions
-	eRegisterWorkflowTypeInput_version                                                                          smithy.SchemaExtensions
-	eRegisterWorkflowTypeInput_description                                                                      smithy.SchemaExtensions
-	eRegisterWorkflowTypeInput_defaultTaskStartToCloseTimeout                                                   smithy.SchemaExtensions
-	eRegisterWorkflowTypeInput_defaultExecutionStartToCloseTimeout                                              smithy.SchemaExtensions
-	eRegisterWorkflowTypeInput_defaultTaskList                                                                  smithy.SchemaExtensions
-	eRegisterWorkflowTypeInput_defaultTaskPriority                                                              smithy.SchemaExtensions
-	eRegisterWorkflowTypeInput_defaultChildPolicy                                                               smithy.SchemaExtensions
-	eRegisterWorkflowTypeInput_defaultLambdaRole                                                                smithy.SchemaExtensions
-	eRequestCancelWorkflowExecutionInput                                                                        smithy.SchemaExtensions
-	eRequestCancelWorkflowExecutionInput_domain                                                                 smithy.SchemaExtensions
-	eRequestCancelWorkflowExecutionInput_workflowId                                                             smithy.SchemaExtensions
-	eRequestCancelWorkflowExecutionInput_runId                                                                  smithy.SchemaExtensions
-	eRespondActivityTaskCanceledInput                                                                           smithy.SchemaExtensions
-	eRespondActivityTaskCanceledInput_taskToken                                                                 smithy.SchemaExtensions
-	eRespondActivityTaskCanceledInput_details                                                                   smithy.SchemaExtensions
-	eRespondActivityTaskCompletedInput                                                                          smithy.SchemaExtensions
-	eRespondActivityTaskCompletedInput_taskToken                                                                smithy.SchemaExtensions
-	eRespondActivityTaskCompletedInput_result                                                                   smithy.SchemaExtensions
-	eRespondActivityTaskFailedInput                                                                             smithy.SchemaExtensions
-	eRespondActivityTaskFailedInput_taskToken                                                                   smithy.SchemaExtensions
-	eRespondActivityTaskFailedInput_reason                                                                      smithy.SchemaExtensions
-	eRespondActivityTaskFailedInput_details                                                                     smithy.SchemaExtensions
-	eRespondDecisionTaskCompletedInput                                                                          smithy.SchemaExtensions
-	eRespondDecisionTaskCompletedInput_taskToken                                                                smithy.SchemaExtensions
-	eRespondDecisionTaskCompletedInput_decisions                                                                smithy.SchemaExtensions
-	eRespondDecisionTaskCompletedInput_executionContext                                                         smithy.SchemaExtensions
-	eRespondDecisionTaskCompletedInput_taskList                                                                 smithy.SchemaExtensions
-	eRespondDecisionTaskCompletedInput_taskListScheduleToStartTimeout                                           smithy.SchemaExtensions
-	eSignalWorkflowExecutionInput                                                                               smithy.SchemaExtensions
-	eSignalWorkflowExecutionInput_domain                                                                        smithy.SchemaExtensions
-	eSignalWorkflowExecutionInput_workflowId                                                                    smithy.SchemaExtensions
-	eSignalWorkflowExecutionInput_runId                                                                         smithy.SchemaExtensions
-	eSignalWorkflowExecutionInput_signalName                                                                    smithy.SchemaExtensions
-	eSignalWorkflowExecutionInput_input                                                                         smithy.SchemaExtensions
-	eStartWorkflowExecutionInput                                                                                smithy.SchemaExtensions
-	eStartWorkflowExecutionInput_domain                                                                         smithy.SchemaExtensions
-	eStartWorkflowExecutionInput_workflowId                                                                     smithy.SchemaExtensions
-	eStartWorkflowExecutionInput_workflowType                                                                   smithy.SchemaExtensions
-	eStartWorkflowExecutionInput_taskList                                                                       smithy.SchemaExtensions
-	eStartWorkflowExecutionInput_taskPriority                                                                   smithy.SchemaExtensions
-	eStartWorkflowExecutionInput_input                                                                          smithy.SchemaExtensions
-	eStartWorkflowExecutionInput_executionStartToCloseTimeout                                                   smithy.SchemaExtensions
-	eStartWorkflowExecutionInput_tagList                                                                        smithy.SchemaExtensions
-	eStartWorkflowExecutionInput_taskStartToCloseTimeout                                                        smithy.SchemaExtensions
-	eStartWorkflowExecutionInput_childPolicy                                                                    smithy.SchemaExtensions
-	eStartWorkflowExecutionInput_lambdaRole                                                                     smithy.SchemaExtensions
-	eRun                                                                                                        smithy.SchemaExtensions
-	eRun_runId                                                                                                  smithy.SchemaExtensions
-	eTagResourceInput                                                                                           smithy.SchemaExtensions
-	eTagResourceInput_resourceArn                                                                               smithy.SchemaExtensions
-	eTagResourceInput_tags                                                                                      smithy.SchemaExtensions
-	eTerminateWorkflowExecutionInput                                                                            smithy.SchemaExtensions
-	eTerminateWorkflowExecutionInput_domain                                                                     smithy.SchemaExtensions
-	eTerminateWorkflowExecutionInput_workflowId                                                                 smithy.SchemaExtensions
-	eTerminateWorkflowExecutionInput_runId                                                                      smithy.SchemaExtensions
-	eTerminateWorkflowExecutionInput_reason                                                                     smithy.SchemaExtensions
-	eTerminateWorkflowExecutionInput_details                                                                    smithy.SchemaExtensions
-	eTerminateWorkflowExecutionInput_childPolicy                                                                smithy.SchemaExtensions
-	eUndeprecateActivityTypeInput                                                                               smithy.SchemaExtensions
-	eUndeprecateActivityTypeInput_domain                                                                        smithy.SchemaExtensions
-	eUndeprecateActivityTypeInput_activityType                                                                  smithy.SchemaExtensions
-	eUndeprecateDomainInput                                                                                     smithy.SchemaExtensions
-	eUndeprecateDomainInput_name                                                                                smithy.SchemaExtensions
-	eUndeprecateWorkflowTypeInput                                                                               smithy.SchemaExtensions
-	eUndeprecateWorkflowTypeInput_domain                                                                        smithy.SchemaExtensions
-	eUndeprecateWorkflowTypeInput_workflowType                                                                  smithy.SchemaExtensions
-	eUntagResourceInput                                                                                         smithy.SchemaExtensions
-	eUntagResourceInput_resourceArn                                                                             smithy.SchemaExtensions
-	eUntagResourceInput_tagKeys                                                                                 smithy.SchemaExtensions
+const ns = "com.amazonaws.swf"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCountClosedWorkflowExecutions                                  = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CountClosedWorkflowExecutions"}
-	iCountOpenWorkflowExecutions                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CountOpenWorkflowExecutions"}
-	iCountPendingActivityTasks                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CountPendingActivityTasks"}
-	iCountPendingDecisionTasks                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CountPendingDecisionTasks"}
-	iDeleteActivityType                                             = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DeleteActivityType"}
-	iDeleteWorkflowType                                             = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DeleteWorkflowType"}
-	iDeprecateActivityType                                          = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DeprecateActivityType"}
-	iDeprecateDomain                                                = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DeprecateDomain"}
-	iDeprecateWorkflowType                                          = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DeprecateWorkflowType"}
-	iDescribeActivityType                                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DescribeActivityType"}
-	iDescribeDomain                                                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DescribeDomain"}
-	iDescribeWorkflowExecution                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DescribeWorkflowExecution"}
-	iDescribeWorkflowType                                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DescribeWorkflowType"}
-	iGetWorkflowExecutionHistory                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "GetWorkflowExecutionHistory"}
-	iListActivityTypes                                              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ListActivityTypes"}
-	iListClosedWorkflowExecutions                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ListClosedWorkflowExecutions"}
-	iListDomains                                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ListDomains"}
-	iListOpenWorkflowExecutions                                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ListOpenWorkflowExecutions"}
-	iListTagsForResource                                            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ListTagsForResource"}
-	iListWorkflowTypes                                              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ListWorkflowTypes"}
-	iPollForActivityTask                                            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "PollForActivityTask"}
-	iPollForDecisionTask                                            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "PollForDecisionTask"}
-	iRecordActivityTaskHeartbeat                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RecordActivityTaskHeartbeat"}
-	iRegisterActivityType                                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RegisterActivityType"}
-	iRegisterDomain                                                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RegisterDomain"}
-	iRegisterWorkflowType                                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RegisterWorkflowType"}
-	iRequestCancelWorkflowExecution                                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RequestCancelWorkflowExecution"}
-	iRespondActivityTaskCanceled                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RespondActivityTaskCanceled"}
-	iRespondActivityTaskCompleted                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RespondActivityTaskCompleted"}
-	iRespondActivityTaskFailed                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RespondActivityTaskFailed"}
-	iRespondDecisionTaskCompleted                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RespondDecisionTaskCompleted"}
-	iSignalWorkflowExecution                                        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "SignalWorkflowExecution"}
-	iStartWorkflowExecution                                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "StartWorkflowExecution"}
-	iTagResource                                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TagResource"}
-	iTerminateWorkflowExecution                                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TerminateWorkflowExecution"}
-	iUndeprecateActivityType                                        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "UndeprecateActivityType"}
-	iUndeprecateDomain                                              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "UndeprecateDomain"}
-	iUndeprecateWorkflowType                                        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "UndeprecateWorkflowType"}
-	iUntagResource                                                  = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "UntagResource"}
-	i_SimpleWorkflowService                                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "SimpleWorkflowService"}
-	i_ActivityId                                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityId"}
-	iActivityTaskCanceledEventAttributes                            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityTaskCanceledEventAttributes"}
-	iActivityTaskCancelRequestedEventAttributes                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityTaskCancelRequestedEventAttributes"}
-	iActivityTaskCompletedEventAttributes                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityTaskCompletedEventAttributes"}
-	iActivityTaskFailedEventAttributes                              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityTaskFailedEventAttributes"}
-	iActivityTaskScheduledEventAttributes                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityTaskScheduledEventAttributes"}
-	iActivityTaskStartedEventAttributes                             = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityTaskStartedEventAttributes"}
-	iActivityTaskTimedOutEventAttributes                            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityTaskTimedOutEventAttributes"}
-	iActivityTaskTimeoutType                                        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityTaskTimeoutType"}
-	iActivityType                                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityType"}
-	iActivityTypeConfiguration                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityTypeConfiguration"}
-	iActivityTypeInfo                                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityTypeInfo"}
-	i_ActivityTypeInfoList                                          = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityTypeInfoList"}
-	i_Arn                                                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "Arn"}
-	i_Canceled                                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "Canceled"}
-	iCancelTimerDecisionAttributes                                  = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CancelTimerDecisionAttributes"}
-	iCancelTimerFailedCause                                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CancelTimerFailedCause"}
-	iCancelTimerFailedEventAttributes                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CancelTimerFailedEventAttributes"}
-	iCancelWorkflowExecutionDecisionAttributes                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CancelWorkflowExecutionDecisionAttributes"}
-	iCancelWorkflowExecutionFailedCause                             = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CancelWorkflowExecutionFailedCause"}
-	iCancelWorkflowExecutionFailedEventAttributes                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CancelWorkflowExecutionFailedEventAttributes"}
-	i_CauseMessage                                                  = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CauseMessage"}
-	iChildPolicy                                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ChildPolicy"}
-	iChildWorkflowExecutionCanceledEventAttributes                  = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ChildWorkflowExecutionCanceledEventAttributes"}
-	iChildWorkflowExecutionCompletedEventAttributes                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ChildWorkflowExecutionCompletedEventAttributes"}
-	iChildWorkflowExecutionFailedEventAttributes                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ChildWorkflowExecutionFailedEventAttributes"}
-	iChildWorkflowExecutionStartedEventAttributes                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ChildWorkflowExecutionStartedEventAttributes"}
-	iChildWorkflowExecutionTerminatedEventAttributes                = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ChildWorkflowExecutionTerminatedEventAttributes"}
-	iChildWorkflowExecutionTimedOutEventAttributes                  = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ChildWorkflowExecutionTimedOutEventAttributes"}
-	iCloseStatus                                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CloseStatus"}
-	iCloseStatusFilter                                              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CloseStatusFilter"}
-	iCompleteWorkflowExecutionDecisionAttributes                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CompleteWorkflowExecutionDecisionAttributes"}
-	iCompleteWorkflowExecutionFailedCause                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CompleteWorkflowExecutionFailedCause"}
-	iCompleteWorkflowExecutionFailedEventAttributes                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CompleteWorkflowExecutionFailedEventAttributes"}
-	iContinueAsNewWorkflowExecutionDecisionAttributes               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ContinueAsNewWorkflowExecutionDecisionAttributes"}
-	iContinueAsNewWorkflowExecutionFailedCause                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ContinueAsNewWorkflowExecutionFailedCause"}
-	iContinueAsNewWorkflowExecutionFailedEventAttributes            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ContinueAsNewWorkflowExecutionFailedEventAttributes"}
-	i_Count                                                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "Count"}
-	i_Data                                                          = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "Data"}
-	iDecision                                                       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "Decision"}
-	i_DecisionList                                                  = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DecisionList"}
-	iDecisionTaskCompletedEventAttributes                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DecisionTaskCompletedEventAttributes"}
-	iDecisionTaskScheduledEventAttributes                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DecisionTaskScheduledEventAttributes"}
-	iDecisionTaskStartedEventAttributes                             = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DecisionTaskStartedEventAttributes"}
-	iDecisionTaskTimedOutEventAttributes                            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DecisionTaskTimedOutEventAttributes"}
-	iDecisionTaskTimeoutType                                        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DecisionTaskTimeoutType"}
-	iDecisionType                                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DecisionType"}
-	iDefaultUndefinedFault                                          = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DefaultUndefinedFault"}
-	i_Description                                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "Description"}
-	iDomainAlreadyExistsFault                                       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DomainAlreadyExistsFault"}
-	iDomainConfiguration                                            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DomainConfiguration"}
-	iDomainDeprecatedFault                                          = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DomainDeprecatedFault"}
-	iDomainInfo                                                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DomainInfo"}
-	i_DomainInfoList                                                = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DomainInfoList"}
-	i_DomainName                                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DomainName"}
-	i_DurationInDays                                                = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DurationInDays"}
-	i_DurationInSeconds                                             = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DurationInSeconds"}
-	i_DurationInSecondsOptional                                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DurationInSecondsOptional"}
-	i_ErrorMessage                                                  = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ErrorMessage"}
-	i_EventId                                                       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "EventId"}
-	iEventType                                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "EventType"}
-	iExecutionStatus                                                = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ExecutionStatus"}
-	iExecutionTimeFilter                                            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ExecutionTimeFilter"}
-	iExternalWorkflowExecutionCancelRequestedEventAttributes        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ExternalWorkflowExecutionCancelRequestedEventAttributes"}
-	iExternalWorkflowExecutionSignaledEventAttributes               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ExternalWorkflowExecutionSignaledEventAttributes"}
-	i_FailureReason                                                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "FailureReason"}
-	iFailWorkflowExecutionDecisionAttributes                        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "FailWorkflowExecutionDecisionAttributes"}
-	iFailWorkflowExecutionFailedCause                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "FailWorkflowExecutionFailedCause"}
-	iFailWorkflowExecutionFailedEventAttributes                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "FailWorkflowExecutionFailedEventAttributes"}
-	i_FunctionId                                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "FunctionId"}
-	i_FunctionInput                                                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "FunctionInput"}
-	i_FunctionName                                                  = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "FunctionName"}
-	iHistoryEvent                                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "HistoryEvent"}
-	i_HistoryEventList                                              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "HistoryEventList"}
-	i_Identity                                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "Identity"}
-	iLambdaFunctionCompletedEventAttributes                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "LambdaFunctionCompletedEventAttributes"}
-	iLambdaFunctionFailedEventAttributes                            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "LambdaFunctionFailedEventAttributes"}
-	iLambdaFunctionScheduledEventAttributes                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "LambdaFunctionScheduledEventAttributes"}
-	iLambdaFunctionStartedEventAttributes                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "LambdaFunctionStartedEventAttributes"}
-	iLambdaFunctionTimedOutEventAttributes                          = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "LambdaFunctionTimedOutEventAttributes"}
-	iLambdaFunctionTimeoutType                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "LambdaFunctionTimeoutType"}
-	i_LimitedData                                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "LimitedData"}
-	iLimitExceededFault                                             = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "LimitExceededFault"}
-	i_MarkerName                                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "MarkerName"}
-	iMarkerRecordedEventAttributes                                  = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "MarkerRecordedEventAttributes"}
-	i_Name                                                          = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "Name"}
-	i_OpenDecisionTasksCount                                        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "OpenDecisionTasksCount"}
-	iOperationNotPermittedFault                                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "OperationNotPermittedFault"}
-	i_PageSize                                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "PageSize"}
-	i_PageToken                                                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "PageToken"}
-	iRecordMarkerDecisionAttributes                                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RecordMarkerDecisionAttributes"}
-	iRecordMarkerFailedCause                                        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RecordMarkerFailedCause"}
-	iRecordMarkerFailedEventAttributes                              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RecordMarkerFailedEventAttributes"}
-	iRegistrationStatus                                             = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RegistrationStatus"}
-	iRequestCancelActivityTaskDecisionAttributes                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RequestCancelActivityTaskDecisionAttributes"}
-	iRequestCancelActivityTaskFailedCause                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RequestCancelActivityTaskFailedCause"}
-	iRequestCancelActivityTaskFailedEventAttributes                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RequestCancelActivityTaskFailedEventAttributes"}
-	iRequestCancelExternalWorkflowExecutionDecisionAttributes       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RequestCancelExternalWorkflowExecutionDecisionAttributes"}
-	iRequestCancelExternalWorkflowExecutionFailedCause              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RequestCancelExternalWorkflowExecutionFailedCause"}
-	iRequestCancelExternalWorkflowExecutionFailedEventAttributes    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RequestCancelExternalWorkflowExecutionFailedEventAttributes"}
-	iRequestCancelExternalWorkflowExecutionInitiatedEventAttributes = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RequestCancelExternalWorkflowExecutionInitiatedEventAttributes"}
-	iResourceTag                                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ResourceTag"}
-	i_ResourceTagKey                                                = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ResourceTagKey"}
-	i_ResourceTagKeyList                                            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ResourceTagKeyList"}
-	i_ResourceTagList                                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ResourceTagList"}
-	i_ResourceTagValue                                              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ResourceTagValue"}
-	i_ReverseOrder                                                  = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ReverseOrder"}
-	iScheduleActivityTaskDecisionAttributes                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ScheduleActivityTaskDecisionAttributes"}
-	iScheduleActivityTaskFailedCause                                = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ScheduleActivityTaskFailedCause"}
-	iScheduleActivityTaskFailedEventAttributes                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ScheduleActivityTaskFailedEventAttributes"}
-	iScheduleLambdaFunctionDecisionAttributes                       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ScheduleLambdaFunctionDecisionAttributes"}
-	iScheduleLambdaFunctionFailedCause                              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ScheduleLambdaFunctionFailedCause"}
-	iScheduleLambdaFunctionFailedEventAttributes                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ScheduleLambdaFunctionFailedEventAttributes"}
-	iSignalExternalWorkflowExecutionDecisionAttributes              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "SignalExternalWorkflowExecutionDecisionAttributes"}
-	iSignalExternalWorkflowExecutionFailedCause                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "SignalExternalWorkflowExecutionFailedCause"}
-	iSignalExternalWorkflowExecutionFailedEventAttributes           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "SignalExternalWorkflowExecutionFailedEventAttributes"}
-	iSignalExternalWorkflowExecutionInitiatedEventAttributes        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "SignalExternalWorkflowExecutionInitiatedEventAttributes"}
-	i_SignalName                                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "SignalName"}
-	i_StartAtPreviousStartedEvent                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "StartAtPreviousStartedEvent"}
-	iStartChildWorkflowExecutionDecisionAttributes                  = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "StartChildWorkflowExecutionDecisionAttributes"}
-	iStartChildWorkflowExecutionFailedCause                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "StartChildWorkflowExecutionFailedCause"}
-	iStartChildWorkflowExecutionFailedEventAttributes               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "StartChildWorkflowExecutionFailedEventAttributes"}
-	iStartChildWorkflowExecutionInitiatedEventAttributes            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "StartChildWorkflowExecutionInitiatedEventAttributes"}
-	iStartLambdaFunctionFailedCause                                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "StartLambdaFunctionFailedCause"}
-	iStartLambdaFunctionFailedEventAttributes                       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "StartLambdaFunctionFailedEventAttributes"}
-	iStartTimerDecisionAttributes                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "StartTimerDecisionAttributes"}
-	iStartTimerFailedCause                                          = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "StartTimerFailedCause"}
-	iStartTimerFailedEventAttributes                                = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "StartTimerFailedEventAttributes"}
-	i_Tag                                                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "Tag"}
-	iTagFilter                                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TagFilter"}
-	i_TagList                                                       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TagList"}
-	iTaskList                                                       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TaskList"}
-	i_TaskPriority                                                  = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TaskPriority"}
-	i_TaskToken                                                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TaskToken"}
-	i_TerminateReason                                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TerminateReason"}
-	iTimerCanceledEventAttributes                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TimerCanceledEventAttributes"}
-	iTimerFiredEventAttributes                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TimerFiredEventAttributes"}
-	i_TimerId                                                       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TimerId"}
-	iTimerStartedEventAttributes                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TimerStartedEventAttributes"}
-	i_Timestamp                                                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "Timestamp"}
-	iTooManyTagsFault                                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TooManyTagsFault"}
-	i_Truncated                                                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "Truncated"}
-	iTypeAlreadyExistsFault                                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TypeAlreadyExistsFault"}
-	iTypeDeprecatedFault                                            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TypeDeprecatedFault"}
-	iTypeNotDeprecatedFault                                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TypeNotDeprecatedFault"}
-	iUnknownResourceFault                                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "UnknownResourceFault"}
-	i_Version                                                       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "Version"}
-	i_VersionOptional                                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "VersionOptional"}
-	iWorkflowExecution                                              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecution"}
-	iWorkflowExecutionAlreadyStartedFault                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionAlreadyStartedFault"}
-	iWorkflowExecutionCanceledEventAttributes                       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionCanceledEventAttributes"}
-	iWorkflowExecutionCancelRequestedCause                          = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionCancelRequestedCause"}
-	iWorkflowExecutionCancelRequestedEventAttributes                = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionCancelRequestedEventAttributes"}
-	iWorkflowExecutionCompletedEventAttributes                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionCompletedEventAttributes"}
-	iWorkflowExecutionConfiguration                                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionConfiguration"}
-	iWorkflowExecutionContinuedAsNewEventAttributes                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionContinuedAsNewEventAttributes"}
-	iWorkflowExecutionFailedEventAttributes                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionFailedEventAttributes"}
-	iWorkflowExecutionFilter                                        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionFilter"}
-	iWorkflowExecutionInfo                                          = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionInfo"}
-	i_WorkflowExecutionInfoList                                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionInfoList"}
-	iWorkflowExecutionOpenCounts                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionOpenCounts"}
-	iWorkflowExecutionSignaledEventAttributes                       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionSignaledEventAttributes"}
-	iWorkflowExecutionStartedEventAttributes                        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionStartedEventAttributes"}
-	iWorkflowExecutionTerminatedCause                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionTerminatedCause"}
-	iWorkflowExecutionTerminatedEventAttributes                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionTerminatedEventAttributes"}
-	iWorkflowExecutionTimedOutEventAttributes                       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionTimedOutEventAttributes"}
-	iWorkflowExecutionTimeoutType                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionTimeoutType"}
-	i_WorkflowId                                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowId"}
-	i_WorkflowRunId                                                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowRunId"}
-	i_WorkflowRunIdOptional                                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowRunIdOptional"}
-	iWorkflowType                                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowType"}
-	iWorkflowTypeConfiguration                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowTypeConfiguration"}
-	iWorkflowTypeFilter                                             = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowTypeFilter"}
-	iWorkflowTypeInfo                                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowTypeInfo"}
-	i_WorkflowTypeInfoList                                          = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowTypeInfoList"}
-	iCountClosedWorkflowExecutionsInput                             = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CountClosedWorkflowExecutionsInput"}
-	iWorkflowExecutionCount                                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionCount"}
-	iCountOpenWorkflowExecutionsInput                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CountOpenWorkflowExecutionsInput"}
-	iCountPendingActivityTasksInput                                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CountPendingActivityTasksInput"}
-	iPendingTaskCount                                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "PendingTaskCount"}
-	iCountPendingDecisionTasksInput                                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "CountPendingDecisionTasksInput"}
-	iDeleteActivityTypeInput                                        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DeleteActivityTypeInput"}
-	iDeleteWorkflowTypeInput                                        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DeleteWorkflowTypeInput"}
-	iDeprecateActivityTypeInput                                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DeprecateActivityTypeInput"}
-	iDeprecateDomainInput                                           = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DeprecateDomainInput"}
-	iDeprecateWorkflowTypeInput                                     = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DeprecateWorkflowTypeInput"}
-	iDescribeActivityTypeInput                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DescribeActivityTypeInput"}
-	iActivityTypeDetail                                             = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityTypeDetail"}
-	iDescribeDomainInput                                            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DescribeDomainInput"}
-	iDomainDetail                                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DomainDetail"}
-	iDescribeWorkflowExecutionInput                                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DescribeWorkflowExecutionInput"}
-	iWorkflowExecutionDetail                                        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionDetail"}
-	iDescribeWorkflowTypeInput                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DescribeWorkflowTypeInput"}
-	iWorkflowTypeDetail                                             = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowTypeDetail"}
-	iGetWorkflowExecutionHistoryInput                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "GetWorkflowExecutionHistoryInput"}
-	iHistory                                                        = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "History"}
-	iListActivityTypesInput                                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ListActivityTypesInput"}
-	iActivityTypeInfos                                              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityTypeInfos"}
-	iListClosedWorkflowExecutionsInput                              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ListClosedWorkflowExecutionsInput"}
-	iWorkflowExecutionInfos                                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowExecutionInfos"}
-	iListDomainsInput                                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ListDomainsInput"}
-	iDomainInfos                                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DomainInfos"}
-	iListOpenWorkflowExecutionsInput                                = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ListOpenWorkflowExecutionsInput"}
-	iListTagsForResourceInput                                       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ListTagsForResourceOutput"}
-	iListWorkflowTypesInput                                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ListWorkflowTypesInput"}
-	iWorkflowTypeInfos                                              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "WorkflowTypeInfos"}
-	iPollForActivityTaskInput                                       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "PollForActivityTaskInput"}
-	iActivityTask                                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityTask"}
-	iPollForDecisionTaskInput                                       = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "PollForDecisionTaskInput"}
-	iDecisionTask                                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "DecisionTask"}
-	iRecordActivityTaskHeartbeatInput                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RecordActivityTaskHeartbeatInput"}
-	iActivityTaskStatus                                             = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "ActivityTaskStatus"}
-	iRegisterActivityTypeInput                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RegisterActivityTypeInput"}
-	iRegisterDomainInput                                            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RegisterDomainInput"}
-	iRegisterWorkflowTypeInput                                      = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RegisterWorkflowTypeInput"}
-	iRequestCancelWorkflowExecutionInput                            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RequestCancelWorkflowExecutionInput"}
-	iRespondActivityTaskCanceledInput                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RespondActivityTaskCanceledInput"}
-	iRespondActivityTaskCompletedInput                              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RespondActivityTaskCompletedInput"}
-	iRespondActivityTaskFailedInput                                 = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RespondActivityTaskFailedInput"}
-	iRespondDecisionTaskCompletedInput                              = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "RespondDecisionTaskCompletedInput"}
-	iSignalWorkflowExecutionInput                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "SignalWorkflowExecutionInput"}
-	iStartWorkflowExecutionInput                                    = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "StartWorkflowExecutionInput"}
-	iRun                                                            = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "Run"}
-	iTagResourceInput                                               = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TagResourceInput"}
-	iTerminateWorkflowExecutionInput                                = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "TerminateWorkflowExecutionInput"}
-	iUndeprecateActivityTypeInput                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "UndeprecateActivityTypeInput"}
-	iUndeprecateDomainInput                                         = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "UndeprecateDomainInput"}
-	iUndeprecateWorkflowTypeInput                                   = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "UndeprecateWorkflowTypeInput"}
-	iUntagResourceInput                                             = smithy.ShapeName{Namespace: "com.amazonaws.swf", Name: "UntagResourceInput"}
-	pUnit                                                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://swf.amazonaws.com/doc/2012-01-25"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mActivityTaskCanceledEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityTaskCanceledEventAttributes_details, &sActivityTaskCanceledEventAttributes_scheduledEventId, &sActivityTaskCanceledEventAttributes_startedEventId, &sActivityTaskCanceledEventAttributes_latestCancelRequestedEventId}}
-var mActivityTaskCancelRequestedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityTaskCancelRequestedEventAttributes_decisionTaskCompletedEventId, &sActivityTaskCancelRequestedEventAttributes_activityId}}
-var mActivityTaskCompletedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityTaskCompletedEventAttributes_result, &sActivityTaskCompletedEventAttributes_scheduledEventId, &sActivityTaskCompletedEventAttributes_startedEventId}}
-var mActivityTaskFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityTaskFailedEventAttributes_reason, &sActivityTaskFailedEventAttributes_details, &sActivityTaskFailedEventAttributes_scheduledEventId, &sActivityTaskFailedEventAttributes_startedEventId}}
-var mActivityTaskScheduledEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityTaskScheduledEventAttributes_activityType, &sActivityTaskScheduledEventAttributes_activityId, &sActivityTaskScheduledEventAttributes_input, &sActivityTaskScheduledEventAttributes_control, &sActivityTaskScheduledEventAttributes_scheduleToStartTimeout, &sActivityTaskScheduledEventAttributes_scheduleToCloseTimeout, &sActivityTaskScheduledEventAttributes_startToCloseTimeout, &sActivityTaskScheduledEventAttributes_taskList, &sActivityTaskScheduledEventAttributes_taskPriority, &sActivityTaskScheduledEventAttributes_decisionTaskCompletedEventId, &sActivityTaskScheduledEventAttributes_heartbeatTimeout}, Hash: &hActivityTaskScheduledEventAttributes}
-var mActivityTaskStartedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityTaskStartedEventAttributes_identity, &sActivityTaskStartedEventAttributes_scheduledEventId}}
-var mActivityTaskTimedOutEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityTaskTimedOutEventAttributes_timeoutType, &sActivityTaskTimedOutEventAttributes_scheduledEventId, &sActivityTaskTimedOutEventAttributes_startedEventId, &sActivityTaskTimedOutEventAttributes_details}}
-var mActivityTaskTimeoutType = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityTaskTimeoutType_START_TO_CLOSE, &sActivityTaskTimeoutType_SCHEDULE_TO_START, &sActivityTaskTimeoutType_SCHEDULE_TO_CLOSE, &sActivityTaskTimeoutType_HEARTBEAT}}
-var mActivityType = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityType_name, &sActivityType_version}}
-var mActivityTypeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityTypeConfiguration_defaultTaskStartToCloseTimeout, &sActivityTypeConfiguration_defaultTaskHeartbeatTimeout, &sActivityTypeConfiguration_defaultTaskList, &sActivityTypeConfiguration_defaultTaskPriority, &sActivityTypeConfiguration_defaultTaskScheduleToStartTimeout, &sActivityTypeConfiguration_defaultTaskScheduleToCloseTimeout}}
-var mActivityTypeInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityTypeInfo_activityType, &sActivityTypeInfo_status, &sActivityTypeInfo_description, &sActivityTypeInfo_creationDate, &sActivityTypeInfo_deprecationDate}}
-var m_ActivityTypeInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActivityTypeInfoList_member}}
-var mCancelTimerDecisionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelTimerDecisionAttributes_timerId}}
-var mCancelTimerFailedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelTimerFailedCause_TIMER_ID_UNKNOWN, &sCancelTimerFailedCause_OPERATION_NOT_PERMITTED}}
-var mCancelTimerFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelTimerFailedEventAttributes_timerId, &sCancelTimerFailedEventAttributes_cause, &sCancelTimerFailedEventAttributes_decisionTaskCompletedEventId}}
-var mCancelWorkflowExecutionDecisionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelWorkflowExecutionDecisionAttributes_details}}
-var mCancelWorkflowExecutionFailedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelWorkflowExecutionFailedCause_UNHANDLED_DECISION, &sCancelWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED}}
-var mCancelWorkflowExecutionFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelWorkflowExecutionFailedEventAttributes_cause, &sCancelWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId}}
-var mChildPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sChildPolicy_TERMINATE, &sChildPolicy_REQUEST_CANCEL, &sChildPolicy_ABANDON}}
-var mChildWorkflowExecutionCanceledEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sChildWorkflowExecutionCanceledEventAttributes_workflowExecution, &sChildWorkflowExecutionCanceledEventAttributes_workflowType, &sChildWorkflowExecutionCanceledEventAttributes_details, &sChildWorkflowExecutionCanceledEventAttributes_initiatedEventId, &sChildWorkflowExecutionCanceledEventAttributes_startedEventId}}
-var mChildWorkflowExecutionCompletedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sChildWorkflowExecutionCompletedEventAttributes_workflowExecution, &sChildWorkflowExecutionCompletedEventAttributes_workflowType, &sChildWorkflowExecutionCompletedEventAttributes_result, &sChildWorkflowExecutionCompletedEventAttributes_initiatedEventId, &sChildWorkflowExecutionCompletedEventAttributes_startedEventId}}
-var mChildWorkflowExecutionFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sChildWorkflowExecutionFailedEventAttributes_workflowExecution, &sChildWorkflowExecutionFailedEventAttributes_workflowType, &sChildWorkflowExecutionFailedEventAttributes_reason, &sChildWorkflowExecutionFailedEventAttributes_details, &sChildWorkflowExecutionFailedEventAttributes_initiatedEventId, &sChildWorkflowExecutionFailedEventAttributes_startedEventId}}
-var mChildWorkflowExecutionStartedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sChildWorkflowExecutionStartedEventAttributes_workflowExecution, &sChildWorkflowExecutionStartedEventAttributes_workflowType, &sChildWorkflowExecutionStartedEventAttributes_initiatedEventId}}
-var mChildWorkflowExecutionTerminatedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sChildWorkflowExecutionTerminatedEventAttributes_workflowExecution, &sChildWorkflowExecutionTerminatedEventAttributes_workflowType, &sChildWorkflowExecutionTerminatedEventAttributes_initiatedEventId, &sChildWorkflowExecutionTerminatedEventAttributes_startedEventId}}
-var mChildWorkflowExecutionTimedOutEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sChildWorkflowExecutionTimedOutEventAttributes_workflowExecution, &sChildWorkflowExecutionTimedOutEventAttributes_workflowType, &sChildWorkflowExecutionTimedOutEventAttributes_timeoutType, &sChildWorkflowExecutionTimedOutEventAttributes_initiatedEventId, &sChildWorkflowExecutionTimedOutEventAttributes_startedEventId}}
-var mCloseStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCloseStatus_COMPLETED, &sCloseStatus_FAILED, &sCloseStatus_CANCELED, &sCloseStatus_TERMINATED, &sCloseStatus_CONTINUED_AS_NEW, &sCloseStatus_TIMED_OUT}}
-var mCloseStatusFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sCloseStatusFilter_status}}
-var mCompleteWorkflowExecutionDecisionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sCompleteWorkflowExecutionDecisionAttributes_result}}
-var mCompleteWorkflowExecutionFailedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sCompleteWorkflowExecutionFailedCause_UNHANDLED_DECISION, &sCompleteWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED}}
-var mCompleteWorkflowExecutionFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sCompleteWorkflowExecutionFailedEventAttributes_cause, &sCompleteWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId}}
-var mContinueAsNewWorkflowExecutionDecisionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sContinueAsNewWorkflowExecutionDecisionAttributes_input, &sContinueAsNewWorkflowExecutionDecisionAttributes_executionStartToCloseTimeout, &sContinueAsNewWorkflowExecutionDecisionAttributes_taskList, &sContinueAsNewWorkflowExecutionDecisionAttributes_taskPriority, &sContinueAsNewWorkflowExecutionDecisionAttributes_taskStartToCloseTimeout, &sContinueAsNewWorkflowExecutionDecisionAttributes_childPolicy, &sContinueAsNewWorkflowExecutionDecisionAttributes_tagList, &sContinueAsNewWorkflowExecutionDecisionAttributes_workflowTypeVersion, &sContinueAsNewWorkflowExecutionDecisionAttributes_lambdaRole}, Hash: &hContinueAsNewWorkflowExecutionDecisionAttributes}
-var mContinueAsNewWorkflowExecutionFailedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sContinueAsNewWorkflowExecutionFailedCause_UNHANDLED_DECISION, &sContinueAsNewWorkflowExecutionFailedCause_WORKFLOW_TYPE_DEPRECATED, &sContinueAsNewWorkflowExecutionFailedCause_WORKFLOW_TYPE_DOES_NOT_EXIST, &sContinueAsNewWorkflowExecutionFailedCause_DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED, &sContinueAsNewWorkflowExecutionFailedCause_DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED, &sContinueAsNewWorkflowExecutionFailedCause_DEFAULT_TASK_LIST_UNDEFINED, &sContinueAsNewWorkflowExecutionFailedCause_DEFAULT_CHILD_POLICY_UNDEFINED, &sContinueAsNewWorkflowExecutionFailedCause_CONTINUE_AS_NEW_WORKFLOW_EXECUTION_RATE_EXCEEDED, &sContinueAsNewWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED}, Hash: &hContinueAsNewWorkflowExecutionFailedCause}
-var mContinueAsNewWorkflowExecutionFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sContinueAsNewWorkflowExecutionFailedEventAttributes_cause, &sContinueAsNewWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId}}
-var mDecision = smithy.SchemaMembers{List: []*smithy.Schema{&sDecision_decisionType, &sDecision_scheduleActivityTaskDecisionAttributes, &sDecision_requestCancelActivityTaskDecisionAttributes, &sDecision_completeWorkflowExecutionDecisionAttributes, &sDecision_failWorkflowExecutionDecisionAttributes, &sDecision_cancelWorkflowExecutionDecisionAttributes, &sDecision_continueAsNewWorkflowExecutionDecisionAttributes, &sDecision_recordMarkerDecisionAttributes, &sDecision_startTimerDecisionAttributes, &sDecision_cancelTimerDecisionAttributes, &sDecision_signalExternalWorkflowExecutionDecisionAttributes, &sDecision_requestCancelExternalWorkflowExecutionDecisionAttributes, &sDecision_startChildWorkflowExecutionDecisionAttributes, &sDecision_scheduleLambdaFunctionDecisionAttributes}, Hash: &hDecision}
-var m_DecisionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DecisionList_member}}
-var mDecisionTaskCompletedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sDecisionTaskCompletedEventAttributes_executionContext, &sDecisionTaskCompletedEventAttributes_scheduledEventId, &sDecisionTaskCompletedEventAttributes_startedEventId, &sDecisionTaskCompletedEventAttributes_taskList, &sDecisionTaskCompletedEventAttributes_taskListScheduleToStartTimeout}}
-var mDecisionTaskScheduledEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sDecisionTaskScheduledEventAttributes_taskList, &sDecisionTaskScheduledEventAttributes_taskPriority, &sDecisionTaskScheduledEventAttributes_startToCloseTimeout, &sDecisionTaskScheduledEventAttributes_scheduleToStartTimeout}}
-var mDecisionTaskStartedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sDecisionTaskStartedEventAttributes_identity, &sDecisionTaskStartedEventAttributes_scheduledEventId}}
-var mDecisionTaskTimedOutEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sDecisionTaskTimedOutEventAttributes_timeoutType, &sDecisionTaskTimedOutEventAttributes_scheduledEventId, &sDecisionTaskTimedOutEventAttributes_startedEventId}}
-var mDecisionTaskTimeoutType = smithy.SchemaMembers{List: []*smithy.Schema{&sDecisionTaskTimeoutType_START_TO_CLOSE, &sDecisionTaskTimeoutType_SCHEDULE_TO_START}}
-var mDecisionType = smithy.SchemaMembers{List: []*smithy.Schema{&sDecisionType_ScheduleActivityTask, &sDecisionType_RequestCancelActivityTask, &sDecisionType_CompleteWorkflowExecution, &sDecisionType_FailWorkflowExecution, &sDecisionType_CancelWorkflowExecution, &sDecisionType_ContinueAsNewWorkflowExecution, &sDecisionType_RecordMarker, &sDecisionType_StartTimer, &sDecisionType_CancelTimer, &sDecisionType_SignalExternalWorkflowExecution, &sDecisionType_RequestCancelExternalWorkflowExecution, &sDecisionType_StartChildWorkflowExecution, &sDecisionType_ScheduleLambdaFunction}, Hash: &hDecisionType}
-var mDefaultUndefinedFault = smithy.SchemaMembers{List: []*smithy.Schema{&sDefaultUndefinedFault_message}}
-var mDomainAlreadyExistsFault = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainAlreadyExistsFault_message}}
-var mDomainConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainConfiguration_workflowExecutionRetentionPeriodInDays}}
-var mDomainDeprecatedFault = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainDeprecatedFault_message}}
-var mDomainInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainInfo_name, &sDomainInfo_status, &sDomainInfo_description, &sDomainInfo_arn}}
-var m_DomainInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainInfoList_member}}
-var mEventType = smithy.SchemaMembers{List: []*smithy.Schema{&sEventType_WorkflowExecutionStarted, &sEventType_WorkflowExecutionCancelRequested, &sEventType_WorkflowExecutionCompleted, &sEventType_CompleteWorkflowExecutionFailed, &sEventType_WorkflowExecutionFailed, &sEventType_FailWorkflowExecutionFailed, &sEventType_WorkflowExecutionTimedOut, &sEventType_WorkflowExecutionCanceled, &sEventType_CancelWorkflowExecutionFailed, &sEventType_WorkflowExecutionContinuedAsNew, &sEventType_ContinueAsNewWorkflowExecutionFailed, &sEventType_WorkflowExecutionTerminated, &sEventType_DecisionTaskScheduled, &sEventType_DecisionTaskStarted, &sEventType_DecisionTaskCompleted, &sEventType_DecisionTaskTimedOut, &sEventType_ActivityTaskScheduled, &sEventType_ScheduleActivityTaskFailed, &sEventType_ActivityTaskStarted, &sEventType_ActivityTaskCompleted, &sEventType_ActivityTaskFailed, &sEventType_ActivityTaskTimedOut, &sEventType_ActivityTaskCanceled, &sEventType_ActivityTaskCancelRequested, &sEventType_RequestCancelActivityTaskFailed, &sEventType_WorkflowExecutionSignaled, &sEventType_MarkerRecorded, &sEventType_RecordMarkerFailed, &sEventType_TimerStarted, &sEventType_StartTimerFailed, &sEventType_TimerFired, &sEventType_TimerCanceled, &sEventType_CancelTimerFailed, &sEventType_StartChildWorkflowExecutionInitiated, &sEventType_StartChildWorkflowExecutionFailed, &sEventType_ChildWorkflowExecutionStarted, &sEventType_ChildWorkflowExecutionCompleted, &sEventType_ChildWorkflowExecutionFailed, &sEventType_ChildWorkflowExecutionTimedOut, &sEventType_ChildWorkflowExecutionCanceled, &sEventType_ChildWorkflowExecutionTerminated, &sEventType_SignalExternalWorkflowExecutionInitiated, &sEventType_SignalExternalWorkflowExecutionFailed, &sEventType_ExternalWorkflowExecutionSignaled, &sEventType_RequestCancelExternalWorkflowExecutionInitiated, &sEventType_RequestCancelExternalWorkflowExecutionFailed, &sEventType_ExternalWorkflowExecutionCancelRequested, &sEventType_LambdaFunctionScheduled, &sEventType_LambdaFunctionStarted, &sEventType_LambdaFunctionCompleted, &sEventType_LambdaFunctionFailed, &sEventType_LambdaFunctionTimedOut, &sEventType_ScheduleLambdaFunctionFailed, &sEventType_StartLambdaFunctionFailed}, Hash: &hEventType}
-var mExecutionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sExecutionStatus_OPEN, &sExecutionStatus_CLOSED}}
-var mExecutionTimeFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sExecutionTimeFilter_oldestDate, &sExecutionTimeFilter_latestDate}}
-var mExternalWorkflowExecutionCancelRequestedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sExternalWorkflowExecutionCancelRequestedEventAttributes_workflowExecution, &sExternalWorkflowExecutionCancelRequestedEventAttributes_initiatedEventId}}
-var mExternalWorkflowExecutionSignaledEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sExternalWorkflowExecutionSignaledEventAttributes_workflowExecution, &sExternalWorkflowExecutionSignaledEventAttributes_initiatedEventId}}
-var mFailWorkflowExecutionDecisionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sFailWorkflowExecutionDecisionAttributes_reason, &sFailWorkflowExecutionDecisionAttributes_details}}
-var mFailWorkflowExecutionFailedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sFailWorkflowExecutionFailedCause_UNHANDLED_DECISION, &sFailWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED}}
-var mFailWorkflowExecutionFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sFailWorkflowExecutionFailedEventAttributes_cause, &sFailWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId}}
-var mHistoryEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sHistoryEvent_eventTimestamp, &sHistoryEvent_eventType, &sHistoryEvent_eventId, &sHistoryEvent_workflowExecutionStartedEventAttributes, &sHistoryEvent_workflowExecutionCompletedEventAttributes, &sHistoryEvent_completeWorkflowExecutionFailedEventAttributes, &sHistoryEvent_workflowExecutionFailedEventAttributes, &sHistoryEvent_failWorkflowExecutionFailedEventAttributes, &sHistoryEvent_workflowExecutionTimedOutEventAttributes, &sHistoryEvent_workflowExecutionCanceledEventAttributes, &sHistoryEvent_cancelWorkflowExecutionFailedEventAttributes, &sHistoryEvent_workflowExecutionContinuedAsNewEventAttributes, &sHistoryEvent_continueAsNewWorkflowExecutionFailedEventAttributes, &sHistoryEvent_workflowExecutionTerminatedEventAttributes, &sHistoryEvent_workflowExecutionCancelRequestedEventAttributes, &sHistoryEvent_decisionTaskScheduledEventAttributes, &sHistoryEvent_decisionTaskStartedEventAttributes, &sHistoryEvent_decisionTaskCompletedEventAttributes, &sHistoryEvent_decisionTaskTimedOutEventAttributes, &sHistoryEvent_activityTaskScheduledEventAttributes, &sHistoryEvent_activityTaskStartedEventAttributes, &sHistoryEvent_activityTaskCompletedEventAttributes, &sHistoryEvent_activityTaskFailedEventAttributes, &sHistoryEvent_activityTaskTimedOutEventAttributes, &sHistoryEvent_activityTaskCanceledEventAttributes, &sHistoryEvent_activityTaskCancelRequestedEventAttributes, &sHistoryEvent_workflowExecutionSignaledEventAttributes, &sHistoryEvent_markerRecordedEventAttributes, &sHistoryEvent_recordMarkerFailedEventAttributes, &sHistoryEvent_timerStartedEventAttributes, &sHistoryEvent_timerFiredEventAttributes, &sHistoryEvent_timerCanceledEventAttributes, &sHistoryEvent_startChildWorkflowExecutionInitiatedEventAttributes, &sHistoryEvent_childWorkflowExecutionStartedEventAttributes, &sHistoryEvent_childWorkflowExecutionCompletedEventAttributes, &sHistoryEvent_childWorkflowExecutionFailedEventAttributes, &sHistoryEvent_childWorkflowExecutionTimedOutEventAttributes, &sHistoryEvent_childWorkflowExecutionCanceledEventAttributes, &sHistoryEvent_childWorkflowExecutionTerminatedEventAttributes, &sHistoryEvent_signalExternalWorkflowExecutionInitiatedEventAttributes, &sHistoryEvent_externalWorkflowExecutionSignaledEventAttributes, &sHistoryEvent_signalExternalWorkflowExecutionFailedEventAttributes, &sHistoryEvent_externalWorkflowExecutionCancelRequestedEventAttributes, &sHistoryEvent_requestCancelExternalWorkflowExecutionInitiatedEventAttributes, &sHistoryEvent_requestCancelExternalWorkflowExecutionFailedEventAttributes, &sHistoryEvent_scheduleActivityTaskFailedEventAttributes, &sHistoryEvent_requestCancelActivityTaskFailedEventAttributes, &sHistoryEvent_startTimerFailedEventAttributes, &sHistoryEvent_cancelTimerFailedEventAttributes, &sHistoryEvent_startChildWorkflowExecutionFailedEventAttributes, &sHistoryEvent_lambdaFunctionScheduledEventAttributes, &sHistoryEvent_lambdaFunctionStartedEventAttributes, &sHistoryEvent_lambdaFunctionCompletedEventAttributes, &sHistoryEvent_lambdaFunctionFailedEventAttributes, &sHistoryEvent_lambdaFunctionTimedOutEventAttributes, &sHistoryEvent_scheduleLambdaFunctionFailedEventAttributes, &sHistoryEvent_startLambdaFunctionFailedEventAttributes}, Hash: &hHistoryEvent}
-var m_HistoryEventList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HistoryEventList_member}}
-var mLambdaFunctionCompletedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sLambdaFunctionCompletedEventAttributes_scheduledEventId, &sLambdaFunctionCompletedEventAttributes_startedEventId, &sLambdaFunctionCompletedEventAttributes_result}}
-var mLambdaFunctionFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sLambdaFunctionFailedEventAttributes_scheduledEventId, &sLambdaFunctionFailedEventAttributes_startedEventId, &sLambdaFunctionFailedEventAttributes_reason, &sLambdaFunctionFailedEventAttributes_details}}
-var mLambdaFunctionScheduledEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sLambdaFunctionScheduledEventAttributes_id, &sLambdaFunctionScheduledEventAttributes_name, &sLambdaFunctionScheduledEventAttributes_control, &sLambdaFunctionScheduledEventAttributes_input, &sLambdaFunctionScheduledEventAttributes_startToCloseTimeout, &sLambdaFunctionScheduledEventAttributes_decisionTaskCompletedEventId}}
-var mLambdaFunctionStartedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sLambdaFunctionStartedEventAttributes_scheduledEventId}}
-var mLambdaFunctionTimedOutEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sLambdaFunctionTimedOutEventAttributes_scheduledEventId, &sLambdaFunctionTimedOutEventAttributes_startedEventId, &sLambdaFunctionTimedOutEventAttributes_timeoutType}}
-var mLambdaFunctionTimeoutType = smithy.SchemaMembers{List: []*smithy.Schema{&sLambdaFunctionTimeoutType_START_TO_CLOSE}}
-var mLimitExceededFault = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededFault_message}}
-var mMarkerRecordedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sMarkerRecordedEventAttributes_markerName, &sMarkerRecordedEventAttributes_details, &sMarkerRecordedEventAttributes_decisionTaskCompletedEventId}}
-var mOperationNotPermittedFault = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationNotPermittedFault_message}}
-var mRecordMarkerDecisionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordMarkerDecisionAttributes_markerName, &sRecordMarkerDecisionAttributes_details}}
-var mRecordMarkerFailedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordMarkerFailedCause_OPERATION_NOT_PERMITTED}}
-var mRecordMarkerFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordMarkerFailedEventAttributes_markerName, &sRecordMarkerFailedEventAttributes_cause, &sRecordMarkerFailedEventAttributes_decisionTaskCompletedEventId}}
-var mRegistrationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRegistrationStatus_REGISTERED, &sRegistrationStatus_DEPRECATED}}
-var mRequestCancelActivityTaskDecisionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestCancelActivityTaskDecisionAttributes_activityId}}
-var mRequestCancelActivityTaskFailedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestCancelActivityTaskFailedCause_ACTIVITY_ID_UNKNOWN, &sRequestCancelActivityTaskFailedCause_OPERATION_NOT_PERMITTED}}
-var mRequestCancelActivityTaskFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestCancelActivityTaskFailedEventAttributes_activityId, &sRequestCancelActivityTaskFailedEventAttributes_cause, &sRequestCancelActivityTaskFailedEventAttributes_decisionTaskCompletedEventId}}
-var mRequestCancelExternalWorkflowExecutionDecisionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestCancelExternalWorkflowExecutionDecisionAttributes_workflowId, &sRequestCancelExternalWorkflowExecutionDecisionAttributes_runId, &sRequestCancelExternalWorkflowExecutionDecisionAttributes_control}}
-var mRequestCancelExternalWorkflowExecutionFailedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestCancelExternalWorkflowExecutionFailedCause_UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION, &sRequestCancelExternalWorkflowExecutionFailedCause_REQUEST_CANCEL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED, &sRequestCancelExternalWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED}}
-var mRequestCancelExternalWorkflowExecutionFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestCancelExternalWorkflowExecutionFailedEventAttributes_workflowId, &sRequestCancelExternalWorkflowExecutionFailedEventAttributes_runId, &sRequestCancelExternalWorkflowExecutionFailedEventAttributes_cause, &sRequestCancelExternalWorkflowExecutionFailedEventAttributes_initiatedEventId, &sRequestCancelExternalWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId, &sRequestCancelExternalWorkflowExecutionFailedEventAttributes_control}}
-var mRequestCancelExternalWorkflowExecutionInitiatedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_workflowId, &sRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_runId, &sRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId, &sRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_control}}
-var mResourceTag = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTag_key, &sResourceTag_value}}
-var m_ResourceTagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTagKeyList_member}}
-var m_ResourceTagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTagList_member}}
-var mScheduleActivityTaskDecisionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleActivityTaskDecisionAttributes_activityType, &sScheduleActivityTaskDecisionAttributes_activityId, &sScheduleActivityTaskDecisionAttributes_control, &sScheduleActivityTaskDecisionAttributes_input, &sScheduleActivityTaskDecisionAttributes_scheduleToCloseTimeout, &sScheduleActivityTaskDecisionAttributes_taskList, &sScheduleActivityTaskDecisionAttributes_taskPriority, &sScheduleActivityTaskDecisionAttributes_scheduleToStartTimeout, &sScheduleActivityTaskDecisionAttributes_startToCloseTimeout, &sScheduleActivityTaskDecisionAttributes_heartbeatTimeout}, Hash: &hScheduleActivityTaskDecisionAttributes}
-var mScheduleActivityTaskFailedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleActivityTaskFailedCause_ACTIVITY_TYPE_DEPRECATED, &sScheduleActivityTaskFailedCause_ACTIVITY_TYPE_DOES_NOT_EXIST, &sScheduleActivityTaskFailedCause_ACTIVITY_ID_ALREADY_IN_USE, &sScheduleActivityTaskFailedCause_OPEN_ACTIVITIES_LIMIT_EXCEEDED, &sScheduleActivityTaskFailedCause_ACTIVITY_CREATION_RATE_EXCEEDED, &sScheduleActivityTaskFailedCause_DEFAULT_SCHEDULE_TO_CLOSE_TIMEOUT_UNDEFINED, &sScheduleActivityTaskFailedCause_DEFAULT_TASK_LIST_UNDEFINED, &sScheduleActivityTaskFailedCause_DEFAULT_SCHEDULE_TO_START_TIMEOUT_UNDEFINED, &sScheduleActivityTaskFailedCause_DEFAULT_START_TO_CLOSE_TIMEOUT_UNDEFINED, &sScheduleActivityTaskFailedCause_DEFAULT_HEARTBEAT_TIMEOUT_UNDEFINED, &sScheduleActivityTaskFailedCause_OPERATION_NOT_PERMITTED}, Hash: &hScheduleActivityTaskFailedCause}
-var mScheduleActivityTaskFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleActivityTaskFailedEventAttributes_activityType, &sScheduleActivityTaskFailedEventAttributes_activityId, &sScheduleActivityTaskFailedEventAttributes_cause, &sScheduleActivityTaskFailedEventAttributes_decisionTaskCompletedEventId}}
-var mScheduleLambdaFunctionDecisionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleLambdaFunctionDecisionAttributes_id, &sScheduleLambdaFunctionDecisionAttributes_name, &sScheduleLambdaFunctionDecisionAttributes_control, &sScheduleLambdaFunctionDecisionAttributes_input, &sScheduleLambdaFunctionDecisionAttributes_startToCloseTimeout}}
-var mScheduleLambdaFunctionFailedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleLambdaFunctionFailedCause_ID_ALREADY_IN_USE, &sScheduleLambdaFunctionFailedCause_OPEN_LAMBDA_FUNCTIONS_LIMIT_EXCEEDED, &sScheduleLambdaFunctionFailedCause_LAMBDA_FUNCTION_CREATION_RATE_EXCEEDED, &sScheduleLambdaFunctionFailedCause_LAMBDA_SERVICE_NOT_AVAILABLE_IN_REGION}}
-var mScheduleLambdaFunctionFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleLambdaFunctionFailedEventAttributes_id, &sScheduleLambdaFunctionFailedEventAttributes_name, &sScheduleLambdaFunctionFailedEventAttributes_cause, &sScheduleLambdaFunctionFailedEventAttributes_decisionTaskCompletedEventId}}
-var mSignalExternalWorkflowExecutionDecisionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sSignalExternalWorkflowExecutionDecisionAttributes_workflowId, &sSignalExternalWorkflowExecutionDecisionAttributes_runId, &sSignalExternalWorkflowExecutionDecisionAttributes_signalName, &sSignalExternalWorkflowExecutionDecisionAttributes_input, &sSignalExternalWorkflowExecutionDecisionAttributes_control}}
-var mSignalExternalWorkflowExecutionFailedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sSignalExternalWorkflowExecutionFailedCause_UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION, &sSignalExternalWorkflowExecutionFailedCause_SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED, &sSignalExternalWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED}}
-var mSignalExternalWorkflowExecutionFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sSignalExternalWorkflowExecutionFailedEventAttributes_workflowId, &sSignalExternalWorkflowExecutionFailedEventAttributes_runId, &sSignalExternalWorkflowExecutionFailedEventAttributes_cause, &sSignalExternalWorkflowExecutionFailedEventAttributes_initiatedEventId, &sSignalExternalWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId, &sSignalExternalWorkflowExecutionFailedEventAttributes_control}}
-var mSignalExternalWorkflowExecutionInitiatedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sSignalExternalWorkflowExecutionInitiatedEventAttributes_workflowId, &sSignalExternalWorkflowExecutionInitiatedEventAttributes_runId, &sSignalExternalWorkflowExecutionInitiatedEventAttributes_signalName, &sSignalExternalWorkflowExecutionInitiatedEventAttributes_input, &sSignalExternalWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId, &sSignalExternalWorkflowExecutionInitiatedEventAttributes_control}}
-var mStartChildWorkflowExecutionDecisionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sStartChildWorkflowExecutionDecisionAttributes_workflowType, &sStartChildWorkflowExecutionDecisionAttributes_workflowId, &sStartChildWorkflowExecutionDecisionAttributes_control, &sStartChildWorkflowExecutionDecisionAttributes_input, &sStartChildWorkflowExecutionDecisionAttributes_executionStartToCloseTimeout, &sStartChildWorkflowExecutionDecisionAttributes_taskList, &sStartChildWorkflowExecutionDecisionAttributes_taskPriority, &sStartChildWorkflowExecutionDecisionAttributes_taskStartToCloseTimeout, &sStartChildWorkflowExecutionDecisionAttributes_childPolicy, &sStartChildWorkflowExecutionDecisionAttributes_tagList, &sStartChildWorkflowExecutionDecisionAttributes_lambdaRole}, Hash: &hStartChildWorkflowExecutionDecisionAttributes}
-var mStartChildWorkflowExecutionFailedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sStartChildWorkflowExecutionFailedCause_WORKFLOW_TYPE_DOES_NOT_EXIST, &sStartChildWorkflowExecutionFailedCause_WORKFLOW_TYPE_DEPRECATED, &sStartChildWorkflowExecutionFailedCause_OPEN_CHILDREN_LIMIT_EXCEEDED, &sStartChildWorkflowExecutionFailedCause_OPEN_WORKFLOWS_LIMIT_EXCEEDED, &sStartChildWorkflowExecutionFailedCause_CHILD_CREATION_RATE_EXCEEDED, &sStartChildWorkflowExecutionFailedCause_WORKFLOW_ALREADY_RUNNING, &sStartChildWorkflowExecutionFailedCause_DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED, &sStartChildWorkflowExecutionFailedCause_DEFAULT_TASK_LIST_UNDEFINED, &sStartChildWorkflowExecutionFailedCause_DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED, &sStartChildWorkflowExecutionFailedCause_DEFAULT_CHILD_POLICY_UNDEFINED, &sStartChildWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED}, Hash: &hStartChildWorkflowExecutionFailedCause}
-var mStartChildWorkflowExecutionFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sStartChildWorkflowExecutionFailedEventAttributes_workflowType, &sStartChildWorkflowExecutionFailedEventAttributes_cause, &sStartChildWorkflowExecutionFailedEventAttributes_workflowId, &sStartChildWorkflowExecutionFailedEventAttributes_initiatedEventId, &sStartChildWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId, &sStartChildWorkflowExecutionFailedEventAttributes_control}}
-var mStartChildWorkflowExecutionInitiatedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sStartChildWorkflowExecutionInitiatedEventAttributes_workflowId, &sStartChildWorkflowExecutionInitiatedEventAttributes_workflowType, &sStartChildWorkflowExecutionInitiatedEventAttributes_control, &sStartChildWorkflowExecutionInitiatedEventAttributes_input, &sStartChildWorkflowExecutionInitiatedEventAttributes_executionStartToCloseTimeout, &sStartChildWorkflowExecutionInitiatedEventAttributes_taskList, &sStartChildWorkflowExecutionInitiatedEventAttributes_taskPriority, &sStartChildWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId, &sStartChildWorkflowExecutionInitiatedEventAttributes_childPolicy, &sStartChildWorkflowExecutionInitiatedEventAttributes_taskStartToCloseTimeout, &sStartChildWorkflowExecutionInitiatedEventAttributes_tagList, &sStartChildWorkflowExecutionInitiatedEventAttributes_lambdaRole}, Hash: &hStartChildWorkflowExecutionInitiatedEventAttributes}
-var mStartLambdaFunctionFailedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sStartLambdaFunctionFailedCause_ASSUME_ROLE_FAILED}}
-var mStartLambdaFunctionFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sStartLambdaFunctionFailedEventAttributes_scheduledEventId, &sStartLambdaFunctionFailedEventAttributes_cause, &sStartLambdaFunctionFailedEventAttributes_message}}
-var mStartTimerDecisionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sStartTimerDecisionAttributes_timerId, &sStartTimerDecisionAttributes_control, &sStartTimerDecisionAttributes_startToFireTimeout}}
-var mStartTimerFailedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sStartTimerFailedCause_TIMER_ID_ALREADY_IN_USE, &sStartTimerFailedCause_OPEN_TIMERS_LIMIT_EXCEEDED, &sStartTimerFailedCause_TIMER_CREATION_RATE_EXCEEDED, &sStartTimerFailedCause_OPERATION_NOT_PERMITTED}}
-var mStartTimerFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sStartTimerFailedEventAttributes_timerId, &sStartTimerFailedEventAttributes_cause, &sStartTimerFailedEventAttributes_decisionTaskCompletedEventId}}
-var mTagFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sTagFilter_tag}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTaskList = smithy.SchemaMembers{List: []*smithy.Schema{&sTaskList_name}}
-var mTimerCanceledEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sTimerCanceledEventAttributes_timerId, &sTimerCanceledEventAttributes_startedEventId, &sTimerCanceledEventAttributes_decisionTaskCompletedEventId}}
-var mTimerFiredEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sTimerFiredEventAttributes_timerId, &sTimerFiredEventAttributes_startedEventId}}
-var mTimerStartedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sTimerStartedEventAttributes_timerId, &sTimerStartedEventAttributes_control, &sTimerStartedEventAttributes_startToFireTimeout, &sTimerStartedEventAttributes_decisionTaskCompletedEventId}}
-var mTooManyTagsFault = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyTagsFault_message}}
-var mTypeAlreadyExistsFault = smithy.SchemaMembers{List: []*smithy.Schema{&sTypeAlreadyExistsFault_message}}
-var mTypeDeprecatedFault = smithy.SchemaMembers{List: []*smithy.Schema{&sTypeDeprecatedFault_message}}
-var mTypeNotDeprecatedFault = smithy.SchemaMembers{List: []*smithy.Schema{&sTypeNotDeprecatedFault_message}}
-var mUnknownResourceFault = smithy.SchemaMembers{List: []*smithy.Schema{&sUnknownResourceFault_message}}
-var mWorkflowExecution = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecution_workflowId, &sWorkflowExecution_runId}}
-var mWorkflowExecutionAlreadyStartedFault = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionAlreadyStartedFault_message}}
-var mWorkflowExecutionCanceledEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionCanceledEventAttributes_details, &sWorkflowExecutionCanceledEventAttributes_decisionTaskCompletedEventId}}
-var mWorkflowExecutionCancelRequestedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionCancelRequestedCause_CHILD_POLICY_APPLIED}}
-var mWorkflowExecutionCancelRequestedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionCancelRequestedEventAttributes_externalWorkflowExecution, &sWorkflowExecutionCancelRequestedEventAttributes_externalInitiatedEventId, &sWorkflowExecutionCancelRequestedEventAttributes_cause}}
-var mWorkflowExecutionCompletedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionCompletedEventAttributes_result, &sWorkflowExecutionCompletedEventAttributes_decisionTaskCompletedEventId}}
-var mWorkflowExecutionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionConfiguration_taskStartToCloseTimeout, &sWorkflowExecutionConfiguration_executionStartToCloseTimeout, &sWorkflowExecutionConfiguration_taskList, &sWorkflowExecutionConfiguration_taskPriority, &sWorkflowExecutionConfiguration_childPolicy, &sWorkflowExecutionConfiguration_lambdaRole}}
-var mWorkflowExecutionContinuedAsNewEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionContinuedAsNewEventAttributes_input, &sWorkflowExecutionContinuedAsNewEventAttributes_decisionTaskCompletedEventId, &sWorkflowExecutionContinuedAsNewEventAttributes_newExecutionRunId, &sWorkflowExecutionContinuedAsNewEventAttributes_executionStartToCloseTimeout, &sWorkflowExecutionContinuedAsNewEventAttributes_taskList, &sWorkflowExecutionContinuedAsNewEventAttributes_taskPriority, &sWorkflowExecutionContinuedAsNewEventAttributes_taskStartToCloseTimeout, &sWorkflowExecutionContinuedAsNewEventAttributes_childPolicy, &sWorkflowExecutionContinuedAsNewEventAttributes_tagList, &sWorkflowExecutionContinuedAsNewEventAttributes_workflowType, &sWorkflowExecutionContinuedAsNewEventAttributes_lambdaRole}, Hash: &hWorkflowExecutionContinuedAsNewEventAttributes}
-var mWorkflowExecutionFailedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionFailedEventAttributes_reason, &sWorkflowExecutionFailedEventAttributes_details, &sWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId}}
-var mWorkflowExecutionFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionFilter_workflowId}}
-var mWorkflowExecutionInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionInfo_execution, &sWorkflowExecutionInfo_workflowType, &sWorkflowExecutionInfo_startTimestamp, &sWorkflowExecutionInfo_closeTimestamp, &sWorkflowExecutionInfo_executionStatus, &sWorkflowExecutionInfo_closeStatus, &sWorkflowExecutionInfo_parent, &sWorkflowExecutionInfo_tagList, &sWorkflowExecutionInfo_cancelRequested}, Hash: &hWorkflowExecutionInfo}
-var m_WorkflowExecutionInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkflowExecutionInfoList_member}}
-var mWorkflowExecutionOpenCounts = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionOpenCounts_openActivityTasks, &sWorkflowExecutionOpenCounts_openDecisionTasks, &sWorkflowExecutionOpenCounts_openTimers, &sWorkflowExecutionOpenCounts_openChildWorkflowExecutions, &sWorkflowExecutionOpenCounts_openLambdaFunctions}}
-var mWorkflowExecutionSignaledEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionSignaledEventAttributes_signalName, &sWorkflowExecutionSignaledEventAttributes_input, &sWorkflowExecutionSignaledEventAttributes_externalWorkflowExecution, &sWorkflowExecutionSignaledEventAttributes_externalInitiatedEventId}}
-var mWorkflowExecutionStartedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionStartedEventAttributes_input, &sWorkflowExecutionStartedEventAttributes_executionStartToCloseTimeout, &sWorkflowExecutionStartedEventAttributes_taskStartToCloseTimeout, &sWorkflowExecutionStartedEventAttributes_childPolicy, &sWorkflowExecutionStartedEventAttributes_taskList, &sWorkflowExecutionStartedEventAttributes_taskPriority, &sWorkflowExecutionStartedEventAttributes_workflowType, &sWorkflowExecutionStartedEventAttributes_tagList, &sWorkflowExecutionStartedEventAttributes_continuedExecutionRunId, &sWorkflowExecutionStartedEventAttributes_parentWorkflowExecution, &sWorkflowExecutionStartedEventAttributes_parentInitiatedEventId, &sWorkflowExecutionStartedEventAttributes_lambdaRole}, Hash: &hWorkflowExecutionStartedEventAttributes}
-var mWorkflowExecutionTerminatedCause = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionTerminatedCause_CHILD_POLICY_APPLIED, &sWorkflowExecutionTerminatedCause_EVENT_LIMIT_EXCEEDED, &sWorkflowExecutionTerminatedCause_OPERATOR_INITIATED}}
-var mWorkflowExecutionTerminatedEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionTerminatedEventAttributes_reason, &sWorkflowExecutionTerminatedEventAttributes_details, &sWorkflowExecutionTerminatedEventAttributes_childPolicy, &sWorkflowExecutionTerminatedEventAttributes_cause}}
-var mWorkflowExecutionTimedOutEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionTimedOutEventAttributes_timeoutType, &sWorkflowExecutionTimedOutEventAttributes_childPolicy}}
-var mWorkflowExecutionTimeoutType = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionTimeoutType_START_TO_CLOSE}}
-var mWorkflowType = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowType_name, &sWorkflowType_version}}
-var mWorkflowTypeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowTypeConfiguration_defaultTaskStartToCloseTimeout, &sWorkflowTypeConfiguration_defaultExecutionStartToCloseTimeout, &sWorkflowTypeConfiguration_defaultTaskList, &sWorkflowTypeConfiguration_defaultTaskPriority, &sWorkflowTypeConfiguration_defaultChildPolicy, &sWorkflowTypeConfiguration_defaultLambdaRole}}
-var mWorkflowTypeFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowTypeFilter_name, &sWorkflowTypeFilter_version}}
-var mWorkflowTypeInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowTypeInfo_workflowType, &sWorkflowTypeInfo_status, &sWorkflowTypeInfo_description, &sWorkflowTypeInfo_creationDate, &sWorkflowTypeInfo_deprecationDate}}
-var m_WorkflowTypeInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkflowTypeInfoList_member}}
-var mCountClosedWorkflowExecutionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCountClosedWorkflowExecutionsInput_domain, &sCountClosedWorkflowExecutionsInput_startTimeFilter, &sCountClosedWorkflowExecutionsInput_closeTimeFilter, &sCountClosedWorkflowExecutionsInput_executionFilter, &sCountClosedWorkflowExecutionsInput_typeFilter, &sCountClosedWorkflowExecutionsInput_tagFilter, &sCountClosedWorkflowExecutionsInput_closeStatusFilter}}
-var mWorkflowExecutionCount = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionCount_count, &sWorkflowExecutionCount_truncated}}
-var mCountOpenWorkflowExecutionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCountOpenWorkflowExecutionsInput_domain, &sCountOpenWorkflowExecutionsInput_startTimeFilter, &sCountOpenWorkflowExecutionsInput_typeFilter, &sCountOpenWorkflowExecutionsInput_tagFilter, &sCountOpenWorkflowExecutionsInput_executionFilter}}
-var mCountPendingActivityTasksInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCountPendingActivityTasksInput_domain, &sCountPendingActivityTasksInput_taskList}}
-var mPendingTaskCount = smithy.SchemaMembers{List: []*smithy.Schema{&sPendingTaskCount_count, &sPendingTaskCount_truncated}}
-var mCountPendingDecisionTasksInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCountPendingDecisionTasksInput_domain, &sCountPendingDecisionTasksInput_taskList}}
-var mDeleteActivityTypeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteActivityTypeInput_domain, &sDeleteActivityTypeInput_activityType}}
-var mDeleteWorkflowTypeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkflowTypeInput_domain, &sDeleteWorkflowTypeInput_workflowType}}
-var mDeprecateActivityTypeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeprecateActivityTypeInput_domain, &sDeprecateActivityTypeInput_activityType}}
-var mDeprecateDomainInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeprecateDomainInput_name}}
-var mDeprecateWorkflowTypeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeprecateWorkflowTypeInput_domain, &sDeprecateWorkflowTypeInput_workflowType}}
-var mDescribeActivityTypeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeActivityTypeInput_domain, &sDescribeActivityTypeInput_activityType}}
-var mActivityTypeDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityTypeDetail_typeInfo, &sActivityTypeDetail_configuration}}
-var mDescribeDomainInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDomainInput_name}}
-var mDomainDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainDetail_domainInfo, &sDomainDetail_configuration}}
-var mDescribeWorkflowExecutionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeWorkflowExecutionInput_domain, &sDescribeWorkflowExecutionInput_execution}}
-var mWorkflowExecutionDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionDetail_executionInfo, &sWorkflowExecutionDetail_executionConfiguration, &sWorkflowExecutionDetail_openCounts, &sWorkflowExecutionDetail_latestActivityTaskTimestamp, &sWorkflowExecutionDetail_latestExecutionContext}}
-var mDescribeWorkflowTypeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeWorkflowTypeInput_domain, &sDescribeWorkflowTypeInput_workflowType}}
-var mWorkflowTypeDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowTypeDetail_typeInfo, &sWorkflowTypeDetail_configuration}}
-var mGetWorkflowExecutionHistoryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWorkflowExecutionHistoryInput_domain, &sGetWorkflowExecutionHistoryInput_execution, &sGetWorkflowExecutionHistoryInput_nextPageToken, &sGetWorkflowExecutionHistoryInput_maximumPageSize, &sGetWorkflowExecutionHistoryInput_reverseOrder}}
-var mHistory = smithy.SchemaMembers{List: []*smithy.Schema{&sHistory_events, &sHistory_nextPageToken}}
-var mListActivityTypesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListActivityTypesInput_domain, &sListActivityTypesInput_name, &sListActivityTypesInput_registrationStatus, &sListActivityTypesInput_nextPageToken, &sListActivityTypesInput_maximumPageSize, &sListActivityTypesInput_reverseOrder}}
-var mActivityTypeInfos = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityTypeInfos_typeInfos, &sActivityTypeInfos_nextPageToken}}
-var mListClosedWorkflowExecutionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListClosedWorkflowExecutionsInput_domain, &sListClosedWorkflowExecutionsInput_startTimeFilter, &sListClosedWorkflowExecutionsInput_closeTimeFilter, &sListClosedWorkflowExecutionsInput_executionFilter, &sListClosedWorkflowExecutionsInput_closeStatusFilter, &sListClosedWorkflowExecutionsInput_typeFilter, &sListClosedWorkflowExecutionsInput_tagFilter, &sListClosedWorkflowExecutionsInput_nextPageToken, &sListClosedWorkflowExecutionsInput_maximumPageSize, &sListClosedWorkflowExecutionsInput_reverseOrder}, Hash: &hListClosedWorkflowExecutionsInput}
-var mWorkflowExecutionInfos = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExecutionInfos_executionInfos, &sWorkflowExecutionInfos_nextPageToken}}
-var mListDomainsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDomainsInput_nextPageToken, &sListDomainsInput_registrationStatus, &sListDomainsInput_maximumPageSize, &sListDomainsInput_reverseOrder}}
-var mDomainInfos = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainInfos_domainInfos, &sDomainInfos_nextPageToken}}
-var mListOpenWorkflowExecutionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListOpenWorkflowExecutionsInput_domain, &sListOpenWorkflowExecutionsInput_startTimeFilter, &sListOpenWorkflowExecutionsInput_typeFilter, &sListOpenWorkflowExecutionsInput_tagFilter, &sListOpenWorkflowExecutionsInput_nextPageToken, &sListOpenWorkflowExecutionsInput_maximumPageSize, &sListOpenWorkflowExecutionsInput_reverseOrder, &sListOpenWorkflowExecutionsInput_executionFilter}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_resourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_tags}}
-var mListWorkflowTypesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkflowTypesInput_domain, &sListWorkflowTypesInput_name, &sListWorkflowTypesInput_registrationStatus, &sListWorkflowTypesInput_nextPageToken, &sListWorkflowTypesInput_maximumPageSize, &sListWorkflowTypesInput_reverseOrder}}
-var mWorkflowTypeInfos = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowTypeInfos_typeInfos, &sWorkflowTypeInfos_nextPageToken}}
-var mPollForActivityTaskInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPollForActivityTaskInput_domain, &sPollForActivityTaskInput_taskList, &sPollForActivityTaskInput_identity}}
-var mActivityTask = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityTask_taskToken, &sActivityTask_activityId, &sActivityTask_startedEventId, &sActivityTask_workflowExecution, &sActivityTask_activityType, &sActivityTask_input}}
-var mPollForDecisionTaskInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPollForDecisionTaskInput_domain, &sPollForDecisionTaskInput_taskList, &sPollForDecisionTaskInput_identity, &sPollForDecisionTaskInput_nextPageToken, &sPollForDecisionTaskInput_maximumPageSize, &sPollForDecisionTaskInput_reverseOrder, &sPollForDecisionTaskInput_startAtPreviousStartedEvent}}
-var mDecisionTask = smithy.SchemaMembers{List: []*smithy.Schema{&sDecisionTask_taskToken, &sDecisionTask_startedEventId, &sDecisionTask_workflowExecution, &sDecisionTask_workflowType, &sDecisionTask_events, &sDecisionTask_nextPageToken, &sDecisionTask_previousStartedEventId}}
-var mRecordActivityTaskHeartbeatInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordActivityTaskHeartbeatInput_taskToken, &sRecordActivityTaskHeartbeatInput_details}}
-var mActivityTaskStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sActivityTaskStatus_cancelRequested}}
-var mRegisterActivityTypeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterActivityTypeInput_domain, &sRegisterActivityTypeInput_name, &sRegisterActivityTypeInput_version, &sRegisterActivityTypeInput_description, &sRegisterActivityTypeInput_defaultTaskStartToCloseTimeout, &sRegisterActivityTypeInput_defaultTaskHeartbeatTimeout, &sRegisterActivityTypeInput_defaultTaskList, &sRegisterActivityTypeInput_defaultTaskPriority, &sRegisterActivityTypeInput_defaultTaskScheduleToStartTimeout, &sRegisterActivityTypeInput_defaultTaskScheduleToCloseTimeout}, Hash: &hRegisterActivityTypeInput}
-var mRegisterDomainInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterDomainInput_name, &sRegisterDomainInput_description, &sRegisterDomainInput_workflowExecutionRetentionPeriodInDays, &sRegisterDomainInput_tags}}
-var mRegisterWorkflowTypeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterWorkflowTypeInput_domain, &sRegisterWorkflowTypeInput_name, &sRegisterWorkflowTypeInput_version, &sRegisterWorkflowTypeInput_description, &sRegisterWorkflowTypeInput_defaultTaskStartToCloseTimeout, &sRegisterWorkflowTypeInput_defaultExecutionStartToCloseTimeout, &sRegisterWorkflowTypeInput_defaultTaskList, &sRegisterWorkflowTypeInput_defaultTaskPriority, &sRegisterWorkflowTypeInput_defaultChildPolicy, &sRegisterWorkflowTypeInput_defaultLambdaRole}, Hash: &hRegisterWorkflowTypeInput}
-var mRequestCancelWorkflowExecutionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestCancelWorkflowExecutionInput_domain, &sRequestCancelWorkflowExecutionInput_workflowId, &sRequestCancelWorkflowExecutionInput_runId}}
-var mRespondActivityTaskCanceledInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRespondActivityTaskCanceledInput_taskToken, &sRespondActivityTaskCanceledInput_details}}
-var mRespondActivityTaskCompletedInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRespondActivityTaskCompletedInput_taskToken, &sRespondActivityTaskCompletedInput_result}}
-var mRespondActivityTaskFailedInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRespondActivityTaskFailedInput_taskToken, &sRespondActivityTaskFailedInput_reason, &sRespondActivityTaskFailedInput_details}}
-var mRespondDecisionTaskCompletedInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRespondDecisionTaskCompletedInput_taskToken, &sRespondDecisionTaskCompletedInput_decisions, &sRespondDecisionTaskCompletedInput_executionContext, &sRespondDecisionTaskCompletedInput_taskList, &sRespondDecisionTaskCompletedInput_taskListScheduleToStartTimeout}}
-var mSignalWorkflowExecutionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSignalWorkflowExecutionInput_domain, &sSignalWorkflowExecutionInput_workflowId, &sSignalWorkflowExecutionInput_runId, &sSignalWorkflowExecutionInput_signalName, &sSignalWorkflowExecutionInput_input}}
-var mStartWorkflowExecutionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartWorkflowExecutionInput_domain, &sStartWorkflowExecutionInput_workflowId, &sStartWorkflowExecutionInput_workflowType, &sStartWorkflowExecutionInput_taskList, &sStartWorkflowExecutionInput_taskPriority, &sStartWorkflowExecutionInput_input, &sStartWorkflowExecutionInput_executionStartToCloseTimeout, &sStartWorkflowExecutionInput_tagList, &sStartWorkflowExecutionInput_taskStartToCloseTimeout, &sStartWorkflowExecutionInput_childPolicy, &sStartWorkflowExecutionInput_lambdaRole}, Hash: &hStartWorkflowExecutionInput}
-var mRun = smithy.SchemaMembers{List: []*smithy.Schema{&sRun_runId}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_resourceArn, &sTagResourceInput_tags}}
-var mTerminateWorkflowExecutionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminateWorkflowExecutionInput_domain, &sTerminateWorkflowExecutionInput_workflowId, &sTerminateWorkflowExecutionInput_runId, &sTerminateWorkflowExecutionInput_reason, &sTerminateWorkflowExecutionInput_details, &sTerminateWorkflowExecutionInput_childPolicy}}
-var mUndeprecateActivityTypeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUndeprecateActivityTypeInput_domain, &sUndeprecateActivityTypeInput_activityType}}
-var mUndeprecateDomainInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUndeprecateDomainInput_name}}
-var mUndeprecateWorkflowTypeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUndeprecateWorkflowTypeInput_domain, &sUndeprecateWorkflowTypeInput_workflowType}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_resourceArn, &sUntagResourceInput_tagKeys}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hActivityTaskScheduledEventAttributes = smithy.MemberHash{Seed: 19, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ejOGP,
+	e3QFS,
+	efdQp,
+	ekOjG,
+	e4Jsf,
+	eLlQH,
+	eeAbb,
+	eP6kA,
+	e4m8p,
+	eiB0N,
+	eU0Jn,
+	e0thu,
+	eAnqc,
+	eHfyT,
+	egQzx,
+	eQmtY,
+	eHD0o,
+	e0szK,
+	eM9Sf,
+	elFO5,
+	ejYgC,
+	e6Oqm,
+	e10ac,
+	eQgeT,
+	e5F3z,
+	eTc1D,
+	eJqwb,
+	eziTv,
+	epPXU,
+	eqHGY,
+	e5APX,
+	ewBtL,
+	evt2P,
+	eTF9d,
+	eHj1A,
+	eGJet,
+	eHh7f,
+	erE7O,
+	edZFM,
+	ehjKR,
+	ep52g,
+	eRt1Q, eCD1s, eXDxQ, ekjXO, ehvTH,
+	eBdZH, esQRE, eqEba,
+	eXC6t, eFDNb, eOSN0, engEz,
+	eLu9Z, eMw69, elCph, e2Mxs, eZcAJ,
+	e7dnM, ex4VD, e5dRJ, eXMR4, elyHw, ekTxS, epHRl, eXHMm, eT9Ml, e3W2t, ejS3M, ejJE7,
+	eDJo6, e3Xwb, eRGn0,
+	eGBnM, e92X3, enCul, efALY, eJCmH,
+	eMRne, ednPy, ezms1, eByrs, eIVqI,
+	e0xg9, ehAYN, e3GAl,
+	ew3kz, eQLwy, eipZ5, e1vXB, eWEG5, ep6Fh, ekGMf,
+	exhUF, e5cXl, ejq9v, eFCo6, e8sYh, eMHV7,
+	epayl, eD3PT,
+	ec9eP,
+	eJA2d,
+	eTlh1, eVl6l,
+	ewoiY, eyLWh, exMR3,
+	eacxa, e0yf8, ea2yP, ewzSf,
+	egveS, eKmxl,
+	erAij, eK4rT, euUV2,
+	eWCoq, eZVvT, eDa8u,
+	eT1sk,
+	eTjIe, e5dOc, eLvIn, eHkRR,
+	eua13, eF5jF, e1h2U, eP6yI, ehgDd, en548,
+	eClYM, eH20L, eOugD, e45ic, ezUsd, eP5Tk,
+	eEXZj, eOafL, eeyAu, ebtKy, e1CNP, erhnO, e9iOx,
+	evUY9, e8ztc, eG83I, eK14x,
+	enDnm, e09w6, eIjOL, e2Eqe, ee5wh,
+	eLVFl, eTcff, e4IOy, evzy8, efzGw, eG3PS,
+	eZzVs, eSRdn, euNSl, ejMRG, exAK7, eQ6NY, e132J,
+	ePYLF, eCsBU,
+	ecslB, eu5JJ,
+	eGcne, eA9gJ, ej9DB,
+	enfU7, et8mz, eOsBx,
+	e4xTw, eD5SL, eZf67, e8WzX, edavP, eJPir, ekcNg, eSTGV, eGFXm, eonNq,
+	eaeCK, eE5bT, eZTQw, exqku, eMkjV, e1W0i, eUwdl, eT0Ya, eYTdV, ePOlL,
+	e8LXL, ebwjJ, ewCwl,
+	eLJM3,
+	eo5sx,
+	eMoma, e5Sbo, eqIGL, eNP0o, eWYcQ, eqebp, ewj7Y, eFiD3, epaVL, e0uf4, excXV, eibrP, ePrKS, etujr, eYefV,
+	e3ouU, e6DZ7,
+	et7P3, eikya, evhxD, eVQVz, e3LWJ, ebEJn,
+	ePwMs, eAs7q, e2tBX, esjVD, eYzA2,
+	ey3gs, eHU27, eUMQ3,
+	edD0j, eReUC, e1naP, eSggo,
+	eVM0q, eqjTW, eJS4m,
+	eZwWP, eicXL, eXEGM, eKj9Q, eKoXL, efx3w, ezBxL, e7wH6, eww10, e2XUt, eF89V, e0hKM, eCpyF, eycWX,
+	ek7jJ, eARz8,
+	eaKgY,
+	eZtJ2, exB5w,
+	e35aH, evoIW,
+	eV2gt, e8DIU,
+	eDGBW, e1w4D, eClXI, ej7FX, egkW2,
+	eRCnz, eJLVd,
+	evlIr,
+	eNcbi,
+	e1FaQ,
+	e6ZND,
+	euPT3,
+	eHUnT,
+	eTc7z, eyd1G, ezmg1, eD9pt, ehEI7, e12GD, eD8yw, evKeP, eUB7f, ebU4L, e0Njy, e2LAP, euLAf, egcqz, etSE8, eOKcq, e5eLc, eZSv3, euiTz, eRgz8, eaHM1, ecdE8, ezu7U, e8eXq, eu6iP, erqIl, edrtv, edMJd, e4Ra6, eJfiG, epyv6, eyHvL, esfNL, eEgZk, eV0hG, eRMKo, eV61W, eTTko, eyy2o, ebecS, e9vyL, euykq, eo1xn, eNla2, eny0m, ewUfE, eF3bw, er7Zr, e1Z3k, eF5kF, e0FtQ, e427G, evhfL, eac5s, e6oGg,
+	e8877, ehiYI, eeuGN,
+	e9QiN, evuGR, e2SfJ,
+	esK1S, eRsVm, eJUlZ,
+	epRrG, eeRYO, eDF8E,
+	e9PO8,
+	e8j6i, eUrgZ, ea4rw,
+	ekYRq, eI0O0, e1duR,
+	eMRWL, enxLQ, eRjC2,
+	ezTJv,
+	egwbO,
+	emp1b,
+	esA8P, e2wIB, eTaMU, eL96d, eK3lZ, eQM7O, efYzl, emRHA, e6Hz2, e0h42, ecAGx, eH1sb, eKyaA, esJx0, e9oaE, eK5XG, eKHXC, eNOrN, esKkL, e9rWP, ebtQc, eVdZ6, epstg, ezM7T, epni6, eYJDN, eR5OA, e5yXD, eBusM, eY2Gr, e1Qj8, edTG1, e8gt9, eEdZM, eb8bo, eOQeY, esuxp, e3OK3, eTjCo, erEwq, eXT6b, ebCUB, erCOB, eupgs, eK0Q9, eZJRO, e9eG1, erEKj, egXlu, eHs2g, ehkt0, eDNBW, eY2J0, emkwv, eOIbK, eHKGj, e14VC, ejCpS,
+	ekmyC, eDHV4,
+	ezr08,
+	eRInF, eaQsx, ea5FH, euYcY,
+	euxKM, eXN2N, e25jm, egYFq, eURji,
+	enIZt, e1DOJ, e3I6f, eaRVi, ecxMK, eJXby, eEc2D,
+	engTF, eA84y,
+	eMGMV, ebdLK, e3me6, ewFc5,
+	eeyri, e8EFa,
+	ezsvs,
+	e8Dkc, eTY9c,
+	eMZMY,
+	eOstR, eRzo9, eurzZ, eaU48,
+	eLDAO,
+	e7l5R,
+	ekodG, emAnN,
+	e8Rgu,
+	eYH1Y,
+	epiAH, eXpI9, enQbs,
+	e4FBf, evf1v,
+	eTbSt, e0W0y, ex9jB, eZ7ss,
+	ebhVw, ectMT, eQQVD,
+	eCN8Y, epKtM,
+	e2vcd, ecYhn, e50Au,
+	et4Nj, eFs0n, eLUyn, eKswY,
+	eD808, eOIFd, e3D72, ekqSn,
+	e7EJI, eFdUv, ezsON, exaL8,
+	e6WBV, eGPeV, ekWDf, ewEfG, e7rXV, eUhjO, ef9V4,
+	eXiID, eSTTF, eskFK, eiNEh, eMeCg,
+	eNQTa, eWl3V, efgbV,
+	exzWH,
+	e48pr, eMfZI,
+	e4ga3, eJsNj,
+	erQWS,
+	eXavH,
+	ecwAL, eXoSj, erJjH, e6Pc6, eXv3c, eGYmn, ewNUZ, eOZSy, eswIQ, ebk9A, e0NIZ,
+	eysDk, eIvd6, e5Ly6, e0QNC, eVzch, ecddY, efcAx, eHPSe, eDG6o, efpZ9, eQUuw, eedtj,
+	eNQvw, ecCn9, eJt1Y, e3AZV, e3U5Q,
+	eGSDO, eqzhQ, eHomi, eVhxq, eiZXj, e11GQ,
+	e0Ke0, e5m4N, e230T, ec0ec, eZqwU,
+	ey3oG, eyw3f, emaS6, eMpLt, eqKNU,
+	ecTB2, eBEOg, eKShA, eZAgg, eVV8K, erOZc,
+	enfxm, eBKIN, ejHrz, eLoT1,
+	eIxy5, eOIXL, eUIYY, ehVD8, epJmr, edMpl, ejtEZ,
+	efxFU, eFCk0, evzcA, e0dC5, eicYA, eIpMs, eykzI,
+	eHlt3,
+	ebXej,
+	eXIEp, ejRmx, eMXP6, ewYck, eGhDV, eHJE5, eRpjN, ehqBQ, euRKA, e5eEI, exjnX, e4tiE,
+	eO1YW, e1aLd, eE2t5, eEDf6, edZ83, e7J8p, e0Hje, ewEX0, eCnYT, e7Nbq, eW7Ub, eCAEg,
+	e0LJ3, eWq4s, ez3i2, eQJ3d, emjW7, ey1D6, ebsDj,
+	ebaGC, ebr0V, eOWjl, exMEV, eX7SC, eeYsU, eeUTx, e2LEX, eEJCj, esB8S, edDkZ, e7IOE, eHqOx,
+	e8MYQ, e3eKZ,
+	eRiRL, eqvOJ, eX77k, euDqh,
+	eUPmG, eHgvG, e5qBe, e8Sbn,
+	ewNHL, ePXMS, eAUKF, edOKD, eACnz,
+	epmww, eRcpi, ebiJ0, euczl,
+	eXdXr,
+	eANKQ, egvu0,
+	evT8A, euvtv,
+	eNlik, e0i6F,
+	e221S,
+	eXUeu,
+	eNTjN,
+	eFMlV, eXRXL, ekZtg, en7IQ,
+	er7pY, eGtTJ, ej2vv,
+	erAyY,
+	efR1N, eUyI4, eUbgQ, eAU4e, eTFj1,
+	enIVj,
+	eU12j, er0OP,
+	ensqN,
+	eMAvA, eh1EY,
+	ec1Uf, epfaX,
+	eqqap, e5X2y,
+	ekYKa, eC4s7,
+	eo6Dg,
+	eSJpn,
+	edmVX, e7gyJ, esnIE,
+	eLVHV, e3vLC,
+	e66m2, eqxNF, eW8GM,
+	eHHok, eJPQm,
+	eukoF, eX9XT, efhlY, en1uY,
+	ek42J, eCzhO, eLBPL,
+	ezymA, eLw8G, ebqVU, er4iP, e6GTb, eBAyD, erZiF,
+	edZ0o, ehSIm, eNqax, e8xB5, enrQD, etalV, eUSfu, eqjak, eCmFy, eQT1k, ej0YU, eju9N,
+	eh7nY, eOmK1, ea1vI, emLfN,
+	eQ8sG, eO9XI,
+	eW6aU, eaw1s, eoBtu, e85gt, e9E1m, ecrti, eSoMz, esztx, eLTAN, eMk3p,
+	ex3ND, ewjy8,
+	exG7h, etL6c, e9it2, eDLPy, eIRTD, eNurW,
+	eYmGM, eexGT, ewuo4, eeyGi, eEaFY,
+	eK5TQ, eBRI3, eP4C7, eA34b, eYVWe, eAnML, eUia9, eGTLG, e66LG, ec2kK, eVzcq, e70Fg, eqY9Q,
+	eNHqI, eWPOO, e0FXK, eSdWM,
+	ea8Ga, eU7xX, e728J, eGbfV, eXTka,
+	ex9cr, eSthG, eHg1G,
+	epbLR, e0LSZ,
+	eITQ9,
+	eMVmG,
+	emmG6,
+	eW7Vd, e9qq4, eJzNo,
+	eDKDx, eCL5G, e3olA, e3ZfW, ehP1p, eB49h, eegTp,
+	eGhga, eH9sJ, eXVOq,
+	e56cQ, eaQDb, eP5Lt, eQkEQ, edCrk, ea4dA,
+	ehQTY, eWFrQ,
+	ero4F, eUKEx, e97MU, eBB9D, es0X0, eZUwa, eNqSS, eVpZK,
+	evjiz, eaUHC, eKPGK,
+	eBh5C, eQNeN, ewVD7, esHfE, eXv9O, eqqgv,
+	enSDV, ekgXi, eMMbd,
+	eoRnH, e0CNp, eHfQ0,
+	eovDs, eB55o, eF3mo,
+	e5bh0, eIa2x, etubP,
+	eH1eu, eiNlr, eDYqn,
+	emCKe, eVNQT, e0SMQ,
+	eufsU, eTb6z,
+	e40wf, eKEgb, eS9lT,
+	e0gI6, eGxk8, eRLUr,
+	esZNM, eC38r, e5L8x,
+	emvDc, ehhgF,
+	eOptx, eNvXn, e1Dwl,
+	etP7k, eQjD9, eUUgx,
+	eOKBv, e9V8z, eqSdU, eXnti, edKMo, eS7gj,
+	eoPAY, eQNy9, eUTVM,
+	eK1rX, eCMVz, e1f1F,
+	eZJtL, eT2Cp, eQWpH, ePFfh, eQzA6, ekFci,
+	e09fW, eVxtE, eVbvq,
+	e8WY1, eDDpp, ew6ml, ex5fj, e7Kkx, ebOdG, e105f,
+	eoj0v, efXku, ewXL4,
+	emx9X, e2TpO, e208L, eQyuy, eioVH, evM2r, ecQ9t, eH4PA, eNFGh, eByrt, edGX7,
+	e80QQ, esPRh, eG1M3,
+	eD0Yz, eSoMf, eloQb, esLW7, eKNn3,
+	e56QG, eBq16, eMTas,
+	e22p2, eiqjz, eTBqE, etgJn, exZhz, eYI1z, e8qMk, eQqYP, e7ej4,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	egCmD, esGXm, evR2V, eQ5Nk, eUH65, e0Axk, eMeaV,
+	eKlO7, eOvEO, ema4j,
+	edf8H, eC0Or, e73et, evYGs,
+	ec9QW, eLep8, evoyD, ekCpn, e6H6k, eS8Iv, eM7Ne,
+	egtjj, eQAZU, eAW3F, eXA9W, eH0LN, ef0O2, e7eOQ, e3Ckd,
+	eu5bG, edwMc, ei90A, eDFra, el6xT, eLQTu, ek13L, ednSm,
+	e1N8m, eO8A1, eKx1I,
+	eqRDq, eWzHH,
+	eRRzP, evWjt, e0LvU, eNa4H, eg7mu, e5ubJ, ewmF7, eIiFz, eoxnC, eVn5L, eoHNR,
+	eDHSw, eZRUV, e0j4p, eHln4, eNcIU,
+	e2R21, ebPs5, eyv58, edOq1, ezA6D, eLQ2F, eTmVI, eC2HL, eg5I6, eZJMM, eh1zl,
+	ebJDO, ePiTr, eQw8o, e6ddr,
+	eIkBx, elVd8, epPCV,
+	ep2Rm, eksr6, ew9L2,
+	e2mht, eNSpB, edrk9, eQWjB,
+	e8u1p, euDzv, eWSsT, eMfu5, e3eLB, ekBFx,
+	ej4m6, exkVW, eaHJV, etLcv, e4Ujv, eRkoK,
+	eOrbR, eFcIT, eMqJ2, eyKU2, eRNqL, eAJCR, edjZT, e3U3I, eKdVW, e7bHd, eTr9N, eKc7x,
+	e2buk, eHTrR,
+	eC116, esAPj, eYvO8,
+	ehbKy, eeIHG, eqEsp, eeAEG, eTodp, eTX1B, ecNFE,
+	e78wV, esLeg, eseGh,
+	erLpT, eDRu9,
+	eOn3c, eLLwC, eOdlX,
+	esgWv, era5Z, etH3x smithy.SchemaExtensions
+
+var ijOGP = n("CountClosedWorkflowExecutions")
+var i3QFS = n("CountOpenWorkflowExecutions")
+var ifdQp = n("CountPendingActivityTasks")
+var ikOjG = n("CountPendingDecisionTasks")
+var i4Jsf = n("DeleteActivityType")
+var iLlQH = n("DeleteWorkflowType")
+var ieAbb = n("DeprecateActivityType")
+var iP6kA = n("DeprecateDomain")
+var i4m8p = n("DeprecateWorkflowType")
+var iiB0N = n("DescribeActivityType")
+var iU0Jn = n("DescribeDomain")
+var i0thu = n("DescribeWorkflowExecution")
+var iAnqc = n("DescribeWorkflowType")
+var iHfyT = n("GetWorkflowExecutionHistory")
+var igQzx = n("ListActivityTypes")
+var iQmtY = n("ListClosedWorkflowExecutions")
+var iHD0o = n("ListDomains")
+var i0szK = n("ListOpenWorkflowExecutions")
+var iM9Sf = n("ListTagsForResource")
+var ilFO5 = n("ListWorkflowTypes")
+var ijYgC = n("PollForActivityTask")
+var i6Oqm = n("PollForDecisionTask")
+var i10ac = n("RecordActivityTaskHeartbeat")
+var iQgeT = n("RegisterActivityType")
+var i5F3z = n("RegisterDomain")
+var iTc1D = n("RegisterWorkflowType")
+var iJqwb = n("RequestCancelWorkflowExecution")
+var iziTv = n("RespondActivityTaskCanceled")
+var ipPXU = n("RespondActivityTaskCompleted")
+var iqHGY = n("RespondActivityTaskFailed")
+var i5APX = n("RespondDecisionTaskCompleted")
+var iwBtL = n("SignalWorkflowExecution")
+var ivt2P = n("StartWorkflowExecution")
+var iTF9d = n("TagResource")
+var iHj1A = n("TerminateWorkflowExecution")
+var iGJet = n("UndeprecateActivityType")
+var iHh7f = n("UndeprecateDomain")
+var irE7O = n("UndeprecateWorkflowType")
+var idZFM = n("UntagResource")
+var ihjKR = n("SimpleWorkflowService")
+var ip52g = n("ActivityId")
+var iRt1Q = n("ActivityTaskCanceledEventAttributes")
+var iBdZH = n("ActivityTaskCancelRequestedEventAttributes")
+var iXC6t = n("ActivityTaskCompletedEventAttributes")
+var iLu9Z = n("ActivityTaskFailedEventAttributes")
+var i7dnM = n("ActivityTaskScheduledEventAttributes")
+var iDJo6 = n("ActivityTaskStartedEventAttributes")
+var iGBnM = n("ActivityTaskTimedOutEventAttributes")
+var iMRne = n("ActivityTaskTimeoutType")
+var i0xg9 = n("ActivityType")
+var iw3kz = n("ActivityTypeConfiguration")
+var ixhUF = n("ActivityTypeInfo")
+var ipayl = n("ActivityTypeInfoList")
+var ic9eP = n("Arn")
+var iJA2d = n("Canceled")
+var iTlh1 = n("CancelTimerDecisionAttributes")
+var iwoiY = n("CancelTimerFailedCause")
+var iacxa = n("CancelTimerFailedEventAttributes")
+var igveS = n("CancelWorkflowExecutionDecisionAttributes")
+var irAij = n("CancelWorkflowExecutionFailedCause")
+var iWCoq = n("CancelWorkflowExecutionFailedEventAttributes")
+var iT1sk = n("CauseMessage")
+var iTjIe = n("ChildPolicy")
+var iua13 = n("ChildWorkflowExecutionCanceledEventAttributes")
+var iClYM = n("ChildWorkflowExecutionCompletedEventAttributes")
+var iEXZj = n("ChildWorkflowExecutionFailedEventAttributes")
+var ivUY9 = n("ChildWorkflowExecutionStartedEventAttributes")
+var inDnm = n("ChildWorkflowExecutionTerminatedEventAttributes")
+var iLVFl = n("ChildWorkflowExecutionTimedOutEventAttributes")
+var iZzVs = n("CloseStatus")
+var iPYLF = n("CloseStatusFilter")
+var icslB = n("CompleteWorkflowExecutionDecisionAttributes")
+var iGcne = n("CompleteWorkflowExecutionFailedCause")
+var infU7 = n("CompleteWorkflowExecutionFailedEventAttributes")
+var i4xTw = n("ContinueAsNewWorkflowExecutionDecisionAttributes")
+var iaeCK = n("ContinueAsNewWorkflowExecutionFailedCause")
+var i8LXL = n("ContinueAsNewWorkflowExecutionFailedEventAttributes")
+var iLJM3 = n("Count")
+var io5sx = n("Data")
+var iMoma = n("Decision")
+var i3ouU = n("DecisionList")
+var it7P3 = n("DecisionTaskCompletedEventAttributes")
+var iPwMs = n("DecisionTaskScheduledEventAttributes")
+var iy3gs = n("DecisionTaskStartedEventAttributes")
+var idD0j = n("DecisionTaskTimedOutEventAttributes")
+var iVM0q = n("DecisionTaskTimeoutType")
+var iZwWP = n("DecisionType")
+var ik7jJ = n("DefaultUndefinedFault")
+var iaKgY = n("Description")
+var iZtJ2 = n("DomainAlreadyExistsFault")
+var i35aH = n("DomainConfiguration")
+var iV2gt = n("DomainDeprecatedFault")
+var iDGBW = n("DomainInfo")
+var iRCnz = n("DomainInfoList")
+var ivlIr = n("DomainName")
+var iNcbi = n("DurationInDays")
+var i1FaQ = n("DurationInSeconds")
+var i6ZND = n("DurationInSecondsOptional")
+var iuPT3 = n("ErrorMessage")
+var iHUnT = n("EventId")
+var iTc7z = n("EventType")
+var i8877 = n("ExecutionStatus")
+var i9QiN = n("ExecutionTimeFilter")
+var isK1S = n("ExternalWorkflowExecutionCancelRequestedEventAttributes")
+var ipRrG = n("ExternalWorkflowExecutionSignaledEventAttributes")
+var i9PO8 = n("FailureReason")
+var i8j6i = n("FailWorkflowExecutionDecisionAttributes")
+var ikYRq = n("FailWorkflowExecutionFailedCause")
+var iMRWL = n("FailWorkflowExecutionFailedEventAttributes")
+var izTJv = n("FunctionId")
+var igwbO = n("FunctionInput")
+var imp1b = n("FunctionName")
+var isA8P = n("HistoryEvent")
+var ikmyC = n("HistoryEventList")
+var izr08 = n("Identity")
+var iRInF = n("LambdaFunctionCompletedEventAttributes")
+var iuxKM = n("LambdaFunctionFailedEventAttributes")
+var inIZt = n("LambdaFunctionScheduledEventAttributes")
+var ingTF = n("LambdaFunctionStartedEventAttributes")
+var iMGMV = n("LambdaFunctionTimedOutEventAttributes")
+var ieyri = n("LambdaFunctionTimeoutType")
+var izsvs = n("LimitedData")
+var i8Dkc = n("LimitExceededFault")
+var iMZMY = n("MarkerName")
+var iOstR = n("MarkerRecordedEventAttributes")
+var iLDAO = n("Name")
+var i7l5R = n("OpenDecisionTasksCount")
+var ikodG = n("OperationNotPermittedFault")
+var i8Rgu = n("PageSize")
+var iYH1Y = n("PageToken")
+var ipiAH = n("RecordMarkerDecisionAttributes")
+var i4FBf = n("RecordMarkerFailedCause")
+var iTbSt = n("RecordMarkerFailedEventAttributes")
+var ibhVw = n("RegistrationStatus")
+var iCN8Y = n("RequestCancelActivityTaskDecisionAttributes")
+var i2vcd = n("RequestCancelActivityTaskFailedCause")
+var it4Nj = n("RequestCancelActivityTaskFailedEventAttributes")
+var iD808 = n("RequestCancelExternalWorkflowExecutionDecisionAttributes")
+var i7EJI = n("RequestCancelExternalWorkflowExecutionFailedCause")
+var i6WBV = n("RequestCancelExternalWorkflowExecutionFailedEventAttributes")
+var iXiID = n("RequestCancelExternalWorkflowExecutionInitiatedEventAttributes")
+var iNQTa = n("ResourceTag")
+var ixzWH = n("ResourceTagKey")
+var i48pr = n("ResourceTagKeyList")
+var i4ga3 = n("ResourceTagList")
+var irQWS = n("ResourceTagValue")
+var iXavH = n("ReverseOrder")
+var icwAL = n("ScheduleActivityTaskDecisionAttributes")
+var iysDk = n("ScheduleActivityTaskFailedCause")
+var iNQvw = n("ScheduleActivityTaskFailedEventAttributes")
+var iGSDO = n("ScheduleLambdaFunctionDecisionAttributes")
+var i0Ke0 = n("ScheduleLambdaFunctionFailedCause")
+var iy3oG = n("ScheduleLambdaFunctionFailedEventAttributes")
+var icTB2 = n("SignalExternalWorkflowExecutionDecisionAttributes")
+var infxm = n("SignalExternalWorkflowExecutionFailedCause")
+var iIxy5 = n("SignalExternalWorkflowExecutionFailedEventAttributes")
+var ifxFU = n("SignalExternalWorkflowExecutionInitiatedEventAttributes")
+var iHlt3 = n("SignalName")
+var ibXej = n("StartAtPreviousStartedEvent")
+var iXIEp = n("StartChildWorkflowExecutionDecisionAttributes")
+var iO1YW = n("StartChildWorkflowExecutionFailedCause")
+var i0LJ3 = n("StartChildWorkflowExecutionFailedEventAttributes")
+var ibaGC = n("StartChildWorkflowExecutionInitiatedEventAttributes")
+var i8MYQ = n("StartLambdaFunctionFailedCause")
+var iRiRL = n("StartLambdaFunctionFailedEventAttributes")
+var iUPmG = n("StartTimerDecisionAttributes")
+var iwNHL = n("StartTimerFailedCause")
+var ipmww = n("StartTimerFailedEventAttributes")
+var iXdXr = n("Tag")
+var iANKQ = n("TagFilter")
+var ivT8A = n("TagList")
+var iNlik = n("TaskList")
+var i221S = n("TaskPriority")
+var iXUeu = n("TaskToken")
+var iNTjN = n("TerminateReason")
+var iFMlV = n("TimerCanceledEventAttributes")
+var ir7pY = n("TimerFiredEventAttributes")
+var irAyY = n("TimerId")
+var ifR1N = n("TimerStartedEventAttributes")
+var inIVj = n("Timestamp")
+var iU12j = n("TooManyTagsFault")
+var insqN = n("Truncated")
+var iMAvA = n("TypeAlreadyExistsFault")
+var ic1Uf = n("TypeDeprecatedFault")
+var iqqap = n("TypeNotDeprecatedFault")
+var ikYKa = n("UnknownResourceFault")
+var io6Dg = n("Version")
+var iSJpn = n("VersionOptional")
+var idmVX = n("WorkflowExecution")
+var iLVHV = n("WorkflowExecutionAlreadyStartedFault")
+var i66m2 = n("WorkflowExecutionCanceledEventAttributes")
+var iHHok = n("WorkflowExecutionCancelRequestedCause")
+var iukoF = n("WorkflowExecutionCancelRequestedEventAttributes")
+var ik42J = n("WorkflowExecutionCompletedEventAttributes")
+var izymA = n("WorkflowExecutionConfiguration")
+var idZ0o = n("WorkflowExecutionContinuedAsNewEventAttributes")
+var ih7nY = n("WorkflowExecutionFailedEventAttributes")
+var iQ8sG = n("WorkflowExecutionFilter")
+var iW6aU = n("WorkflowExecutionInfo")
+var ix3ND = n("WorkflowExecutionInfoList")
+var ixG7h = n("WorkflowExecutionOpenCounts")
+var iYmGM = n("WorkflowExecutionSignaledEventAttributes")
+var iK5TQ = n("WorkflowExecutionStartedEventAttributes")
+var iNHqI = n("WorkflowExecutionTerminatedCause")
+var ia8Ga = n("WorkflowExecutionTerminatedEventAttributes")
+var ix9cr = n("WorkflowExecutionTimedOutEventAttributes")
+var ipbLR = n("WorkflowExecutionTimeoutType")
+var iITQ9 = n("WorkflowId")
+var iMVmG = n("WorkflowRunId")
+var immG6 = n("WorkflowRunIdOptional")
+var iW7Vd = n("WorkflowType")
+var iDKDx = n("WorkflowTypeConfiguration")
+var iGhga = n("WorkflowTypeFilter")
+var i56cQ = n("WorkflowTypeInfo")
+var ihQTY = n("WorkflowTypeInfoList")
+var iro4F = n("CountClosedWorkflowExecutionsInput")
+var ivjiz = n("WorkflowExecutionCount")
+var iBh5C = n("CountOpenWorkflowExecutionsInput")
+var inSDV = n("CountPendingActivityTasksInput")
+var ioRnH = n("PendingTaskCount")
+var iovDs = n("CountPendingDecisionTasksInput")
+var i5bh0 = n("DeleteActivityTypeInput")
+var iH1eu = n("DeleteWorkflowTypeInput")
+var imCKe = n("DeprecateActivityTypeInput")
+var iufsU = n("DeprecateDomainInput")
+var i40wf = n("DeprecateWorkflowTypeInput")
+var i0gI6 = n("DescribeActivityTypeInput")
+var isZNM = n("ActivityTypeDetail")
+var imvDc = n("DescribeDomainInput")
+var iOptx = n("DomainDetail")
+var itP7k = n("DescribeWorkflowExecutionInput")
+var iOKBv = n("WorkflowExecutionDetail")
+var ioPAY = n("DescribeWorkflowTypeInput")
+var iK1rX = n("WorkflowTypeDetail")
+var iZJtL = n("GetWorkflowExecutionHistoryInput")
+var i09fW = n("History")
+var i8WY1 = n("ListActivityTypesInput")
+var ioj0v = n("ActivityTypeInfos")
+var imx9X = n("ListClosedWorkflowExecutionsInput")
+var i80QQ = n("WorkflowExecutionInfos")
+var iD0Yz = n("ListDomainsInput")
+var i56QG = n("DomainInfos")
+var i22p2 = n("ListOpenWorkflowExecutionsInput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var igCmD = n("ListWorkflowTypesInput")
+var iKlO7 = n("WorkflowTypeInfos")
+var idf8H = n("PollForActivityTaskInput")
+var ic9QW = n("ActivityTask")
+var igtjj = n("PollForDecisionTaskInput")
+var iu5bG = n("DecisionTask")
+var i1N8m = n("RecordActivityTaskHeartbeatInput")
+var iqRDq = n("ActivityTaskStatus")
+var iRRzP = n("RegisterActivityTypeInput")
+var iDHSw = n("RegisterDomainInput")
+var i2R21 = n("RegisterWorkflowTypeInput")
+var ibJDO = n("RequestCancelWorkflowExecutionInput")
+var iIkBx = n("RespondActivityTaskCanceledInput")
+var ip2Rm = n("RespondActivityTaskCompletedInput")
+var i2mht = n("RespondActivityTaskFailedInput")
+var i8u1p = n("RespondDecisionTaskCompletedInput")
+var ij4m6 = n("SignalWorkflowExecutionInput")
+var iOrbR = n("StartWorkflowExecutionInput")
+var i2buk = n("Run")
+var iC116 = n("TagResourceInput")
+var ihbKy = n("TerminateWorkflowExecutionInput")
+var i78wV = n("UndeprecateActivityTypeInput")
+var irLpT = n("UndeprecateDomainInput")
+var iOn3c = n("UndeprecateWorkflowTypeInput")
+var isgWv = n("UntagResourceInput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://swf.amazonaws.com/doc/2012-01-25"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mRt1Q = l(&sCD1s, &sXDxQ, &skjXO, &shvTH)
+var mBdZH = l(&ssQRE, &sqEba)
+var mXC6t = l(&sFDNb, &sOSN0, &sngEz)
+var mLu9Z = l(&sMw69, &slCph, &s2Mxs, &sZcAJ)
+var m7dnM = lh(&h7dnM, &sx4VD, &s5dRJ, &sXMR4, &slyHw, &skTxS, &spHRl, &sXHMm, &sT9Ml, &s3W2t, &sjS3M, &sjJE7)
+var mDJo6 = l(&s3Xwb, &sRGn0)
+var mGBnM = l(&s92X3, &snCul, &sfALY, &sJCmH)
+var mMRne = l(&sdnPy, &szms1, &sByrs, &sIVqI)
+var m0xg9 = l(&shAYN, &s3GAl)
+var mw3kz = l(&sQLwy, &sipZ5, &s1vXB, &sWEG5, &sp6Fh, &skGMf)
+var mxhUF = l(&s5cXl, &sjq9v, &sFCo6, &s8sYh, &sMHV7)
+var mpayl = l(&sD3PT)
+var mTlh1 = l(&sVl6l)
+var mwoiY = l(&syLWh, &sxMR3)
+var macxa = l(&s0yf8, &sa2yP, &swzSf)
+var mgveS = l(&sKmxl)
+var mrAij = l(&sK4rT, &suUV2)
+var mWCoq = l(&sZVvT, &sDa8u)
+var mTjIe = l(&s5dOc, &sLvIn, &sHkRR)
+var mua13 = l(&sF5jF, &s1h2U, &sP6yI, &shgDd, &sn548)
+var mClYM = l(&sH20L, &sOugD, &s45ic, &szUsd, &sP5Tk)
+var mEXZj = l(&sOafL, &seyAu, &sbtKy, &s1CNP, &srhnO, &s9iOx)
+var mvUY9 = l(&s8ztc, &sG83I, &sK14x)
+var mnDnm = l(&s09w6, &sIjOL, &s2Eqe, &se5wh)
+var mLVFl = l(&sTcff, &s4IOy, &svzy8, &sfzGw, &sG3PS)
+var mZzVs = l(&sSRdn, &suNSl, &sjMRG, &sxAK7, &sQ6NY, &s132J)
+var mPYLF = l(&sCsBU)
+var mcslB = l(&su5JJ)
+var mGcne = l(&sA9gJ, &sj9DB)
+var mnfU7 = l(&st8mz, &sOsBx)
+var m4xTw = lh(&h4xTw, &sD5SL, &sZf67, &s8WzX, &sdavP, &sJPir, &skcNg, &sSTGV, &sGFXm, &sonNq)
+var maeCK = lh(&haeCK, &sE5bT, &sZTQw, &sxqku, &sMkjV, &s1W0i, &sUwdl, &sT0Ya, &sYTdV, &sPOlL)
+var m8LXL = l(&sbwjJ, &swCwl)
+var mMoma = lh(&hMoma, &s5Sbo, &sqIGL, &sNP0o, &sWYcQ, &sqebp, &swj7Y, &sFiD3, &spaVL, &s0uf4, &sxcXV, &sibrP, &sPrKS, &stujr, &sYefV)
+var m3ouU = l(&s6DZ7)
+var mt7P3 = l(&sikya, &svhxD, &sVQVz, &s3LWJ, &sbEJn)
+var mPwMs = l(&sAs7q, &s2tBX, &ssjVD, &sYzA2)
+var my3gs = l(&sHU27, &sUMQ3)
+var mdD0j = l(&sReUC, &s1naP, &sSggo)
+var mVM0q = l(&sqjTW, &sJS4m)
+var mZwWP = lh(&hZwWP, &sicXL, &sXEGM, &sKj9Q, &sKoXL, &sfx3w, &szBxL, &s7wH6, &sww10, &s2XUt, &sF89V, &s0hKM, &sCpyF, &sycWX)
+var mk7jJ = l(&sARz8)
+var mZtJ2 = l(&sxB5w)
+var m35aH = l(&svoIW)
+var mV2gt = l(&s8DIU)
+var mDGBW = l(&s1w4D, &sClXI, &sj7FX, &sgkW2)
+var mRCnz = l(&sJLVd)
+var mTc7z = lh(&hTc7z, &syd1G, &szmg1, &sD9pt, &shEI7, &s12GD, &sD8yw, &svKeP, &sUB7f, &sbU4L, &s0Njy, &s2LAP, &suLAf, &sgcqz, &stSE8, &sOKcq, &s5eLc, &sZSv3, &suiTz, &sRgz8, &saHM1, &scdE8, &szu7U, &s8eXq, &su6iP, &srqIl, &sdrtv, &sdMJd, &s4Ra6, &sJfiG, &spyv6, &syHvL, &ssfNL, &sEgZk, &sV0hG, &sRMKo, &sV61W, &sTTko, &syy2o, &sbecS, &s9vyL, &suykq, &so1xn, &sNla2, &sny0m, &swUfE, &sF3bw, &sr7Zr, &s1Z3k, &sF5kF, &s0FtQ, &s427G, &svhfL, &sac5s, &s6oGg)
+var m8877 = l(&shiYI, &seuGN)
+var m9QiN = l(&svuGR, &s2SfJ)
+var msK1S = l(&sRsVm, &sJUlZ)
+var mpRrG = l(&seRYO, &sDF8E)
+var m8j6i = l(&sUrgZ, &sa4rw)
+var mkYRq = l(&sI0O0, &s1duR)
+var mMRWL = l(&snxLQ, &sRjC2)
+var msA8P = lh(&hsA8P, &s2wIB, &sTaMU, &sL96d, &sK3lZ, &sQM7O, &sfYzl, &smRHA, &s6Hz2, &s0h42, &scAGx, &sH1sb, &sKyaA, &ssJx0, &s9oaE, &sK5XG, &sKHXC, &sNOrN, &ssKkL, &s9rWP, &sbtQc, &sVdZ6, &spstg, &szM7T, &spni6, &sYJDN, &sR5OA, &s5yXD, &sBusM, &sY2Gr, &s1Qj8, &sdTG1, &s8gt9, &sEdZM, &sb8bo, &sOQeY, &ssuxp, &s3OK3, &sTjCo, &srEwq, &sXT6b, &sbCUB, &srCOB, &supgs, &sK0Q9, &sZJRO, &s9eG1, &srEKj, &sgXlu, &sHs2g, &shkt0, &sDNBW, &sY2J0, &smkwv, &sOIbK, &sHKGj, &s14VC, &sjCpS)
+var mkmyC = l(&sDHV4)
+var mRInF = l(&saQsx, &sa5FH, &suYcY)
+var muxKM = l(&sXN2N, &s25jm, &sgYFq, &sURji)
+var mnIZt = l(&s1DOJ, &s3I6f, &saRVi, &scxMK, &sJXby, &sEc2D)
+var mngTF = l(&sA84y)
+var mMGMV = l(&sbdLK, &s3me6, &swFc5)
+var meyri = l(&s8EFa)
+var m8Dkc = l(&sTY9c)
+var mOstR = l(&sRzo9, &surzZ, &saU48)
+var mkodG = l(&smAnN)
+var mpiAH = l(&sXpI9, &snQbs)
+var m4FBf = l(&svf1v)
+var mTbSt = l(&s0W0y, &sx9jB, &sZ7ss)
+var mbhVw = l(&sctMT, &sQQVD)
+var mCN8Y = l(&spKtM)
+var m2vcd = l(&scYhn, &s50Au)
+var mt4Nj = l(&sFs0n, &sLUyn, &sKswY)
+var mD808 = l(&sOIFd, &s3D72, &skqSn)
+var m7EJI = l(&sFdUv, &szsON, &sxaL8)
+var m6WBV = l(&sGPeV, &skWDf, &swEfG, &s7rXV, &sUhjO, &sf9V4)
+var mXiID = l(&sSTTF, &sskFK, &siNEh, &sMeCg)
+var mNQTa = l(&sWl3V, &sfgbV)
+var m48pr = l(&sMfZI)
+var m4ga3 = l(&sJsNj)
+var mcwAL = lh(&hcwAL, &sXoSj, &srJjH, &s6Pc6, &sXv3c, &sGYmn, &swNUZ, &sOZSy, &sswIQ, &sbk9A, &s0NIZ)
+var mysDk = lh(&hysDk, &sIvd6, &s5Ly6, &s0QNC, &sVzch, &scddY, &sfcAx, &sHPSe, &sDG6o, &sfpZ9, &sQUuw, &sedtj)
+var mNQvw = l(&scCn9, &sJt1Y, &s3AZV, &s3U5Q)
+var mGSDO = l(&sqzhQ, &sHomi, &sVhxq, &siZXj, &s11GQ)
+var m0Ke0 = l(&s5m4N, &s230T, &sc0ec, &sZqwU)
+var my3oG = l(&syw3f, &smaS6, &sMpLt, &sqKNU)
+var mcTB2 = l(&sBEOg, &sKShA, &sZAgg, &sVV8K, &srOZc)
+var mnfxm = l(&sBKIN, &sjHrz, &sLoT1)
+var mIxy5 = l(&sOIXL, &sUIYY, &shVD8, &spJmr, &sdMpl, &sjtEZ)
+var mfxFU = l(&sFCk0, &svzcA, &s0dC5, &sicYA, &sIpMs, &sykzI)
+var mXIEp = lh(&hXIEp, &sjRmx, &sMXP6, &swYck, &sGhDV, &sHJE5, &sRpjN, &shqBQ, &suRKA, &s5eEI, &sxjnX, &s4tiE)
+var mO1YW = lh(&hO1YW, &s1aLd, &sE2t5, &sEDf6, &sdZ83, &s7J8p, &s0Hje, &swEX0, &sCnYT, &s7Nbq, &sW7Ub, &sCAEg)
+var m0LJ3 = l(&sWq4s, &sz3i2, &sQJ3d, &smjW7, &sy1D6, &sbsDj)
+var mbaGC = lh(&hbaGC, &sbr0V, &sOWjl, &sxMEV, &sX7SC, &seYsU, &seUTx, &s2LEX, &sEJCj, &ssB8S, &sdDkZ, &s7IOE, &sHqOx)
+var m8MYQ = l(&s3eKZ)
+var mRiRL = l(&sqvOJ, &sX77k, &suDqh)
+var mUPmG = l(&sHgvG, &s5qBe, &s8Sbn)
+var mwNHL = l(&sPXMS, &sAUKF, &sdOKD, &sACnz)
+var mpmww = l(&sRcpi, &sbiJ0, &suczl)
+var mANKQ = l(&sgvu0)
+var mvT8A = l(&suvtv)
+var mNlik = l(&s0i6F)
+var mFMlV = l(&sXRXL, &skZtg, &sn7IQ)
+var mr7pY = l(&sGtTJ, &sj2vv)
+var mfR1N = l(&sUyI4, &sUbgQ, &sAU4e, &sTFj1)
+var mU12j = l(&sr0OP)
+var mMAvA = l(&sh1EY)
+var mc1Uf = l(&spfaX)
+var mqqap = l(&s5X2y)
+var mkYKa = l(&sC4s7)
+var mdmVX = l(&s7gyJ, &ssnIE)
+var mLVHV = l(&s3vLC)
+var m66m2 = l(&sqxNF, &sW8GM)
+var mHHok = l(&sJPQm)
+var mukoF = l(&sX9XT, &sfhlY, &sn1uY)
+var mk42J = l(&sCzhO, &sLBPL)
+var mzymA = l(&sLw8G, &sbqVU, &sr4iP, &s6GTb, &sBAyD, &srZiF)
+var mdZ0o = lh(&hdZ0o, &shSIm, &sNqax, &s8xB5, &snrQD, &stalV, &sUSfu, &sqjak, &sCmFy, &sQT1k, &sj0YU, &sju9N)
+var mh7nY = l(&sOmK1, &sa1vI, &smLfN)
+var mQ8sG = l(&sO9XI)
+var mW6aU = lh(&hW6aU, &saw1s, &soBtu, &s85gt, &s9E1m, &scrti, &sSoMz, &ssztx, &sLTAN, &sMk3p)
+var mx3ND = l(&swjy8)
+var mxG7h = l(&stL6c, &s9it2, &sDLPy, &sIRTD, &sNurW)
+var mYmGM = l(&sexGT, &swuo4, &seyGi, &sEaFY)
+var mK5TQ = lh(&hK5TQ, &sBRI3, &sP4C7, &sA34b, &sYVWe, &sAnML, &sUia9, &sGTLG, &s66LG, &sc2kK, &sVzcq, &s70Fg, &sqY9Q)
+var mNHqI = l(&sWPOO, &s0FXK, &sSdWM)
+var ma8Ga = l(&sU7xX, &s728J, &sGbfV, &sXTka)
+var mx9cr = l(&sSthG, &sHg1G)
+var mpbLR = l(&s0LSZ)
+var mW7Vd = l(&s9qq4, &sJzNo)
+var mDKDx = l(&sCL5G, &s3olA, &s3ZfW, &shP1p, &sB49h, &segTp)
+var mGhga = l(&sH9sJ, &sXVOq)
+var m56cQ = l(&saQDb, &sP5Lt, &sQkEQ, &sdCrk, &sa4dA)
+var mhQTY = l(&sWFrQ)
+var mro4F = l(&sUKEx, &s97MU, &sBB9D, &ss0X0, &sZUwa, &sNqSS, &sVpZK)
+var mvjiz = l(&saUHC, &sKPGK)
+var mBh5C = l(&sQNeN, &swVD7, &ssHfE, &sXv9O, &sqqgv)
+var mnSDV = l(&skgXi, &sMMbd)
+var moRnH = l(&s0CNp, &sHfQ0)
+var movDs = l(&sB55o, &sF3mo)
+var m5bh0 = l(&sIa2x, &stubP)
+var mH1eu = l(&siNlr, &sDYqn)
+var mmCKe = l(&sVNQT, &s0SMQ)
+var mufsU = l(&sTb6z)
+var m40wf = l(&sKEgb, &sS9lT)
+var m0gI6 = l(&sGxk8, &sRLUr)
+var msZNM = l(&sC38r, &s5L8x)
+var mmvDc = l(&shhgF)
+var mOptx = l(&sNvXn, &s1Dwl)
+var mtP7k = l(&sQjD9, &sUUgx)
+var mOKBv = l(&s9V8z, &sqSdU, &sXnti, &sdKMo, &sS7gj)
+var moPAY = l(&sQNy9, &sUTVM)
+var mK1rX = l(&sCMVz, &s1f1F)
+var mZJtL = l(&sT2Cp, &sQWpH, &sPFfh, &sQzA6, &skFci)
+var m09fW = l(&sVxtE, &sVbvq)
+var m8WY1 = l(&sDDpp, &sw6ml, &sx5fj, &s7Kkx, &sbOdG, &s105f)
+var moj0v = l(&sfXku, &swXL4)
+var mmx9X = lh(&hmx9X, &s2TpO, &s208L, &sQyuy, &sioVH, &svM2r, &scQ9t, &sH4PA, &sNFGh, &sByrt, &sdGX7)
+var m80QQ = l(&ssPRh, &sG1M3)
+var mD0Yz = l(&sSoMf, &sloQb, &ssLW7, &sKNn3)
+var m56QG = l(&sBq16, &sMTas)
+var m22p2 = l(&siqjz, &sTBqE, &stgJn, &sxZhz, &sYI1z, &s8qMk, &sQqYP, &s7ej4)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var mgCmD = l(&ssGXm, &svR2V, &sQ5Nk, &sUH65, &s0Axk, &sMeaV)
+var mKlO7 = l(&sOvEO, &sma4j)
+var mdf8H = l(&sC0Or, &s73et, &svYGs)
+var mc9QW = l(&sLep8, &svoyD, &skCpn, &s6H6k, &sS8Iv, &sM7Ne)
+var mgtjj = l(&sQAZU, &sAW3F, &sXA9W, &sH0LN, &sf0O2, &s7eOQ, &s3Ckd)
+var mu5bG = l(&sdwMc, &si90A, &sDFra, &sl6xT, &sLQTu, &sk13L, &sdnSm)
+var m1N8m = l(&sO8A1, &sKx1I)
+var mqRDq = l(&sWzHH)
+var mRRzP = lh(&hRRzP, &svWjt, &s0LvU, &sNa4H, &sg7mu, &s5ubJ, &swmF7, &sIiFz, &soxnC, &sVn5L, &soHNR)
+var mDHSw = l(&sZRUV, &s0j4p, &sHln4, &sNcIU)
+var m2R21 = lh(&h2R21, &sbPs5, &syv58, &sdOq1, &szA6D, &sLQ2F, &sTmVI, &sC2HL, &sg5I6, &sZJMM, &sh1zl)
+var mbJDO = l(&sPiTr, &sQw8o, &s6ddr)
+var mIkBx = l(&slVd8, &spPCV)
+var mp2Rm = l(&sksr6, &sw9L2)
+var m2mht = l(&sNSpB, &sdrk9, &sQWjB)
+var m8u1p = l(&suDzv, &sWSsT, &sMfu5, &s3eLB, &skBFx)
+var mj4m6 = l(&sxkVW, &saHJV, &stLcv, &s4Ujv, &sRkoK)
+var mOrbR = lh(&hOrbR, &sFcIT, &sMqJ2, &syKU2, &sRNqL, &sAJCR, &sdjZT, &s3U3I, &sKdVW, &s7bHd, &sTr9N, &sKc7x)
+var m2buk = l(&sHTrR)
+var mC116 = l(&ssAPj, &sYvO8)
+var mhbKy = l(&seIHG, &sqEsp, &seAEG, &sTodp, &sTX1B, &scNFE)
+var m78wV = l(&ssLeg, &sseGh)
+var mrLpT = l(&sDRu9)
+var mOn3c = l(&sLLwC, &sOdlX)
+var msgWv = l(&sra5Z, &stH3x)
+
+var h7dnM = smithy.MemberHash{Seed: 19, Slots: []uint16{
 	4, 10, 0, 0, 2, 7, 11, 1, 0, 9, 0, 0, 0, 0, 6, 0, 0, 0, 3, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 5, 0, 8,
 }}
-var hContinueAsNewWorkflowExecutionDecisionAttributes = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h4xTw = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	2, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 5, 0, 9, 8, 0, 0, 0, 7, 0, 6, 0, 0, 0,
 	0, 0, 0, 0, 3, 0, 1, 0,
 }}
-var hContinueAsNewWorkflowExecutionFailedCause = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var haeCK = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 4, 0, 0, 2, 5, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 7, 0, 3, 0, 0, 0, 0,
 	0, 8, 6, 0, 0, 0, 1, 0,
 }}
-var hDecision = smithy.MemberHash{Seed: 34, Slots: []uint16{
+var hMoma = smithy.MemberHash{Seed: 34, Slots: []uint16{
 	7, 0, 6, 13, 0, 8, 0, 14, 0, 0, 0, 0, 2, 0, 12, 3, 0, 9, 0, 0, 1, 0, 0, 0,
 	4, 0, 5, 0, 0, 10, 11, 0,
 }}
-var hDecisionType = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hZwWP = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	1, 0, 0, 10, 0, 0, 8, 0, 0, 0, 3, 0, 0, 11, 4, 0, 9, 12, 0, 13, 2, 0, 7, 0,
 	0, 6, 0, 5, 0, 0, 0, 0,
 }}
-var hEventType = smithy.MemberHash{Seed: 139, Slots: []uint16{
+var hTc7z = smithy.MemberHash{Seed: 139, Slots: []uint16{
 	13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 0, 0, 0, 54, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 11, 35, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 36, 0, 0, 2, 29, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8,
@@ -1552,7 +808,7 @@ var hEventType = smithy.MemberHash{Seed: 139, Slots: []uint16{
 	48, 14, 0, 0, 0, 24, 44, 47, 0, 42, 0, 0, 39, 23, 40, 34, 22, 0, 0, 0, 0, 0, 0, 0,
 	0, 20, 4, 10, 0, 49, 3, 0, 0, 19, 0, 0, 0, 0, 0, 0,
 }}
-var hHistoryEvent = smithy.MemberHash{Seed: 827, Slots: []uint16{
+var hsA8P = smithy.MemberHash{Seed: 827, Slots: []uint16{
 	0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 41, 7, 39, 0,
 	0, 25, 0, 23, 53, 0, 55, 0, 0, 0, 0, 0, 0, 44, 0, 0, 33, 0, 0, 56, 5, 0, 0, 47,
 	0, 0, 0, 19, 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 54, 0, 0, 0, 21, 4, 0,
@@ -1565,2406 +821,2406 @@ var hHistoryEvent = smithy.MemberHash{Seed: 827, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 35, 30, 42, 0, 24, 43, 0, 0, 0, 0, 0, 16, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 52, 0, 0, 0, 0, 34, 0, 0,
 }}
-var hScheduleActivityTaskDecisionAttributes = smithy.MemberHash{Seed: 19, Slots: []uint16{
+var hcwAL = smithy.MemberHash{Seed: 19, Slots: []uint16{
 	3, 0, 0, 0, 2, 9, 10, 1, 0, 7, 0, 0, 0, 0, 5, 0, 0, 0, 4, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 8, 0, 6,
 }}
-var hScheduleActivityTaskFailedCause = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hysDk = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 4, 8, 0, 0, 0, 0, 6, 0, 0, 1, 10, 0, 5, 0, 0, 0, 0, 11, 0, 0, 9, 0,
 	0, 3, 2, 7, 0, 0, 0, 0,
 }}
-var hStartChildWorkflowExecutionDecisionAttributes = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hXIEp = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	5, 0, 0, 0, 7, 0, 0, 2, 0, 0, 0, 8, 0, 11, 0, 0, 0, 0, 10, 0, 9, 1, 0, 0,
 	0, 0, 0, 3, 6, 0, 4, 0,
 }}
-var hStartChildWorkflowExecutionFailedCause = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hO1YW = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	10, 0, 1, 0, 0, 0, 7, 0, 11, 4, 0, 9, 0, 6, 0, 5, 8, 0, 0, 0, 0, 0, 0, 3,
 	0, 0, 0, 0, 0, 0, 0, 2,
 }}
-var hStartChildWorkflowExecutionInitiatedEventAttributes = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hbaGC = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 6, 5, 0, 0, 0, 8, 0, 0, 0, 4, 12, 1, 2, 11, 3, 0, 0, 0, 0, 0, 0, 0,
 	0, 10, 7, 0, 0, 9, 0, 0,
 }}
-var hWorkflowExecutionContinuedAsNewEventAttributes = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hdZ0o = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 4, 2, 0, 0, 0, 0, 0, 9, 6, 0, 3, 11, 10, 0, 0, 0, 5, 0, 0, 0, 7, 8,
 	1, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hWorkflowExecutionInfo = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hW6aU = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	7, 6, 8, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 2, 4, 0, 0, 0,
 	0, 0, 9, 1, 0, 0, 0, 0,
 }}
-var hWorkflowExecutionStartedEventAttributes = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var hK5TQ = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	0, 0, 0, 0, 0, 11, 0, 1, 8, 0, 10, 0, 0, 0, 0, 5, 6, 12, 0, 3, 7, 0, 9, 4,
 	0, 0, 2, 0, 0, 0, 0, 0,
 }}
-var hListClosedWorkflowExecutionsInput = smithy.MemberHash{Seed: 21, Slots: []uint16{
+var hmx9X = smithy.MemberHash{Seed: 21, Slots: []uint16{
 	0, 0, 0, 0, 6, 9, 0, 0, 3, 0, 4, 0, 2, 0, 0, 10, 0, 0, 5, 7, 0, 0, 1, 0,
 	0, 0, 0, 0, 0, 8, 0, 0,
 }}
-var hRegisterActivityTypeInput = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hRRzP = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 2, 0, 8, 3, 10, 0, 4, 0, 0, 0, 6, 0, 0, 0,
 	0, 0, 0, 0, 9, 0, 0, 5,
 }}
-var hRegisterWorkflowTypeInput = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h2R21 = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	6, 2, 0, 1, 0, 0, 0, 3, 0, 0, 4, 0, 8, 0, 0, 0, 0, 0, 0, 5, 7, 0, 0, 0,
 	0, 0, 0, 0, 10, 9, 0, 0,
 }}
-var hStartWorkflowExecutionInput = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hOrbR = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 4, 7, 0, 0, 0, 0, 0, 0, 0, 6, 11, 2, 3, 8, 0, 0, 0, 1, 0, 0, 0, 0,
 	0, 9, 5, 0, 0, 10, 0, 0,
 }}
 
-var sCountClosedWorkflowExecutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountClosedWorkflowExecutions, Type: smithy.ShapeTypeOperation, Ext: &eCountClosedWorkflowExecutions})
-var sCountOpenWorkflowExecutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountOpenWorkflowExecutions, Type: smithy.ShapeTypeOperation, Ext: &eCountOpenWorkflowExecutions})
-var sCountPendingActivityTasks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountPendingActivityTasks, Type: smithy.ShapeTypeOperation, Ext: &eCountPendingActivityTasks})
-var sCountPendingDecisionTasks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountPendingDecisionTasks, Type: smithy.ShapeTypeOperation, Ext: &eCountPendingDecisionTasks})
-var sDeleteActivityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteActivityType, Type: smithy.ShapeTypeOperation, Ext: &eDeleteActivityType})
-var sDeleteWorkflowType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkflowType, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWorkflowType})
-var sDeprecateActivityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateActivityType, Type: smithy.ShapeTypeOperation, Ext: &eDeprecateActivityType})
-var sDeprecateDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateDomain, Type: smithy.ShapeTypeOperation, Ext: &eDeprecateDomain})
-var sDeprecateWorkflowType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateWorkflowType, Type: smithy.ShapeTypeOperation, Ext: &eDeprecateWorkflowType})
-var sDescribeActivityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeActivityType, Type: smithy.ShapeTypeOperation, Ext: &eDescribeActivityType})
-var sDescribeDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDomain, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDomain})
-var sDescribeWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkflowExecution, Type: smithy.ShapeTypeOperation, Ext: &eDescribeWorkflowExecution})
-var sDescribeWorkflowType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkflowType, Type: smithy.ShapeTypeOperation, Ext: &eDescribeWorkflowType})
-var sGetWorkflowExecutionHistory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWorkflowExecutionHistory, Type: smithy.ShapeTypeOperation, Ext: &eGetWorkflowExecutionHistory})
-var sListActivityTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListActivityTypes, Type: smithy.ShapeTypeOperation, Ext: &eListActivityTypes})
-var sListClosedWorkflowExecutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListClosedWorkflowExecutions, Type: smithy.ShapeTypeOperation, Ext: &eListClosedWorkflowExecutions})
-var sListDomains = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomains, Type: smithy.ShapeTypeOperation, Ext: &eListDomains})
-var sListOpenWorkflowExecutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOpenWorkflowExecutions, Type: smithy.ShapeTypeOperation, Ext: &eListOpenWorkflowExecutions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListWorkflowTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkflowTypes, Type: smithy.ShapeTypeOperation, Ext: &eListWorkflowTypes})
-var sPollForActivityTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPollForActivityTask, Type: smithy.ShapeTypeOperation, Ext: &ePollForActivityTask})
-var sPollForDecisionTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPollForDecisionTask, Type: smithy.ShapeTypeOperation, Ext: &ePollForDecisionTask})
-var sRecordActivityTaskHeartbeat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordActivityTaskHeartbeat, Type: smithy.ShapeTypeOperation, Ext: &eRecordActivityTaskHeartbeat})
-var sRegisterActivityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterActivityType, Type: smithy.ShapeTypeOperation, Ext: &eRegisterActivityType})
-var sRegisterDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterDomain, Type: smithy.ShapeTypeOperation, Ext: &eRegisterDomain})
-var sRegisterWorkflowType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterWorkflowType, Type: smithy.ShapeTypeOperation, Ext: &eRegisterWorkflowType})
-var sRequestCancelWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestCancelWorkflowExecution, Type: smithy.ShapeTypeOperation, Ext: &eRequestCancelWorkflowExecution})
-var sRespondActivityTaskCanceled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRespondActivityTaskCanceled, Type: smithy.ShapeTypeOperation, Ext: &eRespondActivityTaskCanceled})
-var sRespondActivityTaskCompleted = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRespondActivityTaskCompleted, Type: smithy.ShapeTypeOperation, Ext: &eRespondActivityTaskCompleted})
-var sRespondActivityTaskFailed = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRespondActivityTaskFailed, Type: smithy.ShapeTypeOperation, Ext: &eRespondActivityTaskFailed})
-var sRespondDecisionTaskCompleted = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRespondDecisionTaskCompleted, Type: smithy.ShapeTypeOperation, Ext: &eRespondDecisionTaskCompleted})
-var sSignalWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignalWorkflowExecution, Type: smithy.ShapeTypeOperation, Ext: &eSignalWorkflowExecution})
-var sStartWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartWorkflowExecution, Type: smithy.ShapeTypeOperation, Ext: &eStartWorkflowExecution})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sTerminateWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateWorkflowExecution, Type: smithy.ShapeTypeOperation, Ext: &eTerminateWorkflowExecution})
-var sUndeprecateActivityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUndeprecateActivityType, Type: smithy.ShapeTypeOperation, Ext: &eUndeprecateActivityType})
-var sUndeprecateDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUndeprecateDomain, Type: smithy.ShapeTypeOperation, Ext: &eUndeprecateDomain})
-var sUndeprecateWorkflowType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUndeprecateWorkflowType, Type: smithy.ShapeTypeOperation, Ext: &eUndeprecateWorkflowType})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_SimpleWorkflowService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SimpleWorkflowService, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_SimpleWorkflowService})
-var s_ActivityId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActivityId, Type: smithy.ShapeTypeString, Ext: &e_ActivityId})
-var sActivityTaskCanceledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityTaskCanceledEventAttributes, Members: &mActivityTaskCanceledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eActivityTaskCanceledEventAttributes})
-var sActivityTaskCanceledEventAttributes_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eActivityTaskCanceledEventAttributes_details})
-var sActivityTaskCanceledEventAttributes_scheduledEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduledEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eActivityTaskCanceledEventAttributes_scheduledEventId})
-var sActivityTaskCanceledEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eActivityTaskCanceledEventAttributes_startedEventId})
-var sActivityTaskCanceledEventAttributes_latestCancelRequestedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestCancelRequestedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eActivityTaskCanceledEventAttributes_latestCancelRequestedEventId})
-var sActivityTaskCancelRequestedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityTaskCancelRequestedEventAttributes, Members: &mActivityTaskCancelRequestedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eActivityTaskCancelRequestedEventAttributes})
-var sActivityTaskCancelRequestedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eActivityTaskCancelRequestedEventAttributes_decisionTaskCompletedEventId})
-var sActivityTaskCancelRequestedEventAttributes_activityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityId", ID: &i_ActivityId, Type: smithy.ShapeTypeString, Ext: &eActivityTaskCancelRequestedEventAttributes_activityId})
-var sActivityTaskCompletedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityTaskCompletedEventAttributes, Members: &mActivityTaskCompletedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eActivityTaskCompletedEventAttributes})
-var sActivityTaskCompletedEventAttributes_result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "result", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eActivityTaskCompletedEventAttributes_result})
-var sActivityTaskCompletedEventAttributes_scheduledEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduledEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eActivityTaskCompletedEventAttributes_scheduledEventId})
-var sActivityTaskCompletedEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eActivityTaskCompletedEventAttributes_startedEventId})
-var sActivityTaskFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityTaskFailedEventAttributes, Members: &mActivityTaskFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eActivityTaskFailedEventAttributes})
-var sActivityTaskFailedEventAttributes_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eActivityTaskFailedEventAttributes_reason})
-var sActivityTaskFailedEventAttributes_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eActivityTaskFailedEventAttributes_details})
-var sActivityTaskFailedEventAttributes_scheduledEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduledEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eActivityTaskFailedEventAttributes_scheduledEventId})
-var sActivityTaskFailedEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eActivityTaskFailedEventAttributes_startedEventId})
-var sActivityTaskScheduledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityTaskScheduledEventAttributes, Members: &mActivityTaskScheduledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eActivityTaskScheduledEventAttributes})
-var sActivityTaskScheduledEventAttributes_activityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityType", ID: &iActivityType, Members: &mActivityType, Type: smithy.ShapeTypeStructure, Ext: &eActivityTaskScheduledEventAttributes_activityType})
-var sActivityTaskScheduledEventAttributes_activityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityId", ID: &i_ActivityId, Type: smithy.ShapeTypeString, Ext: &eActivityTaskScheduledEventAttributes_activityId})
-var sActivityTaskScheduledEventAttributes_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eActivityTaskScheduledEventAttributes_input})
-var sActivityTaskScheduledEventAttributes_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "control", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eActivityTaskScheduledEventAttributes_control})
-var sActivityTaskScheduledEventAttributes_scheduleToStartTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduleToStartTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eActivityTaskScheduledEventAttributes_scheduleToStartTimeout})
-var sActivityTaskScheduledEventAttributes_scheduleToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduleToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eActivityTaskScheduledEventAttributes_scheduleToCloseTimeout})
-var sActivityTaskScheduledEventAttributes_startToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eActivityTaskScheduledEventAttributes_startToCloseTimeout})
-var sActivityTaskScheduledEventAttributes_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eActivityTaskScheduledEventAttributes_taskList})
-var sActivityTaskScheduledEventAttributes_taskPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskPriority", ID: &i_TaskPriority, Type: smithy.ShapeTypeString, Ext: &eActivityTaskScheduledEventAttributes_taskPriority})
-var sActivityTaskScheduledEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eActivityTaskScheduledEventAttributes_decisionTaskCompletedEventId})
-var sActivityTaskScheduledEventAttributes_heartbeatTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "heartbeatTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eActivityTaskScheduledEventAttributes_heartbeatTimeout})
-var sActivityTaskStartedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityTaskStartedEventAttributes, Members: &mActivityTaskStartedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eActivityTaskStartedEventAttributes})
-var sActivityTaskStartedEventAttributes_identity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identity", ID: &i_Identity, Type: smithy.ShapeTypeString, Ext: &eActivityTaskStartedEventAttributes_identity})
-var sActivityTaskStartedEventAttributes_scheduledEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduledEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eActivityTaskStartedEventAttributes_scheduledEventId})
-var sActivityTaskTimedOutEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityTaskTimedOutEventAttributes, Members: &mActivityTaskTimedOutEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eActivityTaskTimedOutEventAttributes})
-var sActivityTaskTimedOutEventAttributes_timeoutType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutType", ID: &iActivityTaskTimeoutType, Members: &mActivityTaskTimeoutType, Type: smithy.ShapeTypeEnum, Ext: &eActivityTaskTimedOutEventAttributes_timeoutType})
-var sActivityTaskTimedOutEventAttributes_scheduledEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduledEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eActivityTaskTimedOutEventAttributes_scheduledEventId})
-var sActivityTaskTimedOutEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eActivityTaskTimedOutEventAttributes_startedEventId})
-var sActivityTaskTimedOutEventAttributes_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_LimitedData, Type: smithy.ShapeTypeString, Ext: &eActivityTaskTimedOutEventAttributes_details})
-var sActivityTaskTimeoutType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityTaskTimeoutType, Members: &mActivityTaskTimeoutType, Type: smithy.ShapeTypeEnum, Ext: &eActivityTaskTimeoutType})
-var sActivityTaskTimeoutType_START_TO_CLOSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "START_TO_CLOSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityTaskTimeoutType_START_TO_CLOSE})
-var sActivityTaskTimeoutType_SCHEDULE_TO_START = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCHEDULE_TO_START", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityTaskTimeoutType_SCHEDULE_TO_START})
-var sActivityTaskTimeoutType_SCHEDULE_TO_CLOSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCHEDULE_TO_CLOSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityTaskTimeoutType_SCHEDULE_TO_CLOSE})
-var sActivityTaskTimeoutType_HEARTBEAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEARTBEAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivityTaskTimeoutType_HEARTBEAT})
-var sActivityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityType, Members: &mActivityType, Type: smithy.ShapeTypeStructure, Ext: &eActivityType})
-var sActivityType_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eActivityType_name})
-var sActivityType_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eActivityType_version})
-var sActivityTypeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityTypeConfiguration, Members: &mActivityTypeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eActivityTypeConfiguration})
-var sActivityTypeConfiguration_defaultTaskStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eActivityTypeConfiguration_defaultTaskStartToCloseTimeout})
-var sActivityTypeConfiguration_defaultTaskHeartbeatTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskHeartbeatTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eActivityTypeConfiguration_defaultTaskHeartbeatTimeout})
-var sActivityTypeConfiguration_defaultTaskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eActivityTypeConfiguration_defaultTaskList})
-var sActivityTypeConfiguration_defaultTaskPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskPriority", ID: &i_TaskPriority, Type: smithy.ShapeTypeString, Ext: &eActivityTypeConfiguration_defaultTaskPriority})
-var sActivityTypeConfiguration_defaultTaskScheduleToStartTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskScheduleToStartTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eActivityTypeConfiguration_defaultTaskScheduleToStartTimeout})
-var sActivityTypeConfiguration_defaultTaskScheduleToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskScheduleToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eActivityTypeConfiguration_defaultTaskScheduleToCloseTimeout})
-var sActivityTypeInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityTypeInfo, Members: &mActivityTypeInfo, Type: smithy.ShapeTypeStructure, Ext: &eActivityTypeInfo})
-var sActivityTypeInfo_activityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityType", ID: &iActivityType, Members: &mActivityType, Type: smithy.ShapeTypeStructure, Ext: &eActivityTypeInfo_activityType})
-var sActivityTypeInfo_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRegistrationStatus, Members: &mRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eActivityTypeInfo_status})
-var sActivityTypeInfo_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eActivityTypeInfo_description})
-var sActivityTypeInfo_creationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eActivityTypeInfo_creationDate})
-var sActivityTypeInfo_deprecationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deprecationDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eActivityTypeInfo_deprecationDate})
-var s_ActivityTypeInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActivityTypeInfoList, Members: &m_ActivityTypeInfoList, Type: smithy.ShapeTypeList, Ext: &e_ActivityTypeInfoList})
-var s_ActivityTypeInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iActivityTypeInfo, Members: &mActivityTypeInfo, Type: smithy.ShapeTypeStructure, Ext: &e_ActivityTypeInfoList_member})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_Canceled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Canceled, Type: smithy.ShapeTypeBoolean, Ext: &e_Canceled})
-var sCancelTimerDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelTimerDecisionAttributes, Members: &mCancelTimerDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCancelTimerDecisionAttributes})
-var sCancelTimerDecisionAttributes_timerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timerId", ID: &i_TimerId, Type: smithy.ShapeTypeString, Ext: &eCancelTimerDecisionAttributes_timerId})
-var sCancelTimerFailedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelTimerFailedCause, Members: &mCancelTimerFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eCancelTimerFailedCause})
-var sCancelTimerFailedCause_TIMER_ID_UNKNOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMER_ID_UNKNOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCancelTimerFailedCause_TIMER_ID_UNKNOWN})
-var sCancelTimerFailedCause_OPERATION_NOT_PERMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATION_NOT_PERMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCancelTimerFailedCause_OPERATION_NOT_PERMITTED})
-var sCancelTimerFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelTimerFailedEventAttributes, Members: &mCancelTimerFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCancelTimerFailedEventAttributes})
-var sCancelTimerFailedEventAttributes_timerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timerId", ID: &i_TimerId, Type: smithy.ShapeTypeString, Ext: &eCancelTimerFailedEventAttributes_timerId})
-var sCancelTimerFailedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iCancelTimerFailedCause, Members: &mCancelTimerFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eCancelTimerFailedEventAttributes_cause})
-var sCancelTimerFailedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eCancelTimerFailedEventAttributes_decisionTaskCompletedEventId})
-var sCancelWorkflowExecutionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelWorkflowExecutionDecisionAttributes, Members: &mCancelWorkflowExecutionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCancelWorkflowExecutionDecisionAttributes})
-var sCancelWorkflowExecutionDecisionAttributes_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eCancelWorkflowExecutionDecisionAttributes_details})
-var sCancelWorkflowExecutionFailedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelWorkflowExecutionFailedCause, Members: &mCancelWorkflowExecutionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eCancelWorkflowExecutionFailedCause})
-var sCancelWorkflowExecutionFailedCause_UNHANDLED_DECISION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNHANDLED_DECISION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCancelWorkflowExecutionFailedCause_UNHANDLED_DECISION})
-var sCancelWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATION_NOT_PERMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCancelWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED})
-var sCancelWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelWorkflowExecutionFailedEventAttributes, Members: &mCancelWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCancelWorkflowExecutionFailedEventAttributes})
-var sCancelWorkflowExecutionFailedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iCancelWorkflowExecutionFailedCause, Members: &mCancelWorkflowExecutionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eCancelWorkflowExecutionFailedEventAttributes_cause})
-var sCancelWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eCancelWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId})
-var s_CauseMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CauseMessage, Type: smithy.ShapeTypeString, Ext: &e_CauseMessage})
-var sChildPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChildPolicy, Members: &mChildPolicy, Type: smithy.ShapeTypeEnum, Ext: &eChildPolicy})
-var sChildPolicy_TERMINATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERMINATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChildPolicy_TERMINATE})
-var sChildPolicy_REQUEST_CANCEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUEST_CANCEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChildPolicy_REQUEST_CANCEL})
-var sChildPolicy_ABANDON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ABANDON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChildPolicy_ABANDON})
-var sChildWorkflowExecutionCanceledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChildWorkflowExecutionCanceledEventAttributes, Members: &mChildWorkflowExecutionCanceledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionCanceledEventAttributes})
-var sChildWorkflowExecutionCanceledEventAttributes_workflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionCanceledEventAttributes_workflowExecution})
-var sChildWorkflowExecutionCanceledEventAttributes_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionCanceledEventAttributes_workflowType})
-var sChildWorkflowExecutionCanceledEventAttributes_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eChildWorkflowExecutionCanceledEventAttributes_details})
-var sChildWorkflowExecutionCanceledEventAttributes_initiatedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initiatedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eChildWorkflowExecutionCanceledEventAttributes_initiatedEventId})
-var sChildWorkflowExecutionCanceledEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eChildWorkflowExecutionCanceledEventAttributes_startedEventId})
-var sChildWorkflowExecutionCompletedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChildWorkflowExecutionCompletedEventAttributes, Members: &mChildWorkflowExecutionCompletedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionCompletedEventAttributes})
-var sChildWorkflowExecutionCompletedEventAttributes_workflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionCompletedEventAttributes_workflowExecution})
-var sChildWorkflowExecutionCompletedEventAttributes_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionCompletedEventAttributes_workflowType})
-var sChildWorkflowExecutionCompletedEventAttributes_result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "result", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eChildWorkflowExecutionCompletedEventAttributes_result})
-var sChildWorkflowExecutionCompletedEventAttributes_initiatedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initiatedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eChildWorkflowExecutionCompletedEventAttributes_initiatedEventId})
-var sChildWorkflowExecutionCompletedEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eChildWorkflowExecutionCompletedEventAttributes_startedEventId})
-var sChildWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChildWorkflowExecutionFailedEventAttributes, Members: &mChildWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionFailedEventAttributes})
-var sChildWorkflowExecutionFailedEventAttributes_workflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionFailedEventAttributes_workflowExecution})
-var sChildWorkflowExecutionFailedEventAttributes_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionFailedEventAttributes_workflowType})
-var sChildWorkflowExecutionFailedEventAttributes_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eChildWorkflowExecutionFailedEventAttributes_reason})
-var sChildWorkflowExecutionFailedEventAttributes_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eChildWorkflowExecutionFailedEventAttributes_details})
-var sChildWorkflowExecutionFailedEventAttributes_initiatedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initiatedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eChildWorkflowExecutionFailedEventAttributes_initiatedEventId})
-var sChildWorkflowExecutionFailedEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eChildWorkflowExecutionFailedEventAttributes_startedEventId})
-var sChildWorkflowExecutionStartedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChildWorkflowExecutionStartedEventAttributes, Members: &mChildWorkflowExecutionStartedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionStartedEventAttributes})
-var sChildWorkflowExecutionStartedEventAttributes_workflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionStartedEventAttributes_workflowExecution})
-var sChildWorkflowExecutionStartedEventAttributes_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionStartedEventAttributes_workflowType})
-var sChildWorkflowExecutionStartedEventAttributes_initiatedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initiatedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eChildWorkflowExecutionStartedEventAttributes_initiatedEventId})
-var sChildWorkflowExecutionTerminatedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChildWorkflowExecutionTerminatedEventAttributes, Members: &mChildWorkflowExecutionTerminatedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionTerminatedEventAttributes})
-var sChildWorkflowExecutionTerminatedEventAttributes_workflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionTerminatedEventAttributes_workflowExecution})
-var sChildWorkflowExecutionTerminatedEventAttributes_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionTerminatedEventAttributes_workflowType})
-var sChildWorkflowExecutionTerminatedEventAttributes_initiatedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initiatedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eChildWorkflowExecutionTerminatedEventAttributes_initiatedEventId})
-var sChildWorkflowExecutionTerminatedEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eChildWorkflowExecutionTerminatedEventAttributes_startedEventId})
-var sChildWorkflowExecutionTimedOutEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChildWorkflowExecutionTimedOutEventAttributes, Members: &mChildWorkflowExecutionTimedOutEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionTimedOutEventAttributes})
-var sChildWorkflowExecutionTimedOutEventAttributes_workflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionTimedOutEventAttributes_workflowExecution})
-var sChildWorkflowExecutionTimedOutEventAttributes_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eChildWorkflowExecutionTimedOutEventAttributes_workflowType})
-var sChildWorkflowExecutionTimedOutEventAttributes_timeoutType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutType", ID: &iWorkflowExecutionTimeoutType, Members: &mWorkflowExecutionTimeoutType, Type: smithy.ShapeTypeEnum, Ext: &eChildWorkflowExecutionTimedOutEventAttributes_timeoutType})
-var sChildWorkflowExecutionTimedOutEventAttributes_initiatedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initiatedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eChildWorkflowExecutionTimedOutEventAttributes_initiatedEventId})
-var sChildWorkflowExecutionTimedOutEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eChildWorkflowExecutionTimedOutEventAttributes_startedEventId})
-var sCloseStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloseStatus, Members: &mCloseStatus, Type: smithy.ShapeTypeEnum, Ext: &eCloseStatus})
-var sCloseStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloseStatus_COMPLETED})
-var sCloseStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloseStatus_FAILED})
-var sCloseStatus_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloseStatus_CANCELED})
-var sCloseStatus_TERMINATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERMINATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloseStatus_TERMINATED})
-var sCloseStatus_CONTINUED_AS_NEW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTINUED_AS_NEW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloseStatus_CONTINUED_AS_NEW})
-var sCloseStatus_TIMED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCloseStatus_TIMED_OUT})
-var sCloseStatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloseStatusFilter, Members: &mCloseStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eCloseStatusFilter})
-var sCloseStatusFilter_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iCloseStatus, Members: &mCloseStatus, Type: smithy.ShapeTypeEnum, Ext: &eCloseStatusFilter_status})
-var sCompleteWorkflowExecutionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteWorkflowExecutionDecisionAttributes, Members: &mCompleteWorkflowExecutionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCompleteWorkflowExecutionDecisionAttributes})
-var sCompleteWorkflowExecutionDecisionAttributes_result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "result", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eCompleteWorkflowExecutionDecisionAttributes_result})
-var sCompleteWorkflowExecutionFailedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteWorkflowExecutionFailedCause, Members: &mCompleteWorkflowExecutionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eCompleteWorkflowExecutionFailedCause})
-var sCompleteWorkflowExecutionFailedCause_UNHANDLED_DECISION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNHANDLED_DECISION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompleteWorkflowExecutionFailedCause_UNHANDLED_DECISION})
-var sCompleteWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATION_NOT_PERMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompleteWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED})
-var sCompleteWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteWorkflowExecutionFailedEventAttributes, Members: &mCompleteWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCompleteWorkflowExecutionFailedEventAttributes})
-var sCompleteWorkflowExecutionFailedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iCompleteWorkflowExecutionFailedCause, Members: &mCompleteWorkflowExecutionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eCompleteWorkflowExecutionFailedEventAttributes_cause})
-var sCompleteWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eCompleteWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId})
-var sContinueAsNewWorkflowExecutionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContinueAsNewWorkflowExecutionDecisionAttributes, Members: &mContinueAsNewWorkflowExecutionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eContinueAsNewWorkflowExecutionDecisionAttributes})
-var sContinueAsNewWorkflowExecutionDecisionAttributes_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eContinueAsNewWorkflowExecutionDecisionAttributes_input})
-var sContinueAsNewWorkflowExecutionDecisionAttributes_executionStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eContinueAsNewWorkflowExecutionDecisionAttributes_executionStartToCloseTimeout})
-var sContinueAsNewWorkflowExecutionDecisionAttributes_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eContinueAsNewWorkflowExecutionDecisionAttributes_taskList})
-var sContinueAsNewWorkflowExecutionDecisionAttributes_taskPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskPriority", ID: &i_TaskPriority, Type: smithy.ShapeTypeString, Ext: &eContinueAsNewWorkflowExecutionDecisionAttributes_taskPriority})
-var sContinueAsNewWorkflowExecutionDecisionAttributes_taskStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eContinueAsNewWorkflowExecutionDecisionAttributes_taskStartToCloseTimeout})
-var sContinueAsNewWorkflowExecutionDecisionAttributes_childPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childPolicy", ID: &iChildPolicy, Members: &mChildPolicy, Type: smithy.ShapeTypeEnum, Ext: &eContinueAsNewWorkflowExecutionDecisionAttributes_childPolicy})
-var sContinueAsNewWorkflowExecutionDecisionAttributes_tagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagList", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eContinueAsNewWorkflowExecutionDecisionAttributes_tagList})
-var sContinueAsNewWorkflowExecutionDecisionAttributes_workflowTypeVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowTypeVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eContinueAsNewWorkflowExecutionDecisionAttributes_workflowTypeVersion})
-var sContinueAsNewWorkflowExecutionDecisionAttributes_lambdaRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambdaRole", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eContinueAsNewWorkflowExecutionDecisionAttributes_lambdaRole})
-var sContinueAsNewWorkflowExecutionFailedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContinueAsNewWorkflowExecutionFailedCause, Members: &mContinueAsNewWorkflowExecutionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eContinueAsNewWorkflowExecutionFailedCause})
-var sContinueAsNewWorkflowExecutionFailedCause_UNHANDLED_DECISION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNHANDLED_DECISION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContinueAsNewWorkflowExecutionFailedCause_UNHANDLED_DECISION})
-var sContinueAsNewWorkflowExecutionFailedCause_WORKFLOW_TYPE_DEPRECATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WORKFLOW_TYPE_DEPRECATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContinueAsNewWorkflowExecutionFailedCause_WORKFLOW_TYPE_DEPRECATED})
-var sContinueAsNewWorkflowExecutionFailedCause_WORKFLOW_TYPE_DOES_NOT_EXIST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WORKFLOW_TYPE_DOES_NOT_EXIST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContinueAsNewWorkflowExecutionFailedCause_WORKFLOW_TYPE_DOES_NOT_EXIST})
-var sContinueAsNewWorkflowExecutionFailedCause_DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContinueAsNewWorkflowExecutionFailedCause_DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED})
-var sContinueAsNewWorkflowExecutionFailedCause_DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContinueAsNewWorkflowExecutionFailedCause_DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED})
-var sContinueAsNewWorkflowExecutionFailedCause_DEFAULT_TASK_LIST_UNDEFINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT_TASK_LIST_UNDEFINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContinueAsNewWorkflowExecutionFailedCause_DEFAULT_TASK_LIST_UNDEFINED})
-var sContinueAsNewWorkflowExecutionFailedCause_DEFAULT_CHILD_POLICY_UNDEFINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT_CHILD_POLICY_UNDEFINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContinueAsNewWorkflowExecutionFailedCause_DEFAULT_CHILD_POLICY_UNDEFINED})
-var sContinueAsNewWorkflowExecutionFailedCause_CONTINUE_AS_NEW_WORKFLOW_EXECUTION_RATE_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTINUE_AS_NEW_WORKFLOW_EXECUTION_RATE_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContinueAsNewWorkflowExecutionFailedCause_CONTINUE_AS_NEW_WORKFLOW_EXECUTION_RATE_EXCEEDED})
-var sContinueAsNewWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATION_NOT_PERMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContinueAsNewWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED})
-var sContinueAsNewWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContinueAsNewWorkflowExecutionFailedEventAttributes, Members: &mContinueAsNewWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eContinueAsNewWorkflowExecutionFailedEventAttributes})
-var sContinueAsNewWorkflowExecutionFailedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iContinueAsNewWorkflowExecutionFailedCause, Members: &mContinueAsNewWorkflowExecutionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eContinueAsNewWorkflowExecutionFailedEventAttributes_cause})
-var sContinueAsNewWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eContinueAsNewWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId})
-var s_Count = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &e_Count})
-var s_Data = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &e_Data})
-var sDecision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecision, Members: &mDecision, Type: smithy.ShapeTypeStructure, Ext: &eDecision})
-var sDecision_decisionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionType", ID: &iDecisionType, Members: &mDecisionType, Type: smithy.ShapeTypeEnum, Ext: &eDecision_decisionType})
-var sDecision_scheduleActivityTaskDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduleActivityTaskDecisionAttributes", ID: &iScheduleActivityTaskDecisionAttributes, Members: &mScheduleActivityTaskDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecision_scheduleActivityTaskDecisionAttributes})
-var sDecision_requestCancelActivityTaskDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestCancelActivityTaskDecisionAttributes", ID: &iRequestCancelActivityTaskDecisionAttributes, Members: &mRequestCancelActivityTaskDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecision_requestCancelActivityTaskDecisionAttributes})
-var sDecision_completeWorkflowExecutionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completeWorkflowExecutionDecisionAttributes", ID: &iCompleteWorkflowExecutionDecisionAttributes, Members: &mCompleteWorkflowExecutionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecision_completeWorkflowExecutionDecisionAttributes})
-var sDecision_failWorkflowExecutionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failWorkflowExecutionDecisionAttributes", ID: &iFailWorkflowExecutionDecisionAttributes, Members: &mFailWorkflowExecutionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecision_failWorkflowExecutionDecisionAttributes})
-var sDecision_cancelWorkflowExecutionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cancelWorkflowExecutionDecisionAttributes", ID: &iCancelWorkflowExecutionDecisionAttributes, Members: &mCancelWorkflowExecutionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecision_cancelWorkflowExecutionDecisionAttributes})
-var sDecision_continueAsNewWorkflowExecutionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "continueAsNewWorkflowExecutionDecisionAttributes", ID: &iContinueAsNewWorkflowExecutionDecisionAttributes, Members: &mContinueAsNewWorkflowExecutionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecision_continueAsNewWorkflowExecutionDecisionAttributes})
-var sDecision_recordMarkerDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordMarkerDecisionAttributes", ID: &iRecordMarkerDecisionAttributes, Members: &mRecordMarkerDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecision_recordMarkerDecisionAttributes})
-var sDecision_startTimerDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTimerDecisionAttributes", ID: &iStartTimerDecisionAttributes, Members: &mStartTimerDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecision_startTimerDecisionAttributes})
-var sDecision_cancelTimerDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cancelTimerDecisionAttributes", ID: &iCancelTimerDecisionAttributes, Members: &mCancelTimerDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecision_cancelTimerDecisionAttributes})
-var sDecision_signalExternalWorkflowExecutionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signalExternalWorkflowExecutionDecisionAttributes", ID: &iSignalExternalWorkflowExecutionDecisionAttributes, Members: &mSignalExternalWorkflowExecutionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecision_signalExternalWorkflowExecutionDecisionAttributes})
-var sDecision_requestCancelExternalWorkflowExecutionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestCancelExternalWorkflowExecutionDecisionAttributes", ID: &iRequestCancelExternalWorkflowExecutionDecisionAttributes, Members: &mRequestCancelExternalWorkflowExecutionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecision_requestCancelExternalWorkflowExecutionDecisionAttributes})
-var sDecision_startChildWorkflowExecutionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startChildWorkflowExecutionDecisionAttributes", ID: &iStartChildWorkflowExecutionDecisionAttributes, Members: &mStartChildWorkflowExecutionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecision_startChildWorkflowExecutionDecisionAttributes})
-var sDecision_scheduleLambdaFunctionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduleLambdaFunctionDecisionAttributes", ID: &iScheduleLambdaFunctionDecisionAttributes, Members: &mScheduleLambdaFunctionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecision_scheduleLambdaFunctionDecisionAttributes})
-var s_DecisionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DecisionList, Members: &m_DecisionList, Type: smithy.ShapeTypeList, Ext: &e_DecisionList})
-var s_DecisionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDecision, Members: &mDecision, Type: smithy.ShapeTypeStructure, Ext: &e_DecisionList_member})
-var sDecisionTaskCompletedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecisionTaskCompletedEventAttributes, Members: &mDecisionTaskCompletedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecisionTaskCompletedEventAttributes})
-var sDecisionTaskCompletedEventAttributes_executionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionContext", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eDecisionTaskCompletedEventAttributes_executionContext})
-var sDecisionTaskCompletedEventAttributes_scheduledEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduledEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eDecisionTaskCompletedEventAttributes_scheduledEventId})
-var sDecisionTaskCompletedEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eDecisionTaskCompletedEventAttributes_startedEventId})
-var sDecisionTaskCompletedEventAttributes_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eDecisionTaskCompletedEventAttributes_taskList})
-var sDecisionTaskCompletedEventAttributes_taskListScheduleToStartTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskListScheduleToStartTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eDecisionTaskCompletedEventAttributes_taskListScheduleToStartTimeout})
-var sDecisionTaskScheduledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecisionTaskScheduledEventAttributes, Members: &mDecisionTaskScheduledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecisionTaskScheduledEventAttributes})
-var sDecisionTaskScheduledEventAttributes_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eDecisionTaskScheduledEventAttributes_taskList})
-var sDecisionTaskScheduledEventAttributes_taskPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskPriority", ID: &i_TaskPriority, Type: smithy.ShapeTypeString, Ext: &eDecisionTaskScheduledEventAttributes_taskPriority})
-var sDecisionTaskScheduledEventAttributes_startToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eDecisionTaskScheduledEventAttributes_startToCloseTimeout})
-var sDecisionTaskScheduledEventAttributes_scheduleToStartTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduleToStartTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eDecisionTaskScheduledEventAttributes_scheduleToStartTimeout})
-var sDecisionTaskStartedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecisionTaskStartedEventAttributes, Members: &mDecisionTaskStartedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecisionTaskStartedEventAttributes})
-var sDecisionTaskStartedEventAttributes_identity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identity", ID: &i_Identity, Type: smithy.ShapeTypeString, Ext: &eDecisionTaskStartedEventAttributes_identity})
-var sDecisionTaskStartedEventAttributes_scheduledEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduledEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eDecisionTaskStartedEventAttributes_scheduledEventId})
-var sDecisionTaskTimedOutEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecisionTaskTimedOutEventAttributes, Members: &mDecisionTaskTimedOutEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDecisionTaskTimedOutEventAttributes})
-var sDecisionTaskTimedOutEventAttributes_timeoutType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutType", ID: &iDecisionTaskTimeoutType, Members: &mDecisionTaskTimeoutType, Type: smithy.ShapeTypeEnum, Ext: &eDecisionTaskTimedOutEventAttributes_timeoutType})
-var sDecisionTaskTimedOutEventAttributes_scheduledEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduledEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eDecisionTaskTimedOutEventAttributes_scheduledEventId})
-var sDecisionTaskTimedOutEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eDecisionTaskTimedOutEventAttributes_startedEventId})
-var sDecisionTaskTimeoutType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecisionTaskTimeoutType, Members: &mDecisionTaskTimeoutType, Type: smithy.ShapeTypeEnum, Ext: &eDecisionTaskTimeoutType})
-var sDecisionTaskTimeoutType_START_TO_CLOSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "START_TO_CLOSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecisionTaskTimeoutType_START_TO_CLOSE})
-var sDecisionTaskTimeoutType_SCHEDULE_TO_START = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCHEDULE_TO_START", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecisionTaskTimeoutType_SCHEDULE_TO_START})
-var sDecisionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecisionType, Members: &mDecisionType, Type: smithy.ShapeTypeEnum, Ext: &eDecisionType})
-var sDecisionType_ScheduleActivityTask = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleActivityTask", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecisionType_ScheduleActivityTask})
-var sDecisionType_RequestCancelActivityTask = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestCancelActivityTask", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecisionType_RequestCancelActivityTask})
-var sDecisionType_CompleteWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompleteWorkflowExecution", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecisionType_CompleteWorkflowExecution})
-var sDecisionType_FailWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailWorkflowExecution", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecisionType_FailWorkflowExecution})
-var sDecisionType_CancelWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CancelWorkflowExecution", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecisionType_CancelWorkflowExecution})
-var sDecisionType_ContinueAsNewWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContinueAsNewWorkflowExecution", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecisionType_ContinueAsNewWorkflowExecution})
-var sDecisionType_RecordMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecordMarker", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecisionType_RecordMarker})
-var sDecisionType_StartTimer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimer", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecisionType_StartTimer})
-var sDecisionType_CancelTimer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CancelTimer", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecisionType_CancelTimer})
-var sDecisionType_SignalExternalWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignalExternalWorkflowExecution", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecisionType_SignalExternalWorkflowExecution})
-var sDecisionType_RequestCancelExternalWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestCancelExternalWorkflowExecution", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecisionType_RequestCancelExternalWorkflowExecution})
-var sDecisionType_StartChildWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartChildWorkflowExecution", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecisionType_StartChildWorkflowExecution})
-var sDecisionType_ScheduleLambdaFunction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleLambdaFunction", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecisionType_ScheduleLambdaFunction})
-var sDefaultUndefinedFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefaultUndefinedFault, Members: &mDefaultUndefinedFault, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDefaultUndefinedFault})
-var sDefaultUndefinedFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDefaultUndefinedFault_message})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var sDomainAlreadyExistsFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainAlreadyExistsFault, Members: &mDomainAlreadyExistsFault, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDomainAlreadyExistsFault})
-var sDomainAlreadyExistsFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDomainAlreadyExistsFault_message})
-var sDomainConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainConfiguration, Members: &mDomainConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDomainConfiguration})
-var sDomainConfiguration_workflowExecutionRetentionPeriodInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecutionRetentionPeriodInDays", ID: &i_DurationInDays, Type: smithy.ShapeTypeString, Ext: &eDomainConfiguration_workflowExecutionRetentionPeriodInDays})
-var sDomainDeprecatedFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainDeprecatedFault, Members: &mDomainDeprecatedFault, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eDomainDeprecatedFault})
-var sDomainDeprecatedFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDomainDeprecatedFault_message})
-var sDomainInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainInfo, Members: &mDomainInfo, Type: smithy.ShapeTypeStructure, Ext: &eDomainInfo})
-var sDomainInfo_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDomainInfo_name})
-var sDomainInfo_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRegistrationStatus, Members: &mRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eDomainInfo_status})
-var sDomainInfo_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eDomainInfo_description})
-var sDomainInfo_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDomainInfo_arn})
-var s_DomainInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainInfoList, Members: &m_DomainInfoList, Type: smithy.ShapeTypeList, Ext: &e_DomainInfoList})
-var s_DomainInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainInfo, Members: &mDomainInfo, Type: smithy.ShapeTypeStructure, Ext: &e_DomainInfoList_member})
-var s_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainName})
-var s_DurationInDays = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DurationInDays, Type: smithy.ShapeTypeString, Ext: &e_DurationInDays})
-var s_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DurationInSeconds, Type: smithy.ShapeTypeString, Ext: &e_DurationInSeconds})
-var s_DurationInSecondsOptional = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &e_DurationInSecondsOptional})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_EventId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &e_EventId})
-var sEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &eEventType})
-var sEventType_WorkflowExecutionStarted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkflowExecutionStarted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_WorkflowExecutionStarted})
-var sEventType_WorkflowExecutionCancelRequested = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkflowExecutionCancelRequested", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_WorkflowExecutionCancelRequested})
-var sEventType_WorkflowExecutionCompleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkflowExecutionCompleted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_WorkflowExecutionCompleted})
-var sEventType_CompleteWorkflowExecutionFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompleteWorkflowExecutionFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_CompleteWorkflowExecutionFailed})
-var sEventType_WorkflowExecutionFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkflowExecutionFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_WorkflowExecutionFailed})
-var sEventType_FailWorkflowExecutionFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailWorkflowExecutionFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_FailWorkflowExecutionFailed})
-var sEventType_WorkflowExecutionTimedOut = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkflowExecutionTimedOut", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_WorkflowExecutionTimedOut})
-var sEventType_WorkflowExecutionCanceled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkflowExecutionCanceled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_WorkflowExecutionCanceled})
-var sEventType_CancelWorkflowExecutionFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CancelWorkflowExecutionFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_CancelWorkflowExecutionFailed})
-var sEventType_WorkflowExecutionContinuedAsNew = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkflowExecutionContinuedAsNew", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_WorkflowExecutionContinuedAsNew})
-var sEventType_ContinueAsNewWorkflowExecutionFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContinueAsNewWorkflowExecutionFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ContinueAsNewWorkflowExecutionFailed})
-var sEventType_WorkflowExecutionTerminated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkflowExecutionTerminated", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_WorkflowExecutionTerminated})
-var sEventType_DecisionTaskScheduled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DecisionTaskScheduled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_DecisionTaskScheduled})
-var sEventType_DecisionTaskStarted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DecisionTaskStarted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_DecisionTaskStarted})
-var sEventType_DecisionTaskCompleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DecisionTaskCompleted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_DecisionTaskCompleted})
-var sEventType_DecisionTaskTimedOut = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DecisionTaskTimedOut", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_DecisionTaskTimedOut})
-var sEventType_ActivityTaskScheduled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivityTaskScheduled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ActivityTaskScheduled})
-var sEventType_ScheduleActivityTaskFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleActivityTaskFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ScheduleActivityTaskFailed})
-var sEventType_ActivityTaskStarted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivityTaskStarted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ActivityTaskStarted})
-var sEventType_ActivityTaskCompleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivityTaskCompleted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ActivityTaskCompleted})
-var sEventType_ActivityTaskFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivityTaskFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ActivityTaskFailed})
-var sEventType_ActivityTaskTimedOut = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivityTaskTimedOut", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ActivityTaskTimedOut})
-var sEventType_ActivityTaskCanceled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivityTaskCanceled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ActivityTaskCanceled})
-var sEventType_ActivityTaskCancelRequested = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivityTaskCancelRequested", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ActivityTaskCancelRequested})
-var sEventType_RequestCancelActivityTaskFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestCancelActivityTaskFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_RequestCancelActivityTaskFailed})
-var sEventType_WorkflowExecutionSignaled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkflowExecutionSignaled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_WorkflowExecutionSignaled})
-var sEventType_MarkerRecorded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MarkerRecorded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_MarkerRecorded})
-var sEventType_RecordMarkerFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecordMarkerFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_RecordMarkerFailed})
-var sEventType_TimerStarted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimerStarted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_TimerStarted})
-var sEventType_StartTimerFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimerFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_StartTimerFailed})
-var sEventType_TimerFired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimerFired", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_TimerFired})
-var sEventType_TimerCanceled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimerCanceled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_TimerCanceled})
-var sEventType_CancelTimerFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CancelTimerFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_CancelTimerFailed})
-var sEventType_StartChildWorkflowExecutionInitiated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartChildWorkflowExecutionInitiated", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_StartChildWorkflowExecutionInitiated})
-var sEventType_StartChildWorkflowExecutionFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartChildWorkflowExecutionFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_StartChildWorkflowExecutionFailed})
-var sEventType_ChildWorkflowExecutionStarted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildWorkflowExecutionStarted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ChildWorkflowExecutionStarted})
-var sEventType_ChildWorkflowExecutionCompleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildWorkflowExecutionCompleted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ChildWorkflowExecutionCompleted})
-var sEventType_ChildWorkflowExecutionFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildWorkflowExecutionFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ChildWorkflowExecutionFailed})
-var sEventType_ChildWorkflowExecutionTimedOut = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildWorkflowExecutionTimedOut", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ChildWorkflowExecutionTimedOut})
-var sEventType_ChildWorkflowExecutionCanceled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildWorkflowExecutionCanceled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ChildWorkflowExecutionCanceled})
-var sEventType_ChildWorkflowExecutionTerminated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildWorkflowExecutionTerminated", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ChildWorkflowExecutionTerminated})
-var sEventType_SignalExternalWorkflowExecutionInitiated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignalExternalWorkflowExecutionInitiated", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_SignalExternalWorkflowExecutionInitiated})
-var sEventType_SignalExternalWorkflowExecutionFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignalExternalWorkflowExecutionFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_SignalExternalWorkflowExecutionFailed})
-var sEventType_ExternalWorkflowExecutionSignaled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExternalWorkflowExecutionSignaled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ExternalWorkflowExecutionSignaled})
-var sEventType_RequestCancelExternalWorkflowExecutionInitiated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestCancelExternalWorkflowExecutionInitiated", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_RequestCancelExternalWorkflowExecutionInitiated})
-var sEventType_RequestCancelExternalWorkflowExecutionFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestCancelExternalWorkflowExecutionFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_RequestCancelExternalWorkflowExecutionFailed})
-var sEventType_ExternalWorkflowExecutionCancelRequested = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExternalWorkflowExecutionCancelRequested", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ExternalWorkflowExecutionCancelRequested})
-var sEventType_LambdaFunctionScheduled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaFunctionScheduled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_LambdaFunctionScheduled})
-var sEventType_LambdaFunctionStarted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaFunctionStarted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_LambdaFunctionStarted})
-var sEventType_LambdaFunctionCompleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaFunctionCompleted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_LambdaFunctionCompleted})
-var sEventType_LambdaFunctionFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaFunctionFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_LambdaFunctionFailed})
-var sEventType_LambdaFunctionTimedOut = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaFunctionTimedOut", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_LambdaFunctionTimedOut})
-var sEventType_ScheduleLambdaFunctionFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleLambdaFunctionFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ScheduleLambdaFunctionFailed})
-var sEventType_StartLambdaFunctionFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartLambdaFunctionFailed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_StartLambdaFunctionFailed})
-var sExecutionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecutionStatus, Members: &mExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eExecutionStatus})
-var sExecutionStatus_OPEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutionStatus_OPEN})
-var sExecutionStatus_CLOSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutionStatus_CLOSED})
-var sExecutionTimeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecutionTimeFilter, Members: &mExecutionTimeFilter, Type: smithy.ShapeTypeStructure, Ext: &eExecutionTimeFilter})
-var sExecutionTimeFilter_oldestDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oldestDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eExecutionTimeFilter_oldestDate})
-var sExecutionTimeFilter_latestDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eExecutionTimeFilter_latestDate})
-var sExternalWorkflowExecutionCancelRequestedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExternalWorkflowExecutionCancelRequestedEventAttributes, Members: &mExternalWorkflowExecutionCancelRequestedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eExternalWorkflowExecutionCancelRequestedEventAttributes})
-var sExternalWorkflowExecutionCancelRequestedEventAttributes_workflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eExternalWorkflowExecutionCancelRequestedEventAttributes_workflowExecution})
-var sExternalWorkflowExecutionCancelRequestedEventAttributes_initiatedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initiatedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eExternalWorkflowExecutionCancelRequestedEventAttributes_initiatedEventId})
-var sExternalWorkflowExecutionSignaledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExternalWorkflowExecutionSignaledEventAttributes, Members: &mExternalWorkflowExecutionSignaledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eExternalWorkflowExecutionSignaledEventAttributes})
-var sExternalWorkflowExecutionSignaledEventAttributes_workflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eExternalWorkflowExecutionSignaledEventAttributes_workflowExecution})
-var sExternalWorkflowExecutionSignaledEventAttributes_initiatedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initiatedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eExternalWorkflowExecutionSignaledEventAttributes_initiatedEventId})
-var s_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &e_FailureReason})
-var sFailWorkflowExecutionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailWorkflowExecutionDecisionAttributes, Members: &mFailWorkflowExecutionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eFailWorkflowExecutionDecisionAttributes})
-var sFailWorkflowExecutionDecisionAttributes_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eFailWorkflowExecutionDecisionAttributes_reason})
-var sFailWorkflowExecutionDecisionAttributes_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eFailWorkflowExecutionDecisionAttributes_details})
-var sFailWorkflowExecutionFailedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailWorkflowExecutionFailedCause, Members: &mFailWorkflowExecutionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eFailWorkflowExecutionFailedCause})
-var sFailWorkflowExecutionFailedCause_UNHANDLED_DECISION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNHANDLED_DECISION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailWorkflowExecutionFailedCause_UNHANDLED_DECISION})
-var sFailWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATION_NOT_PERMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED})
-var sFailWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailWorkflowExecutionFailedEventAttributes, Members: &mFailWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eFailWorkflowExecutionFailedEventAttributes})
-var sFailWorkflowExecutionFailedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iFailWorkflowExecutionFailedCause, Members: &mFailWorkflowExecutionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eFailWorkflowExecutionFailedEventAttributes_cause})
-var sFailWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eFailWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId})
-var s_FunctionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FunctionId, Type: smithy.ShapeTypeString, Ext: &e_FunctionId})
-var s_FunctionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FunctionInput, Type: smithy.ShapeTypeString, Ext: &e_FunctionInput})
-var s_FunctionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FunctionName, Type: smithy.ShapeTypeString, Ext: &e_FunctionName})
-var sHistoryEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHistoryEvent, Members: &mHistoryEvent, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent})
-var sHistoryEvent_eventTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eHistoryEvent_eventTimestamp})
-var sHistoryEvent_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &eHistoryEvent_eventType})
-var sHistoryEvent_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eHistoryEvent_eventId})
-var sHistoryEvent_workflowExecutionStartedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecutionStartedEventAttributes", ID: &iWorkflowExecutionStartedEventAttributes, Members: &mWorkflowExecutionStartedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_workflowExecutionStartedEventAttributes})
-var sHistoryEvent_workflowExecutionCompletedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecutionCompletedEventAttributes", ID: &iWorkflowExecutionCompletedEventAttributes, Members: &mWorkflowExecutionCompletedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_workflowExecutionCompletedEventAttributes})
-var sHistoryEvent_completeWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completeWorkflowExecutionFailedEventAttributes", ID: &iCompleteWorkflowExecutionFailedEventAttributes, Members: &mCompleteWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_completeWorkflowExecutionFailedEventAttributes})
-var sHistoryEvent_workflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecutionFailedEventAttributes", ID: &iWorkflowExecutionFailedEventAttributes, Members: &mWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_workflowExecutionFailedEventAttributes})
-var sHistoryEvent_failWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failWorkflowExecutionFailedEventAttributes", ID: &iFailWorkflowExecutionFailedEventAttributes, Members: &mFailWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_failWorkflowExecutionFailedEventAttributes})
-var sHistoryEvent_workflowExecutionTimedOutEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecutionTimedOutEventAttributes", ID: &iWorkflowExecutionTimedOutEventAttributes, Members: &mWorkflowExecutionTimedOutEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_workflowExecutionTimedOutEventAttributes})
-var sHistoryEvent_workflowExecutionCanceledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecutionCanceledEventAttributes", ID: &iWorkflowExecutionCanceledEventAttributes, Members: &mWorkflowExecutionCanceledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_workflowExecutionCanceledEventAttributes})
-var sHistoryEvent_cancelWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cancelWorkflowExecutionFailedEventAttributes", ID: &iCancelWorkflowExecutionFailedEventAttributes, Members: &mCancelWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_cancelWorkflowExecutionFailedEventAttributes})
-var sHistoryEvent_workflowExecutionContinuedAsNewEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecutionContinuedAsNewEventAttributes", ID: &iWorkflowExecutionContinuedAsNewEventAttributes, Members: &mWorkflowExecutionContinuedAsNewEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_workflowExecutionContinuedAsNewEventAttributes})
-var sHistoryEvent_continueAsNewWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "continueAsNewWorkflowExecutionFailedEventAttributes", ID: &iContinueAsNewWorkflowExecutionFailedEventAttributes, Members: &mContinueAsNewWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_continueAsNewWorkflowExecutionFailedEventAttributes})
-var sHistoryEvent_workflowExecutionTerminatedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecutionTerminatedEventAttributes", ID: &iWorkflowExecutionTerminatedEventAttributes, Members: &mWorkflowExecutionTerminatedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_workflowExecutionTerminatedEventAttributes})
-var sHistoryEvent_workflowExecutionCancelRequestedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecutionCancelRequestedEventAttributes", ID: &iWorkflowExecutionCancelRequestedEventAttributes, Members: &mWorkflowExecutionCancelRequestedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_workflowExecutionCancelRequestedEventAttributes})
-var sHistoryEvent_decisionTaskScheduledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskScheduledEventAttributes", ID: &iDecisionTaskScheduledEventAttributes, Members: &mDecisionTaskScheduledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_decisionTaskScheduledEventAttributes})
-var sHistoryEvent_decisionTaskStartedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskStartedEventAttributes", ID: &iDecisionTaskStartedEventAttributes, Members: &mDecisionTaskStartedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_decisionTaskStartedEventAttributes})
-var sHistoryEvent_decisionTaskCompletedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventAttributes", ID: &iDecisionTaskCompletedEventAttributes, Members: &mDecisionTaskCompletedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_decisionTaskCompletedEventAttributes})
-var sHistoryEvent_decisionTaskTimedOutEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskTimedOutEventAttributes", ID: &iDecisionTaskTimedOutEventAttributes, Members: &mDecisionTaskTimedOutEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_decisionTaskTimedOutEventAttributes})
-var sHistoryEvent_activityTaskScheduledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityTaskScheduledEventAttributes", ID: &iActivityTaskScheduledEventAttributes, Members: &mActivityTaskScheduledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_activityTaskScheduledEventAttributes})
-var sHistoryEvent_activityTaskStartedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityTaskStartedEventAttributes", ID: &iActivityTaskStartedEventAttributes, Members: &mActivityTaskStartedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_activityTaskStartedEventAttributes})
-var sHistoryEvent_activityTaskCompletedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityTaskCompletedEventAttributes", ID: &iActivityTaskCompletedEventAttributes, Members: &mActivityTaskCompletedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_activityTaskCompletedEventAttributes})
-var sHistoryEvent_activityTaskFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityTaskFailedEventAttributes", ID: &iActivityTaskFailedEventAttributes, Members: &mActivityTaskFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_activityTaskFailedEventAttributes})
-var sHistoryEvent_activityTaskTimedOutEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityTaskTimedOutEventAttributes", ID: &iActivityTaskTimedOutEventAttributes, Members: &mActivityTaskTimedOutEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_activityTaskTimedOutEventAttributes})
-var sHistoryEvent_activityTaskCanceledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityTaskCanceledEventAttributes", ID: &iActivityTaskCanceledEventAttributes, Members: &mActivityTaskCanceledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_activityTaskCanceledEventAttributes})
-var sHistoryEvent_activityTaskCancelRequestedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityTaskCancelRequestedEventAttributes", ID: &iActivityTaskCancelRequestedEventAttributes, Members: &mActivityTaskCancelRequestedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_activityTaskCancelRequestedEventAttributes})
-var sHistoryEvent_workflowExecutionSignaledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecutionSignaledEventAttributes", ID: &iWorkflowExecutionSignaledEventAttributes, Members: &mWorkflowExecutionSignaledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_workflowExecutionSignaledEventAttributes})
-var sHistoryEvent_markerRecordedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "markerRecordedEventAttributes", ID: &iMarkerRecordedEventAttributes, Members: &mMarkerRecordedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_markerRecordedEventAttributes})
-var sHistoryEvent_recordMarkerFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordMarkerFailedEventAttributes", ID: &iRecordMarkerFailedEventAttributes, Members: &mRecordMarkerFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_recordMarkerFailedEventAttributes})
-var sHistoryEvent_timerStartedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timerStartedEventAttributes", ID: &iTimerStartedEventAttributes, Members: &mTimerStartedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_timerStartedEventAttributes})
-var sHistoryEvent_timerFiredEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timerFiredEventAttributes", ID: &iTimerFiredEventAttributes, Members: &mTimerFiredEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_timerFiredEventAttributes})
-var sHistoryEvent_timerCanceledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timerCanceledEventAttributes", ID: &iTimerCanceledEventAttributes, Members: &mTimerCanceledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_timerCanceledEventAttributes})
-var sHistoryEvent_startChildWorkflowExecutionInitiatedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startChildWorkflowExecutionInitiatedEventAttributes", ID: &iStartChildWorkflowExecutionInitiatedEventAttributes, Members: &mStartChildWorkflowExecutionInitiatedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_startChildWorkflowExecutionInitiatedEventAttributes})
-var sHistoryEvent_childWorkflowExecutionStartedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childWorkflowExecutionStartedEventAttributes", ID: &iChildWorkflowExecutionStartedEventAttributes, Members: &mChildWorkflowExecutionStartedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_childWorkflowExecutionStartedEventAttributes})
-var sHistoryEvent_childWorkflowExecutionCompletedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childWorkflowExecutionCompletedEventAttributes", ID: &iChildWorkflowExecutionCompletedEventAttributes, Members: &mChildWorkflowExecutionCompletedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_childWorkflowExecutionCompletedEventAttributes})
-var sHistoryEvent_childWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childWorkflowExecutionFailedEventAttributes", ID: &iChildWorkflowExecutionFailedEventAttributes, Members: &mChildWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_childWorkflowExecutionFailedEventAttributes})
-var sHistoryEvent_childWorkflowExecutionTimedOutEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childWorkflowExecutionTimedOutEventAttributes", ID: &iChildWorkflowExecutionTimedOutEventAttributes, Members: &mChildWorkflowExecutionTimedOutEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_childWorkflowExecutionTimedOutEventAttributes})
-var sHistoryEvent_childWorkflowExecutionCanceledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childWorkflowExecutionCanceledEventAttributes", ID: &iChildWorkflowExecutionCanceledEventAttributes, Members: &mChildWorkflowExecutionCanceledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_childWorkflowExecutionCanceledEventAttributes})
-var sHistoryEvent_childWorkflowExecutionTerminatedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childWorkflowExecutionTerminatedEventAttributes", ID: &iChildWorkflowExecutionTerminatedEventAttributes, Members: &mChildWorkflowExecutionTerminatedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_childWorkflowExecutionTerminatedEventAttributes})
-var sHistoryEvent_signalExternalWorkflowExecutionInitiatedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signalExternalWorkflowExecutionInitiatedEventAttributes", ID: &iSignalExternalWorkflowExecutionInitiatedEventAttributes, Members: &mSignalExternalWorkflowExecutionInitiatedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_signalExternalWorkflowExecutionInitiatedEventAttributes})
-var sHistoryEvent_externalWorkflowExecutionSignaledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalWorkflowExecutionSignaledEventAttributes", ID: &iExternalWorkflowExecutionSignaledEventAttributes, Members: &mExternalWorkflowExecutionSignaledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_externalWorkflowExecutionSignaledEventAttributes})
-var sHistoryEvent_signalExternalWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signalExternalWorkflowExecutionFailedEventAttributes", ID: &iSignalExternalWorkflowExecutionFailedEventAttributes, Members: &mSignalExternalWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_signalExternalWorkflowExecutionFailedEventAttributes})
-var sHistoryEvent_externalWorkflowExecutionCancelRequestedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalWorkflowExecutionCancelRequestedEventAttributes", ID: &iExternalWorkflowExecutionCancelRequestedEventAttributes, Members: &mExternalWorkflowExecutionCancelRequestedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_externalWorkflowExecutionCancelRequestedEventAttributes})
-var sHistoryEvent_requestCancelExternalWorkflowExecutionInitiatedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestCancelExternalWorkflowExecutionInitiatedEventAttributes", ID: &iRequestCancelExternalWorkflowExecutionInitiatedEventAttributes, Members: &mRequestCancelExternalWorkflowExecutionInitiatedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_requestCancelExternalWorkflowExecutionInitiatedEventAttributes})
-var sHistoryEvent_requestCancelExternalWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestCancelExternalWorkflowExecutionFailedEventAttributes", ID: &iRequestCancelExternalWorkflowExecutionFailedEventAttributes, Members: &mRequestCancelExternalWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_requestCancelExternalWorkflowExecutionFailedEventAttributes})
-var sHistoryEvent_scheduleActivityTaskFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduleActivityTaskFailedEventAttributes", ID: &iScheduleActivityTaskFailedEventAttributes, Members: &mScheduleActivityTaskFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_scheduleActivityTaskFailedEventAttributes})
-var sHistoryEvent_requestCancelActivityTaskFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestCancelActivityTaskFailedEventAttributes", ID: &iRequestCancelActivityTaskFailedEventAttributes, Members: &mRequestCancelActivityTaskFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_requestCancelActivityTaskFailedEventAttributes})
-var sHistoryEvent_startTimerFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTimerFailedEventAttributes", ID: &iStartTimerFailedEventAttributes, Members: &mStartTimerFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_startTimerFailedEventAttributes})
-var sHistoryEvent_cancelTimerFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cancelTimerFailedEventAttributes", ID: &iCancelTimerFailedEventAttributes, Members: &mCancelTimerFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_cancelTimerFailedEventAttributes})
-var sHistoryEvent_startChildWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startChildWorkflowExecutionFailedEventAttributes", ID: &iStartChildWorkflowExecutionFailedEventAttributes, Members: &mStartChildWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_startChildWorkflowExecutionFailedEventAttributes})
-var sHistoryEvent_lambdaFunctionScheduledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambdaFunctionScheduledEventAttributes", ID: &iLambdaFunctionScheduledEventAttributes, Members: &mLambdaFunctionScheduledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_lambdaFunctionScheduledEventAttributes})
-var sHistoryEvent_lambdaFunctionStartedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambdaFunctionStartedEventAttributes", ID: &iLambdaFunctionStartedEventAttributes, Members: &mLambdaFunctionStartedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_lambdaFunctionStartedEventAttributes})
-var sHistoryEvent_lambdaFunctionCompletedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambdaFunctionCompletedEventAttributes", ID: &iLambdaFunctionCompletedEventAttributes, Members: &mLambdaFunctionCompletedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_lambdaFunctionCompletedEventAttributes})
-var sHistoryEvent_lambdaFunctionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambdaFunctionFailedEventAttributes", ID: &iLambdaFunctionFailedEventAttributes, Members: &mLambdaFunctionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_lambdaFunctionFailedEventAttributes})
-var sHistoryEvent_lambdaFunctionTimedOutEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambdaFunctionTimedOutEventAttributes", ID: &iLambdaFunctionTimedOutEventAttributes, Members: &mLambdaFunctionTimedOutEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_lambdaFunctionTimedOutEventAttributes})
-var sHistoryEvent_scheduleLambdaFunctionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduleLambdaFunctionFailedEventAttributes", ID: &iScheduleLambdaFunctionFailedEventAttributes, Members: &mScheduleLambdaFunctionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_scheduleLambdaFunctionFailedEventAttributes})
-var sHistoryEvent_startLambdaFunctionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startLambdaFunctionFailedEventAttributes", ID: &iStartLambdaFunctionFailedEventAttributes, Members: &mStartLambdaFunctionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHistoryEvent_startLambdaFunctionFailedEventAttributes})
-var s_HistoryEventList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HistoryEventList, Members: &m_HistoryEventList, Type: smithy.ShapeTypeList, Ext: &e_HistoryEventList})
-var s_HistoryEventList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHistoryEvent, Members: &mHistoryEvent, Type: smithy.ShapeTypeStructure, Ext: &e_HistoryEventList_member})
-var s_Identity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Identity, Type: smithy.ShapeTypeString, Ext: &e_Identity})
-var sLambdaFunctionCompletedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLambdaFunctionCompletedEventAttributes, Members: &mLambdaFunctionCompletedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eLambdaFunctionCompletedEventAttributes})
-var sLambdaFunctionCompletedEventAttributes_scheduledEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduledEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eLambdaFunctionCompletedEventAttributes_scheduledEventId})
-var sLambdaFunctionCompletedEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eLambdaFunctionCompletedEventAttributes_startedEventId})
-var sLambdaFunctionCompletedEventAttributes_result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "result", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eLambdaFunctionCompletedEventAttributes_result})
-var sLambdaFunctionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLambdaFunctionFailedEventAttributes, Members: &mLambdaFunctionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eLambdaFunctionFailedEventAttributes})
-var sLambdaFunctionFailedEventAttributes_scheduledEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduledEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eLambdaFunctionFailedEventAttributes_scheduledEventId})
-var sLambdaFunctionFailedEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eLambdaFunctionFailedEventAttributes_startedEventId})
-var sLambdaFunctionFailedEventAttributes_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eLambdaFunctionFailedEventAttributes_reason})
-var sLambdaFunctionFailedEventAttributes_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eLambdaFunctionFailedEventAttributes_details})
-var sLambdaFunctionScheduledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLambdaFunctionScheduledEventAttributes, Members: &mLambdaFunctionScheduledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eLambdaFunctionScheduledEventAttributes})
-var sLambdaFunctionScheduledEventAttributes_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_FunctionId, Type: smithy.ShapeTypeString, Ext: &eLambdaFunctionScheduledEventAttributes_id})
-var sLambdaFunctionScheduledEventAttributes_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FunctionName, Type: smithy.ShapeTypeString, Ext: &eLambdaFunctionScheduledEventAttributes_name})
-var sLambdaFunctionScheduledEventAttributes_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "control", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eLambdaFunctionScheduledEventAttributes_control})
-var sLambdaFunctionScheduledEventAttributes_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_FunctionInput, Type: smithy.ShapeTypeString, Ext: &eLambdaFunctionScheduledEventAttributes_input})
-var sLambdaFunctionScheduledEventAttributes_startToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eLambdaFunctionScheduledEventAttributes_startToCloseTimeout})
-var sLambdaFunctionScheduledEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eLambdaFunctionScheduledEventAttributes_decisionTaskCompletedEventId})
-var sLambdaFunctionStartedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLambdaFunctionStartedEventAttributes, Members: &mLambdaFunctionStartedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eLambdaFunctionStartedEventAttributes})
-var sLambdaFunctionStartedEventAttributes_scheduledEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduledEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eLambdaFunctionStartedEventAttributes_scheduledEventId})
-var sLambdaFunctionTimedOutEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLambdaFunctionTimedOutEventAttributes, Members: &mLambdaFunctionTimedOutEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eLambdaFunctionTimedOutEventAttributes})
-var sLambdaFunctionTimedOutEventAttributes_scheduledEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduledEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eLambdaFunctionTimedOutEventAttributes_scheduledEventId})
-var sLambdaFunctionTimedOutEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eLambdaFunctionTimedOutEventAttributes_startedEventId})
-var sLambdaFunctionTimedOutEventAttributes_timeoutType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutType", ID: &iLambdaFunctionTimeoutType, Members: &mLambdaFunctionTimeoutType, Type: smithy.ShapeTypeEnum, Ext: &eLambdaFunctionTimedOutEventAttributes_timeoutType})
-var sLambdaFunctionTimeoutType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLambdaFunctionTimeoutType, Members: &mLambdaFunctionTimeoutType, Type: smithy.ShapeTypeEnum, Ext: &eLambdaFunctionTimeoutType})
-var sLambdaFunctionTimeoutType_START_TO_CLOSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "START_TO_CLOSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLambdaFunctionTimeoutType_START_TO_CLOSE})
-var s_LimitedData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LimitedData, Type: smithy.ShapeTypeString, Ext: &e_LimitedData})
-var sLimitExceededFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededFault, Members: &mLimitExceededFault, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededFault})
-var sLimitExceededFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededFault_message})
-var s_MarkerName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarkerName, Type: smithy.ShapeTypeString, Ext: &e_MarkerName})
-var sMarkerRecordedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMarkerRecordedEventAttributes, Members: &mMarkerRecordedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eMarkerRecordedEventAttributes})
-var sMarkerRecordedEventAttributes_markerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "markerName", ID: &i_MarkerName, Type: smithy.ShapeTypeString, Ext: &eMarkerRecordedEventAttributes_markerName})
-var sMarkerRecordedEventAttributes_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eMarkerRecordedEventAttributes_details})
-var sMarkerRecordedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eMarkerRecordedEventAttributes_decisionTaskCompletedEventId})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var s_OpenDecisionTasksCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OpenDecisionTasksCount, Type: smithy.ShapeTypeInteger, Ext: &e_OpenDecisionTasksCount})
-var sOperationNotPermittedFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationNotPermittedFault, Members: &mOperationNotPermittedFault, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eOperationNotPermittedFault})
-var sOperationNotPermittedFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eOperationNotPermittedFault_message})
-var s_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &e_PageSize})
-var s_PageToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &e_PageToken})
-var sRecordMarkerDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordMarkerDecisionAttributes, Members: &mRecordMarkerDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eRecordMarkerDecisionAttributes})
-var sRecordMarkerDecisionAttributes_markerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "markerName", ID: &i_MarkerName, Type: smithy.ShapeTypeString, Ext: &eRecordMarkerDecisionAttributes_markerName})
-var sRecordMarkerDecisionAttributes_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eRecordMarkerDecisionAttributes_details})
-var sRecordMarkerFailedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordMarkerFailedCause, Members: &mRecordMarkerFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eRecordMarkerFailedCause})
-var sRecordMarkerFailedCause_OPERATION_NOT_PERMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATION_NOT_PERMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordMarkerFailedCause_OPERATION_NOT_PERMITTED})
-var sRecordMarkerFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordMarkerFailedEventAttributes, Members: &mRecordMarkerFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eRecordMarkerFailedEventAttributes})
-var sRecordMarkerFailedEventAttributes_markerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "markerName", ID: &i_MarkerName, Type: smithy.ShapeTypeString, Ext: &eRecordMarkerFailedEventAttributes_markerName})
-var sRecordMarkerFailedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iRecordMarkerFailedCause, Members: &mRecordMarkerFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eRecordMarkerFailedEventAttributes_cause})
-var sRecordMarkerFailedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eRecordMarkerFailedEventAttributes_decisionTaskCompletedEventId})
-var sRegistrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegistrationStatus, Members: &mRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eRegistrationStatus})
-var sRegistrationStatus_REGISTERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGISTERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistrationStatus_REGISTERED})
-var sRegistrationStatus_DEPRECATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPRECATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistrationStatus_DEPRECATED})
-var sRequestCancelActivityTaskDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestCancelActivityTaskDecisionAttributes, Members: &mRequestCancelActivityTaskDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eRequestCancelActivityTaskDecisionAttributes})
-var sRequestCancelActivityTaskDecisionAttributes_activityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityId", ID: &i_ActivityId, Type: smithy.ShapeTypeString, Ext: &eRequestCancelActivityTaskDecisionAttributes_activityId})
-var sRequestCancelActivityTaskFailedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestCancelActivityTaskFailedCause, Members: &mRequestCancelActivityTaskFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eRequestCancelActivityTaskFailedCause})
-var sRequestCancelActivityTaskFailedCause_ACTIVITY_ID_UNKNOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVITY_ID_UNKNOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequestCancelActivityTaskFailedCause_ACTIVITY_ID_UNKNOWN})
-var sRequestCancelActivityTaskFailedCause_OPERATION_NOT_PERMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATION_NOT_PERMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequestCancelActivityTaskFailedCause_OPERATION_NOT_PERMITTED})
-var sRequestCancelActivityTaskFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestCancelActivityTaskFailedEventAttributes, Members: &mRequestCancelActivityTaskFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eRequestCancelActivityTaskFailedEventAttributes})
-var sRequestCancelActivityTaskFailedEventAttributes_activityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityId", ID: &i_ActivityId, Type: smithy.ShapeTypeString, Ext: &eRequestCancelActivityTaskFailedEventAttributes_activityId})
-var sRequestCancelActivityTaskFailedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iRequestCancelActivityTaskFailedCause, Members: &mRequestCancelActivityTaskFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eRequestCancelActivityTaskFailedEventAttributes_cause})
-var sRequestCancelActivityTaskFailedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eRequestCancelActivityTaskFailedEventAttributes_decisionTaskCompletedEventId})
-var sRequestCancelExternalWorkflowExecutionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestCancelExternalWorkflowExecutionDecisionAttributes, Members: &mRequestCancelExternalWorkflowExecutionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eRequestCancelExternalWorkflowExecutionDecisionAttributes})
-var sRequestCancelExternalWorkflowExecutionDecisionAttributes_workflowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowId", ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &eRequestCancelExternalWorkflowExecutionDecisionAttributes_workflowId})
-var sRequestCancelExternalWorkflowExecutionDecisionAttributes_runId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runId", ID: &i_WorkflowRunIdOptional, Type: smithy.ShapeTypeString, Ext: &eRequestCancelExternalWorkflowExecutionDecisionAttributes_runId})
-var sRequestCancelExternalWorkflowExecutionDecisionAttributes_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "control", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eRequestCancelExternalWorkflowExecutionDecisionAttributes_control})
-var sRequestCancelExternalWorkflowExecutionFailedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestCancelExternalWorkflowExecutionFailedCause, Members: &mRequestCancelExternalWorkflowExecutionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eRequestCancelExternalWorkflowExecutionFailedCause})
-var sRequestCancelExternalWorkflowExecutionFailedCause_UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequestCancelExternalWorkflowExecutionFailedCause_UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION})
-var sRequestCancelExternalWorkflowExecutionFailedCause_REQUEST_CANCEL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUEST_CANCEL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequestCancelExternalWorkflowExecutionFailedCause_REQUEST_CANCEL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED})
-var sRequestCancelExternalWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATION_NOT_PERMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequestCancelExternalWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED})
-var sRequestCancelExternalWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestCancelExternalWorkflowExecutionFailedEventAttributes, Members: &mRequestCancelExternalWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eRequestCancelExternalWorkflowExecutionFailedEventAttributes})
-var sRequestCancelExternalWorkflowExecutionFailedEventAttributes_workflowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowId", ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &eRequestCancelExternalWorkflowExecutionFailedEventAttributes_workflowId})
-var sRequestCancelExternalWorkflowExecutionFailedEventAttributes_runId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runId", ID: &i_WorkflowRunIdOptional, Type: smithy.ShapeTypeString, Ext: &eRequestCancelExternalWorkflowExecutionFailedEventAttributes_runId})
-var sRequestCancelExternalWorkflowExecutionFailedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iRequestCancelExternalWorkflowExecutionFailedCause, Members: &mRequestCancelExternalWorkflowExecutionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eRequestCancelExternalWorkflowExecutionFailedEventAttributes_cause})
-var sRequestCancelExternalWorkflowExecutionFailedEventAttributes_initiatedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initiatedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eRequestCancelExternalWorkflowExecutionFailedEventAttributes_initiatedEventId})
-var sRequestCancelExternalWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eRequestCancelExternalWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId})
-var sRequestCancelExternalWorkflowExecutionFailedEventAttributes_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "control", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eRequestCancelExternalWorkflowExecutionFailedEventAttributes_control})
-var sRequestCancelExternalWorkflowExecutionInitiatedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestCancelExternalWorkflowExecutionInitiatedEventAttributes, Members: &mRequestCancelExternalWorkflowExecutionInitiatedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eRequestCancelExternalWorkflowExecutionInitiatedEventAttributes})
-var sRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_workflowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowId", ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &eRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_workflowId})
-var sRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_runId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runId", ID: &i_WorkflowRunIdOptional, Type: smithy.ShapeTypeString, Ext: &eRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_runId})
-var sRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId})
-var sRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "control", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_control})
-var sResourceTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTag, Members: &mResourceTag, Type: smithy.ShapeTypeStructure, Ext: &eResourceTag})
-var sResourceTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ResourceTagKey, Type: smithy.ShapeTypeString, Ext: &eResourceTag_key})
-var sResourceTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ResourceTagValue, Type: smithy.ShapeTypeString, Ext: &eResourceTag_value})
-var s_ResourceTagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTagKey, Type: smithy.ShapeTypeString, Ext: &e_ResourceTagKey})
-var s_ResourceTagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTagKeyList, Members: &m_ResourceTagKeyList, Type: smithy.ShapeTypeList, Ext: &e_ResourceTagKeyList})
-var s_ResourceTagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceTagKey, Type: smithy.ShapeTypeString, Ext: &e_ResourceTagKeyList_member})
-var s_ResourceTagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTagList, Members: &m_ResourceTagList, Type: smithy.ShapeTypeList, Ext: &e_ResourceTagList})
-var s_ResourceTagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceTag, Members: &mResourceTag, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceTagList_member})
-var s_ResourceTagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTagValue, Type: smithy.ShapeTypeString, Ext: &e_ResourceTagValue})
-var s_ReverseOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReverseOrder, Type: smithy.ShapeTypeBoolean, Ext: &e_ReverseOrder})
-var sScheduleActivityTaskDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleActivityTaskDecisionAttributes, Members: &mScheduleActivityTaskDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskDecisionAttributes})
-var sScheduleActivityTaskDecisionAttributes_activityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityType", ID: &iActivityType, Members: &mActivityType, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskDecisionAttributes_activityType})
-var sScheduleActivityTaskDecisionAttributes_activityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityId", ID: &i_ActivityId, Type: smithy.ShapeTypeString, Ext: &eScheduleActivityTaskDecisionAttributes_activityId})
-var sScheduleActivityTaskDecisionAttributes_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "control", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eScheduleActivityTaskDecisionAttributes_control})
-var sScheduleActivityTaskDecisionAttributes_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eScheduleActivityTaskDecisionAttributes_input})
-var sScheduleActivityTaskDecisionAttributes_scheduleToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduleToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eScheduleActivityTaskDecisionAttributes_scheduleToCloseTimeout})
-var sScheduleActivityTaskDecisionAttributes_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskDecisionAttributes_taskList})
-var sScheduleActivityTaskDecisionAttributes_taskPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskPriority", ID: &i_TaskPriority, Type: smithy.ShapeTypeString, Ext: &eScheduleActivityTaskDecisionAttributes_taskPriority})
-var sScheduleActivityTaskDecisionAttributes_scheduleToStartTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduleToStartTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eScheduleActivityTaskDecisionAttributes_scheduleToStartTimeout})
-var sScheduleActivityTaskDecisionAttributes_startToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eScheduleActivityTaskDecisionAttributes_startToCloseTimeout})
-var sScheduleActivityTaskDecisionAttributes_heartbeatTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "heartbeatTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eScheduleActivityTaskDecisionAttributes_heartbeatTimeout})
-var sScheduleActivityTaskFailedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleActivityTaskFailedCause, Members: &mScheduleActivityTaskFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eScheduleActivityTaskFailedCause})
-var sScheduleActivityTaskFailedCause_ACTIVITY_TYPE_DEPRECATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVITY_TYPE_DEPRECATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskFailedCause_ACTIVITY_TYPE_DEPRECATED})
-var sScheduleActivityTaskFailedCause_ACTIVITY_TYPE_DOES_NOT_EXIST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVITY_TYPE_DOES_NOT_EXIST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskFailedCause_ACTIVITY_TYPE_DOES_NOT_EXIST})
-var sScheduleActivityTaskFailedCause_ACTIVITY_ID_ALREADY_IN_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVITY_ID_ALREADY_IN_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskFailedCause_ACTIVITY_ID_ALREADY_IN_USE})
-var sScheduleActivityTaskFailedCause_OPEN_ACTIVITIES_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN_ACTIVITIES_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskFailedCause_OPEN_ACTIVITIES_LIMIT_EXCEEDED})
-var sScheduleActivityTaskFailedCause_ACTIVITY_CREATION_RATE_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVITY_CREATION_RATE_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskFailedCause_ACTIVITY_CREATION_RATE_EXCEEDED})
-var sScheduleActivityTaskFailedCause_DEFAULT_SCHEDULE_TO_CLOSE_TIMEOUT_UNDEFINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT_SCHEDULE_TO_CLOSE_TIMEOUT_UNDEFINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskFailedCause_DEFAULT_SCHEDULE_TO_CLOSE_TIMEOUT_UNDEFINED})
-var sScheduleActivityTaskFailedCause_DEFAULT_TASK_LIST_UNDEFINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT_TASK_LIST_UNDEFINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskFailedCause_DEFAULT_TASK_LIST_UNDEFINED})
-var sScheduleActivityTaskFailedCause_DEFAULT_SCHEDULE_TO_START_TIMEOUT_UNDEFINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT_SCHEDULE_TO_START_TIMEOUT_UNDEFINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskFailedCause_DEFAULT_SCHEDULE_TO_START_TIMEOUT_UNDEFINED})
-var sScheduleActivityTaskFailedCause_DEFAULT_START_TO_CLOSE_TIMEOUT_UNDEFINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT_START_TO_CLOSE_TIMEOUT_UNDEFINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskFailedCause_DEFAULT_START_TO_CLOSE_TIMEOUT_UNDEFINED})
-var sScheduleActivityTaskFailedCause_DEFAULT_HEARTBEAT_TIMEOUT_UNDEFINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT_HEARTBEAT_TIMEOUT_UNDEFINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskFailedCause_DEFAULT_HEARTBEAT_TIMEOUT_UNDEFINED})
-var sScheduleActivityTaskFailedCause_OPERATION_NOT_PERMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATION_NOT_PERMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskFailedCause_OPERATION_NOT_PERMITTED})
-var sScheduleActivityTaskFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleActivityTaskFailedEventAttributes, Members: &mScheduleActivityTaskFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskFailedEventAttributes})
-var sScheduleActivityTaskFailedEventAttributes_activityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityType", ID: &iActivityType, Members: &mActivityType, Type: smithy.ShapeTypeStructure, Ext: &eScheduleActivityTaskFailedEventAttributes_activityType})
-var sScheduleActivityTaskFailedEventAttributes_activityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityId", ID: &i_ActivityId, Type: smithy.ShapeTypeString, Ext: &eScheduleActivityTaskFailedEventAttributes_activityId})
-var sScheduleActivityTaskFailedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iScheduleActivityTaskFailedCause, Members: &mScheduleActivityTaskFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eScheduleActivityTaskFailedEventAttributes_cause})
-var sScheduleActivityTaskFailedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eScheduleActivityTaskFailedEventAttributes_decisionTaskCompletedEventId})
-var sScheduleLambdaFunctionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleLambdaFunctionDecisionAttributes, Members: &mScheduleLambdaFunctionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eScheduleLambdaFunctionDecisionAttributes})
-var sScheduleLambdaFunctionDecisionAttributes_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_FunctionId, Type: smithy.ShapeTypeString, Ext: &eScheduleLambdaFunctionDecisionAttributes_id})
-var sScheduleLambdaFunctionDecisionAttributes_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FunctionName, Type: smithy.ShapeTypeString, Ext: &eScheduleLambdaFunctionDecisionAttributes_name})
-var sScheduleLambdaFunctionDecisionAttributes_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "control", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eScheduleLambdaFunctionDecisionAttributes_control})
-var sScheduleLambdaFunctionDecisionAttributes_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_FunctionInput, Type: smithy.ShapeTypeString, Ext: &eScheduleLambdaFunctionDecisionAttributes_input})
-var sScheduleLambdaFunctionDecisionAttributes_startToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eScheduleLambdaFunctionDecisionAttributes_startToCloseTimeout})
-var sScheduleLambdaFunctionFailedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleLambdaFunctionFailedCause, Members: &mScheduleLambdaFunctionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eScheduleLambdaFunctionFailedCause})
-var sScheduleLambdaFunctionFailedCause_ID_ALREADY_IN_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ID_ALREADY_IN_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleLambdaFunctionFailedCause_ID_ALREADY_IN_USE})
-var sScheduleLambdaFunctionFailedCause_OPEN_LAMBDA_FUNCTIONS_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN_LAMBDA_FUNCTIONS_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleLambdaFunctionFailedCause_OPEN_LAMBDA_FUNCTIONS_LIMIT_EXCEEDED})
-var sScheduleLambdaFunctionFailedCause_LAMBDA_FUNCTION_CREATION_RATE_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAMBDA_FUNCTION_CREATION_RATE_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleLambdaFunctionFailedCause_LAMBDA_FUNCTION_CREATION_RATE_EXCEEDED})
-var sScheduleLambdaFunctionFailedCause_LAMBDA_SERVICE_NOT_AVAILABLE_IN_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAMBDA_SERVICE_NOT_AVAILABLE_IN_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScheduleLambdaFunctionFailedCause_LAMBDA_SERVICE_NOT_AVAILABLE_IN_REGION})
-var sScheduleLambdaFunctionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleLambdaFunctionFailedEventAttributes, Members: &mScheduleLambdaFunctionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eScheduleLambdaFunctionFailedEventAttributes})
-var sScheduleLambdaFunctionFailedEventAttributes_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_FunctionId, Type: smithy.ShapeTypeString, Ext: &eScheduleLambdaFunctionFailedEventAttributes_id})
-var sScheduleLambdaFunctionFailedEventAttributes_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FunctionName, Type: smithy.ShapeTypeString, Ext: &eScheduleLambdaFunctionFailedEventAttributes_name})
-var sScheduleLambdaFunctionFailedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iScheduleLambdaFunctionFailedCause, Members: &mScheduleLambdaFunctionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eScheduleLambdaFunctionFailedEventAttributes_cause})
-var sScheduleLambdaFunctionFailedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eScheduleLambdaFunctionFailedEventAttributes_decisionTaskCompletedEventId})
-var sSignalExternalWorkflowExecutionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignalExternalWorkflowExecutionDecisionAttributes, Members: &mSignalExternalWorkflowExecutionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eSignalExternalWorkflowExecutionDecisionAttributes})
-var sSignalExternalWorkflowExecutionDecisionAttributes_workflowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowId", ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &eSignalExternalWorkflowExecutionDecisionAttributes_workflowId})
-var sSignalExternalWorkflowExecutionDecisionAttributes_runId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runId", ID: &i_WorkflowRunIdOptional, Type: smithy.ShapeTypeString, Ext: &eSignalExternalWorkflowExecutionDecisionAttributes_runId})
-var sSignalExternalWorkflowExecutionDecisionAttributes_signalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signalName", ID: &i_SignalName, Type: smithy.ShapeTypeString, Ext: &eSignalExternalWorkflowExecutionDecisionAttributes_signalName})
-var sSignalExternalWorkflowExecutionDecisionAttributes_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eSignalExternalWorkflowExecutionDecisionAttributes_input})
-var sSignalExternalWorkflowExecutionDecisionAttributes_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "control", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eSignalExternalWorkflowExecutionDecisionAttributes_control})
-var sSignalExternalWorkflowExecutionFailedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignalExternalWorkflowExecutionFailedCause, Members: &mSignalExternalWorkflowExecutionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eSignalExternalWorkflowExecutionFailedCause})
-var sSignalExternalWorkflowExecutionFailedCause_UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSignalExternalWorkflowExecutionFailedCause_UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION})
-var sSignalExternalWorkflowExecutionFailedCause_SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSignalExternalWorkflowExecutionFailedCause_SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED})
-var sSignalExternalWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATION_NOT_PERMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSignalExternalWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED})
-var sSignalExternalWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignalExternalWorkflowExecutionFailedEventAttributes, Members: &mSignalExternalWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eSignalExternalWorkflowExecutionFailedEventAttributes})
-var sSignalExternalWorkflowExecutionFailedEventAttributes_workflowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowId", ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &eSignalExternalWorkflowExecutionFailedEventAttributes_workflowId})
-var sSignalExternalWorkflowExecutionFailedEventAttributes_runId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runId", ID: &i_WorkflowRunIdOptional, Type: smithy.ShapeTypeString, Ext: &eSignalExternalWorkflowExecutionFailedEventAttributes_runId})
-var sSignalExternalWorkflowExecutionFailedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iSignalExternalWorkflowExecutionFailedCause, Members: &mSignalExternalWorkflowExecutionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eSignalExternalWorkflowExecutionFailedEventAttributes_cause})
-var sSignalExternalWorkflowExecutionFailedEventAttributes_initiatedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initiatedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eSignalExternalWorkflowExecutionFailedEventAttributes_initiatedEventId})
-var sSignalExternalWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eSignalExternalWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId})
-var sSignalExternalWorkflowExecutionFailedEventAttributes_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "control", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eSignalExternalWorkflowExecutionFailedEventAttributes_control})
-var sSignalExternalWorkflowExecutionInitiatedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignalExternalWorkflowExecutionInitiatedEventAttributes, Members: &mSignalExternalWorkflowExecutionInitiatedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eSignalExternalWorkflowExecutionInitiatedEventAttributes})
-var sSignalExternalWorkflowExecutionInitiatedEventAttributes_workflowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowId", ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &eSignalExternalWorkflowExecutionInitiatedEventAttributes_workflowId})
-var sSignalExternalWorkflowExecutionInitiatedEventAttributes_runId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runId", ID: &i_WorkflowRunIdOptional, Type: smithy.ShapeTypeString, Ext: &eSignalExternalWorkflowExecutionInitiatedEventAttributes_runId})
-var sSignalExternalWorkflowExecutionInitiatedEventAttributes_signalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signalName", ID: &i_SignalName, Type: smithy.ShapeTypeString, Ext: &eSignalExternalWorkflowExecutionInitiatedEventAttributes_signalName})
-var sSignalExternalWorkflowExecutionInitiatedEventAttributes_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eSignalExternalWorkflowExecutionInitiatedEventAttributes_input})
-var sSignalExternalWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eSignalExternalWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId})
-var sSignalExternalWorkflowExecutionInitiatedEventAttributes_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "control", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eSignalExternalWorkflowExecutionInitiatedEventAttributes_control})
-var s_SignalName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SignalName, Type: smithy.ShapeTypeString, Ext: &e_SignalName})
-var s_StartAtPreviousStartedEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartAtPreviousStartedEvent, Type: smithy.ShapeTypeBoolean, Ext: &e_StartAtPreviousStartedEvent})
-var sStartChildWorkflowExecutionDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartChildWorkflowExecutionDecisionAttributes, Members: &mStartChildWorkflowExecutionDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionDecisionAttributes})
-var sStartChildWorkflowExecutionDecisionAttributes_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionDecisionAttributes_workflowType})
-var sStartChildWorkflowExecutionDecisionAttributes_workflowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowId", ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionDecisionAttributes_workflowId})
-var sStartChildWorkflowExecutionDecisionAttributes_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "control", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionDecisionAttributes_control})
-var sStartChildWorkflowExecutionDecisionAttributes_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionDecisionAttributes_input})
-var sStartChildWorkflowExecutionDecisionAttributes_executionStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionDecisionAttributes_executionStartToCloseTimeout})
-var sStartChildWorkflowExecutionDecisionAttributes_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionDecisionAttributes_taskList})
-var sStartChildWorkflowExecutionDecisionAttributes_taskPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskPriority", ID: &i_TaskPriority, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionDecisionAttributes_taskPriority})
-var sStartChildWorkflowExecutionDecisionAttributes_taskStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionDecisionAttributes_taskStartToCloseTimeout})
-var sStartChildWorkflowExecutionDecisionAttributes_childPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childPolicy", ID: &iChildPolicy, Members: &mChildPolicy, Type: smithy.ShapeTypeEnum, Ext: &eStartChildWorkflowExecutionDecisionAttributes_childPolicy})
-var sStartChildWorkflowExecutionDecisionAttributes_tagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagList", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eStartChildWorkflowExecutionDecisionAttributes_tagList})
-var sStartChildWorkflowExecutionDecisionAttributes_lambdaRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambdaRole", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionDecisionAttributes_lambdaRole})
-var sStartChildWorkflowExecutionFailedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartChildWorkflowExecutionFailedCause, Members: &mStartChildWorkflowExecutionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eStartChildWorkflowExecutionFailedCause})
-var sStartChildWorkflowExecutionFailedCause_WORKFLOW_TYPE_DOES_NOT_EXIST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WORKFLOW_TYPE_DOES_NOT_EXIST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionFailedCause_WORKFLOW_TYPE_DOES_NOT_EXIST})
-var sStartChildWorkflowExecutionFailedCause_WORKFLOW_TYPE_DEPRECATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WORKFLOW_TYPE_DEPRECATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionFailedCause_WORKFLOW_TYPE_DEPRECATED})
-var sStartChildWorkflowExecutionFailedCause_OPEN_CHILDREN_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN_CHILDREN_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionFailedCause_OPEN_CHILDREN_LIMIT_EXCEEDED})
-var sStartChildWorkflowExecutionFailedCause_OPEN_WORKFLOWS_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN_WORKFLOWS_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionFailedCause_OPEN_WORKFLOWS_LIMIT_EXCEEDED})
-var sStartChildWorkflowExecutionFailedCause_CHILD_CREATION_RATE_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHILD_CREATION_RATE_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionFailedCause_CHILD_CREATION_RATE_EXCEEDED})
-var sStartChildWorkflowExecutionFailedCause_WORKFLOW_ALREADY_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WORKFLOW_ALREADY_RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionFailedCause_WORKFLOW_ALREADY_RUNNING})
-var sStartChildWorkflowExecutionFailedCause_DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionFailedCause_DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED})
-var sStartChildWorkflowExecutionFailedCause_DEFAULT_TASK_LIST_UNDEFINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT_TASK_LIST_UNDEFINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionFailedCause_DEFAULT_TASK_LIST_UNDEFINED})
-var sStartChildWorkflowExecutionFailedCause_DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionFailedCause_DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED})
-var sStartChildWorkflowExecutionFailedCause_DEFAULT_CHILD_POLICY_UNDEFINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT_CHILD_POLICY_UNDEFINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionFailedCause_DEFAULT_CHILD_POLICY_UNDEFINED})
-var sStartChildWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATION_NOT_PERMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED})
-var sStartChildWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartChildWorkflowExecutionFailedEventAttributes, Members: &mStartChildWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionFailedEventAttributes})
-var sStartChildWorkflowExecutionFailedEventAttributes_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionFailedEventAttributes_workflowType})
-var sStartChildWorkflowExecutionFailedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iStartChildWorkflowExecutionFailedCause, Members: &mStartChildWorkflowExecutionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eStartChildWorkflowExecutionFailedEventAttributes_cause})
-var sStartChildWorkflowExecutionFailedEventAttributes_workflowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowId", ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionFailedEventAttributes_workflowId})
-var sStartChildWorkflowExecutionFailedEventAttributes_initiatedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initiatedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eStartChildWorkflowExecutionFailedEventAttributes_initiatedEventId})
-var sStartChildWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eStartChildWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId})
-var sStartChildWorkflowExecutionFailedEventAttributes_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "control", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionFailedEventAttributes_control})
-var sStartChildWorkflowExecutionInitiatedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartChildWorkflowExecutionInitiatedEventAttributes, Members: &mStartChildWorkflowExecutionInitiatedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionInitiatedEventAttributes})
-var sStartChildWorkflowExecutionInitiatedEventAttributes_workflowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowId", ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionInitiatedEventAttributes_workflowId})
-var sStartChildWorkflowExecutionInitiatedEventAttributes_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionInitiatedEventAttributes_workflowType})
-var sStartChildWorkflowExecutionInitiatedEventAttributes_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "control", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionInitiatedEventAttributes_control})
-var sStartChildWorkflowExecutionInitiatedEventAttributes_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionInitiatedEventAttributes_input})
-var sStartChildWorkflowExecutionInitiatedEventAttributes_executionStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionInitiatedEventAttributes_executionStartToCloseTimeout})
-var sStartChildWorkflowExecutionInitiatedEventAttributes_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eStartChildWorkflowExecutionInitiatedEventAttributes_taskList})
-var sStartChildWorkflowExecutionInitiatedEventAttributes_taskPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskPriority", ID: &i_TaskPriority, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionInitiatedEventAttributes_taskPriority})
-var sStartChildWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eStartChildWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId})
-var sStartChildWorkflowExecutionInitiatedEventAttributes_childPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childPolicy", ID: &iChildPolicy, Members: &mChildPolicy, Type: smithy.ShapeTypeEnum, Ext: &eStartChildWorkflowExecutionInitiatedEventAttributes_childPolicy})
-var sStartChildWorkflowExecutionInitiatedEventAttributes_taskStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionInitiatedEventAttributes_taskStartToCloseTimeout})
-var sStartChildWorkflowExecutionInitiatedEventAttributes_tagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagList", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eStartChildWorkflowExecutionInitiatedEventAttributes_tagList})
-var sStartChildWorkflowExecutionInitiatedEventAttributes_lambdaRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambdaRole", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStartChildWorkflowExecutionInitiatedEventAttributes_lambdaRole})
-var sStartLambdaFunctionFailedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartLambdaFunctionFailedCause, Members: &mStartLambdaFunctionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eStartLambdaFunctionFailedCause})
-var sStartLambdaFunctionFailedCause_ASSUME_ROLE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSUME_ROLE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartLambdaFunctionFailedCause_ASSUME_ROLE_FAILED})
-var sStartLambdaFunctionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartLambdaFunctionFailedEventAttributes, Members: &mStartLambdaFunctionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eStartLambdaFunctionFailedEventAttributes})
-var sStartLambdaFunctionFailedEventAttributes_scheduledEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduledEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eStartLambdaFunctionFailedEventAttributes_scheduledEventId})
-var sStartLambdaFunctionFailedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iStartLambdaFunctionFailedCause, Members: &mStartLambdaFunctionFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eStartLambdaFunctionFailedEventAttributes_cause})
-var sStartLambdaFunctionFailedEventAttributes_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_CauseMessage, Type: smithy.ShapeTypeString, Ext: &eStartLambdaFunctionFailedEventAttributes_message})
-var sStartTimerDecisionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTimerDecisionAttributes, Members: &mStartTimerDecisionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eStartTimerDecisionAttributes})
-var sStartTimerDecisionAttributes_timerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timerId", ID: &i_TimerId, Type: smithy.ShapeTypeString, Ext: &eStartTimerDecisionAttributes_timerId})
-var sStartTimerDecisionAttributes_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "control", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eStartTimerDecisionAttributes_control})
-var sStartTimerDecisionAttributes_startToFireTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startToFireTimeout", ID: &i_DurationInSeconds, Type: smithy.ShapeTypeString, Ext: &eStartTimerDecisionAttributes_startToFireTimeout})
-var sStartTimerFailedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTimerFailedCause, Members: &mStartTimerFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eStartTimerFailedCause})
-var sStartTimerFailedCause_TIMER_ID_ALREADY_IN_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMER_ID_ALREADY_IN_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartTimerFailedCause_TIMER_ID_ALREADY_IN_USE})
-var sStartTimerFailedCause_OPEN_TIMERS_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN_TIMERS_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartTimerFailedCause_OPEN_TIMERS_LIMIT_EXCEEDED})
-var sStartTimerFailedCause_TIMER_CREATION_RATE_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMER_CREATION_RATE_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartTimerFailedCause_TIMER_CREATION_RATE_EXCEEDED})
-var sStartTimerFailedCause_OPERATION_NOT_PERMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATION_NOT_PERMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartTimerFailedCause_OPERATION_NOT_PERMITTED})
-var sStartTimerFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTimerFailedEventAttributes, Members: &mStartTimerFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eStartTimerFailedEventAttributes})
-var sStartTimerFailedEventAttributes_timerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timerId", ID: &i_TimerId, Type: smithy.ShapeTypeString, Ext: &eStartTimerFailedEventAttributes_timerId})
-var sStartTimerFailedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iStartTimerFailedCause, Members: &mStartTimerFailedCause, Type: smithy.ShapeTypeEnum, Ext: &eStartTimerFailedEventAttributes_cause})
-var sStartTimerFailedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eStartTimerFailedEventAttributes_decisionTaskCompletedEventId})
-var s_Tag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tag, Type: smithy.ShapeTypeString, Ext: &e_Tag})
-var sTagFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagFilter, Members: &mTagFilter, Type: smithy.ShapeTypeStructure, Ext: &eTagFilter})
-var sTagFilter_tag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tag", ID: &i_Tag, Type: smithy.ShapeTypeString, Ext: &eTagFilter_tag})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Tag, Type: smithy.ShapeTypeString, Ext: &e_TagList_member})
-var sTaskList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eTaskList})
-var sTaskList_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eTaskList_name})
-var s_TaskPriority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaskPriority, Type: smithy.ShapeTypeString, Ext: &e_TaskPriority})
-var s_TaskToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaskToken, Type: smithy.ShapeTypeString, Ext: &e_TaskToken})
-var s_TerminateReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TerminateReason, Type: smithy.ShapeTypeString, Ext: &e_TerminateReason})
-var sTimerCanceledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimerCanceledEventAttributes, Members: &mTimerCanceledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eTimerCanceledEventAttributes})
-var sTimerCanceledEventAttributes_timerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timerId", ID: &i_TimerId, Type: smithy.ShapeTypeString, Ext: &eTimerCanceledEventAttributes_timerId})
-var sTimerCanceledEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eTimerCanceledEventAttributes_startedEventId})
-var sTimerCanceledEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eTimerCanceledEventAttributes_decisionTaskCompletedEventId})
-var sTimerFiredEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimerFiredEventAttributes, Members: &mTimerFiredEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eTimerFiredEventAttributes})
-var sTimerFiredEventAttributes_timerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timerId", ID: &i_TimerId, Type: smithy.ShapeTypeString, Ext: &eTimerFiredEventAttributes_timerId})
-var sTimerFiredEventAttributes_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eTimerFiredEventAttributes_startedEventId})
-var s_TimerId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimerId, Type: smithy.ShapeTypeString, Ext: &e_TimerId})
-var sTimerStartedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimerStartedEventAttributes, Members: &mTimerStartedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eTimerStartedEventAttributes})
-var sTimerStartedEventAttributes_timerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timerId", ID: &i_TimerId, Type: smithy.ShapeTypeString, Ext: &eTimerStartedEventAttributes_timerId})
-var sTimerStartedEventAttributes_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "control", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eTimerStartedEventAttributes_control})
-var sTimerStartedEventAttributes_startToFireTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startToFireTimeout", ID: &i_DurationInSeconds, Type: smithy.ShapeTypeString, Ext: &eTimerStartedEventAttributes_startToFireTimeout})
-var sTimerStartedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eTimerStartedEventAttributes_decisionTaskCompletedEventId})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTooManyTagsFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyTagsFault, Members: &mTooManyTagsFault, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eTooManyTagsFault})
-var sTooManyTagsFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsFault_message})
-var s_Truncated = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Truncated, Type: smithy.ShapeTypeBoolean, Ext: &e_Truncated})
-var sTypeAlreadyExistsFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTypeAlreadyExistsFault, Members: &mTypeAlreadyExistsFault, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eTypeAlreadyExistsFault})
-var sTypeAlreadyExistsFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTypeAlreadyExistsFault_message})
-var sTypeDeprecatedFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTypeDeprecatedFault, Members: &mTypeDeprecatedFault, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eTypeDeprecatedFault})
-var sTypeDeprecatedFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTypeDeprecatedFault_message})
-var sTypeNotDeprecatedFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTypeNotDeprecatedFault, Members: &mTypeNotDeprecatedFault, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eTypeNotDeprecatedFault})
-var sTypeNotDeprecatedFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTypeNotDeprecatedFault_message})
-var sUnknownResourceFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnknownResourceFault, Members: &mUnknownResourceFault, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUnknownResourceFault})
-var sUnknownResourceFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUnknownResourceFault_message})
-var s_Version = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &e_Version})
-var s_VersionOptional = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VersionOptional, Type: smithy.ShapeTypeString, Ext: &e_VersionOptional})
-var sWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecution})
-var sWorkflowExecution_workflowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowId", ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecution_workflowId})
-var sWorkflowExecution_runId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runId", ID: &i_WorkflowRunId, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecution_runId})
-var sWorkflowExecutionAlreadyStartedFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionAlreadyStartedFault, Members: &mWorkflowExecutionAlreadyStartedFault, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionAlreadyStartedFault})
-var sWorkflowExecutionAlreadyStartedFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionAlreadyStartedFault_message})
-var sWorkflowExecutionCanceledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionCanceledEventAttributes, Members: &mWorkflowExecutionCanceledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionCanceledEventAttributes})
-var sWorkflowExecutionCanceledEventAttributes_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionCanceledEventAttributes_details})
-var sWorkflowExecutionCanceledEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eWorkflowExecutionCanceledEventAttributes_decisionTaskCompletedEventId})
-var sWorkflowExecutionCancelRequestedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionCancelRequestedCause, Members: &mWorkflowExecutionCancelRequestedCause, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowExecutionCancelRequestedCause})
-var sWorkflowExecutionCancelRequestedCause_CHILD_POLICY_APPLIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHILD_POLICY_APPLIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionCancelRequestedCause_CHILD_POLICY_APPLIED})
-var sWorkflowExecutionCancelRequestedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionCancelRequestedEventAttributes, Members: &mWorkflowExecutionCancelRequestedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionCancelRequestedEventAttributes})
-var sWorkflowExecutionCancelRequestedEventAttributes_externalWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalWorkflowExecution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionCancelRequestedEventAttributes_externalWorkflowExecution})
-var sWorkflowExecutionCancelRequestedEventAttributes_externalInitiatedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalInitiatedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eWorkflowExecutionCancelRequestedEventAttributes_externalInitiatedEventId})
-var sWorkflowExecutionCancelRequestedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iWorkflowExecutionCancelRequestedCause, Members: &mWorkflowExecutionCancelRequestedCause, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowExecutionCancelRequestedEventAttributes_cause})
-var sWorkflowExecutionCompletedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionCompletedEventAttributes, Members: &mWorkflowExecutionCompletedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionCompletedEventAttributes})
-var sWorkflowExecutionCompletedEventAttributes_result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "result", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionCompletedEventAttributes_result})
-var sWorkflowExecutionCompletedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eWorkflowExecutionCompletedEventAttributes_decisionTaskCompletedEventId})
-var sWorkflowExecutionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionConfiguration, Members: &mWorkflowExecutionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionConfiguration})
-var sWorkflowExecutionConfiguration_taskStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskStartToCloseTimeout", ID: &i_DurationInSeconds, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionConfiguration_taskStartToCloseTimeout})
-var sWorkflowExecutionConfiguration_executionStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionStartToCloseTimeout", ID: &i_DurationInSeconds, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionConfiguration_executionStartToCloseTimeout})
-var sWorkflowExecutionConfiguration_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionConfiguration_taskList})
-var sWorkflowExecutionConfiguration_taskPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskPriority", ID: &i_TaskPriority, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionConfiguration_taskPriority})
-var sWorkflowExecutionConfiguration_childPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childPolicy", ID: &iChildPolicy, Members: &mChildPolicy, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowExecutionConfiguration_childPolicy})
-var sWorkflowExecutionConfiguration_lambdaRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambdaRole", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionConfiguration_lambdaRole})
-var sWorkflowExecutionContinuedAsNewEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionContinuedAsNewEventAttributes, Members: &mWorkflowExecutionContinuedAsNewEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionContinuedAsNewEventAttributes})
-var sWorkflowExecutionContinuedAsNewEventAttributes_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionContinuedAsNewEventAttributes_input})
-var sWorkflowExecutionContinuedAsNewEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eWorkflowExecutionContinuedAsNewEventAttributes_decisionTaskCompletedEventId})
-var sWorkflowExecutionContinuedAsNewEventAttributes_newExecutionRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "newExecutionRunId", ID: &i_WorkflowRunId, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionContinuedAsNewEventAttributes_newExecutionRunId})
-var sWorkflowExecutionContinuedAsNewEventAttributes_executionStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionContinuedAsNewEventAttributes_executionStartToCloseTimeout})
-var sWorkflowExecutionContinuedAsNewEventAttributes_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionContinuedAsNewEventAttributes_taskList})
-var sWorkflowExecutionContinuedAsNewEventAttributes_taskPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskPriority", ID: &i_TaskPriority, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionContinuedAsNewEventAttributes_taskPriority})
-var sWorkflowExecutionContinuedAsNewEventAttributes_taskStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionContinuedAsNewEventAttributes_taskStartToCloseTimeout})
-var sWorkflowExecutionContinuedAsNewEventAttributes_childPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childPolicy", ID: &iChildPolicy, Members: &mChildPolicy, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowExecutionContinuedAsNewEventAttributes_childPolicy})
-var sWorkflowExecutionContinuedAsNewEventAttributes_tagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagList", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eWorkflowExecutionContinuedAsNewEventAttributes_tagList})
-var sWorkflowExecutionContinuedAsNewEventAttributes_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionContinuedAsNewEventAttributes_workflowType})
-var sWorkflowExecutionContinuedAsNewEventAttributes_lambdaRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambdaRole", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionContinuedAsNewEventAttributes_lambdaRole})
-var sWorkflowExecutionFailedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionFailedEventAttributes, Members: &mWorkflowExecutionFailedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionFailedEventAttributes})
-var sWorkflowExecutionFailedEventAttributes_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionFailedEventAttributes_reason})
-var sWorkflowExecutionFailedEventAttributes_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionFailedEventAttributes_details})
-var sWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisionTaskCompletedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId})
-var sWorkflowExecutionFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionFilter, Members: &mWorkflowExecutionFilter, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionFilter})
-var sWorkflowExecutionFilter_workflowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowId", ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionFilter_workflowId})
-var sWorkflowExecutionInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionInfo, Members: &mWorkflowExecutionInfo, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionInfo})
-var sWorkflowExecutionInfo_execution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "execution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionInfo_execution})
-var sWorkflowExecutionInfo_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionInfo_workflowType})
-var sWorkflowExecutionInfo_startTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkflowExecutionInfo_startTimestamp})
-var sWorkflowExecutionInfo_closeTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "closeTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkflowExecutionInfo_closeTimestamp})
-var sWorkflowExecutionInfo_executionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionStatus", ID: &iExecutionStatus, Members: &mExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowExecutionInfo_executionStatus})
-var sWorkflowExecutionInfo_closeStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "closeStatus", ID: &iCloseStatus, Members: &mCloseStatus, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowExecutionInfo_closeStatus})
-var sWorkflowExecutionInfo_parent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parent", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionInfo_parent})
-var sWorkflowExecutionInfo_tagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagList", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eWorkflowExecutionInfo_tagList})
-var sWorkflowExecutionInfo_cancelRequested = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cancelRequested", ID: &i_Canceled, Type: smithy.ShapeTypeBoolean, Ext: &eWorkflowExecutionInfo_cancelRequested})
-var s_WorkflowExecutionInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkflowExecutionInfoList, Members: &m_WorkflowExecutionInfoList, Type: smithy.ShapeTypeList, Ext: &e_WorkflowExecutionInfoList})
-var s_WorkflowExecutionInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWorkflowExecutionInfo, Members: &mWorkflowExecutionInfo, Type: smithy.ShapeTypeStructure, Ext: &e_WorkflowExecutionInfoList_member})
-var sWorkflowExecutionOpenCounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionOpenCounts, Members: &mWorkflowExecutionOpenCounts, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionOpenCounts})
-var sWorkflowExecutionOpenCounts_openActivityTasks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "openActivityTasks", ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &eWorkflowExecutionOpenCounts_openActivityTasks})
-var sWorkflowExecutionOpenCounts_openDecisionTasks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "openDecisionTasks", ID: &i_OpenDecisionTasksCount, Type: smithy.ShapeTypeInteger, Ext: &eWorkflowExecutionOpenCounts_openDecisionTasks})
-var sWorkflowExecutionOpenCounts_openTimers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "openTimers", ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &eWorkflowExecutionOpenCounts_openTimers})
-var sWorkflowExecutionOpenCounts_openChildWorkflowExecutions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "openChildWorkflowExecutions", ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &eWorkflowExecutionOpenCounts_openChildWorkflowExecutions})
-var sWorkflowExecutionOpenCounts_openLambdaFunctions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "openLambdaFunctions", ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &eWorkflowExecutionOpenCounts_openLambdaFunctions})
-var sWorkflowExecutionSignaledEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionSignaledEventAttributes, Members: &mWorkflowExecutionSignaledEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionSignaledEventAttributes})
-var sWorkflowExecutionSignaledEventAttributes_signalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signalName", ID: &i_SignalName, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionSignaledEventAttributes_signalName})
-var sWorkflowExecutionSignaledEventAttributes_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionSignaledEventAttributes_input})
-var sWorkflowExecutionSignaledEventAttributes_externalWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalWorkflowExecution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionSignaledEventAttributes_externalWorkflowExecution})
-var sWorkflowExecutionSignaledEventAttributes_externalInitiatedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalInitiatedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eWorkflowExecutionSignaledEventAttributes_externalInitiatedEventId})
-var sWorkflowExecutionStartedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionStartedEventAttributes, Members: &mWorkflowExecutionStartedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionStartedEventAttributes})
-var sWorkflowExecutionStartedEventAttributes_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionStartedEventAttributes_input})
-var sWorkflowExecutionStartedEventAttributes_executionStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionStartedEventAttributes_executionStartToCloseTimeout})
-var sWorkflowExecutionStartedEventAttributes_taskStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionStartedEventAttributes_taskStartToCloseTimeout})
-var sWorkflowExecutionStartedEventAttributes_childPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childPolicy", ID: &iChildPolicy, Members: &mChildPolicy, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowExecutionStartedEventAttributes_childPolicy})
-var sWorkflowExecutionStartedEventAttributes_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionStartedEventAttributes_taskList})
-var sWorkflowExecutionStartedEventAttributes_taskPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskPriority", ID: &i_TaskPriority, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionStartedEventAttributes_taskPriority})
-var sWorkflowExecutionStartedEventAttributes_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionStartedEventAttributes_workflowType})
-var sWorkflowExecutionStartedEventAttributes_tagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagList", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eWorkflowExecutionStartedEventAttributes_tagList})
-var sWorkflowExecutionStartedEventAttributes_continuedExecutionRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "continuedExecutionRunId", ID: &i_WorkflowRunIdOptional, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionStartedEventAttributes_continuedExecutionRunId})
-var sWorkflowExecutionStartedEventAttributes_parentWorkflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentWorkflowExecution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionStartedEventAttributes_parentWorkflowExecution})
-var sWorkflowExecutionStartedEventAttributes_parentInitiatedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentInitiatedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eWorkflowExecutionStartedEventAttributes_parentInitiatedEventId})
-var sWorkflowExecutionStartedEventAttributes_lambdaRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambdaRole", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionStartedEventAttributes_lambdaRole})
-var sWorkflowExecutionTerminatedCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionTerminatedCause, Members: &mWorkflowExecutionTerminatedCause, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowExecutionTerminatedCause})
-var sWorkflowExecutionTerminatedCause_CHILD_POLICY_APPLIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHILD_POLICY_APPLIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionTerminatedCause_CHILD_POLICY_APPLIED})
-var sWorkflowExecutionTerminatedCause_EVENT_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionTerminatedCause_EVENT_LIMIT_EXCEEDED})
-var sWorkflowExecutionTerminatedCause_OPERATOR_INITIATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATOR_INITIATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionTerminatedCause_OPERATOR_INITIATED})
-var sWorkflowExecutionTerminatedEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionTerminatedEventAttributes, Members: &mWorkflowExecutionTerminatedEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionTerminatedEventAttributes})
-var sWorkflowExecutionTerminatedEventAttributes_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_TerminateReason, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionTerminatedEventAttributes_reason})
-var sWorkflowExecutionTerminatedEventAttributes_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionTerminatedEventAttributes_details})
-var sWorkflowExecutionTerminatedEventAttributes_childPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childPolicy", ID: &iChildPolicy, Members: &mChildPolicy, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowExecutionTerminatedEventAttributes_childPolicy})
-var sWorkflowExecutionTerminatedEventAttributes_cause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cause", ID: &iWorkflowExecutionTerminatedCause, Members: &mWorkflowExecutionTerminatedCause, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowExecutionTerminatedEventAttributes_cause})
-var sWorkflowExecutionTimedOutEventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionTimedOutEventAttributes, Members: &mWorkflowExecutionTimedOutEventAttributes, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionTimedOutEventAttributes})
-var sWorkflowExecutionTimedOutEventAttributes_timeoutType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutType", ID: &iWorkflowExecutionTimeoutType, Members: &mWorkflowExecutionTimeoutType, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowExecutionTimedOutEventAttributes_timeoutType})
-var sWorkflowExecutionTimedOutEventAttributes_childPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childPolicy", ID: &iChildPolicy, Members: &mChildPolicy, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowExecutionTimedOutEventAttributes_childPolicy})
-var sWorkflowExecutionTimeoutType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionTimeoutType, Members: &mWorkflowExecutionTimeoutType, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowExecutionTimeoutType})
-var sWorkflowExecutionTimeoutType_START_TO_CLOSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "START_TO_CLOSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionTimeoutType_START_TO_CLOSE})
-var s_WorkflowId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &e_WorkflowId})
-var s_WorkflowRunId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkflowRunId, Type: smithy.ShapeTypeString, Ext: &e_WorkflowRunId})
-var s_WorkflowRunIdOptional = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkflowRunIdOptional, Type: smithy.ShapeTypeString, Ext: &e_WorkflowRunIdOptional})
-var sWorkflowType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowType})
-var sWorkflowType_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eWorkflowType_name})
-var sWorkflowType_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eWorkflowType_version})
-var sWorkflowTypeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowTypeConfiguration, Members: &mWorkflowTypeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowTypeConfiguration})
-var sWorkflowTypeConfiguration_defaultTaskStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eWorkflowTypeConfiguration_defaultTaskStartToCloseTimeout})
-var sWorkflowTypeConfiguration_defaultExecutionStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultExecutionStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eWorkflowTypeConfiguration_defaultExecutionStartToCloseTimeout})
-var sWorkflowTypeConfiguration_defaultTaskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowTypeConfiguration_defaultTaskList})
-var sWorkflowTypeConfiguration_defaultTaskPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskPriority", ID: &i_TaskPriority, Type: smithy.ShapeTypeString, Ext: &eWorkflowTypeConfiguration_defaultTaskPriority})
-var sWorkflowTypeConfiguration_defaultChildPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultChildPolicy", ID: &iChildPolicy, Members: &mChildPolicy, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowTypeConfiguration_defaultChildPolicy})
-var sWorkflowTypeConfiguration_defaultLambdaRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultLambdaRole", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eWorkflowTypeConfiguration_defaultLambdaRole})
-var sWorkflowTypeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowTypeFilter, Members: &mWorkflowTypeFilter, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowTypeFilter})
-var sWorkflowTypeFilter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eWorkflowTypeFilter_name})
-var sWorkflowTypeFilter_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_VersionOptional, Type: smithy.ShapeTypeString, Ext: &eWorkflowTypeFilter_version})
-var sWorkflowTypeInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowTypeInfo, Members: &mWorkflowTypeInfo, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowTypeInfo})
-var sWorkflowTypeInfo_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowTypeInfo_workflowType})
-var sWorkflowTypeInfo_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRegistrationStatus, Members: &mRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowTypeInfo_status})
-var sWorkflowTypeInfo_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eWorkflowTypeInfo_description})
-var sWorkflowTypeInfo_creationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkflowTypeInfo_creationDate})
-var sWorkflowTypeInfo_deprecationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deprecationDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkflowTypeInfo_deprecationDate})
-var s_WorkflowTypeInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkflowTypeInfoList, Members: &m_WorkflowTypeInfoList, Type: smithy.ShapeTypeList, Ext: &e_WorkflowTypeInfoList})
-var s_WorkflowTypeInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWorkflowTypeInfo, Members: &mWorkflowTypeInfo, Type: smithy.ShapeTypeStructure, Ext: &e_WorkflowTypeInfoList_member})
-var sCountClosedWorkflowExecutionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountClosedWorkflowExecutionsInput, Members: &mCountClosedWorkflowExecutionsInput, Type: smithy.ShapeTypeStructure, Ext: &eCountClosedWorkflowExecutionsInput})
-var sCountClosedWorkflowExecutionsInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCountClosedWorkflowExecutionsInput_domain})
-var sCountClosedWorkflowExecutionsInput_startTimeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTimeFilter", ID: &iExecutionTimeFilter, Members: &mExecutionTimeFilter, Type: smithy.ShapeTypeStructure, Ext: &eCountClosedWorkflowExecutionsInput_startTimeFilter})
-var sCountClosedWorkflowExecutionsInput_closeTimeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "closeTimeFilter", ID: &iExecutionTimeFilter, Members: &mExecutionTimeFilter, Type: smithy.ShapeTypeStructure, Ext: &eCountClosedWorkflowExecutionsInput_closeTimeFilter})
-var sCountClosedWorkflowExecutionsInput_executionFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionFilter", ID: &iWorkflowExecutionFilter, Members: &mWorkflowExecutionFilter, Type: smithy.ShapeTypeStructure, Ext: &eCountClosedWorkflowExecutionsInput_executionFilter})
-var sCountClosedWorkflowExecutionsInput_typeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeFilter", ID: &iWorkflowTypeFilter, Members: &mWorkflowTypeFilter, Type: smithy.ShapeTypeStructure, Ext: &eCountClosedWorkflowExecutionsInput_typeFilter})
-var sCountClosedWorkflowExecutionsInput_tagFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagFilter", ID: &iTagFilter, Members: &mTagFilter, Type: smithy.ShapeTypeStructure, Ext: &eCountClosedWorkflowExecutionsInput_tagFilter})
-var sCountClosedWorkflowExecutionsInput_closeStatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "closeStatusFilter", ID: &iCloseStatusFilter, Members: &mCloseStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eCountClosedWorkflowExecutionsInput_closeStatusFilter})
-var sWorkflowExecutionCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionCount, Members: &mWorkflowExecutionCount, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionCount})
-var sWorkflowExecutionCount_count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "count", ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &eWorkflowExecutionCount_count})
-var sWorkflowExecutionCount_truncated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "truncated", ID: &i_Truncated, Type: smithy.ShapeTypeBoolean, Ext: &eWorkflowExecutionCount_truncated})
-var sCountOpenWorkflowExecutionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountOpenWorkflowExecutionsInput, Members: &mCountOpenWorkflowExecutionsInput, Type: smithy.ShapeTypeStructure, Ext: &eCountOpenWorkflowExecutionsInput})
-var sCountOpenWorkflowExecutionsInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCountOpenWorkflowExecutionsInput_domain})
-var sCountOpenWorkflowExecutionsInput_startTimeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTimeFilter", ID: &iExecutionTimeFilter, Members: &mExecutionTimeFilter, Type: smithy.ShapeTypeStructure, Ext: &eCountOpenWorkflowExecutionsInput_startTimeFilter})
-var sCountOpenWorkflowExecutionsInput_typeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeFilter", ID: &iWorkflowTypeFilter, Members: &mWorkflowTypeFilter, Type: smithy.ShapeTypeStructure, Ext: &eCountOpenWorkflowExecutionsInput_typeFilter})
-var sCountOpenWorkflowExecutionsInput_tagFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagFilter", ID: &iTagFilter, Members: &mTagFilter, Type: smithy.ShapeTypeStructure, Ext: &eCountOpenWorkflowExecutionsInput_tagFilter})
-var sCountOpenWorkflowExecutionsInput_executionFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionFilter", ID: &iWorkflowExecutionFilter, Members: &mWorkflowExecutionFilter, Type: smithy.ShapeTypeStructure, Ext: &eCountOpenWorkflowExecutionsInput_executionFilter})
-var sCountPendingActivityTasksInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountPendingActivityTasksInput, Members: &mCountPendingActivityTasksInput, Type: smithy.ShapeTypeStructure, Ext: &eCountPendingActivityTasksInput})
-var sCountPendingActivityTasksInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCountPendingActivityTasksInput_domain})
-var sCountPendingActivityTasksInput_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eCountPendingActivityTasksInput_taskList})
-var sPendingTaskCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPendingTaskCount, Members: &mPendingTaskCount, Type: smithy.ShapeTypeStructure, Ext: &ePendingTaskCount})
-var sPendingTaskCount_count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "count", ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &ePendingTaskCount_count})
-var sPendingTaskCount_truncated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "truncated", ID: &i_Truncated, Type: smithy.ShapeTypeBoolean, Ext: &ePendingTaskCount_truncated})
-var sCountPendingDecisionTasksInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountPendingDecisionTasksInput, Members: &mCountPendingDecisionTasksInput, Type: smithy.ShapeTypeStructure, Ext: &eCountPendingDecisionTasksInput})
-var sCountPendingDecisionTasksInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCountPendingDecisionTasksInput_domain})
-var sCountPendingDecisionTasksInput_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eCountPendingDecisionTasksInput_taskList})
-var sDeleteActivityTypeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteActivityTypeInput, Members: &mDeleteActivityTypeInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteActivityTypeInput})
-var sDeleteActivityTypeInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDeleteActivityTypeInput_domain})
-var sDeleteActivityTypeInput_activityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityType", ID: &iActivityType, Members: &mActivityType, Type: smithy.ShapeTypeStructure, Ext: &eDeleteActivityTypeInput_activityType})
-var sDeleteWorkflowTypeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkflowTypeInput, Members: &mDeleteWorkflowTypeInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkflowTypeInput})
-var sDeleteWorkflowTypeInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkflowTypeInput_domain})
-var sDeleteWorkflowTypeInput_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkflowTypeInput_workflowType})
-var sDeprecateActivityTypeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateActivityTypeInput, Members: &mDeprecateActivityTypeInput, Type: smithy.ShapeTypeStructure, Ext: &eDeprecateActivityTypeInput})
-var sDeprecateActivityTypeInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDeprecateActivityTypeInput_domain})
-var sDeprecateActivityTypeInput_activityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityType", ID: &iActivityType, Members: &mActivityType, Type: smithy.ShapeTypeStructure, Ext: &eDeprecateActivityTypeInput_activityType})
-var sDeprecateDomainInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateDomainInput, Members: &mDeprecateDomainInput, Type: smithy.ShapeTypeStructure, Ext: &eDeprecateDomainInput})
-var sDeprecateDomainInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDeprecateDomainInput_name})
-var sDeprecateWorkflowTypeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateWorkflowTypeInput, Members: &mDeprecateWorkflowTypeInput, Type: smithy.ShapeTypeStructure, Ext: &eDeprecateWorkflowTypeInput})
-var sDeprecateWorkflowTypeInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDeprecateWorkflowTypeInput_domain})
-var sDeprecateWorkflowTypeInput_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eDeprecateWorkflowTypeInput_workflowType})
-var sDescribeActivityTypeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeActivityTypeInput, Members: &mDescribeActivityTypeInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeActivityTypeInput})
-var sDescribeActivityTypeInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDescribeActivityTypeInput_domain})
-var sDescribeActivityTypeInput_activityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityType", ID: &iActivityType, Members: &mActivityType, Type: smithy.ShapeTypeStructure, Ext: &eDescribeActivityTypeInput_activityType})
-var sActivityTypeDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityTypeDetail, Members: &mActivityTypeDetail, Type: smithy.ShapeTypeStructure, Ext: &eActivityTypeDetail})
-var sActivityTypeDetail_typeInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeInfo", ID: &iActivityTypeInfo, Members: &mActivityTypeInfo, Type: smithy.ShapeTypeStructure, Ext: &eActivityTypeDetail_typeInfo})
-var sActivityTypeDetail_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iActivityTypeConfiguration, Members: &mActivityTypeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eActivityTypeDetail_configuration})
-var sDescribeDomainInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDomainInput, Members: &mDescribeDomainInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDomainInput})
-var sDescribeDomainInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDescribeDomainInput_name})
-var sDomainDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainDetail, Members: &mDomainDetail, Type: smithy.ShapeTypeStructure, Ext: &eDomainDetail})
-var sDomainDetail_domainInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainInfo", ID: &iDomainInfo, Members: &mDomainInfo, Type: smithy.ShapeTypeStructure, Ext: &eDomainDetail_domainInfo})
-var sDomainDetail_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iDomainConfiguration, Members: &mDomainConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDomainDetail_configuration})
-var sDescribeWorkflowExecutionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkflowExecutionInput, Members: &mDescribeWorkflowExecutionInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkflowExecutionInput})
-var sDescribeWorkflowExecutionInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDescribeWorkflowExecutionInput_domain})
-var sDescribeWorkflowExecutionInput_execution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "execution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkflowExecutionInput_execution})
-var sWorkflowExecutionDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionDetail, Members: &mWorkflowExecutionDetail, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionDetail})
-var sWorkflowExecutionDetail_executionInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionInfo", ID: &iWorkflowExecutionInfo, Members: &mWorkflowExecutionInfo, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionDetail_executionInfo})
-var sWorkflowExecutionDetail_executionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionConfiguration", ID: &iWorkflowExecutionConfiguration, Members: &mWorkflowExecutionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionDetail_executionConfiguration})
-var sWorkflowExecutionDetail_openCounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "openCounts", ID: &iWorkflowExecutionOpenCounts, Members: &mWorkflowExecutionOpenCounts, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionDetail_openCounts})
-var sWorkflowExecutionDetail_latestActivityTaskTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestActivityTaskTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkflowExecutionDetail_latestActivityTaskTimestamp})
-var sWorkflowExecutionDetail_latestExecutionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestExecutionContext", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionDetail_latestExecutionContext})
-var sDescribeWorkflowTypeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkflowTypeInput, Members: &mDescribeWorkflowTypeInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkflowTypeInput})
-var sDescribeWorkflowTypeInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDescribeWorkflowTypeInput_domain})
-var sDescribeWorkflowTypeInput_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkflowTypeInput_workflowType})
-var sWorkflowTypeDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowTypeDetail, Members: &mWorkflowTypeDetail, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowTypeDetail})
-var sWorkflowTypeDetail_typeInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeInfo", ID: &iWorkflowTypeInfo, Members: &mWorkflowTypeInfo, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowTypeDetail_typeInfo})
-var sWorkflowTypeDetail_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iWorkflowTypeConfiguration, Members: &mWorkflowTypeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowTypeDetail_configuration})
-var sGetWorkflowExecutionHistoryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWorkflowExecutionHistoryInput, Members: &mGetWorkflowExecutionHistoryInput, Type: smithy.ShapeTypeStructure, Ext: &eGetWorkflowExecutionHistoryInput})
-var sGetWorkflowExecutionHistoryInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGetWorkflowExecutionHistoryInput_domain})
-var sGetWorkflowExecutionHistoryInput_execution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "execution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eGetWorkflowExecutionHistoryInput_execution})
-var sGetWorkflowExecutionHistoryInput_nextPageToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextPageToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eGetWorkflowExecutionHistoryInput_nextPageToken})
-var sGetWorkflowExecutionHistoryInput_maximumPageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumPageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eGetWorkflowExecutionHistoryInput_maximumPageSize})
-var sGetWorkflowExecutionHistoryInput_reverseOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reverseOrder", ID: &i_ReverseOrder, Type: smithy.ShapeTypeBoolean, Ext: &eGetWorkflowExecutionHistoryInput_reverseOrder})
-var sHistory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHistory, Members: &mHistory, Type: smithy.ShapeTypeStructure, Ext: &eHistory})
-var sHistory_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_HistoryEventList, Members: &m_HistoryEventList, Type: smithy.ShapeTypeList, Ext: &eHistory_events})
-var sHistory_nextPageToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextPageToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eHistory_nextPageToken})
-var sListActivityTypesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListActivityTypesInput, Members: &mListActivityTypesInput, Type: smithy.ShapeTypeStructure, Ext: &eListActivityTypesInput})
-var sListActivityTypesInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eListActivityTypesInput_domain})
-var sListActivityTypesInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eListActivityTypesInput_name})
-var sListActivityTypesInput_registrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationStatus", ID: &iRegistrationStatus, Members: &mRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eListActivityTypesInput_registrationStatus})
-var sListActivityTypesInput_nextPageToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextPageToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eListActivityTypesInput_nextPageToken})
-var sListActivityTypesInput_maximumPageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumPageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListActivityTypesInput_maximumPageSize})
-var sListActivityTypesInput_reverseOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reverseOrder", ID: &i_ReverseOrder, Type: smithy.ShapeTypeBoolean, Ext: &eListActivityTypesInput_reverseOrder})
-var sActivityTypeInfos = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityTypeInfos, Members: &mActivityTypeInfos, Type: smithy.ShapeTypeStructure, Ext: &eActivityTypeInfos})
-var sActivityTypeInfos_typeInfos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeInfos", ID: &i_ActivityTypeInfoList, Members: &m_ActivityTypeInfoList, Type: smithy.ShapeTypeList, Ext: &eActivityTypeInfos_typeInfos})
-var sActivityTypeInfos_nextPageToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextPageToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eActivityTypeInfos_nextPageToken})
-var sListClosedWorkflowExecutionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListClosedWorkflowExecutionsInput, Members: &mListClosedWorkflowExecutionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListClosedWorkflowExecutionsInput})
-var sListClosedWorkflowExecutionsInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eListClosedWorkflowExecutionsInput_domain})
-var sListClosedWorkflowExecutionsInput_startTimeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTimeFilter", ID: &iExecutionTimeFilter, Members: &mExecutionTimeFilter, Type: smithy.ShapeTypeStructure, Ext: &eListClosedWorkflowExecutionsInput_startTimeFilter})
-var sListClosedWorkflowExecutionsInput_closeTimeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "closeTimeFilter", ID: &iExecutionTimeFilter, Members: &mExecutionTimeFilter, Type: smithy.ShapeTypeStructure, Ext: &eListClosedWorkflowExecutionsInput_closeTimeFilter})
-var sListClosedWorkflowExecutionsInput_executionFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionFilter", ID: &iWorkflowExecutionFilter, Members: &mWorkflowExecutionFilter, Type: smithy.ShapeTypeStructure, Ext: &eListClosedWorkflowExecutionsInput_executionFilter})
-var sListClosedWorkflowExecutionsInput_closeStatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "closeStatusFilter", ID: &iCloseStatusFilter, Members: &mCloseStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eListClosedWorkflowExecutionsInput_closeStatusFilter})
-var sListClosedWorkflowExecutionsInput_typeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeFilter", ID: &iWorkflowTypeFilter, Members: &mWorkflowTypeFilter, Type: smithy.ShapeTypeStructure, Ext: &eListClosedWorkflowExecutionsInput_typeFilter})
-var sListClosedWorkflowExecutionsInput_tagFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagFilter", ID: &iTagFilter, Members: &mTagFilter, Type: smithy.ShapeTypeStructure, Ext: &eListClosedWorkflowExecutionsInput_tagFilter})
-var sListClosedWorkflowExecutionsInput_nextPageToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextPageToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eListClosedWorkflowExecutionsInput_nextPageToken})
-var sListClosedWorkflowExecutionsInput_maximumPageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumPageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListClosedWorkflowExecutionsInput_maximumPageSize})
-var sListClosedWorkflowExecutionsInput_reverseOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reverseOrder", ID: &i_ReverseOrder, Type: smithy.ShapeTypeBoolean, Ext: &eListClosedWorkflowExecutionsInput_reverseOrder})
-var sWorkflowExecutionInfos = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExecutionInfos, Members: &mWorkflowExecutionInfos, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExecutionInfos})
-var sWorkflowExecutionInfos_executionInfos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionInfos", ID: &i_WorkflowExecutionInfoList, Members: &m_WorkflowExecutionInfoList, Type: smithy.ShapeTypeList, Ext: &eWorkflowExecutionInfos_executionInfos})
-var sWorkflowExecutionInfos_nextPageToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextPageToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eWorkflowExecutionInfos_nextPageToken})
-var sListDomainsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainsInput, Members: &mListDomainsInput, Type: smithy.ShapeTypeStructure, Ext: &eListDomainsInput})
-var sListDomainsInput_nextPageToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextPageToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eListDomainsInput_nextPageToken})
-var sListDomainsInput_registrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationStatus", ID: &iRegistrationStatus, Members: &mRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eListDomainsInput_registrationStatus})
-var sListDomainsInput_maximumPageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumPageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListDomainsInput_maximumPageSize})
-var sListDomainsInput_reverseOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reverseOrder", ID: &i_ReverseOrder, Type: smithy.ShapeTypeBoolean, Ext: &eListDomainsInput_reverseOrder})
-var sDomainInfos = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainInfos, Members: &mDomainInfos, Type: smithy.ShapeTypeStructure, Ext: &eDomainInfos})
-var sDomainInfos_domainInfos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainInfos", ID: &i_DomainInfoList, Members: &m_DomainInfoList, Type: smithy.ShapeTypeList, Ext: &eDomainInfos_domainInfos})
-var sDomainInfos_nextPageToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextPageToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eDomainInfos_nextPageToken})
-var sListOpenWorkflowExecutionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOpenWorkflowExecutionsInput, Members: &mListOpenWorkflowExecutionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListOpenWorkflowExecutionsInput})
-var sListOpenWorkflowExecutionsInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eListOpenWorkflowExecutionsInput_domain})
-var sListOpenWorkflowExecutionsInput_startTimeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTimeFilter", ID: &iExecutionTimeFilter, Members: &mExecutionTimeFilter, Type: smithy.ShapeTypeStructure, Ext: &eListOpenWorkflowExecutionsInput_startTimeFilter})
-var sListOpenWorkflowExecutionsInput_typeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeFilter", ID: &iWorkflowTypeFilter, Members: &mWorkflowTypeFilter, Type: smithy.ShapeTypeStructure, Ext: &eListOpenWorkflowExecutionsInput_typeFilter})
-var sListOpenWorkflowExecutionsInput_tagFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagFilter", ID: &iTagFilter, Members: &mTagFilter, Type: smithy.ShapeTypeStructure, Ext: &eListOpenWorkflowExecutionsInput_tagFilter})
-var sListOpenWorkflowExecutionsInput_nextPageToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextPageToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eListOpenWorkflowExecutionsInput_nextPageToken})
-var sListOpenWorkflowExecutionsInput_maximumPageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumPageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListOpenWorkflowExecutionsInput_maximumPageSize})
-var sListOpenWorkflowExecutionsInput_reverseOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reverseOrder", ID: &i_ReverseOrder, Type: smithy.ShapeTypeBoolean, Ext: &eListOpenWorkflowExecutionsInput_reverseOrder})
-var sListOpenWorkflowExecutionsInput_executionFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionFilter", ID: &iWorkflowExecutionFilter, Members: &mWorkflowExecutionFilter, Type: smithy.ShapeTypeStructure, Ext: &eListOpenWorkflowExecutionsInput_executionFilter})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_resourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_ResourceTagList, Members: &m_ResourceTagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceOutput_tags})
-var sListWorkflowTypesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkflowTypesInput, Members: &mListWorkflowTypesInput, Type: smithy.ShapeTypeStructure, Ext: &eListWorkflowTypesInput})
-var sListWorkflowTypesInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eListWorkflowTypesInput_domain})
-var sListWorkflowTypesInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eListWorkflowTypesInput_name})
-var sListWorkflowTypesInput_registrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationStatus", ID: &iRegistrationStatus, Members: &mRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eListWorkflowTypesInput_registrationStatus})
-var sListWorkflowTypesInput_nextPageToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextPageToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eListWorkflowTypesInput_nextPageToken})
-var sListWorkflowTypesInput_maximumPageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumPageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListWorkflowTypesInput_maximumPageSize})
-var sListWorkflowTypesInput_reverseOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reverseOrder", ID: &i_ReverseOrder, Type: smithy.ShapeTypeBoolean, Ext: &eListWorkflowTypesInput_reverseOrder})
-var sWorkflowTypeInfos = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowTypeInfos, Members: &mWorkflowTypeInfos, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowTypeInfos})
-var sWorkflowTypeInfos_typeInfos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeInfos", ID: &i_WorkflowTypeInfoList, Members: &m_WorkflowTypeInfoList, Type: smithy.ShapeTypeList, Ext: &eWorkflowTypeInfos_typeInfos})
-var sWorkflowTypeInfos_nextPageToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextPageToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eWorkflowTypeInfos_nextPageToken})
-var sPollForActivityTaskInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPollForActivityTaskInput, Members: &mPollForActivityTaskInput, Type: smithy.ShapeTypeStructure, Ext: &ePollForActivityTaskInput})
-var sPollForActivityTaskInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &ePollForActivityTaskInput_domain})
-var sPollForActivityTaskInput_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &ePollForActivityTaskInput_taskList})
-var sPollForActivityTaskInput_identity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identity", ID: &i_Identity, Type: smithy.ShapeTypeString, Ext: &ePollForActivityTaskInput_identity})
-var sActivityTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityTask, Members: &mActivityTask, Type: smithy.ShapeTypeStructure, Ext: &eActivityTask})
-var sActivityTask_taskToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskToken", ID: &i_TaskToken, Type: smithy.ShapeTypeString, Ext: &eActivityTask_taskToken})
-var sActivityTask_activityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityId", ID: &i_ActivityId, Type: smithy.ShapeTypeString, Ext: &eActivityTask_activityId})
-var sActivityTask_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eActivityTask_startedEventId})
-var sActivityTask_workflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eActivityTask_workflowExecution})
-var sActivityTask_activityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityType", ID: &iActivityType, Members: &mActivityType, Type: smithy.ShapeTypeStructure, Ext: &eActivityTask_activityType})
-var sActivityTask_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eActivityTask_input})
-var sPollForDecisionTaskInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPollForDecisionTaskInput, Members: &mPollForDecisionTaskInput, Type: smithy.ShapeTypeStructure, Ext: &ePollForDecisionTaskInput})
-var sPollForDecisionTaskInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &ePollForDecisionTaskInput_domain})
-var sPollForDecisionTaskInput_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &ePollForDecisionTaskInput_taskList})
-var sPollForDecisionTaskInput_identity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identity", ID: &i_Identity, Type: smithy.ShapeTypeString, Ext: &ePollForDecisionTaskInput_identity})
-var sPollForDecisionTaskInput_nextPageToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextPageToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &ePollForDecisionTaskInput_nextPageToken})
-var sPollForDecisionTaskInput_maximumPageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumPageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &ePollForDecisionTaskInput_maximumPageSize})
-var sPollForDecisionTaskInput_reverseOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reverseOrder", ID: &i_ReverseOrder, Type: smithy.ShapeTypeBoolean, Ext: &ePollForDecisionTaskInput_reverseOrder})
-var sPollForDecisionTaskInput_startAtPreviousStartedEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startAtPreviousStartedEvent", ID: &i_StartAtPreviousStartedEvent, Type: smithy.ShapeTypeBoolean, Ext: &ePollForDecisionTaskInput_startAtPreviousStartedEvent})
-var sDecisionTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecisionTask, Members: &mDecisionTask, Type: smithy.ShapeTypeStructure, Ext: &eDecisionTask})
-var sDecisionTask_taskToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskToken", ID: &i_TaskToken, Type: smithy.ShapeTypeString, Ext: &eDecisionTask_taskToken})
-var sDecisionTask_startedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eDecisionTask_startedEventId})
-var sDecisionTask_workflowExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecution", ID: &iWorkflowExecution, Members: &mWorkflowExecution, Type: smithy.ShapeTypeStructure, Ext: &eDecisionTask_workflowExecution})
-var sDecisionTask_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eDecisionTask_workflowType})
-var sDecisionTask_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_HistoryEventList, Members: &m_HistoryEventList, Type: smithy.ShapeTypeList, Ext: &eDecisionTask_events})
-var sDecisionTask_nextPageToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextPageToken", ID: &i_PageToken, Type: smithy.ShapeTypeString, Ext: &eDecisionTask_nextPageToken})
-var sDecisionTask_previousStartedEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "previousStartedEventId", ID: &i_EventId, Type: smithy.ShapeTypeLong, Ext: &eDecisionTask_previousStartedEventId})
-var sRecordActivityTaskHeartbeatInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordActivityTaskHeartbeatInput, Members: &mRecordActivityTaskHeartbeatInput, Type: smithy.ShapeTypeStructure, Ext: &eRecordActivityTaskHeartbeatInput})
-var sRecordActivityTaskHeartbeatInput_taskToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskToken", ID: &i_TaskToken, Type: smithy.ShapeTypeString, Ext: &eRecordActivityTaskHeartbeatInput_taskToken})
-var sRecordActivityTaskHeartbeatInput_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_LimitedData, Type: smithy.ShapeTypeString, Ext: &eRecordActivityTaskHeartbeatInput_details})
-var sActivityTaskStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivityTaskStatus, Members: &mActivityTaskStatus, Type: smithy.ShapeTypeStructure, Ext: &eActivityTaskStatus})
-var sActivityTaskStatus_cancelRequested = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cancelRequested", ID: &i_Canceled, Type: smithy.ShapeTypeBoolean, Ext: &eActivityTaskStatus_cancelRequested})
-var sRegisterActivityTypeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterActivityTypeInput, Members: &mRegisterActivityTypeInput, Type: smithy.ShapeTypeStructure, Ext: &eRegisterActivityTypeInput})
-var sRegisterActivityTypeInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eRegisterActivityTypeInput_domain})
-var sRegisterActivityTypeInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eRegisterActivityTypeInput_name})
-var sRegisterActivityTypeInput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eRegisterActivityTypeInput_version})
-var sRegisterActivityTypeInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eRegisterActivityTypeInput_description})
-var sRegisterActivityTypeInput_defaultTaskStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eRegisterActivityTypeInput_defaultTaskStartToCloseTimeout})
-var sRegisterActivityTypeInput_defaultTaskHeartbeatTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskHeartbeatTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eRegisterActivityTypeInput_defaultTaskHeartbeatTimeout})
-var sRegisterActivityTypeInput_defaultTaskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eRegisterActivityTypeInput_defaultTaskList})
-var sRegisterActivityTypeInput_defaultTaskPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskPriority", ID: &i_TaskPriority, Type: smithy.ShapeTypeString, Ext: &eRegisterActivityTypeInput_defaultTaskPriority})
-var sRegisterActivityTypeInput_defaultTaskScheduleToStartTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskScheduleToStartTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eRegisterActivityTypeInput_defaultTaskScheduleToStartTimeout})
-var sRegisterActivityTypeInput_defaultTaskScheduleToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskScheduleToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eRegisterActivityTypeInput_defaultTaskScheduleToCloseTimeout})
-var sRegisterDomainInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterDomainInput, Members: &mRegisterDomainInput, Type: smithy.ShapeTypeStructure, Ext: &eRegisterDomainInput})
-var sRegisterDomainInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eRegisterDomainInput_name})
-var sRegisterDomainInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eRegisterDomainInput_description})
-var sRegisterDomainInput_workflowExecutionRetentionPeriodInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowExecutionRetentionPeriodInDays", ID: &i_DurationInDays, Type: smithy.ShapeTypeString, Ext: &eRegisterDomainInput_workflowExecutionRetentionPeriodInDays})
-var sRegisterDomainInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_ResourceTagList, Members: &m_ResourceTagList, Type: smithy.ShapeTypeList, Ext: &eRegisterDomainInput_tags})
-var sRegisterWorkflowTypeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterWorkflowTypeInput, Members: &mRegisterWorkflowTypeInput, Type: smithy.ShapeTypeStructure, Ext: &eRegisterWorkflowTypeInput})
-var sRegisterWorkflowTypeInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eRegisterWorkflowTypeInput_domain})
-var sRegisterWorkflowTypeInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eRegisterWorkflowTypeInput_name})
-var sRegisterWorkflowTypeInput_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eRegisterWorkflowTypeInput_version})
-var sRegisterWorkflowTypeInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eRegisterWorkflowTypeInput_description})
-var sRegisterWorkflowTypeInput_defaultTaskStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eRegisterWorkflowTypeInput_defaultTaskStartToCloseTimeout})
-var sRegisterWorkflowTypeInput_defaultExecutionStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultExecutionStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eRegisterWorkflowTypeInput_defaultExecutionStartToCloseTimeout})
-var sRegisterWorkflowTypeInput_defaultTaskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eRegisterWorkflowTypeInput_defaultTaskList})
-var sRegisterWorkflowTypeInput_defaultTaskPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultTaskPriority", ID: &i_TaskPriority, Type: smithy.ShapeTypeString, Ext: &eRegisterWorkflowTypeInput_defaultTaskPriority})
-var sRegisterWorkflowTypeInput_defaultChildPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultChildPolicy", ID: &iChildPolicy, Members: &mChildPolicy, Type: smithy.ShapeTypeEnum, Ext: &eRegisterWorkflowTypeInput_defaultChildPolicy})
-var sRegisterWorkflowTypeInput_defaultLambdaRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultLambdaRole", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRegisterWorkflowTypeInput_defaultLambdaRole})
-var sRequestCancelWorkflowExecutionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestCancelWorkflowExecutionInput, Members: &mRequestCancelWorkflowExecutionInput, Type: smithy.ShapeTypeStructure, Ext: &eRequestCancelWorkflowExecutionInput})
-var sRequestCancelWorkflowExecutionInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eRequestCancelWorkflowExecutionInput_domain})
-var sRequestCancelWorkflowExecutionInput_workflowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowId", ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &eRequestCancelWorkflowExecutionInput_workflowId})
-var sRequestCancelWorkflowExecutionInput_runId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runId", ID: &i_WorkflowRunIdOptional, Type: smithy.ShapeTypeString, Ext: &eRequestCancelWorkflowExecutionInput_runId})
-var sRespondActivityTaskCanceledInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRespondActivityTaskCanceledInput, Members: &mRespondActivityTaskCanceledInput, Type: smithy.ShapeTypeStructure, Ext: &eRespondActivityTaskCanceledInput})
-var sRespondActivityTaskCanceledInput_taskToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskToken", ID: &i_TaskToken, Type: smithy.ShapeTypeString, Ext: &eRespondActivityTaskCanceledInput_taskToken})
-var sRespondActivityTaskCanceledInput_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eRespondActivityTaskCanceledInput_details})
-var sRespondActivityTaskCompletedInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRespondActivityTaskCompletedInput, Members: &mRespondActivityTaskCompletedInput, Type: smithy.ShapeTypeStructure, Ext: &eRespondActivityTaskCompletedInput})
-var sRespondActivityTaskCompletedInput_taskToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskToken", ID: &i_TaskToken, Type: smithy.ShapeTypeString, Ext: &eRespondActivityTaskCompletedInput_taskToken})
-var sRespondActivityTaskCompletedInput_result = smithy.NewStaticSchema(smithy.StaticSchema{Member: "result", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eRespondActivityTaskCompletedInput_result})
-var sRespondActivityTaskFailedInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRespondActivityTaskFailedInput, Members: &mRespondActivityTaskFailedInput, Type: smithy.ShapeTypeStructure, Ext: &eRespondActivityTaskFailedInput})
-var sRespondActivityTaskFailedInput_taskToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskToken", ID: &i_TaskToken, Type: smithy.ShapeTypeString, Ext: &eRespondActivityTaskFailedInput_taskToken})
-var sRespondActivityTaskFailedInput_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eRespondActivityTaskFailedInput_reason})
-var sRespondActivityTaskFailedInput_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eRespondActivityTaskFailedInput_details})
-var sRespondDecisionTaskCompletedInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRespondDecisionTaskCompletedInput, Members: &mRespondDecisionTaskCompletedInput, Type: smithy.ShapeTypeStructure, Ext: &eRespondDecisionTaskCompletedInput})
-var sRespondDecisionTaskCompletedInput_taskToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskToken", ID: &i_TaskToken, Type: smithy.ShapeTypeString, Ext: &eRespondDecisionTaskCompletedInput_taskToken})
-var sRespondDecisionTaskCompletedInput_decisions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decisions", ID: &i_DecisionList, Members: &m_DecisionList, Type: smithy.ShapeTypeList, Ext: &eRespondDecisionTaskCompletedInput_decisions})
-var sRespondDecisionTaskCompletedInput_executionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionContext", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eRespondDecisionTaskCompletedInput_executionContext})
-var sRespondDecisionTaskCompletedInput_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eRespondDecisionTaskCompletedInput_taskList})
-var sRespondDecisionTaskCompletedInput_taskListScheduleToStartTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskListScheduleToStartTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eRespondDecisionTaskCompletedInput_taskListScheduleToStartTimeout})
-var sSignalWorkflowExecutionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignalWorkflowExecutionInput, Members: &mSignalWorkflowExecutionInput, Type: smithy.ShapeTypeStructure, Ext: &eSignalWorkflowExecutionInput})
-var sSignalWorkflowExecutionInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eSignalWorkflowExecutionInput_domain})
-var sSignalWorkflowExecutionInput_workflowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowId", ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &eSignalWorkflowExecutionInput_workflowId})
-var sSignalWorkflowExecutionInput_runId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runId", ID: &i_WorkflowRunIdOptional, Type: smithy.ShapeTypeString, Ext: &eSignalWorkflowExecutionInput_runId})
-var sSignalWorkflowExecutionInput_signalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signalName", ID: &i_SignalName, Type: smithy.ShapeTypeString, Ext: &eSignalWorkflowExecutionInput_signalName})
-var sSignalWorkflowExecutionInput_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eSignalWorkflowExecutionInput_input})
-var sStartWorkflowExecutionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartWorkflowExecutionInput, Members: &mStartWorkflowExecutionInput, Type: smithy.ShapeTypeStructure, Ext: &eStartWorkflowExecutionInput})
-var sStartWorkflowExecutionInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eStartWorkflowExecutionInput_domain})
-var sStartWorkflowExecutionInput_workflowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowId", ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &eStartWorkflowExecutionInput_workflowId})
-var sStartWorkflowExecutionInput_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eStartWorkflowExecutionInput_workflowType})
-var sStartWorkflowExecutionInput_taskList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskList", ID: &iTaskList, Members: &mTaskList, Type: smithy.ShapeTypeStructure, Ext: &eStartWorkflowExecutionInput_taskList})
-var sStartWorkflowExecutionInput_taskPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskPriority", ID: &i_TaskPriority, Type: smithy.ShapeTypeString, Ext: &eStartWorkflowExecutionInput_taskPriority})
-var sStartWorkflowExecutionInput_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eStartWorkflowExecutionInput_input})
-var sStartWorkflowExecutionInput_executionStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eStartWorkflowExecutionInput_executionStartToCloseTimeout})
-var sStartWorkflowExecutionInput_tagList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagList", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eStartWorkflowExecutionInput_tagList})
-var sStartWorkflowExecutionInput_taskStartToCloseTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taskStartToCloseTimeout", ID: &i_DurationInSecondsOptional, Type: smithy.ShapeTypeString, Ext: &eStartWorkflowExecutionInput_taskStartToCloseTimeout})
-var sStartWorkflowExecutionInput_childPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childPolicy", ID: &iChildPolicy, Members: &mChildPolicy, Type: smithy.ShapeTypeEnum, Ext: &eStartWorkflowExecutionInput_childPolicy})
-var sStartWorkflowExecutionInput_lambdaRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambdaRole", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStartWorkflowExecutionInput_lambdaRole})
-var sRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRun, Members: &mRun, Type: smithy.ShapeTypeStructure, Ext: &eRun})
-var sRun_runId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runId", ID: &i_WorkflowRunId, Type: smithy.ShapeTypeString, Ext: &eRun_runId})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_resourceArn})
-var sTagResourceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_ResourceTagList, Members: &m_ResourceTagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceInput_tags})
-var sTerminateWorkflowExecutionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateWorkflowExecutionInput, Members: &mTerminateWorkflowExecutionInput, Type: smithy.ShapeTypeStructure, Ext: &eTerminateWorkflowExecutionInput})
-var sTerminateWorkflowExecutionInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eTerminateWorkflowExecutionInput_domain})
-var sTerminateWorkflowExecutionInput_workflowId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowId", ID: &i_WorkflowId, Type: smithy.ShapeTypeString, Ext: &eTerminateWorkflowExecutionInput_workflowId})
-var sTerminateWorkflowExecutionInput_runId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runId", ID: &i_WorkflowRunIdOptional, Type: smithy.ShapeTypeString, Ext: &eTerminateWorkflowExecutionInput_runId})
-var sTerminateWorkflowExecutionInput_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_TerminateReason, Type: smithy.ShapeTypeString, Ext: &eTerminateWorkflowExecutionInput_reason})
-var sTerminateWorkflowExecutionInput_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_Data, Type: smithy.ShapeTypeString, Ext: &eTerminateWorkflowExecutionInput_details})
-var sTerminateWorkflowExecutionInput_childPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childPolicy", ID: &iChildPolicy, Members: &mChildPolicy, Type: smithy.ShapeTypeEnum, Ext: &eTerminateWorkflowExecutionInput_childPolicy})
-var sUndeprecateActivityTypeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUndeprecateActivityTypeInput, Members: &mUndeprecateActivityTypeInput, Type: smithy.ShapeTypeStructure, Ext: &eUndeprecateActivityTypeInput})
-var sUndeprecateActivityTypeInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eUndeprecateActivityTypeInput_domain})
-var sUndeprecateActivityTypeInput_activityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activityType", ID: &iActivityType, Members: &mActivityType, Type: smithy.ShapeTypeStructure, Ext: &eUndeprecateActivityTypeInput_activityType})
-var sUndeprecateDomainInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUndeprecateDomainInput, Members: &mUndeprecateDomainInput, Type: smithy.ShapeTypeStructure, Ext: &eUndeprecateDomainInput})
-var sUndeprecateDomainInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eUndeprecateDomainInput_name})
-var sUndeprecateWorkflowTypeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUndeprecateWorkflowTypeInput, Members: &mUndeprecateWorkflowTypeInput, Type: smithy.ShapeTypeStructure, Ext: &eUndeprecateWorkflowTypeInput})
-var sUndeprecateWorkflowTypeInput_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eUndeprecateWorkflowTypeInput_domain})
-var sUndeprecateWorkflowTypeInput_workflowType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowType", ID: &iWorkflowType, Members: &mWorkflowType, Type: smithy.ShapeTypeStructure, Ext: &eUndeprecateWorkflowTypeInput_workflowType})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_resourceArn})
-var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_ResourceTagKeyList, Members: &m_ResourceTagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
-
-var CountClosedWorkflowExecutions = &sCountClosedWorkflowExecutions
-
-var CountOpenWorkflowExecutions = &sCountOpenWorkflowExecutions
-
-var CountPendingActivityTasks = &sCountPendingActivityTasks
-
-var CountPendingDecisionTasks = &sCountPendingDecisionTasks
-
-var DeleteActivityType = &sDeleteActivityType
-
-var DeleteWorkflowType = &sDeleteWorkflowType
-
-var DeprecateActivityType = &sDeprecateActivityType
-
-var DeprecateDomain = &sDeprecateDomain
-
-var DeprecateWorkflowType = &sDeprecateWorkflowType
-
-var DescribeActivityType = &sDescribeActivityType
-
-var DescribeDomain = &sDescribeDomain
-
-var DescribeWorkflowExecution = &sDescribeWorkflowExecution
-
-var DescribeWorkflowType = &sDescribeWorkflowType
-
-var GetWorkflowExecutionHistory = &sGetWorkflowExecutionHistory
-
-var ListActivityTypes = &sListActivityTypes
-
-var ListClosedWorkflowExecutions = &sListClosedWorkflowExecutions
-
-var ListDomains = &sListDomains
-
-var ListOpenWorkflowExecutions = &sListOpenWorkflowExecutions
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListWorkflowTypes = &sListWorkflowTypes
-
-var PollForActivityTask = &sPollForActivityTask
-
-var PollForDecisionTask = &sPollForDecisionTask
-
-var RecordActivityTaskHeartbeat = &sRecordActivityTaskHeartbeat
-
-var RegisterActivityType = &sRegisterActivityType
-
-var RegisterDomain = &sRegisterDomain
-
-var RegisterWorkflowType = &sRegisterWorkflowType
-
-var RequestCancelWorkflowExecution = &sRequestCancelWorkflowExecution
-
-var RespondActivityTaskCanceled = &sRespondActivityTaskCanceled
-
-var RespondActivityTaskCompleted = &sRespondActivityTaskCompleted
-
-var RespondActivityTaskFailed = &sRespondActivityTaskFailed
-
-var RespondDecisionTaskCompleted = &sRespondDecisionTaskCompleted
-
-var SignalWorkflowExecution = &sSignalWorkflowExecution
-
-var StartWorkflowExecution = &sStartWorkflowExecution
-
-var TagResource = &sTagResource
-
-var TerminateWorkflowExecution = &sTerminateWorkflowExecution
-
-var UndeprecateActivityType = &sUndeprecateActivityType
-
-var UndeprecateDomain = &sUndeprecateDomain
-
-var UndeprecateWorkflowType = &sUndeprecateWorkflowType
-
-var UntagResource = &sUntagResource
-
-var _SimpleWorkflowService = &s_SimpleWorkflowService
-
-var _ActivityId = &s_ActivityId
-
-var ActivityTaskCanceledEventAttributes = &sActivityTaskCanceledEventAttributes
-var ActivityTaskCanceledEventAttributes_details = &sActivityTaskCanceledEventAttributes_details
-var ActivityTaskCanceledEventAttributes_scheduledEventId = &sActivityTaskCanceledEventAttributes_scheduledEventId
-var ActivityTaskCanceledEventAttributes_startedEventId = &sActivityTaskCanceledEventAttributes_startedEventId
-var ActivityTaskCanceledEventAttributes_latestCancelRequestedEventId = &sActivityTaskCanceledEventAttributes_latestCancelRequestedEventId
-
-var ActivityTaskCancelRequestedEventAttributes = &sActivityTaskCancelRequestedEventAttributes
-var ActivityTaskCancelRequestedEventAttributes_decisionTaskCompletedEventId = &sActivityTaskCancelRequestedEventAttributes_decisionTaskCompletedEventId
-var ActivityTaskCancelRequestedEventAttributes_activityId = &sActivityTaskCancelRequestedEventAttributes_activityId
-
-var ActivityTaskCompletedEventAttributes = &sActivityTaskCompletedEventAttributes
-var ActivityTaskCompletedEventAttributes_result = &sActivityTaskCompletedEventAttributes_result
-var ActivityTaskCompletedEventAttributes_scheduledEventId = &sActivityTaskCompletedEventAttributes_scheduledEventId
-var ActivityTaskCompletedEventAttributes_startedEventId = &sActivityTaskCompletedEventAttributes_startedEventId
-
-var ActivityTaskFailedEventAttributes = &sActivityTaskFailedEventAttributes
-var ActivityTaskFailedEventAttributes_reason = &sActivityTaskFailedEventAttributes_reason
-var ActivityTaskFailedEventAttributes_details = &sActivityTaskFailedEventAttributes_details
-var ActivityTaskFailedEventAttributes_scheduledEventId = &sActivityTaskFailedEventAttributes_scheduledEventId
-var ActivityTaskFailedEventAttributes_startedEventId = &sActivityTaskFailedEventAttributes_startedEventId
-
-var ActivityTaskScheduledEventAttributes = &sActivityTaskScheduledEventAttributes
-var ActivityTaskScheduledEventAttributes_activityType = &sActivityTaskScheduledEventAttributes_activityType
-var ActivityTaskScheduledEventAttributes_activityId = &sActivityTaskScheduledEventAttributes_activityId
-var ActivityTaskScheduledEventAttributes_input = &sActivityTaskScheduledEventAttributes_input
-var ActivityTaskScheduledEventAttributes_control = &sActivityTaskScheduledEventAttributes_control
-var ActivityTaskScheduledEventAttributes_scheduleToStartTimeout = &sActivityTaskScheduledEventAttributes_scheduleToStartTimeout
-var ActivityTaskScheduledEventAttributes_scheduleToCloseTimeout = &sActivityTaskScheduledEventAttributes_scheduleToCloseTimeout
-var ActivityTaskScheduledEventAttributes_startToCloseTimeout = &sActivityTaskScheduledEventAttributes_startToCloseTimeout
-var ActivityTaskScheduledEventAttributes_taskList = &sActivityTaskScheduledEventAttributes_taskList
-var ActivityTaskScheduledEventAttributes_taskPriority = &sActivityTaskScheduledEventAttributes_taskPriority
-var ActivityTaskScheduledEventAttributes_decisionTaskCompletedEventId = &sActivityTaskScheduledEventAttributes_decisionTaskCompletedEventId
-var ActivityTaskScheduledEventAttributes_heartbeatTimeout = &sActivityTaskScheduledEventAttributes_heartbeatTimeout
-
-var ActivityTaskStartedEventAttributes = &sActivityTaskStartedEventAttributes
-var ActivityTaskStartedEventAttributes_identity = &sActivityTaskStartedEventAttributes_identity
-var ActivityTaskStartedEventAttributes_scheduledEventId = &sActivityTaskStartedEventAttributes_scheduledEventId
-
-var ActivityTaskTimedOutEventAttributes = &sActivityTaskTimedOutEventAttributes
-var ActivityTaskTimedOutEventAttributes_timeoutType = &sActivityTaskTimedOutEventAttributes_timeoutType
-var ActivityTaskTimedOutEventAttributes_scheduledEventId = &sActivityTaskTimedOutEventAttributes_scheduledEventId
-var ActivityTaskTimedOutEventAttributes_startedEventId = &sActivityTaskTimedOutEventAttributes_startedEventId
-var ActivityTaskTimedOutEventAttributes_details = &sActivityTaskTimedOutEventAttributes_details
-
-var ActivityTaskTimeoutType = &sActivityTaskTimeoutType
-var ActivityTaskTimeoutType_START_TO_CLOSE = &sActivityTaskTimeoutType_START_TO_CLOSE
-var ActivityTaskTimeoutType_SCHEDULE_TO_START = &sActivityTaskTimeoutType_SCHEDULE_TO_START
-var ActivityTaskTimeoutType_SCHEDULE_TO_CLOSE = &sActivityTaskTimeoutType_SCHEDULE_TO_CLOSE
-var ActivityTaskTimeoutType_HEARTBEAT = &sActivityTaskTimeoutType_HEARTBEAT
-
-var ActivityType = &sActivityType
-var ActivityType_name = &sActivityType_name
-var ActivityType_version = &sActivityType_version
-
-var ActivityTypeConfiguration = &sActivityTypeConfiguration
-var ActivityTypeConfiguration_defaultTaskStartToCloseTimeout = &sActivityTypeConfiguration_defaultTaskStartToCloseTimeout
-var ActivityTypeConfiguration_defaultTaskHeartbeatTimeout = &sActivityTypeConfiguration_defaultTaskHeartbeatTimeout
-var ActivityTypeConfiguration_defaultTaskList = &sActivityTypeConfiguration_defaultTaskList
-var ActivityTypeConfiguration_defaultTaskPriority = &sActivityTypeConfiguration_defaultTaskPriority
-var ActivityTypeConfiguration_defaultTaskScheduleToStartTimeout = &sActivityTypeConfiguration_defaultTaskScheduleToStartTimeout
-var ActivityTypeConfiguration_defaultTaskScheduleToCloseTimeout = &sActivityTypeConfiguration_defaultTaskScheduleToCloseTimeout
-
-var ActivityTypeInfo = &sActivityTypeInfo
-var ActivityTypeInfo_activityType = &sActivityTypeInfo_activityType
-var ActivityTypeInfo_status = &sActivityTypeInfo_status
-var ActivityTypeInfo_description = &sActivityTypeInfo_description
-var ActivityTypeInfo_creationDate = &sActivityTypeInfo_creationDate
-var ActivityTypeInfo_deprecationDate = &sActivityTypeInfo_deprecationDate
-
-var _ActivityTypeInfoList = &s_ActivityTypeInfoList
-var _ActivityTypeInfoList_member = &s_ActivityTypeInfoList_member
-
-var _Arn = &s_Arn
-
-var _Canceled = &s_Canceled
-
-var CancelTimerDecisionAttributes = &sCancelTimerDecisionAttributes
-var CancelTimerDecisionAttributes_timerId = &sCancelTimerDecisionAttributes_timerId
-
-var CancelTimerFailedCause = &sCancelTimerFailedCause
-var CancelTimerFailedCause_TIMER_ID_UNKNOWN = &sCancelTimerFailedCause_TIMER_ID_UNKNOWN
-var CancelTimerFailedCause_OPERATION_NOT_PERMITTED = &sCancelTimerFailedCause_OPERATION_NOT_PERMITTED
-
-var CancelTimerFailedEventAttributes = &sCancelTimerFailedEventAttributes
-var CancelTimerFailedEventAttributes_timerId = &sCancelTimerFailedEventAttributes_timerId
-var CancelTimerFailedEventAttributes_cause = &sCancelTimerFailedEventAttributes_cause
-var CancelTimerFailedEventAttributes_decisionTaskCompletedEventId = &sCancelTimerFailedEventAttributes_decisionTaskCompletedEventId
-
-var CancelWorkflowExecutionDecisionAttributes = &sCancelWorkflowExecutionDecisionAttributes
-var CancelWorkflowExecutionDecisionAttributes_details = &sCancelWorkflowExecutionDecisionAttributes_details
-
-var CancelWorkflowExecutionFailedCause = &sCancelWorkflowExecutionFailedCause
-var CancelWorkflowExecutionFailedCause_UNHANDLED_DECISION = &sCancelWorkflowExecutionFailedCause_UNHANDLED_DECISION
-var CancelWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = &sCancelWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED
-
-var CancelWorkflowExecutionFailedEventAttributes = &sCancelWorkflowExecutionFailedEventAttributes
-var CancelWorkflowExecutionFailedEventAttributes_cause = &sCancelWorkflowExecutionFailedEventAttributes_cause
-var CancelWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &sCancelWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId
-
-var _CauseMessage = &s_CauseMessage
-
-var ChildPolicy = &sChildPolicy
-var ChildPolicy_TERMINATE = &sChildPolicy_TERMINATE
-var ChildPolicy_REQUEST_CANCEL = &sChildPolicy_REQUEST_CANCEL
-var ChildPolicy_ABANDON = &sChildPolicy_ABANDON
-
-var ChildWorkflowExecutionCanceledEventAttributes = &sChildWorkflowExecutionCanceledEventAttributes
-var ChildWorkflowExecutionCanceledEventAttributes_workflowExecution = &sChildWorkflowExecutionCanceledEventAttributes_workflowExecution
-var ChildWorkflowExecutionCanceledEventAttributes_workflowType = &sChildWorkflowExecutionCanceledEventAttributes_workflowType
-var ChildWorkflowExecutionCanceledEventAttributes_details = &sChildWorkflowExecutionCanceledEventAttributes_details
-var ChildWorkflowExecutionCanceledEventAttributes_initiatedEventId = &sChildWorkflowExecutionCanceledEventAttributes_initiatedEventId
-var ChildWorkflowExecutionCanceledEventAttributes_startedEventId = &sChildWorkflowExecutionCanceledEventAttributes_startedEventId
-
-var ChildWorkflowExecutionCompletedEventAttributes = &sChildWorkflowExecutionCompletedEventAttributes
-var ChildWorkflowExecutionCompletedEventAttributes_workflowExecution = &sChildWorkflowExecutionCompletedEventAttributes_workflowExecution
-var ChildWorkflowExecutionCompletedEventAttributes_workflowType = &sChildWorkflowExecutionCompletedEventAttributes_workflowType
-var ChildWorkflowExecutionCompletedEventAttributes_result = &sChildWorkflowExecutionCompletedEventAttributes_result
-var ChildWorkflowExecutionCompletedEventAttributes_initiatedEventId = &sChildWorkflowExecutionCompletedEventAttributes_initiatedEventId
-var ChildWorkflowExecutionCompletedEventAttributes_startedEventId = &sChildWorkflowExecutionCompletedEventAttributes_startedEventId
-
-var ChildWorkflowExecutionFailedEventAttributes = &sChildWorkflowExecutionFailedEventAttributes
-var ChildWorkflowExecutionFailedEventAttributes_workflowExecution = &sChildWorkflowExecutionFailedEventAttributes_workflowExecution
-var ChildWorkflowExecutionFailedEventAttributes_workflowType = &sChildWorkflowExecutionFailedEventAttributes_workflowType
-var ChildWorkflowExecutionFailedEventAttributes_reason = &sChildWorkflowExecutionFailedEventAttributes_reason
-var ChildWorkflowExecutionFailedEventAttributes_details = &sChildWorkflowExecutionFailedEventAttributes_details
-var ChildWorkflowExecutionFailedEventAttributes_initiatedEventId = &sChildWorkflowExecutionFailedEventAttributes_initiatedEventId
-var ChildWorkflowExecutionFailedEventAttributes_startedEventId = &sChildWorkflowExecutionFailedEventAttributes_startedEventId
-
-var ChildWorkflowExecutionStartedEventAttributes = &sChildWorkflowExecutionStartedEventAttributes
-var ChildWorkflowExecutionStartedEventAttributes_workflowExecution = &sChildWorkflowExecutionStartedEventAttributes_workflowExecution
-var ChildWorkflowExecutionStartedEventAttributes_workflowType = &sChildWorkflowExecutionStartedEventAttributes_workflowType
-var ChildWorkflowExecutionStartedEventAttributes_initiatedEventId = &sChildWorkflowExecutionStartedEventAttributes_initiatedEventId
-
-var ChildWorkflowExecutionTerminatedEventAttributes = &sChildWorkflowExecutionTerminatedEventAttributes
-var ChildWorkflowExecutionTerminatedEventAttributes_workflowExecution = &sChildWorkflowExecutionTerminatedEventAttributes_workflowExecution
-var ChildWorkflowExecutionTerminatedEventAttributes_workflowType = &sChildWorkflowExecutionTerminatedEventAttributes_workflowType
-var ChildWorkflowExecutionTerminatedEventAttributes_initiatedEventId = &sChildWorkflowExecutionTerminatedEventAttributes_initiatedEventId
-var ChildWorkflowExecutionTerminatedEventAttributes_startedEventId = &sChildWorkflowExecutionTerminatedEventAttributes_startedEventId
-
-var ChildWorkflowExecutionTimedOutEventAttributes = &sChildWorkflowExecutionTimedOutEventAttributes
-var ChildWorkflowExecutionTimedOutEventAttributes_workflowExecution = &sChildWorkflowExecutionTimedOutEventAttributes_workflowExecution
-var ChildWorkflowExecutionTimedOutEventAttributes_workflowType = &sChildWorkflowExecutionTimedOutEventAttributes_workflowType
-var ChildWorkflowExecutionTimedOutEventAttributes_timeoutType = &sChildWorkflowExecutionTimedOutEventAttributes_timeoutType
-var ChildWorkflowExecutionTimedOutEventAttributes_initiatedEventId = &sChildWorkflowExecutionTimedOutEventAttributes_initiatedEventId
-var ChildWorkflowExecutionTimedOutEventAttributes_startedEventId = &sChildWorkflowExecutionTimedOutEventAttributes_startedEventId
-
-var CloseStatus = &sCloseStatus
-var CloseStatus_COMPLETED = &sCloseStatus_COMPLETED
-var CloseStatus_FAILED = &sCloseStatus_FAILED
-var CloseStatus_CANCELED = &sCloseStatus_CANCELED
-var CloseStatus_TERMINATED = &sCloseStatus_TERMINATED
-var CloseStatus_CONTINUED_AS_NEW = &sCloseStatus_CONTINUED_AS_NEW
-var CloseStatus_TIMED_OUT = &sCloseStatus_TIMED_OUT
-
-var CloseStatusFilter = &sCloseStatusFilter
-var CloseStatusFilter_status = &sCloseStatusFilter_status
-
-var CompleteWorkflowExecutionDecisionAttributes = &sCompleteWorkflowExecutionDecisionAttributes
-var CompleteWorkflowExecutionDecisionAttributes_result = &sCompleteWorkflowExecutionDecisionAttributes_result
-
-var CompleteWorkflowExecutionFailedCause = &sCompleteWorkflowExecutionFailedCause
-var CompleteWorkflowExecutionFailedCause_UNHANDLED_DECISION = &sCompleteWorkflowExecutionFailedCause_UNHANDLED_DECISION
-var CompleteWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = &sCompleteWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED
-
-var CompleteWorkflowExecutionFailedEventAttributes = &sCompleteWorkflowExecutionFailedEventAttributes
-var CompleteWorkflowExecutionFailedEventAttributes_cause = &sCompleteWorkflowExecutionFailedEventAttributes_cause
-var CompleteWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &sCompleteWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId
-
-var ContinueAsNewWorkflowExecutionDecisionAttributes = &sContinueAsNewWorkflowExecutionDecisionAttributes
-var ContinueAsNewWorkflowExecutionDecisionAttributes_input = &sContinueAsNewWorkflowExecutionDecisionAttributes_input
-var ContinueAsNewWorkflowExecutionDecisionAttributes_executionStartToCloseTimeout = &sContinueAsNewWorkflowExecutionDecisionAttributes_executionStartToCloseTimeout
-var ContinueAsNewWorkflowExecutionDecisionAttributes_taskList = &sContinueAsNewWorkflowExecutionDecisionAttributes_taskList
-var ContinueAsNewWorkflowExecutionDecisionAttributes_taskPriority = &sContinueAsNewWorkflowExecutionDecisionAttributes_taskPriority
-var ContinueAsNewWorkflowExecutionDecisionAttributes_taskStartToCloseTimeout = &sContinueAsNewWorkflowExecutionDecisionAttributes_taskStartToCloseTimeout
-var ContinueAsNewWorkflowExecutionDecisionAttributes_childPolicy = &sContinueAsNewWorkflowExecutionDecisionAttributes_childPolicy
-var ContinueAsNewWorkflowExecutionDecisionAttributes_tagList = &sContinueAsNewWorkflowExecutionDecisionAttributes_tagList
-var ContinueAsNewWorkflowExecutionDecisionAttributes_workflowTypeVersion = &sContinueAsNewWorkflowExecutionDecisionAttributes_workflowTypeVersion
-var ContinueAsNewWorkflowExecutionDecisionAttributes_lambdaRole = &sContinueAsNewWorkflowExecutionDecisionAttributes_lambdaRole
-
-var ContinueAsNewWorkflowExecutionFailedCause = &sContinueAsNewWorkflowExecutionFailedCause
-var ContinueAsNewWorkflowExecutionFailedCause_UNHANDLED_DECISION = &sContinueAsNewWorkflowExecutionFailedCause_UNHANDLED_DECISION
-var ContinueAsNewWorkflowExecutionFailedCause_WORKFLOW_TYPE_DEPRECATED = &sContinueAsNewWorkflowExecutionFailedCause_WORKFLOW_TYPE_DEPRECATED
-var ContinueAsNewWorkflowExecutionFailedCause_WORKFLOW_TYPE_DOES_NOT_EXIST = &sContinueAsNewWorkflowExecutionFailedCause_WORKFLOW_TYPE_DOES_NOT_EXIST
-var ContinueAsNewWorkflowExecutionFailedCause_DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED = &sContinueAsNewWorkflowExecutionFailedCause_DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED
-var ContinueAsNewWorkflowExecutionFailedCause_DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED = &sContinueAsNewWorkflowExecutionFailedCause_DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED
-var ContinueAsNewWorkflowExecutionFailedCause_DEFAULT_TASK_LIST_UNDEFINED = &sContinueAsNewWorkflowExecutionFailedCause_DEFAULT_TASK_LIST_UNDEFINED
-var ContinueAsNewWorkflowExecutionFailedCause_DEFAULT_CHILD_POLICY_UNDEFINED = &sContinueAsNewWorkflowExecutionFailedCause_DEFAULT_CHILD_POLICY_UNDEFINED
-var ContinueAsNewWorkflowExecutionFailedCause_CONTINUE_AS_NEW_WORKFLOW_EXECUTION_RATE_EXCEEDED = &sContinueAsNewWorkflowExecutionFailedCause_CONTINUE_AS_NEW_WORKFLOW_EXECUTION_RATE_EXCEEDED
-var ContinueAsNewWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = &sContinueAsNewWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED
-
-var ContinueAsNewWorkflowExecutionFailedEventAttributes = &sContinueAsNewWorkflowExecutionFailedEventAttributes
-var ContinueAsNewWorkflowExecutionFailedEventAttributes_cause = &sContinueAsNewWorkflowExecutionFailedEventAttributes_cause
-var ContinueAsNewWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &sContinueAsNewWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId
-
-var _Count = &s_Count
-
-var _Data = &s_Data
-
-var Decision = &sDecision
-var Decision_decisionType = &sDecision_decisionType
-var Decision_scheduleActivityTaskDecisionAttributes = &sDecision_scheduleActivityTaskDecisionAttributes
-var Decision_requestCancelActivityTaskDecisionAttributes = &sDecision_requestCancelActivityTaskDecisionAttributes
-var Decision_completeWorkflowExecutionDecisionAttributes = &sDecision_completeWorkflowExecutionDecisionAttributes
-var Decision_failWorkflowExecutionDecisionAttributes = &sDecision_failWorkflowExecutionDecisionAttributes
-var Decision_cancelWorkflowExecutionDecisionAttributes = &sDecision_cancelWorkflowExecutionDecisionAttributes
-var Decision_continueAsNewWorkflowExecutionDecisionAttributes = &sDecision_continueAsNewWorkflowExecutionDecisionAttributes
-var Decision_recordMarkerDecisionAttributes = &sDecision_recordMarkerDecisionAttributes
-var Decision_startTimerDecisionAttributes = &sDecision_startTimerDecisionAttributes
-var Decision_cancelTimerDecisionAttributes = &sDecision_cancelTimerDecisionAttributes
-var Decision_signalExternalWorkflowExecutionDecisionAttributes = &sDecision_signalExternalWorkflowExecutionDecisionAttributes
-var Decision_requestCancelExternalWorkflowExecutionDecisionAttributes = &sDecision_requestCancelExternalWorkflowExecutionDecisionAttributes
-var Decision_startChildWorkflowExecutionDecisionAttributes = &sDecision_startChildWorkflowExecutionDecisionAttributes
-var Decision_scheduleLambdaFunctionDecisionAttributes = &sDecision_scheduleLambdaFunctionDecisionAttributes
-
-var _DecisionList = &s_DecisionList
-var _DecisionList_member = &s_DecisionList_member
-
-var DecisionTaskCompletedEventAttributes = &sDecisionTaskCompletedEventAttributes
-var DecisionTaskCompletedEventAttributes_executionContext = &sDecisionTaskCompletedEventAttributes_executionContext
-var DecisionTaskCompletedEventAttributes_scheduledEventId = &sDecisionTaskCompletedEventAttributes_scheduledEventId
-var DecisionTaskCompletedEventAttributes_startedEventId = &sDecisionTaskCompletedEventAttributes_startedEventId
-var DecisionTaskCompletedEventAttributes_taskList = &sDecisionTaskCompletedEventAttributes_taskList
-var DecisionTaskCompletedEventAttributes_taskListScheduleToStartTimeout = &sDecisionTaskCompletedEventAttributes_taskListScheduleToStartTimeout
-
-var DecisionTaskScheduledEventAttributes = &sDecisionTaskScheduledEventAttributes
-var DecisionTaskScheduledEventAttributes_taskList = &sDecisionTaskScheduledEventAttributes_taskList
-var DecisionTaskScheduledEventAttributes_taskPriority = &sDecisionTaskScheduledEventAttributes_taskPriority
-var DecisionTaskScheduledEventAttributes_startToCloseTimeout = &sDecisionTaskScheduledEventAttributes_startToCloseTimeout
-var DecisionTaskScheduledEventAttributes_scheduleToStartTimeout = &sDecisionTaskScheduledEventAttributes_scheduleToStartTimeout
-
-var DecisionTaskStartedEventAttributes = &sDecisionTaskStartedEventAttributes
-var DecisionTaskStartedEventAttributes_identity = &sDecisionTaskStartedEventAttributes_identity
-var DecisionTaskStartedEventAttributes_scheduledEventId = &sDecisionTaskStartedEventAttributes_scheduledEventId
-
-var DecisionTaskTimedOutEventAttributes = &sDecisionTaskTimedOutEventAttributes
-var DecisionTaskTimedOutEventAttributes_timeoutType = &sDecisionTaskTimedOutEventAttributes_timeoutType
-var DecisionTaskTimedOutEventAttributes_scheduledEventId = &sDecisionTaskTimedOutEventAttributes_scheduledEventId
-var DecisionTaskTimedOutEventAttributes_startedEventId = &sDecisionTaskTimedOutEventAttributes_startedEventId
-
-var DecisionTaskTimeoutType = &sDecisionTaskTimeoutType
-var DecisionTaskTimeoutType_START_TO_CLOSE = &sDecisionTaskTimeoutType_START_TO_CLOSE
-var DecisionTaskTimeoutType_SCHEDULE_TO_START = &sDecisionTaskTimeoutType_SCHEDULE_TO_START
-
-var DecisionType = &sDecisionType
-var DecisionType_ScheduleActivityTask = &sDecisionType_ScheduleActivityTask
-var DecisionType_RequestCancelActivityTask = &sDecisionType_RequestCancelActivityTask
-var DecisionType_CompleteWorkflowExecution = &sDecisionType_CompleteWorkflowExecution
-var DecisionType_FailWorkflowExecution = &sDecisionType_FailWorkflowExecution
-var DecisionType_CancelWorkflowExecution = &sDecisionType_CancelWorkflowExecution
-var DecisionType_ContinueAsNewWorkflowExecution = &sDecisionType_ContinueAsNewWorkflowExecution
-var DecisionType_RecordMarker = &sDecisionType_RecordMarker
-var DecisionType_StartTimer = &sDecisionType_StartTimer
-var DecisionType_CancelTimer = &sDecisionType_CancelTimer
-var DecisionType_SignalExternalWorkflowExecution = &sDecisionType_SignalExternalWorkflowExecution
-var DecisionType_RequestCancelExternalWorkflowExecution = &sDecisionType_RequestCancelExternalWorkflowExecution
-var DecisionType_StartChildWorkflowExecution = &sDecisionType_StartChildWorkflowExecution
-var DecisionType_ScheduleLambdaFunction = &sDecisionType_ScheduleLambdaFunction
-
-var DefaultUndefinedFault = &sDefaultUndefinedFault
-var DefaultUndefinedFault_message = &sDefaultUndefinedFault_message
-
-var _Description = &s_Description
-
-var DomainAlreadyExistsFault = &sDomainAlreadyExistsFault
-var DomainAlreadyExistsFault_message = &sDomainAlreadyExistsFault_message
-
-var DomainConfiguration = &sDomainConfiguration
-var DomainConfiguration_workflowExecutionRetentionPeriodInDays = &sDomainConfiguration_workflowExecutionRetentionPeriodInDays
-
-var DomainDeprecatedFault = &sDomainDeprecatedFault
-var DomainDeprecatedFault_message = &sDomainDeprecatedFault_message
-
-var DomainInfo = &sDomainInfo
-var DomainInfo_name = &sDomainInfo_name
-var DomainInfo_status = &sDomainInfo_status
-var DomainInfo_description = &sDomainInfo_description
-var DomainInfo_arn = &sDomainInfo_arn
-
-var _DomainInfoList = &s_DomainInfoList
-var _DomainInfoList_member = &s_DomainInfoList_member
-
-var _DomainName = &s_DomainName
-
-var _DurationInDays = &s_DurationInDays
-
-var _DurationInSeconds = &s_DurationInSeconds
-
-var _DurationInSecondsOptional = &s_DurationInSecondsOptional
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _EventId = &s_EventId
-
-var EventType = &sEventType
-var EventType_WorkflowExecutionStarted = &sEventType_WorkflowExecutionStarted
-var EventType_WorkflowExecutionCancelRequested = &sEventType_WorkflowExecutionCancelRequested
-var EventType_WorkflowExecutionCompleted = &sEventType_WorkflowExecutionCompleted
-var EventType_CompleteWorkflowExecutionFailed = &sEventType_CompleteWorkflowExecutionFailed
-var EventType_WorkflowExecutionFailed = &sEventType_WorkflowExecutionFailed
-var EventType_FailWorkflowExecutionFailed = &sEventType_FailWorkflowExecutionFailed
-var EventType_WorkflowExecutionTimedOut = &sEventType_WorkflowExecutionTimedOut
-var EventType_WorkflowExecutionCanceled = &sEventType_WorkflowExecutionCanceled
-var EventType_CancelWorkflowExecutionFailed = &sEventType_CancelWorkflowExecutionFailed
-var EventType_WorkflowExecutionContinuedAsNew = &sEventType_WorkflowExecutionContinuedAsNew
-var EventType_ContinueAsNewWorkflowExecutionFailed = &sEventType_ContinueAsNewWorkflowExecutionFailed
-var EventType_WorkflowExecutionTerminated = &sEventType_WorkflowExecutionTerminated
-var EventType_DecisionTaskScheduled = &sEventType_DecisionTaskScheduled
-var EventType_DecisionTaskStarted = &sEventType_DecisionTaskStarted
-var EventType_DecisionTaskCompleted = &sEventType_DecisionTaskCompleted
-var EventType_DecisionTaskTimedOut = &sEventType_DecisionTaskTimedOut
-var EventType_ActivityTaskScheduled = &sEventType_ActivityTaskScheduled
-var EventType_ScheduleActivityTaskFailed = &sEventType_ScheduleActivityTaskFailed
-var EventType_ActivityTaskStarted = &sEventType_ActivityTaskStarted
-var EventType_ActivityTaskCompleted = &sEventType_ActivityTaskCompleted
-var EventType_ActivityTaskFailed = &sEventType_ActivityTaskFailed
-var EventType_ActivityTaskTimedOut = &sEventType_ActivityTaskTimedOut
-var EventType_ActivityTaskCanceled = &sEventType_ActivityTaskCanceled
-var EventType_ActivityTaskCancelRequested = &sEventType_ActivityTaskCancelRequested
-var EventType_RequestCancelActivityTaskFailed = &sEventType_RequestCancelActivityTaskFailed
-var EventType_WorkflowExecutionSignaled = &sEventType_WorkflowExecutionSignaled
-var EventType_MarkerRecorded = &sEventType_MarkerRecorded
-var EventType_RecordMarkerFailed = &sEventType_RecordMarkerFailed
-var EventType_TimerStarted = &sEventType_TimerStarted
-var EventType_StartTimerFailed = &sEventType_StartTimerFailed
-var EventType_TimerFired = &sEventType_TimerFired
-var EventType_TimerCanceled = &sEventType_TimerCanceled
-var EventType_CancelTimerFailed = &sEventType_CancelTimerFailed
-var EventType_StartChildWorkflowExecutionInitiated = &sEventType_StartChildWorkflowExecutionInitiated
-var EventType_StartChildWorkflowExecutionFailed = &sEventType_StartChildWorkflowExecutionFailed
-var EventType_ChildWorkflowExecutionStarted = &sEventType_ChildWorkflowExecutionStarted
-var EventType_ChildWorkflowExecutionCompleted = &sEventType_ChildWorkflowExecutionCompleted
-var EventType_ChildWorkflowExecutionFailed = &sEventType_ChildWorkflowExecutionFailed
-var EventType_ChildWorkflowExecutionTimedOut = &sEventType_ChildWorkflowExecutionTimedOut
-var EventType_ChildWorkflowExecutionCanceled = &sEventType_ChildWorkflowExecutionCanceled
-var EventType_ChildWorkflowExecutionTerminated = &sEventType_ChildWorkflowExecutionTerminated
-var EventType_SignalExternalWorkflowExecutionInitiated = &sEventType_SignalExternalWorkflowExecutionInitiated
-var EventType_SignalExternalWorkflowExecutionFailed = &sEventType_SignalExternalWorkflowExecutionFailed
-var EventType_ExternalWorkflowExecutionSignaled = &sEventType_ExternalWorkflowExecutionSignaled
-var EventType_RequestCancelExternalWorkflowExecutionInitiated = &sEventType_RequestCancelExternalWorkflowExecutionInitiated
-var EventType_RequestCancelExternalWorkflowExecutionFailed = &sEventType_RequestCancelExternalWorkflowExecutionFailed
-var EventType_ExternalWorkflowExecutionCancelRequested = &sEventType_ExternalWorkflowExecutionCancelRequested
-var EventType_LambdaFunctionScheduled = &sEventType_LambdaFunctionScheduled
-var EventType_LambdaFunctionStarted = &sEventType_LambdaFunctionStarted
-var EventType_LambdaFunctionCompleted = &sEventType_LambdaFunctionCompleted
-var EventType_LambdaFunctionFailed = &sEventType_LambdaFunctionFailed
-var EventType_LambdaFunctionTimedOut = &sEventType_LambdaFunctionTimedOut
-var EventType_ScheduleLambdaFunctionFailed = &sEventType_ScheduleLambdaFunctionFailed
-var EventType_StartLambdaFunctionFailed = &sEventType_StartLambdaFunctionFailed
-
-var ExecutionStatus = &sExecutionStatus
-var ExecutionStatus_OPEN = &sExecutionStatus_OPEN
-var ExecutionStatus_CLOSED = &sExecutionStatus_CLOSED
-
-var ExecutionTimeFilter = &sExecutionTimeFilter
-var ExecutionTimeFilter_oldestDate = &sExecutionTimeFilter_oldestDate
-var ExecutionTimeFilter_latestDate = &sExecutionTimeFilter_latestDate
-
-var ExternalWorkflowExecutionCancelRequestedEventAttributes = &sExternalWorkflowExecutionCancelRequestedEventAttributes
-var ExternalWorkflowExecutionCancelRequestedEventAttributes_workflowExecution = &sExternalWorkflowExecutionCancelRequestedEventAttributes_workflowExecution
-var ExternalWorkflowExecutionCancelRequestedEventAttributes_initiatedEventId = &sExternalWorkflowExecutionCancelRequestedEventAttributes_initiatedEventId
-
-var ExternalWorkflowExecutionSignaledEventAttributes = &sExternalWorkflowExecutionSignaledEventAttributes
-var ExternalWorkflowExecutionSignaledEventAttributes_workflowExecution = &sExternalWorkflowExecutionSignaledEventAttributes_workflowExecution
-var ExternalWorkflowExecutionSignaledEventAttributes_initiatedEventId = &sExternalWorkflowExecutionSignaledEventAttributes_initiatedEventId
-
-var _FailureReason = &s_FailureReason
-
-var FailWorkflowExecutionDecisionAttributes = &sFailWorkflowExecutionDecisionAttributes
-var FailWorkflowExecutionDecisionAttributes_reason = &sFailWorkflowExecutionDecisionAttributes_reason
-var FailWorkflowExecutionDecisionAttributes_details = &sFailWorkflowExecutionDecisionAttributes_details
-
-var FailWorkflowExecutionFailedCause = &sFailWorkflowExecutionFailedCause
-var FailWorkflowExecutionFailedCause_UNHANDLED_DECISION = &sFailWorkflowExecutionFailedCause_UNHANDLED_DECISION
-var FailWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = &sFailWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED
-
-var FailWorkflowExecutionFailedEventAttributes = &sFailWorkflowExecutionFailedEventAttributes
-var FailWorkflowExecutionFailedEventAttributes_cause = &sFailWorkflowExecutionFailedEventAttributes_cause
-var FailWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &sFailWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId
-
-var _FunctionId = &s_FunctionId
-
-var _FunctionInput = &s_FunctionInput
-
-var _FunctionName = &s_FunctionName
-
-var HistoryEvent = &sHistoryEvent
-var HistoryEvent_eventTimestamp = &sHistoryEvent_eventTimestamp
-var HistoryEvent_eventType = &sHistoryEvent_eventType
-var HistoryEvent_eventId = &sHistoryEvent_eventId
-var HistoryEvent_workflowExecutionStartedEventAttributes = &sHistoryEvent_workflowExecutionStartedEventAttributes
-var HistoryEvent_workflowExecutionCompletedEventAttributes = &sHistoryEvent_workflowExecutionCompletedEventAttributes
-var HistoryEvent_completeWorkflowExecutionFailedEventAttributes = &sHistoryEvent_completeWorkflowExecutionFailedEventAttributes
-var HistoryEvent_workflowExecutionFailedEventAttributes = &sHistoryEvent_workflowExecutionFailedEventAttributes
-var HistoryEvent_failWorkflowExecutionFailedEventAttributes = &sHistoryEvent_failWorkflowExecutionFailedEventAttributes
-var HistoryEvent_workflowExecutionTimedOutEventAttributes = &sHistoryEvent_workflowExecutionTimedOutEventAttributes
-var HistoryEvent_workflowExecutionCanceledEventAttributes = &sHistoryEvent_workflowExecutionCanceledEventAttributes
-var HistoryEvent_cancelWorkflowExecutionFailedEventAttributes = &sHistoryEvent_cancelWorkflowExecutionFailedEventAttributes
-var HistoryEvent_workflowExecutionContinuedAsNewEventAttributes = &sHistoryEvent_workflowExecutionContinuedAsNewEventAttributes
-var HistoryEvent_continueAsNewWorkflowExecutionFailedEventAttributes = &sHistoryEvent_continueAsNewWorkflowExecutionFailedEventAttributes
-var HistoryEvent_workflowExecutionTerminatedEventAttributes = &sHistoryEvent_workflowExecutionTerminatedEventAttributes
-var HistoryEvent_workflowExecutionCancelRequestedEventAttributes = &sHistoryEvent_workflowExecutionCancelRequestedEventAttributes
-var HistoryEvent_decisionTaskScheduledEventAttributes = &sHistoryEvent_decisionTaskScheduledEventAttributes
-var HistoryEvent_decisionTaskStartedEventAttributes = &sHistoryEvent_decisionTaskStartedEventAttributes
-var HistoryEvent_decisionTaskCompletedEventAttributes = &sHistoryEvent_decisionTaskCompletedEventAttributes
-var HistoryEvent_decisionTaskTimedOutEventAttributes = &sHistoryEvent_decisionTaskTimedOutEventAttributes
-var HistoryEvent_activityTaskScheduledEventAttributes = &sHistoryEvent_activityTaskScheduledEventAttributes
-var HistoryEvent_activityTaskStartedEventAttributes = &sHistoryEvent_activityTaskStartedEventAttributes
-var HistoryEvent_activityTaskCompletedEventAttributes = &sHistoryEvent_activityTaskCompletedEventAttributes
-var HistoryEvent_activityTaskFailedEventAttributes = &sHistoryEvent_activityTaskFailedEventAttributes
-var HistoryEvent_activityTaskTimedOutEventAttributes = &sHistoryEvent_activityTaskTimedOutEventAttributes
-var HistoryEvent_activityTaskCanceledEventAttributes = &sHistoryEvent_activityTaskCanceledEventAttributes
-var HistoryEvent_activityTaskCancelRequestedEventAttributes = &sHistoryEvent_activityTaskCancelRequestedEventAttributes
-var HistoryEvent_workflowExecutionSignaledEventAttributes = &sHistoryEvent_workflowExecutionSignaledEventAttributes
-var HistoryEvent_markerRecordedEventAttributes = &sHistoryEvent_markerRecordedEventAttributes
-var HistoryEvent_recordMarkerFailedEventAttributes = &sHistoryEvent_recordMarkerFailedEventAttributes
-var HistoryEvent_timerStartedEventAttributes = &sHistoryEvent_timerStartedEventAttributes
-var HistoryEvent_timerFiredEventAttributes = &sHistoryEvent_timerFiredEventAttributes
-var HistoryEvent_timerCanceledEventAttributes = &sHistoryEvent_timerCanceledEventAttributes
-var HistoryEvent_startChildWorkflowExecutionInitiatedEventAttributes = &sHistoryEvent_startChildWorkflowExecutionInitiatedEventAttributes
-var HistoryEvent_childWorkflowExecutionStartedEventAttributes = &sHistoryEvent_childWorkflowExecutionStartedEventAttributes
-var HistoryEvent_childWorkflowExecutionCompletedEventAttributes = &sHistoryEvent_childWorkflowExecutionCompletedEventAttributes
-var HistoryEvent_childWorkflowExecutionFailedEventAttributes = &sHistoryEvent_childWorkflowExecutionFailedEventAttributes
-var HistoryEvent_childWorkflowExecutionTimedOutEventAttributes = &sHistoryEvent_childWorkflowExecutionTimedOutEventAttributes
-var HistoryEvent_childWorkflowExecutionCanceledEventAttributes = &sHistoryEvent_childWorkflowExecutionCanceledEventAttributes
-var HistoryEvent_childWorkflowExecutionTerminatedEventAttributes = &sHistoryEvent_childWorkflowExecutionTerminatedEventAttributes
-var HistoryEvent_signalExternalWorkflowExecutionInitiatedEventAttributes = &sHistoryEvent_signalExternalWorkflowExecutionInitiatedEventAttributes
-var HistoryEvent_externalWorkflowExecutionSignaledEventAttributes = &sHistoryEvent_externalWorkflowExecutionSignaledEventAttributes
-var HistoryEvent_signalExternalWorkflowExecutionFailedEventAttributes = &sHistoryEvent_signalExternalWorkflowExecutionFailedEventAttributes
-var HistoryEvent_externalWorkflowExecutionCancelRequestedEventAttributes = &sHistoryEvent_externalWorkflowExecutionCancelRequestedEventAttributes
-var HistoryEvent_requestCancelExternalWorkflowExecutionInitiatedEventAttributes = &sHistoryEvent_requestCancelExternalWorkflowExecutionInitiatedEventAttributes
-var HistoryEvent_requestCancelExternalWorkflowExecutionFailedEventAttributes = &sHistoryEvent_requestCancelExternalWorkflowExecutionFailedEventAttributes
-var HistoryEvent_scheduleActivityTaskFailedEventAttributes = &sHistoryEvent_scheduleActivityTaskFailedEventAttributes
-var HistoryEvent_requestCancelActivityTaskFailedEventAttributes = &sHistoryEvent_requestCancelActivityTaskFailedEventAttributes
-var HistoryEvent_startTimerFailedEventAttributes = &sHistoryEvent_startTimerFailedEventAttributes
-var HistoryEvent_cancelTimerFailedEventAttributes = &sHistoryEvent_cancelTimerFailedEventAttributes
-var HistoryEvent_startChildWorkflowExecutionFailedEventAttributes = &sHistoryEvent_startChildWorkflowExecutionFailedEventAttributes
-var HistoryEvent_lambdaFunctionScheduledEventAttributes = &sHistoryEvent_lambdaFunctionScheduledEventAttributes
-var HistoryEvent_lambdaFunctionStartedEventAttributes = &sHistoryEvent_lambdaFunctionStartedEventAttributes
-var HistoryEvent_lambdaFunctionCompletedEventAttributes = &sHistoryEvent_lambdaFunctionCompletedEventAttributes
-var HistoryEvent_lambdaFunctionFailedEventAttributes = &sHistoryEvent_lambdaFunctionFailedEventAttributes
-var HistoryEvent_lambdaFunctionTimedOutEventAttributes = &sHistoryEvent_lambdaFunctionTimedOutEventAttributes
-var HistoryEvent_scheduleLambdaFunctionFailedEventAttributes = &sHistoryEvent_scheduleLambdaFunctionFailedEventAttributes
-var HistoryEvent_startLambdaFunctionFailedEventAttributes = &sHistoryEvent_startLambdaFunctionFailedEventAttributes
-
-var _HistoryEventList = &s_HistoryEventList
-var _HistoryEventList_member = &s_HistoryEventList_member
-
-var _Identity = &s_Identity
-
-var LambdaFunctionCompletedEventAttributes = &sLambdaFunctionCompletedEventAttributes
-var LambdaFunctionCompletedEventAttributes_scheduledEventId = &sLambdaFunctionCompletedEventAttributes_scheduledEventId
-var LambdaFunctionCompletedEventAttributes_startedEventId = &sLambdaFunctionCompletedEventAttributes_startedEventId
-var LambdaFunctionCompletedEventAttributes_result = &sLambdaFunctionCompletedEventAttributes_result
-
-var LambdaFunctionFailedEventAttributes = &sLambdaFunctionFailedEventAttributes
-var LambdaFunctionFailedEventAttributes_scheduledEventId = &sLambdaFunctionFailedEventAttributes_scheduledEventId
-var LambdaFunctionFailedEventAttributes_startedEventId = &sLambdaFunctionFailedEventAttributes_startedEventId
-var LambdaFunctionFailedEventAttributes_reason = &sLambdaFunctionFailedEventAttributes_reason
-var LambdaFunctionFailedEventAttributes_details = &sLambdaFunctionFailedEventAttributes_details
-
-var LambdaFunctionScheduledEventAttributes = &sLambdaFunctionScheduledEventAttributes
-var LambdaFunctionScheduledEventAttributes_id = &sLambdaFunctionScheduledEventAttributes_id
-var LambdaFunctionScheduledEventAttributes_name = &sLambdaFunctionScheduledEventAttributes_name
-var LambdaFunctionScheduledEventAttributes_control = &sLambdaFunctionScheduledEventAttributes_control
-var LambdaFunctionScheduledEventAttributes_input = &sLambdaFunctionScheduledEventAttributes_input
-var LambdaFunctionScheduledEventAttributes_startToCloseTimeout = &sLambdaFunctionScheduledEventAttributes_startToCloseTimeout
-var LambdaFunctionScheduledEventAttributes_decisionTaskCompletedEventId = &sLambdaFunctionScheduledEventAttributes_decisionTaskCompletedEventId
-
-var LambdaFunctionStartedEventAttributes = &sLambdaFunctionStartedEventAttributes
-var LambdaFunctionStartedEventAttributes_scheduledEventId = &sLambdaFunctionStartedEventAttributes_scheduledEventId
-
-var LambdaFunctionTimedOutEventAttributes = &sLambdaFunctionTimedOutEventAttributes
-var LambdaFunctionTimedOutEventAttributes_scheduledEventId = &sLambdaFunctionTimedOutEventAttributes_scheduledEventId
-var LambdaFunctionTimedOutEventAttributes_startedEventId = &sLambdaFunctionTimedOutEventAttributes_startedEventId
-var LambdaFunctionTimedOutEventAttributes_timeoutType = &sLambdaFunctionTimedOutEventAttributes_timeoutType
-
-var LambdaFunctionTimeoutType = &sLambdaFunctionTimeoutType
-var LambdaFunctionTimeoutType_START_TO_CLOSE = &sLambdaFunctionTimeoutType_START_TO_CLOSE
-
-var _LimitedData = &s_LimitedData
-
-var LimitExceededFault = &sLimitExceededFault
-var LimitExceededFault_message = &sLimitExceededFault_message
-
-var _MarkerName = &s_MarkerName
-
-var MarkerRecordedEventAttributes = &sMarkerRecordedEventAttributes
-var MarkerRecordedEventAttributes_markerName = &sMarkerRecordedEventAttributes_markerName
-var MarkerRecordedEventAttributes_details = &sMarkerRecordedEventAttributes_details
-var MarkerRecordedEventAttributes_decisionTaskCompletedEventId = &sMarkerRecordedEventAttributes_decisionTaskCompletedEventId
-
-var _Name = &s_Name
-
-var _OpenDecisionTasksCount = &s_OpenDecisionTasksCount
-
-var OperationNotPermittedFault = &sOperationNotPermittedFault
-var OperationNotPermittedFault_message = &sOperationNotPermittedFault_message
-
-var _PageSize = &s_PageSize
-
-var _PageToken = &s_PageToken
-
-var RecordMarkerDecisionAttributes = &sRecordMarkerDecisionAttributes
-var RecordMarkerDecisionAttributes_markerName = &sRecordMarkerDecisionAttributes_markerName
-var RecordMarkerDecisionAttributes_details = &sRecordMarkerDecisionAttributes_details
-
-var RecordMarkerFailedCause = &sRecordMarkerFailedCause
-var RecordMarkerFailedCause_OPERATION_NOT_PERMITTED = &sRecordMarkerFailedCause_OPERATION_NOT_PERMITTED
-
-var RecordMarkerFailedEventAttributes = &sRecordMarkerFailedEventAttributes
-var RecordMarkerFailedEventAttributes_markerName = &sRecordMarkerFailedEventAttributes_markerName
-var RecordMarkerFailedEventAttributes_cause = &sRecordMarkerFailedEventAttributes_cause
-var RecordMarkerFailedEventAttributes_decisionTaskCompletedEventId = &sRecordMarkerFailedEventAttributes_decisionTaskCompletedEventId
-
-var RegistrationStatus = &sRegistrationStatus
-var RegistrationStatus_REGISTERED = &sRegistrationStatus_REGISTERED
-var RegistrationStatus_DEPRECATED = &sRegistrationStatus_DEPRECATED
-
-var RequestCancelActivityTaskDecisionAttributes = &sRequestCancelActivityTaskDecisionAttributes
-var RequestCancelActivityTaskDecisionAttributes_activityId = &sRequestCancelActivityTaskDecisionAttributes_activityId
-
-var RequestCancelActivityTaskFailedCause = &sRequestCancelActivityTaskFailedCause
-var RequestCancelActivityTaskFailedCause_ACTIVITY_ID_UNKNOWN = &sRequestCancelActivityTaskFailedCause_ACTIVITY_ID_UNKNOWN
-var RequestCancelActivityTaskFailedCause_OPERATION_NOT_PERMITTED = &sRequestCancelActivityTaskFailedCause_OPERATION_NOT_PERMITTED
-
-var RequestCancelActivityTaskFailedEventAttributes = &sRequestCancelActivityTaskFailedEventAttributes
-var RequestCancelActivityTaskFailedEventAttributes_activityId = &sRequestCancelActivityTaskFailedEventAttributes_activityId
-var RequestCancelActivityTaskFailedEventAttributes_cause = &sRequestCancelActivityTaskFailedEventAttributes_cause
-var RequestCancelActivityTaskFailedEventAttributes_decisionTaskCompletedEventId = &sRequestCancelActivityTaskFailedEventAttributes_decisionTaskCompletedEventId
-
-var RequestCancelExternalWorkflowExecutionDecisionAttributes = &sRequestCancelExternalWorkflowExecutionDecisionAttributes
-var RequestCancelExternalWorkflowExecutionDecisionAttributes_workflowId = &sRequestCancelExternalWorkflowExecutionDecisionAttributes_workflowId
-var RequestCancelExternalWorkflowExecutionDecisionAttributes_runId = &sRequestCancelExternalWorkflowExecutionDecisionAttributes_runId
-var RequestCancelExternalWorkflowExecutionDecisionAttributes_control = &sRequestCancelExternalWorkflowExecutionDecisionAttributes_control
-
-var RequestCancelExternalWorkflowExecutionFailedCause = &sRequestCancelExternalWorkflowExecutionFailedCause
-var RequestCancelExternalWorkflowExecutionFailedCause_UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION = &sRequestCancelExternalWorkflowExecutionFailedCause_UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION
-var RequestCancelExternalWorkflowExecutionFailedCause_REQUEST_CANCEL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED = &sRequestCancelExternalWorkflowExecutionFailedCause_REQUEST_CANCEL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED
-var RequestCancelExternalWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = &sRequestCancelExternalWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED
-
-var RequestCancelExternalWorkflowExecutionFailedEventAttributes = &sRequestCancelExternalWorkflowExecutionFailedEventAttributes
-var RequestCancelExternalWorkflowExecutionFailedEventAttributes_workflowId = &sRequestCancelExternalWorkflowExecutionFailedEventAttributes_workflowId
-var RequestCancelExternalWorkflowExecutionFailedEventAttributes_runId = &sRequestCancelExternalWorkflowExecutionFailedEventAttributes_runId
-var RequestCancelExternalWorkflowExecutionFailedEventAttributes_cause = &sRequestCancelExternalWorkflowExecutionFailedEventAttributes_cause
-var RequestCancelExternalWorkflowExecutionFailedEventAttributes_initiatedEventId = &sRequestCancelExternalWorkflowExecutionFailedEventAttributes_initiatedEventId
-var RequestCancelExternalWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &sRequestCancelExternalWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId
-var RequestCancelExternalWorkflowExecutionFailedEventAttributes_control = &sRequestCancelExternalWorkflowExecutionFailedEventAttributes_control
-
-var RequestCancelExternalWorkflowExecutionInitiatedEventAttributes = &sRequestCancelExternalWorkflowExecutionInitiatedEventAttributes
-var RequestCancelExternalWorkflowExecutionInitiatedEventAttributes_workflowId = &sRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_workflowId
-var RequestCancelExternalWorkflowExecutionInitiatedEventAttributes_runId = &sRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_runId
-var RequestCancelExternalWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId = &sRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId
-var RequestCancelExternalWorkflowExecutionInitiatedEventAttributes_control = &sRequestCancelExternalWorkflowExecutionInitiatedEventAttributes_control
-
-var ResourceTag = &sResourceTag
-var ResourceTag_key = &sResourceTag_key
-var ResourceTag_value = &sResourceTag_value
-
-var _ResourceTagKey = &s_ResourceTagKey
-
-var _ResourceTagKeyList = &s_ResourceTagKeyList
-var _ResourceTagKeyList_member = &s_ResourceTagKeyList_member
-
-var _ResourceTagList = &s_ResourceTagList
-var _ResourceTagList_member = &s_ResourceTagList_member
-
-var _ResourceTagValue = &s_ResourceTagValue
-
-var _ReverseOrder = &s_ReverseOrder
-
-var ScheduleActivityTaskDecisionAttributes = &sScheduleActivityTaskDecisionAttributes
-var ScheduleActivityTaskDecisionAttributes_activityType = &sScheduleActivityTaskDecisionAttributes_activityType
-var ScheduleActivityTaskDecisionAttributes_activityId = &sScheduleActivityTaskDecisionAttributes_activityId
-var ScheduleActivityTaskDecisionAttributes_control = &sScheduleActivityTaskDecisionAttributes_control
-var ScheduleActivityTaskDecisionAttributes_input = &sScheduleActivityTaskDecisionAttributes_input
-var ScheduleActivityTaskDecisionAttributes_scheduleToCloseTimeout = &sScheduleActivityTaskDecisionAttributes_scheduleToCloseTimeout
-var ScheduleActivityTaskDecisionAttributes_taskList = &sScheduleActivityTaskDecisionAttributes_taskList
-var ScheduleActivityTaskDecisionAttributes_taskPriority = &sScheduleActivityTaskDecisionAttributes_taskPriority
-var ScheduleActivityTaskDecisionAttributes_scheduleToStartTimeout = &sScheduleActivityTaskDecisionAttributes_scheduleToStartTimeout
-var ScheduleActivityTaskDecisionAttributes_startToCloseTimeout = &sScheduleActivityTaskDecisionAttributes_startToCloseTimeout
-var ScheduleActivityTaskDecisionAttributes_heartbeatTimeout = &sScheduleActivityTaskDecisionAttributes_heartbeatTimeout
-
-var ScheduleActivityTaskFailedCause = &sScheduleActivityTaskFailedCause
-var ScheduleActivityTaskFailedCause_ACTIVITY_TYPE_DEPRECATED = &sScheduleActivityTaskFailedCause_ACTIVITY_TYPE_DEPRECATED
-var ScheduleActivityTaskFailedCause_ACTIVITY_TYPE_DOES_NOT_EXIST = &sScheduleActivityTaskFailedCause_ACTIVITY_TYPE_DOES_NOT_EXIST
-var ScheduleActivityTaskFailedCause_ACTIVITY_ID_ALREADY_IN_USE = &sScheduleActivityTaskFailedCause_ACTIVITY_ID_ALREADY_IN_USE
-var ScheduleActivityTaskFailedCause_OPEN_ACTIVITIES_LIMIT_EXCEEDED = &sScheduleActivityTaskFailedCause_OPEN_ACTIVITIES_LIMIT_EXCEEDED
-var ScheduleActivityTaskFailedCause_ACTIVITY_CREATION_RATE_EXCEEDED = &sScheduleActivityTaskFailedCause_ACTIVITY_CREATION_RATE_EXCEEDED
-var ScheduleActivityTaskFailedCause_DEFAULT_SCHEDULE_TO_CLOSE_TIMEOUT_UNDEFINED = &sScheduleActivityTaskFailedCause_DEFAULT_SCHEDULE_TO_CLOSE_TIMEOUT_UNDEFINED
-var ScheduleActivityTaskFailedCause_DEFAULT_TASK_LIST_UNDEFINED = &sScheduleActivityTaskFailedCause_DEFAULT_TASK_LIST_UNDEFINED
-var ScheduleActivityTaskFailedCause_DEFAULT_SCHEDULE_TO_START_TIMEOUT_UNDEFINED = &sScheduleActivityTaskFailedCause_DEFAULT_SCHEDULE_TO_START_TIMEOUT_UNDEFINED
-var ScheduleActivityTaskFailedCause_DEFAULT_START_TO_CLOSE_TIMEOUT_UNDEFINED = &sScheduleActivityTaskFailedCause_DEFAULT_START_TO_CLOSE_TIMEOUT_UNDEFINED
-var ScheduleActivityTaskFailedCause_DEFAULT_HEARTBEAT_TIMEOUT_UNDEFINED = &sScheduleActivityTaskFailedCause_DEFAULT_HEARTBEAT_TIMEOUT_UNDEFINED
-var ScheduleActivityTaskFailedCause_OPERATION_NOT_PERMITTED = &sScheduleActivityTaskFailedCause_OPERATION_NOT_PERMITTED
-
-var ScheduleActivityTaskFailedEventAttributes = &sScheduleActivityTaskFailedEventAttributes
-var ScheduleActivityTaskFailedEventAttributes_activityType = &sScheduleActivityTaskFailedEventAttributes_activityType
-var ScheduleActivityTaskFailedEventAttributes_activityId = &sScheduleActivityTaskFailedEventAttributes_activityId
-var ScheduleActivityTaskFailedEventAttributes_cause = &sScheduleActivityTaskFailedEventAttributes_cause
-var ScheduleActivityTaskFailedEventAttributes_decisionTaskCompletedEventId = &sScheduleActivityTaskFailedEventAttributes_decisionTaskCompletedEventId
-
-var ScheduleLambdaFunctionDecisionAttributes = &sScheduleLambdaFunctionDecisionAttributes
-var ScheduleLambdaFunctionDecisionAttributes_id = &sScheduleLambdaFunctionDecisionAttributes_id
-var ScheduleLambdaFunctionDecisionAttributes_name = &sScheduleLambdaFunctionDecisionAttributes_name
-var ScheduleLambdaFunctionDecisionAttributes_control = &sScheduleLambdaFunctionDecisionAttributes_control
-var ScheduleLambdaFunctionDecisionAttributes_input = &sScheduleLambdaFunctionDecisionAttributes_input
-var ScheduleLambdaFunctionDecisionAttributes_startToCloseTimeout = &sScheduleLambdaFunctionDecisionAttributes_startToCloseTimeout
-
-var ScheduleLambdaFunctionFailedCause = &sScheduleLambdaFunctionFailedCause
-var ScheduleLambdaFunctionFailedCause_ID_ALREADY_IN_USE = &sScheduleLambdaFunctionFailedCause_ID_ALREADY_IN_USE
-var ScheduleLambdaFunctionFailedCause_OPEN_LAMBDA_FUNCTIONS_LIMIT_EXCEEDED = &sScheduleLambdaFunctionFailedCause_OPEN_LAMBDA_FUNCTIONS_LIMIT_EXCEEDED
-var ScheduleLambdaFunctionFailedCause_LAMBDA_FUNCTION_CREATION_RATE_EXCEEDED = &sScheduleLambdaFunctionFailedCause_LAMBDA_FUNCTION_CREATION_RATE_EXCEEDED
-var ScheduleLambdaFunctionFailedCause_LAMBDA_SERVICE_NOT_AVAILABLE_IN_REGION = &sScheduleLambdaFunctionFailedCause_LAMBDA_SERVICE_NOT_AVAILABLE_IN_REGION
-
-var ScheduleLambdaFunctionFailedEventAttributes = &sScheduleLambdaFunctionFailedEventAttributes
-var ScheduleLambdaFunctionFailedEventAttributes_id = &sScheduleLambdaFunctionFailedEventAttributes_id
-var ScheduleLambdaFunctionFailedEventAttributes_name = &sScheduleLambdaFunctionFailedEventAttributes_name
-var ScheduleLambdaFunctionFailedEventAttributes_cause = &sScheduleLambdaFunctionFailedEventAttributes_cause
-var ScheduleLambdaFunctionFailedEventAttributes_decisionTaskCompletedEventId = &sScheduleLambdaFunctionFailedEventAttributes_decisionTaskCompletedEventId
-
-var SignalExternalWorkflowExecutionDecisionAttributes = &sSignalExternalWorkflowExecutionDecisionAttributes
-var SignalExternalWorkflowExecutionDecisionAttributes_workflowId = &sSignalExternalWorkflowExecutionDecisionAttributes_workflowId
-var SignalExternalWorkflowExecutionDecisionAttributes_runId = &sSignalExternalWorkflowExecutionDecisionAttributes_runId
-var SignalExternalWorkflowExecutionDecisionAttributes_signalName = &sSignalExternalWorkflowExecutionDecisionAttributes_signalName
-var SignalExternalWorkflowExecutionDecisionAttributes_input = &sSignalExternalWorkflowExecutionDecisionAttributes_input
-var SignalExternalWorkflowExecutionDecisionAttributes_control = &sSignalExternalWorkflowExecutionDecisionAttributes_control
-
-var SignalExternalWorkflowExecutionFailedCause = &sSignalExternalWorkflowExecutionFailedCause
-var SignalExternalWorkflowExecutionFailedCause_UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION = &sSignalExternalWorkflowExecutionFailedCause_UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION
-var SignalExternalWorkflowExecutionFailedCause_SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED = &sSignalExternalWorkflowExecutionFailedCause_SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED
-var SignalExternalWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = &sSignalExternalWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED
-
-var SignalExternalWorkflowExecutionFailedEventAttributes = &sSignalExternalWorkflowExecutionFailedEventAttributes
-var SignalExternalWorkflowExecutionFailedEventAttributes_workflowId = &sSignalExternalWorkflowExecutionFailedEventAttributes_workflowId
-var SignalExternalWorkflowExecutionFailedEventAttributes_runId = &sSignalExternalWorkflowExecutionFailedEventAttributes_runId
-var SignalExternalWorkflowExecutionFailedEventAttributes_cause = &sSignalExternalWorkflowExecutionFailedEventAttributes_cause
-var SignalExternalWorkflowExecutionFailedEventAttributes_initiatedEventId = &sSignalExternalWorkflowExecutionFailedEventAttributes_initiatedEventId
-var SignalExternalWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &sSignalExternalWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId
-var SignalExternalWorkflowExecutionFailedEventAttributes_control = &sSignalExternalWorkflowExecutionFailedEventAttributes_control
-
-var SignalExternalWorkflowExecutionInitiatedEventAttributes = &sSignalExternalWorkflowExecutionInitiatedEventAttributes
-var SignalExternalWorkflowExecutionInitiatedEventAttributes_workflowId = &sSignalExternalWorkflowExecutionInitiatedEventAttributes_workflowId
-var SignalExternalWorkflowExecutionInitiatedEventAttributes_runId = &sSignalExternalWorkflowExecutionInitiatedEventAttributes_runId
-var SignalExternalWorkflowExecutionInitiatedEventAttributes_signalName = &sSignalExternalWorkflowExecutionInitiatedEventAttributes_signalName
-var SignalExternalWorkflowExecutionInitiatedEventAttributes_input = &sSignalExternalWorkflowExecutionInitiatedEventAttributes_input
-var SignalExternalWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId = &sSignalExternalWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId
-var SignalExternalWorkflowExecutionInitiatedEventAttributes_control = &sSignalExternalWorkflowExecutionInitiatedEventAttributes_control
-
-var _SignalName = &s_SignalName
-
-var _StartAtPreviousStartedEvent = &s_StartAtPreviousStartedEvent
-
-var StartChildWorkflowExecutionDecisionAttributes = &sStartChildWorkflowExecutionDecisionAttributes
-var StartChildWorkflowExecutionDecisionAttributes_workflowType = &sStartChildWorkflowExecutionDecisionAttributes_workflowType
-var StartChildWorkflowExecutionDecisionAttributes_workflowId = &sStartChildWorkflowExecutionDecisionAttributes_workflowId
-var StartChildWorkflowExecutionDecisionAttributes_control = &sStartChildWorkflowExecutionDecisionAttributes_control
-var StartChildWorkflowExecutionDecisionAttributes_input = &sStartChildWorkflowExecutionDecisionAttributes_input
-var StartChildWorkflowExecutionDecisionAttributes_executionStartToCloseTimeout = &sStartChildWorkflowExecutionDecisionAttributes_executionStartToCloseTimeout
-var StartChildWorkflowExecutionDecisionAttributes_taskList = &sStartChildWorkflowExecutionDecisionAttributes_taskList
-var StartChildWorkflowExecutionDecisionAttributes_taskPriority = &sStartChildWorkflowExecutionDecisionAttributes_taskPriority
-var StartChildWorkflowExecutionDecisionAttributes_taskStartToCloseTimeout = &sStartChildWorkflowExecutionDecisionAttributes_taskStartToCloseTimeout
-var StartChildWorkflowExecutionDecisionAttributes_childPolicy = &sStartChildWorkflowExecutionDecisionAttributes_childPolicy
-var StartChildWorkflowExecutionDecisionAttributes_tagList = &sStartChildWorkflowExecutionDecisionAttributes_tagList
-var StartChildWorkflowExecutionDecisionAttributes_lambdaRole = &sStartChildWorkflowExecutionDecisionAttributes_lambdaRole
-
-var StartChildWorkflowExecutionFailedCause = &sStartChildWorkflowExecutionFailedCause
-var StartChildWorkflowExecutionFailedCause_WORKFLOW_TYPE_DOES_NOT_EXIST = &sStartChildWorkflowExecutionFailedCause_WORKFLOW_TYPE_DOES_NOT_EXIST
-var StartChildWorkflowExecutionFailedCause_WORKFLOW_TYPE_DEPRECATED = &sStartChildWorkflowExecutionFailedCause_WORKFLOW_TYPE_DEPRECATED
-var StartChildWorkflowExecutionFailedCause_OPEN_CHILDREN_LIMIT_EXCEEDED = &sStartChildWorkflowExecutionFailedCause_OPEN_CHILDREN_LIMIT_EXCEEDED
-var StartChildWorkflowExecutionFailedCause_OPEN_WORKFLOWS_LIMIT_EXCEEDED = &sStartChildWorkflowExecutionFailedCause_OPEN_WORKFLOWS_LIMIT_EXCEEDED
-var StartChildWorkflowExecutionFailedCause_CHILD_CREATION_RATE_EXCEEDED = &sStartChildWorkflowExecutionFailedCause_CHILD_CREATION_RATE_EXCEEDED
-var StartChildWorkflowExecutionFailedCause_WORKFLOW_ALREADY_RUNNING = &sStartChildWorkflowExecutionFailedCause_WORKFLOW_ALREADY_RUNNING
-var StartChildWorkflowExecutionFailedCause_DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED = &sStartChildWorkflowExecutionFailedCause_DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED
-var StartChildWorkflowExecutionFailedCause_DEFAULT_TASK_LIST_UNDEFINED = &sStartChildWorkflowExecutionFailedCause_DEFAULT_TASK_LIST_UNDEFINED
-var StartChildWorkflowExecutionFailedCause_DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED = &sStartChildWorkflowExecutionFailedCause_DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED
-var StartChildWorkflowExecutionFailedCause_DEFAULT_CHILD_POLICY_UNDEFINED = &sStartChildWorkflowExecutionFailedCause_DEFAULT_CHILD_POLICY_UNDEFINED
-var StartChildWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = &sStartChildWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED
-
-var StartChildWorkflowExecutionFailedEventAttributes = &sStartChildWorkflowExecutionFailedEventAttributes
-var StartChildWorkflowExecutionFailedEventAttributes_workflowType = &sStartChildWorkflowExecutionFailedEventAttributes_workflowType
-var StartChildWorkflowExecutionFailedEventAttributes_cause = &sStartChildWorkflowExecutionFailedEventAttributes_cause
-var StartChildWorkflowExecutionFailedEventAttributes_workflowId = &sStartChildWorkflowExecutionFailedEventAttributes_workflowId
-var StartChildWorkflowExecutionFailedEventAttributes_initiatedEventId = &sStartChildWorkflowExecutionFailedEventAttributes_initiatedEventId
-var StartChildWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &sStartChildWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId
-var StartChildWorkflowExecutionFailedEventAttributes_control = &sStartChildWorkflowExecutionFailedEventAttributes_control
-
-var StartChildWorkflowExecutionInitiatedEventAttributes = &sStartChildWorkflowExecutionInitiatedEventAttributes
-var StartChildWorkflowExecutionInitiatedEventAttributes_workflowId = &sStartChildWorkflowExecutionInitiatedEventAttributes_workflowId
-var StartChildWorkflowExecutionInitiatedEventAttributes_workflowType = &sStartChildWorkflowExecutionInitiatedEventAttributes_workflowType
-var StartChildWorkflowExecutionInitiatedEventAttributes_control = &sStartChildWorkflowExecutionInitiatedEventAttributes_control
-var StartChildWorkflowExecutionInitiatedEventAttributes_input = &sStartChildWorkflowExecutionInitiatedEventAttributes_input
-var StartChildWorkflowExecutionInitiatedEventAttributes_executionStartToCloseTimeout = &sStartChildWorkflowExecutionInitiatedEventAttributes_executionStartToCloseTimeout
-var StartChildWorkflowExecutionInitiatedEventAttributes_taskList = &sStartChildWorkflowExecutionInitiatedEventAttributes_taskList
-var StartChildWorkflowExecutionInitiatedEventAttributes_taskPriority = &sStartChildWorkflowExecutionInitiatedEventAttributes_taskPriority
-var StartChildWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId = &sStartChildWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId
-var StartChildWorkflowExecutionInitiatedEventAttributes_childPolicy = &sStartChildWorkflowExecutionInitiatedEventAttributes_childPolicy
-var StartChildWorkflowExecutionInitiatedEventAttributes_taskStartToCloseTimeout = &sStartChildWorkflowExecutionInitiatedEventAttributes_taskStartToCloseTimeout
-var StartChildWorkflowExecutionInitiatedEventAttributes_tagList = &sStartChildWorkflowExecutionInitiatedEventAttributes_tagList
-var StartChildWorkflowExecutionInitiatedEventAttributes_lambdaRole = &sStartChildWorkflowExecutionInitiatedEventAttributes_lambdaRole
-
-var StartLambdaFunctionFailedCause = &sStartLambdaFunctionFailedCause
-var StartLambdaFunctionFailedCause_ASSUME_ROLE_FAILED = &sStartLambdaFunctionFailedCause_ASSUME_ROLE_FAILED
-
-var StartLambdaFunctionFailedEventAttributes = &sStartLambdaFunctionFailedEventAttributes
-var StartLambdaFunctionFailedEventAttributes_scheduledEventId = &sStartLambdaFunctionFailedEventAttributes_scheduledEventId
-var StartLambdaFunctionFailedEventAttributes_cause = &sStartLambdaFunctionFailedEventAttributes_cause
-var StartLambdaFunctionFailedEventAttributes_message = &sStartLambdaFunctionFailedEventAttributes_message
-
-var StartTimerDecisionAttributes = &sStartTimerDecisionAttributes
-var StartTimerDecisionAttributes_timerId = &sStartTimerDecisionAttributes_timerId
-var StartTimerDecisionAttributes_control = &sStartTimerDecisionAttributes_control
-var StartTimerDecisionAttributes_startToFireTimeout = &sStartTimerDecisionAttributes_startToFireTimeout
-
-var StartTimerFailedCause = &sStartTimerFailedCause
-var StartTimerFailedCause_TIMER_ID_ALREADY_IN_USE = &sStartTimerFailedCause_TIMER_ID_ALREADY_IN_USE
-var StartTimerFailedCause_OPEN_TIMERS_LIMIT_EXCEEDED = &sStartTimerFailedCause_OPEN_TIMERS_LIMIT_EXCEEDED
-var StartTimerFailedCause_TIMER_CREATION_RATE_EXCEEDED = &sStartTimerFailedCause_TIMER_CREATION_RATE_EXCEEDED
-var StartTimerFailedCause_OPERATION_NOT_PERMITTED = &sStartTimerFailedCause_OPERATION_NOT_PERMITTED
-
-var StartTimerFailedEventAttributes = &sStartTimerFailedEventAttributes
-var StartTimerFailedEventAttributes_timerId = &sStartTimerFailedEventAttributes_timerId
-var StartTimerFailedEventAttributes_cause = &sStartTimerFailedEventAttributes_cause
-var StartTimerFailedEventAttributes_decisionTaskCompletedEventId = &sStartTimerFailedEventAttributes_decisionTaskCompletedEventId
-
-var _Tag = &s_Tag
-
-var TagFilter = &sTagFilter
-var TagFilter_tag = &sTagFilter_tag
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var TaskList = &sTaskList
-var TaskList_name = &sTaskList_name
-
-var _TaskPriority = &s_TaskPriority
-
-var _TaskToken = &s_TaskToken
-
-var _TerminateReason = &s_TerminateReason
-
-var TimerCanceledEventAttributes = &sTimerCanceledEventAttributes
-var TimerCanceledEventAttributes_timerId = &sTimerCanceledEventAttributes_timerId
-var TimerCanceledEventAttributes_startedEventId = &sTimerCanceledEventAttributes_startedEventId
-var TimerCanceledEventAttributes_decisionTaskCompletedEventId = &sTimerCanceledEventAttributes_decisionTaskCompletedEventId
-
-var TimerFiredEventAttributes = &sTimerFiredEventAttributes
-var TimerFiredEventAttributes_timerId = &sTimerFiredEventAttributes_timerId
-var TimerFiredEventAttributes_startedEventId = &sTimerFiredEventAttributes_startedEventId
-
-var _TimerId = &s_TimerId
-
-var TimerStartedEventAttributes = &sTimerStartedEventAttributes
-var TimerStartedEventAttributes_timerId = &sTimerStartedEventAttributes_timerId
-var TimerStartedEventAttributes_control = &sTimerStartedEventAttributes_control
-var TimerStartedEventAttributes_startToFireTimeout = &sTimerStartedEventAttributes_startToFireTimeout
-var TimerStartedEventAttributes_decisionTaskCompletedEventId = &sTimerStartedEventAttributes_decisionTaskCompletedEventId
-
-var _Timestamp = &s_Timestamp
-
-var TooManyTagsFault = &sTooManyTagsFault
-var TooManyTagsFault_message = &sTooManyTagsFault_message
-
-var _Truncated = &s_Truncated
-
-var TypeAlreadyExistsFault = &sTypeAlreadyExistsFault
-var TypeAlreadyExistsFault_message = &sTypeAlreadyExistsFault_message
-
-var TypeDeprecatedFault = &sTypeDeprecatedFault
-var TypeDeprecatedFault_message = &sTypeDeprecatedFault_message
-
-var TypeNotDeprecatedFault = &sTypeNotDeprecatedFault
-var TypeNotDeprecatedFault_message = &sTypeNotDeprecatedFault_message
-
-var UnknownResourceFault = &sUnknownResourceFault
-var UnknownResourceFault_message = &sUnknownResourceFault_message
-
-var _Version = &s_Version
-
-var _VersionOptional = &s_VersionOptional
-
-var WorkflowExecution = &sWorkflowExecution
-var WorkflowExecution_workflowId = &sWorkflowExecution_workflowId
-var WorkflowExecution_runId = &sWorkflowExecution_runId
-
-var WorkflowExecutionAlreadyStartedFault = &sWorkflowExecutionAlreadyStartedFault
-var WorkflowExecutionAlreadyStartedFault_message = &sWorkflowExecutionAlreadyStartedFault_message
-
-var WorkflowExecutionCanceledEventAttributes = &sWorkflowExecutionCanceledEventAttributes
-var WorkflowExecutionCanceledEventAttributes_details = &sWorkflowExecutionCanceledEventAttributes_details
-var WorkflowExecutionCanceledEventAttributes_decisionTaskCompletedEventId = &sWorkflowExecutionCanceledEventAttributes_decisionTaskCompletedEventId
-
-var WorkflowExecutionCancelRequestedCause = &sWorkflowExecutionCancelRequestedCause
-var WorkflowExecutionCancelRequestedCause_CHILD_POLICY_APPLIED = &sWorkflowExecutionCancelRequestedCause_CHILD_POLICY_APPLIED
-
-var WorkflowExecutionCancelRequestedEventAttributes = &sWorkflowExecutionCancelRequestedEventAttributes
-var WorkflowExecutionCancelRequestedEventAttributes_externalWorkflowExecution = &sWorkflowExecutionCancelRequestedEventAttributes_externalWorkflowExecution
-var WorkflowExecutionCancelRequestedEventAttributes_externalInitiatedEventId = &sWorkflowExecutionCancelRequestedEventAttributes_externalInitiatedEventId
-var WorkflowExecutionCancelRequestedEventAttributes_cause = &sWorkflowExecutionCancelRequestedEventAttributes_cause
-
-var WorkflowExecutionCompletedEventAttributes = &sWorkflowExecutionCompletedEventAttributes
-var WorkflowExecutionCompletedEventAttributes_result = &sWorkflowExecutionCompletedEventAttributes_result
-var WorkflowExecutionCompletedEventAttributes_decisionTaskCompletedEventId = &sWorkflowExecutionCompletedEventAttributes_decisionTaskCompletedEventId
-
-var WorkflowExecutionConfiguration = &sWorkflowExecutionConfiguration
-var WorkflowExecutionConfiguration_taskStartToCloseTimeout = &sWorkflowExecutionConfiguration_taskStartToCloseTimeout
-var WorkflowExecutionConfiguration_executionStartToCloseTimeout = &sWorkflowExecutionConfiguration_executionStartToCloseTimeout
-var WorkflowExecutionConfiguration_taskList = &sWorkflowExecutionConfiguration_taskList
-var WorkflowExecutionConfiguration_taskPriority = &sWorkflowExecutionConfiguration_taskPriority
-var WorkflowExecutionConfiguration_childPolicy = &sWorkflowExecutionConfiguration_childPolicy
-var WorkflowExecutionConfiguration_lambdaRole = &sWorkflowExecutionConfiguration_lambdaRole
-
-var WorkflowExecutionContinuedAsNewEventAttributes = &sWorkflowExecutionContinuedAsNewEventAttributes
-var WorkflowExecutionContinuedAsNewEventAttributes_input = &sWorkflowExecutionContinuedAsNewEventAttributes_input
-var WorkflowExecutionContinuedAsNewEventAttributes_decisionTaskCompletedEventId = &sWorkflowExecutionContinuedAsNewEventAttributes_decisionTaskCompletedEventId
-var WorkflowExecutionContinuedAsNewEventAttributes_newExecutionRunId = &sWorkflowExecutionContinuedAsNewEventAttributes_newExecutionRunId
-var WorkflowExecutionContinuedAsNewEventAttributes_executionStartToCloseTimeout = &sWorkflowExecutionContinuedAsNewEventAttributes_executionStartToCloseTimeout
-var WorkflowExecutionContinuedAsNewEventAttributes_taskList = &sWorkflowExecutionContinuedAsNewEventAttributes_taskList
-var WorkflowExecutionContinuedAsNewEventAttributes_taskPriority = &sWorkflowExecutionContinuedAsNewEventAttributes_taskPriority
-var WorkflowExecutionContinuedAsNewEventAttributes_taskStartToCloseTimeout = &sWorkflowExecutionContinuedAsNewEventAttributes_taskStartToCloseTimeout
-var WorkflowExecutionContinuedAsNewEventAttributes_childPolicy = &sWorkflowExecutionContinuedAsNewEventAttributes_childPolicy
-var WorkflowExecutionContinuedAsNewEventAttributes_tagList = &sWorkflowExecutionContinuedAsNewEventAttributes_tagList
-var WorkflowExecutionContinuedAsNewEventAttributes_workflowType = &sWorkflowExecutionContinuedAsNewEventAttributes_workflowType
-var WorkflowExecutionContinuedAsNewEventAttributes_lambdaRole = &sWorkflowExecutionContinuedAsNewEventAttributes_lambdaRole
-
-var WorkflowExecutionFailedEventAttributes = &sWorkflowExecutionFailedEventAttributes
-var WorkflowExecutionFailedEventAttributes_reason = &sWorkflowExecutionFailedEventAttributes_reason
-var WorkflowExecutionFailedEventAttributes_details = &sWorkflowExecutionFailedEventAttributes_details
-var WorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &sWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId
-
-var WorkflowExecutionFilter = &sWorkflowExecutionFilter
-var WorkflowExecutionFilter_workflowId = &sWorkflowExecutionFilter_workflowId
-
-var WorkflowExecutionInfo = &sWorkflowExecutionInfo
-var WorkflowExecutionInfo_execution = &sWorkflowExecutionInfo_execution
-var WorkflowExecutionInfo_workflowType = &sWorkflowExecutionInfo_workflowType
-var WorkflowExecutionInfo_startTimestamp = &sWorkflowExecutionInfo_startTimestamp
-var WorkflowExecutionInfo_closeTimestamp = &sWorkflowExecutionInfo_closeTimestamp
-var WorkflowExecutionInfo_executionStatus = &sWorkflowExecutionInfo_executionStatus
-var WorkflowExecutionInfo_closeStatus = &sWorkflowExecutionInfo_closeStatus
-var WorkflowExecutionInfo_parent = &sWorkflowExecutionInfo_parent
-var WorkflowExecutionInfo_tagList = &sWorkflowExecutionInfo_tagList
-var WorkflowExecutionInfo_cancelRequested = &sWorkflowExecutionInfo_cancelRequested
-
-var _WorkflowExecutionInfoList = &s_WorkflowExecutionInfoList
-var _WorkflowExecutionInfoList_member = &s_WorkflowExecutionInfoList_member
-
-var WorkflowExecutionOpenCounts = &sWorkflowExecutionOpenCounts
-var WorkflowExecutionOpenCounts_openActivityTasks = &sWorkflowExecutionOpenCounts_openActivityTasks
-var WorkflowExecutionOpenCounts_openDecisionTasks = &sWorkflowExecutionOpenCounts_openDecisionTasks
-var WorkflowExecutionOpenCounts_openTimers = &sWorkflowExecutionOpenCounts_openTimers
-var WorkflowExecutionOpenCounts_openChildWorkflowExecutions = &sWorkflowExecutionOpenCounts_openChildWorkflowExecutions
-var WorkflowExecutionOpenCounts_openLambdaFunctions = &sWorkflowExecutionOpenCounts_openLambdaFunctions
-
-var WorkflowExecutionSignaledEventAttributes = &sWorkflowExecutionSignaledEventAttributes
-var WorkflowExecutionSignaledEventAttributes_signalName = &sWorkflowExecutionSignaledEventAttributes_signalName
-var WorkflowExecutionSignaledEventAttributes_input = &sWorkflowExecutionSignaledEventAttributes_input
-var WorkflowExecutionSignaledEventAttributes_externalWorkflowExecution = &sWorkflowExecutionSignaledEventAttributes_externalWorkflowExecution
-var WorkflowExecutionSignaledEventAttributes_externalInitiatedEventId = &sWorkflowExecutionSignaledEventAttributes_externalInitiatedEventId
-
-var WorkflowExecutionStartedEventAttributes = &sWorkflowExecutionStartedEventAttributes
-var WorkflowExecutionStartedEventAttributes_input = &sWorkflowExecutionStartedEventAttributes_input
-var WorkflowExecutionStartedEventAttributes_executionStartToCloseTimeout = &sWorkflowExecutionStartedEventAttributes_executionStartToCloseTimeout
-var WorkflowExecutionStartedEventAttributes_taskStartToCloseTimeout = &sWorkflowExecutionStartedEventAttributes_taskStartToCloseTimeout
-var WorkflowExecutionStartedEventAttributes_childPolicy = &sWorkflowExecutionStartedEventAttributes_childPolicy
-var WorkflowExecutionStartedEventAttributes_taskList = &sWorkflowExecutionStartedEventAttributes_taskList
-var WorkflowExecutionStartedEventAttributes_taskPriority = &sWorkflowExecutionStartedEventAttributes_taskPriority
-var WorkflowExecutionStartedEventAttributes_workflowType = &sWorkflowExecutionStartedEventAttributes_workflowType
-var WorkflowExecutionStartedEventAttributes_tagList = &sWorkflowExecutionStartedEventAttributes_tagList
-var WorkflowExecutionStartedEventAttributes_continuedExecutionRunId = &sWorkflowExecutionStartedEventAttributes_continuedExecutionRunId
-var WorkflowExecutionStartedEventAttributes_parentWorkflowExecution = &sWorkflowExecutionStartedEventAttributes_parentWorkflowExecution
-var WorkflowExecutionStartedEventAttributes_parentInitiatedEventId = &sWorkflowExecutionStartedEventAttributes_parentInitiatedEventId
-var WorkflowExecutionStartedEventAttributes_lambdaRole = &sWorkflowExecutionStartedEventAttributes_lambdaRole
-
-var WorkflowExecutionTerminatedCause = &sWorkflowExecutionTerminatedCause
-var WorkflowExecutionTerminatedCause_CHILD_POLICY_APPLIED = &sWorkflowExecutionTerminatedCause_CHILD_POLICY_APPLIED
-var WorkflowExecutionTerminatedCause_EVENT_LIMIT_EXCEEDED = &sWorkflowExecutionTerminatedCause_EVENT_LIMIT_EXCEEDED
-var WorkflowExecutionTerminatedCause_OPERATOR_INITIATED = &sWorkflowExecutionTerminatedCause_OPERATOR_INITIATED
-
-var WorkflowExecutionTerminatedEventAttributes = &sWorkflowExecutionTerminatedEventAttributes
-var WorkflowExecutionTerminatedEventAttributes_reason = &sWorkflowExecutionTerminatedEventAttributes_reason
-var WorkflowExecutionTerminatedEventAttributes_details = &sWorkflowExecutionTerminatedEventAttributes_details
-var WorkflowExecutionTerminatedEventAttributes_childPolicy = &sWorkflowExecutionTerminatedEventAttributes_childPolicy
-var WorkflowExecutionTerminatedEventAttributes_cause = &sWorkflowExecutionTerminatedEventAttributes_cause
-
-var WorkflowExecutionTimedOutEventAttributes = &sWorkflowExecutionTimedOutEventAttributes
-var WorkflowExecutionTimedOutEventAttributes_timeoutType = &sWorkflowExecutionTimedOutEventAttributes_timeoutType
-var WorkflowExecutionTimedOutEventAttributes_childPolicy = &sWorkflowExecutionTimedOutEventAttributes_childPolicy
-
-var WorkflowExecutionTimeoutType = &sWorkflowExecutionTimeoutType
-var WorkflowExecutionTimeoutType_START_TO_CLOSE = &sWorkflowExecutionTimeoutType_START_TO_CLOSE
-
-var _WorkflowId = &s_WorkflowId
-
-var _WorkflowRunId = &s_WorkflowRunId
-
-var _WorkflowRunIdOptional = &s_WorkflowRunIdOptional
-
-var WorkflowType = &sWorkflowType
-var WorkflowType_name = &sWorkflowType_name
-var WorkflowType_version = &sWorkflowType_version
-
-var WorkflowTypeConfiguration = &sWorkflowTypeConfiguration
-var WorkflowTypeConfiguration_defaultTaskStartToCloseTimeout = &sWorkflowTypeConfiguration_defaultTaskStartToCloseTimeout
-var WorkflowTypeConfiguration_defaultExecutionStartToCloseTimeout = &sWorkflowTypeConfiguration_defaultExecutionStartToCloseTimeout
-var WorkflowTypeConfiguration_defaultTaskList = &sWorkflowTypeConfiguration_defaultTaskList
-var WorkflowTypeConfiguration_defaultTaskPriority = &sWorkflowTypeConfiguration_defaultTaskPriority
-var WorkflowTypeConfiguration_defaultChildPolicy = &sWorkflowTypeConfiguration_defaultChildPolicy
-var WorkflowTypeConfiguration_defaultLambdaRole = &sWorkflowTypeConfiguration_defaultLambdaRole
-
-var WorkflowTypeFilter = &sWorkflowTypeFilter
-var WorkflowTypeFilter_name = &sWorkflowTypeFilter_name
-var WorkflowTypeFilter_version = &sWorkflowTypeFilter_version
-
-var WorkflowTypeInfo = &sWorkflowTypeInfo
-var WorkflowTypeInfo_workflowType = &sWorkflowTypeInfo_workflowType
-var WorkflowTypeInfo_status = &sWorkflowTypeInfo_status
-var WorkflowTypeInfo_description = &sWorkflowTypeInfo_description
-var WorkflowTypeInfo_creationDate = &sWorkflowTypeInfo_creationDate
-var WorkflowTypeInfo_deprecationDate = &sWorkflowTypeInfo_deprecationDate
-
-var _WorkflowTypeInfoList = &s_WorkflowTypeInfoList
-var _WorkflowTypeInfoList_member = &s_WorkflowTypeInfoList_member
-
-var CountClosedWorkflowExecutionsInput = &sCountClosedWorkflowExecutionsInput
-var CountClosedWorkflowExecutionsInput_domain = &sCountClosedWorkflowExecutionsInput_domain
-var CountClosedWorkflowExecutionsInput_startTimeFilter = &sCountClosedWorkflowExecutionsInput_startTimeFilter
-var CountClosedWorkflowExecutionsInput_closeTimeFilter = &sCountClosedWorkflowExecutionsInput_closeTimeFilter
-var CountClosedWorkflowExecutionsInput_executionFilter = &sCountClosedWorkflowExecutionsInput_executionFilter
-var CountClosedWorkflowExecutionsInput_typeFilter = &sCountClosedWorkflowExecutionsInput_typeFilter
-var CountClosedWorkflowExecutionsInput_tagFilter = &sCountClosedWorkflowExecutionsInput_tagFilter
-var CountClosedWorkflowExecutionsInput_closeStatusFilter = &sCountClosedWorkflowExecutionsInput_closeStatusFilter
-
-var WorkflowExecutionCount = &sWorkflowExecutionCount
-var WorkflowExecutionCount_count = &sWorkflowExecutionCount_count
-var WorkflowExecutionCount_truncated = &sWorkflowExecutionCount_truncated
-
-var CountOpenWorkflowExecutionsInput = &sCountOpenWorkflowExecutionsInput
-var CountOpenWorkflowExecutionsInput_domain = &sCountOpenWorkflowExecutionsInput_domain
-var CountOpenWorkflowExecutionsInput_startTimeFilter = &sCountOpenWorkflowExecutionsInput_startTimeFilter
-var CountOpenWorkflowExecutionsInput_typeFilter = &sCountOpenWorkflowExecutionsInput_typeFilter
-var CountOpenWorkflowExecutionsInput_tagFilter = &sCountOpenWorkflowExecutionsInput_tagFilter
-var CountOpenWorkflowExecutionsInput_executionFilter = &sCountOpenWorkflowExecutionsInput_executionFilter
-
-var CountPendingActivityTasksInput = &sCountPendingActivityTasksInput
-var CountPendingActivityTasksInput_domain = &sCountPendingActivityTasksInput_domain
-var CountPendingActivityTasksInput_taskList = &sCountPendingActivityTasksInput_taskList
-
-var PendingTaskCount = &sPendingTaskCount
-var PendingTaskCount_count = &sPendingTaskCount_count
-var PendingTaskCount_truncated = &sPendingTaskCount_truncated
-
-var CountPendingDecisionTasksInput = &sCountPendingDecisionTasksInput
-var CountPendingDecisionTasksInput_domain = &sCountPendingDecisionTasksInput_domain
-var CountPendingDecisionTasksInput_taskList = &sCountPendingDecisionTasksInput_taskList
-
-var DeleteActivityTypeInput = &sDeleteActivityTypeInput
-var DeleteActivityTypeInput_domain = &sDeleteActivityTypeInput_domain
-var DeleteActivityTypeInput_activityType = &sDeleteActivityTypeInput_activityType
-
-var DeleteWorkflowTypeInput = &sDeleteWorkflowTypeInput
-var DeleteWorkflowTypeInput_domain = &sDeleteWorkflowTypeInput_domain
-var DeleteWorkflowTypeInput_workflowType = &sDeleteWorkflowTypeInput_workflowType
-
-var DeprecateActivityTypeInput = &sDeprecateActivityTypeInput
-var DeprecateActivityTypeInput_domain = &sDeprecateActivityTypeInput_domain
-var DeprecateActivityTypeInput_activityType = &sDeprecateActivityTypeInput_activityType
-
-var DeprecateDomainInput = &sDeprecateDomainInput
-var DeprecateDomainInput_name = &sDeprecateDomainInput_name
-
-var DeprecateWorkflowTypeInput = &sDeprecateWorkflowTypeInput
-var DeprecateWorkflowTypeInput_domain = &sDeprecateWorkflowTypeInput_domain
-var DeprecateWorkflowTypeInput_workflowType = &sDeprecateWorkflowTypeInput_workflowType
-
-var DescribeActivityTypeInput = &sDescribeActivityTypeInput
-var DescribeActivityTypeInput_domain = &sDescribeActivityTypeInput_domain
-var DescribeActivityTypeInput_activityType = &sDescribeActivityTypeInput_activityType
-
-var ActivityTypeDetail = &sActivityTypeDetail
-var ActivityTypeDetail_typeInfo = &sActivityTypeDetail_typeInfo
-var ActivityTypeDetail_configuration = &sActivityTypeDetail_configuration
-
-var DescribeDomainInput = &sDescribeDomainInput
-var DescribeDomainInput_name = &sDescribeDomainInput_name
-
-var DomainDetail = &sDomainDetail
-var DomainDetail_domainInfo = &sDomainDetail_domainInfo
-var DomainDetail_configuration = &sDomainDetail_configuration
-
-var DescribeWorkflowExecutionInput = &sDescribeWorkflowExecutionInput
-var DescribeWorkflowExecutionInput_domain = &sDescribeWorkflowExecutionInput_domain
-var DescribeWorkflowExecutionInput_execution = &sDescribeWorkflowExecutionInput_execution
-
-var WorkflowExecutionDetail = &sWorkflowExecutionDetail
-var WorkflowExecutionDetail_executionInfo = &sWorkflowExecutionDetail_executionInfo
-var WorkflowExecutionDetail_executionConfiguration = &sWorkflowExecutionDetail_executionConfiguration
-var WorkflowExecutionDetail_openCounts = &sWorkflowExecutionDetail_openCounts
-var WorkflowExecutionDetail_latestActivityTaskTimestamp = &sWorkflowExecutionDetail_latestActivityTaskTimestamp
-var WorkflowExecutionDetail_latestExecutionContext = &sWorkflowExecutionDetail_latestExecutionContext
-
-var DescribeWorkflowTypeInput = &sDescribeWorkflowTypeInput
-var DescribeWorkflowTypeInput_domain = &sDescribeWorkflowTypeInput_domain
-var DescribeWorkflowTypeInput_workflowType = &sDescribeWorkflowTypeInput_workflowType
-
-var WorkflowTypeDetail = &sWorkflowTypeDetail
-var WorkflowTypeDetail_typeInfo = &sWorkflowTypeDetail_typeInfo
-var WorkflowTypeDetail_configuration = &sWorkflowTypeDetail_configuration
-
-var GetWorkflowExecutionHistoryInput = &sGetWorkflowExecutionHistoryInput
-var GetWorkflowExecutionHistoryInput_domain = &sGetWorkflowExecutionHistoryInput_domain
-var GetWorkflowExecutionHistoryInput_execution = &sGetWorkflowExecutionHistoryInput_execution
-var GetWorkflowExecutionHistoryInput_nextPageToken = &sGetWorkflowExecutionHistoryInput_nextPageToken
-var GetWorkflowExecutionHistoryInput_maximumPageSize = &sGetWorkflowExecutionHistoryInput_maximumPageSize
-var GetWorkflowExecutionHistoryInput_reverseOrder = &sGetWorkflowExecutionHistoryInput_reverseOrder
-
-var History = &sHistory
-var History_events = &sHistory_events
-var History_nextPageToken = &sHistory_nextPageToken
-
-var ListActivityTypesInput = &sListActivityTypesInput
-var ListActivityTypesInput_domain = &sListActivityTypesInput_domain
-var ListActivityTypesInput_name = &sListActivityTypesInput_name
-var ListActivityTypesInput_registrationStatus = &sListActivityTypesInput_registrationStatus
-var ListActivityTypesInput_nextPageToken = &sListActivityTypesInput_nextPageToken
-var ListActivityTypesInput_maximumPageSize = &sListActivityTypesInput_maximumPageSize
-var ListActivityTypesInput_reverseOrder = &sListActivityTypesInput_reverseOrder
-
-var ActivityTypeInfos = &sActivityTypeInfos
-var ActivityTypeInfos_typeInfos = &sActivityTypeInfos_typeInfos
-var ActivityTypeInfos_nextPageToken = &sActivityTypeInfos_nextPageToken
-
-var ListClosedWorkflowExecutionsInput = &sListClosedWorkflowExecutionsInput
-var ListClosedWorkflowExecutionsInput_domain = &sListClosedWorkflowExecutionsInput_domain
-var ListClosedWorkflowExecutionsInput_startTimeFilter = &sListClosedWorkflowExecutionsInput_startTimeFilter
-var ListClosedWorkflowExecutionsInput_closeTimeFilter = &sListClosedWorkflowExecutionsInput_closeTimeFilter
-var ListClosedWorkflowExecutionsInput_executionFilter = &sListClosedWorkflowExecutionsInput_executionFilter
-var ListClosedWorkflowExecutionsInput_closeStatusFilter = &sListClosedWorkflowExecutionsInput_closeStatusFilter
-var ListClosedWorkflowExecutionsInput_typeFilter = &sListClosedWorkflowExecutionsInput_typeFilter
-var ListClosedWorkflowExecutionsInput_tagFilter = &sListClosedWorkflowExecutionsInput_tagFilter
-var ListClosedWorkflowExecutionsInput_nextPageToken = &sListClosedWorkflowExecutionsInput_nextPageToken
-var ListClosedWorkflowExecutionsInput_maximumPageSize = &sListClosedWorkflowExecutionsInput_maximumPageSize
-var ListClosedWorkflowExecutionsInput_reverseOrder = &sListClosedWorkflowExecutionsInput_reverseOrder
-
-var WorkflowExecutionInfos = &sWorkflowExecutionInfos
-var WorkflowExecutionInfos_executionInfos = &sWorkflowExecutionInfos_executionInfos
-var WorkflowExecutionInfos_nextPageToken = &sWorkflowExecutionInfos_nextPageToken
-
-var ListDomainsInput = &sListDomainsInput
-var ListDomainsInput_nextPageToken = &sListDomainsInput_nextPageToken
-var ListDomainsInput_registrationStatus = &sListDomainsInput_registrationStatus
-var ListDomainsInput_maximumPageSize = &sListDomainsInput_maximumPageSize
-var ListDomainsInput_reverseOrder = &sListDomainsInput_reverseOrder
-
-var DomainInfos = &sDomainInfos
-var DomainInfos_domainInfos = &sDomainInfos_domainInfos
-var DomainInfos_nextPageToken = &sDomainInfos_nextPageToken
-
-var ListOpenWorkflowExecutionsInput = &sListOpenWorkflowExecutionsInput
-var ListOpenWorkflowExecutionsInput_domain = &sListOpenWorkflowExecutionsInput_domain
-var ListOpenWorkflowExecutionsInput_startTimeFilter = &sListOpenWorkflowExecutionsInput_startTimeFilter
-var ListOpenWorkflowExecutionsInput_typeFilter = &sListOpenWorkflowExecutionsInput_typeFilter
-var ListOpenWorkflowExecutionsInput_tagFilter = &sListOpenWorkflowExecutionsInput_tagFilter
-var ListOpenWorkflowExecutionsInput_nextPageToken = &sListOpenWorkflowExecutionsInput_nextPageToken
-var ListOpenWorkflowExecutionsInput_maximumPageSize = &sListOpenWorkflowExecutionsInput_maximumPageSize
-var ListOpenWorkflowExecutionsInput_reverseOrder = &sListOpenWorkflowExecutionsInput_reverseOrder
-var ListOpenWorkflowExecutionsInput_executionFilter = &sListOpenWorkflowExecutionsInput_executionFilter
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_resourceArn = &sListTagsForResourceInput_resourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_tags = &sListTagsForResourceOutput_tags
-
-var ListWorkflowTypesInput = &sListWorkflowTypesInput
-var ListWorkflowTypesInput_domain = &sListWorkflowTypesInput_domain
-var ListWorkflowTypesInput_name = &sListWorkflowTypesInput_name
-var ListWorkflowTypesInput_registrationStatus = &sListWorkflowTypesInput_registrationStatus
-var ListWorkflowTypesInput_nextPageToken = &sListWorkflowTypesInput_nextPageToken
-var ListWorkflowTypesInput_maximumPageSize = &sListWorkflowTypesInput_maximumPageSize
-var ListWorkflowTypesInput_reverseOrder = &sListWorkflowTypesInput_reverseOrder
-
-var WorkflowTypeInfos = &sWorkflowTypeInfos
-var WorkflowTypeInfos_typeInfos = &sWorkflowTypeInfos_typeInfos
-var WorkflowTypeInfos_nextPageToken = &sWorkflowTypeInfos_nextPageToken
-
-var PollForActivityTaskInput = &sPollForActivityTaskInput
-var PollForActivityTaskInput_domain = &sPollForActivityTaskInput_domain
-var PollForActivityTaskInput_taskList = &sPollForActivityTaskInput_taskList
-var PollForActivityTaskInput_identity = &sPollForActivityTaskInput_identity
-
-var ActivityTask = &sActivityTask
-var ActivityTask_taskToken = &sActivityTask_taskToken
-var ActivityTask_activityId = &sActivityTask_activityId
-var ActivityTask_startedEventId = &sActivityTask_startedEventId
-var ActivityTask_workflowExecution = &sActivityTask_workflowExecution
-var ActivityTask_activityType = &sActivityTask_activityType
-var ActivityTask_input = &sActivityTask_input
-
-var PollForDecisionTaskInput = &sPollForDecisionTaskInput
-var PollForDecisionTaskInput_domain = &sPollForDecisionTaskInput_domain
-var PollForDecisionTaskInput_taskList = &sPollForDecisionTaskInput_taskList
-var PollForDecisionTaskInput_identity = &sPollForDecisionTaskInput_identity
-var PollForDecisionTaskInput_nextPageToken = &sPollForDecisionTaskInput_nextPageToken
-var PollForDecisionTaskInput_maximumPageSize = &sPollForDecisionTaskInput_maximumPageSize
-var PollForDecisionTaskInput_reverseOrder = &sPollForDecisionTaskInput_reverseOrder
-var PollForDecisionTaskInput_startAtPreviousStartedEvent = &sPollForDecisionTaskInput_startAtPreviousStartedEvent
-
-var DecisionTask = &sDecisionTask
-var DecisionTask_taskToken = &sDecisionTask_taskToken
-var DecisionTask_startedEventId = &sDecisionTask_startedEventId
-var DecisionTask_workflowExecution = &sDecisionTask_workflowExecution
-var DecisionTask_workflowType = &sDecisionTask_workflowType
-var DecisionTask_events = &sDecisionTask_events
-var DecisionTask_nextPageToken = &sDecisionTask_nextPageToken
-var DecisionTask_previousStartedEventId = &sDecisionTask_previousStartedEventId
-
-var RecordActivityTaskHeartbeatInput = &sRecordActivityTaskHeartbeatInput
-var RecordActivityTaskHeartbeatInput_taskToken = &sRecordActivityTaskHeartbeatInput_taskToken
-var RecordActivityTaskHeartbeatInput_details = &sRecordActivityTaskHeartbeatInput_details
-
-var ActivityTaskStatus = &sActivityTaskStatus
-var ActivityTaskStatus_cancelRequested = &sActivityTaskStatus_cancelRequested
-
-var RegisterActivityTypeInput = &sRegisterActivityTypeInput
-var RegisterActivityTypeInput_domain = &sRegisterActivityTypeInput_domain
-var RegisterActivityTypeInput_name = &sRegisterActivityTypeInput_name
-var RegisterActivityTypeInput_version = &sRegisterActivityTypeInput_version
-var RegisterActivityTypeInput_description = &sRegisterActivityTypeInput_description
-var RegisterActivityTypeInput_defaultTaskStartToCloseTimeout = &sRegisterActivityTypeInput_defaultTaskStartToCloseTimeout
-var RegisterActivityTypeInput_defaultTaskHeartbeatTimeout = &sRegisterActivityTypeInput_defaultTaskHeartbeatTimeout
-var RegisterActivityTypeInput_defaultTaskList = &sRegisterActivityTypeInput_defaultTaskList
-var RegisterActivityTypeInput_defaultTaskPriority = &sRegisterActivityTypeInput_defaultTaskPriority
-var RegisterActivityTypeInput_defaultTaskScheduleToStartTimeout = &sRegisterActivityTypeInput_defaultTaskScheduleToStartTimeout
-var RegisterActivityTypeInput_defaultTaskScheduleToCloseTimeout = &sRegisterActivityTypeInput_defaultTaskScheduleToCloseTimeout
-
-var RegisterDomainInput = &sRegisterDomainInput
-var RegisterDomainInput_name = &sRegisterDomainInput_name
-var RegisterDomainInput_description = &sRegisterDomainInput_description
-var RegisterDomainInput_workflowExecutionRetentionPeriodInDays = &sRegisterDomainInput_workflowExecutionRetentionPeriodInDays
-var RegisterDomainInput_tags = &sRegisterDomainInput_tags
-
-var RegisterWorkflowTypeInput = &sRegisterWorkflowTypeInput
-var RegisterWorkflowTypeInput_domain = &sRegisterWorkflowTypeInput_domain
-var RegisterWorkflowTypeInput_name = &sRegisterWorkflowTypeInput_name
-var RegisterWorkflowTypeInput_version = &sRegisterWorkflowTypeInput_version
-var RegisterWorkflowTypeInput_description = &sRegisterWorkflowTypeInput_description
-var RegisterWorkflowTypeInput_defaultTaskStartToCloseTimeout = &sRegisterWorkflowTypeInput_defaultTaskStartToCloseTimeout
-var RegisterWorkflowTypeInput_defaultExecutionStartToCloseTimeout = &sRegisterWorkflowTypeInput_defaultExecutionStartToCloseTimeout
-var RegisterWorkflowTypeInput_defaultTaskList = &sRegisterWorkflowTypeInput_defaultTaskList
-var RegisterWorkflowTypeInput_defaultTaskPriority = &sRegisterWorkflowTypeInput_defaultTaskPriority
-var RegisterWorkflowTypeInput_defaultChildPolicy = &sRegisterWorkflowTypeInput_defaultChildPolicy
-var RegisterWorkflowTypeInput_defaultLambdaRole = &sRegisterWorkflowTypeInput_defaultLambdaRole
-
-var RequestCancelWorkflowExecutionInput = &sRequestCancelWorkflowExecutionInput
-var RequestCancelWorkflowExecutionInput_domain = &sRequestCancelWorkflowExecutionInput_domain
-var RequestCancelWorkflowExecutionInput_workflowId = &sRequestCancelWorkflowExecutionInput_workflowId
-var RequestCancelWorkflowExecutionInput_runId = &sRequestCancelWorkflowExecutionInput_runId
-
-var RespondActivityTaskCanceledInput = &sRespondActivityTaskCanceledInput
-var RespondActivityTaskCanceledInput_taskToken = &sRespondActivityTaskCanceledInput_taskToken
-var RespondActivityTaskCanceledInput_details = &sRespondActivityTaskCanceledInput_details
-
-var RespondActivityTaskCompletedInput = &sRespondActivityTaskCompletedInput
-var RespondActivityTaskCompletedInput_taskToken = &sRespondActivityTaskCompletedInput_taskToken
-var RespondActivityTaskCompletedInput_result = &sRespondActivityTaskCompletedInput_result
-
-var RespondActivityTaskFailedInput = &sRespondActivityTaskFailedInput
-var RespondActivityTaskFailedInput_taskToken = &sRespondActivityTaskFailedInput_taskToken
-var RespondActivityTaskFailedInput_reason = &sRespondActivityTaskFailedInput_reason
-var RespondActivityTaskFailedInput_details = &sRespondActivityTaskFailedInput_details
-
-var RespondDecisionTaskCompletedInput = &sRespondDecisionTaskCompletedInput
-var RespondDecisionTaskCompletedInput_taskToken = &sRespondDecisionTaskCompletedInput_taskToken
-var RespondDecisionTaskCompletedInput_decisions = &sRespondDecisionTaskCompletedInput_decisions
-var RespondDecisionTaskCompletedInput_executionContext = &sRespondDecisionTaskCompletedInput_executionContext
-var RespondDecisionTaskCompletedInput_taskList = &sRespondDecisionTaskCompletedInput_taskList
-var RespondDecisionTaskCompletedInput_taskListScheduleToStartTimeout = &sRespondDecisionTaskCompletedInput_taskListScheduleToStartTimeout
-
-var SignalWorkflowExecutionInput = &sSignalWorkflowExecutionInput
-var SignalWorkflowExecutionInput_domain = &sSignalWorkflowExecutionInput_domain
-var SignalWorkflowExecutionInput_workflowId = &sSignalWorkflowExecutionInput_workflowId
-var SignalWorkflowExecutionInput_runId = &sSignalWorkflowExecutionInput_runId
-var SignalWorkflowExecutionInput_signalName = &sSignalWorkflowExecutionInput_signalName
-var SignalWorkflowExecutionInput_input = &sSignalWorkflowExecutionInput_input
-
-var StartWorkflowExecutionInput = &sStartWorkflowExecutionInput
-var StartWorkflowExecutionInput_domain = &sStartWorkflowExecutionInput_domain
-var StartWorkflowExecutionInput_workflowId = &sStartWorkflowExecutionInput_workflowId
-var StartWorkflowExecutionInput_workflowType = &sStartWorkflowExecutionInput_workflowType
-var StartWorkflowExecutionInput_taskList = &sStartWorkflowExecutionInput_taskList
-var StartWorkflowExecutionInput_taskPriority = &sStartWorkflowExecutionInput_taskPriority
-var StartWorkflowExecutionInput_input = &sStartWorkflowExecutionInput_input
-var StartWorkflowExecutionInput_executionStartToCloseTimeout = &sStartWorkflowExecutionInput_executionStartToCloseTimeout
-var StartWorkflowExecutionInput_tagList = &sStartWorkflowExecutionInput_tagList
-var StartWorkflowExecutionInput_taskStartToCloseTimeout = &sStartWorkflowExecutionInput_taskStartToCloseTimeout
-var StartWorkflowExecutionInput_childPolicy = &sStartWorkflowExecutionInput_childPolicy
-var StartWorkflowExecutionInput_lambdaRole = &sStartWorkflowExecutionInput_lambdaRole
-
-var Run = &sRun
-var Run_runId = &sRun_runId
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_resourceArn = &sTagResourceInput_resourceArn
-var TagResourceInput_tags = &sTagResourceInput_tags
-
-var TerminateWorkflowExecutionInput = &sTerminateWorkflowExecutionInput
-var TerminateWorkflowExecutionInput_domain = &sTerminateWorkflowExecutionInput_domain
-var TerminateWorkflowExecutionInput_workflowId = &sTerminateWorkflowExecutionInput_workflowId
-var TerminateWorkflowExecutionInput_runId = &sTerminateWorkflowExecutionInput_runId
-var TerminateWorkflowExecutionInput_reason = &sTerminateWorkflowExecutionInput_reason
-var TerminateWorkflowExecutionInput_details = &sTerminateWorkflowExecutionInput_details
-var TerminateWorkflowExecutionInput_childPolicy = &sTerminateWorkflowExecutionInput_childPolicy
-
-var UndeprecateActivityTypeInput = &sUndeprecateActivityTypeInput
-var UndeprecateActivityTypeInput_domain = &sUndeprecateActivityTypeInput_domain
-var UndeprecateActivityTypeInput_activityType = &sUndeprecateActivityTypeInput_activityType
-
-var UndeprecateDomainInput = &sUndeprecateDomainInput
-var UndeprecateDomainInput_name = &sUndeprecateDomainInput_name
-
-var UndeprecateWorkflowTypeInput = &sUndeprecateWorkflowTypeInput
-var UndeprecateWorkflowTypeInput_domain = &sUndeprecateWorkflowTypeInput_domain
-var UndeprecateWorkflowTypeInput_workflowType = &sUndeprecateWorkflowTypeInput_workflowType
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_resourceArn = &sUntagResourceInput_resourceArn
-var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
-
-var SimpleWorkflowService = &smithy.ServiceSchema{Schema: &s_SimpleWorkflowService, Version: "2012-01-25"}
+var sjOGP = s(&ijOGP, nil, nil, kO, &ejOGP)
+var s3QFS = s(&i3QFS, nil, nil, kO, &e3QFS)
+var sfdQp = s(&ifdQp, nil, nil, kO, &efdQp)
+var skOjG = s(&ikOjG, nil, nil, kO, &ekOjG)
+var s4Jsf = s(&i4Jsf, nil, nil, kO, &e4Jsf)
+var sLlQH = s(&iLlQH, nil, nil, kO, &eLlQH)
+var seAbb = s(&ieAbb, nil, nil, kO, &eeAbb)
+var sP6kA = s(&iP6kA, nil, nil, kO, &eP6kA)
+var s4m8p = s(&i4m8p, nil, nil, kO, &e4m8p)
+var siB0N = s(&iiB0N, nil, nil, kO, &eiB0N)
+var sU0Jn = s(&iU0Jn, nil, nil, kO, &eU0Jn)
+var s0thu = s(&i0thu, nil, nil, kO, &e0thu)
+var sAnqc = s(&iAnqc, nil, nil, kO, &eAnqc)
+var sHfyT = s(&iHfyT, nil, nil, kO, &eHfyT)
+var sgQzx = s(&igQzx, nil, nil, kO, &egQzx)
+var sQmtY = s(&iQmtY, nil, nil, kO, &eQmtY)
+var sHD0o = s(&iHD0o, nil, nil, kO, &eHD0o)
+var s0szK = s(&i0szK, nil, nil, kO, &e0szK)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var slFO5 = s(&ilFO5, nil, nil, kO, &elFO5)
+var sjYgC = s(&ijYgC, nil, nil, kO, &ejYgC)
+var s6Oqm = s(&i6Oqm, nil, nil, kO, &e6Oqm)
+var s10ac = s(&i10ac, nil, nil, kO, &e10ac)
+var sQgeT = s(&iQgeT, nil, nil, kO, &eQgeT)
+var s5F3z = s(&i5F3z, nil, nil, kO, &e5F3z)
+var sTc1D = s(&iTc1D, nil, nil, kO, &eTc1D)
+var sJqwb = s(&iJqwb, nil, nil, kO, &eJqwb)
+var sziTv = s(&iziTv, nil, nil, kO, &eziTv)
+var spPXU = s(&ipPXU, nil, nil, kO, &epPXU)
+var sqHGY = s(&iqHGY, nil, nil, kO, &eqHGY)
+var s5APX = s(&i5APX, nil, nil, kO, &e5APX)
+var swBtL = s(&iwBtL, nil, nil, kO, &ewBtL)
+var svt2P = s(&ivt2P, nil, nil, kO, &evt2P)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sHj1A = s(&iHj1A, nil, nil, kO, &eHj1A)
+var sGJet = s(&iGJet, nil, nil, kO, &eGJet)
+var sHh7f = s(&iHh7f, nil, nil, kO, &eHh7f)
+var srE7O = s(&irE7O, nil, nil, kO, &erE7O)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var shjKR = s(&ihjKR, nil, &t1, kV, &ehjKR)
+var sp52g = s(&ip52g, nil, nil, ks, &ep52g)
+var sRt1Q = s(&iRt1Q, &mRt1Q, nil, kT, &eRt1Q)
+var sCD1s = f("details", &io5sx, nil, nil, ks, &eCD1s)
+var sXDxQ = f("scheduledEventId", &iHUnT, nil, nil, kl, &eXDxQ)
+var skjXO = f("startedEventId", &iHUnT, nil, nil, kl, &ekjXO)
+var shvTH = f("latestCancelRequestedEventId", &iHUnT, nil, nil, kl, &ehvTH)
+var sBdZH = s(&iBdZH, &mBdZH, nil, kT, &eBdZH)
+var ssQRE = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &esQRE)
+var sqEba = f("activityId", &ip52g, nil, nil, ks, &eqEba)
+var sXC6t = s(&iXC6t, &mXC6t, nil, kT, &eXC6t)
+var sFDNb = f("result", &io5sx, nil, nil, ks, &eFDNb)
+var sOSN0 = f("scheduledEventId", &iHUnT, nil, nil, kl, &eOSN0)
+var sngEz = f("startedEventId", &iHUnT, nil, nil, kl, &engEz)
+var sLu9Z = s(&iLu9Z, &mLu9Z, nil, kT, &eLu9Z)
+var sMw69 = f("reason", &i9PO8, nil, nil, ks, &eMw69)
+var slCph = f("details", &io5sx, nil, nil, ks, &elCph)
+var s2Mxs = f("scheduledEventId", &iHUnT, nil, nil, kl, &e2Mxs)
+var sZcAJ = f("startedEventId", &iHUnT, nil, nil, kl, &eZcAJ)
+var s7dnM = s(&i7dnM, &m7dnM, nil, kT, &e7dnM)
+var sx4VD = f("activityType", &i0xg9, &m0xg9, nil, kT, &ex4VD)
+var s5dRJ = f("activityId", &ip52g, nil, nil, ks, &e5dRJ)
+var sXMR4 = f("input", &io5sx, nil, nil, ks, &eXMR4)
+var slyHw = f("control", &io5sx, nil, nil, ks, &elyHw)
+var skTxS = f("scheduleToStartTimeout", &i6ZND, nil, nil, ks, &ekTxS)
+var spHRl = f("scheduleToCloseTimeout", &i6ZND, nil, nil, ks, &epHRl)
+var sXHMm = f("startToCloseTimeout", &i6ZND, nil, nil, ks, &eXHMm)
+var sT9Ml = f("taskList", &iNlik, &mNlik, nil, kT, &eT9Ml)
+var s3W2t = f("taskPriority", &i221S, nil, nil, ks, &e3W2t)
+var sjS3M = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &ejS3M)
+var sjJE7 = f("heartbeatTimeout", &i6ZND, nil, nil, ks, &ejJE7)
+var sDJo6 = s(&iDJo6, &mDJo6, nil, kT, &eDJo6)
+var s3Xwb = f("identity", &izr08, nil, nil, ks, &e3Xwb)
+var sRGn0 = f("scheduledEventId", &iHUnT, nil, nil, kl, &eRGn0)
+var sGBnM = s(&iGBnM, &mGBnM, nil, kT, &eGBnM)
+var s92X3 = f("timeoutType", &iMRne, &mMRne, nil, ke, &e92X3)
+var snCul = f("scheduledEventId", &iHUnT, nil, nil, kl, &enCul)
+var sfALY = f("startedEventId", &iHUnT, nil, nil, kl, &efALY)
+var sJCmH = f("details", &izsvs, nil, nil, ks, &eJCmH)
+var sMRne = s(&iMRne, &mMRne, nil, ke, &eMRne)
+var sdnPy = f("START_TO_CLOSE", &pUnit, nil, nil, kT, &ednPy)
+var szms1 = f("SCHEDULE_TO_START", &pUnit, nil, nil, kT, &ezms1)
+var sByrs = f("SCHEDULE_TO_CLOSE", &pUnit, nil, nil, kT, &eByrs)
+var sIVqI = f("HEARTBEAT", &pUnit, nil, nil, kT, &eIVqI)
+var s0xg9 = s(&i0xg9, &m0xg9, nil, kT, &e0xg9)
+var shAYN = f("name", &iLDAO, nil, nil, ks, &ehAYN)
+var s3GAl = f("version", &io6Dg, nil, nil, ks, &e3GAl)
+var sw3kz = s(&iw3kz, &mw3kz, nil, kT, &ew3kz)
+var sQLwy = f("defaultTaskStartToCloseTimeout", &i6ZND, nil, nil, ks, &eQLwy)
+var sipZ5 = f("defaultTaskHeartbeatTimeout", &i6ZND, nil, nil, ks, &eipZ5)
+var s1vXB = f("defaultTaskList", &iNlik, &mNlik, nil, kT, &e1vXB)
+var sWEG5 = f("defaultTaskPriority", &i221S, nil, nil, ks, &eWEG5)
+var sp6Fh = f("defaultTaskScheduleToStartTimeout", &i6ZND, nil, nil, ks, &ep6Fh)
+var skGMf = f("defaultTaskScheduleToCloseTimeout", &i6ZND, nil, nil, ks, &ekGMf)
+var sxhUF = s(&ixhUF, &mxhUF, nil, kT, &exhUF)
+var s5cXl = f("activityType", &i0xg9, &m0xg9, nil, kT, &e5cXl)
+var sjq9v = f("status", &ibhVw, &mbhVw, nil, ke, &ejq9v)
+var sFCo6 = f("description", &iaKgY, nil, nil, ks, &eFCo6)
+var s8sYh = f("creationDate", &inIVj, nil, nil, kt, &e8sYh)
+var sMHV7 = f("deprecationDate", &inIVj, nil, nil, kt, &eMHV7)
+var spayl = s(&ipayl, &mpayl, nil, kL, &epayl)
+var sD3PT = f("member", &ixhUF, &mxhUF, nil, kT, &eD3PT)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sJA2d = s(&iJA2d, nil, nil, kz, &eJA2d)
+var sTlh1 = s(&iTlh1, &mTlh1, nil, kT, &eTlh1)
+var sVl6l = f("timerId", &irAyY, nil, nil, ks, &eVl6l)
+var swoiY = s(&iwoiY, &mwoiY, nil, ke, &ewoiY)
+var syLWh = f("TIMER_ID_UNKNOWN", &pUnit, nil, nil, kT, &eyLWh)
+var sxMR3 = f("OPERATION_NOT_PERMITTED", &pUnit, nil, nil, kT, &exMR3)
+var sacxa = s(&iacxa, &macxa, nil, kT, &eacxa)
+var s0yf8 = f("timerId", &irAyY, nil, nil, ks, &e0yf8)
+var sa2yP = f("cause", &iwoiY, &mwoiY, nil, ke, &ea2yP)
+var swzSf = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &ewzSf)
+var sgveS = s(&igveS, &mgveS, nil, kT, &egveS)
+var sKmxl = f("details", &io5sx, nil, nil, ks, &eKmxl)
+var srAij = s(&irAij, &mrAij, nil, ke, &erAij)
+var sK4rT = f("UNHANDLED_DECISION", &pUnit, nil, nil, kT, &eK4rT)
+var suUV2 = f("OPERATION_NOT_PERMITTED", &pUnit, nil, nil, kT, &euUV2)
+var sWCoq = s(&iWCoq, &mWCoq, nil, kT, &eWCoq)
+var sZVvT = f("cause", &irAij, &mrAij, nil, ke, &eZVvT)
+var sDa8u = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eDa8u)
+var sT1sk = s(&iT1sk, nil, nil, ks, &eT1sk)
+var sTjIe = s(&iTjIe, &mTjIe, nil, ke, &eTjIe)
+var s5dOc = f("TERMINATE", &pUnit, nil, nil, kT, &e5dOc)
+var sLvIn = f("REQUEST_CANCEL", &pUnit, nil, nil, kT, &eLvIn)
+var sHkRR = f("ABANDON", &pUnit, nil, nil, kT, &eHkRR)
+var sua13 = s(&iua13, &mua13, nil, kT, &eua13)
+var sF5jF = f("workflowExecution", &idmVX, &mdmVX, nil, kT, &eF5jF)
+var s1h2U = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &e1h2U)
+var sP6yI = f("details", &io5sx, nil, nil, ks, &eP6yI)
+var shgDd = f("initiatedEventId", &iHUnT, nil, nil, kl, &ehgDd)
+var sn548 = f("startedEventId", &iHUnT, nil, nil, kl, &en548)
+var sClYM = s(&iClYM, &mClYM, nil, kT, &eClYM)
+var sH20L = f("workflowExecution", &idmVX, &mdmVX, nil, kT, &eH20L)
+var sOugD = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &eOugD)
+var s45ic = f("result", &io5sx, nil, nil, ks, &e45ic)
+var szUsd = f("initiatedEventId", &iHUnT, nil, nil, kl, &ezUsd)
+var sP5Tk = f("startedEventId", &iHUnT, nil, nil, kl, &eP5Tk)
+var sEXZj = s(&iEXZj, &mEXZj, nil, kT, &eEXZj)
+var sOafL = f("workflowExecution", &idmVX, &mdmVX, nil, kT, &eOafL)
+var seyAu = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &eeyAu)
+var sbtKy = f("reason", &i9PO8, nil, nil, ks, &ebtKy)
+var s1CNP = f("details", &io5sx, nil, nil, ks, &e1CNP)
+var srhnO = f("initiatedEventId", &iHUnT, nil, nil, kl, &erhnO)
+var s9iOx = f("startedEventId", &iHUnT, nil, nil, kl, &e9iOx)
+var svUY9 = s(&ivUY9, &mvUY9, nil, kT, &evUY9)
+var s8ztc = f("workflowExecution", &idmVX, &mdmVX, nil, kT, &e8ztc)
+var sG83I = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &eG83I)
+var sK14x = f("initiatedEventId", &iHUnT, nil, nil, kl, &eK14x)
+var snDnm = s(&inDnm, &mnDnm, nil, kT, &enDnm)
+var s09w6 = f("workflowExecution", &idmVX, &mdmVX, nil, kT, &e09w6)
+var sIjOL = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &eIjOL)
+var s2Eqe = f("initiatedEventId", &iHUnT, nil, nil, kl, &e2Eqe)
+var se5wh = f("startedEventId", &iHUnT, nil, nil, kl, &ee5wh)
+var sLVFl = s(&iLVFl, &mLVFl, nil, kT, &eLVFl)
+var sTcff = f("workflowExecution", &idmVX, &mdmVX, nil, kT, &eTcff)
+var s4IOy = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &e4IOy)
+var svzy8 = f("timeoutType", &ipbLR, &mpbLR, nil, ke, &evzy8)
+var sfzGw = f("initiatedEventId", &iHUnT, nil, nil, kl, &efzGw)
+var sG3PS = f("startedEventId", &iHUnT, nil, nil, kl, &eG3PS)
+var sZzVs = s(&iZzVs, &mZzVs, nil, ke, &eZzVs)
+var sSRdn = f("COMPLETED", &pUnit, nil, nil, kT, &eSRdn)
+var suNSl = f("FAILED", &pUnit, nil, nil, kT, &euNSl)
+var sjMRG = f("CANCELED", &pUnit, nil, nil, kT, &ejMRG)
+var sxAK7 = f("TERMINATED", &pUnit, nil, nil, kT, &exAK7)
+var sQ6NY = f("CONTINUED_AS_NEW", &pUnit, nil, nil, kT, &eQ6NY)
+var s132J = f("TIMED_OUT", &pUnit, nil, nil, kT, &e132J)
+var sPYLF = s(&iPYLF, &mPYLF, nil, kT, &ePYLF)
+var sCsBU = f("status", &iZzVs, &mZzVs, nil, ke, &eCsBU)
+var scslB = s(&icslB, &mcslB, nil, kT, &ecslB)
+var su5JJ = f("result", &io5sx, nil, nil, ks, &eu5JJ)
+var sGcne = s(&iGcne, &mGcne, nil, ke, &eGcne)
+var sA9gJ = f("UNHANDLED_DECISION", &pUnit, nil, nil, kT, &eA9gJ)
+var sj9DB = f("OPERATION_NOT_PERMITTED", &pUnit, nil, nil, kT, &ej9DB)
+var snfU7 = s(&infU7, &mnfU7, nil, kT, &enfU7)
+var st8mz = f("cause", &iGcne, &mGcne, nil, ke, &et8mz)
+var sOsBx = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eOsBx)
+var s4xTw = s(&i4xTw, &m4xTw, nil, kT, &e4xTw)
+var sD5SL = f("input", &io5sx, nil, nil, ks, &eD5SL)
+var sZf67 = f("executionStartToCloseTimeout", &i6ZND, nil, nil, ks, &eZf67)
+var s8WzX = f("taskList", &iNlik, &mNlik, nil, kT, &e8WzX)
+var sdavP = f("taskPriority", &i221S, nil, nil, ks, &edavP)
+var sJPir = f("taskStartToCloseTimeout", &i6ZND, nil, nil, ks, &eJPir)
+var skcNg = f("childPolicy", &iTjIe, &mTjIe, nil, ke, &ekcNg)
+var sSTGV = f("tagList", &ivT8A, &mvT8A, nil, kL, &eSTGV)
+var sGFXm = f("workflowTypeVersion", &io6Dg, nil, nil, ks, &eGFXm)
+var sonNq = f("lambdaRole", &ic9eP, nil, nil, ks, &eonNq)
+var saeCK = s(&iaeCK, &maeCK, nil, ke, &eaeCK)
+var sE5bT = f("UNHANDLED_DECISION", &pUnit, nil, nil, kT, &eE5bT)
+var sZTQw = f("WORKFLOW_TYPE_DEPRECATED", &pUnit, nil, nil, kT, &eZTQw)
+var sxqku = f("WORKFLOW_TYPE_DOES_NOT_EXIST", &pUnit, nil, nil, kT, &exqku)
+var sMkjV = f("DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED", &pUnit, nil, nil, kT, &eMkjV)
+var s1W0i = f("DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED", &pUnit, nil, nil, kT, &e1W0i)
+var sUwdl = f("DEFAULT_TASK_LIST_UNDEFINED", &pUnit, nil, nil, kT, &eUwdl)
+var sT0Ya = f("DEFAULT_CHILD_POLICY_UNDEFINED", &pUnit, nil, nil, kT, &eT0Ya)
+var sYTdV = f("CONTINUE_AS_NEW_WORKFLOW_EXECUTION_RATE_EXCEEDED", &pUnit, nil, nil, kT, &eYTdV)
+var sPOlL = f("OPERATION_NOT_PERMITTED", &pUnit, nil, nil, kT, &ePOlL)
+var s8LXL = s(&i8LXL, &m8LXL, nil, kT, &e8LXL)
+var sbwjJ = f("cause", &iaeCK, &maeCK, nil, ke, &ebwjJ)
+var swCwl = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &ewCwl)
+var sLJM3 = s(&iLJM3, nil, nil, ki, &eLJM3)
+var so5sx = s(&io5sx, nil, nil, ks, &eo5sx)
+var sMoma = s(&iMoma, &mMoma, nil, kT, &eMoma)
+var s5Sbo = f("decisionType", &iZwWP, &mZwWP, nil, ke, &e5Sbo)
+var sqIGL = f("scheduleActivityTaskDecisionAttributes", &icwAL, &mcwAL, nil, kT, &eqIGL)
+var sNP0o = f("requestCancelActivityTaskDecisionAttributes", &iCN8Y, &mCN8Y, nil, kT, &eNP0o)
+var sWYcQ = f("completeWorkflowExecutionDecisionAttributes", &icslB, &mcslB, nil, kT, &eWYcQ)
+var sqebp = f("failWorkflowExecutionDecisionAttributes", &i8j6i, &m8j6i, nil, kT, &eqebp)
+var swj7Y = f("cancelWorkflowExecutionDecisionAttributes", &igveS, &mgveS, nil, kT, &ewj7Y)
+var sFiD3 = f("continueAsNewWorkflowExecutionDecisionAttributes", &i4xTw, &m4xTw, nil, kT, &eFiD3)
+var spaVL = f("recordMarkerDecisionAttributes", &ipiAH, &mpiAH, nil, kT, &epaVL)
+var s0uf4 = f("startTimerDecisionAttributes", &iUPmG, &mUPmG, nil, kT, &e0uf4)
+var sxcXV = f("cancelTimerDecisionAttributes", &iTlh1, &mTlh1, nil, kT, &excXV)
+var sibrP = f("signalExternalWorkflowExecutionDecisionAttributes", &icTB2, &mcTB2, nil, kT, &eibrP)
+var sPrKS = f("requestCancelExternalWorkflowExecutionDecisionAttributes", &iD808, &mD808, nil, kT, &ePrKS)
+var stujr = f("startChildWorkflowExecutionDecisionAttributes", &iXIEp, &mXIEp, nil, kT, &etujr)
+var sYefV = f("scheduleLambdaFunctionDecisionAttributes", &iGSDO, &mGSDO, nil, kT, &eYefV)
+var s3ouU = s(&i3ouU, &m3ouU, nil, kL, &e3ouU)
+var s6DZ7 = f("member", &iMoma, &mMoma, nil, kT, &e6DZ7)
+var st7P3 = s(&it7P3, &mt7P3, nil, kT, &et7P3)
+var sikya = f("executionContext", &io5sx, nil, nil, ks, &eikya)
+var svhxD = f("scheduledEventId", &iHUnT, nil, nil, kl, &evhxD)
+var sVQVz = f("startedEventId", &iHUnT, nil, nil, kl, &eVQVz)
+var s3LWJ = f("taskList", &iNlik, &mNlik, nil, kT, &e3LWJ)
+var sbEJn = f("taskListScheduleToStartTimeout", &i6ZND, nil, nil, ks, &ebEJn)
+var sPwMs = s(&iPwMs, &mPwMs, nil, kT, &ePwMs)
+var sAs7q = f("taskList", &iNlik, &mNlik, nil, kT, &eAs7q)
+var s2tBX = f("taskPriority", &i221S, nil, nil, ks, &e2tBX)
+var ssjVD = f("startToCloseTimeout", &i6ZND, nil, nil, ks, &esjVD)
+var sYzA2 = f("scheduleToStartTimeout", &i6ZND, nil, nil, ks, &eYzA2)
+var sy3gs = s(&iy3gs, &my3gs, nil, kT, &ey3gs)
+var sHU27 = f("identity", &izr08, nil, nil, ks, &eHU27)
+var sUMQ3 = f("scheduledEventId", &iHUnT, nil, nil, kl, &eUMQ3)
+var sdD0j = s(&idD0j, &mdD0j, nil, kT, &edD0j)
+var sReUC = f("timeoutType", &iVM0q, &mVM0q, nil, ke, &eReUC)
+var s1naP = f("scheduledEventId", &iHUnT, nil, nil, kl, &e1naP)
+var sSggo = f("startedEventId", &iHUnT, nil, nil, kl, &eSggo)
+var sVM0q = s(&iVM0q, &mVM0q, nil, ke, &eVM0q)
+var sqjTW = f("START_TO_CLOSE", &pUnit, nil, nil, kT, &eqjTW)
+var sJS4m = f("SCHEDULE_TO_START", &pUnit, nil, nil, kT, &eJS4m)
+var sZwWP = s(&iZwWP, &mZwWP, nil, ke, &eZwWP)
+var sicXL = f("ScheduleActivityTask", &pUnit, nil, nil, kT, &eicXL)
+var sXEGM = f("RequestCancelActivityTask", &pUnit, nil, nil, kT, &eXEGM)
+var sKj9Q = f("CompleteWorkflowExecution", &pUnit, nil, nil, kT, &eKj9Q)
+var sKoXL = f("FailWorkflowExecution", &pUnit, nil, nil, kT, &eKoXL)
+var sfx3w = f("CancelWorkflowExecution", &pUnit, nil, nil, kT, &efx3w)
+var szBxL = f("ContinueAsNewWorkflowExecution", &pUnit, nil, nil, kT, &ezBxL)
+var s7wH6 = f("RecordMarker", &pUnit, nil, nil, kT, &e7wH6)
+var sww10 = f("StartTimer", &pUnit, nil, nil, kT, &eww10)
+var s2XUt = f("CancelTimer", &pUnit, nil, nil, kT, &e2XUt)
+var sF89V = f("SignalExternalWorkflowExecution", &pUnit, nil, nil, kT, &eF89V)
+var s0hKM = f("RequestCancelExternalWorkflowExecution", &pUnit, nil, nil, kT, &e0hKM)
+var sCpyF = f("StartChildWorkflowExecution", &pUnit, nil, nil, kT, &eCpyF)
+var sycWX = f("ScheduleLambdaFunction", &pUnit, nil, nil, kT, &eycWX)
+var sk7jJ = s(&ik7jJ, &mk7jJ, &t2, kT, &ek7jJ)
+var sARz8 = f("message", &iuPT3, nil, nil, ks, &eARz8)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sZtJ2 = s(&iZtJ2, &mZtJ2, &t2, kT, &eZtJ2)
+var sxB5w = f("message", &iuPT3, nil, nil, ks, &exB5w)
+var s35aH = s(&i35aH, &m35aH, nil, kT, &e35aH)
+var svoIW = f("workflowExecutionRetentionPeriodInDays", &iNcbi, nil, nil, ks, &evoIW)
+var sV2gt = s(&iV2gt, &mV2gt, &t2, kT, &eV2gt)
+var s8DIU = f("message", &iuPT3, nil, nil, ks, &e8DIU)
+var sDGBW = s(&iDGBW, &mDGBW, nil, kT, &eDGBW)
+var s1w4D = f("name", &ivlIr, nil, nil, ks, &e1w4D)
+var sClXI = f("status", &ibhVw, &mbhVw, nil, ke, &eClXI)
+var sj7FX = f("description", &iaKgY, nil, nil, ks, &ej7FX)
+var sgkW2 = f("arn", &ic9eP, nil, nil, ks, &egkW2)
+var sRCnz = s(&iRCnz, &mRCnz, nil, kL, &eRCnz)
+var sJLVd = f("member", &iDGBW, &mDGBW, nil, kT, &eJLVd)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var sNcbi = s(&iNcbi, nil, nil, ks, &eNcbi)
+var s1FaQ = s(&i1FaQ, nil, nil, ks, &e1FaQ)
+var s6ZND = s(&i6ZND, nil, nil, ks, &e6ZND)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sHUnT = s(&iHUnT, nil, nil, kl, &eHUnT)
+var sTc7z = s(&iTc7z, &mTc7z, nil, ke, &eTc7z)
+var syd1G = f("WorkflowExecutionStarted", &pUnit, nil, nil, kT, &eyd1G)
+var szmg1 = f("WorkflowExecutionCancelRequested", &pUnit, nil, nil, kT, &ezmg1)
+var sD9pt = f("WorkflowExecutionCompleted", &pUnit, nil, nil, kT, &eD9pt)
+var shEI7 = f("CompleteWorkflowExecutionFailed", &pUnit, nil, nil, kT, &ehEI7)
+var s12GD = f("WorkflowExecutionFailed", &pUnit, nil, nil, kT, &e12GD)
+var sD8yw = f("FailWorkflowExecutionFailed", &pUnit, nil, nil, kT, &eD8yw)
+var svKeP = f("WorkflowExecutionTimedOut", &pUnit, nil, nil, kT, &evKeP)
+var sUB7f = f("WorkflowExecutionCanceled", &pUnit, nil, nil, kT, &eUB7f)
+var sbU4L = f("CancelWorkflowExecutionFailed", &pUnit, nil, nil, kT, &ebU4L)
+var s0Njy = f("WorkflowExecutionContinuedAsNew", &pUnit, nil, nil, kT, &e0Njy)
+var s2LAP = f("ContinueAsNewWorkflowExecutionFailed", &pUnit, nil, nil, kT, &e2LAP)
+var suLAf = f("WorkflowExecutionTerminated", &pUnit, nil, nil, kT, &euLAf)
+var sgcqz = f("DecisionTaskScheduled", &pUnit, nil, nil, kT, &egcqz)
+var stSE8 = f("DecisionTaskStarted", &pUnit, nil, nil, kT, &etSE8)
+var sOKcq = f("DecisionTaskCompleted", &pUnit, nil, nil, kT, &eOKcq)
+var s5eLc = f("DecisionTaskTimedOut", &pUnit, nil, nil, kT, &e5eLc)
+var sZSv3 = f("ActivityTaskScheduled", &pUnit, nil, nil, kT, &eZSv3)
+var suiTz = f("ScheduleActivityTaskFailed", &pUnit, nil, nil, kT, &euiTz)
+var sRgz8 = f("ActivityTaskStarted", &pUnit, nil, nil, kT, &eRgz8)
+var saHM1 = f("ActivityTaskCompleted", &pUnit, nil, nil, kT, &eaHM1)
+var scdE8 = f("ActivityTaskFailed", &pUnit, nil, nil, kT, &ecdE8)
+var szu7U = f("ActivityTaskTimedOut", &pUnit, nil, nil, kT, &ezu7U)
+var s8eXq = f("ActivityTaskCanceled", &pUnit, nil, nil, kT, &e8eXq)
+var su6iP = f("ActivityTaskCancelRequested", &pUnit, nil, nil, kT, &eu6iP)
+var srqIl = f("RequestCancelActivityTaskFailed", &pUnit, nil, nil, kT, &erqIl)
+var sdrtv = f("WorkflowExecutionSignaled", &pUnit, nil, nil, kT, &edrtv)
+var sdMJd = f("MarkerRecorded", &pUnit, nil, nil, kT, &edMJd)
+var s4Ra6 = f("RecordMarkerFailed", &pUnit, nil, nil, kT, &e4Ra6)
+var sJfiG = f("TimerStarted", &pUnit, nil, nil, kT, &eJfiG)
+var spyv6 = f("StartTimerFailed", &pUnit, nil, nil, kT, &epyv6)
+var syHvL = f("TimerFired", &pUnit, nil, nil, kT, &eyHvL)
+var ssfNL = f("TimerCanceled", &pUnit, nil, nil, kT, &esfNL)
+var sEgZk = f("CancelTimerFailed", &pUnit, nil, nil, kT, &eEgZk)
+var sV0hG = f("StartChildWorkflowExecutionInitiated", &pUnit, nil, nil, kT, &eV0hG)
+var sRMKo = f("StartChildWorkflowExecutionFailed", &pUnit, nil, nil, kT, &eRMKo)
+var sV61W = f("ChildWorkflowExecutionStarted", &pUnit, nil, nil, kT, &eV61W)
+var sTTko = f("ChildWorkflowExecutionCompleted", &pUnit, nil, nil, kT, &eTTko)
+var syy2o = f("ChildWorkflowExecutionFailed", &pUnit, nil, nil, kT, &eyy2o)
+var sbecS = f("ChildWorkflowExecutionTimedOut", &pUnit, nil, nil, kT, &ebecS)
+var s9vyL = f("ChildWorkflowExecutionCanceled", &pUnit, nil, nil, kT, &e9vyL)
+var suykq = f("ChildWorkflowExecutionTerminated", &pUnit, nil, nil, kT, &euykq)
+var so1xn = f("SignalExternalWorkflowExecutionInitiated", &pUnit, nil, nil, kT, &eo1xn)
+var sNla2 = f("SignalExternalWorkflowExecutionFailed", &pUnit, nil, nil, kT, &eNla2)
+var sny0m = f("ExternalWorkflowExecutionSignaled", &pUnit, nil, nil, kT, &eny0m)
+var swUfE = f("RequestCancelExternalWorkflowExecutionInitiated", &pUnit, nil, nil, kT, &ewUfE)
+var sF3bw = f("RequestCancelExternalWorkflowExecutionFailed", &pUnit, nil, nil, kT, &eF3bw)
+var sr7Zr = f("ExternalWorkflowExecutionCancelRequested", &pUnit, nil, nil, kT, &er7Zr)
+var s1Z3k = f("LambdaFunctionScheduled", &pUnit, nil, nil, kT, &e1Z3k)
+var sF5kF = f("LambdaFunctionStarted", &pUnit, nil, nil, kT, &eF5kF)
+var s0FtQ = f("LambdaFunctionCompleted", &pUnit, nil, nil, kT, &e0FtQ)
+var s427G = f("LambdaFunctionFailed", &pUnit, nil, nil, kT, &e427G)
+var svhfL = f("LambdaFunctionTimedOut", &pUnit, nil, nil, kT, &evhfL)
+var sac5s = f("ScheduleLambdaFunctionFailed", &pUnit, nil, nil, kT, &eac5s)
+var s6oGg = f("StartLambdaFunctionFailed", &pUnit, nil, nil, kT, &e6oGg)
+var s8877 = s(&i8877, &m8877, nil, ke, &e8877)
+var shiYI = f("OPEN", &pUnit, nil, nil, kT, &ehiYI)
+var seuGN = f("CLOSED", &pUnit, nil, nil, kT, &eeuGN)
+var s9QiN = s(&i9QiN, &m9QiN, nil, kT, &e9QiN)
+var svuGR = f("oldestDate", &inIVj, nil, nil, kt, &evuGR)
+var s2SfJ = f("latestDate", &inIVj, nil, nil, kt, &e2SfJ)
+var ssK1S = s(&isK1S, &msK1S, nil, kT, &esK1S)
+var sRsVm = f("workflowExecution", &idmVX, &mdmVX, nil, kT, &eRsVm)
+var sJUlZ = f("initiatedEventId", &iHUnT, nil, nil, kl, &eJUlZ)
+var spRrG = s(&ipRrG, &mpRrG, nil, kT, &epRrG)
+var seRYO = f("workflowExecution", &idmVX, &mdmVX, nil, kT, &eeRYO)
+var sDF8E = f("initiatedEventId", &iHUnT, nil, nil, kl, &eDF8E)
+var s9PO8 = s(&i9PO8, nil, nil, ks, &e9PO8)
+var s8j6i = s(&i8j6i, &m8j6i, nil, kT, &e8j6i)
+var sUrgZ = f("reason", &i9PO8, nil, nil, ks, &eUrgZ)
+var sa4rw = f("details", &io5sx, nil, nil, ks, &ea4rw)
+var skYRq = s(&ikYRq, &mkYRq, nil, ke, &ekYRq)
+var sI0O0 = f("UNHANDLED_DECISION", &pUnit, nil, nil, kT, &eI0O0)
+var s1duR = f("OPERATION_NOT_PERMITTED", &pUnit, nil, nil, kT, &e1duR)
+var sMRWL = s(&iMRWL, &mMRWL, nil, kT, &eMRWL)
+var snxLQ = f("cause", &ikYRq, &mkYRq, nil, ke, &enxLQ)
+var sRjC2 = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eRjC2)
+var szTJv = s(&izTJv, nil, nil, ks, &ezTJv)
+var sgwbO = s(&igwbO, nil, nil, ks, &egwbO)
+var smp1b = s(&imp1b, nil, nil, ks, &emp1b)
+var ssA8P = s(&isA8P, &msA8P, nil, kT, &esA8P)
+var s2wIB = f("eventTimestamp", &inIVj, nil, nil, kt, &e2wIB)
+var sTaMU = f("eventType", &iTc7z, &mTc7z, nil, ke, &eTaMU)
+var sL96d = f("eventId", &iHUnT, nil, nil, kl, &eL96d)
+var sK3lZ = f("workflowExecutionStartedEventAttributes", &iK5TQ, &mK5TQ, nil, kT, &eK3lZ)
+var sQM7O = f("workflowExecutionCompletedEventAttributes", &ik42J, &mk42J, nil, kT, &eQM7O)
+var sfYzl = f("completeWorkflowExecutionFailedEventAttributes", &infU7, &mnfU7, nil, kT, &efYzl)
+var smRHA = f("workflowExecutionFailedEventAttributes", &ih7nY, &mh7nY, nil, kT, &emRHA)
+var s6Hz2 = f("failWorkflowExecutionFailedEventAttributes", &iMRWL, &mMRWL, nil, kT, &e6Hz2)
+var s0h42 = f("workflowExecutionTimedOutEventAttributes", &ix9cr, &mx9cr, nil, kT, &e0h42)
+var scAGx = f("workflowExecutionCanceledEventAttributes", &i66m2, &m66m2, nil, kT, &ecAGx)
+var sH1sb = f("cancelWorkflowExecutionFailedEventAttributes", &iWCoq, &mWCoq, nil, kT, &eH1sb)
+var sKyaA = f("workflowExecutionContinuedAsNewEventAttributes", &idZ0o, &mdZ0o, nil, kT, &eKyaA)
+var ssJx0 = f("continueAsNewWorkflowExecutionFailedEventAttributes", &i8LXL, &m8LXL, nil, kT, &esJx0)
+var s9oaE = f("workflowExecutionTerminatedEventAttributes", &ia8Ga, &ma8Ga, nil, kT, &e9oaE)
+var sK5XG = f("workflowExecutionCancelRequestedEventAttributes", &iukoF, &mukoF, nil, kT, &eK5XG)
+var sKHXC = f("decisionTaskScheduledEventAttributes", &iPwMs, &mPwMs, nil, kT, &eKHXC)
+var sNOrN = f("decisionTaskStartedEventAttributes", &iy3gs, &my3gs, nil, kT, &eNOrN)
+var ssKkL = f("decisionTaskCompletedEventAttributes", &it7P3, &mt7P3, nil, kT, &esKkL)
+var s9rWP = f("decisionTaskTimedOutEventAttributes", &idD0j, &mdD0j, nil, kT, &e9rWP)
+var sbtQc = f("activityTaskScheduledEventAttributes", &i7dnM, &m7dnM, nil, kT, &ebtQc)
+var sVdZ6 = f("activityTaskStartedEventAttributes", &iDJo6, &mDJo6, nil, kT, &eVdZ6)
+var spstg = f("activityTaskCompletedEventAttributes", &iXC6t, &mXC6t, nil, kT, &epstg)
+var szM7T = f("activityTaskFailedEventAttributes", &iLu9Z, &mLu9Z, nil, kT, &ezM7T)
+var spni6 = f("activityTaskTimedOutEventAttributes", &iGBnM, &mGBnM, nil, kT, &epni6)
+var sYJDN = f("activityTaskCanceledEventAttributes", &iRt1Q, &mRt1Q, nil, kT, &eYJDN)
+var sR5OA = f("activityTaskCancelRequestedEventAttributes", &iBdZH, &mBdZH, nil, kT, &eR5OA)
+var s5yXD = f("workflowExecutionSignaledEventAttributes", &iYmGM, &mYmGM, nil, kT, &e5yXD)
+var sBusM = f("markerRecordedEventAttributes", &iOstR, &mOstR, nil, kT, &eBusM)
+var sY2Gr = f("recordMarkerFailedEventAttributes", &iTbSt, &mTbSt, nil, kT, &eY2Gr)
+var s1Qj8 = f("timerStartedEventAttributes", &ifR1N, &mfR1N, nil, kT, &e1Qj8)
+var sdTG1 = f("timerFiredEventAttributes", &ir7pY, &mr7pY, nil, kT, &edTG1)
+var s8gt9 = f("timerCanceledEventAttributes", &iFMlV, &mFMlV, nil, kT, &e8gt9)
+var sEdZM = f("startChildWorkflowExecutionInitiatedEventAttributes", &ibaGC, &mbaGC, nil, kT, &eEdZM)
+var sb8bo = f("childWorkflowExecutionStartedEventAttributes", &ivUY9, &mvUY9, nil, kT, &eb8bo)
+var sOQeY = f("childWorkflowExecutionCompletedEventAttributes", &iClYM, &mClYM, nil, kT, &eOQeY)
+var ssuxp = f("childWorkflowExecutionFailedEventAttributes", &iEXZj, &mEXZj, nil, kT, &esuxp)
+var s3OK3 = f("childWorkflowExecutionTimedOutEventAttributes", &iLVFl, &mLVFl, nil, kT, &e3OK3)
+var sTjCo = f("childWorkflowExecutionCanceledEventAttributes", &iua13, &mua13, nil, kT, &eTjCo)
+var srEwq = f("childWorkflowExecutionTerminatedEventAttributes", &inDnm, &mnDnm, nil, kT, &erEwq)
+var sXT6b = f("signalExternalWorkflowExecutionInitiatedEventAttributes", &ifxFU, &mfxFU, nil, kT, &eXT6b)
+var sbCUB = f("externalWorkflowExecutionSignaledEventAttributes", &ipRrG, &mpRrG, nil, kT, &ebCUB)
+var srCOB = f("signalExternalWorkflowExecutionFailedEventAttributes", &iIxy5, &mIxy5, nil, kT, &erCOB)
+var supgs = f("externalWorkflowExecutionCancelRequestedEventAttributes", &isK1S, &msK1S, nil, kT, &eupgs)
+var sK0Q9 = f("requestCancelExternalWorkflowExecutionInitiatedEventAttributes", &iXiID, &mXiID, nil, kT, &eK0Q9)
+var sZJRO = f("requestCancelExternalWorkflowExecutionFailedEventAttributes", &i6WBV, &m6WBV, nil, kT, &eZJRO)
+var s9eG1 = f("scheduleActivityTaskFailedEventAttributes", &iNQvw, &mNQvw, nil, kT, &e9eG1)
+var srEKj = f("requestCancelActivityTaskFailedEventAttributes", &it4Nj, &mt4Nj, nil, kT, &erEKj)
+var sgXlu = f("startTimerFailedEventAttributes", &ipmww, &mpmww, nil, kT, &egXlu)
+var sHs2g = f("cancelTimerFailedEventAttributes", &iacxa, &macxa, nil, kT, &eHs2g)
+var shkt0 = f("startChildWorkflowExecutionFailedEventAttributes", &i0LJ3, &m0LJ3, nil, kT, &ehkt0)
+var sDNBW = f("lambdaFunctionScheduledEventAttributes", &inIZt, &mnIZt, nil, kT, &eDNBW)
+var sY2J0 = f("lambdaFunctionStartedEventAttributes", &ingTF, &mngTF, nil, kT, &eY2J0)
+var smkwv = f("lambdaFunctionCompletedEventAttributes", &iRInF, &mRInF, nil, kT, &emkwv)
+var sOIbK = f("lambdaFunctionFailedEventAttributes", &iuxKM, &muxKM, nil, kT, &eOIbK)
+var sHKGj = f("lambdaFunctionTimedOutEventAttributes", &iMGMV, &mMGMV, nil, kT, &eHKGj)
+var s14VC = f("scheduleLambdaFunctionFailedEventAttributes", &iy3oG, &my3oG, nil, kT, &e14VC)
+var sjCpS = f("startLambdaFunctionFailedEventAttributes", &iRiRL, &mRiRL, nil, kT, &ejCpS)
+var skmyC = s(&ikmyC, &mkmyC, nil, kL, &ekmyC)
+var sDHV4 = f("member", &isA8P, &msA8P, nil, kT, &eDHV4)
+var szr08 = s(&izr08, nil, nil, ks, &ezr08)
+var sRInF = s(&iRInF, &mRInF, nil, kT, &eRInF)
+var saQsx = f("scheduledEventId", &iHUnT, nil, nil, kl, &eaQsx)
+var sa5FH = f("startedEventId", &iHUnT, nil, nil, kl, &ea5FH)
+var suYcY = f("result", &io5sx, nil, nil, ks, &euYcY)
+var suxKM = s(&iuxKM, &muxKM, nil, kT, &euxKM)
+var sXN2N = f("scheduledEventId", &iHUnT, nil, nil, kl, &eXN2N)
+var s25jm = f("startedEventId", &iHUnT, nil, nil, kl, &e25jm)
+var sgYFq = f("reason", &i9PO8, nil, nil, ks, &egYFq)
+var sURji = f("details", &io5sx, nil, nil, ks, &eURji)
+var snIZt = s(&inIZt, &mnIZt, nil, kT, &enIZt)
+var s1DOJ = f("id", &izTJv, nil, nil, ks, &e1DOJ)
+var s3I6f = f("name", &imp1b, nil, nil, ks, &e3I6f)
+var saRVi = f("control", &io5sx, nil, nil, ks, &eaRVi)
+var scxMK = f("input", &igwbO, nil, nil, ks, &ecxMK)
+var sJXby = f("startToCloseTimeout", &i6ZND, nil, nil, ks, &eJXby)
+var sEc2D = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eEc2D)
+var sngTF = s(&ingTF, &mngTF, nil, kT, &engTF)
+var sA84y = f("scheduledEventId", &iHUnT, nil, nil, kl, &eA84y)
+var sMGMV = s(&iMGMV, &mMGMV, nil, kT, &eMGMV)
+var sbdLK = f("scheduledEventId", &iHUnT, nil, nil, kl, &ebdLK)
+var s3me6 = f("startedEventId", &iHUnT, nil, nil, kl, &e3me6)
+var swFc5 = f("timeoutType", &ieyri, &meyri, nil, ke, &ewFc5)
+var seyri = s(&ieyri, &meyri, nil, ke, &eeyri)
+var s8EFa = f("START_TO_CLOSE", &pUnit, nil, nil, kT, &e8EFa)
+var szsvs = s(&izsvs, nil, nil, ks, &ezsvs)
+var s8Dkc = s(&i8Dkc, &m8Dkc, &t2, kT, &e8Dkc)
+var sTY9c = f("message", &iuPT3, nil, nil, ks, &eTY9c)
+var sMZMY = s(&iMZMY, nil, nil, ks, &eMZMY)
+var sOstR = s(&iOstR, &mOstR, nil, kT, &eOstR)
+var sRzo9 = f("markerName", &iMZMY, nil, nil, ks, &eRzo9)
+var surzZ = f("details", &io5sx, nil, nil, ks, &eurzZ)
+var saU48 = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eaU48)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var s7l5R = s(&i7l5R, nil, nil, ki, &e7l5R)
+var skodG = s(&ikodG, &mkodG, &t2, kT, &ekodG)
+var smAnN = f("message", &iuPT3, nil, nil, ks, &emAnN)
+var s8Rgu = s(&i8Rgu, nil, nil, ki, &e8Rgu)
+var sYH1Y = s(&iYH1Y, nil, nil, ks, &eYH1Y)
+var spiAH = s(&ipiAH, &mpiAH, nil, kT, &epiAH)
+var sXpI9 = f("markerName", &iMZMY, nil, nil, ks, &eXpI9)
+var snQbs = f("details", &io5sx, nil, nil, ks, &enQbs)
+var s4FBf = s(&i4FBf, &m4FBf, nil, ke, &e4FBf)
+var svf1v = f("OPERATION_NOT_PERMITTED", &pUnit, nil, nil, kT, &evf1v)
+var sTbSt = s(&iTbSt, &mTbSt, nil, kT, &eTbSt)
+var s0W0y = f("markerName", &iMZMY, nil, nil, ks, &e0W0y)
+var sx9jB = f("cause", &i4FBf, &m4FBf, nil, ke, &ex9jB)
+var sZ7ss = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eZ7ss)
+var sbhVw = s(&ibhVw, &mbhVw, nil, ke, &ebhVw)
+var sctMT = f("REGISTERED", &pUnit, nil, nil, kT, &ectMT)
+var sQQVD = f("DEPRECATED", &pUnit, nil, nil, kT, &eQQVD)
+var sCN8Y = s(&iCN8Y, &mCN8Y, nil, kT, &eCN8Y)
+var spKtM = f("activityId", &ip52g, nil, nil, ks, &epKtM)
+var s2vcd = s(&i2vcd, &m2vcd, nil, ke, &e2vcd)
+var scYhn = f("ACTIVITY_ID_UNKNOWN", &pUnit, nil, nil, kT, &ecYhn)
+var s50Au = f("OPERATION_NOT_PERMITTED", &pUnit, nil, nil, kT, &e50Au)
+var st4Nj = s(&it4Nj, &mt4Nj, nil, kT, &et4Nj)
+var sFs0n = f("activityId", &ip52g, nil, nil, ks, &eFs0n)
+var sLUyn = f("cause", &i2vcd, &m2vcd, nil, ke, &eLUyn)
+var sKswY = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eKswY)
+var sD808 = s(&iD808, &mD808, nil, kT, &eD808)
+var sOIFd = f("workflowId", &iITQ9, nil, nil, ks, &eOIFd)
+var s3D72 = f("runId", &immG6, nil, nil, ks, &e3D72)
+var skqSn = f("control", &io5sx, nil, nil, ks, &ekqSn)
+var s7EJI = s(&i7EJI, &m7EJI, nil, ke, &e7EJI)
+var sFdUv = f("UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION", &pUnit, nil, nil, kT, &eFdUv)
+var szsON = f("REQUEST_CANCEL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED", &pUnit, nil, nil, kT, &ezsON)
+var sxaL8 = f("OPERATION_NOT_PERMITTED", &pUnit, nil, nil, kT, &exaL8)
+var s6WBV = s(&i6WBV, &m6WBV, nil, kT, &e6WBV)
+var sGPeV = f("workflowId", &iITQ9, nil, nil, ks, &eGPeV)
+var skWDf = f("runId", &immG6, nil, nil, ks, &ekWDf)
+var swEfG = f("cause", &i7EJI, &m7EJI, nil, ke, &ewEfG)
+var s7rXV = f("initiatedEventId", &iHUnT, nil, nil, kl, &e7rXV)
+var sUhjO = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eUhjO)
+var sf9V4 = f("control", &io5sx, nil, nil, ks, &ef9V4)
+var sXiID = s(&iXiID, &mXiID, nil, kT, &eXiID)
+var sSTTF = f("workflowId", &iITQ9, nil, nil, ks, &eSTTF)
+var sskFK = f("runId", &immG6, nil, nil, ks, &eskFK)
+var siNEh = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eiNEh)
+var sMeCg = f("control", &io5sx, nil, nil, ks, &eMeCg)
+var sNQTa = s(&iNQTa, &mNQTa, nil, kT, &eNQTa)
+var sWl3V = f("key", &ixzWH, nil, nil, ks, &eWl3V)
+var sfgbV = f("value", &irQWS, nil, nil, ks, &efgbV)
+var sxzWH = s(&ixzWH, nil, nil, ks, &exzWH)
+var s48pr = s(&i48pr, &m48pr, nil, kL, &e48pr)
+var sMfZI = f("member", &ixzWH, nil, nil, ks, &eMfZI)
+var s4ga3 = s(&i4ga3, &m4ga3, nil, kL, &e4ga3)
+var sJsNj = f("member", &iNQTa, &mNQTa, nil, kT, &eJsNj)
+var srQWS = s(&irQWS, nil, nil, ks, &erQWS)
+var sXavH = s(&iXavH, nil, nil, kz, &eXavH)
+var scwAL = s(&icwAL, &mcwAL, nil, kT, &ecwAL)
+var sXoSj = f("activityType", &i0xg9, &m0xg9, nil, kT, &eXoSj)
+var srJjH = f("activityId", &ip52g, nil, nil, ks, &erJjH)
+var s6Pc6 = f("control", &io5sx, nil, nil, ks, &e6Pc6)
+var sXv3c = f("input", &io5sx, nil, nil, ks, &eXv3c)
+var sGYmn = f("scheduleToCloseTimeout", &i6ZND, nil, nil, ks, &eGYmn)
+var swNUZ = f("taskList", &iNlik, &mNlik, nil, kT, &ewNUZ)
+var sOZSy = f("taskPriority", &i221S, nil, nil, ks, &eOZSy)
+var sswIQ = f("scheduleToStartTimeout", &i6ZND, nil, nil, ks, &eswIQ)
+var sbk9A = f("startToCloseTimeout", &i6ZND, nil, nil, ks, &ebk9A)
+var s0NIZ = f("heartbeatTimeout", &i6ZND, nil, nil, ks, &e0NIZ)
+var sysDk = s(&iysDk, &mysDk, nil, ke, &eysDk)
+var sIvd6 = f("ACTIVITY_TYPE_DEPRECATED", &pUnit, nil, nil, kT, &eIvd6)
+var s5Ly6 = f("ACTIVITY_TYPE_DOES_NOT_EXIST", &pUnit, nil, nil, kT, &e5Ly6)
+var s0QNC = f("ACTIVITY_ID_ALREADY_IN_USE", &pUnit, nil, nil, kT, &e0QNC)
+var sVzch = f("OPEN_ACTIVITIES_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eVzch)
+var scddY = f("ACTIVITY_CREATION_RATE_EXCEEDED", &pUnit, nil, nil, kT, &ecddY)
+var sfcAx = f("DEFAULT_SCHEDULE_TO_CLOSE_TIMEOUT_UNDEFINED", &pUnit, nil, nil, kT, &efcAx)
+var sHPSe = f("DEFAULT_TASK_LIST_UNDEFINED", &pUnit, nil, nil, kT, &eHPSe)
+var sDG6o = f("DEFAULT_SCHEDULE_TO_START_TIMEOUT_UNDEFINED", &pUnit, nil, nil, kT, &eDG6o)
+var sfpZ9 = f("DEFAULT_START_TO_CLOSE_TIMEOUT_UNDEFINED", &pUnit, nil, nil, kT, &efpZ9)
+var sQUuw = f("DEFAULT_HEARTBEAT_TIMEOUT_UNDEFINED", &pUnit, nil, nil, kT, &eQUuw)
+var sedtj = f("OPERATION_NOT_PERMITTED", &pUnit, nil, nil, kT, &eedtj)
+var sNQvw = s(&iNQvw, &mNQvw, nil, kT, &eNQvw)
+var scCn9 = f("activityType", &i0xg9, &m0xg9, nil, kT, &ecCn9)
+var sJt1Y = f("activityId", &ip52g, nil, nil, ks, &eJt1Y)
+var s3AZV = f("cause", &iysDk, &mysDk, nil, ke, &e3AZV)
+var s3U5Q = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &e3U5Q)
+var sGSDO = s(&iGSDO, &mGSDO, nil, kT, &eGSDO)
+var sqzhQ = f("id", &izTJv, nil, nil, ks, &eqzhQ)
+var sHomi = f("name", &imp1b, nil, nil, ks, &eHomi)
+var sVhxq = f("control", &io5sx, nil, nil, ks, &eVhxq)
+var siZXj = f("input", &igwbO, nil, nil, ks, &eiZXj)
+var s11GQ = f("startToCloseTimeout", &i6ZND, nil, nil, ks, &e11GQ)
+var s0Ke0 = s(&i0Ke0, &m0Ke0, nil, ke, &e0Ke0)
+var s5m4N = f("ID_ALREADY_IN_USE", &pUnit, nil, nil, kT, &e5m4N)
+var s230T = f("OPEN_LAMBDA_FUNCTIONS_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &e230T)
+var sc0ec = f("LAMBDA_FUNCTION_CREATION_RATE_EXCEEDED", &pUnit, nil, nil, kT, &ec0ec)
+var sZqwU = f("LAMBDA_SERVICE_NOT_AVAILABLE_IN_REGION", &pUnit, nil, nil, kT, &eZqwU)
+var sy3oG = s(&iy3oG, &my3oG, nil, kT, &ey3oG)
+var syw3f = f("id", &izTJv, nil, nil, ks, &eyw3f)
+var smaS6 = f("name", &imp1b, nil, nil, ks, &emaS6)
+var sMpLt = f("cause", &i0Ke0, &m0Ke0, nil, ke, &eMpLt)
+var sqKNU = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eqKNU)
+var scTB2 = s(&icTB2, &mcTB2, nil, kT, &ecTB2)
+var sBEOg = f("workflowId", &iITQ9, nil, nil, ks, &eBEOg)
+var sKShA = f("runId", &immG6, nil, nil, ks, &eKShA)
+var sZAgg = f("signalName", &iHlt3, nil, nil, ks, &eZAgg)
+var sVV8K = f("input", &io5sx, nil, nil, ks, &eVV8K)
+var srOZc = f("control", &io5sx, nil, nil, ks, &erOZc)
+var snfxm = s(&infxm, &mnfxm, nil, ke, &enfxm)
+var sBKIN = f("UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION", &pUnit, nil, nil, kT, &eBKIN)
+var sjHrz = f("SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED", &pUnit, nil, nil, kT, &ejHrz)
+var sLoT1 = f("OPERATION_NOT_PERMITTED", &pUnit, nil, nil, kT, &eLoT1)
+var sIxy5 = s(&iIxy5, &mIxy5, nil, kT, &eIxy5)
+var sOIXL = f("workflowId", &iITQ9, nil, nil, ks, &eOIXL)
+var sUIYY = f("runId", &immG6, nil, nil, ks, &eUIYY)
+var shVD8 = f("cause", &infxm, &mnfxm, nil, ke, &ehVD8)
+var spJmr = f("initiatedEventId", &iHUnT, nil, nil, kl, &epJmr)
+var sdMpl = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &edMpl)
+var sjtEZ = f("control", &io5sx, nil, nil, ks, &ejtEZ)
+var sfxFU = s(&ifxFU, &mfxFU, nil, kT, &efxFU)
+var sFCk0 = f("workflowId", &iITQ9, nil, nil, ks, &eFCk0)
+var svzcA = f("runId", &immG6, nil, nil, ks, &evzcA)
+var s0dC5 = f("signalName", &iHlt3, nil, nil, ks, &e0dC5)
+var sicYA = f("input", &io5sx, nil, nil, ks, &eicYA)
+var sIpMs = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eIpMs)
+var sykzI = f("control", &io5sx, nil, nil, ks, &eykzI)
+var sHlt3 = s(&iHlt3, nil, nil, ks, &eHlt3)
+var sbXej = s(&ibXej, nil, nil, kz, &ebXej)
+var sXIEp = s(&iXIEp, &mXIEp, nil, kT, &eXIEp)
+var sjRmx = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &ejRmx)
+var sMXP6 = f("workflowId", &iITQ9, nil, nil, ks, &eMXP6)
+var swYck = f("control", &io5sx, nil, nil, ks, &ewYck)
+var sGhDV = f("input", &io5sx, nil, nil, ks, &eGhDV)
+var sHJE5 = f("executionStartToCloseTimeout", &i6ZND, nil, nil, ks, &eHJE5)
+var sRpjN = f("taskList", &iNlik, &mNlik, nil, kT, &eRpjN)
+var shqBQ = f("taskPriority", &i221S, nil, nil, ks, &ehqBQ)
+var suRKA = f("taskStartToCloseTimeout", &i6ZND, nil, nil, ks, &euRKA)
+var s5eEI = f("childPolicy", &iTjIe, &mTjIe, nil, ke, &e5eEI)
+var sxjnX = f("tagList", &ivT8A, &mvT8A, nil, kL, &exjnX)
+var s4tiE = f("lambdaRole", &ic9eP, nil, nil, ks, &e4tiE)
+var sO1YW = s(&iO1YW, &mO1YW, nil, ke, &eO1YW)
+var s1aLd = f("WORKFLOW_TYPE_DOES_NOT_EXIST", &pUnit, nil, nil, kT, &e1aLd)
+var sE2t5 = f("WORKFLOW_TYPE_DEPRECATED", &pUnit, nil, nil, kT, &eE2t5)
+var sEDf6 = f("OPEN_CHILDREN_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eEDf6)
+var sdZ83 = f("OPEN_WORKFLOWS_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &edZ83)
+var s7J8p = f("CHILD_CREATION_RATE_EXCEEDED", &pUnit, nil, nil, kT, &e7J8p)
+var s0Hje = f("WORKFLOW_ALREADY_RUNNING", &pUnit, nil, nil, kT, &e0Hje)
+var swEX0 = f("DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED", &pUnit, nil, nil, kT, &ewEX0)
+var sCnYT = f("DEFAULT_TASK_LIST_UNDEFINED", &pUnit, nil, nil, kT, &eCnYT)
+var s7Nbq = f("DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED", &pUnit, nil, nil, kT, &e7Nbq)
+var sW7Ub = f("DEFAULT_CHILD_POLICY_UNDEFINED", &pUnit, nil, nil, kT, &eW7Ub)
+var sCAEg = f("OPERATION_NOT_PERMITTED", &pUnit, nil, nil, kT, &eCAEg)
+var s0LJ3 = s(&i0LJ3, &m0LJ3, nil, kT, &e0LJ3)
+var sWq4s = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &eWq4s)
+var sz3i2 = f("cause", &iO1YW, &mO1YW, nil, ke, &ez3i2)
+var sQJ3d = f("workflowId", &iITQ9, nil, nil, ks, &eQJ3d)
+var smjW7 = f("initiatedEventId", &iHUnT, nil, nil, kl, &emjW7)
+var sy1D6 = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &ey1D6)
+var sbsDj = f("control", &io5sx, nil, nil, ks, &ebsDj)
+var sbaGC = s(&ibaGC, &mbaGC, nil, kT, &ebaGC)
+var sbr0V = f("workflowId", &iITQ9, nil, nil, ks, &ebr0V)
+var sOWjl = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &eOWjl)
+var sxMEV = f("control", &io5sx, nil, nil, ks, &exMEV)
+var sX7SC = f("input", &io5sx, nil, nil, ks, &eX7SC)
+var seYsU = f("executionStartToCloseTimeout", &i6ZND, nil, nil, ks, &eeYsU)
+var seUTx = f("taskList", &iNlik, &mNlik, nil, kT, &eeUTx)
+var s2LEX = f("taskPriority", &i221S, nil, nil, ks, &e2LEX)
+var sEJCj = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eEJCj)
+var ssB8S = f("childPolicy", &iTjIe, &mTjIe, nil, ke, &esB8S)
+var sdDkZ = f("taskStartToCloseTimeout", &i6ZND, nil, nil, ks, &edDkZ)
+var s7IOE = f("tagList", &ivT8A, &mvT8A, nil, kL, &e7IOE)
+var sHqOx = f("lambdaRole", &ic9eP, nil, nil, ks, &eHqOx)
+var s8MYQ = s(&i8MYQ, &m8MYQ, nil, ke, &e8MYQ)
+var s3eKZ = f("ASSUME_ROLE_FAILED", &pUnit, nil, nil, kT, &e3eKZ)
+var sRiRL = s(&iRiRL, &mRiRL, nil, kT, &eRiRL)
+var sqvOJ = f("scheduledEventId", &iHUnT, nil, nil, kl, &eqvOJ)
+var sX77k = f("cause", &i8MYQ, &m8MYQ, nil, ke, &eX77k)
+var suDqh = f("message", &iT1sk, nil, nil, ks, &euDqh)
+var sUPmG = s(&iUPmG, &mUPmG, nil, kT, &eUPmG)
+var sHgvG = f("timerId", &irAyY, nil, nil, ks, &eHgvG)
+var s5qBe = f("control", &io5sx, nil, nil, ks, &e5qBe)
+var s8Sbn = f("startToFireTimeout", &i1FaQ, nil, nil, ks, &e8Sbn)
+var swNHL = s(&iwNHL, &mwNHL, nil, ke, &ewNHL)
+var sPXMS = f("TIMER_ID_ALREADY_IN_USE", &pUnit, nil, nil, kT, &ePXMS)
+var sAUKF = f("OPEN_TIMERS_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eAUKF)
+var sdOKD = f("TIMER_CREATION_RATE_EXCEEDED", &pUnit, nil, nil, kT, &edOKD)
+var sACnz = f("OPERATION_NOT_PERMITTED", &pUnit, nil, nil, kT, &eACnz)
+var spmww = s(&ipmww, &mpmww, nil, kT, &epmww)
+var sRcpi = f("timerId", &irAyY, nil, nil, ks, &eRcpi)
+var sbiJ0 = f("cause", &iwNHL, &mwNHL, nil, ke, &ebiJ0)
+var suczl = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &euczl)
+var sXdXr = s(&iXdXr, nil, nil, ks, &eXdXr)
+var sANKQ = s(&iANKQ, &mANKQ, nil, kT, &eANKQ)
+var sgvu0 = f("tag", &iXdXr, nil, nil, ks, &egvu0)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &iXdXr, nil, nil, ks, &euvtv)
+var sNlik = s(&iNlik, &mNlik, nil, kT, &eNlik)
+var s0i6F = f("name", &iLDAO, nil, nil, ks, &e0i6F)
+var s221S = s(&i221S, nil, nil, ks, &e221S)
+var sXUeu = s(&iXUeu, nil, nil, ks, &eXUeu)
+var sNTjN = s(&iNTjN, nil, nil, ks, &eNTjN)
+var sFMlV = s(&iFMlV, &mFMlV, nil, kT, &eFMlV)
+var sXRXL = f("timerId", &irAyY, nil, nil, ks, &eXRXL)
+var skZtg = f("startedEventId", &iHUnT, nil, nil, kl, &ekZtg)
+var sn7IQ = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &en7IQ)
+var sr7pY = s(&ir7pY, &mr7pY, nil, kT, &er7pY)
+var sGtTJ = f("timerId", &irAyY, nil, nil, ks, &eGtTJ)
+var sj2vv = f("startedEventId", &iHUnT, nil, nil, kl, &ej2vv)
+var srAyY = s(&irAyY, nil, nil, ks, &erAyY)
+var sfR1N = s(&ifR1N, &mfR1N, nil, kT, &efR1N)
+var sUyI4 = f("timerId", &irAyY, nil, nil, ks, &eUyI4)
+var sUbgQ = f("control", &io5sx, nil, nil, ks, &eUbgQ)
+var sAU4e = f("startToFireTimeout", &i1FaQ, nil, nil, ks, &eAU4e)
+var sTFj1 = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eTFj1)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sU12j = s(&iU12j, &mU12j, &t3, kT, &eU12j)
+var sr0OP = f("message", &iuPT3, nil, nil, ks, &er0OP)
+var snsqN = s(&insqN, nil, nil, kz, &ensqN)
+var sMAvA = s(&iMAvA, &mMAvA, &t2, kT, &eMAvA)
+var sh1EY = f("message", &iuPT3, nil, nil, ks, &eh1EY)
+var sc1Uf = s(&ic1Uf, &mc1Uf, &t2, kT, &ec1Uf)
+var spfaX = f("message", &iuPT3, nil, nil, ks, &epfaX)
+var sqqap = s(&iqqap, &mqqap, &t2, kT, &eqqap)
+var s5X2y = f("message", &iuPT3, nil, nil, ks, &e5X2y)
+var skYKa = s(&ikYKa, &mkYKa, &t2, kT, &ekYKa)
+var sC4s7 = f("message", &iuPT3, nil, nil, ks, &eC4s7)
+var so6Dg = s(&io6Dg, nil, nil, ks, &eo6Dg)
+var sSJpn = s(&iSJpn, nil, nil, ks, &eSJpn)
+var sdmVX = s(&idmVX, &mdmVX, nil, kT, &edmVX)
+var s7gyJ = f("workflowId", &iITQ9, nil, nil, ks, &e7gyJ)
+var ssnIE = f("runId", &iMVmG, nil, nil, ks, &esnIE)
+var sLVHV = s(&iLVHV, &mLVHV, &t2, kT, &eLVHV)
+var s3vLC = f("message", &iuPT3, nil, nil, ks, &e3vLC)
+var s66m2 = s(&i66m2, &m66m2, nil, kT, &e66m2)
+var sqxNF = f("details", &io5sx, nil, nil, ks, &eqxNF)
+var sW8GM = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eW8GM)
+var sHHok = s(&iHHok, &mHHok, nil, ke, &eHHok)
+var sJPQm = f("CHILD_POLICY_APPLIED", &pUnit, nil, nil, kT, &eJPQm)
+var sukoF = s(&iukoF, &mukoF, nil, kT, &eukoF)
+var sX9XT = f("externalWorkflowExecution", &idmVX, &mdmVX, nil, kT, &eX9XT)
+var sfhlY = f("externalInitiatedEventId", &iHUnT, nil, nil, kl, &efhlY)
+var sn1uY = f("cause", &iHHok, &mHHok, nil, ke, &en1uY)
+var sk42J = s(&ik42J, &mk42J, nil, kT, &ek42J)
+var sCzhO = f("result", &io5sx, nil, nil, ks, &eCzhO)
+var sLBPL = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eLBPL)
+var szymA = s(&izymA, &mzymA, nil, kT, &ezymA)
+var sLw8G = f("taskStartToCloseTimeout", &i1FaQ, nil, nil, ks, &eLw8G)
+var sbqVU = f("executionStartToCloseTimeout", &i1FaQ, nil, nil, ks, &ebqVU)
+var sr4iP = f("taskList", &iNlik, &mNlik, nil, kT, &er4iP)
+var s6GTb = f("taskPriority", &i221S, nil, nil, ks, &e6GTb)
+var sBAyD = f("childPolicy", &iTjIe, &mTjIe, nil, ke, &eBAyD)
+var srZiF = f("lambdaRole", &ic9eP, nil, nil, ks, &erZiF)
+var sdZ0o = s(&idZ0o, &mdZ0o, nil, kT, &edZ0o)
+var shSIm = f("input", &io5sx, nil, nil, ks, &ehSIm)
+var sNqax = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &eNqax)
+var s8xB5 = f("newExecutionRunId", &iMVmG, nil, nil, ks, &e8xB5)
+var snrQD = f("executionStartToCloseTimeout", &i6ZND, nil, nil, ks, &enrQD)
+var stalV = f("taskList", &iNlik, &mNlik, nil, kT, &etalV)
+var sUSfu = f("taskPriority", &i221S, nil, nil, ks, &eUSfu)
+var sqjak = f("taskStartToCloseTimeout", &i6ZND, nil, nil, ks, &eqjak)
+var sCmFy = f("childPolicy", &iTjIe, &mTjIe, nil, ke, &eCmFy)
+var sQT1k = f("tagList", &ivT8A, &mvT8A, nil, kL, &eQT1k)
+var sj0YU = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &ej0YU)
+var sju9N = f("lambdaRole", &ic9eP, nil, nil, ks, &eju9N)
+var sh7nY = s(&ih7nY, &mh7nY, nil, kT, &eh7nY)
+var sOmK1 = f("reason", &i9PO8, nil, nil, ks, &eOmK1)
+var sa1vI = f("details", &io5sx, nil, nil, ks, &ea1vI)
+var smLfN = f("decisionTaskCompletedEventId", &iHUnT, nil, nil, kl, &emLfN)
+var sQ8sG = s(&iQ8sG, &mQ8sG, nil, kT, &eQ8sG)
+var sO9XI = f("workflowId", &iITQ9, nil, nil, ks, &eO9XI)
+var sW6aU = s(&iW6aU, &mW6aU, nil, kT, &eW6aU)
+var saw1s = f("execution", &idmVX, &mdmVX, nil, kT, &eaw1s)
+var soBtu = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &eoBtu)
+var s85gt = f("startTimestamp", &inIVj, nil, nil, kt, &e85gt)
+var s9E1m = f("closeTimestamp", &inIVj, nil, nil, kt, &e9E1m)
+var scrti = f("executionStatus", &i8877, &m8877, nil, ke, &ecrti)
+var sSoMz = f("closeStatus", &iZzVs, &mZzVs, nil, ke, &eSoMz)
+var ssztx = f("parent", &idmVX, &mdmVX, nil, kT, &esztx)
+var sLTAN = f("tagList", &ivT8A, &mvT8A, nil, kL, &eLTAN)
+var sMk3p = f("cancelRequested", &iJA2d, nil, nil, kz, &eMk3p)
+var sx3ND = s(&ix3ND, &mx3ND, nil, kL, &ex3ND)
+var swjy8 = f("member", &iW6aU, &mW6aU, nil, kT, &ewjy8)
+var sxG7h = s(&ixG7h, &mxG7h, nil, kT, &exG7h)
+var stL6c = f("openActivityTasks", &iLJM3, nil, nil, ki, &etL6c)
+var s9it2 = f("openDecisionTasks", &i7l5R, nil, nil, ki, &e9it2)
+var sDLPy = f("openTimers", &iLJM3, nil, nil, ki, &eDLPy)
+var sIRTD = f("openChildWorkflowExecutions", &iLJM3, nil, nil, ki, &eIRTD)
+var sNurW = f("openLambdaFunctions", &iLJM3, nil, nil, ki, &eNurW)
+var sYmGM = s(&iYmGM, &mYmGM, nil, kT, &eYmGM)
+var sexGT = f("signalName", &iHlt3, nil, nil, ks, &eexGT)
+var swuo4 = f("input", &io5sx, nil, nil, ks, &ewuo4)
+var seyGi = f("externalWorkflowExecution", &idmVX, &mdmVX, nil, kT, &eeyGi)
+var sEaFY = f("externalInitiatedEventId", &iHUnT, nil, nil, kl, &eEaFY)
+var sK5TQ = s(&iK5TQ, &mK5TQ, nil, kT, &eK5TQ)
+var sBRI3 = f("input", &io5sx, nil, nil, ks, &eBRI3)
+var sP4C7 = f("executionStartToCloseTimeout", &i6ZND, nil, nil, ks, &eP4C7)
+var sA34b = f("taskStartToCloseTimeout", &i6ZND, nil, nil, ks, &eA34b)
+var sYVWe = f("childPolicy", &iTjIe, &mTjIe, nil, ke, &eYVWe)
+var sAnML = f("taskList", &iNlik, &mNlik, nil, kT, &eAnML)
+var sUia9 = f("taskPriority", &i221S, nil, nil, ks, &eUia9)
+var sGTLG = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &eGTLG)
+var s66LG = f("tagList", &ivT8A, &mvT8A, nil, kL, &e66LG)
+var sc2kK = f("continuedExecutionRunId", &immG6, nil, nil, ks, &ec2kK)
+var sVzcq = f("parentWorkflowExecution", &idmVX, &mdmVX, nil, kT, &eVzcq)
+var s70Fg = f("parentInitiatedEventId", &iHUnT, nil, nil, kl, &e70Fg)
+var sqY9Q = f("lambdaRole", &ic9eP, nil, nil, ks, &eqY9Q)
+var sNHqI = s(&iNHqI, &mNHqI, nil, ke, &eNHqI)
+var sWPOO = f("CHILD_POLICY_APPLIED", &pUnit, nil, nil, kT, &eWPOO)
+var s0FXK = f("EVENT_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &e0FXK)
+var sSdWM = f("OPERATOR_INITIATED", &pUnit, nil, nil, kT, &eSdWM)
+var sa8Ga = s(&ia8Ga, &ma8Ga, nil, kT, &ea8Ga)
+var sU7xX = f("reason", &iNTjN, nil, nil, ks, &eU7xX)
+var s728J = f("details", &io5sx, nil, nil, ks, &e728J)
+var sGbfV = f("childPolicy", &iTjIe, &mTjIe, nil, ke, &eGbfV)
+var sXTka = f("cause", &iNHqI, &mNHqI, nil, ke, &eXTka)
+var sx9cr = s(&ix9cr, &mx9cr, nil, kT, &ex9cr)
+var sSthG = f("timeoutType", &ipbLR, &mpbLR, nil, ke, &eSthG)
+var sHg1G = f("childPolicy", &iTjIe, &mTjIe, nil, ke, &eHg1G)
+var spbLR = s(&ipbLR, &mpbLR, nil, ke, &epbLR)
+var s0LSZ = f("START_TO_CLOSE", &pUnit, nil, nil, kT, &e0LSZ)
+var sITQ9 = s(&iITQ9, nil, nil, ks, &eITQ9)
+var sMVmG = s(&iMVmG, nil, nil, ks, &eMVmG)
+var smmG6 = s(&immG6, nil, nil, ks, &emmG6)
+var sW7Vd = s(&iW7Vd, &mW7Vd, nil, kT, &eW7Vd)
+var s9qq4 = f("name", &iLDAO, nil, nil, ks, &e9qq4)
+var sJzNo = f("version", &io6Dg, nil, nil, ks, &eJzNo)
+var sDKDx = s(&iDKDx, &mDKDx, nil, kT, &eDKDx)
+var sCL5G = f("defaultTaskStartToCloseTimeout", &i6ZND, nil, nil, ks, &eCL5G)
+var s3olA = f("defaultExecutionStartToCloseTimeout", &i6ZND, nil, nil, ks, &e3olA)
+var s3ZfW = f("defaultTaskList", &iNlik, &mNlik, nil, kT, &e3ZfW)
+var shP1p = f("defaultTaskPriority", &i221S, nil, nil, ks, &ehP1p)
+var sB49h = f("defaultChildPolicy", &iTjIe, &mTjIe, nil, ke, &eB49h)
+var segTp = f("defaultLambdaRole", &ic9eP, nil, nil, ks, &eegTp)
+var sGhga = s(&iGhga, &mGhga, nil, kT, &eGhga)
+var sH9sJ = f("name", &iLDAO, nil, nil, ks, &eH9sJ)
+var sXVOq = f("version", &iSJpn, nil, nil, ks, &eXVOq)
+var s56cQ = s(&i56cQ, &m56cQ, nil, kT, &e56cQ)
+var saQDb = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &eaQDb)
+var sP5Lt = f("status", &ibhVw, &mbhVw, nil, ke, &eP5Lt)
+var sQkEQ = f("description", &iaKgY, nil, nil, ks, &eQkEQ)
+var sdCrk = f("creationDate", &inIVj, nil, nil, kt, &edCrk)
+var sa4dA = f("deprecationDate", &inIVj, nil, nil, kt, &ea4dA)
+var shQTY = s(&ihQTY, &mhQTY, nil, kL, &ehQTY)
+var sWFrQ = f("member", &i56cQ, &m56cQ, nil, kT, &eWFrQ)
+var sro4F = s(&iro4F, &mro4F, nil, kT, &ero4F)
+var sUKEx = f("domain", &ivlIr, nil, nil, ks, &eUKEx)
+var s97MU = f("startTimeFilter", &i9QiN, &m9QiN, nil, kT, &e97MU)
+var sBB9D = f("closeTimeFilter", &i9QiN, &m9QiN, nil, kT, &eBB9D)
+var ss0X0 = f("executionFilter", &iQ8sG, &mQ8sG, nil, kT, &es0X0)
+var sZUwa = f("typeFilter", &iGhga, &mGhga, nil, kT, &eZUwa)
+var sNqSS = f("tagFilter", &iANKQ, &mANKQ, nil, kT, &eNqSS)
+var sVpZK = f("closeStatusFilter", &iPYLF, &mPYLF, nil, kT, &eVpZK)
+var svjiz = s(&ivjiz, &mvjiz, nil, kT, &evjiz)
+var saUHC = f("count", &iLJM3, nil, nil, ki, &eaUHC)
+var sKPGK = f("truncated", &insqN, nil, nil, kz, &eKPGK)
+var sBh5C = s(&iBh5C, &mBh5C, nil, kT, &eBh5C)
+var sQNeN = f("domain", &ivlIr, nil, nil, ks, &eQNeN)
+var swVD7 = f("startTimeFilter", &i9QiN, &m9QiN, nil, kT, &ewVD7)
+var ssHfE = f("typeFilter", &iGhga, &mGhga, nil, kT, &esHfE)
+var sXv9O = f("tagFilter", &iANKQ, &mANKQ, nil, kT, &eXv9O)
+var sqqgv = f("executionFilter", &iQ8sG, &mQ8sG, nil, kT, &eqqgv)
+var snSDV = s(&inSDV, &mnSDV, nil, kT, &enSDV)
+var skgXi = f("domain", &ivlIr, nil, nil, ks, &ekgXi)
+var sMMbd = f("taskList", &iNlik, &mNlik, nil, kT, &eMMbd)
+var soRnH = s(&ioRnH, &moRnH, nil, kT, &eoRnH)
+var s0CNp = f("count", &iLJM3, nil, nil, ki, &e0CNp)
+var sHfQ0 = f("truncated", &insqN, nil, nil, kz, &eHfQ0)
+var sovDs = s(&iovDs, &movDs, nil, kT, &eovDs)
+var sB55o = f("domain", &ivlIr, nil, nil, ks, &eB55o)
+var sF3mo = f("taskList", &iNlik, &mNlik, nil, kT, &eF3mo)
+var s5bh0 = s(&i5bh0, &m5bh0, nil, kT, &e5bh0)
+var sIa2x = f("domain", &ivlIr, nil, nil, ks, &eIa2x)
+var stubP = f("activityType", &i0xg9, &m0xg9, nil, kT, &etubP)
+var sH1eu = s(&iH1eu, &mH1eu, nil, kT, &eH1eu)
+var siNlr = f("domain", &ivlIr, nil, nil, ks, &eiNlr)
+var sDYqn = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &eDYqn)
+var smCKe = s(&imCKe, &mmCKe, nil, kT, &emCKe)
+var sVNQT = f("domain", &ivlIr, nil, nil, ks, &eVNQT)
+var s0SMQ = f("activityType", &i0xg9, &m0xg9, nil, kT, &e0SMQ)
+var sufsU = s(&iufsU, &mufsU, nil, kT, &eufsU)
+var sTb6z = f("name", &ivlIr, nil, nil, ks, &eTb6z)
+var s40wf = s(&i40wf, &m40wf, nil, kT, &e40wf)
+var sKEgb = f("domain", &ivlIr, nil, nil, ks, &eKEgb)
+var sS9lT = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &eS9lT)
+var s0gI6 = s(&i0gI6, &m0gI6, nil, kT, &e0gI6)
+var sGxk8 = f("domain", &ivlIr, nil, nil, ks, &eGxk8)
+var sRLUr = f("activityType", &i0xg9, &m0xg9, nil, kT, &eRLUr)
+var ssZNM = s(&isZNM, &msZNM, nil, kT, &esZNM)
+var sC38r = f("typeInfo", &ixhUF, &mxhUF, nil, kT, &eC38r)
+var s5L8x = f("configuration", &iw3kz, &mw3kz, nil, kT, &e5L8x)
+var smvDc = s(&imvDc, &mmvDc, nil, kT, &emvDc)
+var shhgF = f("name", &ivlIr, nil, nil, ks, &ehhgF)
+var sOptx = s(&iOptx, &mOptx, nil, kT, &eOptx)
+var sNvXn = f("domainInfo", &iDGBW, &mDGBW, nil, kT, &eNvXn)
+var s1Dwl = f("configuration", &i35aH, &m35aH, nil, kT, &e1Dwl)
+var stP7k = s(&itP7k, &mtP7k, nil, kT, &etP7k)
+var sQjD9 = f("domain", &ivlIr, nil, nil, ks, &eQjD9)
+var sUUgx = f("execution", &idmVX, &mdmVX, nil, kT, &eUUgx)
+var sOKBv = s(&iOKBv, &mOKBv, nil, kT, &eOKBv)
+var s9V8z = f("executionInfo", &iW6aU, &mW6aU, nil, kT, &e9V8z)
+var sqSdU = f("executionConfiguration", &izymA, &mzymA, nil, kT, &eqSdU)
+var sXnti = f("openCounts", &ixG7h, &mxG7h, nil, kT, &eXnti)
+var sdKMo = f("latestActivityTaskTimestamp", &inIVj, nil, nil, kt, &edKMo)
+var sS7gj = f("latestExecutionContext", &io5sx, nil, nil, ks, &eS7gj)
+var soPAY = s(&ioPAY, &moPAY, nil, kT, &eoPAY)
+var sQNy9 = f("domain", &ivlIr, nil, nil, ks, &eQNy9)
+var sUTVM = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &eUTVM)
+var sK1rX = s(&iK1rX, &mK1rX, nil, kT, &eK1rX)
+var sCMVz = f("typeInfo", &i56cQ, &m56cQ, nil, kT, &eCMVz)
+var s1f1F = f("configuration", &iDKDx, &mDKDx, nil, kT, &e1f1F)
+var sZJtL = s(&iZJtL, &mZJtL, nil, kT, &eZJtL)
+var sT2Cp = f("domain", &ivlIr, nil, nil, ks, &eT2Cp)
+var sQWpH = f("execution", &idmVX, &mdmVX, nil, kT, &eQWpH)
+var sPFfh = f("nextPageToken", &iYH1Y, nil, nil, ks, &ePFfh)
+var sQzA6 = f("maximumPageSize", &i8Rgu, nil, nil, ki, &eQzA6)
+var skFci = f("reverseOrder", &iXavH, nil, nil, kz, &ekFci)
+var s09fW = s(&i09fW, &m09fW, nil, kT, &e09fW)
+var sVxtE = f("events", &ikmyC, &mkmyC, nil, kL, &eVxtE)
+var sVbvq = f("nextPageToken", &iYH1Y, nil, nil, ks, &eVbvq)
+var s8WY1 = s(&i8WY1, &m8WY1, nil, kT, &e8WY1)
+var sDDpp = f("domain", &ivlIr, nil, nil, ks, &eDDpp)
+var sw6ml = f("name", &iLDAO, nil, nil, ks, &ew6ml)
+var sx5fj = f("registrationStatus", &ibhVw, &mbhVw, nil, ke, &ex5fj)
+var s7Kkx = f("nextPageToken", &iYH1Y, nil, nil, ks, &e7Kkx)
+var sbOdG = f("maximumPageSize", &i8Rgu, nil, nil, ki, &ebOdG)
+var s105f = f("reverseOrder", &iXavH, nil, nil, kz, &e105f)
+var soj0v = s(&ioj0v, &moj0v, nil, kT, &eoj0v)
+var sfXku = f("typeInfos", &ipayl, &mpayl, nil, kL, &efXku)
+var swXL4 = f("nextPageToken", &iYH1Y, nil, nil, ks, &ewXL4)
+var smx9X = s(&imx9X, &mmx9X, nil, kT, &emx9X)
+var s2TpO = f("domain", &ivlIr, nil, nil, ks, &e2TpO)
+var s208L = f("startTimeFilter", &i9QiN, &m9QiN, nil, kT, &e208L)
+var sQyuy = f("closeTimeFilter", &i9QiN, &m9QiN, nil, kT, &eQyuy)
+var sioVH = f("executionFilter", &iQ8sG, &mQ8sG, nil, kT, &eioVH)
+var svM2r = f("closeStatusFilter", &iPYLF, &mPYLF, nil, kT, &evM2r)
+var scQ9t = f("typeFilter", &iGhga, &mGhga, nil, kT, &ecQ9t)
+var sH4PA = f("tagFilter", &iANKQ, &mANKQ, nil, kT, &eH4PA)
+var sNFGh = f("nextPageToken", &iYH1Y, nil, nil, ks, &eNFGh)
+var sByrt = f("maximumPageSize", &i8Rgu, nil, nil, ki, &eByrt)
+var sdGX7 = f("reverseOrder", &iXavH, nil, nil, kz, &edGX7)
+var s80QQ = s(&i80QQ, &m80QQ, nil, kT, &e80QQ)
+var ssPRh = f("executionInfos", &ix3ND, &mx3ND, nil, kL, &esPRh)
+var sG1M3 = f("nextPageToken", &iYH1Y, nil, nil, ks, &eG1M3)
+var sD0Yz = s(&iD0Yz, &mD0Yz, nil, kT, &eD0Yz)
+var sSoMf = f("nextPageToken", &iYH1Y, nil, nil, ks, &eSoMf)
+var sloQb = f("registrationStatus", &ibhVw, &mbhVw, nil, ke, &eloQb)
+var ssLW7 = f("maximumPageSize", &i8Rgu, nil, nil, ki, &esLW7)
+var sKNn3 = f("reverseOrder", &iXavH, nil, nil, kz, &eKNn3)
+var s56QG = s(&i56QG, &m56QG, nil, kT, &e56QG)
+var sBq16 = f("domainInfos", &iRCnz, &mRCnz, nil, kL, &eBq16)
+var sMTas = f("nextPageToken", &iYH1Y, nil, nil, ks, &eMTas)
+var s22p2 = s(&i22p2, &m22p2, nil, kT, &e22p2)
+var siqjz = f("domain", &ivlIr, nil, nil, ks, &eiqjz)
+var sTBqE = f("startTimeFilter", &i9QiN, &m9QiN, nil, kT, &eTBqE)
+var stgJn = f("typeFilter", &iGhga, &mGhga, nil, kT, &etgJn)
+var sxZhz = f("tagFilter", &iANKQ, &mANKQ, nil, kT, &exZhz)
+var sYI1z = f("nextPageToken", &iYH1Y, nil, nil, ks, &eYI1z)
+var s8qMk = f("maximumPageSize", &i8Rgu, nil, nil, ki, &e8qMk)
+var sQqYP = f("reverseOrder", &iXavH, nil, nil, kz, &eQqYP)
+var s7ej4 = f("executionFilter", &iQ8sG, &mQ8sG, nil, kT, &e7ej4)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &ic9eP, nil, nil, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &i4ga3, &m4ga3, nil, kL, &e1hHY)
+var sgCmD = s(&igCmD, &mgCmD, nil, kT, &egCmD)
+var ssGXm = f("domain", &ivlIr, nil, nil, ks, &esGXm)
+var svR2V = f("name", &iLDAO, nil, nil, ks, &evR2V)
+var sQ5Nk = f("registrationStatus", &ibhVw, &mbhVw, nil, ke, &eQ5Nk)
+var sUH65 = f("nextPageToken", &iYH1Y, nil, nil, ks, &eUH65)
+var s0Axk = f("maximumPageSize", &i8Rgu, nil, nil, ki, &e0Axk)
+var sMeaV = f("reverseOrder", &iXavH, nil, nil, kz, &eMeaV)
+var sKlO7 = s(&iKlO7, &mKlO7, nil, kT, &eKlO7)
+var sOvEO = f("typeInfos", &ihQTY, &mhQTY, nil, kL, &eOvEO)
+var sma4j = f("nextPageToken", &iYH1Y, nil, nil, ks, &ema4j)
+var sdf8H = s(&idf8H, &mdf8H, nil, kT, &edf8H)
+var sC0Or = f("domain", &ivlIr, nil, nil, ks, &eC0Or)
+var s73et = f("taskList", &iNlik, &mNlik, nil, kT, &e73et)
+var svYGs = f("identity", &izr08, nil, nil, ks, &evYGs)
+var sc9QW = s(&ic9QW, &mc9QW, nil, kT, &ec9QW)
+var sLep8 = f("taskToken", &iXUeu, nil, nil, ks, &eLep8)
+var svoyD = f("activityId", &ip52g, nil, nil, ks, &evoyD)
+var skCpn = f("startedEventId", &iHUnT, nil, nil, kl, &ekCpn)
+var s6H6k = f("workflowExecution", &idmVX, &mdmVX, nil, kT, &e6H6k)
+var sS8Iv = f("activityType", &i0xg9, &m0xg9, nil, kT, &eS8Iv)
+var sM7Ne = f("input", &io5sx, nil, nil, ks, &eM7Ne)
+var sgtjj = s(&igtjj, &mgtjj, nil, kT, &egtjj)
+var sQAZU = f("domain", &ivlIr, nil, nil, ks, &eQAZU)
+var sAW3F = f("taskList", &iNlik, &mNlik, nil, kT, &eAW3F)
+var sXA9W = f("identity", &izr08, nil, nil, ks, &eXA9W)
+var sH0LN = f("nextPageToken", &iYH1Y, nil, nil, ks, &eH0LN)
+var sf0O2 = f("maximumPageSize", &i8Rgu, nil, nil, ki, &ef0O2)
+var s7eOQ = f("reverseOrder", &iXavH, nil, nil, kz, &e7eOQ)
+var s3Ckd = f("startAtPreviousStartedEvent", &ibXej, nil, nil, kz, &e3Ckd)
+var su5bG = s(&iu5bG, &mu5bG, nil, kT, &eu5bG)
+var sdwMc = f("taskToken", &iXUeu, nil, nil, ks, &edwMc)
+var si90A = f("startedEventId", &iHUnT, nil, nil, kl, &ei90A)
+var sDFra = f("workflowExecution", &idmVX, &mdmVX, nil, kT, &eDFra)
+var sl6xT = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &el6xT)
+var sLQTu = f("events", &ikmyC, &mkmyC, nil, kL, &eLQTu)
+var sk13L = f("nextPageToken", &iYH1Y, nil, nil, ks, &ek13L)
+var sdnSm = f("previousStartedEventId", &iHUnT, nil, nil, kl, &ednSm)
+var s1N8m = s(&i1N8m, &m1N8m, nil, kT, &e1N8m)
+var sO8A1 = f("taskToken", &iXUeu, nil, nil, ks, &eO8A1)
+var sKx1I = f("details", &izsvs, nil, nil, ks, &eKx1I)
+var sqRDq = s(&iqRDq, &mqRDq, nil, kT, &eqRDq)
+var sWzHH = f("cancelRequested", &iJA2d, nil, nil, kz, &eWzHH)
+var sRRzP = s(&iRRzP, &mRRzP, nil, kT, &eRRzP)
+var svWjt = f("domain", &ivlIr, nil, nil, ks, &evWjt)
+var s0LvU = f("name", &iLDAO, nil, nil, ks, &e0LvU)
+var sNa4H = f("version", &io6Dg, nil, nil, ks, &eNa4H)
+var sg7mu = f("description", &iaKgY, nil, nil, ks, &eg7mu)
+var s5ubJ = f("defaultTaskStartToCloseTimeout", &i6ZND, nil, nil, ks, &e5ubJ)
+var swmF7 = f("defaultTaskHeartbeatTimeout", &i6ZND, nil, nil, ks, &ewmF7)
+var sIiFz = f("defaultTaskList", &iNlik, &mNlik, nil, kT, &eIiFz)
+var soxnC = f("defaultTaskPriority", &i221S, nil, nil, ks, &eoxnC)
+var sVn5L = f("defaultTaskScheduleToStartTimeout", &i6ZND, nil, nil, ks, &eVn5L)
+var soHNR = f("defaultTaskScheduleToCloseTimeout", &i6ZND, nil, nil, ks, &eoHNR)
+var sDHSw = s(&iDHSw, &mDHSw, nil, kT, &eDHSw)
+var sZRUV = f("name", &ivlIr, nil, nil, ks, &eZRUV)
+var s0j4p = f("description", &iaKgY, nil, nil, ks, &e0j4p)
+var sHln4 = f("workflowExecutionRetentionPeriodInDays", &iNcbi, nil, nil, ks, &eHln4)
+var sNcIU = f("tags", &i4ga3, &m4ga3, nil, kL, &eNcIU)
+var s2R21 = s(&i2R21, &m2R21, nil, kT, &e2R21)
+var sbPs5 = f("domain", &ivlIr, nil, nil, ks, &ebPs5)
+var syv58 = f("name", &iLDAO, nil, nil, ks, &eyv58)
+var sdOq1 = f("version", &io6Dg, nil, nil, ks, &edOq1)
+var szA6D = f("description", &iaKgY, nil, nil, ks, &ezA6D)
+var sLQ2F = f("defaultTaskStartToCloseTimeout", &i6ZND, nil, nil, ks, &eLQ2F)
+var sTmVI = f("defaultExecutionStartToCloseTimeout", &i6ZND, nil, nil, ks, &eTmVI)
+var sC2HL = f("defaultTaskList", &iNlik, &mNlik, nil, kT, &eC2HL)
+var sg5I6 = f("defaultTaskPriority", &i221S, nil, nil, ks, &eg5I6)
+var sZJMM = f("defaultChildPolicy", &iTjIe, &mTjIe, nil, ke, &eZJMM)
+var sh1zl = f("defaultLambdaRole", &ic9eP, nil, nil, ks, &eh1zl)
+var sbJDO = s(&ibJDO, &mbJDO, nil, kT, &ebJDO)
+var sPiTr = f("domain", &ivlIr, nil, nil, ks, &ePiTr)
+var sQw8o = f("workflowId", &iITQ9, nil, nil, ks, &eQw8o)
+var s6ddr = f("runId", &immG6, nil, nil, ks, &e6ddr)
+var sIkBx = s(&iIkBx, &mIkBx, nil, kT, &eIkBx)
+var slVd8 = f("taskToken", &iXUeu, nil, nil, ks, &elVd8)
+var spPCV = f("details", &io5sx, nil, nil, ks, &epPCV)
+var sp2Rm = s(&ip2Rm, &mp2Rm, nil, kT, &ep2Rm)
+var sksr6 = f("taskToken", &iXUeu, nil, nil, ks, &eksr6)
+var sw9L2 = f("result", &io5sx, nil, nil, ks, &ew9L2)
+var s2mht = s(&i2mht, &m2mht, nil, kT, &e2mht)
+var sNSpB = f("taskToken", &iXUeu, nil, nil, ks, &eNSpB)
+var sdrk9 = f("reason", &i9PO8, nil, nil, ks, &edrk9)
+var sQWjB = f("details", &io5sx, nil, nil, ks, &eQWjB)
+var s8u1p = s(&i8u1p, &m8u1p, nil, kT, &e8u1p)
+var suDzv = f("taskToken", &iXUeu, nil, nil, ks, &euDzv)
+var sWSsT = f("decisions", &i3ouU, &m3ouU, nil, kL, &eWSsT)
+var sMfu5 = f("executionContext", &io5sx, nil, nil, ks, &eMfu5)
+var s3eLB = f("taskList", &iNlik, &mNlik, nil, kT, &e3eLB)
+var skBFx = f("taskListScheduleToStartTimeout", &i6ZND, nil, nil, ks, &ekBFx)
+var sj4m6 = s(&ij4m6, &mj4m6, nil, kT, &ej4m6)
+var sxkVW = f("domain", &ivlIr, nil, nil, ks, &exkVW)
+var saHJV = f("workflowId", &iITQ9, nil, nil, ks, &eaHJV)
+var stLcv = f("runId", &immG6, nil, nil, ks, &etLcv)
+var s4Ujv = f("signalName", &iHlt3, nil, nil, ks, &e4Ujv)
+var sRkoK = f("input", &io5sx, nil, nil, ks, &eRkoK)
+var sOrbR = s(&iOrbR, &mOrbR, nil, kT, &eOrbR)
+var sFcIT = f("domain", &ivlIr, nil, nil, ks, &eFcIT)
+var sMqJ2 = f("workflowId", &iITQ9, nil, nil, ks, &eMqJ2)
+var syKU2 = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &eyKU2)
+var sRNqL = f("taskList", &iNlik, &mNlik, nil, kT, &eRNqL)
+var sAJCR = f("taskPriority", &i221S, nil, nil, ks, &eAJCR)
+var sdjZT = f("input", &io5sx, nil, nil, ks, &edjZT)
+var s3U3I = f("executionStartToCloseTimeout", &i6ZND, nil, nil, ks, &e3U3I)
+var sKdVW = f("tagList", &ivT8A, &mvT8A, nil, kL, &eKdVW)
+var s7bHd = f("taskStartToCloseTimeout", &i6ZND, nil, nil, ks, &e7bHd)
+var sTr9N = f("childPolicy", &iTjIe, &mTjIe, nil, ke, &eTr9N)
+var sKc7x = f("lambdaRole", &ic9eP, nil, nil, ks, &eKc7x)
+var s2buk = s(&i2buk, &m2buk, nil, kT, &e2buk)
+var sHTrR = f("runId", &iMVmG, nil, nil, ks, &eHTrR)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &ic9eP, nil, nil, ks, &esAPj)
+var sYvO8 = f("tags", &i4ga3, &m4ga3, nil, kL, &eYvO8)
+var shbKy = s(&ihbKy, &mhbKy, nil, kT, &ehbKy)
+var seIHG = f("domain", &ivlIr, nil, nil, ks, &eeIHG)
+var sqEsp = f("workflowId", &iITQ9, nil, nil, ks, &eqEsp)
+var seAEG = f("runId", &immG6, nil, nil, ks, &eeAEG)
+var sTodp = f("reason", &iNTjN, nil, nil, ks, &eTodp)
+var sTX1B = f("details", &io5sx, nil, nil, ks, &eTX1B)
+var scNFE = f("childPolicy", &iTjIe, &mTjIe, nil, ke, &ecNFE)
+var s78wV = s(&i78wV, &m78wV, nil, kT, &e78wV)
+var ssLeg = f("domain", &ivlIr, nil, nil, ks, &esLeg)
+var sseGh = f("activityType", &i0xg9, &m0xg9, nil, kT, &eseGh)
+var srLpT = s(&irLpT, &mrLpT, nil, kT, &erLpT)
+var sDRu9 = f("name", &ivlIr, nil, nil, ks, &eDRu9)
+var sOn3c = s(&iOn3c, &mOn3c, nil, kT, &eOn3c)
+var sLLwC = f("domain", &ivlIr, nil, nil, ks, &eLLwC)
+var sOdlX = f("workflowType", &iW7Vd, &mW7Vd, nil, kT, &eOdlX)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &ic9eP, nil, nil, ks, &era5Z)
+var stH3x = f("tagKeys", &i48pr, &m48pr, nil, kL, &etH3x)
+
+var CountClosedWorkflowExecutions = &sjOGP
+
+var CountOpenWorkflowExecutions = &s3QFS
+
+var CountPendingActivityTasks = &sfdQp
+
+var CountPendingDecisionTasks = &skOjG
+
+var DeleteActivityType = &s4Jsf
+
+var DeleteWorkflowType = &sLlQH
+
+var DeprecateActivityType = &seAbb
+
+var DeprecateDomain = &sP6kA
+
+var DeprecateWorkflowType = &s4m8p
+
+var DescribeActivityType = &siB0N
+
+var DescribeDomain = &sU0Jn
+
+var DescribeWorkflowExecution = &s0thu
+
+var DescribeWorkflowType = &sAnqc
+
+var GetWorkflowExecutionHistory = &sHfyT
+
+var ListActivityTypes = &sgQzx
+
+var ListClosedWorkflowExecutions = &sQmtY
+
+var ListDomains = &sHD0o
+
+var ListOpenWorkflowExecutions = &s0szK
+
+var ListTagsForResource = &sM9Sf
+
+var ListWorkflowTypes = &slFO5
+
+var PollForActivityTask = &sjYgC
+
+var PollForDecisionTask = &s6Oqm
+
+var RecordActivityTaskHeartbeat = &s10ac
+
+var RegisterActivityType = &sQgeT
+
+var RegisterDomain = &s5F3z
+
+var RegisterWorkflowType = &sTc1D
+
+var RequestCancelWorkflowExecution = &sJqwb
+
+var RespondActivityTaskCanceled = &sziTv
+
+var RespondActivityTaskCompleted = &spPXU
+
+var RespondActivityTaskFailed = &sqHGY
+
+var RespondDecisionTaskCompleted = &s5APX
+
+var SignalWorkflowExecution = &swBtL
+
+var StartWorkflowExecution = &svt2P
+
+var TagResource = &sTF9d
+
+var TerminateWorkflowExecution = &sHj1A
+
+var UndeprecateActivityType = &sGJet
+
+var UndeprecateDomain = &sHh7f
+
+var UndeprecateWorkflowType = &srE7O
+
+var UntagResource = &sdZFM
+
+var _SimpleWorkflowService = &shjKR
+
+var _ActivityId = &sp52g
+
+var ActivityTaskCanceledEventAttributes = &sRt1Q
+var ActivityTaskCanceledEventAttributes_details = &sCD1s
+var ActivityTaskCanceledEventAttributes_scheduledEventId = &sXDxQ
+var ActivityTaskCanceledEventAttributes_startedEventId = &skjXO
+var ActivityTaskCanceledEventAttributes_latestCancelRequestedEventId = &shvTH
+
+var ActivityTaskCancelRequestedEventAttributes = &sBdZH
+var ActivityTaskCancelRequestedEventAttributes_decisionTaskCompletedEventId = &ssQRE
+var ActivityTaskCancelRequestedEventAttributes_activityId = &sqEba
+
+var ActivityTaskCompletedEventAttributes = &sXC6t
+var ActivityTaskCompletedEventAttributes_result = &sFDNb
+var ActivityTaskCompletedEventAttributes_scheduledEventId = &sOSN0
+var ActivityTaskCompletedEventAttributes_startedEventId = &sngEz
+
+var ActivityTaskFailedEventAttributes = &sLu9Z
+var ActivityTaskFailedEventAttributes_reason = &sMw69
+var ActivityTaskFailedEventAttributes_details = &slCph
+var ActivityTaskFailedEventAttributes_scheduledEventId = &s2Mxs
+var ActivityTaskFailedEventAttributes_startedEventId = &sZcAJ
+
+var ActivityTaskScheduledEventAttributes = &s7dnM
+var ActivityTaskScheduledEventAttributes_activityType = &sx4VD
+var ActivityTaskScheduledEventAttributes_activityId = &s5dRJ
+var ActivityTaskScheduledEventAttributes_input = &sXMR4
+var ActivityTaskScheduledEventAttributes_control = &slyHw
+var ActivityTaskScheduledEventAttributes_scheduleToStartTimeout = &skTxS
+var ActivityTaskScheduledEventAttributes_scheduleToCloseTimeout = &spHRl
+var ActivityTaskScheduledEventAttributes_startToCloseTimeout = &sXHMm
+var ActivityTaskScheduledEventAttributes_taskList = &sT9Ml
+var ActivityTaskScheduledEventAttributes_taskPriority = &s3W2t
+var ActivityTaskScheduledEventAttributes_decisionTaskCompletedEventId = &sjS3M
+var ActivityTaskScheduledEventAttributes_heartbeatTimeout = &sjJE7
+
+var ActivityTaskStartedEventAttributes = &sDJo6
+var ActivityTaskStartedEventAttributes_identity = &s3Xwb
+var ActivityTaskStartedEventAttributes_scheduledEventId = &sRGn0
+
+var ActivityTaskTimedOutEventAttributes = &sGBnM
+var ActivityTaskTimedOutEventAttributes_timeoutType = &s92X3
+var ActivityTaskTimedOutEventAttributes_scheduledEventId = &snCul
+var ActivityTaskTimedOutEventAttributes_startedEventId = &sfALY
+var ActivityTaskTimedOutEventAttributes_details = &sJCmH
+
+var ActivityTaskTimeoutType = &sMRne
+var ActivityTaskTimeoutType_START_TO_CLOSE = &sdnPy
+var ActivityTaskTimeoutType_SCHEDULE_TO_START = &szms1
+var ActivityTaskTimeoutType_SCHEDULE_TO_CLOSE = &sByrs
+var ActivityTaskTimeoutType_HEARTBEAT = &sIVqI
+
+var ActivityType = &s0xg9
+var ActivityType_name = &shAYN
+var ActivityType_version = &s3GAl
+
+var ActivityTypeConfiguration = &sw3kz
+var ActivityTypeConfiguration_defaultTaskStartToCloseTimeout = &sQLwy
+var ActivityTypeConfiguration_defaultTaskHeartbeatTimeout = &sipZ5
+var ActivityTypeConfiguration_defaultTaskList = &s1vXB
+var ActivityTypeConfiguration_defaultTaskPriority = &sWEG5
+var ActivityTypeConfiguration_defaultTaskScheduleToStartTimeout = &sp6Fh
+var ActivityTypeConfiguration_defaultTaskScheduleToCloseTimeout = &skGMf
+
+var ActivityTypeInfo = &sxhUF
+var ActivityTypeInfo_activityType = &s5cXl
+var ActivityTypeInfo_status = &sjq9v
+var ActivityTypeInfo_description = &sFCo6
+var ActivityTypeInfo_creationDate = &s8sYh
+var ActivityTypeInfo_deprecationDate = &sMHV7
+
+var _ActivityTypeInfoList = &spayl
+var _ActivityTypeInfoList_member = &sD3PT
+
+var _Arn = &sc9eP
+
+var _Canceled = &sJA2d
+
+var CancelTimerDecisionAttributes = &sTlh1
+var CancelTimerDecisionAttributes_timerId = &sVl6l
+
+var CancelTimerFailedCause = &swoiY
+var CancelTimerFailedCause_TIMER_ID_UNKNOWN = &syLWh
+var CancelTimerFailedCause_OPERATION_NOT_PERMITTED = &sxMR3
+
+var CancelTimerFailedEventAttributes = &sacxa
+var CancelTimerFailedEventAttributes_timerId = &s0yf8
+var CancelTimerFailedEventAttributes_cause = &sa2yP
+var CancelTimerFailedEventAttributes_decisionTaskCompletedEventId = &swzSf
+
+var CancelWorkflowExecutionDecisionAttributes = &sgveS
+var CancelWorkflowExecutionDecisionAttributes_details = &sKmxl
+
+var CancelWorkflowExecutionFailedCause = &srAij
+var CancelWorkflowExecutionFailedCause_UNHANDLED_DECISION = &sK4rT
+var CancelWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = &suUV2
+
+var CancelWorkflowExecutionFailedEventAttributes = &sWCoq
+var CancelWorkflowExecutionFailedEventAttributes_cause = &sZVvT
+var CancelWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &sDa8u
+
+var _CauseMessage = &sT1sk
+
+var ChildPolicy = &sTjIe
+var ChildPolicy_TERMINATE = &s5dOc
+var ChildPolicy_REQUEST_CANCEL = &sLvIn
+var ChildPolicy_ABANDON = &sHkRR
+
+var ChildWorkflowExecutionCanceledEventAttributes = &sua13
+var ChildWorkflowExecutionCanceledEventAttributes_workflowExecution = &sF5jF
+var ChildWorkflowExecutionCanceledEventAttributes_workflowType = &s1h2U
+var ChildWorkflowExecutionCanceledEventAttributes_details = &sP6yI
+var ChildWorkflowExecutionCanceledEventAttributes_initiatedEventId = &shgDd
+var ChildWorkflowExecutionCanceledEventAttributes_startedEventId = &sn548
+
+var ChildWorkflowExecutionCompletedEventAttributes = &sClYM
+var ChildWorkflowExecutionCompletedEventAttributes_workflowExecution = &sH20L
+var ChildWorkflowExecutionCompletedEventAttributes_workflowType = &sOugD
+var ChildWorkflowExecutionCompletedEventAttributes_result = &s45ic
+var ChildWorkflowExecutionCompletedEventAttributes_initiatedEventId = &szUsd
+var ChildWorkflowExecutionCompletedEventAttributes_startedEventId = &sP5Tk
+
+var ChildWorkflowExecutionFailedEventAttributes = &sEXZj
+var ChildWorkflowExecutionFailedEventAttributes_workflowExecution = &sOafL
+var ChildWorkflowExecutionFailedEventAttributes_workflowType = &seyAu
+var ChildWorkflowExecutionFailedEventAttributes_reason = &sbtKy
+var ChildWorkflowExecutionFailedEventAttributes_details = &s1CNP
+var ChildWorkflowExecutionFailedEventAttributes_initiatedEventId = &srhnO
+var ChildWorkflowExecutionFailedEventAttributes_startedEventId = &s9iOx
+
+var ChildWorkflowExecutionStartedEventAttributes = &svUY9
+var ChildWorkflowExecutionStartedEventAttributes_workflowExecution = &s8ztc
+var ChildWorkflowExecutionStartedEventAttributes_workflowType = &sG83I
+var ChildWorkflowExecutionStartedEventAttributes_initiatedEventId = &sK14x
+
+var ChildWorkflowExecutionTerminatedEventAttributes = &snDnm
+var ChildWorkflowExecutionTerminatedEventAttributes_workflowExecution = &s09w6
+var ChildWorkflowExecutionTerminatedEventAttributes_workflowType = &sIjOL
+var ChildWorkflowExecutionTerminatedEventAttributes_initiatedEventId = &s2Eqe
+var ChildWorkflowExecutionTerminatedEventAttributes_startedEventId = &se5wh
+
+var ChildWorkflowExecutionTimedOutEventAttributes = &sLVFl
+var ChildWorkflowExecutionTimedOutEventAttributes_workflowExecution = &sTcff
+var ChildWorkflowExecutionTimedOutEventAttributes_workflowType = &s4IOy
+var ChildWorkflowExecutionTimedOutEventAttributes_timeoutType = &svzy8
+var ChildWorkflowExecutionTimedOutEventAttributes_initiatedEventId = &sfzGw
+var ChildWorkflowExecutionTimedOutEventAttributes_startedEventId = &sG3PS
+
+var CloseStatus = &sZzVs
+var CloseStatus_COMPLETED = &sSRdn
+var CloseStatus_FAILED = &suNSl
+var CloseStatus_CANCELED = &sjMRG
+var CloseStatus_TERMINATED = &sxAK7
+var CloseStatus_CONTINUED_AS_NEW = &sQ6NY
+var CloseStatus_TIMED_OUT = &s132J
+
+var CloseStatusFilter = &sPYLF
+var CloseStatusFilter_status = &sCsBU
+
+var CompleteWorkflowExecutionDecisionAttributes = &scslB
+var CompleteWorkflowExecutionDecisionAttributes_result = &su5JJ
+
+var CompleteWorkflowExecutionFailedCause = &sGcne
+var CompleteWorkflowExecutionFailedCause_UNHANDLED_DECISION = &sA9gJ
+var CompleteWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = &sj9DB
+
+var CompleteWorkflowExecutionFailedEventAttributes = &snfU7
+var CompleteWorkflowExecutionFailedEventAttributes_cause = &st8mz
+var CompleteWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &sOsBx
+
+var ContinueAsNewWorkflowExecutionDecisionAttributes = &s4xTw
+var ContinueAsNewWorkflowExecutionDecisionAttributes_input = &sD5SL
+var ContinueAsNewWorkflowExecutionDecisionAttributes_executionStartToCloseTimeout = &sZf67
+var ContinueAsNewWorkflowExecutionDecisionAttributes_taskList = &s8WzX
+var ContinueAsNewWorkflowExecutionDecisionAttributes_taskPriority = &sdavP
+var ContinueAsNewWorkflowExecutionDecisionAttributes_taskStartToCloseTimeout = &sJPir
+var ContinueAsNewWorkflowExecutionDecisionAttributes_childPolicy = &skcNg
+var ContinueAsNewWorkflowExecutionDecisionAttributes_tagList = &sSTGV
+var ContinueAsNewWorkflowExecutionDecisionAttributes_workflowTypeVersion = &sGFXm
+var ContinueAsNewWorkflowExecutionDecisionAttributes_lambdaRole = &sonNq
+
+var ContinueAsNewWorkflowExecutionFailedCause = &saeCK
+var ContinueAsNewWorkflowExecutionFailedCause_UNHANDLED_DECISION = &sE5bT
+var ContinueAsNewWorkflowExecutionFailedCause_WORKFLOW_TYPE_DEPRECATED = &sZTQw
+var ContinueAsNewWorkflowExecutionFailedCause_WORKFLOW_TYPE_DOES_NOT_EXIST = &sxqku
+var ContinueAsNewWorkflowExecutionFailedCause_DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED = &sMkjV
+var ContinueAsNewWorkflowExecutionFailedCause_DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED = &s1W0i
+var ContinueAsNewWorkflowExecutionFailedCause_DEFAULT_TASK_LIST_UNDEFINED = &sUwdl
+var ContinueAsNewWorkflowExecutionFailedCause_DEFAULT_CHILD_POLICY_UNDEFINED = &sT0Ya
+var ContinueAsNewWorkflowExecutionFailedCause_CONTINUE_AS_NEW_WORKFLOW_EXECUTION_RATE_EXCEEDED = &sYTdV
+var ContinueAsNewWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = &sPOlL
+
+var ContinueAsNewWorkflowExecutionFailedEventAttributes = &s8LXL
+var ContinueAsNewWorkflowExecutionFailedEventAttributes_cause = &sbwjJ
+var ContinueAsNewWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &swCwl
+
+var _Count = &sLJM3
+
+var _Data = &so5sx
+
+var Decision = &sMoma
+var Decision_decisionType = &s5Sbo
+var Decision_scheduleActivityTaskDecisionAttributes = &sqIGL
+var Decision_requestCancelActivityTaskDecisionAttributes = &sNP0o
+var Decision_completeWorkflowExecutionDecisionAttributes = &sWYcQ
+var Decision_failWorkflowExecutionDecisionAttributes = &sqebp
+var Decision_cancelWorkflowExecutionDecisionAttributes = &swj7Y
+var Decision_continueAsNewWorkflowExecutionDecisionAttributes = &sFiD3
+var Decision_recordMarkerDecisionAttributes = &spaVL
+var Decision_startTimerDecisionAttributes = &s0uf4
+var Decision_cancelTimerDecisionAttributes = &sxcXV
+var Decision_signalExternalWorkflowExecutionDecisionAttributes = &sibrP
+var Decision_requestCancelExternalWorkflowExecutionDecisionAttributes = &sPrKS
+var Decision_startChildWorkflowExecutionDecisionAttributes = &stujr
+var Decision_scheduleLambdaFunctionDecisionAttributes = &sYefV
+
+var _DecisionList = &s3ouU
+var _DecisionList_member = &s6DZ7
+
+var DecisionTaskCompletedEventAttributes = &st7P3
+var DecisionTaskCompletedEventAttributes_executionContext = &sikya
+var DecisionTaskCompletedEventAttributes_scheduledEventId = &svhxD
+var DecisionTaskCompletedEventAttributes_startedEventId = &sVQVz
+var DecisionTaskCompletedEventAttributes_taskList = &s3LWJ
+var DecisionTaskCompletedEventAttributes_taskListScheduleToStartTimeout = &sbEJn
+
+var DecisionTaskScheduledEventAttributes = &sPwMs
+var DecisionTaskScheduledEventAttributes_taskList = &sAs7q
+var DecisionTaskScheduledEventAttributes_taskPriority = &s2tBX
+var DecisionTaskScheduledEventAttributes_startToCloseTimeout = &ssjVD
+var DecisionTaskScheduledEventAttributes_scheduleToStartTimeout = &sYzA2
+
+var DecisionTaskStartedEventAttributes = &sy3gs
+var DecisionTaskStartedEventAttributes_identity = &sHU27
+var DecisionTaskStartedEventAttributes_scheduledEventId = &sUMQ3
+
+var DecisionTaskTimedOutEventAttributes = &sdD0j
+var DecisionTaskTimedOutEventAttributes_timeoutType = &sReUC
+var DecisionTaskTimedOutEventAttributes_scheduledEventId = &s1naP
+var DecisionTaskTimedOutEventAttributes_startedEventId = &sSggo
+
+var DecisionTaskTimeoutType = &sVM0q
+var DecisionTaskTimeoutType_START_TO_CLOSE = &sqjTW
+var DecisionTaskTimeoutType_SCHEDULE_TO_START = &sJS4m
+
+var DecisionType = &sZwWP
+var DecisionType_ScheduleActivityTask = &sicXL
+var DecisionType_RequestCancelActivityTask = &sXEGM
+var DecisionType_CompleteWorkflowExecution = &sKj9Q
+var DecisionType_FailWorkflowExecution = &sKoXL
+var DecisionType_CancelWorkflowExecution = &sfx3w
+var DecisionType_ContinueAsNewWorkflowExecution = &szBxL
+var DecisionType_RecordMarker = &s7wH6
+var DecisionType_StartTimer = &sww10
+var DecisionType_CancelTimer = &s2XUt
+var DecisionType_SignalExternalWorkflowExecution = &sF89V
+var DecisionType_RequestCancelExternalWorkflowExecution = &s0hKM
+var DecisionType_StartChildWorkflowExecution = &sCpyF
+var DecisionType_ScheduleLambdaFunction = &sycWX
+
+var DefaultUndefinedFault = &sk7jJ
+var DefaultUndefinedFault_message = &sARz8
+
+var _Description = &saKgY
+
+var DomainAlreadyExistsFault = &sZtJ2
+var DomainAlreadyExistsFault_message = &sxB5w
+
+var DomainConfiguration = &s35aH
+var DomainConfiguration_workflowExecutionRetentionPeriodInDays = &svoIW
+
+var DomainDeprecatedFault = &sV2gt
+var DomainDeprecatedFault_message = &s8DIU
+
+var DomainInfo = &sDGBW
+var DomainInfo_name = &s1w4D
+var DomainInfo_status = &sClXI
+var DomainInfo_description = &sj7FX
+var DomainInfo_arn = &sgkW2
+
+var _DomainInfoList = &sRCnz
+var _DomainInfoList_member = &sJLVd
+
+var _DomainName = &svlIr
+
+var _DurationInDays = &sNcbi
+
+var _DurationInSeconds = &s1FaQ
+
+var _DurationInSecondsOptional = &s6ZND
+
+var _ErrorMessage = &suPT3
+
+var _EventId = &sHUnT
+
+var EventType = &sTc7z
+var EventType_WorkflowExecutionStarted = &syd1G
+var EventType_WorkflowExecutionCancelRequested = &szmg1
+var EventType_WorkflowExecutionCompleted = &sD9pt
+var EventType_CompleteWorkflowExecutionFailed = &shEI7
+var EventType_WorkflowExecutionFailed = &s12GD
+var EventType_FailWorkflowExecutionFailed = &sD8yw
+var EventType_WorkflowExecutionTimedOut = &svKeP
+var EventType_WorkflowExecutionCanceled = &sUB7f
+var EventType_CancelWorkflowExecutionFailed = &sbU4L
+var EventType_WorkflowExecutionContinuedAsNew = &s0Njy
+var EventType_ContinueAsNewWorkflowExecutionFailed = &s2LAP
+var EventType_WorkflowExecutionTerminated = &suLAf
+var EventType_DecisionTaskScheduled = &sgcqz
+var EventType_DecisionTaskStarted = &stSE8
+var EventType_DecisionTaskCompleted = &sOKcq
+var EventType_DecisionTaskTimedOut = &s5eLc
+var EventType_ActivityTaskScheduled = &sZSv3
+var EventType_ScheduleActivityTaskFailed = &suiTz
+var EventType_ActivityTaskStarted = &sRgz8
+var EventType_ActivityTaskCompleted = &saHM1
+var EventType_ActivityTaskFailed = &scdE8
+var EventType_ActivityTaskTimedOut = &szu7U
+var EventType_ActivityTaskCanceled = &s8eXq
+var EventType_ActivityTaskCancelRequested = &su6iP
+var EventType_RequestCancelActivityTaskFailed = &srqIl
+var EventType_WorkflowExecutionSignaled = &sdrtv
+var EventType_MarkerRecorded = &sdMJd
+var EventType_RecordMarkerFailed = &s4Ra6
+var EventType_TimerStarted = &sJfiG
+var EventType_StartTimerFailed = &spyv6
+var EventType_TimerFired = &syHvL
+var EventType_TimerCanceled = &ssfNL
+var EventType_CancelTimerFailed = &sEgZk
+var EventType_StartChildWorkflowExecutionInitiated = &sV0hG
+var EventType_StartChildWorkflowExecutionFailed = &sRMKo
+var EventType_ChildWorkflowExecutionStarted = &sV61W
+var EventType_ChildWorkflowExecutionCompleted = &sTTko
+var EventType_ChildWorkflowExecutionFailed = &syy2o
+var EventType_ChildWorkflowExecutionTimedOut = &sbecS
+var EventType_ChildWorkflowExecutionCanceled = &s9vyL
+var EventType_ChildWorkflowExecutionTerminated = &suykq
+var EventType_SignalExternalWorkflowExecutionInitiated = &so1xn
+var EventType_SignalExternalWorkflowExecutionFailed = &sNla2
+var EventType_ExternalWorkflowExecutionSignaled = &sny0m
+var EventType_RequestCancelExternalWorkflowExecutionInitiated = &swUfE
+var EventType_RequestCancelExternalWorkflowExecutionFailed = &sF3bw
+var EventType_ExternalWorkflowExecutionCancelRequested = &sr7Zr
+var EventType_LambdaFunctionScheduled = &s1Z3k
+var EventType_LambdaFunctionStarted = &sF5kF
+var EventType_LambdaFunctionCompleted = &s0FtQ
+var EventType_LambdaFunctionFailed = &s427G
+var EventType_LambdaFunctionTimedOut = &svhfL
+var EventType_ScheduleLambdaFunctionFailed = &sac5s
+var EventType_StartLambdaFunctionFailed = &s6oGg
+
+var ExecutionStatus = &s8877
+var ExecutionStatus_OPEN = &shiYI
+var ExecutionStatus_CLOSED = &seuGN
+
+var ExecutionTimeFilter = &s9QiN
+var ExecutionTimeFilter_oldestDate = &svuGR
+var ExecutionTimeFilter_latestDate = &s2SfJ
+
+var ExternalWorkflowExecutionCancelRequestedEventAttributes = &ssK1S
+var ExternalWorkflowExecutionCancelRequestedEventAttributes_workflowExecution = &sRsVm
+var ExternalWorkflowExecutionCancelRequestedEventAttributes_initiatedEventId = &sJUlZ
+
+var ExternalWorkflowExecutionSignaledEventAttributes = &spRrG
+var ExternalWorkflowExecutionSignaledEventAttributes_workflowExecution = &seRYO
+var ExternalWorkflowExecutionSignaledEventAttributes_initiatedEventId = &sDF8E
+
+var _FailureReason = &s9PO8
+
+var FailWorkflowExecutionDecisionAttributes = &s8j6i
+var FailWorkflowExecutionDecisionAttributes_reason = &sUrgZ
+var FailWorkflowExecutionDecisionAttributes_details = &sa4rw
+
+var FailWorkflowExecutionFailedCause = &skYRq
+var FailWorkflowExecutionFailedCause_UNHANDLED_DECISION = &sI0O0
+var FailWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = &s1duR
+
+var FailWorkflowExecutionFailedEventAttributes = &sMRWL
+var FailWorkflowExecutionFailedEventAttributes_cause = &snxLQ
+var FailWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &sRjC2
+
+var _FunctionId = &szTJv
+
+var _FunctionInput = &sgwbO
+
+var _FunctionName = &smp1b
+
+var HistoryEvent = &ssA8P
+var HistoryEvent_eventTimestamp = &s2wIB
+var HistoryEvent_eventType = &sTaMU
+var HistoryEvent_eventId = &sL96d
+var HistoryEvent_workflowExecutionStartedEventAttributes = &sK3lZ
+var HistoryEvent_workflowExecutionCompletedEventAttributes = &sQM7O
+var HistoryEvent_completeWorkflowExecutionFailedEventAttributes = &sfYzl
+var HistoryEvent_workflowExecutionFailedEventAttributes = &smRHA
+var HistoryEvent_failWorkflowExecutionFailedEventAttributes = &s6Hz2
+var HistoryEvent_workflowExecutionTimedOutEventAttributes = &s0h42
+var HistoryEvent_workflowExecutionCanceledEventAttributes = &scAGx
+var HistoryEvent_cancelWorkflowExecutionFailedEventAttributes = &sH1sb
+var HistoryEvent_workflowExecutionContinuedAsNewEventAttributes = &sKyaA
+var HistoryEvent_continueAsNewWorkflowExecutionFailedEventAttributes = &ssJx0
+var HistoryEvent_workflowExecutionTerminatedEventAttributes = &s9oaE
+var HistoryEvent_workflowExecutionCancelRequestedEventAttributes = &sK5XG
+var HistoryEvent_decisionTaskScheduledEventAttributes = &sKHXC
+var HistoryEvent_decisionTaskStartedEventAttributes = &sNOrN
+var HistoryEvent_decisionTaskCompletedEventAttributes = &ssKkL
+var HistoryEvent_decisionTaskTimedOutEventAttributes = &s9rWP
+var HistoryEvent_activityTaskScheduledEventAttributes = &sbtQc
+var HistoryEvent_activityTaskStartedEventAttributes = &sVdZ6
+var HistoryEvent_activityTaskCompletedEventAttributes = &spstg
+var HistoryEvent_activityTaskFailedEventAttributes = &szM7T
+var HistoryEvent_activityTaskTimedOutEventAttributes = &spni6
+var HistoryEvent_activityTaskCanceledEventAttributes = &sYJDN
+var HistoryEvent_activityTaskCancelRequestedEventAttributes = &sR5OA
+var HistoryEvent_workflowExecutionSignaledEventAttributes = &s5yXD
+var HistoryEvent_markerRecordedEventAttributes = &sBusM
+var HistoryEvent_recordMarkerFailedEventAttributes = &sY2Gr
+var HistoryEvent_timerStartedEventAttributes = &s1Qj8
+var HistoryEvent_timerFiredEventAttributes = &sdTG1
+var HistoryEvent_timerCanceledEventAttributes = &s8gt9
+var HistoryEvent_startChildWorkflowExecutionInitiatedEventAttributes = &sEdZM
+var HistoryEvent_childWorkflowExecutionStartedEventAttributes = &sb8bo
+var HistoryEvent_childWorkflowExecutionCompletedEventAttributes = &sOQeY
+var HistoryEvent_childWorkflowExecutionFailedEventAttributes = &ssuxp
+var HistoryEvent_childWorkflowExecutionTimedOutEventAttributes = &s3OK3
+var HistoryEvent_childWorkflowExecutionCanceledEventAttributes = &sTjCo
+var HistoryEvent_childWorkflowExecutionTerminatedEventAttributes = &srEwq
+var HistoryEvent_signalExternalWorkflowExecutionInitiatedEventAttributes = &sXT6b
+var HistoryEvent_externalWorkflowExecutionSignaledEventAttributes = &sbCUB
+var HistoryEvent_signalExternalWorkflowExecutionFailedEventAttributes = &srCOB
+var HistoryEvent_externalWorkflowExecutionCancelRequestedEventAttributes = &supgs
+var HistoryEvent_requestCancelExternalWorkflowExecutionInitiatedEventAttributes = &sK0Q9
+var HistoryEvent_requestCancelExternalWorkflowExecutionFailedEventAttributes = &sZJRO
+var HistoryEvent_scheduleActivityTaskFailedEventAttributes = &s9eG1
+var HistoryEvent_requestCancelActivityTaskFailedEventAttributes = &srEKj
+var HistoryEvent_startTimerFailedEventAttributes = &sgXlu
+var HistoryEvent_cancelTimerFailedEventAttributes = &sHs2g
+var HistoryEvent_startChildWorkflowExecutionFailedEventAttributes = &shkt0
+var HistoryEvent_lambdaFunctionScheduledEventAttributes = &sDNBW
+var HistoryEvent_lambdaFunctionStartedEventAttributes = &sY2J0
+var HistoryEvent_lambdaFunctionCompletedEventAttributes = &smkwv
+var HistoryEvent_lambdaFunctionFailedEventAttributes = &sOIbK
+var HistoryEvent_lambdaFunctionTimedOutEventAttributes = &sHKGj
+var HistoryEvent_scheduleLambdaFunctionFailedEventAttributes = &s14VC
+var HistoryEvent_startLambdaFunctionFailedEventAttributes = &sjCpS
+
+var _HistoryEventList = &skmyC
+var _HistoryEventList_member = &sDHV4
+
+var _Identity = &szr08
+
+var LambdaFunctionCompletedEventAttributes = &sRInF
+var LambdaFunctionCompletedEventAttributes_scheduledEventId = &saQsx
+var LambdaFunctionCompletedEventAttributes_startedEventId = &sa5FH
+var LambdaFunctionCompletedEventAttributes_result = &suYcY
+
+var LambdaFunctionFailedEventAttributes = &suxKM
+var LambdaFunctionFailedEventAttributes_scheduledEventId = &sXN2N
+var LambdaFunctionFailedEventAttributes_startedEventId = &s25jm
+var LambdaFunctionFailedEventAttributes_reason = &sgYFq
+var LambdaFunctionFailedEventAttributes_details = &sURji
+
+var LambdaFunctionScheduledEventAttributes = &snIZt
+var LambdaFunctionScheduledEventAttributes_id = &s1DOJ
+var LambdaFunctionScheduledEventAttributes_name = &s3I6f
+var LambdaFunctionScheduledEventAttributes_control = &saRVi
+var LambdaFunctionScheduledEventAttributes_input = &scxMK
+var LambdaFunctionScheduledEventAttributes_startToCloseTimeout = &sJXby
+var LambdaFunctionScheduledEventAttributes_decisionTaskCompletedEventId = &sEc2D
+
+var LambdaFunctionStartedEventAttributes = &sngTF
+var LambdaFunctionStartedEventAttributes_scheduledEventId = &sA84y
+
+var LambdaFunctionTimedOutEventAttributes = &sMGMV
+var LambdaFunctionTimedOutEventAttributes_scheduledEventId = &sbdLK
+var LambdaFunctionTimedOutEventAttributes_startedEventId = &s3me6
+var LambdaFunctionTimedOutEventAttributes_timeoutType = &swFc5
+
+var LambdaFunctionTimeoutType = &seyri
+var LambdaFunctionTimeoutType_START_TO_CLOSE = &s8EFa
+
+var _LimitedData = &szsvs
+
+var LimitExceededFault = &s8Dkc
+var LimitExceededFault_message = &sTY9c
+
+var _MarkerName = &sMZMY
+
+var MarkerRecordedEventAttributes = &sOstR
+var MarkerRecordedEventAttributes_markerName = &sRzo9
+var MarkerRecordedEventAttributes_details = &surzZ
+var MarkerRecordedEventAttributes_decisionTaskCompletedEventId = &saU48
+
+var _Name = &sLDAO
+
+var _OpenDecisionTasksCount = &s7l5R
+
+var OperationNotPermittedFault = &skodG
+var OperationNotPermittedFault_message = &smAnN
+
+var _PageSize = &s8Rgu
+
+var _PageToken = &sYH1Y
+
+var RecordMarkerDecisionAttributes = &spiAH
+var RecordMarkerDecisionAttributes_markerName = &sXpI9
+var RecordMarkerDecisionAttributes_details = &snQbs
+
+var RecordMarkerFailedCause = &s4FBf
+var RecordMarkerFailedCause_OPERATION_NOT_PERMITTED = &svf1v
+
+var RecordMarkerFailedEventAttributes = &sTbSt
+var RecordMarkerFailedEventAttributes_markerName = &s0W0y
+var RecordMarkerFailedEventAttributes_cause = &sx9jB
+var RecordMarkerFailedEventAttributes_decisionTaskCompletedEventId = &sZ7ss
+
+var RegistrationStatus = &sbhVw
+var RegistrationStatus_REGISTERED = &sctMT
+var RegistrationStatus_DEPRECATED = &sQQVD
+
+var RequestCancelActivityTaskDecisionAttributes = &sCN8Y
+var RequestCancelActivityTaskDecisionAttributes_activityId = &spKtM
+
+var RequestCancelActivityTaskFailedCause = &s2vcd
+var RequestCancelActivityTaskFailedCause_ACTIVITY_ID_UNKNOWN = &scYhn
+var RequestCancelActivityTaskFailedCause_OPERATION_NOT_PERMITTED = &s50Au
+
+var RequestCancelActivityTaskFailedEventAttributes = &st4Nj
+var RequestCancelActivityTaskFailedEventAttributes_activityId = &sFs0n
+var RequestCancelActivityTaskFailedEventAttributes_cause = &sLUyn
+var RequestCancelActivityTaskFailedEventAttributes_decisionTaskCompletedEventId = &sKswY
+
+var RequestCancelExternalWorkflowExecutionDecisionAttributes = &sD808
+var RequestCancelExternalWorkflowExecutionDecisionAttributes_workflowId = &sOIFd
+var RequestCancelExternalWorkflowExecutionDecisionAttributes_runId = &s3D72
+var RequestCancelExternalWorkflowExecutionDecisionAttributes_control = &skqSn
+
+var RequestCancelExternalWorkflowExecutionFailedCause = &s7EJI
+var RequestCancelExternalWorkflowExecutionFailedCause_UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION = &sFdUv
+var RequestCancelExternalWorkflowExecutionFailedCause_REQUEST_CANCEL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED = &szsON
+var RequestCancelExternalWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = &sxaL8
+
+var RequestCancelExternalWorkflowExecutionFailedEventAttributes = &s6WBV
+var RequestCancelExternalWorkflowExecutionFailedEventAttributes_workflowId = &sGPeV
+var RequestCancelExternalWorkflowExecutionFailedEventAttributes_runId = &skWDf
+var RequestCancelExternalWorkflowExecutionFailedEventAttributes_cause = &swEfG
+var RequestCancelExternalWorkflowExecutionFailedEventAttributes_initiatedEventId = &s7rXV
+var RequestCancelExternalWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &sUhjO
+var RequestCancelExternalWorkflowExecutionFailedEventAttributes_control = &sf9V4
+
+var RequestCancelExternalWorkflowExecutionInitiatedEventAttributes = &sXiID
+var RequestCancelExternalWorkflowExecutionInitiatedEventAttributes_workflowId = &sSTTF
+var RequestCancelExternalWorkflowExecutionInitiatedEventAttributes_runId = &sskFK
+var RequestCancelExternalWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId = &siNEh
+var RequestCancelExternalWorkflowExecutionInitiatedEventAttributes_control = &sMeCg
+
+var ResourceTag = &sNQTa
+var ResourceTag_key = &sWl3V
+var ResourceTag_value = &sfgbV
+
+var _ResourceTagKey = &sxzWH
+
+var _ResourceTagKeyList = &s48pr
+var _ResourceTagKeyList_member = &sMfZI
+
+var _ResourceTagList = &s4ga3
+var _ResourceTagList_member = &sJsNj
+
+var _ResourceTagValue = &srQWS
+
+var _ReverseOrder = &sXavH
+
+var ScheduleActivityTaskDecisionAttributes = &scwAL
+var ScheduleActivityTaskDecisionAttributes_activityType = &sXoSj
+var ScheduleActivityTaskDecisionAttributes_activityId = &srJjH
+var ScheduleActivityTaskDecisionAttributes_control = &s6Pc6
+var ScheduleActivityTaskDecisionAttributes_input = &sXv3c
+var ScheduleActivityTaskDecisionAttributes_scheduleToCloseTimeout = &sGYmn
+var ScheduleActivityTaskDecisionAttributes_taskList = &swNUZ
+var ScheduleActivityTaskDecisionAttributes_taskPriority = &sOZSy
+var ScheduleActivityTaskDecisionAttributes_scheduleToStartTimeout = &sswIQ
+var ScheduleActivityTaskDecisionAttributes_startToCloseTimeout = &sbk9A
+var ScheduleActivityTaskDecisionAttributes_heartbeatTimeout = &s0NIZ
+
+var ScheduleActivityTaskFailedCause = &sysDk
+var ScheduleActivityTaskFailedCause_ACTIVITY_TYPE_DEPRECATED = &sIvd6
+var ScheduleActivityTaskFailedCause_ACTIVITY_TYPE_DOES_NOT_EXIST = &s5Ly6
+var ScheduleActivityTaskFailedCause_ACTIVITY_ID_ALREADY_IN_USE = &s0QNC
+var ScheduleActivityTaskFailedCause_OPEN_ACTIVITIES_LIMIT_EXCEEDED = &sVzch
+var ScheduleActivityTaskFailedCause_ACTIVITY_CREATION_RATE_EXCEEDED = &scddY
+var ScheduleActivityTaskFailedCause_DEFAULT_SCHEDULE_TO_CLOSE_TIMEOUT_UNDEFINED = &sfcAx
+var ScheduleActivityTaskFailedCause_DEFAULT_TASK_LIST_UNDEFINED = &sHPSe
+var ScheduleActivityTaskFailedCause_DEFAULT_SCHEDULE_TO_START_TIMEOUT_UNDEFINED = &sDG6o
+var ScheduleActivityTaskFailedCause_DEFAULT_START_TO_CLOSE_TIMEOUT_UNDEFINED = &sfpZ9
+var ScheduleActivityTaskFailedCause_DEFAULT_HEARTBEAT_TIMEOUT_UNDEFINED = &sQUuw
+var ScheduleActivityTaskFailedCause_OPERATION_NOT_PERMITTED = &sedtj
+
+var ScheduleActivityTaskFailedEventAttributes = &sNQvw
+var ScheduleActivityTaskFailedEventAttributes_activityType = &scCn9
+var ScheduleActivityTaskFailedEventAttributes_activityId = &sJt1Y
+var ScheduleActivityTaskFailedEventAttributes_cause = &s3AZV
+var ScheduleActivityTaskFailedEventAttributes_decisionTaskCompletedEventId = &s3U5Q
+
+var ScheduleLambdaFunctionDecisionAttributes = &sGSDO
+var ScheduleLambdaFunctionDecisionAttributes_id = &sqzhQ
+var ScheduleLambdaFunctionDecisionAttributes_name = &sHomi
+var ScheduleLambdaFunctionDecisionAttributes_control = &sVhxq
+var ScheduleLambdaFunctionDecisionAttributes_input = &siZXj
+var ScheduleLambdaFunctionDecisionAttributes_startToCloseTimeout = &s11GQ
+
+var ScheduleLambdaFunctionFailedCause = &s0Ke0
+var ScheduleLambdaFunctionFailedCause_ID_ALREADY_IN_USE = &s5m4N
+var ScheduleLambdaFunctionFailedCause_OPEN_LAMBDA_FUNCTIONS_LIMIT_EXCEEDED = &s230T
+var ScheduleLambdaFunctionFailedCause_LAMBDA_FUNCTION_CREATION_RATE_EXCEEDED = &sc0ec
+var ScheduleLambdaFunctionFailedCause_LAMBDA_SERVICE_NOT_AVAILABLE_IN_REGION = &sZqwU
+
+var ScheduleLambdaFunctionFailedEventAttributes = &sy3oG
+var ScheduleLambdaFunctionFailedEventAttributes_id = &syw3f
+var ScheduleLambdaFunctionFailedEventAttributes_name = &smaS6
+var ScheduleLambdaFunctionFailedEventAttributes_cause = &sMpLt
+var ScheduleLambdaFunctionFailedEventAttributes_decisionTaskCompletedEventId = &sqKNU
+
+var SignalExternalWorkflowExecutionDecisionAttributes = &scTB2
+var SignalExternalWorkflowExecutionDecisionAttributes_workflowId = &sBEOg
+var SignalExternalWorkflowExecutionDecisionAttributes_runId = &sKShA
+var SignalExternalWorkflowExecutionDecisionAttributes_signalName = &sZAgg
+var SignalExternalWorkflowExecutionDecisionAttributes_input = &sVV8K
+var SignalExternalWorkflowExecutionDecisionAttributes_control = &srOZc
+
+var SignalExternalWorkflowExecutionFailedCause = &snfxm
+var SignalExternalWorkflowExecutionFailedCause_UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION = &sBKIN
+var SignalExternalWorkflowExecutionFailedCause_SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED = &sjHrz
+var SignalExternalWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = &sLoT1
+
+var SignalExternalWorkflowExecutionFailedEventAttributes = &sIxy5
+var SignalExternalWorkflowExecutionFailedEventAttributes_workflowId = &sOIXL
+var SignalExternalWorkflowExecutionFailedEventAttributes_runId = &sUIYY
+var SignalExternalWorkflowExecutionFailedEventAttributes_cause = &shVD8
+var SignalExternalWorkflowExecutionFailedEventAttributes_initiatedEventId = &spJmr
+var SignalExternalWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &sdMpl
+var SignalExternalWorkflowExecutionFailedEventAttributes_control = &sjtEZ
+
+var SignalExternalWorkflowExecutionInitiatedEventAttributes = &sfxFU
+var SignalExternalWorkflowExecutionInitiatedEventAttributes_workflowId = &sFCk0
+var SignalExternalWorkflowExecutionInitiatedEventAttributes_runId = &svzcA
+var SignalExternalWorkflowExecutionInitiatedEventAttributes_signalName = &s0dC5
+var SignalExternalWorkflowExecutionInitiatedEventAttributes_input = &sicYA
+var SignalExternalWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId = &sIpMs
+var SignalExternalWorkflowExecutionInitiatedEventAttributes_control = &sykzI
+
+var _SignalName = &sHlt3
+
+var _StartAtPreviousStartedEvent = &sbXej
+
+var StartChildWorkflowExecutionDecisionAttributes = &sXIEp
+var StartChildWorkflowExecutionDecisionAttributes_workflowType = &sjRmx
+var StartChildWorkflowExecutionDecisionAttributes_workflowId = &sMXP6
+var StartChildWorkflowExecutionDecisionAttributes_control = &swYck
+var StartChildWorkflowExecutionDecisionAttributes_input = &sGhDV
+var StartChildWorkflowExecutionDecisionAttributes_executionStartToCloseTimeout = &sHJE5
+var StartChildWorkflowExecutionDecisionAttributes_taskList = &sRpjN
+var StartChildWorkflowExecutionDecisionAttributes_taskPriority = &shqBQ
+var StartChildWorkflowExecutionDecisionAttributes_taskStartToCloseTimeout = &suRKA
+var StartChildWorkflowExecutionDecisionAttributes_childPolicy = &s5eEI
+var StartChildWorkflowExecutionDecisionAttributes_tagList = &sxjnX
+var StartChildWorkflowExecutionDecisionAttributes_lambdaRole = &s4tiE
+
+var StartChildWorkflowExecutionFailedCause = &sO1YW
+var StartChildWorkflowExecutionFailedCause_WORKFLOW_TYPE_DOES_NOT_EXIST = &s1aLd
+var StartChildWorkflowExecutionFailedCause_WORKFLOW_TYPE_DEPRECATED = &sE2t5
+var StartChildWorkflowExecutionFailedCause_OPEN_CHILDREN_LIMIT_EXCEEDED = &sEDf6
+var StartChildWorkflowExecutionFailedCause_OPEN_WORKFLOWS_LIMIT_EXCEEDED = &sdZ83
+var StartChildWorkflowExecutionFailedCause_CHILD_CREATION_RATE_EXCEEDED = &s7J8p
+var StartChildWorkflowExecutionFailedCause_WORKFLOW_ALREADY_RUNNING = &s0Hje
+var StartChildWorkflowExecutionFailedCause_DEFAULT_EXECUTION_START_TO_CLOSE_TIMEOUT_UNDEFINED = &swEX0
+var StartChildWorkflowExecutionFailedCause_DEFAULT_TASK_LIST_UNDEFINED = &sCnYT
+var StartChildWorkflowExecutionFailedCause_DEFAULT_TASK_START_TO_CLOSE_TIMEOUT_UNDEFINED = &s7Nbq
+var StartChildWorkflowExecutionFailedCause_DEFAULT_CHILD_POLICY_UNDEFINED = &sW7Ub
+var StartChildWorkflowExecutionFailedCause_OPERATION_NOT_PERMITTED = &sCAEg
+
+var StartChildWorkflowExecutionFailedEventAttributes = &s0LJ3
+var StartChildWorkflowExecutionFailedEventAttributes_workflowType = &sWq4s
+var StartChildWorkflowExecutionFailedEventAttributes_cause = &sz3i2
+var StartChildWorkflowExecutionFailedEventAttributes_workflowId = &sQJ3d
+var StartChildWorkflowExecutionFailedEventAttributes_initiatedEventId = &smjW7
+var StartChildWorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &sy1D6
+var StartChildWorkflowExecutionFailedEventAttributes_control = &sbsDj
+
+var StartChildWorkflowExecutionInitiatedEventAttributes = &sbaGC
+var StartChildWorkflowExecutionInitiatedEventAttributes_workflowId = &sbr0V
+var StartChildWorkflowExecutionInitiatedEventAttributes_workflowType = &sOWjl
+var StartChildWorkflowExecutionInitiatedEventAttributes_control = &sxMEV
+var StartChildWorkflowExecutionInitiatedEventAttributes_input = &sX7SC
+var StartChildWorkflowExecutionInitiatedEventAttributes_executionStartToCloseTimeout = &seYsU
+var StartChildWorkflowExecutionInitiatedEventAttributes_taskList = &seUTx
+var StartChildWorkflowExecutionInitiatedEventAttributes_taskPriority = &s2LEX
+var StartChildWorkflowExecutionInitiatedEventAttributes_decisionTaskCompletedEventId = &sEJCj
+var StartChildWorkflowExecutionInitiatedEventAttributes_childPolicy = &ssB8S
+var StartChildWorkflowExecutionInitiatedEventAttributes_taskStartToCloseTimeout = &sdDkZ
+var StartChildWorkflowExecutionInitiatedEventAttributes_tagList = &s7IOE
+var StartChildWorkflowExecutionInitiatedEventAttributes_lambdaRole = &sHqOx
+
+var StartLambdaFunctionFailedCause = &s8MYQ
+var StartLambdaFunctionFailedCause_ASSUME_ROLE_FAILED = &s3eKZ
+
+var StartLambdaFunctionFailedEventAttributes = &sRiRL
+var StartLambdaFunctionFailedEventAttributes_scheduledEventId = &sqvOJ
+var StartLambdaFunctionFailedEventAttributes_cause = &sX77k
+var StartLambdaFunctionFailedEventAttributes_message = &suDqh
+
+var StartTimerDecisionAttributes = &sUPmG
+var StartTimerDecisionAttributes_timerId = &sHgvG
+var StartTimerDecisionAttributes_control = &s5qBe
+var StartTimerDecisionAttributes_startToFireTimeout = &s8Sbn
+
+var StartTimerFailedCause = &swNHL
+var StartTimerFailedCause_TIMER_ID_ALREADY_IN_USE = &sPXMS
+var StartTimerFailedCause_OPEN_TIMERS_LIMIT_EXCEEDED = &sAUKF
+var StartTimerFailedCause_TIMER_CREATION_RATE_EXCEEDED = &sdOKD
+var StartTimerFailedCause_OPERATION_NOT_PERMITTED = &sACnz
+
+var StartTimerFailedEventAttributes = &spmww
+var StartTimerFailedEventAttributes_timerId = &sRcpi
+var StartTimerFailedEventAttributes_cause = &sbiJ0
+var StartTimerFailedEventAttributes_decisionTaskCompletedEventId = &suczl
+
+var _Tag = &sXdXr
+
+var TagFilter = &sANKQ
+var TagFilter_tag = &sgvu0
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var TaskList = &sNlik
+var TaskList_name = &s0i6F
+
+var _TaskPriority = &s221S
+
+var _TaskToken = &sXUeu
+
+var _TerminateReason = &sNTjN
+
+var TimerCanceledEventAttributes = &sFMlV
+var TimerCanceledEventAttributes_timerId = &sXRXL
+var TimerCanceledEventAttributes_startedEventId = &skZtg
+var TimerCanceledEventAttributes_decisionTaskCompletedEventId = &sn7IQ
+
+var TimerFiredEventAttributes = &sr7pY
+var TimerFiredEventAttributes_timerId = &sGtTJ
+var TimerFiredEventAttributes_startedEventId = &sj2vv
+
+var _TimerId = &srAyY
+
+var TimerStartedEventAttributes = &sfR1N
+var TimerStartedEventAttributes_timerId = &sUyI4
+var TimerStartedEventAttributes_control = &sUbgQ
+var TimerStartedEventAttributes_startToFireTimeout = &sAU4e
+var TimerStartedEventAttributes_decisionTaskCompletedEventId = &sTFj1
+
+var _Timestamp = &snIVj
+
+var TooManyTagsFault = &sU12j
+var TooManyTagsFault_message = &sr0OP
+
+var _Truncated = &snsqN
+
+var TypeAlreadyExistsFault = &sMAvA
+var TypeAlreadyExistsFault_message = &sh1EY
+
+var TypeDeprecatedFault = &sc1Uf
+var TypeDeprecatedFault_message = &spfaX
+
+var TypeNotDeprecatedFault = &sqqap
+var TypeNotDeprecatedFault_message = &s5X2y
+
+var UnknownResourceFault = &skYKa
+var UnknownResourceFault_message = &sC4s7
+
+var _Version = &so6Dg
+
+var _VersionOptional = &sSJpn
+
+var WorkflowExecution = &sdmVX
+var WorkflowExecution_workflowId = &s7gyJ
+var WorkflowExecution_runId = &ssnIE
+
+var WorkflowExecutionAlreadyStartedFault = &sLVHV
+var WorkflowExecutionAlreadyStartedFault_message = &s3vLC
+
+var WorkflowExecutionCanceledEventAttributes = &s66m2
+var WorkflowExecutionCanceledEventAttributes_details = &sqxNF
+var WorkflowExecutionCanceledEventAttributes_decisionTaskCompletedEventId = &sW8GM
+
+var WorkflowExecutionCancelRequestedCause = &sHHok
+var WorkflowExecutionCancelRequestedCause_CHILD_POLICY_APPLIED = &sJPQm
+
+var WorkflowExecutionCancelRequestedEventAttributes = &sukoF
+var WorkflowExecutionCancelRequestedEventAttributes_externalWorkflowExecution = &sX9XT
+var WorkflowExecutionCancelRequestedEventAttributes_externalInitiatedEventId = &sfhlY
+var WorkflowExecutionCancelRequestedEventAttributes_cause = &sn1uY
+
+var WorkflowExecutionCompletedEventAttributes = &sk42J
+var WorkflowExecutionCompletedEventAttributes_result = &sCzhO
+var WorkflowExecutionCompletedEventAttributes_decisionTaskCompletedEventId = &sLBPL
+
+var WorkflowExecutionConfiguration = &szymA
+var WorkflowExecutionConfiguration_taskStartToCloseTimeout = &sLw8G
+var WorkflowExecutionConfiguration_executionStartToCloseTimeout = &sbqVU
+var WorkflowExecutionConfiguration_taskList = &sr4iP
+var WorkflowExecutionConfiguration_taskPriority = &s6GTb
+var WorkflowExecutionConfiguration_childPolicy = &sBAyD
+var WorkflowExecutionConfiguration_lambdaRole = &srZiF
+
+var WorkflowExecutionContinuedAsNewEventAttributes = &sdZ0o
+var WorkflowExecutionContinuedAsNewEventAttributes_input = &shSIm
+var WorkflowExecutionContinuedAsNewEventAttributes_decisionTaskCompletedEventId = &sNqax
+var WorkflowExecutionContinuedAsNewEventAttributes_newExecutionRunId = &s8xB5
+var WorkflowExecutionContinuedAsNewEventAttributes_executionStartToCloseTimeout = &snrQD
+var WorkflowExecutionContinuedAsNewEventAttributes_taskList = &stalV
+var WorkflowExecutionContinuedAsNewEventAttributes_taskPriority = &sUSfu
+var WorkflowExecutionContinuedAsNewEventAttributes_taskStartToCloseTimeout = &sqjak
+var WorkflowExecutionContinuedAsNewEventAttributes_childPolicy = &sCmFy
+var WorkflowExecutionContinuedAsNewEventAttributes_tagList = &sQT1k
+var WorkflowExecutionContinuedAsNewEventAttributes_workflowType = &sj0YU
+var WorkflowExecutionContinuedAsNewEventAttributes_lambdaRole = &sju9N
+
+var WorkflowExecutionFailedEventAttributes = &sh7nY
+var WorkflowExecutionFailedEventAttributes_reason = &sOmK1
+var WorkflowExecutionFailedEventAttributes_details = &sa1vI
+var WorkflowExecutionFailedEventAttributes_decisionTaskCompletedEventId = &smLfN
+
+var WorkflowExecutionFilter = &sQ8sG
+var WorkflowExecutionFilter_workflowId = &sO9XI
+
+var WorkflowExecutionInfo = &sW6aU
+var WorkflowExecutionInfo_execution = &saw1s
+var WorkflowExecutionInfo_workflowType = &soBtu
+var WorkflowExecutionInfo_startTimestamp = &s85gt
+var WorkflowExecutionInfo_closeTimestamp = &s9E1m
+var WorkflowExecutionInfo_executionStatus = &scrti
+var WorkflowExecutionInfo_closeStatus = &sSoMz
+var WorkflowExecutionInfo_parent = &ssztx
+var WorkflowExecutionInfo_tagList = &sLTAN
+var WorkflowExecutionInfo_cancelRequested = &sMk3p
+
+var _WorkflowExecutionInfoList = &sx3ND
+var _WorkflowExecutionInfoList_member = &swjy8
+
+var WorkflowExecutionOpenCounts = &sxG7h
+var WorkflowExecutionOpenCounts_openActivityTasks = &stL6c
+var WorkflowExecutionOpenCounts_openDecisionTasks = &s9it2
+var WorkflowExecutionOpenCounts_openTimers = &sDLPy
+var WorkflowExecutionOpenCounts_openChildWorkflowExecutions = &sIRTD
+var WorkflowExecutionOpenCounts_openLambdaFunctions = &sNurW
+
+var WorkflowExecutionSignaledEventAttributes = &sYmGM
+var WorkflowExecutionSignaledEventAttributes_signalName = &sexGT
+var WorkflowExecutionSignaledEventAttributes_input = &swuo4
+var WorkflowExecutionSignaledEventAttributes_externalWorkflowExecution = &seyGi
+var WorkflowExecutionSignaledEventAttributes_externalInitiatedEventId = &sEaFY
+
+var WorkflowExecutionStartedEventAttributes = &sK5TQ
+var WorkflowExecutionStartedEventAttributes_input = &sBRI3
+var WorkflowExecutionStartedEventAttributes_executionStartToCloseTimeout = &sP4C7
+var WorkflowExecutionStartedEventAttributes_taskStartToCloseTimeout = &sA34b
+var WorkflowExecutionStartedEventAttributes_childPolicy = &sYVWe
+var WorkflowExecutionStartedEventAttributes_taskList = &sAnML
+var WorkflowExecutionStartedEventAttributes_taskPriority = &sUia9
+var WorkflowExecutionStartedEventAttributes_workflowType = &sGTLG
+var WorkflowExecutionStartedEventAttributes_tagList = &s66LG
+var WorkflowExecutionStartedEventAttributes_continuedExecutionRunId = &sc2kK
+var WorkflowExecutionStartedEventAttributes_parentWorkflowExecution = &sVzcq
+var WorkflowExecutionStartedEventAttributes_parentInitiatedEventId = &s70Fg
+var WorkflowExecutionStartedEventAttributes_lambdaRole = &sqY9Q
+
+var WorkflowExecutionTerminatedCause = &sNHqI
+var WorkflowExecutionTerminatedCause_CHILD_POLICY_APPLIED = &sWPOO
+var WorkflowExecutionTerminatedCause_EVENT_LIMIT_EXCEEDED = &s0FXK
+var WorkflowExecutionTerminatedCause_OPERATOR_INITIATED = &sSdWM
+
+var WorkflowExecutionTerminatedEventAttributes = &sa8Ga
+var WorkflowExecutionTerminatedEventAttributes_reason = &sU7xX
+var WorkflowExecutionTerminatedEventAttributes_details = &s728J
+var WorkflowExecutionTerminatedEventAttributes_childPolicy = &sGbfV
+var WorkflowExecutionTerminatedEventAttributes_cause = &sXTka
+
+var WorkflowExecutionTimedOutEventAttributes = &sx9cr
+var WorkflowExecutionTimedOutEventAttributes_timeoutType = &sSthG
+var WorkflowExecutionTimedOutEventAttributes_childPolicy = &sHg1G
+
+var WorkflowExecutionTimeoutType = &spbLR
+var WorkflowExecutionTimeoutType_START_TO_CLOSE = &s0LSZ
+
+var _WorkflowId = &sITQ9
+
+var _WorkflowRunId = &sMVmG
+
+var _WorkflowRunIdOptional = &smmG6
+
+var WorkflowType = &sW7Vd
+var WorkflowType_name = &s9qq4
+var WorkflowType_version = &sJzNo
+
+var WorkflowTypeConfiguration = &sDKDx
+var WorkflowTypeConfiguration_defaultTaskStartToCloseTimeout = &sCL5G
+var WorkflowTypeConfiguration_defaultExecutionStartToCloseTimeout = &s3olA
+var WorkflowTypeConfiguration_defaultTaskList = &s3ZfW
+var WorkflowTypeConfiguration_defaultTaskPriority = &shP1p
+var WorkflowTypeConfiguration_defaultChildPolicy = &sB49h
+var WorkflowTypeConfiguration_defaultLambdaRole = &segTp
+
+var WorkflowTypeFilter = &sGhga
+var WorkflowTypeFilter_name = &sH9sJ
+var WorkflowTypeFilter_version = &sXVOq
+
+var WorkflowTypeInfo = &s56cQ
+var WorkflowTypeInfo_workflowType = &saQDb
+var WorkflowTypeInfo_status = &sP5Lt
+var WorkflowTypeInfo_description = &sQkEQ
+var WorkflowTypeInfo_creationDate = &sdCrk
+var WorkflowTypeInfo_deprecationDate = &sa4dA
+
+var _WorkflowTypeInfoList = &shQTY
+var _WorkflowTypeInfoList_member = &sWFrQ
+
+var CountClosedWorkflowExecutionsInput = &sro4F
+var CountClosedWorkflowExecutionsInput_domain = &sUKEx
+var CountClosedWorkflowExecutionsInput_startTimeFilter = &s97MU
+var CountClosedWorkflowExecutionsInput_closeTimeFilter = &sBB9D
+var CountClosedWorkflowExecutionsInput_executionFilter = &ss0X0
+var CountClosedWorkflowExecutionsInput_typeFilter = &sZUwa
+var CountClosedWorkflowExecutionsInput_tagFilter = &sNqSS
+var CountClosedWorkflowExecutionsInput_closeStatusFilter = &sVpZK
+
+var WorkflowExecutionCount = &svjiz
+var WorkflowExecutionCount_count = &saUHC
+var WorkflowExecutionCount_truncated = &sKPGK
+
+var CountOpenWorkflowExecutionsInput = &sBh5C
+var CountOpenWorkflowExecutionsInput_domain = &sQNeN
+var CountOpenWorkflowExecutionsInput_startTimeFilter = &swVD7
+var CountOpenWorkflowExecutionsInput_typeFilter = &ssHfE
+var CountOpenWorkflowExecutionsInput_tagFilter = &sXv9O
+var CountOpenWorkflowExecutionsInput_executionFilter = &sqqgv
+
+var CountPendingActivityTasksInput = &snSDV
+var CountPendingActivityTasksInput_domain = &skgXi
+var CountPendingActivityTasksInput_taskList = &sMMbd
+
+var PendingTaskCount = &soRnH
+var PendingTaskCount_count = &s0CNp
+var PendingTaskCount_truncated = &sHfQ0
+
+var CountPendingDecisionTasksInput = &sovDs
+var CountPendingDecisionTasksInput_domain = &sB55o
+var CountPendingDecisionTasksInput_taskList = &sF3mo
+
+var DeleteActivityTypeInput = &s5bh0
+var DeleteActivityTypeInput_domain = &sIa2x
+var DeleteActivityTypeInput_activityType = &stubP
+
+var DeleteWorkflowTypeInput = &sH1eu
+var DeleteWorkflowTypeInput_domain = &siNlr
+var DeleteWorkflowTypeInput_workflowType = &sDYqn
+
+var DeprecateActivityTypeInput = &smCKe
+var DeprecateActivityTypeInput_domain = &sVNQT
+var DeprecateActivityTypeInput_activityType = &s0SMQ
+
+var DeprecateDomainInput = &sufsU
+var DeprecateDomainInput_name = &sTb6z
+
+var DeprecateWorkflowTypeInput = &s40wf
+var DeprecateWorkflowTypeInput_domain = &sKEgb
+var DeprecateWorkflowTypeInput_workflowType = &sS9lT
+
+var DescribeActivityTypeInput = &s0gI6
+var DescribeActivityTypeInput_domain = &sGxk8
+var DescribeActivityTypeInput_activityType = &sRLUr
+
+var ActivityTypeDetail = &ssZNM
+var ActivityTypeDetail_typeInfo = &sC38r
+var ActivityTypeDetail_configuration = &s5L8x
+
+var DescribeDomainInput = &smvDc
+var DescribeDomainInput_name = &shhgF
+
+var DomainDetail = &sOptx
+var DomainDetail_domainInfo = &sNvXn
+var DomainDetail_configuration = &s1Dwl
+
+var DescribeWorkflowExecutionInput = &stP7k
+var DescribeWorkflowExecutionInput_domain = &sQjD9
+var DescribeWorkflowExecutionInput_execution = &sUUgx
+
+var WorkflowExecutionDetail = &sOKBv
+var WorkflowExecutionDetail_executionInfo = &s9V8z
+var WorkflowExecutionDetail_executionConfiguration = &sqSdU
+var WorkflowExecutionDetail_openCounts = &sXnti
+var WorkflowExecutionDetail_latestActivityTaskTimestamp = &sdKMo
+var WorkflowExecutionDetail_latestExecutionContext = &sS7gj
+
+var DescribeWorkflowTypeInput = &soPAY
+var DescribeWorkflowTypeInput_domain = &sQNy9
+var DescribeWorkflowTypeInput_workflowType = &sUTVM
+
+var WorkflowTypeDetail = &sK1rX
+var WorkflowTypeDetail_typeInfo = &sCMVz
+var WorkflowTypeDetail_configuration = &s1f1F
+
+var GetWorkflowExecutionHistoryInput = &sZJtL
+var GetWorkflowExecutionHistoryInput_domain = &sT2Cp
+var GetWorkflowExecutionHistoryInput_execution = &sQWpH
+var GetWorkflowExecutionHistoryInput_nextPageToken = &sPFfh
+var GetWorkflowExecutionHistoryInput_maximumPageSize = &sQzA6
+var GetWorkflowExecutionHistoryInput_reverseOrder = &skFci
+
+var History = &s09fW
+var History_events = &sVxtE
+var History_nextPageToken = &sVbvq
+
+var ListActivityTypesInput = &s8WY1
+var ListActivityTypesInput_domain = &sDDpp
+var ListActivityTypesInput_name = &sw6ml
+var ListActivityTypesInput_registrationStatus = &sx5fj
+var ListActivityTypesInput_nextPageToken = &s7Kkx
+var ListActivityTypesInput_maximumPageSize = &sbOdG
+var ListActivityTypesInput_reverseOrder = &s105f
+
+var ActivityTypeInfos = &soj0v
+var ActivityTypeInfos_typeInfos = &sfXku
+var ActivityTypeInfos_nextPageToken = &swXL4
+
+var ListClosedWorkflowExecutionsInput = &smx9X
+var ListClosedWorkflowExecutionsInput_domain = &s2TpO
+var ListClosedWorkflowExecutionsInput_startTimeFilter = &s208L
+var ListClosedWorkflowExecutionsInput_closeTimeFilter = &sQyuy
+var ListClosedWorkflowExecutionsInput_executionFilter = &sioVH
+var ListClosedWorkflowExecutionsInput_closeStatusFilter = &svM2r
+var ListClosedWorkflowExecutionsInput_typeFilter = &scQ9t
+var ListClosedWorkflowExecutionsInput_tagFilter = &sH4PA
+var ListClosedWorkflowExecutionsInput_nextPageToken = &sNFGh
+var ListClosedWorkflowExecutionsInput_maximumPageSize = &sByrt
+var ListClosedWorkflowExecutionsInput_reverseOrder = &sdGX7
+
+var WorkflowExecutionInfos = &s80QQ
+var WorkflowExecutionInfos_executionInfos = &ssPRh
+var WorkflowExecutionInfos_nextPageToken = &sG1M3
+
+var ListDomainsInput = &sD0Yz
+var ListDomainsInput_nextPageToken = &sSoMf
+var ListDomainsInput_registrationStatus = &sloQb
+var ListDomainsInput_maximumPageSize = &ssLW7
+var ListDomainsInput_reverseOrder = &sKNn3
+
+var DomainInfos = &s56QG
+var DomainInfos_domainInfos = &sBq16
+var DomainInfos_nextPageToken = &sMTas
+
+var ListOpenWorkflowExecutionsInput = &s22p2
+var ListOpenWorkflowExecutionsInput_domain = &siqjz
+var ListOpenWorkflowExecutionsInput_startTimeFilter = &sTBqE
+var ListOpenWorkflowExecutionsInput_typeFilter = &stgJn
+var ListOpenWorkflowExecutionsInput_tagFilter = &sxZhz
+var ListOpenWorkflowExecutionsInput_nextPageToken = &sYI1z
+var ListOpenWorkflowExecutionsInput_maximumPageSize = &s8qMk
+var ListOpenWorkflowExecutionsInput_reverseOrder = &sQqYP
+var ListOpenWorkflowExecutionsInput_executionFilter = &s7ej4
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var ListWorkflowTypesInput = &sgCmD
+var ListWorkflowTypesInput_domain = &ssGXm
+var ListWorkflowTypesInput_name = &svR2V
+var ListWorkflowTypesInput_registrationStatus = &sQ5Nk
+var ListWorkflowTypesInput_nextPageToken = &sUH65
+var ListWorkflowTypesInput_maximumPageSize = &s0Axk
+var ListWorkflowTypesInput_reverseOrder = &sMeaV
+
+var WorkflowTypeInfos = &sKlO7
+var WorkflowTypeInfos_typeInfos = &sOvEO
+var WorkflowTypeInfos_nextPageToken = &sma4j
+
+var PollForActivityTaskInput = &sdf8H
+var PollForActivityTaskInput_domain = &sC0Or
+var PollForActivityTaskInput_taskList = &s73et
+var PollForActivityTaskInput_identity = &svYGs
+
+var ActivityTask = &sc9QW
+var ActivityTask_taskToken = &sLep8
+var ActivityTask_activityId = &svoyD
+var ActivityTask_startedEventId = &skCpn
+var ActivityTask_workflowExecution = &s6H6k
+var ActivityTask_activityType = &sS8Iv
+var ActivityTask_input = &sM7Ne
+
+var PollForDecisionTaskInput = &sgtjj
+var PollForDecisionTaskInput_domain = &sQAZU
+var PollForDecisionTaskInput_taskList = &sAW3F
+var PollForDecisionTaskInput_identity = &sXA9W
+var PollForDecisionTaskInput_nextPageToken = &sH0LN
+var PollForDecisionTaskInput_maximumPageSize = &sf0O2
+var PollForDecisionTaskInput_reverseOrder = &s7eOQ
+var PollForDecisionTaskInput_startAtPreviousStartedEvent = &s3Ckd
+
+var DecisionTask = &su5bG
+var DecisionTask_taskToken = &sdwMc
+var DecisionTask_startedEventId = &si90A
+var DecisionTask_workflowExecution = &sDFra
+var DecisionTask_workflowType = &sl6xT
+var DecisionTask_events = &sLQTu
+var DecisionTask_nextPageToken = &sk13L
+var DecisionTask_previousStartedEventId = &sdnSm
+
+var RecordActivityTaskHeartbeatInput = &s1N8m
+var RecordActivityTaskHeartbeatInput_taskToken = &sO8A1
+var RecordActivityTaskHeartbeatInput_details = &sKx1I
+
+var ActivityTaskStatus = &sqRDq
+var ActivityTaskStatus_cancelRequested = &sWzHH
+
+var RegisterActivityTypeInput = &sRRzP
+var RegisterActivityTypeInput_domain = &svWjt
+var RegisterActivityTypeInput_name = &s0LvU
+var RegisterActivityTypeInput_version = &sNa4H
+var RegisterActivityTypeInput_description = &sg7mu
+var RegisterActivityTypeInput_defaultTaskStartToCloseTimeout = &s5ubJ
+var RegisterActivityTypeInput_defaultTaskHeartbeatTimeout = &swmF7
+var RegisterActivityTypeInput_defaultTaskList = &sIiFz
+var RegisterActivityTypeInput_defaultTaskPriority = &soxnC
+var RegisterActivityTypeInput_defaultTaskScheduleToStartTimeout = &sVn5L
+var RegisterActivityTypeInput_defaultTaskScheduleToCloseTimeout = &soHNR
+
+var RegisterDomainInput = &sDHSw
+var RegisterDomainInput_name = &sZRUV
+var RegisterDomainInput_description = &s0j4p
+var RegisterDomainInput_workflowExecutionRetentionPeriodInDays = &sHln4
+var RegisterDomainInput_tags = &sNcIU
+
+var RegisterWorkflowTypeInput = &s2R21
+var RegisterWorkflowTypeInput_domain = &sbPs5
+var RegisterWorkflowTypeInput_name = &syv58
+var RegisterWorkflowTypeInput_version = &sdOq1
+var RegisterWorkflowTypeInput_description = &szA6D
+var RegisterWorkflowTypeInput_defaultTaskStartToCloseTimeout = &sLQ2F
+var RegisterWorkflowTypeInput_defaultExecutionStartToCloseTimeout = &sTmVI
+var RegisterWorkflowTypeInput_defaultTaskList = &sC2HL
+var RegisterWorkflowTypeInput_defaultTaskPriority = &sg5I6
+var RegisterWorkflowTypeInput_defaultChildPolicy = &sZJMM
+var RegisterWorkflowTypeInput_defaultLambdaRole = &sh1zl
+
+var RequestCancelWorkflowExecutionInput = &sbJDO
+var RequestCancelWorkflowExecutionInput_domain = &sPiTr
+var RequestCancelWorkflowExecutionInput_workflowId = &sQw8o
+var RequestCancelWorkflowExecutionInput_runId = &s6ddr
+
+var RespondActivityTaskCanceledInput = &sIkBx
+var RespondActivityTaskCanceledInput_taskToken = &slVd8
+var RespondActivityTaskCanceledInput_details = &spPCV
+
+var RespondActivityTaskCompletedInput = &sp2Rm
+var RespondActivityTaskCompletedInput_taskToken = &sksr6
+var RespondActivityTaskCompletedInput_result = &sw9L2
+
+var RespondActivityTaskFailedInput = &s2mht
+var RespondActivityTaskFailedInput_taskToken = &sNSpB
+var RespondActivityTaskFailedInput_reason = &sdrk9
+var RespondActivityTaskFailedInput_details = &sQWjB
+
+var RespondDecisionTaskCompletedInput = &s8u1p
+var RespondDecisionTaskCompletedInput_taskToken = &suDzv
+var RespondDecisionTaskCompletedInput_decisions = &sWSsT
+var RespondDecisionTaskCompletedInput_executionContext = &sMfu5
+var RespondDecisionTaskCompletedInput_taskList = &s3eLB
+var RespondDecisionTaskCompletedInput_taskListScheduleToStartTimeout = &skBFx
+
+var SignalWorkflowExecutionInput = &sj4m6
+var SignalWorkflowExecutionInput_domain = &sxkVW
+var SignalWorkflowExecutionInput_workflowId = &saHJV
+var SignalWorkflowExecutionInput_runId = &stLcv
+var SignalWorkflowExecutionInput_signalName = &s4Ujv
+var SignalWorkflowExecutionInput_input = &sRkoK
+
+var StartWorkflowExecutionInput = &sOrbR
+var StartWorkflowExecutionInput_domain = &sFcIT
+var StartWorkflowExecutionInput_workflowId = &sMqJ2
+var StartWorkflowExecutionInput_workflowType = &syKU2
+var StartWorkflowExecutionInput_taskList = &sRNqL
+var StartWorkflowExecutionInput_taskPriority = &sAJCR
+var StartWorkflowExecutionInput_input = &sdjZT
+var StartWorkflowExecutionInput_executionStartToCloseTimeout = &s3U3I
+var StartWorkflowExecutionInput_tagList = &sKdVW
+var StartWorkflowExecutionInput_taskStartToCloseTimeout = &s7bHd
+var StartWorkflowExecutionInput_childPolicy = &sTr9N
+var StartWorkflowExecutionInput_lambdaRole = &sKc7x
+
+var Run = &s2buk
+var Run_runId = &sHTrR
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TerminateWorkflowExecutionInput = &shbKy
+var TerminateWorkflowExecutionInput_domain = &seIHG
+var TerminateWorkflowExecutionInput_workflowId = &sqEsp
+var TerminateWorkflowExecutionInput_runId = &seAEG
+var TerminateWorkflowExecutionInput_reason = &sTodp
+var TerminateWorkflowExecutionInput_details = &sTX1B
+var TerminateWorkflowExecutionInput_childPolicy = &scNFE
+
+var UndeprecateActivityTypeInput = &s78wV
+var UndeprecateActivityTypeInput_domain = &ssLeg
+var UndeprecateActivityTypeInput_activityType = &sseGh
+
+var UndeprecateDomainInput = &srLpT
+var UndeprecateDomainInput_name = &sDRu9
+
+var UndeprecateWorkflowTypeInput = &sOn3c
+var UndeprecateWorkflowTypeInput_domain = &sLLwC
+var UndeprecateWorkflowTypeInput_workflowType = &sOdlX
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var SimpleWorkflowService = &smithy.ServiceSchema{Schema: &shjKR, Version: "2012-01-25"}

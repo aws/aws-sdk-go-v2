@@ -7,1984 +7,1729 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateEntityToThing                                   smithy.SchemaExtensions
-	eCreateFlowTemplate                                       smithy.SchemaExtensions
-	eCreateSystemInstance                                     smithy.SchemaExtensions
-	eCreateSystemTemplate                                     smithy.SchemaExtensions
-	eDeleteFlowTemplate                                       smithy.SchemaExtensions
-	eDeleteNamespace                                          smithy.SchemaExtensions
-	eDeleteSystemInstance                                     smithy.SchemaExtensions
-	eDeleteSystemTemplate                                     smithy.SchemaExtensions
-	eDeploySystemInstance                                     smithy.SchemaExtensions
-	eDeprecateFlowTemplate                                    smithy.SchemaExtensions
-	eDeprecateSystemTemplate                                  smithy.SchemaExtensions
-	eDescribeNamespace                                        smithy.SchemaExtensions
-	eDissociateEntityFromThing                                smithy.SchemaExtensions
-	eGetEntities                                              smithy.SchemaExtensions
-	eGetFlowTemplate                                          smithy.SchemaExtensions
-	eGetFlowTemplateRevisions                                 smithy.SchemaExtensions
-	eGetNamespaceDeletionStatus                               smithy.SchemaExtensions
-	eGetSystemInstance                                        smithy.SchemaExtensions
-	eGetSystemTemplate                                        smithy.SchemaExtensions
-	eGetSystemTemplateRevisions                               smithy.SchemaExtensions
-	eGetUploadStatus                                          smithy.SchemaExtensions
-	eListFlowExecutionMessages                                smithy.SchemaExtensions
-	eListTagsForResource                                      smithy.SchemaExtensions
-	eSearchEntities                                           smithy.SchemaExtensions
-	eSearchFlowExecutions                                     smithy.SchemaExtensions
-	eSearchFlowTemplates                                      smithy.SchemaExtensions
-	eSearchSystemInstances                                    smithy.SchemaExtensions
-	eSearchSystemTemplates                                    smithy.SchemaExtensions
-	eSearchThings                                             smithy.SchemaExtensions
-	eTagResource                                              smithy.SchemaExtensions
-	eUndeploySystemInstance                                   smithy.SchemaExtensions
-	eUntagResource                                            smithy.SchemaExtensions
-	eUpdateFlowTemplate                                       smithy.SchemaExtensions
-	eUpdateSystemTemplate                                     smithy.SchemaExtensions
-	eUploadEntityDefinitions                                  smithy.SchemaExtensions
-	e_IotThingsGraphFrontEndService                           smithy.SchemaExtensions
-	e_Arn                                                     smithy.SchemaExtensions
-	eDefinitionDocument                                       smithy.SchemaExtensions
-	eDefinitionDocument_language                              smithy.SchemaExtensions
-	eDefinitionDocument_text                                  smithy.SchemaExtensions
-	eDefinitionLanguage                                       smithy.SchemaExtensions
-	eDefinitionLanguage_GRAPHQL                               smithy.SchemaExtensions
-	e_DefinitionText                                          smithy.SchemaExtensions
-	eDependencyRevision                                       smithy.SchemaExtensions
-	eDependencyRevision_id                                    smithy.SchemaExtensions
-	eDependencyRevision_revisionNumber                        smithy.SchemaExtensions
-	e_DependencyRevisions                                     smithy.SchemaExtensions
-	e_DependencyRevisions_member                              smithy.SchemaExtensions
-	eDeploymentTarget                                         smithy.SchemaExtensions
-	eDeploymentTarget_GREENGRASS                              smithy.SchemaExtensions
-	eDeploymentTarget_CLOUD                                   smithy.SchemaExtensions
-	e_DeprecateExistingEntities                               smithy.SchemaExtensions
-	e_Enabled                                                 smithy.SchemaExtensions
-	eEntityDescription                                        smithy.SchemaExtensions
-	eEntityDescription_id                                     smithy.SchemaExtensions
-	eEntityDescription_arn                                    smithy.SchemaExtensions
-	eEntityDescription_type                                   smithy.SchemaExtensions
-	eEntityDescription_createdAt                              smithy.SchemaExtensions
-	eEntityDescription_definition                             smithy.SchemaExtensions
-	e_EntityDescriptions                                      smithy.SchemaExtensions
-	e_EntityDescriptions_member                               smithy.SchemaExtensions
-	eEntityFilter                                             smithy.SchemaExtensions
-	eEntityFilter_name                                        smithy.SchemaExtensions
-	eEntityFilter_value                                       smithy.SchemaExtensions
-	eEntityFilterName                                         smithy.SchemaExtensions
-	eEntityFilterName_NAME                                    smithy.SchemaExtensions
-	eEntityFilterName_NAMESPACE                               smithy.SchemaExtensions
-	eEntityFilterName_SEMANTIC_TYPE_PATH                      smithy.SchemaExtensions
-	eEntityFilterName_REFERENCED_ENTITY_ID                    smithy.SchemaExtensions
-	e_EntityFilters                                           smithy.SchemaExtensions
-	e_EntityFilters_member                                    smithy.SchemaExtensions
-	e_EntityFilterValue                                       smithy.SchemaExtensions
-	e_EntityFilterValues                                      smithy.SchemaExtensions
-	e_EntityFilterValues_member                               smithy.SchemaExtensions
-	eEntityType                                               smithy.SchemaExtensions
-	eEntityType_DEVICE                                        smithy.SchemaExtensions
-	eEntityType_SERVICE                                       smithy.SchemaExtensions
-	eEntityType_DEVICE_MODEL                                  smithy.SchemaExtensions
-	eEntityType_CAPABILITY                                    smithy.SchemaExtensions
-	eEntityType_STATE                                         smithy.SchemaExtensions
-	eEntityType_ACTION                                        smithy.SchemaExtensions
-	eEntityType_EVENT                                         smithy.SchemaExtensions
-	eEntityType_PROPERTY                                      smithy.SchemaExtensions
-	eEntityType_MAPPING                                       smithy.SchemaExtensions
-	eEntityType_ENUM                                          smithy.SchemaExtensions
-	e_EntityTypes                                             smithy.SchemaExtensions
-	e_EntityTypes_member                                      smithy.SchemaExtensions
-	e_ErrorMessage                                            smithy.SchemaExtensions
-	eFlowExecutionEventType                                   smithy.SchemaExtensions
-	eFlowExecutionEventType_EXECUTION_STARTED                 smithy.SchemaExtensions
-	eFlowExecutionEventType_EXECUTION_FAILED                  smithy.SchemaExtensions
-	eFlowExecutionEventType_EXECUTION_ABORTED                 smithy.SchemaExtensions
-	eFlowExecutionEventType_EXECUTION_SUCCEEDED               smithy.SchemaExtensions
-	eFlowExecutionEventType_STEP_STARTED                      smithy.SchemaExtensions
-	eFlowExecutionEventType_STEP_FAILED                       smithy.SchemaExtensions
-	eFlowExecutionEventType_STEP_SUCCEEDED                    smithy.SchemaExtensions
-	eFlowExecutionEventType_ACTIVITY_SCHEDULED                smithy.SchemaExtensions
-	eFlowExecutionEventType_ACTIVITY_STARTED                  smithy.SchemaExtensions
-	eFlowExecutionEventType_ACTIVITY_FAILED                   smithy.SchemaExtensions
-	eFlowExecutionEventType_ACTIVITY_SUCCEEDED                smithy.SchemaExtensions
-	eFlowExecutionEventType_START_FLOW_EXECUTION_TASK         smithy.SchemaExtensions
-	eFlowExecutionEventType_SCHEDULE_NEXT_READY_STEPS_TASK    smithy.SchemaExtensions
-	eFlowExecutionEventType_THING_ACTION_TASK                 smithy.SchemaExtensions
-	eFlowExecutionEventType_THING_ACTION_TASK_FAILED          smithy.SchemaExtensions
-	eFlowExecutionEventType_THING_ACTION_TASK_SUCCEEDED       smithy.SchemaExtensions
-	eFlowExecutionEventType_ACKNOWLEDGE_TASK_MESSAGE          smithy.SchemaExtensions
-	e_FlowExecutionId                                         smithy.SchemaExtensions
-	eFlowExecutionMessage                                     smithy.SchemaExtensions
-	eFlowExecutionMessage_messageId                           smithy.SchemaExtensions
-	eFlowExecutionMessage_eventType                           smithy.SchemaExtensions
-	eFlowExecutionMessage_timestamp                           smithy.SchemaExtensions
-	eFlowExecutionMessage_payload                             smithy.SchemaExtensions
-	e_FlowExecutionMessageId                                  smithy.SchemaExtensions
-	e_FlowExecutionMessagePayload                             smithy.SchemaExtensions
-	e_FlowExecutionMessages                                   smithy.SchemaExtensions
-	e_FlowExecutionMessages_member                            smithy.SchemaExtensions
-	eFlowExecutionStatus                                      smithy.SchemaExtensions
-	eFlowExecutionStatus_RUNNING                              smithy.SchemaExtensions
-	eFlowExecutionStatus_ABORTED                              smithy.SchemaExtensions
-	eFlowExecutionStatus_SUCCEEDED                            smithy.SchemaExtensions
-	eFlowExecutionStatus_FAILED                               smithy.SchemaExtensions
-	e_FlowExecutionSummaries                                  smithy.SchemaExtensions
-	e_FlowExecutionSummaries_member                           smithy.SchemaExtensions
-	eFlowExecutionSummary                                     smithy.SchemaExtensions
-	eFlowExecutionSummary_flowExecutionId                     smithy.SchemaExtensions
-	eFlowExecutionSummary_status                              smithy.SchemaExtensions
-	eFlowExecutionSummary_systemInstanceId                    smithy.SchemaExtensions
-	eFlowExecutionSummary_flowTemplateId                      smithy.SchemaExtensions
-	eFlowExecutionSummary_createdAt                           smithy.SchemaExtensions
-	eFlowExecutionSummary_updatedAt                           smithy.SchemaExtensions
-	eFlowTemplateDescription                                  smithy.SchemaExtensions
-	eFlowTemplateDescription_summary                          smithy.SchemaExtensions
-	eFlowTemplateDescription_definition                       smithy.SchemaExtensions
-	eFlowTemplateDescription_validatedNamespaceVersion        smithy.SchemaExtensions
-	eFlowTemplateFilter                                       smithy.SchemaExtensions
-	eFlowTemplateFilter_name                                  smithy.SchemaExtensions
-	eFlowTemplateFilter_value                                 smithy.SchemaExtensions
-	eFlowTemplateFilterName                                   smithy.SchemaExtensions
-	eFlowTemplateFilterName_DEVICE_MODEL_ID                   smithy.SchemaExtensions
-	e_FlowTemplateFilters                                     smithy.SchemaExtensions
-	e_FlowTemplateFilters_member                              smithy.SchemaExtensions
-	e_FlowTemplateFilterValue                                 smithy.SchemaExtensions
-	e_FlowTemplateFilterValues                                smithy.SchemaExtensions
-	e_FlowTemplateFilterValues_member                         smithy.SchemaExtensions
-	e_FlowTemplateSummaries                                   smithy.SchemaExtensions
-	e_FlowTemplateSummaries_member                            smithy.SchemaExtensions
-	eFlowTemplateSummary                                      smithy.SchemaExtensions
-	eFlowTemplateSummary_id                                   smithy.SchemaExtensions
-	eFlowTemplateSummary_arn                                  smithy.SchemaExtensions
-	eFlowTemplateSummary_revisionNumber                       smithy.SchemaExtensions
-	eFlowTemplateSummary_createdAt                            smithy.SchemaExtensions
-	e_GreengrassDeploymentId                                  smithy.SchemaExtensions
-	e_GreengrassGroupId                                       smithy.SchemaExtensions
-	e_GreengrassGroupVersionId                                smithy.SchemaExtensions
-	e_GroupName                                               smithy.SchemaExtensions
-	eInternalFailureException                                 smithy.SchemaExtensions
-	eInternalFailureException_message                         smithy.SchemaExtensions
-	eInvalidRequestException                                  smithy.SchemaExtensions
-	eInvalidRequestException_message                          smithy.SchemaExtensions
-	eLimitExceededException                                   smithy.SchemaExtensions
-	eLimitExceededException_message                           smithy.SchemaExtensions
-	e_MaxResults                                              smithy.SchemaExtensions
-	eMetricsConfiguration                                     smithy.SchemaExtensions
-	eMetricsConfiguration_cloudMetricEnabled                  smithy.SchemaExtensions
-	eMetricsConfiguration_metricRuleRoleArn                   smithy.SchemaExtensions
-	eNamespaceDeletionStatus                                  smithy.SchemaExtensions
-	eNamespaceDeletionStatus_IN_PROGRESS                      smithy.SchemaExtensions
-	eNamespaceDeletionStatus_SUCCEEDED                        smithy.SchemaExtensions
-	eNamespaceDeletionStatus_FAILED                           smithy.SchemaExtensions
-	eNamespaceDeletionStatusErrorCodes                        smithy.SchemaExtensions
-	eNamespaceDeletionStatusErrorCodes_VALIDATION_FAILED      smithy.SchemaExtensions
-	e_NamespaceName                                           smithy.SchemaExtensions
-	e_NextToken                                               smithy.SchemaExtensions
-	eResourceAlreadyExistsException                           smithy.SchemaExtensions
-	eResourceAlreadyExistsException_message                   smithy.SchemaExtensions
-	e_ResourceArn                                             smithy.SchemaExtensions
-	eResourceInUseException                                   smithy.SchemaExtensions
-	eResourceInUseException_message                           smithy.SchemaExtensions
-	eResourceNotFoundException                                smithy.SchemaExtensions
-	eResourceNotFoundException_message                        smithy.SchemaExtensions
-	e_RoleArn                                                 smithy.SchemaExtensions
-	e_S3BucketName                                            smithy.SchemaExtensions
-	e_String                                                  smithy.SchemaExtensions
-	e_StringList                                              smithy.SchemaExtensions
-	e_StringList_member                                       smithy.SchemaExtensions
-	e_SyncWithPublicNamespace                                 smithy.SchemaExtensions
-	eSystemInstanceDeploymentStatus                           smithy.SchemaExtensions
-	eSystemInstanceDeploymentStatus_NOT_DEPLOYED              smithy.SchemaExtensions
-	eSystemInstanceDeploymentStatus_BOOTSTRAP                 smithy.SchemaExtensions
-	eSystemInstanceDeploymentStatus_DEPLOY_IN_PROGRESS        smithy.SchemaExtensions
-	eSystemInstanceDeploymentStatus_DEPLOYED_IN_TARGET        smithy.SchemaExtensions
-	eSystemInstanceDeploymentStatus_UNDEPLOY_IN_PROGRESS      smithy.SchemaExtensions
-	eSystemInstanceDeploymentStatus_FAILED                    smithy.SchemaExtensions
-	eSystemInstanceDeploymentStatus_PENDING_DELETE            smithy.SchemaExtensions
-	eSystemInstanceDeploymentStatus_DELETED_IN_TARGET         smithy.SchemaExtensions
-	eSystemInstanceDescription                                smithy.SchemaExtensions
-	eSystemInstanceDescription_summary                        smithy.SchemaExtensions
-	eSystemInstanceDescription_definition                     smithy.SchemaExtensions
-	eSystemInstanceDescription_s3BucketName                   smithy.SchemaExtensions
-	eSystemInstanceDescription_metricsConfiguration           smithy.SchemaExtensions
-	eSystemInstanceDescription_validatedNamespaceVersion      smithy.SchemaExtensions
-	eSystemInstanceDescription_validatedDependencyRevisions   smithy.SchemaExtensions
-	eSystemInstanceDescription_flowActionsRoleArn             smithy.SchemaExtensions
-	eSystemInstanceFilter                                     smithy.SchemaExtensions
-	eSystemInstanceFilter_name                                smithy.SchemaExtensions
-	eSystemInstanceFilter_value                               smithy.SchemaExtensions
-	eSystemInstanceFilterName                                 smithy.SchemaExtensions
-	eSystemInstanceFilterName_SYSTEM_TEMPLATE_ID              smithy.SchemaExtensions
-	eSystemInstanceFilterName_STATUS                          smithy.SchemaExtensions
-	eSystemInstanceFilterName_GREENGRASS_GROUP_NAME           smithy.SchemaExtensions
-	e_SystemInstanceFilters                                   smithy.SchemaExtensions
-	e_SystemInstanceFilters_member                            smithy.SchemaExtensions
-	e_SystemInstanceFilterValue                               smithy.SchemaExtensions
-	e_SystemInstanceFilterValues                              smithy.SchemaExtensions
-	e_SystemInstanceFilterValues_member                       smithy.SchemaExtensions
-	e_SystemInstanceSummaries                                 smithy.SchemaExtensions
-	e_SystemInstanceSummaries_member                          smithy.SchemaExtensions
-	eSystemInstanceSummary                                    smithy.SchemaExtensions
-	eSystemInstanceSummary_id                                 smithy.SchemaExtensions
-	eSystemInstanceSummary_arn                                smithy.SchemaExtensions
-	eSystemInstanceSummary_status                             smithy.SchemaExtensions
-	eSystemInstanceSummary_target                             smithy.SchemaExtensions
-	eSystemInstanceSummary_greengrassGroupName                smithy.SchemaExtensions
-	eSystemInstanceSummary_createdAt                          smithy.SchemaExtensions
-	eSystemInstanceSummary_updatedAt                          smithy.SchemaExtensions
-	eSystemInstanceSummary_greengrassGroupId                  smithy.SchemaExtensions
-	eSystemInstanceSummary_greengrassGroupVersionId           smithy.SchemaExtensions
-	eSystemTemplateDescription                                smithy.SchemaExtensions
-	eSystemTemplateDescription_summary                        smithy.SchemaExtensions
-	eSystemTemplateDescription_definition                     smithy.SchemaExtensions
-	eSystemTemplateDescription_validatedNamespaceVersion      smithy.SchemaExtensions
-	eSystemTemplateFilter                                     smithy.SchemaExtensions
-	eSystemTemplateFilter_name                                smithy.SchemaExtensions
-	eSystemTemplateFilter_value                               smithy.SchemaExtensions
-	eSystemTemplateFilterName                                 smithy.SchemaExtensions
-	eSystemTemplateFilterName_FLOW_TEMPLATE_ID                smithy.SchemaExtensions
-	e_SystemTemplateFilters                                   smithy.SchemaExtensions
-	e_SystemTemplateFilters_member                            smithy.SchemaExtensions
-	e_SystemTemplateFilterValue                               smithy.SchemaExtensions
-	e_SystemTemplateFilterValues                              smithy.SchemaExtensions
-	e_SystemTemplateFilterValues_member                       smithy.SchemaExtensions
-	e_SystemTemplateSummaries                                 smithy.SchemaExtensions
-	e_SystemTemplateSummaries_member                          smithy.SchemaExtensions
-	eSystemTemplateSummary                                    smithy.SchemaExtensions
-	eSystemTemplateSummary_id                                 smithy.SchemaExtensions
-	eSystemTemplateSummary_arn                                smithy.SchemaExtensions
-	eSystemTemplateSummary_revisionNumber                     smithy.SchemaExtensions
-	eSystemTemplateSummary_createdAt                          smithy.SchemaExtensions
-	eTag                                                      smithy.SchemaExtensions
-	eTag_key                                                  smithy.SchemaExtensions
-	eTag_value                                                smithy.SchemaExtensions
-	e_TagKey                                                  smithy.SchemaExtensions
-	e_TagKeyList                                              smithy.SchemaExtensions
-	e_TagKeyList_member                                       smithy.SchemaExtensions
-	e_TagList                                                 smithy.SchemaExtensions
-	e_TagList_member                                          smithy.SchemaExtensions
-	e_TagValue                                                smithy.SchemaExtensions
-	eThing                                                    smithy.SchemaExtensions
-	eThing_thingArn                                           smithy.SchemaExtensions
-	eThing_thingName                                          smithy.SchemaExtensions
-	e_ThingArn                                                smithy.SchemaExtensions
-	e_ThingName                                               smithy.SchemaExtensions
-	e_Things                                                  smithy.SchemaExtensions
-	e_Things_member                                           smithy.SchemaExtensions
-	eThrottlingException                                      smithy.SchemaExtensions
-	eThrottlingException_message                              smithy.SchemaExtensions
-	e_Timestamp                                               smithy.SchemaExtensions
-	e_UploadId                                                smithy.SchemaExtensions
-	eUploadStatus                                             smithy.SchemaExtensions
-	eUploadStatus_IN_PROGRESS                                 smithy.SchemaExtensions
-	eUploadStatus_SUCCEEDED                                   smithy.SchemaExtensions
-	eUploadStatus_FAILED                                      smithy.SchemaExtensions
-	e_Urn                                                     smithy.SchemaExtensions
-	e_Urns                                                    smithy.SchemaExtensions
-	e_Urns_member                                             smithy.SchemaExtensions
-	e_Version                                                 smithy.SchemaExtensions
-	eAssociateEntityToThingRequest                            smithy.SchemaExtensions
-	eAssociateEntityToThingRequest_thingName                  smithy.SchemaExtensions
-	eAssociateEntityToThingRequest_entityId                   smithy.SchemaExtensions
-	eAssociateEntityToThingRequest_namespaceVersion           smithy.SchemaExtensions
-	eAssociateEntityToThingResponse                           smithy.SchemaExtensions
-	eCreateFlowTemplateRequest                                smithy.SchemaExtensions
-	eCreateFlowTemplateRequest_definition                     smithy.SchemaExtensions
-	eCreateFlowTemplateRequest_compatibleNamespaceVersion     smithy.SchemaExtensions
-	eCreateFlowTemplateResponse                               smithy.SchemaExtensions
-	eCreateFlowTemplateResponse_summary                       smithy.SchemaExtensions
-	eCreateSystemInstanceRequest                              smithy.SchemaExtensions
-	eCreateSystemInstanceRequest_tags                         smithy.SchemaExtensions
-	eCreateSystemInstanceRequest_definition                   smithy.SchemaExtensions
-	eCreateSystemInstanceRequest_target                       smithy.SchemaExtensions
-	eCreateSystemInstanceRequest_greengrassGroupName          smithy.SchemaExtensions
-	eCreateSystemInstanceRequest_s3BucketName                 smithy.SchemaExtensions
-	eCreateSystemInstanceRequest_metricsConfiguration         smithy.SchemaExtensions
-	eCreateSystemInstanceRequest_flowActionsRoleArn           smithy.SchemaExtensions
-	eCreateSystemInstanceResponse                             smithy.SchemaExtensions
-	eCreateSystemInstanceResponse_summary                     smithy.SchemaExtensions
-	eCreateSystemTemplateRequest                              smithy.SchemaExtensions
-	eCreateSystemTemplateRequest_definition                   smithy.SchemaExtensions
-	eCreateSystemTemplateRequest_compatibleNamespaceVersion   smithy.SchemaExtensions
-	eCreateSystemTemplateResponse                             smithy.SchemaExtensions
-	eCreateSystemTemplateResponse_summary                     smithy.SchemaExtensions
-	eDeleteFlowTemplateRequest                                smithy.SchemaExtensions
-	eDeleteFlowTemplateRequest_id                             smithy.SchemaExtensions
-	eDeleteFlowTemplateResponse                               smithy.SchemaExtensions
-	eDeleteNamespaceRequest                                   smithy.SchemaExtensions
-	eDeleteNamespaceResponse                                  smithy.SchemaExtensions
-	eDeleteNamespaceResponse_namespaceArn                     smithy.SchemaExtensions
-	eDeleteNamespaceResponse_namespaceName                    smithy.SchemaExtensions
-	eDeleteSystemInstanceRequest                              smithy.SchemaExtensions
-	eDeleteSystemInstanceRequest_id                           smithy.SchemaExtensions
-	eDeleteSystemInstanceResponse                             smithy.SchemaExtensions
-	eDeleteSystemTemplateRequest                              smithy.SchemaExtensions
-	eDeleteSystemTemplateRequest_id                           smithy.SchemaExtensions
-	eDeleteSystemTemplateResponse                             smithy.SchemaExtensions
-	eDeploySystemInstanceRequest                              smithy.SchemaExtensions
-	eDeploySystemInstanceRequest_id                           smithy.SchemaExtensions
-	eDeploySystemInstanceResponse                             smithy.SchemaExtensions
-	eDeploySystemInstanceResponse_summary                     smithy.SchemaExtensions
-	eDeploySystemInstanceResponse_greengrassDeploymentId      smithy.SchemaExtensions
-	eDeprecateFlowTemplateRequest                             smithy.SchemaExtensions
-	eDeprecateFlowTemplateRequest_id                          smithy.SchemaExtensions
-	eDeprecateFlowTemplateResponse                            smithy.SchemaExtensions
-	eDeprecateSystemTemplateRequest                           smithy.SchemaExtensions
-	eDeprecateSystemTemplateRequest_id                        smithy.SchemaExtensions
-	eDeprecateSystemTemplateResponse                          smithy.SchemaExtensions
-	eDescribeNamespaceRequest                                 smithy.SchemaExtensions
-	eDescribeNamespaceRequest_namespaceName                   smithy.SchemaExtensions
-	eDescribeNamespaceResponse                                smithy.SchemaExtensions
-	eDescribeNamespaceResponse_namespaceArn                   smithy.SchemaExtensions
-	eDescribeNamespaceResponse_namespaceName                  smithy.SchemaExtensions
-	eDescribeNamespaceResponse_trackingNamespaceName          smithy.SchemaExtensions
-	eDescribeNamespaceResponse_trackingNamespaceVersion       smithy.SchemaExtensions
-	eDescribeNamespaceResponse_namespaceVersion               smithy.SchemaExtensions
-	eDissociateEntityFromThingRequest                         smithy.SchemaExtensions
-	eDissociateEntityFromThingRequest_thingName               smithy.SchemaExtensions
-	eDissociateEntityFromThingRequest_entityType              smithy.SchemaExtensions
-	eDissociateEntityFromThingResponse                        smithy.SchemaExtensions
-	eGetEntitiesRequest                                       smithy.SchemaExtensions
-	eGetEntitiesRequest_ids                                   smithy.SchemaExtensions
-	eGetEntitiesRequest_namespaceVersion                      smithy.SchemaExtensions
-	eGetEntitiesResponse                                      smithy.SchemaExtensions
-	eGetEntitiesResponse_descriptions                         smithy.SchemaExtensions
-	eGetFlowTemplateRequest                                   smithy.SchemaExtensions
-	eGetFlowTemplateRequest_id                                smithy.SchemaExtensions
-	eGetFlowTemplateRequest_revisionNumber                    smithy.SchemaExtensions
-	eGetFlowTemplateResponse                                  smithy.SchemaExtensions
-	eGetFlowTemplateResponse_description                      smithy.SchemaExtensions
-	eGetFlowTemplateRevisionsRequest                          smithy.SchemaExtensions
-	eGetFlowTemplateRevisionsRequest_id                       smithy.SchemaExtensions
-	eGetFlowTemplateRevisionsRequest_nextToken                smithy.SchemaExtensions
-	eGetFlowTemplateRevisionsRequest_maxResults               smithy.SchemaExtensions
-	eGetFlowTemplateRevisionsResponse                         smithy.SchemaExtensions
-	eGetFlowTemplateRevisionsResponse_summaries               smithy.SchemaExtensions
-	eGetFlowTemplateRevisionsResponse_nextToken               smithy.SchemaExtensions
-	eGetNamespaceDeletionStatusRequest                        smithy.SchemaExtensions
-	eGetNamespaceDeletionStatusResponse                       smithy.SchemaExtensions
-	eGetNamespaceDeletionStatusResponse_namespaceArn          smithy.SchemaExtensions
-	eGetNamespaceDeletionStatusResponse_namespaceName         smithy.SchemaExtensions
-	eGetNamespaceDeletionStatusResponse_status                smithy.SchemaExtensions
-	eGetNamespaceDeletionStatusResponse_errorCode             smithy.SchemaExtensions
-	eGetNamespaceDeletionStatusResponse_errorMessage          smithy.SchemaExtensions
-	eGetSystemInstanceRequest                                 smithy.SchemaExtensions
-	eGetSystemInstanceRequest_id                              smithy.SchemaExtensions
-	eGetSystemInstanceResponse                                smithy.SchemaExtensions
-	eGetSystemInstanceResponse_description                    smithy.SchemaExtensions
-	eGetSystemTemplateRequest                                 smithy.SchemaExtensions
-	eGetSystemTemplateRequest_id                              smithy.SchemaExtensions
-	eGetSystemTemplateRequest_revisionNumber                  smithy.SchemaExtensions
-	eGetSystemTemplateResponse                                smithy.SchemaExtensions
-	eGetSystemTemplateResponse_description                    smithy.SchemaExtensions
-	eGetSystemTemplateRevisionsRequest                        smithy.SchemaExtensions
-	eGetSystemTemplateRevisionsRequest_id                     smithy.SchemaExtensions
-	eGetSystemTemplateRevisionsRequest_nextToken              smithy.SchemaExtensions
-	eGetSystemTemplateRevisionsRequest_maxResults             smithy.SchemaExtensions
-	eGetSystemTemplateRevisionsResponse                       smithy.SchemaExtensions
-	eGetSystemTemplateRevisionsResponse_summaries             smithy.SchemaExtensions
-	eGetSystemTemplateRevisionsResponse_nextToken             smithy.SchemaExtensions
-	eGetUploadStatusRequest                                   smithy.SchemaExtensions
-	eGetUploadStatusRequest_uploadId                          smithy.SchemaExtensions
-	eGetUploadStatusResponse                                  smithy.SchemaExtensions
-	eGetUploadStatusResponse_uploadId                         smithy.SchemaExtensions
-	eGetUploadStatusResponse_uploadStatus                     smithy.SchemaExtensions
-	eGetUploadStatusResponse_namespaceArn                     smithy.SchemaExtensions
-	eGetUploadStatusResponse_namespaceName                    smithy.SchemaExtensions
-	eGetUploadStatusResponse_namespaceVersion                 smithy.SchemaExtensions
-	eGetUploadStatusResponse_failureReason                    smithy.SchemaExtensions
-	eGetUploadStatusResponse_createdDate                      smithy.SchemaExtensions
-	eListFlowExecutionMessagesRequest                         smithy.SchemaExtensions
-	eListFlowExecutionMessagesRequest_flowExecutionId         smithy.SchemaExtensions
-	eListFlowExecutionMessagesRequest_nextToken               smithy.SchemaExtensions
-	eListFlowExecutionMessagesRequest_maxResults              smithy.SchemaExtensions
-	eListFlowExecutionMessagesResponse                        smithy.SchemaExtensions
-	eListFlowExecutionMessagesResponse_messages               smithy.SchemaExtensions
-	eListFlowExecutionMessagesResponse_nextToken              smithy.SchemaExtensions
-	eListTagsForResourceRequest                               smithy.SchemaExtensions
-	eListTagsForResourceRequest_maxResults                    smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                   smithy.SchemaExtensions
-	eListTagsForResourceRequest_nextToken                     smithy.SchemaExtensions
-	eListTagsForResourceResponse                              smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                         smithy.SchemaExtensions
-	eListTagsForResourceResponse_nextToken                    smithy.SchemaExtensions
-	eSearchEntitiesRequest                                    smithy.SchemaExtensions
-	eSearchEntitiesRequest_entityTypes                        smithy.SchemaExtensions
-	eSearchEntitiesRequest_filters                            smithy.SchemaExtensions
-	eSearchEntitiesRequest_nextToken                          smithy.SchemaExtensions
-	eSearchEntitiesRequest_maxResults                         smithy.SchemaExtensions
-	eSearchEntitiesRequest_namespaceVersion                   smithy.SchemaExtensions
-	eSearchEntitiesResponse                                   smithy.SchemaExtensions
-	eSearchEntitiesResponse_descriptions                      smithy.SchemaExtensions
-	eSearchEntitiesResponse_nextToken                         smithy.SchemaExtensions
-	eSearchFlowExecutionsRequest                              smithy.SchemaExtensions
-	eSearchFlowExecutionsRequest_systemInstanceId             smithy.SchemaExtensions
-	eSearchFlowExecutionsRequest_flowExecutionId              smithy.SchemaExtensions
-	eSearchFlowExecutionsRequest_startTime                    smithy.SchemaExtensions
-	eSearchFlowExecutionsRequest_endTime                      smithy.SchemaExtensions
-	eSearchFlowExecutionsRequest_nextToken                    smithy.SchemaExtensions
-	eSearchFlowExecutionsRequest_maxResults                   smithy.SchemaExtensions
-	eSearchFlowExecutionsResponse                             smithy.SchemaExtensions
-	eSearchFlowExecutionsResponse_summaries                   smithy.SchemaExtensions
-	eSearchFlowExecutionsResponse_nextToken                   smithy.SchemaExtensions
-	eSearchFlowTemplatesRequest                               smithy.SchemaExtensions
-	eSearchFlowTemplatesRequest_filters                       smithy.SchemaExtensions
-	eSearchFlowTemplatesRequest_nextToken                     smithy.SchemaExtensions
-	eSearchFlowTemplatesRequest_maxResults                    smithy.SchemaExtensions
-	eSearchFlowTemplatesResponse                              smithy.SchemaExtensions
-	eSearchFlowTemplatesResponse_summaries                    smithy.SchemaExtensions
-	eSearchFlowTemplatesResponse_nextToken                    smithy.SchemaExtensions
-	eSearchSystemInstancesRequest                             smithy.SchemaExtensions
-	eSearchSystemInstancesRequest_filters                     smithy.SchemaExtensions
-	eSearchSystemInstancesRequest_nextToken                   smithy.SchemaExtensions
-	eSearchSystemInstancesRequest_maxResults                  smithy.SchemaExtensions
-	eSearchSystemInstancesResponse                            smithy.SchemaExtensions
-	eSearchSystemInstancesResponse_summaries                  smithy.SchemaExtensions
-	eSearchSystemInstancesResponse_nextToken                  smithy.SchemaExtensions
-	eSearchSystemTemplatesRequest                             smithy.SchemaExtensions
-	eSearchSystemTemplatesRequest_filters                     smithy.SchemaExtensions
-	eSearchSystemTemplatesRequest_nextToken                   smithy.SchemaExtensions
-	eSearchSystemTemplatesRequest_maxResults                  smithy.SchemaExtensions
-	eSearchSystemTemplatesResponse                            smithy.SchemaExtensions
-	eSearchSystemTemplatesResponse_summaries                  smithy.SchemaExtensions
-	eSearchSystemTemplatesResponse_nextToken                  smithy.SchemaExtensions
-	eSearchThingsRequest                                      smithy.SchemaExtensions
-	eSearchThingsRequest_entityId                             smithy.SchemaExtensions
-	eSearchThingsRequest_nextToken                            smithy.SchemaExtensions
-	eSearchThingsRequest_maxResults                           smithy.SchemaExtensions
-	eSearchThingsRequest_namespaceVersion                     smithy.SchemaExtensions
-	eSearchThingsResponse                                     smithy.SchemaExtensions
-	eSearchThingsResponse_things                              smithy.SchemaExtensions
-	eSearchThingsResponse_nextToken                           smithy.SchemaExtensions
-	eTagResourceRequest                                       smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                           smithy.SchemaExtensions
-	eTagResourceRequest_tags                                  smithy.SchemaExtensions
-	eTagResourceResponse                                      smithy.SchemaExtensions
-	eUndeploySystemInstanceRequest                            smithy.SchemaExtensions
-	eUndeploySystemInstanceRequest_id                         smithy.SchemaExtensions
-	eUndeploySystemInstanceResponse                           smithy.SchemaExtensions
-	eUndeploySystemInstanceResponse_summary                   smithy.SchemaExtensions
-	eUntagResourceRequest                                     smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                         smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                             smithy.SchemaExtensions
-	eUntagResourceResponse                                    smithy.SchemaExtensions
-	eUpdateFlowTemplateRequest                                smithy.SchemaExtensions
-	eUpdateFlowTemplateRequest_id                             smithy.SchemaExtensions
-	eUpdateFlowTemplateRequest_definition                     smithy.SchemaExtensions
-	eUpdateFlowTemplateRequest_compatibleNamespaceVersion     smithy.SchemaExtensions
-	eUpdateFlowTemplateResponse                               smithy.SchemaExtensions
-	eUpdateFlowTemplateResponse_summary                       smithy.SchemaExtensions
-	eUpdateSystemTemplateRequest                              smithy.SchemaExtensions
-	eUpdateSystemTemplateRequest_id                           smithy.SchemaExtensions
-	eUpdateSystemTemplateRequest_definition                   smithy.SchemaExtensions
-	eUpdateSystemTemplateRequest_compatibleNamespaceVersion   smithy.SchemaExtensions
-	eUpdateSystemTemplateResponse                             smithy.SchemaExtensions
-	eUpdateSystemTemplateResponse_summary                     smithy.SchemaExtensions
-	eUploadEntityDefinitionsRequest                           smithy.SchemaExtensions
-	eUploadEntityDefinitionsRequest_document                  smithy.SchemaExtensions
-	eUploadEntityDefinitionsRequest_syncWithPublicNamespace   smithy.SchemaExtensions
-	eUploadEntityDefinitionsRequest_deprecateExistingEntities smithy.SchemaExtensions
-	eUploadEntityDefinitionsResponse                          smithy.SchemaExtensions
-	eUploadEntityDefinitionsResponse_uploadId                 smithy.SchemaExtensions
+const ns = "com.amazonaws.iotthingsgraph"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAssociateEntityToThing             = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "AssociateEntityToThing"}
-	iCreateFlowTemplate                 = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "CreateFlowTemplate"}
-	iCreateSystemInstance               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "CreateSystemInstance"}
-	iCreateSystemTemplate               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "CreateSystemTemplate"}
-	iDeleteFlowTemplate                 = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeleteFlowTemplate"}
-	iDeleteNamespace                    = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeleteNamespace"}
-	iDeleteSystemInstance               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeleteSystemInstance"}
-	iDeleteSystemTemplate               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeleteSystemTemplate"}
-	iDeploySystemInstance               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeploySystemInstance"}
-	iDeprecateFlowTemplate              = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeprecateFlowTemplate"}
-	iDeprecateSystemTemplate            = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeprecateSystemTemplate"}
-	iDescribeNamespace                  = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DescribeNamespace"}
-	iDissociateEntityFromThing          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DissociateEntityFromThing"}
-	iGetEntities                        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetEntities"}
-	iGetFlowTemplate                    = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetFlowTemplate"}
-	iGetFlowTemplateRevisions           = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetFlowTemplateRevisions"}
-	iGetNamespaceDeletionStatus         = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetNamespaceDeletionStatus"}
-	iGetSystemInstance                  = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetSystemInstance"}
-	iGetSystemTemplate                  = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetSystemTemplate"}
-	iGetSystemTemplateRevisions         = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetSystemTemplateRevisions"}
-	iGetUploadStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetUploadStatus"}
-	iListFlowExecutionMessages          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "ListFlowExecutionMessages"}
-	iListTagsForResource                = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "ListTagsForResource"}
-	iSearchEntities                     = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchEntities"}
-	iSearchFlowExecutions               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchFlowExecutions"}
-	iSearchFlowTemplates                = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchFlowTemplates"}
-	iSearchSystemInstances              = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchSystemInstances"}
-	iSearchSystemTemplates              = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchSystemTemplates"}
-	iSearchThings                       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchThings"}
-	iTagResource                        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "TagResource"}
-	iUndeploySystemInstance             = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UndeploySystemInstance"}
-	iUntagResource                      = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UntagResource"}
-	iUpdateFlowTemplate                 = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UpdateFlowTemplate"}
-	iUpdateSystemTemplate               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UpdateSystemTemplate"}
-	iUploadEntityDefinitions            = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UploadEntityDefinitions"}
-	i_IotThingsGraphFrontEndService     = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "IotThingsGraphFrontEndService"}
-	i_Arn                               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "Arn"}
-	iDefinitionDocument                 = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DefinitionDocument"}
-	iDefinitionLanguage                 = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DefinitionLanguage"}
-	i_DefinitionText                    = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DefinitionText"}
-	iDependencyRevision                 = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DependencyRevision"}
-	i_DependencyRevisions               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DependencyRevisions"}
-	iDeploymentTarget                   = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeploymentTarget"}
-	i_DeprecateExistingEntities         = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeprecateExistingEntities"}
-	i_Enabled                           = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "Enabled"}
-	iEntityDescription                  = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "EntityDescription"}
-	i_EntityDescriptions                = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "EntityDescriptions"}
-	iEntityFilter                       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "EntityFilter"}
-	iEntityFilterName                   = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "EntityFilterName"}
-	i_EntityFilters                     = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "EntityFilters"}
-	i_EntityFilterValue                 = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "EntityFilterValue"}
-	i_EntityFilterValues                = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "EntityFilterValues"}
-	iEntityType                         = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "EntityType"}
-	i_EntityTypes                       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "EntityTypes"}
-	i_ErrorMessage                      = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "ErrorMessage"}
-	iFlowExecutionEventType             = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowExecutionEventType"}
-	i_FlowExecutionId                   = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowExecutionId"}
-	iFlowExecutionMessage               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowExecutionMessage"}
-	i_FlowExecutionMessageId            = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowExecutionMessageId"}
-	i_FlowExecutionMessagePayload       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowExecutionMessagePayload"}
-	i_FlowExecutionMessages             = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowExecutionMessages"}
-	iFlowExecutionStatus                = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowExecutionStatus"}
-	i_FlowExecutionSummaries            = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowExecutionSummaries"}
-	iFlowExecutionSummary               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowExecutionSummary"}
-	iFlowTemplateDescription            = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowTemplateDescription"}
-	iFlowTemplateFilter                 = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowTemplateFilter"}
-	iFlowTemplateFilterName             = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowTemplateFilterName"}
-	i_FlowTemplateFilters               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowTemplateFilters"}
-	i_FlowTemplateFilterValue           = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowTemplateFilterValue"}
-	i_FlowTemplateFilterValues          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowTemplateFilterValues"}
-	i_FlowTemplateSummaries             = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowTemplateSummaries"}
-	iFlowTemplateSummary                = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "FlowTemplateSummary"}
-	i_GreengrassDeploymentId            = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GreengrassDeploymentId"}
-	i_GreengrassGroupId                 = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GreengrassGroupId"}
-	i_GreengrassGroupVersionId          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GreengrassGroupVersionId"}
-	i_GroupName                         = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GroupName"}
-	iInternalFailureException           = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "InternalFailureException"}
-	iInvalidRequestException            = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "InvalidRequestException"}
-	iLimitExceededException             = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "LimitExceededException"}
-	i_MaxResults                        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "MaxResults"}
-	iMetricsConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "MetricsConfiguration"}
-	iNamespaceDeletionStatus            = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "NamespaceDeletionStatus"}
-	iNamespaceDeletionStatusErrorCodes  = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "NamespaceDeletionStatusErrorCodes"}
-	i_NamespaceName                     = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "NamespaceName"}
-	i_NextToken                         = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "NextToken"}
-	iResourceAlreadyExistsException     = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "ResourceAlreadyExistsException"}
-	i_ResourceArn                       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "ResourceArn"}
-	iResourceInUseException             = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "ResourceInUseException"}
-	iResourceNotFoundException          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "ResourceNotFoundException"}
-	i_RoleArn                           = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "RoleArn"}
-	i_S3BucketName                      = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "S3BucketName"}
-	i_String                            = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "String"}
-	i_StringList                        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "StringList"}
-	i_SyncWithPublicNamespace           = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SyncWithPublicNamespace"}
-	iSystemInstanceDeploymentStatus     = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemInstanceDeploymentStatus"}
-	iSystemInstanceDescription          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemInstanceDescription"}
-	iSystemInstanceFilter               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemInstanceFilter"}
-	iSystemInstanceFilterName           = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemInstanceFilterName"}
-	i_SystemInstanceFilters             = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemInstanceFilters"}
-	i_SystemInstanceFilterValue         = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemInstanceFilterValue"}
-	i_SystemInstanceFilterValues        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemInstanceFilterValues"}
-	i_SystemInstanceSummaries           = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemInstanceSummaries"}
-	iSystemInstanceSummary              = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemInstanceSummary"}
-	iSystemTemplateDescription          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemTemplateDescription"}
-	iSystemTemplateFilter               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemTemplateFilter"}
-	iSystemTemplateFilterName           = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemTemplateFilterName"}
-	i_SystemTemplateFilters             = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemTemplateFilters"}
-	i_SystemTemplateFilterValue         = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemTemplateFilterValue"}
-	i_SystemTemplateFilterValues        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemTemplateFilterValues"}
-	i_SystemTemplateSummaries           = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemTemplateSummaries"}
-	iSystemTemplateSummary              = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SystemTemplateSummary"}
-	iTag                                = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "Tag"}
-	i_TagKey                            = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "TagKey"}
-	i_TagKeyList                        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "TagKeyList"}
-	i_TagList                           = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "TagList"}
-	i_TagValue                          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "TagValue"}
-	iThing                              = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "Thing"}
-	i_ThingArn                          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "ThingArn"}
-	i_ThingName                         = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "ThingName"}
-	i_Things                            = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "Things"}
-	iThrottlingException                = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "ThrottlingException"}
-	i_Timestamp                         = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "Timestamp"}
-	i_UploadId                          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UploadId"}
-	iUploadStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UploadStatus"}
-	i_Urn                               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "Urn"}
-	i_Urns                              = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "Urns"}
-	i_Version                           = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "Version"}
-	iAssociateEntityToThingRequest      = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "AssociateEntityToThingRequest"}
-	iAssociateEntityToThingResponse     = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "AssociateEntityToThingResponse"}
-	iCreateFlowTemplateRequest          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "CreateFlowTemplateRequest"}
-	iCreateFlowTemplateResponse         = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "CreateFlowTemplateResponse"}
-	iCreateSystemInstanceRequest        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "CreateSystemInstanceRequest"}
-	iCreateSystemInstanceResponse       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "CreateSystemInstanceResponse"}
-	iCreateSystemTemplateRequest        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "CreateSystemTemplateRequest"}
-	iCreateSystemTemplateResponse       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "CreateSystemTemplateResponse"}
-	iDeleteFlowTemplateRequest          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeleteFlowTemplateRequest"}
-	iDeleteFlowTemplateResponse         = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeleteFlowTemplateResponse"}
-	iDeleteNamespaceRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeleteNamespaceRequest"}
-	iDeleteNamespaceResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeleteNamespaceResponse"}
-	iDeleteSystemInstanceRequest        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeleteSystemInstanceRequest"}
-	iDeleteSystemInstanceResponse       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeleteSystemInstanceResponse"}
-	iDeleteSystemTemplateRequest        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeleteSystemTemplateRequest"}
-	iDeleteSystemTemplateResponse       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeleteSystemTemplateResponse"}
-	iDeploySystemInstanceRequest        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeploySystemInstanceRequest"}
-	iDeploySystemInstanceResponse       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeploySystemInstanceResponse"}
-	iDeprecateFlowTemplateRequest       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeprecateFlowTemplateRequest"}
-	iDeprecateFlowTemplateResponse      = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeprecateFlowTemplateResponse"}
-	iDeprecateSystemTemplateRequest     = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeprecateSystemTemplateRequest"}
-	iDeprecateSystemTemplateResponse    = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DeprecateSystemTemplateResponse"}
-	iDescribeNamespaceRequest           = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DescribeNamespaceRequest"}
-	iDescribeNamespaceResponse          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DescribeNamespaceResponse"}
-	iDissociateEntityFromThingRequest   = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DissociateEntityFromThingRequest"}
-	iDissociateEntityFromThingResponse  = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "DissociateEntityFromThingResponse"}
-	iGetEntitiesRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetEntitiesRequest"}
-	iGetEntitiesResponse                = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetEntitiesResponse"}
-	iGetFlowTemplateRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetFlowTemplateRequest"}
-	iGetFlowTemplateResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetFlowTemplateResponse"}
-	iGetFlowTemplateRevisionsRequest    = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetFlowTemplateRevisionsRequest"}
-	iGetFlowTemplateRevisionsResponse   = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetFlowTemplateRevisionsResponse"}
-	iGetNamespaceDeletionStatusRequest  = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetNamespaceDeletionStatusRequest"}
-	iGetNamespaceDeletionStatusResponse = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetNamespaceDeletionStatusResponse"}
-	iGetSystemInstanceRequest           = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetSystemInstanceRequest"}
-	iGetSystemInstanceResponse          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetSystemInstanceResponse"}
-	iGetSystemTemplateRequest           = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetSystemTemplateRequest"}
-	iGetSystemTemplateResponse          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetSystemTemplateResponse"}
-	iGetSystemTemplateRevisionsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetSystemTemplateRevisionsRequest"}
-	iGetSystemTemplateRevisionsResponse = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetSystemTemplateRevisionsResponse"}
-	iGetUploadStatusRequest             = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetUploadStatusRequest"}
-	iGetUploadStatusResponse            = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "GetUploadStatusResponse"}
-	iListFlowExecutionMessagesRequest   = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "ListFlowExecutionMessagesRequest"}
-	iListFlowExecutionMessagesResponse  = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "ListFlowExecutionMessagesResponse"}
-	iListTagsForResourceRequest         = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "ListTagsForResourceResponse"}
-	iSearchEntitiesRequest              = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchEntitiesRequest"}
-	iSearchEntitiesResponse             = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchEntitiesResponse"}
-	iSearchFlowExecutionsRequest        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchFlowExecutionsRequest"}
-	iSearchFlowExecutionsResponse       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchFlowExecutionsResponse"}
-	iSearchFlowTemplatesRequest         = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchFlowTemplatesRequest"}
-	iSearchFlowTemplatesResponse        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchFlowTemplatesResponse"}
-	iSearchSystemInstancesRequest       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchSystemInstancesRequest"}
-	iSearchSystemInstancesResponse      = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchSystemInstancesResponse"}
-	iSearchSystemTemplatesRequest       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchSystemTemplatesRequest"}
-	iSearchSystemTemplatesResponse      = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchSystemTemplatesResponse"}
-	iSearchThingsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchThingsRequest"}
-	iSearchThingsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "SearchThingsResponse"}
-	iTagResourceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "TagResourceRequest"}
-	iTagResourceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "TagResourceResponse"}
-	iUndeploySystemInstanceRequest      = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UndeploySystemInstanceRequest"}
-	iUndeploySystemInstanceResponse     = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UndeploySystemInstanceResponse"}
-	iUntagResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UntagResourceRequest"}
-	iUntagResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UntagResourceResponse"}
-	iUpdateFlowTemplateRequest          = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UpdateFlowTemplateRequest"}
-	iUpdateFlowTemplateResponse         = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UpdateFlowTemplateResponse"}
-	iUpdateSystemTemplateRequest        = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UpdateSystemTemplateRequest"}
-	iUpdateSystemTemplateResponse       = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UpdateSystemTemplateResponse"}
-	iUploadEntityDefinitionsRequest     = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UploadEntityDefinitionsRequest"}
-	iUploadEntityDefinitionsResponse    = smithy.ShapeName{Namespace: "com.amazonaws.iotthingsgraph", Name: "UploadEntityDefinitionsResponse"}
-	pUnit                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 410}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 412}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mDefinitionDocument = smithy.SchemaMembers{List: []*smithy.Schema{&sDefinitionDocument_language, &sDefinitionDocument_text}}
-var mDefinitionLanguage = smithy.SchemaMembers{List: []*smithy.Schema{&sDefinitionLanguage_GRAPHQL}}
-var mDependencyRevision = smithy.SchemaMembers{List: []*smithy.Schema{&sDependencyRevision_id, &sDependencyRevision_revisionNumber}}
-var m_DependencyRevisions = smithy.SchemaMembers{List: []*smithy.Schema{&s_DependencyRevisions_member}}
-var mDeploymentTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentTarget_GREENGRASS, &sDeploymentTarget_CLOUD}}
-var mEntityDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityDescription_id, &sEntityDescription_arn, &sEntityDescription_type, &sEntityDescription_createdAt, &sEntityDescription_definition}}
-var m_EntityDescriptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityDescriptions_member}}
-var mEntityFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityFilter_name, &sEntityFilter_value}}
-var mEntityFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityFilterName_NAME, &sEntityFilterName_NAMESPACE, &sEntityFilterName_SEMANTIC_TYPE_PATH, &sEntityFilterName_REFERENCED_ENTITY_ID}}
-var m_EntityFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityFilters_member}}
-var m_EntityFilterValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityFilterValues_member}}
-var mEntityType = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityType_DEVICE, &sEntityType_SERVICE, &sEntityType_DEVICE_MODEL, &sEntityType_CAPABILITY, &sEntityType_STATE, &sEntityType_ACTION, &sEntityType_EVENT, &sEntityType_PROPERTY, &sEntityType_MAPPING, &sEntityType_ENUM}, Hash: &hEntityType}
-var m_EntityTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityTypes_member}}
-var mFlowExecutionEventType = smithy.SchemaMembers{List: []*smithy.Schema{&sFlowExecutionEventType_EXECUTION_STARTED, &sFlowExecutionEventType_EXECUTION_FAILED, &sFlowExecutionEventType_EXECUTION_ABORTED, &sFlowExecutionEventType_EXECUTION_SUCCEEDED, &sFlowExecutionEventType_STEP_STARTED, &sFlowExecutionEventType_STEP_FAILED, &sFlowExecutionEventType_STEP_SUCCEEDED, &sFlowExecutionEventType_ACTIVITY_SCHEDULED, &sFlowExecutionEventType_ACTIVITY_STARTED, &sFlowExecutionEventType_ACTIVITY_FAILED, &sFlowExecutionEventType_ACTIVITY_SUCCEEDED, &sFlowExecutionEventType_START_FLOW_EXECUTION_TASK, &sFlowExecutionEventType_SCHEDULE_NEXT_READY_STEPS_TASK, &sFlowExecutionEventType_THING_ACTION_TASK, &sFlowExecutionEventType_THING_ACTION_TASK_FAILED, &sFlowExecutionEventType_THING_ACTION_TASK_SUCCEEDED, &sFlowExecutionEventType_ACKNOWLEDGE_TASK_MESSAGE}, Hash: &hFlowExecutionEventType}
-var mFlowExecutionMessage = smithy.SchemaMembers{List: []*smithy.Schema{&sFlowExecutionMessage_messageId, &sFlowExecutionMessage_eventType, &sFlowExecutionMessage_timestamp, &sFlowExecutionMessage_payload}}
-var m_FlowExecutionMessages = smithy.SchemaMembers{List: []*smithy.Schema{&s_FlowExecutionMessages_member}}
-var mFlowExecutionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sFlowExecutionStatus_RUNNING, &sFlowExecutionStatus_ABORTED, &sFlowExecutionStatus_SUCCEEDED, &sFlowExecutionStatus_FAILED}}
-var m_FlowExecutionSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_FlowExecutionSummaries_member}}
-var mFlowExecutionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sFlowExecutionSummary_flowExecutionId, &sFlowExecutionSummary_status, &sFlowExecutionSummary_systemInstanceId, &sFlowExecutionSummary_flowTemplateId, &sFlowExecutionSummary_createdAt, &sFlowExecutionSummary_updatedAt}}
-var mFlowTemplateDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sFlowTemplateDescription_summary, &sFlowTemplateDescription_definition, &sFlowTemplateDescription_validatedNamespaceVersion}}
-var mFlowTemplateFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sFlowTemplateFilter_name, &sFlowTemplateFilter_value}}
-var mFlowTemplateFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sFlowTemplateFilterName_DEVICE_MODEL_ID}}
-var m_FlowTemplateFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_FlowTemplateFilters_member}}
-var m_FlowTemplateFilterValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_FlowTemplateFilterValues_member}}
-var m_FlowTemplateSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_FlowTemplateSummaries_member}}
-var mFlowTemplateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sFlowTemplateSummary_id, &sFlowTemplateSummary_arn, &sFlowTemplateSummary_revisionNumber, &sFlowTemplateSummary_createdAt}}
-var mInternalFailureException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalFailureException_message}}
-var mInvalidRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidRequestException_message}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_message}}
-var mMetricsConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricsConfiguration_cloudMetricEnabled, &sMetricsConfiguration_metricRuleRoleArn}}
-var mNamespaceDeletionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sNamespaceDeletionStatus_IN_PROGRESS, &sNamespaceDeletionStatus_SUCCEEDED, &sNamespaceDeletionStatus_FAILED}}
-var mNamespaceDeletionStatusErrorCodes = smithy.SchemaMembers{List: []*smithy.Schema{&sNamespaceDeletionStatusErrorCodes_VALIDATION_FAILED}}
-var mResourceAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceAlreadyExistsException_message}}
-var mResourceInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceInUseException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var mSystemInstanceDeploymentStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemInstanceDeploymentStatus_NOT_DEPLOYED, &sSystemInstanceDeploymentStatus_BOOTSTRAP, &sSystemInstanceDeploymentStatus_DEPLOY_IN_PROGRESS, &sSystemInstanceDeploymentStatus_DEPLOYED_IN_TARGET, &sSystemInstanceDeploymentStatus_UNDEPLOY_IN_PROGRESS, &sSystemInstanceDeploymentStatus_FAILED, &sSystemInstanceDeploymentStatus_PENDING_DELETE, &sSystemInstanceDeploymentStatus_DELETED_IN_TARGET}}
-var mSystemInstanceDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemInstanceDescription_summary, &sSystemInstanceDescription_definition, &sSystemInstanceDescription_s3BucketName, &sSystemInstanceDescription_metricsConfiguration, &sSystemInstanceDescription_validatedNamespaceVersion, &sSystemInstanceDescription_validatedDependencyRevisions, &sSystemInstanceDescription_flowActionsRoleArn}}
-var mSystemInstanceFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemInstanceFilter_name, &sSystemInstanceFilter_value}}
-var mSystemInstanceFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemInstanceFilterName_SYSTEM_TEMPLATE_ID, &sSystemInstanceFilterName_STATUS, &sSystemInstanceFilterName_GREENGRASS_GROUP_NAME}}
-var m_SystemInstanceFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_SystemInstanceFilters_member}}
-var m_SystemInstanceFilterValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_SystemInstanceFilterValues_member}}
-var m_SystemInstanceSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_SystemInstanceSummaries_member}}
-var mSystemInstanceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemInstanceSummary_id, &sSystemInstanceSummary_arn, &sSystemInstanceSummary_status, &sSystemInstanceSummary_target, &sSystemInstanceSummary_greengrassGroupName, &sSystemInstanceSummary_createdAt, &sSystemInstanceSummary_updatedAt, &sSystemInstanceSummary_greengrassGroupId, &sSystemInstanceSummary_greengrassGroupVersionId}, Hash: &hSystemInstanceSummary}
-var mSystemTemplateDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemTemplateDescription_summary, &sSystemTemplateDescription_definition, &sSystemTemplateDescription_validatedNamespaceVersion}}
-var mSystemTemplateFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemTemplateFilter_name, &sSystemTemplateFilter_value}}
-var mSystemTemplateFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemTemplateFilterName_FLOW_TEMPLATE_ID}}
-var m_SystemTemplateFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_SystemTemplateFilters_member}}
-var m_SystemTemplateFilterValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_SystemTemplateFilterValues_member}}
-var m_SystemTemplateSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_SystemTemplateSummaries_member}}
-var mSystemTemplateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemTemplateSummary_id, &sSystemTemplateSummary_arn, &sSystemTemplateSummary_revisionNumber, &sSystemTemplateSummary_createdAt}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mThing = smithy.SchemaMembers{List: []*smithy.Schema{&sThing_thingArn, &sThing_thingName}}
-var m_Things = smithy.SchemaMembers{List: []*smithy.Schema{&s_Things_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mUploadStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadStatus_IN_PROGRESS, &sUploadStatus_SUCCEEDED, &sUploadStatus_FAILED}}
-var m_Urns = smithy.SchemaMembers{List: []*smithy.Schema{&s_Urns_member}}
-var mAssociateEntityToThingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateEntityToThingRequest_thingName, &sAssociateEntityToThingRequest_entityId, &sAssociateEntityToThingRequest_namespaceVersion}}
-var mCreateFlowTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFlowTemplateRequest_definition, &sCreateFlowTemplateRequest_compatibleNamespaceVersion}}
-var mCreateFlowTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFlowTemplateResponse_summary}}
-var mCreateSystemInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSystemInstanceRequest_tags, &sCreateSystemInstanceRequest_definition, &sCreateSystemInstanceRequest_target, &sCreateSystemInstanceRequest_greengrassGroupName, &sCreateSystemInstanceRequest_s3BucketName, &sCreateSystemInstanceRequest_metricsConfiguration, &sCreateSystemInstanceRequest_flowActionsRoleArn}}
-var mCreateSystemInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSystemInstanceResponse_summary}}
-var mCreateSystemTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSystemTemplateRequest_definition, &sCreateSystemTemplateRequest_compatibleNamespaceVersion}}
-var mCreateSystemTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSystemTemplateResponse_summary}}
-var mDeleteFlowTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteFlowTemplateRequest_id}}
-var mDeleteNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteNamespaceResponse_namespaceArn, &sDeleteNamespaceResponse_namespaceName}}
-var mDeleteSystemInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSystemInstanceRequest_id}}
-var mDeleteSystemTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSystemTemplateRequest_id}}
-var mDeploySystemInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploySystemInstanceRequest_id}}
-var mDeploySystemInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploySystemInstanceResponse_summary, &sDeploySystemInstanceResponse_greengrassDeploymentId}}
-var mDeprecateFlowTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeprecateFlowTemplateRequest_id}}
-var mDeprecateSystemTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeprecateSystemTemplateRequest_id}}
-var mDescribeNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeNamespaceRequest_namespaceName}}
-var mDescribeNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeNamespaceResponse_namespaceArn, &sDescribeNamespaceResponse_namespaceName, &sDescribeNamespaceResponse_trackingNamespaceName, &sDescribeNamespaceResponse_trackingNamespaceVersion, &sDescribeNamespaceResponse_namespaceVersion}}
-var mDissociateEntityFromThingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDissociateEntityFromThingRequest_thingName, &sDissociateEntityFromThingRequest_entityType}}
-var mGetEntitiesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEntitiesRequest_ids, &sGetEntitiesRequest_namespaceVersion}}
-var mGetEntitiesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEntitiesResponse_descriptions}}
-var mGetFlowTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFlowTemplateRequest_id, &sGetFlowTemplateRequest_revisionNumber}}
-var mGetFlowTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFlowTemplateResponse_description}}
-var mGetFlowTemplateRevisionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFlowTemplateRevisionsRequest_id, &sGetFlowTemplateRevisionsRequest_nextToken, &sGetFlowTemplateRevisionsRequest_maxResults}}
-var mGetFlowTemplateRevisionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFlowTemplateRevisionsResponse_summaries, &sGetFlowTemplateRevisionsResponse_nextToken}}
-var mGetNamespaceDeletionStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNamespaceDeletionStatusResponse_namespaceArn, &sGetNamespaceDeletionStatusResponse_namespaceName, &sGetNamespaceDeletionStatusResponse_status, &sGetNamespaceDeletionStatusResponse_errorCode, &sGetNamespaceDeletionStatusResponse_errorMessage}}
-var mGetSystemInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSystemInstanceRequest_id}}
-var mGetSystemInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSystemInstanceResponse_description}}
-var mGetSystemTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSystemTemplateRequest_id, &sGetSystemTemplateRequest_revisionNumber}}
-var mGetSystemTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSystemTemplateResponse_description}}
-var mGetSystemTemplateRevisionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSystemTemplateRevisionsRequest_id, &sGetSystemTemplateRevisionsRequest_nextToken, &sGetSystemTemplateRevisionsRequest_maxResults}}
-var mGetSystemTemplateRevisionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSystemTemplateRevisionsResponse_summaries, &sGetSystemTemplateRevisionsResponse_nextToken}}
-var mGetUploadStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetUploadStatusRequest_uploadId}}
-var mGetUploadStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetUploadStatusResponse_uploadId, &sGetUploadStatusResponse_uploadStatus, &sGetUploadStatusResponse_namespaceArn, &sGetUploadStatusResponse_namespaceName, &sGetUploadStatusResponse_namespaceVersion, &sGetUploadStatusResponse_failureReason, &sGetUploadStatusResponse_createdDate}}
-var mListFlowExecutionMessagesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListFlowExecutionMessagesRequest_flowExecutionId, &sListFlowExecutionMessagesRequest_nextToken, &sListFlowExecutionMessagesRequest_maxResults}}
-var mListFlowExecutionMessagesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListFlowExecutionMessagesResponse_messages, &sListFlowExecutionMessagesResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_maxResults, &sListTagsForResourceRequest_resourceArn, &sListTagsForResourceRequest_nextToken}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags, &sListTagsForResourceResponse_nextToken}}
-var mSearchEntitiesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchEntitiesRequest_entityTypes, &sSearchEntitiesRequest_filters, &sSearchEntitiesRequest_nextToken, &sSearchEntitiesRequest_maxResults, &sSearchEntitiesRequest_namespaceVersion}}
-var mSearchEntitiesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchEntitiesResponse_descriptions, &sSearchEntitiesResponse_nextToken}}
-var mSearchFlowExecutionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchFlowExecutionsRequest_systemInstanceId, &sSearchFlowExecutionsRequest_flowExecutionId, &sSearchFlowExecutionsRequest_startTime, &sSearchFlowExecutionsRequest_endTime, &sSearchFlowExecutionsRequest_nextToken, &sSearchFlowExecutionsRequest_maxResults}}
-var mSearchFlowExecutionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchFlowExecutionsResponse_summaries, &sSearchFlowExecutionsResponse_nextToken}}
-var mSearchFlowTemplatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchFlowTemplatesRequest_filters, &sSearchFlowTemplatesRequest_nextToken, &sSearchFlowTemplatesRequest_maxResults}}
-var mSearchFlowTemplatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchFlowTemplatesResponse_summaries, &sSearchFlowTemplatesResponse_nextToken}}
-var mSearchSystemInstancesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchSystemInstancesRequest_filters, &sSearchSystemInstancesRequest_nextToken, &sSearchSystemInstancesRequest_maxResults}}
-var mSearchSystemInstancesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchSystemInstancesResponse_summaries, &sSearchSystemInstancesResponse_nextToken}}
-var mSearchSystemTemplatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchSystemTemplatesRequest_filters, &sSearchSystemTemplatesRequest_nextToken, &sSearchSystemTemplatesRequest_maxResults}}
-var mSearchSystemTemplatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchSystemTemplatesResponse_summaries, &sSearchSystemTemplatesResponse_nextToken}}
-var mSearchThingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchThingsRequest_entityId, &sSearchThingsRequest_nextToken, &sSearchThingsRequest_maxResults, &sSearchThingsRequest_namespaceVersion}}
-var mSearchThingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchThingsResponse_things, &sSearchThingsResponse_nextToken}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUndeploySystemInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUndeploySystemInstanceRequest_id}}
-var mUndeploySystemInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUndeploySystemInstanceResponse_summary}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateFlowTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFlowTemplateRequest_id, &sUpdateFlowTemplateRequest_definition, &sUpdateFlowTemplateRequest_compatibleNamespaceVersion}}
-var mUpdateFlowTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFlowTemplateResponse_summary}}
-var mUpdateSystemTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSystemTemplateRequest_id, &sUpdateSystemTemplateRequest_definition, &sUpdateSystemTemplateRequest_compatibleNamespaceVersion}}
-var mUpdateSystemTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSystemTemplateResponse_summary}}
-var mUploadEntityDefinitionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadEntityDefinitionsRequest_document, &sUploadEntityDefinitionsRequest_syncWithPublicNamespace, &sUploadEntityDefinitionsRequest_deprecateExistingEntities}}
-var mUploadEntityDefinitionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadEntityDefinitionsResponse_uploadId}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hEntityType = smithy.MemberHash{Seed: 3, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e0NBX,
+	e749R,
+	e0Yvv,
+	eHFoe,
+	eURtV,
+	efivo,
+	eE4vH,
+	eWR7c,
+	eQ5QH,
+	ePpWY,
+	ecu9R,
+	ehBMb,
+	eZX0r,
+	eRJV6,
+	eoaGS,
+	eXlFY,
+	eUfMv,
+	eMCB1,
+	eL9rK,
+	e9GU9,
+	eKHCm,
+	ev2Hd,
+	eM9Sf,
+	ew9Ea,
+	ecKq4,
+	emzBF,
+	e1W9F,
+	eXe3o,
+	eSNk2,
+	eTF9d,
+	eDAK3,
+	edZFM,
+	ejitn,
+	erZHz,
+	eleP1,
+	erPKi,
+	ec9eP,
+	ehrb6, ey7G5, erhrk,
+	eXDl9, ew5h1,
+	eiyR4,
+	eh039, ebq9i, eY2NX,
+	eNflr, ecIGB,
+	eNtpU, eOZpR, eSe8x,
+	eE2Ps,
+	eQWC1,
+	eGdKR, e4e2a, esdZ9, exJ9V, eWRfl, e8cku,
+	eGiZE, e9hWJ,
+	efR9N, eIkbF, e2bh1,
+	eBQaL, eQI0O, eiLjx, ePEyN, ebhp2,
+	ecVCp, eBuDr,
+	eXwkL,
+	evokQ, ebpUD,
+	eKOhj, eB0Jh, eIlZc, eMWiT, eUSqx, e5Fx7, eXVjW, eGTq4, eUyhd, eeZmW, e6IOa,
+	eK5ig, eYNao,
+	euPT3,
+	eFn09, e6vka, eLlZW, egSW5, ewZNl, egNjF, eVzzX, emmgi, e7tvv, eaYvh, ek7NW, ewtbH, ePcP6, eKMlz, ellug, eV5XA, emmuF, ejlWE,
+	e75u7,
+	eUVrG, e3eXP, eBqJs, eknVR, eH6nY,
+	e2Ztj,
+	eg4eW,
+	eozsI, e5wfq,
+	eVTCl, eyDTD, e9nOs, etVcZ, ersWz,
+	ecVHC, eghR8,
+	eoZnF, eVffG, e8O1U, es28G, e71sS, eKwvM, eWcSU,
+	egE52, e0IGy, el64i, euMKj,
+	eY12s, eC4zW, e3Lnm,
+	eNP43, ewIwF,
+	esJeE, euign,
+	ezmWi,
+	enNCo, ePKCg,
+	esbi7, egr9H,
+	eKUMs, eRvw4, eqEze, e1Gnl, e1Rdw,
+	eADmf,
+	ecjso,
+	eKabx,
+	eqcZb,
+	eOYX5, eL8CD,
+	eZR0K, eqwdQ,
+	eeC8n, ejZ9s,
+	eXYwW,
+	eti06, ercp2, eUnnd,
+	eKKvz, epDXa, eyTTe, eJZFX,
+	edXxc, eYse5,
+	eTi46,
+	eEW8R,
+	emHkZ, ec2lS,
+	eL3Ec,
+	eLBAp, esgjQ,
+	evunP, ezfzD,
+	eRsV6,
+	eoY9E,
+	eLdlk,
+	e8AwC, eC1Gl,
+	e0h6J,
+	eHhN0, ejg67, eqNmK, ekcOG, edTQU, elum6, eRFI4, eZVij, eflh5,
+	eLTpQ, eHjXy, eyxTP, erwlj, efuNY, eheKQ, egftw, egOv1,
+	e5N6U, e03w1, eVLuC,
+	eMc9I, eKRJW, ecvfz, eeJun,
+	ePc5H, eriVS,
+	eEX7Y,
+	eUTyJ, eVLyr,
+	e1TvH, edsrp,
+	eyQJe, e1Gsz, eEiev, egfZo, ee3kj, eOdeQ, ekInp, erski, eEfLc, ee6ji,
+	elsQW, enKkc, eFlYQ, esGBW,
+	eo6sU, ePhLi, eWxhX,
+	eBHnA, e2FqU,
+	edk7b, eKdfq,
+	eL6R5,
+	e7y6a, eEyJf,
+	eq5Fc, eOZXe,
+	eMFMQ, eBcQI, eznAt, eIPPP, egvh0,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eHyPv, euyCG, enh7K,
+	ebtsA,
+	eThOM,
+	eTqaS, e1Eu0,
+	eOkKV, eJb8b,
+	enIVj,
+	eFeO2,
+	eyrEd, eNBUF, eDeja, eahrl,
+	eyqC7,
+	e9M03, eA4vu,
+	eo6Dg,
+	eeCHT, emAlh, elnqm, efkF9,
+	ew8pI,
+	eQBpl, eOLri, eqkE4,
+	eW57y, ed4UA,
+	e1Rx3, e9EWX, eUIsP, eYwiS, eKJVo, esl1j, em2xP, eA7gR,
+	eJMrh, eALPg,
+	eOFTM, et4UO, eCn92,
+	eZn79, emB2b,
+	e0wFf, eo9CE,
+	eZ25z,
+	ev23w,
+	eYfeY, ewXvM, eqbpl,
+	eSVs0, e7wYg,
+	euq8u,
+	e8Wvf, e3QHD,
+	eya8I,
+	eUigK, eLfrL,
+	eyFm7, eRX2H, euZfx,
+	eLuLT, epoqc,
+	etxHf,
+	etkUJ, eLly6,
+	eLcDa,
+	eatM4, eqGQW,
+	e18rr, efC6L, eXJ22, euEFi, exfET, exHWN,
+	ePsIL, eO4se, eBU6F,
+	eaiMv,
+	eQlGF, e3wNI, eZMJm,
+	ehKzP, eV8tx,
+	eUWAi, edmfr, eoDxH,
+	eZFFT, e8Mo2,
+	ePdyf, e23g2, elLul, eaLJN,
+	e4lMu, eQ1gL, erTiK,
+	e0F5d,
+	e1wWH, e3IFv, eo6oE, ewvJM, edlzS, ea6r2,
+	eXg3P, el5bv,
+	evQGn, egJMX,
+	eHhcp, eJTCH, ejpXm,
+	eUD0a, ebMX0,
+	eCzDl, eys3i, etj5F, eqPOV,
+	eEfzs, eZjeD, erenc,
+	erkvi, eneYk,
+	exh5o, eyagK, e3O8M, eztQD, e3P8R, e4SvA, eL4cP, e2li5,
+	eAXBU, ebCin, eS15t, eoIY8,
+	ed333, eCM3s, evq3C,
+	ehTxW, eWiXI, er9js, eIE1J,
+	eafXZ, eHWdi, eMg7Z,
+	eJZ4r, e5q41, e6afi, eJq3t, eSOzN, ey1Vm,
+	emILQ, eXnx4, eWjwA,
+	eMsUO, e9qtd, emXqM, eWGEy, e0kvk, egdVk, efoep,
+	eFqbi, e2ovh, emwc1,
+	eGrni, eq9cC, eXrds, eMvQI,
+	ez8KF, eCli9, eF293,
+	eK2fr, eMMsy, ew0Gk, egVl7,
+	eprug, eFVum, eCxH1,
+	eOBmq, eKzqc, eRNsQ, eYbLM,
+	eOK4f, e7pl0, eNnbK,
+	evCbu, eWBLN, e5z6G, evzUe, eyZ8h,
+	eXNmE, eYsDt, ewhkR,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	e1SXd, ejdhQ,
+	eMKkw, eKcDx,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	ecjr6, efPFI, eYmT5, e7btb,
+	eeLM3, exsVw,
+	eWtqI, eS9gM, erxr5, eRpsb,
+	eD2Yi, eLq2n,
+	eLxko, e9I38, e0yHZ, eV6ip,
+	eYOwz, eEARn smithy.SchemaExtensions
+
+var i0NBX = n("AssociateEntityToThing")
+var i749R = n("CreateFlowTemplate")
+var i0Yvv = n("CreateSystemInstance")
+var iHFoe = n("CreateSystemTemplate")
+var iURtV = n("DeleteFlowTemplate")
+var ifivo = n("DeleteNamespace")
+var iE4vH = n("DeleteSystemInstance")
+var iWR7c = n("DeleteSystemTemplate")
+var iQ5QH = n("DeploySystemInstance")
+var iPpWY = n("DeprecateFlowTemplate")
+var icu9R = n("DeprecateSystemTemplate")
+var ihBMb = n("DescribeNamespace")
+var iZX0r = n("DissociateEntityFromThing")
+var iRJV6 = n("GetEntities")
+var ioaGS = n("GetFlowTemplate")
+var iXlFY = n("GetFlowTemplateRevisions")
+var iUfMv = n("GetNamespaceDeletionStatus")
+var iMCB1 = n("GetSystemInstance")
+var iL9rK = n("GetSystemTemplate")
+var i9GU9 = n("GetSystemTemplateRevisions")
+var iKHCm = n("GetUploadStatus")
+var iv2Hd = n("ListFlowExecutionMessages")
+var iM9Sf = n("ListTagsForResource")
+var iw9Ea = n("SearchEntities")
+var icKq4 = n("SearchFlowExecutions")
+var imzBF = n("SearchFlowTemplates")
+var i1W9F = n("SearchSystemInstances")
+var iXe3o = n("SearchSystemTemplates")
+var iSNk2 = n("SearchThings")
+var iTF9d = n("TagResource")
+var iDAK3 = n("UndeploySystemInstance")
+var idZFM = n("UntagResource")
+var ijitn = n("UpdateFlowTemplate")
+var irZHz = n("UpdateSystemTemplate")
+var ileP1 = n("UploadEntityDefinitions")
+var irPKi = n("IotThingsGraphFrontEndService")
+var ic9eP = n("Arn")
+var ihrb6 = n("DefinitionDocument")
+var iXDl9 = n("DefinitionLanguage")
+var iiyR4 = n("DefinitionText")
+var ih039 = n("DependencyRevision")
+var iNflr = n("DependencyRevisions")
+var iNtpU = n("DeploymentTarget")
+var iE2Ps = n("DeprecateExistingEntities")
+var iQWC1 = n("Enabled")
+var iGdKR = n("EntityDescription")
+var iGiZE = n("EntityDescriptions")
+var ifR9N = n("EntityFilter")
+var iBQaL = n("EntityFilterName")
+var icVCp = n("EntityFilters")
+var iXwkL = n("EntityFilterValue")
+var ivokQ = n("EntityFilterValues")
+var iKOhj = n("EntityType")
+var iK5ig = n("EntityTypes")
+var iuPT3 = n("ErrorMessage")
+var iFn09 = n("FlowExecutionEventType")
+var i75u7 = n("FlowExecutionId")
+var iUVrG = n("FlowExecutionMessage")
+var i2Ztj = n("FlowExecutionMessageId")
+var ig4eW = n("FlowExecutionMessagePayload")
+var iozsI = n("FlowExecutionMessages")
+var iVTCl = n("FlowExecutionStatus")
+var icVHC = n("FlowExecutionSummaries")
+var ioZnF = n("FlowExecutionSummary")
+var igE52 = n("FlowTemplateDescription")
+var iY12s = n("FlowTemplateFilter")
+var iNP43 = n("FlowTemplateFilterName")
+var isJeE = n("FlowTemplateFilters")
+var izmWi = n("FlowTemplateFilterValue")
+var inNCo = n("FlowTemplateFilterValues")
+var isbi7 = n("FlowTemplateSummaries")
+var iKUMs = n("FlowTemplateSummary")
+var iADmf = n("GreengrassDeploymentId")
+var icjso = n("GreengrassGroupId")
+var iKabx = n("GreengrassGroupVersionId")
+var iqcZb = n("GroupName")
+var iOYX5 = n("InternalFailureException")
+var iZR0K = n("InvalidRequestException")
+var ieC8n = n("LimitExceededException")
+var iXYwW = n("MaxResults")
+var iti06 = n("MetricsConfiguration")
+var iKKvz = n("NamespaceDeletionStatus")
+var idXxc = n("NamespaceDeletionStatusErrorCodes")
+var iTi46 = n("NamespaceName")
+var iEW8R = n("NextToken")
+var imHkZ = n("ResourceAlreadyExistsException")
+var iL3Ec = n("ResourceArn")
+var iLBAp = n("ResourceInUseException")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var ioY9E = n("S3BucketName")
+var iLdlk = n("String")
+var i8AwC = n("StringList")
+var i0h6J = n("SyncWithPublicNamespace")
+var iHhN0 = n("SystemInstanceDeploymentStatus")
+var iLTpQ = n("SystemInstanceDescription")
+var i5N6U = n("SystemInstanceFilter")
+var iMc9I = n("SystemInstanceFilterName")
+var iPc5H = n("SystemInstanceFilters")
+var iEX7Y = n("SystemInstanceFilterValue")
+var iUTyJ = n("SystemInstanceFilterValues")
+var i1TvH = n("SystemInstanceSummaries")
+var iyQJe = n("SystemInstanceSummary")
+var ilsQW = n("SystemTemplateDescription")
+var io6sU = n("SystemTemplateFilter")
+var iBHnA = n("SystemTemplateFilterName")
+var idk7b = n("SystemTemplateFilters")
+var iL6R5 = n("SystemTemplateFilterValue")
+var i7y6a = n("SystemTemplateFilterValues")
+var iq5Fc = n("SystemTemplateSummaries")
+var iMFMQ = n("SystemTemplateSummary")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iHyPv = n("Thing")
+var ibtsA = n("ThingArn")
+var iThOM = n("ThingName")
+var iTqaS = n("Things")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iFeO2 = n("UploadId")
+var iyrEd = n("UploadStatus")
+var iyqC7 = n("Urn")
+var i9M03 = n("Urns")
+var io6Dg = n("Version")
+var ieCHT = n("AssociateEntityToThingRequest")
+var iw8pI = n("AssociateEntityToThingResponse")
+var iQBpl = n("CreateFlowTemplateRequest")
+var iW57y = n("CreateFlowTemplateResponse")
+var i1Rx3 = n("CreateSystemInstanceRequest")
+var iJMrh = n("CreateSystemInstanceResponse")
+var iOFTM = n("CreateSystemTemplateRequest")
+var iZn79 = n("CreateSystemTemplateResponse")
+var i0wFf = n("DeleteFlowTemplateRequest")
+var iZ25z = n("DeleteFlowTemplateResponse")
+var iv23w = n("DeleteNamespaceRequest")
+var iYfeY = n("DeleteNamespaceResponse")
+var iSVs0 = n("DeleteSystemInstanceRequest")
+var iuq8u = n("DeleteSystemInstanceResponse")
+var i8Wvf = n("DeleteSystemTemplateRequest")
+var iya8I = n("DeleteSystemTemplateResponse")
+var iUigK = n("DeploySystemInstanceRequest")
+var iyFm7 = n("DeploySystemInstanceResponse")
+var iLuLT = n("DeprecateFlowTemplateRequest")
+var itxHf = n("DeprecateFlowTemplateResponse")
+var itkUJ = n("DeprecateSystemTemplateRequest")
+var iLcDa = n("DeprecateSystemTemplateResponse")
+var iatM4 = n("DescribeNamespaceRequest")
+var i18rr = n("DescribeNamespaceResponse")
+var iPsIL = n("DissociateEntityFromThingRequest")
+var iaiMv = n("DissociateEntityFromThingResponse")
+var iQlGF = n("GetEntitiesRequest")
+var ihKzP = n("GetEntitiesResponse")
+var iUWAi = n("GetFlowTemplateRequest")
+var iZFFT = n("GetFlowTemplateResponse")
+var iPdyf = n("GetFlowTemplateRevisionsRequest")
+var i4lMu = n("GetFlowTemplateRevisionsResponse")
+var i0F5d = n("GetNamespaceDeletionStatusRequest")
+var i1wWH = n("GetNamespaceDeletionStatusResponse")
+var iXg3P = n("GetSystemInstanceRequest")
+var ivQGn = n("GetSystemInstanceResponse")
+var iHhcp = n("GetSystemTemplateRequest")
+var iUD0a = n("GetSystemTemplateResponse")
+var iCzDl = n("GetSystemTemplateRevisionsRequest")
+var iEfzs = n("GetSystemTemplateRevisionsResponse")
+var irkvi = n("GetUploadStatusRequest")
+var ixh5o = n("GetUploadStatusResponse")
+var iAXBU = n("ListFlowExecutionMessagesRequest")
+var id333 = n("ListFlowExecutionMessagesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iJZ4r = n("SearchEntitiesRequest")
+var imILQ = n("SearchEntitiesResponse")
+var iMsUO = n("SearchFlowExecutionsRequest")
+var iFqbi = n("SearchFlowExecutionsResponse")
+var iGrni = n("SearchFlowTemplatesRequest")
+var iz8KF = n("SearchFlowTemplatesResponse")
+var iK2fr = n("SearchSystemInstancesRequest")
+var iprug = n("SearchSystemInstancesResponse")
+var iOBmq = n("SearchSystemTemplatesRequest")
+var iOK4f = n("SearchSystemTemplatesResponse")
+var ivCbu = n("SearchThingsRequest")
+var iXNmE = n("SearchThingsResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var i1SXd = n("UndeploySystemInstanceRequest")
+var iMKkw = n("UndeploySystemInstanceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var icjr6 = n("UpdateFlowTemplateRequest")
+var ieLM3 = n("UpdateFlowTemplateResponse")
+var iWtqI = n("UpdateSystemTemplateRequest")
+var iD2Yi = n("UpdateSystemTemplateResponse")
+var iLxko = n("UploadEntityDefinitionsRequest")
+var iYOwz = n("UploadEntityDefinitionsResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 410}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 412}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mhrb6 = l(&sy7G5, &srhrk)
+var mXDl9 = l(&sw5h1)
+var mh039 = l(&sbq9i, &sY2NX)
+var mNflr = l(&scIGB)
+var mNtpU = l(&sOZpR, &sSe8x)
+var mGdKR = l(&s4e2a, &ssdZ9, &sxJ9V, &sWRfl, &s8cku)
+var mGiZE = l(&s9hWJ)
+var mfR9N = l(&sIkbF, &s2bh1)
+var mBQaL = l(&sQI0O, &siLjx, &sPEyN, &sbhp2)
+var mcVCp = l(&sBuDr)
+var mvokQ = l(&sbpUD)
+var mKOhj = lh(&hKOhj, &sB0Jh, &sIlZc, &sMWiT, &sUSqx, &s5Fx7, &sXVjW, &sGTq4, &sUyhd, &seZmW, &s6IOa)
+var mK5ig = l(&sYNao)
+var mFn09 = lh(&hFn09, &s6vka, &sLlZW, &sgSW5, &swZNl, &sgNjF, &sVzzX, &smmgi, &s7tvv, &saYvh, &sk7NW, &swtbH, &sPcP6, &sKMlz, &sllug, &sV5XA, &smmuF, &sjlWE)
+var mUVrG = l(&s3eXP, &sBqJs, &sknVR, &sH6nY)
+var mozsI = l(&s5wfq)
+var mVTCl = l(&syDTD, &s9nOs, &stVcZ, &srsWz)
+var mcVHC = l(&sghR8)
+var moZnF = l(&sVffG, &s8O1U, &ss28G, &s71sS, &sKwvM, &sWcSU)
+var mgE52 = l(&s0IGy, &sl64i, &suMKj)
+var mY12s = l(&sC4zW, &s3Lnm)
+var mNP43 = l(&swIwF)
+var msJeE = l(&suign)
+var mnNCo = l(&sPKCg)
+var msbi7 = l(&sgr9H)
+var mKUMs = l(&sRvw4, &sqEze, &s1Gnl, &s1Rdw)
+var mOYX5 = l(&sL8CD)
+var mZR0K = l(&sqwdQ)
+var meC8n = l(&sjZ9s)
+var mti06 = l(&srcp2, &sUnnd)
+var mKKvz = l(&spDXa, &syTTe, &sJZFX)
+var mdXxc = l(&sYse5)
+var mmHkZ = l(&sc2lS)
+var mLBAp = l(&ssgjQ)
+var mvunP = l(&szfzD)
+var m8AwC = l(&sC1Gl)
+var mHhN0 = l(&sjg67, &sqNmK, &skcOG, &sdTQU, &slum6, &sRFI4, &sZVij, &sflh5)
+var mLTpQ = l(&sHjXy, &syxTP, &srwlj, &sfuNY, &sheKQ, &sgftw, &sgOv1)
+var m5N6U = l(&s03w1, &sVLuC)
+var mMc9I = l(&sKRJW, &scvfz, &seJun)
+var mPc5H = l(&sriVS)
+var mUTyJ = l(&sVLyr)
+var m1TvH = l(&sdsrp)
+var myQJe = lh(&hyQJe, &s1Gsz, &sEiev, &sgfZo, &se3kj, &sOdeQ, &skInp, &srski, &sEfLc, &se6ji)
+var mlsQW = l(&snKkc, &sFlYQ, &ssGBW)
+var mo6sU = l(&sPhLi, &sWxhX)
+var mBHnA = l(&s2FqU)
+var mdk7b = l(&sKdfq)
+var m7y6a = l(&sEyJf)
+var mq5Fc = l(&sOZXe)
+var mMFMQ = l(&sBcQI, &sznAt, &sIPPP, &sgvh0)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mHyPv = l(&suyCG, &snh7K)
+var mTqaS = l(&s1Eu0)
+var mOkKV = l(&sJb8b)
+var myrEd = l(&sNBUF, &sDeja, &sahrl)
+var m9M03 = l(&sA4vu)
+var meCHT = l(&smAlh, &slnqm, &sfkF9)
+var mQBpl = l(&sOLri, &sqkE4)
+var mW57y = l(&sd4UA)
+var m1Rx3 = l(&s9EWX, &sUIsP, &sYwiS, &sKJVo, &ssl1j, &sm2xP, &sA7gR)
+var mJMrh = l(&sALPg)
+var mOFTM = l(&st4UO, &sCn92)
+var mZn79 = l(&smB2b)
+var m0wFf = l(&so9CE)
+var mYfeY = l(&swXvM, &sqbpl)
+var mSVs0 = l(&s7wYg)
+var m8Wvf = l(&s3QHD)
+var mUigK = l(&sLfrL)
+var myFm7 = l(&sRX2H, &suZfx)
+var mLuLT = l(&spoqc)
+var mtkUJ = l(&sLly6)
+var matM4 = l(&sqGQW)
+var m18rr = l(&sfC6L, &sXJ22, &suEFi, &sxfET, &sxHWN)
+var mPsIL = l(&sO4se, &sBU6F)
+var mQlGF = l(&s3wNI, &sZMJm)
+var mhKzP = l(&sV8tx)
+var mUWAi = l(&sdmfr, &soDxH)
+var mZFFT = l(&s8Mo2)
+var mPdyf = l(&s23g2, &slLul, &saLJN)
+var m4lMu = l(&sQ1gL, &srTiK)
+var m1wWH = l(&s3IFv, &so6oE, &swvJM, &sdlzS, &sa6r2)
+var mXg3P = l(&sl5bv)
+var mvQGn = l(&sgJMX)
+var mHhcp = l(&sJTCH, &sjpXm)
+var mUD0a = l(&sbMX0)
+var mCzDl = l(&sys3i, &stj5F, &sqPOV)
+var mEfzs = l(&sZjeD, &srenc)
+var mrkvi = l(&sneYk)
+var mxh5o = l(&syagK, &s3O8M, &sztQD, &s3P8R, &s4SvA, &sL4cP, &s2li5)
+var mAXBU = l(&sbCin, &sS15t, &soIY8)
+var md333 = l(&sCM3s, &svq3C)
+var mhTxW = l(&sWiXI, &sr9js, &sIE1J)
+var mafXZ = l(&sHWdi, &sMg7Z)
+var mJZ4r = l(&s5q41, &s6afi, &sJq3t, &sSOzN, &sy1Vm)
+var mmILQ = l(&sXnx4, &sWjwA)
+var mMsUO = l(&s9qtd, &smXqM, &sWGEy, &s0kvk, &sgdVk, &sfoep)
+var mFqbi = l(&s2ovh, &smwc1)
+var mGrni = l(&sq9cC, &sXrds, &sMvQI)
+var mz8KF = l(&sCli9, &sF293)
+var mK2fr = l(&sMMsy, &sw0Gk, &sgVl7)
+var mprug = l(&sFVum, &sCxH1)
+var mOBmq = l(&sKzqc, &sRNsQ, &sYbLM)
+var mOK4f = l(&s7pl0, &sNnbK)
+var mvCbu = l(&sWBLN, &s5z6G, &svzUe, &syZ8h)
+var mXNmE = l(&sYsDt, &swhkR)
+var mHpCO = l(&syYnI, &sTwZT)
+var m1SXd = l(&sjdhQ)
+var mMKkw = l(&sKcDx)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mcjr6 = l(&sfPFI, &sYmT5, &s7btb)
+var meLM3 = l(&sxsVw)
+var mWtqI = l(&sS9gM, &srxr5, &sRpsb)
+var mD2Yi = l(&sLq2n)
+var mLxko = l(&s9I38, &s0yHZ, &sV6ip)
+var mYOwz = l(&sEARn)
+
+var hKOhj = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 4, 0, 3, 5, 2, 0, 0, 0, 7, 0, 1, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 8,
 	0, 6, 0, 10, 0, 0, 0, 0,
 }}
-var hFlowExecutionEventType = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hFn09 = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 4, 0, 16, 17, 0, 14, 0, 0, 0, 0, 13, 11, 0, 1, 0, 0, 0, 8, 0, 0, 0,
 	0, 5, 0, 0, 0, 0, 0, 0, 3, 15, 0, 0, 7, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 12, 0, 0, 0, 0, 9, 0, 10, 0, 2, 0, 0, 0, 0,
 }}
-var hSystemInstanceSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hyQJe = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	2, 1, 0, 6, 0, 0, 0, 0, 0, 7, 0, 0, 5, 9, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0,
 	0, 0, 0, 0, 8, 0, 0, 4,
 }}
 
-var sAssociateEntityToThing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateEntityToThing, Type: smithy.ShapeTypeOperation, Ext: &eAssociateEntityToThing})
-var sCreateFlowTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFlowTemplate, Type: smithy.ShapeTypeOperation, Ext: &eCreateFlowTemplate})
-var sCreateSystemInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSystemInstance, Type: smithy.ShapeTypeOperation, Ext: &eCreateSystemInstance})
-var sCreateSystemTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSystemTemplate, Type: smithy.ShapeTypeOperation, Ext: &eCreateSystemTemplate})
-var sDeleteFlowTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFlowTemplate, Type: smithy.ShapeTypeOperation, Ext: &eDeleteFlowTemplate})
-var sDeleteNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNamespace, Type: smithy.ShapeTypeOperation, Ext: &eDeleteNamespace})
-var sDeleteSystemInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSystemInstance, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSystemInstance})
-var sDeleteSystemTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSystemTemplate, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSystemTemplate})
-var sDeploySystemInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploySystemInstance, Type: smithy.ShapeTypeOperation, Ext: &eDeploySystemInstance})
-var sDeprecateFlowTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateFlowTemplate, Type: smithy.ShapeTypeOperation, Ext: &eDeprecateFlowTemplate})
-var sDeprecateSystemTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateSystemTemplate, Type: smithy.ShapeTypeOperation, Ext: &eDeprecateSystemTemplate})
-var sDescribeNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeNamespace, Type: smithy.ShapeTypeOperation, Ext: &eDescribeNamespace})
-var sDissociateEntityFromThing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDissociateEntityFromThing, Type: smithy.ShapeTypeOperation, Ext: &eDissociateEntityFromThing})
-var sGetEntities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEntities, Type: smithy.ShapeTypeOperation, Ext: &eGetEntities})
-var sGetFlowTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFlowTemplate, Type: smithy.ShapeTypeOperation, Ext: &eGetFlowTemplate})
-var sGetFlowTemplateRevisions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFlowTemplateRevisions, Type: smithy.ShapeTypeOperation, Ext: &eGetFlowTemplateRevisions})
-var sGetNamespaceDeletionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNamespaceDeletionStatus, Type: smithy.ShapeTypeOperation, Ext: &eGetNamespaceDeletionStatus})
-var sGetSystemInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystemInstance, Type: smithy.ShapeTypeOperation, Ext: &eGetSystemInstance})
-var sGetSystemTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystemTemplate, Type: smithy.ShapeTypeOperation, Ext: &eGetSystemTemplate})
-var sGetSystemTemplateRevisions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystemTemplateRevisions, Type: smithy.ShapeTypeOperation, Ext: &eGetSystemTemplateRevisions})
-var sGetUploadStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUploadStatus, Type: smithy.ShapeTypeOperation, Ext: &eGetUploadStatus})
-var sListFlowExecutionMessages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFlowExecutionMessages, Type: smithy.ShapeTypeOperation, Ext: &eListFlowExecutionMessages})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sSearchEntities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchEntities, Type: smithy.ShapeTypeOperation, Ext: &eSearchEntities})
-var sSearchFlowExecutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchFlowExecutions, Type: smithy.ShapeTypeOperation, Ext: &eSearchFlowExecutions})
-var sSearchFlowTemplates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchFlowTemplates, Type: smithy.ShapeTypeOperation, Ext: &eSearchFlowTemplates})
-var sSearchSystemInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSystemInstances, Type: smithy.ShapeTypeOperation, Ext: &eSearchSystemInstances})
-var sSearchSystemTemplates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSystemTemplates, Type: smithy.ShapeTypeOperation, Ext: &eSearchSystemTemplates})
-var sSearchThings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchThings, Type: smithy.ShapeTypeOperation, Ext: &eSearchThings})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUndeploySystemInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUndeploySystemInstance, Type: smithy.ShapeTypeOperation, Ext: &eUndeploySystemInstance})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateFlowTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFlowTemplate, Type: smithy.ShapeTypeOperation, Ext: &eUpdateFlowTemplate})
-var sUpdateSystemTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSystemTemplate, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSystemTemplate})
-var sUploadEntityDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadEntityDefinitions, Type: smithy.ShapeTypeOperation, Ext: &eUploadEntityDefinitions})
-var s_IotThingsGraphFrontEndService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IotThingsGraphFrontEndService, Type: smithy.ShapeTypeService, Ext: &e_IotThingsGraphFrontEndService})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var sDefinitionDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefinitionDocument, Members: &mDefinitionDocument, Type: smithy.ShapeTypeStructure, Ext: &eDefinitionDocument})
-var sDefinitionDocument_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &iDefinitionLanguage, Members: &mDefinitionLanguage, Type: smithy.ShapeTypeEnum, Ext: &eDefinitionDocument_language})
-var sDefinitionDocument_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &i_DefinitionText, Type: smithy.ShapeTypeString, Ext: &eDefinitionDocument_text})
-var sDefinitionLanguage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefinitionLanguage, Members: &mDefinitionLanguage, Type: smithy.ShapeTypeEnum, Ext: &eDefinitionLanguage})
-var sDefinitionLanguage_GRAPHQL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GRAPHQL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDefinitionLanguage_GRAPHQL})
-var s_DefinitionText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DefinitionText, Type: smithy.ShapeTypeString, Ext: &e_DefinitionText})
-var sDependencyRevision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDependencyRevision, Members: &mDependencyRevision, Type: smithy.ShapeTypeStructure, Ext: &eDependencyRevision})
-var sDependencyRevision_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eDependencyRevision_id})
-var sDependencyRevision_revisionNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionNumber", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eDependencyRevision_revisionNumber})
-var s_DependencyRevisions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DependencyRevisions, Members: &m_DependencyRevisions, Type: smithy.ShapeTypeList, Ext: &e_DependencyRevisions})
-var s_DependencyRevisions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDependencyRevision, Members: &mDependencyRevision, Type: smithy.ShapeTypeStructure, Ext: &e_DependencyRevisions_member})
-var sDeploymentTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentTarget, Members: &mDeploymentTarget, Type: smithy.ShapeTypeEnum, Ext: &eDeploymentTarget})
-var sDeploymentTarget_GREENGRASS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GREENGRASS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentTarget_GREENGRASS})
-var sDeploymentTarget_CLOUD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOUD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentTarget_CLOUD})
-var s_DeprecateExistingEntities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeprecateExistingEntities, Type: smithy.ShapeTypeBoolean, Ext: &e_DeprecateExistingEntities})
-var s_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &e_Enabled})
-var sEntityDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityDescription, Members: &mEntityDescription, Type: smithy.ShapeTypeStructure, Ext: &eEntityDescription})
-var sEntityDescription_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eEntityDescription_id})
-var sEntityDescription_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEntityDescription_arn})
-var sEntityDescription_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iEntityType, Members: &mEntityType, Type: smithy.ShapeTypeEnum, Ext: &eEntityDescription_type})
-var sEntityDescription_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEntityDescription_createdAt})
-var sEntityDescription_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iDefinitionDocument, Members: &mDefinitionDocument, Type: smithy.ShapeTypeStructure, Ext: &eEntityDescription_definition})
-var s_EntityDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityDescriptions, Members: &m_EntityDescriptions, Type: smithy.ShapeTypeList, Ext: &e_EntityDescriptions})
-var s_EntityDescriptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEntityDescription, Members: &mEntityDescription, Type: smithy.ShapeTypeStructure, Ext: &e_EntityDescriptions_member})
-var sEntityFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityFilter, Members: &mEntityFilter, Type: smithy.ShapeTypeStructure, Ext: &eEntityFilter})
-var sEntityFilter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &iEntityFilterName, Members: &mEntityFilterName, Type: smithy.ShapeTypeEnum, Ext: &eEntityFilter_name})
-var sEntityFilter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_EntityFilterValues, Members: &m_EntityFilterValues, Type: smithy.ShapeTypeList, Ext: &eEntityFilter_value})
-var sEntityFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityFilterName, Members: &mEntityFilterName, Type: smithy.ShapeTypeEnum, Ext: &eEntityFilterName})
-var sEntityFilterName_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityFilterName_NAME})
-var sEntityFilterName_NAMESPACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAMESPACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityFilterName_NAMESPACE})
-var sEntityFilterName_SEMANTIC_TYPE_PATH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEMANTIC_TYPE_PATH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityFilterName_SEMANTIC_TYPE_PATH})
-var sEntityFilterName_REFERENCED_ENTITY_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REFERENCED_ENTITY_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityFilterName_REFERENCED_ENTITY_ID})
-var s_EntityFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityFilters, Members: &m_EntityFilters, Type: smithy.ShapeTypeList, Ext: &e_EntityFilters})
-var s_EntityFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEntityFilter, Members: &mEntityFilter, Type: smithy.ShapeTypeStructure, Ext: &e_EntityFilters_member})
-var s_EntityFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityFilterValue, Type: smithy.ShapeTypeString, Ext: &e_EntityFilterValue})
-var s_EntityFilterValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityFilterValues, Members: &m_EntityFilterValues, Type: smithy.ShapeTypeList, Ext: &e_EntityFilterValues})
-var s_EntityFilterValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EntityFilterValue, Type: smithy.ShapeTypeString, Ext: &e_EntityFilterValues_member})
-var sEntityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityType, Members: &mEntityType, Type: smithy.ShapeTypeEnum, Ext: &eEntityType})
-var sEntityType_DEVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_DEVICE})
-var sEntityType_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_SERVICE})
-var sEntityType_DEVICE_MODEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE_MODEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_DEVICE_MODEL})
-var sEntityType_CAPABILITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAPABILITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_CAPABILITY})
-var sEntityType_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_STATE})
-var sEntityType_ACTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_ACTION})
-var sEntityType_EVENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_EVENT})
-var sEntityType_PROPERTY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROPERTY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_PROPERTY})
-var sEntityType_MAPPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAPPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_MAPPING})
-var sEntityType_ENUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_ENUM})
-var s_EntityTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityTypes, Members: &m_EntityTypes, Type: smithy.ShapeTypeList, Ext: &e_EntityTypes})
-var s_EntityTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEntityType, Members: &mEntityType, Type: smithy.ShapeTypeEnum, Ext: &e_EntityTypes_member})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sFlowExecutionEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlowExecutionEventType, Members: &mFlowExecutionEventType, Type: smithy.ShapeTypeEnum, Ext: &eFlowExecutionEventType})
-var sFlowExecutionEventType_EXECUTION_STARTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXECUTION_STARTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_EXECUTION_STARTED})
-var sFlowExecutionEventType_EXECUTION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXECUTION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_EXECUTION_FAILED})
-var sFlowExecutionEventType_EXECUTION_ABORTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXECUTION_ABORTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_EXECUTION_ABORTED})
-var sFlowExecutionEventType_EXECUTION_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXECUTION_SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_EXECUTION_SUCCEEDED})
-var sFlowExecutionEventType_STEP_STARTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STEP_STARTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_STEP_STARTED})
-var sFlowExecutionEventType_STEP_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STEP_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_STEP_FAILED})
-var sFlowExecutionEventType_STEP_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STEP_SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_STEP_SUCCEEDED})
-var sFlowExecutionEventType_ACTIVITY_SCHEDULED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVITY_SCHEDULED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_ACTIVITY_SCHEDULED})
-var sFlowExecutionEventType_ACTIVITY_STARTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVITY_STARTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_ACTIVITY_STARTED})
-var sFlowExecutionEventType_ACTIVITY_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVITY_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_ACTIVITY_FAILED})
-var sFlowExecutionEventType_ACTIVITY_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVITY_SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_ACTIVITY_SUCCEEDED})
-var sFlowExecutionEventType_START_FLOW_EXECUTION_TASK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "START_FLOW_EXECUTION_TASK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_START_FLOW_EXECUTION_TASK})
-var sFlowExecutionEventType_SCHEDULE_NEXT_READY_STEPS_TASK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCHEDULE_NEXT_READY_STEPS_TASK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_SCHEDULE_NEXT_READY_STEPS_TASK})
-var sFlowExecutionEventType_THING_ACTION_TASK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THING_ACTION_TASK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_THING_ACTION_TASK})
-var sFlowExecutionEventType_THING_ACTION_TASK_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THING_ACTION_TASK_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_THING_ACTION_TASK_FAILED})
-var sFlowExecutionEventType_THING_ACTION_TASK_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THING_ACTION_TASK_SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_THING_ACTION_TASK_SUCCEEDED})
-var sFlowExecutionEventType_ACKNOWLEDGE_TASK_MESSAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACKNOWLEDGE_TASK_MESSAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionEventType_ACKNOWLEDGE_TASK_MESSAGE})
-var s_FlowExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowExecutionId, Type: smithy.ShapeTypeString, Ext: &e_FlowExecutionId})
-var sFlowExecutionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlowExecutionMessage, Members: &mFlowExecutionMessage, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionMessage})
-var sFlowExecutionMessage_messageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageId", ID: &i_FlowExecutionMessageId, Type: smithy.ShapeTypeString, Ext: &eFlowExecutionMessage_messageId})
-var sFlowExecutionMessage_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &iFlowExecutionEventType, Members: &mFlowExecutionEventType, Type: smithy.ShapeTypeEnum, Ext: &eFlowExecutionMessage_eventType})
-var sFlowExecutionMessage_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFlowExecutionMessage_timestamp})
-var sFlowExecutionMessage_payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payload", ID: &i_FlowExecutionMessagePayload, Type: smithy.ShapeTypeString, Ext: &eFlowExecutionMessage_payload})
-var s_FlowExecutionMessageId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowExecutionMessageId, Type: smithy.ShapeTypeString, Ext: &e_FlowExecutionMessageId})
-var s_FlowExecutionMessagePayload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowExecutionMessagePayload, Type: smithy.ShapeTypeString, Ext: &e_FlowExecutionMessagePayload})
-var s_FlowExecutionMessages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowExecutionMessages, Members: &m_FlowExecutionMessages, Type: smithy.ShapeTypeList, Ext: &e_FlowExecutionMessages})
-var s_FlowExecutionMessages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFlowExecutionMessage, Members: &mFlowExecutionMessage, Type: smithy.ShapeTypeStructure, Ext: &e_FlowExecutionMessages_member})
-var sFlowExecutionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlowExecutionStatus, Members: &mFlowExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eFlowExecutionStatus})
-var sFlowExecutionStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionStatus_RUNNING})
-var sFlowExecutionStatus_ABORTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ABORTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionStatus_ABORTED})
-var sFlowExecutionStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionStatus_SUCCEEDED})
-var sFlowExecutionStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionStatus_FAILED})
-var s_FlowExecutionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowExecutionSummaries, Members: &m_FlowExecutionSummaries, Type: smithy.ShapeTypeList, Ext: &e_FlowExecutionSummaries})
-var s_FlowExecutionSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFlowExecutionSummary, Members: &mFlowExecutionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_FlowExecutionSummaries_member})
-var sFlowExecutionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlowExecutionSummary, Members: &mFlowExecutionSummary, Type: smithy.ShapeTypeStructure, Ext: &eFlowExecutionSummary})
-var sFlowExecutionSummary_flowExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowExecutionId", ID: &i_FlowExecutionId, Type: smithy.ShapeTypeString, Ext: &eFlowExecutionSummary_flowExecutionId})
-var sFlowExecutionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iFlowExecutionStatus, Members: &mFlowExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eFlowExecutionSummary_status})
-var sFlowExecutionSummary_systemInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemInstanceId", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eFlowExecutionSummary_systemInstanceId})
-var sFlowExecutionSummary_flowTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowTemplateId", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eFlowExecutionSummary_flowTemplateId})
-var sFlowExecutionSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFlowExecutionSummary_createdAt})
-var sFlowExecutionSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFlowExecutionSummary_updatedAt})
-var sFlowTemplateDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlowTemplateDescription, Members: &mFlowTemplateDescription, Type: smithy.ShapeTypeStructure, Ext: &eFlowTemplateDescription})
-var sFlowTemplateDescription_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iFlowTemplateSummary, Members: &mFlowTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &eFlowTemplateDescription_summary})
-var sFlowTemplateDescription_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iDefinitionDocument, Members: &mDefinitionDocument, Type: smithy.ShapeTypeStructure, Ext: &eFlowTemplateDescription_definition})
-var sFlowTemplateDescription_validatedNamespaceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validatedNamespaceVersion", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eFlowTemplateDescription_validatedNamespaceVersion})
-var sFlowTemplateFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlowTemplateFilter, Members: &mFlowTemplateFilter, Type: smithy.ShapeTypeStructure, Ext: &eFlowTemplateFilter})
-var sFlowTemplateFilter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &iFlowTemplateFilterName, Members: &mFlowTemplateFilterName, Type: smithy.ShapeTypeEnum, Ext: &eFlowTemplateFilter_name})
-var sFlowTemplateFilter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_FlowTemplateFilterValues, Members: &m_FlowTemplateFilterValues, Type: smithy.ShapeTypeList, Ext: &eFlowTemplateFilter_value})
-var sFlowTemplateFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlowTemplateFilterName, Members: &mFlowTemplateFilterName, Type: smithy.ShapeTypeEnum, Ext: &eFlowTemplateFilterName})
-var sFlowTemplateFilterName_DEVICE_MODEL_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVICE_MODEL_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFlowTemplateFilterName_DEVICE_MODEL_ID})
-var s_FlowTemplateFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowTemplateFilters, Members: &m_FlowTemplateFilters, Type: smithy.ShapeTypeList, Ext: &e_FlowTemplateFilters})
-var s_FlowTemplateFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFlowTemplateFilter, Members: &mFlowTemplateFilter, Type: smithy.ShapeTypeStructure, Ext: &e_FlowTemplateFilters_member})
-var s_FlowTemplateFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowTemplateFilterValue, Type: smithy.ShapeTypeString, Ext: &e_FlowTemplateFilterValue})
-var s_FlowTemplateFilterValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowTemplateFilterValues, Members: &m_FlowTemplateFilterValues, Type: smithy.ShapeTypeList, Ext: &e_FlowTemplateFilterValues})
-var s_FlowTemplateFilterValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FlowTemplateFilterValue, Type: smithy.ShapeTypeString, Ext: &e_FlowTemplateFilterValues_member})
-var s_FlowTemplateSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowTemplateSummaries, Members: &m_FlowTemplateSummaries, Type: smithy.ShapeTypeList, Ext: &e_FlowTemplateSummaries})
-var s_FlowTemplateSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFlowTemplateSummary, Members: &mFlowTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &e_FlowTemplateSummaries_member})
-var sFlowTemplateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlowTemplateSummary, Members: &mFlowTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &eFlowTemplateSummary})
-var sFlowTemplateSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eFlowTemplateSummary_id})
-var sFlowTemplateSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eFlowTemplateSummary_arn})
-var sFlowTemplateSummary_revisionNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionNumber", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eFlowTemplateSummary_revisionNumber})
-var sFlowTemplateSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFlowTemplateSummary_createdAt})
-var s_GreengrassDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GreengrassDeploymentId, Type: smithy.ShapeTypeString, Ext: &e_GreengrassDeploymentId})
-var s_GreengrassGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GreengrassGroupId, Type: smithy.ShapeTypeString, Ext: &e_GreengrassGroupId})
-var s_GreengrassGroupVersionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GreengrassGroupVersionId, Type: smithy.ShapeTypeString, Ext: &e_GreengrassGroupVersionId})
-var s_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &e_GroupName})
-var sInternalFailureException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalFailureException, Members: &mInternalFailureException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInternalFailureException})
-var sInternalFailureException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalFailureException_message})
-var sInvalidRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidRequestException, Members: &mInvalidRequestException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidRequestException})
-var sInvalidRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_message})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMetricsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricsConfiguration, Members: &mMetricsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMetricsConfiguration})
-var sMetricsConfiguration_cloudMetricEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudMetricEnabled", ID: &i_Enabled, Type: smithy.ShapeTypeBoolean, Ext: &eMetricsConfiguration_cloudMetricEnabled})
-var sMetricsConfiguration_metricRuleRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricRuleRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eMetricsConfiguration_metricRuleRoleArn})
-var sNamespaceDeletionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNamespaceDeletionStatus, Members: &mNamespaceDeletionStatus, Type: smithy.ShapeTypeEnum, Ext: &eNamespaceDeletionStatus})
-var sNamespaceDeletionStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceDeletionStatus_IN_PROGRESS})
-var sNamespaceDeletionStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceDeletionStatus_SUCCEEDED})
-var sNamespaceDeletionStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceDeletionStatus_FAILED})
-var sNamespaceDeletionStatusErrorCodes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNamespaceDeletionStatusErrorCodes, Members: &mNamespaceDeletionStatusErrorCodes, Type: smithy.ShapeTypeEnum, Ext: &eNamespaceDeletionStatusErrorCodes})
-var sNamespaceDeletionStatusErrorCodes_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceDeletionStatusErrorCodes_VALIDATION_FAILED})
-var s_NamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NamespaceName, Type: smithy.ShapeTypeString, Ext: &e_NamespaceName})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sResourceAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceAlreadyExistsException, Members: &mResourceAlreadyExistsException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eResourceAlreadyExistsException})
-var sResourceAlreadyExistsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceAlreadyExistsException_message})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var sResourceInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceInUseException, Members: &mResourceInUseException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceInUseException})
-var sResourceInUseException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceInUseException_message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var s_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &e_S3BucketName})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var s_SyncWithPublicNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SyncWithPublicNamespace, Type: smithy.ShapeTypeBoolean, Ext: &e_SyncWithPublicNamespace})
-var sSystemInstanceDeploymentStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemInstanceDeploymentStatus, Members: &mSystemInstanceDeploymentStatus, Type: smithy.ShapeTypeEnum, Ext: &eSystemInstanceDeploymentStatus})
-var sSystemInstanceDeploymentStatus_NOT_DEPLOYED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_DEPLOYED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceDeploymentStatus_NOT_DEPLOYED})
-var sSystemInstanceDeploymentStatus_BOOTSTRAP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BOOTSTRAP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceDeploymentStatus_BOOTSTRAP})
-var sSystemInstanceDeploymentStatus_DEPLOY_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPLOY_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceDeploymentStatus_DEPLOY_IN_PROGRESS})
-var sSystemInstanceDeploymentStatus_DEPLOYED_IN_TARGET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPLOYED_IN_TARGET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceDeploymentStatus_DEPLOYED_IN_TARGET})
-var sSystemInstanceDeploymentStatus_UNDEPLOY_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNDEPLOY_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceDeploymentStatus_UNDEPLOY_IN_PROGRESS})
-var sSystemInstanceDeploymentStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceDeploymentStatus_FAILED})
-var sSystemInstanceDeploymentStatus_PENDING_DELETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DELETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceDeploymentStatus_PENDING_DELETE})
-var sSystemInstanceDeploymentStatus_DELETED_IN_TARGET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED_IN_TARGET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceDeploymentStatus_DELETED_IN_TARGET})
-var sSystemInstanceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemInstanceDescription, Members: &mSystemInstanceDescription, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceDescription})
-var sSystemInstanceDescription_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iSystemInstanceSummary, Members: &mSystemInstanceSummary, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceDescription_summary})
-var sSystemInstanceDescription_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iDefinitionDocument, Members: &mDefinitionDocument, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceDescription_definition})
-var sSystemInstanceDescription_s3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3BucketName", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eSystemInstanceDescription_s3BucketName})
-var sSystemInstanceDescription_metricsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricsConfiguration", ID: &iMetricsConfiguration, Members: &mMetricsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceDescription_metricsConfiguration})
-var sSystemInstanceDescription_validatedNamespaceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validatedNamespaceVersion", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eSystemInstanceDescription_validatedNamespaceVersion})
-var sSystemInstanceDescription_validatedDependencyRevisions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validatedDependencyRevisions", ID: &i_DependencyRevisions, Members: &m_DependencyRevisions, Type: smithy.ShapeTypeList, Ext: &eSystemInstanceDescription_validatedDependencyRevisions})
-var sSystemInstanceDescription_flowActionsRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowActionsRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eSystemInstanceDescription_flowActionsRoleArn})
-var sSystemInstanceFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemInstanceFilter, Members: &mSystemInstanceFilter, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceFilter})
-var sSystemInstanceFilter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &iSystemInstanceFilterName, Members: &mSystemInstanceFilterName, Type: smithy.ShapeTypeEnum, Ext: &eSystemInstanceFilter_name})
-var sSystemInstanceFilter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_SystemInstanceFilterValues, Members: &m_SystemInstanceFilterValues, Type: smithy.ShapeTypeList, Ext: &eSystemInstanceFilter_value})
-var sSystemInstanceFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemInstanceFilterName, Members: &mSystemInstanceFilterName, Type: smithy.ShapeTypeEnum, Ext: &eSystemInstanceFilterName})
-var sSystemInstanceFilterName_SYSTEM_TEMPLATE_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYSTEM_TEMPLATE_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceFilterName_SYSTEM_TEMPLATE_ID})
-var sSystemInstanceFilterName_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceFilterName_STATUS})
-var sSystemInstanceFilterName_GREENGRASS_GROUP_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GREENGRASS_GROUP_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceFilterName_GREENGRASS_GROUP_NAME})
-var s_SystemInstanceFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SystemInstanceFilters, Members: &m_SystemInstanceFilters, Type: smithy.ShapeTypeList, Ext: &e_SystemInstanceFilters})
-var s_SystemInstanceFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSystemInstanceFilter, Members: &mSystemInstanceFilter, Type: smithy.ShapeTypeStructure, Ext: &e_SystemInstanceFilters_member})
-var s_SystemInstanceFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SystemInstanceFilterValue, Type: smithy.ShapeTypeString, Ext: &e_SystemInstanceFilterValue})
-var s_SystemInstanceFilterValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SystemInstanceFilterValues, Members: &m_SystemInstanceFilterValues, Type: smithy.ShapeTypeList, Ext: &e_SystemInstanceFilterValues})
-var s_SystemInstanceFilterValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SystemInstanceFilterValue, Type: smithy.ShapeTypeString, Ext: &e_SystemInstanceFilterValues_member})
-var s_SystemInstanceSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SystemInstanceSummaries, Members: &m_SystemInstanceSummaries, Type: smithy.ShapeTypeList, Ext: &e_SystemInstanceSummaries})
-var s_SystemInstanceSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSystemInstanceSummary, Members: &mSystemInstanceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SystemInstanceSummaries_member})
-var sSystemInstanceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemInstanceSummary, Members: &mSystemInstanceSummary, Type: smithy.ShapeTypeStructure, Ext: &eSystemInstanceSummary})
-var sSystemInstanceSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eSystemInstanceSummary_id})
-var sSystemInstanceSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSystemInstanceSummary_arn})
-var sSystemInstanceSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSystemInstanceDeploymentStatus, Members: &mSystemInstanceDeploymentStatus, Type: smithy.ShapeTypeEnum, Ext: &eSystemInstanceSummary_status})
-var sSystemInstanceSummary_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &iDeploymentTarget, Members: &mDeploymentTarget, Type: smithy.ShapeTypeEnum, Ext: &eSystemInstanceSummary_target})
-var sSystemInstanceSummary_greengrassGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "greengrassGroupName", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eSystemInstanceSummary_greengrassGroupName})
-var sSystemInstanceSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSystemInstanceSummary_createdAt})
-var sSystemInstanceSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSystemInstanceSummary_updatedAt})
-var sSystemInstanceSummary_greengrassGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "greengrassGroupId", ID: &i_GreengrassGroupId, Type: smithy.ShapeTypeString, Ext: &eSystemInstanceSummary_greengrassGroupId})
-var sSystemInstanceSummary_greengrassGroupVersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "greengrassGroupVersionId", ID: &i_GreengrassGroupVersionId, Type: smithy.ShapeTypeString, Ext: &eSystemInstanceSummary_greengrassGroupVersionId})
-var sSystemTemplateDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemTemplateDescription, Members: &mSystemTemplateDescription, Type: smithy.ShapeTypeStructure, Ext: &eSystemTemplateDescription})
-var sSystemTemplateDescription_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iSystemTemplateSummary, Members: &mSystemTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &eSystemTemplateDescription_summary})
-var sSystemTemplateDescription_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iDefinitionDocument, Members: &mDefinitionDocument, Type: smithy.ShapeTypeStructure, Ext: &eSystemTemplateDescription_definition})
-var sSystemTemplateDescription_validatedNamespaceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validatedNamespaceVersion", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eSystemTemplateDescription_validatedNamespaceVersion})
-var sSystemTemplateFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemTemplateFilter, Members: &mSystemTemplateFilter, Type: smithy.ShapeTypeStructure, Ext: &eSystemTemplateFilter})
-var sSystemTemplateFilter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &iSystemTemplateFilterName, Members: &mSystemTemplateFilterName, Type: smithy.ShapeTypeEnum, Ext: &eSystemTemplateFilter_name})
-var sSystemTemplateFilter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_SystemTemplateFilterValues, Members: &m_SystemTemplateFilterValues, Type: smithy.ShapeTypeList, Ext: &eSystemTemplateFilter_value})
-var sSystemTemplateFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemTemplateFilterName, Members: &mSystemTemplateFilterName, Type: smithy.ShapeTypeEnum, Ext: &eSystemTemplateFilterName})
-var sSystemTemplateFilterName_FLOW_TEMPLATE_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FLOW_TEMPLATE_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSystemTemplateFilterName_FLOW_TEMPLATE_ID})
-var s_SystemTemplateFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SystemTemplateFilters, Members: &m_SystemTemplateFilters, Type: smithy.ShapeTypeList, Ext: &e_SystemTemplateFilters})
-var s_SystemTemplateFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSystemTemplateFilter, Members: &mSystemTemplateFilter, Type: smithy.ShapeTypeStructure, Ext: &e_SystemTemplateFilters_member})
-var s_SystemTemplateFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SystemTemplateFilterValue, Type: smithy.ShapeTypeString, Ext: &e_SystemTemplateFilterValue})
-var s_SystemTemplateFilterValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SystemTemplateFilterValues, Members: &m_SystemTemplateFilterValues, Type: smithy.ShapeTypeList, Ext: &e_SystemTemplateFilterValues})
-var s_SystemTemplateFilterValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SystemTemplateFilterValue, Type: smithy.ShapeTypeString, Ext: &e_SystemTemplateFilterValues_member})
-var s_SystemTemplateSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SystemTemplateSummaries, Members: &m_SystemTemplateSummaries, Type: smithy.ShapeTypeList, Ext: &e_SystemTemplateSummaries})
-var s_SystemTemplateSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSystemTemplateSummary, Members: &mSystemTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SystemTemplateSummaries_member})
-var sSystemTemplateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemTemplateSummary, Members: &mSystemTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &eSystemTemplateSummary})
-var sSystemTemplateSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eSystemTemplateSummary_id})
-var sSystemTemplateSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSystemTemplateSummary_arn})
-var sSystemTemplateSummary_revisionNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionNumber", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eSystemTemplateSummary_revisionNumber})
-var sSystemTemplateSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSystemTemplateSummary_createdAt})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThing, Members: &mThing, Type: smithy.ShapeTypeStructure, Ext: &eThing})
-var sThing_thingArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thingArn", ID: &i_ThingArn, Type: smithy.ShapeTypeString, Ext: &eThing_thingArn})
-var sThing_thingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thingName", ID: &i_ThingName, Type: smithy.ShapeTypeString, Ext: &eThing_thingName})
-var s_ThingArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThingArn, Type: smithy.ShapeTypeString, Ext: &e_ThingArn})
-var s_ThingName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThingName, Type: smithy.ShapeTypeString, Ext: &e_ThingName})
-var s_Things = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Things, Members: &m_Things, Type: smithy.ShapeTypeList, Ext: &e_Things})
-var s_Things_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iThing, Members: &mThing, Type: smithy.ShapeTypeStructure, Ext: &e_Things_member})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_UploadId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &e_UploadId})
-var sUploadStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadStatus, Members: &mUploadStatus, Type: smithy.ShapeTypeEnum, Ext: &eUploadStatus})
-var sUploadStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUploadStatus_IN_PROGRESS})
-var sUploadStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUploadStatus_SUCCEEDED})
-var sUploadStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUploadStatus_FAILED})
-var s_Urn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &e_Urn})
-var s_Urns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Urns, Members: &m_Urns, Type: smithy.ShapeTypeList, Ext: &e_Urns})
-var s_Urns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &e_Urns_member})
-var s_Version = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &e_Version})
-var sAssociateEntityToThingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateEntityToThingRequest, Members: &mAssociateEntityToThingRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateEntityToThingRequest})
-var sAssociateEntityToThingRequest_thingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thingName", ID: &i_ThingName, Type: smithy.ShapeTypeString, Ext: &eAssociateEntityToThingRequest_thingName})
-var sAssociateEntityToThingRequest_entityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityId", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eAssociateEntityToThingRequest_entityId})
-var sAssociateEntityToThingRequest_namespaceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceVersion", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eAssociateEntityToThingRequest_namespaceVersion})
-var sAssociateEntityToThingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateEntityToThingResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateEntityToThingResponse})
-var sCreateFlowTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFlowTemplateRequest, Members: &mCreateFlowTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateFlowTemplateRequest})
-var sCreateFlowTemplateRequest_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iDefinitionDocument, Members: &mDefinitionDocument, Type: smithy.ShapeTypeStructure, Ext: &eCreateFlowTemplateRequest_definition})
-var sCreateFlowTemplateRequest_compatibleNamespaceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compatibleNamespaceVersion", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eCreateFlowTemplateRequest_compatibleNamespaceVersion})
-var sCreateFlowTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFlowTemplateResponse, Members: &mCreateFlowTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateFlowTemplateResponse})
-var sCreateFlowTemplateResponse_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iFlowTemplateSummary, Members: &mFlowTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &eCreateFlowTemplateResponse_summary})
-var sCreateSystemInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSystemInstanceRequest, Members: &mCreateSystemInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSystemInstanceRequest})
-var sCreateSystemInstanceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateSystemInstanceRequest_tags})
-var sCreateSystemInstanceRequest_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iDefinitionDocument, Members: &mDefinitionDocument, Type: smithy.ShapeTypeStructure, Ext: &eCreateSystemInstanceRequest_definition})
-var sCreateSystemInstanceRequest_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &iDeploymentTarget, Members: &mDeploymentTarget, Type: smithy.ShapeTypeEnum, Ext: &eCreateSystemInstanceRequest_target})
-var sCreateSystemInstanceRequest_greengrassGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "greengrassGroupName", ID: &i_GroupName, Type: smithy.ShapeTypeString, Ext: &eCreateSystemInstanceRequest_greengrassGroupName})
-var sCreateSystemInstanceRequest_s3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3BucketName", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eCreateSystemInstanceRequest_s3BucketName})
-var sCreateSystemInstanceRequest_metricsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricsConfiguration", ID: &iMetricsConfiguration, Members: &mMetricsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateSystemInstanceRequest_metricsConfiguration})
-var sCreateSystemInstanceRequest_flowActionsRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowActionsRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateSystemInstanceRequest_flowActionsRoleArn})
-var sCreateSystemInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSystemInstanceResponse, Members: &mCreateSystemInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSystemInstanceResponse})
-var sCreateSystemInstanceResponse_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iSystemInstanceSummary, Members: &mSystemInstanceSummary, Type: smithy.ShapeTypeStructure, Ext: &eCreateSystemInstanceResponse_summary})
-var sCreateSystemTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSystemTemplateRequest, Members: &mCreateSystemTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSystemTemplateRequest})
-var sCreateSystemTemplateRequest_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iDefinitionDocument, Members: &mDefinitionDocument, Type: smithy.ShapeTypeStructure, Ext: &eCreateSystemTemplateRequest_definition})
-var sCreateSystemTemplateRequest_compatibleNamespaceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compatibleNamespaceVersion", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eCreateSystemTemplateRequest_compatibleNamespaceVersion})
-var sCreateSystemTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSystemTemplateResponse, Members: &mCreateSystemTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSystemTemplateResponse})
-var sCreateSystemTemplateResponse_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iSystemTemplateSummary, Members: &mSystemTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &eCreateSystemTemplateResponse_summary})
-var sDeleteFlowTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFlowTemplateRequest, Members: &mDeleteFlowTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFlowTemplateRequest})
-var sDeleteFlowTemplateRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eDeleteFlowTemplateRequest_id})
-var sDeleteFlowTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFlowTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFlowTemplateResponse})
-var sDeleteNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNamespaceRequest})
-var sDeleteNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNamespaceResponse, Members: &mDeleteNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNamespaceResponse})
-var sDeleteNamespaceResponse_namespaceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteNamespaceResponse_namespaceArn})
-var sDeleteNamespaceResponse_namespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceName", ID: &i_NamespaceName, Type: smithy.ShapeTypeString, Ext: &eDeleteNamespaceResponse_namespaceName})
-var sDeleteSystemInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSystemInstanceRequest, Members: &mDeleteSystemInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSystemInstanceRequest})
-var sDeleteSystemInstanceRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eDeleteSystemInstanceRequest_id})
-var sDeleteSystemInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSystemInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSystemInstanceResponse})
-var sDeleteSystemTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSystemTemplateRequest, Members: &mDeleteSystemTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSystemTemplateRequest})
-var sDeleteSystemTemplateRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eDeleteSystemTemplateRequest_id})
-var sDeleteSystemTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSystemTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSystemTemplateResponse})
-var sDeploySystemInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploySystemInstanceRequest, Members: &mDeploySystemInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeploySystemInstanceRequest})
-var sDeploySystemInstanceRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eDeploySystemInstanceRequest_id})
-var sDeploySystemInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploySystemInstanceResponse, Members: &mDeploySystemInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeploySystemInstanceResponse})
-var sDeploySystemInstanceResponse_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iSystemInstanceSummary, Members: &mSystemInstanceSummary, Type: smithy.ShapeTypeStructure, Ext: &eDeploySystemInstanceResponse_summary})
-var sDeploySystemInstanceResponse_greengrassDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "greengrassDeploymentId", ID: &i_GreengrassDeploymentId, Type: smithy.ShapeTypeString, Ext: &eDeploySystemInstanceResponse_greengrassDeploymentId})
-var sDeprecateFlowTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateFlowTemplateRequest, Members: &mDeprecateFlowTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeprecateFlowTemplateRequest})
-var sDeprecateFlowTemplateRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eDeprecateFlowTemplateRequest_id})
-var sDeprecateFlowTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateFlowTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeprecateFlowTemplateResponse})
-var sDeprecateSystemTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateSystemTemplateRequest, Members: &mDeprecateSystemTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeprecateSystemTemplateRequest})
-var sDeprecateSystemTemplateRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eDeprecateSystemTemplateRequest_id})
-var sDeprecateSystemTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeprecateSystemTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeprecateSystemTemplateResponse})
-var sDescribeNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeNamespaceRequest, Members: &mDescribeNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeNamespaceRequest})
-var sDescribeNamespaceRequest_namespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceName", ID: &i_NamespaceName, Type: smithy.ShapeTypeString, Ext: &eDescribeNamespaceRequest_namespaceName})
-var sDescribeNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeNamespaceResponse, Members: &mDescribeNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeNamespaceResponse})
-var sDescribeNamespaceResponse_namespaceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeNamespaceResponse_namespaceArn})
-var sDescribeNamespaceResponse_namespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceName", ID: &i_NamespaceName, Type: smithy.ShapeTypeString, Ext: &eDescribeNamespaceResponse_namespaceName})
-var sDescribeNamespaceResponse_trackingNamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trackingNamespaceName", ID: &i_NamespaceName, Type: smithy.ShapeTypeString, Ext: &eDescribeNamespaceResponse_trackingNamespaceName})
-var sDescribeNamespaceResponse_trackingNamespaceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trackingNamespaceVersion", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eDescribeNamespaceResponse_trackingNamespaceVersion})
-var sDescribeNamespaceResponse_namespaceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceVersion", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eDescribeNamespaceResponse_namespaceVersion})
-var sDissociateEntityFromThingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDissociateEntityFromThingRequest, Members: &mDissociateEntityFromThingRequest, Type: smithy.ShapeTypeStructure, Ext: &eDissociateEntityFromThingRequest})
-var sDissociateEntityFromThingRequest_thingName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thingName", ID: &i_ThingName, Type: smithy.ShapeTypeString, Ext: &eDissociateEntityFromThingRequest_thingName})
-var sDissociateEntityFromThingRequest_entityType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityType", ID: &iEntityType, Members: &mEntityType, Type: smithy.ShapeTypeEnum, Ext: &eDissociateEntityFromThingRequest_entityType})
-var sDissociateEntityFromThingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDissociateEntityFromThingResponse, Type: smithy.ShapeTypeStructure, Ext: &eDissociateEntityFromThingResponse})
-var sGetEntitiesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEntitiesRequest, Members: &mGetEntitiesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEntitiesRequest})
-var sGetEntitiesRequest_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_Urns, Members: &m_Urns, Type: smithy.ShapeTypeList, Ext: &eGetEntitiesRequest_ids})
-var sGetEntitiesRequest_namespaceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceVersion", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eGetEntitiesRequest_namespaceVersion})
-var sGetEntitiesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEntitiesResponse, Members: &mGetEntitiesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEntitiesResponse})
-var sGetEntitiesResponse_descriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "descriptions", ID: &i_EntityDescriptions, Members: &m_EntityDescriptions, Type: smithy.ShapeTypeList, Ext: &eGetEntitiesResponse_descriptions})
-var sGetFlowTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFlowTemplateRequest, Members: &mGetFlowTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFlowTemplateRequest})
-var sGetFlowTemplateRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eGetFlowTemplateRequest_id})
-var sGetFlowTemplateRequest_revisionNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionNumber", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eGetFlowTemplateRequest_revisionNumber})
-var sGetFlowTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFlowTemplateResponse, Members: &mGetFlowTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFlowTemplateResponse})
-var sGetFlowTemplateResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &iFlowTemplateDescription, Members: &mFlowTemplateDescription, Type: smithy.ShapeTypeStructure, Ext: &eGetFlowTemplateResponse_description})
-var sGetFlowTemplateRevisionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFlowTemplateRevisionsRequest, Members: &mGetFlowTemplateRevisionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFlowTemplateRevisionsRequest})
-var sGetFlowTemplateRevisionsRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eGetFlowTemplateRevisionsRequest_id})
-var sGetFlowTemplateRevisionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetFlowTemplateRevisionsRequest_nextToken})
-var sGetFlowTemplateRevisionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetFlowTemplateRevisionsRequest_maxResults})
-var sGetFlowTemplateRevisionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFlowTemplateRevisionsResponse, Members: &mGetFlowTemplateRevisionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFlowTemplateRevisionsResponse})
-var sGetFlowTemplateRevisionsResponse_summaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summaries", ID: &i_FlowTemplateSummaries, Members: &m_FlowTemplateSummaries, Type: smithy.ShapeTypeList, Ext: &eGetFlowTemplateRevisionsResponse_summaries})
-var sGetFlowTemplateRevisionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetFlowTemplateRevisionsResponse_nextToken})
-var sGetNamespaceDeletionStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNamespaceDeletionStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetNamespaceDeletionStatusRequest})
-var sGetNamespaceDeletionStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNamespaceDeletionStatusResponse, Members: &mGetNamespaceDeletionStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetNamespaceDeletionStatusResponse})
-var sGetNamespaceDeletionStatusResponse_namespaceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetNamespaceDeletionStatusResponse_namespaceArn})
-var sGetNamespaceDeletionStatusResponse_namespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceName", ID: &i_NamespaceName, Type: smithy.ShapeTypeString, Ext: &eGetNamespaceDeletionStatusResponse_namespaceName})
-var sGetNamespaceDeletionStatusResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iNamespaceDeletionStatus, Members: &mNamespaceDeletionStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetNamespaceDeletionStatusResponse_status})
-var sGetNamespaceDeletionStatusResponse_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &iNamespaceDeletionStatusErrorCodes, Members: &mNamespaceDeletionStatusErrorCodes, Type: smithy.ShapeTypeEnum, Ext: &eGetNamespaceDeletionStatusResponse_errorCode})
-var sGetNamespaceDeletionStatusResponse_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetNamespaceDeletionStatusResponse_errorMessage})
-var sGetSystemInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystemInstanceRequest, Members: &mGetSystemInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSystemInstanceRequest})
-var sGetSystemInstanceRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eGetSystemInstanceRequest_id})
-var sGetSystemInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystemInstanceResponse, Members: &mGetSystemInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSystemInstanceResponse})
-var sGetSystemInstanceResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &iSystemInstanceDescription, Members: &mSystemInstanceDescription, Type: smithy.ShapeTypeStructure, Ext: &eGetSystemInstanceResponse_description})
-var sGetSystemTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystemTemplateRequest, Members: &mGetSystemTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSystemTemplateRequest})
-var sGetSystemTemplateRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eGetSystemTemplateRequest_id})
-var sGetSystemTemplateRequest_revisionNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionNumber", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eGetSystemTemplateRequest_revisionNumber})
-var sGetSystemTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystemTemplateResponse, Members: &mGetSystemTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSystemTemplateResponse})
-var sGetSystemTemplateResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &iSystemTemplateDescription, Members: &mSystemTemplateDescription, Type: smithy.ShapeTypeStructure, Ext: &eGetSystemTemplateResponse_description})
-var sGetSystemTemplateRevisionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystemTemplateRevisionsRequest, Members: &mGetSystemTemplateRevisionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSystemTemplateRevisionsRequest})
-var sGetSystemTemplateRevisionsRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eGetSystemTemplateRevisionsRequest_id})
-var sGetSystemTemplateRevisionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetSystemTemplateRevisionsRequest_nextToken})
-var sGetSystemTemplateRevisionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetSystemTemplateRevisionsRequest_maxResults})
-var sGetSystemTemplateRevisionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystemTemplateRevisionsResponse, Members: &mGetSystemTemplateRevisionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSystemTemplateRevisionsResponse})
-var sGetSystemTemplateRevisionsResponse_summaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summaries", ID: &i_SystemTemplateSummaries, Members: &m_SystemTemplateSummaries, Type: smithy.ShapeTypeList, Ext: &eGetSystemTemplateRevisionsResponse_summaries})
-var sGetSystemTemplateRevisionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetSystemTemplateRevisionsResponse_nextToken})
-var sGetUploadStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUploadStatusRequest, Members: &mGetUploadStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetUploadStatusRequest})
-var sGetUploadStatusRequest_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &eGetUploadStatusRequest_uploadId})
-var sGetUploadStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUploadStatusResponse, Members: &mGetUploadStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetUploadStatusResponse})
-var sGetUploadStatusResponse_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &eGetUploadStatusResponse_uploadId})
-var sGetUploadStatusResponse_uploadStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadStatus", ID: &iUploadStatus, Members: &mUploadStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetUploadStatusResponse_uploadStatus})
-var sGetUploadStatusResponse_namespaceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetUploadStatusResponse_namespaceArn})
-var sGetUploadStatusResponse_namespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceName", ID: &i_NamespaceName, Type: smithy.ShapeTypeString, Ext: &eGetUploadStatusResponse_namespaceName})
-var sGetUploadStatusResponse_namespaceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceVersion", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eGetUploadStatusResponse_namespaceVersion})
-var sGetUploadStatusResponse_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eGetUploadStatusResponse_failureReason})
-var sGetUploadStatusResponse_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetUploadStatusResponse_createdDate})
-var sListFlowExecutionMessagesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFlowExecutionMessagesRequest, Members: &mListFlowExecutionMessagesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListFlowExecutionMessagesRequest})
-var sListFlowExecutionMessagesRequest_flowExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowExecutionId", ID: &i_FlowExecutionId, Type: smithy.ShapeTypeString, Ext: &eListFlowExecutionMessagesRequest_flowExecutionId})
-var sListFlowExecutionMessagesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFlowExecutionMessagesRequest_nextToken})
-var sListFlowExecutionMessagesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListFlowExecutionMessagesRequest_maxResults})
-var sListFlowExecutionMessagesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFlowExecutionMessagesResponse, Members: &mListFlowExecutionMessagesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListFlowExecutionMessagesResponse})
-var sListFlowExecutionMessagesResponse_messages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messages", ID: &i_FlowExecutionMessages, Members: &m_FlowExecutionMessages, Type: smithy.ShapeTypeList, Ext: &eListFlowExecutionMessagesResponse_messages})
-var sListFlowExecutionMessagesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFlowExecutionMessagesResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListTagsForResourceRequest_maxResults})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_nextToken})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_tags})
-var sListTagsForResourceResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceResponse_nextToken})
-var sSearchEntitiesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchEntitiesRequest, Members: &mSearchEntitiesRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchEntitiesRequest})
-var sSearchEntitiesRequest_entityTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityTypes", ID: &i_EntityTypes, Members: &m_EntityTypes, Type: smithy.ShapeTypeList, Ext: &eSearchEntitiesRequest_entityTypes})
-var sSearchEntitiesRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_EntityFilters, Members: &m_EntityFilters, Type: smithy.ShapeTypeList, Ext: &eSearchEntitiesRequest_filters})
-var sSearchEntitiesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchEntitiesRequest_nextToken})
-var sSearchEntitiesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchEntitiesRequest_maxResults})
-var sSearchEntitiesRequest_namespaceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceVersion", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eSearchEntitiesRequest_namespaceVersion})
-var sSearchEntitiesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchEntitiesResponse, Members: &mSearchEntitiesResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchEntitiesResponse})
-var sSearchEntitiesResponse_descriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "descriptions", ID: &i_EntityDescriptions, Members: &m_EntityDescriptions, Type: smithy.ShapeTypeList, Ext: &eSearchEntitiesResponse_descriptions})
-var sSearchEntitiesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchEntitiesResponse_nextToken})
-var sSearchFlowExecutionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchFlowExecutionsRequest, Members: &mSearchFlowExecutionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchFlowExecutionsRequest})
-var sSearchFlowExecutionsRequest_systemInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemInstanceId", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eSearchFlowExecutionsRequest_systemInstanceId})
-var sSearchFlowExecutionsRequest_flowExecutionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flowExecutionId", ID: &i_FlowExecutionId, Type: smithy.ShapeTypeString, Ext: &eSearchFlowExecutionsRequest_flowExecutionId})
-var sSearchFlowExecutionsRequest_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSearchFlowExecutionsRequest_startTime})
-var sSearchFlowExecutionsRequest_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSearchFlowExecutionsRequest_endTime})
-var sSearchFlowExecutionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchFlowExecutionsRequest_nextToken})
-var sSearchFlowExecutionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchFlowExecutionsRequest_maxResults})
-var sSearchFlowExecutionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchFlowExecutionsResponse, Members: &mSearchFlowExecutionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchFlowExecutionsResponse})
-var sSearchFlowExecutionsResponse_summaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summaries", ID: &i_FlowExecutionSummaries, Members: &m_FlowExecutionSummaries, Type: smithy.ShapeTypeList, Ext: &eSearchFlowExecutionsResponse_summaries})
-var sSearchFlowExecutionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchFlowExecutionsResponse_nextToken})
-var sSearchFlowTemplatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchFlowTemplatesRequest, Members: &mSearchFlowTemplatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchFlowTemplatesRequest})
-var sSearchFlowTemplatesRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_FlowTemplateFilters, Members: &m_FlowTemplateFilters, Type: smithy.ShapeTypeList, Ext: &eSearchFlowTemplatesRequest_filters})
-var sSearchFlowTemplatesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchFlowTemplatesRequest_nextToken})
-var sSearchFlowTemplatesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchFlowTemplatesRequest_maxResults})
-var sSearchFlowTemplatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchFlowTemplatesResponse, Members: &mSearchFlowTemplatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchFlowTemplatesResponse})
-var sSearchFlowTemplatesResponse_summaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summaries", ID: &i_FlowTemplateSummaries, Members: &m_FlowTemplateSummaries, Type: smithy.ShapeTypeList, Ext: &eSearchFlowTemplatesResponse_summaries})
-var sSearchFlowTemplatesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchFlowTemplatesResponse_nextToken})
-var sSearchSystemInstancesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSystemInstancesRequest, Members: &mSearchSystemInstancesRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchSystemInstancesRequest})
-var sSearchSystemInstancesRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_SystemInstanceFilters, Members: &m_SystemInstanceFilters, Type: smithy.ShapeTypeList, Ext: &eSearchSystemInstancesRequest_filters})
-var sSearchSystemInstancesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchSystemInstancesRequest_nextToken})
-var sSearchSystemInstancesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchSystemInstancesRequest_maxResults})
-var sSearchSystemInstancesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSystemInstancesResponse, Members: &mSearchSystemInstancesResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchSystemInstancesResponse})
-var sSearchSystemInstancesResponse_summaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summaries", ID: &i_SystemInstanceSummaries, Members: &m_SystemInstanceSummaries, Type: smithy.ShapeTypeList, Ext: &eSearchSystemInstancesResponse_summaries})
-var sSearchSystemInstancesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchSystemInstancesResponse_nextToken})
-var sSearchSystemTemplatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSystemTemplatesRequest, Members: &mSearchSystemTemplatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchSystemTemplatesRequest})
-var sSearchSystemTemplatesRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_SystemTemplateFilters, Members: &m_SystemTemplateFilters, Type: smithy.ShapeTypeList, Ext: &eSearchSystemTemplatesRequest_filters})
-var sSearchSystemTemplatesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchSystemTemplatesRequest_nextToken})
-var sSearchSystemTemplatesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchSystemTemplatesRequest_maxResults})
-var sSearchSystemTemplatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSystemTemplatesResponse, Members: &mSearchSystemTemplatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchSystemTemplatesResponse})
-var sSearchSystemTemplatesResponse_summaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summaries", ID: &i_SystemTemplateSummaries, Members: &m_SystemTemplateSummaries, Type: smithy.ShapeTypeList, Ext: &eSearchSystemTemplatesResponse_summaries})
-var sSearchSystemTemplatesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchSystemTemplatesResponse_nextToken})
-var sSearchThingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchThingsRequest, Members: &mSearchThingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchThingsRequest})
-var sSearchThingsRequest_entityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entityId", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eSearchThingsRequest_entityId})
-var sSearchThingsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchThingsRequest_nextToken})
-var sSearchThingsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchThingsRequest_maxResults})
-var sSearchThingsRequest_namespaceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceVersion", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eSearchThingsRequest_namespaceVersion})
-var sSearchThingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchThingsResponse, Members: &mSearchThingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchThingsResponse})
-var sSearchThingsResponse_things = smithy.NewStaticSchema(smithy.StaticSchema{Member: "things", ID: &i_Things, Members: &m_Things, Type: smithy.ShapeTypeList, Ext: &eSearchThingsResponse_things})
-var sSearchThingsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchThingsResponse_nextToken})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUndeploySystemInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUndeploySystemInstanceRequest, Members: &mUndeploySystemInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUndeploySystemInstanceRequest})
-var sUndeploySystemInstanceRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eUndeploySystemInstanceRequest_id})
-var sUndeploySystemInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUndeploySystemInstanceResponse, Members: &mUndeploySystemInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUndeploySystemInstanceResponse})
-var sUndeploySystemInstanceResponse_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iSystemInstanceSummary, Members: &mSystemInstanceSummary, Type: smithy.ShapeTypeStructure, Ext: &eUndeploySystemInstanceResponse_summary})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateFlowTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFlowTemplateRequest, Members: &mUpdateFlowTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFlowTemplateRequest})
-var sUpdateFlowTemplateRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eUpdateFlowTemplateRequest_id})
-var sUpdateFlowTemplateRequest_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iDefinitionDocument, Members: &mDefinitionDocument, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFlowTemplateRequest_definition})
-var sUpdateFlowTemplateRequest_compatibleNamespaceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compatibleNamespaceVersion", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eUpdateFlowTemplateRequest_compatibleNamespaceVersion})
-var sUpdateFlowTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFlowTemplateResponse, Members: &mUpdateFlowTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFlowTemplateResponse})
-var sUpdateFlowTemplateResponse_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iFlowTemplateSummary, Members: &mFlowTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFlowTemplateResponse_summary})
-var sUpdateSystemTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSystemTemplateRequest, Members: &mUpdateSystemTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSystemTemplateRequest})
-var sUpdateSystemTemplateRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_Urn, Type: smithy.ShapeTypeString, Ext: &eUpdateSystemTemplateRequest_id})
-var sUpdateSystemTemplateRequest_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iDefinitionDocument, Members: &mDefinitionDocument, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSystemTemplateRequest_definition})
-var sUpdateSystemTemplateRequest_compatibleNamespaceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compatibleNamespaceVersion", ID: &i_Version, Type: smithy.ShapeTypeLong, Ext: &eUpdateSystemTemplateRequest_compatibleNamespaceVersion})
-var sUpdateSystemTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSystemTemplateResponse, Members: &mUpdateSystemTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSystemTemplateResponse})
-var sUpdateSystemTemplateResponse_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iSystemTemplateSummary, Members: &mSystemTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSystemTemplateResponse_summary})
-var sUploadEntityDefinitionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadEntityDefinitionsRequest, Members: &mUploadEntityDefinitionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUploadEntityDefinitionsRequest})
-var sUploadEntityDefinitionsRequest_document = smithy.NewStaticSchema(smithy.StaticSchema{Member: "document", ID: &iDefinitionDocument, Members: &mDefinitionDocument, Type: smithy.ShapeTypeStructure, Ext: &eUploadEntityDefinitionsRequest_document})
-var sUploadEntityDefinitionsRequest_syncWithPublicNamespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "syncWithPublicNamespace", ID: &i_SyncWithPublicNamespace, Type: smithy.ShapeTypeBoolean, Ext: &eUploadEntityDefinitionsRequest_syncWithPublicNamespace})
-var sUploadEntityDefinitionsRequest_deprecateExistingEntities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deprecateExistingEntities", ID: &i_DeprecateExistingEntities, Type: smithy.ShapeTypeBoolean, Ext: &eUploadEntityDefinitionsRequest_deprecateExistingEntities})
-var sUploadEntityDefinitionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadEntityDefinitionsResponse, Members: &mUploadEntityDefinitionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUploadEntityDefinitionsResponse})
-var sUploadEntityDefinitionsResponse_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_UploadId, Type: smithy.ShapeTypeString, Ext: &eUploadEntityDefinitionsResponse_uploadId})
-
-var AssociateEntityToThing = &sAssociateEntityToThing
-
-var CreateFlowTemplate = &sCreateFlowTemplate
-
-var CreateSystemInstance = &sCreateSystemInstance
-
-var CreateSystemTemplate = &sCreateSystemTemplate
-
-var DeleteFlowTemplate = &sDeleteFlowTemplate
-
-var DeleteNamespace = &sDeleteNamespace
-
-var DeleteSystemInstance = &sDeleteSystemInstance
-
-var DeleteSystemTemplate = &sDeleteSystemTemplate
-
-var DeploySystemInstance = &sDeploySystemInstance
-
-var DeprecateFlowTemplate = &sDeprecateFlowTemplate
-
-var DeprecateSystemTemplate = &sDeprecateSystemTemplate
-
-var DescribeNamespace = &sDescribeNamespace
-
-var DissociateEntityFromThing = &sDissociateEntityFromThing
-
-var GetEntities = &sGetEntities
-
-var GetFlowTemplate = &sGetFlowTemplate
-
-var GetFlowTemplateRevisions = &sGetFlowTemplateRevisions
-
-var GetNamespaceDeletionStatus = &sGetNamespaceDeletionStatus
-
-var GetSystemInstance = &sGetSystemInstance
-
-var GetSystemTemplate = &sGetSystemTemplate
-
-var GetSystemTemplateRevisions = &sGetSystemTemplateRevisions
-
-var GetUploadStatus = &sGetUploadStatus
-
-var ListFlowExecutionMessages = &sListFlowExecutionMessages
-
-var ListTagsForResource = &sListTagsForResource
-
-var SearchEntities = &sSearchEntities
-
-var SearchFlowExecutions = &sSearchFlowExecutions
-
-var SearchFlowTemplates = &sSearchFlowTemplates
-
-var SearchSystemInstances = &sSearchSystemInstances
-
-var SearchSystemTemplates = &sSearchSystemTemplates
-
-var SearchThings = &sSearchThings
-
-var TagResource = &sTagResource
-
-var UndeploySystemInstance = &sUndeploySystemInstance
-
-var UntagResource = &sUntagResource
-
-var UpdateFlowTemplate = &sUpdateFlowTemplate
-
-var UpdateSystemTemplate = &sUpdateSystemTemplate
-
-var UploadEntityDefinitions = &sUploadEntityDefinitions
-
-var _IotThingsGraphFrontEndService = &s_IotThingsGraphFrontEndService
-
-var _Arn = &s_Arn
-
-var DefinitionDocument = &sDefinitionDocument
-var DefinitionDocument_language = &sDefinitionDocument_language
-var DefinitionDocument_text = &sDefinitionDocument_text
-
-var DefinitionLanguage = &sDefinitionLanguage
-var DefinitionLanguage_GRAPHQL = &sDefinitionLanguage_GRAPHQL
-
-var _DefinitionText = &s_DefinitionText
-
-var DependencyRevision = &sDependencyRevision
-var DependencyRevision_id = &sDependencyRevision_id
-var DependencyRevision_revisionNumber = &sDependencyRevision_revisionNumber
-
-var _DependencyRevisions = &s_DependencyRevisions
-var _DependencyRevisions_member = &s_DependencyRevisions_member
-
-var DeploymentTarget = &sDeploymentTarget
-var DeploymentTarget_GREENGRASS = &sDeploymentTarget_GREENGRASS
-var DeploymentTarget_CLOUD = &sDeploymentTarget_CLOUD
-
-var _DeprecateExistingEntities = &s_DeprecateExistingEntities
-
-var _Enabled = &s_Enabled
-
-var EntityDescription = &sEntityDescription
-var EntityDescription_id = &sEntityDescription_id
-var EntityDescription_arn = &sEntityDescription_arn
-var EntityDescription_type = &sEntityDescription_type
-var EntityDescription_createdAt = &sEntityDescription_createdAt
-var EntityDescription_definition = &sEntityDescription_definition
-
-var _EntityDescriptions = &s_EntityDescriptions
-var _EntityDescriptions_member = &s_EntityDescriptions_member
-
-var EntityFilter = &sEntityFilter
-var EntityFilter_name = &sEntityFilter_name
-var EntityFilter_value = &sEntityFilter_value
-
-var EntityFilterName = &sEntityFilterName
-var EntityFilterName_NAME = &sEntityFilterName_NAME
-var EntityFilterName_NAMESPACE = &sEntityFilterName_NAMESPACE
-var EntityFilterName_SEMANTIC_TYPE_PATH = &sEntityFilterName_SEMANTIC_TYPE_PATH
-var EntityFilterName_REFERENCED_ENTITY_ID = &sEntityFilterName_REFERENCED_ENTITY_ID
-
-var _EntityFilters = &s_EntityFilters
-var _EntityFilters_member = &s_EntityFilters_member
-
-var _EntityFilterValue = &s_EntityFilterValue
-
-var _EntityFilterValues = &s_EntityFilterValues
-var _EntityFilterValues_member = &s_EntityFilterValues_member
-
-var EntityType = &sEntityType
-var EntityType_DEVICE = &sEntityType_DEVICE
-var EntityType_SERVICE = &sEntityType_SERVICE
-var EntityType_DEVICE_MODEL = &sEntityType_DEVICE_MODEL
-var EntityType_CAPABILITY = &sEntityType_CAPABILITY
-var EntityType_STATE = &sEntityType_STATE
-var EntityType_ACTION = &sEntityType_ACTION
-var EntityType_EVENT = &sEntityType_EVENT
-var EntityType_PROPERTY = &sEntityType_PROPERTY
-var EntityType_MAPPING = &sEntityType_MAPPING
-var EntityType_ENUM = &sEntityType_ENUM
-
-var _EntityTypes = &s_EntityTypes
-var _EntityTypes_member = &s_EntityTypes_member
-
-var _ErrorMessage = &s_ErrorMessage
-
-var FlowExecutionEventType = &sFlowExecutionEventType
-var FlowExecutionEventType_EXECUTION_STARTED = &sFlowExecutionEventType_EXECUTION_STARTED
-var FlowExecutionEventType_EXECUTION_FAILED = &sFlowExecutionEventType_EXECUTION_FAILED
-var FlowExecutionEventType_EXECUTION_ABORTED = &sFlowExecutionEventType_EXECUTION_ABORTED
-var FlowExecutionEventType_EXECUTION_SUCCEEDED = &sFlowExecutionEventType_EXECUTION_SUCCEEDED
-var FlowExecutionEventType_STEP_STARTED = &sFlowExecutionEventType_STEP_STARTED
-var FlowExecutionEventType_STEP_FAILED = &sFlowExecutionEventType_STEP_FAILED
-var FlowExecutionEventType_STEP_SUCCEEDED = &sFlowExecutionEventType_STEP_SUCCEEDED
-var FlowExecutionEventType_ACTIVITY_SCHEDULED = &sFlowExecutionEventType_ACTIVITY_SCHEDULED
-var FlowExecutionEventType_ACTIVITY_STARTED = &sFlowExecutionEventType_ACTIVITY_STARTED
-var FlowExecutionEventType_ACTIVITY_FAILED = &sFlowExecutionEventType_ACTIVITY_FAILED
-var FlowExecutionEventType_ACTIVITY_SUCCEEDED = &sFlowExecutionEventType_ACTIVITY_SUCCEEDED
-var FlowExecutionEventType_START_FLOW_EXECUTION_TASK = &sFlowExecutionEventType_START_FLOW_EXECUTION_TASK
-var FlowExecutionEventType_SCHEDULE_NEXT_READY_STEPS_TASK = &sFlowExecutionEventType_SCHEDULE_NEXT_READY_STEPS_TASK
-var FlowExecutionEventType_THING_ACTION_TASK = &sFlowExecutionEventType_THING_ACTION_TASK
-var FlowExecutionEventType_THING_ACTION_TASK_FAILED = &sFlowExecutionEventType_THING_ACTION_TASK_FAILED
-var FlowExecutionEventType_THING_ACTION_TASK_SUCCEEDED = &sFlowExecutionEventType_THING_ACTION_TASK_SUCCEEDED
-var FlowExecutionEventType_ACKNOWLEDGE_TASK_MESSAGE = &sFlowExecutionEventType_ACKNOWLEDGE_TASK_MESSAGE
-
-var _FlowExecutionId = &s_FlowExecutionId
-
-var FlowExecutionMessage = &sFlowExecutionMessage
-var FlowExecutionMessage_messageId = &sFlowExecutionMessage_messageId
-var FlowExecutionMessage_eventType = &sFlowExecutionMessage_eventType
-var FlowExecutionMessage_timestamp = &sFlowExecutionMessage_timestamp
-var FlowExecutionMessage_payload = &sFlowExecutionMessage_payload
-
-var _FlowExecutionMessageId = &s_FlowExecutionMessageId
-
-var _FlowExecutionMessagePayload = &s_FlowExecutionMessagePayload
-
-var _FlowExecutionMessages = &s_FlowExecutionMessages
-var _FlowExecutionMessages_member = &s_FlowExecutionMessages_member
-
-var FlowExecutionStatus = &sFlowExecutionStatus
-var FlowExecutionStatus_RUNNING = &sFlowExecutionStatus_RUNNING
-var FlowExecutionStatus_ABORTED = &sFlowExecutionStatus_ABORTED
-var FlowExecutionStatus_SUCCEEDED = &sFlowExecutionStatus_SUCCEEDED
-var FlowExecutionStatus_FAILED = &sFlowExecutionStatus_FAILED
-
-var _FlowExecutionSummaries = &s_FlowExecutionSummaries
-var _FlowExecutionSummaries_member = &s_FlowExecutionSummaries_member
-
-var FlowExecutionSummary = &sFlowExecutionSummary
-var FlowExecutionSummary_flowExecutionId = &sFlowExecutionSummary_flowExecutionId
-var FlowExecutionSummary_status = &sFlowExecutionSummary_status
-var FlowExecutionSummary_systemInstanceId = &sFlowExecutionSummary_systemInstanceId
-var FlowExecutionSummary_flowTemplateId = &sFlowExecutionSummary_flowTemplateId
-var FlowExecutionSummary_createdAt = &sFlowExecutionSummary_createdAt
-var FlowExecutionSummary_updatedAt = &sFlowExecutionSummary_updatedAt
-
-var FlowTemplateDescription = &sFlowTemplateDescription
-var FlowTemplateDescription_summary = &sFlowTemplateDescription_summary
-var FlowTemplateDescription_definition = &sFlowTemplateDescription_definition
-var FlowTemplateDescription_validatedNamespaceVersion = &sFlowTemplateDescription_validatedNamespaceVersion
-
-var FlowTemplateFilter = &sFlowTemplateFilter
-var FlowTemplateFilter_name = &sFlowTemplateFilter_name
-var FlowTemplateFilter_value = &sFlowTemplateFilter_value
-
-var FlowTemplateFilterName = &sFlowTemplateFilterName
-var FlowTemplateFilterName_DEVICE_MODEL_ID = &sFlowTemplateFilterName_DEVICE_MODEL_ID
-
-var _FlowTemplateFilters = &s_FlowTemplateFilters
-var _FlowTemplateFilters_member = &s_FlowTemplateFilters_member
-
-var _FlowTemplateFilterValue = &s_FlowTemplateFilterValue
-
-var _FlowTemplateFilterValues = &s_FlowTemplateFilterValues
-var _FlowTemplateFilterValues_member = &s_FlowTemplateFilterValues_member
-
-var _FlowTemplateSummaries = &s_FlowTemplateSummaries
-var _FlowTemplateSummaries_member = &s_FlowTemplateSummaries_member
-
-var FlowTemplateSummary = &sFlowTemplateSummary
-var FlowTemplateSummary_id = &sFlowTemplateSummary_id
-var FlowTemplateSummary_arn = &sFlowTemplateSummary_arn
-var FlowTemplateSummary_revisionNumber = &sFlowTemplateSummary_revisionNumber
-var FlowTemplateSummary_createdAt = &sFlowTemplateSummary_createdAt
-
-var _GreengrassDeploymentId = &s_GreengrassDeploymentId
-
-var _GreengrassGroupId = &s_GreengrassGroupId
-
-var _GreengrassGroupVersionId = &s_GreengrassGroupVersionId
-
-var _GroupName = &s_GroupName
-
-var InternalFailureException = &sInternalFailureException
-var InternalFailureException_message = &sInternalFailureException_message
-
-var InvalidRequestException = &sInvalidRequestException
-var InvalidRequestException_message = &sInvalidRequestException_message
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_message = &sLimitExceededException_message
-
-var _MaxResults = &s_MaxResults
-
-var MetricsConfiguration = &sMetricsConfiguration
-var MetricsConfiguration_cloudMetricEnabled = &sMetricsConfiguration_cloudMetricEnabled
-var MetricsConfiguration_metricRuleRoleArn = &sMetricsConfiguration_metricRuleRoleArn
-
-var NamespaceDeletionStatus = &sNamespaceDeletionStatus
-var NamespaceDeletionStatus_IN_PROGRESS = &sNamespaceDeletionStatus_IN_PROGRESS
-var NamespaceDeletionStatus_SUCCEEDED = &sNamespaceDeletionStatus_SUCCEEDED
-var NamespaceDeletionStatus_FAILED = &sNamespaceDeletionStatus_FAILED
-
-var NamespaceDeletionStatusErrorCodes = &sNamespaceDeletionStatusErrorCodes
-var NamespaceDeletionStatusErrorCodes_VALIDATION_FAILED = &sNamespaceDeletionStatusErrorCodes_VALIDATION_FAILED
-
-var _NamespaceName = &s_NamespaceName
-
-var _NextToken = &s_NextToken
-
-var ResourceAlreadyExistsException = &sResourceAlreadyExistsException
-var ResourceAlreadyExistsException_message = &sResourceAlreadyExistsException_message
-
-var _ResourceArn = &s_ResourceArn
-
-var ResourceInUseException = &sResourceInUseException
-var ResourceInUseException_message = &sResourceInUseException_message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _RoleArn = &s_RoleArn
-
-var _S3BucketName = &s_S3BucketName
-
-var _String = &s_String
-
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
-
-var _SyncWithPublicNamespace = &s_SyncWithPublicNamespace
-
-var SystemInstanceDeploymentStatus = &sSystemInstanceDeploymentStatus
-var SystemInstanceDeploymentStatus_NOT_DEPLOYED = &sSystemInstanceDeploymentStatus_NOT_DEPLOYED
-var SystemInstanceDeploymentStatus_BOOTSTRAP = &sSystemInstanceDeploymentStatus_BOOTSTRAP
-var SystemInstanceDeploymentStatus_DEPLOY_IN_PROGRESS = &sSystemInstanceDeploymentStatus_DEPLOY_IN_PROGRESS
-var SystemInstanceDeploymentStatus_DEPLOYED_IN_TARGET = &sSystemInstanceDeploymentStatus_DEPLOYED_IN_TARGET
-var SystemInstanceDeploymentStatus_UNDEPLOY_IN_PROGRESS = &sSystemInstanceDeploymentStatus_UNDEPLOY_IN_PROGRESS
-var SystemInstanceDeploymentStatus_FAILED = &sSystemInstanceDeploymentStatus_FAILED
-var SystemInstanceDeploymentStatus_PENDING_DELETE = &sSystemInstanceDeploymentStatus_PENDING_DELETE
-var SystemInstanceDeploymentStatus_DELETED_IN_TARGET = &sSystemInstanceDeploymentStatus_DELETED_IN_TARGET
-
-var SystemInstanceDescription = &sSystemInstanceDescription
-var SystemInstanceDescription_summary = &sSystemInstanceDescription_summary
-var SystemInstanceDescription_definition = &sSystemInstanceDescription_definition
-var SystemInstanceDescription_s3BucketName = &sSystemInstanceDescription_s3BucketName
-var SystemInstanceDescription_metricsConfiguration = &sSystemInstanceDescription_metricsConfiguration
-var SystemInstanceDescription_validatedNamespaceVersion = &sSystemInstanceDescription_validatedNamespaceVersion
-var SystemInstanceDescription_validatedDependencyRevisions = &sSystemInstanceDescription_validatedDependencyRevisions
-var SystemInstanceDescription_flowActionsRoleArn = &sSystemInstanceDescription_flowActionsRoleArn
-
-var SystemInstanceFilter = &sSystemInstanceFilter
-var SystemInstanceFilter_name = &sSystemInstanceFilter_name
-var SystemInstanceFilter_value = &sSystemInstanceFilter_value
-
-var SystemInstanceFilterName = &sSystemInstanceFilterName
-var SystemInstanceFilterName_SYSTEM_TEMPLATE_ID = &sSystemInstanceFilterName_SYSTEM_TEMPLATE_ID
-var SystemInstanceFilterName_STATUS = &sSystemInstanceFilterName_STATUS
-var SystemInstanceFilterName_GREENGRASS_GROUP_NAME = &sSystemInstanceFilterName_GREENGRASS_GROUP_NAME
-
-var _SystemInstanceFilters = &s_SystemInstanceFilters
-var _SystemInstanceFilters_member = &s_SystemInstanceFilters_member
-
-var _SystemInstanceFilterValue = &s_SystemInstanceFilterValue
-
-var _SystemInstanceFilterValues = &s_SystemInstanceFilterValues
-var _SystemInstanceFilterValues_member = &s_SystemInstanceFilterValues_member
-
-var _SystemInstanceSummaries = &s_SystemInstanceSummaries
-var _SystemInstanceSummaries_member = &s_SystemInstanceSummaries_member
-
-var SystemInstanceSummary = &sSystemInstanceSummary
-var SystemInstanceSummary_id = &sSystemInstanceSummary_id
-var SystemInstanceSummary_arn = &sSystemInstanceSummary_arn
-var SystemInstanceSummary_status = &sSystemInstanceSummary_status
-var SystemInstanceSummary_target = &sSystemInstanceSummary_target
-var SystemInstanceSummary_greengrassGroupName = &sSystemInstanceSummary_greengrassGroupName
-var SystemInstanceSummary_createdAt = &sSystemInstanceSummary_createdAt
-var SystemInstanceSummary_updatedAt = &sSystemInstanceSummary_updatedAt
-var SystemInstanceSummary_greengrassGroupId = &sSystemInstanceSummary_greengrassGroupId
-var SystemInstanceSummary_greengrassGroupVersionId = &sSystemInstanceSummary_greengrassGroupVersionId
-
-var SystemTemplateDescription = &sSystemTemplateDescription
-var SystemTemplateDescription_summary = &sSystemTemplateDescription_summary
-var SystemTemplateDescription_definition = &sSystemTemplateDescription_definition
-var SystemTemplateDescription_validatedNamespaceVersion = &sSystemTemplateDescription_validatedNamespaceVersion
-
-var SystemTemplateFilter = &sSystemTemplateFilter
-var SystemTemplateFilter_name = &sSystemTemplateFilter_name
-var SystemTemplateFilter_value = &sSystemTemplateFilter_value
-
-var SystemTemplateFilterName = &sSystemTemplateFilterName
-var SystemTemplateFilterName_FLOW_TEMPLATE_ID = &sSystemTemplateFilterName_FLOW_TEMPLATE_ID
-
-var _SystemTemplateFilters = &s_SystemTemplateFilters
-var _SystemTemplateFilters_member = &s_SystemTemplateFilters_member
-
-var _SystemTemplateFilterValue = &s_SystemTemplateFilterValue
-
-var _SystemTemplateFilterValues = &s_SystemTemplateFilterValues
-var _SystemTemplateFilterValues_member = &s_SystemTemplateFilterValues_member
-
-var _SystemTemplateSummaries = &s_SystemTemplateSummaries
-var _SystemTemplateSummaries_member = &s_SystemTemplateSummaries_member
-
-var SystemTemplateSummary = &sSystemTemplateSummary
-var SystemTemplateSummary_id = &sSystemTemplateSummary_id
-var SystemTemplateSummary_arn = &sSystemTemplateSummary_arn
-var SystemTemplateSummary_revisionNumber = &sSystemTemplateSummary_revisionNumber
-var SystemTemplateSummary_createdAt = &sSystemTemplateSummary_createdAt
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var Thing = &sThing
-var Thing_thingArn = &sThing_thingArn
-var Thing_thingName = &sThing_thingName
-
-var _ThingArn = &s_ThingArn
-
-var _ThingName = &s_ThingName
-
-var _Things = &s_Things
-var _Things_member = &s_Things_member
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var _Timestamp = &s_Timestamp
-
-var _UploadId = &s_UploadId
-
-var UploadStatus = &sUploadStatus
-var UploadStatus_IN_PROGRESS = &sUploadStatus_IN_PROGRESS
-var UploadStatus_SUCCEEDED = &sUploadStatus_SUCCEEDED
-var UploadStatus_FAILED = &sUploadStatus_FAILED
-
-var _Urn = &s_Urn
-
-var _Urns = &s_Urns
-var _Urns_member = &s_Urns_member
-
-var _Version = &s_Version
-
-var AssociateEntityToThingRequest = &sAssociateEntityToThingRequest
-var AssociateEntityToThingRequest_thingName = &sAssociateEntityToThingRequest_thingName
-var AssociateEntityToThingRequest_entityId = &sAssociateEntityToThingRequest_entityId
-var AssociateEntityToThingRequest_namespaceVersion = &sAssociateEntityToThingRequest_namespaceVersion
-
-var AssociateEntityToThingResponse = &sAssociateEntityToThingResponse
-
-var CreateFlowTemplateRequest = &sCreateFlowTemplateRequest
-var CreateFlowTemplateRequest_definition = &sCreateFlowTemplateRequest_definition
-var CreateFlowTemplateRequest_compatibleNamespaceVersion = &sCreateFlowTemplateRequest_compatibleNamespaceVersion
-
-var CreateFlowTemplateResponse = &sCreateFlowTemplateResponse
-var CreateFlowTemplateResponse_summary = &sCreateFlowTemplateResponse_summary
-
-var CreateSystemInstanceRequest = &sCreateSystemInstanceRequest
-var CreateSystemInstanceRequest_tags = &sCreateSystemInstanceRequest_tags
-var CreateSystemInstanceRequest_definition = &sCreateSystemInstanceRequest_definition
-var CreateSystemInstanceRequest_target = &sCreateSystemInstanceRequest_target
-var CreateSystemInstanceRequest_greengrassGroupName = &sCreateSystemInstanceRequest_greengrassGroupName
-var CreateSystemInstanceRequest_s3BucketName = &sCreateSystemInstanceRequest_s3BucketName
-var CreateSystemInstanceRequest_metricsConfiguration = &sCreateSystemInstanceRequest_metricsConfiguration
-var CreateSystemInstanceRequest_flowActionsRoleArn = &sCreateSystemInstanceRequest_flowActionsRoleArn
-
-var CreateSystemInstanceResponse = &sCreateSystemInstanceResponse
-var CreateSystemInstanceResponse_summary = &sCreateSystemInstanceResponse_summary
-
-var CreateSystemTemplateRequest = &sCreateSystemTemplateRequest
-var CreateSystemTemplateRequest_definition = &sCreateSystemTemplateRequest_definition
-var CreateSystemTemplateRequest_compatibleNamespaceVersion = &sCreateSystemTemplateRequest_compatibleNamespaceVersion
-
-var CreateSystemTemplateResponse = &sCreateSystemTemplateResponse
-var CreateSystemTemplateResponse_summary = &sCreateSystemTemplateResponse_summary
-
-var DeleteFlowTemplateRequest = &sDeleteFlowTemplateRequest
-var DeleteFlowTemplateRequest_id = &sDeleteFlowTemplateRequest_id
-
-var DeleteFlowTemplateResponse = &sDeleteFlowTemplateResponse
-
-var DeleteNamespaceRequest = &sDeleteNamespaceRequest
-
-var DeleteNamespaceResponse = &sDeleteNamespaceResponse
-var DeleteNamespaceResponse_namespaceArn = &sDeleteNamespaceResponse_namespaceArn
-var DeleteNamespaceResponse_namespaceName = &sDeleteNamespaceResponse_namespaceName
-
-var DeleteSystemInstanceRequest = &sDeleteSystemInstanceRequest
-var DeleteSystemInstanceRequest_id = &sDeleteSystemInstanceRequest_id
-
-var DeleteSystemInstanceResponse = &sDeleteSystemInstanceResponse
-
-var DeleteSystemTemplateRequest = &sDeleteSystemTemplateRequest
-var DeleteSystemTemplateRequest_id = &sDeleteSystemTemplateRequest_id
-
-var DeleteSystemTemplateResponse = &sDeleteSystemTemplateResponse
-
-var DeploySystemInstanceRequest = &sDeploySystemInstanceRequest
-var DeploySystemInstanceRequest_id = &sDeploySystemInstanceRequest_id
-
-var DeploySystemInstanceResponse = &sDeploySystemInstanceResponse
-var DeploySystemInstanceResponse_summary = &sDeploySystemInstanceResponse_summary
-var DeploySystemInstanceResponse_greengrassDeploymentId = &sDeploySystemInstanceResponse_greengrassDeploymentId
-
-var DeprecateFlowTemplateRequest = &sDeprecateFlowTemplateRequest
-var DeprecateFlowTemplateRequest_id = &sDeprecateFlowTemplateRequest_id
-
-var DeprecateFlowTemplateResponse = &sDeprecateFlowTemplateResponse
-
-var DeprecateSystemTemplateRequest = &sDeprecateSystemTemplateRequest
-var DeprecateSystemTemplateRequest_id = &sDeprecateSystemTemplateRequest_id
-
-var DeprecateSystemTemplateResponse = &sDeprecateSystemTemplateResponse
-
-var DescribeNamespaceRequest = &sDescribeNamespaceRequest
-var DescribeNamespaceRequest_namespaceName = &sDescribeNamespaceRequest_namespaceName
-
-var DescribeNamespaceResponse = &sDescribeNamespaceResponse
-var DescribeNamespaceResponse_namespaceArn = &sDescribeNamespaceResponse_namespaceArn
-var DescribeNamespaceResponse_namespaceName = &sDescribeNamespaceResponse_namespaceName
-var DescribeNamespaceResponse_trackingNamespaceName = &sDescribeNamespaceResponse_trackingNamespaceName
-var DescribeNamespaceResponse_trackingNamespaceVersion = &sDescribeNamespaceResponse_trackingNamespaceVersion
-var DescribeNamespaceResponse_namespaceVersion = &sDescribeNamespaceResponse_namespaceVersion
-
-var DissociateEntityFromThingRequest = &sDissociateEntityFromThingRequest
-var DissociateEntityFromThingRequest_thingName = &sDissociateEntityFromThingRequest_thingName
-var DissociateEntityFromThingRequest_entityType = &sDissociateEntityFromThingRequest_entityType
-
-var DissociateEntityFromThingResponse = &sDissociateEntityFromThingResponse
-
-var GetEntitiesRequest = &sGetEntitiesRequest
-var GetEntitiesRequest_ids = &sGetEntitiesRequest_ids
-var GetEntitiesRequest_namespaceVersion = &sGetEntitiesRequest_namespaceVersion
-
-var GetEntitiesResponse = &sGetEntitiesResponse
-var GetEntitiesResponse_descriptions = &sGetEntitiesResponse_descriptions
-
-var GetFlowTemplateRequest = &sGetFlowTemplateRequest
-var GetFlowTemplateRequest_id = &sGetFlowTemplateRequest_id
-var GetFlowTemplateRequest_revisionNumber = &sGetFlowTemplateRequest_revisionNumber
-
-var GetFlowTemplateResponse = &sGetFlowTemplateResponse
-var GetFlowTemplateResponse_description = &sGetFlowTemplateResponse_description
-
-var GetFlowTemplateRevisionsRequest = &sGetFlowTemplateRevisionsRequest
-var GetFlowTemplateRevisionsRequest_id = &sGetFlowTemplateRevisionsRequest_id
-var GetFlowTemplateRevisionsRequest_nextToken = &sGetFlowTemplateRevisionsRequest_nextToken
-var GetFlowTemplateRevisionsRequest_maxResults = &sGetFlowTemplateRevisionsRequest_maxResults
-
-var GetFlowTemplateRevisionsResponse = &sGetFlowTemplateRevisionsResponse
-var GetFlowTemplateRevisionsResponse_summaries = &sGetFlowTemplateRevisionsResponse_summaries
-var GetFlowTemplateRevisionsResponse_nextToken = &sGetFlowTemplateRevisionsResponse_nextToken
-
-var GetNamespaceDeletionStatusRequest = &sGetNamespaceDeletionStatusRequest
-
-var GetNamespaceDeletionStatusResponse = &sGetNamespaceDeletionStatusResponse
-var GetNamespaceDeletionStatusResponse_namespaceArn = &sGetNamespaceDeletionStatusResponse_namespaceArn
-var GetNamespaceDeletionStatusResponse_namespaceName = &sGetNamespaceDeletionStatusResponse_namespaceName
-var GetNamespaceDeletionStatusResponse_status = &sGetNamespaceDeletionStatusResponse_status
-var GetNamespaceDeletionStatusResponse_errorCode = &sGetNamespaceDeletionStatusResponse_errorCode
-var GetNamespaceDeletionStatusResponse_errorMessage = &sGetNamespaceDeletionStatusResponse_errorMessage
-
-var GetSystemInstanceRequest = &sGetSystemInstanceRequest
-var GetSystemInstanceRequest_id = &sGetSystemInstanceRequest_id
-
-var GetSystemInstanceResponse = &sGetSystemInstanceResponse
-var GetSystemInstanceResponse_description = &sGetSystemInstanceResponse_description
-
-var GetSystemTemplateRequest = &sGetSystemTemplateRequest
-var GetSystemTemplateRequest_id = &sGetSystemTemplateRequest_id
-var GetSystemTemplateRequest_revisionNumber = &sGetSystemTemplateRequest_revisionNumber
-
-var GetSystemTemplateResponse = &sGetSystemTemplateResponse
-var GetSystemTemplateResponse_description = &sGetSystemTemplateResponse_description
-
-var GetSystemTemplateRevisionsRequest = &sGetSystemTemplateRevisionsRequest
-var GetSystemTemplateRevisionsRequest_id = &sGetSystemTemplateRevisionsRequest_id
-var GetSystemTemplateRevisionsRequest_nextToken = &sGetSystemTemplateRevisionsRequest_nextToken
-var GetSystemTemplateRevisionsRequest_maxResults = &sGetSystemTemplateRevisionsRequest_maxResults
-
-var GetSystemTemplateRevisionsResponse = &sGetSystemTemplateRevisionsResponse
-var GetSystemTemplateRevisionsResponse_summaries = &sGetSystemTemplateRevisionsResponse_summaries
-var GetSystemTemplateRevisionsResponse_nextToken = &sGetSystemTemplateRevisionsResponse_nextToken
-
-var GetUploadStatusRequest = &sGetUploadStatusRequest
-var GetUploadStatusRequest_uploadId = &sGetUploadStatusRequest_uploadId
-
-var GetUploadStatusResponse = &sGetUploadStatusResponse
-var GetUploadStatusResponse_uploadId = &sGetUploadStatusResponse_uploadId
-var GetUploadStatusResponse_uploadStatus = &sGetUploadStatusResponse_uploadStatus
-var GetUploadStatusResponse_namespaceArn = &sGetUploadStatusResponse_namespaceArn
-var GetUploadStatusResponse_namespaceName = &sGetUploadStatusResponse_namespaceName
-var GetUploadStatusResponse_namespaceVersion = &sGetUploadStatusResponse_namespaceVersion
-var GetUploadStatusResponse_failureReason = &sGetUploadStatusResponse_failureReason
-var GetUploadStatusResponse_createdDate = &sGetUploadStatusResponse_createdDate
-
-var ListFlowExecutionMessagesRequest = &sListFlowExecutionMessagesRequest
-var ListFlowExecutionMessagesRequest_flowExecutionId = &sListFlowExecutionMessagesRequest_flowExecutionId
-var ListFlowExecutionMessagesRequest_nextToken = &sListFlowExecutionMessagesRequest_nextToken
-var ListFlowExecutionMessagesRequest_maxResults = &sListFlowExecutionMessagesRequest_maxResults
-
-var ListFlowExecutionMessagesResponse = &sListFlowExecutionMessagesResponse
-var ListFlowExecutionMessagesResponse_messages = &sListFlowExecutionMessagesResponse_messages
-var ListFlowExecutionMessagesResponse_nextToken = &sListFlowExecutionMessagesResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_maxResults = &sListTagsForResourceRequest_maxResults
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-var ListTagsForResourceRequest_nextToken = &sListTagsForResourceRequest_nextToken
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-var ListTagsForResourceResponse_nextToken = &sListTagsForResourceResponse_nextToken
-
-var SearchEntitiesRequest = &sSearchEntitiesRequest
-var SearchEntitiesRequest_entityTypes = &sSearchEntitiesRequest_entityTypes
-var SearchEntitiesRequest_filters = &sSearchEntitiesRequest_filters
-var SearchEntitiesRequest_nextToken = &sSearchEntitiesRequest_nextToken
-var SearchEntitiesRequest_maxResults = &sSearchEntitiesRequest_maxResults
-var SearchEntitiesRequest_namespaceVersion = &sSearchEntitiesRequest_namespaceVersion
-
-var SearchEntitiesResponse = &sSearchEntitiesResponse
-var SearchEntitiesResponse_descriptions = &sSearchEntitiesResponse_descriptions
-var SearchEntitiesResponse_nextToken = &sSearchEntitiesResponse_nextToken
-
-var SearchFlowExecutionsRequest = &sSearchFlowExecutionsRequest
-var SearchFlowExecutionsRequest_systemInstanceId = &sSearchFlowExecutionsRequest_systemInstanceId
-var SearchFlowExecutionsRequest_flowExecutionId = &sSearchFlowExecutionsRequest_flowExecutionId
-var SearchFlowExecutionsRequest_startTime = &sSearchFlowExecutionsRequest_startTime
-var SearchFlowExecutionsRequest_endTime = &sSearchFlowExecutionsRequest_endTime
-var SearchFlowExecutionsRequest_nextToken = &sSearchFlowExecutionsRequest_nextToken
-var SearchFlowExecutionsRequest_maxResults = &sSearchFlowExecutionsRequest_maxResults
-
-var SearchFlowExecutionsResponse = &sSearchFlowExecutionsResponse
-var SearchFlowExecutionsResponse_summaries = &sSearchFlowExecutionsResponse_summaries
-var SearchFlowExecutionsResponse_nextToken = &sSearchFlowExecutionsResponse_nextToken
-
-var SearchFlowTemplatesRequest = &sSearchFlowTemplatesRequest
-var SearchFlowTemplatesRequest_filters = &sSearchFlowTemplatesRequest_filters
-var SearchFlowTemplatesRequest_nextToken = &sSearchFlowTemplatesRequest_nextToken
-var SearchFlowTemplatesRequest_maxResults = &sSearchFlowTemplatesRequest_maxResults
-
-var SearchFlowTemplatesResponse = &sSearchFlowTemplatesResponse
-var SearchFlowTemplatesResponse_summaries = &sSearchFlowTemplatesResponse_summaries
-var SearchFlowTemplatesResponse_nextToken = &sSearchFlowTemplatesResponse_nextToken
-
-var SearchSystemInstancesRequest = &sSearchSystemInstancesRequest
-var SearchSystemInstancesRequest_filters = &sSearchSystemInstancesRequest_filters
-var SearchSystemInstancesRequest_nextToken = &sSearchSystemInstancesRequest_nextToken
-var SearchSystemInstancesRequest_maxResults = &sSearchSystemInstancesRequest_maxResults
-
-var SearchSystemInstancesResponse = &sSearchSystemInstancesResponse
-var SearchSystemInstancesResponse_summaries = &sSearchSystemInstancesResponse_summaries
-var SearchSystemInstancesResponse_nextToken = &sSearchSystemInstancesResponse_nextToken
-
-var SearchSystemTemplatesRequest = &sSearchSystemTemplatesRequest
-var SearchSystemTemplatesRequest_filters = &sSearchSystemTemplatesRequest_filters
-var SearchSystemTemplatesRequest_nextToken = &sSearchSystemTemplatesRequest_nextToken
-var SearchSystemTemplatesRequest_maxResults = &sSearchSystemTemplatesRequest_maxResults
-
-var SearchSystemTemplatesResponse = &sSearchSystemTemplatesResponse
-var SearchSystemTemplatesResponse_summaries = &sSearchSystemTemplatesResponse_summaries
-var SearchSystemTemplatesResponse_nextToken = &sSearchSystemTemplatesResponse_nextToken
-
-var SearchThingsRequest = &sSearchThingsRequest
-var SearchThingsRequest_entityId = &sSearchThingsRequest_entityId
-var SearchThingsRequest_nextToken = &sSearchThingsRequest_nextToken
-var SearchThingsRequest_maxResults = &sSearchThingsRequest_maxResults
-var SearchThingsRequest_namespaceVersion = &sSearchThingsRequest_namespaceVersion
-
-var SearchThingsResponse = &sSearchThingsResponse
-var SearchThingsResponse_things = &sSearchThingsResponse_things
-var SearchThingsResponse_nextToken = &sSearchThingsResponse_nextToken
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UndeploySystemInstanceRequest = &sUndeploySystemInstanceRequest
-var UndeploySystemInstanceRequest_id = &sUndeploySystemInstanceRequest_id
-
-var UndeploySystemInstanceResponse = &sUndeploySystemInstanceResponse
-var UndeploySystemInstanceResponse_summary = &sUndeploySystemInstanceResponse_summary
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateFlowTemplateRequest = &sUpdateFlowTemplateRequest
-var UpdateFlowTemplateRequest_id = &sUpdateFlowTemplateRequest_id
-var UpdateFlowTemplateRequest_definition = &sUpdateFlowTemplateRequest_definition
-var UpdateFlowTemplateRequest_compatibleNamespaceVersion = &sUpdateFlowTemplateRequest_compatibleNamespaceVersion
-
-var UpdateFlowTemplateResponse = &sUpdateFlowTemplateResponse
-var UpdateFlowTemplateResponse_summary = &sUpdateFlowTemplateResponse_summary
-
-var UpdateSystemTemplateRequest = &sUpdateSystemTemplateRequest
-var UpdateSystemTemplateRequest_id = &sUpdateSystemTemplateRequest_id
-var UpdateSystemTemplateRequest_definition = &sUpdateSystemTemplateRequest_definition
-var UpdateSystemTemplateRequest_compatibleNamespaceVersion = &sUpdateSystemTemplateRequest_compatibleNamespaceVersion
-
-var UpdateSystemTemplateResponse = &sUpdateSystemTemplateResponse
-var UpdateSystemTemplateResponse_summary = &sUpdateSystemTemplateResponse_summary
-
-var UploadEntityDefinitionsRequest = &sUploadEntityDefinitionsRequest
-var UploadEntityDefinitionsRequest_document = &sUploadEntityDefinitionsRequest_document
-var UploadEntityDefinitionsRequest_syncWithPublicNamespace = &sUploadEntityDefinitionsRequest_syncWithPublicNamespace
-var UploadEntityDefinitionsRequest_deprecateExistingEntities = &sUploadEntityDefinitionsRequest_deprecateExistingEntities
-
-var UploadEntityDefinitionsResponse = &sUploadEntityDefinitionsResponse
-var UploadEntityDefinitionsResponse_uploadId = &sUploadEntityDefinitionsResponse_uploadId
-
-var IotThingsGraphFrontEndService = &smithy.ServiceSchema{Schema: &s_IotThingsGraphFrontEndService, Version: "2018-09-06"}
+var s0NBX = s(&i0NBX, nil, nil, kO, &e0NBX)
+var s749R = s(&i749R, nil, nil, kO, &e749R)
+var s0Yvv = s(&i0Yvv, nil, nil, kO, &e0Yvv)
+var sHFoe = s(&iHFoe, nil, nil, kO, &eHFoe)
+var sURtV = s(&iURtV, nil, nil, kO, &eURtV)
+var sfivo = s(&ifivo, nil, nil, kO, &efivo)
+var sE4vH = s(&iE4vH, nil, nil, kO, &eE4vH)
+var sWR7c = s(&iWR7c, nil, nil, kO, &eWR7c)
+var sQ5QH = s(&iQ5QH, nil, nil, kO, &eQ5QH)
+var sPpWY = s(&iPpWY, nil, nil, kO, &ePpWY)
+var scu9R = s(&icu9R, nil, nil, kO, &ecu9R)
+var shBMb = s(&ihBMb, nil, nil, kO, &ehBMb)
+var sZX0r = s(&iZX0r, nil, nil, kO, &eZX0r)
+var sRJV6 = s(&iRJV6, nil, nil, kO, &eRJV6)
+var soaGS = s(&ioaGS, nil, nil, kO, &eoaGS)
+var sXlFY = s(&iXlFY, nil, nil, kO, &eXlFY)
+var sUfMv = s(&iUfMv, nil, nil, kO, &eUfMv)
+var sMCB1 = s(&iMCB1, nil, nil, kO, &eMCB1)
+var sL9rK = s(&iL9rK, nil, nil, kO, &eL9rK)
+var s9GU9 = s(&i9GU9, nil, nil, kO, &e9GU9)
+var sKHCm = s(&iKHCm, nil, nil, kO, &eKHCm)
+var sv2Hd = s(&iv2Hd, nil, nil, kO, &ev2Hd)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sw9Ea = s(&iw9Ea, nil, nil, kO, &ew9Ea)
+var scKq4 = s(&icKq4, nil, nil, kO, &ecKq4)
+var smzBF = s(&imzBF, nil, nil, kO, &emzBF)
+var s1W9F = s(&i1W9F, nil, nil, kO, &e1W9F)
+var sXe3o = s(&iXe3o, nil, nil, kO, &eXe3o)
+var sSNk2 = s(&iSNk2, nil, nil, kO, &eSNk2)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sDAK3 = s(&iDAK3, nil, nil, kO, &eDAK3)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sjitn = s(&ijitn, nil, nil, kO, &ejitn)
+var srZHz = s(&irZHz, nil, nil, kO, &erZHz)
+var sleP1 = s(&ileP1, nil, nil, kO, &eleP1)
+var srPKi = s(&irPKi, nil, nil, kV, &erPKi)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var shrb6 = s(&ihrb6, &mhrb6, nil, kT, &ehrb6)
+var sy7G5 = f("language", &iXDl9, &mXDl9, nil, ke, &ey7G5)
+var srhrk = f("text", &iiyR4, nil, nil, ks, &erhrk)
+var sXDl9 = s(&iXDl9, &mXDl9, nil, ke, &eXDl9)
+var sw5h1 = f("GRAPHQL", &pUnit, nil, nil, kT, &ew5h1)
+var siyR4 = s(&iiyR4, nil, nil, ks, &eiyR4)
+var sh039 = s(&ih039, &mh039, nil, kT, &eh039)
+var sbq9i = f("id", &iyqC7, nil, nil, ks, &ebq9i)
+var sY2NX = f("revisionNumber", &io6Dg, nil, nil, kl, &eY2NX)
+var sNflr = s(&iNflr, &mNflr, nil, kL, &eNflr)
+var scIGB = f("member", &ih039, &mh039, nil, kT, &ecIGB)
+var sNtpU = s(&iNtpU, &mNtpU, nil, ke, &eNtpU)
+var sOZpR = f("GREENGRASS", &pUnit, nil, nil, kT, &eOZpR)
+var sSe8x = f("CLOUD", &pUnit, nil, nil, kT, &eSe8x)
+var sE2Ps = s(&iE2Ps, nil, nil, kz, &eE2Ps)
+var sQWC1 = s(&iQWC1, nil, nil, kz, &eQWC1)
+var sGdKR = s(&iGdKR, &mGdKR, nil, kT, &eGdKR)
+var s4e2a = f("id", &iyqC7, nil, nil, ks, &e4e2a)
+var ssdZ9 = f("arn", &ic9eP, nil, nil, ks, &esdZ9)
+var sxJ9V = f("type", &iKOhj, &mKOhj, nil, ke, &exJ9V)
+var sWRfl = f("createdAt", &inIVj, nil, nil, kt, &eWRfl)
+var s8cku = f("definition", &ihrb6, &mhrb6, nil, kT, &e8cku)
+var sGiZE = s(&iGiZE, &mGiZE, nil, kL, &eGiZE)
+var s9hWJ = f("member", &iGdKR, &mGdKR, nil, kT, &e9hWJ)
+var sfR9N = s(&ifR9N, &mfR9N, nil, kT, &efR9N)
+var sIkbF = f("name", &iBQaL, &mBQaL, nil, ke, &eIkbF)
+var s2bh1 = f("value", &ivokQ, &mvokQ, nil, kL, &e2bh1)
+var sBQaL = s(&iBQaL, &mBQaL, nil, ke, &eBQaL)
+var sQI0O = f("NAME", &pUnit, nil, nil, kT, &eQI0O)
+var siLjx = f("NAMESPACE", &pUnit, nil, nil, kT, &eiLjx)
+var sPEyN = f("SEMANTIC_TYPE_PATH", &pUnit, nil, nil, kT, &ePEyN)
+var sbhp2 = f("REFERENCED_ENTITY_ID", &pUnit, nil, nil, kT, &ebhp2)
+var scVCp = s(&icVCp, &mcVCp, nil, kL, &ecVCp)
+var sBuDr = f("member", &ifR9N, &mfR9N, nil, kT, &eBuDr)
+var sXwkL = s(&iXwkL, nil, nil, ks, &eXwkL)
+var svokQ = s(&ivokQ, &mvokQ, nil, kL, &evokQ)
+var sbpUD = f("member", &iXwkL, nil, nil, ks, &ebpUD)
+var sKOhj = s(&iKOhj, &mKOhj, nil, ke, &eKOhj)
+var sB0Jh = f("DEVICE", &pUnit, nil, nil, kT, &eB0Jh)
+var sIlZc = f("SERVICE", &pUnit, nil, nil, kT, &eIlZc)
+var sMWiT = f("DEVICE_MODEL", &pUnit, nil, nil, kT, &eMWiT)
+var sUSqx = f("CAPABILITY", &pUnit, nil, nil, kT, &eUSqx)
+var s5Fx7 = f("STATE", &pUnit, nil, nil, kT, &e5Fx7)
+var sXVjW = f("ACTION", &pUnit, nil, nil, kT, &eXVjW)
+var sGTq4 = f("EVENT", &pUnit, nil, nil, kT, &eGTq4)
+var sUyhd = f("PROPERTY", &pUnit, nil, nil, kT, &eUyhd)
+var seZmW = f("MAPPING", &pUnit, nil, nil, kT, &eeZmW)
+var s6IOa = f("ENUM", &pUnit, nil, nil, kT, &e6IOa)
+var sK5ig = s(&iK5ig, &mK5ig, nil, kL, &eK5ig)
+var sYNao = f("member", &iKOhj, &mKOhj, nil, ke, &eYNao)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sFn09 = s(&iFn09, &mFn09, nil, ke, &eFn09)
+var s6vka = f("EXECUTION_STARTED", &pUnit, nil, nil, kT, &e6vka)
+var sLlZW = f("EXECUTION_FAILED", &pUnit, nil, nil, kT, &eLlZW)
+var sgSW5 = f("EXECUTION_ABORTED", &pUnit, nil, nil, kT, &egSW5)
+var swZNl = f("EXECUTION_SUCCEEDED", &pUnit, nil, nil, kT, &ewZNl)
+var sgNjF = f("STEP_STARTED", &pUnit, nil, nil, kT, &egNjF)
+var sVzzX = f("STEP_FAILED", &pUnit, nil, nil, kT, &eVzzX)
+var smmgi = f("STEP_SUCCEEDED", &pUnit, nil, nil, kT, &emmgi)
+var s7tvv = f("ACTIVITY_SCHEDULED", &pUnit, nil, nil, kT, &e7tvv)
+var saYvh = f("ACTIVITY_STARTED", &pUnit, nil, nil, kT, &eaYvh)
+var sk7NW = f("ACTIVITY_FAILED", &pUnit, nil, nil, kT, &ek7NW)
+var swtbH = f("ACTIVITY_SUCCEEDED", &pUnit, nil, nil, kT, &ewtbH)
+var sPcP6 = f("START_FLOW_EXECUTION_TASK", &pUnit, nil, nil, kT, &ePcP6)
+var sKMlz = f("SCHEDULE_NEXT_READY_STEPS_TASK", &pUnit, nil, nil, kT, &eKMlz)
+var sllug = f("THING_ACTION_TASK", &pUnit, nil, nil, kT, &ellug)
+var sV5XA = f("THING_ACTION_TASK_FAILED", &pUnit, nil, nil, kT, &eV5XA)
+var smmuF = f("THING_ACTION_TASK_SUCCEEDED", &pUnit, nil, nil, kT, &emmuF)
+var sjlWE = f("ACKNOWLEDGE_TASK_MESSAGE", &pUnit, nil, nil, kT, &ejlWE)
+var s75u7 = s(&i75u7, nil, nil, ks, &e75u7)
+var sUVrG = s(&iUVrG, &mUVrG, nil, kT, &eUVrG)
+var s3eXP = f("messageId", &i2Ztj, nil, nil, ks, &e3eXP)
+var sBqJs = f("eventType", &iFn09, &mFn09, nil, ke, &eBqJs)
+var sknVR = f("timestamp", &inIVj, nil, nil, kt, &eknVR)
+var sH6nY = f("payload", &ig4eW, nil, nil, ks, &eH6nY)
+var s2Ztj = s(&i2Ztj, nil, nil, ks, &e2Ztj)
+var sg4eW = s(&ig4eW, nil, nil, ks, &eg4eW)
+var sozsI = s(&iozsI, &mozsI, nil, kL, &eozsI)
+var s5wfq = f("member", &iUVrG, &mUVrG, nil, kT, &e5wfq)
+var sVTCl = s(&iVTCl, &mVTCl, nil, ke, &eVTCl)
+var syDTD = f("RUNNING", &pUnit, nil, nil, kT, &eyDTD)
+var s9nOs = f("ABORTED", &pUnit, nil, nil, kT, &e9nOs)
+var stVcZ = f("SUCCEEDED", &pUnit, nil, nil, kT, &etVcZ)
+var srsWz = f("FAILED", &pUnit, nil, nil, kT, &ersWz)
+var scVHC = s(&icVHC, &mcVHC, nil, kL, &ecVHC)
+var sghR8 = f("member", &ioZnF, &moZnF, nil, kT, &eghR8)
+var soZnF = s(&ioZnF, &moZnF, nil, kT, &eoZnF)
+var sVffG = f("flowExecutionId", &i75u7, nil, nil, ks, &eVffG)
+var s8O1U = f("status", &iVTCl, &mVTCl, nil, ke, &e8O1U)
+var ss28G = f("systemInstanceId", &iyqC7, nil, nil, ks, &es28G)
+var s71sS = f("flowTemplateId", &iyqC7, nil, nil, ks, &e71sS)
+var sKwvM = f("createdAt", &inIVj, nil, nil, kt, &eKwvM)
+var sWcSU = f("updatedAt", &inIVj, nil, nil, kt, &eWcSU)
+var sgE52 = s(&igE52, &mgE52, nil, kT, &egE52)
+var s0IGy = f("summary", &iKUMs, &mKUMs, nil, kT, &e0IGy)
+var sl64i = f("definition", &ihrb6, &mhrb6, nil, kT, &el64i)
+var suMKj = f("validatedNamespaceVersion", &io6Dg, nil, nil, kl, &euMKj)
+var sY12s = s(&iY12s, &mY12s, nil, kT, &eY12s)
+var sC4zW = f("name", &iNP43, &mNP43, nil, ke, &eC4zW)
+var s3Lnm = f("value", &inNCo, &mnNCo, nil, kL, &e3Lnm)
+var sNP43 = s(&iNP43, &mNP43, nil, ke, &eNP43)
+var swIwF = f("DEVICE_MODEL_ID", &pUnit, nil, nil, kT, &ewIwF)
+var ssJeE = s(&isJeE, &msJeE, nil, kL, &esJeE)
+var suign = f("member", &iY12s, &mY12s, nil, kT, &euign)
+var szmWi = s(&izmWi, nil, nil, ks, &ezmWi)
+var snNCo = s(&inNCo, &mnNCo, nil, kL, &enNCo)
+var sPKCg = f("member", &izmWi, nil, nil, ks, &ePKCg)
+var ssbi7 = s(&isbi7, &msbi7, nil, kL, &esbi7)
+var sgr9H = f("member", &iKUMs, &mKUMs, nil, kT, &egr9H)
+var sKUMs = s(&iKUMs, &mKUMs, nil, kT, &eKUMs)
+var sRvw4 = f("id", &iyqC7, nil, nil, ks, &eRvw4)
+var sqEze = f("arn", &ic9eP, nil, nil, ks, &eqEze)
+var s1Gnl = f("revisionNumber", &io6Dg, nil, nil, kl, &e1Gnl)
+var s1Rdw = f("createdAt", &inIVj, nil, nil, kt, &e1Rdw)
+var sADmf = s(&iADmf, nil, nil, ks, &eADmf)
+var scjso = s(&icjso, nil, nil, ks, &ecjso)
+var sKabx = s(&iKabx, nil, nil, ks, &eKabx)
+var sqcZb = s(&iqcZb, nil, nil, ks, &eqcZb)
+var sOYX5 = s(&iOYX5, &mOYX5, &t1, kT, &eOYX5)
+var sL8CD = f("message", &iuPT3, nil, nil, ks, &eL8CD)
+var sZR0K = s(&iZR0K, &mZR0K, &t2, kT, &eZR0K)
+var sqwdQ = f("message", &iuPT3, nil, nil, ks, &eqwdQ)
+var seC8n = s(&ieC8n, &meC8n, &t3, kT, &eeC8n)
+var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sti06 = s(&iti06, &mti06, nil, kT, &eti06)
+var srcp2 = f("cloudMetricEnabled", &iQWC1, nil, nil, kz, &ercp2)
+var sUnnd = f("metricRuleRoleArn", &iRsV6, nil, nil, ks, &eUnnd)
+var sKKvz = s(&iKKvz, &mKKvz, nil, ke, &eKKvz)
+var spDXa = f("IN_PROGRESS", &pUnit, nil, nil, kT, &epDXa)
+var syTTe = f("SUCCEEDED", &pUnit, nil, nil, kT, &eyTTe)
+var sJZFX = f("FAILED", &pUnit, nil, nil, kT, &eJZFX)
+var sdXxc = s(&idXxc, &mdXxc, nil, ke, &edXxc)
+var sYse5 = f("VALIDATION_FAILED", &pUnit, nil, nil, kT, &eYse5)
+var sTi46 = s(&iTi46, nil, nil, ks, &eTi46)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var smHkZ = s(&imHkZ, &mmHkZ, &t4, kT, &emHkZ)
+var sc2lS = f("message", &iuPT3, nil, nil, ks, &ec2lS)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sLBAp = s(&iLBAp, &mLBAp, &t5, kT, &eLBAp)
+var ssgjQ = f("message", &iuPT3, nil, nil, ks, &esgjQ)
+var svunP = s(&ivunP, &mvunP, &t6, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
+var s0h6J = s(&i0h6J, nil, nil, kz, &e0h6J)
+var sHhN0 = s(&iHhN0, &mHhN0, nil, ke, &eHhN0)
+var sjg67 = f("NOT_DEPLOYED", &pUnit, nil, nil, kT, &ejg67)
+var sqNmK = f("BOOTSTRAP", &pUnit, nil, nil, kT, &eqNmK)
+var skcOG = f("DEPLOY_IN_PROGRESS", &pUnit, nil, nil, kT, &ekcOG)
+var sdTQU = f("DEPLOYED_IN_TARGET", &pUnit, nil, nil, kT, &edTQU)
+var slum6 = f("UNDEPLOY_IN_PROGRESS", &pUnit, nil, nil, kT, &elum6)
+var sRFI4 = f("FAILED", &pUnit, nil, nil, kT, &eRFI4)
+var sZVij = f("PENDING_DELETE", &pUnit, nil, nil, kT, &eZVij)
+var sflh5 = f("DELETED_IN_TARGET", &pUnit, nil, nil, kT, &eflh5)
+var sLTpQ = s(&iLTpQ, &mLTpQ, nil, kT, &eLTpQ)
+var sHjXy = f("summary", &iyQJe, &myQJe, nil, kT, &eHjXy)
+var syxTP = f("definition", &ihrb6, &mhrb6, nil, kT, &eyxTP)
+var srwlj = f("s3BucketName", &ioY9E, nil, nil, ks, &erwlj)
+var sfuNY = f("metricsConfiguration", &iti06, &mti06, nil, kT, &efuNY)
+var sheKQ = f("validatedNamespaceVersion", &io6Dg, nil, nil, kl, &eheKQ)
+var sgftw = f("validatedDependencyRevisions", &iNflr, &mNflr, nil, kL, &egftw)
+var sgOv1 = f("flowActionsRoleArn", &iRsV6, nil, nil, ks, &egOv1)
+var s5N6U = s(&i5N6U, &m5N6U, nil, kT, &e5N6U)
+var s03w1 = f("name", &iMc9I, &mMc9I, nil, ke, &e03w1)
+var sVLuC = f("value", &iUTyJ, &mUTyJ, nil, kL, &eVLuC)
+var sMc9I = s(&iMc9I, &mMc9I, nil, ke, &eMc9I)
+var sKRJW = f("SYSTEM_TEMPLATE_ID", &pUnit, nil, nil, kT, &eKRJW)
+var scvfz = f("STATUS", &pUnit, nil, nil, kT, &ecvfz)
+var seJun = f("GREENGRASS_GROUP_NAME", &pUnit, nil, nil, kT, &eeJun)
+var sPc5H = s(&iPc5H, &mPc5H, nil, kL, &ePc5H)
+var sriVS = f("member", &i5N6U, &m5N6U, nil, kT, &eriVS)
+var sEX7Y = s(&iEX7Y, nil, nil, ks, &eEX7Y)
+var sUTyJ = s(&iUTyJ, &mUTyJ, nil, kL, &eUTyJ)
+var sVLyr = f("member", &iEX7Y, nil, nil, ks, &eVLyr)
+var s1TvH = s(&i1TvH, &m1TvH, nil, kL, &e1TvH)
+var sdsrp = f("member", &iyQJe, &myQJe, nil, kT, &edsrp)
+var syQJe = s(&iyQJe, &myQJe, nil, kT, &eyQJe)
+var s1Gsz = f("id", &iyqC7, nil, nil, ks, &e1Gsz)
+var sEiev = f("arn", &ic9eP, nil, nil, ks, &eEiev)
+var sgfZo = f("status", &iHhN0, &mHhN0, nil, ke, &egfZo)
+var se3kj = f("target", &iNtpU, &mNtpU, nil, ke, &ee3kj)
+var sOdeQ = f("greengrassGroupName", &iqcZb, nil, nil, ks, &eOdeQ)
+var skInp = f("createdAt", &inIVj, nil, nil, kt, &ekInp)
+var srski = f("updatedAt", &inIVj, nil, nil, kt, &erski)
+var sEfLc = f("greengrassGroupId", &icjso, nil, nil, ks, &eEfLc)
+var se6ji = f("greengrassGroupVersionId", &iKabx, nil, nil, ks, &ee6ji)
+var slsQW = s(&ilsQW, &mlsQW, nil, kT, &elsQW)
+var snKkc = f("summary", &iMFMQ, &mMFMQ, nil, kT, &enKkc)
+var sFlYQ = f("definition", &ihrb6, &mhrb6, nil, kT, &eFlYQ)
+var ssGBW = f("validatedNamespaceVersion", &io6Dg, nil, nil, kl, &esGBW)
+var so6sU = s(&io6sU, &mo6sU, nil, kT, &eo6sU)
+var sPhLi = f("name", &iBHnA, &mBHnA, nil, ke, &ePhLi)
+var sWxhX = f("value", &i7y6a, &m7y6a, nil, kL, &eWxhX)
+var sBHnA = s(&iBHnA, &mBHnA, nil, ke, &eBHnA)
+var s2FqU = f("FLOW_TEMPLATE_ID", &pUnit, nil, nil, kT, &e2FqU)
+var sdk7b = s(&idk7b, &mdk7b, nil, kL, &edk7b)
+var sKdfq = f("member", &io6sU, &mo6sU, nil, kT, &eKdfq)
+var sL6R5 = s(&iL6R5, nil, nil, ks, &eL6R5)
+var s7y6a = s(&i7y6a, &m7y6a, nil, kL, &e7y6a)
+var sEyJf = f("member", &iL6R5, nil, nil, ks, &eEyJf)
+var sq5Fc = s(&iq5Fc, &mq5Fc, nil, kL, &eq5Fc)
+var sOZXe = f("member", &iMFMQ, &mMFMQ, nil, kT, &eOZXe)
+var sMFMQ = s(&iMFMQ, &mMFMQ, nil, kT, &eMFMQ)
+var sBcQI = f("id", &iyqC7, nil, nil, ks, &eBcQI)
+var sznAt = f("arn", &ic9eP, nil, nil, ks, &eznAt)
+var sIPPP = f("revisionNumber", &io6Dg, nil, nil, kl, &eIPPP)
+var sgvh0 = f("createdAt", &inIVj, nil, nil, kt, &egvh0)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sHyPv = s(&iHyPv, &mHyPv, nil, kT, &eHyPv)
+var suyCG = f("thingArn", &ibtsA, nil, nil, ks, &euyCG)
+var snh7K = f("thingName", &iThOM, nil, nil, ks, &enh7K)
+var sbtsA = s(&ibtsA, nil, nil, ks, &ebtsA)
+var sThOM = s(&iThOM, nil, nil, ks, &eThOM)
+var sTqaS = s(&iTqaS, &mTqaS, nil, kL, &eTqaS)
+var s1Eu0 = f("member", &iHyPv, &mHyPv, nil, kT, &e1Eu0)
+var sOkKV = s(&iOkKV, &mOkKV, &t7, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sFeO2 = s(&iFeO2, nil, nil, ks, &eFeO2)
+var syrEd = s(&iyrEd, &myrEd, nil, ke, &eyrEd)
+var sNBUF = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eNBUF)
+var sDeja = f("SUCCEEDED", &pUnit, nil, nil, kT, &eDeja)
+var sahrl = f("FAILED", &pUnit, nil, nil, kT, &eahrl)
+var syqC7 = s(&iyqC7, nil, nil, ks, &eyqC7)
+var s9M03 = s(&i9M03, &m9M03, nil, kL, &e9M03)
+var sA4vu = f("member", &iyqC7, nil, nil, ks, &eA4vu)
+var so6Dg = s(&io6Dg, nil, nil, kl, &eo6Dg)
+var seCHT = s(&ieCHT, &meCHT, nil, kT, &eeCHT)
+var smAlh = f("thingName", &iThOM, nil, nil, ks, &emAlh)
+var slnqm = f("entityId", &iyqC7, nil, nil, ks, &elnqm)
+var sfkF9 = f("namespaceVersion", &io6Dg, nil, nil, kl, &efkF9)
+var sw8pI = s(&iw8pI, nil, nil, kT, &ew8pI)
+var sQBpl = s(&iQBpl, &mQBpl, nil, kT, &eQBpl)
+var sOLri = f("definition", &ihrb6, &mhrb6, nil, kT, &eOLri)
+var sqkE4 = f("compatibleNamespaceVersion", &io6Dg, nil, nil, kl, &eqkE4)
+var sW57y = s(&iW57y, &mW57y, nil, kT, &eW57y)
+var sd4UA = f("summary", &iKUMs, &mKUMs, nil, kT, &ed4UA)
+var s1Rx3 = s(&i1Rx3, &m1Rx3, nil, kT, &e1Rx3)
+var s9EWX = f("tags", &ivT8A, &mvT8A, nil, kL, &e9EWX)
+var sUIsP = f("definition", &ihrb6, &mhrb6, nil, kT, &eUIsP)
+var sYwiS = f("target", &iNtpU, &mNtpU, nil, ke, &eYwiS)
+var sKJVo = f("greengrassGroupName", &iqcZb, nil, nil, ks, &eKJVo)
+var ssl1j = f("s3BucketName", &ioY9E, nil, nil, ks, &esl1j)
+var sm2xP = f("metricsConfiguration", &iti06, &mti06, nil, kT, &em2xP)
+var sA7gR = f("flowActionsRoleArn", &iRsV6, nil, nil, ks, &eA7gR)
+var sJMrh = s(&iJMrh, &mJMrh, nil, kT, &eJMrh)
+var sALPg = f("summary", &iyQJe, &myQJe, nil, kT, &eALPg)
+var sOFTM = s(&iOFTM, &mOFTM, nil, kT, &eOFTM)
+var st4UO = f("definition", &ihrb6, &mhrb6, nil, kT, &et4UO)
+var sCn92 = f("compatibleNamespaceVersion", &io6Dg, nil, nil, kl, &eCn92)
+var sZn79 = s(&iZn79, &mZn79, nil, kT, &eZn79)
+var smB2b = f("summary", &iMFMQ, &mMFMQ, nil, kT, &emB2b)
+var s0wFf = s(&i0wFf, &m0wFf, nil, kT, &e0wFf)
+var so9CE = f("id", &iyqC7, nil, nil, ks, &eo9CE)
+var sZ25z = s(&iZ25z, nil, nil, kT, &eZ25z)
+var sv23w = s(&iv23w, nil, nil, kT, &ev23w)
+var sYfeY = s(&iYfeY, &mYfeY, nil, kT, &eYfeY)
+var swXvM = f("namespaceArn", &ic9eP, nil, nil, ks, &ewXvM)
+var sqbpl = f("namespaceName", &iTi46, nil, nil, ks, &eqbpl)
+var sSVs0 = s(&iSVs0, &mSVs0, nil, kT, &eSVs0)
+var s7wYg = f("id", &iyqC7, nil, nil, ks, &e7wYg)
+var suq8u = s(&iuq8u, nil, nil, kT, &euq8u)
+var s8Wvf = s(&i8Wvf, &m8Wvf, nil, kT, &e8Wvf)
+var s3QHD = f("id", &iyqC7, nil, nil, ks, &e3QHD)
+var sya8I = s(&iya8I, nil, nil, kT, &eya8I)
+var sUigK = s(&iUigK, &mUigK, nil, kT, &eUigK)
+var sLfrL = f("id", &iyqC7, nil, nil, ks, &eLfrL)
+var syFm7 = s(&iyFm7, &myFm7, nil, kT, &eyFm7)
+var sRX2H = f("summary", &iyQJe, &myQJe, nil, kT, &eRX2H)
+var suZfx = f("greengrassDeploymentId", &iADmf, nil, nil, ks, &euZfx)
+var sLuLT = s(&iLuLT, &mLuLT, nil, kT, &eLuLT)
+var spoqc = f("id", &iyqC7, nil, nil, ks, &epoqc)
+var stxHf = s(&itxHf, nil, nil, kT, &etxHf)
+var stkUJ = s(&itkUJ, &mtkUJ, nil, kT, &etkUJ)
+var sLly6 = f("id", &iyqC7, nil, nil, ks, &eLly6)
+var sLcDa = s(&iLcDa, nil, nil, kT, &eLcDa)
+var satM4 = s(&iatM4, &matM4, nil, kT, &eatM4)
+var sqGQW = f("namespaceName", &iTi46, nil, nil, ks, &eqGQW)
+var s18rr = s(&i18rr, &m18rr, nil, kT, &e18rr)
+var sfC6L = f("namespaceArn", &ic9eP, nil, nil, ks, &efC6L)
+var sXJ22 = f("namespaceName", &iTi46, nil, nil, ks, &eXJ22)
+var suEFi = f("trackingNamespaceName", &iTi46, nil, nil, ks, &euEFi)
+var sxfET = f("trackingNamespaceVersion", &io6Dg, nil, nil, kl, &exfET)
+var sxHWN = f("namespaceVersion", &io6Dg, nil, nil, kl, &exHWN)
+var sPsIL = s(&iPsIL, &mPsIL, nil, kT, &ePsIL)
+var sO4se = f("thingName", &iThOM, nil, nil, ks, &eO4se)
+var sBU6F = f("entityType", &iKOhj, &mKOhj, nil, ke, &eBU6F)
+var saiMv = s(&iaiMv, nil, nil, kT, &eaiMv)
+var sQlGF = s(&iQlGF, &mQlGF, nil, kT, &eQlGF)
+var s3wNI = f("ids", &i9M03, &m9M03, nil, kL, &e3wNI)
+var sZMJm = f("namespaceVersion", &io6Dg, nil, nil, kl, &eZMJm)
+var shKzP = s(&ihKzP, &mhKzP, nil, kT, &ehKzP)
+var sV8tx = f("descriptions", &iGiZE, &mGiZE, nil, kL, &eV8tx)
+var sUWAi = s(&iUWAi, &mUWAi, nil, kT, &eUWAi)
+var sdmfr = f("id", &iyqC7, nil, nil, ks, &edmfr)
+var soDxH = f("revisionNumber", &io6Dg, nil, nil, kl, &eoDxH)
+var sZFFT = s(&iZFFT, &mZFFT, nil, kT, &eZFFT)
+var s8Mo2 = f("description", &igE52, &mgE52, nil, kT, &e8Mo2)
+var sPdyf = s(&iPdyf, &mPdyf, nil, kT, &ePdyf)
+var s23g2 = f("id", &iyqC7, nil, nil, ks, &e23g2)
+var slLul = f("nextToken", &iEW8R, nil, nil, ks, &elLul)
+var saLJN = f("maxResults", &iXYwW, nil, nil, ki, &eaLJN)
+var s4lMu = s(&i4lMu, &m4lMu, nil, kT, &e4lMu)
+var sQ1gL = f("summaries", &isbi7, &msbi7, nil, kL, &eQ1gL)
+var srTiK = f("nextToken", &iEW8R, nil, nil, ks, &erTiK)
+var s0F5d = s(&i0F5d, nil, nil, kT, &e0F5d)
+var s1wWH = s(&i1wWH, &m1wWH, nil, kT, &e1wWH)
+var s3IFv = f("namespaceArn", &ic9eP, nil, nil, ks, &e3IFv)
+var so6oE = f("namespaceName", &iTi46, nil, nil, ks, &eo6oE)
+var swvJM = f("status", &iKKvz, &mKKvz, nil, ke, &ewvJM)
+var sdlzS = f("errorCode", &idXxc, &mdXxc, nil, ke, &edlzS)
+var sa6r2 = f("errorMessage", &iLdlk, nil, nil, ks, &ea6r2)
+var sXg3P = s(&iXg3P, &mXg3P, nil, kT, &eXg3P)
+var sl5bv = f("id", &iyqC7, nil, nil, ks, &el5bv)
+var svQGn = s(&ivQGn, &mvQGn, nil, kT, &evQGn)
+var sgJMX = f("description", &iLTpQ, &mLTpQ, nil, kT, &egJMX)
+var sHhcp = s(&iHhcp, &mHhcp, nil, kT, &eHhcp)
+var sJTCH = f("id", &iyqC7, nil, nil, ks, &eJTCH)
+var sjpXm = f("revisionNumber", &io6Dg, nil, nil, kl, &ejpXm)
+var sUD0a = s(&iUD0a, &mUD0a, nil, kT, &eUD0a)
+var sbMX0 = f("description", &ilsQW, &mlsQW, nil, kT, &ebMX0)
+var sCzDl = s(&iCzDl, &mCzDl, nil, kT, &eCzDl)
+var sys3i = f("id", &iyqC7, nil, nil, ks, &eys3i)
+var stj5F = f("nextToken", &iEW8R, nil, nil, ks, &etj5F)
+var sqPOV = f("maxResults", &iXYwW, nil, nil, ki, &eqPOV)
+var sEfzs = s(&iEfzs, &mEfzs, nil, kT, &eEfzs)
+var sZjeD = f("summaries", &iq5Fc, &mq5Fc, nil, kL, &eZjeD)
+var srenc = f("nextToken", &iEW8R, nil, nil, ks, &erenc)
+var srkvi = s(&irkvi, &mrkvi, nil, kT, &erkvi)
+var sneYk = f("uploadId", &iFeO2, nil, nil, ks, &eneYk)
+var sxh5o = s(&ixh5o, &mxh5o, nil, kT, &exh5o)
+var syagK = f("uploadId", &iFeO2, nil, nil, ks, &eyagK)
+var s3O8M = f("uploadStatus", &iyrEd, &myrEd, nil, ke, &e3O8M)
+var sztQD = f("namespaceArn", &ic9eP, nil, nil, ks, &eztQD)
+var s3P8R = f("namespaceName", &iTi46, nil, nil, ks, &e3P8R)
+var s4SvA = f("namespaceVersion", &io6Dg, nil, nil, kl, &e4SvA)
+var sL4cP = f("failureReason", &i8AwC, &m8AwC, nil, kL, &eL4cP)
+var s2li5 = f("createdDate", &inIVj, nil, nil, kt, &e2li5)
+var sAXBU = s(&iAXBU, &mAXBU, nil, kT, &eAXBU)
+var sbCin = f("flowExecutionId", &i75u7, nil, nil, ks, &ebCin)
+var sS15t = f("nextToken", &iEW8R, nil, nil, ks, &eS15t)
+var soIY8 = f("maxResults", &iXYwW, nil, nil, ki, &eoIY8)
+var sd333 = s(&id333, &md333, nil, kT, &ed333)
+var sCM3s = f("messages", &iozsI, &mozsI, nil, kL, &eCM3s)
+var svq3C = f("nextToken", &iEW8R, nil, nil, ks, &evq3C)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sWiXI = f("maxResults", &iXYwW, nil, nil, ki, &eWiXI)
+var sr9js = f("resourceArn", &iL3Ec, nil, nil, ks, &er9js)
+var sIE1J = f("nextToken", &iEW8R, nil, nil, ks, &eIE1J)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ivT8A, &mvT8A, nil, kL, &eHWdi)
+var sMg7Z = f("nextToken", &iEW8R, nil, nil, ks, &eMg7Z)
+var sJZ4r = s(&iJZ4r, &mJZ4r, nil, kT, &eJZ4r)
+var s5q41 = f("entityTypes", &iK5ig, &mK5ig, nil, kL, &e5q41)
+var s6afi = f("filters", &icVCp, &mcVCp, nil, kL, &e6afi)
+var sJq3t = f("nextToken", &iEW8R, nil, nil, ks, &eJq3t)
+var sSOzN = f("maxResults", &iXYwW, nil, nil, ki, &eSOzN)
+var sy1Vm = f("namespaceVersion", &io6Dg, nil, nil, kl, &ey1Vm)
+var smILQ = s(&imILQ, &mmILQ, nil, kT, &emILQ)
+var sXnx4 = f("descriptions", &iGiZE, &mGiZE, nil, kL, &eXnx4)
+var sWjwA = f("nextToken", &iEW8R, nil, nil, ks, &eWjwA)
+var sMsUO = s(&iMsUO, &mMsUO, nil, kT, &eMsUO)
+var s9qtd = f("systemInstanceId", &iyqC7, nil, nil, ks, &e9qtd)
+var smXqM = f("flowExecutionId", &i75u7, nil, nil, ks, &emXqM)
+var sWGEy = f("startTime", &inIVj, nil, nil, kt, &eWGEy)
+var s0kvk = f("endTime", &inIVj, nil, nil, kt, &e0kvk)
+var sgdVk = f("nextToken", &iEW8R, nil, nil, ks, &egdVk)
+var sfoep = f("maxResults", &iXYwW, nil, nil, ki, &efoep)
+var sFqbi = s(&iFqbi, &mFqbi, nil, kT, &eFqbi)
+var s2ovh = f("summaries", &icVHC, &mcVHC, nil, kL, &e2ovh)
+var smwc1 = f("nextToken", &iEW8R, nil, nil, ks, &emwc1)
+var sGrni = s(&iGrni, &mGrni, nil, kT, &eGrni)
+var sq9cC = f("filters", &isJeE, &msJeE, nil, kL, &eq9cC)
+var sXrds = f("nextToken", &iEW8R, nil, nil, ks, &eXrds)
+var sMvQI = f("maxResults", &iXYwW, nil, nil, ki, &eMvQI)
+var sz8KF = s(&iz8KF, &mz8KF, nil, kT, &ez8KF)
+var sCli9 = f("summaries", &isbi7, &msbi7, nil, kL, &eCli9)
+var sF293 = f("nextToken", &iEW8R, nil, nil, ks, &eF293)
+var sK2fr = s(&iK2fr, &mK2fr, nil, kT, &eK2fr)
+var sMMsy = f("filters", &iPc5H, &mPc5H, nil, kL, &eMMsy)
+var sw0Gk = f("nextToken", &iEW8R, nil, nil, ks, &ew0Gk)
+var sgVl7 = f("maxResults", &iXYwW, nil, nil, ki, &egVl7)
+var sprug = s(&iprug, &mprug, nil, kT, &eprug)
+var sFVum = f("summaries", &i1TvH, &m1TvH, nil, kL, &eFVum)
+var sCxH1 = f("nextToken", &iEW8R, nil, nil, ks, &eCxH1)
+var sOBmq = s(&iOBmq, &mOBmq, nil, kT, &eOBmq)
+var sKzqc = f("filters", &idk7b, &mdk7b, nil, kL, &eKzqc)
+var sRNsQ = f("nextToken", &iEW8R, nil, nil, ks, &eRNsQ)
+var sYbLM = f("maxResults", &iXYwW, nil, nil, ki, &eYbLM)
+var sOK4f = s(&iOK4f, &mOK4f, nil, kT, &eOK4f)
+var s7pl0 = f("summaries", &iq5Fc, &mq5Fc, nil, kL, &e7pl0)
+var sNnbK = f("nextToken", &iEW8R, nil, nil, ks, &eNnbK)
+var svCbu = s(&ivCbu, &mvCbu, nil, kT, &evCbu)
+var sWBLN = f("entityId", &iyqC7, nil, nil, ks, &eWBLN)
+var s5z6G = f("nextToken", &iEW8R, nil, nil, ks, &e5z6G)
+var svzUe = f("maxResults", &iXYwW, nil, nil, ki, &evzUe)
+var syZ8h = f("namespaceVersion", &io6Dg, nil, nil, kl, &eyZ8h)
+var sXNmE = s(&iXNmE, &mXNmE, nil, kT, &eXNmE)
+var sYsDt = f("things", &iTqaS, &mTqaS, nil, kL, &eYsDt)
+var swhkR = f("nextToken", &iEW8R, nil, nil, ks, &ewhkR)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iL3Ec, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &ivT8A, &mvT8A, nil, kL, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var s1SXd = s(&i1SXd, &m1SXd, nil, kT, &e1SXd)
+var sjdhQ = f("id", &iyqC7, nil, nil, ks, &ejdhQ)
+var sMKkw = s(&iMKkw, &mMKkw, nil, kT, &eMKkw)
+var sKcDx = f("summary", &iyQJe, &myQJe, nil, kT, &eKcDx)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iL3Ec, nil, nil, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var scjr6 = s(&icjr6, &mcjr6, nil, kT, &ecjr6)
+var sfPFI = f("id", &iyqC7, nil, nil, ks, &efPFI)
+var sYmT5 = f("definition", &ihrb6, &mhrb6, nil, kT, &eYmT5)
+var s7btb = f("compatibleNamespaceVersion", &io6Dg, nil, nil, kl, &e7btb)
+var seLM3 = s(&ieLM3, &meLM3, nil, kT, &eeLM3)
+var sxsVw = f("summary", &iKUMs, &mKUMs, nil, kT, &exsVw)
+var sWtqI = s(&iWtqI, &mWtqI, nil, kT, &eWtqI)
+var sS9gM = f("id", &iyqC7, nil, nil, ks, &eS9gM)
+var srxr5 = f("definition", &ihrb6, &mhrb6, nil, kT, &erxr5)
+var sRpsb = f("compatibleNamespaceVersion", &io6Dg, nil, nil, kl, &eRpsb)
+var sD2Yi = s(&iD2Yi, &mD2Yi, nil, kT, &eD2Yi)
+var sLq2n = f("summary", &iMFMQ, &mMFMQ, nil, kT, &eLq2n)
+var sLxko = s(&iLxko, &mLxko, nil, kT, &eLxko)
+var s9I38 = f("document", &ihrb6, &mhrb6, nil, kT, &e9I38)
+var s0yHZ = f("syncWithPublicNamespace", &i0h6J, nil, nil, kz, &e0yHZ)
+var sV6ip = f("deprecateExistingEntities", &iE2Ps, nil, nil, kz, &eV6ip)
+var sYOwz = s(&iYOwz, &mYOwz, nil, kT, &eYOwz)
+var sEARn = f("uploadId", &iFeO2, nil, nil, ks, &eEARn)
+
+var AssociateEntityToThing = &s0NBX
+
+var CreateFlowTemplate = &s749R
+
+var CreateSystemInstance = &s0Yvv
+
+var CreateSystemTemplate = &sHFoe
+
+var DeleteFlowTemplate = &sURtV
+
+var DeleteNamespace = &sfivo
+
+var DeleteSystemInstance = &sE4vH
+
+var DeleteSystemTemplate = &sWR7c
+
+var DeploySystemInstance = &sQ5QH
+
+var DeprecateFlowTemplate = &sPpWY
+
+var DeprecateSystemTemplate = &scu9R
+
+var DescribeNamespace = &shBMb
+
+var DissociateEntityFromThing = &sZX0r
+
+var GetEntities = &sRJV6
+
+var GetFlowTemplate = &soaGS
+
+var GetFlowTemplateRevisions = &sXlFY
+
+var GetNamespaceDeletionStatus = &sUfMv
+
+var GetSystemInstance = &sMCB1
+
+var GetSystemTemplate = &sL9rK
+
+var GetSystemTemplateRevisions = &s9GU9
+
+var GetUploadStatus = &sKHCm
+
+var ListFlowExecutionMessages = &sv2Hd
+
+var ListTagsForResource = &sM9Sf
+
+var SearchEntities = &sw9Ea
+
+var SearchFlowExecutions = &scKq4
+
+var SearchFlowTemplates = &smzBF
+
+var SearchSystemInstances = &s1W9F
+
+var SearchSystemTemplates = &sXe3o
+
+var SearchThings = &sSNk2
+
+var TagResource = &sTF9d
+
+var UndeploySystemInstance = &sDAK3
+
+var UntagResource = &sdZFM
+
+var UpdateFlowTemplate = &sjitn
+
+var UpdateSystemTemplate = &srZHz
+
+var UploadEntityDefinitions = &sleP1
+
+var _IotThingsGraphFrontEndService = &srPKi
+
+var _Arn = &sc9eP
+
+var DefinitionDocument = &shrb6
+var DefinitionDocument_language = &sy7G5
+var DefinitionDocument_text = &srhrk
+
+var DefinitionLanguage = &sXDl9
+var DefinitionLanguage_GRAPHQL = &sw5h1
+
+var _DefinitionText = &siyR4
+
+var DependencyRevision = &sh039
+var DependencyRevision_id = &sbq9i
+var DependencyRevision_revisionNumber = &sY2NX
+
+var _DependencyRevisions = &sNflr
+var _DependencyRevisions_member = &scIGB
+
+var DeploymentTarget = &sNtpU
+var DeploymentTarget_GREENGRASS = &sOZpR
+var DeploymentTarget_CLOUD = &sSe8x
+
+var _DeprecateExistingEntities = &sE2Ps
+
+var _Enabled = &sQWC1
+
+var EntityDescription = &sGdKR
+var EntityDescription_id = &s4e2a
+var EntityDescription_arn = &ssdZ9
+var EntityDescription_type = &sxJ9V
+var EntityDescription_createdAt = &sWRfl
+var EntityDescription_definition = &s8cku
+
+var _EntityDescriptions = &sGiZE
+var _EntityDescriptions_member = &s9hWJ
+
+var EntityFilter = &sfR9N
+var EntityFilter_name = &sIkbF
+var EntityFilter_value = &s2bh1
+
+var EntityFilterName = &sBQaL
+var EntityFilterName_NAME = &sQI0O
+var EntityFilterName_NAMESPACE = &siLjx
+var EntityFilterName_SEMANTIC_TYPE_PATH = &sPEyN
+var EntityFilterName_REFERENCED_ENTITY_ID = &sbhp2
+
+var _EntityFilters = &scVCp
+var _EntityFilters_member = &sBuDr
+
+var _EntityFilterValue = &sXwkL
+
+var _EntityFilterValues = &svokQ
+var _EntityFilterValues_member = &sbpUD
+
+var EntityType = &sKOhj
+var EntityType_DEVICE = &sB0Jh
+var EntityType_SERVICE = &sIlZc
+var EntityType_DEVICE_MODEL = &sMWiT
+var EntityType_CAPABILITY = &sUSqx
+var EntityType_STATE = &s5Fx7
+var EntityType_ACTION = &sXVjW
+var EntityType_EVENT = &sGTq4
+var EntityType_PROPERTY = &sUyhd
+var EntityType_MAPPING = &seZmW
+var EntityType_ENUM = &s6IOa
+
+var _EntityTypes = &sK5ig
+var _EntityTypes_member = &sYNao
+
+var _ErrorMessage = &suPT3
+
+var FlowExecutionEventType = &sFn09
+var FlowExecutionEventType_EXECUTION_STARTED = &s6vka
+var FlowExecutionEventType_EXECUTION_FAILED = &sLlZW
+var FlowExecutionEventType_EXECUTION_ABORTED = &sgSW5
+var FlowExecutionEventType_EXECUTION_SUCCEEDED = &swZNl
+var FlowExecutionEventType_STEP_STARTED = &sgNjF
+var FlowExecutionEventType_STEP_FAILED = &sVzzX
+var FlowExecutionEventType_STEP_SUCCEEDED = &smmgi
+var FlowExecutionEventType_ACTIVITY_SCHEDULED = &s7tvv
+var FlowExecutionEventType_ACTIVITY_STARTED = &saYvh
+var FlowExecutionEventType_ACTIVITY_FAILED = &sk7NW
+var FlowExecutionEventType_ACTIVITY_SUCCEEDED = &swtbH
+var FlowExecutionEventType_START_FLOW_EXECUTION_TASK = &sPcP6
+var FlowExecutionEventType_SCHEDULE_NEXT_READY_STEPS_TASK = &sKMlz
+var FlowExecutionEventType_THING_ACTION_TASK = &sllug
+var FlowExecutionEventType_THING_ACTION_TASK_FAILED = &sV5XA
+var FlowExecutionEventType_THING_ACTION_TASK_SUCCEEDED = &smmuF
+var FlowExecutionEventType_ACKNOWLEDGE_TASK_MESSAGE = &sjlWE
+
+var _FlowExecutionId = &s75u7
+
+var FlowExecutionMessage = &sUVrG
+var FlowExecutionMessage_messageId = &s3eXP
+var FlowExecutionMessage_eventType = &sBqJs
+var FlowExecutionMessage_timestamp = &sknVR
+var FlowExecutionMessage_payload = &sH6nY
+
+var _FlowExecutionMessageId = &s2Ztj
+
+var _FlowExecutionMessagePayload = &sg4eW
+
+var _FlowExecutionMessages = &sozsI
+var _FlowExecutionMessages_member = &s5wfq
+
+var FlowExecutionStatus = &sVTCl
+var FlowExecutionStatus_RUNNING = &syDTD
+var FlowExecutionStatus_ABORTED = &s9nOs
+var FlowExecutionStatus_SUCCEEDED = &stVcZ
+var FlowExecutionStatus_FAILED = &srsWz
+
+var _FlowExecutionSummaries = &scVHC
+var _FlowExecutionSummaries_member = &sghR8
+
+var FlowExecutionSummary = &soZnF
+var FlowExecutionSummary_flowExecutionId = &sVffG
+var FlowExecutionSummary_status = &s8O1U
+var FlowExecutionSummary_systemInstanceId = &ss28G
+var FlowExecutionSummary_flowTemplateId = &s71sS
+var FlowExecutionSummary_createdAt = &sKwvM
+var FlowExecutionSummary_updatedAt = &sWcSU
+
+var FlowTemplateDescription = &sgE52
+var FlowTemplateDescription_summary = &s0IGy
+var FlowTemplateDescription_definition = &sl64i
+var FlowTemplateDescription_validatedNamespaceVersion = &suMKj
+
+var FlowTemplateFilter = &sY12s
+var FlowTemplateFilter_name = &sC4zW
+var FlowTemplateFilter_value = &s3Lnm
+
+var FlowTemplateFilterName = &sNP43
+var FlowTemplateFilterName_DEVICE_MODEL_ID = &swIwF
+
+var _FlowTemplateFilters = &ssJeE
+var _FlowTemplateFilters_member = &suign
+
+var _FlowTemplateFilterValue = &szmWi
+
+var _FlowTemplateFilterValues = &snNCo
+var _FlowTemplateFilterValues_member = &sPKCg
+
+var _FlowTemplateSummaries = &ssbi7
+var _FlowTemplateSummaries_member = &sgr9H
+
+var FlowTemplateSummary = &sKUMs
+var FlowTemplateSummary_id = &sRvw4
+var FlowTemplateSummary_arn = &sqEze
+var FlowTemplateSummary_revisionNumber = &s1Gnl
+var FlowTemplateSummary_createdAt = &s1Rdw
+
+var _GreengrassDeploymentId = &sADmf
+
+var _GreengrassGroupId = &scjso
+
+var _GreengrassGroupVersionId = &sKabx
+
+var _GroupName = &sqcZb
+
+var InternalFailureException = &sOYX5
+var InternalFailureException_message = &sL8CD
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_message = &sqwdQ
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _MaxResults = &sXYwW
+
+var MetricsConfiguration = &sti06
+var MetricsConfiguration_cloudMetricEnabled = &srcp2
+var MetricsConfiguration_metricRuleRoleArn = &sUnnd
+
+var NamespaceDeletionStatus = &sKKvz
+var NamespaceDeletionStatus_IN_PROGRESS = &spDXa
+var NamespaceDeletionStatus_SUCCEEDED = &syTTe
+var NamespaceDeletionStatus_FAILED = &sJZFX
+
+var NamespaceDeletionStatusErrorCodes = &sdXxc
+var NamespaceDeletionStatusErrorCodes_VALIDATION_FAILED = &sYse5
+
+var _NamespaceName = &sTi46
+
+var _NextToken = &sEW8R
+
+var ResourceAlreadyExistsException = &smHkZ
+var ResourceAlreadyExistsException_message = &sc2lS
+
+var _ResourceArn = &sL3Ec
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_message = &ssgjQ
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _RoleArn = &sRsV6
+
+var _S3BucketName = &soY9E
+
+var _String = &sLdlk
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _SyncWithPublicNamespace = &s0h6J
+
+var SystemInstanceDeploymentStatus = &sHhN0
+var SystemInstanceDeploymentStatus_NOT_DEPLOYED = &sjg67
+var SystemInstanceDeploymentStatus_BOOTSTRAP = &sqNmK
+var SystemInstanceDeploymentStatus_DEPLOY_IN_PROGRESS = &skcOG
+var SystemInstanceDeploymentStatus_DEPLOYED_IN_TARGET = &sdTQU
+var SystemInstanceDeploymentStatus_UNDEPLOY_IN_PROGRESS = &slum6
+var SystemInstanceDeploymentStatus_FAILED = &sRFI4
+var SystemInstanceDeploymentStatus_PENDING_DELETE = &sZVij
+var SystemInstanceDeploymentStatus_DELETED_IN_TARGET = &sflh5
+
+var SystemInstanceDescription = &sLTpQ
+var SystemInstanceDescription_summary = &sHjXy
+var SystemInstanceDescription_definition = &syxTP
+var SystemInstanceDescription_s3BucketName = &srwlj
+var SystemInstanceDescription_metricsConfiguration = &sfuNY
+var SystemInstanceDescription_validatedNamespaceVersion = &sheKQ
+var SystemInstanceDescription_validatedDependencyRevisions = &sgftw
+var SystemInstanceDescription_flowActionsRoleArn = &sgOv1
+
+var SystemInstanceFilter = &s5N6U
+var SystemInstanceFilter_name = &s03w1
+var SystemInstanceFilter_value = &sVLuC
+
+var SystemInstanceFilterName = &sMc9I
+var SystemInstanceFilterName_SYSTEM_TEMPLATE_ID = &sKRJW
+var SystemInstanceFilterName_STATUS = &scvfz
+var SystemInstanceFilterName_GREENGRASS_GROUP_NAME = &seJun
+
+var _SystemInstanceFilters = &sPc5H
+var _SystemInstanceFilters_member = &sriVS
+
+var _SystemInstanceFilterValue = &sEX7Y
+
+var _SystemInstanceFilterValues = &sUTyJ
+var _SystemInstanceFilterValues_member = &sVLyr
+
+var _SystemInstanceSummaries = &s1TvH
+var _SystemInstanceSummaries_member = &sdsrp
+
+var SystemInstanceSummary = &syQJe
+var SystemInstanceSummary_id = &s1Gsz
+var SystemInstanceSummary_arn = &sEiev
+var SystemInstanceSummary_status = &sgfZo
+var SystemInstanceSummary_target = &se3kj
+var SystemInstanceSummary_greengrassGroupName = &sOdeQ
+var SystemInstanceSummary_createdAt = &skInp
+var SystemInstanceSummary_updatedAt = &srski
+var SystemInstanceSummary_greengrassGroupId = &sEfLc
+var SystemInstanceSummary_greengrassGroupVersionId = &se6ji
+
+var SystemTemplateDescription = &slsQW
+var SystemTemplateDescription_summary = &snKkc
+var SystemTemplateDescription_definition = &sFlYQ
+var SystemTemplateDescription_validatedNamespaceVersion = &ssGBW
+
+var SystemTemplateFilter = &so6sU
+var SystemTemplateFilter_name = &sPhLi
+var SystemTemplateFilter_value = &sWxhX
+
+var SystemTemplateFilterName = &sBHnA
+var SystemTemplateFilterName_FLOW_TEMPLATE_ID = &s2FqU
+
+var _SystemTemplateFilters = &sdk7b
+var _SystemTemplateFilters_member = &sKdfq
+
+var _SystemTemplateFilterValue = &sL6R5
+
+var _SystemTemplateFilterValues = &s7y6a
+var _SystemTemplateFilterValues_member = &sEyJf
+
+var _SystemTemplateSummaries = &sq5Fc
+var _SystemTemplateSummaries_member = &sOZXe
+
+var SystemTemplateSummary = &sMFMQ
+var SystemTemplateSummary_id = &sBcQI
+var SystemTemplateSummary_arn = &sznAt
+var SystemTemplateSummary_revisionNumber = &sIPPP
+var SystemTemplateSummary_createdAt = &sgvh0
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var Thing = &sHyPv
+var Thing_thingArn = &suyCG
+var Thing_thingName = &snh7K
+
+var _ThingArn = &sbtsA
+
+var _ThingName = &sThOM
+
+var _Things = &sTqaS
+var _Things_member = &s1Eu0
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _Timestamp = &snIVj
+
+var _UploadId = &sFeO2
+
+var UploadStatus = &syrEd
+var UploadStatus_IN_PROGRESS = &sNBUF
+var UploadStatus_SUCCEEDED = &sDeja
+var UploadStatus_FAILED = &sahrl
+
+var _Urn = &syqC7
+
+var _Urns = &s9M03
+var _Urns_member = &sA4vu
+
+var _Version = &so6Dg
+
+var AssociateEntityToThingRequest = &seCHT
+var AssociateEntityToThingRequest_thingName = &smAlh
+var AssociateEntityToThingRequest_entityId = &slnqm
+var AssociateEntityToThingRequest_namespaceVersion = &sfkF9
+
+var AssociateEntityToThingResponse = &sw8pI
+
+var CreateFlowTemplateRequest = &sQBpl
+var CreateFlowTemplateRequest_definition = &sOLri
+var CreateFlowTemplateRequest_compatibleNamespaceVersion = &sqkE4
+
+var CreateFlowTemplateResponse = &sW57y
+var CreateFlowTemplateResponse_summary = &sd4UA
+
+var CreateSystemInstanceRequest = &s1Rx3
+var CreateSystemInstanceRequest_tags = &s9EWX
+var CreateSystemInstanceRequest_definition = &sUIsP
+var CreateSystemInstanceRequest_target = &sYwiS
+var CreateSystemInstanceRequest_greengrassGroupName = &sKJVo
+var CreateSystemInstanceRequest_s3BucketName = &ssl1j
+var CreateSystemInstanceRequest_metricsConfiguration = &sm2xP
+var CreateSystemInstanceRequest_flowActionsRoleArn = &sA7gR
+
+var CreateSystemInstanceResponse = &sJMrh
+var CreateSystemInstanceResponse_summary = &sALPg
+
+var CreateSystemTemplateRequest = &sOFTM
+var CreateSystemTemplateRequest_definition = &st4UO
+var CreateSystemTemplateRequest_compatibleNamespaceVersion = &sCn92
+
+var CreateSystemTemplateResponse = &sZn79
+var CreateSystemTemplateResponse_summary = &smB2b
+
+var DeleteFlowTemplateRequest = &s0wFf
+var DeleteFlowTemplateRequest_id = &so9CE
+
+var DeleteFlowTemplateResponse = &sZ25z
+
+var DeleteNamespaceRequest = &sv23w
+
+var DeleteNamespaceResponse = &sYfeY
+var DeleteNamespaceResponse_namespaceArn = &swXvM
+var DeleteNamespaceResponse_namespaceName = &sqbpl
+
+var DeleteSystemInstanceRequest = &sSVs0
+var DeleteSystemInstanceRequest_id = &s7wYg
+
+var DeleteSystemInstanceResponse = &suq8u
+
+var DeleteSystemTemplateRequest = &s8Wvf
+var DeleteSystemTemplateRequest_id = &s3QHD
+
+var DeleteSystemTemplateResponse = &sya8I
+
+var DeploySystemInstanceRequest = &sUigK
+var DeploySystemInstanceRequest_id = &sLfrL
+
+var DeploySystemInstanceResponse = &syFm7
+var DeploySystemInstanceResponse_summary = &sRX2H
+var DeploySystemInstanceResponse_greengrassDeploymentId = &suZfx
+
+var DeprecateFlowTemplateRequest = &sLuLT
+var DeprecateFlowTemplateRequest_id = &spoqc
+
+var DeprecateFlowTemplateResponse = &stxHf
+
+var DeprecateSystemTemplateRequest = &stkUJ
+var DeprecateSystemTemplateRequest_id = &sLly6
+
+var DeprecateSystemTemplateResponse = &sLcDa
+
+var DescribeNamespaceRequest = &satM4
+var DescribeNamespaceRequest_namespaceName = &sqGQW
+
+var DescribeNamespaceResponse = &s18rr
+var DescribeNamespaceResponse_namespaceArn = &sfC6L
+var DescribeNamespaceResponse_namespaceName = &sXJ22
+var DescribeNamespaceResponse_trackingNamespaceName = &suEFi
+var DescribeNamespaceResponse_trackingNamespaceVersion = &sxfET
+var DescribeNamespaceResponse_namespaceVersion = &sxHWN
+
+var DissociateEntityFromThingRequest = &sPsIL
+var DissociateEntityFromThingRequest_thingName = &sO4se
+var DissociateEntityFromThingRequest_entityType = &sBU6F
+
+var DissociateEntityFromThingResponse = &saiMv
+
+var GetEntitiesRequest = &sQlGF
+var GetEntitiesRequest_ids = &s3wNI
+var GetEntitiesRequest_namespaceVersion = &sZMJm
+
+var GetEntitiesResponse = &shKzP
+var GetEntitiesResponse_descriptions = &sV8tx
+
+var GetFlowTemplateRequest = &sUWAi
+var GetFlowTemplateRequest_id = &sdmfr
+var GetFlowTemplateRequest_revisionNumber = &soDxH
+
+var GetFlowTemplateResponse = &sZFFT
+var GetFlowTemplateResponse_description = &s8Mo2
+
+var GetFlowTemplateRevisionsRequest = &sPdyf
+var GetFlowTemplateRevisionsRequest_id = &s23g2
+var GetFlowTemplateRevisionsRequest_nextToken = &slLul
+var GetFlowTemplateRevisionsRequest_maxResults = &saLJN
+
+var GetFlowTemplateRevisionsResponse = &s4lMu
+var GetFlowTemplateRevisionsResponse_summaries = &sQ1gL
+var GetFlowTemplateRevisionsResponse_nextToken = &srTiK
+
+var GetNamespaceDeletionStatusRequest = &s0F5d
+
+var GetNamespaceDeletionStatusResponse = &s1wWH
+var GetNamespaceDeletionStatusResponse_namespaceArn = &s3IFv
+var GetNamespaceDeletionStatusResponse_namespaceName = &so6oE
+var GetNamespaceDeletionStatusResponse_status = &swvJM
+var GetNamespaceDeletionStatusResponse_errorCode = &sdlzS
+var GetNamespaceDeletionStatusResponse_errorMessage = &sa6r2
+
+var GetSystemInstanceRequest = &sXg3P
+var GetSystemInstanceRequest_id = &sl5bv
+
+var GetSystemInstanceResponse = &svQGn
+var GetSystemInstanceResponse_description = &sgJMX
+
+var GetSystemTemplateRequest = &sHhcp
+var GetSystemTemplateRequest_id = &sJTCH
+var GetSystemTemplateRequest_revisionNumber = &sjpXm
+
+var GetSystemTemplateResponse = &sUD0a
+var GetSystemTemplateResponse_description = &sbMX0
+
+var GetSystemTemplateRevisionsRequest = &sCzDl
+var GetSystemTemplateRevisionsRequest_id = &sys3i
+var GetSystemTemplateRevisionsRequest_nextToken = &stj5F
+var GetSystemTemplateRevisionsRequest_maxResults = &sqPOV
+
+var GetSystemTemplateRevisionsResponse = &sEfzs
+var GetSystemTemplateRevisionsResponse_summaries = &sZjeD
+var GetSystemTemplateRevisionsResponse_nextToken = &srenc
+
+var GetUploadStatusRequest = &srkvi
+var GetUploadStatusRequest_uploadId = &sneYk
+
+var GetUploadStatusResponse = &sxh5o
+var GetUploadStatusResponse_uploadId = &syagK
+var GetUploadStatusResponse_uploadStatus = &s3O8M
+var GetUploadStatusResponse_namespaceArn = &sztQD
+var GetUploadStatusResponse_namespaceName = &s3P8R
+var GetUploadStatusResponse_namespaceVersion = &s4SvA
+var GetUploadStatusResponse_failureReason = &sL4cP
+var GetUploadStatusResponse_createdDate = &s2li5
+
+var ListFlowExecutionMessagesRequest = &sAXBU
+var ListFlowExecutionMessagesRequest_flowExecutionId = &sbCin
+var ListFlowExecutionMessagesRequest_nextToken = &sS15t
+var ListFlowExecutionMessagesRequest_maxResults = &soIY8
+
+var ListFlowExecutionMessagesResponse = &sd333
+var ListFlowExecutionMessagesResponse_messages = &sCM3s
+var ListFlowExecutionMessagesResponse_nextToken = &svq3C
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_maxResults = &sWiXI
+var ListTagsForResourceRequest_resourceArn = &sr9js
+var ListTagsForResourceRequest_nextToken = &sIE1J
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+var ListTagsForResourceResponse_nextToken = &sMg7Z
+
+var SearchEntitiesRequest = &sJZ4r
+var SearchEntitiesRequest_entityTypes = &s5q41
+var SearchEntitiesRequest_filters = &s6afi
+var SearchEntitiesRequest_nextToken = &sJq3t
+var SearchEntitiesRequest_maxResults = &sSOzN
+var SearchEntitiesRequest_namespaceVersion = &sy1Vm
+
+var SearchEntitiesResponse = &smILQ
+var SearchEntitiesResponse_descriptions = &sXnx4
+var SearchEntitiesResponse_nextToken = &sWjwA
+
+var SearchFlowExecutionsRequest = &sMsUO
+var SearchFlowExecutionsRequest_systemInstanceId = &s9qtd
+var SearchFlowExecutionsRequest_flowExecutionId = &smXqM
+var SearchFlowExecutionsRequest_startTime = &sWGEy
+var SearchFlowExecutionsRequest_endTime = &s0kvk
+var SearchFlowExecutionsRequest_nextToken = &sgdVk
+var SearchFlowExecutionsRequest_maxResults = &sfoep
+
+var SearchFlowExecutionsResponse = &sFqbi
+var SearchFlowExecutionsResponse_summaries = &s2ovh
+var SearchFlowExecutionsResponse_nextToken = &smwc1
+
+var SearchFlowTemplatesRequest = &sGrni
+var SearchFlowTemplatesRequest_filters = &sq9cC
+var SearchFlowTemplatesRequest_nextToken = &sXrds
+var SearchFlowTemplatesRequest_maxResults = &sMvQI
+
+var SearchFlowTemplatesResponse = &sz8KF
+var SearchFlowTemplatesResponse_summaries = &sCli9
+var SearchFlowTemplatesResponse_nextToken = &sF293
+
+var SearchSystemInstancesRequest = &sK2fr
+var SearchSystemInstancesRequest_filters = &sMMsy
+var SearchSystemInstancesRequest_nextToken = &sw0Gk
+var SearchSystemInstancesRequest_maxResults = &sgVl7
+
+var SearchSystemInstancesResponse = &sprug
+var SearchSystemInstancesResponse_summaries = &sFVum
+var SearchSystemInstancesResponse_nextToken = &sCxH1
+
+var SearchSystemTemplatesRequest = &sOBmq
+var SearchSystemTemplatesRequest_filters = &sKzqc
+var SearchSystemTemplatesRequest_nextToken = &sRNsQ
+var SearchSystemTemplatesRequest_maxResults = &sYbLM
+
+var SearchSystemTemplatesResponse = &sOK4f
+var SearchSystemTemplatesResponse_summaries = &s7pl0
+var SearchSystemTemplatesResponse_nextToken = &sNnbK
+
+var SearchThingsRequest = &svCbu
+var SearchThingsRequest_entityId = &sWBLN
+var SearchThingsRequest_nextToken = &s5z6G
+var SearchThingsRequest_maxResults = &svzUe
+var SearchThingsRequest_namespaceVersion = &syZ8h
+
+var SearchThingsResponse = &sXNmE
+var SearchThingsResponse_things = &sYsDt
+var SearchThingsResponse_nextToken = &swhkR
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UndeploySystemInstanceRequest = &s1SXd
+var UndeploySystemInstanceRequest_id = &sjdhQ
+
+var UndeploySystemInstanceResponse = &sMKkw
+var UndeploySystemInstanceResponse_summary = &sKcDx
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateFlowTemplateRequest = &scjr6
+var UpdateFlowTemplateRequest_id = &sfPFI
+var UpdateFlowTemplateRequest_definition = &sYmT5
+var UpdateFlowTemplateRequest_compatibleNamespaceVersion = &s7btb
+
+var UpdateFlowTemplateResponse = &seLM3
+var UpdateFlowTemplateResponse_summary = &sxsVw
+
+var UpdateSystemTemplateRequest = &sWtqI
+var UpdateSystemTemplateRequest_id = &sS9gM
+var UpdateSystemTemplateRequest_definition = &srxr5
+var UpdateSystemTemplateRequest_compatibleNamespaceVersion = &sRpsb
+
+var UpdateSystemTemplateResponse = &sD2Yi
+var UpdateSystemTemplateResponse_summary = &sLq2n
+
+var UploadEntityDefinitionsRequest = &sLxko
+var UploadEntityDefinitionsRequest_document = &s9I38
+var UploadEntityDefinitionsRequest_syncWithPublicNamespace = &s0yHZ
+var UploadEntityDefinitionsRequest_deprecateExistingEntities = &sV6ip
+
+var UploadEntityDefinitionsResponse = &sYOwz
+var UploadEntityDefinitionsResponse_uploadId = &sEARn
+
+var IotThingsGraphFrontEndService = &smithy.ServiceSchema{Schema: &srPKi, Version: "2018-09-06"}

@@ -7,229 +7,227 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eDeleteConnectionRecordingPreferences                                        smithy.SchemaExtensions
-	eGetConnectionRecordingPreferences                                           smithy.SchemaExtensions
-	eUpdateConnectionRecordingPreferences                                        smithy.SchemaExtensions
-	e_SSMGuiConnect                                                              smithy.SchemaExtensions
-	eAccessDeniedException                                                       smithy.SchemaExtensions
-	eAccessDeniedException_message                                               smithy.SchemaExtensions
-	e_AccountId                                                                  smithy.SchemaExtensions
-	e_BucketName                                                                 smithy.SchemaExtensions
-	e_ClientToken                                                                smithy.SchemaExtensions
-	eConflictException                                                           smithy.SchemaExtensions
-	eConflictException_message                                                   smithy.SchemaExtensions
-	eConnectionRecordingPreferences                                              smithy.SchemaExtensions
-	eConnectionRecordingPreferences_RecordingDestinations                        smithy.SchemaExtensions
-	eConnectionRecordingPreferences_KMSKeyArn                                    smithy.SchemaExtensions
-	e_ErrorMessage                                                               smithy.SchemaExtensions
-	eInternalServerException                                                     smithy.SchemaExtensions
-	eInternalServerException_message                                             smithy.SchemaExtensions
-	eRecordingDestinations                                                       smithy.SchemaExtensions
-	eRecordingDestinations_S3Buckets                                             smithy.SchemaExtensions
-	eResourceNotFoundException                                                   smithy.SchemaExtensions
-	eResourceNotFoundException_message                                           smithy.SchemaExtensions
-	eS3Bucket                                                                    smithy.SchemaExtensions
-	eS3Bucket_BucketOwner                                                        smithy.SchemaExtensions
-	eS3Bucket_BucketName                                                         smithy.SchemaExtensions
-	e_S3Buckets                                                                  smithy.SchemaExtensions
-	e_S3Buckets_member                                                           smithy.SchemaExtensions
-	eServiceQuotaExceededException                                               smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                       smithy.SchemaExtensions
-	eThrottlingException                                                         smithy.SchemaExtensions
-	eThrottlingException_message                                                 smithy.SchemaExtensions
-	eValidationException                                                         smithy.SchemaExtensions
-	eValidationException_message                                                 smithy.SchemaExtensions
-	eDeleteConnectionRecordingPreferencesRequest                                 smithy.SchemaExtensions
-	eDeleteConnectionRecordingPreferencesRequest_ClientToken                     smithy.SchemaExtensions
-	eDeleteConnectionRecordingPreferencesResponse                                smithy.SchemaExtensions
-	eDeleteConnectionRecordingPreferencesResponse_ClientToken                    smithy.SchemaExtensions
-	eGetConnectionRecordingPreferencesResponse                                   smithy.SchemaExtensions
-	eGetConnectionRecordingPreferencesResponse_ClientToken                       smithy.SchemaExtensions
-	eGetConnectionRecordingPreferencesResponse_ConnectionRecordingPreferences    smithy.SchemaExtensions
-	eUpdateConnectionRecordingPreferencesRequest                                 smithy.SchemaExtensions
-	eUpdateConnectionRecordingPreferencesRequest_ConnectionRecordingPreferences  smithy.SchemaExtensions
-	eUpdateConnectionRecordingPreferencesRequest_ClientToken                     smithy.SchemaExtensions
-	eUpdateConnectionRecordingPreferencesResponse                                smithy.SchemaExtensions
-	eUpdateConnectionRecordingPreferencesResponse_ClientToken                    smithy.SchemaExtensions
-	eUpdateConnectionRecordingPreferencesResponse_ConnectionRecordingPreferences smithy.SchemaExtensions
+const ns = "com.amazonaws.ssmguiconnect"
+
+const (
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iDeleteConnectionRecordingPreferences         = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "DeleteConnectionRecordingPreferences"}
-	iGetConnectionRecordingPreferences            = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "GetConnectionRecordingPreferences"}
-	iUpdateConnectionRecordingPreferences         = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "UpdateConnectionRecordingPreferences"}
-	i_SSMGuiConnect                               = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "SSMGuiConnect"}
-	iAccessDeniedException                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "AccessDeniedException"}
-	i_AccountId                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "AccountId"}
-	i_BucketName                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "BucketName"}
-	i_ClientToken                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "ClientToken"}
-	iConflictException                            = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "ConflictException"}
-	iConnectionRecordingPreferences               = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "ConnectionRecordingPreferences"}
-	i_ErrorMessage                                = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "ErrorMessage"}
-	iInternalServerException                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "InternalServerException"}
-	iRecordingDestinations                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "RecordingDestinations"}
-	iResourceNotFoundException                    = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "ResourceNotFoundException"}
-	iS3Bucket                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "S3Bucket"}
-	i_S3Buckets                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "S3Buckets"}
-	iServiceQuotaExceededException                = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "ServiceQuotaExceededException"}
-	iThrottlingException                          = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "ThrottlingException"}
-	iValidationException                          = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "ValidationException"}
-	iDeleteConnectionRecordingPreferencesRequest  = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "DeleteConnectionRecordingPreferencesRequest"}
-	iDeleteConnectionRecordingPreferencesResponse = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "DeleteConnectionRecordingPreferencesResponse"}
-	iGetConnectionRecordingPreferencesResponse    = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "GetConnectionRecordingPreferencesResponse"}
-	iUpdateConnectionRecordingPreferencesRequest  = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "UpdateConnectionRecordingPreferencesRequest"}
-	iUpdateConnectionRecordingPreferencesResponse = smithy.ShapeName{Namespace: "com.amazonaws.ssmguiconnect", Name: "UpdateConnectionRecordingPreferencesResponse"}
-	pString                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eee2a,
+	e8nJs,
+	exjDR,
+	e7iqz,
+	erhKV, eeVOu,
+	eB6R6,
+	eaVgw,
+	eMQq9,
+	erXRE, eXdI4,
+	ecbPZ, edend, ejypK,
+	euPT3,
+	ew1MU, eFXmQ,
+	eIuhZ, e7QwA,
+	evunP, ezfzD,
+	eOLeQ, eOiNT, eQbgC,
+	eLJRv, eI20Q,
+	e0a0b, eqpX5,
+	eOkKV, eJb8b,
+	eOfYK, eCVAt,
+	elFyd, eXTIB,
+	eD0rp, eRHJu,
+	eRxPr, eNyJr, ejCu1,
+	eapLU, eywzk, eZSRM,
+	euOKM, eiWUi, e1lM5 smithy.SchemaExtensions
+
+var iee2a = n("DeleteConnectionRecordingPreferences")
+var i8nJs = n("GetConnectionRecordingPreferences")
+var ixjDR = n("UpdateConnectionRecordingPreferences")
+var i7iqz = n("SSMGuiConnect")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var iaVgw = n("BucketName")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var icbPZ = n("ConnectionRecordingPreferences")
+var iuPT3 = n("ErrorMessage")
+var iw1MU = n("InternalServerException")
+var iIuhZ = n("RecordingDestinations")
+var ivunP = n("ResourceNotFoundException")
+var iOLeQ = n("S3Bucket")
+var iLJRv = n("S3Buckets")
+var i0a0b = n("ServiceQuotaExceededException")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var ilFyd = n("DeleteConnectionRecordingPreferencesRequest")
+var iD0rp = n("DeleteConnectionRecordingPreferencesResponse")
+var iRxPr = n("GetConnectionRecordingPreferencesResponse")
+var iapLU = n("UpdateConnectionRecordingPreferencesRequest")
+var iuOKM = n("UpdateConnectionRecordingPreferencesResponse")
+var pString = p("String")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteConnectionRecordingPreferences",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetConnectionRecordingPreferences",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateConnectionRecordingPreferences",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mConnectionRecordingPreferences = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectionRecordingPreferences_RecordingDestinations, &sConnectionRecordingPreferences_KMSKeyArn}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mRecordingDestinations = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordingDestinations_S3Buckets}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mS3Bucket = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Bucket_BucketOwner, &sS3Bucket_BucketName}}
-var m_S3Buckets = smithy.SchemaMembers{List: []*smithy.Schema{&s_S3Buckets_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mDeleteConnectionRecordingPreferencesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteConnectionRecordingPreferencesRequest_ClientToken}}
-var mDeleteConnectionRecordingPreferencesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteConnectionRecordingPreferencesResponse_ClientToken}}
-var mGetConnectionRecordingPreferencesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConnectionRecordingPreferencesResponse_ClientToken, &sGetConnectionRecordingPreferencesResponse_ConnectionRecordingPreferences}}
-var mUpdateConnectionRecordingPreferencesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateConnectionRecordingPreferencesRequest_ConnectionRecordingPreferences, &sUpdateConnectionRecordingPreferencesRequest_ClientToken}}
-var mUpdateConnectionRecordingPreferencesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateConnectionRecordingPreferencesResponse_ClientToken, &sUpdateConnectionRecordingPreferencesResponse_ConnectionRecordingPreferences}}
+var mrhKV = l(&seVOu)
+var mrXRE = l(&sXdI4)
+var mcbPZ = l(&sdend, &sjypK)
+var mw1MU = l(&sFXmQ)
+var mIuhZ = l(&s7QwA)
+var mvunP = l(&szfzD)
+var mOLeQ = l(&sOiNT, &sQbgC)
+var mLJRv = l(&sI20Q)
+var m0a0b = l(&sqpX5)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt)
+var mlFyd = l(&sXTIB)
+var mD0rp = l(&sRHJu)
+var mRxPr = l(&sNyJr, &sjCu1)
+var mapLU = l(&sywzk, &sZSRM)
+var muOKM = l(&siWUi, &s1lM5)
 
-var sDeleteConnectionRecordingPreferences = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnectionRecordingPreferences, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eDeleteConnectionRecordingPreferences})
-var sGetConnectionRecordingPreferences = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnectionRecordingPreferences, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetConnectionRecordingPreferences})
-var sUpdateConnectionRecordingPreferences = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConnectionRecordingPreferences, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eUpdateConnectionRecordingPreferences})
-var s_SSMGuiConnect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SSMGuiConnect, Type: smithy.ShapeTypeService, Ext: &e_SSMGuiConnect})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BucketName, Type: smithy.ShapeTypeString, Ext: &e_BucketName})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConnectionRecordingPreferences = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectionRecordingPreferences, Members: &mConnectionRecordingPreferences, Type: smithy.ShapeTypeStructure, Ext: &eConnectionRecordingPreferences})
-var sConnectionRecordingPreferences_RecordingDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecordingDestinations", ID: &iRecordingDestinations, Members: &mRecordingDestinations, Type: smithy.ShapeTypeStructure, Ext: &eConnectionRecordingPreferences_RecordingDestinations})
-var sConnectionRecordingPreferences_KMSKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKeyArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConnectionRecordingPreferences_KMSKeyArn})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sRecordingDestinations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordingDestinations, Members: &mRecordingDestinations, Type: smithy.ShapeTypeStructure, Ext: &eRecordingDestinations})
-var sRecordingDestinations_S3Buckets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Buckets", ID: &i_S3Buckets, Members: &m_S3Buckets, Type: smithy.ShapeTypeList, Ext: &eRecordingDestinations_S3Buckets})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sS3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Bucket, Members: &mS3Bucket, Type: smithy.ShapeTypeStructure, Ext: &eS3Bucket})
-var sS3Bucket_BucketOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketOwner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eS3Bucket_BucketOwner})
-var sS3Bucket_BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketName", ID: &i_BucketName, Type: smithy.ShapeTypeString, Ext: &eS3Bucket_BucketName})
-var s_S3Buckets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Buckets, Members: &m_S3Buckets, Type: smithy.ShapeTypeList, Ext: &e_S3Buckets})
-var s_S3Buckets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iS3Bucket, Members: &mS3Bucket, Type: smithy.ShapeTypeStructure, Ext: &e_S3Buckets_member})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sDeleteConnectionRecordingPreferencesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnectionRecordingPreferencesRequest, Members: &mDeleteConnectionRecordingPreferencesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConnectionRecordingPreferencesRequest})
-var sDeleteConnectionRecordingPreferencesRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteConnectionRecordingPreferencesRequest_ClientToken})
-var sDeleteConnectionRecordingPreferencesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnectionRecordingPreferencesResponse, Members: &mDeleteConnectionRecordingPreferencesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConnectionRecordingPreferencesResponse})
-var sDeleteConnectionRecordingPreferencesResponse_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteConnectionRecordingPreferencesResponse_ClientToken})
-var sGetConnectionRecordingPreferencesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnectionRecordingPreferencesResponse, Members: &mGetConnectionRecordingPreferencesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectionRecordingPreferencesResponse})
-var sGetConnectionRecordingPreferencesResponse_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eGetConnectionRecordingPreferencesResponse_ClientToken})
-var sGetConnectionRecordingPreferencesResponse_ConnectionRecordingPreferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionRecordingPreferences", ID: &iConnectionRecordingPreferences, Members: &mConnectionRecordingPreferences, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectionRecordingPreferencesResponse_ConnectionRecordingPreferences})
-var sUpdateConnectionRecordingPreferencesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConnectionRecordingPreferencesRequest, Members: &mUpdateConnectionRecordingPreferencesRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConnectionRecordingPreferencesRequest})
-var sUpdateConnectionRecordingPreferencesRequest_ConnectionRecordingPreferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionRecordingPreferences", ID: &iConnectionRecordingPreferences, Members: &mConnectionRecordingPreferences, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConnectionRecordingPreferencesRequest_ConnectionRecordingPreferences})
-var sUpdateConnectionRecordingPreferencesRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateConnectionRecordingPreferencesRequest_ClientToken})
-var sUpdateConnectionRecordingPreferencesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConnectionRecordingPreferencesResponse, Members: &mUpdateConnectionRecordingPreferencesResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConnectionRecordingPreferencesResponse})
-var sUpdateConnectionRecordingPreferencesResponse_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateConnectionRecordingPreferencesResponse_ClientToken})
-var sUpdateConnectionRecordingPreferencesResponse_ConnectionRecordingPreferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionRecordingPreferences", ID: &iConnectionRecordingPreferences, Members: &mConnectionRecordingPreferences, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConnectionRecordingPreferencesResponse_ConnectionRecordingPreferences})
+var see2a = s(&iee2a, nil, &t1, kO, &eee2a)
+var s8nJs = s(&i8nJs, nil, &t2, kO, &e8nJs)
+var sxjDR = s(&ixjDR, nil, &t3, kO, &exjDR)
+var s7iqz = s(&i7iqz, nil, nil, kV, &e7iqz)
+var srhKV = s(&irhKV, &mrhKV, &t4, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var saVgw = s(&iaVgw, nil, nil, ks, &eaVgw)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t5, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
+var scbPZ = s(&icbPZ, &mcbPZ, nil, kT, &ecbPZ)
+var sdend = f("RecordingDestinations", &iIuhZ, &mIuhZ, nil, kT, &edend)
+var sjypK = f("KMSKeyArn", &pString, nil, nil, ks, &ejypK)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sw1MU = s(&iw1MU, &mw1MU, &t6, kT, &ew1MU)
+var sFXmQ = f("message", &iuPT3, nil, nil, ks, &eFXmQ)
+var sIuhZ = s(&iIuhZ, &mIuhZ, nil, kT, &eIuhZ)
+var s7QwA = f("S3Buckets", &iLJRv, &mLJRv, nil, kL, &e7QwA)
+var svunP = s(&ivunP, &mvunP, &t7, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sOLeQ = s(&iOLeQ, &mOLeQ, nil, kT, &eOLeQ)
+var sOiNT = f("BucketOwner", &iB6R6, nil, nil, ks, &eOiNT)
+var sQbgC = f("BucketName", &iaVgw, nil, nil, ks, &eQbgC)
+var sLJRv = s(&iLJRv, &mLJRv, nil, kL, &eLJRv)
+var sI20Q = f("member", &iOLeQ, &mOLeQ, nil, kT, &eI20Q)
+var s0a0b = s(&i0a0b, &m0a0b, &t8, kT, &e0a0b)
+var sqpX5 = f("message", &iuPT3, nil, nil, ks, &eqpX5)
+var sOkKV = s(&iOkKV, &mOkKV, &t9, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var sOfYK = s(&iOfYK, &mOfYK, &t10, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
+var slFyd = s(&ilFyd, &mlFyd, nil, kT, &elFyd)
+var sXTIB = f("ClientToken", &iMQq9, nil, nil, ks, &eXTIB)
+var sD0rp = s(&iD0rp, &mD0rp, nil, kT, &eD0rp)
+var sRHJu = f("ClientToken", &iMQq9, nil, nil, ks, &eRHJu)
+var sRxPr = s(&iRxPr, &mRxPr, nil, kT, &eRxPr)
+var sNyJr = f("ClientToken", &iMQq9, nil, nil, ks, &eNyJr)
+var sjCu1 = f("ConnectionRecordingPreferences", &icbPZ, &mcbPZ, nil, kT, &ejCu1)
+var sapLU = s(&iapLU, &mapLU, nil, kT, &eapLU)
+var sywzk = f("ConnectionRecordingPreferences", &icbPZ, &mcbPZ, nil, kT, &eywzk)
+var sZSRM = f("ClientToken", &iMQq9, nil, nil, ks, &eZSRM)
+var suOKM = s(&iuOKM, &muOKM, nil, kT, &euOKM)
+var siWUi = f("ClientToken", &iMQq9, nil, nil, ks, &eiWUi)
+var s1lM5 = f("ConnectionRecordingPreferences", &icbPZ, &mcbPZ, nil, kT, &e1lM5)
 
-var DeleteConnectionRecordingPreferences = &sDeleteConnectionRecordingPreferences
+var DeleteConnectionRecordingPreferences = &see2a
 
-var GetConnectionRecordingPreferences = &sGetConnectionRecordingPreferences
+var GetConnectionRecordingPreferences = &s8nJs
 
-var UpdateConnectionRecordingPreferences = &sUpdateConnectionRecordingPreferences
+var UpdateConnectionRecordingPreferences = &sxjDR
 
-var _SSMGuiConnect = &s_SSMGuiConnect
+var _SSMGuiConnect = &s7iqz
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var _AccountId = &s_AccountId
+var _AccountId = &sB6R6
 
-var _BucketName = &s_BucketName
+var _BucketName = &saVgw
 
-var _ClientToken = &s_ClientToken
+var _ClientToken = &sMQq9
 
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
 
-var ConnectionRecordingPreferences = &sConnectionRecordingPreferences
-var ConnectionRecordingPreferences_RecordingDestinations = &sConnectionRecordingPreferences_RecordingDestinations
-var ConnectionRecordingPreferences_KMSKeyArn = &sConnectionRecordingPreferences_KMSKeyArn
+var ConnectionRecordingPreferences = &scbPZ
+var ConnectionRecordingPreferences_RecordingDestinations = &sdend
+var ConnectionRecordingPreferences_KMSKeyArn = &sjypK
 
-var _ErrorMessage = &s_ErrorMessage
+var _ErrorMessage = &suPT3
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
 
-var RecordingDestinations = &sRecordingDestinations
-var RecordingDestinations_S3Buckets = &sRecordingDestinations_S3Buckets
+var RecordingDestinations = &sIuhZ
+var RecordingDestinations_S3Buckets = &s7QwA
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
 
-var S3Bucket = &sS3Bucket
-var S3Bucket_BucketOwner = &sS3Bucket_BucketOwner
-var S3Bucket_BucketName = &sS3Bucket_BucketName
+var S3Bucket = &sOLeQ
+var S3Bucket_BucketOwner = &sOiNT
+var S3Bucket_BucketName = &sQbgC
 
-var _S3Buckets = &s_S3Buckets
-var _S3Buckets_member = &s_S3Buckets_member
+var _S3Buckets = &sLJRv
+var _S3Buckets_member = &sI20Q
 
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
 
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
 
-var DeleteConnectionRecordingPreferencesRequest = &sDeleteConnectionRecordingPreferencesRequest
-var DeleteConnectionRecordingPreferencesRequest_ClientToken = &sDeleteConnectionRecordingPreferencesRequest_ClientToken
+var DeleteConnectionRecordingPreferencesRequest = &slFyd
+var DeleteConnectionRecordingPreferencesRequest_ClientToken = &sXTIB
 
-var DeleteConnectionRecordingPreferencesResponse = &sDeleteConnectionRecordingPreferencesResponse
-var DeleteConnectionRecordingPreferencesResponse_ClientToken = &sDeleteConnectionRecordingPreferencesResponse_ClientToken
+var DeleteConnectionRecordingPreferencesResponse = &sD0rp
+var DeleteConnectionRecordingPreferencesResponse_ClientToken = &sRHJu
 
-var GetConnectionRecordingPreferencesResponse = &sGetConnectionRecordingPreferencesResponse
-var GetConnectionRecordingPreferencesResponse_ClientToken = &sGetConnectionRecordingPreferencesResponse_ClientToken
-var GetConnectionRecordingPreferencesResponse_ConnectionRecordingPreferences = &sGetConnectionRecordingPreferencesResponse_ConnectionRecordingPreferences
+var GetConnectionRecordingPreferencesResponse = &sRxPr
+var GetConnectionRecordingPreferencesResponse_ClientToken = &sNyJr
+var GetConnectionRecordingPreferencesResponse_ConnectionRecordingPreferences = &sjCu1
 
-var UpdateConnectionRecordingPreferencesRequest = &sUpdateConnectionRecordingPreferencesRequest
-var UpdateConnectionRecordingPreferencesRequest_ConnectionRecordingPreferences = &sUpdateConnectionRecordingPreferencesRequest_ConnectionRecordingPreferences
-var UpdateConnectionRecordingPreferencesRequest_ClientToken = &sUpdateConnectionRecordingPreferencesRequest_ClientToken
+var UpdateConnectionRecordingPreferencesRequest = &sapLU
+var UpdateConnectionRecordingPreferencesRequest_ConnectionRecordingPreferences = &sywzk
+var UpdateConnectionRecordingPreferencesRequest_ClientToken = &sZSRM
 
-var UpdateConnectionRecordingPreferencesResponse = &sUpdateConnectionRecordingPreferencesResponse
-var UpdateConnectionRecordingPreferencesResponse_ClientToken = &sUpdateConnectionRecordingPreferencesResponse_ClientToken
-var UpdateConnectionRecordingPreferencesResponse_ConnectionRecordingPreferences = &sUpdateConnectionRecordingPreferencesResponse_ConnectionRecordingPreferences
+var UpdateConnectionRecordingPreferencesResponse = &suOKM
+var UpdateConnectionRecordingPreferencesResponse_ClientToken = &siWUi
+var UpdateConnectionRecordingPreferencesResponse_ConnectionRecordingPreferences = &s1lM5
 
-var SSMGuiConnect = &smithy.ServiceSchema{Schema: &s_SSMGuiConnect, Version: "2021-05-01"}
+var SSMGuiConnect = &smithy.ServiceSchema{Schema: &s7iqz, Version: "2021-05-01"}

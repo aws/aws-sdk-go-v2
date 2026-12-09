@@ -7,874 +7,802 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAcceptPrimaryEmailUpdate                                smithy.SchemaExtensions
-	eDeleteAlternateContact                                  smithy.SchemaExtensions
-	eDisableRegion                                           smithy.SchemaExtensions
-	eEnableRegion                                            smithy.SchemaExtensions
-	eGetAccountInformation                                   smithy.SchemaExtensions
-	eGetAlternateContact                                     smithy.SchemaExtensions
-	eGetContactInformation                                   smithy.SchemaExtensions
-	eGetGovCloudAccountInformation                           smithy.SchemaExtensions
-	eGetPrimaryEmail                                         smithy.SchemaExtensions
-	eGetPrimaryEmailUpdateStatus                             smithy.SchemaExtensions
-	eGetRegionOptStatus                                      smithy.SchemaExtensions
-	eListRegions                                             smithy.SchemaExtensions
-	ePutAccountName                                          smithy.SchemaExtensions
-	ePutAlternateContact                                     smithy.SchemaExtensions
-	ePutContactInformation                                   smithy.SchemaExtensions
-	eSendPhoneNumberVerification                             smithy.SchemaExtensions
-	eStartPrimaryEmailUpdate                                 smithy.SchemaExtensions
-	eVerifyPhoneNumber                                       smithy.SchemaExtensions
-	e_Account                                                smithy.SchemaExtensions
-	eAccessDeniedException                                   smithy.SchemaExtensions
-	eAccessDeniedException_message                           smithy.SchemaExtensions
-	eAccessDeniedException_errorType                         smithy.SchemaExtensions
-	e_AccountCreatedDate                                     smithy.SchemaExtensions
-	e_AccountId                                              smithy.SchemaExtensions
-	e_AccountName                                            smithy.SchemaExtensions
-	e_AccountState                                           smithy.SchemaExtensions
-	e_AddressLine                                            smithy.SchemaExtensions
-	eAlternateContact                                        smithy.SchemaExtensions
-	eAlternateContact_Name                                   smithy.SchemaExtensions
-	eAlternateContact_Title                                  smithy.SchemaExtensions
-	eAlternateContact_EmailAddress                           smithy.SchemaExtensions
-	eAlternateContact_PhoneNumber                            smithy.SchemaExtensions
-	eAlternateContact_AlternateContactType                   smithy.SchemaExtensions
-	e_AlternateContactType                                   smithy.SchemaExtensions
-	e_AwsAccountState                                        smithy.SchemaExtensions
-	e_City                                                   smithy.SchemaExtensions
-	e_CompanyName                                            smithy.SchemaExtensions
-	eConflictException                                       smithy.SchemaExtensions
-	eConflictException_message                               smithy.SchemaExtensions
-	eConflictException_errorType                             smithy.SchemaExtensions
-	eContactInformation                                      smithy.SchemaExtensions
-	eContactInformation_FullName                             smithy.SchemaExtensions
-	eContactInformation_AddressLine1                         smithy.SchemaExtensions
-	eContactInformation_AddressLine2                         smithy.SchemaExtensions
-	eContactInformation_AddressLine3                         smithy.SchemaExtensions
-	eContactInformation_City                                 smithy.SchemaExtensions
-	eContactInformation_StateOrRegion                        smithy.SchemaExtensions
-	eContactInformation_DistrictOrCounty                     smithy.SchemaExtensions
-	eContactInformation_PostalCode                           smithy.SchemaExtensions
-	eContactInformation_CountryCode                          smithy.SchemaExtensions
-	eContactInformation_PhoneNumber                          smithy.SchemaExtensions
-	eContactInformation_CompanyName                          smithy.SchemaExtensions
-	eContactInformation_WebsiteUrl                           smithy.SchemaExtensions
-	e_ContactInformationPhoneNumber                          smithy.SchemaExtensions
-	e_CountryCode                                            smithy.SchemaExtensions
-	e_DistrictOrCounty                                       smithy.SchemaExtensions
-	e_EmailAddress                                           smithy.SchemaExtensions
-	e_FullName                                               smithy.SchemaExtensions
-	eInternalServerException                                 smithy.SchemaExtensions
-	eInternalServerException_message                         smithy.SchemaExtensions
-	eInternalServerException_errorType                       smithy.SchemaExtensions
-	e_Name                                                   smithy.SchemaExtensions
-	e_Otp                                                    smithy.SchemaExtensions
-	e_PhoneNumber                                            smithy.SchemaExtensions
-	e_PhoneNumberVerificationStatus                          smithy.SchemaExtensions
-	e_PostalCode                                             smithy.SchemaExtensions
-	e_PrimaryEmailAddress                                    smithy.SchemaExtensions
-	e_PrimaryEmailUpdateStatus                               smithy.SchemaExtensions
-	eRegion                                                  smithy.SchemaExtensions
-	eRegion_RegionName                                       smithy.SchemaExtensions
-	eRegion_RegionOptStatus                                  smithy.SchemaExtensions
-	e_RegionName                                             smithy.SchemaExtensions
-	e_RegionOptList                                          smithy.SchemaExtensions
-	e_RegionOptList_member                                   smithy.SchemaExtensions
-	e_RegionOptStatus                                        smithy.SchemaExtensions
-	e_RegionOptStatusList                                    smithy.SchemaExtensions
-	e_RegionOptStatusList_member                             smithy.SchemaExtensions
-	eResourceNotFoundException                               smithy.SchemaExtensions
-	eResourceNotFoundException_message                       smithy.SchemaExtensions
-	eResourceNotFoundException_errorType                     smithy.SchemaExtensions
-	eResourceUnavailableException                            smithy.SchemaExtensions
-	eResourceUnavailableException_message                    smithy.SchemaExtensions
-	eResourceUnavailableException_errorType                  smithy.SchemaExtensions
-	e_SensitiveString                                        smithy.SchemaExtensions
-	e_StateOrRegion                                          smithy.SchemaExtensions
-	e_Title                                                  smithy.SchemaExtensions
-	eTooManyRequestsException                                smithy.SchemaExtensions
-	eTooManyRequestsException_message                        smithy.SchemaExtensions
-	eTooManyRequestsException_errorType                      smithy.SchemaExtensions
-	eValidationException                                     smithy.SchemaExtensions
-	eValidationException_message                             smithy.SchemaExtensions
-	eValidationException_reason                              smithy.SchemaExtensions
-	eValidationException_fieldList                           smithy.SchemaExtensions
-	eValidationExceptionField                                smithy.SchemaExtensions
-	eValidationExceptionField_name                           smithy.SchemaExtensions
-	eValidationExceptionField_message                        smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                           smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                    smithy.SchemaExtensions
-	e_ValidationExceptionReason                              smithy.SchemaExtensions
-	e_WebsiteUrl                                             smithy.SchemaExtensions
-	eAcceptPrimaryEmailUpdateRequest                         smithy.SchemaExtensions
-	eAcceptPrimaryEmailUpdateRequest_AccountId               smithy.SchemaExtensions
-	eAcceptPrimaryEmailUpdateRequest_PrimaryEmail            smithy.SchemaExtensions
-	eAcceptPrimaryEmailUpdateRequest_Otp                     smithy.SchemaExtensions
-	eAcceptPrimaryEmailUpdateResponse                        smithy.SchemaExtensions
-	eAcceptPrimaryEmailUpdateResponse_Status                 smithy.SchemaExtensions
-	eDeleteAlternateContactRequest                           smithy.SchemaExtensions
-	eDeleteAlternateContactRequest_AlternateContactType      smithy.SchemaExtensions
-	eDeleteAlternateContactRequest_AccountId                 smithy.SchemaExtensions
-	eDisableRegionRequest                                    smithy.SchemaExtensions
-	eDisableRegionRequest_AccountId                          smithy.SchemaExtensions
-	eDisableRegionRequest_RegionName                         smithy.SchemaExtensions
-	eEnableRegionRequest                                     smithy.SchemaExtensions
-	eEnableRegionRequest_AccountId                           smithy.SchemaExtensions
-	eEnableRegionRequest_RegionName                          smithy.SchemaExtensions
-	eGetAccountInformationRequest                            smithy.SchemaExtensions
-	eGetAccountInformationRequest_AccountId                  smithy.SchemaExtensions
-	eGetAccountInformationResponse                           smithy.SchemaExtensions
-	eGetAccountInformationResponse_AccountId                 smithy.SchemaExtensions
-	eGetAccountInformationResponse_AccountName               smithy.SchemaExtensions
-	eGetAccountInformationResponse_AccountCreatedDate        smithy.SchemaExtensions
-	eGetAccountInformationResponse_AccountState              smithy.SchemaExtensions
-	eGetAlternateContactRequest                              smithy.SchemaExtensions
-	eGetAlternateContactRequest_AlternateContactType         smithy.SchemaExtensions
-	eGetAlternateContactRequest_AccountId                    smithy.SchemaExtensions
-	eGetAlternateContactResponse                             smithy.SchemaExtensions
-	eGetAlternateContactResponse_AlternateContact            smithy.SchemaExtensions
-	eGetContactInformationRequest                            smithy.SchemaExtensions
-	eGetContactInformationRequest_AccountId                  smithy.SchemaExtensions
-	eGetContactInformationResponse                           smithy.SchemaExtensions
-	eGetContactInformationResponse_ContactInformation        smithy.SchemaExtensions
-	eGetContactInformationResponse_VerificationStatus        smithy.SchemaExtensions
-	eGetGovCloudAccountInformationRequest                    smithy.SchemaExtensions
-	eGetGovCloudAccountInformationRequest_StandardAccountId  smithy.SchemaExtensions
-	eGetGovCloudAccountInformationResponse                   smithy.SchemaExtensions
-	eGetGovCloudAccountInformationResponse_GovCloudAccountId smithy.SchemaExtensions
-	eGetGovCloudAccountInformationResponse_AccountState      smithy.SchemaExtensions
-	eGetPrimaryEmailRequest                                  smithy.SchemaExtensions
-	eGetPrimaryEmailRequest_AccountId                        smithy.SchemaExtensions
-	eGetPrimaryEmailResponse                                 smithy.SchemaExtensions
-	eGetPrimaryEmailResponse_PrimaryEmail                    smithy.SchemaExtensions
-	eGetPrimaryEmailUpdateStatusRequest                      smithy.SchemaExtensions
-	eGetPrimaryEmailUpdateStatusRequest_AccountId            smithy.SchemaExtensions
-	eGetPrimaryEmailUpdateStatusResponse                     smithy.SchemaExtensions
-	eGetPrimaryEmailUpdateStatusResponse_Status              smithy.SchemaExtensions
-	eGetPrimaryEmailUpdateStatusResponse_UpdatedAt           smithy.SchemaExtensions
-	eGetRegionOptStatusRequest                               smithy.SchemaExtensions
-	eGetRegionOptStatusRequest_AccountId                     smithy.SchemaExtensions
-	eGetRegionOptStatusRequest_RegionName                    smithy.SchemaExtensions
-	eGetRegionOptStatusResponse                              smithy.SchemaExtensions
-	eGetRegionOptStatusResponse_RegionName                   smithy.SchemaExtensions
-	eGetRegionOptStatusResponse_RegionOptStatus              smithy.SchemaExtensions
-	eListRegionsRequest                                      smithy.SchemaExtensions
-	eListRegionsRequest_AccountId                            smithy.SchemaExtensions
-	eListRegionsRequest_MaxResults                           smithy.SchemaExtensions
-	eListRegionsRequest_NextToken                            smithy.SchemaExtensions
-	eListRegionsRequest_RegionOptStatusContains              smithy.SchemaExtensions
-	eListRegionsResponse                                     smithy.SchemaExtensions
-	eListRegionsResponse_NextToken                           smithy.SchemaExtensions
-	eListRegionsResponse_Regions                             smithy.SchemaExtensions
-	ePutAccountNameRequest                                   smithy.SchemaExtensions
-	ePutAccountNameRequest_AccountName                       smithy.SchemaExtensions
-	ePutAccountNameRequest_AccountId                         smithy.SchemaExtensions
-	ePutAlternateContactRequest                              smithy.SchemaExtensions
-	ePutAlternateContactRequest_Name                         smithy.SchemaExtensions
-	ePutAlternateContactRequest_Title                        smithy.SchemaExtensions
-	ePutAlternateContactRequest_EmailAddress                 smithy.SchemaExtensions
-	ePutAlternateContactRequest_PhoneNumber                  smithy.SchemaExtensions
-	ePutAlternateContactRequest_AlternateContactType         smithy.SchemaExtensions
-	ePutAlternateContactRequest_AccountId                    smithy.SchemaExtensions
-	ePutContactInformationRequest                            smithy.SchemaExtensions
-	ePutContactInformationRequest_ContactInformation         smithy.SchemaExtensions
-	ePutContactInformationRequest_AccountId                  smithy.SchemaExtensions
-	eSendPhoneNumberVerificationRequest                      smithy.SchemaExtensions
-	eSendPhoneNumberVerificationRequest_AccountId            smithy.SchemaExtensions
-	eSendPhoneNumberVerificationResponse                     smithy.SchemaExtensions
-	eSendPhoneNumberVerificationResponse_Status              smithy.SchemaExtensions
-	eStartPrimaryEmailUpdateRequest                          smithy.SchemaExtensions
-	eStartPrimaryEmailUpdateRequest_AccountId                smithy.SchemaExtensions
-	eStartPrimaryEmailUpdateRequest_PrimaryEmail             smithy.SchemaExtensions
-	eStartPrimaryEmailUpdateResponse                         smithy.SchemaExtensions
-	eStartPrimaryEmailUpdateResponse_Status                  smithy.SchemaExtensions
-	eVerifyPhoneNumberRequest                                smithy.SchemaExtensions
-	eVerifyPhoneNumberRequest_AccountId                      smithy.SchemaExtensions
-	eVerifyPhoneNumberRequest_Otp                            smithy.SchemaExtensions
-	eVerifyPhoneNumberResponse                               smithy.SchemaExtensions
-	eVerifyPhoneNumberResponse_Status                        smithy.SchemaExtensions
+const ns = "com.amazonaws.account"
+
+const (
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAcceptPrimaryEmailUpdate              = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "AcceptPrimaryEmailUpdate"}
-	iDeleteAlternateContact                = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "DeleteAlternateContact"}
-	iDisableRegion                         = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "DisableRegion"}
-	iEnableRegion                          = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "EnableRegion"}
-	iGetAccountInformation                 = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetAccountInformation"}
-	iGetAlternateContact                   = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetAlternateContact"}
-	iGetContactInformation                 = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetContactInformation"}
-	iGetGovCloudAccountInformation         = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetGovCloudAccountInformation"}
-	iGetPrimaryEmail                       = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetPrimaryEmail"}
-	iGetPrimaryEmailUpdateStatus           = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetPrimaryEmailUpdateStatus"}
-	iGetRegionOptStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetRegionOptStatus"}
-	iListRegions                           = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "ListRegions"}
-	iPutAccountName                        = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "PutAccountName"}
-	iPutAlternateContact                   = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "PutAlternateContact"}
-	iPutContactInformation                 = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "PutContactInformation"}
-	iSendPhoneNumberVerification           = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "SendPhoneNumberVerification"}
-	iStartPrimaryEmailUpdate               = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "StartPrimaryEmailUpdate"}
-	iVerifyPhoneNumber                     = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "VerifyPhoneNumber"}
-	i_Account                              = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "Account"}
-	iAccessDeniedException                 = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "AccessDeniedException"}
-	i_AccountCreatedDate                   = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "AccountCreatedDate"}
-	i_AccountId                            = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "AccountId"}
-	i_AccountName                          = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "AccountName"}
-	i_AccountState                         = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "AccountState"}
-	i_AddressLine                          = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "AddressLine"}
-	iAlternateContact                      = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "AlternateContact"}
-	i_AlternateContactType                 = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "AlternateContactType"}
-	i_AwsAccountState                      = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "AwsAccountState"}
-	i_City                                 = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "City"}
-	i_CompanyName                          = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "CompanyName"}
-	iConflictException                     = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "ConflictException"}
-	iContactInformation                    = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "ContactInformation"}
-	i_ContactInformationPhoneNumber        = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "ContactInformationPhoneNumber"}
-	i_CountryCode                          = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "CountryCode"}
-	i_DistrictOrCounty                     = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "DistrictOrCounty"}
-	i_EmailAddress                         = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "EmailAddress"}
-	i_FullName                             = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "FullName"}
-	iInternalServerException               = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "InternalServerException"}
-	i_Name                                 = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "Name"}
-	i_Otp                                  = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "Otp"}
-	i_PhoneNumber                          = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "PhoneNumber"}
-	i_PhoneNumberVerificationStatus        = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "PhoneNumberVerificationStatus"}
-	i_PostalCode                           = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "PostalCode"}
-	i_PrimaryEmailAddress                  = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "PrimaryEmailAddress"}
-	i_PrimaryEmailUpdateStatus             = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "PrimaryEmailUpdateStatus"}
-	iRegion                                = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "Region"}
-	i_RegionName                           = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "RegionName"}
-	i_RegionOptList                        = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "RegionOptList"}
-	i_RegionOptStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "RegionOptStatus"}
-	i_RegionOptStatusList                  = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "RegionOptStatusList"}
-	iResourceNotFoundException             = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "ResourceNotFoundException"}
-	iResourceUnavailableException          = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "ResourceUnavailableException"}
-	i_SensitiveString                      = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "SensitiveString"}
-	i_StateOrRegion                        = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "StateOrRegion"}
-	i_Title                                = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "Title"}
-	iTooManyRequestsException              = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "TooManyRequestsException"}
-	iValidationException                   = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "ValidationException"}
-	iValidationExceptionField              = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList         = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "ValidationExceptionFieldList"}
-	i_ValidationExceptionReason            = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "ValidationExceptionReason"}
-	i_WebsiteUrl                           = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "WebsiteUrl"}
-	iAcceptPrimaryEmailUpdateRequest       = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "AcceptPrimaryEmailUpdateRequest"}
-	iAcceptPrimaryEmailUpdateResponse      = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "AcceptPrimaryEmailUpdateResponse"}
-	iDeleteAlternateContactRequest         = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "DeleteAlternateContactRequest"}
-	iDisableRegionRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "DisableRegionRequest"}
-	iEnableRegionRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "EnableRegionRequest"}
-	iGetAccountInformationRequest          = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetAccountInformationRequest"}
-	iGetAccountInformationResponse         = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetAccountInformationResponse"}
-	iGetAlternateContactRequest            = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetAlternateContactRequest"}
-	iGetAlternateContactResponse           = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetAlternateContactResponse"}
-	iGetContactInformationRequest          = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetContactInformationRequest"}
-	iGetContactInformationResponse         = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetContactInformationResponse"}
-	iGetGovCloudAccountInformationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetGovCloudAccountInformationRequest"}
-	iGetGovCloudAccountInformationResponse = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetGovCloudAccountInformationResponse"}
-	iGetPrimaryEmailRequest                = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetPrimaryEmailRequest"}
-	iGetPrimaryEmailResponse               = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetPrimaryEmailResponse"}
-	iGetPrimaryEmailUpdateStatusRequest    = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetPrimaryEmailUpdateStatusRequest"}
-	iGetPrimaryEmailUpdateStatusResponse   = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetPrimaryEmailUpdateStatusResponse"}
-	iGetRegionOptStatusRequest             = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetRegionOptStatusRequest"}
-	iGetRegionOptStatusResponse            = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "GetRegionOptStatusResponse"}
-	iListRegionsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "ListRegionsRequest"}
-	iListRegionsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "ListRegionsResponse"}
-	iPutAccountNameRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "PutAccountNameRequest"}
-	iPutAlternateContactRequest            = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "PutAlternateContactRequest"}
-	iPutContactInformationRequest          = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "PutContactInformationRequest"}
-	iSendPhoneNumberVerificationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "SendPhoneNumberVerificationRequest"}
-	iSendPhoneNumberVerificationResponse   = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "SendPhoneNumberVerificationResponse"}
-	iStartPrimaryEmailUpdateRequest        = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "StartPrimaryEmailUpdateRequest"}
-	iStartPrimaryEmailUpdateResponse       = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "StartPrimaryEmailUpdateResponse"}
-	iVerifyPhoneNumberRequest              = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "VerifyPhoneNumberRequest"}
-	iVerifyPhoneNumberResponse             = smithy.ShapeName{Namespace: "com.amazonaws.account", Name: "VerifyPhoneNumberResponse"}
-	pString                                = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var etbrp,
+	eYP0Q,
+	eS070,
+	eurJU,
+	ewyTE,
+	eq5P7,
+	eYnkt,
+	ejYCe,
+	eBiNC,
+	eurS9,
+	e6x7F,
+	ea4rZ,
+	esEoD,
+	elokj,
+	evEWE,
+	eLzZ1,
+	eQQr9,
+	eoOBb,
+	eJJFG,
+	erhKV, eeVOu, eNeAK,
+	exaYw,
+	eB6R6,
+	ejeT1,
+	eBZyF,
+	eoEIw,
+	e7oq6, eJTgZ, ef2vU, eix5C, elPCu, eWgA9,
+	e7Djp,
+	eXf5B,
+	eJWCp,
+	eTGiA,
+	erXRE, eXdI4, eEzqR,
+	enUoP, eeujJ, eDfo2, ekqC5, ev1fX, eKBBa, eNl6L, e4Cw0, euT3b, ehpxg, eGDgP, ejAw5, eD5rJ,
+	ebxEi,
+	eMJqC,
+	e0ZXR,
+	ejfig,
+	e3bmp,
+	ew1MU, eFXmQ, ewEiY,
+	eLDAO,
+	ebjKA,
+	eKrWq,
+	e5mrd,
+	edzxD,
+	eFuNe,
+	e1dMs,
+	eUWhT, es5o8, esYTd,
+	eBeaJ,
+	el6JD, ezvuc,
+	e4QJ5,
+	eEymv, eYlcv,
+	evunP, ezfzD, e5y43,
+	eZr70, edwfM, eXY66,
+	eoSOf,
+	eIxTl,
+	eD9wj,
+	erBxz, eYs1K, euIIk,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eRTRn,
+	eOx5E,
+	eo3zG, eEKkH, eNifa, ezLpU,
+	em3E5, eXi2k,
+	e7ZxL, eaOXh, eDoJR,
+	eBFIw, eehgy, eeA2w,
+	eMh5K, ejamT, eW8zt,
+	eRBW0, eOYXw,
+	eys0M, ePaXj, eKOdA, edcnI, e8TIg,
+	exM8r, e7nz7, ecioF,
+	esPGx, eNr4A,
+	eDwtq, e0kw3,
+	eTZfr, eoeEl, ezjxW,
+	ekCKa, e3MKg,
+	ebFxv, eSo79, eXdpX,
+	eQpRZ, evz1B,
+	e3Lsu, eeK4M,
+	ecRlp, ehefW,
+	ebOld, ehVjQ, eW0Gb,
+	ev22p, evulO, eEtqp,
+	eUaKJ, eiJIt, ey8mx,
+	eyDbt, eC5Qr, eJorm, eUvcC, ehaBe,
+	eHrRA, e4aRB, ebLTz,
+	e025L, eUY19, eoHpr,
+	ex8SX, ecjJB, eZdyk, ebGxR, eDtEi, e62Xy, eR69i,
+	eZDEc, eeQ9Y, eTyY8,
+	eTckU, eX8mg,
+	ehDiE, eUsyi,
+	e6xAI, eh4yZ, eoCps,
+	eXr4Z, eGuO7,
+	e3ggB, e5RMf, e93sX,
+	ecGEp, ewAkx smithy.SchemaExtensions
+
+var itbrp = n("AcceptPrimaryEmailUpdate")
+var iYP0Q = n("DeleteAlternateContact")
+var iS070 = n("DisableRegion")
+var iurJU = n("EnableRegion")
+var iwyTE = n("GetAccountInformation")
+var iq5P7 = n("GetAlternateContact")
+var iYnkt = n("GetContactInformation")
+var ijYCe = n("GetGovCloudAccountInformation")
+var iBiNC = n("GetPrimaryEmail")
+var iurS9 = n("GetPrimaryEmailUpdateStatus")
+var i6x7F = n("GetRegionOptStatus")
+var ia4rZ = n("ListRegions")
+var isEoD = n("PutAccountName")
+var ilokj = n("PutAlternateContact")
+var ivEWE = n("PutContactInformation")
+var iLzZ1 = n("SendPhoneNumberVerification")
+var iQQr9 = n("StartPrimaryEmailUpdate")
+var ioOBb = n("VerifyPhoneNumber")
+var iJJFG = n("Account")
+var irhKV = n("AccessDeniedException")
+var ixaYw = n("AccountCreatedDate")
+var iB6R6 = n("AccountId")
+var ijeT1 = n("AccountName")
+var iBZyF = n("AccountState")
+var ioEIw = n("AddressLine")
+var i7oq6 = n("AlternateContact")
+var i7Djp = n("AlternateContactType")
+var iXf5B = n("AwsAccountState")
+var iJWCp = n("City")
+var iTGiA = n("CompanyName")
+var irXRE = n("ConflictException")
+var inUoP = n("ContactInformation")
+var ibxEi = n("ContactInformationPhoneNumber")
+var iMJqC = n("CountryCode")
+var i0ZXR = n("DistrictOrCounty")
+var ijfig = n("EmailAddress")
+var i3bmp = n("FullName")
+var iw1MU = n("InternalServerException")
+var iLDAO = n("Name")
+var ibjKA = n("Otp")
+var iKrWq = n("PhoneNumber")
+var i5mrd = n("PhoneNumberVerificationStatus")
+var idzxD = n("PostalCode")
+var iFuNe = n("PrimaryEmailAddress")
+var i1dMs = n("PrimaryEmailUpdateStatus")
+var iUWhT = n("Region")
+var iBeaJ = n("RegionName")
+var il6JD = n("RegionOptList")
+var i4QJ5 = n("RegionOptStatus")
+var iEymv = n("RegionOptStatusList")
+var ivunP = n("ResourceNotFoundException")
+var iZr70 = n("ResourceUnavailableException")
+var ioSOf = n("SensitiveString")
+var iIxTl = n("StateOrRegion")
+var iD9wj = n("Title")
+var irBxz = n("TooManyRequestsException")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iRTRn = n("ValidationExceptionReason")
+var iOx5E = n("WebsiteUrl")
+var io3zG = n("AcceptPrimaryEmailUpdateRequest")
+var im3E5 = n("AcceptPrimaryEmailUpdateResponse")
+var i7ZxL = n("DeleteAlternateContactRequest")
+var iBFIw = n("DisableRegionRequest")
+var iMh5K = n("EnableRegionRequest")
+var iRBW0 = n("GetAccountInformationRequest")
+var iys0M = n("GetAccountInformationResponse")
+var ixM8r = n("GetAlternateContactRequest")
+var isPGx = n("GetAlternateContactResponse")
+var iDwtq = n("GetContactInformationRequest")
+var iTZfr = n("GetContactInformationResponse")
+var ikCKa = n("GetGovCloudAccountInformationRequest")
+var ibFxv = n("GetGovCloudAccountInformationResponse")
+var iQpRZ = n("GetPrimaryEmailRequest")
+var i3Lsu = n("GetPrimaryEmailResponse")
+var icRlp = n("GetPrimaryEmailUpdateStatusRequest")
+var ibOld = n("GetPrimaryEmailUpdateStatusResponse")
+var iv22p = n("GetRegionOptStatusRequest")
+var iUaKJ = n("GetRegionOptStatusResponse")
+var iyDbt = n("ListRegionsRequest")
+var iHrRA = n("ListRegionsResponse")
+var i025L = n("PutAccountNameRequest")
+var ix8SX = n("PutAlternateContactRequest")
+var iZDEc = n("PutContactInformationRequest")
+var iTckU = n("SendPhoneNumberVerificationRequest")
+var ihDiE = n("SendPhoneNumberVerificationResponse")
+var i6xAI = n("StartPrimaryEmailUpdateRequest")
+var iXr4Z = n("StartPrimaryEmailUpdateResponse")
+var i3ggB = n("VerifyPhoneNumberRequest")
+var icGEp = n("VerifyPhoneNumberResponse")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/acceptPrimaryEmailUpdate",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/deleteAlternateContact",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/disableRegion",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/enableRegion",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getAccountInformation",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getAlternateContact",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getContactInformation",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getGovCloudAccountInformation",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getPrimaryEmail",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getPrimaryEmailUpdateStatus",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getRegionOptStatus",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listRegions",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/putAccountName",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/putAlternateContact",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/putContactInformation",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/sendPhoneNumberVerification",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/startPrimaryEmailUpdate",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/verifyPhoneNumber",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"}}, DirectMask: 0x80}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"}}, DirectMask: 0x80}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message, &sAccessDeniedException_errorType}}
-var mAlternateContact = smithy.SchemaMembers{List: []*smithy.Schema{&sAlternateContact_Name, &sAlternateContact_Title, &sAlternateContact_EmailAddress, &sAlternateContact_PhoneNumber, &sAlternateContact_AlternateContactType}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_errorType}}
-var mContactInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sContactInformation_FullName, &sContactInformation_AddressLine1, &sContactInformation_AddressLine2, &sContactInformation_AddressLine3, &sContactInformation_City, &sContactInformation_StateOrRegion, &sContactInformation_DistrictOrCounty, &sContactInformation_PostalCode, &sContactInformation_CountryCode, &sContactInformation_PhoneNumber, &sContactInformation_CompanyName, &sContactInformation_WebsiteUrl}, Hash: &hContactInformation}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_errorType}}
-var mRegion = smithy.SchemaMembers{List: []*smithy.Schema{&sRegion_RegionName, &sRegion_RegionOptStatus}}
-var m_RegionOptList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionOptList_member}}
-var m_RegionOptStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionOptStatusList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_errorType}}
-var mResourceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceUnavailableException_message, &sResourceUnavailableException_errorType}}
-var mTooManyRequestsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyRequestsException_message, &sTooManyRequestsException_errorType}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mAcceptPrimaryEmailUpdateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptPrimaryEmailUpdateRequest_AccountId, &sAcceptPrimaryEmailUpdateRequest_PrimaryEmail, &sAcceptPrimaryEmailUpdateRequest_Otp}}
-var mAcceptPrimaryEmailUpdateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptPrimaryEmailUpdateResponse_Status}}
-var mDeleteAlternateContactRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAlternateContactRequest_AlternateContactType, &sDeleteAlternateContactRequest_AccountId}}
-var mDisableRegionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableRegionRequest_AccountId, &sDisableRegionRequest_RegionName}}
-var mEnableRegionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableRegionRequest_AccountId, &sEnableRegionRequest_RegionName}}
-var mGetAccountInformationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountInformationRequest_AccountId}}
-var mGetAccountInformationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountInformationResponse_AccountId, &sGetAccountInformationResponse_AccountName, &sGetAccountInformationResponse_AccountCreatedDate, &sGetAccountInformationResponse_AccountState}}
-var mGetAlternateContactRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAlternateContactRequest_AlternateContactType, &sGetAlternateContactRequest_AccountId}}
-var mGetAlternateContactResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAlternateContactResponse_AlternateContact}}
-var mGetContactInformationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetContactInformationRequest_AccountId}}
-var mGetContactInformationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetContactInformationResponse_ContactInformation, &sGetContactInformationResponse_VerificationStatus}}
-var mGetGovCloudAccountInformationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetGovCloudAccountInformationRequest_StandardAccountId}}
-var mGetGovCloudAccountInformationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetGovCloudAccountInformationResponse_GovCloudAccountId, &sGetGovCloudAccountInformationResponse_AccountState}}
-var mGetPrimaryEmailRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPrimaryEmailRequest_AccountId}}
-var mGetPrimaryEmailResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPrimaryEmailResponse_PrimaryEmail}}
-var mGetPrimaryEmailUpdateStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPrimaryEmailUpdateStatusRequest_AccountId}}
-var mGetPrimaryEmailUpdateStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPrimaryEmailUpdateStatusResponse_Status, &sGetPrimaryEmailUpdateStatusResponse_UpdatedAt}}
-var mGetRegionOptStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRegionOptStatusRequest_AccountId, &sGetRegionOptStatusRequest_RegionName}}
-var mGetRegionOptStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRegionOptStatusResponse_RegionName, &sGetRegionOptStatusResponse_RegionOptStatus}}
-var mListRegionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRegionsRequest_AccountId, &sListRegionsRequest_MaxResults, &sListRegionsRequest_NextToken, &sListRegionsRequest_RegionOptStatusContains}}
-var mListRegionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRegionsResponse_NextToken, &sListRegionsResponse_Regions}}
-var mPutAccountNameRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAccountNameRequest_AccountName, &sPutAccountNameRequest_AccountId}}
-var mPutAlternateContactRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAlternateContactRequest_Name, &sPutAlternateContactRequest_Title, &sPutAlternateContactRequest_EmailAddress, &sPutAlternateContactRequest_PhoneNumber, &sPutAlternateContactRequest_AlternateContactType, &sPutAlternateContactRequest_AccountId}}
-var mPutContactInformationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutContactInformationRequest_ContactInformation, &sPutContactInformationRequest_AccountId}}
-var mSendPhoneNumberVerificationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendPhoneNumberVerificationRequest_AccountId}}
-var mSendPhoneNumberVerificationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSendPhoneNumberVerificationResponse_Status}}
-var mStartPrimaryEmailUpdateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartPrimaryEmailUpdateRequest_AccountId, &sStartPrimaryEmailUpdateRequest_PrimaryEmail}}
-var mStartPrimaryEmailUpdateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartPrimaryEmailUpdateResponse_Status}}
-var mVerifyPhoneNumberRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyPhoneNumberRequest_AccountId, &sVerifyPhoneNumberRequest_Otp}}
-var mVerifyPhoneNumberResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyPhoneNumberResponse_Status}}
+var mrhKV = l(&seVOu, &sNeAK)
+var m7oq6 = l(&sJTgZ, &sf2vU, &six5C, &slPCu, &sWgA9)
+var mrXRE = l(&sXdI4, &sEzqR)
+var mnUoP = lh(&hnUoP, &seujJ, &sDfo2, &skqC5, &sv1fX, &sKBBa, &sNl6L, &s4Cw0, &suT3b, &shpxg, &sGDgP, &sjAw5, &sD5rJ)
+var mw1MU = l(&sFXmQ, &swEiY)
+var mUWhT = l(&ss5o8, &ssYTd)
+var ml6JD = l(&szvuc)
+var mEymv = l(&sYlcv)
+var mvunP = l(&szfzD, &s5y43)
+var mZr70 = l(&sdwfM, &sXY66)
+var mrBxz = l(&sYs1K, &suIIk)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mo3zG = l(&sEKkH, &sNifa, &szLpU)
+var mm3E5 = l(&sXi2k)
+var m7ZxL = l(&saOXh, &sDoJR)
+var mBFIw = l(&sehgy, &seA2w)
+var mMh5K = l(&sjamT, &sW8zt)
+var mRBW0 = l(&sOYXw)
+var mys0M = l(&sPaXj, &sKOdA, &sdcnI, &s8TIg)
+var mxM8r = l(&s7nz7, &scioF)
+var msPGx = l(&sNr4A)
+var mDwtq = l(&s0kw3)
+var mTZfr = l(&soeEl, &szjxW)
+var mkCKa = l(&s3MKg)
+var mbFxv = l(&sSo79, &sXdpX)
+var mQpRZ = l(&svz1B)
+var m3Lsu = l(&seK4M)
+var mcRlp = l(&shefW)
+var mbOld = l(&shVjQ, &sW0Gb)
+var mv22p = l(&svulO, &sEtqp)
+var mUaKJ = l(&siJIt, &sy8mx)
+var myDbt = l(&sC5Qr, &sJorm, &sUvcC, &shaBe)
+var mHrRA = l(&s4aRB, &sbLTz)
+var m025L = l(&sUY19, &soHpr)
+var mx8SX = l(&scjJB, &sZdyk, &sbGxR, &sDtEi, &s62Xy, &sR69i)
+var mZDEc = l(&seQ9Y, &sTyY8)
+var mTckU = l(&sX8mg)
+var mhDiE = l(&sUsyi)
+var m6xAI = l(&sh4yZ, &soCps)
+var mXr4Z = l(&sGuO7)
+var m3ggB = l(&s5RMf, &s93sX)
+var mcGEp = l(&swAkx)
 
-var hContactInformation = smithy.MemberHash{Seed: 37, Slots: []uint16{
+var hnUoP = smithy.MemberHash{Seed: 37, Slots: []uint16{
 	0, 0, 6, 0, 0, 0, 0, 0, 0, 10, 7, 1, 0, 0, 0, 0, 9, 0, 0, 3, 4, 2, 0, 11,
 	8, 5, 0, 0, 0, 0, 0, 12,
 }}
 
-var sAcceptPrimaryEmailUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptPrimaryEmailUpdate, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAcceptPrimaryEmailUpdate})
-var sDeleteAlternateContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAlternateContact, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAlternateContact})
-var sDisableRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableRegion, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDisableRegion})
-var sEnableRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableRegion, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eEnableRegion})
-var sGetAccountInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountInformation, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetAccountInformation})
-var sGetAlternateContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAlternateContact, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetAlternateContact})
-var sGetContactInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContactInformation, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetContactInformation})
-var sGetGovCloudAccountInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGovCloudAccountInformation, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetGovCloudAccountInformation})
-var sGetPrimaryEmail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPrimaryEmail, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetPrimaryEmail})
-var sGetPrimaryEmailUpdateStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPrimaryEmailUpdateStatus, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetPrimaryEmailUpdateStatus})
-var sGetRegionOptStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegionOptStatus, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetRegionOptStatus})
-var sListRegions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegions, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListRegions})
-var sPutAccountName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountName, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &ePutAccountName})
-var sPutAlternateContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAlternateContact, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &ePutAlternateContact})
-var sPutContactInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutContactInformation, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &ePutContactInformation})
-var sSendPhoneNumberVerification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendPhoneNumberVerification, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eSendPhoneNumberVerification})
-var sStartPrimaryEmailUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartPrimaryEmailUpdate, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eStartPrimaryEmailUpdate})
-var sVerifyPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyPhoneNumber, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eVerifyPhoneNumber})
-var s_Account = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Account, Type: smithy.ShapeTypeService, Ext: &e_Account})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccessDeniedException_errorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorType", ID: &pString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_errorType})
-var s_AccountCreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountCreatedDate, Traits: &t20, Type: smithy.ShapeTypeTimestamp, Ext: &e_AccountCreatedDate})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_AccountName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountName, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_AccountName})
-var s_AccountState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountState, Type: smithy.ShapeTypeString, Ext: &e_AccountState})
-var s_AddressLine = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressLine, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_AddressLine})
-var sAlternateContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlternateContact, Members: &mAlternateContact, Type: smithy.ShapeTypeStructure, Ext: &eAlternateContact})
-var sAlternateContact_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eAlternateContact_Name})
-var sAlternateContact_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_Title, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eAlternateContact_Title})
-var sAlternateContact_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailAddress", ID: &i_EmailAddress, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eAlternateContact_EmailAddress})
-var sAlternateContact_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &i_PhoneNumber, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eAlternateContact_PhoneNumber})
-var sAlternateContact_AlternateContactType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlternateContactType", ID: &i_AlternateContactType, Type: smithy.ShapeTypeString, Ext: &eAlternateContact_AlternateContactType})
-var s_AlternateContactType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlternateContactType, Type: smithy.ShapeTypeString, Ext: &e_AlternateContactType})
-var s_AwsAccountState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAccountState, Type: smithy.ShapeTypeString, Ext: &e_AwsAccountState})
-var s_City = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_City, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_City})
-var s_CompanyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CompanyName, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_CompanyName})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_errorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorType", ID: &pString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eConflictException_errorType})
-var sContactInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContactInformation, Members: &mContactInformation, Type: smithy.ShapeTypeStructure, Ext: &eContactInformation})
-var sContactInformation_FullName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FullName", ID: &i_FullName, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eContactInformation_FullName})
-var sContactInformation_AddressLine1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressLine1", ID: &i_AddressLine, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eContactInformation_AddressLine1})
-var sContactInformation_AddressLine2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressLine2", ID: &i_AddressLine, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eContactInformation_AddressLine2})
-var sContactInformation_AddressLine3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressLine3", ID: &i_AddressLine, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eContactInformation_AddressLine3})
-var sContactInformation_City = smithy.NewStaticSchema(smithy.StaticSchema{Member: "City", ID: &i_City, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eContactInformation_City})
-var sContactInformation_StateOrRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateOrRegion", ID: &i_StateOrRegion, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eContactInformation_StateOrRegion})
-var sContactInformation_DistrictOrCounty = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DistrictOrCounty", ID: &i_DistrictOrCounty, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eContactInformation_DistrictOrCounty})
-var sContactInformation_PostalCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalCode", ID: &i_PostalCode, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eContactInformation_PostalCode})
-var sContactInformation_CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CountryCode", ID: &i_CountryCode, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eContactInformation_CountryCode})
-var sContactInformation_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &i_ContactInformationPhoneNumber, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eContactInformation_PhoneNumber})
-var sContactInformation_CompanyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompanyName", ID: &i_CompanyName, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eContactInformation_CompanyName})
-var sContactInformation_WebsiteUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebsiteUrl", ID: &i_WebsiteUrl, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eContactInformation_WebsiteUrl})
-var s_ContactInformationPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactInformationPhoneNumber, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_ContactInformationPhoneNumber})
-var s_CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryCode, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_CountryCode})
-var s_DistrictOrCounty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DistrictOrCounty, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_DistrictOrCounty})
-var s_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailAddress, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_EmailAddress})
-var s_FullName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FullName, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_FullName})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_errorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorType", ID: &pString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_errorType})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var s_Otp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Otp, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_Otp})
-var s_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumber, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_PhoneNumber})
-var s_PhoneNumberVerificationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumberVerificationStatus, Type: smithy.ShapeTypeString, Ext: &e_PhoneNumberVerificationStatus})
-var s_PostalCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PostalCode, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_PostalCode})
-var s_PrimaryEmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrimaryEmailAddress, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_PrimaryEmailAddress})
-var s_PrimaryEmailUpdateStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrimaryEmailUpdateStatus, Type: smithy.ShapeTypeString, Ext: &e_PrimaryEmailUpdateStatus})
-var sRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegion, Members: &mRegion, Type: smithy.ShapeTypeStructure, Ext: &eRegion})
-var sRegion_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eRegion_RegionName})
-var sRegion_RegionOptStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionOptStatus", ID: &i_RegionOptStatus, Type: smithy.ShapeTypeString, Ext: &eRegion_RegionOptStatus})
-var s_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &e_RegionName})
-var s_RegionOptList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionOptList, Members: &m_RegionOptList, Type: smithy.ShapeTypeList, Ext: &e_RegionOptList})
-var s_RegionOptList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegion, Members: &mRegion, Type: smithy.ShapeTypeStructure, Ext: &e_RegionOptList_member})
-var s_RegionOptStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionOptStatus, Type: smithy.ShapeTypeString, Ext: &e_RegionOptStatus})
-var s_RegionOptStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionOptStatusList, Members: &m_RegionOptStatusList, Type: smithy.ShapeTypeList, Ext: &e_RegionOptStatusList})
-var s_RegionOptStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RegionOptStatus, Type: smithy.ShapeTypeString, Ext: &e_RegionOptStatusList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_errorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorType", ID: &pString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_errorType})
-var sResourceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceUnavailableException, Members: &mResourceUnavailableException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eResourceUnavailableException})
-var sResourceUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceUnavailableException_message})
-var sResourceUnavailableException_errorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorType", ID: &pString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eResourceUnavailableException_errorType})
-var s_SensitiveString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveString, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_SensitiveString})
-var s_StateOrRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StateOrRegion, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_StateOrRegion})
-var s_Title = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Title, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_Title})
-var sTooManyRequestsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyRequestsException, Members: &mTooManyRequestsException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eTooManyRequestsException})
-var sTooManyRequestsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_message})
-var sTooManyRequestsException_errorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorType", ID: &pString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_errorType})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_SensitiveString, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_SensitiveString, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var s_ValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionReason})
-var s_WebsiteUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WebsiteUrl, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_WebsiteUrl})
-var sAcceptPrimaryEmailUpdateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptPrimaryEmailUpdateRequest, Members: &mAcceptPrimaryEmailUpdateRequest, Type: smithy.ShapeTypeStructure, Ext: &eAcceptPrimaryEmailUpdateRequest})
-var sAcceptPrimaryEmailUpdateRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eAcceptPrimaryEmailUpdateRequest_AccountId})
-var sAcceptPrimaryEmailUpdateRequest_PrimaryEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryEmail", ID: &i_PrimaryEmailAddress, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eAcceptPrimaryEmailUpdateRequest_PrimaryEmail})
-var sAcceptPrimaryEmailUpdateRequest_Otp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Otp", ID: &i_Otp, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eAcceptPrimaryEmailUpdateRequest_Otp})
-var sAcceptPrimaryEmailUpdateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptPrimaryEmailUpdateResponse, Members: &mAcceptPrimaryEmailUpdateResponse, Type: smithy.ShapeTypeStructure, Ext: &eAcceptPrimaryEmailUpdateResponse})
-var sAcceptPrimaryEmailUpdateResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_PrimaryEmailUpdateStatus, Type: smithy.ShapeTypeString, Ext: &eAcceptPrimaryEmailUpdateResponse_Status})
-var sDeleteAlternateContactRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAlternateContactRequest, Members: &mDeleteAlternateContactRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAlternateContactRequest})
-var sDeleteAlternateContactRequest_AlternateContactType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlternateContactType", ID: &i_AlternateContactType, Type: smithy.ShapeTypeString, Ext: &eDeleteAlternateContactRequest_AlternateContactType})
-var sDeleteAlternateContactRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDeleteAlternateContactRequest_AccountId})
-var sDisableRegionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableRegionRequest, Members: &mDisableRegionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableRegionRequest})
-var sDisableRegionRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDisableRegionRequest_AccountId})
-var sDisableRegionRequest_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eDisableRegionRequest_RegionName})
-var sEnableRegionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableRegionRequest, Members: &mEnableRegionRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableRegionRequest})
-var sEnableRegionRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eEnableRegionRequest_AccountId})
-var sEnableRegionRequest_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eEnableRegionRequest_RegionName})
-var sGetAccountInformationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountInformationRequest, Members: &mGetAccountInformationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountInformationRequest})
-var sGetAccountInformationRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetAccountInformationRequest_AccountId})
-var sGetAccountInformationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountInformationResponse, Members: &mGetAccountInformationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountInformationResponse})
-var sGetAccountInformationResponse_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetAccountInformationResponse_AccountId})
-var sGetAccountInformationResponse_AccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountName", ID: &i_AccountName, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eGetAccountInformationResponse_AccountName})
-var sGetAccountInformationResponse_AccountCreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountCreatedDate", ID: &i_AccountCreatedDate, Traits: &t29, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAccountInformationResponse_AccountCreatedDate})
-var sGetAccountInformationResponse_AccountState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountState", ID: &i_AccountState, Type: smithy.ShapeTypeString, Ext: &eGetAccountInformationResponse_AccountState})
-var sGetAlternateContactRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAlternateContactRequest, Members: &mGetAlternateContactRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAlternateContactRequest})
-var sGetAlternateContactRequest_AlternateContactType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlternateContactType", ID: &i_AlternateContactType, Type: smithy.ShapeTypeString, Ext: &eGetAlternateContactRequest_AlternateContactType})
-var sGetAlternateContactRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetAlternateContactRequest_AccountId})
-var sGetAlternateContactResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAlternateContactResponse, Members: &mGetAlternateContactResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAlternateContactResponse})
-var sGetAlternateContactResponse_AlternateContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlternateContact", ID: &iAlternateContact, Members: &mAlternateContact, Type: smithy.ShapeTypeStructure, Ext: &eGetAlternateContactResponse_AlternateContact})
-var sGetContactInformationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContactInformationRequest, Members: &mGetContactInformationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetContactInformationRequest})
-var sGetContactInformationRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetContactInformationRequest_AccountId})
-var sGetContactInformationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContactInformationResponse, Members: &mGetContactInformationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetContactInformationResponse})
-var sGetContactInformationResponse_ContactInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactInformation", ID: &iContactInformation, Members: &mContactInformation, Type: smithy.ShapeTypeStructure, Ext: &eGetContactInformationResponse_ContactInformation})
-var sGetContactInformationResponse_VerificationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerificationStatus", ID: &i_PhoneNumberVerificationStatus, Type: smithy.ShapeTypeString, Ext: &eGetContactInformationResponse_VerificationStatus})
-var sGetGovCloudAccountInformationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGovCloudAccountInformationRequest, Members: &mGetGovCloudAccountInformationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetGovCloudAccountInformationRequest})
-var sGetGovCloudAccountInformationRequest_StandardAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StandardAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetGovCloudAccountInformationRequest_StandardAccountId})
-var sGetGovCloudAccountInformationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGovCloudAccountInformationResponse, Members: &mGetGovCloudAccountInformationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetGovCloudAccountInformationResponse})
-var sGetGovCloudAccountInformationResponse_GovCloudAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GovCloudAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetGovCloudAccountInformationResponse_GovCloudAccountId})
-var sGetGovCloudAccountInformationResponse_AccountState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountState", ID: &i_AwsAccountState, Type: smithy.ShapeTypeString, Ext: &eGetGovCloudAccountInformationResponse_AccountState})
-var sGetPrimaryEmailRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPrimaryEmailRequest, Members: &mGetPrimaryEmailRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPrimaryEmailRequest})
-var sGetPrimaryEmailRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetPrimaryEmailRequest_AccountId})
-var sGetPrimaryEmailResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPrimaryEmailResponse, Members: &mGetPrimaryEmailResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPrimaryEmailResponse})
-var sGetPrimaryEmailResponse_PrimaryEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryEmail", ID: &i_PrimaryEmailAddress, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eGetPrimaryEmailResponse_PrimaryEmail})
-var sGetPrimaryEmailUpdateStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPrimaryEmailUpdateStatusRequest, Members: &mGetPrimaryEmailUpdateStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPrimaryEmailUpdateStatusRequest})
-var sGetPrimaryEmailUpdateStatusRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetPrimaryEmailUpdateStatusRequest_AccountId})
-var sGetPrimaryEmailUpdateStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPrimaryEmailUpdateStatusResponse, Members: &mGetPrimaryEmailUpdateStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPrimaryEmailUpdateStatusResponse})
-var sGetPrimaryEmailUpdateStatusResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_PrimaryEmailUpdateStatus, Type: smithy.ShapeTypeString, Ext: &eGetPrimaryEmailUpdateStatusResponse_Status})
-var sGetPrimaryEmailUpdateStatusResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetPrimaryEmailUpdateStatusResponse_UpdatedAt})
-var sGetRegionOptStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegionOptStatusRequest, Members: &mGetRegionOptStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRegionOptStatusRequest})
-var sGetRegionOptStatusRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetRegionOptStatusRequest_AccountId})
-var sGetRegionOptStatusRequest_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eGetRegionOptStatusRequest_RegionName})
-var sGetRegionOptStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRegionOptStatusResponse, Members: &mGetRegionOptStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRegionOptStatusResponse})
-var sGetRegionOptStatusResponse_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eGetRegionOptStatusResponse_RegionName})
-var sGetRegionOptStatusResponse_RegionOptStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionOptStatus", ID: &i_RegionOptStatus, Type: smithy.ShapeTypeString, Ext: &eGetRegionOptStatusResponse_RegionOptStatus})
-var sListRegionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegionsRequest, Members: &mListRegionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRegionsRequest})
-var sListRegionsRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eListRegionsRequest_AccountId})
-var sListRegionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListRegionsRequest_MaxResults})
-var sListRegionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRegionsRequest_NextToken})
-var sListRegionsRequest_RegionOptStatusContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionOptStatusContains", ID: &i_RegionOptStatusList, Members: &m_RegionOptStatusList, Type: smithy.ShapeTypeList, Ext: &eListRegionsRequest_RegionOptStatusContains})
-var sListRegionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegionsResponse, Members: &mListRegionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRegionsResponse})
-var sListRegionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRegionsResponse_NextToken})
-var sListRegionsResponse_Regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Regions", ID: &i_RegionOptList, Members: &m_RegionOptList, Type: smithy.ShapeTypeList, Ext: &eListRegionsResponse_Regions})
-var sPutAccountNameRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAccountNameRequest, Members: &mPutAccountNameRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutAccountNameRequest})
-var sPutAccountNameRequest_AccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountName", ID: &i_AccountName, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePutAccountNameRequest_AccountName})
-var sPutAccountNameRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &ePutAccountNameRequest_AccountId})
-var sPutAlternateContactRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAlternateContactRequest, Members: &mPutAlternateContactRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutAlternateContactRequest})
-var sPutAlternateContactRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePutAlternateContactRequest_Name})
-var sPutAlternateContactRequest_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_Title, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePutAlternateContactRequest_Title})
-var sPutAlternateContactRequest_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailAddress", ID: &i_EmailAddress, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePutAlternateContactRequest_EmailAddress})
-var sPutAlternateContactRequest_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &i_PhoneNumber, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &ePutAlternateContactRequest_PhoneNumber})
-var sPutAlternateContactRequest_AlternateContactType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlternateContactType", ID: &i_AlternateContactType, Type: smithy.ShapeTypeString, Ext: &ePutAlternateContactRequest_AlternateContactType})
-var sPutAlternateContactRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &ePutAlternateContactRequest_AccountId})
-var sPutContactInformationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutContactInformationRequest, Members: &mPutContactInformationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutContactInformationRequest})
-var sPutContactInformationRequest_ContactInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactInformation", ID: &iContactInformation, Members: &mContactInformation, Type: smithy.ShapeTypeStructure, Ext: &ePutContactInformationRequest_ContactInformation})
-var sPutContactInformationRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &ePutContactInformationRequest_AccountId})
-var sSendPhoneNumberVerificationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendPhoneNumberVerificationRequest, Members: &mSendPhoneNumberVerificationRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendPhoneNumberVerificationRequest})
-var sSendPhoneNumberVerificationRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eSendPhoneNumberVerificationRequest_AccountId})
-var sSendPhoneNumberVerificationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendPhoneNumberVerificationResponse, Members: &mSendPhoneNumberVerificationResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendPhoneNumberVerificationResponse})
-var sSendPhoneNumberVerificationResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_PhoneNumberVerificationStatus, Type: smithy.ShapeTypeString, Ext: &eSendPhoneNumberVerificationResponse_Status})
-var sStartPrimaryEmailUpdateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartPrimaryEmailUpdateRequest, Members: &mStartPrimaryEmailUpdateRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartPrimaryEmailUpdateRequest})
-var sStartPrimaryEmailUpdateRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eStartPrimaryEmailUpdateRequest_AccountId})
-var sStartPrimaryEmailUpdateRequest_PrimaryEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryEmail", ID: &i_PrimaryEmailAddress, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eStartPrimaryEmailUpdateRequest_PrimaryEmail})
-var sStartPrimaryEmailUpdateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartPrimaryEmailUpdateResponse, Members: &mStartPrimaryEmailUpdateResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartPrimaryEmailUpdateResponse})
-var sStartPrimaryEmailUpdateResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_PrimaryEmailUpdateStatus, Type: smithy.ShapeTypeString, Ext: &eStartPrimaryEmailUpdateResponse_Status})
-var sVerifyPhoneNumberRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyPhoneNumberRequest, Members: &mVerifyPhoneNumberRequest, Type: smithy.ShapeTypeStructure, Ext: &eVerifyPhoneNumberRequest})
-var sVerifyPhoneNumberRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eVerifyPhoneNumberRequest_AccountId})
-var sVerifyPhoneNumberRequest_Otp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Otp", ID: &i_Otp, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eVerifyPhoneNumberRequest_Otp})
-var sVerifyPhoneNumberResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyPhoneNumberResponse, Members: &mVerifyPhoneNumberResponse, Type: smithy.ShapeTypeStructure, Ext: &eVerifyPhoneNumberResponse})
-var sVerifyPhoneNumberResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_PhoneNumberVerificationStatus, Type: smithy.ShapeTypeString, Ext: &eVerifyPhoneNumberResponse_Status})
-
-var AcceptPrimaryEmailUpdate = &sAcceptPrimaryEmailUpdate
-
-var DeleteAlternateContact = &sDeleteAlternateContact
-
-var DisableRegion = &sDisableRegion
-
-var EnableRegion = &sEnableRegion
-
-var GetAccountInformation = &sGetAccountInformation
-
-var GetAlternateContact = &sGetAlternateContact
-
-var GetContactInformation = &sGetContactInformation
-
-var GetGovCloudAccountInformation = &sGetGovCloudAccountInformation
-
-var GetPrimaryEmail = &sGetPrimaryEmail
-
-var GetPrimaryEmailUpdateStatus = &sGetPrimaryEmailUpdateStatus
-
-var GetRegionOptStatus = &sGetRegionOptStatus
-
-var ListRegions = &sListRegions
-
-var PutAccountName = &sPutAccountName
-
-var PutAlternateContact = &sPutAlternateContact
-
-var PutContactInformation = &sPutContactInformation
-
-var SendPhoneNumberVerification = &sSendPhoneNumberVerification
-
-var StartPrimaryEmailUpdate = &sStartPrimaryEmailUpdate
-
-var VerifyPhoneNumber = &sVerifyPhoneNumber
-
-var _Account = &s_Account
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-var AccessDeniedException_errorType = &sAccessDeniedException_errorType
-
-var _AccountCreatedDate = &s_AccountCreatedDate
-
-var _AccountId = &s_AccountId
-
-var _AccountName = &s_AccountName
-
-var _AccountState = &s_AccountState
-
-var _AddressLine = &s_AddressLine
-
-var AlternateContact = &sAlternateContact
-var AlternateContact_Name = &sAlternateContact_Name
-var AlternateContact_Title = &sAlternateContact_Title
-var AlternateContact_EmailAddress = &sAlternateContact_EmailAddress
-var AlternateContact_PhoneNumber = &sAlternateContact_PhoneNumber
-var AlternateContact_AlternateContactType = &sAlternateContact_AlternateContactType
-
-var _AlternateContactType = &s_AlternateContactType
-
-var _AwsAccountState = &s_AwsAccountState
-
-var _City = &s_City
-
-var _CompanyName = &s_CompanyName
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_errorType = &sConflictException_errorType
-
-var ContactInformation = &sContactInformation
-var ContactInformation_FullName = &sContactInformation_FullName
-var ContactInformation_AddressLine1 = &sContactInformation_AddressLine1
-var ContactInformation_AddressLine2 = &sContactInformation_AddressLine2
-var ContactInformation_AddressLine3 = &sContactInformation_AddressLine3
-var ContactInformation_City = &sContactInformation_City
-var ContactInformation_StateOrRegion = &sContactInformation_StateOrRegion
-var ContactInformation_DistrictOrCounty = &sContactInformation_DistrictOrCounty
-var ContactInformation_PostalCode = &sContactInformation_PostalCode
-var ContactInformation_CountryCode = &sContactInformation_CountryCode
-var ContactInformation_PhoneNumber = &sContactInformation_PhoneNumber
-var ContactInformation_CompanyName = &sContactInformation_CompanyName
-var ContactInformation_WebsiteUrl = &sContactInformation_WebsiteUrl
+var stbrp = s(&itbrp, nil, &t1, kO, &etbrp)
+var sYP0Q = s(&iYP0Q, nil, &t2, kO, &eYP0Q)
+var sS070 = s(&iS070, nil, &t3, kO, &eS070)
+var surJU = s(&iurJU, nil, &t4, kO, &eurJU)
+var swyTE = s(&iwyTE, nil, &t5, kO, &ewyTE)
+var sq5P7 = s(&iq5P7, nil, &t6, kO, &eq5P7)
+var sYnkt = s(&iYnkt, nil, &t7, kO, &eYnkt)
+var sjYCe = s(&ijYCe, nil, &t8, kO, &ejYCe)
+var sBiNC = s(&iBiNC, nil, &t9, kO, &eBiNC)
+var surS9 = s(&iurS9, nil, &t10, kO, &eurS9)
+var s6x7F = s(&i6x7F, nil, &t11, kO, &e6x7F)
+var sa4rZ = s(&ia4rZ, nil, &t12, kO, &ea4rZ)
+var ssEoD = s(&isEoD, nil, &t13, kO, &esEoD)
+var slokj = s(&ilokj, nil, &t14, kO, &elokj)
+var svEWE = s(&ivEWE, nil, &t15, kO, &evEWE)
+var sLzZ1 = s(&iLzZ1, nil, &t16, kO, &eLzZ1)
+var sQQr9 = s(&iQQr9, nil, &t17, kO, &eQQr9)
+var soOBb = s(&ioOBb, nil, &t18, kO, &eoOBb)
+var sJJFG = s(&iJJFG, nil, nil, kV, &eJJFG)
+var srhKV = s(&irhKV, &mrhKV, &t19, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sNeAK = f("errorType", &pString, nil, &t20, ks, &eNeAK)
+var sxaYw = s(&ixaYw, nil, &t21, kt, &exaYw)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var sjeT1 = s(&ijeT1, nil, &t22, ks, &ejeT1)
+var sBZyF = s(&iBZyF, nil, nil, ks, &eBZyF)
+var soEIw = s(&ioEIw, nil, &t22, ks, &eoEIw)
+var s7oq6 = s(&i7oq6, &m7oq6, nil, kT, &e7oq6)
+var sJTgZ = f("Name", &iLDAO, nil, &t23, ks, &eJTgZ)
+var sf2vU = f("Title", &iD9wj, nil, &t23, ks, &ef2vU)
+var six5C = f("EmailAddress", &ijfig, nil, &t23, ks, &eix5C)
+var slPCu = f("PhoneNumber", &iKrWq, nil, &t23, ks, &elPCu)
+var sWgA9 = f("AlternateContactType", &i7Djp, nil, nil, ks, &eWgA9)
+var s7Djp = s(&i7Djp, nil, nil, ks, &e7Djp)
+var sXf5B = s(&iXf5B, nil, nil, ks, &eXf5B)
+var sJWCp = s(&iJWCp, nil, &t22, ks, &eJWCp)
+var sTGiA = s(&iTGiA, nil, &t22, ks, &eTGiA)
+var srXRE = s(&irXRE, &mrXRE, &t24, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sEzqR = f("errorType", &pString, nil, &t20, ks, &eEzqR)
+var snUoP = s(&inUoP, &mnUoP, nil, kT, &enUoP)
+var seujJ = f("FullName", &i3bmp, nil, &t23, ks, &eeujJ)
+var sDfo2 = f("AddressLine1", &ioEIw, nil, &t23, ks, &eDfo2)
+var skqC5 = f("AddressLine2", &ioEIw, nil, &t23, ks, &ekqC5)
+var sv1fX = f("AddressLine3", &ioEIw, nil, &t23, ks, &ev1fX)
+var sKBBa = f("City", &iJWCp, nil, &t23, ks, &eKBBa)
+var sNl6L = f("StateOrRegion", &iIxTl, nil, &t23, ks, &eNl6L)
+var s4Cw0 = f("DistrictOrCounty", &i0ZXR, nil, &t23, ks, &e4Cw0)
+var suT3b = f("PostalCode", &idzxD, nil, &t23, ks, &euT3b)
+var shpxg = f("CountryCode", &iMJqC, nil, &t23, ks, &ehpxg)
+var sGDgP = f("PhoneNumber", &ibxEi, nil, &t23, ks, &eGDgP)
+var sjAw5 = f("CompanyName", &iTGiA, nil, &t23, ks, &ejAw5)
+var sD5rJ = f("WebsiteUrl", &iOx5E, nil, &t23, ks, &eD5rJ)
+var sbxEi = s(&ibxEi, nil, &t22, ks, &ebxEi)
+var sMJqC = s(&iMJqC, nil, &t22, ks, &eMJqC)
+var s0ZXR = s(&i0ZXR, nil, &t22, ks, &e0ZXR)
+var sjfig = s(&ijfig, nil, &t22, ks, &ejfig)
+var s3bmp = s(&i3bmp, nil, &t22, ks, &e3bmp)
+var sw1MU = s(&iw1MU, &mw1MU, &t25, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var swEiY = f("errorType", &pString, nil, &t20, ks, &ewEiY)
+var sLDAO = s(&iLDAO, nil, &t22, ks, &eLDAO)
+var sbjKA = s(&ibjKA, nil, &t22, ks, &ebjKA)
+var sKrWq = s(&iKrWq, nil, &t22, ks, &eKrWq)
+var s5mrd = s(&i5mrd, nil, nil, ks, &e5mrd)
+var sdzxD = s(&idzxD, nil, &t22, ks, &edzxD)
+var sFuNe = s(&iFuNe, nil, &t22, ks, &eFuNe)
+var s1dMs = s(&i1dMs, nil, nil, ks, &e1dMs)
+var sUWhT = s(&iUWhT, &mUWhT, nil, kT, &eUWhT)
+var ss5o8 = f("RegionName", &iBeaJ, nil, nil, ks, &es5o8)
+var ssYTd = f("RegionOptStatus", &i4QJ5, nil, nil, ks, &esYTd)
+var sBeaJ = s(&iBeaJ, nil, nil, ks, &eBeaJ)
+var sl6JD = s(&il6JD, &ml6JD, nil, kL, &el6JD)
+var szvuc = f("member", &iUWhT, &mUWhT, nil, kT, &ezvuc)
+var s4QJ5 = s(&i4QJ5, nil, nil, ks, &e4QJ5)
+var sEymv = s(&iEymv, &mEymv, nil, kL, &eEymv)
+var sYlcv = f("member", &i4QJ5, nil, nil, ks, &eYlcv)
+var svunP = s(&ivunP, &mvunP, &t26, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var s5y43 = f("errorType", &pString, nil, &t20, ks, &e5y43)
+var sZr70 = s(&iZr70, &mZr70, &t27, kT, &eZr70)
+var sdwfM = f("message", &pString, nil, nil, ks, &edwfM)
+var sXY66 = f("errorType", &pString, nil, &t20, ks, &eXY66)
+var soSOf = s(&ioSOf, nil, &t22, ks, &eoSOf)
+var sIxTl = s(&iIxTl, nil, &t22, ks, &eIxTl)
+var sD9wj = s(&iD9wj, nil, &t22, ks, &eD9wj)
+var srBxz = s(&irBxz, &mrBxz, &t28, kT, &erBxz)
+var sYs1K = f("message", &pString, nil, nil, ks, &eYs1K)
+var suIIk = f("errorType", &pString, nil, &t20, ks, &euIIk)
+var sOfYK = s(&iOfYK, &mOfYK, &t29, kT, &eOfYK)
+var sCVAt = f("message", &ioSOf, nil, &t23, ks, &eCVAt)
+var spjkU = f("reason", &iRTRn, nil, nil, ks, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &ioSOf, nil, &t23, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sRTRn = s(&iRTRn, nil, nil, ks, &eRTRn)
+var sOx5E = s(&iOx5E, nil, &t22, ks, &eOx5E)
+var so3zG = s(&io3zG, &mo3zG, nil, kT, &eo3zG)
+var sEKkH = f("AccountId", &iB6R6, nil, nil, ks, &eEKkH)
+var sNifa = f("PrimaryEmail", &iFuNe, nil, &t23, ks, &eNifa)
+var szLpU = f("Otp", &ibjKA, nil, &t23, ks, &ezLpU)
+var sm3E5 = s(&im3E5, &mm3E5, nil, kT, &em3E5)
+var sXi2k = f("Status", &i1dMs, nil, nil, ks, &eXi2k)
+var s7ZxL = s(&i7ZxL, &m7ZxL, nil, kT, &e7ZxL)
+var saOXh = f("AlternateContactType", &i7Djp, nil, nil, ks, &eaOXh)
+var sDoJR = f("AccountId", &iB6R6, nil, nil, ks, &eDoJR)
+var sBFIw = s(&iBFIw, &mBFIw, nil, kT, &eBFIw)
+var sehgy = f("AccountId", &iB6R6, nil, nil, ks, &eehgy)
+var seA2w = f("RegionName", &iBeaJ, nil, nil, ks, &eeA2w)
+var sMh5K = s(&iMh5K, &mMh5K, nil, kT, &eMh5K)
+var sjamT = f("AccountId", &iB6R6, nil, nil, ks, &ejamT)
+var sW8zt = f("RegionName", &iBeaJ, nil, nil, ks, &eW8zt)
+var sRBW0 = s(&iRBW0, &mRBW0, nil, kT, &eRBW0)
+var sOYXw = f("AccountId", &iB6R6, nil, nil, ks, &eOYXw)
+var sys0M = s(&iys0M, &mys0M, nil, kT, &eys0M)
+var sPaXj = f("AccountId", &iB6R6, nil, nil, ks, &ePaXj)
+var sKOdA = f("AccountName", &ijeT1, nil, &t23, ks, &eKOdA)
+var sdcnI = f("AccountCreatedDate", &ixaYw, nil, &t30, kt, &edcnI)
+var s8TIg = f("AccountState", &iBZyF, nil, nil, ks, &e8TIg)
+var sxM8r = s(&ixM8r, &mxM8r, nil, kT, &exM8r)
+var s7nz7 = f("AlternateContactType", &i7Djp, nil, nil, ks, &e7nz7)
+var scioF = f("AccountId", &iB6R6, nil, nil, ks, &ecioF)
+var ssPGx = s(&isPGx, &msPGx, nil, kT, &esPGx)
+var sNr4A = f("AlternateContact", &i7oq6, &m7oq6, nil, kT, &eNr4A)
+var sDwtq = s(&iDwtq, &mDwtq, nil, kT, &eDwtq)
+var s0kw3 = f("AccountId", &iB6R6, nil, nil, ks, &e0kw3)
+var sTZfr = s(&iTZfr, &mTZfr, nil, kT, &eTZfr)
+var soeEl = f("ContactInformation", &inUoP, &mnUoP, nil, kT, &eoeEl)
+var szjxW = f("VerificationStatus", &i5mrd, nil, nil, ks, &ezjxW)
+var skCKa = s(&ikCKa, &mkCKa, nil, kT, &ekCKa)
+var s3MKg = f("StandardAccountId", &iB6R6, nil, nil, ks, &e3MKg)
+var sbFxv = s(&ibFxv, &mbFxv, nil, kT, &ebFxv)
+var sSo79 = f("GovCloudAccountId", &iB6R6, nil, nil, ks, &eSo79)
+var sXdpX = f("AccountState", &iXf5B, nil, nil, ks, &eXdpX)
+var sQpRZ = s(&iQpRZ, &mQpRZ, nil, kT, &eQpRZ)
+var svz1B = f("AccountId", &iB6R6, nil, nil, ks, &evz1B)
+var s3Lsu = s(&i3Lsu, &m3Lsu, nil, kT, &e3Lsu)
+var seK4M = f("PrimaryEmail", &iFuNe, nil, &t23, ks, &eeK4M)
+var scRlp = s(&icRlp, &mcRlp, nil, kT, &ecRlp)
+var shefW = f("AccountId", &iB6R6, nil, nil, ks, &ehefW)
+var sbOld = s(&ibOld, &mbOld, nil, kT, &ebOld)
+var shVjQ = f("Status", &i1dMs, nil, nil, ks, &ehVjQ)
+var sW0Gb = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eW0Gb)
+var sv22p = s(&iv22p, &mv22p, nil, kT, &ev22p)
+var svulO = f("AccountId", &iB6R6, nil, nil, ks, &evulO)
+var sEtqp = f("RegionName", &iBeaJ, nil, nil, ks, &eEtqp)
+var sUaKJ = s(&iUaKJ, &mUaKJ, nil, kT, &eUaKJ)
+var siJIt = f("RegionName", &iBeaJ, nil, nil, ks, &eiJIt)
+var sy8mx = f("RegionOptStatus", &i4QJ5, nil, nil, ks, &ey8mx)
+var syDbt = s(&iyDbt, &myDbt, nil, kT, &eyDbt)
+var sC5Qr = f("AccountId", &iB6R6, nil, nil, ks, &eC5Qr)
+var sJorm = f("MaxResults", &pInteger, nil, nil, ki, &eJorm)
+var sUvcC = f("NextToken", &pString, nil, nil, ks, &eUvcC)
+var shaBe = f("RegionOptStatusContains", &iEymv, &mEymv, nil, kL, &ehaBe)
+var sHrRA = s(&iHrRA, &mHrRA, nil, kT, &eHrRA)
+var s4aRB = f("NextToken", &pString, nil, nil, ks, &e4aRB)
+var sbLTz = f("Regions", &il6JD, &ml6JD, nil, kL, &ebLTz)
+var s025L = s(&i025L, &m025L, nil, kT, &e025L)
+var sUY19 = f("AccountName", &ijeT1, nil, &t23, ks, &eUY19)
+var soHpr = f("AccountId", &iB6R6, nil, nil, ks, &eoHpr)
+var sx8SX = s(&ix8SX, &mx8SX, nil, kT, &ex8SX)
+var scjJB = f("Name", &iLDAO, nil, &t23, ks, &ecjJB)
+var sZdyk = f("Title", &iD9wj, nil, &t23, ks, &eZdyk)
+var sbGxR = f("EmailAddress", &ijfig, nil, &t23, ks, &ebGxR)
+var sDtEi = f("PhoneNumber", &iKrWq, nil, &t23, ks, &eDtEi)
+var s62Xy = f("AlternateContactType", &i7Djp, nil, nil, ks, &e62Xy)
+var sR69i = f("AccountId", &iB6R6, nil, nil, ks, &eR69i)
+var sZDEc = s(&iZDEc, &mZDEc, nil, kT, &eZDEc)
+var seQ9Y = f("ContactInformation", &inUoP, &mnUoP, nil, kT, &eeQ9Y)
+var sTyY8 = f("AccountId", &iB6R6, nil, nil, ks, &eTyY8)
+var sTckU = s(&iTckU, &mTckU, nil, kT, &eTckU)
+var sX8mg = f("AccountId", &iB6R6, nil, nil, ks, &eX8mg)
+var shDiE = s(&ihDiE, &mhDiE, nil, kT, &ehDiE)
+var sUsyi = f("Status", &i5mrd, nil, nil, ks, &eUsyi)
+var s6xAI = s(&i6xAI, &m6xAI, nil, kT, &e6xAI)
+var sh4yZ = f("AccountId", &iB6R6, nil, nil, ks, &eh4yZ)
+var soCps = f("PrimaryEmail", &iFuNe, nil, &t23, ks, &eoCps)
+var sXr4Z = s(&iXr4Z, &mXr4Z, nil, kT, &eXr4Z)
+var sGuO7 = f("Status", &i1dMs, nil, nil, ks, &eGuO7)
+var s3ggB = s(&i3ggB, &m3ggB, nil, kT, &e3ggB)
+var s5RMf = f("AccountId", &iB6R6, nil, nil, ks, &e5RMf)
+var s93sX = f("Otp", &ibjKA, nil, &t23, ks, &e93sX)
+var scGEp = s(&icGEp, &mcGEp, nil, kT, &ecGEp)
+var swAkx = f("Status", &i5mrd, nil, nil, ks, &ewAkx)
+
+var AcceptPrimaryEmailUpdate = &stbrp
+
+var DeleteAlternateContact = &sYP0Q
+
+var DisableRegion = &sS070
+
+var EnableRegion = &surJU
+
+var GetAccountInformation = &swyTE
+
+var GetAlternateContact = &sq5P7
+
+var GetContactInformation = &sYnkt
+
+var GetGovCloudAccountInformation = &sjYCe
+
+var GetPrimaryEmail = &sBiNC
+
+var GetPrimaryEmailUpdateStatus = &surS9
+
+var GetRegionOptStatus = &s6x7F
+
+var ListRegions = &sa4rZ
+
+var PutAccountName = &ssEoD
+
+var PutAlternateContact = &slokj
+
+var PutContactInformation = &svEWE
+
+var SendPhoneNumberVerification = &sLzZ1
+
+var StartPrimaryEmailUpdate = &sQQr9
+
+var VerifyPhoneNumber = &soOBb
+
+var _Account = &sJJFG
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+var AccessDeniedException_errorType = &sNeAK
+
+var _AccountCreatedDate = &sxaYw
+
+var _AccountId = &sB6R6
+
+var _AccountName = &sjeT1
+
+var _AccountState = &sBZyF
+
+var _AddressLine = &soEIw
+
+var AlternateContact = &s7oq6
+var AlternateContact_Name = &sJTgZ
+var AlternateContact_Title = &sf2vU
+var AlternateContact_EmailAddress = &six5C
+var AlternateContact_PhoneNumber = &slPCu
+var AlternateContact_AlternateContactType = &sWgA9
+
+var _AlternateContactType = &s7Djp
+
+var _AwsAccountState = &sXf5B
+
+var _City = &sJWCp
+
+var _CompanyName = &sTGiA
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_errorType = &sEzqR
+
+var ContactInformation = &snUoP
+var ContactInformation_FullName = &seujJ
+var ContactInformation_AddressLine1 = &sDfo2
+var ContactInformation_AddressLine2 = &skqC5
+var ContactInformation_AddressLine3 = &sv1fX
+var ContactInformation_City = &sKBBa
+var ContactInformation_StateOrRegion = &sNl6L
+var ContactInformation_DistrictOrCounty = &s4Cw0
+var ContactInformation_PostalCode = &suT3b
+var ContactInformation_CountryCode = &shpxg
+var ContactInformation_PhoneNumber = &sGDgP
+var ContactInformation_CompanyName = &sjAw5
+var ContactInformation_WebsiteUrl = &sD5rJ
 
-var _ContactInformationPhoneNumber = &s_ContactInformationPhoneNumber
-
-var _CountryCode = &s_CountryCode
-
-var _DistrictOrCounty = &s_DistrictOrCounty
-
-var _EmailAddress = &s_EmailAddress
-
-var _FullName = &s_FullName
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_errorType = &sInternalServerException_errorType
-
-var _Name = &s_Name
+var _ContactInformationPhoneNumber = &sbxEi
+
+var _CountryCode = &sMJqC
+
+var _DistrictOrCounty = &s0ZXR
+
+var _EmailAddress = &sjfig
+
+var _FullName = &s3bmp
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_errorType = &swEiY
+
+var _Name = &sLDAO
 
-var _Otp = &s_Otp
-
-var _PhoneNumber = &s_PhoneNumber
+var _Otp = &sbjKA
+
+var _PhoneNumber = &sKrWq
 
-var _PhoneNumberVerificationStatus = &s_PhoneNumberVerificationStatus
-
-var _PostalCode = &s_PostalCode
+var _PhoneNumberVerificationStatus = &s5mrd
+
+var _PostalCode = &sdzxD
 
-var _PrimaryEmailAddress = &s_PrimaryEmailAddress
-
-var _PrimaryEmailUpdateStatus = &s_PrimaryEmailUpdateStatus
+var _PrimaryEmailAddress = &sFuNe
+
+var _PrimaryEmailUpdateStatus = &s1dMs
 
-var Region = &sRegion
-var Region_RegionName = &sRegion_RegionName
-var Region_RegionOptStatus = &sRegion_RegionOptStatus
+var Region = &sUWhT
+var Region_RegionName = &ss5o8
+var Region_RegionOptStatus = &ssYTd
 
-var _RegionName = &s_RegionName
+var _RegionName = &sBeaJ
 
-var _RegionOptList = &s_RegionOptList
-var _RegionOptList_member = &s_RegionOptList_member
+var _RegionOptList = &sl6JD
+var _RegionOptList_member = &szvuc
 
-var _RegionOptStatus = &s_RegionOptStatus
+var _RegionOptStatus = &s4QJ5
 
-var _RegionOptStatusList = &s_RegionOptStatusList
-var _RegionOptStatusList_member = &s_RegionOptStatusList_member
+var _RegionOptStatusList = &sEymv
+var _RegionOptStatusList_member = &sYlcv
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_errorType = &sResourceNotFoundException_errorType
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_errorType = &s5y43
 
-var ResourceUnavailableException = &sResourceUnavailableException
-var ResourceUnavailableException_message = &sResourceUnavailableException_message
-var ResourceUnavailableException_errorType = &sResourceUnavailableException_errorType
+var ResourceUnavailableException = &sZr70
+var ResourceUnavailableException_message = &sdwfM
+var ResourceUnavailableException_errorType = &sXY66
 
-var _SensitiveString = &s_SensitiveString
+var _SensitiveString = &soSOf
 
-var _StateOrRegion = &s_StateOrRegion
+var _StateOrRegion = &sIxTl
 
-var _Title = &s_Title
+var _Title = &sD9wj
 
-var TooManyRequestsException = &sTooManyRequestsException
-var TooManyRequestsException_message = &sTooManyRequestsException_message
-var TooManyRequestsException_errorType = &sTooManyRequestsException_errorType
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_message = &sYs1K
+var TooManyRequestsException_errorType = &suIIk
 
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var _ValidationExceptionReason = &s_ValidationExceptionReason
-
-var _WebsiteUrl = &s_WebsiteUrl
-
-var AcceptPrimaryEmailUpdateRequest = &sAcceptPrimaryEmailUpdateRequest
-var AcceptPrimaryEmailUpdateRequest_AccountId = &sAcceptPrimaryEmailUpdateRequest_AccountId
-var AcceptPrimaryEmailUpdateRequest_PrimaryEmail = &sAcceptPrimaryEmailUpdateRequest_PrimaryEmail
-var AcceptPrimaryEmailUpdateRequest_Otp = &sAcceptPrimaryEmailUpdateRequest_Otp
-
-var AcceptPrimaryEmailUpdateResponse = &sAcceptPrimaryEmailUpdateResponse
-var AcceptPrimaryEmailUpdateResponse_Status = &sAcceptPrimaryEmailUpdateResponse_Status
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidationExceptionReason = &sRTRn
+
+var _WebsiteUrl = &sOx5E
+
+var AcceptPrimaryEmailUpdateRequest = &so3zG
+var AcceptPrimaryEmailUpdateRequest_AccountId = &sEKkH
+var AcceptPrimaryEmailUpdateRequest_PrimaryEmail = &sNifa
+var AcceptPrimaryEmailUpdateRequest_Otp = &szLpU
+
+var AcceptPrimaryEmailUpdateResponse = &sm3E5
+var AcceptPrimaryEmailUpdateResponse_Status = &sXi2k
 
-var DeleteAlternateContactRequest = &sDeleteAlternateContactRequest
-var DeleteAlternateContactRequest_AlternateContactType = &sDeleteAlternateContactRequest_AlternateContactType
-var DeleteAlternateContactRequest_AccountId = &sDeleteAlternateContactRequest_AccountId
+var DeleteAlternateContactRequest = &s7ZxL
+var DeleteAlternateContactRequest_AlternateContactType = &saOXh
+var DeleteAlternateContactRequest_AccountId = &sDoJR
 
-var DisableRegionRequest = &sDisableRegionRequest
-var DisableRegionRequest_AccountId = &sDisableRegionRequest_AccountId
-var DisableRegionRequest_RegionName = &sDisableRegionRequest_RegionName
+var DisableRegionRequest = &sBFIw
+var DisableRegionRequest_AccountId = &sehgy
+var DisableRegionRequest_RegionName = &seA2w
 
-var EnableRegionRequest = &sEnableRegionRequest
-var EnableRegionRequest_AccountId = &sEnableRegionRequest_AccountId
-var EnableRegionRequest_RegionName = &sEnableRegionRequest_RegionName
+var EnableRegionRequest = &sMh5K
+var EnableRegionRequest_AccountId = &sjamT
+var EnableRegionRequest_RegionName = &sW8zt
 
-var GetAccountInformationRequest = &sGetAccountInformationRequest
-var GetAccountInformationRequest_AccountId = &sGetAccountInformationRequest_AccountId
+var GetAccountInformationRequest = &sRBW0
+var GetAccountInformationRequest_AccountId = &sOYXw
 
-var GetAccountInformationResponse = &sGetAccountInformationResponse
-var GetAccountInformationResponse_AccountId = &sGetAccountInformationResponse_AccountId
-var GetAccountInformationResponse_AccountName = &sGetAccountInformationResponse_AccountName
-var GetAccountInformationResponse_AccountCreatedDate = &sGetAccountInformationResponse_AccountCreatedDate
-var GetAccountInformationResponse_AccountState = &sGetAccountInformationResponse_AccountState
+var GetAccountInformationResponse = &sys0M
+var GetAccountInformationResponse_AccountId = &sPaXj
+var GetAccountInformationResponse_AccountName = &sKOdA
+var GetAccountInformationResponse_AccountCreatedDate = &sdcnI
+var GetAccountInformationResponse_AccountState = &s8TIg
 
-var GetAlternateContactRequest = &sGetAlternateContactRequest
-var GetAlternateContactRequest_AlternateContactType = &sGetAlternateContactRequest_AlternateContactType
-var GetAlternateContactRequest_AccountId = &sGetAlternateContactRequest_AccountId
+var GetAlternateContactRequest = &sxM8r
+var GetAlternateContactRequest_AlternateContactType = &s7nz7
+var GetAlternateContactRequest_AccountId = &scioF
 
-var GetAlternateContactResponse = &sGetAlternateContactResponse
-var GetAlternateContactResponse_AlternateContact = &sGetAlternateContactResponse_AlternateContact
+var GetAlternateContactResponse = &ssPGx
+var GetAlternateContactResponse_AlternateContact = &sNr4A
 
-var GetContactInformationRequest = &sGetContactInformationRequest
-var GetContactInformationRequest_AccountId = &sGetContactInformationRequest_AccountId
+var GetContactInformationRequest = &sDwtq
+var GetContactInformationRequest_AccountId = &s0kw3
 
-var GetContactInformationResponse = &sGetContactInformationResponse
-var GetContactInformationResponse_ContactInformation = &sGetContactInformationResponse_ContactInformation
-var GetContactInformationResponse_VerificationStatus = &sGetContactInformationResponse_VerificationStatus
+var GetContactInformationResponse = &sTZfr
+var GetContactInformationResponse_ContactInformation = &soeEl
+var GetContactInformationResponse_VerificationStatus = &szjxW
 
-var GetGovCloudAccountInformationRequest = &sGetGovCloudAccountInformationRequest
-var GetGovCloudAccountInformationRequest_StandardAccountId = &sGetGovCloudAccountInformationRequest_StandardAccountId
+var GetGovCloudAccountInformationRequest = &skCKa
+var GetGovCloudAccountInformationRequest_StandardAccountId = &s3MKg
 
-var GetGovCloudAccountInformationResponse = &sGetGovCloudAccountInformationResponse
-var GetGovCloudAccountInformationResponse_GovCloudAccountId = &sGetGovCloudAccountInformationResponse_GovCloudAccountId
-var GetGovCloudAccountInformationResponse_AccountState = &sGetGovCloudAccountInformationResponse_AccountState
+var GetGovCloudAccountInformationResponse = &sbFxv
+var GetGovCloudAccountInformationResponse_GovCloudAccountId = &sSo79
+var GetGovCloudAccountInformationResponse_AccountState = &sXdpX
 
-var GetPrimaryEmailRequest = &sGetPrimaryEmailRequest
-var GetPrimaryEmailRequest_AccountId = &sGetPrimaryEmailRequest_AccountId
+var GetPrimaryEmailRequest = &sQpRZ
+var GetPrimaryEmailRequest_AccountId = &svz1B
 
-var GetPrimaryEmailResponse = &sGetPrimaryEmailResponse
-var GetPrimaryEmailResponse_PrimaryEmail = &sGetPrimaryEmailResponse_PrimaryEmail
+var GetPrimaryEmailResponse = &s3Lsu
+var GetPrimaryEmailResponse_PrimaryEmail = &seK4M
 
-var GetPrimaryEmailUpdateStatusRequest = &sGetPrimaryEmailUpdateStatusRequest
-var GetPrimaryEmailUpdateStatusRequest_AccountId = &sGetPrimaryEmailUpdateStatusRequest_AccountId
+var GetPrimaryEmailUpdateStatusRequest = &scRlp
+var GetPrimaryEmailUpdateStatusRequest_AccountId = &shefW
 
-var GetPrimaryEmailUpdateStatusResponse = &sGetPrimaryEmailUpdateStatusResponse
-var GetPrimaryEmailUpdateStatusResponse_Status = &sGetPrimaryEmailUpdateStatusResponse_Status
-var GetPrimaryEmailUpdateStatusResponse_UpdatedAt = &sGetPrimaryEmailUpdateStatusResponse_UpdatedAt
+var GetPrimaryEmailUpdateStatusResponse = &sbOld
+var GetPrimaryEmailUpdateStatusResponse_Status = &shVjQ
+var GetPrimaryEmailUpdateStatusResponse_UpdatedAt = &sW0Gb
 
-var GetRegionOptStatusRequest = &sGetRegionOptStatusRequest
-var GetRegionOptStatusRequest_AccountId = &sGetRegionOptStatusRequest_AccountId
-var GetRegionOptStatusRequest_RegionName = &sGetRegionOptStatusRequest_RegionName
+var GetRegionOptStatusRequest = &sv22p
+var GetRegionOptStatusRequest_AccountId = &svulO
+var GetRegionOptStatusRequest_RegionName = &sEtqp
 
-var GetRegionOptStatusResponse = &sGetRegionOptStatusResponse
-var GetRegionOptStatusResponse_RegionName = &sGetRegionOptStatusResponse_RegionName
-var GetRegionOptStatusResponse_RegionOptStatus = &sGetRegionOptStatusResponse_RegionOptStatus
+var GetRegionOptStatusResponse = &sUaKJ
+var GetRegionOptStatusResponse_RegionName = &siJIt
+var GetRegionOptStatusResponse_RegionOptStatus = &sy8mx
 
-var ListRegionsRequest = &sListRegionsRequest
-var ListRegionsRequest_AccountId = &sListRegionsRequest_AccountId
-var ListRegionsRequest_MaxResults = &sListRegionsRequest_MaxResults
-var ListRegionsRequest_NextToken = &sListRegionsRequest_NextToken
-var ListRegionsRequest_RegionOptStatusContains = &sListRegionsRequest_RegionOptStatusContains
+var ListRegionsRequest = &syDbt
+var ListRegionsRequest_AccountId = &sC5Qr
+var ListRegionsRequest_MaxResults = &sJorm
+var ListRegionsRequest_NextToken = &sUvcC
+var ListRegionsRequest_RegionOptStatusContains = &shaBe
 
-var ListRegionsResponse = &sListRegionsResponse
-var ListRegionsResponse_NextToken = &sListRegionsResponse_NextToken
-var ListRegionsResponse_Regions = &sListRegionsResponse_Regions
+var ListRegionsResponse = &sHrRA
+var ListRegionsResponse_NextToken = &s4aRB
+var ListRegionsResponse_Regions = &sbLTz
 
-var PutAccountNameRequest = &sPutAccountNameRequest
-var PutAccountNameRequest_AccountName = &sPutAccountNameRequest_AccountName
-var PutAccountNameRequest_AccountId = &sPutAccountNameRequest_AccountId
+var PutAccountNameRequest = &s025L
+var PutAccountNameRequest_AccountName = &sUY19
+var PutAccountNameRequest_AccountId = &soHpr
 
-var PutAlternateContactRequest = &sPutAlternateContactRequest
-var PutAlternateContactRequest_Name = &sPutAlternateContactRequest_Name
-var PutAlternateContactRequest_Title = &sPutAlternateContactRequest_Title
-var PutAlternateContactRequest_EmailAddress = &sPutAlternateContactRequest_EmailAddress
-var PutAlternateContactRequest_PhoneNumber = &sPutAlternateContactRequest_PhoneNumber
-var PutAlternateContactRequest_AlternateContactType = &sPutAlternateContactRequest_AlternateContactType
-var PutAlternateContactRequest_AccountId = &sPutAlternateContactRequest_AccountId
+var PutAlternateContactRequest = &sx8SX
+var PutAlternateContactRequest_Name = &scjJB
+var PutAlternateContactRequest_Title = &sZdyk
+var PutAlternateContactRequest_EmailAddress = &sbGxR
+var PutAlternateContactRequest_PhoneNumber = &sDtEi
+var PutAlternateContactRequest_AlternateContactType = &s62Xy
+var PutAlternateContactRequest_AccountId = &sR69i
 
-var PutContactInformationRequest = &sPutContactInformationRequest
-var PutContactInformationRequest_ContactInformation = &sPutContactInformationRequest_ContactInformation
-var PutContactInformationRequest_AccountId = &sPutContactInformationRequest_AccountId
+var PutContactInformationRequest = &sZDEc
+var PutContactInformationRequest_ContactInformation = &seQ9Y
+var PutContactInformationRequest_AccountId = &sTyY8
 
-var SendPhoneNumberVerificationRequest = &sSendPhoneNumberVerificationRequest
-var SendPhoneNumberVerificationRequest_AccountId = &sSendPhoneNumberVerificationRequest_AccountId
+var SendPhoneNumberVerificationRequest = &sTckU
+var SendPhoneNumberVerificationRequest_AccountId = &sX8mg
 
-var SendPhoneNumberVerificationResponse = &sSendPhoneNumberVerificationResponse
-var SendPhoneNumberVerificationResponse_Status = &sSendPhoneNumberVerificationResponse_Status
+var SendPhoneNumberVerificationResponse = &shDiE
+var SendPhoneNumberVerificationResponse_Status = &sUsyi
 
-var StartPrimaryEmailUpdateRequest = &sStartPrimaryEmailUpdateRequest
-var StartPrimaryEmailUpdateRequest_AccountId = &sStartPrimaryEmailUpdateRequest_AccountId
-var StartPrimaryEmailUpdateRequest_PrimaryEmail = &sStartPrimaryEmailUpdateRequest_PrimaryEmail
+var StartPrimaryEmailUpdateRequest = &s6xAI
+var StartPrimaryEmailUpdateRequest_AccountId = &sh4yZ
+var StartPrimaryEmailUpdateRequest_PrimaryEmail = &soCps
 
-var StartPrimaryEmailUpdateResponse = &sStartPrimaryEmailUpdateResponse
-var StartPrimaryEmailUpdateResponse_Status = &sStartPrimaryEmailUpdateResponse_Status
+var StartPrimaryEmailUpdateResponse = &sXr4Z
+var StartPrimaryEmailUpdateResponse_Status = &sGuO7
 
-var VerifyPhoneNumberRequest = &sVerifyPhoneNumberRequest
-var VerifyPhoneNumberRequest_AccountId = &sVerifyPhoneNumberRequest_AccountId
-var VerifyPhoneNumberRequest_Otp = &sVerifyPhoneNumberRequest_Otp
+var VerifyPhoneNumberRequest = &s3ggB
+var VerifyPhoneNumberRequest_AccountId = &s5RMf
+var VerifyPhoneNumberRequest_Otp = &s93sX
 
-var VerifyPhoneNumberResponse = &sVerifyPhoneNumberResponse
-var VerifyPhoneNumberResponse_Status = &sVerifyPhoneNumberResponse_Status
+var VerifyPhoneNumberResponse = &scGEp
+var VerifyPhoneNumberResponse_Status = &swAkx
 
-var Account = &smithy.ServiceSchema{Schema: &s_Account, Version: "2021-02-01"}
+var Account = &smithy.ServiceSchema{Schema: &sJJFG, Version: "2021-02-01"}

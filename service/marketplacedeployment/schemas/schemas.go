@@ -7,606 +7,550 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetDeploymentConfiguration                                      smithy.SchemaExtensions
-	eGetDeploymentConfigurationJob                                   smithy.SchemaExtensions
-	eListDeploymentConfigurationJobs                                 smithy.SchemaExtensions
-	eListTagsForResource                                             smithy.SchemaExtensions
-	ePutDeploymentParameter                                          smithy.SchemaExtensions
-	eStartDeploymentConfigurationJob                                 smithy.SchemaExtensions
-	eTagResource                                                     smithy.SchemaExtensions
-	eUntagResource                                                   smithy.SchemaExtensions
-	e_AWSMPDeploymentParametersService                               smithy.SchemaExtensions
-	eAccessDeniedException                                           smithy.SchemaExtensions
-	eAccessDeniedException_message                                   smithy.SchemaExtensions
-	e_Catalog                                                        smithy.SchemaExtensions
-	e_ClientToken                                                    smithy.SchemaExtensions
-	eConflictException                                               smithy.SchemaExtensions
-	eConflictException_message                                       smithy.SchemaExtensions
-	eConflictException_resourceId                                    smithy.SchemaExtensions
-	eDataAsAServiceConfigurationDetail                               smithy.SchemaExtensions
-	eDataAsAServiceConfigurationDetail_fulfillmentUrl                smithy.SchemaExtensions
-	eDeliveryOptionType                                              smithy.SchemaExtensions
-	eDeliveryOptionType_DATA_AS_A_SERVICE                            smithy.SchemaExtensions
-	eDeploymentConfigurationDetail                                   smithy.SchemaExtensions
-	eDeploymentConfigurationDetail_dataAsAService                    smithy.SchemaExtensions
-	e_DeploymentConfigurationFulfillmentUrl                          smithy.SchemaExtensions
-	eDeploymentConfigurationJobErrorCode                             smithy.SchemaExtensions
-	eDeploymentConfigurationJobErrorCode_FULFILLMENT_URL_UNREACHABLE smithy.SchemaExtensions
-	eDeploymentConfigurationJobErrorCode_INTERNAL_ERROR              smithy.SchemaExtensions
-	eDeploymentConfigurationJobErrorCode_ENDPOINT_INVALID            smithy.SchemaExtensions
-	e_DeploymentConfigurationJobId                                   smithy.SchemaExtensions
-	eDeploymentConfigurationJobStatus                                smithy.SchemaExtensions
-	eDeploymentConfigurationJobStatus_IN_PROGRESS                    smithy.SchemaExtensions
-	eDeploymentConfigurationJobStatus_SUCCEEDED                      smithy.SchemaExtensions
-	eDeploymentConfigurationJobStatus_FAILED                         smithy.SchemaExtensions
-	e_DeploymentConfigurationJobSummaries                            smithy.SchemaExtensions
-	e_DeploymentConfigurationJobSummaries_member                     smithy.SchemaExtensions
-	eDeploymentConfigurationJobSummary                               smithy.SchemaExtensions
-	eDeploymentConfigurationJobSummary_jobId                         smithy.SchemaExtensions
-	eDeploymentConfigurationJobSummary_status                        smithy.SchemaExtensions
-	eDeploymentConfigurationJobSummary_configuration                 smithy.SchemaExtensions
-	eDeploymentConfigurationJobSummary_createdAt                     smithy.SchemaExtensions
-	e_DeploymentConfigurationMaxResults                              smithy.SchemaExtensions
-	e_DeploymentConfigurationNextToken                               smithy.SchemaExtensions
-	eDeploymentParameterInput                                        smithy.SchemaExtensions
-	eDeploymentParameterInput_name                                   smithy.SchemaExtensions
-	eDeploymentParameterInput_secretString                           smithy.SchemaExtensions
-	e_DeploymentParameterName                                        smithy.SchemaExtensions
-	e_DeploymentParameterResourceIdentifier                          smithy.SchemaExtensions
-	eInternalServerException                                         smithy.SchemaExtensions
-	eInternalServerException_message                                 smithy.SchemaExtensions
-	e_ResourceArn                                                    smithy.SchemaExtensions
-	e_ResourceId                                                     smithy.SchemaExtensions
-	eResourceNotFoundException                                       smithy.SchemaExtensions
-	eResourceNotFoundException_message                               smithy.SchemaExtensions
-	e_SecretString                                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                           smithy.SchemaExtensions
-	e_StringList                                                     smithy.SchemaExtensions
-	e_StringList_member                                              smithy.SchemaExtensions
-	e_TagKey                                                         smithy.SchemaExtensions
-	e_Tags                                                           smithy.SchemaExtensions
-	e_Tags_key                                                       smithy.SchemaExtensions
-	e_Tags_value                                                     smithy.SchemaExtensions
-	e_TagsMap                                                        smithy.SchemaExtensions
-	e_TagsMap_key                                                    smithy.SchemaExtensions
-	e_TagsMap_value                                                  smithy.SchemaExtensions
-	e_TagValue                                                       smithy.SchemaExtensions
-	eThrottlingException                                             smithy.SchemaExtensions
-	eThrottlingException_message                                     smithy.SchemaExtensions
-	eValidationException                                             smithy.SchemaExtensions
-	eValidationException_message                                     smithy.SchemaExtensions
-	eValidationException_fieldName                                   smithy.SchemaExtensions
-	eGetDeploymentConfigurationRequest                               smithy.SchemaExtensions
-	eGetDeploymentConfigurationRequest_catalog                       smithy.SchemaExtensions
-	eGetDeploymentConfigurationRequest_productId                     smithy.SchemaExtensions
-	eGetDeploymentConfigurationRequest_deliveryOptionType            smithy.SchemaExtensions
-	eGetDeploymentConfigurationJobRequest                            smithy.SchemaExtensions
-	eGetDeploymentConfigurationJobRequest_catalog                    smithy.SchemaExtensions
-	eGetDeploymentConfigurationJobRequest_productId                  smithy.SchemaExtensions
-	eGetDeploymentConfigurationJobRequest_deliveryOptionType         smithy.SchemaExtensions
-	eGetDeploymentConfigurationJobRequest_jobId                      smithy.SchemaExtensions
-	eGetDeploymentConfigurationJobResponse                           smithy.SchemaExtensions
-	eGetDeploymentConfigurationJobResponse_jobId                     smithy.SchemaExtensions
-	eGetDeploymentConfigurationJobResponse_configuration             smithy.SchemaExtensions
-	eGetDeploymentConfigurationJobResponse_status                    smithy.SchemaExtensions
-	eGetDeploymentConfigurationJobResponse_createdAt                 smithy.SchemaExtensions
-	eGetDeploymentConfigurationJobResponse_configurationArn          smithy.SchemaExtensions
-	eGetDeploymentConfigurationJobResponse_endedAt                   smithy.SchemaExtensions
-	eGetDeploymentConfigurationJobResponse_errorCode                 smithy.SchemaExtensions
-	eGetDeploymentConfigurationJobResponse_message                   smithy.SchemaExtensions
-	eGetDeploymentConfigurationResponse                              smithy.SchemaExtensions
-	eGetDeploymentConfigurationResponse_configuration                smithy.SchemaExtensions
-	eListDeploymentConfigurationJobsRequest                          smithy.SchemaExtensions
-	eListDeploymentConfigurationJobsRequest_catalog                  smithy.SchemaExtensions
-	eListDeploymentConfigurationJobsRequest_productId                smithy.SchemaExtensions
-	eListDeploymentConfigurationJobsRequest_deliveryOptionType       smithy.SchemaExtensions
-	eListDeploymentConfigurationJobsRequest_maxResults               smithy.SchemaExtensions
-	eListDeploymentConfigurationJobsRequest_nextToken                smithy.SchemaExtensions
-	eListDeploymentConfigurationJobsResponse                         smithy.SchemaExtensions
-	eListDeploymentConfigurationJobsResponse_jobs                    smithy.SchemaExtensions
-	eListDeploymentConfigurationJobsResponse_nextToken               smithy.SchemaExtensions
-	eListTagsForResourceRequest                                      smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                          smithy.SchemaExtensions
-	eListTagsForResourceResponse                                     smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                smithy.SchemaExtensions
-	ePutDeploymentParameterRequest                                   smithy.SchemaExtensions
-	ePutDeploymentParameterRequest_catalog                           smithy.SchemaExtensions
-	ePutDeploymentParameterRequest_productId                         smithy.SchemaExtensions
-	ePutDeploymentParameterRequest_agreementId                       smithy.SchemaExtensions
-	ePutDeploymentParameterRequest_deploymentParameter               smithy.SchemaExtensions
-	ePutDeploymentParameterRequest_tags                              smithy.SchemaExtensions
-	ePutDeploymentParameterRequest_expirationDate                    smithy.SchemaExtensions
-	ePutDeploymentParameterRequest_clientToken                       smithy.SchemaExtensions
-	ePutDeploymentParameterResponse                                  smithy.SchemaExtensions
-	ePutDeploymentParameterResponse_resourceArn                      smithy.SchemaExtensions
-	ePutDeploymentParameterResponse_agreementId                      smithy.SchemaExtensions
-	ePutDeploymentParameterResponse_deploymentParameterId            smithy.SchemaExtensions
-	ePutDeploymentParameterResponse_tags                             smithy.SchemaExtensions
-	eStartDeploymentConfigurationJobRequest                          smithy.SchemaExtensions
-	eStartDeploymentConfigurationJobRequest_catalog                  smithy.SchemaExtensions
-	eStartDeploymentConfigurationJobRequest_productId                smithy.SchemaExtensions
-	eStartDeploymentConfigurationJobRequest_deliveryOptionType       smithy.SchemaExtensions
-	eStartDeploymentConfigurationJobRequest_configuration            smithy.SchemaExtensions
-	eStartDeploymentConfigurationJobRequest_tags                     smithy.SchemaExtensions
-	eStartDeploymentConfigurationJobRequest_clientToken              smithy.SchemaExtensions
-	eStartDeploymentConfigurationJobResponse                         smithy.SchemaExtensions
-	eStartDeploymentConfigurationJobResponse_jobId                   smithy.SchemaExtensions
-	eStartDeploymentConfigurationJobResponse_configuration           smithy.SchemaExtensions
-	eStartDeploymentConfigurationJobResponse_status                  smithy.SchemaExtensions
-	eStartDeploymentConfigurationJobResponse_createdAt               smithy.SchemaExtensions
-	eTagResourceRequest                                              smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                  smithy.SchemaExtensions
-	eTagResourceRequest_tags                                         smithy.SchemaExtensions
-	eTagResourceResponse                                             smithy.SchemaExtensions
-	eUntagResourceRequest                                            smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                    smithy.SchemaExtensions
-	eUntagResourceResponse                                           smithy.SchemaExtensions
+const ns = "com.amazonaws.marketplacedeployment"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iGetDeploymentConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "GetDeploymentConfiguration"}
-	iGetDeploymentConfigurationJob           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "GetDeploymentConfigurationJob"}
-	iListDeploymentConfigurationJobs         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "ListDeploymentConfigurationJobs"}
-	iListTagsForResource                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "ListTagsForResource"}
-	iPutDeploymentParameter                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "PutDeploymentParameter"}
-	iStartDeploymentConfigurationJob         = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "StartDeploymentConfigurationJob"}
-	iTagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "TagResource"}
-	iUntagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "UntagResource"}
-	i_AWSMPDeploymentParametersService       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "AWSMPDeploymentParametersService"}
-	iAccessDeniedException                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "AccessDeniedException"}
-	i_Catalog                                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "Catalog"}
-	i_ClientToken                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "ClientToken"}
-	iConflictException                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "ConflictException"}
-	iDataAsAServiceConfigurationDetail       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "DataAsAServiceConfigurationDetail"}
-	iDeliveryOptionType                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "DeliveryOptionType"}
-	iDeploymentConfigurationDetail           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "DeploymentConfigurationDetail"}
-	i_DeploymentConfigurationFulfillmentUrl  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "DeploymentConfigurationFulfillmentUrl"}
-	iDeploymentConfigurationJobErrorCode     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "DeploymentConfigurationJobErrorCode"}
-	i_DeploymentConfigurationJobId           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "DeploymentConfigurationJobId"}
-	iDeploymentConfigurationJobStatus        = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "DeploymentConfigurationJobStatus"}
-	i_DeploymentConfigurationJobSummaries    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "DeploymentConfigurationJobSummaries"}
-	iDeploymentConfigurationJobSummary       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "DeploymentConfigurationJobSummary"}
-	i_DeploymentConfigurationMaxResults      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "DeploymentConfigurationMaxResults"}
-	i_DeploymentConfigurationNextToken       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "DeploymentConfigurationNextToken"}
-	iDeploymentParameterInput                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "DeploymentParameterInput"}
-	i_DeploymentParameterName                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "DeploymentParameterName"}
-	i_DeploymentParameterResourceIdentifier  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "DeploymentParameterResourceIdentifier"}
-	iInternalServerException                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "InternalServerException"}
-	i_ResourceArn                            = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "ResourceArn"}
-	i_ResourceId                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "ResourceId"}
-	iResourceNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "ResourceNotFoundException"}
-	i_SecretString                           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "SecretString"}
-	iServiceQuotaExceededException           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "ServiceQuotaExceededException"}
-	i_StringList                             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "StringList"}
-	i_TagKey                                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "TagKey"}
-	i_Tags                                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "Tags"}
-	i_TagsMap                                = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "TagsMap"}
-	i_TagValue                               = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "TagValue"}
-	iThrottlingException                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "ThrottlingException"}
-	iValidationException                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "ValidationException"}
-	iGetDeploymentConfigurationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "GetDeploymentConfigurationRequest"}
-	iGetDeploymentConfigurationJobRequest    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "GetDeploymentConfigurationJobRequest"}
-	iGetDeploymentConfigurationJobResponse   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "GetDeploymentConfigurationJobResponse"}
-	iGetDeploymentConfigurationResponse      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "GetDeploymentConfigurationResponse"}
-	iListDeploymentConfigurationJobsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "ListDeploymentConfigurationJobsRequest"}
-	iListDeploymentConfigurationJobsResponse = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "ListDeploymentConfigurationJobsResponse"}
-	iListTagsForResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "ListTagsForResourceResponse"}
-	iPutDeploymentParameterRequest           = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "PutDeploymentParameterRequest"}
-	iPutDeploymentParameterResponse          = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "PutDeploymentParameterResponse"}
-	iStartDeploymentConfigurationJobRequest  = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "StartDeploymentConfigurationJobRequest"}
-	iStartDeploymentConfigurationJobResponse = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "StartDeploymentConfigurationJobResponse"}
-	iTagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "TagResourceRequest"}
-	iTagResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "TagResourceResponse"}
-	iUntagResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplacedeployment", Name: "UntagResourceResponse"}
-	pString                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var e4Upe,
+	epP5g,
+	ewJAa,
+	eM9Sf,
+	ePKBw,
+	e1vXV,
+	eTF9d,
+	edZFM,
+	ee6rB,
+	erhKV, eeVOu,
+	eefW5,
+	eMQq9,
+	erXRE, eXdI4, euFRI,
+	eskos, eXB9R,
+	eDFpK, eOLnS,
+	eEBpn, e9Clz,
+	elxGz,
+	eOALV, eJlxY, eg2Mp, eLwil,
+	enW3U,
+	elRiH, eeE4r, eOEDt, ejpwo,
+	eIlAb, eSi0D,
+	eqMk5, eH25H, ezLUK, ecQli, eloMT,
+	eDiwN,
+	eCYiu,
+	eCE0C, ejBXB, ePjQZ,
+	e3eNQ,
+	eeWOv,
+	ew1MU, eFXmQ,
+	eL3Ec,
+	eeUog,
+	evunP, ezfzD,
+	enDYX,
+	e0a0b, eqpX5,
+	e8AwC, eC1Gl,
+	enU9A,
+	eoKcR, eprvF, edVqP,
+	eKRKN, eH8Qe, er0GT,
+	eH8rv,
+	eOkKV, eJb8b,
+	eOfYK, eCVAt, eyciO,
+	ekd8W, esJE3, e2dbJ, ezift,
+	e6BON, eHaW5, eBPVE, ep17v, eBQYb,
+	eNJmT, euS9x, eKN25, eVtdg, ek78m, emigc, eWmrw, ea4qr, eDFcg,
+	eJSRS, eyVic,
+	eONqX, efOYF, eM9yx, eDk52, e5f6U, eot5r,
+	eAkL1, epoyR, ewQNd,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eLrzP, evQz5, eFO9a, e2lXM, eCfwU, e0BDx, e4f8u, elCoI,
+	eGTiJ, eBH7c, e38eX, eTUK0, eZxhI,
+	eXd47, eUutD, e41Rj, eRaL6, evlaf, eTwpE, e00Iu,
+	eicWF, e1Rsy, eN8fn, e0D7N, enRMj,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi smithy.SchemaExtensions
+
+var i4Upe = n("GetDeploymentConfiguration")
+var ipP5g = n("GetDeploymentConfigurationJob")
+var iwJAa = n("ListDeploymentConfigurationJobs")
+var iM9Sf = n("ListTagsForResource")
+var iPKBw = n("PutDeploymentParameter")
+var i1vXV = n("StartDeploymentConfigurationJob")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ie6rB = n("AWSMPDeploymentParametersService")
+var irhKV = n("AccessDeniedException")
+var iefW5 = n("Catalog")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var iskos = n("DataAsAServiceConfigurationDetail")
+var iDFpK = n("DeliveryOptionType")
+var iEBpn = n("DeploymentConfigurationDetail")
+var ilxGz = n("DeploymentConfigurationFulfillmentUrl")
+var iOALV = n("DeploymentConfigurationJobErrorCode")
+var inW3U = n("DeploymentConfigurationJobId")
+var ilRiH = n("DeploymentConfigurationJobStatus")
+var iIlAb = n("DeploymentConfigurationJobSummaries")
+var iqMk5 = n("DeploymentConfigurationJobSummary")
+var iDiwN = n("DeploymentConfigurationMaxResults")
+var iCYiu = n("DeploymentConfigurationNextToken")
+var iCE0C = n("DeploymentParameterInput")
+var i3eNQ = n("DeploymentParameterName")
+var ieWOv = n("DeploymentParameterResourceIdentifier")
+var iw1MU = n("InternalServerException")
+var iL3Ec = n("ResourceArn")
+var ieUog = n("ResourceId")
+var ivunP = n("ResourceNotFoundException")
+var inDYX = n("SecretString")
+var i0a0b = n("ServiceQuotaExceededException")
+var i8AwC = n("StringList")
+var inU9A = n("TagKey")
+var ioKcR = n("Tags")
+var iKRKN = n("TagsMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var ikd8W = n("GetDeploymentConfigurationRequest")
+var i6BON = n("GetDeploymentConfigurationJobRequest")
+var iNJmT = n("GetDeploymentConfigurationJobResponse")
+var iJSRS = n("GetDeploymentConfigurationResponse")
+var iONqX = n("ListDeploymentConfigurationJobsRequest")
+var iAkL1 = n("ListDeploymentConfigurationJobsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iLrzP = n("PutDeploymentParameterRequest")
+var iGTiJ = n("PutDeploymentParameterResponse")
+var iXd47 = n("StartDeploymentConfigurationJobRequest")
+var iicWF = n("StartDeploymentConfigurationJobResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/catalogs/{catalog}/products/{productId}/delivery-options/{deliveryOptionType}/deployment-configuration",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/catalogs/{catalog}/products/{productId}/delivery-options/{deliveryOptionType}/deployment-configuration/jobs/{jobId}",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/catalogs/{catalog}/products/{productId}/delivery-options/{deliveryOptionType}/deployment-configuration/jobs",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/catalogs/{catalog}/products/{productId}/deployment-parameters",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/catalogs/{catalog}/products/{productId}/delivery-options/{deliveryOptionType}/deployment-configuration/jobs",
+	URI:  "/catalogs/{catalog}/products/{productId}/deployment-parameters",
 	Code: 200}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/catalogs/{catalog}/products/{productId}/delivery-options/{deliveryOptionType}/deployment-configuration/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId}}
-var mDataAsAServiceConfigurationDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sDataAsAServiceConfigurationDetail_fulfillmentUrl}}
-var mDeliveryOptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliveryOptionType_DATA_AS_A_SERVICE}}
-var mDeploymentConfigurationDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentConfigurationDetail_dataAsAService}}
-var mDeploymentConfigurationJobErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentConfigurationJobErrorCode_FULFILLMENT_URL_UNREACHABLE, &sDeploymentConfigurationJobErrorCode_INTERNAL_ERROR, &sDeploymentConfigurationJobErrorCode_ENDPOINT_INVALID}}
-var mDeploymentConfigurationJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentConfigurationJobStatus_IN_PROGRESS, &sDeploymentConfigurationJobStatus_SUCCEEDED, &sDeploymentConfigurationJobStatus_FAILED}}
-var m_DeploymentConfigurationJobSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeploymentConfigurationJobSummaries_member}}
-var mDeploymentConfigurationJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentConfigurationJobSummary_jobId, &sDeploymentConfigurationJobSummary_status, &sDeploymentConfigurationJobSummary_configuration, &sDeploymentConfigurationJobSummary_createdAt}}
-var mDeploymentParameterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentParameterInput_name, &sDeploymentParameterInput_secretString}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var m_TagsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagsMap_key, &s_TagsMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_fieldName}}
-var mGetDeploymentConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeploymentConfigurationRequest_catalog, &sGetDeploymentConfigurationRequest_productId, &sGetDeploymentConfigurationRequest_deliveryOptionType}}
-var mGetDeploymentConfigurationJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeploymentConfigurationJobRequest_catalog, &sGetDeploymentConfigurationJobRequest_productId, &sGetDeploymentConfigurationJobRequest_deliveryOptionType, &sGetDeploymentConfigurationJobRequest_jobId}}
-var mGetDeploymentConfigurationJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeploymentConfigurationJobResponse_jobId, &sGetDeploymentConfigurationJobResponse_configuration, &sGetDeploymentConfigurationJobResponse_status, &sGetDeploymentConfigurationJobResponse_createdAt, &sGetDeploymentConfigurationJobResponse_configurationArn, &sGetDeploymentConfigurationJobResponse_endedAt, &sGetDeploymentConfigurationJobResponse_errorCode, &sGetDeploymentConfigurationJobResponse_message}}
-var mGetDeploymentConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeploymentConfigurationResponse_configuration}}
-var mListDeploymentConfigurationJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeploymentConfigurationJobsRequest_catalog, &sListDeploymentConfigurationJobsRequest_productId, &sListDeploymentConfigurationJobsRequest_deliveryOptionType, &sListDeploymentConfigurationJobsRequest_maxResults, &sListDeploymentConfigurationJobsRequest_nextToken}}
-var mListDeploymentConfigurationJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeploymentConfigurationJobsResponse_jobs, &sListDeploymentConfigurationJobsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mPutDeploymentParameterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDeploymentParameterRequest_catalog, &sPutDeploymentParameterRequest_productId, &sPutDeploymentParameterRequest_agreementId, &sPutDeploymentParameterRequest_deploymentParameter, &sPutDeploymentParameterRequest_tags, &sPutDeploymentParameterRequest_expirationDate, &sPutDeploymentParameterRequest_clientToken}}
-var mPutDeploymentParameterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDeploymentParameterResponse_resourceArn, &sPutDeploymentParameterResponse_agreementId, &sPutDeploymentParameterResponse_deploymentParameterId, &sPutDeploymentParameterResponse_tags}}
-var mStartDeploymentConfigurationJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDeploymentConfigurationJobRequest_catalog, &sStartDeploymentConfigurationJobRequest_productId, &sStartDeploymentConfigurationJobRequest_deliveryOptionType, &sStartDeploymentConfigurationJobRequest_configuration, &sStartDeploymentConfigurationJobRequest_tags, &sStartDeploymentConfigurationJobRequest_clientToken}}
-var mStartDeploymentConfigurationJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDeploymentConfigurationJobResponse_jobId, &sStartDeploymentConfigurationJobResponse_configuration, &sStartDeploymentConfigurationJobResponse_status, &sStartDeploymentConfigurationJobResponse_createdAt}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
+var mrhKV = l(&seVOu)
+var mrXRE = l(&sXdI4, &suFRI)
+var mskos = l(&sXB9R)
+var mDFpK = l(&sOLnS)
+var mEBpn = l(&s9Clz)
+var mOALV = l(&sJlxY, &sg2Mp, &sLwil)
+var mlRiH = l(&seE4r, &sOEDt, &sjpwo)
+var mIlAb = l(&sSi0D)
+var mqMk5 = l(&sH25H, &szLUK, &scQli, &sloMT)
+var mCE0C = l(&sjBXB, &sPjQZ)
+var mw1MU = l(&sFXmQ)
+var mvunP = l(&szfzD)
+var m0a0b = l(&sqpX5)
+var m8AwC = l(&sC1Gl)
+var moKcR = l(&sprvF, &sdVqP)
+var mKRKN = l(&sH8Qe, &sr0GT)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt, &syciO)
+var mkd8W = l(&ssJE3, &s2dbJ, &szift)
+var m6BON = l(&sHaW5, &sBPVE, &sp17v, &sBQYb)
+var mNJmT = l(&suS9x, &sKN25, &sVtdg, &sk78m, &smigc, &sWmrw, &sa4qr, &sDFcg)
+var mJSRS = l(&syVic)
+var mONqX = l(&sfOYF, &sM9yx, &sDk52, &s5f6U, &sot5r)
+var mAkL1 = l(&spoyR, &swQNd)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mLrzP = l(&svQz5, &sFO9a, &s2lXM, &sCfwU, &s0BDx, &s4f8u, &slCoI)
+var mGTiJ = l(&sBH7c, &s38eX, &sTUK0, &sZxhI)
+var mXd47 = l(&sUutD, &s41Rj, &sRaL6, &svlaf, &sTwpE, &s00Iu)
+var micWF = l(&s1Rsy, &sN8fn, &s0D7N, &snRMj)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
 
-var sGetDeploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeploymentConfiguration, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetDeploymentConfiguration})
-var sGetDeploymentConfigurationJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeploymentConfigurationJob, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetDeploymentConfigurationJob})
-var sListDeploymentConfigurationJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeploymentConfigurationJobs, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eListDeploymentConfigurationJobs})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutDeploymentParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDeploymentParameter, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &ePutDeploymentParameter})
-var sStartDeploymentConfigurationJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDeploymentConfigurationJob, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eStartDeploymentConfigurationJob})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_AWSMPDeploymentParametersService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSMPDeploymentParametersService, Type: smithy.ShapeTypeService, Ext: &e_AWSMPDeploymentParametersService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &e_Catalog})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sDataAsAServiceConfigurationDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataAsAServiceConfigurationDetail, Members: &mDataAsAServiceConfigurationDetail, Type: smithy.ShapeTypeStructure, Ext: &eDataAsAServiceConfigurationDetail})
-var sDataAsAServiceConfigurationDetail_fulfillmentUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentUrl", ID: &i_DeploymentConfigurationFulfillmentUrl, Type: smithy.ShapeTypeString, Ext: &eDataAsAServiceConfigurationDetail_fulfillmentUrl})
-var sDeliveryOptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliveryOptionType, Members: &mDeliveryOptionType, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryOptionType})
-var sDeliveryOptionType_DATA_AS_A_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_AS_A_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryOptionType_DATA_AS_A_SERVICE})
-var sDeploymentConfigurationDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentConfigurationDetail, Members: &mDeploymentConfigurationDetail, Type: smithy.ShapeTypeUnion, Ext: &eDeploymentConfigurationDetail})
-var sDeploymentConfigurationDetail_dataAsAService = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataAsAService", ID: &iDataAsAServiceConfigurationDetail, Members: &mDataAsAServiceConfigurationDetail, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentConfigurationDetail_dataAsAService})
-var s_DeploymentConfigurationFulfillmentUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentConfigurationFulfillmentUrl, Type: smithy.ShapeTypeString, Ext: &e_DeploymentConfigurationFulfillmentUrl})
-var sDeploymentConfigurationJobErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentConfigurationJobErrorCode, Members: &mDeploymentConfigurationJobErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eDeploymentConfigurationJobErrorCode})
-var sDeploymentConfigurationJobErrorCode_FULFILLMENT_URL_UNREACHABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULFILLMENT_URL_UNREACHABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentConfigurationJobErrorCode_FULFILLMENT_URL_UNREACHABLE})
-var sDeploymentConfigurationJobErrorCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentConfigurationJobErrorCode_INTERNAL_ERROR})
-var sDeploymentConfigurationJobErrorCode_ENDPOINT_INVALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENDPOINT_INVALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentConfigurationJobErrorCode_ENDPOINT_INVALID})
-var s_DeploymentConfigurationJobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentConfigurationJobId, Type: smithy.ShapeTypeString, Ext: &e_DeploymentConfigurationJobId})
-var sDeploymentConfigurationJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentConfigurationJobStatus, Members: &mDeploymentConfigurationJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeploymentConfigurationJobStatus})
-var sDeploymentConfigurationJobStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentConfigurationJobStatus_IN_PROGRESS})
-var sDeploymentConfigurationJobStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentConfigurationJobStatus_SUCCEEDED})
-var sDeploymentConfigurationJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentConfigurationJobStatus_FAILED})
-var s_DeploymentConfigurationJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentConfigurationJobSummaries, Members: &m_DeploymentConfigurationJobSummaries, Type: smithy.ShapeTypeList, Ext: &e_DeploymentConfigurationJobSummaries})
-var s_DeploymentConfigurationJobSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDeploymentConfigurationJobSummary, Members: &mDeploymentConfigurationJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DeploymentConfigurationJobSummaries_member})
-var sDeploymentConfigurationJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentConfigurationJobSummary, Members: &mDeploymentConfigurationJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentConfigurationJobSummary})
-var sDeploymentConfigurationJobSummary_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_DeploymentConfigurationJobId, Type: smithy.ShapeTypeString, Ext: &eDeploymentConfigurationJobSummary_jobId})
-var sDeploymentConfigurationJobSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDeploymentConfigurationJobStatus, Members: &mDeploymentConfigurationJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeploymentConfigurationJobSummary_status})
-var sDeploymentConfigurationJobSummary_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iDeploymentConfigurationDetail, Members: &mDeploymentConfigurationDetail, Type: smithy.ShapeTypeUnion, Ext: &eDeploymentConfigurationJobSummary_configuration})
-var sDeploymentConfigurationJobSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t10, Type: smithy.ShapeTypeTimestamp, Ext: &eDeploymentConfigurationJobSummary_createdAt})
-var s_DeploymentConfigurationMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentConfigurationMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_DeploymentConfigurationMaxResults})
-var s_DeploymentConfigurationNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentConfigurationNextToken, Type: smithy.ShapeTypeString, Ext: &e_DeploymentConfigurationNextToken})
-var sDeploymentParameterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentParameterInput, Members: &mDeploymentParameterInput, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentParameterInput})
-var sDeploymentParameterInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DeploymentParameterName, Type: smithy.ShapeTypeString, Ext: &eDeploymentParameterInput_name})
-var sDeploymentParameterInput_secretString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretString", ID: &i_SecretString, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eDeploymentParameterInput_secretString})
-var s_DeploymentParameterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentParameterName, Type: smithy.ShapeTypeString, Ext: &e_DeploymentParameterName})
-var s_DeploymentParameterResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentParameterResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &e_DeploymentParameterResourceIdentifier})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var s_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_ResourceId})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_SecretString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecretString, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &e_SecretString})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var s_TagsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &e_TagsMap})
-var s_TagsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_key})
-var s_TagsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_fieldName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_fieldName})
-var sGetDeploymentConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeploymentConfigurationRequest, Members: &mGetDeploymentConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDeploymentConfigurationRequest})
-var sGetDeploymentConfigurationRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentConfigurationRequest_catalog})
-var sGetDeploymentConfigurationRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ResourceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentConfigurationRequest_productId})
-var sGetDeploymentConfigurationRequest_deliveryOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deliveryOptionType", ID: &iDeliveryOptionType, Members: &mDeliveryOptionType, Traits: &t18, Type: smithy.ShapeTypeEnum, Ext: &eGetDeploymentConfigurationRequest_deliveryOptionType})
-var sGetDeploymentConfigurationJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeploymentConfigurationJobRequest, Members: &mGetDeploymentConfigurationJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDeploymentConfigurationJobRequest})
-var sGetDeploymentConfigurationJobRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentConfigurationJobRequest_catalog})
-var sGetDeploymentConfigurationJobRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ResourceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentConfigurationJobRequest_productId})
-var sGetDeploymentConfigurationJobRequest_deliveryOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deliveryOptionType", ID: &iDeliveryOptionType, Members: &mDeliveryOptionType, Traits: &t18, Type: smithy.ShapeTypeEnum, Ext: &eGetDeploymentConfigurationJobRequest_deliveryOptionType})
-var sGetDeploymentConfigurationJobRequest_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_DeploymentConfigurationJobId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentConfigurationJobRequest_jobId})
-var sGetDeploymentConfigurationJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeploymentConfigurationJobResponse, Members: &mGetDeploymentConfigurationJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDeploymentConfigurationJobResponse})
-var sGetDeploymentConfigurationJobResponse_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_DeploymentConfigurationJobId, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentConfigurationJobResponse_jobId})
-var sGetDeploymentConfigurationJobResponse_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iDeploymentConfigurationDetail, Members: &mDeploymentConfigurationDetail, Type: smithy.ShapeTypeUnion, Ext: &eGetDeploymentConfigurationJobResponse_configuration})
-var sGetDeploymentConfigurationJobResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDeploymentConfigurationJobStatus, Members: &mDeploymentConfigurationJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDeploymentConfigurationJobResponse_status})
-var sGetDeploymentConfigurationJobResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t10, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDeploymentConfigurationJobResponse_createdAt})
-var sGetDeploymentConfigurationJobResponse_configurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentConfigurationJobResponse_configurationArn})
-var sGetDeploymentConfigurationJobResponse_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &pTimestamp, Traits: &t10, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDeploymentConfigurationJobResponse_endedAt})
-var sGetDeploymentConfigurationJobResponse_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &iDeploymentConfigurationJobErrorCode, Members: &mDeploymentConfigurationJobErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eGetDeploymentConfigurationJobResponse_errorCode})
-var sGetDeploymentConfigurationJobResponse_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentConfigurationJobResponse_message})
-var sGetDeploymentConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeploymentConfigurationResponse, Members: &mGetDeploymentConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDeploymentConfigurationResponse})
-var sGetDeploymentConfigurationResponse_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iDeploymentConfigurationDetail, Members: &mDeploymentConfigurationDetail, Type: smithy.ShapeTypeUnion, Ext: &eGetDeploymentConfigurationResponse_configuration})
-var sListDeploymentConfigurationJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeploymentConfigurationJobsRequest, Members: &mListDeploymentConfigurationJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDeploymentConfigurationJobsRequest})
-var sListDeploymentConfigurationJobsRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eListDeploymentConfigurationJobsRequest_catalog})
-var sListDeploymentConfigurationJobsRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ResourceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eListDeploymentConfigurationJobsRequest_productId})
-var sListDeploymentConfigurationJobsRequest_deliveryOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deliveryOptionType", ID: &iDeliveryOptionType, Members: &mDeliveryOptionType, Traits: &t18, Type: smithy.ShapeTypeEnum, Ext: &eListDeploymentConfigurationJobsRequest_deliveryOptionType})
-var sListDeploymentConfigurationJobsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_DeploymentConfigurationMaxResults, Traits: &t19, Type: smithy.ShapeTypeInteger, Ext: &eListDeploymentConfigurationJobsRequest_maxResults})
-var sListDeploymentConfigurationJobsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_DeploymentConfigurationNextToken, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eListDeploymentConfigurationJobsRequest_nextToken})
-var sListDeploymentConfigurationJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeploymentConfigurationJobsResponse, Members: &mListDeploymentConfigurationJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDeploymentConfigurationJobsResponse})
-var sListDeploymentConfigurationJobsResponse_jobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobs", ID: &i_DeploymentConfigurationJobSummaries, Members: &m_DeploymentConfigurationJobSummaries, Type: smithy.ShapeTypeList, Ext: &eListDeploymentConfigurationJobsResponse_jobs})
-var sListDeploymentConfigurationJobsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_DeploymentConfigurationNextToken, Type: smithy.ShapeTypeString, Ext: &eListDeploymentConfigurationJobsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sPutDeploymentParameterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDeploymentParameterRequest, Members: &mPutDeploymentParameterRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutDeploymentParameterRequest})
-var sPutDeploymentParameterRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &ePutDeploymentParameterRequest_catalog})
-var sPutDeploymentParameterRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ResourceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &ePutDeploymentParameterRequest_productId})
-var sPutDeploymentParameterRequest_agreementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "agreementId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &ePutDeploymentParameterRequest_agreementId})
-var sPutDeploymentParameterRequest_deploymentParameter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentParameter", ID: &iDeploymentParameterInput, Members: &mDeploymentParameterInput, Type: smithy.ShapeTypeStructure, Ext: &ePutDeploymentParameterRequest_deploymentParameter})
-var sPutDeploymentParameterRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &ePutDeploymentParameterRequest_tags})
-var sPutDeploymentParameterRequest_expirationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expirationDate", ID: &pTimestamp, Traits: &t10, Type: smithy.ShapeTypeTimestamp, Ext: &ePutDeploymentParameterRequest_expirationDate})
-var sPutDeploymentParameterRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &ePutDeploymentParameterRequest_clientToken})
-var sPutDeploymentParameterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDeploymentParameterResponse, Members: &mPutDeploymentParameterResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutDeploymentParameterResponse})
-var sPutDeploymentParameterResponse_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &ePutDeploymentParameterResponse_resourceArn})
-var sPutDeploymentParameterResponse_agreementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "agreementId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &ePutDeploymentParameterResponse_agreementId})
-var sPutDeploymentParameterResponse_deploymentParameterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentParameterId", ID: &i_DeploymentParameterResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &ePutDeploymentParameterResponse_deploymentParameterId})
-var sPutDeploymentParameterResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &ePutDeploymentParameterResponse_tags})
-var sStartDeploymentConfigurationJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDeploymentConfigurationJobRequest, Members: &mStartDeploymentConfigurationJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartDeploymentConfigurationJobRequest})
-var sStartDeploymentConfigurationJobRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eStartDeploymentConfigurationJobRequest_catalog})
-var sStartDeploymentConfigurationJobRequest_productId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productId", ID: &i_ResourceId, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eStartDeploymentConfigurationJobRequest_productId})
-var sStartDeploymentConfigurationJobRequest_deliveryOptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deliveryOptionType", ID: &iDeliveryOptionType, Members: &mDeliveryOptionType, Traits: &t18, Type: smithy.ShapeTypeEnum, Ext: &eStartDeploymentConfigurationJobRequest_deliveryOptionType})
-var sStartDeploymentConfigurationJobRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iDeploymentConfigurationDetail, Members: &mDeploymentConfigurationDetail, Type: smithy.ShapeTypeUnion, Ext: &eStartDeploymentConfigurationJobRequest_configuration})
-var sStartDeploymentConfigurationJobRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eStartDeploymentConfigurationJobRequest_tags})
-var sStartDeploymentConfigurationJobRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eStartDeploymentConfigurationJobRequest_clientToken})
-var sStartDeploymentConfigurationJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDeploymentConfigurationJobResponse, Members: &mStartDeploymentConfigurationJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartDeploymentConfigurationJobResponse})
-var sStartDeploymentConfigurationJobResponse_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_DeploymentConfigurationJobId, Type: smithy.ShapeTypeString, Ext: &eStartDeploymentConfigurationJobResponse_jobId})
-var sStartDeploymentConfigurationJobResponse_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iDeploymentConfigurationDetail, Members: &mDeploymentConfigurationDetail, Type: smithy.ShapeTypeUnion, Ext: &eStartDeploymentConfigurationJobResponse_configuration})
-var sStartDeploymentConfigurationJobResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDeploymentConfigurationJobStatus, Members: &mDeploymentConfigurationJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartDeploymentConfigurationJobResponse_status})
-var sStartDeploymentConfigurationJobResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t10, Type: smithy.ShapeTypeTimestamp, Ext: &eStartDeploymentConfigurationJobResponse_createdAt})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_StringList, Members: &m_StringList, Traits: &t21, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
+var s4Upe = s(&i4Upe, nil, &t1, kO, &e4Upe)
+var spP5g = s(&ipP5g, nil, &t2, kO, &epP5g)
+var swJAa = s(&iwJAa, nil, &t3, kO, &ewJAa)
+var sM9Sf = s(&iM9Sf, nil, &t4, kO, &eM9Sf)
+var sPKBw = s(&iPKBw, nil, &t5, kO, &ePKBw)
+var s1vXV = s(&i1vXV, nil, &t6, kO, &e1vXV)
+var sTF9d = s(&iTF9d, nil, &t7, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t8, kO, &edZFM)
+var se6rB = s(&ie6rB, nil, nil, kV, &ee6rB)
+var srhKV = s(&irhKV, &mrhKV, &t9, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sefW5 = s(&iefW5, nil, nil, ks, &eefW5)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t10, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &ieUog, nil, nil, ks, &euFRI)
+var sskos = s(&iskos, &mskos, nil, kT, &eskos)
+var sXB9R = f("fulfillmentUrl", &ilxGz, nil, nil, ks, &eXB9R)
+var sDFpK = s(&iDFpK, &mDFpK, nil, ke, &eDFpK)
+var sOLnS = f("DATA_AS_A_SERVICE", &pUnit, nil, nil, kT, &eOLnS)
+var sEBpn = s(&iEBpn, &mEBpn, nil, kU, &eEBpn)
+var s9Clz = f("dataAsAService", &iskos, &mskos, nil, kT, &e9Clz)
+var slxGz = s(&ilxGz, nil, nil, ks, &elxGz)
+var sOALV = s(&iOALV, &mOALV, nil, ke, &eOALV)
+var sJlxY = f("FULFILLMENT_URL_UNREACHABLE", &pUnit, nil, nil, kT, &eJlxY)
+var sg2Mp = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eg2Mp)
+var sLwil = f("ENDPOINT_INVALID", &pUnit, nil, nil, kT, &eLwil)
+var snW3U = s(&inW3U, nil, nil, ks, &enW3U)
+var slRiH = s(&ilRiH, &mlRiH, nil, ke, &elRiH)
+var seE4r = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eeE4r)
+var sOEDt = f("SUCCEEDED", &pUnit, nil, nil, kT, &eOEDt)
+var sjpwo = f("FAILED", &pUnit, nil, nil, kT, &ejpwo)
+var sIlAb = s(&iIlAb, &mIlAb, nil, kL, &eIlAb)
+var sSi0D = f("member", &iqMk5, &mqMk5, nil, kT, &eSi0D)
+var sqMk5 = s(&iqMk5, &mqMk5, nil, kT, &eqMk5)
+var sH25H = f("jobId", &inW3U, nil, nil, ks, &eH25H)
+var szLUK = f("status", &ilRiH, &mlRiH, nil, ke, &ezLUK)
+var scQli = f("configuration", &iEBpn, &mEBpn, nil, kU, &ecQli)
+var sloMT = f("createdAt", &pTimestamp, nil, &t11, kt, &eloMT)
+var sDiwN = s(&iDiwN, nil, nil, ki, &eDiwN)
+var sCYiu = s(&iCYiu, nil, nil, ks, &eCYiu)
+var sCE0C = s(&iCE0C, &mCE0C, nil, kT, &eCE0C)
+var sjBXB = f("name", &i3eNQ, nil, nil, ks, &ejBXB)
+var sPjQZ = f("secretString", &inDYX, nil, &t12, ks, &ePjQZ)
+var s3eNQ = s(&i3eNQ, nil, nil, ks, &e3eNQ)
+var seWOv = s(&ieWOv, nil, nil, ks, &eeWOv)
+var sw1MU = s(&iw1MU, &mw1MU, &t13, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var svunP = s(&ivunP, &mvunP, &t14, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var snDYX = s(&inDYX, nil, &t15, ks, &enDYX)
+var s0a0b = s(&i0a0b, &m0a0b, &t16, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &pString, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &pString, nil, nil, ks, &edVqP)
+var sKRKN = s(&iKRKN, &mKRKN, nil, kM, &eKRKN)
+var sH8Qe = f("key", &inU9A, nil, nil, ks, &eH8Qe)
+var sr0GT = f("value", &iH8rv, nil, nil, ks, &er0GT)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t17, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sOfYK = s(&iOfYK, &mOfYK, &t18, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var syciO = f("fieldName", &pString, nil, nil, ks, &eyciO)
+var skd8W = s(&ikd8W, &mkd8W, nil, kT, &ekd8W)
+var ssJE3 = f("catalog", &iefW5, nil, &t19, ks, &esJE3)
+var s2dbJ = f("productId", &ieUog, nil, &t19, ks, &e2dbJ)
+var szift = f("deliveryOptionType", &iDFpK, &mDFpK, &t19, ke, &ezift)
+var s6BON = s(&i6BON, &m6BON, nil, kT, &e6BON)
+var sHaW5 = f("catalog", &iefW5, nil, &t19, ks, &eHaW5)
+var sBPVE = f("productId", &ieUog, nil, &t19, ks, &eBPVE)
+var sp17v = f("deliveryOptionType", &iDFpK, &mDFpK, &t19, ke, &ep17v)
+var sBQYb = f("jobId", &inW3U, nil, &t19, ks, &eBQYb)
+var sNJmT = s(&iNJmT, &mNJmT, nil, kT, &eNJmT)
+var suS9x = f("jobId", &inW3U, nil, nil, ks, &euS9x)
+var sKN25 = f("configuration", &iEBpn, &mEBpn, nil, kU, &eKN25)
+var sVtdg = f("status", &ilRiH, &mlRiH, nil, ke, &eVtdg)
+var sk78m = f("createdAt", &pTimestamp, nil, &t11, kt, &ek78m)
+var smigc = f("configurationArn", &iL3Ec, nil, nil, ks, &emigc)
+var sWmrw = f("endedAt", &pTimestamp, nil, &t11, kt, &eWmrw)
+var sa4qr = f("errorCode", &iOALV, &mOALV, nil, ke, &ea4qr)
+var sDFcg = f("message", &pString, nil, nil, ks, &eDFcg)
+var sJSRS = s(&iJSRS, &mJSRS, nil, kT, &eJSRS)
+var syVic = f("configuration", &iEBpn, &mEBpn, nil, kU, &eyVic)
+var sONqX = s(&iONqX, &mONqX, nil, kT, &eONqX)
+var sfOYF = f("catalog", &iefW5, nil, &t19, ks, &efOYF)
+var sM9yx = f("productId", &ieUog, nil, &t19, ks, &eM9yx)
+var sDk52 = f("deliveryOptionType", &iDFpK, &mDFpK, &t19, ke, &eDk52)
+var s5f6U = f("maxResults", &iDiwN, nil, &t20, ki, &e5f6U)
+var sot5r = f("nextToken", &iCYiu, nil, &t21, ks, &eot5r)
+var sAkL1 = s(&iAkL1, &mAkL1, nil, kT, &eAkL1)
+var spoyR = f("jobs", &iIlAb, &mIlAb, nil, kL, &epoyR)
+var swQNd = f("nextToken", &iCYiu, nil, nil, ks, &ewQNd)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &pString, nil, &t19, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, nil, kM, &eHWdi)
+var sLrzP = s(&iLrzP, &mLrzP, nil, kT, &eLrzP)
+var svQz5 = f("catalog", &iefW5, nil, &t19, ks, &evQz5)
+var sFO9a = f("productId", &ieUog, nil, &t19, ks, &eFO9a)
+var s2lXM = f("agreementId", &ieUog, nil, nil, ks, &e2lXM)
+var sCfwU = f("deploymentParameter", &iCE0C, &mCE0C, nil, kT, &eCfwU)
+var s0BDx = f("tags", &iKRKN, &mKRKN, nil, kM, &e0BDx)
+var s4f8u = f("expirationDate", &pTimestamp, nil, &t11, kt, &e4f8u)
+var slCoI = f("clientToken", &iMQq9, nil, nil, ks, &elCoI)
+var sGTiJ = s(&iGTiJ, &mGTiJ, nil, kT, &eGTiJ)
+var sBH7c = f("resourceArn", &iL3Ec, nil, nil, ks, &eBH7c)
+var s38eX = f("agreementId", &ieUog, nil, nil, ks, &e38eX)
+var sTUK0 = f("deploymentParameterId", &ieWOv, nil, nil, ks, &eTUK0)
+var sZxhI = f("tags", &iKRKN, &mKRKN, nil, kM, &eZxhI)
+var sXd47 = s(&iXd47, &mXd47, nil, kT, &eXd47)
+var sUutD = f("catalog", &iefW5, nil, &t19, ks, &eUutD)
+var s41Rj = f("productId", &ieUog, nil, &t19, ks, &e41Rj)
+var sRaL6 = f("deliveryOptionType", &iDFpK, &mDFpK, &t19, ke, &eRaL6)
+var svlaf = f("configuration", &iEBpn, &mEBpn, nil, kU, &evlaf)
+var sTwpE = f("tags", &iKRKN, &mKRKN, nil, kM, &eTwpE)
+var s00Iu = f("clientToken", &iMQq9, nil, nil, ks, &e00Iu)
+var sicWF = s(&iicWF, &micWF, nil, kT, &eicWF)
+var s1Rsy = f("jobId", &inW3U, nil, nil, ks, &e1Rsy)
+var sN8fn = f("configuration", &iEBpn, &mEBpn, nil, kU, &eN8fn)
+var s0D7N = f("status", &ilRiH, &mlRiH, nil, ke, &e0D7N)
+var snRMj = f("createdAt", &pTimestamp, nil, &t11, kt, &enRMj)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &pString, nil, &t19, ks, &eyYnI)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &pString, nil, &t19, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &i8AwC, &m8AwC, &t22, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
 
-var GetDeploymentConfiguration = &sGetDeploymentConfiguration
+var GetDeploymentConfiguration = &s4Upe
 
-var GetDeploymentConfigurationJob = &sGetDeploymentConfigurationJob
+var GetDeploymentConfigurationJob = &spP5g
 
-var ListDeploymentConfigurationJobs = &sListDeploymentConfigurationJobs
+var ListDeploymentConfigurationJobs = &swJAa
 
-var ListTagsForResource = &sListTagsForResource
+var ListTagsForResource = &sM9Sf
 
-var PutDeploymentParameter = &sPutDeploymentParameter
+var PutDeploymentParameter = &sPKBw
 
-var StartDeploymentConfigurationJob = &sStartDeploymentConfigurationJob
+var StartDeploymentConfigurationJob = &s1vXV
 
-var TagResource = &sTagResource
+var TagResource = &sTF9d
 
-var UntagResource = &sUntagResource
+var UntagResource = &sdZFM
 
-var _AWSMPDeploymentParametersService = &s_AWSMPDeploymentParametersService
+var _AWSMPDeploymentParametersService = &se6rB
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var _Catalog = &s_Catalog
+var _Catalog = &sefW5
 
-var _ClientToken = &s_ClientToken
+var _ClientToken = &sMQq9
 
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
 
-var DataAsAServiceConfigurationDetail = &sDataAsAServiceConfigurationDetail
-var DataAsAServiceConfigurationDetail_fulfillmentUrl = &sDataAsAServiceConfigurationDetail_fulfillmentUrl
+var DataAsAServiceConfigurationDetail = &sskos
+var DataAsAServiceConfigurationDetail_fulfillmentUrl = &sXB9R
 
-var DeliveryOptionType = &sDeliveryOptionType
-var DeliveryOptionType_DATA_AS_A_SERVICE = &sDeliveryOptionType_DATA_AS_A_SERVICE
+var DeliveryOptionType = &sDFpK
+var DeliveryOptionType_DATA_AS_A_SERVICE = &sOLnS
 
-var DeploymentConfigurationDetail = &sDeploymentConfigurationDetail
-var DeploymentConfigurationDetail_dataAsAService = &sDeploymentConfigurationDetail_dataAsAService
+var DeploymentConfigurationDetail = &sEBpn
+var DeploymentConfigurationDetail_dataAsAService = &s9Clz
 
-var _DeploymentConfigurationFulfillmentUrl = &s_DeploymentConfigurationFulfillmentUrl
+var _DeploymentConfigurationFulfillmentUrl = &slxGz
 
-var DeploymentConfigurationJobErrorCode = &sDeploymentConfigurationJobErrorCode
-var DeploymentConfigurationJobErrorCode_FULFILLMENT_URL_UNREACHABLE = &sDeploymentConfigurationJobErrorCode_FULFILLMENT_URL_UNREACHABLE
-var DeploymentConfigurationJobErrorCode_INTERNAL_ERROR = &sDeploymentConfigurationJobErrorCode_INTERNAL_ERROR
-var DeploymentConfigurationJobErrorCode_ENDPOINT_INVALID = &sDeploymentConfigurationJobErrorCode_ENDPOINT_INVALID
+var DeploymentConfigurationJobErrorCode = &sOALV
+var DeploymentConfigurationJobErrorCode_FULFILLMENT_URL_UNREACHABLE = &sJlxY
+var DeploymentConfigurationJobErrorCode_INTERNAL_ERROR = &sg2Mp
+var DeploymentConfigurationJobErrorCode_ENDPOINT_INVALID = &sLwil
 
-var _DeploymentConfigurationJobId = &s_DeploymentConfigurationJobId
+var _DeploymentConfigurationJobId = &snW3U
 
-var DeploymentConfigurationJobStatus = &sDeploymentConfigurationJobStatus
-var DeploymentConfigurationJobStatus_IN_PROGRESS = &sDeploymentConfigurationJobStatus_IN_PROGRESS
-var DeploymentConfigurationJobStatus_SUCCEEDED = &sDeploymentConfigurationJobStatus_SUCCEEDED
-var DeploymentConfigurationJobStatus_FAILED = &sDeploymentConfigurationJobStatus_FAILED
+var DeploymentConfigurationJobStatus = &slRiH
+var DeploymentConfigurationJobStatus_IN_PROGRESS = &seE4r
+var DeploymentConfigurationJobStatus_SUCCEEDED = &sOEDt
+var DeploymentConfigurationJobStatus_FAILED = &sjpwo
 
-var _DeploymentConfigurationJobSummaries = &s_DeploymentConfigurationJobSummaries
-var _DeploymentConfigurationJobSummaries_member = &s_DeploymentConfigurationJobSummaries_member
+var _DeploymentConfigurationJobSummaries = &sIlAb
+var _DeploymentConfigurationJobSummaries_member = &sSi0D
 
-var DeploymentConfigurationJobSummary = &sDeploymentConfigurationJobSummary
-var DeploymentConfigurationJobSummary_jobId = &sDeploymentConfigurationJobSummary_jobId
-var DeploymentConfigurationJobSummary_status = &sDeploymentConfigurationJobSummary_status
-var DeploymentConfigurationJobSummary_configuration = &sDeploymentConfigurationJobSummary_configuration
-var DeploymentConfigurationJobSummary_createdAt = &sDeploymentConfigurationJobSummary_createdAt
+var DeploymentConfigurationJobSummary = &sqMk5
+var DeploymentConfigurationJobSummary_jobId = &sH25H
+var DeploymentConfigurationJobSummary_status = &szLUK
+var DeploymentConfigurationJobSummary_configuration = &scQli
+var DeploymentConfigurationJobSummary_createdAt = &sloMT
 
-var _DeploymentConfigurationMaxResults = &s_DeploymentConfigurationMaxResults
+var _DeploymentConfigurationMaxResults = &sDiwN
 
-var _DeploymentConfigurationNextToken = &s_DeploymentConfigurationNextToken
+var _DeploymentConfigurationNextToken = &sCYiu
 
-var DeploymentParameterInput = &sDeploymentParameterInput
-var DeploymentParameterInput_name = &sDeploymentParameterInput_name
-var DeploymentParameterInput_secretString = &sDeploymentParameterInput_secretString
+var DeploymentParameterInput = &sCE0C
+var DeploymentParameterInput_name = &sjBXB
+var DeploymentParameterInput_secretString = &sPjQZ
 
-var _DeploymentParameterName = &s_DeploymentParameterName
+var _DeploymentParameterName = &s3eNQ
 
-var _DeploymentParameterResourceIdentifier = &s_DeploymentParameterResourceIdentifier
+var _DeploymentParameterResourceIdentifier = &seWOv
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
 
-var _ResourceArn = &s_ResourceArn
+var _ResourceArn = &sL3Ec
 
-var _ResourceId = &s_ResourceId
+var _ResourceId = &seUog
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
 
-var _SecretString = &s_SecretString
+var _SecretString = &snDYX
 
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
 
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
 
-var _TagKey = &s_TagKey
+var _TagKey = &snU9A
 
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
 
-var _TagsMap = &s_TagsMap
-var _TagsMap_key = &s_TagsMap_key
-var _TagsMap_value = &s_TagsMap_value
+var _TagsMap = &sKRKN
+var _TagsMap_key = &sH8Qe
+var _TagsMap_value = &sr0GT
 
-var _TagValue = &s_TagValue
+var _TagValue = &sH8rv
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
 
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_fieldName = &sValidationException_fieldName
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_fieldName = &syciO
 
-var GetDeploymentConfigurationRequest = &sGetDeploymentConfigurationRequest
-var GetDeploymentConfigurationRequest_catalog = &sGetDeploymentConfigurationRequest_catalog
-var GetDeploymentConfigurationRequest_productId = &sGetDeploymentConfigurationRequest_productId
-var GetDeploymentConfigurationRequest_deliveryOptionType = &sGetDeploymentConfigurationRequest_deliveryOptionType
+var GetDeploymentConfigurationRequest = &skd8W
+var GetDeploymentConfigurationRequest_catalog = &ssJE3
+var GetDeploymentConfigurationRequest_productId = &s2dbJ
+var GetDeploymentConfigurationRequest_deliveryOptionType = &szift
 
-var GetDeploymentConfigurationJobRequest = &sGetDeploymentConfigurationJobRequest
-var GetDeploymentConfigurationJobRequest_catalog = &sGetDeploymentConfigurationJobRequest_catalog
-var GetDeploymentConfigurationJobRequest_productId = &sGetDeploymentConfigurationJobRequest_productId
-var GetDeploymentConfigurationJobRequest_deliveryOptionType = &sGetDeploymentConfigurationJobRequest_deliveryOptionType
-var GetDeploymentConfigurationJobRequest_jobId = &sGetDeploymentConfigurationJobRequest_jobId
+var GetDeploymentConfigurationJobRequest = &s6BON
+var GetDeploymentConfigurationJobRequest_catalog = &sHaW5
+var GetDeploymentConfigurationJobRequest_productId = &sBPVE
+var GetDeploymentConfigurationJobRequest_deliveryOptionType = &sp17v
+var GetDeploymentConfigurationJobRequest_jobId = &sBQYb
 
-var GetDeploymentConfigurationJobResponse = &sGetDeploymentConfigurationJobResponse
-var GetDeploymentConfigurationJobResponse_jobId = &sGetDeploymentConfigurationJobResponse_jobId
-var GetDeploymentConfigurationJobResponse_configuration = &sGetDeploymentConfigurationJobResponse_configuration
-var GetDeploymentConfigurationJobResponse_status = &sGetDeploymentConfigurationJobResponse_status
-var GetDeploymentConfigurationJobResponse_createdAt = &sGetDeploymentConfigurationJobResponse_createdAt
-var GetDeploymentConfigurationJobResponse_configurationArn = &sGetDeploymentConfigurationJobResponse_configurationArn
-var GetDeploymentConfigurationJobResponse_endedAt = &sGetDeploymentConfigurationJobResponse_endedAt
-var GetDeploymentConfigurationJobResponse_errorCode = &sGetDeploymentConfigurationJobResponse_errorCode
-var GetDeploymentConfigurationJobResponse_message = &sGetDeploymentConfigurationJobResponse_message
+var GetDeploymentConfigurationJobResponse = &sNJmT
+var GetDeploymentConfigurationJobResponse_jobId = &suS9x
+var GetDeploymentConfigurationJobResponse_configuration = &sKN25
+var GetDeploymentConfigurationJobResponse_status = &sVtdg
+var GetDeploymentConfigurationJobResponse_createdAt = &sk78m
+var GetDeploymentConfigurationJobResponse_configurationArn = &smigc
+var GetDeploymentConfigurationJobResponse_endedAt = &sWmrw
+var GetDeploymentConfigurationJobResponse_errorCode = &sa4qr
+var GetDeploymentConfigurationJobResponse_message = &sDFcg
 
-var GetDeploymentConfigurationResponse = &sGetDeploymentConfigurationResponse
-var GetDeploymentConfigurationResponse_configuration = &sGetDeploymentConfigurationResponse_configuration
+var GetDeploymentConfigurationResponse = &sJSRS
+var GetDeploymentConfigurationResponse_configuration = &syVic
 
-var ListDeploymentConfigurationJobsRequest = &sListDeploymentConfigurationJobsRequest
-var ListDeploymentConfigurationJobsRequest_catalog = &sListDeploymentConfigurationJobsRequest_catalog
-var ListDeploymentConfigurationJobsRequest_productId = &sListDeploymentConfigurationJobsRequest_productId
-var ListDeploymentConfigurationJobsRequest_deliveryOptionType = &sListDeploymentConfigurationJobsRequest_deliveryOptionType
-var ListDeploymentConfigurationJobsRequest_maxResults = &sListDeploymentConfigurationJobsRequest_maxResults
-var ListDeploymentConfigurationJobsRequest_nextToken = &sListDeploymentConfigurationJobsRequest_nextToken
+var ListDeploymentConfigurationJobsRequest = &sONqX
+var ListDeploymentConfigurationJobsRequest_catalog = &sfOYF
+var ListDeploymentConfigurationJobsRequest_productId = &sM9yx
+var ListDeploymentConfigurationJobsRequest_deliveryOptionType = &sDk52
+var ListDeploymentConfigurationJobsRequest_maxResults = &s5f6U
+var ListDeploymentConfigurationJobsRequest_nextToken = &sot5r
 
-var ListDeploymentConfigurationJobsResponse = &sListDeploymentConfigurationJobsResponse
-var ListDeploymentConfigurationJobsResponse_jobs = &sListDeploymentConfigurationJobsResponse_jobs
-var ListDeploymentConfigurationJobsResponse_nextToken = &sListDeploymentConfigurationJobsResponse_nextToken
+var ListDeploymentConfigurationJobsResponse = &sAkL1
+var ListDeploymentConfigurationJobsResponse_jobs = &spoyR
+var ListDeploymentConfigurationJobsResponse_nextToken = &swQNd
 
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
 
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
 
-var PutDeploymentParameterRequest = &sPutDeploymentParameterRequest
-var PutDeploymentParameterRequest_catalog = &sPutDeploymentParameterRequest_catalog
-var PutDeploymentParameterRequest_productId = &sPutDeploymentParameterRequest_productId
-var PutDeploymentParameterRequest_agreementId = &sPutDeploymentParameterRequest_agreementId
-var PutDeploymentParameterRequest_deploymentParameter = &sPutDeploymentParameterRequest_deploymentParameter
-var PutDeploymentParameterRequest_tags = &sPutDeploymentParameterRequest_tags
-var PutDeploymentParameterRequest_expirationDate = &sPutDeploymentParameterRequest_expirationDate
-var PutDeploymentParameterRequest_clientToken = &sPutDeploymentParameterRequest_clientToken
+var PutDeploymentParameterRequest = &sLrzP
+var PutDeploymentParameterRequest_catalog = &svQz5
+var PutDeploymentParameterRequest_productId = &sFO9a
+var PutDeploymentParameterRequest_agreementId = &s2lXM
+var PutDeploymentParameterRequest_deploymentParameter = &sCfwU
+var PutDeploymentParameterRequest_tags = &s0BDx
+var PutDeploymentParameterRequest_expirationDate = &s4f8u
+var PutDeploymentParameterRequest_clientToken = &slCoI
 
-var PutDeploymentParameterResponse = &sPutDeploymentParameterResponse
-var PutDeploymentParameterResponse_resourceArn = &sPutDeploymentParameterResponse_resourceArn
-var PutDeploymentParameterResponse_agreementId = &sPutDeploymentParameterResponse_agreementId
-var PutDeploymentParameterResponse_deploymentParameterId = &sPutDeploymentParameterResponse_deploymentParameterId
-var PutDeploymentParameterResponse_tags = &sPutDeploymentParameterResponse_tags
+var PutDeploymentParameterResponse = &sGTiJ
+var PutDeploymentParameterResponse_resourceArn = &sBH7c
+var PutDeploymentParameterResponse_agreementId = &s38eX
+var PutDeploymentParameterResponse_deploymentParameterId = &sTUK0
+var PutDeploymentParameterResponse_tags = &sZxhI
 
-var StartDeploymentConfigurationJobRequest = &sStartDeploymentConfigurationJobRequest
-var StartDeploymentConfigurationJobRequest_catalog = &sStartDeploymentConfigurationJobRequest_catalog
-var StartDeploymentConfigurationJobRequest_productId = &sStartDeploymentConfigurationJobRequest_productId
-var StartDeploymentConfigurationJobRequest_deliveryOptionType = &sStartDeploymentConfigurationJobRequest_deliveryOptionType
-var StartDeploymentConfigurationJobRequest_configuration = &sStartDeploymentConfigurationJobRequest_configuration
-var StartDeploymentConfigurationJobRequest_tags = &sStartDeploymentConfigurationJobRequest_tags
-var StartDeploymentConfigurationJobRequest_clientToken = &sStartDeploymentConfigurationJobRequest_clientToken
+var StartDeploymentConfigurationJobRequest = &sXd47
+var StartDeploymentConfigurationJobRequest_catalog = &sUutD
+var StartDeploymentConfigurationJobRequest_productId = &s41Rj
+var StartDeploymentConfigurationJobRequest_deliveryOptionType = &sRaL6
+var StartDeploymentConfigurationJobRequest_configuration = &svlaf
+var StartDeploymentConfigurationJobRequest_tags = &sTwpE
+var StartDeploymentConfigurationJobRequest_clientToken = &s00Iu
 
-var StartDeploymentConfigurationJobResponse = &sStartDeploymentConfigurationJobResponse
-var StartDeploymentConfigurationJobResponse_jobId = &sStartDeploymentConfigurationJobResponse_jobId
-var StartDeploymentConfigurationJobResponse_configuration = &sStartDeploymentConfigurationJobResponse_configuration
-var StartDeploymentConfigurationJobResponse_status = &sStartDeploymentConfigurationJobResponse_status
-var StartDeploymentConfigurationJobResponse_createdAt = &sStartDeploymentConfigurationJobResponse_createdAt
+var StartDeploymentConfigurationJobResponse = &sicWF
+var StartDeploymentConfigurationJobResponse_jobId = &s1Rsy
+var StartDeploymentConfigurationJobResponse_configuration = &sN8fn
+var StartDeploymentConfigurationJobResponse_status = &s0D7N
+var StartDeploymentConfigurationJobResponse_createdAt = &snRMj
 
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
 
-var TagResourceResponse = &sTagResourceResponse
+var TagResourceResponse = &suaLD
 
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
 
-var UntagResourceResponse = &sUntagResourceResponse
+var UntagResourceResponse = &sR4oi
 
-var AWSMPDeploymentParametersService = &smithy.ServiceSchema{Schema: &s_AWSMPDeploymentParametersService, Version: "2023-01-25"}
+var AWSMPDeploymentParametersService = &smithy.ServiceSchema{Schema: &se6rB, Version: "2023-01-25"}

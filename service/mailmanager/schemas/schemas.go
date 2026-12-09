@@ -7,4631 +7,3944 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateAddonInstance                                                   smithy.SchemaExtensions
-	eCreateAddonSubscription                                               smithy.SchemaExtensions
-	eCreateAddressList                                                     smithy.SchemaExtensions
-	eCreateAddressListImportJob                                            smithy.SchemaExtensions
-	eCreateArchive                                                         smithy.SchemaExtensions
-	eCreateIngressPoint                                                    smithy.SchemaExtensions
-	eCreateRelay                                                           smithy.SchemaExtensions
-	eCreateRuleSet                                                         smithy.SchemaExtensions
-	eCreateTrafficPolicy                                                   smithy.SchemaExtensions
-	eDeleteAddonInstance                                                   smithy.SchemaExtensions
-	eDeleteAddonSubscription                                               smithy.SchemaExtensions
-	eDeleteAddressList                                                     smithy.SchemaExtensions
-	eDeleteArchive                                                         smithy.SchemaExtensions
-	eDeleteIngressPoint                                                    smithy.SchemaExtensions
-	eDeleteRelay                                                           smithy.SchemaExtensions
-	eDeleteRuleSet                                                         smithy.SchemaExtensions
-	eDeleteTrafficPolicy                                                   smithy.SchemaExtensions
-	eDeregisterMemberFromAddressList                                       smithy.SchemaExtensions
-	eGetAddonInstance                                                      smithy.SchemaExtensions
-	eGetAddonSubscription                                                  smithy.SchemaExtensions
-	eGetAddressList                                                        smithy.SchemaExtensions
-	eGetAddressListImportJob                                               smithy.SchemaExtensions
-	eGetArchive                                                            smithy.SchemaExtensions
-	eGetArchiveExport                                                      smithy.SchemaExtensions
-	eGetArchiveMessage                                                     smithy.SchemaExtensions
-	eGetArchiveMessageContent                                              smithy.SchemaExtensions
-	eGetArchiveSearch                                                      smithy.SchemaExtensions
-	eGetArchiveSearchResults                                               smithy.SchemaExtensions
-	eGetIngressPoint                                                       smithy.SchemaExtensions
-	eGetMemberOfAddressList                                                smithy.SchemaExtensions
-	eGetRelay                                                              smithy.SchemaExtensions
-	eGetRuleSet                                                            smithy.SchemaExtensions
-	eGetTrafficPolicy                                                      smithy.SchemaExtensions
-	eListAddonInstances                                                    smithy.SchemaExtensions
-	eListAddonSubscriptions                                                smithy.SchemaExtensions
-	eListAddressListImportJobs                                             smithy.SchemaExtensions
-	eListAddressLists                                                      smithy.SchemaExtensions
-	eListArchiveExports                                                    smithy.SchemaExtensions
-	eListArchives                                                          smithy.SchemaExtensions
-	eListArchiveSearches                                                   smithy.SchemaExtensions
-	eListIngressPoints                                                     smithy.SchemaExtensions
-	eListMembersOfAddressList                                              smithy.SchemaExtensions
-	eListRelays                                                            smithy.SchemaExtensions
-	eListRuleSets                                                          smithy.SchemaExtensions
-	eListTagsForResource                                                   smithy.SchemaExtensions
-	eListTrafficPolicies                                                   smithy.SchemaExtensions
-	eRegisterMemberToAddressList                                           smithy.SchemaExtensions
-	eStartAddressListImportJob                                             smithy.SchemaExtensions
-	eStartArchiveExport                                                    smithy.SchemaExtensions
-	eStartArchiveSearch                                                    smithy.SchemaExtensions
-	eStopAddressListImportJob                                              smithy.SchemaExtensions
-	eStopArchiveExport                                                     smithy.SchemaExtensions
-	eStopArchiveSearch                                                     smithy.SchemaExtensions
-	eTagResource                                                           smithy.SchemaExtensions
-	eUntagResource                                                         smithy.SchemaExtensions
-	eUpdateArchive                                                         smithy.SchemaExtensions
-	eUpdateIngressPoint                                                    smithy.SchemaExtensions
-	eUpdateRelay                                                           smithy.SchemaExtensions
-	eUpdateRuleSet                                                         smithy.SchemaExtensions
-	eUpdateTrafficPolicy                                                   smithy.SchemaExtensions
-	e_MailManagerSvc                                                       smithy.SchemaExtensions
-	eAcceptAction                                                          smithy.SchemaExtensions
-	eAcceptAction_ALLOW                                                    smithy.SchemaExtensions
-	eAcceptAction_DENY                                                     smithy.SchemaExtensions
-	eAccessDeniedException                                                 smithy.SchemaExtensions
-	eAccessDeniedException_Message                                         smithy.SchemaExtensions
-	eActionFailurePolicy                                                   smithy.SchemaExtensions
-	eActionFailurePolicy_CONTINUE                                          smithy.SchemaExtensions
-	eActionFailurePolicy_DROP                                              smithy.SchemaExtensions
-	eAddHeaderAction                                                       smithy.SchemaExtensions
-	eAddHeaderAction_HeaderName                                            smithy.SchemaExtensions
-	eAddHeaderAction_HeaderValue                                           smithy.SchemaExtensions
-	eAddonInstance                                                         smithy.SchemaExtensions
-	eAddonInstance_AddonInstanceId                                         smithy.SchemaExtensions
-	eAddonInstance_AddonSubscriptionId                                     smithy.SchemaExtensions
-	eAddonInstance_AddonName                                               smithy.SchemaExtensions
-	eAddonInstance_AddonInstanceArn                                        smithy.SchemaExtensions
-	eAddonInstance_CreatedTimestamp                                        smithy.SchemaExtensions
-	e_AddonInstanceArn                                                     smithy.SchemaExtensions
-	e_AddonInstanceId                                                      smithy.SchemaExtensions
-	e_AddonInstances                                                       smithy.SchemaExtensions
-	e_AddonInstances_member                                                smithy.SchemaExtensions
-	e_AddonName                                                            smithy.SchemaExtensions
-	eAddonSubscription                                                     smithy.SchemaExtensions
-	eAddonSubscription_AddonSubscriptionId                                 smithy.SchemaExtensions
-	eAddonSubscription_AddonName                                           smithy.SchemaExtensions
-	eAddonSubscription_AddonSubscriptionArn                                smithy.SchemaExtensions
-	eAddonSubscription_CreatedTimestamp                                    smithy.SchemaExtensions
-	e_AddonSubscriptionArn                                                 smithy.SchemaExtensions
-	e_AddonSubscriptionId                                                  smithy.SchemaExtensions
-	e_AddonSubscriptions                                                   smithy.SchemaExtensions
-	e_AddonSubscriptions_member                                            smithy.SchemaExtensions
-	e_Address                                                              smithy.SchemaExtensions
-	eAddressFilter                                                         smithy.SchemaExtensions
-	eAddressFilter_AddressPrefix                                           smithy.SchemaExtensions
-	eAddressList                                                           smithy.SchemaExtensions
-	eAddressList_AddressListId                                             smithy.SchemaExtensions
-	eAddressList_AddressListArn                                            smithy.SchemaExtensions
-	eAddressList_AddressListName                                           smithy.SchemaExtensions
-	eAddressList_CreatedTimestamp                                          smithy.SchemaExtensions
-	eAddressList_LastUpdatedTimestamp                                      smithy.SchemaExtensions
-	e_AddressListArn                                                       smithy.SchemaExtensions
-	e_AddressListId                                                        smithy.SchemaExtensions
-	e_AddressListName                                                      smithy.SchemaExtensions
-	e_AddressLists                                                         smithy.SchemaExtensions
-	e_AddressLists_member                                                  smithy.SchemaExtensions
-	e_AddressPageSize                                                      smithy.SchemaExtensions
-	e_AddressPrefix                                                        smithy.SchemaExtensions
-	eAnalysis                                                              smithy.SchemaExtensions
-	eAnalysis_Analyzer                                                     smithy.SchemaExtensions
-	eAnalysis_ResultField                                                  smithy.SchemaExtensions
-	e_AnalyzerArn                                                          smithy.SchemaExtensions
-	eArchive                                                               smithy.SchemaExtensions
-	eArchive_ArchiveId                                                     smithy.SchemaExtensions
-	eArchive_ArchiveName                                                   smithy.SchemaExtensions
-	eArchive_ArchiveState                                                  smithy.SchemaExtensions
-	eArchive_LastUpdatedTimestamp                                          smithy.SchemaExtensions
-	eArchiveAction                                                         smithy.SchemaExtensions
-	eArchiveAction_ActionFailurePolicy                                     smithy.SchemaExtensions
-	eArchiveAction_TargetArchive                                           smithy.SchemaExtensions
-	e_ArchiveArn                                                           smithy.SchemaExtensions
-	eArchiveBooleanEmailAttribute                                          smithy.SchemaExtensions
-	eArchiveBooleanEmailAttribute_HAS_ATTACHMENTS                          smithy.SchemaExtensions
-	eArchiveBooleanExpression                                              smithy.SchemaExtensions
-	eArchiveBooleanExpression_Evaluate                                     smithy.SchemaExtensions
-	eArchiveBooleanExpression_Operator                                     smithy.SchemaExtensions
-	eArchiveBooleanOperator                                                smithy.SchemaExtensions
-	eArchiveBooleanOperator_IS_TRUE                                        smithy.SchemaExtensions
-	eArchiveBooleanOperator_IS_FALSE                                       smithy.SchemaExtensions
-	eArchiveBooleanToEvaluate                                              smithy.SchemaExtensions
-	eArchiveBooleanToEvaluate_Attribute                                    smithy.SchemaExtensions
-	e_ArchivedMessageId                                                    smithy.SchemaExtensions
-	eArchiveFilterCondition                                                smithy.SchemaExtensions
-	eArchiveFilterCondition_StringExpression                               smithy.SchemaExtensions
-	eArchiveFilterCondition_BooleanExpression                              smithy.SchemaExtensions
-	e_ArchiveFilterConditions                                              smithy.SchemaExtensions
-	e_ArchiveFilterConditions_member                                       smithy.SchemaExtensions
-	eArchiveFilters                                                        smithy.SchemaExtensions
-	eArchiveFilters_Include                                                smithy.SchemaExtensions
-	eArchiveFilters_Unless                                                 smithy.SchemaExtensions
-	e_ArchiveId                                                            smithy.SchemaExtensions
-	e_ArchiveIdString                                                      smithy.SchemaExtensions
-	e_ArchiveNameString                                                    smithy.SchemaExtensions
-	eArchiveRetention                                                      smithy.SchemaExtensions
-	eArchiveRetention_RetentionPeriod                                      smithy.SchemaExtensions
-	e_ArchivesList                                                         smithy.SchemaExtensions
-	e_ArchivesList_member                                                  smithy.SchemaExtensions
-	eArchiveState                                                          smithy.SchemaExtensions
-	eArchiveState_ACTIVE                                                   smithy.SchemaExtensions
-	eArchiveState_PENDING_DELETION                                         smithy.SchemaExtensions
-	eArchiveStringEmailAttribute                                           smithy.SchemaExtensions
-	eArchiveStringEmailAttribute_TO                                        smithy.SchemaExtensions
-	eArchiveStringEmailAttribute_FROM                                      smithy.SchemaExtensions
-	eArchiveStringEmailAttribute_CC                                        smithy.SchemaExtensions
-	eArchiveStringEmailAttribute_SUBJECT                                   smithy.SchemaExtensions
-	eArchiveStringEmailAttribute_ENVELOPE_TO                               smithy.SchemaExtensions
-	eArchiveStringEmailAttribute_ENVELOPE_FROM                             smithy.SchemaExtensions
-	eArchiveStringExpression                                               smithy.SchemaExtensions
-	eArchiveStringExpression_Evaluate                                      smithy.SchemaExtensions
-	eArchiveStringExpression_Operator                                      smithy.SchemaExtensions
-	eArchiveStringExpression_Values                                        smithy.SchemaExtensions
-	eArchiveStringOperator                                                 smithy.SchemaExtensions
-	eArchiveStringOperator_CONTAINS                                        smithy.SchemaExtensions
-	eArchiveStringToEvaluate                                               smithy.SchemaExtensions
-	eArchiveStringToEvaluate_Attribute                                     smithy.SchemaExtensions
-	eBounceAction                                                          smithy.SchemaExtensions
-	eBounceAction_ActionFailurePolicy                                      smithy.SchemaExtensions
-	eBounceAction_RoleArn                                                  smithy.SchemaExtensions
-	eBounceAction_Sender                                                   smithy.SchemaExtensions
-	eBounceAction_StatusCode                                               smithy.SchemaExtensions
-	eBounceAction_SmtpReplyCode                                            smithy.SchemaExtensions
-	eBounceAction_DiagnosticMessage                                        smithy.SchemaExtensions
-	eBounceAction_Message                                                  smithy.SchemaExtensions
-	e_BounceMessage                                                        smithy.SchemaExtensions
-	e_CAContent                                                            smithy.SchemaExtensions
-	eConflictException                                                     smithy.SchemaExtensions
-	eConflictException_Message                                             smithy.SchemaExtensions
-	e_CrlContent                                                           smithy.SchemaExtensions
-	eDeliverToMailboxAction                                                smithy.SchemaExtensions
-	eDeliverToMailboxAction_ActionFailurePolicy                            smithy.SchemaExtensions
-	eDeliverToMailboxAction_MailboxArn                                     smithy.SchemaExtensions
-	eDeliverToMailboxAction_RoleArn                                        smithy.SchemaExtensions
-	eDeliverToQBusinessAction                                              smithy.SchemaExtensions
-	eDeliverToQBusinessAction_ActionFailurePolicy                          smithy.SchemaExtensions
-	eDeliverToQBusinessAction_ApplicationId                                smithy.SchemaExtensions
-	eDeliverToQBusinessAction_IndexId                                      smithy.SchemaExtensions
-	eDeliverToQBusinessAction_RoleArn                                      smithy.SchemaExtensions
-	e_DiagnosticMessage                                                    smithy.SchemaExtensions
-	eDropAction                                                            smithy.SchemaExtensions
-	e_EmailAddress                                                         smithy.SchemaExtensions
-	e_EmailReceivedHeadersList                                             smithy.SchemaExtensions
-	e_EmailReceivedHeadersList_member                                      smithy.SchemaExtensions
-	eEnvelope                                                              smithy.SchemaExtensions
-	eEnvelope_Helo                                                         smithy.SchemaExtensions
-	eEnvelope_From                                                         smithy.SchemaExtensions
-	eEnvelope_To                                                           smithy.SchemaExtensions
-	e_ErrorMessage                                                         smithy.SchemaExtensions
-	eExportDestinationConfiguration                                        smithy.SchemaExtensions
-	eExportDestinationConfiguration_S3                                     smithy.SchemaExtensions
-	e_ExportId                                                             smithy.SchemaExtensions
-	e_ExportMaxResults                                                     smithy.SchemaExtensions
-	eExportState                                                           smithy.SchemaExtensions
-	eExportState_QUEUED                                                    smithy.SchemaExtensions
-	eExportState_PREPROCESSING                                             smithy.SchemaExtensions
-	eExportState_PROCESSING                                                smithy.SchemaExtensions
-	eExportState_COMPLETED                                                 smithy.SchemaExtensions
-	eExportState_FAILED                                                    smithy.SchemaExtensions
-	eExportState_CANCELLED                                                 smithy.SchemaExtensions
-	eExportStatus                                                          smithy.SchemaExtensions
-	eExportStatus_SubmissionTimestamp                                      smithy.SchemaExtensions
-	eExportStatus_CompletionTimestamp                                      smithy.SchemaExtensions
-	eExportStatus_State                                                    smithy.SchemaExtensions
-	eExportStatus_ErrorMessage                                             smithy.SchemaExtensions
-	eExportSummary                                                         smithy.SchemaExtensions
-	eExportSummary_ExportId                                                smithy.SchemaExtensions
-	eExportSummary_Status                                                  smithy.SchemaExtensions
-	e_ExportSummaryList                                                    smithy.SchemaExtensions
-	e_ExportSummaryList_member                                             smithy.SchemaExtensions
-	e_HeaderName                                                           smithy.SchemaExtensions
-	e_HeaderValue                                                          smithy.SchemaExtensions
-	e_IamRoleArn                                                           smithy.SchemaExtensions
-	e_IdempotencyToken                                                     smithy.SchemaExtensions
-	e_IdOrArn                                                              smithy.SchemaExtensions
-	eImportDataFormat                                                      smithy.SchemaExtensions
-	eImportDataFormat_ImportDataType                                       smithy.SchemaExtensions
-	eImportDataType                                                        smithy.SchemaExtensions
-	eImportDataType_CSV                                                    smithy.SchemaExtensions
-	eImportDataType_JSON                                                   smithy.SchemaExtensions
-	eImportJob                                                             smithy.SchemaExtensions
-	eImportJob_JobId                                                       smithy.SchemaExtensions
-	eImportJob_Name                                                        smithy.SchemaExtensions
-	eImportJob_Status                                                      smithy.SchemaExtensions
-	eImportJob_PreSignedUrl                                                smithy.SchemaExtensions
-	eImportJob_ImportedItemsCount                                          smithy.SchemaExtensions
-	eImportJob_FailedItemsCount                                            smithy.SchemaExtensions
-	eImportJob_ImportDataFormat                                            smithy.SchemaExtensions
-	eImportJob_AddressListId                                               smithy.SchemaExtensions
-	eImportJob_CreatedTimestamp                                            smithy.SchemaExtensions
-	eImportJob_StartTimestamp                                              smithy.SchemaExtensions
-	eImportJob_CompletedTimestamp                                          smithy.SchemaExtensions
-	eImportJob_Error                                                       smithy.SchemaExtensions
-	e_ImportJobs                                                           smithy.SchemaExtensions
-	e_ImportJobs_member                                                    smithy.SchemaExtensions
-	eImportJobStatus                                                       smithy.SchemaExtensions
-	eImportJobStatus_CREATED                                               smithy.SchemaExtensions
-	eImportJobStatus_PROCESSING                                            smithy.SchemaExtensions
-	eImportJobStatus_COMPLETED                                             smithy.SchemaExtensions
-	eImportJobStatus_FAILED                                                smithy.SchemaExtensions
-	eImportJobStatus_STOPPED                                               smithy.SchemaExtensions
-	e_IngressAddressListArnList                                            smithy.SchemaExtensions
-	e_IngressAddressListArnList_member                                     smithy.SchemaExtensions
-	eIngressAddressListEmailAttribute                                      smithy.SchemaExtensions
-	eIngressAddressListEmailAttribute_RECIPIENT                            smithy.SchemaExtensions
-	eIngressAnalysis                                                       smithy.SchemaExtensions
-	eIngressAnalysis_Analyzer                                              smithy.SchemaExtensions
-	eIngressAnalysis_ResultField                                           smithy.SchemaExtensions
-	eIngressBooleanExpression                                              smithy.SchemaExtensions
-	eIngressBooleanExpression_Evaluate                                     smithy.SchemaExtensions
-	eIngressBooleanExpression_Operator                                     smithy.SchemaExtensions
-	eIngressBooleanOperator                                                smithy.SchemaExtensions
-	eIngressBooleanOperator_IS_TRUE                                        smithy.SchemaExtensions
-	eIngressBooleanOperator_IS_FALSE                                       smithy.SchemaExtensions
-	eIngressBooleanToEvaluate                                              smithy.SchemaExtensions
-	eIngressBooleanToEvaluate_Analysis                                     smithy.SchemaExtensions
-	eIngressBooleanToEvaluate_IsInAddressList                              smithy.SchemaExtensions
-	eIngressIpOperator                                                     smithy.SchemaExtensions
-	eIngressIpOperator_CIDR_MATCHES                                        smithy.SchemaExtensions
-	eIngressIpOperator_NOT_CIDR_MATCHES                                    smithy.SchemaExtensions
-	eIngressIpToEvaluate                                                   smithy.SchemaExtensions
-	eIngressIpToEvaluate_Attribute                                         smithy.SchemaExtensions
-	eIngressIpv4Attribute                                                  smithy.SchemaExtensions
-	eIngressIpv4Attribute_SENDER_IP                                        smithy.SchemaExtensions
-	eIngressIpv4Expression                                                 smithy.SchemaExtensions
-	eIngressIpv4Expression_Evaluate                                        smithy.SchemaExtensions
-	eIngressIpv4Expression_Operator                                        smithy.SchemaExtensions
-	eIngressIpv4Expression_Values                                          smithy.SchemaExtensions
-	eIngressIpv6Attribute                                                  smithy.SchemaExtensions
-	eIngressIpv6Attribute_SENDER_IPV6                                      smithy.SchemaExtensions
-	eIngressIpv6Expression                                                 smithy.SchemaExtensions
-	eIngressIpv6Expression_Evaluate                                        smithy.SchemaExtensions
-	eIngressIpv6Expression_Operator                                        smithy.SchemaExtensions
-	eIngressIpv6Expression_Values                                          smithy.SchemaExtensions
-	eIngressIpv6ToEvaluate                                                 smithy.SchemaExtensions
-	eIngressIpv6ToEvaluate_Attribute                                       smithy.SchemaExtensions
-	eIngressIsInAddressList                                                smithy.SchemaExtensions
-	eIngressIsInAddressList_Attribute                                      smithy.SchemaExtensions
-	eIngressIsInAddressList_AddressLists                                   smithy.SchemaExtensions
-	eIngressPoint                                                          smithy.SchemaExtensions
-	eIngressPoint_IngressPointName                                         smithy.SchemaExtensions
-	eIngressPoint_IngressPointId                                           smithy.SchemaExtensions
-	eIngressPoint_Status                                                   smithy.SchemaExtensions
-	eIngressPoint_Type                                                     smithy.SchemaExtensions
-	eIngressPoint_ARecord                                                  smithy.SchemaExtensions
-	e_IngressPointARecord                                                  smithy.SchemaExtensions
-	e_IngressPointArn                                                      smithy.SchemaExtensions
-	eIngressPointAuthConfiguration                                         smithy.SchemaExtensions
-	eIngressPointAuthConfiguration_IngressPointPasswordConfiguration       smithy.SchemaExtensions
-	eIngressPointAuthConfiguration_SecretArn                               smithy.SchemaExtensions
-	eIngressPointAuthConfiguration_TlsAuthConfiguration                    smithy.SchemaExtensions
-	eIngressPointConfiguration                                             smithy.SchemaExtensions
-	eIngressPointConfiguration_SmtpPassword                                smithy.SchemaExtensions
-	eIngressPointConfiguration_SecretArn                                   smithy.SchemaExtensions
-	eIngressPointConfiguration_TlsAuthConfiguration                        smithy.SchemaExtensions
-	e_IngressPointId                                                       smithy.SchemaExtensions
-	e_IngressPointName                                                     smithy.SchemaExtensions
-	eIngressPointPasswordConfiguration                                     smithy.SchemaExtensions
-	eIngressPointPasswordConfiguration_SmtpPasswordVersion                 smithy.SchemaExtensions
-	eIngressPointPasswordConfiguration_PreviousSmtpPasswordVersion         smithy.SchemaExtensions
-	eIngressPointPasswordConfiguration_PreviousSmtpPasswordExpiryTimestamp smithy.SchemaExtensions
-	e_IngressPointsList                                                    smithy.SchemaExtensions
-	e_IngressPointsList_member                                             smithy.SchemaExtensions
-	eIngressPointStatus                                                    smithy.SchemaExtensions
-	eIngressPointStatus_PROVISIONING                                       smithy.SchemaExtensions
-	eIngressPointStatus_DEPROVISIONING                                     smithy.SchemaExtensions
-	eIngressPointStatus_UPDATING                                           smithy.SchemaExtensions
-	eIngressPointStatus_ACTIVE                                             smithy.SchemaExtensions
-	eIngressPointStatus_CLOSED                                             smithy.SchemaExtensions
-	eIngressPointStatus_FAILED                                             smithy.SchemaExtensions
-	eIngressPointStatus_ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST             smithy.SchemaExtensions
-	eIngressPointStatusToUpdate                                            smithy.SchemaExtensions
-	eIngressPointStatusToUpdate_ACTIVE                                     smithy.SchemaExtensions
-	eIngressPointStatusToUpdate_CLOSED                                     smithy.SchemaExtensions
-	eIngressPointType                                                      smithy.SchemaExtensions
-	eIngressPointType_OPEN                                                 smithy.SchemaExtensions
-	eIngressPointType_AUTH                                                 smithy.SchemaExtensions
-	eIngressPointType_MTLS                                                 smithy.SchemaExtensions
-	eIngressStringEmailAttribute                                           smithy.SchemaExtensions
-	eIngressStringEmailAttribute_RECIPIENT                                 smithy.SchemaExtensions
-	eIngressStringExpression                                               smithy.SchemaExtensions
-	eIngressStringExpression_Evaluate                                      smithy.SchemaExtensions
-	eIngressStringExpression_Operator                                      smithy.SchemaExtensions
-	eIngressStringExpression_Values                                        smithy.SchemaExtensions
-	eIngressStringOperator                                                 smithy.SchemaExtensions
-	eIngressStringOperator_EQUALS                                          smithy.SchemaExtensions
-	eIngressStringOperator_NOT_EQUALS                                      smithy.SchemaExtensions
-	eIngressStringOperator_STARTS_WITH                                     smithy.SchemaExtensions
-	eIngressStringOperator_ENDS_WITH                                       smithy.SchemaExtensions
-	eIngressStringOperator_CONTAINS                                        smithy.SchemaExtensions
-	eIngressStringToEvaluate                                               smithy.SchemaExtensions
-	eIngressStringToEvaluate_Attribute                                     smithy.SchemaExtensions
-	eIngressStringToEvaluate_Analysis                                      smithy.SchemaExtensions
-	eIngressTlsAttribute                                                   smithy.SchemaExtensions
-	eIngressTlsAttribute_TLS_PROTOCOL                                      smithy.SchemaExtensions
-	eIngressTlsProtocolAttribute                                           smithy.SchemaExtensions
-	eIngressTlsProtocolAttribute_TLS1_2                                    smithy.SchemaExtensions
-	eIngressTlsProtocolAttribute_TLS1_3                                    smithy.SchemaExtensions
-	eIngressTlsProtocolExpression                                          smithy.SchemaExtensions
-	eIngressTlsProtocolExpression_Evaluate                                 smithy.SchemaExtensions
-	eIngressTlsProtocolExpression_Operator                                 smithy.SchemaExtensions
-	eIngressTlsProtocolExpression_Value                                    smithy.SchemaExtensions
-	eIngressTlsProtocolOperator                                            smithy.SchemaExtensions
-	eIngressTlsProtocolOperator_MINIMUM_TLS_VERSION                        smithy.SchemaExtensions
-	eIngressTlsProtocolOperator_IS                                         smithy.SchemaExtensions
-	eIngressTlsProtocolToEvaluate                                          smithy.SchemaExtensions
-	eIngressTlsProtocolToEvaluate_Attribute                                smithy.SchemaExtensions
-	eInvokeLambdaAction                                                    smithy.SchemaExtensions
-	eInvokeLambdaAction_ActionFailurePolicy                                smithy.SchemaExtensions
-	eInvokeLambdaAction_FunctionArn                                        smithy.SchemaExtensions
-	eInvokeLambdaAction_InvocationType                                     smithy.SchemaExtensions
-	eInvokeLambdaAction_RoleArn                                            smithy.SchemaExtensions
-	eInvokeLambdaAction_RetryTimeMinutes                                   smithy.SchemaExtensions
-	eIpType                                                                smithy.SchemaExtensions
-	eIpType_IPV4                                                           smithy.SchemaExtensions
-	eIpType_DUAL_STACK                                                     smithy.SchemaExtensions
-	e_Ipv4Cidr                                                             smithy.SchemaExtensions
-	e_Ipv4Cidrs                                                            smithy.SchemaExtensions
-	e_Ipv4Cidrs_member                                                     smithy.SchemaExtensions
-	e_Ipv6Cidr                                                             smithy.SchemaExtensions
-	e_Ipv6Cidrs                                                            smithy.SchemaExtensions
-	e_Ipv6Cidrs_member                                                     smithy.SchemaExtensions
-	e_JobId                                                                smithy.SchemaExtensions
-	e_JobItemsCount                                                        smithy.SchemaExtensions
-	e_JobName                                                              smithy.SchemaExtensions
-	e_KmsKeyArn                                                            smithy.SchemaExtensions
-	e_KmsKeyId                                                             smithy.SchemaExtensions
-	e_LambdaFunctionArn                                                    smithy.SchemaExtensions
-	eLambdaInvocationType                                                  smithy.SchemaExtensions
-	eLambdaInvocationType_EVENT                                            smithy.SchemaExtensions
-	eLambdaInvocationType_REQUEST_RESPONSE                                 smithy.SchemaExtensions
-	e_LambdaRetryTimeMinutes                                               smithy.SchemaExtensions
-	eMailFrom                                                              smithy.SchemaExtensions
-	eMailFrom_REPLACE                                                      smithy.SchemaExtensions
-	eMailFrom_PRESERVE                                                     smithy.SchemaExtensions
-	e_MaxMessageSizeBytes                                                  smithy.SchemaExtensions
-	eMessageBody                                                           smithy.SchemaExtensions
-	eMessageBody_Text                                                      smithy.SchemaExtensions
-	eMessageBody_Html                                                      smithy.SchemaExtensions
-	eMessageBody_MessageMalformed                                          smithy.SchemaExtensions
-	eMetadata                                                              smithy.SchemaExtensions
-	eMetadata_Timestamp                                                    smithy.SchemaExtensions
-	eMetadata_IngressPointId                                               smithy.SchemaExtensions
-	eMetadata_TrafficPolicyId                                              smithy.SchemaExtensions
-	eMetadata_RuleSetId                                                    smithy.SchemaExtensions
-	eMetadata_SenderHostname                                               smithy.SchemaExtensions
-	eMetadata_SenderIpAddress                                              smithy.SchemaExtensions
-	eMetadata_TlsCipherSuite                                               smithy.SchemaExtensions
-	eMetadata_TlsProtocol                                                  smithy.SchemaExtensions
-	eMetadata_SendingMethod                                                smithy.SchemaExtensions
-	eMetadata_SourceIdentity                                               smithy.SchemaExtensions
-	eMetadata_SendingPool                                                  smithy.SchemaExtensions
-	eMetadata_ConfigurationSet                                             smithy.SchemaExtensions
-	eMetadata_SourceArn                                                    smithy.SchemaExtensions
-	e_MimeHeaderAttribute                                                  smithy.SchemaExtensions
-	e_NameOrArn                                                            smithy.SchemaExtensions
-	eNetworkConfiguration                                                  smithy.SchemaExtensions
-	eNetworkConfiguration_PublicNetworkConfiguration                       smithy.SchemaExtensions
-	eNetworkConfiguration_PrivateNetworkConfiguration                      smithy.SchemaExtensions
-	eNoAuthentication                                                      smithy.SchemaExtensions
-	e_PageSize                                                             smithy.SchemaExtensions
-	e_PaginationToken                                                      smithy.SchemaExtensions
-	ePolicyCondition                                                       smithy.SchemaExtensions
-	ePolicyCondition_StringExpression                                      smithy.SchemaExtensions
-	ePolicyCondition_IpExpression                                          smithy.SchemaExtensions
-	ePolicyCondition_Ipv6Expression                                        smithy.SchemaExtensions
-	ePolicyCondition_TlsExpression                                         smithy.SchemaExtensions
-	ePolicyCondition_BooleanExpression                                     smithy.SchemaExtensions
-	e_PolicyConditions                                                     smithy.SchemaExtensions
-	e_PolicyConditions_member                                              smithy.SchemaExtensions
-	ePolicyStatement                                                       smithy.SchemaExtensions
-	ePolicyStatement_Conditions                                            smithy.SchemaExtensions
-	ePolicyStatement_Action                                                smithy.SchemaExtensions
-	e_PolicyStatementList                                                  smithy.SchemaExtensions
-	e_PolicyStatementList_member                                           smithy.SchemaExtensions
-	e_PreSignedUrl                                                         smithy.SchemaExtensions
-	ePrivateNetworkConfiguration                                           smithy.SchemaExtensions
-	ePrivateNetworkConfiguration_VpcEndpointId                             smithy.SchemaExtensions
-	ePublicNetworkConfiguration                                            smithy.SchemaExtensions
-	ePublicNetworkConfiguration_IpType                                     smithy.SchemaExtensions
-	e_QBusinessApplicationId                                               smithy.SchemaExtensions
-	e_QBusinessIndexId                                                     smithy.SchemaExtensions
-	e_Recipients                                                           smithy.SchemaExtensions
-	e_Recipients_member                                                    smithy.SchemaExtensions
-	eRelay                                                                 smithy.SchemaExtensions
-	eRelay_RelayId                                                         smithy.SchemaExtensions
-	eRelay_RelayName                                                       smithy.SchemaExtensions
-	eRelay_LastModifiedTimestamp                                           smithy.SchemaExtensions
-	eRelayAction                                                           smithy.SchemaExtensions
-	eRelayAction_ActionFailurePolicy                                       smithy.SchemaExtensions
-	eRelayAction_Relay                                                     smithy.SchemaExtensions
-	eRelayAction_MailFrom                                                  smithy.SchemaExtensions
-	e_RelayArn                                                             smithy.SchemaExtensions
-	eRelayAuthentication                                                   smithy.SchemaExtensions
-	eRelayAuthentication_SecretArn                                         smithy.SchemaExtensions
-	eRelayAuthentication_NoAuthentication                                  smithy.SchemaExtensions
-	e_RelayId                                                              smithy.SchemaExtensions
-	e_RelayName                                                            smithy.SchemaExtensions
-	e_Relays                                                               smithy.SchemaExtensions
-	e_Relays_member                                                        smithy.SchemaExtensions
-	e_RelayServerName                                                      smithy.SchemaExtensions
-	e_RelayServerPort                                                      smithy.SchemaExtensions
-	eReplaceRecipientAction                                                smithy.SchemaExtensions
-	eReplaceRecipientAction_ReplaceWith                                    smithy.SchemaExtensions
-	eResourceNotFoundException                                             smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                     smithy.SchemaExtensions
-	e_ResultField                                                          smithy.SchemaExtensions
-	eRetentionPeriod                                                       smithy.SchemaExtensions
-	eRetentionPeriod_THREE_MONTHS                                          smithy.SchemaExtensions
-	eRetentionPeriod_SIX_MONTHS                                            smithy.SchemaExtensions
-	eRetentionPeriod_NINE_MONTHS                                           smithy.SchemaExtensions
-	eRetentionPeriod_ONE_YEAR                                              smithy.SchemaExtensions
-	eRetentionPeriod_EIGHTEEN_MONTHS                                       smithy.SchemaExtensions
-	eRetentionPeriod_TWO_YEARS                                             smithy.SchemaExtensions
-	eRetentionPeriod_THIRTY_MONTHS                                         smithy.SchemaExtensions
-	eRetentionPeriod_THREE_YEARS                                           smithy.SchemaExtensions
-	eRetentionPeriod_FOUR_YEARS                                            smithy.SchemaExtensions
-	eRetentionPeriod_FIVE_YEARS                                            smithy.SchemaExtensions
-	eRetentionPeriod_SIX_YEARS                                             smithy.SchemaExtensions
-	eRetentionPeriod_SEVEN_YEARS                                           smithy.SchemaExtensions
-	eRetentionPeriod_EIGHT_YEARS                                           smithy.SchemaExtensions
-	eRetentionPeriod_NINE_YEARS                                            smithy.SchemaExtensions
-	eRetentionPeriod_TEN_YEARS                                             smithy.SchemaExtensions
-	eRetentionPeriod_PERMANENT                                             smithy.SchemaExtensions
-	eRow                                                                   smithy.SchemaExtensions
-	eRow_ArchivedMessageId                                                 smithy.SchemaExtensions
-	eRow_ReceivedTimestamp                                                 smithy.SchemaExtensions
-	eRow_Date                                                              smithy.SchemaExtensions
-	eRow_To                                                                smithy.SchemaExtensions
-	eRow_From                                                              smithy.SchemaExtensions
-	eRow_Cc                                                                smithy.SchemaExtensions
-	eRow_Subject                                                           smithy.SchemaExtensions
-	eRow_MessageId                                                         smithy.SchemaExtensions
-	eRow_HasAttachments                                                    smithy.SchemaExtensions
-	eRow_ReceivedHeaders                                                   smithy.SchemaExtensions
-	eRow_InReplyTo                                                         smithy.SchemaExtensions
-	eRow_XMailer                                                           smithy.SchemaExtensions
-	eRow_XOriginalMailer                                                   smithy.SchemaExtensions
-	eRow_XPriority                                                         smithy.SchemaExtensions
-	eRow_IngressPointId                                                    smithy.SchemaExtensions
-	eRow_SenderHostname                                                    smithy.SchemaExtensions
-	eRow_SenderIpAddress                                                   smithy.SchemaExtensions
-	eRow_Envelope                                                          smithy.SchemaExtensions
-	eRow_SourceArn                                                         smithy.SchemaExtensions
-	e_RowsList                                                             smithy.SchemaExtensions
-	e_RowsList_member                                                      smithy.SchemaExtensions
-	eRule                                                                  smithy.SchemaExtensions
-	eRule_Name                                                             smithy.SchemaExtensions
-	eRule_Conditions                                                       smithy.SchemaExtensions
-	eRule_Unless                                                           smithy.SchemaExtensions
-	eRule_Actions                                                          smithy.SchemaExtensions
-	eRuleAction                                                            smithy.SchemaExtensions
-	eRuleAction_Drop                                                       smithy.SchemaExtensions
-	eRuleAction_Relay                                                      smithy.SchemaExtensions
-	eRuleAction_Archive                                                    smithy.SchemaExtensions
-	eRuleAction_WriteToS3                                                  smithy.SchemaExtensions
-	eRuleAction_Send                                                       smithy.SchemaExtensions
-	eRuleAction_AddHeader                                                  smithy.SchemaExtensions
-	eRuleAction_ReplaceRecipient                                           smithy.SchemaExtensions
-	eRuleAction_DeliverToMailbox                                           smithy.SchemaExtensions
-	eRuleAction_DeliverToQBusiness                                         smithy.SchemaExtensions
-	eRuleAction_PublishToSns                                               smithy.SchemaExtensions
-	eRuleAction_Bounce                                                     smithy.SchemaExtensions
-	eRuleAction_InvokeLambda                                               smithy.SchemaExtensions
-	e_RuleActions                                                          smithy.SchemaExtensions
-	e_RuleActions_member                                                   smithy.SchemaExtensions
-	e_RuleAddressListArnList                                               smithy.SchemaExtensions
-	e_RuleAddressListArnList_member                                        smithy.SchemaExtensions
-	eRuleAddressListEmailAttribute                                         smithy.SchemaExtensions
-	eRuleAddressListEmailAttribute_RECIPIENT                               smithy.SchemaExtensions
-	eRuleAddressListEmailAttribute_MAIL_FROM                               smithy.SchemaExtensions
-	eRuleAddressListEmailAttribute_SENDER                                  smithy.SchemaExtensions
-	eRuleAddressListEmailAttribute_FROM                                    smithy.SchemaExtensions
-	eRuleAddressListEmailAttribute_TO                                      smithy.SchemaExtensions
-	eRuleAddressListEmailAttribute_CC                                      smithy.SchemaExtensions
-	eRuleBooleanEmailAttribute                                             smithy.SchemaExtensions
-	eRuleBooleanEmailAttribute_READ_RECEIPT_REQUESTED                      smithy.SchemaExtensions
-	eRuleBooleanEmailAttribute_TLS                                         smithy.SchemaExtensions
-	eRuleBooleanEmailAttribute_TLS_WRAPPED                                 smithy.SchemaExtensions
-	eRuleBooleanExpression                                                 smithy.SchemaExtensions
-	eRuleBooleanExpression_Evaluate                                        smithy.SchemaExtensions
-	eRuleBooleanExpression_Operator                                        smithy.SchemaExtensions
-	eRuleBooleanOperator                                                   smithy.SchemaExtensions
-	eRuleBooleanOperator_IS_TRUE                                           smithy.SchemaExtensions
-	eRuleBooleanOperator_IS_FALSE                                          smithy.SchemaExtensions
-	eRuleBooleanToEvaluate                                                 smithy.SchemaExtensions
-	eRuleBooleanToEvaluate_Attribute                                       smithy.SchemaExtensions
-	eRuleBooleanToEvaluate_Analysis                                        smithy.SchemaExtensions
-	eRuleBooleanToEvaluate_IsInAddressList                                 smithy.SchemaExtensions
-	eRuleClientCertificateAttribute                                        smithy.SchemaExtensions
-	eRuleClientCertificateAttribute_CN                                     smithy.SchemaExtensions
-	eRuleClientCertificateAttribute_SAN_RFC822_NAME                        smithy.SchemaExtensions
-	eRuleClientCertificateAttribute_SAN_DNS_NAME                           smithy.SchemaExtensions
-	eRuleClientCertificateAttribute_SAN_DIRECTORY_NAME                     smithy.SchemaExtensions
-	eRuleClientCertificateAttribute_SAN_UNIFORM_RESOURCE_IDENTIFIER        smithy.SchemaExtensions
-	eRuleClientCertificateAttribute_SAN_IP_ADDRESS                         smithy.SchemaExtensions
-	eRuleClientCertificateAttribute_SAN_REGISTERED_ID                      smithy.SchemaExtensions
-	eRuleClientCertificateAttribute_SERIAL_NUMBER                          smithy.SchemaExtensions
-	eRuleCondition                                                         smithy.SchemaExtensions
-	eRuleCondition_BooleanExpression                                       smithy.SchemaExtensions
-	eRuleCondition_StringExpression                                        smithy.SchemaExtensions
-	eRuleCondition_NumberExpression                                        smithy.SchemaExtensions
-	eRuleCondition_IpExpression                                            smithy.SchemaExtensions
-	eRuleCondition_VerdictExpression                                       smithy.SchemaExtensions
-	eRuleCondition_DmarcExpression                                         smithy.SchemaExtensions
-	e_RuleConditions                                                       smithy.SchemaExtensions
-	e_RuleConditions_member                                                smithy.SchemaExtensions
-	eRuleDmarcExpression                                                   smithy.SchemaExtensions
-	eRuleDmarcExpression_Operator                                          smithy.SchemaExtensions
-	eRuleDmarcExpression_Values                                            smithy.SchemaExtensions
-	eRuleDmarcOperator                                                     smithy.SchemaExtensions
-	eRuleDmarcOperator_EQUALS                                              smithy.SchemaExtensions
-	eRuleDmarcOperator_NOT_EQUALS                                          smithy.SchemaExtensions
-	eRuleDmarcPolicy                                                       smithy.SchemaExtensions
-	eRuleDmarcPolicy_NONE                                                  smithy.SchemaExtensions
-	eRuleDmarcPolicy_QUARANTINE                                            smithy.SchemaExtensions
-	eRuleDmarcPolicy_REJECT                                                smithy.SchemaExtensions
-	e_RuleDmarcValueList                                                   smithy.SchemaExtensions
-	e_RuleDmarcValueList_member                                            smithy.SchemaExtensions
-	eRuleIpEmailAttribute                                                  smithy.SchemaExtensions
-	eRuleIpEmailAttribute_SOURCE_IP                                        smithy.SchemaExtensions
-	eRuleIpExpression                                                      smithy.SchemaExtensions
-	eRuleIpExpression_Evaluate                                             smithy.SchemaExtensions
-	eRuleIpExpression_Operator                                             smithy.SchemaExtensions
-	eRuleIpExpression_Values                                               smithy.SchemaExtensions
-	eRuleIpOperator                                                        smithy.SchemaExtensions
-	eRuleIpOperator_CIDR_MATCHES                                           smithy.SchemaExtensions
-	eRuleIpOperator_NOT_CIDR_MATCHES                                       smithy.SchemaExtensions
-	e_RuleIpStringValue                                                    smithy.SchemaExtensions
-	eRuleIpToEvaluate                                                      smithy.SchemaExtensions
-	eRuleIpToEvaluate_Attribute                                            smithy.SchemaExtensions
-	e_RuleIpValueList                                                      smithy.SchemaExtensions
-	e_RuleIpValueList_member                                               smithy.SchemaExtensions
-	eRuleIsInAddressList                                                   smithy.SchemaExtensions
-	eRuleIsInAddressList_Attribute                                         smithy.SchemaExtensions
-	eRuleIsInAddressList_AddressLists                                      smithy.SchemaExtensions
-	e_RuleName                                                             smithy.SchemaExtensions
-	eRuleNumberEmailAttribute                                              smithy.SchemaExtensions
-	eRuleNumberEmailAttribute_MESSAGE_SIZE                                 smithy.SchemaExtensions
-	eRuleNumberExpression                                                  smithy.SchemaExtensions
-	eRuleNumberExpression_Evaluate                                         smithy.SchemaExtensions
-	eRuleNumberExpression_Operator                                         smithy.SchemaExtensions
-	eRuleNumberExpression_Value                                            smithy.SchemaExtensions
-	eRuleNumberOperator                                                    smithy.SchemaExtensions
-	eRuleNumberOperator_EQUALS                                             smithy.SchemaExtensions
-	eRuleNumberOperator_NOT_EQUALS                                         smithy.SchemaExtensions
-	eRuleNumberOperator_LESS_THAN                                          smithy.SchemaExtensions
-	eRuleNumberOperator_GREATER_THAN                                       smithy.SchemaExtensions
-	eRuleNumberOperator_LESS_THAN_OR_EQUAL                                 smithy.SchemaExtensions
-	eRuleNumberOperator_GREATER_THAN_OR_EQUAL                              smithy.SchemaExtensions
-	eRuleNumberToEvaluate                                                  smithy.SchemaExtensions
-	eRuleNumberToEvaluate_Attribute                                        smithy.SchemaExtensions
-	e_Rules                                                                smithy.SchemaExtensions
-	e_Rules_member                                                         smithy.SchemaExtensions
-	eRuleSet                                                               smithy.SchemaExtensions
-	eRuleSet_RuleSetId                                                     smithy.SchemaExtensions
-	eRuleSet_RuleSetName                                                   smithy.SchemaExtensions
-	eRuleSet_LastModificationDate                                          smithy.SchemaExtensions
-	e_RuleSetArn                                                           smithy.SchemaExtensions
-	e_RuleSetId                                                            smithy.SchemaExtensions
-	e_RuleSetName                                                          smithy.SchemaExtensions
-	e_RuleSets                                                             smithy.SchemaExtensions
-	e_RuleSets_member                                                      smithy.SchemaExtensions
-	eRuleStringEmailAttribute                                              smithy.SchemaExtensions
-	eRuleStringEmailAttribute_MAIL_FROM                                    smithy.SchemaExtensions
-	eRuleStringEmailAttribute_HELO                                         smithy.SchemaExtensions
-	eRuleStringEmailAttribute_RECIPIENT                                    smithy.SchemaExtensions
-	eRuleStringEmailAttribute_SENDER                                       smithy.SchemaExtensions
-	eRuleStringEmailAttribute_FROM                                         smithy.SchemaExtensions
-	eRuleStringEmailAttribute_SUBJECT                                      smithy.SchemaExtensions
-	eRuleStringEmailAttribute_TO                                           smithy.SchemaExtensions
-	eRuleStringEmailAttribute_CC                                           smithy.SchemaExtensions
-	eRuleStringExpression                                                  smithy.SchemaExtensions
-	eRuleStringExpression_Evaluate                                         smithy.SchemaExtensions
-	eRuleStringExpression_Operator                                         smithy.SchemaExtensions
-	eRuleStringExpression_Values                                           smithy.SchemaExtensions
-	e_RuleStringList                                                       smithy.SchemaExtensions
-	e_RuleStringList_member                                                smithy.SchemaExtensions
-	eRuleStringOperator                                                    smithy.SchemaExtensions
-	eRuleStringOperator_EQUALS                                             smithy.SchemaExtensions
-	eRuleStringOperator_NOT_EQUALS                                         smithy.SchemaExtensions
-	eRuleStringOperator_STARTS_WITH                                        smithy.SchemaExtensions
-	eRuleStringOperator_ENDS_WITH                                          smithy.SchemaExtensions
-	eRuleStringOperator_CONTAINS                                           smithy.SchemaExtensions
-	eRuleStringToEvaluate                                                  smithy.SchemaExtensions
-	eRuleStringToEvaluate_Attribute                                        smithy.SchemaExtensions
-	eRuleStringToEvaluate_MimeHeaderAttribute                              smithy.SchemaExtensions
-	eRuleStringToEvaluate_Analysis                                         smithy.SchemaExtensions
-	eRuleStringToEvaluate_ClientCertificateAttribute                       smithy.SchemaExtensions
-	e_RuleStringValue                                                      smithy.SchemaExtensions
-	eRuleVerdict                                                           smithy.SchemaExtensions
-	eRuleVerdict_PASS                                                      smithy.SchemaExtensions
-	eRuleVerdict_FAIL                                                      smithy.SchemaExtensions
-	eRuleVerdict_GRAY                                                      smithy.SchemaExtensions
-	eRuleVerdict_PROCESSING_FAILED                                         smithy.SchemaExtensions
-	eRuleVerdictAttribute                                                  smithy.SchemaExtensions
-	eRuleVerdictAttribute_SPF                                              smithy.SchemaExtensions
-	eRuleVerdictAttribute_DKIM                                             smithy.SchemaExtensions
-	eRuleVerdictExpression                                                 smithy.SchemaExtensions
-	eRuleVerdictExpression_Evaluate                                        smithy.SchemaExtensions
-	eRuleVerdictExpression_Operator                                        smithy.SchemaExtensions
-	eRuleVerdictExpression_Values                                          smithy.SchemaExtensions
-	eRuleVerdictOperator                                                   smithy.SchemaExtensions
-	eRuleVerdictOperator_EQUALS                                            smithy.SchemaExtensions
-	eRuleVerdictOperator_NOT_EQUALS                                        smithy.SchemaExtensions
-	eRuleVerdictToEvaluate                                                 smithy.SchemaExtensions
-	eRuleVerdictToEvaluate_Attribute                                       smithy.SchemaExtensions
-	eRuleVerdictToEvaluate_Analysis                                        smithy.SchemaExtensions
-	e_RuleVerdictValueList                                                 smithy.SchemaExtensions
-	e_RuleVerdictValueList_member                                          smithy.SchemaExtensions
-	eS3Action                                                              smithy.SchemaExtensions
-	eS3Action_ActionFailurePolicy                                          smithy.SchemaExtensions
-	eS3Action_RoleArn                                                      smithy.SchemaExtensions
-	eS3Action_S3Bucket                                                     smithy.SchemaExtensions
-	eS3Action_S3Prefix                                                     smithy.SchemaExtensions
-	eS3Action_S3SseKmsKeyId                                                smithy.SchemaExtensions
-	e_S3Bucket                                                             smithy.SchemaExtensions
-	eS3ExportDestinationConfiguration                                      smithy.SchemaExtensions
-	eS3ExportDestinationConfiguration_S3Location                           smithy.SchemaExtensions
-	e_S3Location                                                           smithy.SchemaExtensions
-	e_S3Prefix                                                             smithy.SchemaExtensions
-	e_S3PresignedURL                                                       smithy.SchemaExtensions
-	eSavedAddress                                                          smithy.SchemaExtensions
-	eSavedAddress_Address                                                  smithy.SchemaExtensions
-	eSavedAddress_CreatedTimestamp                                         smithy.SchemaExtensions
-	e_SavedAddresses                                                       smithy.SchemaExtensions
-	e_SavedAddresses_member                                                smithy.SchemaExtensions
-	e_SearchId                                                             smithy.SchemaExtensions
-	e_SearchMaxResults                                                     smithy.SchemaExtensions
-	eSearchState                                                           smithy.SchemaExtensions
-	eSearchState_QUEUED                                                    smithy.SchemaExtensions
-	eSearchState_RUNNING                                                   smithy.SchemaExtensions
-	eSearchState_COMPLETED                                                 smithy.SchemaExtensions
-	eSearchState_FAILED                                                    smithy.SchemaExtensions
-	eSearchState_CANCELLED                                                 smithy.SchemaExtensions
-	eSearchStatus                                                          smithy.SchemaExtensions
-	eSearchStatus_SubmissionTimestamp                                      smithy.SchemaExtensions
-	eSearchStatus_CompletionTimestamp                                      smithy.SchemaExtensions
-	eSearchStatus_State                                                    smithy.SchemaExtensions
-	eSearchStatus_ErrorMessage                                             smithy.SchemaExtensions
-	eSearchSummary                                                         smithy.SchemaExtensions
-	eSearchSummary_SearchId                                                smithy.SchemaExtensions
-	eSearchSummary_Status                                                  smithy.SchemaExtensions
-	e_SearchSummaryList                                                    smithy.SchemaExtensions
-	e_SearchSummaryList_member                                             smithy.SchemaExtensions
-	e_SecretArn                                                            smithy.SchemaExtensions
-	eSendAction                                                            smithy.SchemaExtensions
-	eSendAction_ActionFailurePolicy                                        smithy.SchemaExtensions
-	eSendAction_RoleArn                                                    smithy.SchemaExtensions
-	e_SenderIpAddress                                                      smithy.SchemaExtensions
-	eServiceQuotaExceededException                                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                                 smithy.SchemaExtensions
-	e_SmtpPassword                                                         smithy.SchemaExtensions
-	e_SmtpReplyCode                                                        smithy.SchemaExtensions
-	eSnsAction                                                             smithy.SchemaExtensions
-	eSnsAction_ActionFailurePolicy                                         smithy.SchemaExtensions
-	eSnsAction_TopicArn                                                    smithy.SchemaExtensions
-	eSnsAction_RoleArn                                                     smithy.SchemaExtensions
-	eSnsAction_Encoding                                                    smithy.SchemaExtensions
-	eSnsAction_PayloadType                                                 smithy.SchemaExtensions
-	eSnsNotificationEncoding                                               smithy.SchemaExtensions
-	eSnsNotificationEncoding_UTF_8                                         smithy.SchemaExtensions
-	eSnsNotificationEncoding_BASE64                                        smithy.SchemaExtensions
-	eSnsNotificationPayloadType                                            smithy.SchemaExtensions
-	eSnsNotificationPayloadType_HEADERS                                    smithy.SchemaExtensions
-	eSnsNotificationPayloadType_CONTENT                                    smithy.SchemaExtensions
-	e_SnsTopicArn                                                          smithy.SchemaExtensions
-	e_StatusCode                                                           smithy.SchemaExtensions
-	e_StringList                                                           smithy.SchemaExtensions
-	e_StringList_member                                                    smithy.SchemaExtensions
-	e_StringValue                                                          smithy.SchemaExtensions
-	e_StringValueList                                                      smithy.SchemaExtensions
-	e_StringValueList_member                                               smithy.SchemaExtensions
-	eTag                                                                   smithy.SchemaExtensions
-	eTag_Key                                                               smithy.SchemaExtensions
-	eTag_Value                                                             smithy.SchemaExtensions
-	e_TaggableResourceArn                                                  smithy.SchemaExtensions
-	e_TagKey                                                               smithy.SchemaExtensions
-	e_TagKeyList                                                           smithy.SchemaExtensions
-	e_TagKeyList_member                                                    smithy.SchemaExtensions
-	e_TagList                                                              smithy.SchemaExtensions
-	e_TagList_member                                                       smithy.SchemaExtensions
-	e_TagValue                                                             smithy.SchemaExtensions
-	eThrottlingException                                                   smithy.SchemaExtensions
-	eThrottlingException_Message                                           smithy.SchemaExtensions
-	eTlsAuthConfiguration                                                  smithy.SchemaExtensions
-	eTlsAuthConfiguration_TrustStore                                       smithy.SchemaExtensions
-	eTlsPolicy                                                             smithy.SchemaExtensions
-	eTlsPolicy_REQUIRED                                                    smithy.SchemaExtensions
-	eTlsPolicy_OPTIONAL                                                    smithy.SchemaExtensions
-	eTlsPolicy_FIPS                                                        smithy.SchemaExtensions
-	eTrafficPolicy                                                         smithy.SchemaExtensions
-	eTrafficPolicy_TrafficPolicyName                                       smithy.SchemaExtensions
-	eTrafficPolicy_TrafficPolicyId                                         smithy.SchemaExtensions
-	eTrafficPolicy_DefaultAction                                           smithy.SchemaExtensions
-	e_TrafficPolicyArn                                                     smithy.SchemaExtensions
-	e_TrafficPolicyId                                                      smithy.SchemaExtensions
-	e_TrafficPolicyList                                                    smithy.SchemaExtensions
-	e_TrafficPolicyList_member                                             smithy.SchemaExtensions
-	e_TrafficPolicyName                                                    smithy.SchemaExtensions
-	eTrustStore                                                            smithy.SchemaExtensions
-	eTrustStore_CAContent                                                  smithy.SchemaExtensions
-	eTrustStore_CrlContent                                                 smithy.SchemaExtensions
-	eTrustStore_KmsKeyArn                                                  smithy.SchemaExtensions
-	eTrustStoreResponseOption                                              smithy.SchemaExtensions
-	eTrustStoreResponseOption_EXCLUDE                                      smithy.SchemaExtensions
-	eTrustStoreResponseOption_INCLUDE                                      smithy.SchemaExtensions
-	eValidationException                                                   smithy.SchemaExtensions
-	eValidationException_Message                                           smithy.SchemaExtensions
-	e_VpcEndpointId                                                        smithy.SchemaExtensions
-	eCreateAddonInstanceRequest                                            smithy.SchemaExtensions
-	eCreateAddonInstanceRequest_ClientToken                                smithy.SchemaExtensions
-	eCreateAddonInstanceRequest_AddonSubscriptionId                        smithy.SchemaExtensions
-	eCreateAddonInstanceRequest_Tags                                       smithy.SchemaExtensions
-	eCreateAddonInstanceResponse                                           smithy.SchemaExtensions
-	eCreateAddonInstanceResponse_AddonInstanceId                           smithy.SchemaExtensions
-	eCreateAddonSubscriptionRequest                                        smithy.SchemaExtensions
-	eCreateAddonSubscriptionRequest_ClientToken                            smithy.SchemaExtensions
-	eCreateAddonSubscriptionRequest_AddonName                              smithy.SchemaExtensions
-	eCreateAddonSubscriptionRequest_Tags                                   smithy.SchemaExtensions
-	eCreateAddonSubscriptionResponse                                       smithy.SchemaExtensions
-	eCreateAddonSubscriptionResponse_AddonSubscriptionId                   smithy.SchemaExtensions
-	eCreateAddressListImportJobRequest                                     smithy.SchemaExtensions
-	eCreateAddressListImportJobRequest_ClientToken                         smithy.SchemaExtensions
-	eCreateAddressListImportJobRequest_AddressListId                       smithy.SchemaExtensions
-	eCreateAddressListImportJobRequest_Name                                smithy.SchemaExtensions
-	eCreateAddressListImportJobRequest_ImportDataFormat                    smithy.SchemaExtensions
-	eCreateAddressListImportJobResponse                                    smithy.SchemaExtensions
-	eCreateAddressListImportJobResponse_JobId                              smithy.SchemaExtensions
-	eCreateAddressListImportJobResponse_PreSignedUrl                       smithy.SchemaExtensions
-	eCreateAddressListRequest                                              smithy.SchemaExtensions
-	eCreateAddressListRequest_ClientToken                                  smithy.SchemaExtensions
-	eCreateAddressListRequest_AddressListName                              smithy.SchemaExtensions
-	eCreateAddressListRequest_Tags                                         smithy.SchemaExtensions
-	eCreateAddressListResponse                                             smithy.SchemaExtensions
-	eCreateAddressListResponse_AddressListId                               smithy.SchemaExtensions
-	eCreateArchiveRequest                                                  smithy.SchemaExtensions
-	eCreateArchiveRequest_ClientToken                                      smithy.SchemaExtensions
-	eCreateArchiveRequest_ArchiveName                                      smithy.SchemaExtensions
-	eCreateArchiveRequest_Retention                                        smithy.SchemaExtensions
-	eCreateArchiveRequest_KmsKeyArn                                        smithy.SchemaExtensions
-	eCreateArchiveRequest_Tags                                             smithy.SchemaExtensions
-	eCreateArchiveResponse                                                 smithy.SchemaExtensions
-	eCreateArchiveResponse_ArchiveId                                       smithy.SchemaExtensions
-	eCreateIngressPointRequest                                             smithy.SchemaExtensions
-	eCreateIngressPointRequest_ClientToken                                 smithy.SchemaExtensions
-	eCreateIngressPointRequest_IngressPointName                            smithy.SchemaExtensions
-	eCreateIngressPointRequest_Type                                        smithy.SchemaExtensions
-	eCreateIngressPointRequest_RuleSetId                                   smithy.SchemaExtensions
-	eCreateIngressPointRequest_TrafficPolicyId                             smithy.SchemaExtensions
-	eCreateIngressPointRequest_IngressPointConfiguration                   smithy.SchemaExtensions
-	eCreateIngressPointRequest_NetworkConfiguration                        smithy.SchemaExtensions
-	eCreateIngressPointRequest_TlsPolicy                                   smithy.SchemaExtensions
-	eCreateIngressPointRequest_Tags                                        smithy.SchemaExtensions
-	eCreateIngressPointResponse                                            smithy.SchemaExtensions
-	eCreateIngressPointResponse_IngressPointId                             smithy.SchemaExtensions
-	eCreateRelayRequest                                                    smithy.SchemaExtensions
-	eCreateRelayRequest_ClientToken                                        smithy.SchemaExtensions
-	eCreateRelayRequest_RelayName                                          smithy.SchemaExtensions
-	eCreateRelayRequest_ServerName                                         smithy.SchemaExtensions
-	eCreateRelayRequest_ServerPort                                         smithy.SchemaExtensions
-	eCreateRelayRequest_Authentication                                     smithy.SchemaExtensions
-	eCreateRelayRequest_Tags                                               smithy.SchemaExtensions
-	eCreateRelayResponse                                                   smithy.SchemaExtensions
-	eCreateRelayResponse_RelayId                                           smithy.SchemaExtensions
-	eCreateRuleSetRequest                                                  smithy.SchemaExtensions
-	eCreateRuleSetRequest_ClientToken                                      smithy.SchemaExtensions
-	eCreateRuleSetRequest_RuleSetName                                      smithy.SchemaExtensions
-	eCreateRuleSetRequest_Rules                                            smithy.SchemaExtensions
-	eCreateRuleSetRequest_Tags                                             smithy.SchemaExtensions
-	eCreateRuleSetResponse                                                 smithy.SchemaExtensions
-	eCreateRuleSetResponse_RuleSetId                                       smithy.SchemaExtensions
-	eCreateTrafficPolicyRequest                                            smithy.SchemaExtensions
-	eCreateTrafficPolicyRequest_ClientToken                                smithy.SchemaExtensions
-	eCreateTrafficPolicyRequest_TrafficPolicyName                          smithy.SchemaExtensions
-	eCreateTrafficPolicyRequest_PolicyStatements                           smithy.SchemaExtensions
-	eCreateTrafficPolicyRequest_DefaultAction                              smithy.SchemaExtensions
-	eCreateTrafficPolicyRequest_MaxMessageSizeBytes                        smithy.SchemaExtensions
-	eCreateTrafficPolicyRequest_Tags                                       smithy.SchemaExtensions
-	eCreateTrafficPolicyResponse                                           smithy.SchemaExtensions
-	eCreateTrafficPolicyResponse_TrafficPolicyId                           smithy.SchemaExtensions
-	eDeleteAddonInstanceRequest                                            smithy.SchemaExtensions
-	eDeleteAddonInstanceRequest_AddonInstanceId                            smithy.SchemaExtensions
-	eDeleteAddonInstanceResponse                                           smithy.SchemaExtensions
-	eDeleteAddonSubscriptionRequest                                        smithy.SchemaExtensions
-	eDeleteAddonSubscriptionRequest_AddonSubscriptionId                    smithy.SchemaExtensions
-	eDeleteAddonSubscriptionResponse                                       smithy.SchemaExtensions
-	eDeleteAddressListRequest                                              smithy.SchemaExtensions
-	eDeleteAddressListRequest_AddressListId                                smithy.SchemaExtensions
-	eDeleteAddressListResponse                                             smithy.SchemaExtensions
-	eDeleteArchiveRequest                                                  smithy.SchemaExtensions
-	eDeleteArchiveRequest_ArchiveId                                        smithy.SchemaExtensions
-	eDeleteArchiveResponse                                                 smithy.SchemaExtensions
-	eDeleteIngressPointRequest                                             smithy.SchemaExtensions
-	eDeleteIngressPointRequest_IngressPointId                              smithy.SchemaExtensions
-	eDeleteIngressPointResponse                                            smithy.SchemaExtensions
-	eDeleteRelayRequest                                                    smithy.SchemaExtensions
-	eDeleteRelayRequest_RelayId                                            smithy.SchemaExtensions
-	eDeleteRelayResponse                                                   smithy.SchemaExtensions
-	eDeleteRuleSetRequest                                                  smithy.SchemaExtensions
-	eDeleteRuleSetRequest_RuleSetId                                        smithy.SchemaExtensions
-	eDeleteRuleSetResponse                                                 smithy.SchemaExtensions
-	eDeleteTrafficPolicyRequest                                            smithy.SchemaExtensions
-	eDeleteTrafficPolicyRequest_TrafficPolicyId                            smithy.SchemaExtensions
-	eDeleteTrafficPolicyResponse                                           smithy.SchemaExtensions
-	eDeregisterMemberFromAddressListRequest                                smithy.SchemaExtensions
-	eDeregisterMemberFromAddressListRequest_AddressListId                  smithy.SchemaExtensions
-	eDeregisterMemberFromAddressListRequest_Address                        smithy.SchemaExtensions
-	eDeregisterMemberFromAddressListResponse                               smithy.SchemaExtensions
-	eGetAddonInstanceRequest                                               smithy.SchemaExtensions
-	eGetAddonInstanceRequest_AddonInstanceId                               smithy.SchemaExtensions
-	eGetAddonInstanceResponse                                              smithy.SchemaExtensions
-	eGetAddonInstanceResponse_AddonSubscriptionId                          smithy.SchemaExtensions
-	eGetAddonInstanceResponse_AddonName                                    smithy.SchemaExtensions
-	eGetAddonInstanceResponse_AddonInstanceArn                             smithy.SchemaExtensions
-	eGetAddonInstanceResponse_CreatedTimestamp                             smithy.SchemaExtensions
-	eGetAddonSubscriptionRequest                                           smithy.SchemaExtensions
-	eGetAddonSubscriptionRequest_AddonSubscriptionId                       smithy.SchemaExtensions
-	eGetAddonSubscriptionResponse                                          smithy.SchemaExtensions
-	eGetAddonSubscriptionResponse_AddonName                                smithy.SchemaExtensions
-	eGetAddonSubscriptionResponse_AddonSubscriptionArn                     smithy.SchemaExtensions
-	eGetAddonSubscriptionResponse_CreatedTimestamp                         smithy.SchemaExtensions
-	eGetAddressListImportJobRequest                                        smithy.SchemaExtensions
-	eGetAddressListImportJobRequest_JobId                                  smithy.SchemaExtensions
-	eGetAddressListImportJobResponse                                       smithy.SchemaExtensions
-	eGetAddressListImportJobResponse_JobId                                 smithy.SchemaExtensions
-	eGetAddressListImportJobResponse_Name                                  smithy.SchemaExtensions
-	eGetAddressListImportJobResponse_Status                                smithy.SchemaExtensions
-	eGetAddressListImportJobResponse_PreSignedUrl                          smithy.SchemaExtensions
-	eGetAddressListImportJobResponse_ImportedItemsCount                    smithy.SchemaExtensions
-	eGetAddressListImportJobResponse_FailedItemsCount                      smithy.SchemaExtensions
-	eGetAddressListImportJobResponse_ImportDataFormat                      smithy.SchemaExtensions
-	eGetAddressListImportJobResponse_AddressListId                         smithy.SchemaExtensions
-	eGetAddressListImportJobResponse_CreatedTimestamp                      smithy.SchemaExtensions
-	eGetAddressListImportJobResponse_StartTimestamp                        smithy.SchemaExtensions
-	eGetAddressListImportJobResponse_CompletedTimestamp                    smithy.SchemaExtensions
-	eGetAddressListImportJobResponse_Error                                 smithy.SchemaExtensions
-	eGetAddressListRequest                                                 smithy.SchemaExtensions
-	eGetAddressListRequest_AddressListId                                   smithy.SchemaExtensions
-	eGetAddressListResponse                                                smithy.SchemaExtensions
-	eGetAddressListResponse_AddressListId                                  smithy.SchemaExtensions
-	eGetAddressListResponse_AddressListArn                                 smithy.SchemaExtensions
-	eGetAddressListResponse_AddressListName                                smithy.SchemaExtensions
-	eGetAddressListResponse_CreatedTimestamp                               smithy.SchemaExtensions
-	eGetAddressListResponse_LastUpdatedTimestamp                           smithy.SchemaExtensions
-	eGetArchiveExportRequest                                               smithy.SchemaExtensions
-	eGetArchiveExportRequest_ExportId                                      smithy.SchemaExtensions
-	eGetArchiveExportResponse                                              smithy.SchemaExtensions
-	eGetArchiveExportResponse_ArchiveId                                    smithy.SchemaExtensions
-	eGetArchiveExportResponse_Filters                                      smithy.SchemaExtensions
-	eGetArchiveExportResponse_FromTimestamp                                smithy.SchemaExtensions
-	eGetArchiveExportResponse_ToTimestamp                                  smithy.SchemaExtensions
-	eGetArchiveExportResponse_MaxResults                                   smithy.SchemaExtensions
-	eGetArchiveExportResponse_ExportDestinationConfiguration               smithy.SchemaExtensions
-	eGetArchiveExportResponse_Status                                       smithy.SchemaExtensions
-	eGetArchiveRequest                                                     smithy.SchemaExtensions
-	eGetArchiveRequest_ArchiveId                                           smithy.SchemaExtensions
-	eGetArchiveMessageContentRequest                                       smithy.SchemaExtensions
-	eGetArchiveMessageContentRequest_ArchivedMessageId                     smithy.SchemaExtensions
-	eGetArchiveMessageContentResponse                                      smithy.SchemaExtensions
-	eGetArchiveMessageContentResponse_Body                                 smithy.SchemaExtensions
-	eGetArchiveMessageRequest                                              smithy.SchemaExtensions
-	eGetArchiveMessageRequest_ArchivedMessageId                            smithy.SchemaExtensions
-	eGetArchiveMessageResponse                                             smithy.SchemaExtensions
-	eGetArchiveMessageResponse_MessageDownloadLink                         smithy.SchemaExtensions
-	eGetArchiveMessageResponse_Metadata                                    smithy.SchemaExtensions
-	eGetArchiveMessageResponse_Envelope                                    smithy.SchemaExtensions
-	eGetArchiveResponse                                                    smithy.SchemaExtensions
-	eGetArchiveResponse_ArchiveId                                          smithy.SchemaExtensions
-	eGetArchiveResponse_ArchiveName                                        smithy.SchemaExtensions
-	eGetArchiveResponse_ArchiveArn                                         smithy.SchemaExtensions
-	eGetArchiveResponse_ArchiveState                                       smithy.SchemaExtensions
-	eGetArchiveResponse_Retention                                          smithy.SchemaExtensions
-	eGetArchiveResponse_CreatedTimestamp                                   smithy.SchemaExtensions
-	eGetArchiveResponse_LastUpdatedTimestamp                               smithy.SchemaExtensions
-	eGetArchiveResponse_KmsKeyArn                                          smithy.SchemaExtensions
-	eGetArchiveSearchRequest                                               smithy.SchemaExtensions
-	eGetArchiveSearchRequest_SearchId                                      smithy.SchemaExtensions
-	eGetArchiveSearchResponse                                              smithy.SchemaExtensions
-	eGetArchiveSearchResponse_ArchiveId                                    smithy.SchemaExtensions
-	eGetArchiveSearchResponse_Filters                                      smithy.SchemaExtensions
-	eGetArchiveSearchResponse_FromTimestamp                                smithy.SchemaExtensions
-	eGetArchiveSearchResponse_ToTimestamp                                  smithy.SchemaExtensions
-	eGetArchiveSearchResponse_MaxResults                                   smithy.SchemaExtensions
-	eGetArchiveSearchResponse_Status                                       smithy.SchemaExtensions
-	eGetArchiveSearchResultsRequest                                        smithy.SchemaExtensions
-	eGetArchiveSearchResultsRequest_SearchId                               smithy.SchemaExtensions
-	eGetArchiveSearchResultsResponse                                       smithy.SchemaExtensions
-	eGetArchiveSearchResultsResponse_Rows                                  smithy.SchemaExtensions
-	eGetIngressPointRequest                                                smithy.SchemaExtensions
-	eGetIngressPointRequest_IngressPointId                                 smithy.SchemaExtensions
-	eGetIngressPointRequest_IncludeTrustStoreContents                      smithy.SchemaExtensions
-	eGetIngressPointResponse                                               smithy.SchemaExtensions
-	eGetIngressPointResponse_IngressPointId                                smithy.SchemaExtensions
-	eGetIngressPointResponse_IngressPointName                              smithy.SchemaExtensions
-	eGetIngressPointResponse_IngressPointArn                               smithy.SchemaExtensions
-	eGetIngressPointResponse_Status                                        smithy.SchemaExtensions
-	eGetIngressPointResponse_Type                                          smithy.SchemaExtensions
-	eGetIngressPointResponse_ARecord                                       smithy.SchemaExtensions
-	eGetIngressPointResponse_RuleSetId                                     smithy.SchemaExtensions
-	eGetIngressPointResponse_TrafficPolicyId                               smithy.SchemaExtensions
-	eGetIngressPointResponse_IngressPointAuthConfiguration                 smithy.SchemaExtensions
-	eGetIngressPointResponse_NetworkConfiguration                          smithy.SchemaExtensions
-	eGetIngressPointResponse_TlsPolicy                                     smithy.SchemaExtensions
-	eGetIngressPointResponse_CreatedTimestamp                              smithy.SchemaExtensions
-	eGetIngressPointResponse_LastUpdatedTimestamp                          smithy.SchemaExtensions
-	eGetMemberOfAddressListRequest                                         smithy.SchemaExtensions
-	eGetMemberOfAddressListRequest_AddressListId                           smithy.SchemaExtensions
-	eGetMemberOfAddressListRequest_Address                                 smithy.SchemaExtensions
-	eGetMemberOfAddressListResponse                                        smithy.SchemaExtensions
-	eGetMemberOfAddressListResponse_Address                                smithy.SchemaExtensions
-	eGetMemberOfAddressListResponse_CreatedTimestamp                       smithy.SchemaExtensions
-	eGetRelayRequest                                                       smithy.SchemaExtensions
-	eGetRelayRequest_RelayId                                               smithy.SchemaExtensions
-	eGetRelayResponse                                                      smithy.SchemaExtensions
-	eGetRelayResponse_RelayId                                              smithy.SchemaExtensions
-	eGetRelayResponse_RelayArn                                             smithy.SchemaExtensions
-	eGetRelayResponse_RelayName                                            smithy.SchemaExtensions
-	eGetRelayResponse_ServerName                                           smithy.SchemaExtensions
-	eGetRelayResponse_ServerPort                                           smithy.SchemaExtensions
-	eGetRelayResponse_Authentication                                       smithy.SchemaExtensions
-	eGetRelayResponse_CreatedTimestamp                                     smithy.SchemaExtensions
-	eGetRelayResponse_LastModifiedTimestamp                                smithy.SchemaExtensions
-	eGetRuleSetRequest                                                     smithy.SchemaExtensions
-	eGetRuleSetRequest_RuleSetId                                           smithy.SchemaExtensions
-	eGetRuleSetResponse                                                    smithy.SchemaExtensions
-	eGetRuleSetResponse_RuleSetId                                          smithy.SchemaExtensions
-	eGetRuleSetResponse_RuleSetArn                                         smithy.SchemaExtensions
-	eGetRuleSetResponse_RuleSetName                                        smithy.SchemaExtensions
-	eGetRuleSetResponse_CreatedDate                                        smithy.SchemaExtensions
-	eGetRuleSetResponse_LastModificationDate                               smithy.SchemaExtensions
-	eGetRuleSetResponse_Rules                                              smithy.SchemaExtensions
-	eGetTrafficPolicyRequest                                               smithy.SchemaExtensions
-	eGetTrafficPolicyRequest_TrafficPolicyId                               smithy.SchemaExtensions
-	eGetTrafficPolicyResponse                                              smithy.SchemaExtensions
-	eGetTrafficPolicyResponse_TrafficPolicyName                            smithy.SchemaExtensions
-	eGetTrafficPolicyResponse_TrafficPolicyId                              smithy.SchemaExtensions
-	eGetTrafficPolicyResponse_TrafficPolicyArn                             smithy.SchemaExtensions
-	eGetTrafficPolicyResponse_PolicyStatements                             smithy.SchemaExtensions
-	eGetTrafficPolicyResponse_MaxMessageSizeBytes                          smithy.SchemaExtensions
-	eGetTrafficPolicyResponse_DefaultAction                                smithy.SchemaExtensions
-	eGetTrafficPolicyResponse_CreatedTimestamp                             smithy.SchemaExtensions
-	eGetTrafficPolicyResponse_LastUpdatedTimestamp                         smithy.SchemaExtensions
-	eListAddonInstancesRequest                                             smithy.SchemaExtensions
-	eListAddonInstancesRequest_NextToken                                   smithy.SchemaExtensions
-	eListAddonInstancesRequest_PageSize                                    smithy.SchemaExtensions
-	eListAddonInstancesResponse                                            smithy.SchemaExtensions
-	eListAddonInstancesResponse_AddonInstances                             smithy.SchemaExtensions
-	eListAddonInstancesResponse_NextToken                                  smithy.SchemaExtensions
-	eListAddonSubscriptionsRequest                                         smithy.SchemaExtensions
-	eListAddonSubscriptionsRequest_NextToken                               smithy.SchemaExtensions
-	eListAddonSubscriptionsRequest_PageSize                                smithy.SchemaExtensions
-	eListAddonSubscriptionsResponse                                        smithy.SchemaExtensions
-	eListAddonSubscriptionsResponse_AddonSubscriptions                     smithy.SchemaExtensions
-	eListAddonSubscriptionsResponse_NextToken                              smithy.SchemaExtensions
-	eListAddressListImportJobsRequest                                      smithy.SchemaExtensions
-	eListAddressListImportJobsRequest_AddressListId                        smithy.SchemaExtensions
-	eListAddressListImportJobsRequest_NextToken                            smithy.SchemaExtensions
-	eListAddressListImportJobsRequest_PageSize                             smithy.SchemaExtensions
-	eListAddressListImportJobsResponse                                     smithy.SchemaExtensions
-	eListAddressListImportJobsResponse_ImportJobs                          smithy.SchemaExtensions
-	eListAddressListImportJobsResponse_NextToken                           smithy.SchemaExtensions
-	eListAddressListsRequest                                               smithy.SchemaExtensions
-	eListAddressListsRequest_NextToken                                     smithy.SchemaExtensions
-	eListAddressListsRequest_PageSize                                      smithy.SchemaExtensions
-	eListAddressListsResponse                                              smithy.SchemaExtensions
-	eListAddressListsResponse_AddressLists                                 smithy.SchemaExtensions
-	eListAddressListsResponse_NextToken                                    smithy.SchemaExtensions
-	eListArchiveExportsRequest                                             smithy.SchemaExtensions
-	eListArchiveExportsRequest_ArchiveId                                   smithy.SchemaExtensions
-	eListArchiveExportsRequest_NextToken                                   smithy.SchemaExtensions
-	eListArchiveExportsRequest_PageSize                                    smithy.SchemaExtensions
-	eListArchiveExportsResponse                                            smithy.SchemaExtensions
-	eListArchiveExportsResponse_Exports                                    smithy.SchemaExtensions
-	eListArchiveExportsResponse_NextToken                                  smithy.SchemaExtensions
-	eListArchiveSearchesRequest                                            smithy.SchemaExtensions
-	eListArchiveSearchesRequest_ArchiveId                                  smithy.SchemaExtensions
-	eListArchiveSearchesRequest_NextToken                                  smithy.SchemaExtensions
-	eListArchiveSearchesRequest_PageSize                                   smithy.SchemaExtensions
-	eListArchiveSearchesResponse                                           smithy.SchemaExtensions
-	eListArchiveSearchesResponse_Searches                                  smithy.SchemaExtensions
-	eListArchiveSearchesResponse_NextToken                                 smithy.SchemaExtensions
-	eListArchivesRequest                                                   smithy.SchemaExtensions
-	eListArchivesRequest_NextToken                                         smithy.SchemaExtensions
-	eListArchivesRequest_PageSize                                          smithy.SchemaExtensions
-	eListArchivesResponse                                                  smithy.SchemaExtensions
-	eListArchivesResponse_Archives                                         smithy.SchemaExtensions
-	eListArchivesResponse_NextToken                                        smithy.SchemaExtensions
-	eListIngressPointsRequest                                              smithy.SchemaExtensions
-	eListIngressPointsRequest_PageSize                                     smithy.SchemaExtensions
-	eListIngressPointsRequest_NextToken                                    smithy.SchemaExtensions
-	eListIngressPointsResponse                                             smithy.SchemaExtensions
-	eListIngressPointsResponse_IngressPoints                               smithy.SchemaExtensions
-	eListIngressPointsResponse_NextToken                                   smithy.SchemaExtensions
-	eListMembersOfAddressListRequest                                       smithy.SchemaExtensions
-	eListMembersOfAddressListRequest_AddressListId                         smithy.SchemaExtensions
-	eListMembersOfAddressListRequest_Filter                                smithy.SchemaExtensions
-	eListMembersOfAddressListRequest_NextToken                             smithy.SchemaExtensions
-	eListMembersOfAddressListRequest_PageSize                              smithy.SchemaExtensions
-	eListMembersOfAddressListResponse                                      smithy.SchemaExtensions
-	eListMembersOfAddressListResponse_Addresses                            smithy.SchemaExtensions
-	eListMembersOfAddressListResponse_NextToken                            smithy.SchemaExtensions
-	eListRelaysRequest                                                     smithy.SchemaExtensions
-	eListRelaysRequest_PageSize                                            smithy.SchemaExtensions
-	eListRelaysRequest_NextToken                                           smithy.SchemaExtensions
-	eListRelaysResponse                                                    smithy.SchemaExtensions
-	eListRelaysResponse_Relays                                             smithy.SchemaExtensions
-	eListRelaysResponse_NextToken                                          smithy.SchemaExtensions
-	eListRuleSetsRequest                                                   smithy.SchemaExtensions
-	eListRuleSetsRequest_NextToken                                         smithy.SchemaExtensions
-	eListRuleSetsRequest_PageSize                                          smithy.SchemaExtensions
-	eListRuleSetsResponse                                                  smithy.SchemaExtensions
-	eListRuleSetsResponse_RuleSets                                         smithy.SchemaExtensions
-	eListRuleSetsResponse_NextToken                                        smithy.SchemaExtensions
-	eListTagsForResourceRequest                                            smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                                smithy.SchemaExtensions
-	eListTagsForResourceResponse                                           smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                      smithy.SchemaExtensions
-	eListTrafficPoliciesRequest                                            smithy.SchemaExtensions
-	eListTrafficPoliciesRequest_PageSize                                   smithy.SchemaExtensions
-	eListTrafficPoliciesRequest_NextToken                                  smithy.SchemaExtensions
-	eListTrafficPoliciesResponse                                           smithy.SchemaExtensions
-	eListTrafficPoliciesResponse_TrafficPolicies                           smithy.SchemaExtensions
-	eListTrafficPoliciesResponse_NextToken                                 smithy.SchemaExtensions
-	eRegisterMemberToAddressListRequest                                    smithy.SchemaExtensions
-	eRegisterMemberToAddressListRequest_AddressListId                      smithy.SchemaExtensions
-	eRegisterMemberToAddressListRequest_Address                            smithy.SchemaExtensions
-	eRegisterMemberToAddressListResponse                                   smithy.SchemaExtensions
-	eStartAddressListImportJobRequest                                      smithy.SchemaExtensions
-	eStartAddressListImportJobRequest_JobId                                smithy.SchemaExtensions
-	eStartAddressListImportJobResponse                                     smithy.SchemaExtensions
-	eStartArchiveExportRequest                                             smithy.SchemaExtensions
-	eStartArchiveExportRequest_ArchiveId                                   smithy.SchemaExtensions
-	eStartArchiveExportRequest_Filters                                     smithy.SchemaExtensions
-	eStartArchiveExportRequest_FromTimestamp                               smithy.SchemaExtensions
-	eStartArchiveExportRequest_ToTimestamp                                 smithy.SchemaExtensions
-	eStartArchiveExportRequest_MaxResults                                  smithy.SchemaExtensions
-	eStartArchiveExportRequest_ExportDestinationConfiguration              smithy.SchemaExtensions
-	eStartArchiveExportRequest_IncludeMetadata                             smithy.SchemaExtensions
-	eStartArchiveExportResponse                                            smithy.SchemaExtensions
-	eStartArchiveExportResponse_ExportId                                   smithy.SchemaExtensions
-	eStartArchiveSearchRequest                                             smithy.SchemaExtensions
-	eStartArchiveSearchRequest_ArchiveId                                   smithy.SchemaExtensions
-	eStartArchiveSearchRequest_Filters                                     smithy.SchemaExtensions
-	eStartArchiveSearchRequest_FromTimestamp                               smithy.SchemaExtensions
-	eStartArchiveSearchRequest_ToTimestamp                                 smithy.SchemaExtensions
-	eStartArchiveSearchRequest_MaxResults                                  smithy.SchemaExtensions
-	eStartArchiveSearchResponse                                            smithy.SchemaExtensions
-	eStartArchiveSearchResponse_SearchId                                   smithy.SchemaExtensions
-	eStopAddressListImportJobRequest                                       smithy.SchemaExtensions
-	eStopAddressListImportJobRequest_JobId                                 smithy.SchemaExtensions
-	eStopAddressListImportJobResponse                                      smithy.SchemaExtensions
-	eStopArchiveExportRequest                                              smithy.SchemaExtensions
-	eStopArchiveExportRequest_ExportId                                     smithy.SchemaExtensions
-	eStopArchiveExportResponse                                             smithy.SchemaExtensions
-	eStopArchiveSearchRequest                                              smithy.SchemaExtensions
-	eStopArchiveSearchRequest_SearchId                                     smithy.SchemaExtensions
-	eStopArchiveSearchResponse                                             smithy.SchemaExtensions
-	eTagResourceRequest                                                    smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                        smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                               smithy.SchemaExtensions
-	eTagResourceResponse                                                   smithy.SchemaExtensions
-	eUntagResourceRequest                                                  smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                                      smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                          smithy.SchemaExtensions
-	eUntagResourceResponse                                                 smithy.SchemaExtensions
-	eUpdateArchiveRequest                                                  smithy.SchemaExtensions
-	eUpdateArchiveRequest_ArchiveId                                        smithy.SchemaExtensions
-	eUpdateArchiveRequest_ArchiveName                                      smithy.SchemaExtensions
-	eUpdateArchiveRequest_Retention                                        smithy.SchemaExtensions
-	eUpdateArchiveResponse                                                 smithy.SchemaExtensions
-	eUpdateIngressPointRequest                                             smithy.SchemaExtensions
-	eUpdateIngressPointRequest_IngressPointId                              smithy.SchemaExtensions
-	eUpdateIngressPointRequest_IngressPointName                            smithy.SchemaExtensions
-	eUpdateIngressPointRequest_StatusToUpdate                              smithy.SchemaExtensions
-	eUpdateIngressPointRequest_RuleSetId                                   smithy.SchemaExtensions
-	eUpdateIngressPointRequest_TrafficPolicyId                             smithy.SchemaExtensions
-	eUpdateIngressPointRequest_IngressPointConfiguration                   smithy.SchemaExtensions
-	eUpdateIngressPointRequest_TlsPolicy                                   smithy.SchemaExtensions
-	eUpdateIngressPointResponse                                            smithy.SchemaExtensions
-	eUpdateRelayRequest                                                    smithy.SchemaExtensions
-	eUpdateRelayRequest_RelayId                                            smithy.SchemaExtensions
-	eUpdateRelayRequest_RelayName                                          smithy.SchemaExtensions
-	eUpdateRelayRequest_ServerName                                         smithy.SchemaExtensions
-	eUpdateRelayRequest_ServerPort                                         smithy.SchemaExtensions
-	eUpdateRelayRequest_Authentication                                     smithy.SchemaExtensions
-	eUpdateRelayResponse                                                   smithy.SchemaExtensions
-	eUpdateRuleSetRequest                                                  smithy.SchemaExtensions
-	eUpdateRuleSetRequest_RuleSetId                                        smithy.SchemaExtensions
-	eUpdateRuleSetRequest_RuleSetName                                      smithy.SchemaExtensions
-	eUpdateRuleSetRequest_Rules                                            smithy.SchemaExtensions
-	eUpdateRuleSetResponse                                                 smithy.SchemaExtensions
-	eUpdateTrafficPolicyRequest                                            smithy.SchemaExtensions
-	eUpdateTrafficPolicyRequest_TrafficPolicyId                            smithy.SchemaExtensions
-	eUpdateTrafficPolicyRequest_TrafficPolicyName                          smithy.SchemaExtensions
-	eUpdateTrafficPolicyRequest_PolicyStatements                           smithy.SchemaExtensions
-	eUpdateTrafficPolicyRequest_DefaultAction                              smithy.SchemaExtensions
-	eUpdateTrafficPolicyRequest_MaxMessageSizeBytes                        smithy.SchemaExtensions
-	eUpdateTrafficPolicyResponse                                           smithy.SchemaExtensions
+const ns = "com.amazonaws.mailmanager"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateAddonInstance                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateAddonInstance"}
-	iCreateAddonSubscription                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateAddonSubscription"}
-	iCreateAddressList                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateAddressList"}
-	iCreateAddressListImportJob              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateAddressListImportJob"}
-	iCreateArchive                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateArchive"}
-	iCreateIngressPoint                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateIngressPoint"}
-	iCreateRelay                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateRelay"}
-	iCreateRuleSet                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateRuleSet"}
-	iCreateTrafficPolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateTrafficPolicy"}
-	iDeleteAddonInstance                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteAddonInstance"}
-	iDeleteAddonSubscription                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteAddonSubscription"}
-	iDeleteAddressList                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteAddressList"}
-	iDeleteArchive                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteArchive"}
-	iDeleteIngressPoint                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteIngressPoint"}
-	iDeleteRelay                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteRelay"}
-	iDeleteRuleSet                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteRuleSet"}
-	iDeleteTrafficPolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteTrafficPolicy"}
-	iDeregisterMemberFromAddressList         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeregisterMemberFromAddressList"}
-	iGetAddonInstance                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetAddonInstance"}
-	iGetAddonSubscription                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetAddonSubscription"}
-	iGetAddressList                          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetAddressList"}
-	iGetAddressListImportJob                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetAddressListImportJob"}
-	iGetArchive                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchive"}
-	iGetArchiveExport                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveExport"}
-	iGetArchiveMessage                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveMessage"}
-	iGetArchiveMessageContent                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveMessageContent"}
-	iGetArchiveSearch                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveSearch"}
-	iGetArchiveSearchResults                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveSearchResults"}
-	iGetIngressPoint                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetIngressPoint"}
-	iGetMemberOfAddressList                  = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetMemberOfAddressList"}
-	iGetRelay                                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetRelay"}
-	iGetRuleSet                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetRuleSet"}
-	iGetTrafficPolicy                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetTrafficPolicy"}
-	iListAddonInstances                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListAddonInstances"}
-	iListAddonSubscriptions                  = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListAddonSubscriptions"}
-	iListAddressListImportJobs               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListAddressListImportJobs"}
-	iListAddressLists                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListAddressLists"}
-	iListArchiveExports                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListArchiveExports"}
-	iListArchives                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListArchives"}
-	iListArchiveSearches                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListArchiveSearches"}
-	iListIngressPoints                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListIngressPoints"}
-	iListMembersOfAddressList                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListMembersOfAddressList"}
-	iListRelays                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListRelays"}
-	iListRuleSets                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListRuleSets"}
-	iListTagsForResource                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListTagsForResource"}
-	iListTrafficPolicies                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListTrafficPolicies"}
-	iRegisterMemberToAddressList             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RegisterMemberToAddressList"}
-	iStartAddressListImportJob               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StartAddressListImportJob"}
-	iStartArchiveExport                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StartArchiveExport"}
-	iStartArchiveSearch                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StartArchiveSearch"}
-	iStopAddressListImportJob                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StopAddressListImportJob"}
-	iStopArchiveExport                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StopArchiveExport"}
-	iStopArchiveSearch                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StopArchiveSearch"}
-	iTagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TagResource"}
-	iUntagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UntagResource"}
-	iUpdateArchive                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UpdateArchive"}
-	iUpdateIngressPoint                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UpdateIngressPoint"}
-	iUpdateRelay                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UpdateRelay"}
-	iUpdateRuleSet                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UpdateRuleSet"}
-	iUpdateTrafficPolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UpdateTrafficPolicy"}
-	i_MailManagerSvc                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "MailManagerSvc"}
-	iAcceptAction                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AcceptAction"}
-	iAccessDeniedException                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AccessDeniedException"}
-	iActionFailurePolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ActionFailurePolicy"}
-	iAddHeaderAction                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddHeaderAction"}
-	iAddonInstance                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddonInstance"}
-	i_AddonInstanceArn                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddonInstanceArn"}
-	i_AddonInstanceId                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddonInstanceId"}
-	i_AddonInstances                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddonInstances"}
-	i_AddonName                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddonName"}
-	iAddonSubscription                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddonSubscription"}
-	i_AddonSubscriptionArn                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddonSubscriptionArn"}
-	i_AddonSubscriptionId                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddonSubscriptionId"}
-	i_AddonSubscriptions                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddonSubscriptions"}
-	i_Address                                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Address"}
-	iAddressFilter                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddressFilter"}
-	iAddressList                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddressList"}
-	i_AddressListArn                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddressListArn"}
-	i_AddressListId                          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddressListId"}
-	i_AddressListName                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddressListName"}
-	i_AddressLists                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddressLists"}
-	i_AddressPageSize                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddressPageSize"}
-	i_AddressPrefix                          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AddressPrefix"}
-	iAnalysis                                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Analysis"}
-	i_AnalyzerArn                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "AnalyzerArn"}
-	iArchive                                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Archive"}
-	iArchiveAction                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveAction"}
-	i_ArchiveArn                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveArn"}
-	iArchiveBooleanEmailAttribute            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveBooleanEmailAttribute"}
-	iArchiveBooleanExpression                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveBooleanExpression"}
-	iArchiveBooleanOperator                  = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveBooleanOperator"}
-	iArchiveBooleanToEvaluate                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveBooleanToEvaluate"}
-	i_ArchivedMessageId                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchivedMessageId"}
-	iArchiveFilterCondition                  = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveFilterCondition"}
-	i_ArchiveFilterConditions                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveFilterConditions"}
-	iArchiveFilters                          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveFilters"}
-	i_ArchiveId                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveId"}
-	i_ArchiveIdString                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveIdString"}
-	i_ArchiveNameString                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveNameString"}
-	iArchiveRetention                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveRetention"}
-	i_ArchivesList                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchivesList"}
-	iArchiveState                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveState"}
-	iArchiveStringEmailAttribute             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveStringEmailAttribute"}
-	iArchiveStringExpression                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveStringExpression"}
-	iArchiveStringOperator                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveStringOperator"}
-	iArchiveStringToEvaluate                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ArchiveStringToEvaluate"}
-	iBounceAction                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "BounceAction"}
-	i_BounceMessage                          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "BounceMessage"}
-	i_CAContent                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CAContent"}
-	iConflictException                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ConflictException"}
-	i_CrlContent                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CrlContent"}
-	iDeliverToMailboxAction                  = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeliverToMailboxAction"}
-	iDeliverToQBusinessAction                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeliverToQBusinessAction"}
-	i_DiagnosticMessage                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DiagnosticMessage"}
-	iDropAction                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DropAction"}
-	i_EmailAddress                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "EmailAddress"}
-	i_EmailReceivedHeadersList               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "EmailReceivedHeadersList"}
-	iEnvelope                                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Envelope"}
-	i_ErrorMessage                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ErrorMessage"}
-	iExportDestinationConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ExportDestinationConfiguration"}
-	i_ExportId                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ExportId"}
-	i_ExportMaxResults                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ExportMaxResults"}
-	iExportState                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ExportState"}
-	iExportStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ExportStatus"}
-	iExportSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ExportSummary"}
-	i_ExportSummaryList                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ExportSummaryList"}
-	i_HeaderName                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "HeaderName"}
-	i_HeaderValue                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "HeaderValue"}
-	i_IamRoleArn                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IamRoleArn"}
-	i_IdempotencyToken                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IdempotencyToken"}
-	i_IdOrArn                                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IdOrArn"}
-	iImportDataFormat                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ImportDataFormat"}
-	iImportDataType                          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ImportDataType"}
-	iImportJob                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ImportJob"}
-	i_ImportJobs                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ImportJobs"}
-	iImportJobStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ImportJobStatus"}
-	i_IngressAddressListArnList              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressAddressListArnList"}
-	iIngressAddressListEmailAttribute        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressAddressListEmailAttribute"}
-	iIngressAnalysis                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressAnalysis"}
-	iIngressBooleanExpression                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressBooleanExpression"}
-	iIngressBooleanOperator                  = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressBooleanOperator"}
-	iIngressBooleanToEvaluate                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressBooleanToEvaluate"}
-	iIngressIpOperator                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressIpOperator"}
-	iIngressIpToEvaluate                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressIpToEvaluate"}
-	iIngressIpv4Attribute                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressIpv4Attribute"}
-	iIngressIpv4Expression                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressIpv4Expression"}
-	iIngressIpv6Attribute                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressIpv6Attribute"}
-	iIngressIpv6Expression                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressIpv6Expression"}
-	iIngressIpv6ToEvaluate                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressIpv6ToEvaluate"}
-	iIngressIsInAddressList                  = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressIsInAddressList"}
-	iIngressPoint                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressPoint"}
-	i_IngressPointARecord                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressPointARecord"}
-	i_IngressPointArn                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressPointArn"}
-	iIngressPointAuthConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressPointAuthConfiguration"}
-	iIngressPointConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressPointConfiguration"}
-	i_IngressPointId                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressPointId"}
-	i_IngressPointName                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressPointName"}
-	iIngressPointPasswordConfiguration       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressPointPasswordConfiguration"}
-	i_IngressPointsList                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressPointsList"}
-	iIngressPointStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressPointStatus"}
-	iIngressPointStatusToUpdate              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressPointStatusToUpdate"}
-	iIngressPointType                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressPointType"}
-	iIngressStringEmailAttribute             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressStringEmailAttribute"}
-	iIngressStringExpression                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressStringExpression"}
-	iIngressStringOperator                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressStringOperator"}
-	iIngressStringToEvaluate                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressStringToEvaluate"}
-	iIngressTlsAttribute                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressTlsAttribute"}
-	iIngressTlsProtocolAttribute             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressTlsProtocolAttribute"}
-	iIngressTlsProtocolExpression            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressTlsProtocolExpression"}
-	iIngressTlsProtocolOperator              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressTlsProtocolOperator"}
-	iIngressTlsProtocolToEvaluate            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IngressTlsProtocolToEvaluate"}
-	iInvokeLambdaAction                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "InvokeLambdaAction"}
-	iIpType                                  = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "IpType"}
-	i_Ipv4Cidr                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Ipv4Cidr"}
-	i_Ipv4Cidrs                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Ipv4Cidrs"}
-	i_Ipv6Cidr                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Ipv6Cidr"}
-	i_Ipv6Cidrs                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Ipv6Cidrs"}
-	i_JobId                                  = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "JobId"}
-	i_JobItemsCount                          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "JobItemsCount"}
-	i_JobName                                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "JobName"}
-	i_KmsKeyArn                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "KmsKeyArn"}
-	i_KmsKeyId                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "KmsKeyId"}
-	i_LambdaFunctionArn                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "LambdaFunctionArn"}
-	iLambdaInvocationType                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "LambdaInvocationType"}
-	i_LambdaRetryTimeMinutes                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "LambdaRetryTimeMinutes"}
-	iMailFrom                                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "MailFrom"}
-	i_MaxMessageSizeBytes                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "MaxMessageSizeBytes"}
-	iMessageBody                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "MessageBody"}
-	iMetadata                                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Metadata"}
-	i_MimeHeaderAttribute                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "MimeHeaderAttribute"}
-	i_NameOrArn                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "NameOrArn"}
-	iNetworkConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "NetworkConfiguration"}
-	iNoAuthentication                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "NoAuthentication"}
-	i_PageSize                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "PageSize"}
-	i_PaginationToken                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "PaginationToken"}
-	iPolicyCondition                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "PolicyCondition"}
-	i_PolicyConditions                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "PolicyConditions"}
-	iPolicyStatement                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "PolicyStatement"}
-	i_PolicyStatementList                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "PolicyStatementList"}
-	i_PreSignedUrl                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "PreSignedUrl"}
-	iPrivateNetworkConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "PrivateNetworkConfiguration"}
-	iPublicNetworkConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "PublicNetworkConfiguration"}
-	i_QBusinessApplicationId                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "QBusinessApplicationId"}
-	i_QBusinessIndexId                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "QBusinessIndexId"}
-	i_Recipients                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Recipients"}
-	iRelay                                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Relay"}
-	iRelayAction                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RelayAction"}
-	i_RelayArn                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RelayArn"}
-	iRelayAuthentication                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RelayAuthentication"}
-	i_RelayId                                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RelayId"}
-	i_RelayName                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RelayName"}
-	i_Relays                                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Relays"}
-	i_RelayServerName                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RelayServerName"}
-	i_RelayServerPort                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RelayServerPort"}
-	iReplaceRecipientAction                  = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ReplaceRecipientAction"}
-	iResourceNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ResourceNotFoundException"}
-	i_ResultField                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ResultField"}
-	iRetentionPeriod                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RetentionPeriod"}
-	iRow                                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Row"}
-	i_RowsList                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RowsList"}
-	iRule                                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Rule"}
-	iRuleAction                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleAction"}
-	i_RuleActions                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleActions"}
-	i_RuleAddressListArnList                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleAddressListArnList"}
-	iRuleAddressListEmailAttribute           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleAddressListEmailAttribute"}
-	iRuleBooleanEmailAttribute               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleBooleanEmailAttribute"}
-	iRuleBooleanExpression                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleBooleanExpression"}
-	iRuleBooleanOperator                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleBooleanOperator"}
-	iRuleBooleanToEvaluate                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleBooleanToEvaluate"}
-	iRuleClientCertificateAttribute          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleClientCertificateAttribute"}
-	iRuleCondition                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleCondition"}
-	i_RuleConditions                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleConditions"}
-	iRuleDmarcExpression                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleDmarcExpression"}
-	iRuleDmarcOperator                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleDmarcOperator"}
-	iRuleDmarcPolicy                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleDmarcPolicy"}
-	i_RuleDmarcValueList                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleDmarcValueList"}
-	iRuleIpEmailAttribute                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleIpEmailAttribute"}
-	iRuleIpExpression                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleIpExpression"}
-	iRuleIpOperator                          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleIpOperator"}
-	i_RuleIpStringValue                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleIpStringValue"}
-	iRuleIpToEvaluate                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleIpToEvaluate"}
-	i_RuleIpValueList                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleIpValueList"}
-	iRuleIsInAddressList                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleIsInAddressList"}
-	i_RuleName                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleName"}
-	iRuleNumberEmailAttribute                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleNumberEmailAttribute"}
-	iRuleNumberExpression                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleNumberExpression"}
-	iRuleNumberOperator                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleNumberOperator"}
-	iRuleNumberToEvaluate                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleNumberToEvaluate"}
-	i_Rules                                  = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Rules"}
-	iRuleSet                                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleSet"}
-	i_RuleSetArn                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleSetArn"}
-	i_RuleSetId                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleSetId"}
-	i_RuleSetName                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleSetName"}
-	i_RuleSets                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleSets"}
-	iRuleStringEmailAttribute                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleStringEmailAttribute"}
-	iRuleStringExpression                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleStringExpression"}
-	i_RuleStringList                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleStringList"}
-	iRuleStringOperator                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleStringOperator"}
-	iRuleStringToEvaluate                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleStringToEvaluate"}
-	i_RuleStringValue                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleStringValue"}
-	iRuleVerdict                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleVerdict"}
-	iRuleVerdictAttribute                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleVerdictAttribute"}
-	iRuleVerdictExpression                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleVerdictExpression"}
-	iRuleVerdictOperator                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleVerdictOperator"}
-	iRuleVerdictToEvaluate                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleVerdictToEvaluate"}
-	i_RuleVerdictValueList                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RuleVerdictValueList"}
-	iS3Action                                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "S3Action"}
-	i_S3Bucket                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "S3Bucket"}
-	iS3ExportDestinationConfiguration        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "S3ExportDestinationConfiguration"}
-	i_S3Location                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "S3Location"}
-	i_S3Prefix                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "S3Prefix"}
-	i_S3PresignedURL                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "S3PresignedURL"}
-	iSavedAddress                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SavedAddress"}
-	i_SavedAddresses                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SavedAddresses"}
-	i_SearchId                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SearchId"}
-	i_SearchMaxResults                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SearchMaxResults"}
-	iSearchState                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SearchState"}
-	iSearchStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SearchStatus"}
-	iSearchSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SearchSummary"}
-	i_SearchSummaryList                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SearchSummaryList"}
-	i_SecretArn                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SecretArn"}
-	iSendAction                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SendAction"}
-	i_SenderIpAddress                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SenderIpAddress"}
-	iServiceQuotaExceededException           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ServiceQuotaExceededException"}
-	i_SmtpPassword                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SmtpPassword"}
-	i_SmtpReplyCode                          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SmtpReplyCode"}
-	iSnsAction                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SnsAction"}
-	iSnsNotificationEncoding                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SnsNotificationEncoding"}
-	iSnsNotificationPayloadType              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SnsNotificationPayloadType"}
-	i_SnsTopicArn                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "SnsTopicArn"}
-	i_StatusCode                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StatusCode"}
-	i_StringList                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StringList"}
-	i_StringValue                            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StringValue"}
-	i_StringValueList                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StringValueList"}
-	iTag                                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "Tag"}
-	i_TaggableResourceArn                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TaggableResourceArn"}
-	i_TagKey                                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TagKey"}
-	i_TagKeyList                             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TagKeyList"}
-	i_TagList                                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TagList"}
-	i_TagValue                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TagValue"}
-	iThrottlingException                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ThrottlingException"}
-	iTlsAuthConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TlsAuthConfiguration"}
-	iTlsPolicy                               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TlsPolicy"}
-	iTrafficPolicy                           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TrafficPolicy"}
-	i_TrafficPolicyArn                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TrafficPolicyArn"}
-	i_TrafficPolicyId                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TrafficPolicyId"}
-	i_TrafficPolicyList                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TrafficPolicyList"}
-	i_TrafficPolicyName                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TrafficPolicyName"}
-	iTrustStore                              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TrustStore"}
-	iTrustStoreResponseOption                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TrustStoreResponseOption"}
-	iValidationException                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ValidationException"}
-	i_VpcEndpointId                          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "VpcEndpointId"}
-	iCreateAddonInstanceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateAddonInstanceRequest"}
-	iCreateAddonInstanceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateAddonInstanceResponse"}
-	iCreateAddonSubscriptionRequest          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateAddonSubscriptionRequest"}
-	iCreateAddonSubscriptionResponse         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateAddonSubscriptionResponse"}
-	iCreateAddressListImportJobRequest       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateAddressListImportJobRequest"}
-	iCreateAddressListImportJobResponse      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateAddressListImportJobResponse"}
-	iCreateAddressListRequest                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateAddressListRequest"}
-	iCreateAddressListResponse               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateAddressListResponse"}
-	iCreateArchiveRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateArchiveRequest"}
-	iCreateArchiveResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateArchiveResponse"}
-	iCreateIngressPointRequest               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateIngressPointRequest"}
-	iCreateIngressPointResponse              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateIngressPointResponse"}
-	iCreateRelayRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateRelayRequest"}
-	iCreateRelayResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateRelayResponse"}
-	iCreateRuleSetRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateRuleSetRequest"}
-	iCreateRuleSetResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateRuleSetResponse"}
-	iCreateTrafficPolicyRequest              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateTrafficPolicyRequest"}
-	iCreateTrafficPolicyResponse             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "CreateTrafficPolicyResponse"}
-	iDeleteAddonInstanceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteAddonInstanceRequest"}
-	iDeleteAddonInstanceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteAddonInstanceResponse"}
-	iDeleteAddonSubscriptionRequest          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteAddonSubscriptionRequest"}
-	iDeleteAddonSubscriptionResponse         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteAddonSubscriptionResponse"}
-	iDeleteAddressListRequest                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteAddressListRequest"}
-	iDeleteAddressListResponse               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteAddressListResponse"}
-	iDeleteArchiveRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteArchiveRequest"}
-	iDeleteArchiveResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteArchiveResponse"}
-	iDeleteIngressPointRequest               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteIngressPointRequest"}
-	iDeleteIngressPointResponse              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteIngressPointResponse"}
-	iDeleteRelayRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteRelayRequest"}
-	iDeleteRelayResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteRelayResponse"}
-	iDeleteRuleSetRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteRuleSetRequest"}
-	iDeleteRuleSetResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteRuleSetResponse"}
-	iDeleteTrafficPolicyRequest              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteTrafficPolicyRequest"}
-	iDeleteTrafficPolicyResponse             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeleteTrafficPolicyResponse"}
-	iDeregisterMemberFromAddressListRequest  = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeregisterMemberFromAddressListRequest"}
-	iDeregisterMemberFromAddressListResponse = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "DeregisterMemberFromAddressListResponse"}
-	iGetAddonInstanceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetAddonInstanceRequest"}
-	iGetAddonInstanceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetAddonInstanceResponse"}
-	iGetAddonSubscriptionRequest             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetAddonSubscriptionRequest"}
-	iGetAddonSubscriptionResponse            = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetAddonSubscriptionResponse"}
-	iGetAddressListImportJobRequest          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetAddressListImportJobRequest"}
-	iGetAddressListImportJobResponse         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetAddressListImportJobResponse"}
-	iGetAddressListRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetAddressListRequest"}
-	iGetAddressListResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetAddressListResponse"}
-	iGetArchiveExportRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveExportRequest"}
-	iGetArchiveExportResponse                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveExportResponse"}
-	iGetArchiveRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveRequest"}
-	iGetArchiveMessageContentRequest         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveMessageContentRequest"}
-	iGetArchiveMessageContentResponse        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveMessageContentResponse"}
-	iGetArchiveMessageRequest                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveMessageRequest"}
-	iGetArchiveMessageResponse               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveMessageResponse"}
-	iGetArchiveResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveResponse"}
-	iGetArchiveSearchRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveSearchRequest"}
-	iGetArchiveSearchResponse                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveSearchResponse"}
-	iGetArchiveSearchResultsRequest          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveSearchResultsRequest"}
-	iGetArchiveSearchResultsResponse         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetArchiveSearchResultsResponse"}
-	iGetIngressPointRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetIngressPointRequest"}
-	iGetIngressPointResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetIngressPointResponse"}
-	iGetMemberOfAddressListRequest           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetMemberOfAddressListRequest"}
-	iGetMemberOfAddressListResponse          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetMemberOfAddressListResponse"}
-	iGetRelayRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetRelayRequest"}
-	iGetRelayResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetRelayResponse"}
-	iGetRuleSetRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetRuleSetRequest"}
-	iGetRuleSetResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetRuleSetResponse"}
-	iGetTrafficPolicyRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetTrafficPolicyRequest"}
-	iGetTrafficPolicyResponse                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "GetTrafficPolicyResponse"}
-	iListAddonInstancesRequest               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListAddonInstancesRequest"}
-	iListAddonInstancesResponse              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListAddonInstancesResponse"}
-	iListAddonSubscriptionsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListAddonSubscriptionsRequest"}
-	iListAddonSubscriptionsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListAddonSubscriptionsResponse"}
-	iListAddressListImportJobsRequest        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListAddressListImportJobsRequest"}
-	iListAddressListImportJobsResponse       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListAddressListImportJobsResponse"}
-	iListAddressListsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListAddressListsRequest"}
-	iListAddressListsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListAddressListsResponse"}
-	iListArchiveExportsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListArchiveExportsRequest"}
-	iListArchiveExportsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListArchiveExportsResponse"}
-	iListArchiveSearchesRequest              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListArchiveSearchesRequest"}
-	iListArchiveSearchesResponse             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListArchiveSearchesResponse"}
-	iListArchivesRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListArchivesRequest"}
-	iListArchivesResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListArchivesResponse"}
-	iListIngressPointsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListIngressPointsRequest"}
-	iListIngressPointsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListIngressPointsResponse"}
-	iListMembersOfAddressListRequest         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListMembersOfAddressListRequest"}
-	iListMembersOfAddressListResponse        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListMembersOfAddressListResponse"}
-	iListRelaysRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListRelaysRequest"}
-	iListRelaysResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListRelaysResponse"}
-	iListRuleSetsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListRuleSetsRequest"}
-	iListRuleSetsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListRuleSetsResponse"}
-	iListTagsForResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListTagsForResourceResponse"}
-	iListTrafficPoliciesRequest              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListTrafficPoliciesRequest"}
-	iListTrafficPoliciesResponse             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "ListTrafficPoliciesResponse"}
-	iRegisterMemberToAddressListRequest      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RegisterMemberToAddressListRequest"}
-	iRegisterMemberToAddressListResponse     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "RegisterMemberToAddressListResponse"}
-	iStartAddressListImportJobRequest        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StartAddressListImportJobRequest"}
-	iStartAddressListImportJobResponse       = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StartAddressListImportJobResponse"}
-	iStartArchiveExportRequest               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StartArchiveExportRequest"}
-	iStartArchiveExportResponse              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StartArchiveExportResponse"}
-	iStartArchiveSearchRequest               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StartArchiveSearchRequest"}
-	iStartArchiveSearchResponse              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StartArchiveSearchResponse"}
-	iStopAddressListImportJobRequest         = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StopAddressListImportJobRequest"}
-	iStopAddressListImportJobResponse        = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StopAddressListImportJobResponse"}
-	iStopArchiveExportRequest                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StopArchiveExportRequest"}
-	iStopArchiveExportResponse               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StopArchiveExportResponse"}
-	iStopArchiveSearchRequest                = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StopArchiveSearchRequest"}
-	iStopArchiveSearchResponse               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "StopArchiveSearchResponse"}
-	iTagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TagResourceRequest"}
-	iTagResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "TagResourceResponse"}
-	iUntagResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UntagResourceResponse"}
-	iUpdateArchiveRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UpdateArchiveRequest"}
-	iUpdateArchiveResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UpdateArchiveResponse"}
-	iUpdateIngressPointRequest               = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UpdateIngressPointRequest"}
-	iUpdateIngressPointResponse              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UpdateIngressPointResponse"}
-	iUpdateRelayRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UpdateRelayRequest"}
-	iUpdateRelayResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UpdateRelayResponse"}
-	iUpdateRuleSetRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UpdateRuleSetRequest"}
-	iUpdateRuleSetResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UpdateRuleSetResponse"}
-	iUpdateTrafficPolicyRequest              = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UpdateTrafficPolicyRequest"}
-	iUpdateTrafficPolicyResponse             = smithy.ShapeName{Namespace: "com.amazonaws.mailmanager", Name: "UpdateTrafficPolicyResponse"}
-	pUnit                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pString                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pBoolean                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pDouble                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pInteger                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAcceptAction = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptAction_ALLOW, &sAcceptAction_DENY}}
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mActionFailurePolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sActionFailurePolicy_CONTINUE, &sActionFailurePolicy_DROP}}
-var mAddHeaderAction = smithy.SchemaMembers{List: []*smithy.Schema{&sAddHeaderAction_HeaderName, &sAddHeaderAction_HeaderValue}}
-var mAddonInstance = smithy.SchemaMembers{List: []*smithy.Schema{&sAddonInstance_AddonInstanceId, &sAddonInstance_AddonSubscriptionId, &sAddonInstance_AddonName, &sAddonInstance_AddonInstanceArn, &sAddonInstance_CreatedTimestamp}}
-var m_AddonInstances = smithy.SchemaMembers{List: []*smithy.Schema{&s_AddonInstances_member}}
-var mAddonSubscription = smithy.SchemaMembers{List: []*smithy.Schema{&sAddonSubscription_AddonSubscriptionId, &sAddonSubscription_AddonName, &sAddonSubscription_AddonSubscriptionArn, &sAddonSubscription_CreatedTimestamp}}
-var m_AddonSubscriptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_AddonSubscriptions_member}}
-var mAddressFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sAddressFilter_AddressPrefix}}
-var mAddressList = smithy.SchemaMembers{List: []*smithy.Schema{&sAddressList_AddressListId, &sAddressList_AddressListArn, &sAddressList_AddressListName, &sAddressList_CreatedTimestamp, &sAddressList_LastUpdatedTimestamp}}
-var m_AddressLists = smithy.SchemaMembers{List: []*smithy.Schema{&s_AddressLists_member}}
-var mAnalysis = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalysis_Analyzer, &sAnalysis_ResultField}}
-var mArchive = smithy.SchemaMembers{List: []*smithy.Schema{&sArchive_ArchiveId, &sArchive_ArchiveName, &sArchive_ArchiveState, &sArchive_LastUpdatedTimestamp}}
-var mArchiveAction = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveAction_ActionFailurePolicy, &sArchiveAction_TargetArchive}}
-var mArchiveBooleanEmailAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveBooleanEmailAttribute_HAS_ATTACHMENTS}}
-var mArchiveBooleanExpression = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveBooleanExpression_Evaluate, &sArchiveBooleanExpression_Operator}}
-var mArchiveBooleanOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveBooleanOperator_IS_TRUE, &sArchiveBooleanOperator_IS_FALSE}}
-var mArchiveBooleanToEvaluate = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveBooleanToEvaluate_Attribute}}
-var mArchiveFilterCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveFilterCondition_StringExpression, &sArchiveFilterCondition_BooleanExpression}}
-var m_ArchiveFilterConditions = smithy.SchemaMembers{List: []*smithy.Schema{&s_ArchiveFilterConditions_member}}
-var mArchiveFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveFilters_Include, &sArchiveFilters_Unless}}
-var mArchiveRetention = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveRetention_RetentionPeriod}}
-var m_ArchivesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ArchivesList_member}}
-var mArchiveState = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveState_ACTIVE, &sArchiveState_PENDING_DELETION}}
-var mArchiveStringEmailAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveStringEmailAttribute_TO, &sArchiveStringEmailAttribute_FROM, &sArchiveStringEmailAttribute_CC, &sArchiveStringEmailAttribute_SUBJECT, &sArchiveStringEmailAttribute_ENVELOPE_TO, &sArchiveStringEmailAttribute_ENVELOPE_FROM}}
-var mArchiveStringExpression = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveStringExpression_Evaluate, &sArchiveStringExpression_Operator, &sArchiveStringExpression_Values}}
-var mArchiveStringOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveStringOperator_CONTAINS}}
-var mArchiveStringToEvaluate = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveStringToEvaluate_Attribute}}
-var mBounceAction = smithy.SchemaMembers{List: []*smithy.Schema{&sBounceAction_ActionFailurePolicy, &sBounceAction_RoleArn, &sBounceAction_Sender, &sBounceAction_StatusCode, &sBounceAction_SmtpReplyCode, &sBounceAction_DiagnosticMessage, &sBounceAction_Message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mDeliverToMailboxAction = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliverToMailboxAction_ActionFailurePolicy, &sDeliverToMailboxAction_MailboxArn, &sDeliverToMailboxAction_RoleArn}}
-var mDeliverToQBusinessAction = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliverToQBusinessAction_ActionFailurePolicy, &sDeliverToQBusinessAction_ApplicationId, &sDeliverToQBusinessAction_IndexId, &sDeliverToQBusinessAction_RoleArn}}
-var m_EmailReceivedHeadersList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EmailReceivedHeadersList_member}}
-var mEnvelope = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvelope_Helo, &sEnvelope_From, &sEnvelope_To}}
-var mExportDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sExportDestinationConfiguration_S3}}
-var mExportState = smithy.SchemaMembers{List: []*smithy.Schema{&sExportState_QUEUED, &sExportState_PREPROCESSING, &sExportState_PROCESSING, &sExportState_COMPLETED, &sExportState_FAILED, &sExportState_CANCELLED}}
-var mExportStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sExportStatus_SubmissionTimestamp, &sExportStatus_CompletionTimestamp, &sExportStatus_State, &sExportStatus_ErrorMessage}}
-var mExportSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sExportSummary_ExportId, &sExportSummary_Status}}
-var m_ExportSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExportSummaryList_member}}
-var mImportDataFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sImportDataFormat_ImportDataType}}
-var mImportDataType = smithy.SchemaMembers{List: []*smithy.Schema{&sImportDataType_CSV, &sImportDataType_JSON}}
-var mImportJob = smithy.SchemaMembers{List: []*smithy.Schema{&sImportJob_JobId, &sImportJob_Name, &sImportJob_Status, &sImportJob_PreSignedUrl, &sImportJob_ImportedItemsCount, &sImportJob_FailedItemsCount, &sImportJob_ImportDataFormat, &sImportJob_AddressListId, &sImportJob_CreatedTimestamp, &sImportJob_StartTimestamp, &sImportJob_CompletedTimestamp, &sImportJob_Error}, Hash: &hImportJob}
-var m_ImportJobs = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImportJobs_member}}
-var mImportJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sImportJobStatus_CREATED, &sImportJobStatus_PROCESSING, &sImportJobStatus_COMPLETED, &sImportJobStatus_FAILED, &sImportJobStatus_STOPPED}}
-var m_IngressAddressListArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IngressAddressListArnList_member}}
-var mIngressAddressListEmailAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressAddressListEmailAttribute_RECIPIENT}}
-var mIngressAnalysis = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressAnalysis_Analyzer, &sIngressAnalysis_ResultField}}
-var mIngressBooleanExpression = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressBooleanExpression_Evaluate, &sIngressBooleanExpression_Operator}}
-var mIngressBooleanOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressBooleanOperator_IS_TRUE, &sIngressBooleanOperator_IS_FALSE}}
-var mIngressBooleanToEvaluate = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressBooleanToEvaluate_Analysis, &sIngressBooleanToEvaluate_IsInAddressList}}
-var mIngressIpOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressIpOperator_CIDR_MATCHES, &sIngressIpOperator_NOT_CIDR_MATCHES}}
-var mIngressIpToEvaluate = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressIpToEvaluate_Attribute}}
-var mIngressIpv4Attribute = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressIpv4Attribute_SENDER_IP}}
-var mIngressIpv4Expression = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressIpv4Expression_Evaluate, &sIngressIpv4Expression_Operator, &sIngressIpv4Expression_Values}}
-var mIngressIpv6Attribute = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressIpv6Attribute_SENDER_IPV6}}
-var mIngressIpv6Expression = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressIpv6Expression_Evaluate, &sIngressIpv6Expression_Operator, &sIngressIpv6Expression_Values}}
-var mIngressIpv6ToEvaluate = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressIpv6ToEvaluate_Attribute}}
-var mIngressIsInAddressList = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressIsInAddressList_Attribute, &sIngressIsInAddressList_AddressLists}}
-var mIngressPoint = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressPoint_IngressPointName, &sIngressPoint_IngressPointId, &sIngressPoint_Status, &sIngressPoint_Type, &sIngressPoint_ARecord}}
-var mIngressPointAuthConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressPointAuthConfiguration_IngressPointPasswordConfiguration, &sIngressPointAuthConfiguration_SecretArn, &sIngressPointAuthConfiguration_TlsAuthConfiguration}}
-var mIngressPointConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressPointConfiguration_SmtpPassword, &sIngressPointConfiguration_SecretArn, &sIngressPointConfiguration_TlsAuthConfiguration}}
-var mIngressPointPasswordConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressPointPasswordConfiguration_SmtpPasswordVersion, &sIngressPointPasswordConfiguration_PreviousSmtpPasswordVersion, &sIngressPointPasswordConfiguration_PreviousSmtpPasswordExpiryTimestamp}}
-var m_IngressPointsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IngressPointsList_member}}
-var mIngressPointStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressPointStatus_PROVISIONING, &sIngressPointStatus_DEPROVISIONING, &sIngressPointStatus_UPDATING, &sIngressPointStatus_ACTIVE, &sIngressPointStatus_CLOSED, &sIngressPointStatus_FAILED, &sIngressPointStatus_ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST}}
-var mIngressPointStatusToUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressPointStatusToUpdate_ACTIVE, &sIngressPointStatusToUpdate_CLOSED}}
-var mIngressPointType = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressPointType_OPEN, &sIngressPointType_AUTH, &sIngressPointType_MTLS}}
-var mIngressStringEmailAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressStringEmailAttribute_RECIPIENT}}
-var mIngressStringExpression = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressStringExpression_Evaluate, &sIngressStringExpression_Operator, &sIngressStringExpression_Values}}
-var mIngressStringOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressStringOperator_EQUALS, &sIngressStringOperator_NOT_EQUALS, &sIngressStringOperator_STARTS_WITH, &sIngressStringOperator_ENDS_WITH, &sIngressStringOperator_CONTAINS}}
-var mIngressStringToEvaluate = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressStringToEvaluate_Attribute, &sIngressStringToEvaluate_Analysis}}
-var mIngressTlsAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressTlsAttribute_TLS_PROTOCOL}}
-var mIngressTlsProtocolAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressTlsProtocolAttribute_TLS1_2, &sIngressTlsProtocolAttribute_TLS1_3}}
-var mIngressTlsProtocolExpression = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressTlsProtocolExpression_Evaluate, &sIngressTlsProtocolExpression_Operator, &sIngressTlsProtocolExpression_Value}}
-var mIngressTlsProtocolOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressTlsProtocolOperator_MINIMUM_TLS_VERSION, &sIngressTlsProtocolOperator_IS}}
-var mIngressTlsProtocolToEvaluate = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressTlsProtocolToEvaluate_Attribute}}
-var mInvokeLambdaAction = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeLambdaAction_ActionFailurePolicy, &sInvokeLambdaAction_FunctionArn, &sInvokeLambdaAction_InvocationType, &sInvokeLambdaAction_RoleArn, &sInvokeLambdaAction_RetryTimeMinutes}}
-var mIpType = smithy.SchemaMembers{List: []*smithy.Schema{&sIpType_IPV4, &sIpType_DUAL_STACK}}
-var m_Ipv4Cidrs = smithy.SchemaMembers{List: []*smithy.Schema{&s_Ipv4Cidrs_member}}
-var m_Ipv6Cidrs = smithy.SchemaMembers{List: []*smithy.Schema{&s_Ipv6Cidrs_member}}
-var mLambdaInvocationType = smithy.SchemaMembers{List: []*smithy.Schema{&sLambdaInvocationType_EVENT, &sLambdaInvocationType_REQUEST_RESPONSE}}
-var mMailFrom = smithy.SchemaMembers{List: []*smithy.Schema{&sMailFrom_REPLACE, &sMailFrom_PRESERVE}}
-var mMessageBody = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageBody_Text, &sMessageBody_Html, &sMessageBody_MessageMalformed}}
-var mMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sMetadata_Timestamp, &sMetadata_IngressPointId, &sMetadata_TrafficPolicyId, &sMetadata_RuleSetId, &sMetadata_SenderHostname, &sMetadata_SenderIpAddress, &sMetadata_TlsCipherSuite, &sMetadata_TlsProtocol, &sMetadata_SendingMethod, &sMetadata_SourceIdentity, &sMetadata_SendingPool, &sMetadata_ConfigurationSet, &sMetadata_SourceArn}, Hash: &hMetadata}
-var mNetworkConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConfiguration_PublicNetworkConfiguration, &sNetworkConfiguration_PrivateNetworkConfiguration}}
-var mPolicyCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyCondition_StringExpression, &sPolicyCondition_IpExpression, &sPolicyCondition_Ipv6Expression, &sPolicyCondition_TlsExpression, &sPolicyCondition_BooleanExpression}}
-var m_PolicyConditions = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyConditions_member}}
-var mPolicyStatement = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyStatement_Conditions, &sPolicyStatement_Action}}
-var m_PolicyStatementList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyStatementList_member}}
-var mPrivateNetworkConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPrivateNetworkConfiguration_VpcEndpointId}}
-var mPublicNetworkConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPublicNetworkConfiguration_IpType}}
-var m_Recipients = smithy.SchemaMembers{List: []*smithy.Schema{&s_Recipients_member}}
-var mRelay = smithy.SchemaMembers{List: []*smithy.Schema{&sRelay_RelayId, &sRelay_RelayName, &sRelay_LastModifiedTimestamp}}
-var mRelayAction = smithy.SchemaMembers{List: []*smithy.Schema{&sRelayAction_ActionFailurePolicy, &sRelayAction_Relay, &sRelayAction_MailFrom}}
-var mRelayAuthentication = smithy.SchemaMembers{List: []*smithy.Schema{&sRelayAuthentication_SecretArn, &sRelayAuthentication_NoAuthentication}}
-var m_Relays = smithy.SchemaMembers{List: []*smithy.Schema{&s_Relays_member}}
-var mReplaceRecipientAction = smithy.SchemaMembers{List: []*smithy.Schema{&sReplaceRecipientAction_ReplaceWith}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mRetentionPeriod = smithy.SchemaMembers{List: []*smithy.Schema{&sRetentionPeriod_THREE_MONTHS, &sRetentionPeriod_SIX_MONTHS, &sRetentionPeriod_NINE_MONTHS, &sRetentionPeriod_ONE_YEAR, &sRetentionPeriod_EIGHTEEN_MONTHS, &sRetentionPeriod_TWO_YEARS, &sRetentionPeriod_THIRTY_MONTHS, &sRetentionPeriod_THREE_YEARS, &sRetentionPeriod_FOUR_YEARS, &sRetentionPeriod_FIVE_YEARS, &sRetentionPeriod_SIX_YEARS, &sRetentionPeriod_SEVEN_YEARS, &sRetentionPeriod_EIGHT_YEARS, &sRetentionPeriod_NINE_YEARS, &sRetentionPeriod_TEN_YEARS, &sRetentionPeriod_PERMANENT}, Hash: &hRetentionPeriod}
-var mRow = smithy.SchemaMembers{List: []*smithy.Schema{&sRow_ArchivedMessageId, &sRow_ReceivedTimestamp, &sRow_Date, &sRow_To, &sRow_From, &sRow_Cc, &sRow_Subject, &sRow_MessageId, &sRow_HasAttachments, &sRow_ReceivedHeaders, &sRow_InReplyTo, &sRow_XMailer, &sRow_XOriginalMailer, &sRow_XPriority, &sRow_IngressPointId, &sRow_SenderHostname, &sRow_SenderIpAddress, &sRow_Envelope, &sRow_SourceArn}, Hash: &hRow}
-var m_RowsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RowsList_member}}
-var mRule = smithy.SchemaMembers{List: []*smithy.Schema{&sRule_Name, &sRule_Conditions, &sRule_Unless, &sRule_Actions}}
-var mRuleAction = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleAction_Drop, &sRuleAction_Relay, &sRuleAction_Archive, &sRuleAction_WriteToS3, &sRuleAction_Send, &sRuleAction_AddHeader, &sRuleAction_ReplaceRecipient, &sRuleAction_DeliverToMailbox, &sRuleAction_DeliverToQBusiness, &sRuleAction_PublishToSns, &sRuleAction_Bounce, &sRuleAction_InvokeLambda}, Hash: &hRuleAction}
-var m_RuleActions = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleActions_member}}
-var m_RuleAddressListArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleAddressListArnList_member}}
-var mRuleAddressListEmailAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleAddressListEmailAttribute_RECIPIENT, &sRuleAddressListEmailAttribute_MAIL_FROM, &sRuleAddressListEmailAttribute_SENDER, &sRuleAddressListEmailAttribute_FROM, &sRuleAddressListEmailAttribute_TO, &sRuleAddressListEmailAttribute_CC}}
-var mRuleBooleanEmailAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleBooleanEmailAttribute_READ_RECEIPT_REQUESTED, &sRuleBooleanEmailAttribute_TLS, &sRuleBooleanEmailAttribute_TLS_WRAPPED}}
-var mRuleBooleanExpression = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleBooleanExpression_Evaluate, &sRuleBooleanExpression_Operator}}
-var mRuleBooleanOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleBooleanOperator_IS_TRUE, &sRuleBooleanOperator_IS_FALSE}}
-var mRuleBooleanToEvaluate = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleBooleanToEvaluate_Attribute, &sRuleBooleanToEvaluate_Analysis, &sRuleBooleanToEvaluate_IsInAddressList}}
-var mRuleClientCertificateAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleClientCertificateAttribute_CN, &sRuleClientCertificateAttribute_SAN_RFC822_NAME, &sRuleClientCertificateAttribute_SAN_DNS_NAME, &sRuleClientCertificateAttribute_SAN_DIRECTORY_NAME, &sRuleClientCertificateAttribute_SAN_UNIFORM_RESOURCE_IDENTIFIER, &sRuleClientCertificateAttribute_SAN_IP_ADDRESS, &sRuleClientCertificateAttribute_SAN_REGISTERED_ID, &sRuleClientCertificateAttribute_SERIAL_NUMBER}}
-var mRuleCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleCondition_BooleanExpression, &sRuleCondition_StringExpression, &sRuleCondition_NumberExpression, &sRuleCondition_IpExpression, &sRuleCondition_VerdictExpression, &sRuleCondition_DmarcExpression}}
-var m_RuleConditions = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleConditions_member}}
-var mRuleDmarcExpression = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleDmarcExpression_Operator, &sRuleDmarcExpression_Values}}
-var mRuleDmarcOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleDmarcOperator_EQUALS, &sRuleDmarcOperator_NOT_EQUALS}}
-var mRuleDmarcPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleDmarcPolicy_NONE, &sRuleDmarcPolicy_QUARANTINE, &sRuleDmarcPolicy_REJECT}}
-var m_RuleDmarcValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleDmarcValueList_member}}
-var mRuleIpEmailAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleIpEmailAttribute_SOURCE_IP}}
-var mRuleIpExpression = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleIpExpression_Evaluate, &sRuleIpExpression_Operator, &sRuleIpExpression_Values}}
-var mRuleIpOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleIpOperator_CIDR_MATCHES, &sRuleIpOperator_NOT_CIDR_MATCHES}}
-var mRuleIpToEvaluate = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleIpToEvaluate_Attribute}}
-var m_RuleIpValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleIpValueList_member}}
-var mRuleIsInAddressList = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleIsInAddressList_Attribute, &sRuleIsInAddressList_AddressLists}}
-var mRuleNumberEmailAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleNumberEmailAttribute_MESSAGE_SIZE}}
-var mRuleNumberExpression = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleNumberExpression_Evaluate, &sRuleNumberExpression_Operator, &sRuleNumberExpression_Value}}
-var mRuleNumberOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleNumberOperator_EQUALS, &sRuleNumberOperator_NOT_EQUALS, &sRuleNumberOperator_LESS_THAN, &sRuleNumberOperator_GREATER_THAN, &sRuleNumberOperator_LESS_THAN_OR_EQUAL, &sRuleNumberOperator_GREATER_THAN_OR_EQUAL}}
-var mRuleNumberToEvaluate = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleNumberToEvaluate_Attribute}}
-var m_Rules = smithy.SchemaMembers{List: []*smithy.Schema{&s_Rules_member}}
-var mRuleSet = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleSet_RuleSetId, &sRuleSet_RuleSetName, &sRuleSet_LastModificationDate}}
-var m_RuleSets = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleSets_member}}
-var mRuleStringEmailAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleStringEmailAttribute_MAIL_FROM, &sRuleStringEmailAttribute_HELO, &sRuleStringEmailAttribute_RECIPIENT, &sRuleStringEmailAttribute_SENDER, &sRuleStringEmailAttribute_FROM, &sRuleStringEmailAttribute_SUBJECT, &sRuleStringEmailAttribute_TO, &sRuleStringEmailAttribute_CC}}
-var mRuleStringExpression = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleStringExpression_Evaluate, &sRuleStringExpression_Operator, &sRuleStringExpression_Values}}
-var m_RuleStringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleStringList_member}}
-var mRuleStringOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleStringOperator_EQUALS, &sRuleStringOperator_NOT_EQUALS, &sRuleStringOperator_STARTS_WITH, &sRuleStringOperator_ENDS_WITH, &sRuleStringOperator_CONTAINS}}
-var mRuleStringToEvaluate = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleStringToEvaluate_Attribute, &sRuleStringToEvaluate_MimeHeaderAttribute, &sRuleStringToEvaluate_Analysis, &sRuleStringToEvaluate_ClientCertificateAttribute}}
-var mRuleVerdict = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleVerdict_PASS, &sRuleVerdict_FAIL, &sRuleVerdict_GRAY, &sRuleVerdict_PROCESSING_FAILED}}
-var mRuleVerdictAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleVerdictAttribute_SPF, &sRuleVerdictAttribute_DKIM}}
-var mRuleVerdictExpression = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleVerdictExpression_Evaluate, &sRuleVerdictExpression_Operator, &sRuleVerdictExpression_Values}}
-var mRuleVerdictOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleVerdictOperator_EQUALS, &sRuleVerdictOperator_NOT_EQUALS}}
-var mRuleVerdictToEvaluate = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleVerdictToEvaluate_Attribute, &sRuleVerdictToEvaluate_Analysis}}
-var m_RuleVerdictValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleVerdictValueList_member}}
-var mS3Action = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Action_ActionFailurePolicy, &sS3Action_RoleArn, &sS3Action_S3Bucket, &sS3Action_S3Prefix, &sS3Action_S3SseKmsKeyId}}
-var mS3ExportDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sS3ExportDestinationConfiguration_S3Location}}
-var mSavedAddress = smithy.SchemaMembers{List: []*smithy.Schema{&sSavedAddress_Address, &sSavedAddress_CreatedTimestamp}}
-var m_SavedAddresses = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavedAddresses_member}}
-var mSearchState = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchState_QUEUED, &sSearchState_RUNNING, &sSearchState_COMPLETED, &sSearchState_FAILED, &sSearchState_CANCELLED}}
-var mSearchStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchStatus_SubmissionTimestamp, &sSearchStatus_CompletionTimestamp, &sSearchStatus_State, &sSearchStatus_ErrorMessage}}
-var mSearchSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchSummary_SearchId, &sSearchSummary_Status}}
-var m_SearchSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchSummaryList_member}}
-var mSendAction = smithy.SchemaMembers{List: []*smithy.Schema{&sSendAction_ActionFailurePolicy, &sSendAction_RoleArn}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mSnsAction = smithy.SchemaMembers{List: []*smithy.Schema{&sSnsAction_ActionFailurePolicy, &sSnsAction_TopicArn, &sSnsAction_RoleArn, &sSnsAction_Encoding, &sSnsAction_PayloadType}}
-var mSnsNotificationEncoding = smithy.SchemaMembers{List: []*smithy.Schema{&sSnsNotificationEncoding_UTF_8, &sSnsNotificationEncoding_BASE64}}
-var mSnsNotificationPayloadType = smithy.SchemaMembers{List: []*smithy.Schema{&sSnsNotificationPayloadType_HEADERS, &sSnsNotificationPayloadType_CONTENT}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var m_StringValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringValueList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mTlsAuthConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sTlsAuthConfiguration_TrustStore}}
-var mTlsPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sTlsPolicy_REQUIRED, &sTlsPolicy_OPTIONAL, &sTlsPolicy_FIPS}}
-var mTrafficPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sTrafficPolicy_TrafficPolicyName, &sTrafficPolicy_TrafficPolicyId, &sTrafficPolicy_DefaultAction}}
-var m_TrafficPolicyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrafficPolicyList_member}}
-var mTrustStore = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustStore_CAContent, &sTrustStore_CrlContent, &sTrustStore_KmsKeyArn}}
-var mTrustStoreResponseOption = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustStoreResponseOption_EXCLUDE, &sTrustStoreResponseOption_INCLUDE}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mCreateAddonInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAddonInstanceRequest_ClientToken, &sCreateAddonInstanceRequest_AddonSubscriptionId, &sCreateAddonInstanceRequest_Tags}}
-var mCreateAddonInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAddonInstanceResponse_AddonInstanceId}}
-var mCreateAddonSubscriptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAddonSubscriptionRequest_ClientToken, &sCreateAddonSubscriptionRequest_AddonName, &sCreateAddonSubscriptionRequest_Tags}}
-var mCreateAddonSubscriptionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAddonSubscriptionResponse_AddonSubscriptionId}}
-var mCreateAddressListImportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAddressListImportJobRequest_ClientToken, &sCreateAddressListImportJobRequest_AddressListId, &sCreateAddressListImportJobRequest_Name, &sCreateAddressListImportJobRequest_ImportDataFormat}}
-var mCreateAddressListImportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAddressListImportJobResponse_JobId, &sCreateAddressListImportJobResponse_PreSignedUrl}}
-var mCreateAddressListRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAddressListRequest_ClientToken, &sCreateAddressListRequest_AddressListName, &sCreateAddressListRequest_Tags}}
-var mCreateAddressListResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAddressListResponse_AddressListId}}
-var mCreateArchiveRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateArchiveRequest_ClientToken, &sCreateArchiveRequest_ArchiveName, &sCreateArchiveRequest_Retention, &sCreateArchiveRequest_KmsKeyArn, &sCreateArchiveRequest_Tags}}
-var mCreateArchiveResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateArchiveResponse_ArchiveId}}
-var mCreateIngressPointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIngressPointRequest_ClientToken, &sCreateIngressPointRequest_IngressPointName, &sCreateIngressPointRequest_Type, &sCreateIngressPointRequest_RuleSetId, &sCreateIngressPointRequest_TrafficPolicyId, &sCreateIngressPointRequest_IngressPointConfiguration, &sCreateIngressPointRequest_NetworkConfiguration, &sCreateIngressPointRequest_TlsPolicy, &sCreateIngressPointRequest_Tags}, Hash: &hCreateIngressPointRequest}
-var mCreateIngressPointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIngressPointResponse_IngressPointId}}
-var mCreateRelayRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRelayRequest_ClientToken, &sCreateRelayRequest_RelayName, &sCreateRelayRequest_ServerName, &sCreateRelayRequest_ServerPort, &sCreateRelayRequest_Authentication, &sCreateRelayRequest_Tags}}
-var mCreateRelayResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRelayResponse_RelayId}}
-var mCreateRuleSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuleSetRequest_ClientToken, &sCreateRuleSetRequest_RuleSetName, &sCreateRuleSetRequest_Rules, &sCreateRuleSetRequest_Tags}}
-var mCreateRuleSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuleSetResponse_RuleSetId}}
-var mCreateTrafficPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTrafficPolicyRequest_ClientToken, &sCreateTrafficPolicyRequest_TrafficPolicyName, &sCreateTrafficPolicyRequest_PolicyStatements, &sCreateTrafficPolicyRequest_DefaultAction, &sCreateTrafficPolicyRequest_MaxMessageSizeBytes, &sCreateTrafficPolicyRequest_Tags}}
-var mCreateTrafficPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTrafficPolicyResponse_TrafficPolicyId}}
-var mDeleteAddonInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAddonInstanceRequest_AddonInstanceId}}
-var mDeleteAddonSubscriptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAddonSubscriptionRequest_AddonSubscriptionId}}
-var mDeleteAddressListRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAddressListRequest_AddressListId}}
-var mDeleteArchiveRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteArchiveRequest_ArchiveId}}
-var mDeleteIngressPointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIngressPointRequest_IngressPointId}}
-var mDeleteRelayRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRelayRequest_RelayId}}
-var mDeleteRuleSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRuleSetRequest_RuleSetId}}
-var mDeleteTrafficPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTrafficPolicyRequest_TrafficPolicyId}}
-var mDeregisterMemberFromAddressListRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterMemberFromAddressListRequest_AddressListId, &sDeregisterMemberFromAddressListRequest_Address}}
-var mGetAddonInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAddonInstanceRequest_AddonInstanceId}}
-var mGetAddonInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAddonInstanceResponse_AddonSubscriptionId, &sGetAddonInstanceResponse_AddonName, &sGetAddonInstanceResponse_AddonInstanceArn, &sGetAddonInstanceResponse_CreatedTimestamp}}
-var mGetAddonSubscriptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAddonSubscriptionRequest_AddonSubscriptionId}}
-var mGetAddonSubscriptionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAddonSubscriptionResponse_AddonName, &sGetAddonSubscriptionResponse_AddonSubscriptionArn, &sGetAddonSubscriptionResponse_CreatedTimestamp}}
-var mGetAddressListImportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAddressListImportJobRequest_JobId}}
-var mGetAddressListImportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAddressListImportJobResponse_JobId, &sGetAddressListImportJobResponse_Name, &sGetAddressListImportJobResponse_Status, &sGetAddressListImportJobResponse_PreSignedUrl, &sGetAddressListImportJobResponse_ImportedItemsCount, &sGetAddressListImportJobResponse_FailedItemsCount, &sGetAddressListImportJobResponse_ImportDataFormat, &sGetAddressListImportJobResponse_AddressListId, &sGetAddressListImportJobResponse_CreatedTimestamp, &sGetAddressListImportJobResponse_StartTimestamp, &sGetAddressListImportJobResponse_CompletedTimestamp, &sGetAddressListImportJobResponse_Error}, Hash: &hGetAddressListImportJobResponse}
-var mGetAddressListRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAddressListRequest_AddressListId}}
-var mGetAddressListResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAddressListResponse_AddressListId, &sGetAddressListResponse_AddressListArn, &sGetAddressListResponse_AddressListName, &sGetAddressListResponse_CreatedTimestamp, &sGetAddressListResponse_LastUpdatedTimestamp}}
-var mGetArchiveExportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchiveExportRequest_ExportId}}
-var mGetArchiveExportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchiveExportResponse_ArchiveId, &sGetArchiveExportResponse_Filters, &sGetArchiveExportResponse_FromTimestamp, &sGetArchiveExportResponse_ToTimestamp, &sGetArchiveExportResponse_MaxResults, &sGetArchiveExportResponse_ExportDestinationConfiguration, &sGetArchiveExportResponse_Status}}
-var mGetArchiveRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchiveRequest_ArchiveId}}
-var mGetArchiveMessageContentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchiveMessageContentRequest_ArchivedMessageId}}
-var mGetArchiveMessageContentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchiveMessageContentResponse_Body}}
-var mGetArchiveMessageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchiveMessageRequest_ArchivedMessageId}}
-var mGetArchiveMessageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchiveMessageResponse_MessageDownloadLink, &sGetArchiveMessageResponse_Metadata, &sGetArchiveMessageResponse_Envelope}}
-var mGetArchiveResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchiveResponse_ArchiveId, &sGetArchiveResponse_ArchiveName, &sGetArchiveResponse_ArchiveArn, &sGetArchiveResponse_ArchiveState, &sGetArchiveResponse_Retention, &sGetArchiveResponse_CreatedTimestamp, &sGetArchiveResponse_LastUpdatedTimestamp, &sGetArchiveResponse_KmsKeyArn}}
-var mGetArchiveSearchRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchiveSearchRequest_SearchId}}
-var mGetArchiveSearchResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchiveSearchResponse_ArchiveId, &sGetArchiveSearchResponse_Filters, &sGetArchiveSearchResponse_FromTimestamp, &sGetArchiveSearchResponse_ToTimestamp, &sGetArchiveSearchResponse_MaxResults, &sGetArchiveSearchResponse_Status}}
-var mGetArchiveSearchResultsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchiveSearchResultsRequest_SearchId}}
-var mGetArchiveSearchResultsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArchiveSearchResultsResponse_Rows}}
-var mGetIngressPointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIngressPointRequest_IngressPointId, &sGetIngressPointRequest_IncludeTrustStoreContents}}
-var mGetIngressPointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIngressPointResponse_IngressPointId, &sGetIngressPointResponse_IngressPointName, &sGetIngressPointResponse_IngressPointArn, &sGetIngressPointResponse_Status, &sGetIngressPointResponse_Type, &sGetIngressPointResponse_ARecord, &sGetIngressPointResponse_RuleSetId, &sGetIngressPointResponse_TrafficPolicyId, &sGetIngressPointResponse_IngressPointAuthConfiguration, &sGetIngressPointResponse_NetworkConfiguration, &sGetIngressPointResponse_TlsPolicy, &sGetIngressPointResponse_CreatedTimestamp, &sGetIngressPointResponse_LastUpdatedTimestamp}, Hash: &hGetIngressPointResponse}
-var mGetMemberOfAddressListRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMemberOfAddressListRequest_AddressListId, &sGetMemberOfAddressListRequest_Address}}
-var mGetMemberOfAddressListResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMemberOfAddressListResponse_Address, &sGetMemberOfAddressListResponse_CreatedTimestamp}}
-var mGetRelayRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRelayRequest_RelayId}}
-var mGetRelayResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRelayResponse_RelayId, &sGetRelayResponse_RelayArn, &sGetRelayResponse_RelayName, &sGetRelayResponse_ServerName, &sGetRelayResponse_ServerPort, &sGetRelayResponse_Authentication, &sGetRelayResponse_CreatedTimestamp, &sGetRelayResponse_LastModifiedTimestamp}}
-var mGetRuleSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuleSetRequest_RuleSetId}}
-var mGetRuleSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuleSetResponse_RuleSetId, &sGetRuleSetResponse_RuleSetArn, &sGetRuleSetResponse_RuleSetName, &sGetRuleSetResponse_CreatedDate, &sGetRuleSetResponse_LastModificationDate, &sGetRuleSetResponse_Rules}}
-var mGetTrafficPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTrafficPolicyRequest_TrafficPolicyId}}
-var mGetTrafficPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTrafficPolicyResponse_TrafficPolicyName, &sGetTrafficPolicyResponse_TrafficPolicyId, &sGetTrafficPolicyResponse_TrafficPolicyArn, &sGetTrafficPolicyResponse_PolicyStatements, &sGetTrafficPolicyResponse_MaxMessageSizeBytes, &sGetTrafficPolicyResponse_DefaultAction, &sGetTrafficPolicyResponse_CreatedTimestamp, &sGetTrafficPolicyResponse_LastUpdatedTimestamp}}
-var mListAddonInstancesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAddonInstancesRequest_NextToken, &sListAddonInstancesRequest_PageSize}}
-var mListAddonInstancesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAddonInstancesResponse_AddonInstances, &sListAddonInstancesResponse_NextToken}}
-var mListAddonSubscriptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAddonSubscriptionsRequest_NextToken, &sListAddonSubscriptionsRequest_PageSize}}
-var mListAddonSubscriptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAddonSubscriptionsResponse_AddonSubscriptions, &sListAddonSubscriptionsResponse_NextToken}}
-var mListAddressListImportJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAddressListImportJobsRequest_AddressListId, &sListAddressListImportJobsRequest_NextToken, &sListAddressListImportJobsRequest_PageSize}}
-var mListAddressListImportJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAddressListImportJobsResponse_ImportJobs, &sListAddressListImportJobsResponse_NextToken}}
-var mListAddressListsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAddressListsRequest_NextToken, &sListAddressListsRequest_PageSize}}
-var mListAddressListsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAddressListsResponse_AddressLists, &sListAddressListsResponse_NextToken}}
-var mListArchiveExportsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListArchiveExportsRequest_ArchiveId, &sListArchiveExportsRequest_NextToken, &sListArchiveExportsRequest_PageSize}}
-var mListArchiveExportsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListArchiveExportsResponse_Exports, &sListArchiveExportsResponse_NextToken}}
-var mListArchiveSearchesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListArchiveSearchesRequest_ArchiveId, &sListArchiveSearchesRequest_NextToken, &sListArchiveSearchesRequest_PageSize}}
-var mListArchiveSearchesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListArchiveSearchesResponse_Searches, &sListArchiveSearchesResponse_NextToken}}
-var mListArchivesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListArchivesRequest_NextToken, &sListArchivesRequest_PageSize}}
-var mListArchivesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListArchivesResponse_Archives, &sListArchivesResponse_NextToken}}
-var mListIngressPointsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListIngressPointsRequest_PageSize, &sListIngressPointsRequest_NextToken}}
-var mListIngressPointsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListIngressPointsResponse_IngressPoints, &sListIngressPointsResponse_NextToken}}
-var mListMembersOfAddressListRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMembersOfAddressListRequest_AddressListId, &sListMembersOfAddressListRequest_Filter, &sListMembersOfAddressListRequest_NextToken, &sListMembersOfAddressListRequest_PageSize}}
-var mListMembersOfAddressListResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMembersOfAddressListResponse_Addresses, &sListMembersOfAddressListResponse_NextToken}}
-var mListRelaysRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRelaysRequest_PageSize, &sListRelaysRequest_NextToken}}
-var mListRelaysResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRelaysResponse_Relays, &sListRelaysResponse_NextToken}}
-var mListRuleSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRuleSetsRequest_NextToken, &sListRuleSetsRequest_PageSize}}
-var mListRuleSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRuleSetsResponse_RuleSets, &sListRuleSetsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mListTrafficPoliciesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTrafficPoliciesRequest_PageSize, &sListTrafficPoliciesRequest_NextToken}}
-var mListTrafficPoliciesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTrafficPoliciesResponse_TrafficPolicies, &sListTrafficPoliciesResponse_NextToken}}
-var mRegisterMemberToAddressListRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterMemberToAddressListRequest_AddressListId, &sRegisterMemberToAddressListRequest_Address}}
-var mStartAddressListImportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartAddressListImportJobRequest_JobId}}
-var mStartArchiveExportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartArchiveExportRequest_ArchiveId, &sStartArchiveExportRequest_Filters, &sStartArchiveExportRequest_FromTimestamp, &sStartArchiveExportRequest_ToTimestamp, &sStartArchiveExportRequest_MaxResults, &sStartArchiveExportRequest_ExportDestinationConfiguration, &sStartArchiveExportRequest_IncludeMetadata}}
-var mStartArchiveExportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartArchiveExportResponse_ExportId}}
-var mStartArchiveSearchRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartArchiveSearchRequest_ArchiveId, &sStartArchiveSearchRequest_Filters, &sStartArchiveSearchRequest_FromTimestamp, &sStartArchiveSearchRequest_ToTimestamp, &sStartArchiveSearchRequest_MaxResults}}
-var mStartArchiveSearchResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartArchiveSearchResponse_SearchId}}
-var mStopAddressListImportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopAddressListImportJobRequest_JobId}}
-var mStopArchiveExportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopArchiveExportRequest_ExportId}}
-var mStopArchiveSearchRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopArchiveSearchRequest_SearchId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateArchiveRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateArchiveRequest_ArchiveId, &sUpdateArchiveRequest_ArchiveName, &sUpdateArchiveRequest_Retention}}
-var mUpdateIngressPointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateIngressPointRequest_IngressPointId, &sUpdateIngressPointRequest_IngressPointName, &sUpdateIngressPointRequest_StatusToUpdate, &sUpdateIngressPointRequest_RuleSetId, &sUpdateIngressPointRequest_TrafficPolicyId, &sUpdateIngressPointRequest_IngressPointConfiguration, &sUpdateIngressPointRequest_TlsPolicy}}
-var mUpdateRelayRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRelayRequest_RelayId, &sUpdateRelayRequest_RelayName, &sUpdateRelayRequest_ServerName, &sUpdateRelayRequest_ServerPort, &sUpdateRelayRequest_Authentication}}
-var mUpdateRuleSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRuleSetRequest_RuleSetId, &sUpdateRuleSetRequest_RuleSetName, &sUpdateRuleSetRequest_Rules}}
-var mUpdateTrafficPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTrafficPolicyRequest_TrafficPolicyId, &sUpdateTrafficPolicyRequest_TrafficPolicyName, &sUpdateTrafficPolicyRequest_PolicyStatements, &sUpdateTrafficPolicyRequest_DefaultAction, &sUpdateTrafficPolicyRequest_MaxMessageSizeBytes}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hImportJob = smithy.MemberHash{Seed: 3, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eIAYM,
+	euade,
+	eVZvQ,
+	eX5Kg,
+	ei7Wu,
+	eu8mt,
+	exj09,
+	eshsC,
+	eg4X7,
+	elEGV,
+	eFEzS,
+	eiXxv,
+	euVVi,
+	eSjZE,
+	eqYBR,
+	ea9sL,
+	eMT4X,
+	eGCJu,
+	eFl29,
+	eJv9G,
+	euJcl,
+	ekkai,
+	eUnkI,
+	eyKy4,
+	ehMOv,
+	e6ni3,
+	eSlEX,
+	e2zUJ,
+	eLnAl,
+	eRnaS,
+	eh3LP,
+	eUaZd,
+	etloQ,
+	eKfEo,
+	euHb7,
+	ehyZm,
+	ezYou,
+	e7FOE,
+	em66H,
+	eE50Y,
+	e4n1Y,
+	eQmwa,
+	eBvGn,
+	eK9dm,
+	eM9Sf,
+	eFWFs,
+	eLPXC,
+	eWjUz,
+	eZypA,
+	e7HKK,
+	exX7W,
+	eqtSB,
+	eZn1P,
+	eTF9d,
+	edZFM,
+	eirgH,
+	eyVQO,
+	eOkko,
+	evCIU,
+	eUkdx,
+	exMTG,
+	eGJhZ, eWVS0, euvxf,
+	erhKV, exSnA,
+	eVmEY, eR9FW, e8W3o,
+	esnir, exdTw, ewbz4,
+	e8zzr, eybbX, emfDF, eKJpJ, eFgKF, eYsxp,
+	eCVQ9,
+	ep0V7,
+	eXiLX, eierC,
+	eeA6v,
+	eRqeD, e6M38, eukSU, ejjOF, e1om3,
+	e0dpG,
+	e1U6D,
+	e7cps, eJG8o,
+	e39kF,
+	e5FLI, eWPxx,
+	eQsg0, eiofB, eHyKN, etqCT, e9bn3, e0YKE,
+	e8CJG,
+	eOXeb,
+	ek9uv,
+	ecafM, eJKyn,
+	ePTen,
+	eLlww,
+	eSndH, euHB9, ekUw2,
+	eVLpc,
+	eeM1H, ec8cM, eyDu5, eUkxV, eXzqR,
+	en8IZ, eD7Fb, esWG7,
+	egPRl,
+	eL7fc, eWLXM,
+	eXyvh, erbYJ, eHCt8,
+	ePzQR, eChqI, esJ4u,
+	e67P6, eztFz,
+	evsw8,
+	evdGU, ed8oe, eZW3r,
+	eIRmn, eV6vV,
+	eFhI4, epXKE, ePy4T,
+	eK1DJ,
+	eN6KL,
+	eEtE5,
+	e6S5q, elUe6,
+	eeyQm, emcRW,
+	e6Hfs, eo5U5, eXWfD,
+	eWeUs, eB94E, eowDY, ex9zE, eBHzn, eL81o, eIw1l,
+	eGYHM, eTCaa, e30DK, eeP5v,
+	erzTA, eW90a,
+	evPSo, eQVpi,
+	etO9p, exmdw, ezTEc, eIkAs, eJCvO, eXZh2, eXWyP, e9k9n,
+	eeVsJ,
+	e4Fbv,
+	erXRE, eNc7w,
+	eCU9h,
+	ewC2r, eTmWt, e8DNT, e88iT,
+	elMbZ, eLk7G, eAyiq, ezsmJ, ed50m,
+	ebDjj,
+	eqFLW,
+	ejfig,
+	efT1S, eWTjo,
+	eP1cN, ejlC6, eBhxb, eS1xQ,
+	euPT3,
+	eYWJV, eTXZ5,
+	ewqvF,
+	e8T18,
+	eOnxu, eWJsw, ebwHW, ed1OH, ei70n, eNsFQ, ejU6I,
+	e4HPT, etY0N, eHPh9, etP5f, eDMt9,
+	e9aKY, edfj5, eJe0u,
+	ezHdR, eOG0R,
+	esSmG,
+	ekY0n,
+	eXW48,
+	eeXvk,
+	eh5E8,
+	eYAbR, epOWp,
+	eCxa3, eFfEb, eKv5i,
+	edilA, eFjae, eV5lE, ewYqo, e9HdV, envSW, eGrbV, eUmEB, eF558, eV6DS, eWxHI, elQd9, eBgnn,
+	eHtaR, e4FOg,
+	eTn4D, e1FGS, eX6Tn, eKsln, ePmlF, eZPUH,
+	e69AW, e0sCe,
+	evHUx, egx6x,
+	ei8bE, elIdB, eEnIq,
+	e1IgP, eRbI0, eJkGa,
+	eJjFc, evZvW, eevZG,
+	eGeCz, eU5G2, eIkLn,
+	ersuh, eJ4fe, e1Iwk,
+	eXQYp, etKFK,
+	eRIHo, e75ss,
+	eiYcn, ezgD2, eRGGJ, egko2,
+	eKaxA, e9yYX,
+	edmj1, eqM05, eVK1u, eJzC1,
+	etmxC, eNBIu,
+	e4wiu, eAxqH, eB853,
+	eqekW, eNSFe, eFYlL, eNym3, ecOET, eBrFj,
+	eFTuc,
+	erwOy,
+	eEARB, eqClp, eo7Pq, edjUb,
+	e1IOg, e7GLf, eUezY, e5Uj7,
+	e66N8,
+	eN7pq,
+	eJLr9, ehIC9, eowZH, eTyHV,
+	ePyun, epZKg,
+	eZQJJ, eDnGP, eDZwv, eNhaA, eGcYI, eAsy5, efMuu, ekjSx,
+	exBnW, e5ED2, eL951,
+	euO4m, e4lfe, eKfQu, euCJf,
+	enm20, euhvC,
+	earR5, eIyXa, eRAdf, eeOmu,
+	egIGo, ee7FH, eog5A, edMxG, epXWn, eQew0,
+	e4UqV, e9W1R, eyQM4,
+	evp4U, eqHMy,
+	eMy5A, eoDm4, eUsaQ,
+	enPSb, eicyx, eP8GQ, eibp9,
+	ejyQK, ep9AB, eOL4w,
+	eMGKi, eWR2f,
+	ew18q, eyr6q, eKVOA, eDX2N, eASDt, eH12v,
+	epg7S, exWyE, e8RdT,
+	ee4Ro,
+	e17o9, eNyGE,
+	ezukT,
+	ew2y9, eaZaf,
+	e00Ac,
+	eFsqd,
+	ez9PM,
+	eNyb9,
+	eKbe2,
+	eooAp,
+	eklId, eVHdT, ezmQZ,
+	eJUuW,
+	evHUm, evGtC, eNziK,
+	eEqnl,
+	ez7KD, eS8lj, eYQIc, e2ZPb,
+	efr1t, eLFIx, efK6z, eP3Gm, ePBGd, eqqIk, e4Js1, emN4v, ex6Ny, encyf, eC4F5, ewxoW, e4fKn, exubQ,
+	esCQl,
+	eJtWu,
+	eEyg1, eQ5Sm, e4khV,
+	eEIz7,
+	e8Rgu,
+	eMfLZ,
+	eW8wb, ePmJ9, eUtcD, exvBk, e5OJL, elEXV,
+	eL5M5, eOAzE,
+	epbw2, eBVgl, e84MX,
+	eACtP, eloCk,
+	e0Z7O,
+	el1zQ, eCMCt,
+	eqw2T, ezut1,
+	eCuLH,
+	eK524,
+	eNxBt, et4r6,
+	eqYb7, e3OP6, eeI13, eToBv,
+	ewHfQ, e5Gm0, ek4HC, eprTk,
+	eJe6V,
+	e57Cw, e1weR, eB5Bf,
+	eotEA,
+	ejiTj,
+	eNreH, ePjFB,
+	eSpc9,
+	ekTHE,
+	eSs62, e9Tkd,
+	evunP, eYgrR,
+	ealHZ,
+	egxzN, eZI7T, eQlUu, ena8v, eTMph, e21pd, eD0vq, eCHIu, e8JyT, eGhxJ, eUGMj, evFGa, ezr1Z, eM3Nb, ekFx5, eLONa, e36pB,
+	e31yq, eoLez, eaZwB, e3s3p, e7bYL, eMosw, e20Fz, eG9jM, ellI7, eXmRt, e6GNQ, en4tD, etVNV, e6J7A, eVqNs, eH0iE, eY8X0, eHrxq, eIXld, eD2mU,
+	eVAmF, edfNN,
+	eBU3s, edgt1, erxey, ea5oL, ebYgE,
+	eDHEE, eFaFX, e9BiR, elzoy, ePjbl, e7GyA, eNS73, eaQQe, eHj2O, eo7cs, edufI, eW4C0, eAN0c,
+	er294, e8jhX,
+	e5Mar, eHrpr,
+	e5ZFb, eN8Rw, eCUfH, e9Z2m, ecyux, egPua, elWmz,
+	eEzIn, eTQfn, ePRI4, e79jq,
+	e1HR6, eLMSI, esSE6,
+	ef2Pn, e6bkG, ejiQl,
+	eiglX, egMVY, eE2zC, eFg7s,
+	eXX5B, eN0EA, ebAGi, eWWMF, emCIR, epNFQ, emt30, eUO3E, eakUY,
+	eVWnV, eqQTM, eR5em, e5dvB, elQrc, egxMz, eyEM8,
+	e0U1S, egWLP,
+	e57e0, eTGne, em6Jy,
+	e2Rpc, evoUJ, e6FCJ,
+	eUWkC, eWo0J, eEY77, eGmJI,
+	exYBC, e1eG1,
+	erBpm, eCXT4,
+	edQMe, egQSq, eyb5E, ecc5X,
+	eRLJX, e417v, ejvBN,
+	e6DTp,
+	eK1aN, emh07,
+	eBhAg, eZVAi,
+	etnis, eCuQ8, eTHRZ,
+	eTzsn,
+	eNOX9, eCQy6,
+	edcQl, edpBy, eCrwm, eOFqk,
+	eGSH7, eCoH9, efeax, ejNxD, e07LQ, egQ7w, exy9r,
+	emjU3, eyE1I,
+	egK67, eUbY7,
+	e4OlR, ecmSQ, e3KFM, eQNQe,
+	euTdg,
+	euws8,
+	ehkjM,
+	e4MaS, eWLHd,
+	eSntt, eauBc, eYUZ5, eFTEC, ejjim, e3IOE, eVg7D, eEGiI, eqNwt,
+	eQALp, eNEUK, eNEfr, eOTXs,
+	egqPv, eWVdG,
+	e4inZ, elcLA, eHI4H, e1Ixe, eidEd, eMIFL,
+	eWZqg, eOkjS, eGiA7, eXryk, eSzoE,
+	eqbBf,
+	ePoUl, e4igF, etdhQ, eZbAt, eGjiz,
+	eDaWp, eTIIA, eTW1m,
+	eK1RG, em3YV, eInmg, e7NvZ,
+	eHxWM, ewrWd, erj28,
+	ejU0l, eNc1e, eR0kI,
+	eiw0f, eFiux,
+	ekPFE, e2dyU, e7Ir0, ejDqr, e5Smy, ecy62,
+	eQbiU,
+	eP8TD, esQfa,
+	eJu0v,
+	eHwmy,
+	e23g8,
+	eQd7a, e0zxk, ey0Sn,
+	ewoOK, etu7h,
+	eg4Xp,
+	eUiga,
+	eKE47, emLY3, ePJsu, eMxkh, eycUX, e8cEI,
+	eAueZ, eK1gP, evDkG, ehcdU, eKgaG,
+	eDigz, eKCmz, elwkH,
+	eu99q, eFSTy,
+	eyanT,
+	ezmYf, e3O6g, eECBk,
+	eI2aB,
+	e0a0b, eCqnO,
+	e6suo,
+	e0Uc2,
+	eavsC, eSy4D, ezyDr, eM3KA, eeZ3g, eJVuF,
+	ehBb9, eOfR2, esE7D,
+	e8utI, ezrs8, eyaiv,
+	eCCH1,
+	eQ7cK,
+	e8AwC, eC1Gl,
+	eDQwa,
+	eBaxL, eqenh,
+	e40B7, etmIz, eevSQ,
+	evEEy,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, emGb8,
+	eDzNX, e6AaM,
+	e43IG, eTqM2, eXkir, eX2lq,
+	e0idw, euVjL, elA1v, e8kH1,
+	eoa34,
+	eRTz7,
+	e5LTG, eC3fj,
+	eu4AZ,
+	ehvzK, eMUEi, eM0tX, eCpQw,
+	eSVbz, epv2M, eIkMC,
+	eOfYK, ed9Ix,
+	eFV0Q,
+	ePRfU, eDEla, eJcO1, eObAB,
+	eXGPc, eqNoH,
+	e4Czq, ePMAr, eY6P7, eQYuo,
+	eKGNe, e4F7N,
+	eb1Wp, ehSwu, eXGj9, ejc3f, euwL9,
+	eufGV, eGl7b, edldu,
+	e4fM9, eNOkV, eOhLJ, etkOH,
+	eI26d, eFAza,
+	eMUGb, e3f7l, e4Erl, eVYQL, eJJtW, eb8Q5,
+	eCKFH, eQcA9,
+	eMeqc, eIUcU, ee6TT, edKPU, ezkSG, euIuG, eZEAg, ecU4h, exbrB, ezPyT,
+	eKYF0, eFceA,
+	e54fP, ePTM6, eEMXW, eOE59, eLAII, e179P, euzdj,
+	epZuj, eODc3,
+	eRzDR, eDnss, ecjY9, egLkx, eph8Q,
+	eOtT3, e3kkS,
+	eDefd, eQTQq, eVqqf, egKnr, eJu04, eNHwm, eZS1f,
+	eDcJQ, eTQhX,
+	eRrY0, eLfge,
+	eXMXc,
+	eHGFf, envHD,
+	ed04r,
+	e4eMA, ek5kH,
+	eBwEY,
+	e1vhX, ecjZg,
+	eMqzJ,
+	eoFKI, ex4wD,
+	eHNBP,
+	ehKbV, eIyPS,
+	eu9J9,
+	e2ace, eTVKO,
+	eALD8,
+	ecD5Z, enVnO,
+	eScN5,
+	e8DAY, epWOU, eBzQY,
+	ekppn,
+	epxTW, eAeYN,
+	e1axK, eFV5M, eIJxB, eVuow, e4pFA,
+	eBArm, eMh0Z,
+	emx6D, eDaPX, efDoO, eUSBD,
+	eMC0P, ez00G,
+	e1ksC, e9X9O, e9r2X, eAM2z, eXPRF, efIBd, eSde7, ey19W, ew49y, eddWS, errtJ, eenf3, eGpz5,
+	eazfg, exdmd,
+	eMmfN, eOxct, eBqp5, ei0BJ, eeLoy, eVET0,
+	eJZ7g, eVxnv,
+	eJonL, eiMSh, eKVWI, e9RGm, eR9Pw, epayI, e5WB2, erxRe,
+	eMiRI, eUgEn,
+	evFRC, eDDyb,
+	e2i30, eoRvc,
+	erQZM, erTh6,
+	eZzgH, e9uyo, eGbEw, e45YM,
+	e5KJw, eQruh, eLaBU, eD8og, edHOd, eFABd, e0OY5, e8z4d, eUGrM,
+	esrR1, efL1v,
+	exfsK, e1LJm, eLBb2, eEdiK, eKUtf, e3EV8, ebyB9,
+	eaMtQ, e6pGB,
+	ePdya, eLKvS,
+	e9usE, e4mbY, eK4J4,
+	eK6AB, e2Vfe, eZwHe, eJEko, eeU0P, eR08V, euMDX, exzoK, ekcwa, elaiJ, eaahP, eAleg, egcu2, eQPLM,
+	ePFYH, eBRb0, ey8Fa,
+	e69Mu, eYLz1, ek2LT,
+	eE8nn, eRQBO,
+	eJaGj, eiEhY, eGl6p, euLvV, eja5X, eBJjE, eO1lQ, emedG, eQ6FD,
+	ek7xZ, es0Ue,
+	eygyj, eON30, ebnXT, eLydh, euFAY, eZJAV, epgLL,
+	eLKyX, eo2gW,
+	e9MED, eUwBg, erI1L, ehntO, exdwA, eZ0m3, eGsej, e56DQ, eHgHs,
+	eXqYR, ewNXF, eiZzs,
+	eElyK, eqHI9, eqYOD,
+	e3dPb, eTSuV, eiqLD,
+	e2no6, ea11Q, etXbA,
+	earZz, eZzmS, ebSt0, eDrbr,
+	eNNrD, eLphb, el1xY,
+	eUtZ8, eGxAp, eroVX,
+	ePKCn, e5jlw, eAgUJ,
+	exsHT, ePJHw, ecAIg, eadQT,
+	eFnKk, eJjwE, exy94,
+	eLbjH, e56UZ, eZwkB, eHeDz,
+	ecq0z, eLvXC, enPOn,
+	eCAdJ, ePx9H, eH6JT,
+	eBaji, eBp4a, e2htK,
+	eSxWp, esY4R, ez1W5,
+	eITW4, eZNbi, eyL8d,
+	e3dTw, eLUZJ, euiAn, eoG23, errbn,
+	epBYm, eWPoF, eNs5J,
+	eCeCw, eNfte, e4rQE,
+	eRzyp, epA0B, eKOpO,
+	eY5Zu, eismv, eChTg,
+	eMVmY, e41bg, e1uOk,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	ecIpx, e6VTO, eJqBM,
+	e5NYd, eLo3k, eV9O5,
+	ebTnG, e8MKq, ep01K,
+	emvh8,
+	eoNwE, enHzE,
+	e6uCR,
+	e0diA, eREDb, e5Ogj, e8lF5, eBmPr, eFV3s, ed5Pq, eL0FJ,
+	et7CZ, eNJS4,
+	eU2bQ, e4J7z, eJaj0, eM94G, e9YOV, el2hP,
+	e1f6u, eZcAI,
+	eQeOx, eOhr5,
+	eAk24,
+	ejTek, eposv,
+	eZAQT,
+	eog4N, e6gJT,
+	eLGEY,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eKdle, ev2MG, eRNrf, eFdHT,
+	e4Xps,
+	esL2S, embWP, eXe78, eeOpa, ecP5R, e0TRF, eGG6S, en5kp,
+	eKjcO,
+	ewQUA, eEg4R, eTmll, eYZST, e1hmW, e4w0v,
+	eyUcl,
+	eMeNW, ebjJ6, e5V8X, em1sM,
+	efjas,
+	etREh, eJr2r, eEIO3, e0GEA, eTGBi, edkOh,
+	eTRZ2 smithy.SchemaExtensions
+
+var iIAYM = n("CreateAddonInstance")
+var iuade = n("CreateAddonSubscription")
+var iVZvQ = n("CreateAddressList")
+var iX5Kg = n("CreateAddressListImportJob")
+var ii7Wu = n("CreateArchive")
+var iu8mt = n("CreateIngressPoint")
+var ixj09 = n("CreateRelay")
+var ishsC = n("CreateRuleSet")
+var ig4X7 = n("CreateTrafficPolicy")
+var ilEGV = n("DeleteAddonInstance")
+var iFEzS = n("DeleteAddonSubscription")
+var iiXxv = n("DeleteAddressList")
+var iuVVi = n("DeleteArchive")
+var iSjZE = n("DeleteIngressPoint")
+var iqYBR = n("DeleteRelay")
+var ia9sL = n("DeleteRuleSet")
+var iMT4X = n("DeleteTrafficPolicy")
+var iGCJu = n("DeregisterMemberFromAddressList")
+var iFl29 = n("GetAddonInstance")
+var iJv9G = n("GetAddonSubscription")
+var iuJcl = n("GetAddressList")
+var ikkai = n("GetAddressListImportJob")
+var iUnkI = n("GetArchive")
+var iyKy4 = n("GetArchiveExport")
+var ihMOv = n("GetArchiveMessage")
+var i6ni3 = n("GetArchiveMessageContent")
+var iSlEX = n("GetArchiveSearch")
+var i2zUJ = n("GetArchiveSearchResults")
+var iLnAl = n("GetIngressPoint")
+var iRnaS = n("GetMemberOfAddressList")
+var ih3LP = n("GetRelay")
+var iUaZd = n("GetRuleSet")
+var itloQ = n("GetTrafficPolicy")
+var iKfEo = n("ListAddonInstances")
+var iuHb7 = n("ListAddonSubscriptions")
+var ihyZm = n("ListAddressListImportJobs")
+var izYou = n("ListAddressLists")
+var i7FOE = n("ListArchiveExports")
+var im66H = n("ListArchives")
+var iE50Y = n("ListArchiveSearches")
+var i4n1Y = n("ListIngressPoints")
+var iQmwa = n("ListMembersOfAddressList")
+var iBvGn = n("ListRelays")
+var iK9dm = n("ListRuleSets")
+var iM9Sf = n("ListTagsForResource")
+var iFWFs = n("ListTrafficPolicies")
+var iLPXC = n("RegisterMemberToAddressList")
+var iWjUz = n("StartAddressListImportJob")
+var iZypA = n("StartArchiveExport")
+var i7HKK = n("StartArchiveSearch")
+var ixX7W = n("StopAddressListImportJob")
+var iqtSB = n("StopArchiveExport")
+var iZn1P = n("StopArchiveSearch")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iirgH = n("UpdateArchive")
+var iyVQO = n("UpdateIngressPoint")
+var iOkko = n("UpdateRelay")
+var ivCIU = n("UpdateRuleSet")
+var iUkdx = n("UpdateTrafficPolicy")
+var ixMTG = n("MailManagerSvc")
+var iGJhZ = n("AcceptAction")
+var irhKV = n("AccessDeniedException")
+var iVmEY = n("ActionFailurePolicy")
+var isnir = n("AddHeaderAction")
+var i8zzr = n("AddonInstance")
+var iCVQ9 = n("AddonInstanceArn")
+var ip0V7 = n("AddonInstanceId")
+var iXiLX = n("AddonInstances")
+var ieA6v = n("AddonName")
+var iRqeD = n("AddonSubscription")
+var i0dpG = n("AddonSubscriptionArn")
+var i1U6D = n("AddonSubscriptionId")
+var i7cps = n("AddonSubscriptions")
+var i39kF = n("Address")
+var i5FLI = n("AddressFilter")
+var iQsg0 = n("AddressList")
+var i8CJG = n("AddressListArn")
+var iOXeb = n("AddressListId")
+var ik9uv = n("AddressListName")
+var icafM = n("AddressLists")
+var iPTen = n("AddressPageSize")
+var iLlww = n("AddressPrefix")
+var iSndH = n("Analysis")
+var iVLpc = n("AnalyzerArn")
+var ieM1H = n("Archive")
+var in8IZ = n("ArchiveAction")
+var igPRl = n("ArchiveArn")
+var iL7fc = n("ArchiveBooleanEmailAttribute")
+var iXyvh = n("ArchiveBooleanExpression")
+var iPzQR = n("ArchiveBooleanOperator")
+var i67P6 = n("ArchiveBooleanToEvaluate")
+var ivsw8 = n("ArchivedMessageId")
+var ivdGU = n("ArchiveFilterCondition")
+var iIRmn = n("ArchiveFilterConditions")
+var iFhI4 = n("ArchiveFilters")
+var iK1DJ = n("ArchiveId")
+var iN6KL = n("ArchiveIdString")
+var iEtE5 = n("ArchiveNameString")
+var i6S5q = n("ArchiveRetention")
+var ieyQm = n("ArchivesList")
+var i6Hfs = n("ArchiveState")
+var iWeUs = n("ArchiveStringEmailAttribute")
+var iGYHM = n("ArchiveStringExpression")
+var irzTA = n("ArchiveStringOperator")
+var ivPSo = n("ArchiveStringToEvaluate")
+var itO9p = n("BounceAction")
+var ieVsJ = n("BounceMessage")
+var i4Fbv = n("CAContent")
+var irXRE = n("ConflictException")
+var iCU9h = n("CrlContent")
+var iwC2r = n("DeliverToMailboxAction")
+var ilMbZ = n("DeliverToQBusinessAction")
+var ibDjj = n("DiagnosticMessage")
+var iqFLW = n("DropAction")
+var ijfig = n("EmailAddress")
+var ifT1S = n("EmailReceivedHeadersList")
+var iP1cN = n("Envelope")
+var iuPT3 = n("ErrorMessage")
+var iYWJV = n("ExportDestinationConfiguration")
+var iwqvF = n("ExportId")
+var i8T18 = n("ExportMaxResults")
+var iOnxu = n("ExportState")
+var i4HPT = n("ExportStatus")
+var i9aKY = n("ExportSummary")
+var izHdR = n("ExportSummaryList")
+var isSmG = n("HeaderName")
+var ikY0n = n("HeaderValue")
+var iXW48 = n("IamRoleArn")
+var ieXvk = n("IdempotencyToken")
+var ih5E8 = n("IdOrArn")
+var iYAbR = n("ImportDataFormat")
+var iCxa3 = n("ImportDataType")
+var idilA = n("ImportJob")
+var iHtaR = n("ImportJobs")
+var iTn4D = n("ImportJobStatus")
+var i69AW = n("IngressAddressListArnList")
+var ivHUx = n("IngressAddressListEmailAttribute")
+var ii8bE = n("IngressAnalysis")
+var i1IgP = n("IngressBooleanExpression")
+var iJjFc = n("IngressBooleanOperator")
+var iGeCz = n("IngressBooleanToEvaluate")
+var irsuh = n("IngressIpOperator")
+var iXQYp = n("IngressIpToEvaluate")
+var iRIHo = n("IngressIpv4Attribute")
+var iiYcn = n("IngressIpv4Expression")
+var iKaxA = n("IngressIpv6Attribute")
+var idmj1 = n("IngressIpv6Expression")
+var itmxC = n("IngressIpv6ToEvaluate")
+var i4wiu = n("IngressIsInAddressList")
+var iqekW = n("IngressPoint")
+var iFTuc = n("IngressPointARecord")
+var irwOy = n("IngressPointArn")
+var iEARB = n("IngressPointAuthConfiguration")
+var i1IOg = n("IngressPointConfiguration")
+var i66N8 = n("IngressPointId")
+var iN7pq = n("IngressPointName")
+var iJLr9 = n("IngressPointPasswordConfiguration")
+var iPyun = n("IngressPointsList")
+var iZQJJ = n("IngressPointStatus")
+var ixBnW = n("IngressPointStatusToUpdate")
+var iuO4m = n("IngressPointType")
+var inm20 = n("IngressStringEmailAttribute")
+var iarR5 = n("IngressStringExpression")
+var igIGo = n("IngressStringOperator")
+var i4UqV = n("IngressStringToEvaluate")
+var ivp4U = n("IngressTlsAttribute")
+var iMy5A = n("IngressTlsProtocolAttribute")
+var inPSb = n("IngressTlsProtocolExpression")
+var ijyQK = n("IngressTlsProtocolOperator")
+var iMGKi = n("IngressTlsProtocolToEvaluate")
+var iw18q = n("InvokeLambdaAction")
+var ipg7S = n("IpType")
+var ie4Ro = n("Ipv4Cidr")
+var i17o9 = n("Ipv4Cidrs")
+var izukT = n("Ipv6Cidr")
+var iw2y9 = n("Ipv6Cidrs")
+var i00Ac = n("JobId")
+var iFsqd = n("JobItemsCount")
+var iz9PM = n("JobName")
+var iNyb9 = n("KmsKeyArn")
+var iKbe2 = n("KmsKeyId")
+var iooAp = n("LambdaFunctionArn")
+var iklId = n("LambdaInvocationType")
+var iJUuW = n("LambdaRetryTimeMinutes")
+var ivHUm = n("MailFrom")
+var iEqnl = n("MaxMessageSizeBytes")
+var iz7KD = n("MessageBody")
+var ifr1t = n("Metadata")
+var isCQl = n("MimeHeaderAttribute")
+var iJtWu = n("NameOrArn")
+var iEyg1 = n("NetworkConfiguration")
+var iEIz7 = n("NoAuthentication")
+var i8Rgu = n("PageSize")
+var iMfLZ = n("PaginationToken")
+var iW8wb = n("PolicyCondition")
+var iL5M5 = n("PolicyConditions")
+var ipbw2 = n("PolicyStatement")
+var iACtP = n("PolicyStatementList")
+var i0Z7O = n("PreSignedUrl")
+var il1zQ = n("PrivateNetworkConfiguration")
+var iqw2T = n("PublicNetworkConfiguration")
+var iCuLH = n("QBusinessApplicationId")
+var iK524 = n("QBusinessIndexId")
+var iNxBt = n("Recipients")
+var iqYb7 = n("Relay")
+var iwHfQ = n("RelayAction")
+var iJe6V = n("RelayArn")
+var i57Cw = n("RelayAuthentication")
+var iotEA = n("RelayId")
+var ijiTj = n("RelayName")
+var iNreH = n("Relays")
+var iSpc9 = n("RelayServerName")
+var ikTHE = n("RelayServerPort")
+var iSs62 = n("ReplaceRecipientAction")
+var ivunP = n("ResourceNotFoundException")
+var ialHZ = n("ResultField")
+var igxzN = n("RetentionPeriod")
+var i31yq = n("Row")
+var iVAmF = n("RowsList")
+var iBU3s = n("Rule")
+var iDHEE = n("RuleAction")
+var ir294 = n("RuleActions")
+var i5Mar = n("RuleAddressListArnList")
+var i5ZFb = n("RuleAddressListEmailAttribute")
+var iEzIn = n("RuleBooleanEmailAttribute")
+var i1HR6 = n("RuleBooleanExpression")
+var if2Pn = n("RuleBooleanOperator")
+var iiglX = n("RuleBooleanToEvaluate")
+var iXX5B = n("RuleClientCertificateAttribute")
+var iVWnV = n("RuleCondition")
+var i0U1S = n("RuleConditions")
+var i57e0 = n("RuleDmarcExpression")
+var i2Rpc = n("RuleDmarcOperator")
+var iUWkC = n("RuleDmarcPolicy")
+var ixYBC = n("RuleDmarcValueList")
+var irBpm = n("RuleIpEmailAttribute")
+var idQMe = n("RuleIpExpression")
+var iRLJX = n("RuleIpOperator")
+var i6DTp = n("RuleIpStringValue")
+var iK1aN = n("RuleIpToEvaluate")
+var iBhAg = n("RuleIpValueList")
+var itnis = n("RuleIsInAddressList")
+var iTzsn = n("RuleName")
+var iNOX9 = n("RuleNumberEmailAttribute")
+var idcQl = n("RuleNumberExpression")
+var iGSH7 = n("RuleNumberOperator")
+var imjU3 = n("RuleNumberToEvaluate")
+var igK67 = n("Rules")
+var i4OlR = n("RuleSet")
+var iuTdg = n("RuleSetArn")
+var iuws8 = n("RuleSetId")
+var ihkjM = n("RuleSetName")
+var i4MaS = n("RuleSets")
+var iSntt = n("RuleStringEmailAttribute")
+var iQALp = n("RuleStringExpression")
+var igqPv = n("RuleStringList")
+var i4inZ = n("RuleStringOperator")
+var iWZqg = n("RuleStringToEvaluate")
+var iqbBf = n("RuleStringValue")
+var iPoUl = n("RuleVerdict")
+var iDaWp = n("RuleVerdictAttribute")
+var iK1RG = n("RuleVerdictExpression")
+var iHxWM = n("RuleVerdictOperator")
+var ijU0l = n("RuleVerdictToEvaluate")
+var iiw0f = n("RuleVerdictValueList")
+var ikPFE = n("S3Action")
+var iQbiU = n("S3Bucket")
+var iP8TD = n("S3ExportDestinationConfiguration")
+var iJu0v = n("S3Location")
+var iHwmy = n("S3Prefix")
+var i23g8 = n("S3PresignedURL")
+var iQd7a = n("SavedAddress")
+var iwoOK = n("SavedAddresses")
+var ig4Xp = n("SearchId")
+var iUiga = n("SearchMaxResults")
+var iKE47 = n("SearchState")
+var iAueZ = n("SearchStatus")
+var iDigz = n("SearchSummary")
+var iu99q = n("SearchSummaryList")
+var iyanT = n("SecretArn")
+var izmYf = n("SendAction")
+var iI2aB = n("SenderIpAddress")
+var i0a0b = n("ServiceQuotaExceededException")
+var i6suo = n("SmtpPassword")
+var i0Uc2 = n("SmtpReplyCode")
+var iavsC = n("SnsAction")
+var ihBb9 = n("SnsNotificationEncoding")
+var i8utI = n("SnsNotificationPayloadType")
+var iCCH1 = n("SnsTopicArn")
+var iQ7cK = n("StatusCode")
+var i8AwC = n("StringList")
+var iDQwa = n("StringValue")
+var iBaxL = n("StringValueList")
+var i40B7 = n("Tag")
+var ivEEy = n("TaggableResourceArn")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iDzNX = n("TlsAuthConfiguration")
+var i43IG = n("TlsPolicy")
+var i0idw = n("TrafficPolicy")
+var ioa34 = n("TrafficPolicyArn")
+var iRTz7 = n("TrafficPolicyId")
+var i5LTG = n("TrafficPolicyList")
+var iu4AZ = n("TrafficPolicyName")
+var ihvzK = n("TrustStore")
+var iSVbz = n("TrustStoreResponseOption")
+var iOfYK = n("ValidationException")
+var iFV0Q = n("VpcEndpointId")
+var iPRfU = n("CreateAddonInstanceRequest")
+var iXGPc = n("CreateAddonInstanceResponse")
+var i4Czq = n("CreateAddonSubscriptionRequest")
+var iKGNe = n("CreateAddonSubscriptionResponse")
+var ib1Wp = n("CreateAddressListImportJobRequest")
+var iufGV = n("CreateAddressListImportJobResponse")
+var i4fM9 = n("CreateAddressListRequest")
+var iI26d = n("CreateAddressListResponse")
+var iMUGb = n("CreateArchiveRequest")
+var iCKFH = n("CreateArchiveResponse")
+var iMeqc = n("CreateIngressPointRequest")
+var iKYF0 = n("CreateIngressPointResponse")
+var i54fP = n("CreateRelayRequest")
+var ipZuj = n("CreateRelayResponse")
+var iRzDR = n("CreateRuleSetRequest")
+var iOtT3 = n("CreateRuleSetResponse")
+var iDefd = n("CreateTrafficPolicyRequest")
+var iDcJQ = n("CreateTrafficPolicyResponse")
+var iRrY0 = n("DeleteAddonInstanceRequest")
+var iXMXc = n("DeleteAddonInstanceResponse")
+var iHGFf = n("DeleteAddonSubscriptionRequest")
+var id04r = n("DeleteAddonSubscriptionResponse")
+var i4eMA = n("DeleteAddressListRequest")
+var iBwEY = n("DeleteAddressListResponse")
+var i1vhX = n("DeleteArchiveRequest")
+var iMqzJ = n("DeleteArchiveResponse")
+var ioFKI = n("DeleteIngressPointRequest")
+var iHNBP = n("DeleteIngressPointResponse")
+var ihKbV = n("DeleteRelayRequest")
+var iu9J9 = n("DeleteRelayResponse")
+var i2ace = n("DeleteRuleSetRequest")
+var iALD8 = n("DeleteRuleSetResponse")
+var icD5Z = n("DeleteTrafficPolicyRequest")
+var iScN5 = n("DeleteTrafficPolicyResponse")
+var i8DAY = n("DeregisterMemberFromAddressListRequest")
+var ikppn = n("DeregisterMemberFromAddressListResponse")
+var ipxTW = n("GetAddonInstanceRequest")
+var i1axK = n("GetAddonInstanceResponse")
+var iBArm = n("GetAddonSubscriptionRequest")
+var imx6D = n("GetAddonSubscriptionResponse")
+var iMC0P = n("GetAddressListImportJobRequest")
+var i1ksC = n("GetAddressListImportJobResponse")
+var iazfg = n("GetAddressListRequest")
+var iMmfN = n("GetAddressListResponse")
+var iJZ7g = n("GetArchiveExportRequest")
+var iJonL = n("GetArchiveExportResponse")
+var iMiRI = n("GetArchiveRequest")
+var ivFRC = n("GetArchiveMessageContentRequest")
+var i2i30 = n("GetArchiveMessageContentResponse")
+var irQZM = n("GetArchiveMessageRequest")
+var iZzgH = n("GetArchiveMessageResponse")
+var i5KJw = n("GetArchiveResponse")
+var isrR1 = n("GetArchiveSearchRequest")
+var ixfsK = n("GetArchiveSearchResponse")
+var iaMtQ = n("GetArchiveSearchResultsRequest")
+var iPdya = n("GetArchiveSearchResultsResponse")
+var i9usE = n("GetIngressPointRequest")
+var iK6AB = n("GetIngressPointResponse")
+var iPFYH = n("GetMemberOfAddressListRequest")
+var i69Mu = n("GetMemberOfAddressListResponse")
+var iE8nn = n("GetRelayRequest")
+var iJaGj = n("GetRelayResponse")
+var ik7xZ = n("GetRuleSetRequest")
+var iygyj = n("GetRuleSetResponse")
+var iLKyX = n("GetTrafficPolicyRequest")
+var i9MED = n("GetTrafficPolicyResponse")
+var iXqYR = n("ListAddonInstancesRequest")
+var iElyK = n("ListAddonInstancesResponse")
+var i3dPb = n("ListAddonSubscriptionsRequest")
+var i2no6 = n("ListAddonSubscriptionsResponse")
+var iarZz = n("ListAddressListImportJobsRequest")
+var iNNrD = n("ListAddressListImportJobsResponse")
+var iUtZ8 = n("ListAddressListsRequest")
+var iPKCn = n("ListAddressListsResponse")
+var ixsHT = n("ListArchiveExportsRequest")
+var iFnKk = n("ListArchiveExportsResponse")
+var iLbjH = n("ListArchiveSearchesRequest")
+var icq0z = n("ListArchiveSearchesResponse")
+var iCAdJ = n("ListArchivesRequest")
+var iBaji = n("ListArchivesResponse")
+var iSxWp = n("ListIngressPointsRequest")
+var iITW4 = n("ListIngressPointsResponse")
+var i3dTw = n("ListMembersOfAddressListRequest")
+var ipBYm = n("ListMembersOfAddressListResponse")
+var iCeCw = n("ListRelaysRequest")
+var iRzyp = n("ListRelaysResponse")
+var iY5Zu = n("ListRuleSetsRequest")
+var iMVmY = n("ListRuleSetsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var icIpx = n("ListTrafficPoliciesRequest")
+var i5NYd = n("ListTrafficPoliciesResponse")
+var ibTnG = n("RegisterMemberToAddressListRequest")
+var imvh8 = n("RegisterMemberToAddressListResponse")
+var ioNwE = n("StartAddressListImportJobRequest")
+var i6uCR = n("StartAddressListImportJobResponse")
+var i0diA = n("StartArchiveExportRequest")
+var it7CZ = n("StartArchiveExportResponse")
+var iU2bQ = n("StartArchiveSearchRequest")
+var i1f6u = n("StartArchiveSearchResponse")
+var iQeOx = n("StopAddressListImportJobRequest")
+var iAk24 = n("StopAddressListImportJobResponse")
+var ijTek = n("StopArchiveExportRequest")
+var iZAQT = n("StopArchiveExportResponse")
+var iog4N = n("StopArchiveSearchRequest")
+var iLGEY = n("StopArchiveSearchResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iKdle = n("UpdateArchiveRequest")
+var i4Xps = n("UpdateArchiveResponse")
+var isL2S = n("UpdateIngressPointRequest")
+var iKjcO = n("UpdateIngressPointResponse")
+var iwQUA = n("UpdateRelayRequest")
+var iyUcl = n("UpdateRelayResponse")
+var iMeNW = n("UpdateRuleSetRequest")
+var ifjas = n("UpdateRuleSetResponse")
+var itREh = n("UpdateTrafficPolicyRequest")
+var iTRZ2 = n("UpdateTrafficPolicyResponse")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pString = p("String")
+var pBoolean = p("Boolean")
+var pDouble = p("Double")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mGJhZ = l(&sWVS0, &suvxf)
+var mrhKV = l(&sxSnA)
+var mVmEY = l(&sR9FW, &s8W3o)
+var msnir = l(&sxdTw, &swbz4)
+var m8zzr = l(&sybbX, &smfDF, &sKJpJ, &sFgKF, &sYsxp)
+var mXiLX = l(&sierC)
+var mRqeD = l(&s6M38, &sukSU, &sjjOF, &s1om3)
+var m7cps = l(&sJG8o)
+var m5FLI = l(&sWPxx)
+var mQsg0 = l(&siofB, &sHyKN, &stqCT, &s9bn3, &s0YKE)
+var mcafM = l(&sJKyn)
+var mSndH = l(&suHB9, &skUw2)
+var meM1H = l(&sc8cM, &syDu5, &sUkxV, &sXzqR)
+var mn8IZ = l(&sD7Fb, &ssWG7)
+var mL7fc = l(&sWLXM)
+var mXyvh = l(&srbYJ, &sHCt8)
+var mPzQR = l(&sChqI, &ssJ4u)
+var m67P6 = l(&sztFz)
+var mvdGU = l(&sd8oe, &sZW3r)
+var mIRmn = l(&sV6vV)
+var mFhI4 = l(&spXKE, &sPy4T)
+var m6S5q = l(&slUe6)
+var meyQm = l(&smcRW)
+var m6Hfs = l(&so5U5, &sXWfD)
+var mWeUs = l(&sB94E, &sowDY, &sx9zE, &sBHzn, &sL81o, &sIw1l)
+var mGYHM = l(&sTCaa, &s30DK, &seP5v)
+var mrzTA = l(&sW90a)
+var mvPSo = l(&sQVpi)
+var mtO9p = l(&sxmdw, &szTEc, &sIkAs, &sJCvO, &sXZh2, &sXWyP, &s9k9n)
+var mrXRE = l(&sNc7w)
+var mwC2r = l(&sTmWt, &s8DNT, &s88iT)
+var mlMbZ = l(&sLk7G, &sAyiq, &szsmJ, &sd50m)
+var mfT1S = l(&sWTjo)
+var mP1cN = l(&sjlC6, &sBhxb, &sS1xQ)
+var mYWJV = l(&sTXZ5)
+var mOnxu = l(&sWJsw, &sbwHW, &sd1OH, &si70n, &sNsFQ, &sjU6I)
+var m4HPT = l(&stY0N, &sHPh9, &stP5f, &sDMt9)
+var m9aKY = l(&sdfj5, &sJe0u)
+var mzHdR = l(&sOG0R)
+var mYAbR = l(&spOWp)
+var mCxa3 = l(&sFfEb, &sKv5i)
+var mdilA = lh(&hdilA, &sFjae, &sV5lE, &swYqo, &s9HdV, &snvSW, &sGrbV, &sUmEB, &sF558, &sV6DS, &sWxHI, &slQd9, &sBgnn)
+var mHtaR = l(&s4FOg)
+var mTn4D = l(&s1FGS, &sX6Tn, &sKsln, &sPmlF, &sZPUH)
+var m69AW = l(&s0sCe)
+var mvHUx = l(&sgx6x)
+var mi8bE = l(&slIdB, &sEnIq)
+var m1IgP = l(&sRbI0, &sJkGa)
+var mJjFc = l(&svZvW, &sevZG)
+var mGeCz = l(&sU5G2, &sIkLn)
+var mrsuh = l(&sJ4fe, &s1Iwk)
+var mXQYp = l(&stKFK)
+var mRIHo = l(&s75ss)
+var miYcn = l(&szgD2, &sRGGJ, &sgko2)
+var mKaxA = l(&s9yYX)
+var mdmj1 = l(&sqM05, &sVK1u, &sJzC1)
+var mtmxC = l(&sNBIu)
+var m4wiu = l(&sAxqH, &sB853)
+var mqekW = l(&sNSFe, &sFYlL, &sNym3, &scOET, &sBrFj)
+var mEARB = l(&sqClp, &so7Pq, &sdjUb)
+var m1IOg = l(&s7GLf, &sUezY, &s5Uj7)
+var mJLr9 = l(&shIC9, &sowZH, &sTyHV)
+var mPyun = l(&spZKg)
+var mZQJJ = l(&sDnGP, &sDZwv, &sNhaA, &sGcYI, &sAsy5, &sfMuu, &skjSx)
+var mxBnW = l(&s5ED2, &sL951)
+var muO4m = l(&s4lfe, &sKfQu, &suCJf)
+var mnm20 = l(&suhvC)
+var marR5 = l(&sIyXa, &sRAdf, &seOmu)
+var mgIGo = l(&se7FH, &sog5A, &sdMxG, &spXWn, &sQew0)
+var m4UqV = l(&s9W1R, &syQM4)
+var mvp4U = l(&sqHMy)
+var mMy5A = l(&soDm4, &sUsaQ)
+var mnPSb = l(&sicyx, &sP8GQ, &sibp9)
+var mjyQK = l(&sp9AB, &sOL4w)
+var mMGKi = l(&sWR2f)
+var mw18q = l(&syr6q, &sKVOA, &sDX2N, &sASDt, &sH12v)
+var mpg7S = l(&sxWyE, &s8RdT)
+var m17o9 = l(&sNyGE)
+var mw2y9 = l(&saZaf)
+var mklId = l(&sVHdT, &szmQZ)
+var mvHUm = l(&svGtC, &sNziK)
+var mz7KD = l(&sS8lj, &sYQIc, &s2ZPb)
+var mfr1t = lh(&hfr1t, &sLFIx, &sfK6z, &sP3Gm, &sPBGd, &sqqIk, &s4Js1, &smN4v, &sx6Ny, &sncyf, &sC4F5, &swxoW, &s4fKn, &sxubQ)
+var mEyg1 = l(&sQ5Sm, &s4khV)
+var mW8wb = l(&sPmJ9, &sUtcD, &sxvBk, &s5OJL, &slEXV)
+var mL5M5 = l(&sOAzE)
+var mpbw2 = l(&sBVgl, &s84MX)
+var mACtP = l(&sloCk)
+var ml1zQ = l(&sCMCt)
+var mqw2T = l(&szut1)
+var mNxBt = l(&st4r6)
+var mqYb7 = l(&s3OP6, &seI13, &sToBv)
+var mwHfQ = l(&s5Gm0, &sk4HC, &sprTk)
+var m57Cw = l(&s1weR, &sB5Bf)
+var mNreH = l(&sPjFB)
+var mSs62 = l(&s9Tkd)
+var mvunP = l(&sYgrR)
+var mgxzN = lh(&hgxzN, &sZI7T, &sQlUu, &sna8v, &sTMph, &s21pd, &sD0vq, &sCHIu, &s8JyT, &sGhxJ, &sUGMj, &svFGa, &szr1Z, &sM3Nb, &skFx5, &sLONa, &s36pB)
+var m31yq = lh(&h31yq, &soLez, &saZwB, &s3s3p, &s7bYL, &sMosw, &s20Fz, &sG9jM, &sllI7, &sXmRt, &s6GNQ, &sn4tD, &stVNV, &s6J7A, &sVqNs, &sH0iE, &sY8X0, &sHrxq, &sIXld, &sD2mU)
+var mVAmF = l(&sdfNN)
+var mBU3s = l(&sdgt1, &srxey, &sa5oL, &sbYgE)
+var mDHEE = lh(&hDHEE, &sFaFX, &s9BiR, &slzoy, &sPjbl, &s7GyA, &sNS73, &saQQe, &sHj2O, &so7cs, &sdufI, &sW4C0, &sAN0c)
+var mr294 = l(&s8jhX)
+var m5Mar = l(&sHrpr)
+var m5ZFb = l(&sN8Rw, &sCUfH, &s9Z2m, &scyux, &sgPua, &slWmz)
+var mEzIn = l(&sTQfn, &sPRI4, &s79jq)
+var m1HR6 = l(&sLMSI, &ssSE6)
+var mf2Pn = l(&s6bkG, &sjiQl)
+var miglX = l(&sgMVY, &sE2zC, &sFg7s)
+var mXX5B = l(&sN0EA, &sbAGi, &sWWMF, &smCIR, &spNFQ, &smt30, &sUO3E, &sakUY)
+var mVWnV = l(&sqQTM, &sR5em, &s5dvB, &slQrc, &sgxMz, &syEM8)
+var m0U1S = l(&sgWLP)
+var m57e0 = l(&sTGne, &sm6Jy)
+var m2Rpc = l(&svoUJ, &s6FCJ)
+var mUWkC = l(&sWo0J, &sEY77, &sGmJI)
+var mxYBC = l(&s1eG1)
+var mrBpm = l(&sCXT4)
+var mdQMe = l(&sgQSq, &syb5E, &scc5X)
+var mRLJX = l(&s417v, &sjvBN)
+var mK1aN = l(&smh07)
+var mBhAg = l(&sZVAi)
+var mtnis = l(&sCuQ8, &sTHRZ)
+var mNOX9 = l(&sCQy6)
+var mdcQl = l(&sdpBy, &sCrwm, &sOFqk)
+var mGSH7 = l(&sCoH9, &sfeax, &sjNxD, &s07LQ, &sgQ7w, &sxy9r)
+var mmjU3 = l(&syE1I)
+var mgK67 = l(&sUbY7)
+var m4OlR = l(&scmSQ, &s3KFM, &sQNQe)
+var m4MaS = l(&sWLHd)
+var mSntt = l(&sauBc, &sYUZ5, &sFTEC, &sjjim, &s3IOE, &sVg7D, &sEGiI, &sqNwt)
+var mQALp = l(&sNEUK, &sNEfr, &sOTXs)
+var mgqPv = l(&sWVdG)
+var m4inZ = l(&slcLA, &sHI4H, &s1Ixe, &sidEd, &sMIFL)
+var mWZqg = l(&sOkjS, &sGiA7, &sXryk, &sSzoE)
+var mPoUl = l(&s4igF, &stdhQ, &sZbAt, &sGjiz)
+var mDaWp = l(&sTIIA, &sTW1m)
+var mK1RG = l(&sm3YV, &sInmg, &s7NvZ)
+var mHxWM = l(&swrWd, &srj28)
+var mjU0l = l(&sNc1e, &sR0kI)
+var miw0f = l(&sFiux)
+var mkPFE = l(&s2dyU, &s7Ir0, &sjDqr, &s5Smy, &scy62)
+var mP8TD = l(&ssQfa)
+var mQd7a = l(&s0zxk, &sy0Sn)
+var mwoOK = l(&stu7h)
+var mKE47 = l(&smLY3, &sPJsu, &sMxkh, &sycUX, &s8cEI)
+var mAueZ = l(&sK1gP, &svDkG, &shcdU, &sKgaG)
+var mDigz = l(&sKCmz, &slwkH)
+var mu99q = l(&sFSTy)
+var mzmYf = l(&s3O6g, &sECBk)
+var m0a0b = l(&sCqnO)
+var mavsC = l(&sSy4D, &szyDr, &sM3KA, &seZ3g, &sJVuF)
+var mhBb9 = l(&sOfR2, &ssE7D)
+var m8utI = l(&szrs8, &syaiv)
+var m8AwC = l(&sC1Gl)
+var mBaxL = l(&sqenh)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&smGb8)
+var mDzNX = l(&s6AaM)
+var m43IG = l(&sTqM2, &sXkir, &sX2lq)
+var m0idw = l(&suVjL, &slA1v, &s8kH1)
+var m5LTG = l(&sC3fj)
+var mhvzK = l(&sMUEi, &sM0tX, &sCpQw)
+var mSVbz = l(&spv2M, &sIkMC)
+var mOfYK = l(&sd9Ix)
+var mPRfU = l(&sDEla, &sJcO1, &sObAB)
+var mXGPc = l(&sqNoH)
+var m4Czq = l(&sPMAr, &sY6P7, &sQYuo)
+var mKGNe = l(&s4F7N)
+var mb1Wp = l(&shSwu, &sXGj9, &sjc3f, &suwL9)
+var mufGV = l(&sGl7b, &sdldu)
+var m4fM9 = l(&sNOkV, &sOhLJ, &stkOH)
+var mI26d = l(&sFAza)
+var mMUGb = l(&s3f7l, &s4Erl, &sVYQL, &sJJtW, &sb8Q5)
+var mCKFH = l(&sQcA9)
+var mMeqc = lh(&hMeqc, &sIUcU, &se6TT, &sdKPU, &szkSG, &suIuG, &sZEAg, &scU4h, &sxbrB, &szPyT)
+var mKYF0 = l(&sFceA)
+var m54fP = l(&sPTM6, &sEMXW, &sOE59, &sLAII, &s179P, &suzdj)
+var mpZuj = l(&sODc3)
+var mRzDR = l(&sDnss, &scjY9, &sgLkx, &sph8Q)
+var mOtT3 = l(&s3kkS)
+var mDefd = l(&sQTQq, &sVqqf, &sgKnr, &sJu04, &sNHwm, &sZS1f)
+var mDcJQ = l(&sTQhX)
+var mRrY0 = l(&sLfge)
+var mHGFf = l(&snvHD)
+var m4eMA = l(&sk5kH)
+var m1vhX = l(&scjZg)
+var moFKI = l(&sx4wD)
+var mhKbV = l(&sIyPS)
+var m2ace = l(&sTVKO)
+var mcD5Z = l(&snVnO)
+var m8DAY = l(&spWOU, &sBzQY)
+var mpxTW = l(&sAeYN)
+var m1axK = l(&sFV5M, &sIJxB, &sVuow, &s4pFA)
+var mBArm = l(&sMh0Z)
+var mmx6D = l(&sDaPX, &sfDoO, &sUSBD)
+var mMC0P = l(&sz00G)
+var m1ksC = lh(&h1ksC, &s9X9O, &s9r2X, &sAM2z, &sXPRF, &sfIBd, &sSde7, &sy19W, &sw49y, &sddWS, &srrtJ, &senf3, &sGpz5)
+var mazfg = l(&sxdmd)
+var mMmfN = l(&sOxct, &sBqp5, &si0BJ, &seLoy, &sVET0)
+var mJZ7g = l(&sVxnv)
+var mJonL = l(&siMSh, &sKVWI, &s9RGm, &sR9Pw, &spayI, &s5WB2, &srxRe)
+var mMiRI = l(&sUgEn)
+var mvFRC = l(&sDDyb)
+var m2i30 = l(&soRvc)
+var mrQZM = l(&srTh6)
+var mZzgH = l(&s9uyo, &sGbEw, &s45YM)
+var m5KJw = l(&sQruh, &sLaBU, &sD8og, &sdHOd, &sFABd, &s0OY5, &s8z4d, &sUGrM)
+var msrR1 = l(&sfL1v)
+var mxfsK = l(&s1LJm, &sLBb2, &sEdiK, &sKUtf, &s3EV8, &sbyB9)
+var maMtQ = l(&s6pGB)
+var mPdya = l(&sLKvS)
+var m9usE = l(&s4mbY, &sK4J4)
+var mK6AB = lh(&hK6AB, &s2Vfe, &sZwHe, &sJEko, &seU0P, &sR08V, &suMDX, &sxzoK, &skcwa, &slaiJ, &saahP, &sAleg, &sgcu2, &sQPLM)
+var mPFYH = l(&sBRb0, &sy8Fa)
+var m69Mu = l(&sYLz1, &sk2LT)
+var mE8nn = l(&sRQBO)
+var mJaGj = l(&siEhY, &sGl6p, &suLvV, &sja5X, &sBJjE, &sO1lQ, &smedG, &sQ6FD)
+var mk7xZ = l(&ss0Ue)
+var mygyj = l(&sON30, &sbnXT, &sLydh, &suFAY, &sZJAV, &spgLL)
+var mLKyX = l(&so2gW)
+var m9MED = l(&sUwBg, &srI1L, &shntO, &sxdwA, &sZ0m3, &sGsej, &s56DQ, &sHgHs)
+var mXqYR = l(&swNXF, &siZzs)
+var mElyK = l(&sqHI9, &sqYOD)
+var m3dPb = l(&sTSuV, &siqLD)
+var m2no6 = l(&sa11Q, &stXbA)
+var marZz = l(&sZzmS, &sbSt0, &sDrbr)
+var mNNrD = l(&sLphb, &sl1xY)
+var mUtZ8 = l(&sGxAp, &sroVX)
+var mPKCn = l(&s5jlw, &sAgUJ)
+var mxsHT = l(&sPJHw, &scAIg, &sadQT)
+var mFnKk = l(&sJjwE, &sxy94)
+var mLbjH = l(&s56UZ, &sZwkB, &sHeDz)
+var mcq0z = l(&sLvXC, &snPOn)
+var mCAdJ = l(&sPx9H, &sH6JT)
+var mBaji = l(&sBp4a, &s2htK)
+var mSxWp = l(&ssY4R, &sz1W5)
+var mITW4 = l(&sZNbi, &syL8d)
+var m3dTw = l(&sLUZJ, &suiAn, &soG23, &srrbn)
+var mpBYm = l(&sWPoF, &sNs5J)
+var mCeCw = l(&sNfte, &s4rQE)
+var mRzyp = l(&spA0B, &sKOpO)
+var mY5Zu = l(&sismv, &sChTg)
+var mMVmY = l(&s41bg, &s1uOk)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mcIpx = l(&s6VTO, &sJqBM)
+var m5NYd = l(&sLo3k, &sV9O5)
+var mbTnG = l(&s8MKq, &sp01K)
+var moNwE = l(&snHzE)
+var m0diA = l(&sREDb, &s5Ogj, &s8lF5, &sBmPr, &sFV3s, &sd5Pq, &sL0FJ)
+var mt7CZ = l(&sNJS4)
+var mU2bQ = l(&s4J7z, &sJaj0, &sM94G, &s9YOV, &sl2hP)
+var m1f6u = l(&sZcAI)
+var mQeOx = l(&sOhr5)
+var mjTek = l(&sposv)
+var mog4N = l(&s6gJT)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mKdle = l(&sv2MG, &sRNrf, &sFdHT)
+var msL2S = l(&smbWP, &sXe78, &seOpa, &scP5R, &s0TRF, &sGG6S, &sn5kp)
+var mwQUA = l(&sEg4R, &sTmll, &sYZST, &s1hmW, &s4w0v)
+var mMeNW = l(&sbjJ6, &s5V8X, &sm1sM)
+var mtREh = l(&sJr2r, &sEIO3, &s0GEA, &sTGBi, &sdkOh)
+
+var hdilA = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	6, 9, 0, 11, 3, 0, 0, 5, 0, 1, 10, 0, 4, 0, 2, 0, 0, 0, 0, 0, 0, 0, 12, 0,
 	0, 0, 0, 0, 0, 7, 0, 8,
 }}
-var hMetadata = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var hfr1t = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	0, 10, 0, 11, 0, 0, 4, 9, 2, 0, 5, 0, 8, 0, 0, 0, 0, 0, 13, 7, 6, 0, 0, 0,
 	0, 12, 1, 3, 0, 0, 0, 0,
 }}
-var hRetentionPeriod = smithy.MemberHash{Seed: 69, Slots: []uint16{
+var hgxzN = smithy.MemberHash{Seed: 69, Slots: []uint16{
 	0, 0, 10, 0, 5, 0, 2, 13, 0, 0, 11, 6, 0, 4, 0, 0, 0, 3, 0, 0, 0, 9, 16, 0,
 	15, 14, 12, 7, 0, 0, 1, 8,
 }}
-var hRow = smithy.MemberHash{Seed: 17, Slots: []uint16{
+var h31yq = smithy.MemberHash{Seed: 17, Slots: []uint16{
 	0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 11, 13, 15, 0, 3, 0, 17, 4, 0, 0, 0, 0, 0,
 	0, 0, 19, 0, 0, 7, 0, 0, 0, 18, 0, 1, 0, 0, 10, 16, 5, 0, 0, 0, 0, 12, 0, 2,
 	0, 9, 0, 0, 0, 0, 0, 0, 0, 14, 6, 0, 0, 0, 0, 0,
 }}
-var hRuleAction = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hDHEE = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	4, 0, 0, 0, 0, 0, 10, 0, 12, 0, 0, 6, 11, 1, 0, 0, 0, 3, 0, 5, 0, 0, 0, 0,
 	2, 0, 9, 7, 0, 0, 0, 8,
 }}
-var hCreateIngressPointRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hMeqc = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 3, 0, 9, 4, 0, 0, 0, 0, 5, 0, 0, 1, 0,
 	0, 0, 0, 0, 2, 6, 8, 0,
 }}
-var hGetAddressListImportJobResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h1ksC = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	6, 9, 0, 11, 3, 0, 0, 5, 0, 1, 10, 0, 4, 0, 2, 0, 0, 0, 0, 0, 0, 0, 12, 0,
 	0, 0, 0, 0, 0, 7, 0, 8,
 }}
-var hGetIngressPointResponse = smithy.MemberHash{Seed: 22, Slots: []uint16{
+var hK6AB = smithy.MemberHash{Seed: 22, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 1, 6, 10, 2, 0, 11, 3, 0, 0, 0, 0, 0, 0, 9, 4, 0, 0, 13,
 	7, 0, 12, 5, 8, 0, 0, 0,
 }}
 
-var sCreateAddonInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAddonInstance, Type: smithy.ShapeTypeOperation, Ext: &eCreateAddonInstance})
-var sCreateAddonSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAddonSubscription, Type: smithy.ShapeTypeOperation, Ext: &eCreateAddonSubscription})
-var sCreateAddressList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAddressList, Type: smithy.ShapeTypeOperation, Ext: &eCreateAddressList})
-var sCreateAddressListImportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAddressListImportJob, Type: smithy.ShapeTypeOperation, Ext: &eCreateAddressListImportJob})
-var sCreateArchive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateArchive, Type: smithy.ShapeTypeOperation, Ext: &eCreateArchive})
-var sCreateIngressPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIngressPoint, Type: smithy.ShapeTypeOperation, Ext: &eCreateIngressPoint})
-var sCreateRelay = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRelay, Type: smithy.ShapeTypeOperation, Ext: &eCreateRelay})
-var sCreateRuleSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleSet, Type: smithy.ShapeTypeOperation, Ext: &eCreateRuleSet})
-var sCreateTrafficPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrafficPolicy, Type: smithy.ShapeTypeOperation, Ext: &eCreateTrafficPolicy})
-var sDeleteAddonInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAddonInstance, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAddonInstance})
-var sDeleteAddonSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAddonSubscription, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAddonSubscription})
-var sDeleteAddressList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAddressList, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAddressList})
-var sDeleteArchive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteArchive, Type: smithy.ShapeTypeOperation, Ext: &eDeleteArchive})
-var sDeleteIngressPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIngressPoint, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIngressPoint})
-var sDeleteRelay = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRelay, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRelay})
-var sDeleteRuleSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuleSet, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRuleSet})
-var sDeleteTrafficPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTrafficPolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTrafficPolicy})
-var sDeregisterMemberFromAddressList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterMemberFromAddressList, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterMemberFromAddressList})
-var sGetAddonInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAddonInstance, Type: smithy.ShapeTypeOperation, Ext: &eGetAddonInstance})
-var sGetAddonSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAddonSubscription, Type: smithy.ShapeTypeOperation, Ext: &eGetAddonSubscription})
-var sGetAddressList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAddressList, Type: smithy.ShapeTypeOperation, Ext: &eGetAddressList})
-var sGetAddressListImportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAddressListImportJob, Type: smithy.ShapeTypeOperation, Ext: &eGetAddressListImportJob})
-var sGetArchive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchive, Type: smithy.ShapeTypeOperation, Ext: &eGetArchive})
-var sGetArchiveExport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveExport, Type: smithy.ShapeTypeOperation, Ext: &eGetArchiveExport})
-var sGetArchiveMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveMessage, Type: smithy.ShapeTypeOperation, Ext: &eGetArchiveMessage})
-var sGetArchiveMessageContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveMessageContent, Type: smithy.ShapeTypeOperation, Ext: &eGetArchiveMessageContent})
-var sGetArchiveSearch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveSearch, Type: smithy.ShapeTypeOperation, Ext: &eGetArchiveSearch})
-var sGetArchiveSearchResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveSearchResults, Type: smithy.ShapeTypeOperation, Ext: &eGetArchiveSearchResults})
-var sGetIngressPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIngressPoint, Type: smithy.ShapeTypeOperation, Ext: &eGetIngressPoint})
-var sGetMemberOfAddressList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMemberOfAddressList, Type: smithy.ShapeTypeOperation, Ext: &eGetMemberOfAddressList})
-var sGetRelay = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRelay, Type: smithy.ShapeTypeOperation, Ext: &eGetRelay})
-var sGetRuleSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuleSet, Type: smithy.ShapeTypeOperation, Ext: &eGetRuleSet})
-var sGetTrafficPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTrafficPolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetTrafficPolicy})
-var sListAddonInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAddonInstances, Type: smithy.ShapeTypeOperation, Ext: &eListAddonInstances})
-var sListAddonSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAddonSubscriptions, Type: smithy.ShapeTypeOperation, Ext: &eListAddonSubscriptions})
-var sListAddressListImportJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAddressListImportJobs, Type: smithy.ShapeTypeOperation, Ext: &eListAddressListImportJobs})
-var sListAddressLists = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAddressLists, Type: smithy.ShapeTypeOperation, Ext: &eListAddressLists})
-var sListArchiveExports = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListArchiveExports, Type: smithy.ShapeTypeOperation, Ext: &eListArchiveExports})
-var sListArchives = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListArchives, Type: smithy.ShapeTypeOperation, Ext: &eListArchives})
-var sListArchiveSearches = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListArchiveSearches, Type: smithy.ShapeTypeOperation, Ext: &eListArchiveSearches})
-var sListIngressPoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIngressPoints, Type: smithy.ShapeTypeOperation, Ext: &eListIngressPoints})
-var sListMembersOfAddressList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMembersOfAddressList, Type: smithy.ShapeTypeOperation, Ext: &eListMembersOfAddressList})
-var sListRelays = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRelays, Type: smithy.ShapeTypeOperation, Ext: &eListRelays})
-var sListRuleSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuleSets, Type: smithy.ShapeTypeOperation, Ext: &eListRuleSets})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTrafficPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrafficPolicies, Type: smithy.ShapeTypeOperation, Ext: &eListTrafficPolicies})
-var sRegisterMemberToAddressList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterMemberToAddressList, Type: smithy.ShapeTypeOperation, Ext: &eRegisterMemberToAddressList})
-var sStartAddressListImportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartAddressListImportJob, Type: smithy.ShapeTypeOperation, Ext: &eStartAddressListImportJob})
-var sStartArchiveExport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartArchiveExport, Type: smithy.ShapeTypeOperation, Ext: &eStartArchiveExport})
-var sStartArchiveSearch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartArchiveSearch, Type: smithy.ShapeTypeOperation, Ext: &eStartArchiveSearch})
-var sStopAddressListImportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopAddressListImportJob, Type: smithy.ShapeTypeOperation, Ext: &eStopAddressListImportJob})
-var sStopArchiveExport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopArchiveExport, Type: smithy.ShapeTypeOperation, Ext: &eStopArchiveExport})
-var sStopArchiveSearch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopArchiveSearch, Type: smithy.ShapeTypeOperation, Ext: &eStopArchiveSearch})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateArchive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateArchive, Type: smithy.ShapeTypeOperation, Ext: &eUpdateArchive})
-var sUpdateIngressPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIngressPoint, Type: smithy.ShapeTypeOperation, Ext: &eUpdateIngressPoint})
-var sUpdateRelay = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRelay, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRelay})
-var sUpdateRuleSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuleSet, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRuleSet})
-var sUpdateTrafficPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrafficPolicy, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTrafficPolicy})
-var s_MailManagerSvc = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MailManagerSvc, Type: smithy.ShapeTypeService, Ext: &e_MailManagerSvc})
-var sAcceptAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptAction, Members: &mAcceptAction, Type: smithy.ShapeTypeEnum, Ext: &eAcceptAction})
-var sAcceptAction_ALLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcceptAction_ALLOW})
-var sAcceptAction_DENY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DENY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcceptAction_DENY})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sActionFailurePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActionFailurePolicy, Members: &mActionFailurePolicy, Type: smithy.ShapeTypeEnum, Ext: &eActionFailurePolicy})
-var sActionFailurePolicy_CONTINUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTINUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionFailurePolicy_CONTINUE})
-var sActionFailurePolicy_DROP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DROP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionFailurePolicy_DROP})
-var sAddHeaderAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddHeaderAction, Members: &mAddHeaderAction, Type: smithy.ShapeTypeStructure, Ext: &eAddHeaderAction})
-var sAddHeaderAction_HeaderName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HeaderName", ID: &i_HeaderName, Type: smithy.ShapeTypeString, Ext: &eAddHeaderAction_HeaderName})
-var sAddHeaderAction_HeaderValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HeaderValue", ID: &i_HeaderValue, Type: smithy.ShapeTypeString, Ext: &eAddHeaderAction_HeaderValue})
-var sAddonInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddonInstance, Members: &mAddonInstance, Type: smithy.ShapeTypeStructure, Ext: &eAddonInstance})
-var sAddonInstance_AddonInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonInstanceId", ID: &i_AddonInstanceId, Type: smithy.ShapeTypeString, Ext: &eAddonInstance_AddonInstanceId})
-var sAddonInstance_AddonSubscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonSubscriptionId", ID: &i_AddonSubscriptionId, Type: smithy.ShapeTypeString, Ext: &eAddonInstance_AddonSubscriptionId})
-var sAddonInstance_AddonName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonName", ID: &i_AddonName, Type: smithy.ShapeTypeString, Ext: &eAddonInstance_AddonName})
-var sAddonInstance_AddonInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonInstanceArn", ID: &i_AddonInstanceArn, Type: smithy.ShapeTypeString, Ext: &eAddonInstance_AddonInstanceArn})
-var sAddonInstance_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAddonInstance_CreatedTimestamp})
-var s_AddonInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddonInstanceArn, Type: smithy.ShapeTypeString, Ext: &e_AddonInstanceArn})
-var s_AddonInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddonInstanceId, Type: smithy.ShapeTypeString, Ext: &e_AddonInstanceId})
-var s_AddonInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddonInstances, Members: &m_AddonInstances, Type: smithy.ShapeTypeList, Ext: &e_AddonInstances})
-var s_AddonInstances_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAddonInstance, Members: &mAddonInstance, Type: smithy.ShapeTypeStructure, Ext: &e_AddonInstances_member})
-var s_AddonName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddonName, Type: smithy.ShapeTypeString, Ext: &e_AddonName})
-var sAddonSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddonSubscription, Members: &mAddonSubscription, Type: smithy.ShapeTypeStructure, Ext: &eAddonSubscription})
-var sAddonSubscription_AddonSubscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonSubscriptionId", ID: &i_AddonSubscriptionId, Type: smithy.ShapeTypeString, Ext: &eAddonSubscription_AddonSubscriptionId})
-var sAddonSubscription_AddonName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonName", ID: &i_AddonName, Type: smithy.ShapeTypeString, Ext: &eAddonSubscription_AddonName})
-var sAddonSubscription_AddonSubscriptionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonSubscriptionArn", ID: &i_AddonSubscriptionArn, Type: smithy.ShapeTypeString, Ext: &eAddonSubscription_AddonSubscriptionArn})
-var sAddonSubscription_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAddonSubscription_CreatedTimestamp})
-var s_AddonSubscriptionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddonSubscriptionArn, Type: smithy.ShapeTypeString, Ext: &e_AddonSubscriptionArn})
-var s_AddonSubscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddonSubscriptionId, Type: smithy.ShapeTypeString, Ext: &e_AddonSubscriptionId})
-var s_AddonSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddonSubscriptions, Members: &m_AddonSubscriptions, Type: smithy.ShapeTypeList, Ext: &e_AddonSubscriptions})
-var s_AddonSubscriptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAddonSubscription, Members: &mAddonSubscription, Type: smithy.ShapeTypeStructure, Ext: &e_AddonSubscriptions_member})
-var s_Address = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Address, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_Address})
-var sAddressFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddressFilter, Members: &mAddressFilter, Type: smithy.ShapeTypeStructure, Ext: &eAddressFilter})
-var sAddressFilter_AddressPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressPrefix", ID: &i_AddressPrefix, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eAddressFilter_AddressPrefix})
-var sAddressList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddressList, Members: &mAddressList, Type: smithy.ShapeTypeStructure, Ext: &eAddressList})
-var sAddressList_AddressListId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListId", ID: &i_AddressListId, Type: smithy.ShapeTypeString, Ext: &eAddressList_AddressListId})
-var sAddressList_AddressListArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListArn", ID: &i_AddressListArn, Type: smithy.ShapeTypeString, Ext: &eAddressList_AddressListArn})
-var sAddressList_AddressListName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListName", ID: &i_AddressListName, Type: smithy.ShapeTypeString, Ext: &eAddressList_AddressListName})
-var sAddressList_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAddressList_CreatedTimestamp})
-var sAddressList_LastUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAddressList_LastUpdatedTimestamp})
-var s_AddressListArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressListArn, Type: smithy.ShapeTypeString, Ext: &e_AddressListArn})
-var s_AddressListId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressListId, Type: smithy.ShapeTypeString, Ext: &e_AddressListId})
-var s_AddressListName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressListName, Type: smithy.ShapeTypeString, Ext: &e_AddressListName})
-var s_AddressLists = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressLists, Members: &m_AddressLists, Type: smithy.ShapeTypeList, Ext: &e_AddressLists})
-var s_AddressLists_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAddressList, Members: &mAddressList, Type: smithy.ShapeTypeStructure, Ext: &e_AddressLists_member})
-var s_AddressPageSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressPageSize, Type: smithy.ShapeTypeInteger, Ext: &e_AddressPageSize})
-var s_AddressPrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressPrefix, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_AddressPrefix})
-var sAnalysis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalysis, Members: &mAnalysis, Type: smithy.ShapeTypeStructure, Ext: &eAnalysis})
-var sAnalysis_Analyzer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Analyzer", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eAnalysis_Analyzer})
-var sAnalysis_ResultField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultField", ID: &i_ResultField, Type: smithy.ShapeTypeString, Ext: &eAnalysis_ResultField})
-var s_AnalyzerArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &e_AnalyzerArn})
-var sArchive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchive, Members: &mArchive, Type: smithy.ShapeTypeStructure, Ext: &eArchive})
-var sArchive_ArchiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveId", ID: &i_ArchiveIdString, Type: smithy.ShapeTypeString, Ext: &eArchive_ArchiveId})
-var sArchive_ArchiveName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveName", ID: &i_ArchiveNameString, Type: smithy.ShapeTypeString, Ext: &eArchive_ArchiveName})
-var sArchive_ArchiveState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveState", ID: &iArchiveState, Members: &mArchiveState, Type: smithy.ShapeTypeEnum, Ext: &eArchive_ArchiveState})
-var sArchive_LastUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eArchive_LastUpdatedTimestamp})
-var sArchiveAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveAction, Members: &mArchiveAction, Type: smithy.ShapeTypeStructure, Ext: &eArchiveAction})
-var sArchiveAction_ActionFailurePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionFailurePolicy", ID: &iActionFailurePolicy, Members: &mActionFailurePolicy, Type: smithy.ShapeTypeEnum, Ext: &eArchiveAction_ActionFailurePolicy})
-var sArchiveAction_TargetArchive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetArchive", ID: &i_NameOrArn, Type: smithy.ShapeTypeString, Ext: &eArchiveAction_TargetArchive})
-var s_ArchiveArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArchiveArn, Type: smithy.ShapeTypeString, Ext: &e_ArchiveArn})
-var sArchiveBooleanEmailAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveBooleanEmailAttribute, Members: &mArchiveBooleanEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eArchiveBooleanEmailAttribute})
-var sArchiveBooleanEmailAttribute_HAS_ATTACHMENTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HAS_ATTACHMENTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArchiveBooleanEmailAttribute_HAS_ATTACHMENTS})
-var sArchiveBooleanExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveBooleanExpression, Members: &mArchiveBooleanExpression, Type: smithy.ShapeTypeStructure, Ext: &eArchiveBooleanExpression})
-var sArchiveBooleanExpression_Evaluate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Evaluate", ID: &iArchiveBooleanToEvaluate, Members: &mArchiveBooleanToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eArchiveBooleanExpression_Evaluate})
-var sArchiveBooleanExpression_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iArchiveBooleanOperator, Members: &mArchiveBooleanOperator, Type: smithy.ShapeTypeEnum, Ext: &eArchiveBooleanExpression_Operator})
-var sArchiveBooleanOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveBooleanOperator, Members: &mArchiveBooleanOperator, Type: smithy.ShapeTypeEnum, Ext: &eArchiveBooleanOperator})
-var sArchiveBooleanOperator_IS_TRUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IS_TRUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArchiveBooleanOperator_IS_TRUE})
-var sArchiveBooleanOperator_IS_FALSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IS_FALSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArchiveBooleanOperator_IS_FALSE})
-var sArchiveBooleanToEvaluate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveBooleanToEvaluate, Members: &mArchiveBooleanToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eArchiveBooleanToEvaluate})
-var sArchiveBooleanToEvaluate_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &iArchiveBooleanEmailAttribute, Members: &mArchiveBooleanEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eArchiveBooleanToEvaluate_Attribute})
-var s_ArchivedMessageId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArchivedMessageId, Type: smithy.ShapeTypeString, Ext: &e_ArchivedMessageId})
-var sArchiveFilterCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveFilterCondition, Members: &mArchiveFilterCondition, Type: smithy.ShapeTypeUnion, Ext: &eArchiveFilterCondition})
-var sArchiveFilterCondition_StringExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StringExpression", ID: &iArchiveStringExpression, Members: &mArchiveStringExpression, Type: smithy.ShapeTypeStructure, Ext: &eArchiveFilterCondition_StringExpression})
-var sArchiveFilterCondition_BooleanExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BooleanExpression", ID: &iArchiveBooleanExpression, Members: &mArchiveBooleanExpression, Type: smithy.ShapeTypeStructure, Ext: &eArchiveFilterCondition_BooleanExpression})
-var s_ArchiveFilterConditions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArchiveFilterConditions, Members: &m_ArchiveFilterConditions, Type: smithy.ShapeTypeList, Ext: &e_ArchiveFilterConditions})
-var s_ArchiveFilterConditions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iArchiveFilterCondition, Members: &mArchiveFilterCondition, Type: smithy.ShapeTypeUnion, Ext: &e_ArchiveFilterConditions_member})
-var sArchiveFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveFilters, Members: &mArchiveFilters, Type: smithy.ShapeTypeStructure, Ext: &eArchiveFilters})
-var sArchiveFilters_Include = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Include", ID: &i_ArchiveFilterConditions, Members: &m_ArchiveFilterConditions, Type: smithy.ShapeTypeList, Ext: &eArchiveFilters_Include})
-var sArchiveFilters_Unless = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unless", ID: &i_ArchiveFilterConditions, Members: &m_ArchiveFilterConditions, Type: smithy.ShapeTypeList, Ext: &eArchiveFilters_Unless})
-var s_ArchiveId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArchiveId, Type: smithy.ShapeTypeString, Ext: &e_ArchiveId})
-var s_ArchiveIdString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArchiveIdString, Type: smithy.ShapeTypeString, Ext: &e_ArchiveIdString})
-var s_ArchiveNameString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArchiveNameString, Type: smithy.ShapeTypeString, Ext: &e_ArchiveNameString})
-var sArchiveRetention = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveRetention, Members: &mArchiveRetention, Type: smithy.ShapeTypeUnion, Ext: &eArchiveRetention})
-var sArchiveRetention_RetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriod", ID: &iRetentionPeriod, Members: &mRetentionPeriod, Type: smithy.ShapeTypeEnum, Ext: &eArchiveRetention_RetentionPeriod})
-var s_ArchivesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArchivesList, Members: &m_ArchivesList, Type: smithy.ShapeTypeList, Ext: &e_ArchivesList})
-var s_ArchivesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iArchive, Members: &mArchive, Type: smithy.ShapeTypeStructure, Ext: &e_ArchivesList_member})
-var sArchiveState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveState, Members: &mArchiveState, Type: smithy.ShapeTypeEnum, Ext: &eArchiveState})
-var sArchiveState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArchiveState_ACTIVE})
-var sArchiveState_PENDING_DELETION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DELETION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArchiveState_PENDING_DELETION})
-var sArchiveStringEmailAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveStringEmailAttribute, Members: &mArchiveStringEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eArchiveStringEmailAttribute})
-var sArchiveStringEmailAttribute_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArchiveStringEmailAttribute_TO})
-var sArchiveStringEmailAttribute_FROM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FROM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArchiveStringEmailAttribute_FROM})
-var sArchiveStringEmailAttribute_CC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArchiveStringEmailAttribute_CC})
-var sArchiveStringEmailAttribute_SUBJECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBJECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArchiveStringEmailAttribute_SUBJECT})
-var sArchiveStringEmailAttribute_ENVELOPE_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENVELOPE_TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArchiveStringEmailAttribute_ENVELOPE_TO})
-var sArchiveStringEmailAttribute_ENVELOPE_FROM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENVELOPE_FROM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArchiveStringEmailAttribute_ENVELOPE_FROM})
-var sArchiveStringExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveStringExpression, Members: &mArchiveStringExpression, Type: smithy.ShapeTypeStructure, Ext: &eArchiveStringExpression})
-var sArchiveStringExpression_Evaluate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Evaluate", ID: &iArchiveStringToEvaluate, Members: &mArchiveStringToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eArchiveStringExpression_Evaluate})
-var sArchiveStringExpression_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iArchiveStringOperator, Members: &mArchiveStringOperator, Type: smithy.ShapeTypeEnum, Ext: &eArchiveStringExpression_Operator})
-var sArchiveStringExpression_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_StringValueList, Members: &m_StringValueList, Type: smithy.ShapeTypeList, Ext: &eArchiveStringExpression_Values})
-var sArchiveStringOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveStringOperator, Members: &mArchiveStringOperator, Type: smithy.ShapeTypeEnum, Ext: &eArchiveStringOperator})
-var sArchiveStringOperator_CONTAINS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTAINS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArchiveStringOperator_CONTAINS})
-var sArchiveStringToEvaluate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveStringToEvaluate, Members: &mArchiveStringToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eArchiveStringToEvaluate})
-var sArchiveStringToEvaluate_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &iArchiveStringEmailAttribute, Members: &mArchiveStringEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eArchiveStringToEvaluate_Attribute})
-var sBounceAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBounceAction, Members: &mBounceAction, Type: smithy.ShapeTypeStructure, Ext: &eBounceAction})
-var sBounceAction_ActionFailurePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionFailurePolicy", ID: &iActionFailurePolicy, Members: &mActionFailurePolicy, Type: smithy.ShapeTypeEnum, Ext: &eBounceAction_ActionFailurePolicy})
-var sBounceAction_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eBounceAction_RoleArn})
-var sBounceAction_Sender = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sender", ID: &i_EmailAddress, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eBounceAction_Sender})
-var sBounceAction_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &i_StatusCode, Type: smithy.ShapeTypeString, Ext: &eBounceAction_StatusCode})
-var sBounceAction_SmtpReplyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SmtpReplyCode", ID: &i_SmtpReplyCode, Type: smithy.ShapeTypeString, Ext: &eBounceAction_SmtpReplyCode})
-var sBounceAction_DiagnosticMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiagnosticMessage", ID: &i_DiagnosticMessage, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eBounceAction_DiagnosticMessage})
-var sBounceAction_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_BounceMessage, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eBounceAction_Message})
-var s_BounceMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BounceMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_BounceMessage})
-var s_CAContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CAContent, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_CAContent})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_CrlContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CrlContent, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_CrlContent})
-var sDeliverToMailboxAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliverToMailboxAction, Members: &mDeliverToMailboxAction, Type: smithy.ShapeTypeStructure, Ext: &eDeliverToMailboxAction})
-var sDeliverToMailboxAction_ActionFailurePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionFailurePolicy", ID: &iActionFailurePolicy, Members: &mActionFailurePolicy, Type: smithy.ShapeTypeEnum, Ext: &eDeliverToMailboxAction_ActionFailurePolicy})
-var sDeliverToMailboxAction_MailboxArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MailboxArn", ID: &i_NameOrArn, Type: smithy.ShapeTypeString, Ext: &eDeliverToMailboxAction_MailboxArn})
-var sDeliverToMailboxAction_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eDeliverToMailboxAction_RoleArn})
-var sDeliverToQBusinessAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliverToQBusinessAction, Members: &mDeliverToQBusinessAction, Type: smithy.ShapeTypeStructure, Ext: &eDeliverToQBusinessAction})
-var sDeliverToQBusinessAction_ActionFailurePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionFailurePolicy", ID: &iActionFailurePolicy, Members: &mActionFailurePolicy, Type: smithy.ShapeTypeEnum, Ext: &eDeliverToQBusinessAction_ActionFailurePolicy})
-var sDeliverToQBusinessAction_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationId", ID: &i_QBusinessApplicationId, Type: smithy.ShapeTypeString, Ext: &eDeliverToQBusinessAction_ApplicationId})
-var sDeliverToQBusinessAction_IndexId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexId", ID: &i_QBusinessIndexId, Type: smithy.ShapeTypeString, Ext: &eDeliverToQBusinessAction_IndexId})
-var sDeliverToQBusinessAction_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eDeliverToQBusinessAction_RoleArn})
-var s_DiagnosticMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiagnosticMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_DiagnosticMessage})
-var sDropAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDropAction, Type: smithy.ShapeTypeStructure, Ext: &eDropAction})
-var s_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailAddress, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_EmailAddress})
-var s_EmailReceivedHeadersList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailReceivedHeadersList, Members: &m_EmailReceivedHeadersList, Type: smithy.ShapeTypeList, Ext: &e_EmailReceivedHeadersList})
-var s_EmailReceivedHeadersList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_EmailReceivedHeadersList_member})
-var sEnvelope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvelope, Members: &mEnvelope, Type: smithy.ShapeTypeStructure, Ext: &eEnvelope})
-var sEnvelope_Helo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Helo", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEnvelope_Helo})
-var sEnvelope_From = smithy.NewStaticSchema(smithy.StaticSchema{Member: "From", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEnvelope_From})
-var sEnvelope_To = smithy.NewStaticSchema(smithy.StaticSchema{Member: "To", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eEnvelope_To})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sExportDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportDestinationConfiguration, Members: &mExportDestinationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eExportDestinationConfiguration})
-var sExportDestinationConfiguration_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &iS3ExportDestinationConfiguration, Members: &mS3ExportDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExportDestinationConfiguration_S3})
-var s_ExportId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExportId, Type: smithy.ShapeTypeString, Ext: &e_ExportId})
-var s_ExportMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExportMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ExportMaxResults})
-var sExportState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportState, Members: &mExportState, Type: smithy.ShapeTypeEnum, Ext: &eExportState})
-var sExportState_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportState_QUEUED})
-var sExportState_PREPROCESSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PREPROCESSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportState_PREPROCESSING})
-var sExportState_PROCESSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROCESSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportState_PROCESSING})
-var sExportState_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportState_COMPLETED})
-var sExportState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportState_FAILED})
-var sExportState_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportState_CANCELLED})
-var sExportStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportStatus, Members: &mExportStatus, Type: smithy.ShapeTypeStructure, Ext: &eExportStatus})
-var sExportStatus_SubmissionTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmissionTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eExportStatus_SubmissionTimestamp})
-var sExportStatus_CompletionTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eExportStatus_CompletionTimestamp})
-var sExportStatus_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iExportState, Members: &mExportState, Type: smithy.ShapeTypeEnum, Ext: &eExportStatus_State})
-var sExportStatus_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eExportStatus_ErrorMessage})
-var sExportSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportSummary, Members: &mExportSummary, Type: smithy.ShapeTypeStructure, Ext: &eExportSummary})
-var sExportSummary_ExportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportId", ID: &i_ExportId, Type: smithy.ShapeTypeString, Ext: &eExportSummary_ExportId})
-var sExportSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iExportStatus, Members: &mExportStatus, Type: smithy.ShapeTypeStructure, Ext: &eExportSummary_Status})
-var s_ExportSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExportSummaryList, Members: &m_ExportSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ExportSummaryList})
-var s_ExportSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExportSummary, Members: &mExportSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ExportSummaryList_member})
-var s_HeaderName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HeaderName, Type: smithy.ShapeTypeString, Ext: &e_HeaderName})
-var s_HeaderValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HeaderValue, Type: smithy.ShapeTypeString, Ext: &e_HeaderValue})
-var s_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArn})
-var s_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &e_IdempotencyToken})
-var s_IdOrArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdOrArn, Type: smithy.ShapeTypeString, Ext: &e_IdOrArn})
-var sImportDataFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportDataFormat, Members: &mImportDataFormat, Type: smithy.ShapeTypeStructure, Ext: &eImportDataFormat})
-var sImportDataFormat_ImportDataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportDataType", ID: &iImportDataType, Members: &mImportDataType, Type: smithy.ShapeTypeEnum, Ext: &eImportDataFormat_ImportDataType})
-var sImportDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportDataType, Members: &mImportDataType, Type: smithy.ShapeTypeEnum, Ext: &eImportDataType})
-var sImportDataType_CSV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CSV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportDataType_CSV})
-var sImportDataType_JSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportDataType_JSON})
-var sImportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportJob, Members: &mImportJob, Type: smithy.ShapeTypeStructure, Ext: &eImportJob})
-var sImportJob_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eImportJob_JobId})
-var sImportJob_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &eImportJob_Name})
-var sImportJob_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iImportJobStatus, Members: &mImportJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eImportJob_Status})
-var sImportJob_PreSignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreSignedUrl", ID: &i_PreSignedUrl, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eImportJob_PreSignedUrl})
-var sImportJob_ImportedItemsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportedItemsCount", ID: &i_JobItemsCount, Type: smithy.ShapeTypeInteger, Ext: &eImportJob_ImportedItemsCount})
-var sImportJob_FailedItemsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedItemsCount", ID: &i_JobItemsCount, Type: smithy.ShapeTypeInteger, Ext: &eImportJob_FailedItemsCount})
-var sImportJob_ImportDataFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportDataFormat", ID: &iImportDataFormat, Members: &mImportDataFormat, Type: smithy.ShapeTypeStructure, Ext: &eImportJob_ImportDataFormat})
-var sImportJob_AddressListId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListId", ID: &i_AddressListId, Type: smithy.ShapeTypeString, Ext: &eImportJob_AddressListId})
-var sImportJob_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImportJob_CreatedTimestamp})
-var sImportJob_StartTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImportJob_StartTimestamp})
-var sImportJob_CompletedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImportJob_CompletedTimestamp})
-var sImportJob_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eImportJob_Error})
-var s_ImportJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImportJobs, Members: &m_ImportJobs, Type: smithy.ShapeTypeList, Ext: &e_ImportJobs})
-var s_ImportJobs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImportJob, Members: &mImportJob, Type: smithy.ShapeTypeStructure, Ext: &e_ImportJobs_member})
-var sImportJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportJobStatus, Members: &mImportJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eImportJobStatus})
-var sImportJobStatus_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportJobStatus_CREATED})
-var sImportJobStatus_PROCESSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROCESSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportJobStatus_PROCESSING})
-var sImportJobStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportJobStatus_COMPLETED})
-var sImportJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportJobStatus_FAILED})
-var sImportJobStatus_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportJobStatus_STOPPED})
-var s_IngressAddressListArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngressAddressListArnList, Members: &m_IngressAddressListArnList, Type: smithy.ShapeTypeList, Ext: &e_IngressAddressListArnList})
-var s_IngressAddressListArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AddressListArn, Type: smithy.ShapeTypeString, Ext: &e_IngressAddressListArnList_member})
-var sIngressAddressListEmailAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressAddressListEmailAttribute, Members: &mIngressAddressListEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eIngressAddressListEmailAttribute})
-var sIngressAddressListEmailAttribute_RECIPIENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECIPIENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressAddressListEmailAttribute_RECIPIENT})
-var sIngressAnalysis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressAnalysis, Members: &mIngressAnalysis, Type: smithy.ShapeTypeStructure, Ext: &eIngressAnalysis})
-var sIngressAnalysis_Analyzer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Analyzer", ID: &i_AnalyzerArn, Type: smithy.ShapeTypeString, Ext: &eIngressAnalysis_Analyzer})
-var sIngressAnalysis_ResultField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultField", ID: &i_ResultField, Type: smithy.ShapeTypeString, Ext: &eIngressAnalysis_ResultField})
-var sIngressBooleanExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressBooleanExpression, Members: &mIngressBooleanExpression, Type: smithy.ShapeTypeStructure, Ext: &eIngressBooleanExpression})
-var sIngressBooleanExpression_Evaluate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Evaluate", ID: &iIngressBooleanToEvaluate, Members: &mIngressBooleanToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eIngressBooleanExpression_Evaluate})
-var sIngressBooleanExpression_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iIngressBooleanOperator, Members: &mIngressBooleanOperator, Type: smithy.ShapeTypeEnum, Ext: &eIngressBooleanExpression_Operator})
-var sIngressBooleanOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressBooleanOperator, Members: &mIngressBooleanOperator, Type: smithy.ShapeTypeEnum, Ext: &eIngressBooleanOperator})
-var sIngressBooleanOperator_IS_TRUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IS_TRUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressBooleanOperator_IS_TRUE})
-var sIngressBooleanOperator_IS_FALSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IS_FALSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressBooleanOperator_IS_FALSE})
-var sIngressBooleanToEvaluate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressBooleanToEvaluate, Members: &mIngressBooleanToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eIngressBooleanToEvaluate})
-var sIngressBooleanToEvaluate_Analysis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Analysis", ID: &iIngressAnalysis, Members: &mIngressAnalysis, Type: smithy.ShapeTypeStructure, Ext: &eIngressBooleanToEvaluate_Analysis})
-var sIngressBooleanToEvaluate_IsInAddressList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsInAddressList", ID: &iIngressIsInAddressList, Members: &mIngressIsInAddressList, Type: smithy.ShapeTypeStructure, Ext: &eIngressBooleanToEvaluate_IsInAddressList})
-var sIngressIpOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressIpOperator, Members: &mIngressIpOperator, Type: smithy.ShapeTypeEnum, Ext: &eIngressIpOperator})
-var sIngressIpOperator_CIDR_MATCHES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CIDR_MATCHES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressIpOperator_CIDR_MATCHES})
-var sIngressIpOperator_NOT_CIDR_MATCHES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_CIDR_MATCHES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressIpOperator_NOT_CIDR_MATCHES})
-var sIngressIpToEvaluate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressIpToEvaluate, Members: &mIngressIpToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eIngressIpToEvaluate})
-var sIngressIpToEvaluate_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &iIngressIpv4Attribute, Members: &mIngressIpv4Attribute, Type: smithy.ShapeTypeEnum, Ext: &eIngressIpToEvaluate_Attribute})
-var sIngressIpv4Attribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressIpv4Attribute, Members: &mIngressIpv4Attribute, Type: smithy.ShapeTypeEnum, Ext: &eIngressIpv4Attribute})
-var sIngressIpv4Attribute_SENDER_IP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SENDER_IP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressIpv4Attribute_SENDER_IP})
-var sIngressIpv4Expression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressIpv4Expression, Members: &mIngressIpv4Expression, Type: smithy.ShapeTypeStructure, Ext: &eIngressIpv4Expression})
-var sIngressIpv4Expression_Evaluate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Evaluate", ID: &iIngressIpToEvaluate, Members: &mIngressIpToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eIngressIpv4Expression_Evaluate})
-var sIngressIpv4Expression_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iIngressIpOperator, Members: &mIngressIpOperator, Type: smithy.ShapeTypeEnum, Ext: &eIngressIpv4Expression_Operator})
-var sIngressIpv4Expression_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_Ipv4Cidrs, Members: &m_Ipv4Cidrs, Type: smithy.ShapeTypeList, Ext: &eIngressIpv4Expression_Values})
-var sIngressIpv6Attribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressIpv6Attribute, Members: &mIngressIpv6Attribute, Type: smithy.ShapeTypeEnum, Ext: &eIngressIpv6Attribute})
-var sIngressIpv6Attribute_SENDER_IPV6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SENDER_IPV6", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressIpv6Attribute_SENDER_IPV6})
-var sIngressIpv6Expression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressIpv6Expression, Members: &mIngressIpv6Expression, Type: smithy.ShapeTypeStructure, Ext: &eIngressIpv6Expression})
-var sIngressIpv6Expression_Evaluate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Evaluate", ID: &iIngressIpv6ToEvaluate, Members: &mIngressIpv6ToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eIngressIpv6Expression_Evaluate})
-var sIngressIpv6Expression_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iIngressIpOperator, Members: &mIngressIpOperator, Type: smithy.ShapeTypeEnum, Ext: &eIngressIpv6Expression_Operator})
-var sIngressIpv6Expression_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_Ipv6Cidrs, Members: &m_Ipv6Cidrs, Type: smithy.ShapeTypeList, Ext: &eIngressIpv6Expression_Values})
-var sIngressIpv6ToEvaluate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressIpv6ToEvaluate, Members: &mIngressIpv6ToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eIngressIpv6ToEvaluate})
-var sIngressIpv6ToEvaluate_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &iIngressIpv6Attribute, Members: &mIngressIpv6Attribute, Type: smithy.ShapeTypeEnum, Ext: &eIngressIpv6ToEvaluate_Attribute})
-var sIngressIsInAddressList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressIsInAddressList, Members: &mIngressIsInAddressList, Type: smithy.ShapeTypeStructure, Ext: &eIngressIsInAddressList})
-var sIngressIsInAddressList_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &iIngressAddressListEmailAttribute, Members: &mIngressAddressListEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eIngressIsInAddressList_Attribute})
-var sIngressIsInAddressList_AddressLists = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressLists", ID: &i_IngressAddressListArnList, Members: &m_IngressAddressListArnList, Type: smithy.ShapeTypeList, Ext: &eIngressIsInAddressList_AddressLists})
-var sIngressPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressPoint, Members: &mIngressPoint, Type: smithy.ShapeTypeStructure, Ext: &eIngressPoint})
-var sIngressPoint_IngressPointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointName", ID: &i_IngressPointName, Type: smithy.ShapeTypeString, Ext: &eIngressPoint_IngressPointName})
-var sIngressPoint_IngressPointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointId", ID: &i_IngressPointId, Type: smithy.ShapeTypeString, Ext: &eIngressPoint_IngressPointId})
-var sIngressPoint_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iIngressPointStatus, Members: &mIngressPointStatus, Type: smithy.ShapeTypeEnum, Ext: &eIngressPoint_Status})
-var sIngressPoint_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iIngressPointType, Members: &mIngressPointType, Type: smithy.ShapeTypeEnum, Ext: &eIngressPoint_Type})
-var sIngressPoint_ARecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARecord", ID: &i_IngressPointARecord, Type: smithy.ShapeTypeString, Ext: &eIngressPoint_ARecord})
-var s_IngressPointARecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngressPointARecord, Type: smithy.ShapeTypeString, Ext: &e_IngressPointARecord})
-var s_IngressPointArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngressPointArn, Type: smithy.ShapeTypeString, Ext: &e_IngressPointArn})
-var sIngressPointAuthConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressPointAuthConfiguration, Members: &mIngressPointAuthConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointAuthConfiguration})
-var sIngressPointAuthConfiguration_IngressPointPasswordConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointPasswordConfiguration", ID: &iIngressPointPasswordConfiguration, Members: &mIngressPointPasswordConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointAuthConfiguration_IngressPointPasswordConfiguration})
-var sIngressPointAuthConfiguration_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eIngressPointAuthConfiguration_SecretArn})
-var sIngressPointAuthConfiguration_TlsAuthConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TlsAuthConfiguration", ID: &iTlsAuthConfiguration, Members: &mTlsAuthConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointAuthConfiguration_TlsAuthConfiguration})
-var sIngressPointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressPointConfiguration, Members: &mIngressPointConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eIngressPointConfiguration})
-var sIngressPointConfiguration_SmtpPassword = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SmtpPassword", ID: &i_SmtpPassword, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eIngressPointConfiguration_SmtpPassword})
-var sIngressPointConfiguration_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eIngressPointConfiguration_SecretArn})
-var sIngressPointConfiguration_TlsAuthConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TlsAuthConfiguration", ID: &iTlsAuthConfiguration, Members: &mTlsAuthConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointConfiguration_TlsAuthConfiguration})
-var s_IngressPointId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngressPointId, Type: smithy.ShapeTypeString, Ext: &e_IngressPointId})
-var s_IngressPointName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngressPointName, Type: smithy.ShapeTypeString, Ext: &e_IngressPointName})
-var sIngressPointPasswordConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressPointPasswordConfiguration, Members: &mIngressPointPasswordConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointPasswordConfiguration})
-var sIngressPointPasswordConfiguration_SmtpPasswordVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SmtpPasswordVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIngressPointPasswordConfiguration_SmtpPasswordVersion})
-var sIngressPointPasswordConfiguration_PreviousSmtpPasswordVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreviousSmtpPasswordVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIngressPointPasswordConfiguration_PreviousSmtpPasswordVersion})
-var sIngressPointPasswordConfiguration_PreviousSmtpPasswordExpiryTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreviousSmtpPasswordExpiryTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIngressPointPasswordConfiguration_PreviousSmtpPasswordExpiryTimestamp})
-var s_IngressPointsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngressPointsList, Members: &m_IngressPointsList, Type: smithy.ShapeTypeList, Ext: &e_IngressPointsList})
-var s_IngressPointsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIngressPoint, Members: &mIngressPoint, Type: smithy.ShapeTypeStructure, Ext: &e_IngressPointsList_member})
-var sIngressPointStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressPointStatus, Members: &mIngressPointStatus, Type: smithy.ShapeTypeEnum, Ext: &eIngressPointStatus})
-var sIngressPointStatus_PROVISIONING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROVISIONING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointStatus_PROVISIONING})
-var sIngressPointStatus_DEPROVISIONING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPROVISIONING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointStatus_DEPROVISIONING})
-var sIngressPointStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointStatus_UPDATING})
-var sIngressPointStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointStatus_ACTIVE})
-var sIngressPointStatus_CLOSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointStatus_CLOSED})
-var sIngressPointStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointStatus_FAILED})
-var sIngressPointStatus_ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointStatus_ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST})
-var sIngressPointStatusToUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressPointStatusToUpdate, Members: &mIngressPointStatusToUpdate, Type: smithy.ShapeTypeEnum, Ext: &eIngressPointStatusToUpdate})
-var sIngressPointStatusToUpdate_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointStatusToUpdate_ACTIVE})
-var sIngressPointStatusToUpdate_CLOSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointStatusToUpdate_CLOSED})
-var sIngressPointType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressPointType, Members: &mIngressPointType, Type: smithy.ShapeTypeEnum, Ext: &eIngressPointType})
-var sIngressPointType_OPEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointType_OPEN})
-var sIngressPointType_AUTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointType_AUTH})
-var sIngressPointType_MTLS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MTLS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressPointType_MTLS})
-var sIngressStringEmailAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressStringEmailAttribute, Members: &mIngressStringEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eIngressStringEmailAttribute})
-var sIngressStringEmailAttribute_RECIPIENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECIPIENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressStringEmailAttribute_RECIPIENT})
-var sIngressStringExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressStringExpression, Members: &mIngressStringExpression, Type: smithy.ShapeTypeStructure, Ext: &eIngressStringExpression})
-var sIngressStringExpression_Evaluate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Evaluate", ID: &iIngressStringToEvaluate, Members: &mIngressStringToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eIngressStringExpression_Evaluate})
-var sIngressStringExpression_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iIngressStringOperator, Members: &mIngressStringOperator, Type: smithy.ShapeTypeEnum, Ext: &eIngressStringExpression_Operator})
-var sIngressStringExpression_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eIngressStringExpression_Values})
-var sIngressStringOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressStringOperator, Members: &mIngressStringOperator, Type: smithy.ShapeTypeEnum, Ext: &eIngressStringOperator})
-var sIngressStringOperator_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressStringOperator_EQUALS})
-var sIngressStringOperator_NOT_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressStringOperator_NOT_EQUALS})
-var sIngressStringOperator_STARTS_WITH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STARTS_WITH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressStringOperator_STARTS_WITH})
-var sIngressStringOperator_ENDS_WITH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENDS_WITH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressStringOperator_ENDS_WITH})
-var sIngressStringOperator_CONTAINS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTAINS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressStringOperator_CONTAINS})
-var sIngressStringToEvaluate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressStringToEvaluate, Members: &mIngressStringToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eIngressStringToEvaluate})
-var sIngressStringToEvaluate_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &iIngressStringEmailAttribute, Members: &mIngressStringEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eIngressStringToEvaluate_Attribute})
-var sIngressStringToEvaluate_Analysis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Analysis", ID: &iIngressAnalysis, Members: &mIngressAnalysis, Type: smithy.ShapeTypeStructure, Ext: &eIngressStringToEvaluate_Analysis})
-var sIngressTlsAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressTlsAttribute, Members: &mIngressTlsAttribute, Type: smithy.ShapeTypeEnum, Ext: &eIngressTlsAttribute})
-var sIngressTlsAttribute_TLS_PROTOCOL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TLS_PROTOCOL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressTlsAttribute_TLS_PROTOCOL})
-var sIngressTlsProtocolAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressTlsProtocolAttribute, Members: &mIngressTlsProtocolAttribute, Type: smithy.ShapeTypeEnum, Ext: &eIngressTlsProtocolAttribute})
-var sIngressTlsProtocolAttribute_TLS1_2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TLS1_2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressTlsProtocolAttribute_TLS1_2})
-var sIngressTlsProtocolAttribute_TLS1_3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TLS1_3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressTlsProtocolAttribute_TLS1_3})
-var sIngressTlsProtocolExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressTlsProtocolExpression, Members: &mIngressTlsProtocolExpression, Type: smithy.ShapeTypeStructure, Ext: &eIngressTlsProtocolExpression})
-var sIngressTlsProtocolExpression_Evaluate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Evaluate", ID: &iIngressTlsProtocolToEvaluate, Members: &mIngressTlsProtocolToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eIngressTlsProtocolExpression_Evaluate})
-var sIngressTlsProtocolExpression_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iIngressTlsProtocolOperator, Members: &mIngressTlsProtocolOperator, Type: smithy.ShapeTypeEnum, Ext: &eIngressTlsProtocolExpression_Operator})
-var sIngressTlsProtocolExpression_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &iIngressTlsProtocolAttribute, Members: &mIngressTlsProtocolAttribute, Type: smithy.ShapeTypeEnum, Ext: &eIngressTlsProtocolExpression_Value})
-var sIngressTlsProtocolOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressTlsProtocolOperator, Members: &mIngressTlsProtocolOperator, Type: smithy.ShapeTypeEnum, Ext: &eIngressTlsProtocolOperator})
-var sIngressTlsProtocolOperator_MINIMUM_TLS_VERSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MINIMUM_TLS_VERSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressTlsProtocolOperator_MINIMUM_TLS_VERSION})
-var sIngressTlsProtocolOperator_IS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIngressTlsProtocolOperator_IS})
-var sIngressTlsProtocolToEvaluate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressTlsProtocolToEvaluate, Members: &mIngressTlsProtocolToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eIngressTlsProtocolToEvaluate})
-var sIngressTlsProtocolToEvaluate_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &iIngressTlsAttribute, Members: &mIngressTlsAttribute, Type: smithy.ShapeTypeEnum, Ext: &eIngressTlsProtocolToEvaluate_Attribute})
-var sInvokeLambdaAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeLambdaAction, Members: &mInvokeLambdaAction, Type: smithy.ShapeTypeStructure, Ext: &eInvokeLambdaAction})
-var sInvokeLambdaAction_ActionFailurePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionFailurePolicy", ID: &iActionFailurePolicy, Members: &mActionFailurePolicy, Type: smithy.ShapeTypeEnum, Ext: &eInvokeLambdaAction_ActionFailurePolicy})
-var sInvokeLambdaAction_FunctionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FunctionArn", ID: &i_LambdaFunctionArn, Type: smithy.ShapeTypeString, Ext: &eInvokeLambdaAction_FunctionArn})
-var sInvokeLambdaAction_InvocationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvocationType", ID: &iLambdaInvocationType, Members: &mLambdaInvocationType, Type: smithy.ShapeTypeEnum, Ext: &eInvokeLambdaAction_InvocationType})
-var sInvokeLambdaAction_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eInvokeLambdaAction_RoleArn})
-var sInvokeLambdaAction_RetryTimeMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryTimeMinutes", ID: &i_LambdaRetryTimeMinutes, Type: smithy.ShapeTypeInteger, Ext: &eInvokeLambdaAction_RetryTimeMinutes})
-var sIpType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIpType, Members: &mIpType, Type: smithy.ShapeTypeEnum, Ext: &eIpType})
-var sIpType_IPV4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpType_IPV4})
-var sIpType_DUAL_STACK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUAL_STACK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpType_DUAL_STACK})
-var s_Ipv4Cidr = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv4Cidr, Type: smithy.ShapeTypeString, Ext: &e_Ipv4Cidr})
-var s_Ipv4Cidrs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv4Cidrs, Members: &m_Ipv4Cidrs, Type: smithy.ShapeTypeList, Ext: &e_Ipv4Cidrs})
-var s_Ipv4Cidrs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Ipv4Cidr, Type: smithy.ShapeTypeString, Ext: &e_Ipv4Cidrs_member})
-var s_Ipv6Cidr = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv6Cidr, Type: smithy.ShapeTypeString, Ext: &e_Ipv6Cidr})
-var s_Ipv6Cidrs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv6Cidrs, Members: &m_Ipv6Cidrs, Type: smithy.ShapeTypeList, Ext: &e_Ipv6Cidrs})
-var s_Ipv6Cidrs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Ipv6Cidr, Type: smithy.ShapeTypeString, Ext: &e_Ipv6Cidrs_member})
-var s_JobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &e_JobId})
-var s_JobItemsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobItemsCount, Type: smithy.ShapeTypeInteger, Ext: &e_JobItemsCount})
-var s_JobName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &e_JobName})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var s_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyId})
-var s_LambdaFunctionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LambdaFunctionArn, Type: smithy.ShapeTypeString, Ext: &e_LambdaFunctionArn})
-var sLambdaInvocationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLambdaInvocationType, Members: &mLambdaInvocationType, Type: smithy.ShapeTypeEnum, Ext: &eLambdaInvocationType})
-var sLambdaInvocationType_EVENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLambdaInvocationType_EVENT})
-var sLambdaInvocationType_REQUEST_RESPONSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUEST_RESPONSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLambdaInvocationType_REQUEST_RESPONSE})
-var s_LambdaRetryTimeMinutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LambdaRetryTimeMinutes, Type: smithy.ShapeTypeInteger, Ext: &e_LambdaRetryTimeMinutes})
-var sMailFrom = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMailFrom, Members: &mMailFrom, Type: smithy.ShapeTypeEnum, Ext: &eMailFrom})
-var sMailFrom_REPLACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMailFrom_REPLACE})
-var sMailFrom_PRESERVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRESERVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMailFrom_PRESERVE})
-var s_MaxMessageSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxMessageSizeBytes, Type: smithy.ShapeTypeInteger, Ext: &e_MaxMessageSizeBytes})
-var sMessageBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageBody, Members: &mMessageBody, Type: smithy.ShapeTypeStructure, Ext: &eMessageBody})
-var sMessageBody_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMessageBody_Text})
-var sMessageBody_Html = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Html", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMessageBody_Html})
-var sMessageBody_MessageMalformed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageMalformed", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eMessageBody_MessageMalformed})
-var sMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetadata, Members: &mMetadata, Type: smithy.ShapeTypeStructure, Ext: &eMetadata})
-var sMetadata_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMetadata_Timestamp})
-var sMetadata_IngressPointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointId", ID: &i_IngressPointId, Type: smithy.ShapeTypeString, Ext: &eMetadata_IngressPointId})
-var sMetadata_TrafficPolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicyId", ID: &i_TrafficPolicyId, Type: smithy.ShapeTypeString, Ext: &eMetadata_TrafficPolicyId})
-var sMetadata_RuleSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSetId", ID: &i_RuleSetId, Type: smithy.ShapeTypeString, Ext: &eMetadata_RuleSetId})
-var sMetadata_SenderHostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SenderHostname", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetadata_SenderHostname})
-var sMetadata_SenderIpAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SenderIpAddress", ID: &i_SenderIpAddress, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eMetadata_SenderIpAddress})
-var sMetadata_TlsCipherSuite = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TlsCipherSuite", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetadata_TlsCipherSuite})
-var sMetadata_TlsProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TlsProtocol", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetadata_TlsProtocol})
-var sMetadata_SendingMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendingMethod", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetadata_SendingMethod})
-var sMetadata_SourceIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceIdentity", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetadata_SourceIdentity})
-var sMetadata_SendingPool = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendingPool", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetadata_SendingPool})
-var sMetadata_ConfigurationSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSet", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetadata_ConfigurationSet})
-var sMetadata_SourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetadata_SourceArn})
-var s_MimeHeaderAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MimeHeaderAttribute, Type: smithy.ShapeTypeString, Ext: &e_MimeHeaderAttribute})
-var s_NameOrArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NameOrArn, Type: smithy.ShapeTypeString, Ext: &e_NameOrArn})
-var sNetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eNetworkConfiguration})
-var sNetworkConfiguration_PublicNetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicNetworkConfiguration", ID: &iPublicNetworkConfiguration, Members: &mPublicNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConfiguration_PublicNetworkConfiguration})
-var sNetworkConfiguration_PrivateNetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateNetworkConfiguration", ID: &iPrivateNetworkConfiguration, Members: &mPrivateNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConfiguration_PrivateNetworkConfiguration})
-var sNoAuthentication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoAuthentication, Type: smithy.ShapeTypeStructure, Ext: &eNoAuthentication})
-var s_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &e_PageSize})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var sPolicyCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyCondition, Members: &mPolicyCondition, Type: smithy.ShapeTypeUnion, Ext: &ePolicyCondition})
-var sPolicyCondition_StringExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StringExpression", ID: &iIngressStringExpression, Members: &mIngressStringExpression, Type: smithy.ShapeTypeStructure, Ext: &ePolicyCondition_StringExpression})
-var sPolicyCondition_IpExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpExpression", ID: &iIngressIpv4Expression, Members: &mIngressIpv4Expression, Type: smithy.ShapeTypeStructure, Ext: &ePolicyCondition_IpExpression})
-var sPolicyCondition_Ipv6Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv6Expression", ID: &iIngressIpv6Expression, Members: &mIngressIpv6Expression, Type: smithy.ShapeTypeStructure, Ext: &ePolicyCondition_Ipv6Expression})
-var sPolicyCondition_TlsExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TlsExpression", ID: &iIngressTlsProtocolExpression, Members: &mIngressTlsProtocolExpression, Type: smithy.ShapeTypeStructure, Ext: &ePolicyCondition_TlsExpression})
-var sPolicyCondition_BooleanExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BooleanExpression", ID: &iIngressBooleanExpression, Members: &mIngressBooleanExpression, Type: smithy.ShapeTypeStructure, Ext: &ePolicyCondition_BooleanExpression})
-var s_PolicyConditions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyConditions, Members: &m_PolicyConditions, Type: smithy.ShapeTypeList, Ext: &e_PolicyConditions})
-var s_PolicyConditions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyCondition, Members: &mPolicyCondition, Type: smithy.ShapeTypeUnion, Ext: &e_PolicyConditions_member})
-var sPolicyStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyStatement, Members: &mPolicyStatement, Type: smithy.ShapeTypeStructure, Ext: &ePolicyStatement})
-var sPolicyStatement_Conditions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Conditions", ID: &i_PolicyConditions, Members: &m_PolicyConditions, Type: smithy.ShapeTypeList, Ext: &ePolicyStatement_Conditions})
-var sPolicyStatement_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iAcceptAction, Members: &mAcceptAction, Type: smithy.ShapeTypeEnum, Ext: &ePolicyStatement_Action})
-var s_PolicyStatementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyStatementList, Members: &m_PolicyStatementList, Type: smithy.ShapeTypeList, Ext: &e_PolicyStatementList})
-var s_PolicyStatementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyStatement, Members: &mPolicyStatement, Type: smithy.ShapeTypeStructure, Ext: &e_PolicyStatementList_member})
-var s_PreSignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PreSignedUrl, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_PreSignedUrl})
-var sPrivateNetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrivateNetworkConfiguration, Members: &mPrivateNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePrivateNetworkConfiguration})
-var sPrivateNetworkConfiguration_VpcEndpointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcEndpointId", ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &ePrivateNetworkConfiguration_VpcEndpointId})
-var sPublicNetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublicNetworkConfiguration, Members: &mPublicNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePublicNetworkConfiguration})
-var sPublicNetworkConfiguration_IpType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpType", ID: &iIpType, Members: &mIpType, Type: smithy.ShapeTypeEnum, Ext: &ePublicNetworkConfiguration_IpType})
-var s_QBusinessApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QBusinessApplicationId, Type: smithy.ShapeTypeString, Ext: &e_QBusinessApplicationId})
-var s_QBusinessIndexId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QBusinessIndexId, Type: smithy.ShapeTypeString, Ext: &e_QBusinessIndexId})
-var s_Recipients = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Recipients, Members: &m_Recipients, Type: smithy.ShapeTypeList, Ext: &e_Recipients})
-var s_Recipients_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EmailAddress, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_Recipients_member})
-var sRelay = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRelay, Members: &mRelay, Type: smithy.ShapeTypeStructure, Ext: &eRelay})
-var sRelay_RelayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelayId", ID: &i_RelayId, Type: smithy.ShapeTypeString, Ext: &eRelay_RelayId})
-var sRelay_RelayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelayName", ID: &i_RelayName, Type: smithy.ShapeTypeString, Ext: &eRelay_RelayName})
-var sRelay_LastModifiedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRelay_LastModifiedTimestamp})
-var sRelayAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRelayAction, Members: &mRelayAction, Type: smithy.ShapeTypeStructure, Ext: &eRelayAction})
-var sRelayAction_ActionFailurePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionFailurePolicy", ID: &iActionFailurePolicy, Members: &mActionFailurePolicy, Type: smithy.ShapeTypeEnum, Ext: &eRelayAction_ActionFailurePolicy})
-var sRelayAction_Relay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Relay", ID: &i_IdOrArn, Type: smithy.ShapeTypeString, Ext: &eRelayAction_Relay})
-var sRelayAction_MailFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MailFrom", ID: &iMailFrom, Members: &mMailFrom, Type: smithy.ShapeTypeEnum, Ext: &eRelayAction_MailFrom})
-var s_RelayArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelayArn, Type: smithy.ShapeTypeString, Ext: &e_RelayArn})
-var sRelayAuthentication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRelayAuthentication, Members: &mRelayAuthentication, Type: smithy.ShapeTypeUnion, Ext: &eRelayAuthentication})
-var sRelayAuthentication_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretArn", ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &eRelayAuthentication_SecretArn})
-var sRelayAuthentication_NoAuthentication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NoAuthentication", ID: &iNoAuthentication, Type: smithy.ShapeTypeStructure, Ext: &eRelayAuthentication_NoAuthentication})
-var s_RelayId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelayId, Type: smithy.ShapeTypeString, Ext: &e_RelayId})
-var s_RelayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelayName, Type: smithy.ShapeTypeString, Ext: &e_RelayName})
-var s_Relays = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Relays, Members: &m_Relays, Type: smithy.ShapeTypeList, Ext: &e_Relays})
-var s_Relays_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRelay, Members: &mRelay, Type: smithy.ShapeTypeStructure, Ext: &e_Relays_member})
-var s_RelayServerName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelayServerName, Type: smithy.ShapeTypeString, Ext: &e_RelayServerName})
-var s_RelayServerPort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelayServerPort, Type: smithy.ShapeTypeInteger, Ext: &e_RelayServerPort})
-var sReplaceRecipientAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplaceRecipientAction, Members: &mReplaceRecipientAction, Type: smithy.ShapeTypeStructure, Ext: &eReplaceRecipientAction})
-var sReplaceRecipientAction_ReplaceWith = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplaceWith", ID: &i_Recipients, Members: &m_Recipients, Type: smithy.ShapeTypeList, Ext: &eReplaceRecipientAction_ReplaceWith})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_ResultField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResultField, Type: smithy.ShapeTypeString, Ext: &e_ResultField})
-var sRetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetentionPeriod, Members: &mRetentionPeriod, Type: smithy.ShapeTypeEnum, Ext: &eRetentionPeriod})
-var sRetentionPeriod_THREE_MONTHS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THREE_MONTHS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_THREE_MONTHS})
-var sRetentionPeriod_SIX_MONTHS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIX_MONTHS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_SIX_MONTHS})
-var sRetentionPeriod_NINE_MONTHS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NINE_MONTHS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_NINE_MONTHS})
-var sRetentionPeriod_ONE_YEAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_YEAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_ONE_YEAR})
-var sRetentionPeriod_EIGHTEEN_MONTHS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EIGHTEEN_MONTHS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_EIGHTEEN_MONTHS})
-var sRetentionPeriod_TWO_YEARS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TWO_YEARS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_TWO_YEARS})
-var sRetentionPeriod_THIRTY_MONTHS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THIRTY_MONTHS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_THIRTY_MONTHS})
-var sRetentionPeriod_THREE_YEARS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THREE_YEARS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_THREE_YEARS})
-var sRetentionPeriod_FOUR_YEARS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOUR_YEARS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_FOUR_YEARS})
-var sRetentionPeriod_FIVE_YEARS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIVE_YEARS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_FIVE_YEARS})
-var sRetentionPeriod_SIX_YEARS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIX_YEARS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_SIX_YEARS})
-var sRetentionPeriod_SEVEN_YEARS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEVEN_YEARS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_SEVEN_YEARS})
-var sRetentionPeriod_EIGHT_YEARS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EIGHT_YEARS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_EIGHT_YEARS})
-var sRetentionPeriod_NINE_YEARS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NINE_YEARS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_NINE_YEARS})
-var sRetentionPeriod_TEN_YEARS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEN_YEARS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_TEN_YEARS})
-var sRetentionPeriod_PERMANENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PERMANENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionPeriod_PERMANENT})
-var sRow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRow, Members: &mRow, Type: smithy.ShapeTypeStructure, Ext: &eRow})
-var sRow_ArchivedMessageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchivedMessageId", ID: &i_ArchivedMessageId, Type: smithy.ShapeTypeString, Ext: &eRow_ArchivedMessageId})
-var sRow_ReceivedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReceivedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRow_ReceivedTimestamp})
-var sRow_Date = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Date", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRow_Date})
-var sRow_To = smithy.NewStaticSchema(smithy.StaticSchema{Member: "To", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRow_To})
-var sRow_From = smithy.NewStaticSchema(smithy.StaticSchema{Member: "From", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRow_From})
-var sRow_Cc = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cc", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRow_Cc})
-var sRow_Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subject", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRow_Subject})
-var sRow_MessageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRow_MessageId})
-var sRow_HasAttachments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HasAttachments", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eRow_HasAttachments})
-var sRow_ReceivedHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReceivedHeaders", ID: &i_EmailReceivedHeadersList, Members: &m_EmailReceivedHeadersList, Type: smithy.ShapeTypeList, Ext: &eRow_ReceivedHeaders})
-var sRow_InReplyTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InReplyTo", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRow_InReplyTo})
-var sRow_XMailer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XMailer", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRow_XMailer})
-var sRow_XOriginalMailer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XOriginalMailer", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRow_XOriginalMailer})
-var sRow_XPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XPriority", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRow_XPriority})
-var sRow_IngressPointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointId", ID: &i_IngressPointId, Type: smithy.ShapeTypeString, Ext: &eRow_IngressPointId})
-var sRow_SenderHostname = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SenderHostname", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRow_SenderHostname})
-var sRow_SenderIpAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SenderIpAddress", ID: &i_SenderIpAddress, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eRow_SenderIpAddress})
-var sRow_Envelope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Envelope", ID: &iEnvelope, Members: &mEnvelope, Type: smithy.ShapeTypeStructure, Ext: &eRow_Envelope})
-var sRow_SourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRow_SourceArn})
-var s_RowsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RowsList, Members: &m_RowsList, Type: smithy.ShapeTypeList, Ext: &e_RowsList})
-var s_RowsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRow, Members: &mRow, Type: smithy.ShapeTypeStructure, Ext: &e_RowsList_member})
-var sRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeStructure, Ext: &eRule})
-var sRule_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuleName, Type: smithy.ShapeTypeString, Ext: &eRule_Name})
-var sRule_Conditions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Conditions", ID: &i_RuleConditions, Members: &m_RuleConditions, Type: smithy.ShapeTypeList, Ext: &eRule_Conditions})
-var sRule_Unless = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unless", ID: &i_RuleConditions, Members: &m_RuleConditions, Type: smithy.ShapeTypeList, Ext: &eRule_Unless})
-var sRule_Actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Actions", ID: &i_RuleActions, Members: &m_RuleActions, Type: smithy.ShapeTypeList, Ext: &eRule_Actions})
-var sRuleAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleAction, Members: &mRuleAction, Type: smithy.ShapeTypeUnion, Ext: &eRuleAction})
-var sRuleAction_Drop = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Drop", ID: &iDropAction, Type: smithy.ShapeTypeStructure, Ext: &eRuleAction_Drop})
-var sRuleAction_Relay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Relay", ID: &iRelayAction, Members: &mRelayAction, Type: smithy.ShapeTypeStructure, Ext: &eRuleAction_Relay})
-var sRuleAction_Archive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Archive", ID: &iArchiveAction, Members: &mArchiveAction, Type: smithy.ShapeTypeStructure, Ext: &eRuleAction_Archive})
-var sRuleAction_WriteToS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WriteToS3", ID: &iS3Action, Members: &mS3Action, Type: smithy.ShapeTypeStructure, Ext: &eRuleAction_WriteToS3})
-var sRuleAction_Send = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Send", ID: &iSendAction, Members: &mSendAction, Type: smithy.ShapeTypeStructure, Ext: &eRuleAction_Send})
-var sRuleAction_AddHeader = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddHeader", ID: &iAddHeaderAction, Members: &mAddHeaderAction, Type: smithy.ShapeTypeStructure, Ext: &eRuleAction_AddHeader})
-var sRuleAction_ReplaceRecipient = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplaceRecipient", ID: &iReplaceRecipientAction, Members: &mReplaceRecipientAction, Type: smithy.ShapeTypeStructure, Ext: &eRuleAction_ReplaceRecipient})
-var sRuleAction_DeliverToMailbox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliverToMailbox", ID: &iDeliverToMailboxAction, Members: &mDeliverToMailboxAction, Type: smithy.ShapeTypeStructure, Ext: &eRuleAction_DeliverToMailbox})
-var sRuleAction_DeliverToQBusiness = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliverToQBusiness", ID: &iDeliverToQBusinessAction, Members: &mDeliverToQBusinessAction, Type: smithy.ShapeTypeStructure, Ext: &eRuleAction_DeliverToQBusiness})
-var sRuleAction_PublishToSns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublishToSns", ID: &iSnsAction, Members: &mSnsAction, Type: smithy.ShapeTypeStructure, Ext: &eRuleAction_PublishToSns})
-var sRuleAction_Bounce = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bounce", ID: &iBounceAction, Members: &mBounceAction, Type: smithy.ShapeTypeStructure, Ext: &eRuleAction_Bounce})
-var sRuleAction_InvokeLambda = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvokeLambda", ID: &iInvokeLambdaAction, Members: &mInvokeLambdaAction, Type: smithy.ShapeTypeStructure, Ext: &eRuleAction_InvokeLambda})
-var s_RuleActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleActions, Members: &m_RuleActions, Type: smithy.ShapeTypeList, Ext: &e_RuleActions})
-var s_RuleActions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleAction, Members: &mRuleAction, Type: smithy.ShapeTypeUnion, Ext: &e_RuleActions_member})
-var s_RuleAddressListArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleAddressListArnList, Members: &m_RuleAddressListArnList, Type: smithy.ShapeTypeList, Ext: &e_RuleAddressListArnList})
-var s_RuleAddressListArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AddressListArn, Type: smithy.ShapeTypeString, Ext: &e_RuleAddressListArnList_member})
-var sRuleAddressListEmailAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleAddressListEmailAttribute, Members: &mRuleAddressListEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eRuleAddressListEmailAttribute})
-var sRuleAddressListEmailAttribute_RECIPIENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECIPIENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleAddressListEmailAttribute_RECIPIENT})
-var sRuleAddressListEmailAttribute_MAIL_FROM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAIL_FROM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleAddressListEmailAttribute_MAIL_FROM})
-var sRuleAddressListEmailAttribute_SENDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SENDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleAddressListEmailAttribute_SENDER})
-var sRuleAddressListEmailAttribute_FROM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FROM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleAddressListEmailAttribute_FROM})
-var sRuleAddressListEmailAttribute_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleAddressListEmailAttribute_TO})
-var sRuleAddressListEmailAttribute_CC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleAddressListEmailAttribute_CC})
-var sRuleBooleanEmailAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleBooleanEmailAttribute, Members: &mRuleBooleanEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eRuleBooleanEmailAttribute})
-var sRuleBooleanEmailAttribute_READ_RECEIPT_REQUESTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READ_RECEIPT_REQUESTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleBooleanEmailAttribute_READ_RECEIPT_REQUESTED})
-var sRuleBooleanEmailAttribute_TLS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TLS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleBooleanEmailAttribute_TLS})
-var sRuleBooleanEmailAttribute_TLS_WRAPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TLS_WRAPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleBooleanEmailAttribute_TLS_WRAPPED})
-var sRuleBooleanExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleBooleanExpression, Members: &mRuleBooleanExpression, Type: smithy.ShapeTypeStructure, Ext: &eRuleBooleanExpression})
-var sRuleBooleanExpression_Evaluate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Evaluate", ID: &iRuleBooleanToEvaluate, Members: &mRuleBooleanToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eRuleBooleanExpression_Evaluate})
-var sRuleBooleanExpression_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iRuleBooleanOperator, Members: &mRuleBooleanOperator, Type: smithy.ShapeTypeEnum, Ext: &eRuleBooleanExpression_Operator})
-var sRuleBooleanOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleBooleanOperator, Members: &mRuleBooleanOperator, Type: smithy.ShapeTypeEnum, Ext: &eRuleBooleanOperator})
-var sRuleBooleanOperator_IS_TRUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IS_TRUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleBooleanOperator_IS_TRUE})
-var sRuleBooleanOperator_IS_FALSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IS_FALSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleBooleanOperator_IS_FALSE})
-var sRuleBooleanToEvaluate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleBooleanToEvaluate, Members: &mRuleBooleanToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eRuleBooleanToEvaluate})
-var sRuleBooleanToEvaluate_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &iRuleBooleanEmailAttribute, Members: &mRuleBooleanEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eRuleBooleanToEvaluate_Attribute})
-var sRuleBooleanToEvaluate_Analysis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Analysis", ID: &iAnalysis, Members: &mAnalysis, Type: smithy.ShapeTypeStructure, Ext: &eRuleBooleanToEvaluate_Analysis})
-var sRuleBooleanToEvaluate_IsInAddressList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsInAddressList", ID: &iRuleIsInAddressList, Members: &mRuleIsInAddressList, Type: smithy.ShapeTypeStructure, Ext: &eRuleBooleanToEvaluate_IsInAddressList})
-var sRuleClientCertificateAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleClientCertificateAttribute, Members: &mRuleClientCertificateAttribute, Type: smithy.ShapeTypeEnum, Ext: &eRuleClientCertificateAttribute})
-var sRuleClientCertificateAttribute_CN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleClientCertificateAttribute_CN})
-var sRuleClientCertificateAttribute_SAN_RFC822_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAN_RFC822_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleClientCertificateAttribute_SAN_RFC822_NAME})
-var sRuleClientCertificateAttribute_SAN_DNS_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAN_DNS_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleClientCertificateAttribute_SAN_DNS_NAME})
-var sRuleClientCertificateAttribute_SAN_DIRECTORY_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAN_DIRECTORY_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleClientCertificateAttribute_SAN_DIRECTORY_NAME})
-var sRuleClientCertificateAttribute_SAN_UNIFORM_RESOURCE_IDENTIFIER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAN_UNIFORM_RESOURCE_IDENTIFIER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleClientCertificateAttribute_SAN_UNIFORM_RESOURCE_IDENTIFIER})
-var sRuleClientCertificateAttribute_SAN_IP_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAN_IP_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleClientCertificateAttribute_SAN_IP_ADDRESS})
-var sRuleClientCertificateAttribute_SAN_REGISTERED_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAN_REGISTERED_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleClientCertificateAttribute_SAN_REGISTERED_ID})
-var sRuleClientCertificateAttribute_SERIAL_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERIAL_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleClientCertificateAttribute_SERIAL_NUMBER})
-var sRuleCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleCondition, Members: &mRuleCondition, Type: smithy.ShapeTypeUnion, Ext: &eRuleCondition})
-var sRuleCondition_BooleanExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BooleanExpression", ID: &iRuleBooleanExpression, Members: &mRuleBooleanExpression, Type: smithy.ShapeTypeStructure, Ext: &eRuleCondition_BooleanExpression})
-var sRuleCondition_StringExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StringExpression", ID: &iRuleStringExpression, Members: &mRuleStringExpression, Type: smithy.ShapeTypeStructure, Ext: &eRuleCondition_StringExpression})
-var sRuleCondition_NumberExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberExpression", ID: &iRuleNumberExpression, Members: &mRuleNumberExpression, Type: smithy.ShapeTypeStructure, Ext: &eRuleCondition_NumberExpression})
-var sRuleCondition_IpExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpExpression", ID: &iRuleIpExpression, Members: &mRuleIpExpression, Type: smithy.ShapeTypeStructure, Ext: &eRuleCondition_IpExpression})
-var sRuleCondition_VerdictExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerdictExpression", ID: &iRuleVerdictExpression, Members: &mRuleVerdictExpression, Type: smithy.ShapeTypeStructure, Ext: &eRuleCondition_VerdictExpression})
-var sRuleCondition_DmarcExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DmarcExpression", ID: &iRuleDmarcExpression, Members: &mRuleDmarcExpression, Type: smithy.ShapeTypeStructure, Ext: &eRuleCondition_DmarcExpression})
-var s_RuleConditions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleConditions, Members: &m_RuleConditions, Type: smithy.ShapeTypeList, Ext: &e_RuleConditions})
-var s_RuleConditions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleCondition, Members: &mRuleCondition, Type: smithy.ShapeTypeUnion, Ext: &e_RuleConditions_member})
-var sRuleDmarcExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleDmarcExpression, Members: &mRuleDmarcExpression, Type: smithy.ShapeTypeStructure, Ext: &eRuleDmarcExpression})
-var sRuleDmarcExpression_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iRuleDmarcOperator, Members: &mRuleDmarcOperator, Type: smithy.ShapeTypeEnum, Ext: &eRuleDmarcExpression_Operator})
-var sRuleDmarcExpression_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_RuleDmarcValueList, Members: &m_RuleDmarcValueList, Type: smithy.ShapeTypeList, Ext: &eRuleDmarcExpression_Values})
-var sRuleDmarcOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleDmarcOperator, Members: &mRuleDmarcOperator, Type: smithy.ShapeTypeEnum, Ext: &eRuleDmarcOperator})
-var sRuleDmarcOperator_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleDmarcOperator_EQUALS})
-var sRuleDmarcOperator_NOT_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleDmarcOperator_NOT_EQUALS})
-var sRuleDmarcPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleDmarcPolicy, Members: &mRuleDmarcPolicy, Type: smithy.ShapeTypeEnum, Ext: &eRuleDmarcPolicy})
-var sRuleDmarcPolicy_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleDmarcPolicy_NONE})
-var sRuleDmarcPolicy_QUARANTINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUARANTINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleDmarcPolicy_QUARANTINE})
-var sRuleDmarcPolicy_REJECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleDmarcPolicy_REJECT})
-var s_RuleDmarcValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleDmarcValueList, Members: &m_RuleDmarcValueList, Type: smithy.ShapeTypeList, Ext: &e_RuleDmarcValueList})
-var s_RuleDmarcValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleDmarcPolicy, Members: &mRuleDmarcPolicy, Type: smithy.ShapeTypeEnum, Ext: &e_RuleDmarcValueList_member})
-var sRuleIpEmailAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleIpEmailAttribute, Members: &mRuleIpEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eRuleIpEmailAttribute})
-var sRuleIpEmailAttribute_SOURCE_IP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOURCE_IP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleIpEmailAttribute_SOURCE_IP})
-var sRuleIpExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleIpExpression, Members: &mRuleIpExpression, Type: smithy.ShapeTypeStructure, Ext: &eRuleIpExpression})
-var sRuleIpExpression_Evaluate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Evaluate", ID: &iRuleIpToEvaluate, Members: &mRuleIpToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eRuleIpExpression_Evaluate})
-var sRuleIpExpression_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iRuleIpOperator, Members: &mRuleIpOperator, Type: smithy.ShapeTypeEnum, Ext: &eRuleIpExpression_Operator})
-var sRuleIpExpression_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_RuleIpValueList, Members: &m_RuleIpValueList, Type: smithy.ShapeTypeList, Ext: &eRuleIpExpression_Values})
-var sRuleIpOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleIpOperator, Members: &mRuleIpOperator, Type: smithy.ShapeTypeEnum, Ext: &eRuleIpOperator})
-var sRuleIpOperator_CIDR_MATCHES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CIDR_MATCHES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleIpOperator_CIDR_MATCHES})
-var sRuleIpOperator_NOT_CIDR_MATCHES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_CIDR_MATCHES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleIpOperator_NOT_CIDR_MATCHES})
-var s_RuleIpStringValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleIpStringValue, Type: smithy.ShapeTypeString, Ext: &e_RuleIpStringValue})
-var sRuleIpToEvaluate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleIpToEvaluate, Members: &mRuleIpToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eRuleIpToEvaluate})
-var sRuleIpToEvaluate_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &iRuleIpEmailAttribute, Members: &mRuleIpEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eRuleIpToEvaluate_Attribute})
-var s_RuleIpValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleIpValueList, Members: &m_RuleIpValueList, Type: smithy.ShapeTypeList, Ext: &e_RuleIpValueList})
-var s_RuleIpValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RuleIpStringValue, Type: smithy.ShapeTypeString, Ext: &e_RuleIpValueList_member})
-var sRuleIsInAddressList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleIsInAddressList, Members: &mRuleIsInAddressList, Type: smithy.ShapeTypeStructure, Ext: &eRuleIsInAddressList})
-var sRuleIsInAddressList_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &iRuleAddressListEmailAttribute, Members: &mRuleAddressListEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eRuleIsInAddressList_Attribute})
-var sRuleIsInAddressList_AddressLists = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressLists", ID: &i_RuleAddressListArnList, Members: &m_RuleAddressListArnList, Type: smithy.ShapeTypeList, Ext: &eRuleIsInAddressList_AddressLists})
-var s_RuleName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleName, Type: smithy.ShapeTypeString, Ext: &e_RuleName})
-var sRuleNumberEmailAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleNumberEmailAttribute, Members: &mRuleNumberEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eRuleNumberEmailAttribute})
-var sRuleNumberEmailAttribute_MESSAGE_SIZE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MESSAGE_SIZE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleNumberEmailAttribute_MESSAGE_SIZE})
-var sRuleNumberExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleNumberExpression, Members: &mRuleNumberExpression, Type: smithy.ShapeTypeStructure, Ext: &eRuleNumberExpression})
-var sRuleNumberExpression_Evaluate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Evaluate", ID: &iRuleNumberToEvaluate, Members: &mRuleNumberToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eRuleNumberExpression_Evaluate})
-var sRuleNumberExpression_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iRuleNumberOperator, Members: &mRuleNumberOperator, Type: smithy.ShapeTypeEnum, Ext: &eRuleNumberExpression_Operator})
-var sRuleNumberExpression_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eRuleNumberExpression_Value})
-var sRuleNumberOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleNumberOperator, Members: &mRuleNumberOperator, Type: smithy.ShapeTypeEnum, Ext: &eRuleNumberOperator})
-var sRuleNumberOperator_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleNumberOperator_EQUALS})
-var sRuleNumberOperator_NOT_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleNumberOperator_NOT_EQUALS})
-var sRuleNumberOperator_LESS_THAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LESS_THAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleNumberOperator_LESS_THAN})
-var sRuleNumberOperator_GREATER_THAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GREATER_THAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleNumberOperator_GREATER_THAN})
-var sRuleNumberOperator_LESS_THAN_OR_EQUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LESS_THAN_OR_EQUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleNumberOperator_LESS_THAN_OR_EQUAL})
-var sRuleNumberOperator_GREATER_THAN_OR_EQUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GREATER_THAN_OR_EQUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleNumberOperator_GREATER_THAN_OR_EQUAL})
-var sRuleNumberToEvaluate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleNumberToEvaluate, Members: &mRuleNumberToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eRuleNumberToEvaluate})
-var sRuleNumberToEvaluate_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &iRuleNumberEmailAttribute, Members: &mRuleNumberEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eRuleNumberToEvaluate_Attribute})
-var s_Rules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Rules, Members: &m_Rules, Type: smithy.ShapeTypeList, Ext: &e_Rules})
-var s_Rules_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeStructure, Ext: &e_Rules_member})
-var sRuleSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleSet, Members: &mRuleSet, Type: smithy.ShapeTypeStructure, Ext: &eRuleSet})
-var sRuleSet_RuleSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSetId", ID: &i_RuleSetId, Type: smithy.ShapeTypeString, Ext: &eRuleSet_RuleSetId})
-var sRuleSet_RuleSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSetName", ID: &i_RuleSetName, Type: smithy.ShapeTypeString, Ext: &eRuleSet_RuleSetName})
-var sRuleSet_LastModificationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModificationDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRuleSet_LastModificationDate})
-var s_RuleSetArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleSetArn, Type: smithy.ShapeTypeString, Ext: &e_RuleSetArn})
-var s_RuleSetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleSetId, Type: smithy.ShapeTypeString, Ext: &e_RuleSetId})
-var s_RuleSetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleSetName, Type: smithy.ShapeTypeString, Ext: &e_RuleSetName})
-var s_RuleSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleSets, Members: &m_RuleSets, Type: smithy.ShapeTypeList, Ext: &e_RuleSets})
-var s_RuleSets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleSet, Members: &mRuleSet, Type: smithy.ShapeTypeStructure, Ext: &e_RuleSets_member})
-var sRuleStringEmailAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleStringEmailAttribute, Members: &mRuleStringEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eRuleStringEmailAttribute})
-var sRuleStringEmailAttribute_MAIL_FROM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAIL_FROM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStringEmailAttribute_MAIL_FROM})
-var sRuleStringEmailAttribute_HELO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HELO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStringEmailAttribute_HELO})
-var sRuleStringEmailAttribute_RECIPIENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECIPIENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStringEmailAttribute_RECIPIENT})
-var sRuleStringEmailAttribute_SENDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SENDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStringEmailAttribute_SENDER})
-var sRuleStringEmailAttribute_FROM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FROM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStringEmailAttribute_FROM})
-var sRuleStringEmailAttribute_SUBJECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBJECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStringEmailAttribute_SUBJECT})
-var sRuleStringEmailAttribute_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStringEmailAttribute_TO})
-var sRuleStringEmailAttribute_CC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStringEmailAttribute_CC})
-var sRuleStringExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleStringExpression, Members: &mRuleStringExpression, Type: smithy.ShapeTypeStructure, Ext: &eRuleStringExpression})
-var sRuleStringExpression_Evaluate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Evaluate", ID: &iRuleStringToEvaluate, Members: &mRuleStringToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eRuleStringExpression_Evaluate})
-var sRuleStringExpression_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iRuleStringOperator, Members: &mRuleStringOperator, Type: smithy.ShapeTypeEnum, Ext: &eRuleStringExpression_Operator})
-var sRuleStringExpression_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_RuleStringList, Members: &m_RuleStringList, Type: smithy.ShapeTypeList, Ext: &eRuleStringExpression_Values})
-var s_RuleStringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleStringList, Members: &m_RuleStringList, Type: smithy.ShapeTypeList, Ext: &e_RuleStringList})
-var s_RuleStringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RuleStringValue, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_RuleStringList_member})
-var sRuleStringOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleStringOperator, Members: &mRuleStringOperator, Type: smithy.ShapeTypeEnum, Ext: &eRuleStringOperator})
-var sRuleStringOperator_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStringOperator_EQUALS})
-var sRuleStringOperator_NOT_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStringOperator_NOT_EQUALS})
-var sRuleStringOperator_STARTS_WITH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STARTS_WITH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStringOperator_STARTS_WITH})
-var sRuleStringOperator_ENDS_WITH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENDS_WITH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStringOperator_ENDS_WITH})
-var sRuleStringOperator_CONTAINS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTAINS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleStringOperator_CONTAINS})
-var sRuleStringToEvaluate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleStringToEvaluate, Members: &mRuleStringToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eRuleStringToEvaluate})
-var sRuleStringToEvaluate_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &iRuleStringEmailAttribute, Members: &mRuleStringEmailAttribute, Type: smithy.ShapeTypeEnum, Ext: &eRuleStringToEvaluate_Attribute})
-var sRuleStringToEvaluate_MimeHeaderAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MimeHeaderAttribute", ID: &i_MimeHeaderAttribute, Type: smithy.ShapeTypeString, Ext: &eRuleStringToEvaluate_MimeHeaderAttribute})
-var sRuleStringToEvaluate_Analysis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Analysis", ID: &iAnalysis, Members: &mAnalysis, Type: smithy.ShapeTypeStructure, Ext: &eRuleStringToEvaluate_Analysis})
-var sRuleStringToEvaluate_ClientCertificateAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientCertificateAttribute", ID: &iRuleClientCertificateAttribute, Members: &mRuleClientCertificateAttribute, Type: smithy.ShapeTypeEnum, Ext: &eRuleStringToEvaluate_ClientCertificateAttribute})
-var s_RuleStringValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleStringValue, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_RuleStringValue})
-var sRuleVerdict = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleVerdict, Members: &mRuleVerdict, Type: smithy.ShapeTypeEnum, Ext: &eRuleVerdict})
-var sRuleVerdict_PASS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleVerdict_PASS})
-var sRuleVerdict_FAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleVerdict_FAIL})
-var sRuleVerdict_GRAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GRAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleVerdict_GRAY})
-var sRuleVerdict_PROCESSING_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROCESSING_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleVerdict_PROCESSING_FAILED})
-var sRuleVerdictAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleVerdictAttribute, Members: &mRuleVerdictAttribute, Type: smithy.ShapeTypeEnum, Ext: &eRuleVerdictAttribute})
-var sRuleVerdictAttribute_SPF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleVerdictAttribute_SPF})
-var sRuleVerdictAttribute_DKIM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DKIM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleVerdictAttribute_DKIM})
-var sRuleVerdictExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleVerdictExpression, Members: &mRuleVerdictExpression, Type: smithy.ShapeTypeStructure, Ext: &eRuleVerdictExpression})
-var sRuleVerdictExpression_Evaluate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Evaluate", ID: &iRuleVerdictToEvaluate, Members: &mRuleVerdictToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eRuleVerdictExpression_Evaluate})
-var sRuleVerdictExpression_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iRuleVerdictOperator, Members: &mRuleVerdictOperator, Type: smithy.ShapeTypeEnum, Ext: &eRuleVerdictExpression_Operator})
-var sRuleVerdictExpression_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_RuleVerdictValueList, Members: &m_RuleVerdictValueList, Type: smithy.ShapeTypeList, Ext: &eRuleVerdictExpression_Values})
-var sRuleVerdictOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleVerdictOperator, Members: &mRuleVerdictOperator, Type: smithy.ShapeTypeEnum, Ext: &eRuleVerdictOperator})
-var sRuleVerdictOperator_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleVerdictOperator_EQUALS})
-var sRuleVerdictOperator_NOT_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleVerdictOperator_NOT_EQUALS})
-var sRuleVerdictToEvaluate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleVerdictToEvaluate, Members: &mRuleVerdictToEvaluate, Type: smithy.ShapeTypeUnion, Ext: &eRuleVerdictToEvaluate})
-var sRuleVerdictToEvaluate_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &iRuleVerdictAttribute, Members: &mRuleVerdictAttribute, Type: smithy.ShapeTypeEnum, Ext: &eRuleVerdictToEvaluate_Attribute})
-var sRuleVerdictToEvaluate_Analysis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Analysis", ID: &iAnalysis, Members: &mAnalysis, Type: smithy.ShapeTypeStructure, Ext: &eRuleVerdictToEvaluate_Analysis})
-var s_RuleVerdictValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleVerdictValueList, Members: &m_RuleVerdictValueList, Type: smithy.ShapeTypeList, Ext: &e_RuleVerdictValueList})
-var s_RuleVerdictValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleVerdict, Members: &mRuleVerdict, Type: smithy.ShapeTypeEnum, Ext: &e_RuleVerdictValueList_member})
-var sS3Action = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Action, Members: &mS3Action, Type: smithy.ShapeTypeStructure, Ext: &eS3Action})
-var sS3Action_ActionFailurePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionFailurePolicy", ID: &iActionFailurePolicy, Members: &mActionFailurePolicy, Type: smithy.ShapeTypeEnum, Ext: &eS3Action_ActionFailurePolicy})
-var sS3Action_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eS3Action_RoleArn})
-var sS3Action_S3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Bucket", ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &eS3Action_S3Bucket})
-var sS3Action_S3Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Prefix", ID: &i_S3Prefix, Type: smithy.ShapeTypeString, Ext: &eS3Action_S3Prefix})
-var sS3Action_S3SseKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3SseKmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eS3Action_S3SseKmsKeyId})
-var s_S3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &e_S3Bucket})
-var sS3ExportDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3ExportDestinationConfiguration, Members: &mS3ExportDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3ExportDestinationConfiguration})
-var sS3ExportDestinationConfiguration_S3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Location", ID: &i_S3Location, Type: smithy.ShapeTypeString, Ext: &eS3ExportDestinationConfiguration_S3Location})
-var s_S3Location = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Location, Type: smithy.ShapeTypeString, Ext: &e_S3Location})
-var s_S3Prefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Prefix, Type: smithy.ShapeTypeString, Ext: &e_S3Prefix})
-var s_S3PresignedURL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3PresignedURL, Type: smithy.ShapeTypeString, Ext: &e_S3PresignedURL})
-var sSavedAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavedAddress, Members: &mSavedAddress, Type: smithy.ShapeTypeStructure, Ext: &eSavedAddress})
-var sSavedAddress_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &i_Address, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eSavedAddress_Address})
-var sSavedAddress_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSavedAddress_CreatedTimestamp})
-var s_SavedAddresses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavedAddresses, Members: &m_SavedAddresses, Type: smithy.ShapeTypeList, Ext: &e_SavedAddresses})
-var s_SavedAddresses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavedAddress, Members: &mSavedAddress, Type: smithy.ShapeTypeStructure, Ext: &e_SavedAddresses_member})
-var s_SearchId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchId, Type: smithy.ShapeTypeString, Ext: &e_SearchId})
-var s_SearchMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_SearchMaxResults})
-var sSearchState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchState, Members: &mSearchState, Type: smithy.ShapeTypeEnum, Ext: &eSearchState})
-var sSearchState_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchState_QUEUED})
-var sSearchState_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchState_RUNNING})
-var sSearchState_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchState_COMPLETED})
-var sSearchState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchState_FAILED})
-var sSearchState_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchState_CANCELLED})
-var sSearchStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchStatus, Members: &mSearchStatus, Type: smithy.ShapeTypeStructure, Ext: &eSearchStatus})
-var sSearchStatus_SubmissionTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmissionTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSearchStatus_SubmissionTimestamp})
-var sSearchStatus_CompletionTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSearchStatus_CompletionTimestamp})
-var sSearchStatus_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iSearchState, Members: &mSearchState, Type: smithy.ShapeTypeEnum, Ext: &eSearchStatus_State})
-var sSearchStatus_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eSearchStatus_ErrorMessage})
-var sSearchSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchSummary, Members: &mSearchSummary, Type: smithy.ShapeTypeStructure, Ext: &eSearchSummary})
-var sSearchSummary_SearchId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchId", ID: &i_SearchId, Type: smithy.ShapeTypeString, Ext: &eSearchSummary_SearchId})
-var sSearchSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iSearchStatus, Members: &mSearchStatus, Type: smithy.ShapeTypeStructure, Ext: &eSearchSummary_Status})
-var s_SearchSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchSummaryList, Members: &m_SearchSummaryList, Type: smithy.ShapeTypeList, Ext: &e_SearchSummaryList})
-var s_SearchSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchSummary, Members: &mSearchSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SearchSummaryList_member})
-var s_SecretArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecretArn, Type: smithy.ShapeTypeString, Ext: &e_SecretArn})
-var sSendAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendAction, Members: &mSendAction, Type: smithy.ShapeTypeStructure, Ext: &eSendAction})
-var sSendAction_ActionFailurePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionFailurePolicy", ID: &iActionFailurePolicy, Members: &mActionFailurePolicy, Type: smithy.ShapeTypeEnum, Ext: &eSendAction_ActionFailurePolicy})
-var sSendAction_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eSendAction_RoleArn})
-var s_SenderIpAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SenderIpAddress, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_SenderIpAddress})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var s_SmtpPassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SmtpPassword, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_SmtpPassword})
-var s_SmtpReplyCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SmtpReplyCode, Type: smithy.ShapeTypeString, Ext: &e_SmtpReplyCode})
-var sSnsAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnsAction, Members: &mSnsAction, Type: smithy.ShapeTypeStructure, Ext: &eSnsAction})
-var sSnsAction_ActionFailurePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionFailurePolicy", ID: &iActionFailurePolicy, Members: &mActionFailurePolicy, Type: smithy.ShapeTypeEnum, Ext: &eSnsAction_ActionFailurePolicy})
-var sSnsAction_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_SnsTopicArn, Type: smithy.ShapeTypeString, Ext: &eSnsAction_TopicArn})
-var sSnsAction_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eSnsAction_RoleArn})
-var sSnsAction_Encoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encoding", ID: &iSnsNotificationEncoding, Members: &mSnsNotificationEncoding, Type: smithy.ShapeTypeEnum, Ext: &eSnsAction_Encoding})
-var sSnsAction_PayloadType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PayloadType", ID: &iSnsNotificationPayloadType, Members: &mSnsNotificationPayloadType, Type: smithy.ShapeTypeEnum, Ext: &eSnsAction_PayloadType})
-var sSnsNotificationEncoding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnsNotificationEncoding, Members: &mSnsNotificationEncoding, Type: smithy.ShapeTypeEnum, Ext: &eSnsNotificationEncoding})
-var sSnsNotificationEncoding_UTF_8 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UTF_8", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnsNotificationEncoding_UTF_8})
-var sSnsNotificationEncoding_BASE64 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BASE64", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnsNotificationEncoding_BASE64})
-var sSnsNotificationPayloadType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnsNotificationPayloadType, Members: &mSnsNotificationPayloadType, Type: smithy.ShapeTypeEnum, Ext: &eSnsNotificationPayloadType})
-var sSnsNotificationPayloadType_HEADERS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEADERS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnsNotificationPayloadType_HEADERS})
-var sSnsNotificationPayloadType_CONTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSnsNotificationPayloadType_CONTENT})
-var s_SnsTopicArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnsTopicArn, Type: smithy.ShapeTypeString, Ext: &e_SnsTopicArn})
-var s_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusCode, Type: smithy.ShapeTypeString, Ext: &e_StatusCode})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var s_StringValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringValue, Type: smithy.ShapeTypeString, Ext: &e_StringValue})
-var s_StringValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringValueList, Members: &m_StringValueList, Type: smithy.ShapeTypeList, Ext: &e_StringValueList})
-var s_StringValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_StringValue, Type: smithy.ShapeTypeString, Ext: &e_StringValueList_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TaggableResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &e_TaggableResourceArn})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sTlsAuthConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTlsAuthConfiguration, Members: &mTlsAuthConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTlsAuthConfiguration})
-var sTlsAuthConfiguration_TrustStore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustStore", ID: &iTrustStore, Members: &mTrustStore, Type: smithy.ShapeTypeStructure, Ext: &eTlsAuthConfiguration_TrustStore})
-var sTlsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTlsPolicy, Members: &mTlsPolicy, Type: smithy.ShapeTypeEnum, Ext: &eTlsPolicy})
-var sTlsPolicy_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTlsPolicy_REQUIRED})
-var sTlsPolicy_OPTIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPTIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTlsPolicy_OPTIONAL})
-var sTlsPolicy_FIPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIPS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTlsPolicy_FIPS})
-var sTrafficPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrafficPolicy, Members: &mTrafficPolicy, Type: smithy.ShapeTypeStructure, Ext: &eTrafficPolicy})
-var sTrafficPolicy_TrafficPolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicyName", ID: &i_TrafficPolicyName, Type: smithy.ShapeTypeString, Ext: &eTrafficPolicy_TrafficPolicyName})
-var sTrafficPolicy_TrafficPolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicyId", ID: &i_TrafficPolicyId, Type: smithy.ShapeTypeString, Ext: &eTrafficPolicy_TrafficPolicyId})
-var sTrafficPolicy_DefaultAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultAction", ID: &iAcceptAction, Members: &mAcceptAction, Type: smithy.ShapeTypeEnum, Ext: &eTrafficPolicy_DefaultAction})
-var s_TrafficPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrafficPolicyArn, Type: smithy.ShapeTypeString, Ext: &e_TrafficPolicyArn})
-var s_TrafficPolicyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrafficPolicyId, Type: smithy.ShapeTypeString, Ext: &e_TrafficPolicyId})
-var s_TrafficPolicyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrafficPolicyList, Members: &m_TrafficPolicyList, Type: smithy.ShapeTypeList, Ext: &e_TrafficPolicyList})
-var s_TrafficPolicyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrafficPolicy, Members: &mTrafficPolicy, Type: smithy.ShapeTypeStructure, Ext: &e_TrafficPolicyList_member})
-var s_TrafficPolicyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrafficPolicyName, Type: smithy.ShapeTypeString, Ext: &e_TrafficPolicyName})
-var sTrustStore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustStore, Members: &mTrustStore, Type: smithy.ShapeTypeStructure, Ext: &eTrustStore})
-var sTrustStore_CAContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAContent", ID: &i_CAContent, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eTrustStore_CAContent})
-var sTrustStore_CrlContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrlContent", ID: &i_CrlContent, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eTrustStore_CrlContent})
-var sTrustStore_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eTrustStore_KmsKeyArn})
-var sTrustStoreResponseOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustStoreResponseOption, Members: &mTrustStoreResponseOption, Type: smithy.ShapeTypeEnum, Ext: &eTrustStoreResponseOption})
-var sTrustStoreResponseOption_EXCLUDE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXCLUDE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustStoreResponseOption_EXCLUDE})
-var sTrustStoreResponseOption_INCLUDE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCLUDE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustStoreResponseOption_INCLUDE})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var s_VpcEndpointId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &e_VpcEndpointId})
-var sCreateAddonInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAddonInstanceRequest, Members: &mCreateAddonInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAddonInstanceRequest})
-var sCreateAddonInstanceRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateAddonInstanceRequest_ClientToken})
-var sCreateAddonInstanceRequest_AddonSubscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonSubscriptionId", ID: &i_AddonSubscriptionId, Type: smithy.ShapeTypeString, Ext: &eCreateAddonInstanceRequest_AddonSubscriptionId})
-var sCreateAddonInstanceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateAddonInstanceRequest_Tags})
-var sCreateAddonInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAddonInstanceResponse, Members: &mCreateAddonInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAddonInstanceResponse})
-var sCreateAddonInstanceResponse_AddonInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonInstanceId", ID: &i_AddonInstanceId, Type: smithy.ShapeTypeString, Ext: &eCreateAddonInstanceResponse_AddonInstanceId})
-var sCreateAddonSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAddonSubscriptionRequest, Members: &mCreateAddonSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAddonSubscriptionRequest})
-var sCreateAddonSubscriptionRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateAddonSubscriptionRequest_ClientToken})
-var sCreateAddonSubscriptionRequest_AddonName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonName", ID: &i_AddonName, Type: smithy.ShapeTypeString, Ext: &eCreateAddonSubscriptionRequest_AddonName})
-var sCreateAddonSubscriptionRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateAddonSubscriptionRequest_Tags})
-var sCreateAddonSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAddonSubscriptionResponse, Members: &mCreateAddonSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAddonSubscriptionResponse})
-var sCreateAddonSubscriptionResponse_AddonSubscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonSubscriptionId", ID: &i_AddonSubscriptionId, Type: smithy.ShapeTypeString, Ext: &eCreateAddonSubscriptionResponse_AddonSubscriptionId})
-var sCreateAddressListImportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAddressListImportJobRequest, Members: &mCreateAddressListImportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAddressListImportJobRequest})
-var sCreateAddressListImportJobRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateAddressListImportJobRequest_ClientToken})
-var sCreateAddressListImportJobRequest_AddressListId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListId", ID: &i_AddressListId, Type: smithy.ShapeTypeString, Ext: &eCreateAddressListImportJobRequest_AddressListId})
-var sCreateAddressListImportJobRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &eCreateAddressListImportJobRequest_Name})
-var sCreateAddressListImportJobRequest_ImportDataFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportDataFormat", ID: &iImportDataFormat, Members: &mImportDataFormat, Type: smithy.ShapeTypeStructure, Ext: &eCreateAddressListImportJobRequest_ImportDataFormat})
-var sCreateAddressListImportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAddressListImportJobResponse, Members: &mCreateAddressListImportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAddressListImportJobResponse})
-var sCreateAddressListImportJobResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eCreateAddressListImportJobResponse_JobId})
-var sCreateAddressListImportJobResponse_PreSignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreSignedUrl", ID: &i_PreSignedUrl, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCreateAddressListImportJobResponse_PreSignedUrl})
-var sCreateAddressListRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAddressListRequest, Members: &mCreateAddressListRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAddressListRequest})
-var sCreateAddressListRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateAddressListRequest_ClientToken})
-var sCreateAddressListRequest_AddressListName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListName", ID: &i_AddressListName, Type: smithy.ShapeTypeString, Ext: &eCreateAddressListRequest_AddressListName})
-var sCreateAddressListRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateAddressListRequest_Tags})
-var sCreateAddressListResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAddressListResponse, Members: &mCreateAddressListResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAddressListResponse})
-var sCreateAddressListResponse_AddressListId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListId", ID: &i_AddressListId, Type: smithy.ShapeTypeString, Ext: &eCreateAddressListResponse_AddressListId})
-var sCreateArchiveRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateArchiveRequest, Members: &mCreateArchiveRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateArchiveRequest})
-var sCreateArchiveRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateArchiveRequest_ClientToken})
-var sCreateArchiveRequest_ArchiveName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveName", ID: &i_ArchiveNameString, Type: smithy.ShapeTypeString, Ext: &eCreateArchiveRequest_ArchiveName})
-var sCreateArchiveRequest_Retention = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Retention", ID: &iArchiveRetention, Members: &mArchiveRetention, Type: smithy.ShapeTypeUnion, Ext: &eCreateArchiveRequest_Retention})
-var sCreateArchiveRequest_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateArchiveRequest_KmsKeyArn})
-var sCreateArchiveRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateArchiveRequest_Tags})
-var sCreateArchiveResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateArchiveResponse, Members: &mCreateArchiveResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateArchiveResponse})
-var sCreateArchiveResponse_ArchiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveId", ID: &i_ArchiveIdString, Type: smithy.ShapeTypeString, Ext: &eCreateArchiveResponse_ArchiveId})
-var sCreateIngressPointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIngressPointRequest, Members: &mCreateIngressPointRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngressPointRequest})
-var sCreateIngressPointRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateIngressPointRequest_ClientToken})
-var sCreateIngressPointRequest_IngressPointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointName", ID: &i_IngressPointName, Type: smithy.ShapeTypeString, Ext: &eCreateIngressPointRequest_IngressPointName})
-var sCreateIngressPointRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iIngressPointType, Members: &mIngressPointType, Type: smithy.ShapeTypeEnum, Ext: &eCreateIngressPointRequest_Type})
-var sCreateIngressPointRequest_RuleSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSetId", ID: &i_RuleSetId, Type: smithy.ShapeTypeString, Ext: &eCreateIngressPointRequest_RuleSetId})
-var sCreateIngressPointRequest_TrafficPolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicyId", ID: &i_TrafficPolicyId, Type: smithy.ShapeTypeString, Ext: &eCreateIngressPointRequest_TrafficPolicyId})
-var sCreateIngressPointRequest_IngressPointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointConfiguration", ID: &iIngressPointConfiguration, Members: &mIngressPointConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateIngressPointRequest_IngressPointConfiguration})
-var sCreateIngressPointRequest_NetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConfiguration", ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateIngressPointRequest_NetworkConfiguration})
-var sCreateIngressPointRequest_TlsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TlsPolicy", ID: &iTlsPolicy, Members: &mTlsPolicy, Type: smithy.ShapeTypeEnum, Ext: &eCreateIngressPointRequest_TlsPolicy})
-var sCreateIngressPointRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateIngressPointRequest_Tags})
-var sCreateIngressPointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIngressPointResponse, Members: &mCreateIngressPointResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateIngressPointResponse})
-var sCreateIngressPointResponse_IngressPointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointId", ID: &i_IngressPointId, Type: smithy.ShapeTypeString, Ext: &eCreateIngressPointResponse_IngressPointId})
-var sCreateRelayRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRelayRequest, Members: &mCreateRelayRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRelayRequest})
-var sCreateRelayRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateRelayRequest_ClientToken})
-var sCreateRelayRequest_RelayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelayName", ID: &i_RelayName, Type: smithy.ShapeTypeString, Ext: &eCreateRelayRequest_RelayName})
-var sCreateRelayRequest_ServerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerName", ID: &i_RelayServerName, Type: smithy.ShapeTypeString, Ext: &eCreateRelayRequest_ServerName})
-var sCreateRelayRequest_ServerPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerPort", ID: &i_RelayServerPort, Type: smithy.ShapeTypeInteger, Ext: &eCreateRelayRequest_ServerPort})
-var sCreateRelayRequest_Authentication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Authentication", ID: &iRelayAuthentication, Members: &mRelayAuthentication, Type: smithy.ShapeTypeUnion, Ext: &eCreateRelayRequest_Authentication})
-var sCreateRelayRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateRelayRequest_Tags})
-var sCreateRelayResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRelayResponse, Members: &mCreateRelayResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRelayResponse})
-var sCreateRelayResponse_RelayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelayId", ID: &i_RelayId, Type: smithy.ShapeTypeString, Ext: &eCreateRelayResponse_RelayId})
-var sCreateRuleSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleSetRequest, Members: &mCreateRuleSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleSetRequest})
-var sCreateRuleSetRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateRuleSetRequest_ClientToken})
-var sCreateRuleSetRequest_RuleSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSetName", ID: &i_RuleSetName, Type: smithy.ShapeTypeString, Ext: &eCreateRuleSetRequest_RuleSetName})
-var sCreateRuleSetRequest_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_Rules, Members: &m_Rules, Type: smithy.ShapeTypeList, Ext: &eCreateRuleSetRequest_Rules})
-var sCreateRuleSetRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateRuleSetRequest_Tags})
-var sCreateRuleSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleSetResponse, Members: &mCreateRuleSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleSetResponse})
-var sCreateRuleSetResponse_RuleSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSetId", ID: &i_RuleSetId, Type: smithy.ShapeTypeString, Ext: &eCreateRuleSetResponse_RuleSetId})
-var sCreateTrafficPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrafficPolicyRequest, Members: &mCreateTrafficPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateTrafficPolicyRequest})
-var sCreateTrafficPolicyRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateTrafficPolicyRequest_ClientToken})
-var sCreateTrafficPolicyRequest_TrafficPolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicyName", ID: &i_TrafficPolicyName, Type: smithy.ShapeTypeString, Ext: &eCreateTrafficPolicyRequest_TrafficPolicyName})
-var sCreateTrafficPolicyRequest_PolicyStatements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyStatements", ID: &i_PolicyStatementList, Members: &m_PolicyStatementList, Type: smithy.ShapeTypeList, Ext: &eCreateTrafficPolicyRequest_PolicyStatements})
-var sCreateTrafficPolicyRequest_DefaultAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultAction", ID: &iAcceptAction, Members: &mAcceptAction, Type: smithy.ShapeTypeEnum, Ext: &eCreateTrafficPolicyRequest_DefaultAction})
-var sCreateTrafficPolicyRequest_MaxMessageSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxMessageSizeBytes", ID: &i_MaxMessageSizeBytes, Type: smithy.ShapeTypeInteger, Ext: &eCreateTrafficPolicyRequest_MaxMessageSizeBytes})
-var sCreateTrafficPolicyRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateTrafficPolicyRequest_Tags})
-var sCreateTrafficPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrafficPolicyResponse, Members: &mCreateTrafficPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateTrafficPolicyResponse})
-var sCreateTrafficPolicyResponse_TrafficPolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicyId", ID: &i_TrafficPolicyId, Type: smithy.ShapeTypeString, Ext: &eCreateTrafficPolicyResponse_TrafficPolicyId})
-var sDeleteAddonInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAddonInstanceRequest, Members: &mDeleteAddonInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAddonInstanceRequest})
-var sDeleteAddonInstanceRequest_AddonInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonInstanceId", ID: &i_AddonInstanceId, Type: smithy.ShapeTypeString, Ext: &eDeleteAddonInstanceRequest_AddonInstanceId})
-var sDeleteAddonInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAddonInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAddonInstanceResponse})
-var sDeleteAddonSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAddonSubscriptionRequest, Members: &mDeleteAddonSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAddonSubscriptionRequest})
-var sDeleteAddonSubscriptionRequest_AddonSubscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonSubscriptionId", ID: &i_AddonSubscriptionId, Type: smithy.ShapeTypeString, Ext: &eDeleteAddonSubscriptionRequest_AddonSubscriptionId})
-var sDeleteAddonSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAddonSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAddonSubscriptionResponse})
-var sDeleteAddressListRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAddressListRequest, Members: &mDeleteAddressListRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAddressListRequest})
-var sDeleteAddressListRequest_AddressListId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListId", ID: &i_AddressListId, Type: smithy.ShapeTypeString, Ext: &eDeleteAddressListRequest_AddressListId})
-var sDeleteAddressListResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAddressListResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAddressListResponse})
-var sDeleteArchiveRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteArchiveRequest, Members: &mDeleteArchiveRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteArchiveRequest})
-var sDeleteArchiveRequest_ArchiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveId", ID: &i_ArchiveIdString, Type: smithy.ShapeTypeString, Ext: &eDeleteArchiveRequest_ArchiveId})
-var sDeleteArchiveResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteArchiveResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteArchiveResponse})
-var sDeleteIngressPointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIngressPointRequest, Members: &mDeleteIngressPointRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIngressPointRequest})
-var sDeleteIngressPointRequest_IngressPointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointId", ID: &i_IngressPointId, Type: smithy.ShapeTypeString, Ext: &eDeleteIngressPointRequest_IngressPointId})
-var sDeleteIngressPointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIngressPointResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIngressPointResponse})
-var sDeleteRelayRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRelayRequest, Members: &mDeleteRelayRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRelayRequest})
-var sDeleteRelayRequest_RelayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelayId", ID: &i_RelayId, Type: smithy.ShapeTypeString, Ext: &eDeleteRelayRequest_RelayId})
-var sDeleteRelayResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRelayResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRelayResponse})
-var sDeleteRuleSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuleSetRequest, Members: &mDeleteRuleSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuleSetRequest})
-var sDeleteRuleSetRequest_RuleSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSetId", ID: &i_RuleSetId, Type: smithy.ShapeTypeString, Ext: &eDeleteRuleSetRequest_RuleSetId})
-var sDeleteRuleSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuleSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuleSetResponse})
-var sDeleteTrafficPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTrafficPolicyRequest, Members: &mDeleteTrafficPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTrafficPolicyRequest})
-var sDeleteTrafficPolicyRequest_TrafficPolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicyId", ID: &i_TrafficPolicyId, Type: smithy.ShapeTypeString, Ext: &eDeleteTrafficPolicyRequest_TrafficPolicyId})
-var sDeleteTrafficPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTrafficPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTrafficPolicyResponse})
-var sDeregisterMemberFromAddressListRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterMemberFromAddressListRequest, Members: &mDeregisterMemberFromAddressListRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterMemberFromAddressListRequest})
-var sDeregisterMemberFromAddressListRequest_AddressListId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListId", ID: &i_AddressListId, Type: smithy.ShapeTypeString, Ext: &eDeregisterMemberFromAddressListRequest_AddressListId})
-var sDeregisterMemberFromAddressListRequest_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &i_Address, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eDeregisterMemberFromAddressListRequest_Address})
-var sDeregisterMemberFromAddressListResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterMemberFromAddressListResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterMemberFromAddressListResponse})
-var sGetAddonInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAddonInstanceRequest, Members: &mGetAddonInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAddonInstanceRequest})
-var sGetAddonInstanceRequest_AddonInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonInstanceId", ID: &i_AddonInstanceId, Type: smithy.ShapeTypeString, Ext: &eGetAddonInstanceRequest_AddonInstanceId})
-var sGetAddonInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAddonInstanceResponse, Members: &mGetAddonInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAddonInstanceResponse})
-var sGetAddonInstanceResponse_AddonSubscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonSubscriptionId", ID: &i_AddonSubscriptionId, Type: smithy.ShapeTypeString, Ext: &eGetAddonInstanceResponse_AddonSubscriptionId})
-var sGetAddonInstanceResponse_AddonName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonName", ID: &i_AddonName, Type: smithy.ShapeTypeString, Ext: &eGetAddonInstanceResponse_AddonName})
-var sGetAddonInstanceResponse_AddonInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonInstanceArn", ID: &i_AddonInstanceArn, Type: smithy.ShapeTypeString, Ext: &eGetAddonInstanceResponse_AddonInstanceArn})
-var sGetAddonInstanceResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAddonInstanceResponse_CreatedTimestamp})
-var sGetAddonSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAddonSubscriptionRequest, Members: &mGetAddonSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAddonSubscriptionRequest})
-var sGetAddonSubscriptionRequest_AddonSubscriptionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonSubscriptionId", ID: &i_AddonSubscriptionId, Type: smithy.ShapeTypeString, Ext: &eGetAddonSubscriptionRequest_AddonSubscriptionId})
-var sGetAddonSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAddonSubscriptionResponse, Members: &mGetAddonSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAddonSubscriptionResponse})
-var sGetAddonSubscriptionResponse_AddonName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonName", ID: &i_AddonName, Type: smithy.ShapeTypeString, Ext: &eGetAddonSubscriptionResponse_AddonName})
-var sGetAddonSubscriptionResponse_AddonSubscriptionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonSubscriptionArn", ID: &i_AddonSubscriptionArn, Type: smithy.ShapeTypeString, Ext: &eGetAddonSubscriptionResponse_AddonSubscriptionArn})
-var sGetAddonSubscriptionResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAddonSubscriptionResponse_CreatedTimestamp})
-var sGetAddressListImportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAddressListImportJobRequest, Members: &mGetAddressListImportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAddressListImportJobRequest})
-var sGetAddressListImportJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eGetAddressListImportJobRequest_JobId})
-var sGetAddressListImportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAddressListImportJobResponse, Members: &mGetAddressListImportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAddressListImportJobResponse})
-var sGetAddressListImportJobResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eGetAddressListImportJobResponse_JobId})
-var sGetAddressListImportJobResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &eGetAddressListImportJobResponse_Name})
-var sGetAddressListImportJobResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iImportJobStatus, Members: &mImportJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetAddressListImportJobResponse_Status})
-var sGetAddressListImportJobResponse_PreSignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreSignedUrl", ID: &i_PreSignedUrl, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eGetAddressListImportJobResponse_PreSignedUrl})
-var sGetAddressListImportJobResponse_ImportedItemsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportedItemsCount", ID: &i_JobItemsCount, Type: smithy.ShapeTypeInteger, Ext: &eGetAddressListImportJobResponse_ImportedItemsCount})
-var sGetAddressListImportJobResponse_FailedItemsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedItemsCount", ID: &i_JobItemsCount, Type: smithy.ShapeTypeInteger, Ext: &eGetAddressListImportJobResponse_FailedItemsCount})
-var sGetAddressListImportJobResponse_ImportDataFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportDataFormat", ID: &iImportDataFormat, Members: &mImportDataFormat, Type: smithy.ShapeTypeStructure, Ext: &eGetAddressListImportJobResponse_ImportDataFormat})
-var sGetAddressListImportJobResponse_AddressListId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListId", ID: &i_AddressListId, Type: smithy.ShapeTypeString, Ext: &eGetAddressListImportJobResponse_AddressListId})
-var sGetAddressListImportJobResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAddressListImportJobResponse_CreatedTimestamp})
-var sGetAddressListImportJobResponse_StartTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAddressListImportJobResponse_StartTimestamp})
-var sGetAddressListImportJobResponse_CompletedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAddressListImportJobResponse_CompletedTimestamp})
-var sGetAddressListImportJobResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eGetAddressListImportJobResponse_Error})
-var sGetAddressListRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAddressListRequest, Members: &mGetAddressListRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAddressListRequest})
-var sGetAddressListRequest_AddressListId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListId", ID: &i_AddressListId, Type: smithy.ShapeTypeString, Ext: &eGetAddressListRequest_AddressListId})
-var sGetAddressListResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAddressListResponse, Members: &mGetAddressListResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAddressListResponse})
-var sGetAddressListResponse_AddressListId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListId", ID: &i_AddressListId, Type: smithy.ShapeTypeString, Ext: &eGetAddressListResponse_AddressListId})
-var sGetAddressListResponse_AddressListArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListArn", ID: &i_AddressListArn, Type: smithy.ShapeTypeString, Ext: &eGetAddressListResponse_AddressListArn})
-var sGetAddressListResponse_AddressListName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListName", ID: &i_AddressListName, Type: smithy.ShapeTypeString, Ext: &eGetAddressListResponse_AddressListName})
-var sGetAddressListResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAddressListResponse_CreatedTimestamp})
-var sGetAddressListResponse_LastUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAddressListResponse_LastUpdatedTimestamp})
-var sGetArchiveExportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveExportRequest, Members: &mGetArchiveExportRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveExportRequest})
-var sGetArchiveExportRequest_ExportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportId", ID: &i_ExportId, Type: smithy.ShapeTypeString, Ext: &eGetArchiveExportRequest_ExportId})
-var sGetArchiveExportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveExportResponse, Members: &mGetArchiveExportResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveExportResponse})
-var sGetArchiveExportResponse_ArchiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveId", ID: &i_ArchiveId, Type: smithy.ShapeTypeString, Ext: &eGetArchiveExportResponse_ArchiveId})
-var sGetArchiveExportResponse_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iArchiveFilters, Members: &mArchiveFilters, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveExportResponse_Filters})
-var sGetArchiveExportResponse_FromTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetArchiveExportResponse_FromTimestamp})
-var sGetArchiveExportResponse_ToTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetArchiveExportResponse_ToTimestamp})
-var sGetArchiveExportResponse_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ExportMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetArchiveExportResponse_MaxResults})
-var sGetArchiveExportResponse_ExportDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportDestinationConfiguration", ID: &iExportDestinationConfiguration, Members: &mExportDestinationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eGetArchiveExportResponse_ExportDestinationConfiguration})
-var sGetArchiveExportResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iExportStatus, Members: &mExportStatus, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveExportResponse_Status})
-var sGetArchiveRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveRequest, Members: &mGetArchiveRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveRequest})
-var sGetArchiveRequest_ArchiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveId", ID: &i_ArchiveIdString, Type: smithy.ShapeTypeString, Ext: &eGetArchiveRequest_ArchiveId})
-var sGetArchiveMessageContentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveMessageContentRequest, Members: &mGetArchiveMessageContentRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveMessageContentRequest})
-var sGetArchiveMessageContentRequest_ArchivedMessageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchivedMessageId", ID: &i_ArchivedMessageId, Type: smithy.ShapeTypeString, Ext: &eGetArchiveMessageContentRequest_ArchivedMessageId})
-var sGetArchiveMessageContentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveMessageContentResponse, Members: &mGetArchiveMessageContentResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveMessageContentResponse})
-var sGetArchiveMessageContentResponse_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &iMessageBody, Members: &mMessageBody, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveMessageContentResponse_Body})
-var sGetArchiveMessageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveMessageRequest, Members: &mGetArchiveMessageRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveMessageRequest})
-var sGetArchiveMessageRequest_ArchivedMessageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchivedMessageId", ID: &i_ArchivedMessageId, Type: smithy.ShapeTypeString, Ext: &eGetArchiveMessageRequest_ArchivedMessageId})
-var sGetArchiveMessageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveMessageResponse, Members: &mGetArchiveMessageResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveMessageResponse})
-var sGetArchiveMessageResponse_MessageDownloadLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageDownloadLink", ID: &i_S3PresignedURL, Type: smithy.ShapeTypeString, Ext: &eGetArchiveMessageResponse_MessageDownloadLink})
-var sGetArchiveMessageResponse_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metadata", ID: &iMetadata, Members: &mMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveMessageResponse_Metadata})
-var sGetArchiveMessageResponse_Envelope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Envelope", ID: &iEnvelope, Members: &mEnvelope, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveMessageResponse_Envelope})
-var sGetArchiveResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveResponse, Members: &mGetArchiveResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveResponse})
-var sGetArchiveResponse_ArchiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveId", ID: &i_ArchiveIdString, Type: smithy.ShapeTypeString, Ext: &eGetArchiveResponse_ArchiveId})
-var sGetArchiveResponse_ArchiveName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveName", ID: &i_ArchiveNameString, Type: smithy.ShapeTypeString, Ext: &eGetArchiveResponse_ArchiveName})
-var sGetArchiveResponse_ArchiveArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveArn", ID: &i_ArchiveArn, Type: smithy.ShapeTypeString, Ext: &eGetArchiveResponse_ArchiveArn})
-var sGetArchiveResponse_ArchiveState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveState", ID: &iArchiveState, Members: &mArchiveState, Type: smithy.ShapeTypeEnum, Ext: &eGetArchiveResponse_ArchiveState})
-var sGetArchiveResponse_Retention = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Retention", ID: &iArchiveRetention, Members: &mArchiveRetention, Type: smithy.ShapeTypeUnion, Ext: &eGetArchiveResponse_Retention})
-var sGetArchiveResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetArchiveResponse_CreatedTimestamp})
-var sGetArchiveResponse_LastUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetArchiveResponse_LastUpdatedTimestamp})
-var sGetArchiveResponse_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eGetArchiveResponse_KmsKeyArn})
-var sGetArchiveSearchRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveSearchRequest, Members: &mGetArchiveSearchRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveSearchRequest})
-var sGetArchiveSearchRequest_SearchId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchId", ID: &i_SearchId, Type: smithy.ShapeTypeString, Ext: &eGetArchiveSearchRequest_SearchId})
-var sGetArchiveSearchResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveSearchResponse, Members: &mGetArchiveSearchResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveSearchResponse})
-var sGetArchiveSearchResponse_ArchiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveId", ID: &i_ArchiveId, Type: smithy.ShapeTypeString, Ext: &eGetArchiveSearchResponse_ArchiveId})
-var sGetArchiveSearchResponse_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iArchiveFilters, Members: &mArchiveFilters, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveSearchResponse_Filters})
-var sGetArchiveSearchResponse_FromTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetArchiveSearchResponse_FromTimestamp})
-var sGetArchiveSearchResponse_ToTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetArchiveSearchResponse_ToTimestamp})
-var sGetArchiveSearchResponse_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_SearchMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetArchiveSearchResponse_MaxResults})
-var sGetArchiveSearchResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iSearchStatus, Members: &mSearchStatus, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveSearchResponse_Status})
-var sGetArchiveSearchResultsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveSearchResultsRequest, Members: &mGetArchiveSearchResultsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveSearchResultsRequest})
-var sGetArchiveSearchResultsRequest_SearchId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchId", ID: &i_SearchId, Type: smithy.ShapeTypeString, Ext: &eGetArchiveSearchResultsRequest_SearchId})
-var sGetArchiveSearchResultsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArchiveSearchResultsResponse, Members: &mGetArchiveSearchResultsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetArchiveSearchResultsResponse})
-var sGetArchiveSearchResultsResponse_Rows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rows", ID: &i_RowsList, Members: &m_RowsList, Type: smithy.ShapeTypeList, Ext: &eGetArchiveSearchResultsResponse_Rows})
-var sGetIngressPointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIngressPointRequest, Members: &mGetIngressPointRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetIngressPointRequest})
-var sGetIngressPointRequest_IngressPointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointId", ID: &i_IngressPointId, Type: smithy.ShapeTypeString, Ext: &eGetIngressPointRequest_IngressPointId})
-var sGetIngressPointRequest_IncludeTrustStoreContents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeTrustStoreContents", ID: &iTrustStoreResponseOption, Members: &mTrustStoreResponseOption, Type: smithy.ShapeTypeEnum, Ext: &eGetIngressPointRequest_IncludeTrustStoreContents})
-var sGetIngressPointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIngressPointResponse, Members: &mGetIngressPointResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetIngressPointResponse})
-var sGetIngressPointResponse_IngressPointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointId", ID: &i_IngressPointId, Type: smithy.ShapeTypeString, Ext: &eGetIngressPointResponse_IngressPointId})
-var sGetIngressPointResponse_IngressPointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointName", ID: &i_IngressPointName, Type: smithy.ShapeTypeString, Ext: &eGetIngressPointResponse_IngressPointName})
-var sGetIngressPointResponse_IngressPointArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointArn", ID: &i_IngressPointArn, Type: smithy.ShapeTypeString, Ext: &eGetIngressPointResponse_IngressPointArn})
-var sGetIngressPointResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iIngressPointStatus, Members: &mIngressPointStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetIngressPointResponse_Status})
-var sGetIngressPointResponse_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iIngressPointType, Members: &mIngressPointType, Type: smithy.ShapeTypeEnum, Ext: &eGetIngressPointResponse_Type})
-var sGetIngressPointResponse_ARecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARecord", ID: &i_IngressPointARecord, Type: smithy.ShapeTypeString, Ext: &eGetIngressPointResponse_ARecord})
-var sGetIngressPointResponse_RuleSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSetId", ID: &i_RuleSetId, Type: smithy.ShapeTypeString, Ext: &eGetIngressPointResponse_RuleSetId})
-var sGetIngressPointResponse_TrafficPolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicyId", ID: &i_TrafficPolicyId, Type: smithy.ShapeTypeString, Ext: &eGetIngressPointResponse_TrafficPolicyId})
-var sGetIngressPointResponse_IngressPointAuthConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointAuthConfiguration", ID: &iIngressPointAuthConfiguration, Members: &mIngressPointAuthConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetIngressPointResponse_IngressPointAuthConfiguration})
-var sGetIngressPointResponse_NetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConfiguration", ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eGetIngressPointResponse_NetworkConfiguration})
-var sGetIngressPointResponse_TlsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TlsPolicy", ID: &iTlsPolicy, Members: &mTlsPolicy, Type: smithy.ShapeTypeEnum, Ext: &eGetIngressPointResponse_TlsPolicy})
-var sGetIngressPointResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetIngressPointResponse_CreatedTimestamp})
-var sGetIngressPointResponse_LastUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetIngressPointResponse_LastUpdatedTimestamp})
-var sGetMemberOfAddressListRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMemberOfAddressListRequest, Members: &mGetMemberOfAddressListRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMemberOfAddressListRequest})
-var sGetMemberOfAddressListRequest_AddressListId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListId", ID: &i_AddressListId, Type: smithy.ShapeTypeString, Ext: &eGetMemberOfAddressListRequest_AddressListId})
-var sGetMemberOfAddressListRequest_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &i_Address, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eGetMemberOfAddressListRequest_Address})
-var sGetMemberOfAddressListResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMemberOfAddressListResponse, Members: &mGetMemberOfAddressListResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMemberOfAddressListResponse})
-var sGetMemberOfAddressListResponse_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &i_Address, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eGetMemberOfAddressListResponse_Address})
-var sGetMemberOfAddressListResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMemberOfAddressListResponse_CreatedTimestamp})
-var sGetRelayRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRelayRequest, Members: &mGetRelayRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRelayRequest})
-var sGetRelayRequest_RelayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelayId", ID: &i_RelayId, Type: smithy.ShapeTypeString, Ext: &eGetRelayRequest_RelayId})
-var sGetRelayResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRelayResponse, Members: &mGetRelayResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRelayResponse})
-var sGetRelayResponse_RelayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelayId", ID: &i_RelayId, Type: smithy.ShapeTypeString, Ext: &eGetRelayResponse_RelayId})
-var sGetRelayResponse_RelayArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelayArn", ID: &i_RelayArn, Type: smithy.ShapeTypeString, Ext: &eGetRelayResponse_RelayArn})
-var sGetRelayResponse_RelayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelayName", ID: &i_RelayName, Type: smithy.ShapeTypeString, Ext: &eGetRelayResponse_RelayName})
-var sGetRelayResponse_ServerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerName", ID: &i_RelayServerName, Type: smithy.ShapeTypeString, Ext: &eGetRelayResponse_ServerName})
-var sGetRelayResponse_ServerPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerPort", ID: &i_RelayServerPort, Type: smithy.ShapeTypeInteger, Ext: &eGetRelayResponse_ServerPort})
-var sGetRelayResponse_Authentication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Authentication", ID: &iRelayAuthentication, Members: &mRelayAuthentication, Type: smithy.ShapeTypeUnion, Ext: &eGetRelayResponse_Authentication})
-var sGetRelayResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRelayResponse_CreatedTimestamp})
-var sGetRelayResponse_LastModifiedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRelayResponse_LastModifiedTimestamp})
-var sGetRuleSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuleSetRequest, Members: &mGetRuleSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRuleSetRequest})
-var sGetRuleSetRequest_RuleSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSetId", ID: &i_RuleSetId, Type: smithy.ShapeTypeString, Ext: &eGetRuleSetRequest_RuleSetId})
-var sGetRuleSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuleSetResponse, Members: &mGetRuleSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRuleSetResponse})
-var sGetRuleSetResponse_RuleSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSetId", ID: &i_RuleSetId, Type: smithy.ShapeTypeString, Ext: &eGetRuleSetResponse_RuleSetId})
-var sGetRuleSetResponse_RuleSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSetArn", ID: &i_RuleSetArn, Type: smithy.ShapeTypeString, Ext: &eGetRuleSetResponse_RuleSetArn})
-var sGetRuleSetResponse_RuleSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSetName", ID: &i_RuleSetName, Type: smithy.ShapeTypeString, Ext: &eGetRuleSetResponse_RuleSetName})
-var sGetRuleSetResponse_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRuleSetResponse_CreatedDate})
-var sGetRuleSetResponse_LastModificationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModificationDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRuleSetResponse_LastModificationDate})
-var sGetRuleSetResponse_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_Rules, Members: &m_Rules, Type: smithy.ShapeTypeList, Ext: &eGetRuleSetResponse_Rules})
-var sGetTrafficPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTrafficPolicyRequest, Members: &mGetTrafficPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTrafficPolicyRequest})
-var sGetTrafficPolicyRequest_TrafficPolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicyId", ID: &i_TrafficPolicyId, Type: smithy.ShapeTypeString, Ext: &eGetTrafficPolicyRequest_TrafficPolicyId})
-var sGetTrafficPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTrafficPolicyResponse, Members: &mGetTrafficPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTrafficPolicyResponse})
-var sGetTrafficPolicyResponse_TrafficPolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicyName", ID: &i_TrafficPolicyName, Type: smithy.ShapeTypeString, Ext: &eGetTrafficPolicyResponse_TrafficPolicyName})
-var sGetTrafficPolicyResponse_TrafficPolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicyId", ID: &i_TrafficPolicyId, Type: smithy.ShapeTypeString, Ext: &eGetTrafficPolicyResponse_TrafficPolicyId})
-var sGetTrafficPolicyResponse_TrafficPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicyArn", ID: &i_TrafficPolicyArn, Type: smithy.ShapeTypeString, Ext: &eGetTrafficPolicyResponse_TrafficPolicyArn})
-var sGetTrafficPolicyResponse_PolicyStatements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyStatements", ID: &i_PolicyStatementList, Members: &m_PolicyStatementList, Type: smithy.ShapeTypeList, Ext: &eGetTrafficPolicyResponse_PolicyStatements})
-var sGetTrafficPolicyResponse_MaxMessageSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxMessageSizeBytes", ID: &i_MaxMessageSizeBytes, Type: smithy.ShapeTypeInteger, Ext: &eGetTrafficPolicyResponse_MaxMessageSizeBytes})
-var sGetTrafficPolicyResponse_DefaultAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultAction", ID: &iAcceptAction, Members: &mAcceptAction, Type: smithy.ShapeTypeEnum, Ext: &eGetTrafficPolicyResponse_DefaultAction})
-var sGetTrafficPolicyResponse_CreatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTrafficPolicyResponse_CreatedTimestamp})
-var sGetTrafficPolicyResponse_LastUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTrafficPolicyResponse_LastUpdatedTimestamp})
-var sListAddonInstancesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAddonInstancesRequest, Members: &mListAddonInstancesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAddonInstancesRequest})
-var sListAddonInstancesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAddonInstancesRequest_NextToken})
-var sListAddonInstancesRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListAddonInstancesRequest_PageSize})
-var sListAddonInstancesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAddonInstancesResponse, Members: &mListAddonInstancesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAddonInstancesResponse})
-var sListAddonInstancesResponse_AddonInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonInstances", ID: &i_AddonInstances, Members: &m_AddonInstances, Type: smithy.ShapeTypeList, Ext: &eListAddonInstancesResponse_AddonInstances})
-var sListAddonInstancesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAddonInstancesResponse_NextToken})
-var sListAddonSubscriptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAddonSubscriptionsRequest, Members: &mListAddonSubscriptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAddonSubscriptionsRequest})
-var sListAddonSubscriptionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAddonSubscriptionsRequest_NextToken})
-var sListAddonSubscriptionsRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListAddonSubscriptionsRequest_PageSize})
-var sListAddonSubscriptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAddonSubscriptionsResponse, Members: &mListAddonSubscriptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAddonSubscriptionsResponse})
-var sListAddonSubscriptionsResponse_AddonSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddonSubscriptions", ID: &i_AddonSubscriptions, Members: &m_AddonSubscriptions, Type: smithy.ShapeTypeList, Ext: &eListAddonSubscriptionsResponse_AddonSubscriptions})
-var sListAddonSubscriptionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAddonSubscriptionsResponse_NextToken})
-var sListAddressListImportJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAddressListImportJobsRequest, Members: &mListAddressListImportJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAddressListImportJobsRequest})
-var sListAddressListImportJobsRequest_AddressListId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListId", ID: &i_AddressListId, Type: smithy.ShapeTypeString, Ext: &eListAddressListImportJobsRequest_AddressListId})
-var sListAddressListImportJobsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAddressListImportJobsRequest_NextToken})
-var sListAddressListImportJobsRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListAddressListImportJobsRequest_PageSize})
-var sListAddressListImportJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAddressListImportJobsResponse, Members: &mListAddressListImportJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAddressListImportJobsResponse})
-var sListAddressListImportJobsResponse_ImportJobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportJobs", ID: &i_ImportJobs, Members: &m_ImportJobs, Type: smithy.ShapeTypeList, Ext: &eListAddressListImportJobsResponse_ImportJobs})
-var sListAddressListImportJobsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAddressListImportJobsResponse_NextToken})
-var sListAddressListsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAddressListsRequest, Members: &mListAddressListsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAddressListsRequest})
-var sListAddressListsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAddressListsRequest_NextToken})
-var sListAddressListsRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListAddressListsRequest_PageSize})
-var sListAddressListsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAddressListsResponse, Members: &mListAddressListsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAddressListsResponse})
-var sListAddressListsResponse_AddressLists = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressLists", ID: &i_AddressLists, Members: &m_AddressLists, Type: smithy.ShapeTypeList, Ext: &eListAddressListsResponse_AddressLists})
-var sListAddressListsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAddressListsResponse_NextToken})
-var sListArchiveExportsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListArchiveExportsRequest, Members: &mListArchiveExportsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListArchiveExportsRequest})
-var sListArchiveExportsRequest_ArchiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveId", ID: &i_ArchiveId, Type: smithy.ShapeTypeString, Ext: &eListArchiveExportsRequest_ArchiveId})
-var sListArchiveExportsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListArchiveExportsRequest_NextToken})
-var sListArchiveExportsRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListArchiveExportsRequest_PageSize})
-var sListArchiveExportsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListArchiveExportsResponse, Members: &mListArchiveExportsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListArchiveExportsResponse})
-var sListArchiveExportsResponse_Exports = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Exports", ID: &i_ExportSummaryList, Members: &m_ExportSummaryList, Type: smithy.ShapeTypeList, Ext: &eListArchiveExportsResponse_Exports})
-var sListArchiveExportsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListArchiveExportsResponse_NextToken})
-var sListArchiveSearchesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListArchiveSearchesRequest, Members: &mListArchiveSearchesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListArchiveSearchesRequest})
-var sListArchiveSearchesRequest_ArchiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveId", ID: &i_ArchiveId, Type: smithy.ShapeTypeString, Ext: &eListArchiveSearchesRequest_ArchiveId})
-var sListArchiveSearchesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListArchiveSearchesRequest_NextToken})
-var sListArchiveSearchesRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListArchiveSearchesRequest_PageSize})
-var sListArchiveSearchesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListArchiveSearchesResponse, Members: &mListArchiveSearchesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListArchiveSearchesResponse})
-var sListArchiveSearchesResponse_Searches = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Searches", ID: &i_SearchSummaryList, Members: &m_SearchSummaryList, Type: smithy.ShapeTypeList, Ext: &eListArchiveSearchesResponse_Searches})
-var sListArchiveSearchesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListArchiveSearchesResponse_NextToken})
-var sListArchivesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListArchivesRequest, Members: &mListArchivesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListArchivesRequest})
-var sListArchivesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListArchivesRequest_NextToken})
-var sListArchivesRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListArchivesRequest_PageSize})
-var sListArchivesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListArchivesResponse, Members: &mListArchivesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListArchivesResponse})
-var sListArchivesResponse_Archives = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Archives", ID: &i_ArchivesList, Members: &m_ArchivesList, Type: smithy.ShapeTypeList, Ext: &eListArchivesResponse_Archives})
-var sListArchivesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListArchivesResponse_NextToken})
-var sListIngressPointsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIngressPointsRequest, Members: &mListIngressPointsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListIngressPointsRequest})
-var sListIngressPointsRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListIngressPointsRequest_PageSize})
-var sListIngressPointsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListIngressPointsRequest_NextToken})
-var sListIngressPointsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIngressPointsResponse, Members: &mListIngressPointsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListIngressPointsResponse})
-var sListIngressPointsResponse_IngressPoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPoints", ID: &i_IngressPointsList, Members: &m_IngressPointsList, Type: smithy.ShapeTypeList, Ext: &eListIngressPointsResponse_IngressPoints})
-var sListIngressPointsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListIngressPointsResponse_NextToken})
-var sListMembersOfAddressListRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMembersOfAddressListRequest, Members: &mListMembersOfAddressListRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMembersOfAddressListRequest})
-var sListMembersOfAddressListRequest_AddressListId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListId", ID: &i_AddressListId, Type: smithy.ShapeTypeString, Ext: &eListMembersOfAddressListRequest_AddressListId})
-var sListMembersOfAddressListRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iAddressFilter, Members: &mAddressFilter, Type: smithy.ShapeTypeStructure, Ext: &eListMembersOfAddressListRequest_Filter})
-var sListMembersOfAddressListRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListMembersOfAddressListRequest_NextToken})
-var sListMembersOfAddressListRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_AddressPageSize, Type: smithy.ShapeTypeInteger, Ext: &eListMembersOfAddressListRequest_PageSize})
-var sListMembersOfAddressListResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMembersOfAddressListResponse, Members: &mListMembersOfAddressListResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMembersOfAddressListResponse})
-var sListMembersOfAddressListResponse_Addresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Addresses", ID: &i_SavedAddresses, Members: &m_SavedAddresses, Type: smithy.ShapeTypeList, Ext: &eListMembersOfAddressListResponse_Addresses})
-var sListMembersOfAddressListResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListMembersOfAddressListResponse_NextToken})
-var sListRelaysRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRelaysRequest, Members: &mListRelaysRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRelaysRequest})
-var sListRelaysRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListRelaysRequest_PageSize})
-var sListRelaysRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRelaysRequest_NextToken})
-var sListRelaysResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRelaysResponse, Members: &mListRelaysResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRelaysResponse})
-var sListRelaysResponse_Relays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Relays", ID: &i_Relays, Members: &m_Relays, Type: smithy.ShapeTypeList, Ext: &eListRelaysResponse_Relays})
-var sListRelaysResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRelaysResponse_NextToken})
-var sListRuleSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuleSetsRequest, Members: &mListRuleSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRuleSetsRequest})
-var sListRuleSetsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRuleSetsRequest_NextToken})
-var sListRuleSetsRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListRuleSetsRequest_PageSize})
-var sListRuleSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuleSetsResponse, Members: &mListRuleSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRuleSetsResponse})
-var sListRuleSetsResponse_RuleSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSets", ID: &i_RuleSets, Members: &m_RuleSets, Type: smithy.ShapeTypeList, Ext: &eListRuleSetsResponse_RuleSets})
-var sListRuleSetsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRuleSetsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sListTrafficPoliciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrafficPoliciesRequest, Members: &mListTrafficPoliciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTrafficPoliciesRequest})
-var sListTrafficPoliciesRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListTrafficPoliciesRequest_PageSize})
-var sListTrafficPoliciesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListTrafficPoliciesRequest_NextToken})
-var sListTrafficPoliciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrafficPoliciesResponse, Members: &mListTrafficPoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTrafficPoliciesResponse})
-var sListTrafficPoliciesResponse_TrafficPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicies", ID: &i_TrafficPolicyList, Members: &m_TrafficPolicyList, Type: smithy.ShapeTypeList, Ext: &eListTrafficPoliciesResponse_TrafficPolicies})
-var sListTrafficPoliciesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListTrafficPoliciesResponse_NextToken})
-var sRegisterMemberToAddressListRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterMemberToAddressListRequest, Members: &mRegisterMemberToAddressListRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterMemberToAddressListRequest})
-var sRegisterMemberToAddressListRequest_AddressListId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressListId", ID: &i_AddressListId, Type: smithy.ShapeTypeString, Ext: &eRegisterMemberToAddressListRequest_AddressListId})
-var sRegisterMemberToAddressListRequest_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &i_Address, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eRegisterMemberToAddressListRequest_Address})
-var sRegisterMemberToAddressListResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterMemberToAddressListResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegisterMemberToAddressListResponse})
-var sStartAddressListImportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartAddressListImportJobRequest, Members: &mStartAddressListImportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartAddressListImportJobRequest})
-var sStartAddressListImportJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartAddressListImportJobRequest_JobId})
-var sStartAddressListImportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartAddressListImportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartAddressListImportJobResponse})
-var sStartArchiveExportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartArchiveExportRequest, Members: &mStartArchiveExportRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartArchiveExportRequest})
-var sStartArchiveExportRequest_ArchiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveId", ID: &i_ArchiveId, Type: smithy.ShapeTypeString, Ext: &eStartArchiveExportRequest_ArchiveId})
-var sStartArchiveExportRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iArchiveFilters, Members: &mArchiveFilters, Type: smithy.ShapeTypeStructure, Ext: &eStartArchiveExportRequest_Filters})
-var sStartArchiveExportRequest_FromTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartArchiveExportRequest_FromTimestamp})
-var sStartArchiveExportRequest_ToTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartArchiveExportRequest_ToTimestamp})
-var sStartArchiveExportRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ExportMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eStartArchiveExportRequest_MaxResults})
-var sStartArchiveExportRequest_ExportDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportDestinationConfiguration", ID: &iExportDestinationConfiguration, Members: &mExportDestinationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eStartArchiveExportRequest_ExportDestinationConfiguration})
-var sStartArchiveExportRequest_IncludeMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeMetadata", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartArchiveExportRequest_IncludeMetadata})
-var sStartArchiveExportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartArchiveExportResponse, Members: &mStartArchiveExportResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartArchiveExportResponse})
-var sStartArchiveExportResponse_ExportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportId", ID: &i_ExportId, Type: smithy.ShapeTypeString, Ext: &eStartArchiveExportResponse_ExportId})
-var sStartArchiveSearchRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartArchiveSearchRequest, Members: &mStartArchiveSearchRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartArchiveSearchRequest})
-var sStartArchiveSearchRequest_ArchiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveId", ID: &i_ArchiveId, Type: smithy.ShapeTypeString, Ext: &eStartArchiveSearchRequest_ArchiveId})
-var sStartArchiveSearchRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &iArchiveFilters, Members: &mArchiveFilters, Type: smithy.ShapeTypeStructure, Ext: &eStartArchiveSearchRequest_Filters})
-var sStartArchiveSearchRequest_FromTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartArchiveSearchRequest_FromTimestamp})
-var sStartArchiveSearchRequest_ToTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartArchiveSearchRequest_ToTimestamp})
-var sStartArchiveSearchRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_SearchMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eStartArchiveSearchRequest_MaxResults})
-var sStartArchiveSearchResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartArchiveSearchResponse, Members: &mStartArchiveSearchResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartArchiveSearchResponse})
-var sStartArchiveSearchResponse_SearchId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchId", ID: &i_SearchId, Type: smithy.ShapeTypeString, Ext: &eStartArchiveSearchResponse_SearchId})
-var sStopAddressListImportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopAddressListImportJobRequest, Members: &mStopAddressListImportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopAddressListImportJobRequest})
-var sStopAddressListImportJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStopAddressListImportJobRequest_JobId})
-var sStopAddressListImportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopAddressListImportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopAddressListImportJobResponse})
-var sStopArchiveExportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopArchiveExportRequest, Members: &mStopArchiveExportRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopArchiveExportRequest})
-var sStopArchiveExportRequest_ExportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportId", ID: &i_ExportId, Type: smithy.ShapeTypeString, Ext: &eStopArchiveExportRequest_ExportId})
-var sStopArchiveExportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopArchiveExportResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopArchiveExportResponse})
-var sStopArchiveSearchRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopArchiveSearchRequest, Members: &mStopArchiveSearchRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopArchiveSearchRequest})
-var sStopArchiveSearchRequest_SearchId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchId", ID: &i_SearchId, Type: smithy.ShapeTypeString, Ext: &eStopArchiveSearchRequest_SearchId})
-var sStopArchiveSearchResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopArchiveSearchResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopArchiveSearchResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateArchiveRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateArchiveRequest, Members: &mUpdateArchiveRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateArchiveRequest})
-var sUpdateArchiveRequest_ArchiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveId", ID: &i_ArchiveIdString, Type: smithy.ShapeTypeString, Ext: &eUpdateArchiveRequest_ArchiveId})
-var sUpdateArchiveRequest_ArchiveName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveName", ID: &i_ArchiveNameString, Type: smithy.ShapeTypeString, Ext: &eUpdateArchiveRequest_ArchiveName})
-var sUpdateArchiveRequest_Retention = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Retention", ID: &iArchiveRetention, Members: &mArchiveRetention, Type: smithy.ShapeTypeUnion, Ext: &eUpdateArchiveRequest_Retention})
-var sUpdateArchiveResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateArchiveResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateArchiveResponse})
-var sUpdateIngressPointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIngressPointRequest, Members: &mUpdateIngressPointRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIngressPointRequest})
-var sUpdateIngressPointRequest_IngressPointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointId", ID: &i_IngressPointId, Type: smithy.ShapeTypeString, Ext: &eUpdateIngressPointRequest_IngressPointId})
-var sUpdateIngressPointRequest_IngressPointName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointName", ID: &i_IngressPointName, Type: smithy.ShapeTypeString, Ext: &eUpdateIngressPointRequest_IngressPointName})
-var sUpdateIngressPointRequest_StatusToUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusToUpdate", ID: &iIngressPointStatusToUpdate, Members: &mIngressPointStatusToUpdate, Type: smithy.ShapeTypeEnum, Ext: &eUpdateIngressPointRequest_StatusToUpdate})
-var sUpdateIngressPointRequest_RuleSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSetId", ID: &i_RuleSetId, Type: smithy.ShapeTypeString, Ext: &eUpdateIngressPointRequest_RuleSetId})
-var sUpdateIngressPointRequest_TrafficPolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicyId", ID: &i_TrafficPolicyId, Type: smithy.ShapeTypeString, Ext: &eUpdateIngressPointRequest_TrafficPolicyId})
-var sUpdateIngressPointRequest_IngressPointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressPointConfiguration", ID: &iIngressPointConfiguration, Members: &mIngressPointConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateIngressPointRequest_IngressPointConfiguration})
-var sUpdateIngressPointRequest_TlsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TlsPolicy", ID: &iTlsPolicy, Members: &mTlsPolicy, Type: smithy.ShapeTypeEnum, Ext: &eUpdateIngressPointRequest_TlsPolicy})
-var sUpdateIngressPointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIngressPointResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIngressPointResponse})
-var sUpdateRelayRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRelayRequest, Members: &mUpdateRelayRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRelayRequest})
-var sUpdateRelayRequest_RelayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelayId", ID: &i_RelayId, Type: smithy.ShapeTypeString, Ext: &eUpdateRelayRequest_RelayId})
-var sUpdateRelayRequest_RelayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelayName", ID: &i_RelayName, Type: smithy.ShapeTypeString, Ext: &eUpdateRelayRequest_RelayName})
-var sUpdateRelayRequest_ServerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerName", ID: &i_RelayServerName, Type: smithy.ShapeTypeString, Ext: &eUpdateRelayRequest_ServerName})
-var sUpdateRelayRequest_ServerPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerPort", ID: &i_RelayServerPort, Type: smithy.ShapeTypeInteger, Ext: &eUpdateRelayRequest_ServerPort})
-var sUpdateRelayRequest_Authentication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Authentication", ID: &iRelayAuthentication, Members: &mRelayAuthentication, Type: smithy.ShapeTypeUnion, Ext: &eUpdateRelayRequest_Authentication})
-var sUpdateRelayResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRelayResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRelayResponse})
-var sUpdateRuleSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuleSetRequest, Members: &mUpdateRuleSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuleSetRequest})
-var sUpdateRuleSetRequest_RuleSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSetId", ID: &i_RuleSetId, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleSetRequest_RuleSetId})
-var sUpdateRuleSetRequest_RuleSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleSetName", ID: &i_RuleSetName, Type: smithy.ShapeTypeString, Ext: &eUpdateRuleSetRequest_RuleSetName})
-var sUpdateRuleSetRequest_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_Rules, Members: &m_Rules, Type: smithy.ShapeTypeList, Ext: &eUpdateRuleSetRequest_Rules})
-var sUpdateRuleSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuleSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuleSetResponse})
-var sUpdateTrafficPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrafficPolicyRequest, Members: &mUpdateTrafficPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTrafficPolicyRequest})
-var sUpdateTrafficPolicyRequest_TrafficPolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicyId", ID: &i_TrafficPolicyId, Type: smithy.ShapeTypeString, Ext: &eUpdateTrafficPolicyRequest_TrafficPolicyId})
-var sUpdateTrafficPolicyRequest_TrafficPolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPolicyName", ID: &i_TrafficPolicyName, Type: smithy.ShapeTypeString, Ext: &eUpdateTrafficPolicyRequest_TrafficPolicyName})
-var sUpdateTrafficPolicyRequest_PolicyStatements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyStatements", ID: &i_PolicyStatementList, Members: &m_PolicyStatementList, Type: smithy.ShapeTypeList, Ext: &eUpdateTrafficPolicyRequest_PolicyStatements})
-var sUpdateTrafficPolicyRequest_DefaultAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultAction", ID: &iAcceptAction, Members: &mAcceptAction, Type: smithy.ShapeTypeEnum, Ext: &eUpdateTrafficPolicyRequest_DefaultAction})
-var sUpdateTrafficPolicyRequest_MaxMessageSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxMessageSizeBytes", ID: &i_MaxMessageSizeBytes, Type: smithy.ShapeTypeInteger, Ext: &eUpdateTrafficPolicyRequest_MaxMessageSizeBytes})
-var sUpdateTrafficPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrafficPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTrafficPolicyResponse})
-
-var CreateAddonInstance = &sCreateAddonInstance
-
-var CreateAddonSubscription = &sCreateAddonSubscription
-
-var CreateAddressList = &sCreateAddressList
-
-var CreateAddressListImportJob = &sCreateAddressListImportJob
-
-var CreateArchive = &sCreateArchive
-
-var CreateIngressPoint = &sCreateIngressPoint
-
-var CreateRelay = &sCreateRelay
-
-var CreateRuleSet = &sCreateRuleSet
-
-var CreateTrafficPolicy = &sCreateTrafficPolicy
-
-var DeleteAddonInstance = &sDeleteAddonInstance
-
-var DeleteAddonSubscription = &sDeleteAddonSubscription
-
-var DeleteAddressList = &sDeleteAddressList
-
-var DeleteArchive = &sDeleteArchive
-
-var DeleteIngressPoint = &sDeleteIngressPoint
-
-var DeleteRelay = &sDeleteRelay
-
-var DeleteRuleSet = &sDeleteRuleSet
-
-var DeleteTrafficPolicy = &sDeleteTrafficPolicy
-
-var DeregisterMemberFromAddressList = &sDeregisterMemberFromAddressList
-
-var GetAddonInstance = &sGetAddonInstance
-
-var GetAddonSubscription = &sGetAddonSubscription
-
-var GetAddressList = &sGetAddressList
-
-var GetAddressListImportJob = &sGetAddressListImportJob
-
-var GetArchive = &sGetArchive
-
-var GetArchiveExport = &sGetArchiveExport
-
-var GetArchiveMessage = &sGetArchiveMessage
-
-var GetArchiveMessageContent = &sGetArchiveMessageContent
-
-var GetArchiveSearch = &sGetArchiveSearch
-
-var GetArchiveSearchResults = &sGetArchiveSearchResults
-
-var GetIngressPoint = &sGetIngressPoint
-
-var GetMemberOfAddressList = &sGetMemberOfAddressList
-
-var GetRelay = &sGetRelay
-
-var GetRuleSet = &sGetRuleSet
-
-var GetTrafficPolicy = &sGetTrafficPolicy
-
-var ListAddonInstances = &sListAddonInstances
-
-var ListAddonSubscriptions = &sListAddonSubscriptions
-
-var ListAddressListImportJobs = &sListAddressListImportJobs
-
-var ListAddressLists = &sListAddressLists
-
-var ListArchiveExports = &sListArchiveExports
-
-var ListArchives = &sListArchives
-
-var ListArchiveSearches = &sListArchiveSearches
-
-var ListIngressPoints = &sListIngressPoints
-
-var ListMembersOfAddressList = &sListMembersOfAddressList
-
-var ListRelays = &sListRelays
-
-var ListRuleSets = &sListRuleSets
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListTrafficPolicies = &sListTrafficPolicies
-
-var RegisterMemberToAddressList = &sRegisterMemberToAddressList
-
-var StartAddressListImportJob = &sStartAddressListImportJob
-
-var StartArchiveExport = &sStartArchiveExport
-
-var StartArchiveSearch = &sStartArchiveSearch
-
-var StopAddressListImportJob = &sStopAddressListImportJob
-
-var StopArchiveExport = &sStopArchiveExport
-
-var StopArchiveSearch = &sStopArchiveSearch
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateArchive = &sUpdateArchive
-
-var UpdateIngressPoint = &sUpdateIngressPoint
-
-var UpdateRelay = &sUpdateRelay
-
-var UpdateRuleSet = &sUpdateRuleSet
-
-var UpdateTrafficPolicy = &sUpdateTrafficPolicy
-
-var _MailManagerSvc = &s_MailManagerSvc
-
-var AcceptAction = &sAcceptAction
-var AcceptAction_ALLOW = &sAcceptAction_ALLOW
-var AcceptAction_DENY = &sAcceptAction_DENY
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var ActionFailurePolicy = &sActionFailurePolicy
-var ActionFailurePolicy_CONTINUE = &sActionFailurePolicy_CONTINUE
-var ActionFailurePolicy_DROP = &sActionFailurePolicy_DROP
-
-var AddHeaderAction = &sAddHeaderAction
-var AddHeaderAction_HeaderName = &sAddHeaderAction_HeaderName
-var AddHeaderAction_HeaderValue = &sAddHeaderAction_HeaderValue
-
-var AddonInstance = &sAddonInstance
-var AddonInstance_AddonInstanceId = &sAddonInstance_AddonInstanceId
-var AddonInstance_AddonSubscriptionId = &sAddonInstance_AddonSubscriptionId
-var AddonInstance_AddonName = &sAddonInstance_AddonName
-var AddonInstance_AddonInstanceArn = &sAddonInstance_AddonInstanceArn
-var AddonInstance_CreatedTimestamp = &sAddonInstance_CreatedTimestamp
-
-var _AddonInstanceArn = &s_AddonInstanceArn
-
-var _AddonInstanceId = &s_AddonInstanceId
-
-var _AddonInstances = &s_AddonInstances
-var _AddonInstances_member = &s_AddonInstances_member
-
-var _AddonName = &s_AddonName
-
-var AddonSubscription = &sAddonSubscription
-var AddonSubscription_AddonSubscriptionId = &sAddonSubscription_AddonSubscriptionId
-var AddonSubscription_AddonName = &sAddonSubscription_AddonName
-var AddonSubscription_AddonSubscriptionArn = &sAddonSubscription_AddonSubscriptionArn
-var AddonSubscription_CreatedTimestamp = &sAddonSubscription_CreatedTimestamp
-
-var _AddonSubscriptionArn = &s_AddonSubscriptionArn
-
-var _AddonSubscriptionId = &s_AddonSubscriptionId
-
-var _AddonSubscriptions = &s_AddonSubscriptions
-var _AddonSubscriptions_member = &s_AddonSubscriptions_member
-
-var _Address = &s_Address
-
-var AddressFilter = &sAddressFilter
-var AddressFilter_AddressPrefix = &sAddressFilter_AddressPrefix
-
-var AddressList = &sAddressList
-var AddressList_AddressListId = &sAddressList_AddressListId
-var AddressList_AddressListArn = &sAddressList_AddressListArn
-var AddressList_AddressListName = &sAddressList_AddressListName
-var AddressList_CreatedTimestamp = &sAddressList_CreatedTimestamp
-var AddressList_LastUpdatedTimestamp = &sAddressList_LastUpdatedTimestamp
-
-var _AddressListArn = &s_AddressListArn
-
-var _AddressListId = &s_AddressListId
-
-var _AddressListName = &s_AddressListName
-
-var _AddressLists = &s_AddressLists
-var _AddressLists_member = &s_AddressLists_member
-
-var _AddressPageSize = &s_AddressPageSize
-
-var _AddressPrefix = &s_AddressPrefix
-
-var Analysis = &sAnalysis
-var Analysis_Analyzer = &sAnalysis_Analyzer
-var Analysis_ResultField = &sAnalysis_ResultField
-
-var _AnalyzerArn = &s_AnalyzerArn
-
-var Archive = &sArchive
-var Archive_ArchiveId = &sArchive_ArchiveId
-var Archive_ArchiveName = &sArchive_ArchiveName
-var Archive_ArchiveState = &sArchive_ArchiveState
-var Archive_LastUpdatedTimestamp = &sArchive_LastUpdatedTimestamp
-
-var ArchiveAction = &sArchiveAction
-var ArchiveAction_ActionFailurePolicy = &sArchiveAction_ActionFailurePolicy
-var ArchiveAction_TargetArchive = &sArchiveAction_TargetArchive
-
-var _ArchiveArn = &s_ArchiveArn
-
-var ArchiveBooleanEmailAttribute = &sArchiveBooleanEmailAttribute
-var ArchiveBooleanEmailAttribute_HAS_ATTACHMENTS = &sArchiveBooleanEmailAttribute_HAS_ATTACHMENTS
-
-var ArchiveBooleanExpression = &sArchiveBooleanExpression
-var ArchiveBooleanExpression_Evaluate = &sArchiveBooleanExpression_Evaluate
-var ArchiveBooleanExpression_Operator = &sArchiveBooleanExpression_Operator
-
-var ArchiveBooleanOperator = &sArchiveBooleanOperator
-var ArchiveBooleanOperator_IS_TRUE = &sArchiveBooleanOperator_IS_TRUE
-var ArchiveBooleanOperator_IS_FALSE = &sArchiveBooleanOperator_IS_FALSE
-
-var ArchiveBooleanToEvaluate = &sArchiveBooleanToEvaluate
-var ArchiveBooleanToEvaluate_Attribute = &sArchiveBooleanToEvaluate_Attribute
-
-var _ArchivedMessageId = &s_ArchivedMessageId
-
-var ArchiveFilterCondition = &sArchiveFilterCondition
-var ArchiveFilterCondition_StringExpression = &sArchiveFilterCondition_StringExpression
-var ArchiveFilterCondition_BooleanExpression = &sArchiveFilterCondition_BooleanExpression
-
-var _ArchiveFilterConditions = &s_ArchiveFilterConditions
-var _ArchiveFilterConditions_member = &s_ArchiveFilterConditions_member
-
-var ArchiveFilters = &sArchiveFilters
-var ArchiveFilters_Include = &sArchiveFilters_Include
-var ArchiveFilters_Unless = &sArchiveFilters_Unless
-
-var _ArchiveId = &s_ArchiveId
-
-var _ArchiveIdString = &s_ArchiveIdString
-
-var _ArchiveNameString = &s_ArchiveNameString
-
-var ArchiveRetention = &sArchiveRetention
-var ArchiveRetention_RetentionPeriod = &sArchiveRetention_RetentionPeriod
-
-var _ArchivesList = &s_ArchivesList
-var _ArchivesList_member = &s_ArchivesList_member
-
-var ArchiveState = &sArchiveState
-var ArchiveState_ACTIVE = &sArchiveState_ACTIVE
-var ArchiveState_PENDING_DELETION = &sArchiveState_PENDING_DELETION
-
-var ArchiveStringEmailAttribute = &sArchiveStringEmailAttribute
-var ArchiveStringEmailAttribute_TO = &sArchiveStringEmailAttribute_TO
-var ArchiveStringEmailAttribute_FROM = &sArchiveStringEmailAttribute_FROM
-var ArchiveStringEmailAttribute_CC = &sArchiveStringEmailAttribute_CC
-var ArchiveStringEmailAttribute_SUBJECT = &sArchiveStringEmailAttribute_SUBJECT
-var ArchiveStringEmailAttribute_ENVELOPE_TO = &sArchiveStringEmailAttribute_ENVELOPE_TO
-var ArchiveStringEmailAttribute_ENVELOPE_FROM = &sArchiveStringEmailAttribute_ENVELOPE_FROM
-
-var ArchiveStringExpression = &sArchiveStringExpression
-var ArchiveStringExpression_Evaluate = &sArchiveStringExpression_Evaluate
-var ArchiveStringExpression_Operator = &sArchiveStringExpression_Operator
-var ArchiveStringExpression_Values = &sArchiveStringExpression_Values
-
-var ArchiveStringOperator = &sArchiveStringOperator
-var ArchiveStringOperator_CONTAINS = &sArchiveStringOperator_CONTAINS
-
-var ArchiveStringToEvaluate = &sArchiveStringToEvaluate
-var ArchiveStringToEvaluate_Attribute = &sArchiveStringToEvaluate_Attribute
-
-var BounceAction = &sBounceAction
-var BounceAction_ActionFailurePolicy = &sBounceAction_ActionFailurePolicy
-var BounceAction_RoleArn = &sBounceAction_RoleArn
-var BounceAction_Sender = &sBounceAction_Sender
-var BounceAction_StatusCode = &sBounceAction_StatusCode
-var BounceAction_SmtpReplyCode = &sBounceAction_SmtpReplyCode
-var BounceAction_DiagnosticMessage = &sBounceAction_DiagnosticMessage
-var BounceAction_Message = &sBounceAction_Message
-
-var _BounceMessage = &s_BounceMessage
-
-var _CAContent = &s_CAContent
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var _CrlContent = &s_CrlContent
-
-var DeliverToMailboxAction = &sDeliverToMailboxAction
-var DeliverToMailboxAction_ActionFailurePolicy = &sDeliverToMailboxAction_ActionFailurePolicy
-var DeliverToMailboxAction_MailboxArn = &sDeliverToMailboxAction_MailboxArn
-var DeliverToMailboxAction_RoleArn = &sDeliverToMailboxAction_RoleArn
-
-var DeliverToQBusinessAction = &sDeliverToQBusinessAction
-var DeliverToQBusinessAction_ActionFailurePolicy = &sDeliverToQBusinessAction_ActionFailurePolicy
-var DeliverToQBusinessAction_ApplicationId = &sDeliverToQBusinessAction_ApplicationId
-var DeliverToQBusinessAction_IndexId = &sDeliverToQBusinessAction_IndexId
-var DeliverToQBusinessAction_RoleArn = &sDeliverToQBusinessAction_RoleArn
-
-var _DiagnosticMessage = &s_DiagnosticMessage
-
-var DropAction = &sDropAction
-
-var _EmailAddress = &s_EmailAddress
-
-var _EmailReceivedHeadersList = &s_EmailReceivedHeadersList
-var _EmailReceivedHeadersList_member = &s_EmailReceivedHeadersList_member
-
-var Envelope = &sEnvelope
-var Envelope_Helo = &sEnvelope_Helo
-var Envelope_From = &sEnvelope_From
-var Envelope_To = &sEnvelope_To
-
-var _ErrorMessage = &s_ErrorMessage
-
-var ExportDestinationConfiguration = &sExportDestinationConfiguration
-var ExportDestinationConfiguration_S3 = &sExportDestinationConfiguration_S3
-
-var _ExportId = &s_ExportId
-
-var _ExportMaxResults = &s_ExportMaxResults
-
-var ExportState = &sExportState
-var ExportState_QUEUED = &sExportState_QUEUED
-var ExportState_PREPROCESSING = &sExportState_PREPROCESSING
-var ExportState_PROCESSING = &sExportState_PROCESSING
-var ExportState_COMPLETED = &sExportState_COMPLETED
-var ExportState_FAILED = &sExportState_FAILED
-var ExportState_CANCELLED = &sExportState_CANCELLED
-
-var ExportStatus = &sExportStatus
-var ExportStatus_SubmissionTimestamp = &sExportStatus_SubmissionTimestamp
-var ExportStatus_CompletionTimestamp = &sExportStatus_CompletionTimestamp
-var ExportStatus_State = &sExportStatus_State
-var ExportStatus_ErrorMessage = &sExportStatus_ErrorMessage
-
-var ExportSummary = &sExportSummary
-var ExportSummary_ExportId = &sExportSummary_ExportId
-var ExportSummary_Status = &sExportSummary_Status
-
-var _ExportSummaryList = &s_ExportSummaryList
-var _ExportSummaryList_member = &s_ExportSummaryList_member
-
-var _HeaderName = &s_HeaderName
-
-var _HeaderValue = &s_HeaderValue
-
-var _IamRoleArn = &s_IamRoleArn
-
-var _IdempotencyToken = &s_IdempotencyToken
-
-var _IdOrArn = &s_IdOrArn
-
-var ImportDataFormat = &sImportDataFormat
-var ImportDataFormat_ImportDataType = &sImportDataFormat_ImportDataType
-
-var ImportDataType = &sImportDataType
-var ImportDataType_CSV = &sImportDataType_CSV
-var ImportDataType_JSON = &sImportDataType_JSON
-
-var ImportJob = &sImportJob
-var ImportJob_JobId = &sImportJob_JobId
-var ImportJob_Name = &sImportJob_Name
-var ImportJob_Status = &sImportJob_Status
-var ImportJob_PreSignedUrl = &sImportJob_PreSignedUrl
-var ImportJob_ImportedItemsCount = &sImportJob_ImportedItemsCount
-var ImportJob_FailedItemsCount = &sImportJob_FailedItemsCount
-var ImportJob_ImportDataFormat = &sImportJob_ImportDataFormat
-var ImportJob_AddressListId = &sImportJob_AddressListId
-var ImportJob_CreatedTimestamp = &sImportJob_CreatedTimestamp
-var ImportJob_StartTimestamp = &sImportJob_StartTimestamp
-var ImportJob_CompletedTimestamp = &sImportJob_CompletedTimestamp
-var ImportJob_Error = &sImportJob_Error
-
-var _ImportJobs = &s_ImportJobs
-var _ImportJobs_member = &s_ImportJobs_member
-
-var ImportJobStatus = &sImportJobStatus
-var ImportJobStatus_CREATED = &sImportJobStatus_CREATED
-var ImportJobStatus_PROCESSING = &sImportJobStatus_PROCESSING
-var ImportJobStatus_COMPLETED = &sImportJobStatus_COMPLETED
-var ImportJobStatus_FAILED = &sImportJobStatus_FAILED
-var ImportJobStatus_STOPPED = &sImportJobStatus_STOPPED
-
-var _IngressAddressListArnList = &s_IngressAddressListArnList
-var _IngressAddressListArnList_member = &s_IngressAddressListArnList_member
-
-var IngressAddressListEmailAttribute = &sIngressAddressListEmailAttribute
-var IngressAddressListEmailAttribute_RECIPIENT = &sIngressAddressListEmailAttribute_RECIPIENT
-
-var IngressAnalysis = &sIngressAnalysis
-var IngressAnalysis_Analyzer = &sIngressAnalysis_Analyzer
-var IngressAnalysis_ResultField = &sIngressAnalysis_ResultField
-
-var IngressBooleanExpression = &sIngressBooleanExpression
-var IngressBooleanExpression_Evaluate = &sIngressBooleanExpression_Evaluate
-var IngressBooleanExpression_Operator = &sIngressBooleanExpression_Operator
-
-var IngressBooleanOperator = &sIngressBooleanOperator
-var IngressBooleanOperator_IS_TRUE = &sIngressBooleanOperator_IS_TRUE
-var IngressBooleanOperator_IS_FALSE = &sIngressBooleanOperator_IS_FALSE
-
-var IngressBooleanToEvaluate = &sIngressBooleanToEvaluate
-var IngressBooleanToEvaluate_Analysis = &sIngressBooleanToEvaluate_Analysis
-var IngressBooleanToEvaluate_IsInAddressList = &sIngressBooleanToEvaluate_IsInAddressList
-
-var IngressIpOperator = &sIngressIpOperator
-var IngressIpOperator_CIDR_MATCHES = &sIngressIpOperator_CIDR_MATCHES
-var IngressIpOperator_NOT_CIDR_MATCHES = &sIngressIpOperator_NOT_CIDR_MATCHES
-
-var IngressIpToEvaluate = &sIngressIpToEvaluate
-var IngressIpToEvaluate_Attribute = &sIngressIpToEvaluate_Attribute
-
-var IngressIpv4Attribute = &sIngressIpv4Attribute
-var IngressIpv4Attribute_SENDER_IP = &sIngressIpv4Attribute_SENDER_IP
-
-var IngressIpv4Expression = &sIngressIpv4Expression
-var IngressIpv4Expression_Evaluate = &sIngressIpv4Expression_Evaluate
-var IngressIpv4Expression_Operator = &sIngressIpv4Expression_Operator
-var IngressIpv4Expression_Values = &sIngressIpv4Expression_Values
-
-var IngressIpv6Attribute = &sIngressIpv6Attribute
-var IngressIpv6Attribute_SENDER_IPV6 = &sIngressIpv6Attribute_SENDER_IPV6
-
-var IngressIpv6Expression = &sIngressIpv6Expression
-var IngressIpv6Expression_Evaluate = &sIngressIpv6Expression_Evaluate
-var IngressIpv6Expression_Operator = &sIngressIpv6Expression_Operator
-var IngressIpv6Expression_Values = &sIngressIpv6Expression_Values
-
-var IngressIpv6ToEvaluate = &sIngressIpv6ToEvaluate
-var IngressIpv6ToEvaluate_Attribute = &sIngressIpv6ToEvaluate_Attribute
-
-var IngressIsInAddressList = &sIngressIsInAddressList
-var IngressIsInAddressList_Attribute = &sIngressIsInAddressList_Attribute
-var IngressIsInAddressList_AddressLists = &sIngressIsInAddressList_AddressLists
-
-var IngressPoint = &sIngressPoint
-var IngressPoint_IngressPointName = &sIngressPoint_IngressPointName
-var IngressPoint_IngressPointId = &sIngressPoint_IngressPointId
-var IngressPoint_Status = &sIngressPoint_Status
-var IngressPoint_Type = &sIngressPoint_Type
-var IngressPoint_ARecord = &sIngressPoint_ARecord
-
-var _IngressPointARecord = &s_IngressPointARecord
-
-var _IngressPointArn = &s_IngressPointArn
-
-var IngressPointAuthConfiguration = &sIngressPointAuthConfiguration
-var IngressPointAuthConfiguration_IngressPointPasswordConfiguration = &sIngressPointAuthConfiguration_IngressPointPasswordConfiguration
-var IngressPointAuthConfiguration_SecretArn = &sIngressPointAuthConfiguration_SecretArn
-var IngressPointAuthConfiguration_TlsAuthConfiguration = &sIngressPointAuthConfiguration_TlsAuthConfiguration
-
-var IngressPointConfiguration = &sIngressPointConfiguration
-var IngressPointConfiguration_SmtpPassword = &sIngressPointConfiguration_SmtpPassword
-var IngressPointConfiguration_SecretArn = &sIngressPointConfiguration_SecretArn
-var IngressPointConfiguration_TlsAuthConfiguration = &sIngressPointConfiguration_TlsAuthConfiguration
-
-var _IngressPointId = &s_IngressPointId
-
-var _IngressPointName = &s_IngressPointName
-
-var IngressPointPasswordConfiguration = &sIngressPointPasswordConfiguration
-var IngressPointPasswordConfiguration_SmtpPasswordVersion = &sIngressPointPasswordConfiguration_SmtpPasswordVersion
-var IngressPointPasswordConfiguration_PreviousSmtpPasswordVersion = &sIngressPointPasswordConfiguration_PreviousSmtpPasswordVersion
-var IngressPointPasswordConfiguration_PreviousSmtpPasswordExpiryTimestamp = &sIngressPointPasswordConfiguration_PreviousSmtpPasswordExpiryTimestamp
-
-var _IngressPointsList = &s_IngressPointsList
-var _IngressPointsList_member = &s_IngressPointsList_member
-
-var IngressPointStatus = &sIngressPointStatus
-var IngressPointStatus_PROVISIONING = &sIngressPointStatus_PROVISIONING
-var IngressPointStatus_DEPROVISIONING = &sIngressPointStatus_DEPROVISIONING
-var IngressPointStatus_UPDATING = &sIngressPointStatus_UPDATING
-var IngressPointStatus_ACTIVE = &sIngressPointStatus_ACTIVE
-var IngressPointStatus_CLOSED = &sIngressPointStatus_CLOSED
-var IngressPointStatus_FAILED = &sIngressPointStatus_FAILED
-var IngressPointStatus_ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST = &sIngressPointStatus_ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST
-
-var IngressPointStatusToUpdate = &sIngressPointStatusToUpdate
-var IngressPointStatusToUpdate_ACTIVE = &sIngressPointStatusToUpdate_ACTIVE
-var IngressPointStatusToUpdate_CLOSED = &sIngressPointStatusToUpdate_CLOSED
-
-var IngressPointType = &sIngressPointType
-var IngressPointType_OPEN = &sIngressPointType_OPEN
-var IngressPointType_AUTH = &sIngressPointType_AUTH
-var IngressPointType_MTLS = &sIngressPointType_MTLS
-
-var IngressStringEmailAttribute = &sIngressStringEmailAttribute
-var IngressStringEmailAttribute_RECIPIENT = &sIngressStringEmailAttribute_RECIPIENT
-
-var IngressStringExpression = &sIngressStringExpression
-var IngressStringExpression_Evaluate = &sIngressStringExpression_Evaluate
-var IngressStringExpression_Operator = &sIngressStringExpression_Operator
-var IngressStringExpression_Values = &sIngressStringExpression_Values
-
-var IngressStringOperator = &sIngressStringOperator
-var IngressStringOperator_EQUALS = &sIngressStringOperator_EQUALS
-var IngressStringOperator_NOT_EQUALS = &sIngressStringOperator_NOT_EQUALS
-var IngressStringOperator_STARTS_WITH = &sIngressStringOperator_STARTS_WITH
-var IngressStringOperator_ENDS_WITH = &sIngressStringOperator_ENDS_WITH
-var IngressStringOperator_CONTAINS = &sIngressStringOperator_CONTAINS
-
-var IngressStringToEvaluate = &sIngressStringToEvaluate
-var IngressStringToEvaluate_Attribute = &sIngressStringToEvaluate_Attribute
-var IngressStringToEvaluate_Analysis = &sIngressStringToEvaluate_Analysis
-
-var IngressTlsAttribute = &sIngressTlsAttribute
-var IngressTlsAttribute_TLS_PROTOCOL = &sIngressTlsAttribute_TLS_PROTOCOL
-
-var IngressTlsProtocolAttribute = &sIngressTlsProtocolAttribute
-var IngressTlsProtocolAttribute_TLS1_2 = &sIngressTlsProtocolAttribute_TLS1_2
-var IngressTlsProtocolAttribute_TLS1_3 = &sIngressTlsProtocolAttribute_TLS1_3
-
-var IngressTlsProtocolExpression = &sIngressTlsProtocolExpression
-var IngressTlsProtocolExpression_Evaluate = &sIngressTlsProtocolExpression_Evaluate
-var IngressTlsProtocolExpression_Operator = &sIngressTlsProtocolExpression_Operator
-var IngressTlsProtocolExpression_Value = &sIngressTlsProtocolExpression_Value
-
-var IngressTlsProtocolOperator = &sIngressTlsProtocolOperator
-var IngressTlsProtocolOperator_MINIMUM_TLS_VERSION = &sIngressTlsProtocolOperator_MINIMUM_TLS_VERSION
-var IngressTlsProtocolOperator_IS = &sIngressTlsProtocolOperator_IS
-
-var IngressTlsProtocolToEvaluate = &sIngressTlsProtocolToEvaluate
-var IngressTlsProtocolToEvaluate_Attribute = &sIngressTlsProtocolToEvaluate_Attribute
-
-var InvokeLambdaAction = &sInvokeLambdaAction
-var InvokeLambdaAction_ActionFailurePolicy = &sInvokeLambdaAction_ActionFailurePolicy
-var InvokeLambdaAction_FunctionArn = &sInvokeLambdaAction_FunctionArn
-var InvokeLambdaAction_InvocationType = &sInvokeLambdaAction_InvocationType
-var InvokeLambdaAction_RoleArn = &sInvokeLambdaAction_RoleArn
-var InvokeLambdaAction_RetryTimeMinutes = &sInvokeLambdaAction_RetryTimeMinutes
-
-var IpType = &sIpType
-var IpType_IPV4 = &sIpType_IPV4
-var IpType_DUAL_STACK = &sIpType_DUAL_STACK
-
-var _Ipv4Cidr = &s_Ipv4Cidr
-
-var _Ipv4Cidrs = &s_Ipv4Cidrs
-var _Ipv4Cidrs_member = &s_Ipv4Cidrs_member
-
-var _Ipv6Cidr = &s_Ipv6Cidr
-
-var _Ipv6Cidrs = &s_Ipv6Cidrs
-var _Ipv6Cidrs_member = &s_Ipv6Cidrs_member
-
-var _JobId = &s_JobId
-
-var _JobItemsCount = &s_JobItemsCount
-
-var _JobName = &s_JobName
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var _KmsKeyId = &s_KmsKeyId
-
-var _LambdaFunctionArn = &s_LambdaFunctionArn
-
-var LambdaInvocationType = &sLambdaInvocationType
-var LambdaInvocationType_EVENT = &sLambdaInvocationType_EVENT
-var LambdaInvocationType_REQUEST_RESPONSE = &sLambdaInvocationType_REQUEST_RESPONSE
-
-var _LambdaRetryTimeMinutes = &s_LambdaRetryTimeMinutes
-
-var MailFrom = &sMailFrom
-var MailFrom_REPLACE = &sMailFrom_REPLACE
-var MailFrom_PRESERVE = &sMailFrom_PRESERVE
-
-var _MaxMessageSizeBytes = &s_MaxMessageSizeBytes
-
-var MessageBody = &sMessageBody
-var MessageBody_Text = &sMessageBody_Text
-var MessageBody_Html = &sMessageBody_Html
-var MessageBody_MessageMalformed = &sMessageBody_MessageMalformed
-
-var Metadata = &sMetadata
-var Metadata_Timestamp = &sMetadata_Timestamp
-var Metadata_IngressPointId = &sMetadata_IngressPointId
-var Metadata_TrafficPolicyId = &sMetadata_TrafficPolicyId
-var Metadata_RuleSetId = &sMetadata_RuleSetId
-var Metadata_SenderHostname = &sMetadata_SenderHostname
-var Metadata_SenderIpAddress = &sMetadata_SenderIpAddress
-var Metadata_TlsCipherSuite = &sMetadata_TlsCipherSuite
-var Metadata_TlsProtocol = &sMetadata_TlsProtocol
-var Metadata_SendingMethod = &sMetadata_SendingMethod
-var Metadata_SourceIdentity = &sMetadata_SourceIdentity
-var Metadata_SendingPool = &sMetadata_SendingPool
-var Metadata_ConfigurationSet = &sMetadata_ConfigurationSet
-var Metadata_SourceArn = &sMetadata_SourceArn
-
-var _MimeHeaderAttribute = &s_MimeHeaderAttribute
-
-var _NameOrArn = &s_NameOrArn
-
-var NetworkConfiguration = &sNetworkConfiguration
-var NetworkConfiguration_PublicNetworkConfiguration = &sNetworkConfiguration_PublicNetworkConfiguration
-var NetworkConfiguration_PrivateNetworkConfiguration = &sNetworkConfiguration_PrivateNetworkConfiguration
-
-var NoAuthentication = &sNoAuthentication
-
-var _PageSize = &s_PageSize
-
-var _PaginationToken = &s_PaginationToken
-
-var PolicyCondition = &sPolicyCondition
-var PolicyCondition_StringExpression = &sPolicyCondition_StringExpression
-var PolicyCondition_IpExpression = &sPolicyCondition_IpExpression
-var PolicyCondition_Ipv6Expression = &sPolicyCondition_Ipv6Expression
-var PolicyCondition_TlsExpression = &sPolicyCondition_TlsExpression
-var PolicyCondition_BooleanExpression = &sPolicyCondition_BooleanExpression
-
-var _PolicyConditions = &s_PolicyConditions
-var _PolicyConditions_member = &s_PolicyConditions_member
-
-var PolicyStatement = &sPolicyStatement
-var PolicyStatement_Conditions = &sPolicyStatement_Conditions
-var PolicyStatement_Action = &sPolicyStatement_Action
-
-var _PolicyStatementList = &s_PolicyStatementList
-var _PolicyStatementList_member = &s_PolicyStatementList_member
-
-var _PreSignedUrl = &s_PreSignedUrl
-
-var PrivateNetworkConfiguration = &sPrivateNetworkConfiguration
-var PrivateNetworkConfiguration_VpcEndpointId = &sPrivateNetworkConfiguration_VpcEndpointId
-
-var PublicNetworkConfiguration = &sPublicNetworkConfiguration
-var PublicNetworkConfiguration_IpType = &sPublicNetworkConfiguration_IpType
-
-var _QBusinessApplicationId = &s_QBusinessApplicationId
-
-var _QBusinessIndexId = &s_QBusinessIndexId
-
-var _Recipients = &s_Recipients
-var _Recipients_member = &s_Recipients_member
-
-var Relay = &sRelay
-var Relay_RelayId = &sRelay_RelayId
-var Relay_RelayName = &sRelay_RelayName
-var Relay_LastModifiedTimestamp = &sRelay_LastModifiedTimestamp
-
-var RelayAction = &sRelayAction
-var RelayAction_ActionFailurePolicy = &sRelayAction_ActionFailurePolicy
-var RelayAction_Relay = &sRelayAction_Relay
-var RelayAction_MailFrom = &sRelayAction_MailFrom
-
-var _RelayArn = &s_RelayArn
-
-var RelayAuthentication = &sRelayAuthentication
-var RelayAuthentication_SecretArn = &sRelayAuthentication_SecretArn
-var RelayAuthentication_NoAuthentication = &sRelayAuthentication_NoAuthentication
-
-var _RelayId = &s_RelayId
-
-var _RelayName = &s_RelayName
-
-var _Relays = &s_Relays
-var _Relays_member = &s_Relays_member
-
-var _RelayServerName = &s_RelayServerName
-
-var _RelayServerPort = &s_RelayServerPort
-
-var ReplaceRecipientAction = &sReplaceRecipientAction
-var ReplaceRecipientAction_ReplaceWith = &sReplaceRecipientAction_ReplaceWith
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _ResultField = &s_ResultField
-
-var RetentionPeriod = &sRetentionPeriod
-var RetentionPeriod_THREE_MONTHS = &sRetentionPeriod_THREE_MONTHS
-var RetentionPeriod_SIX_MONTHS = &sRetentionPeriod_SIX_MONTHS
-var RetentionPeriod_NINE_MONTHS = &sRetentionPeriod_NINE_MONTHS
-var RetentionPeriod_ONE_YEAR = &sRetentionPeriod_ONE_YEAR
-var RetentionPeriod_EIGHTEEN_MONTHS = &sRetentionPeriod_EIGHTEEN_MONTHS
-var RetentionPeriod_TWO_YEARS = &sRetentionPeriod_TWO_YEARS
-var RetentionPeriod_THIRTY_MONTHS = &sRetentionPeriod_THIRTY_MONTHS
-var RetentionPeriod_THREE_YEARS = &sRetentionPeriod_THREE_YEARS
-var RetentionPeriod_FOUR_YEARS = &sRetentionPeriod_FOUR_YEARS
-var RetentionPeriod_FIVE_YEARS = &sRetentionPeriod_FIVE_YEARS
-var RetentionPeriod_SIX_YEARS = &sRetentionPeriod_SIX_YEARS
-var RetentionPeriod_SEVEN_YEARS = &sRetentionPeriod_SEVEN_YEARS
-var RetentionPeriod_EIGHT_YEARS = &sRetentionPeriod_EIGHT_YEARS
-var RetentionPeriod_NINE_YEARS = &sRetentionPeriod_NINE_YEARS
-var RetentionPeriod_TEN_YEARS = &sRetentionPeriod_TEN_YEARS
-var RetentionPeriod_PERMANENT = &sRetentionPeriod_PERMANENT
-
-var Row = &sRow
-var Row_ArchivedMessageId = &sRow_ArchivedMessageId
-var Row_ReceivedTimestamp = &sRow_ReceivedTimestamp
-var Row_Date = &sRow_Date
-var Row_To = &sRow_To
-var Row_From = &sRow_From
-var Row_Cc = &sRow_Cc
-var Row_Subject = &sRow_Subject
-var Row_MessageId = &sRow_MessageId
-var Row_HasAttachments = &sRow_HasAttachments
-var Row_ReceivedHeaders = &sRow_ReceivedHeaders
-var Row_InReplyTo = &sRow_InReplyTo
-var Row_XMailer = &sRow_XMailer
-var Row_XOriginalMailer = &sRow_XOriginalMailer
-var Row_XPriority = &sRow_XPriority
-var Row_IngressPointId = &sRow_IngressPointId
-var Row_SenderHostname = &sRow_SenderHostname
-var Row_SenderIpAddress = &sRow_SenderIpAddress
-var Row_Envelope = &sRow_Envelope
-var Row_SourceArn = &sRow_SourceArn
-
-var _RowsList = &s_RowsList
-var _RowsList_member = &s_RowsList_member
-
-var Rule = &sRule
-var Rule_Name = &sRule_Name
-var Rule_Conditions = &sRule_Conditions
-var Rule_Unless = &sRule_Unless
-var Rule_Actions = &sRule_Actions
-
-var RuleAction = &sRuleAction
-var RuleAction_Drop = &sRuleAction_Drop
-var RuleAction_Relay = &sRuleAction_Relay
-var RuleAction_Archive = &sRuleAction_Archive
-var RuleAction_WriteToS3 = &sRuleAction_WriteToS3
-var RuleAction_Send = &sRuleAction_Send
-var RuleAction_AddHeader = &sRuleAction_AddHeader
-var RuleAction_ReplaceRecipient = &sRuleAction_ReplaceRecipient
-var RuleAction_DeliverToMailbox = &sRuleAction_DeliverToMailbox
-var RuleAction_DeliverToQBusiness = &sRuleAction_DeliverToQBusiness
-var RuleAction_PublishToSns = &sRuleAction_PublishToSns
-var RuleAction_Bounce = &sRuleAction_Bounce
-var RuleAction_InvokeLambda = &sRuleAction_InvokeLambda
-
-var _RuleActions = &s_RuleActions
-var _RuleActions_member = &s_RuleActions_member
-
-var _RuleAddressListArnList = &s_RuleAddressListArnList
-var _RuleAddressListArnList_member = &s_RuleAddressListArnList_member
-
-var RuleAddressListEmailAttribute = &sRuleAddressListEmailAttribute
-var RuleAddressListEmailAttribute_RECIPIENT = &sRuleAddressListEmailAttribute_RECIPIENT
-var RuleAddressListEmailAttribute_MAIL_FROM = &sRuleAddressListEmailAttribute_MAIL_FROM
-var RuleAddressListEmailAttribute_SENDER = &sRuleAddressListEmailAttribute_SENDER
-var RuleAddressListEmailAttribute_FROM = &sRuleAddressListEmailAttribute_FROM
-var RuleAddressListEmailAttribute_TO = &sRuleAddressListEmailAttribute_TO
-var RuleAddressListEmailAttribute_CC = &sRuleAddressListEmailAttribute_CC
-
-var RuleBooleanEmailAttribute = &sRuleBooleanEmailAttribute
-var RuleBooleanEmailAttribute_READ_RECEIPT_REQUESTED = &sRuleBooleanEmailAttribute_READ_RECEIPT_REQUESTED
-var RuleBooleanEmailAttribute_TLS = &sRuleBooleanEmailAttribute_TLS
-var RuleBooleanEmailAttribute_TLS_WRAPPED = &sRuleBooleanEmailAttribute_TLS_WRAPPED
-
-var RuleBooleanExpression = &sRuleBooleanExpression
-var RuleBooleanExpression_Evaluate = &sRuleBooleanExpression_Evaluate
-var RuleBooleanExpression_Operator = &sRuleBooleanExpression_Operator
-
-var RuleBooleanOperator = &sRuleBooleanOperator
-var RuleBooleanOperator_IS_TRUE = &sRuleBooleanOperator_IS_TRUE
-var RuleBooleanOperator_IS_FALSE = &sRuleBooleanOperator_IS_FALSE
-
-var RuleBooleanToEvaluate = &sRuleBooleanToEvaluate
-var RuleBooleanToEvaluate_Attribute = &sRuleBooleanToEvaluate_Attribute
-var RuleBooleanToEvaluate_Analysis = &sRuleBooleanToEvaluate_Analysis
-var RuleBooleanToEvaluate_IsInAddressList = &sRuleBooleanToEvaluate_IsInAddressList
-
-var RuleClientCertificateAttribute = &sRuleClientCertificateAttribute
-var RuleClientCertificateAttribute_CN = &sRuleClientCertificateAttribute_CN
-var RuleClientCertificateAttribute_SAN_RFC822_NAME = &sRuleClientCertificateAttribute_SAN_RFC822_NAME
-var RuleClientCertificateAttribute_SAN_DNS_NAME = &sRuleClientCertificateAttribute_SAN_DNS_NAME
-var RuleClientCertificateAttribute_SAN_DIRECTORY_NAME = &sRuleClientCertificateAttribute_SAN_DIRECTORY_NAME
-var RuleClientCertificateAttribute_SAN_UNIFORM_RESOURCE_IDENTIFIER = &sRuleClientCertificateAttribute_SAN_UNIFORM_RESOURCE_IDENTIFIER
-var RuleClientCertificateAttribute_SAN_IP_ADDRESS = &sRuleClientCertificateAttribute_SAN_IP_ADDRESS
-var RuleClientCertificateAttribute_SAN_REGISTERED_ID = &sRuleClientCertificateAttribute_SAN_REGISTERED_ID
-var RuleClientCertificateAttribute_SERIAL_NUMBER = &sRuleClientCertificateAttribute_SERIAL_NUMBER
-
-var RuleCondition = &sRuleCondition
-var RuleCondition_BooleanExpression = &sRuleCondition_BooleanExpression
-var RuleCondition_StringExpression = &sRuleCondition_StringExpression
-var RuleCondition_NumberExpression = &sRuleCondition_NumberExpression
-var RuleCondition_IpExpression = &sRuleCondition_IpExpression
-var RuleCondition_VerdictExpression = &sRuleCondition_VerdictExpression
-var RuleCondition_DmarcExpression = &sRuleCondition_DmarcExpression
-
-var _RuleConditions = &s_RuleConditions
-var _RuleConditions_member = &s_RuleConditions_member
-
-var RuleDmarcExpression = &sRuleDmarcExpression
-var RuleDmarcExpression_Operator = &sRuleDmarcExpression_Operator
-var RuleDmarcExpression_Values = &sRuleDmarcExpression_Values
-
-var RuleDmarcOperator = &sRuleDmarcOperator
-var RuleDmarcOperator_EQUALS = &sRuleDmarcOperator_EQUALS
-var RuleDmarcOperator_NOT_EQUALS = &sRuleDmarcOperator_NOT_EQUALS
-
-var RuleDmarcPolicy = &sRuleDmarcPolicy
-var RuleDmarcPolicy_NONE = &sRuleDmarcPolicy_NONE
-var RuleDmarcPolicy_QUARANTINE = &sRuleDmarcPolicy_QUARANTINE
-var RuleDmarcPolicy_REJECT = &sRuleDmarcPolicy_REJECT
-
-var _RuleDmarcValueList = &s_RuleDmarcValueList
-var _RuleDmarcValueList_member = &s_RuleDmarcValueList_member
-
-var RuleIpEmailAttribute = &sRuleIpEmailAttribute
-var RuleIpEmailAttribute_SOURCE_IP = &sRuleIpEmailAttribute_SOURCE_IP
-
-var RuleIpExpression = &sRuleIpExpression
-var RuleIpExpression_Evaluate = &sRuleIpExpression_Evaluate
-var RuleIpExpression_Operator = &sRuleIpExpression_Operator
-var RuleIpExpression_Values = &sRuleIpExpression_Values
-
-var RuleIpOperator = &sRuleIpOperator
-var RuleIpOperator_CIDR_MATCHES = &sRuleIpOperator_CIDR_MATCHES
-var RuleIpOperator_NOT_CIDR_MATCHES = &sRuleIpOperator_NOT_CIDR_MATCHES
-
-var _RuleIpStringValue = &s_RuleIpStringValue
-
-var RuleIpToEvaluate = &sRuleIpToEvaluate
-var RuleIpToEvaluate_Attribute = &sRuleIpToEvaluate_Attribute
-
-var _RuleIpValueList = &s_RuleIpValueList
-var _RuleIpValueList_member = &s_RuleIpValueList_member
-
-var RuleIsInAddressList = &sRuleIsInAddressList
-var RuleIsInAddressList_Attribute = &sRuleIsInAddressList_Attribute
-var RuleIsInAddressList_AddressLists = &sRuleIsInAddressList_AddressLists
-
-var _RuleName = &s_RuleName
-
-var RuleNumberEmailAttribute = &sRuleNumberEmailAttribute
-var RuleNumberEmailAttribute_MESSAGE_SIZE = &sRuleNumberEmailAttribute_MESSAGE_SIZE
-
-var RuleNumberExpression = &sRuleNumberExpression
-var RuleNumberExpression_Evaluate = &sRuleNumberExpression_Evaluate
-var RuleNumberExpression_Operator = &sRuleNumberExpression_Operator
-var RuleNumberExpression_Value = &sRuleNumberExpression_Value
-
-var RuleNumberOperator = &sRuleNumberOperator
-var RuleNumberOperator_EQUALS = &sRuleNumberOperator_EQUALS
-var RuleNumberOperator_NOT_EQUALS = &sRuleNumberOperator_NOT_EQUALS
-var RuleNumberOperator_LESS_THAN = &sRuleNumberOperator_LESS_THAN
-var RuleNumberOperator_GREATER_THAN = &sRuleNumberOperator_GREATER_THAN
-var RuleNumberOperator_LESS_THAN_OR_EQUAL = &sRuleNumberOperator_LESS_THAN_OR_EQUAL
-var RuleNumberOperator_GREATER_THAN_OR_EQUAL = &sRuleNumberOperator_GREATER_THAN_OR_EQUAL
-
-var RuleNumberToEvaluate = &sRuleNumberToEvaluate
-var RuleNumberToEvaluate_Attribute = &sRuleNumberToEvaluate_Attribute
-
-var _Rules = &s_Rules
-var _Rules_member = &s_Rules_member
-
-var RuleSet = &sRuleSet
-var RuleSet_RuleSetId = &sRuleSet_RuleSetId
-var RuleSet_RuleSetName = &sRuleSet_RuleSetName
-var RuleSet_LastModificationDate = &sRuleSet_LastModificationDate
-
-var _RuleSetArn = &s_RuleSetArn
-
-var _RuleSetId = &s_RuleSetId
-
-var _RuleSetName = &s_RuleSetName
-
-var _RuleSets = &s_RuleSets
-var _RuleSets_member = &s_RuleSets_member
-
-var RuleStringEmailAttribute = &sRuleStringEmailAttribute
-var RuleStringEmailAttribute_MAIL_FROM = &sRuleStringEmailAttribute_MAIL_FROM
-var RuleStringEmailAttribute_HELO = &sRuleStringEmailAttribute_HELO
-var RuleStringEmailAttribute_RECIPIENT = &sRuleStringEmailAttribute_RECIPIENT
-var RuleStringEmailAttribute_SENDER = &sRuleStringEmailAttribute_SENDER
-var RuleStringEmailAttribute_FROM = &sRuleStringEmailAttribute_FROM
-var RuleStringEmailAttribute_SUBJECT = &sRuleStringEmailAttribute_SUBJECT
-var RuleStringEmailAttribute_TO = &sRuleStringEmailAttribute_TO
-var RuleStringEmailAttribute_CC = &sRuleStringEmailAttribute_CC
-
-var RuleStringExpression = &sRuleStringExpression
-var RuleStringExpression_Evaluate = &sRuleStringExpression_Evaluate
-var RuleStringExpression_Operator = &sRuleStringExpression_Operator
-var RuleStringExpression_Values = &sRuleStringExpression_Values
-
-var _RuleStringList = &s_RuleStringList
-var _RuleStringList_member = &s_RuleStringList_member
-
-var RuleStringOperator = &sRuleStringOperator
-var RuleStringOperator_EQUALS = &sRuleStringOperator_EQUALS
-var RuleStringOperator_NOT_EQUALS = &sRuleStringOperator_NOT_EQUALS
-var RuleStringOperator_STARTS_WITH = &sRuleStringOperator_STARTS_WITH
-var RuleStringOperator_ENDS_WITH = &sRuleStringOperator_ENDS_WITH
-var RuleStringOperator_CONTAINS = &sRuleStringOperator_CONTAINS
-
-var RuleStringToEvaluate = &sRuleStringToEvaluate
-var RuleStringToEvaluate_Attribute = &sRuleStringToEvaluate_Attribute
-var RuleStringToEvaluate_MimeHeaderAttribute = &sRuleStringToEvaluate_MimeHeaderAttribute
-var RuleStringToEvaluate_Analysis = &sRuleStringToEvaluate_Analysis
-var RuleStringToEvaluate_ClientCertificateAttribute = &sRuleStringToEvaluate_ClientCertificateAttribute
-
-var _RuleStringValue = &s_RuleStringValue
-
-var RuleVerdict = &sRuleVerdict
-var RuleVerdict_PASS = &sRuleVerdict_PASS
-var RuleVerdict_FAIL = &sRuleVerdict_FAIL
-var RuleVerdict_GRAY = &sRuleVerdict_GRAY
-var RuleVerdict_PROCESSING_FAILED = &sRuleVerdict_PROCESSING_FAILED
-
-var RuleVerdictAttribute = &sRuleVerdictAttribute
-var RuleVerdictAttribute_SPF = &sRuleVerdictAttribute_SPF
-var RuleVerdictAttribute_DKIM = &sRuleVerdictAttribute_DKIM
-
-var RuleVerdictExpression = &sRuleVerdictExpression
-var RuleVerdictExpression_Evaluate = &sRuleVerdictExpression_Evaluate
-var RuleVerdictExpression_Operator = &sRuleVerdictExpression_Operator
-var RuleVerdictExpression_Values = &sRuleVerdictExpression_Values
-
-var RuleVerdictOperator = &sRuleVerdictOperator
-var RuleVerdictOperator_EQUALS = &sRuleVerdictOperator_EQUALS
-var RuleVerdictOperator_NOT_EQUALS = &sRuleVerdictOperator_NOT_EQUALS
-
-var RuleVerdictToEvaluate = &sRuleVerdictToEvaluate
-var RuleVerdictToEvaluate_Attribute = &sRuleVerdictToEvaluate_Attribute
-var RuleVerdictToEvaluate_Analysis = &sRuleVerdictToEvaluate_Analysis
-
-var _RuleVerdictValueList = &s_RuleVerdictValueList
-var _RuleVerdictValueList_member = &s_RuleVerdictValueList_member
-
-var S3Action = &sS3Action
-var S3Action_ActionFailurePolicy = &sS3Action_ActionFailurePolicy
-var S3Action_RoleArn = &sS3Action_RoleArn
-var S3Action_S3Bucket = &sS3Action_S3Bucket
-var S3Action_S3Prefix = &sS3Action_S3Prefix
-var S3Action_S3SseKmsKeyId = &sS3Action_S3SseKmsKeyId
-
-var _S3Bucket = &s_S3Bucket
-
-var S3ExportDestinationConfiguration = &sS3ExportDestinationConfiguration
-var S3ExportDestinationConfiguration_S3Location = &sS3ExportDestinationConfiguration_S3Location
-
-var _S3Location = &s_S3Location
-
-var _S3Prefix = &s_S3Prefix
-
-var _S3PresignedURL = &s_S3PresignedURL
-
-var SavedAddress = &sSavedAddress
-var SavedAddress_Address = &sSavedAddress_Address
-var SavedAddress_CreatedTimestamp = &sSavedAddress_CreatedTimestamp
-
-var _SavedAddresses = &s_SavedAddresses
-var _SavedAddresses_member = &s_SavedAddresses_member
-
-var _SearchId = &s_SearchId
-
-var _SearchMaxResults = &s_SearchMaxResults
-
-var SearchState = &sSearchState
-var SearchState_QUEUED = &sSearchState_QUEUED
-var SearchState_RUNNING = &sSearchState_RUNNING
-var SearchState_COMPLETED = &sSearchState_COMPLETED
-var SearchState_FAILED = &sSearchState_FAILED
-var SearchState_CANCELLED = &sSearchState_CANCELLED
-
-var SearchStatus = &sSearchStatus
-var SearchStatus_SubmissionTimestamp = &sSearchStatus_SubmissionTimestamp
-var SearchStatus_CompletionTimestamp = &sSearchStatus_CompletionTimestamp
-var SearchStatus_State = &sSearchStatus_State
-var SearchStatus_ErrorMessage = &sSearchStatus_ErrorMessage
-
-var SearchSummary = &sSearchSummary
-var SearchSummary_SearchId = &sSearchSummary_SearchId
-var SearchSummary_Status = &sSearchSummary_Status
-
-var _SearchSummaryList = &s_SearchSummaryList
-var _SearchSummaryList_member = &s_SearchSummaryList_member
-
-var _SecretArn = &s_SecretArn
-
-var SendAction = &sSendAction
-var SendAction_ActionFailurePolicy = &sSendAction_ActionFailurePolicy
-var SendAction_RoleArn = &sSendAction_RoleArn
-
-var _SenderIpAddress = &s_SenderIpAddress
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-
-var _SmtpPassword = &s_SmtpPassword
-
-var _SmtpReplyCode = &s_SmtpReplyCode
-
-var SnsAction = &sSnsAction
-var SnsAction_ActionFailurePolicy = &sSnsAction_ActionFailurePolicy
-var SnsAction_TopicArn = &sSnsAction_TopicArn
-var SnsAction_RoleArn = &sSnsAction_RoleArn
-var SnsAction_Encoding = &sSnsAction_Encoding
-var SnsAction_PayloadType = &sSnsAction_PayloadType
-
-var SnsNotificationEncoding = &sSnsNotificationEncoding
-var SnsNotificationEncoding_UTF_8 = &sSnsNotificationEncoding_UTF_8
-var SnsNotificationEncoding_BASE64 = &sSnsNotificationEncoding_BASE64
-
-var SnsNotificationPayloadType = &sSnsNotificationPayloadType
-var SnsNotificationPayloadType_HEADERS = &sSnsNotificationPayloadType_HEADERS
-var SnsNotificationPayloadType_CONTENT = &sSnsNotificationPayloadType_CONTENT
-
-var _SnsTopicArn = &s_SnsTopicArn
-
-var _StatusCode = &s_StatusCode
-
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
-
-var _StringValue = &s_StringValue
-
-var _StringValueList = &s_StringValueList
-var _StringValueList_member = &s_StringValueList_member
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TaggableResourceArn = &s_TaggableResourceArn
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var TlsAuthConfiguration = &sTlsAuthConfiguration
-var TlsAuthConfiguration_TrustStore = &sTlsAuthConfiguration_TrustStore
-
-var TlsPolicy = &sTlsPolicy
-var TlsPolicy_REQUIRED = &sTlsPolicy_REQUIRED
-var TlsPolicy_OPTIONAL = &sTlsPolicy_OPTIONAL
-var TlsPolicy_FIPS = &sTlsPolicy_FIPS
-
-var TrafficPolicy = &sTrafficPolicy
-var TrafficPolicy_TrafficPolicyName = &sTrafficPolicy_TrafficPolicyName
-var TrafficPolicy_TrafficPolicyId = &sTrafficPolicy_TrafficPolicyId
-var TrafficPolicy_DefaultAction = &sTrafficPolicy_DefaultAction
-
-var _TrafficPolicyArn = &s_TrafficPolicyArn
-
-var _TrafficPolicyId = &s_TrafficPolicyId
-
-var _TrafficPolicyList = &s_TrafficPolicyList
-var _TrafficPolicyList_member = &s_TrafficPolicyList_member
-
-var _TrafficPolicyName = &s_TrafficPolicyName
-
-var TrustStore = &sTrustStore
-var TrustStore_CAContent = &sTrustStore_CAContent
-var TrustStore_CrlContent = &sTrustStore_CrlContent
-var TrustStore_KmsKeyArn = &sTrustStore_KmsKeyArn
-
-var TrustStoreResponseOption = &sTrustStoreResponseOption
-var TrustStoreResponseOption_EXCLUDE = &sTrustStoreResponseOption_EXCLUDE
-var TrustStoreResponseOption_INCLUDE = &sTrustStoreResponseOption_INCLUDE
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var _VpcEndpointId = &s_VpcEndpointId
-
-var CreateAddonInstanceRequest = &sCreateAddonInstanceRequest
-var CreateAddonInstanceRequest_ClientToken = &sCreateAddonInstanceRequest_ClientToken
-var CreateAddonInstanceRequest_AddonSubscriptionId = &sCreateAddonInstanceRequest_AddonSubscriptionId
-var CreateAddonInstanceRequest_Tags = &sCreateAddonInstanceRequest_Tags
-
-var CreateAddonInstanceResponse = &sCreateAddonInstanceResponse
-var CreateAddonInstanceResponse_AddonInstanceId = &sCreateAddonInstanceResponse_AddonInstanceId
-
-var CreateAddonSubscriptionRequest = &sCreateAddonSubscriptionRequest
-var CreateAddonSubscriptionRequest_ClientToken = &sCreateAddonSubscriptionRequest_ClientToken
-var CreateAddonSubscriptionRequest_AddonName = &sCreateAddonSubscriptionRequest_AddonName
-var CreateAddonSubscriptionRequest_Tags = &sCreateAddonSubscriptionRequest_Tags
-
-var CreateAddonSubscriptionResponse = &sCreateAddonSubscriptionResponse
-var CreateAddonSubscriptionResponse_AddonSubscriptionId = &sCreateAddonSubscriptionResponse_AddonSubscriptionId
-
-var CreateAddressListImportJobRequest = &sCreateAddressListImportJobRequest
-var CreateAddressListImportJobRequest_ClientToken = &sCreateAddressListImportJobRequest_ClientToken
-var CreateAddressListImportJobRequest_AddressListId = &sCreateAddressListImportJobRequest_AddressListId
-var CreateAddressListImportJobRequest_Name = &sCreateAddressListImportJobRequest_Name
-var CreateAddressListImportJobRequest_ImportDataFormat = &sCreateAddressListImportJobRequest_ImportDataFormat
-
-var CreateAddressListImportJobResponse = &sCreateAddressListImportJobResponse
-var CreateAddressListImportJobResponse_JobId = &sCreateAddressListImportJobResponse_JobId
-var CreateAddressListImportJobResponse_PreSignedUrl = &sCreateAddressListImportJobResponse_PreSignedUrl
-
-var CreateAddressListRequest = &sCreateAddressListRequest
-var CreateAddressListRequest_ClientToken = &sCreateAddressListRequest_ClientToken
-var CreateAddressListRequest_AddressListName = &sCreateAddressListRequest_AddressListName
-var CreateAddressListRequest_Tags = &sCreateAddressListRequest_Tags
-
-var CreateAddressListResponse = &sCreateAddressListResponse
-var CreateAddressListResponse_AddressListId = &sCreateAddressListResponse_AddressListId
-
-var CreateArchiveRequest = &sCreateArchiveRequest
-var CreateArchiveRequest_ClientToken = &sCreateArchiveRequest_ClientToken
-var CreateArchiveRequest_ArchiveName = &sCreateArchiveRequest_ArchiveName
-var CreateArchiveRequest_Retention = &sCreateArchiveRequest_Retention
-var CreateArchiveRequest_KmsKeyArn = &sCreateArchiveRequest_KmsKeyArn
-var CreateArchiveRequest_Tags = &sCreateArchiveRequest_Tags
-
-var CreateArchiveResponse = &sCreateArchiveResponse
-var CreateArchiveResponse_ArchiveId = &sCreateArchiveResponse_ArchiveId
-
-var CreateIngressPointRequest = &sCreateIngressPointRequest
-var CreateIngressPointRequest_ClientToken = &sCreateIngressPointRequest_ClientToken
-var CreateIngressPointRequest_IngressPointName = &sCreateIngressPointRequest_IngressPointName
-var CreateIngressPointRequest_Type = &sCreateIngressPointRequest_Type
-var CreateIngressPointRequest_RuleSetId = &sCreateIngressPointRequest_RuleSetId
-var CreateIngressPointRequest_TrafficPolicyId = &sCreateIngressPointRequest_TrafficPolicyId
-var CreateIngressPointRequest_IngressPointConfiguration = &sCreateIngressPointRequest_IngressPointConfiguration
-var CreateIngressPointRequest_NetworkConfiguration = &sCreateIngressPointRequest_NetworkConfiguration
-var CreateIngressPointRequest_TlsPolicy = &sCreateIngressPointRequest_TlsPolicy
-var CreateIngressPointRequest_Tags = &sCreateIngressPointRequest_Tags
-
-var CreateIngressPointResponse = &sCreateIngressPointResponse
-var CreateIngressPointResponse_IngressPointId = &sCreateIngressPointResponse_IngressPointId
-
-var CreateRelayRequest = &sCreateRelayRequest
-var CreateRelayRequest_ClientToken = &sCreateRelayRequest_ClientToken
-var CreateRelayRequest_RelayName = &sCreateRelayRequest_RelayName
-var CreateRelayRequest_ServerName = &sCreateRelayRequest_ServerName
-var CreateRelayRequest_ServerPort = &sCreateRelayRequest_ServerPort
-var CreateRelayRequest_Authentication = &sCreateRelayRequest_Authentication
-var CreateRelayRequest_Tags = &sCreateRelayRequest_Tags
-
-var CreateRelayResponse = &sCreateRelayResponse
-var CreateRelayResponse_RelayId = &sCreateRelayResponse_RelayId
-
-var CreateRuleSetRequest = &sCreateRuleSetRequest
-var CreateRuleSetRequest_ClientToken = &sCreateRuleSetRequest_ClientToken
-var CreateRuleSetRequest_RuleSetName = &sCreateRuleSetRequest_RuleSetName
-var CreateRuleSetRequest_Rules = &sCreateRuleSetRequest_Rules
-var CreateRuleSetRequest_Tags = &sCreateRuleSetRequest_Tags
-
-var CreateRuleSetResponse = &sCreateRuleSetResponse
-var CreateRuleSetResponse_RuleSetId = &sCreateRuleSetResponse_RuleSetId
-
-var CreateTrafficPolicyRequest = &sCreateTrafficPolicyRequest
-var CreateTrafficPolicyRequest_ClientToken = &sCreateTrafficPolicyRequest_ClientToken
-var CreateTrafficPolicyRequest_TrafficPolicyName = &sCreateTrafficPolicyRequest_TrafficPolicyName
-var CreateTrafficPolicyRequest_PolicyStatements = &sCreateTrafficPolicyRequest_PolicyStatements
-var CreateTrafficPolicyRequest_DefaultAction = &sCreateTrafficPolicyRequest_DefaultAction
-var CreateTrafficPolicyRequest_MaxMessageSizeBytes = &sCreateTrafficPolicyRequest_MaxMessageSizeBytes
-var CreateTrafficPolicyRequest_Tags = &sCreateTrafficPolicyRequest_Tags
-
-var CreateTrafficPolicyResponse = &sCreateTrafficPolicyResponse
-var CreateTrafficPolicyResponse_TrafficPolicyId = &sCreateTrafficPolicyResponse_TrafficPolicyId
-
-var DeleteAddonInstanceRequest = &sDeleteAddonInstanceRequest
-var DeleteAddonInstanceRequest_AddonInstanceId = &sDeleteAddonInstanceRequest_AddonInstanceId
-
-var DeleteAddonInstanceResponse = &sDeleteAddonInstanceResponse
-
-var DeleteAddonSubscriptionRequest = &sDeleteAddonSubscriptionRequest
-var DeleteAddonSubscriptionRequest_AddonSubscriptionId = &sDeleteAddonSubscriptionRequest_AddonSubscriptionId
-
-var DeleteAddonSubscriptionResponse = &sDeleteAddonSubscriptionResponse
-
-var DeleteAddressListRequest = &sDeleteAddressListRequest
-var DeleteAddressListRequest_AddressListId = &sDeleteAddressListRequest_AddressListId
-
-var DeleteAddressListResponse = &sDeleteAddressListResponse
-
-var DeleteArchiveRequest = &sDeleteArchiveRequest
-var DeleteArchiveRequest_ArchiveId = &sDeleteArchiveRequest_ArchiveId
-
-var DeleteArchiveResponse = &sDeleteArchiveResponse
-
-var DeleteIngressPointRequest = &sDeleteIngressPointRequest
-var DeleteIngressPointRequest_IngressPointId = &sDeleteIngressPointRequest_IngressPointId
-
-var DeleteIngressPointResponse = &sDeleteIngressPointResponse
-
-var DeleteRelayRequest = &sDeleteRelayRequest
-var DeleteRelayRequest_RelayId = &sDeleteRelayRequest_RelayId
-
-var DeleteRelayResponse = &sDeleteRelayResponse
-
-var DeleteRuleSetRequest = &sDeleteRuleSetRequest
-var DeleteRuleSetRequest_RuleSetId = &sDeleteRuleSetRequest_RuleSetId
-
-var DeleteRuleSetResponse = &sDeleteRuleSetResponse
-
-var DeleteTrafficPolicyRequest = &sDeleteTrafficPolicyRequest
-var DeleteTrafficPolicyRequest_TrafficPolicyId = &sDeleteTrafficPolicyRequest_TrafficPolicyId
-
-var DeleteTrafficPolicyResponse = &sDeleteTrafficPolicyResponse
-
-var DeregisterMemberFromAddressListRequest = &sDeregisterMemberFromAddressListRequest
-var DeregisterMemberFromAddressListRequest_AddressListId = &sDeregisterMemberFromAddressListRequest_AddressListId
-var DeregisterMemberFromAddressListRequest_Address = &sDeregisterMemberFromAddressListRequest_Address
-
-var DeregisterMemberFromAddressListResponse = &sDeregisterMemberFromAddressListResponse
-
-var GetAddonInstanceRequest = &sGetAddonInstanceRequest
-var GetAddonInstanceRequest_AddonInstanceId = &sGetAddonInstanceRequest_AddonInstanceId
-
-var GetAddonInstanceResponse = &sGetAddonInstanceResponse
-var GetAddonInstanceResponse_AddonSubscriptionId = &sGetAddonInstanceResponse_AddonSubscriptionId
-var GetAddonInstanceResponse_AddonName = &sGetAddonInstanceResponse_AddonName
-var GetAddonInstanceResponse_AddonInstanceArn = &sGetAddonInstanceResponse_AddonInstanceArn
-var GetAddonInstanceResponse_CreatedTimestamp = &sGetAddonInstanceResponse_CreatedTimestamp
-
-var GetAddonSubscriptionRequest = &sGetAddonSubscriptionRequest
-var GetAddonSubscriptionRequest_AddonSubscriptionId = &sGetAddonSubscriptionRequest_AddonSubscriptionId
-
-var GetAddonSubscriptionResponse = &sGetAddonSubscriptionResponse
-var GetAddonSubscriptionResponse_AddonName = &sGetAddonSubscriptionResponse_AddonName
-var GetAddonSubscriptionResponse_AddonSubscriptionArn = &sGetAddonSubscriptionResponse_AddonSubscriptionArn
-var GetAddonSubscriptionResponse_CreatedTimestamp = &sGetAddonSubscriptionResponse_CreatedTimestamp
-
-var GetAddressListImportJobRequest = &sGetAddressListImportJobRequest
-var GetAddressListImportJobRequest_JobId = &sGetAddressListImportJobRequest_JobId
-
-var GetAddressListImportJobResponse = &sGetAddressListImportJobResponse
-var GetAddressListImportJobResponse_JobId = &sGetAddressListImportJobResponse_JobId
-var GetAddressListImportJobResponse_Name = &sGetAddressListImportJobResponse_Name
-var GetAddressListImportJobResponse_Status = &sGetAddressListImportJobResponse_Status
-var GetAddressListImportJobResponse_PreSignedUrl = &sGetAddressListImportJobResponse_PreSignedUrl
-var GetAddressListImportJobResponse_ImportedItemsCount = &sGetAddressListImportJobResponse_ImportedItemsCount
-var GetAddressListImportJobResponse_FailedItemsCount = &sGetAddressListImportJobResponse_FailedItemsCount
-var GetAddressListImportJobResponse_ImportDataFormat = &sGetAddressListImportJobResponse_ImportDataFormat
-var GetAddressListImportJobResponse_AddressListId = &sGetAddressListImportJobResponse_AddressListId
-var GetAddressListImportJobResponse_CreatedTimestamp = &sGetAddressListImportJobResponse_CreatedTimestamp
-var GetAddressListImportJobResponse_StartTimestamp = &sGetAddressListImportJobResponse_StartTimestamp
-var GetAddressListImportJobResponse_CompletedTimestamp = &sGetAddressListImportJobResponse_CompletedTimestamp
-var GetAddressListImportJobResponse_Error = &sGetAddressListImportJobResponse_Error
-
-var GetAddressListRequest = &sGetAddressListRequest
-var GetAddressListRequest_AddressListId = &sGetAddressListRequest_AddressListId
-
-var GetAddressListResponse = &sGetAddressListResponse
-var GetAddressListResponse_AddressListId = &sGetAddressListResponse_AddressListId
-var GetAddressListResponse_AddressListArn = &sGetAddressListResponse_AddressListArn
-var GetAddressListResponse_AddressListName = &sGetAddressListResponse_AddressListName
-var GetAddressListResponse_CreatedTimestamp = &sGetAddressListResponse_CreatedTimestamp
-var GetAddressListResponse_LastUpdatedTimestamp = &sGetAddressListResponse_LastUpdatedTimestamp
-
-var GetArchiveExportRequest = &sGetArchiveExportRequest
-var GetArchiveExportRequest_ExportId = &sGetArchiveExportRequest_ExportId
-
-var GetArchiveExportResponse = &sGetArchiveExportResponse
-var GetArchiveExportResponse_ArchiveId = &sGetArchiveExportResponse_ArchiveId
-var GetArchiveExportResponse_Filters = &sGetArchiveExportResponse_Filters
-var GetArchiveExportResponse_FromTimestamp = &sGetArchiveExportResponse_FromTimestamp
-var GetArchiveExportResponse_ToTimestamp = &sGetArchiveExportResponse_ToTimestamp
-var GetArchiveExportResponse_MaxResults = &sGetArchiveExportResponse_MaxResults
-var GetArchiveExportResponse_ExportDestinationConfiguration = &sGetArchiveExportResponse_ExportDestinationConfiguration
-var GetArchiveExportResponse_Status = &sGetArchiveExportResponse_Status
-
-var GetArchiveRequest = &sGetArchiveRequest
-var GetArchiveRequest_ArchiveId = &sGetArchiveRequest_ArchiveId
-
-var GetArchiveMessageContentRequest = &sGetArchiveMessageContentRequest
-var GetArchiveMessageContentRequest_ArchivedMessageId = &sGetArchiveMessageContentRequest_ArchivedMessageId
-
-var GetArchiveMessageContentResponse = &sGetArchiveMessageContentResponse
-var GetArchiveMessageContentResponse_Body = &sGetArchiveMessageContentResponse_Body
-
-var GetArchiveMessageRequest = &sGetArchiveMessageRequest
-var GetArchiveMessageRequest_ArchivedMessageId = &sGetArchiveMessageRequest_ArchivedMessageId
-
-var GetArchiveMessageResponse = &sGetArchiveMessageResponse
-var GetArchiveMessageResponse_MessageDownloadLink = &sGetArchiveMessageResponse_MessageDownloadLink
-var GetArchiveMessageResponse_Metadata = &sGetArchiveMessageResponse_Metadata
-var GetArchiveMessageResponse_Envelope = &sGetArchiveMessageResponse_Envelope
-
-var GetArchiveResponse = &sGetArchiveResponse
-var GetArchiveResponse_ArchiveId = &sGetArchiveResponse_ArchiveId
-var GetArchiveResponse_ArchiveName = &sGetArchiveResponse_ArchiveName
-var GetArchiveResponse_ArchiveArn = &sGetArchiveResponse_ArchiveArn
-var GetArchiveResponse_ArchiveState = &sGetArchiveResponse_ArchiveState
-var GetArchiveResponse_Retention = &sGetArchiveResponse_Retention
-var GetArchiveResponse_CreatedTimestamp = &sGetArchiveResponse_CreatedTimestamp
-var GetArchiveResponse_LastUpdatedTimestamp = &sGetArchiveResponse_LastUpdatedTimestamp
-var GetArchiveResponse_KmsKeyArn = &sGetArchiveResponse_KmsKeyArn
-
-var GetArchiveSearchRequest = &sGetArchiveSearchRequest
-var GetArchiveSearchRequest_SearchId = &sGetArchiveSearchRequest_SearchId
-
-var GetArchiveSearchResponse = &sGetArchiveSearchResponse
-var GetArchiveSearchResponse_ArchiveId = &sGetArchiveSearchResponse_ArchiveId
-var GetArchiveSearchResponse_Filters = &sGetArchiveSearchResponse_Filters
-var GetArchiveSearchResponse_FromTimestamp = &sGetArchiveSearchResponse_FromTimestamp
-var GetArchiveSearchResponse_ToTimestamp = &sGetArchiveSearchResponse_ToTimestamp
-var GetArchiveSearchResponse_MaxResults = &sGetArchiveSearchResponse_MaxResults
-var GetArchiveSearchResponse_Status = &sGetArchiveSearchResponse_Status
-
-var GetArchiveSearchResultsRequest = &sGetArchiveSearchResultsRequest
-var GetArchiveSearchResultsRequest_SearchId = &sGetArchiveSearchResultsRequest_SearchId
-
-var GetArchiveSearchResultsResponse = &sGetArchiveSearchResultsResponse
-var GetArchiveSearchResultsResponse_Rows = &sGetArchiveSearchResultsResponse_Rows
-
-var GetIngressPointRequest = &sGetIngressPointRequest
-var GetIngressPointRequest_IngressPointId = &sGetIngressPointRequest_IngressPointId
-var GetIngressPointRequest_IncludeTrustStoreContents = &sGetIngressPointRequest_IncludeTrustStoreContents
-
-var GetIngressPointResponse = &sGetIngressPointResponse
-var GetIngressPointResponse_IngressPointId = &sGetIngressPointResponse_IngressPointId
-var GetIngressPointResponse_IngressPointName = &sGetIngressPointResponse_IngressPointName
-var GetIngressPointResponse_IngressPointArn = &sGetIngressPointResponse_IngressPointArn
-var GetIngressPointResponse_Status = &sGetIngressPointResponse_Status
-var GetIngressPointResponse_Type = &sGetIngressPointResponse_Type
-var GetIngressPointResponse_ARecord = &sGetIngressPointResponse_ARecord
-var GetIngressPointResponse_RuleSetId = &sGetIngressPointResponse_RuleSetId
-var GetIngressPointResponse_TrafficPolicyId = &sGetIngressPointResponse_TrafficPolicyId
-var GetIngressPointResponse_IngressPointAuthConfiguration = &sGetIngressPointResponse_IngressPointAuthConfiguration
-var GetIngressPointResponse_NetworkConfiguration = &sGetIngressPointResponse_NetworkConfiguration
-var GetIngressPointResponse_TlsPolicy = &sGetIngressPointResponse_TlsPolicy
-var GetIngressPointResponse_CreatedTimestamp = &sGetIngressPointResponse_CreatedTimestamp
-var GetIngressPointResponse_LastUpdatedTimestamp = &sGetIngressPointResponse_LastUpdatedTimestamp
-
-var GetMemberOfAddressListRequest = &sGetMemberOfAddressListRequest
-var GetMemberOfAddressListRequest_AddressListId = &sGetMemberOfAddressListRequest_AddressListId
-var GetMemberOfAddressListRequest_Address = &sGetMemberOfAddressListRequest_Address
-
-var GetMemberOfAddressListResponse = &sGetMemberOfAddressListResponse
-var GetMemberOfAddressListResponse_Address = &sGetMemberOfAddressListResponse_Address
-var GetMemberOfAddressListResponse_CreatedTimestamp = &sGetMemberOfAddressListResponse_CreatedTimestamp
-
-var GetRelayRequest = &sGetRelayRequest
-var GetRelayRequest_RelayId = &sGetRelayRequest_RelayId
-
-var GetRelayResponse = &sGetRelayResponse
-var GetRelayResponse_RelayId = &sGetRelayResponse_RelayId
-var GetRelayResponse_RelayArn = &sGetRelayResponse_RelayArn
-var GetRelayResponse_RelayName = &sGetRelayResponse_RelayName
-var GetRelayResponse_ServerName = &sGetRelayResponse_ServerName
-var GetRelayResponse_ServerPort = &sGetRelayResponse_ServerPort
-var GetRelayResponse_Authentication = &sGetRelayResponse_Authentication
-var GetRelayResponse_CreatedTimestamp = &sGetRelayResponse_CreatedTimestamp
-var GetRelayResponse_LastModifiedTimestamp = &sGetRelayResponse_LastModifiedTimestamp
-
-var GetRuleSetRequest = &sGetRuleSetRequest
-var GetRuleSetRequest_RuleSetId = &sGetRuleSetRequest_RuleSetId
-
-var GetRuleSetResponse = &sGetRuleSetResponse
-var GetRuleSetResponse_RuleSetId = &sGetRuleSetResponse_RuleSetId
-var GetRuleSetResponse_RuleSetArn = &sGetRuleSetResponse_RuleSetArn
-var GetRuleSetResponse_RuleSetName = &sGetRuleSetResponse_RuleSetName
-var GetRuleSetResponse_CreatedDate = &sGetRuleSetResponse_CreatedDate
-var GetRuleSetResponse_LastModificationDate = &sGetRuleSetResponse_LastModificationDate
-var GetRuleSetResponse_Rules = &sGetRuleSetResponse_Rules
-
-var GetTrafficPolicyRequest = &sGetTrafficPolicyRequest
-var GetTrafficPolicyRequest_TrafficPolicyId = &sGetTrafficPolicyRequest_TrafficPolicyId
-
-var GetTrafficPolicyResponse = &sGetTrafficPolicyResponse
-var GetTrafficPolicyResponse_TrafficPolicyName = &sGetTrafficPolicyResponse_TrafficPolicyName
-var GetTrafficPolicyResponse_TrafficPolicyId = &sGetTrafficPolicyResponse_TrafficPolicyId
-var GetTrafficPolicyResponse_TrafficPolicyArn = &sGetTrafficPolicyResponse_TrafficPolicyArn
-var GetTrafficPolicyResponse_PolicyStatements = &sGetTrafficPolicyResponse_PolicyStatements
-var GetTrafficPolicyResponse_MaxMessageSizeBytes = &sGetTrafficPolicyResponse_MaxMessageSizeBytes
-var GetTrafficPolicyResponse_DefaultAction = &sGetTrafficPolicyResponse_DefaultAction
-var GetTrafficPolicyResponse_CreatedTimestamp = &sGetTrafficPolicyResponse_CreatedTimestamp
-var GetTrafficPolicyResponse_LastUpdatedTimestamp = &sGetTrafficPolicyResponse_LastUpdatedTimestamp
-
-var ListAddonInstancesRequest = &sListAddonInstancesRequest
-var ListAddonInstancesRequest_NextToken = &sListAddonInstancesRequest_NextToken
-var ListAddonInstancesRequest_PageSize = &sListAddonInstancesRequest_PageSize
-
-var ListAddonInstancesResponse = &sListAddonInstancesResponse
-var ListAddonInstancesResponse_AddonInstances = &sListAddonInstancesResponse_AddonInstances
-var ListAddonInstancesResponse_NextToken = &sListAddonInstancesResponse_NextToken
-
-var ListAddonSubscriptionsRequest = &sListAddonSubscriptionsRequest
-var ListAddonSubscriptionsRequest_NextToken = &sListAddonSubscriptionsRequest_NextToken
-var ListAddonSubscriptionsRequest_PageSize = &sListAddonSubscriptionsRequest_PageSize
-
-var ListAddonSubscriptionsResponse = &sListAddonSubscriptionsResponse
-var ListAddonSubscriptionsResponse_AddonSubscriptions = &sListAddonSubscriptionsResponse_AddonSubscriptions
-var ListAddonSubscriptionsResponse_NextToken = &sListAddonSubscriptionsResponse_NextToken
-
-var ListAddressListImportJobsRequest = &sListAddressListImportJobsRequest
-var ListAddressListImportJobsRequest_AddressListId = &sListAddressListImportJobsRequest_AddressListId
-var ListAddressListImportJobsRequest_NextToken = &sListAddressListImportJobsRequest_NextToken
-var ListAddressListImportJobsRequest_PageSize = &sListAddressListImportJobsRequest_PageSize
-
-var ListAddressListImportJobsResponse = &sListAddressListImportJobsResponse
-var ListAddressListImportJobsResponse_ImportJobs = &sListAddressListImportJobsResponse_ImportJobs
-var ListAddressListImportJobsResponse_NextToken = &sListAddressListImportJobsResponse_NextToken
-
-var ListAddressListsRequest = &sListAddressListsRequest
-var ListAddressListsRequest_NextToken = &sListAddressListsRequest_NextToken
-var ListAddressListsRequest_PageSize = &sListAddressListsRequest_PageSize
-
-var ListAddressListsResponse = &sListAddressListsResponse
-var ListAddressListsResponse_AddressLists = &sListAddressListsResponse_AddressLists
-var ListAddressListsResponse_NextToken = &sListAddressListsResponse_NextToken
-
-var ListArchiveExportsRequest = &sListArchiveExportsRequest
-var ListArchiveExportsRequest_ArchiveId = &sListArchiveExportsRequest_ArchiveId
-var ListArchiveExportsRequest_NextToken = &sListArchiveExportsRequest_NextToken
-var ListArchiveExportsRequest_PageSize = &sListArchiveExportsRequest_PageSize
-
-var ListArchiveExportsResponse = &sListArchiveExportsResponse
-var ListArchiveExportsResponse_Exports = &sListArchiveExportsResponse_Exports
-var ListArchiveExportsResponse_NextToken = &sListArchiveExportsResponse_NextToken
-
-var ListArchiveSearchesRequest = &sListArchiveSearchesRequest
-var ListArchiveSearchesRequest_ArchiveId = &sListArchiveSearchesRequest_ArchiveId
-var ListArchiveSearchesRequest_NextToken = &sListArchiveSearchesRequest_NextToken
-var ListArchiveSearchesRequest_PageSize = &sListArchiveSearchesRequest_PageSize
-
-var ListArchiveSearchesResponse = &sListArchiveSearchesResponse
-var ListArchiveSearchesResponse_Searches = &sListArchiveSearchesResponse_Searches
-var ListArchiveSearchesResponse_NextToken = &sListArchiveSearchesResponse_NextToken
-
-var ListArchivesRequest = &sListArchivesRequest
-var ListArchivesRequest_NextToken = &sListArchivesRequest_NextToken
-var ListArchivesRequest_PageSize = &sListArchivesRequest_PageSize
-
-var ListArchivesResponse = &sListArchivesResponse
-var ListArchivesResponse_Archives = &sListArchivesResponse_Archives
-var ListArchivesResponse_NextToken = &sListArchivesResponse_NextToken
-
-var ListIngressPointsRequest = &sListIngressPointsRequest
-var ListIngressPointsRequest_PageSize = &sListIngressPointsRequest_PageSize
-var ListIngressPointsRequest_NextToken = &sListIngressPointsRequest_NextToken
-
-var ListIngressPointsResponse = &sListIngressPointsResponse
-var ListIngressPointsResponse_IngressPoints = &sListIngressPointsResponse_IngressPoints
-var ListIngressPointsResponse_NextToken = &sListIngressPointsResponse_NextToken
-
-var ListMembersOfAddressListRequest = &sListMembersOfAddressListRequest
-var ListMembersOfAddressListRequest_AddressListId = &sListMembersOfAddressListRequest_AddressListId
-var ListMembersOfAddressListRequest_Filter = &sListMembersOfAddressListRequest_Filter
-var ListMembersOfAddressListRequest_NextToken = &sListMembersOfAddressListRequest_NextToken
-var ListMembersOfAddressListRequest_PageSize = &sListMembersOfAddressListRequest_PageSize
-
-var ListMembersOfAddressListResponse = &sListMembersOfAddressListResponse
-var ListMembersOfAddressListResponse_Addresses = &sListMembersOfAddressListResponse_Addresses
-var ListMembersOfAddressListResponse_NextToken = &sListMembersOfAddressListResponse_NextToken
-
-var ListRelaysRequest = &sListRelaysRequest
-var ListRelaysRequest_PageSize = &sListRelaysRequest_PageSize
-var ListRelaysRequest_NextToken = &sListRelaysRequest_NextToken
-
-var ListRelaysResponse = &sListRelaysResponse
-var ListRelaysResponse_Relays = &sListRelaysResponse_Relays
-var ListRelaysResponse_NextToken = &sListRelaysResponse_NextToken
-
-var ListRuleSetsRequest = &sListRuleSetsRequest
-var ListRuleSetsRequest_NextToken = &sListRuleSetsRequest_NextToken
-var ListRuleSetsRequest_PageSize = &sListRuleSetsRequest_PageSize
-
-var ListRuleSetsResponse = &sListRuleSetsResponse
-var ListRuleSetsResponse_RuleSets = &sListRuleSetsResponse_RuleSets
-var ListRuleSetsResponse_NextToken = &sListRuleSetsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var ListTrafficPoliciesRequest = &sListTrafficPoliciesRequest
-var ListTrafficPoliciesRequest_PageSize = &sListTrafficPoliciesRequest_PageSize
-var ListTrafficPoliciesRequest_NextToken = &sListTrafficPoliciesRequest_NextToken
-
-var ListTrafficPoliciesResponse = &sListTrafficPoliciesResponse
-var ListTrafficPoliciesResponse_TrafficPolicies = &sListTrafficPoliciesResponse_TrafficPolicies
-var ListTrafficPoliciesResponse_NextToken = &sListTrafficPoliciesResponse_NextToken
-
-var RegisterMemberToAddressListRequest = &sRegisterMemberToAddressListRequest
-var RegisterMemberToAddressListRequest_AddressListId = &sRegisterMemberToAddressListRequest_AddressListId
-var RegisterMemberToAddressListRequest_Address = &sRegisterMemberToAddressListRequest_Address
-
-var RegisterMemberToAddressListResponse = &sRegisterMemberToAddressListResponse
-
-var StartAddressListImportJobRequest = &sStartAddressListImportJobRequest
-var StartAddressListImportJobRequest_JobId = &sStartAddressListImportJobRequest_JobId
-
-var StartAddressListImportJobResponse = &sStartAddressListImportJobResponse
-
-var StartArchiveExportRequest = &sStartArchiveExportRequest
-var StartArchiveExportRequest_ArchiveId = &sStartArchiveExportRequest_ArchiveId
-var StartArchiveExportRequest_Filters = &sStartArchiveExportRequest_Filters
-var StartArchiveExportRequest_FromTimestamp = &sStartArchiveExportRequest_FromTimestamp
-var StartArchiveExportRequest_ToTimestamp = &sStartArchiveExportRequest_ToTimestamp
-var StartArchiveExportRequest_MaxResults = &sStartArchiveExportRequest_MaxResults
-var StartArchiveExportRequest_ExportDestinationConfiguration = &sStartArchiveExportRequest_ExportDestinationConfiguration
-var StartArchiveExportRequest_IncludeMetadata = &sStartArchiveExportRequest_IncludeMetadata
-
-var StartArchiveExportResponse = &sStartArchiveExportResponse
-var StartArchiveExportResponse_ExportId = &sStartArchiveExportResponse_ExportId
-
-var StartArchiveSearchRequest = &sStartArchiveSearchRequest
-var StartArchiveSearchRequest_ArchiveId = &sStartArchiveSearchRequest_ArchiveId
-var StartArchiveSearchRequest_Filters = &sStartArchiveSearchRequest_Filters
-var StartArchiveSearchRequest_FromTimestamp = &sStartArchiveSearchRequest_FromTimestamp
-var StartArchiveSearchRequest_ToTimestamp = &sStartArchiveSearchRequest_ToTimestamp
-var StartArchiveSearchRequest_MaxResults = &sStartArchiveSearchRequest_MaxResults
-
-var StartArchiveSearchResponse = &sStartArchiveSearchResponse
-var StartArchiveSearchResponse_SearchId = &sStartArchiveSearchResponse_SearchId
-
-var StopAddressListImportJobRequest = &sStopAddressListImportJobRequest
-var StopAddressListImportJobRequest_JobId = &sStopAddressListImportJobRequest_JobId
-
-var StopAddressListImportJobResponse = &sStopAddressListImportJobResponse
-
-var StopArchiveExportRequest = &sStopArchiveExportRequest
-var StopArchiveExportRequest_ExportId = &sStopArchiveExportRequest_ExportId
-
-var StopArchiveExportResponse = &sStopArchiveExportResponse
-
-var StopArchiveSearchRequest = &sStopArchiveSearchRequest
-var StopArchiveSearchRequest_SearchId = &sStopArchiveSearchRequest_SearchId
-
-var StopArchiveSearchResponse = &sStopArchiveSearchResponse
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateArchiveRequest = &sUpdateArchiveRequest
-var UpdateArchiveRequest_ArchiveId = &sUpdateArchiveRequest_ArchiveId
-var UpdateArchiveRequest_ArchiveName = &sUpdateArchiveRequest_ArchiveName
-var UpdateArchiveRequest_Retention = &sUpdateArchiveRequest_Retention
-
-var UpdateArchiveResponse = &sUpdateArchiveResponse
-
-var UpdateIngressPointRequest = &sUpdateIngressPointRequest
-var UpdateIngressPointRequest_IngressPointId = &sUpdateIngressPointRequest_IngressPointId
-var UpdateIngressPointRequest_IngressPointName = &sUpdateIngressPointRequest_IngressPointName
-var UpdateIngressPointRequest_StatusToUpdate = &sUpdateIngressPointRequest_StatusToUpdate
-var UpdateIngressPointRequest_RuleSetId = &sUpdateIngressPointRequest_RuleSetId
-var UpdateIngressPointRequest_TrafficPolicyId = &sUpdateIngressPointRequest_TrafficPolicyId
-var UpdateIngressPointRequest_IngressPointConfiguration = &sUpdateIngressPointRequest_IngressPointConfiguration
-var UpdateIngressPointRequest_TlsPolicy = &sUpdateIngressPointRequest_TlsPolicy
-
-var UpdateIngressPointResponse = &sUpdateIngressPointResponse
-
-var UpdateRelayRequest = &sUpdateRelayRequest
-var UpdateRelayRequest_RelayId = &sUpdateRelayRequest_RelayId
-var UpdateRelayRequest_RelayName = &sUpdateRelayRequest_RelayName
-var UpdateRelayRequest_ServerName = &sUpdateRelayRequest_ServerName
-var UpdateRelayRequest_ServerPort = &sUpdateRelayRequest_ServerPort
-var UpdateRelayRequest_Authentication = &sUpdateRelayRequest_Authentication
-
-var UpdateRelayResponse = &sUpdateRelayResponse
-
-var UpdateRuleSetRequest = &sUpdateRuleSetRequest
-var UpdateRuleSetRequest_RuleSetId = &sUpdateRuleSetRequest_RuleSetId
-var UpdateRuleSetRequest_RuleSetName = &sUpdateRuleSetRequest_RuleSetName
-var UpdateRuleSetRequest_Rules = &sUpdateRuleSetRequest_Rules
-
-var UpdateRuleSetResponse = &sUpdateRuleSetResponse
-
-var UpdateTrafficPolicyRequest = &sUpdateTrafficPolicyRequest
-var UpdateTrafficPolicyRequest_TrafficPolicyId = &sUpdateTrafficPolicyRequest_TrafficPolicyId
-var UpdateTrafficPolicyRequest_TrafficPolicyName = &sUpdateTrafficPolicyRequest_TrafficPolicyName
-var UpdateTrafficPolicyRequest_PolicyStatements = &sUpdateTrafficPolicyRequest_PolicyStatements
-var UpdateTrafficPolicyRequest_DefaultAction = &sUpdateTrafficPolicyRequest_DefaultAction
-var UpdateTrafficPolicyRequest_MaxMessageSizeBytes = &sUpdateTrafficPolicyRequest_MaxMessageSizeBytes
-
-var UpdateTrafficPolicyResponse = &sUpdateTrafficPolicyResponse
-
-var MailManagerSvc = &smithy.ServiceSchema{Schema: &s_MailManagerSvc, Version: "2023-10-17"}
+var sIAYM = s(&iIAYM, nil, nil, kO, &eIAYM)
+var suade = s(&iuade, nil, nil, kO, &euade)
+var sVZvQ = s(&iVZvQ, nil, nil, kO, &eVZvQ)
+var sX5Kg = s(&iX5Kg, nil, nil, kO, &eX5Kg)
+var si7Wu = s(&ii7Wu, nil, nil, kO, &ei7Wu)
+var su8mt = s(&iu8mt, nil, nil, kO, &eu8mt)
+var sxj09 = s(&ixj09, nil, nil, kO, &exj09)
+var sshsC = s(&ishsC, nil, nil, kO, &eshsC)
+var sg4X7 = s(&ig4X7, nil, nil, kO, &eg4X7)
+var slEGV = s(&ilEGV, nil, nil, kO, &elEGV)
+var sFEzS = s(&iFEzS, nil, nil, kO, &eFEzS)
+var siXxv = s(&iiXxv, nil, nil, kO, &eiXxv)
+var suVVi = s(&iuVVi, nil, nil, kO, &euVVi)
+var sSjZE = s(&iSjZE, nil, nil, kO, &eSjZE)
+var sqYBR = s(&iqYBR, nil, nil, kO, &eqYBR)
+var sa9sL = s(&ia9sL, nil, nil, kO, &ea9sL)
+var sMT4X = s(&iMT4X, nil, nil, kO, &eMT4X)
+var sGCJu = s(&iGCJu, nil, nil, kO, &eGCJu)
+var sFl29 = s(&iFl29, nil, nil, kO, &eFl29)
+var sJv9G = s(&iJv9G, nil, nil, kO, &eJv9G)
+var suJcl = s(&iuJcl, nil, nil, kO, &euJcl)
+var skkai = s(&ikkai, nil, nil, kO, &ekkai)
+var sUnkI = s(&iUnkI, nil, nil, kO, &eUnkI)
+var syKy4 = s(&iyKy4, nil, nil, kO, &eyKy4)
+var shMOv = s(&ihMOv, nil, nil, kO, &ehMOv)
+var s6ni3 = s(&i6ni3, nil, nil, kO, &e6ni3)
+var sSlEX = s(&iSlEX, nil, nil, kO, &eSlEX)
+var s2zUJ = s(&i2zUJ, nil, nil, kO, &e2zUJ)
+var sLnAl = s(&iLnAl, nil, nil, kO, &eLnAl)
+var sRnaS = s(&iRnaS, nil, nil, kO, &eRnaS)
+var sh3LP = s(&ih3LP, nil, nil, kO, &eh3LP)
+var sUaZd = s(&iUaZd, nil, nil, kO, &eUaZd)
+var stloQ = s(&itloQ, nil, nil, kO, &etloQ)
+var sKfEo = s(&iKfEo, nil, nil, kO, &eKfEo)
+var suHb7 = s(&iuHb7, nil, nil, kO, &euHb7)
+var shyZm = s(&ihyZm, nil, nil, kO, &ehyZm)
+var szYou = s(&izYou, nil, nil, kO, &ezYou)
+var s7FOE = s(&i7FOE, nil, nil, kO, &e7FOE)
+var sm66H = s(&im66H, nil, nil, kO, &em66H)
+var sE50Y = s(&iE50Y, nil, nil, kO, &eE50Y)
+var s4n1Y = s(&i4n1Y, nil, nil, kO, &e4n1Y)
+var sQmwa = s(&iQmwa, nil, nil, kO, &eQmwa)
+var sBvGn = s(&iBvGn, nil, nil, kO, &eBvGn)
+var sK9dm = s(&iK9dm, nil, nil, kO, &eK9dm)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sFWFs = s(&iFWFs, nil, nil, kO, &eFWFs)
+var sLPXC = s(&iLPXC, nil, nil, kO, &eLPXC)
+var sWjUz = s(&iWjUz, nil, nil, kO, &eWjUz)
+var sZypA = s(&iZypA, nil, nil, kO, &eZypA)
+var s7HKK = s(&i7HKK, nil, nil, kO, &e7HKK)
+var sxX7W = s(&ixX7W, nil, nil, kO, &exX7W)
+var sqtSB = s(&iqtSB, nil, nil, kO, &eqtSB)
+var sZn1P = s(&iZn1P, nil, nil, kO, &eZn1P)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sirgH = s(&iirgH, nil, nil, kO, &eirgH)
+var syVQO = s(&iyVQO, nil, nil, kO, &eyVQO)
+var sOkko = s(&iOkko, nil, nil, kO, &eOkko)
+var svCIU = s(&ivCIU, nil, nil, kO, &evCIU)
+var sUkdx = s(&iUkdx, nil, nil, kO, &eUkdx)
+var sxMTG = s(&ixMTG, nil, nil, kV, &exMTG)
+var sGJhZ = s(&iGJhZ, &mGJhZ, nil, ke, &eGJhZ)
+var sWVS0 = f("ALLOW", &pUnit, nil, nil, kT, &eWVS0)
+var suvxf = f("DENY", &pUnit, nil, nil, kT, &euvxf)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var sVmEY = s(&iVmEY, &mVmEY, nil, ke, &eVmEY)
+var sR9FW = f("CONTINUE", &pUnit, nil, nil, kT, &eR9FW)
+var s8W3o = f("DROP", &pUnit, nil, nil, kT, &e8W3o)
+var ssnir = s(&isnir, &msnir, nil, kT, &esnir)
+var sxdTw = f("HeaderName", &isSmG, nil, nil, ks, &exdTw)
+var swbz4 = f("HeaderValue", &ikY0n, nil, nil, ks, &ewbz4)
+var s8zzr = s(&i8zzr, &m8zzr, nil, kT, &e8zzr)
+var sybbX = f("AddonInstanceId", &ip0V7, nil, nil, ks, &eybbX)
+var smfDF = f("AddonSubscriptionId", &i1U6D, nil, nil, ks, &emfDF)
+var sKJpJ = f("AddonName", &ieA6v, nil, nil, ks, &eKJpJ)
+var sFgKF = f("AddonInstanceArn", &iCVQ9, nil, nil, ks, &eFgKF)
+var sYsxp = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eYsxp)
+var sCVQ9 = s(&iCVQ9, nil, nil, ks, &eCVQ9)
+var sp0V7 = s(&ip0V7, nil, nil, ks, &ep0V7)
+var sXiLX = s(&iXiLX, &mXiLX, nil, kL, &eXiLX)
+var sierC = f("member", &i8zzr, &m8zzr, nil, kT, &eierC)
+var seA6v = s(&ieA6v, nil, nil, ks, &eeA6v)
+var sRqeD = s(&iRqeD, &mRqeD, nil, kT, &eRqeD)
+var s6M38 = f("AddonSubscriptionId", &i1U6D, nil, nil, ks, &e6M38)
+var sukSU = f("AddonName", &ieA6v, nil, nil, ks, &eukSU)
+var sjjOF = f("AddonSubscriptionArn", &i0dpG, nil, nil, ks, &ejjOF)
+var s1om3 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e1om3)
+var s0dpG = s(&i0dpG, nil, nil, ks, &e0dpG)
+var s1U6D = s(&i1U6D, nil, nil, ks, &e1U6D)
+var s7cps = s(&i7cps, &m7cps, nil, kL, &e7cps)
+var sJG8o = f("member", &iRqeD, &mRqeD, nil, kT, &eJG8o)
+var s39kF = s(&i39kF, nil, &t2, ks, &e39kF)
+var s5FLI = s(&i5FLI, &m5FLI, nil, kT, &e5FLI)
+var sWPxx = f("AddressPrefix", &iLlww, nil, &t3, ks, &eWPxx)
+var sQsg0 = s(&iQsg0, &mQsg0, nil, kT, &eQsg0)
+var siofB = f("AddressListId", &iOXeb, nil, nil, ks, &eiofB)
+var sHyKN = f("AddressListArn", &i8CJG, nil, nil, ks, &eHyKN)
+var stqCT = f("AddressListName", &ik9uv, nil, nil, ks, &etqCT)
+var s9bn3 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e9bn3)
+var s0YKE = f("LastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &e0YKE)
+var s8CJG = s(&i8CJG, nil, nil, ks, &e8CJG)
+var sOXeb = s(&iOXeb, nil, nil, ks, &eOXeb)
+var sk9uv = s(&ik9uv, nil, nil, ks, &ek9uv)
+var scafM = s(&icafM, &mcafM, nil, kL, &ecafM)
+var sJKyn = f("member", &iQsg0, &mQsg0, nil, kT, &eJKyn)
+var sPTen = s(&iPTen, nil, nil, ki, &ePTen)
+var sLlww = s(&iLlww, nil, &t2, ks, &eLlww)
+var sSndH = s(&iSndH, &mSndH, nil, kT, &eSndH)
+var suHB9 = f("Analyzer", &iVLpc, nil, nil, ks, &euHB9)
+var skUw2 = f("ResultField", &ialHZ, nil, nil, ks, &ekUw2)
+var sVLpc = s(&iVLpc, nil, nil, ks, &eVLpc)
+var seM1H = s(&ieM1H, &meM1H, nil, kT, &eeM1H)
+var sc8cM = f("ArchiveId", &iN6KL, nil, nil, ks, &ec8cM)
+var syDu5 = f("ArchiveName", &iEtE5, nil, nil, ks, &eyDu5)
+var sUkxV = f("ArchiveState", &i6Hfs, &m6Hfs, nil, ke, &eUkxV)
+var sXzqR = f("LastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &eXzqR)
+var sn8IZ = s(&in8IZ, &mn8IZ, nil, kT, &en8IZ)
+var sD7Fb = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &eD7Fb)
+var ssWG7 = f("TargetArchive", &iJtWu, nil, nil, ks, &esWG7)
+var sgPRl = s(&igPRl, nil, nil, ks, &egPRl)
+var sL7fc = s(&iL7fc, &mL7fc, nil, ke, &eL7fc)
+var sWLXM = f("HAS_ATTACHMENTS", &pUnit, nil, nil, kT, &eWLXM)
+var sXyvh = s(&iXyvh, &mXyvh, nil, kT, &eXyvh)
+var srbYJ = f("Evaluate", &i67P6, &m67P6, nil, kU, &erbYJ)
+var sHCt8 = f("Operator", &iPzQR, &mPzQR, nil, ke, &eHCt8)
+var sPzQR = s(&iPzQR, &mPzQR, nil, ke, &ePzQR)
+var sChqI = f("IS_TRUE", &pUnit, nil, nil, kT, &eChqI)
+var ssJ4u = f("IS_FALSE", &pUnit, nil, nil, kT, &esJ4u)
+var s67P6 = s(&i67P6, &m67P6, nil, kU, &e67P6)
+var sztFz = f("Attribute", &iL7fc, &mL7fc, nil, ke, &eztFz)
+var svsw8 = s(&ivsw8, nil, nil, ks, &evsw8)
+var svdGU = s(&ivdGU, &mvdGU, nil, kU, &evdGU)
+var sd8oe = f("StringExpression", &iGYHM, &mGYHM, nil, kT, &ed8oe)
+var sZW3r = f("BooleanExpression", &iXyvh, &mXyvh, nil, kT, &eZW3r)
+var sIRmn = s(&iIRmn, &mIRmn, nil, kL, &eIRmn)
+var sV6vV = f("member", &ivdGU, &mvdGU, nil, kU, &eV6vV)
+var sFhI4 = s(&iFhI4, &mFhI4, nil, kT, &eFhI4)
+var spXKE = f("Include", &iIRmn, &mIRmn, nil, kL, &epXKE)
+var sPy4T = f("Unless", &iIRmn, &mIRmn, nil, kL, &ePy4T)
+var sK1DJ = s(&iK1DJ, nil, nil, ks, &eK1DJ)
+var sN6KL = s(&iN6KL, nil, nil, ks, &eN6KL)
+var sEtE5 = s(&iEtE5, nil, nil, ks, &eEtE5)
+var s6S5q = s(&i6S5q, &m6S5q, nil, kU, &e6S5q)
+var slUe6 = f("RetentionPeriod", &igxzN, &mgxzN, nil, ke, &elUe6)
+var seyQm = s(&ieyQm, &meyQm, nil, kL, &eeyQm)
+var smcRW = f("member", &ieM1H, &meM1H, nil, kT, &emcRW)
+var s6Hfs = s(&i6Hfs, &m6Hfs, nil, ke, &e6Hfs)
+var so5U5 = f("ACTIVE", &pUnit, nil, nil, kT, &eo5U5)
+var sXWfD = f("PENDING_DELETION", &pUnit, nil, nil, kT, &eXWfD)
+var sWeUs = s(&iWeUs, &mWeUs, nil, ke, &eWeUs)
+var sB94E = f("TO", &pUnit, nil, nil, kT, &eB94E)
+var sowDY = f("FROM", &pUnit, nil, nil, kT, &eowDY)
+var sx9zE = f("CC", &pUnit, nil, nil, kT, &ex9zE)
+var sBHzn = f("SUBJECT", &pUnit, nil, nil, kT, &eBHzn)
+var sL81o = f("ENVELOPE_TO", &pUnit, nil, nil, kT, &eL81o)
+var sIw1l = f("ENVELOPE_FROM", &pUnit, nil, nil, kT, &eIw1l)
+var sGYHM = s(&iGYHM, &mGYHM, nil, kT, &eGYHM)
+var sTCaa = f("Evaluate", &ivPSo, &mvPSo, nil, kU, &eTCaa)
+var s30DK = f("Operator", &irzTA, &mrzTA, nil, ke, &e30DK)
+var seP5v = f("Values", &iBaxL, &mBaxL, nil, kL, &eeP5v)
+var srzTA = s(&irzTA, &mrzTA, nil, ke, &erzTA)
+var sW90a = f("CONTAINS", &pUnit, nil, nil, kT, &eW90a)
+var svPSo = s(&ivPSo, &mvPSo, nil, kU, &evPSo)
+var sQVpi = f("Attribute", &iWeUs, &mWeUs, nil, ke, &eQVpi)
+var stO9p = s(&itO9p, &mtO9p, nil, kT, &etO9p)
+var sxmdw = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &exmdw)
+var szTEc = f("RoleArn", &iXW48, nil, nil, ks, &ezTEc)
+var sIkAs = f("Sender", &ijfig, nil, &t3, ks, &eIkAs)
+var sJCvO = f("StatusCode", &iQ7cK, nil, nil, ks, &eJCvO)
+var sXZh2 = f("SmtpReplyCode", &i0Uc2, nil, nil, ks, &eXZh2)
+var sXWyP = f("DiagnosticMessage", &ibDjj, nil, &t3, ks, &eXWyP)
+var s9k9n = f("Message", &ieVsJ, nil, &t3, ks, &e9k9n)
+var seVsJ = s(&ieVsJ, nil, &t2, ks, &eeVsJ)
+var s4Fbv = s(&i4Fbv, nil, &t2, ks, &e4Fbv)
+var srXRE = s(&irXRE, &mrXRE, &t4, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var sCU9h = s(&iCU9h, nil, &t2, ks, &eCU9h)
+var swC2r = s(&iwC2r, &mwC2r, nil, kT, &ewC2r)
+var sTmWt = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &eTmWt)
+var s8DNT = f("MailboxArn", &iJtWu, nil, nil, ks, &e8DNT)
+var s88iT = f("RoleArn", &iXW48, nil, nil, ks, &e88iT)
+var slMbZ = s(&ilMbZ, &mlMbZ, nil, kT, &elMbZ)
+var sLk7G = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &eLk7G)
+var sAyiq = f("ApplicationId", &iCuLH, nil, nil, ks, &eAyiq)
+var szsmJ = f("IndexId", &iK524, nil, nil, ks, &ezsmJ)
+var sd50m = f("RoleArn", &iXW48, nil, nil, ks, &ed50m)
+var sbDjj = s(&ibDjj, nil, &t2, ks, &ebDjj)
+var sqFLW = s(&iqFLW, nil, nil, kT, &eqFLW)
+var sjfig = s(&ijfig, nil, &t2, ks, &ejfig)
+var sfT1S = s(&ifT1S, &mfT1S, nil, kL, &efT1S)
+var sWTjo = f("member", &pString, nil, nil, ks, &eWTjo)
+var sP1cN = s(&iP1cN, &mP1cN, nil, kT, &eP1cN)
+var sjlC6 = f("Helo", &pString, nil, nil, ks, &ejlC6)
+var sBhxb = f("From", &pString, nil, nil, ks, &eBhxb)
+var sS1xQ = f("To", &i8AwC, &m8AwC, nil, kL, &eS1xQ)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sYWJV = s(&iYWJV, &mYWJV, nil, kU, &eYWJV)
+var sTXZ5 = f("S3", &iP8TD, &mP8TD, nil, kT, &eTXZ5)
+var swqvF = s(&iwqvF, nil, nil, ks, &ewqvF)
+var s8T18 = s(&i8T18, nil, nil, ki, &e8T18)
+var sOnxu = s(&iOnxu, &mOnxu, nil, ke, &eOnxu)
+var sWJsw = f("QUEUED", &pUnit, nil, nil, kT, &eWJsw)
+var sbwHW = f("PREPROCESSING", &pUnit, nil, nil, kT, &ebwHW)
+var sd1OH = f("PROCESSING", &pUnit, nil, nil, kT, &ed1OH)
+var si70n = f("COMPLETED", &pUnit, nil, nil, kT, &ei70n)
+var sNsFQ = f("FAILED", &pUnit, nil, nil, kT, &eNsFQ)
+var sjU6I = f("CANCELLED", &pUnit, nil, nil, kT, &ejU6I)
+var s4HPT = s(&i4HPT, &m4HPT, nil, kT, &e4HPT)
+var stY0N = f("SubmissionTimestamp", &pTimestamp, nil, nil, kt, &etY0N)
+var sHPh9 = f("CompletionTimestamp", &pTimestamp, nil, nil, kt, &eHPh9)
+var stP5f = f("State", &iOnxu, &mOnxu, nil, ke, &etP5f)
+var sDMt9 = f("ErrorMessage", &iuPT3, nil, nil, ks, &eDMt9)
+var s9aKY = s(&i9aKY, &m9aKY, nil, kT, &e9aKY)
+var sdfj5 = f("ExportId", &iwqvF, nil, nil, ks, &edfj5)
+var sJe0u = f("Status", &i4HPT, &m4HPT, nil, kT, &eJe0u)
+var szHdR = s(&izHdR, &mzHdR, nil, kL, &ezHdR)
+var sOG0R = f("member", &i9aKY, &m9aKY, nil, kT, &eOG0R)
+var ssSmG = s(&isSmG, nil, nil, ks, &esSmG)
+var skY0n = s(&ikY0n, nil, nil, ks, &ekY0n)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var sh5E8 = s(&ih5E8, nil, nil, ks, &eh5E8)
+var sYAbR = s(&iYAbR, &mYAbR, nil, kT, &eYAbR)
+var spOWp = f("ImportDataType", &iCxa3, &mCxa3, nil, ke, &epOWp)
+var sCxa3 = s(&iCxa3, &mCxa3, nil, ke, &eCxa3)
+var sFfEb = f("CSV", &pUnit, nil, nil, kT, &eFfEb)
+var sKv5i = f("JSON", &pUnit, nil, nil, kT, &eKv5i)
+var sdilA = s(&idilA, &mdilA, nil, kT, &edilA)
+var sFjae = f("JobId", &i00Ac, nil, nil, ks, &eFjae)
+var sV5lE = f("Name", &iz9PM, nil, nil, ks, &eV5lE)
+var swYqo = f("Status", &iTn4D, &mTn4D, nil, ke, &ewYqo)
+var s9HdV = f("PreSignedUrl", &i0Z7O, nil, &t3, ks, &e9HdV)
+var snvSW = f("ImportedItemsCount", &iFsqd, nil, nil, ki, &envSW)
+var sGrbV = f("FailedItemsCount", &iFsqd, nil, nil, ki, &eGrbV)
+var sUmEB = f("ImportDataFormat", &iYAbR, &mYAbR, nil, kT, &eUmEB)
+var sF558 = f("AddressListId", &iOXeb, nil, nil, ks, &eF558)
+var sV6DS = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eV6DS)
+var sWxHI = f("StartTimestamp", &pTimestamp, nil, nil, kt, &eWxHI)
+var slQd9 = f("CompletedTimestamp", &pTimestamp, nil, nil, kt, &elQd9)
+var sBgnn = f("Error", &iuPT3, nil, nil, ks, &eBgnn)
+var sHtaR = s(&iHtaR, &mHtaR, nil, kL, &eHtaR)
+var s4FOg = f("member", &idilA, &mdilA, nil, kT, &e4FOg)
+var sTn4D = s(&iTn4D, &mTn4D, nil, ke, &eTn4D)
+var s1FGS = f("CREATED", &pUnit, nil, nil, kT, &e1FGS)
+var sX6Tn = f("PROCESSING", &pUnit, nil, nil, kT, &eX6Tn)
+var sKsln = f("COMPLETED", &pUnit, nil, nil, kT, &eKsln)
+var sPmlF = f("FAILED", &pUnit, nil, nil, kT, &ePmlF)
+var sZPUH = f("STOPPED", &pUnit, nil, nil, kT, &eZPUH)
+var s69AW = s(&i69AW, &m69AW, nil, kL, &e69AW)
+var s0sCe = f("member", &i8CJG, nil, nil, ks, &e0sCe)
+var svHUx = s(&ivHUx, &mvHUx, nil, ke, &evHUx)
+var sgx6x = f("RECIPIENT", &pUnit, nil, nil, kT, &egx6x)
+var si8bE = s(&ii8bE, &mi8bE, nil, kT, &ei8bE)
+var slIdB = f("Analyzer", &iVLpc, nil, nil, ks, &elIdB)
+var sEnIq = f("ResultField", &ialHZ, nil, nil, ks, &eEnIq)
+var s1IgP = s(&i1IgP, &m1IgP, nil, kT, &e1IgP)
+var sRbI0 = f("Evaluate", &iGeCz, &mGeCz, nil, kU, &eRbI0)
+var sJkGa = f("Operator", &iJjFc, &mJjFc, nil, ke, &eJkGa)
+var sJjFc = s(&iJjFc, &mJjFc, nil, ke, &eJjFc)
+var svZvW = f("IS_TRUE", &pUnit, nil, nil, kT, &evZvW)
+var sevZG = f("IS_FALSE", &pUnit, nil, nil, kT, &eevZG)
+var sGeCz = s(&iGeCz, &mGeCz, nil, kU, &eGeCz)
+var sU5G2 = f("Analysis", &ii8bE, &mi8bE, nil, kT, &eU5G2)
+var sIkLn = f("IsInAddressList", &i4wiu, &m4wiu, nil, kT, &eIkLn)
+var srsuh = s(&irsuh, &mrsuh, nil, ke, &ersuh)
+var sJ4fe = f("CIDR_MATCHES", &pUnit, nil, nil, kT, &eJ4fe)
+var s1Iwk = f("NOT_CIDR_MATCHES", &pUnit, nil, nil, kT, &e1Iwk)
+var sXQYp = s(&iXQYp, &mXQYp, nil, kU, &eXQYp)
+var stKFK = f("Attribute", &iRIHo, &mRIHo, nil, ke, &etKFK)
+var sRIHo = s(&iRIHo, &mRIHo, nil, ke, &eRIHo)
+var s75ss = f("SENDER_IP", &pUnit, nil, nil, kT, &e75ss)
+var siYcn = s(&iiYcn, &miYcn, nil, kT, &eiYcn)
+var szgD2 = f("Evaluate", &iXQYp, &mXQYp, nil, kU, &ezgD2)
+var sRGGJ = f("Operator", &irsuh, &mrsuh, nil, ke, &eRGGJ)
+var sgko2 = f("Values", &i17o9, &m17o9, nil, kL, &egko2)
+var sKaxA = s(&iKaxA, &mKaxA, nil, ke, &eKaxA)
+var s9yYX = f("SENDER_IPV6", &pUnit, nil, nil, kT, &e9yYX)
+var sdmj1 = s(&idmj1, &mdmj1, nil, kT, &edmj1)
+var sqM05 = f("Evaluate", &itmxC, &mtmxC, nil, kU, &eqM05)
+var sVK1u = f("Operator", &irsuh, &mrsuh, nil, ke, &eVK1u)
+var sJzC1 = f("Values", &iw2y9, &mw2y9, nil, kL, &eJzC1)
+var stmxC = s(&itmxC, &mtmxC, nil, kU, &etmxC)
+var sNBIu = f("Attribute", &iKaxA, &mKaxA, nil, ke, &eNBIu)
+var s4wiu = s(&i4wiu, &m4wiu, nil, kT, &e4wiu)
+var sAxqH = f("Attribute", &ivHUx, &mvHUx, nil, ke, &eAxqH)
+var sB853 = f("AddressLists", &i69AW, &m69AW, nil, kL, &eB853)
+var sqekW = s(&iqekW, &mqekW, nil, kT, &eqekW)
+var sNSFe = f("IngressPointName", &iN7pq, nil, nil, ks, &eNSFe)
+var sFYlL = f("IngressPointId", &i66N8, nil, nil, ks, &eFYlL)
+var sNym3 = f("Status", &iZQJJ, &mZQJJ, nil, ke, &eNym3)
+var scOET = f("Type", &iuO4m, &muO4m, nil, ke, &ecOET)
+var sBrFj = f("ARecord", &iFTuc, nil, nil, ks, &eBrFj)
+var sFTuc = s(&iFTuc, nil, nil, ks, &eFTuc)
+var srwOy = s(&irwOy, nil, nil, ks, &erwOy)
+var sEARB = s(&iEARB, &mEARB, nil, kT, &eEARB)
+var sqClp = f("IngressPointPasswordConfiguration", &iJLr9, &mJLr9, nil, kT, &eqClp)
+var so7Pq = f("SecretArn", &iyanT, nil, nil, ks, &eo7Pq)
+var sdjUb = f("TlsAuthConfiguration", &iDzNX, &mDzNX, nil, kT, &edjUb)
+var s1IOg = s(&i1IOg, &m1IOg, nil, kU, &e1IOg)
+var s7GLf = f("SmtpPassword", &i6suo, nil, &t3, ks, &e7GLf)
+var sUezY = f("SecretArn", &iyanT, nil, nil, ks, &eUezY)
+var s5Uj7 = f("TlsAuthConfiguration", &iDzNX, &mDzNX, nil, kT, &e5Uj7)
+var s66N8 = s(&i66N8, nil, nil, ks, &e66N8)
+var sN7pq = s(&iN7pq, nil, nil, ks, &eN7pq)
+var sJLr9 = s(&iJLr9, &mJLr9, nil, kT, &eJLr9)
+var shIC9 = f("SmtpPasswordVersion", &pString, nil, nil, ks, &ehIC9)
+var sowZH = f("PreviousSmtpPasswordVersion", &pString, nil, nil, ks, &eowZH)
+var sTyHV = f("PreviousSmtpPasswordExpiryTimestamp", &pTimestamp, nil, nil, kt, &eTyHV)
+var sPyun = s(&iPyun, &mPyun, nil, kL, &ePyun)
+var spZKg = f("member", &iqekW, &mqekW, nil, kT, &epZKg)
+var sZQJJ = s(&iZQJJ, &mZQJJ, nil, ke, &eZQJJ)
+var sDnGP = f("PROVISIONING", &pUnit, nil, nil, kT, &eDnGP)
+var sDZwv = f("DEPROVISIONING", &pUnit, nil, nil, kT, &eDZwv)
+var sNhaA = f("UPDATING", &pUnit, nil, nil, kT, &eNhaA)
+var sGcYI = f("ACTIVE", &pUnit, nil, nil, kT, &eGcYI)
+var sAsy5 = f("CLOSED", &pUnit, nil, nil, kT, &eAsy5)
+var sfMuu = f("FAILED", &pUnit, nil, nil, kT, &efMuu)
+var skjSx = f("ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST", &pUnit, nil, nil, kT, &ekjSx)
+var sxBnW = s(&ixBnW, &mxBnW, nil, ke, &exBnW)
+var s5ED2 = f("ACTIVE", &pUnit, nil, nil, kT, &e5ED2)
+var sL951 = f("CLOSED", &pUnit, nil, nil, kT, &eL951)
+var suO4m = s(&iuO4m, &muO4m, nil, ke, &euO4m)
+var s4lfe = f("OPEN", &pUnit, nil, nil, kT, &e4lfe)
+var sKfQu = f("AUTH", &pUnit, nil, nil, kT, &eKfQu)
+var suCJf = f("MTLS", &pUnit, nil, nil, kT, &euCJf)
+var snm20 = s(&inm20, &mnm20, nil, ke, &enm20)
+var suhvC = f("RECIPIENT", &pUnit, nil, nil, kT, &euhvC)
+var sarR5 = s(&iarR5, &marR5, nil, kT, &earR5)
+var sIyXa = f("Evaluate", &i4UqV, &m4UqV, nil, kU, &eIyXa)
+var sRAdf = f("Operator", &igIGo, &mgIGo, nil, ke, &eRAdf)
+var seOmu = f("Values", &i8AwC, &m8AwC, nil, kL, &eeOmu)
+var sgIGo = s(&igIGo, &mgIGo, nil, ke, &egIGo)
+var se7FH = f("EQUALS", &pUnit, nil, nil, kT, &ee7FH)
+var sog5A = f("NOT_EQUALS", &pUnit, nil, nil, kT, &eog5A)
+var sdMxG = f("STARTS_WITH", &pUnit, nil, nil, kT, &edMxG)
+var spXWn = f("ENDS_WITH", &pUnit, nil, nil, kT, &epXWn)
+var sQew0 = f("CONTAINS", &pUnit, nil, nil, kT, &eQew0)
+var s4UqV = s(&i4UqV, &m4UqV, nil, kU, &e4UqV)
+var s9W1R = f("Attribute", &inm20, &mnm20, nil, ke, &e9W1R)
+var syQM4 = f("Analysis", &ii8bE, &mi8bE, nil, kT, &eyQM4)
+var svp4U = s(&ivp4U, &mvp4U, nil, ke, &evp4U)
+var sqHMy = f("TLS_PROTOCOL", &pUnit, nil, nil, kT, &eqHMy)
+var sMy5A = s(&iMy5A, &mMy5A, nil, ke, &eMy5A)
+var soDm4 = f("TLS1_2", &pUnit, nil, nil, kT, &eoDm4)
+var sUsaQ = f("TLS1_3", &pUnit, nil, nil, kT, &eUsaQ)
+var snPSb = s(&inPSb, &mnPSb, nil, kT, &enPSb)
+var sicyx = f("Evaluate", &iMGKi, &mMGKi, nil, kU, &eicyx)
+var sP8GQ = f("Operator", &ijyQK, &mjyQK, nil, ke, &eP8GQ)
+var sibp9 = f("Value", &iMy5A, &mMy5A, nil, ke, &eibp9)
+var sjyQK = s(&ijyQK, &mjyQK, nil, ke, &ejyQK)
+var sp9AB = f("MINIMUM_TLS_VERSION", &pUnit, nil, nil, kT, &ep9AB)
+var sOL4w = f("IS", &pUnit, nil, nil, kT, &eOL4w)
+var sMGKi = s(&iMGKi, &mMGKi, nil, kU, &eMGKi)
+var sWR2f = f("Attribute", &ivp4U, &mvp4U, nil, ke, &eWR2f)
+var sw18q = s(&iw18q, &mw18q, nil, kT, &ew18q)
+var syr6q = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &eyr6q)
+var sKVOA = f("FunctionArn", &iooAp, nil, nil, ks, &eKVOA)
+var sDX2N = f("InvocationType", &iklId, &mklId, nil, ke, &eDX2N)
+var sASDt = f("RoleArn", &iXW48, nil, nil, ks, &eASDt)
+var sH12v = f("RetryTimeMinutes", &iJUuW, nil, nil, ki, &eH12v)
+var spg7S = s(&ipg7S, &mpg7S, nil, ke, &epg7S)
+var sxWyE = f("IPV4", &pUnit, nil, nil, kT, &exWyE)
+var s8RdT = f("DUAL_STACK", &pUnit, nil, nil, kT, &e8RdT)
+var se4Ro = s(&ie4Ro, nil, nil, ks, &ee4Ro)
+var s17o9 = s(&i17o9, &m17o9, nil, kL, &e17o9)
+var sNyGE = f("member", &ie4Ro, nil, nil, ks, &eNyGE)
+var szukT = s(&izukT, nil, nil, ks, &ezukT)
+var sw2y9 = s(&iw2y9, &mw2y9, nil, kL, &ew2y9)
+var saZaf = f("member", &izukT, nil, nil, ks, &eaZaf)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var sFsqd = s(&iFsqd, nil, nil, ki, &eFsqd)
+var sz9PM = s(&iz9PM, nil, nil, ks, &ez9PM)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var sooAp = s(&iooAp, nil, nil, ks, &eooAp)
+var sklId = s(&iklId, &mklId, nil, ke, &eklId)
+var sVHdT = f("EVENT", &pUnit, nil, nil, kT, &eVHdT)
+var szmQZ = f("REQUEST_RESPONSE", &pUnit, nil, nil, kT, &ezmQZ)
+var sJUuW = s(&iJUuW, nil, nil, ki, &eJUuW)
+var svHUm = s(&ivHUm, &mvHUm, nil, ke, &evHUm)
+var svGtC = f("REPLACE", &pUnit, nil, nil, kT, &evGtC)
+var sNziK = f("PRESERVE", &pUnit, nil, nil, kT, &eNziK)
+var sEqnl = s(&iEqnl, nil, nil, ki, &eEqnl)
+var sz7KD = s(&iz7KD, &mz7KD, nil, kT, &ez7KD)
+var sS8lj = f("Text", &pString, nil, nil, ks, &eS8lj)
+var sYQIc = f("Html", &pString, nil, nil, ks, &eYQIc)
+var s2ZPb = f("MessageMalformed", &pBoolean, nil, nil, kz, &e2ZPb)
+var sfr1t = s(&ifr1t, &mfr1t, nil, kT, &efr1t)
+var sLFIx = f("Timestamp", &pTimestamp, nil, nil, kt, &eLFIx)
+var sfK6z = f("IngressPointId", &i66N8, nil, nil, ks, &efK6z)
+var sP3Gm = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &eP3Gm)
+var sPBGd = f("RuleSetId", &iuws8, nil, nil, ks, &ePBGd)
+var sqqIk = f("SenderHostname", &pString, nil, nil, ks, &eqqIk)
+var s4Js1 = f("SenderIpAddress", &iI2aB, nil, &t3, ks, &e4Js1)
+var smN4v = f("TlsCipherSuite", &pString, nil, nil, ks, &emN4v)
+var sx6Ny = f("TlsProtocol", &pString, nil, nil, ks, &ex6Ny)
+var sncyf = f("SendingMethod", &pString, nil, nil, ks, &encyf)
+var sC4F5 = f("SourceIdentity", &pString, nil, nil, ks, &eC4F5)
+var swxoW = f("SendingPool", &pString, nil, nil, ks, &ewxoW)
+var s4fKn = f("ConfigurationSet", &pString, nil, nil, ks, &e4fKn)
+var sxubQ = f("SourceArn", &pString, nil, nil, ks, &exubQ)
+var ssCQl = s(&isCQl, nil, nil, ks, &esCQl)
+var sJtWu = s(&iJtWu, nil, nil, ks, &eJtWu)
+var sEyg1 = s(&iEyg1, &mEyg1, nil, kU, &eEyg1)
+var sQ5Sm = f("PublicNetworkConfiguration", &iqw2T, &mqw2T, nil, kT, &eQ5Sm)
+var s4khV = f("PrivateNetworkConfiguration", &il1zQ, &ml1zQ, nil, kT, &e4khV)
+var sEIz7 = s(&iEIz7, nil, nil, kT, &eEIz7)
+var s8Rgu = s(&i8Rgu, nil, nil, ki, &e8Rgu)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sW8wb = s(&iW8wb, &mW8wb, nil, kU, &eW8wb)
+var sPmJ9 = f("StringExpression", &iarR5, &marR5, nil, kT, &ePmJ9)
+var sUtcD = f("IpExpression", &iiYcn, &miYcn, nil, kT, &eUtcD)
+var sxvBk = f("Ipv6Expression", &idmj1, &mdmj1, nil, kT, &exvBk)
+var s5OJL = f("TlsExpression", &inPSb, &mnPSb, nil, kT, &e5OJL)
+var slEXV = f("BooleanExpression", &i1IgP, &m1IgP, nil, kT, &elEXV)
+var sL5M5 = s(&iL5M5, &mL5M5, nil, kL, &eL5M5)
+var sOAzE = f("member", &iW8wb, &mW8wb, nil, kU, &eOAzE)
+var spbw2 = s(&ipbw2, &mpbw2, nil, kT, &epbw2)
+var sBVgl = f("Conditions", &iL5M5, &mL5M5, nil, kL, &eBVgl)
+var s84MX = f("Action", &iGJhZ, &mGJhZ, nil, ke, &e84MX)
+var sACtP = s(&iACtP, &mACtP, nil, kL, &eACtP)
+var sloCk = f("member", &ipbw2, &mpbw2, nil, kT, &eloCk)
+var s0Z7O = s(&i0Z7O, nil, &t2, ks, &e0Z7O)
+var sl1zQ = s(&il1zQ, &ml1zQ, nil, kT, &el1zQ)
+var sCMCt = f("VpcEndpointId", &iFV0Q, nil, nil, ks, &eCMCt)
+var sqw2T = s(&iqw2T, &mqw2T, nil, kT, &eqw2T)
+var szut1 = f("IpType", &ipg7S, &mpg7S, nil, ke, &ezut1)
+var sCuLH = s(&iCuLH, nil, nil, ks, &eCuLH)
+var sK524 = s(&iK524, nil, nil, ks, &eK524)
+var sNxBt = s(&iNxBt, &mNxBt, nil, kL, &eNxBt)
+var st4r6 = f("member", &ijfig, nil, &t3, ks, &et4r6)
+var sqYb7 = s(&iqYb7, &mqYb7, nil, kT, &eqYb7)
+var s3OP6 = f("RelayId", &iotEA, nil, nil, ks, &e3OP6)
+var seI13 = f("RelayName", &ijiTj, nil, nil, ks, &eeI13)
+var sToBv = f("LastModifiedTimestamp", &pTimestamp, nil, nil, kt, &eToBv)
+var swHfQ = s(&iwHfQ, &mwHfQ, nil, kT, &ewHfQ)
+var s5Gm0 = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &e5Gm0)
+var sk4HC = f("Relay", &ih5E8, nil, nil, ks, &ek4HC)
+var sprTk = f("MailFrom", &ivHUm, &mvHUm, nil, ke, &eprTk)
+var sJe6V = s(&iJe6V, nil, nil, ks, &eJe6V)
+var s57Cw = s(&i57Cw, &m57Cw, nil, kU, &e57Cw)
+var s1weR = f("SecretArn", &iyanT, nil, nil, ks, &e1weR)
+var sB5Bf = f("NoAuthentication", &iEIz7, nil, nil, kT, &eB5Bf)
+var sotEA = s(&iotEA, nil, nil, ks, &eotEA)
+var sjiTj = s(&ijiTj, nil, nil, ks, &ejiTj)
+var sNreH = s(&iNreH, &mNreH, nil, kL, &eNreH)
+var sPjFB = f("member", &iqYb7, &mqYb7, nil, kT, &ePjFB)
+var sSpc9 = s(&iSpc9, nil, nil, ks, &eSpc9)
+var skTHE = s(&ikTHE, nil, nil, ki, &ekTHE)
+var sSs62 = s(&iSs62, &mSs62, nil, kT, &eSs62)
+var s9Tkd = f("ReplaceWith", &iNxBt, &mNxBt, nil, kL, &e9Tkd)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var salHZ = s(&ialHZ, nil, nil, ks, &ealHZ)
+var sgxzN = s(&igxzN, &mgxzN, nil, ke, &egxzN)
+var sZI7T = f("THREE_MONTHS", &pUnit, nil, nil, kT, &eZI7T)
+var sQlUu = f("SIX_MONTHS", &pUnit, nil, nil, kT, &eQlUu)
+var sna8v = f("NINE_MONTHS", &pUnit, nil, nil, kT, &ena8v)
+var sTMph = f("ONE_YEAR", &pUnit, nil, nil, kT, &eTMph)
+var s21pd = f("EIGHTEEN_MONTHS", &pUnit, nil, nil, kT, &e21pd)
+var sD0vq = f("TWO_YEARS", &pUnit, nil, nil, kT, &eD0vq)
+var sCHIu = f("THIRTY_MONTHS", &pUnit, nil, nil, kT, &eCHIu)
+var s8JyT = f("THREE_YEARS", &pUnit, nil, nil, kT, &e8JyT)
+var sGhxJ = f("FOUR_YEARS", &pUnit, nil, nil, kT, &eGhxJ)
+var sUGMj = f("FIVE_YEARS", &pUnit, nil, nil, kT, &eUGMj)
+var svFGa = f("SIX_YEARS", &pUnit, nil, nil, kT, &evFGa)
+var szr1Z = f("SEVEN_YEARS", &pUnit, nil, nil, kT, &ezr1Z)
+var sM3Nb = f("EIGHT_YEARS", &pUnit, nil, nil, kT, &eM3Nb)
+var skFx5 = f("NINE_YEARS", &pUnit, nil, nil, kT, &ekFx5)
+var sLONa = f("TEN_YEARS", &pUnit, nil, nil, kT, &eLONa)
+var s36pB = f("PERMANENT", &pUnit, nil, nil, kT, &e36pB)
+var s31yq = s(&i31yq, &m31yq, nil, kT, &e31yq)
+var soLez = f("ArchivedMessageId", &ivsw8, nil, nil, ks, &eoLez)
+var saZwB = f("ReceivedTimestamp", &pTimestamp, nil, nil, kt, &eaZwB)
+var s3s3p = f("Date", &pString, nil, nil, ks, &e3s3p)
+var s7bYL = f("To", &pString, nil, nil, ks, &e7bYL)
+var sMosw = f("From", &pString, nil, nil, ks, &eMosw)
+var s20Fz = f("Cc", &pString, nil, nil, ks, &e20Fz)
+var sG9jM = f("Subject", &pString, nil, nil, ks, &eG9jM)
+var sllI7 = f("MessageId", &pString, nil, nil, ks, &ellI7)
+var sXmRt = f("HasAttachments", &pBoolean, nil, nil, kz, &eXmRt)
+var s6GNQ = f("ReceivedHeaders", &ifT1S, &mfT1S, nil, kL, &e6GNQ)
+var sn4tD = f("InReplyTo", &pString, nil, nil, ks, &en4tD)
+var stVNV = f("XMailer", &pString, nil, nil, ks, &etVNV)
+var s6J7A = f("XOriginalMailer", &pString, nil, nil, ks, &e6J7A)
+var sVqNs = f("XPriority", &pString, nil, nil, ks, &eVqNs)
+var sH0iE = f("IngressPointId", &i66N8, nil, nil, ks, &eH0iE)
+var sY8X0 = f("SenderHostname", &pString, nil, nil, ks, &eY8X0)
+var sHrxq = f("SenderIpAddress", &iI2aB, nil, &t3, ks, &eHrxq)
+var sIXld = f("Envelope", &iP1cN, &mP1cN, nil, kT, &eIXld)
+var sD2mU = f("SourceArn", &pString, nil, nil, ks, &eD2mU)
+var sVAmF = s(&iVAmF, &mVAmF, nil, kL, &eVAmF)
+var sdfNN = f("member", &i31yq, &m31yq, nil, kT, &edfNN)
+var sBU3s = s(&iBU3s, &mBU3s, nil, kT, &eBU3s)
+var sdgt1 = f("Name", &iTzsn, nil, nil, ks, &edgt1)
+var srxey = f("Conditions", &i0U1S, &m0U1S, nil, kL, &erxey)
+var sa5oL = f("Unless", &i0U1S, &m0U1S, nil, kL, &ea5oL)
+var sbYgE = f("Actions", &ir294, &mr294, nil, kL, &ebYgE)
+var sDHEE = s(&iDHEE, &mDHEE, nil, kU, &eDHEE)
+var sFaFX = f("Drop", &iqFLW, nil, nil, kT, &eFaFX)
+var s9BiR = f("Relay", &iwHfQ, &mwHfQ, nil, kT, &e9BiR)
+var slzoy = f("Archive", &in8IZ, &mn8IZ, nil, kT, &elzoy)
+var sPjbl = f("WriteToS3", &ikPFE, &mkPFE, nil, kT, &ePjbl)
+var s7GyA = f("Send", &izmYf, &mzmYf, nil, kT, &e7GyA)
+var sNS73 = f("AddHeader", &isnir, &msnir, nil, kT, &eNS73)
+var saQQe = f("ReplaceRecipient", &iSs62, &mSs62, nil, kT, &eaQQe)
+var sHj2O = f("DeliverToMailbox", &iwC2r, &mwC2r, nil, kT, &eHj2O)
+var so7cs = f("DeliverToQBusiness", &ilMbZ, &mlMbZ, nil, kT, &eo7cs)
+var sdufI = f("PublishToSns", &iavsC, &mavsC, nil, kT, &edufI)
+var sW4C0 = f("Bounce", &itO9p, &mtO9p, nil, kT, &eW4C0)
+var sAN0c = f("InvokeLambda", &iw18q, &mw18q, nil, kT, &eAN0c)
+var sr294 = s(&ir294, &mr294, nil, kL, &er294)
+var s8jhX = f("member", &iDHEE, &mDHEE, nil, kU, &e8jhX)
+var s5Mar = s(&i5Mar, &m5Mar, nil, kL, &e5Mar)
+var sHrpr = f("member", &i8CJG, nil, nil, ks, &eHrpr)
+var s5ZFb = s(&i5ZFb, &m5ZFb, nil, ke, &e5ZFb)
+var sN8Rw = f("RECIPIENT", &pUnit, nil, nil, kT, &eN8Rw)
+var sCUfH = f("MAIL_FROM", &pUnit, nil, nil, kT, &eCUfH)
+var s9Z2m = f("SENDER", &pUnit, nil, nil, kT, &e9Z2m)
+var scyux = f("FROM", &pUnit, nil, nil, kT, &ecyux)
+var sgPua = f("TO", &pUnit, nil, nil, kT, &egPua)
+var slWmz = f("CC", &pUnit, nil, nil, kT, &elWmz)
+var sEzIn = s(&iEzIn, &mEzIn, nil, ke, &eEzIn)
+var sTQfn = f("READ_RECEIPT_REQUESTED", &pUnit, nil, nil, kT, &eTQfn)
+var sPRI4 = f("TLS", &pUnit, nil, nil, kT, &ePRI4)
+var s79jq = f("TLS_WRAPPED", &pUnit, nil, nil, kT, &e79jq)
+var s1HR6 = s(&i1HR6, &m1HR6, nil, kT, &e1HR6)
+var sLMSI = f("Evaluate", &iiglX, &miglX, nil, kU, &eLMSI)
+var ssSE6 = f("Operator", &if2Pn, &mf2Pn, nil, ke, &esSE6)
+var sf2Pn = s(&if2Pn, &mf2Pn, nil, ke, &ef2Pn)
+var s6bkG = f("IS_TRUE", &pUnit, nil, nil, kT, &e6bkG)
+var sjiQl = f("IS_FALSE", &pUnit, nil, nil, kT, &ejiQl)
+var siglX = s(&iiglX, &miglX, nil, kU, &eiglX)
+var sgMVY = f("Attribute", &iEzIn, &mEzIn, nil, ke, &egMVY)
+var sE2zC = f("Analysis", &iSndH, &mSndH, nil, kT, &eE2zC)
+var sFg7s = f("IsInAddressList", &itnis, &mtnis, nil, kT, &eFg7s)
+var sXX5B = s(&iXX5B, &mXX5B, nil, ke, &eXX5B)
+var sN0EA = f("CN", &pUnit, nil, nil, kT, &eN0EA)
+var sbAGi = f("SAN_RFC822_NAME", &pUnit, nil, nil, kT, &ebAGi)
+var sWWMF = f("SAN_DNS_NAME", &pUnit, nil, nil, kT, &eWWMF)
+var smCIR = f("SAN_DIRECTORY_NAME", &pUnit, nil, nil, kT, &emCIR)
+var spNFQ = f("SAN_UNIFORM_RESOURCE_IDENTIFIER", &pUnit, nil, nil, kT, &epNFQ)
+var smt30 = f("SAN_IP_ADDRESS", &pUnit, nil, nil, kT, &emt30)
+var sUO3E = f("SAN_REGISTERED_ID", &pUnit, nil, nil, kT, &eUO3E)
+var sakUY = f("SERIAL_NUMBER", &pUnit, nil, nil, kT, &eakUY)
+var sVWnV = s(&iVWnV, &mVWnV, nil, kU, &eVWnV)
+var sqQTM = f("BooleanExpression", &i1HR6, &m1HR6, nil, kT, &eqQTM)
+var sR5em = f("StringExpression", &iQALp, &mQALp, nil, kT, &eR5em)
+var s5dvB = f("NumberExpression", &idcQl, &mdcQl, nil, kT, &e5dvB)
+var slQrc = f("IpExpression", &idQMe, &mdQMe, nil, kT, &elQrc)
+var sgxMz = f("VerdictExpression", &iK1RG, &mK1RG, nil, kT, &egxMz)
+var syEM8 = f("DmarcExpression", &i57e0, &m57e0, nil, kT, &eyEM8)
+var s0U1S = s(&i0U1S, &m0U1S, nil, kL, &e0U1S)
+var sgWLP = f("member", &iVWnV, &mVWnV, nil, kU, &egWLP)
+var s57e0 = s(&i57e0, &m57e0, nil, kT, &e57e0)
+var sTGne = f("Operator", &i2Rpc, &m2Rpc, nil, ke, &eTGne)
+var sm6Jy = f("Values", &ixYBC, &mxYBC, nil, kL, &em6Jy)
+var s2Rpc = s(&i2Rpc, &m2Rpc, nil, ke, &e2Rpc)
+var svoUJ = f("EQUALS", &pUnit, nil, nil, kT, &evoUJ)
+var s6FCJ = f("NOT_EQUALS", &pUnit, nil, nil, kT, &e6FCJ)
+var sUWkC = s(&iUWkC, &mUWkC, nil, ke, &eUWkC)
+var sWo0J = f("NONE", &pUnit, nil, nil, kT, &eWo0J)
+var sEY77 = f("QUARANTINE", &pUnit, nil, nil, kT, &eEY77)
+var sGmJI = f("REJECT", &pUnit, nil, nil, kT, &eGmJI)
+var sxYBC = s(&ixYBC, &mxYBC, nil, kL, &exYBC)
+var s1eG1 = f("member", &iUWkC, &mUWkC, nil, ke, &e1eG1)
+var srBpm = s(&irBpm, &mrBpm, nil, ke, &erBpm)
+var sCXT4 = f("SOURCE_IP", &pUnit, nil, nil, kT, &eCXT4)
+var sdQMe = s(&idQMe, &mdQMe, nil, kT, &edQMe)
+var sgQSq = f("Evaluate", &iK1aN, &mK1aN, nil, kU, &egQSq)
+var syb5E = f("Operator", &iRLJX, &mRLJX, nil, ke, &eyb5E)
+var scc5X = f("Values", &iBhAg, &mBhAg, nil, kL, &ecc5X)
+var sRLJX = s(&iRLJX, &mRLJX, nil, ke, &eRLJX)
+var s417v = f("CIDR_MATCHES", &pUnit, nil, nil, kT, &e417v)
+var sjvBN = f("NOT_CIDR_MATCHES", &pUnit, nil, nil, kT, &ejvBN)
+var s6DTp = s(&i6DTp, nil, nil, ks, &e6DTp)
+var sK1aN = s(&iK1aN, &mK1aN, nil, kU, &eK1aN)
+var smh07 = f("Attribute", &irBpm, &mrBpm, nil, ke, &emh07)
+var sBhAg = s(&iBhAg, &mBhAg, nil, kL, &eBhAg)
+var sZVAi = f("member", &i6DTp, nil, nil, ks, &eZVAi)
+var stnis = s(&itnis, &mtnis, nil, kT, &etnis)
+var sCuQ8 = f("Attribute", &i5ZFb, &m5ZFb, nil, ke, &eCuQ8)
+var sTHRZ = f("AddressLists", &i5Mar, &m5Mar, nil, kL, &eTHRZ)
+var sTzsn = s(&iTzsn, nil, nil, ks, &eTzsn)
+var sNOX9 = s(&iNOX9, &mNOX9, nil, ke, &eNOX9)
+var sCQy6 = f("MESSAGE_SIZE", &pUnit, nil, nil, kT, &eCQy6)
+var sdcQl = s(&idcQl, &mdcQl, nil, kT, &edcQl)
+var sdpBy = f("Evaluate", &imjU3, &mmjU3, nil, kU, &edpBy)
+var sCrwm = f("Operator", &iGSH7, &mGSH7, nil, ke, &eCrwm)
+var sOFqk = f("Value", &pDouble, nil, nil, kx, &eOFqk)
+var sGSH7 = s(&iGSH7, &mGSH7, nil, ke, &eGSH7)
+var sCoH9 = f("EQUALS", &pUnit, nil, nil, kT, &eCoH9)
+var sfeax = f("NOT_EQUALS", &pUnit, nil, nil, kT, &efeax)
+var sjNxD = f("LESS_THAN", &pUnit, nil, nil, kT, &ejNxD)
+var s07LQ = f("GREATER_THAN", &pUnit, nil, nil, kT, &e07LQ)
+var sgQ7w = f("LESS_THAN_OR_EQUAL", &pUnit, nil, nil, kT, &egQ7w)
+var sxy9r = f("GREATER_THAN_OR_EQUAL", &pUnit, nil, nil, kT, &exy9r)
+var smjU3 = s(&imjU3, &mmjU3, nil, kU, &emjU3)
+var syE1I = f("Attribute", &iNOX9, &mNOX9, nil, ke, &eyE1I)
+var sgK67 = s(&igK67, &mgK67, nil, kL, &egK67)
+var sUbY7 = f("member", &iBU3s, &mBU3s, nil, kT, &eUbY7)
+var s4OlR = s(&i4OlR, &m4OlR, nil, kT, &e4OlR)
+var scmSQ = f("RuleSetId", &iuws8, nil, nil, ks, &ecmSQ)
+var s3KFM = f("RuleSetName", &ihkjM, nil, nil, ks, &e3KFM)
+var sQNQe = f("LastModificationDate", &pTimestamp, nil, nil, kt, &eQNQe)
+var suTdg = s(&iuTdg, nil, nil, ks, &euTdg)
+var suws8 = s(&iuws8, nil, nil, ks, &euws8)
+var shkjM = s(&ihkjM, nil, nil, ks, &ehkjM)
+var s4MaS = s(&i4MaS, &m4MaS, nil, kL, &e4MaS)
+var sWLHd = f("member", &i4OlR, &m4OlR, nil, kT, &eWLHd)
+var sSntt = s(&iSntt, &mSntt, nil, ke, &eSntt)
+var sauBc = f("MAIL_FROM", &pUnit, nil, nil, kT, &eauBc)
+var sYUZ5 = f("HELO", &pUnit, nil, nil, kT, &eYUZ5)
+var sFTEC = f("RECIPIENT", &pUnit, nil, nil, kT, &eFTEC)
+var sjjim = f("SENDER", &pUnit, nil, nil, kT, &ejjim)
+var s3IOE = f("FROM", &pUnit, nil, nil, kT, &e3IOE)
+var sVg7D = f("SUBJECT", &pUnit, nil, nil, kT, &eVg7D)
+var sEGiI = f("TO", &pUnit, nil, nil, kT, &eEGiI)
+var sqNwt = f("CC", &pUnit, nil, nil, kT, &eqNwt)
+var sQALp = s(&iQALp, &mQALp, nil, kT, &eQALp)
+var sNEUK = f("Evaluate", &iWZqg, &mWZqg, nil, kU, &eNEUK)
+var sNEfr = f("Operator", &i4inZ, &m4inZ, nil, ke, &eNEfr)
+var sOTXs = f("Values", &igqPv, &mgqPv, nil, kL, &eOTXs)
+var sgqPv = s(&igqPv, &mgqPv, nil, kL, &egqPv)
+var sWVdG = f("member", &iqbBf, nil, &t3, ks, &eWVdG)
+var s4inZ = s(&i4inZ, &m4inZ, nil, ke, &e4inZ)
+var slcLA = f("EQUALS", &pUnit, nil, nil, kT, &elcLA)
+var sHI4H = f("NOT_EQUALS", &pUnit, nil, nil, kT, &eHI4H)
+var s1Ixe = f("STARTS_WITH", &pUnit, nil, nil, kT, &e1Ixe)
+var sidEd = f("ENDS_WITH", &pUnit, nil, nil, kT, &eidEd)
+var sMIFL = f("CONTAINS", &pUnit, nil, nil, kT, &eMIFL)
+var sWZqg = s(&iWZqg, &mWZqg, nil, kU, &eWZqg)
+var sOkjS = f("Attribute", &iSntt, &mSntt, nil, ke, &eOkjS)
+var sGiA7 = f("MimeHeaderAttribute", &isCQl, nil, nil, ks, &eGiA7)
+var sXryk = f("Analysis", &iSndH, &mSndH, nil, kT, &eXryk)
+var sSzoE = f("ClientCertificateAttribute", &iXX5B, &mXX5B, nil, ke, &eSzoE)
+var sqbBf = s(&iqbBf, nil, &t2, ks, &eqbBf)
+var sPoUl = s(&iPoUl, &mPoUl, nil, ke, &ePoUl)
+var s4igF = f("PASS", &pUnit, nil, nil, kT, &e4igF)
+var stdhQ = f("FAIL", &pUnit, nil, nil, kT, &etdhQ)
+var sZbAt = f("GRAY", &pUnit, nil, nil, kT, &eZbAt)
+var sGjiz = f("PROCESSING_FAILED", &pUnit, nil, nil, kT, &eGjiz)
+var sDaWp = s(&iDaWp, &mDaWp, nil, ke, &eDaWp)
+var sTIIA = f("SPF", &pUnit, nil, nil, kT, &eTIIA)
+var sTW1m = f("DKIM", &pUnit, nil, nil, kT, &eTW1m)
+var sK1RG = s(&iK1RG, &mK1RG, nil, kT, &eK1RG)
+var sm3YV = f("Evaluate", &ijU0l, &mjU0l, nil, kU, &em3YV)
+var sInmg = f("Operator", &iHxWM, &mHxWM, nil, ke, &eInmg)
+var s7NvZ = f("Values", &iiw0f, &miw0f, nil, kL, &e7NvZ)
+var sHxWM = s(&iHxWM, &mHxWM, nil, ke, &eHxWM)
+var swrWd = f("EQUALS", &pUnit, nil, nil, kT, &ewrWd)
+var srj28 = f("NOT_EQUALS", &pUnit, nil, nil, kT, &erj28)
+var sjU0l = s(&ijU0l, &mjU0l, nil, kU, &ejU0l)
+var sNc1e = f("Attribute", &iDaWp, &mDaWp, nil, ke, &eNc1e)
+var sR0kI = f("Analysis", &iSndH, &mSndH, nil, kT, &eR0kI)
+var siw0f = s(&iiw0f, &miw0f, nil, kL, &eiw0f)
+var sFiux = f("member", &iPoUl, &mPoUl, nil, ke, &eFiux)
+var skPFE = s(&ikPFE, &mkPFE, nil, kT, &ekPFE)
+var s2dyU = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &e2dyU)
+var s7Ir0 = f("RoleArn", &iXW48, nil, nil, ks, &e7Ir0)
+var sjDqr = f("S3Bucket", &iQbiU, nil, nil, ks, &ejDqr)
+var s5Smy = f("S3Prefix", &iHwmy, nil, nil, ks, &e5Smy)
+var scy62 = f("S3SseKmsKeyId", &iKbe2, nil, nil, ks, &ecy62)
+var sQbiU = s(&iQbiU, nil, nil, ks, &eQbiU)
+var sP8TD = s(&iP8TD, &mP8TD, nil, kT, &eP8TD)
+var ssQfa = f("S3Location", &iJu0v, nil, nil, ks, &esQfa)
+var sJu0v = s(&iJu0v, nil, nil, ks, &eJu0v)
+var sHwmy = s(&iHwmy, nil, nil, ks, &eHwmy)
+var s23g8 = s(&i23g8, nil, nil, ks, &e23g8)
+var sQd7a = s(&iQd7a, &mQd7a, nil, kT, &eQd7a)
+var s0zxk = f("Address", &i39kF, nil, &t3, ks, &e0zxk)
+var sy0Sn = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &ey0Sn)
+var swoOK = s(&iwoOK, &mwoOK, nil, kL, &ewoOK)
+var stu7h = f("member", &iQd7a, &mQd7a, nil, kT, &etu7h)
+var sg4Xp = s(&ig4Xp, nil, nil, ks, &eg4Xp)
+var sUiga = s(&iUiga, nil, nil, ki, &eUiga)
+var sKE47 = s(&iKE47, &mKE47, nil, ke, &eKE47)
+var smLY3 = f("QUEUED", &pUnit, nil, nil, kT, &emLY3)
+var sPJsu = f("RUNNING", &pUnit, nil, nil, kT, &ePJsu)
+var sMxkh = f("COMPLETED", &pUnit, nil, nil, kT, &eMxkh)
+var sycUX = f("FAILED", &pUnit, nil, nil, kT, &eycUX)
+var s8cEI = f("CANCELLED", &pUnit, nil, nil, kT, &e8cEI)
+var sAueZ = s(&iAueZ, &mAueZ, nil, kT, &eAueZ)
+var sK1gP = f("SubmissionTimestamp", &pTimestamp, nil, nil, kt, &eK1gP)
+var svDkG = f("CompletionTimestamp", &pTimestamp, nil, nil, kt, &evDkG)
+var shcdU = f("State", &iKE47, &mKE47, nil, ke, &ehcdU)
+var sKgaG = f("ErrorMessage", &iuPT3, nil, nil, ks, &eKgaG)
+var sDigz = s(&iDigz, &mDigz, nil, kT, &eDigz)
+var sKCmz = f("SearchId", &ig4Xp, nil, nil, ks, &eKCmz)
+var slwkH = f("Status", &iAueZ, &mAueZ, nil, kT, &elwkH)
+var su99q = s(&iu99q, &mu99q, nil, kL, &eu99q)
+var sFSTy = f("member", &iDigz, &mDigz, nil, kT, &eFSTy)
+var syanT = s(&iyanT, nil, nil, ks, &eyanT)
+var szmYf = s(&izmYf, &mzmYf, nil, kT, &ezmYf)
+var s3O6g = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &e3O6g)
+var sECBk = f("RoleArn", &iXW48, nil, nil, ks, &eECBk)
+var sI2aB = s(&iI2aB, nil, &t2, ks, &eI2aB)
+var s0a0b = s(&i0a0b, &m0a0b, &t6, kT, &e0a0b)
+var sCqnO = f("Message", &iuPT3, nil, nil, ks, &eCqnO)
+var s6suo = s(&i6suo, nil, &t2, ks, &e6suo)
+var s0Uc2 = s(&i0Uc2, nil, nil, ks, &e0Uc2)
+var savsC = s(&iavsC, &mavsC, nil, kT, &eavsC)
+var sSy4D = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &eSy4D)
+var szyDr = f("TopicArn", &iCCH1, nil, nil, ks, &ezyDr)
+var sM3KA = f("RoleArn", &iXW48, nil, nil, ks, &eM3KA)
+var seZ3g = f("Encoding", &ihBb9, &mhBb9, nil, ke, &eeZ3g)
+var sJVuF = f("PayloadType", &i8utI, &m8utI, nil, ke, &eJVuF)
+var shBb9 = s(&ihBb9, &mhBb9, nil, ke, &ehBb9)
+var sOfR2 = f("UTF_8", &pUnit, nil, nil, kT, &eOfR2)
+var ssE7D = f("BASE64", &pUnit, nil, nil, kT, &esE7D)
+var s8utI = s(&i8utI, &m8utI, nil, ke, &e8utI)
+var szrs8 = f("HEADERS", &pUnit, nil, nil, kT, &ezrs8)
+var syaiv = f("CONTENT", &pUnit, nil, nil, kT, &eyaiv)
+var sCCH1 = s(&iCCH1, nil, nil, ks, &eCCH1)
+var sQ7cK = s(&iQ7cK, nil, nil, ks, &eQ7cK)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var sDQwa = s(&iDQwa, nil, nil, ks, &eDQwa)
+var sBaxL = s(&iBaxL, &mBaxL, nil, kL, &eBaxL)
+var sqenh = f("member", &iDQwa, nil, nil, ks, &eqenh)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var svEEy = s(&ivEEy, nil, nil, ks, &evEEy)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t7, kT, &eOkKV)
+var smGb8 = f("Message", &iuPT3, nil, nil, ks, &emGb8)
+var sDzNX = s(&iDzNX, &mDzNX, nil, kT, &eDzNX)
+var s6AaM = f("TrustStore", &ihvzK, &mhvzK, nil, kT, &e6AaM)
+var s43IG = s(&i43IG, &m43IG, nil, ke, &e43IG)
+var sTqM2 = f("REQUIRED", &pUnit, nil, nil, kT, &eTqM2)
+var sXkir = f("OPTIONAL", &pUnit, nil, nil, kT, &eXkir)
+var sX2lq = f("FIPS", &pUnit, nil, nil, kT, &eX2lq)
+var s0idw = s(&i0idw, &m0idw, nil, kT, &e0idw)
+var suVjL = f("TrafficPolicyName", &iu4AZ, nil, nil, ks, &euVjL)
+var slA1v = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &elA1v)
+var s8kH1 = f("DefaultAction", &iGJhZ, &mGJhZ, nil, ke, &e8kH1)
+var soa34 = s(&ioa34, nil, nil, ks, &eoa34)
+var sRTz7 = s(&iRTz7, nil, nil, ks, &eRTz7)
+var s5LTG = s(&i5LTG, &m5LTG, nil, kL, &e5LTG)
+var sC3fj = f("member", &i0idw, &m0idw, nil, kT, &eC3fj)
+var su4AZ = s(&iu4AZ, nil, nil, ks, &eu4AZ)
+var shvzK = s(&ihvzK, &mhvzK, nil, kT, &ehvzK)
+var sMUEi = f("CAContent", &i4Fbv, nil, &t3, ks, &eMUEi)
+var sM0tX = f("CrlContent", &iCU9h, nil, &t3, ks, &eM0tX)
+var sCpQw = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eCpQw)
+var sSVbz = s(&iSVbz, &mSVbz, nil, ke, &eSVbz)
+var spv2M = f("EXCLUDE", &pUnit, nil, nil, kT, &epv2M)
+var sIkMC = f("INCLUDE", &pUnit, nil, nil, kT, &eIkMC)
+var sOfYK = s(&iOfYK, &mOfYK, &t8, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sFV0Q = s(&iFV0Q, nil, nil, ks, &eFV0Q)
+var sPRfU = s(&iPRfU, &mPRfU, nil, kT, &ePRfU)
+var sDEla = f("ClientToken", &ieXvk, nil, nil, ks, &eDEla)
+var sJcO1 = f("AddonSubscriptionId", &i1U6D, nil, nil, ks, &eJcO1)
+var sObAB = f("Tags", &ivT8A, &mvT8A, nil, kL, &eObAB)
+var sXGPc = s(&iXGPc, &mXGPc, nil, kT, &eXGPc)
+var sqNoH = f("AddonInstanceId", &ip0V7, nil, nil, ks, &eqNoH)
+var s4Czq = s(&i4Czq, &m4Czq, nil, kT, &e4Czq)
+var sPMAr = f("ClientToken", &ieXvk, nil, nil, ks, &ePMAr)
+var sY6P7 = f("AddonName", &ieA6v, nil, nil, ks, &eY6P7)
+var sQYuo = f("Tags", &ivT8A, &mvT8A, nil, kL, &eQYuo)
+var sKGNe = s(&iKGNe, &mKGNe, nil, kT, &eKGNe)
+var s4F7N = f("AddonSubscriptionId", &i1U6D, nil, nil, ks, &e4F7N)
+var sb1Wp = s(&ib1Wp, &mb1Wp, nil, kT, &eb1Wp)
+var shSwu = f("ClientToken", &ieXvk, nil, nil, ks, &ehSwu)
+var sXGj9 = f("AddressListId", &iOXeb, nil, nil, ks, &eXGj9)
+var sjc3f = f("Name", &iz9PM, nil, nil, ks, &ejc3f)
+var suwL9 = f("ImportDataFormat", &iYAbR, &mYAbR, nil, kT, &euwL9)
+var sufGV = s(&iufGV, &mufGV, nil, kT, &eufGV)
+var sGl7b = f("JobId", &i00Ac, nil, nil, ks, &eGl7b)
+var sdldu = f("PreSignedUrl", &i0Z7O, nil, &t3, ks, &edldu)
+var s4fM9 = s(&i4fM9, &m4fM9, nil, kT, &e4fM9)
+var sNOkV = f("ClientToken", &ieXvk, nil, nil, ks, &eNOkV)
+var sOhLJ = f("AddressListName", &ik9uv, nil, nil, ks, &eOhLJ)
+var stkOH = f("Tags", &ivT8A, &mvT8A, nil, kL, &etkOH)
+var sI26d = s(&iI26d, &mI26d, nil, kT, &eI26d)
+var sFAza = f("AddressListId", &iOXeb, nil, nil, ks, &eFAza)
+var sMUGb = s(&iMUGb, &mMUGb, nil, kT, &eMUGb)
+var s3f7l = f("ClientToken", &ieXvk, nil, nil, ks, &e3f7l)
+var s4Erl = f("ArchiveName", &iEtE5, nil, nil, ks, &e4Erl)
+var sVYQL = f("Retention", &i6S5q, &m6S5q, nil, kU, &eVYQL)
+var sJJtW = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eJJtW)
+var sb8Q5 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eb8Q5)
+var sCKFH = s(&iCKFH, &mCKFH, nil, kT, &eCKFH)
+var sQcA9 = f("ArchiveId", &iN6KL, nil, nil, ks, &eQcA9)
+var sMeqc = s(&iMeqc, &mMeqc, nil, kT, &eMeqc)
+var sIUcU = f("ClientToken", &ieXvk, nil, nil, ks, &eIUcU)
+var se6TT = f("IngressPointName", &iN7pq, nil, nil, ks, &ee6TT)
+var sdKPU = f("Type", &iuO4m, &muO4m, nil, ke, &edKPU)
+var szkSG = f("RuleSetId", &iuws8, nil, nil, ks, &ezkSG)
+var suIuG = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &euIuG)
+var sZEAg = f("IngressPointConfiguration", &i1IOg, &m1IOg, nil, kU, &eZEAg)
+var scU4h = f("NetworkConfiguration", &iEyg1, &mEyg1, nil, kU, &ecU4h)
+var sxbrB = f("TlsPolicy", &i43IG, &m43IG, nil, ke, &exbrB)
+var szPyT = f("Tags", &ivT8A, &mvT8A, nil, kL, &ezPyT)
+var sKYF0 = s(&iKYF0, &mKYF0, nil, kT, &eKYF0)
+var sFceA = f("IngressPointId", &i66N8, nil, nil, ks, &eFceA)
+var s54fP = s(&i54fP, &m54fP, nil, kT, &e54fP)
+var sPTM6 = f("ClientToken", &ieXvk, nil, nil, ks, &ePTM6)
+var sEMXW = f("RelayName", &ijiTj, nil, nil, ks, &eEMXW)
+var sOE59 = f("ServerName", &iSpc9, nil, nil, ks, &eOE59)
+var sLAII = f("ServerPort", &ikTHE, nil, nil, ki, &eLAII)
+var s179P = f("Authentication", &i57Cw, &m57Cw, nil, kU, &e179P)
+var suzdj = f("Tags", &ivT8A, &mvT8A, nil, kL, &euzdj)
+var spZuj = s(&ipZuj, &mpZuj, nil, kT, &epZuj)
+var sODc3 = f("RelayId", &iotEA, nil, nil, ks, &eODc3)
+var sRzDR = s(&iRzDR, &mRzDR, nil, kT, &eRzDR)
+var sDnss = f("ClientToken", &ieXvk, nil, nil, ks, &eDnss)
+var scjY9 = f("RuleSetName", &ihkjM, nil, nil, ks, &ecjY9)
+var sgLkx = f("Rules", &igK67, &mgK67, nil, kL, &egLkx)
+var sph8Q = f("Tags", &ivT8A, &mvT8A, nil, kL, &eph8Q)
+var sOtT3 = s(&iOtT3, &mOtT3, nil, kT, &eOtT3)
+var s3kkS = f("RuleSetId", &iuws8, nil, nil, ks, &e3kkS)
+var sDefd = s(&iDefd, &mDefd, nil, kT, &eDefd)
+var sQTQq = f("ClientToken", &ieXvk, nil, nil, ks, &eQTQq)
+var sVqqf = f("TrafficPolicyName", &iu4AZ, nil, nil, ks, &eVqqf)
+var sgKnr = f("PolicyStatements", &iACtP, &mACtP, nil, kL, &egKnr)
+var sJu04 = f("DefaultAction", &iGJhZ, &mGJhZ, nil, ke, &eJu04)
+var sNHwm = f("MaxMessageSizeBytes", &iEqnl, nil, nil, ki, &eNHwm)
+var sZS1f = f("Tags", &ivT8A, &mvT8A, nil, kL, &eZS1f)
+var sDcJQ = s(&iDcJQ, &mDcJQ, nil, kT, &eDcJQ)
+var sTQhX = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &eTQhX)
+var sRrY0 = s(&iRrY0, &mRrY0, nil, kT, &eRrY0)
+var sLfge = f("AddonInstanceId", &ip0V7, nil, nil, ks, &eLfge)
+var sXMXc = s(&iXMXc, nil, nil, kT, &eXMXc)
+var sHGFf = s(&iHGFf, &mHGFf, nil, kT, &eHGFf)
+var snvHD = f("AddonSubscriptionId", &i1U6D, nil, nil, ks, &envHD)
+var sd04r = s(&id04r, nil, nil, kT, &ed04r)
+var s4eMA = s(&i4eMA, &m4eMA, nil, kT, &e4eMA)
+var sk5kH = f("AddressListId", &iOXeb, nil, nil, ks, &ek5kH)
+var sBwEY = s(&iBwEY, nil, nil, kT, &eBwEY)
+var s1vhX = s(&i1vhX, &m1vhX, nil, kT, &e1vhX)
+var scjZg = f("ArchiveId", &iN6KL, nil, nil, ks, &ecjZg)
+var sMqzJ = s(&iMqzJ, nil, nil, kT, &eMqzJ)
+var soFKI = s(&ioFKI, &moFKI, nil, kT, &eoFKI)
+var sx4wD = f("IngressPointId", &i66N8, nil, nil, ks, &ex4wD)
+var sHNBP = s(&iHNBP, nil, nil, kT, &eHNBP)
+var shKbV = s(&ihKbV, &mhKbV, nil, kT, &ehKbV)
+var sIyPS = f("RelayId", &iotEA, nil, nil, ks, &eIyPS)
+var su9J9 = s(&iu9J9, nil, nil, kT, &eu9J9)
+var s2ace = s(&i2ace, &m2ace, nil, kT, &e2ace)
+var sTVKO = f("RuleSetId", &iuws8, nil, nil, ks, &eTVKO)
+var sALD8 = s(&iALD8, nil, nil, kT, &eALD8)
+var scD5Z = s(&icD5Z, &mcD5Z, nil, kT, &ecD5Z)
+var snVnO = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &enVnO)
+var sScN5 = s(&iScN5, nil, nil, kT, &eScN5)
+var s8DAY = s(&i8DAY, &m8DAY, nil, kT, &e8DAY)
+var spWOU = f("AddressListId", &iOXeb, nil, nil, ks, &epWOU)
+var sBzQY = f("Address", &i39kF, nil, &t3, ks, &eBzQY)
+var skppn = s(&ikppn, nil, nil, kT, &ekppn)
+var spxTW = s(&ipxTW, &mpxTW, nil, kT, &epxTW)
+var sAeYN = f("AddonInstanceId", &ip0V7, nil, nil, ks, &eAeYN)
+var s1axK = s(&i1axK, &m1axK, nil, kT, &e1axK)
+var sFV5M = f("AddonSubscriptionId", &i1U6D, nil, nil, ks, &eFV5M)
+var sIJxB = f("AddonName", &ieA6v, nil, nil, ks, &eIJxB)
+var sVuow = f("AddonInstanceArn", &iCVQ9, nil, nil, ks, &eVuow)
+var s4pFA = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e4pFA)
+var sBArm = s(&iBArm, &mBArm, nil, kT, &eBArm)
+var sMh0Z = f("AddonSubscriptionId", &i1U6D, nil, nil, ks, &eMh0Z)
+var smx6D = s(&imx6D, &mmx6D, nil, kT, &emx6D)
+var sDaPX = f("AddonName", &ieA6v, nil, nil, ks, &eDaPX)
+var sfDoO = f("AddonSubscriptionArn", &i0dpG, nil, nil, ks, &efDoO)
+var sUSBD = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eUSBD)
+var sMC0P = s(&iMC0P, &mMC0P, nil, kT, &eMC0P)
+var sz00G = f("JobId", &i00Ac, nil, nil, ks, &ez00G)
+var s1ksC = s(&i1ksC, &m1ksC, nil, kT, &e1ksC)
+var s9X9O = f("JobId", &i00Ac, nil, nil, ks, &e9X9O)
+var s9r2X = f("Name", &iz9PM, nil, nil, ks, &e9r2X)
+var sAM2z = f("Status", &iTn4D, &mTn4D, nil, ke, &eAM2z)
+var sXPRF = f("PreSignedUrl", &i0Z7O, nil, &t3, ks, &eXPRF)
+var sfIBd = f("ImportedItemsCount", &iFsqd, nil, nil, ki, &efIBd)
+var sSde7 = f("FailedItemsCount", &iFsqd, nil, nil, ki, &eSde7)
+var sy19W = f("ImportDataFormat", &iYAbR, &mYAbR, nil, kT, &ey19W)
+var sw49y = f("AddressListId", &iOXeb, nil, nil, ks, &ew49y)
+var sddWS = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eddWS)
+var srrtJ = f("StartTimestamp", &pTimestamp, nil, nil, kt, &errtJ)
+var senf3 = f("CompletedTimestamp", &pTimestamp, nil, nil, kt, &eenf3)
+var sGpz5 = f("Error", &iuPT3, nil, nil, ks, &eGpz5)
+var sazfg = s(&iazfg, &mazfg, nil, kT, &eazfg)
+var sxdmd = f("AddressListId", &iOXeb, nil, nil, ks, &exdmd)
+var sMmfN = s(&iMmfN, &mMmfN, nil, kT, &eMmfN)
+var sOxct = f("AddressListId", &iOXeb, nil, nil, ks, &eOxct)
+var sBqp5 = f("AddressListArn", &i8CJG, nil, nil, ks, &eBqp5)
+var si0BJ = f("AddressListName", &ik9uv, nil, nil, ks, &ei0BJ)
+var seLoy = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eeLoy)
+var sVET0 = f("LastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &eVET0)
+var sJZ7g = s(&iJZ7g, &mJZ7g, nil, kT, &eJZ7g)
+var sVxnv = f("ExportId", &iwqvF, nil, nil, ks, &eVxnv)
+var sJonL = s(&iJonL, &mJonL, nil, kT, &eJonL)
+var siMSh = f("ArchiveId", &iK1DJ, nil, nil, ks, &eiMSh)
+var sKVWI = f("Filters", &iFhI4, &mFhI4, nil, kT, &eKVWI)
+var s9RGm = f("FromTimestamp", &pTimestamp, nil, nil, kt, &e9RGm)
+var sR9Pw = f("ToTimestamp", &pTimestamp, nil, nil, kt, &eR9Pw)
+var spayI = f("MaxResults", &i8T18, nil, nil, ki, &epayI)
+var s5WB2 = f("ExportDestinationConfiguration", &iYWJV, &mYWJV, nil, kU, &e5WB2)
+var srxRe = f("Status", &i4HPT, &m4HPT, nil, kT, &erxRe)
+var sMiRI = s(&iMiRI, &mMiRI, nil, kT, &eMiRI)
+var sUgEn = f("ArchiveId", &iN6KL, nil, nil, ks, &eUgEn)
+var svFRC = s(&ivFRC, &mvFRC, nil, kT, &evFRC)
+var sDDyb = f("ArchivedMessageId", &ivsw8, nil, nil, ks, &eDDyb)
+var s2i30 = s(&i2i30, &m2i30, nil, kT, &e2i30)
+var soRvc = f("Body", &iz7KD, &mz7KD, nil, kT, &eoRvc)
+var srQZM = s(&irQZM, &mrQZM, nil, kT, &erQZM)
+var srTh6 = f("ArchivedMessageId", &ivsw8, nil, nil, ks, &erTh6)
+var sZzgH = s(&iZzgH, &mZzgH, nil, kT, &eZzgH)
+var s9uyo = f("MessageDownloadLink", &i23g8, nil, nil, ks, &e9uyo)
+var sGbEw = f("Metadata", &ifr1t, &mfr1t, nil, kT, &eGbEw)
+var s45YM = f("Envelope", &iP1cN, &mP1cN, nil, kT, &e45YM)
+var s5KJw = s(&i5KJw, &m5KJw, nil, kT, &e5KJw)
+var sQruh = f("ArchiveId", &iN6KL, nil, nil, ks, &eQruh)
+var sLaBU = f("ArchiveName", &iEtE5, nil, nil, ks, &eLaBU)
+var sD8og = f("ArchiveArn", &igPRl, nil, nil, ks, &eD8og)
+var sdHOd = f("ArchiveState", &i6Hfs, &m6Hfs, nil, ke, &edHOd)
+var sFABd = f("Retention", &i6S5q, &m6S5q, nil, kU, &eFABd)
+var s0OY5 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e0OY5)
+var s8z4d = f("LastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &e8z4d)
+var sUGrM = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eUGrM)
+var ssrR1 = s(&isrR1, &msrR1, nil, kT, &esrR1)
+var sfL1v = f("SearchId", &ig4Xp, nil, nil, ks, &efL1v)
+var sxfsK = s(&ixfsK, &mxfsK, nil, kT, &exfsK)
+var s1LJm = f("ArchiveId", &iK1DJ, nil, nil, ks, &e1LJm)
+var sLBb2 = f("Filters", &iFhI4, &mFhI4, nil, kT, &eLBb2)
+var sEdiK = f("FromTimestamp", &pTimestamp, nil, nil, kt, &eEdiK)
+var sKUtf = f("ToTimestamp", &pTimestamp, nil, nil, kt, &eKUtf)
+var s3EV8 = f("MaxResults", &iUiga, nil, nil, ki, &e3EV8)
+var sbyB9 = f("Status", &iAueZ, &mAueZ, nil, kT, &ebyB9)
+var saMtQ = s(&iaMtQ, &maMtQ, nil, kT, &eaMtQ)
+var s6pGB = f("SearchId", &ig4Xp, nil, nil, ks, &e6pGB)
+var sPdya = s(&iPdya, &mPdya, nil, kT, &ePdya)
+var sLKvS = f("Rows", &iVAmF, &mVAmF, nil, kL, &eLKvS)
+var s9usE = s(&i9usE, &m9usE, nil, kT, &e9usE)
+var s4mbY = f("IngressPointId", &i66N8, nil, nil, ks, &e4mbY)
+var sK4J4 = f("IncludeTrustStoreContents", &iSVbz, &mSVbz, nil, ke, &eK4J4)
+var sK6AB = s(&iK6AB, &mK6AB, nil, kT, &eK6AB)
+var s2Vfe = f("IngressPointId", &i66N8, nil, nil, ks, &e2Vfe)
+var sZwHe = f("IngressPointName", &iN7pq, nil, nil, ks, &eZwHe)
+var sJEko = f("IngressPointArn", &irwOy, nil, nil, ks, &eJEko)
+var seU0P = f("Status", &iZQJJ, &mZQJJ, nil, ke, &eeU0P)
+var sR08V = f("Type", &iuO4m, &muO4m, nil, ke, &eR08V)
+var suMDX = f("ARecord", &iFTuc, nil, nil, ks, &euMDX)
+var sxzoK = f("RuleSetId", &iuws8, nil, nil, ks, &exzoK)
+var skcwa = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &ekcwa)
+var slaiJ = f("IngressPointAuthConfiguration", &iEARB, &mEARB, nil, kT, &elaiJ)
+var saahP = f("NetworkConfiguration", &iEyg1, &mEyg1, nil, kU, &eaahP)
+var sAleg = f("TlsPolicy", &i43IG, &m43IG, nil, ke, &eAleg)
+var sgcu2 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &egcu2)
+var sQPLM = f("LastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &eQPLM)
+var sPFYH = s(&iPFYH, &mPFYH, nil, kT, &ePFYH)
+var sBRb0 = f("AddressListId", &iOXeb, nil, nil, ks, &eBRb0)
+var sy8Fa = f("Address", &i39kF, nil, &t3, ks, &ey8Fa)
+var s69Mu = s(&i69Mu, &m69Mu, nil, kT, &e69Mu)
+var sYLz1 = f("Address", &i39kF, nil, &t3, ks, &eYLz1)
+var sk2LT = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &ek2LT)
+var sE8nn = s(&iE8nn, &mE8nn, nil, kT, &eE8nn)
+var sRQBO = f("RelayId", &iotEA, nil, nil, ks, &eRQBO)
+var sJaGj = s(&iJaGj, &mJaGj, nil, kT, &eJaGj)
+var siEhY = f("RelayId", &iotEA, nil, nil, ks, &eiEhY)
+var sGl6p = f("RelayArn", &iJe6V, nil, nil, ks, &eGl6p)
+var suLvV = f("RelayName", &ijiTj, nil, nil, ks, &euLvV)
+var sja5X = f("ServerName", &iSpc9, nil, nil, ks, &eja5X)
+var sBJjE = f("ServerPort", &ikTHE, nil, nil, ki, &eBJjE)
+var sO1lQ = f("Authentication", &i57Cw, &m57Cw, nil, kU, &eO1lQ)
+var smedG = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &emedG)
+var sQ6FD = f("LastModifiedTimestamp", &pTimestamp, nil, nil, kt, &eQ6FD)
+var sk7xZ = s(&ik7xZ, &mk7xZ, nil, kT, &ek7xZ)
+var ss0Ue = f("RuleSetId", &iuws8, nil, nil, ks, &es0Ue)
+var sygyj = s(&iygyj, &mygyj, nil, kT, &eygyj)
+var sON30 = f("RuleSetId", &iuws8, nil, nil, ks, &eON30)
+var sbnXT = f("RuleSetArn", &iuTdg, nil, nil, ks, &ebnXT)
+var sLydh = f("RuleSetName", &ihkjM, nil, nil, ks, &eLydh)
+var suFAY = f("CreatedDate", &pTimestamp, nil, nil, kt, &euFAY)
+var sZJAV = f("LastModificationDate", &pTimestamp, nil, nil, kt, &eZJAV)
+var spgLL = f("Rules", &igK67, &mgK67, nil, kL, &epgLL)
+var sLKyX = s(&iLKyX, &mLKyX, nil, kT, &eLKyX)
+var so2gW = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &eo2gW)
+var s9MED = s(&i9MED, &m9MED, nil, kT, &e9MED)
+var sUwBg = f("TrafficPolicyName", &iu4AZ, nil, nil, ks, &eUwBg)
+var srI1L = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &erI1L)
+var shntO = f("TrafficPolicyArn", &ioa34, nil, nil, ks, &ehntO)
+var sxdwA = f("PolicyStatements", &iACtP, &mACtP, nil, kL, &exdwA)
+var sZ0m3 = f("MaxMessageSizeBytes", &iEqnl, nil, nil, ki, &eZ0m3)
+var sGsej = f("DefaultAction", &iGJhZ, &mGJhZ, nil, ke, &eGsej)
+var s56DQ = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e56DQ)
+var sHgHs = f("LastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &eHgHs)
+var sXqYR = s(&iXqYR, &mXqYR, nil, kT, &eXqYR)
+var swNXF = f("NextToken", &iMfLZ, nil, nil, ks, &ewNXF)
+var siZzs = f("PageSize", &i8Rgu, nil, nil, ki, &eiZzs)
+var sElyK = s(&iElyK, &mElyK, nil, kT, &eElyK)
+var sqHI9 = f("AddonInstances", &iXiLX, &mXiLX, nil, kL, &eqHI9)
+var sqYOD = f("NextToken", &iMfLZ, nil, nil, ks, &eqYOD)
+var s3dPb = s(&i3dPb, &m3dPb, nil, kT, &e3dPb)
+var sTSuV = f("NextToken", &iMfLZ, nil, nil, ks, &eTSuV)
+var siqLD = f("PageSize", &i8Rgu, nil, nil, ki, &eiqLD)
+var s2no6 = s(&i2no6, &m2no6, nil, kT, &e2no6)
+var sa11Q = f("AddonSubscriptions", &i7cps, &m7cps, nil, kL, &ea11Q)
+var stXbA = f("NextToken", &iMfLZ, nil, nil, ks, &etXbA)
+var sarZz = s(&iarZz, &marZz, nil, kT, &earZz)
+var sZzmS = f("AddressListId", &iOXeb, nil, nil, ks, &eZzmS)
+var sbSt0 = f("NextToken", &iMfLZ, nil, nil, ks, &ebSt0)
+var sDrbr = f("PageSize", &i8Rgu, nil, nil, ki, &eDrbr)
+var sNNrD = s(&iNNrD, &mNNrD, nil, kT, &eNNrD)
+var sLphb = f("ImportJobs", &iHtaR, &mHtaR, nil, kL, &eLphb)
+var sl1xY = f("NextToken", &iMfLZ, nil, nil, ks, &el1xY)
+var sUtZ8 = s(&iUtZ8, &mUtZ8, nil, kT, &eUtZ8)
+var sGxAp = f("NextToken", &iMfLZ, nil, nil, ks, &eGxAp)
+var sroVX = f("PageSize", &i8Rgu, nil, nil, ki, &eroVX)
+var sPKCn = s(&iPKCn, &mPKCn, nil, kT, &ePKCn)
+var s5jlw = f("AddressLists", &icafM, &mcafM, nil, kL, &e5jlw)
+var sAgUJ = f("NextToken", &iMfLZ, nil, nil, ks, &eAgUJ)
+var sxsHT = s(&ixsHT, &mxsHT, nil, kT, &exsHT)
+var sPJHw = f("ArchiveId", &iK1DJ, nil, nil, ks, &ePJHw)
+var scAIg = f("NextToken", &iMfLZ, nil, nil, ks, &ecAIg)
+var sadQT = f("PageSize", &i8Rgu, nil, nil, ki, &eadQT)
+var sFnKk = s(&iFnKk, &mFnKk, nil, kT, &eFnKk)
+var sJjwE = f("Exports", &izHdR, &mzHdR, nil, kL, &eJjwE)
+var sxy94 = f("NextToken", &iMfLZ, nil, nil, ks, &exy94)
+var sLbjH = s(&iLbjH, &mLbjH, nil, kT, &eLbjH)
+var s56UZ = f("ArchiveId", &iK1DJ, nil, nil, ks, &e56UZ)
+var sZwkB = f("NextToken", &iMfLZ, nil, nil, ks, &eZwkB)
+var sHeDz = f("PageSize", &i8Rgu, nil, nil, ki, &eHeDz)
+var scq0z = s(&icq0z, &mcq0z, nil, kT, &ecq0z)
+var sLvXC = f("Searches", &iu99q, &mu99q, nil, kL, &eLvXC)
+var snPOn = f("NextToken", &iMfLZ, nil, nil, ks, &enPOn)
+var sCAdJ = s(&iCAdJ, &mCAdJ, nil, kT, &eCAdJ)
+var sPx9H = f("NextToken", &iMfLZ, nil, nil, ks, &ePx9H)
+var sH6JT = f("PageSize", &i8Rgu, nil, nil, ki, &eH6JT)
+var sBaji = s(&iBaji, &mBaji, nil, kT, &eBaji)
+var sBp4a = f("Archives", &ieyQm, &meyQm, nil, kL, &eBp4a)
+var s2htK = f("NextToken", &iMfLZ, nil, nil, ks, &e2htK)
+var sSxWp = s(&iSxWp, &mSxWp, nil, kT, &eSxWp)
+var ssY4R = f("PageSize", &i8Rgu, nil, nil, ki, &esY4R)
+var sz1W5 = f("NextToken", &iMfLZ, nil, nil, ks, &ez1W5)
+var sITW4 = s(&iITW4, &mITW4, nil, kT, &eITW4)
+var sZNbi = f("IngressPoints", &iPyun, &mPyun, nil, kL, &eZNbi)
+var syL8d = f("NextToken", &iMfLZ, nil, nil, ks, &eyL8d)
+var s3dTw = s(&i3dTw, &m3dTw, nil, kT, &e3dTw)
+var sLUZJ = f("AddressListId", &iOXeb, nil, nil, ks, &eLUZJ)
+var suiAn = f("Filter", &i5FLI, &m5FLI, nil, kT, &euiAn)
+var soG23 = f("NextToken", &iMfLZ, nil, nil, ks, &eoG23)
+var srrbn = f("PageSize", &iPTen, nil, nil, ki, &errbn)
+var spBYm = s(&ipBYm, &mpBYm, nil, kT, &epBYm)
+var sWPoF = f("Addresses", &iwoOK, &mwoOK, nil, kL, &eWPoF)
+var sNs5J = f("NextToken", &iMfLZ, nil, nil, ks, &eNs5J)
+var sCeCw = s(&iCeCw, &mCeCw, nil, kT, &eCeCw)
+var sNfte = f("PageSize", &pInteger, nil, nil, ki, &eNfte)
+var s4rQE = f("NextToken", &iMfLZ, nil, nil, ks, &e4rQE)
+var sRzyp = s(&iRzyp, &mRzyp, nil, kT, &eRzyp)
+var spA0B = f("Relays", &iNreH, &mNreH, nil, kL, &epA0B)
+var sKOpO = f("NextToken", &iMfLZ, nil, nil, ks, &eKOpO)
+var sY5Zu = s(&iY5Zu, &mY5Zu, nil, kT, &eY5Zu)
+var sismv = f("NextToken", &iMfLZ, nil, nil, ks, &eismv)
+var sChTg = f("PageSize", &i8Rgu, nil, nil, ki, &eChTg)
+var sMVmY = s(&iMVmY, &mMVmY, nil, kT, &eMVmY)
+var s41bg = f("RuleSets", &i4MaS, &m4MaS, nil, kL, &e41bg)
+var s1uOk = f("NextToken", &iMfLZ, nil, nil, ks, &e1uOk)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ivEEy, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var scIpx = s(&icIpx, &mcIpx, nil, kT, &ecIpx)
+var s6VTO = f("PageSize", &i8Rgu, nil, nil, ki, &e6VTO)
+var sJqBM = f("NextToken", &iMfLZ, nil, nil, ks, &eJqBM)
+var s5NYd = s(&i5NYd, &m5NYd, nil, kT, &e5NYd)
+var sLo3k = f("TrafficPolicies", &i5LTG, &m5LTG, nil, kL, &eLo3k)
+var sV9O5 = f("NextToken", &iMfLZ, nil, nil, ks, &eV9O5)
+var sbTnG = s(&ibTnG, &mbTnG, nil, kT, &ebTnG)
+var s8MKq = f("AddressListId", &iOXeb, nil, nil, ks, &e8MKq)
+var sp01K = f("Address", &i39kF, nil, &t3, ks, &ep01K)
+var smvh8 = s(&imvh8, nil, nil, kT, &emvh8)
+var soNwE = s(&ioNwE, &moNwE, nil, kT, &eoNwE)
+var snHzE = f("JobId", &i00Ac, nil, nil, ks, &enHzE)
+var s6uCR = s(&i6uCR, nil, nil, kT, &e6uCR)
+var s0diA = s(&i0diA, &m0diA, nil, kT, &e0diA)
+var sREDb = f("ArchiveId", &iK1DJ, nil, nil, ks, &eREDb)
+var s5Ogj = f("Filters", &iFhI4, &mFhI4, nil, kT, &e5Ogj)
+var s8lF5 = f("FromTimestamp", &pTimestamp, nil, nil, kt, &e8lF5)
+var sBmPr = f("ToTimestamp", &pTimestamp, nil, nil, kt, &eBmPr)
+var sFV3s = f("MaxResults", &i8T18, nil, nil, ki, &eFV3s)
+var sd5Pq = f("ExportDestinationConfiguration", &iYWJV, &mYWJV, nil, kU, &ed5Pq)
+var sL0FJ = f("IncludeMetadata", &pBoolean, nil, nil, kz, &eL0FJ)
+var st7CZ = s(&it7CZ, &mt7CZ, nil, kT, &et7CZ)
+var sNJS4 = f("ExportId", &iwqvF, nil, nil, ks, &eNJS4)
+var sU2bQ = s(&iU2bQ, &mU2bQ, nil, kT, &eU2bQ)
+var s4J7z = f("ArchiveId", &iK1DJ, nil, nil, ks, &e4J7z)
+var sJaj0 = f("Filters", &iFhI4, &mFhI4, nil, kT, &eJaj0)
+var sM94G = f("FromTimestamp", &pTimestamp, nil, nil, kt, &eM94G)
+var s9YOV = f("ToTimestamp", &pTimestamp, nil, nil, kt, &e9YOV)
+var sl2hP = f("MaxResults", &iUiga, nil, nil, ki, &el2hP)
+var s1f6u = s(&i1f6u, &m1f6u, nil, kT, &e1f6u)
+var sZcAI = f("SearchId", &ig4Xp, nil, nil, ks, &eZcAI)
+var sQeOx = s(&iQeOx, &mQeOx, nil, kT, &eQeOx)
+var sOhr5 = f("JobId", &i00Ac, nil, nil, ks, &eOhr5)
+var sAk24 = s(&iAk24, nil, nil, kT, &eAk24)
+var sjTek = s(&ijTek, &mjTek, nil, kT, &ejTek)
+var sposv = f("ExportId", &iwqvF, nil, nil, ks, &eposv)
+var sZAQT = s(&iZAQT, nil, nil, kT, &eZAQT)
+var sog4N = s(&iog4N, &mog4N, nil, kT, &eog4N)
+var s6gJT = f("SearchId", &ig4Xp, nil, nil, ks, &e6gJT)
+var sLGEY = s(&iLGEY, nil, nil, kT, &eLGEY)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ivEEy, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ivEEy, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sKdle = s(&iKdle, &mKdle, nil, kT, &eKdle)
+var sv2MG = f("ArchiveId", &iN6KL, nil, nil, ks, &ev2MG)
+var sRNrf = f("ArchiveName", &iEtE5, nil, nil, ks, &eRNrf)
+var sFdHT = f("Retention", &i6S5q, &m6S5q, nil, kU, &eFdHT)
+var s4Xps = s(&i4Xps, nil, nil, kT, &e4Xps)
+var ssL2S = s(&isL2S, &msL2S, nil, kT, &esL2S)
+var smbWP = f("IngressPointId", &i66N8, nil, nil, ks, &embWP)
+var sXe78 = f("IngressPointName", &iN7pq, nil, nil, ks, &eXe78)
+var seOpa = f("StatusToUpdate", &ixBnW, &mxBnW, nil, ke, &eeOpa)
+var scP5R = f("RuleSetId", &iuws8, nil, nil, ks, &ecP5R)
+var s0TRF = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &e0TRF)
+var sGG6S = f("IngressPointConfiguration", &i1IOg, &m1IOg, nil, kU, &eGG6S)
+var sn5kp = f("TlsPolicy", &i43IG, &m43IG, nil, ke, &en5kp)
+var sKjcO = s(&iKjcO, nil, nil, kT, &eKjcO)
+var swQUA = s(&iwQUA, &mwQUA, nil, kT, &ewQUA)
+var sEg4R = f("RelayId", &iotEA, nil, nil, ks, &eEg4R)
+var sTmll = f("RelayName", &ijiTj, nil, nil, ks, &eTmll)
+var sYZST = f("ServerName", &iSpc9, nil, nil, ks, &eYZST)
+var s1hmW = f("ServerPort", &ikTHE, nil, nil, ki, &e1hmW)
+var s4w0v = f("Authentication", &i57Cw, &m57Cw, nil, kU, &e4w0v)
+var syUcl = s(&iyUcl, nil, nil, kT, &eyUcl)
+var sMeNW = s(&iMeNW, &mMeNW, nil, kT, &eMeNW)
+var sbjJ6 = f("RuleSetId", &iuws8, nil, nil, ks, &ebjJ6)
+var s5V8X = f("RuleSetName", &ihkjM, nil, nil, ks, &e5V8X)
+var sm1sM = f("Rules", &igK67, &mgK67, nil, kL, &em1sM)
+var sfjas = s(&ifjas, nil, nil, kT, &efjas)
+var stREh = s(&itREh, &mtREh, nil, kT, &etREh)
+var sJr2r = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &eJr2r)
+var sEIO3 = f("TrafficPolicyName", &iu4AZ, nil, nil, ks, &eEIO3)
+var s0GEA = f("PolicyStatements", &iACtP, &mACtP, nil, kL, &e0GEA)
+var sTGBi = f("DefaultAction", &iGJhZ, &mGJhZ, nil, ke, &eTGBi)
+var sdkOh = f("MaxMessageSizeBytes", &iEqnl, nil, nil, ki, &edkOh)
+var sTRZ2 = s(&iTRZ2, nil, nil, kT, &eTRZ2)
+
+var CreateAddonInstance = &sIAYM
+
+var CreateAddonSubscription = &suade
+
+var CreateAddressList = &sVZvQ
+
+var CreateAddressListImportJob = &sX5Kg
+
+var CreateArchive = &si7Wu
+
+var CreateIngressPoint = &su8mt
+
+var CreateRelay = &sxj09
+
+var CreateRuleSet = &sshsC
+
+var CreateTrafficPolicy = &sg4X7
+
+var DeleteAddonInstance = &slEGV
+
+var DeleteAddonSubscription = &sFEzS
+
+var DeleteAddressList = &siXxv
+
+var DeleteArchive = &suVVi
+
+var DeleteIngressPoint = &sSjZE
+
+var DeleteRelay = &sqYBR
+
+var DeleteRuleSet = &sa9sL
+
+var DeleteTrafficPolicy = &sMT4X
+
+var DeregisterMemberFromAddressList = &sGCJu
+
+var GetAddonInstance = &sFl29
+
+var GetAddonSubscription = &sJv9G
+
+var GetAddressList = &suJcl
+
+var GetAddressListImportJob = &skkai
+
+var GetArchive = &sUnkI
+
+var GetArchiveExport = &syKy4
+
+var GetArchiveMessage = &shMOv
+
+var GetArchiveMessageContent = &s6ni3
+
+var GetArchiveSearch = &sSlEX
+
+var GetArchiveSearchResults = &s2zUJ
+
+var GetIngressPoint = &sLnAl
+
+var GetMemberOfAddressList = &sRnaS
+
+var GetRelay = &sh3LP
+
+var GetRuleSet = &sUaZd
+
+var GetTrafficPolicy = &stloQ
+
+var ListAddonInstances = &sKfEo
+
+var ListAddonSubscriptions = &suHb7
+
+var ListAddressListImportJobs = &shyZm
+
+var ListAddressLists = &szYou
+
+var ListArchiveExports = &s7FOE
+
+var ListArchives = &sm66H
+
+var ListArchiveSearches = &sE50Y
+
+var ListIngressPoints = &s4n1Y
+
+var ListMembersOfAddressList = &sQmwa
+
+var ListRelays = &sBvGn
+
+var ListRuleSets = &sK9dm
+
+var ListTagsForResource = &sM9Sf
+
+var ListTrafficPolicies = &sFWFs
+
+var RegisterMemberToAddressList = &sLPXC
+
+var StartAddressListImportJob = &sWjUz
+
+var StartArchiveExport = &sZypA
+
+var StartArchiveSearch = &s7HKK
+
+var StopAddressListImportJob = &sxX7W
+
+var StopArchiveExport = &sqtSB
+
+var StopArchiveSearch = &sZn1P
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateArchive = &sirgH
+
+var UpdateIngressPoint = &syVQO
+
+var UpdateRelay = &sOkko
+
+var UpdateRuleSet = &svCIU
+
+var UpdateTrafficPolicy = &sUkdx
+
+var _MailManagerSvc = &sxMTG
+
+var AcceptAction = &sGJhZ
+var AcceptAction_ALLOW = &sWVS0
+var AcceptAction_DENY = &suvxf
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var ActionFailurePolicy = &sVmEY
+var ActionFailurePolicy_CONTINUE = &sR9FW
+var ActionFailurePolicy_DROP = &s8W3o
+
+var AddHeaderAction = &ssnir
+var AddHeaderAction_HeaderName = &sxdTw
+var AddHeaderAction_HeaderValue = &swbz4
+
+var AddonInstance = &s8zzr
+var AddonInstance_AddonInstanceId = &sybbX
+var AddonInstance_AddonSubscriptionId = &smfDF
+var AddonInstance_AddonName = &sKJpJ
+var AddonInstance_AddonInstanceArn = &sFgKF
+var AddonInstance_CreatedTimestamp = &sYsxp
+
+var _AddonInstanceArn = &sCVQ9
+
+var _AddonInstanceId = &sp0V7
+
+var _AddonInstances = &sXiLX
+var _AddonInstances_member = &sierC
+
+var _AddonName = &seA6v
+
+var AddonSubscription = &sRqeD
+var AddonSubscription_AddonSubscriptionId = &s6M38
+var AddonSubscription_AddonName = &sukSU
+var AddonSubscription_AddonSubscriptionArn = &sjjOF
+var AddonSubscription_CreatedTimestamp = &s1om3
+
+var _AddonSubscriptionArn = &s0dpG
+
+var _AddonSubscriptionId = &s1U6D
+
+var _AddonSubscriptions = &s7cps
+var _AddonSubscriptions_member = &sJG8o
+
+var _Address = &s39kF
+
+var AddressFilter = &s5FLI
+var AddressFilter_AddressPrefix = &sWPxx
+
+var AddressList = &sQsg0
+var AddressList_AddressListId = &siofB
+var AddressList_AddressListArn = &sHyKN
+var AddressList_AddressListName = &stqCT
+var AddressList_CreatedTimestamp = &s9bn3
+var AddressList_LastUpdatedTimestamp = &s0YKE
+
+var _AddressListArn = &s8CJG
+
+var _AddressListId = &sOXeb
+
+var _AddressListName = &sk9uv
+
+var _AddressLists = &scafM
+var _AddressLists_member = &sJKyn
+
+var _AddressPageSize = &sPTen
+
+var _AddressPrefix = &sLlww
+
+var Analysis = &sSndH
+var Analysis_Analyzer = &suHB9
+var Analysis_ResultField = &skUw2
+
+var _AnalyzerArn = &sVLpc
+
+var Archive = &seM1H
+var Archive_ArchiveId = &sc8cM
+var Archive_ArchiveName = &syDu5
+var Archive_ArchiveState = &sUkxV
+var Archive_LastUpdatedTimestamp = &sXzqR
+
+var ArchiveAction = &sn8IZ
+var ArchiveAction_ActionFailurePolicy = &sD7Fb
+var ArchiveAction_TargetArchive = &ssWG7
+
+var _ArchiveArn = &sgPRl
+
+var ArchiveBooleanEmailAttribute = &sL7fc
+var ArchiveBooleanEmailAttribute_HAS_ATTACHMENTS = &sWLXM
+
+var ArchiveBooleanExpression = &sXyvh
+var ArchiveBooleanExpression_Evaluate = &srbYJ
+var ArchiveBooleanExpression_Operator = &sHCt8
+
+var ArchiveBooleanOperator = &sPzQR
+var ArchiveBooleanOperator_IS_TRUE = &sChqI
+var ArchiveBooleanOperator_IS_FALSE = &ssJ4u
+
+var ArchiveBooleanToEvaluate = &s67P6
+var ArchiveBooleanToEvaluate_Attribute = &sztFz
+
+var _ArchivedMessageId = &svsw8
+
+var ArchiveFilterCondition = &svdGU
+var ArchiveFilterCondition_StringExpression = &sd8oe
+var ArchiveFilterCondition_BooleanExpression = &sZW3r
+
+var _ArchiveFilterConditions = &sIRmn
+var _ArchiveFilterConditions_member = &sV6vV
+
+var ArchiveFilters = &sFhI4
+var ArchiveFilters_Include = &spXKE
+var ArchiveFilters_Unless = &sPy4T
+
+var _ArchiveId = &sK1DJ
+
+var _ArchiveIdString = &sN6KL
+
+var _ArchiveNameString = &sEtE5
+
+var ArchiveRetention = &s6S5q
+var ArchiveRetention_RetentionPeriod = &slUe6
+
+var _ArchivesList = &seyQm
+var _ArchivesList_member = &smcRW
+
+var ArchiveState = &s6Hfs
+var ArchiveState_ACTIVE = &so5U5
+var ArchiveState_PENDING_DELETION = &sXWfD
+
+var ArchiveStringEmailAttribute = &sWeUs
+var ArchiveStringEmailAttribute_TO = &sB94E
+var ArchiveStringEmailAttribute_FROM = &sowDY
+var ArchiveStringEmailAttribute_CC = &sx9zE
+var ArchiveStringEmailAttribute_SUBJECT = &sBHzn
+var ArchiveStringEmailAttribute_ENVELOPE_TO = &sL81o
+var ArchiveStringEmailAttribute_ENVELOPE_FROM = &sIw1l
+
+var ArchiveStringExpression = &sGYHM
+var ArchiveStringExpression_Evaluate = &sTCaa
+var ArchiveStringExpression_Operator = &s30DK
+var ArchiveStringExpression_Values = &seP5v
+
+var ArchiveStringOperator = &srzTA
+var ArchiveStringOperator_CONTAINS = &sW90a
+
+var ArchiveStringToEvaluate = &svPSo
+var ArchiveStringToEvaluate_Attribute = &sQVpi
+
+var BounceAction = &stO9p
+var BounceAction_ActionFailurePolicy = &sxmdw
+var BounceAction_RoleArn = &szTEc
+var BounceAction_Sender = &sIkAs
+var BounceAction_StatusCode = &sJCvO
+var BounceAction_SmtpReplyCode = &sXZh2
+var BounceAction_DiagnosticMessage = &sXWyP
+var BounceAction_Message = &s9k9n
+
+var _BounceMessage = &seVsJ
+
+var _CAContent = &s4Fbv
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _CrlContent = &sCU9h
+
+var DeliverToMailboxAction = &swC2r
+var DeliverToMailboxAction_ActionFailurePolicy = &sTmWt
+var DeliverToMailboxAction_MailboxArn = &s8DNT
+var DeliverToMailboxAction_RoleArn = &s88iT
+
+var DeliverToQBusinessAction = &slMbZ
+var DeliverToQBusinessAction_ActionFailurePolicy = &sLk7G
+var DeliverToQBusinessAction_ApplicationId = &sAyiq
+var DeliverToQBusinessAction_IndexId = &szsmJ
+var DeliverToQBusinessAction_RoleArn = &sd50m
+
+var _DiagnosticMessage = &sbDjj
+
+var DropAction = &sqFLW
+
+var _EmailAddress = &sjfig
+
+var _EmailReceivedHeadersList = &sfT1S
+var _EmailReceivedHeadersList_member = &sWTjo
+
+var Envelope = &sP1cN
+var Envelope_Helo = &sjlC6
+var Envelope_From = &sBhxb
+var Envelope_To = &sS1xQ
+
+var _ErrorMessage = &suPT3
+
+var ExportDestinationConfiguration = &sYWJV
+var ExportDestinationConfiguration_S3 = &sTXZ5
+
+var _ExportId = &swqvF
+
+var _ExportMaxResults = &s8T18
+
+var ExportState = &sOnxu
+var ExportState_QUEUED = &sWJsw
+var ExportState_PREPROCESSING = &sbwHW
+var ExportState_PROCESSING = &sd1OH
+var ExportState_COMPLETED = &si70n
+var ExportState_FAILED = &sNsFQ
+var ExportState_CANCELLED = &sjU6I
+
+var ExportStatus = &s4HPT
+var ExportStatus_SubmissionTimestamp = &stY0N
+var ExportStatus_CompletionTimestamp = &sHPh9
+var ExportStatus_State = &stP5f
+var ExportStatus_ErrorMessage = &sDMt9
+
+var ExportSummary = &s9aKY
+var ExportSummary_ExportId = &sdfj5
+var ExportSummary_Status = &sJe0u
+
+var _ExportSummaryList = &szHdR
+var _ExportSummaryList_member = &sOG0R
+
+var _HeaderName = &ssSmG
+
+var _HeaderValue = &skY0n
+
+var _IamRoleArn = &sXW48
+
+var _IdempotencyToken = &seXvk
+
+var _IdOrArn = &sh5E8
+
+var ImportDataFormat = &sYAbR
+var ImportDataFormat_ImportDataType = &spOWp
+
+var ImportDataType = &sCxa3
+var ImportDataType_CSV = &sFfEb
+var ImportDataType_JSON = &sKv5i
+
+var ImportJob = &sdilA
+var ImportJob_JobId = &sFjae
+var ImportJob_Name = &sV5lE
+var ImportJob_Status = &swYqo
+var ImportJob_PreSignedUrl = &s9HdV
+var ImportJob_ImportedItemsCount = &snvSW
+var ImportJob_FailedItemsCount = &sGrbV
+var ImportJob_ImportDataFormat = &sUmEB
+var ImportJob_AddressListId = &sF558
+var ImportJob_CreatedTimestamp = &sV6DS
+var ImportJob_StartTimestamp = &sWxHI
+var ImportJob_CompletedTimestamp = &slQd9
+var ImportJob_Error = &sBgnn
+
+var _ImportJobs = &sHtaR
+var _ImportJobs_member = &s4FOg
+
+var ImportJobStatus = &sTn4D
+var ImportJobStatus_CREATED = &s1FGS
+var ImportJobStatus_PROCESSING = &sX6Tn
+var ImportJobStatus_COMPLETED = &sKsln
+var ImportJobStatus_FAILED = &sPmlF
+var ImportJobStatus_STOPPED = &sZPUH
+
+var _IngressAddressListArnList = &s69AW
+var _IngressAddressListArnList_member = &s0sCe
+
+var IngressAddressListEmailAttribute = &svHUx
+var IngressAddressListEmailAttribute_RECIPIENT = &sgx6x
+
+var IngressAnalysis = &si8bE
+var IngressAnalysis_Analyzer = &slIdB
+var IngressAnalysis_ResultField = &sEnIq
+
+var IngressBooleanExpression = &s1IgP
+var IngressBooleanExpression_Evaluate = &sRbI0
+var IngressBooleanExpression_Operator = &sJkGa
+
+var IngressBooleanOperator = &sJjFc
+var IngressBooleanOperator_IS_TRUE = &svZvW
+var IngressBooleanOperator_IS_FALSE = &sevZG
+
+var IngressBooleanToEvaluate = &sGeCz
+var IngressBooleanToEvaluate_Analysis = &sU5G2
+var IngressBooleanToEvaluate_IsInAddressList = &sIkLn
+
+var IngressIpOperator = &srsuh
+var IngressIpOperator_CIDR_MATCHES = &sJ4fe
+var IngressIpOperator_NOT_CIDR_MATCHES = &s1Iwk
+
+var IngressIpToEvaluate = &sXQYp
+var IngressIpToEvaluate_Attribute = &stKFK
+
+var IngressIpv4Attribute = &sRIHo
+var IngressIpv4Attribute_SENDER_IP = &s75ss
+
+var IngressIpv4Expression = &siYcn
+var IngressIpv4Expression_Evaluate = &szgD2
+var IngressIpv4Expression_Operator = &sRGGJ
+var IngressIpv4Expression_Values = &sgko2
+
+var IngressIpv6Attribute = &sKaxA
+var IngressIpv6Attribute_SENDER_IPV6 = &s9yYX
+
+var IngressIpv6Expression = &sdmj1
+var IngressIpv6Expression_Evaluate = &sqM05
+var IngressIpv6Expression_Operator = &sVK1u
+var IngressIpv6Expression_Values = &sJzC1
+
+var IngressIpv6ToEvaluate = &stmxC
+var IngressIpv6ToEvaluate_Attribute = &sNBIu
+
+var IngressIsInAddressList = &s4wiu
+var IngressIsInAddressList_Attribute = &sAxqH
+var IngressIsInAddressList_AddressLists = &sB853
+
+var IngressPoint = &sqekW
+var IngressPoint_IngressPointName = &sNSFe
+var IngressPoint_IngressPointId = &sFYlL
+var IngressPoint_Status = &sNym3
+var IngressPoint_Type = &scOET
+var IngressPoint_ARecord = &sBrFj
+
+var _IngressPointARecord = &sFTuc
+
+var _IngressPointArn = &srwOy
+
+var IngressPointAuthConfiguration = &sEARB
+var IngressPointAuthConfiguration_IngressPointPasswordConfiguration = &sqClp
+var IngressPointAuthConfiguration_SecretArn = &so7Pq
+var IngressPointAuthConfiguration_TlsAuthConfiguration = &sdjUb
+
+var IngressPointConfiguration = &s1IOg
+var IngressPointConfiguration_SmtpPassword = &s7GLf
+var IngressPointConfiguration_SecretArn = &sUezY
+var IngressPointConfiguration_TlsAuthConfiguration = &s5Uj7
+
+var _IngressPointId = &s66N8
+
+var _IngressPointName = &sN7pq
+
+var IngressPointPasswordConfiguration = &sJLr9
+var IngressPointPasswordConfiguration_SmtpPasswordVersion = &shIC9
+var IngressPointPasswordConfiguration_PreviousSmtpPasswordVersion = &sowZH
+var IngressPointPasswordConfiguration_PreviousSmtpPasswordExpiryTimestamp = &sTyHV
+
+var _IngressPointsList = &sPyun
+var _IngressPointsList_member = &spZKg
+
+var IngressPointStatus = &sZQJJ
+var IngressPointStatus_PROVISIONING = &sDnGP
+var IngressPointStatus_DEPROVISIONING = &sDZwv
+var IngressPointStatus_UPDATING = &sNhaA
+var IngressPointStatus_ACTIVE = &sGcYI
+var IngressPointStatus_CLOSED = &sAsy5
+var IngressPointStatus_FAILED = &sfMuu
+var IngressPointStatus_ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST = &skjSx
+
+var IngressPointStatusToUpdate = &sxBnW
+var IngressPointStatusToUpdate_ACTIVE = &s5ED2
+var IngressPointStatusToUpdate_CLOSED = &sL951
+
+var IngressPointType = &suO4m
+var IngressPointType_OPEN = &s4lfe
+var IngressPointType_AUTH = &sKfQu
+var IngressPointType_MTLS = &suCJf
+
+var IngressStringEmailAttribute = &snm20
+var IngressStringEmailAttribute_RECIPIENT = &suhvC
+
+var IngressStringExpression = &sarR5
+var IngressStringExpression_Evaluate = &sIyXa
+var IngressStringExpression_Operator = &sRAdf
+var IngressStringExpression_Values = &seOmu
+
+var IngressStringOperator = &sgIGo
+var IngressStringOperator_EQUALS = &se7FH
+var IngressStringOperator_NOT_EQUALS = &sog5A
+var IngressStringOperator_STARTS_WITH = &sdMxG
+var IngressStringOperator_ENDS_WITH = &spXWn
+var IngressStringOperator_CONTAINS = &sQew0
+
+var IngressStringToEvaluate = &s4UqV
+var IngressStringToEvaluate_Attribute = &s9W1R
+var IngressStringToEvaluate_Analysis = &syQM4
+
+var IngressTlsAttribute = &svp4U
+var IngressTlsAttribute_TLS_PROTOCOL = &sqHMy
+
+var IngressTlsProtocolAttribute = &sMy5A
+var IngressTlsProtocolAttribute_TLS1_2 = &soDm4
+var IngressTlsProtocolAttribute_TLS1_3 = &sUsaQ
+
+var IngressTlsProtocolExpression = &snPSb
+var IngressTlsProtocolExpression_Evaluate = &sicyx
+var IngressTlsProtocolExpression_Operator = &sP8GQ
+var IngressTlsProtocolExpression_Value = &sibp9
+
+var IngressTlsProtocolOperator = &sjyQK
+var IngressTlsProtocolOperator_MINIMUM_TLS_VERSION = &sp9AB
+var IngressTlsProtocolOperator_IS = &sOL4w
+
+var IngressTlsProtocolToEvaluate = &sMGKi
+var IngressTlsProtocolToEvaluate_Attribute = &sWR2f
+
+var InvokeLambdaAction = &sw18q
+var InvokeLambdaAction_ActionFailurePolicy = &syr6q
+var InvokeLambdaAction_FunctionArn = &sKVOA
+var InvokeLambdaAction_InvocationType = &sDX2N
+var InvokeLambdaAction_RoleArn = &sASDt
+var InvokeLambdaAction_RetryTimeMinutes = &sH12v
+
+var IpType = &spg7S
+var IpType_IPV4 = &sxWyE
+var IpType_DUAL_STACK = &s8RdT
+
+var _Ipv4Cidr = &se4Ro
+
+var _Ipv4Cidrs = &s17o9
+var _Ipv4Cidrs_member = &sNyGE
+
+var _Ipv6Cidr = &szukT
+
+var _Ipv6Cidrs = &sw2y9
+var _Ipv6Cidrs_member = &saZaf
+
+var _JobId = &s00Ac
+
+var _JobItemsCount = &sFsqd
+
+var _JobName = &sz9PM
+
+var _KmsKeyArn = &sNyb9
+
+var _KmsKeyId = &sKbe2
+
+var _LambdaFunctionArn = &sooAp
+
+var LambdaInvocationType = &sklId
+var LambdaInvocationType_EVENT = &sVHdT
+var LambdaInvocationType_REQUEST_RESPONSE = &szmQZ
+
+var _LambdaRetryTimeMinutes = &sJUuW
+
+var MailFrom = &svHUm
+var MailFrom_REPLACE = &svGtC
+var MailFrom_PRESERVE = &sNziK
+
+var _MaxMessageSizeBytes = &sEqnl
+
+var MessageBody = &sz7KD
+var MessageBody_Text = &sS8lj
+var MessageBody_Html = &sYQIc
+var MessageBody_MessageMalformed = &s2ZPb
+
+var Metadata = &sfr1t
+var Metadata_Timestamp = &sLFIx
+var Metadata_IngressPointId = &sfK6z
+var Metadata_TrafficPolicyId = &sP3Gm
+var Metadata_RuleSetId = &sPBGd
+var Metadata_SenderHostname = &sqqIk
+var Metadata_SenderIpAddress = &s4Js1
+var Metadata_TlsCipherSuite = &smN4v
+var Metadata_TlsProtocol = &sx6Ny
+var Metadata_SendingMethod = &sncyf
+var Metadata_SourceIdentity = &sC4F5
+var Metadata_SendingPool = &swxoW
+var Metadata_ConfigurationSet = &s4fKn
+var Metadata_SourceArn = &sxubQ
+
+var _MimeHeaderAttribute = &ssCQl
+
+var _NameOrArn = &sJtWu
+
+var NetworkConfiguration = &sEyg1
+var NetworkConfiguration_PublicNetworkConfiguration = &sQ5Sm
+var NetworkConfiguration_PrivateNetworkConfiguration = &s4khV
+
+var NoAuthentication = &sEIz7
+
+var _PageSize = &s8Rgu
+
+var _PaginationToken = &sMfLZ
+
+var PolicyCondition = &sW8wb
+var PolicyCondition_StringExpression = &sPmJ9
+var PolicyCondition_IpExpression = &sUtcD
+var PolicyCondition_Ipv6Expression = &sxvBk
+var PolicyCondition_TlsExpression = &s5OJL
+var PolicyCondition_BooleanExpression = &slEXV
+
+var _PolicyConditions = &sL5M5
+var _PolicyConditions_member = &sOAzE
+
+var PolicyStatement = &spbw2
+var PolicyStatement_Conditions = &sBVgl
+var PolicyStatement_Action = &s84MX
+
+var _PolicyStatementList = &sACtP
+var _PolicyStatementList_member = &sloCk
+
+var _PreSignedUrl = &s0Z7O
+
+var PrivateNetworkConfiguration = &sl1zQ
+var PrivateNetworkConfiguration_VpcEndpointId = &sCMCt
+
+var PublicNetworkConfiguration = &sqw2T
+var PublicNetworkConfiguration_IpType = &szut1
+
+var _QBusinessApplicationId = &sCuLH
+
+var _QBusinessIndexId = &sK524
+
+var _Recipients = &sNxBt
+var _Recipients_member = &st4r6
+
+var Relay = &sqYb7
+var Relay_RelayId = &s3OP6
+var Relay_RelayName = &seI13
+var Relay_LastModifiedTimestamp = &sToBv
+
+var RelayAction = &swHfQ
+var RelayAction_ActionFailurePolicy = &s5Gm0
+var RelayAction_Relay = &sk4HC
+var RelayAction_MailFrom = &sprTk
+
+var _RelayArn = &sJe6V
+
+var RelayAuthentication = &s57Cw
+var RelayAuthentication_SecretArn = &s1weR
+var RelayAuthentication_NoAuthentication = &sB5Bf
+
+var _RelayId = &sotEA
+
+var _RelayName = &sjiTj
+
+var _Relays = &sNreH
+var _Relays_member = &sPjFB
+
+var _RelayServerName = &sSpc9
+
+var _RelayServerPort = &skTHE
+
+var ReplaceRecipientAction = &sSs62
+var ReplaceRecipientAction_ReplaceWith = &s9Tkd
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _ResultField = &salHZ
+
+var RetentionPeriod = &sgxzN
+var RetentionPeriod_THREE_MONTHS = &sZI7T
+var RetentionPeriod_SIX_MONTHS = &sQlUu
+var RetentionPeriod_NINE_MONTHS = &sna8v
+var RetentionPeriod_ONE_YEAR = &sTMph
+var RetentionPeriod_EIGHTEEN_MONTHS = &s21pd
+var RetentionPeriod_TWO_YEARS = &sD0vq
+var RetentionPeriod_THIRTY_MONTHS = &sCHIu
+var RetentionPeriod_THREE_YEARS = &s8JyT
+var RetentionPeriod_FOUR_YEARS = &sGhxJ
+var RetentionPeriod_FIVE_YEARS = &sUGMj
+var RetentionPeriod_SIX_YEARS = &svFGa
+var RetentionPeriod_SEVEN_YEARS = &szr1Z
+var RetentionPeriod_EIGHT_YEARS = &sM3Nb
+var RetentionPeriod_NINE_YEARS = &skFx5
+var RetentionPeriod_TEN_YEARS = &sLONa
+var RetentionPeriod_PERMANENT = &s36pB
+
+var Row = &s31yq
+var Row_ArchivedMessageId = &soLez
+var Row_ReceivedTimestamp = &saZwB
+var Row_Date = &s3s3p
+var Row_To = &s7bYL
+var Row_From = &sMosw
+var Row_Cc = &s20Fz
+var Row_Subject = &sG9jM
+var Row_MessageId = &sllI7
+var Row_HasAttachments = &sXmRt
+var Row_ReceivedHeaders = &s6GNQ
+var Row_InReplyTo = &sn4tD
+var Row_XMailer = &stVNV
+var Row_XOriginalMailer = &s6J7A
+var Row_XPriority = &sVqNs
+var Row_IngressPointId = &sH0iE
+var Row_SenderHostname = &sY8X0
+var Row_SenderIpAddress = &sHrxq
+var Row_Envelope = &sIXld
+var Row_SourceArn = &sD2mU
+
+var _RowsList = &sVAmF
+var _RowsList_member = &sdfNN
+
+var Rule = &sBU3s
+var Rule_Name = &sdgt1
+var Rule_Conditions = &srxey
+var Rule_Unless = &sa5oL
+var Rule_Actions = &sbYgE
+
+var RuleAction = &sDHEE
+var RuleAction_Drop = &sFaFX
+var RuleAction_Relay = &s9BiR
+var RuleAction_Archive = &slzoy
+var RuleAction_WriteToS3 = &sPjbl
+var RuleAction_Send = &s7GyA
+var RuleAction_AddHeader = &sNS73
+var RuleAction_ReplaceRecipient = &saQQe
+var RuleAction_DeliverToMailbox = &sHj2O
+var RuleAction_DeliverToQBusiness = &so7cs
+var RuleAction_PublishToSns = &sdufI
+var RuleAction_Bounce = &sW4C0
+var RuleAction_InvokeLambda = &sAN0c
+
+var _RuleActions = &sr294
+var _RuleActions_member = &s8jhX
+
+var _RuleAddressListArnList = &s5Mar
+var _RuleAddressListArnList_member = &sHrpr
+
+var RuleAddressListEmailAttribute = &s5ZFb
+var RuleAddressListEmailAttribute_RECIPIENT = &sN8Rw
+var RuleAddressListEmailAttribute_MAIL_FROM = &sCUfH
+var RuleAddressListEmailAttribute_SENDER = &s9Z2m
+var RuleAddressListEmailAttribute_FROM = &scyux
+var RuleAddressListEmailAttribute_TO = &sgPua
+var RuleAddressListEmailAttribute_CC = &slWmz
+
+var RuleBooleanEmailAttribute = &sEzIn
+var RuleBooleanEmailAttribute_READ_RECEIPT_REQUESTED = &sTQfn
+var RuleBooleanEmailAttribute_TLS = &sPRI4
+var RuleBooleanEmailAttribute_TLS_WRAPPED = &s79jq
+
+var RuleBooleanExpression = &s1HR6
+var RuleBooleanExpression_Evaluate = &sLMSI
+var RuleBooleanExpression_Operator = &ssSE6
+
+var RuleBooleanOperator = &sf2Pn
+var RuleBooleanOperator_IS_TRUE = &s6bkG
+var RuleBooleanOperator_IS_FALSE = &sjiQl
+
+var RuleBooleanToEvaluate = &siglX
+var RuleBooleanToEvaluate_Attribute = &sgMVY
+var RuleBooleanToEvaluate_Analysis = &sE2zC
+var RuleBooleanToEvaluate_IsInAddressList = &sFg7s
+
+var RuleClientCertificateAttribute = &sXX5B
+var RuleClientCertificateAttribute_CN = &sN0EA
+var RuleClientCertificateAttribute_SAN_RFC822_NAME = &sbAGi
+var RuleClientCertificateAttribute_SAN_DNS_NAME = &sWWMF
+var RuleClientCertificateAttribute_SAN_DIRECTORY_NAME = &smCIR
+var RuleClientCertificateAttribute_SAN_UNIFORM_RESOURCE_IDENTIFIER = &spNFQ
+var RuleClientCertificateAttribute_SAN_IP_ADDRESS = &smt30
+var RuleClientCertificateAttribute_SAN_REGISTERED_ID = &sUO3E
+var RuleClientCertificateAttribute_SERIAL_NUMBER = &sakUY
+
+var RuleCondition = &sVWnV
+var RuleCondition_BooleanExpression = &sqQTM
+var RuleCondition_StringExpression = &sR5em
+var RuleCondition_NumberExpression = &s5dvB
+var RuleCondition_IpExpression = &slQrc
+var RuleCondition_VerdictExpression = &sgxMz
+var RuleCondition_DmarcExpression = &syEM8
+
+var _RuleConditions = &s0U1S
+var _RuleConditions_member = &sgWLP
+
+var RuleDmarcExpression = &s57e0
+var RuleDmarcExpression_Operator = &sTGne
+var RuleDmarcExpression_Values = &sm6Jy
+
+var RuleDmarcOperator = &s2Rpc
+var RuleDmarcOperator_EQUALS = &svoUJ
+var RuleDmarcOperator_NOT_EQUALS = &s6FCJ
+
+var RuleDmarcPolicy = &sUWkC
+var RuleDmarcPolicy_NONE = &sWo0J
+var RuleDmarcPolicy_QUARANTINE = &sEY77
+var RuleDmarcPolicy_REJECT = &sGmJI
+
+var _RuleDmarcValueList = &sxYBC
+var _RuleDmarcValueList_member = &s1eG1
+
+var RuleIpEmailAttribute = &srBpm
+var RuleIpEmailAttribute_SOURCE_IP = &sCXT4
+
+var RuleIpExpression = &sdQMe
+var RuleIpExpression_Evaluate = &sgQSq
+var RuleIpExpression_Operator = &syb5E
+var RuleIpExpression_Values = &scc5X
+
+var RuleIpOperator = &sRLJX
+var RuleIpOperator_CIDR_MATCHES = &s417v
+var RuleIpOperator_NOT_CIDR_MATCHES = &sjvBN
+
+var _RuleIpStringValue = &s6DTp
+
+var RuleIpToEvaluate = &sK1aN
+var RuleIpToEvaluate_Attribute = &smh07
+
+var _RuleIpValueList = &sBhAg
+var _RuleIpValueList_member = &sZVAi
+
+var RuleIsInAddressList = &stnis
+var RuleIsInAddressList_Attribute = &sCuQ8
+var RuleIsInAddressList_AddressLists = &sTHRZ
+
+var _RuleName = &sTzsn
+
+var RuleNumberEmailAttribute = &sNOX9
+var RuleNumberEmailAttribute_MESSAGE_SIZE = &sCQy6
+
+var RuleNumberExpression = &sdcQl
+var RuleNumberExpression_Evaluate = &sdpBy
+var RuleNumberExpression_Operator = &sCrwm
+var RuleNumberExpression_Value = &sOFqk
+
+var RuleNumberOperator = &sGSH7
+var RuleNumberOperator_EQUALS = &sCoH9
+var RuleNumberOperator_NOT_EQUALS = &sfeax
+var RuleNumberOperator_LESS_THAN = &sjNxD
+var RuleNumberOperator_GREATER_THAN = &s07LQ
+var RuleNumberOperator_LESS_THAN_OR_EQUAL = &sgQ7w
+var RuleNumberOperator_GREATER_THAN_OR_EQUAL = &sxy9r
+
+var RuleNumberToEvaluate = &smjU3
+var RuleNumberToEvaluate_Attribute = &syE1I
+
+var _Rules = &sgK67
+var _Rules_member = &sUbY7
+
+var RuleSet = &s4OlR
+var RuleSet_RuleSetId = &scmSQ
+var RuleSet_RuleSetName = &s3KFM
+var RuleSet_LastModificationDate = &sQNQe
+
+var _RuleSetArn = &suTdg
+
+var _RuleSetId = &suws8
+
+var _RuleSetName = &shkjM
+
+var _RuleSets = &s4MaS
+var _RuleSets_member = &sWLHd
+
+var RuleStringEmailAttribute = &sSntt
+var RuleStringEmailAttribute_MAIL_FROM = &sauBc
+var RuleStringEmailAttribute_HELO = &sYUZ5
+var RuleStringEmailAttribute_RECIPIENT = &sFTEC
+var RuleStringEmailAttribute_SENDER = &sjjim
+var RuleStringEmailAttribute_FROM = &s3IOE
+var RuleStringEmailAttribute_SUBJECT = &sVg7D
+var RuleStringEmailAttribute_TO = &sEGiI
+var RuleStringEmailAttribute_CC = &sqNwt
+
+var RuleStringExpression = &sQALp
+var RuleStringExpression_Evaluate = &sNEUK
+var RuleStringExpression_Operator = &sNEfr
+var RuleStringExpression_Values = &sOTXs
+
+var _RuleStringList = &sgqPv
+var _RuleStringList_member = &sWVdG
+
+var RuleStringOperator = &s4inZ
+var RuleStringOperator_EQUALS = &slcLA
+var RuleStringOperator_NOT_EQUALS = &sHI4H
+var RuleStringOperator_STARTS_WITH = &s1Ixe
+var RuleStringOperator_ENDS_WITH = &sidEd
+var RuleStringOperator_CONTAINS = &sMIFL
+
+var RuleStringToEvaluate = &sWZqg
+var RuleStringToEvaluate_Attribute = &sOkjS
+var RuleStringToEvaluate_MimeHeaderAttribute = &sGiA7
+var RuleStringToEvaluate_Analysis = &sXryk
+var RuleStringToEvaluate_ClientCertificateAttribute = &sSzoE
+
+var _RuleStringValue = &sqbBf
+
+var RuleVerdict = &sPoUl
+var RuleVerdict_PASS = &s4igF
+var RuleVerdict_FAIL = &stdhQ
+var RuleVerdict_GRAY = &sZbAt
+var RuleVerdict_PROCESSING_FAILED = &sGjiz
+
+var RuleVerdictAttribute = &sDaWp
+var RuleVerdictAttribute_SPF = &sTIIA
+var RuleVerdictAttribute_DKIM = &sTW1m
+
+var RuleVerdictExpression = &sK1RG
+var RuleVerdictExpression_Evaluate = &sm3YV
+var RuleVerdictExpression_Operator = &sInmg
+var RuleVerdictExpression_Values = &s7NvZ
+
+var RuleVerdictOperator = &sHxWM
+var RuleVerdictOperator_EQUALS = &swrWd
+var RuleVerdictOperator_NOT_EQUALS = &srj28
+
+var RuleVerdictToEvaluate = &sjU0l
+var RuleVerdictToEvaluate_Attribute = &sNc1e
+var RuleVerdictToEvaluate_Analysis = &sR0kI
+
+var _RuleVerdictValueList = &siw0f
+var _RuleVerdictValueList_member = &sFiux
+
+var S3Action = &skPFE
+var S3Action_ActionFailurePolicy = &s2dyU
+var S3Action_RoleArn = &s7Ir0
+var S3Action_S3Bucket = &sjDqr
+var S3Action_S3Prefix = &s5Smy
+var S3Action_S3SseKmsKeyId = &scy62
+
+var _S3Bucket = &sQbiU
+
+var S3ExportDestinationConfiguration = &sP8TD
+var S3ExportDestinationConfiguration_S3Location = &ssQfa
+
+var _S3Location = &sJu0v
+
+var _S3Prefix = &sHwmy
+
+var _S3PresignedURL = &s23g8
+
+var SavedAddress = &sQd7a
+var SavedAddress_Address = &s0zxk
+var SavedAddress_CreatedTimestamp = &sy0Sn
+
+var _SavedAddresses = &swoOK
+var _SavedAddresses_member = &stu7h
+
+var _SearchId = &sg4Xp
+
+var _SearchMaxResults = &sUiga
+
+var SearchState = &sKE47
+var SearchState_QUEUED = &smLY3
+var SearchState_RUNNING = &sPJsu
+var SearchState_COMPLETED = &sMxkh
+var SearchState_FAILED = &sycUX
+var SearchState_CANCELLED = &s8cEI
+
+var SearchStatus = &sAueZ
+var SearchStatus_SubmissionTimestamp = &sK1gP
+var SearchStatus_CompletionTimestamp = &svDkG
+var SearchStatus_State = &shcdU
+var SearchStatus_ErrorMessage = &sKgaG
+
+var SearchSummary = &sDigz
+var SearchSummary_SearchId = &sKCmz
+var SearchSummary_Status = &slwkH
+
+var _SearchSummaryList = &su99q
+var _SearchSummaryList_member = &sFSTy
+
+var _SecretArn = &syanT
+
+var SendAction = &szmYf
+var SendAction_ActionFailurePolicy = &s3O6g
+var SendAction_RoleArn = &sECBk
+
+var _SenderIpAddress = &sI2aB
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var _SmtpPassword = &s6suo
+
+var _SmtpReplyCode = &s0Uc2
+
+var SnsAction = &savsC
+var SnsAction_ActionFailurePolicy = &sSy4D
+var SnsAction_TopicArn = &szyDr
+var SnsAction_RoleArn = &sM3KA
+var SnsAction_Encoding = &seZ3g
+var SnsAction_PayloadType = &sJVuF
+
+var SnsNotificationEncoding = &shBb9
+var SnsNotificationEncoding_UTF_8 = &sOfR2
+var SnsNotificationEncoding_BASE64 = &ssE7D
+
+var SnsNotificationPayloadType = &s8utI
+var SnsNotificationPayloadType_HEADERS = &szrs8
+var SnsNotificationPayloadType_CONTENT = &syaiv
+
+var _SnsTopicArn = &sCCH1
+
+var _StatusCode = &sQ7cK
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _StringValue = &sDQwa
+
+var _StringValueList = &sBaxL
+var _StringValueList_member = &sqenh
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TaggableResourceArn = &svEEy
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var TlsAuthConfiguration = &sDzNX
+var TlsAuthConfiguration_TrustStore = &s6AaM
+
+var TlsPolicy = &s43IG
+var TlsPolicy_REQUIRED = &sTqM2
+var TlsPolicy_OPTIONAL = &sXkir
+var TlsPolicy_FIPS = &sX2lq
+
+var TrafficPolicy = &s0idw
+var TrafficPolicy_TrafficPolicyName = &suVjL
+var TrafficPolicy_TrafficPolicyId = &slA1v
+var TrafficPolicy_DefaultAction = &s8kH1
+
+var _TrafficPolicyArn = &soa34
+
+var _TrafficPolicyId = &sRTz7
+
+var _TrafficPolicyList = &s5LTG
+var _TrafficPolicyList_member = &sC3fj
+
+var _TrafficPolicyName = &su4AZ
+
+var TrustStore = &shvzK
+var TrustStore_CAContent = &sMUEi
+var TrustStore_CrlContent = &sM0tX
+var TrustStore_KmsKeyArn = &sCpQw
+
+var TrustStoreResponseOption = &sSVbz
+var TrustStoreResponseOption_EXCLUDE = &spv2M
+var TrustStoreResponseOption_INCLUDE = &sIkMC
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var _VpcEndpointId = &sFV0Q
+
+var CreateAddonInstanceRequest = &sPRfU
+var CreateAddonInstanceRequest_ClientToken = &sDEla
+var CreateAddonInstanceRequest_AddonSubscriptionId = &sJcO1
+var CreateAddonInstanceRequest_Tags = &sObAB
+
+var CreateAddonInstanceResponse = &sXGPc
+var CreateAddonInstanceResponse_AddonInstanceId = &sqNoH
+
+var CreateAddonSubscriptionRequest = &s4Czq
+var CreateAddonSubscriptionRequest_ClientToken = &sPMAr
+var CreateAddonSubscriptionRequest_AddonName = &sY6P7
+var CreateAddonSubscriptionRequest_Tags = &sQYuo
+
+var CreateAddonSubscriptionResponse = &sKGNe
+var CreateAddonSubscriptionResponse_AddonSubscriptionId = &s4F7N
+
+var CreateAddressListImportJobRequest = &sb1Wp
+var CreateAddressListImportJobRequest_ClientToken = &shSwu
+var CreateAddressListImportJobRequest_AddressListId = &sXGj9
+var CreateAddressListImportJobRequest_Name = &sjc3f
+var CreateAddressListImportJobRequest_ImportDataFormat = &suwL9
+
+var CreateAddressListImportJobResponse = &sufGV
+var CreateAddressListImportJobResponse_JobId = &sGl7b
+var CreateAddressListImportJobResponse_PreSignedUrl = &sdldu
+
+var CreateAddressListRequest = &s4fM9
+var CreateAddressListRequest_ClientToken = &sNOkV
+var CreateAddressListRequest_AddressListName = &sOhLJ
+var CreateAddressListRequest_Tags = &stkOH
+
+var CreateAddressListResponse = &sI26d
+var CreateAddressListResponse_AddressListId = &sFAza
+
+var CreateArchiveRequest = &sMUGb
+var CreateArchiveRequest_ClientToken = &s3f7l
+var CreateArchiveRequest_ArchiveName = &s4Erl
+var CreateArchiveRequest_Retention = &sVYQL
+var CreateArchiveRequest_KmsKeyArn = &sJJtW
+var CreateArchiveRequest_Tags = &sb8Q5
+
+var CreateArchiveResponse = &sCKFH
+var CreateArchiveResponse_ArchiveId = &sQcA9
+
+var CreateIngressPointRequest = &sMeqc
+var CreateIngressPointRequest_ClientToken = &sIUcU
+var CreateIngressPointRequest_IngressPointName = &se6TT
+var CreateIngressPointRequest_Type = &sdKPU
+var CreateIngressPointRequest_RuleSetId = &szkSG
+var CreateIngressPointRequest_TrafficPolicyId = &suIuG
+var CreateIngressPointRequest_IngressPointConfiguration = &sZEAg
+var CreateIngressPointRequest_NetworkConfiguration = &scU4h
+var CreateIngressPointRequest_TlsPolicy = &sxbrB
+var CreateIngressPointRequest_Tags = &szPyT
+
+var CreateIngressPointResponse = &sKYF0
+var CreateIngressPointResponse_IngressPointId = &sFceA
+
+var CreateRelayRequest = &s54fP
+var CreateRelayRequest_ClientToken = &sPTM6
+var CreateRelayRequest_RelayName = &sEMXW
+var CreateRelayRequest_ServerName = &sOE59
+var CreateRelayRequest_ServerPort = &sLAII
+var CreateRelayRequest_Authentication = &s179P
+var CreateRelayRequest_Tags = &suzdj
+
+var CreateRelayResponse = &spZuj
+var CreateRelayResponse_RelayId = &sODc3
+
+var CreateRuleSetRequest = &sRzDR
+var CreateRuleSetRequest_ClientToken = &sDnss
+var CreateRuleSetRequest_RuleSetName = &scjY9
+var CreateRuleSetRequest_Rules = &sgLkx
+var CreateRuleSetRequest_Tags = &sph8Q
+
+var CreateRuleSetResponse = &sOtT3
+var CreateRuleSetResponse_RuleSetId = &s3kkS
+
+var CreateTrafficPolicyRequest = &sDefd
+var CreateTrafficPolicyRequest_ClientToken = &sQTQq
+var CreateTrafficPolicyRequest_TrafficPolicyName = &sVqqf
+var CreateTrafficPolicyRequest_PolicyStatements = &sgKnr
+var CreateTrafficPolicyRequest_DefaultAction = &sJu04
+var CreateTrafficPolicyRequest_MaxMessageSizeBytes = &sNHwm
+var CreateTrafficPolicyRequest_Tags = &sZS1f
+
+var CreateTrafficPolicyResponse = &sDcJQ
+var CreateTrafficPolicyResponse_TrafficPolicyId = &sTQhX
+
+var DeleteAddonInstanceRequest = &sRrY0
+var DeleteAddonInstanceRequest_AddonInstanceId = &sLfge
+
+var DeleteAddonInstanceResponse = &sXMXc
+
+var DeleteAddonSubscriptionRequest = &sHGFf
+var DeleteAddonSubscriptionRequest_AddonSubscriptionId = &snvHD
+
+var DeleteAddonSubscriptionResponse = &sd04r
+
+var DeleteAddressListRequest = &s4eMA
+var DeleteAddressListRequest_AddressListId = &sk5kH
+
+var DeleteAddressListResponse = &sBwEY
+
+var DeleteArchiveRequest = &s1vhX
+var DeleteArchiveRequest_ArchiveId = &scjZg
+
+var DeleteArchiveResponse = &sMqzJ
+
+var DeleteIngressPointRequest = &soFKI
+var DeleteIngressPointRequest_IngressPointId = &sx4wD
+
+var DeleteIngressPointResponse = &sHNBP
+
+var DeleteRelayRequest = &shKbV
+var DeleteRelayRequest_RelayId = &sIyPS
+
+var DeleteRelayResponse = &su9J9
+
+var DeleteRuleSetRequest = &s2ace
+var DeleteRuleSetRequest_RuleSetId = &sTVKO
+
+var DeleteRuleSetResponse = &sALD8
+
+var DeleteTrafficPolicyRequest = &scD5Z
+var DeleteTrafficPolicyRequest_TrafficPolicyId = &snVnO
+
+var DeleteTrafficPolicyResponse = &sScN5
+
+var DeregisterMemberFromAddressListRequest = &s8DAY
+var DeregisterMemberFromAddressListRequest_AddressListId = &spWOU
+var DeregisterMemberFromAddressListRequest_Address = &sBzQY
+
+var DeregisterMemberFromAddressListResponse = &skppn
+
+var GetAddonInstanceRequest = &spxTW
+var GetAddonInstanceRequest_AddonInstanceId = &sAeYN
+
+var GetAddonInstanceResponse = &s1axK
+var GetAddonInstanceResponse_AddonSubscriptionId = &sFV5M
+var GetAddonInstanceResponse_AddonName = &sIJxB
+var GetAddonInstanceResponse_AddonInstanceArn = &sVuow
+var GetAddonInstanceResponse_CreatedTimestamp = &s4pFA
+
+var GetAddonSubscriptionRequest = &sBArm
+var GetAddonSubscriptionRequest_AddonSubscriptionId = &sMh0Z
+
+var GetAddonSubscriptionResponse = &smx6D
+var GetAddonSubscriptionResponse_AddonName = &sDaPX
+var GetAddonSubscriptionResponse_AddonSubscriptionArn = &sfDoO
+var GetAddonSubscriptionResponse_CreatedTimestamp = &sUSBD
+
+var GetAddressListImportJobRequest = &sMC0P
+var GetAddressListImportJobRequest_JobId = &sz00G
+
+var GetAddressListImportJobResponse = &s1ksC
+var GetAddressListImportJobResponse_JobId = &s9X9O
+var GetAddressListImportJobResponse_Name = &s9r2X
+var GetAddressListImportJobResponse_Status = &sAM2z
+var GetAddressListImportJobResponse_PreSignedUrl = &sXPRF
+var GetAddressListImportJobResponse_ImportedItemsCount = &sfIBd
+var GetAddressListImportJobResponse_FailedItemsCount = &sSde7
+var GetAddressListImportJobResponse_ImportDataFormat = &sy19W
+var GetAddressListImportJobResponse_AddressListId = &sw49y
+var GetAddressListImportJobResponse_CreatedTimestamp = &sddWS
+var GetAddressListImportJobResponse_StartTimestamp = &srrtJ
+var GetAddressListImportJobResponse_CompletedTimestamp = &senf3
+var GetAddressListImportJobResponse_Error = &sGpz5
+
+var GetAddressListRequest = &sazfg
+var GetAddressListRequest_AddressListId = &sxdmd
+
+var GetAddressListResponse = &sMmfN
+var GetAddressListResponse_AddressListId = &sOxct
+var GetAddressListResponse_AddressListArn = &sBqp5
+var GetAddressListResponse_AddressListName = &si0BJ
+var GetAddressListResponse_CreatedTimestamp = &seLoy
+var GetAddressListResponse_LastUpdatedTimestamp = &sVET0
+
+var GetArchiveExportRequest = &sJZ7g
+var GetArchiveExportRequest_ExportId = &sVxnv
+
+var GetArchiveExportResponse = &sJonL
+var GetArchiveExportResponse_ArchiveId = &siMSh
+var GetArchiveExportResponse_Filters = &sKVWI
+var GetArchiveExportResponse_FromTimestamp = &s9RGm
+var GetArchiveExportResponse_ToTimestamp = &sR9Pw
+var GetArchiveExportResponse_MaxResults = &spayI
+var GetArchiveExportResponse_ExportDestinationConfiguration = &s5WB2
+var GetArchiveExportResponse_Status = &srxRe
+
+var GetArchiveRequest = &sMiRI
+var GetArchiveRequest_ArchiveId = &sUgEn
+
+var GetArchiveMessageContentRequest = &svFRC
+var GetArchiveMessageContentRequest_ArchivedMessageId = &sDDyb
+
+var GetArchiveMessageContentResponse = &s2i30
+var GetArchiveMessageContentResponse_Body = &soRvc
+
+var GetArchiveMessageRequest = &srQZM
+var GetArchiveMessageRequest_ArchivedMessageId = &srTh6
+
+var GetArchiveMessageResponse = &sZzgH
+var GetArchiveMessageResponse_MessageDownloadLink = &s9uyo
+var GetArchiveMessageResponse_Metadata = &sGbEw
+var GetArchiveMessageResponse_Envelope = &s45YM
+
+var GetArchiveResponse = &s5KJw
+var GetArchiveResponse_ArchiveId = &sQruh
+var GetArchiveResponse_ArchiveName = &sLaBU
+var GetArchiveResponse_ArchiveArn = &sD8og
+var GetArchiveResponse_ArchiveState = &sdHOd
+var GetArchiveResponse_Retention = &sFABd
+var GetArchiveResponse_CreatedTimestamp = &s0OY5
+var GetArchiveResponse_LastUpdatedTimestamp = &s8z4d
+var GetArchiveResponse_KmsKeyArn = &sUGrM
+
+var GetArchiveSearchRequest = &ssrR1
+var GetArchiveSearchRequest_SearchId = &sfL1v
+
+var GetArchiveSearchResponse = &sxfsK
+var GetArchiveSearchResponse_ArchiveId = &s1LJm
+var GetArchiveSearchResponse_Filters = &sLBb2
+var GetArchiveSearchResponse_FromTimestamp = &sEdiK
+var GetArchiveSearchResponse_ToTimestamp = &sKUtf
+var GetArchiveSearchResponse_MaxResults = &s3EV8
+var GetArchiveSearchResponse_Status = &sbyB9
+
+var GetArchiveSearchResultsRequest = &saMtQ
+var GetArchiveSearchResultsRequest_SearchId = &s6pGB
+
+var GetArchiveSearchResultsResponse = &sPdya
+var GetArchiveSearchResultsResponse_Rows = &sLKvS
+
+var GetIngressPointRequest = &s9usE
+var GetIngressPointRequest_IngressPointId = &s4mbY
+var GetIngressPointRequest_IncludeTrustStoreContents = &sK4J4
+
+var GetIngressPointResponse = &sK6AB
+var GetIngressPointResponse_IngressPointId = &s2Vfe
+var GetIngressPointResponse_IngressPointName = &sZwHe
+var GetIngressPointResponse_IngressPointArn = &sJEko
+var GetIngressPointResponse_Status = &seU0P
+var GetIngressPointResponse_Type = &sR08V
+var GetIngressPointResponse_ARecord = &suMDX
+var GetIngressPointResponse_RuleSetId = &sxzoK
+var GetIngressPointResponse_TrafficPolicyId = &skcwa
+var GetIngressPointResponse_IngressPointAuthConfiguration = &slaiJ
+var GetIngressPointResponse_NetworkConfiguration = &saahP
+var GetIngressPointResponse_TlsPolicy = &sAleg
+var GetIngressPointResponse_CreatedTimestamp = &sgcu2
+var GetIngressPointResponse_LastUpdatedTimestamp = &sQPLM
+
+var GetMemberOfAddressListRequest = &sPFYH
+var GetMemberOfAddressListRequest_AddressListId = &sBRb0
+var GetMemberOfAddressListRequest_Address = &sy8Fa
+
+var GetMemberOfAddressListResponse = &s69Mu
+var GetMemberOfAddressListResponse_Address = &sYLz1
+var GetMemberOfAddressListResponse_CreatedTimestamp = &sk2LT
+
+var GetRelayRequest = &sE8nn
+var GetRelayRequest_RelayId = &sRQBO
+
+var GetRelayResponse = &sJaGj
+var GetRelayResponse_RelayId = &siEhY
+var GetRelayResponse_RelayArn = &sGl6p
+var GetRelayResponse_RelayName = &suLvV
+var GetRelayResponse_ServerName = &sja5X
+var GetRelayResponse_ServerPort = &sBJjE
+var GetRelayResponse_Authentication = &sO1lQ
+var GetRelayResponse_CreatedTimestamp = &smedG
+var GetRelayResponse_LastModifiedTimestamp = &sQ6FD
+
+var GetRuleSetRequest = &sk7xZ
+var GetRuleSetRequest_RuleSetId = &ss0Ue
+
+var GetRuleSetResponse = &sygyj
+var GetRuleSetResponse_RuleSetId = &sON30
+var GetRuleSetResponse_RuleSetArn = &sbnXT
+var GetRuleSetResponse_RuleSetName = &sLydh
+var GetRuleSetResponse_CreatedDate = &suFAY
+var GetRuleSetResponse_LastModificationDate = &sZJAV
+var GetRuleSetResponse_Rules = &spgLL
+
+var GetTrafficPolicyRequest = &sLKyX
+var GetTrafficPolicyRequest_TrafficPolicyId = &so2gW
+
+var GetTrafficPolicyResponse = &s9MED
+var GetTrafficPolicyResponse_TrafficPolicyName = &sUwBg
+var GetTrafficPolicyResponse_TrafficPolicyId = &srI1L
+var GetTrafficPolicyResponse_TrafficPolicyArn = &shntO
+var GetTrafficPolicyResponse_PolicyStatements = &sxdwA
+var GetTrafficPolicyResponse_MaxMessageSizeBytes = &sZ0m3
+var GetTrafficPolicyResponse_DefaultAction = &sGsej
+var GetTrafficPolicyResponse_CreatedTimestamp = &s56DQ
+var GetTrafficPolicyResponse_LastUpdatedTimestamp = &sHgHs
+
+var ListAddonInstancesRequest = &sXqYR
+var ListAddonInstancesRequest_NextToken = &swNXF
+var ListAddonInstancesRequest_PageSize = &siZzs
+
+var ListAddonInstancesResponse = &sElyK
+var ListAddonInstancesResponse_AddonInstances = &sqHI9
+var ListAddonInstancesResponse_NextToken = &sqYOD
+
+var ListAddonSubscriptionsRequest = &s3dPb
+var ListAddonSubscriptionsRequest_NextToken = &sTSuV
+var ListAddonSubscriptionsRequest_PageSize = &siqLD
+
+var ListAddonSubscriptionsResponse = &s2no6
+var ListAddonSubscriptionsResponse_AddonSubscriptions = &sa11Q
+var ListAddonSubscriptionsResponse_NextToken = &stXbA
+
+var ListAddressListImportJobsRequest = &sarZz
+var ListAddressListImportJobsRequest_AddressListId = &sZzmS
+var ListAddressListImportJobsRequest_NextToken = &sbSt0
+var ListAddressListImportJobsRequest_PageSize = &sDrbr
+
+var ListAddressListImportJobsResponse = &sNNrD
+var ListAddressListImportJobsResponse_ImportJobs = &sLphb
+var ListAddressListImportJobsResponse_NextToken = &sl1xY
+
+var ListAddressListsRequest = &sUtZ8
+var ListAddressListsRequest_NextToken = &sGxAp
+var ListAddressListsRequest_PageSize = &sroVX
+
+var ListAddressListsResponse = &sPKCn
+var ListAddressListsResponse_AddressLists = &s5jlw
+var ListAddressListsResponse_NextToken = &sAgUJ
+
+var ListArchiveExportsRequest = &sxsHT
+var ListArchiveExportsRequest_ArchiveId = &sPJHw
+var ListArchiveExportsRequest_NextToken = &scAIg
+var ListArchiveExportsRequest_PageSize = &sadQT
+
+var ListArchiveExportsResponse = &sFnKk
+var ListArchiveExportsResponse_Exports = &sJjwE
+var ListArchiveExportsResponse_NextToken = &sxy94
+
+var ListArchiveSearchesRequest = &sLbjH
+var ListArchiveSearchesRequest_ArchiveId = &s56UZ
+var ListArchiveSearchesRequest_NextToken = &sZwkB
+var ListArchiveSearchesRequest_PageSize = &sHeDz
+
+var ListArchiveSearchesResponse = &scq0z
+var ListArchiveSearchesResponse_Searches = &sLvXC
+var ListArchiveSearchesResponse_NextToken = &snPOn
+
+var ListArchivesRequest = &sCAdJ
+var ListArchivesRequest_NextToken = &sPx9H
+var ListArchivesRequest_PageSize = &sH6JT
+
+var ListArchivesResponse = &sBaji
+var ListArchivesResponse_Archives = &sBp4a
+var ListArchivesResponse_NextToken = &s2htK
+
+var ListIngressPointsRequest = &sSxWp
+var ListIngressPointsRequest_PageSize = &ssY4R
+var ListIngressPointsRequest_NextToken = &sz1W5
+
+var ListIngressPointsResponse = &sITW4
+var ListIngressPointsResponse_IngressPoints = &sZNbi
+var ListIngressPointsResponse_NextToken = &syL8d
+
+var ListMembersOfAddressListRequest = &s3dTw
+var ListMembersOfAddressListRequest_AddressListId = &sLUZJ
+var ListMembersOfAddressListRequest_Filter = &suiAn
+var ListMembersOfAddressListRequest_NextToken = &soG23
+var ListMembersOfAddressListRequest_PageSize = &srrbn
+
+var ListMembersOfAddressListResponse = &spBYm
+var ListMembersOfAddressListResponse_Addresses = &sWPoF
+var ListMembersOfAddressListResponse_NextToken = &sNs5J
+
+var ListRelaysRequest = &sCeCw
+var ListRelaysRequest_PageSize = &sNfte
+var ListRelaysRequest_NextToken = &s4rQE
+
+var ListRelaysResponse = &sRzyp
+var ListRelaysResponse_Relays = &spA0B
+var ListRelaysResponse_NextToken = &sKOpO
+
+var ListRuleSetsRequest = &sY5Zu
+var ListRuleSetsRequest_NextToken = &sismv
+var ListRuleSetsRequest_PageSize = &sChTg
+
+var ListRuleSetsResponse = &sMVmY
+var ListRuleSetsResponse_RuleSets = &s41bg
+var ListRuleSetsResponse_NextToken = &s1uOk
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListTrafficPoliciesRequest = &scIpx
+var ListTrafficPoliciesRequest_PageSize = &s6VTO
+var ListTrafficPoliciesRequest_NextToken = &sJqBM
+
+var ListTrafficPoliciesResponse = &s5NYd
+var ListTrafficPoliciesResponse_TrafficPolicies = &sLo3k
+var ListTrafficPoliciesResponse_NextToken = &sV9O5
+
+var RegisterMemberToAddressListRequest = &sbTnG
+var RegisterMemberToAddressListRequest_AddressListId = &s8MKq
+var RegisterMemberToAddressListRequest_Address = &sp01K
+
+var RegisterMemberToAddressListResponse = &smvh8
+
+var StartAddressListImportJobRequest = &soNwE
+var StartAddressListImportJobRequest_JobId = &snHzE
+
+var StartAddressListImportJobResponse = &s6uCR
+
+var StartArchiveExportRequest = &s0diA
+var StartArchiveExportRequest_ArchiveId = &sREDb
+var StartArchiveExportRequest_Filters = &s5Ogj
+var StartArchiveExportRequest_FromTimestamp = &s8lF5
+var StartArchiveExportRequest_ToTimestamp = &sBmPr
+var StartArchiveExportRequest_MaxResults = &sFV3s
+var StartArchiveExportRequest_ExportDestinationConfiguration = &sd5Pq
+var StartArchiveExportRequest_IncludeMetadata = &sL0FJ
+
+var StartArchiveExportResponse = &st7CZ
+var StartArchiveExportResponse_ExportId = &sNJS4
+
+var StartArchiveSearchRequest = &sU2bQ
+var StartArchiveSearchRequest_ArchiveId = &s4J7z
+var StartArchiveSearchRequest_Filters = &sJaj0
+var StartArchiveSearchRequest_FromTimestamp = &sM94G
+var StartArchiveSearchRequest_ToTimestamp = &s9YOV
+var StartArchiveSearchRequest_MaxResults = &sl2hP
+
+var StartArchiveSearchResponse = &s1f6u
+var StartArchiveSearchResponse_SearchId = &sZcAI
+
+var StopAddressListImportJobRequest = &sQeOx
+var StopAddressListImportJobRequest_JobId = &sOhr5
+
+var StopAddressListImportJobResponse = &sAk24
+
+var StopArchiveExportRequest = &sjTek
+var StopArchiveExportRequest_ExportId = &sposv
+
+var StopArchiveExportResponse = &sZAQT
+
+var StopArchiveSearchRequest = &sog4N
+var StopArchiveSearchRequest_SearchId = &s6gJT
+
+var StopArchiveSearchResponse = &sLGEY
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateArchiveRequest = &sKdle
+var UpdateArchiveRequest_ArchiveId = &sv2MG
+var UpdateArchiveRequest_ArchiveName = &sRNrf
+var UpdateArchiveRequest_Retention = &sFdHT
+
+var UpdateArchiveResponse = &s4Xps
+
+var UpdateIngressPointRequest = &ssL2S
+var UpdateIngressPointRequest_IngressPointId = &smbWP
+var UpdateIngressPointRequest_IngressPointName = &sXe78
+var UpdateIngressPointRequest_StatusToUpdate = &seOpa
+var UpdateIngressPointRequest_RuleSetId = &scP5R
+var UpdateIngressPointRequest_TrafficPolicyId = &s0TRF
+var UpdateIngressPointRequest_IngressPointConfiguration = &sGG6S
+var UpdateIngressPointRequest_TlsPolicy = &sn5kp
+
+var UpdateIngressPointResponse = &sKjcO
+
+var UpdateRelayRequest = &swQUA
+var UpdateRelayRequest_RelayId = &sEg4R
+var UpdateRelayRequest_RelayName = &sTmll
+var UpdateRelayRequest_ServerName = &sYZST
+var UpdateRelayRequest_ServerPort = &s1hmW
+var UpdateRelayRequest_Authentication = &s4w0v
+
+var UpdateRelayResponse = &syUcl
+
+var UpdateRuleSetRequest = &sMeNW
+var UpdateRuleSetRequest_RuleSetId = &sbjJ6
+var UpdateRuleSetRequest_RuleSetName = &s5V8X
+var UpdateRuleSetRequest_Rules = &sm1sM
+
+var UpdateRuleSetResponse = &sfjas
+
+var UpdateTrafficPolicyRequest = &stREh
+var UpdateTrafficPolicyRequest_TrafficPolicyId = &sJr2r
+var UpdateTrafficPolicyRequest_TrafficPolicyName = &sEIO3
+var UpdateTrafficPolicyRequest_PolicyStatements = &s0GEA
+var UpdateTrafficPolicyRequest_DefaultAction = &sTGBi
+var UpdateTrafficPolicyRequest_MaxMessageSizeBytes = &sdkOh
+
+var UpdateTrafficPolicyResponse = &sTRZ2
+
+var MailManagerSvc = &smithy.ServiceSchema{Schema: &sxMTG, Version: "2023-10-17"}

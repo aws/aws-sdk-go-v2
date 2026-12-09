@@ -7,570 +7,508 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetEstimatedCarbonEmissions                                  smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsDimensionValues                   smithy.SchemaExtensions
-	eGetEstimatedWaterAllocation                                  smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationDimensionValues                   smithy.SchemaExtensions
-	e_AwsSustainabilityApiService                                 smithy.SchemaExtensions
-	eAccessDeniedException                                        smithy.SchemaExtensions
-	eAccessDeniedException_Message                                smithy.SchemaExtensions
-	eDimension                                                    smithy.SchemaExtensions
-	eDimension_USAGE_ACCOUNT_ID                                   smithy.SchemaExtensions
-	eDimension_REGION                                             smithy.SchemaExtensions
-	eDimension_SERVICE                                            smithy.SchemaExtensions
-	eDimensionEntry                                               smithy.SchemaExtensions
-	eDimensionEntry_Dimension                                     smithy.SchemaExtensions
-	eDimensionEntry_Value                                         smithy.SchemaExtensions
-	e_DimensionEntryList                                          smithy.SchemaExtensions
-	e_DimensionEntryList_member                                   smithy.SchemaExtensions
-	e_DimensionList                                               smithy.SchemaExtensions
-	e_DimensionList_member                                        smithy.SchemaExtensions
-	e_DimensionListMap                                            smithy.SchemaExtensions
-	e_DimensionListMap_key                                        smithy.SchemaExtensions
-	e_DimensionListMap_value                                      smithy.SchemaExtensions
-	e_DimensionsMap                                               smithy.SchemaExtensions
-	e_DimensionsMap_key                                           smithy.SchemaExtensions
-	e_DimensionsMap_value                                         smithy.SchemaExtensions
-	e_DimensionValue                                              smithy.SchemaExtensions
-	e_DimensionValueList                                          smithy.SchemaExtensions
-	e_DimensionValueList_member                                   smithy.SchemaExtensions
-	eEmissions                                                    smithy.SchemaExtensions
-	eEmissions_Value                                              smithy.SchemaExtensions
-	eEmissions_Unit                                               smithy.SchemaExtensions
-	e_EmissionsMap                                                smithy.SchemaExtensions
-	e_EmissionsMap_key                                            smithy.SchemaExtensions
-	e_EmissionsMap_value                                          smithy.SchemaExtensions
-	eEmissionsType                                                smithy.SchemaExtensions
-	eEmissionsType_TOTAL_LBM_CARBON_EMISSIONS                     smithy.SchemaExtensions
-	eEmissionsType_TOTAL_MBM_CARBON_EMISSIONS                     smithy.SchemaExtensions
-	eEmissionsType_TOTAL_SCOPE_1_CARBON_EMISSIONS                 smithy.SchemaExtensions
-	eEmissionsType_TOTAL_SCOPE_2_LBM_CARBON_EMISSIONS             smithy.SchemaExtensions
-	eEmissionsType_TOTAL_SCOPE_2_MBM_CARBON_EMISSIONS             smithy.SchemaExtensions
-	eEmissionsType_TOTAL_SCOPE_3_LBM_CARBON_EMISSIONS             smithy.SchemaExtensions
-	eEmissionsType_TOTAL_SCOPE_3_MBM_CARBON_EMISSIONS             smithy.SchemaExtensions
-	e_EmissionsTypeList                                           smithy.SchemaExtensions
-	e_EmissionsTypeList_member                                    smithy.SchemaExtensions
-	eEmissionsUnit                                                smithy.SchemaExtensions
-	eEmissionsUnit_MT_CO2E                                        smithy.SchemaExtensions
-	eEstimatedCarbonEmissions                                     smithy.SchemaExtensions
-	eEstimatedCarbonEmissions_TimePeriod                          smithy.SchemaExtensions
-	eEstimatedCarbonEmissions_DimensionsValues                    smithy.SchemaExtensions
-	eEstimatedCarbonEmissions_ModelVersion                        smithy.SchemaExtensions
-	eEstimatedCarbonEmissions_EmissionsValues                     smithy.SchemaExtensions
-	e_EstimatedCarbonEmissionsList                                smithy.SchemaExtensions
-	e_EstimatedCarbonEmissionsList_member                         smithy.SchemaExtensions
-	eEstimatedWaterAllocation                                     smithy.SchemaExtensions
-	eEstimatedWaterAllocation_TimePeriod                          smithy.SchemaExtensions
-	eEstimatedWaterAllocation_DimensionsValues                    smithy.SchemaExtensions
-	eEstimatedWaterAllocation_ModelVersion                        smithy.SchemaExtensions
-	eEstimatedWaterAllocation_AllocationValues                    smithy.SchemaExtensions
-	e_EstimatedWaterAllocationList                                smithy.SchemaExtensions
-	e_EstimatedWaterAllocationList_member                         smithy.SchemaExtensions
-	eFilterExpression                                             smithy.SchemaExtensions
-	eFilterExpression_Dimensions                                  smithy.SchemaExtensions
-	eGranularityConfiguration                                     smithy.SchemaExtensions
-	eGranularityConfiguration_FiscalYearStartMonth                smithy.SchemaExtensions
-	eInternalServerException                                      smithy.SchemaExtensions
-	eInternalServerException_Message                              smithy.SchemaExtensions
-	e_MaxResults                                                  smithy.SchemaExtensions
-	e_ModelVersion                                                smithy.SchemaExtensions
-	e_Month                                                       smithy.SchemaExtensions
-	e_NextToken                                                   smithy.SchemaExtensions
-	eThrottlingException                                          smithy.SchemaExtensions
-	eThrottlingException_Message                                  smithy.SchemaExtensions
-	eTimeGranularity                                              smithy.SchemaExtensions
-	eTimeGranularity_YEARLY_CALENDAR                              smithy.SchemaExtensions
-	eTimeGranularity_YEARLY_FISCAL                                smithy.SchemaExtensions
-	eTimeGranularity_QUARTERLY_CALENDAR                           smithy.SchemaExtensions
-	eTimeGranularity_QUARTERLY_FISCAL                             smithy.SchemaExtensions
-	eTimeGranularity_MONTHLY                                      smithy.SchemaExtensions
-	eTimePeriod                                                   smithy.SchemaExtensions
-	eTimePeriod_Start                                             smithy.SchemaExtensions
-	eTimePeriod_End                                               smithy.SchemaExtensions
-	e_Timestamp                                                   smithy.SchemaExtensions
-	eValidationException                                          smithy.SchemaExtensions
-	eValidationException_Message                                  smithy.SchemaExtensions
-	eWaterAllocation                                              smithy.SchemaExtensions
-	eWaterAllocation_Value                                        smithy.SchemaExtensions
-	eWaterAllocation_Unit                                         smithy.SchemaExtensions
-	e_WaterAllocationMap                                          smithy.SchemaExtensions
-	e_WaterAllocationMap_key                                      smithy.SchemaExtensions
-	e_WaterAllocationMap_value                                    smithy.SchemaExtensions
-	eWaterAllocationType                                          smithy.SchemaExtensions
-	eWaterAllocationType_TOTAL_WATER_WITHDRAWALS                  smithy.SchemaExtensions
-	e_WaterAllocationTypeList                                     smithy.SchemaExtensions
-	e_WaterAllocationTypeList_member                              smithy.SchemaExtensions
-	eWaterAllocationUnit                                          smithy.SchemaExtensions
-	eWaterAllocationUnit_CUBIC_METERS                             smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsDimensionValuesRequest            smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsDimensionValuesRequest_TimePeriod smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsDimensionValuesRequest_Dimensions smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsDimensionValuesRequest_MaxResults smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsDimensionValuesRequest_NextToken  smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsDimensionValuesResponse           smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsDimensionValuesResponse_Results   smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsDimensionValuesResponse_NextToken smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsRequest                           smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsRequest_TimePeriod                smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsRequest_GroupBy                   smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsRequest_FilterBy                  smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsRequest_EmissionsTypes            smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsRequest_Granularity               smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsRequest_GranularityConfiguration  smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsRequest_MaxResults                smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsRequest_NextToken                 smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsResponse                          smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsResponse_Results                  smithy.SchemaExtensions
-	eGetEstimatedCarbonEmissionsResponse_NextToken                smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationDimensionValuesRequest            smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationDimensionValuesRequest_TimePeriod smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationDimensionValuesRequest_Dimensions smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationDimensionValuesRequest_MaxResults smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationDimensionValuesRequest_NextToken  smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationDimensionValuesResponse           smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationDimensionValuesResponse_Results   smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationDimensionValuesResponse_NextToken smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationRequest                           smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationRequest_TimePeriod                smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationRequest_GroupBy                   smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationRequest_FilterBy                  smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationRequest_AllocationTypes           smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationRequest_Granularity               smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationRequest_MaxResults                smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationRequest_NextToken                 smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationResponse                          smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationResponse_Results                  smithy.SchemaExtensions
-	eGetEstimatedWaterAllocationResponse_NextToken                smithy.SchemaExtensions
+const ns = "com.amazonaws.sustainability"
+
+const (
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iGetEstimatedCarbonEmissions                        = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "GetEstimatedCarbonEmissions"}
-	iGetEstimatedCarbonEmissionsDimensionValues         = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "GetEstimatedCarbonEmissionsDimensionValues"}
-	iGetEstimatedWaterAllocation                        = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "GetEstimatedWaterAllocation"}
-	iGetEstimatedWaterAllocationDimensionValues         = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "GetEstimatedWaterAllocationDimensionValues"}
-	i_AwsSustainabilityApiService                       = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "AwsSustainabilityApiService"}
-	iAccessDeniedException                              = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "AccessDeniedException"}
-	iDimension                                          = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "Dimension"}
-	iDimensionEntry                                     = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "DimensionEntry"}
-	i_DimensionEntryList                                = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "DimensionEntryList"}
-	i_DimensionList                                     = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "DimensionList"}
-	i_DimensionListMap                                  = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "DimensionListMap"}
-	i_DimensionsMap                                     = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "DimensionsMap"}
-	i_DimensionValue                                    = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "DimensionValue"}
-	i_DimensionValueList                                = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "DimensionValueList"}
-	iEmissions                                          = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "Emissions"}
-	i_EmissionsMap                                      = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "EmissionsMap"}
-	iEmissionsType                                      = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "EmissionsType"}
-	i_EmissionsTypeList                                 = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "EmissionsTypeList"}
-	iEmissionsUnit                                      = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "EmissionsUnit"}
-	iEstimatedCarbonEmissions                           = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "EstimatedCarbonEmissions"}
-	i_EstimatedCarbonEmissionsList                      = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "EstimatedCarbonEmissionsList"}
-	iEstimatedWaterAllocation                           = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "EstimatedWaterAllocation"}
-	i_EstimatedWaterAllocationList                      = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "EstimatedWaterAllocationList"}
-	iFilterExpression                                   = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "FilterExpression"}
-	iGranularityConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "GranularityConfiguration"}
-	iInternalServerException                            = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "InternalServerException"}
-	i_MaxResults                                        = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "MaxResults"}
-	i_ModelVersion                                      = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "ModelVersion"}
-	i_Month                                             = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "Month"}
-	i_NextToken                                         = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "NextToken"}
-	iThrottlingException                                = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "ThrottlingException"}
-	iTimeGranularity                                    = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "TimeGranularity"}
-	iTimePeriod                                         = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "TimePeriod"}
-	i_Timestamp                                         = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "Timestamp"}
-	iValidationException                                = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "ValidationException"}
-	iWaterAllocation                                    = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "WaterAllocation"}
-	i_WaterAllocationMap                                = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "WaterAllocationMap"}
-	iWaterAllocationType                                = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "WaterAllocationType"}
-	i_WaterAllocationTypeList                           = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "WaterAllocationTypeList"}
-	iWaterAllocationUnit                                = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "WaterAllocationUnit"}
-	iGetEstimatedCarbonEmissionsDimensionValuesRequest  = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "GetEstimatedCarbonEmissionsDimensionValuesRequest"}
-	iGetEstimatedCarbonEmissionsDimensionValuesResponse = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "GetEstimatedCarbonEmissionsDimensionValuesResponse"}
-	iGetEstimatedCarbonEmissionsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "GetEstimatedCarbonEmissionsRequest"}
-	iGetEstimatedCarbonEmissionsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "GetEstimatedCarbonEmissionsResponse"}
-	iGetEstimatedWaterAllocationDimensionValuesRequest  = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "GetEstimatedWaterAllocationDimensionValuesRequest"}
-	iGetEstimatedWaterAllocationDimensionValuesResponse = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "GetEstimatedWaterAllocationDimensionValuesResponse"}
-	iGetEstimatedWaterAllocationRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "GetEstimatedWaterAllocationRequest"}
-	iGetEstimatedWaterAllocationResponse                = smithy.ShapeName{Namespace: "com.amazonaws.sustainability", Name: "GetEstimatedWaterAllocationResponse"}
-	pString                                             = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pDouble                                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var ePfVy,
+	eZssF,
+	eOS9h,
+	evSEW,
+	em2GX,
+	erhKV, exSnA,
+	eDAGq, eRY5Q, ex5mv, eWfQv,
+	eTyWE, er21o, e20RC,
+	eItmO, eT05q,
+	ebW6L, ezDLs,
+	eUasG, eiZoO, enu2N,
+	e0NML, eVKsd, euZOy,
+	eFPtP,
+	e3ZKi, eZ46B,
+	eKz6o, eePnG, eDOgd,
+	eh2fB, edVhB, etpoQ,
+	e1otq, eujLu, eKzFh, eLKfX, eArwd, emthR, e4RKO, ebTmN,
+	eDfj7, eX352,
+	ep99j, eLLuU,
+	eu4ay, eNPHp, eoWtx, efuGX, eBFog,
+	eDNTV, ebpLv,
+	enQdH, e1l1d, eVght, eUh0V, e8XgB,
+	eRhZt, eF8P4,
+	eSauL, eXlQd,
+	exIr9, ekmDz,
+	ew1MU, evx6u,
+	eXYwW,
+	eo6Di,
+	evBD5,
+	eEW8R,
+	eOkKV, emGb8,
+	eRQUp, eqgx2, et9dm, eM6bS, eeWbn, eseTu,
+	e3ku2, emlO4, eMxID,
+	enIVj,
+	eOfYK, ed9Ix,
+	ee6gC, eJnAo, eRm0R,
+	em2wr, eLGaD, etPsr,
+	e57wa, eVQSz,
+	etqib, eigM6,
+	eJZsP, eicLV,
+	esWT6, eRwJ2, eT9BT, e9jgf, eQmN8,
+	eYw4D, eItN8, eJlOw,
+	ebcwe, eYPgZ, eDI5N, eakDW, eCD5e, eNLgM, etoD4, ef24L, eKFeZ,
+	eJhQv, eKTV4, eRR4f,
+	e427y, eWPw4, exUQt, epFRe, eFPvs,
+	eFRCS, euKPh, eSETV,
+	eNDhk, eDUGX, eLonF, enSwi, eXsHt, epto1, e3aWX, etkoQ,
+	eqYnA, e8qA3, edjp5 smithy.SchemaExtensions
+
+var iPfVy = n("GetEstimatedCarbonEmissions")
+var iZssF = n("GetEstimatedCarbonEmissionsDimensionValues")
+var iOS9h = n("GetEstimatedWaterAllocation")
+var ivSEW = n("GetEstimatedWaterAllocationDimensionValues")
+var im2GX = n("AwsSustainabilityApiService")
+var irhKV = n("AccessDeniedException")
+var iDAGq = n("Dimension")
+var iTyWE = n("DimensionEntry")
+var iItmO = n("DimensionEntryList")
+var ibW6L = n("DimensionList")
+var iUasG = n("DimensionListMap")
+var i0NML = n("DimensionsMap")
+var iFPtP = n("DimensionValue")
+var i3ZKi = n("DimensionValueList")
+var iKz6o = n("Emissions")
+var ih2fB = n("EmissionsMap")
+var i1otq = n("EmissionsType")
+var iDfj7 = n("EmissionsTypeList")
+var ip99j = n("EmissionsUnit")
+var iu4ay = n("EstimatedCarbonEmissions")
+var iDNTV = n("EstimatedCarbonEmissionsList")
+var inQdH = n("EstimatedWaterAllocation")
+var iRhZt = n("EstimatedWaterAllocationList")
+var iSauL = n("FilterExpression")
+var ixIr9 = n("GranularityConfiguration")
+var iw1MU = n("InternalServerException")
+var iXYwW = n("MaxResults")
+var io6Di = n("ModelVersion")
+var ivBD5 = n("Month")
+var iEW8R = n("NextToken")
+var iOkKV = n("ThrottlingException")
+var iRQUp = n("TimeGranularity")
+var i3ku2 = n("TimePeriod")
+var inIVj = n("Timestamp")
+var iOfYK = n("ValidationException")
+var ie6gC = n("WaterAllocation")
+var im2wr = n("WaterAllocationMap")
+var i57wa = n("WaterAllocationType")
+var itqib = n("WaterAllocationTypeList")
+var iJZsP = n("WaterAllocationUnit")
+var isWT6 = n("GetEstimatedCarbonEmissionsDimensionValuesRequest")
+var iYw4D = n("GetEstimatedCarbonEmissionsDimensionValuesResponse")
+var ibcwe = n("GetEstimatedCarbonEmissionsRequest")
+var iJhQv = n("GetEstimatedCarbonEmissionsResponse")
+var i427y = n("GetEstimatedWaterAllocationDimensionValuesRequest")
+var iFRCS = n("GetEstimatedWaterAllocationDimensionValuesResponse")
+var iNDhk = n("GetEstimatedWaterAllocationRequest")
+var iqYnA = n("GetEstimatedWaterAllocationResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pDouble = p("Double")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/estimated-carbon-emissions",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/estimated-carbon-emissions-dimension-values",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/estimated-water-allocation",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/estimated-water-allocation-dimension-values",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mDimension = smithy.SchemaMembers{List: []*smithy.Schema{&sDimension_USAGE_ACCOUNT_ID, &sDimension_REGION, &sDimension_SERVICE}}
-var mDimensionEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sDimensionEntry_Dimension, &sDimensionEntry_Value}}
-var m_DimensionEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DimensionEntryList_member}}
-var m_DimensionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DimensionList_member}}
-var m_DimensionListMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_DimensionListMap_key, &s_DimensionListMap_value}}
-var m_DimensionsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_DimensionsMap_key, &s_DimensionsMap_value}}
-var m_DimensionValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DimensionValueList_member}}
-var mEmissions = smithy.SchemaMembers{List: []*smithy.Schema{&sEmissions_Value, &sEmissions_Unit}}
-var m_EmissionsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_EmissionsMap_key, &s_EmissionsMap_value}}
-var mEmissionsType = smithy.SchemaMembers{List: []*smithy.Schema{&sEmissionsType_TOTAL_LBM_CARBON_EMISSIONS, &sEmissionsType_TOTAL_MBM_CARBON_EMISSIONS, &sEmissionsType_TOTAL_SCOPE_1_CARBON_EMISSIONS, &sEmissionsType_TOTAL_SCOPE_2_LBM_CARBON_EMISSIONS, &sEmissionsType_TOTAL_SCOPE_2_MBM_CARBON_EMISSIONS, &sEmissionsType_TOTAL_SCOPE_3_LBM_CARBON_EMISSIONS, &sEmissionsType_TOTAL_SCOPE_3_MBM_CARBON_EMISSIONS}}
-var m_EmissionsTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EmissionsTypeList_member}}
-var mEmissionsUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sEmissionsUnit_MT_CO2E}}
-var mEstimatedCarbonEmissions = smithy.SchemaMembers{List: []*smithy.Schema{&sEstimatedCarbonEmissions_TimePeriod, &sEstimatedCarbonEmissions_DimensionsValues, &sEstimatedCarbonEmissions_ModelVersion, &sEstimatedCarbonEmissions_EmissionsValues}}
-var m_EstimatedCarbonEmissionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EstimatedCarbonEmissionsList_member}}
-var mEstimatedWaterAllocation = smithy.SchemaMembers{List: []*smithy.Schema{&sEstimatedWaterAllocation_TimePeriod, &sEstimatedWaterAllocation_DimensionsValues, &sEstimatedWaterAllocation_ModelVersion, &sEstimatedWaterAllocation_AllocationValues}}
-var m_EstimatedWaterAllocationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EstimatedWaterAllocationList_member}}
-var mFilterExpression = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterExpression_Dimensions}}
-var mGranularityConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sGranularityConfiguration_FiscalYearStartMonth}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mTimeGranularity = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeGranularity_YEARLY_CALENDAR, &sTimeGranularity_YEARLY_FISCAL, &sTimeGranularity_QUARTERLY_CALENDAR, &sTimeGranularity_QUARTERLY_FISCAL, &sTimeGranularity_MONTHLY}}
-var mTimePeriod = smithy.SchemaMembers{List: []*smithy.Schema{&sTimePeriod_Start, &sTimePeriod_End}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mWaterAllocation = smithy.SchemaMembers{List: []*smithy.Schema{&sWaterAllocation_Value, &sWaterAllocation_Unit}}
-var m_WaterAllocationMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_WaterAllocationMap_key, &s_WaterAllocationMap_value}}
-var mWaterAllocationType = smithy.SchemaMembers{List: []*smithy.Schema{&sWaterAllocationType_TOTAL_WATER_WITHDRAWALS}}
-var m_WaterAllocationTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WaterAllocationTypeList_member}}
-var mWaterAllocationUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sWaterAllocationUnit_CUBIC_METERS}}
-var mGetEstimatedCarbonEmissionsDimensionValuesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEstimatedCarbonEmissionsDimensionValuesRequest_TimePeriod, &sGetEstimatedCarbonEmissionsDimensionValuesRequest_Dimensions, &sGetEstimatedCarbonEmissionsDimensionValuesRequest_MaxResults, &sGetEstimatedCarbonEmissionsDimensionValuesRequest_NextToken}}
-var mGetEstimatedCarbonEmissionsDimensionValuesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEstimatedCarbonEmissionsDimensionValuesResponse_Results, &sGetEstimatedCarbonEmissionsDimensionValuesResponse_NextToken}}
-var mGetEstimatedCarbonEmissionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEstimatedCarbonEmissionsRequest_TimePeriod, &sGetEstimatedCarbonEmissionsRequest_GroupBy, &sGetEstimatedCarbonEmissionsRequest_FilterBy, &sGetEstimatedCarbonEmissionsRequest_EmissionsTypes, &sGetEstimatedCarbonEmissionsRequest_Granularity, &sGetEstimatedCarbonEmissionsRequest_GranularityConfiguration, &sGetEstimatedCarbonEmissionsRequest_MaxResults, &sGetEstimatedCarbonEmissionsRequest_NextToken}}
-var mGetEstimatedCarbonEmissionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEstimatedCarbonEmissionsResponse_Results, &sGetEstimatedCarbonEmissionsResponse_NextToken}}
-var mGetEstimatedWaterAllocationDimensionValuesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEstimatedWaterAllocationDimensionValuesRequest_TimePeriod, &sGetEstimatedWaterAllocationDimensionValuesRequest_Dimensions, &sGetEstimatedWaterAllocationDimensionValuesRequest_MaxResults, &sGetEstimatedWaterAllocationDimensionValuesRequest_NextToken}}
-var mGetEstimatedWaterAllocationDimensionValuesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEstimatedWaterAllocationDimensionValuesResponse_Results, &sGetEstimatedWaterAllocationDimensionValuesResponse_NextToken}}
-var mGetEstimatedWaterAllocationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEstimatedWaterAllocationRequest_TimePeriod, &sGetEstimatedWaterAllocationRequest_GroupBy, &sGetEstimatedWaterAllocationRequest_FilterBy, &sGetEstimatedWaterAllocationRequest_AllocationTypes, &sGetEstimatedWaterAllocationRequest_Granularity, &sGetEstimatedWaterAllocationRequest_MaxResults, &sGetEstimatedWaterAllocationRequest_NextToken}}
-var mGetEstimatedWaterAllocationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEstimatedWaterAllocationResponse_Results, &sGetEstimatedWaterAllocationResponse_NextToken}}
+var mrhKV = l(&sxSnA)
+var mDAGq = l(&sRY5Q, &sx5mv, &sWfQv)
+var mTyWE = l(&sr21o, &s20RC)
+var mItmO = l(&sT05q)
+var mbW6L = l(&szDLs)
+var mUasG = l(&siZoO, &snu2N)
+var m0NML = l(&sVKsd, &suZOy)
+var m3ZKi = l(&sZ46B)
+var mKz6o = l(&sePnG, &sDOgd)
+var mh2fB = l(&sdVhB, &stpoQ)
+var m1otq = l(&sujLu, &sKzFh, &sLKfX, &sArwd, &smthR, &s4RKO, &sbTmN)
+var mDfj7 = l(&sX352)
+var mp99j = l(&sLLuU)
+var mu4ay = l(&sNPHp, &soWtx, &sfuGX, &sBFog)
+var mDNTV = l(&sbpLv)
+var mnQdH = l(&s1l1d, &sVght, &sUh0V, &s8XgB)
+var mRhZt = l(&sF8P4)
+var mSauL = l(&sXlQd)
+var mxIr9 = l(&skmDz)
+var mw1MU = l(&svx6u)
+var mOkKV = l(&smGb8)
+var mRQUp = l(&sqgx2, &st9dm, &sM6bS, &seWbn, &sseTu)
+var m3ku2 = l(&smlO4, &sMxID)
+var mOfYK = l(&sd9Ix)
+var me6gC = l(&sJnAo, &sRm0R)
+var mm2wr = l(&sLGaD, &stPsr)
+var m57wa = l(&sVQSz)
+var mtqib = l(&sigM6)
+var mJZsP = l(&sicLV)
+var msWT6 = l(&sRwJ2, &sT9BT, &s9jgf, &sQmN8)
+var mYw4D = l(&sItN8, &sJlOw)
+var mbcwe = l(&sYPgZ, &sDI5N, &sakDW, &sCD5e, &sNLgM, &stoD4, &sf24L, &sKFeZ)
+var mJhQv = l(&sKTV4, &sRR4f)
+var m427y = l(&sWPw4, &sxUQt, &spFRe, &sFPvs)
+var mFRCS = l(&suKPh, &sSETV)
+var mNDhk = l(&sDUGX, &sLonF, &snSwi, &sXsHt, &spto1, &s3aWX, &stkoQ)
+var mqYnA = l(&s8qA3, &sdjp5)
 
-var sGetEstimatedCarbonEmissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEstimatedCarbonEmissions, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetEstimatedCarbonEmissions})
-var sGetEstimatedCarbonEmissionsDimensionValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEstimatedCarbonEmissionsDimensionValues, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetEstimatedCarbonEmissionsDimensionValues})
-var sGetEstimatedWaterAllocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEstimatedWaterAllocation, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetEstimatedWaterAllocation})
-var sGetEstimatedWaterAllocationDimensionValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEstimatedWaterAllocationDimensionValues, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetEstimatedWaterAllocationDimensionValues})
-var s_AwsSustainabilityApiService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsSustainabilityApiService, Type: smithy.ShapeTypeService, Ext: &e_AwsSustainabilityApiService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sDimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDimension, Members: &mDimension, Type: smithy.ShapeTypeEnum, Ext: &eDimension})
-var sDimension_USAGE_ACCOUNT_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USAGE_ACCOUNT_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDimension_USAGE_ACCOUNT_ID})
-var sDimension_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDimension_REGION})
-var sDimension_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDimension_SERVICE})
-var sDimensionEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDimensionEntry, Members: &mDimensionEntry, Type: smithy.ShapeTypeStructure, Ext: &eDimensionEntry})
-var sDimensionEntry_Dimension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimension", ID: &iDimension, Members: &mDimension, Type: smithy.ShapeTypeEnum, Ext: &eDimensionEntry_Dimension})
-var sDimensionEntry_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_DimensionValue, Type: smithy.ShapeTypeString, Ext: &eDimensionEntry_Value})
-var s_DimensionEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DimensionEntryList, Members: &m_DimensionEntryList, Type: smithy.ShapeTypeList, Ext: &e_DimensionEntryList})
-var s_DimensionEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDimensionEntry, Members: &mDimensionEntry, Type: smithy.ShapeTypeStructure, Ext: &e_DimensionEntryList_member})
-var s_DimensionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DimensionList, Members: &m_DimensionList, Type: smithy.ShapeTypeList, Ext: &e_DimensionList})
-var s_DimensionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDimension, Members: &mDimension, Type: smithy.ShapeTypeEnum, Ext: &e_DimensionList_member})
-var s_DimensionListMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DimensionListMap, Members: &m_DimensionListMap, Type: smithy.ShapeTypeMap, Ext: &e_DimensionListMap})
-var s_DimensionListMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iDimension, Members: &mDimension, Type: smithy.ShapeTypeEnum, Ext: &e_DimensionListMap_key})
-var s_DimensionListMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_DimensionValueList, Members: &m_DimensionValueList, Type: smithy.ShapeTypeList, Ext: &e_DimensionListMap_value})
-var s_DimensionsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DimensionsMap, Members: &m_DimensionsMap, Type: smithy.ShapeTypeMap, Ext: &e_DimensionsMap})
-var s_DimensionsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iDimension, Members: &mDimension, Type: smithy.ShapeTypeEnum, Ext: &e_DimensionsMap_key})
-var s_DimensionsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_DimensionValue, Type: smithy.ShapeTypeString, Ext: &e_DimensionsMap_value})
-var s_DimensionValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DimensionValue, Type: smithy.ShapeTypeString, Ext: &e_DimensionValue})
-var s_DimensionValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DimensionValueList, Members: &m_DimensionValueList, Type: smithy.ShapeTypeList, Ext: &e_DimensionValueList})
-var s_DimensionValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DimensionValue, Type: smithy.ShapeTypeString, Ext: &e_DimensionValueList_member})
-var sEmissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmissions, Members: &mEmissions, Type: smithy.ShapeTypeStructure, Ext: &eEmissions})
-var sEmissions_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eEmissions_Value})
-var sEmissions_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &iEmissionsUnit, Members: &mEmissionsUnit, Type: smithy.ShapeTypeEnum, Ext: &eEmissions_Unit})
-var s_EmissionsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmissionsMap, Members: &m_EmissionsMap, Type: smithy.ShapeTypeMap, Ext: &e_EmissionsMap})
-var s_EmissionsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iEmissionsType, Members: &mEmissionsType, Type: smithy.ShapeTypeEnum, Ext: &e_EmissionsMap_key})
-var s_EmissionsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iEmissions, Members: &mEmissions, Type: smithy.ShapeTypeStructure, Ext: &e_EmissionsMap_value})
-var sEmissionsType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmissionsType, Members: &mEmissionsType, Type: smithy.ShapeTypeEnum, Ext: &eEmissionsType})
-var sEmissionsType_TOTAL_LBM_CARBON_EMISSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOTAL_LBM_CARBON_EMISSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEmissionsType_TOTAL_LBM_CARBON_EMISSIONS})
-var sEmissionsType_TOTAL_MBM_CARBON_EMISSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOTAL_MBM_CARBON_EMISSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEmissionsType_TOTAL_MBM_CARBON_EMISSIONS})
-var sEmissionsType_TOTAL_SCOPE_1_CARBON_EMISSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOTAL_SCOPE_1_CARBON_EMISSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEmissionsType_TOTAL_SCOPE_1_CARBON_EMISSIONS})
-var sEmissionsType_TOTAL_SCOPE_2_LBM_CARBON_EMISSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOTAL_SCOPE_2_LBM_CARBON_EMISSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEmissionsType_TOTAL_SCOPE_2_LBM_CARBON_EMISSIONS})
-var sEmissionsType_TOTAL_SCOPE_2_MBM_CARBON_EMISSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOTAL_SCOPE_2_MBM_CARBON_EMISSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEmissionsType_TOTAL_SCOPE_2_MBM_CARBON_EMISSIONS})
-var sEmissionsType_TOTAL_SCOPE_3_LBM_CARBON_EMISSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOTAL_SCOPE_3_LBM_CARBON_EMISSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEmissionsType_TOTAL_SCOPE_3_LBM_CARBON_EMISSIONS})
-var sEmissionsType_TOTAL_SCOPE_3_MBM_CARBON_EMISSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOTAL_SCOPE_3_MBM_CARBON_EMISSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEmissionsType_TOTAL_SCOPE_3_MBM_CARBON_EMISSIONS})
-var s_EmissionsTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmissionsTypeList, Members: &m_EmissionsTypeList, Type: smithy.ShapeTypeList, Ext: &e_EmissionsTypeList})
-var s_EmissionsTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEmissionsType, Members: &mEmissionsType, Type: smithy.ShapeTypeEnum, Ext: &e_EmissionsTypeList_member})
-var sEmissionsUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmissionsUnit, Members: &mEmissionsUnit, Type: smithy.ShapeTypeEnum, Ext: &eEmissionsUnit})
-var sEmissionsUnit_MT_CO2E = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MT_CO2E", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEmissionsUnit_MT_CO2E})
-var sEstimatedCarbonEmissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEstimatedCarbonEmissions, Members: &mEstimatedCarbonEmissions, Type: smithy.ShapeTypeStructure, Ext: &eEstimatedCarbonEmissions})
-var sEstimatedCarbonEmissions_TimePeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimePeriod", ID: &iTimePeriod, Members: &mTimePeriod, Type: smithy.ShapeTypeStructure, Ext: &eEstimatedCarbonEmissions_TimePeriod})
-var sEstimatedCarbonEmissions_DimensionsValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DimensionsValues", ID: &i_DimensionsMap, Members: &m_DimensionsMap, Type: smithy.ShapeTypeMap, Ext: &eEstimatedCarbonEmissions_DimensionsValues})
-var sEstimatedCarbonEmissions_ModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeString, Ext: &eEstimatedCarbonEmissions_ModelVersion})
-var sEstimatedCarbonEmissions_EmissionsValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmissionsValues", ID: &i_EmissionsMap, Members: &m_EmissionsMap, Type: smithy.ShapeTypeMap, Ext: &eEstimatedCarbonEmissions_EmissionsValues})
-var s_EstimatedCarbonEmissionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EstimatedCarbonEmissionsList, Members: &m_EstimatedCarbonEmissionsList, Type: smithy.ShapeTypeList, Ext: &e_EstimatedCarbonEmissionsList})
-var s_EstimatedCarbonEmissionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEstimatedCarbonEmissions, Members: &mEstimatedCarbonEmissions, Type: smithy.ShapeTypeStructure, Ext: &e_EstimatedCarbonEmissionsList_member})
-var sEstimatedWaterAllocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEstimatedWaterAllocation, Members: &mEstimatedWaterAllocation, Type: smithy.ShapeTypeStructure, Ext: &eEstimatedWaterAllocation})
-var sEstimatedWaterAllocation_TimePeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimePeriod", ID: &iTimePeriod, Members: &mTimePeriod, Type: smithy.ShapeTypeStructure, Ext: &eEstimatedWaterAllocation_TimePeriod})
-var sEstimatedWaterAllocation_DimensionsValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DimensionsValues", ID: &i_DimensionsMap, Members: &m_DimensionsMap, Type: smithy.ShapeTypeMap, Ext: &eEstimatedWaterAllocation_DimensionsValues})
-var sEstimatedWaterAllocation_ModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersion", ID: &i_ModelVersion, Type: smithy.ShapeTypeString, Ext: &eEstimatedWaterAllocation_ModelVersion})
-var sEstimatedWaterAllocation_AllocationValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllocationValues", ID: &i_WaterAllocationMap, Members: &m_WaterAllocationMap, Type: smithy.ShapeTypeMap, Ext: &eEstimatedWaterAllocation_AllocationValues})
-var s_EstimatedWaterAllocationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EstimatedWaterAllocationList, Members: &m_EstimatedWaterAllocationList, Type: smithy.ShapeTypeList, Ext: &e_EstimatedWaterAllocationList})
-var s_EstimatedWaterAllocationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEstimatedWaterAllocation, Members: &mEstimatedWaterAllocation, Type: smithy.ShapeTypeStructure, Ext: &e_EstimatedWaterAllocationList_member})
-var sFilterExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterExpression, Members: &mFilterExpression, Type: smithy.ShapeTypeStructure, Ext: &eFilterExpression})
-var sFilterExpression_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_DimensionListMap, Members: &m_DimensionListMap, Type: smithy.ShapeTypeMap, Ext: &eFilterExpression_Dimensions})
-var sGranularityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGranularityConfiguration, Members: &mGranularityConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGranularityConfiguration})
-var sGranularityConfiguration_FiscalYearStartMonth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FiscalYearStartMonth", ID: &i_Month, Type: smithy.ShapeTypeInteger, Ext: &eGranularityConfiguration_FiscalYearStartMonth})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_ModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelVersion, Type: smithy.ShapeTypeString, Ext: &e_ModelVersion})
-var s_Month = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Month, Type: smithy.ShapeTypeInteger, Ext: &e_Month})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sTimeGranularity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeGranularity, Members: &mTimeGranularity, Type: smithy.ShapeTypeEnum, Ext: &eTimeGranularity})
-var sTimeGranularity_YEARLY_CALENDAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "YEARLY_CALENDAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeGranularity_YEARLY_CALENDAR})
-var sTimeGranularity_YEARLY_FISCAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "YEARLY_FISCAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeGranularity_YEARLY_FISCAL})
-var sTimeGranularity_QUARTERLY_CALENDAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUARTERLY_CALENDAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeGranularity_QUARTERLY_CALENDAR})
-var sTimeGranularity_QUARTERLY_FISCAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUARTERLY_FISCAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeGranularity_QUARTERLY_FISCAL})
-var sTimeGranularity_MONTHLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeGranularity_MONTHLY})
-var sTimePeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimePeriod, Members: &mTimePeriod, Type: smithy.ShapeTypeStructure, Ext: &eTimePeriod})
-var sTimePeriod_Start = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Start", ID: &i_Timestamp, Traits: &t8, Type: smithy.ShapeTypeTimestamp, Ext: &eTimePeriod_Start})
-var sTimePeriod_End = smithy.NewStaticSchema(smithy.StaticSchema{Member: "End", ID: &i_Timestamp, Traits: &t8, Type: smithy.ShapeTypeTimestamp, Ext: &eTimePeriod_End})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Traits: &t9, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sWaterAllocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWaterAllocation, Members: &mWaterAllocation, Type: smithy.ShapeTypeStructure, Ext: &eWaterAllocation})
-var sWaterAllocation_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eWaterAllocation_Value})
-var sWaterAllocation_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &iWaterAllocationUnit, Members: &mWaterAllocationUnit, Type: smithy.ShapeTypeEnum, Ext: &eWaterAllocation_Unit})
-var s_WaterAllocationMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WaterAllocationMap, Members: &m_WaterAllocationMap, Type: smithy.ShapeTypeMap, Ext: &e_WaterAllocationMap})
-var s_WaterAllocationMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iWaterAllocationType, Members: &mWaterAllocationType, Type: smithy.ShapeTypeEnum, Ext: &e_WaterAllocationMap_key})
-var s_WaterAllocationMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iWaterAllocation, Members: &mWaterAllocation, Type: smithy.ShapeTypeStructure, Ext: &e_WaterAllocationMap_value})
-var sWaterAllocationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWaterAllocationType, Members: &mWaterAllocationType, Type: smithy.ShapeTypeEnum, Ext: &eWaterAllocationType})
-var sWaterAllocationType_TOTAL_WATER_WITHDRAWALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOTAL_WATER_WITHDRAWALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWaterAllocationType_TOTAL_WATER_WITHDRAWALS})
-var s_WaterAllocationTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WaterAllocationTypeList, Members: &m_WaterAllocationTypeList, Type: smithy.ShapeTypeList, Ext: &e_WaterAllocationTypeList})
-var s_WaterAllocationTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWaterAllocationType, Members: &mWaterAllocationType, Type: smithy.ShapeTypeEnum, Ext: &e_WaterAllocationTypeList_member})
-var sWaterAllocationUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWaterAllocationUnit, Members: &mWaterAllocationUnit, Type: smithy.ShapeTypeEnum, Ext: &eWaterAllocationUnit})
-var sWaterAllocationUnit_CUBIC_METERS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUBIC_METERS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWaterAllocationUnit_CUBIC_METERS})
-var sGetEstimatedCarbonEmissionsDimensionValuesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEstimatedCarbonEmissionsDimensionValuesRequest, Members: &mGetEstimatedCarbonEmissionsDimensionValuesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEstimatedCarbonEmissionsDimensionValuesRequest})
-var sGetEstimatedCarbonEmissionsDimensionValuesRequest_TimePeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimePeriod", ID: &iTimePeriod, Members: &mTimePeriod, Type: smithy.ShapeTypeStructure, Ext: &eGetEstimatedCarbonEmissionsDimensionValuesRequest_TimePeriod})
-var sGetEstimatedCarbonEmissionsDimensionValuesRequest_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_DimensionList, Members: &m_DimensionList, Type: smithy.ShapeTypeList, Ext: &eGetEstimatedCarbonEmissionsDimensionValuesRequest_Dimensions})
-var sGetEstimatedCarbonEmissionsDimensionValuesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetEstimatedCarbonEmissionsDimensionValuesRequest_MaxResults})
-var sGetEstimatedCarbonEmissionsDimensionValuesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetEstimatedCarbonEmissionsDimensionValuesRequest_NextToken})
-var sGetEstimatedCarbonEmissionsDimensionValuesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEstimatedCarbonEmissionsDimensionValuesResponse, Members: &mGetEstimatedCarbonEmissionsDimensionValuesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEstimatedCarbonEmissionsDimensionValuesResponse})
-var sGetEstimatedCarbonEmissionsDimensionValuesResponse_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_DimensionEntryList, Members: &m_DimensionEntryList, Type: smithy.ShapeTypeList, Ext: &eGetEstimatedCarbonEmissionsDimensionValuesResponse_Results})
-var sGetEstimatedCarbonEmissionsDimensionValuesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetEstimatedCarbonEmissionsDimensionValuesResponse_NextToken})
-var sGetEstimatedCarbonEmissionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEstimatedCarbonEmissionsRequest, Members: &mGetEstimatedCarbonEmissionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEstimatedCarbonEmissionsRequest})
-var sGetEstimatedCarbonEmissionsRequest_TimePeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimePeriod", ID: &iTimePeriod, Members: &mTimePeriod, Type: smithy.ShapeTypeStructure, Ext: &eGetEstimatedCarbonEmissionsRequest_TimePeriod})
-var sGetEstimatedCarbonEmissionsRequest_GroupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupBy", ID: &i_DimensionList, Members: &m_DimensionList, Type: smithy.ShapeTypeList, Ext: &eGetEstimatedCarbonEmissionsRequest_GroupBy})
-var sGetEstimatedCarbonEmissionsRequest_FilterBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterBy", ID: &iFilterExpression, Members: &mFilterExpression, Type: smithy.ShapeTypeStructure, Ext: &eGetEstimatedCarbonEmissionsRequest_FilterBy})
-var sGetEstimatedCarbonEmissionsRequest_EmissionsTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmissionsTypes", ID: &i_EmissionsTypeList, Members: &m_EmissionsTypeList, Type: smithy.ShapeTypeList, Ext: &eGetEstimatedCarbonEmissionsRequest_EmissionsTypes})
-var sGetEstimatedCarbonEmissionsRequest_Granularity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Granularity", ID: &iTimeGranularity, Members: &mTimeGranularity, Type: smithy.ShapeTypeEnum, Ext: &eGetEstimatedCarbonEmissionsRequest_Granularity})
-var sGetEstimatedCarbonEmissionsRequest_GranularityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GranularityConfiguration", ID: &iGranularityConfiguration, Members: &mGranularityConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetEstimatedCarbonEmissionsRequest_GranularityConfiguration})
-var sGetEstimatedCarbonEmissionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetEstimatedCarbonEmissionsRequest_MaxResults})
-var sGetEstimatedCarbonEmissionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetEstimatedCarbonEmissionsRequest_NextToken})
-var sGetEstimatedCarbonEmissionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEstimatedCarbonEmissionsResponse, Members: &mGetEstimatedCarbonEmissionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEstimatedCarbonEmissionsResponse})
-var sGetEstimatedCarbonEmissionsResponse_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_EstimatedCarbonEmissionsList, Members: &m_EstimatedCarbonEmissionsList, Type: smithy.ShapeTypeList, Ext: &eGetEstimatedCarbonEmissionsResponse_Results})
-var sGetEstimatedCarbonEmissionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetEstimatedCarbonEmissionsResponse_NextToken})
-var sGetEstimatedWaterAllocationDimensionValuesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEstimatedWaterAllocationDimensionValuesRequest, Members: &mGetEstimatedWaterAllocationDimensionValuesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEstimatedWaterAllocationDimensionValuesRequest})
-var sGetEstimatedWaterAllocationDimensionValuesRequest_TimePeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimePeriod", ID: &iTimePeriod, Members: &mTimePeriod, Type: smithy.ShapeTypeStructure, Ext: &eGetEstimatedWaterAllocationDimensionValuesRequest_TimePeriod})
-var sGetEstimatedWaterAllocationDimensionValuesRequest_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &i_DimensionList, Members: &m_DimensionList, Type: smithy.ShapeTypeList, Ext: &eGetEstimatedWaterAllocationDimensionValuesRequest_Dimensions})
-var sGetEstimatedWaterAllocationDimensionValuesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetEstimatedWaterAllocationDimensionValuesRequest_MaxResults})
-var sGetEstimatedWaterAllocationDimensionValuesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetEstimatedWaterAllocationDimensionValuesRequest_NextToken})
-var sGetEstimatedWaterAllocationDimensionValuesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEstimatedWaterAllocationDimensionValuesResponse, Members: &mGetEstimatedWaterAllocationDimensionValuesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEstimatedWaterAllocationDimensionValuesResponse})
-var sGetEstimatedWaterAllocationDimensionValuesResponse_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_DimensionEntryList, Members: &m_DimensionEntryList, Type: smithy.ShapeTypeList, Ext: &eGetEstimatedWaterAllocationDimensionValuesResponse_Results})
-var sGetEstimatedWaterAllocationDimensionValuesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetEstimatedWaterAllocationDimensionValuesResponse_NextToken})
-var sGetEstimatedWaterAllocationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEstimatedWaterAllocationRequest, Members: &mGetEstimatedWaterAllocationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEstimatedWaterAllocationRequest})
-var sGetEstimatedWaterAllocationRequest_TimePeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimePeriod", ID: &iTimePeriod, Members: &mTimePeriod, Type: smithy.ShapeTypeStructure, Ext: &eGetEstimatedWaterAllocationRequest_TimePeriod})
-var sGetEstimatedWaterAllocationRequest_GroupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupBy", ID: &i_DimensionList, Members: &m_DimensionList, Type: smithy.ShapeTypeList, Ext: &eGetEstimatedWaterAllocationRequest_GroupBy})
-var sGetEstimatedWaterAllocationRequest_FilterBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterBy", ID: &iFilterExpression, Members: &mFilterExpression, Type: smithy.ShapeTypeStructure, Ext: &eGetEstimatedWaterAllocationRequest_FilterBy})
-var sGetEstimatedWaterAllocationRequest_AllocationTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllocationTypes", ID: &i_WaterAllocationTypeList, Members: &m_WaterAllocationTypeList, Type: smithy.ShapeTypeList, Ext: &eGetEstimatedWaterAllocationRequest_AllocationTypes})
-var sGetEstimatedWaterAllocationRequest_Granularity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Granularity", ID: &iTimeGranularity, Members: &mTimeGranularity, Type: smithy.ShapeTypeEnum, Ext: &eGetEstimatedWaterAllocationRequest_Granularity})
-var sGetEstimatedWaterAllocationRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetEstimatedWaterAllocationRequest_MaxResults})
-var sGetEstimatedWaterAllocationRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetEstimatedWaterAllocationRequest_NextToken})
-var sGetEstimatedWaterAllocationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEstimatedWaterAllocationResponse, Members: &mGetEstimatedWaterAllocationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEstimatedWaterAllocationResponse})
-var sGetEstimatedWaterAllocationResponse_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_EstimatedWaterAllocationList, Members: &m_EstimatedWaterAllocationList, Type: smithy.ShapeTypeList, Ext: &eGetEstimatedWaterAllocationResponse_Results})
-var sGetEstimatedWaterAllocationResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetEstimatedWaterAllocationResponse_NextToken})
+var sPfVy = s(&iPfVy, nil, &t1, kO, &ePfVy)
+var sZssF = s(&iZssF, nil, &t2, kO, &eZssF)
+var sOS9h = s(&iOS9h, nil, &t3, kO, &eOS9h)
+var svSEW = s(&ivSEW, nil, &t4, kO, &evSEW)
+var sm2GX = s(&im2GX, nil, nil, kV, &em2GX)
+var srhKV = s(&irhKV, &mrhKV, &t5, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, &t6, ks, &exSnA)
+var sDAGq = s(&iDAGq, &mDAGq, nil, ke, &eDAGq)
+var sRY5Q = f("USAGE_ACCOUNT_ID", &pUnit, nil, nil, kT, &eRY5Q)
+var sx5mv = f("REGION", &pUnit, nil, nil, kT, &ex5mv)
+var sWfQv = f("SERVICE", &pUnit, nil, nil, kT, &eWfQv)
+var sTyWE = s(&iTyWE, &mTyWE, nil, kT, &eTyWE)
+var sr21o = f("Dimension", &iDAGq, &mDAGq, nil, ke, &er21o)
+var s20RC = f("Value", &iFPtP, nil, nil, ks, &e20RC)
+var sItmO = s(&iItmO, &mItmO, nil, kL, &eItmO)
+var sT05q = f("member", &iTyWE, &mTyWE, nil, kT, &eT05q)
+var sbW6L = s(&ibW6L, &mbW6L, nil, kL, &ebW6L)
+var szDLs = f("member", &iDAGq, &mDAGq, nil, ke, &ezDLs)
+var sUasG = s(&iUasG, &mUasG, nil, kM, &eUasG)
+var siZoO = f("key", &iDAGq, &mDAGq, nil, ke, &eiZoO)
+var snu2N = f("value", &i3ZKi, &m3ZKi, nil, kL, &enu2N)
+var s0NML = s(&i0NML, &m0NML, nil, kM, &e0NML)
+var sVKsd = f("key", &iDAGq, &mDAGq, nil, ke, &eVKsd)
+var suZOy = f("value", &iFPtP, nil, nil, ks, &euZOy)
+var sFPtP = s(&iFPtP, nil, nil, ks, &eFPtP)
+var s3ZKi = s(&i3ZKi, &m3ZKi, nil, kL, &e3ZKi)
+var sZ46B = f("member", &iFPtP, nil, nil, ks, &eZ46B)
+var sKz6o = s(&iKz6o, &mKz6o, nil, kT, &eKz6o)
+var sePnG = f("Value", &pDouble, nil, nil, kx, &eePnG)
+var sDOgd = f("Unit", &ip99j, &mp99j, nil, ke, &eDOgd)
+var sh2fB = s(&ih2fB, &mh2fB, nil, kM, &eh2fB)
+var sdVhB = f("key", &i1otq, &m1otq, nil, ke, &edVhB)
+var stpoQ = f("value", &iKz6o, &mKz6o, nil, kT, &etpoQ)
+var s1otq = s(&i1otq, &m1otq, nil, ke, &e1otq)
+var sujLu = f("TOTAL_LBM_CARBON_EMISSIONS", &pUnit, nil, nil, kT, &eujLu)
+var sKzFh = f("TOTAL_MBM_CARBON_EMISSIONS", &pUnit, nil, nil, kT, &eKzFh)
+var sLKfX = f("TOTAL_SCOPE_1_CARBON_EMISSIONS", &pUnit, nil, nil, kT, &eLKfX)
+var sArwd = f("TOTAL_SCOPE_2_LBM_CARBON_EMISSIONS", &pUnit, nil, nil, kT, &eArwd)
+var smthR = f("TOTAL_SCOPE_2_MBM_CARBON_EMISSIONS", &pUnit, nil, nil, kT, &emthR)
+var s4RKO = f("TOTAL_SCOPE_3_LBM_CARBON_EMISSIONS", &pUnit, nil, nil, kT, &e4RKO)
+var sbTmN = f("TOTAL_SCOPE_3_MBM_CARBON_EMISSIONS", &pUnit, nil, nil, kT, &ebTmN)
+var sDfj7 = s(&iDfj7, &mDfj7, nil, kL, &eDfj7)
+var sX352 = f("member", &i1otq, &m1otq, nil, ke, &eX352)
+var sp99j = s(&ip99j, &mp99j, nil, ke, &ep99j)
+var sLLuU = f("MT_CO2E", &pUnit, nil, nil, kT, &eLLuU)
+var su4ay = s(&iu4ay, &mu4ay, nil, kT, &eu4ay)
+var sNPHp = f("TimePeriod", &i3ku2, &m3ku2, nil, kT, &eNPHp)
+var soWtx = f("DimensionsValues", &i0NML, &m0NML, nil, kM, &eoWtx)
+var sfuGX = f("ModelVersion", &io6Di, nil, nil, ks, &efuGX)
+var sBFog = f("EmissionsValues", &ih2fB, &mh2fB, nil, kM, &eBFog)
+var sDNTV = s(&iDNTV, &mDNTV, nil, kL, &eDNTV)
+var sbpLv = f("member", &iu4ay, &mu4ay, nil, kT, &ebpLv)
+var snQdH = s(&inQdH, &mnQdH, nil, kT, &enQdH)
+var s1l1d = f("TimePeriod", &i3ku2, &m3ku2, nil, kT, &e1l1d)
+var sVght = f("DimensionsValues", &i0NML, &m0NML, nil, kM, &eVght)
+var sUh0V = f("ModelVersion", &io6Di, nil, nil, ks, &eUh0V)
+var s8XgB = f("AllocationValues", &im2wr, &mm2wr, nil, kM, &e8XgB)
+var sRhZt = s(&iRhZt, &mRhZt, nil, kL, &eRhZt)
+var sF8P4 = f("member", &inQdH, &mnQdH, nil, kT, &eF8P4)
+var sSauL = s(&iSauL, &mSauL, nil, kT, &eSauL)
+var sXlQd = f("Dimensions", &iUasG, &mUasG, nil, kM, &eXlQd)
+var sxIr9 = s(&ixIr9, &mxIr9, nil, kT, &exIr9)
+var skmDz = f("FiscalYearStartMonth", &ivBD5, nil, nil, ki, &ekmDz)
+var sw1MU = s(&iw1MU, &mw1MU, &t7, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, &t6, ks, &evx6u)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var so6Di = s(&io6Di, nil, nil, ks, &eo6Di)
+var svBD5 = s(&ivBD5, nil, nil, ki, &evBD5)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sOkKV = s(&iOkKV, &mOkKV, &t8, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, &t6, ks, &emGb8)
+var sRQUp = s(&iRQUp, &mRQUp, nil, ke, &eRQUp)
+var sqgx2 = f("YEARLY_CALENDAR", &pUnit, nil, nil, kT, &eqgx2)
+var st9dm = f("YEARLY_FISCAL", &pUnit, nil, nil, kT, &et9dm)
+var sM6bS = f("QUARTERLY_CALENDAR", &pUnit, nil, nil, kT, &eM6bS)
+var seWbn = f("QUARTERLY_FISCAL", &pUnit, nil, nil, kT, &eeWbn)
+var sseTu = f("MONTHLY", &pUnit, nil, nil, kT, &eseTu)
+var s3ku2 = s(&i3ku2, &m3ku2, nil, kT, &e3ku2)
+var smlO4 = f("Start", &inIVj, nil, &t9, kt, &emlO4)
+var sMxID = f("End", &inIVj, nil, &t9, kt, &eMxID)
+var snIVj = s(&inIVj, nil, &t10, kt, &enIVj)
+var sOfYK = s(&iOfYK, &mOfYK, &t11, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, &t6, ks, &ed9Ix)
+var se6gC = s(&ie6gC, &me6gC, nil, kT, &ee6gC)
+var sJnAo = f("Value", &pDouble, nil, nil, kx, &eJnAo)
+var sRm0R = f("Unit", &iJZsP, &mJZsP, nil, ke, &eRm0R)
+var sm2wr = s(&im2wr, &mm2wr, nil, kM, &em2wr)
+var sLGaD = f("key", &i57wa, &m57wa, nil, ke, &eLGaD)
+var stPsr = f("value", &ie6gC, &me6gC, nil, kT, &etPsr)
+var s57wa = s(&i57wa, &m57wa, nil, ke, &e57wa)
+var sVQSz = f("TOTAL_WATER_WITHDRAWALS", &pUnit, nil, nil, kT, &eVQSz)
+var stqib = s(&itqib, &mtqib, nil, kL, &etqib)
+var sigM6 = f("member", &i57wa, &m57wa, nil, ke, &eigM6)
+var sJZsP = s(&iJZsP, &mJZsP, nil, ke, &eJZsP)
+var sicLV = f("CUBIC_METERS", &pUnit, nil, nil, kT, &eicLV)
+var ssWT6 = s(&isWT6, &msWT6, nil, kT, &esWT6)
+var sRwJ2 = f("TimePeriod", &i3ku2, &m3ku2, nil, kT, &eRwJ2)
+var sT9BT = f("Dimensions", &ibW6L, &mbW6L, nil, kL, &eT9BT)
+var s9jgf = f("MaxResults", &iXYwW, nil, nil, ki, &e9jgf)
+var sQmN8 = f("NextToken", &iEW8R, nil, nil, ks, &eQmN8)
+var sYw4D = s(&iYw4D, &mYw4D, nil, kT, &eYw4D)
+var sItN8 = f("Results", &iItmO, &mItmO, nil, kL, &eItN8)
+var sJlOw = f("NextToken", &iEW8R, nil, nil, ks, &eJlOw)
+var sbcwe = s(&ibcwe, &mbcwe, nil, kT, &ebcwe)
+var sYPgZ = f("TimePeriod", &i3ku2, &m3ku2, nil, kT, &eYPgZ)
+var sDI5N = f("GroupBy", &ibW6L, &mbW6L, nil, kL, &eDI5N)
+var sakDW = f("FilterBy", &iSauL, &mSauL, nil, kT, &eakDW)
+var sCD5e = f("EmissionsTypes", &iDfj7, &mDfj7, nil, kL, &eCD5e)
+var sNLgM = f("Granularity", &iRQUp, &mRQUp, nil, ke, &eNLgM)
+var stoD4 = f("GranularityConfiguration", &ixIr9, &mxIr9, nil, kT, &etoD4)
+var sf24L = f("MaxResults", &iXYwW, nil, nil, ki, &ef24L)
+var sKFeZ = f("NextToken", &iEW8R, nil, nil, ks, &eKFeZ)
+var sJhQv = s(&iJhQv, &mJhQv, nil, kT, &eJhQv)
+var sKTV4 = f("Results", &iDNTV, &mDNTV, nil, kL, &eKTV4)
+var sRR4f = f("NextToken", &iEW8R, nil, nil, ks, &eRR4f)
+var s427y = s(&i427y, &m427y, nil, kT, &e427y)
+var sWPw4 = f("TimePeriod", &i3ku2, &m3ku2, nil, kT, &eWPw4)
+var sxUQt = f("Dimensions", &ibW6L, &mbW6L, nil, kL, &exUQt)
+var spFRe = f("MaxResults", &iXYwW, nil, nil, ki, &epFRe)
+var sFPvs = f("NextToken", &iEW8R, nil, nil, ks, &eFPvs)
+var sFRCS = s(&iFRCS, &mFRCS, nil, kT, &eFRCS)
+var suKPh = f("Results", &iItmO, &mItmO, nil, kL, &euKPh)
+var sSETV = f("NextToken", &iEW8R, nil, nil, ks, &eSETV)
+var sNDhk = s(&iNDhk, &mNDhk, nil, kT, &eNDhk)
+var sDUGX = f("TimePeriod", &i3ku2, &m3ku2, nil, kT, &eDUGX)
+var sLonF = f("GroupBy", &ibW6L, &mbW6L, nil, kL, &eLonF)
+var snSwi = f("FilterBy", &iSauL, &mSauL, nil, kT, &enSwi)
+var sXsHt = f("AllocationTypes", &itqib, &mtqib, nil, kL, &eXsHt)
+var spto1 = f("Granularity", &iRQUp, &mRQUp, nil, ke, &epto1)
+var s3aWX = f("MaxResults", &iXYwW, nil, nil, ki, &e3aWX)
+var stkoQ = f("NextToken", &iEW8R, nil, nil, ks, &etkoQ)
+var sqYnA = s(&iqYnA, &mqYnA, nil, kT, &eqYnA)
+var s8qA3 = f("Results", &iRhZt, &mRhZt, nil, kL, &e8qA3)
+var sdjp5 = f("NextToken", &iEW8R, nil, nil, ks, &edjp5)
 
-var GetEstimatedCarbonEmissions = &sGetEstimatedCarbonEmissions
+var GetEstimatedCarbonEmissions = &sPfVy
 
-var GetEstimatedCarbonEmissionsDimensionValues = &sGetEstimatedCarbonEmissionsDimensionValues
+var GetEstimatedCarbonEmissionsDimensionValues = &sZssF
 
-var GetEstimatedWaterAllocation = &sGetEstimatedWaterAllocation
+var GetEstimatedWaterAllocation = &sOS9h
 
-var GetEstimatedWaterAllocationDimensionValues = &sGetEstimatedWaterAllocationDimensionValues
+var GetEstimatedWaterAllocationDimensionValues = &svSEW
 
-var _AwsSustainabilityApiService = &s_AwsSustainabilityApiService
+var _AwsSustainabilityApiService = &sm2GX
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
 
-var Dimension = &sDimension
-var Dimension_USAGE_ACCOUNT_ID = &sDimension_USAGE_ACCOUNT_ID
-var Dimension_REGION = &sDimension_REGION
-var Dimension_SERVICE = &sDimension_SERVICE
+var Dimension = &sDAGq
+var Dimension_USAGE_ACCOUNT_ID = &sRY5Q
+var Dimension_REGION = &sx5mv
+var Dimension_SERVICE = &sWfQv
 
-var DimensionEntry = &sDimensionEntry
-var DimensionEntry_Dimension = &sDimensionEntry_Dimension
-var DimensionEntry_Value = &sDimensionEntry_Value
+var DimensionEntry = &sTyWE
+var DimensionEntry_Dimension = &sr21o
+var DimensionEntry_Value = &s20RC
 
-var _DimensionEntryList = &s_DimensionEntryList
-var _DimensionEntryList_member = &s_DimensionEntryList_member
+var _DimensionEntryList = &sItmO
+var _DimensionEntryList_member = &sT05q
 
-var _DimensionList = &s_DimensionList
-var _DimensionList_member = &s_DimensionList_member
+var _DimensionList = &sbW6L
+var _DimensionList_member = &szDLs
 
-var _DimensionListMap = &s_DimensionListMap
-var _DimensionListMap_key = &s_DimensionListMap_key
-var _DimensionListMap_value = &s_DimensionListMap_value
+var _DimensionListMap = &sUasG
+var _DimensionListMap_key = &siZoO
+var _DimensionListMap_value = &snu2N
 
-var _DimensionsMap = &s_DimensionsMap
-var _DimensionsMap_key = &s_DimensionsMap_key
-var _DimensionsMap_value = &s_DimensionsMap_value
+var _DimensionsMap = &s0NML
+var _DimensionsMap_key = &sVKsd
+var _DimensionsMap_value = &suZOy
 
-var _DimensionValue = &s_DimensionValue
+var _DimensionValue = &sFPtP
 
-var _DimensionValueList = &s_DimensionValueList
-var _DimensionValueList_member = &s_DimensionValueList_member
+var _DimensionValueList = &s3ZKi
+var _DimensionValueList_member = &sZ46B
 
-var Emissions = &sEmissions
-var Emissions_Value = &sEmissions_Value
-var Emissions_Unit = &sEmissions_Unit
+var Emissions = &sKz6o
+var Emissions_Value = &sePnG
+var Emissions_Unit = &sDOgd
 
-var _EmissionsMap = &s_EmissionsMap
-var _EmissionsMap_key = &s_EmissionsMap_key
-var _EmissionsMap_value = &s_EmissionsMap_value
+var _EmissionsMap = &sh2fB
+var _EmissionsMap_key = &sdVhB
+var _EmissionsMap_value = &stpoQ
 
-var EmissionsType = &sEmissionsType
-var EmissionsType_TOTAL_LBM_CARBON_EMISSIONS = &sEmissionsType_TOTAL_LBM_CARBON_EMISSIONS
-var EmissionsType_TOTAL_MBM_CARBON_EMISSIONS = &sEmissionsType_TOTAL_MBM_CARBON_EMISSIONS
-var EmissionsType_TOTAL_SCOPE_1_CARBON_EMISSIONS = &sEmissionsType_TOTAL_SCOPE_1_CARBON_EMISSIONS
-var EmissionsType_TOTAL_SCOPE_2_LBM_CARBON_EMISSIONS = &sEmissionsType_TOTAL_SCOPE_2_LBM_CARBON_EMISSIONS
-var EmissionsType_TOTAL_SCOPE_2_MBM_CARBON_EMISSIONS = &sEmissionsType_TOTAL_SCOPE_2_MBM_CARBON_EMISSIONS
-var EmissionsType_TOTAL_SCOPE_3_LBM_CARBON_EMISSIONS = &sEmissionsType_TOTAL_SCOPE_3_LBM_CARBON_EMISSIONS
-var EmissionsType_TOTAL_SCOPE_3_MBM_CARBON_EMISSIONS = &sEmissionsType_TOTAL_SCOPE_3_MBM_CARBON_EMISSIONS
+var EmissionsType = &s1otq
+var EmissionsType_TOTAL_LBM_CARBON_EMISSIONS = &sujLu
+var EmissionsType_TOTAL_MBM_CARBON_EMISSIONS = &sKzFh
+var EmissionsType_TOTAL_SCOPE_1_CARBON_EMISSIONS = &sLKfX
+var EmissionsType_TOTAL_SCOPE_2_LBM_CARBON_EMISSIONS = &sArwd
+var EmissionsType_TOTAL_SCOPE_2_MBM_CARBON_EMISSIONS = &smthR
+var EmissionsType_TOTAL_SCOPE_3_LBM_CARBON_EMISSIONS = &s4RKO
+var EmissionsType_TOTAL_SCOPE_3_MBM_CARBON_EMISSIONS = &sbTmN
 
-var _EmissionsTypeList = &s_EmissionsTypeList
-var _EmissionsTypeList_member = &s_EmissionsTypeList_member
+var _EmissionsTypeList = &sDfj7
+var _EmissionsTypeList_member = &sX352
 
-var EmissionsUnit = &sEmissionsUnit
-var EmissionsUnit_MT_CO2E = &sEmissionsUnit_MT_CO2E
+var EmissionsUnit = &sp99j
+var EmissionsUnit_MT_CO2E = &sLLuU
 
-var EstimatedCarbonEmissions = &sEstimatedCarbonEmissions
-var EstimatedCarbonEmissions_TimePeriod = &sEstimatedCarbonEmissions_TimePeriod
-var EstimatedCarbonEmissions_DimensionsValues = &sEstimatedCarbonEmissions_DimensionsValues
-var EstimatedCarbonEmissions_ModelVersion = &sEstimatedCarbonEmissions_ModelVersion
-var EstimatedCarbonEmissions_EmissionsValues = &sEstimatedCarbonEmissions_EmissionsValues
+var EstimatedCarbonEmissions = &su4ay
+var EstimatedCarbonEmissions_TimePeriod = &sNPHp
+var EstimatedCarbonEmissions_DimensionsValues = &soWtx
+var EstimatedCarbonEmissions_ModelVersion = &sfuGX
+var EstimatedCarbonEmissions_EmissionsValues = &sBFog
 
-var _EstimatedCarbonEmissionsList = &s_EstimatedCarbonEmissionsList
-var _EstimatedCarbonEmissionsList_member = &s_EstimatedCarbonEmissionsList_member
+var _EstimatedCarbonEmissionsList = &sDNTV
+var _EstimatedCarbonEmissionsList_member = &sbpLv
 
-var EstimatedWaterAllocation = &sEstimatedWaterAllocation
-var EstimatedWaterAllocation_TimePeriod = &sEstimatedWaterAllocation_TimePeriod
-var EstimatedWaterAllocation_DimensionsValues = &sEstimatedWaterAllocation_DimensionsValues
-var EstimatedWaterAllocation_ModelVersion = &sEstimatedWaterAllocation_ModelVersion
-var EstimatedWaterAllocation_AllocationValues = &sEstimatedWaterAllocation_AllocationValues
+var EstimatedWaterAllocation = &snQdH
+var EstimatedWaterAllocation_TimePeriod = &s1l1d
+var EstimatedWaterAllocation_DimensionsValues = &sVght
+var EstimatedWaterAllocation_ModelVersion = &sUh0V
+var EstimatedWaterAllocation_AllocationValues = &s8XgB
 
-var _EstimatedWaterAllocationList = &s_EstimatedWaterAllocationList
-var _EstimatedWaterAllocationList_member = &s_EstimatedWaterAllocationList_member
+var _EstimatedWaterAllocationList = &sRhZt
+var _EstimatedWaterAllocationList_member = &sF8P4
 
-var FilterExpression = &sFilterExpression
-var FilterExpression_Dimensions = &sFilterExpression_Dimensions
+var FilterExpression = &sSauL
+var FilterExpression_Dimensions = &sXlQd
 
-var GranularityConfiguration = &sGranularityConfiguration
-var GranularityConfiguration_FiscalYearStartMonth = &sGranularityConfiguration_FiscalYearStartMonth
+var GranularityConfiguration = &sxIr9
+var GranularityConfiguration_FiscalYearStartMonth = &skmDz
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
 
-var _MaxResults = &s_MaxResults
+var _MaxResults = &sXYwW
 
-var _ModelVersion = &s_ModelVersion
+var _ModelVersion = &so6Di
 
-var _Month = &s_Month
+var _Month = &svBD5
 
-var _NextToken = &s_NextToken
+var _NextToken = &sEW8R
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
 
-var TimeGranularity = &sTimeGranularity
-var TimeGranularity_YEARLY_CALENDAR = &sTimeGranularity_YEARLY_CALENDAR
-var TimeGranularity_YEARLY_FISCAL = &sTimeGranularity_YEARLY_FISCAL
-var TimeGranularity_QUARTERLY_CALENDAR = &sTimeGranularity_QUARTERLY_CALENDAR
-var TimeGranularity_QUARTERLY_FISCAL = &sTimeGranularity_QUARTERLY_FISCAL
-var TimeGranularity_MONTHLY = &sTimeGranularity_MONTHLY
+var TimeGranularity = &sRQUp
+var TimeGranularity_YEARLY_CALENDAR = &sqgx2
+var TimeGranularity_YEARLY_FISCAL = &st9dm
+var TimeGranularity_QUARTERLY_CALENDAR = &sM6bS
+var TimeGranularity_QUARTERLY_FISCAL = &seWbn
+var TimeGranularity_MONTHLY = &sseTu
 
-var TimePeriod = &sTimePeriod
-var TimePeriod_Start = &sTimePeriod_Start
-var TimePeriod_End = &sTimePeriod_End
+var TimePeriod = &s3ku2
+var TimePeriod_Start = &smlO4
+var TimePeriod_End = &sMxID
 
-var _Timestamp = &s_Timestamp
+var _Timestamp = &snIVj
 
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
 
-var WaterAllocation = &sWaterAllocation
-var WaterAllocation_Value = &sWaterAllocation_Value
-var WaterAllocation_Unit = &sWaterAllocation_Unit
+var WaterAllocation = &se6gC
+var WaterAllocation_Value = &sJnAo
+var WaterAllocation_Unit = &sRm0R
 
-var _WaterAllocationMap = &s_WaterAllocationMap
-var _WaterAllocationMap_key = &s_WaterAllocationMap_key
-var _WaterAllocationMap_value = &s_WaterAllocationMap_value
+var _WaterAllocationMap = &sm2wr
+var _WaterAllocationMap_key = &sLGaD
+var _WaterAllocationMap_value = &stPsr
 
-var WaterAllocationType = &sWaterAllocationType
-var WaterAllocationType_TOTAL_WATER_WITHDRAWALS = &sWaterAllocationType_TOTAL_WATER_WITHDRAWALS
+var WaterAllocationType = &s57wa
+var WaterAllocationType_TOTAL_WATER_WITHDRAWALS = &sVQSz
 
-var _WaterAllocationTypeList = &s_WaterAllocationTypeList
-var _WaterAllocationTypeList_member = &s_WaterAllocationTypeList_member
+var _WaterAllocationTypeList = &stqib
+var _WaterAllocationTypeList_member = &sigM6
 
-var WaterAllocationUnit = &sWaterAllocationUnit
-var WaterAllocationUnit_CUBIC_METERS = &sWaterAllocationUnit_CUBIC_METERS
+var WaterAllocationUnit = &sJZsP
+var WaterAllocationUnit_CUBIC_METERS = &sicLV
 
-var GetEstimatedCarbonEmissionsDimensionValuesRequest = &sGetEstimatedCarbonEmissionsDimensionValuesRequest
-var GetEstimatedCarbonEmissionsDimensionValuesRequest_TimePeriod = &sGetEstimatedCarbonEmissionsDimensionValuesRequest_TimePeriod
-var GetEstimatedCarbonEmissionsDimensionValuesRequest_Dimensions = &sGetEstimatedCarbonEmissionsDimensionValuesRequest_Dimensions
-var GetEstimatedCarbonEmissionsDimensionValuesRequest_MaxResults = &sGetEstimatedCarbonEmissionsDimensionValuesRequest_MaxResults
-var GetEstimatedCarbonEmissionsDimensionValuesRequest_NextToken = &sGetEstimatedCarbonEmissionsDimensionValuesRequest_NextToken
+var GetEstimatedCarbonEmissionsDimensionValuesRequest = &ssWT6
+var GetEstimatedCarbonEmissionsDimensionValuesRequest_TimePeriod = &sRwJ2
+var GetEstimatedCarbonEmissionsDimensionValuesRequest_Dimensions = &sT9BT
+var GetEstimatedCarbonEmissionsDimensionValuesRequest_MaxResults = &s9jgf
+var GetEstimatedCarbonEmissionsDimensionValuesRequest_NextToken = &sQmN8
 
-var GetEstimatedCarbonEmissionsDimensionValuesResponse = &sGetEstimatedCarbonEmissionsDimensionValuesResponse
-var GetEstimatedCarbonEmissionsDimensionValuesResponse_Results = &sGetEstimatedCarbonEmissionsDimensionValuesResponse_Results
-var GetEstimatedCarbonEmissionsDimensionValuesResponse_NextToken = &sGetEstimatedCarbonEmissionsDimensionValuesResponse_NextToken
+var GetEstimatedCarbonEmissionsDimensionValuesResponse = &sYw4D
+var GetEstimatedCarbonEmissionsDimensionValuesResponse_Results = &sItN8
+var GetEstimatedCarbonEmissionsDimensionValuesResponse_NextToken = &sJlOw
 
-var GetEstimatedCarbonEmissionsRequest = &sGetEstimatedCarbonEmissionsRequest
-var GetEstimatedCarbonEmissionsRequest_TimePeriod = &sGetEstimatedCarbonEmissionsRequest_TimePeriod
-var GetEstimatedCarbonEmissionsRequest_GroupBy = &sGetEstimatedCarbonEmissionsRequest_GroupBy
-var GetEstimatedCarbonEmissionsRequest_FilterBy = &sGetEstimatedCarbonEmissionsRequest_FilterBy
-var GetEstimatedCarbonEmissionsRequest_EmissionsTypes = &sGetEstimatedCarbonEmissionsRequest_EmissionsTypes
-var GetEstimatedCarbonEmissionsRequest_Granularity = &sGetEstimatedCarbonEmissionsRequest_Granularity
-var GetEstimatedCarbonEmissionsRequest_GranularityConfiguration = &sGetEstimatedCarbonEmissionsRequest_GranularityConfiguration
-var GetEstimatedCarbonEmissionsRequest_MaxResults = &sGetEstimatedCarbonEmissionsRequest_MaxResults
-var GetEstimatedCarbonEmissionsRequest_NextToken = &sGetEstimatedCarbonEmissionsRequest_NextToken
+var GetEstimatedCarbonEmissionsRequest = &sbcwe
+var GetEstimatedCarbonEmissionsRequest_TimePeriod = &sYPgZ
+var GetEstimatedCarbonEmissionsRequest_GroupBy = &sDI5N
+var GetEstimatedCarbonEmissionsRequest_FilterBy = &sakDW
+var GetEstimatedCarbonEmissionsRequest_EmissionsTypes = &sCD5e
+var GetEstimatedCarbonEmissionsRequest_Granularity = &sNLgM
+var GetEstimatedCarbonEmissionsRequest_GranularityConfiguration = &stoD4
+var GetEstimatedCarbonEmissionsRequest_MaxResults = &sf24L
+var GetEstimatedCarbonEmissionsRequest_NextToken = &sKFeZ
 
-var GetEstimatedCarbonEmissionsResponse = &sGetEstimatedCarbonEmissionsResponse
-var GetEstimatedCarbonEmissionsResponse_Results = &sGetEstimatedCarbonEmissionsResponse_Results
-var GetEstimatedCarbonEmissionsResponse_NextToken = &sGetEstimatedCarbonEmissionsResponse_NextToken
+var GetEstimatedCarbonEmissionsResponse = &sJhQv
+var GetEstimatedCarbonEmissionsResponse_Results = &sKTV4
+var GetEstimatedCarbonEmissionsResponse_NextToken = &sRR4f
 
-var GetEstimatedWaterAllocationDimensionValuesRequest = &sGetEstimatedWaterAllocationDimensionValuesRequest
-var GetEstimatedWaterAllocationDimensionValuesRequest_TimePeriod = &sGetEstimatedWaterAllocationDimensionValuesRequest_TimePeriod
-var GetEstimatedWaterAllocationDimensionValuesRequest_Dimensions = &sGetEstimatedWaterAllocationDimensionValuesRequest_Dimensions
-var GetEstimatedWaterAllocationDimensionValuesRequest_MaxResults = &sGetEstimatedWaterAllocationDimensionValuesRequest_MaxResults
-var GetEstimatedWaterAllocationDimensionValuesRequest_NextToken = &sGetEstimatedWaterAllocationDimensionValuesRequest_NextToken
+var GetEstimatedWaterAllocationDimensionValuesRequest = &s427y
+var GetEstimatedWaterAllocationDimensionValuesRequest_TimePeriod = &sWPw4
+var GetEstimatedWaterAllocationDimensionValuesRequest_Dimensions = &sxUQt
+var GetEstimatedWaterAllocationDimensionValuesRequest_MaxResults = &spFRe
+var GetEstimatedWaterAllocationDimensionValuesRequest_NextToken = &sFPvs
 
-var GetEstimatedWaterAllocationDimensionValuesResponse = &sGetEstimatedWaterAllocationDimensionValuesResponse
-var GetEstimatedWaterAllocationDimensionValuesResponse_Results = &sGetEstimatedWaterAllocationDimensionValuesResponse_Results
-var GetEstimatedWaterAllocationDimensionValuesResponse_NextToken = &sGetEstimatedWaterAllocationDimensionValuesResponse_NextToken
+var GetEstimatedWaterAllocationDimensionValuesResponse = &sFRCS
+var GetEstimatedWaterAllocationDimensionValuesResponse_Results = &suKPh
+var GetEstimatedWaterAllocationDimensionValuesResponse_NextToken = &sSETV
 
-var GetEstimatedWaterAllocationRequest = &sGetEstimatedWaterAllocationRequest
-var GetEstimatedWaterAllocationRequest_TimePeriod = &sGetEstimatedWaterAllocationRequest_TimePeriod
-var GetEstimatedWaterAllocationRequest_GroupBy = &sGetEstimatedWaterAllocationRequest_GroupBy
-var GetEstimatedWaterAllocationRequest_FilterBy = &sGetEstimatedWaterAllocationRequest_FilterBy
-var GetEstimatedWaterAllocationRequest_AllocationTypes = &sGetEstimatedWaterAllocationRequest_AllocationTypes
-var GetEstimatedWaterAllocationRequest_Granularity = &sGetEstimatedWaterAllocationRequest_Granularity
-var GetEstimatedWaterAllocationRequest_MaxResults = &sGetEstimatedWaterAllocationRequest_MaxResults
-var GetEstimatedWaterAllocationRequest_NextToken = &sGetEstimatedWaterAllocationRequest_NextToken
+var GetEstimatedWaterAllocationRequest = &sNDhk
+var GetEstimatedWaterAllocationRequest_TimePeriod = &sDUGX
+var GetEstimatedWaterAllocationRequest_GroupBy = &sLonF
+var GetEstimatedWaterAllocationRequest_FilterBy = &snSwi
+var GetEstimatedWaterAllocationRequest_AllocationTypes = &sXsHt
+var GetEstimatedWaterAllocationRequest_Granularity = &spto1
+var GetEstimatedWaterAllocationRequest_MaxResults = &s3aWX
+var GetEstimatedWaterAllocationRequest_NextToken = &stkoQ
 
-var GetEstimatedWaterAllocationResponse = &sGetEstimatedWaterAllocationResponse
-var GetEstimatedWaterAllocationResponse_Results = &sGetEstimatedWaterAllocationResponse_Results
-var GetEstimatedWaterAllocationResponse_NextToken = &sGetEstimatedWaterAllocationResponse_NextToken
+var GetEstimatedWaterAllocationResponse = &sqYnA
+var GetEstimatedWaterAllocationResponse_Results = &s8qA3
+var GetEstimatedWaterAllocationResponse_NextToken = &sdjp5
 
-var AwsSustainabilityApiService = &smithy.ServiceSchema{Schema: &s_AwsSustainabilityApiService, Version: "2018-05-10"}
+var AwsSustainabilityApiService = &smithy.ServiceSchema{Schema: &sm2GX, Version: "2018-05-10"}

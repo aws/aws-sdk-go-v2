@@ -7,2117 +7,1857 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateSignalingChannel                                                    smithy.SchemaExtensions
-	eCreateStream                                                              smithy.SchemaExtensions
-	eDeleteEdgeConfiguration                                                   smithy.SchemaExtensions
-	eDeleteSignalingChannel                                                    smithy.SchemaExtensions
-	eDeleteStream                                                              smithy.SchemaExtensions
-	eDescribeEdgeConfiguration                                                 smithy.SchemaExtensions
-	eDescribeImageGenerationConfiguration                                      smithy.SchemaExtensions
-	eDescribeMappedResourceConfiguration                                       smithy.SchemaExtensions
-	eDescribeMediaStorageConfiguration                                         smithy.SchemaExtensions
-	eDescribeNotificationConfiguration                                         smithy.SchemaExtensions
-	eDescribeSignalingChannel                                                  smithy.SchemaExtensions
-	eDescribeStream                                                            smithy.SchemaExtensions
-	eDescribeStreamStorageConfiguration                                        smithy.SchemaExtensions
-	eGetDataEndpoint                                                           smithy.SchemaExtensions
-	eGetSignalingChannelEndpoint                                               smithy.SchemaExtensions
-	eListEdgeAgentConfigurations                                               smithy.SchemaExtensions
-	eListSignalingChannels                                                     smithy.SchemaExtensions
-	eListStreams                                                               smithy.SchemaExtensions
-	eListTagsForResource                                                       smithy.SchemaExtensions
-	eListTagsForStream                                                         smithy.SchemaExtensions
-	eStartEdgeConfigurationUpdate                                              smithy.SchemaExtensions
-	eTagResource                                                               smithy.SchemaExtensions
-	eTagStream                                                                 smithy.SchemaExtensions
-	eUntagResource                                                             smithy.SchemaExtensions
-	eUntagStream                                                               smithy.SchemaExtensions
-	eUpdateDataRetention                                                       smithy.SchemaExtensions
-	eUpdateImageGenerationConfiguration                                        smithy.SchemaExtensions
-	eUpdateMediaStorageConfiguration                                           smithy.SchemaExtensions
-	eUpdateNotificationConfiguration                                           smithy.SchemaExtensions
-	eUpdateSignalingChannel                                                    smithy.SchemaExtensions
-	eUpdateStream                                                              smithy.SchemaExtensions
-	eUpdateStreamStorageConfiguration                                          smithy.SchemaExtensions
-	e_KinesisVideo_20170930                                                    smithy.SchemaExtensions
-	eAccessDeniedException                                                     smithy.SchemaExtensions
-	eAccessDeniedException_Message                                             smithy.SchemaExtensions
-	eAccountChannelLimitExceededException                                      smithy.SchemaExtensions
-	eAccountChannelLimitExceededException_Message                              smithy.SchemaExtensions
-	eAccountStreamLimitExceededException                                       smithy.SchemaExtensions
-	eAccountStreamLimitExceededException_Message                               smithy.SchemaExtensions
-	eAPIName                                                                   smithy.SchemaExtensions
-	eAPIName_PUT_MEDIA                                                         smithy.SchemaExtensions
-	eAPIName_GET_MEDIA                                                         smithy.SchemaExtensions
-	eAPIName_LIST_FRAGMENTS                                                    smithy.SchemaExtensions
-	eAPIName_GET_MEDIA_FOR_FRAGMENT_LIST                                       smithy.SchemaExtensions
-	eAPIName_GET_HLS_STREAMING_SESSION_URL                                     smithy.SchemaExtensions
-	eAPIName_GET_DASH_STREAMING_SESSION_URL                                    smithy.SchemaExtensions
-	eAPIName_GET_CLIP                                                          smithy.SchemaExtensions
-	eAPIName_GET_IMAGES                                                        smithy.SchemaExtensions
-	eChannelInfo                                                               smithy.SchemaExtensions
-	eChannelInfo_ChannelName                                                   smithy.SchemaExtensions
-	eChannelInfo_ChannelARN                                                    smithy.SchemaExtensions
-	eChannelInfo_ChannelType                                                   smithy.SchemaExtensions
-	eChannelInfo_ChannelStatus                                                 smithy.SchemaExtensions
-	eChannelInfo_CreationTime                                                  smithy.SchemaExtensions
-	eChannelInfo_SingleMasterConfiguration                                     smithy.SchemaExtensions
-	eChannelInfo_Version                                                       smithy.SchemaExtensions
-	e_ChannelInfoList                                                          smithy.SchemaExtensions
-	e_ChannelInfoList_member                                                   smithy.SchemaExtensions
-	e_ChannelName                                                              smithy.SchemaExtensions
-	eChannelNameCondition                                                      smithy.SchemaExtensions
-	eChannelNameCondition_ComparisonOperator                                   smithy.SchemaExtensions
-	eChannelNameCondition_ComparisonValue                                      smithy.SchemaExtensions
-	eChannelProtocol                                                           smithy.SchemaExtensions
-	eChannelProtocol_WSS                                                       smithy.SchemaExtensions
-	eChannelProtocol_HTTPS                                                     smithy.SchemaExtensions
-	eChannelProtocol_WEBRTC                                                    smithy.SchemaExtensions
-	eChannelRole                                                               smithy.SchemaExtensions
-	eChannelRole_MASTER                                                        smithy.SchemaExtensions
-	eChannelRole_VIEWER                                                        smithy.SchemaExtensions
-	eChannelType                                                               smithy.SchemaExtensions
-	eChannelType_SINGLE_MASTER                                                 smithy.SchemaExtensions
-	eChannelType_FULL_MESH                                                     smithy.SchemaExtensions
-	eClientLimitExceededException                                              smithy.SchemaExtensions
-	eClientLimitExceededException_Message                                      smithy.SchemaExtensions
-	eComparisonOperator                                                        smithy.SchemaExtensions
-	eComparisonOperator_BEGINS_WITH                                            smithy.SchemaExtensions
-	eConfigurationStatus                                                       smithy.SchemaExtensions
-	eConfigurationStatus_ENABLED                                               smithy.SchemaExtensions
-	eConfigurationStatus_DISABLED                                              smithy.SchemaExtensions
-	e_DataEndpoint                                                             smithy.SchemaExtensions
-	e_DataRetentionChangeInHours                                               smithy.SchemaExtensions
-	e_DataRetentionInHours                                                     smithy.SchemaExtensions
-	eDefaultStorageTier                                                        smithy.SchemaExtensions
-	eDefaultStorageTier_HOT                                                    smithy.SchemaExtensions
-	eDefaultStorageTier_WARM                                                   smithy.SchemaExtensions
-	e_DeleteAfterUpload                                                        smithy.SchemaExtensions
-	eDeletionConfig                                                            smithy.SchemaExtensions
-	eDeletionConfig_EdgeRetentionInHours                                       smithy.SchemaExtensions
-	eDeletionConfig_LocalSizeConfig                                            smithy.SchemaExtensions
-	eDeletionConfig_DeleteAfterUpload                                          smithy.SchemaExtensions
-	e_DestinationRegion                                                        smithy.SchemaExtensions
-	e_DestinationUri                                                           smithy.SchemaExtensions
-	e_DeviceName                                                               smithy.SchemaExtensions
-	eDeviceStreamLimitExceededException                                        smithy.SchemaExtensions
-	eDeviceStreamLimitExceededException_Message                                smithy.SchemaExtensions
-	e_DurationInSeconds                                                        smithy.SchemaExtensions
-	eEdgeAgentStatus                                                           smithy.SchemaExtensions
-	eEdgeAgentStatus_LastRecorderStatus                                        smithy.SchemaExtensions
-	eEdgeAgentStatus_LastUploaderStatus                                        smithy.SchemaExtensions
-	eEdgeConfig                                                                smithy.SchemaExtensions
-	eEdgeConfig_HubDeviceArn                                                   smithy.SchemaExtensions
-	eEdgeConfig_RecorderConfig                                                 smithy.SchemaExtensions
-	eEdgeConfig_UploaderConfig                                                 smithy.SchemaExtensions
-	eEdgeConfig_DeletionConfig                                                 smithy.SchemaExtensions
-	e_EdgeRetentionInHours                                                     smithy.SchemaExtensions
-	e_ErrorMessage                                                             smithy.SchemaExtensions
-	e_FailedStatusDetails                                                      smithy.SchemaExtensions
-	eFormat                                                                    smithy.SchemaExtensions
-	eFormat_JPEG                                                               smithy.SchemaExtensions
-	eFormat_PNG                                                                smithy.SchemaExtensions
-	e_FormatConfig                                                             smithy.SchemaExtensions
-	e_FormatConfig_key                                                         smithy.SchemaExtensions
-	e_FormatConfig_value                                                       smithy.SchemaExtensions
-	eFormatConfigKey                                                           smithy.SchemaExtensions
-	eFormatConfigKey_JPEGQuality                                               smithy.SchemaExtensions
-	e_FormatConfigValue                                                        smithy.SchemaExtensions
-	e_HeightPixels                                                             smithy.SchemaExtensions
-	e_HubDeviceArn                                                             smithy.SchemaExtensions
-	eImageGenerationConfiguration                                              smithy.SchemaExtensions
-	eImageGenerationConfiguration_Status                                       smithy.SchemaExtensions
-	eImageGenerationConfiguration_ImageSelectorType                            smithy.SchemaExtensions
-	eImageGenerationConfiguration_DestinationConfig                            smithy.SchemaExtensions
-	eImageGenerationConfiguration_SamplingInterval                             smithy.SchemaExtensions
-	eImageGenerationConfiguration_Format                                       smithy.SchemaExtensions
-	eImageGenerationConfiguration_FormatConfig                                 smithy.SchemaExtensions
-	eImageGenerationConfiguration_WidthPixels                                  smithy.SchemaExtensions
-	eImageGenerationConfiguration_HeightPixels                                 smithy.SchemaExtensions
-	eImageGenerationDestinationConfig                                          smithy.SchemaExtensions
-	eImageGenerationDestinationConfig_Uri                                      smithy.SchemaExtensions
-	eImageGenerationDestinationConfig_DestinationRegion                        smithy.SchemaExtensions
-	eImageSelectorType                                                         smithy.SchemaExtensions
-	eImageSelectorType_SERVER_TIMESTAMP                                        smithy.SchemaExtensions
-	eImageSelectorType_PRODUCER_TIMESTAMP                                      smithy.SchemaExtensions
-	eInvalidArgumentException                                                  smithy.SchemaExtensions
-	eInvalidArgumentException_Message                                          smithy.SchemaExtensions
-	eInvalidDeviceException                                                    smithy.SchemaExtensions
-	eInvalidDeviceException_Message                                            smithy.SchemaExtensions
-	eInvalidResourceFormatException                                            smithy.SchemaExtensions
-	eInvalidResourceFormatException_Message                                    smithy.SchemaExtensions
-	e_JobStatusDetails                                                         smithy.SchemaExtensions
-	e_KmsKeyId                                                                 smithy.SchemaExtensions
-	eLastRecorderStatus                                                        smithy.SchemaExtensions
-	eLastRecorderStatus_JobStatusDetails                                       smithy.SchemaExtensions
-	eLastRecorderStatus_LastCollectedTime                                      smithy.SchemaExtensions
-	eLastRecorderStatus_LastUpdatedTime                                        smithy.SchemaExtensions
-	eLastRecorderStatus_RecorderStatus                                         smithy.SchemaExtensions
-	eLastUploaderStatus                                                        smithy.SchemaExtensions
-	eLastUploaderStatus_JobStatusDetails                                       smithy.SchemaExtensions
-	eLastUploaderStatus_LastCollectedTime                                      smithy.SchemaExtensions
-	eLastUploaderStatus_LastUpdatedTime                                        smithy.SchemaExtensions
-	eLastUploaderStatus_UploaderStatus                                         smithy.SchemaExtensions
-	eListEdgeAgentConfigurationsEdgeConfig                                     smithy.SchemaExtensions
-	eListEdgeAgentConfigurationsEdgeConfig_StreamName                          smithy.SchemaExtensions
-	eListEdgeAgentConfigurationsEdgeConfig_StreamARN                           smithy.SchemaExtensions
-	eListEdgeAgentConfigurationsEdgeConfig_CreationTime                        smithy.SchemaExtensions
-	eListEdgeAgentConfigurationsEdgeConfig_LastUpdatedTime                     smithy.SchemaExtensions
-	eListEdgeAgentConfigurationsEdgeConfig_SyncStatus                          smithy.SchemaExtensions
-	eListEdgeAgentConfigurationsEdgeConfig_FailedStatusDetails                 smithy.SchemaExtensions
-	eListEdgeAgentConfigurationsEdgeConfig_EdgeConfig                          smithy.SchemaExtensions
-	e_ListEdgeAgentConfigurationsEdgeConfigList                                smithy.SchemaExtensions
-	e_ListEdgeAgentConfigurationsEdgeConfigList_member                         smithy.SchemaExtensions
-	e_ListEdgeAgentConfigurationsInputLimit                                    smithy.SchemaExtensions
-	e_ListOfProtocols                                                          smithy.SchemaExtensions
-	e_ListOfProtocols_member                                                   smithy.SchemaExtensions
-	e_ListStreamsInputLimit                                                    smithy.SchemaExtensions
-	eLocalSizeConfig                                                           smithy.SchemaExtensions
-	eLocalSizeConfig_MaxLocalMediaSizeInMB                                     smithy.SchemaExtensions
-	eLocalSizeConfig_StrategyOnFullSize                                        smithy.SchemaExtensions
-	e_MappedResourceConfigurationList                                          smithy.SchemaExtensions
-	e_MappedResourceConfigurationList_member                                   smithy.SchemaExtensions
-	eMappedResourceConfigurationListItem                                       smithy.SchemaExtensions
-	eMappedResourceConfigurationListItem_Type                                  smithy.SchemaExtensions
-	eMappedResourceConfigurationListItem_ARN                                   smithy.SchemaExtensions
-	e_MappedResourceConfigurationListLimit                                     smithy.SchemaExtensions
-	e_MaxLocalMediaSizeInMB                                                    smithy.SchemaExtensions
-	eMediaSourceConfig                                                         smithy.SchemaExtensions
-	eMediaSourceConfig_MediaUriSecretArn                                       smithy.SchemaExtensions
-	eMediaSourceConfig_MediaUriType                                            smithy.SchemaExtensions
-	eMediaStorageConfiguration                                                 smithy.SchemaExtensions
-	eMediaStorageConfiguration_StreamARN                                       smithy.SchemaExtensions
-	eMediaStorageConfiguration_Status                                          smithy.SchemaExtensions
-	eMediaStorageConfigurationStatus                                           smithy.SchemaExtensions
-	eMediaStorageConfigurationStatus_ENABLED                                   smithy.SchemaExtensions
-	eMediaStorageConfigurationStatus_DISABLED                                  smithy.SchemaExtensions
-	e_MediaType                                                                smithy.SchemaExtensions
-	e_MediaUriSecretArn                                                        smithy.SchemaExtensions
-	eMediaUriType                                                              smithy.SchemaExtensions
-	eMediaUriType_RTSP_URI                                                     smithy.SchemaExtensions
-	eMediaUriType_FILE_URI                                                     smithy.SchemaExtensions
-	e_MessageTtlSeconds                                                        smithy.SchemaExtensions
-	e_NextToken                                                                smithy.SchemaExtensions
-	eNoDataRetentionException                                                  smithy.SchemaExtensions
-	eNoDataRetentionException_Message                                          smithy.SchemaExtensions
-	eNotAuthorizedException                                                    smithy.SchemaExtensions
-	eNotAuthorizedException_Message                                            smithy.SchemaExtensions
-	eNotificationConfiguration                                                 smithy.SchemaExtensions
-	eNotificationConfiguration_Status                                          smithy.SchemaExtensions
-	eNotificationConfiguration_DestinationConfig                               smithy.SchemaExtensions
-	eNotificationDestinationConfig                                             smithy.SchemaExtensions
-	eNotificationDestinationConfig_Uri                                         smithy.SchemaExtensions
-	eRecorderConfig                                                            smithy.SchemaExtensions
-	eRecorderConfig_MediaSourceConfig                                          smithy.SchemaExtensions
-	eRecorderConfig_ScheduleConfig                                             smithy.SchemaExtensions
-	eRecorderStatus                                                            smithy.SchemaExtensions
-	eRecorderStatus_SUCCESS                                                    smithy.SchemaExtensions
-	eRecorderStatus_USER_ERROR                                                 smithy.SchemaExtensions
-	eRecorderStatus_SYSTEM_ERROR                                               smithy.SchemaExtensions
-	e_ResourceARN                                                              smithy.SchemaExtensions
-	e_ResourceEndpoint                                                         smithy.SchemaExtensions
-	e_ResourceEndpointList                                                     smithy.SchemaExtensions
-	e_ResourceEndpointList_member                                              smithy.SchemaExtensions
-	eResourceEndpointListItem                                                  smithy.SchemaExtensions
-	eResourceEndpointListItem_Protocol                                         smithy.SchemaExtensions
-	eResourceEndpointListItem_ResourceEndpoint                                 smithy.SchemaExtensions
-	eResourceInUseException                                                    smithy.SchemaExtensions
-	eResourceInUseException_Message                                            smithy.SchemaExtensions
-	eResourceNotFoundException                                                 smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                         smithy.SchemaExtensions
-	e_ResourceTags                                                             smithy.SchemaExtensions
-	e_ResourceTags_key                                                         smithy.SchemaExtensions
-	e_ResourceTags_value                                                       smithy.SchemaExtensions
-	e_SamplingInterval                                                         smithy.SchemaExtensions
-	eScheduleConfig                                                            smithy.SchemaExtensions
-	eScheduleConfig_ScheduleExpression                                         smithy.SchemaExtensions
-	eScheduleConfig_DurationInSeconds                                          smithy.SchemaExtensions
-	e_ScheduleExpression                                                       smithy.SchemaExtensions
-	eSingleMasterChannelEndpointConfiguration                                  smithy.SchemaExtensions
-	eSingleMasterChannelEndpointConfiguration_Protocols                        smithy.SchemaExtensions
-	eSingleMasterChannelEndpointConfiguration_Role                             smithy.SchemaExtensions
-	eSingleMasterConfiguration                                                 smithy.SchemaExtensions
-	eSingleMasterConfiguration_MessageTtlSeconds                               smithy.SchemaExtensions
-	eStatus                                                                    smithy.SchemaExtensions
-	eStatus_CREATING                                                           smithy.SchemaExtensions
-	eStatus_ACTIVE                                                             smithy.SchemaExtensions
-	eStatus_UPDATING                                                           smithy.SchemaExtensions
-	eStatus_DELETING                                                           smithy.SchemaExtensions
-	eStrategyOnFullSize                                                        smithy.SchemaExtensions
-	eStrategyOnFullSize_DELETE_OLDEST_MEDIA                                    smithy.SchemaExtensions
-	eStrategyOnFullSize_DENY_NEW_MEDIA                                         smithy.SchemaExtensions
-	eStreamEdgeConfigurationNotFoundException                                  smithy.SchemaExtensions
-	eStreamEdgeConfigurationNotFoundException_Message                          smithy.SchemaExtensions
-	eStreamInfo                                                                smithy.SchemaExtensions
-	eStreamInfo_DeviceName                                                     smithy.SchemaExtensions
-	eStreamInfo_StreamName                                                     smithy.SchemaExtensions
-	eStreamInfo_StreamARN                                                      smithy.SchemaExtensions
-	eStreamInfo_MediaType                                                      smithy.SchemaExtensions
-	eStreamInfo_KmsKeyId                                                       smithy.SchemaExtensions
-	eStreamInfo_Version                                                        smithy.SchemaExtensions
-	eStreamInfo_Status                                                         smithy.SchemaExtensions
-	eStreamInfo_CreationTime                                                   smithy.SchemaExtensions
-	eStreamInfo_DataRetentionInHours                                           smithy.SchemaExtensions
-	e_StreamInfoList                                                           smithy.SchemaExtensions
-	e_StreamInfoList_member                                                    smithy.SchemaExtensions
-	e_StreamName                                                               smithy.SchemaExtensions
-	eStreamNameCondition                                                       smithy.SchemaExtensions
-	eStreamNameCondition_ComparisonOperator                                    smithy.SchemaExtensions
-	eStreamNameCondition_ComparisonValue                                       smithy.SchemaExtensions
-	eStreamStorageConfiguration                                                smithy.SchemaExtensions
-	eStreamStorageConfiguration_DefaultStorageTier                             smithy.SchemaExtensions
-	eSyncStatus                                                                smithy.SchemaExtensions
-	eSyncStatus_SYNCING                                                        smithy.SchemaExtensions
-	eSyncStatus_ACKNOWLEDGED                                                   smithy.SchemaExtensions
-	eSyncStatus_IN_SYNC                                                        smithy.SchemaExtensions
-	eSyncStatus_SYNC_FAILED                                                    smithy.SchemaExtensions
-	eSyncStatus_DELETING                                                       smithy.SchemaExtensions
-	eSyncStatus_DELETE_FAILED                                                  smithy.SchemaExtensions
-	eSyncStatus_DELETING_ACKNOWLEDGED                                          smithy.SchemaExtensions
-	eTag                                                                       smithy.SchemaExtensions
-	eTag_Key                                                                   smithy.SchemaExtensions
-	eTag_Value                                                                 smithy.SchemaExtensions
-	e_TagKey                                                                   smithy.SchemaExtensions
-	e_TagKeyList                                                               smithy.SchemaExtensions
-	e_TagKeyList_member                                                        smithy.SchemaExtensions
-	e_TagList                                                                  smithy.SchemaExtensions
-	e_TagList_member                                                           smithy.SchemaExtensions
-	e_TagOnCreateList                                                          smithy.SchemaExtensions
-	e_TagOnCreateList_member                                                   smithy.SchemaExtensions
-	eTagsPerResourceExceededLimitException                                     smithy.SchemaExtensions
-	eTagsPerResourceExceededLimitException_Message                             smithy.SchemaExtensions
-	e_TagValue                                                                 smithy.SchemaExtensions
-	e_Timestamp                                                                smithy.SchemaExtensions
-	e_Type                                                                     smithy.SchemaExtensions
-	eUpdateDataRetentionOperation                                              smithy.SchemaExtensions
-	eUpdateDataRetentionOperation_INCREASE_DATA_RETENTION                      smithy.SchemaExtensions
-	eUpdateDataRetentionOperation_DECREASE_DATA_RETENTION                      smithy.SchemaExtensions
-	eUploaderConfig                                                            smithy.SchemaExtensions
-	eUploaderConfig_ScheduleConfig                                             smithy.SchemaExtensions
-	eUploaderStatus                                                            smithy.SchemaExtensions
-	eUploaderStatus_SUCCESS                                                    smithy.SchemaExtensions
-	eUploaderStatus_USER_ERROR                                                 smithy.SchemaExtensions
-	eUploaderStatus_SYSTEM_ERROR                                               smithy.SchemaExtensions
-	e_Version                                                                  smithy.SchemaExtensions
-	eVersionMismatchException                                                  smithy.SchemaExtensions
-	eVersionMismatchException_Message                                          smithy.SchemaExtensions
-	e_WidthPixels                                                              smithy.SchemaExtensions
-	eCreateSignalingChannelInput                                               smithy.SchemaExtensions
-	eCreateSignalingChannelInput_ChannelName                                   smithy.SchemaExtensions
-	eCreateSignalingChannelInput_ChannelType                                   smithy.SchemaExtensions
-	eCreateSignalingChannelInput_SingleMasterConfiguration                     smithy.SchemaExtensions
-	eCreateSignalingChannelInput_Tags                                          smithy.SchemaExtensions
-	eCreateSignalingChannelOutput                                              smithy.SchemaExtensions
-	eCreateSignalingChannelOutput_ChannelARN                                   smithy.SchemaExtensions
-	eCreateStreamInput                                                         smithy.SchemaExtensions
-	eCreateStreamInput_DeviceName                                              smithy.SchemaExtensions
-	eCreateStreamInput_StreamName                                              smithy.SchemaExtensions
-	eCreateStreamInput_MediaType                                               smithy.SchemaExtensions
-	eCreateStreamInput_KmsKeyId                                                smithy.SchemaExtensions
-	eCreateStreamInput_DataRetentionInHours                                    smithy.SchemaExtensions
-	eCreateStreamInput_Tags                                                    smithy.SchemaExtensions
-	eCreateStreamInput_StreamStorageConfiguration                              smithy.SchemaExtensions
-	eCreateStreamOutput                                                        smithy.SchemaExtensions
-	eCreateStreamOutput_StreamARN                                              smithy.SchemaExtensions
-	eDeleteEdgeConfigurationInput                                              smithy.SchemaExtensions
-	eDeleteEdgeConfigurationInput_StreamName                                   smithy.SchemaExtensions
-	eDeleteEdgeConfigurationInput_StreamARN                                    smithy.SchemaExtensions
-	eDeleteEdgeConfigurationOutput                                             smithy.SchemaExtensions
-	eDeleteSignalingChannelInput                                               smithy.SchemaExtensions
-	eDeleteSignalingChannelInput_ChannelARN                                    smithy.SchemaExtensions
-	eDeleteSignalingChannelInput_CurrentVersion                                smithy.SchemaExtensions
-	eDeleteSignalingChannelOutput                                              smithy.SchemaExtensions
-	eDeleteStreamInput                                                         smithy.SchemaExtensions
-	eDeleteStreamInput_StreamARN                                               smithy.SchemaExtensions
-	eDeleteStreamInput_CurrentVersion                                          smithy.SchemaExtensions
-	eDeleteStreamOutput                                                        smithy.SchemaExtensions
-	eDescribeEdgeConfigurationInput                                            smithy.SchemaExtensions
-	eDescribeEdgeConfigurationInput_StreamName                                 smithy.SchemaExtensions
-	eDescribeEdgeConfigurationInput_StreamARN                                  smithy.SchemaExtensions
-	eDescribeEdgeConfigurationOutput                                           smithy.SchemaExtensions
-	eDescribeEdgeConfigurationOutput_StreamName                                smithy.SchemaExtensions
-	eDescribeEdgeConfigurationOutput_StreamARN                                 smithy.SchemaExtensions
-	eDescribeEdgeConfigurationOutput_CreationTime                              smithy.SchemaExtensions
-	eDescribeEdgeConfigurationOutput_LastUpdatedTime                           smithy.SchemaExtensions
-	eDescribeEdgeConfigurationOutput_SyncStatus                                smithy.SchemaExtensions
-	eDescribeEdgeConfigurationOutput_FailedStatusDetails                       smithy.SchemaExtensions
-	eDescribeEdgeConfigurationOutput_EdgeConfig                                smithy.SchemaExtensions
-	eDescribeEdgeConfigurationOutput_EdgeAgentStatus                           smithy.SchemaExtensions
-	eDescribeImageGenerationConfigurationInput                                 smithy.SchemaExtensions
-	eDescribeImageGenerationConfigurationInput_StreamName                      smithy.SchemaExtensions
-	eDescribeImageGenerationConfigurationInput_StreamARN                       smithy.SchemaExtensions
-	eDescribeImageGenerationConfigurationOutput                                smithy.SchemaExtensions
-	eDescribeImageGenerationConfigurationOutput_ImageGenerationConfiguration   smithy.SchemaExtensions
-	eDescribeMappedResourceConfigurationInput                                  smithy.SchemaExtensions
-	eDescribeMappedResourceConfigurationInput_StreamName                       smithy.SchemaExtensions
-	eDescribeMappedResourceConfigurationInput_StreamARN                        smithy.SchemaExtensions
-	eDescribeMappedResourceConfigurationInput_MaxResults                       smithy.SchemaExtensions
-	eDescribeMappedResourceConfigurationInput_NextToken                        smithy.SchemaExtensions
-	eDescribeMappedResourceConfigurationOutput                                 smithy.SchemaExtensions
-	eDescribeMappedResourceConfigurationOutput_MappedResourceConfigurationList smithy.SchemaExtensions
-	eDescribeMappedResourceConfigurationOutput_NextToken                       smithy.SchemaExtensions
-	eDescribeMediaStorageConfigurationInput                                    smithy.SchemaExtensions
-	eDescribeMediaStorageConfigurationInput_ChannelName                        smithy.SchemaExtensions
-	eDescribeMediaStorageConfigurationInput_ChannelARN                         smithy.SchemaExtensions
-	eDescribeMediaStorageConfigurationOutput                                   smithy.SchemaExtensions
-	eDescribeMediaStorageConfigurationOutput_MediaStorageConfiguration         smithy.SchemaExtensions
-	eDescribeNotificationConfigurationInput                                    smithy.SchemaExtensions
-	eDescribeNotificationConfigurationInput_StreamName                         smithy.SchemaExtensions
-	eDescribeNotificationConfigurationInput_StreamARN                          smithy.SchemaExtensions
-	eDescribeNotificationConfigurationOutput                                   smithy.SchemaExtensions
-	eDescribeNotificationConfigurationOutput_NotificationConfiguration         smithy.SchemaExtensions
-	eDescribeSignalingChannelInput                                             smithy.SchemaExtensions
-	eDescribeSignalingChannelInput_ChannelName                                 smithy.SchemaExtensions
-	eDescribeSignalingChannelInput_ChannelARN                                  smithy.SchemaExtensions
-	eDescribeSignalingChannelOutput                                            smithy.SchemaExtensions
-	eDescribeSignalingChannelOutput_ChannelInfo                                smithy.SchemaExtensions
-	eDescribeStreamInput                                                       smithy.SchemaExtensions
-	eDescribeStreamInput_StreamName                                            smithy.SchemaExtensions
-	eDescribeStreamInput_StreamARN                                             smithy.SchemaExtensions
-	eDescribeStreamOutput                                                      smithy.SchemaExtensions
-	eDescribeStreamOutput_StreamInfo                                           smithy.SchemaExtensions
-	eDescribeStreamStorageConfigurationInput                                   smithy.SchemaExtensions
-	eDescribeStreamStorageConfigurationInput_StreamName                        smithy.SchemaExtensions
-	eDescribeStreamStorageConfigurationInput_StreamARN                         smithy.SchemaExtensions
-	eDescribeStreamStorageConfigurationOutput                                  smithy.SchemaExtensions
-	eDescribeStreamStorageConfigurationOutput_StreamName                       smithy.SchemaExtensions
-	eDescribeStreamStorageConfigurationOutput_StreamARN                        smithy.SchemaExtensions
-	eDescribeStreamStorageConfigurationOutput_StreamStorageConfiguration       smithy.SchemaExtensions
-	eGetDataEndpointInput                                                      smithy.SchemaExtensions
-	eGetDataEndpointInput_StreamName                                           smithy.SchemaExtensions
-	eGetDataEndpointInput_StreamARN                                            smithy.SchemaExtensions
-	eGetDataEndpointInput_APIName                                              smithy.SchemaExtensions
-	eGetDataEndpointOutput                                                     smithy.SchemaExtensions
-	eGetDataEndpointOutput_DataEndpoint                                        smithy.SchemaExtensions
-	eGetSignalingChannelEndpointInput                                          smithy.SchemaExtensions
-	eGetSignalingChannelEndpointInput_ChannelARN                               smithy.SchemaExtensions
-	eGetSignalingChannelEndpointInput_SingleMasterChannelEndpointConfiguration smithy.SchemaExtensions
-	eGetSignalingChannelEndpointOutput                                         smithy.SchemaExtensions
-	eGetSignalingChannelEndpointOutput_ResourceEndpointList                    smithy.SchemaExtensions
-	eListEdgeAgentConfigurationsInput                                          smithy.SchemaExtensions
-	eListEdgeAgentConfigurationsInput_HubDeviceArn                             smithy.SchemaExtensions
-	eListEdgeAgentConfigurationsInput_MaxResults                               smithy.SchemaExtensions
-	eListEdgeAgentConfigurationsInput_NextToken                                smithy.SchemaExtensions
-	eListEdgeAgentConfigurationsOutput                                         smithy.SchemaExtensions
-	eListEdgeAgentConfigurationsOutput_EdgeConfigs                             smithy.SchemaExtensions
-	eListEdgeAgentConfigurationsOutput_NextToken                               smithy.SchemaExtensions
-	eListSignalingChannelsInput                                                smithy.SchemaExtensions
-	eListSignalingChannelsInput_MaxResults                                     smithy.SchemaExtensions
-	eListSignalingChannelsInput_NextToken                                      smithy.SchemaExtensions
-	eListSignalingChannelsInput_ChannelNameCondition                           smithy.SchemaExtensions
-	eListSignalingChannelsOutput                                               smithy.SchemaExtensions
-	eListSignalingChannelsOutput_ChannelInfoList                               smithy.SchemaExtensions
-	eListSignalingChannelsOutput_NextToken                                     smithy.SchemaExtensions
-	eListStreamsInput                                                          smithy.SchemaExtensions
-	eListStreamsInput_MaxResults                                               smithy.SchemaExtensions
-	eListStreamsInput_NextToken                                                smithy.SchemaExtensions
-	eListStreamsInput_StreamNameCondition                                      smithy.SchemaExtensions
-	eListStreamsOutput                                                         smithy.SchemaExtensions
-	eListStreamsOutput_StreamInfoList                                          smithy.SchemaExtensions
-	eListStreamsOutput_NextToken                                               smithy.SchemaExtensions
-	eListTagsForResourceInput                                                  smithy.SchemaExtensions
-	eListTagsForResourceInput_NextToken                                        smithy.SchemaExtensions
-	eListTagsForResourceInput_ResourceARN                                      smithy.SchemaExtensions
-	eListTagsForResourceOutput                                                 smithy.SchemaExtensions
-	eListTagsForResourceOutput_NextToken                                       smithy.SchemaExtensions
-	eListTagsForResourceOutput_Tags                                            smithy.SchemaExtensions
-	eListTagsForStreamInput                                                    smithy.SchemaExtensions
-	eListTagsForStreamInput_NextToken                                          smithy.SchemaExtensions
-	eListTagsForStreamInput_StreamARN                                          smithy.SchemaExtensions
-	eListTagsForStreamInput_StreamName                                         smithy.SchemaExtensions
-	eListTagsForStreamOutput                                                   smithy.SchemaExtensions
-	eListTagsForStreamOutput_NextToken                                         smithy.SchemaExtensions
-	eListTagsForStreamOutput_Tags                                              smithy.SchemaExtensions
-	eStartEdgeConfigurationUpdateInput                                         smithy.SchemaExtensions
-	eStartEdgeConfigurationUpdateInput_StreamName                              smithy.SchemaExtensions
-	eStartEdgeConfigurationUpdateInput_StreamARN                               smithy.SchemaExtensions
-	eStartEdgeConfigurationUpdateInput_EdgeConfig                              smithy.SchemaExtensions
-	eStartEdgeConfigurationUpdateOutput                                        smithy.SchemaExtensions
-	eStartEdgeConfigurationUpdateOutput_StreamName                             smithy.SchemaExtensions
-	eStartEdgeConfigurationUpdateOutput_StreamARN                              smithy.SchemaExtensions
-	eStartEdgeConfigurationUpdateOutput_CreationTime                           smithy.SchemaExtensions
-	eStartEdgeConfigurationUpdateOutput_LastUpdatedTime                        smithy.SchemaExtensions
-	eStartEdgeConfigurationUpdateOutput_SyncStatus                             smithy.SchemaExtensions
-	eStartEdgeConfigurationUpdateOutput_FailedStatusDetails                    smithy.SchemaExtensions
-	eStartEdgeConfigurationUpdateOutput_EdgeConfig                             smithy.SchemaExtensions
-	eTagResourceInput                                                          smithy.SchemaExtensions
-	eTagResourceInput_ResourceARN                                              smithy.SchemaExtensions
-	eTagResourceInput_Tags                                                     smithy.SchemaExtensions
-	eTagResourceOutput                                                         smithy.SchemaExtensions
-	eTagStreamInput                                                            smithy.SchemaExtensions
-	eTagStreamInput_StreamARN                                                  smithy.SchemaExtensions
-	eTagStreamInput_StreamName                                                 smithy.SchemaExtensions
-	eTagStreamInput_Tags                                                       smithy.SchemaExtensions
-	eTagStreamOutput                                                           smithy.SchemaExtensions
-	eUntagResourceInput                                                        smithy.SchemaExtensions
-	eUntagResourceInput_ResourceARN                                            smithy.SchemaExtensions
-	eUntagResourceInput_TagKeyList                                             smithy.SchemaExtensions
-	eUntagResourceOutput                                                       smithy.SchemaExtensions
-	eUntagStreamInput                                                          smithy.SchemaExtensions
-	eUntagStreamInput_StreamARN                                                smithy.SchemaExtensions
-	eUntagStreamInput_StreamName                                               smithy.SchemaExtensions
-	eUntagStreamInput_TagKeyList                                               smithy.SchemaExtensions
-	eUntagStreamOutput                                                         smithy.SchemaExtensions
-	eUpdateDataRetentionInput                                                  smithy.SchemaExtensions
-	eUpdateDataRetentionInput_StreamName                                       smithy.SchemaExtensions
-	eUpdateDataRetentionInput_StreamARN                                        smithy.SchemaExtensions
-	eUpdateDataRetentionInput_CurrentVersion                                   smithy.SchemaExtensions
-	eUpdateDataRetentionInput_Operation                                        smithy.SchemaExtensions
-	eUpdateDataRetentionInput_DataRetentionChangeInHours                       smithy.SchemaExtensions
-	eUpdateDataRetentionOutput                                                 smithy.SchemaExtensions
-	eUpdateImageGenerationConfigurationInput                                   smithy.SchemaExtensions
-	eUpdateImageGenerationConfigurationInput_StreamName                        smithy.SchemaExtensions
-	eUpdateImageGenerationConfigurationInput_StreamARN                         smithy.SchemaExtensions
-	eUpdateImageGenerationConfigurationInput_ImageGenerationConfiguration      smithy.SchemaExtensions
-	eUpdateImageGenerationConfigurationOutput                                  smithy.SchemaExtensions
-	eUpdateMediaStorageConfigurationInput                                      smithy.SchemaExtensions
-	eUpdateMediaStorageConfigurationInput_ChannelARN                           smithy.SchemaExtensions
-	eUpdateMediaStorageConfigurationInput_MediaStorageConfiguration            smithy.SchemaExtensions
-	eUpdateMediaStorageConfigurationOutput                                     smithy.SchemaExtensions
-	eUpdateNotificationConfigurationInput                                      smithy.SchemaExtensions
-	eUpdateNotificationConfigurationInput_StreamName                           smithy.SchemaExtensions
-	eUpdateNotificationConfigurationInput_StreamARN                            smithy.SchemaExtensions
-	eUpdateNotificationConfigurationInput_NotificationConfiguration            smithy.SchemaExtensions
-	eUpdateNotificationConfigurationOutput                                     smithy.SchemaExtensions
-	eUpdateSignalingChannelInput                                               smithy.SchemaExtensions
-	eUpdateSignalingChannelInput_ChannelARN                                    smithy.SchemaExtensions
-	eUpdateSignalingChannelInput_CurrentVersion                                smithy.SchemaExtensions
-	eUpdateSignalingChannelInput_SingleMasterConfiguration                     smithy.SchemaExtensions
-	eUpdateSignalingChannelOutput                                              smithy.SchemaExtensions
-	eUpdateStreamInput                                                         smithy.SchemaExtensions
-	eUpdateStreamInput_StreamName                                              smithy.SchemaExtensions
-	eUpdateStreamInput_StreamARN                                               smithy.SchemaExtensions
-	eUpdateStreamInput_CurrentVersion                                          smithy.SchemaExtensions
-	eUpdateStreamInput_DeviceName                                              smithy.SchemaExtensions
-	eUpdateStreamInput_MediaType                                               smithy.SchemaExtensions
-	eUpdateStreamOutput                                                        smithy.SchemaExtensions
-	eUpdateStreamStorageConfigurationInput                                     smithy.SchemaExtensions
-	eUpdateStreamStorageConfigurationInput_StreamName                          smithy.SchemaExtensions
-	eUpdateStreamStorageConfigurationInput_StreamARN                           smithy.SchemaExtensions
-	eUpdateStreamStorageConfigurationInput_CurrentVersion                      smithy.SchemaExtensions
-	eUpdateStreamStorageConfigurationInput_StreamStorageConfiguration          smithy.SchemaExtensions
-	eUpdateStreamStorageConfigurationOutput                                    smithy.SchemaExtensions
+const ns = "com.amazonaws.kinesisvideo"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateSignalingChannel                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "CreateSignalingChannel"}
-	iCreateStream                               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "CreateStream"}
-	iDeleteEdgeConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DeleteEdgeConfiguration"}
-	iDeleteSignalingChannel                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DeleteSignalingChannel"}
-	iDeleteStream                               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DeleteStream"}
-	iDescribeEdgeConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeEdgeConfiguration"}
-	iDescribeImageGenerationConfiguration       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeImageGenerationConfiguration"}
-	iDescribeMappedResourceConfiguration        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeMappedResourceConfiguration"}
-	iDescribeMediaStorageConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeMediaStorageConfiguration"}
-	iDescribeNotificationConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeNotificationConfiguration"}
-	iDescribeSignalingChannel                   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeSignalingChannel"}
-	iDescribeStream                             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeStream"}
-	iDescribeStreamStorageConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeStreamStorageConfiguration"}
-	iGetDataEndpoint                            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "GetDataEndpoint"}
-	iGetSignalingChannelEndpoint                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "GetSignalingChannelEndpoint"}
-	iListEdgeAgentConfigurations                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListEdgeAgentConfigurations"}
-	iListSignalingChannels                      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListSignalingChannels"}
-	iListStreams                                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListStreams"}
-	iListTagsForResource                        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListTagsForResource"}
-	iListTagsForStream                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListTagsForStream"}
-	iStartEdgeConfigurationUpdate               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "StartEdgeConfigurationUpdate"}
-	iTagResource                                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "TagResource"}
-	iTagStream                                  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "TagStream"}
-	iUntagResource                              = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UntagResource"}
-	iUntagStream                                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UntagStream"}
-	iUpdateDataRetention                        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateDataRetention"}
-	iUpdateImageGenerationConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateImageGenerationConfiguration"}
-	iUpdateMediaStorageConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateMediaStorageConfiguration"}
-	iUpdateNotificationConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateNotificationConfiguration"}
-	iUpdateSignalingChannel                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateSignalingChannel"}
-	iUpdateStream                               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateStream"}
-	iUpdateStreamStorageConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateStreamStorageConfiguration"}
-	i_KinesisVideo_20170930                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "KinesisVideo_20170930"}
-	iAccessDeniedException                      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "AccessDeniedException"}
-	iAccountChannelLimitExceededException       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "AccountChannelLimitExceededException"}
-	iAccountStreamLimitExceededException        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "AccountStreamLimitExceededException"}
-	iAPIName                                    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "APIName"}
-	iChannelInfo                                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ChannelInfo"}
-	i_ChannelInfoList                           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ChannelInfoList"}
-	i_ChannelName                               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ChannelName"}
-	iChannelNameCondition                       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ChannelNameCondition"}
-	iChannelProtocol                            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ChannelProtocol"}
-	iChannelRole                                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ChannelRole"}
-	iChannelType                                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ChannelType"}
-	iClientLimitExceededException               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ClientLimitExceededException"}
-	iComparisonOperator                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ComparisonOperator"}
-	iConfigurationStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ConfigurationStatus"}
-	i_DataEndpoint                              = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DataEndpoint"}
-	i_DataRetentionChangeInHours                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DataRetentionChangeInHours"}
-	i_DataRetentionInHours                      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DataRetentionInHours"}
-	iDefaultStorageTier                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DefaultStorageTier"}
-	i_DeleteAfterUpload                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DeleteAfterUpload"}
-	iDeletionConfig                             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DeletionConfig"}
-	i_DestinationRegion                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DestinationRegion"}
-	i_DestinationUri                            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DestinationUri"}
-	i_DeviceName                                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DeviceName"}
-	iDeviceStreamLimitExceededException         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DeviceStreamLimitExceededException"}
-	i_DurationInSeconds                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DurationInSeconds"}
-	iEdgeAgentStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "EdgeAgentStatus"}
-	iEdgeConfig                                 = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "EdgeConfig"}
-	i_EdgeRetentionInHours                      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "EdgeRetentionInHours"}
-	i_ErrorMessage                              = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ErrorMessage"}
-	i_FailedStatusDetails                       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "FailedStatusDetails"}
-	iFormat                                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "Format"}
-	i_FormatConfig                              = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "FormatConfig"}
-	iFormatConfigKey                            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "FormatConfigKey"}
-	i_FormatConfigValue                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "FormatConfigValue"}
-	i_HeightPixels                              = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "HeightPixels"}
-	i_HubDeviceArn                              = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "HubDeviceArn"}
-	iImageGenerationConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ImageGenerationConfiguration"}
-	iImageGenerationDestinationConfig           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ImageGenerationDestinationConfig"}
-	iImageSelectorType                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ImageSelectorType"}
-	iInvalidArgumentException                   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "InvalidArgumentException"}
-	iInvalidDeviceException                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "InvalidDeviceException"}
-	iInvalidResourceFormatException             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "InvalidResourceFormatException"}
-	i_JobStatusDetails                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "JobStatusDetails"}
-	i_KmsKeyId                                  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "KmsKeyId"}
-	iLastRecorderStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "LastRecorderStatus"}
-	iLastUploaderStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "LastUploaderStatus"}
-	iListEdgeAgentConfigurationsEdgeConfig      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListEdgeAgentConfigurationsEdgeConfig"}
-	i_ListEdgeAgentConfigurationsEdgeConfigList = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListEdgeAgentConfigurationsEdgeConfigList"}
-	i_ListEdgeAgentConfigurationsInputLimit     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListEdgeAgentConfigurationsInputLimit"}
-	i_ListOfProtocols                           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListOfProtocols"}
-	i_ListStreamsInputLimit                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListStreamsInputLimit"}
-	iLocalSizeConfig                            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "LocalSizeConfig"}
-	i_MappedResourceConfigurationList           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "MappedResourceConfigurationList"}
-	iMappedResourceConfigurationListItem        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "MappedResourceConfigurationListItem"}
-	i_MappedResourceConfigurationListLimit      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "MappedResourceConfigurationListLimit"}
-	i_MaxLocalMediaSizeInMB                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "MaxLocalMediaSizeInMB"}
-	iMediaSourceConfig                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "MediaSourceConfig"}
-	iMediaStorageConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "MediaStorageConfiguration"}
-	iMediaStorageConfigurationStatus            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "MediaStorageConfigurationStatus"}
-	i_MediaType                                 = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "MediaType"}
-	i_MediaUriSecretArn                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "MediaUriSecretArn"}
-	iMediaUriType                               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "MediaUriType"}
-	i_MessageTtlSeconds                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "MessageTtlSeconds"}
-	i_NextToken                                 = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "NextToken"}
-	iNoDataRetentionException                   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "NoDataRetentionException"}
-	iNotAuthorizedException                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "NotAuthorizedException"}
-	iNotificationConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "NotificationConfiguration"}
-	iNotificationDestinationConfig              = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "NotificationDestinationConfig"}
-	iRecorderConfig                             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "RecorderConfig"}
-	iRecorderStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "RecorderStatus"}
-	i_ResourceARN                               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ResourceARN"}
-	i_ResourceEndpoint                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ResourceEndpoint"}
-	i_ResourceEndpointList                      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ResourceEndpointList"}
-	iResourceEndpointListItem                   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ResourceEndpointListItem"}
-	iResourceInUseException                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ResourceInUseException"}
-	iResourceNotFoundException                  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ResourceNotFoundException"}
-	i_ResourceTags                              = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ResourceTags"}
-	i_SamplingInterval                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "SamplingInterval"}
-	iScheduleConfig                             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ScheduleConfig"}
-	i_ScheduleExpression                        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ScheduleExpression"}
-	iSingleMasterChannelEndpointConfiguration   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "SingleMasterChannelEndpointConfiguration"}
-	iSingleMasterConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "SingleMasterConfiguration"}
-	iStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "Status"}
-	iStrategyOnFullSize                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "StrategyOnFullSize"}
-	iStreamEdgeConfigurationNotFoundException   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "StreamEdgeConfigurationNotFoundException"}
-	iStreamInfo                                 = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "StreamInfo"}
-	i_StreamInfoList                            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "StreamInfoList"}
-	i_StreamName                                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "StreamName"}
-	iStreamNameCondition                        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "StreamNameCondition"}
-	iStreamStorageConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "StreamStorageConfiguration"}
-	iSyncStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "SyncStatus"}
-	iTag                                        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "Tag"}
-	i_TagKey                                    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "TagKey"}
-	i_TagKeyList                                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "TagKeyList"}
-	i_TagList                                   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "TagList"}
-	i_TagOnCreateList                           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "TagOnCreateList"}
-	iTagsPerResourceExceededLimitException      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "TagsPerResourceExceededLimitException"}
-	i_TagValue                                  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "TagValue"}
-	i_Timestamp                                 = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "Timestamp"}
-	i_Type                                      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "Type"}
-	iUpdateDataRetentionOperation               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateDataRetentionOperation"}
-	iUploaderConfig                             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UploaderConfig"}
-	iUploaderStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UploaderStatus"}
-	i_Version                                   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "Version"}
-	iVersionMismatchException                   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "VersionMismatchException"}
-	i_WidthPixels                               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "WidthPixels"}
-	iCreateSignalingChannelInput                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "CreateSignalingChannelInput"}
-	iCreateSignalingChannelOutput               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "CreateSignalingChannelOutput"}
-	iCreateStreamInput                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "CreateStreamInput"}
-	iCreateStreamOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "CreateStreamOutput"}
-	iDeleteEdgeConfigurationInput               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DeleteEdgeConfigurationInput"}
-	iDeleteEdgeConfigurationOutput              = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DeleteEdgeConfigurationOutput"}
-	iDeleteSignalingChannelInput                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DeleteSignalingChannelInput"}
-	iDeleteSignalingChannelOutput               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DeleteSignalingChannelOutput"}
-	iDeleteStreamInput                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DeleteStreamInput"}
-	iDeleteStreamOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DeleteStreamOutput"}
-	iDescribeEdgeConfigurationInput             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeEdgeConfigurationInput"}
-	iDescribeEdgeConfigurationOutput            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeEdgeConfigurationOutput"}
-	iDescribeImageGenerationConfigurationInput  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeImageGenerationConfigurationInput"}
-	iDescribeImageGenerationConfigurationOutput = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeImageGenerationConfigurationOutput"}
-	iDescribeMappedResourceConfigurationInput   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeMappedResourceConfigurationInput"}
-	iDescribeMappedResourceConfigurationOutput  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeMappedResourceConfigurationOutput"}
-	iDescribeMediaStorageConfigurationInput     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeMediaStorageConfigurationInput"}
-	iDescribeMediaStorageConfigurationOutput    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeMediaStorageConfigurationOutput"}
-	iDescribeNotificationConfigurationInput     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeNotificationConfigurationInput"}
-	iDescribeNotificationConfigurationOutput    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeNotificationConfigurationOutput"}
-	iDescribeSignalingChannelInput              = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeSignalingChannelInput"}
-	iDescribeSignalingChannelOutput             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeSignalingChannelOutput"}
-	iDescribeStreamInput                        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeStreamInput"}
-	iDescribeStreamOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeStreamOutput"}
-	iDescribeStreamStorageConfigurationInput    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeStreamStorageConfigurationInput"}
-	iDescribeStreamStorageConfigurationOutput   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "DescribeStreamStorageConfigurationOutput"}
-	iGetDataEndpointInput                       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "GetDataEndpointInput"}
-	iGetDataEndpointOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "GetDataEndpointOutput"}
-	iGetSignalingChannelEndpointInput           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "GetSignalingChannelEndpointInput"}
-	iGetSignalingChannelEndpointOutput          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "GetSignalingChannelEndpointOutput"}
-	iListEdgeAgentConfigurationsInput           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListEdgeAgentConfigurationsInput"}
-	iListEdgeAgentConfigurationsOutput          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListEdgeAgentConfigurationsOutput"}
-	iListSignalingChannelsInput                 = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListSignalingChannelsInput"}
-	iListSignalingChannelsOutput                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListSignalingChannelsOutput"}
-	iListStreamsInput                           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListStreamsInput"}
-	iListStreamsOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListStreamsOutput"}
-	iListTagsForResourceInput                   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListTagsForResourceOutput"}
-	iListTagsForStreamInput                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListTagsForStreamInput"}
-	iListTagsForStreamOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "ListTagsForStreamOutput"}
-	iStartEdgeConfigurationUpdateInput          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "StartEdgeConfigurationUpdateInput"}
-	iStartEdgeConfigurationUpdateOutput         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "StartEdgeConfigurationUpdateOutput"}
-	iTagResourceInput                           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "TagResourceInput"}
-	iTagResourceOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "TagResourceOutput"}
-	iTagStreamInput                             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "TagStreamInput"}
-	iTagStreamOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "TagStreamOutput"}
-	iUntagResourceInput                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UntagResourceInput"}
-	iUntagResourceOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UntagResourceOutput"}
-	iUntagStreamInput                           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UntagStreamInput"}
-	iUntagStreamOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UntagStreamOutput"}
-	iUpdateDataRetentionInput                   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateDataRetentionInput"}
-	iUpdateDataRetentionOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateDataRetentionOutput"}
-	iUpdateImageGenerationConfigurationInput    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateImageGenerationConfigurationInput"}
-	iUpdateImageGenerationConfigurationOutput   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateImageGenerationConfigurationOutput"}
-	iUpdateMediaStorageConfigurationInput       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateMediaStorageConfigurationInput"}
-	iUpdateMediaStorageConfigurationOutput      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateMediaStorageConfigurationOutput"}
-	iUpdateNotificationConfigurationInput       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateNotificationConfigurationInput"}
-	iUpdateNotificationConfigurationOutput      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateNotificationConfigurationOutput"}
-	iUpdateSignalingChannelInput                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateSignalingChannelInput"}
-	iUpdateSignalingChannelOutput               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateSignalingChannelOutput"}
-	iUpdateStreamInput                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateStreamInput"}
-	iUpdateStreamOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateStreamOutput"}
-	iUpdateStreamStorageConfigurationInput      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateStreamStorageConfigurationInput"}
-	iUpdateStreamStorageConfigurationOutput     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideo", Name: "UpdateStreamStorageConfigurationOutput"}
-	pUnit                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ehUgz,
+	eue3k,
+	eVhjE,
+	e0egf,
+	erGPk,
+	eiRbU,
+	eDplK,
+	eCbuD,
+	eZsSB,
+	el629,
+	eut0K,
+	exELc,
+	eaSy2,
+	ezBW4,
+	eMu3r,
+	eiZaX,
+	efxyE,
+	egfaK,
+	eM9Sf,
+	ePnUY,
+	eI4BD,
+	eTF9d,
+	eFqOn,
+	edZFM,
+	e5Xr5,
+	eb2hU,
+	eykh2,
+	eNQqT,
+	ekgkQ,
+	epoz6,
+	eFwLV,
+	ewnEx,
+	eK8ZJ,
+	erhKV, exSnA,
+	edxPM, eDQnd,
+	eq94c, eiOYO,
+	eN5gW, eAGiU, e9w4I, eNvdm, etmVz, eCE1c, eq9iM, e2wmD, ePj7Z,
+	eSLqU, eZm5r, eXOkx, exqEy, epgN9, eCdKU, e3DnH, eGeck,
+	eFBiN, eefqx,
+	eOosH,
+	eAAan, eg6I9, eHGpt,
+	e9Y9H, eZM8D, egSVt, eXsSw,
+	edOw6, e4HRJ, eLQw7,
+	eQCGo, eJWjC, erRi9,
+	eZlOy, eAnMV,
+	ebUk0, ezXbl,
+	egt6R, e4hZC, eDDRV,
+	eb586,
+	eYmqI,
+	eaj3O,
+	eNTaD, eqpPr, e5d70,
+	e7YD4,
+	em3g3, ejPHJ, eg49a, eKpYD,
+	eukiv,
+	emS8v,
+	esalA,
+	exbXK, esAta,
+	e1FaQ,
+	eRXcm, etfZP, ejdGm,
+	eb8JX, esHrV, eZ5Lt, eWs3K, ePRrc,
+	euHi6,
+	euPT3,
+	e9N8R,
+	eZ5w8, eKlxd, ea7zE,
+	eYlqj, eZjzq, exvI3,
+	eS0O2, e78xr,
+	eqbiC,
+	eaZlx,
+	eFcXW,
+	euuUb, eKUi2, ejXVm, eRvqL, ekJoX, ecSZs, eOfNo, ernf4, e7dtZ,
+	eLMV1, eRpLx, eLwlg,
+	eGAW9, e07GP, eoknm,
+	eUyIE, eaPvg,
+	eyXuq, eB2dW,
+	eQtXO, ecmoQ,
+	euonD,
+	eKbe2,
+	e05K8, eD4u3, eW9QC, edcz1, eLyOd,
+	eCJL9, es2Uh, eApjM, eCI0c, ewWOA,
+	esp0J, eQfmt, emnXe, e4j5i, eJXOw, eRsTI, eFKM9, eOy8H,
+	eOorO, ekMZa,
+	ezTbY,
+	eYfQn, eqVbn,
+	ekMIt,
+	eQnWk, eumY6, eYKHB,
+	e3rie, ejSt0,
+	ejQI3, eC9uh, e1tOI,
+	efZWM,
+	eHkUY,
+	eX7tm, esUoO, eAGjn,
+	eujE3, eLIQi, emaFJ,
+	ejP9z, eWsds, ee4UD,
+	e55Hd,
+	eNiGl,
+	eWmlx, euX5w, eU8lE,
+	eNv77,
+	eEW8R,
+	e1uD6, euc9y,
+	e6Yds, eCe6I,
+	eRe31, eVygF, ecCYu,
+	ew7fF, eeOy0,
+	e9Eej, ebY33, esjWK,
+	exL4v, e4jd7, ee82o, ezAoA,
+	eOvvl,
+	eim06,
+	eO5pS, e2NcH,
+	e3Qe0, enZsI, eIpGb,
+	eLBAp, eZKgt,
+	evunP, eYgrR,
+	e7kR6, eRxKX, eMVVL,
+	eGsn7,
+	eu5KO, e0hMi, ejRSV,
+	ePG9s,
+	eejZB, eVU7q, eoyP4,
+	eYLHo, eAhG1,
+	ec8Ol, eux75, ePmoZ, e3GSM, eMV68,
+	epfwq, ecBV5, e5s9l,
+	esFtw, eZkLr,
+	efsST, e7Ptv, eQcGY, e9zAm, ew22W, epDF0, e4eKj, eLlc9, egYcr, e0q6X,
+	e4mQg, ewPn5,
+	ehuRB,
+	eheIe, eYJsT, e2yJJ,
+	eZp3O, ecFxm,
+	e9bKe, ebFMN, eiSd1, edfEh, eApbV, e7QJb, eLZkG, eUEZG,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	emwMT, ejb3c,
+	eEylk, e1sbY,
+	eH8rv,
+	enIVj,
+	exmMB,
+	erKXq, eIpCd, egjOy,
+	eiDRt, eLbmW,
+	eKwVT, eenxE, eKPad, eBVsx,
+	eo6Dg,
+	eFeMT, eEjGS,
+	et19m,
+	eSSiR, e4EmB, eHCKB, elsRd, eBfuS,
+	eKFkX, ebzm9,
+	eHi2h, eifur, eIPMk, eBXq1, eqa7E, eksh8, eNeJ5, ewr3d,
+	ecFqy, eB9mF,
+	ecgSC, e6qtQ, eUROs,
+	eTQNZ,
+	eiszn, eEpqV, eCjPi,
+	e1YuG,
+	elxFy, e4NJU, eremy,
+	evokH,
+	eXsVS, e5vU2, eOBD7,
+	e8ox6, ecfaA, eDg92, eUE7Z, eS8Oa, eEHpx, e7oFy, eEoy9, e0b4i,
+	ehRw7, ec3Rw, ejYf4,
+	ekJdi, e3c50,
+	e5WiQ, eHOOs, ehmkM, eJXfm, ehyuP,
+	eK0AQ, eVuY2, ezQl4,
+	eE6qM, eROTw, e8naw,
+	eu2ki, eEw7x,
+	elY3p, e3hzZ, eGHmE,
+	ezdxv, e3VQU,
+	epH2m, ecXT2, eLBCW,
+	e4PT8, eM7HH,
+	eazKZ, eJu1j, eGd9C,
+	eH7JV, e0Gtl,
+	eSM0O, eGUwb, ewNYv,
+	eXSAi, e4sxY, eJhB2, e6QHp,
+	ecdw3, e45WZ, eg2G4, ewmBR,
+	eFKqo, eki5w,
+	eVOkp, e8UJC, e2T5j,
+	e4Seh, euu3t,
+	ebel2, etosG, eyNIa, e48fu,
+	eVEX6, e6yTS, eUEWn,
+	eaOkP, eWHZ8, eCNfN, egST3,
+	eKDpy, eRdF9, ejsM2,
+	ebjUf, eulEq, eqTrc, ePAKR,
+	eBdgZ, ewZO6, e53xd,
+	eICp0, eHXFg, eILc1,
+	e1Zyj, ebkjO, ei1yv,
+	eVvft, e841e, etYhy, eWBgx,
+	elqPV, eGGoI, eWinp,
+	ehSfP, e8Ih7, eWLa0, eTYZT,
+	eb0zi, eBEpY, evxpQ, eSOlB, ePjQD, eoZs4, eccax, eHokv,
+	eC116, exoZ0, eKSNS,
+	eSplO,
+	e6t2m, e9sw7, eRqCp, eCcrg,
+	exlhy,
+	esgWv, edsPV, ePsCV,
+	eXYR6,
+	eKKdB, e5V5Q, emeGP, ePoeg,
+	e82Sy,
+	eou5d, eV5uO, eT1Kk, ega2M, eLVID, erXLD,
+	eUF14,
+	eVHXG, eqXdm, eYeEP, eG5vr,
+	eM6Wt,
+	esDcQ, eQT8f, ezFba,
+	exYwp,
+	eCE3b, eVxK2, eDRf4, ekGK1,
+	ezN8P,
+	eDlqD, en8o9, eiOrZ, eRc19,
+	efImN,
+	eZfxR, eDorg, e8nvI, e2PL4, euHcZ, eE6AD,
+	enm6U,
+	eeCfJ, eQzYS, epvcz, eZxM7, e5kGW,
+	eLgTo smithy.SchemaExtensions
+
+var ihUgz = n("CreateSignalingChannel")
+var iue3k = n("CreateStream")
+var iVhjE = n("DeleteEdgeConfiguration")
+var i0egf = n("DeleteSignalingChannel")
+var irGPk = n("DeleteStream")
+var iiRbU = n("DescribeEdgeConfiguration")
+var iDplK = n("DescribeImageGenerationConfiguration")
+var iCbuD = n("DescribeMappedResourceConfiguration")
+var iZsSB = n("DescribeMediaStorageConfiguration")
+var il629 = n("DescribeNotificationConfiguration")
+var iut0K = n("DescribeSignalingChannel")
+var ixELc = n("DescribeStream")
+var iaSy2 = n("DescribeStreamStorageConfiguration")
+var izBW4 = n("GetDataEndpoint")
+var iMu3r = n("GetSignalingChannelEndpoint")
+var iiZaX = n("ListEdgeAgentConfigurations")
+var ifxyE = n("ListSignalingChannels")
+var igfaK = n("ListStreams")
+var iM9Sf = n("ListTagsForResource")
+var iPnUY = n("ListTagsForStream")
+var iI4BD = n("StartEdgeConfigurationUpdate")
+var iTF9d = n("TagResource")
+var iFqOn = n("TagStream")
+var idZFM = n("UntagResource")
+var i5Xr5 = n("UntagStream")
+var ib2hU = n("UpdateDataRetention")
+var iykh2 = n("UpdateImageGenerationConfiguration")
+var iNQqT = n("UpdateMediaStorageConfiguration")
+var ikgkQ = n("UpdateNotificationConfiguration")
+var ipoz6 = n("UpdateSignalingChannel")
+var iFwLV = n("UpdateStream")
+var iwnEx = n("UpdateStreamStorageConfiguration")
+var iK8ZJ = n("KinesisVideo_20170930")
+var irhKV = n("AccessDeniedException")
+var idxPM = n("AccountChannelLimitExceededException")
+var iq94c = n("AccountStreamLimitExceededException")
+var iN5gW = n("APIName")
+var iSLqU = n("ChannelInfo")
+var iFBiN = n("ChannelInfoList")
+var iOosH = n("ChannelName")
+var iAAan = n("ChannelNameCondition")
+var i9Y9H = n("ChannelProtocol")
+var idOw6 = n("ChannelRole")
+var iQCGo = n("ChannelType")
+var iZlOy = n("ClientLimitExceededException")
+var ibUk0 = n("ComparisonOperator")
+var igt6R = n("ConfigurationStatus")
+var ib586 = n("DataEndpoint")
+var iYmqI = n("DataRetentionChangeInHours")
+var iaj3O = n("DataRetentionInHours")
+var iNTaD = n("DefaultStorageTier")
+var i7YD4 = n("DeleteAfterUpload")
+var im3g3 = n("DeletionConfig")
+var iukiv = n("DestinationRegion")
+var imS8v = n("DestinationUri")
+var isalA = n("DeviceName")
+var ixbXK = n("DeviceStreamLimitExceededException")
+var i1FaQ = n("DurationInSeconds")
+var iRXcm = n("EdgeAgentStatus")
+var ib8JX = n("EdgeConfig")
+var iuHi6 = n("EdgeRetentionInHours")
+var iuPT3 = n("ErrorMessage")
+var i9N8R = n("FailedStatusDetails")
+var iZ5w8 = n("Format")
+var iYlqj = n("FormatConfig")
+var iS0O2 = n("FormatConfigKey")
+var iqbiC = n("FormatConfigValue")
+var iaZlx = n("HeightPixels")
+var iFcXW = n("HubDeviceArn")
+var iuuUb = n("ImageGenerationConfiguration")
+var iLMV1 = n("ImageGenerationDestinationConfig")
+var iGAW9 = n("ImageSelectorType")
+var iUyIE = n("InvalidArgumentException")
+var iyXuq = n("InvalidDeviceException")
+var iQtXO = n("InvalidResourceFormatException")
+var iuonD = n("JobStatusDetails")
+var iKbe2 = n("KmsKeyId")
+var i05K8 = n("LastRecorderStatus")
+var iCJL9 = n("LastUploaderStatus")
+var isp0J = n("ListEdgeAgentConfigurationsEdgeConfig")
+var iOorO = n("ListEdgeAgentConfigurationsEdgeConfigList")
+var izTbY = n("ListEdgeAgentConfigurationsInputLimit")
+var iYfQn = n("ListOfProtocols")
+var ikMIt = n("ListStreamsInputLimit")
+var iQnWk = n("LocalSizeConfig")
+var i3rie = n("MappedResourceConfigurationList")
+var ijQI3 = n("MappedResourceConfigurationListItem")
+var ifZWM = n("MappedResourceConfigurationListLimit")
+var iHkUY = n("MaxLocalMediaSizeInMB")
+var iX7tm = n("MediaSourceConfig")
+var iujE3 = n("MediaStorageConfiguration")
+var ijP9z = n("MediaStorageConfigurationStatus")
+var i55Hd = n("MediaType")
+var iNiGl = n("MediaUriSecretArn")
+var iWmlx = n("MediaUriType")
+var iNv77 = n("MessageTtlSeconds")
+var iEW8R = n("NextToken")
+var i1uD6 = n("NoDataRetentionException")
+var i6Yds = n("NotAuthorizedException")
+var iRe31 = n("NotificationConfiguration")
+var iw7fF = n("NotificationDestinationConfig")
+var i9Eej = n("RecorderConfig")
+var ixL4v = n("RecorderStatus")
+var iOvvl = n("ResourceARN")
+var iim06 = n("ResourceEndpoint")
+var iO5pS = n("ResourceEndpointList")
+var i3Qe0 = n("ResourceEndpointListItem")
+var iLBAp = n("ResourceInUseException")
+var ivunP = n("ResourceNotFoundException")
+var i7kR6 = n("ResourceTags")
+var iGsn7 = n("SamplingInterval")
+var iu5KO = n("ScheduleConfig")
+var iPG9s = n("ScheduleExpression")
+var iejZB = n("SingleMasterChannelEndpointConfiguration")
+var iYLHo = n("SingleMasterConfiguration")
+var ic8Ol = n("Status")
+var ipfwq = n("StrategyOnFullSize")
+var isFtw = n("StreamEdgeConfigurationNotFoundException")
+var ifsST = n("StreamInfo")
+var i4mQg = n("StreamInfoList")
+var ihuRB = n("StreamName")
+var iheIe = n("StreamNameCondition")
+var iZp3O = n("StreamStorageConfiguration")
+var i9bKe = n("SyncStatus")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var imwMT = n("TagOnCreateList")
+var iEylk = n("TagsPerResourceExceededLimitException")
+var iH8rv = n("TagValue")
+var inIVj = n("Timestamp")
+var ixmMB = n("Type")
+var irKXq = n("UpdateDataRetentionOperation")
+var iiDRt = n("UploaderConfig")
+var iKwVT = n("UploaderStatus")
+var io6Dg = n("Version")
+var iFeMT = n("VersionMismatchException")
+var it19m = n("WidthPixels")
+var iSSiR = n("CreateSignalingChannelInput")
+var iKFkX = n("CreateSignalingChannelOutput")
+var iHi2h = n("CreateStreamInput")
+var icFqy = n("CreateStreamOutput")
+var icgSC = n("DeleteEdgeConfigurationInput")
+var iTQNZ = n("DeleteEdgeConfigurationOutput")
+var iiszn = n("DeleteSignalingChannelInput")
+var i1YuG = n("DeleteSignalingChannelOutput")
+var ilxFy = n("DeleteStreamInput")
+var ivokH = n("DeleteStreamOutput")
+var iXsVS = n("DescribeEdgeConfigurationInput")
+var i8ox6 = n("DescribeEdgeConfigurationOutput")
+var ihRw7 = n("DescribeImageGenerationConfigurationInput")
+var ikJdi = n("DescribeImageGenerationConfigurationOutput")
+var i5WiQ = n("DescribeMappedResourceConfigurationInput")
+var iK0AQ = n("DescribeMappedResourceConfigurationOutput")
+var iE6qM = n("DescribeMediaStorageConfigurationInput")
+var iu2ki = n("DescribeMediaStorageConfigurationOutput")
+var ilY3p = n("DescribeNotificationConfigurationInput")
+var izdxv = n("DescribeNotificationConfigurationOutput")
+var ipH2m = n("DescribeSignalingChannelInput")
+var i4PT8 = n("DescribeSignalingChannelOutput")
+var iazKZ = n("DescribeStreamInput")
+var iH7JV = n("DescribeStreamOutput")
+var iSM0O = n("DescribeStreamStorageConfigurationInput")
+var iXSAi = n("DescribeStreamStorageConfigurationOutput")
+var icdw3 = n("GetDataEndpointInput")
+var iFKqo = n("GetDataEndpointOutput")
+var iVOkp = n("GetSignalingChannelEndpointInput")
+var i4Seh = n("GetSignalingChannelEndpointOutput")
+var ibel2 = n("ListEdgeAgentConfigurationsInput")
+var iVEX6 = n("ListEdgeAgentConfigurationsOutput")
+var iaOkP = n("ListSignalingChannelsInput")
+var iKDpy = n("ListSignalingChannelsOutput")
+var ibjUf = n("ListStreamsInput")
+var iBdgZ = n("ListStreamsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iVvft = n("ListTagsForStreamInput")
+var ilqPV = n("ListTagsForStreamOutput")
+var ihSfP = n("StartEdgeConfigurationUpdateInput")
+var ib0zi = n("StartEdgeConfigurationUpdateOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var i6t2m = n("TagStreamInput")
+var ixlhy = n("TagStreamOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iKKdB = n("UntagStreamInput")
+var i82Sy = n("UntagStreamOutput")
+var iou5d = n("UpdateDataRetentionInput")
+var iUF14 = n("UpdateDataRetentionOutput")
+var iVHXG = n("UpdateImageGenerationConfigurationInput")
+var iM6Wt = n("UpdateImageGenerationConfigurationOutput")
+var isDcQ = n("UpdateMediaStorageConfigurationInput")
+var ixYwp = n("UpdateMediaStorageConfigurationOutput")
+var iCE3b = n("UpdateNotificationConfigurationInput")
+var izN8P = n("UpdateNotificationConfigurationOutput")
+var iDlqD = n("UpdateSignalingChannelInput")
+var ifImN = n("UpdateSignalingChannelOutput")
+var iZfxR = n("UpdateStreamInput")
+var inm6U = n("UpdateStreamOutput")
+var ieCfJ = n("UpdateStreamStorageConfigurationInput")
+var iLgTo = n("UpdateStreamStorageConfigurationOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/createSignalingChannel",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/createStream",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/deleteEdgeConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/deleteSignalingChannel",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/deleteStream",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/describeEdgeConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/describeImageGenerationConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/describeMappedResourceConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/describeMediaStorageConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/describeNotificationConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/describeSignalingChannel",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/describeStream",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/describeStreamStorageConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getDataEndpoint",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getSignalingChannelEndpoint",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listEdgeAgentConfigurations",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listSignalingChannels",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listStreams",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListTagsForResource",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listTagsForStream",
 	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/startEdgeConfigurationUpdate",
 	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/TagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tagStream",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UntagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/untagStream",
 	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/updateDataRetention",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/updateImageGenerationConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/updateMediaStorageConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/updateNotificationConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/updateSignalingChannel",
 	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/updateStream",
 	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/updateStreamStorageConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://kinesisvideo.amazonaws.com/doc/2017-09-30/"}}, DirectMask: 0x8000}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://kinesisvideo.amazonaws.com/doc/2017-09-30/"}}, DirectMask: 0x8000}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAccountChannelLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountChannelLimitExceededException_Message}}
-var mAccountStreamLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountStreamLimitExceededException_Message}}
-var mAPIName = smithy.SchemaMembers{List: []*smithy.Schema{&sAPIName_PUT_MEDIA, &sAPIName_GET_MEDIA, &sAPIName_LIST_FRAGMENTS, &sAPIName_GET_MEDIA_FOR_FRAGMENT_LIST, &sAPIName_GET_HLS_STREAMING_SESSION_URL, &sAPIName_GET_DASH_STREAMING_SESSION_URL, &sAPIName_GET_CLIP, &sAPIName_GET_IMAGES}}
-var mChannelInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelInfo_ChannelName, &sChannelInfo_ChannelARN, &sChannelInfo_ChannelType, &sChannelInfo_ChannelStatus, &sChannelInfo_CreationTime, &sChannelInfo_SingleMasterConfiguration, &sChannelInfo_Version}}
-var m_ChannelInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChannelInfoList_member}}
-var mChannelNameCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelNameCondition_ComparisonOperator, &sChannelNameCondition_ComparisonValue}}
-var mChannelProtocol = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelProtocol_WSS, &sChannelProtocol_HTTPS, &sChannelProtocol_WEBRTC}}
-var mChannelRole = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelRole_MASTER, &sChannelRole_VIEWER}}
-var mChannelType = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelType_SINGLE_MASTER, &sChannelType_FULL_MESH}}
-var mClientLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sClientLimitExceededException_Message}}
-var mComparisonOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sComparisonOperator_BEGINS_WITH}}
-var mConfigurationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurationStatus_ENABLED, &sConfigurationStatus_DISABLED}}
-var mDefaultStorageTier = smithy.SchemaMembers{List: []*smithy.Schema{&sDefaultStorageTier_HOT, &sDefaultStorageTier_WARM}}
-var mDeletionConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletionConfig_EdgeRetentionInHours, &sDeletionConfig_LocalSizeConfig, &sDeletionConfig_DeleteAfterUpload}}
-var mDeviceStreamLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sDeviceStreamLimitExceededException_Message}}
-var mEdgeAgentStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sEdgeAgentStatus_LastRecorderStatus, &sEdgeAgentStatus_LastUploaderStatus}}
-var mEdgeConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sEdgeConfig_HubDeviceArn, &sEdgeConfig_RecorderConfig, &sEdgeConfig_UploaderConfig, &sEdgeConfig_DeletionConfig}}
-var mFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sFormat_JPEG, &sFormat_PNG}}
-var m_FormatConfig = smithy.SchemaMembers{List: []*smithy.Schema{&s_FormatConfig_key, &s_FormatConfig_value}}
-var mFormatConfigKey = smithy.SchemaMembers{List: []*smithy.Schema{&sFormatConfigKey_JPEGQuality}}
-var mImageGenerationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sImageGenerationConfiguration_Status, &sImageGenerationConfiguration_ImageSelectorType, &sImageGenerationConfiguration_DestinationConfig, &sImageGenerationConfiguration_SamplingInterval, &sImageGenerationConfiguration_Format, &sImageGenerationConfiguration_FormatConfig, &sImageGenerationConfiguration_WidthPixels, &sImageGenerationConfiguration_HeightPixels}}
-var mImageGenerationDestinationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sImageGenerationDestinationConfig_Uri, &sImageGenerationDestinationConfig_DestinationRegion}}
-var mImageSelectorType = smithy.SchemaMembers{List: []*smithy.Schema{&sImageSelectorType_SERVER_TIMESTAMP, &sImageSelectorType_PRODUCER_TIMESTAMP}}
-var mInvalidArgumentException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidArgumentException_Message}}
-var mInvalidDeviceException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidDeviceException_Message}}
-var mInvalidResourceFormatException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidResourceFormatException_Message}}
-var mLastRecorderStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sLastRecorderStatus_JobStatusDetails, &sLastRecorderStatus_LastCollectedTime, &sLastRecorderStatus_LastUpdatedTime, &sLastRecorderStatus_RecorderStatus}}
-var mLastUploaderStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sLastUploaderStatus_JobStatusDetails, &sLastUploaderStatus_LastCollectedTime, &sLastUploaderStatus_LastUpdatedTime, &sLastUploaderStatus_UploaderStatus}}
-var mListEdgeAgentConfigurationsEdgeConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sListEdgeAgentConfigurationsEdgeConfig_StreamName, &sListEdgeAgentConfigurationsEdgeConfig_StreamARN, &sListEdgeAgentConfigurationsEdgeConfig_CreationTime, &sListEdgeAgentConfigurationsEdgeConfig_LastUpdatedTime, &sListEdgeAgentConfigurationsEdgeConfig_SyncStatus, &sListEdgeAgentConfigurationsEdgeConfig_FailedStatusDetails, &sListEdgeAgentConfigurationsEdgeConfig_EdgeConfig}}
-var m_ListEdgeAgentConfigurationsEdgeConfigList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListEdgeAgentConfigurationsEdgeConfigList_member}}
-var m_ListOfProtocols = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfProtocols_member}}
-var mLocalSizeConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sLocalSizeConfig_MaxLocalMediaSizeInMB, &sLocalSizeConfig_StrategyOnFullSize}}
-var m_MappedResourceConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MappedResourceConfigurationList_member}}
-var mMappedResourceConfigurationListItem = smithy.SchemaMembers{List: []*smithy.Schema{&sMappedResourceConfigurationListItem_Type, &sMappedResourceConfigurationListItem_ARN}}
-var mMediaSourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sMediaSourceConfig_MediaUriSecretArn, &sMediaSourceConfig_MediaUriType}}
-var mMediaStorageConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMediaStorageConfiguration_StreamARN, &sMediaStorageConfiguration_Status}}
-var mMediaStorageConfigurationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sMediaStorageConfigurationStatus_ENABLED, &sMediaStorageConfigurationStatus_DISABLED}}
-var mMediaUriType = smithy.SchemaMembers{List: []*smithy.Schema{&sMediaUriType_RTSP_URI, &sMediaUriType_FILE_URI}}
-var mNoDataRetentionException = smithy.SchemaMembers{List: []*smithy.Schema{&sNoDataRetentionException_Message}}
-var mNotAuthorizedException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotAuthorizedException_Message}}
-var mNotificationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationConfiguration_Status, &sNotificationConfiguration_DestinationConfig}}
-var mNotificationDestinationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationDestinationConfig_Uri}}
-var mRecorderConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sRecorderConfig_MediaSourceConfig, &sRecorderConfig_ScheduleConfig}}
-var mRecorderStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRecorderStatus_SUCCESS, &sRecorderStatus_USER_ERROR, &sRecorderStatus_SYSTEM_ERROR}}
-var m_ResourceEndpointList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceEndpointList_member}}
-var mResourceEndpointListItem = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceEndpointListItem_Protocol, &sResourceEndpointListItem_ResourceEndpoint}}
-var mResourceInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceInUseException_Message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var m_ResourceTags = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTags_key, &s_ResourceTags_value}}
-var mScheduleConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleConfig_ScheduleExpression, &sScheduleConfig_DurationInSeconds}}
-var mSingleMasterChannelEndpointConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSingleMasterChannelEndpointConfiguration_Protocols, &sSingleMasterChannelEndpointConfiguration_Role}}
-var mSingleMasterConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSingleMasterConfiguration_MessageTtlSeconds}}
-var mStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStatus_CREATING, &sStatus_ACTIVE, &sStatus_UPDATING, &sStatus_DELETING}}
-var mStrategyOnFullSize = smithy.SchemaMembers{List: []*smithy.Schema{&sStrategyOnFullSize_DELETE_OLDEST_MEDIA, &sStrategyOnFullSize_DENY_NEW_MEDIA}}
-var mStreamEdgeConfigurationNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamEdgeConfigurationNotFoundException_Message}}
-var mStreamInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamInfo_DeviceName, &sStreamInfo_StreamName, &sStreamInfo_StreamARN, &sStreamInfo_MediaType, &sStreamInfo_KmsKeyId, &sStreamInfo_Version, &sStreamInfo_Status, &sStreamInfo_CreationTime, &sStreamInfo_DataRetentionInHours}, Hash: &hStreamInfo}
-var m_StreamInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StreamInfoList_member}}
-var mStreamNameCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamNameCondition_ComparisonOperator, &sStreamNameCondition_ComparisonValue}}
-var mStreamStorageConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamStorageConfiguration_DefaultStorageTier}}
-var mSyncStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSyncStatus_SYNCING, &sSyncStatus_ACKNOWLEDGED, &sSyncStatus_IN_SYNC, &sSyncStatus_SYNC_FAILED, &sSyncStatus_DELETING, &sSyncStatus_DELETE_FAILED, &sSyncStatus_DELETING_ACKNOWLEDGED}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var m_TagOnCreateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagOnCreateList_member}}
-var mTagsPerResourceExceededLimitException = smithy.SchemaMembers{List: []*smithy.Schema{&sTagsPerResourceExceededLimitException_Message}}
-var mUpdateDataRetentionOperation = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataRetentionOperation_INCREASE_DATA_RETENTION, &sUpdateDataRetentionOperation_DECREASE_DATA_RETENTION}}
-var mUploaderConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sUploaderConfig_ScheduleConfig}}
-var mUploaderStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sUploaderStatus_SUCCESS, &sUploaderStatus_USER_ERROR, &sUploaderStatus_SYSTEM_ERROR}}
-var mVersionMismatchException = smithy.SchemaMembers{List: []*smithy.Schema{&sVersionMismatchException_Message}}
-var mCreateSignalingChannelInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSignalingChannelInput_ChannelName, &sCreateSignalingChannelInput_ChannelType, &sCreateSignalingChannelInput_SingleMasterConfiguration, &sCreateSignalingChannelInput_Tags}}
-var mCreateSignalingChannelOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSignalingChannelOutput_ChannelARN}}
-var mCreateStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStreamInput_DeviceName, &sCreateStreamInput_StreamName, &sCreateStreamInput_MediaType, &sCreateStreamInput_KmsKeyId, &sCreateStreamInput_DataRetentionInHours, &sCreateStreamInput_Tags, &sCreateStreamInput_StreamStorageConfiguration}}
-var mCreateStreamOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStreamOutput_StreamARN}}
-var mDeleteEdgeConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEdgeConfigurationInput_StreamName, &sDeleteEdgeConfigurationInput_StreamARN}}
-var mDeleteSignalingChannelInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSignalingChannelInput_ChannelARN, &sDeleteSignalingChannelInput_CurrentVersion}}
-var mDeleteStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteStreamInput_StreamARN, &sDeleteStreamInput_CurrentVersion}}
-var mDescribeEdgeConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEdgeConfigurationInput_StreamName, &sDescribeEdgeConfigurationInput_StreamARN}}
-var mDescribeEdgeConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEdgeConfigurationOutput_StreamName, &sDescribeEdgeConfigurationOutput_StreamARN, &sDescribeEdgeConfigurationOutput_CreationTime, &sDescribeEdgeConfigurationOutput_LastUpdatedTime, &sDescribeEdgeConfigurationOutput_SyncStatus, &sDescribeEdgeConfigurationOutput_FailedStatusDetails, &sDescribeEdgeConfigurationOutput_EdgeConfig, &sDescribeEdgeConfigurationOutput_EdgeAgentStatus}}
-var mDescribeImageGenerationConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeImageGenerationConfigurationInput_StreamName, &sDescribeImageGenerationConfigurationInput_StreamARN}}
-var mDescribeImageGenerationConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeImageGenerationConfigurationOutput_ImageGenerationConfiguration}}
-var mDescribeMappedResourceConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeMappedResourceConfigurationInput_StreamName, &sDescribeMappedResourceConfigurationInput_StreamARN, &sDescribeMappedResourceConfigurationInput_MaxResults, &sDescribeMappedResourceConfigurationInput_NextToken}}
-var mDescribeMappedResourceConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeMappedResourceConfigurationOutput_MappedResourceConfigurationList, &sDescribeMappedResourceConfigurationOutput_NextToken}}
-var mDescribeMediaStorageConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeMediaStorageConfigurationInput_ChannelName, &sDescribeMediaStorageConfigurationInput_ChannelARN}}
-var mDescribeMediaStorageConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeMediaStorageConfigurationOutput_MediaStorageConfiguration}}
-var mDescribeNotificationConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeNotificationConfigurationInput_StreamName, &sDescribeNotificationConfigurationInput_StreamARN}}
-var mDescribeNotificationConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeNotificationConfigurationOutput_NotificationConfiguration}}
-var mDescribeSignalingChannelInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSignalingChannelInput_ChannelName, &sDescribeSignalingChannelInput_ChannelARN}}
-var mDescribeSignalingChannelOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSignalingChannelOutput_ChannelInfo}}
-var mDescribeStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeStreamInput_StreamName, &sDescribeStreamInput_StreamARN}}
-var mDescribeStreamOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeStreamOutput_StreamInfo}}
-var mDescribeStreamStorageConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeStreamStorageConfigurationInput_StreamName, &sDescribeStreamStorageConfigurationInput_StreamARN}}
-var mDescribeStreamStorageConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeStreamStorageConfigurationOutput_StreamName, &sDescribeStreamStorageConfigurationOutput_StreamARN, &sDescribeStreamStorageConfigurationOutput_StreamStorageConfiguration}}
-var mGetDataEndpointInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataEndpointInput_StreamName, &sGetDataEndpointInput_StreamARN, &sGetDataEndpointInput_APIName}}
-var mGetDataEndpointOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataEndpointOutput_DataEndpoint}}
-var mGetSignalingChannelEndpointInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSignalingChannelEndpointInput_ChannelARN, &sGetSignalingChannelEndpointInput_SingleMasterChannelEndpointConfiguration}}
-var mGetSignalingChannelEndpointOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSignalingChannelEndpointOutput_ResourceEndpointList}}
-var mListEdgeAgentConfigurationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEdgeAgentConfigurationsInput_HubDeviceArn, &sListEdgeAgentConfigurationsInput_MaxResults, &sListEdgeAgentConfigurationsInput_NextToken}}
-var mListEdgeAgentConfigurationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEdgeAgentConfigurationsOutput_EdgeConfigs, &sListEdgeAgentConfigurationsOutput_NextToken}}
-var mListSignalingChannelsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSignalingChannelsInput_MaxResults, &sListSignalingChannelsInput_NextToken, &sListSignalingChannelsInput_ChannelNameCondition}}
-var mListSignalingChannelsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSignalingChannelsOutput_ChannelInfoList, &sListSignalingChannelsOutput_NextToken}}
-var mListStreamsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamsInput_MaxResults, &sListStreamsInput_NextToken, &sListStreamsInput_StreamNameCondition}}
-var mListStreamsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamsOutput_StreamInfoList, &sListStreamsOutput_NextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_NextToken, &sListTagsForResourceInput_ResourceARN}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_NextToken, &sListTagsForResourceOutput_Tags}}
-var mListTagsForStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForStreamInput_NextToken, &sListTagsForStreamInput_StreamARN, &sListTagsForStreamInput_StreamName}}
-var mListTagsForStreamOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForStreamOutput_NextToken, &sListTagsForStreamOutput_Tags}}
-var mStartEdgeConfigurationUpdateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartEdgeConfigurationUpdateInput_StreamName, &sStartEdgeConfigurationUpdateInput_StreamARN, &sStartEdgeConfigurationUpdateInput_EdgeConfig}}
-var mStartEdgeConfigurationUpdateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartEdgeConfigurationUpdateOutput_StreamName, &sStartEdgeConfigurationUpdateOutput_StreamARN, &sStartEdgeConfigurationUpdateOutput_CreationTime, &sStartEdgeConfigurationUpdateOutput_LastUpdatedTime, &sStartEdgeConfigurationUpdateOutput_SyncStatus, &sStartEdgeConfigurationUpdateOutput_FailedStatusDetails, &sStartEdgeConfigurationUpdateOutput_EdgeConfig}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_ResourceARN, &sTagResourceInput_Tags}}
-var mTagStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagStreamInput_StreamARN, &sTagStreamInput_StreamName, &sTagStreamInput_Tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_ResourceARN, &sUntagResourceInput_TagKeyList}}
-var mUntagStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagStreamInput_StreamARN, &sUntagStreamInput_StreamName, &sUntagStreamInput_TagKeyList}}
-var mUpdateDataRetentionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataRetentionInput_StreamName, &sUpdateDataRetentionInput_StreamARN, &sUpdateDataRetentionInput_CurrentVersion, &sUpdateDataRetentionInput_Operation, &sUpdateDataRetentionInput_DataRetentionChangeInHours}}
-var mUpdateImageGenerationConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateImageGenerationConfigurationInput_StreamName, &sUpdateImageGenerationConfigurationInput_StreamARN, &sUpdateImageGenerationConfigurationInput_ImageGenerationConfiguration}}
-var mUpdateMediaStorageConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMediaStorageConfigurationInput_ChannelARN, &sUpdateMediaStorageConfigurationInput_MediaStorageConfiguration}}
-var mUpdateNotificationConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNotificationConfigurationInput_StreamName, &sUpdateNotificationConfigurationInput_StreamARN, &sUpdateNotificationConfigurationInput_NotificationConfiguration}}
-var mUpdateSignalingChannelInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSignalingChannelInput_ChannelARN, &sUpdateSignalingChannelInput_CurrentVersion, &sUpdateSignalingChannelInput_SingleMasterConfiguration}}
-var mUpdateStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateStreamInput_StreamName, &sUpdateStreamInput_StreamARN, &sUpdateStreamInput_CurrentVersion, &sUpdateStreamInput_DeviceName, &sUpdateStreamInput_MediaType}}
-var mUpdateStreamStorageConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateStreamStorageConfigurationInput_StreamName, &sUpdateStreamStorageConfigurationInput_StreamARN, &sUpdateStreamStorageConfigurationInput_CurrentVersion, &sUpdateStreamStorageConfigurationInput_StreamStorageConfiguration}}
+var mrhKV = l(&sxSnA)
+var mdxPM = l(&sDQnd)
+var mq94c = l(&siOYO)
+var mN5gW = l(&sAGiU, &s9w4I, &sNvdm, &stmVz, &sCE1c, &sq9iM, &s2wmD, &sPj7Z)
+var mSLqU = l(&sZm5r, &sXOkx, &sxqEy, &spgN9, &sCdKU, &s3DnH, &sGeck)
+var mFBiN = l(&sefqx)
+var mAAan = l(&sg6I9, &sHGpt)
+var m9Y9H = l(&sZM8D, &sgSVt, &sXsSw)
+var mdOw6 = l(&s4HRJ, &sLQw7)
+var mQCGo = l(&sJWjC, &srRi9)
+var mZlOy = l(&sAnMV)
+var mbUk0 = l(&szXbl)
+var mgt6R = l(&s4hZC, &sDDRV)
+var mNTaD = l(&sqpPr, &s5d70)
+var mm3g3 = l(&sjPHJ, &sg49a, &sKpYD)
+var mxbXK = l(&ssAta)
+var mRXcm = l(&stfZP, &sjdGm)
+var mb8JX = l(&ssHrV, &sZ5Lt, &sWs3K, &sPRrc)
+var mZ5w8 = l(&sKlxd, &sa7zE)
+var mYlqj = l(&sZjzq, &sxvI3)
+var mS0O2 = l(&s78xr)
+var muuUb = l(&sKUi2, &sjXVm, &sRvqL, &skJoX, &scSZs, &sOfNo, &srnf4, &s7dtZ)
+var mLMV1 = l(&sRpLx, &sLwlg)
+var mGAW9 = l(&s07GP, &soknm)
+var mUyIE = l(&saPvg)
+var myXuq = l(&sB2dW)
+var mQtXO = l(&scmoQ)
+var m05K8 = l(&sD4u3, &sW9QC, &sdcz1, &sLyOd)
+var mCJL9 = l(&ss2Uh, &sApjM, &sCI0c, &swWOA)
+var msp0J = l(&sQfmt, &smnXe, &s4j5i, &sJXOw, &sRsTI, &sFKM9, &sOy8H)
+var mOorO = l(&skMZa)
+var mYfQn = l(&sqVbn)
+var mQnWk = l(&sumY6, &sYKHB)
+var m3rie = l(&sjSt0)
+var mjQI3 = l(&sC9uh, &s1tOI)
+var mX7tm = l(&ssUoO, &sAGjn)
+var mujE3 = l(&sLIQi, &smaFJ)
+var mjP9z = l(&sWsds, &se4UD)
+var mWmlx = l(&suX5w, &sU8lE)
+var m1uD6 = l(&suc9y)
+var m6Yds = l(&sCe6I)
+var mRe31 = l(&sVygF, &scCYu)
+var mw7fF = l(&seOy0)
+var m9Eej = l(&sbY33, &ssjWK)
+var mxL4v = l(&s4jd7, &se82o, &szAoA)
+var mO5pS = l(&s2NcH)
+var m3Qe0 = l(&snZsI, &sIpGb)
+var mLBAp = l(&sZKgt)
+var mvunP = l(&sYgrR)
+var m7kR6 = l(&sRxKX, &sMVVL)
+var mu5KO = l(&s0hMi, &sjRSV)
+var mejZB = l(&sVU7q, &soyP4)
+var mYLHo = l(&sAhG1)
+var mc8Ol = l(&sux75, &sPmoZ, &s3GSM, &sMV68)
+var mpfwq = l(&scBV5, &s5s9l)
+var msFtw = l(&sZkLr)
+var mfsST = lh(&hfsST, &s7Ptv, &sQcGY, &s9zAm, &sw22W, &spDF0, &s4eKj, &sLlc9, &sgYcr, &s0q6X)
+var m4mQg = l(&swPn5)
+var mheIe = l(&sYJsT, &s2yJJ)
+var mZp3O = l(&scFxm)
+var m9bKe = l(&sbFMN, &siSd1, &sdfEh, &sApbV, &s7QJb, &sLZkG, &sUEZG)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mmwMT = l(&sjb3c)
+var mEylk = l(&s1sbY)
+var mrKXq = l(&sIpCd, &sgjOy)
+var miDRt = l(&sLbmW)
+var mKwVT = l(&senxE, &sKPad, &sBVsx)
+var mFeMT = l(&sEjGS)
+var mSSiR = l(&s4EmB, &sHCKB, &slsRd, &sBfuS)
+var mKFkX = l(&sbzm9)
+var mHi2h = l(&sifur, &sIPMk, &sBXq1, &sqa7E, &sksh8, &sNeJ5, &swr3d)
+var mcFqy = l(&sB9mF)
+var mcgSC = l(&s6qtQ, &sUROs)
+var miszn = l(&sEpqV, &sCjPi)
+var mlxFy = l(&s4NJU, &sremy)
+var mXsVS = l(&s5vU2, &sOBD7)
+var m8ox6 = l(&scfaA, &sDg92, &sUE7Z, &sS8Oa, &sEHpx, &s7oFy, &sEoy9, &s0b4i)
+var mhRw7 = l(&sc3Rw, &sjYf4)
+var mkJdi = l(&s3c50)
+var m5WiQ = l(&sHOOs, &shmkM, &sJXfm, &shyuP)
+var mK0AQ = l(&sVuY2, &szQl4)
+var mE6qM = l(&sROTw, &s8naw)
+var mu2ki = l(&sEw7x)
+var mlY3p = l(&s3hzZ, &sGHmE)
+var mzdxv = l(&s3VQU)
+var mpH2m = l(&scXT2, &sLBCW)
+var m4PT8 = l(&sM7HH)
+var mazKZ = l(&sJu1j, &sGd9C)
+var mH7JV = l(&s0Gtl)
+var mSM0O = l(&sGUwb, &swNYv)
+var mXSAi = l(&s4sxY, &sJhB2, &s6QHp)
+var mcdw3 = l(&s45WZ, &sg2G4, &swmBR)
+var mFKqo = l(&ski5w)
+var mVOkp = l(&s8UJC, &s2T5j)
+var m4Seh = l(&suu3t)
+var mbel2 = l(&stosG, &syNIa, &s48fu)
+var mVEX6 = l(&s6yTS, &sUEWn)
+var maOkP = l(&sWHZ8, &sCNfN, &sgST3)
+var mKDpy = l(&sRdF9, &sjsM2)
+var mbjUf = l(&sulEq, &sqTrc, &sPAKR)
+var mBdgZ = l(&swZO6, &s53xd)
+var mICp0 = l(&sHXFg, &sILc1)
+var m1Zyj = l(&sbkjO, &si1yv)
+var mVvft = l(&s841e, &stYhy, &sWBgx)
+var mlqPV = l(&sGGoI, &sWinp)
+var mhSfP = l(&s8Ih7, &sWLa0, &sTYZT)
+var mb0zi = l(&sBEpY, &svxpQ, &sSOlB, &sPjQD, &soZs4, &sccax, &sHokv)
+var mC116 = l(&sxoZ0, &sKSNS)
+var m6t2m = l(&s9sw7, &sRqCp, &sCcrg)
+var msgWv = l(&sdsPV, &sPsCV)
+var mKKdB = l(&s5V5Q, &smeGP, &sPoeg)
+var mou5d = l(&sV5uO, &sT1Kk, &sga2M, &sLVID, &srXLD)
+var mVHXG = l(&sqXdm, &sYeEP, &sG5vr)
+var msDcQ = l(&sQT8f, &szFba)
+var mCE3b = l(&sVxK2, &sDRf4, &skGK1)
+var mDlqD = l(&sn8o9, &siOrZ, &sRc19)
+var mZfxR = l(&sDorg, &s8nvI, &s2PL4, &suHcZ, &sE6AD)
+var meCfJ = l(&sQzYS, &spvcz, &sZxM7, &s5kGW)
 
-var hStreamInfo = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hfsST = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	6, 5, 0, 0, 0, 0, 0, 1, 3, 0, 0, 4, 0, 0, 0, 2, 0, 7, 0, 8, 0, 0, 0, 0,
 	0, 0, 9, 0, 0, 0, 0, 0,
 }}
 
-var sCreateSignalingChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSignalingChannel, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateSignalingChannel})
-var sCreateStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStream, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateStream})
-var sDeleteEdgeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEdgeConfiguration, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEdgeConfiguration})
-var sDeleteSignalingChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSignalingChannel, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSignalingChannel})
-var sDeleteStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteStream, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteStream})
-var sDescribeEdgeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEdgeConfiguration, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEdgeConfiguration})
-var sDescribeImageGenerationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImageGenerationConfiguration, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDescribeImageGenerationConfiguration})
-var sDescribeMappedResourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMappedResourceConfiguration, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDescribeMappedResourceConfiguration})
-var sDescribeMediaStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMediaStorageConfiguration, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDescribeMediaStorageConfiguration})
-var sDescribeNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeNotificationConfiguration, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDescribeNotificationConfiguration})
-var sDescribeSignalingChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSignalingChannel, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSignalingChannel})
-var sDescribeStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeStream, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDescribeStream})
-var sDescribeStreamStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeStreamStorageConfiguration, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDescribeStreamStorageConfiguration})
-var sGetDataEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataEndpoint, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetDataEndpoint})
-var sGetSignalingChannelEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSignalingChannelEndpoint, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetSignalingChannelEndpoint})
-var sListEdgeAgentConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEdgeAgentConfigurations, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListEdgeAgentConfigurations})
-var sListSignalingChannels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSignalingChannels, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListSignalingChannels})
-var sListStreams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreams, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListStreams})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTagsForStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForStream, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForStream})
-var sStartEdgeConfigurationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartEdgeConfigurationUpdate, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eStartEdgeConfigurationUpdate})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sTagStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagStream, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eTagStream})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUntagStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagStream, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eUntagStream})
-var sUpdateDataRetention = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataRetention, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDataRetention})
-var sUpdateImageGenerationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateImageGenerationConfiguration, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eUpdateImageGenerationConfiguration})
-var sUpdateMediaStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMediaStorageConfiguration, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMediaStorageConfiguration})
-var sUpdateNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotificationConfiguration, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eUpdateNotificationConfiguration})
-var sUpdateSignalingChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSignalingChannel, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSignalingChannel})
-var sUpdateStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateStream, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eUpdateStream})
-var sUpdateStreamStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateStreamStorageConfiguration, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eUpdateStreamStorageConfiguration})
-var s_KinesisVideo_20170930 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KinesisVideo_20170930, Traits: &t32, Type: smithy.ShapeTypeService, Ext: &e_KinesisVideo_20170930})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAccountChannelLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountChannelLimitExceededException, Members: &mAccountChannelLimitExceededException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eAccountChannelLimitExceededException})
-var sAccountChannelLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccountChannelLimitExceededException_Message})
-var sAccountStreamLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountStreamLimitExceededException, Members: &mAccountStreamLimitExceededException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eAccountStreamLimitExceededException})
-var sAccountStreamLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccountStreamLimitExceededException_Message})
-var sAPIName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAPIName, Members: &mAPIName, Type: smithy.ShapeTypeEnum, Ext: &eAPIName})
-var sAPIName_PUT_MEDIA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUT_MEDIA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAPIName_PUT_MEDIA})
-var sAPIName_GET_MEDIA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GET_MEDIA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAPIName_GET_MEDIA})
-var sAPIName_LIST_FRAGMENTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LIST_FRAGMENTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAPIName_LIST_FRAGMENTS})
-var sAPIName_GET_MEDIA_FOR_FRAGMENT_LIST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GET_MEDIA_FOR_FRAGMENT_LIST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAPIName_GET_MEDIA_FOR_FRAGMENT_LIST})
-var sAPIName_GET_HLS_STREAMING_SESSION_URL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GET_HLS_STREAMING_SESSION_URL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAPIName_GET_HLS_STREAMING_SESSION_URL})
-var sAPIName_GET_DASH_STREAMING_SESSION_URL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GET_DASH_STREAMING_SESSION_URL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAPIName_GET_DASH_STREAMING_SESSION_URL})
-var sAPIName_GET_CLIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GET_CLIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAPIName_GET_CLIP})
-var sAPIName_GET_IMAGES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GET_IMAGES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAPIName_GET_IMAGES})
-var sChannelInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelInfo, Members: &mChannelInfo, Type: smithy.ShapeTypeStructure, Ext: &eChannelInfo})
-var sChannelInfo_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eChannelInfo_ChannelName})
-var sChannelInfo_ChannelARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eChannelInfo_ChannelARN})
-var sChannelInfo_ChannelType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelType", ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eChannelInfo_ChannelType})
-var sChannelInfo_ChannelStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelStatus", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eChannelInfo_ChannelStatus})
-var sChannelInfo_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eChannelInfo_CreationTime})
-var sChannelInfo_SingleMasterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SingleMasterConfiguration", ID: &iSingleMasterConfiguration, Members: &mSingleMasterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eChannelInfo_SingleMasterConfiguration})
-var sChannelInfo_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eChannelInfo_Version})
-var s_ChannelInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelInfoList, Members: &m_ChannelInfoList, Type: smithy.ShapeTypeList, Ext: &e_ChannelInfoList})
-var s_ChannelInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChannelInfo, Members: &mChannelInfo, Type: smithy.ShapeTypeStructure, Ext: &e_ChannelInfoList_member})
-var s_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &e_ChannelName})
-var sChannelNameCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelNameCondition, Members: &mChannelNameCondition, Type: smithy.ShapeTypeStructure, Ext: &eChannelNameCondition})
-var sChannelNameCondition_ComparisonOperator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComparisonOperator", ID: &iComparisonOperator, Members: &mComparisonOperator, Type: smithy.ShapeTypeEnum, Ext: &eChannelNameCondition_ComparisonOperator})
-var sChannelNameCondition_ComparisonValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComparisonValue", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eChannelNameCondition_ComparisonValue})
-var sChannelProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelProtocol, Members: &mChannelProtocol, Type: smithy.ShapeTypeEnum, Ext: &eChannelProtocol})
-var sChannelProtocol_WSS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WSS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelProtocol_WSS})
-var sChannelProtocol_HTTPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTPS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelProtocol_HTTPS})
-var sChannelProtocol_WEBRTC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEBRTC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelProtocol_WEBRTC})
-var sChannelRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelRole, Members: &mChannelRole, Type: smithy.ShapeTypeEnum, Ext: &eChannelRole})
-var sChannelRole_MASTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MASTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelRole_MASTER})
-var sChannelRole_VIEWER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VIEWER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelRole_VIEWER})
-var sChannelType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eChannelType})
-var sChannelType_SINGLE_MASTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGLE_MASTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_SINGLE_MASTER})
-var sChannelType_FULL_MESH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL_MESH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_FULL_MESH})
-var sClientLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientLimitExceededException, Members: &mClientLimitExceededException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eClientLimitExceededException})
-var sClientLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eClientLimitExceededException_Message})
-var sComparisonOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComparisonOperator, Members: &mComparisonOperator, Type: smithy.ShapeTypeEnum, Ext: &eComparisonOperator})
-var sComparisonOperator_BEGINS_WITH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BEGINS_WITH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparisonOperator_BEGINS_WITH})
-var sConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurationStatus, Members: &mConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eConfigurationStatus})
-var sConfigurationStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationStatus_ENABLED})
-var sConfigurationStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationStatus_DISABLED})
-var s_DataEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataEndpoint, Type: smithy.ShapeTypeString, Ext: &e_DataEndpoint})
-var s_DataRetentionChangeInHours = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataRetentionChangeInHours, Type: smithy.ShapeTypeInteger, Ext: &e_DataRetentionChangeInHours})
-var s_DataRetentionInHours = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataRetentionInHours, Type: smithy.ShapeTypeInteger, Ext: &e_DataRetentionInHours})
-var sDefaultStorageTier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefaultStorageTier, Members: &mDefaultStorageTier, Type: smithy.ShapeTypeEnum, Ext: &eDefaultStorageTier})
-var sDefaultStorageTier_HOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDefaultStorageTier_HOT})
-var sDefaultStorageTier_WARM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WARM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDefaultStorageTier_WARM})
-var s_DeleteAfterUpload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeleteAfterUpload, Type: smithy.ShapeTypeBoolean, Ext: &e_DeleteAfterUpload})
-var sDeletionConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletionConfig, Members: &mDeletionConfig, Type: smithy.ShapeTypeStructure, Ext: &eDeletionConfig})
-var sDeletionConfig_EdgeRetentionInHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EdgeRetentionInHours", ID: &i_EdgeRetentionInHours, Type: smithy.ShapeTypeInteger, Ext: &eDeletionConfig_EdgeRetentionInHours})
-var sDeletionConfig_LocalSizeConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocalSizeConfig", ID: &iLocalSizeConfig, Members: &mLocalSizeConfig, Type: smithy.ShapeTypeStructure, Ext: &eDeletionConfig_LocalSizeConfig})
-var sDeletionConfig_DeleteAfterUpload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteAfterUpload", ID: &i_DeleteAfterUpload, Type: smithy.ShapeTypeBoolean, Ext: &eDeletionConfig_DeleteAfterUpload})
-var s_DestinationRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationRegion, Type: smithy.ShapeTypeString, Ext: &e_DestinationRegion})
-var s_DestinationUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationUri, Type: smithy.ShapeTypeString, Ext: &e_DestinationUri})
-var s_DeviceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceName, Type: smithy.ShapeTypeString, Ext: &e_DeviceName})
-var sDeviceStreamLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeviceStreamLimitExceededException, Members: &mDeviceStreamLimitExceededException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eDeviceStreamLimitExceededException})
-var sDeviceStreamLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDeviceStreamLimitExceededException_Message})
-var s_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_DurationInSeconds})
-var sEdgeAgentStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEdgeAgentStatus, Members: &mEdgeAgentStatus, Type: smithy.ShapeTypeStructure, Ext: &eEdgeAgentStatus})
-var sEdgeAgentStatus_LastRecorderStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastRecorderStatus", ID: &iLastRecorderStatus, Members: &mLastRecorderStatus, Type: smithy.ShapeTypeStructure, Ext: &eEdgeAgentStatus_LastRecorderStatus})
-var sEdgeAgentStatus_LastUploaderStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUploaderStatus", ID: &iLastUploaderStatus, Members: &mLastUploaderStatus, Type: smithy.ShapeTypeStructure, Ext: &eEdgeAgentStatus_LastUploaderStatus})
-var sEdgeConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEdgeConfig, Members: &mEdgeConfig, Type: smithy.ShapeTypeStructure, Ext: &eEdgeConfig})
-var sEdgeConfig_HubDeviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HubDeviceArn", ID: &i_HubDeviceArn, Type: smithy.ShapeTypeString, Ext: &eEdgeConfig_HubDeviceArn})
-var sEdgeConfig_RecorderConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecorderConfig", ID: &iRecorderConfig, Members: &mRecorderConfig, Type: smithy.ShapeTypeStructure, Ext: &eEdgeConfig_RecorderConfig})
-var sEdgeConfig_UploaderConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UploaderConfig", ID: &iUploaderConfig, Members: &mUploaderConfig, Type: smithy.ShapeTypeStructure, Ext: &eEdgeConfig_UploaderConfig})
-var sEdgeConfig_DeletionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletionConfig", ID: &iDeletionConfig, Members: &mDeletionConfig, Type: smithy.ShapeTypeStructure, Ext: &eEdgeConfig_DeletionConfig})
-var s_EdgeRetentionInHours = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EdgeRetentionInHours, Type: smithy.ShapeTypeInteger, Ext: &e_EdgeRetentionInHours})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_FailedStatusDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailedStatusDetails, Type: smithy.ShapeTypeString, Ext: &e_FailedStatusDetails})
-var sFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormat, Members: &mFormat, Type: smithy.ShapeTypeEnum, Ext: &eFormat})
-var sFormat_JPEG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JPEG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormat_JPEG})
-var sFormat_PNG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PNG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormat_PNG})
-var s_FormatConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FormatConfig, Members: &m_FormatConfig, Type: smithy.ShapeTypeMap, Ext: &e_FormatConfig})
-var s_FormatConfig_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iFormatConfigKey, Members: &mFormatConfigKey, Type: smithy.ShapeTypeEnum, Ext: &e_FormatConfig_key})
-var s_FormatConfig_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_FormatConfigValue, Type: smithy.ShapeTypeString, Ext: &e_FormatConfig_value})
-var sFormatConfigKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormatConfigKey, Members: &mFormatConfigKey, Type: smithy.ShapeTypeEnum, Ext: &eFormatConfigKey})
-var sFormatConfigKey_JPEGQuality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JPEGQuality", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormatConfigKey_JPEGQuality})
-var s_FormatConfigValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FormatConfigValue, Type: smithy.ShapeTypeString, Ext: &e_FormatConfigValue})
-var s_HeightPixels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HeightPixels, Type: smithy.ShapeTypeInteger, Ext: &e_HeightPixels})
-var s_HubDeviceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HubDeviceArn, Type: smithy.ShapeTypeString, Ext: &e_HubDeviceArn})
-var sImageGenerationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageGenerationConfiguration, Members: &mImageGenerationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eImageGenerationConfiguration})
-var sImageGenerationConfiguration_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iConfigurationStatus, Members: &mConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eImageGenerationConfiguration_Status})
-var sImageGenerationConfiguration_ImageSelectorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageSelectorType", ID: &iImageSelectorType, Members: &mImageSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eImageGenerationConfiguration_ImageSelectorType})
-var sImageGenerationConfiguration_DestinationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationConfig", ID: &iImageGenerationDestinationConfig, Members: &mImageGenerationDestinationConfig, Type: smithy.ShapeTypeStructure, Ext: &eImageGenerationConfiguration_DestinationConfig})
-var sImageGenerationConfiguration_SamplingInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SamplingInterval", ID: &i_SamplingInterval, Type: smithy.ShapeTypeInteger, Ext: &eImageGenerationConfiguration_SamplingInterval})
-var sImageGenerationConfiguration_Format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Format", ID: &iFormat, Members: &mFormat, Type: smithy.ShapeTypeEnum, Ext: &eImageGenerationConfiguration_Format})
-var sImageGenerationConfiguration_FormatConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FormatConfig", ID: &i_FormatConfig, Members: &m_FormatConfig, Type: smithy.ShapeTypeMap, Ext: &eImageGenerationConfiguration_FormatConfig})
-var sImageGenerationConfiguration_WidthPixels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WidthPixels", ID: &i_WidthPixels, Type: smithy.ShapeTypeInteger, Ext: &eImageGenerationConfiguration_WidthPixels})
-var sImageGenerationConfiguration_HeightPixels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HeightPixels", ID: &i_HeightPixels, Type: smithy.ShapeTypeInteger, Ext: &eImageGenerationConfiguration_HeightPixels})
-var sImageGenerationDestinationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageGenerationDestinationConfig, Members: &mImageGenerationDestinationConfig, Type: smithy.ShapeTypeStructure, Ext: &eImageGenerationDestinationConfig})
-var sImageGenerationDestinationConfig_Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Uri", ID: &i_DestinationUri, Type: smithy.ShapeTypeString, Ext: &eImageGenerationDestinationConfig_Uri})
-var sImageGenerationDestinationConfig_DestinationRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationRegion", ID: &i_DestinationRegion, Type: smithy.ShapeTypeString, Ext: &eImageGenerationDestinationConfig_DestinationRegion})
-var sImageSelectorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageSelectorType, Members: &mImageSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eImageSelectorType})
-var sImageSelectorType_SERVER_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVER_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSelectorType_SERVER_TIMESTAMP})
-var sImageSelectorType_PRODUCER_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCER_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSelectorType_PRODUCER_TIMESTAMP})
-var sInvalidArgumentException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidArgumentException, Members: &mInvalidArgumentException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eInvalidArgumentException})
-var sInvalidArgumentException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidArgumentException_Message})
-var sInvalidDeviceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidDeviceException, Members: &mInvalidDeviceException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eInvalidDeviceException})
-var sInvalidDeviceException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidDeviceException_Message})
-var sInvalidResourceFormatException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidResourceFormatException, Members: &mInvalidResourceFormatException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eInvalidResourceFormatException})
-var sInvalidResourceFormatException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidResourceFormatException_Message})
-var s_JobStatusDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobStatusDetails, Type: smithy.ShapeTypeString, Ext: &e_JobStatusDetails})
-var s_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyId})
-var sLastRecorderStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLastRecorderStatus, Members: &mLastRecorderStatus, Type: smithy.ShapeTypeStructure, Ext: &eLastRecorderStatus})
-var sLastRecorderStatus_JobStatusDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatusDetails", ID: &i_JobStatusDetails, Type: smithy.ShapeTypeString, Ext: &eLastRecorderStatus_JobStatusDetails})
-var sLastRecorderStatus_LastCollectedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastCollectedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLastRecorderStatus_LastCollectedTime})
-var sLastRecorderStatus_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLastRecorderStatus_LastUpdatedTime})
-var sLastRecorderStatus_RecorderStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecorderStatus", ID: &iRecorderStatus, Members: &mRecorderStatus, Type: smithy.ShapeTypeEnum, Ext: &eLastRecorderStatus_RecorderStatus})
-var sLastUploaderStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLastUploaderStatus, Members: &mLastUploaderStatus, Type: smithy.ShapeTypeStructure, Ext: &eLastUploaderStatus})
-var sLastUploaderStatus_JobStatusDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatusDetails", ID: &i_JobStatusDetails, Type: smithy.ShapeTypeString, Ext: &eLastUploaderStatus_JobStatusDetails})
-var sLastUploaderStatus_LastCollectedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastCollectedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLastUploaderStatus_LastCollectedTime})
-var sLastUploaderStatus_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLastUploaderStatus_LastUpdatedTime})
-var sLastUploaderStatus_UploaderStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UploaderStatus", ID: &iUploaderStatus, Members: &mUploaderStatus, Type: smithy.ShapeTypeEnum, Ext: &eLastUploaderStatus_UploaderStatus})
-var sListEdgeAgentConfigurationsEdgeConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEdgeAgentConfigurationsEdgeConfig, Members: &mListEdgeAgentConfigurationsEdgeConfig, Type: smithy.ShapeTypeStructure, Ext: &eListEdgeAgentConfigurationsEdgeConfig})
-var sListEdgeAgentConfigurationsEdgeConfig_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eListEdgeAgentConfigurationsEdgeConfig_StreamName})
-var sListEdgeAgentConfigurationsEdgeConfig_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eListEdgeAgentConfigurationsEdgeConfig_StreamARN})
-var sListEdgeAgentConfigurationsEdgeConfig_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListEdgeAgentConfigurationsEdgeConfig_CreationTime})
-var sListEdgeAgentConfigurationsEdgeConfig_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListEdgeAgentConfigurationsEdgeConfig_LastUpdatedTime})
-var sListEdgeAgentConfigurationsEdgeConfig_SyncStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SyncStatus", ID: &iSyncStatus, Members: &mSyncStatus, Type: smithy.ShapeTypeEnum, Ext: &eListEdgeAgentConfigurationsEdgeConfig_SyncStatus})
-var sListEdgeAgentConfigurationsEdgeConfig_FailedStatusDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedStatusDetails", ID: &i_FailedStatusDetails, Type: smithy.ShapeTypeString, Ext: &eListEdgeAgentConfigurationsEdgeConfig_FailedStatusDetails})
-var sListEdgeAgentConfigurationsEdgeConfig_EdgeConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EdgeConfig", ID: &iEdgeConfig, Members: &mEdgeConfig, Type: smithy.ShapeTypeStructure, Ext: &eListEdgeAgentConfigurationsEdgeConfig_EdgeConfig})
-var s_ListEdgeAgentConfigurationsEdgeConfigList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListEdgeAgentConfigurationsEdgeConfigList, Members: &m_ListEdgeAgentConfigurationsEdgeConfigList, Type: smithy.ShapeTypeList, Ext: &e_ListEdgeAgentConfigurationsEdgeConfigList})
-var s_ListEdgeAgentConfigurationsEdgeConfigList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListEdgeAgentConfigurationsEdgeConfig, Members: &mListEdgeAgentConfigurationsEdgeConfig, Type: smithy.ShapeTypeStructure, Ext: &e_ListEdgeAgentConfigurationsEdgeConfigList_member})
-var s_ListEdgeAgentConfigurationsInputLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListEdgeAgentConfigurationsInputLimit, Type: smithy.ShapeTypeInteger, Ext: &e_ListEdgeAgentConfigurationsInputLimit})
-var s_ListOfProtocols = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfProtocols, Members: &m_ListOfProtocols, Type: smithy.ShapeTypeList, Ext: &e_ListOfProtocols})
-var s_ListOfProtocols_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChannelProtocol, Members: &mChannelProtocol, Type: smithy.ShapeTypeEnum, Ext: &e_ListOfProtocols_member})
-var s_ListStreamsInputLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListStreamsInputLimit, Type: smithy.ShapeTypeInteger, Ext: &e_ListStreamsInputLimit})
-var sLocalSizeConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLocalSizeConfig, Members: &mLocalSizeConfig, Type: smithy.ShapeTypeStructure, Ext: &eLocalSizeConfig})
-var sLocalSizeConfig_MaxLocalMediaSizeInMB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxLocalMediaSizeInMB", ID: &i_MaxLocalMediaSizeInMB, Type: smithy.ShapeTypeInteger, Ext: &eLocalSizeConfig_MaxLocalMediaSizeInMB})
-var sLocalSizeConfig_StrategyOnFullSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StrategyOnFullSize", ID: &iStrategyOnFullSize, Members: &mStrategyOnFullSize, Type: smithy.ShapeTypeEnum, Ext: &eLocalSizeConfig_StrategyOnFullSize})
-var s_MappedResourceConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MappedResourceConfigurationList, Members: &m_MappedResourceConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_MappedResourceConfigurationList})
-var s_MappedResourceConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMappedResourceConfigurationListItem, Members: &mMappedResourceConfigurationListItem, Type: smithy.ShapeTypeStructure, Ext: &e_MappedResourceConfigurationList_member})
-var sMappedResourceConfigurationListItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMappedResourceConfigurationListItem, Members: &mMappedResourceConfigurationListItem, Type: smithy.ShapeTypeStructure, Ext: &eMappedResourceConfigurationListItem})
-var sMappedResourceConfigurationListItem_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &eMappedResourceConfigurationListItem_Type})
-var sMappedResourceConfigurationListItem_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eMappedResourceConfigurationListItem_ARN})
-var s_MappedResourceConfigurationListLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MappedResourceConfigurationListLimit, Type: smithy.ShapeTypeInteger, Ext: &e_MappedResourceConfigurationListLimit})
-var s_MaxLocalMediaSizeInMB = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxLocalMediaSizeInMB, Type: smithy.ShapeTypeInteger, Ext: &e_MaxLocalMediaSizeInMB})
-var sMediaSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMediaSourceConfig, Members: &mMediaSourceConfig, Type: smithy.ShapeTypeStructure, Ext: &eMediaSourceConfig})
-var sMediaSourceConfig_MediaUriSecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaUriSecretArn", ID: &i_MediaUriSecretArn, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eMediaSourceConfig_MediaUriSecretArn})
-var sMediaSourceConfig_MediaUriType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaUriType", ID: &iMediaUriType, Members: &mMediaUriType, Type: smithy.ShapeTypeEnum, Ext: &eMediaSourceConfig_MediaUriType})
-var sMediaStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMediaStorageConfiguration, Members: &mMediaStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMediaStorageConfiguration})
-var sMediaStorageConfiguration_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eMediaStorageConfiguration_StreamARN})
-var sMediaStorageConfiguration_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iMediaStorageConfigurationStatus, Members: &mMediaStorageConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eMediaStorageConfiguration_Status})
-var sMediaStorageConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMediaStorageConfigurationStatus, Members: &mMediaStorageConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eMediaStorageConfigurationStatus})
-var sMediaStorageConfigurationStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMediaStorageConfigurationStatus_ENABLED})
-var sMediaStorageConfigurationStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMediaStorageConfigurationStatus_DISABLED})
-var s_MediaType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MediaType, Type: smithy.ShapeTypeString, Ext: &e_MediaType})
-var s_MediaUriSecretArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MediaUriSecretArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &e_MediaUriSecretArn})
-var sMediaUriType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMediaUriType, Members: &mMediaUriType, Type: smithy.ShapeTypeEnum, Ext: &eMediaUriType})
-var sMediaUriType_RTSP_URI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RTSP_URI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMediaUriType_RTSP_URI})
-var sMediaUriType_FILE_URI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FILE_URI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMediaUriType_FILE_URI})
-var s_MessageTtlSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageTtlSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_MessageTtlSeconds})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNoDataRetentionException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoDataRetentionException, Members: &mNoDataRetentionException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eNoDataRetentionException})
-var sNoDataRetentionException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNoDataRetentionException_Message})
-var sNotAuthorizedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotAuthorizedException, Members: &mNotAuthorizedException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eNotAuthorizedException})
-var sNotAuthorizedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNotAuthorizedException_Message})
-var sNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationConfiguration, Members: &mNotificationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNotificationConfiguration})
-var sNotificationConfiguration_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iConfigurationStatus, Members: &mConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eNotificationConfiguration_Status})
-var sNotificationConfiguration_DestinationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationConfig", ID: &iNotificationDestinationConfig, Members: &mNotificationDestinationConfig, Type: smithy.ShapeTypeStructure, Ext: &eNotificationConfiguration_DestinationConfig})
-var sNotificationDestinationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationDestinationConfig, Members: &mNotificationDestinationConfig, Type: smithy.ShapeTypeStructure, Ext: &eNotificationDestinationConfig})
-var sNotificationDestinationConfig_Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Uri", ID: &i_DestinationUri, Type: smithy.ShapeTypeString, Ext: &eNotificationDestinationConfig_Uri})
-var sRecorderConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecorderConfig, Members: &mRecorderConfig, Type: smithy.ShapeTypeStructure, Ext: &eRecorderConfig})
-var sRecorderConfig_MediaSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaSourceConfig", ID: &iMediaSourceConfig, Members: &mMediaSourceConfig, Type: smithy.ShapeTypeStructure, Ext: &eRecorderConfig_MediaSourceConfig})
-var sRecorderConfig_ScheduleConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleConfig", ID: &iScheduleConfig, Members: &mScheduleConfig, Type: smithy.ShapeTypeStructure, Ext: &eRecorderConfig_ScheduleConfig})
-var sRecorderStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecorderStatus, Members: &mRecorderStatus, Type: smithy.ShapeTypeEnum, Ext: &eRecorderStatus})
-var sRecorderStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecorderStatus_SUCCESS})
-var sRecorderStatus_USER_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecorderStatus_USER_ERROR})
-var sRecorderStatus_SYSTEM_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYSTEM_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecorderStatus_SYSTEM_ERROR})
-var s_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &e_ResourceARN})
-var s_ResourceEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceEndpoint, Type: smithy.ShapeTypeString, Ext: &e_ResourceEndpoint})
-var s_ResourceEndpointList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceEndpointList, Members: &m_ResourceEndpointList, Type: smithy.ShapeTypeList, Ext: &e_ResourceEndpointList})
-var s_ResourceEndpointList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceEndpointListItem, Members: &mResourceEndpointListItem, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceEndpointList_member})
-var sResourceEndpointListItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceEndpointListItem, Members: &mResourceEndpointListItem, Type: smithy.ShapeTypeStructure, Ext: &eResourceEndpointListItem})
-var sResourceEndpointListItem_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iChannelProtocol, Members: &mChannelProtocol, Type: smithy.ShapeTypeEnum, Ext: &eResourceEndpointListItem_Protocol})
-var sResourceEndpointListItem_ResourceEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceEndpoint", ID: &i_ResourceEndpoint, Type: smithy.ShapeTypeString, Ext: &eResourceEndpointListItem_ResourceEndpoint})
-var sResourceInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceInUseException, Members: &mResourceInUseException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eResourceInUseException})
-var sResourceInUseException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceInUseException_Message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_ResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTags, Members: &m_ResourceTags, Type: smithy.ShapeTypeMap, Ext: &e_ResourceTags})
-var s_ResourceTags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_ResourceTags_key})
-var s_ResourceTags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_ResourceTags_value})
-var s_SamplingInterval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SamplingInterval, Type: smithy.ShapeTypeInteger, Ext: &e_SamplingInterval})
-var sScheduleConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleConfig, Members: &mScheduleConfig, Type: smithy.ShapeTypeStructure, Ext: &eScheduleConfig})
-var sScheduleConfig_ScheduleExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleExpression", ID: &i_ScheduleExpression, Type: smithy.ShapeTypeString, Ext: &eScheduleConfig_ScheduleExpression})
-var sScheduleConfig_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &i_DurationInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eScheduleConfig_DurationInSeconds})
-var s_ScheduleExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScheduleExpression, Type: smithy.ShapeTypeString, Ext: &e_ScheduleExpression})
-var sSingleMasterChannelEndpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSingleMasterChannelEndpointConfiguration, Members: &mSingleMasterChannelEndpointConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSingleMasterChannelEndpointConfiguration})
-var sSingleMasterChannelEndpointConfiguration_Protocols = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocols", ID: &i_ListOfProtocols, Members: &m_ListOfProtocols, Type: smithy.ShapeTypeList, Ext: &eSingleMasterChannelEndpointConfiguration_Protocols})
-var sSingleMasterChannelEndpointConfiguration_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &iChannelRole, Members: &mChannelRole, Type: smithy.ShapeTypeEnum, Ext: &eSingleMasterChannelEndpointConfiguration_Role})
-var sSingleMasterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSingleMasterConfiguration, Members: &mSingleMasterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSingleMasterConfiguration})
-var sSingleMasterConfiguration_MessageTtlSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageTtlSeconds", ID: &i_MessageTtlSeconds, Type: smithy.ShapeTypeInteger, Ext: &eSingleMasterConfiguration_MessageTtlSeconds})
-var sStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eStatus})
-var sStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_CREATING})
-var sStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_ACTIVE})
-var sStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_UPDATING})
-var sStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_DELETING})
-var sStrategyOnFullSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStrategyOnFullSize, Members: &mStrategyOnFullSize, Type: smithy.ShapeTypeEnum, Ext: &eStrategyOnFullSize})
-var sStrategyOnFullSize_DELETE_OLDEST_MEDIA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_OLDEST_MEDIA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStrategyOnFullSize_DELETE_OLDEST_MEDIA})
-var sStrategyOnFullSize_DENY_NEW_MEDIA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DENY_NEW_MEDIA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStrategyOnFullSize_DENY_NEW_MEDIA})
-var sStreamEdgeConfigurationNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamEdgeConfigurationNotFoundException, Members: &mStreamEdgeConfigurationNotFoundException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eStreamEdgeConfigurationNotFoundException})
-var sStreamEdgeConfigurationNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eStreamEdgeConfigurationNotFoundException_Message})
-var sStreamInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamInfo, Members: &mStreamInfo, Type: smithy.ShapeTypeStructure, Ext: &eStreamInfo})
-var sStreamInfo_DeviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceName", ID: &i_DeviceName, Type: smithy.ShapeTypeString, Ext: &eStreamInfo_DeviceName})
-var sStreamInfo_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eStreamInfo_StreamName})
-var sStreamInfo_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eStreamInfo_StreamARN})
-var sStreamInfo_MediaType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaType", ID: &i_MediaType, Type: smithy.ShapeTypeString, Ext: &eStreamInfo_MediaType})
-var sStreamInfo_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eStreamInfo_KmsKeyId})
-var sStreamInfo_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eStreamInfo_Version})
-var sStreamInfo_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eStreamInfo_Status})
-var sStreamInfo_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStreamInfo_CreationTime})
-var sStreamInfo_DataRetentionInHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataRetentionInHours", ID: &i_DataRetentionInHours, Type: smithy.ShapeTypeInteger, Ext: &eStreamInfo_DataRetentionInHours})
-var s_StreamInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamInfoList, Members: &m_StreamInfoList, Type: smithy.ShapeTypeList, Ext: &e_StreamInfoList})
-var s_StreamInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStreamInfo, Members: &mStreamInfo, Type: smithy.ShapeTypeStructure, Ext: &e_StreamInfoList_member})
-var s_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &e_StreamName})
-var sStreamNameCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamNameCondition, Members: &mStreamNameCondition, Type: smithy.ShapeTypeStructure, Ext: &eStreamNameCondition})
-var sStreamNameCondition_ComparisonOperator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComparisonOperator", ID: &iComparisonOperator, Members: &mComparisonOperator, Type: smithy.ShapeTypeEnum, Ext: &eStreamNameCondition_ComparisonOperator})
-var sStreamNameCondition_ComparisonValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComparisonValue", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eStreamNameCondition_ComparisonValue})
-var sStreamStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamStorageConfiguration, Members: &mStreamStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStreamStorageConfiguration})
-var sStreamStorageConfiguration_DefaultStorageTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultStorageTier", ID: &iDefaultStorageTier, Members: &mDefaultStorageTier, Type: smithy.ShapeTypeEnum, Ext: &eStreamStorageConfiguration_DefaultStorageTier})
-var sSyncStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSyncStatus, Members: &mSyncStatus, Type: smithy.ShapeTypeEnum, Ext: &eSyncStatus})
-var sSyncStatus_SYNCING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYNCING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncStatus_SYNCING})
-var sSyncStatus_ACKNOWLEDGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACKNOWLEDGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncStatus_ACKNOWLEDGED})
-var sSyncStatus_IN_SYNC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_SYNC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncStatus_IN_SYNC})
-var sSyncStatus_SYNC_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYNC_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncStatus_SYNC_FAILED})
-var sSyncStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncStatus_DELETING})
-var sSyncStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncStatus_DELETE_FAILED})
-var sSyncStatus_DELETING_ACKNOWLEDGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING_ACKNOWLEDGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncStatus_DELETING_ACKNOWLEDGED})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagOnCreateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagOnCreateList, Members: &m_TagOnCreateList, Type: smithy.ShapeTypeList, Ext: &e_TagOnCreateList})
-var s_TagOnCreateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagOnCreateList_member})
-var sTagsPerResourceExceededLimitException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagsPerResourceExceededLimitException, Members: &mTagsPerResourceExceededLimitException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eTagsPerResourceExceededLimitException})
-var sTagsPerResourceExceededLimitException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTagsPerResourceExceededLimitException_Message})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_Type = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Type, Type: smithy.ShapeTypeString, Ext: &e_Type})
-var sUpdateDataRetentionOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataRetentionOperation, Members: &mUpdateDataRetentionOperation, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDataRetentionOperation})
-var sUpdateDataRetentionOperation_INCREASE_DATA_RETENTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCREASE_DATA_RETENTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataRetentionOperation_INCREASE_DATA_RETENTION})
-var sUpdateDataRetentionOperation_DECREASE_DATA_RETENTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DECREASE_DATA_RETENTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataRetentionOperation_DECREASE_DATA_RETENTION})
-var sUploaderConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploaderConfig, Members: &mUploaderConfig, Type: smithy.ShapeTypeStructure, Ext: &eUploaderConfig})
-var sUploaderConfig_ScheduleConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduleConfig", ID: &iScheduleConfig, Members: &mScheduleConfig, Type: smithy.ShapeTypeStructure, Ext: &eUploaderConfig_ScheduleConfig})
-var sUploaderStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploaderStatus, Members: &mUploaderStatus, Type: smithy.ShapeTypeEnum, Ext: &eUploaderStatus})
-var sUploaderStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUploaderStatus_SUCCESS})
-var sUploaderStatus_USER_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUploaderStatus_USER_ERROR})
-var sUploaderStatus_SYSTEM_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYSTEM_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUploaderStatus_SYSTEM_ERROR})
-var s_Version = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &e_Version})
-var sVersionMismatchException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVersionMismatchException, Members: &mVersionMismatchException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eVersionMismatchException})
-var sVersionMismatchException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eVersionMismatchException_Message})
-var s_WidthPixels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WidthPixels, Type: smithy.ShapeTypeInteger, Ext: &e_WidthPixels})
-var sCreateSignalingChannelInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSignalingChannelInput, Members: &mCreateSignalingChannelInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSignalingChannelInput})
-var sCreateSignalingChannelInput_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eCreateSignalingChannelInput_ChannelName})
-var sCreateSignalingChannelInput_ChannelType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelType", ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eCreateSignalingChannelInput_ChannelType})
-var sCreateSignalingChannelInput_SingleMasterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SingleMasterConfiguration", ID: &iSingleMasterConfiguration, Members: &mSingleMasterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateSignalingChannelInput_SingleMasterConfiguration})
-var sCreateSignalingChannelInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagOnCreateList, Members: &m_TagOnCreateList, Type: smithy.ShapeTypeList, Ext: &eCreateSignalingChannelInput_Tags})
-var sCreateSignalingChannelOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSignalingChannelOutput, Members: &mCreateSignalingChannelOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSignalingChannelOutput})
-var sCreateSignalingChannelOutput_ChannelARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eCreateSignalingChannelOutput_ChannelARN})
-var sCreateStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamInput, Members: &mCreateStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamInput})
-var sCreateStreamInput_DeviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceName", ID: &i_DeviceName, Type: smithy.ShapeTypeString, Ext: &eCreateStreamInput_DeviceName})
-var sCreateStreamInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eCreateStreamInput_StreamName})
-var sCreateStreamInput_MediaType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaType", ID: &i_MediaType, Type: smithy.ShapeTypeString, Ext: &eCreateStreamInput_MediaType})
-var sCreateStreamInput_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateStreamInput_KmsKeyId})
-var sCreateStreamInput_DataRetentionInHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataRetentionInHours", ID: &i_DataRetentionInHours, Type: smithy.ShapeTypeInteger, Ext: &eCreateStreamInput_DataRetentionInHours})
-var sCreateStreamInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_ResourceTags, Members: &m_ResourceTags, Type: smithy.ShapeTypeMap, Ext: &eCreateStreamInput_Tags})
-var sCreateStreamInput_StreamStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamStorageConfiguration", ID: &iStreamStorageConfiguration, Members: &mStreamStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamInput_StreamStorageConfiguration})
-var sCreateStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamOutput, Members: &mCreateStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamOutput})
-var sCreateStreamOutput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eCreateStreamOutput_StreamARN})
-var sDeleteEdgeConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEdgeConfigurationInput, Members: &mDeleteEdgeConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEdgeConfigurationInput})
-var sDeleteEdgeConfigurationInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eDeleteEdgeConfigurationInput_StreamName})
-var sDeleteEdgeConfigurationInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eDeleteEdgeConfigurationInput_StreamARN})
-var sDeleteEdgeConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEdgeConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEdgeConfigurationOutput})
-var sDeleteSignalingChannelInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSignalingChannelInput, Members: &mDeleteSignalingChannelInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSignalingChannelInput})
-var sDeleteSignalingChannelInput_ChannelARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eDeleteSignalingChannelInput_ChannelARN})
-var sDeleteSignalingChannelInput_CurrentVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eDeleteSignalingChannelInput_CurrentVersion})
-var sDeleteSignalingChannelOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSignalingChannelOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSignalingChannelOutput})
-var sDeleteStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteStreamInput, Members: &mDeleteStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteStreamInput})
-var sDeleteStreamInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eDeleteStreamInput_StreamARN})
-var sDeleteStreamInput_CurrentVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eDeleteStreamInput_CurrentVersion})
-var sDeleteStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteStreamOutput})
-var sDescribeEdgeConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEdgeConfigurationInput, Members: &mDescribeEdgeConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEdgeConfigurationInput})
-var sDescribeEdgeConfigurationInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eDescribeEdgeConfigurationInput_StreamName})
-var sDescribeEdgeConfigurationInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eDescribeEdgeConfigurationInput_StreamARN})
-var sDescribeEdgeConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEdgeConfigurationOutput, Members: &mDescribeEdgeConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEdgeConfigurationOutput})
-var sDescribeEdgeConfigurationOutput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eDescribeEdgeConfigurationOutput_StreamName})
-var sDescribeEdgeConfigurationOutput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eDescribeEdgeConfigurationOutput_StreamARN})
-var sDescribeEdgeConfigurationOutput_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeEdgeConfigurationOutput_CreationTime})
-var sDescribeEdgeConfigurationOutput_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeEdgeConfigurationOutput_LastUpdatedTime})
-var sDescribeEdgeConfigurationOutput_SyncStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SyncStatus", ID: &iSyncStatus, Members: &mSyncStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeEdgeConfigurationOutput_SyncStatus})
-var sDescribeEdgeConfigurationOutput_FailedStatusDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedStatusDetails", ID: &i_FailedStatusDetails, Type: smithy.ShapeTypeString, Ext: &eDescribeEdgeConfigurationOutput_FailedStatusDetails})
-var sDescribeEdgeConfigurationOutput_EdgeConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EdgeConfig", ID: &iEdgeConfig, Members: &mEdgeConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEdgeConfigurationOutput_EdgeConfig})
-var sDescribeEdgeConfigurationOutput_EdgeAgentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EdgeAgentStatus", ID: &iEdgeAgentStatus, Members: &mEdgeAgentStatus, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEdgeConfigurationOutput_EdgeAgentStatus})
-var sDescribeImageGenerationConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImageGenerationConfigurationInput, Members: &mDescribeImageGenerationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageGenerationConfigurationInput})
-var sDescribeImageGenerationConfigurationInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eDescribeImageGenerationConfigurationInput_StreamName})
-var sDescribeImageGenerationConfigurationInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eDescribeImageGenerationConfigurationInput_StreamARN})
-var sDescribeImageGenerationConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeImageGenerationConfigurationOutput, Members: &mDescribeImageGenerationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageGenerationConfigurationOutput})
-var sDescribeImageGenerationConfigurationOutput_ImageGenerationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageGenerationConfiguration", ID: &iImageGenerationConfiguration, Members: &mImageGenerationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeImageGenerationConfigurationOutput_ImageGenerationConfiguration})
-var sDescribeMappedResourceConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMappedResourceConfigurationInput, Members: &mDescribeMappedResourceConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMappedResourceConfigurationInput})
-var sDescribeMappedResourceConfigurationInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eDescribeMappedResourceConfigurationInput_StreamName})
-var sDescribeMappedResourceConfigurationInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eDescribeMappedResourceConfigurationInput_StreamARN})
-var sDescribeMappedResourceConfigurationInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MappedResourceConfigurationListLimit, Type: smithy.ShapeTypeInteger, Ext: &eDescribeMappedResourceConfigurationInput_MaxResults})
-var sDescribeMappedResourceConfigurationInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeMappedResourceConfigurationInput_NextToken})
-var sDescribeMappedResourceConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMappedResourceConfigurationOutput, Members: &mDescribeMappedResourceConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMappedResourceConfigurationOutput})
-var sDescribeMappedResourceConfigurationOutput_MappedResourceConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MappedResourceConfigurationList", ID: &i_MappedResourceConfigurationList, Members: &m_MappedResourceConfigurationList, Type: smithy.ShapeTypeList, Ext: &eDescribeMappedResourceConfigurationOutput_MappedResourceConfigurationList})
-var sDescribeMappedResourceConfigurationOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eDescribeMappedResourceConfigurationOutput_NextToken})
-var sDescribeMediaStorageConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMediaStorageConfigurationInput, Members: &mDescribeMediaStorageConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMediaStorageConfigurationInput})
-var sDescribeMediaStorageConfigurationInput_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eDescribeMediaStorageConfigurationInput_ChannelName})
-var sDescribeMediaStorageConfigurationInput_ChannelARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eDescribeMediaStorageConfigurationInput_ChannelARN})
-var sDescribeMediaStorageConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMediaStorageConfigurationOutput, Members: &mDescribeMediaStorageConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMediaStorageConfigurationOutput})
-var sDescribeMediaStorageConfigurationOutput_MediaStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaStorageConfiguration", ID: &iMediaStorageConfiguration, Members: &mMediaStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMediaStorageConfigurationOutput_MediaStorageConfiguration})
-var sDescribeNotificationConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeNotificationConfigurationInput, Members: &mDescribeNotificationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeNotificationConfigurationInput})
-var sDescribeNotificationConfigurationInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eDescribeNotificationConfigurationInput_StreamName})
-var sDescribeNotificationConfigurationInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eDescribeNotificationConfigurationInput_StreamARN})
-var sDescribeNotificationConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeNotificationConfigurationOutput, Members: &mDescribeNotificationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeNotificationConfigurationOutput})
-var sDescribeNotificationConfigurationOutput_NotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationConfiguration", ID: &iNotificationConfiguration, Members: &mNotificationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeNotificationConfigurationOutput_NotificationConfiguration})
-var sDescribeSignalingChannelInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSignalingChannelInput, Members: &mDescribeSignalingChannelInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSignalingChannelInput})
-var sDescribeSignalingChannelInput_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eDescribeSignalingChannelInput_ChannelName})
-var sDescribeSignalingChannelInput_ChannelARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eDescribeSignalingChannelInput_ChannelARN})
-var sDescribeSignalingChannelOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSignalingChannelOutput, Members: &mDescribeSignalingChannelOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSignalingChannelOutput})
-var sDescribeSignalingChannelOutput_ChannelInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelInfo", ID: &iChannelInfo, Members: &mChannelInfo, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSignalingChannelOutput_ChannelInfo})
-var sDescribeStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeStreamInput, Members: &mDescribeStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeStreamInput})
-var sDescribeStreamInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eDescribeStreamInput_StreamName})
-var sDescribeStreamInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eDescribeStreamInput_StreamARN})
-var sDescribeStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeStreamOutput, Members: &mDescribeStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeStreamOutput})
-var sDescribeStreamOutput_StreamInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamInfo", ID: &iStreamInfo, Members: &mStreamInfo, Type: smithy.ShapeTypeStructure, Ext: &eDescribeStreamOutput_StreamInfo})
-var sDescribeStreamStorageConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeStreamStorageConfigurationInput, Members: &mDescribeStreamStorageConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeStreamStorageConfigurationInput})
-var sDescribeStreamStorageConfigurationInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eDescribeStreamStorageConfigurationInput_StreamName})
-var sDescribeStreamStorageConfigurationInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eDescribeStreamStorageConfigurationInput_StreamARN})
-var sDescribeStreamStorageConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeStreamStorageConfigurationOutput, Members: &mDescribeStreamStorageConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeStreamStorageConfigurationOutput})
-var sDescribeStreamStorageConfigurationOutput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eDescribeStreamStorageConfigurationOutput_StreamName})
-var sDescribeStreamStorageConfigurationOutput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eDescribeStreamStorageConfigurationOutput_StreamARN})
-var sDescribeStreamStorageConfigurationOutput_StreamStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamStorageConfiguration", ID: &iStreamStorageConfiguration, Members: &mStreamStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeStreamStorageConfigurationOutput_StreamStorageConfiguration})
-var sGetDataEndpointInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataEndpointInput, Members: &mGetDataEndpointInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDataEndpointInput})
-var sGetDataEndpointInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eGetDataEndpointInput_StreamName})
-var sGetDataEndpointInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eGetDataEndpointInput_StreamARN})
-var sGetDataEndpointInput_APIName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APIName", ID: &iAPIName, Members: &mAPIName, Type: smithy.ShapeTypeEnum, Ext: &eGetDataEndpointInput_APIName})
-var sGetDataEndpointOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataEndpointOutput, Members: &mGetDataEndpointOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDataEndpointOutput})
-var sGetDataEndpointOutput_DataEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataEndpoint", ID: &i_DataEndpoint, Type: smithy.ShapeTypeString, Ext: &eGetDataEndpointOutput_DataEndpoint})
-var sGetSignalingChannelEndpointInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSignalingChannelEndpointInput, Members: &mGetSignalingChannelEndpointInput, Type: smithy.ShapeTypeStructure, Ext: &eGetSignalingChannelEndpointInput})
-var sGetSignalingChannelEndpointInput_ChannelARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eGetSignalingChannelEndpointInput_ChannelARN})
-var sGetSignalingChannelEndpointInput_SingleMasterChannelEndpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SingleMasterChannelEndpointConfiguration", ID: &iSingleMasterChannelEndpointConfiguration, Members: &mSingleMasterChannelEndpointConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetSignalingChannelEndpointInput_SingleMasterChannelEndpointConfiguration})
-var sGetSignalingChannelEndpointOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSignalingChannelEndpointOutput, Members: &mGetSignalingChannelEndpointOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetSignalingChannelEndpointOutput})
-var sGetSignalingChannelEndpointOutput_ResourceEndpointList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceEndpointList", ID: &i_ResourceEndpointList, Members: &m_ResourceEndpointList, Type: smithy.ShapeTypeList, Ext: &eGetSignalingChannelEndpointOutput_ResourceEndpointList})
-var sListEdgeAgentConfigurationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEdgeAgentConfigurationsInput, Members: &mListEdgeAgentConfigurationsInput, Type: smithy.ShapeTypeStructure, Ext: &eListEdgeAgentConfigurationsInput})
-var sListEdgeAgentConfigurationsInput_HubDeviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HubDeviceArn", ID: &i_HubDeviceArn, Type: smithy.ShapeTypeString, Ext: &eListEdgeAgentConfigurationsInput_HubDeviceArn})
-var sListEdgeAgentConfigurationsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListEdgeAgentConfigurationsInputLimit, Type: smithy.ShapeTypeInteger, Ext: &eListEdgeAgentConfigurationsInput_MaxResults})
-var sListEdgeAgentConfigurationsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEdgeAgentConfigurationsInput_NextToken})
-var sListEdgeAgentConfigurationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEdgeAgentConfigurationsOutput, Members: &mListEdgeAgentConfigurationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListEdgeAgentConfigurationsOutput})
-var sListEdgeAgentConfigurationsOutput_EdgeConfigs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EdgeConfigs", ID: &i_ListEdgeAgentConfigurationsEdgeConfigList, Members: &m_ListEdgeAgentConfigurationsEdgeConfigList, Type: smithy.ShapeTypeList, Ext: &eListEdgeAgentConfigurationsOutput_EdgeConfigs})
-var sListEdgeAgentConfigurationsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEdgeAgentConfigurationsOutput_NextToken})
-var sListSignalingChannelsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSignalingChannelsInput, Members: &mListSignalingChannelsInput, Type: smithy.ShapeTypeStructure, Ext: &eListSignalingChannelsInput})
-var sListSignalingChannelsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListStreamsInputLimit, Type: smithy.ShapeTypeInteger, Ext: &eListSignalingChannelsInput_MaxResults})
-var sListSignalingChannelsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSignalingChannelsInput_NextToken})
-var sListSignalingChannelsInput_ChannelNameCondition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelNameCondition", ID: &iChannelNameCondition, Members: &mChannelNameCondition, Type: smithy.ShapeTypeStructure, Ext: &eListSignalingChannelsInput_ChannelNameCondition})
-var sListSignalingChannelsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSignalingChannelsOutput, Members: &mListSignalingChannelsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSignalingChannelsOutput})
-var sListSignalingChannelsOutput_ChannelInfoList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelInfoList", ID: &i_ChannelInfoList, Members: &m_ChannelInfoList, Type: smithy.ShapeTypeList, Ext: &eListSignalingChannelsOutput_ChannelInfoList})
-var sListSignalingChannelsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSignalingChannelsOutput_NextToken})
-var sListStreamsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamsInput, Members: &mListStreamsInput, Type: smithy.ShapeTypeStructure, Ext: &eListStreamsInput})
-var sListStreamsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListStreamsInputLimit, Type: smithy.ShapeTypeInteger, Ext: &eListStreamsInput_MaxResults})
-var sListStreamsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListStreamsInput_NextToken})
-var sListStreamsInput_StreamNameCondition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamNameCondition", ID: &iStreamNameCondition, Members: &mStreamNameCondition, Type: smithy.ShapeTypeStructure, Ext: &eListStreamsInput_StreamNameCondition})
-var sListStreamsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamsOutput, Members: &mListStreamsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListStreamsOutput})
-var sListStreamsOutput_StreamInfoList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamInfoList", ID: &i_StreamInfoList, Members: &m_StreamInfoList, Type: smithy.ShapeTypeList, Ext: &eListStreamsOutput_StreamInfoList})
-var sListStreamsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListStreamsOutput_NextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_NextToken})
-var sListTagsForResourceInput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_ResourceARN})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceOutput_NextToken})
-var sListTagsForResourceOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_ResourceTags, Members: &m_ResourceTags, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceOutput_Tags})
-var sListTagsForStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForStreamInput, Members: &mListTagsForStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForStreamInput})
-var sListTagsForStreamInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForStreamInput_NextToken})
-var sListTagsForStreamInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eListTagsForStreamInput_StreamARN})
-var sListTagsForStreamInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eListTagsForStreamInput_StreamName})
-var sListTagsForStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForStreamOutput, Members: &mListTagsForStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForStreamOutput})
-var sListTagsForStreamOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForStreamOutput_NextToken})
-var sListTagsForStreamOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_ResourceTags, Members: &m_ResourceTags, Type: smithy.ShapeTypeMap, Ext: &eListTagsForStreamOutput_Tags})
-var sStartEdgeConfigurationUpdateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartEdgeConfigurationUpdateInput, Members: &mStartEdgeConfigurationUpdateInput, Type: smithy.ShapeTypeStructure, Ext: &eStartEdgeConfigurationUpdateInput})
-var sStartEdgeConfigurationUpdateInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eStartEdgeConfigurationUpdateInput_StreamName})
-var sStartEdgeConfigurationUpdateInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eStartEdgeConfigurationUpdateInput_StreamARN})
-var sStartEdgeConfigurationUpdateInput_EdgeConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EdgeConfig", ID: &iEdgeConfig, Members: &mEdgeConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartEdgeConfigurationUpdateInput_EdgeConfig})
-var sStartEdgeConfigurationUpdateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartEdgeConfigurationUpdateOutput, Members: &mStartEdgeConfigurationUpdateOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartEdgeConfigurationUpdateOutput})
-var sStartEdgeConfigurationUpdateOutput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eStartEdgeConfigurationUpdateOutput_StreamName})
-var sStartEdgeConfigurationUpdateOutput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eStartEdgeConfigurationUpdateOutput_StreamARN})
-var sStartEdgeConfigurationUpdateOutput_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartEdgeConfigurationUpdateOutput_CreationTime})
-var sStartEdgeConfigurationUpdateOutput_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartEdgeConfigurationUpdateOutput_LastUpdatedTime})
-var sStartEdgeConfigurationUpdateOutput_SyncStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SyncStatus", ID: &iSyncStatus, Members: &mSyncStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartEdgeConfigurationUpdateOutput_SyncStatus})
-var sStartEdgeConfigurationUpdateOutput_FailedStatusDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedStatusDetails", ID: &i_FailedStatusDetails, Type: smithy.ShapeTypeString, Ext: &eStartEdgeConfigurationUpdateOutput_FailedStatusDetails})
-var sStartEdgeConfigurationUpdateOutput_EdgeConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EdgeConfig", ID: &iEdgeConfig, Members: &mEdgeConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartEdgeConfigurationUpdateOutput_EdgeConfig})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_ResourceARN})
-var sTagResourceInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceInput_Tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sTagStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagStreamInput, Members: &mTagStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eTagStreamInput})
-var sTagStreamInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eTagStreamInput_StreamARN})
-var sTagStreamInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eTagStreamInput_StreamName})
-var sTagStreamInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_ResourceTags, Members: &m_ResourceTags, Type: smithy.ShapeTypeMap, Ext: &eTagStreamInput_Tags})
-var sTagStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagStreamOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_ResourceARN})
-var sUntagResourceInput_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeyList", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_TagKeyList})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUntagStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagStreamInput, Members: &mUntagStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagStreamInput})
-var sUntagStreamInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eUntagStreamInput_StreamARN})
-var sUntagStreamInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eUntagStreamInput_StreamName})
-var sUntagStreamInput_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeyList", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagStreamInput_TagKeyList})
-var sUntagStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagStreamOutput})
-var sUpdateDataRetentionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataRetentionInput, Members: &mUpdateDataRetentionInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataRetentionInput})
-var sUpdateDataRetentionInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eUpdateDataRetentionInput_StreamName})
-var sUpdateDataRetentionInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eUpdateDataRetentionInput_StreamARN})
-var sUpdateDataRetentionInput_CurrentVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eUpdateDataRetentionInput_CurrentVersion})
-var sUpdateDataRetentionInput_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &iUpdateDataRetentionOperation, Members: &mUpdateDataRetentionOperation, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDataRetentionInput_Operation})
-var sUpdateDataRetentionInput_DataRetentionChangeInHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataRetentionChangeInHours", ID: &i_DataRetentionChangeInHours, Type: smithy.ShapeTypeInteger, Ext: &eUpdateDataRetentionInput_DataRetentionChangeInHours})
-var sUpdateDataRetentionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataRetentionOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataRetentionOutput})
-var sUpdateImageGenerationConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateImageGenerationConfigurationInput, Members: &mUpdateImageGenerationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateImageGenerationConfigurationInput})
-var sUpdateImageGenerationConfigurationInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eUpdateImageGenerationConfigurationInput_StreamName})
-var sUpdateImageGenerationConfigurationInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eUpdateImageGenerationConfigurationInput_StreamARN})
-var sUpdateImageGenerationConfigurationInput_ImageGenerationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageGenerationConfiguration", ID: &iImageGenerationConfiguration, Members: &mImageGenerationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateImageGenerationConfigurationInput_ImageGenerationConfiguration})
-var sUpdateImageGenerationConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateImageGenerationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateImageGenerationConfigurationOutput})
-var sUpdateMediaStorageConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMediaStorageConfigurationInput, Members: &mUpdateMediaStorageConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMediaStorageConfigurationInput})
-var sUpdateMediaStorageConfigurationInput_ChannelARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eUpdateMediaStorageConfigurationInput_ChannelARN})
-var sUpdateMediaStorageConfigurationInput_MediaStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaStorageConfiguration", ID: &iMediaStorageConfiguration, Members: &mMediaStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMediaStorageConfigurationInput_MediaStorageConfiguration})
-var sUpdateMediaStorageConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMediaStorageConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMediaStorageConfigurationOutput})
-var sUpdateNotificationConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotificationConfigurationInput, Members: &mUpdateNotificationConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotificationConfigurationInput})
-var sUpdateNotificationConfigurationInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eUpdateNotificationConfigurationInput_StreamName})
-var sUpdateNotificationConfigurationInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eUpdateNotificationConfigurationInput_StreamARN})
-var sUpdateNotificationConfigurationInput_NotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationConfiguration", ID: &iNotificationConfiguration, Members: &mNotificationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotificationConfigurationInput_NotificationConfiguration})
-var sUpdateNotificationConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotificationConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotificationConfigurationOutput})
-var sUpdateSignalingChannelInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSignalingChannelInput, Members: &mUpdateSignalingChannelInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSignalingChannelInput})
-var sUpdateSignalingChannelInput_ChannelARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eUpdateSignalingChannelInput_ChannelARN})
-var sUpdateSignalingChannelInput_CurrentVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eUpdateSignalingChannelInput_CurrentVersion})
-var sUpdateSignalingChannelInput_SingleMasterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SingleMasterConfiguration", ID: &iSingleMasterConfiguration, Members: &mSingleMasterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSignalingChannelInput_SingleMasterConfiguration})
-var sUpdateSignalingChannelOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSignalingChannelOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSignalingChannelOutput})
-var sUpdateStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateStreamInput, Members: &mUpdateStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStreamInput})
-var sUpdateStreamInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eUpdateStreamInput_StreamName})
-var sUpdateStreamInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eUpdateStreamInput_StreamARN})
-var sUpdateStreamInput_CurrentVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eUpdateStreamInput_CurrentVersion})
-var sUpdateStreamInput_DeviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceName", ID: &i_DeviceName, Type: smithy.ShapeTypeString, Ext: &eUpdateStreamInput_DeviceName})
-var sUpdateStreamInput_MediaType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaType", ID: &i_MediaType, Type: smithy.ShapeTypeString, Ext: &eUpdateStreamInput_MediaType})
-var sUpdateStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStreamOutput})
-var sUpdateStreamStorageConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateStreamStorageConfigurationInput, Members: &mUpdateStreamStorageConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStreamStorageConfigurationInput})
-var sUpdateStreamStorageConfigurationInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eUpdateStreamStorageConfigurationInput_StreamName})
-var sUpdateStreamStorageConfigurationInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eUpdateStreamStorageConfigurationInput_StreamARN})
-var sUpdateStreamStorageConfigurationInput_CurrentVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eUpdateStreamStorageConfigurationInput_CurrentVersion})
-var sUpdateStreamStorageConfigurationInput_StreamStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamStorageConfiguration", ID: &iStreamStorageConfiguration, Members: &mStreamStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStreamStorageConfigurationInput_StreamStorageConfiguration})
-var sUpdateStreamStorageConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateStreamStorageConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStreamStorageConfigurationOutput})
-
-var CreateSignalingChannel = &sCreateSignalingChannel
-
-var CreateStream = &sCreateStream
-
-var DeleteEdgeConfiguration = &sDeleteEdgeConfiguration
-
-var DeleteSignalingChannel = &sDeleteSignalingChannel
-
-var DeleteStream = &sDeleteStream
-
-var DescribeEdgeConfiguration = &sDescribeEdgeConfiguration
-
-var DescribeImageGenerationConfiguration = &sDescribeImageGenerationConfiguration
-
-var DescribeMappedResourceConfiguration = &sDescribeMappedResourceConfiguration
-
-var DescribeMediaStorageConfiguration = &sDescribeMediaStorageConfiguration
-
-var DescribeNotificationConfiguration = &sDescribeNotificationConfiguration
-
-var DescribeSignalingChannel = &sDescribeSignalingChannel
-
-var DescribeStream = &sDescribeStream
-
-var DescribeStreamStorageConfiguration = &sDescribeStreamStorageConfiguration
-
-var GetDataEndpoint = &sGetDataEndpoint
-
-var GetSignalingChannelEndpoint = &sGetSignalingChannelEndpoint
-
-var ListEdgeAgentConfigurations = &sListEdgeAgentConfigurations
-
-var ListSignalingChannels = &sListSignalingChannels
-
-var ListStreams = &sListStreams
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListTagsForStream = &sListTagsForStream
-
-var StartEdgeConfigurationUpdate = &sStartEdgeConfigurationUpdate
-
-var TagResource = &sTagResource
-
-var TagStream = &sTagStream
-
-var UntagResource = &sUntagResource
-
-var UntagStream = &sUntagStream
-
-var UpdateDataRetention = &sUpdateDataRetention
-
-var UpdateImageGenerationConfiguration = &sUpdateImageGenerationConfiguration
-
-var UpdateMediaStorageConfiguration = &sUpdateMediaStorageConfiguration
-
-var UpdateNotificationConfiguration = &sUpdateNotificationConfiguration
-
-var UpdateSignalingChannel = &sUpdateSignalingChannel
-
-var UpdateStream = &sUpdateStream
-
-var UpdateStreamStorageConfiguration = &sUpdateStreamStorageConfiguration
-
-var _KinesisVideo_20170930 = &s_KinesisVideo_20170930
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var AccountChannelLimitExceededException = &sAccountChannelLimitExceededException
-var AccountChannelLimitExceededException_Message = &sAccountChannelLimitExceededException_Message
-
-var AccountStreamLimitExceededException = &sAccountStreamLimitExceededException
-var AccountStreamLimitExceededException_Message = &sAccountStreamLimitExceededException_Message
-
-var APIName = &sAPIName
-var APIName_PUT_MEDIA = &sAPIName_PUT_MEDIA
-var APIName_GET_MEDIA = &sAPIName_GET_MEDIA
-var APIName_LIST_FRAGMENTS = &sAPIName_LIST_FRAGMENTS
-var APIName_GET_MEDIA_FOR_FRAGMENT_LIST = &sAPIName_GET_MEDIA_FOR_FRAGMENT_LIST
-var APIName_GET_HLS_STREAMING_SESSION_URL = &sAPIName_GET_HLS_STREAMING_SESSION_URL
-var APIName_GET_DASH_STREAMING_SESSION_URL = &sAPIName_GET_DASH_STREAMING_SESSION_URL
-var APIName_GET_CLIP = &sAPIName_GET_CLIP
-var APIName_GET_IMAGES = &sAPIName_GET_IMAGES
-
-var ChannelInfo = &sChannelInfo
-var ChannelInfo_ChannelName = &sChannelInfo_ChannelName
-var ChannelInfo_ChannelARN = &sChannelInfo_ChannelARN
-var ChannelInfo_ChannelType = &sChannelInfo_ChannelType
-var ChannelInfo_ChannelStatus = &sChannelInfo_ChannelStatus
-var ChannelInfo_CreationTime = &sChannelInfo_CreationTime
-var ChannelInfo_SingleMasterConfiguration = &sChannelInfo_SingleMasterConfiguration
-var ChannelInfo_Version = &sChannelInfo_Version
-
-var _ChannelInfoList = &s_ChannelInfoList
-var _ChannelInfoList_member = &s_ChannelInfoList_member
-
-var _ChannelName = &s_ChannelName
-
-var ChannelNameCondition = &sChannelNameCondition
-var ChannelNameCondition_ComparisonOperator = &sChannelNameCondition_ComparisonOperator
-var ChannelNameCondition_ComparisonValue = &sChannelNameCondition_ComparisonValue
-
-var ChannelProtocol = &sChannelProtocol
-var ChannelProtocol_WSS = &sChannelProtocol_WSS
-var ChannelProtocol_HTTPS = &sChannelProtocol_HTTPS
-var ChannelProtocol_WEBRTC = &sChannelProtocol_WEBRTC
-
-var ChannelRole = &sChannelRole
-var ChannelRole_MASTER = &sChannelRole_MASTER
-var ChannelRole_VIEWER = &sChannelRole_VIEWER
-
-var ChannelType = &sChannelType
-var ChannelType_SINGLE_MASTER = &sChannelType_SINGLE_MASTER
-var ChannelType_FULL_MESH = &sChannelType_FULL_MESH
-
-var ClientLimitExceededException = &sClientLimitExceededException
-var ClientLimitExceededException_Message = &sClientLimitExceededException_Message
-
-var ComparisonOperator = &sComparisonOperator
-var ComparisonOperator_BEGINS_WITH = &sComparisonOperator_BEGINS_WITH
-
-var ConfigurationStatus = &sConfigurationStatus
-var ConfigurationStatus_ENABLED = &sConfigurationStatus_ENABLED
-var ConfigurationStatus_DISABLED = &sConfigurationStatus_DISABLED
-
-var _DataEndpoint = &s_DataEndpoint
-
-var _DataRetentionChangeInHours = &s_DataRetentionChangeInHours
-
-var _DataRetentionInHours = &s_DataRetentionInHours
-
-var DefaultStorageTier = &sDefaultStorageTier
-var DefaultStorageTier_HOT = &sDefaultStorageTier_HOT
-var DefaultStorageTier_WARM = &sDefaultStorageTier_WARM
-
-var _DeleteAfterUpload = &s_DeleteAfterUpload
-
-var DeletionConfig = &sDeletionConfig
-var DeletionConfig_EdgeRetentionInHours = &sDeletionConfig_EdgeRetentionInHours
-var DeletionConfig_LocalSizeConfig = &sDeletionConfig_LocalSizeConfig
-var DeletionConfig_DeleteAfterUpload = &sDeletionConfig_DeleteAfterUpload
-
-var _DestinationRegion = &s_DestinationRegion
-
-var _DestinationUri = &s_DestinationUri
-
-var _DeviceName = &s_DeviceName
-
-var DeviceStreamLimitExceededException = &sDeviceStreamLimitExceededException
-var DeviceStreamLimitExceededException_Message = &sDeviceStreamLimitExceededException_Message
-
-var _DurationInSeconds = &s_DurationInSeconds
-
-var EdgeAgentStatus = &sEdgeAgentStatus
-var EdgeAgentStatus_LastRecorderStatus = &sEdgeAgentStatus_LastRecorderStatus
-var EdgeAgentStatus_LastUploaderStatus = &sEdgeAgentStatus_LastUploaderStatus
-
-var EdgeConfig = &sEdgeConfig
-var EdgeConfig_HubDeviceArn = &sEdgeConfig_HubDeviceArn
-var EdgeConfig_RecorderConfig = &sEdgeConfig_RecorderConfig
-var EdgeConfig_UploaderConfig = &sEdgeConfig_UploaderConfig
-var EdgeConfig_DeletionConfig = &sEdgeConfig_DeletionConfig
-
-var _EdgeRetentionInHours = &s_EdgeRetentionInHours
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _FailedStatusDetails = &s_FailedStatusDetails
-
-var Format = &sFormat
-var Format_JPEG = &sFormat_JPEG
-var Format_PNG = &sFormat_PNG
-
-var _FormatConfig = &s_FormatConfig
-var _FormatConfig_key = &s_FormatConfig_key
-var _FormatConfig_value = &s_FormatConfig_value
-
-var FormatConfigKey = &sFormatConfigKey
-var FormatConfigKey_JPEGQuality = &sFormatConfigKey_JPEGQuality
-
-var _FormatConfigValue = &s_FormatConfigValue
-
-var _HeightPixels = &s_HeightPixels
-
-var _HubDeviceArn = &s_HubDeviceArn
-
-var ImageGenerationConfiguration = &sImageGenerationConfiguration
-var ImageGenerationConfiguration_Status = &sImageGenerationConfiguration_Status
-var ImageGenerationConfiguration_ImageSelectorType = &sImageGenerationConfiguration_ImageSelectorType
-var ImageGenerationConfiguration_DestinationConfig = &sImageGenerationConfiguration_DestinationConfig
-var ImageGenerationConfiguration_SamplingInterval = &sImageGenerationConfiguration_SamplingInterval
-var ImageGenerationConfiguration_Format = &sImageGenerationConfiguration_Format
-var ImageGenerationConfiguration_FormatConfig = &sImageGenerationConfiguration_FormatConfig
-var ImageGenerationConfiguration_WidthPixels = &sImageGenerationConfiguration_WidthPixels
-var ImageGenerationConfiguration_HeightPixels = &sImageGenerationConfiguration_HeightPixels
-
-var ImageGenerationDestinationConfig = &sImageGenerationDestinationConfig
-var ImageGenerationDestinationConfig_Uri = &sImageGenerationDestinationConfig_Uri
-var ImageGenerationDestinationConfig_DestinationRegion = &sImageGenerationDestinationConfig_DestinationRegion
-
-var ImageSelectorType = &sImageSelectorType
-var ImageSelectorType_SERVER_TIMESTAMP = &sImageSelectorType_SERVER_TIMESTAMP
-var ImageSelectorType_PRODUCER_TIMESTAMP = &sImageSelectorType_PRODUCER_TIMESTAMP
-
-var InvalidArgumentException = &sInvalidArgumentException
-var InvalidArgumentException_Message = &sInvalidArgumentException_Message
-
-var InvalidDeviceException = &sInvalidDeviceException
-var InvalidDeviceException_Message = &sInvalidDeviceException_Message
-
-var InvalidResourceFormatException = &sInvalidResourceFormatException
-var InvalidResourceFormatException_Message = &sInvalidResourceFormatException_Message
-
-var _JobStatusDetails = &s_JobStatusDetails
-
-var _KmsKeyId = &s_KmsKeyId
-
-var LastRecorderStatus = &sLastRecorderStatus
-var LastRecorderStatus_JobStatusDetails = &sLastRecorderStatus_JobStatusDetails
-var LastRecorderStatus_LastCollectedTime = &sLastRecorderStatus_LastCollectedTime
-var LastRecorderStatus_LastUpdatedTime = &sLastRecorderStatus_LastUpdatedTime
-var LastRecorderStatus_RecorderStatus = &sLastRecorderStatus_RecorderStatus
-
-var LastUploaderStatus = &sLastUploaderStatus
-var LastUploaderStatus_JobStatusDetails = &sLastUploaderStatus_JobStatusDetails
-var LastUploaderStatus_LastCollectedTime = &sLastUploaderStatus_LastCollectedTime
-var LastUploaderStatus_LastUpdatedTime = &sLastUploaderStatus_LastUpdatedTime
-var LastUploaderStatus_UploaderStatus = &sLastUploaderStatus_UploaderStatus
-
-var ListEdgeAgentConfigurationsEdgeConfig = &sListEdgeAgentConfigurationsEdgeConfig
-var ListEdgeAgentConfigurationsEdgeConfig_StreamName = &sListEdgeAgentConfigurationsEdgeConfig_StreamName
-var ListEdgeAgentConfigurationsEdgeConfig_StreamARN = &sListEdgeAgentConfigurationsEdgeConfig_StreamARN
-var ListEdgeAgentConfigurationsEdgeConfig_CreationTime = &sListEdgeAgentConfigurationsEdgeConfig_CreationTime
-var ListEdgeAgentConfigurationsEdgeConfig_LastUpdatedTime = &sListEdgeAgentConfigurationsEdgeConfig_LastUpdatedTime
-var ListEdgeAgentConfigurationsEdgeConfig_SyncStatus = &sListEdgeAgentConfigurationsEdgeConfig_SyncStatus
-var ListEdgeAgentConfigurationsEdgeConfig_FailedStatusDetails = &sListEdgeAgentConfigurationsEdgeConfig_FailedStatusDetails
-var ListEdgeAgentConfigurationsEdgeConfig_EdgeConfig = &sListEdgeAgentConfigurationsEdgeConfig_EdgeConfig
-
-var _ListEdgeAgentConfigurationsEdgeConfigList = &s_ListEdgeAgentConfigurationsEdgeConfigList
-var _ListEdgeAgentConfigurationsEdgeConfigList_member = &s_ListEdgeAgentConfigurationsEdgeConfigList_member
-
-var _ListEdgeAgentConfigurationsInputLimit = &s_ListEdgeAgentConfigurationsInputLimit
-
-var _ListOfProtocols = &s_ListOfProtocols
-var _ListOfProtocols_member = &s_ListOfProtocols_member
-
-var _ListStreamsInputLimit = &s_ListStreamsInputLimit
-
-var LocalSizeConfig = &sLocalSizeConfig
-var LocalSizeConfig_MaxLocalMediaSizeInMB = &sLocalSizeConfig_MaxLocalMediaSizeInMB
-var LocalSizeConfig_StrategyOnFullSize = &sLocalSizeConfig_StrategyOnFullSize
-
-var _MappedResourceConfigurationList = &s_MappedResourceConfigurationList
-var _MappedResourceConfigurationList_member = &s_MappedResourceConfigurationList_member
-
-var MappedResourceConfigurationListItem = &sMappedResourceConfigurationListItem
-var MappedResourceConfigurationListItem_Type = &sMappedResourceConfigurationListItem_Type
-var MappedResourceConfigurationListItem_ARN = &sMappedResourceConfigurationListItem_ARN
-
-var _MappedResourceConfigurationListLimit = &s_MappedResourceConfigurationListLimit
-
-var _MaxLocalMediaSizeInMB = &s_MaxLocalMediaSizeInMB
-
-var MediaSourceConfig = &sMediaSourceConfig
-var MediaSourceConfig_MediaUriSecretArn = &sMediaSourceConfig_MediaUriSecretArn
-var MediaSourceConfig_MediaUriType = &sMediaSourceConfig_MediaUriType
-
-var MediaStorageConfiguration = &sMediaStorageConfiguration
-var MediaStorageConfiguration_StreamARN = &sMediaStorageConfiguration_StreamARN
-var MediaStorageConfiguration_Status = &sMediaStorageConfiguration_Status
-
-var MediaStorageConfigurationStatus = &sMediaStorageConfigurationStatus
-var MediaStorageConfigurationStatus_ENABLED = &sMediaStorageConfigurationStatus_ENABLED
-var MediaStorageConfigurationStatus_DISABLED = &sMediaStorageConfigurationStatus_DISABLED
-
-var _MediaType = &s_MediaType
-
-var _MediaUriSecretArn = &s_MediaUriSecretArn
-
-var MediaUriType = &sMediaUriType
-var MediaUriType_RTSP_URI = &sMediaUriType_RTSP_URI
-var MediaUriType_FILE_URI = &sMediaUriType_FILE_URI
-
-var _MessageTtlSeconds = &s_MessageTtlSeconds
-
-var _NextToken = &s_NextToken
-
-var NoDataRetentionException = &sNoDataRetentionException
-var NoDataRetentionException_Message = &sNoDataRetentionException_Message
-
-var NotAuthorizedException = &sNotAuthorizedException
-var NotAuthorizedException_Message = &sNotAuthorizedException_Message
-
-var NotificationConfiguration = &sNotificationConfiguration
-var NotificationConfiguration_Status = &sNotificationConfiguration_Status
-var NotificationConfiguration_DestinationConfig = &sNotificationConfiguration_DestinationConfig
-
-var NotificationDestinationConfig = &sNotificationDestinationConfig
-var NotificationDestinationConfig_Uri = &sNotificationDestinationConfig_Uri
-
-var RecorderConfig = &sRecorderConfig
-var RecorderConfig_MediaSourceConfig = &sRecorderConfig_MediaSourceConfig
-var RecorderConfig_ScheduleConfig = &sRecorderConfig_ScheduleConfig
-
-var RecorderStatus = &sRecorderStatus
-var RecorderStatus_SUCCESS = &sRecorderStatus_SUCCESS
-var RecorderStatus_USER_ERROR = &sRecorderStatus_USER_ERROR
-var RecorderStatus_SYSTEM_ERROR = &sRecorderStatus_SYSTEM_ERROR
-
-var _ResourceARN = &s_ResourceARN
-
-var _ResourceEndpoint = &s_ResourceEndpoint
-
-var _ResourceEndpointList = &s_ResourceEndpointList
-var _ResourceEndpointList_member = &s_ResourceEndpointList_member
-
-var ResourceEndpointListItem = &sResourceEndpointListItem
-var ResourceEndpointListItem_Protocol = &sResourceEndpointListItem_Protocol
-var ResourceEndpointListItem_ResourceEndpoint = &sResourceEndpointListItem_ResourceEndpoint
-
-var ResourceInUseException = &sResourceInUseException
-var ResourceInUseException_Message = &sResourceInUseException_Message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _ResourceTags = &s_ResourceTags
-var _ResourceTags_key = &s_ResourceTags_key
-var _ResourceTags_value = &s_ResourceTags_value
-
-var _SamplingInterval = &s_SamplingInterval
-
-var ScheduleConfig = &sScheduleConfig
-var ScheduleConfig_ScheduleExpression = &sScheduleConfig_ScheduleExpression
-var ScheduleConfig_DurationInSeconds = &sScheduleConfig_DurationInSeconds
-
-var _ScheduleExpression = &s_ScheduleExpression
-
-var SingleMasterChannelEndpointConfiguration = &sSingleMasterChannelEndpointConfiguration
-var SingleMasterChannelEndpointConfiguration_Protocols = &sSingleMasterChannelEndpointConfiguration_Protocols
-var SingleMasterChannelEndpointConfiguration_Role = &sSingleMasterChannelEndpointConfiguration_Role
-
-var SingleMasterConfiguration = &sSingleMasterConfiguration
-var SingleMasterConfiguration_MessageTtlSeconds = &sSingleMasterConfiguration_MessageTtlSeconds
-
-var Status = &sStatus
-var Status_CREATING = &sStatus_CREATING
-var Status_ACTIVE = &sStatus_ACTIVE
-var Status_UPDATING = &sStatus_UPDATING
-var Status_DELETING = &sStatus_DELETING
-
-var StrategyOnFullSize = &sStrategyOnFullSize
-var StrategyOnFullSize_DELETE_OLDEST_MEDIA = &sStrategyOnFullSize_DELETE_OLDEST_MEDIA
-var StrategyOnFullSize_DENY_NEW_MEDIA = &sStrategyOnFullSize_DENY_NEW_MEDIA
-
-var StreamEdgeConfigurationNotFoundException = &sStreamEdgeConfigurationNotFoundException
-var StreamEdgeConfigurationNotFoundException_Message = &sStreamEdgeConfigurationNotFoundException_Message
-
-var StreamInfo = &sStreamInfo
-var StreamInfo_DeviceName = &sStreamInfo_DeviceName
-var StreamInfo_StreamName = &sStreamInfo_StreamName
-var StreamInfo_StreamARN = &sStreamInfo_StreamARN
-var StreamInfo_MediaType = &sStreamInfo_MediaType
-var StreamInfo_KmsKeyId = &sStreamInfo_KmsKeyId
-var StreamInfo_Version = &sStreamInfo_Version
-var StreamInfo_Status = &sStreamInfo_Status
-var StreamInfo_CreationTime = &sStreamInfo_CreationTime
-var StreamInfo_DataRetentionInHours = &sStreamInfo_DataRetentionInHours
-
-var _StreamInfoList = &s_StreamInfoList
-var _StreamInfoList_member = &s_StreamInfoList_member
-
-var _StreamName = &s_StreamName
-
-var StreamNameCondition = &sStreamNameCondition
-var StreamNameCondition_ComparisonOperator = &sStreamNameCondition_ComparisonOperator
-var StreamNameCondition_ComparisonValue = &sStreamNameCondition_ComparisonValue
-
-var StreamStorageConfiguration = &sStreamStorageConfiguration
-var StreamStorageConfiguration_DefaultStorageTier = &sStreamStorageConfiguration_DefaultStorageTier
-
-var SyncStatus = &sSyncStatus
-var SyncStatus_SYNCING = &sSyncStatus_SYNCING
-var SyncStatus_ACKNOWLEDGED = &sSyncStatus_ACKNOWLEDGED
-var SyncStatus_IN_SYNC = &sSyncStatus_IN_SYNC
-var SyncStatus_SYNC_FAILED = &sSyncStatus_SYNC_FAILED
-var SyncStatus_DELETING = &sSyncStatus_DELETING
-var SyncStatus_DELETE_FAILED = &sSyncStatus_DELETE_FAILED
-var SyncStatus_DELETING_ACKNOWLEDGED = &sSyncStatus_DELETING_ACKNOWLEDGED
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagOnCreateList = &s_TagOnCreateList
-var _TagOnCreateList_member = &s_TagOnCreateList_member
-
-var TagsPerResourceExceededLimitException = &sTagsPerResourceExceededLimitException
-var TagsPerResourceExceededLimitException_Message = &sTagsPerResourceExceededLimitException_Message
-
-var _TagValue = &s_TagValue
-
-var _Timestamp = &s_Timestamp
-
-var _Type = &s_Type
-
-var UpdateDataRetentionOperation = &sUpdateDataRetentionOperation
-var UpdateDataRetentionOperation_INCREASE_DATA_RETENTION = &sUpdateDataRetentionOperation_INCREASE_DATA_RETENTION
-var UpdateDataRetentionOperation_DECREASE_DATA_RETENTION = &sUpdateDataRetentionOperation_DECREASE_DATA_RETENTION
-
-var UploaderConfig = &sUploaderConfig
-var UploaderConfig_ScheduleConfig = &sUploaderConfig_ScheduleConfig
-
-var UploaderStatus = &sUploaderStatus
-var UploaderStatus_SUCCESS = &sUploaderStatus_SUCCESS
-var UploaderStatus_USER_ERROR = &sUploaderStatus_USER_ERROR
-var UploaderStatus_SYSTEM_ERROR = &sUploaderStatus_SYSTEM_ERROR
-
-var _Version = &s_Version
-
-var VersionMismatchException = &sVersionMismatchException
-var VersionMismatchException_Message = &sVersionMismatchException_Message
-
-var _WidthPixels = &s_WidthPixels
-
-var CreateSignalingChannelInput = &sCreateSignalingChannelInput
-var CreateSignalingChannelInput_ChannelName = &sCreateSignalingChannelInput_ChannelName
-var CreateSignalingChannelInput_ChannelType = &sCreateSignalingChannelInput_ChannelType
-var CreateSignalingChannelInput_SingleMasterConfiguration = &sCreateSignalingChannelInput_SingleMasterConfiguration
-var CreateSignalingChannelInput_Tags = &sCreateSignalingChannelInput_Tags
-
-var CreateSignalingChannelOutput = &sCreateSignalingChannelOutput
-var CreateSignalingChannelOutput_ChannelARN = &sCreateSignalingChannelOutput_ChannelARN
-
-var CreateStreamInput = &sCreateStreamInput
-var CreateStreamInput_DeviceName = &sCreateStreamInput_DeviceName
-var CreateStreamInput_StreamName = &sCreateStreamInput_StreamName
-var CreateStreamInput_MediaType = &sCreateStreamInput_MediaType
-var CreateStreamInput_KmsKeyId = &sCreateStreamInput_KmsKeyId
-var CreateStreamInput_DataRetentionInHours = &sCreateStreamInput_DataRetentionInHours
-var CreateStreamInput_Tags = &sCreateStreamInput_Tags
-var CreateStreamInput_StreamStorageConfiguration = &sCreateStreamInput_StreamStorageConfiguration
-
-var CreateStreamOutput = &sCreateStreamOutput
-var CreateStreamOutput_StreamARN = &sCreateStreamOutput_StreamARN
-
-var DeleteEdgeConfigurationInput = &sDeleteEdgeConfigurationInput
-var DeleteEdgeConfigurationInput_StreamName = &sDeleteEdgeConfigurationInput_StreamName
-var DeleteEdgeConfigurationInput_StreamARN = &sDeleteEdgeConfigurationInput_StreamARN
-
-var DeleteEdgeConfigurationOutput = &sDeleteEdgeConfigurationOutput
-
-var DeleteSignalingChannelInput = &sDeleteSignalingChannelInput
-var DeleteSignalingChannelInput_ChannelARN = &sDeleteSignalingChannelInput_ChannelARN
-var DeleteSignalingChannelInput_CurrentVersion = &sDeleteSignalingChannelInput_CurrentVersion
-
-var DeleteSignalingChannelOutput = &sDeleteSignalingChannelOutput
-
-var DeleteStreamInput = &sDeleteStreamInput
-var DeleteStreamInput_StreamARN = &sDeleteStreamInput_StreamARN
-var DeleteStreamInput_CurrentVersion = &sDeleteStreamInput_CurrentVersion
-
-var DeleteStreamOutput = &sDeleteStreamOutput
-
-var DescribeEdgeConfigurationInput = &sDescribeEdgeConfigurationInput
-var DescribeEdgeConfigurationInput_StreamName = &sDescribeEdgeConfigurationInput_StreamName
-var DescribeEdgeConfigurationInput_StreamARN = &sDescribeEdgeConfigurationInput_StreamARN
-
-var DescribeEdgeConfigurationOutput = &sDescribeEdgeConfigurationOutput
-var DescribeEdgeConfigurationOutput_StreamName = &sDescribeEdgeConfigurationOutput_StreamName
-var DescribeEdgeConfigurationOutput_StreamARN = &sDescribeEdgeConfigurationOutput_StreamARN
-var DescribeEdgeConfigurationOutput_CreationTime = &sDescribeEdgeConfigurationOutput_CreationTime
-var DescribeEdgeConfigurationOutput_LastUpdatedTime = &sDescribeEdgeConfigurationOutput_LastUpdatedTime
-var DescribeEdgeConfigurationOutput_SyncStatus = &sDescribeEdgeConfigurationOutput_SyncStatus
-var DescribeEdgeConfigurationOutput_FailedStatusDetails = &sDescribeEdgeConfigurationOutput_FailedStatusDetails
-var DescribeEdgeConfigurationOutput_EdgeConfig = &sDescribeEdgeConfigurationOutput_EdgeConfig
-var DescribeEdgeConfigurationOutput_EdgeAgentStatus = &sDescribeEdgeConfigurationOutput_EdgeAgentStatus
-
-var DescribeImageGenerationConfigurationInput = &sDescribeImageGenerationConfigurationInput
-var DescribeImageGenerationConfigurationInput_StreamName = &sDescribeImageGenerationConfigurationInput_StreamName
-var DescribeImageGenerationConfigurationInput_StreamARN = &sDescribeImageGenerationConfigurationInput_StreamARN
-
-var DescribeImageGenerationConfigurationOutput = &sDescribeImageGenerationConfigurationOutput
-var DescribeImageGenerationConfigurationOutput_ImageGenerationConfiguration = &sDescribeImageGenerationConfigurationOutput_ImageGenerationConfiguration
-
-var DescribeMappedResourceConfigurationInput = &sDescribeMappedResourceConfigurationInput
-var DescribeMappedResourceConfigurationInput_StreamName = &sDescribeMappedResourceConfigurationInput_StreamName
-var DescribeMappedResourceConfigurationInput_StreamARN = &sDescribeMappedResourceConfigurationInput_StreamARN
-var DescribeMappedResourceConfigurationInput_MaxResults = &sDescribeMappedResourceConfigurationInput_MaxResults
-var DescribeMappedResourceConfigurationInput_NextToken = &sDescribeMappedResourceConfigurationInput_NextToken
-
-var DescribeMappedResourceConfigurationOutput = &sDescribeMappedResourceConfigurationOutput
-var DescribeMappedResourceConfigurationOutput_MappedResourceConfigurationList = &sDescribeMappedResourceConfigurationOutput_MappedResourceConfigurationList
-var DescribeMappedResourceConfigurationOutput_NextToken = &sDescribeMappedResourceConfigurationOutput_NextToken
-
-var DescribeMediaStorageConfigurationInput = &sDescribeMediaStorageConfigurationInput
-var DescribeMediaStorageConfigurationInput_ChannelName = &sDescribeMediaStorageConfigurationInput_ChannelName
-var DescribeMediaStorageConfigurationInput_ChannelARN = &sDescribeMediaStorageConfigurationInput_ChannelARN
-
-var DescribeMediaStorageConfigurationOutput = &sDescribeMediaStorageConfigurationOutput
-var DescribeMediaStorageConfigurationOutput_MediaStorageConfiguration = &sDescribeMediaStorageConfigurationOutput_MediaStorageConfiguration
-
-var DescribeNotificationConfigurationInput = &sDescribeNotificationConfigurationInput
-var DescribeNotificationConfigurationInput_StreamName = &sDescribeNotificationConfigurationInput_StreamName
-var DescribeNotificationConfigurationInput_StreamARN = &sDescribeNotificationConfigurationInput_StreamARN
-
-var DescribeNotificationConfigurationOutput = &sDescribeNotificationConfigurationOutput
-var DescribeNotificationConfigurationOutput_NotificationConfiguration = &sDescribeNotificationConfigurationOutput_NotificationConfiguration
-
-var DescribeSignalingChannelInput = &sDescribeSignalingChannelInput
-var DescribeSignalingChannelInput_ChannelName = &sDescribeSignalingChannelInput_ChannelName
-var DescribeSignalingChannelInput_ChannelARN = &sDescribeSignalingChannelInput_ChannelARN
-
-var DescribeSignalingChannelOutput = &sDescribeSignalingChannelOutput
-var DescribeSignalingChannelOutput_ChannelInfo = &sDescribeSignalingChannelOutput_ChannelInfo
-
-var DescribeStreamInput = &sDescribeStreamInput
-var DescribeStreamInput_StreamName = &sDescribeStreamInput_StreamName
-var DescribeStreamInput_StreamARN = &sDescribeStreamInput_StreamARN
-
-var DescribeStreamOutput = &sDescribeStreamOutput
-var DescribeStreamOutput_StreamInfo = &sDescribeStreamOutput_StreamInfo
-
-var DescribeStreamStorageConfigurationInput = &sDescribeStreamStorageConfigurationInput
-var DescribeStreamStorageConfigurationInput_StreamName = &sDescribeStreamStorageConfigurationInput_StreamName
-var DescribeStreamStorageConfigurationInput_StreamARN = &sDescribeStreamStorageConfigurationInput_StreamARN
-
-var DescribeStreamStorageConfigurationOutput = &sDescribeStreamStorageConfigurationOutput
-var DescribeStreamStorageConfigurationOutput_StreamName = &sDescribeStreamStorageConfigurationOutput_StreamName
-var DescribeStreamStorageConfigurationOutput_StreamARN = &sDescribeStreamStorageConfigurationOutput_StreamARN
-var DescribeStreamStorageConfigurationOutput_StreamStorageConfiguration = &sDescribeStreamStorageConfigurationOutput_StreamStorageConfiguration
-
-var GetDataEndpointInput = &sGetDataEndpointInput
-var GetDataEndpointInput_StreamName = &sGetDataEndpointInput_StreamName
-var GetDataEndpointInput_StreamARN = &sGetDataEndpointInput_StreamARN
-var GetDataEndpointInput_APIName = &sGetDataEndpointInput_APIName
-
-var GetDataEndpointOutput = &sGetDataEndpointOutput
-var GetDataEndpointOutput_DataEndpoint = &sGetDataEndpointOutput_DataEndpoint
-
-var GetSignalingChannelEndpointInput = &sGetSignalingChannelEndpointInput
-var GetSignalingChannelEndpointInput_ChannelARN = &sGetSignalingChannelEndpointInput_ChannelARN
-var GetSignalingChannelEndpointInput_SingleMasterChannelEndpointConfiguration = &sGetSignalingChannelEndpointInput_SingleMasterChannelEndpointConfiguration
-
-var GetSignalingChannelEndpointOutput = &sGetSignalingChannelEndpointOutput
-var GetSignalingChannelEndpointOutput_ResourceEndpointList = &sGetSignalingChannelEndpointOutput_ResourceEndpointList
-
-var ListEdgeAgentConfigurationsInput = &sListEdgeAgentConfigurationsInput
-var ListEdgeAgentConfigurationsInput_HubDeviceArn = &sListEdgeAgentConfigurationsInput_HubDeviceArn
-var ListEdgeAgentConfigurationsInput_MaxResults = &sListEdgeAgentConfigurationsInput_MaxResults
-var ListEdgeAgentConfigurationsInput_NextToken = &sListEdgeAgentConfigurationsInput_NextToken
-
-var ListEdgeAgentConfigurationsOutput = &sListEdgeAgentConfigurationsOutput
-var ListEdgeAgentConfigurationsOutput_EdgeConfigs = &sListEdgeAgentConfigurationsOutput_EdgeConfigs
-var ListEdgeAgentConfigurationsOutput_NextToken = &sListEdgeAgentConfigurationsOutput_NextToken
-
-var ListSignalingChannelsInput = &sListSignalingChannelsInput
-var ListSignalingChannelsInput_MaxResults = &sListSignalingChannelsInput_MaxResults
-var ListSignalingChannelsInput_NextToken = &sListSignalingChannelsInput_NextToken
-var ListSignalingChannelsInput_ChannelNameCondition = &sListSignalingChannelsInput_ChannelNameCondition
-
-var ListSignalingChannelsOutput = &sListSignalingChannelsOutput
-var ListSignalingChannelsOutput_ChannelInfoList = &sListSignalingChannelsOutput_ChannelInfoList
-var ListSignalingChannelsOutput_NextToken = &sListSignalingChannelsOutput_NextToken
-
-var ListStreamsInput = &sListStreamsInput
-var ListStreamsInput_MaxResults = &sListStreamsInput_MaxResults
-var ListStreamsInput_NextToken = &sListStreamsInput_NextToken
-var ListStreamsInput_StreamNameCondition = &sListStreamsInput_StreamNameCondition
-
-var ListStreamsOutput = &sListStreamsOutput
-var ListStreamsOutput_StreamInfoList = &sListStreamsOutput_StreamInfoList
-var ListStreamsOutput_NextToken = &sListStreamsOutput_NextToken
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_NextToken = &sListTagsForResourceInput_NextToken
-var ListTagsForResourceInput_ResourceARN = &sListTagsForResourceInput_ResourceARN
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_NextToken = &sListTagsForResourceOutput_NextToken
-var ListTagsForResourceOutput_Tags = &sListTagsForResourceOutput_Tags
-
-var ListTagsForStreamInput = &sListTagsForStreamInput
-var ListTagsForStreamInput_NextToken = &sListTagsForStreamInput_NextToken
-var ListTagsForStreamInput_StreamARN = &sListTagsForStreamInput_StreamARN
-var ListTagsForStreamInput_StreamName = &sListTagsForStreamInput_StreamName
-
-var ListTagsForStreamOutput = &sListTagsForStreamOutput
-var ListTagsForStreamOutput_NextToken = &sListTagsForStreamOutput_NextToken
-var ListTagsForStreamOutput_Tags = &sListTagsForStreamOutput_Tags
-
-var StartEdgeConfigurationUpdateInput = &sStartEdgeConfigurationUpdateInput
-var StartEdgeConfigurationUpdateInput_StreamName = &sStartEdgeConfigurationUpdateInput_StreamName
-var StartEdgeConfigurationUpdateInput_StreamARN = &sStartEdgeConfigurationUpdateInput_StreamARN
-var StartEdgeConfigurationUpdateInput_EdgeConfig = &sStartEdgeConfigurationUpdateInput_EdgeConfig
-
-var StartEdgeConfigurationUpdateOutput = &sStartEdgeConfigurationUpdateOutput
-var StartEdgeConfigurationUpdateOutput_StreamName = &sStartEdgeConfigurationUpdateOutput_StreamName
-var StartEdgeConfigurationUpdateOutput_StreamARN = &sStartEdgeConfigurationUpdateOutput_StreamARN
-var StartEdgeConfigurationUpdateOutput_CreationTime = &sStartEdgeConfigurationUpdateOutput_CreationTime
-var StartEdgeConfigurationUpdateOutput_LastUpdatedTime = &sStartEdgeConfigurationUpdateOutput_LastUpdatedTime
-var StartEdgeConfigurationUpdateOutput_SyncStatus = &sStartEdgeConfigurationUpdateOutput_SyncStatus
-var StartEdgeConfigurationUpdateOutput_FailedStatusDetails = &sStartEdgeConfigurationUpdateOutput_FailedStatusDetails
-var StartEdgeConfigurationUpdateOutput_EdgeConfig = &sStartEdgeConfigurationUpdateOutput_EdgeConfig
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_ResourceARN = &sTagResourceInput_ResourceARN
-var TagResourceInput_Tags = &sTagResourceInput_Tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var TagStreamInput = &sTagStreamInput
-var TagStreamInput_StreamARN = &sTagStreamInput_StreamARN
-var TagStreamInput_StreamName = &sTagStreamInput_StreamName
-var TagStreamInput_Tags = &sTagStreamInput_Tags
-
-var TagStreamOutput = &sTagStreamOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_ResourceARN = &sUntagResourceInput_ResourceARN
-var UntagResourceInput_TagKeyList = &sUntagResourceInput_TagKeyList
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var UntagStreamInput = &sUntagStreamInput
-var UntagStreamInput_StreamARN = &sUntagStreamInput_StreamARN
-var UntagStreamInput_StreamName = &sUntagStreamInput_StreamName
-var UntagStreamInput_TagKeyList = &sUntagStreamInput_TagKeyList
-
-var UntagStreamOutput = &sUntagStreamOutput
-
-var UpdateDataRetentionInput = &sUpdateDataRetentionInput
-var UpdateDataRetentionInput_StreamName = &sUpdateDataRetentionInput_StreamName
-var UpdateDataRetentionInput_StreamARN = &sUpdateDataRetentionInput_StreamARN
-var UpdateDataRetentionInput_CurrentVersion = &sUpdateDataRetentionInput_CurrentVersion
-var UpdateDataRetentionInput_Operation = &sUpdateDataRetentionInput_Operation
-var UpdateDataRetentionInput_DataRetentionChangeInHours = &sUpdateDataRetentionInput_DataRetentionChangeInHours
-
-var UpdateDataRetentionOutput = &sUpdateDataRetentionOutput
-
-var UpdateImageGenerationConfigurationInput = &sUpdateImageGenerationConfigurationInput
-var UpdateImageGenerationConfigurationInput_StreamName = &sUpdateImageGenerationConfigurationInput_StreamName
-var UpdateImageGenerationConfigurationInput_StreamARN = &sUpdateImageGenerationConfigurationInput_StreamARN
-var UpdateImageGenerationConfigurationInput_ImageGenerationConfiguration = &sUpdateImageGenerationConfigurationInput_ImageGenerationConfiguration
-
-var UpdateImageGenerationConfigurationOutput = &sUpdateImageGenerationConfigurationOutput
-
-var UpdateMediaStorageConfigurationInput = &sUpdateMediaStorageConfigurationInput
-var UpdateMediaStorageConfigurationInput_ChannelARN = &sUpdateMediaStorageConfigurationInput_ChannelARN
-var UpdateMediaStorageConfigurationInput_MediaStorageConfiguration = &sUpdateMediaStorageConfigurationInput_MediaStorageConfiguration
-
-var UpdateMediaStorageConfigurationOutput = &sUpdateMediaStorageConfigurationOutput
-
-var UpdateNotificationConfigurationInput = &sUpdateNotificationConfigurationInput
-var UpdateNotificationConfigurationInput_StreamName = &sUpdateNotificationConfigurationInput_StreamName
-var UpdateNotificationConfigurationInput_StreamARN = &sUpdateNotificationConfigurationInput_StreamARN
-var UpdateNotificationConfigurationInput_NotificationConfiguration = &sUpdateNotificationConfigurationInput_NotificationConfiguration
-
-var UpdateNotificationConfigurationOutput = &sUpdateNotificationConfigurationOutput
-
-var UpdateSignalingChannelInput = &sUpdateSignalingChannelInput
-var UpdateSignalingChannelInput_ChannelARN = &sUpdateSignalingChannelInput_ChannelARN
-var UpdateSignalingChannelInput_CurrentVersion = &sUpdateSignalingChannelInput_CurrentVersion
-var UpdateSignalingChannelInput_SingleMasterConfiguration = &sUpdateSignalingChannelInput_SingleMasterConfiguration
-
-var UpdateSignalingChannelOutput = &sUpdateSignalingChannelOutput
-
-var UpdateStreamInput = &sUpdateStreamInput
-var UpdateStreamInput_StreamName = &sUpdateStreamInput_StreamName
-var UpdateStreamInput_StreamARN = &sUpdateStreamInput_StreamARN
-var UpdateStreamInput_CurrentVersion = &sUpdateStreamInput_CurrentVersion
-var UpdateStreamInput_DeviceName = &sUpdateStreamInput_DeviceName
-var UpdateStreamInput_MediaType = &sUpdateStreamInput_MediaType
-
-var UpdateStreamOutput = &sUpdateStreamOutput
-
-var UpdateStreamStorageConfigurationInput = &sUpdateStreamStorageConfigurationInput
-var UpdateStreamStorageConfigurationInput_StreamName = &sUpdateStreamStorageConfigurationInput_StreamName
-var UpdateStreamStorageConfigurationInput_StreamARN = &sUpdateStreamStorageConfigurationInput_StreamARN
-var UpdateStreamStorageConfigurationInput_CurrentVersion = &sUpdateStreamStorageConfigurationInput_CurrentVersion
-var UpdateStreamStorageConfigurationInput_StreamStorageConfiguration = &sUpdateStreamStorageConfigurationInput_StreamStorageConfiguration
-
-var UpdateStreamStorageConfigurationOutput = &sUpdateStreamStorageConfigurationOutput
-
-var KinesisVideo_20170930 = &smithy.ServiceSchema{Schema: &s_KinesisVideo_20170930, Version: "2017-09-30"}
+var shUgz = s(&ihUgz, nil, &t1, kO, &ehUgz)
+var sue3k = s(&iue3k, nil, &t2, kO, &eue3k)
+var sVhjE = s(&iVhjE, nil, &t3, kO, &eVhjE)
+var s0egf = s(&i0egf, nil, &t4, kO, &e0egf)
+var srGPk = s(&irGPk, nil, &t5, kO, &erGPk)
+var siRbU = s(&iiRbU, nil, &t6, kO, &eiRbU)
+var sDplK = s(&iDplK, nil, &t7, kO, &eDplK)
+var sCbuD = s(&iCbuD, nil, &t8, kO, &eCbuD)
+var sZsSB = s(&iZsSB, nil, &t9, kO, &eZsSB)
+var sl629 = s(&il629, nil, &t10, kO, &el629)
+var sut0K = s(&iut0K, nil, &t11, kO, &eut0K)
+var sxELc = s(&ixELc, nil, &t12, kO, &exELc)
+var saSy2 = s(&iaSy2, nil, &t13, kO, &eaSy2)
+var szBW4 = s(&izBW4, nil, &t14, kO, &ezBW4)
+var sMu3r = s(&iMu3r, nil, &t15, kO, &eMu3r)
+var siZaX = s(&iiZaX, nil, &t16, kO, &eiZaX)
+var sfxyE = s(&ifxyE, nil, &t17, kO, &efxyE)
+var sgfaK = s(&igfaK, nil, &t18, kO, &egfaK)
+var sM9Sf = s(&iM9Sf, nil, &t19, kO, &eM9Sf)
+var sPnUY = s(&iPnUY, nil, &t20, kO, &ePnUY)
+var sI4BD = s(&iI4BD, nil, &t21, kO, &eI4BD)
+var sTF9d = s(&iTF9d, nil, &t22, kO, &eTF9d)
+var sFqOn = s(&iFqOn, nil, &t23, kO, &eFqOn)
+var sdZFM = s(&idZFM, nil, &t24, kO, &edZFM)
+var s5Xr5 = s(&i5Xr5, nil, &t25, kO, &e5Xr5)
+var sb2hU = s(&ib2hU, nil, &t26, kO, &eb2hU)
+var sykh2 = s(&iykh2, nil, &t27, kO, &eykh2)
+var sNQqT = s(&iNQqT, nil, &t28, kO, &eNQqT)
+var skgkQ = s(&ikgkQ, nil, &t29, kO, &ekgkQ)
+var spoz6 = s(&ipoz6, nil, &t30, kO, &epoz6)
+var sFwLV = s(&iFwLV, nil, &t31, kO, &eFwLV)
+var swnEx = s(&iwnEx, nil, &t32, kO, &ewnEx)
+var sK8ZJ = s(&iK8ZJ, nil, &t33, kV, &eK8ZJ)
+var srhKV = s(&irhKV, &mrhKV, &t34, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var sdxPM = s(&idxPM, &mdxPM, &t35, kT, &edxPM)
+var sDQnd = f("Message", &iuPT3, nil, nil, ks, &eDQnd)
+var sq94c = s(&iq94c, &mq94c, &t35, kT, &eq94c)
+var siOYO = f("Message", &iuPT3, nil, nil, ks, &eiOYO)
+var sN5gW = s(&iN5gW, &mN5gW, nil, ke, &eN5gW)
+var sAGiU = f("PUT_MEDIA", &pUnit, nil, nil, kT, &eAGiU)
+var s9w4I = f("GET_MEDIA", &pUnit, nil, nil, kT, &e9w4I)
+var sNvdm = f("LIST_FRAGMENTS", &pUnit, nil, nil, kT, &eNvdm)
+var stmVz = f("GET_MEDIA_FOR_FRAGMENT_LIST", &pUnit, nil, nil, kT, &etmVz)
+var sCE1c = f("GET_HLS_STREAMING_SESSION_URL", &pUnit, nil, nil, kT, &eCE1c)
+var sq9iM = f("GET_DASH_STREAMING_SESSION_URL", &pUnit, nil, nil, kT, &eq9iM)
+var s2wmD = f("GET_CLIP", &pUnit, nil, nil, kT, &e2wmD)
+var sPj7Z = f("GET_IMAGES", &pUnit, nil, nil, kT, &ePj7Z)
+var sSLqU = s(&iSLqU, &mSLqU, nil, kT, &eSLqU)
+var sZm5r = f("ChannelName", &iOosH, nil, nil, ks, &eZm5r)
+var sXOkx = f("ChannelARN", &iOvvl, nil, nil, ks, &eXOkx)
+var sxqEy = f("ChannelType", &iQCGo, &mQCGo, nil, ke, &exqEy)
+var spgN9 = f("ChannelStatus", &ic8Ol, &mc8Ol, nil, ke, &epgN9)
+var sCdKU = f("CreationTime", &inIVj, nil, nil, kt, &eCdKU)
+var s3DnH = f("SingleMasterConfiguration", &iYLHo, &mYLHo, nil, kT, &e3DnH)
+var sGeck = f("Version", &io6Dg, nil, nil, ks, &eGeck)
+var sFBiN = s(&iFBiN, &mFBiN, nil, kL, &eFBiN)
+var sefqx = f("member", &iSLqU, &mSLqU, nil, kT, &eefqx)
+var sOosH = s(&iOosH, nil, nil, ks, &eOosH)
+var sAAan = s(&iAAan, &mAAan, nil, kT, &eAAan)
+var sg6I9 = f("ComparisonOperator", &ibUk0, &mbUk0, nil, ke, &eg6I9)
+var sHGpt = f("ComparisonValue", &iOosH, nil, nil, ks, &eHGpt)
+var s9Y9H = s(&i9Y9H, &m9Y9H, nil, ke, &e9Y9H)
+var sZM8D = f("WSS", &pUnit, nil, nil, kT, &eZM8D)
+var sgSVt = f("HTTPS", &pUnit, nil, nil, kT, &egSVt)
+var sXsSw = f("WEBRTC", &pUnit, nil, nil, kT, &eXsSw)
+var sdOw6 = s(&idOw6, &mdOw6, nil, ke, &edOw6)
+var s4HRJ = f("MASTER", &pUnit, nil, nil, kT, &e4HRJ)
+var sLQw7 = f("VIEWER", &pUnit, nil, nil, kT, &eLQw7)
+var sQCGo = s(&iQCGo, &mQCGo, nil, ke, &eQCGo)
+var sJWjC = f("SINGLE_MASTER", &pUnit, nil, nil, kT, &eJWjC)
+var srRi9 = f("FULL_MESH", &pUnit, nil, nil, kT, &erRi9)
+var sZlOy = s(&iZlOy, &mZlOy, &t35, kT, &eZlOy)
+var sAnMV = f("Message", &iuPT3, nil, nil, ks, &eAnMV)
+var sbUk0 = s(&ibUk0, &mbUk0, nil, ke, &ebUk0)
+var szXbl = f("BEGINS_WITH", &pUnit, nil, nil, kT, &ezXbl)
+var sgt6R = s(&igt6R, &mgt6R, nil, ke, &egt6R)
+var s4hZC = f("ENABLED", &pUnit, nil, nil, kT, &e4hZC)
+var sDDRV = f("DISABLED", &pUnit, nil, nil, kT, &eDDRV)
+var sb586 = s(&ib586, nil, nil, ks, &eb586)
+var sYmqI = s(&iYmqI, nil, nil, ki, &eYmqI)
+var saj3O = s(&iaj3O, nil, nil, ki, &eaj3O)
+var sNTaD = s(&iNTaD, &mNTaD, nil, ke, &eNTaD)
+var sqpPr = f("HOT", &pUnit, nil, nil, kT, &eqpPr)
+var s5d70 = f("WARM", &pUnit, nil, nil, kT, &e5d70)
+var s7YD4 = s(&i7YD4, nil, nil, kz, &e7YD4)
+var sm3g3 = s(&im3g3, &mm3g3, nil, kT, &em3g3)
+var sjPHJ = f("EdgeRetentionInHours", &iuHi6, nil, nil, ki, &ejPHJ)
+var sg49a = f("LocalSizeConfig", &iQnWk, &mQnWk, nil, kT, &eg49a)
+var sKpYD = f("DeleteAfterUpload", &i7YD4, nil, nil, kz, &eKpYD)
+var sukiv = s(&iukiv, nil, nil, ks, &eukiv)
+var smS8v = s(&imS8v, nil, nil, ks, &emS8v)
+var ssalA = s(&isalA, nil, nil, ks, &esalA)
+var sxbXK = s(&ixbXK, &mxbXK, &t35, kT, &exbXK)
+var ssAta = f("Message", &iuPT3, nil, nil, ks, &esAta)
+var s1FaQ = s(&i1FaQ, nil, nil, ki, &e1FaQ)
+var sRXcm = s(&iRXcm, &mRXcm, nil, kT, &eRXcm)
+var stfZP = f("LastRecorderStatus", &i05K8, &m05K8, nil, kT, &etfZP)
+var sjdGm = f("LastUploaderStatus", &iCJL9, &mCJL9, nil, kT, &ejdGm)
+var sb8JX = s(&ib8JX, &mb8JX, nil, kT, &eb8JX)
+var ssHrV = f("HubDeviceArn", &iFcXW, nil, nil, ks, &esHrV)
+var sZ5Lt = f("RecorderConfig", &i9Eej, &m9Eej, nil, kT, &eZ5Lt)
+var sWs3K = f("UploaderConfig", &iiDRt, &miDRt, nil, kT, &eWs3K)
+var sPRrc = f("DeletionConfig", &im3g3, &mm3g3, nil, kT, &ePRrc)
+var suHi6 = s(&iuHi6, nil, nil, ki, &euHi6)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var s9N8R = s(&i9N8R, nil, nil, ks, &e9N8R)
+var sZ5w8 = s(&iZ5w8, &mZ5w8, nil, ke, &eZ5w8)
+var sKlxd = f("JPEG", &pUnit, nil, nil, kT, &eKlxd)
+var sa7zE = f("PNG", &pUnit, nil, nil, kT, &ea7zE)
+var sYlqj = s(&iYlqj, &mYlqj, nil, kM, &eYlqj)
+var sZjzq = f("key", &iS0O2, &mS0O2, nil, ke, &eZjzq)
+var sxvI3 = f("value", &iqbiC, nil, nil, ks, &exvI3)
+var sS0O2 = s(&iS0O2, &mS0O2, nil, ke, &eS0O2)
+var s78xr = f("JPEGQuality", &pUnit, nil, nil, kT, &e78xr)
+var sqbiC = s(&iqbiC, nil, nil, ks, &eqbiC)
+var saZlx = s(&iaZlx, nil, nil, ki, &eaZlx)
+var sFcXW = s(&iFcXW, nil, nil, ks, &eFcXW)
+var suuUb = s(&iuuUb, &muuUb, nil, kT, &euuUb)
+var sKUi2 = f("Status", &igt6R, &mgt6R, nil, ke, &eKUi2)
+var sjXVm = f("ImageSelectorType", &iGAW9, &mGAW9, nil, ke, &ejXVm)
+var sRvqL = f("DestinationConfig", &iLMV1, &mLMV1, nil, kT, &eRvqL)
+var skJoX = f("SamplingInterval", &iGsn7, nil, nil, ki, &ekJoX)
+var scSZs = f("Format", &iZ5w8, &mZ5w8, nil, ke, &ecSZs)
+var sOfNo = f("FormatConfig", &iYlqj, &mYlqj, nil, kM, &eOfNo)
+var srnf4 = f("WidthPixels", &it19m, nil, nil, ki, &ernf4)
+var s7dtZ = f("HeightPixels", &iaZlx, nil, nil, ki, &e7dtZ)
+var sLMV1 = s(&iLMV1, &mLMV1, nil, kT, &eLMV1)
+var sRpLx = f("Uri", &imS8v, nil, nil, ks, &eRpLx)
+var sLwlg = f("DestinationRegion", &iukiv, nil, nil, ks, &eLwlg)
+var sGAW9 = s(&iGAW9, &mGAW9, nil, ke, &eGAW9)
+var s07GP = f("SERVER_TIMESTAMP", &pUnit, nil, nil, kT, &e07GP)
+var soknm = f("PRODUCER_TIMESTAMP", &pUnit, nil, nil, kT, &eoknm)
+var sUyIE = s(&iUyIE, &mUyIE, &t35, kT, &eUyIE)
+var saPvg = f("Message", &iuPT3, nil, nil, ks, &eaPvg)
+var syXuq = s(&iyXuq, &myXuq, &t35, kT, &eyXuq)
+var sB2dW = f("Message", &iuPT3, nil, nil, ks, &eB2dW)
+var sQtXO = s(&iQtXO, &mQtXO, &t35, kT, &eQtXO)
+var scmoQ = f("Message", &iuPT3, nil, nil, ks, &ecmoQ)
+var suonD = s(&iuonD, nil, nil, ks, &euonD)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var s05K8 = s(&i05K8, &m05K8, nil, kT, &e05K8)
+var sD4u3 = f("JobStatusDetails", &iuonD, nil, nil, ks, &eD4u3)
+var sW9QC = f("LastCollectedTime", &inIVj, nil, nil, kt, &eW9QC)
+var sdcz1 = f("LastUpdatedTime", &inIVj, nil, nil, kt, &edcz1)
+var sLyOd = f("RecorderStatus", &ixL4v, &mxL4v, nil, ke, &eLyOd)
+var sCJL9 = s(&iCJL9, &mCJL9, nil, kT, &eCJL9)
+var ss2Uh = f("JobStatusDetails", &iuonD, nil, nil, ks, &es2Uh)
+var sApjM = f("LastCollectedTime", &inIVj, nil, nil, kt, &eApjM)
+var sCI0c = f("LastUpdatedTime", &inIVj, nil, nil, kt, &eCI0c)
+var swWOA = f("UploaderStatus", &iKwVT, &mKwVT, nil, ke, &ewWOA)
+var ssp0J = s(&isp0J, &msp0J, nil, kT, &esp0J)
+var sQfmt = f("StreamName", &ihuRB, nil, nil, ks, &eQfmt)
+var smnXe = f("StreamARN", &iOvvl, nil, nil, ks, &emnXe)
+var s4j5i = f("CreationTime", &inIVj, nil, nil, kt, &e4j5i)
+var sJXOw = f("LastUpdatedTime", &inIVj, nil, nil, kt, &eJXOw)
+var sRsTI = f("SyncStatus", &i9bKe, &m9bKe, nil, ke, &eRsTI)
+var sFKM9 = f("FailedStatusDetails", &i9N8R, nil, nil, ks, &eFKM9)
+var sOy8H = f("EdgeConfig", &ib8JX, &mb8JX, nil, kT, &eOy8H)
+var sOorO = s(&iOorO, &mOorO, nil, kL, &eOorO)
+var skMZa = f("member", &isp0J, &msp0J, nil, kT, &ekMZa)
+var szTbY = s(&izTbY, nil, nil, ki, &ezTbY)
+var sYfQn = s(&iYfQn, &mYfQn, nil, kL, &eYfQn)
+var sqVbn = f("member", &i9Y9H, &m9Y9H, nil, ke, &eqVbn)
+var skMIt = s(&ikMIt, nil, nil, ki, &ekMIt)
+var sQnWk = s(&iQnWk, &mQnWk, nil, kT, &eQnWk)
+var sumY6 = f("MaxLocalMediaSizeInMB", &iHkUY, nil, nil, ki, &eumY6)
+var sYKHB = f("StrategyOnFullSize", &ipfwq, &mpfwq, nil, ke, &eYKHB)
+var s3rie = s(&i3rie, &m3rie, nil, kL, &e3rie)
+var sjSt0 = f("member", &ijQI3, &mjQI3, nil, kT, &ejSt0)
+var sjQI3 = s(&ijQI3, &mjQI3, nil, kT, &ejQI3)
+var sC9uh = f("Type", &ixmMB, nil, nil, ks, &eC9uh)
+var s1tOI = f("ARN", &iOvvl, nil, nil, ks, &e1tOI)
+var sfZWM = s(&ifZWM, nil, nil, ki, &efZWM)
+var sHkUY = s(&iHkUY, nil, nil, ki, &eHkUY)
+var sX7tm = s(&iX7tm, &mX7tm, nil, kT, &eX7tm)
+var ssUoO = f("MediaUriSecretArn", &iNiGl, nil, &t36, ks, &esUoO)
+var sAGjn = f("MediaUriType", &iWmlx, &mWmlx, nil, ke, &eAGjn)
+var sujE3 = s(&iujE3, &mujE3, nil, kT, &eujE3)
+var sLIQi = f("StreamARN", &iOvvl, nil, nil, ks, &eLIQi)
+var smaFJ = f("Status", &ijP9z, &mjP9z, nil, ke, &emaFJ)
+var sjP9z = s(&ijP9z, &mjP9z, nil, ke, &ejP9z)
+var sWsds = f("ENABLED", &pUnit, nil, nil, kT, &eWsds)
+var se4UD = f("DISABLED", &pUnit, nil, nil, kT, &ee4UD)
+var s55Hd = s(&i55Hd, nil, nil, ks, &e55Hd)
+var sNiGl = s(&iNiGl, nil, &t37, ks, &eNiGl)
+var sWmlx = s(&iWmlx, &mWmlx, nil, ke, &eWmlx)
+var suX5w = f("RTSP_URI", &pUnit, nil, nil, kT, &euX5w)
+var sU8lE = f("FILE_URI", &pUnit, nil, nil, kT, &eU8lE)
+var sNv77 = s(&iNv77, nil, nil, ki, &eNv77)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s1uD6 = s(&i1uD6, &m1uD6, &t35, kT, &e1uD6)
+var suc9y = f("Message", &iuPT3, nil, nil, ks, &euc9y)
+var s6Yds = s(&i6Yds, &m6Yds, &t34, kT, &e6Yds)
+var sCe6I = f("Message", &iuPT3, nil, nil, ks, &eCe6I)
+var sRe31 = s(&iRe31, &mRe31, nil, kT, &eRe31)
+var sVygF = f("Status", &igt6R, &mgt6R, nil, ke, &eVygF)
+var scCYu = f("DestinationConfig", &iw7fF, &mw7fF, nil, kT, &ecCYu)
+var sw7fF = s(&iw7fF, &mw7fF, nil, kT, &ew7fF)
+var seOy0 = f("Uri", &imS8v, nil, nil, ks, &eeOy0)
+var s9Eej = s(&i9Eej, &m9Eej, nil, kT, &e9Eej)
+var sbY33 = f("MediaSourceConfig", &iX7tm, &mX7tm, nil, kT, &ebY33)
+var ssjWK = f("ScheduleConfig", &iu5KO, &mu5KO, nil, kT, &esjWK)
+var sxL4v = s(&ixL4v, &mxL4v, nil, ke, &exL4v)
+var s4jd7 = f("SUCCESS", &pUnit, nil, nil, kT, &e4jd7)
+var se82o = f("USER_ERROR", &pUnit, nil, nil, kT, &ee82o)
+var szAoA = f("SYSTEM_ERROR", &pUnit, nil, nil, kT, &ezAoA)
+var sOvvl = s(&iOvvl, nil, nil, ks, &eOvvl)
+var sim06 = s(&iim06, nil, nil, ks, &eim06)
+var sO5pS = s(&iO5pS, &mO5pS, nil, kL, &eO5pS)
+var s2NcH = f("member", &i3Qe0, &m3Qe0, nil, kT, &e2NcH)
+var s3Qe0 = s(&i3Qe0, &m3Qe0, nil, kT, &e3Qe0)
+var snZsI = f("Protocol", &i9Y9H, &m9Y9H, nil, ke, &enZsI)
+var sIpGb = f("ResourceEndpoint", &iim06, nil, nil, ks, &eIpGb)
+var sLBAp = s(&iLBAp, &mLBAp, &t35, kT, &eLBAp)
+var sZKgt = f("Message", &iuPT3, nil, nil, ks, &eZKgt)
+var svunP = s(&ivunP, &mvunP, &t38, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var s7kR6 = s(&i7kR6, &m7kR6, nil, kM, &e7kR6)
+var sRxKX = f("key", &inU9A, nil, nil, ks, &eRxKX)
+var sMVVL = f("value", &iH8rv, nil, nil, ks, &eMVVL)
+var sGsn7 = s(&iGsn7, nil, nil, ki, &eGsn7)
+var su5KO = s(&iu5KO, &mu5KO, nil, kT, &eu5KO)
+var s0hMi = f("ScheduleExpression", &iPG9s, nil, nil, ks, &e0hMi)
+var sjRSV = f("DurationInSeconds", &i1FaQ, nil, nil, ki, &ejRSV)
+var sPG9s = s(&iPG9s, nil, nil, ks, &ePG9s)
+var sejZB = s(&iejZB, &mejZB, nil, kT, &eejZB)
+var sVU7q = f("Protocols", &iYfQn, &mYfQn, nil, kL, &eVU7q)
+var soyP4 = f("Role", &idOw6, &mdOw6, nil, ke, &eoyP4)
+var sYLHo = s(&iYLHo, &mYLHo, nil, kT, &eYLHo)
+var sAhG1 = f("MessageTtlSeconds", &iNv77, nil, nil, ki, &eAhG1)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var sux75 = f("CREATING", &pUnit, nil, nil, kT, &eux75)
+var sPmoZ = f("ACTIVE", &pUnit, nil, nil, kT, &ePmoZ)
+var s3GSM = f("UPDATING", &pUnit, nil, nil, kT, &e3GSM)
+var sMV68 = f("DELETING", &pUnit, nil, nil, kT, &eMV68)
+var spfwq = s(&ipfwq, &mpfwq, nil, ke, &epfwq)
+var scBV5 = f("DELETE_OLDEST_MEDIA", &pUnit, nil, nil, kT, &ecBV5)
+var s5s9l = f("DENY_NEW_MEDIA", &pUnit, nil, nil, kT, &e5s9l)
+var ssFtw = s(&isFtw, &msFtw, &t38, kT, &esFtw)
+var sZkLr = f("Message", &iuPT3, nil, nil, ks, &eZkLr)
+var sfsST = s(&ifsST, &mfsST, nil, kT, &efsST)
+var s7Ptv = f("DeviceName", &isalA, nil, nil, ks, &e7Ptv)
+var sQcGY = f("StreamName", &ihuRB, nil, nil, ks, &eQcGY)
+var s9zAm = f("StreamARN", &iOvvl, nil, nil, ks, &e9zAm)
+var sw22W = f("MediaType", &i55Hd, nil, nil, ks, &ew22W)
+var spDF0 = f("KmsKeyId", &iKbe2, nil, nil, ks, &epDF0)
+var s4eKj = f("Version", &io6Dg, nil, nil, ks, &e4eKj)
+var sLlc9 = f("Status", &ic8Ol, &mc8Ol, nil, ke, &eLlc9)
+var sgYcr = f("CreationTime", &inIVj, nil, nil, kt, &egYcr)
+var s0q6X = f("DataRetentionInHours", &iaj3O, nil, nil, ki, &e0q6X)
+var s4mQg = s(&i4mQg, &m4mQg, nil, kL, &e4mQg)
+var swPn5 = f("member", &ifsST, &mfsST, nil, kT, &ewPn5)
+var shuRB = s(&ihuRB, nil, nil, ks, &ehuRB)
+var sheIe = s(&iheIe, &mheIe, nil, kT, &eheIe)
+var sYJsT = f("ComparisonOperator", &ibUk0, &mbUk0, nil, ke, &eYJsT)
+var s2yJJ = f("ComparisonValue", &ihuRB, nil, nil, ks, &e2yJJ)
+var sZp3O = s(&iZp3O, &mZp3O, nil, kT, &eZp3O)
+var scFxm = f("DefaultStorageTier", &iNTaD, &mNTaD, nil, ke, &ecFxm)
+var s9bKe = s(&i9bKe, &m9bKe, nil, ke, &e9bKe)
+var sbFMN = f("SYNCING", &pUnit, nil, nil, kT, &ebFMN)
+var siSd1 = f("ACKNOWLEDGED", &pUnit, nil, nil, kT, &eiSd1)
+var sdfEh = f("IN_SYNC", &pUnit, nil, nil, kT, &edfEh)
+var sApbV = f("SYNC_FAILED", &pUnit, nil, nil, kT, &eApbV)
+var s7QJb = f("DELETING", &pUnit, nil, nil, kT, &e7QJb)
+var sLZkG = f("DELETE_FAILED", &pUnit, nil, nil, kT, &eLZkG)
+var sUEZG = f("DELETING_ACKNOWLEDGED", &pUnit, nil, nil, kT, &eUEZG)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var smwMT = s(&imwMT, &mmwMT, nil, kL, &emwMT)
+var sjb3c = f("member", &i40B7, &m40B7, nil, kT, &ejb3c)
+var sEylk = s(&iEylk, &mEylk, &t35, kT, &eEylk)
+var s1sbY = f("Message", &iuPT3, nil, nil, ks, &e1sbY)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sxmMB = s(&ixmMB, nil, nil, ks, &exmMB)
+var srKXq = s(&irKXq, &mrKXq, nil, ke, &erKXq)
+var sIpCd = f("INCREASE_DATA_RETENTION", &pUnit, nil, nil, kT, &eIpCd)
+var sgjOy = f("DECREASE_DATA_RETENTION", &pUnit, nil, nil, kT, &egjOy)
+var siDRt = s(&iiDRt, &miDRt, nil, kT, &eiDRt)
+var sLbmW = f("ScheduleConfig", &iu5KO, &mu5KO, nil, kT, &eLbmW)
+var sKwVT = s(&iKwVT, &mKwVT, nil, ke, &eKwVT)
+var senxE = f("SUCCESS", &pUnit, nil, nil, kT, &eenxE)
+var sKPad = f("USER_ERROR", &pUnit, nil, nil, kT, &eKPad)
+var sBVsx = f("SYSTEM_ERROR", &pUnit, nil, nil, kT, &eBVsx)
+var so6Dg = s(&io6Dg, nil, nil, ks, &eo6Dg)
+var sFeMT = s(&iFeMT, &mFeMT, &t35, kT, &eFeMT)
+var sEjGS = f("Message", &iuPT3, nil, nil, ks, &eEjGS)
+var st19m = s(&it19m, nil, nil, ki, &et19m)
+var sSSiR = s(&iSSiR, &mSSiR, nil, kT, &eSSiR)
+var s4EmB = f("ChannelName", &iOosH, nil, nil, ks, &e4EmB)
+var sHCKB = f("ChannelType", &iQCGo, &mQCGo, nil, ke, &eHCKB)
+var slsRd = f("SingleMasterConfiguration", &iYLHo, &mYLHo, nil, kT, &elsRd)
+var sBfuS = f("Tags", &imwMT, &mmwMT, nil, kL, &eBfuS)
+var sKFkX = s(&iKFkX, &mKFkX, nil, kT, &eKFkX)
+var sbzm9 = f("ChannelARN", &iOvvl, nil, nil, ks, &ebzm9)
+var sHi2h = s(&iHi2h, &mHi2h, nil, kT, &eHi2h)
+var sifur = f("DeviceName", &isalA, nil, nil, ks, &eifur)
+var sIPMk = f("StreamName", &ihuRB, nil, nil, ks, &eIPMk)
+var sBXq1 = f("MediaType", &i55Hd, nil, nil, ks, &eBXq1)
+var sqa7E = f("KmsKeyId", &iKbe2, nil, nil, ks, &eqa7E)
+var sksh8 = f("DataRetentionInHours", &iaj3O, nil, nil, ki, &eksh8)
+var sNeJ5 = f("Tags", &i7kR6, &m7kR6, nil, kM, &eNeJ5)
+var swr3d = f("StreamStorageConfiguration", &iZp3O, &mZp3O, nil, kT, &ewr3d)
+var scFqy = s(&icFqy, &mcFqy, nil, kT, &ecFqy)
+var sB9mF = f("StreamARN", &iOvvl, nil, nil, ks, &eB9mF)
+var scgSC = s(&icgSC, &mcgSC, nil, kT, &ecgSC)
+var s6qtQ = f("StreamName", &ihuRB, nil, nil, ks, &e6qtQ)
+var sUROs = f("StreamARN", &iOvvl, nil, nil, ks, &eUROs)
+var sTQNZ = s(&iTQNZ, nil, nil, kT, &eTQNZ)
+var siszn = s(&iiszn, &miszn, nil, kT, &eiszn)
+var sEpqV = f("ChannelARN", &iOvvl, nil, nil, ks, &eEpqV)
+var sCjPi = f("CurrentVersion", &io6Dg, nil, nil, ks, &eCjPi)
+var s1YuG = s(&i1YuG, nil, nil, kT, &e1YuG)
+var slxFy = s(&ilxFy, &mlxFy, nil, kT, &elxFy)
+var s4NJU = f("StreamARN", &iOvvl, nil, nil, ks, &e4NJU)
+var sremy = f("CurrentVersion", &io6Dg, nil, nil, ks, &eremy)
+var svokH = s(&ivokH, nil, nil, kT, &evokH)
+var sXsVS = s(&iXsVS, &mXsVS, nil, kT, &eXsVS)
+var s5vU2 = f("StreamName", &ihuRB, nil, nil, ks, &e5vU2)
+var sOBD7 = f("StreamARN", &iOvvl, nil, nil, ks, &eOBD7)
+var s8ox6 = s(&i8ox6, &m8ox6, nil, kT, &e8ox6)
+var scfaA = f("StreamName", &ihuRB, nil, nil, ks, &ecfaA)
+var sDg92 = f("StreamARN", &iOvvl, nil, nil, ks, &eDg92)
+var sUE7Z = f("CreationTime", &inIVj, nil, nil, kt, &eUE7Z)
+var sS8Oa = f("LastUpdatedTime", &inIVj, nil, nil, kt, &eS8Oa)
+var sEHpx = f("SyncStatus", &i9bKe, &m9bKe, nil, ke, &eEHpx)
+var s7oFy = f("FailedStatusDetails", &i9N8R, nil, nil, ks, &e7oFy)
+var sEoy9 = f("EdgeConfig", &ib8JX, &mb8JX, nil, kT, &eEoy9)
+var s0b4i = f("EdgeAgentStatus", &iRXcm, &mRXcm, nil, kT, &e0b4i)
+var shRw7 = s(&ihRw7, &mhRw7, nil, kT, &ehRw7)
+var sc3Rw = f("StreamName", &ihuRB, nil, nil, ks, &ec3Rw)
+var sjYf4 = f("StreamARN", &iOvvl, nil, nil, ks, &ejYf4)
+var skJdi = s(&ikJdi, &mkJdi, nil, kT, &ekJdi)
+var s3c50 = f("ImageGenerationConfiguration", &iuuUb, &muuUb, nil, kT, &e3c50)
+var s5WiQ = s(&i5WiQ, &m5WiQ, nil, kT, &e5WiQ)
+var sHOOs = f("StreamName", &ihuRB, nil, nil, ks, &eHOOs)
+var shmkM = f("StreamARN", &iOvvl, nil, nil, ks, &ehmkM)
+var sJXfm = f("MaxResults", &ifZWM, nil, nil, ki, &eJXfm)
+var shyuP = f("NextToken", &iEW8R, nil, nil, ks, &ehyuP)
+var sK0AQ = s(&iK0AQ, &mK0AQ, nil, kT, &eK0AQ)
+var sVuY2 = f("MappedResourceConfigurationList", &i3rie, &m3rie, nil, kL, &eVuY2)
+var szQl4 = f("NextToken", &iEW8R, nil, nil, ks, &ezQl4)
+var sE6qM = s(&iE6qM, &mE6qM, nil, kT, &eE6qM)
+var sROTw = f("ChannelName", &iOosH, nil, nil, ks, &eROTw)
+var s8naw = f("ChannelARN", &iOvvl, nil, nil, ks, &e8naw)
+var su2ki = s(&iu2ki, &mu2ki, nil, kT, &eu2ki)
+var sEw7x = f("MediaStorageConfiguration", &iujE3, &mujE3, nil, kT, &eEw7x)
+var slY3p = s(&ilY3p, &mlY3p, nil, kT, &elY3p)
+var s3hzZ = f("StreamName", &ihuRB, nil, nil, ks, &e3hzZ)
+var sGHmE = f("StreamARN", &iOvvl, nil, nil, ks, &eGHmE)
+var szdxv = s(&izdxv, &mzdxv, nil, kT, &ezdxv)
+var s3VQU = f("NotificationConfiguration", &iRe31, &mRe31, nil, kT, &e3VQU)
+var spH2m = s(&ipH2m, &mpH2m, nil, kT, &epH2m)
+var scXT2 = f("ChannelName", &iOosH, nil, nil, ks, &ecXT2)
+var sLBCW = f("ChannelARN", &iOvvl, nil, nil, ks, &eLBCW)
+var s4PT8 = s(&i4PT8, &m4PT8, nil, kT, &e4PT8)
+var sM7HH = f("ChannelInfo", &iSLqU, &mSLqU, nil, kT, &eM7HH)
+var sazKZ = s(&iazKZ, &mazKZ, nil, kT, &eazKZ)
+var sJu1j = f("StreamName", &ihuRB, nil, nil, ks, &eJu1j)
+var sGd9C = f("StreamARN", &iOvvl, nil, nil, ks, &eGd9C)
+var sH7JV = s(&iH7JV, &mH7JV, nil, kT, &eH7JV)
+var s0Gtl = f("StreamInfo", &ifsST, &mfsST, nil, kT, &e0Gtl)
+var sSM0O = s(&iSM0O, &mSM0O, nil, kT, &eSM0O)
+var sGUwb = f("StreamName", &ihuRB, nil, nil, ks, &eGUwb)
+var swNYv = f("StreamARN", &iOvvl, nil, nil, ks, &ewNYv)
+var sXSAi = s(&iXSAi, &mXSAi, nil, kT, &eXSAi)
+var s4sxY = f("StreamName", &ihuRB, nil, nil, ks, &e4sxY)
+var sJhB2 = f("StreamARN", &iOvvl, nil, nil, ks, &eJhB2)
+var s6QHp = f("StreamStorageConfiguration", &iZp3O, &mZp3O, nil, kT, &e6QHp)
+var scdw3 = s(&icdw3, &mcdw3, nil, kT, &ecdw3)
+var s45WZ = f("StreamName", &ihuRB, nil, nil, ks, &e45WZ)
+var sg2G4 = f("StreamARN", &iOvvl, nil, nil, ks, &eg2G4)
+var swmBR = f("APIName", &iN5gW, &mN5gW, nil, ke, &ewmBR)
+var sFKqo = s(&iFKqo, &mFKqo, nil, kT, &eFKqo)
+var ski5w = f("DataEndpoint", &ib586, nil, nil, ks, &eki5w)
+var sVOkp = s(&iVOkp, &mVOkp, nil, kT, &eVOkp)
+var s8UJC = f("ChannelARN", &iOvvl, nil, nil, ks, &e8UJC)
+var s2T5j = f("SingleMasterChannelEndpointConfiguration", &iejZB, &mejZB, nil, kT, &e2T5j)
+var s4Seh = s(&i4Seh, &m4Seh, nil, kT, &e4Seh)
+var suu3t = f("ResourceEndpointList", &iO5pS, &mO5pS, nil, kL, &euu3t)
+var sbel2 = s(&ibel2, &mbel2, nil, kT, &ebel2)
+var stosG = f("HubDeviceArn", &iFcXW, nil, nil, ks, &etosG)
+var syNIa = f("MaxResults", &izTbY, nil, nil, ki, &eyNIa)
+var s48fu = f("NextToken", &iEW8R, nil, nil, ks, &e48fu)
+var sVEX6 = s(&iVEX6, &mVEX6, nil, kT, &eVEX6)
+var s6yTS = f("EdgeConfigs", &iOorO, &mOorO, nil, kL, &e6yTS)
+var sUEWn = f("NextToken", &iEW8R, nil, nil, ks, &eUEWn)
+var saOkP = s(&iaOkP, &maOkP, nil, kT, &eaOkP)
+var sWHZ8 = f("MaxResults", &ikMIt, nil, nil, ki, &eWHZ8)
+var sCNfN = f("NextToken", &iEW8R, nil, nil, ks, &eCNfN)
+var sgST3 = f("ChannelNameCondition", &iAAan, &mAAan, nil, kT, &egST3)
+var sKDpy = s(&iKDpy, &mKDpy, nil, kT, &eKDpy)
+var sRdF9 = f("ChannelInfoList", &iFBiN, &mFBiN, nil, kL, &eRdF9)
+var sjsM2 = f("NextToken", &iEW8R, nil, nil, ks, &ejsM2)
+var sbjUf = s(&ibjUf, &mbjUf, nil, kT, &ebjUf)
+var sulEq = f("MaxResults", &ikMIt, nil, nil, ki, &eulEq)
+var sqTrc = f("NextToken", &iEW8R, nil, nil, ks, &eqTrc)
+var sPAKR = f("StreamNameCondition", &iheIe, &mheIe, nil, kT, &ePAKR)
+var sBdgZ = s(&iBdgZ, &mBdgZ, nil, kT, &eBdgZ)
+var swZO6 = f("StreamInfoList", &i4mQg, &m4mQg, nil, kL, &ewZO6)
+var s53xd = f("NextToken", &iEW8R, nil, nil, ks, &e53xd)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sHXFg = f("NextToken", &iEW8R, nil, nil, ks, &eHXFg)
+var sILc1 = f("ResourceARN", &iOvvl, nil, nil, ks, &eILc1)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var sbkjO = f("NextToken", &iEW8R, nil, nil, ks, &ebkjO)
+var si1yv = f("Tags", &i7kR6, &m7kR6, nil, kM, &ei1yv)
+var sVvft = s(&iVvft, &mVvft, nil, kT, &eVvft)
+var s841e = f("NextToken", &iEW8R, nil, nil, ks, &e841e)
+var stYhy = f("StreamARN", &iOvvl, nil, nil, ks, &etYhy)
+var sWBgx = f("StreamName", &ihuRB, nil, nil, ks, &eWBgx)
+var slqPV = s(&ilqPV, &mlqPV, nil, kT, &elqPV)
+var sGGoI = f("NextToken", &iEW8R, nil, nil, ks, &eGGoI)
+var sWinp = f("Tags", &i7kR6, &m7kR6, nil, kM, &eWinp)
+var shSfP = s(&ihSfP, &mhSfP, nil, kT, &ehSfP)
+var s8Ih7 = f("StreamName", &ihuRB, nil, nil, ks, &e8Ih7)
+var sWLa0 = f("StreamARN", &iOvvl, nil, nil, ks, &eWLa0)
+var sTYZT = f("EdgeConfig", &ib8JX, &mb8JX, nil, kT, &eTYZT)
+var sb0zi = s(&ib0zi, &mb0zi, nil, kT, &eb0zi)
+var sBEpY = f("StreamName", &ihuRB, nil, nil, ks, &eBEpY)
+var svxpQ = f("StreamARN", &iOvvl, nil, nil, ks, &evxpQ)
+var sSOlB = f("CreationTime", &inIVj, nil, nil, kt, &eSOlB)
+var sPjQD = f("LastUpdatedTime", &inIVj, nil, nil, kt, &ePjQD)
+var soZs4 = f("SyncStatus", &i9bKe, &m9bKe, nil, ke, &eoZs4)
+var sccax = f("FailedStatusDetails", &i9N8R, nil, nil, ks, &eccax)
+var sHokv = f("EdgeConfig", &ib8JX, &mb8JX, nil, kT, &eHokv)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var sxoZ0 = f("ResourceARN", &iOvvl, nil, nil, ks, &exoZ0)
+var sKSNS = f("Tags", &ivT8A, &mvT8A, nil, kL, &eKSNS)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var s6t2m = s(&i6t2m, &m6t2m, nil, kT, &e6t2m)
+var s9sw7 = f("StreamARN", &iOvvl, nil, nil, ks, &e9sw7)
+var sRqCp = f("StreamName", &ihuRB, nil, nil, ks, &eRqCp)
+var sCcrg = f("Tags", &i7kR6, &m7kR6, nil, kM, &eCcrg)
+var sxlhy = s(&ixlhy, nil, nil, kT, &exlhy)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sdsPV = f("ResourceARN", &iOvvl, nil, nil, ks, &edsPV)
+var sPsCV = f("TagKeyList", &iB7IJ, &mB7IJ, nil, kL, &ePsCV)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var sKKdB = s(&iKKdB, &mKKdB, nil, kT, &eKKdB)
+var s5V5Q = f("StreamARN", &iOvvl, nil, nil, ks, &e5V5Q)
+var smeGP = f("StreamName", &ihuRB, nil, nil, ks, &emeGP)
+var sPoeg = f("TagKeyList", &iB7IJ, &mB7IJ, nil, kL, &ePoeg)
+var s82Sy = s(&i82Sy, nil, nil, kT, &e82Sy)
+var sou5d = s(&iou5d, &mou5d, nil, kT, &eou5d)
+var sV5uO = f("StreamName", &ihuRB, nil, nil, ks, &eV5uO)
+var sT1Kk = f("StreamARN", &iOvvl, nil, nil, ks, &eT1Kk)
+var sga2M = f("CurrentVersion", &io6Dg, nil, nil, ks, &ega2M)
+var sLVID = f("Operation", &irKXq, &mrKXq, nil, ke, &eLVID)
+var srXLD = f("DataRetentionChangeInHours", &iYmqI, nil, nil, ki, &erXLD)
+var sUF14 = s(&iUF14, nil, nil, kT, &eUF14)
+var sVHXG = s(&iVHXG, &mVHXG, nil, kT, &eVHXG)
+var sqXdm = f("StreamName", &ihuRB, nil, nil, ks, &eqXdm)
+var sYeEP = f("StreamARN", &iOvvl, nil, nil, ks, &eYeEP)
+var sG5vr = f("ImageGenerationConfiguration", &iuuUb, &muuUb, nil, kT, &eG5vr)
+var sM6Wt = s(&iM6Wt, nil, nil, kT, &eM6Wt)
+var ssDcQ = s(&isDcQ, &msDcQ, nil, kT, &esDcQ)
+var sQT8f = f("ChannelARN", &iOvvl, nil, nil, ks, &eQT8f)
+var szFba = f("MediaStorageConfiguration", &iujE3, &mujE3, nil, kT, &ezFba)
+var sxYwp = s(&ixYwp, nil, nil, kT, &exYwp)
+var sCE3b = s(&iCE3b, &mCE3b, nil, kT, &eCE3b)
+var sVxK2 = f("StreamName", &ihuRB, nil, nil, ks, &eVxK2)
+var sDRf4 = f("StreamARN", &iOvvl, nil, nil, ks, &eDRf4)
+var skGK1 = f("NotificationConfiguration", &iRe31, &mRe31, nil, kT, &ekGK1)
+var szN8P = s(&izN8P, nil, nil, kT, &ezN8P)
+var sDlqD = s(&iDlqD, &mDlqD, nil, kT, &eDlqD)
+var sn8o9 = f("ChannelARN", &iOvvl, nil, nil, ks, &en8o9)
+var siOrZ = f("CurrentVersion", &io6Dg, nil, nil, ks, &eiOrZ)
+var sRc19 = f("SingleMasterConfiguration", &iYLHo, &mYLHo, nil, kT, &eRc19)
+var sfImN = s(&ifImN, nil, nil, kT, &efImN)
+var sZfxR = s(&iZfxR, &mZfxR, nil, kT, &eZfxR)
+var sDorg = f("StreamName", &ihuRB, nil, nil, ks, &eDorg)
+var s8nvI = f("StreamARN", &iOvvl, nil, nil, ks, &e8nvI)
+var s2PL4 = f("CurrentVersion", &io6Dg, nil, nil, ks, &e2PL4)
+var suHcZ = f("DeviceName", &isalA, nil, nil, ks, &euHcZ)
+var sE6AD = f("MediaType", &i55Hd, nil, nil, ks, &eE6AD)
+var snm6U = s(&inm6U, nil, nil, kT, &enm6U)
+var seCfJ = s(&ieCfJ, &meCfJ, nil, kT, &eeCfJ)
+var sQzYS = f("StreamName", &ihuRB, nil, nil, ks, &eQzYS)
+var spvcz = f("StreamARN", &iOvvl, nil, nil, ks, &epvcz)
+var sZxM7 = f("CurrentVersion", &io6Dg, nil, nil, ks, &eZxM7)
+var s5kGW = f("StreamStorageConfiguration", &iZp3O, &mZp3O, nil, kT, &e5kGW)
+var sLgTo = s(&iLgTo, nil, nil, kT, &eLgTo)
+
+var CreateSignalingChannel = &shUgz
+
+var CreateStream = &sue3k
+
+var DeleteEdgeConfiguration = &sVhjE
+
+var DeleteSignalingChannel = &s0egf
+
+var DeleteStream = &srGPk
+
+var DescribeEdgeConfiguration = &siRbU
+
+var DescribeImageGenerationConfiguration = &sDplK
+
+var DescribeMappedResourceConfiguration = &sCbuD
+
+var DescribeMediaStorageConfiguration = &sZsSB
+
+var DescribeNotificationConfiguration = &sl629
+
+var DescribeSignalingChannel = &sut0K
+
+var DescribeStream = &sxELc
+
+var DescribeStreamStorageConfiguration = &saSy2
+
+var GetDataEndpoint = &szBW4
+
+var GetSignalingChannelEndpoint = &sMu3r
+
+var ListEdgeAgentConfigurations = &siZaX
+
+var ListSignalingChannels = &sfxyE
+
+var ListStreams = &sgfaK
+
+var ListTagsForResource = &sM9Sf
+
+var ListTagsForStream = &sPnUY
+
+var StartEdgeConfigurationUpdate = &sI4BD
+
+var TagResource = &sTF9d
+
+var TagStream = &sFqOn
+
+var UntagResource = &sdZFM
+
+var UntagStream = &s5Xr5
+
+var UpdateDataRetention = &sb2hU
+
+var UpdateImageGenerationConfiguration = &sykh2
+
+var UpdateMediaStorageConfiguration = &sNQqT
+
+var UpdateNotificationConfiguration = &skgkQ
+
+var UpdateSignalingChannel = &spoz6
+
+var UpdateStream = &sFwLV
+
+var UpdateStreamStorageConfiguration = &swnEx
+
+var _KinesisVideo_20170930 = &sK8ZJ
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AccountChannelLimitExceededException = &sdxPM
+var AccountChannelLimitExceededException_Message = &sDQnd
+
+var AccountStreamLimitExceededException = &sq94c
+var AccountStreamLimitExceededException_Message = &siOYO
+
+var APIName = &sN5gW
+var APIName_PUT_MEDIA = &sAGiU
+var APIName_GET_MEDIA = &s9w4I
+var APIName_LIST_FRAGMENTS = &sNvdm
+var APIName_GET_MEDIA_FOR_FRAGMENT_LIST = &stmVz
+var APIName_GET_HLS_STREAMING_SESSION_URL = &sCE1c
+var APIName_GET_DASH_STREAMING_SESSION_URL = &sq9iM
+var APIName_GET_CLIP = &s2wmD
+var APIName_GET_IMAGES = &sPj7Z
+
+var ChannelInfo = &sSLqU
+var ChannelInfo_ChannelName = &sZm5r
+var ChannelInfo_ChannelARN = &sXOkx
+var ChannelInfo_ChannelType = &sxqEy
+var ChannelInfo_ChannelStatus = &spgN9
+var ChannelInfo_CreationTime = &sCdKU
+var ChannelInfo_SingleMasterConfiguration = &s3DnH
+var ChannelInfo_Version = &sGeck
+
+var _ChannelInfoList = &sFBiN
+var _ChannelInfoList_member = &sefqx
+
+var _ChannelName = &sOosH
+
+var ChannelNameCondition = &sAAan
+var ChannelNameCondition_ComparisonOperator = &sg6I9
+var ChannelNameCondition_ComparisonValue = &sHGpt
+
+var ChannelProtocol = &s9Y9H
+var ChannelProtocol_WSS = &sZM8D
+var ChannelProtocol_HTTPS = &sgSVt
+var ChannelProtocol_WEBRTC = &sXsSw
+
+var ChannelRole = &sdOw6
+var ChannelRole_MASTER = &s4HRJ
+var ChannelRole_VIEWER = &sLQw7
+
+var ChannelType = &sQCGo
+var ChannelType_SINGLE_MASTER = &sJWjC
+var ChannelType_FULL_MESH = &srRi9
+
+var ClientLimitExceededException = &sZlOy
+var ClientLimitExceededException_Message = &sAnMV
+
+var ComparisonOperator = &sbUk0
+var ComparisonOperator_BEGINS_WITH = &szXbl
+
+var ConfigurationStatus = &sgt6R
+var ConfigurationStatus_ENABLED = &s4hZC
+var ConfigurationStatus_DISABLED = &sDDRV
+
+var _DataEndpoint = &sb586
+
+var _DataRetentionChangeInHours = &sYmqI
+
+var _DataRetentionInHours = &saj3O
+
+var DefaultStorageTier = &sNTaD
+var DefaultStorageTier_HOT = &sqpPr
+var DefaultStorageTier_WARM = &s5d70
+
+var _DeleteAfterUpload = &s7YD4
+
+var DeletionConfig = &sm3g3
+var DeletionConfig_EdgeRetentionInHours = &sjPHJ
+var DeletionConfig_LocalSizeConfig = &sg49a
+var DeletionConfig_DeleteAfterUpload = &sKpYD
+
+var _DestinationRegion = &sukiv
+
+var _DestinationUri = &smS8v
+
+var _DeviceName = &ssalA
+
+var DeviceStreamLimitExceededException = &sxbXK
+var DeviceStreamLimitExceededException_Message = &ssAta
+
+var _DurationInSeconds = &s1FaQ
+
+var EdgeAgentStatus = &sRXcm
+var EdgeAgentStatus_LastRecorderStatus = &stfZP
+var EdgeAgentStatus_LastUploaderStatus = &sjdGm
+
+var EdgeConfig = &sb8JX
+var EdgeConfig_HubDeviceArn = &ssHrV
+var EdgeConfig_RecorderConfig = &sZ5Lt
+var EdgeConfig_UploaderConfig = &sWs3K
+var EdgeConfig_DeletionConfig = &sPRrc
+
+var _EdgeRetentionInHours = &suHi6
+
+var _ErrorMessage = &suPT3
+
+var _FailedStatusDetails = &s9N8R
+
+var Format = &sZ5w8
+var Format_JPEG = &sKlxd
+var Format_PNG = &sa7zE
+
+var _FormatConfig = &sYlqj
+var _FormatConfig_key = &sZjzq
+var _FormatConfig_value = &sxvI3
+
+var FormatConfigKey = &sS0O2
+var FormatConfigKey_JPEGQuality = &s78xr
+
+var _FormatConfigValue = &sqbiC
+
+var _HeightPixels = &saZlx
+
+var _HubDeviceArn = &sFcXW
+
+var ImageGenerationConfiguration = &suuUb
+var ImageGenerationConfiguration_Status = &sKUi2
+var ImageGenerationConfiguration_ImageSelectorType = &sjXVm
+var ImageGenerationConfiguration_DestinationConfig = &sRvqL
+var ImageGenerationConfiguration_SamplingInterval = &skJoX
+var ImageGenerationConfiguration_Format = &scSZs
+var ImageGenerationConfiguration_FormatConfig = &sOfNo
+var ImageGenerationConfiguration_WidthPixels = &srnf4
+var ImageGenerationConfiguration_HeightPixels = &s7dtZ
+
+var ImageGenerationDestinationConfig = &sLMV1
+var ImageGenerationDestinationConfig_Uri = &sRpLx
+var ImageGenerationDestinationConfig_DestinationRegion = &sLwlg
+
+var ImageSelectorType = &sGAW9
+var ImageSelectorType_SERVER_TIMESTAMP = &s07GP
+var ImageSelectorType_PRODUCER_TIMESTAMP = &soknm
+
+var InvalidArgumentException = &sUyIE
+var InvalidArgumentException_Message = &saPvg
+
+var InvalidDeviceException = &syXuq
+var InvalidDeviceException_Message = &sB2dW
+
+var InvalidResourceFormatException = &sQtXO
+var InvalidResourceFormatException_Message = &scmoQ
+
+var _JobStatusDetails = &suonD
+
+var _KmsKeyId = &sKbe2
+
+var LastRecorderStatus = &s05K8
+var LastRecorderStatus_JobStatusDetails = &sD4u3
+var LastRecorderStatus_LastCollectedTime = &sW9QC
+var LastRecorderStatus_LastUpdatedTime = &sdcz1
+var LastRecorderStatus_RecorderStatus = &sLyOd
+
+var LastUploaderStatus = &sCJL9
+var LastUploaderStatus_JobStatusDetails = &ss2Uh
+var LastUploaderStatus_LastCollectedTime = &sApjM
+var LastUploaderStatus_LastUpdatedTime = &sCI0c
+var LastUploaderStatus_UploaderStatus = &swWOA
+
+var ListEdgeAgentConfigurationsEdgeConfig = &ssp0J
+var ListEdgeAgentConfigurationsEdgeConfig_StreamName = &sQfmt
+var ListEdgeAgentConfigurationsEdgeConfig_StreamARN = &smnXe
+var ListEdgeAgentConfigurationsEdgeConfig_CreationTime = &s4j5i
+var ListEdgeAgentConfigurationsEdgeConfig_LastUpdatedTime = &sJXOw
+var ListEdgeAgentConfigurationsEdgeConfig_SyncStatus = &sRsTI
+var ListEdgeAgentConfigurationsEdgeConfig_FailedStatusDetails = &sFKM9
+var ListEdgeAgentConfigurationsEdgeConfig_EdgeConfig = &sOy8H
+
+var _ListEdgeAgentConfigurationsEdgeConfigList = &sOorO
+var _ListEdgeAgentConfigurationsEdgeConfigList_member = &skMZa
+
+var _ListEdgeAgentConfigurationsInputLimit = &szTbY
+
+var _ListOfProtocols = &sYfQn
+var _ListOfProtocols_member = &sqVbn
+
+var _ListStreamsInputLimit = &skMIt
+
+var LocalSizeConfig = &sQnWk
+var LocalSizeConfig_MaxLocalMediaSizeInMB = &sumY6
+var LocalSizeConfig_StrategyOnFullSize = &sYKHB
+
+var _MappedResourceConfigurationList = &s3rie
+var _MappedResourceConfigurationList_member = &sjSt0
+
+var MappedResourceConfigurationListItem = &sjQI3
+var MappedResourceConfigurationListItem_Type = &sC9uh
+var MappedResourceConfigurationListItem_ARN = &s1tOI
+
+var _MappedResourceConfigurationListLimit = &sfZWM
+
+var _MaxLocalMediaSizeInMB = &sHkUY
+
+var MediaSourceConfig = &sX7tm
+var MediaSourceConfig_MediaUriSecretArn = &ssUoO
+var MediaSourceConfig_MediaUriType = &sAGjn
+
+var MediaStorageConfiguration = &sujE3
+var MediaStorageConfiguration_StreamARN = &sLIQi
+var MediaStorageConfiguration_Status = &smaFJ
+
+var MediaStorageConfigurationStatus = &sjP9z
+var MediaStorageConfigurationStatus_ENABLED = &sWsds
+var MediaStorageConfigurationStatus_DISABLED = &se4UD
+
+var _MediaType = &s55Hd
+
+var _MediaUriSecretArn = &sNiGl
+
+var MediaUriType = &sWmlx
+var MediaUriType_RTSP_URI = &suX5w
+var MediaUriType_FILE_URI = &sU8lE
+
+var _MessageTtlSeconds = &sNv77
+
+var _NextToken = &sEW8R
+
+var NoDataRetentionException = &s1uD6
+var NoDataRetentionException_Message = &suc9y
+
+var NotAuthorizedException = &s6Yds
+var NotAuthorizedException_Message = &sCe6I
+
+var NotificationConfiguration = &sRe31
+var NotificationConfiguration_Status = &sVygF
+var NotificationConfiguration_DestinationConfig = &scCYu
+
+var NotificationDestinationConfig = &sw7fF
+var NotificationDestinationConfig_Uri = &seOy0
+
+var RecorderConfig = &s9Eej
+var RecorderConfig_MediaSourceConfig = &sbY33
+var RecorderConfig_ScheduleConfig = &ssjWK
+
+var RecorderStatus = &sxL4v
+var RecorderStatus_SUCCESS = &s4jd7
+var RecorderStatus_USER_ERROR = &se82o
+var RecorderStatus_SYSTEM_ERROR = &szAoA
+
+var _ResourceARN = &sOvvl
+
+var _ResourceEndpoint = &sim06
+
+var _ResourceEndpointList = &sO5pS
+var _ResourceEndpointList_member = &s2NcH
+
+var ResourceEndpointListItem = &s3Qe0
+var ResourceEndpointListItem_Protocol = &snZsI
+var ResourceEndpointListItem_ResourceEndpoint = &sIpGb
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_Message = &sZKgt
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _ResourceTags = &s7kR6
+var _ResourceTags_key = &sRxKX
+var _ResourceTags_value = &sMVVL
+
+var _SamplingInterval = &sGsn7
+
+var ScheduleConfig = &su5KO
+var ScheduleConfig_ScheduleExpression = &s0hMi
+var ScheduleConfig_DurationInSeconds = &sjRSV
+
+var _ScheduleExpression = &sPG9s
+
+var SingleMasterChannelEndpointConfiguration = &sejZB
+var SingleMasterChannelEndpointConfiguration_Protocols = &sVU7q
+var SingleMasterChannelEndpointConfiguration_Role = &soyP4
+
+var SingleMasterConfiguration = &sYLHo
+var SingleMasterConfiguration_MessageTtlSeconds = &sAhG1
+
+var Status = &sc8Ol
+var Status_CREATING = &sux75
+var Status_ACTIVE = &sPmoZ
+var Status_UPDATING = &s3GSM
+var Status_DELETING = &sMV68
+
+var StrategyOnFullSize = &spfwq
+var StrategyOnFullSize_DELETE_OLDEST_MEDIA = &scBV5
+var StrategyOnFullSize_DENY_NEW_MEDIA = &s5s9l
+
+var StreamEdgeConfigurationNotFoundException = &ssFtw
+var StreamEdgeConfigurationNotFoundException_Message = &sZkLr
+
+var StreamInfo = &sfsST
+var StreamInfo_DeviceName = &s7Ptv
+var StreamInfo_StreamName = &sQcGY
+var StreamInfo_StreamARN = &s9zAm
+var StreamInfo_MediaType = &sw22W
+var StreamInfo_KmsKeyId = &spDF0
+var StreamInfo_Version = &s4eKj
+var StreamInfo_Status = &sLlc9
+var StreamInfo_CreationTime = &sgYcr
+var StreamInfo_DataRetentionInHours = &s0q6X
+
+var _StreamInfoList = &s4mQg
+var _StreamInfoList_member = &swPn5
+
+var _StreamName = &shuRB
+
+var StreamNameCondition = &sheIe
+var StreamNameCondition_ComparisonOperator = &sYJsT
+var StreamNameCondition_ComparisonValue = &s2yJJ
+
+var StreamStorageConfiguration = &sZp3O
+var StreamStorageConfiguration_DefaultStorageTier = &scFxm
+
+var SyncStatus = &s9bKe
+var SyncStatus_SYNCING = &sbFMN
+var SyncStatus_ACKNOWLEDGED = &siSd1
+var SyncStatus_IN_SYNC = &sdfEh
+var SyncStatus_SYNC_FAILED = &sApbV
+var SyncStatus_DELETING = &s7QJb
+var SyncStatus_DELETE_FAILED = &sLZkG
+var SyncStatus_DELETING_ACKNOWLEDGED = &sUEZG
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagOnCreateList = &smwMT
+var _TagOnCreateList_member = &sjb3c
+
+var TagsPerResourceExceededLimitException = &sEylk
+var TagsPerResourceExceededLimitException_Message = &s1sbY
+
+var _TagValue = &sH8rv
+
+var _Timestamp = &snIVj
+
+var _Type = &sxmMB
+
+var UpdateDataRetentionOperation = &srKXq
+var UpdateDataRetentionOperation_INCREASE_DATA_RETENTION = &sIpCd
+var UpdateDataRetentionOperation_DECREASE_DATA_RETENTION = &sgjOy
+
+var UploaderConfig = &siDRt
+var UploaderConfig_ScheduleConfig = &sLbmW
+
+var UploaderStatus = &sKwVT
+var UploaderStatus_SUCCESS = &senxE
+var UploaderStatus_USER_ERROR = &sKPad
+var UploaderStatus_SYSTEM_ERROR = &sBVsx
+
+var _Version = &so6Dg
+
+var VersionMismatchException = &sFeMT
+var VersionMismatchException_Message = &sEjGS
+
+var _WidthPixels = &st19m
+
+var CreateSignalingChannelInput = &sSSiR
+var CreateSignalingChannelInput_ChannelName = &s4EmB
+var CreateSignalingChannelInput_ChannelType = &sHCKB
+var CreateSignalingChannelInput_SingleMasterConfiguration = &slsRd
+var CreateSignalingChannelInput_Tags = &sBfuS
+
+var CreateSignalingChannelOutput = &sKFkX
+var CreateSignalingChannelOutput_ChannelARN = &sbzm9
+
+var CreateStreamInput = &sHi2h
+var CreateStreamInput_DeviceName = &sifur
+var CreateStreamInput_StreamName = &sIPMk
+var CreateStreamInput_MediaType = &sBXq1
+var CreateStreamInput_KmsKeyId = &sqa7E
+var CreateStreamInput_DataRetentionInHours = &sksh8
+var CreateStreamInput_Tags = &sNeJ5
+var CreateStreamInput_StreamStorageConfiguration = &swr3d
+
+var CreateStreamOutput = &scFqy
+var CreateStreamOutput_StreamARN = &sB9mF
+
+var DeleteEdgeConfigurationInput = &scgSC
+var DeleteEdgeConfigurationInput_StreamName = &s6qtQ
+var DeleteEdgeConfigurationInput_StreamARN = &sUROs
+
+var DeleteEdgeConfigurationOutput = &sTQNZ
+
+var DeleteSignalingChannelInput = &siszn
+var DeleteSignalingChannelInput_ChannelARN = &sEpqV
+var DeleteSignalingChannelInput_CurrentVersion = &sCjPi
+
+var DeleteSignalingChannelOutput = &s1YuG
+
+var DeleteStreamInput = &slxFy
+var DeleteStreamInput_StreamARN = &s4NJU
+var DeleteStreamInput_CurrentVersion = &sremy
+
+var DeleteStreamOutput = &svokH
+
+var DescribeEdgeConfigurationInput = &sXsVS
+var DescribeEdgeConfigurationInput_StreamName = &s5vU2
+var DescribeEdgeConfigurationInput_StreamARN = &sOBD7
+
+var DescribeEdgeConfigurationOutput = &s8ox6
+var DescribeEdgeConfigurationOutput_StreamName = &scfaA
+var DescribeEdgeConfigurationOutput_StreamARN = &sDg92
+var DescribeEdgeConfigurationOutput_CreationTime = &sUE7Z
+var DescribeEdgeConfigurationOutput_LastUpdatedTime = &sS8Oa
+var DescribeEdgeConfigurationOutput_SyncStatus = &sEHpx
+var DescribeEdgeConfigurationOutput_FailedStatusDetails = &s7oFy
+var DescribeEdgeConfigurationOutput_EdgeConfig = &sEoy9
+var DescribeEdgeConfigurationOutput_EdgeAgentStatus = &s0b4i
+
+var DescribeImageGenerationConfigurationInput = &shRw7
+var DescribeImageGenerationConfigurationInput_StreamName = &sc3Rw
+var DescribeImageGenerationConfigurationInput_StreamARN = &sjYf4
+
+var DescribeImageGenerationConfigurationOutput = &skJdi
+var DescribeImageGenerationConfigurationOutput_ImageGenerationConfiguration = &s3c50
+
+var DescribeMappedResourceConfigurationInput = &s5WiQ
+var DescribeMappedResourceConfigurationInput_StreamName = &sHOOs
+var DescribeMappedResourceConfigurationInput_StreamARN = &shmkM
+var DescribeMappedResourceConfigurationInput_MaxResults = &sJXfm
+var DescribeMappedResourceConfigurationInput_NextToken = &shyuP
+
+var DescribeMappedResourceConfigurationOutput = &sK0AQ
+var DescribeMappedResourceConfigurationOutput_MappedResourceConfigurationList = &sVuY2
+var DescribeMappedResourceConfigurationOutput_NextToken = &szQl4
+
+var DescribeMediaStorageConfigurationInput = &sE6qM
+var DescribeMediaStorageConfigurationInput_ChannelName = &sROTw
+var DescribeMediaStorageConfigurationInput_ChannelARN = &s8naw
+
+var DescribeMediaStorageConfigurationOutput = &su2ki
+var DescribeMediaStorageConfigurationOutput_MediaStorageConfiguration = &sEw7x
+
+var DescribeNotificationConfigurationInput = &slY3p
+var DescribeNotificationConfigurationInput_StreamName = &s3hzZ
+var DescribeNotificationConfigurationInput_StreamARN = &sGHmE
+
+var DescribeNotificationConfigurationOutput = &szdxv
+var DescribeNotificationConfigurationOutput_NotificationConfiguration = &s3VQU
+
+var DescribeSignalingChannelInput = &spH2m
+var DescribeSignalingChannelInput_ChannelName = &scXT2
+var DescribeSignalingChannelInput_ChannelARN = &sLBCW
+
+var DescribeSignalingChannelOutput = &s4PT8
+var DescribeSignalingChannelOutput_ChannelInfo = &sM7HH
+
+var DescribeStreamInput = &sazKZ
+var DescribeStreamInput_StreamName = &sJu1j
+var DescribeStreamInput_StreamARN = &sGd9C
+
+var DescribeStreamOutput = &sH7JV
+var DescribeStreamOutput_StreamInfo = &s0Gtl
+
+var DescribeStreamStorageConfigurationInput = &sSM0O
+var DescribeStreamStorageConfigurationInput_StreamName = &sGUwb
+var DescribeStreamStorageConfigurationInput_StreamARN = &swNYv
+
+var DescribeStreamStorageConfigurationOutput = &sXSAi
+var DescribeStreamStorageConfigurationOutput_StreamName = &s4sxY
+var DescribeStreamStorageConfigurationOutput_StreamARN = &sJhB2
+var DescribeStreamStorageConfigurationOutput_StreamStorageConfiguration = &s6QHp
+
+var GetDataEndpointInput = &scdw3
+var GetDataEndpointInput_StreamName = &s45WZ
+var GetDataEndpointInput_StreamARN = &sg2G4
+var GetDataEndpointInput_APIName = &swmBR
+
+var GetDataEndpointOutput = &sFKqo
+var GetDataEndpointOutput_DataEndpoint = &ski5w
+
+var GetSignalingChannelEndpointInput = &sVOkp
+var GetSignalingChannelEndpointInput_ChannelARN = &s8UJC
+var GetSignalingChannelEndpointInput_SingleMasterChannelEndpointConfiguration = &s2T5j
+
+var GetSignalingChannelEndpointOutput = &s4Seh
+var GetSignalingChannelEndpointOutput_ResourceEndpointList = &suu3t
+
+var ListEdgeAgentConfigurationsInput = &sbel2
+var ListEdgeAgentConfigurationsInput_HubDeviceArn = &stosG
+var ListEdgeAgentConfigurationsInput_MaxResults = &syNIa
+var ListEdgeAgentConfigurationsInput_NextToken = &s48fu
+
+var ListEdgeAgentConfigurationsOutput = &sVEX6
+var ListEdgeAgentConfigurationsOutput_EdgeConfigs = &s6yTS
+var ListEdgeAgentConfigurationsOutput_NextToken = &sUEWn
+
+var ListSignalingChannelsInput = &saOkP
+var ListSignalingChannelsInput_MaxResults = &sWHZ8
+var ListSignalingChannelsInput_NextToken = &sCNfN
+var ListSignalingChannelsInput_ChannelNameCondition = &sgST3
+
+var ListSignalingChannelsOutput = &sKDpy
+var ListSignalingChannelsOutput_ChannelInfoList = &sRdF9
+var ListSignalingChannelsOutput_NextToken = &sjsM2
+
+var ListStreamsInput = &sbjUf
+var ListStreamsInput_MaxResults = &sulEq
+var ListStreamsInput_NextToken = &sqTrc
+var ListStreamsInput_StreamNameCondition = &sPAKR
+
+var ListStreamsOutput = &sBdgZ
+var ListStreamsOutput_StreamInfoList = &swZO6
+var ListStreamsOutput_NextToken = &s53xd
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_NextToken = &sHXFg
+var ListTagsForResourceInput_ResourceARN = &sILc1
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_NextToken = &sbkjO
+var ListTagsForResourceOutput_Tags = &si1yv
+
+var ListTagsForStreamInput = &sVvft
+var ListTagsForStreamInput_NextToken = &s841e
+var ListTagsForStreamInput_StreamARN = &stYhy
+var ListTagsForStreamInput_StreamName = &sWBgx
+
+var ListTagsForStreamOutput = &slqPV
+var ListTagsForStreamOutput_NextToken = &sGGoI
+var ListTagsForStreamOutput_Tags = &sWinp
+
+var StartEdgeConfigurationUpdateInput = &shSfP
+var StartEdgeConfigurationUpdateInput_StreamName = &s8Ih7
+var StartEdgeConfigurationUpdateInput_StreamARN = &sWLa0
+var StartEdgeConfigurationUpdateInput_EdgeConfig = &sTYZT
+
+var StartEdgeConfigurationUpdateOutput = &sb0zi
+var StartEdgeConfigurationUpdateOutput_StreamName = &sBEpY
+var StartEdgeConfigurationUpdateOutput_StreamARN = &svxpQ
+var StartEdgeConfigurationUpdateOutput_CreationTime = &sSOlB
+var StartEdgeConfigurationUpdateOutput_LastUpdatedTime = &sPjQD
+var StartEdgeConfigurationUpdateOutput_SyncStatus = &soZs4
+var StartEdgeConfigurationUpdateOutput_FailedStatusDetails = &sccax
+var StartEdgeConfigurationUpdateOutput_EdgeConfig = &sHokv
+
+var TagResourceInput = &sC116
+var TagResourceInput_ResourceARN = &sxoZ0
+var TagResourceInput_Tags = &sKSNS
+
+var TagResourceOutput = &sSplO
+
+var TagStreamInput = &s6t2m
+var TagStreamInput_StreamARN = &s9sw7
+var TagStreamInput_StreamName = &sRqCp
+var TagStreamInput_Tags = &sCcrg
+
+var TagStreamOutput = &sxlhy
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_ResourceARN = &sdsPV
+var UntagResourceInput_TagKeyList = &sPsCV
+
+var UntagResourceOutput = &sXYR6
+
+var UntagStreamInput = &sKKdB
+var UntagStreamInput_StreamARN = &s5V5Q
+var UntagStreamInput_StreamName = &smeGP
+var UntagStreamInput_TagKeyList = &sPoeg
+
+var UntagStreamOutput = &s82Sy
+
+var UpdateDataRetentionInput = &sou5d
+var UpdateDataRetentionInput_StreamName = &sV5uO
+var UpdateDataRetentionInput_StreamARN = &sT1Kk
+var UpdateDataRetentionInput_CurrentVersion = &sga2M
+var UpdateDataRetentionInput_Operation = &sLVID
+var UpdateDataRetentionInput_DataRetentionChangeInHours = &srXLD
+
+var UpdateDataRetentionOutput = &sUF14
+
+var UpdateImageGenerationConfigurationInput = &sVHXG
+var UpdateImageGenerationConfigurationInput_StreamName = &sqXdm
+var UpdateImageGenerationConfigurationInput_StreamARN = &sYeEP
+var UpdateImageGenerationConfigurationInput_ImageGenerationConfiguration = &sG5vr
+
+var UpdateImageGenerationConfigurationOutput = &sM6Wt
+
+var UpdateMediaStorageConfigurationInput = &ssDcQ
+var UpdateMediaStorageConfigurationInput_ChannelARN = &sQT8f
+var UpdateMediaStorageConfigurationInput_MediaStorageConfiguration = &szFba
+
+var UpdateMediaStorageConfigurationOutput = &sxYwp
+
+var UpdateNotificationConfigurationInput = &sCE3b
+var UpdateNotificationConfigurationInput_StreamName = &sVxK2
+var UpdateNotificationConfigurationInput_StreamARN = &sDRf4
+var UpdateNotificationConfigurationInput_NotificationConfiguration = &skGK1
+
+var UpdateNotificationConfigurationOutput = &szN8P
+
+var UpdateSignalingChannelInput = &sDlqD
+var UpdateSignalingChannelInput_ChannelARN = &sn8o9
+var UpdateSignalingChannelInput_CurrentVersion = &siOrZ
+var UpdateSignalingChannelInput_SingleMasterConfiguration = &sRc19
+
+var UpdateSignalingChannelOutput = &sfImN
+
+var UpdateStreamInput = &sZfxR
+var UpdateStreamInput_StreamName = &sDorg
+var UpdateStreamInput_StreamARN = &s8nvI
+var UpdateStreamInput_CurrentVersion = &s2PL4
+var UpdateStreamInput_DeviceName = &suHcZ
+var UpdateStreamInput_MediaType = &sE6AD
+
+var UpdateStreamOutput = &snm6U
+
+var UpdateStreamStorageConfigurationInput = &seCfJ
+var UpdateStreamStorageConfigurationInput_StreamName = &sQzYS
+var UpdateStreamStorageConfigurationInput_StreamARN = &spvcz
+var UpdateStreamStorageConfigurationInput_CurrentVersion = &sZxM7
+var UpdateStreamStorageConfigurationInput_StreamStorageConfiguration = &s5kGW
+
+var UpdateStreamStorageConfigurationOutput = &sLgTo
+
+var KinesisVideo_20170930 = &smithy.ServiceSchema{Schema: &sK8ZJ, Version: "2017-09-30"}

@@ -7,4632 +7,3969 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAddFacetToObject                                               smithy.SchemaExtensions
-	eApplySchema                                                    smithy.SchemaExtensions
-	eAttachObject                                                   smithy.SchemaExtensions
-	eAttachPolicy                                                   smithy.SchemaExtensions
-	eAttachToIndex                                                  smithy.SchemaExtensions
-	eAttachTypedLink                                                smithy.SchemaExtensions
-	eBatchRead                                                      smithy.SchemaExtensions
-	eBatchWrite                                                     smithy.SchemaExtensions
-	eCreateDirectory                                                smithy.SchemaExtensions
-	eCreateFacet                                                    smithy.SchemaExtensions
-	eCreateIndex                                                    smithy.SchemaExtensions
-	eCreateObject                                                   smithy.SchemaExtensions
-	eCreateSchema                                                   smithy.SchemaExtensions
-	eCreateTypedLinkFacet                                           smithy.SchemaExtensions
-	eDeleteDirectory                                                smithy.SchemaExtensions
-	eDeleteFacet                                                    smithy.SchemaExtensions
-	eDeleteObject                                                   smithy.SchemaExtensions
-	eDeleteSchema                                                   smithy.SchemaExtensions
-	eDeleteTypedLinkFacet                                           smithy.SchemaExtensions
-	eDetachFromIndex                                                smithy.SchemaExtensions
-	eDetachObject                                                   smithy.SchemaExtensions
-	eDetachPolicy                                                   smithy.SchemaExtensions
-	eDetachTypedLink                                                smithy.SchemaExtensions
-	eDisableDirectory                                               smithy.SchemaExtensions
-	eEnableDirectory                                                smithy.SchemaExtensions
-	eGetAppliedSchemaVersion                                        smithy.SchemaExtensions
-	eGetDirectory                                                   smithy.SchemaExtensions
-	eGetFacet                                                       smithy.SchemaExtensions
-	eGetLinkAttributes                                              smithy.SchemaExtensions
-	eGetObjectAttributes                                            smithy.SchemaExtensions
-	eGetObjectInformation                                           smithy.SchemaExtensions
-	eGetSchemaAsJson                                                smithy.SchemaExtensions
-	eGetTypedLinkFacetInformation                                   smithy.SchemaExtensions
-	eListAppliedSchemaArns                                          smithy.SchemaExtensions
-	eListAttachedIndices                                            smithy.SchemaExtensions
-	eListDevelopmentSchemaArns                                      smithy.SchemaExtensions
-	eListDirectories                                                smithy.SchemaExtensions
-	eListFacetAttributes                                            smithy.SchemaExtensions
-	eListFacetNames                                                 smithy.SchemaExtensions
-	eListIncomingTypedLinks                                         smithy.SchemaExtensions
-	eListIndex                                                      smithy.SchemaExtensions
-	eListManagedSchemaArns                                          smithy.SchemaExtensions
-	eListObjectAttributes                                           smithy.SchemaExtensions
-	eListObjectChildren                                             smithy.SchemaExtensions
-	eListObjectParentPaths                                          smithy.SchemaExtensions
-	eListObjectParents                                              smithy.SchemaExtensions
-	eListObjectPolicies                                             smithy.SchemaExtensions
-	eListOutgoingTypedLinks                                         smithy.SchemaExtensions
-	eListPolicyAttachments                                          smithy.SchemaExtensions
-	eListPublishedSchemaArns                                        smithy.SchemaExtensions
-	eListTagsForResource                                            smithy.SchemaExtensions
-	eListTypedLinkFacetAttributes                                   smithy.SchemaExtensions
-	eListTypedLinkFacetNames                                        smithy.SchemaExtensions
-	eLookupPolicy                                                   smithy.SchemaExtensions
-	ePublishSchema                                                  smithy.SchemaExtensions
-	ePutSchemaFromJson                                              smithy.SchemaExtensions
-	eRemoveFacetFromObject                                          smithy.SchemaExtensions
-	eTagResource                                                    smithy.SchemaExtensions
-	eUntagResource                                                  smithy.SchemaExtensions
-	eUpdateFacet                                                    smithy.SchemaExtensions
-	eUpdateLinkAttributes                                           smithy.SchemaExtensions
-	eUpdateObjectAttributes                                         smithy.SchemaExtensions
-	eUpdateSchema                                                   smithy.SchemaExtensions
-	eUpdateTypedLinkFacet                                           smithy.SchemaExtensions
-	eUpgradeAppliedSchema                                           smithy.SchemaExtensions
-	eUpgradePublishedSchema                                         smithy.SchemaExtensions
-	e_AmazonCloudDirectory_20170111                                 smithy.SchemaExtensions
-	eAccessDeniedException                                          smithy.SchemaExtensions
-	eAccessDeniedException_Message                                  smithy.SchemaExtensions
-	e_Arn                                                           smithy.SchemaExtensions
-	e_Arns                                                          smithy.SchemaExtensions
-	e_Arns_member                                                   smithy.SchemaExtensions
-	eAttributeKey                                                   smithy.SchemaExtensions
-	eAttributeKey_SchemaArn                                         smithy.SchemaExtensions
-	eAttributeKey_FacetName                                         smithy.SchemaExtensions
-	eAttributeKey_Name                                              smithy.SchemaExtensions
-	eAttributeKeyAndValue                                           smithy.SchemaExtensions
-	eAttributeKeyAndValue_Key                                       smithy.SchemaExtensions
-	eAttributeKeyAndValue_Value                                     smithy.SchemaExtensions
-	e_AttributeKeyAndValueList                                      smithy.SchemaExtensions
-	e_AttributeKeyAndValueList_member                               smithy.SchemaExtensions
-	e_AttributeKeyList                                              smithy.SchemaExtensions
-	e_AttributeKeyList_member                                       smithy.SchemaExtensions
-	e_AttributeName                                                 smithy.SchemaExtensions
-	eAttributeNameAndValue                                          smithy.SchemaExtensions
-	eAttributeNameAndValue_AttributeName                            smithy.SchemaExtensions
-	eAttributeNameAndValue_Value                                    smithy.SchemaExtensions
-	e_AttributeNameAndValueList                                     smithy.SchemaExtensions
-	e_AttributeNameAndValueList_member                              smithy.SchemaExtensions
-	e_AttributeNameList                                             smithy.SchemaExtensions
-	e_AttributeNameList_member                                      smithy.SchemaExtensions
-	eBatchAddFacetToObject                                          smithy.SchemaExtensions
-	eBatchAddFacetToObject_SchemaFacet                              smithy.SchemaExtensions
-	eBatchAddFacetToObject_ObjectAttributeList                      smithy.SchemaExtensions
-	eBatchAddFacetToObject_ObjectReference                          smithy.SchemaExtensions
-	eBatchAddFacetToObjectResponse                                  smithy.SchemaExtensions
-	eBatchAttachObject                                              smithy.SchemaExtensions
-	eBatchAttachObject_ParentReference                              smithy.SchemaExtensions
-	eBatchAttachObject_ChildReference                               smithy.SchemaExtensions
-	eBatchAttachObject_LinkName                                     smithy.SchemaExtensions
-	eBatchAttachObjectResponse                                      smithy.SchemaExtensions
-	eBatchAttachObjectResponse_attachedObjectIdentifier             smithy.SchemaExtensions
-	eBatchAttachPolicy                                              smithy.SchemaExtensions
-	eBatchAttachPolicy_PolicyReference                              smithy.SchemaExtensions
-	eBatchAttachPolicy_ObjectReference                              smithy.SchemaExtensions
-	eBatchAttachPolicyResponse                                      smithy.SchemaExtensions
-	eBatchAttachToIndex                                             smithy.SchemaExtensions
-	eBatchAttachToIndex_IndexReference                              smithy.SchemaExtensions
-	eBatchAttachToIndex_TargetReference                             smithy.SchemaExtensions
-	eBatchAttachToIndexResponse                                     smithy.SchemaExtensions
-	eBatchAttachToIndexResponse_AttachedObjectIdentifier            smithy.SchemaExtensions
-	eBatchAttachTypedLink                                           smithy.SchemaExtensions
-	eBatchAttachTypedLink_SourceObjectReference                     smithy.SchemaExtensions
-	eBatchAttachTypedLink_TargetObjectReference                     smithy.SchemaExtensions
-	eBatchAttachTypedLink_TypedLinkFacet                            smithy.SchemaExtensions
-	eBatchAttachTypedLink_Attributes                                smithy.SchemaExtensions
-	eBatchAttachTypedLinkResponse                                   smithy.SchemaExtensions
-	eBatchAttachTypedLinkResponse_TypedLinkSpecifier                smithy.SchemaExtensions
-	eBatchCreateIndex                                               smithy.SchemaExtensions
-	eBatchCreateIndex_OrderedIndexedAttributeList                   smithy.SchemaExtensions
-	eBatchCreateIndex_IsUnique                                      smithy.SchemaExtensions
-	eBatchCreateIndex_ParentReference                               smithy.SchemaExtensions
-	eBatchCreateIndex_LinkName                                      smithy.SchemaExtensions
-	eBatchCreateIndex_BatchReferenceName                            smithy.SchemaExtensions
-	eBatchCreateIndexResponse                                       smithy.SchemaExtensions
-	eBatchCreateIndexResponse_ObjectIdentifier                      smithy.SchemaExtensions
-	eBatchCreateObject                                              smithy.SchemaExtensions
-	eBatchCreateObject_SchemaFacet                                  smithy.SchemaExtensions
-	eBatchCreateObject_ObjectAttributeList                          smithy.SchemaExtensions
-	eBatchCreateObject_ParentReference                              smithy.SchemaExtensions
-	eBatchCreateObject_LinkName                                     smithy.SchemaExtensions
-	eBatchCreateObject_BatchReferenceName                           smithy.SchemaExtensions
-	eBatchCreateObjectResponse                                      smithy.SchemaExtensions
-	eBatchCreateObjectResponse_ObjectIdentifier                     smithy.SchemaExtensions
-	eBatchDeleteObject                                              smithy.SchemaExtensions
-	eBatchDeleteObject_ObjectReference                              smithy.SchemaExtensions
-	eBatchDeleteObjectResponse                                      smithy.SchemaExtensions
-	eBatchDetachFromIndex                                           smithy.SchemaExtensions
-	eBatchDetachFromIndex_IndexReference                            smithy.SchemaExtensions
-	eBatchDetachFromIndex_TargetReference                           smithy.SchemaExtensions
-	eBatchDetachFromIndexResponse                                   smithy.SchemaExtensions
-	eBatchDetachFromIndexResponse_DetachedObjectIdentifier          smithy.SchemaExtensions
-	eBatchDetachObject                                              smithy.SchemaExtensions
-	eBatchDetachObject_ParentReference                              smithy.SchemaExtensions
-	eBatchDetachObject_LinkName                                     smithy.SchemaExtensions
-	eBatchDetachObject_BatchReferenceName                           smithy.SchemaExtensions
-	eBatchDetachObjectResponse                                      smithy.SchemaExtensions
-	eBatchDetachObjectResponse_detachedObjectIdentifier             smithy.SchemaExtensions
-	eBatchDetachPolicy                                              smithy.SchemaExtensions
-	eBatchDetachPolicy_PolicyReference                              smithy.SchemaExtensions
-	eBatchDetachPolicy_ObjectReference                              smithy.SchemaExtensions
-	eBatchDetachPolicyResponse                                      smithy.SchemaExtensions
-	eBatchDetachTypedLink                                           smithy.SchemaExtensions
-	eBatchDetachTypedLink_TypedLinkSpecifier                        smithy.SchemaExtensions
-	eBatchDetachTypedLinkResponse                                   smithy.SchemaExtensions
-	eBatchGetLinkAttributes                                         smithy.SchemaExtensions
-	eBatchGetLinkAttributes_TypedLinkSpecifier                      smithy.SchemaExtensions
-	eBatchGetLinkAttributes_AttributeNames                          smithy.SchemaExtensions
-	eBatchGetLinkAttributesResponse                                 smithy.SchemaExtensions
-	eBatchGetLinkAttributesResponse_Attributes                      smithy.SchemaExtensions
-	eBatchGetObjectAttributes                                       smithy.SchemaExtensions
-	eBatchGetObjectAttributes_ObjectReference                       smithy.SchemaExtensions
-	eBatchGetObjectAttributes_SchemaFacet                           smithy.SchemaExtensions
-	eBatchGetObjectAttributes_AttributeNames                        smithy.SchemaExtensions
-	eBatchGetObjectAttributesResponse                               smithy.SchemaExtensions
-	eBatchGetObjectAttributesResponse_Attributes                    smithy.SchemaExtensions
-	eBatchGetObjectInformation                                      smithy.SchemaExtensions
-	eBatchGetObjectInformation_ObjectReference                      smithy.SchemaExtensions
-	eBatchGetObjectInformationResponse                              smithy.SchemaExtensions
-	eBatchGetObjectInformationResponse_SchemaFacets                 smithy.SchemaExtensions
-	eBatchGetObjectInformationResponse_ObjectIdentifier             smithy.SchemaExtensions
-	eBatchListAttachedIndices                                       smithy.SchemaExtensions
-	eBatchListAttachedIndices_TargetReference                       smithy.SchemaExtensions
-	eBatchListAttachedIndices_NextToken                             smithy.SchemaExtensions
-	eBatchListAttachedIndices_MaxResults                            smithy.SchemaExtensions
-	eBatchListAttachedIndicesResponse                               smithy.SchemaExtensions
-	eBatchListAttachedIndicesResponse_IndexAttachments              smithy.SchemaExtensions
-	eBatchListAttachedIndicesResponse_NextToken                     smithy.SchemaExtensions
-	eBatchListIncomingTypedLinks                                    smithy.SchemaExtensions
-	eBatchListIncomingTypedLinks_ObjectReference                    smithy.SchemaExtensions
-	eBatchListIncomingTypedLinks_FilterAttributeRanges              smithy.SchemaExtensions
-	eBatchListIncomingTypedLinks_FilterTypedLink                    smithy.SchemaExtensions
-	eBatchListIncomingTypedLinks_NextToken                          smithy.SchemaExtensions
-	eBatchListIncomingTypedLinks_MaxResults                         smithy.SchemaExtensions
-	eBatchListIncomingTypedLinksResponse                            smithy.SchemaExtensions
-	eBatchListIncomingTypedLinksResponse_LinkSpecifiers             smithy.SchemaExtensions
-	eBatchListIncomingTypedLinksResponse_NextToken                  smithy.SchemaExtensions
-	eBatchListIndex                                                 smithy.SchemaExtensions
-	eBatchListIndex_RangesOnIndexedValues                           smithy.SchemaExtensions
-	eBatchListIndex_IndexReference                                  smithy.SchemaExtensions
-	eBatchListIndex_MaxResults                                      smithy.SchemaExtensions
-	eBatchListIndex_NextToken                                       smithy.SchemaExtensions
-	eBatchListIndexResponse                                         smithy.SchemaExtensions
-	eBatchListIndexResponse_IndexAttachments                        smithy.SchemaExtensions
-	eBatchListIndexResponse_NextToken                               smithy.SchemaExtensions
-	eBatchListObjectAttributes                                      smithy.SchemaExtensions
-	eBatchListObjectAttributes_ObjectReference                      smithy.SchemaExtensions
-	eBatchListObjectAttributes_NextToken                            smithy.SchemaExtensions
-	eBatchListObjectAttributes_MaxResults                           smithy.SchemaExtensions
-	eBatchListObjectAttributes_FacetFilter                          smithy.SchemaExtensions
-	eBatchListObjectAttributesResponse                              smithy.SchemaExtensions
-	eBatchListObjectAttributesResponse_Attributes                   smithy.SchemaExtensions
-	eBatchListObjectAttributesResponse_NextToken                    smithy.SchemaExtensions
-	eBatchListObjectChildren                                        smithy.SchemaExtensions
-	eBatchListObjectChildren_ObjectReference                        smithy.SchemaExtensions
-	eBatchListObjectChildren_NextToken                              smithy.SchemaExtensions
-	eBatchListObjectChildren_MaxResults                             smithy.SchemaExtensions
-	eBatchListObjectChildrenResponse                                smithy.SchemaExtensions
-	eBatchListObjectChildrenResponse_Children                       smithy.SchemaExtensions
-	eBatchListObjectChildrenResponse_NextToken                      smithy.SchemaExtensions
-	eBatchListObjectParentPaths                                     smithy.SchemaExtensions
-	eBatchListObjectParentPaths_ObjectReference                     smithy.SchemaExtensions
-	eBatchListObjectParentPaths_NextToken                           smithy.SchemaExtensions
-	eBatchListObjectParentPaths_MaxResults                          smithy.SchemaExtensions
-	eBatchListObjectParentPathsResponse                             smithy.SchemaExtensions
-	eBatchListObjectParentPathsResponse_PathToObjectIdentifiersList smithy.SchemaExtensions
-	eBatchListObjectParentPathsResponse_NextToken                   smithy.SchemaExtensions
-	eBatchListObjectParents                                         smithy.SchemaExtensions
-	eBatchListObjectParents_ObjectReference                         smithy.SchemaExtensions
-	eBatchListObjectParents_NextToken                               smithy.SchemaExtensions
-	eBatchListObjectParents_MaxResults                              smithy.SchemaExtensions
-	eBatchListObjectParentsResponse                                 smithy.SchemaExtensions
-	eBatchListObjectParentsResponse_ParentLinks                     smithy.SchemaExtensions
-	eBatchListObjectParentsResponse_NextToken                       smithy.SchemaExtensions
-	eBatchListObjectPolicies                                        smithy.SchemaExtensions
-	eBatchListObjectPolicies_ObjectReference                        smithy.SchemaExtensions
-	eBatchListObjectPolicies_NextToken                              smithy.SchemaExtensions
-	eBatchListObjectPolicies_MaxResults                             smithy.SchemaExtensions
-	eBatchListObjectPoliciesResponse                                smithy.SchemaExtensions
-	eBatchListObjectPoliciesResponse_AttachedPolicyIds              smithy.SchemaExtensions
-	eBatchListObjectPoliciesResponse_NextToken                      smithy.SchemaExtensions
-	eBatchListOutgoingTypedLinks                                    smithy.SchemaExtensions
-	eBatchListOutgoingTypedLinks_ObjectReference                    smithy.SchemaExtensions
-	eBatchListOutgoingTypedLinks_FilterAttributeRanges              smithy.SchemaExtensions
-	eBatchListOutgoingTypedLinks_FilterTypedLink                    smithy.SchemaExtensions
-	eBatchListOutgoingTypedLinks_NextToken                          smithy.SchemaExtensions
-	eBatchListOutgoingTypedLinks_MaxResults                         smithy.SchemaExtensions
-	eBatchListOutgoingTypedLinksResponse                            smithy.SchemaExtensions
-	eBatchListOutgoingTypedLinksResponse_TypedLinkSpecifiers        smithy.SchemaExtensions
-	eBatchListOutgoingTypedLinksResponse_NextToken                  smithy.SchemaExtensions
-	eBatchListPolicyAttachments                                     smithy.SchemaExtensions
-	eBatchListPolicyAttachments_PolicyReference                     smithy.SchemaExtensions
-	eBatchListPolicyAttachments_NextToken                           smithy.SchemaExtensions
-	eBatchListPolicyAttachments_MaxResults                          smithy.SchemaExtensions
-	eBatchListPolicyAttachmentsResponse                             smithy.SchemaExtensions
-	eBatchListPolicyAttachmentsResponse_ObjectIdentifiers           smithy.SchemaExtensions
-	eBatchListPolicyAttachmentsResponse_NextToken                   smithy.SchemaExtensions
-	eBatchLookupPolicy                                              smithy.SchemaExtensions
-	eBatchLookupPolicy_ObjectReference                              smithy.SchemaExtensions
-	eBatchLookupPolicy_NextToken                                    smithy.SchemaExtensions
-	eBatchLookupPolicy_MaxResults                                   smithy.SchemaExtensions
-	eBatchLookupPolicyResponse                                      smithy.SchemaExtensions
-	eBatchLookupPolicyResponse_PolicyToPathList                     smithy.SchemaExtensions
-	eBatchLookupPolicyResponse_NextToken                            smithy.SchemaExtensions
-	e_BatchOperationIndex                                           smithy.SchemaExtensions
-	eBatchReadException                                             smithy.SchemaExtensions
-	eBatchReadException_Type                                        smithy.SchemaExtensions
-	eBatchReadException_Message                                     smithy.SchemaExtensions
-	eBatchReadExceptionType                                         smithy.SchemaExtensions
-	eBatchReadExceptionType_ValidationException                     smithy.SchemaExtensions
-	eBatchReadExceptionType_InvalidArnException                     smithy.SchemaExtensions
-	eBatchReadExceptionType_ResourceNotFoundException               smithy.SchemaExtensions
-	eBatchReadExceptionType_InvalidNextTokenException               smithy.SchemaExtensions
-	eBatchReadExceptionType_AccessDeniedException                   smithy.SchemaExtensions
-	eBatchReadExceptionType_NotNodeException                        smithy.SchemaExtensions
-	eBatchReadExceptionType_FacetValidationException                smithy.SchemaExtensions
-	eBatchReadExceptionType_CannotListParentOfRootException         smithy.SchemaExtensions
-	eBatchReadExceptionType_NotIndexException                       smithy.SchemaExtensions
-	eBatchReadExceptionType_NotPolicyException                      smithy.SchemaExtensions
-	eBatchReadExceptionType_DirectoryNotEnabledException            smithy.SchemaExtensions
-	eBatchReadExceptionType_LimitExceededException                  smithy.SchemaExtensions
-	eBatchReadExceptionType_InternalServiceException                smithy.SchemaExtensions
-	eBatchReadOperation                                             smithy.SchemaExtensions
-	eBatchReadOperation_ListObjectAttributes                        smithy.SchemaExtensions
-	eBatchReadOperation_ListObjectChildren                          smithy.SchemaExtensions
-	eBatchReadOperation_ListAttachedIndices                         smithy.SchemaExtensions
-	eBatchReadOperation_ListObjectParentPaths                       smithy.SchemaExtensions
-	eBatchReadOperation_GetObjectInformation                        smithy.SchemaExtensions
-	eBatchReadOperation_GetObjectAttributes                         smithy.SchemaExtensions
-	eBatchReadOperation_ListObjectParents                           smithy.SchemaExtensions
-	eBatchReadOperation_ListObjectPolicies                          smithy.SchemaExtensions
-	eBatchReadOperation_ListPolicyAttachments                       smithy.SchemaExtensions
-	eBatchReadOperation_LookupPolicy                                smithy.SchemaExtensions
-	eBatchReadOperation_ListIndex                                   smithy.SchemaExtensions
-	eBatchReadOperation_ListOutgoingTypedLinks                      smithy.SchemaExtensions
-	eBatchReadOperation_ListIncomingTypedLinks                      smithy.SchemaExtensions
-	eBatchReadOperation_GetLinkAttributes                           smithy.SchemaExtensions
-	e_BatchReadOperationList                                        smithy.SchemaExtensions
-	e_BatchReadOperationList_member                                 smithy.SchemaExtensions
-	eBatchReadOperationResponse                                     smithy.SchemaExtensions
-	eBatchReadOperationResponse_SuccessfulResponse                  smithy.SchemaExtensions
-	eBatchReadOperationResponse_ExceptionResponse                   smithy.SchemaExtensions
-	e_BatchReadOperationResponseList                                smithy.SchemaExtensions
-	e_BatchReadOperationResponseList_member                         smithy.SchemaExtensions
-	eBatchReadSuccessfulResponse                                    smithy.SchemaExtensions
-	eBatchReadSuccessfulResponse_ListObjectAttributes               smithy.SchemaExtensions
-	eBatchReadSuccessfulResponse_ListObjectChildren                 smithy.SchemaExtensions
-	eBatchReadSuccessfulResponse_GetObjectInformation               smithy.SchemaExtensions
-	eBatchReadSuccessfulResponse_GetObjectAttributes                smithy.SchemaExtensions
-	eBatchReadSuccessfulResponse_ListAttachedIndices                smithy.SchemaExtensions
-	eBatchReadSuccessfulResponse_ListObjectParentPaths              smithy.SchemaExtensions
-	eBatchReadSuccessfulResponse_ListObjectPolicies                 smithy.SchemaExtensions
-	eBatchReadSuccessfulResponse_ListPolicyAttachments              smithy.SchemaExtensions
-	eBatchReadSuccessfulResponse_LookupPolicy                       smithy.SchemaExtensions
-	eBatchReadSuccessfulResponse_ListIndex                          smithy.SchemaExtensions
-	eBatchReadSuccessfulResponse_ListOutgoingTypedLinks             smithy.SchemaExtensions
-	eBatchReadSuccessfulResponse_ListIncomingTypedLinks             smithy.SchemaExtensions
-	eBatchReadSuccessfulResponse_GetLinkAttributes                  smithy.SchemaExtensions
-	eBatchReadSuccessfulResponse_ListObjectParents                  smithy.SchemaExtensions
-	e_BatchReferenceName                                            smithy.SchemaExtensions
-	eBatchRemoveFacetFromObject                                     smithy.SchemaExtensions
-	eBatchRemoveFacetFromObject_SchemaFacet                         smithy.SchemaExtensions
-	eBatchRemoveFacetFromObject_ObjectReference                     smithy.SchemaExtensions
-	eBatchRemoveFacetFromObjectResponse                             smithy.SchemaExtensions
-	eBatchUpdateLinkAttributes                                      smithy.SchemaExtensions
-	eBatchUpdateLinkAttributes_TypedLinkSpecifier                   smithy.SchemaExtensions
-	eBatchUpdateLinkAttributes_AttributeUpdates                     smithy.SchemaExtensions
-	eBatchUpdateLinkAttributesResponse                              smithy.SchemaExtensions
-	eBatchUpdateObjectAttributes                                    smithy.SchemaExtensions
-	eBatchUpdateObjectAttributes_ObjectReference                    smithy.SchemaExtensions
-	eBatchUpdateObjectAttributes_AttributeUpdates                   smithy.SchemaExtensions
-	eBatchUpdateObjectAttributesResponse                            smithy.SchemaExtensions
-	eBatchUpdateObjectAttributesResponse_ObjectIdentifier           smithy.SchemaExtensions
-	eBatchWriteException                                            smithy.SchemaExtensions
-	eBatchWriteException_Index                                      smithy.SchemaExtensions
-	eBatchWriteException_Type                                       smithy.SchemaExtensions
-	eBatchWriteException_Message                                    smithy.SchemaExtensions
-	eBatchWriteExceptionType                                        smithy.SchemaExtensions
-	eBatchWriteExceptionType_InternalServiceException               smithy.SchemaExtensions
-	eBatchWriteExceptionType_ValidationException                    smithy.SchemaExtensions
-	eBatchWriteExceptionType_InvalidArnException                    smithy.SchemaExtensions
-	eBatchWriteExceptionType_LinkNameAlreadyInUseException          smithy.SchemaExtensions
-	eBatchWriteExceptionType_StillContainsLinksException            smithy.SchemaExtensions
-	eBatchWriteExceptionType_FacetValidationException               smithy.SchemaExtensions
-	eBatchWriteExceptionType_ObjectNotDetachedException             smithy.SchemaExtensions
-	eBatchWriteExceptionType_ResourceNotFoundException              smithy.SchemaExtensions
-	eBatchWriteExceptionType_AccessDeniedException                  smithy.SchemaExtensions
-	eBatchWriteExceptionType_InvalidAttachmentException             smithy.SchemaExtensions
-	eBatchWriteExceptionType_NotIndexException                      smithy.SchemaExtensions
-	eBatchWriteExceptionType_NotNodeException                       smithy.SchemaExtensions
-	eBatchWriteExceptionType_IndexedAttributeMissingException       smithy.SchemaExtensions
-	eBatchWriteExceptionType_ObjectAlreadyDetachedException         smithy.SchemaExtensions
-	eBatchWriteExceptionType_NotPolicyException                     smithy.SchemaExtensions
-	eBatchWriteExceptionType_DirectoryNotEnabledException           smithy.SchemaExtensions
-	eBatchWriteExceptionType_LimitExceededException                 smithy.SchemaExtensions
-	eBatchWriteExceptionType_UnsupportedIndexTypeException          smithy.SchemaExtensions
-	eBatchWriteOperation                                            smithy.SchemaExtensions
-	eBatchWriteOperation_CreateObject                               smithy.SchemaExtensions
-	eBatchWriteOperation_AttachObject                               smithy.SchemaExtensions
-	eBatchWriteOperation_DetachObject                               smithy.SchemaExtensions
-	eBatchWriteOperation_UpdateObjectAttributes                     smithy.SchemaExtensions
-	eBatchWriteOperation_DeleteObject                               smithy.SchemaExtensions
-	eBatchWriteOperation_AddFacetToObject                           smithy.SchemaExtensions
-	eBatchWriteOperation_RemoveFacetFromObject                      smithy.SchemaExtensions
-	eBatchWriteOperation_AttachPolicy                               smithy.SchemaExtensions
-	eBatchWriteOperation_DetachPolicy                               smithy.SchemaExtensions
-	eBatchWriteOperation_CreateIndex                                smithy.SchemaExtensions
-	eBatchWriteOperation_AttachToIndex                              smithy.SchemaExtensions
-	eBatchWriteOperation_DetachFromIndex                            smithy.SchemaExtensions
-	eBatchWriteOperation_AttachTypedLink                            smithy.SchemaExtensions
-	eBatchWriteOperation_DetachTypedLink                            smithy.SchemaExtensions
-	eBatchWriteOperation_UpdateLinkAttributes                       smithy.SchemaExtensions
-	e_BatchWriteOperationList                                       smithy.SchemaExtensions
-	e_BatchWriteOperationList_member                                smithy.SchemaExtensions
-	eBatchWriteOperationResponse                                    smithy.SchemaExtensions
-	eBatchWriteOperationResponse_CreateObject                       smithy.SchemaExtensions
-	eBatchWriteOperationResponse_AttachObject                       smithy.SchemaExtensions
-	eBatchWriteOperationResponse_DetachObject                       smithy.SchemaExtensions
-	eBatchWriteOperationResponse_UpdateObjectAttributes             smithy.SchemaExtensions
-	eBatchWriteOperationResponse_DeleteObject                       smithy.SchemaExtensions
-	eBatchWriteOperationResponse_AddFacetToObject                   smithy.SchemaExtensions
-	eBatchWriteOperationResponse_RemoveFacetFromObject              smithy.SchemaExtensions
-	eBatchWriteOperationResponse_AttachPolicy                       smithy.SchemaExtensions
-	eBatchWriteOperationResponse_DetachPolicy                       smithy.SchemaExtensions
-	eBatchWriteOperationResponse_CreateIndex                        smithy.SchemaExtensions
-	eBatchWriteOperationResponse_AttachToIndex                      smithy.SchemaExtensions
-	eBatchWriteOperationResponse_DetachFromIndex                    smithy.SchemaExtensions
-	eBatchWriteOperationResponse_AttachTypedLink                    smithy.SchemaExtensions
-	eBatchWriteOperationResponse_DetachTypedLink                    smithy.SchemaExtensions
-	eBatchWriteOperationResponse_UpdateLinkAttributes               smithy.SchemaExtensions
-	e_BatchWriteOperationResponseList                               smithy.SchemaExtensions
-	e_BatchWriteOperationResponseList_member                        smithy.SchemaExtensions
-	e_BinaryAttributeValue                                          smithy.SchemaExtensions
-	e_Bool                                                          smithy.SchemaExtensions
-	e_BooleanAttributeValue                                         smithy.SchemaExtensions
-	eCannotListParentOfRootException                                smithy.SchemaExtensions
-	eCannotListParentOfRootException_Message                        smithy.SchemaExtensions
-	eConsistencyLevel                                               smithy.SchemaExtensions
-	eConsistencyLevel_SERIALIZABLE                                  smithy.SchemaExtensions
-	eConsistencyLevel_EVENTUAL                                      smithy.SchemaExtensions
-	e_Date                                                          smithy.SchemaExtensions
-	e_DatetimeAttributeValue                                        smithy.SchemaExtensions
-	eDirectory                                                      smithy.SchemaExtensions
-	eDirectory_Name                                                 smithy.SchemaExtensions
-	eDirectory_DirectoryArn                                         smithy.SchemaExtensions
-	eDirectory_State                                                smithy.SchemaExtensions
-	eDirectory_CreationDateTime                                     smithy.SchemaExtensions
-	eDirectoryAlreadyExistsException                                smithy.SchemaExtensions
-	eDirectoryAlreadyExistsException_Message                        smithy.SchemaExtensions
-	e_DirectoryArn                                                  smithy.SchemaExtensions
-	eDirectoryDeletedException                                      smithy.SchemaExtensions
-	eDirectoryDeletedException_Message                              smithy.SchemaExtensions
-	e_DirectoryList                                                 smithy.SchemaExtensions
-	e_DirectoryList_member                                          smithy.SchemaExtensions
-	e_DirectoryName                                                 smithy.SchemaExtensions
-	eDirectoryNotDisabledException                                  smithy.SchemaExtensions
-	eDirectoryNotDisabledException_Message                          smithy.SchemaExtensions
-	eDirectoryNotEnabledException                                   smithy.SchemaExtensions
-	eDirectoryNotEnabledException_Message                           smithy.SchemaExtensions
-	eDirectoryState                                                 smithy.SchemaExtensions
-	eDirectoryState_ENABLED                                         smithy.SchemaExtensions
-	eDirectoryState_DISABLED                                        smithy.SchemaExtensions
-	eDirectoryState_DELETED                                         smithy.SchemaExtensions
-	e_ExceptionMessage                                              smithy.SchemaExtensions
-	eFacet                                                          smithy.SchemaExtensions
-	eFacet_Name                                                     smithy.SchemaExtensions
-	eFacet_ObjectType                                               smithy.SchemaExtensions
-	eFacet_FacetStyle                                               smithy.SchemaExtensions
-	eFacetAlreadyExistsException                                    smithy.SchemaExtensions
-	eFacetAlreadyExistsException_Message                            smithy.SchemaExtensions
-	eFacetAttribute                                                 smithy.SchemaExtensions
-	eFacetAttribute_Name                                            smithy.SchemaExtensions
-	eFacetAttribute_AttributeDefinition                             smithy.SchemaExtensions
-	eFacetAttribute_AttributeReference                              smithy.SchemaExtensions
-	eFacetAttribute_RequiredBehavior                                smithy.SchemaExtensions
-	eFacetAttributeDefinition                                       smithy.SchemaExtensions
-	eFacetAttributeDefinition_Type                                  smithy.SchemaExtensions
-	eFacetAttributeDefinition_DefaultValue                          smithy.SchemaExtensions
-	eFacetAttributeDefinition_IsImmutable                           smithy.SchemaExtensions
-	eFacetAttributeDefinition_Rules                                 smithy.SchemaExtensions
-	e_FacetAttributeList                                            smithy.SchemaExtensions
-	e_FacetAttributeList_member                                     smithy.SchemaExtensions
-	eFacetAttributeReference                                        smithy.SchemaExtensions
-	eFacetAttributeReference_TargetFacetName                        smithy.SchemaExtensions
-	eFacetAttributeReference_TargetAttributeName                    smithy.SchemaExtensions
-	eFacetAttributeType                                             smithy.SchemaExtensions
-	eFacetAttributeType_STRING                                      smithy.SchemaExtensions
-	eFacetAttributeType_BINARY                                      smithy.SchemaExtensions
-	eFacetAttributeType_BOOLEAN                                     smithy.SchemaExtensions
-	eFacetAttributeType_NUMBER                                      smithy.SchemaExtensions
-	eFacetAttributeType_DATETIME                                    smithy.SchemaExtensions
-	eFacetAttributeType_VARIANT                                     smithy.SchemaExtensions
-	eFacetAttributeUpdate                                           smithy.SchemaExtensions
-	eFacetAttributeUpdate_Attribute                                 smithy.SchemaExtensions
-	eFacetAttributeUpdate_Action                                    smithy.SchemaExtensions
-	e_FacetAttributeUpdateList                                      smithy.SchemaExtensions
-	e_FacetAttributeUpdateList_member                               smithy.SchemaExtensions
-	eFacetInUseException                                            smithy.SchemaExtensions
-	eFacetInUseException_Message                                    smithy.SchemaExtensions
-	e_FacetName                                                     smithy.SchemaExtensions
-	e_FacetNameList                                                 smithy.SchemaExtensions
-	e_FacetNameList_member                                          smithy.SchemaExtensions
-	eFacetNotFoundException                                         smithy.SchemaExtensions
-	eFacetNotFoundException_Message                                 smithy.SchemaExtensions
-	eFacetStyle                                                     smithy.SchemaExtensions
-	eFacetStyle_STATIC                                              smithy.SchemaExtensions
-	eFacetStyle_DYNAMIC                                             smithy.SchemaExtensions
-	eFacetValidationException                                       smithy.SchemaExtensions
-	eFacetValidationException_Message                               smithy.SchemaExtensions
-	eIncompatibleSchemaException                                    smithy.SchemaExtensions
-	eIncompatibleSchemaException_Message                            smithy.SchemaExtensions
-	eIndexAttachment                                                smithy.SchemaExtensions
-	eIndexAttachment_IndexedAttributes                              smithy.SchemaExtensions
-	eIndexAttachment_ObjectIdentifier                               smithy.SchemaExtensions
-	e_IndexAttachmentList                                           smithy.SchemaExtensions
-	e_IndexAttachmentList_member                                    smithy.SchemaExtensions
-	eIndexedAttributeMissingException                               smithy.SchemaExtensions
-	eIndexedAttributeMissingException_Message                       smithy.SchemaExtensions
-	eInternalServiceException                                       smithy.SchemaExtensions
-	eInternalServiceException_Message                               smithy.SchemaExtensions
-	eInvalidArnException                                            smithy.SchemaExtensions
-	eInvalidArnException_Message                                    smithy.SchemaExtensions
-	eInvalidAttachmentException                                     smithy.SchemaExtensions
-	eInvalidAttachmentException_Message                             smithy.SchemaExtensions
-	eInvalidFacetUpdateException                                    smithy.SchemaExtensions
-	eInvalidFacetUpdateException_Message                            smithy.SchemaExtensions
-	eInvalidNextTokenException                                      smithy.SchemaExtensions
-	eInvalidNextTokenException_Message                              smithy.SchemaExtensions
-	eInvalidRuleException                                           smithy.SchemaExtensions
-	eInvalidRuleException_Message                                   smithy.SchemaExtensions
-	eInvalidSchemaDocException                                      smithy.SchemaExtensions
-	eInvalidSchemaDocException_Message                              smithy.SchemaExtensions
-	eInvalidTaggingRequestException                                 smithy.SchemaExtensions
-	eInvalidTaggingRequestException_Message                         smithy.SchemaExtensions
-	eLimitExceededException                                         smithy.SchemaExtensions
-	eLimitExceededException_Message                                 smithy.SchemaExtensions
-	eLinkAttributeAction                                            smithy.SchemaExtensions
-	eLinkAttributeAction_AttributeActionType                        smithy.SchemaExtensions
-	eLinkAttributeAction_AttributeUpdateValue                       smithy.SchemaExtensions
-	eLinkAttributeUpdate                                            smithy.SchemaExtensions
-	eLinkAttributeUpdate_AttributeKey                               smithy.SchemaExtensions
-	eLinkAttributeUpdate_AttributeAction                            smithy.SchemaExtensions
-	e_LinkAttributeUpdateList                                       smithy.SchemaExtensions
-	e_LinkAttributeUpdateList_member                                smithy.SchemaExtensions
-	e_LinkName                                                      smithy.SchemaExtensions
-	eLinkNameAlreadyInUseException                                  smithy.SchemaExtensions
-	eLinkNameAlreadyInUseException_Message                          smithy.SchemaExtensions
-	e_LinkNameToObjectIdentifierMap                                 smithy.SchemaExtensions
-	e_LinkNameToObjectIdentifierMap_key                             smithy.SchemaExtensions
-	e_LinkNameToObjectIdentifierMap_value                           smithy.SchemaExtensions
-	e_NextToken                                                     smithy.SchemaExtensions
-	eNotIndexException                                              smithy.SchemaExtensions
-	eNotIndexException_Message                                      smithy.SchemaExtensions
-	eNotNodeException                                               smithy.SchemaExtensions
-	eNotNodeException_Message                                       smithy.SchemaExtensions
-	eNotPolicyException                                             smithy.SchemaExtensions
-	eNotPolicyException_Message                                     smithy.SchemaExtensions
-	e_NumberAttributeValue                                          smithy.SchemaExtensions
-	e_NumberResults                                                 smithy.SchemaExtensions
-	eObjectAlreadyDetachedException                                 smithy.SchemaExtensions
-	eObjectAlreadyDetachedException_Message                         smithy.SchemaExtensions
-	eObjectAttributeAction                                          smithy.SchemaExtensions
-	eObjectAttributeAction_ObjectAttributeActionType                smithy.SchemaExtensions
-	eObjectAttributeAction_ObjectAttributeUpdateValue               smithy.SchemaExtensions
-	eObjectAttributeRange                                           smithy.SchemaExtensions
-	eObjectAttributeRange_AttributeKey                              smithy.SchemaExtensions
-	eObjectAttributeRange_Range                                     smithy.SchemaExtensions
-	e_ObjectAttributeRangeList                                      smithy.SchemaExtensions
-	e_ObjectAttributeRangeList_member                               smithy.SchemaExtensions
-	eObjectAttributeUpdate                                          smithy.SchemaExtensions
-	eObjectAttributeUpdate_ObjectAttributeKey                       smithy.SchemaExtensions
-	eObjectAttributeUpdate_ObjectAttributeAction                    smithy.SchemaExtensions
-	e_ObjectAttributeUpdateList                                     smithy.SchemaExtensions
-	e_ObjectAttributeUpdateList_member                              smithy.SchemaExtensions
-	e_ObjectIdentifier                                              smithy.SchemaExtensions
-	e_ObjectIdentifierAndLinkNameList                               smithy.SchemaExtensions
-	e_ObjectIdentifierAndLinkNameList_member                        smithy.SchemaExtensions
-	eObjectIdentifierAndLinkNameTuple                               smithy.SchemaExtensions
-	eObjectIdentifierAndLinkNameTuple_ObjectIdentifier              smithy.SchemaExtensions
-	eObjectIdentifierAndLinkNameTuple_LinkName                      smithy.SchemaExtensions
-	e_ObjectIdentifierList                                          smithy.SchemaExtensions
-	e_ObjectIdentifierList_member                                   smithy.SchemaExtensions
-	e_ObjectIdentifierToLinkNameMap                                 smithy.SchemaExtensions
-	e_ObjectIdentifierToLinkNameMap_key                             smithy.SchemaExtensions
-	e_ObjectIdentifierToLinkNameMap_value                           smithy.SchemaExtensions
-	eObjectNotDetachedException                                     smithy.SchemaExtensions
-	eObjectNotDetachedException_Message                             smithy.SchemaExtensions
-	eObjectReference                                                smithy.SchemaExtensions
-	eObjectReference_Selector                                       smithy.SchemaExtensions
-	eObjectType                                                     smithy.SchemaExtensions
-	eObjectType_NODE                                                smithy.SchemaExtensions
-	eObjectType_LEAF_NODE                                           smithy.SchemaExtensions
-	eObjectType_POLICY                                              smithy.SchemaExtensions
-	eObjectType_INDEX                                               smithy.SchemaExtensions
-	e_PathString                                                    smithy.SchemaExtensions
-	ePathToObjectIdentifiers                                        smithy.SchemaExtensions
-	ePathToObjectIdentifiers_Path                                   smithy.SchemaExtensions
-	ePathToObjectIdentifiers_ObjectIdentifiers                      smithy.SchemaExtensions
-	e_PathToObjectIdentifiersList                                   smithy.SchemaExtensions
-	e_PathToObjectIdentifiersList_member                            smithy.SchemaExtensions
-	ePolicyAttachment                                               smithy.SchemaExtensions
-	ePolicyAttachment_PolicyId                                      smithy.SchemaExtensions
-	ePolicyAttachment_ObjectIdentifier                              smithy.SchemaExtensions
-	ePolicyAttachment_PolicyType                                    smithy.SchemaExtensions
-	e_PolicyAttachmentList                                          smithy.SchemaExtensions
-	e_PolicyAttachmentList_member                                   smithy.SchemaExtensions
-	ePolicyToPath                                                   smithy.SchemaExtensions
-	ePolicyToPath_Path                                              smithy.SchemaExtensions
-	ePolicyToPath_Policies                                          smithy.SchemaExtensions
-	e_PolicyToPathList                                              smithy.SchemaExtensions
-	e_PolicyToPathList_member                                       smithy.SchemaExtensions
-	e_PolicyType                                                    smithy.SchemaExtensions
-	eRangeMode                                                      smithy.SchemaExtensions
-	eRangeMode_FIRST                                                smithy.SchemaExtensions
-	eRangeMode_LAST                                                 smithy.SchemaExtensions
-	eRangeMode_LAST_BEFORE_MISSING_VALUES                           smithy.SchemaExtensions
-	eRangeMode_INCLUSIVE                                            smithy.SchemaExtensions
-	eRangeMode_EXCLUSIVE                                            smithy.SchemaExtensions
-	eRequiredAttributeBehavior                                      smithy.SchemaExtensions
-	eRequiredAttributeBehavior_REQUIRED_ALWAYS                      smithy.SchemaExtensions
-	eRequiredAttributeBehavior_NOT_REQUIRED                         smithy.SchemaExtensions
-	eResourceNotFoundException                                      smithy.SchemaExtensions
-	eResourceNotFoundException_Message                              smithy.SchemaExtensions
-	eRetryableConflictException                                     smithy.SchemaExtensions
-	eRetryableConflictException_Message                             smithy.SchemaExtensions
-	eRule                                                           smithy.SchemaExtensions
-	eRule_Type                                                      smithy.SchemaExtensions
-	eRule_Parameters                                                smithy.SchemaExtensions
-	e_RuleKey                                                       smithy.SchemaExtensions
-	e_RuleMap                                                       smithy.SchemaExtensions
-	e_RuleMap_key                                                   smithy.SchemaExtensions
-	e_RuleMap_value                                                 smithy.SchemaExtensions
-	e_RuleParameterKey                                              smithy.SchemaExtensions
-	e_RuleParameterMap                                              smithy.SchemaExtensions
-	e_RuleParameterMap_key                                          smithy.SchemaExtensions
-	e_RuleParameterMap_value                                        smithy.SchemaExtensions
-	e_RuleParameterValue                                            smithy.SchemaExtensions
-	eRuleType                                                       smithy.SchemaExtensions
-	eRuleType_BINARY_LENGTH                                         smithy.SchemaExtensions
-	eRuleType_NUMBER_COMPARISON                                     smithy.SchemaExtensions
-	eRuleType_STRING_FROM_SET                                       smithy.SchemaExtensions
-	eRuleType_STRING_LENGTH                                         smithy.SchemaExtensions
-	eSchemaAlreadyExistsException                                   smithy.SchemaExtensions
-	eSchemaAlreadyExistsException_Message                           smithy.SchemaExtensions
-	eSchemaAlreadyPublishedException                                smithy.SchemaExtensions
-	eSchemaAlreadyPublishedException_Message                        smithy.SchemaExtensions
-	eSchemaFacet                                                    smithy.SchemaExtensions
-	eSchemaFacet_SchemaArn                                          smithy.SchemaExtensions
-	eSchemaFacet_FacetName                                          smithy.SchemaExtensions
-	e_SchemaFacetList                                               smithy.SchemaExtensions
-	e_SchemaFacetList_member                                        smithy.SchemaExtensions
-	e_SchemaJsonDocument                                            smithy.SchemaExtensions
-	e_SchemaName                                                    smithy.SchemaExtensions
-	e_SelectorObjectReference                                       smithy.SchemaExtensions
-	eStillContainsLinksException                                    smithy.SchemaExtensions
-	eStillContainsLinksException_Message                            smithy.SchemaExtensions
-	e_StringAttributeValue                                          smithy.SchemaExtensions
-	eTag                                                            smithy.SchemaExtensions
-	eTag_Key                                                        smithy.SchemaExtensions
-	eTag_Value                                                      smithy.SchemaExtensions
-	e_TagKey                                                        smithy.SchemaExtensions
-	e_TagKeyList                                                    smithy.SchemaExtensions
-	e_TagKeyList_member                                             smithy.SchemaExtensions
-	e_TagList                                                       smithy.SchemaExtensions
-	e_TagList_member                                                smithy.SchemaExtensions
-	e_TagsNumberResults                                             smithy.SchemaExtensions
-	e_TagValue                                                      smithy.SchemaExtensions
-	eTypedAttributeValue                                            smithy.SchemaExtensions
-	eTypedAttributeValue_StringValue                                smithy.SchemaExtensions
-	eTypedAttributeValue_BinaryValue                                smithy.SchemaExtensions
-	eTypedAttributeValue_BooleanValue                               smithy.SchemaExtensions
-	eTypedAttributeValue_NumberValue                                smithy.SchemaExtensions
-	eTypedAttributeValue_DatetimeValue                              smithy.SchemaExtensions
-	eTypedAttributeValueRange                                       smithy.SchemaExtensions
-	eTypedAttributeValueRange_StartMode                             smithy.SchemaExtensions
-	eTypedAttributeValueRange_StartValue                            smithy.SchemaExtensions
-	eTypedAttributeValueRange_EndMode                               smithy.SchemaExtensions
-	eTypedAttributeValueRange_EndValue                              smithy.SchemaExtensions
-	eTypedLinkAttributeDefinition                                   smithy.SchemaExtensions
-	eTypedLinkAttributeDefinition_Name                              smithy.SchemaExtensions
-	eTypedLinkAttributeDefinition_Type                              smithy.SchemaExtensions
-	eTypedLinkAttributeDefinition_DefaultValue                      smithy.SchemaExtensions
-	eTypedLinkAttributeDefinition_IsImmutable                       smithy.SchemaExtensions
-	eTypedLinkAttributeDefinition_Rules                             smithy.SchemaExtensions
-	eTypedLinkAttributeDefinition_RequiredBehavior                  smithy.SchemaExtensions
-	e_TypedLinkAttributeDefinitionList                              smithy.SchemaExtensions
-	e_TypedLinkAttributeDefinitionList_member                       smithy.SchemaExtensions
-	eTypedLinkAttributeRange                                        smithy.SchemaExtensions
-	eTypedLinkAttributeRange_AttributeName                          smithy.SchemaExtensions
-	eTypedLinkAttributeRange_Range                                  smithy.SchemaExtensions
-	e_TypedLinkAttributeRangeList                                   smithy.SchemaExtensions
-	e_TypedLinkAttributeRangeList_member                            smithy.SchemaExtensions
-	eTypedLinkFacet                                                 smithy.SchemaExtensions
-	eTypedLinkFacet_Name                                            smithy.SchemaExtensions
-	eTypedLinkFacet_Attributes                                      smithy.SchemaExtensions
-	eTypedLinkFacet_IdentityAttributeOrder                          smithy.SchemaExtensions
-	eTypedLinkFacetAttributeUpdate                                  smithy.SchemaExtensions
-	eTypedLinkFacetAttributeUpdate_Attribute                        smithy.SchemaExtensions
-	eTypedLinkFacetAttributeUpdate_Action                           smithy.SchemaExtensions
-	e_TypedLinkFacetAttributeUpdateList                             smithy.SchemaExtensions
-	e_TypedLinkFacetAttributeUpdateList_member                      smithy.SchemaExtensions
-	e_TypedLinkName                                                 smithy.SchemaExtensions
-	e_TypedLinkNameList                                             smithy.SchemaExtensions
-	e_TypedLinkNameList_member                                      smithy.SchemaExtensions
-	eTypedLinkSchemaAndFacetName                                    smithy.SchemaExtensions
-	eTypedLinkSchemaAndFacetName_SchemaArn                          smithy.SchemaExtensions
-	eTypedLinkSchemaAndFacetName_TypedLinkName                      smithy.SchemaExtensions
-	eTypedLinkSpecifier                                             smithy.SchemaExtensions
-	eTypedLinkSpecifier_TypedLinkFacet                              smithy.SchemaExtensions
-	eTypedLinkSpecifier_SourceObjectReference                       smithy.SchemaExtensions
-	eTypedLinkSpecifier_TargetObjectReference                       smithy.SchemaExtensions
-	eTypedLinkSpecifier_IdentityAttributeValues                     smithy.SchemaExtensions
-	e_TypedLinkSpecifierList                                        smithy.SchemaExtensions
-	e_TypedLinkSpecifierList_member                                 smithy.SchemaExtensions
-	eUnsupportedIndexTypeException                                  smithy.SchemaExtensions
-	eUnsupportedIndexTypeException_Message                          smithy.SchemaExtensions
-	eUpdateActionType                                               smithy.SchemaExtensions
-	eUpdateActionType_CREATE_OR_UPDATE                              smithy.SchemaExtensions
-	eUpdateActionType_DELETE                                        smithy.SchemaExtensions
-	eValidationException                                            smithy.SchemaExtensions
-	eValidationException_Message                                    smithy.SchemaExtensions
-	e_Version                                                       smithy.SchemaExtensions
-	eAddFacetToObjectRequest                                        smithy.SchemaExtensions
-	eAddFacetToObjectRequest_DirectoryArn                           smithy.SchemaExtensions
-	eAddFacetToObjectRequest_SchemaFacet                            smithy.SchemaExtensions
-	eAddFacetToObjectRequest_ObjectAttributeList                    smithy.SchemaExtensions
-	eAddFacetToObjectRequest_ObjectReference                        smithy.SchemaExtensions
-	eAddFacetToObjectResponse                                       smithy.SchemaExtensions
-	eApplySchemaRequest                                             smithy.SchemaExtensions
-	eApplySchemaRequest_PublishedSchemaArn                          smithy.SchemaExtensions
-	eApplySchemaRequest_DirectoryArn                                smithy.SchemaExtensions
-	eApplySchemaResponse                                            smithy.SchemaExtensions
-	eApplySchemaResponse_AppliedSchemaArn                           smithy.SchemaExtensions
-	eApplySchemaResponse_DirectoryArn                               smithy.SchemaExtensions
-	eAttachObjectRequest                                            smithy.SchemaExtensions
-	eAttachObjectRequest_DirectoryArn                               smithy.SchemaExtensions
-	eAttachObjectRequest_ParentReference                            smithy.SchemaExtensions
-	eAttachObjectRequest_ChildReference                             smithy.SchemaExtensions
-	eAttachObjectRequest_LinkName                                   smithy.SchemaExtensions
-	eAttachObjectResponse                                           smithy.SchemaExtensions
-	eAttachObjectResponse_AttachedObjectIdentifier                  smithy.SchemaExtensions
-	eAttachPolicyRequest                                            smithy.SchemaExtensions
-	eAttachPolicyRequest_DirectoryArn                               smithy.SchemaExtensions
-	eAttachPolicyRequest_PolicyReference                            smithy.SchemaExtensions
-	eAttachPolicyRequest_ObjectReference                            smithy.SchemaExtensions
-	eAttachPolicyResponse                                           smithy.SchemaExtensions
-	eAttachToIndexRequest                                           smithy.SchemaExtensions
-	eAttachToIndexRequest_DirectoryArn                              smithy.SchemaExtensions
-	eAttachToIndexRequest_IndexReference                            smithy.SchemaExtensions
-	eAttachToIndexRequest_TargetReference                           smithy.SchemaExtensions
-	eAttachToIndexResponse                                          smithy.SchemaExtensions
-	eAttachToIndexResponse_AttachedObjectIdentifier                 smithy.SchemaExtensions
-	eAttachTypedLinkRequest                                         smithy.SchemaExtensions
-	eAttachTypedLinkRequest_DirectoryArn                            smithy.SchemaExtensions
-	eAttachTypedLinkRequest_SourceObjectReference                   smithy.SchemaExtensions
-	eAttachTypedLinkRequest_TargetObjectReference                   smithy.SchemaExtensions
-	eAttachTypedLinkRequest_TypedLinkFacet                          smithy.SchemaExtensions
-	eAttachTypedLinkRequest_Attributes                              smithy.SchemaExtensions
-	eAttachTypedLinkResponse                                        smithy.SchemaExtensions
-	eAttachTypedLinkResponse_TypedLinkSpecifier                     smithy.SchemaExtensions
-	eBatchReadRequest                                               smithy.SchemaExtensions
-	eBatchReadRequest_DirectoryArn                                  smithy.SchemaExtensions
-	eBatchReadRequest_Operations                                    smithy.SchemaExtensions
-	eBatchReadRequest_ConsistencyLevel                              smithy.SchemaExtensions
-	eBatchReadResponse                                              smithy.SchemaExtensions
-	eBatchReadResponse_Responses                                    smithy.SchemaExtensions
-	eBatchWriteRequest                                              smithy.SchemaExtensions
-	eBatchWriteRequest_DirectoryArn                                 smithy.SchemaExtensions
-	eBatchWriteRequest_Operations                                   smithy.SchemaExtensions
-	eBatchWriteResponse                                             smithy.SchemaExtensions
-	eBatchWriteResponse_Responses                                   smithy.SchemaExtensions
-	eCreateDirectoryRequest                                         smithy.SchemaExtensions
-	eCreateDirectoryRequest_Name                                    smithy.SchemaExtensions
-	eCreateDirectoryRequest_SchemaArn                               smithy.SchemaExtensions
-	eCreateDirectoryResponse                                        smithy.SchemaExtensions
-	eCreateDirectoryResponse_DirectoryArn                           smithy.SchemaExtensions
-	eCreateDirectoryResponse_Name                                   smithy.SchemaExtensions
-	eCreateDirectoryResponse_ObjectIdentifier                       smithy.SchemaExtensions
-	eCreateDirectoryResponse_AppliedSchemaArn                       smithy.SchemaExtensions
-	eCreateFacetRequest                                             smithy.SchemaExtensions
-	eCreateFacetRequest_SchemaArn                                   smithy.SchemaExtensions
-	eCreateFacetRequest_Name                                        smithy.SchemaExtensions
-	eCreateFacetRequest_Attributes                                  smithy.SchemaExtensions
-	eCreateFacetRequest_ObjectType                                  smithy.SchemaExtensions
-	eCreateFacetRequest_FacetStyle                                  smithy.SchemaExtensions
-	eCreateFacetResponse                                            smithy.SchemaExtensions
-	eCreateIndexRequest                                             smithy.SchemaExtensions
-	eCreateIndexRequest_DirectoryArn                                smithy.SchemaExtensions
-	eCreateIndexRequest_OrderedIndexedAttributeList                 smithy.SchemaExtensions
-	eCreateIndexRequest_IsUnique                                    smithy.SchemaExtensions
-	eCreateIndexRequest_ParentReference                             smithy.SchemaExtensions
-	eCreateIndexRequest_LinkName                                    smithy.SchemaExtensions
-	eCreateIndexResponse                                            smithy.SchemaExtensions
-	eCreateIndexResponse_ObjectIdentifier                           smithy.SchemaExtensions
-	eCreateObjectRequest                                            smithy.SchemaExtensions
-	eCreateObjectRequest_DirectoryArn                               smithy.SchemaExtensions
-	eCreateObjectRequest_SchemaFacets                               smithy.SchemaExtensions
-	eCreateObjectRequest_ObjectAttributeList                        smithy.SchemaExtensions
-	eCreateObjectRequest_ParentReference                            smithy.SchemaExtensions
-	eCreateObjectRequest_LinkName                                   smithy.SchemaExtensions
-	eCreateObjectResponse                                           smithy.SchemaExtensions
-	eCreateObjectResponse_ObjectIdentifier                          smithy.SchemaExtensions
-	eCreateSchemaRequest                                            smithy.SchemaExtensions
-	eCreateSchemaRequest_Name                                       smithy.SchemaExtensions
-	eCreateSchemaResponse                                           smithy.SchemaExtensions
-	eCreateSchemaResponse_SchemaArn                                 smithy.SchemaExtensions
-	eCreateTypedLinkFacetRequest                                    smithy.SchemaExtensions
-	eCreateTypedLinkFacetRequest_SchemaArn                          smithy.SchemaExtensions
-	eCreateTypedLinkFacetRequest_Facet                              smithy.SchemaExtensions
-	eCreateTypedLinkFacetResponse                                   smithy.SchemaExtensions
-	eDeleteDirectoryRequest                                         smithy.SchemaExtensions
-	eDeleteDirectoryRequest_DirectoryArn                            smithy.SchemaExtensions
-	eDeleteDirectoryResponse                                        smithy.SchemaExtensions
-	eDeleteDirectoryResponse_DirectoryArn                           smithy.SchemaExtensions
-	eDeleteFacetRequest                                             smithy.SchemaExtensions
-	eDeleteFacetRequest_SchemaArn                                   smithy.SchemaExtensions
-	eDeleteFacetRequest_Name                                        smithy.SchemaExtensions
-	eDeleteFacetResponse                                            smithy.SchemaExtensions
-	eDeleteObjectRequest                                            smithy.SchemaExtensions
-	eDeleteObjectRequest_DirectoryArn                               smithy.SchemaExtensions
-	eDeleteObjectRequest_ObjectReference                            smithy.SchemaExtensions
-	eDeleteObjectResponse                                           smithy.SchemaExtensions
-	eDeleteSchemaRequest                                            smithy.SchemaExtensions
-	eDeleteSchemaRequest_SchemaArn                                  smithy.SchemaExtensions
-	eDeleteSchemaResponse                                           smithy.SchemaExtensions
-	eDeleteSchemaResponse_SchemaArn                                 smithy.SchemaExtensions
-	eDeleteTypedLinkFacetRequest                                    smithy.SchemaExtensions
-	eDeleteTypedLinkFacetRequest_SchemaArn                          smithy.SchemaExtensions
-	eDeleteTypedLinkFacetRequest_Name                               smithy.SchemaExtensions
-	eDeleteTypedLinkFacetResponse                                   smithy.SchemaExtensions
-	eDetachFromIndexRequest                                         smithy.SchemaExtensions
-	eDetachFromIndexRequest_DirectoryArn                            smithy.SchemaExtensions
-	eDetachFromIndexRequest_IndexReference                          smithy.SchemaExtensions
-	eDetachFromIndexRequest_TargetReference                         smithy.SchemaExtensions
-	eDetachFromIndexResponse                                        smithy.SchemaExtensions
-	eDetachFromIndexResponse_DetachedObjectIdentifier               smithy.SchemaExtensions
-	eDetachObjectRequest                                            smithy.SchemaExtensions
-	eDetachObjectRequest_DirectoryArn                               smithy.SchemaExtensions
-	eDetachObjectRequest_ParentReference                            smithy.SchemaExtensions
-	eDetachObjectRequest_LinkName                                   smithy.SchemaExtensions
-	eDetachObjectResponse                                           smithy.SchemaExtensions
-	eDetachObjectResponse_DetachedObjectIdentifier                  smithy.SchemaExtensions
-	eDetachPolicyRequest                                            smithy.SchemaExtensions
-	eDetachPolicyRequest_DirectoryArn                               smithy.SchemaExtensions
-	eDetachPolicyRequest_PolicyReference                            smithy.SchemaExtensions
-	eDetachPolicyRequest_ObjectReference                            smithy.SchemaExtensions
-	eDetachPolicyResponse                                           smithy.SchemaExtensions
-	eDetachTypedLinkRequest                                         smithy.SchemaExtensions
-	eDetachTypedLinkRequest_DirectoryArn                            smithy.SchemaExtensions
-	eDetachTypedLinkRequest_TypedLinkSpecifier                      smithy.SchemaExtensions
-	eDisableDirectoryRequest                                        smithy.SchemaExtensions
-	eDisableDirectoryRequest_DirectoryArn                           smithy.SchemaExtensions
-	eDisableDirectoryResponse                                       smithy.SchemaExtensions
-	eDisableDirectoryResponse_DirectoryArn                          smithy.SchemaExtensions
-	eEnableDirectoryRequest                                         smithy.SchemaExtensions
-	eEnableDirectoryRequest_DirectoryArn                            smithy.SchemaExtensions
-	eEnableDirectoryResponse                                        smithy.SchemaExtensions
-	eEnableDirectoryResponse_DirectoryArn                           smithy.SchemaExtensions
-	eGetAppliedSchemaVersionRequest                                 smithy.SchemaExtensions
-	eGetAppliedSchemaVersionRequest_SchemaArn                       smithy.SchemaExtensions
-	eGetAppliedSchemaVersionResponse                                smithy.SchemaExtensions
-	eGetAppliedSchemaVersionResponse_AppliedSchemaArn               smithy.SchemaExtensions
-	eGetDirectoryRequest                                            smithy.SchemaExtensions
-	eGetDirectoryRequest_DirectoryArn                               smithy.SchemaExtensions
-	eGetDirectoryResponse                                           smithy.SchemaExtensions
-	eGetDirectoryResponse_Directory                                 smithy.SchemaExtensions
-	eGetFacetRequest                                                smithy.SchemaExtensions
-	eGetFacetRequest_SchemaArn                                      smithy.SchemaExtensions
-	eGetFacetRequest_Name                                           smithy.SchemaExtensions
-	eGetFacetResponse                                               smithy.SchemaExtensions
-	eGetFacetResponse_Facet                                         smithy.SchemaExtensions
-	eGetLinkAttributesRequest                                       smithy.SchemaExtensions
-	eGetLinkAttributesRequest_DirectoryArn                          smithy.SchemaExtensions
-	eGetLinkAttributesRequest_TypedLinkSpecifier                    smithy.SchemaExtensions
-	eGetLinkAttributesRequest_AttributeNames                        smithy.SchemaExtensions
-	eGetLinkAttributesRequest_ConsistencyLevel                      smithy.SchemaExtensions
-	eGetLinkAttributesResponse                                      smithy.SchemaExtensions
-	eGetLinkAttributesResponse_Attributes                           smithy.SchemaExtensions
-	eGetObjectAttributesRequest                                     smithy.SchemaExtensions
-	eGetObjectAttributesRequest_DirectoryArn                        smithy.SchemaExtensions
-	eGetObjectAttributesRequest_ObjectReference                     smithy.SchemaExtensions
-	eGetObjectAttributesRequest_ConsistencyLevel                    smithy.SchemaExtensions
-	eGetObjectAttributesRequest_SchemaFacet                         smithy.SchemaExtensions
-	eGetObjectAttributesRequest_AttributeNames                      smithy.SchemaExtensions
-	eGetObjectAttributesResponse                                    smithy.SchemaExtensions
-	eGetObjectAttributesResponse_Attributes                         smithy.SchemaExtensions
-	eGetObjectInformationRequest                                    smithy.SchemaExtensions
-	eGetObjectInformationRequest_DirectoryArn                       smithy.SchemaExtensions
-	eGetObjectInformationRequest_ObjectReference                    smithy.SchemaExtensions
-	eGetObjectInformationRequest_ConsistencyLevel                   smithy.SchemaExtensions
-	eGetObjectInformationResponse                                   smithy.SchemaExtensions
-	eGetObjectInformationResponse_SchemaFacets                      smithy.SchemaExtensions
-	eGetObjectInformationResponse_ObjectIdentifier                  smithy.SchemaExtensions
-	eGetSchemaAsJsonRequest                                         smithy.SchemaExtensions
-	eGetSchemaAsJsonRequest_SchemaArn                               smithy.SchemaExtensions
-	eGetSchemaAsJsonResponse                                        smithy.SchemaExtensions
-	eGetSchemaAsJsonResponse_Name                                   smithy.SchemaExtensions
-	eGetSchemaAsJsonResponse_Document                               smithy.SchemaExtensions
-	eGetTypedLinkFacetInformationRequest                            smithy.SchemaExtensions
-	eGetTypedLinkFacetInformationRequest_SchemaArn                  smithy.SchemaExtensions
-	eGetTypedLinkFacetInformationRequest_Name                       smithy.SchemaExtensions
-	eGetTypedLinkFacetInformationResponse                           smithy.SchemaExtensions
-	eGetTypedLinkFacetInformationResponse_IdentityAttributeOrder    smithy.SchemaExtensions
-	eListAppliedSchemaArnsRequest                                   smithy.SchemaExtensions
-	eListAppliedSchemaArnsRequest_DirectoryArn                      smithy.SchemaExtensions
-	eListAppliedSchemaArnsRequest_SchemaArn                         smithy.SchemaExtensions
-	eListAppliedSchemaArnsRequest_NextToken                         smithy.SchemaExtensions
-	eListAppliedSchemaArnsRequest_MaxResults                        smithy.SchemaExtensions
-	eListAppliedSchemaArnsResponse                                  smithy.SchemaExtensions
-	eListAppliedSchemaArnsResponse_SchemaArns                       smithy.SchemaExtensions
-	eListAppliedSchemaArnsResponse_NextToken                        smithy.SchemaExtensions
-	eListAttachedIndicesRequest                                     smithy.SchemaExtensions
-	eListAttachedIndicesRequest_DirectoryArn                        smithy.SchemaExtensions
-	eListAttachedIndicesRequest_TargetReference                     smithy.SchemaExtensions
-	eListAttachedIndicesRequest_NextToken                           smithy.SchemaExtensions
-	eListAttachedIndicesRequest_MaxResults                          smithy.SchemaExtensions
-	eListAttachedIndicesRequest_ConsistencyLevel                    smithy.SchemaExtensions
-	eListAttachedIndicesResponse                                    smithy.SchemaExtensions
-	eListAttachedIndicesResponse_IndexAttachments                   smithy.SchemaExtensions
-	eListAttachedIndicesResponse_NextToken                          smithy.SchemaExtensions
-	eListDevelopmentSchemaArnsRequest                               smithy.SchemaExtensions
-	eListDevelopmentSchemaArnsRequest_NextToken                     smithy.SchemaExtensions
-	eListDevelopmentSchemaArnsRequest_MaxResults                    smithy.SchemaExtensions
-	eListDevelopmentSchemaArnsResponse                              smithy.SchemaExtensions
-	eListDevelopmentSchemaArnsResponse_SchemaArns                   smithy.SchemaExtensions
-	eListDevelopmentSchemaArnsResponse_NextToken                    smithy.SchemaExtensions
-	eListDirectoriesRequest                                         smithy.SchemaExtensions
-	eListDirectoriesRequest_NextToken                               smithy.SchemaExtensions
-	eListDirectoriesRequest_MaxResults                              smithy.SchemaExtensions
-	eListDirectoriesRequest_state                                   smithy.SchemaExtensions
-	eListDirectoriesResponse                                        smithy.SchemaExtensions
-	eListDirectoriesResponse_Directories                            smithy.SchemaExtensions
-	eListDirectoriesResponse_NextToken                              smithy.SchemaExtensions
-	eListFacetAttributesRequest                                     smithy.SchemaExtensions
-	eListFacetAttributesRequest_SchemaArn                           smithy.SchemaExtensions
-	eListFacetAttributesRequest_Name                                smithy.SchemaExtensions
-	eListFacetAttributesRequest_NextToken                           smithy.SchemaExtensions
-	eListFacetAttributesRequest_MaxResults                          smithy.SchemaExtensions
-	eListFacetAttributesResponse                                    smithy.SchemaExtensions
-	eListFacetAttributesResponse_Attributes                         smithy.SchemaExtensions
-	eListFacetAttributesResponse_NextToken                          smithy.SchemaExtensions
-	eListFacetNamesRequest                                          smithy.SchemaExtensions
-	eListFacetNamesRequest_SchemaArn                                smithy.SchemaExtensions
-	eListFacetNamesRequest_NextToken                                smithy.SchemaExtensions
-	eListFacetNamesRequest_MaxResults                               smithy.SchemaExtensions
-	eListFacetNamesResponse                                         smithy.SchemaExtensions
-	eListFacetNamesResponse_FacetNames                              smithy.SchemaExtensions
-	eListFacetNamesResponse_NextToken                               smithy.SchemaExtensions
-	eListIncomingTypedLinksRequest                                  smithy.SchemaExtensions
-	eListIncomingTypedLinksRequest_DirectoryArn                     smithy.SchemaExtensions
-	eListIncomingTypedLinksRequest_ObjectReference                  smithy.SchemaExtensions
-	eListIncomingTypedLinksRequest_FilterAttributeRanges            smithy.SchemaExtensions
-	eListIncomingTypedLinksRequest_FilterTypedLink                  smithy.SchemaExtensions
-	eListIncomingTypedLinksRequest_NextToken                        smithy.SchemaExtensions
-	eListIncomingTypedLinksRequest_MaxResults                       smithy.SchemaExtensions
-	eListIncomingTypedLinksRequest_ConsistencyLevel                 smithy.SchemaExtensions
-	eListIncomingTypedLinksResponse                                 smithy.SchemaExtensions
-	eListIncomingTypedLinksResponse_LinkSpecifiers                  smithy.SchemaExtensions
-	eListIncomingTypedLinksResponse_NextToken                       smithy.SchemaExtensions
-	eListIndexRequest                                               smithy.SchemaExtensions
-	eListIndexRequest_DirectoryArn                                  smithy.SchemaExtensions
-	eListIndexRequest_RangesOnIndexedValues                         smithy.SchemaExtensions
-	eListIndexRequest_IndexReference                                smithy.SchemaExtensions
-	eListIndexRequest_MaxResults                                    smithy.SchemaExtensions
-	eListIndexRequest_NextToken                                     smithy.SchemaExtensions
-	eListIndexRequest_ConsistencyLevel                              smithy.SchemaExtensions
-	eListIndexResponse                                              smithy.SchemaExtensions
-	eListIndexResponse_IndexAttachments                             smithy.SchemaExtensions
-	eListIndexResponse_NextToken                                    smithy.SchemaExtensions
-	eListManagedSchemaArnsRequest                                   smithy.SchemaExtensions
-	eListManagedSchemaArnsRequest_SchemaArn                         smithy.SchemaExtensions
-	eListManagedSchemaArnsRequest_NextToken                         smithy.SchemaExtensions
-	eListManagedSchemaArnsRequest_MaxResults                        smithy.SchemaExtensions
-	eListManagedSchemaArnsResponse                                  smithy.SchemaExtensions
-	eListManagedSchemaArnsResponse_SchemaArns                       smithy.SchemaExtensions
-	eListManagedSchemaArnsResponse_NextToken                        smithy.SchemaExtensions
-	eListObjectAttributesRequest                                    smithy.SchemaExtensions
-	eListObjectAttributesRequest_DirectoryArn                       smithy.SchemaExtensions
-	eListObjectAttributesRequest_ObjectReference                    smithy.SchemaExtensions
-	eListObjectAttributesRequest_NextToken                          smithy.SchemaExtensions
-	eListObjectAttributesRequest_MaxResults                         smithy.SchemaExtensions
-	eListObjectAttributesRequest_ConsistencyLevel                   smithy.SchemaExtensions
-	eListObjectAttributesRequest_FacetFilter                        smithy.SchemaExtensions
-	eListObjectAttributesResponse                                   smithy.SchemaExtensions
-	eListObjectAttributesResponse_Attributes                        smithy.SchemaExtensions
-	eListObjectAttributesResponse_NextToken                         smithy.SchemaExtensions
-	eListObjectChildrenRequest                                      smithy.SchemaExtensions
-	eListObjectChildrenRequest_DirectoryArn                         smithy.SchemaExtensions
-	eListObjectChildrenRequest_ObjectReference                      smithy.SchemaExtensions
-	eListObjectChildrenRequest_NextToken                            smithy.SchemaExtensions
-	eListObjectChildrenRequest_MaxResults                           smithy.SchemaExtensions
-	eListObjectChildrenRequest_ConsistencyLevel                     smithy.SchemaExtensions
-	eListObjectChildrenResponse                                     smithy.SchemaExtensions
-	eListObjectChildrenResponse_Children                            smithy.SchemaExtensions
-	eListObjectChildrenResponse_NextToken                           smithy.SchemaExtensions
-	eListObjectParentPathsRequest                                   smithy.SchemaExtensions
-	eListObjectParentPathsRequest_DirectoryArn                      smithy.SchemaExtensions
-	eListObjectParentPathsRequest_ObjectReference                   smithy.SchemaExtensions
-	eListObjectParentPathsRequest_NextToken                         smithy.SchemaExtensions
-	eListObjectParentPathsRequest_MaxResults                        smithy.SchemaExtensions
-	eListObjectParentPathsResponse                                  smithy.SchemaExtensions
-	eListObjectParentPathsResponse_PathToObjectIdentifiersList      smithy.SchemaExtensions
-	eListObjectParentPathsResponse_NextToken                        smithy.SchemaExtensions
-	eListObjectParentsRequest                                       smithy.SchemaExtensions
-	eListObjectParentsRequest_DirectoryArn                          smithy.SchemaExtensions
-	eListObjectParentsRequest_ObjectReference                       smithy.SchemaExtensions
-	eListObjectParentsRequest_NextToken                             smithy.SchemaExtensions
-	eListObjectParentsRequest_MaxResults                            smithy.SchemaExtensions
-	eListObjectParentsRequest_ConsistencyLevel                      smithy.SchemaExtensions
-	eListObjectParentsRequest_IncludeAllLinksToEachParent           smithy.SchemaExtensions
-	eListObjectParentsResponse                                      smithy.SchemaExtensions
-	eListObjectParentsResponse_Parents                              smithy.SchemaExtensions
-	eListObjectParentsResponse_NextToken                            smithy.SchemaExtensions
-	eListObjectParentsResponse_ParentLinks                          smithy.SchemaExtensions
-	eListObjectPoliciesRequest                                      smithy.SchemaExtensions
-	eListObjectPoliciesRequest_DirectoryArn                         smithy.SchemaExtensions
-	eListObjectPoliciesRequest_ObjectReference                      smithy.SchemaExtensions
-	eListObjectPoliciesRequest_NextToken                            smithy.SchemaExtensions
-	eListObjectPoliciesRequest_MaxResults                           smithy.SchemaExtensions
-	eListObjectPoliciesRequest_ConsistencyLevel                     smithy.SchemaExtensions
-	eListObjectPoliciesResponse                                     smithy.SchemaExtensions
-	eListObjectPoliciesResponse_AttachedPolicyIds                   smithy.SchemaExtensions
-	eListObjectPoliciesResponse_NextToken                           smithy.SchemaExtensions
-	eListOutgoingTypedLinksRequest                                  smithy.SchemaExtensions
-	eListOutgoingTypedLinksRequest_DirectoryArn                     smithy.SchemaExtensions
-	eListOutgoingTypedLinksRequest_ObjectReference                  smithy.SchemaExtensions
-	eListOutgoingTypedLinksRequest_FilterAttributeRanges            smithy.SchemaExtensions
-	eListOutgoingTypedLinksRequest_FilterTypedLink                  smithy.SchemaExtensions
-	eListOutgoingTypedLinksRequest_NextToken                        smithy.SchemaExtensions
-	eListOutgoingTypedLinksRequest_MaxResults                       smithy.SchemaExtensions
-	eListOutgoingTypedLinksRequest_ConsistencyLevel                 smithy.SchemaExtensions
-	eListOutgoingTypedLinksResponse                                 smithy.SchemaExtensions
-	eListOutgoingTypedLinksResponse_TypedLinkSpecifiers             smithy.SchemaExtensions
-	eListOutgoingTypedLinksResponse_NextToken                       smithy.SchemaExtensions
-	eListPolicyAttachmentsRequest                                   smithy.SchemaExtensions
-	eListPolicyAttachmentsRequest_DirectoryArn                      smithy.SchemaExtensions
-	eListPolicyAttachmentsRequest_PolicyReference                   smithy.SchemaExtensions
-	eListPolicyAttachmentsRequest_NextToken                         smithy.SchemaExtensions
-	eListPolicyAttachmentsRequest_MaxResults                        smithy.SchemaExtensions
-	eListPolicyAttachmentsRequest_ConsistencyLevel                  smithy.SchemaExtensions
-	eListPolicyAttachmentsResponse                                  smithy.SchemaExtensions
-	eListPolicyAttachmentsResponse_ObjectIdentifiers                smithy.SchemaExtensions
-	eListPolicyAttachmentsResponse_NextToken                        smithy.SchemaExtensions
-	eListPublishedSchemaArnsRequest                                 smithy.SchemaExtensions
-	eListPublishedSchemaArnsRequest_SchemaArn                       smithy.SchemaExtensions
-	eListPublishedSchemaArnsRequest_NextToken                       smithy.SchemaExtensions
-	eListPublishedSchemaArnsRequest_MaxResults                      smithy.SchemaExtensions
-	eListPublishedSchemaArnsResponse                                smithy.SchemaExtensions
-	eListPublishedSchemaArnsResponse_SchemaArns                     smithy.SchemaExtensions
-	eListPublishedSchemaArnsResponse_NextToken                      smithy.SchemaExtensions
-	eListTagsForResourceRequest                                     smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                         smithy.SchemaExtensions
-	eListTagsForResourceRequest_NextToken                           smithy.SchemaExtensions
-	eListTagsForResourceRequest_MaxResults                          smithy.SchemaExtensions
-	eListTagsForResourceResponse                                    smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                               smithy.SchemaExtensions
-	eListTagsForResourceResponse_NextToken                          smithy.SchemaExtensions
-	eListTypedLinkFacetAttributesRequest                            smithy.SchemaExtensions
-	eListTypedLinkFacetAttributesRequest_SchemaArn                  smithy.SchemaExtensions
-	eListTypedLinkFacetAttributesRequest_Name                       smithy.SchemaExtensions
-	eListTypedLinkFacetAttributesRequest_NextToken                  smithy.SchemaExtensions
-	eListTypedLinkFacetAttributesRequest_MaxResults                 smithy.SchemaExtensions
-	eListTypedLinkFacetAttributesResponse                           smithy.SchemaExtensions
-	eListTypedLinkFacetAttributesResponse_Attributes                smithy.SchemaExtensions
-	eListTypedLinkFacetAttributesResponse_NextToken                 smithy.SchemaExtensions
-	eListTypedLinkFacetNamesRequest                                 smithy.SchemaExtensions
-	eListTypedLinkFacetNamesRequest_SchemaArn                       smithy.SchemaExtensions
-	eListTypedLinkFacetNamesRequest_NextToken                       smithy.SchemaExtensions
-	eListTypedLinkFacetNamesRequest_MaxResults                      smithy.SchemaExtensions
-	eListTypedLinkFacetNamesResponse                                smithy.SchemaExtensions
-	eListTypedLinkFacetNamesResponse_FacetNames                     smithy.SchemaExtensions
-	eListTypedLinkFacetNamesResponse_NextToken                      smithy.SchemaExtensions
-	eLookupPolicyRequest                                            smithy.SchemaExtensions
-	eLookupPolicyRequest_DirectoryArn                               smithy.SchemaExtensions
-	eLookupPolicyRequest_ObjectReference                            smithy.SchemaExtensions
-	eLookupPolicyRequest_NextToken                                  smithy.SchemaExtensions
-	eLookupPolicyRequest_MaxResults                                 smithy.SchemaExtensions
-	eLookupPolicyResponse                                           smithy.SchemaExtensions
-	eLookupPolicyResponse_PolicyToPathList                          smithy.SchemaExtensions
-	eLookupPolicyResponse_NextToken                                 smithy.SchemaExtensions
-	ePublishSchemaRequest                                           smithy.SchemaExtensions
-	ePublishSchemaRequest_DevelopmentSchemaArn                      smithy.SchemaExtensions
-	ePublishSchemaRequest_Version                                   smithy.SchemaExtensions
-	ePublishSchemaRequest_MinorVersion                              smithy.SchemaExtensions
-	ePublishSchemaRequest_Name                                      smithy.SchemaExtensions
-	ePublishSchemaResponse                                          smithy.SchemaExtensions
-	ePublishSchemaResponse_PublishedSchemaArn                       smithy.SchemaExtensions
-	ePutSchemaFromJsonRequest                                       smithy.SchemaExtensions
-	ePutSchemaFromJsonRequest_SchemaArn                             smithy.SchemaExtensions
-	ePutSchemaFromJsonRequest_Document                              smithy.SchemaExtensions
-	ePutSchemaFromJsonResponse                                      smithy.SchemaExtensions
-	ePutSchemaFromJsonResponse_Arn                                  smithy.SchemaExtensions
-	eRemoveFacetFromObjectRequest                                   smithy.SchemaExtensions
-	eRemoveFacetFromObjectRequest_DirectoryArn                      smithy.SchemaExtensions
-	eRemoveFacetFromObjectRequest_SchemaFacet                       smithy.SchemaExtensions
-	eRemoveFacetFromObjectRequest_ObjectReference                   smithy.SchemaExtensions
-	eRemoveFacetFromObjectResponse                                  smithy.SchemaExtensions
-	eTagResourceRequest                                             smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                 smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                        smithy.SchemaExtensions
-	eTagResourceResponse                                            smithy.SchemaExtensions
-	eUntagResourceRequest                                           smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                               smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                   smithy.SchemaExtensions
-	eUntagResourceResponse                                          smithy.SchemaExtensions
-	eUpdateFacetRequest                                             smithy.SchemaExtensions
-	eUpdateFacetRequest_SchemaArn                                   smithy.SchemaExtensions
-	eUpdateFacetRequest_Name                                        smithy.SchemaExtensions
-	eUpdateFacetRequest_AttributeUpdates                            smithy.SchemaExtensions
-	eUpdateFacetRequest_ObjectType                                  smithy.SchemaExtensions
-	eUpdateFacetResponse                                            smithy.SchemaExtensions
-	eUpdateLinkAttributesRequest                                    smithy.SchemaExtensions
-	eUpdateLinkAttributesRequest_DirectoryArn                       smithy.SchemaExtensions
-	eUpdateLinkAttributesRequest_TypedLinkSpecifier                 smithy.SchemaExtensions
-	eUpdateLinkAttributesRequest_AttributeUpdates                   smithy.SchemaExtensions
-	eUpdateLinkAttributesResponse                                   smithy.SchemaExtensions
-	eUpdateObjectAttributesRequest                                  smithy.SchemaExtensions
-	eUpdateObjectAttributesRequest_DirectoryArn                     smithy.SchemaExtensions
-	eUpdateObjectAttributesRequest_ObjectReference                  smithy.SchemaExtensions
-	eUpdateObjectAttributesRequest_AttributeUpdates                 smithy.SchemaExtensions
-	eUpdateObjectAttributesResponse                                 smithy.SchemaExtensions
-	eUpdateObjectAttributesResponse_ObjectIdentifier                smithy.SchemaExtensions
-	eUpdateSchemaRequest                                            smithy.SchemaExtensions
-	eUpdateSchemaRequest_SchemaArn                                  smithy.SchemaExtensions
-	eUpdateSchemaRequest_Name                                       smithy.SchemaExtensions
-	eUpdateSchemaResponse                                           smithy.SchemaExtensions
-	eUpdateSchemaResponse_SchemaArn                                 smithy.SchemaExtensions
-	eUpdateTypedLinkFacetRequest                                    smithy.SchemaExtensions
-	eUpdateTypedLinkFacetRequest_SchemaArn                          smithy.SchemaExtensions
-	eUpdateTypedLinkFacetRequest_Name                               smithy.SchemaExtensions
-	eUpdateTypedLinkFacetRequest_AttributeUpdates                   smithy.SchemaExtensions
-	eUpdateTypedLinkFacetRequest_IdentityAttributeOrder             smithy.SchemaExtensions
-	eUpdateTypedLinkFacetResponse                                   smithy.SchemaExtensions
-	eUpgradeAppliedSchemaRequest                                    smithy.SchemaExtensions
-	eUpgradeAppliedSchemaRequest_PublishedSchemaArn                 smithy.SchemaExtensions
-	eUpgradeAppliedSchemaRequest_DirectoryArn                       smithy.SchemaExtensions
-	eUpgradeAppliedSchemaRequest_DryRun                             smithy.SchemaExtensions
-	eUpgradeAppliedSchemaResponse                                   smithy.SchemaExtensions
-	eUpgradeAppliedSchemaResponse_UpgradedSchemaArn                 smithy.SchemaExtensions
-	eUpgradeAppliedSchemaResponse_DirectoryArn                      smithy.SchemaExtensions
-	eUpgradePublishedSchemaRequest                                  smithy.SchemaExtensions
-	eUpgradePublishedSchemaRequest_DevelopmentSchemaArn             smithy.SchemaExtensions
-	eUpgradePublishedSchemaRequest_PublishedSchemaArn               smithy.SchemaExtensions
-	eUpgradePublishedSchemaRequest_MinorVersion                     smithy.SchemaExtensions
-	eUpgradePublishedSchemaRequest_DryRun                           smithy.SchemaExtensions
-	eUpgradePublishedSchemaResponse                                 smithy.SchemaExtensions
-	eUpgradePublishedSchemaResponse_UpgradedSchemaArn               smithy.SchemaExtensions
+const ns = "com.amazonaws.clouddirectory"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAddFacetToObject                     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AddFacetToObject"}
-	iApplySchema                          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ApplySchema"}
-	iAttachObject                         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttachObject"}
-	iAttachPolicy                         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttachPolicy"}
-	iAttachToIndex                        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttachToIndex"}
-	iAttachTypedLink                      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttachTypedLink"}
-	iBatchRead                            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchRead"}
-	iBatchWrite                           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchWrite"}
-	iCreateDirectory                      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateDirectory"}
-	iCreateFacet                          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateFacet"}
-	iCreateIndex                          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateIndex"}
-	iCreateObject                         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateObject"}
-	iCreateSchema                         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateSchema"}
-	iCreateTypedLinkFacet                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateTypedLinkFacet"}
-	iDeleteDirectory                      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DeleteDirectory"}
-	iDeleteFacet                          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DeleteFacet"}
-	iDeleteObject                         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DeleteObject"}
-	iDeleteSchema                         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DeleteSchema"}
-	iDeleteTypedLinkFacet                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DeleteTypedLinkFacet"}
-	iDetachFromIndex                      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DetachFromIndex"}
-	iDetachObject                         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DetachObject"}
-	iDetachPolicy                         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DetachPolicy"}
-	iDetachTypedLink                      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DetachTypedLink"}
-	iDisableDirectory                     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DisableDirectory"}
-	iEnableDirectory                      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "EnableDirectory"}
-	iGetAppliedSchemaVersion              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetAppliedSchemaVersion"}
-	iGetDirectory                         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetDirectory"}
-	iGetFacet                             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetFacet"}
-	iGetLinkAttributes                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetLinkAttributes"}
-	iGetObjectAttributes                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetObjectAttributes"}
-	iGetObjectInformation                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetObjectInformation"}
-	iGetSchemaAsJson                      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetSchemaAsJson"}
-	iGetTypedLinkFacetInformation         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetTypedLinkFacetInformation"}
-	iListAppliedSchemaArns                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListAppliedSchemaArns"}
-	iListAttachedIndices                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListAttachedIndices"}
-	iListDevelopmentSchemaArns            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListDevelopmentSchemaArns"}
-	iListDirectories                      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListDirectories"}
-	iListFacetAttributes                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListFacetAttributes"}
-	iListFacetNames                       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListFacetNames"}
-	iListIncomingTypedLinks               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListIncomingTypedLinks"}
-	iListIndex                            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListIndex"}
-	iListManagedSchemaArns                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListManagedSchemaArns"}
-	iListObjectAttributes                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListObjectAttributes"}
-	iListObjectChildren                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListObjectChildren"}
-	iListObjectParentPaths                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListObjectParentPaths"}
-	iListObjectParents                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListObjectParents"}
-	iListObjectPolicies                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListObjectPolicies"}
-	iListOutgoingTypedLinks               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListOutgoingTypedLinks"}
-	iListPolicyAttachments                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListPolicyAttachments"}
-	iListPublishedSchemaArns              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListPublishedSchemaArns"}
-	iListTagsForResource                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListTagsForResource"}
-	iListTypedLinkFacetAttributes         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListTypedLinkFacetAttributes"}
-	iListTypedLinkFacetNames              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListTypedLinkFacetNames"}
-	iLookupPolicy                         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "LookupPolicy"}
-	iPublishSchema                        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "PublishSchema"}
-	iPutSchemaFromJson                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "PutSchemaFromJson"}
-	iRemoveFacetFromObject                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "RemoveFacetFromObject"}
-	iTagResource                          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TagResource"}
-	iUntagResource                        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UntagResource"}
-	iUpdateFacet                          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateFacet"}
-	iUpdateLinkAttributes                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateLinkAttributes"}
-	iUpdateObjectAttributes               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateObjectAttributes"}
-	iUpdateSchema                         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateSchema"}
-	iUpdateTypedLinkFacet                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateTypedLinkFacet"}
-	iUpgradeAppliedSchema                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpgradeAppliedSchema"}
-	iUpgradePublishedSchema               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpgradePublishedSchema"}
-	i_AmazonCloudDirectory_20170111       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AmazonCloudDirectory_20170111"}
-	iAccessDeniedException                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AccessDeniedException"}
-	i_Arn                                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "Arn"}
-	i_Arns                                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "Arns"}
-	iAttributeKey                         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttributeKey"}
-	iAttributeKeyAndValue                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttributeKeyAndValue"}
-	i_AttributeKeyAndValueList            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttributeKeyAndValueList"}
-	i_AttributeKeyList                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttributeKeyList"}
-	i_AttributeName                       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttributeName"}
-	iAttributeNameAndValue                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttributeNameAndValue"}
-	i_AttributeNameAndValueList           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttributeNameAndValueList"}
-	i_AttributeNameList                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttributeNameList"}
-	iBatchAddFacetToObject                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchAddFacetToObject"}
-	iBatchAddFacetToObjectResponse        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchAddFacetToObjectResponse"}
-	iBatchAttachObject                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchAttachObject"}
-	iBatchAttachObjectResponse            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchAttachObjectResponse"}
-	iBatchAttachPolicy                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchAttachPolicy"}
-	iBatchAttachPolicyResponse            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchAttachPolicyResponse"}
-	iBatchAttachToIndex                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchAttachToIndex"}
-	iBatchAttachToIndexResponse           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchAttachToIndexResponse"}
-	iBatchAttachTypedLink                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchAttachTypedLink"}
-	iBatchAttachTypedLinkResponse         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchAttachTypedLinkResponse"}
-	iBatchCreateIndex                     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchCreateIndex"}
-	iBatchCreateIndexResponse             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchCreateIndexResponse"}
-	iBatchCreateObject                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchCreateObject"}
-	iBatchCreateObjectResponse            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchCreateObjectResponse"}
-	iBatchDeleteObject                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchDeleteObject"}
-	iBatchDeleteObjectResponse            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchDeleteObjectResponse"}
-	iBatchDetachFromIndex                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchDetachFromIndex"}
-	iBatchDetachFromIndexResponse         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchDetachFromIndexResponse"}
-	iBatchDetachObject                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchDetachObject"}
-	iBatchDetachObjectResponse            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchDetachObjectResponse"}
-	iBatchDetachPolicy                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchDetachPolicy"}
-	iBatchDetachPolicyResponse            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchDetachPolicyResponse"}
-	iBatchDetachTypedLink                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchDetachTypedLink"}
-	iBatchDetachTypedLinkResponse         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchDetachTypedLinkResponse"}
-	iBatchGetLinkAttributes               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchGetLinkAttributes"}
-	iBatchGetLinkAttributesResponse       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchGetLinkAttributesResponse"}
-	iBatchGetObjectAttributes             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchGetObjectAttributes"}
-	iBatchGetObjectAttributesResponse     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchGetObjectAttributesResponse"}
-	iBatchGetObjectInformation            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchGetObjectInformation"}
-	iBatchGetObjectInformationResponse    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchGetObjectInformationResponse"}
-	iBatchListAttachedIndices             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListAttachedIndices"}
-	iBatchListAttachedIndicesResponse     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListAttachedIndicesResponse"}
-	iBatchListIncomingTypedLinks          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListIncomingTypedLinks"}
-	iBatchListIncomingTypedLinksResponse  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListIncomingTypedLinksResponse"}
-	iBatchListIndex                       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListIndex"}
-	iBatchListIndexResponse               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListIndexResponse"}
-	iBatchListObjectAttributes            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListObjectAttributes"}
-	iBatchListObjectAttributesResponse    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListObjectAttributesResponse"}
-	iBatchListObjectChildren              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListObjectChildren"}
-	iBatchListObjectChildrenResponse      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListObjectChildrenResponse"}
-	iBatchListObjectParentPaths           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListObjectParentPaths"}
-	iBatchListObjectParentPathsResponse   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListObjectParentPathsResponse"}
-	iBatchListObjectParents               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListObjectParents"}
-	iBatchListObjectParentsResponse       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListObjectParentsResponse"}
-	iBatchListObjectPolicies              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListObjectPolicies"}
-	iBatchListObjectPoliciesResponse      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListObjectPoliciesResponse"}
-	iBatchListOutgoingTypedLinks          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListOutgoingTypedLinks"}
-	iBatchListOutgoingTypedLinksResponse  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListOutgoingTypedLinksResponse"}
-	iBatchListPolicyAttachments           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListPolicyAttachments"}
-	iBatchListPolicyAttachmentsResponse   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchListPolicyAttachmentsResponse"}
-	iBatchLookupPolicy                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchLookupPolicy"}
-	iBatchLookupPolicyResponse            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchLookupPolicyResponse"}
-	i_BatchOperationIndex                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchOperationIndex"}
-	iBatchReadException                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchReadException"}
-	iBatchReadExceptionType               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchReadExceptionType"}
-	iBatchReadOperation                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchReadOperation"}
-	i_BatchReadOperationList              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchReadOperationList"}
-	iBatchReadOperationResponse           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchReadOperationResponse"}
-	i_BatchReadOperationResponseList      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchReadOperationResponseList"}
-	iBatchReadSuccessfulResponse          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchReadSuccessfulResponse"}
-	i_BatchReferenceName                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchReferenceName"}
-	iBatchRemoveFacetFromObject           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchRemoveFacetFromObject"}
-	iBatchRemoveFacetFromObjectResponse   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchRemoveFacetFromObjectResponse"}
-	iBatchUpdateLinkAttributes            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchUpdateLinkAttributes"}
-	iBatchUpdateLinkAttributesResponse    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchUpdateLinkAttributesResponse"}
-	iBatchUpdateObjectAttributes          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchUpdateObjectAttributes"}
-	iBatchUpdateObjectAttributesResponse  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchUpdateObjectAttributesResponse"}
-	iBatchWriteException                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchWriteException"}
-	iBatchWriteExceptionType              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchWriteExceptionType"}
-	iBatchWriteOperation                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchWriteOperation"}
-	i_BatchWriteOperationList             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchWriteOperationList"}
-	iBatchWriteOperationResponse          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchWriteOperationResponse"}
-	i_BatchWriteOperationResponseList     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchWriteOperationResponseList"}
-	i_BinaryAttributeValue                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BinaryAttributeValue"}
-	i_Bool                                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "Bool"}
-	i_BooleanAttributeValue               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BooleanAttributeValue"}
-	iCannotListParentOfRootException      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CannotListParentOfRootException"}
-	iConsistencyLevel                     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ConsistencyLevel"}
-	i_Date                                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "Date"}
-	i_DatetimeAttributeValue              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DatetimeAttributeValue"}
-	iDirectory                            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "Directory"}
-	iDirectoryAlreadyExistsException      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DirectoryAlreadyExistsException"}
-	i_DirectoryArn                        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DirectoryArn"}
-	iDirectoryDeletedException            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DirectoryDeletedException"}
-	i_DirectoryList                       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DirectoryList"}
-	i_DirectoryName                       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DirectoryName"}
-	iDirectoryNotDisabledException        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DirectoryNotDisabledException"}
-	iDirectoryNotEnabledException         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DirectoryNotEnabledException"}
-	iDirectoryState                       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DirectoryState"}
-	i_ExceptionMessage                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ExceptionMessage"}
-	iFacet                                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "Facet"}
-	iFacetAlreadyExistsException          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "FacetAlreadyExistsException"}
-	iFacetAttribute                       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "FacetAttribute"}
-	iFacetAttributeDefinition             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "FacetAttributeDefinition"}
-	i_FacetAttributeList                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "FacetAttributeList"}
-	iFacetAttributeReference              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "FacetAttributeReference"}
-	iFacetAttributeType                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "FacetAttributeType"}
-	iFacetAttributeUpdate                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "FacetAttributeUpdate"}
-	i_FacetAttributeUpdateList            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "FacetAttributeUpdateList"}
-	iFacetInUseException                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "FacetInUseException"}
-	i_FacetName                           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "FacetName"}
-	i_FacetNameList                       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "FacetNameList"}
-	iFacetNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "FacetNotFoundException"}
-	iFacetStyle                           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "FacetStyle"}
-	iFacetValidationException             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "FacetValidationException"}
-	iIncompatibleSchemaException          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "IncompatibleSchemaException"}
-	iIndexAttachment                      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "IndexAttachment"}
-	i_IndexAttachmentList                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "IndexAttachmentList"}
-	iIndexedAttributeMissingException     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "IndexedAttributeMissingException"}
-	iInternalServiceException             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "InternalServiceException"}
-	iInvalidArnException                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "InvalidArnException"}
-	iInvalidAttachmentException           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "InvalidAttachmentException"}
-	iInvalidFacetUpdateException          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "InvalidFacetUpdateException"}
-	iInvalidNextTokenException            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "InvalidNextTokenException"}
-	iInvalidRuleException                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "InvalidRuleException"}
-	iInvalidSchemaDocException            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "InvalidSchemaDocException"}
-	iInvalidTaggingRequestException       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "InvalidTaggingRequestException"}
-	iLimitExceededException               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "LimitExceededException"}
-	iLinkAttributeAction                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "LinkAttributeAction"}
-	iLinkAttributeUpdate                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "LinkAttributeUpdate"}
-	i_LinkAttributeUpdateList             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "LinkAttributeUpdateList"}
-	i_LinkName                            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "LinkName"}
-	iLinkNameAlreadyInUseException        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "LinkNameAlreadyInUseException"}
-	i_LinkNameToObjectIdentifierMap       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "LinkNameToObjectIdentifierMap"}
-	i_NextToken                           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "NextToken"}
-	iNotIndexException                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "NotIndexException"}
-	iNotNodeException                     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "NotNodeException"}
-	iNotPolicyException                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "NotPolicyException"}
-	i_NumberAttributeValue                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "NumberAttributeValue"}
-	i_NumberResults                       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "NumberResults"}
-	iObjectAlreadyDetachedException       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ObjectAlreadyDetachedException"}
-	iObjectAttributeAction                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ObjectAttributeAction"}
-	iObjectAttributeRange                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ObjectAttributeRange"}
-	i_ObjectAttributeRangeList            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ObjectAttributeRangeList"}
-	iObjectAttributeUpdate                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ObjectAttributeUpdate"}
-	i_ObjectAttributeUpdateList           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ObjectAttributeUpdateList"}
-	i_ObjectIdentifier                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ObjectIdentifier"}
-	i_ObjectIdentifierAndLinkNameList     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ObjectIdentifierAndLinkNameList"}
-	iObjectIdentifierAndLinkNameTuple     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ObjectIdentifierAndLinkNameTuple"}
-	i_ObjectIdentifierList                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ObjectIdentifierList"}
-	i_ObjectIdentifierToLinkNameMap       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ObjectIdentifierToLinkNameMap"}
-	iObjectNotDetachedException           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ObjectNotDetachedException"}
-	iObjectReference                      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ObjectReference"}
-	iObjectType                           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ObjectType"}
-	i_PathString                          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "PathString"}
-	iPathToObjectIdentifiers              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "PathToObjectIdentifiers"}
-	i_PathToObjectIdentifiersList         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "PathToObjectIdentifiersList"}
-	iPolicyAttachment                     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "PolicyAttachment"}
-	i_PolicyAttachmentList                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "PolicyAttachmentList"}
-	iPolicyToPath                         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "PolicyToPath"}
-	i_PolicyToPathList                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "PolicyToPathList"}
-	i_PolicyType                          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "PolicyType"}
-	iRangeMode                            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "RangeMode"}
-	iRequiredAttributeBehavior            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "RequiredAttributeBehavior"}
-	iResourceNotFoundException            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ResourceNotFoundException"}
-	iRetryableConflictException           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "RetryableConflictException"}
-	iRule                                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "Rule"}
-	i_RuleKey                             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "RuleKey"}
-	i_RuleMap                             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "RuleMap"}
-	i_RuleParameterKey                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "RuleParameterKey"}
-	i_RuleParameterMap                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "RuleParameterMap"}
-	i_RuleParameterValue                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "RuleParameterValue"}
-	iRuleType                             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "RuleType"}
-	iSchemaAlreadyExistsException         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "SchemaAlreadyExistsException"}
-	iSchemaAlreadyPublishedException      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "SchemaAlreadyPublishedException"}
-	iSchemaFacet                          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "SchemaFacet"}
-	i_SchemaFacetList                     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "SchemaFacetList"}
-	i_SchemaJsonDocument                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "SchemaJsonDocument"}
-	i_SchemaName                          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "SchemaName"}
-	i_SelectorObjectReference             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "SelectorObjectReference"}
-	iStillContainsLinksException          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "StillContainsLinksException"}
-	i_StringAttributeValue                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "StringAttributeValue"}
-	iTag                                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "Tag"}
-	i_TagKey                              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TagKey"}
-	i_TagKeyList                          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TagKeyList"}
-	i_TagList                             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TagList"}
-	i_TagsNumberResults                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TagsNumberResults"}
-	i_TagValue                            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TagValue"}
-	iTypedAttributeValue                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TypedAttributeValue"}
-	iTypedAttributeValueRange             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TypedAttributeValueRange"}
-	iTypedLinkAttributeDefinition         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TypedLinkAttributeDefinition"}
-	i_TypedLinkAttributeDefinitionList    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TypedLinkAttributeDefinitionList"}
-	iTypedLinkAttributeRange              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TypedLinkAttributeRange"}
-	i_TypedLinkAttributeRangeList         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TypedLinkAttributeRangeList"}
-	iTypedLinkFacet                       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TypedLinkFacet"}
-	iTypedLinkFacetAttributeUpdate        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TypedLinkFacetAttributeUpdate"}
-	i_TypedLinkFacetAttributeUpdateList   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TypedLinkFacetAttributeUpdateList"}
-	i_TypedLinkName                       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TypedLinkName"}
-	i_TypedLinkNameList                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TypedLinkNameList"}
-	iTypedLinkSchemaAndFacetName          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TypedLinkSchemaAndFacetName"}
-	iTypedLinkSpecifier                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TypedLinkSpecifier"}
-	i_TypedLinkSpecifierList              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TypedLinkSpecifierList"}
-	iUnsupportedIndexTypeException        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UnsupportedIndexTypeException"}
-	iUpdateActionType                     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateActionType"}
-	iValidationException                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ValidationException"}
-	i_Version                             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "Version"}
-	iAddFacetToObjectRequest              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AddFacetToObjectRequest"}
-	iAddFacetToObjectResponse             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AddFacetToObjectResponse"}
-	iApplySchemaRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ApplySchemaRequest"}
-	iApplySchemaResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ApplySchemaResponse"}
-	iAttachObjectRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttachObjectRequest"}
-	iAttachObjectResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttachObjectResponse"}
-	iAttachPolicyRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttachPolicyRequest"}
-	iAttachPolicyResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttachPolicyResponse"}
-	iAttachToIndexRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttachToIndexRequest"}
-	iAttachToIndexResponse                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttachToIndexResponse"}
-	iAttachTypedLinkRequest               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttachTypedLinkRequest"}
-	iAttachTypedLinkResponse              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "AttachTypedLinkResponse"}
-	iBatchReadRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchReadRequest"}
-	iBatchReadResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchReadResponse"}
-	iBatchWriteRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchWriteRequest"}
-	iBatchWriteResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "BatchWriteResponse"}
-	iCreateDirectoryRequest               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateDirectoryRequest"}
-	iCreateDirectoryResponse              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateDirectoryResponse"}
-	iCreateFacetRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateFacetRequest"}
-	iCreateFacetResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateFacetResponse"}
-	iCreateIndexRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateIndexRequest"}
-	iCreateIndexResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateIndexResponse"}
-	iCreateObjectRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateObjectRequest"}
-	iCreateObjectResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateObjectResponse"}
-	iCreateSchemaRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateSchemaRequest"}
-	iCreateSchemaResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateSchemaResponse"}
-	iCreateTypedLinkFacetRequest          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateTypedLinkFacetRequest"}
-	iCreateTypedLinkFacetResponse         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "CreateTypedLinkFacetResponse"}
-	iDeleteDirectoryRequest               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DeleteDirectoryRequest"}
-	iDeleteDirectoryResponse              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DeleteDirectoryResponse"}
-	iDeleteFacetRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DeleteFacetRequest"}
-	iDeleteFacetResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DeleteFacetResponse"}
-	iDeleteObjectRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DeleteObjectRequest"}
-	iDeleteObjectResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DeleteObjectResponse"}
-	iDeleteSchemaRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DeleteSchemaRequest"}
-	iDeleteSchemaResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DeleteSchemaResponse"}
-	iDeleteTypedLinkFacetRequest          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DeleteTypedLinkFacetRequest"}
-	iDeleteTypedLinkFacetResponse         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DeleteTypedLinkFacetResponse"}
-	iDetachFromIndexRequest               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DetachFromIndexRequest"}
-	iDetachFromIndexResponse              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DetachFromIndexResponse"}
-	iDetachObjectRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DetachObjectRequest"}
-	iDetachObjectResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DetachObjectResponse"}
-	iDetachPolicyRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DetachPolicyRequest"}
-	iDetachPolicyResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DetachPolicyResponse"}
-	iDetachTypedLinkRequest               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DetachTypedLinkRequest"}
-	iDisableDirectoryRequest              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DisableDirectoryRequest"}
-	iDisableDirectoryResponse             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "DisableDirectoryResponse"}
-	iEnableDirectoryRequest               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "EnableDirectoryRequest"}
-	iEnableDirectoryResponse              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "EnableDirectoryResponse"}
-	iGetAppliedSchemaVersionRequest       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetAppliedSchemaVersionRequest"}
-	iGetAppliedSchemaVersionResponse      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetAppliedSchemaVersionResponse"}
-	iGetDirectoryRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetDirectoryRequest"}
-	iGetDirectoryResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetDirectoryResponse"}
-	iGetFacetRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetFacetRequest"}
-	iGetFacetResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetFacetResponse"}
-	iGetLinkAttributesRequest             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetLinkAttributesRequest"}
-	iGetLinkAttributesResponse            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetLinkAttributesResponse"}
-	iGetObjectAttributesRequest           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetObjectAttributesRequest"}
-	iGetObjectAttributesResponse          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetObjectAttributesResponse"}
-	iGetObjectInformationRequest          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetObjectInformationRequest"}
-	iGetObjectInformationResponse         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetObjectInformationResponse"}
-	iGetSchemaAsJsonRequest               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetSchemaAsJsonRequest"}
-	iGetSchemaAsJsonResponse              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetSchemaAsJsonResponse"}
-	iGetTypedLinkFacetInformationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetTypedLinkFacetInformationRequest"}
-	iGetTypedLinkFacetInformationResponse = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "GetTypedLinkFacetInformationResponse"}
-	iListAppliedSchemaArnsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListAppliedSchemaArnsRequest"}
-	iListAppliedSchemaArnsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListAppliedSchemaArnsResponse"}
-	iListAttachedIndicesRequest           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListAttachedIndicesRequest"}
-	iListAttachedIndicesResponse          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListAttachedIndicesResponse"}
-	iListDevelopmentSchemaArnsRequest     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListDevelopmentSchemaArnsRequest"}
-	iListDevelopmentSchemaArnsResponse    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListDevelopmentSchemaArnsResponse"}
-	iListDirectoriesRequest               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListDirectoriesRequest"}
-	iListDirectoriesResponse              = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListDirectoriesResponse"}
-	iListFacetAttributesRequest           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListFacetAttributesRequest"}
-	iListFacetAttributesResponse          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListFacetAttributesResponse"}
-	iListFacetNamesRequest                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListFacetNamesRequest"}
-	iListFacetNamesResponse               = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListFacetNamesResponse"}
-	iListIncomingTypedLinksRequest        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListIncomingTypedLinksRequest"}
-	iListIncomingTypedLinksResponse       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListIncomingTypedLinksResponse"}
-	iListIndexRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListIndexRequest"}
-	iListIndexResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListIndexResponse"}
-	iListManagedSchemaArnsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListManagedSchemaArnsRequest"}
-	iListManagedSchemaArnsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListManagedSchemaArnsResponse"}
-	iListObjectAttributesRequest          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListObjectAttributesRequest"}
-	iListObjectAttributesResponse         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListObjectAttributesResponse"}
-	iListObjectChildrenRequest            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListObjectChildrenRequest"}
-	iListObjectChildrenResponse           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListObjectChildrenResponse"}
-	iListObjectParentPathsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListObjectParentPathsRequest"}
-	iListObjectParentPathsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListObjectParentPathsResponse"}
-	iListObjectParentsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListObjectParentsRequest"}
-	iListObjectParentsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListObjectParentsResponse"}
-	iListObjectPoliciesRequest            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListObjectPoliciesRequest"}
-	iListObjectPoliciesResponse           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListObjectPoliciesResponse"}
-	iListOutgoingTypedLinksRequest        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListOutgoingTypedLinksRequest"}
-	iListOutgoingTypedLinksResponse       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListOutgoingTypedLinksResponse"}
-	iListPolicyAttachmentsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListPolicyAttachmentsRequest"}
-	iListPolicyAttachmentsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListPolicyAttachmentsResponse"}
-	iListPublishedSchemaArnsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListPublishedSchemaArnsRequest"}
-	iListPublishedSchemaArnsResponse      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListPublishedSchemaArnsResponse"}
-	iListTagsForResourceRequest           = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListTagsForResourceResponse"}
-	iListTypedLinkFacetAttributesRequest  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListTypedLinkFacetAttributesRequest"}
-	iListTypedLinkFacetAttributesResponse = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListTypedLinkFacetAttributesResponse"}
-	iListTypedLinkFacetNamesRequest       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListTypedLinkFacetNamesRequest"}
-	iListTypedLinkFacetNamesResponse      = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "ListTypedLinkFacetNamesResponse"}
-	iLookupPolicyRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "LookupPolicyRequest"}
-	iLookupPolicyResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "LookupPolicyResponse"}
-	iPublishSchemaRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "PublishSchemaRequest"}
-	iPublishSchemaResponse                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "PublishSchemaResponse"}
-	iPutSchemaFromJsonRequest             = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "PutSchemaFromJsonRequest"}
-	iPutSchemaFromJsonResponse            = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "PutSchemaFromJsonResponse"}
-	iRemoveFacetFromObjectRequest         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "RemoveFacetFromObjectRequest"}
-	iRemoveFacetFromObjectResponse        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "RemoveFacetFromObjectResponse"}
-	iTagResourceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TagResourceRequest"}
-	iTagResourceResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "TagResourceResponse"}
-	iUntagResourceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UntagResourceResponse"}
-	iUpdateFacetRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateFacetRequest"}
-	iUpdateFacetResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateFacetResponse"}
-	iUpdateLinkAttributesRequest          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateLinkAttributesRequest"}
-	iUpdateLinkAttributesResponse         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateLinkAttributesResponse"}
-	iUpdateObjectAttributesRequest        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateObjectAttributesRequest"}
-	iUpdateObjectAttributesResponse       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateObjectAttributesResponse"}
-	iUpdateSchemaRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateSchemaRequest"}
-	iUpdateSchemaResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateSchemaResponse"}
-	iUpdateTypedLinkFacetRequest          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateTypedLinkFacetRequest"}
-	iUpdateTypedLinkFacetResponse         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpdateTypedLinkFacetResponse"}
-	iUpgradeAppliedSchemaRequest          = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpgradeAppliedSchemaRequest"}
-	iUpgradeAppliedSchemaResponse         = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpgradeAppliedSchemaResponse"}
-	iUpgradePublishedSchemaRequest        = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpgradePublishedSchemaRequest"}
-	iUpgradePublishedSchemaResponse       = smithy.ShapeName{Namespace: "com.amazonaws.clouddirectory", Name: "UpgradePublishedSchemaResponse"}
-	pUnit                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eBJZm,
+	e83Rj,
+	enM1i,
+	eP7Ys,
+	e4MI9,
+	ezGba,
+	eoZcg,
+	eQmAA,
+	edCiY,
+	eEp4r,
+	e9Wwg,
+	etPOZ,
+	ewW2Z,
+	em5N3,
+	eKDbL,
+	eINh0,
+	eVfba,
+	elFuu,
+	eFPEv,
+	eYomr,
+	es0K0,
+	ebLnD,
+	ef3FC,
+	e4Lhq,
+	eN2LR,
+	eRwJ1,
+	efI04,
+	eOUqQ,
+	exKLC,
+	eUfXO,
+	eBwiT,
+	eJiSd,
+	eD9OJ,
+	eptl8,
+	e5n6E,
+	eX4k2,
+	esgiv,
+	eYtqY,
+	ejQ8j,
+	eowX5,
+	ecZUc,
+	eRz2k,
+	elXZV,
+	eTCai,
+	e1Zkh,
+	e7Vlf,
+	eoCml,
+	eELFF,
+	e4w4C,
+	eP3f7,
+	eM9Sf,
+	ee1Jv,
+	eiQjv,
+	e74On,
+	ehJfn,
+	eCoyY,
+	eNQJh,
+	eTF9d,
+	edZFM,
+	eOZJy,
+	ePzmP,
+	eWPhC,
+	el9dg,
+	eXjQL,
+	e4ycM,
+	ed3yD,
+	e5UyZ,
+	erhKV, exSnA,
+	ec9eP,
+	euFst, ebMJf,
+	eAGMc, eggMF, enAfU, eWx6E,
+	eKKkO, eDdEF, ecF23,
+	ei0a0, eSdhW,
+	eBYPO, e9uaj,
+	eZPlI,
+	eqcsq, eZgb7, e1gCs,
+	ef1T9, ecxZw,
+	ecLaM, eUqyg,
+	eShPl, eNgSK, eXJzr, eSabw,
+	euXws,
+	eddvl, etacq, ezsik, eliRG,
+	eVrx2, e5AXL,
+	e0a9x, eGPeD, eKDxn,
+	eDJWL,
+	e6QcT, eJyFt, ejBb3,
+	eRpMl, ehUXz,
+	efDr9, ep71p, ePCkx, e0ki1, eXh7c,
+	e6mlc, eZIIT,
+	eCdvV, efzyx, ej6up, ed0KJ, eRKds, ehxyU,
+	efpy2, e8IGd,
+	eTEFf, ec5C6, eapIg, eYXOn, eqSLy, elShL,
+	edHPC, ePtnw,
+	etncd, eoESj,
+	eFlVl,
+	eW0u8, eSHQ2, eQ8Wk,
+	elMBg, eCdR3,
+	eJ02L, efiZX, ei5vP, eCL9a,
+	eu2ps, epyqS,
+	eJ3cC, eWCME, eP4yh,
+	eTLkC,
+	ewEOl, eDPZ8,
+	e1AWL,
+	eDRvV, eF5jV, ecfYQ,
+	eBs74, e7nJg,
+	eT7ZX, eaIIG, eaY6a, e6uUL,
+	ezwwt, eX6GD,
+	eUnyh, ej5Ny,
+	eHojC, eiwm5, eGPbt,
+	e9SWO, eyLq7, e4mrE, euKs0,
+	e8zk8, eXNn2, euBLL,
+	e7AZf, eCc4J, eg7Kb, eHCh4, eimXv, eWscC,
+	eEuoX, eaTTA, eRw6y,
+	ejSGD, elfQA, e3ZwR, eB6pR, e6KyE,
+	efsbr, eFwvl, eztb4,
+	eO7fx, e3cyT, e38p1, ei99d, elo5f,
+	eF3jZ, emWN8, eUvoP,
+	e9VJs, eBCs6, eCegE, eOHwd,
+	e3Ows, eVQX1, e4uye,
+	e5fcQ, eoPua, e40Qn, e5qkv,
+	eB1CE, elJ6Y, eGfIw,
+	ekRcs, efslm, eIKcZ, esfaZ,
+	eDKkf, epVMV, eovXk,
+	elGvP, ezCzB, ePJGE, eE4wp,
+	edjdl, eZy0K, erY1u,
+	eQHo4, eyQtM, eZJUf, eqFvj, eNXrs, eorrV,
+	exUxX, el4c2, eU2BG,
+	ecFMU, ey3IY, egfgT, eflJs,
+	eyIbx, e0LRy, eALYY,
+	enSGa, eOpIh, eWtQp, e2kx5,
+	ePsjX, ewpgz, e8KH9,
+	eAjeb,
+	e5IAX, eA09n, eVgQ4,
+	eUlnX, eVtwd, eHUmD, e13ad, e5G88, eYlvr, eAPkZ, e2jmp, eeOen, eXsCp, eFGB9, epFRB, ejgS5, eIk3T,
+	e9cUC, ee6mW, eiQXy, eVGyp, eOJM5, eFalZ, eLuIh, e7aIT, eefBe, eXDlc, ea3bv, esNLO, e6BbR, eWTJy, eCPmS,
+	ect2l, eyrD3,
+	eWHNR, eVZbP, exR3x,
+	euwxW, eZRI0,
+	esdUB, eVrJ0, eEYCV, ehK3Y, ePeHY, eHREF, eunjd, e7v7M, ekkAr, ev5WQ, eACW7, e1sOA, eiOR7, eocBC, eaVTD,
+	ewgDv,
+	epbnz, eIVPu, eSQBS,
+	e9lU0,
+	eTLuK, ebFo8, eUmJx,
+	ezOWs,
+	eGp0O, eCieS, eQH2I,
+	ew3qf, eqbfl,
+	evPBZ, eOlLH, evv3Y, eOTKl,
+	e7pyy, eQlpP, eQouK, esxm8, edhiw, ehegz, ezarm, ewlEH, eJCOO, e0RRQ, eWl71, eP9zy, egvTZ, eBHjy, egAYs, ezwIS, e2TSI, e87Tc, epRNu,
+	enzWb, eTy7Y, eooDV, eJNfC, egCjz, edjOz, eJnx6, egeKY, epcfP, eeH5e, eR0Lw, eVOcn, ewnRW, eSBFm, ekVeR, epGIn,
+	eiQ8S, eGEzS,
+	eX86S, eUt9L, eAWtB, eu5YX, eLGC3, eo1sY, ehXuL, emGsu, eK122, eCLmq, eWTJn, eK40F, e3UF4, eKv77, eltwg, edNnF,
+	e7csL, eGWh4,
+	egvm9,
+	elC0f,
+	e6AJu,
+	ezMSQ, eler3,
+	ePSPJ, ev5Hl, ewl3h,
+	eLagr,
+	eBWxZ,
+	eQv5e, eqLYL, eFaEr, e6Fnj, e37gT,
+	enDmr, eTfPh,
+	eWa8A,
+	eWEzs, eoEJt,
+	erwMw, e9xr9,
+	eApD6,
+	ec6NC, ehP9D,
+	eTwCb, ezSLJ,
+	ep3t4, eytZT, eLu2R, ecMMf,
+	e9iqi,
+	eTYiS, enTX7, e1w6T, eLdQw,
+	e7izd, e64RG,
+	eLzdL, eNqkL, evMZI, eF3mi, e6DUC,
+	e5slS, eInui, edIa2, eWBm8, e3vya,
+	ebrMi, e8rIp,
+	eE4mb, eYVSi, epNUH,
+	eGTyV, eOiP3, eIsRi, egYQf, e82Ro, eXZw0, eMXwW,
+	eh2fa, eJAeq, eT0c6,
+	ejKyr, eaxCs,
+	e88Xu, efAq5,
+	edMiA,
+	eYsFH, etZCy,
+	eKgZ0, eolOS,
+	evacR, epR6m, eGCfJ,
+	eeiv4, erCQx,
+	eCtkP, eJenn,
+	eCZoN, eF0jc, esHz1,
+	eZ2GO, epZfe,
+	eWtmn, ezrwr,
+	eyoPS, eJENV,
+	emrvz, e1Bgn,
+	eFy1i, eL8uk,
+	eYwm3, e6L6r,
+	e5b4x, eWWNk,
+	eYe6g, efnh9,
+	eNRV0, eIimK,
+	eJuEL, emI4p,
+	eeC8n, eSrIW,
+	erH8n, egtQa, eE4sx,
+	eB72j, eQG1N, eOSZQ,
+	evJET, eVZqP,
+	eLALS,
+	ewGXx, eR57q,
+	eT7Mf, eCyKg, embAE,
+	eEW8R,
+	e8Cdc, eixuK,
+	eKN0z, epo1D,
+	eV7cG, eaPxn,
+	eVY3s,
+	edi7p,
+	eGEtJ, eZWgB,
+	e7H9H, eZCTm, eU0Ms,
+	euEBi, eFMef, eIv8X,
+	efnrd, eYjG5,
+	eJ2bo, eDRQI, edMXl,
+	eqBaK, egkWd,
+	etaqo,
+	e9xIf, egjYx,
+	eCfMu, eshxg, ecgHs,
+	eZN6h, e8TVs,
+	eOOwY, ek6f0, e6c7I,
+	eN7so, eC0T2,
+	e6Y7B, eAMJi,
+	e5H12, ej1wS, eTAvI, egQmT, eukxG,
+	eZGAL,
+	enO2I, e7N9A, eBNkC,
+	evZkn, e4R7D,
+	eZ1Lp, es9cT, eqEQg, e0QXz,
+	eGVqB, eyX0N,
+	eVbzM, exW2k, eH4jA,
+	eZ9NL, eZUYz,
+	emgcs,
+	eEGEa, emFww, e7Of8, eQ7w9, eyJf4, eUANN,
+	eAlnT, efYVG, eqwz2,
+	evunP, eYgrR,
+	ewJRi, eks8z,
+	eBU3s, e1j8F, efZ9f,
+	eIzaz,
+	e9ZG7, eharB, eI0Zp,
+	eUrml,
+	e6uUS, eGiYG, e1Guj,
+	evxgz,
+	eHlDO, euE3D, emp61, eDMII, eXsUg,
+	e33ML, exT39,
+	eVEho, e2uPm,
+	eSKy4, euNVh, e27ak,
+	ebBRL, ecEN8,
+	eRp1d,
+	eJaeK,
+	eXRI5,
+	eUEH9, eV54i,
+	ekobQ,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eHNv0,
+	eH8rv,
+	ePhNR, eBneK, efWy6, elCGz, ebKbb, e6Bjf,
+	eho8R, ejEaO, eCeiM, eViEO, eIcl0,
+	eRLu1, ewa1A, ebZeU, egcrW, eMhRw, eXl7C, eTTW6,
+	evn9q, e866Z,
+	e64WZ, e4yR5, eavQc,
+	e7tgH, eSmBQ,
+	eaMJN, ePAd8, e9Aqd, eYXAW,
+	elvho, eddzl, ecUyx,
+	eJQwF, eC2An,
+	eIQiT,
+	eSTcu, eSG4L,
+	eLwbO, eZjXW, eAKTl,
+	emmSk, ehA7C, erB04, eYu1g, eLdkM,
+	eYY0f, eSzQm,
+	erDG8, e1y5R,
+	edVRl, e6fzA, eT64y,
+	eOfYK, ed9Ix,
+	eo6Dg,
+	e6GJB, edSUU, efAgX, eEB9x, e1p1o,
+	eeQLZ,
+	eEREt, eJsjV, eii4N,
+	eDwXY, eEu7F, eipbJ,
+	eciuC, eONdM, eUGtm, e6anJ, eGXwq,
+	ewxum, eOxFG,
+	eAOoe, ePZhV, e4Akm, eM3qH,
+	emhh7,
+	et7bG, e4H7o, eo480, eSuL3,
+	eErw7, ezXvC,
+	ewk1n, e1Phn, e2xQM, ekhdP, eEohh, eA8vh,
+	eNDD3, e7Itr,
+	erVk3, e7Dre, eyw8X, ezErZ,
+	emida, e1v7A,
+	e7hAc, eG6Gk, eoGXB,
+	etUwt, eNLCL,
+	epvue, edPzA, e5DXH,
+	e5X9E, exiKT, ebHtb, ejSmN, ex7CW,
+	eJW4i, e3pTp, eRh0v, essVc, e9cch, eiXQH,
+	efygZ,
+	etwiM, eTjdu, eEEPm, etLJi, e1OxZ, eNYoJ,
+	eePCL, ejBUP,
+	edDHl, eUDfQ, eYUgU, eeM5l, ebebc, etZS7,
+	eWDjL, emTJN,
+	eE3u1, e2nvy,
+	eYajH, ejuE3,
+	eQVIS, eWPwL, eissy,
+	eEH5E,
+	eq0BU, eLLyT,
+	em2tD, eLPAv,
+	ergit, eF3L5, enHCR,
+	eMwLs,
+	eGG4A, eUlhF, eDV2D,
+	e2oKf,
+	eqoTJ, euxZd,
+	e0qYR, eRnyk,
+	esupB, e1pIY, eGzL5,
+	efpOj,
+	ehGd4, efRid, eoBFc, ehfI0,
+	el7Jk, eqDbr,
+	e5Mso, eEgs1, eyf3e, esS70,
+	eLHp4, efMMg,
+	enF2M, e1a0N, eDtml, eMQsw,
+	e8Hv2,
+	ejI5i, epnAw, eVEJQ,
+	e3tLB, eACOE,
+	efWLp, ev7Id,
+	eriNn, eVgbJ,
+	eZxLC, eaeep,
+	exHtF, eu4AQ,
+	eDGtH, ezxTE,
+	ec24q, eflZ9,
+	eixol, eqJwp,
+	eKySP, eMNd2, es7Tq,
+	eD9iD, elowQ,
+	ekGtG, et7bT, ech74, eMtqi, ex8b0,
+	ejkKY, eud4P,
+	eAfSW, eCFnY, extGT, eLSBn, eNy9q, eB8iz,
+	eafLX, ewpf5,
+	eHfcP, eHKlR, e0ReA, eqjaX,
+	eBJPb, eci2f, e9sFp,
+	eCQtf, eWrpO,
+	eqDb9, eIHdo, eJHv1,
+	eWE6n, eCvcT, eUCca,
+	ehWvT, eNN8j,
+	e9b28, eaDkw, eDryF, eAVsO, exDiE,
+	euX7p, e3bBc, emrUZ,
+	esHls, eNR5b, eEeo0, eCzgR, eS704, eWVdF,
+	eQ3KO, e2qaf, ePFrW,
+	e8RKK, es3qd, e43ZW,
+	ekUii, eAUkZ, eDQ2U,
+	e5xv6, eAyqa, e9CYX, e3Z59,
+	eDnF1, eWpds, etzl6,
+	exvK3, eZtDm, elPaT, erDXR, e4MEs,
+	e44oW, ecpfX, eiSWj,
+	eKK9k, eXvY4, eOJNc, elEut,
+	eiFoo, eNd1O, eTUfG,
+	e8OFx, eN17n, enoDL, efHme, eDFyz, eNzQg, eq4lA, evnng,
+	eRqBy, eRx9Q, ei5Z0,
+	exUhP, eF2kN, ex4HH, epcYx, eb3K8, ejYpZ, e2wi6,
+	e24Wv, eropc, eWFwI,
+	eTDCo, eED3R, expPN, eb0fX,
+	eYgzv, ebGUv, ejT4f,
+	eXvYz, ehgSd, eb9CD, ejr0P, ejnUc, eE7Ud, eRGsY,
+	exURb, ew6n6, ee8Ui,
+	elb7g, eaBdX, ektSm, eaFdc, epqC1, eLaOY,
+	etrdA, egjPu, ecfHB,
+	eZgrb, ewm5J, elAUE, e94Jt, e7KAu,
+	eafvl, eAKom, e3gQo,
+	emfPu, eNcwW, eDWh5, eNofO, enqKU, e4OzT, edx8f,
+	ebY4o, eVvZ5, ewlyl, eMAvh,
+	epULR, edf7a, eq75t, e5B9f, egA6n, eeclX,
+	eLAhe, emCCN, eajEG,
+	eElwa, enDjm, eGXBk, ecdiN, euhQ3, ertgt, eEX8U, eOgDR,
+	ekvf0, eujbg, ekxPW,
+	ecPqb, eyFaG, eZrxK, edIux, eiLC3, eRF3k,
+	eejNB, ePoex, epJB4,
+	e0mJm, e4cS3, eENU2, eJ49Q,
+	eSndq, e9zdo, eDYS1,
+	ehTxW, ecWhG, efPPX, egT4H,
+	eafXZ, eXaSM, ep5cC,
+	eI1y4, e3tOz, eq031, evnEZ, e1ZDc,
+	enakw, eLVGp, e4cBm,
+	eGJZd, exD4R, eaBi3, exRZu,
+	eR6tN, es8DE, egwzJ,
+	eSClc, eSjkx, eUXA2, eUmXu, eFdWX,
+	eE4Dz, eBVLd, emQ5y,
+	eEL33, eOGZ8, eOyl2, ecmpf, ehhV1,
+	ewv8v, eFLcG,
+	eCejx, etFbI, evrI2,
+	eS892, ePasl,
+	efeTm, eT6Ey, ewI4s, eVoB2,
+	elELR,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	edhMQ, euHft, ekXej, e1hzm, eXmyh,
+	ekNjH,
+	eCsXg, exxaf, eZqLs, e1aa1,
+	ec75h,
+	euAG5, eJFHZ, exVKn, ewrG7,
+	eYB3P, eHgyO,
+	e5QCB, eTkso, eVimB,
+	eG8J3, eKKNA,
+	e80CW, eVyhT, eh4iY, e7JUp, eUw0A,
+	eakW8,
+	ek0Tm, e91U4, ei07S, e2J5f,
+	exlpK, eEzh6, ekwt4,
+	ewRLd, enYmC, eHydY, ew4bf, eqThL,
+	eKEme, eNAY0 smithy.SchemaExtensions
+
+var iBJZm = n("AddFacetToObject")
+var i83Rj = n("ApplySchema")
+var inM1i = n("AttachObject")
+var iP7Ys = n("AttachPolicy")
+var i4MI9 = n("AttachToIndex")
+var izGba = n("AttachTypedLink")
+var ioZcg = n("BatchRead")
+var iQmAA = n("BatchWrite")
+var idCiY = n("CreateDirectory")
+var iEp4r = n("CreateFacet")
+var i9Wwg = n("CreateIndex")
+var itPOZ = n("CreateObject")
+var iwW2Z = n("CreateSchema")
+var im5N3 = n("CreateTypedLinkFacet")
+var iKDbL = n("DeleteDirectory")
+var iINh0 = n("DeleteFacet")
+var iVfba = n("DeleteObject")
+var ilFuu = n("DeleteSchema")
+var iFPEv = n("DeleteTypedLinkFacet")
+var iYomr = n("DetachFromIndex")
+var is0K0 = n("DetachObject")
+var ibLnD = n("DetachPolicy")
+var if3FC = n("DetachTypedLink")
+var i4Lhq = n("DisableDirectory")
+var iN2LR = n("EnableDirectory")
+var iRwJ1 = n("GetAppliedSchemaVersion")
+var ifI04 = n("GetDirectory")
+var iOUqQ = n("GetFacet")
+var ixKLC = n("GetLinkAttributes")
+var iUfXO = n("GetObjectAttributes")
+var iBwiT = n("GetObjectInformation")
+var iJiSd = n("GetSchemaAsJson")
+var iD9OJ = n("GetTypedLinkFacetInformation")
+var iptl8 = n("ListAppliedSchemaArns")
+var i5n6E = n("ListAttachedIndices")
+var iX4k2 = n("ListDevelopmentSchemaArns")
+var isgiv = n("ListDirectories")
+var iYtqY = n("ListFacetAttributes")
+var ijQ8j = n("ListFacetNames")
+var iowX5 = n("ListIncomingTypedLinks")
+var icZUc = n("ListIndex")
+var iRz2k = n("ListManagedSchemaArns")
+var ilXZV = n("ListObjectAttributes")
+var iTCai = n("ListObjectChildren")
+var i1Zkh = n("ListObjectParentPaths")
+var i7Vlf = n("ListObjectParents")
+var ioCml = n("ListObjectPolicies")
+var iELFF = n("ListOutgoingTypedLinks")
+var i4w4C = n("ListPolicyAttachments")
+var iP3f7 = n("ListPublishedSchemaArns")
+var iM9Sf = n("ListTagsForResource")
+var ie1Jv = n("ListTypedLinkFacetAttributes")
+var iiQjv = n("ListTypedLinkFacetNames")
+var i74On = n("LookupPolicy")
+var ihJfn = n("PublishSchema")
+var iCoyY = n("PutSchemaFromJson")
+var iNQJh = n("RemoveFacetFromObject")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iOZJy = n("UpdateFacet")
+var iPzmP = n("UpdateLinkAttributes")
+var iWPhC = n("UpdateObjectAttributes")
+var il9dg = n("UpdateSchema")
+var iXjQL = n("UpdateTypedLinkFacet")
+var i4ycM = n("UpgradeAppliedSchema")
+var id3yD = n("UpgradePublishedSchema")
+var i5UyZ = n("AmazonCloudDirectory_20170111")
+var irhKV = n("AccessDeniedException")
+var ic9eP = n("Arn")
+var iuFst = n("Arns")
+var iAGMc = n("AttributeKey")
+var iKKkO = n("AttributeKeyAndValue")
+var ii0a0 = n("AttributeKeyAndValueList")
+var iBYPO = n("AttributeKeyList")
+var iZPlI = n("AttributeName")
+var iqcsq = n("AttributeNameAndValue")
+var if1T9 = n("AttributeNameAndValueList")
+var icLaM = n("AttributeNameList")
+var iShPl = n("BatchAddFacetToObject")
+var iuXws = n("BatchAddFacetToObjectResponse")
+var iddvl = n("BatchAttachObject")
+var iVrx2 = n("BatchAttachObjectResponse")
+var i0a9x = n("BatchAttachPolicy")
+var iDJWL = n("BatchAttachPolicyResponse")
+var i6QcT = n("BatchAttachToIndex")
+var iRpMl = n("BatchAttachToIndexResponse")
+var ifDr9 = n("BatchAttachTypedLink")
+var i6mlc = n("BatchAttachTypedLinkResponse")
+var iCdvV = n("BatchCreateIndex")
+var ifpy2 = n("BatchCreateIndexResponse")
+var iTEFf = n("BatchCreateObject")
+var idHPC = n("BatchCreateObjectResponse")
+var itncd = n("BatchDeleteObject")
+var iFlVl = n("BatchDeleteObjectResponse")
+var iW0u8 = n("BatchDetachFromIndex")
+var ilMBg = n("BatchDetachFromIndexResponse")
+var iJ02L = n("BatchDetachObject")
+var iu2ps = n("BatchDetachObjectResponse")
+var iJ3cC = n("BatchDetachPolicy")
+var iTLkC = n("BatchDetachPolicyResponse")
+var iwEOl = n("BatchDetachTypedLink")
+var i1AWL = n("BatchDetachTypedLinkResponse")
+var iDRvV = n("BatchGetLinkAttributes")
+var iBs74 = n("BatchGetLinkAttributesResponse")
+var iT7ZX = n("BatchGetObjectAttributes")
+var izwwt = n("BatchGetObjectAttributesResponse")
+var iUnyh = n("BatchGetObjectInformation")
+var iHojC = n("BatchGetObjectInformationResponse")
+var i9SWO = n("BatchListAttachedIndices")
+var i8zk8 = n("BatchListAttachedIndicesResponse")
+var i7AZf = n("BatchListIncomingTypedLinks")
+var iEuoX = n("BatchListIncomingTypedLinksResponse")
+var ijSGD = n("BatchListIndex")
+var ifsbr = n("BatchListIndexResponse")
+var iO7fx = n("BatchListObjectAttributes")
+var iF3jZ = n("BatchListObjectAttributesResponse")
+var i9VJs = n("BatchListObjectChildren")
+var i3Ows = n("BatchListObjectChildrenResponse")
+var i5fcQ = n("BatchListObjectParentPaths")
+var iB1CE = n("BatchListObjectParentPathsResponse")
+var ikRcs = n("BatchListObjectParents")
+var iDKkf = n("BatchListObjectParentsResponse")
+var ilGvP = n("BatchListObjectPolicies")
+var idjdl = n("BatchListObjectPoliciesResponse")
+var iQHo4 = n("BatchListOutgoingTypedLinks")
+var ixUxX = n("BatchListOutgoingTypedLinksResponse")
+var icFMU = n("BatchListPolicyAttachments")
+var iyIbx = n("BatchListPolicyAttachmentsResponse")
+var inSGa = n("BatchLookupPolicy")
+var iPsjX = n("BatchLookupPolicyResponse")
+var iAjeb = n("BatchOperationIndex")
+var i5IAX = n("BatchReadException")
+var iUlnX = n("BatchReadExceptionType")
+var i9cUC = n("BatchReadOperation")
+var ict2l = n("BatchReadOperationList")
+var iWHNR = n("BatchReadOperationResponse")
+var iuwxW = n("BatchReadOperationResponseList")
+var isdUB = n("BatchReadSuccessfulResponse")
+var iwgDv = n("BatchReferenceName")
+var ipbnz = n("BatchRemoveFacetFromObject")
+var i9lU0 = n("BatchRemoveFacetFromObjectResponse")
+var iTLuK = n("BatchUpdateLinkAttributes")
+var izOWs = n("BatchUpdateLinkAttributesResponse")
+var iGp0O = n("BatchUpdateObjectAttributes")
+var iw3qf = n("BatchUpdateObjectAttributesResponse")
+var ivPBZ = n("BatchWriteException")
+var i7pyy = n("BatchWriteExceptionType")
+var inzWb = n("BatchWriteOperation")
+var iiQ8S = n("BatchWriteOperationList")
+var iX86S = n("BatchWriteOperationResponse")
+var i7csL = n("BatchWriteOperationResponseList")
+var igvm9 = n("BinaryAttributeValue")
+var ilC0f = n("Bool")
+var i6AJu = n("BooleanAttributeValue")
+var izMSQ = n("CannotListParentOfRootException")
+var iPSPJ = n("ConsistencyLevel")
+var iLagr = n("Date")
+var iBWxZ = n("DatetimeAttributeValue")
+var iQv5e = n("Directory")
+var inDmr = n("DirectoryAlreadyExistsException")
+var iWa8A = n("DirectoryArn")
+var iWEzs = n("DirectoryDeletedException")
+var irwMw = n("DirectoryList")
+var iApD6 = n("DirectoryName")
+var ic6NC = n("DirectoryNotDisabledException")
+var iTwCb = n("DirectoryNotEnabledException")
+var ip3t4 = n("DirectoryState")
+var i9iqi = n("ExceptionMessage")
+var iTYiS = n("Facet")
+var i7izd = n("FacetAlreadyExistsException")
+var iLzdL = n("FacetAttribute")
+var i5slS = n("FacetAttributeDefinition")
+var ibrMi = n("FacetAttributeList")
+var iE4mb = n("FacetAttributeReference")
+var iGTyV = n("FacetAttributeType")
+var ih2fa = n("FacetAttributeUpdate")
+var ijKyr = n("FacetAttributeUpdateList")
+var i88Xu = n("FacetInUseException")
+var idMiA = n("FacetName")
+var iYsFH = n("FacetNameList")
+var iKgZ0 = n("FacetNotFoundException")
+var ivacR = n("FacetStyle")
+var ieiv4 = n("FacetValidationException")
+var iCtkP = n("IncompatibleSchemaException")
+var iCZoN = n("IndexAttachment")
+var iZ2GO = n("IndexAttachmentList")
+var iWtmn = n("IndexedAttributeMissingException")
+var iyoPS = n("InternalServiceException")
+var imrvz = n("InvalidArnException")
+var iFy1i = n("InvalidAttachmentException")
+var iYwm3 = n("InvalidFacetUpdateException")
+var i5b4x = n("InvalidNextTokenException")
+var iYe6g = n("InvalidRuleException")
+var iNRV0 = n("InvalidSchemaDocException")
+var iJuEL = n("InvalidTaggingRequestException")
+var ieC8n = n("LimitExceededException")
+var irH8n = n("LinkAttributeAction")
+var iB72j = n("LinkAttributeUpdate")
+var ivJET = n("LinkAttributeUpdateList")
+var iLALS = n("LinkName")
+var iwGXx = n("LinkNameAlreadyInUseException")
+var iT7Mf = n("LinkNameToObjectIdentifierMap")
+var iEW8R = n("NextToken")
+var i8Cdc = n("NotIndexException")
+var iKN0z = n("NotNodeException")
+var iV7cG = n("NotPolicyException")
+var iVY3s = n("NumberAttributeValue")
+var idi7p = n("NumberResults")
+var iGEtJ = n("ObjectAlreadyDetachedException")
+var i7H9H = n("ObjectAttributeAction")
+var iuEBi = n("ObjectAttributeRange")
+var ifnrd = n("ObjectAttributeRangeList")
+var iJ2bo = n("ObjectAttributeUpdate")
+var iqBaK = n("ObjectAttributeUpdateList")
+var itaqo = n("ObjectIdentifier")
+var i9xIf = n("ObjectIdentifierAndLinkNameList")
+var iCfMu = n("ObjectIdentifierAndLinkNameTuple")
+var iZN6h = n("ObjectIdentifierList")
+var iOOwY = n("ObjectIdentifierToLinkNameMap")
+var iN7so = n("ObjectNotDetachedException")
+var i6Y7B = n("ObjectReference")
+var i5H12 = n("ObjectType")
+var iZGAL = n("PathString")
+var inO2I = n("PathToObjectIdentifiers")
+var ivZkn = n("PathToObjectIdentifiersList")
+var iZ1Lp = n("PolicyAttachment")
+var iGVqB = n("PolicyAttachmentList")
+var iVbzM = n("PolicyToPath")
+var iZ9NL = n("PolicyToPathList")
+var imgcs = n("PolicyType")
+var iEGEa = n("RangeMode")
+var iAlnT = n("RequiredAttributeBehavior")
+var ivunP = n("ResourceNotFoundException")
+var iwJRi = n("RetryableConflictException")
+var iBU3s = n("Rule")
+var iIzaz = n("RuleKey")
+var i9ZG7 = n("RuleMap")
+var iUrml = n("RuleParameterKey")
+var i6uUS = n("RuleParameterMap")
+var ivxgz = n("RuleParameterValue")
+var iHlDO = n("RuleType")
+var i33ML = n("SchemaAlreadyExistsException")
+var iVEho = n("SchemaAlreadyPublishedException")
+var iSKy4 = n("SchemaFacet")
+var ibBRL = n("SchemaFacetList")
+var iRp1d = n("SchemaJsonDocument")
+var iJaeK = n("SchemaName")
+var iXRI5 = n("SelectorObjectReference")
+var iUEH9 = n("StillContainsLinksException")
+var ikobQ = n("StringAttributeValue")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iHNv0 = n("TagsNumberResults")
+var iH8rv = n("TagValue")
+var iPhNR = n("TypedAttributeValue")
+var iho8R = n("TypedAttributeValueRange")
+var iRLu1 = n("TypedLinkAttributeDefinition")
+var ivn9q = n("TypedLinkAttributeDefinitionList")
+var i64WZ = n("TypedLinkAttributeRange")
+var i7tgH = n("TypedLinkAttributeRangeList")
+var iaMJN = n("TypedLinkFacet")
+var ilvho = n("TypedLinkFacetAttributeUpdate")
+var iJQwF = n("TypedLinkFacetAttributeUpdateList")
+var iIQiT = n("TypedLinkName")
+var iSTcu = n("TypedLinkNameList")
+var iLwbO = n("TypedLinkSchemaAndFacetName")
+var immSk = n("TypedLinkSpecifier")
+var iYY0f = n("TypedLinkSpecifierList")
+var irDG8 = n("UnsupportedIndexTypeException")
+var idVRl = n("UpdateActionType")
+var iOfYK = n("ValidationException")
+var io6Dg = n("Version")
+var i6GJB = n("AddFacetToObjectRequest")
+var ieQLZ = n("AddFacetToObjectResponse")
+var iEREt = n("ApplySchemaRequest")
+var iDwXY = n("ApplySchemaResponse")
+var iciuC = n("AttachObjectRequest")
+var iwxum = n("AttachObjectResponse")
+var iAOoe = n("AttachPolicyRequest")
+var imhh7 = n("AttachPolicyResponse")
+var it7bG = n("AttachToIndexRequest")
+var iErw7 = n("AttachToIndexResponse")
+var iwk1n = n("AttachTypedLinkRequest")
+var iNDD3 = n("AttachTypedLinkResponse")
+var irVk3 = n("BatchReadRequest")
+var imida = n("BatchReadResponse")
+var i7hAc = n("BatchWriteRequest")
+var itUwt = n("BatchWriteResponse")
+var ipvue = n("CreateDirectoryRequest")
+var i5X9E = n("CreateDirectoryResponse")
+var iJW4i = n("CreateFacetRequest")
+var ifygZ = n("CreateFacetResponse")
+var itwiM = n("CreateIndexRequest")
+var iePCL = n("CreateIndexResponse")
+var idDHl = n("CreateObjectRequest")
+var iWDjL = n("CreateObjectResponse")
+var iE3u1 = n("CreateSchemaRequest")
+var iYajH = n("CreateSchemaResponse")
+var iQVIS = n("CreateTypedLinkFacetRequest")
+var iEH5E = n("CreateTypedLinkFacetResponse")
+var iq0BU = n("DeleteDirectoryRequest")
+var im2tD = n("DeleteDirectoryResponse")
+var irgit = n("DeleteFacetRequest")
+var iMwLs = n("DeleteFacetResponse")
+var iGG4A = n("DeleteObjectRequest")
+var i2oKf = n("DeleteObjectResponse")
+var iqoTJ = n("DeleteSchemaRequest")
+var i0qYR = n("DeleteSchemaResponse")
+var isupB = n("DeleteTypedLinkFacetRequest")
+var ifpOj = n("DeleteTypedLinkFacetResponse")
+var ihGd4 = n("DetachFromIndexRequest")
+var il7Jk = n("DetachFromIndexResponse")
+var i5Mso = n("DetachObjectRequest")
+var iLHp4 = n("DetachObjectResponse")
+var inF2M = n("DetachPolicyRequest")
+var i8Hv2 = n("DetachPolicyResponse")
+var ijI5i = n("DetachTypedLinkRequest")
+var i3tLB = n("DisableDirectoryRequest")
+var ifWLp = n("DisableDirectoryResponse")
+var iriNn = n("EnableDirectoryRequest")
+var iZxLC = n("EnableDirectoryResponse")
+var ixHtF = n("GetAppliedSchemaVersionRequest")
+var iDGtH = n("GetAppliedSchemaVersionResponse")
+var ic24q = n("GetDirectoryRequest")
+var iixol = n("GetDirectoryResponse")
+var iKySP = n("GetFacetRequest")
+var iD9iD = n("GetFacetResponse")
+var ikGtG = n("GetLinkAttributesRequest")
+var ijkKY = n("GetLinkAttributesResponse")
+var iAfSW = n("GetObjectAttributesRequest")
+var iafLX = n("GetObjectAttributesResponse")
+var iHfcP = n("GetObjectInformationRequest")
+var iBJPb = n("GetObjectInformationResponse")
+var iCQtf = n("GetSchemaAsJsonRequest")
+var iqDb9 = n("GetSchemaAsJsonResponse")
+var iWE6n = n("GetTypedLinkFacetInformationRequest")
+var ihWvT = n("GetTypedLinkFacetInformationResponse")
+var i9b28 = n("ListAppliedSchemaArnsRequest")
+var iuX7p = n("ListAppliedSchemaArnsResponse")
+var isHls = n("ListAttachedIndicesRequest")
+var iQ3KO = n("ListAttachedIndicesResponse")
+var i8RKK = n("ListDevelopmentSchemaArnsRequest")
+var ikUii = n("ListDevelopmentSchemaArnsResponse")
+var i5xv6 = n("ListDirectoriesRequest")
+var iDnF1 = n("ListDirectoriesResponse")
+var ixvK3 = n("ListFacetAttributesRequest")
+var i44oW = n("ListFacetAttributesResponse")
+var iKK9k = n("ListFacetNamesRequest")
+var iiFoo = n("ListFacetNamesResponse")
+var i8OFx = n("ListIncomingTypedLinksRequest")
+var iRqBy = n("ListIncomingTypedLinksResponse")
+var ixUhP = n("ListIndexRequest")
+var i24Wv = n("ListIndexResponse")
+var iTDCo = n("ListManagedSchemaArnsRequest")
+var iYgzv = n("ListManagedSchemaArnsResponse")
+var iXvYz = n("ListObjectAttributesRequest")
+var ixURb = n("ListObjectAttributesResponse")
+var ilb7g = n("ListObjectChildrenRequest")
+var itrdA = n("ListObjectChildrenResponse")
+var iZgrb = n("ListObjectParentPathsRequest")
+var iafvl = n("ListObjectParentPathsResponse")
+var imfPu = n("ListObjectParentsRequest")
+var ibY4o = n("ListObjectParentsResponse")
+var ipULR = n("ListObjectPoliciesRequest")
+var iLAhe = n("ListObjectPoliciesResponse")
+var iElwa = n("ListOutgoingTypedLinksRequest")
+var ikvf0 = n("ListOutgoingTypedLinksResponse")
+var icPqb = n("ListPolicyAttachmentsRequest")
+var iejNB = n("ListPolicyAttachmentsResponse")
+var i0mJm = n("ListPublishedSchemaArnsRequest")
+var iSndq = n("ListPublishedSchemaArnsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iI1y4 = n("ListTypedLinkFacetAttributesRequest")
+var inakw = n("ListTypedLinkFacetAttributesResponse")
+var iGJZd = n("ListTypedLinkFacetNamesRequest")
+var iR6tN = n("ListTypedLinkFacetNamesResponse")
+var iSClc = n("LookupPolicyRequest")
+var iE4Dz = n("LookupPolicyResponse")
+var iEL33 = n("PublishSchemaRequest")
+var iwv8v = n("PublishSchemaResponse")
+var iCejx = n("PutSchemaFromJsonRequest")
+var iS892 = n("PutSchemaFromJsonResponse")
+var ifeTm = n("RemoveFacetFromObjectRequest")
+var ilELR = n("RemoveFacetFromObjectResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var idhMQ = n("UpdateFacetRequest")
+var ikNjH = n("UpdateFacetResponse")
+var iCsXg = n("UpdateLinkAttributesRequest")
+var ic75h = n("UpdateLinkAttributesResponse")
+var iuAG5 = n("UpdateObjectAttributesRequest")
+var iYB3P = n("UpdateObjectAttributesResponse")
+var i5QCB = n("UpdateSchemaRequest")
+var iG8J3 = n("UpdateSchemaResponse")
+var i80CW = n("UpdateTypedLinkFacetRequest")
+var iakW8 = n("UpdateTypedLinkFacetResponse")
+var ik0Tm = n("UpgradeAppliedSchemaRequest")
+var ixlpK = n("UpgradeAppliedSchemaResponse")
+var iwRLd = n("UpgradePublishedSchemaRequest")
+var iKEme = n("UpgradePublishedSchemaResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/object/facets",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/schema/apply",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/object/attach",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/policy/attach",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/index/attach",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/typedlink/attach",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/amazonclouddirectory/2017-01-11/batchread",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/batchwrite",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/directory/create",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/facet/create",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/index",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/object",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/schema/create",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/typedlink/facet/create",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/directory",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/facet/delete",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/object/delete",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/schema",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/typedlink/facet/delete",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/index/detach",
 	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/object/detach",
 	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/policy/detach",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/typedlink/detach",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/directory/disable",
 	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/directory/enable",
 	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/amazonclouddirectory/2017-01-11/schema/getappliedschema",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/amazonclouddirectory/2017-01-11/directory/get",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/facet",
-	Code: 200}}, DirectMask: 0x2}
 var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/typedlink/attributes/get",
+	URI:  "/amazonclouddirectory/2017-01-11/facet",
 	Code: 200}}, DirectMask: 0x2}
 var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/object/attributes/get",
+	URI:  "/amazonclouddirectory/2017-01-11/typedlink/attributes/get",
 	Code: 200}}, DirectMask: 0x2}
 var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/object/information",
+	URI:  "/amazonclouddirectory/2017-01-11/object/attributes/get",
 	Code: 200}}, DirectMask: 0x2}
 var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/schema/json",
+	URI:  "/amazonclouddirectory/2017-01-11/object/information",
 	Code: 200}}, DirectMask: 0x2}
 var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/typedlink/facet/get",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/schema/applied",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/object/indices",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/schema/development",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/directory/list",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/facet/attributes",
-	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/facet/list",
-	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/typedlink/incoming",
-	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/index/targets",
-	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/schema/managed",
-	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/object/attributes",
-	Code: 200}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/object/children",
-	Code: 200}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/object/parentpaths",
-	Code: 200}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/object/parent",
-	Code: 200}}, DirectMask: 0x2}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/object/policy",
-	Code: 200}}, DirectMask: 0x2}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/typedlink/outgoing",
-	Code: 200}}, DirectMask: 0x2}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/policy/attachment",
-	Code: 200}}, DirectMask: 0x2}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/schema/published",
-	Code: 200}}, DirectMask: 0x2}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/tags",
-	Code: 200}}, DirectMask: 0x2}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/typedlink/facet/attributes",
-	Code: 200}}, DirectMask: 0x2}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/typedlink/facet/list",
-	Code: 200}}, DirectMask: 0x2}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/amazonclouddirectory/2017-01-11/policy/lookup",
-	Code: 200}}, DirectMask: 0x2}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/amazonclouddirectory/2017-01-11/schema/publish",
-	Code: 200}}, DirectMask: 0x2}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/schema/json",
 	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/typedlink/facet/get",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/schema/applied",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/object/indices",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/schema/development",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/directory/list",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/facet/attributes",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/facet/list",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/typedlink/incoming",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/index/targets",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/schema/managed",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/object/attributes",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/object/children",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/object/parentpaths",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/object/parent",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/object/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/typedlink/outgoing",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/policy/attachment",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/schema/published",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/typedlink/facet/attributes",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/typedlink/facet/list",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/amazonclouddirectory/2017-01-11/policy/lookup",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/amazonclouddirectory/2017-01-11/schema/publish",
+	Code: 200}}, DirectMask: 0x2}
 var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/amazonclouddirectory/2017-01-11/object/facets/delete",
+	URI:  "/amazonclouddirectory/2017-01-11/schema/json",
 	Code: 200}}, DirectMask: 0x2}
 var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/amazonclouddirectory/2017-01-11/tags/add",
+	URI:  "/amazonclouddirectory/2017-01-11/object/facets/delete",
 	Code: 200}}, DirectMask: 0x2}
 var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/amazonclouddirectory/2017-01-11/tags/remove",
+	URI:  "/amazonclouddirectory/2017-01-11/tags/add",
 	Code: 200}}, DirectMask: 0x2}
 var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/amazonclouddirectory/2017-01-11/tags/remove",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/facet",
 	Code: 200}}, DirectMask: 0x2}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/amazonclouddirectory/2017-01-11/typedlink/attributes/update",
 	Code: 200}}, DirectMask: 0x2}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/object/update",
 	Code: 200}}, DirectMask: 0x2}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/schema/update",
 	Code: 200}}, DirectMask: 0x2}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/typedlink/facet",
 	Code: 200}}, DirectMask: 0x2}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/schema/upgradeapplied",
 	Code: 200}}, DirectMask: 0x2}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/amazonclouddirectory/2017-01-11/schema/upgradepublished",
 	Code: 200}}, DirectMask: 0x2}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t67 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-data-partition"}}, DirectMask: 0x80}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-consistency-level"}}, DirectMask: 0x80}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t68 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-data-partition"}}, DirectMask: 0x80}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-consistency-level"}}, DirectMask: 0x80}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var m_Arns = smithy.SchemaMembers{List: []*smithy.Schema{&s_Arns_member}}
-var mAttributeKey = smithy.SchemaMembers{List: []*smithy.Schema{&sAttributeKey_SchemaArn, &sAttributeKey_FacetName, &sAttributeKey_Name}}
-var mAttributeKeyAndValue = smithy.SchemaMembers{List: []*smithy.Schema{&sAttributeKeyAndValue_Key, &sAttributeKeyAndValue_Value}}
-var m_AttributeKeyAndValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttributeKeyAndValueList_member}}
-var m_AttributeKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttributeKeyList_member}}
-var mAttributeNameAndValue = smithy.SchemaMembers{List: []*smithy.Schema{&sAttributeNameAndValue_AttributeName, &sAttributeNameAndValue_Value}}
-var m_AttributeNameAndValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttributeNameAndValueList_member}}
-var m_AttributeNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttributeNameList_member}}
-var mBatchAddFacetToObject = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchAddFacetToObject_SchemaFacet, &sBatchAddFacetToObject_ObjectAttributeList, &sBatchAddFacetToObject_ObjectReference}}
-var mBatchAttachObject = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchAttachObject_ParentReference, &sBatchAttachObject_ChildReference, &sBatchAttachObject_LinkName}}
-var mBatchAttachObjectResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchAttachObjectResponse_attachedObjectIdentifier}}
-var mBatchAttachPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchAttachPolicy_PolicyReference, &sBatchAttachPolicy_ObjectReference}}
-var mBatchAttachToIndex = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchAttachToIndex_IndexReference, &sBatchAttachToIndex_TargetReference}}
-var mBatchAttachToIndexResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchAttachToIndexResponse_AttachedObjectIdentifier}}
-var mBatchAttachTypedLink = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchAttachTypedLink_SourceObjectReference, &sBatchAttachTypedLink_TargetObjectReference, &sBatchAttachTypedLink_TypedLinkFacet, &sBatchAttachTypedLink_Attributes}}
-var mBatchAttachTypedLinkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchAttachTypedLinkResponse_TypedLinkSpecifier}}
-var mBatchCreateIndex = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateIndex_OrderedIndexedAttributeList, &sBatchCreateIndex_IsUnique, &sBatchCreateIndex_ParentReference, &sBatchCreateIndex_LinkName, &sBatchCreateIndex_BatchReferenceName}}
-var mBatchCreateIndexResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateIndexResponse_ObjectIdentifier}}
-var mBatchCreateObject = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateObject_SchemaFacet, &sBatchCreateObject_ObjectAttributeList, &sBatchCreateObject_ParentReference, &sBatchCreateObject_LinkName, &sBatchCreateObject_BatchReferenceName}}
-var mBatchCreateObjectResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateObjectResponse_ObjectIdentifier}}
-var mBatchDeleteObject = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteObject_ObjectReference}}
-var mBatchDetachFromIndex = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDetachFromIndex_IndexReference, &sBatchDetachFromIndex_TargetReference}}
-var mBatchDetachFromIndexResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDetachFromIndexResponse_DetachedObjectIdentifier}}
-var mBatchDetachObject = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDetachObject_ParentReference, &sBatchDetachObject_LinkName, &sBatchDetachObject_BatchReferenceName}}
-var mBatchDetachObjectResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDetachObjectResponse_detachedObjectIdentifier}}
-var mBatchDetachPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDetachPolicy_PolicyReference, &sBatchDetachPolicy_ObjectReference}}
-var mBatchDetachTypedLink = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDetachTypedLink_TypedLinkSpecifier}}
-var mBatchGetLinkAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetLinkAttributes_TypedLinkSpecifier, &sBatchGetLinkAttributes_AttributeNames}}
-var mBatchGetLinkAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetLinkAttributesResponse_Attributes}}
-var mBatchGetObjectAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetObjectAttributes_ObjectReference, &sBatchGetObjectAttributes_SchemaFacet, &sBatchGetObjectAttributes_AttributeNames}}
-var mBatchGetObjectAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetObjectAttributesResponse_Attributes}}
-var mBatchGetObjectInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetObjectInformation_ObjectReference}}
-var mBatchGetObjectInformationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetObjectInformationResponse_SchemaFacets, &sBatchGetObjectInformationResponse_ObjectIdentifier}}
-var mBatchListAttachedIndices = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListAttachedIndices_TargetReference, &sBatchListAttachedIndices_NextToken, &sBatchListAttachedIndices_MaxResults}}
-var mBatchListAttachedIndicesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListAttachedIndicesResponse_IndexAttachments, &sBatchListAttachedIndicesResponse_NextToken}}
-var mBatchListIncomingTypedLinks = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListIncomingTypedLinks_ObjectReference, &sBatchListIncomingTypedLinks_FilterAttributeRanges, &sBatchListIncomingTypedLinks_FilterTypedLink, &sBatchListIncomingTypedLinks_NextToken, &sBatchListIncomingTypedLinks_MaxResults}}
-var mBatchListIncomingTypedLinksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListIncomingTypedLinksResponse_LinkSpecifiers, &sBatchListIncomingTypedLinksResponse_NextToken}}
-var mBatchListIndex = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListIndex_RangesOnIndexedValues, &sBatchListIndex_IndexReference, &sBatchListIndex_MaxResults, &sBatchListIndex_NextToken}}
-var mBatchListIndexResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListIndexResponse_IndexAttachments, &sBatchListIndexResponse_NextToken}}
-var mBatchListObjectAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListObjectAttributes_ObjectReference, &sBatchListObjectAttributes_NextToken, &sBatchListObjectAttributes_MaxResults, &sBatchListObjectAttributes_FacetFilter}}
-var mBatchListObjectAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListObjectAttributesResponse_Attributes, &sBatchListObjectAttributesResponse_NextToken}}
-var mBatchListObjectChildren = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListObjectChildren_ObjectReference, &sBatchListObjectChildren_NextToken, &sBatchListObjectChildren_MaxResults}}
-var mBatchListObjectChildrenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListObjectChildrenResponse_Children, &sBatchListObjectChildrenResponse_NextToken}}
-var mBatchListObjectParentPaths = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListObjectParentPaths_ObjectReference, &sBatchListObjectParentPaths_NextToken, &sBatchListObjectParentPaths_MaxResults}}
-var mBatchListObjectParentPathsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListObjectParentPathsResponse_PathToObjectIdentifiersList, &sBatchListObjectParentPathsResponse_NextToken}}
-var mBatchListObjectParents = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListObjectParents_ObjectReference, &sBatchListObjectParents_NextToken, &sBatchListObjectParents_MaxResults}}
-var mBatchListObjectParentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListObjectParentsResponse_ParentLinks, &sBatchListObjectParentsResponse_NextToken}}
-var mBatchListObjectPolicies = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListObjectPolicies_ObjectReference, &sBatchListObjectPolicies_NextToken, &sBatchListObjectPolicies_MaxResults}}
-var mBatchListObjectPoliciesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListObjectPoliciesResponse_AttachedPolicyIds, &sBatchListObjectPoliciesResponse_NextToken}}
-var mBatchListOutgoingTypedLinks = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListOutgoingTypedLinks_ObjectReference, &sBatchListOutgoingTypedLinks_FilterAttributeRanges, &sBatchListOutgoingTypedLinks_FilterTypedLink, &sBatchListOutgoingTypedLinks_NextToken, &sBatchListOutgoingTypedLinks_MaxResults}}
-var mBatchListOutgoingTypedLinksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListOutgoingTypedLinksResponse_TypedLinkSpecifiers, &sBatchListOutgoingTypedLinksResponse_NextToken}}
-var mBatchListPolicyAttachments = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListPolicyAttachments_PolicyReference, &sBatchListPolicyAttachments_NextToken, &sBatchListPolicyAttachments_MaxResults}}
-var mBatchListPolicyAttachmentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchListPolicyAttachmentsResponse_ObjectIdentifiers, &sBatchListPolicyAttachmentsResponse_NextToken}}
-var mBatchLookupPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchLookupPolicy_ObjectReference, &sBatchLookupPolicy_NextToken, &sBatchLookupPolicy_MaxResults}}
-var mBatchLookupPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchLookupPolicyResponse_PolicyToPathList, &sBatchLookupPolicyResponse_NextToken}}
-var mBatchReadException = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchReadException_Type, &sBatchReadException_Message}}
-var mBatchReadExceptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchReadExceptionType_ValidationException, &sBatchReadExceptionType_InvalidArnException, &sBatchReadExceptionType_ResourceNotFoundException, &sBatchReadExceptionType_InvalidNextTokenException, &sBatchReadExceptionType_AccessDeniedException, &sBatchReadExceptionType_NotNodeException, &sBatchReadExceptionType_FacetValidationException, &sBatchReadExceptionType_CannotListParentOfRootException, &sBatchReadExceptionType_NotIndexException, &sBatchReadExceptionType_NotPolicyException, &sBatchReadExceptionType_DirectoryNotEnabledException, &sBatchReadExceptionType_LimitExceededException, &sBatchReadExceptionType_InternalServiceException}, Hash: &hBatchReadExceptionType}
-var mBatchReadOperation = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchReadOperation_ListObjectAttributes, &sBatchReadOperation_ListObjectChildren, &sBatchReadOperation_ListAttachedIndices, &sBatchReadOperation_ListObjectParentPaths, &sBatchReadOperation_GetObjectInformation, &sBatchReadOperation_GetObjectAttributes, &sBatchReadOperation_ListObjectParents, &sBatchReadOperation_ListObjectPolicies, &sBatchReadOperation_ListPolicyAttachments, &sBatchReadOperation_LookupPolicy, &sBatchReadOperation_ListIndex, &sBatchReadOperation_ListOutgoingTypedLinks, &sBatchReadOperation_ListIncomingTypedLinks, &sBatchReadOperation_GetLinkAttributes}, Hash: &hBatchReadOperation}
-var m_BatchReadOperationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchReadOperationList_member}}
-var mBatchReadOperationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchReadOperationResponse_SuccessfulResponse, &sBatchReadOperationResponse_ExceptionResponse}}
-var m_BatchReadOperationResponseList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchReadOperationResponseList_member}}
-var mBatchReadSuccessfulResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchReadSuccessfulResponse_ListObjectAttributes, &sBatchReadSuccessfulResponse_ListObjectChildren, &sBatchReadSuccessfulResponse_GetObjectInformation, &sBatchReadSuccessfulResponse_GetObjectAttributes, &sBatchReadSuccessfulResponse_ListAttachedIndices, &sBatchReadSuccessfulResponse_ListObjectParentPaths, &sBatchReadSuccessfulResponse_ListObjectPolicies, &sBatchReadSuccessfulResponse_ListPolicyAttachments, &sBatchReadSuccessfulResponse_LookupPolicy, &sBatchReadSuccessfulResponse_ListIndex, &sBatchReadSuccessfulResponse_ListOutgoingTypedLinks, &sBatchReadSuccessfulResponse_ListIncomingTypedLinks, &sBatchReadSuccessfulResponse_GetLinkAttributes, &sBatchReadSuccessfulResponse_ListObjectParents}, Hash: &hBatchReadSuccessfulResponse}
-var mBatchRemoveFacetFromObject = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchRemoveFacetFromObject_SchemaFacet, &sBatchRemoveFacetFromObject_ObjectReference}}
-var mBatchUpdateLinkAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUpdateLinkAttributes_TypedLinkSpecifier, &sBatchUpdateLinkAttributes_AttributeUpdates}}
-var mBatchUpdateObjectAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUpdateObjectAttributes_ObjectReference, &sBatchUpdateObjectAttributes_AttributeUpdates}}
-var mBatchUpdateObjectAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUpdateObjectAttributesResponse_ObjectIdentifier}}
-var mBatchWriteException = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchWriteException_Index, &sBatchWriteException_Type, &sBatchWriteException_Message}}
-var mBatchWriteExceptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchWriteExceptionType_InternalServiceException, &sBatchWriteExceptionType_ValidationException, &sBatchWriteExceptionType_InvalidArnException, &sBatchWriteExceptionType_LinkNameAlreadyInUseException, &sBatchWriteExceptionType_StillContainsLinksException, &sBatchWriteExceptionType_FacetValidationException, &sBatchWriteExceptionType_ObjectNotDetachedException, &sBatchWriteExceptionType_ResourceNotFoundException, &sBatchWriteExceptionType_AccessDeniedException, &sBatchWriteExceptionType_InvalidAttachmentException, &sBatchWriteExceptionType_NotIndexException, &sBatchWriteExceptionType_NotNodeException, &sBatchWriteExceptionType_IndexedAttributeMissingException, &sBatchWriteExceptionType_ObjectAlreadyDetachedException, &sBatchWriteExceptionType_NotPolicyException, &sBatchWriteExceptionType_DirectoryNotEnabledException, &sBatchWriteExceptionType_LimitExceededException, &sBatchWriteExceptionType_UnsupportedIndexTypeException}, Hash: &hBatchWriteExceptionType}
-var mBatchWriteOperation = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchWriteOperation_CreateObject, &sBatchWriteOperation_AttachObject, &sBatchWriteOperation_DetachObject, &sBatchWriteOperation_UpdateObjectAttributes, &sBatchWriteOperation_DeleteObject, &sBatchWriteOperation_AddFacetToObject, &sBatchWriteOperation_RemoveFacetFromObject, &sBatchWriteOperation_AttachPolicy, &sBatchWriteOperation_DetachPolicy, &sBatchWriteOperation_CreateIndex, &sBatchWriteOperation_AttachToIndex, &sBatchWriteOperation_DetachFromIndex, &sBatchWriteOperation_AttachTypedLink, &sBatchWriteOperation_DetachTypedLink, &sBatchWriteOperation_UpdateLinkAttributes}, Hash: &hBatchWriteOperation}
-var m_BatchWriteOperationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchWriteOperationList_member}}
-var mBatchWriteOperationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchWriteOperationResponse_CreateObject, &sBatchWriteOperationResponse_AttachObject, &sBatchWriteOperationResponse_DetachObject, &sBatchWriteOperationResponse_UpdateObjectAttributes, &sBatchWriteOperationResponse_DeleteObject, &sBatchWriteOperationResponse_AddFacetToObject, &sBatchWriteOperationResponse_RemoveFacetFromObject, &sBatchWriteOperationResponse_AttachPolicy, &sBatchWriteOperationResponse_DetachPolicy, &sBatchWriteOperationResponse_CreateIndex, &sBatchWriteOperationResponse_AttachToIndex, &sBatchWriteOperationResponse_DetachFromIndex, &sBatchWriteOperationResponse_AttachTypedLink, &sBatchWriteOperationResponse_DetachTypedLink, &sBatchWriteOperationResponse_UpdateLinkAttributes}, Hash: &hBatchWriteOperationResponse}
-var m_BatchWriteOperationResponseList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchWriteOperationResponseList_member}}
-var mCannotListParentOfRootException = smithy.SchemaMembers{List: []*smithy.Schema{&sCannotListParentOfRootException_Message}}
-var mConsistencyLevel = smithy.SchemaMembers{List: []*smithy.Schema{&sConsistencyLevel_SERIALIZABLE, &sConsistencyLevel_EVENTUAL}}
-var mDirectory = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectory_Name, &sDirectory_DirectoryArn, &sDirectory_State, &sDirectory_CreationDateTime}}
-var mDirectoryAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryAlreadyExistsException_Message}}
-var mDirectoryDeletedException = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryDeletedException_Message}}
-var m_DirectoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DirectoryList_member}}
-var mDirectoryNotDisabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryNotDisabledException_Message}}
-var mDirectoryNotEnabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryNotEnabledException_Message}}
-var mDirectoryState = smithy.SchemaMembers{List: []*smithy.Schema{&sDirectoryState_ENABLED, &sDirectoryState_DISABLED, &sDirectoryState_DELETED}}
-var mFacet = smithy.SchemaMembers{List: []*smithy.Schema{&sFacet_Name, &sFacet_ObjectType, &sFacet_FacetStyle}}
-var mFacetAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sFacetAlreadyExistsException_Message}}
-var mFacetAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sFacetAttribute_Name, &sFacetAttribute_AttributeDefinition, &sFacetAttribute_AttributeReference, &sFacetAttribute_RequiredBehavior}}
-var mFacetAttributeDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sFacetAttributeDefinition_Type, &sFacetAttributeDefinition_DefaultValue, &sFacetAttributeDefinition_IsImmutable, &sFacetAttributeDefinition_Rules}}
-var m_FacetAttributeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FacetAttributeList_member}}
-var mFacetAttributeReference = smithy.SchemaMembers{List: []*smithy.Schema{&sFacetAttributeReference_TargetFacetName, &sFacetAttributeReference_TargetAttributeName}}
-var mFacetAttributeType = smithy.SchemaMembers{List: []*smithy.Schema{&sFacetAttributeType_STRING, &sFacetAttributeType_BINARY, &sFacetAttributeType_BOOLEAN, &sFacetAttributeType_NUMBER, &sFacetAttributeType_DATETIME, &sFacetAttributeType_VARIANT}}
-var mFacetAttributeUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sFacetAttributeUpdate_Attribute, &sFacetAttributeUpdate_Action}}
-var m_FacetAttributeUpdateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FacetAttributeUpdateList_member}}
-var mFacetInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sFacetInUseException_Message}}
-var m_FacetNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FacetNameList_member}}
-var mFacetNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sFacetNotFoundException_Message}}
-var mFacetStyle = smithy.SchemaMembers{List: []*smithy.Schema{&sFacetStyle_STATIC, &sFacetStyle_DYNAMIC}}
-var mFacetValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sFacetValidationException_Message}}
-var mIncompatibleSchemaException = smithy.SchemaMembers{List: []*smithy.Schema{&sIncompatibleSchemaException_Message}}
-var mIndexAttachment = smithy.SchemaMembers{List: []*smithy.Schema{&sIndexAttachment_IndexedAttributes, &sIndexAttachment_ObjectIdentifier}}
-var m_IndexAttachmentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IndexAttachmentList_member}}
-var mIndexedAttributeMissingException = smithy.SchemaMembers{List: []*smithy.Schema{&sIndexedAttributeMissingException_Message}}
-var mInternalServiceException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceException_Message}}
-var mInvalidArnException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidArnException_Message}}
-var mInvalidAttachmentException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidAttachmentException_Message}}
-var mInvalidFacetUpdateException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidFacetUpdateException_Message}}
-var mInvalidNextTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidNextTokenException_Message}}
-var mInvalidRuleException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidRuleException_Message}}
-var mInvalidSchemaDocException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidSchemaDocException_Message}}
-var mInvalidTaggingRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidTaggingRequestException_Message}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Message}}
-var mLinkAttributeAction = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkAttributeAction_AttributeActionType, &sLinkAttributeAction_AttributeUpdateValue}}
-var mLinkAttributeUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkAttributeUpdate_AttributeKey, &sLinkAttributeUpdate_AttributeAction}}
-var m_LinkAttributeUpdateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LinkAttributeUpdateList_member}}
-var mLinkNameAlreadyInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sLinkNameAlreadyInUseException_Message}}
-var m_LinkNameToObjectIdentifierMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_LinkNameToObjectIdentifierMap_key, &s_LinkNameToObjectIdentifierMap_value}}
-var mNotIndexException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotIndexException_Message}}
-var mNotNodeException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotNodeException_Message}}
-var mNotPolicyException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotPolicyException_Message}}
-var mObjectAlreadyDetachedException = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectAlreadyDetachedException_Message}}
-var mObjectAttributeAction = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectAttributeAction_ObjectAttributeActionType, &sObjectAttributeAction_ObjectAttributeUpdateValue}}
-var mObjectAttributeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectAttributeRange_AttributeKey, &sObjectAttributeRange_Range}}
-var m_ObjectAttributeRangeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ObjectAttributeRangeList_member}}
-var mObjectAttributeUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectAttributeUpdate_ObjectAttributeKey, &sObjectAttributeUpdate_ObjectAttributeAction}}
-var m_ObjectAttributeUpdateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ObjectAttributeUpdateList_member}}
-var m_ObjectIdentifierAndLinkNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ObjectIdentifierAndLinkNameList_member}}
-var mObjectIdentifierAndLinkNameTuple = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectIdentifierAndLinkNameTuple_ObjectIdentifier, &sObjectIdentifierAndLinkNameTuple_LinkName}}
-var m_ObjectIdentifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ObjectIdentifierList_member}}
-var m_ObjectIdentifierToLinkNameMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ObjectIdentifierToLinkNameMap_key, &s_ObjectIdentifierToLinkNameMap_value}}
-var mObjectNotDetachedException = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectNotDetachedException_Message}}
-var mObjectReference = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectReference_Selector}}
-var mObjectType = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectType_NODE, &sObjectType_LEAF_NODE, &sObjectType_POLICY, &sObjectType_INDEX}}
-var mPathToObjectIdentifiers = smithy.SchemaMembers{List: []*smithy.Schema{&sPathToObjectIdentifiers_Path, &sPathToObjectIdentifiers_ObjectIdentifiers}}
-var m_PathToObjectIdentifiersList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PathToObjectIdentifiersList_member}}
-var mPolicyAttachment = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyAttachment_PolicyId, &sPolicyAttachment_ObjectIdentifier, &sPolicyAttachment_PolicyType}}
-var m_PolicyAttachmentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyAttachmentList_member}}
-var mPolicyToPath = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyToPath_Path, &sPolicyToPath_Policies}}
-var m_PolicyToPathList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyToPathList_member}}
-var mRangeMode = smithy.SchemaMembers{List: []*smithy.Schema{&sRangeMode_FIRST, &sRangeMode_LAST, &sRangeMode_LAST_BEFORE_MISSING_VALUES, &sRangeMode_INCLUSIVE, &sRangeMode_EXCLUSIVE}}
-var mRequiredAttributeBehavior = smithy.SchemaMembers{List: []*smithy.Schema{&sRequiredAttributeBehavior_REQUIRED_ALWAYS, &sRequiredAttributeBehavior_NOT_REQUIRED}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mRetryableConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sRetryableConflictException_Message}}
-var mRule = smithy.SchemaMembers{List: []*smithy.Schema{&sRule_Type, &sRule_Parameters}}
-var m_RuleMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleMap_key, &s_RuleMap_value}}
-var m_RuleParameterMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleParameterMap_key, &s_RuleParameterMap_value}}
-var mRuleType = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleType_BINARY_LENGTH, &sRuleType_NUMBER_COMPARISON, &sRuleType_STRING_FROM_SET, &sRuleType_STRING_LENGTH}}
-var mSchemaAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaAlreadyExistsException_Message}}
-var mSchemaAlreadyPublishedException = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaAlreadyPublishedException_Message}}
-var mSchemaFacet = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaFacet_SchemaArn, &sSchemaFacet_FacetName}}
-var m_SchemaFacetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SchemaFacetList_member}}
-var mStillContainsLinksException = smithy.SchemaMembers{List: []*smithy.Schema{&sStillContainsLinksException_Message}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTypedAttributeValue = smithy.SchemaMembers{List: []*smithy.Schema{&sTypedAttributeValue_StringValue, &sTypedAttributeValue_BinaryValue, &sTypedAttributeValue_BooleanValue, &sTypedAttributeValue_NumberValue, &sTypedAttributeValue_DatetimeValue}}
-var mTypedAttributeValueRange = smithy.SchemaMembers{List: []*smithy.Schema{&sTypedAttributeValueRange_StartMode, &sTypedAttributeValueRange_StartValue, &sTypedAttributeValueRange_EndMode, &sTypedAttributeValueRange_EndValue}}
-var mTypedLinkAttributeDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sTypedLinkAttributeDefinition_Name, &sTypedLinkAttributeDefinition_Type, &sTypedLinkAttributeDefinition_DefaultValue, &sTypedLinkAttributeDefinition_IsImmutable, &sTypedLinkAttributeDefinition_Rules, &sTypedLinkAttributeDefinition_RequiredBehavior}}
-var m_TypedLinkAttributeDefinitionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TypedLinkAttributeDefinitionList_member}}
-var mTypedLinkAttributeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sTypedLinkAttributeRange_AttributeName, &sTypedLinkAttributeRange_Range}}
-var m_TypedLinkAttributeRangeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TypedLinkAttributeRangeList_member}}
-var mTypedLinkFacet = smithy.SchemaMembers{List: []*smithy.Schema{&sTypedLinkFacet_Name, &sTypedLinkFacet_Attributes, &sTypedLinkFacet_IdentityAttributeOrder}}
-var mTypedLinkFacetAttributeUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sTypedLinkFacetAttributeUpdate_Attribute, &sTypedLinkFacetAttributeUpdate_Action}}
-var m_TypedLinkFacetAttributeUpdateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TypedLinkFacetAttributeUpdateList_member}}
-var m_TypedLinkNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TypedLinkNameList_member}}
-var mTypedLinkSchemaAndFacetName = smithy.SchemaMembers{List: []*smithy.Schema{&sTypedLinkSchemaAndFacetName_SchemaArn, &sTypedLinkSchemaAndFacetName_TypedLinkName}}
-var mTypedLinkSpecifier = smithy.SchemaMembers{List: []*smithy.Schema{&sTypedLinkSpecifier_TypedLinkFacet, &sTypedLinkSpecifier_SourceObjectReference, &sTypedLinkSpecifier_TargetObjectReference, &sTypedLinkSpecifier_IdentityAttributeValues}}
-var m_TypedLinkSpecifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TypedLinkSpecifierList_member}}
-var mUnsupportedIndexTypeException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedIndexTypeException_Message}}
-var mUpdateActionType = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateActionType_CREATE_OR_UPDATE, &sUpdateActionType_DELETE}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mAddFacetToObjectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAddFacetToObjectRequest_DirectoryArn, &sAddFacetToObjectRequest_SchemaFacet, &sAddFacetToObjectRequest_ObjectAttributeList, &sAddFacetToObjectRequest_ObjectReference}}
-var mApplySchemaRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sApplySchemaRequest_PublishedSchemaArn, &sApplySchemaRequest_DirectoryArn}}
-var mApplySchemaResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sApplySchemaResponse_AppliedSchemaArn, &sApplySchemaResponse_DirectoryArn}}
-var mAttachObjectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachObjectRequest_DirectoryArn, &sAttachObjectRequest_ParentReference, &sAttachObjectRequest_ChildReference, &sAttachObjectRequest_LinkName}}
-var mAttachObjectResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachObjectResponse_AttachedObjectIdentifier}}
-var mAttachPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachPolicyRequest_DirectoryArn, &sAttachPolicyRequest_PolicyReference, &sAttachPolicyRequest_ObjectReference}}
-var mAttachToIndexRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachToIndexRequest_DirectoryArn, &sAttachToIndexRequest_IndexReference, &sAttachToIndexRequest_TargetReference}}
-var mAttachToIndexResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachToIndexResponse_AttachedObjectIdentifier}}
-var mAttachTypedLinkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachTypedLinkRequest_DirectoryArn, &sAttachTypedLinkRequest_SourceObjectReference, &sAttachTypedLinkRequest_TargetObjectReference, &sAttachTypedLinkRequest_TypedLinkFacet, &sAttachTypedLinkRequest_Attributes}}
-var mAttachTypedLinkResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachTypedLinkResponse_TypedLinkSpecifier}}
-var mBatchReadRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchReadRequest_DirectoryArn, &sBatchReadRequest_Operations, &sBatchReadRequest_ConsistencyLevel}}
-var mBatchReadResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchReadResponse_Responses}}
-var mBatchWriteRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchWriteRequest_DirectoryArn, &sBatchWriteRequest_Operations}}
-var mBatchWriteResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchWriteResponse_Responses}}
-var mCreateDirectoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDirectoryRequest_Name, &sCreateDirectoryRequest_SchemaArn}}
-var mCreateDirectoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDirectoryResponse_DirectoryArn, &sCreateDirectoryResponse_Name, &sCreateDirectoryResponse_ObjectIdentifier, &sCreateDirectoryResponse_AppliedSchemaArn}}
-var mCreateFacetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFacetRequest_SchemaArn, &sCreateFacetRequest_Name, &sCreateFacetRequest_Attributes, &sCreateFacetRequest_ObjectType, &sCreateFacetRequest_FacetStyle}}
-var mCreateIndexRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIndexRequest_DirectoryArn, &sCreateIndexRequest_OrderedIndexedAttributeList, &sCreateIndexRequest_IsUnique, &sCreateIndexRequest_ParentReference, &sCreateIndexRequest_LinkName}}
-var mCreateIndexResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIndexResponse_ObjectIdentifier}}
-var mCreateObjectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateObjectRequest_DirectoryArn, &sCreateObjectRequest_SchemaFacets, &sCreateObjectRequest_ObjectAttributeList, &sCreateObjectRequest_ParentReference, &sCreateObjectRequest_LinkName}}
-var mCreateObjectResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateObjectResponse_ObjectIdentifier}}
-var mCreateSchemaRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSchemaRequest_Name}}
-var mCreateSchemaResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSchemaResponse_SchemaArn}}
-var mCreateTypedLinkFacetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTypedLinkFacetRequest_SchemaArn, &sCreateTypedLinkFacetRequest_Facet}}
-var mDeleteDirectoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDirectoryRequest_DirectoryArn}}
-var mDeleteDirectoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDirectoryResponse_DirectoryArn}}
-var mDeleteFacetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteFacetRequest_SchemaArn, &sDeleteFacetRequest_Name}}
-var mDeleteObjectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteObjectRequest_DirectoryArn, &sDeleteObjectRequest_ObjectReference}}
-var mDeleteSchemaRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSchemaRequest_SchemaArn}}
-var mDeleteSchemaResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSchemaResponse_SchemaArn}}
-var mDeleteTypedLinkFacetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTypedLinkFacetRequest_SchemaArn, &sDeleteTypedLinkFacetRequest_Name}}
-var mDetachFromIndexRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDetachFromIndexRequest_DirectoryArn, &sDetachFromIndexRequest_IndexReference, &sDetachFromIndexRequest_TargetReference}}
-var mDetachFromIndexResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDetachFromIndexResponse_DetachedObjectIdentifier}}
-var mDetachObjectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDetachObjectRequest_DirectoryArn, &sDetachObjectRequest_ParentReference, &sDetachObjectRequest_LinkName}}
-var mDetachObjectResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDetachObjectResponse_DetachedObjectIdentifier}}
-var mDetachPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDetachPolicyRequest_DirectoryArn, &sDetachPolicyRequest_PolicyReference, &sDetachPolicyRequest_ObjectReference}}
-var mDetachTypedLinkRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDetachTypedLinkRequest_DirectoryArn, &sDetachTypedLinkRequest_TypedLinkSpecifier}}
-var mDisableDirectoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableDirectoryRequest_DirectoryArn}}
-var mDisableDirectoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableDirectoryResponse_DirectoryArn}}
-var mEnableDirectoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableDirectoryRequest_DirectoryArn}}
-var mEnableDirectoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableDirectoryResponse_DirectoryArn}}
-var mGetAppliedSchemaVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppliedSchemaVersionRequest_SchemaArn}}
-var mGetAppliedSchemaVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppliedSchemaVersionResponse_AppliedSchemaArn}}
-var mGetDirectoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDirectoryRequest_DirectoryArn}}
-var mGetDirectoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDirectoryResponse_Directory}}
-var mGetFacetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFacetRequest_SchemaArn, &sGetFacetRequest_Name}}
-var mGetFacetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFacetResponse_Facet}}
-var mGetLinkAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLinkAttributesRequest_DirectoryArn, &sGetLinkAttributesRequest_TypedLinkSpecifier, &sGetLinkAttributesRequest_AttributeNames, &sGetLinkAttributesRequest_ConsistencyLevel}}
-var mGetLinkAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLinkAttributesResponse_Attributes}}
-var mGetObjectAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetObjectAttributesRequest_DirectoryArn, &sGetObjectAttributesRequest_ObjectReference, &sGetObjectAttributesRequest_ConsistencyLevel, &sGetObjectAttributesRequest_SchemaFacet, &sGetObjectAttributesRequest_AttributeNames}}
-var mGetObjectAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetObjectAttributesResponse_Attributes}}
-var mGetObjectInformationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetObjectInformationRequest_DirectoryArn, &sGetObjectInformationRequest_ObjectReference, &sGetObjectInformationRequest_ConsistencyLevel}}
-var mGetObjectInformationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetObjectInformationResponse_SchemaFacets, &sGetObjectInformationResponse_ObjectIdentifier}}
-var mGetSchemaAsJsonRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSchemaAsJsonRequest_SchemaArn}}
-var mGetSchemaAsJsonResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSchemaAsJsonResponse_Name, &sGetSchemaAsJsonResponse_Document}}
-var mGetTypedLinkFacetInformationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTypedLinkFacetInformationRequest_SchemaArn, &sGetTypedLinkFacetInformationRequest_Name}}
-var mGetTypedLinkFacetInformationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTypedLinkFacetInformationResponse_IdentityAttributeOrder}}
-var mListAppliedSchemaArnsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAppliedSchemaArnsRequest_DirectoryArn, &sListAppliedSchemaArnsRequest_SchemaArn, &sListAppliedSchemaArnsRequest_NextToken, &sListAppliedSchemaArnsRequest_MaxResults}}
-var mListAppliedSchemaArnsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAppliedSchemaArnsResponse_SchemaArns, &sListAppliedSchemaArnsResponse_NextToken}}
-var mListAttachedIndicesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAttachedIndicesRequest_DirectoryArn, &sListAttachedIndicesRequest_TargetReference, &sListAttachedIndicesRequest_NextToken, &sListAttachedIndicesRequest_MaxResults, &sListAttachedIndicesRequest_ConsistencyLevel}}
-var mListAttachedIndicesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAttachedIndicesResponse_IndexAttachments, &sListAttachedIndicesResponse_NextToken}}
-var mListDevelopmentSchemaArnsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDevelopmentSchemaArnsRequest_NextToken, &sListDevelopmentSchemaArnsRequest_MaxResults}}
-var mListDevelopmentSchemaArnsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDevelopmentSchemaArnsResponse_SchemaArns, &sListDevelopmentSchemaArnsResponse_NextToken}}
-var mListDirectoriesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDirectoriesRequest_NextToken, &sListDirectoriesRequest_MaxResults, &sListDirectoriesRequest_state}}
-var mListDirectoriesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDirectoriesResponse_Directories, &sListDirectoriesResponse_NextToken}}
-var mListFacetAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListFacetAttributesRequest_SchemaArn, &sListFacetAttributesRequest_Name, &sListFacetAttributesRequest_NextToken, &sListFacetAttributesRequest_MaxResults}}
-var mListFacetAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListFacetAttributesResponse_Attributes, &sListFacetAttributesResponse_NextToken}}
-var mListFacetNamesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListFacetNamesRequest_SchemaArn, &sListFacetNamesRequest_NextToken, &sListFacetNamesRequest_MaxResults}}
-var mListFacetNamesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListFacetNamesResponse_FacetNames, &sListFacetNamesResponse_NextToken}}
-var mListIncomingTypedLinksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListIncomingTypedLinksRequest_DirectoryArn, &sListIncomingTypedLinksRequest_ObjectReference, &sListIncomingTypedLinksRequest_FilterAttributeRanges, &sListIncomingTypedLinksRequest_FilterTypedLink, &sListIncomingTypedLinksRequest_NextToken, &sListIncomingTypedLinksRequest_MaxResults, &sListIncomingTypedLinksRequest_ConsistencyLevel}}
-var mListIncomingTypedLinksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListIncomingTypedLinksResponse_LinkSpecifiers, &sListIncomingTypedLinksResponse_NextToken}}
-var mListIndexRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListIndexRequest_DirectoryArn, &sListIndexRequest_RangesOnIndexedValues, &sListIndexRequest_IndexReference, &sListIndexRequest_MaxResults, &sListIndexRequest_NextToken, &sListIndexRequest_ConsistencyLevel}}
-var mListIndexResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListIndexResponse_IndexAttachments, &sListIndexResponse_NextToken}}
-var mListManagedSchemaArnsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedSchemaArnsRequest_SchemaArn, &sListManagedSchemaArnsRequest_NextToken, &sListManagedSchemaArnsRequest_MaxResults}}
-var mListManagedSchemaArnsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedSchemaArnsResponse_SchemaArns, &sListManagedSchemaArnsResponse_NextToken}}
-var mListObjectAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListObjectAttributesRequest_DirectoryArn, &sListObjectAttributesRequest_ObjectReference, &sListObjectAttributesRequest_NextToken, &sListObjectAttributesRequest_MaxResults, &sListObjectAttributesRequest_ConsistencyLevel, &sListObjectAttributesRequest_FacetFilter}}
-var mListObjectAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListObjectAttributesResponse_Attributes, &sListObjectAttributesResponse_NextToken}}
-var mListObjectChildrenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListObjectChildrenRequest_DirectoryArn, &sListObjectChildrenRequest_ObjectReference, &sListObjectChildrenRequest_NextToken, &sListObjectChildrenRequest_MaxResults, &sListObjectChildrenRequest_ConsistencyLevel}}
-var mListObjectChildrenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListObjectChildrenResponse_Children, &sListObjectChildrenResponse_NextToken}}
-var mListObjectParentPathsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListObjectParentPathsRequest_DirectoryArn, &sListObjectParentPathsRequest_ObjectReference, &sListObjectParentPathsRequest_NextToken, &sListObjectParentPathsRequest_MaxResults}}
-var mListObjectParentPathsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListObjectParentPathsResponse_PathToObjectIdentifiersList, &sListObjectParentPathsResponse_NextToken}}
-var mListObjectParentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListObjectParentsRequest_DirectoryArn, &sListObjectParentsRequest_ObjectReference, &sListObjectParentsRequest_NextToken, &sListObjectParentsRequest_MaxResults, &sListObjectParentsRequest_ConsistencyLevel, &sListObjectParentsRequest_IncludeAllLinksToEachParent}}
-var mListObjectParentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListObjectParentsResponse_Parents, &sListObjectParentsResponse_NextToken, &sListObjectParentsResponse_ParentLinks}}
-var mListObjectPoliciesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListObjectPoliciesRequest_DirectoryArn, &sListObjectPoliciesRequest_ObjectReference, &sListObjectPoliciesRequest_NextToken, &sListObjectPoliciesRequest_MaxResults, &sListObjectPoliciesRequest_ConsistencyLevel}}
-var mListObjectPoliciesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListObjectPoliciesResponse_AttachedPolicyIds, &sListObjectPoliciesResponse_NextToken}}
-var mListOutgoingTypedLinksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOutgoingTypedLinksRequest_DirectoryArn, &sListOutgoingTypedLinksRequest_ObjectReference, &sListOutgoingTypedLinksRequest_FilterAttributeRanges, &sListOutgoingTypedLinksRequest_FilterTypedLink, &sListOutgoingTypedLinksRequest_NextToken, &sListOutgoingTypedLinksRequest_MaxResults, &sListOutgoingTypedLinksRequest_ConsistencyLevel}}
-var mListOutgoingTypedLinksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOutgoingTypedLinksResponse_TypedLinkSpecifiers, &sListOutgoingTypedLinksResponse_NextToken}}
-var mListPolicyAttachmentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPolicyAttachmentsRequest_DirectoryArn, &sListPolicyAttachmentsRequest_PolicyReference, &sListPolicyAttachmentsRequest_NextToken, &sListPolicyAttachmentsRequest_MaxResults, &sListPolicyAttachmentsRequest_ConsistencyLevel}}
-var mListPolicyAttachmentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPolicyAttachmentsResponse_ObjectIdentifiers, &sListPolicyAttachmentsResponse_NextToken}}
-var mListPublishedSchemaArnsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPublishedSchemaArnsRequest_SchemaArn, &sListPublishedSchemaArnsRequest_NextToken, &sListPublishedSchemaArnsRequest_MaxResults}}
-var mListPublishedSchemaArnsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPublishedSchemaArnsResponse_SchemaArns, &sListPublishedSchemaArnsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn, &sListTagsForResourceRequest_NextToken, &sListTagsForResourceRequest_MaxResults}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags, &sListTagsForResourceResponse_NextToken}}
-var mListTypedLinkFacetAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTypedLinkFacetAttributesRequest_SchemaArn, &sListTypedLinkFacetAttributesRequest_Name, &sListTypedLinkFacetAttributesRequest_NextToken, &sListTypedLinkFacetAttributesRequest_MaxResults}}
-var mListTypedLinkFacetAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTypedLinkFacetAttributesResponse_Attributes, &sListTypedLinkFacetAttributesResponse_NextToken}}
-var mListTypedLinkFacetNamesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTypedLinkFacetNamesRequest_SchemaArn, &sListTypedLinkFacetNamesRequest_NextToken, &sListTypedLinkFacetNamesRequest_MaxResults}}
-var mListTypedLinkFacetNamesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTypedLinkFacetNamesResponse_FacetNames, &sListTypedLinkFacetNamesResponse_NextToken}}
-var mLookupPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sLookupPolicyRequest_DirectoryArn, &sLookupPolicyRequest_ObjectReference, &sLookupPolicyRequest_NextToken, &sLookupPolicyRequest_MaxResults}}
-var mLookupPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sLookupPolicyResponse_PolicyToPathList, &sLookupPolicyResponse_NextToken}}
-var mPublishSchemaRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishSchemaRequest_DevelopmentSchemaArn, &sPublishSchemaRequest_Version, &sPublishSchemaRequest_MinorVersion, &sPublishSchemaRequest_Name}}
-var mPublishSchemaResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishSchemaResponse_PublishedSchemaArn}}
-var mPutSchemaFromJsonRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSchemaFromJsonRequest_SchemaArn, &sPutSchemaFromJsonRequest_Document}}
-var mPutSchemaFromJsonResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSchemaFromJsonResponse_Arn}}
-var mRemoveFacetFromObjectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveFacetFromObjectRequest_DirectoryArn, &sRemoveFacetFromObjectRequest_SchemaFacet, &sRemoveFacetFromObjectRequest_ObjectReference}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateFacetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFacetRequest_SchemaArn, &sUpdateFacetRequest_Name, &sUpdateFacetRequest_AttributeUpdates, &sUpdateFacetRequest_ObjectType}}
-var mUpdateLinkAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLinkAttributesRequest_DirectoryArn, &sUpdateLinkAttributesRequest_TypedLinkSpecifier, &sUpdateLinkAttributesRequest_AttributeUpdates}}
-var mUpdateObjectAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateObjectAttributesRequest_DirectoryArn, &sUpdateObjectAttributesRequest_ObjectReference, &sUpdateObjectAttributesRequest_AttributeUpdates}}
-var mUpdateObjectAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateObjectAttributesResponse_ObjectIdentifier}}
-var mUpdateSchemaRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSchemaRequest_SchemaArn, &sUpdateSchemaRequest_Name}}
-var mUpdateSchemaResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSchemaResponse_SchemaArn}}
-var mUpdateTypedLinkFacetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTypedLinkFacetRequest_SchemaArn, &sUpdateTypedLinkFacetRequest_Name, &sUpdateTypedLinkFacetRequest_AttributeUpdates, &sUpdateTypedLinkFacetRequest_IdentityAttributeOrder}}
-var mUpgradeAppliedSchemaRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpgradeAppliedSchemaRequest_PublishedSchemaArn, &sUpgradeAppliedSchemaRequest_DirectoryArn, &sUpgradeAppliedSchemaRequest_DryRun}}
-var mUpgradeAppliedSchemaResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpgradeAppliedSchemaResponse_UpgradedSchemaArn, &sUpgradeAppliedSchemaResponse_DirectoryArn}}
-var mUpgradePublishedSchemaRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpgradePublishedSchemaRequest_DevelopmentSchemaArn, &sUpgradePublishedSchemaRequest_PublishedSchemaArn, &sUpgradePublishedSchemaRequest_MinorVersion, &sUpgradePublishedSchemaRequest_DryRun}}
-var mUpgradePublishedSchemaResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpgradePublishedSchemaResponse_UpgradedSchemaArn}}
+var mrhKV = l(&sxSnA)
+var muFst = l(&sbMJf)
+var mAGMc = l(&sggMF, &snAfU, &sWx6E)
+var mKKkO = l(&sDdEF, &scF23)
+var mi0a0 = l(&sSdhW)
+var mBYPO = l(&s9uaj)
+var mqcsq = l(&sZgb7, &s1gCs)
+var mf1T9 = l(&scxZw)
+var mcLaM = l(&sUqyg)
+var mShPl = l(&sNgSK, &sXJzr, &sSabw)
+var mddvl = l(&stacq, &szsik, &sliRG)
+var mVrx2 = l(&s5AXL)
+var m0a9x = l(&sGPeD, &sKDxn)
+var m6QcT = l(&sJyFt, &sjBb3)
+var mRpMl = l(&shUXz)
+var mfDr9 = l(&sp71p, &sPCkx, &s0ki1, &sXh7c)
+var m6mlc = l(&sZIIT)
+var mCdvV = l(&sfzyx, &sj6up, &sd0KJ, &sRKds, &shxyU)
+var mfpy2 = l(&s8IGd)
+var mTEFf = l(&sc5C6, &sapIg, &sYXOn, &sqSLy, &slShL)
+var mdHPC = l(&sPtnw)
+var mtncd = l(&soESj)
+var mW0u8 = l(&sSHQ2, &sQ8Wk)
+var mlMBg = l(&sCdR3)
+var mJ02L = l(&sfiZX, &si5vP, &sCL9a)
+var mu2ps = l(&spyqS)
+var mJ3cC = l(&sWCME, &sP4yh)
+var mwEOl = l(&sDPZ8)
+var mDRvV = l(&sF5jV, &scfYQ)
+var mBs74 = l(&s7nJg)
+var mT7ZX = l(&saIIG, &saY6a, &s6uUL)
+var mzwwt = l(&sX6GD)
+var mUnyh = l(&sj5Ny)
+var mHojC = l(&siwm5, &sGPbt)
+var m9SWO = l(&syLq7, &s4mrE, &suKs0)
+var m8zk8 = l(&sXNn2, &suBLL)
+var m7AZf = l(&sCc4J, &sg7Kb, &sHCh4, &simXv, &sWscC)
+var mEuoX = l(&saTTA, &sRw6y)
+var mjSGD = l(&slfQA, &s3ZwR, &sB6pR, &s6KyE)
+var mfsbr = l(&sFwvl, &sztb4)
+var mO7fx = l(&s3cyT, &s38p1, &si99d, &slo5f)
+var mF3jZ = l(&smWN8, &sUvoP)
+var m9VJs = l(&sBCs6, &sCegE, &sOHwd)
+var m3Ows = l(&sVQX1, &s4uye)
+var m5fcQ = l(&soPua, &s40Qn, &s5qkv)
+var mB1CE = l(&slJ6Y, &sGfIw)
+var mkRcs = l(&sfslm, &sIKcZ, &ssfaZ)
+var mDKkf = l(&spVMV, &sovXk)
+var mlGvP = l(&szCzB, &sPJGE, &sE4wp)
+var mdjdl = l(&sZy0K, &srY1u)
+var mQHo4 = l(&syQtM, &sZJUf, &sqFvj, &sNXrs, &sorrV)
+var mxUxX = l(&sl4c2, &sU2BG)
+var mcFMU = l(&sy3IY, &sgfgT, &sflJs)
+var myIbx = l(&s0LRy, &sALYY)
+var mnSGa = l(&sOpIh, &sWtQp, &s2kx5)
+var mPsjX = l(&swpgz, &s8KH9)
+var m5IAX = l(&sA09n, &sVgQ4)
+var mUlnX = lh(&hUlnX, &sVtwd, &sHUmD, &s13ad, &s5G88, &sYlvr, &sAPkZ, &s2jmp, &seOen, &sXsCp, &sFGB9, &spFRB, &sjgS5, &sIk3T)
+var m9cUC = lh(&h9cUC, &se6mW, &siQXy, &sVGyp, &sOJM5, &sFalZ, &sLuIh, &s7aIT, &sefBe, &sXDlc, &sa3bv, &ssNLO, &s6BbR, &sWTJy, &sCPmS)
+var mct2l = l(&syrD3)
+var mWHNR = l(&sVZbP, &sxR3x)
+var muwxW = l(&sZRI0)
+var msdUB = lh(&hsdUB, &sVrJ0, &sEYCV, &shK3Y, &sPeHY, &sHREF, &sunjd, &s7v7M, &skkAr, &sv5WQ, &sACW7, &s1sOA, &siOR7, &socBC, &saVTD)
+var mpbnz = l(&sIVPu, &sSQBS)
+var mTLuK = l(&sbFo8, &sUmJx)
+var mGp0O = l(&sCieS, &sQH2I)
+var mw3qf = l(&sqbfl)
+var mvPBZ = l(&sOlLH, &svv3Y, &sOTKl)
+var m7pyy = lh(&h7pyy, &sQlpP, &sQouK, &ssxm8, &sdhiw, &shegz, &szarm, &swlEH, &sJCOO, &s0RRQ, &sWl71, &sP9zy, &sgvTZ, &sBHjy, &sgAYs, &szwIS, &s2TSI, &s87Tc, &spRNu)
+var mnzWb = lh(&hnzWb, &sTy7Y, &sooDV, &sJNfC, &sgCjz, &sdjOz, &sJnx6, &sgeKY, &spcfP, &seH5e, &sR0Lw, &sVOcn, &swnRW, &sSBFm, &skVeR, &spGIn)
+var miQ8S = l(&sGEzS)
+var mX86S = lh(&hX86S, &sUt9L, &sAWtB, &su5YX, &sLGC3, &so1sY, &shXuL, &smGsu, &sK122, &sCLmq, &sWTJn, &sK40F, &s3UF4, &sKv77, &sltwg, &sdNnF)
+var m7csL = l(&sGWh4)
+var mzMSQ = l(&sler3)
+var mPSPJ = l(&sv5Hl, &swl3h)
+var mQv5e = l(&sqLYL, &sFaEr, &s6Fnj, &s37gT)
+var mnDmr = l(&sTfPh)
+var mWEzs = l(&soEJt)
+var mrwMw = l(&s9xr9)
+var mc6NC = l(&shP9D)
+var mTwCb = l(&szSLJ)
+var mp3t4 = l(&sytZT, &sLu2R, &scMMf)
+var mTYiS = l(&snTX7, &s1w6T, &sLdQw)
+var m7izd = l(&s64RG)
+var mLzdL = l(&sNqkL, &svMZI, &sF3mi, &s6DUC)
+var m5slS = l(&sInui, &sdIa2, &sWBm8, &s3vya)
+var mbrMi = l(&s8rIp)
+var mE4mb = l(&sYVSi, &spNUH)
+var mGTyV = l(&sOiP3, &sIsRi, &sgYQf, &s82Ro, &sXZw0, &sMXwW)
+var mh2fa = l(&sJAeq, &sT0c6)
+var mjKyr = l(&saxCs)
+var m88Xu = l(&sfAq5)
+var mYsFH = l(&stZCy)
+var mKgZ0 = l(&solOS)
+var mvacR = l(&spR6m, &sGCfJ)
+var meiv4 = l(&srCQx)
+var mCtkP = l(&sJenn)
+var mCZoN = l(&sF0jc, &ssHz1)
+var mZ2GO = l(&spZfe)
+var mWtmn = l(&szrwr)
+var myoPS = l(&sJENV)
+var mmrvz = l(&s1Bgn)
+var mFy1i = l(&sL8uk)
+var mYwm3 = l(&s6L6r)
+var m5b4x = l(&sWWNk)
+var mYe6g = l(&sfnh9)
+var mNRV0 = l(&sIimK)
+var mJuEL = l(&smI4p)
+var meC8n = l(&sSrIW)
+var mrH8n = l(&sgtQa, &sE4sx)
+var mB72j = l(&sQG1N, &sOSZQ)
+var mvJET = l(&sVZqP)
+var mwGXx = l(&sR57q)
+var mT7Mf = l(&sCyKg, &smbAE)
+var m8Cdc = l(&sixuK)
+var mKN0z = l(&spo1D)
+var mV7cG = l(&saPxn)
+var mGEtJ = l(&sZWgB)
+var m7H9H = l(&sZCTm, &sU0Ms)
+var muEBi = l(&sFMef, &sIv8X)
+var mfnrd = l(&sYjG5)
+var mJ2bo = l(&sDRQI, &sdMXl)
+var mqBaK = l(&sgkWd)
+var m9xIf = l(&sgjYx)
+var mCfMu = l(&sshxg, &scgHs)
+var mZN6h = l(&s8TVs)
+var mOOwY = l(&sk6f0, &s6c7I)
+var mN7so = l(&sC0T2)
+var m6Y7B = l(&sAMJi)
+var m5H12 = l(&sj1wS, &sTAvI, &sgQmT, &sukxG)
+var mnO2I = l(&s7N9A, &sBNkC)
+var mvZkn = l(&s4R7D)
+var mZ1Lp = l(&ss9cT, &sqEQg, &s0QXz)
+var mGVqB = l(&syX0N)
+var mVbzM = l(&sxW2k, &sH4jA)
+var mZ9NL = l(&sZUYz)
+var mEGEa = l(&smFww, &s7Of8, &sQ7w9, &syJf4, &sUANN)
+var mAlnT = l(&sfYVG, &sqwz2)
+var mvunP = l(&sYgrR)
+var mwJRi = l(&sks8z)
+var mBU3s = l(&s1j8F, &sfZ9f)
+var m9ZG7 = l(&sharB, &sI0Zp)
+var m6uUS = l(&sGiYG, &s1Guj)
+var mHlDO = l(&suE3D, &smp61, &sDMII, &sXsUg)
+var m33ML = l(&sxT39)
+var mVEho = l(&s2uPm)
+var mSKy4 = l(&suNVh, &s27ak)
+var mbBRL = l(&scEN8)
+var mUEH9 = l(&sV54i)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mPhNR = l(&sBneK, &sfWy6, &slCGz, &sbKbb, &s6Bjf)
+var mho8R = l(&sjEaO, &sCeiM, &sViEO, &sIcl0)
+var mRLu1 = l(&swa1A, &sbZeU, &sgcrW, &sMhRw, &sXl7C, &sTTW6)
+var mvn9q = l(&s866Z)
+var m64WZ = l(&s4yR5, &savQc)
+var m7tgH = l(&sSmBQ)
+var maMJN = l(&sPAd8, &s9Aqd, &sYXAW)
+var mlvho = l(&sddzl, &scUyx)
+var mJQwF = l(&sC2An)
+var mSTcu = l(&sSG4L)
+var mLwbO = l(&sZjXW, &sAKTl)
+var mmmSk = l(&shA7C, &srB04, &sYu1g, &sLdkM)
+var mYY0f = l(&sSzQm)
+var mrDG8 = l(&s1y5R)
+var mdVRl = l(&s6fzA, &sT64y)
+var mOfYK = l(&sd9Ix)
+var m6GJB = l(&sdSUU, &sfAgX, &sEB9x, &s1p1o)
+var mEREt = l(&sJsjV, &sii4N)
+var mDwXY = l(&sEu7F, &sipbJ)
+var mciuC = l(&sONdM, &sUGtm, &s6anJ, &sGXwq)
+var mwxum = l(&sOxFG)
+var mAOoe = l(&sPZhV, &s4Akm, &sM3qH)
+var mt7bG = l(&s4H7o, &so480, &sSuL3)
+var mErw7 = l(&szXvC)
+var mwk1n = l(&s1Phn, &s2xQM, &skhdP, &sEohh, &sA8vh)
+var mNDD3 = l(&s7Itr)
+var mrVk3 = l(&s7Dre, &syw8X, &szErZ)
+var mmida = l(&s1v7A)
+var m7hAc = l(&sG6Gk, &soGXB)
+var mtUwt = l(&sNLCL)
+var mpvue = l(&sdPzA, &s5DXH)
+var m5X9E = l(&sxiKT, &sbHtb, &sjSmN, &sx7CW)
+var mJW4i = l(&s3pTp, &sRh0v, &sssVc, &s9cch, &siXQH)
+var mtwiM = l(&sTjdu, &sEEPm, &stLJi, &s1OxZ, &sNYoJ)
+var mePCL = l(&sjBUP)
+var mdDHl = l(&sUDfQ, &sYUgU, &seM5l, &sbebc, &stZS7)
+var mWDjL = l(&smTJN)
+var mE3u1 = l(&s2nvy)
+var mYajH = l(&sjuE3)
+var mQVIS = l(&sWPwL, &sissy)
+var mq0BU = l(&sLLyT)
+var mm2tD = l(&sLPAv)
+var mrgit = l(&sF3L5, &snHCR)
+var mGG4A = l(&sUlhF, &sDV2D)
+var mqoTJ = l(&suxZd)
+var m0qYR = l(&sRnyk)
+var msupB = l(&s1pIY, &sGzL5)
+var mhGd4 = l(&sfRid, &soBFc, &shfI0)
+var ml7Jk = l(&sqDbr)
+var m5Mso = l(&sEgs1, &syf3e, &ssS70)
+var mLHp4 = l(&sfMMg)
+var mnF2M = l(&s1a0N, &sDtml, &sMQsw)
+var mjI5i = l(&spnAw, &sVEJQ)
+var m3tLB = l(&sACOE)
+var mfWLp = l(&sv7Id)
+var mriNn = l(&sVgbJ)
+var mZxLC = l(&saeep)
+var mxHtF = l(&su4AQ)
+var mDGtH = l(&szxTE)
+var mc24q = l(&sflZ9)
+var mixol = l(&sqJwp)
+var mKySP = l(&sMNd2, &ss7Tq)
+var mD9iD = l(&slowQ)
+var mkGtG = l(&st7bT, &sch74, &sMtqi, &sx8b0)
+var mjkKY = l(&sud4P)
+var mAfSW = l(&sCFnY, &sxtGT, &sLSBn, &sNy9q, &sB8iz)
+var mafLX = l(&swpf5)
+var mHfcP = l(&sHKlR, &s0ReA, &sqjaX)
+var mBJPb = l(&sci2f, &s9sFp)
+var mCQtf = l(&sWrpO)
+var mqDb9 = l(&sIHdo, &sJHv1)
+var mWE6n = l(&sCvcT, &sUCca)
+var mhWvT = l(&sNN8j)
+var m9b28 = l(&saDkw, &sDryF, &sAVsO, &sxDiE)
+var muX7p = l(&s3bBc, &smrUZ)
+var msHls = l(&sNR5b, &sEeo0, &sCzgR, &sS704, &sWVdF)
+var mQ3KO = l(&s2qaf, &sPFrW)
+var m8RKK = l(&ss3qd, &s43ZW)
+var mkUii = l(&sAUkZ, &sDQ2U)
+var m5xv6 = l(&sAyqa, &s9CYX, &s3Z59)
+var mDnF1 = l(&sWpds, &stzl6)
+var mxvK3 = l(&sZtDm, &slPaT, &srDXR, &s4MEs)
+var m44oW = l(&scpfX, &siSWj)
+var mKK9k = l(&sXvY4, &sOJNc, &slEut)
+var miFoo = l(&sNd1O, &sTUfG)
+var m8OFx = l(&sN17n, &snoDL, &sfHme, &sDFyz, &sNzQg, &sq4lA, &svnng)
+var mRqBy = l(&sRx9Q, &si5Z0)
+var mxUhP = l(&sF2kN, &sx4HH, &spcYx, &sb3K8, &sjYpZ, &s2wi6)
+var m24Wv = l(&sropc, &sWFwI)
+var mTDCo = l(&sED3R, &sxpPN, &sb0fX)
+var mYgzv = l(&sbGUv, &sjT4f)
+var mXvYz = l(&shgSd, &sb9CD, &sjr0P, &sjnUc, &sE7Ud, &sRGsY)
+var mxURb = l(&sw6n6, &se8Ui)
+var mlb7g = l(&saBdX, &sktSm, &saFdc, &spqC1, &sLaOY)
+var mtrdA = l(&sgjPu, &scfHB)
+var mZgrb = l(&swm5J, &slAUE, &s94Jt, &s7KAu)
+var mafvl = l(&sAKom, &s3gQo)
+var mmfPu = l(&sNcwW, &sDWh5, &sNofO, &snqKU, &s4OzT, &sdx8f)
+var mbY4o = l(&sVvZ5, &swlyl, &sMAvh)
+var mpULR = l(&sdf7a, &sq75t, &s5B9f, &sgA6n, &seclX)
+var mLAhe = l(&smCCN, &sajEG)
+var mElwa = l(&snDjm, &sGXBk, &scdiN, &suhQ3, &srtgt, &sEX8U, &sOgDR)
+var mkvf0 = l(&sujbg, &skxPW)
+var mcPqb = l(&syFaG, &sZrxK, &sdIux, &siLC3, &sRF3k)
+var mejNB = l(&sPoex, &spJB4)
+var m0mJm = l(&s4cS3, &sENU2, &sJ49Q)
+var mSndq = l(&s9zdo, &sDYS1)
+var mhTxW = l(&scWhG, &sfPPX, &sgT4H)
+var mafXZ = l(&sXaSM, &sp5cC)
+var mI1y4 = l(&s3tOz, &sq031, &svnEZ, &s1ZDc)
+var mnakw = l(&sLVGp, &s4cBm)
+var mGJZd = l(&sxD4R, &saBi3, &sxRZu)
+var mR6tN = l(&ss8DE, &sgwzJ)
+var mSClc = l(&sSjkx, &sUXA2, &sUmXu, &sFdWX)
+var mE4Dz = l(&sBVLd, &smQ5y)
+var mEL33 = l(&sOGZ8, &sOyl2, &scmpf, &shhV1)
+var mwv8v = l(&sFLcG)
+var mCejx = l(&stFbI, &svrI2)
+var mS892 = l(&sPasl)
+var mfeTm = l(&sT6Ey, &swI4s, &sVoB2)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mdhMQ = l(&suHft, &skXej, &s1hzm, &sXmyh)
+var mCsXg = l(&sxxaf, &sZqLs, &s1aa1)
+var muAG5 = l(&sJFHZ, &sxVKn, &swrG7)
+var mYB3P = l(&sHgyO)
+var m5QCB = l(&sTkso, &sVimB)
+var mG8J3 = l(&sKKNA)
+var m80CW = l(&sVyhT, &sh4iY, &s7JUp, &sUw0A)
+var mk0Tm = l(&s91U4, &si07S, &s2J5f)
+var mxlpK = l(&sEzh6, &skwt4)
+var mwRLd = l(&snYmC, &sHydY, &sw4bf, &sqThL)
+var mKEme = l(&sNAY0)
 
-var hBatchReadExceptionType = smithy.MemberHash{Seed: 28, Slots: []uint16{
+var hUlnX = smithy.MemberHash{Seed: 28, Slots: []uint16{
 	4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 0, 12, 0, 10, 0, 2, 0, 5, 0,
 	9, 0, 0, 13, 3, 6, 11, 8,
 }}
-var hBatchReadOperation = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h9cUC = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 9, 8, 0, 0, 14, 11, 13, 3, 0, 0, 0, 0, 0, 5, 4, 0, 0, 0, 0, 2, 1,
 	0, 0, 0, 12, 10, 0, 6, 7,
 }}
-var hBatchReadSuccessfulResponse = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hsdUB = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 8, 7, 0, 0, 13, 10, 12, 5, 0, 0, 0, 0, 0, 3, 6, 0, 0, 0, 0, 2, 1,
 	0, 0, 0, 11, 9, 0, 4, 14,
 }}
-var hBatchWriteExceptionType = smithy.MemberHash{Seed: 32, Slots: []uint16{
+var h7pyy = smithy.MemberHash{Seed: 32, Slots: []uint16{
 	0, 0, 5, 0, 0, 0, 4, 0, 0, 18, 12, 6, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 10, 13, 0, 0, 0, 3, 14, 0, 9, 0, 0, 0, 17, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
 	8, 0, 0, 7, 2, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 16,
 }}
-var hBatchWriteOperation = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hnzWb = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 14, 1, 13, 3, 11, 7, 2, 6, 0, 0, 0, 0, 15, 0, 0, 5, 0, 12, 10, 0, 0, 4, 9,
 	0, 8, 0, 0, 0, 0, 0, 0,
 }}
-var hBatchWriteOperationResponse = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hX86S = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 14, 1, 13, 3, 11, 7, 2, 6, 0, 0, 0, 0, 15, 0, 0, 5, 0, 12, 10, 0, 0, 4, 9,
 	0, 8, 0, 0, 0, 0, 0, 0,
 }}
 
-var sAddFacetToObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddFacetToObject, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAddFacetToObject})
-var sApplySchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplySchema, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eApplySchema})
-var sAttachObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachObject, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eAttachObject})
-var sAttachPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachPolicy, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eAttachPolicy})
-var sAttachToIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachToIndex, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eAttachToIndex})
-var sAttachTypedLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachTypedLink, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eAttachTypedLink})
-var sBatchRead = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchRead, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eBatchRead})
-var sBatchWrite = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchWrite, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eBatchWrite})
-var sCreateDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDirectory, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eCreateDirectory})
-var sCreateFacet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFacet, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eCreateFacet})
-var sCreateIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIndex, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eCreateIndex})
-var sCreateObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateObject, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eCreateObject})
-var sCreateSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSchema, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eCreateSchema})
-var sCreateTypedLinkFacet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTypedLinkFacet, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eCreateTypedLinkFacet})
-var sDeleteDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDirectory, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDirectory})
-var sDeleteFacet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFacet, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eDeleteFacet})
-var sDeleteObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteObject, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eDeleteObject})
-var sDeleteSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSchema, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSchema})
-var sDeleteTypedLinkFacet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTypedLinkFacet, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTypedLinkFacet})
-var sDetachFromIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachFromIndex, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eDetachFromIndex})
-var sDetachObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachObject, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eDetachObject})
-var sDetachPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachPolicy, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eDetachPolicy})
-var sDetachTypedLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachTypedLink, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eDetachTypedLink})
-var sDisableDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableDirectory, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eDisableDirectory})
-var sEnableDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableDirectory, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eEnableDirectory})
-var sGetAppliedSchemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppliedSchemaVersion, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eGetAppliedSchemaVersion})
-var sGetDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDirectory, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eGetDirectory})
-var sGetFacet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFacet, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eGetFacet})
-var sGetLinkAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkAttributes, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eGetLinkAttributes})
-var sGetObjectAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetObjectAttributes, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eGetObjectAttributes})
-var sGetObjectInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetObjectInformation, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eGetObjectInformation})
-var sGetSchemaAsJson = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSchemaAsJson, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eGetSchemaAsJson})
-var sGetTypedLinkFacetInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTypedLinkFacetInformation, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eGetTypedLinkFacetInformation})
-var sListAppliedSchemaArns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppliedSchemaArns, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eListAppliedSchemaArns})
-var sListAttachedIndices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAttachedIndices, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eListAttachedIndices})
-var sListDevelopmentSchemaArns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDevelopmentSchemaArns, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eListDevelopmentSchemaArns})
-var sListDirectories = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDirectories, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eListDirectories})
-var sListFacetAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFacetAttributes, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eListFacetAttributes})
-var sListFacetNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFacetNames, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eListFacetNames})
-var sListIncomingTypedLinks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIncomingTypedLinks, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eListIncomingTypedLinks})
-var sListIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIndex, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eListIndex})
-var sListManagedSchemaArns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedSchemaArns, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eListManagedSchemaArns})
-var sListObjectAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectAttributes, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eListObjectAttributes})
-var sListObjectChildren = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectChildren, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eListObjectChildren})
-var sListObjectParentPaths = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectParentPaths, Traits: &t44, Type: smithy.ShapeTypeOperation, Ext: &eListObjectParentPaths})
-var sListObjectParents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectParents, Traits: &t45, Type: smithy.ShapeTypeOperation, Ext: &eListObjectParents})
-var sListObjectPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectPolicies, Traits: &t46, Type: smithy.ShapeTypeOperation, Ext: &eListObjectPolicies})
-var sListOutgoingTypedLinks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOutgoingTypedLinks, Traits: &t47, Type: smithy.ShapeTypeOperation, Ext: &eListOutgoingTypedLinks})
-var sListPolicyAttachments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicyAttachments, Traits: &t48, Type: smithy.ShapeTypeOperation, Ext: &eListPolicyAttachments})
-var sListPublishedSchemaArns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPublishedSchemaArns, Traits: &t49, Type: smithy.ShapeTypeOperation, Ext: &eListPublishedSchemaArns})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t50, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTypedLinkFacetAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTypedLinkFacetAttributes, Traits: &t51, Type: smithy.ShapeTypeOperation, Ext: &eListTypedLinkFacetAttributes})
-var sListTypedLinkFacetNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTypedLinkFacetNames, Traits: &t52, Type: smithy.ShapeTypeOperation, Ext: &eListTypedLinkFacetNames})
-var sLookupPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLookupPolicy, Traits: &t53, Type: smithy.ShapeTypeOperation, Ext: &eLookupPolicy})
-var sPublishSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishSchema, Traits: &t54, Type: smithy.ShapeTypeOperation, Ext: &ePublishSchema})
-var sPutSchemaFromJson = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSchemaFromJson, Traits: &t55, Type: smithy.ShapeTypeOperation, Ext: &ePutSchemaFromJson})
-var sRemoveFacetFromObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveFacetFromObject, Traits: &t56, Type: smithy.ShapeTypeOperation, Ext: &eRemoveFacetFromObject})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t57, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t58, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateFacet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFacet, Traits: &t59, Type: smithy.ShapeTypeOperation, Ext: &eUpdateFacet})
-var sUpdateLinkAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkAttributes, Traits: &t60, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLinkAttributes})
-var sUpdateObjectAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateObjectAttributes, Traits: &t61, Type: smithy.ShapeTypeOperation, Ext: &eUpdateObjectAttributes})
-var sUpdateSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSchema, Traits: &t62, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSchema})
-var sUpdateTypedLinkFacet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTypedLinkFacet, Traits: &t63, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTypedLinkFacet})
-var sUpgradeAppliedSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpgradeAppliedSchema, Traits: &t64, Type: smithy.ShapeTypeOperation, Ext: &eUpgradeAppliedSchema})
-var sUpgradePublishedSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpgradePublishedSchema, Traits: &t65, Type: smithy.ShapeTypeOperation, Ext: &eUpgradePublishedSchema})
-var s_AmazonCloudDirectory_20170111 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonCloudDirectory_20170111, Type: smithy.ShapeTypeService, Ext: &e_AmazonCloudDirectory_20170111})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t66, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_Arns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arns, Members: &m_Arns, Type: smithy.ShapeTypeList, Ext: &e_Arns})
-var s_Arns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arns_member})
-var sAttributeKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttributeKey, Members: &mAttributeKey, Type: smithy.ShapeTypeStructure, Ext: &eAttributeKey})
-var sAttributeKey_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAttributeKey_SchemaArn})
-var sAttributeKey_FacetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetName", ID: &i_FacetName, Type: smithy.ShapeTypeString, Ext: &eAttributeKey_FacetName})
-var sAttributeKey_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &eAttributeKey_Name})
-var sAttributeKeyAndValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttributeKeyAndValue, Members: &mAttributeKeyAndValue, Type: smithy.ShapeTypeStructure, Ext: &eAttributeKeyAndValue})
-var sAttributeKeyAndValue_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &iAttributeKey, Members: &mAttributeKey, Type: smithy.ShapeTypeStructure, Ext: &eAttributeKeyAndValue_Key})
-var sAttributeKeyAndValue_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &iTypedAttributeValue, Members: &mTypedAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eAttributeKeyAndValue_Value})
-var s_AttributeKeyAndValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeKeyAndValueList, Members: &m_AttributeKeyAndValueList, Type: smithy.ShapeTypeList, Ext: &e_AttributeKeyAndValueList})
-var s_AttributeKeyAndValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttributeKeyAndValue, Members: &mAttributeKeyAndValue, Type: smithy.ShapeTypeStructure, Ext: &e_AttributeKeyAndValueList_member})
-var s_AttributeKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeKeyList, Members: &m_AttributeKeyList, Type: smithy.ShapeTypeList, Ext: &e_AttributeKeyList})
-var s_AttributeKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttributeKey, Members: &mAttributeKey, Type: smithy.ShapeTypeStructure, Ext: &e_AttributeKeyList_member})
-var s_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &e_AttributeName})
-var sAttributeNameAndValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttributeNameAndValue, Members: &mAttributeNameAndValue, Type: smithy.ShapeTypeStructure, Ext: &eAttributeNameAndValue})
-var sAttributeNameAndValue_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeName", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &eAttributeNameAndValue_AttributeName})
-var sAttributeNameAndValue_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &iTypedAttributeValue, Members: &mTypedAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eAttributeNameAndValue_Value})
-var s_AttributeNameAndValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeNameAndValueList, Members: &m_AttributeNameAndValueList, Type: smithy.ShapeTypeList, Ext: &e_AttributeNameAndValueList})
-var s_AttributeNameAndValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttributeNameAndValue, Members: &mAttributeNameAndValue, Type: smithy.ShapeTypeStructure, Ext: &e_AttributeNameAndValueList_member})
-var s_AttributeNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeNameList, Members: &m_AttributeNameList, Type: smithy.ShapeTypeList, Ext: &e_AttributeNameList})
-var s_AttributeNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &e_AttributeNameList_member})
-var sBatchAddFacetToObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAddFacetToObject, Members: &mBatchAddFacetToObject, Type: smithy.ShapeTypeStructure, Ext: &eBatchAddFacetToObject})
-var sBatchAddFacetToObject_SchemaFacet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaFacet", ID: &iSchemaFacet, Members: &mSchemaFacet, Type: smithy.ShapeTypeStructure, Ext: &eBatchAddFacetToObject_SchemaFacet})
-var sBatchAddFacetToObject_ObjectAttributeList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectAttributeList", ID: &i_AttributeKeyAndValueList, Members: &m_AttributeKeyAndValueList, Type: smithy.ShapeTypeList, Ext: &eBatchAddFacetToObject_ObjectAttributeList})
-var sBatchAddFacetToObject_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchAddFacetToObject_ObjectReference})
-var sBatchAddFacetToObjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAddFacetToObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchAddFacetToObjectResponse})
-var sBatchAttachObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAttachObject, Members: &mBatchAttachObject, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachObject})
-var sBatchAttachObject_ParentReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachObject_ParentReference})
-var sBatchAttachObject_ChildReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachObject_ChildReference})
-var sBatchAttachObject_LinkName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkName", ID: &i_LinkName, Type: smithy.ShapeTypeString, Ext: &eBatchAttachObject_LinkName})
-var sBatchAttachObjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAttachObjectResponse, Members: &mBatchAttachObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachObjectResponse})
-var sBatchAttachObjectResponse_attachedObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachedObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eBatchAttachObjectResponse_attachedObjectIdentifier})
-var sBatchAttachPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAttachPolicy, Members: &mBatchAttachPolicy, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachPolicy})
-var sBatchAttachPolicy_PolicyReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachPolicy_PolicyReference})
-var sBatchAttachPolicy_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachPolicy_ObjectReference})
-var sBatchAttachPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAttachPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachPolicyResponse})
-var sBatchAttachToIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAttachToIndex, Members: &mBatchAttachToIndex, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachToIndex})
-var sBatchAttachToIndex_IndexReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachToIndex_IndexReference})
-var sBatchAttachToIndex_TargetReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachToIndex_TargetReference})
-var sBatchAttachToIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAttachToIndexResponse, Members: &mBatchAttachToIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachToIndexResponse})
-var sBatchAttachToIndexResponse_AttachedObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachedObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eBatchAttachToIndexResponse_AttachedObjectIdentifier})
-var sBatchAttachTypedLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAttachTypedLink, Members: &mBatchAttachTypedLink, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachTypedLink})
-var sBatchAttachTypedLink_SourceObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachTypedLink_SourceObjectReference})
-var sBatchAttachTypedLink_TargetObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachTypedLink_TargetObjectReference})
-var sBatchAttachTypedLink_TypedLinkFacet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypedLinkFacet", ID: &iTypedLinkSchemaAndFacetName, Members: &mTypedLinkSchemaAndFacetName, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachTypedLink_TypedLinkFacet})
-var sBatchAttachTypedLink_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_AttributeNameAndValueList, Members: &m_AttributeNameAndValueList, Type: smithy.ShapeTypeList, Ext: &eBatchAttachTypedLink_Attributes})
-var sBatchAttachTypedLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchAttachTypedLinkResponse, Members: &mBatchAttachTypedLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachTypedLinkResponse})
-var sBatchAttachTypedLinkResponse_TypedLinkSpecifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypedLinkSpecifier", ID: &iTypedLinkSpecifier, Members: &mTypedLinkSpecifier, Type: smithy.ShapeTypeStructure, Ext: &eBatchAttachTypedLinkResponse_TypedLinkSpecifier})
-var sBatchCreateIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateIndex, Members: &mBatchCreateIndex, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateIndex})
-var sBatchCreateIndex_OrderedIndexedAttributeList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrderedIndexedAttributeList", ID: &i_AttributeKeyList, Members: &m_AttributeKeyList, Type: smithy.ShapeTypeList, Ext: &eBatchCreateIndex_OrderedIndexedAttributeList})
-var sBatchCreateIndex_IsUnique = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsUnique", ID: &i_Bool, Type: smithy.ShapeTypeBoolean, Ext: &eBatchCreateIndex_IsUnique})
-var sBatchCreateIndex_ParentReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateIndex_ParentReference})
-var sBatchCreateIndex_LinkName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkName", ID: &i_LinkName, Type: smithy.ShapeTypeString, Ext: &eBatchCreateIndex_LinkName})
-var sBatchCreateIndex_BatchReferenceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchReferenceName", ID: &i_BatchReferenceName, Type: smithy.ShapeTypeString, Ext: &eBatchCreateIndex_BatchReferenceName})
-var sBatchCreateIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateIndexResponse, Members: &mBatchCreateIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateIndexResponse})
-var sBatchCreateIndexResponse_ObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eBatchCreateIndexResponse_ObjectIdentifier})
-var sBatchCreateObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateObject, Members: &mBatchCreateObject, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateObject})
-var sBatchCreateObject_SchemaFacet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaFacet", ID: &i_SchemaFacetList, Members: &m_SchemaFacetList, Type: smithy.ShapeTypeList, Ext: &eBatchCreateObject_SchemaFacet})
-var sBatchCreateObject_ObjectAttributeList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectAttributeList", ID: &i_AttributeKeyAndValueList, Members: &m_AttributeKeyAndValueList, Type: smithy.ShapeTypeList, Ext: &eBatchCreateObject_ObjectAttributeList})
-var sBatchCreateObject_ParentReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateObject_ParentReference})
-var sBatchCreateObject_LinkName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkName", ID: &i_LinkName, Type: smithy.ShapeTypeString, Ext: &eBatchCreateObject_LinkName})
-var sBatchCreateObject_BatchReferenceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchReferenceName", ID: &i_BatchReferenceName, Type: smithy.ShapeTypeString, Ext: &eBatchCreateObject_BatchReferenceName})
-var sBatchCreateObjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateObjectResponse, Members: &mBatchCreateObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateObjectResponse})
-var sBatchCreateObjectResponse_ObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eBatchCreateObjectResponse_ObjectIdentifier})
-var sBatchDeleteObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteObject, Members: &mBatchDeleteObject, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteObject})
-var sBatchDeleteObject_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteObject_ObjectReference})
-var sBatchDeleteObjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteObjectResponse})
-var sBatchDetachFromIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDetachFromIndex, Members: &mBatchDetachFromIndex, Type: smithy.ShapeTypeStructure, Ext: &eBatchDetachFromIndex})
-var sBatchDetachFromIndex_IndexReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchDetachFromIndex_IndexReference})
-var sBatchDetachFromIndex_TargetReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchDetachFromIndex_TargetReference})
-var sBatchDetachFromIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDetachFromIndexResponse, Members: &mBatchDetachFromIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchDetachFromIndexResponse})
-var sBatchDetachFromIndexResponse_DetachedObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetachedObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eBatchDetachFromIndexResponse_DetachedObjectIdentifier})
-var sBatchDetachObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDetachObject, Members: &mBatchDetachObject, Type: smithy.ShapeTypeStructure, Ext: &eBatchDetachObject})
-var sBatchDetachObject_ParentReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchDetachObject_ParentReference})
-var sBatchDetachObject_LinkName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkName", ID: &i_LinkName, Type: smithy.ShapeTypeString, Ext: &eBatchDetachObject_LinkName})
-var sBatchDetachObject_BatchReferenceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchReferenceName", ID: &i_BatchReferenceName, Type: smithy.ShapeTypeString, Ext: &eBatchDetachObject_BatchReferenceName})
-var sBatchDetachObjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDetachObjectResponse, Members: &mBatchDetachObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchDetachObjectResponse})
-var sBatchDetachObjectResponse_detachedObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "detachedObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eBatchDetachObjectResponse_detachedObjectIdentifier})
-var sBatchDetachPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDetachPolicy, Members: &mBatchDetachPolicy, Type: smithy.ShapeTypeStructure, Ext: &eBatchDetachPolicy})
-var sBatchDetachPolicy_PolicyReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchDetachPolicy_PolicyReference})
-var sBatchDetachPolicy_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchDetachPolicy_ObjectReference})
-var sBatchDetachPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDetachPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchDetachPolicyResponse})
-var sBatchDetachTypedLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDetachTypedLink, Members: &mBatchDetachTypedLink, Type: smithy.ShapeTypeStructure, Ext: &eBatchDetachTypedLink})
-var sBatchDetachTypedLink_TypedLinkSpecifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypedLinkSpecifier", ID: &iTypedLinkSpecifier, Members: &mTypedLinkSpecifier, Type: smithy.ShapeTypeStructure, Ext: &eBatchDetachTypedLink_TypedLinkSpecifier})
-var sBatchDetachTypedLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDetachTypedLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchDetachTypedLinkResponse})
-var sBatchGetLinkAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetLinkAttributes, Members: &mBatchGetLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetLinkAttributes})
-var sBatchGetLinkAttributes_TypedLinkSpecifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypedLinkSpecifier", ID: &iTypedLinkSpecifier, Members: &mTypedLinkSpecifier, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetLinkAttributes_TypedLinkSpecifier})
-var sBatchGetLinkAttributes_AttributeNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeNames", ID: &i_AttributeNameList, Members: &m_AttributeNameList, Type: smithy.ShapeTypeList, Ext: &eBatchGetLinkAttributes_AttributeNames})
-var sBatchGetLinkAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetLinkAttributesResponse, Members: &mBatchGetLinkAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetLinkAttributesResponse})
-var sBatchGetLinkAttributesResponse_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_AttributeKeyAndValueList, Members: &m_AttributeKeyAndValueList, Type: smithy.ShapeTypeList, Ext: &eBatchGetLinkAttributesResponse_Attributes})
-var sBatchGetObjectAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetObjectAttributes, Members: &mBatchGetObjectAttributes, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetObjectAttributes})
-var sBatchGetObjectAttributes_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetObjectAttributes_ObjectReference})
-var sBatchGetObjectAttributes_SchemaFacet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaFacet", ID: &iSchemaFacet, Members: &mSchemaFacet, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetObjectAttributes_SchemaFacet})
-var sBatchGetObjectAttributes_AttributeNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeNames", ID: &i_AttributeNameList, Members: &m_AttributeNameList, Type: smithy.ShapeTypeList, Ext: &eBatchGetObjectAttributes_AttributeNames})
-var sBatchGetObjectAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetObjectAttributesResponse, Members: &mBatchGetObjectAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetObjectAttributesResponse})
-var sBatchGetObjectAttributesResponse_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_AttributeKeyAndValueList, Members: &m_AttributeKeyAndValueList, Type: smithy.ShapeTypeList, Ext: &eBatchGetObjectAttributesResponse_Attributes})
-var sBatchGetObjectInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetObjectInformation, Members: &mBatchGetObjectInformation, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetObjectInformation})
-var sBatchGetObjectInformation_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetObjectInformation_ObjectReference})
-var sBatchGetObjectInformationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetObjectInformationResponse, Members: &mBatchGetObjectInformationResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetObjectInformationResponse})
-var sBatchGetObjectInformationResponse_SchemaFacets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaFacets", ID: &i_SchemaFacetList, Members: &m_SchemaFacetList, Type: smithy.ShapeTypeList, Ext: &eBatchGetObjectInformationResponse_SchemaFacets})
-var sBatchGetObjectInformationResponse_ObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eBatchGetObjectInformationResponse_ObjectIdentifier})
-var sBatchListAttachedIndices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListAttachedIndices, Members: &mBatchListAttachedIndices, Type: smithy.ShapeTypeStructure, Ext: &eBatchListAttachedIndices})
-var sBatchListAttachedIndices_TargetReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchListAttachedIndices_TargetReference})
-var sBatchListAttachedIndices_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListAttachedIndices_NextToken})
-var sBatchListAttachedIndices_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eBatchListAttachedIndices_MaxResults})
-var sBatchListAttachedIndicesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListAttachedIndicesResponse, Members: &mBatchListAttachedIndicesResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchListAttachedIndicesResponse})
-var sBatchListAttachedIndicesResponse_IndexAttachments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexAttachments", ID: &i_IndexAttachmentList, Members: &m_IndexAttachmentList, Type: smithy.ShapeTypeList, Ext: &eBatchListAttachedIndicesResponse_IndexAttachments})
-var sBatchListAttachedIndicesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListAttachedIndicesResponse_NextToken})
-var sBatchListIncomingTypedLinks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListIncomingTypedLinks, Members: &mBatchListIncomingTypedLinks, Type: smithy.ShapeTypeStructure, Ext: &eBatchListIncomingTypedLinks})
-var sBatchListIncomingTypedLinks_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchListIncomingTypedLinks_ObjectReference})
-var sBatchListIncomingTypedLinks_FilterAttributeRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterAttributeRanges", ID: &i_TypedLinkAttributeRangeList, Members: &m_TypedLinkAttributeRangeList, Type: smithy.ShapeTypeList, Ext: &eBatchListIncomingTypedLinks_FilterAttributeRanges})
-var sBatchListIncomingTypedLinks_FilterTypedLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterTypedLink", ID: &iTypedLinkSchemaAndFacetName, Members: &mTypedLinkSchemaAndFacetName, Type: smithy.ShapeTypeStructure, Ext: &eBatchListIncomingTypedLinks_FilterTypedLink})
-var sBatchListIncomingTypedLinks_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListIncomingTypedLinks_NextToken})
-var sBatchListIncomingTypedLinks_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eBatchListIncomingTypedLinks_MaxResults})
-var sBatchListIncomingTypedLinksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListIncomingTypedLinksResponse, Members: &mBatchListIncomingTypedLinksResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchListIncomingTypedLinksResponse})
-var sBatchListIncomingTypedLinksResponse_LinkSpecifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkSpecifiers", ID: &i_TypedLinkSpecifierList, Members: &m_TypedLinkSpecifierList, Type: smithy.ShapeTypeList, Ext: &eBatchListIncomingTypedLinksResponse_LinkSpecifiers})
-var sBatchListIncomingTypedLinksResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListIncomingTypedLinksResponse_NextToken})
-var sBatchListIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListIndex, Members: &mBatchListIndex, Type: smithy.ShapeTypeStructure, Ext: &eBatchListIndex})
-var sBatchListIndex_RangesOnIndexedValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RangesOnIndexedValues", ID: &i_ObjectAttributeRangeList, Members: &m_ObjectAttributeRangeList, Type: smithy.ShapeTypeList, Ext: &eBatchListIndex_RangesOnIndexedValues})
-var sBatchListIndex_IndexReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchListIndex_IndexReference})
-var sBatchListIndex_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eBatchListIndex_MaxResults})
-var sBatchListIndex_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListIndex_NextToken})
-var sBatchListIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListIndexResponse, Members: &mBatchListIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchListIndexResponse})
-var sBatchListIndexResponse_IndexAttachments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexAttachments", ID: &i_IndexAttachmentList, Members: &m_IndexAttachmentList, Type: smithy.ShapeTypeList, Ext: &eBatchListIndexResponse_IndexAttachments})
-var sBatchListIndexResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListIndexResponse_NextToken})
-var sBatchListObjectAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListObjectAttributes, Members: &mBatchListObjectAttributes, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectAttributes})
-var sBatchListObjectAttributes_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectAttributes_ObjectReference})
-var sBatchListObjectAttributes_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListObjectAttributes_NextToken})
-var sBatchListObjectAttributes_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eBatchListObjectAttributes_MaxResults})
-var sBatchListObjectAttributes_FacetFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetFilter", ID: &iSchemaFacet, Members: &mSchemaFacet, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectAttributes_FacetFilter})
-var sBatchListObjectAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListObjectAttributesResponse, Members: &mBatchListObjectAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectAttributesResponse})
-var sBatchListObjectAttributesResponse_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_AttributeKeyAndValueList, Members: &m_AttributeKeyAndValueList, Type: smithy.ShapeTypeList, Ext: &eBatchListObjectAttributesResponse_Attributes})
-var sBatchListObjectAttributesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListObjectAttributesResponse_NextToken})
-var sBatchListObjectChildren = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListObjectChildren, Members: &mBatchListObjectChildren, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectChildren})
-var sBatchListObjectChildren_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectChildren_ObjectReference})
-var sBatchListObjectChildren_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListObjectChildren_NextToken})
-var sBatchListObjectChildren_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eBatchListObjectChildren_MaxResults})
-var sBatchListObjectChildrenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListObjectChildrenResponse, Members: &mBatchListObjectChildrenResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectChildrenResponse})
-var sBatchListObjectChildrenResponse_Children = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Children", ID: &i_LinkNameToObjectIdentifierMap, Members: &m_LinkNameToObjectIdentifierMap, Type: smithy.ShapeTypeMap, Ext: &eBatchListObjectChildrenResponse_Children})
-var sBatchListObjectChildrenResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListObjectChildrenResponse_NextToken})
-var sBatchListObjectParentPaths = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListObjectParentPaths, Members: &mBatchListObjectParentPaths, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectParentPaths})
-var sBatchListObjectParentPaths_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectParentPaths_ObjectReference})
-var sBatchListObjectParentPaths_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListObjectParentPaths_NextToken})
-var sBatchListObjectParentPaths_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eBatchListObjectParentPaths_MaxResults})
-var sBatchListObjectParentPathsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListObjectParentPathsResponse, Members: &mBatchListObjectParentPathsResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectParentPathsResponse})
-var sBatchListObjectParentPathsResponse_PathToObjectIdentifiersList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PathToObjectIdentifiersList", ID: &i_PathToObjectIdentifiersList, Members: &m_PathToObjectIdentifiersList, Type: smithy.ShapeTypeList, Ext: &eBatchListObjectParentPathsResponse_PathToObjectIdentifiersList})
-var sBatchListObjectParentPathsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListObjectParentPathsResponse_NextToken})
-var sBatchListObjectParents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListObjectParents, Members: &mBatchListObjectParents, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectParents})
-var sBatchListObjectParents_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectParents_ObjectReference})
-var sBatchListObjectParents_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListObjectParents_NextToken})
-var sBatchListObjectParents_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eBatchListObjectParents_MaxResults})
-var sBatchListObjectParentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListObjectParentsResponse, Members: &mBatchListObjectParentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectParentsResponse})
-var sBatchListObjectParentsResponse_ParentLinks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentLinks", ID: &i_ObjectIdentifierAndLinkNameList, Members: &m_ObjectIdentifierAndLinkNameList, Type: smithy.ShapeTypeList, Ext: &eBatchListObjectParentsResponse_ParentLinks})
-var sBatchListObjectParentsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListObjectParentsResponse_NextToken})
-var sBatchListObjectPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListObjectPolicies, Members: &mBatchListObjectPolicies, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectPolicies})
-var sBatchListObjectPolicies_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectPolicies_ObjectReference})
-var sBatchListObjectPolicies_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListObjectPolicies_NextToken})
-var sBatchListObjectPolicies_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eBatchListObjectPolicies_MaxResults})
-var sBatchListObjectPoliciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListObjectPoliciesResponse, Members: &mBatchListObjectPoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchListObjectPoliciesResponse})
-var sBatchListObjectPoliciesResponse_AttachedPolicyIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachedPolicyIds", ID: &i_ObjectIdentifierList, Members: &m_ObjectIdentifierList, Type: smithy.ShapeTypeList, Ext: &eBatchListObjectPoliciesResponse_AttachedPolicyIds})
-var sBatchListObjectPoliciesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListObjectPoliciesResponse_NextToken})
-var sBatchListOutgoingTypedLinks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListOutgoingTypedLinks, Members: &mBatchListOutgoingTypedLinks, Type: smithy.ShapeTypeStructure, Ext: &eBatchListOutgoingTypedLinks})
-var sBatchListOutgoingTypedLinks_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchListOutgoingTypedLinks_ObjectReference})
-var sBatchListOutgoingTypedLinks_FilterAttributeRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterAttributeRanges", ID: &i_TypedLinkAttributeRangeList, Members: &m_TypedLinkAttributeRangeList, Type: smithy.ShapeTypeList, Ext: &eBatchListOutgoingTypedLinks_FilterAttributeRanges})
-var sBatchListOutgoingTypedLinks_FilterTypedLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterTypedLink", ID: &iTypedLinkSchemaAndFacetName, Members: &mTypedLinkSchemaAndFacetName, Type: smithy.ShapeTypeStructure, Ext: &eBatchListOutgoingTypedLinks_FilterTypedLink})
-var sBatchListOutgoingTypedLinks_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListOutgoingTypedLinks_NextToken})
-var sBatchListOutgoingTypedLinks_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eBatchListOutgoingTypedLinks_MaxResults})
-var sBatchListOutgoingTypedLinksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListOutgoingTypedLinksResponse, Members: &mBatchListOutgoingTypedLinksResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchListOutgoingTypedLinksResponse})
-var sBatchListOutgoingTypedLinksResponse_TypedLinkSpecifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypedLinkSpecifiers", ID: &i_TypedLinkSpecifierList, Members: &m_TypedLinkSpecifierList, Type: smithy.ShapeTypeList, Ext: &eBatchListOutgoingTypedLinksResponse_TypedLinkSpecifiers})
-var sBatchListOutgoingTypedLinksResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListOutgoingTypedLinksResponse_NextToken})
-var sBatchListPolicyAttachments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListPolicyAttachments, Members: &mBatchListPolicyAttachments, Type: smithy.ShapeTypeStructure, Ext: &eBatchListPolicyAttachments})
-var sBatchListPolicyAttachments_PolicyReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchListPolicyAttachments_PolicyReference})
-var sBatchListPolicyAttachments_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListPolicyAttachments_NextToken})
-var sBatchListPolicyAttachments_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eBatchListPolicyAttachments_MaxResults})
-var sBatchListPolicyAttachmentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchListPolicyAttachmentsResponse, Members: &mBatchListPolicyAttachmentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchListPolicyAttachmentsResponse})
-var sBatchListPolicyAttachmentsResponse_ObjectIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifiers", ID: &i_ObjectIdentifierList, Members: &m_ObjectIdentifierList, Type: smithy.ShapeTypeList, Ext: &eBatchListPolicyAttachmentsResponse_ObjectIdentifiers})
-var sBatchListPolicyAttachmentsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchListPolicyAttachmentsResponse_NextToken})
-var sBatchLookupPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchLookupPolicy, Members: &mBatchLookupPolicy, Type: smithy.ShapeTypeStructure, Ext: &eBatchLookupPolicy})
-var sBatchLookupPolicy_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchLookupPolicy_ObjectReference})
-var sBatchLookupPolicy_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchLookupPolicy_NextToken})
-var sBatchLookupPolicy_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eBatchLookupPolicy_MaxResults})
-var sBatchLookupPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchLookupPolicyResponse, Members: &mBatchLookupPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchLookupPolicyResponse})
-var sBatchLookupPolicyResponse_PolicyToPathList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyToPathList", ID: &i_PolicyToPathList, Members: &m_PolicyToPathList, Type: smithy.ShapeTypeList, Ext: &eBatchLookupPolicyResponse_PolicyToPathList})
-var sBatchLookupPolicyResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eBatchLookupPolicyResponse_NextToken})
-var s_BatchOperationIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchOperationIndex, Type: smithy.ShapeTypeInteger, Ext: &e_BatchOperationIndex})
-var sBatchReadException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchReadException, Members: &mBatchReadException, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadException})
-var sBatchReadException_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iBatchReadExceptionType, Members: &mBatchReadExceptionType, Type: smithy.ShapeTypeEnum, Ext: &eBatchReadException_Type})
-var sBatchReadException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eBatchReadException_Message})
-var sBatchReadExceptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchReadExceptionType, Members: &mBatchReadExceptionType, Type: smithy.ShapeTypeEnum, Ext: &eBatchReadExceptionType})
-var sBatchReadExceptionType_ValidationException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadExceptionType_ValidationException})
-var sBatchReadExceptionType_InvalidArnException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidArnException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadExceptionType_InvalidArnException})
-var sBatchReadExceptionType_ResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceNotFoundException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadExceptionType_ResourceNotFoundException})
-var sBatchReadExceptionType_InvalidNextTokenException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidNextTokenException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadExceptionType_InvalidNextTokenException})
-var sBatchReadExceptionType_AccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessDeniedException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadExceptionType_AccessDeniedException})
-var sBatchReadExceptionType_NotNodeException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotNodeException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadExceptionType_NotNodeException})
-var sBatchReadExceptionType_FacetValidationException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetValidationException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadExceptionType_FacetValidationException})
-var sBatchReadExceptionType_CannotListParentOfRootException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CannotListParentOfRootException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadExceptionType_CannotListParentOfRootException})
-var sBatchReadExceptionType_NotIndexException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotIndexException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadExceptionType_NotIndexException})
-var sBatchReadExceptionType_NotPolicyException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotPolicyException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadExceptionType_NotPolicyException})
-var sBatchReadExceptionType_DirectoryNotEnabledException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryNotEnabledException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadExceptionType_DirectoryNotEnabledException})
-var sBatchReadExceptionType_LimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LimitExceededException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadExceptionType_LimitExceededException})
-var sBatchReadExceptionType_InternalServiceException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternalServiceException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadExceptionType_InternalServiceException})
-var sBatchReadOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchReadOperation, Members: &mBatchReadOperation, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperation})
-var sBatchReadOperation_ListObjectAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListObjectAttributes", ID: &iBatchListObjectAttributes, Members: &mBatchListObjectAttributes, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperation_ListObjectAttributes})
-var sBatchReadOperation_ListObjectChildren = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListObjectChildren", ID: &iBatchListObjectChildren, Members: &mBatchListObjectChildren, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperation_ListObjectChildren})
-var sBatchReadOperation_ListAttachedIndices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListAttachedIndices", ID: &iBatchListAttachedIndices, Members: &mBatchListAttachedIndices, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperation_ListAttachedIndices})
-var sBatchReadOperation_ListObjectParentPaths = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListObjectParentPaths", ID: &iBatchListObjectParentPaths, Members: &mBatchListObjectParentPaths, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperation_ListObjectParentPaths})
-var sBatchReadOperation_GetObjectInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GetObjectInformation", ID: &iBatchGetObjectInformation, Members: &mBatchGetObjectInformation, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperation_GetObjectInformation})
-var sBatchReadOperation_GetObjectAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GetObjectAttributes", ID: &iBatchGetObjectAttributes, Members: &mBatchGetObjectAttributes, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperation_GetObjectAttributes})
-var sBatchReadOperation_ListObjectParents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListObjectParents", ID: &iBatchListObjectParents, Members: &mBatchListObjectParents, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperation_ListObjectParents})
-var sBatchReadOperation_ListObjectPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListObjectPolicies", ID: &iBatchListObjectPolicies, Members: &mBatchListObjectPolicies, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperation_ListObjectPolicies})
-var sBatchReadOperation_ListPolicyAttachments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListPolicyAttachments", ID: &iBatchListPolicyAttachments, Members: &mBatchListPolicyAttachments, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperation_ListPolicyAttachments})
-var sBatchReadOperation_LookupPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LookupPolicy", ID: &iBatchLookupPolicy, Members: &mBatchLookupPolicy, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperation_LookupPolicy})
-var sBatchReadOperation_ListIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListIndex", ID: &iBatchListIndex, Members: &mBatchListIndex, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperation_ListIndex})
-var sBatchReadOperation_ListOutgoingTypedLinks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListOutgoingTypedLinks", ID: &iBatchListOutgoingTypedLinks, Members: &mBatchListOutgoingTypedLinks, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperation_ListOutgoingTypedLinks})
-var sBatchReadOperation_ListIncomingTypedLinks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListIncomingTypedLinks", ID: &iBatchListIncomingTypedLinks, Members: &mBatchListIncomingTypedLinks, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperation_ListIncomingTypedLinks})
-var sBatchReadOperation_GetLinkAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GetLinkAttributes", ID: &iBatchGetLinkAttributes, Members: &mBatchGetLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperation_GetLinkAttributes})
-var s_BatchReadOperationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchReadOperationList, Members: &m_BatchReadOperationList, Type: smithy.ShapeTypeList, Ext: &e_BatchReadOperationList})
-var s_BatchReadOperationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchReadOperation, Members: &mBatchReadOperation, Type: smithy.ShapeTypeStructure, Ext: &e_BatchReadOperationList_member})
-var sBatchReadOperationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchReadOperationResponse, Members: &mBatchReadOperationResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperationResponse})
-var sBatchReadOperationResponse_SuccessfulResponse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SuccessfulResponse", ID: &iBatchReadSuccessfulResponse, Members: &mBatchReadSuccessfulResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperationResponse_SuccessfulResponse})
-var sBatchReadOperationResponse_ExceptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExceptionResponse", ID: &iBatchReadException, Members: &mBatchReadException, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadOperationResponse_ExceptionResponse})
-var s_BatchReadOperationResponseList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchReadOperationResponseList, Members: &m_BatchReadOperationResponseList, Type: smithy.ShapeTypeList, Ext: &e_BatchReadOperationResponseList})
-var s_BatchReadOperationResponseList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchReadOperationResponse, Members: &mBatchReadOperationResponse, Type: smithy.ShapeTypeStructure, Ext: &e_BatchReadOperationResponseList_member})
-var sBatchReadSuccessfulResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchReadSuccessfulResponse, Members: &mBatchReadSuccessfulResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadSuccessfulResponse})
-var sBatchReadSuccessfulResponse_ListObjectAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListObjectAttributes", ID: &iBatchListObjectAttributesResponse, Members: &mBatchListObjectAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadSuccessfulResponse_ListObjectAttributes})
-var sBatchReadSuccessfulResponse_ListObjectChildren = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListObjectChildren", ID: &iBatchListObjectChildrenResponse, Members: &mBatchListObjectChildrenResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadSuccessfulResponse_ListObjectChildren})
-var sBatchReadSuccessfulResponse_GetObjectInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GetObjectInformation", ID: &iBatchGetObjectInformationResponse, Members: &mBatchGetObjectInformationResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadSuccessfulResponse_GetObjectInformation})
-var sBatchReadSuccessfulResponse_GetObjectAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GetObjectAttributes", ID: &iBatchGetObjectAttributesResponse, Members: &mBatchGetObjectAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadSuccessfulResponse_GetObjectAttributes})
-var sBatchReadSuccessfulResponse_ListAttachedIndices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListAttachedIndices", ID: &iBatchListAttachedIndicesResponse, Members: &mBatchListAttachedIndicesResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadSuccessfulResponse_ListAttachedIndices})
-var sBatchReadSuccessfulResponse_ListObjectParentPaths = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListObjectParentPaths", ID: &iBatchListObjectParentPathsResponse, Members: &mBatchListObjectParentPathsResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadSuccessfulResponse_ListObjectParentPaths})
-var sBatchReadSuccessfulResponse_ListObjectPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListObjectPolicies", ID: &iBatchListObjectPoliciesResponse, Members: &mBatchListObjectPoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadSuccessfulResponse_ListObjectPolicies})
-var sBatchReadSuccessfulResponse_ListPolicyAttachments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListPolicyAttachments", ID: &iBatchListPolicyAttachmentsResponse, Members: &mBatchListPolicyAttachmentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadSuccessfulResponse_ListPolicyAttachments})
-var sBatchReadSuccessfulResponse_LookupPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LookupPolicy", ID: &iBatchLookupPolicyResponse, Members: &mBatchLookupPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadSuccessfulResponse_LookupPolicy})
-var sBatchReadSuccessfulResponse_ListIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListIndex", ID: &iBatchListIndexResponse, Members: &mBatchListIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadSuccessfulResponse_ListIndex})
-var sBatchReadSuccessfulResponse_ListOutgoingTypedLinks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListOutgoingTypedLinks", ID: &iBatchListOutgoingTypedLinksResponse, Members: &mBatchListOutgoingTypedLinksResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadSuccessfulResponse_ListOutgoingTypedLinks})
-var sBatchReadSuccessfulResponse_ListIncomingTypedLinks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListIncomingTypedLinks", ID: &iBatchListIncomingTypedLinksResponse, Members: &mBatchListIncomingTypedLinksResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadSuccessfulResponse_ListIncomingTypedLinks})
-var sBatchReadSuccessfulResponse_GetLinkAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GetLinkAttributes", ID: &iBatchGetLinkAttributesResponse, Members: &mBatchGetLinkAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadSuccessfulResponse_GetLinkAttributes})
-var sBatchReadSuccessfulResponse_ListObjectParents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListObjectParents", ID: &iBatchListObjectParentsResponse, Members: &mBatchListObjectParentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadSuccessfulResponse_ListObjectParents})
-var s_BatchReferenceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchReferenceName, Type: smithy.ShapeTypeString, Ext: &e_BatchReferenceName})
-var sBatchRemoveFacetFromObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchRemoveFacetFromObject, Members: &mBatchRemoveFacetFromObject, Type: smithy.ShapeTypeStructure, Ext: &eBatchRemoveFacetFromObject})
-var sBatchRemoveFacetFromObject_SchemaFacet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaFacet", ID: &iSchemaFacet, Members: &mSchemaFacet, Type: smithy.ShapeTypeStructure, Ext: &eBatchRemoveFacetFromObject_SchemaFacet})
-var sBatchRemoveFacetFromObject_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchRemoveFacetFromObject_ObjectReference})
-var sBatchRemoveFacetFromObjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchRemoveFacetFromObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchRemoveFacetFromObjectResponse})
-var sBatchUpdateLinkAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateLinkAttributes, Members: &mBatchUpdateLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdateLinkAttributes})
-var sBatchUpdateLinkAttributes_TypedLinkSpecifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypedLinkSpecifier", ID: &iTypedLinkSpecifier, Members: &mTypedLinkSpecifier, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdateLinkAttributes_TypedLinkSpecifier})
-var sBatchUpdateLinkAttributes_AttributeUpdates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeUpdates", ID: &i_LinkAttributeUpdateList, Members: &m_LinkAttributeUpdateList, Type: smithy.ShapeTypeList, Ext: &eBatchUpdateLinkAttributes_AttributeUpdates})
-var sBatchUpdateLinkAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateLinkAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdateLinkAttributesResponse})
-var sBatchUpdateObjectAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateObjectAttributes, Members: &mBatchUpdateObjectAttributes, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdateObjectAttributes})
-var sBatchUpdateObjectAttributes_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdateObjectAttributes_ObjectReference})
-var sBatchUpdateObjectAttributes_AttributeUpdates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeUpdates", ID: &i_ObjectAttributeUpdateList, Members: &m_ObjectAttributeUpdateList, Type: smithy.ShapeTypeList, Ext: &eBatchUpdateObjectAttributes_AttributeUpdates})
-var sBatchUpdateObjectAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateObjectAttributesResponse, Members: &mBatchUpdateObjectAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdateObjectAttributesResponse})
-var sBatchUpdateObjectAttributesResponse_ObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eBatchUpdateObjectAttributesResponse_ObjectIdentifier})
-var sBatchWriteException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchWriteException, Members: &mBatchWriteException, Traits: &t67, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteException})
-var sBatchWriteException_Index = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Index", ID: &i_BatchOperationIndex, Type: smithy.ShapeTypeInteger, Ext: &eBatchWriteException_Index})
-var sBatchWriteException_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iBatchWriteExceptionType, Members: &mBatchWriteExceptionType, Type: smithy.ShapeTypeEnum, Ext: &eBatchWriteException_Type})
-var sBatchWriteException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eBatchWriteException_Message})
-var sBatchWriteExceptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchWriteExceptionType, Members: &mBatchWriteExceptionType, Type: smithy.ShapeTypeEnum, Ext: &eBatchWriteExceptionType})
-var sBatchWriteExceptionType_InternalServiceException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternalServiceException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_InternalServiceException})
-var sBatchWriteExceptionType_ValidationException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_ValidationException})
-var sBatchWriteExceptionType_InvalidArnException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidArnException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_InvalidArnException})
-var sBatchWriteExceptionType_LinkNameAlreadyInUseException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkNameAlreadyInUseException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_LinkNameAlreadyInUseException})
-var sBatchWriteExceptionType_StillContainsLinksException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StillContainsLinksException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_StillContainsLinksException})
-var sBatchWriteExceptionType_FacetValidationException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetValidationException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_FacetValidationException})
-var sBatchWriteExceptionType_ObjectNotDetachedException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectNotDetachedException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_ObjectNotDetachedException})
-var sBatchWriteExceptionType_ResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceNotFoundException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_ResourceNotFoundException})
-var sBatchWriteExceptionType_AccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessDeniedException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_AccessDeniedException})
-var sBatchWriteExceptionType_InvalidAttachmentException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidAttachmentException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_InvalidAttachmentException})
-var sBatchWriteExceptionType_NotIndexException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotIndexException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_NotIndexException})
-var sBatchWriteExceptionType_NotNodeException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotNodeException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_NotNodeException})
-var sBatchWriteExceptionType_IndexedAttributeMissingException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexedAttributeMissingException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_IndexedAttributeMissingException})
-var sBatchWriteExceptionType_ObjectAlreadyDetachedException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectAlreadyDetachedException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_ObjectAlreadyDetachedException})
-var sBatchWriteExceptionType_NotPolicyException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotPolicyException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_NotPolicyException})
-var sBatchWriteExceptionType_DirectoryNotEnabledException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryNotEnabledException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_DirectoryNotEnabledException})
-var sBatchWriteExceptionType_LimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LimitExceededException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_LimitExceededException})
-var sBatchWriteExceptionType_UnsupportedIndexTypeException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnsupportedIndexTypeException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteExceptionType_UnsupportedIndexTypeException})
-var sBatchWriteOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchWriteOperation, Members: &mBatchWriteOperation, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation})
-var sBatchWriteOperation_CreateObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateObject", ID: &iBatchCreateObject, Members: &mBatchCreateObject, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation_CreateObject})
-var sBatchWriteOperation_AttachObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachObject", ID: &iBatchAttachObject, Members: &mBatchAttachObject, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation_AttachObject})
-var sBatchWriteOperation_DetachObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetachObject", ID: &iBatchDetachObject, Members: &mBatchDetachObject, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation_DetachObject})
-var sBatchWriteOperation_UpdateObjectAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateObjectAttributes", ID: &iBatchUpdateObjectAttributes, Members: &mBatchUpdateObjectAttributes, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation_UpdateObjectAttributes})
-var sBatchWriteOperation_DeleteObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteObject", ID: &iBatchDeleteObject, Members: &mBatchDeleteObject, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation_DeleteObject})
-var sBatchWriteOperation_AddFacetToObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddFacetToObject", ID: &iBatchAddFacetToObject, Members: &mBatchAddFacetToObject, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation_AddFacetToObject})
-var sBatchWriteOperation_RemoveFacetFromObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoveFacetFromObject", ID: &iBatchRemoveFacetFromObject, Members: &mBatchRemoveFacetFromObject, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation_RemoveFacetFromObject})
-var sBatchWriteOperation_AttachPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachPolicy", ID: &iBatchAttachPolicy, Members: &mBatchAttachPolicy, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation_AttachPolicy})
-var sBatchWriteOperation_DetachPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetachPolicy", ID: &iBatchDetachPolicy, Members: &mBatchDetachPolicy, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation_DetachPolicy})
-var sBatchWriteOperation_CreateIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateIndex", ID: &iBatchCreateIndex, Members: &mBatchCreateIndex, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation_CreateIndex})
-var sBatchWriteOperation_AttachToIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachToIndex", ID: &iBatchAttachToIndex, Members: &mBatchAttachToIndex, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation_AttachToIndex})
-var sBatchWriteOperation_DetachFromIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetachFromIndex", ID: &iBatchDetachFromIndex, Members: &mBatchDetachFromIndex, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation_DetachFromIndex})
-var sBatchWriteOperation_AttachTypedLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachTypedLink", ID: &iBatchAttachTypedLink, Members: &mBatchAttachTypedLink, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation_AttachTypedLink})
-var sBatchWriteOperation_DetachTypedLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetachTypedLink", ID: &iBatchDetachTypedLink, Members: &mBatchDetachTypedLink, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation_DetachTypedLink})
-var sBatchWriteOperation_UpdateLinkAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateLinkAttributes", ID: &iBatchUpdateLinkAttributes, Members: &mBatchUpdateLinkAttributes, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperation_UpdateLinkAttributes})
-var s_BatchWriteOperationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchWriteOperationList, Members: &m_BatchWriteOperationList, Type: smithy.ShapeTypeList, Ext: &e_BatchWriteOperationList})
-var s_BatchWriteOperationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchWriteOperation, Members: &mBatchWriteOperation, Type: smithy.ShapeTypeStructure, Ext: &e_BatchWriteOperationList_member})
-var sBatchWriteOperationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchWriteOperationResponse, Members: &mBatchWriteOperationResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse})
-var sBatchWriteOperationResponse_CreateObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateObject", ID: &iBatchCreateObjectResponse, Members: &mBatchCreateObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse_CreateObject})
-var sBatchWriteOperationResponse_AttachObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachObject", ID: &iBatchAttachObjectResponse, Members: &mBatchAttachObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse_AttachObject})
-var sBatchWriteOperationResponse_DetachObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetachObject", ID: &iBatchDetachObjectResponse, Members: &mBatchDetachObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse_DetachObject})
-var sBatchWriteOperationResponse_UpdateObjectAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateObjectAttributes", ID: &iBatchUpdateObjectAttributesResponse, Members: &mBatchUpdateObjectAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse_UpdateObjectAttributes})
-var sBatchWriteOperationResponse_DeleteObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteObject", ID: &iBatchDeleteObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse_DeleteObject})
-var sBatchWriteOperationResponse_AddFacetToObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddFacetToObject", ID: &iBatchAddFacetToObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse_AddFacetToObject})
-var sBatchWriteOperationResponse_RemoveFacetFromObject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemoveFacetFromObject", ID: &iBatchRemoveFacetFromObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse_RemoveFacetFromObject})
-var sBatchWriteOperationResponse_AttachPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachPolicy", ID: &iBatchAttachPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse_AttachPolicy})
-var sBatchWriteOperationResponse_DetachPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetachPolicy", ID: &iBatchDetachPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse_DetachPolicy})
-var sBatchWriteOperationResponse_CreateIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateIndex", ID: &iBatchCreateIndexResponse, Members: &mBatchCreateIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse_CreateIndex})
-var sBatchWriteOperationResponse_AttachToIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachToIndex", ID: &iBatchAttachToIndexResponse, Members: &mBatchAttachToIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse_AttachToIndex})
-var sBatchWriteOperationResponse_DetachFromIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetachFromIndex", ID: &iBatchDetachFromIndexResponse, Members: &mBatchDetachFromIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse_DetachFromIndex})
-var sBatchWriteOperationResponse_AttachTypedLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachTypedLink", ID: &iBatchAttachTypedLinkResponse, Members: &mBatchAttachTypedLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse_AttachTypedLink})
-var sBatchWriteOperationResponse_DetachTypedLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetachTypedLink", ID: &iBatchDetachTypedLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse_DetachTypedLink})
-var sBatchWriteOperationResponse_UpdateLinkAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateLinkAttributes", ID: &iBatchUpdateLinkAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteOperationResponse_UpdateLinkAttributes})
-var s_BatchWriteOperationResponseList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchWriteOperationResponseList, Members: &m_BatchWriteOperationResponseList, Type: smithy.ShapeTypeList, Ext: &e_BatchWriteOperationResponseList})
-var s_BatchWriteOperationResponseList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchWriteOperationResponse, Members: &mBatchWriteOperationResponse, Type: smithy.ShapeTypeStructure, Ext: &e_BatchWriteOperationResponseList_member})
-var s_BinaryAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BinaryAttributeValue, Type: smithy.ShapeTypeBlob, Ext: &e_BinaryAttributeValue})
-var s_Bool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Bool, Type: smithy.ShapeTypeBoolean, Ext: &e_Bool})
-var s_BooleanAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BooleanAttributeValue, Type: smithy.ShapeTypeBoolean, Ext: &e_BooleanAttributeValue})
-var sCannotListParentOfRootException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCannotListParentOfRootException, Members: &mCannotListParentOfRootException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eCannotListParentOfRootException})
-var sCannotListParentOfRootException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eCannotListParentOfRootException_Message})
-var sConsistencyLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConsistencyLevel, Members: &mConsistencyLevel, Type: smithy.ShapeTypeEnum, Ext: &eConsistencyLevel})
-var sConsistencyLevel_SERIALIZABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERIALIZABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConsistencyLevel_SERIALIZABLE})
-var sConsistencyLevel_EVENTUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENTUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConsistencyLevel_EVENTUAL})
-var s_Date = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &e_Date})
-var s_DatetimeAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatetimeAttributeValue, Type: smithy.ShapeTypeTimestamp, Ext: &e_DatetimeAttributeValue})
-var sDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectory, Members: &mDirectory, Type: smithy.ShapeTypeStructure, Ext: &eDirectory})
-var sDirectory_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DirectoryName, Type: smithy.ShapeTypeString, Ext: &eDirectory_Name})
-var sDirectory_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_DirectoryArn, Type: smithy.ShapeTypeString, Ext: &eDirectory_DirectoryArn})
-var sDirectory_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iDirectoryState, Members: &mDirectoryState, Type: smithy.ShapeTypeEnum, Ext: &eDirectory_State})
-var sDirectory_CreationDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDateTime", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDirectory_CreationDateTime})
-var sDirectoryAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryAlreadyExistsException, Members: &mDirectoryAlreadyExistsException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryAlreadyExistsException})
-var sDirectoryAlreadyExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDirectoryAlreadyExistsException_Message})
-var s_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryArn, Type: smithy.ShapeTypeString, Ext: &e_DirectoryArn})
-var sDirectoryDeletedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryDeletedException, Members: &mDirectoryDeletedException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryDeletedException})
-var sDirectoryDeletedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDirectoryDeletedException_Message})
-var s_DirectoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryList, Members: &m_DirectoryList, Type: smithy.ShapeTypeList, Ext: &e_DirectoryList})
-var s_DirectoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDirectory, Members: &mDirectory, Type: smithy.ShapeTypeStructure, Ext: &e_DirectoryList_member})
-var s_DirectoryName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DirectoryName, Type: smithy.ShapeTypeString, Ext: &e_DirectoryName})
-var sDirectoryNotDisabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryNotDisabledException, Members: &mDirectoryNotDisabledException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryNotDisabledException})
-var sDirectoryNotDisabledException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDirectoryNotDisabledException_Message})
-var sDirectoryNotEnabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryNotEnabledException, Members: &mDirectoryNotEnabledException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryNotEnabledException})
-var sDirectoryNotEnabledException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDirectoryNotEnabledException_Message})
-var sDirectoryState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDirectoryState, Members: &mDirectoryState, Type: smithy.ShapeTypeEnum, Ext: &eDirectoryState})
-var sDirectoryState_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryState_ENABLED})
-var sDirectoryState_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryState_DISABLED})
-var sDirectoryState_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDirectoryState_DELETED})
-var s_ExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ExceptionMessage})
-var sFacet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFacet, Members: &mFacet, Type: smithy.ShapeTypeStructure, Ext: &eFacet})
-var sFacet_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_FacetName, Type: smithy.ShapeTypeString, Ext: &eFacet_Name})
-var sFacet_ObjectType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectType", ID: &iObjectType, Members: &mObjectType, Type: smithy.ShapeTypeEnum, Ext: &eFacet_ObjectType})
-var sFacet_FacetStyle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetStyle", ID: &iFacetStyle, Members: &mFacetStyle, Type: smithy.ShapeTypeEnum, Ext: &eFacet_FacetStyle})
-var sFacetAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFacetAlreadyExistsException, Members: &mFacetAlreadyExistsException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eFacetAlreadyExistsException})
-var sFacetAlreadyExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eFacetAlreadyExistsException_Message})
-var sFacetAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFacetAttribute, Members: &mFacetAttribute, Type: smithy.ShapeTypeStructure, Ext: &eFacetAttribute})
-var sFacetAttribute_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &eFacetAttribute_Name})
-var sFacetAttribute_AttributeDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeDefinition", ID: &iFacetAttributeDefinition, Members: &mFacetAttributeDefinition, Type: smithy.ShapeTypeStructure, Ext: &eFacetAttribute_AttributeDefinition})
-var sFacetAttribute_AttributeReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeReference", ID: &iFacetAttributeReference, Members: &mFacetAttributeReference, Type: smithy.ShapeTypeStructure, Ext: &eFacetAttribute_AttributeReference})
-var sFacetAttribute_RequiredBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequiredBehavior", ID: &iRequiredAttributeBehavior, Members: &mRequiredAttributeBehavior, Type: smithy.ShapeTypeEnum, Ext: &eFacetAttribute_RequiredBehavior})
-var sFacetAttributeDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFacetAttributeDefinition, Members: &mFacetAttributeDefinition, Type: smithy.ShapeTypeStructure, Ext: &eFacetAttributeDefinition})
-var sFacetAttributeDefinition_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iFacetAttributeType, Members: &mFacetAttributeType, Type: smithy.ShapeTypeEnum, Ext: &eFacetAttributeDefinition_Type})
-var sFacetAttributeDefinition_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultValue", ID: &iTypedAttributeValue, Members: &mTypedAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eFacetAttributeDefinition_DefaultValue})
-var sFacetAttributeDefinition_IsImmutable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsImmutable", ID: &i_Bool, Type: smithy.ShapeTypeBoolean, Ext: &eFacetAttributeDefinition_IsImmutable})
-var sFacetAttributeDefinition_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_RuleMap, Members: &m_RuleMap, Type: smithy.ShapeTypeMap, Ext: &eFacetAttributeDefinition_Rules})
-var s_FacetAttributeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FacetAttributeList, Members: &m_FacetAttributeList, Type: smithy.ShapeTypeList, Ext: &e_FacetAttributeList})
-var s_FacetAttributeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFacetAttribute, Members: &mFacetAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_FacetAttributeList_member})
-var sFacetAttributeReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFacetAttributeReference, Members: &mFacetAttributeReference, Type: smithy.ShapeTypeStructure, Ext: &eFacetAttributeReference})
-var sFacetAttributeReference_TargetFacetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetFacetName", ID: &i_FacetName, Type: smithy.ShapeTypeString, Ext: &eFacetAttributeReference_TargetFacetName})
-var sFacetAttributeReference_TargetAttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetAttributeName", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &eFacetAttributeReference_TargetAttributeName})
-var sFacetAttributeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFacetAttributeType, Members: &mFacetAttributeType, Type: smithy.ShapeTypeEnum, Ext: &eFacetAttributeType})
-var sFacetAttributeType_STRING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STRING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFacetAttributeType_STRING})
-var sFacetAttributeType_BINARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BINARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFacetAttributeType_BINARY})
-var sFacetAttributeType_BOOLEAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BOOLEAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFacetAttributeType_BOOLEAN})
-var sFacetAttributeType_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFacetAttributeType_NUMBER})
-var sFacetAttributeType_DATETIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATETIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFacetAttributeType_DATETIME})
-var sFacetAttributeType_VARIANT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VARIANT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFacetAttributeType_VARIANT})
-var sFacetAttributeUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFacetAttributeUpdate, Members: &mFacetAttributeUpdate, Type: smithy.ShapeTypeStructure, Ext: &eFacetAttributeUpdate})
-var sFacetAttributeUpdate_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &iFacetAttribute, Members: &mFacetAttribute, Type: smithy.ShapeTypeStructure, Ext: &eFacetAttributeUpdate_Attribute})
-var sFacetAttributeUpdate_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iUpdateActionType, Members: &mUpdateActionType, Type: smithy.ShapeTypeEnum, Ext: &eFacetAttributeUpdate_Action})
-var s_FacetAttributeUpdateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FacetAttributeUpdateList, Members: &m_FacetAttributeUpdateList, Type: smithy.ShapeTypeList, Ext: &e_FacetAttributeUpdateList})
-var s_FacetAttributeUpdateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFacetAttributeUpdate, Members: &mFacetAttributeUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_FacetAttributeUpdateList_member})
-var sFacetInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFacetInUseException, Members: &mFacetInUseException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eFacetInUseException})
-var sFacetInUseException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eFacetInUseException_Message})
-var s_FacetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FacetName, Type: smithy.ShapeTypeString, Ext: &e_FacetName})
-var s_FacetNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FacetNameList, Members: &m_FacetNameList, Type: smithy.ShapeTypeList, Ext: &e_FacetNameList})
-var s_FacetNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FacetName, Type: smithy.ShapeTypeString, Ext: &e_FacetNameList_member})
-var sFacetNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFacetNotFoundException, Members: &mFacetNotFoundException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eFacetNotFoundException})
-var sFacetNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eFacetNotFoundException_Message})
-var sFacetStyle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFacetStyle, Members: &mFacetStyle, Type: smithy.ShapeTypeEnum, Ext: &eFacetStyle})
-var sFacetStyle_STATIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STATIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFacetStyle_STATIC})
-var sFacetStyle_DYNAMIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DYNAMIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFacetStyle_DYNAMIC})
-var sFacetValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFacetValidationException, Members: &mFacetValidationException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eFacetValidationException})
-var sFacetValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eFacetValidationException_Message})
-var sIncompatibleSchemaException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncompatibleSchemaException, Members: &mIncompatibleSchemaException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eIncompatibleSchemaException})
-var sIncompatibleSchemaException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eIncompatibleSchemaException_Message})
-var sIndexAttachment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndexAttachment, Members: &mIndexAttachment, Type: smithy.ShapeTypeStructure, Ext: &eIndexAttachment})
-var sIndexAttachment_IndexedAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexedAttributes", ID: &i_AttributeKeyAndValueList, Members: &m_AttributeKeyAndValueList, Type: smithy.ShapeTypeList, Ext: &eIndexAttachment_IndexedAttributes})
-var sIndexAttachment_ObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eIndexAttachment_ObjectIdentifier})
-var s_IndexAttachmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IndexAttachmentList, Members: &m_IndexAttachmentList, Type: smithy.ShapeTypeList, Ext: &e_IndexAttachmentList})
-var s_IndexAttachmentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIndexAttachment, Members: &mIndexAttachment, Type: smithy.ShapeTypeStructure, Ext: &e_IndexAttachmentList_member})
-var sIndexedAttributeMissingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndexedAttributeMissingException, Members: &mIndexedAttributeMissingException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eIndexedAttributeMissingException})
-var sIndexedAttributeMissingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eIndexedAttributeMissingException_Message})
-var sInternalServiceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceException, Members: &mInternalServiceException, Traits: &t69, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceException})
-var sInternalServiceException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServiceException_Message})
-var sInvalidArnException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidArnException, Members: &mInvalidArnException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eInvalidArnException})
-var sInvalidArnException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidArnException_Message})
-var sInvalidAttachmentException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidAttachmentException, Members: &mInvalidAttachmentException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eInvalidAttachmentException})
-var sInvalidAttachmentException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidAttachmentException_Message})
-var sInvalidFacetUpdateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidFacetUpdateException, Members: &mInvalidFacetUpdateException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eInvalidFacetUpdateException})
-var sInvalidFacetUpdateException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidFacetUpdateException_Message})
-var sInvalidNextTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidNextTokenException, Members: &mInvalidNextTokenException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eInvalidNextTokenException})
-var sInvalidNextTokenException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidNextTokenException_Message})
-var sInvalidRuleException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidRuleException, Members: &mInvalidRuleException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eInvalidRuleException})
-var sInvalidRuleException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidRuleException_Message})
-var sInvalidSchemaDocException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidSchemaDocException, Members: &mInvalidSchemaDocException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eInvalidSchemaDocException})
-var sInvalidSchemaDocException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidSchemaDocException_Message})
-var sInvalidTaggingRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidTaggingRequestException, Members: &mInvalidTaggingRequestException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eInvalidTaggingRequestException})
-var sInvalidTaggingRequestException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidTaggingRequestException_Message})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
-var sLinkAttributeAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkAttributeAction, Members: &mLinkAttributeAction, Type: smithy.ShapeTypeStructure, Ext: &eLinkAttributeAction})
-var sLinkAttributeAction_AttributeActionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeActionType", ID: &iUpdateActionType, Members: &mUpdateActionType, Type: smithy.ShapeTypeEnum, Ext: &eLinkAttributeAction_AttributeActionType})
-var sLinkAttributeAction_AttributeUpdateValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeUpdateValue", ID: &iTypedAttributeValue, Members: &mTypedAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eLinkAttributeAction_AttributeUpdateValue})
-var sLinkAttributeUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkAttributeUpdate, Members: &mLinkAttributeUpdate, Type: smithy.ShapeTypeStructure, Ext: &eLinkAttributeUpdate})
-var sLinkAttributeUpdate_AttributeKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeKey", ID: &iAttributeKey, Members: &mAttributeKey, Type: smithy.ShapeTypeStructure, Ext: &eLinkAttributeUpdate_AttributeKey})
-var sLinkAttributeUpdate_AttributeAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeAction", ID: &iLinkAttributeAction, Members: &mLinkAttributeAction, Type: smithy.ShapeTypeStructure, Ext: &eLinkAttributeUpdate_AttributeAction})
-var s_LinkAttributeUpdateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinkAttributeUpdateList, Members: &m_LinkAttributeUpdateList, Type: smithy.ShapeTypeList, Ext: &e_LinkAttributeUpdateList})
-var s_LinkAttributeUpdateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLinkAttributeUpdate, Members: &mLinkAttributeUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_LinkAttributeUpdateList_member})
-var s_LinkName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinkName, Type: smithy.ShapeTypeString, Ext: &e_LinkName})
-var sLinkNameAlreadyInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLinkNameAlreadyInUseException, Members: &mLinkNameAlreadyInUseException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eLinkNameAlreadyInUseException})
-var sLinkNameAlreadyInUseException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eLinkNameAlreadyInUseException_Message})
-var s_LinkNameToObjectIdentifierMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinkNameToObjectIdentifierMap, Members: &m_LinkNameToObjectIdentifierMap, Type: smithy.ShapeTypeMap, Ext: &e_LinkNameToObjectIdentifierMap})
-var s_LinkNameToObjectIdentifierMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_LinkName, Type: smithy.ShapeTypeString, Ext: &e_LinkNameToObjectIdentifierMap_key})
-var s_LinkNameToObjectIdentifierMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &e_LinkNameToObjectIdentifierMap_value})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNotIndexException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotIndexException, Members: &mNotIndexException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eNotIndexException})
-var sNotIndexException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eNotIndexException_Message})
-var sNotNodeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotNodeException, Members: &mNotNodeException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eNotNodeException})
-var sNotNodeException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eNotNodeException_Message})
-var sNotPolicyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotPolicyException, Members: &mNotPolicyException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eNotPolicyException})
-var sNotPolicyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eNotPolicyException_Message})
-var s_NumberAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumberAttributeValue, Type: smithy.ShapeTypeString, Ext: &e_NumberAttributeValue})
-var s_NumberResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &e_NumberResults})
-var sObjectAlreadyDetachedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectAlreadyDetachedException, Members: &mObjectAlreadyDetachedException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eObjectAlreadyDetachedException})
-var sObjectAlreadyDetachedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eObjectAlreadyDetachedException_Message})
-var sObjectAttributeAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectAttributeAction, Members: &mObjectAttributeAction, Type: smithy.ShapeTypeStructure, Ext: &eObjectAttributeAction})
-var sObjectAttributeAction_ObjectAttributeActionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectAttributeActionType", ID: &iUpdateActionType, Members: &mUpdateActionType, Type: smithy.ShapeTypeEnum, Ext: &eObjectAttributeAction_ObjectAttributeActionType})
-var sObjectAttributeAction_ObjectAttributeUpdateValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectAttributeUpdateValue", ID: &iTypedAttributeValue, Members: &mTypedAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eObjectAttributeAction_ObjectAttributeUpdateValue})
-var sObjectAttributeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectAttributeRange, Members: &mObjectAttributeRange, Type: smithy.ShapeTypeStructure, Ext: &eObjectAttributeRange})
-var sObjectAttributeRange_AttributeKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeKey", ID: &iAttributeKey, Members: &mAttributeKey, Type: smithy.ShapeTypeStructure, Ext: &eObjectAttributeRange_AttributeKey})
-var sObjectAttributeRange_Range = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Range", ID: &iTypedAttributeValueRange, Members: &mTypedAttributeValueRange, Type: smithy.ShapeTypeStructure, Ext: &eObjectAttributeRange_Range})
-var s_ObjectAttributeRangeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectAttributeRangeList, Members: &m_ObjectAttributeRangeList, Type: smithy.ShapeTypeList, Ext: &e_ObjectAttributeRangeList})
-var s_ObjectAttributeRangeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iObjectAttributeRange, Members: &mObjectAttributeRange, Type: smithy.ShapeTypeStructure, Ext: &e_ObjectAttributeRangeList_member})
-var sObjectAttributeUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectAttributeUpdate, Members: &mObjectAttributeUpdate, Type: smithy.ShapeTypeStructure, Ext: &eObjectAttributeUpdate})
-var sObjectAttributeUpdate_ObjectAttributeKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectAttributeKey", ID: &iAttributeKey, Members: &mAttributeKey, Type: smithy.ShapeTypeStructure, Ext: &eObjectAttributeUpdate_ObjectAttributeKey})
-var sObjectAttributeUpdate_ObjectAttributeAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectAttributeAction", ID: &iObjectAttributeAction, Members: &mObjectAttributeAction, Type: smithy.ShapeTypeStructure, Ext: &eObjectAttributeUpdate_ObjectAttributeAction})
-var s_ObjectAttributeUpdateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectAttributeUpdateList, Members: &m_ObjectAttributeUpdateList, Type: smithy.ShapeTypeList, Ext: &e_ObjectAttributeUpdateList})
-var s_ObjectAttributeUpdateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iObjectAttributeUpdate, Members: &mObjectAttributeUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_ObjectAttributeUpdateList_member})
-var s_ObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ObjectIdentifier})
-var s_ObjectIdentifierAndLinkNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectIdentifierAndLinkNameList, Members: &m_ObjectIdentifierAndLinkNameList, Type: smithy.ShapeTypeList, Ext: &e_ObjectIdentifierAndLinkNameList})
-var s_ObjectIdentifierAndLinkNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iObjectIdentifierAndLinkNameTuple, Members: &mObjectIdentifierAndLinkNameTuple, Type: smithy.ShapeTypeStructure, Ext: &e_ObjectIdentifierAndLinkNameList_member})
-var sObjectIdentifierAndLinkNameTuple = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectIdentifierAndLinkNameTuple, Members: &mObjectIdentifierAndLinkNameTuple, Type: smithy.ShapeTypeStructure, Ext: &eObjectIdentifierAndLinkNameTuple})
-var sObjectIdentifierAndLinkNameTuple_ObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eObjectIdentifierAndLinkNameTuple_ObjectIdentifier})
-var sObjectIdentifierAndLinkNameTuple_LinkName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkName", ID: &i_LinkName, Type: smithy.ShapeTypeString, Ext: &eObjectIdentifierAndLinkNameTuple_LinkName})
-var s_ObjectIdentifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectIdentifierList, Members: &m_ObjectIdentifierList, Type: smithy.ShapeTypeList, Ext: &e_ObjectIdentifierList})
-var s_ObjectIdentifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ObjectIdentifierList_member})
-var s_ObjectIdentifierToLinkNameMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectIdentifierToLinkNameMap, Members: &m_ObjectIdentifierToLinkNameMap, Type: smithy.ShapeTypeMap, Ext: &e_ObjectIdentifierToLinkNameMap})
-var s_ObjectIdentifierToLinkNameMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ObjectIdentifierToLinkNameMap_key})
-var s_ObjectIdentifierToLinkNameMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_LinkName, Type: smithy.ShapeTypeString, Ext: &e_ObjectIdentifierToLinkNameMap_value})
-var sObjectNotDetachedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectNotDetachedException, Members: &mObjectNotDetachedException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eObjectNotDetachedException})
-var sObjectNotDetachedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eObjectNotDetachedException_Message})
-var sObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eObjectReference})
-var sObjectReference_Selector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Selector", ID: &i_SelectorObjectReference, Type: smithy.ShapeTypeString, Ext: &eObjectReference_Selector})
-var sObjectType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectType, Members: &mObjectType, Type: smithy.ShapeTypeEnum, Ext: &eObjectType})
-var sObjectType_NODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectType_NODE})
-var sObjectType_LEAF_NODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LEAF_NODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectType_LEAF_NODE})
-var sObjectType_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectType_POLICY})
-var sObjectType_INDEX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INDEX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectType_INDEX})
-var s_PathString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PathString, Type: smithy.ShapeTypeString, Ext: &e_PathString})
-var sPathToObjectIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPathToObjectIdentifiers, Members: &mPathToObjectIdentifiers, Type: smithy.ShapeTypeStructure, Ext: &ePathToObjectIdentifiers})
-var sPathToObjectIdentifiers_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i_PathString, Type: smithy.ShapeTypeString, Ext: &ePathToObjectIdentifiers_Path})
-var sPathToObjectIdentifiers_ObjectIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifiers", ID: &i_ObjectIdentifierList, Members: &m_ObjectIdentifierList, Type: smithy.ShapeTypeList, Ext: &ePathToObjectIdentifiers_ObjectIdentifiers})
-var s_PathToObjectIdentifiersList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PathToObjectIdentifiersList, Members: &m_PathToObjectIdentifiersList, Type: smithy.ShapeTypeList, Ext: &e_PathToObjectIdentifiersList})
-var s_PathToObjectIdentifiersList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPathToObjectIdentifiers, Members: &mPathToObjectIdentifiers, Type: smithy.ShapeTypeStructure, Ext: &e_PathToObjectIdentifiersList_member})
-var sPolicyAttachment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyAttachment, Members: &mPolicyAttachment, Type: smithy.ShapeTypeStructure, Ext: &ePolicyAttachment})
-var sPolicyAttachment_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyId", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &ePolicyAttachment_PolicyId})
-var sPolicyAttachment_ObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &ePolicyAttachment_ObjectIdentifier})
-var sPolicyAttachment_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &i_PolicyType, Type: smithy.ShapeTypeString, Ext: &ePolicyAttachment_PolicyType})
-var s_PolicyAttachmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyAttachmentList, Members: &m_PolicyAttachmentList, Type: smithy.ShapeTypeList, Ext: &e_PolicyAttachmentList})
-var s_PolicyAttachmentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyAttachment, Members: &mPolicyAttachment, Type: smithy.ShapeTypeStructure, Ext: &e_PolicyAttachmentList_member})
-var sPolicyToPath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyToPath, Members: &mPolicyToPath, Type: smithy.ShapeTypeStructure, Ext: &ePolicyToPath})
-var sPolicyToPath_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i_PathString, Type: smithy.ShapeTypeString, Ext: &ePolicyToPath_Path})
-var sPolicyToPath_Policies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policies", ID: &i_PolicyAttachmentList, Members: &m_PolicyAttachmentList, Type: smithy.ShapeTypeList, Ext: &ePolicyToPath_Policies})
-var s_PolicyToPathList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyToPathList, Members: &m_PolicyToPathList, Type: smithy.ShapeTypeList, Ext: &e_PolicyToPathList})
-var s_PolicyToPathList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyToPath, Members: &mPolicyToPath, Type: smithy.ShapeTypeStructure, Ext: &e_PolicyToPathList_member})
-var s_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyType, Type: smithy.ShapeTypeString, Ext: &e_PolicyType})
-var sRangeMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRangeMode, Members: &mRangeMode, Type: smithy.ShapeTypeEnum, Ext: &eRangeMode})
-var sRangeMode_FIRST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIRST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRangeMode_FIRST})
-var sRangeMode_LAST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRangeMode_LAST})
-var sRangeMode_LAST_BEFORE_MISSING_VALUES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAST_BEFORE_MISSING_VALUES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRangeMode_LAST_BEFORE_MISSING_VALUES})
-var sRangeMode_INCLUSIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCLUSIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRangeMode_INCLUSIVE})
-var sRangeMode_EXCLUSIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXCLUSIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRangeMode_EXCLUSIVE})
-var sRequiredAttributeBehavior = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequiredAttributeBehavior, Members: &mRequiredAttributeBehavior, Type: smithy.ShapeTypeEnum, Ext: &eRequiredAttributeBehavior})
-var sRequiredAttributeBehavior_REQUIRED_ALWAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRED_ALWAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredAttributeBehavior_REQUIRED_ALWAYS})
-var sRequiredAttributeBehavior_NOT_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequiredAttributeBehavior_NOT_REQUIRED})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t70, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sRetryableConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryableConflictException, Members: &mRetryableConflictException, Traits: &t71, Type: smithy.ShapeTypeStructure, Ext: &eRetryableConflictException})
-var sRetryableConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eRetryableConflictException_Message})
-var sRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeStructure, Ext: &eRule})
-var sRule_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iRuleType, Members: &mRuleType, Type: smithy.ShapeTypeEnum, Ext: &eRule_Type})
-var sRule_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &i_RuleParameterMap, Members: &m_RuleParameterMap, Type: smithy.ShapeTypeMap, Ext: &eRule_Parameters})
-var s_RuleKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleKey, Type: smithy.ShapeTypeString, Ext: &e_RuleKey})
-var s_RuleMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleMap, Members: &m_RuleMap, Type: smithy.ShapeTypeMap, Ext: &e_RuleMap})
-var s_RuleMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_RuleKey, Type: smithy.ShapeTypeString, Ext: &e_RuleMap_key})
-var s_RuleMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeStructure, Ext: &e_RuleMap_value})
-var s_RuleParameterKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleParameterKey, Type: smithy.ShapeTypeString, Ext: &e_RuleParameterKey})
-var s_RuleParameterMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleParameterMap, Members: &m_RuleParameterMap, Type: smithy.ShapeTypeMap, Ext: &e_RuleParameterMap})
-var s_RuleParameterMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_RuleParameterKey, Type: smithy.ShapeTypeString, Ext: &e_RuleParameterMap_key})
-var s_RuleParameterMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_RuleParameterValue, Type: smithy.ShapeTypeString, Ext: &e_RuleParameterMap_value})
-var s_RuleParameterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleParameterValue, Type: smithy.ShapeTypeString, Ext: &e_RuleParameterValue})
-var sRuleType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleType, Members: &mRuleType, Type: smithy.ShapeTypeEnum, Ext: &eRuleType})
-var sRuleType_BINARY_LENGTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BINARY_LENGTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleType_BINARY_LENGTH})
-var sRuleType_NUMBER_COMPARISON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NUMBER_COMPARISON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleType_NUMBER_COMPARISON})
-var sRuleType_STRING_FROM_SET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STRING_FROM_SET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleType_STRING_FROM_SET})
-var sRuleType_STRING_LENGTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STRING_LENGTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleType_STRING_LENGTH})
-var sSchemaAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaAlreadyExistsException, Members: &mSchemaAlreadyExistsException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAlreadyExistsException})
-var sSchemaAlreadyExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eSchemaAlreadyExistsException_Message})
-var sSchemaAlreadyPublishedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaAlreadyPublishedException, Members: &mSchemaAlreadyPublishedException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAlreadyPublishedException})
-var sSchemaAlreadyPublishedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eSchemaAlreadyPublishedException_Message})
-var sSchemaFacet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaFacet, Members: &mSchemaFacet, Type: smithy.ShapeTypeStructure, Ext: &eSchemaFacet})
-var sSchemaFacet_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSchemaFacet_SchemaArn})
-var sSchemaFacet_FacetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetName", ID: &i_FacetName, Type: smithy.ShapeTypeString, Ext: &eSchemaFacet_FacetName})
-var s_SchemaFacetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaFacetList, Members: &m_SchemaFacetList, Type: smithy.ShapeTypeList, Ext: &e_SchemaFacetList})
-var s_SchemaFacetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSchemaFacet, Members: &mSchemaFacet, Type: smithy.ShapeTypeStructure, Ext: &e_SchemaFacetList_member})
-var s_SchemaJsonDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaJsonDocument, Type: smithy.ShapeTypeString, Ext: &e_SchemaJsonDocument})
-var s_SchemaName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaName, Type: smithy.ShapeTypeString, Ext: &e_SchemaName})
-var s_SelectorObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SelectorObjectReference, Type: smithy.ShapeTypeString, Ext: &e_SelectorObjectReference})
-var sStillContainsLinksException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStillContainsLinksException, Members: &mStillContainsLinksException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eStillContainsLinksException})
-var sStillContainsLinksException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eStillContainsLinksException_Message})
-var s_StringAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringAttributeValue, Type: smithy.ShapeTypeString, Ext: &e_StringAttributeValue})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagsNumberResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagsNumberResults, Type: smithy.ShapeTypeInteger, Ext: &e_TagsNumberResults})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTypedAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTypedAttributeValue, Members: &mTypedAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eTypedAttributeValue})
-var sTypedAttributeValue_StringValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StringValue", ID: &i_StringAttributeValue, Type: smithy.ShapeTypeString, Ext: &eTypedAttributeValue_StringValue})
-var sTypedAttributeValue_BinaryValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BinaryValue", ID: &i_BinaryAttributeValue, Type: smithy.ShapeTypeBlob, Ext: &eTypedAttributeValue_BinaryValue})
-var sTypedAttributeValue_BooleanValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BooleanValue", ID: &i_BooleanAttributeValue, Type: smithy.ShapeTypeBoolean, Ext: &eTypedAttributeValue_BooleanValue})
-var sTypedAttributeValue_NumberValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberValue", ID: &i_NumberAttributeValue, Type: smithy.ShapeTypeString, Ext: &eTypedAttributeValue_NumberValue})
-var sTypedAttributeValue_DatetimeValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatetimeValue", ID: &i_DatetimeAttributeValue, Type: smithy.ShapeTypeTimestamp, Ext: &eTypedAttributeValue_DatetimeValue})
-var sTypedAttributeValueRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTypedAttributeValueRange, Members: &mTypedAttributeValueRange, Type: smithy.ShapeTypeStructure, Ext: &eTypedAttributeValueRange})
-var sTypedAttributeValueRange_StartMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartMode", ID: &iRangeMode, Members: &mRangeMode, Type: smithy.ShapeTypeEnum, Ext: &eTypedAttributeValueRange_StartMode})
-var sTypedAttributeValueRange_StartValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartValue", ID: &iTypedAttributeValue, Members: &mTypedAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eTypedAttributeValueRange_StartValue})
-var sTypedAttributeValueRange_EndMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndMode", ID: &iRangeMode, Members: &mRangeMode, Type: smithy.ShapeTypeEnum, Ext: &eTypedAttributeValueRange_EndMode})
-var sTypedAttributeValueRange_EndValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndValue", ID: &iTypedAttributeValue, Members: &mTypedAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eTypedAttributeValueRange_EndValue})
-var sTypedLinkAttributeDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTypedLinkAttributeDefinition, Members: &mTypedLinkAttributeDefinition, Type: smithy.ShapeTypeStructure, Ext: &eTypedLinkAttributeDefinition})
-var sTypedLinkAttributeDefinition_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &eTypedLinkAttributeDefinition_Name})
-var sTypedLinkAttributeDefinition_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iFacetAttributeType, Members: &mFacetAttributeType, Type: smithy.ShapeTypeEnum, Ext: &eTypedLinkAttributeDefinition_Type})
-var sTypedLinkAttributeDefinition_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultValue", ID: &iTypedAttributeValue, Members: &mTypedAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eTypedLinkAttributeDefinition_DefaultValue})
-var sTypedLinkAttributeDefinition_IsImmutable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsImmutable", ID: &i_Bool, Type: smithy.ShapeTypeBoolean, Ext: &eTypedLinkAttributeDefinition_IsImmutable})
-var sTypedLinkAttributeDefinition_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_RuleMap, Members: &m_RuleMap, Type: smithy.ShapeTypeMap, Ext: &eTypedLinkAttributeDefinition_Rules})
-var sTypedLinkAttributeDefinition_RequiredBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequiredBehavior", ID: &iRequiredAttributeBehavior, Members: &mRequiredAttributeBehavior, Type: smithy.ShapeTypeEnum, Ext: &eTypedLinkAttributeDefinition_RequiredBehavior})
-var s_TypedLinkAttributeDefinitionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TypedLinkAttributeDefinitionList, Members: &m_TypedLinkAttributeDefinitionList, Type: smithy.ShapeTypeList, Ext: &e_TypedLinkAttributeDefinitionList})
-var s_TypedLinkAttributeDefinitionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTypedLinkAttributeDefinition, Members: &mTypedLinkAttributeDefinition, Type: smithy.ShapeTypeStructure, Ext: &e_TypedLinkAttributeDefinitionList_member})
-var sTypedLinkAttributeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTypedLinkAttributeRange, Members: &mTypedLinkAttributeRange, Type: smithy.ShapeTypeStructure, Ext: &eTypedLinkAttributeRange})
-var sTypedLinkAttributeRange_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeName", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &eTypedLinkAttributeRange_AttributeName})
-var sTypedLinkAttributeRange_Range = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Range", ID: &iTypedAttributeValueRange, Members: &mTypedAttributeValueRange, Type: smithy.ShapeTypeStructure, Ext: &eTypedLinkAttributeRange_Range})
-var s_TypedLinkAttributeRangeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TypedLinkAttributeRangeList, Members: &m_TypedLinkAttributeRangeList, Type: smithy.ShapeTypeList, Ext: &e_TypedLinkAttributeRangeList})
-var s_TypedLinkAttributeRangeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTypedLinkAttributeRange, Members: &mTypedLinkAttributeRange, Type: smithy.ShapeTypeStructure, Ext: &e_TypedLinkAttributeRangeList_member})
-var sTypedLinkFacet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTypedLinkFacet, Members: &mTypedLinkFacet, Type: smithy.ShapeTypeStructure, Ext: &eTypedLinkFacet})
-var sTypedLinkFacet_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TypedLinkName, Type: smithy.ShapeTypeString, Ext: &eTypedLinkFacet_Name})
-var sTypedLinkFacet_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_TypedLinkAttributeDefinitionList, Members: &m_TypedLinkAttributeDefinitionList, Type: smithy.ShapeTypeList, Ext: &eTypedLinkFacet_Attributes})
-var sTypedLinkFacet_IdentityAttributeOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityAttributeOrder", ID: &i_AttributeNameList, Members: &m_AttributeNameList, Type: smithy.ShapeTypeList, Ext: &eTypedLinkFacet_IdentityAttributeOrder})
-var sTypedLinkFacetAttributeUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTypedLinkFacetAttributeUpdate, Members: &mTypedLinkFacetAttributeUpdate, Type: smithy.ShapeTypeStructure, Ext: &eTypedLinkFacetAttributeUpdate})
-var sTypedLinkFacetAttributeUpdate_Attribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attribute", ID: &iTypedLinkAttributeDefinition, Members: &mTypedLinkAttributeDefinition, Type: smithy.ShapeTypeStructure, Ext: &eTypedLinkFacetAttributeUpdate_Attribute})
-var sTypedLinkFacetAttributeUpdate_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iUpdateActionType, Members: &mUpdateActionType, Type: smithy.ShapeTypeEnum, Ext: &eTypedLinkFacetAttributeUpdate_Action})
-var s_TypedLinkFacetAttributeUpdateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TypedLinkFacetAttributeUpdateList, Members: &m_TypedLinkFacetAttributeUpdateList, Type: smithy.ShapeTypeList, Ext: &e_TypedLinkFacetAttributeUpdateList})
-var s_TypedLinkFacetAttributeUpdateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTypedLinkFacetAttributeUpdate, Members: &mTypedLinkFacetAttributeUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_TypedLinkFacetAttributeUpdateList_member})
-var s_TypedLinkName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TypedLinkName, Type: smithy.ShapeTypeString, Ext: &e_TypedLinkName})
-var s_TypedLinkNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TypedLinkNameList, Members: &m_TypedLinkNameList, Type: smithy.ShapeTypeList, Ext: &e_TypedLinkNameList})
-var s_TypedLinkNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TypedLinkName, Type: smithy.ShapeTypeString, Ext: &e_TypedLinkNameList_member})
-var sTypedLinkSchemaAndFacetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTypedLinkSchemaAndFacetName, Members: &mTypedLinkSchemaAndFacetName, Type: smithy.ShapeTypeStructure, Ext: &eTypedLinkSchemaAndFacetName})
-var sTypedLinkSchemaAndFacetName_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTypedLinkSchemaAndFacetName_SchemaArn})
-var sTypedLinkSchemaAndFacetName_TypedLinkName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypedLinkName", ID: &i_TypedLinkName, Type: smithy.ShapeTypeString, Ext: &eTypedLinkSchemaAndFacetName_TypedLinkName})
-var sTypedLinkSpecifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTypedLinkSpecifier, Members: &mTypedLinkSpecifier, Type: smithy.ShapeTypeStructure, Ext: &eTypedLinkSpecifier})
-var sTypedLinkSpecifier_TypedLinkFacet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypedLinkFacet", ID: &iTypedLinkSchemaAndFacetName, Members: &mTypedLinkSchemaAndFacetName, Type: smithy.ShapeTypeStructure, Ext: &eTypedLinkSpecifier_TypedLinkFacet})
-var sTypedLinkSpecifier_SourceObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eTypedLinkSpecifier_SourceObjectReference})
-var sTypedLinkSpecifier_TargetObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eTypedLinkSpecifier_TargetObjectReference})
-var sTypedLinkSpecifier_IdentityAttributeValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityAttributeValues", ID: &i_AttributeNameAndValueList, Members: &m_AttributeNameAndValueList, Type: smithy.ShapeTypeList, Ext: &eTypedLinkSpecifier_IdentityAttributeValues})
-var s_TypedLinkSpecifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TypedLinkSpecifierList, Members: &m_TypedLinkSpecifierList, Type: smithy.ShapeTypeList, Ext: &e_TypedLinkSpecifierList})
-var s_TypedLinkSpecifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTypedLinkSpecifier, Members: &mTypedLinkSpecifier, Type: smithy.ShapeTypeStructure, Ext: &e_TypedLinkSpecifierList_member})
-var sUnsupportedIndexTypeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedIndexTypeException, Members: &mUnsupportedIndexTypeException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedIndexTypeException})
-var sUnsupportedIndexTypeException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eUnsupportedIndexTypeException_Message})
-var sUpdateActionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateActionType, Members: &mUpdateActionType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateActionType})
-var sUpdateActionType_CREATE_OR_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_OR_UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateActionType_CREATE_OR_UPDATE})
-var sUpdateActionType_DELETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateActionType_DELETE})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var s_Version = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &e_Version})
-var sAddFacetToObjectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddFacetToObjectRequest, Members: &mAddFacetToObjectRequest, Type: smithy.ShapeTypeStructure, Ext: &eAddFacetToObjectRequest})
-var sAddFacetToObjectRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eAddFacetToObjectRequest_DirectoryArn})
-var sAddFacetToObjectRequest_SchemaFacet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaFacet", ID: &iSchemaFacet, Members: &mSchemaFacet, Type: smithy.ShapeTypeStructure, Ext: &eAddFacetToObjectRequest_SchemaFacet})
-var sAddFacetToObjectRequest_ObjectAttributeList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectAttributeList", ID: &i_AttributeKeyAndValueList, Members: &m_AttributeKeyAndValueList, Type: smithy.ShapeTypeList, Ext: &eAddFacetToObjectRequest_ObjectAttributeList})
-var sAddFacetToObjectRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eAddFacetToObjectRequest_ObjectReference})
-var sAddFacetToObjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddFacetToObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eAddFacetToObjectResponse})
-var sApplySchemaRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplySchemaRequest, Members: &mApplySchemaRequest, Type: smithy.ShapeTypeStructure, Ext: &eApplySchemaRequest})
-var sApplySchemaRequest_PublishedSchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublishedSchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eApplySchemaRequest_PublishedSchemaArn})
-var sApplySchemaRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eApplySchemaRequest_DirectoryArn})
-var sApplySchemaResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplySchemaResponse, Members: &mApplySchemaResponse, Type: smithy.ShapeTypeStructure, Ext: &eApplySchemaResponse})
-var sApplySchemaResponse_AppliedSchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppliedSchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eApplySchemaResponse_AppliedSchemaArn})
-var sApplySchemaResponse_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eApplySchemaResponse_DirectoryArn})
-var sAttachObjectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachObjectRequest, Members: &mAttachObjectRequest, Type: smithy.ShapeTypeStructure, Ext: &eAttachObjectRequest})
-var sAttachObjectRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eAttachObjectRequest_DirectoryArn})
-var sAttachObjectRequest_ParentReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eAttachObjectRequest_ParentReference})
-var sAttachObjectRequest_ChildReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eAttachObjectRequest_ChildReference})
-var sAttachObjectRequest_LinkName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkName", ID: &i_LinkName, Type: smithy.ShapeTypeString, Ext: &eAttachObjectRequest_LinkName})
-var sAttachObjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachObjectResponse, Members: &mAttachObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eAttachObjectResponse})
-var sAttachObjectResponse_AttachedObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachedObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eAttachObjectResponse_AttachedObjectIdentifier})
-var sAttachPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachPolicyRequest, Members: &mAttachPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eAttachPolicyRequest})
-var sAttachPolicyRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eAttachPolicyRequest_DirectoryArn})
-var sAttachPolicyRequest_PolicyReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eAttachPolicyRequest_PolicyReference})
-var sAttachPolicyRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eAttachPolicyRequest_ObjectReference})
-var sAttachPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eAttachPolicyResponse})
-var sAttachToIndexRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachToIndexRequest, Members: &mAttachToIndexRequest, Type: smithy.ShapeTypeStructure, Ext: &eAttachToIndexRequest})
-var sAttachToIndexRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eAttachToIndexRequest_DirectoryArn})
-var sAttachToIndexRequest_IndexReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eAttachToIndexRequest_IndexReference})
-var sAttachToIndexRequest_TargetReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eAttachToIndexRequest_TargetReference})
-var sAttachToIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachToIndexResponse, Members: &mAttachToIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eAttachToIndexResponse})
-var sAttachToIndexResponse_AttachedObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachedObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eAttachToIndexResponse_AttachedObjectIdentifier})
-var sAttachTypedLinkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachTypedLinkRequest, Members: &mAttachTypedLinkRequest, Type: smithy.ShapeTypeStructure, Ext: &eAttachTypedLinkRequest})
-var sAttachTypedLinkRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eAttachTypedLinkRequest_DirectoryArn})
-var sAttachTypedLinkRequest_SourceObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eAttachTypedLinkRequest_SourceObjectReference})
-var sAttachTypedLinkRequest_TargetObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eAttachTypedLinkRequest_TargetObjectReference})
-var sAttachTypedLinkRequest_TypedLinkFacet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypedLinkFacet", ID: &iTypedLinkSchemaAndFacetName, Members: &mTypedLinkSchemaAndFacetName, Type: smithy.ShapeTypeStructure, Ext: &eAttachTypedLinkRequest_TypedLinkFacet})
-var sAttachTypedLinkRequest_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_AttributeNameAndValueList, Members: &m_AttributeNameAndValueList, Type: smithy.ShapeTypeList, Ext: &eAttachTypedLinkRequest_Attributes})
-var sAttachTypedLinkResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachTypedLinkResponse, Members: &mAttachTypedLinkResponse, Type: smithy.ShapeTypeStructure, Ext: &eAttachTypedLinkResponse})
-var sAttachTypedLinkResponse_TypedLinkSpecifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypedLinkSpecifier", ID: &iTypedLinkSpecifier, Members: &mTypedLinkSpecifier, Type: smithy.ShapeTypeStructure, Ext: &eAttachTypedLinkResponse_TypedLinkSpecifier})
-var sBatchReadRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchReadRequest, Members: &mBatchReadRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadRequest})
-var sBatchReadRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eBatchReadRequest_DirectoryArn})
-var sBatchReadRequest_Operations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operations", ID: &i_BatchReadOperationList, Members: &m_BatchReadOperationList, Type: smithy.ShapeTypeList, Ext: &eBatchReadRequest_Operations})
-var sBatchReadRequest_ConsistencyLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsistencyLevel", ID: &iConsistencyLevel, Members: &mConsistencyLevel, Traits: &t73, Type: smithy.ShapeTypeEnum, Ext: &eBatchReadRequest_ConsistencyLevel})
-var sBatchReadResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchReadResponse, Members: &mBatchReadResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchReadResponse})
-var sBatchReadResponse_Responses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Responses", ID: &i_BatchReadOperationResponseList, Members: &m_BatchReadOperationResponseList, Type: smithy.ShapeTypeList, Ext: &eBatchReadResponse_Responses})
-var sBatchWriteRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchWriteRequest, Members: &mBatchWriteRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteRequest})
-var sBatchWriteRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eBatchWriteRequest_DirectoryArn})
-var sBatchWriteRequest_Operations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operations", ID: &i_BatchWriteOperationList, Members: &m_BatchWriteOperationList, Type: smithy.ShapeTypeList, Ext: &eBatchWriteRequest_Operations})
-var sBatchWriteResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchWriteResponse, Members: &mBatchWriteResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchWriteResponse})
-var sBatchWriteResponse_Responses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Responses", ID: &i_BatchWriteOperationResponseList, Members: &m_BatchWriteOperationResponseList, Type: smithy.ShapeTypeList, Ext: &eBatchWriteResponse_Responses})
-var sCreateDirectoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDirectoryRequest, Members: &mCreateDirectoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDirectoryRequest})
-var sCreateDirectoryRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DirectoryName, Type: smithy.ShapeTypeString, Ext: &eCreateDirectoryRequest_Name})
-var sCreateDirectoryRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eCreateDirectoryRequest_SchemaArn})
-var sCreateDirectoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDirectoryResponse, Members: &mCreateDirectoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDirectoryResponse})
-var sCreateDirectoryResponse_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_DirectoryArn, Type: smithy.ShapeTypeString, Ext: &eCreateDirectoryResponse_DirectoryArn})
-var sCreateDirectoryResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_DirectoryName, Type: smithy.ShapeTypeString, Ext: &eCreateDirectoryResponse_Name})
-var sCreateDirectoryResponse_ObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateDirectoryResponse_ObjectIdentifier})
-var sCreateDirectoryResponse_AppliedSchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppliedSchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDirectoryResponse_AppliedSchemaArn})
-var sCreateFacetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFacetRequest, Members: &mCreateFacetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateFacetRequest})
-var sCreateFacetRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eCreateFacetRequest_SchemaArn})
-var sCreateFacetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_FacetName, Type: smithy.ShapeTypeString, Ext: &eCreateFacetRequest_Name})
-var sCreateFacetRequest_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_FacetAttributeList, Members: &m_FacetAttributeList, Type: smithy.ShapeTypeList, Ext: &eCreateFacetRequest_Attributes})
-var sCreateFacetRequest_ObjectType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectType", ID: &iObjectType, Members: &mObjectType, Type: smithy.ShapeTypeEnum, Ext: &eCreateFacetRequest_ObjectType})
-var sCreateFacetRequest_FacetStyle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetStyle", ID: &iFacetStyle, Members: &mFacetStyle, Type: smithy.ShapeTypeEnum, Ext: &eCreateFacetRequest_FacetStyle})
-var sCreateFacetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFacetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateFacetResponse})
-var sCreateIndexRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIndexRequest, Members: &mCreateIndexRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateIndexRequest})
-var sCreateIndexRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eCreateIndexRequest_DirectoryArn})
-var sCreateIndexRequest_OrderedIndexedAttributeList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrderedIndexedAttributeList", ID: &i_AttributeKeyList, Members: &m_AttributeKeyList, Type: smithy.ShapeTypeList, Ext: &eCreateIndexRequest_OrderedIndexedAttributeList})
-var sCreateIndexRequest_IsUnique = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsUnique", ID: &i_Bool, Type: smithy.ShapeTypeBoolean, Ext: &eCreateIndexRequest_IsUnique})
-var sCreateIndexRequest_ParentReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eCreateIndexRequest_ParentReference})
-var sCreateIndexRequest_LinkName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkName", ID: &i_LinkName, Type: smithy.ShapeTypeString, Ext: &eCreateIndexRequest_LinkName})
-var sCreateIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIndexResponse, Members: &mCreateIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateIndexResponse})
-var sCreateIndexResponse_ObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateIndexResponse_ObjectIdentifier})
-var sCreateObjectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateObjectRequest, Members: &mCreateObjectRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateObjectRequest})
-var sCreateObjectRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eCreateObjectRequest_DirectoryArn})
-var sCreateObjectRequest_SchemaFacets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaFacets", ID: &i_SchemaFacetList, Members: &m_SchemaFacetList, Type: smithy.ShapeTypeList, Ext: &eCreateObjectRequest_SchemaFacets})
-var sCreateObjectRequest_ObjectAttributeList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectAttributeList", ID: &i_AttributeKeyAndValueList, Members: &m_AttributeKeyAndValueList, Type: smithy.ShapeTypeList, Ext: &eCreateObjectRequest_ObjectAttributeList})
-var sCreateObjectRequest_ParentReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eCreateObjectRequest_ParentReference})
-var sCreateObjectRequest_LinkName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkName", ID: &i_LinkName, Type: smithy.ShapeTypeString, Ext: &eCreateObjectRequest_LinkName})
-var sCreateObjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateObjectResponse, Members: &mCreateObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateObjectResponse})
-var sCreateObjectResponse_ObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateObjectResponse_ObjectIdentifier})
-var sCreateSchemaRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSchemaRequest, Members: &mCreateSchemaRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSchemaRequest})
-var sCreateSchemaRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SchemaName, Type: smithy.ShapeTypeString, Ext: &eCreateSchemaRequest_Name})
-var sCreateSchemaResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSchemaResponse, Members: &mCreateSchemaResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSchemaResponse})
-var sCreateSchemaResponse_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateSchemaResponse_SchemaArn})
-var sCreateTypedLinkFacetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTypedLinkFacetRequest, Members: &mCreateTypedLinkFacetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateTypedLinkFacetRequest})
-var sCreateTypedLinkFacetRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eCreateTypedLinkFacetRequest_SchemaArn})
-var sCreateTypedLinkFacetRequest_Facet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Facet", ID: &iTypedLinkFacet, Members: &mTypedLinkFacet, Type: smithy.ShapeTypeStructure, Ext: &eCreateTypedLinkFacetRequest_Facet})
-var sCreateTypedLinkFacetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTypedLinkFacetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateTypedLinkFacetResponse})
-var sDeleteDirectoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDirectoryRequest, Members: &mDeleteDirectoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDirectoryRequest})
-var sDeleteDirectoryRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eDeleteDirectoryRequest_DirectoryArn})
-var sDeleteDirectoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDirectoryResponse, Members: &mDeleteDirectoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDirectoryResponse})
-var sDeleteDirectoryResponse_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteDirectoryResponse_DirectoryArn})
-var sDeleteFacetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFacetRequest, Members: &mDeleteFacetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFacetRequest})
-var sDeleteFacetRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eDeleteFacetRequest_SchemaArn})
-var sDeleteFacetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_FacetName, Type: smithy.ShapeTypeString, Ext: &eDeleteFacetRequest_Name})
-var sDeleteFacetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFacetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFacetResponse})
-var sDeleteObjectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteObjectRequest, Members: &mDeleteObjectRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteObjectRequest})
-var sDeleteObjectRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eDeleteObjectRequest_DirectoryArn})
-var sDeleteObjectRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eDeleteObjectRequest_ObjectReference})
-var sDeleteObjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteObjectResponse})
-var sDeleteSchemaRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSchemaRequest, Members: &mDeleteSchemaRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSchemaRequest})
-var sDeleteSchemaRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eDeleteSchemaRequest_SchemaArn})
-var sDeleteSchemaResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSchemaResponse, Members: &mDeleteSchemaResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSchemaResponse})
-var sDeleteSchemaResponse_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteSchemaResponse_SchemaArn})
-var sDeleteTypedLinkFacetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTypedLinkFacetRequest, Members: &mDeleteTypedLinkFacetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTypedLinkFacetRequest})
-var sDeleteTypedLinkFacetRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eDeleteTypedLinkFacetRequest_SchemaArn})
-var sDeleteTypedLinkFacetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TypedLinkName, Type: smithy.ShapeTypeString, Ext: &eDeleteTypedLinkFacetRequest_Name})
-var sDeleteTypedLinkFacetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTypedLinkFacetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTypedLinkFacetResponse})
-var sDetachFromIndexRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachFromIndexRequest, Members: &mDetachFromIndexRequest, Type: smithy.ShapeTypeStructure, Ext: &eDetachFromIndexRequest})
-var sDetachFromIndexRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eDetachFromIndexRequest_DirectoryArn})
-var sDetachFromIndexRequest_IndexReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eDetachFromIndexRequest_IndexReference})
-var sDetachFromIndexRequest_TargetReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eDetachFromIndexRequest_TargetReference})
-var sDetachFromIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachFromIndexResponse, Members: &mDetachFromIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eDetachFromIndexResponse})
-var sDetachFromIndexResponse_DetachedObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetachedObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eDetachFromIndexResponse_DetachedObjectIdentifier})
-var sDetachObjectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachObjectRequest, Members: &mDetachObjectRequest, Type: smithy.ShapeTypeStructure, Ext: &eDetachObjectRequest})
-var sDetachObjectRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eDetachObjectRequest_DirectoryArn})
-var sDetachObjectRequest_ParentReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eDetachObjectRequest_ParentReference})
-var sDetachObjectRequest_LinkName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkName", ID: &i_LinkName, Type: smithy.ShapeTypeString, Ext: &eDetachObjectRequest_LinkName})
-var sDetachObjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachObjectResponse, Members: &mDetachObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eDetachObjectResponse})
-var sDetachObjectResponse_DetachedObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetachedObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eDetachObjectResponse_DetachedObjectIdentifier})
-var sDetachPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachPolicyRequest, Members: &mDetachPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDetachPolicyRequest})
-var sDetachPolicyRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eDetachPolicyRequest_DirectoryArn})
-var sDetachPolicyRequest_PolicyReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eDetachPolicyRequest_PolicyReference})
-var sDetachPolicyRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eDetachPolicyRequest_ObjectReference})
-var sDetachPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDetachPolicyResponse})
-var sDetachTypedLinkRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachTypedLinkRequest, Members: &mDetachTypedLinkRequest, Type: smithy.ShapeTypeStructure, Ext: &eDetachTypedLinkRequest})
-var sDetachTypedLinkRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eDetachTypedLinkRequest_DirectoryArn})
-var sDetachTypedLinkRequest_TypedLinkSpecifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypedLinkSpecifier", ID: &iTypedLinkSpecifier, Members: &mTypedLinkSpecifier, Type: smithy.ShapeTypeStructure, Ext: &eDetachTypedLinkRequest_TypedLinkSpecifier})
-var sDisableDirectoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableDirectoryRequest, Members: &mDisableDirectoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableDirectoryRequest})
-var sDisableDirectoryRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eDisableDirectoryRequest_DirectoryArn})
-var sDisableDirectoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableDirectoryResponse, Members: &mDisableDirectoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisableDirectoryResponse})
-var sDisableDirectoryResponse_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDisableDirectoryResponse_DirectoryArn})
-var sEnableDirectoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableDirectoryRequest, Members: &mEnableDirectoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableDirectoryRequest})
-var sEnableDirectoryRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eEnableDirectoryRequest_DirectoryArn})
-var sEnableDirectoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableDirectoryResponse, Members: &mEnableDirectoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eEnableDirectoryResponse})
-var sEnableDirectoryResponse_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnableDirectoryResponse_DirectoryArn})
-var sGetAppliedSchemaVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppliedSchemaVersionRequest, Members: &mGetAppliedSchemaVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAppliedSchemaVersionRequest})
-var sGetAppliedSchemaVersionRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetAppliedSchemaVersionRequest_SchemaArn})
-var sGetAppliedSchemaVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppliedSchemaVersionResponse, Members: &mGetAppliedSchemaVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAppliedSchemaVersionResponse})
-var sGetAppliedSchemaVersionResponse_AppliedSchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppliedSchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetAppliedSchemaVersionResponse_AppliedSchemaArn})
-var sGetDirectoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDirectoryRequest, Members: &mGetDirectoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDirectoryRequest})
-var sGetDirectoryRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_DirectoryArn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eGetDirectoryRequest_DirectoryArn})
-var sGetDirectoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDirectoryResponse, Members: &mGetDirectoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDirectoryResponse})
-var sGetDirectoryResponse_Directory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Directory", ID: &iDirectory, Members: &mDirectory, Type: smithy.ShapeTypeStructure, Ext: &eGetDirectoryResponse_Directory})
-var sGetFacetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFacetRequest, Members: &mGetFacetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFacetRequest})
-var sGetFacetRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eGetFacetRequest_SchemaArn})
-var sGetFacetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_FacetName, Type: smithy.ShapeTypeString, Ext: &eGetFacetRequest_Name})
-var sGetFacetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFacetResponse, Members: &mGetFacetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFacetResponse})
-var sGetFacetResponse_Facet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Facet", ID: &iFacet, Members: &mFacet, Type: smithy.ShapeTypeStructure, Ext: &eGetFacetResponse_Facet})
-var sGetLinkAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkAttributesRequest, Members: &mGetLinkAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkAttributesRequest})
-var sGetLinkAttributesRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eGetLinkAttributesRequest_DirectoryArn})
-var sGetLinkAttributesRequest_TypedLinkSpecifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypedLinkSpecifier", ID: &iTypedLinkSpecifier, Members: &mTypedLinkSpecifier, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkAttributesRequest_TypedLinkSpecifier})
-var sGetLinkAttributesRequest_AttributeNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeNames", ID: &i_AttributeNameList, Members: &m_AttributeNameList, Type: smithy.ShapeTypeList, Ext: &eGetLinkAttributesRequest_AttributeNames})
-var sGetLinkAttributesRequest_ConsistencyLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsistencyLevel", ID: &iConsistencyLevel, Members: &mConsistencyLevel, Type: smithy.ShapeTypeEnum, Ext: &eGetLinkAttributesRequest_ConsistencyLevel})
-var sGetLinkAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLinkAttributesResponse, Members: &mGetLinkAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetLinkAttributesResponse})
-var sGetLinkAttributesResponse_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_AttributeKeyAndValueList, Members: &m_AttributeKeyAndValueList, Type: smithy.ShapeTypeList, Ext: &eGetLinkAttributesResponse_Attributes})
-var sGetObjectAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetObjectAttributesRequest, Members: &mGetObjectAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetObjectAttributesRequest})
-var sGetObjectAttributesRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eGetObjectAttributesRequest_DirectoryArn})
-var sGetObjectAttributesRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eGetObjectAttributesRequest_ObjectReference})
-var sGetObjectAttributesRequest_ConsistencyLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsistencyLevel", ID: &iConsistencyLevel, Members: &mConsistencyLevel, Traits: &t73, Type: smithy.ShapeTypeEnum, Ext: &eGetObjectAttributesRequest_ConsistencyLevel})
-var sGetObjectAttributesRequest_SchemaFacet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaFacet", ID: &iSchemaFacet, Members: &mSchemaFacet, Type: smithy.ShapeTypeStructure, Ext: &eGetObjectAttributesRequest_SchemaFacet})
-var sGetObjectAttributesRequest_AttributeNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeNames", ID: &i_AttributeNameList, Members: &m_AttributeNameList, Type: smithy.ShapeTypeList, Ext: &eGetObjectAttributesRequest_AttributeNames})
-var sGetObjectAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetObjectAttributesResponse, Members: &mGetObjectAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetObjectAttributesResponse})
-var sGetObjectAttributesResponse_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_AttributeKeyAndValueList, Members: &m_AttributeKeyAndValueList, Type: smithy.ShapeTypeList, Ext: &eGetObjectAttributesResponse_Attributes})
-var sGetObjectInformationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetObjectInformationRequest, Members: &mGetObjectInformationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetObjectInformationRequest})
-var sGetObjectInformationRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eGetObjectInformationRequest_DirectoryArn})
-var sGetObjectInformationRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eGetObjectInformationRequest_ObjectReference})
-var sGetObjectInformationRequest_ConsistencyLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsistencyLevel", ID: &iConsistencyLevel, Members: &mConsistencyLevel, Traits: &t73, Type: smithy.ShapeTypeEnum, Ext: &eGetObjectInformationRequest_ConsistencyLevel})
-var sGetObjectInformationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetObjectInformationResponse, Members: &mGetObjectInformationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetObjectInformationResponse})
-var sGetObjectInformationResponse_SchemaFacets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaFacets", ID: &i_SchemaFacetList, Members: &m_SchemaFacetList, Type: smithy.ShapeTypeList, Ext: &eGetObjectInformationResponse_SchemaFacets})
-var sGetObjectInformationResponse_ObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetObjectInformationResponse_ObjectIdentifier})
-var sGetSchemaAsJsonRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSchemaAsJsonRequest, Members: &mGetSchemaAsJsonRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSchemaAsJsonRequest})
-var sGetSchemaAsJsonRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eGetSchemaAsJsonRequest_SchemaArn})
-var sGetSchemaAsJsonResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSchemaAsJsonResponse, Members: &mGetSchemaAsJsonResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSchemaAsJsonResponse})
-var sGetSchemaAsJsonResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SchemaName, Type: smithy.ShapeTypeString, Ext: &eGetSchemaAsJsonResponse_Name})
-var sGetSchemaAsJsonResponse_Document = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Document", ID: &i_SchemaJsonDocument, Type: smithy.ShapeTypeString, Ext: &eGetSchemaAsJsonResponse_Document})
-var sGetTypedLinkFacetInformationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTypedLinkFacetInformationRequest, Members: &mGetTypedLinkFacetInformationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTypedLinkFacetInformationRequest})
-var sGetTypedLinkFacetInformationRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eGetTypedLinkFacetInformationRequest_SchemaArn})
-var sGetTypedLinkFacetInformationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TypedLinkName, Type: smithy.ShapeTypeString, Ext: &eGetTypedLinkFacetInformationRequest_Name})
-var sGetTypedLinkFacetInformationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTypedLinkFacetInformationResponse, Members: &mGetTypedLinkFacetInformationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTypedLinkFacetInformationResponse})
-var sGetTypedLinkFacetInformationResponse_IdentityAttributeOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityAttributeOrder", ID: &i_AttributeNameList, Members: &m_AttributeNameList, Type: smithy.ShapeTypeList, Ext: &eGetTypedLinkFacetInformationResponse_IdentityAttributeOrder})
-var sListAppliedSchemaArnsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppliedSchemaArnsRequest, Members: &mListAppliedSchemaArnsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAppliedSchemaArnsRequest})
-var sListAppliedSchemaArnsRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListAppliedSchemaArnsRequest_DirectoryArn})
-var sListAppliedSchemaArnsRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListAppliedSchemaArnsRequest_SchemaArn})
-var sListAppliedSchemaArnsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAppliedSchemaArnsRequest_NextToken})
-var sListAppliedSchemaArnsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListAppliedSchemaArnsRequest_MaxResults})
-var sListAppliedSchemaArnsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppliedSchemaArnsResponse, Members: &mListAppliedSchemaArnsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAppliedSchemaArnsResponse})
-var sListAppliedSchemaArnsResponse_SchemaArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArns", ID: &i_Arns, Members: &m_Arns, Type: smithy.ShapeTypeList, Ext: &eListAppliedSchemaArnsResponse_SchemaArns})
-var sListAppliedSchemaArnsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAppliedSchemaArnsResponse_NextToken})
-var sListAttachedIndicesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAttachedIndicesRequest, Members: &mListAttachedIndicesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAttachedIndicesRequest})
-var sListAttachedIndicesRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eListAttachedIndicesRequest_DirectoryArn})
-var sListAttachedIndicesRequest_TargetReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eListAttachedIndicesRequest_TargetReference})
-var sListAttachedIndicesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAttachedIndicesRequest_NextToken})
-var sListAttachedIndicesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListAttachedIndicesRequest_MaxResults})
-var sListAttachedIndicesRequest_ConsistencyLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsistencyLevel", ID: &iConsistencyLevel, Members: &mConsistencyLevel, Traits: &t73, Type: smithy.ShapeTypeEnum, Ext: &eListAttachedIndicesRequest_ConsistencyLevel})
-var sListAttachedIndicesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAttachedIndicesResponse, Members: &mListAttachedIndicesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAttachedIndicesResponse})
-var sListAttachedIndicesResponse_IndexAttachments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexAttachments", ID: &i_IndexAttachmentList, Members: &m_IndexAttachmentList, Type: smithy.ShapeTypeList, Ext: &eListAttachedIndicesResponse_IndexAttachments})
-var sListAttachedIndicesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAttachedIndicesResponse_NextToken})
-var sListDevelopmentSchemaArnsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDevelopmentSchemaArnsRequest, Members: &mListDevelopmentSchemaArnsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDevelopmentSchemaArnsRequest})
-var sListDevelopmentSchemaArnsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDevelopmentSchemaArnsRequest_NextToken})
-var sListDevelopmentSchemaArnsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListDevelopmentSchemaArnsRequest_MaxResults})
-var sListDevelopmentSchemaArnsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDevelopmentSchemaArnsResponse, Members: &mListDevelopmentSchemaArnsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDevelopmentSchemaArnsResponse})
-var sListDevelopmentSchemaArnsResponse_SchemaArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArns", ID: &i_Arns, Members: &m_Arns, Type: smithy.ShapeTypeList, Ext: &eListDevelopmentSchemaArnsResponse_SchemaArns})
-var sListDevelopmentSchemaArnsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDevelopmentSchemaArnsResponse_NextToken})
-var sListDirectoriesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDirectoriesRequest, Members: &mListDirectoriesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDirectoriesRequest})
-var sListDirectoriesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDirectoriesRequest_NextToken})
-var sListDirectoriesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListDirectoriesRequest_MaxResults})
-var sListDirectoriesRequest_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iDirectoryState, Members: &mDirectoryState, Type: smithy.ShapeTypeEnum, Ext: &eListDirectoriesRequest_state})
-var sListDirectoriesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDirectoriesResponse, Members: &mListDirectoriesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDirectoriesResponse})
-var sListDirectoriesResponse_Directories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Directories", ID: &i_DirectoryList, Members: &m_DirectoryList, Type: smithy.ShapeTypeList, Ext: &eListDirectoriesResponse_Directories})
-var sListDirectoriesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDirectoriesResponse_NextToken})
-var sListFacetAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFacetAttributesRequest, Members: &mListFacetAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListFacetAttributesRequest})
-var sListFacetAttributesRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eListFacetAttributesRequest_SchemaArn})
-var sListFacetAttributesRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_FacetName, Type: smithy.ShapeTypeString, Ext: &eListFacetAttributesRequest_Name})
-var sListFacetAttributesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFacetAttributesRequest_NextToken})
-var sListFacetAttributesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListFacetAttributesRequest_MaxResults})
-var sListFacetAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFacetAttributesResponse, Members: &mListFacetAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListFacetAttributesResponse})
-var sListFacetAttributesResponse_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_FacetAttributeList, Members: &m_FacetAttributeList, Type: smithy.ShapeTypeList, Ext: &eListFacetAttributesResponse_Attributes})
-var sListFacetAttributesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFacetAttributesResponse_NextToken})
-var sListFacetNamesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFacetNamesRequest, Members: &mListFacetNamesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListFacetNamesRequest})
-var sListFacetNamesRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eListFacetNamesRequest_SchemaArn})
-var sListFacetNamesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFacetNamesRequest_NextToken})
-var sListFacetNamesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListFacetNamesRequest_MaxResults})
-var sListFacetNamesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFacetNamesResponse, Members: &mListFacetNamesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListFacetNamesResponse})
-var sListFacetNamesResponse_FacetNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetNames", ID: &i_FacetNameList, Members: &m_FacetNameList, Type: smithy.ShapeTypeList, Ext: &eListFacetNamesResponse_FacetNames})
-var sListFacetNamesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFacetNamesResponse_NextToken})
-var sListIncomingTypedLinksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIncomingTypedLinksRequest, Members: &mListIncomingTypedLinksRequest, Type: smithy.ShapeTypeStructure, Ext: &eListIncomingTypedLinksRequest})
-var sListIncomingTypedLinksRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eListIncomingTypedLinksRequest_DirectoryArn})
-var sListIncomingTypedLinksRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eListIncomingTypedLinksRequest_ObjectReference})
-var sListIncomingTypedLinksRequest_FilterAttributeRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterAttributeRanges", ID: &i_TypedLinkAttributeRangeList, Members: &m_TypedLinkAttributeRangeList, Type: smithy.ShapeTypeList, Ext: &eListIncomingTypedLinksRequest_FilterAttributeRanges})
-var sListIncomingTypedLinksRequest_FilterTypedLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterTypedLink", ID: &iTypedLinkSchemaAndFacetName, Members: &mTypedLinkSchemaAndFacetName, Type: smithy.ShapeTypeStructure, Ext: &eListIncomingTypedLinksRequest_FilterTypedLink})
-var sListIncomingTypedLinksRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListIncomingTypedLinksRequest_NextToken})
-var sListIncomingTypedLinksRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListIncomingTypedLinksRequest_MaxResults})
-var sListIncomingTypedLinksRequest_ConsistencyLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsistencyLevel", ID: &iConsistencyLevel, Members: &mConsistencyLevel, Type: smithy.ShapeTypeEnum, Ext: &eListIncomingTypedLinksRequest_ConsistencyLevel})
-var sListIncomingTypedLinksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIncomingTypedLinksResponse, Members: &mListIncomingTypedLinksResponse, Type: smithy.ShapeTypeStructure, Ext: &eListIncomingTypedLinksResponse})
-var sListIncomingTypedLinksResponse_LinkSpecifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkSpecifiers", ID: &i_TypedLinkSpecifierList, Members: &m_TypedLinkSpecifierList, Type: smithy.ShapeTypeList, Ext: &eListIncomingTypedLinksResponse_LinkSpecifiers})
-var sListIncomingTypedLinksResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListIncomingTypedLinksResponse_NextToken})
-var sListIndexRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIndexRequest, Members: &mListIndexRequest, Type: smithy.ShapeTypeStructure, Ext: &eListIndexRequest})
-var sListIndexRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eListIndexRequest_DirectoryArn})
-var sListIndexRequest_RangesOnIndexedValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RangesOnIndexedValues", ID: &i_ObjectAttributeRangeList, Members: &m_ObjectAttributeRangeList, Type: smithy.ShapeTypeList, Ext: &eListIndexRequest_RangesOnIndexedValues})
-var sListIndexRequest_IndexReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eListIndexRequest_IndexReference})
-var sListIndexRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListIndexRequest_MaxResults})
-var sListIndexRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListIndexRequest_NextToken})
-var sListIndexRequest_ConsistencyLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsistencyLevel", ID: &iConsistencyLevel, Members: &mConsistencyLevel, Traits: &t73, Type: smithy.ShapeTypeEnum, Ext: &eListIndexRequest_ConsistencyLevel})
-var sListIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIndexResponse, Members: &mListIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eListIndexResponse})
-var sListIndexResponse_IndexAttachments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexAttachments", ID: &i_IndexAttachmentList, Members: &m_IndexAttachmentList, Type: smithy.ShapeTypeList, Ext: &eListIndexResponse_IndexAttachments})
-var sListIndexResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListIndexResponse_NextToken})
-var sListManagedSchemaArnsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedSchemaArnsRequest, Members: &mListManagedSchemaArnsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListManagedSchemaArnsRequest})
-var sListManagedSchemaArnsRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListManagedSchemaArnsRequest_SchemaArn})
-var sListManagedSchemaArnsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListManagedSchemaArnsRequest_NextToken})
-var sListManagedSchemaArnsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListManagedSchemaArnsRequest_MaxResults})
-var sListManagedSchemaArnsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedSchemaArnsResponse, Members: &mListManagedSchemaArnsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListManagedSchemaArnsResponse})
-var sListManagedSchemaArnsResponse_SchemaArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArns", ID: &i_Arns, Members: &m_Arns, Type: smithy.ShapeTypeList, Ext: &eListManagedSchemaArnsResponse_SchemaArns})
-var sListManagedSchemaArnsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListManagedSchemaArnsResponse_NextToken})
-var sListObjectAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectAttributesRequest, Members: &mListObjectAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListObjectAttributesRequest})
-var sListObjectAttributesRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eListObjectAttributesRequest_DirectoryArn})
-var sListObjectAttributesRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eListObjectAttributesRequest_ObjectReference})
-var sListObjectAttributesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListObjectAttributesRequest_NextToken})
-var sListObjectAttributesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListObjectAttributesRequest_MaxResults})
-var sListObjectAttributesRequest_ConsistencyLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsistencyLevel", ID: &iConsistencyLevel, Members: &mConsistencyLevel, Traits: &t73, Type: smithy.ShapeTypeEnum, Ext: &eListObjectAttributesRequest_ConsistencyLevel})
-var sListObjectAttributesRequest_FacetFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetFilter", ID: &iSchemaFacet, Members: &mSchemaFacet, Type: smithy.ShapeTypeStructure, Ext: &eListObjectAttributesRequest_FacetFilter})
-var sListObjectAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectAttributesResponse, Members: &mListObjectAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListObjectAttributesResponse})
-var sListObjectAttributesResponse_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_AttributeKeyAndValueList, Members: &m_AttributeKeyAndValueList, Type: smithy.ShapeTypeList, Ext: &eListObjectAttributesResponse_Attributes})
-var sListObjectAttributesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListObjectAttributesResponse_NextToken})
-var sListObjectChildrenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectChildrenRequest, Members: &mListObjectChildrenRequest, Type: smithy.ShapeTypeStructure, Ext: &eListObjectChildrenRequest})
-var sListObjectChildrenRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eListObjectChildrenRequest_DirectoryArn})
-var sListObjectChildrenRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eListObjectChildrenRequest_ObjectReference})
-var sListObjectChildrenRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListObjectChildrenRequest_NextToken})
-var sListObjectChildrenRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListObjectChildrenRequest_MaxResults})
-var sListObjectChildrenRequest_ConsistencyLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsistencyLevel", ID: &iConsistencyLevel, Members: &mConsistencyLevel, Traits: &t73, Type: smithy.ShapeTypeEnum, Ext: &eListObjectChildrenRequest_ConsistencyLevel})
-var sListObjectChildrenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectChildrenResponse, Members: &mListObjectChildrenResponse, Type: smithy.ShapeTypeStructure, Ext: &eListObjectChildrenResponse})
-var sListObjectChildrenResponse_Children = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Children", ID: &i_LinkNameToObjectIdentifierMap, Members: &m_LinkNameToObjectIdentifierMap, Type: smithy.ShapeTypeMap, Ext: &eListObjectChildrenResponse_Children})
-var sListObjectChildrenResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListObjectChildrenResponse_NextToken})
-var sListObjectParentPathsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectParentPathsRequest, Members: &mListObjectParentPathsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListObjectParentPathsRequest})
-var sListObjectParentPathsRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eListObjectParentPathsRequest_DirectoryArn})
-var sListObjectParentPathsRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eListObjectParentPathsRequest_ObjectReference})
-var sListObjectParentPathsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListObjectParentPathsRequest_NextToken})
-var sListObjectParentPathsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListObjectParentPathsRequest_MaxResults})
-var sListObjectParentPathsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectParentPathsResponse, Members: &mListObjectParentPathsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListObjectParentPathsResponse})
-var sListObjectParentPathsResponse_PathToObjectIdentifiersList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PathToObjectIdentifiersList", ID: &i_PathToObjectIdentifiersList, Members: &m_PathToObjectIdentifiersList, Type: smithy.ShapeTypeList, Ext: &eListObjectParentPathsResponse_PathToObjectIdentifiersList})
-var sListObjectParentPathsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListObjectParentPathsResponse_NextToken})
-var sListObjectParentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectParentsRequest, Members: &mListObjectParentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListObjectParentsRequest})
-var sListObjectParentsRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eListObjectParentsRequest_DirectoryArn})
-var sListObjectParentsRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eListObjectParentsRequest_ObjectReference})
-var sListObjectParentsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListObjectParentsRequest_NextToken})
-var sListObjectParentsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListObjectParentsRequest_MaxResults})
-var sListObjectParentsRequest_ConsistencyLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsistencyLevel", ID: &iConsistencyLevel, Members: &mConsistencyLevel, Traits: &t73, Type: smithy.ShapeTypeEnum, Ext: &eListObjectParentsRequest_ConsistencyLevel})
-var sListObjectParentsRequest_IncludeAllLinksToEachParent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeAllLinksToEachParent", ID: &i_Bool, Type: smithy.ShapeTypeBoolean, Ext: &eListObjectParentsRequest_IncludeAllLinksToEachParent})
-var sListObjectParentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectParentsResponse, Members: &mListObjectParentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListObjectParentsResponse})
-var sListObjectParentsResponse_Parents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parents", ID: &i_ObjectIdentifierToLinkNameMap, Members: &m_ObjectIdentifierToLinkNameMap, Type: smithy.ShapeTypeMap, Ext: &eListObjectParentsResponse_Parents})
-var sListObjectParentsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListObjectParentsResponse_NextToken})
-var sListObjectParentsResponse_ParentLinks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentLinks", ID: &i_ObjectIdentifierAndLinkNameList, Members: &m_ObjectIdentifierAndLinkNameList, Type: smithy.ShapeTypeList, Ext: &eListObjectParentsResponse_ParentLinks})
-var sListObjectPoliciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectPoliciesRequest, Members: &mListObjectPoliciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListObjectPoliciesRequest})
-var sListObjectPoliciesRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eListObjectPoliciesRequest_DirectoryArn})
-var sListObjectPoliciesRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eListObjectPoliciesRequest_ObjectReference})
-var sListObjectPoliciesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListObjectPoliciesRequest_NextToken})
-var sListObjectPoliciesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListObjectPoliciesRequest_MaxResults})
-var sListObjectPoliciesRequest_ConsistencyLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsistencyLevel", ID: &iConsistencyLevel, Members: &mConsistencyLevel, Traits: &t73, Type: smithy.ShapeTypeEnum, Ext: &eListObjectPoliciesRequest_ConsistencyLevel})
-var sListObjectPoliciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObjectPoliciesResponse, Members: &mListObjectPoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListObjectPoliciesResponse})
-var sListObjectPoliciesResponse_AttachedPolicyIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachedPolicyIds", ID: &i_ObjectIdentifierList, Members: &m_ObjectIdentifierList, Type: smithy.ShapeTypeList, Ext: &eListObjectPoliciesResponse_AttachedPolicyIds})
-var sListObjectPoliciesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListObjectPoliciesResponse_NextToken})
-var sListOutgoingTypedLinksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOutgoingTypedLinksRequest, Members: &mListOutgoingTypedLinksRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOutgoingTypedLinksRequest})
-var sListOutgoingTypedLinksRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eListOutgoingTypedLinksRequest_DirectoryArn})
-var sListOutgoingTypedLinksRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eListOutgoingTypedLinksRequest_ObjectReference})
-var sListOutgoingTypedLinksRequest_FilterAttributeRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterAttributeRanges", ID: &i_TypedLinkAttributeRangeList, Members: &m_TypedLinkAttributeRangeList, Type: smithy.ShapeTypeList, Ext: &eListOutgoingTypedLinksRequest_FilterAttributeRanges})
-var sListOutgoingTypedLinksRequest_FilterTypedLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterTypedLink", ID: &iTypedLinkSchemaAndFacetName, Members: &mTypedLinkSchemaAndFacetName, Type: smithy.ShapeTypeStructure, Ext: &eListOutgoingTypedLinksRequest_FilterTypedLink})
-var sListOutgoingTypedLinksRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListOutgoingTypedLinksRequest_NextToken})
-var sListOutgoingTypedLinksRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListOutgoingTypedLinksRequest_MaxResults})
-var sListOutgoingTypedLinksRequest_ConsistencyLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsistencyLevel", ID: &iConsistencyLevel, Members: &mConsistencyLevel, Type: smithy.ShapeTypeEnum, Ext: &eListOutgoingTypedLinksRequest_ConsistencyLevel})
-var sListOutgoingTypedLinksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOutgoingTypedLinksResponse, Members: &mListOutgoingTypedLinksResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOutgoingTypedLinksResponse})
-var sListOutgoingTypedLinksResponse_TypedLinkSpecifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypedLinkSpecifiers", ID: &i_TypedLinkSpecifierList, Members: &m_TypedLinkSpecifierList, Type: smithy.ShapeTypeList, Ext: &eListOutgoingTypedLinksResponse_TypedLinkSpecifiers})
-var sListOutgoingTypedLinksResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListOutgoingTypedLinksResponse_NextToken})
-var sListPolicyAttachmentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicyAttachmentsRequest, Members: &mListPolicyAttachmentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPolicyAttachmentsRequest})
-var sListPolicyAttachmentsRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eListPolicyAttachmentsRequest_DirectoryArn})
-var sListPolicyAttachmentsRequest_PolicyReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eListPolicyAttachmentsRequest_PolicyReference})
-var sListPolicyAttachmentsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPolicyAttachmentsRequest_NextToken})
-var sListPolicyAttachmentsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListPolicyAttachmentsRequest_MaxResults})
-var sListPolicyAttachmentsRequest_ConsistencyLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsistencyLevel", ID: &iConsistencyLevel, Members: &mConsistencyLevel, Traits: &t73, Type: smithy.ShapeTypeEnum, Ext: &eListPolicyAttachmentsRequest_ConsistencyLevel})
-var sListPolicyAttachmentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicyAttachmentsResponse, Members: &mListPolicyAttachmentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPolicyAttachmentsResponse})
-var sListPolicyAttachmentsResponse_ObjectIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifiers", ID: &i_ObjectIdentifierList, Members: &m_ObjectIdentifierList, Type: smithy.ShapeTypeList, Ext: &eListPolicyAttachmentsResponse_ObjectIdentifiers})
-var sListPolicyAttachmentsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPolicyAttachmentsResponse_NextToken})
-var sListPublishedSchemaArnsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPublishedSchemaArnsRequest, Members: &mListPublishedSchemaArnsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPublishedSchemaArnsRequest})
-var sListPublishedSchemaArnsRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListPublishedSchemaArnsRequest_SchemaArn})
-var sListPublishedSchemaArnsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPublishedSchemaArnsRequest_NextToken})
-var sListPublishedSchemaArnsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListPublishedSchemaArnsRequest_MaxResults})
-var sListPublishedSchemaArnsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPublishedSchemaArnsResponse, Members: &mListPublishedSchemaArnsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPublishedSchemaArnsResponse})
-var sListPublishedSchemaArnsResponse_SchemaArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArns", ID: &i_Arns, Members: &m_Arns, Type: smithy.ShapeTypeList, Ext: &eListPublishedSchemaArnsResponse_SchemaArns})
-var sListPublishedSchemaArnsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPublishedSchemaArnsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_NextToken})
-var sListTagsForResourceRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_TagsNumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListTagsForResourceRequest_MaxResults})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sListTagsForResourceResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceResponse_NextToken})
-var sListTypedLinkFacetAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTypedLinkFacetAttributesRequest, Members: &mListTypedLinkFacetAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTypedLinkFacetAttributesRequest})
-var sListTypedLinkFacetAttributesRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eListTypedLinkFacetAttributesRequest_SchemaArn})
-var sListTypedLinkFacetAttributesRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TypedLinkName, Type: smithy.ShapeTypeString, Ext: &eListTypedLinkFacetAttributesRequest_Name})
-var sListTypedLinkFacetAttributesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTypedLinkFacetAttributesRequest_NextToken})
-var sListTypedLinkFacetAttributesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListTypedLinkFacetAttributesRequest_MaxResults})
-var sListTypedLinkFacetAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTypedLinkFacetAttributesResponse, Members: &mListTypedLinkFacetAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTypedLinkFacetAttributesResponse})
-var sListTypedLinkFacetAttributesResponse_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attributes", ID: &i_TypedLinkAttributeDefinitionList, Members: &m_TypedLinkAttributeDefinitionList, Type: smithy.ShapeTypeList, Ext: &eListTypedLinkFacetAttributesResponse_Attributes})
-var sListTypedLinkFacetAttributesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTypedLinkFacetAttributesResponse_NextToken})
-var sListTypedLinkFacetNamesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTypedLinkFacetNamesRequest, Members: &mListTypedLinkFacetNamesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTypedLinkFacetNamesRequest})
-var sListTypedLinkFacetNamesRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eListTypedLinkFacetNamesRequest_SchemaArn})
-var sListTypedLinkFacetNamesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTypedLinkFacetNamesRequest_NextToken})
-var sListTypedLinkFacetNamesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eListTypedLinkFacetNamesRequest_MaxResults})
-var sListTypedLinkFacetNamesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTypedLinkFacetNamesResponse, Members: &mListTypedLinkFacetNamesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTypedLinkFacetNamesResponse})
-var sListTypedLinkFacetNamesResponse_FacetNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FacetNames", ID: &i_TypedLinkNameList, Members: &m_TypedLinkNameList, Type: smithy.ShapeTypeList, Ext: &eListTypedLinkFacetNamesResponse_FacetNames})
-var sListTypedLinkFacetNamesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTypedLinkFacetNamesResponse_NextToken})
-var sLookupPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLookupPolicyRequest, Members: &mLookupPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eLookupPolicyRequest})
-var sLookupPolicyRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eLookupPolicyRequest_DirectoryArn})
-var sLookupPolicyRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eLookupPolicyRequest_ObjectReference})
-var sLookupPolicyRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eLookupPolicyRequest_NextToken})
-var sLookupPolicyRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_NumberResults, Type: smithy.ShapeTypeInteger, Ext: &eLookupPolicyRequest_MaxResults})
-var sLookupPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLookupPolicyResponse, Members: &mLookupPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eLookupPolicyResponse})
-var sLookupPolicyResponse_PolicyToPathList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyToPathList", ID: &i_PolicyToPathList, Members: &m_PolicyToPathList, Type: smithy.ShapeTypeList, Ext: &eLookupPolicyResponse_PolicyToPathList})
-var sLookupPolicyResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eLookupPolicyResponse_NextToken})
-var sPublishSchemaRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishSchemaRequest, Members: &mPublishSchemaRequest, Type: smithy.ShapeTypeStructure, Ext: &ePublishSchemaRequest})
-var sPublishSchemaRequest_DevelopmentSchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DevelopmentSchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &ePublishSchemaRequest_DevelopmentSchemaArn})
-var sPublishSchemaRequest_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &ePublishSchemaRequest_Version})
-var sPublishSchemaRequest_MinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinorVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &ePublishSchemaRequest_MinorVersion})
-var sPublishSchemaRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SchemaName, Type: smithy.ShapeTypeString, Ext: &ePublishSchemaRequest_Name})
-var sPublishSchemaResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishSchemaResponse, Members: &mPublishSchemaResponse, Type: smithy.ShapeTypeStructure, Ext: &ePublishSchemaResponse})
-var sPublishSchemaResponse_PublishedSchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublishedSchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &ePublishSchemaResponse_PublishedSchemaArn})
-var sPutSchemaFromJsonRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSchemaFromJsonRequest, Members: &mPutSchemaFromJsonRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutSchemaFromJsonRequest})
-var sPutSchemaFromJsonRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &ePutSchemaFromJsonRequest_SchemaArn})
-var sPutSchemaFromJsonRequest_Document = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Document", ID: &i_SchemaJsonDocument, Type: smithy.ShapeTypeString, Ext: &ePutSchemaFromJsonRequest_Document})
-var sPutSchemaFromJsonResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSchemaFromJsonResponse, Members: &mPutSchemaFromJsonResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutSchemaFromJsonResponse})
-var sPutSchemaFromJsonResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &ePutSchemaFromJsonResponse_Arn})
-var sRemoveFacetFromObjectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveFacetFromObjectRequest, Members: &mRemoveFacetFromObjectRequest, Type: smithy.ShapeTypeStructure, Ext: &eRemoveFacetFromObjectRequest})
-var sRemoveFacetFromObjectRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eRemoveFacetFromObjectRequest_DirectoryArn})
-var sRemoveFacetFromObjectRequest_SchemaFacet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaFacet", ID: &iSchemaFacet, Members: &mSchemaFacet, Type: smithy.ShapeTypeStructure, Ext: &eRemoveFacetFromObjectRequest_SchemaFacet})
-var sRemoveFacetFromObjectRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eRemoveFacetFromObjectRequest_ObjectReference})
-var sRemoveFacetFromObjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveFacetFromObjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eRemoveFacetFromObjectResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateFacetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFacetRequest, Members: &mUpdateFacetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFacetRequest})
-var sUpdateFacetRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eUpdateFacetRequest_SchemaArn})
-var sUpdateFacetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_FacetName, Type: smithy.ShapeTypeString, Ext: &eUpdateFacetRequest_Name})
-var sUpdateFacetRequest_AttributeUpdates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeUpdates", ID: &i_FacetAttributeUpdateList, Members: &m_FacetAttributeUpdateList, Type: smithy.ShapeTypeList, Ext: &eUpdateFacetRequest_AttributeUpdates})
-var sUpdateFacetRequest_ObjectType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectType", ID: &iObjectType, Members: &mObjectType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateFacetRequest_ObjectType})
-var sUpdateFacetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFacetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFacetResponse})
-var sUpdateLinkAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkAttributesRequest, Members: &mUpdateLinkAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkAttributesRequest})
-var sUpdateLinkAttributesRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eUpdateLinkAttributesRequest_DirectoryArn})
-var sUpdateLinkAttributesRequest_TypedLinkSpecifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypedLinkSpecifier", ID: &iTypedLinkSpecifier, Members: &mTypedLinkSpecifier, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkAttributesRequest_TypedLinkSpecifier})
-var sUpdateLinkAttributesRequest_AttributeUpdates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeUpdates", ID: &i_LinkAttributeUpdateList, Members: &m_LinkAttributeUpdateList, Type: smithy.ShapeTypeList, Ext: &eUpdateLinkAttributesRequest_AttributeUpdates})
-var sUpdateLinkAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLinkAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLinkAttributesResponse})
-var sUpdateObjectAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateObjectAttributesRequest, Members: &mUpdateObjectAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateObjectAttributesRequest})
-var sUpdateObjectAttributesRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eUpdateObjectAttributesRequest_DirectoryArn})
-var sUpdateObjectAttributesRequest_ObjectReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectReference", ID: &iObjectReference, Members: &mObjectReference, Type: smithy.ShapeTypeStructure, Ext: &eUpdateObjectAttributesRequest_ObjectReference})
-var sUpdateObjectAttributesRequest_AttributeUpdates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeUpdates", ID: &i_ObjectAttributeUpdateList, Members: &m_ObjectAttributeUpdateList, Type: smithy.ShapeTypeList, Ext: &eUpdateObjectAttributesRequest_AttributeUpdates})
-var sUpdateObjectAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateObjectAttributesResponse, Members: &mUpdateObjectAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateObjectAttributesResponse})
-var sUpdateObjectAttributesResponse_ObjectIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectIdentifier", ID: &i_ObjectIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateObjectAttributesResponse_ObjectIdentifier})
-var sUpdateSchemaRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSchemaRequest, Members: &mUpdateSchemaRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSchemaRequest})
-var sUpdateSchemaRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eUpdateSchemaRequest_SchemaArn})
-var sUpdateSchemaRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SchemaName, Type: smithy.ShapeTypeString, Ext: &eUpdateSchemaRequest_Name})
-var sUpdateSchemaResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSchemaResponse, Members: &mUpdateSchemaResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSchemaResponse})
-var sUpdateSchemaResponse_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateSchemaResponse_SchemaArn})
-var sUpdateTypedLinkFacetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTypedLinkFacetRequest, Members: &mUpdateTypedLinkFacetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTypedLinkFacetRequest})
-var sUpdateTypedLinkFacetRequest_SchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SchemaArn", ID: &i_Arn, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eUpdateTypedLinkFacetRequest_SchemaArn})
-var sUpdateTypedLinkFacetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TypedLinkName, Type: smithy.ShapeTypeString, Ext: &eUpdateTypedLinkFacetRequest_Name})
-var sUpdateTypedLinkFacetRequest_AttributeUpdates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeUpdates", ID: &i_TypedLinkFacetAttributeUpdateList, Members: &m_TypedLinkFacetAttributeUpdateList, Type: smithy.ShapeTypeList, Ext: &eUpdateTypedLinkFacetRequest_AttributeUpdates})
-var sUpdateTypedLinkFacetRequest_IdentityAttributeOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityAttributeOrder", ID: &i_AttributeNameList, Members: &m_AttributeNameList, Type: smithy.ShapeTypeList, Ext: &eUpdateTypedLinkFacetRequest_IdentityAttributeOrder})
-var sUpdateTypedLinkFacetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTypedLinkFacetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTypedLinkFacetResponse})
-var sUpgradeAppliedSchemaRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpgradeAppliedSchemaRequest, Members: &mUpgradeAppliedSchemaRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpgradeAppliedSchemaRequest})
-var sUpgradeAppliedSchemaRequest_PublishedSchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublishedSchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpgradeAppliedSchemaRequest_PublishedSchemaArn})
-var sUpgradeAppliedSchemaRequest_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpgradeAppliedSchemaRequest_DirectoryArn})
-var sUpgradeAppliedSchemaRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_Bool, Type: smithy.ShapeTypeBoolean, Ext: &eUpgradeAppliedSchemaRequest_DryRun})
-var sUpgradeAppliedSchemaResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpgradeAppliedSchemaResponse, Members: &mUpgradeAppliedSchemaResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpgradeAppliedSchemaResponse})
-var sUpgradeAppliedSchemaResponse_UpgradedSchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpgradedSchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpgradeAppliedSchemaResponse_UpgradedSchemaArn})
-var sUpgradeAppliedSchemaResponse_DirectoryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpgradeAppliedSchemaResponse_DirectoryArn})
-var sUpgradePublishedSchemaRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpgradePublishedSchemaRequest, Members: &mUpgradePublishedSchemaRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpgradePublishedSchemaRequest})
-var sUpgradePublishedSchemaRequest_DevelopmentSchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DevelopmentSchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpgradePublishedSchemaRequest_DevelopmentSchemaArn})
-var sUpgradePublishedSchemaRequest_PublishedSchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublishedSchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpgradePublishedSchemaRequest_PublishedSchemaArn})
-var sUpgradePublishedSchemaRequest_MinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinorVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eUpgradePublishedSchemaRequest_MinorVersion})
-var sUpgradePublishedSchemaRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_Bool, Type: smithy.ShapeTypeBoolean, Ext: &eUpgradePublishedSchemaRequest_DryRun})
-var sUpgradePublishedSchemaResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpgradePublishedSchemaResponse, Members: &mUpgradePublishedSchemaResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpgradePublishedSchemaResponse})
-var sUpgradePublishedSchemaResponse_UpgradedSchemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpgradedSchemaArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpgradePublishedSchemaResponse_UpgradedSchemaArn})
-
-var AddFacetToObject = &sAddFacetToObject
-
-var ApplySchema = &sApplySchema
-
-var AttachObject = &sAttachObject
-
-var AttachPolicy = &sAttachPolicy
-
-var AttachToIndex = &sAttachToIndex
-
-var AttachTypedLink = &sAttachTypedLink
-
-var BatchRead = &sBatchRead
-
-var BatchWrite = &sBatchWrite
-
-var CreateDirectory = &sCreateDirectory
-
-var CreateFacet = &sCreateFacet
-
-var CreateIndex = &sCreateIndex
-
-var CreateObject = &sCreateObject
-
-var CreateSchema = &sCreateSchema
-
-var CreateTypedLinkFacet = &sCreateTypedLinkFacet
-
-var DeleteDirectory = &sDeleteDirectory
-
-var DeleteFacet = &sDeleteFacet
-
-var DeleteObject = &sDeleteObject
-
-var DeleteSchema = &sDeleteSchema
-
-var DeleteTypedLinkFacet = &sDeleteTypedLinkFacet
-
-var DetachFromIndex = &sDetachFromIndex
-
-var DetachObject = &sDetachObject
-
-var DetachPolicy = &sDetachPolicy
-
-var DetachTypedLink = &sDetachTypedLink
-
-var DisableDirectory = &sDisableDirectory
-
-var EnableDirectory = &sEnableDirectory
-
-var GetAppliedSchemaVersion = &sGetAppliedSchemaVersion
-
-var GetDirectory = &sGetDirectory
-
-var GetFacet = &sGetFacet
-
-var GetLinkAttributes = &sGetLinkAttributes
-
-var GetObjectAttributes = &sGetObjectAttributes
-
-var GetObjectInformation = &sGetObjectInformation
-
-var GetSchemaAsJson = &sGetSchemaAsJson
-
-var GetTypedLinkFacetInformation = &sGetTypedLinkFacetInformation
-
-var ListAppliedSchemaArns = &sListAppliedSchemaArns
-
-var ListAttachedIndices = &sListAttachedIndices
-
-var ListDevelopmentSchemaArns = &sListDevelopmentSchemaArns
-
-var ListDirectories = &sListDirectories
-
-var ListFacetAttributes = &sListFacetAttributes
-
-var ListFacetNames = &sListFacetNames
-
-var ListIncomingTypedLinks = &sListIncomingTypedLinks
-
-var ListIndex = &sListIndex
-
-var ListManagedSchemaArns = &sListManagedSchemaArns
-
-var ListObjectAttributes = &sListObjectAttributes
-
-var ListObjectChildren = &sListObjectChildren
-
-var ListObjectParentPaths = &sListObjectParentPaths
-
-var ListObjectParents = &sListObjectParents
-
-var ListObjectPolicies = &sListObjectPolicies
-
-var ListOutgoingTypedLinks = &sListOutgoingTypedLinks
-
-var ListPolicyAttachments = &sListPolicyAttachments
-
-var ListPublishedSchemaArns = &sListPublishedSchemaArns
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListTypedLinkFacetAttributes = &sListTypedLinkFacetAttributes
-
-var ListTypedLinkFacetNames = &sListTypedLinkFacetNames
-
-var LookupPolicy = &sLookupPolicy
-
-var PublishSchema = &sPublishSchema
-
-var PutSchemaFromJson = &sPutSchemaFromJson
-
-var RemoveFacetFromObject = &sRemoveFacetFromObject
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateFacet = &sUpdateFacet
-
-var UpdateLinkAttributes = &sUpdateLinkAttributes
-
-var UpdateObjectAttributes = &sUpdateObjectAttributes
-
-var UpdateSchema = &sUpdateSchema
-
-var UpdateTypedLinkFacet = &sUpdateTypedLinkFacet
-
-var UpgradeAppliedSchema = &sUpgradeAppliedSchema
-
-var UpgradePublishedSchema = &sUpgradePublishedSchema
-
-var _AmazonCloudDirectory_20170111 = &s_AmazonCloudDirectory_20170111
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var _Arn = &s_Arn
-
-var _Arns = &s_Arns
-var _Arns_member = &s_Arns_member
-
-var AttributeKey = &sAttributeKey
-var AttributeKey_SchemaArn = &sAttributeKey_SchemaArn
-var AttributeKey_FacetName = &sAttributeKey_FacetName
-var AttributeKey_Name = &sAttributeKey_Name
-
-var AttributeKeyAndValue = &sAttributeKeyAndValue
-var AttributeKeyAndValue_Key = &sAttributeKeyAndValue_Key
-var AttributeKeyAndValue_Value = &sAttributeKeyAndValue_Value
-
-var _AttributeKeyAndValueList = &s_AttributeKeyAndValueList
-var _AttributeKeyAndValueList_member = &s_AttributeKeyAndValueList_member
-
-var _AttributeKeyList = &s_AttributeKeyList
-var _AttributeKeyList_member = &s_AttributeKeyList_member
-
-var _AttributeName = &s_AttributeName
-
-var AttributeNameAndValue = &sAttributeNameAndValue
-var AttributeNameAndValue_AttributeName = &sAttributeNameAndValue_AttributeName
-var AttributeNameAndValue_Value = &sAttributeNameAndValue_Value
-
-var _AttributeNameAndValueList = &s_AttributeNameAndValueList
-var _AttributeNameAndValueList_member = &s_AttributeNameAndValueList_member
-
-var _AttributeNameList = &s_AttributeNameList
-var _AttributeNameList_member = &s_AttributeNameList_member
-
-var BatchAddFacetToObject = &sBatchAddFacetToObject
-var BatchAddFacetToObject_SchemaFacet = &sBatchAddFacetToObject_SchemaFacet
-var BatchAddFacetToObject_ObjectAttributeList = &sBatchAddFacetToObject_ObjectAttributeList
-var BatchAddFacetToObject_ObjectReference = &sBatchAddFacetToObject_ObjectReference
-
-var BatchAddFacetToObjectResponse = &sBatchAddFacetToObjectResponse
-
-var BatchAttachObject = &sBatchAttachObject
-var BatchAttachObject_ParentReference = &sBatchAttachObject_ParentReference
-var BatchAttachObject_ChildReference = &sBatchAttachObject_ChildReference
-var BatchAttachObject_LinkName = &sBatchAttachObject_LinkName
-
-var BatchAttachObjectResponse = &sBatchAttachObjectResponse
-var BatchAttachObjectResponse_attachedObjectIdentifier = &sBatchAttachObjectResponse_attachedObjectIdentifier
-
-var BatchAttachPolicy = &sBatchAttachPolicy
-var BatchAttachPolicy_PolicyReference = &sBatchAttachPolicy_PolicyReference
-var BatchAttachPolicy_ObjectReference = &sBatchAttachPolicy_ObjectReference
-
-var BatchAttachPolicyResponse = &sBatchAttachPolicyResponse
-
-var BatchAttachToIndex = &sBatchAttachToIndex
-var BatchAttachToIndex_IndexReference = &sBatchAttachToIndex_IndexReference
-var BatchAttachToIndex_TargetReference = &sBatchAttachToIndex_TargetReference
-
-var BatchAttachToIndexResponse = &sBatchAttachToIndexResponse
-var BatchAttachToIndexResponse_AttachedObjectIdentifier = &sBatchAttachToIndexResponse_AttachedObjectIdentifier
-
-var BatchAttachTypedLink = &sBatchAttachTypedLink
-var BatchAttachTypedLink_SourceObjectReference = &sBatchAttachTypedLink_SourceObjectReference
-var BatchAttachTypedLink_TargetObjectReference = &sBatchAttachTypedLink_TargetObjectReference
-var BatchAttachTypedLink_TypedLinkFacet = &sBatchAttachTypedLink_TypedLinkFacet
-var BatchAttachTypedLink_Attributes = &sBatchAttachTypedLink_Attributes
-
-var BatchAttachTypedLinkResponse = &sBatchAttachTypedLinkResponse
-var BatchAttachTypedLinkResponse_TypedLinkSpecifier = &sBatchAttachTypedLinkResponse_TypedLinkSpecifier
-
-var BatchCreateIndex = &sBatchCreateIndex
-var BatchCreateIndex_OrderedIndexedAttributeList = &sBatchCreateIndex_OrderedIndexedAttributeList
-var BatchCreateIndex_IsUnique = &sBatchCreateIndex_IsUnique
-var BatchCreateIndex_ParentReference = &sBatchCreateIndex_ParentReference
-var BatchCreateIndex_LinkName = &sBatchCreateIndex_LinkName
-var BatchCreateIndex_BatchReferenceName = &sBatchCreateIndex_BatchReferenceName
-
-var BatchCreateIndexResponse = &sBatchCreateIndexResponse
-var BatchCreateIndexResponse_ObjectIdentifier = &sBatchCreateIndexResponse_ObjectIdentifier
-
-var BatchCreateObject = &sBatchCreateObject
-var BatchCreateObject_SchemaFacet = &sBatchCreateObject_SchemaFacet
-var BatchCreateObject_ObjectAttributeList = &sBatchCreateObject_ObjectAttributeList
-var BatchCreateObject_ParentReference = &sBatchCreateObject_ParentReference
-var BatchCreateObject_LinkName = &sBatchCreateObject_LinkName
-var BatchCreateObject_BatchReferenceName = &sBatchCreateObject_BatchReferenceName
-
-var BatchCreateObjectResponse = &sBatchCreateObjectResponse
-var BatchCreateObjectResponse_ObjectIdentifier = &sBatchCreateObjectResponse_ObjectIdentifier
-
-var BatchDeleteObject = &sBatchDeleteObject
-var BatchDeleteObject_ObjectReference = &sBatchDeleteObject_ObjectReference
-
-var BatchDeleteObjectResponse = &sBatchDeleteObjectResponse
-
-var BatchDetachFromIndex = &sBatchDetachFromIndex
-var BatchDetachFromIndex_IndexReference = &sBatchDetachFromIndex_IndexReference
-var BatchDetachFromIndex_TargetReference = &sBatchDetachFromIndex_TargetReference
-
-var BatchDetachFromIndexResponse = &sBatchDetachFromIndexResponse
-var BatchDetachFromIndexResponse_DetachedObjectIdentifier = &sBatchDetachFromIndexResponse_DetachedObjectIdentifier
-
-var BatchDetachObject = &sBatchDetachObject
-var BatchDetachObject_ParentReference = &sBatchDetachObject_ParentReference
-var BatchDetachObject_LinkName = &sBatchDetachObject_LinkName
-var BatchDetachObject_BatchReferenceName = &sBatchDetachObject_BatchReferenceName
-
-var BatchDetachObjectResponse = &sBatchDetachObjectResponse
-var BatchDetachObjectResponse_detachedObjectIdentifier = &sBatchDetachObjectResponse_detachedObjectIdentifier
-
-var BatchDetachPolicy = &sBatchDetachPolicy
-var BatchDetachPolicy_PolicyReference = &sBatchDetachPolicy_PolicyReference
-var BatchDetachPolicy_ObjectReference = &sBatchDetachPolicy_ObjectReference
-
-var BatchDetachPolicyResponse = &sBatchDetachPolicyResponse
-
-var BatchDetachTypedLink = &sBatchDetachTypedLink
-var BatchDetachTypedLink_TypedLinkSpecifier = &sBatchDetachTypedLink_TypedLinkSpecifier
-
-var BatchDetachTypedLinkResponse = &sBatchDetachTypedLinkResponse
-
-var BatchGetLinkAttributes = &sBatchGetLinkAttributes
-var BatchGetLinkAttributes_TypedLinkSpecifier = &sBatchGetLinkAttributes_TypedLinkSpecifier
-var BatchGetLinkAttributes_AttributeNames = &sBatchGetLinkAttributes_AttributeNames
-
-var BatchGetLinkAttributesResponse = &sBatchGetLinkAttributesResponse
-var BatchGetLinkAttributesResponse_Attributes = &sBatchGetLinkAttributesResponse_Attributes
-
-var BatchGetObjectAttributes = &sBatchGetObjectAttributes
-var BatchGetObjectAttributes_ObjectReference = &sBatchGetObjectAttributes_ObjectReference
-var BatchGetObjectAttributes_SchemaFacet = &sBatchGetObjectAttributes_SchemaFacet
-var BatchGetObjectAttributes_AttributeNames = &sBatchGetObjectAttributes_AttributeNames
-
-var BatchGetObjectAttributesResponse = &sBatchGetObjectAttributesResponse
-var BatchGetObjectAttributesResponse_Attributes = &sBatchGetObjectAttributesResponse_Attributes
-
-var BatchGetObjectInformation = &sBatchGetObjectInformation
-var BatchGetObjectInformation_ObjectReference = &sBatchGetObjectInformation_ObjectReference
-
-var BatchGetObjectInformationResponse = &sBatchGetObjectInformationResponse
-var BatchGetObjectInformationResponse_SchemaFacets = &sBatchGetObjectInformationResponse_SchemaFacets
-var BatchGetObjectInformationResponse_ObjectIdentifier = &sBatchGetObjectInformationResponse_ObjectIdentifier
-
-var BatchListAttachedIndices = &sBatchListAttachedIndices
-var BatchListAttachedIndices_TargetReference = &sBatchListAttachedIndices_TargetReference
-var BatchListAttachedIndices_NextToken = &sBatchListAttachedIndices_NextToken
-var BatchListAttachedIndices_MaxResults = &sBatchListAttachedIndices_MaxResults
-
-var BatchListAttachedIndicesResponse = &sBatchListAttachedIndicesResponse
-var BatchListAttachedIndicesResponse_IndexAttachments = &sBatchListAttachedIndicesResponse_IndexAttachments
-var BatchListAttachedIndicesResponse_NextToken = &sBatchListAttachedIndicesResponse_NextToken
-
-var BatchListIncomingTypedLinks = &sBatchListIncomingTypedLinks
-var BatchListIncomingTypedLinks_ObjectReference = &sBatchListIncomingTypedLinks_ObjectReference
-var BatchListIncomingTypedLinks_FilterAttributeRanges = &sBatchListIncomingTypedLinks_FilterAttributeRanges
-var BatchListIncomingTypedLinks_FilterTypedLink = &sBatchListIncomingTypedLinks_FilterTypedLink
-var BatchListIncomingTypedLinks_NextToken = &sBatchListIncomingTypedLinks_NextToken
-var BatchListIncomingTypedLinks_MaxResults = &sBatchListIncomingTypedLinks_MaxResults
-
-var BatchListIncomingTypedLinksResponse = &sBatchListIncomingTypedLinksResponse
-var BatchListIncomingTypedLinksResponse_LinkSpecifiers = &sBatchListIncomingTypedLinksResponse_LinkSpecifiers
-var BatchListIncomingTypedLinksResponse_NextToken = &sBatchListIncomingTypedLinksResponse_NextToken
-
-var BatchListIndex = &sBatchListIndex
-var BatchListIndex_RangesOnIndexedValues = &sBatchListIndex_RangesOnIndexedValues
-var BatchListIndex_IndexReference = &sBatchListIndex_IndexReference
-var BatchListIndex_MaxResults = &sBatchListIndex_MaxResults
-var BatchListIndex_NextToken = &sBatchListIndex_NextToken
-
-var BatchListIndexResponse = &sBatchListIndexResponse
-var BatchListIndexResponse_IndexAttachments = &sBatchListIndexResponse_IndexAttachments
-var BatchListIndexResponse_NextToken = &sBatchListIndexResponse_NextToken
-
-var BatchListObjectAttributes = &sBatchListObjectAttributes
-var BatchListObjectAttributes_ObjectReference = &sBatchListObjectAttributes_ObjectReference
-var BatchListObjectAttributes_NextToken = &sBatchListObjectAttributes_NextToken
-var BatchListObjectAttributes_MaxResults = &sBatchListObjectAttributes_MaxResults
-var BatchListObjectAttributes_FacetFilter = &sBatchListObjectAttributes_FacetFilter
-
-var BatchListObjectAttributesResponse = &sBatchListObjectAttributesResponse
-var BatchListObjectAttributesResponse_Attributes = &sBatchListObjectAttributesResponse_Attributes
-var BatchListObjectAttributesResponse_NextToken = &sBatchListObjectAttributesResponse_NextToken
-
-var BatchListObjectChildren = &sBatchListObjectChildren
-var BatchListObjectChildren_ObjectReference = &sBatchListObjectChildren_ObjectReference
-var BatchListObjectChildren_NextToken = &sBatchListObjectChildren_NextToken
-var BatchListObjectChildren_MaxResults = &sBatchListObjectChildren_MaxResults
-
-var BatchListObjectChildrenResponse = &sBatchListObjectChildrenResponse
-var BatchListObjectChildrenResponse_Children = &sBatchListObjectChildrenResponse_Children
-var BatchListObjectChildrenResponse_NextToken = &sBatchListObjectChildrenResponse_NextToken
-
-var BatchListObjectParentPaths = &sBatchListObjectParentPaths
-var BatchListObjectParentPaths_ObjectReference = &sBatchListObjectParentPaths_ObjectReference
-var BatchListObjectParentPaths_NextToken = &sBatchListObjectParentPaths_NextToken
-var BatchListObjectParentPaths_MaxResults = &sBatchListObjectParentPaths_MaxResults
-
-var BatchListObjectParentPathsResponse = &sBatchListObjectParentPathsResponse
-var BatchListObjectParentPathsResponse_PathToObjectIdentifiersList = &sBatchListObjectParentPathsResponse_PathToObjectIdentifiersList
-var BatchListObjectParentPathsResponse_NextToken = &sBatchListObjectParentPathsResponse_NextToken
-
-var BatchListObjectParents = &sBatchListObjectParents
-var BatchListObjectParents_ObjectReference = &sBatchListObjectParents_ObjectReference
-var BatchListObjectParents_NextToken = &sBatchListObjectParents_NextToken
-var BatchListObjectParents_MaxResults = &sBatchListObjectParents_MaxResults
-
-var BatchListObjectParentsResponse = &sBatchListObjectParentsResponse
-var BatchListObjectParentsResponse_ParentLinks = &sBatchListObjectParentsResponse_ParentLinks
-var BatchListObjectParentsResponse_NextToken = &sBatchListObjectParentsResponse_NextToken
-
-var BatchListObjectPolicies = &sBatchListObjectPolicies
-var BatchListObjectPolicies_ObjectReference = &sBatchListObjectPolicies_ObjectReference
-var BatchListObjectPolicies_NextToken = &sBatchListObjectPolicies_NextToken
-var BatchListObjectPolicies_MaxResults = &sBatchListObjectPolicies_MaxResults
-
-var BatchListObjectPoliciesResponse = &sBatchListObjectPoliciesResponse
-var BatchListObjectPoliciesResponse_AttachedPolicyIds = &sBatchListObjectPoliciesResponse_AttachedPolicyIds
-var BatchListObjectPoliciesResponse_NextToken = &sBatchListObjectPoliciesResponse_NextToken
-
-var BatchListOutgoingTypedLinks = &sBatchListOutgoingTypedLinks
-var BatchListOutgoingTypedLinks_ObjectReference = &sBatchListOutgoingTypedLinks_ObjectReference
-var BatchListOutgoingTypedLinks_FilterAttributeRanges = &sBatchListOutgoingTypedLinks_FilterAttributeRanges
-var BatchListOutgoingTypedLinks_FilterTypedLink = &sBatchListOutgoingTypedLinks_FilterTypedLink
-var BatchListOutgoingTypedLinks_NextToken = &sBatchListOutgoingTypedLinks_NextToken
-var BatchListOutgoingTypedLinks_MaxResults = &sBatchListOutgoingTypedLinks_MaxResults
-
-var BatchListOutgoingTypedLinksResponse = &sBatchListOutgoingTypedLinksResponse
-var BatchListOutgoingTypedLinksResponse_TypedLinkSpecifiers = &sBatchListOutgoingTypedLinksResponse_TypedLinkSpecifiers
-var BatchListOutgoingTypedLinksResponse_NextToken = &sBatchListOutgoingTypedLinksResponse_NextToken
-
-var BatchListPolicyAttachments = &sBatchListPolicyAttachments
-var BatchListPolicyAttachments_PolicyReference = &sBatchListPolicyAttachments_PolicyReference
-var BatchListPolicyAttachments_NextToken = &sBatchListPolicyAttachments_NextToken
-var BatchListPolicyAttachments_MaxResults = &sBatchListPolicyAttachments_MaxResults
-
-var BatchListPolicyAttachmentsResponse = &sBatchListPolicyAttachmentsResponse
-var BatchListPolicyAttachmentsResponse_ObjectIdentifiers = &sBatchListPolicyAttachmentsResponse_ObjectIdentifiers
-var BatchListPolicyAttachmentsResponse_NextToken = &sBatchListPolicyAttachmentsResponse_NextToken
-
-var BatchLookupPolicy = &sBatchLookupPolicy
-var BatchLookupPolicy_ObjectReference = &sBatchLookupPolicy_ObjectReference
-var BatchLookupPolicy_NextToken = &sBatchLookupPolicy_NextToken
-var BatchLookupPolicy_MaxResults = &sBatchLookupPolicy_MaxResults
-
-var BatchLookupPolicyResponse = &sBatchLookupPolicyResponse
-var BatchLookupPolicyResponse_PolicyToPathList = &sBatchLookupPolicyResponse_PolicyToPathList
-var BatchLookupPolicyResponse_NextToken = &sBatchLookupPolicyResponse_NextToken
-
-var _BatchOperationIndex = &s_BatchOperationIndex
-
-var BatchReadException = &sBatchReadException
-var BatchReadException_Type = &sBatchReadException_Type
-var BatchReadException_Message = &sBatchReadException_Message
-
-var BatchReadExceptionType = &sBatchReadExceptionType
-var BatchReadExceptionType_ValidationException = &sBatchReadExceptionType_ValidationException
-var BatchReadExceptionType_InvalidArnException = &sBatchReadExceptionType_InvalidArnException
-var BatchReadExceptionType_ResourceNotFoundException = &sBatchReadExceptionType_ResourceNotFoundException
-var BatchReadExceptionType_InvalidNextTokenException = &sBatchReadExceptionType_InvalidNextTokenException
-var BatchReadExceptionType_AccessDeniedException = &sBatchReadExceptionType_AccessDeniedException
-var BatchReadExceptionType_NotNodeException = &sBatchReadExceptionType_NotNodeException
-var BatchReadExceptionType_FacetValidationException = &sBatchReadExceptionType_FacetValidationException
-var BatchReadExceptionType_CannotListParentOfRootException = &sBatchReadExceptionType_CannotListParentOfRootException
-var BatchReadExceptionType_NotIndexException = &sBatchReadExceptionType_NotIndexException
-var BatchReadExceptionType_NotPolicyException = &sBatchReadExceptionType_NotPolicyException
-var BatchReadExceptionType_DirectoryNotEnabledException = &sBatchReadExceptionType_DirectoryNotEnabledException
-var BatchReadExceptionType_LimitExceededException = &sBatchReadExceptionType_LimitExceededException
-var BatchReadExceptionType_InternalServiceException = &sBatchReadExceptionType_InternalServiceException
-
-var BatchReadOperation = &sBatchReadOperation
-var BatchReadOperation_ListObjectAttributes = &sBatchReadOperation_ListObjectAttributes
-var BatchReadOperation_ListObjectChildren = &sBatchReadOperation_ListObjectChildren
-var BatchReadOperation_ListAttachedIndices = &sBatchReadOperation_ListAttachedIndices
-var BatchReadOperation_ListObjectParentPaths = &sBatchReadOperation_ListObjectParentPaths
-var BatchReadOperation_GetObjectInformation = &sBatchReadOperation_GetObjectInformation
-var BatchReadOperation_GetObjectAttributes = &sBatchReadOperation_GetObjectAttributes
-var BatchReadOperation_ListObjectParents = &sBatchReadOperation_ListObjectParents
-var BatchReadOperation_ListObjectPolicies = &sBatchReadOperation_ListObjectPolicies
-var BatchReadOperation_ListPolicyAttachments = &sBatchReadOperation_ListPolicyAttachments
-var BatchReadOperation_LookupPolicy = &sBatchReadOperation_LookupPolicy
-var BatchReadOperation_ListIndex = &sBatchReadOperation_ListIndex
-var BatchReadOperation_ListOutgoingTypedLinks = &sBatchReadOperation_ListOutgoingTypedLinks
-var BatchReadOperation_ListIncomingTypedLinks = &sBatchReadOperation_ListIncomingTypedLinks
-var BatchReadOperation_GetLinkAttributes = &sBatchReadOperation_GetLinkAttributes
-
-var _BatchReadOperationList = &s_BatchReadOperationList
-var _BatchReadOperationList_member = &s_BatchReadOperationList_member
-
-var BatchReadOperationResponse = &sBatchReadOperationResponse
-var BatchReadOperationResponse_SuccessfulResponse = &sBatchReadOperationResponse_SuccessfulResponse
-var BatchReadOperationResponse_ExceptionResponse = &sBatchReadOperationResponse_ExceptionResponse
-
-var _BatchReadOperationResponseList = &s_BatchReadOperationResponseList
-var _BatchReadOperationResponseList_member = &s_BatchReadOperationResponseList_member
-
-var BatchReadSuccessfulResponse = &sBatchReadSuccessfulResponse
-var BatchReadSuccessfulResponse_ListObjectAttributes = &sBatchReadSuccessfulResponse_ListObjectAttributes
-var BatchReadSuccessfulResponse_ListObjectChildren = &sBatchReadSuccessfulResponse_ListObjectChildren
-var BatchReadSuccessfulResponse_GetObjectInformation = &sBatchReadSuccessfulResponse_GetObjectInformation
-var BatchReadSuccessfulResponse_GetObjectAttributes = &sBatchReadSuccessfulResponse_GetObjectAttributes
-var BatchReadSuccessfulResponse_ListAttachedIndices = &sBatchReadSuccessfulResponse_ListAttachedIndices
-var BatchReadSuccessfulResponse_ListObjectParentPaths = &sBatchReadSuccessfulResponse_ListObjectParentPaths
-var BatchReadSuccessfulResponse_ListObjectPolicies = &sBatchReadSuccessfulResponse_ListObjectPolicies
-var BatchReadSuccessfulResponse_ListPolicyAttachments = &sBatchReadSuccessfulResponse_ListPolicyAttachments
-var BatchReadSuccessfulResponse_LookupPolicy = &sBatchReadSuccessfulResponse_LookupPolicy
-var BatchReadSuccessfulResponse_ListIndex = &sBatchReadSuccessfulResponse_ListIndex
-var BatchReadSuccessfulResponse_ListOutgoingTypedLinks = &sBatchReadSuccessfulResponse_ListOutgoingTypedLinks
-var BatchReadSuccessfulResponse_ListIncomingTypedLinks = &sBatchReadSuccessfulResponse_ListIncomingTypedLinks
-var BatchReadSuccessfulResponse_GetLinkAttributes = &sBatchReadSuccessfulResponse_GetLinkAttributes
-var BatchReadSuccessfulResponse_ListObjectParents = &sBatchReadSuccessfulResponse_ListObjectParents
-
-var _BatchReferenceName = &s_BatchReferenceName
-
-var BatchRemoveFacetFromObject = &sBatchRemoveFacetFromObject
-var BatchRemoveFacetFromObject_SchemaFacet = &sBatchRemoveFacetFromObject_SchemaFacet
-var BatchRemoveFacetFromObject_ObjectReference = &sBatchRemoveFacetFromObject_ObjectReference
-
-var BatchRemoveFacetFromObjectResponse = &sBatchRemoveFacetFromObjectResponse
-
-var BatchUpdateLinkAttributes = &sBatchUpdateLinkAttributes
-var BatchUpdateLinkAttributes_TypedLinkSpecifier = &sBatchUpdateLinkAttributes_TypedLinkSpecifier
-var BatchUpdateLinkAttributes_AttributeUpdates = &sBatchUpdateLinkAttributes_AttributeUpdates
-
-var BatchUpdateLinkAttributesResponse = &sBatchUpdateLinkAttributesResponse
-
-var BatchUpdateObjectAttributes = &sBatchUpdateObjectAttributes
-var BatchUpdateObjectAttributes_ObjectReference = &sBatchUpdateObjectAttributes_ObjectReference
-var BatchUpdateObjectAttributes_AttributeUpdates = &sBatchUpdateObjectAttributes_AttributeUpdates
-
-var BatchUpdateObjectAttributesResponse = &sBatchUpdateObjectAttributesResponse
-var BatchUpdateObjectAttributesResponse_ObjectIdentifier = &sBatchUpdateObjectAttributesResponse_ObjectIdentifier
-
-var BatchWriteException = &sBatchWriteException
-var BatchWriteException_Index = &sBatchWriteException_Index
-var BatchWriteException_Type = &sBatchWriteException_Type
-var BatchWriteException_Message = &sBatchWriteException_Message
-
-var BatchWriteExceptionType = &sBatchWriteExceptionType
-var BatchWriteExceptionType_InternalServiceException = &sBatchWriteExceptionType_InternalServiceException
-var BatchWriteExceptionType_ValidationException = &sBatchWriteExceptionType_ValidationException
-var BatchWriteExceptionType_InvalidArnException = &sBatchWriteExceptionType_InvalidArnException
-var BatchWriteExceptionType_LinkNameAlreadyInUseException = &sBatchWriteExceptionType_LinkNameAlreadyInUseException
-var BatchWriteExceptionType_StillContainsLinksException = &sBatchWriteExceptionType_StillContainsLinksException
-var BatchWriteExceptionType_FacetValidationException = &sBatchWriteExceptionType_FacetValidationException
-var BatchWriteExceptionType_ObjectNotDetachedException = &sBatchWriteExceptionType_ObjectNotDetachedException
-var BatchWriteExceptionType_ResourceNotFoundException = &sBatchWriteExceptionType_ResourceNotFoundException
-var BatchWriteExceptionType_AccessDeniedException = &sBatchWriteExceptionType_AccessDeniedException
-var BatchWriteExceptionType_InvalidAttachmentException = &sBatchWriteExceptionType_InvalidAttachmentException
-var BatchWriteExceptionType_NotIndexException = &sBatchWriteExceptionType_NotIndexException
-var BatchWriteExceptionType_NotNodeException = &sBatchWriteExceptionType_NotNodeException
-var BatchWriteExceptionType_IndexedAttributeMissingException = &sBatchWriteExceptionType_IndexedAttributeMissingException
-var BatchWriteExceptionType_ObjectAlreadyDetachedException = &sBatchWriteExceptionType_ObjectAlreadyDetachedException
-var BatchWriteExceptionType_NotPolicyException = &sBatchWriteExceptionType_NotPolicyException
-var BatchWriteExceptionType_DirectoryNotEnabledException = &sBatchWriteExceptionType_DirectoryNotEnabledException
-var BatchWriteExceptionType_LimitExceededException = &sBatchWriteExceptionType_LimitExceededException
-var BatchWriteExceptionType_UnsupportedIndexTypeException = &sBatchWriteExceptionType_UnsupportedIndexTypeException
-
-var BatchWriteOperation = &sBatchWriteOperation
-var BatchWriteOperation_CreateObject = &sBatchWriteOperation_CreateObject
-var BatchWriteOperation_AttachObject = &sBatchWriteOperation_AttachObject
-var BatchWriteOperation_DetachObject = &sBatchWriteOperation_DetachObject
-var BatchWriteOperation_UpdateObjectAttributes = &sBatchWriteOperation_UpdateObjectAttributes
-var BatchWriteOperation_DeleteObject = &sBatchWriteOperation_DeleteObject
-var BatchWriteOperation_AddFacetToObject = &sBatchWriteOperation_AddFacetToObject
-var BatchWriteOperation_RemoveFacetFromObject = &sBatchWriteOperation_RemoveFacetFromObject
-var BatchWriteOperation_AttachPolicy = &sBatchWriteOperation_AttachPolicy
-var BatchWriteOperation_DetachPolicy = &sBatchWriteOperation_DetachPolicy
-var BatchWriteOperation_CreateIndex = &sBatchWriteOperation_CreateIndex
-var BatchWriteOperation_AttachToIndex = &sBatchWriteOperation_AttachToIndex
-var BatchWriteOperation_DetachFromIndex = &sBatchWriteOperation_DetachFromIndex
-var BatchWriteOperation_AttachTypedLink = &sBatchWriteOperation_AttachTypedLink
-var BatchWriteOperation_DetachTypedLink = &sBatchWriteOperation_DetachTypedLink
-var BatchWriteOperation_UpdateLinkAttributes = &sBatchWriteOperation_UpdateLinkAttributes
-
-var _BatchWriteOperationList = &s_BatchWriteOperationList
-var _BatchWriteOperationList_member = &s_BatchWriteOperationList_member
-
-var BatchWriteOperationResponse = &sBatchWriteOperationResponse
-var BatchWriteOperationResponse_CreateObject = &sBatchWriteOperationResponse_CreateObject
-var BatchWriteOperationResponse_AttachObject = &sBatchWriteOperationResponse_AttachObject
-var BatchWriteOperationResponse_DetachObject = &sBatchWriteOperationResponse_DetachObject
-var BatchWriteOperationResponse_UpdateObjectAttributes = &sBatchWriteOperationResponse_UpdateObjectAttributes
-var BatchWriteOperationResponse_DeleteObject = &sBatchWriteOperationResponse_DeleteObject
-var BatchWriteOperationResponse_AddFacetToObject = &sBatchWriteOperationResponse_AddFacetToObject
-var BatchWriteOperationResponse_RemoveFacetFromObject = &sBatchWriteOperationResponse_RemoveFacetFromObject
-var BatchWriteOperationResponse_AttachPolicy = &sBatchWriteOperationResponse_AttachPolicy
-var BatchWriteOperationResponse_DetachPolicy = &sBatchWriteOperationResponse_DetachPolicy
-var BatchWriteOperationResponse_CreateIndex = &sBatchWriteOperationResponse_CreateIndex
-var BatchWriteOperationResponse_AttachToIndex = &sBatchWriteOperationResponse_AttachToIndex
-var BatchWriteOperationResponse_DetachFromIndex = &sBatchWriteOperationResponse_DetachFromIndex
-var BatchWriteOperationResponse_AttachTypedLink = &sBatchWriteOperationResponse_AttachTypedLink
-var BatchWriteOperationResponse_DetachTypedLink = &sBatchWriteOperationResponse_DetachTypedLink
-var BatchWriteOperationResponse_UpdateLinkAttributes = &sBatchWriteOperationResponse_UpdateLinkAttributes
-
-var _BatchWriteOperationResponseList = &s_BatchWriteOperationResponseList
-var _BatchWriteOperationResponseList_member = &s_BatchWriteOperationResponseList_member
-
-var _BinaryAttributeValue = &s_BinaryAttributeValue
-
-var _Bool = &s_Bool
-
-var _BooleanAttributeValue = &s_BooleanAttributeValue
-
-var CannotListParentOfRootException = &sCannotListParentOfRootException
-var CannotListParentOfRootException_Message = &sCannotListParentOfRootException_Message
-
-var ConsistencyLevel = &sConsistencyLevel
-var ConsistencyLevel_SERIALIZABLE = &sConsistencyLevel_SERIALIZABLE
-var ConsistencyLevel_EVENTUAL = &sConsistencyLevel_EVENTUAL
-
-var _Date = &s_Date
-
-var _DatetimeAttributeValue = &s_DatetimeAttributeValue
-
-var Directory = &sDirectory
-var Directory_Name = &sDirectory_Name
-var Directory_DirectoryArn = &sDirectory_DirectoryArn
-var Directory_State = &sDirectory_State
-var Directory_CreationDateTime = &sDirectory_CreationDateTime
-
-var DirectoryAlreadyExistsException = &sDirectoryAlreadyExistsException
-var DirectoryAlreadyExistsException_Message = &sDirectoryAlreadyExistsException_Message
-
-var _DirectoryArn = &s_DirectoryArn
-
-var DirectoryDeletedException = &sDirectoryDeletedException
-var DirectoryDeletedException_Message = &sDirectoryDeletedException_Message
-
-var _DirectoryList = &s_DirectoryList
-var _DirectoryList_member = &s_DirectoryList_member
-
-var _DirectoryName = &s_DirectoryName
-
-var DirectoryNotDisabledException = &sDirectoryNotDisabledException
-var DirectoryNotDisabledException_Message = &sDirectoryNotDisabledException_Message
-
-var DirectoryNotEnabledException = &sDirectoryNotEnabledException
-var DirectoryNotEnabledException_Message = &sDirectoryNotEnabledException_Message
-
-var DirectoryState = &sDirectoryState
-var DirectoryState_ENABLED = &sDirectoryState_ENABLED
-var DirectoryState_DISABLED = &sDirectoryState_DISABLED
-var DirectoryState_DELETED = &sDirectoryState_DELETED
-
-var _ExceptionMessage = &s_ExceptionMessage
-
-var Facet = &sFacet
-var Facet_Name = &sFacet_Name
-var Facet_ObjectType = &sFacet_ObjectType
-var Facet_FacetStyle = &sFacet_FacetStyle
-
-var FacetAlreadyExistsException = &sFacetAlreadyExistsException
-var FacetAlreadyExistsException_Message = &sFacetAlreadyExistsException_Message
-
-var FacetAttribute = &sFacetAttribute
-var FacetAttribute_Name = &sFacetAttribute_Name
-var FacetAttribute_AttributeDefinition = &sFacetAttribute_AttributeDefinition
-var FacetAttribute_AttributeReference = &sFacetAttribute_AttributeReference
-var FacetAttribute_RequiredBehavior = &sFacetAttribute_RequiredBehavior
-
-var FacetAttributeDefinition = &sFacetAttributeDefinition
-var FacetAttributeDefinition_Type = &sFacetAttributeDefinition_Type
-var FacetAttributeDefinition_DefaultValue = &sFacetAttributeDefinition_DefaultValue
-var FacetAttributeDefinition_IsImmutable = &sFacetAttributeDefinition_IsImmutable
-var FacetAttributeDefinition_Rules = &sFacetAttributeDefinition_Rules
-
-var _FacetAttributeList = &s_FacetAttributeList
-var _FacetAttributeList_member = &s_FacetAttributeList_member
-
-var FacetAttributeReference = &sFacetAttributeReference
-var FacetAttributeReference_TargetFacetName = &sFacetAttributeReference_TargetFacetName
-var FacetAttributeReference_TargetAttributeName = &sFacetAttributeReference_TargetAttributeName
-
-var FacetAttributeType = &sFacetAttributeType
-var FacetAttributeType_STRING = &sFacetAttributeType_STRING
-var FacetAttributeType_BINARY = &sFacetAttributeType_BINARY
-var FacetAttributeType_BOOLEAN = &sFacetAttributeType_BOOLEAN
-var FacetAttributeType_NUMBER = &sFacetAttributeType_NUMBER
-var FacetAttributeType_DATETIME = &sFacetAttributeType_DATETIME
-var FacetAttributeType_VARIANT = &sFacetAttributeType_VARIANT
-
-var FacetAttributeUpdate = &sFacetAttributeUpdate
-var FacetAttributeUpdate_Attribute = &sFacetAttributeUpdate_Attribute
-var FacetAttributeUpdate_Action = &sFacetAttributeUpdate_Action
-
-var _FacetAttributeUpdateList = &s_FacetAttributeUpdateList
-var _FacetAttributeUpdateList_member = &s_FacetAttributeUpdateList_member
-
-var FacetInUseException = &sFacetInUseException
-var FacetInUseException_Message = &sFacetInUseException_Message
-
-var _FacetName = &s_FacetName
-
-var _FacetNameList = &s_FacetNameList
-var _FacetNameList_member = &s_FacetNameList_member
-
-var FacetNotFoundException = &sFacetNotFoundException
-var FacetNotFoundException_Message = &sFacetNotFoundException_Message
-
-var FacetStyle = &sFacetStyle
-var FacetStyle_STATIC = &sFacetStyle_STATIC
-var FacetStyle_DYNAMIC = &sFacetStyle_DYNAMIC
-
-var FacetValidationException = &sFacetValidationException
-var FacetValidationException_Message = &sFacetValidationException_Message
-
-var IncompatibleSchemaException = &sIncompatibleSchemaException
-var IncompatibleSchemaException_Message = &sIncompatibleSchemaException_Message
-
-var IndexAttachment = &sIndexAttachment
-var IndexAttachment_IndexedAttributes = &sIndexAttachment_IndexedAttributes
-var IndexAttachment_ObjectIdentifier = &sIndexAttachment_ObjectIdentifier
-
-var _IndexAttachmentList = &s_IndexAttachmentList
-var _IndexAttachmentList_member = &s_IndexAttachmentList_member
-
-var IndexedAttributeMissingException = &sIndexedAttributeMissingException
-var IndexedAttributeMissingException_Message = &sIndexedAttributeMissingException_Message
-
-var InternalServiceException = &sInternalServiceException
-var InternalServiceException_Message = &sInternalServiceException_Message
-
-var InvalidArnException = &sInvalidArnException
-var InvalidArnException_Message = &sInvalidArnException_Message
-
-var InvalidAttachmentException = &sInvalidAttachmentException
-var InvalidAttachmentException_Message = &sInvalidAttachmentException_Message
-
-var InvalidFacetUpdateException = &sInvalidFacetUpdateException
-var InvalidFacetUpdateException_Message = &sInvalidFacetUpdateException_Message
-
-var InvalidNextTokenException = &sInvalidNextTokenException
-var InvalidNextTokenException_Message = &sInvalidNextTokenException_Message
-
-var InvalidRuleException = &sInvalidRuleException
-var InvalidRuleException_Message = &sInvalidRuleException_Message
-
-var InvalidSchemaDocException = &sInvalidSchemaDocException
-var InvalidSchemaDocException_Message = &sInvalidSchemaDocException_Message
-
-var InvalidTaggingRequestException = &sInvalidTaggingRequestException
-var InvalidTaggingRequestException_Message = &sInvalidTaggingRequestException_Message
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_Message = &sLimitExceededException_Message
-
-var LinkAttributeAction = &sLinkAttributeAction
-var LinkAttributeAction_AttributeActionType = &sLinkAttributeAction_AttributeActionType
-var LinkAttributeAction_AttributeUpdateValue = &sLinkAttributeAction_AttributeUpdateValue
-
-var LinkAttributeUpdate = &sLinkAttributeUpdate
-var LinkAttributeUpdate_AttributeKey = &sLinkAttributeUpdate_AttributeKey
-var LinkAttributeUpdate_AttributeAction = &sLinkAttributeUpdate_AttributeAction
-
-var _LinkAttributeUpdateList = &s_LinkAttributeUpdateList
-var _LinkAttributeUpdateList_member = &s_LinkAttributeUpdateList_member
-
-var _LinkName = &s_LinkName
-
-var LinkNameAlreadyInUseException = &sLinkNameAlreadyInUseException
-var LinkNameAlreadyInUseException_Message = &sLinkNameAlreadyInUseException_Message
-
-var _LinkNameToObjectIdentifierMap = &s_LinkNameToObjectIdentifierMap
-var _LinkNameToObjectIdentifierMap_key = &s_LinkNameToObjectIdentifierMap_key
-var _LinkNameToObjectIdentifierMap_value = &s_LinkNameToObjectIdentifierMap_value
-
-var _NextToken = &s_NextToken
-
-var NotIndexException = &sNotIndexException
-var NotIndexException_Message = &sNotIndexException_Message
-
-var NotNodeException = &sNotNodeException
-var NotNodeException_Message = &sNotNodeException_Message
-
-var NotPolicyException = &sNotPolicyException
-var NotPolicyException_Message = &sNotPolicyException_Message
-
-var _NumberAttributeValue = &s_NumberAttributeValue
-
-var _NumberResults = &s_NumberResults
-
-var ObjectAlreadyDetachedException = &sObjectAlreadyDetachedException
-var ObjectAlreadyDetachedException_Message = &sObjectAlreadyDetachedException_Message
-
-var ObjectAttributeAction = &sObjectAttributeAction
-var ObjectAttributeAction_ObjectAttributeActionType = &sObjectAttributeAction_ObjectAttributeActionType
-var ObjectAttributeAction_ObjectAttributeUpdateValue = &sObjectAttributeAction_ObjectAttributeUpdateValue
-
-var ObjectAttributeRange = &sObjectAttributeRange
-var ObjectAttributeRange_AttributeKey = &sObjectAttributeRange_AttributeKey
-var ObjectAttributeRange_Range = &sObjectAttributeRange_Range
-
-var _ObjectAttributeRangeList = &s_ObjectAttributeRangeList
-var _ObjectAttributeRangeList_member = &s_ObjectAttributeRangeList_member
-
-var ObjectAttributeUpdate = &sObjectAttributeUpdate
-var ObjectAttributeUpdate_ObjectAttributeKey = &sObjectAttributeUpdate_ObjectAttributeKey
-var ObjectAttributeUpdate_ObjectAttributeAction = &sObjectAttributeUpdate_ObjectAttributeAction
-
-var _ObjectAttributeUpdateList = &s_ObjectAttributeUpdateList
-var _ObjectAttributeUpdateList_member = &s_ObjectAttributeUpdateList_member
-
-var _ObjectIdentifier = &s_ObjectIdentifier
-
-var _ObjectIdentifierAndLinkNameList = &s_ObjectIdentifierAndLinkNameList
-var _ObjectIdentifierAndLinkNameList_member = &s_ObjectIdentifierAndLinkNameList_member
-
-var ObjectIdentifierAndLinkNameTuple = &sObjectIdentifierAndLinkNameTuple
-var ObjectIdentifierAndLinkNameTuple_ObjectIdentifier = &sObjectIdentifierAndLinkNameTuple_ObjectIdentifier
-var ObjectIdentifierAndLinkNameTuple_LinkName = &sObjectIdentifierAndLinkNameTuple_LinkName
-
-var _ObjectIdentifierList = &s_ObjectIdentifierList
-var _ObjectIdentifierList_member = &s_ObjectIdentifierList_member
-
-var _ObjectIdentifierToLinkNameMap = &s_ObjectIdentifierToLinkNameMap
-var _ObjectIdentifierToLinkNameMap_key = &s_ObjectIdentifierToLinkNameMap_key
-var _ObjectIdentifierToLinkNameMap_value = &s_ObjectIdentifierToLinkNameMap_value
-
-var ObjectNotDetachedException = &sObjectNotDetachedException
-var ObjectNotDetachedException_Message = &sObjectNotDetachedException_Message
-
-var ObjectReference = &sObjectReference
-var ObjectReference_Selector = &sObjectReference_Selector
-
-var ObjectType = &sObjectType
-var ObjectType_NODE = &sObjectType_NODE
-var ObjectType_LEAF_NODE = &sObjectType_LEAF_NODE
-var ObjectType_POLICY = &sObjectType_POLICY
-var ObjectType_INDEX = &sObjectType_INDEX
-
-var _PathString = &s_PathString
-
-var PathToObjectIdentifiers = &sPathToObjectIdentifiers
-var PathToObjectIdentifiers_Path = &sPathToObjectIdentifiers_Path
-var PathToObjectIdentifiers_ObjectIdentifiers = &sPathToObjectIdentifiers_ObjectIdentifiers
-
-var _PathToObjectIdentifiersList = &s_PathToObjectIdentifiersList
-var _PathToObjectIdentifiersList_member = &s_PathToObjectIdentifiersList_member
-
-var PolicyAttachment = &sPolicyAttachment
-var PolicyAttachment_PolicyId = &sPolicyAttachment_PolicyId
-var PolicyAttachment_ObjectIdentifier = &sPolicyAttachment_ObjectIdentifier
-var PolicyAttachment_PolicyType = &sPolicyAttachment_PolicyType
-
-var _PolicyAttachmentList = &s_PolicyAttachmentList
-var _PolicyAttachmentList_member = &s_PolicyAttachmentList_member
-
-var PolicyToPath = &sPolicyToPath
-var PolicyToPath_Path = &sPolicyToPath_Path
-var PolicyToPath_Policies = &sPolicyToPath_Policies
-
-var _PolicyToPathList = &s_PolicyToPathList
-var _PolicyToPathList_member = &s_PolicyToPathList_member
-
-var _PolicyType = &s_PolicyType
-
-var RangeMode = &sRangeMode
-var RangeMode_FIRST = &sRangeMode_FIRST
-var RangeMode_LAST = &sRangeMode_LAST
-var RangeMode_LAST_BEFORE_MISSING_VALUES = &sRangeMode_LAST_BEFORE_MISSING_VALUES
-var RangeMode_INCLUSIVE = &sRangeMode_INCLUSIVE
-var RangeMode_EXCLUSIVE = &sRangeMode_EXCLUSIVE
-
-var RequiredAttributeBehavior = &sRequiredAttributeBehavior
-var RequiredAttributeBehavior_REQUIRED_ALWAYS = &sRequiredAttributeBehavior_REQUIRED_ALWAYS
-var RequiredAttributeBehavior_NOT_REQUIRED = &sRequiredAttributeBehavior_NOT_REQUIRED
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var RetryableConflictException = &sRetryableConflictException
-var RetryableConflictException_Message = &sRetryableConflictException_Message
-
-var Rule = &sRule
-var Rule_Type = &sRule_Type
-var Rule_Parameters = &sRule_Parameters
-
-var _RuleKey = &s_RuleKey
-
-var _RuleMap = &s_RuleMap
-var _RuleMap_key = &s_RuleMap_key
-var _RuleMap_value = &s_RuleMap_value
-
-var _RuleParameterKey = &s_RuleParameterKey
-
-var _RuleParameterMap = &s_RuleParameterMap
-var _RuleParameterMap_key = &s_RuleParameterMap_key
-var _RuleParameterMap_value = &s_RuleParameterMap_value
-
-var _RuleParameterValue = &s_RuleParameterValue
-
-var RuleType = &sRuleType
-var RuleType_BINARY_LENGTH = &sRuleType_BINARY_LENGTH
-var RuleType_NUMBER_COMPARISON = &sRuleType_NUMBER_COMPARISON
-var RuleType_STRING_FROM_SET = &sRuleType_STRING_FROM_SET
-var RuleType_STRING_LENGTH = &sRuleType_STRING_LENGTH
-
-var SchemaAlreadyExistsException = &sSchemaAlreadyExistsException
-var SchemaAlreadyExistsException_Message = &sSchemaAlreadyExistsException_Message
-
-var SchemaAlreadyPublishedException = &sSchemaAlreadyPublishedException
-var SchemaAlreadyPublishedException_Message = &sSchemaAlreadyPublishedException_Message
-
-var SchemaFacet = &sSchemaFacet
-var SchemaFacet_SchemaArn = &sSchemaFacet_SchemaArn
-var SchemaFacet_FacetName = &sSchemaFacet_FacetName
-
-var _SchemaFacetList = &s_SchemaFacetList
-var _SchemaFacetList_member = &s_SchemaFacetList_member
-
-var _SchemaJsonDocument = &s_SchemaJsonDocument
-
-var _SchemaName = &s_SchemaName
-
-var _SelectorObjectReference = &s_SelectorObjectReference
-
-var StillContainsLinksException = &sStillContainsLinksException
-var StillContainsLinksException_Message = &sStillContainsLinksException_Message
-
-var _StringAttributeValue = &s_StringAttributeValue
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagsNumberResults = &s_TagsNumberResults
-
-var _TagValue = &s_TagValue
-
-var TypedAttributeValue = &sTypedAttributeValue
-var TypedAttributeValue_StringValue = &sTypedAttributeValue_StringValue
-var TypedAttributeValue_BinaryValue = &sTypedAttributeValue_BinaryValue
-var TypedAttributeValue_BooleanValue = &sTypedAttributeValue_BooleanValue
-var TypedAttributeValue_NumberValue = &sTypedAttributeValue_NumberValue
-var TypedAttributeValue_DatetimeValue = &sTypedAttributeValue_DatetimeValue
-
-var TypedAttributeValueRange = &sTypedAttributeValueRange
-var TypedAttributeValueRange_StartMode = &sTypedAttributeValueRange_StartMode
-var TypedAttributeValueRange_StartValue = &sTypedAttributeValueRange_StartValue
-var TypedAttributeValueRange_EndMode = &sTypedAttributeValueRange_EndMode
-var TypedAttributeValueRange_EndValue = &sTypedAttributeValueRange_EndValue
-
-var TypedLinkAttributeDefinition = &sTypedLinkAttributeDefinition
-var TypedLinkAttributeDefinition_Name = &sTypedLinkAttributeDefinition_Name
-var TypedLinkAttributeDefinition_Type = &sTypedLinkAttributeDefinition_Type
-var TypedLinkAttributeDefinition_DefaultValue = &sTypedLinkAttributeDefinition_DefaultValue
-var TypedLinkAttributeDefinition_IsImmutable = &sTypedLinkAttributeDefinition_IsImmutable
-var TypedLinkAttributeDefinition_Rules = &sTypedLinkAttributeDefinition_Rules
-var TypedLinkAttributeDefinition_RequiredBehavior = &sTypedLinkAttributeDefinition_RequiredBehavior
-
-var _TypedLinkAttributeDefinitionList = &s_TypedLinkAttributeDefinitionList
-var _TypedLinkAttributeDefinitionList_member = &s_TypedLinkAttributeDefinitionList_member
-
-var TypedLinkAttributeRange = &sTypedLinkAttributeRange
-var TypedLinkAttributeRange_AttributeName = &sTypedLinkAttributeRange_AttributeName
-var TypedLinkAttributeRange_Range = &sTypedLinkAttributeRange_Range
-
-var _TypedLinkAttributeRangeList = &s_TypedLinkAttributeRangeList
-var _TypedLinkAttributeRangeList_member = &s_TypedLinkAttributeRangeList_member
-
-var TypedLinkFacet = &sTypedLinkFacet
-var TypedLinkFacet_Name = &sTypedLinkFacet_Name
-var TypedLinkFacet_Attributes = &sTypedLinkFacet_Attributes
-var TypedLinkFacet_IdentityAttributeOrder = &sTypedLinkFacet_IdentityAttributeOrder
-
-var TypedLinkFacetAttributeUpdate = &sTypedLinkFacetAttributeUpdate
-var TypedLinkFacetAttributeUpdate_Attribute = &sTypedLinkFacetAttributeUpdate_Attribute
-var TypedLinkFacetAttributeUpdate_Action = &sTypedLinkFacetAttributeUpdate_Action
-
-var _TypedLinkFacetAttributeUpdateList = &s_TypedLinkFacetAttributeUpdateList
-var _TypedLinkFacetAttributeUpdateList_member = &s_TypedLinkFacetAttributeUpdateList_member
-
-var _TypedLinkName = &s_TypedLinkName
-
-var _TypedLinkNameList = &s_TypedLinkNameList
-var _TypedLinkNameList_member = &s_TypedLinkNameList_member
-
-var TypedLinkSchemaAndFacetName = &sTypedLinkSchemaAndFacetName
-var TypedLinkSchemaAndFacetName_SchemaArn = &sTypedLinkSchemaAndFacetName_SchemaArn
-var TypedLinkSchemaAndFacetName_TypedLinkName = &sTypedLinkSchemaAndFacetName_TypedLinkName
-
-var TypedLinkSpecifier = &sTypedLinkSpecifier
-var TypedLinkSpecifier_TypedLinkFacet = &sTypedLinkSpecifier_TypedLinkFacet
-var TypedLinkSpecifier_SourceObjectReference = &sTypedLinkSpecifier_SourceObjectReference
-var TypedLinkSpecifier_TargetObjectReference = &sTypedLinkSpecifier_TargetObjectReference
-var TypedLinkSpecifier_IdentityAttributeValues = &sTypedLinkSpecifier_IdentityAttributeValues
-
-var _TypedLinkSpecifierList = &s_TypedLinkSpecifierList
-var _TypedLinkSpecifierList_member = &s_TypedLinkSpecifierList_member
-
-var UnsupportedIndexTypeException = &sUnsupportedIndexTypeException
-var UnsupportedIndexTypeException_Message = &sUnsupportedIndexTypeException_Message
-
-var UpdateActionType = &sUpdateActionType
-var UpdateActionType_CREATE_OR_UPDATE = &sUpdateActionType_CREATE_OR_UPDATE
-var UpdateActionType_DELETE = &sUpdateActionType_DELETE
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var _Version = &s_Version
-
-var AddFacetToObjectRequest = &sAddFacetToObjectRequest
-var AddFacetToObjectRequest_DirectoryArn = &sAddFacetToObjectRequest_DirectoryArn
-var AddFacetToObjectRequest_SchemaFacet = &sAddFacetToObjectRequest_SchemaFacet
-var AddFacetToObjectRequest_ObjectAttributeList = &sAddFacetToObjectRequest_ObjectAttributeList
-var AddFacetToObjectRequest_ObjectReference = &sAddFacetToObjectRequest_ObjectReference
-
-var AddFacetToObjectResponse = &sAddFacetToObjectResponse
-
-var ApplySchemaRequest = &sApplySchemaRequest
-var ApplySchemaRequest_PublishedSchemaArn = &sApplySchemaRequest_PublishedSchemaArn
-var ApplySchemaRequest_DirectoryArn = &sApplySchemaRequest_DirectoryArn
-
-var ApplySchemaResponse = &sApplySchemaResponse
-var ApplySchemaResponse_AppliedSchemaArn = &sApplySchemaResponse_AppliedSchemaArn
-var ApplySchemaResponse_DirectoryArn = &sApplySchemaResponse_DirectoryArn
-
-var AttachObjectRequest = &sAttachObjectRequest
-var AttachObjectRequest_DirectoryArn = &sAttachObjectRequest_DirectoryArn
-var AttachObjectRequest_ParentReference = &sAttachObjectRequest_ParentReference
-var AttachObjectRequest_ChildReference = &sAttachObjectRequest_ChildReference
-var AttachObjectRequest_LinkName = &sAttachObjectRequest_LinkName
-
-var AttachObjectResponse = &sAttachObjectResponse
-var AttachObjectResponse_AttachedObjectIdentifier = &sAttachObjectResponse_AttachedObjectIdentifier
-
-var AttachPolicyRequest = &sAttachPolicyRequest
-var AttachPolicyRequest_DirectoryArn = &sAttachPolicyRequest_DirectoryArn
-var AttachPolicyRequest_PolicyReference = &sAttachPolicyRequest_PolicyReference
-var AttachPolicyRequest_ObjectReference = &sAttachPolicyRequest_ObjectReference
-
-var AttachPolicyResponse = &sAttachPolicyResponse
-
-var AttachToIndexRequest = &sAttachToIndexRequest
-var AttachToIndexRequest_DirectoryArn = &sAttachToIndexRequest_DirectoryArn
-var AttachToIndexRequest_IndexReference = &sAttachToIndexRequest_IndexReference
-var AttachToIndexRequest_TargetReference = &sAttachToIndexRequest_TargetReference
-
-var AttachToIndexResponse = &sAttachToIndexResponse
-var AttachToIndexResponse_AttachedObjectIdentifier = &sAttachToIndexResponse_AttachedObjectIdentifier
-
-var AttachTypedLinkRequest = &sAttachTypedLinkRequest
-var AttachTypedLinkRequest_DirectoryArn = &sAttachTypedLinkRequest_DirectoryArn
-var AttachTypedLinkRequest_SourceObjectReference = &sAttachTypedLinkRequest_SourceObjectReference
-var AttachTypedLinkRequest_TargetObjectReference = &sAttachTypedLinkRequest_TargetObjectReference
-var AttachTypedLinkRequest_TypedLinkFacet = &sAttachTypedLinkRequest_TypedLinkFacet
-var AttachTypedLinkRequest_Attributes = &sAttachTypedLinkRequest_Attributes
-
-var AttachTypedLinkResponse = &sAttachTypedLinkResponse
-var AttachTypedLinkResponse_TypedLinkSpecifier = &sAttachTypedLinkResponse_TypedLinkSpecifier
-
-var BatchReadRequest = &sBatchReadRequest
-var BatchReadRequest_DirectoryArn = &sBatchReadRequest_DirectoryArn
-var BatchReadRequest_Operations = &sBatchReadRequest_Operations
-var BatchReadRequest_ConsistencyLevel = &sBatchReadRequest_ConsistencyLevel
-
-var BatchReadResponse = &sBatchReadResponse
-var BatchReadResponse_Responses = &sBatchReadResponse_Responses
-
-var BatchWriteRequest = &sBatchWriteRequest
-var BatchWriteRequest_DirectoryArn = &sBatchWriteRequest_DirectoryArn
-var BatchWriteRequest_Operations = &sBatchWriteRequest_Operations
-
-var BatchWriteResponse = &sBatchWriteResponse
-var BatchWriteResponse_Responses = &sBatchWriteResponse_Responses
-
-var CreateDirectoryRequest = &sCreateDirectoryRequest
-var CreateDirectoryRequest_Name = &sCreateDirectoryRequest_Name
-var CreateDirectoryRequest_SchemaArn = &sCreateDirectoryRequest_SchemaArn
-
-var CreateDirectoryResponse = &sCreateDirectoryResponse
-var CreateDirectoryResponse_DirectoryArn = &sCreateDirectoryResponse_DirectoryArn
-var CreateDirectoryResponse_Name = &sCreateDirectoryResponse_Name
-var CreateDirectoryResponse_ObjectIdentifier = &sCreateDirectoryResponse_ObjectIdentifier
-var CreateDirectoryResponse_AppliedSchemaArn = &sCreateDirectoryResponse_AppliedSchemaArn
-
-var CreateFacetRequest = &sCreateFacetRequest
-var CreateFacetRequest_SchemaArn = &sCreateFacetRequest_SchemaArn
-var CreateFacetRequest_Name = &sCreateFacetRequest_Name
-var CreateFacetRequest_Attributes = &sCreateFacetRequest_Attributes
-var CreateFacetRequest_ObjectType = &sCreateFacetRequest_ObjectType
-var CreateFacetRequest_FacetStyle = &sCreateFacetRequest_FacetStyle
-
-var CreateFacetResponse = &sCreateFacetResponse
-
-var CreateIndexRequest = &sCreateIndexRequest
-var CreateIndexRequest_DirectoryArn = &sCreateIndexRequest_DirectoryArn
-var CreateIndexRequest_OrderedIndexedAttributeList = &sCreateIndexRequest_OrderedIndexedAttributeList
-var CreateIndexRequest_IsUnique = &sCreateIndexRequest_IsUnique
-var CreateIndexRequest_ParentReference = &sCreateIndexRequest_ParentReference
-var CreateIndexRequest_LinkName = &sCreateIndexRequest_LinkName
-
-var CreateIndexResponse = &sCreateIndexResponse
-var CreateIndexResponse_ObjectIdentifier = &sCreateIndexResponse_ObjectIdentifier
-
-var CreateObjectRequest = &sCreateObjectRequest
-var CreateObjectRequest_DirectoryArn = &sCreateObjectRequest_DirectoryArn
-var CreateObjectRequest_SchemaFacets = &sCreateObjectRequest_SchemaFacets
-var CreateObjectRequest_ObjectAttributeList = &sCreateObjectRequest_ObjectAttributeList
-var CreateObjectRequest_ParentReference = &sCreateObjectRequest_ParentReference
-var CreateObjectRequest_LinkName = &sCreateObjectRequest_LinkName
-
-var CreateObjectResponse = &sCreateObjectResponse
-var CreateObjectResponse_ObjectIdentifier = &sCreateObjectResponse_ObjectIdentifier
-
-var CreateSchemaRequest = &sCreateSchemaRequest
-var CreateSchemaRequest_Name = &sCreateSchemaRequest_Name
-
-var CreateSchemaResponse = &sCreateSchemaResponse
-var CreateSchemaResponse_SchemaArn = &sCreateSchemaResponse_SchemaArn
-
-var CreateTypedLinkFacetRequest = &sCreateTypedLinkFacetRequest
-var CreateTypedLinkFacetRequest_SchemaArn = &sCreateTypedLinkFacetRequest_SchemaArn
-var CreateTypedLinkFacetRequest_Facet = &sCreateTypedLinkFacetRequest_Facet
-
-var CreateTypedLinkFacetResponse = &sCreateTypedLinkFacetResponse
-
-var DeleteDirectoryRequest = &sDeleteDirectoryRequest
-var DeleteDirectoryRequest_DirectoryArn = &sDeleteDirectoryRequest_DirectoryArn
-
-var DeleteDirectoryResponse = &sDeleteDirectoryResponse
-var DeleteDirectoryResponse_DirectoryArn = &sDeleteDirectoryResponse_DirectoryArn
-
-var DeleteFacetRequest = &sDeleteFacetRequest
-var DeleteFacetRequest_SchemaArn = &sDeleteFacetRequest_SchemaArn
-var DeleteFacetRequest_Name = &sDeleteFacetRequest_Name
-
-var DeleteFacetResponse = &sDeleteFacetResponse
-
-var DeleteObjectRequest = &sDeleteObjectRequest
-var DeleteObjectRequest_DirectoryArn = &sDeleteObjectRequest_DirectoryArn
-var DeleteObjectRequest_ObjectReference = &sDeleteObjectRequest_ObjectReference
-
-var DeleteObjectResponse = &sDeleteObjectResponse
-
-var DeleteSchemaRequest = &sDeleteSchemaRequest
-var DeleteSchemaRequest_SchemaArn = &sDeleteSchemaRequest_SchemaArn
-
-var DeleteSchemaResponse = &sDeleteSchemaResponse
-var DeleteSchemaResponse_SchemaArn = &sDeleteSchemaResponse_SchemaArn
-
-var DeleteTypedLinkFacetRequest = &sDeleteTypedLinkFacetRequest
-var DeleteTypedLinkFacetRequest_SchemaArn = &sDeleteTypedLinkFacetRequest_SchemaArn
-var DeleteTypedLinkFacetRequest_Name = &sDeleteTypedLinkFacetRequest_Name
-
-var DeleteTypedLinkFacetResponse = &sDeleteTypedLinkFacetResponse
-
-var DetachFromIndexRequest = &sDetachFromIndexRequest
-var DetachFromIndexRequest_DirectoryArn = &sDetachFromIndexRequest_DirectoryArn
-var DetachFromIndexRequest_IndexReference = &sDetachFromIndexRequest_IndexReference
-var DetachFromIndexRequest_TargetReference = &sDetachFromIndexRequest_TargetReference
-
-var DetachFromIndexResponse = &sDetachFromIndexResponse
-var DetachFromIndexResponse_DetachedObjectIdentifier = &sDetachFromIndexResponse_DetachedObjectIdentifier
-
-var DetachObjectRequest = &sDetachObjectRequest
-var DetachObjectRequest_DirectoryArn = &sDetachObjectRequest_DirectoryArn
-var DetachObjectRequest_ParentReference = &sDetachObjectRequest_ParentReference
-var DetachObjectRequest_LinkName = &sDetachObjectRequest_LinkName
-
-var DetachObjectResponse = &sDetachObjectResponse
-var DetachObjectResponse_DetachedObjectIdentifier = &sDetachObjectResponse_DetachedObjectIdentifier
-
-var DetachPolicyRequest = &sDetachPolicyRequest
-var DetachPolicyRequest_DirectoryArn = &sDetachPolicyRequest_DirectoryArn
-var DetachPolicyRequest_PolicyReference = &sDetachPolicyRequest_PolicyReference
-var DetachPolicyRequest_ObjectReference = &sDetachPolicyRequest_ObjectReference
-
-var DetachPolicyResponse = &sDetachPolicyResponse
-
-var DetachTypedLinkRequest = &sDetachTypedLinkRequest
-var DetachTypedLinkRequest_DirectoryArn = &sDetachTypedLinkRequest_DirectoryArn
-var DetachTypedLinkRequest_TypedLinkSpecifier = &sDetachTypedLinkRequest_TypedLinkSpecifier
-
-var DisableDirectoryRequest = &sDisableDirectoryRequest
-var DisableDirectoryRequest_DirectoryArn = &sDisableDirectoryRequest_DirectoryArn
-
-var DisableDirectoryResponse = &sDisableDirectoryResponse
-var DisableDirectoryResponse_DirectoryArn = &sDisableDirectoryResponse_DirectoryArn
-
-var EnableDirectoryRequest = &sEnableDirectoryRequest
-var EnableDirectoryRequest_DirectoryArn = &sEnableDirectoryRequest_DirectoryArn
-
-var EnableDirectoryResponse = &sEnableDirectoryResponse
-var EnableDirectoryResponse_DirectoryArn = &sEnableDirectoryResponse_DirectoryArn
-
-var GetAppliedSchemaVersionRequest = &sGetAppliedSchemaVersionRequest
-var GetAppliedSchemaVersionRequest_SchemaArn = &sGetAppliedSchemaVersionRequest_SchemaArn
-
-var GetAppliedSchemaVersionResponse = &sGetAppliedSchemaVersionResponse
-var GetAppliedSchemaVersionResponse_AppliedSchemaArn = &sGetAppliedSchemaVersionResponse_AppliedSchemaArn
-
-var GetDirectoryRequest = &sGetDirectoryRequest
-var GetDirectoryRequest_DirectoryArn = &sGetDirectoryRequest_DirectoryArn
-
-var GetDirectoryResponse = &sGetDirectoryResponse
-var GetDirectoryResponse_Directory = &sGetDirectoryResponse_Directory
-
-var GetFacetRequest = &sGetFacetRequest
-var GetFacetRequest_SchemaArn = &sGetFacetRequest_SchemaArn
-var GetFacetRequest_Name = &sGetFacetRequest_Name
-
-var GetFacetResponse = &sGetFacetResponse
-var GetFacetResponse_Facet = &sGetFacetResponse_Facet
-
-var GetLinkAttributesRequest = &sGetLinkAttributesRequest
-var GetLinkAttributesRequest_DirectoryArn = &sGetLinkAttributesRequest_DirectoryArn
-var GetLinkAttributesRequest_TypedLinkSpecifier = &sGetLinkAttributesRequest_TypedLinkSpecifier
-var GetLinkAttributesRequest_AttributeNames = &sGetLinkAttributesRequest_AttributeNames
-var GetLinkAttributesRequest_ConsistencyLevel = &sGetLinkAttributesRequest_ConsistencyLevel
-
-var GetLinkAttributesResponse = &sGetLinkAttributesResponse
-var GetLinkAttributesResponse_Attributes = &sGetLinkAttributesResponse_Attributes
-
-var GetObjectAttributesRequest = &sGetObjectAttributesRequest
-var GetObjectAttributesRequest_DirectoryArn = &sGetObjectAttributesRequest_DirectoryArn
-var GetObjectAttributesRequest_ObjectReference = &sGetObjectAttributesRequest_ObjectReference
-var GetObjectAttributesRequest_ConsistencyLevel = &sGetObjectAttributesRequest_ConsistencyLevel
-var GetObjectAttributesRequest_SchemaFacet = &sGetObjectAttributesRequest_SchemaFacet
-var GetObjectAttributesRequest_AttributeNames = &sGetObjectAttributesRequest_AttributeNames
-
-var GetObjectAttributesResponse = &sGetObjectAttributesResponse
-var GetObjectAttributesResponse_Attributes = &sGetObjectAttributesResponse_Attributes
-
-var GetObjectInformationRequest = &sGetObjectInformationRequest
-var GetObjectInformationRequest_DirectoryArn = &sGetObjectInformationRequest_DirectoryArn
-var GetObjectInformationRequest_ObjectReference = &sGetObjectInformationRequest_ObjectReference
-var GetObjectInformationRequest_ConsistencyLevel = &sGetObjectInformationRequest_ConsistencyLevel
-
-var GetObjectInformationResponse = &sGetObjectInformationResponse
-var GetObjectInformationResponse_SchemaFacets = &sGetObjectInformationResponse_SchemaFacets
-var GetObjectInformationResponse_ObjectIdentifier = &sGetObjectInformationResponse_ObjectIdentifier
-
-var GetSchemaAsJsonRequest = &sGetSchemaAsJsonRequest
-var GetSchemaAsJsonRequest_SchemaArn = &sGetSchemaAsJsonRequest_SchemaArn
-
-var GetSchemaAsJsonResponse = &sGetSchemaAsJsonResponse
-var GetSchemaAsJsonResponse_Name = &sGetSchemaAsJsonResponse_Name
-var GetSchemaAsJsonResponse_Document = &sGetSchemaAsJsonResponse_Document
-
-var GetTypedLinkFacetInformationRequest = &sGetTypedLinkFacetInformationRequest
-var GetTypedLinkFacetInformationRequest_SchemaArn = &sGetTypedLinkFacetInformationRequest_SchemaArn
-var GetTypedLinkFacetInformationRequest_Name = &sGetTypedLinkFacetInformationRequest_Name
-
-var GetTypedLinkFacetInformationResponse = &sGetTypedLinkFacetInformationResponse
-var GetTypedLinkFacetInformationResponse_IdentityAttributeOrder = &sGetTypedLinkFacetInformationResponse_IdentityAttributeOrder
-
-var ListAppliedSchemaArnsRequest = &sListAppliedSchemaArnsRequest
-var ListAppliedSchemaArnsRequest_DirectoryArn = &sListAppliedSchemaArnsRequest_DirectoryArn
-var ListAppliedSchemaArnsRequest_SchemaArn = &sListAppliedSchemaArnsRequest_SchemaArn
-var ListAppliedSchemaArnsRequest_NextToken = &sListAppliedSchemaArnsRequest_NextToken
-var ListAppliedSchemaArnsRequest_MaxResults = &sListAppliedSchemaArnsRequest_MaxResults
-
-var ListAppliedSchemaArnsResponse = &sListAppliedSchemaArnsResponse
-var ListAppliedSchemaArnsResponse_SchemaArns = &sListAppliedSchemaArnsResponse_SchemaArns
-var ListAppliedSchemaArnsResponse_NextToken = &sListAppliedSchemaArnsResponse_NextToken
-
-var ListAttachedIndicesRequest = &sListAttachedIndicesRequest
-var ListAttachedIndicesRequest_DirectoryArn = &sListAttachedIndicesRequest_DirectoryArn
-var ListAttachedIndicesRequest_TargetReference = &sListAttachedIndicesRequest_TargetReference
-var ListAttachedIndicesRequest_NextToken = &sListAttachedIndicesRequest_NextToken
-var ListAttachedIndicesRequest_MaxResults = &sListAttachedIndicesRequest_MaxResults
-var ListAttachedIndicesRequest_ConsistencyLevel = &sListAttachedIndicesRequest_ConsistencyLevel
-
-var ListAttachedIndicesResponse = &sListAttachedIndicesResponse
-var ListAttachedIndicesResponse_IndexAttachments = &sListAttachedIndicesResponse_IndexAttachments
-var ListAttachedIndicesResponse_NextToken = &sListAttachedIndicesResponse_NextToken
-
-var ListDevelopmentSchemaArnsRequest = &sListDevelopmentSchemaArnsRequest
-var ListDevelopmentSchemaArnsRequest_NextToken = &sListDevelopmentSchemaArnsRequest_NextToken
-var ListDevelopmentSchemaArnsRequest_MaxResults = &sListDevelopmentSchemaArnsRequest_MaxResults
-
-var ListDevelopmentSchemaArnsResponse = &sListDevelopmentSchemaArnsResponse
-var ListDevelopmentSchemaArnsResponse_SchemaArns = &sListDevelopmentSchemaArnsResponse_SchemaArns
-var ListDevelopmentSchemaArnsResponse_NextToken = &sListDevelopmentSchemaArnsResponse_NextToken
-
-var ListDirectoriesRequest = &sListDirectoriesRequest
-var ListDirectoriesRequest_NextToken = &sListDirectoriesRequest_NextToken
-var ListDirectoriesRequest_MaxResults = &sListDirectoriesRequest_MaxResults
-var ListDirectoriesRequest_state = &sListDirectoriesRequest_state
-
-var ListDirectoriesResponse = &sListDirectoriesResponse
-var ListDirectoriesResponse_Directories = &sListDirectoriesResponse_Directories
-var ListDirectoriesResponse_NextToken = &sListDirectoriesResponse_NextToken
-
-var ListFacetAttributesRequest = &sListFacetAttributesRequest
-var ListFacetAttributesRequest_SchemaArn = &sListFacetAttributesRequest_SchemaArn
-var ListFacetAttributesRequest_Name = &sListFacetAttributesRequest_Name
-var ListFacetAttributesRequest_NextToken = &sListFacetAttributesRequest_NextToken
-var ListFacetAttributesRequest_MaxResults = &sListFacetAttributesRequest_MaxResults
-
-var ListFacetAttributesResponse = &sListFacetAttributesResponse
-var ListFacetAttributesResponse_Attributes = &sListFacetAttributesResponse_Attributes
-var ListFacetAttributesResponse_NextToken = &sListFacetAttributesResponse_NextToken
-
-var ListFacetNamesRequest = &sListFacetNamesRequest
-var ListFacetNamesRequest_SchemaArn = &sListFacetNamesRequest_SchemaArn
-var ListFacetNamesRequest_NextToken = &sListFacetNamesRequest_NextToken
-var ListFacetNamesRequest_MaxResults = &sListFacetNamesRequest_MaxResults
-
-var ListFacetNamesResponse = &sListFacetNamesResponse
-var ListFacetNamesResponse_FacetNames = &sListFacetNamesResponse_FacetNames
-var ListFacetNamesResponse_NextToken = &sListFacetNamesResponse_NextToken
-
-var ListIncomingTypedLinksRequest = &sListIncomingTypedLinksRequest
-var ListIncomingTypedLinksRequest_DirectoryArn = &sListIncomingTypedLinksRequest_DirectoryArn
-var ListIncomingTypedLinksRequest_ObjectReference = &sListIncomingTypedLinksRequest_ObjectReference
-var ListIncomingTypedLinksRequest_FilterAttributeRanges = &sListIncomingTypedLinksRequest_FilterAttributeRanges
-var ListIncomingTypedLinksRequest_FilterTypedLink = &sListIncomingTypedLinksRequest_FilterTypedLink
-var ListIncomingTypedLinksRequest_NextToken = &sListIncomingTypedLinksRequest_NextToken
-var ListIncomingTypedLinksRequest_MaxResults = &sListIncomingTypedLinksRequest_MaxResults
-var ListIncomingTypedLinksRequest_ConsistencyLevel = &sListIncomingTypedLinksRequest_ConsistencyLevel
-
-var ListIncomingTypedLinksResponse = &sListIncomingTypedLinksResponse
-var ListIncomingTypedLinksResponse_LinkSpecifiers = &sListIncomingTypedLinksResponse_LinkSpecifiers
-var ListIncomingTypedLinksResponse_NextToken = &sListIncomingTypedLinksResponse_NextToken
-
-var ListIndexRequest = &sListIndexRequest
-var ListIndexRequest_DirectoryArn = &sListIndexRequest_DirectoryArn
-var ListIndexRequest_RangesOnIndexedValues = &sListIndexRequest_RangesOnIndexedValues
-var ListIndexRequest_IndexReference = &sListIndexRequest_IndexReference
-var ListIndexRequest_MaxResults = &sListIndexRequest_MaxResults
-var ListIndexRequest_NextToken = &sListIndexRequest_NextToken
-var ListIndexRequest_ConsistencyLevel = &sListIndexRequest_ConsistencyLevel
-
-var ListIndexResponse = &sListIndexResponse
-var ListIndexResponse_IndexAttachments = &sListIndexResponse_IndexAttachments
-var ListIndexResponse_NextToken = &sListIndexResponse_NextToken
-
-var ListManagedSchemaArnsRequest = &sListManagedSchemaArnsRequest
-var ListManagedSchemaArnsRequest_SchemaArn = &sListManagedSchemaArnsRequest_SchemaArn
-var ListManagedSchemaArnsRequest_NextToken = &sListManagedSchemaArnsRequest_NextToken
-var ListManagedSchemaArnsRequest_MaxResults = &sListManagedSchemaArnsRequest_MaxResults
-
-var ListManagedSchemaArnsResponse = &sListManagedSchemaArnsResponse
-var ListManagedSchemaArnsResponse_SchemaArns = &sListManagedSchemaArnsResponse_SchemaArns
-var ListManagedSchemaArnsResponse_NextToken = &sListManagedSchemaArnsResponse_NextToken
-
-var ListObjectAttributesRequest = &sListObjectAttributesRequest
-var ListObjectAttributesRequest_DirectoryArn = &sListObjectAttributesRequest_DirectoryArn
-var ListObjectAttributesRequest_ObjectReference = &sListObjectAttributesRequest_ObjectReference
-var ListObjectAttributesRequest_NextToken = &sListObjectAttributesRequest_NextToken
-var ListObjectAttributesRequest_MaxResults = &sListObjectAttributesRequest_MaxResults
-var ListObjectAttributesRequest_ConsistencyLevel = &sListObjectAttributesRequest_ConsistencyLevel
-var ListObjectAttributesRequest_FacetFilter = &sListObjectAttributesRequest_FacetFilter
-
-var ListObjectAttributesResponse = &sListObjectAttributesResponse
-var ListObjectAttributesResponse_Attributes = &sListObjectAttributesResponse_Attributes
-var ListObjectAttributesResponse_NextToken = &sListObjectAttributesResponse_NextToken
-
-var ListObjectChildrenRequest = &sListObjectChildrenRequest
-var ListObjectChildrenRequest_DirectoryArn = &sListObjectChildrenRequest_DirectoryArn
-var ListObjectChildrenRequest_ObjectReference = &sListObjectChildrenRequest_ObjectReference
-var ListObjectChildrenRequest_NextToken = &sListObjectChildrenRequest_NextToken
-var ListObjectChildrenRequest_MaxResults = &sListObjectChildrenRequest_MaxResults
-var ListObjectChildrenRequest_ConsistencyLevel = &sListObjectChildrenRequest_ConsistencyLevel
-
-var ListObjectChildrenResponse = &sListObjectChildrenResponse
-var ListObjectChildrenResponse_Children = &sListObjectChildrenResponse_Children
-var ListObjectChildrenResponse_NextToken = &sListObjectChildrenResponse_NextToken
-
-var ListObjectParentPathsRequest = &sListObjectParentPathsRequest
-var ListObjectParentPathsRequest_DirectoryArn = &sListObjectParentPathsRequest_DirectoryArn
-var ListObjectParentPathsRequest_ObjectReference = &sListObjectParentPathsRequest_ObjectReference
-var ListObjectParentPathsRequest_NextToken = &sListObjectParentPathsRequest_NextToken
-var ListObjectParentPathsRequest_MaxResults = &sListObjectParentPathsRequest_MaxResults
-
-var ListObjectParentPathsResponse = &sListObjectParentPathsResponse
-var ListObjectParentPathsResponse_PathToObjectIdentifiersList = &sListObjectParentPathsResponse_PathToObjectIdentifiersList
-var ListObjectParentPathsResponse_NextToken = &sListObjectParentPathsResponse_NextToken
-
-var ListObjectParentsRequest = &sListObjectParentsRequest
-var ListObjectParentsRequest_DirectoryArn = &sListObjectParentsRequest_DirectoryArn
-var ListObjectParentsRequest_ObjectReference = &sListObjectParentsRequest_ObjectReference
-var ListObjectParentsRequest_NextToken = &sListObjectParentsRequest_NextToken
-var ListObjectParentsRequest_MaxResults = &sListObjectParentsRequest_MaxResults
-var ListObjectParentsRequest_ConsistencyLevel = &sListObjectParentsRequest_ConsistencyLevel
-var ListObjectParentsRequest_IncludeAllLinksToEachParent = &sListObjectParentsRequest_IncludeAllLinksToEachParent
-
-var ListObjectParentsResponse = &sListObjectParentsResponse
-var ListObjectParentsResponse_Parents = &sListObjectParentsResponse_Parents
-var ListObjectParentsResponse_NextToken = &sListObjectParentsResponse_NextToken
-var ListObjectParentsResponse_ParentLinks = &sListObjectParentsResponse_ParentLinks
-
-var ListObjectPoliciesRequest = &sListObjectPoliciesRequest
-var ListObjectPoliciesRequest_DirectoryArn = &sListObjectPoliciesRequest_DirectoryArn
-var ListObjectPoliciesRequest_ObjectReference = &sListObjectPoliciesRequest_ObjectReference
-var ListObjectPoliciesRequest_NextToken = &sListObjectPoliciesRequest_NextToken
-var ListObjectPoliciesRequest_MaxResults = &sListObjectPoliciesRequest_MaxResults
-var ListObjectPoliciesRequest_ConsistencyLevel = &sListObjectPoliciesRequest_ConsistencyLevel
-
-var ListObjectPoliciesResponse = &sListObjectPoliciesResponse
-var ListObjectPoliciesResponse_AttachedPolicyIds = &sListObjectPoliciesResponse_AttachedPolicyIds
-var ListObjectPoliciesResponse_NextToken = &sListObjectPoliciesResponse_NextToken
-
-var ListOutgoingTypedLinksRequest = &sListOutgoingTypedLinksRequest
-var ListOutgoingTypedLinksRequest_DirectoryArn = &sListOutgoingTypedLinksRequest_DirectoryArn
-var ListOutgoingTypedLinksRequest_ObjectReference = &sListOutgoingTypedLinksRequest_ObjectReference
-var ListOutgoingTypedLinksRequest_FilterAttributeRanges = &sListOutgoingTypedLinksRequest_FilterAttributeRanges
-var ListOutgoingTypedLinksRequest_FilterTypedLink = &sListOutgoingTypedLinksRequest_FilterTypedLink
-var ListOutgoingTypedLinksRequest_NextToken = &sListOutgoingTypedLinksRequest_NextToken
-var ListOutgoingTypedLinksRequest_MaxResults = &sListOutgoingTypedLinksRequest_MaxResults
-var ListOutgoingTypedLinksRequest_ConsistencyLevel = &sListOutgoingTypedLinksRequest_ConsistencyLevel
-
-var ListOutgoingTypedLinksResponse = &sListOutgoingTypedLinksResponse
-var ListOutgoingTypedLinksResponse_TypedLinkSpecifiers = &sListOutgoingTypedLinksResponse_TypedLinkSpecifiers
-var ListOutgoingTypedLinksResponse_NextToken = &sListOutgoingTypedLinksResponse_NextToken
-
-var ListPolicyAttachmentsRequest = &sListPolicyAttachmentsRequest
-var ListPolicyAttachmentsRequest_DirectoryArn = &sListPolicyAttachmentsRequest_DirectoryArn
-var ListPolicyAttachmentsRequest_PolicyReference = &sListPolicyAttachmentsRequest_PolicyReference
-var ListPolicyAttachmentsRequest_NextToken = &sListPolicyAttachmentsRequest_NextToken
-var ListPolicyAttachmentsRequest_MaxResults = &sListPolicyAttachmentsRequest_MaxResults
-var ListPolicyAttachmentsRequest_ConsistencyLevel = &sListPolicyAttachmentsRequest_ConsistencyLevel
-
-var ListPolicyAttachmentsResponse = &sListPolicyAttachmentsResponse
-var ListPolicyAttachmentsResponse_ObjectIdentifiers = &sListPolicyAttachmentsResponse_ObjectIdentifiers
-var ListPolicyAttachmentsResponse_NextToken = &sListPolicyAttachmentsResponse_NextToken
-
-var ListPublishedSchemaArnsRequest = &sListPublishedSchemaArnsRequest
-var ListPublishedSchemaArnsRequest_SchemaArn = &sListPublishedSchemaArnsRequest_SchemaArn
-var ListPublishedSchemaArnsRequest_NextToken = &sListPublishedSchemaArnsRequest_NextToken
-var ListPublishedSchemaArnsRequest_MaxResults = &sListPublishedSchemaArnsRequest_MaxResults
-
-var ListPublishedSchemaArnsResponse = &sListPublishedSchemaArnsResponse
-var ListPublishedSchemaArnsResponse_SchemaArns = &sListPublishedSchemaArnsResponse_SchemaArns
-var ListPublishedSchemaArnsResponse_NextToken = &sListPublishedSchemaArnsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-var ListTagsForResourceRequest_NextToken = &sListTagsForResourceRequest_NextToken
-var ListTagsForResourceRequest_MaxResults = &sListTagsForResourceRequest_MaxResults
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-var ListTagsForResourceResponse_NextToken = &sListTagsForResourceResponse_NextToken
-
-var ListTypedLinkFacetAttributesRequest = &sListTypedLinkFacetAttributesRequest
-var ListTypedLinkFacetAttributesRequest_SchemaArn = &sListTypedLinkFacetAttributesRequest_SchemaArn
-var ListTypedLinkFacetAttributesRequest_Name = &sListTypedLinkFacetAttributesRequest_Name
-var ListTypedLinkFacetAttributesRequest_NextToken = &sListTypedLinkFacetAttributesRequest_NextToken
-var ListTypedLinkFacetAttributesRequest_MaxResults = &sListTypedLinkFacetAttributesRequest_MaxResults
-
-var ListTypedLinkFacetAttributesResponse = &sListTypedLinkFacetAttributesResponse
-var ListTypedLinkFacetAttributesResponse_Attributes = &sListTypedLinkFacetAttributesResponse_Attributes
-var ListTypedLinkFacetAttributesResponse_NextToken = &sListTypedLinkFacetAttributesResponse_NextToken
-
-var ListTypedLinkFacetNamesRequest = &sListTypedLinkFacetNamesRequest
-var ListTypedLinkFacetNamesRequest_SchemaArn = &sListTypedLinkFacetNamesRequest_SchemaArn
-var ListTypedLinkFacetNamesRequest_NextToken = &sListTypedLinkFacetNamesRequest_NextToken
-var ListTypedLinkFacetNamesRequest_MaxResults = &sListTypedLinkFacetNamesRequest_MaxResults
-
-var ListTypedLinkFacetNamesResponse = &sListTypedLinkFacetNamesResponse
-var ListTypedLinkFacetNamesResponse_FacetNames = &sListTypedLinkFacetNamesResponse_FacetNames
-var ListTypedLinkFacetNamesResponse_NextToken = &sListTypedLinkFacetNamesResponse_NextToken
-
-var LookupPolicyRequest = &sLookupPolicyRequest
-var LookupPolicyRequest_DirectoryArn = &sLookupPolicyRequest_DirectoryArn
-var LookupPolicyRequest_ObjectReference = &sLookupPolicyRequest_ObjectReference
-var LookupPolicyRequest_NextToken = &sLookupPolicyRequest_NextToken
-var LookupPolicyRequest_MaxResults = &sLookupPolicyRequest_MaxResults
-
-var LookupPolicyResponse = &sLookupPolicyResponse
-var LookupPolicyResponse_PolicyToPathList = &sLookupPolicyResponse_PolicyToPathList
-var LookupPolicyResponse_NextToken = &sLookupPolicyResponse_NextToken
-
-var PublishSchemaRequest = &sPublishSchemaRequest
-var PublishSchemaRequest_DevelopmentSchemaArn = &sPublishSchemaRequest_DevelopmentSchemaArn
-var PublishSchemaRequest_Version = &sPublishSchemaRequest_Version
-var PublishSchemaRequest_MinorVersion = &sPublishSchemaRequest_MinorVersion
-var PublishSchemaRequest_Name = &sPublishSchemaRequest_Name
-
-var PublishSchemaResponse = &sPublishSchemaResponse
-var PublishSchemaResponse_PublishedSchemaArn = &sPublishSchemaResponse_PublishedSchemaArn
-
-var PutSchemaFromJsonRequest = &sPutSchemaFromJsonRequest
-var PutSchemaFromJsonRequest_SchemaArn = &sPutSchemaFromJsonRequest_SchemaArn
-var PutSchemaFromJsonRequest_Document = &sPutSchemaFromJsonRequest_Document
-
-var PutSchemaFromJsonResponse = &sPutSchemaFromJsonResponse
-var PutSchemaFromJsonResponse_Arn = &sPutSchemaFromJsonResponse_Arn
-
-var RemoveFacetFromObjectRequest = &sRemoveFacetFromObjectRequest
-var RemoveFacetFromObjectRequest_DirectoryArn = &sRemoveFacetFromObjectRequest_DirectoryArn
-var RemoveFacetFromObjectRequest_SchemaFacet = &sRemoveFacetFromObjectRequest_SchemaFacet
-var RemoveFacetFromObjectRequest_ObjectReference = &sRemoveFacetFromObjectRequest_ObjectReference
-
-var RemoveFacetFromObjectResponse = &sRemoveFacetFromObjectResponse
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateFacetRequest = &sUpdateFacetRequest
-var UpdateFacetRequest_SchemaArn = &sUpdateFacetRequest_SchemaArn
-var UpdateFacetRequest_Name = &sUpdateFacetRequest_Name
-var UpdateFacetRequest_AttributeUpdates = &sUpdateFacetRequest_AttributeUpdates
-var UpdateFacetRequest_ObjectType = &sUpdateFacetRequest_ObjectType
-
-var UpdateFacetResponse = &sUpdateFacetResponse
-
-var UpdateLinkAttributesRequest = &sUpdateLinkAttributesRequest
-var UpdateLinkAttributesRequest_DirectoryArn = &sUpdateLinkAttributesRequest_DirectoryArn
-var UpdateLinkAttributesRequest_TypedLinkSpecifier = &sUpdateLinkAttributesRequest_TypedLinkSpecifier
-var UpdateLinkAttributesRequest_AttributeUpdates = &sUpdateLinkAttributesRequest_AttributeUpdates
-
-var UpdateLinkAttributesResponse = &sUpdateLinkAttributesResponse
-
-var UpdateObjectAttributesRequest = &sUpdateObjectAttributesRequest
-var UpdateObjectAttributesRequest_DirectoryArn = &sUpdateObjectAttributesRequest_DirectoryArn
-var UpdateObjectAttributesRequest_ObjectReference = &sUpdateObjectAttributesRequest_ObjectReference
-var UpdateObjectAttributesRequest_AttributeUpdates = &sUpdateObjectAttributesRequest_AttributeUpdates
-
-var UpdateObjectAttributesResponse = &sUpdateObjectAttributesResponse
-var UpdateObjectAttributesResponse_ObjectIdentifier = &sUpdateObjectAttributesResponse_ObjectIdentifier
-
-var UpdateSchemaRequest = &sUpdateSchemaRequest
-var UpdateSchemaRequest_SchemaArn = &sUpdateSchemaRequest_SchemaArn
-var UpdateSchemaRequest_Name = &sUpdateSchemaRequest_Name
-
-var UpdateSchemaResponse = &sUpdateSchemaResponse
-var UpdateSchemaResponse_SchemaArn = &sUpdateSchemaResponse_SchemaArn
-
-var UpdateTypedLinkFacetRequest = &sUpdateTypedLinkFacetRequest
-var UpdateTypedLinkFacetRequest_SchemaArn = &sUpdateTypedLinkFacetRequest_SchemaArn
-var UpdateTypedLinkFacetRequest_Name = &sUpdateTypedLinkFacetRequest_Name
-var UpdateTypedLinkFacetRequest_AttributeUpdates = &sUpdateTypedLinkFacetRequest_AttributeUpdates
-var UpdateTypedLinkFacetRequest_IdentityAttributeOrder = &sUpdateTypedLinkFacetRequest_IdentityAttributeOrder
-
-var UpdateTypedLinkFacetResponse = &sUpdateTypedLinkFacetResponse
-
-var UpgradeAppliedSchemaRequest = &sUpgradeAppliedSchemaRequest
-var UpgradeAppliedSchemaRequest_PublishedSchemaArn = &sUpgradeAppliedSchemaRequest_PublishedSchemaArn
-var UpgradeAppliedSchemaRequest_DirectoryArn = &sUpgradeAppliedSchemaRequest_DirectoryArn
-var UpgradeAppliedSchemaRequest_DryRun = &sUpgradeAppliedSchemaRequest_DryRun
-
-var UpgradeAppliedSchemaResponse = &sUpgradeAppliedSchemaResponse
-var UpgradeAppliedSchemaResponse_UpgradedSchemaArn = &sUpgradeAppliedSchemaResponse_UpgradedSchemaArn
-var UpgradeAppliedSchemaResponse_DirectoryArn = &sUpgradeAppliedSchemaResponse_DirectoryArn
-
-var UpgradePublishedSchemaRequest = &sUpgradePublishedSchemaRequest
-var UpgradePublishedSchemaRequest_DevelopmentSchemaArn = &sUpgradePublishedSchemaRequest_DevelopmentSchemaArn
-var UpgradePublishedSchemaRequest_PublishedSchemaArn = &sUpgradePublishedSchemaRequest_PublishedSchemaArn
-var UpgradePublishedSchemaRequest_MinorVersion = &sUpgradePublishedSchemaRequest_MinorVersion
-var UpgradePublishedSchemaRequest_DryRun = &sUpgradePublishedSchemaRequest_DryRun
-
-var UpgradePublishedSchemaResponse = &sUpgradePublishedSchemaResponse
-var UpgradePublishedSchemaResponse_UpgradedSchemaArn = &sUpgradePublishedSchemaResponse_UpgradedSchemaArn
-
-var AmazonCloudDirectory_20170111 = &smithy.ServiceSchema{Schema: &s_AmazonCloudDirectory_20170111, Version: "2017-01-11"}
+var sBJZm = s(&iBJZm, nil, &t1, kO, &eBJZm)
+var s83Rj = s(&i83Rj, nil, &t2, kO, &e83Rj)
+var snM1i = s(&inM1i, nil, &t3, kO, &enM1i)
+var sP7Ys = s(&iP7Ys, nil, &t4, kO, &eP7Ys)
+var s4MI9 = s(&i4MI9, nil, &t5, kO, &e4MI9)
+var szGba = s(&izGba, nil, &t6, kO, &ezGba)
+var soZcg = s(&ioZcg, nil, &t7, kO, &eoZcg)
+var sQmAA = s(&iQmAA, nil, &t8, kO, &eQmAA)
+var sdCiY = s(&idCiY, nil, &t9, kO, &edCiY)
+var sEp4r = s(&iEp4r, nil, &t10, kO, &eEp4r)
+var s9Wwg = s(&i9Wwg, nil, &t11, kO, &e9Wwg)
+var stPOZ = s(&itPOZ, nil, &t12, kO, &etPOZ)
+var swW2Z = s(&iwW2Z, nil, &t13, kO, &ewW2Z)
+var sm5N3 = s(&im5N3, nil, &t14, kO, &em5N3)
+var sKDbL = s(&iKDbL, nil, &t15, kO, &eKDbL)
+var sINh0 = s(&iINh0, nil, &t16, kO, &eINh0)
+var sVfba = s(&iVfba, nil, &t17, kO, &eVfba)
+var slFuu = s(&ilFuu, nil, &t18, kO, &elFuu)
+var sFPEv = s(&iFPEv, nil, &t19, kO, &eFPEv)
+var sYomr = s(&iYomr, nil, &t20, kO, &eYomr)
+var ss0K0 = s(&is0K0, nil, &t21, kO, &es0K0)
+var sbLnD = s(&ibLnD, nil, &t22, kO, &ebLnD)
+var sf3FC = s(&if3FC, nil, &t23, kO, &ef3FC)
+var s4Lhq = s(&i4Lhq, nil, &t24, kO, &e4Lhq)
+var sN2LR = s(&iN2LR, nil, &t25, kO, &eN2LR)
+var sRwJ1 = s(&iRwJ1, nil, &t26, kO, &eRwJ1)
+var sfI04 = s(&ifI04, nil, &t27, kO, &efI04)
+var sOUqQ = s(&iOUqQ, nil, &t28, kO, &eOUqQ)
+var sxKLC = s(&ixKLC, nil, &t29, kO, &exKLC)
+var sUfXO = s(&iUfXO, nil, &t30, kO, &eUfXO)
+var sBwiT = s(&iBwiT, nil, &t31, kO, &eBwiT)
+var sJiSd = s(&iJiSd, nil, &t32, kO, &eJiSd)
+var sD9OJ = s(&iD9OJ, nil, &t33, kO, &eD9OJ)
+var sptl8 = s(&iptl8, nil, &t34, kO, &eptl8)
+var s5n6E = s(&i5n6E, nil, &t35, kO, &e5n6E)
+var sX4k2 = s(&iX4k2, nil, &t36, kO, &eX4k2)
+var ssgiv = s(&isgiv, nil, &t37, kO, &esgiv)
+var sYtqY = s(&iYtqY, nil, &t38, kO, &eYtqY)
+var sjQ8j = s(&ijQ8j, nil, &t39, kO, &ejQ8j)
+var sowX5 = s(&iowX5, nil, &t40, kO, &eowX5)
+var scZUc = s(&icZUc, nil, &t41, kO, &ecZUc)
+var sRz2k = s(&iRz2k, nil, &t42, kO, &eRz2k)
+var slXZV = s(&ilXZV, nil, &t43, kO, &elXZV)
+var sTCai = s(&iTCai, nil, &t44, kO, &eTCai)
+var s1Zkh = s(&i1Zkh, nil, &t45, kO, &e1Zkh)
+var s7Vlf = s(&i7Vlf, nil, &t46, kO, &e7Vlf)
+var soCml = s(&ioCml, nil, &t47, kO, &eoCml)
+var sELFF = s(&iELFF, nil, &t48, kO, &eELFF)
+var s4w4C = s(&i4w4C, nil, &t49, kO, &e4w4C)
+var sP3f7 = s(&iP3f7, nil, &t50, kO, &eP3f7)
+var sM9Sf = s(&iM9Sf, nil, &t51, kO, &eM9Sf)
+var se1Jv = s(&ie1Jv, nil, &t52, kO, &ee1Jv)
+var siQjv = s(&iiQjv, nil, &t53, kO, &eiQjv)
+var s74On = s(&i74On, nil, &t54, kO, &e74On)
+var shJfn = s(&ihJfn, nil, &t55, kO, &ehJfn)
+var sCoyY = s(&iCoyY, nil, &t56, kO, &eCoyY)
+var sNQJh = s(&iNQJh, nil, &t57, kO, &eNQJh)
+var sTF9d = s(&iTF9d, nil, &t58, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t59, kO, &edZFM)
+var sOZJy = s(&iOZJy, nil, &t60, kO, &eOZJy)
+var sPzmP = s(&iPzmP, nil, &t61, kO, &ePzmP)
+var sWPhC = s(&iWPhC, nil, &t62, kO, &eWPhC)
+var sl9dg = s(&il9dg, nil, &t63, kO, &el9dg)
+var sXjQL = s(&iXjQL, nil, &t64, kO, &eXjQL)
+var s4ycM = s(&i4ycM, nil, &t65, kO, &e4ycM)
+var sd3yD = s(&id3yD, nil, &t66, kO, &ed3yD)
+var s5UyZ = s(&i5UyZ, nil, nil, kV, &e5UyZ)
+var srhKV = s(&irhKV, &mrhKV, &t67, kT, &erhKV)
+var sxSnA = f("Message", &i9iqi, nil, nil, ks, &exSnA)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var suFst = s(&iuFst, &muFst, nil, kL, &euFst)
+var sbMJf = f("member", &ic9eP, nil, nil, ks, &ebMJf)
+var sAGMc = s(&iAGMc, &mAGMc, nil, kT, &eAGMc)
+var sggMF = f("SchemaArn", &ic9eP, nil, nil, ks, &eggMF)
+var snAfU = f("FacetName", &idMiA, nil, nil, ks, &enAfU)
+var sWx6E = f("Name", &iZPlI, nil, nil, ks, &eWx6E)
+var sKKkO = s(&iKKkO, &mKKkO, nil, kT, &eKKkO)
+var sDdEF = f("Key", &iAGMc, &mAGMc, nil, kT, &eDdEF)
+var scF23 = f("Value", &iPhNR, &mPhNR, nil, kU, &ecF23)
+var si0a0 = s(&ii0a0, &mi0a0, nil, kL, &ei0a0)
+var sSdhW = f("member", &iKKkO, &mKKkO, nil, kT, &eSdhW)
+var sBYPO = s(&iBYPO, &mBYPO, nil, kL, &eBYPO)
+var s9uaj = f("member", &iAGMc, &mAGMc, nil, kT, &e9uaj)
+var sZPlI = s(&iZPlI, nil, nil, ks, &eZPlI)
+var sqcsq = s(&iqcsq, &mqcsq, nil, kT, &eqcsq)
+var sZgb7 = f("AttributeName", &iZPlI, nil, nil, ks, &eZgb7)
+var s1gCs = f("Value", &iPhNR, &mPhNR, nil, kU, &e1gCs)
+var sf1T9 = s(&if1T9, &mf1T9, nil, kL, &ef1T9)
+var scxZw = f("member", &iqcsq, &mqcsq, nil, kT, &ecxZw)
+var scLaM = s(&icLaM, &mcLaM, nil, kL, &ecLaM)
+var sUqyg = f("member", &iZPlI, nil, nil, ks, &eUqyg)
+var sShPl = s(&iShPl, &mShPl, nil, kT, &eShPl)
+var sNgSK = f("SchemaFacet", &iSKy4, &mSKy4, nil, kT, &eNgSK)
+var sXJzr = f("ObjectAttributeList", &ii0a0, &mi0a0, nil, kL, &eXJzr)
+var sSabw = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eSabw)
+var suXws = s(&iuXws, nil, nil, kT, &euXws)
+var sddvl = s(&iddvl, &mddvl, nil, kT, &eddvl)
+var stacq = f("ParentReference", &i6Y7B, &m6Y7B, nil, kT, &etacq)
+var szsik = f("ChildReference", &i6Y7B, &m6Y7B, nil, kT, &ezsik)
+var sliRG = f("LinkName", &iLALS, nil, nil, ks, &eliRG)
+var sVrx2 = s(&iVrx2, &mVrx2, nil, kT, &eVrx2)
+var s5AXL = f("attachedObjectIdentifier", &itaqo, nil, nil, ks, &e5AXL)
+var s0a9x = s(&i0a9x, &m0a9x, nil, kT, &e0a9x)
+var sGPeD = f("PolicyReference", &i6Y7B, &m6Y7B, nil, kT, &eGPeD)
+var sKDxn = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eKDxn)
+var sDJWL = s(&iDJWL, nil, nil, kT, &eDJWL)
+var s6QcT = s(&i6QcT, &m6QcT, nil, kT, &e6QcT)
+var sJyFt = f("IndexReference", &i6Y7B, &m6Y7B, nil, kT, &eJyFt)
+var sjBb3 = f("TargetReference", &i6Y7B, &m6Y7B, nil, kT, &ejBb3)
+var sRpMl = s(&iRpMl, &mRpMl, nil, kT, &eRpMl)
+var shUXz = f("AttachedObjectIdentifier", &itaqo, nil, nil, ks, &ehUXz)
+var sfDr9 = s(&ifDr9, &mfDr9, nil, kT, &efDr9)
+var sp71p = f("SourceObjectReference", &i6Y7B, &m6Y7B, nil, kT, &ep71p)
+var sPCkx = f("TargetObjectReference", &i6Y7B, &m6Y7B, nil, kT, &ePCkx)
+var s0ki1 = f("TypedLinkFacet", &iLwbO, &mLwbO, nil, kT, &e0ki1)
+var sXh7c = f("Attributes", &if1T9, &mf1T9, nil, kL, &eXh7c)
+var s6mlc = s(&i6mlc, &m6mlc, nil, kT, &e6mlc)
+var sZIIT = f("TypedLinkSpecifier", &immSk, &mmmSk, nil, kT, &eZIIT)
+var sCdvV = s(&iCdvV, &mCdvV, nil, kT, &eCdvV)
+var sfzyx = f("OrderedIndexedAttributeList", &iBYPO, &mBYPO, nil, kL, &efzyx)
+var sj6up = f("IsUnique", &ilC0f, nil, nil, kz, &ej6up)
+var sd0KJ = f("ParentReference", &i6Y7B, &m6Y7B, nil, kT, &ed0KJ)
+var sRKds = f("LinkName", &iLALS, nil, nil, ks, &eRKds)
+var shxyU = f("BatchReferenceName", &iwgDv, nil, nil, ks, &ehxyU)
+var sfpy2 = s(&ifpy2, &mfpy2, nil, kT, &efpy2)
+var s8IGd = f("ObjectIdentifier", &itaqo, nil, nil, ks, &e8IGd)
+var sTEFf = s(&iTEFf, &mTEFf, nil, kT, &eTEFf)
+var sc5C6 = f("SchemaFacet", &ibBRL, &mbBRL, nil, kL, &ec5C6)
+var sapIg = f("ObjectAttributeList", &ii0a0, &mi0a0, nil, kL, &eapIg)
+var sYXOn = f("ParentReference", &i6Y7B, &m6Y7B, nil, kT, &eYXOn)
+var sqSLy = f("LinkName", &iLALS, nil, nil, ks, &eqSLy)
+var slShL = f("BatchReferenceName", &iwgDv, nil, nil, ks, &elShL)
+var sdHPC = s(&idHPC, &mdHPC, nil, kT, &edHPC)
+var sPtnw = f("ObjectIdentifier", &itaqo, nil, nil, ks, &ePtnw)
+var stncd = s(&itncd, &mtncd, nil, kT, &etncd)
+var soESj = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eoESj)
+var sFlVl = s(&iFlVl, nil, nil, kT, &eFlVl)
+var sW0u8 = s(&iW0u8, &mW0u8, nil, kT, &eW0u8)
+var sSHQ2 = f("IndexReference", &i6Y7B, &m6Y7B, nil, kT, &eSHQ2)
+var sQ8Wk = f("TargetReference", &i6Y7B, &m6Y7B, nil, kT, &eQ8Wk)
+var slMBg = s(&ilMBg, &mlMBg, nil, kT, &elMBg)
+var sCdR3 = f("DetachedObjectIdentifier", &itaqo, nil, nil, ks, &eCdR3)
+var sJ02L = s(&iJ02L, &mJ02L, nil, kT, &eJ02L)
+var sfiZX = f("ParentReference", &i6Y7B, &m6Y7B, nil, kT, &efiZX)
+var si5vP = f("LinkName", &iLALS, nil, nil, ks, &ei5vP)
+var sCL9a = f("BatchReferenceName", &iwgDv, nil, nil, ks, &eCL9a)
+var su2ps = s(&iu2ps, &mu2ps, nil, kT, &eu2ps)
+var spyqS = f("detachedObjectIdentifier", &itaqo, nil, nil, ks, &epyqS)
+var sJ3cC = s(&iJ3cC, &mJ3cC, nil, kT, &eJ3cC)
+var sWCME = f("PolicyReference", &i6Y7B, &m6Y7B, nil, kT, &eWCME)
+var sP4yh = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eP4yh)
+var sTLkC = s(&iTLkC, nil, nil, kT, &eTLkC)
+var swEOl = s(&iwEOl, &mwEOl, nil, kT, &ewEOl)
+var sDPZ8 = f("TypedLinkSpecifier", &immSk, &mmmSk, nil, kT, &eDPZ8)
+var s1AWL = s(&i1AWL, nil, nil, kT, &e1AWL)
+var sDRvV = s(&iDRvV, &mDRvV, nil, kT, &eDRvV)
+var sF5jV = f("TypedLinkSpecifier", &immSk, &mmmSk, nil, kT, &eF5jV)
+var scfYQ = f("AttributeNames", &icLaM, &mcLaM, nil, kL, &ecfYQ)
+var sBs74 = s(&iBs74, &mBs74, nil, kT, &eBs74)
+var s7nJg = f("Attributes", &ii0a0, &mi0a0, nil, kL, &e7nJg)
+var sT7ZX = s(&iT7ZX, &mT7ZX, nil, kT, &eT7ZX)
+var saIIG = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eaIIG)
+var saY6a = f("SchemaFacet", &iSKy4, &mSKy4, nil, kT, &eaY6a)
+var s6uUL = f("AttributeNames", &icLaM, &mcLaM, nil, kL, &e6uUL)
+var szwwt = s(&izwwt, &mzwwt, nil, kT, &ezwwt)
+var sX6GD = f("Attributes", &ii0a0, &mi0a0, nil, kL, &eX6GD)
+var sUnyh = s(&iUnyh, &mUnyh, nil, kT, &eUnyh)
+var sj5Ny = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &ej5Ny)
+var sHojC = s(&iHojC, &mHojC, nil, kT, &eHojC)
+var siwm5 = f("SchemaFacets", &ibBRL, &mbBRL, nil, kL, &eiwm5)
+var sGPbt = f("ObjectIdentifier", &itaqo, nil, nil, ks, &eGPbt)
+var s9SWO = s(&i9SWO, &m9SWO, nil, kT, &e9SWO)
+var syLq7 = f("TargetReference", &i6Y7B, &m6Y7B, nil, kT, &eyLq7)
+var s4mrE = f("NextToken", &iEW8R, nil, nil, ks, &e4mrE)
+var suKs0 = f("MaxResults", &idi7p, nil, nil, ki, &euKs0)
+var s8zk8 = s(&i8zk8, &m8zk8, nil, kT, &e8zk8)
+var sXNn2 = f("IndexAttachments", &iZ2GO, &mZ2GO, nil, kL, &eXNn2)
+var suBLL = f("NextToken", &iEW8R, nil, nil, ks, &euBLL)
+var s7AZf = s(&i7AZf, &m7AZf, nil, kT, &e7AZf)
+var sCc4J = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eCc4J)
+var sg7Kb = f("FilterAttributeRanges", &i7tgH, &m7tgH, nil, kL, &eg7Kb)
+var sHCh4 = f("FilterTypedLink", &iLwbO, &mLwbO, nil, kT, &eHCh4)
+var simXv = f("NextToken", &iEW8R, nil, nil, ks, &eimXv)
+var sWscC = f("MaxResults", &idi7p, nil, nil, ki, &eWscC)
+var sEuoX = s(&iEuoX, &mEuoX, nil, kT, &eEuoX)
+var saTTA = f("LinkSpecifiers", &iYY0f, &mYY0f, nil, kL, &eaTTA)
+var sRw6y = f("NextToken", &iEW8R, nil, nil, ks, &eRw6y)
+var sjSGD = s(&ijSGD, &mjSGD, nil, kT, &ejSGD)
+var slfQA = f("RangesOnIndexedValues", &ifnrd, &mfnrd, nil, kL, &elfQA)
+var s3ZwR = f("IndexReference", &i6Y7B, &m6Y7B, nil, kT, &e3ZwR)
+var sB6pR = f("MaxResults", &idi7p, nil, nil, ki, &eB6pR)
+var s6KyE = f("NextToken", &iEW8R, nil, nil, ks, &e6KyE)
+var sfsbr = s(&ifsbr, &mfsbr, nil, kT, &efsbr)
+var sFwvl = f("IndexAttachments", &iZ2GO, &mZ2GO, nil, kL, &eFwvl)
+var sztb4 = f("NextToken", &iEW8R, nil, nil, ks, &eztb4)
+var sO7fx = s(&iO7fx, &mO7fx, nil, kT, &eO7fx)
+var s3cyT = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &e3cyT)
+var s38p1 = f("NextToken", &iEW8R, nil, nil, ks, &e38p1)
+var si99d = f("MaxResults", &idi7p, nil, nil, ki, &ei99d)
+var slo5f = f("FacetFilter", &iSKy4, &mSKy4, nil, kT, &elo5f)
+var sF3jZ = s(&iF3jZ, &mF3jZ, nil, kT, &eF3jZ)
+var smWN8 = f("Attributes", &ii0a0, &mi0a0, nil, kL, &emWN8)
+var sUvoP = f("NextToken", &iEW8R, nil, nil, ks, &eUvoP)
+var s9VJs = s(&i9VJs, &m9VJs, nil, kT, &e9VJs)
+var sBCs6 = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eBCs6)
+var sCegE = f("NextToken", &iEW8R, nil, nil, ks, &eCegE)
+var sOHwd = f("MaxResults", &idi7p, nil, nil, ki, &eOHwd)
+var s3Ows = s(&i3Ows, &m3Ows, nil, kT, &e3Ows)
+var sVQX1 = f("Children", &iT7Mf, &mT7Mf, nil, kM, &eVQX1)
+var s4uye = f("NextToken", &iEW8R, nil, nil, ks, &e4uye)
+var s5fcQ = s(&i5fcQ, &m5fcQ, nil, kT, &e5fcQ)
+var soPua = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eoPua)
+var s40Qn = f("NextToken", &iEW8R, nil, nil, ks, &e40Qn)
+var s5qkv = f("MaxResults", &idi7p, nil, nil, ki, &e5qkv)
+var sB1CE = s(&iB1CE, &mB1CE, nil, kT, &eB1CE)
+var slJ6Y = f("PathToObjectIdentifiersList", &ivZkn, &mvZkn, nil, kL, &elJ6Y)
+var sGfIw = f("NextToken", &iEW8R, nil, nil, ks, &eGfIw)
+var skRcs = s(&ikRcs, &mkRcs, nil, kT, &ekRcs)
+var sfslm = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &efslm)
+var sIKcZ = f("NextToken", &iEW8R, nil, nil, ks, &eIKcZ)
+var ssfaZ = f("MaxResults", &idi7p, nil, nil, ki, &esfaZ)
+var sDKkf = s(&iDKkf, &mDKkf, nil, kT, &eDKkf)
+var spVMV = f("ParentLinks", &i9xIf, &m9xIf, nil, kL, &epVMV)
+var sovXk = f("NextToken", &iEW8R, nil, nil, ks, &eovXk)
+var slGvP = s(&ilGvP, &mlGvP, nil, kT, &elGvP)
+var szCzB = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &ezCzB)
+var sPJGE = f("NextToken", &iEW8R, nil, nil, ks, &ePJGE)
+var sE4wp = f("MaxResults", &idi7p, nil, nil, ki, &eE4wp)
+var sdjdl = s(&idjdl, &mdjdl, nil, kT, &edjdl)
+var sZy0K = f("AttachedPolicyIds", &iZN6h, &mZN6h, nil, kL, &eZy0K)
+var srY1u = f("NextToken", &iEW8R, nil, nil, ks, &erY1u)
+var sQHo4 = s(&iQHo4, &mQHo4, nil, kT, &eQHo4)
+var syQtM = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eyQtM)
+var sZJUf = f("FilterAttributeRanges", &i7tgH, &m7tgH, nil, kL, &eZJUf)
+var sqFvj = f("FilterTypedLink", &iLwbO, &mLwbO, nil, kT, &eqFvj)
+var sNXrs = f("NextToken", &iEW8R, nil, nil, ks, &eNXrs)
+var sorrV = f("MaxResults", &idi7p, nil, nil, ki, &eorrV)
+var sxUxX = s(&ixUxX, &mxUxX, nil, kT, &exUxX)
+var sl4c2 = f("TypedLinkSpecifiers", &iYY0f, &mYY0f, nil, kL, &el4c2)
+var sU2BG = f("NextToken", &iEW8R, nil, nil, ks, &eU2BG)
+var scFMU = s(&icFMU, &mcFMU, nil, kT, &ecFMU)
+var sy3IY = f("PolicyReference", &i6Y7B, &m6Y7B, nil, kT, &ey3IY)
+var sgfgT = f("NextToken", &iEW8R, nil, nil, ks, &egfgT)
+var sflJs = f("MaxResults", &idi7p, nil, nil, ki, &eflJs)
+var syIbx = s(&iyIbx, &myIbx, nil, kT, &eyIbx)
+var s0LRy = f("ObjectIdentifiers", &iZN6h, &mZN6h, nil, kL, &e0LRy)
+var sALYY = f("NextToken", &iEW8R, nil, nil, ks, &eALYY)
+var snSGa = s(&inSGa, &mnSGa, nil, kT, &enSGa)
+var sOpIh = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eOpIh)
+var sWtQp = f("NextToken", &iEW8R, nil, nil, ks, &eWtQp)
+var s2kx5 = f("MaxResults", &idi7p, nil, nil, ki, &e2kx5)
+var sPsjX = s(&iPsjX, &mPsjX, nil, kT, &ePsjX)
+var swpgz = f("PolicyToPathList", &iZ9NL, &mZ9NL, nil, kL, &ewpgz)
+var s8KH9 = f("NextToken", &iEW8R, nil, nil, ks, &e8KH9)
+var sAjeb = s(&iAjeb, nil, nil, ki, &eAjeb)
+var s5IAX = s(&i5IAX, &m5IAX, nil, kT, &e5IAX)
+var sA09n = f("Type", &iUlnX, &mUlnX, nil, ke, &eA09n)
+var sVgQ4 = f("Message", &i9iqi, nil, nil, ks, &eVgQ4)
+var sUlnX = s(&iUlnX, &mUlnX, nil, ke, &eUlnX)
+var sVtwd = f("ValidationException", &pUnit, nil, nil, kT, &eVtwd)
+var sHUmD = f("InvalidArnException", &pUnit, nil, nil, kT, &eHUmD)
+var s13ad = f("ResourceNotFoundException", &pUnit, nil, nil, kT, &e13ad)
+var s5G88 = f("InvalidNextTokenException", &pUnit, nil, nil, kT, &e5G88)
+var sYlvr = f("AccessDeniedException", &pUnit, nil, nil, kT, &eYlvr)
+var sAPkZ = f("NotNodeException", &pUnit, nil, nil, kT, &eAPkZ)
+var s2jmp = f("FacetValidationException", &pUnit, nil, nil, kT, &e2jmp)
+var seOen = f("CannotListParentOfRootException", &pUnit, nil, nil, kT, &eeOen)
+var sXsCp = f("NotIndexException", &pUnit, nil, nil, kT, &eXsCp)
+var sFGB9 = f("NotPolicyException", &pUnit, nil, nil, kT, &eFGB9)
+var spFRB = f("DirectoryNotEnabledException", &pUnit, nil, nil, kT, &epFRB)
+var sjgS5 = f("LimitExceededException", &pUnit, nil, nil, kT, &ejgS5)
+var sIk3T = f("InternalServiceException", &pUnit, nil, nil, kT, &eIk3T)
+var s9cUC = s(&i9cUC, &m9cUC, nil, kT, &e9cUC)
+var se6mW = f("ListObjectAttributes", &iO7fx, &mO7fx, nil, kT, &ee6mW)
+var siQXy = f("ListObjectChildren", &i9VJs, &m9VJs, nil, kT, &eiQXy)
+var sVGyp = f("ListAttachedIndices", &i9SWO, &m9SWO, nil, kT, &eVGyp)
+var sOJM5 = f("ListObjectParentPaths", &i5fcQ, &m5fcQ, nil, kT, &eOJM5)
+var sFalZ = f("GetObjectInformation", &iUnyh, &mUnyh, nil, kT, &eFalZ)
+var sLuIh = f("GetObjectAttributes", &iT7ZX, &mT7ZX, nil, kT, &eLuIh)
+var s7aIT = f("ListObjectParents", &ikRcs, &mkRcs, nil, kT, &e7aIT)
+var sefBe = f("ListObjectPolicies", &ilGvP, &mlGvP, nil, kT, &eefBe)
+var sXDlc = f("ListPolicyAttachments", &icFMU, &mcFMU, nil, kT, &eXDlc)
+var sa3bv = f("LookupPolicy", &inSGa, &mnSGa, nil, kT, &ea3bv)
+var ssNLO = f("ListIndex", &ijSGD, &mjSGD, nil, kT, &esNLO)
+var s6BbR = f("ListOutgoingTypedLinks", &iQHo4, &mQHo4, nil, kT, &e6BbR)
+var sWTJy = f("ListIncomingTypedLinks", &i7AZf, &m7AZf, nil, kT, &eWTJy)
+var sCPmS = f("GetLinkAttributes", &iDRvV, &mDRvV, nil, kT, &eCPmS)
+var sct2l = s(&ict2l, &mct2l, nil, kL, &ect2l)
+var syrD3 = f("member", &i9cUC, &m9cUC, nil, kT, &eyrD3)
+var sWHNR = s(&iWHNR, &mWHNR, nil, kT, &eWHNR)
+var sVZbP = f("SuccessfulResponse", &isdUB, &msdUB, nil, kT, &eVZbP)
+var sxR3x = f("ExceptionResponse", &i5IAX, &m5IAX, nil, kT, &exR3x)
+var suwxW = s(&iuwxW, &muwxW, nil, kL, &euwxW)
+var sZRI0 = f("member", &iWHNR, &mWHNR, nil, kT, &eZRI0)
+var ssdUB = s(&isdUB, &msdUB, nil, kT, &esdUB)
+var sVrJ0 = f("ListObjectAttributes", &iF3jZ, &mF3jZ, nil, kT, &eVrJ0)
+var sEYCV = f("ListObjectChildren", &i3Ows, &m3Ows, nil, kT, &eEYCV)
+var shK3Y = f("GetObjectInformation", &iHojC, &mHojC, nil, kT, &ehK3Y)
+var sPeHY = f("GetObjectAttributes", &izwwt, &mzwwt, nil, kT, &ePeHY)
+var sHREF = f("ListAttachedIndices", &i8zk8, &m8zk8, nil, kT, &eHREF)
+var sunjd = f("ListObjectParentPaths", &iB1CE, &mB1CE, nil, kT, &eunjd)
+var s7v7M = f("ListObjectPolicies", &idjdl, &mdjdl, nil, kT, &e7v7M)
+var skkAr = f("ListPolicyAttachments", &iyIbx, &myIbx, nil, kT, &ekkAr)
+var sv5WQ = f("LookupPolicy", &iPsjX, &mPsjX, nil, kT, &ev5WQ)
+var sACW7 = f("ListIndex", &ifsbr, &mfsbr, nil, kT, &eACW7)
+var s1sOA = f("ListOutgoingTypedLinks", &ixUxX, &mxUxX, nil, kT, &e1sOA)
+var siOR7 = f("ListIncomingTypedLinks", &iEuoX, &mEuoX, nil, kT, &eiOR7)
+var socBC = f("GetLinkAttributes", &iBs74, &mBs74, nil, kT, &eocBC)
+var saVTD = f("ListObjectParents", &iDKkf, &mDKkf, nil, kT, &eaVTD)
+var swgDv = s(&iwgDv, nil, nil, ks, &ewgDv)
+var spbnz = s(&ipbnz, &mpbnz, nil, kT, &epbnz)
+var sIVPu = f("SchemaFacet", &iSKy4, &mSKy4, nil, kT, &eIVPu)
+var sSQBS = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eSQBS)
+var s9lU0 = s(&i9lU0, nil, nil, kT, &e9lU0)
+var sTLuK = s(&iTLuK, &mTLuK, nil, kT, &eTLuK)
+var sbFo8 = f("TypedLinkSpecifier", &immSk, &mmmSk, nil, kT, &ebFo8)
+var sUmJx = f("AttributeUpdates", &ivJET, &mvJET, nil, kL, &eUmJx)
+var szOWs = s(&izOWs, nil, nil, kT, &ezOWs)
+var sGp0O = s(&iGp0O, &mGp0O, nil, kT, &eGp0O)
+var sCieS = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eCieS)
+var sQH2I = f("AttributeUpdates", &iqBaK, &mqBaK, nil, kL, &eQH2I)
+var sw3qf = s(&iw3qf, &mw3qf, nil, kT, &ew3qf)
+var sqbfl = f("ObjectIdentifier", &itaqo, nil, nil, ks, &eqbfl)
+var svPBZ = s(&ivPBZ, &mvPBZ, &t68, kT, &evPBZ)
+var sOlLH = f("Index", &iAjeb, nil, nil, ki, &eOlLH)
+var svv3Y = f("Type", &i7pyy, &m7pyy, nil, ke, &evv3Y)
+var sOTKl = f("Message", &i9iqi, nil, nil, ks, &eOTKl)
+var s7pyy = s(&i7pyy, &m7pyy, nil, ke, &e7pyy)
+var sQlpP = f("InternalServiceException", &pUnit, nil, nil, kT, &eQlpP)
+var sQouK = f("ValidationException", &pUnit, nil, nil, kT, &eQouK)
+var ssxm8 = f("InvalidArnException", &pUnit, nil, nil, kT, &esxm8)
+var sdhiw = f("LinkNameAlreadyInUseException", &pUnit, nil, nil, kT, &edhiw)
+var shegz = f("StillContainsLinksException", &pUnit, nil, nil, kT, &ehegz)
+var szarm = f("FacetValidationException", &pUnit, nil, nil, kT, &ezarm)
+var swlEH = f("ObjectNotDetachedException", &pUnit, nil, nil, kT, &ewlEH)
+var sJCOO = f("ResourceNotFoundException", &pUnit, nil, nil, kT, &eJCOO)
+var s0RRQ = f("AccessDeniedException", &pUnit, nil, nil, kT, &e0RRQ)
+var sWl71 = f("InvalidAttachmentException", &pUnit, nil, nil, kT, &eWl71)
+var sP9zy = f("NotIndexException", &pUnit, nil, nil, kT, &eP9zy)
+var sgvTZ = f("NotNodeException", &pUnit, nil, nil, kT, &egvTZ)
+var sBHjy = f("IndexedAttributeMissingException", &pUnit, nil, nil, kT, &eBHjy)
+var sgAYs = f("ObjectAlreadyDetachedException", &pUnit, nil, nil, kT, &egAYs)
+var szwIS = f("NotPolicyException", &pUnit, nil, nil, kT, &ezwIS)
+var s2TSI = f("DirectoryNotEnabledException", &pUnit, nil, nil, kT, &e2TSI)
+var s87Tc = f("LimitExceededException", &pUnit, nil, nil, kT, &e87Tc)
+var spRNu = f("UnsupportedIndexTypeException", &pUnit, nil, nil, kT, &epRNu)
+var snzWb = s(&inzWb, &mnzWb, nil, kT, &enzWb)
+var sTy7Y = f("CreateObject", &iTEFf, &mTEFf, nil, kT, &eTy7Y)
+var sooDV = f("AttachObject", &iddvl, &mddvl, nil, kT, &eooDV)
+var sJNfC = f("DetachObject", &iJ02L, &mJ02L, nil, kT, &eJNfC)
+var sgCjz = f("UpdateObjectAttributes", &iGp0O, &mGp0O, nil, kT, &egCjz)
+var sdjOz = f("DeleteObject", &itncd, &mtncd, nil, kT, &edjOz)
+var sJnx6 = f("AddFacetToObject", &iShPl, &mShPl, nil, kT, &eJnx6)
+var sgeKY = f("RemoveFacetFromObject", &ipbnz, &mpbnz, nil, kT, &egeKY)
+var spcfP = f("AttachPolicy", &i0a9x, &m0a9x, nil, kT, &epcfP)
+var seH5e = f("DetachPolicy", &iJ3cC, &mJ3cC, nil, kT, &eeH5e)
+var sR0Lw = f("CreateIndex", &iCdvV, &mCdvV, nil, kT, &eR0Lw)
+var sVOcn = f("AttachToIndex", &i6QcT, &m6QcT, nil, kT, &eVOcn)
+var swnRW = f("DetachFromIndex", &iW0u8, &mW0u8, nil, kT, &ewnRW)
+var sSBFm = f("AttachTypedLink", &ifDr9, &mfDr9, nil, kT, &eSBFm)
+var skVeR = f("DetachTypedLink", &iwEOl, &mwEOl, nil, kT, &ekVeR)
+var spGIn = f("UpdateLinkAttributes", &iTLuK, &mTLuK, nil, kT, &epGIn)
+var siQ8S = s(&iiQ8S, &miQ8S, nil, kL, &eiQ8S)
+var sGEzS = f("member", &inzWb, &mnzWb, nil, kT, &eGEzS)
+var sX86S = s(&iX86S, &mX86S, nil, kT, &eX86S)
+var sUt9L = f("CreateObject", &idHPC, &mdHPC, nil, kT, &eUt9L)
+var sAWtB = f("AttachObject", &iVrx2, &mVrx2, nil, kT, &eAWtB)
+var su5YX = f("DetachObject", &iu2ps, &mu2ps, nil, kT, &eu5YX)
+var sLGC3 = f("UpdateObjectAttributes", &iw3qf, &mw3qf, nil, kT, &eLGC3)
+var so1sY = f("DeleteObject", &iFlVl, nil, nil, kT, &eo1sY)
+var shXuL = f("AddFacetToObject", &iuXws, nil, nil, kT, &ehXuL)
+var smGsu = f("RemoveFacetFromObject", &i9lU0, nil, nil, kT, &emGsu)
+var sK122 = f("AttachPolicy", &iDJWL, nil, nil, kT, &eK122)
+var sCLmq = f("DetachPolicy", &iTLkC, nil, nil, kT, &eCLmq)
+var sWTJn = f("CreateIndex", &ifpy2, &mfpy2, nil, kT, &eWTJn)
+var sK40F = f("AttachToIndex", &iRpMl, &mRpMl, nil, kT, &eK40F)
+var s3UF4 = f("DetachFromIndex", &ilMBg, &mlMBg, nil, kT, &e3UF4)
+var sKv77 = f("AttachTypedLink", &i6mlc, &m6mlc, nil, kT, &eKv77)
+var sltwg = f("DetachTypedLink", &i1AWL, nil, nil, kT, &eltwg)
+var sdNnF = f("UpdateLinkAttributes", &izOWs, nil, nil, kT, &edNnF)
+var s7csL = s(&i7csL, &m7csL, nil, kL, &e7csL)
+var sGWh4 = f("member", &iX86S, &mX86S, nil, kT, &eGWh4)
+var sgvm9 = s(&igvm9, nil, nil, kb, &egvm9)
+var slC0f = s(&ilC0f, nil, nil, kz, &elC0f)
+var s6AJu = s(&i6AJu, nil, nil, kz, &e6AJu)
+var szMSQ = s(&izMSQ, &mzMSQ, &t69, kT, &ezMSQ)
+var sler3 = f("Message", &i9iqi, nil, nil, ks, &eler3)
+var sPSPJ = s(&iPSPJ, &mPSPJ, nil, ke, &ePSPJ)
+var sv5Hl = f("SERIALIZABLE", &pUnit, nil, nil, kT, &ev5Hl)
+var swl3h = f("EVENTUAL", &pUnit, nil, nil, kT, &ewl3h)
+var sLagr = s(&iLagr, nil, nil, kt, &eLagr)
+var sBWxZ = s(&iBWxZ, nil, nil, kt, &eBWxZ)
+var sQv5e = s(&iQv5e, &mQv5e, nil, kT, &eQv5e)
+var sqLYL = f("Name", &iApD6, nil, nil, ks, &eqLYL)
+var sFaEr = f("DirectoryArn", &iWa8A, nil, nil, ks, &eFaEr)
+var s6Fnj = f("State", &ip3t4, &mp3t4, nil, ke, &e6Fnj)
+var s37gT = f("CreationDateTime", &iLagr, nil, nil, kt, &e37gT)
+var snDmr = s(&inDmr, &mnDmr, &t69, kT, &enDmr)
+var sTfPh = f("Message", &i9iqi, nil, nil, ks, &eTfPh)
+var sWa8A = s(&iWa8A, nil, nil, ks, &eWa8A)
+var sWEzs = s(&iWEzs, &mWEzs, &t69, kT, &eWEzs)
+var soEJt = f("Message", &i9iqi, nil, nil, ks, &eoEJt)
+var srwMw = s(&irwMw, &mrwMw, nil, kL, &erwMw)
+var s9xr9 = f("member", &iQv5e, &mQv5e, nil, kT, &e9xr9)
+var sApD6 = s(&iApD6, nil, nil, ks, &eApD6)
+var sc6NC = s(&ic6NC, &mc6NC, &t69, kT, &ec6NC)
+var shP9D = f("Message", &i9iqi, nil, nil, ks, &ehP9D)
+var sTwCb = s(&iTwCb, &mTwCb, &t69, kT, &eTwCb)
+var szSLJ = f("Message", &i9iqi, nil, nil, ks, &ezSLJ)
+var sp3t4 = s(&ip3t4, &mp3t4, nil, ke, &ep3t4)
+var sytZT = f("ENABLED", &pUnit, nil, nil, kT, &eytZT)
+var sLu2R = f("DISABLED", &pUnit, nil, nil, kT, &eLu2R)
+var scMMf = f("DELETED", &pUnit, nil, nil, kT, &ecMMf)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sTYiS = s(&iTYiS, &mTYiS, nil, kT, &eTYiS)
+var snTX7 = f("Name", &idMiA, nil, nil, ks, &enTX7)
+var s1w6T = f("ObjectType", &i5H12, &m5H12, nil, ke, &e1w6T)
+var sLdQw = f("FacetStyle", &ivacR, &mvacR, nil, ke, &eLdQw)
+var s7izd = s(&i7izd, &m7izd, &t69, kT, &e7izd)
+var s64RG = f("Message", &i9iqi, nil, nil, ks, &e64RG)
+var sLzdL = s(&iLzdL, &mLzdL, nil, kT, &eLzdL)
+var sNqkL = f("Name", &iZPlI, nil, nil, ks, &eNqkL)
+var svMZI = f("AttributeDefinition", &i5slS, &m5slS, nil, kT, &evMZI)
+var sF3mi = f("AttributeReference", &iE4mb, &mE4mb, nil, kT, &eF3mi)
+var s6DUC = f("RequiredBehavior", &iAlnT, &mAlnT, nil, ke, &e6DUC)
+var s5slS = s(&i5slS, &m5slS, nil, kT, &e5slS)
+var sInui = f("Type", &iGTyV, &mGTyV, nil, ke, &eInui)
+var sdIa2 = f("DefaultValue", &iPhNR, &mPhNR, nil, kU, &edIa2)
+var sWBm8 = f("IsImmutable", &ilC0f, nil, nil, kz, &eWBm8)
+var s3vya = f("Rules", &i9ZG7, &m9ZG7, nil, kM, &e3vya)
+var sbrMi = s(&ibrMi, &mbrMi, nil, kL, &ebrMi)
+var s8rIp = f("member", &iLzdL, &mLzdL, nil, kT, &e8rIp)
+var sE4mb = s(&iE4mb, &mE4mb, nil, kT, &eE4mb)
+var sYVSi = f("TargetFacetName", &idMiA, nil, nil, ks, &eYVSi)
+var spNUH = f("TargetAttributeName", &iZPlI, nil, nil, ks, &epNUH)
+var sGTyV = s(&iGTyV, &mGTyV, nil, ke, &eGTyV)
+var sOiP3 = f("STRING", &pUnit, nil, nil, kT, &eOiP3)
+var sIsRi = f("BINARY", &pUnit, nil, nil, kT, &eIsRi)
+var sgYQf = f("BOOLEAN", &pUnit, nil, nil, kT, &egYQf)
+var s82Ro = f("NUMBER", &pUnit, nil, nil, kT, &e82Ro)
+var sXZw0 = f("DATETIME", &pUnit, nil, nil, kT, &eXZw0)
+var sMXwW = f("VARIANT", &pUnit, nil, nil, kT, &eMXwW)
+var sh2fa = s(&ih2fa, &mh2fa, nil, kT, &eh2fa)
+var sJAeq = f("Attribute", &iLzdL, &mLzdL, nil, kT, &eJAeq)
+var sT0c6 = f("Action", &idVRl, &mdVRl, nil, ke, &eT0c6)
+var sjKyr = s(&ijKyr, &mjKyr, nil, kL, &ejKyr)
+var saxCs = f("member", &ih2fa, &mh2fa, nil, kT, &eaxCs)
+var s88Xu = s(&i88Xu, &m88Xu, &t69, kT, &e88Xu)
+var sfAq5 = f("Message", &i9iqi, nil, nil, ks, &efAq5)
+var sdMiA = s(&idMiA, nil, nil, ks, &edMiA)
+var sYsFH = s(&iYsFH, &mYsFH, nil, kL, &eYsFH)
+var stZCy = f("member", &idMiA, nil, nil, ks, &etZCy)
+var sKgZ0 = s(&iKgZ0, &mKgZ0, &t69, kT, &eKgZ0)
+var solOS = f("Message", &i9iqi, nil, nil, ks, &eolOS)
+var svacR = s(&ivacR, &mvacR, nil, ke, &evacR)
+var spR6m = f("STATIC", &pUnit, nil, nil, kT, &epR6m)
+var sGCfJ = f("DYNAMIC", &pUnit, nil, nil, kT, &eGCfJ)
+var seiv4 = s(&ieiv4, &meiv4, &t69, kT, &eeiv4)
+var srCQx = f("Message", &i9iqi, nil, nil, ks, &erCQx)
+var sCtkP = s(&iCtkP, &mCtkP, &t69, kT, &eCtkP)
+var sJenn = f("Message", &i9iqi, nil, nil, ks, &eJenn)
+var sCZoN = s(&iCZoN, &mCZoN, nil, kT, &eCZoN)
+var sF0jc = f("IndexedAttributes", &ii0a0, &mi0a0, nil, kL, &eF0jc)
+var ssHz1 = f("ObjectIdentifier", &itaqo, nil, nil, ks, &esHz1)
+var sZ2GO = s(&iZ2GO, &mZ2GO, nil, kL, &eZ2GO)
+var spZfe = f("member", &iCZoN, &mCZoN, nil, kT, &epZfe)
+var sWtmn = s(&iWtmn, &mWtmn, &t69, kT, &eWtmn)
+var szrwr = f("Message", &i9iqi, nil, nil, ks, &ezrwr)
+var syoPS = s(&iyoPS, &myoPS, &t70, kT, &eyoPS)
+var sJENV = f("Message", &i9iqi, nil, nil, ks, &eJENV)
+var smrvz = s(&imrvz, &mmrvz, &t69, kT, &emrvz)
+var s1Bgn = f("Message", &i9iqi, nil, nil, ks, &e1Bgn)
+var sFy1i = s(&iFy1i, &mFy1i, &t69, kT, &eFy1i)
+var sL8uk = f("Message", &i9iqi, nil, nil, ks, &eL8uk)
+var sYwm3 = s(&iYwm3, &mYwm3, &t69, kT, &eYwm3)
+var s6L6r = f("Message", &i9iqi, nil, nil, ks, &e6L6r)
+var s5b4x = s(&i5b4x, &m5b4x, &t69, kT, &e5b4x)
+var sWWNk = f("Message", &i9iqi, nil, nil, ks, &eWWNk)
+var sYe6g = s(&iYe6g, &mYe6g, &t69, kT, &eYe6g)
+var sfnh9 = f("Message", &i9iqi, nil, nil, ks, &efnh9)
+var sNRV0 = s(&iNRV0, &mNRV0, &t69, kT, &eNRV0)
+var sIimK = f("Message", &i9iqi, nil, nil, ks, &eIimK)
+var sJuEL = s(&iJuEL, &mJuEL, &t69, kT, &eJuEL)
+var smI4p = f("Message", &i9iqi, nil, nil, ks, &emI4p)
+var seC8n = s(&ieC8n, &meC8n, &t69, kT, &eeC8n)
+var sSrIW = f("Message", &i9iqi, nil, nil, ks, &eSrIW)
+var srH8n = s(&irH8n, &mrH8n, nil, kT, &erH8n)
+var sgtQa = f("AttributeActionType", &idVRl, &mdVRl, nil, ke, &egtQa)
+var sE4sx = f("AttributeUpdateValue", &iPhNR, &mPhNR, nil, kU, &eE4sx)
+var sB72j = s(&iB72j, &mB72j, nil, kT, &eB72j)
+var sQG1N = f("AttributeKey", &iAGMc, &mAGMc, nil, kT, &eQG1N)
+var sOSZQ = f("AttributeAction", &irH8n, &mrH8n, nil, kT, &eOSZQ)
+var svJET = s(&ivJET, &mvJET, nil, kL, &evJET)
+var sVZqP = f("member", &iB72j, &mB72j, nil, kT, &eVZqP)
+var sLALS = s(&iLALS, nil, nil, ks, &eLALS)
+var swGXx = s(&iwGXx, &mwGXx, &t69, kT, &ewGXx)
+var sR57q = f("Message", &i9iqi, nil, nil, ks, &eR57q)
+var sT7Mf = s(&iT7Mf, &mT7Mf, nil, kM, &eT7Mf)
+var sCyKg = f("key", &iLALS, nil, nil, ks, &eCyKg)
+var smbAE = f("value", &itaqo, nil, nil, ks, &embAE)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s8Cdc = s(&i8Cdc, &m8Cdc, &t69, kT, &e8Cdc)
+var sixuK = f("Message", &i9iqi, nil, nil, ks, &eixuK)
+var sKN0z = s(&iKN0z, &mKN0z, &t69, kT, &eKN0z)
+var spo1D = f("Message", &i9iqi, nil, nil, ks, &epo1D)
+var sV7cG = s(&iV7cG, &mV7cG, &t69, kT, &eV7cG)
+var saPxn = f("Message", &i9iqi, nil, nil, ks, &eaPxn)
+var sVY3s = s(&iVY3s, nil, nil, ks, &eVY3s)
+var sdi7p = s(&idi7p, nil, nil, ki, &edi7p)
+var sGEtJ = s(&iGEtJ, &mGEtJ, &t69, kT, &eGEtJ)
+var sZWgB = f("Message", &i9iqi, nil, nil, ks, &eZWgB)
+var s7H9H = s(&i7H9H, &m7H9H, nil, kT, &e7H9H)
+var sZCTm = f("ObjectAttributeActionType", &idVRl, &mdVRl, nil, ke, &eZCTm)
+var sU0Ms = f("ObjectAttributeUpdateValue", &iPhNR, &mPhNR, nil, kU, &eU0Ms)
+var suEBi = s(&iuEBi, &muEBi, nil, kT, &euEBi)
+var sFMef = f("AttributeKey", &iAGMc, &mAGMc, nil, kT, &eFMef)
+var sIv8X = f("Range", &iho8R, &mho8R, nil, kT, &eIv8X)
+var sfnrd = s(&ifnrd, &mfnrd, nil, kL, &efnrd)
+var sYjG5 = f("member", &iuEBi, &muEBi, nil, kT, &eYjG5)
+var sJ2bo = s(&iJ2bo, &mJ2bo, nil, kT, &eJ2bo)
+var sDRQI = f("ObjectAttributeKey", &iAGMc, &mAGMc, nil, kT, &eDRQI)
+var sdMXl = f("ObjectAttributeAction", &i7H9H, &m7H9H, nil, kT, &edMXl)
+var sqBaK = s(&iqBaK, &mqBaK, nil, kL, &eqBaK)
+var sgkWd = f("member", &iJ2bo, &mJ2bo, nil, kT, &egkWd)
+var staqo = s(&itaqo, nil, nil, ks, &etaqo)
+var s9xIf = s(&i9xIf, &m9xIf, nil, kL, &e9xIf)
+var sgjYx = f("member", &iCfMu, &mCfMu, nil, kT, &egjYx)
+var sCfMu = s(&iCfMu, &mCfMu, nil, kT, &eCfMu)
+var sshxg = f("ObjectIdentifier", &itaqo, nil, nil, ks, &eshxg)
+var scgHs = f("LinkName", &iLALS, nil, nil, ks, &ecgHs)
+var sZN6h = s(&iZN6h, &mZN6h, nil, kL, &eZN6h)
+var s8TVs = f("member", &itaqo, nil, nil, ks, &e8TVs)
+var sOOwY = s(&iOOwY, &mOOwY, nil, kM, &eOOwY)
+var sk6f0 = f("key", &itaqo, nil, nil, ks, &ek6f0)
+var s6c7I = f("value", &iLALS, nil, nil, ks, &e6c7I)
+var sN7so = s(&iN7so, &mN7so, &t69, kT, &eN7so)
+var sC0T2 = f("Message", &i9iqi, nil, nil, ks, &eC0T2)
+var s6Y7B = s(&i6Y7B, &m6Y7B, nil, kT, &e6Y7B)
+var sAMJi = f("Selector", &iXRI5, nil, nil, ks, &eAMJi)
+var s5H12 = s(&i5H12, &m5H12, nil, ke, &e5H12)
+var sj1wS = f("NODE", &pUnit, nil, nil, kT, &ej1wS)
+var sTAvI = f("LEAF_NODE", &pUnit, nil, nil, kT, &eTAvI)
+var sgQmT = f("POLICY", &pUnit, nil, nil, kT, &egQmT)
+var sukxG = f("INDEX", &pUnit, nil, nil, kT, &eukxG)
+var sZGAL = s(&iZGAL, nil, nil, ks, &eZGAL)
+var snO2I = s(&inO2I, &mnO2I, nil, kT, &enO2I)
+var s7N9A = f("Path", &iZGAL, nil, nil, ks, &e7N9A)
+var sBNkC = f("ObjectIdentifiers", &iZN6h, &mZN6h, nil, kL, &eBNkC)
+var svZkn = s(&ivZkn, &mvZkn, nil, kL, &evZkn)
+var s4R7D = f("member", &inO2I, &mnO2I, nil, kT, &e4R7D)
+var sZ1Lp = s(&iZ1Lp, &mZ1Lp, nil, kT, &eZ1Lp)
+var ss9cT = f("PolicyId", &itaqo, nil, nil, ks, &es9cT)
+var sqEQg = f("ObjectIdentifier", &itaqo, nil, nil, ks, &eqEQg)
+var s0QXz = f("PolicyType", &imgcs, nil, nil, ks, &e0QXz)
+var sGVqB = s(&iGVqB, &mGVqB, nil, kL, &eGVqB)
+var syX0N = f("member", &iZ1Lp, &mZ1Lp, nil, kT, &eyX0N)
+var sVbzM = s(&iVbzM, &mVbzM, nil, kT, &eVbzM)
+var sxW2k = f("Path", &iZGAL, nil, nil, ks, &exW2k)
+var sH4jA = f("Policies", &iGVqB, &mGVqB, nil, kL, &eH4jA)
+var sZ9NL = s(&iZ9NL, &mZ9NL, nil, kL, &eZ9NL)
+var sZUYz = f("member", &iVbzM, &mVbzM, nil, kT, &eZUYz)
+var smgcs = s(&imgcs, nil, nil, ks, &emgcs)
+var sEGEa = s(&iEGEa, &mEGEa, nil, ke, &eEGEa)
+var smFww = f("FIRST", &pUnit, nil, nil, kT, &emFww)
+var s7Of8 = f("LAST", &pUnit, nil, nil, kT, &e7Of8)
+var sQ7w9 = f("LAST_BEFORE_MISSING_VALUES", &pUnit, nil, nil, kT, &eQ7w9)
+var syJf4 = f("INCLUSIVE", &pUnit, nil, nil, kT, &eyJf4)
+var sUANN = f("EXCLUSIVE", &pUnit, nil, nil, kT, &eUANN)
+var sAlnT = s(&iAlnT, &mAlnT, nil, ke, &eAlnT)
+var sfYVG = f("REQUIRED_ALWAYS", &pUnit, nil, nil, kT, &efYVG)
+var sqwz2 = f("NOT_REQUIRED", &pUnit, nil, nil, kT, &eqwz2)
+var svunP = s(&ivunP, &mvunP, &t71, kT, &evunP)
+var sYgrR = f("Message", &i9iqi, nil, nil, ks, &eYgrR)
+var swJRi = s(&iwJRi, &mwJRi, &t72, kT, &ewJRi)
+var sks8z = f("Message", &i9iqi, nil, nil, ks, &eks8z)
+var sBU3s = s(&iBU3s, &mBU3s, nil, kT, &eBU3s)
+var s1j8F = f("Type", &iHlDO, &mHlDO, nil, ke, &e1j8F)
+var sfZ9f = f("Parameters", &i6uUS, &m6uUS, nil, kM, &efZ9f)
+var sIzaz = s(&iIzaz, nil, nil, ks, &eIzaz)
+var s9ZG7 = s(&i9ZG7, &m9ZG7, nil, kM, &e9ZG7)
+var sharB = f("key", &iIzaz, nil, nil, ks, &eharB)
+var sI0Zp = f("value", &iBU3s, &mBU3s, nil, kT, &eI0Zp)
+var sUrml = s(&iUrml, nil, nil, ks, &eUrml)
+var s6uUS = s(&i6uUS, &m6uUS, nil, kM, &e6uUS)
+var sGiYG = f("key", &iUrml, nil, nil, ks, &eGiYG)
+var s1Guj = f("value", &ivxgz, nil, nil, ks, &e1Guj)
+var svxgz = s(&ivxgz, nil, nil, ks, &evxgz)
+var sHlDO = s(&iHlDO, &mHlDO, nil, ke, &eHlDO)
+var suE3D = f("BINARY_LENGTH", &pUnit, nil, nil, kT, &euE3D)
+var smp61 = f("NUMBER_COMPARISON", &pUnit, nil, nil, kT, &emp61)
+var sDMII = f("STRING_FROM_SET", &pUnit, nil, nil, kT, &eDMII)
+var sXsUg = f("STRING_LENGTH", &pUnit, nil, nil, kT, &eXsUg)
+var s33ML = s(&i33ML, &m33ML, &t69, kT, &e33ML)
+var sxT39 = f("Message", &i9iqi, nil, nil, ks, &exT39)
+var sVEho = s(&iVEho, &mVEho, &t69, kT, &eVEho)
+var s2uPm = f("Message", &i9iqi, nil, nil, ks, &e2uPm)
+var sSKy4 = s(&iSKy4, &mSKy4, nil, kT, &eSKy4)
+var suNVh = f("SchemaArn", &ic9eP, nil, nil, ks, &euNVh)
+var s27ak = f("FacetName", &idMiA, nil, nil, ks, &e27ak)
+var sbBRL = s(&ibBRL, &mbBRL, nil, kL, &ebBRL)
+var scEN8 = f("member", &iSKy4, &mSKy4, nil, kT, &ecEN8)
+var sRp1d = s(&iRp1d, nil, nil, ks, &eRp1d)
+var sJaeK = s(&iJaeK, nil, nil, ks, &eJaeK)
+var sXRI5 = s(&iXRI5, nil, nil, ks, &eXRI5)
+var sUEH9 = s(&iUEH9, &mUEH9, &t69, kT, &eUEH9)
+var sV54i = f("Message", &i9iqi, nil, nil, ks, &eV54i)
+var skobQ = s(&ikobQ, nil, nil, ks, &ekobQ)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sHNv0 = s(&iHNv0, nil, nil, ki, &eHNv0)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sPhNR = s(&iPhNR, &mPhNR, nil, kU, &ePhNR)
+var sBneK = f("StringValue", &ikobQ, nil, nil, ks, &eBneK)
+var sfWy6 = f("BinaryValue", &igvm9, nil, nil, kb, &efWy6)
+var slCGz = f("BooleanValue", &i6AJu, nil, nil, kz, &elCGz)
+var sbKbb = f("NumberValue", &iVY3s, nil, nil, ks, &ebKbb)
+var s6Bjf = f("DatetimeValue", &iBWxZ, nil, nil, kt, &e6Bjf)
+var sho8R = s(&iho8R, &mho8R, nil, kT, &eho8R)
+var sjEaO = f("StartMode", &iEGEa, &mEGEa, nil, ke, &ejEaO)
+var sCeiM = f("StartValue", &iPhNR, &mPhNR, nil, kU, &eCeiM)
+var sViEO = f("EndMode", &iEGEa, &mEGEa, nil, ke, &eViEO)
+var sIcl0 = f("EndValue", &iPhNR, &mPhNR, nil, kU, &eIcl0)
+var sRLu1 = s(&iRLu1, &mRLu1, nil, kT, &eRLu1)
+var swa1A = f("Name", &iZPlI, nil, nil, ks, &ewa1A)
+var sbZeU = f("Type", &iGTyV, &mGTyV, nil, ke, &ebZeU)
+var sgcrW = f("DefaultValue", &iPhNR, &mPhNR, nil, kU, &egcrW)
+var sMhRw = f("IsImmutable", &ilC0f, nil, nil, kz, &eMhRw)
+var sXl7C = f("Rules", &i9ZG7, &m9ZG7, nil, kM, &eXl7C)
+var sTTW6 = f("RequiredBehavior", &iAlnT, &mAlnT, nil, ke, &eTTW6)
+var svn9q = s(&ivn9q, &mvn9q, nil, kL, &evn9q)
+var s866Z = f("member", &iRLu1, &mRLu1, nil, kT, &e866Z)
+var s64WZ = s(&i64WZ, &m64WZ, nil, kT, &e64WZ)
+var s4yR5 = f("AttributeName", &iZPlI, nil, nil, ks, &e4yR5)
+var savQc = f("Range", &iho8R, &mho8R, nil, kT, &eavQc)
+var s7tgH = s(&i7tgH, &m7tgH, nil, kL, &e7tgH)
+var sSmBQ = f("member", &i64WZ, &m64WZ, nil, kT, &eSmBQ)
+var saMJN = s(&iaMJN, &maMJN, nil, kT, &eaMJN)
+var sPAd8 = f("Name", &iIQiT, nil, nil, ks, &ePAd8)
+var s9Aqd = f("Attributes", &ivn9q, &mvn9q, nil, kL, &e9Aqd)
+var sYXAW = f("IdentityAttributeOrder", &icLaM, &mcLaM, nil, kL, &eYXAW)
+var slvho = s(&ilvho, &mlvho, nil, kT, &elvho)
+var sddzl = f("Attribute", &iRLu1, &mRLu1, nil, kT, &eddzl)
+var scUyx = f("Action", &idVRl, &mdVRl, nil, ke, &ecUyx)
+var sJQwF = s(&iJQwF, &mJQwF, nil, kL, &eJQwF)
+var sC2An = f("member", &ilvho, &mlvho, nil, kT, &eC2An)
+var sIQiT = s(&iIQiT, nil, nil, ks, &eIQiT)
+var sSTcu = s(&iSTcu, &mSTcu, nil, kL, &eSTcu)
+var sSG4L = f("member", &iIQiT, nil, nil, ks, &eSG4L)
+var sLwbO = s(&iLwbO, &mLwbO, nil, kT, &eLwbO)
+var sZjXW = f("SchemaArn", &ic9eP, nil, nil, ks, &eZjXW)
+var sAKTl = f("TypedLinkName", &iIQiT, nil, nil, ks, &eAKTl)
+var smmSk = s(&immSk, &mmmSk, nil, kT, &emmSk)
+var shA7C = f("TypedLinkFacet", &iLwbO, &mLwbO, nil, kT, &ehA7C)
+var srB04 = f("SourceObjectReference", &i6Y7B, &m6Y7B, nil, kT, &erB04)
+var sYu1g = f("TargetObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eYu1g)
+var sLdkM = f("IdentityAttributeValues", &if1T9, &mf1T9, nil, kL, &eLdkM)
+var sYY0f = s(&iYY0f, &mYY0f, nil, kL, &eYY0f)
+var sSzQm = f("member", &immSk, &mmmSk, nil, kT, &eSzQm)
+var srDG8 = s(&irDG8, &mrDG8, &t69, kT, &erDG8)
+var s1y5R = f("Message", &i9iqi, nil, nil, ks, &e1y5R)
+var sdVRl = s(&idVRl, &mdVRl, nil, ke, &edVRl)
+var s6fzA = f("CREATE_OR_UPDATE", &pUnit, nil, nil, kT, &e6fzA)
+var sT64y = f("DELETE", &pUnit, nil, nil, kT, &eT64y)
+var sOfYK = s(&iOfYK, &mOfYK, &t69, kT, &eOfYK)
+var sd9Ix = f("Message", &i9iqi, nil, nil, ks, &ed9Ix)
+var so6Dg = s(&io6Dg, nil, nil, ks, &eo6Dg)
+var s6GJB = s(&i6GJB, &m6GJB, nil, kT, &e6GJB)
+var sdSUU = f("DirectoryArn", &ic9eP, nil, &t73, ks, &edSUU)
+var sfAgX = f("SchemaFacet", &iSKy4, &mSKy4, nil, kT, &efAgX)
+var sEB9x = f("ObjectAttributeList", &ii0a0, &mi0a0, nil, kL, &eEB9x)
+var s1p1o = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &e1p1o)
+var seQLZ = s(&ieQLZ, nil, nil, kT, &eeQLZ)
+var sEREt = s(&iEREt, &mEREt, nil, kT, &eEREt)
+var sJsjV = f("PublishedSchemaArn", &ic9eP, nil, nil, ks, &eJsjV)
+var sii4N = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eii4N)
+var sDwXY = s(&iDwXY, &mDwXY, nil, kT, &eDwXY)
+var sEu7F = f("AppliedSchemaArn", &ic9eP, nil, nil, ks, &eEu7F)
+var sipbJ = f("DirectoryArn", &ic9eP, nil, nil, ks, &eipbJ)
+var sciuC = s(&iciuC, &mciuC, nil, kT, &eciuC)
+var sONdM = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eONdM)
+var sUGtm = f("ParentReference", &i6Y7B, &m6Y7B, nil, kT, &eUGtm)
+var s6anJ = f("ChildReference", &i6Y7B, &m6Y7B, nil, kT, &e6anJ)
+var sGXwq = f("LinkName", &iLALS, nil, nil, ks, &eGXwq)
+var swxum = s(&iwxum, &mwxum, nil, kT, &ewxum)
+var sOxFG = f("AttachedObjectIdentifier", &itaqo, nil, nil, ks, &eOxFG)
+var sAOoe = s(&iAOoe, &mAOoe, nil, kT, &eAOoe)
+var sPZhV = f("DirectoryArn", &ic9eP, nil, &t73, ks, &ePZhV)
+var s4Akm = f("PolicyReference", &i6Y7B, &m6Y7B, nil, kT, &e4Akm)
+var sM3qH = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eM3qH)
+var smhh7 = s(&imhh7, nil, nil, kT, &emhh7)
+var st7bG = s(&it7bG, &mt7bG, nil, kT, &et7bG)
+var s4H7o = f("DirectoryArn", &ic9eP, nil, &t73, ks, &e4H7o)
+var so480 = f("IndexReference", &i6Y7B, &m6Y7B, nil, kT, &eo480)
+var sSuL3 = f("TargetReference", &i6Y7B, &m6Y7B, nil, kT, &eSuL3)
+var sErw7 = s(&iErw7, &mErw7, nil, kT, &eErw7)
+var szXvC = f("AttachedObjectIdentifier", &itaqo, nil, nil, ks, &ezXvC)
+var swk1n = s(&iwk1n, &mwk1n, nil, kT, &ewk1n)
+var s1Phn = f("DirectoryArn", &ic9eP, nil, &t73, ks, &e1Phn)
+var s2xQM = f("SourceObjectReference", &i6Y7B, &m6Y7B, nil, kT, &e2xQM)
+var skhdP = f("TargetObjectReference", &i6Y7B, &m6Y7B, nil, kT, &ekhdP)
+var sEohh = f("TypedLinkFacet", &iLwbO, &mLwbO, nil, kT, &eEohh)
+var sA8vh = f("Attributes", &if1T9, &mf1T9, nil, kL, &eA8vh)
+var sNDD3 = s(&iNDD3, &mNDD3, nil, kT, &eNDD3)
+var s7Itr = f("TypedLinkSpecifier", &immSk, &mmmSk, nil, kT, &e7Itr)
+var srVk3 = s(&irVk3, &mrVk3, nil, kT, &erVk3)
+var s7Dre = f("DirectoryArn", &ic9eP, nil, &t73, ks, &e7Dre)
+var syw8X = f("Operations", &ict2l, &mct2l, nil, kL, &eyw8X)
+var szErZ = f("ConsistencyLevel", &iPSPJ, &mPSPJ, &t74, ke, &ezErZ)
+var smida = s(&imida, &mmida, nil, kT, &emida)
+var s1v7A = f("Responses", &iuwxW, &muwxW, nil, kL, &e1v7A)
+var s7hAc = s(&i7hAc, &m7hAc, nil, kT, &e7hAc)
+var sG6Gk = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eG6Gk)
+var soGXB = f("Operations", &iiQ8S, &miQ8S, nil, kL, &eoGXB)
+var stUwt = s(&itUwt, &mtUwt, nil, kT, &etUwt)
+var sNLCL = f("Responses", &i7csL, &m7csL, nil, kL, &eNLCL)
+var spvue = s(&ipvue, &mpvue, nil, kT, &epvue)
+var sdPzA = f("Name", &iApD6, nil, nil, ks, &edPzA)
+var s5DXH = f("SchemaArn", &ic9eP, nil, &t73, ks, &e5DXH)
+var s5X9E = s(&i5X9E, &m5X9E, nil, kT, &e5X9E)
+var sxiKT = f("DirectoryArn", &iWa8A, nil, nil, ks, &exiKT)
+var sbHtb = f("Name", &iApD6, nil, nil, ks, &ebHtb)
+var sjSmN = f("ObjectIdentifier", &itaqo, nil, nil, ks, &ejSmN)
+var sx7CW = f("AppliedSchemaArn", &ic9eP, nil, nil, ks, &ex7CW)
+var sJW4i = s(&iJW4i, &mJW4i, nil, kT, &eJW4i)
+var s3pTp = f("SchemaArn", &ic9eP, nil, &t73, ks, &e3pTp)
+var sRh0v = f("Name", &idMiA, nil, nil, ks, &eRh0v)
+var sssVc = f("Attributes", &ibrMi, &mbrMi, nil, kL, &essVc)
+var s9cch = f("ObjectType", &i5H12, &m5H12, nil, ke, &e9cch)
+var siXQH = f("FacetStyle", &ivacR, &mvacR, nil, ke, &eiXQH)
+var sfygZ = s(&ifygZ, nil, nil, kT, &efygZ)
+var stwiM = s(&itwiM, &mtwiM, nil, kT, &etwiM)
+var sTjdu = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eTjdu)
+var sEEPm = f("OrderedIndexedAttributeList", &iBYPO, &mBYPO, nil, kL, &eEEPm)
+var stLJi = f("IsUnique", &ilC0f, nil, nil, kz, &etLJi)
+var s1OxZ = f("ParentReference", &i6Y7B, &m6Y7B, nil, kT, &e1OxZ)
+var sNYoJ = f("LinkName", &iLALS, nil, nil, ks, &eNYoJ)
+var sePCL = s(&iePCL, &mePCL, nil, kT, &eePCL)
+var sjBUP = f("ObjectIdentifier", &itaqo, nil, nil, ks, &ejBUP)
+var sdDHl = s(&idDHl, &mdDHl, nil, kT, &edDHl)
+var sUDfQ = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eUDfQ)
+var sYUgU = f("SchemaFacets", &ibBRL, &mbBRL, nil, kL, &eYUgU)
+var seM5l = f("ObjectAttributeList", &ii0a0, &mi0a0, nil, kL, &eeM5l)
+var sbebc = f("ParentReference", &i6Y7B, &m6Y7B, nil, kT, &ebebc)
+var stZS7 = f("LinkName", &iLALS, nil, nil, ks, &etZS7)
+var sWDjL = s(&iWDjL, &mWDjL, nil, kT, &eWDjL)
+var smTJN = f("ObjectIdentifier", &itaqo, nil, nil, ks, &emTJN)
+var sE3u1 = s(&iE3u1, &mE3u1, nil, kT, &eE3u1)
+var s2nvy = f("Name", &iJaeK, nil, nil, ks, &e2nvy)
+var sYajH = s(&iYajH, &mYajH, nil, kT, &eYajH)
+var sjuE3 = f("SchemaArn", &ic9eP, nil, nil, ks, &ejuE3)
+var sQVIS = s(&iQVIS, &mQVIS, nil, kT, &eQVIS)
+var sWPwL = f("SchemaArn", &ic9eP, nil, &t73, ks, &eWPwL)
+var sissy = f("Facet", &iaMJN, &maMJN, nil, kT, &eissy)
+var sEH5E = s(&iEH5E, nil, nil, kT, &eEH5E)
+var sq0BU = s(&iq0BU, &mq0BU, nil, kT, &eq0BU)
+var sLLyT = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eLLyT)
+var sm2tD = s(&im2tD, &mm2tD, nil, kT, &em2tD)
+var sLPAv = f("DirectoryArn", &ic9eP, nil, nil, ks, &eLPAv)
+var srgit = s(&irgit, &mrgit, nil, kT, &ergit)
+var sF3L5 = f("SchemaArn", &ic9eP, nil, &t73, ks, &eF3L5)
+var snHCR = f("Name", &idMiA, nil, nil, ks, &enHCR)
+var sMwLs = s(&iMwLs, nil, nil, kT, &eMwLs)
+var sGG4A = s(&iGG4A, &mGG4A, nil, kT, &eGG4A)
+var sUlhF = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eUlhF)
+var sDV2D = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eDV2D)
+var s2oKf = s(&i2oKf, nil, nil, kT, &e2oKf)
+var sqoTJ = s(&iqoTJ, &mqoTJ, nil, kT, &eqoTJ)
+var suxZd = f("SchemaArn", &ic9eP, nil, &t73, ks, &euxZd)
+var s0qYR = s(&i0qYR, &m0qYR, nil, kT, &e0qYR)
+var sRnyk = f("SchemaArn", &ic9eP, nil, nil, ks, &eRnyk)
+var ssupB = s(&isupB, &msupB, nil, kT, &esupB)
+var s1pIY = f("SchemaArn", &ic9eP, nil, &t73, ks, &e1pIY)
+var sGzL5 = f("Name", &iIQiT, nil, nil, ks, &eGzL5)
+var sfpOj = s(&ifpOj, nil, nil, kT, &efpOj)
+var shGd4 = s(&ihGd4, &mhGd4, nil, kT, &ehGd4)
+var sfRid = f("DirectoryArn", &ic9eP, nil, &t73, ks, &efRid)
+var soBFc = f("IndexReference", &i6Y7B, &m6Y7B, nil, kT, &eoBFc)
+var shfI0 = f("TargetReference", &i6Y7B, &m6Y7B, nil, kT, &ehfI0)
+var sl7Jk = s(&il7Jk, &ml7Jk, nil, kT, &el7Jk)
+var sqDbr = f("DetachedObjectIdentifier", &itaqo, nil, nil, ks, &eqDbr)
+var s5Mso = s(&i5Mso, &m5Mso, nil, kT, &e5Mso)
+var sEgs1 = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eEgs1)
+var syf3e = f("ParentReference", &i6Y7B, &m6Y7B, nil, kT, &eyf3e)
+var ssS70 = f("LinkName", &iLALS, nil, nil, ks, &esS70)
+var sLHp4 = s(&iLHp4, &mLHp4, nil, kT, &eLHp4)
+var sfMMg = f("DetachedObjectIdentifier", &itaqo, nil, nil, ks, &efMMg)
+var snF2M = s(&inF2M, &mnF2M, nil, kT, &enF2M)
+var s1a0N = f("DirectoryArn", &ic9eP, nil, &t73, ks, &e1a0N)
+var sDtml = f("PolicyReference", &i6Y7B, &m6Y7B, nil, kT, &eDtml)
+var sMQsw = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eMQsw)
+var s8Hv2 = s(&i8Hv2, nil, nil, kT, &e8Hv2)
+var sjI5i = s(&ijI5i, &mjI5i, nil, kT, &ejI5i)
+var spnAw = f("DirectoryArn", &ic9eP, nil, &t73, ks, &epnAw)
+var sVEJQ = f("TypedLinkSpecifier", &immSk, &mmmSk, nil, kT, &eVEJQ)
+var s3tLB = s(&i3tLB, &m3tLB, nil, kT, &e3tLB)
+var sACOE = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eACOE)
+var sfWLp = s(&ifWLp, &mfWLp, nil, kT, &efWLp)
+var sv7Id = f("DirectoryArn", &ic9eP, nil, nil, ks, &ev7Id)
+var sriNn = s(&iriNn, &mriNn, nil, kT, &eriNn)
+var sVgbJ = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eVgbJ)
+var sZxLC = s(&iZxLC, &mZxLC, nil, kT, &eZxLC)
+var saeep = f("DirectoryArn", &ic9eP, nil, nil, ks, &eaeep)
+var sxHtF = s(&ixHtF, &mxHtF, nil, kT, &exHtF)
+var su4AQ = f("SchemaArn", &ic9eP, nil, nil, ks, &eu4AQ)
+var sDGtH = s(&iDGtH, &mDGtH, nil, kT, &eDGtH)
+var szxTE = f("AppliedSchemaArn", &ic9eP, nil, nil, ks, &ezxTE)
+var sc24q = s(&ic24q, &mc24q, nil, kT, &ec24q)
+var sflZ9 = f("DirectoryArn", &iWa8A, nil, &t73, ks, &eflZ9)
+var sixol = s(&iixol, &mixol, nil, kT, &eixol)
+var sqJwp = f("Directory", &iQv5e, &mQv5e, nil, kT, &eqJwp)
+var sKySP = s(&iKySP, &mKySP, nil, kT, &eKySP)
+var sMNd2 = f("SchemaArn", &ic9eP, nil, &t73, ks, &eMNd2)
+var ss7Tq = f("Name", &idMiA, nil, nil, ks, &es7Tq)
+var sD9iD = s(&iD9iD, &mD9iD, nil, kT, &eD9iD)
+var slowQ = f("Facet", &iTYiS, &mTYiS, nil, kT, &elowQ)
+var skGtG = s(&ikGtG, &mkGtG, nil, kT, &ekGtG)
+var st7bT = f("DirectoryArn", &ic9eP, nil, &t73, ks, &et7bT)
+var sch74 = f("TypedLinkSpecifier", &immSk, &mmmSk, nil, kT, &ech74)
+var sMtqi = f("AttributeNames", &icLaM, &mcLaM, nil, kL, &eMtqi)
+var sx8b0 = f("ConsistencyLevel", &iPSPJ, &mPSPJ, nil, ke, &ex8b0)
+var sjkKY = s(&ijkKY, &mjkKY, nil, kT, &ejkKY)
+var sud4P = f("Attributes", &ii0a0, &mi0a0, nil, kL, &eud4P)
+var sAfSW = s(&iAfSW, &mAfSW, nil, kT, &eAfSW)
+var sCFnY = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eCFnY)
+var sxtGT = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &extGT)
+var sLSBn = f("ConsistencyLevel", &iPSPJ, &mPSPJ, &t74, ke, &eLSBn)
+var sNy9q = f("SchemaFacet", &iSKy4, &mSKy4, nil, kT, &eNy9q)
+var sB8iz = f("AttributeNames", &icLaM, &mcLaM, nil, kL, &eB8iz)
+var safLX = s(&iafLX, &mafLX, nil, kT, &eafLX)
+var swpf5 = f("Attributes", &ii0a0, &mi0a0, nil, kL, &ewpf5)
+var sHfcP = s(&iHfcP, &mHfcP, nil, kT, &eHfcP)
+var sHKlR = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eHKlR)
+var s0ReA = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &e0ReA)
+var sqjaX = f("ConsistencyLevel", &iPSPJ, &mPSPJ, &t74, ke, &eqjaX)
+var sBJPb = s(&iBJPb, &mBJPb, nil, kT, &eBJPb)
+var sci2f = f("SchemaFacets", &ibBRL, &mbBRL, nil, kL, &eci2f)
+var s9sFp = f("ObjectIdentifier", &itaqo, nil, nil, ks, &e9sFp)
+var sCQtf = s(&iCQtf, &mCQtf, nil, kT, &eCQtf)
+var sWrpO = f("SchemaArn", &ic9eP, nil, &t73, ks, &eWrpO)
+var sqDb9 = s(&iqDb9, &mqDb9, nil, kT, &eqDb9)
+var sIHdo = f("Name", &iJaeK, nil, nil, ks, &eIHdo)
+var sJHv1 = f("Document", &iRp1d, nil, nil, ks, &eJHv1)
+var sWE6n = s(&iWE6n, &mWE6n, nil, kT, &eWE6n)
+var sCvcT = f("SchemaArn", &ic9eP, nil, &t73, ks, &eCvcT)
+var sUCca = f("Name", &iIQiT, nil, nil, ks, &eUCca)
+var shWvT = s(&ihWvT, &mhWvT, nil, kT, &ehWvT)
+var sNN8j = f("IdentityAttributeOrder", &icLaM, &mcLaM, nil, kL, &eNN8j)
+var s9b28 = s(&i9b28, &m9b28, nil, kT, &e9b28)
+var saDkw = f("DirectoryArn", &ic9eP, nil, nil, ks, &eaDkw)
+var sDryF = f("SchemaArn", &ic9eP, nil, nil, ks, &eDryF)
+var sAVsO = f("NextToken", &iEW8R, nil, nil, ks, &eAVsO)
+var sxDiE = f("MaxResults", &idi7p, nil, nil, ki, &exDiE)
+var suX7p = s(&iuX7p, &muX7p, nil, kT, &euX7p)
+var s3bBc = f("SchemaArns", &iuFst, &muFst, nil, kL, &e3bBc)
+var smrUZ = f("NextToken", &iEW8R, nil, nil, ks, &emrUZ)
+var ssHls = s(&isHls, &msHls, nil, kT, &esHls)
+var sNR5b = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eNR5b)
+var sEeo0 = f("TargetReference", &i6Y7B, &m6Y7B, nil, kT, &eEeo0)
+var sCzgR = f("NextToken", &iEW8R, nil, nil, ks, &eCzgR)
+var sS704 = f("MaxResults", &idi7p, nil, nil, ki, &eS704)
+var sWVdF = f("ConsistencyLevel", &iPSPJ, &mPSPJ, &t74, ke, &eWVdF)
+var sQ3KO = s(&iQ3KO, &mQ3KO, nil, kT, &eQ3KO)
+var s2qaf = f("IndexAttachments", &iZ2GO, &mZ2GO, nil, kL, &e2qaf)
+var sPFrW = f("NextToken", &iEW8R, nil, nil, ks, &ePFrW)
+var s8RKK = s(&i8RKK, &m8RKK, nil, kT, &e8RKK)
+var ss3qd = f("NextToken", &iEW8R, nil, nil, ks, &es3qd)
+var s43ZW = f("MaxResults", &idi7p, nil, nil, ki, &e43ZW)
+var skUii = s(&ikUii, &mkUii, nil, kT, &ekUii)
+var sAUkZ = f("SchemaArns", &iuFst, &muFst, nil, kL, &eAUkZ)
+var sDQ2U = f("NextToken", &iEW8R, nil, nil, ks, &eDQ2U)
+var s5xv6 = s(&i5xv6, &m5xv6, nil, kT, &e5xv6)
+var sAyqa = f("NextToken", &iEW8R, nil, nil, ks, &eAyqa)
+var s9CYX = f("MaxResults", &idi7p, nil, nil, ki, &e9CYX)
+var s3Z59 = f("state", &ip3t4, &mp3t4, nil, ke, &e3Z59)
+var sDnF1 = s(&iDnF1, &mDnF1, nil, kT, &eDnF1)
+var sWpds = f("Directories", &irwMw, &mrwMw, nil, kL, &eWpds)
+var stzl6 = f("NextToken", &iEW8R, nil, nil, ks, &etzl6)
+var sxvK3 = s(&ixvK3, &mxvK3, nil, kT, &exvK3)
+var sZtDm = f("SchemaArn", &ic9eP, nil, &t73, ks, &eZtDm)
+var slPaT = f("Name", &idMiA, nil, nil, ks, &elPaT)
+var srDXR = f("NextToken", &iEW8R, nil, nil, ks, &erDXR)
+var s4MEs = f("MaxResults", &idi7p, nil, nil, ki, &e4MEs)
+var s44oW = s(&i44oW, &m44oW, nil, kT, &e44oW)
+var scpfX = f("Attributes", &ibrMi, &mbrMi, nil, kL, &ecpfX)
+var siSWj = f("NextToken", &iEW8R, nil, nil, ks, &eiSWj)
+var sKK9k = s(&iKK9k, &mKK9k, nil, kT, &eKK9k)
+var sXvY4 = f("SchemaArn", &ic9eP, nil, &t73, ks, &eXvY4)
+var sOJNc = f("NextToken", &iEW8R, nil, nil, ks, &eOJNc)
+var slEut = f("MaxResults", &idi7p, nil, nil, ki, &elEut)
+var siFoo = s(&iiFoo, &miFoo, nil, kT, &eiFoo)
+var sNd1O = f("FacetNames", &iYsFH, &mYsFH, nil, kL, &eNd1O)
+var sTUfG = f("NextToken", &iEW8R, nil, nil, ks, &eTUfG)
+var s8OFx = s(&i8OFx, &m8OFx, nil, kT, &e8OFx)
+var sN17n = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eN17n)
+var snoDL = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &enoDL)
+var sfHme = f("FilterAttributeRanges", &i7tgH, &m7tgH, nil, kL, &efHme)
+var sDFyz = f("FilterTypedLink", &iLwbO, &mLwbO, nil, kT, &eDFyz)
+var sNzQg = f("NextToken", &iEW8R, nil, nil, ks, &eNzQg)
+var sq4lA = f("MaxResults", &idi7p, nil, nil, ki, &eq4lA)
+var svnng = f("ConsistencyLevel", &iPSPJ, &mPSPJ, nil, ke, &evnng)
+var sRqBy = s(&iRqBy, &mRqBy, nil, kT, &eRqBy)
+var sRx9Q = f("LinkSpecifiers", &iYY0f, &mYY0f, nil, kL, &eRx9Q)
+var si5Z0 = f("NextToken", &iEW8R, nil, nil, ks, &ei5Z0)
+var sxUhP = s(&ixUhP, &mxUhP, nil, kT, &exUhP)
+var sF2kN = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eF2kN)
+var sx4HH = f("RangesOnIndexedValues", &ifnrd, &mfnrd, nil, kL, &ex4HH)
+var spcYx = f("IndexReference", &i6Y7B, &m6Y7B, nil, kT, &epcYx)
+var sb3K8 = f("MaxResults", &idi7p, nil, nil, ki, &eb3K8)
+var sjYpZ = f("NextToken", &iEW8R, nil, nil, ks, &ejYpZ)
+var s2wi6 = f("ConsistencyLevel", &iPSPJ, &mPSPJ, &t74, ke, &e2wi6)
+var s24Wv = s(&i24Wv, &m24Wv, nil, kT, &e24Wv)
+var sropc = f("IndexAttachments", &iZ2GO, &mZ2GO, nil, kL, &eropc)
+var sWFwI = f("NextToken", &iEW8R, nil, nil, ks, &eWFwI)
+var sTDCo = s(&iTDCo, &mTDCo, nil, kT, &eTDCo)
+var sED3R = f("SchemaArn", &ic9eP, nil, nil, ks, &eED3R)
+var sxpPN = f("NextToken", &iEW8R, nil, nil, ks, &expPN)
+var sb0fX = f("MaxResults", &idi7p, nil, nil, ki, &eb0fX)
+var sYgzv = s(&iYgzv, &mYgzv, nil, kT, &eYgzv)
+var sbGUv = f("SchemaArns", &iuFst, &muFst, nil, kL, &ebGUv)
+var sjT4f = f("NextToken", &iEW8R, nil, nil, ks, &ejT4f)
+var sXvYz = s(&iXvYz, &mXvYz, nil, kT, &eXvYz)
+var shgSd = f("DirectoryArn", &ic9eP, nil, &t73, ks, &ehgSd)
+var sb9CD = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eb9CD)
+var sjr0P = f("NextToken", &iEW8R, nil, nil, ks, &ejr0P)
+var sjnUc = f("MaxResults", &idi7p, nil, nil, ki, &ejnUc)
+var sE7Ud = f("ConsistencyLevel", &iPSPJ, &mPSPJ, &t74, ke, &eE7Ud)
+var sRGsY = f("FacetFilter", &iSKy4, &mSKy4, nil, kT, &eRGsY)
+var sxURb = s(&ixURb, &mxURb, nil, kT, &exURb)
+var sw6n6 = f("Attributes", &ii0a0, &mi0a0, nil, kL, &ew6n6)
+var se8Ui = f("NextToken", &iEW8R, nil, nil, ks, &ee8Ui)
+var slb7g = s(&ilb7g, &mlb7g, nil, kT, &elb7g)
+var saBdX = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eaBdX)
+var sktSm = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &ektSm)
+var saFdc = f("NextToken", &iEW8R, nil, nil, ks, &eaFdc)
+var spqC1 = f("MaxResults", &idi7p, nil, nil, ki, &epqC1)
+var sLaOY = f("ConsistencyLevel", &iPSPJ, &mPSPJ, &t74, ke, &eLaOY)
+var strdA = s(&itrdA, &mtrdA, nil, kT, &etrdA)
+var sgjPu = f("Children", &iT7Mf, &mT7Mf, nil, kM, &egjPu)
+var scfHB = f("NextToken", &iEW8R, nil, nil, ks, &ecfHB)
+var sZgrb = s(&iZgrb, &mZgrb, nil, kT, &eZgrb)
+var swm5J = f("DirectoryArn", &ic9eP, nil, &t73, ks, &ewm5J)
+var slAUE = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &elAUE)
+var s94Jt = f("NextToken", &iEW8R, nil, nil, ks, &e94Jt)
+var s7KAu = f("MaxResults", &idi7p, nil, nil, ki, &e7KAu)
+var safvl = s(&iafvl, &mafvl, nil, kT, &eafvl)
+var sAKom = f("PathToObjectIdentifiersList", &ivZkn, &mvZkn, nil, kL, &eAKom)
+var s3gQo = f("NextToken", &iEW8R, nil, nil, ks, &e3gQo)
+var smfPu = s(&imfPu, &mmfPu, nil, kT, &emfPu)
+var sNcwW = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eNcwW)
+var sDWh5 = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eDWh5)
+var sNofO = f("NextToken", &iEW8R, nil, nil, ks, &eNofO)
+var snqKU = f("MaxResults", &idi7p, nil, nil, ki, &enqKU)
+var s4OzT = f("ConsistencyLevel", &iPSPJ, &mPSPJ, &t74, ke, &e4OzT)
+var sdx8f = f("IncludeAllLinksToEachParent", &ilC0f, nil, nil, kz, &edx8f)
+var sbY4o = s(&ibY4o, &mbY4o, nil, kT, &ebY4o)
+var sVvZ5 = f("Parents", &iOOwY, &mOOwY, nil, kM, &eVvZ5)
+var swlyl = f("NextToken", &iEW8R, nil, nil, ks, &ewlyl)
+var sMAvh = f("ParentLinks", &i9xIf, &m9xIf, nil, kL, &eMAvh)
+var spULR = s(&ipULR, &mpULR, nil, kT, &epULR)
+var sdf7a = f("DirectoryArn", &ic9eP, nil, &t73, ks, &edf7a)
+var sq75t = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eq75t)
+var s5B9f = f("NextToken", &iEW8R, nil, nil, ks, &e5B9f)
+var sgA6n = f("MaxResults", &idi7p, nil, nil, ki, &egA6n)
+var seclX = f("ConsistencyLevel", &iPSPJ, &mPSPJ, &t74, ke, &eeclX)
+var sLAhe = s(&iLAhe, &mLAhe, nil, kT, &eLAhe)
+var smCCN = f("AttachedPolicyIds", &iZN6h, &mZN6h, nil, kL, &emCCN)
+var sajEG = f("NextToken", &iEW8R, nil, nil, ks, &eajEG)
+var sElwa = s(&iElwa, &mElwa, nil, kT, &eElwa)
+var snDjm = f("DirectoryArn", &ic9eP, nil, &t73, ks, &enDjm)
+var sGXBk = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eGXBk)
+var scdiN = f("FilterAttributeRanges", &i7tgH, &m7tgH, nil, kL, &ecdiN)
+var suhQ3 = f("FilterTypedLink", &iLwbO, &mLwbO, nil, kT, &euhQ3)
+var srtgt = f("NextToken", &iEW8R, nil, nil, ks, &ertgt)
+var sEX8U = f("MaxResults", &idi7p, nil, nil, ki, &eEX8U)
+var sOgDR = f("ConsistencyLevel", &iPSPJ, &mPSPJ, nil, ke, &eOgDR)
+var skvf0 = s(&ikvf0, &mkvf0, nil, kT, &ekvf0)
+var sujbg = f("TypedLinkSpecifiers", &iYY0f, &mYY0f, nil, kL, &eujbg)
+var skxPW = f("NextToken", &iEW8R, nil, nil, ks, &ekxPW)
+var scPqb = s(&icPqb, &mcPqb, nil, kT, &ecPqb)
+var syFaG = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eyFaG)
+var sZrxK = f("PolicyReference", &i6Y7B, &m6Y7B, nil, kT, &eZrxK)
+var sdIux = f("NextToken", &iEW8R, nil, nil, ks, &edIux)
+var siLC3 = f("MaxResults", &idi7p, nil, nil, ki, &eiLC3)
+var sRF3k = f("ConsistencyLevel", &iPSPJ, &mPSPJ, &t74, ke, &eRF3k)
+var sejNB = s(&iejNB, &mejNB, nil, kT, &eejNB)
+var sPoex = f("ObjectIdentifiers", &iZN6h, &mZN6h, nil, kL, &ePoex)
+var spJB4 = f("NextToken", &iEW8R, nil, nil, ks, &epJB4)
+var s0mJm = s(&i0mJm, &m0mJm, nil, kT, &e0mJm)
+var s4cS3 = f("SchemaArn", &ic9eP, nil, nil, ks, &e4cS3)
+var sENU2 = f("NextToken", &iEW8R, nil, nil, ks, &eENU2)
+var sJ49Q = f("MaxResults", &idi7p, nil, nil, ki, &eJ49Q)
+var sSndq = s(&iSndq, &mSndq, nil, kT, &eSndq)
+var s9zdo = f("SchemaArns", &iuFst, &muFst, nil, kL, &e9zdo)
+var sDYS1 = f("NextToken", &iEW8R, nil, nil, ks, &eDYS1)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ic9eP, nil, nil, ks, &ecWhG)
+var sfPPX = f("NextToken", &iEW8R, nil, nil, ks, &efPPX)
+var sgT4H = f("MaxResults", &iHNv0, nil, nil, ki, &egT4H)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sp5cC = f("NextToken", &iEW8R, nil, nil, ks, &ep5cC)
+var sI1y4 = s(&iI1y4, &mI1y4, nil, kT, &eI1y4)
+var s3tOz = f("SchemaArn", &ic9eP, nil, &t73, ks, &e3tOz)
+var sq031 = f("Name", &iIQiT, nil, nil, ks, &eq031)
+var svnEZ = f("NextToken", &iEW8R, nil, nil, ks, &evnEZ)
+var s1ZDc = f("MaxResults", &idi7p, nil, nil, ki, &e1ZDc)
+var snakw = s(&inakw, &mnakw, nil, kT, &enakw)
+var sLVGp = f("Attributes", &ivn9q, &mvn9q, nil, kL, &eLVGp)
+var s4cBm = f("NextToken", &iEW8R, nil, nil, ks, &e4cBm)
+var sGJZd = s(&iGJZd, &mGJZd, nil, kT, &eGJZd)
+var sxD4R = f("SchemaArn", &ic9eP, nil, &t73, ks, &exD4R)
+var saBi3 = f("NextToken", &iEW8R, nil, nil, ks, &eaBi3)
+var sxRZu = f("MaxResults", &idi7p, nil, nil, ki, &exRZu)
+var sR6tN = s(&iR6tN, &mR6tN, nil, kT, &eR6tN)
+var ss8DE = f("FacetNames", &iSTcu, &mSTcu, nil, kL, &es8DE)
+var sgwzJ = f("NextToken", &iEW8R, nil, nil, ks, &egwzJ)
+var sSClc = s(&iSClc, &mSClc, nil, kT, &eSClc)
+var sSjkx = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eSjkx)
+var sUXA2 = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eUXA2)
+var sUmXu = f("NextToken", &iEW8R, nil, nil, ks, &eUmXu)
+var sFdWX = f("MaxResults", &idi7p, nil, nil, ki, &eFdWX)
+var sE4Dz = s(&iE4Dz, &mE4Dz, nil, kT, &eE4Dz)
+var sBVLd = f("PolicyToPathList", &iZ9NL, &mZ9NL, nil, kL, &eBVLd)
+var smQ5y = f("NextToken", &iEW8R, nil, nil, ks, &emQ5y)
+var sEL33 = s(&iEL33, &mEL33, nil, kT, &eEL33)
+var sOGZ8 = f("DevelopmentSchemaArn", &ic9eP, nil, &t73, ks, &eOGZ8)
+var sOyl2 = f("Version", &io6Dg, nil, nil, ks, &eOyl2)
+var scmpf = f("MinorVersion", &io6Dg, nil, nil, ks, &ecmpf)
+var shhV1 = f("Name", &iJaeK, nil, nil, ks, &ehhV1)
+var swv8v = s(&iwv8v, &mwv8v, nil, kT, &ewv8v)
+var sFLcG = f("PublishedSchemaArn", &ic9eP, nil, nil, ks, &eFLcG)
+var sCejx = s(&iCejx, &mCejx, nil, kT, &eCejx)
+var stFbI = f("SchemaArn", &ic9eP, nil, &t73, ks, &etFbI)
+var svrI2 = f("Document", &iRp1d, nil, nil, ks, &evrI2)
+var sS892 = s(&iS892, &mS892, nil, kT, &eS892)
+var sPasl = f("Arn", &ic9eP, nil, nil, ks, &ePasl)
+var sfeTm = s(&ifeTm, &mfeTm, nil, kT, &efeTm)
+var sT6Ey = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eT6Ey)
+var swI4s = f("SchemaFacet", &iSKy4, &mSKy4, nil, kT, &ewI4s)
+var sVoB2 = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &eVoB2)
+var slELR = s(&ilELR, nil, nil, kT, &elELR)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ic9eP, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ic9eP, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sdhMQ = s(&idhMQ, &mdhMQ, nil, kT, &edhMQ)
+var suHft = f("SchemaArn", &ic9eP, nil, &t73, ks, &euHft)
+var skXej = f("Name", &idMiA, nil, nil, ks, &ekXej)
+var s1hzm = f("AttributeUpdates", &ijKyr, &mjKyr, nil, kL, &e1hzm)
+var sXmyh = f("ObjectType", &i5H12, &m5H12, nil, ke, &eXmyh)
+var skNjH = s(&ikNjH, nil, nil, kT, &ekNjH)
+var sCsXg = s(&iCsXg, &mCsXg, nil, kT, &eCsXg)
+var sxxaf = f("DirectoryArn", &ic9eP, nil, &t73, ks, &exxaf)
+var sZqLs = f("TypedLinkSpecifier", &immSk, &mmmSk, nil, kT, &eZqLs)
+var s1aa1 = f("AttributeUpdates", &ivJET, &mvJET, nil, kL, &e1aa1)
+var sc75h = s(&ic75h, nil, nil, kT, &ec75h)
+var suAG5 = s(&iuAG5, &muAG5, nil, kT, &euAG5)
+var sJFHZ = f("DirectoryArn", &ic9eP, nil, &t73, ks, &eJFHZ)
+var sxVKn = f("ObjectReference", &i6Y7B, &m6Y7B, nil, kT, &exVKn)
+var swrG7 = f("AttributeUpdates", &iqBaK, &mqBaK, nil, kL, &ewrG7)
+var sYB3P = s(&iYB3P, &mYB3P, nil, kT, &eYB3P)
+var sHgyO = f("ObjectIdentifier", &itaqo, nil, nil, ks, &eHgyO)
+var s5QCB = s(&i5QCB, &m5QCB, nil, kT, &e5QCB)
+var sTkso = f("SchemaArn", &ic9eP, nil, &t73, ks, &eTkso)
+var sVimB = f("Name", &iJaeK, nil, nil, ks, &eVimB)
+var sG8J3 = s(&iG8J3, &mG8J3, nil, kT, &eG8J3)
+var sKKNA = f("SchemaArn", &ic9eP, nil, nil, ks, &eKKNA)
+var s80CW = s(&i80CW, &m80CW, nil, kT, &e80CW)
+var sVyhT = f("SchemaArn", &ic9eP, nil, &t73, ks, &eVyhT)
+var sh4iY = f("Name", &iIQiT, nil, nil, ks, &eh4iY)
+var s7JUp = f("AttributeUpdates", &iJQwF, &mJQwF, nil, kL, &e7JUp)
+var sUw0A = f("IdentityAttributeOrder", &icLaM, &mcLaM, nil, kL, &eUw0A)
+var sakW8 = s(&iakW8, nil, nil, kT, &eakW8)
+var sk0Tm = s(&ik0Tm, &mk0Tm, nil, kT, &ek0Tm)
+var s91U4 = f("PublishedSchemaArn", &ic9eP, nil, nil, ks, &e91U4)
+var si07S = f("DirectoryArn", &ic9eP, nil, nil, ks, &ei07S)
+var s2J5f = f("DryRun", &ilC0f, nil, nil, kz, &e2J5f)
+var sxlpK = s(&ixlpK, &mxlpK, nil, kT, &exlpK)
+var sEzh6 = f("UpgradedSchemaArn", &ic9eP, nil, nil, ks, &eEzh6)
+var skwt4 = f("DirectoryArn", &ic9eP, nil, nil, ks, &ekwt4)
+var swRLd = s(&iwRLd, &mwRLd, nil, kT, &ewRLd)
+var snYmC = f("DevelopmentSchemaArn", &ic9eP, nil, nil, ks, &enYmC)
+var sHydY = f("PublishedSchemaArn", &ic9eP, nil, nil, ks, &eHydY)
+var sw4bf = f("MinorVersion", &io6Dg, nil, nil, ks, &ew4bf)
+var sqThL = f("DryRun", &ilC0f, nil, nil, kz, &eqThL)
+var sKEme = s(&iKEme, &mKEme, nil, kT, &eKEme)
+var sNAY0 = f("UpgradedSchemaArn", &ic9eP, nil, nil, ks, &eNAY0)
+
+var AddFacetToObject = &sBJZm
+
+var ApplySchema = &s83Rj
+
+var AttachObject = &snM1i
+
+var AttachPolicy = &sP7Ys
+
+var AttachToIndex = &s4MI9
+
+var AttachTypedLink = &szGba
+
+var BatchRead = &soZcg
+
+var BatchWrite = &sQmAA
+
+var CreateDirectory = &sdCiY
+
+var CreateFacet = &sEp4r
+
+var CreateIndex = &s9Wwg
+
+var CreateObject = &stPOZ
+
+var CreateSchema = &swW2Z
+
+var CreateTypedLinkFacet = &sm5N3
+
+var DeleteDirectory = &sKDbL
+
+var DeleteFacet = &sINh0
+
+var DeleteObject = &sVfba
+
+var DeleteSchema = &slFuu
+
+var DeleteTypedLinkFacet = &sFPEv
+
+var DetachFromIndex = &sYomr
+
+var DetachObject = &ss0K0
+
+var DetachPolicy = &sbLnD
+
+var DetachTypedLink = &sf3FC
+
+var DisableDirectory = &s4Lhq
+
+var EnableDirectory = &sN2LR
+
+var GetAppliedSchemaVersion = &sRwJ1
+
+var GetDirectory = &sfI04
+
+var GetFacet = &sOUqQ
+
+var GetLinkAttributes = &sxKLC
+
+var GetObjectAttributes = &sUfXO
+
+var GetObjectInformation = &sBwiT
+
+var GetSchemaAsJson = &sJiSd
+
+var GetTypedLinkFacetInformation = &sD9OJ
+
+var ListAppliedSchemaArns = &sptl8
+
+var ListAttachedIndices = &s5n6E
+
+var ListDevelopmentSchemaArns = &sX4k2
+
+var ListDirectories = &ssgiv
+
+var ListFacetAttributes = &sYtqY
+
+var ListFacetNames = &sjQ8j
+
+var ListIncomingTypedLinks = &sowX5
+
+var ListIndex = &scZUc
+
+var ListManagedSchemaArns = &sRz2k
+
+var ListObjectAttributes = &slXZV
+
+var ListObjectChildren = &sTCai
+
+var ListObjectParentPaths = &s1Zkh
+
+var ListObjectParents = &s7Vlf
+
+var ListObjectPolicies = &soCml
+
+var ListOutgoingTypedLinks = &sELFF
+
+var ListPolicyAttachments = &s4w4C
+
+var ListPublishedSchemaArns = &sP3f7
+
+var ListTagsForResource = &sM9Sf
+
+var ListTypedLinkFacetAttributes = &se1Jv
+
+var ListTypedLinkFacetNames = &siQjv
+
+var LookupPolicy = &s74On
+
+var PublishSchema = &shJfn
+
+var PutSchemaFromJson = &sCoyY
+
+var RemoveFacetFromObject = &sNQJh
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateFacet = &sOZJy
+
+var UpdateLinkAttributes = &sPzmP
+
+var UpdateObjectAttributes = &sWPhC
+
+var UpdateSchema = &sl9dg
+
+var UpdateTypedLinkFacet = &sXjQL
+
+var UpgradeAppliedSchema = &s4ycM
+
+var UpgradePublishedSchema = &sd3yD
+
+var _AmazonCloudDirectory_20170111 = &s5UyZ
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _Arn = &sc9eP
+
+var _Arns = &suFst
+var _Arns_member = &sbMJf
+
+var AttributeKey = &sAGMc
+var AttributeKey_SchemaArn = &sggMF
+var AttributeKey_FacetName = &snAfU
+var AttributeKey_Name = &sWx6E
+
+var AttributeKeyAndValue = &sKKkO
+var AttributeKeyAndValue_Key = &sDdEF
+var AttributeKeyAndValue_Value = &scF23
+
+var _AttributeKeyAndValueList = &si0a0
+var _AttributeKeyAndValueList_member = &sSdhW
+
+var _AttributeKeyList = &sBYPO
+var _AttributeKeyList_member = &s9uaj
+
+var _AttributeName = &sZPlI
+
+var AttributeNameAndValue = &sqcsq
+var AttributeNameAndValue_AttributeName = &sZgb7
+var AttributeNameAndValue_Value = &s1gCs
+
+var _AttributeNameAndValueList = &sf1T9
+var _AttributeNameAndValueList_member = &scxZw
+
+var _AttributeNameList = &scLaM
+var _AttributeNameList_member = &sUqyg
+
+var BatchAddFacetToObject = &sShPl
+var BatchAddFacetToObject_SchemaFacet = &sNgSK
+var BatchAddFacetToObject_ObjectAttributeList = &sXJzr
+var BatchAddFacetToObject_ObjectReference = &sSabw
+
+var BatchAddFacetToObjectResponse = &suXws
+
+var BatchAttachObject = &sddvl
+var BatchAttachObject_ParentReference = &stacq
+var BatchAttachObject_ChildReference = &szsik
+var BatchAttachObject_LinkName = &sliRG
+
+var BatchAttachObjectResponse = &sVrx2
+var BatchAttachObjectResponse_attachedObjectIdentifier = &s5AXL
+
+var BatchAttachPolicy = &s0a9x
+var BatchAttachPolicy_PolicyReference = &sGPeD
+var BatchAttachPolicy_ObjectReference = &sKDxn
+
+var BatchAttachPolicyResponse = &sDJWL
+
+var BatchAttachToIndex = &s6QcT
+var BatchAttachToIndex_IndexReference = &sJyFt
+var BatchAttachToIndex_TargetReference = &sjBb3
+
+var BatchAttachToIndexResponse = &sRpMl
+var BatchAttachToIndexResponse_AttachedObjectIdentifier = &shUXz
+
+var BatchAttachTypedLink = &sfDr9
+var BatchAttachTypedLink_SourceObjectReference = &sp71p
+var BatchAttachTypedLink_TargetObjectReference = &sPCkx
+var BatchAttachTypedLink_TypedLinkFacet = &s0ki1
+var BatchAttachTypedLink_Attributes = &sXh7c
+
+var BatchAttachTypedLinkResponse = &s6mlc
+var BatchAttachTypedLinkResponse_TypedLinkSpecifier = &sZIIT
+
+var BatchCreateIndex = &sCdvV
+var BatchCreateIndex_OrderedIndexedAttributeList = &sfzyx
+var BatchCreateIndex_IsUnique = &sj6up
+var BatchCreateIndex_ParentReference = &sd0KJ
+var BatchCreateIndex_LinkName = &sRKds
+var BatchCreateIndex_BatchReferenceName = &shxyU
+
+var BatchCreateIndexResponse = &sfpy2
+var BatchCreateIndexResponse_ObjectIdentifier = &s8IGd
+
+var BatchCreateObject = &sTEFf
+var BatchCreateObject_SchemaFacet = &sc5C6
+var BatchCreateObject_ObjectAttributeList = &sapIg
+var BatchCreateObject_ParentReference = &sYXOn
+var BatchCreateObject_LinkName = &sqSLy
+var BatchCreateObject_BatchReferenceName = &slShL
+
+var BatchCreateObjectResponse = &sdHPC
+var BatchCreateObjectResponse_ObjectIdentifier = &sPtnw
+
+var BatchDeleteObject = &stncd
+var BatchDeleteObject_ObjectReference = &soESj
+
+var BatchDeleteObjectResponse = &sFlVl
+
+var BatchDetachFromIndex = &sW0u8
+var BatchDetachFromIndex_IndexReference = &sSHQ2
+var BatchDetachFromIndex_TargetReference = &sQ8Wk
+
+var BatchDetachFromIndexResponse = &slMBg
+var BatchDetachFromIndexResponse_DetachedObjectIdentifier = &sCdR3
+
+var BatchDetachObject = &sJ02L
+var BatchDetachObject_ParentReference = &sfiZX
+var BatchDetachObject_LinkName = &si5vP
+var BatchDetachObject_BatchReferenceName = &sCL9a
+
+var BatchDetachObjectResponse = &su2ps
+var BatchDetachObjectResponse_detachedObjectIdentifier = &spyqS
+
+var BatchDetachPolicy = &sJ3cC
+var BatchDetachPolicy_PolicyReference = &sWCME
+var BatchDetachPolicy_ObjectReference = &sP4yh
+
+var BatchDetachPolicyResponse = &sTLkC
+
+var BatchDetachTypedLink = &swEOl
+var BatchDetachTypedLink_TypedLinkSpecifier = &sDPZ8
+
+var BatchDetachTypedLinkResponse = &s1AWL
+
+var BatchGetLinkAttributes = &sDRvV
+var BatchGetLinkAttributes_TypedLinkSpecifier = &sF5jV
+var BatchGetLinkAttributes_AttributeNames = &scfYQ
+
+var BatchGetLinkAttributesResponse = &sBs74
+var BatchGetLinkAttributesResponse_Attributes = &s7nJg
+
+var BatchGetObjectAttributes = &sT7ZX
+var BatchGetObjectAttributes_ObjectReference = &saIIG
+var BatchGetObjectAttributes_SchemaFacet = &saY6a
+var BatchGetObjectAttributes_AttributeNames = &s6uUL
+
+var BatchGetObjectAttributesResponse = &szwwt
+var BatchGetObjectAttributesResponse_Attributes = &sX6GD
+
+var BatchGetObjectInformation = &sUnyh
+var BatchGetObjectInformation_ObjectReference = &sj5Ny
+
+var BatchGetObjectInformationResponse = &sHojC
+var BatchGetObjectInformationResponse_SchemaFacets = &siwm5
+var BatchGetObjectInformationResponse_ObjectIdentifier = &sGPbt
+
+var BatchListAttachedIndices = &s9SWO
+var BatchListAttachedIndices_TargetReference = &syLq7
+var BatchListAttachedIndices_NextToken = &s4mrE
+var BatchListAttachedIndices_MaxResults = &suKs0
+
+var BatchListAttachedIndicesResponse = &s8zk8
+var BatchListAttachedIndicesResponse_IndexAttachments = &sXNn2
+var BatchListAttachedIndicesResponse_NextToken = &suBLL
+
+var BatchListIncomingTypedLinks = &s7AZf
+var BatchListIncomingTypedLinks_ObjectReference = &sCc4J
+var BatchListIncomingTypedLinks_FilterAttributeRanges = &sg7Kb
+var BatchListIncomingTypedLinks_FilterTypedLink = &sHCh4
+var BatchListIncomingTypedLinks_NextToken = &simXv
+var BatchListIncomingTypedLinks_MaxResults = &sWscC
+
+var BatchListIncomingTypedLinksResponse = &sEuoX
+var BatchListIncomingTypedLinksResponse_LinkSpecifiers = &saTTA
+var BatchListIncomingTypedLinksResponse_NextToken = &sRw6y
+
+var BatchListIndex = &sjSGD
+var BatchListIndex_RangesOnIndexedValues = &slfQA
+var BatchListIndex_IndexReference = &s3ZwR
+var BatchListIndex_MaxResults = &sB6pR
+var BatchListIndex_NextToken = &s6KyE
+
+var BatchListIndexResponse = &sfsbr
+var BatchListIndexResponse_IndexAttachments = &sFwvl
+var BatchListIndexResponse_NextToken = &sztb4
+
+var BatchListObjectAttributes = &sO7fx
+var BatchListObjectAttributes_ObjectReference = &s3cyT
+var BatchListObjectAttributes_NextToken = &s38p1
+var BatchListObjectAttributes_MaxResults = &si99d
+var BatchListObjectAttributes_FacetFilter = &slo5f
+
+var BatchListObjectAttributesResponse = &sF3jZ
+var BatchListObjectAttributesResponse_Attributes = &smWN8
+var BatchListObjectAttributesResponse_NextToken = &sUvoP
+
+var BatchListObjectChildren = &s9VJs
+var BatchListObjectChildren_ObjectReference = &sBCs6
+var BatchListObjectChildren_NextToken = &sCegE
+var BatchListObjectChildren_MaxResults = &sOHwd
+
+var BatchListObjectChildrenResponse = &s3Ows
+var BatchListObjectChildrenResponse_Children = &sVQX1
+var BatchListObjectChildrenResponse_NextToken = &s4uye
+
+var BatchListObjectParentPaths = &s5fcQ
+var BatchListObjectParentPaths_ObjectReference = &soPua
+var BatchListObjectParentPaths_NextToken = &s40Qn
+var BatchListObjectParentPaths_MaxResults = &s5qkv
+
+var BatchListObjectParentPathsResponse = &sB1CE
+var BatchListObjectParentPathsResponse_PathToObjectIdentifiersList = &slJ6Y
+var BatchListObjectParentPathsResponse_NextToken = &sGfIw
+
+var BatchListObjectParents = &skRcs
+var BatchListObjectParents_ObjectReference = &sfslm
+var BatchListObjectParents_NextToken = &sIKcZ
+var BatchListObjectParents_MaxResults = &ssfaZ
+
+var BatchListObjectParentsResponse = &sDKkf
+var BatchListObjectParentsResponse_ParentLinks = &spVMV
+var BatchListObjectParentsResponse_NextToken = &sovXk
+
+var BatchListObjectPolicies = &slGvP
+var BatchListObjectPolicies_ObjectReference = &szCzB
+var BatchListObjectPolicies_NextToken = &sPJGE
+var BatchListObjectPolicies_MaxResults = &sE4wp
+
+var BatchListObjectPoliciesResponse = &sdjdl
+var BatchListObjectPoliciesResponse_AttachedPolicyIds = &sZy0K
+var BatchListObjectPoliciesResponse_NextToken = &srY1u
+
+var BatchListOutgoingTypedLinks = &sQHo4
+var BatchListOutgoingTypedLinks_ObjectReference = &syQtM
+var BatchListOutgoingTypedLinks_FilterAttributeRanges = &sZJUf
+var BatchListOutgoingTypedLinks_FilterTypedLink = &sqFvj
+var BatchListOutgoingTypedLinks_NextToken = &sNXrs
+var BatchListOutgoingTypedLinks_MaxResults = &sorrV
+
+var BatchListOutgoingTypedLinksResponse = &sxUxX
+var BatchListOutgoingTypedLinksResponse_TypedLinkSpecifiers = &sl4c2
+var BatchListOutgoingTypedLinksResponse_NextToken = &sU2BG
+
+var BatchListPolicyAttachments = &scFMU
+var BatchListPolicyAttachments_PolicyReference = &sy3IY
+var BatchListPolicyAttachments_NextToken = &sgfgT
+var BatchListPolicyAttachments_MaxResults = &sflJs
+
+var BatchListPolicyAttachmentsResponse = &syIbx
+var BatchListPolicyAttachmentsResponse_ObjectIdentifiers = &s0LRy
+var BatchListPolicyAttachmentsResponse_NextToken = &sALYY
+
+var BatchLookupPolicy = &snSGa
+var BatchLookupPolicy_ObjectReference = &sOpIh
+var BatchLookupPolicy_NextToken = &sWtQp
+var BatchLookupPolicy_MaxResults = &s2kx5
+
+var BatchLookupPolicyResponse = &sPsjX
+var BatchLookupPolicyResponse_PolicyToPathList = &swpgz
+var BatchLookupPolicyResponse_NextToken = &s8KH9
+
+var _BatchOperationIndex = &sAjeb
+
+var BatchReadException = &s5IAX
+var BatchReadException_Type = &sA09n
+var BatchReadException_Message = &sVgQ4
+
+var BatchReadExceptionType = &sUlnX
+var BatchReadExceptionType_ValidationException = &sVtwd
+var BatchReadExceptionType_InvalidArnException = &sHUmD
+var BatchReadExceptionType_ResourceNotFoundException = &s13ad
+var BatchReadExceptionType_InvalidNextTokenException = &s5G88
+var BatchReadExceptionType_AccessDeniedException = &sYlvr
+var BatchReadExceptionType_NotNodeException = &sAPkZ
+var BatchReadExceptionType_FacetValidationException = &s2jmp
+var BatchReadExceptionType_CannotListParentOfRootException = &seOen
+var BatchReadExceptionType_NotIndexException = &sXsCp
+var BatchReadExceptionType_NotPolicyException = &sFGB9
+var BatchReadExceptionType_DirectoryNotEnabledException = &spFRB
+var BatchReadExceptionType_LimitExceededException = &sjgS5
+var BatchReadExceptionType_InternalServiceException = &sIk3T
+
+var BatchReadOperation = &s9cUC
+var BatchReadOperation_ListObjectAttributes = &se6mW
+var BatchReadOperation_ListObjectChildren = &siQXy
+var BatchReadOperation_ListAttachedIndices = &sVGyp
+var BatchReadOperation_ListObjectParentPaths = &sOJM5
+var BatchReadOperation_GetObjectInformation = &sFalZ
+var BatchReadOperation_GetObjectAttributes = &sLuIh
+var BatchReadOperation_ListObjectParents = &s7aIT
+var BatchReadOperation_ListObjectPolicies = &sefBe
+var BatchReadOperation_ListPolicyAttachments = &sXDlc
+var BatchReadOperation_LookupPolicy = &sa3bv
+var BatchReadOperation_ListIndex = &ssNLO
+var BatchReadOperation_ListOutgoingTypedLinks = &s6BbR
+var BatchReadOperation_ListIncomingTypedLinks = &sWTJy
+var BatchReadOperation_GetLinkAttributes = &sCPmS
+
+var _BatchReadOperationList = &sct2l
+var _BatchReadOperationList_member = &syrD3
+
+var BatchReadOperationResponse = &sWHNR
+var BatchReadOperationResponse_SuccessfulResponse = &sVZbP
+var BatchReadOperationResponse_ExceptionResponse = &sxR3x
+
+var _BatchReadOperationResponseList = &suwxW
+var _BatchReadOperationResponseList_member = &sZRI0
+
+var BatchReadSuccessfulResponse = &ssdUB
+var BatchReadSuccessfulResponse_ListObjectAttributes = &sVrJ0
+var BatchReadSuccessfulResponse_ListObjectChildren = &sEYCV
+var BatchReadSuccessfulResponse_GetObjectInformation = &shK3Y
+var BatchReadSuccessfulResponse_GetObjectAttributes = &sPeHY
+var BatchReadSuccessfulResponse_ListAttachedIndices = &sHREF
+var BatchReadSuccessfulResponse_ListObjectParentPaths = &sunjd
+var BatchReadSuccessfulResponse_ListObjectPolicies = &s7v7M
+var BatchReadSuccessfulResponse_ListPolicyAttachments = &skkAr
+var BatchReadSuccessfulResponse_LookupPolicy = &sv5WQ
+var BatchReadSuccessfulResponse_ListIndex = &sACW7
+var BatchReadSuccessfulResponse_ListOutgoingTypedLinks = &s1sOA
+var BatchReadSuccessfulResponse_ListIncomingTypedLinks = &siOR7
+var BatchReadSuccessfulResponse_GetLinkAttributes = &socBC
+var BatchReadSuccessfulResponse_ListObjectParents = &saVTD
+
+var _BatchReferenceName = &swgDv
+
+var BatchRemoveFacetFromObject = &spbnz
+var BatchRemoveFacetFromObject_SchemaFacet = &sIVPu
+var BatchRemoveFacetFromObject_ObjectReference = &sSQBS
+
+var BatchRemoveFacetFromObjectResponse = &s9lU0
+
+var BatchUpdateLinkAttributes = &sTLuK
+var BatchUpdateLinkAttributes_TypedLinkSpecifier = &sbFo8
+var BatchUpdateLinkAttributes_AttributeUpdates = &sUmJx
+
+var BatchUpdateLinkAttributesResponse = &szOWs
+
+var BatchUpdateObjectAttributes = &sGp0O
+var BatchUpdateObjectAttributes_ObjectReference = &sCieS
+var BatchUpdateObjectAttributes_AttributeUpdates = &sQH2I
+
+var BatchUpdateObjectAttributesResponse = &sw3qf
+var BatchUpdateObjectAttributesResponse_ObjectIdentifier = &sqbfl
+
+var BatchWriteException = &svPBZ
+var BatchWriteException_Index = &sOlLH
+var BatchWriteException_Type = &svv3Y
+var BatchWriteException_Message = &sOTKl
+
+var BatchWriteExceptionType = &s7pyy
+var BatchWriteExceptionType_InternalServiceException = &sQlpP
+var BatchWriteExceptionType_ValidationException = &sQouK
+var BatchWriteExceptionType_InvalidArnException = &ssxm8
+var BatchWriteExceptionType_LinkNameAlreadyInUseException = &sdhiw
+var BatchWriteExceptionType_StillContainsLinksException = &shegz
+var BatchWriteExceptionType_FacetValidationException = &szarm
+var BatchWriteExceptionType_ObjectNotDetachedException = &swlEH
+var BatchWriteExceptionType_ResourceNotFoundException = &sJCOO
+var BatchWriteExceptionType_AccessDeniedException = &s0RRQ
+var BatchWriteExceptionType_InvalidAttachmentException = &sWl71
+var BatchWriteExceptionType_NotIndexException = &sP9zy
+var BatchWriteExceptionType_NotNodeException = &sgvTZ
+var BatchWriteExceptionType_IndexedAttributeMissingException = &sBHjy
+var BatchWriteExceptionType_ObjectAlreadyDetachedException = &sgAYs
+var BatchWriteExceptionType_NotPolicyException = &szwIS
+var BatchWriteExceptionType_DirectoryNotEnabledException = &s2TSI
+var BatchWriteExceptionType_LimitExceededException = &s87Tc
+var BatchWriteExceptionType_UnsupportedIndexTypeException = &spRNu
+
+var BatchWriteOperation = &snzWb
+var BatchWriteOperation_CreateObject = &sTy7Y
+var BatchWriteOperation_AttachObject = &sooDV
+var BatchWriteOperation_DetachObject = &sJNfC
+var BatchWriteOperation_UpdateObjectAttributes = &sgCjz
+var BatchWriteOperation_DeleteObject = &sdjOz
+var BatchWriteOperation_AddFacetToObject = &sJnx6
+var BatchWriteOperation_RemoveFacetFromObject = &sgeKY
+var BatchWriteOperation_AttachPolicy = &spcfP
+var BatchWriteOperation_DetachPolicy = &seH5e
+var BatchWriteOperation_CreateIndex = &sR0Lw
+var BatchWriteOperation_AttachToIndex = &sVOcn
+var BatchWriteOperation_DetachFromIndex = &swnRW
+var BatchWriteOperation_AttachTypedLink = &sSBFm
+var BatchWriteOperation_DetachTypedLink = &skVeR
+var BatchWriteOperation_UpdateLinkAttributes = &spGIn
+
+var _BatchWriteOperationList = &siQ8S
+var _BatchWriteOperationList_member = &sGEzS
+
+var BatchWriteOperationResponse = &sX86S
+var BatchWriteOperationResponse_CreateObject = &sUt9L
+var BatchWriteOperationResponse_AttachObject = &sAWtB
+var BatchWriteOperationResponse_DetachObject = &su5YX
+var BatchWriteOperationResponse_UpdateObjectAttributes = &sLGC3
+var BatchWriteOperationResponse_DeleteObject = &so1sY
+var BatchWriteOperationResponse_AddFacetToObject = &shXuL
+var BatchWriteOperationResponse_RemoveFacetFromObject = &smGsu
+var BatchWriteOperationResponse_AttachPolicy = &sK122
+var BatchWriteOperationResponse_DetachPolicy = &sCLmq
+var BatchWriteOperationResponse_CreateIndex = &sWTJn
+var BatchWriteOperationResponse_AttachToIndex = &sK40F
+var BatchWriteOperationResponse_DetachFromIndex = &s3UF4
+var BatchWriteOperationResponse_AttachTypedLink = &sKv77
+var BatchWriteOperationResponse_DetachTypedLink = &sltwg
+var BatchWriteOperationResponse_UpdateLinkAttributes = &sdNnF
+
+var _BatchWriteOperationResponseList = &s7csL
+var _BatchWriteOperationResponseList_member = &sGWh4
+
+var _BinaryAttributeValue = &sgvm9
+
+var _Bool = &slC0f
+
+var _BooleanAttributeValue = &s6AJu
+
+var CannotListParentOfRootException = &szMSQ
+var CannotListParentOfRootException_Message = &sler3
+
+var ConsistencyLevel = &sPSPJ
+var ConsistencyLevel_SERIALIZABLE = &sv5Hl
+var ConsistencyLevel_EVENTUAL = &swl3h
+
+var _Date = &sLagr
+
+var _DatetimeAttributeValue = &sBWxZ
+
+var Directory = &sQv5e
+var Directory_Name = &sqLYL
+var Directory_DirectoryArn = &sFaEr
+var Directory_State = &s6Fnj
+var Directory_CreationDateTime = &s37gT
+
+var DirectoryAlreadyExistsException = &snDmr
+var DirectoryAlreadyExistsException_Message = &sTfPh
+
+var _DirectoryArn = &sWa8A
+
+var DirectoryDeletedException = &sWEzs
+var DirectoryDeletedException_Message = &soEJt
+
+var _DirectoryList = &srwMw
+var _DirectoryList_member = &s9xr9
+
+var _DirectoryName = &sApD6
+
+var DirectoryNotDisabledException = &sc6NC
+var DirectoryNotDisabledException_Message = &shP9D
+
+var DirectoryNotEnabledException = &sTwCb
+var DirectoryNotEnabledException_Message = &szSLJ
+
+var DirectoryState = &sp3t4
+var DirectoryState_ENABLED = &sytZT
+var DirectoryState_DISABLED = &sLu2R
+var DirectoryState_DELETED = &scMMf
+
+var _ExceptionMessage = &s9iqi
+
+var Facet = &sTYiS
+var Facet_Name = &snTX7
+var Facet_ObjectType = &s1w6T
+var Facet_FacetStyle = &sLdQw
+
+var FacetAlreadyExistsException = &s7izd
+var FacetAlreadyExistsException_Message = &s64RG
+
+var FacetAttribute = &sLzdL
+var FacetAttribute_Name = &sNqkL
+var FacetAttribute_AttributeDefinition = &svMZI
+var FacetAttribute_AttributeReference = &sF3mi
+var FacetAttribute_RequiredBehavior = &s6DUC
+
+var FacetAttributeDefinition = &s5slS
+var FacetAttributeDefinition_Type = &sInui
+var FacetAttributeDefinition_DefaultValue = &sdIa2
+var FacetAttributeDefinition_IsImmutable = &sWBm8
+var FacetAttributeDefinition_Rules = &s3vya
+
+var _FacetAttributeList = &sbrMi
+var _FacetAttributeList_member = &s8rIp
+
+var FacetAttributeReference = &sE4mb
+var FacetAttributeReference_TargetFacetName = &sYVSi
+var FacetAttributeReference_TargetAttributeName = &spNUH
+
+var FacetAttributeType = &sGTyV
+var FacetAttributeType_STRING = &sOiP3
+var FacetAttributeType_BINARY = &sIsRi
+var FacetAttributeType_BOOLEAN = &sgYQf
+var FacetAttributeType_NUMBER = &s82Ro
+var FacetAttributeType_DATETIME = &sXZw0
+var FacetAttributeType_VARIANT = &sMXwW
+
+var FacetAttributeUpdate = &sh2fa
+var FacetAttributeUpdate_Attribute = &sJAeq
+var FacetAttributeUpdate_Action = &sT0c6
+
+var _FacetAttributeUpdateList = &sjKyr
+var _FacetAttributeUpdateList_member = &saxCs
+
+var FacetInUseException = &s88Xu
+var FacetInUseException_Message = &sfAq5
+
+var _FacetName = &sdMiA
+
+var _FacetNameList = &sYsFH
+var _FacetNameList_member = &stZCy
+
+var FacetNotFoundException = &sKgZ0
+var FacetNotFoundException_Message = &solOS
+
+var FacetStyle = &svacR
+var FacetStyle_STATIC = &spR6m
+var FacetStyle_DYNAMIC = &sGCfJ
+
+var FacetValidationException = &seiv4
+var FacetValidationException_Message = &srCQx
+
+var IncompatibleSchemaException = &sCtkP
+var IncompatibleSchemaException_Message = &sJenn
+
+var IndexAttachment = &sCZoN
+var IndexAttachment_IndexedAttributes = &sF0jc
+var IndexAttachment_ObjectIdentifier = &ssHz1
+
+var _IndexAttachmentList = &sZ2GO
+var _IndexAttachmentList_member = &spZfe
+
+var IndexedAttributeMissingException = &sWtmn
+var IndexedAttributeMissingException_Message = &szrwr
+
+var InternalServiceException = &syoPS
+var InternalServiceException_Message = &sJENV
+
+var InvalidArnException = &smrvz
+var InvalidArnException_Message = &s1Bgn
+
+var InvalidAttachmentException = &sFy1i
+var InvalidAttachmentException_Message = &sL8uk
+
+var InvalidFacetUpdateException = &sYwm3
+var InvalidFacetUpdateException_Message = &s6L6r
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_Message = &sWWNk
+
+var InvalidRuleException = &sYe6g
+var InvalidRuleException_Message = &sfnh9
+
+var InvalidSchemaDocException = &sNRV0
+var InvalidSchemaDocException_Message = &sIimK
+
+var InvalidTaggingRequestException = &sJuEL
+var InvalidTaggingRequestException_Message = &smI4p
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var LinkAttributeAction = &srH8n
+var LinkAttributeAction_AttributeActionType = &sgtQa
+var LinkAttributeAction_AttributeUpdateValue = &sE4sx
+
+var LinkAttributeUpdate = &sB72j
+var LinkAttributeUpdate_AttributeKey = &sQG1N
+var LinkAttributeUpdate_AttributeAction = &sOSZQ
+
+var _LinkAttributeUpdateList = &svJET
+var _LinkAttributeUpdateList_member = &sVZqP
+
+var _LinkName = &sLALS
+
+var LinkNameAlreadyInUseException = &swGXx
+var LinkNameAlreadyInUseException_Message = &sR57q
+
+var _LinkNameToObjectIdentifierMap = &sT7Mf
+var _LinkNameToObjectIdentifierMap_key = &sCyKg
+var _LinkNameToObjectIdentifierMap_value = &smbAE
+
+var _NextToken = &sEW8R
+
+var NotIndexException = &s8Cdc
+var NotIndexException_Message = &sixuK
+
+var NotNodeException = &sKN0z
+var NotNodeException_Message = &spo1D
+
+var NotPolicyException = &sV7cG
+var NotPolicyException_Message = &saPxn
+
+var _NumberAttributeValue = &sVY3s
+
+var _NumberResults = &sdi7p
+
+var ObjectAlreadyDetachedException = &sGEtJ
+var ObjectAlreadyDetachedException_Message = &sZWgB
+
+var ObjectAttributeAction = &s7H9H
+var ObjectAttributeAction_ObjectAttributeActionType = &sZCTm
+var ObjectAttributeAction_ObjectAttributeUpdateValue = &sU0Ms
+
+var ObjectAttributeRange = &suEBi
+var ObjectAttributeRange_AttributeKey = &sFMef
+var ObjectAttributeRange_Range = &sIv8X
+
+var _ObjectAttributeRangeList = &sfnrd
+var _ObjectAttributeRangeList_member = &sYjG5
+
+var ObjectAttributeUpdate = &sJ2bo
+var ObjectAttributeUpdate_ObjectAttributeKey = &sDRQI
+var ObjectAttributeUpdate_ObjectAttributeAction = &sdMXl
+
+var _ObjectAttributeUpdateList = &sqBaK
+var _ObjectAttributeUpdateList_member = &sgkWd
+
+var _ObjectIdentifier = &staqo
+
+var _ObjectIdentifierAndLinkNameList = &s9xIf
+var _ObjectIdentifierAndLinkNameList_member = &sgjYx
+
+var ObjectIdentifierAndLinkNameTuple = &sCfMu
+var ObjectIdentifierAndLinkNameTuple_ObjectIdentifier = &sshxg
+var ObjectIdentifierAndLinkNameTuple_LinkName = &scgHs
+
+var _ObjectIdentifierList = &sZN6h
+var _ObjectIdentifierList_member = &s8TVs
+
+var _ObjectIdentifierToLinkNameMap = &sOOwY
+var _ObjectIdentifierToLinkNameMap_key = &sk6f0
+var _ObjectIdentifierToLinkNameMap_value = &s6c7I
+
+var ObjectNotDetachedException = &sN7so
+var ObjectNotDetachedException_Message = &sC0T2
+
+var ObjectReference = &s6Y7B
+var ObjectReference_Selector = &sAMJi
+
+var ObjectType = &s5H12
+var ObjectType_NODE = &sj1wS
+var ObjectType_LEAF_NODE = &sTAvI
+var ObjectType_POLICY = &sgQmT
+var ObjectType_INDEX = &sukxG
+
+var _PathString = &sZGAL
+
+var PathToObjectIdentifiers = &snO2I
+var PathToObjectIdentifiers_Path = &s7N9A
+var PathToObjectIdentifiers_ObjectIdentifiers = &sBNkC
+
+var _PathToObjectIdentifiersList = &svZkn
+var _PathToObjectIdentifiersList_member = &s4R7D
+
+var PolicyAttachment = &sZ1Lp
+var PolicyAttachment_PolicyId = &ss9cT
+var PolicyAttachment_ObjectIdentifier = &sqEQg
+var PolicyAttachment_PolicyType = &s0QXz
+
+var _PolicyAttachmentList = &sGVqB
+var _PolicyAttachmentList_member = &syX0N
+
+var PolicyToPath = &sVbzM
+var PolicyToPath_Path = &sxW2k
+var PolicyToPath_Policies = &sH4jA
+
+var _PolicyToPathList = &sZ9NL
+var _PolicyToPathList_member = &sZUYz
+
+var _PolicyType = &smgcs
+
+var RangeMode = &sEGEa
+var RangeMode_FIRST = &smFww
+var RangeMode_LAST = &s7Of8
+var RangeMode_LAST_BEFORE_MISSING_VALUES = &sQ7w9
+var RangeMode_INCLUSIVE = &syJf4
+var RangeMode_EXCLUSIVE = &sUANN
+
+var RequiredAttributeBehavior = &sAlnT
+var RequiredAttributeBehavior_REQUIRED_ALWAYS = &sfYVG
+var RequiredAttributeBehavior_NOT_REQUIRED = &sqwz2
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var RetryableConflictException = &swJRi
+var RetryableConflictException_Message = &sks8z
+
+var Rule = &sBU3s
+var Rule_Type = &s1j8F
+var Rule_Parameters = &sfZ9f
+
+var _RuleKey = &sIzaz
+
+var _RuleMap = &s9ZG7
+var _RuleMap_key = &sharB
+var _RuleMap_value = &sI0Zp
+
+var _RuleParameterKey = &sUrml
+
+var _RuleParameterMap = &s6uUS
+var _RuleParameterMap_key = &sGiYG
+var _RuleParameterMap_value = &s1Guj
+
+var _RuleParameterValue = &svxgz
+
+var RuleType = &sHlDO
+var RuleType_BINARY_LENGTH = &suE3D
+var RuleType_NUMBER_COMPARISON = &smp61
+var RuleType_STRING_FROM_SET = &sDMII
+var RuleType_STRING_LENGTH = &sXsUg
+
+var SchemaAlreadyExistsException = &s33ML
+var SchemaAlreadyExistsException_Message = &sxT39
+
+var SchemaAlreadyPublishedException = &sVEho
+var SchemaAlreadyPublishedException_Message = &s2uPm
+
+var SchemaFacet = &sSKy4
+var SchemaFacet_SchemaArn = &suNVh
+var SchemaFacet_FacetName = &s27ak
+
+var _SchemaFacetList = &sbBRL
+var _SchemaFacetList_member = &scEN8
+
+var _SchemaJsonDocument = &sRp1d
+
+var _SchemaName = &sJaeK
+
+var _SelectorObjectReference = &sXRI5
+
+var StillContainsLinksException = &sUEH9
+var StillContainsLinksException_Message = &sV54i
+
+var _StringAttributeValue = &skobQ
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagsNumberResults = &sHNv0
+
+var _TagValue = &sH8rv
+
+var TypedAttributeValue = &sPhNR
+var TypedAttributeValue_StringValue = &sBneK
+var TypedAttributeValue_BinaryValue = &sfWy6
+var TypedAttributeValue_BooleanValue = &slCGz
+var TypedAttributeValue_NumberValue = &sbKbb
+var TypedAttributeValue_DatetimeValue = &s6Bjf
+
+var TypedAttributeValueRange = &sho8R
+var TypedAttributeValueRange_StartMode = &sjEaO
+var TypedAttributeValueRange_StartValue = &sCeiM
+var TypedAttributeValueRange_EndMode = &sViEO
+var TypedAttributeValueRange_EndValue = &sIcl0
+
+var TypedLinkAttributeDefinition = &sRLu1
+var TypedLinkAttributeDefinition_Name = &swa1A
+var TypedLinkAttributeDefinition_Type = &sbZeU
+var TypedLinkAttributeDefinition_DefaultValue = &sgcrW
+var TypedLinkAttributeDefinition_IsImmutable = &sMhRw
+var TypedLinkAttributeDefinition_Rules = &sXl7C
+var TypedLinkAttributeDefinition_RequiredBehavior = &sTTW6
+
+var _TypedLinkAttributeDefinitionList = &svn9q
+var _TypedLinkAttributeDefinitionList_member = &s866Z
+
+var TypedLinkAttributeRange = &s64WZ
+var TypedLinkAttributeRange_AttributeName = &s4yR5
+var TypedLinkAttributeRange_Range = &savQc
+
+var _TypedLinkAttributeRangeList = &s7tgH
+var _TypedLinkAttributeRangeList_member = &sSmBQ
+
+var TypedLinkFacet = &saMJN
+var TypedLinkFacet_Name = &sPAd8
+var TypedLinkFacet_Attributes = &s9Aqd
+var TypedLinkFacet_IdentityAttributeOrder = &sYXAW
+
+var TypedLinkFacetAttributeUpdate = &slvho
+var TypedLinkFacetAttributeUpdate_Attribute = &sddzl
+var TypedLinkFacetAttributeUpdate_Action = &scUyx
+
+var _TypedLinkFacetAttributeUpdateList = &sJQwF
+var _TypedLinkFacetAttributeUpdateList_member = &sC2An
+
+var _TypedLinkName = &sIQiT
+
+var _TypedLinkNameList = &sSTcu
+var _TypedLinkNameList_member = &sSG4L
+
+var TypedLinkSchemaAndFacetName = &sLwbO
+var TypedLinkSchemaAndFacetName_SchemaArn = &sZjXW
+var TypedLinkSchemaAndFacetName_TypedLinkName = &sAKTl
+
+var TypedLinkSpecifier = &smmSk
+var TypedLinkSpecifier_TypedLinkFacet = &shA7C
+var TypedLinkSpecifier_SourceObjectReference = &srB04
+var TypedLinkSpecifier_TargetObjectReference = &sYu1g
+var TypedLinkSpecifier_IdentityAttributeValues = &sLdkM
+
+var _TypedLinkSpecifierList = &sYY0f
+var _TypedLinkSpecifierList_member = &sSzQm
+
+var UnsupportedIndexTypeException = &srDG8
+var UnsupportedIndexTypeException_Message = &s1y5R
+
+var UpdateActionType = &sdVRl
+var UpdateActionType_CREATE_OR_UPDATE = &s6fzA
+var UpdateActionType_DELETE = &sT64y
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var _Version = &so6Dg
+
+var AddFacetToObjectRequest = &s6GJB
+var AddFacetToObjectRequest_DirectoryArn = &sdSUU
+var AddFacetToObjectRequest_SchemaFacet = &sfAgX
+var AddFacetToObjectRequest_ObjectAttributeList = &sEB9x
+var AddFacetToObjectRequest_ObjectReference = &s1p1o
+
+var AddFacetToObjectResponse = &seQLZ
+
+var ApplySchemaRequest = &sEREt
+var ApplySchemaRequest_PublishedSchemaArn = &sJsjV
+var ApplySchemaRequest_DirectoryArn = &sii4N
+
+var ApplySchemaResponse = &sDwXY
+var ApplySchemaResponse_AppliedSchemaArn = &sEu7F
+var ApplySchemaResponse_DirectoryArn = &sipbJ
+
+var AttachObjectRequest = &sciuC
+var AttachObjectRequest_DirectoryArn = &sONdM
+var AttachObjectRequest_ParentReference = &sUGtm
+var AttachObjectRequest_ChildReference = &s6anJ
+var AttachObjectRequest_LinkName = &sGXwq
+
+var AttachObjectResponse = &swxum
+var AttachObjectResponse_AttachedObjectIdentifier = &sOxFG
+
+var AttachPolicyRequest = &sAOoe
+var AttachPolicyRequest_DirectoryArn = &sPZhV
+var AttachPolicyRequest_PolicyReference = &s4Akm
+var AttachPolicyRequest_ObjectReference = &sM3qH
+
+var AttachPolicyResponse = &smhh7
+
+var AttachToIndexRequest = &st7bG
+var AttachToIndexRequest_DirectoryArn = &s4H7o
+var AttachToIndexRequest_IndexReference = &so480
+var AttachToIndexRequest_TargetReference = &sSuL3
+
+var AttachToIndexResponse = &sErw7
+var AttachToIndexResponse_AttachedObjectIdentifier = &szXvC
+
+var AttachTypedLinkRequest = &swk1n
+var AttachTypedLinkRequest_DirectoryArn = &s1Phn
+var AttachTypedLinkRequest_SourceObjectReference = &s2xQM
+var AttachTypedLinkRequest_TargetObjectReference = &skhdP
+var AttachTypedLinkRequest_TypedLinkFacet = &sEohh
+var AttachTypedLinkRequest_Attributes = &sA8vh
+
+var AttachTypedLinkResponse = &sNDD3
+var AttachTypedLinkResponse_TypedLinkSpecifier = &s7Itr
+
+var BatchReadRequest = &srVk3
+var BatchReadRequest_DirectoryArn = &s7Dre
+var BatchReadRequest_Operations = &syw8X
+var BatchReadRequest_ConsistencyLevel = &szErZ
+
+var BatchReadResponse = &smida
+var BatchReadResponse_Responses = &s1v7A
+
+var BatchWriteRequest = &s7hAc
+var BatchWriteRequest_DirectoryArn = &sG6Gk
+var BatchWriteRequest_Operations = &soGXB
+
+var BatchWriteResponse = &stUwt
+var BatchWriteResponse_Responses = &sNLCL
+
+var CreateDirectoryRequest = &spvue
+var CreateDirectoryRequest_Name = &sdPzA
+var CreateDirectoryRequest_SchemaArn = &s5DXH
+
+var CreateDirectoryResponse = &s5X9E
+var CreateDirectoryResponse_DirectoryArn = &sxiKT
+var CreateDirectoryResponse_Name = &sbHtb
+var CreateDirectoryResponse_ObjectIdentifier = &sjSmN
+var CreateDirectoryResponse_AppliedSchemaArn = &sx7CW
+
+var CreateFacetRequest = &sJW4i
+var CreateFacetRequest_SchemaArn = &s3pTp
+var CreateFacetRequest_Name = &sRh0v
+var CreateFacetRequest_Attributes = &sssVc
+var CreateFacetRequest_ObjectType = &s9cch
+var CreateFacetRequest_FacetStyle = &siXQH
+
+var CreateFacetResponse = &sfygZ
+
+var CreateIndexRequest = &stwiM
+var CreateIndexRequest_DirectoryArn = &sTjdu
+var CreateIndexRequest_OrderedIndexedAttributeList = &sEEPm
+var CreateIndexRequest_IsUnique = &stLJi
+var CreateIndexRequest_ParentReference = &s1OxZ
+var CreateIndexRequest_LinkName = &sNYoJ
+
+var CreateIndexResponse = &sePCL
+var CreateIndexResponse_ObjectIdentifier = &sjBUP
+
+var CreateObjectRequest = &sdDHl
+var CreateObjectRequest_DirectoryArn = &sUDfQ
+var CreateObjectRequest_SchemaFacets = &sYUgU
+var CreateObjectRequest_ObjectAttributeList = &seM5l
+var CreateObjectRequest_ParentReference = &sbebc
+var CreateObjectRequest_LinkName = &stZS7
+
+var CreateObjectResponse = &sWDjL
+var CreateObjectResponse_ObjectIdentifier = &smTJN
+
+var CreateSchemaRequest = &sE3u1
+var CreateSchemaRequest_Name = &s2nvy
+
+var CreateSchemaResponse = &sYajH
+var CreateSchemaResponse_SchemaArn = &sjuE3
+
+var CreateTypedLinkFacetRequest = &sQVIS
+var CreateTypedLinkFacetRequest_SchemaArn = &sWPwL
+var CreateTypedLinkFacetRequest_Facet = &sissy
+
+var CreateTypedLinkFacetResponse = &sEH5E
+
+var DeleteDirectoryRequest = &sq0BU
+var DeleteDirectoryRequest_DirectoryArn = &sLLyT
+
+var DeleteDirectoryResponse = &sm2tD
+var DeleteDirectoryResponse_DirectoryArn = &sLPAv
+
+var DeleteFacetRequest = &srgit
+var DeleteFacetRequest_SchemaArn = &sF3L5
+var DeleteFacetRequest_Name = &snHCR
+
+var DeleteFacetResponse = &sMwLs
+
+var DeleteObjectRequest = &sGG4A
+var DeleteObjectRequest_DirectoryArn = &sUlhF
+var DeleteObjectRequest_ObjectReference = &sDV2D
+
+var DeleteObjectResponse = &s2oKf
+
+var DeleteSchemaRequest = &sqoTJ
+var DeleteSchemaRequest_SchemaArn = &suxZd
+
+var DeleteSchemaResponse = &s0qYR
+var DeleteSchemaResponse_SchemaArn = &sRnyk
+
+var DeleteTypedLinkFacetRequest = &ssupB
+var DeleteTypedLinkFacetRequest_SchemaArn = &s1pIY
+var DeleteTypedLinkFacetRequest_Name = &sGzL5
+
+var DeleteTypedLinkFacetResponse = &sfpOj
+
+var DetachFromIndexRequest = &shGd4
+var DetachFromIndexRequest_DirectoryArn = &sfRid
+var DetachFromIndexRequest_IndexReference = &soBFc
+var DetachFromIndexRequest_TargetReference = &shfI0
+
+var DetachFromIndexResponse = &sl7Jk
+var DetachFromIndexResponse_DetachedObjectIdentifier = &sqDbr
+
+var DetachObjectRequest = &s5Mso
+var DetachObjectRequest_DirectoryArn = &sEgs1
+var DetachObjectRequest_ParentReference = &syf3e
+var DetachObjectRequest_LinkName = &ssS70
+
+var DetachObjectResponse = &sLHp4
+var DetachObjectResponse_DetachedObjectIdentifier = &sfMMg
+
+var DetachPolicyRequest = &snF2M
+var DetachPolicyRequest_DirectoryArn = &s1a0N
+var DetachPolicyRequest_PolicyReference = &sDtml
+var DetachPolicyRequest_ObjectReference = &sMQsw
+
+var DetachPolicyResponse = &s8Hv2
+
+var DetachTypedLinkRequest = &sjI5i
+var DetachTypedLinkRequest_DirectoryArn = &spnAw
+var DetachTypedLinkRequest_TypedLinkSpecifier = &sVEJQ
+
+var DisableDirectoryRequest = &s3tLB
+var DisableDirectoryRequest_DirectoryArn = &sACOE
+
+var DisableDirectoryResponse = &sfWLp
+var DisableDirectoryResponse_DirectoryArn = &sv7Id
+
+var EnableDirectoryRequest = &sriNn
+var EnableDirectoryRequest_DirectoryArn = &sVgbJ
+
+var EnableDirectoryResponse = &sZxLC
+var EnableDirectoryResponse_DirectoryArn = &saeep
+
+var GetAppliedSchemaVersionRequest = &sxHtF
+var GetAppliedSchemaVersionRequest_SchemaArn = &su4AQ
+
+var GetAppliedSchemaVersionResponse = &sDGtH
+var GetAppliedSchemaVersionResponse_AppliedSchemaArn = &szxTE
+
+var GetDirectoryRequest = &sc24q
+var GetDirectoryRequest_DirectoryArn = &sflZ9
+
+var GetDirectoryResponse = &sixol
+var GetDirectoryResponse_Directory = &sqJwp
+
+var GetFacetRequest = &sKySP
+var GetFacetRequest_SchemaArn = &sMNd2
+var GetFacetRequest_Name = &ss7Tq
+
+var GetFacetResponse = &sD9iD
+var GetFacetResponse_Facet = &slowQ
+
+var GetLinkAttributesRequest = &skGtG
+var GetLinkAttributesRequest_DirectoryArn = &st7bT
+var GetLinkAttributesRequest_TypedLinkSpecifier = &sch74
+var GetLinkAttributesRequest_AttributeNames = &sMtqi
+var GetLinkAttributesRequest_ConsistencyLevel = &sx8b0
+
+var GetLinkAttributesResponse = &sjkKY
+var GetLinkAttributesResponse_Attributes = &sud4P
+
+var GetObjectAttributesRequest = &sAfSW
+var GetObjectAttributesRequest_DirectoryArn = &sCFnY
+var GetObjectAttributesRequest_ObjectReference = &sxtGT
+var GetObjectAttributesRequest_ConsistencyLevel = &sLSBn
+var GetObjectAttributesRequest_SchemaFacet = &sNy9q
+var GetObjectAttributesRequest_AttributeNames = &sB8iz
+
+var GetObjectAttributesResponse = &safLX
+var GetObjectAttributesResponse_Attributes = &swpf5
+
+var GetObjectInformationRequest = &sHfcP
+var GetObjectInformationRequest_DirectoryArn = &sHKlR
+var GetObjectInformationRequest_ObjectReference = &s0ReA
+var GetObjectInformationRequest_ConsistencyLevel = &sqjaX
+
+var GetObjectInformationResponse = &sBJPb
+var GetObjectInformationResponse_SchemaFacets = &sci2f
+var GetObjectInformationResponse_ObjectIdentifier = &s9sFp
+
+var GetSchemaAsJsonRequest = &sCQtf
+var GetSchemaAsJsonRequest_SchemaArn = &sWrpO
+
+var GetSchemaAsJsonResponse = &sqDb9
+var GetSchemaAsJsonResponse_Name = &sIHdo
+var GetSchemaAsJsonResponse_Document = &sJHv1
+
+var GetTypedLinkFacetInformationRequest = &sWE6n
+var GetTypedLinkFacetInformationRequest_SchemaArn = &sCvcT
+var GetTypedLinkFacetInformationRequest_Name = &sUCca
+
+var GetTypedLinkFacetInformationResponse = &shWvT
+var GetTypedLinkFacetInformationResponse_IdentityAttributeOrder = &sNN8j
+
+var ListAppliedSchemaArnsRequest = &s9b28
+var ListAppliedSchemaArnsRequest_DirectoryArn = &saDkw
+var ListAppliedSchemaArnsRequest_SchemaArn = &sDryF
+var ListAppliedSchemaArnsRequest_NextToken = &sAVsO
+var ListAppliedSchemaArnsRequest_MaxResults = &sxDiE
+
+var ListAppliedSchemaArnsResponse = &suX7p
+var ListAppliedSchemaArnsResponse_SchemaArns = &s3bBc
+var ListAppliedSchemaArnsResponse_NextToken = &smrUZ
+
+var ListAttachedIndicesRequest = &ssHls
+var ListAttachedIndicesRequest_DirectoryArn = &sNR5b
+var ListAttachedIndicesRequest_TargetReference = &sEeo0
+var ListAttachedIndicesRequest_NextToken = &sCzgR
+var ListAttachedIndicesRequest_MaxResults = &sS704
+var ListAttachedIndicesRequest_ConsistencyLevel = &sWVdF
+
+var ListAttachedIndicesResponse = &sQ3KO
+var ListAttachedIndicesResponse_IndexAttachments = &s2qaf
+var ListAttachedIndicesResponse_NextToken = &sPFrW
+
+var ListDevelopmentSchemaArnsRequest = &s8RKK
+var ListDevelopmentSchemaArnsRequest_NextToken = &ss3qd
+var ListDevelopmentSchemaArnsRequest_MaxResults = &s43ZW
+
+var ListDevelopmentSchemaArnsResponse = &skUii
+var ListDevelopmentSchemaArnsResponse_SchemaArns = &sAUkZ
+var ListDevelopmentSchemaArnsResponse_NextToken = &sDQ2U
+
+var ListDirectoriesRequest = &s5xv6
+var ListDirectoriesRequest_NextToken = &sAyqa
+var ListDirectoriesRequest_MaxResults = &s9CYX
+var ListDirectoriesRequest_state = &s3Z59
+
+var ListDirectoriesResponse = &sDnF1
+var ListDirectoriesResponse_Directories = &sWpds
+var ListDirectoriesResponse_NextToken = &stzl6
+
+var ListFacetAttributesRequest = &sxvK3
+var ListFacetAttributesRequest_SchemaArn = &sZtDm
+var ListFacetAttributesRequest_Name = &slPaT
+var ListFacetAttributesRequest_NextToken = &srDXR
+var ListFacetAttributesRequest_MaxResults = &s4MEs
+
+var ListFacetAttributesResponse = &s44oW
+var ListFacetAttributesResponse_Attributes = &scpfX
+var ListFacetAttributesResponse_NextToken = &siSWj
+
+var ListFacetNamesRequest = &sKK9k
+var ListFacetNamesRequest_SchemaArn = &sXvY4
+var ListFacetNamesRequest_NextToken = &sOJNc
+var ListFacetNamesRequest_MaxResults = &slEut
+
+var ListFacetNamesResponse = &siFoo
+var ListFacetNamesResponse_FacetNames = &sNd1O
+var ListFacetNamesResponse_NextToken = &sTUfG
+
+var ListIncomingTypedLinksRequest = &s8OFx
+var ListIncomingTypedLinksRequest_DirectoryArn = &sN17n
+var ListIncomingTypedLinksRequest_ObjectReference = &snoDL
+var ListIncomingTypedLinksRequest_FilterAttributeRanges = &sfHme
+var ListIncomingTypedLinksRequest_FilterTypedLink = &sDFyz
+var ListIncomingTypedLinksRequest_NextToken = &sNzQg
+var ListIncomingTypedLinksRequest_MaxResults = &sq4lA
+var ListIncomingTypedLinksRequest_ConsistencyLevel = &svnng
+
+var ListIncomingTypedLinksResponse = &sRqBy
+var ListIncomingTypedLinksResponse_LinkSpecifiers = &sRx9Q
+var ListIncomingTypedLinksResponse_NextToken = &si5Z0
+
+var ListIndexRequest = &sxUhP
+var ListIndexRequest_DirectoryArn = &sF2kN
+var ListIndexRequest_RangesOnIndexedValues = &sx4HH
+var ListIndexRequest_IndexReference = &spcYx
+var ListIndexRequest_MaxResults = &sb3K8
+var ListIndexRequest_NextToken = &sjYpZ
+var ListIndexRequest_ConsistencyLevel = &s2wi6
+
+var ListIndexResponse = &s24Wv
+var ListIndexResponse_IndexAttachments = &sropc
+var ListIndexResponse_NextToken = &sWFwI
+
+var ListManagedSchemaArnsRequest = &sTDCo
+var ListManagedSchemaArnsRequest_SchemaArn = &sED3R
+var ListManagedSchemaArnsRequest_NextToken = &sxpPN
+var ListManagedSchemaArnsRequest_MaxResults = &sb0fX
+
+var ListManagedSchemaArnsResponse = &sYgzv
+var ListManagedSchemaArnsResponse_SchemaArns = &sbGUv
+var ListManagedSchemaArnsResponse_NextToken = &sjT4f
+
+var ListObjectAttributesRequest = &sXvYz
+var ListObjectAttributesRequest_DirectoryArn = &shgSd
+var ListObjectAttributesRequest_ObjectReference = &sb9CD
+var ListObjectAttributesRequest_NextToken = &sjr0P
+var ListObjectAttributesRequest_MaxResults = &sjnUc
+var ListObjectAttributesRequest_ConsistencyLevel = &sE7Ud
+var ListObjectAttributesRequest_FacetFilter = &sRGsY
+
+var ListObjectAttributesResponse = &sxURb
+var ListObjectAttributesResponse_Attributes = &sw6n6
+var ListObjectAttributesResponse_NextToken = &se8Ui
+
+var ListObjectChildrenRequest = &slb7g
+var ListObjectChildrenRequest_DirectoryArn = &saBdX
+var ListObjectChildrenRequest_ObjectReference = &sktSm
+var ListObjectChildrenRequest_NextToken = &saFdc
+var ListObjectChildrenRequest_MaxResults = &spqC1
+var ListObjectChildrenRequest_ConsistencyLevel = &sLaOY
+
+var ListObjectChildrenResponse = &strdA
+var ListObjectChildrenResponse_Children = &sgjPu
+var ListObjectChildrenResponse_NextToken = &scfHB
+
+var ListObjectParentPathsRequest = &sZgrb
+var ListObjectParentPathsRequest_DirectoryArn = &swm5J
+var ListObjectParentPathsRequest_ObjectReference = &slAUE
+var ListObjectParentPathsRequest_NextToken = &s94Jt
+var ListObjectParentPathsRequest_MaxResults = &s7KAu
+
+var ListObjectParentPathsResponse = &safvl
+var ListObjectParentPathsResponse_PathToObjectIdentifiersList = &sAKom
+var ListObjectParentPathsResponse_NextToken = &s3gQo
+
+var ListObjectParentsRequest = &smfPu
+var ListObjectParentsRequest_DirectoryArn = &sNcwW
+var ListObjectParentsRequest_ObjectReference = &sDWh5
+var ListObjectParentsRequest_NextToken = &sNofO
+var ListObjectParentsRequest_MaxResults = &snqKU
+var ListObjectParentsRequest_ConsistencyLevel = &s4OzT
+var ListObjectParentsRequest_IncludeAllLinksToEachParent = &sdx8f
+
+var ListObjectParentsResponse = &sbY4o
+var ListObjectParentsResponse_Parents = &sVvZ5
+var ListObjectParentsResponse_NextToken = &swlyl
+var ListObjectParentsResponse_ParentLinks = &sMAvh
+
+var ListObjectPoliciesRequest = &spULR
+var ListObjectPoliciesRequest_DirectoryArn = &sdf7a
+var ListObjectPoliciesRequest_ObjectReference = &sq75t
+var ListObjectPoliciesRequest_NextToken = &s5B9f
+var ListObjectPoliciesRequest_MaxResults = &sgA6n
+var ListObjectPoliciesRequest_ConsistencyLevel = &seclX
+
+var ListObjectPoliciesResponse = &sLAhe
+var ListObjectPoliciesResponse_AttachedPolicyIds = &smCCN
+var ListObjectPoliciesResponse_NextToken = &sajEG
+
+var ListOutgoingTypedLinksRequest = &sElwa
+var ListOutgoingTypedLinksRequest_DirectoryArn = &snDjm
+var ListOutgoingTypedLinksRequest_ObjectReference = &sGXBk
+var ListOutgoingTypedLinksRequest_FilterAttributeRanges = &scdiN
+var ListOutgoingTypedLinksRequest_FilterTypedLink = &suhQ3
+var ListOutgoingTypedLinksRequest_NextToken = &srtgt
+var ListOutgoingTypedLinksRequest_MaxResults = &sEX8U
+var ListOutgoingTypedLinksRequest_ConsistencyLevel = &sOgDR
+
+var ListOutgoingTypedLinksResponse = &skvf0
+var ListOutgoingTypedLinksResponse_TypedLinkSpecifiers = &sujbg
+var ListOutgoingTypedLinksResponse_NextToken = &skxPW
+
+var ListPolicyAttachmentsRequest = &scPqb
+var ListPolicyAttachmentsRequest_DirectoryArn = &syFaG
+var ListPolicyAttachmentsRequest_PolicyReference = &sZrxK
+var ListPolicyAttachmentsRequest_NextToken = &sdIux
+var ListPolicyAttachmentsRequest_MaxResults = &siLC3
+var ListPolicyAttachmentsRequest_ConsistencyLevel = &sRF3k
+
+var ListPolicyAttachmentsResponse = &sejNB
+var ListPolicyAttachmentsResponse_ObjectIdentifiers = &sPoex
+var ListPolicyAttachmentsResponse_NextToken = &spJB4
+
+var ListPublishedSchemaArnsRequest = &s0mJm
+var ListPublishedSchemaArnsRequest_SchemaArn = &s4cS3
+var ListPublishedSchemaArnsRequest_NextToken = &sENU2
+var ListPublishedSchemaArnsRequest_MaxResults = &sJ49Q
+
+var ListPublishedSchemaArnsResponse = &sSndq
+var ListPublishedSchemaArnsResponse_SchemaArns = &s9zdo
+var ListPublishedSchemaArnsResponse_NextToken = &sDYS1
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+var ListTagsForResourceRequest_NextToken = &sfPPX
+var ListTagsForResourceRequest_MaxResults = &sgT4H
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+var ListTagsForResourceResponse_NextToken = &sp5cC
+
+var ListTypedLinkFacetAttributesRequest = &sI1y4
+var ListTypedLinkFacetAttributesRequest_SchemaArn = &s3tOz
+var ListTypedLinkFacetAttributesRequest_Name = &sq031
+var ListTypedLinkFacetAttributesRequest_NextToken = &svnEZ
+var ListTypedLinkFacetAttributesRequest_MaxResults = &s1ZDc
+
+var ListTypedLinkFacetAttributesResponse = &snakw
+var ListTypedLinkFacetAttributesResponse_Attributes = &sLVGp
+var ListTypedLinkFacetAttributesResponse_NextToken = &s4cBm
+
+var ListTypedLinkFacetNamesRequest = &sGJZd
+var ListTypedLinkFacetNamesRequest_SchemaArn = &sxD4R
+var ListTypedLinkFacetNamesRequest_NextToken = &saBi3
+var ListTypedLinkFacetNamesRequest_MaxResults = &sxRZu
+
+var ListTypedLinkFacetNamesResponse = &sR6tN
+var ListTypedLinkFacetNamesResponse_FacetNames = &ss8DE
+var ListTypedLinkFacetNamesResponse_NextToken = &sgwzJ
+
+var LookupPolicyRequest = &sSClc
+var LookupPolicyRequest_DirectoryArn = &sSjkx
+var LookupPolicyRequest_ObjectReference = &sUXA2
+var LookupPolicyRequest_NextToken = &sUmXu
+var LookupPolicyRequest_MaxResults = &sFdWX
+
+var LookupPolicyResponse = &sE4Dz
+var LookupPolicyResponse_PolicyToPathList = &sBVLd
+var LookupPolicyResponse_NextToken = &smQ5y
+
+var PublishSchemaRequest = &sEL33
+var PublishSchemaRequest_DevelopmentSchemaArn = &sOGZ8
+var PublishSchemaRequest_Version = &sOyl2
+var PublishSchemaRequest_MinorVersion = &scmpf
+var PublishSchemaRequest_Name = &shhV1
+
+var PublishSchemaResponse = &swv8v
+var PublishSchemaResponse_PublishedSchemaArn = &sFLcG
+
+var PutSchemaFromJsonRequest = &sCejx
+var PutSchemaFromJsonRequest_SchemaArn = &stFbI
+var PutSchemaFromJsonRequest_Document = &svrI2
+
+var PutSchemaFromJsonResponse = &sS892
+var PutSchemaFromJsonResponse_Arn = &sPasl
+
+var RemoveFacetFromObjectRequest = &sfeTm
+var RemoveFacetFromObjectRequest_DirectoryArn = &sT6Ey
+var RemoveFacetFromObjectRequest_SchemaFacet = &swI4s
+var RemoveFacetFromObjectRequest_ObjectReference = &sVoB2
+
+var RemoveFacetFromObjectResponse = &slELR
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateFacetRequest = &sdhMQ
+var UpdateFacetRequest_SchemaArn = &suHft
+var UpdateFacetRequest_Name = &skXej
+var UpdateFacetRequest_AttributeUpdates = &s1hzm
+var UpdateFacetRequest_ObjectType = &sXmyh
+
+var UpdateFacetResponse = &skNjH
+
+var UpdateLinkAttributesRequest = &sCsXg
+var UpdateLinkAttributesRequest_DirectoryArn = &sxxaf
+var UpdateLinkAttributesRequest_TypedLinkSpecifier = &sZqLs
+var UpdateLinkAttributesRequest_AttributeUpdates = &s1aa1
+
+var UpdateLinkAttributesResponse = &sc75h
+
+var UpdateObjectAttributesRequest = &suAG5
+var UpdateObjectAttributesRequest_DirectoryArn = &sJFHZ
+var UpdateObjectAttributesRequest_ObjectReference = &sxVKn
+var UpdateObjectAttributesRequest_AttributeUpdates = &swrG7
+
+var UpdateObjectAttributesResponse = &sYB3P
+var UpdateObjectAttributesResponse_ObjectIdentifier = &sHgyO
+
+var UpdateSchemaRequest = &s5QCB
+var UpdateSchemaRequest_SchemaArn = &sTkso
+var UpdateSchemaRequest_Name = &sVimB
+
+var UpdateSchemaResponse = &sG8J3
+var UpdateSchemaResponse_SchemaArn = &sKKNA
+
+var UpdateTypedLinkFacetRequest = &s80CW
+var UpdateTypedLinkFacetRequest_SchemaArn = &sVyhT
+var UpdateTypedLinkFacetRequest_Name = &sh4iY
+var UpdateTypedLinkFacetRequest_AttributeUpdates = &s7JUp
+var UpdateTypedLinkFacetRequest_IdentityAttributeOrder = &sUw0A
+
+var UpdateTypedLinkFacetResponse = &sakW8
+
+var UpgradeAppliedSchemaRequest = &sk0Tm
+var UpgradeAppliedSchemaRequest_PublishedSchemaArn = &s91U4
+var UpgradeAppliedSchemaRequest_DirectoryArn = &si07S
+var UpgradeAppliedSchemaRequest_DryRun = &s2J5f
+
+var UpgradeAppliedSchemaResponse = &sxlpK
+var UpgradeAppliedSchemaResponse_UpgradedSchemaArn = &sEzh6
+var UpgradeAppliedSchemaResponse_DirectoryArn = &skwt4
+
+var UpgradePublishedSchemaRequest = &swRLd
+var UpgradePublishedSchemaRequest_DevelopmentSchemaArn = &snYmC
+var UpgradePublishedSchemaRequest_PublishedSchemaArn = &sHydY
+var UpgradePublishedSchemaRequest_MinorVersion = &sw4bf
+var UpgradePublishedSchemaRequest_DryRun = &sqThL
+
+var UpgradePublishedSchemaResponse = &sKEme
+var UpgradePublishedSchemaResponse_UpgradedSchemaArn = &sNAY0
+
+var AmazonCloudDirectory_20170111 = &smithy.ServiceSchema{Schema: &s5UyZ, Version: "2017-01-11"}

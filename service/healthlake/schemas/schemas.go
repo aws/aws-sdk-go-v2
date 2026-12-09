@@ -7,2527 +7,2140 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateDataTransformationProfile                                   smithy.SchemaExtensions
-	eCreateFHIRDatastore                                               smithy.SchemaExtensions
-	eDeleteDataTransformationProfile                                   smithy.SchemaExtensions
-	eDeleteFHIRDatastore                                               smithy.SchemaExtensions
-	eDescribeDataTransformationJob                                     smithy.SchemaExtensions
-	eDescribeFHIRDatastore                                             smithy.SchemaExtensions
-	eDescribeFHIRExportJob                                             smithy.SchemaExtensions
-	eDescribeFHIRImportJob                                             smithy.SchemaExtensions
-	eGetDataTransformationProfile                                      smithy.SchemaExtensions
-	eListDataTransformationJobs                                        smithy.SchemaExtensions
-	eListDataTransformationProfiles                                    smithy.SchemaExtensions
-	eListDataTransformationProfileVersions                             smithy.SchemaExtensions
-	eListFHIRDatastores                                                smithy.SchemaExtensions
-	eListFHIRExportJobs                                                smithy.SchemaExtensions
-	eListFHIRImportJobs                                                smithy.SchemaExtensions
-	eListTagsForResource                                               smithy.SchemaExtensions
-	ePublishDataTransformationProfile                                  smithy.SchemaExtensions
-	eRestoreFHIRDatastore                                              smithy.SchemaExtensions
-	eStartDataTransformationJob                                        smithy.SchemaExtensions
-	eStartFHIRExportJob                                                smithy.SchemaExtensions
-	eStartFHIRImportJob                                                smithy.SchemaExtensions
-	eTagResource                                                       smithy.SchemaExtensions
-	eUntagResource                                                     smithy.SchemaExtensions
-	eUpdateDataTransformationProfile                                   smithy.SchemaExtensions
-	eUpdateFHIRDatastore                                               smithy.SchemaExtensions
-	eUpdateProfileWithAgent                                            smithy.SchemaExtensions
-	e_HealthLake                                                       smithy.SchemaExtensions
-	eAccessDeniedException                                             smithy.SchemaExtensions
-	eAccessDeniedException_Message                                     smithy.SchemaExtensions
-	eAgentErrorType                                                    smithy.SchemaExtensions
-	eAgentErrorType_InternalServerException                            smithy.SchemaExtensions
-	eAgentErrorType_ResourceNotFoundException                          smithy.SchemaExtensions
-	eAgentErrorType_ValidationException                                smithy.SchemaExtensions
-	eAgentErrorType_AccessDeniedException                              smithy.SchemaExtensions
-	eAgentErrorType_ThrottlingException                                smithy.SchemaExtensions
-	eAgentInputMessage                                                 smithy.SchemaExtensions
-	eAgentInputMessage_Body                                            smithy.SchemaExtensions
-	eAgentInputMessage_Type                                            smithy.SchemaExtensions
-	eAgentInputMessageType                                             smithy.SchemaExtensions
-	eAgentInputMessageType_NORMAL                                      smithy.SchemaExtensions
-	eAgentInputMessageType_USER_CONFIRMATION_RESPONSE                  smithy.SchemaExtensions
-	e_AgentMessageString                                               smithy.SchemaExtensions
-	eAgentOutputMessageStream                                          smithy.SchemaExtensions
-	eAgentOutputMessageStream_TextMessageEvent                         smithy.SchemaExtensions
-	eAgentOutputMessageStream_ProgressEvent                            smithy.SchemaExtensions
-	eAgentOutputMessageStream_HeartbeatEvent                           smithy.SchemaExtensions
-	eAgentOutputMessageStream_ErrorEvent                               smithy.SchemaExtensions
-	eAgentOutputMessageStream_EndOfOutputEvent                         smithy.SchemaExtensions
-	e_AmazonResourceName                                               smithy.SchemaExtensions
-	eAnalyticsConfiguration                                            smithy.SchemaExtensions
-	eAnalyticsConfiguration_Status                                     smithy.SchemaExtensions
-	eAnalyticsStatus                                                   smithy.SchemaExtensions
-	eAnalyticsStatus_ENABLED                                           smithy.SchemaExtensions
-	eAnalyticsStatus_ENABLING                                          smithy.SchemaExtensions
-	eAnalyticsStatus_DISABLED                                          smithy.SchemaExtensions
-	eAnalyticsStatus_DISABLING                                         smithy.SchemaExtensions
-	eAnalyticsStatus_PAUSING                                           smithy.SchemaExtensions
-	eAnalyticsStatus_PAUSED                                            smithy.SchemaExtensions
-	eAuthorizationStrategy                                             smithy.SchemaExtensions
-	eAuthorizationStrategy_SMARTV1                                     smithy.SchemaExtensions
-	eAuthorizationStrategy_SMART_ON_FHIR                               smithy.SchemaExtensions
-	eAuthorizationStrategy_AWS_AUTH                                    smithy.SchemaExtensions
-	eBackupConfiguration                                               smithy.SchemaExtensions
-	eBackupConfiguration_Status                                        smithy.SchemaExtensions
-	eBackupConfiguration_BackupType                                    smithy.SchemaExtensions
-	eBackupConfiguration_RetentionPeriodInDays                         smithy.SchemaExtensions
-	eBackupConfiguration_BackupTagsEnabled                             smithy.SchemaExtensions
-	e_BackupRetentionPeriodInDays                                      smithy.SchemaExtensions
-	eBackupStatus                                                      smithy.SchemaExtensions
-	eBackupStatus_ENABLED                                              smithy.SchemaExtensions
-	eBackupStatus_DISABLED                                             smithy.SchemaExtensions
-	eBackupType                                                        smithy.SchemaExtensions
-	eBackupType_CONTINUOUS                                             smithy.SchemaExtensions
-	e_BoundedLengthString                                              smithy.SchemaExtensions
-	e_BoundedString                                                    smithy.SchemaExtensions
-	e_ChangeDescription                                                smithy.SchemaExtensions
-	e_ClientToken                                                      smithy.SchemaExtensions
-	e_ClientTokenString                                                smithy.SchemaExtensions
-	eCmkType                                                           smithy.SchemaExtensions
-	eCmkType_CM_CMK                                                    smithy.SchemaExtensions
-	eCmkType_AO_CMK                                                    smithy.SchemaExtensions
-	e_ConfigurationMetadata                                            smithy.SchemaExtensions
-	eConflictException                                                 smithy.SchemaExtensions
-	eConflictException_Message                                         smithy.SchemaExtensions
-	eContinuousBackupRestoreConfiguration                              smithy.SchemaExtensions
-	eContinuousBackupRestoreConfiguration_RestorePointTime             smithy.SchemaExtensions
-	e_ConversationIdString                                             smithy.SchemaExtensions
-	eCreateDataTransformationProfileSource                             smithy.SchemaExtensions
-	eCreateDataTransformationProfileSource_StarterProfile              smithy.SchemaExtensions
-	eCreateDataTransformationProfileSource_ExistingVersionedProfileId  smithy.SchemaExtensions
-	eCreateDataTransformationProfileSource_ProfileMapping              smithy.SchemaExtensions
-	eCreateDataTransformationProfileSource_SampleData                  smithy.SchemaExtensions
-	e_DatastoreArn                                                     smithy.SchemaExtensions
-	eDatastoreBackupStatus                                             smithy.SchemaExtensions
-	eDatastoreBackupStatus_Configuration                               smithy.SchemaExtensions
-	eDatastoreBackupStatus_BackupEnabledAt                             smithy.SchemaExtensions
-	eDatastoreBackupStatus_EarliestRestorePoint                        smithy.SchemaExtensions
-	eDatastoreBackupStatus_LatestRestorePoint                          smithy.SchemaExtensions
-	eDatastoreBackupStatus_ScheduledPermanentDeletionTime              smithy.SchemaExtensions
-	eDatastoreFilter                                                   smithy.SchemaExtensions
-	eDatastoreFilter_DatastoreName                                     smithy.SchemaExtensions
-	eDatastoreFilter_DatastoreStatus                                   smithy.SchemaExtensions
-	eDatastoreFilter_CreatedBefore                                     smithy.SchemaExtensions
-	eDatastoreFilter_CreatedAfter                                      smithy.SchemaExtensions
-	e_DatastoreId                                                      smithy.SchemaExtensions
-	e_DatastoreName                                                    smithy.SchemaExtensions
-	eDatastoreProperties                                               smithy.SchemaExtensions
-	eDatastoreProperties_DatastoreId                                   smithy.SchemaExtensions
-	eDatastoreProperties_DatastoreArn                                  smithy.SchemaExtensions
-	eDatastoreProperties_DatastoreName                                 smithy.SchemaExtensions
-	eDatastoreProperties_DatastoreStatus                               smithy.SchemaExtensions
-	eDatastoreProperties_CreatedAt                                     smithy.SchemaExtensions
-	eDatastoreProperties_DatastoreTypeVersion                          smithy.SchemaExtensions
-	eDatastoreProperties_DatastoreEndpoint                             smithy.SchemaExtensions
-	eDatastoreProperties_SseConfiguration                              smithy.SchemaExtensions
-	eDatastoreProperties_PreloadDataConfig                             smithy.SchemaExtensions
-	eDatastoreProperties_IdentityProviderConfiguration                 smithy.SchemaExtensions
-	eDatastoreProperties_ErrorCause                                    smithy.SchemaExtensions
-	eDatastoreProperties_NlpConfiguration                              smithy.SchemaExtensions
-	eDatastoreProperties_AnalyticsConfiguration                        smithy.SchemaExtensions
-	eDatastoreProperties_ProfileConfiguration                          smithy.SchemaExtensions
-	eDatastoreProperties_BackupStatusInfo                              smithy.SchemaExtensions
-	e_DatastorePropertiesList                                          smithy.SchemaExtensions
-	e_DatastorePropertiesList_member                                   smithy.SchemaExtensions
-	eDatastoreStatus                                                   smithy.SchemaExtensions
-	eDatastoreStatus_CREATING                                          smithy.SchemaExtensions
-	eDatastoreStatus_ACTIVE                                            smithy.SchemaExtensions
-	eDatastoreStatus_DELETING                                          smithy.SchemaExtensions
-	eDatastoreStatus_DELETED                                           smithy.SchemaExtensions
-	eDatastoreStatus_CREATE_FAILED                                     smithy.SchemaExtensions
-	eDatastoreStatus_UPDATING                                          smithy.SchemaExtensions
-	eDatastoreStatus_UPDATE_FAILED                                     smithy.SchemaExtensions
-	e_DataTransformationChatOptionsList                                smithy.SchemaExtensions
-	e_DataTransformationChatOptionsList_member                         smithy.SchemaExtensions
-	e_DataTransformationChatOptionString                               smithy.SchemaExtensions
-	e_DataTransformationIamRoleArn                                     smithy.SchemaExtensions
-	e_DataTransformationJobId                                          smithy.SchemaExtensions
-	e_DataTransformationJobName                                        smithy.SchemaExtensions
-	e_DataTransformationNextToken                                      smithy.SchemaExtensions
-	eDataTransformationProfileSummary                                  smithy.SchemaExtensions
-	eDataTransformationProfileSummary_ProfileId                        smithy.SchemaExtensions
-	eDataTransformationProfileSummary_Version                          smithy.SchemaExtensions
-	eDataTransformationProfileSummary_SourceFormat                     smithy.SchemaExtensions
-	eDataTransformationProfileSummary_TargetFormat                     smithy.SchemaExtensions
-	eDataTransformationProfileSummary_ProfileName                      smithy.SchemaExtensions
-	eDataTransformationProfileSummary_ProfileDescription               smithy.SchemaExtensions
-	eDataTransformationProfileSummary_LastUpdatedAt                    smithy.SchemaExtensions
-	e_DataTransformationProfileSummaryList                             smithy.SchemaExtensions
-	e_DataTransformationProfileSummaryList_member                      smithy.SchemaExtensions
-	eDataTransformationProfileVersionSummary                           smithy.SchemaExtensions
-	eDataTransformationProfileVersionSummary_ProfileId                 smithy.SchemaExtensions
-	eDataTransformationProfileVersionSummary_Version                   smithy.SchemaExtensions
-	eDataTransformationProfileVersionSummary_SourceFormat              smithy.SchemaExtensions
-	eDataTransformationProfileVersionSummary_TargetFormat              smithy.SchemaExtensions
-	eDataTransformationProfileVersionSummary_ProfileName               smithy.SchemaExtensions
-	eDataTransformationProfileVersionSummary_ChangeDescription         smithy.SchemaExtensions
-	eDataTransformationProfileVersionSummary_LastUpdatedAt             smithy.SchemaExtensions
-	e_DataTransformationProfileVersionSummaryList                      smithy.SchemaExtensions
-	e_DataTransformationProfileVersionSummaryList_member               smithy.SchemaExtensions
-	eDataTransformationS3Configuration                                 smithy.SchemaExtensions
-	eDataTransformationS3Configuration_S3Uri                           smithy.SchemaExtensions
-	eDataTransformationS3Configuration_KmsKeyId                        smithy.SchemaExtensions
-	e_DataTransformationS3Uri                                          smithy.SchemaExtensions
-	e_DataTransformationTagKey                                         smithy.SchemaExtensions
-	e_DataTransformationTagValue                                       smithy.SchemaExtensions
-	e_DateTime                                                         smithy.SchemaExtensions
-	e_DefaultEnabledBoolean                                            smithy.SchemaExtensions
-	e_DefaultProfiles                                                  smithy.SchemaExtensions
-	e_DefaultProfiles_member                                           smithy.SchemaExtensions
-	e_EncryptionKeyID                                                  smithy.SchemaExtensions
-	eEndOfOutputEvent                                                  smithy.SchemaExtensions
-	eEndOfOutputEvent_FinalResponseMessage                             smithy.SchemaExtensions
-	eEndOfOutputEvent_Options                                          smithy.SchemaExtensions
-	eEndOfOutputEvent_ConversationId                                   smithy.SchemaExtensions
-	eErrorCategory                                                     smithy.SchemaExtensions
-	eErrorCategory_RETRYABLE_ERROR                                     smithy.SchemaExtensions
-	eErrorCategory_NON_RETRYABLE_ERROR                                 smithy.SchemaExtensions
-	eErrorCause                                                        smithy.SchemaExtensions
-	eErrorCause_ErrorMessage                                           smithy.SchemaExtensions
-	eErrorCause_ErrorCategory                                          smithy.SchemaExtensions
-	eErrorEvent                                                        smithy.SchemaExtensions
-	eErrorEvent_Error                                                  smithy.SchemaExtensions
-	eErrorEvent_Message                                                smithy.SchemaExtensions
-	e_ErrorMessage                                                     smithy.SchemaExtensions
-	eExistingVersionedProfileSource                                    smithy.SchemaExtensions
-	eExistingVersionedProfileSource_ProfileId                          smithy.SchemaExtensions
-	eExistingVersionedProfileSource_Version                            smithy.SchemaExtensions
-	eExportJobProperties                                               smithy.SchemaExtensions
-	eExportJobProperties_JobId                                         smithy.SchemaExtensions
-	eExportJobProperties_JobName                                       smithy.SchemaExtensions
-	eExportJobProperties_JobStatus                                     smithy.SchemaExtensions
-	eExportJobProperties_SubmitTime                                    smithy.SchemaExtensions
-	eExportJobProperties_EndTime                                       smithy.SchemaExtensions
-	eExportJobProperties_DatastoreId                                   smithy.SchemaExtensions
-	eExportJobProperties_OutputDataConfig                              smithy.SchemaExtensions
-	eExportJobProperties_DataAccessRoleArn                             smithy.SchemaExtensions
-	eExportJobProperties_Message                                       smithy.SchemaExtensions
-	e_ExportJobPropertiesList                                          smithy.SchemaExtensions
-	e_ExportJobPropertiesList_member                                   smithy.SchemaExtensions
-	eFailedDependencyException                                         smithy.SchemaExtensions
-	eFailedDependencyException_Message                                 smithy.SchemaExtensions
-	eFHIRVersion                                                       smithy.SchemaExtensions
-	eFHIRVersion_R4                                                    smithy.SchemaExtensions
-	e_GenericDouble                                                    smithy.SchemaExtensions
-	e_GenericLong                                                      smithy.SchemaExtensions
-	e_HealthLakeBoolean                                                smithy.SchemaExtensions
-	e_HealthLakeString                                                 smithy.SchemaExtensions
-	e_HealthLakeTimestamp                                              smithy.SchemaExtensions
-	eHeartbeatEvent                                                    smithy.SchemaExtensions
-	e_IamRoleArn                                                       smithy.SchemaExtensions
-	eIdentityProviderConfiguration                                     smithy.SchemaExtensions
-	eIdentityProviderConfiguration_AuthorizationStrategy               smithy.SchemaExtensions
-	eIdentityProviderConfiguration_FineGrainedAuthorizationEnabled     smithy.SchemaExtensions
-	eIdentityProviderConfiguration_Metadata                            smithy.SchemaExtensions
-	eIdentityProviderConfiguration_IdpLambdaArn                        smithy.SchemaExtensions
-	eImportJobProperties                                               smithy.SchemaExtensions
-	eImportJobProperties_JobId                                         smithy.SchemaExtensions
-	eImportJobProperties_JobName                                       smithy.SchemaExtensions
-	eImportJobProperties_JobStatus                                     smithy.SchemaExtensions
-	eImportJobProperties_SubmitTime                                    smithy.SchemaExtensions
-	eImportJobProperties_EndTime                                       smithy.SchemaExtensions
-	eImportJobProperties_DatastoreId                                   smithy.SchemaExtensions
-	eImportJobProperties_InputDataConfig                               smithy.SchemaExtensions
-	eImportJobProperties_JobOutputDataConfig                           smithy.SchemaExtensions
-	eImportJobProperties_JobProgressReport                             smithy.SchemaExtensions
-	eImportJobProperties_DataAccessRoleArn                             smithy.SchemaExtensions
-	eImportJobProperties_Message                                       smithy.SchemaExtensions
-	eImportJobProperties_ValidationLevel                               smithy.SchemaExtensions
-	e_ImportJobPropertiesList                                          smithy.SchemaExtensions
-	e_ImportJobPropertiesList_member                                   smithy.SchemaExtensions
-	eInputDataConfig                                                   smithy.SchemaExtensions
-	eInputDataConfig_S3Uri                                             smithy.SchemaExtensions
-	eInternalServerException                                           smithy.SchemaExtensions
-	eInternalServerException_Message                                   smithy.SchemaExtensions
-	e_JobId                                                            smithy.SchemaExtensions
-	e_JobName                                                          smithy.SchemaExtensions
-	eJobProgressReport                                                 smithy.SchemaExtensions
-	eJobProgressReport_TotalNumberOfScannedFiles                       smithy.SchemaExtensions
-	eJobProgressReport_TotalSizeOfScannedFilesInMB                     smithy.SchemaExtensions
-	eJobProgressReport_TotalNumberOfImportedFiles                      smithy.SchemaExtensions
-	eJobProgressReport_TotalNumberOfResourcesScanned                   smithy.SchemaExtensions
-	eJobProgressReport_TotalNumberOfResourcesImported                  smithy.SchemaExtensions
-	eJobProgressReport_TotalNumberOfResourcesWithCustomerError         smithy.SchemaExtensions
-	eJobProgressReport_TotalNumberOfFilesReadWithCustomerError         smithy.SchemaExtensions
-	eJobProgressReport_TotalNumberOfScannedNonFhirFiles                smithy.SchemaExtensions
-	eJobProgressReport_TotalSizeOfScannedNonFhirFilesInMB              smithy.SchemaExtensions
-	eJobProgressReport_TotalNumberOfImportedNonFhirFiles               smithy.SchemaExtensions
-	eJobProgressReport_TotalNumberOfNonFhirResourcesScanned            smithy.SchemaExtensions
-	eJobProgressReport_TotalNumberOfNonFhirResourcesImported           smithy.SchemaExtensions
-	eJobProgressReport_TotalNumberOfNonFhirResourcesWithCustomerError  smithy.SchemaExtensions
-	eJobProgressReport_TotalNumberOfNonFhirFilesReadWithCustomerError  smithy.SchemaExtensions
-	eJobProgressReport_Throughput                                      smithy.SchemaExtensions
-	eJobProgressReport_TotalFilesConverted                             smithy.SchemaExtensions
-	eJobProgressReport_TotalResourcesGenerated                         smithy.SchemaExtensions
-	eJobStatus                                                         smithy.SchemaExtensions
-	eJobStatus_SUBMITTED                                               smithy.SchemaExtensions
-	eJobStatus_QUEUED                                                  smithy.SchemaExtensions
-	eJobStatus_IN_PROGRESS                                             smithy.SchemaExtensions
-	eJobStatus_COMPLETED_WITH_ERRORS                                   smithy.SchemaExtensions
-	eJobStatus_COMPLETED                                               smithy.SchemaExtensions
-	eJobStatus_FAILED                                                  smithy.SchemaExtensions
-	eJobStatus_CANCEL_SUBMITTED                                        smithy.SchemaExtensions
-	eJobStatus_CANCEL_IN_PROGRESS                                      smithy.SchemaExtensions
-	eJobStatus_CANCEL_COMPLETED                                        smithy.SchemaExtensions
-	eJobStatus_CANCEL_FAILED                                           smithy.SchemaExtensions
-	eKmsEncryptionConfig                                               smithy.SchemaExtensions
-	eKmsEncryptionConfig_CmkType                                       smithy.SchemaExtensions
-	eKmsEncryptionConfig_KmsKeyId                                      smithy.SchemaExtensions
-	e_KmsKeyId                                                         smithy.SchemaExtensions
-	e_LambdaArn                                                        smithy.SchemaExtensions
-	e_MaxResults                                                       smithy.SchemaExtensions
-	e_MaxResultsInteger                                                smithy.SchemaExtensions
-	e_Message                                                          smithy.SchemaExtensions
-	e_NextToken                                                        smithy.SchemaExtensions
-	eNlpConfiguration                                                  smithy.SchemaExtensions
-	eNlpConfiguration_Status                                           smithy.SchemaExtensions
-	eNlpStatus                                                         smithy.SchemaExtensions
-	eNlpStatus_ENABLED                                                 smithy.SchemaExtensions
-	eNlpStatus_ENABLING                                                smithy.SchemaExtensions
-	eNlpStatus_DISABLED                                                smithy.SchemaExtensions
-	eNlpStatus_DISABLING                                               smithy.SchemaExtensions
-	eOutputDataConfig                                                  smithy.SchemaExtensions
-	eOutputDataConfig_S3Configuration                                  smithy.SchemaExtensions
-	ePreloadDataConfig                                                 smithy.SchemaExtensions
-	ePreloadDataConfig_PreloadDataType                                 smithy.SchemaExtensions
-	ePreloadDataType                                                   smithy.SchemaExtensions
-	ePreloadDataType_SYNTHEA                                           smithy.SchemaExtensions
-	eProfileConfiguration                                              smithy.SchemaExtensions
-	eProfileConfiguration_DefaultProfiles                              smithy.SchemaExtensions
-	e_ProfileDescription                                               smithy.SchemaExtensions
-	e_ProfileIdString                                                  smithy.SchemaExtensions
-	e_ProfileMapping                                                   smithy.SchemaExtensions
-	e_ProfileMapping_key                                               smithy.SchemaExtensions
-	e_ProfileMapping_value                                             smithy.SchemaExtensions
-	e_ProfileMappingKey                                                smithy.SchemaExtensions
-	eProfileMappingSource                                              smithy.SchemaExtensions
-	eProfileMappingSource_ProfileMapping                               smithy.SchemaExtensions
-	e_ProfileMappingValue                                              smithy.SchemaExtensions
-	e_ProfileNameString                                                smithy.SchemaExtensions
-	e_ProfileVersion                                                   smithy.SchemaExtensions
-	eProgressEvent                                                     smithy.SchemaExtensions
-	eProgressEvent_Message                                             smithy.SchemaExtensions
-	eResourceNotFoundException                                         smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                 smithy.SchemaExtensions
-	eRestoreConfiguration                                              smithy.SchemaExtensions
-	eRestoreConfiguration_ContinuousBackupRestoreConfiguration         smithy.SchemaExtensions
-	eS3Configuration                                                   smithy.SchemaExtensions
-	eS3Configuration_S3Uri                                             smithy.SchemaExtensions
-	eS3Configuration_KmsKeyId                                          smithy.SchemaExtensions
-	e_S3Uri                                                            smithy.SchemaExtensions
-	e_SampleDataS3Uri                                                  smithy.SchemaExtensions
-	eSampleDataSource                                                  smithy.SchemaExtensions
-	eSampleDataSource_S3Uri                                            smithy.SchemaExtensions
-	eServiceQuotaExceededException                                     smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                             smithy.SchemaExtensions
-	eSourceFormat                                                      smithy.SchemaExtensions
-	eSourceFormat_CCDA                                                 smithy.SchemaExtensions
-	eSourceFormat_CSV                                                  smithy.SchemaExtensions
-	eSseConfiguration                                                  smithy.SchemaExtensions
-	eSseConfiguration_KmsEncryptionConfig                              smithy.SchemaExtensions
-	eStarterProfileSource                                              smithy.SchemaExtensions
-	eStarterProfileSource_StarterProfileName                           smithy.SchemaExtensions
-	e_StringMap                                                        smithy.SchemaExtensions
-	e_StringMap_key                                                    smithy.SchemaExtensions
-	e_StringMap_value                                                  smithy.SchemaExtensions
-	eTag                                                               smithy.SchemaExtensions
-	eTag_Key                                                           smithy.SchemaExtensions
-	eTag_Value                                                         smithy.SchemaExtensions
-	e_TagKey                                                           smithy.SchemaExtensions
-	e_TagKeyList                                                       smithy.SchemaExtensions
-	e_TagKeyList_member                                                smithy.SchemaExtensions
-	e_TagList                                                          smithy.SchemaExtensions
-	e_TagList_member                                                   smithy.SchemaExtensions
-	e_TagMap                                                           smithy.SchemaExtensions
-	e_TagMap_key                                                       smithy.SchemaExtensions
-	e_TagMap_value                                                     smithy.SchemaExtensions
-	e_TagValue                                                         smithy.SchemaExtensions
-	eTargetFormat                                                      smithy.SchemaExtensions
-	eTargetFormat_FHIR_R4                                              smithy.SchemaExtensions
-	eTextMessageEvent                                                  smithy.SchemaExtensions
-	eTextMessageEvent_Message                                          smithy.SchemaExtensions
-	eThrottlingException                                               smithy.SchemaExtensions
-	eThrottlingException_Message                                       smithy.SchemaExtensions
-	eTransformationInputDataConfig                                     smithy.SchemaExtensions
-	eTransformationInputDataConfig_S3Uri                               smithy.SchemaExtensions
-	eTransformationInputDataConfig_SourceFormat                        smithy.SchemaExtensions
-	eTransformationJobProgressReport                                   smithy.SchemaExtensions
-	eTransformationJobProgressReport_TotalFilesScanned                 smithy.SchemaExtensions
-	eTransformationJobProgressReport_TotalFilesConverted               smithy.SchemaExtensions
-	eTransformationJobProgressReport_TotalFilesFailed                  smithy.SchemaExtensions
-	eTransformationJobProgressReport_TotalResourcesGenerated           smithy.SchemaExtensions
-	eTransformationJobProperties                                       smithy.SchemaExtensions
-	eTransformationJobProperties_JobId                                 smithy.SchemaExtensions
-	eTransformationJobProperties_JobStatus                             smithy.SchemaExtensions
-	eTransformationJobProperties_InputDataConfig                       smithy.SchemaExtensions
-	eTransformationJobProperties_OutputDataConfig                      smithy.SchemaExtensions
-	eTransformationJobProperties_DataAccessRoleArn                     smithy.SchemaExtensions
-	eTransformationJobProperties_SubmitTime                            smithy.SchemaExtensions
-	eTransformationJobProperties_JobName                               smithy.SchemaExtensions
-	eTransformationJobProperties_ProfileId                             smithy.SchemaExtensions
-	eTransformationJobProperties_ProfileName                           smithy.SchemaExtensions
-	eTransformationJobProperties_ProfileVersion                        smithy.SchemaExtensions
-	eTransformationJobProperties_EndTime                               smithy.SchemaExtensions
-	eTransformationJobProperties_DriftDetectionEnabled                 smithy.SchemaExtensions
-	eTransformationJobProperties_ProvenanceEnabled                     smithy.SchemaExtensions
-	eTransformationJobProperties_Message                               smithy.SchemaExtensions
-	eTransformationJobProperties_JobProgressReport                     smithy.SchemaExtensions
-	eTransformationJobStatus                                           smithy.SchemaExtensions
-	eTransformationJobStatus_SUBMITTED                                 smithy.SchemaExtensions
-	eTransformationJobStatus_QUEUED                                    smithy.SchemaExtensions
-	eTransformationJobStatus_IN_PROGRESS                               smithy.SchemaExtensions
-	eTransformationJobStatus_COMPLETED                                 smithy.SchemaExtensions
-	eTransformationJobStatus_COMPLETED_WITH_ERRORS                     smithy.SchemaExtensions
-	eTransformationJobStatus_FAILED                                    smithy.SchemaExtensions
-	eTransformationJobSummary                                          smithy.SchemaExtensions
-	eTransformationJobSummary_JobId                                    smithy.SchemaExtensions
-	eTransformationJobSummary_JobStatus                                smithy.SchemaExtensions
-	eTransformationJobSummary_SubmitTime                               smithy.SchemaExtensions
-	eTransformationJobSummary_JobName                                  smithy.SchemaExtensions
-	eTransformationJobSummary_EndTime                                  smithy.SchemaExtensions
-	eTransformationJobSummary_SourceFormat                             smithy.SchemaExtensions
-	e_TransformationJobSummaryList                                     smithy.SchemaExtensions
-	e_TransformationJobSummaryList_member                              smithy.SchemaExtensions
-	eTransformationOutputDataConfig                                    smithy.SchemaExtensions
-	eTransformationOutputDataConfig_S3Configuration                    smithy.SchemaExtensions
-	eValidationException                                               smithy.SchemaExtensions
-	eValidationException_Message                                       smithy.SchemaExtensions
-	eValidationLevel                                                   smithy.SchemaExtensions
-	eValidationLevel_STRICT                                            smithy.SchemaExtensions
-	eValidationLevel_STRUCTURE_ONLY                                    smithy.SchemaExtensions
-	eValidationLevel_MINIMAL                                           smithy.SchemaExtensions
-	eCreateDataTransformationProfileRequest                            smithy.SchemaExtensions
-	eCreateDataTransformationProfileRequest_SourceFormat               smithy.SchemaExtensions
-	eCreateDataTransformationProfileRequest_Source                     smithy.SchemaExtensions
-	eCreateDataTransformationProfileRequest_KmsKeyId                   smithy.SchemaExtensions
-	eCreateDataTransformationProfileRequest_ProfileDescription         smithy.SchemaExtensions
-	eCreateDataTransformationProfileRequest_ProfileName                smithy.SchemaExtensions
-	eCreateDataTransformationProfileRequest_Tags                       smithy.SchemaExtensions
-	eCreateDataTransformationProfileRequest_ClientToken                smithy.SchemaExtensions
-	eCreateDataTransformationProfileResponse                           smithy.SchemaExtensions
-	eCreateDataTransformationProfileResponse_ProfileId                 smithy.SchemaExtensions
-	eCreateDataTransformationProfileResponse_Version                   smithy.SchemaExtensions
-	eCreateDataTransformationProfileResponse_SourceFormat              smithy.SchemaExtensions
-	eCreateDataTransformationProfileResponse_TargetFormat              smithy.SchemaExtensions
-	eCreateDataTransformationProfileResponse_ProfileName               smithy.SchemaExtensions
-	eCreateDataTransformationProfileResponse_LastUpdatedAt             smithy.SchemaExtensions
-	eCreateFHIRDatastoreRequest                                        smithy.SchemaExtensions
-	eCreateFHIRDatastoreRequest_DatastoreName                          smithy.SchemaExtensions
-	eCreateFHIRDatastoreRequest_DatastoreTypeVersion                   smithy.SchemaExtensions
-	eCreateFHIRDatastoreRequest_SseConfiguration                       smithy.SchemaExtensions
-	eCreateFHIRDatastoreRequest_PreloadDataConfig                      smithy.SchemaExtensions
-	eCreateFHIRDatastoreRequest_ClientToken                            smithy.SchemaExtensions
-	eCreateFHIRDatastoreRequest_Tags                                   smithy.SchemaExtensions
-	eCreateFHIRDatastoreRequest_IdentityProviderConfiguration          smithy.SchemaExtensions
-	eCreateFHIRDatastoreRequest_AnalyticsConfiguration                 smithy.SchemaExtensions
-	eCreateFHIRDatastoreRequest_NlpConfiguration                       smithy.SchemaExtensions
-	eCreateFHIRDatastoreRequest_ProfileConfiguration                   smithy.SchemaExtensions
-	eCreateFHIRDatastoreRequest_BackupConfiguration                    smithy.SchemaExtensions
-	eCreateFHIRDatastoreResponse                                       smithy.SchemaExtensions
-	eCreateFHIRDatastoreResponse_DatastoreId                           smithy.SchemaExtensions
-	eCreateFHIRDatastoreResponse_DatastoreArn                          smithy.SchemaExtensions
-	eCreateFHIRDatastoreResponse_DatastoreStatus                       smithy.SchemaExtensions
-	eCreateFHIRDatastoreResponse_DatastoreEndpoint                     smithy.SchemaExtensions
-	eDeleteDataTransformationProfileRequest                            smithy.SchemaExtensions
-	eDeleteDataTransformationProfileRequest_ProfileId                  smithy.SchemaExtensions
-	eDeleteDataTransformationProfileResponse                           smithy.SchemaExtensions
-	eDeleteDataTransformationProfileResponse_ProfileId                 smithy.SchemaExtensions
-	eDeleteDataTransformationProfileResponse_ProfileName               smithy.SchemaExtensions
-	eDeleteDataTransformationProfileResponse_DeletionTime              smithy.SchemaExtensions
-	eDeleteFHIRDatastoreRequest                                        smithy.SchemaExtensions
-	eDeleteFHIRDatastoreRequest_DatastoreId                            smithy.SchemaExtensions
-	eDeleteFHIRDatastoreResponse                                       smithy.SchemaExtensions
-	eDeleteFHIRDatastoreResponse_DatastoreId                           smithy.SchemaExtensions
-	eDeleteFHIRDatastoreResponse_DatastoreArn                          smithy.SchemaExtensions
-	eDeleteFHIRDatastoreResponse_DatastoreStatus                       smithy.SchemaExtensions
-	eDeleteFHIRDatastoreResponse_DatastoreEndpoint                     smithy.SchemaExtensions
-	eDescribeDataTransformationJobRequest                              smithy.SchemaExtensions
-	eDescribeDataTransformationJobRequest_JobId                        smithy.SchemaExtensions
-	eDescribeDataTransformationJobResponse                             smithy.SchemaExtensions
-	eDescribeDataTransformationJobResponse_TransformationJobProperties smithy.SchemaExtensions
-	eDescribeFHIRDatastoreRequest                                      smithy.SchemaExtensions
-	eDescribeFHIRDatastoreRequest_DatastoreId                          smithy.SchemaExtensions
-	eDescribeFHIRDatastoreResponse                                     smithy.SchemaExtensions
-	eDescribeFHIRDatastoreResponse_DatastoreProperties                 smithy.SchemaExtensions
-	eDescribeFHIRExportJobRequest                                      smithy.SchemaExtensions
-	eDescribeFHIRExportJobRequest_DatastoreId                          smithy.SchemaExtensions
-	eDescribeFHIRExportJobRequest_JobId                                smithy.SchemaExtensions
-	eDescribeFHIRExportJobResponse                                     smithy.SchemaExtensions
-	eDescribeFHIRExportJobResponse_ExportJobProperties                 smithy.SchemaExtensions
-	eDescribeFHIRImportJobRequest                                      smithy.SchemaExtensions
-	eDescribeFHIRImportJobRequest_DatastoreId                          smithy.SchemaExtensions
-	eDescribeFHIRImportJobRequest_JobId                                smithy.SchemaExtensions
-	eDescribeFHIRImportJobResponse                                     smithy.SchemaExtensions
-	eDescribeFHIRImportJobResponse_ImportJobProperties                 smithy.SchemaExtensions
-	eGetDataTransformationProfileRequest                               smithy.SchemaExtensions
-	eGetDataTransformationProfileRequest_ProfileId                     smithy.SchemaExtensions
-	eGetDataTransformationProfileRequest_ProfileVersion                smithy.SchemaExtensions
-	eGetDataTransformationProfileResponse                              smithy.SchemaExtensions
-	eGetDataTransformationProfileResponse_ProfileId                    smithy.SchemaExtensions
-	eGetDataTransformationProfileResponse_Version                      smithy.SchemaExtensions
-	eGetDataTransformationProfileResponse_SourceFormat                 smithy.SchemaExtensions
-	eGetDataTransformationProfileResponse_TargetFormat                 smithy.SchemaExtensions
-	eGetDataTransformationProfileResponse_ProfileMapping               smithy.SchemaExtensions
-	eGetDataTransformationProfileResponse_ProfileName                  smithy.SchemaExtensions
-	eGetDataTransformationProfileResponse_ProfileDescription           smithy.SchemaExtensions
-	eGetDataTransformationProfileResponse_ChangeDescription            smithy.SchemaExtensions
-	eGetDataTransformationProfileResponse_LastUpdatedAt                smithy.SchemaExtensions
-	eListDataTransformationJobsRequest                                 smithy.SchemaExtensions
-	eListDataTransformationJobsRequest_MaxResults                      smithy.SchemaExtensions
-	eListDataTransformationJobsRequest_NextToken                       smithy.SchemaExtensions
-	eListDataTransformationJobsRequest_JobStatus                       smithy.SchemaExtensions
-	eListDataTransformationJobsRequest_JobName                         smithy.SchemaExtensions
-	eListDataTransformationJobsRequest_SubmittedAfter                  smithy.SchemaExtensions
-	eListDataTransformationJobsRequest_SubmittedBefore                 smithy.SchemaExtensions
-	eListDataTransformationJobsResponse                                smithy.SchemaExtensions
-	eListDataTransformationJobsResponse_Items                          smithy.SchemaExtensions
-	eListDataTransformationJobsResponse_NextToken                      smithy.SchemaExtensions
-	eListDataTransformationProfilesRequest                             smithy.SchemaExtensions
-	eListDataTransformationProfilesRequest_SourceFormat                smithy.SchemaExtensions
-	eListDataTransformationProfilesRequest_MaxResults                  smithy.SchemaExtensions
-	eListDataTransformationProfilesRequest_NextToken                   smithy.SchemaExtensions
-	eListDataTransformationProfilesResponse                            smithy.SchemaExtensions
-	eListDataTransformationProfilesResponse_Items                      smithy.SchemaExtensions
-	eListDataTransformationProfilesResponse_NextToken                  smithy.SchemaExtensions
-	eListDataTransformationProfileVersionsRequest                      smithy.SchemaExtensions
-	eListDataTransformationProfileVersionsRequest_ProfileId            smithy.SchemaExtensions
-	eListDataTransformationProfileVersionsRequest_MaxResults           smithy.SchemaExtensions
-	eListDataTransformationProfileVersionsRequest_NextToken            smithy.SchemaExtensions
-	eListDataTransformationProfileVersionsResponse                     smithy.SchemaExtensions
-	eListDataTransformationProfileVersionsResponse_Items               smithy.SchemaExtensions
-	eListDataTransformationProfileVersionsResponse_NextToken           smithy.SchemaExtensions
-	eListFHIRDatastoresRequest                                         smithy.SchemaExtensions
-	eListFHIRDatastoresRequest_Filter                                  smithy.SchemaExtensions
-	eListFHIRDatastoresRequest_NextToken                               smithy.SchemaExtensions
-	eListFHIRDatastoresRequest_MaxResults                              smithy.SchemaExtensions
-	eListFHIRDatastoresResponse                                        smithy.SchemaExtensions
-	eListFHIRDatastoresResponse_DatastorePropertiesList                smithy.SchemaExtensions
-	eListFHIRDatastoresResponse_NextToken                              smithy.SchemaExtensions
-	eListFHIRExportJobsRequest                                         smithy.SchemaExtensions
-	eListFHIRExportJobsRequest_DatastoreId                             smithy.SchemaExtensions
-	eListFHIRExportJobsRequest_NextToken                               smithy.SchemaExtensions
-	eListFHIRExportJobsRequest_MaxResults                              smithy.SchemaExtensions
-	eListFHIRExportJobsRequest_JobName                                 smithy.SchemaExtensions
-	eListFHIRExportJobsRequest_JobStatus                               smithy.SchemaExtensions
-	eListFHIRExportJobsRequest_SubmittedBefore                         smithy.SchemaExtensions
-	eListFHIRExportJobsRequest_SubmittedAfter                          smithy.SchemaExtensions
-	eListFHIRExportJobsResponse                                        smithy.SchemaExtensions
-	eListFHIRExportJobsResponse_ExportJobPropertiesList                smithy.SchemaExtensions
-	eListFHIRExportJobsResponse_NextToken                              smithy.SchemaExtensions
-	eListFHIRImportJobsRequest                                         smithy.SchemaExtensions
-	eListFHIRImportJobsRequest_DatastoreId                             smithy.SchemaExtensions
-	eListFHIRImportJobsRequest_NextToken                               smithy.SchemaExtensions
-	eListFHIRImportJobsRequest_MaxResults                              smithy.SchemaExtensions
-	eListFHIRImportJobsRequest_JobName                                 smithy.SchemaExtensions
-	eListFHIRImportJobsRequest_JobStatus                               smithy.SchemaExtensions
-	eListFHIRImportJobsRequest_SubmittedBefore                         smithy.SchemaExtensions
-	eListFHIRImportJobsRequest_SubmittedAfter                          smithy.SchemaExtensions
-	eListFHIRImportJobsResponse                                        smithy.SchemaExtensions
-	eListFHIRImportJobsResponse_ImportJobPropertiesList                smithy.SchemaExtensions
-	eListFHIRImportJobsResponse_NextToken                              smithy.SchemaExtensions
-	eListTagsForResourceRequest                                        smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceARN                            smithy.SchemaExtensions
-	eListTagsForResourceResponse                                       smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                  smithy.SchemaExtensions
-	ePublishDataTransformationProfileRequest                           smithy.SchemaExtensions
-	ePublishDataTransformationProfileRequest_ProfileId                 smithy.SchemaExtensions
-	ePublishDataTransformationProfileRequest_SourceFormat              smithy.SchemaExtensions
-	ePublishDataTransformationProfileRequest_FromExistingVersion       smithy.SchemaExtensions
-	ePublishDataTransformationProfileRequest_ChangeDescription         smithy.SchemaExtensions
-	ePublishDataTransformationProfileResponse                          smithy.SchemaExtensions
-	ePublishDataTransformationProfileResponse_ProfileId                smithy.SchemaExtensions
-	ePublishDataTransformationProfileResponse_Version                  smithy.SchemaExtensions
-	ePublishDataTransformationProfileResponse_SourceFormat             smithy.SchemaExtensions
-	ePublishDataTransformationProfileResponse_TargetFormat             smithy.SchemaExtensions
-	ePublishDataTransformationProfileResponse_ProfileName              smithy.SchemaExtensions
-	ePublishDataTransformationProfileResponse_LastUpdatedAt            smithy.SchemaExtensions
-	eRestoreFHIRDatastoreRequest                                       smithy.SchemaExtensions
-	eRestoreFHIRDatastoreRequest_SourceDatastoreId                     smithy.SchemaExtensions
-	eRestoreFHIRDatastoreRequest_RestoreConfiguration                  smithy.SchemaExtensions
-	eRestoreFHIRDatastoreRequest_DatastoreName                         smithy.SchemaExtensions
-	eRestoreFHIRDatastoreRequest_SseConfiguration                      smithy.SchemaExtensions
-	eRestoreFHIRDatastoreRequest_ClientToken                           smithy.SchemaExtensions
-	eRestoreFHIRDatastoreRequest_Tags                                  smithy.SchemaExtensions
-	eRestoreFHIRDatastoreRequest_IdentityProviderConfiguration         smithy.SchemaExtensions
-	eRestoreFHIRDatastoreRequest_AnalyticsConfiguration                smithy.SchemaExtensions
-	eRestoreFHIRDatastoreRequest_NlpConfiguration                      smithy.SchemaExtensions
-	eRestoreFHIRDatastoreRequest_ProfileConfiguration                  smithy.SchemaExtensions
-	eRestoreFHIRDatastoreResponse                                      smithy.SchemaExtensions
-	eRestoreFHIRDatastoreResponse_DatastoreId                          smithy.SchemaExtensions
-	eRestoreFHIRDatastoreResponse_DatastoreArn                         smithy.SchemaExtensions
-	eRestoreFHIRDatastoreResponse_DatastoreStatus                      smithy.SchemaExtensions
-	eRestoreFHIRDatastoreResponse_DatastoreEndpoint                    smithy.SchemaExtensions
-	eStartDataTransformationJobRequest                                 smithy.SchemaExtensions
-	eStartDataTransformationJobRequest_InputDataConfig                 smithy.SchemaExtensions
-	eStartDataTransformationJobRequest_OutputDataConfig                smithy.SchemaExtensions
-	eStartDataTransformationJobRequest_DataAccessRoleArn               smithy.SchemaExtensions
-	eStartDataTransformationJobRequest_ClientToken                     smithy.SchemaExtensions
-	eStartDataTransformationJobRequest_JobName                         smithy.SchemaExtensions
-	eStartDataTransformationJobRequest_ProfileId                       smithy.SchemaExtensions
-	eStartDataTransformationJobRequest_DriftDetectionEnabled           smithy.SchemaExtensions
-	eStartDataTransformationJobRequest_ProvenanceEnabled               smithy.SchemaExtensions
-	eStartDataTransformationJobResponse                                smithy.SchemaExtensions
-	eStartDataTransformationJobResponse_JobId                          smithy.SchemaExtensions
-	eStartDataTransformationJobResponse_JobStatus                      smithy.SchemaExtensions
-	eStartFHIRExportJobRequest                                         smithy.SchemaExtensions
-	eStartFHIRExportJobRequest_JobName                                 smithy.SchemaExtensions
-	eStartFHIRExportJobRequest_OutputDataConfig                        smithy.SchemaExtensions
-	eStartFHIRExportJobRequest_DatastoreId                             smithy.SchemaExtensions
-	eStartFHIRExportJobRequest_DataAccessRoleArn                       smithy.SchemaExtensions
-	eStartFHIRExportJobRequest_ClientToken                             smithy.SchemaExtensions
-	eStartFHIRExportJobResponse                                        smithy.SchemaExtensions
-	eStartFHIRExportJobResponse_JobId                                  smithy.SchemaExtensions
-	eStartFHIRExportJobResponse_JobStatus                              smithy.SchemaExtensions
-	eStartFHIRExportJobResponse_DatastoreId                            smithy.SchemaExtensions
-	eStartFHIRImportJobRequest                                         smithy.SchemaExtensions
-	eStartFHIRImportJobRequest_JobName                                 smithy.SchemaExtensions
-	eStartFHIRImportJobRequest_InputDataConfig                         smithy.SchemaExtensions
-	eStartFHIRImportJobRequest_JobOutputDataConfig                     smithy.SchemaExtensions
-	eStartFHIRImportJobRequest_DatastoreId                             smithy.SchemaExtensions
-	eStartFHIRImportJobRequest_DataAccessRoleArn                       smithy.SchemaExtensions
-	eStartFHIRImportJobRequest_ClientToken                             smithy.SchemaExtensions
-	eStartFHIRImportJobRequest_ValidationLevel                         smithy.SchemaExtensions
-	eStartFHIRImportJobRequest_ProfileId                               smithy.SchemaExtensions
-	eStartFHIRImportJobRequest_InputFormat                             smithy.SchemaExtensions
-	eStartFHIRImportJobRequest_DriftDetectionEnabled                   smithy.SchemaExtensions
-	eStartFHIRImportJobRequest_ProvenanceEnabled                       smithy.SchemaExtensions
-	eStartFHIRImportJobResponse                                        smithy.SchemaExtensions
-	eStartFHIRImportJobResponse_JobId                                  smithy.SchemaExtensions
-	eStartFHIRImportJobResponse_JobStatus                              smithy.SchemaExtensions
-	eStartFHIRImportJobResponse_DatastoreId                            smithy.SchemaExtensions
-	eTagResourceRequest                                                smithy.SchemaExtensions
-	eTagResourceRequest_ResourceARN                                    smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                           smithy.SchemaExtensions
-	eTagResourceResponse                                               smithy.SchemaExtensions
-	eUntagResourceRequest                                              smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceARN                                  smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                      smithy.SchemaExtensions
-	eUntagResourceResponse                                             smithy.SchemaExtensions
-	eUpdateDataTransformationProfileRequest                            smithy.SchemaExtensions
-	eUpdateDataTransformationProfileRequest_ProfileId                  smithy.SchemaExtensions
-	eUpdateDataTransformationProfileRequest_ProfileMapping             smithy.SchemaExtensions
-	eUpdateDataTransformationProfileRequest_ChangeDescription          smithy.SchemaExtensions
-	eUpdateDataTransformationProfileResponse                           smithy.SchemaExtensions
-	eUpdateDataTransformationProfileResponse_ProfileId                 smithy.SchemaExtensions
-	eUpdateDataTransformationProfileResponse_SourceFormat              smithy.SchemaExtensions
-	eUpdateDataTransformationProfileResponse_TargetFormat              smithy.SchemaExtensions
-	eUpdateDataTransformationProfileResponse_ProfileName               smithy.SchemaExtensions
-	eUpdateDataTransformationProfileResponse_LastUpdatedAt             smithy.SchemaExtensions
-	eUpdateFHIRDatastoreRequest                                        smithy.SchemaExtensions
-	eUpdateFHIRDatastoreRequest_DatastoreId                            smithy.SchemaExtensions
-	eUpdateFHIRDatastoreRequest_DatastoreName                          smithy.SchemaExtensions
-	eUpdateFHIRDatastoreRequest_AnalyticsConfiguration                 smithy.SchemaExtensions
-	eUpdateFHIRDatastoreRequest_NlpConfiguration                       smithy.SchemaExtensions
-	eUpdateFHIRDatastoreRequest_ProfileConfiguration                   smithy.SchemaExtensions
-	eUpdateFHIRDatastoreRequest_IdentityProviderConfiguration          smithy.SchemaExtensions
-	eUpdateFHIRDatastoreRequest_BackupConfiguration                    smithy.SchemaExtensions
-	eUpdateFHIRDatastoreResponse                                       smithy.SchemaExtensions
-	eUpdateFHIRDatastoreResponse_DatastoreProperties                   smithy.SchemaExtensions
-	eUpdateProfileWithAgentRequest                                     smithy.SchemaExtensions
-	eUpdateProfileWithAgentRequest_ProfileId                           smithy.SchemaExtensions
-	eUpdateProfileWithAgentRequest_InputMessage                        smithy.SchemaExtensions
-	eUpdateProfileWithAgentRequest_ConversationId                      smithy.SchemaExtensions
-	eUpdateProfileWithAgentResponse                                    smithy.SchemaExtensions
-	eUpdateProfileWithAgentResponse_AgentResponse                      smithy.SchemaExtensions
+const ns = "com.amazonaws.healthlake"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateDataTransformationProfile               = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "CreateDataTransformationProfile"}
-	iCreateFHIRDatastore                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "CreateFHIRDatastore"}
-	iDeleteDataTransformationProfile               = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DeleteDataTransformationProfile"}
-	iDeleteFHIRDatastore                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DeleteFHIRDatastore"}
-	iDescribeDataTransformationJob                 = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DescribeDataTransformationJob"}
-	iDescribeFHIRDatastore                         = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DescribeFHIRDatastore"}
-	iDescribeFHIRExportJob                         = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DescribeFHIRExportJob"}
-	iDescribeFHIRImportJob                         = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DescribeFHIRImportJob"}
-	iGetDataTransformationProfile                  = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "GetDataTransformationProfile"}
-	iListDataTransformationJobs                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListDataTransformationJobs"}
-	iListDataTransformationProfiles                = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListDataTransformationProfiles"}
-	iListDataTransformationProfileVersions         = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListDataTransformationProfileVersions"}
-	iListFHIRDatastores                            = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListFHIRDatastores"}
-	iListFHIRExportJobs                            = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListFHIRExportJobs"}
-	iListFHIRImportJobs                            = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListFHIRImportJobs"}
-	iListTagsForResource                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListTagsForResource"}
-	iPublishDataTransformationProfile              = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "PublishDataTransformationProfile"}
-	iRestoreFHIRDatastore                          = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "RestoreFHIRDatastore"}
-	iStartDataTransformationJob                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "StartDataTransformationJob"}
-	iStartFHIRExportJob                            = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "StartFHIRExportJob"}
-	iStartFHIRImportJob                            = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "StartFHIRImportJob"}
-	iTagResource                                   = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TagResource"}
-	iUntagResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "UntagResource"}
-	iUpdateDataTransformationProfile               = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "UpdateDataTransformationProfile"}
-	iUpdateFHIRDatastore                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "UpdateFHIRDatastore"}
-	iUpdateProfileWithAgent                        = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "UpdateProfileWithAgent"}
-	i_HealthLake                                   = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "HealthLake"}
-	iAccessDeniedException                         = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "AccessDeniedException"}
-	iAgentErrorType                                = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "AgentErrorType"}
-	iAgentInputMessage                             = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "AgentInputMessage"}
-	iAgentInputMessageType                         = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "AgentInputMessageType"}
-	i_AgentMessageString                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "AgentMessageString"}
-	iAgentOutputMessageStream                      = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "AgentOutputMessageStream"}
-	i_AmazonResourceName                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "AmazonResourceName"}
-	iAnalyticsConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "AnalyticsConfiguration"}
-	iAnalyticsStatus                               = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "AnalyticsStatus"}
-	iAuthorizationStrategy                         = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "AuthorizationStrategy"}
-	iBackupConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "BackupConfiguration"}
-	i_BackupRetentionPeriodInDays                  = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "BackupRetentionPeriodInDays"}
-	iBackupStatus                                  = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "BackupStatus"}
-	iBackupType                                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "BackupType"}
-	i_BoundedLengthString                          = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "BoundedLengthString"}
-	i_BoundedString                                = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "BoundedString"}
-	i_ChangeDescription                            = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ChangeDescription"}
-	i_ClientToken                                  = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ClientToken"}
-	i_ClientTokenString                            = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ClientTokenString"}
-	iCmkType                                       = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "CmkType"}
-	i_ConfigurationMetadata                        = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ConfigurationMetadata"}
-	iConflictException                             = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ConflictException"}
-	iContinuousBackupRestoreConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ContinuousBackupRestoreConfiguration"}
-	i_ConversationIdString                         = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ConversationIdString"}
-	iCreateDataTransformationProfileSource         = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "CreateDataTransformationProfileSource"}
-	i_DatastoreArn                                 = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DatastoreArn"}
-	iDatastoreBackupStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DatastoreBackupStatus"}
-	iDatastoreFilter                               = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DatastoreFilter"}
-	i_DatastoreId                                  = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DatastoreId"}
-	i_DatastoreName                                = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DatastoreName"}
-	iDatastoreProperties                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DatastoreProperties"}
-	i_DatastorePropertiesList                      = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DatastorePropertiesList"}
-	iDatastoreStatus                               = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DatastoreStatus"}
-	i_DataTransformationChatOptionsList            = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DataTransformationChatOptionsList"}
-	i_DataTransformationChatOptionString           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DataTransformationChatOptionString"}
-	i_DataTransformationIamRoleArn                 = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DataTransformationIamRoleArn"}
-	i_DataTransformationJobId                      = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DataTransformationJobId"}
-	i_DataTransformationJobName                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DataTransformationJobName"}
-	i_DataTransformationNextToken                  = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DataTransformationNextToken"}
-	iDataTransformationProfileSummary              = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DataTransformationProfileSummary"}
-	i_DataTransformationProfileSummaryList         = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DataTransformationProfileSummaryList"}
-	iDataTransformationProfileVersionSummary       = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DataTransformationProfileVersionSummary"}
-	i_DataTransformationProfileVersionSummaryList  = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DataTransformationProfileVersionSummaryList"}
-	iDataTransformationS3Configuration             = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DataTransformationS3Configuration"}
-	i_DataTransformationS3Uri                      = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DataTransformationS3Uri"}
-	i_DataTransformationTagKey                     = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DataTransformationTagKey"}
-	i_DataTransformationTagValue                   = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DataTransformationTagValue"}
-	i_DateTime                                     = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DateTime"}
-	i_DefaultEnabledBoolean                        = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DefaultEnabledBoolean"}
-	i_DefaultProfiles                              = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DefaultProfiles"}
-	i_EncryptionKeyID                              = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "EncryptionKeyID"}
-	iEndOfOutputEvent                              = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "EndOfOutputEvent"}
-	iErrorCategory                                 = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ErrorCategory"}
-	iErrorCause                                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ErrorCause"}
-	iErrorEvent                                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ErrorEvent"}
-	i_ErrorMessage                                 = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ErrorMessage"}
-	iExistingVersionedProfileSource                = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ExistingVersionedProfileSource"}
-	iExportJobProperties                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ExportJobProperties"}
-	i_ExportJobPropertiesList                      = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ExportJobPropertiesList"}
-	iFailedDependencyException                     = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "FailedDependencyException"}
-	iFHIRVersion                                   = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "FHIRVersion"}
-	i_GenericDouble                                = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "GenericDouble"}
-	i_GenericLong                                  = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "GenericLong"}
-	i_HealthLakeBoolean                            = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "HealthLakeBoolean"}
-	i_HealthLakeString                             = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "HealthLakeString"}
-	i_HealthLakeTimestamp                          = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "HealthLakeTimestamp"}
-	iHeartbeatEvent                                = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "HeartbeatEvent"}
-	i_IamRoleArn                                   = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "IamRoleArn"}
-	iIdentityProviderConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "IdentityProviderConfiguration"}
-	iImportJobProperties                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ImportJobProperties"}
-	i_ImportJobPropertiesList                      = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ImportJobPropertiesList"}
-	iInputDataConfig                               = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "InputDataConfig"}
-	iInternalServerException                       = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "InternalServerException"}
-	i_JobId                                        = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "JobId"}
-	i_JobName                                      = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "JobName"}
-	iJobProgressReport                             = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "JobProgressReport"}
-	iJobStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "JobStatus"}
-	iKmsEncryptionConfig                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "KmsEncryptionConfig"}
-	i_KmsKeyId                                     = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "KmsKeyId"}
-	i_LambdaArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "LambdaArn"}
-	i_MaxResults                                   = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "MaxResults"}
-	i_MaxResultsInteger                            = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "MaxResultsInteger"}
-	i_Message                                      = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "Message"}
-	i_NextToken                                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "NextToken"}
-	iNlpConfiguration                              = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "NlpConfiguration"}
-	iNlpStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "NlpStatus"}
-	iOutputDataConfig                              = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "OutputDataConfig"}
-	iPreloadDataConfig                             = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "PreloadDataConfig"}
-	iPreloadDataType                               = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "PreloadDataType"}
-	iProfileConfiguration                          = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ProfileConfiguration"}
-	i_ProfileDescription                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ProfileDescription"}
-	i_ProfileIdString                              = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ProfileIdString"}
-	i_ProfileMapping                               = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ProfileMapping"}
-	i_ProfileMappingKey                            = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ProfileMappingKey"}
-	iProfileMappingSource                          = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ProfileMappingSource"}
-	i_ProfileMappingValue                          = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ProfileMappingValue"}
-	i_ProfileNameString                            = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ProfileNameString"}
-	i_ProfileVersion                               = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ProfileVersion"}
-	iProgressEvent                                 = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ProgressEvent"}
-	iResourceNotFoundException                     = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ResourceNotFoundException"}
-	iRestoreConfiguration                          = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "RestoreConfiguration"}
-	iS3Configuration                               = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "S3Configuration"}
-	i_S3Uri                                        = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "S3Uri"}
-	i_SampleDataS3Uri                              = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "SampleDataS3Uri"}
-	iSampleDataSource                              = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "SampleDataSource"}
-	iServiceQuotaExceededException                 = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ServiceQuotaExceededException"}
-	iSourceFormat                                  = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "SourceFormat"}
-	iSseConfiguration                              = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "SseConfiguration"}
-	iStarterProfileSource                          = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "StarterProfileSource"}
-	i_StringMap                                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "StringMap"}
-	iTag                                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "Tag"}
-	i_TagKey                                       = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TagKey"}
-	i_TagKeyList                                   = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TagKeyList"}
-	i_TagList                                      = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TagList"}
-	i_TagMap                                       = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TagMap"}
-	i_TagValue                                     = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TagValue"}
-	iTargetFormat                                  = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TargetFormat"}
-	iTextMessageEvent                              = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TextMessageEvent"}
-	iThrottlingException                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ThrottlingException"}
-	iTransformationInputDataConfig                 = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TransformationInputDataConfig"}
-	iTransformationJobProgressReport               = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TransformationJobProgressReport"}
-	iTransformationJobProperties                   = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TransformationJobProperties"}
-	iTransformationJobStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TransformationJobStatus"}
-	iTransformationJobSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TransformationJobSummary"}
-	i_TransformationJobSummaryList                 = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TransformationJobSummaryList"}
-	iTransformationOutputDataConfig                = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TransformationOutputDataConfig"}
-	iValidationException                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ValidationException"}
-	iValidationLevel                               = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ValidationLevel"}
-	iCreateDataTransformationProfileRequest        = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "CreateDataTransformationProfileRequest"}
-	iCreateDataTransformationProfileResponse       = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "CreateDataTransformationProfileResponse"}
-	iCreateFHIRDatastoreRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "CreateFHIRDatastoreRequest"}
-	iCreateFHIRDatastoreResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "CreateFHIRDatastoreResponse"}
-	iDeleteDataTransformationProfileRequest        = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DeleteDataTransformationProfileRequest"}
-	iDeleteDataTransformationProfileResponse       = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DeleteDataTransformationProfileResponse"}
-	iDeleteFHIRDatastoreRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DeleteFHIRDatastoreRequest"}
-	iDeleteFHIRDatastoreResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DeleteFHIRDatastoreResponse"}
-	iDescribeDataTransformationJobRequest          = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DescribeDataTransformationJobRequest"}
-	iDescribeDataTransformationJobResponse         = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DescribeDataTransformationJobResponse"}
-	iDescribeFHIRDatastoreRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DescribeFHIRDatastoreRequest"}
-	iDescribeFHIRDatastoreResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DescribeFHIRDatastoreResponse"}
-	iDescribeFHIRExportJobRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DescribeFHIRExportJobRequest"}
-	iDescribeFHIRExportJobResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DescribeFHIRExportJobResponse"}
-	iDescribeFHIRImportJobRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DescribeFHIRImportJobRequest"}
-	iDescribeFHIRImportJobResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "DescribeFHIRImportJobResponse"}
-	iGetDataTransformationProfileRequest           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "GetDataTransformationProfileRequest"}
-	iGetDataTransformationProfileResponse          = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "GetDataTransformationProfileResponse"}
-	iListDataTransformationJobsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListDataTransformationJobsRequest"}
-	iListDataTransformationJobsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListDataTransformationJobsResponse"}
-	iListDataTransformationProfilesRequest         = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListDataTransformationProfilesRequest"}
-	iListDataTransformationProfilesResponse        = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListDataTransformationProfilesResponse"}
-	iListDataTransformationProfileVersionsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListDataTransformationProfileVersionsRequest"}
-	iListDataTransformationProfileVersionsResponse = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListDataTransformationProfileVersionsResponse"}
-	iListFHIRDatastoresRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListFHIRDatastoresRequest"}
-	iListFHIRDatastoresResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListFHIRDatastoresResponse"}
-	iListFHIRExportJobsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListFHIRExportJobsRequest"}
-	iListFHIRExportJobsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListFHIRExportJobsResponse"}
-	iListFHIRImportJobsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListFHIRImportJobsRequest"}
-	iListFHIRImportJobsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListFHIRImportJobsResponse"}
-	iListTagsForResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "ListTagsForResourceResponse"}
-	iPublishDataTransformationProfileRequest       = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "PublishDataTransformationProfileRequest"}
-	iPublishDataTransformationProfileResponse      = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "PublishDataTransformationProfileResponse"}
-	iRestoreFHIRDatastoreRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "RestoreFHIRDatastoreRequest"}
-	iRestoreFHIRDatastoreResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "RestoreFHIRDatastoreResponse"}
-	iStartDataTransformationJobRequest             = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "StartDataTransformationJobRequest"}
-	iStartDataTransformationJobResponse            = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "StartDataTransformationJobResponse"}
-	iStartFHIRExportJobRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "StartFHIRExportJobRequest"}
-	iStartFHIRExportJobResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "StartFHIRExportJobResponse"}
-	iStartFHIRImportJobRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "StartFHIRImportJobRequest"}
-	iStartFHIRImportJobResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "StartFHIRImportJobResponse"}
-	iTagResourceRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TagResourceRequest"}
-	iTagResourceResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "TagResourceResponse"}
-	iUntagResourceRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "UntagResourceResponse"}
-	iUpdateDataTransformationProfileRequest        = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "UpdateDataTransformationProfileRequest"}
-	iUpdateDataTransformationProfileResponse       = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "UpdateDataTransformationProfileResponse"}
-	iUpdateFHIRDatastoreRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "UpdateFHIRDatastoreRequest"}
-	iUpdateFHIRDatastoreResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "UpdateFHIRDatastoreResponse"}
-	iUpdateProfileWithAgentRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "UpdateProfileWithAgentRequest"}
-	iUpdateProfileWithAgentResponse                = smithy.ShapeName{Namespace: "com.amazonaws.healthlake", Name: "UpdateProfileWithAgentResponse"}
-	pUnit                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pString                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pInteger                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pLong                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pBoolean                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var edAYV,
+	e7RDj,
+	eWgV8,
+	eEYJ7,
+	e1nzx,
+	e6crS,
+	enmJa,
+	eewaZ,
+	eIJM2,
+	efLVj,
+	eoVNv,
+	exknY,
+	eSB4u,
+	eBKOK,
+	eDyas,
+	eM9Sf,
+	eWcB6,
+	eFgWL,
+	eCwck,
+	emgVK,
+	eblDj,
+	eTF9d,
+	edZFM,
+	e2BPf,
+	e8yYr,
+	eiTkR,
+	eos4K,
+	erhKV, exSnA,
+	e3jeB, eM05z, elqm5, edub0, eKmG5, eNMn8,
+	e2zDE, eTzGQ, eV9xp,
+	ec3tN, egQ2h, eJdRs,
+	eJy91,
+	e5FMr, eqeRJ, eX14k, eTKIx, etQLP, eeXTJ,
+	e5dau,
+	egNDP, e9J3G,
+	e8U3U, eIK5Z, e2bCg, eyiZk, eiUZF, eyfVP, eCkzD,
+	eiaTE, evZhy, e4qK2, e5pMi,
+	emQvV, eL5EI, eHY6K, eA4ce, eMJhc,
+	eD0M0,
+	eTfak, ecuXQ, e1Sln,
+	eUocC, eRsJR,
+	edj65,
+	eFXf9,
+	ebmvc,
+	eMQq9,
+	eINY0,
+	eBvqU, eN5U1, epxjP,
+	e2qbo,
+	erXRE, eNc7w,
+	ehaxT, ekkRC,
+	eysDL,
+	ebe3f, eHzOH, ewGy2, eh1Lv, eWszX,
+	eOUUy,
+	ecbmG, ehD9l, eWk4f, eDNXb, en9q2, em7H6,
+	eUyrh, eQEsS, eCi3A, e5bSi, e041Z,
+	e9ZqH,
+	ekGoe,
+	e1zd1, eLKSO, eDX7T, eiwCD, eXVOD, ewBwJ, eX6wL, epGio, evGnr, eUP07, ezQrT, ei2Lp, euwo6, ekUOy, ePBV6, ebUxt,
+	e2qSE, emW67,
+	eCBcJ, e0HX8, eC68y, eFB6a, eLjR3, egDbN, ehZVk, eUK8s,
+	eRjFv, eqPUt,
+	eED1a,
+	eIyq5,
+	erbbk,
+	e0NgT,
+	eR35H,
+	eOrBS, e3mPx, eo0ZI, eoLcI, ei9z3, eWzot, ePgOI, eeZlA,
+	eB6Lc, eVBO2,
+	eCUSs, eUWCo, edQWT, e3DWT, enja2, emKzF, ev1bT, egjq7,
+	euaoB, ewCCx,
+	eWKul, eBKmS, eszLP,
+	exzkz,
+	ekMhX,
+	ebqh8,
+	eQBxG,
+	ewQg7,
+	e68F1, eh5px,
+	efRzG,
+	eJlZU, eImpm, eP1Iw, ezRBy,
+	eQ0Bt, eQbFt, eXQAN,
+	eMoWE, e1euB, eJsDQ,
+	eCUhZ, eaJsg, eZR0s,
+	euPT3,
+	epZSf, e8Wsd, eF0nx,
+	eQEcU, e5Kgd, e6cGZ, em1Dj, esKzp, ehjQH, eHJrF, eGZRE, eQBei, eGzY7,
+	eNZtt, eIz1Q,
+	eA7Mz, eqeGa,
+	ewgmy, eHxY1,
+	eygrQ,
+	e596f,
+	eZaWi,
+	emK9P,
+	eb99a,
+	eHIsV,
+	eXW48,
+	ehssF, etePI, eOuNA, eLJCn, eAlFs,
+	eEmJg, eaNWl, e1cU9, ec9Wb, ewbYV, e6XAZ, ed3VN, exvsf, ehA6t, eYYWf, eUFQX, evJQ1, ewXLK,
+	eMtpv, evo48,
+	eb6mr, eoHTJ,
+	ew1MU, evx6u,
+	e00Ac,
+	ez9PM,
+	e57zO, edutm, eKrfy, eXN9b, eVaO3, eXbVV, eRvj8, eGj6c, eZqSm, e9kVs, eA3yy, euv4B, esuxr, eMQVB, eyMac, e82E1, eO8wc, efsWj,
+	euDlJ, euHLS, elXgu, ezV1b, eRAah, ex2aP, eVHJ7, elJQH, ehlqC, egfQm, eR0G1,
+	elmCl, eKXs0, eRWYx,
+	eKbe2,
+	eFToF,
+	eXYwW,
+	edmBR,
+	eJJJN,
+	eEW8R,
+	eJIdP, e6wdn,
+	e0Ciz, e4FEN, eOGj9, eNsVI, eJYXc,
+	esBLF, esU71,
+	eIerk, ej7fe,
+	ervM9, eOjEr,
+	eaNnb, e9Tl3,
+	eJ7m7,
+	eFdyb,
+	euQw2, eK18q, eGegG,
+	euFdX,
+	ej8aL, eZvJe,
+	edoNp,
+	e10W3,
+	eSvN8,
+	eSspY, edeYh,
+	evunP, eYgrR,
+	eYx0D, eUVZG,
+	eMRnk, ezX2Y, e4Kol,
+	eo8vO,
+	ehnGp,
+	e6AlJ, eYokC,
+	e0a0b, eCqnO,
+	eurMa, ew0MF, eqdLz,
+	em2yl, ezy92,
+	esf3i, eb726,
+	e5fqj, eitSt, eSF18,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eRgUH, edNmW,
+	ernW9, eewgd,
+	eOkKV, emGb8,
+	e5gTO, enzL8, eKpqv,
+	eZR7q, eNqHG, ebTcb, eZx3t, ejrv4,
+	eSATA, ewqm3, erNoV, e3eRH, erseN, eUxT4, eG12D, e2BKG, etxvj, en8Yv, eEUV7, eM88d, eDvuH, exjpP, eCvkP, eiAgW,
+	e7mKE, esivf, eRAx7, ehhmi, ew55w, eakEp, e7XZ6,
+	eWvYi, eRt4a, efZIm, eQRk6, eaUvs, eQZXt, eFUs8,
+	eHks2, efY8t,
+	eQh2o, e2naU,
+	eOfYK, ed9Ix,
+	ege8E, edYjd, eyEXV, eP2hS,
+	env0G, e3Veu, efGlc, eoIkq, es8hC, epid0, eyY9n, eTk4S,
+	eIYBA, esrCv, eKhHZ, eLpO2, eXEAr, edWLp, eSjc1,
+	enWYy, eml8t, edV3V, e0aNM, e5G0Z, erlXj, eyyiH, evLOa, e4oDP, eS3cj, eGGi7, eI7Pi,
+	eCWIm, e6RWC, ed8CD, e8I4D, eWaoT,
+	elsEY, eaE4p,
+	el87n, efAtK, egNx3, ezqzk,
+	ehCAG, eR8GD,
+	eFO88, eUU0r, enEN0, e5C8t, ewtMy,
+	eiCMv, e4p13,
+	ehHO7, eCZgc,
+	e63b3, eyRzJ,
+	eZWl7, eTrmi,
+	ee7ou, egaXC, eaM3Y,
+	eGxiI, edJGe,
+	eo5PJ, eBxHq, eAvPT,
+	eDinC, eDgE8,
+	eBuCe, eiwyU, eGqwe,
+	eAaDm, emcXC, eqhIu, esFL1, eDwol, ekcoA, edg81, eY97i, edeFy, er7K8,
+	eNFnf, eTSm1, eQZiR, eV3Jd, er65w, eSRpl, eOKQ6,
+	ekHwZ, e9qDy, ePWQV,
+	eG7fV, eNpZb, epr7p, e9kEC,
+	etpnQ, eyeNL, ewGh8,
+	eceKx, eFAp8, eprl8, eSYYK,
+	eae9Q, eyEsc, e3lOu,
+	edznM, eeIcn, ewgnN, eg9IP,
+	em2Xk, eM8i3, eeOCt,
+	e2YFi, eeLYy, eC9Pc, e0yN9, ek2In, eG2pL, eaIoc, e4tUK,
+	eQsof, eWOeE, e2Uf4,
+	eSNiT, e9ktL, efCkt, euglz, eGEfl, eSEqp, eciyg, ec5Oz,
+	eYSzN, efolA, eIApT,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	e5yd3, ei82X, eJUgU, exDIT, elgS1,
+	eLWEO, eWdVr, eCMie, eS2em, eNWZC, erj7E, enhyC,
+	ebn6V, eK8jj, eHZ7D, eNWRI, e0wbE, eTOSE, elXnu, eJWJB, eBst2, e9YtM, eOZDv,
+	efgoe, eaiPj, euDFr, eSQYp, e7Usy,
+	enAtu, ee1M5, egVHC, eXxXD, edT69, eZs3P, eFBLS, eyjov, eGLLZ,
+	eeOsR, eN2V3, eroUO,
+	eNAxI, e5H2T, ezvlo, exlaX, eT7Pn, ey92H,
+	eTjap, eYhuc, eNOG0, eyRmF,
+	eGJyX, eaYnu, esW3w, eq7wO, ebqlL, eGwBT, ewALK, eoBiE, eFmUg, e5ahV, es6NM, eADKH,
+	eBDLm, eqBuS, eT70z, ePaCj,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	e924h, eeQDc, eOVvE, e4Q7e,
+	eOykC, eO7X3, eJyhl, eOIPq, eM623, eeGU9,
+	eMxkN, eVxX7, eySf9, eDeXq, e5HGG, eoKfs, ea2vG, esmvk,
+	ecle0, eGtCs,
+	eyy65, e6p09, e4dLN, evI8I,
+	eY7XW, eTV0e smithy.SchemaExtensions
+
+var idAYV = n("CreateDataTransformationProfile")
+var i7RDj = n("CreateFHIRDatastore")
+var iWgV8 = n("DeleteDataTransformationProfile")
+var iEYJ7 = n("DeleteFHIRDatastore")
+var i1nzx = n("DescribeDataTransformationJob")
+var i6crS = n("DescribeFHIRDatastore")
+var inmJa = n("DescribeFHIRExportJob")
+var iewaZ = n("DescribeFHIRImportJob")
+var iIJM2 = n("GetDataTransformationProfile")
+var ifLVj = n("ListDataTransformationJobs")
+var ioVNv = n("ListDataTransformationProfiles")
+var ixknY = n("ListDataTransformationProfileVersions")
+var iSB4u = n("ListFHIRDatastores")
+var iBKOK = n("ListFHIRExportJobs")
+var iDyas = n("ListFHIRImportJobs")
+var iM9Sf = n("ListTagsForResource")
+var iWcB6 = n("PublishDataTransformationProfile")
+var iFgWL = n("RestoreFHIRDatastore")
+var iCwck = n("StartDataTransformationJob")
+var imgVK = n("StartFHIRExportJob")
+var iblDj = n("StartFHIRImportJob")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i2BPf = n("UpdateDataTransformationProfile")
+var i8yYr = n("UpdateFHIRDatastore")
+var iiTkR = n("UpdateProfileWithAgent")
+var ios4K = n("HealthLake")
+var irhKV = n("AccessDeniedException")
+var i3jeB = n("AgentErrorType")
+var i2zDE = n("AgentInputMessage")
+var ic3tN = n("AgentInputMessageType")
+var iJy91 = n("AgentMessageString")
+var i5FMr = n("AgentOutputMessageStream")
+var i5dau = n("AmazonResourceName")
+var igNDP = n("AnalyticsConfiguration")
+var i8U3U = n("AnalyticsStatus")
+var iiaTE = n("AuthorizationStrategy")
+var imQvV = n("BackupConfiguration")
+var iD0M0 = n("BackupRetentionPeriodInDays")
+var iTfak = n("BackupStatus")
+var iUocC = n("BackupType")
+var idj65 = n("BoundedLengthString")
+var iFXf9 = n("BoundedString")
+var ibmvc = n("ChangeDescription")
+var iMQq9 = n("ClientToken")
+var iINY0 = n("ClientTokenString")
+var iBvqU = n("CmkType")
+var i2qbo = n("ConfigurationMetadata")
+var irXRE = n("ConflictException")
+var ihaxT = n("ContinuousBackupRestoreConfiguration")
+var iysDL = n("ConversationIdString")
+var ibe3f = n("CreateDataTransformationProfileSource")
+var iOUUy = n("DatastoreArn")
+var icbmG = n("DatastoreBackupStatus")
+var iUyrh = n("DatastoreFilter")
+var i9ZqH = n("DatastoreId")
+var ikGoe = n("DatastoreName")
+var i1zd1 = n("DatastoreProperties")
+var i2qSE = n("DatastorePropertiesList")
+var iCBcJ = n("DatastoreStatus")
+var iRjFv = n("DataTransformationChatOptionsList")
+var iED1a = n("DataTransformationChatOptionString")
+var iIyq5 = n("DataTransformationIamRoleArn")
+var irbbk = n("DataTransformationJobId")
+var i0NgT = n("DataTransformationJobName")
+var iR35H = n("DataTransformationNextToken")
+var iOrBS = n("DataTransformationProfileSummary")
+var iB6Lc = n("DataTransformationProfileSummaryList")
+var iCUSs = n("DataTransformationProfileVersionSummary")
+var iuaoB = n("DataTransformationProfileVersionSummaryList")
+var iWKul = n("DataTransformationS3Configuration")
+var ixzkz = n("DataTransformationS3Uri")
+var ikMhX = n("DataTransformationTagKey")
+var ibqh8 = n("DataTransformationTagValue")
+var iQBxG = n("DateTime")
+var iwQg7 = n("DefaultEnabledBoolean")
+var i68F1 = n("DefaultProfiles")
+var ifRzG = n("EncryptionKeyID")
+var iJlZU = n("EndOfOutputEvent")
+var iQ0Bt = n("ErrorCategory")
+var iMoWE = n("ErrorCause")
+var iCUhZ = n("ErrorEvent")
+var iuPT3 = n("ErrorMessage")
+var ipZSf = n("ExistingVersionedProfileSource")
+var iQEcU = n("ExportJobProperties")
+var iNZtt = n("ExportJobPropertiesList")
+var iA7Mz = n("FailedDependencyException")
+var iwgmy = n("FHIRVersion")
+var iygrQ = n("GenericDouble")
+var i596f = n("GenericLong")
+var iZaWi = n("HealthLakeBoolean")
+var imK9P = n("HealthLakeString")
+var ib99a = n("HealthLakeTimestamp")
+var iHIsV = n("HeartbeatEvent")
+var iXW48 = n("IamRoleArn")
+var ihssF = n("IdentityProviderConfiguration")
+var iEmJg = n("ImportJobProperties")
+var iMtpv = n("ImportJobPropertiesList")
+var ib6mr = n("InputDataConfig")
+var iw1MU = n("InternalServerException")
+var i00Ac = n("JobId")
+var iz9PM = n("JobName")
+var i57zO = n("JobProgressReport")
+var iuDlJ = n("JobStatus")
+var ilmCl = n("KmsEncryptionConfig")
+var iKbe2 = n("KmsKeyId")
+var iFToF = n("LambdaArn")
+var iXYwW = n("MaxResults")
+var idmBR = n("MaxResultsInteger")
+var iJJJN = n("Message")
+var iEW8R = n("NextToken")
+var iJIdP = n("NlpConfiguration")
+var i0Ciz = n("NlpStatus")
+var isBLF = n("OutputDataConfig")
+var iIerk = n("PreloadDataConfig")
+var irvM9 = n("PreloadDataType")
+var iaNnb = n("ProfileConfiguration")
+var iJ7m7 = n("ProfileDescription")
+var iFdyb = n("ProfileIdString")
+var iuQw2 = n("ProfileMapping")
+var iuFdX = n("ProfileMappingKey")
+var ij8aL = n("ProfileMappingSource")
+var idoNp = n("ProfileMappingValue")
+var i10W3 = n("ProfileNameString")
+var iSvN8 = n("ProfileVersion")
+var iSspY = n("ProgressEvent")
+var ivunP = n("ResourceNotFoundException")
+var iYx0D = n("RestoreConfiguration")
+var iMRnk = n("S3Configuration")
+var io8vO = n("S3Uri")
+var ihnGp = n("SampleDataS3Uri")
+var i6AlJ = n("SampleDataSource")
+var i0a0b = n("ServiceQuotaExceededException")
+var iurMa = n("SourceFormat")
+var im2yl = n("SseConfiguration")
+var isf3i = n("StarterProfileSource")
+var i5fqj = n("StringMap")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iRgUH = n("TargetFormat")
+var irnW9 = n("TextMessageEvent")
+var iOkKV = n("ThrottlingException")
+var i5gTO = n("TransformationInputDataConfig")
+var iZR7q = n("TransformationJobProgressReport")
+var iSATA = n("TransformationJobProperties")
+var i7mKE = n("TransformationJobStatus")
+var iWvYi = n("TransformationJobSummary")
+var iHks2 = n("TransformationJobSummaryList")
+var iQh2o = n("TransformationOutputDataConfig")
+var iOfYK = n("ValidationException")
+var ige8E = n("ValidationLevel")
+var inv0G = n("CreateDataTransformationProfileRequest")
+var iIYBA = n("CreateDataTransformationProfileResponse")
+var inWYy = n("CreateFHIRDatastoreRequest")
+var iCWIm = n("CreateFHIRDatastoreResponse")
+var ilsEY = n("DeleteDataTransformationProfileRequest")
+var il87n = n("DeleteDataTransformationProfileResponse")
+var ihCAG = n("DeleteFHIRDatastoreRequest")
+var iFO88 = n("DeleteFHIRDatastoreResponse")
+var iiCMv = n("DescribeDataTransformationJobRequest")
+var ihHO7 = n("DescribeDataTransformationJobResponse")
+var i63b3 = n("DescribeFHIRDatastoreRequest")
+var iZWl7 = n("DescribeFHIRDatastoreResponse")
+var ie7ou = n("DescribeFHIRExportJobRequest")
+var iGxiI = n("DescribeFHIRExportJobResponse")
+var io5PJ = n("DescribeFHIRImportJobRequest")
+var iDinC = n("DescribeFHIRImportJobResponse")
+var iBuCe = n("GetDataTransformationProfileRequest")
+var iAaDm = n("GetDataTransformationProfileResponse")
+var iNFnf = n("ListDataTransformationJobsRequest")
+var ikHwZ = n("ListDataTransformationJobsResponse")
+var iG7fV = n("ListDataTransformationProfilesRequest")
+var itpnQ = n("ListDataTransformationProfilesResponse")
+var iceKx = n("ListDataTransformationProfileVersionsRequest")
+var iae9Q = n("ListDataTransformationProfileVersionsResponse")
+var idznM = n("ListFHIRDatastoresRequest")
+var im2Xk = n("ListFHIRDatastoresResponse")
+var i2YFi = n("ListFHIRExportJobsRequest")
+var iQsof = n("ListFHIRExportJobsResponse")
+var iSNiT = n("ListFHIRImportJobsRequest")
+var iYSzN = n("ListFHIRImportJobsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i5yd3 = n("PublishDataTransformationProfileRequest")
+var iLWEO = n("PublishDataTransformationProfileResponse")
+var ibn6V = n("RestoreFHIRDatastoreRequest")
+var ifgoe = n("RestoreFHIRDatastoreResponse")
+var inAtu = n("StartDataTransformationJobRequest")
+var ieOsR = n("StartDataTransformationJobResponse")
+var iNAxI = n("StartFHIRExportJobRequest")
+var iTjap = n("StartFHIRExportJobResponse")
+var iGJyX = n("StartFHIRImportJobRequest")
+var iBDLm = n("StartFHIRImportJobResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i924h = n("UpdateDataTransformationProfileRequest")
+var iOykC = n("UpdateDataTransformationProfileResponse")
+var iMxkN = n("UpdateFHIRDatastoreRequest")
+var icle0 = n("UpdateFHIRDatastoreResponse")
+var iyy65 = n("UpdateProfileWithAgentRequest")
+var iY7XW = n("UpdateProfileWithAgentResponse")
+var pUnit = p("Unit")
+var pString = p("String")
+var pInteger = p("Integer")
+var pLong = p("Long")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/data-transformation-profile",
 	Code: 201}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/data-transformation-profile/{ProfileId}",
-	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/data-transformation-job/{JobId}",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/data-transformation-profile/{ProfileId}",
+	URI:  "/data-transformation-job/{JobId}",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/data-transformation-jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/data-transformation-profile",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/data-transformation-profile/{ProfileId}/versions",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/data-transformation-profile/{ProfileId}/publish",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/data-transformation-job",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/data-transformation-profile/{ProfileId}",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/data-transformation-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/data-transformation-profile",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/data-transformation-profile/{ProfileId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/data-transformation-profile/{ProfileId}/publish",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/data-transformation-job",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/data-transformation-profile/{ProfileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/update-profile-with-agent",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "version"}}, DirectMask: 0x10}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobStatus"}}, DirectMask: 0x10}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobName"}}, DirectMask: 0x10}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "submittedAfter"}}, DirectMask: 0x10}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "submittedBefore"}}, DirectMask: 0x10}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sourceFormat"}}, DirectMask: 0x10}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "version"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobStatus"}}, DirectMask: 0x10}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobName"}}, DirectMask: 0x10}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "submittedAfter"}}, DirectMask: 0x10}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "submittedBefore"}}, DirectMask: 0x10}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sourceFormat"}}, DirectMask: 0x10}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAgentErrorType = smithy.SchemaMembers{List: []*smithy.Schema{&sAgentErrorType_InternalServerException, &sAgentErrorType_ResourceNotFoundException, &sAgentErrorType_ValidationException, &sAgentErrorType_AccessDeniedException, &sAgentErrorType_ThrottlingException}}
-var mAgentInputMessage = smithy.SchemaMembers{List: []*smithy.Schema{&sAgentInputMessage_Body, &sAgentInputMessage_Type}}
-var mAgentInputMessageType = smithy.SchemaMembers{List: []*smithy.Schema{&sAgentInputMessageType_NORMAL, &sAgentInputMessageType_USER_CONFIRMATION_RESPONSE}}
-var mAgentOutputMessageStream = smithy.SchemaMembers{List: []*smithy.Schema{&sAgentOutputMessageStream_TextMessageEvent, &sAgentOutputMessageStream_ProgressEvent, &sAgentOutputMessageStream_HeartbeatEvent, &sAgentOutputMessageStream_ErrorEvent, &sAgentOutputMessageStream_EndOfOutputEvent}}
-var mAnalyticsConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalyticsConfiguration_Status}}
-var mAnalyticsStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalyticsStatus_ENABLED, &sAnalyticsStatus_ENABLING, &sAnalyticsStatus_DISABLED, &sAnalyticsStatus_DISABLING, &sAnalyticsStatus_PAUSING, &sAnalyticsStatus_PAUSED}}
-var mAuthorizationStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthorizationStrategy_SMARTV1, &sAuthorizationStrategy_SMART_ON_FHIR, &sAuthorizationStrategy_AWS_AUTH}}
-var mBackupConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sBackupConfiguration_Status, &sBackupConfiguration_BackupType, &sBackupConfiguration_RetentionPeriodInDays, &sBackupConfiguration_BackupTagsEnabled}}
-var mBackupStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sBackupStatus_ENABLED, &sBackupStatus_DISABLED}}
-var mBackupType = smithy.SchemaMembers{List: []*smithy.Schema{&sBackupType_CONTINUOUS}}
-var mCmkType = smithy.SchemaMembers{List: []*smithy.Schema{&sCmkType_CM_CMK, &sCmkType_AO_CMK}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mContinuousBackupRestoreConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sContinuousBackupRestoreConfiguration_RestorePointTime}}
-var mCreateDataTransformationProfileSource = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataTransformationProfileSource_StarterProfile, &sCreateDataTransformationProfileSource_ExistingVersionedProfileId, &sCreateDataTransformationProfileSource_ProfileMapping, &sCreateDataTransformationProfileSource_SampleData}}
-var mDatastoreBackupStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDatastoreBackupStatus_Configuration, &sDatastoreBackupStatus_BackupEnabledAt, &sDatastoreBackupStatus_EarliestRestorePoint, &sDatastoreBackupStatus_LatestRestorePoint, &sDatastoreBackupStatus_ScheduledPermanentDeletionTime}}
-var mDatastoreFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sDatastoreFilter_DatastoreName, &sDatastoreFilter_DatastoreStatus, &sDatastoreFilter_CreatedBefore, &sDatastoreFilter_CreatedAfter}}
-var mDatastoreProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sDatastoreProperties_DatastoreId, &sDatastoreProperties_DatastoreArn, &sDatastoreProperties_DatastoreName, &sDatastoreProperties_DatastoreStatus, &sDatastoreProperties_CreatedAt, &sDatastoreProperties_DatastoreTypeVersion, &sDatastoreProperties_DatastoreEndpoint, &sDatastoreProperties_SseConfiguration, &sDatastoreProperties_PreloadDataConfig, &sDatastoreProperties_IdentityProviderConfiguration, &sDatastoreProperties_ErrorCause, &sDatastoreProperties_NlpConfiguration, &sDatastoreProperties_AnalyticsConfiguration, &sDatastoreProperties_ProfileConfiguration, &sDatastoreProperties_BackupStatusInfo}, Hash: &hDatastoreProperties}
-var m_DatastorePropertiesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatastorePropertiesList_member}}
-var mDatastoreStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDatastoreStatus_CREATING, &sDatastoreStatus_ACTIVE, &sDatastoreStatus_DELETING, &sDatastoreStatus_DELETED, &sDatastoreStatus_CREATE_FAILED, &sDatastoreStatus_UPDATING, &sDatastoreStatus_UPDATE_FAILED}}
-var m_DataTransformationChatOptionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataTransformationChatOptionsList_member}}
-var mDataTransformationProfileSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDataTransformationProfileSummary_ProfileId, &sDataTransformationProfileSummary_Version, &sDataTransformationProfileSummary_SourceFormat, &sDataTransformationProfileSummary_TargetFormat, &sDataTransformationProfileSummary_ProfileName, &sDataTransformationProfileSummary_ProfileDescription, &sDataTransformationProfileSummary_LastUpdatedAt}}
-var m_DataTransformationProfileSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataTransformationProfileSummaryList_member}}
-var mDataTransformationProfileVersionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDataTransformationProfileVersionSummary_ProfileId, &sDataTransformationProfileVersionSummary_Version, &sDataTransformationProfileVersionSummary_SourceFormat, &sDataTransformationProfileVersionSummary_TargetFormat, &sDataTransformationProfileVersionSummary_ProfileName, &sDataTransformationProfileVersionSummary_ChangeDescription, &sDataTransformationProfileVersionSummary_LastUpdatedAt}}
-var m_DataTransformationProfileVersionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataTransformationProfileVersionSummaryList_member}}
-var mDataTransformationS3Configuration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataTransformationS3Configuration_S3Uri, &sDataTransformationS3Configuration_KmsKeyId}}
-var m_DefaultProfiles = smithy.SchemaMembers{List: []*smithy.Schema{&s_DefaultProfiles_member}}
-var mEndOfOutputEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sEndOfOutputEvent_FinalResponseMessage, &sEndOfOutputEvent_Options, &sEndOfOutputEvent_ConversationId}}
-var mErrorCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorCategory_RETRYABLE_ERROR, &sErrorCategory_NON_RETRYABLE_ERROR}}
-var mErrorCause = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorCause_ErrorMessage, &sErrorCause_ErrorCategory}}
-var mErrorEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorEvent_Error, &sErrorEvent_Message}}
-var mExistingVersionedProfileSource = smithy.SchemaMembers{List: []*smithy.Schema{&sExistingVersionedProfileSource_ProfileId, &sExistingVersionedProfileSource_Version}}
-var mExportJobProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sExportJobProperties_JobId, &sExportJobProperties_JobName, &sExportJobProperties_JobStatus, &sExportJobProperties_SubmitTime, &sExportJobProperties_EndTime, &sExportJobProperties_DatastoreId, &sExportJobProperties_OutputDataConfig, &sExportJobProperties_DataAccessRoleArn, &sExportJobProperties_Message}, Hash: &hExportJobProperties}
-var m_ExportJobPropertiesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExportJobPropertiesList_member}}
-var mFailedDependencyException = smithy.SchemaMembers{List: []*smithy.Schema{&sFailedDependencyException_Message}}
-var mFHIRVersion = smithy.SchemaMembers{List: []*smithy.Schema{&sFHIRVersion_R4}}
-var mIdentityProviderConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityProviderConfiguration_AuthorizationStrategy, &sIdentityProviderConfiguration_FineGrainedAuthorizationEnabled, &sIdentityProviderConfiguration_Metadata, &sIdentityProviderConfiguration_IdpLambdaArn}}
-var mImportJobProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sImportJobProperties_JobId, &sImportJobProperties_JobName, &sImportJobProperties_JobStatus, &sImportJobProperties_SubmitTime, &sImportJobProperties_EndTime, &sImportJobProperties_DatastoreId, &sImportJobProperties_InputDataConfig, &sImportJobProperties_JobOutputDataConfig, &sImportJobProperties_JobProgressReport, &sImportJobProperties_DataAccessRoleArn, &sImportJobProperties_Message, &sImportJobProperties_ValidationLevel}, Hash: &hImportJobProperties}
-var m_ImportJobPropertiesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImportJobPropertiesList_member}}
-var mInputDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sInputDataConfig_S3Uri}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mJobProgressReport = smithy.SchemaMembers{List: []*smithy.Schema{&sJobProgressReport_TotalNumberOfScannedFiles, &sJobProgressReport_TotalSizeOfScannedFilesInMB, &sJobProgressReport_TotalNumberOfImportedFiles, &sJobProgressReport_TotalNumberOfResourcesScanned, &sJobProgressReport_TotalNumberOfResourcesImported, &sJobProgressReport_TotalNumberOfResourcesWithCustomerError, &sJobProgressReport_TotalNumberOfFilesReadWithCustomerError, &sJobProgressReport_TotalNumberOfScannedNonFhirFiles, &sJobProgressReport_TotalSizeOfScannedNonFhirFilesInMB, &sJobProgressReport_TotalNumberOfImportedNonFhirFiles, &sJobProgressReport_TotalNumberOfNonFhirResourcesScanned, &sJobProgressReport_TotalNumberOfNonFhirResourcesImported, &sJobProgressReport_TotalNumberOfNonFhirResourcesWithCustomerError, &sJobProgressReport_TotalNumberOfNonFhirFilesReadWithCustomerError, &sJobProgressReport_Throughput, &sJobProgressReport_TotalFilesConverted, &sJobProgressReport_TotalResourcesGenerated}, Hash: &hJobProgressReport}
-var mJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sJobStatus_SUBMITTED, &sJobStatus_QUEUED, &sJobStatus_IN_PROGRESS, &sJobStatus_COMPLETED_WITH_ERRORS, &sJobStatus_COMPLETED, &sJobStatus_FAILED, &sJobStatus_CANCEL_SUBMITTED, &sJobStatus_CANCEL_IN_PROGRESS, &sJobStatus_CANCEL_COMPLETED, &sJobStatus_CANCEL_FAILED}, Hash: &hJobStatus}
-var mKmsEncryptionConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsEncryptionConfig_CmkType, &sKmsEncryptionConfig_KmsKeyId}}
-var mNlpConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNlpConfiguration_Status}}
-var mNlpStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sNlpStatus_ENABLED, &sNlpStatus_ENABLING, &sNlpStatus_DISABLED, &sNlpStatus_DISABLING}}
-var mOutputDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputDataConfig_S3Configuration}}
-var mPreloadDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sPreloadDataConfig_PreloadDataType}}
-var mPreloadDataType = smithy.SchemaMembers{List: []*smithy.Schema{&sPreloadDataType_SYNTHEA}}
-var mProfileConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProfileConfiguration_DefaultProfiles}}
-var m_ProfileMapping = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProfileMapping_key, &s_ProfileMapping_value}}
-var mProfileMappingSource = smithy.SchemaMembers{List: []*smithy.Schema{&sProfileMappingSource_ProfileMapping}}
-var mProgressEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sProgressEvent_Message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mRestoreConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreConfiguration_ContinuousBackupRestoreConfiguration}}
-var mS3Configuration = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Configuration_S3Uri, &sS3Configuration_KmsKeyId}}
-var mSampleDataSource = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleDataSource_S3Uri}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mSourceFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceFormat_CCDA, &sSourceFormat_CSV}}
-var mSseConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSseConfiguration_KmsEncryptionConfig}}
-var mStarterProfileSource = smithy.SchemaMembers{List: []*smithy.Schema{&sStarterProfileSource_StarterProfileName}}
-var m_StringMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringMap_key, &s_StringMap_value}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mTargetFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetFormat_FHIR_R4}}
-var mTextMessageEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sTextMessageEvent_Message}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mTransformationInputDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sTransformationInputDataConfig_S3Uri, &sTransformationInputDataConfig_SourceFormat}}
-var mTransformationJobProgressReport = smithy.SchemaMembers{List: []*smithy.Schema{&sTransformationJobProgressReport_TotalFilesScanned, &sTransformationJobProgressReport_TotalFilesConverted, &sTransformationJobProgressReport_TotalFilesFailed, &sTransformationJobProgressReport_TotalResourcesGenerated}}
-var mTransformationJobProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sTransformationJobProperties_JobId, &sTransformationJobProperties_JobStatus, &sTransformationJobProperties_InputDataConfig, &sTransformationJobProperties_OutputDataConfig, &sTransformationJobProperties_DataAccessRoleArn, &sTransformationJobProperties_SubmitTime, &sTransformationJobProperties_JobName, &sTransformationJobProperties_ProfileId, &sTransformationJobProperties_ProfileName, &sTransformationJobProperties_ProfileVersion, &sTransformationJobProperties_EndTime, &sTransformationJobProperties_DriftDetectionEnabled, &sTransformationJobProperties_ProvenanceEnabled, &sTransformationJobProperties_Message, &sTransformationJobProperties_JobProgressReport}, Hash: &hTransformationJobProperties}
-var mTransformationJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTransformationJobStatus_SUBMITTED, &sTransformationJobStatus_QUEUED, &sTransformationJobStatus_IN_PROGRESS, &sTransformationJobStatus_COMPLETED, &sTransformationJobStatus_COMPLETED_WITH_ERRORS, &sTransformationJobStatus_FAILED}}
-var mTransformationJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTransformationJobSummary_JobId, &sTransformationJobSummary_JobStatus, &sTransformationJobSummary_SubmitTime, &sTransformationJobSummary_JobName, &sTransformationJobSummary_EndTime, &sTransformationJobSummary_SourceFormat}}
-var m_TransformationJobSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TransformationJobSummaryList_member}}
-var mTransformationOutputDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sTransformationOutputDataConfig_S3Configuration}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mValidationLevel = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationLevel_STRICT, &sValidationLevel_STRUCTURE_ONLY, &sValidationLevel_MINIMAL}}
-var mCreateDataTransformationProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataTransformationProfileRequest_SourceFormat, &sCreateDataTransformationProfileRequest_Source, &sCreateDataTransformationProfileRequest_KmsKeyId, &sCreateDataTransformationProfileRequest_ProfileDescription, &sCreateDataTransformationProfileRequest_ProfileName, &sCreateDataTransformationProfileRequest_Tags, &sCreateDataTransformationProfileRequest_ClientToken}}
-var mCreateDataTransformationProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataTransformationProfileResponse_ProfileId, &sCreateDataTransformationProfileResponse_Version, &sCreateDataTransformationProfileResponse_SourceFormat, &sCreateDataTransformationProfileResponse_TargetFormat, &sCreateDataTransformationProfileResponse_ProfileName, &sCreateDataTransformationProfileResponse_LastUpdatedAt}}
-var mCreateFHIRDatastoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFHIRDatastoreRequest_DatastoreName, &sCreateFHIRDatastoreRequest_DatastoreTypeVersion, &sCreateFHIRDatastoreRequest_SseConfiguration, &sCreateFHIRDatastoreRequest_PreloadDataConfig, &sCreateFHIRDatastoreRequest_ClientToken, &sCreateFHIRDatastoreRequest_Tags, &sCreateFHIRDatastoreRequest_IdentityProviderConfiguration, &sCreateFHIRDatastoreRequest_AnalyticsConfiguration, &sCreateFHIRDatastoreRequest_NlpConfiguration, &sCreateFHIRDatastoreRequest_ProfileConfiguration, &sCreateFHIRDatastoreRequest_BackupConfiguration}, Hash: &hCreateFHIRDatastoreRequest}
-var mCreateFHIRDatastoreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFHIRDatastoreResponse_DatastoreId, &sCreateFHIRDatastoreResponse_DatastoreArn, &sCreateFHIRDatastoreResponse_DatastoreStatus, &sCreateFHIRDatastoreResponse_DatastoreEndpoint}}
-var mDeleteDataTransformationProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataTransformationProfileRequest_ProfileId}}
-var mDeleteDataTransformationProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataTransformationProfileResponse_ProfileId, &sDeleteDataTransformationProfileResponse_ProfileName, &sDeleteDataTransformationProfileResponse_DeletionTime}}
-var mDeleteFHIRDatastoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteFHIRDatastoreRequest_DatastoreId}}
-var mDeleteFHIRDatastoreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteFHIRDatastoreResponse_DatastoreId, &sDeleteFHIRDatastoreResponse_DatastoreArn, &sDeleteFHIRDatastoreResponse_DatastoreStatus, &sDeleteFHIRDatastoreResponse_DatastoreEndpoint}}
-var mDescribeDataTransformationJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDataTransformationJobRequest_JobId}}
-var mDescribeDataTransformationJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDataTransformationJobResponse_TransformationJobProperties}}
-var mDescribeFHIRDatastoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFHIRDatastoreRequest_DatastoreId}}
-var mDescribeFHIRDatastoreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFHIRDatastoreResponse_DatastoreProperties}}
-var mDescribeFHIRExportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFHIRExportJobRequest_DatastoreId, &sDescribeFHIRExportJobRequest_JobId}}
-var mDescribeFHIRExportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFHIRExportJobResponse_ExportJobProperties}}
-var mDescribeFHIRImportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFHIRImportJobRequest_DatastoreId, &sDescribeFHIRImportJobRequest_JobId}}
-var mDescribeFHIRImportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFHIRImportJobResponse_ImportJobProperties}}
-var mGetDataTransformationProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataTransformationProfileRequest_ProfileId, &sGetDataTransformationProfileRequest_ProfileVersion}}
-var mGetDataTransformationProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataTransformationProfileResponse_ProfileId, &sGetDataTransformationProfileResponse_Version, &sGetDataTransformationProfileResponse_SourceFormat, &sGetDataTransformationProfileResponse_TargetFormat, &sGetDataTransformationProfileResponse_ProfileMapping, &sGetDataTransformationProfileResponse_ProfileName, &sGetDataTransformationProfileResponse_ProfileDescription, &sGetDataTransformationProfileResponse_ChangeDescription, &sGetDataTransformationProfileResponse_LastUpdatedAt}, Hash: &hGetDataTransformationProfileResponse}
-var mListDataTransformationJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataTransformationJobsRequest_MaxResults, &sListDataTransformationJobsRequest_NextToken, &sListDataTransformationJobsRequest_JobStatus, &sListDataTransformationJobsRequest_JobName, &sListDataTransformationJobsRequest_SubmittedAfter, &sListDataTransformationJobsRequest_SubmittedBefore}}
-var mListDataTransformationJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataTransformationJobsResponse_Items, &sListDataTransformationJobsResponse_NextToken}}
-var mListDataTransformationProfilesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataTransformationProfilesRequest_SourceFormat, &sListDataTransformationProfilesRequest_MaxResults, &sListDataTransformationProfilesRequest_NextToken}}
-var mListDataTransformationProfilesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataTransformationProfilesResponse_Items, &sListDataTransformationProfilesResponse_NextToken}}
-var mListDataTransformationProfileVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataTransformationProfileVersionsRequest_ProfileId, &sListDataTransformationProfileVersionsRequest_MaxResults, &sListDataTransformationProfileVersionsRequest_NextToken}}
-var mListDataTransformationProfileVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDataTransformationProfileVersionsResponse_Items, &sListDataTransformationProfileVersionsResponse_NextToken}}
-var mListFHIRDatastoresRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListFHIRDatastoresRequest_Filter, &sListFHIRDatastoresRequest_NextToken, &sListFHIRDatastoresRequest_MaxResults}}
-var mListFHIRDatastoresResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListFHIRDatastoresResponse_DatastorePropertiesList, &sListFHIRDatastoresResponse_NextToken}}
-var mListFHIRExportJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListFHIRExportJobsRequest_DatastoreId, &sListFHIRExportJobsRequest_NextToken, &sListFHIRExportJobsRequest_MaxResults, &sListFHIRExportJobsRequest_JobName, &sListFHIRExportJobsRequest_JobStatus, &sListFHIRExportJobsRequest_SubmittedBefore, &sListFHIRExportJobsRequest_SubmittedAfter}}
-var mListFHIRExportJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListFHIRExportJobsResponse_ExportJobPropertiesList, &sListFHIRExportJobsResponse_NextToken}}
-var mListFHIRImportJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListFHIRImportJobsRequest_DatastoreId, &sListFHIRImportJobsRequest_NextToken, &sListFHIRImportJobsRequest_MaxResults, &sListFHIRImportJobsRequest_JobName, &sListFHIRImportJobsRequest_JobStatus, &sListFHIRImportJobsRequest_SubmittedBefore, &sListFHIRImportJobsRequest_SubmittedAfter}}
-var mListFHIRImportJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListFHIRImportJobsResponse_ImportJobPropertiesList, &sListFHIRImportJobsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceARN}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mPublishDataTransformationProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishDataTransformationProfileRequest_ProfileId, &sPublishDataTransformationProfileRequest_SourceFormat, &sPublishDataTransformationProfileRequest_FromExistingVersion, &sPublishDataTransformationProfileRequest_ChangeDescription}}
-var mPublishDataTransformationProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishDataTransformationProfileResponse_ProfileId, &sPublishDataTransformationProfileResponse_Version, &sPublishDataTransformationProfileResponse_SourceFormat, &sPublishDataTransformationProfileResponse_TargetFormat, &sPublishDataTransformationProfileResponse_ProfileName, &sPublishDataTransformationProfileResponse_LastUpdatedAt}}
-var mRestoreFHIRDatastoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreFHIRDatastoreRequest_SourceDatastoreId, &sRestoreFHIRDatastoreRequest_RestoreConfiguration, &sRestoreFHIRDatastoreRequest_DatastoreName, &sRestoreFHIRDatastoreRequest_SseConfiguration, &sRestoreFHIRDatastoreRequest_ClientToken, &sRestoreFHIRDatastoreRequest_Tags, &sRestoreFHIRDatastoreRequest_IdentityProviderConfiguration, &sRestoreFHIRDatastoreRequest_AnalyticsConfiguration, &sRestoreFHIRDatastoreRequest_NlpConfiguration, &sRestoreFHIRDatastoreRequest_ProfileConfiguration}, Hash: &hRestoreFHIRDatastoreRequest}
-var mRestoreFHIRDatastoreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreFHIRDatastoreResponse_DatastoreId, &sRestoreFHIRDatastoreResponse_DatastoreArn, &sRestoreFHIRDatastoreResponse_DatastoreStatus, &sRestoreFHIRDatastoreResponse_DatastoreEndpoint}}
-var mStartDataTransformationJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDataTransformationJobRequest_InputDataConfig, &sStartDataTransformationJobRequest_OutputDataConfig, &sStartDataTransformationJobRequest_DataAccessRoleArn, &sStartDataTransformationJobRequest_ClientToken, &sStartDataTransformationJobRequest_JobName, &sStartDataTransformationJobRequest_ProfileId, &sStartDataTransformationJobRequest_DriftDetectionEnabled, &sStartDataTransformationJobRequest_ProvenanceEnabled}}
-var mStartDataTransformationJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDataTransformationJobResponse_JobId, &sStartDataTransformationJobResponse_JobStatus}}
-var mStartFHIRExportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartFHIRExportJobRequest_JobName, &sStartFHIRExportJobRequest_OutputDataConfig, &sStartFHIRExportJobRequest_DatastoreId, &sStartFHIRExportJobRequest_DataAccessRoleArn, &sStartFHIRExportJobRequest_ClientToken}}
-var mStartFHIRExportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartFHIRExportJobResponse_JobId, &sStartFHIRExportJobResponse_JobStatus, &sStartFHIRExportJobResponse_DatastoreId}}
-var mStartFHIRImportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartFHIRImportJobRequest_JobName, &sStartFHIRImportJobRequest_InputDataConfig, &sStartFHIRImportJobRequest_JobOutputDataConfig, &sStartFHIRImportJobRequest_DatastoreId, &sStartFHIRImportJobRequest_DataAccessRoleArn, &sStartFHIRImportJobRequest_ClientToken, &sStartFHIRImportJobRequest_ValidationLevel, &sStartFHIRImportJobRequest_ProfileId, &sStartFHIRImportJobRequest_InputFormat, &sStartFHIRImportJobRequest_DriftDetectionEnabled, &sStartFHIRImportJobRequest_ProvenanceEnabled}, Hash: &hStartFHIRImportJobRequest}
-var mStartFHIRImportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartFHIRImportJobResponse_JobId, &sStartFHIRImportJobResponse_JobStatus, &sStartFHIRImportJobResponse_DatastoreId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceARN, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceARN, &sUntagResourceRequest_TagKeys}}
-var mUpdateDataTransformationProfileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataTransformationProfileRequest_ProfileId, &sUpdateDataTransformationProfileRequest_ProfileMapping, &sUpdateDataTransformationProfileRequest_ChangeDescription}}
-var mUpdateDataTransformationProfileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataTransformationProfileResponse_ProfileId, &sUpdateDataTransformationProfileResponse_SourceFormat, &sUpdateDataTransformationProfileResponse_TargetFormat, &sUpdateDataTransformationProfileResponse_ProfileName, &sUpdateDataTransformationProfileResponse_LastUpdatedAt}}
-var mUpdateFHIRDatastoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFHIRDatastoreRequest_DatastoreId, &sUpdateFHIRDatastoreRequest_DatastoreName, &sUpdateFHIRDatastoreRequest_AnalyticsConfiguration, &sUpdateFHIRDatastoreRequest_NlpConfiguration, &sUpdateFHIRDatastoreRequest_ProfileConfiguration, &sUpdateFHIRDatastoreRequest_IdentityProviderConfiguration, &sUpdateFHIRDatastoreRequest_BackupConfiguration}}
-var mUpdateFHIRDatastoreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFHIRDatastoreResponse_DatastoreProperties}}
-var mUpdateProfileWithAgentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProfileWithAgentRequest_ProfileId, &sUpdateProfileWithAgentRequest_InputMessage, &sUpdateProfileWithAgentRequest_ConversationId}}
-var mUpdateProfileWithAgentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProfileWithAgentResponse_AgentResponse}}
+var mrhKV = l(&sxSnA)
+var m3jeB = l(&sM05z, &slqm5, &sdub0, &sKmG5, &sNMn8)
+var m2zDE = l(&sTzGQ, &sV9xp)
+var mc3tN = l(&sgQ2h, &sJdRs)
+var m5FMr = l(&sqeRJ, &sX14k, &sTKIx, &stQLP, &seXTJ)
+var mgNDP = l(&s9J3G)
+var m8U3U = l(&sIK5Z, &s2bCg, &syiZk, &siUZF, &syfVP, &sCkzD)
+var miaTE = l(&svZhy, &s4qK2, &s5pMi)
+var mmQvV = l(&sL5EI, &sHY6K, &sA4ce, &sMJhc)
+var mTfak = l(&scuXQ, &s1Sln)
+var mUocC = l(&sRsJR)
+var mBvqU = l(&sN5U1, &spxjP)
+var mrXRE = l(&sNc7w)
+var mhaxT = l(&skkRC)
+var mbe3f = l(&sHzOH, &swGy2, &sh1Lv, &sWszX)
+var mcbmG = l(&shD9l, &sWk4f, &sDNXb, &sn9q2, &sm7H6)
+var mUyrh = l(&sQEsS, &sCi3A, &s5bSi, &s041Z)
+var m1zd1 = lh(&h1zd1, &sLKSO, &sDX7T, &siwCD, &sXVOD, &swBwJ, &sX6wL, &spGio, &svGnr, &sUP07, &szQrT, &si2Lp, &suwo6, &skUOy, &sPBV6, &sbUxt)
+var m2qSE = l(&smW67)
+var mCBcJ = l(&s0HX8, &sC68y, &sFB6a, &sLjR3, &sgDbN, &shZVk, &sUK8s)
+var mRjFv = l(&sqPUt)
+var mOrBS = l(&s3mPx, &so0ZI, &soLcI, &si9z3, &sWzot, &sPgOI, &seZlA)
+var mB6Lc = l(&sVBO2)
+var mCUSs = l(&sUWCo, &sdQWT, &s3DWT, &snja2, &smKzF, &sv1bT, &sgjq7)
+var muaoB = l(&swCCx)
+var mWKul = l(&sBKmS, &sszLP)
+var m68F1 = l(&sh5px)
+var mJlZU = l(&sImpm, &sP1Iw, &szRBy)
+var mQ0Bt = l(&sQbFt, &sXQAN)
+var mMoWE = l(&s1euB, &sJsDQ)
+var mCUhZ = l(&saJsg, &sZR0s)
+var mpZSf = l(&s8Wsd, &sF0nx)
+var mQEcU = lh(&hQEcU, &s5Kgd, &s6cGZ, &sm1Dj, &ssKzp, &shjQH, &sHJrF, &sGZRE, &sQBei, &sGzY7)
+var mNZtt = l(&sIz1Q)
+var mA7Mz = l(&sqeGa)
+var mwgmy = l(&sHxY1)
+var mhssF = l(&stePI, &sOuNA, &sLJCn, &sAlFs)
+var mEmJg = lh(&hEmJg, &saNWl, &s1cU9, &sc9Wb, &swbYV, &s6XAZ, &sd3VN, &sxvsf, &shA6t, &sYYWf, &sUFQX, &svJQ1, &swXLK)
+var mMtpv = l(&svo48)
+var mb6mr = l(&soHTJ)
+var mw1MU = l(&svx6u)
+var m57zO = lh(&h57zO, &sdutm, &sKrfy, &sXN9b, &sVaO3, &sXbVV, &sRvj8, &sGj6c, &sZqSm, &s9kVs, &sA3yy, &suv4B, &ssuxr, &sMQVB, &syMac, &s82E1, &sO8wc, &sfsWj)
+var muDlJ = lh(&huDlJ, &suHLS, &slXgu, &szV1b, &sRAah, &sx2aP, &sVHJ7, &slJQH, &shlqC, &sgfQm, &sR0G1)
+var mlmCl = l(&sKXs0, &sRWYx)
+var mJIdP = l(&s6wdn)
+var m0Ciz = l(&s4FEN, &sOGj9, &sNsVI, &sJYXc)
+var msBLF = l(&ssU71)
+var mIerk = l(&sj7fe)
+var mrvM9 = l(&sOjEr)
+var maNnb = l(&s9Tl3)
+var muQw2 = l(&sK18q, &sGegG)
+var mj8aL = l(&sZvJe)
+var mSspY = l(&sdeYh)
+var mvunP = l(&sYgrR)
+var mYx0D = l(&sUVZG)
+var mMRnk = l(&szX2Y, &s4Kol)
+var m6AlJ = l(&sYokC)
+var m0a0b = l(&sCqnO)
+var murMa = l(&sw0MF, &sqdLz)
+var mm2yl = l(&szy92)
+var msf3i = l(&sb726)
+var m5fqj = l(&sitSt, &sSF18)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mRgUH = l(&sdNmW)
+var mrnW9 = l(&sewgd)
+var mOkKV = l(&smGb8)
+var m5gTO = l(&snzL8, &sKpqv)
+var mZR7q = l(&sNqHG, &sbTcb, &sZx3t, &sjrv4)
+var mSATA = lh(&hSATA, &swqm3, &srNoV, &s3eRH, &srseN, &sUxT4, &sG12D, &s2BKG, &stxvj, &sn8Yv, &sEUV7, &sM88d, &sDvuH, &sxjpP, &sCvkP, &siAgW)
+var m7mKE = l(&ssivf, &sRAx7, &shhmi, &sw55w, &sakEp, &s7XZ6)
+var mWvYi = l(&sRt4a, &sfZIm, &sQRk6, &saUvs, &sQZXt, &sFUs8)
+var mHks2 = l(&sfY8t)
+var mQh2o = l(&s2naU)
+var mOfYK = l(&sd9Ix)
+var mge8E = l(&sdYjd, &syEXV, &sP2hS)
+var mnv0G = l(&s3Veu, &sfGlc, &soIkq, &ss8hC, &spid0, &syY9n, &sTk4S)
+var mIYBA = l(&ssrCv, &sKhHZ, &sLpO2, &sXEAr, &sdWLp, &sSjc1)
+var mnWYy = lh(&hnWYy, &sml8t, &sdV3V, &s0aNM, &s5G0Z, &srlXj, &syyiH, &svLOa, &s4oDP, &sS3cj, &sGGi7, &sI7Pi)
+var mCWIm = l(&s6RWC, &sd8CD, &s8I4D, &sWaoT)
+var mlsEY = l(&saE4p)
+var ml87n = l(&sfAtK, &sgNx3, &szqzk)
+var mhCAG = l(&sR8GD)
+var mFO88 = l(&sUU0r, &snEN0, &s5C8t, &swtMy)
+var miCMv = l(&s4p13)
+var mhHO7 = l(&sCZgc)
+var m63b3 = l(&syRzJ)
+var mZWl7 = l(&sTrmi)
+var me7ou = l(&sgaXC, &saM3Y)
+var mGxiI = l(&sdJGe)
+var mo5PJ = l(&sBxHq, &sAvPT)
+var mDinC = l(&sDgE8)
+var mBuCe = l(&siwyU, &sGqwe)
+var mAaDm = lh(&hAaDm, &smcXC, &sqhIu, &ssFL1, &sDwol, &skcoA, &sdg81, &sY97i, &sdeFy, &sr7K8)
+var mNFnf = l(&sTSm1, &sQZiR, &sV3Jd, &sr65w, &sSRpl, &sOKQ6)
+var mkHwZ = l(&s9qDy, &sPWQV)
+var mG7fV = l(&sNpZb, &spr7p, &s9kEC)
+var mtpnQ = l(&syeNL, &swGh8)
+var mceKx = l(&sFAp8, &sprl8, &sSYYK)
+var mae9Q = l(&syEsc, &s3lOu)
+var mdznM = l(&seIcn, &swgnN, &sg9IP)
+var mm2Xk = l(&sM8i3, &seOCt)
+var m2YFi = l(&seLYy, &sC9Pc, &s0yN9, &sk2In, &sG2pL, &saIoc, &s4tUK)
+var mQsof = l(&sWOeE, &s2Uf4)
+var mSNiT = l(&s9ktL, &sfCkt, &suglz, &sGEfl, &sSEqp, &sciyg, &sc5Oz)
+var mYSzN = l(&sfolA, &sIApT)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var m5yd3 = l(&si82X, &sJUgU, &sxDIT, &slgS1)
+var mLWEO = l(&sWdVr, &sCMie, &sS2em, &sNWZC, &srj7E, &snhyC)
+var mbn6V = lh(&hbn6V, &sK8jj, &sHZ7D, &sNWRI, &s0wbE, &sTOSE, &slXnu, &sJWJB, &sBst2, &s9YtM, &sOZDv)
+var mfgoe = l(&saiPj, &suDFr, &sSQYp, &s7Usy)
+var mnAtu = l(&se1M5, &sgVHC, &sXxXD, &sdT69, &sZs3P, &sFBLS, &syjov, &sGLLZ)
+var meOsR = l(&sN2V3, &sroUO)
+var mNAxI = l(&s5H2T, &szvlo, &sxlaX, &sT7Pn, &sy92H)
+var mTjap = l(&sYhuc, &sNOG0, &syRmF)
+var mGJyX = lh(&hGJyX, &saYnu, &ssW3w, &sq7wO, &sbqlL, &sGwBT, &swALK, &soBiE, &sFmUg, &s5ahV, &ss6NM, &sADKH)
+var mBDLm = l(&sqBuS, &sT70z, &sPaCj)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var m924h = l(&seQDc, &sOVvE, &s4Q7e)
+var mOykC = l(&sO7X3, &sJyhl, &sOIPq, &sM623, &seGU9)
+var mMxkN = l(&sVxX7, &sySf9, &sDeXq, &s5HGG, &soKfs, &sa2vG, &ssmvk)
+var mcle0 = l(&sGtCs)
+var myy65 = l(&s6p09, &s4dLN, &svI8I)
+var mY7XW = l(&sTV0e)
 
-var hDatastoreProperties = smithy.MemberHash{Seed: 93, Slots: []uint16{
+var h1zd1 = smithy.MemberHash{Seed: 93, Slots: []uint16{
 	7, 0, 0, 1, 15, 0, 12, 6, 0, 8, 0, 0, 13, 11, 5, 0, 9, 0, 0, 4, 0, 2, 0, 0,
 	0, 0, 3, 10, 14, 0, 0, 0,
 }}
-var hExportJobProperties = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hQEcU = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 7, 0, 0, 0, 6, 0, 0, 0, 0, 0, 2, 0, 0, 4, 1, 3, 0, 0, 0, 9,
 	0, 8, 0, 0, 0, 0, 0, 5,
 }}
-var hImportJobProperties = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hEmJg = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 9, 7, 0, 1, 5, 0, 12, 0, 0, 0, 11, 8, 0, 0, 6, 2, 0, 0,
 	0, 0, 4, 0, 0, 0, 10, 3,
 }}
-var hJobProgressReport = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var h57zO = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 7, 15, 0, 0, 0, 1, 0, 0, 9, 0, 10, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0,
 	17, 0, 0, 2, 11, 0, 16, 0, 0, 4, 0, 0, 0, 0, 0, 6, 0, 0, 0, 12, 0, 0, 3, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 5, 0, 0, 0, 13,
 }}
-var hJobStatus = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var huDlJ = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 1, 0, 5, 0, 4, 0, 0, 10, 0, 0, 0, 0, 9, 0, 0, 0, 0, 8, 2, 3, 0, 0, 0,
 	0, 0, 6, 0, 0, 0, 7, 0,
 }}
-var hTransformationJobProperties = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hSATA = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	6, 0, 0, 0, 9, 12, 0, 8, 0, 0, 10, 4, 2, 14, 5, 0, 7, 3, 0, 0, 1, 0, 13, 0,
 	0, 0, 0, 15, 0, 0, 0, 11,
 }}
-var hCreateFHIRDatastoreRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hnWYy = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 10, 6, 2, 4, 0, 0, 7, 0, 0, 9, 0, 3,
 	0, 11, 1, 5, 0, 0, 0, 0,
 }}
-var hGetDataTransformationProfileResponse = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hAaDm = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 7, 8, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 4, 9, 0, 1, 0, 6, 0,
 	0, 0, 3, 0, 0, 0, 5, 0,
 }}
-var hRestoreFHIRDatastoreRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hbn6V = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 1, 0, 10, 6, 0, 0, 0, 0, 7, 0, 0, 9, 0, 4,
 	2, 0, 3, 5, 0, 0, 0, 0,
 }}
-var hStartFHIRImportJobRequest = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hGJyX = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 5, 1, 0, 7, 9, 6, 8, 0, 0, 0, 4, 0, 0, 11, 0, 10, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 2, 0, 0, 3,
 }}
 
-var sCreateDataTransformationProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataTransformationProfile, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataTransformationProfile})
-var sCreateFHIRDatastore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFHIRDatastore, Type: smithy.ShapeTypeOperation, Ext: &eCreateFHIRDatastore})
-var sDeleteDataTransformationProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataTransformationProfile, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataTransformationProfile})
-var sDeleteFHIRDatastore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFHIRDatastore, Type: smithy.ShapeTypeOperation, Ext: &eDeleteFHIRDatastore})
-var sDescribeDataTransformationJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDataTransformationJob, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDataTransformationJob})
-var sDescribeFHIRDatastore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFHIRDatastore, Type: smithy.ShapeTypeOperation, Ext: &eDescribeFHIRDatastore})
-var sDescribeFHIRExportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFHIRExportJob, Type: smithy.ShapeTypeOperation, Ext: &eDescribeFHIRExportJob})
-var sDescribeFHIRImportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFHIRImportJob, Type: smithy.ShapeTypeOperation, Ext: &eDescribeFHIRImportJob})
-var sGetDataTransformationProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataTransformationProfile, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetDataTransformationProfile})
-var sListDataTransformationJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataTransformationJobs, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eListDataTransformationJobs})
-var sListDataTransformationProfiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataTransformationProfiles, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListDataTransformationProfiles})
-var sListDataTransformationProfileVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataTransformationProfileVersions, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListDataTransformationProfileVersions})
-var sListFHIRDatastores = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFHIRDatastores, Type: smithy.ShapeTypeOperation, Ext: &eListFHIRDatastores})
-var sListFHIRExportJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFHIRExportJobs, Type: smithy.ShapeTypeOperation, Ext: &eListFHIRExportJobs})
-var sListFHIRImportJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFHIRImportJobs, Type: smithy.ShapeTypeOperation, Ext: &eListFHIRImportJobs})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPublishDataTransformationProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishDataTransformationProfile, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &ePublishDataTransformationProfile})
-var sRestoreFHIRDatastore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreFHIRDatastore, Type: smithy.ShapeTypeOperation, Ext: &eRestoreFHIRDatastore})
-var sStartDataTransformationJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDataTransformationJob, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eStartDataTransformationJob})
-var sStartFHIRExportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartFHIRExportJob, Type: smithy.ShapeTypeOperation, Ext: &eStartFHIRExportJob})
-var sStartFHIRImportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartFHIRImportJob, Type: smithy.ShapeTypeOperation, Ext: &eStartFHIRImportJob})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateDataTransformationProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataTransformationProfile, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDataTransformationProfile})
-var sUpdateFHIRDatastore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFHIRDatastore, Type: smithy.ShapeTypeOperation, Ext: &eUpdateFHIRDatastore})
-var sUpdateProfileWithAgent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProfileWithAgent, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProfileWithAgent})
-var s_HealthLake = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthLake, Type: smithy.ShapeTypeService, Ext: &e_HealthLake})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_HealthLakeString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAgentErrorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAgentErrorType, Members: &mAgentErrorType, Type: smithy.ShapeTypeEnum, Ext: &eAgentErrorType})
-var sAgentErrorType_InternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternalServerException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAgentErrorType_InternalServerException})
-var sAgentErrorType_ResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceNotFoundException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAgentErrorType_ResourceNotFoundException})
-var sAgentErrorType_ValidationException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAgentErrorType_ValidationException})
-var sAgentErrorType_AccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessDeniedException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAgentErrorType_AccessDeniedException})
-var sAgentErrorType_ThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ThrottlingException", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAgentErrorType_ThrottlingException})
-var sAgentInputMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAgentInputMessage, Members: &mAgentInputMessage, Type: smithy.ShapeTypeStructure, Ext: &eAgentInputMessage})
-var sAgentInputMessage_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_AgentMessageString, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eAgentInputMessage_Body})
-var sAgentInputMessage_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iAgentInputMessageType, Members: &mAgentInputMessageType, Type: smithy.ShapeTypeEnum, Ext: &eAgentInputMessage_Type})
-var sAgentInputMessageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAgentInputMessageType, Members: &mAgentInputMessageType, Type: smithy.ShapeTypeEnum, Ext: &eAgentInputMessageType})
-var sAgentInputMessageType_NORMAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NORMAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAgentInputMessageType_NORMAL})
-var sAgentInputMessageType_USER_CONFIRMATION_RESPONSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER_CONFIRMATION_RESPONSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAgentInputMessageType_USER_CONFIRMATION_RESPONSE})
-var s_AgentMessageString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AgentMessageString, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &e_AgentMessageString})
-var sAgentOutputMessageStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAgentOutputMessageStream, Members: &mAgentOutputMessageStream, Traits: &t14, Type: smithy.ShapeTypeUnion, Ext: &eAgentOutputMessageStream})
-var sAgentOutputMessageStream_TextMessageEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextMessageEvent", ID: &iTextMessageEvent, Members: &mTextMessageEvent, Type: smithy.ShapeTypeStructure, Ext: &eAgentOutputMessageStream_TextMessageEvent})
-var sAgentOutputMessageStream_ProgressEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProgressEvent", ID: &iProgressEvent, Members: &mProgressEvent, Type: smithy.ShapeTypeStructure, Ext: &eAgentOutputMessageStream_ProgressEvent})
-var sAgentOutputMessageStream_HeartbeatEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HeartbeatEvent", ID: &iHeartbeatEvent, Type: smithy.ShapeTypeStructure, Ext: &eAgentOutputMessageStream_HeartbeatEvent})
-var sAgentOutputMessageStream_ErrorEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorEvent", ID: &iErrorEvent, Members: &mErrorEvent, Type: smithy.ShapeTypeStructure, Ext: &eAgentOutputMessageStream_ErrorEvent})
-var sAgentOutputMessageStream_EndOfOutputEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndOfOutputEvent", ID: &iEndOfOutputEvent, Members: &mEndOfOutputEvent, Type: smithy.ShapeTypeStructure, Ext: &eAgentOutputMessageStream_EndOfOutputEvent})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var sAnalyticsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyticsConfiguration, Members: &mAnalyticsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAnalyticsConfiguration})
-var sAnalyticsConfiguration_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAnalyticsStatus, Members: &mAnalyticsStatus, Type: smithy.ShapeTypeEnum, Ext: &eAnalyticsConfiguration_Status})
-var sAnalyticsStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyticsStatus, Members: &mAnalyticsStatus, Type: smithy.ShapeTypeEnum, Ext: &eAnalyticsStatus})
-var sAnalyticsStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalyticsStatus_ENABLED})
-var sAnalyticsStatus_ENABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalyticsStatus_ENABLING})
-var sAnalyticsStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalyticsStatus_DISABLED})
-var sAnalyticsStatus_DISABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalyticsStatus_DISABLING})
-var sAnalyticsStatus_PAUSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAUSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalyticsStatus_PAUSING})
-var sAnalyticsStatus_PAUSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAUSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalyticsStatus_PAUSED})
-var sAuthorizationStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthorizationStrategy, Members: &mAuthorizationStrategy, Type: smithy.ShapeTypeEnum, Ext: &eAuthorizationStrategy})
-var sAuthorizationStrategy_SMARTV1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMARTV1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthorizationStrategy_SMARTV1})
-var sAuthorizationStrategy_SMART_ON_FHIR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMART_ON_FHIR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthorizationStrategy_SMART_ON_FHIR})
-var sAuthorizationStrategy_AWS_AUTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_AUTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthorizationStrategy_AWS_AUTH})
-var sBackupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackupConfiguration, Members: &mBackupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eBackupConfiguration})
-var sBackupConfiguration_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iBackupStatus, Members: &mBackupStatus, Type: smithy.ShapeTypeEnum, Ext: &eBackupConfiguration_Status})
-var sBackupConfiguration_BackupType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupType", ID: &iBackupType, Members: &mBackupType, Type: smithy.ShapeTypeEnum, Ext: &eBackupConfiguration_BackupType})
-var sBackupConfiguration_RetentionPeriodInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionPeriodInDays", ID: &i_BackupRetentionPeriodInDays, Type: smithy.ShapeTypeInteger, Ext: &eBackupConfiguration_RetentionPeriodInDays})
-var sBackupConfiguration_BackupTagsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupTagsEnabled", ID: &i_HealthLakeBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eBackupConfiguration_BackupTagsEnabled})
-var s_BackupRetentionPeriodInDays = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BackupRetentionPeriodInDays, Type: smithy.ShapeTypeInteger, Ext: &e_BackupRetentionPeriodInDays})
-var sBackupStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackupStatus, Members: &mBackupStatus, Type: smithy.ShapeTypeEnum, Ext: &eBackupStatus})
-var sBackupStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBackupStatus_ENABLED})
-var sBackupStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBackupStatus_DISABLED})
-var sBackupType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackupType, Members: &mBackupType, Type: smithy.ShapeTypeEnum, Ext: &eBackupType})
-var sBackupType_CONTINUOUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTINUOUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBackupType_CONTINUOUS})
-var s_BoundedLengthString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &e_BoundedLengthString})
-var s_BoundedString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &e_BoundedString})
-var s_ChangeDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChangeDescription, Type: smithy.ShapeTypeString, Ext: &e_ChangeDescription})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var s_ClientTokenString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientTokenString, Type: smithy.ShapeTypeString, Ext: &e_ClientTokenString})
-var sCmkType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCmkType, Members: &mCmkType, Type: smithy.ShapeTypeEnum, Ext: &eCmkType})
-var sCmkType_CM_CMK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CM_CMK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCmkType_CM_CMK})
-var sCmkType_AO_CMK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AO_CMK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCmkType_AO_CMK})
-var s_ConfigurationMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationMetadata, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationMetadata})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_HealthLakeString, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sContinuousBackupRestoreConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContinuousBackupRestoreConfiguration, Members: &mContinuousBackupRestoreConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eContinuousBackupRestoreConfiguration})
-var sContinuousBackupRestoreConfiguration_RestorePointTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RestorePointTime", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eContinuousBackupRestoreConfiguration_RestorePointTime})
-var s_ConversationIdString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConversationIdString, Type: smithy.ShapeTypeString, Ext: &e_ConversationIdString})
-var sCreateDataTransformationProfileSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataTransformationProfileSource, Members: &mCreateDataTransformationProfileSource, Type: smithy.ShapeTypeUnion, Ext: &eCreateDataTransformationProfileSource})
-var sCreateDataTransformationProfileSource_StarterProfile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StarterProfile", ID: &iStarterProfileSource, Members: &mStarterProfileSource, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataTransformationProfileSource_StarterProfile})
-var sCreateDataTransformationProfileSource_ExistingVersionedProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExistingVersionedProfileId", ID: &iExistingVersionedProfileSource, Members: &mExistingVersionedProfileSource, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataTransformationProfileSource_ExistingVersionedProfileId})
-var sCreateDataTransformationProfileSource_ProfileMapping = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileMapping", ID: &iProfileMappingSource, Members: &mProfileMappingSource, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataTransformationProfileSource_ProfileMapping})
-var sCreateDataTransformationProfileSource_SampleData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleData", ID: &iSampleDataSource, Members: &mSampleDataSource, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataTransformationProfileSource_SampleData})
-var s_DatastoreArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatastoreArn, Type: smithy.ShapeTypeString, Ext: &e_DatastoreArn})
-var sDatastoreBackupStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatastoreBackupStatus, Members: &mDatastoreBackupStatus, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreBackupStatus})
-var sDatastoreBackupStatus_Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configuration", ID: &iBackupConfiguration, Members: &mBackupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreBackupStatus_Configuration})
-var sDatastoreBackupStatus_BackupEnabledAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupEnabledAt", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDatastoreBackupStatus_BackupEnabledAt})
-var sDatastoreBackupStatus_EarliestRestorePoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EarliestRestorePoint", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDatastoreBackupStatus_EarliestRestorePoint})
-var sDatastoreBackupStatus_LatestRestorePoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestRestorePoint", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDatastoreBackupStatus_LatestRestorePoint})
-var sDatastoreBackupStatus_ScheduledPermanentDeletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduledPermanentDeletionTime", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDatastoreBackupStatus_ScheduledPermanentDeletionTime})
-var sDatastoreFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatastoreFilter, Members: &mDatastoreFilter, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreFilter})
-var sDatastoreFilter_DatastoreName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreName", ID: &i_DatastoreName, Type: smithy.ShapeTypeString, Ext: &eDatastoreFilter_DatastoreName})
-var sDatastoreFilter_DatastoreStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreStatus", ID: &iDatastoreStatus, Members: &mDatastoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eDatastoreFilter_DatastoreStatus})
-var sDatastoreFilter_CreatedBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedBefore", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDatastoreFilter_CreatedBefore})
-var sDatastoreFilter_CreatedAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAfter", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDatastoreFilter_CreatedAfter})
-var s_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &e_DatastoreId})
-var s_DatastoreName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatastoreName, Type: smithy.ShapeTypeString, Ext: &e_DatastoreName})
-var sDatastoreProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatastoreProperties, Members: &mDatastoreProperties, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreProperties})
-var sDatastoreProperties_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eDatastoreProperties_DatastoreId})
-var sDatastoreProperties_DatastoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreArn", ID: &i_DatastoreArn, Type: smithy.ShapeTypeString, Ext: &eDatastoreProperties_DatastoreArn})
-var sDatastoreProperties_DatastoreName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreName", ID: &i_DatastoreName, Type: smithy.ShapeTypeString, Ext: &eDatastoreProperties_DatastoreName})
-var sDatastoreProperties_DatastoreStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreStatus", ID: &iDatastoreStatus, Members: &mDatastoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eDatastoreProperties_DatastoreStatus})
-var sDatastoreProperties_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDatastoreProperties_CreatedAt})
-var sDatastoreProperties_DatastoreTypeVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreTypeVersion", ID: &iFHIRVersion, Members: &mFHIRVersion, Type: smithy.ShapeTypeEnum, Ext: &eDatastoreProperties_DatastoreTypeVersion})
-var sDatastoreProperties_DatastoreEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreEndpoint", ID: &i_HealthLakeString, Type: smithy.ShapeTypeString, Ext: &eDatastoreProperties_DatastoreEndpoint})
-var sDatastoreProperties_SseConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SseConfiguration", ID: &iSseConfiguration, Members: &mSseConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreProperties_SseConfiguration})
-var sDatastoreProperties_PreloadDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreloadDataConfig", ID: &iPreloadDataConfig, Members: &mPreloadDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreProperties_PreloadDataConfig})
-var sDatastoreProperties_IdentityProviderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderConfiguration", ID: &iIdentityProviderConfiguration, Members: &mIdentityProviderConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreProperties_IdentityProviderConfiguration})
-var sDatastoreProperties_ErrorCause = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCause", ID: &iErrorCause, Members: &mErrorCause, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreProperties_ErrorCause})
-var sDatastoreProperties_NlpConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NlpConfiguration", ID: &iNlpConfiguration, Members: &mNlpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreProperties_NlpConfiguration})
-var sDatastoreProperties_AnalyticsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalyticsConfiguration", ID: &iAnalyticsConfiguration, Members: &mAnalyticsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreProperties_AnalyticsConfiguration})
-var sDatastoreProperties_ProfileConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileConfiguration", ID: &iProfileConfiguration, Members: &mProfileConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreProperties_ProfileConfiguration})
-var sDatastoreProperties_BackupStatusInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupStatusInfo", ID: &iDatastoreBackupStatus, Members: &mDatastoreBackupStatus, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreProperties_BackupStatusInfo})
-var s_DatastorePropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatastorePropertiesList, Members: &m_DatastorePropertiesList, Type: smithy.ShapeTypeList, Ext: &e_DatastorePropertiesList})
-var s_DatastorePropertiesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatastoreProperties, Members: &mDatastoreProperties, Type: smithy.ShapeTypeStructure, Ext: &e_DatastorePropertiesList_member})
-var sDatastoreStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatastoreStatus, Members: &mDatastoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eDatastoreStatus})
-var sDatastoreStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreStatus_CREATING})
-var sDatastoreStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreStatus_ACTIVE})
-var sDatastoreStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreStatus_DELETING})
-var sDatastoreStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreStatus_DELETED})
-var sDatastoreStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreStatus_CREATE_FAILED})
-var sDatastoreStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreStatus_UPDATING})
-var sDatastoreStatus_UPDATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreStatus_UPDATE_FAILED})
-var s_DataTransformationChatOptionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataTransformationChatOptionsList, Members: &m_DataTransformationChatOptionsList, Type: smithy.ShapeTypeList, Ext: &e_DataTransformationChatOptionsList})
-var s_DataTransformationChatOptionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DataTransformationChatOptionString, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &e_DataTransformationChatOptionsList_member})
-var s_DataTransformationChatOptionString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataTransformationChatOptionString, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &e_DataTransformationChatOptionString})
-var s_DataTransformationIamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataTransformationIamRoleArn, Type: smithy.ShapeTypeString, Ext: &e_DataTransformationIamRoleArn})
-var s_DataTransformationJobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataTransformationJobId, Type: smithy.ShapeTypeString, Ext: &e_DataTransformationJobId})
-var s_DataTransformationJobName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataTransformationJobName, Type: smithy.ShapeTypeString, Ext: &e_DataTransformationJobName})
-var s_DataTransformationNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataTransformationNextToken, Type: smithy.ShapeTypeString, Ext: &e_DataTransformationNextToken})
-var sDataTransformationProfileSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataTransformationProfileSummary, Members: &mDataTransformationProfileSummary, Type: smithy.ShapeTypeStructure, Ext: &eDataTransformationProfileSummary})
-var sDataTransformationProfileSummary_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ProfileIdString, Type: smithy.ShapeTypeString, Ext: &eDataTransformationProfileSummary_ProfileId})
-var sDataTransformationProfileSummary_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_ProfileVersion, Type: smithy.ShapeTypeInteger, Ext: &eDataTransformationProfileSummary_Version})
-var sDataTransformationProfileSummary_SourceFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFormat", ID: &iSourceFormat, Members: &mSourceFormat, Type: smithy.ShapeTypeEnum, Ext: &eDataTransformationProfileSummary_SourceFormat})
-var sDataTransformationProfileSummary_TargetFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetFormat", ID: &iTargetFormat, Members: &mTargetFormat, Type: smithy.ShapeTypeEnum, Ext: &eDataTransformationProfileSummary_TargetFormat})
-var sDataTransformationProfileSummary_ProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileName", ID: &i_ProfileNameString, Type: smithy.ShapeTypeString, Ext: &eDataTransformationProfileSummary_ProfileName})
-var sDataTransformationProfileSummary_ProfileDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileDescription", ID: &i_ProfileDescription, Type: smithy.ShapeTypeString, Ext: &eDataTransformationProfileSummary_ProfileDescription})
-var sDataTransformationProfileSummary_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDataTransformationProfileSummary_LastUpdatedAt})
-var s_DataTransformationProfileSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataTransformationProfileSummaryList, Members: &m_DataTransformationProfileSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DataTransformationProfileSummaryList})
-var s_DataTransformationProfileSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataTransformationProfileSummary, Members: &mDataTransformationProfileSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DataTransformationProfileSummaryList_member})
-var sDataTransformationProfileVersionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataTransformationProfileVersionSummary, Members: &mDataTransformationProfileVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &eDataTransformationProfileVersionSummary})
-var sDataTransformationProfileVersionSummary_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ProfileIdString, Type: smithy.ShapeTypeString, Ext: &eDataTransformationProfileVersionSummary_ProfileId})
-var sDataTransformationProfileVersionSummary_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_ProfileVersion, Type: smithy.ShapeTypeInteger, Ext: &eDataTransformationProfileVersionSummary_Version})
-var sDataTransformationProfileVersionSummary_SourceFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFormat", ID: &iSourceFormat, Members: &mSourceFormat, Type: smithy.ShapeTypeEnum, Ext: &eDataTransformationProfileVersionSummary_SourceFormat})
-var sDataTransformationProfileVersionSummary_TargetFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetFormat", ID: &iTargetFormat, Members: &mTargetFormat, Type: smithy.ShapeTypeEnum, Ext: &eDataTransformationProfileVersionSummary_TargetFormat})
-var sDataTransformationProfileVersionSummary_ProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileName", ID: &i_ProfileNameString, Type: smithy.ShapeTypeString, Ext: &eDataTransformationProfileVersionSummary_ProfileName})
-var sDataTransformationProfileVersionSummary_ChangeDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeDescription", ID: &i_ChangeDescription, Type: smithy.ShapeTypeString, Ext: &eDataTransformationProfileVersionSummary_ChangeDescription})
-var sDataTransformationProfileVersionSummary_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDataTransformationProfileVersionSummary_LastUpdatedAt})
-var s_DataTransformationProfileVersionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataTransformationProfileVersionSummaryList, Members: &m_DataTransformationProfileVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DataTransformationProfileVersionSummaryList})
-var s_DataTransformationProfileVersionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataTransformationProfileVersionSummary, Members: &mDataTransformationProfileVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DataTransformationProfileVersionSummaryList_member})
-var sDataTransformationS3Configuration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataTransformationS3Configuration, Members: &mDataTransformationS3Configuration, Type: smithy.ShapeTypeStructure, Ext: &eDataTransformationS3Configuration})
-var sDataTransformationS3Configuration_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Uri", ID: &i_DataTransformationS3Uri, Type: smithy.ShapeTypeString, Ext: &eDataTransformationS3Configuration_S3Uri})
-var sDataTransformationS3Configuration_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eDataTransformationS3Configuration_KmsKeyId})
-var s_DataTransformationS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataTransformationS3Uri, Type: smithy.ShapeTypeString, Ext: &e_DataTransformationS3Uri})
-var s_DataTransformationTagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataTransformationTagKey, Type: smithy.ShapeTypeString, Ext: &e_DataTransformationTagKey})
-var s_DataTransformationTagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataTransformationTagValue, Type: smithy.ShapeTypeString, Ext: &e_DataTransformationTagValue})
-var s_DateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_DateTime})
-var s_DefaultEnabledBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DefaultEnabledBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_DefaultEnabledBoolean})
-var s_DefaultProfiles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DefaultProfiles, Members: &m_DefaultProfiles, Type: smithy.ShapeTypeList, Ext: &e_DefaultProfiles})
-var s_DefaultProfiles_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_HealthLakeString, Type: smithy.ShapeTypeString, Ext: &e_DefaultProfiles_member})
-var s_EncryptionKeyID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionKeyID, Type: smithy.ShapeTypeString, Ext: &e_EncryptionKeyID})
-var sEndOfOutputEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndOfOutputEvent, Members: &mEndOfOutputEvent, Type: smithy.ShapeTypeStructure, Ext: &eEndOfOutputEvent})
-var sEndOfOutputEvent_FinalResponseMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FinalResponseMessage", ID: &i_AgentMessageString, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eEndOfOutputEvent_FinalResponseMessage})
-var sEndOfOutputEvent_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &i_DataTransformationChatOptionsList, Members: &m_DataTransformationChatOptionsList, Type: smithy.ShapeTypeList, Ext: &eEndOfOutputEvent_Options})
-var sEndOfOutputEvent_ConversationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConversationId", ID: &i_ConversationIdString, Type: smithy.ShapeTypeString, Ext: &eEndOfOutputEvent_ConversationId})
-var sErrorCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorCategory, Members: &mErrorCategory, Type: smithy.ShapeTypeEnum, Ext: &eErrorCategory})
-var sErrorCategory_RETRYABLE_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETRYABLE_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCategory_RETRYABLE_ERROR})
-var sErrorCategory_NON_RETRYABLE_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_RETRYABLE_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCategory_NON_RETRYABLE_ERROR})
-var sErrorCause = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorCause, Members: &mErrorCause, Type: smithy.ShapeTypeStructure, Ext: &eErrorCause})
-var sErrorCause_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eErrorCause_ErrorMessage})
-var sErrorCause_ErrorCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCategory", ID: &iErrorCategory, Members: &mErrorCategory, Type: smithy.ShapeTypeEnum, Ext: &eErrorCause_ErrorCategory})
-var sErrorEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorEvent, Members: &mErrorEvent, Type: smithy.ShapeTypeStructure, Ext: &eErrorEvent})
-var sErrorEvent_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iAgentErrorType, Members: &mAgentErrorType, Type: smithy.ShapeTypeEnum, Ext: &eErrorEvent_Error})
-var sErrorEvent_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_AgentMessageString, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eErrorEvent_Message})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sExistingVersionedProfileSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExistingVersionedProfileSource, Members: &mExistingVersionedProfileSource, Type: smithy.ShapeTypeStructure, Ext: &eExistingVersionedProfileSource})
-var sExistingVersionedProfileSource_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eExistingVersionedProfileSource_ProfileId})
-var sExistingVersionedProfileSource_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eExistingVersionedProfileSource_Version})
-var sExportJobProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportJobProperties, Members: &mExportJobProperties, Type: smithy.ShapeTypeStructure, Ext: &eExportJobProperties})
-var sExportJobProperties_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eExportJobProperties_JobId})
-var sExportJobProperties_JobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobName", ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &eExportJobProperties_JobName})
-var sExportJobProperties_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eExportJobProperties_JobStatus})
-var sExportJobProperties_SubmitTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmitTime", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eExportJobProperties_SubmitTime})
-var sExportJobProperties_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eExportJobProperties_EndTime})
-var sExportJobProperties_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eExportJobProperties_DatastoreId})
-var sExportJobProperties_OutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputDataConfig", ID: &iOutputDataConfig, Members: &mOutputDataConfig, Type: smithy.ShapeTypeUnion, Ext: &eExportJobProperties_OutputDataConfig})
-var sExportJobProperties_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eExportJobProperties_DataAccessRoleArn})
-var sExportJobProperties_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eExportJobProperties_Message})
-var s_ExportJobPropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExportJobPropertiesList, Members: &m_ExportJobPropertiesList, Type: smithy.ShapeTypeList, Ext: &e_ExportJobPropertiesList})
-var s_ExportJobPropertiesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExportJobProperties, Members: &mExportJobProperties, Type: smithy.ShapeTypeStructure, Ext: &e_ExportJobPropertiesList_member})
-var sFailedDependencyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailedDependencyException, Members: &mFailedDependencyException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eFailedDependencyException})
-var sFailedDependencyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_HealthLakeString, Type: smithy.ShapeTypeString, Ext: &eFailedDependencyException_Message})
-var sFHIRVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFHIRVersion, Members: &mFHIRVersion, Type: smithy.ShapeTypeEnum, Ext: &eFHIRVersion})
-var sFHIRVersion_R4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "R4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFHIRVersion_R4})
-var s_GenericDouble = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GenericDouble, Type: smithy.ShapeTypeDouble, Ext: &e_GenericDouble})
-var s_GenericLong = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GenericLong, Type: smithy.ShapeTypeLong, Ext: &e_GenericLong})
-var s_HealthLakeBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthLakeBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_HealthLakeBoolean})
-var s_HealthLakeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthLakeString, Type: smithy.ShapeTypeString, Ext: &e_HealthLakeString})
-var s_HealthLakeTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_HealthLakeTimestamp})
-var sHeartbeatEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHeartbeatEvent, Type: smithy.ShapeTypeStructure, Ext: &eHeartbeatEvent})
-var s_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArn})
-var sIdentityProviderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityProviderConfiguration, Members: &mIdentityProviderConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIdentityProviderConfiguration})
-var sIdentityProviderConfiguration_AuthorizationStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizationStrategy", ID: &iAuthorizationStrategy, Members: &mAuthorizationStrategy, Type: smithy.ShapeTypeEnum, Ext: &eIdentityProviderConfiguration_AuthorizationStrategy})
-var sIdentityProviderConfiguration_FineGrainedAuthorizationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FineGrainedAuthorizationEnabled", ID: &i_HealthLakeBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eIdentityProviderConfiguration_FineGrainedAuthorizationEnabled})
-var sIdentityProviderConfiguration_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metadata", ID: &i_ConfigurationMetadata, Type: smithy.ShapeTypeString, Ext: &eIdentityProviderConfiguration_Metadata})
-var sIdentityProviderConfiguration_IdpLambdaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdpLambdaArn", ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &eIdentityProviderConfiguration_IdpLambdaArn})
-var sImportJobProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportJobProperties, Members: &mImportJobProperties, Type: smithy.ShapeTypeStructure, Ext: &eImportJobProperties})
-var sImportJobProperties_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eImportJobProperties_JobId})
-var sImportJobProperties_JobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobName", ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &eImportJobProperties_JobName})
-var sImportJobProperties_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eImportJobProperties_JobStatus})
-var sImportJobProperties_SubmitTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmitTime", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImportJobProperties_SubmitTime})
-var sImportJobProperties_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImportJobProperties_EndTime})
-var sImportJobProperties_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eImportJobProperties_DatastoreId})
-var sImportJobProperties_InputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDataConfig", ID: &iInputDataConfig, Members: &mInputDataConfig, Type: smithy.ShapeTypeUnion, Ext: &eImportJobProperties_InputDataConfig})
-var sImportJobProperties_JobOutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobOutputDataConfig", ID: &iOutputDataConfig, Members: &mOutputDataConfig, Type: smithy.ShapeTypeUnion, Ext: &eImportJobProperties_JobOutputDataConfig})
-var sImportJobProperties_JobProgressReport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobProgressReport", ID: &iJobProgressReport, Members: &mJobProgressReport, Type: smithy.ShapeTypeStructure, Ext: &eImportJobProperties_JobProgressReport})
-var sImportJobProperties_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eImportJobProperties_DataAccessRoleArn})
-var sImportJobProperties_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eImportJobProperties_Message})
-var sImportJobProperties_ValidationLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationLevel", ID: &iValidationLevel, Members: &mValidationLevel, Type: smithy.ShapeTypeEnum, Ext: &eImportJobProperties_ValidationLevel})
-var s_ImportJobPropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImportJobPropertiesList, Members: &m_ImportJobPropertiesList, Type: smithy.ShapeTypeList, Ext: &e_ImportJobPropertiesList})
-var s_ImportJobPropertiesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImportJobProperties, Members: &mImportJobProperties, Type: smithy.ShapeTypeStructure, Ext: &e_ImportJobPropertiesList_member})
-var sInputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputDataConfig, Members: &mInputDataConfig, Type: smithy.ShapeTypeUnion, Ext: &eInputDataConfig})
-var sInputDataConfig_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eInputDataConfig_S3Uri})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_HealthLakeString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var s_JobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &e_JobId})
-var s_JobName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &e_JobName})
-var sJobProgressReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobProgressReport, Members: &mJobProgressReport, Type: smithy.ShapeTypeStructure, Ext: &eJobProgressReport})
-var sJobProgressReport_TotalNumberOfScannedFiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfScannedFiles", ID: &i_GenericLong, Type: smithy.ShapeTypeLong, Ext: &eJobProgressReport_TotalNumberOfScannedFiles})
-var sJobProgressReport_TotalSizeOfScannedFilesInMB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalSizeOfScannedFilesInMB", ID: &i_GenericDouble, Type: smithy.ShapeTypeDouble, Ext: &eJobProgressReport_TotalSizeOfScannedFilesInMB})
-var sJobProgressReport_TotalNumberOfImportedFiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfImportedFiles", ID: &i_GenericLong, Type: smithy.ShapeTypeLong, Ext: &eJobProgressReport_TotalNumberOfImportedFiles})
-var sJobProgressReport_TotalNumberOfResourcesScanned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfResourcesScanned", ID: &i_GenericLong, Type: smithy.ShapeTypeLong, Ext: &eJobProgressReport_TotalNumberOfResourcesScanned})
-var sJobProgressReport_TotalNumberOfResourcesImported = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfResourcesImported", ID: &i_GenericLong, Type: smithy.ShapeTypeLong, Ext: &eJobProgressReport_TotalNumberOfResourcesImported})
-var sJobProgressReport_TotalNumberOfResourcesWithCustomerError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfResourcesWithCustomerError", ID: &i_GenericLong, Type: smithy.ShapeTypeLong, Ext: &eJobProgressReport_TotalNumberOfResourcesWithCustomerError})
-var sJobProgressReport_TotalNumberOfFilesReadWithCustomerError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfFilesReadWithCustomerError", ID: &i_GenericLong, Type: smithy.ShapeTypeLong, Ext: &eJobProgressReport_TotalNumberOfFilesReadWithCustomerError})
-var sJobProgressReport_TotalNumberOfScannedNonFhirFiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfScannedNonFhirFiles", ID: &i_GenericLong, Type: smithy.ShapeTypeLong, Ext: &eJobProgressReport_TotalNumberOfScannedNonFhirFiles})
-var sJobProgressReport_TotalSizeOfScannedNonFhirFilesInMB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalSizeOfScannedNonFhirFilesInMB", ID: &i_GenericDouble, Type: smithy.ShapeTypeDouble, Ext: &eJobProgressReport_TotalSizeOfScannedNonFhirFilesInMB})
-var sJobProgressReport_TotalNumberOfImportedNonFhirFiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfImportedNonFhirFiles", ID: &i_GenericLong, Type: smithy.ShapeTypeLong, Ext: &eJobProgressReport_TotalNumberOfImportedNonFhirFiles})
-var sJobProgressReport_TotalNumberOfNonFhirResourcesScanned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfNonFhirResourcesScanned", ID: &i_GenericLong, Type: smithy.ShapeTypeLong, Ext: &eJobProgressReport_TotalNumberOfNonFhirResourcesScanned})
-var sJobProgressReport_TotalNumberOfNonFhirResourcesImported = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfNonFhirResourcesImported", ID: &i_GenericLong, Type: smithy.ShapeTypeLong, Ext: &eJobProgressReport_TotalNumberOfNonFhirResourcesImported})
-var sJobProgressReport_TotalNumberOfNonFhirResourcesWithCustomerError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfNonFhirResourcesWithCustomerError", ID: &i_GenericLong, Type: smithy.ShapeTypeLong, Ext: &eJobProgressReport_TotalNumberOfNonFhirResourcesWithCustomerError})
-var sJobProgressReport_TotalNumberOfNonFhirFilesReadWithCustomerError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNumberOfNonFhirFilesReadWithCustomerError", ID: &i_GenericLong, Type: smithy.ShapeTypeLong, Ext: &eJobProgressReport_TotalNumberOfNonFhirFilesReadWithCustomerError})
-var sJobProgressReport_Throughput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Throughput", ID: &i_GenericDouble, Type: smithy.ShapeTypeDouble, Ext: &eJobProgressReport_Throughput})
-var sJobProgressReport_TotalFilesConverted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalFilesConverted", ID: &i_GenericLong, Type: smithy.ShapeTypeLong, Ext: &eJobProgressReport_TotalFilesConverted})
-var sJobProgressReport_TotalResourcesGenerated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalResourcesGenerated", ID: &i_GenericLong, Type: smithy.ShapeTypeLong, Ext: &eJobProgressReport_TotalResourcesGenerated})
-var sJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eJobStatus})
-var sJobStatus_SUBMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_SUBMITTED})
-var sJobStatus_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_QUEUED})
-var sJobStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_IN_PROGRESS})
-var sJobStatus_COMPLETED_WITH_ERRORS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED_WITH_ERRORS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_COMPLETED_WITH_ERRORS})
-var sJobStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_COMPLETED})
-var sJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_FAILED})
-var sJobStatus_CANCEL_SUBMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCEL_SUBMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_CANCEL_SUBMITTED})
-var sJobStatus_CANCEL_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCEL_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_CANCEL_IN_PROGRESS})
-var sJobStatus_CANCEL_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCEL_COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_CANCEL_COMPLETED})
-var sJobStatus_CANCEL_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCEL_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_CANCEL_FAILED})
-var sKmsEncryptionConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsEncryptionConfig, Members: &mKmsEncryptionConfig, Type: smithy.ShapeTypeStructure, Ext: &eKmsEncryptionConfig})
-var sKmsEncryptionConfig_CmkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CmkType", ID: &iCmkType, Members: &mCmkType, Type: smithy.ShapeTypeEnum, Ext: &eKmsEncryptionConfig_CmkType})
-var sKmsEncryptionConfig_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_EncryptionKeyID, Type: smithy.ShapeTypeString, Ext: &eKmsEncryptionConfig_KmsKeyId})
-var s_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyId})
-var s_LambdaArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &e_LambdaArn})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MaxResultsInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResultsInteger, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResultsInteger})
-var s_Message = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &e_Message})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNlpConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNlpConfiguration, Members: &mNlpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNlpConfiguration})
-var sNlpConfiguration_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iNlpStatus, Members: &mNlpStatus, Type: smithy.ShapeTypeEnum, Ext: &eNlpConfiguration_Status})
-var sNlpStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNlpStatus, Members: &mNlpStatus, Type: smithy.ShapeTypeEnum, Ext: &eNlpStatus})
-var sNlpStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNlpStatus_ENABLED})
-var sNlpStatus_ENABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNlpStatus_ENABLING})
-var sNlpStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNlpStatus_DISABLED})
-var sNlpStatus_DISABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNlpStatus_DISABLING})
-var sOutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputDataConfig, Members: &mOutputDataConfig, Type: smithy.ShapeTypeUnion, Ext: &eOutputDataConfig})
-var sOutputDataConfig_S3Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Configuration", ID: &iS3Configuration, Members: &mS3Configuration, Type: smithy.ShapeTypeStructure, Ext: &eOutputDataConfig_S3Configuration})
-var sPreloadDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPreloadDataConfig, Members: &mPreloadDataConfig, Type: smithy.ShapeTypeStructure, Ext: &ePreloadDataConfig})
-var sPreloadDataConfig_PreloadDataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreloadDataType", ID: &iPreloadDataType, Members: &mPreloadDataType, Type: smithy.ShapeTypeEnum, Ext: &ePreloadDataConfig_PreloadDataType})
-var sPreloadDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPreloadDataType, Members: &mPreloadDataType, Type: smithy.ShapeTypeEnum, Ext: &ePreloadDataType})
-var sPreloadDataType_SYNTHEA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYNTHEA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePreloadDataType_SYNTHEA})
-var sProfileConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProfileConfiguration, Members: &mProfileConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProfileConfiguration})
-var sProfileConfiguration_DefaultProfiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultProfiles", ID: &i_DefaultProfiles, Members: &m_DefaultProfiles, Type: smithy.ShapeTypeList, Ext: &eProfileConfiguration_DefaultProfiles})
-var s_ProfileDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileDescription, Type: smithy.ShapeTypeString, Ext: &e_ProfileDescription})
-var s_ProfileIdString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileIdString, Type: smithy.ShapeTypeString, Ext: &e_ProfileIdString})
-var s_ProfileMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileMapping, Members: &m_ProfileMapping, Traits: &t13, Type: smithy.ShapeTypeMap, Ext: &e_ProfileMapping})
-var s_ProfileMapping_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ProfileMappingKey, Type: smithy.ShapeTypeString, Ext: &e_ProfileMapping_key})
-var s_ProfileMapping_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ProfileMappingValue, Type: smithy.ShapeTypeString, Ext: &e_ProfileMapping_value})
-var s_ProfileMappingKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileMappingKey, Type: smithy.ShapeTypeString, Ext: &e_ProfileMappingKey})
-var sProfileMappingSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProfileMappingSource, Members: &mProfileMappingSource, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eProfileMappingSource})
-var sProfileMappingSource_ProfileMapping = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileMapping", ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &eProfileMappingSource_ProfileMapping})
-var s_ProfileMappingValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileMappingValue, Type: smithy.ShapeTypeString, Ext: &e_ProfileMappingValue})
-var s_ProfileNameString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileNameString, Type: smithy.ShapeTypeString, Ext: &e_ProfileNameString})
-var s_ProfileVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProfileVersion, Type: smithy.ShapeTypeInteger, Ext: &e_ProfileVersion})
-var sProgressEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProgressEvent, Members: &mProgressEvent, Type: smithy.ShapeTypeStructure, Ext: &eProgressEvent})
-var sProgressEvent_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_AgentMessageString, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eProgressEvent_Message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_HealthLakeString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sRestoreConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreConfiguration, Members: &mRestoreConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eRestoreConfiguration})
-var sRestoreConfiguration_ContinuousBackupRestoreConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContinuousBackupRestoreConfiguration", ID: &iContinuousBackupRestoreConfiguration, Members: &mContinuousBackupRestoreConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRestoreConfiguration_ContinuousBackupRestoreConfiguration})
-var sS3Configuration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Configuration, Members: &mS3Configuration, Type: smithy.ShapeTypeStructure, Ext: &eS3Configuration})
-var sS3Configuration_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eS3Configuration_S3Uri})
-var sS3Configuration_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_EncryptionKeyID, Type: smithy.ShapeTypeString, Ext: &eS3Configuration_KmsKeyId})
-var s_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &e_S3Uri})
-var s_SampleDataS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SampleDataS3Uri, Type: smithy.ShapeTypeString, Ext: &e_SampleDataS3Uri})
-var sSampleDataSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleDataSource, Members: &mSampleDataSource, Type: smithy.ShapeTypeStructure, Ext: &eSampleDataSource})
-var sSampleDataSource_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Uri", ID: &i_SampleDataS3Uri, Type: smithy.ShapeTypeString, Ext: &eSampleDataSource_S3Uri})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_HealthLakeString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sSourceFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceFormat, Members: &mSourceFormat, Type: smithy.ShapeTypeEnum, Ext: &eSourceFormat})
-var sSourceFormat_CCDA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CCDA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceFormat_CCDA})
-var sSourceFormat_CSV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CSV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceFormat_CSV})
-var sSseConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSseConfiguration, Members: &mSseConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSseConfiguration})
-var sSseConfiguration_KmsEncryptionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsEncryptionConfig", ID: &iKmsEncryptionConfig, Members: &mKmsEncryptionConfig, Type: smithy.ShapeTypeStructure, Ext: &eSseConfiguration_KmsEncryptionConfig})
-var sStarterProfileSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStarterProfileSource, Members: &mStarterProfileSource, Type: smithy.ShapeTypeStructure, Ext: &eStarterProfileSource})
-var sStarterProfileSource_StarterProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StarterProfileName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStarterProfileSource_StarterProfileName})
-var s_StringMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &e_StringMap})
-var s_StringMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringMap_key})
-var s_StringMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringMap_value})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_DataTransformationTagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_DataTransformationTagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTargetFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetFormat, Members: &mTargetFormat, Type: smithy.ShapeTypeEnum, Ext: &eTargetFormat})
-var sTargetFormat_FHIR_R4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FHIR_R4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetFormat_FHIR_R4})
-var sTextMessageEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextMessageEvent, Members: &mTextMessageEvent, Type: smithy.ShapeTypeStructure, Ext: &eTextMessageEvent})
-var sTextMessageEvent_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_AgentMessageString, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eTextMessageEvent_Message})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_HealthLakeString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sTransformationInputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransformationInputDataConfig, Members: &mTransformationInputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eTransformationInputDataConfig})
-var sTransformationInputDataConfig_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Uri", ID: &i_DataTransformationS3Uri, Type: smithy.ShapeTypeString, Ext: &eTransformationInputDataConfig_S3Uri})
-var sTransformationInputDataConfig_SourceFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFormat", ID: &iSourceFormat, Members: &mSourceFormat, Type: smithy.ShapeTypeEnum, Ext: &eTransformationInputDataConfig_SourceFormat})
-var sTransformationJobProgressReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransformationJobProgressReport, Members: &mTransformationJobProgressReport, Type: smithy.ShapeTypeStructure, Ext: &eTransformationJobProgressReport})
-var sTransformationJobProgressReport_TotalFilesScanned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalFilesScanned", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eTransformationJobProgressReport_TotalFilesScanned})
-var sTransformationJobProgressReport_TotalFilesConverted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalFilesConverted", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eTransformationJobProgressReport_TotalFilesConverted})
-var sTransformationJobProgressReport_TotalFilesFailed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalFilesFailed", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eTransformationJobProgressReport_TotalFilesFailed})
-var sTransformationJobProgressReport_TotalResourcesGenerated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalResourcesGenerated", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eTransformationJobProgressReport_TotalResourcesGenerated})
-var sTransformationJobProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransformationJobProperties, Members: &mTransformationJobProperties, Type: smithy.ShapeTypeStructure, Ext: &eTransformationJobProperties})
-var sTransformationJobProperties_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_DataTransformationJobId, Type: smithy.ShapeTypeString, Ext: &eTransformationJobProperties_JobId})
-var sTransformationJobProperties_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iTransformationJobStatus, Members: &mTransformationJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eTransformationJobProperties_JobStatus})
-var sTransformationJobProperties_InputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDataConfig", ID: &iTransformationInputDataConfig, Members: &mTransformationInputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eTransformationJobProperties_InputDataConfig})
-var sTransformationJobProperties_OutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputDataConfig", ID: &iTransformationOutputDataConfig, Members: &mTransformationOutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eTransformationJobProperties_OutputDataConfig})
-var sTransformationJobProperties_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_DataTransformationIamRoleArn, Type: smithy.ShapeTypeString, Ext: &eTransformationJobProperties_DataAccessRoleArn})
-var sTransformationJobProperties_SubmitTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmitTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eTransformationJobProperties_SubmitTime})
-var sTransformationJobProperties_JobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobName", ID: &i_DataTransformationJobName, Type: smithy.ShapeTypeString, Ext: &eTransformationJobProperties_JobName})
-var sTransformationJobProperties_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ProfileIdString, Type: smithy.ShapeTypeString, Ext: &eTransformationJobProperties_ProfileId})
-var sTransformationJobProperties_ProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileName", ID: &i_ProfileNameString, Type: smithy.ShapeTypeString, Ext: &eTransformationJobProperties_ProfileName})
-var sTransformationJobProperties_ProfileVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileVersion", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTransformationJobProperties_ProfileVersion})
-var sTransformationJobProperties_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eTransformationJobProperties_EndTime})
-var sTransformationJobProperties_DriftDetectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DriftDetectionEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eTransformationJobProperties_DriftDetectionEnabled})
-var sTransformationJobProperties_ProvenanceEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvenanceEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eTransformationJobProperties_ProvenanceEnabled})
-var sTransformationJobProperties_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_BoundedString, Type: smithy.ShapeTypeString, Ext: &eTransformationJobProperties_Message})
-var sTransformationJobProperties_JobProgressReport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobProgressReport", ID: &iTransformationJobProgressReport, Members: &mTransformationJobProgressReport, Type: smithy.ShapeTypeStructure, Ext: &eTransformationJobProperties_JobProgressReport})
-var sTransformationJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransformationJobStatus, Members: &mTransformationJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eTransformationJobStatus})
-var sTransformationJobStatus_SUBMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransformationJobStatus_SUBMITTED})
-var sTransformationJobStatus_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransformationJobStatus_QUEUED})
-var sTransformationJobStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransformationJobStatus_IN_PROGRESS})
-var sTransformationJobStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransformationJobStatus_COMPLETED})
-var sTransformationJobStatus_COMPLETED_WITH_ERRORS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED_WITH_ERRORS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransformationJobStatus_COMPLETED_WITH_ERRORS})
-var sTransformationJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTransformationJobStatus_FAILED})
-var sTransformationJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransformationJobSummary, Members: &mTransformationJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eTransformationJobSummary})
-var sTransformationJobSummary_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_DataTransformationJobId, Type: smithy.ShapeTypeString, Ext: &eTransformationJobSummary_JobId})
-var sTransformationJobSummary_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iTransformationJobStatus, Members: &mTransformationJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eTransformationJobSummary_JobStatus})
-var sTransformationJobSummary_SubmitTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmitTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eTransformationJobSummary_SubmitTime})
-var sTransformationJobSummary_JobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobName", ID: &i_DataTransformationJobName, Type: smithy.ShapeTypeString, Ext: &eTransformationJobSummary_JobName})
-var sTransformationJobSummary_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eTransformationJobSummary_EndTime})
-var sTransformationJobSummary_SourceFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFormat", ID: &iSourceFormat, Members: &mSourceFormat, Type: smithy.ShapeTypeEnum, Ext: &eTransformationJobSummary_SourceFormat})
-var s_TransformationJobSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TransformationJobSummaryList, Members: &m_TransformationJobSummaryList, Type: smithy.ShapeTypeList, Ext: &e_TransformationJobSummaryList})
-var s_TransformationJobSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTransformationJobSummary, Members: &mTransformationJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_TransformationJobSummaryList_member})
-var sTransformationOutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransformationOutputDataConfig, Members: &mTransformationOutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eTransformationOutputDataConfig})
-var sTransformationOutputDataConfig_S3Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Configuration", ID: &iDataTransformationS3Configuration, Members: &mDataTransformationS3Configuration, Type: smithy.ShapeTypeStructure, Ext: &eTransformationOutputDataConfig_S3Configuration})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_HealthLakeString, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationLevel, Members: &mValidationLevel, Type: smithy.ShapeTypeEnum, Ext: &eValidationLevel})
-var sValidationLevel_STRICT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STRICT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationLevel_STRICT})
-var sValidationLevel_STRUCTURE_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STRUCTURE_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationLevel_STRUCTURE_ONLY})
-var sValidationLevel_MINIMAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MINIMAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationLevel_MINIMAL})
-var sCreateDataTransformationProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataTransformationProfileRequest, Members: &mCreateDataTransformationProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataTransformationProfileRequest})
-var sCreateDataTransformationProfileRequest_SourceFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFormat", ID: &iSourceFormat, Members: &mSourceFormat, Type: smithy.ShapeTypeEnum, Ext: &eCreateDataTransformationProfileRequest_SourceFormat})
-var sCreateDataTransformationProfileRequest_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &iCreateDataTransformationProfileSource, Members: &mCreateDataTransformationProfileSource, Type: smithy.ShapeTypeUnion, Ext: &eCreateDataTransformationProfileRequest_Source})
-var sCreateDataTransformationProfileRequest_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateDataTransformationProfileRequest_KmsKeyId})
-var sCreateDataTransformationProfileRequest_ProfileDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileDescription", ID: &i_ProfileDescription, Type: smithy.ShapeTypeString, Ext: &eCreateDataTransformationProfileRequest_ProfileDescription})
-var sCreateDataTransformationProfileRequest_ProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileName", ID: &i_ProfileNameString, Type: smithy.ShapeTypeString, Ext: &eCreateDataTransformationProfileRequest_ProfileName})
-var sCreateDataTransformationProfileRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateDataTransformationProfileRequest_Tags})
-var sCreateDataTransformationProfileRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateDataTransformationProfileRequest_ClientToken})
-var sCreateDataTransformationProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataTransformationProfileResponse, Members: &mCreateDataTransformationProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataTransformationProfileResponse})
-var sCreateDataTransformationProfileResponse_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ProfileIdString, Type: smithy.ShapeTypeString, Ext: &eCreateDataTransformationProfileResponse_ProfileId})
-var sCreateDataTransformationProfileResponse_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_ProfileVersion, Type: smithy.ShapeTypeInteger, Ext: &eCreateDataTransformationProfileResponse_Version})
-var sCreateDataTransformationProfileResponse_SourceFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFormat", ID: &iSourceFormat, Members: &mSourceFormat, Type: smithy.ShapeTypeEnum, Ext: &eCreateDataTransformationProfileResponse_SourceFormat})
-var sCreateDataTransformationProfileResponse_TargetFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetFormat", ID: &iTargetFormat, Members: &mTargetFormat, Type: smithy.ShapeTypeEnum, Ext: &eCreateDataTransformationProfileResponse_TargetFormat})
-var sCreateDataTransformationProfileResponse_ProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileName", ID: &i_ProfileNameString, Type: smithy.ShapeTypeString, Ext: &eCreateDataTransformationProfileResponse_ProfileName})
-var sCreateDataTransformationProfileResponse_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateDataTransformationProfileResponse_LastUpdatedAt})
-var sCreateFHIRDatastoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFHIRDatastoreRequest, Members: &mCreateFHIRDatastoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateFHIRDatastoreRequest})
-var sCreateFHIRDatastoreRequest_DatastoreName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreName", ID: &i_DatastoreName, Type: smithy.ShapeTypeString, Ext: &eCreateFHIRDatastoreRequest_DatastoreName})
-var sCreateFHIRDatastoreRequest_DatastoreTypeVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreTypeVersion", ID: &iFHIRVersion, Members: &mFHIRVersion, Type: smithy.ShapeTypeEnum, Ext: &eCreateFHIRDatastoreRequest_DatastoreTypeVersion})
-var sCreateFHIRDatastoreRequest_SseConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SseConfiguration", ID: &iSseConfiguration, Members: &mSseConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateFHIRDatastoreRequest_SseConfiguration})
-var sCreateFHIRDatastoreRequest_PreloadDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreloadDataConfig", ID: &iPreloadDataConfig, Members: &mPreloadDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateFHIRDatastoreRequest_PreloadDataConfig})
-var sCreateFHIRDatastoreRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientTokenString, Type: smithy.ShapeTypeString, Ext: &eCreateFHIRDatastoreRequest_ClientToken})
-var sCreateFHIRDatastoreRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateFHIRDatastoreRequest_Tags})
-var sCreateFHIRDatastoreRequest_IdentityProviderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderConfiguration", ID: &iIdentityProviderConfiguration, Members: &mIdentityProviderConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateFHIRDatastoreRequest_IdentityProviderConfiguration})
-var sCreateFHIRDatastoreRequest_AnalyticsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalyticsConfiguration", ID: &iAnalyticsConfiguration, Members: &mAnalyticsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateFHIRDatastoreRequest_AnalyticsConfiguration})
-var sCreateFHIRDatastoreRequest_NlpConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NlpConfiguration", ID: &iNlpConfiguration, Members: &mNlpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateFHIRDatastoreRequest_NlpConfiguration})
-var sCreateFHIRDatastoreRequest_ProfileConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileConfiguration", ID: &iProfileConfiguration, Members: &mProfileConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateFHIRDatastoreRequest_ProfileConfiguration})
-var sCreateFHIRDatastoreRequest_BackupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupConfiguration", ID: &iBackupConfiguration, Members: &mBackupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateFHIRDatastoreRequest_BackupConfiguration})
-var sCreateFHIRDatastoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFHIRDatastoreResponse, Members: &mCreateFHIRDatastoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateFHIRDatastoreResponse})
-var sCreateFHIRDatastoreResponse_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eCreateFHIRDatastoreResponse_DatastoreId})
-var sCreateFHIRDatastoreResponse_DatastoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreArn", ID: &i_DatastoreArn, Type: smithy.ShapeTypeString, Ext: &eCreateFHIRDatastoreResponse_DatastoreArn})
-var sCreateFHIRDatastoreResponse_DatastoreStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreStatus", ID: &iDatastoreStatus, Members: &mDatastoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateFHIRDatastoreResponse_DatastoreStatus})
-var sCreateFHIRDatastoreResponse_DatastoreEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreEndpoint", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eCreateFHIRDatastoreResponse_DatastoreEndpoint})
-var sDeleteDataTransformationProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataTransformationProfileRequest, Members: &mDeleteDataTransformationProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataTransformationProfileRequest})
-var sDeleteDataTransformationProfileRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ProfileIdString, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eDeleteDataTransformationProfileRequest_ProfileId})
-var sDeleteDataTransformationProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataTransformationProfileResponse, Members: &mDeleteDataTransformationProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataTransformationProfileResponse})
-var sDeleteDataTransformationProfileResponse_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ProfileIdString, Type: smithy.ShapeTypeString, Ext: &eDeleteDataTransformationProfileResponse_ProfileId})
-var sDeleteDataTransformationProfileResponse_ProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileName", ID: &i_ProfileNameString, Type: smithy.ShapeTypeString, Ext: &eDeleteDataTransformationProfileResponse_ProfileName})
-var sDeleteDataTransformationProfileResponse_DeletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletionTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDeleteDataTransformationProfileResponse_DeletionTime})
-var sDeleteFHIRDatastoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFHIRDatastoreRequest, Members: &mDeleteFHIRDatastoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFHIRDatastoreRequest})
-var sDeleteFHIRDatastoreRequest_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eDeleteFHIRDatastoreRequest_DatastoreId})
-var sDeleteFHIRDatastoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFHIRDatastoreResponse, Members: &mDeleteFHIRDatastoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFHIRDatastoreResponse})
-var sDeleteFHIRDatastoreResponse_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eDeleteFHIRDatastoreResponse_DatastoreId})
-var sDeleteFHIRDatastoreResponse_DatastoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreArn", ID: &i_DatastoreArn, Type: smithy.ShapeTypeString, Ext: &eDeleteFHIRDatastoreResponse_DatastoreArn})
-var sDeleteFHIRDatastoreResponse_DatastoreStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreStatus", ID: &iDatastoreStatus, Members: &mDatastoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteFHIRDatastoreResponse_DatastoreStatus})
-var sDeleteFHIRDatastoreResponse_DatastoreEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreEndpoint", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eDeleteFHIRDatastoreResponse_DatastoreEndpoint})
-var sDescribeDataTransformationJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDataTransformationJobRequest, Members: &mDescribeDataTransformationJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDataTransformationJobRequest})
-var sDescribeDataTransformationJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_DataTransformationJobId, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eDescribeDataTransformationJobRequest_JobId})
-var sDescribeDataTransformationJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDataTransformationJobResponse, Members: &mDescribeDataTransformationJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDataTransformationJobResponse})
-var sDescribeDataTransformationJobResponse_TransformationJobProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransformationJobProperties", ID: &iTransformationJobProperties, Members: &mTransformationJobProperties, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDataTransformationJobResponse_TransformationJobProperties})
-var sDescribeFHIRDatastoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFHIRDatastoreRequest, Members: &mDescribeFHIRDatastoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFHIRDatastoreRequest})
-var sDescribeFHIRDatastoreRequest_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eDescribeFHIRDatastoreRequest_DatastoreId})
-var sDescribeFHIRDatastoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFHIRDatastoreResponse, Members: &mDescribeFHIRDatastoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFHIRDatastoreResponse})
-var sDescribeFHIRDatastoreResponse_DatastoreProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreProperties", ID: &iDatastoreProperties, Members: &mDatastoreProperties, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFHIRDatastoreResponse_DatastoreProperties})
-var sDescribeFHIRExportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFHIRExportJobRequest, Members: &mDescribeFHIRExportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFHIRExportJobRequest})
-var sDescribeFHIRExportJobRequest_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eDescribeFHIRExportJobRequest_DatastoreId})
-var sDescribeFHIRExportJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eDescribeFHIRExportJobRequest_JobId})
-var sDescribeFHIRExportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFHIRExportJobResponse, Members: &mDescribeFHIRExportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFHIRExportJobResponse})
-var sDescribeFHIRExportJobResponse_ExportJobProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportJobProperties", ID: &iExportJobProperties, Members: &mExportJobProperties, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFHIRExportJobResponse_ExportJobProperties})
-var sDescribeFHIRImportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFHIRImportJobRequest, Members: &mDescribeFHIRImportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFHIRImportJobRequest})
-var sDescribeFHIRImportJobRequest_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eDescribeFHIRImportJobRequest_DatastoreId})
-var sDescribeFHIRImportJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eDescribeFHIRImportJobRequest_JobId})
-var sDescribeFHIRImportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFHIRImportJobResponse, Members: &mDescribeFHIRImportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFHIRImportJobResponse})
-var sDescribeFHIRImportJobResponse_ImportJobProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportJobProperties", ID: &iImportJobProperties, Members: &mImportJobProperties, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFHIRImportJobResponse_ImportJobProperties})
-var sGetDataTransformationProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataTransformationProfileRequest, Members: &mGetDataTransformationProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDataTransformationProfileRequest})
-var sGetDataTransformationProfileRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ProfileIdString, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eGetDataTransformationProfileRequest_ProfileId})
-var sGetDataTransformationProfileRequest_ProfileVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileVersion", ID: &i_ProfileVersion, Traits: &t22, Type: smithy.ShapeTypeInteger, Ext: &eGetDataTransformationProfileRequest_ProfileVersion})
-var sGetDataTransformationProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataTransformationProfileResponse, Members: &mGetDataTransformationProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataTransformationProfileResponse})
-var sGetDataTransformationProfileResponse_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ProfileIdString, Type: smithy.ShapeTypeString, Ext: &eGetDataTransformationProfileResponse_ProfileId})
-var sGetDataTransformationProfileResponse_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_ProfileVersion, Type: smithy.ShapeTypeInteger, Ext: &eGetDataTransformationProfileResponse_Version})
-var sGetDataTransformationProfileResponse_SourceFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFormat", ID: &iSourceFormat, Members: &mSourceFormat, Type: smithy.ShapeTypeEnum, Ext: &eGetDataTransformationProfileResponse_SourceFormat})
-var sGetDataTransformationProfileResponse_TargetFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetFormat", ID: &iTargetFormat, Members: &mTargetFormat, Type: smithy.ShapeTypeEnum, Ext: &eGetDataTransformationProfileResponse_TargetFormat})
-var sGetDataTransformationProfileResponse_ProfileMapping = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileMapping", ID: &i_ProfileMapping, Members: &m_ProfileMapping, Traits: &t12, Type: smithy.ShapeTypeMap, Ext: &eGetDataTransformationProfileResponse_ProfileMapping})
-var sGetDataTransformationProfileResponse_ProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileName", ID: &i_ProfileNameString, Type: smithy.ShapeTypeString, Ext: &eGetDataTransformationProfileResponse_ProfileName})
-var sGetDataTransformationProfileResponse_ProfileDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileDescription", ID: &i_ProfileDescription, Type: smithy.ShapeTypeString, Ext: &eGetDataTransformationProfileResponse_ProfileDescription})
-var sGetDataTransformationProfileResponse_ChangeDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeDescription", ID: &i_ChangeDescription, Type: smithy.ShapeTypeString, Ext: &eGetDataTransformationProfileResponse_ChangeDescription})
-var sGetDataTransformationProfileResponse_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataTransformationProfileResponse_LastUpdatedAt})
-var sListDataTransformationJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataTransformationJobsRequest, Members: &mListDataTransformationJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataTransformationJobsRequest})
-var sListDataTransformationJobsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t23, Type: smithy.ShapeTypeInteger, Ext: &eListDataTransformationJobsRequest_MaxResults})
-var sListDataTransformationJobsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_DataTransformationNextToken, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eListDataTransformationJobsRequest_NextToken})
-var sListDataTransformationJobsRequest_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iTransformationJobStatus, Members: &mTransformationJobStatus, Traits: &t25, Type: smithy.ShapeTypeEnum, Ext: &eListDataTransformationJobsRequest_JobStatus})
-var sListDataTransformationJobsRequest_JobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobName", ID: &i_DataTransformationJobName, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eListDataTransformationJobsRequest_JobName})
-var sListDataTransformationJobsRequest_SubmittedAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmittedAfter", ID: &i_DateTime, Traits: &t27, Type: smithy.ShapeTypeTimestamp, Ext: &eListDataTransformationJobsRequest_SubmittedAfter})
-var sListDataTransformationJobsRequest_SubmittedBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmittedBefore", ID: &i_DateTime, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eListDataTransformationJobsRequest_SubmittedBefore})
-var sListDataTransformationJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataTransformationJobsResponse, Members: &mListDataTransformationJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataTransformationJobsResponse})
-var sListDataTransformationJobsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_TransformationJobSummaryList, Members: &m_TransformationJobSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDataTransformationJobsResponse_Items})
-var sListDataTransformationJobsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_DataTransformationNextToken, Type: smithy.ShapeTypeString, Ext: &eListDataTransformationJobsResponse_NextToken})
-var sListDataTransformationProfilesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataTransformationProfilesRequest, Members: &mListDataTransformationProfilesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataTransformationProfilesRequest})
-var sListDataTransformationProfilesRequest_SourceFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFormat", ID: &iSourceFormat, Members: &mSourceFormat, Traits: &t29, Type: smithy.ShapeTypeEnum, Ext: &eListDataTransformationProfilesRequest_SourceFormat})
-var sListDataTransformationProfilesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t23, Type: smithy.ShapeTypeInteger, Ext: &eListDataTransformationProfilesRequest_MaxResults})
-var sListDataTransformationProfilesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_DataTransformationNextToken, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eListDataTransformationProfilesRequest_NextToken})
-var sListDataTransformationProfilesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataTransformationProfilesResponse, Members: &mListDataTransformationProfilesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataTransformationProfilesResponse})
-var sListDataTransformationProfilesResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_DataTransformationProfileSummaryList, Members: &m_DataTransformationProfileSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDataTransformationProfilesResponse_Items})
-var sListDataTransformationProfilesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_DataTransformationNextToken, Type: smithy.ShapeTypeString, Ext: &eListDataTransformationProfilesResponse_NextToken})
-var sListDataTransformationProfileVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataTransformationProfileVersionsRequest, Members: &mListDataTransformationProfileVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDataTransformationProfileVersionsRequest})
-var sListDataTransformationProfileVersionsRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ProfileIdString, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eListDataTransformationProfileVersionsRequest_ProfileId})
-var sListDataTransformationProfileVersionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t23, Type: smithy.ShapeTypeInteger, Ext: &eListDataTransformationProfileVersionsRequest_MaxResults})
-var sListDataTransformationProfileVersionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_DataTransformationNextToken, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eListDataTransformationProfileVersionsRequest_NextToken})
-var sListDataTransformationProfileVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDataTransformationProfileVersionsResponse, Members: &mListDataTransformationProfileVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDataTransformationProfileVersionsResponse})
-var sListDataTransformationProfileVersionsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_DataTransformationProfileVersionSummaryList, Members: &m_DataTransformationProfileVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDataTransformationProfileVersionsResponse_Items})
-var sListDataTransformationProfileVersionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_DataTransformationNextToken, Type: smithy.ShapeTypeString, Ext: &eListDataTransformationProfileVersionsResponse_NextToken})
-var sListFHIRDatastoresRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFHIRDatastoresRequest, Members: &mListFHIRDatastoresRequest, Type: smithy.ShapeTypeStructure, Ext: &eListFHIRDatastoresRequest})
-var sListFHIRDatastoresRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iDatastoreFilter, Members: &mDatastoreFilter, Type: smithy.ShapeTypeStructure, Ext: &eListFHIRDatastoresRequest_Filter})
-var sListFHIRDatastoresRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFHIRDatastoresRequest_NextToken})
-var sListFHIRDatastoresRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResultsInteger, Type: smithy.ShapeTypeInteger, Ext: &eListFHIRDatastoresRequest_MaxResults})
-var sListFHIRDatastoresResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFHIRDatastoresResponse, Members: &mListFHIRDatastoresResponse, Type: smithy.ShapeTypeStructure, Ext: &eListFHIRDatastoresResponse})
-var sListFHIRDatastoresResponse_DatastorePropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastorePropertiesList", ID: &i_DatastorePropertiesList, Members: &m_DatastorePropertiesList, Type: smithy.ShapeTypeList, Ext: &eListFHIRDatastoresResponse_DatastorePropertiesList})
-var sListFHIRDatastoresResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFHIRDatastoresResponse_NextToken})
-var sListFHIRExportJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFHIRExportJobsRequest, Members: &mListFHIRExportJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListFHIRExportJobsRequest})
-var sListFHIRExportJobsRequest_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eListFHIRExportJobsRequest_DatastoreId})
-var sListFHIRExportJobsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFHIRExportJobsRequest_NextToken})
-var sListFHIRExportJobsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResultsInteger, Type: smithy.ShapeTypeInteger, Ext: &eListFHIRExportJobsRequest_MaxResults})
-var sListFHIRExportJobsRequest_JobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobName", ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &eListFHIRExportJobsRequest_JobName})
-var sListFHIRExportJobsRequest_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eListFHIRExportJobsRequest_JobStatus})
-var sListFHIRExportJobsRequest_SubmittedBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmittedBefore", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListFHIRExportJobsRequest_SubmittedBefore})
-var sListFHIRExportJobsRequest_SubmittedAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmittedAfter", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListFHIRExportJobsRequest_SubmittedAfter})
-var sListFHIRExportJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFHIRExportJobsResponse, Members: &mListFHIRExportJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListFHIRExportJobsResponse})
-var sListFHIRExportJobsResponse_ExportJobPropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportJobPropertiesList", ID: &i_ExportJobPropertiesList, Members: &m_ExportJobPropertiesList, Type: smithy.ShapeTypeList, Ext: &eListFHIRExportJobsResponse_ExportJobPropertiesList})
-var sListFHIRExportJobsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFHIRExportJobsResponse_NextToken})
-var sListFHIRImportJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFHIRImportJobsRequest, Members: &mListFHIRImportJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListFHIRImportJobsRequest})
-var sListFHIRImportJobsRequest_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eListFHIRImportJobsRequest_DatastoreId})
-var sListFHIRImportJobsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFHIRImportJobsRequest_NextToken})
-var sListFHIRImportJobsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResultsInteger, Type: smithy.ShapeTypeInteger, Ext: &eListFHIRImportJobsRequest_MaxResults})
-var sListFHIRImportJobsRequest_JobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobName", ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &eListFHIRImportJobsRequest_JobName})
-var sListFHIRImportJobsRequest_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eListFHIRImportJobsRequest_JobStatus})
-var sListFHIRImportJobsRequest_SubmittedBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmittedBefore", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListFHIRImportJobsRequest_SubmittedBefore})
-var sListFHIRImportJobsRequest_SubmittedAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubmittedAfter", ID: &i_HealthLakeTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListFHIRImportJobsRequest_SubmittedAfter})
-var sListFHIRImportJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFHIRImportJobsResponse, Members: &mListFHIRImportJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListFHIRImportJobsResponse})
-var sListFHIRImportJobsResponse_ImportJobPropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportJobPropertiesList", ID: &i_ImportJobPropertiesList, Members: &m_ImportJobPropertiesList, Type: smithy.ShapeTypeList, Ext: &eListFHIRImportJobsResponse_ImportJobPropertiesList})
-var sListFHIRImportJobsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFHIRImportJobsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceARN})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sPublishDataTransformationProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishDataTransformationProfileRequest, Members: &mPublishDataTransformationProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &ePublishDataTransformationProfileRequest})
-var sPublishDataTransformationProfileRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ProfileIdString, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &ePublishDataTransformationProfileRequest_ProfileId})
-var sPublishDataTransformationProfileRequest_SourceFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFormat", ID: &iSourceFormat, Members: &mSourceFormat, Traits: &t29, Type: smithy.ShapeTypeEnum, Ext: &ePublishDataTransformationProfileRequest_SourceFormat})
-var sPublishDataTransformationProfileRequest_FromExistingVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromExistingVersion", ID: &i_ProfileVersion, Type: smithy.ShapeTypeInteger, Ext: &ePublishDataTransformationProfileRequest_FromExistingVersion})
-var sPublishDataTransformationProfileRequest_ChangeDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeDescription", ID: &i_ChangeDescription, Type: smithy.ShapeTypeString, Ext: &ePublishDataTransformationProfileRequest_ChangeDescription})
-var sPublishDataTransformationProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishDataTransformationProfileResponse, Members: &mPublishDataTransformationProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &ePublishDataTransformationProfileResponse})
-var sPublishDataTransformationProfileResponse_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ProfileIdString, Type: smithy.ShapeTypeString, Ext: &ePublishDataTransformationProfileResponse_ProfileId})
-var sPublishDataTransformationProfileResponse_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_ProfileVersion, Type: smithy.ShapeTypeInteger, Ext: &ePublishDataTransformationProfileResponse_Version})
-var sPublishDataTransformationProfileResponse_SourceFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFormat", ID: &iSourceFormat, Members: &mSourceFormat, Type: smithy.ShapeTypeEnum, Ext: &ePublishDataTransformationProfileResponse_SourceFormat})
-var sPublishDataTransformationProfileResponse_TargetFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetFormat", ID: &iTargetFormat, Members: &mTargetFormat, Type: smithy.ShapeTypeEnum, Ext: &ePublishDataTransformationProfileResponse_TargetFormat})
-var sPublishDataTransformationProfileResponse_ProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileName", ID: &i_ProfileNameString, Type: smithy.ShapeTypeString, Ext: &ePublishDataTransformationProfileResponse_ProfileName})
-var sPublishDataTransformationProfileResponse_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &ePublishDataTransformationProfileResponse_LastUpdatedAt})
-var sRestoreFHIRDatastoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreFHIRDatastoreRequest, Members: &mRestoreFHIRDatastoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eRestoreFHIRDatastoreRequest})
-var sRestoreFHIRDatastoreRequest_SourceDatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceDatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eRestoreFHIRDatastoreRequest_SourceDatastoreId})
-var sRestoreFHIRDatastoreRequest_RestoreConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RestoreConfiguration", ID: &iRestoreConfiguration, Members: &mRestoreConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eRestoreFHIRDatastoreRequest_RestoreConfiguration})
-var sRestoreFHIRDatastoreRequest_DatastoreName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreName", ID: &i_DatastoreName, Type: smithy.ShapeTypeString, Ext: &eRestoreFHIRDatastoreRequest_DatastoreName})
-var sRestoreFHIRDatastoreRequest_SseConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SseConfiguration", ID: &iSseConfiguration, Members: &mSseConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRestoreFHIRDatastoreRequest_SseConfiguration})
-var sRestoreFHIRDatastoreRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientTokenString, Type: smithy.ShapeTypeString, Ext: &eRestoreFHIRDatastoreRequest_ClientToken})
-var sRestoreFHIRDatastoreRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eRestoreFHIRDatastoreRequest_Tags})
-var sRestoreFHIRDatastoreRequest_IdentityProviderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderConfiguration", ID: &iIdentityProviderConfiguration, Members: &mIdentityProviderConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRestoreFHIRDatastoreRequest_IdentityProviderConfiguration})
-var sRestoreFHIRDatastoreRequest_AnalyticsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalyticsConfiguration", ID: &iAnalyticsConfiguration, Members: &mAnalyticsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRestoreFHIRDatastoreRequest_AnalyticsConfiguration})
-var sRestoreFHIRDatastoreRequest_NlpConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NlpConfiguration", ID: &iNlpConfiguration, Members: &mNlpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRestoreFHIRDatastoreRequest_NlpConfiguration})
-var sRestoreFHIRDatastoreRequest_ProfileConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileConfiguration", ID: &iProfileConfiguration, Members: &mProfileConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRestoreFHIRDatastoreRequest_ProfileConfiguration})
-var sRestoreFHIRDatastoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreFHIRDatastoreResponse, Members: &mRestoreFHIRDatastoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eRestoreFHIRDatastoreResponse})
-var sRestoreFHIRDatastoreResponse_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eRestoreFHIRDatastoreResponse_DatastoreId})
-var sRestoreFHIRDatastoreResponse_DatastoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreArn", ID: &i_DatastoreArn, Type: smithy.ShapeTypeString, Ext: &eRestoreFHIRDatastoreResponse_DatastoreArn})
-var sRestoreFHIRDatastoreResponse_DatastoreStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreStatus", ID: &iDatastoreStatus, Members: &mDatastoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eRestoreFHIRDatastoreResponse_DatastoreStatus})
-var sRestoreFHIRDatastoreResponse_DatastoreEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreEndpoint", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eRestoreFHIRDatastoreResponse_DatastoreEndpoint})
-var sStartDataTransformationJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDataTransformationJobRequest, Members: &mStartDataTransformationJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartDataTransformationJobRequest})
-var sStartDataTransformationJobRequest_InputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDataConfig", ID: &iTransformationInputDataConfig, Members: &mTransformationInputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartDataTransformationJobRequest_InputDataConfig})
-var sStartDataTransformationJobRequest_OutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputDataConfig", ID: &iTransformationOutputDataConfig, Members: &mTransformationOutputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartDataTransformationJobRequest_OutputDataConfig})
-var sStartDataTransformationJobRequest_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_DataTransformationIamRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartDataTransformationJobRequest_DataAccessRoleArn})
-var sStartDataTransformationJobRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eStartDataTransformationJobRequest_ClientToken})
-var sStartDataTransformationJobRequest_JobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobName", ID: &i_DataTransformationJobName, Type: smithy.ShapeTypeString, Ext: &eStartDataTransformationJobRequest_JobName})
-var sStartDataTransformationJobRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ProfileIdString, Type: smithy.ShapeTypeString, Ext: &eStartDataTransformationJobRequest_ProfileId})
-var sStartDataTransformationJobRequest_DriftDetectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DriftDetectionEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartDataTransformationJobRequest_DriftDetectionEnabled})
-var sStartDataTransformationJobRequest_ProvenanceEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvenanceEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartDataTransformationJobRequest_ProvenanceEnabled})
-var sStartDataTransformationJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDataTransformationJobResponse, Members: &mStartDataTransformationJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartDataTransformationJobResponse})
-var sStartDataTransformationJobResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_DataTransformationJobId, Type: smithy.ShapeTypeString, Ext: &eStartDataTransformationJobResponse_JobId})
-var sStartDataTransformationJobResponse_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iTransformationJobStatus, Members: &mTransformationJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartDataTransformationJobResponse_JobStatus})
-var sStartFHIRExportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartFHIRExportJobRequest, Members: &mStartFHIRExportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartFHIRExportJobRequest})
-var sStartFHIRExportJobRequest_JobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobName", ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &eStartFHIRExportJobRequest_JobName})
-var sStartFHIRExportJobRequest_OutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputDataConfig", ID: &iOutputDataConfig, Members: &mOutputDataConfig, Type: smithy.ShapeTypeUnion, Ext: &eStartFHIRExportJobRequest_OutputDataConfig})
-var sStartFHIRExportJobRequest_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eStartFHIRExportJobRequest_DatastoreId})
-var sStartFHIRExportJobRequest_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartFHIRExportJobRequest_DataAccessRoleArn})
-var sStartFHIRExportJobRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientTokenString, Type: smithy.ShapeTypeString, Ext: &eStartFHIRExportJobRequest_ClientToken})
-var sStartFHIRExportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartFHIRExportJobResponse, Members: &mStartFHIRExportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartFHIRExportJobResponse})
-var sStartFHIRExportJobResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartFHIRExportJobResponse_JobId})
-var sStartFHIRExportJobResponse_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartFHIRExportJobResponse_JobStatus})
-var sStartFHIRExportJobResponse_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eStartFHIRExportJobResponse_DatastoreId})
-var sStartFHIRImportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartFHIRImportJobRequest, Members: &mStartFHIRImportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartFHIRImportJobRequest})
-var sStartFHIRImportJobRequest_JobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobName", ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &eStartFHIRImportJobRequest_JobName})
-var sStartFHIRImportJobRequest_InputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDataConfig", ID: &iInputDataConfig, Members: &mInputDataConfig, Type: smithy.ShapeTypeUnion, Ext: &eStartFHIRImportJobRequest_InputDataConfig})
-var sStartFHIRImportJobRequest_JobOutputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobOutputDataConfig", ID: &iOutputDataConfig, Members: &mOutputDataConfig, Type: smithy.ShapeTypeUnion, Ext: &eStartFHIRImportJobRequest_JobOutputDataConfig})
-var sStartFHIRImportJobRequest_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eStartFHIRImportJobRequest_DatastoreId})
-var sStartFHIRImportJobRequest_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartFHIRImportJobRequest_DataAccessRoleArn})
-var sStartFHIRImportJobRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientTokenString, Type: smithy.ShapeTypeString, Ext: &eStartFHIRImportJobRequest_ClientToken})
-var sStartFHIRImportJobRequest_ValidationLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationLevel", ID: &iValidationLevel, Members: &mValidationLevel, Type: smithy.ShapeTypeEnum, Ext: &eStartFHIRImportJobRequest_ValidationLevel})
-var sStartFHIRImportJobRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eStartFHIRImportJobRequest_ProfileId})
-var sStartFHIRImportJobRequest_InputFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputFormat", ID: &i_BoundedLengthString, Type: smithy.ShapeTypeString, Ext: &eStartFHIRImportJobRequest_InputFormat})
-var sStartFHIRImportJobRequest_DriftDetectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DriftDetectionEnabled", ID: &i_HealthLakeBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartFHIRImportJobRequest_DriftDetectionEnabled})
-var sStartFHIRImportJobRequest_ProvenanceEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvenanceEnabled", ID: &i_DefaultEnabledBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartFHIRImportJobRequest_ProvenanceEnabled})
-var sStartFHIRImportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartFHIRImportJobResponse, Members: &mStartFHIRImportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartFHIRImportJobResponse})
-var sStartFHIRImportJobResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartFHIRImportJobResponse_JobId})
-var sStartFHIRImportJobResponse_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartFHIRImportJobResponse_JobStatus})
-var sStartFHIRImportJobResponse_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eStartFHIRImportJobResponse_DatastoreId})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceARN})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceARN})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateDataTransformationProfileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataTransformationProfileRequest, Members: &mUpdateDataTransformationProfileRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataTransformationProfileRequest})
-var sUpdateDataTransformationProfileRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ProfileIdString, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eUpdateDataTransformationProfileRequest_ProfileId})
-var sUpdateDataTransformationProfileRequest_ProfileMapping = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileMapping", ID: &i_ProfileMapping, Members: &m_ProfileMapping, Traits: &t12, Type: smithy.ShapeTypeMap, Ext: &eUpdateDataTransformationProfileRequest_ProfileMapping})
-var sUpdateDataTransformationProfileRequest_ChangeDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeDescription", ID: &i_ChangeDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateDataTransformationProfileRequest_ChangeDescription})
-var sUpdateDataTransformationProfileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataTransformationProfileResponse, Members: &mUpdateDataTransformationProfileResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataTransformationProfileResponse})
-var sUpdateDataTransformationProfileResponse_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ProfileIdString, Type: smithy.ShapeTypeString, Ext: &eUpdateDataTransformationProfileResponse_ProfileId})
-var sUpdateDataTransformationProfileResponse_SourceFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceFormat", ID: &iSourceFormat, Members: &mSourceFormat, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDataTransformationProfileResponse_SourceFormat})
-var sUpdateDataTransformationProfileResponse_TargetFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetFormat", ID: &iTargetFormat, Members: &mTargetFormat, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDataTransformationProfileResponse_TargetFormat})
-var sUpdateDataTransformationProfileResponse_ProfileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileName", ID: &i_ProfileNameString, Type: smithy.ShapeTypeString, Ext: &eUpdateDataTransformationProfileResponse_ProfileName})
-var sUpdateDataTransformationProfileResponse_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateDataTransformationProfileResponse_LastUpdatedAt})
-var sUpdateFHIRDatastoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFHIRDatastoreRequest, Members: &mUpdateFHIRDatastoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFHIRDatastoreRequest})
-var sUpdateFHIRDatastoreRequest_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eUpdateFHIRDatastoreRequest_DatastoreId})
-var sUpdateFHIRDatastoreRequest_DatastoreName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreName", ID: &i_DatastoreName, Type: smithy.ShapeTypeString, Ext: &eUpdateFHIRDatastoreRequest_DatastoreName})
-var sUpdateFHIRDatastoreRequest_AnalyticsConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalyticsConfiguration", ID: &iAnalyticsConfiguration, Members: &mAnalyticsConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFHIRDatastoreRequest_AnalyticsConfiguration})
-var sUpdateFHIRDatastoreRequest_NlpConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NlpConfiguration", ID: &iNlpConfiguration, Members: &mNlpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFHIRDatastoreRequest_NlpConfiguration})
-var sUpdateFHIRDatastoreRequest_ProfileConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileConfiguration", ID: &iProfileConfiguration, Members: &mProfileConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFHIRDatastoreRequest_ProfileConfiguration})
-var sUpdateFHIRDatastoreRequest_IdentityProviderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityProviderConfiguration", ID: &iIdentityProviderConfiguration, Members: &mIdentityProviderConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFHIRDatastoreRequest_IdentityProviderConfiguration})
-var sUpdateFHIRDatastoreRequest_BackupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupConfiguration", ID: &iBackupConfiguration, Members: &mBackupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFHIRDatastoreRequest_BackupConfiguration})
-var sUpdateFHIRDatastoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFHIRDatastoreResponse, Members: &mUpdateFHIRDatastoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFHIRDatastoreResponse})
-var sUpdateFHIRDatastoreResponse_DatastoreProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatastoreProperties", ID: &iDatastoreProperties, Members: &mDatastoreProperties, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFHIRDatastoreResponse_DatastoreProperties})
-var sUpdateProfileWithAgentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProfileWithAgentRequest, Members: &mUpdateProfileWithAgentRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProfileWithAgentRequest})
-var sUpdateProfileWithAgentRequest_ProfileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProfileId", ID: &i_ProfileIdString, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileWithAgentRequest_ProfileId})
-var sUpdateProfileWithAgentRequest_InputMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputMessage", ID: &iAgentInputMessage, Members: &mAgentInputMessage, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProfileWithAgentRequest_InputMessage})
-var sUpdateProfileWithAgentRequest_ConversationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConversationId", ID: &i_ConversationIdString, Type: smithy.ShapeTypeString, Ext: &eUpdateProfileWithAgentRequest_ConversationId})
-var sUpdateProfileWithAgentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProfileWithAgentResponse, Members: &mUpdateProfileWithAgentResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProfileWithAgentResponse})
-var sUpdateProfileWithAgentResponse_AgentResponse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentResponse", ID: &iAgentOutputMessageStream, Members: &mAgentOutputMessageStream, Traits: &t30, Type: smithy.ShapeTypeUnion, Ext: &eUpdateProfileWithAgentResponse_AgentResponse})
-
-var CreateDataTransformationProfile = &sCreateDataTransformationProfile
-
-var CreateFHIRDatastore = &sCreateFHIRDatastore
-
-var DeleteDataTransformationProfile = &sDeleteDataTransformationProfile
-
-var DeleteFHIRDatastore = &sDeleteFHIRDatastore
-
-var DescribeDataTransformationJob = &sDescribeDataTransformationJob
-
-var DescribeFHIRDatastore = &sDescribeFHIRDatastore
-
-var DescribeFHIRExportJob = &sDescribeFHIRExportJob
-
-var DescribeFHIRImportJob = &sDescribeFHIRImportJob
-
-var GetDataTransformationProfile = &sGetDataTransformationProfile
-
-var ListDataTransformationJobs = &sListDataTransformationJobs
-
-var ListDataTransformationProfiles = &sListDataTransformationProfiles
-
-var ListDataTransformationProfileVersions = &sListDataTransformationProfileVersions
-
-var ListFHIRDatastores = &sListFHIRDatastores
-
-var ListFHIRExportJobs = &sListFHIRExportJobs
-
-var ListFHIRImportJobs = &sListFHIRImportJobs
-
-var ListTagsForResource = &sListTagsForResource
-
-var PublishDataTransformationProfile = &sPublishDataTransformationProfile
-
-var RestoreFHIRDatastore = &sRestoreFHIRDatastore
-
-var StartDataTransformationJob = &sStartDataTransformationJob
-
-var StartFHIRExportJob = &sStartFHIRExportJob
-
-var StartFHIRImportJob = &sStartFHIRImportJob
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateDataTransformationProfile = &sUpdateDataTransformationProfile
-
-var UpdateFHIRDatastore = &sUpdateFHIRDatastore
-
-var UpdateProfileWithAgent = &sUpdateProfileWithAgent
-
-var _HealthLake = &s_HealthLake
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var AgentErrorType = &sAgentErrorType
-var AgentErrorType_InternalServerException = &sAgentErrorType_InternalServerException
-var AgentErrorType_ResourceNotFoundException = &sAgentErrorType_ResourceNotFoundException
-var AgentErrorType_ValidationException = &sAgentErrorType_ValidationException
-var AgentErrorType_AccessDeniedException = &sAgentErrorType_AccessDeniedException
-var AgentErrorType_ThrottlingException = &sAgentErrorType_ThrottlingException
-
-var AgentInputMessage = &sAgentInputMessage
-var AgentInputMessage_Body = &sAgentInputMessage_Body
-var AgentInputMessage_Type = &sAgentInputMessage_Type
-
-var AgentInputMessageType = &sAgentInputMessageType
-var AgentInputMessageType_NORMAL = &sAgentInputMessageType_NORMAL
-var AgentInputMessageType_USER_CONFIRMATION_RESPONSE = &sAgentInputMessageType_USER_CONFIRMATION_RESPONSE
-
-var _AgentMessageString = &s_AgentMessageString
-
-var AgentOutputMessageStream = &sAgentOutputMessageStream
-var AgentOutputMessageStream_TextMessageEvent = &sAgentOutputMessageStream_TextMessageEvent
-var AgentOutputMessageStream_ProgressEvent = &sAgentOutputMessageStream_ProgressEvent
-var AgentOutputMessageStream_HeartbeatEvent = &sAgentOutputMessageStream_HeartbeatEvent
-var AgentOutputMessageStream_ErrorEvent = &sAgentOutputMessageStream_ErrorEvent
-var AgentOutputMessageStream_EndOfOutputEvent = &sAgentOutputMessageStream_EndOfOutputEvent
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var AnalyticsConfiguration = &sAnalyticsConfiguration
-var AnalyticsConfiguration_Status = &sAnalyticsConfiguration_Status
-
-var AnalyticsStatus = &sAnalyticsStatus
-var AnalyticsStatus_ENABLED = &sAnalyticsStatus_ENABLED
-var AnalyticsStatus_ENABLING = &sAnalyticsStatus_ENABLING
-var AnalyticsStatus_DISABLED = &sAnalyticsStatus_DISABLED
-var AnalyticsStatus_DISABLING = &sAnalyticsStatus_DISABLING
-var AnalyticsStatus_PAUSING = &sAnalyticsStatus_PAUSING
-var AnalyticsStatus_PAUSED = &sAnalyticsStatus_PAUSED
-
-var AuthorizationStrategy = &sAuthorizationStrategy
-var AuthorizationStrategy_SMARTV1 = &sAuthorizationStrategy_SMARTV1
-var AuthorizationStrategy_SMART_ON_FHIR = &sAuthorizationStrategy_SMART_ON_FHIR
-var AuthorizationStrategy_AWS_AUTH = &sAuthorizationStrategy_AWS_AUTH
-
-var BackupConfiguration = &sBackupConfiguration
-var BackupConfiguration_Status = &sBackupConfiguration_Status
-var BackupConfiguration_BackupType = &sBackupConfiguration_BackupType
-var BackupConfiguration_RetentionPeriodInDays = &sBackupConfiguration_RetentionPeriodInDays
-var BackupConfiguration_BackupTagsEnabled = &sBackupConfiguration_BackupTagsEnabled
-
-var _BackupRetentionPeriodInDays = &s_BackupRetentionPeriodInDays
-
-var BackupStatus = &sBackupStatus
-var BackupStatus_ENABLED = &sBackupStatus_ENABLED
-var BackupStatus_DISABLED = &sBackupStatus_DISABLED
-
-var BackupType = &sBackupType
-var BackupType_CONTINUOUS = &sBackupType_CONTINUOUS
-
-var _BoundedLengthString = &s_BoundedLengthString
-
-var _BoundedString = &s_BoundedString
-
-var _ChangeDescription = &s_ChangeDescription
-
-var _ClientToken = &s_ClientToken
-
-var _ClientTokenString = &s_ClientTokenString
-
-var CmkType = &sCmkType
-var CmkType_CM_CMK = &sCmkType_CM_CMK
-var CmkType_AO_CMK = &sCmkType_AO_CMK
-
-var _ConfigurationMetadata = &s_ConfigurationMetadata
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var ContinuousBackupRestoreConfiguration = &sContinuousBackupRestoreConfiguration
-var ContinuousBackupRestoreConfiguration_RestorePointTime = &sContinuousBackupRestoreConfiguration_RestorePointTime
-
-var _ConversationIdString = &s_ConversationIdString
-
-var CreateDataTransformationProfileSource = &sCreateDataTransformationProfileSource
-var CreateDataTransformationProfileSource_StarterProfile = &sCreateDataTransformationProfileSource_StarterProfile
-var CreateDataTransformationProfileSource_ExistingVersionedProfileId = &sCreateDataTransformationProfileSource_ExistingVersionedProfileId
-var CreateDataTransformationProfileSource_ProfileMapping = &sCreateDataTransformationProfileSource_ProfileMapping
-var CreateDataTransformationProfileSource_SampleData = &sCreateDataTransformationProfileSource_SampleData
-
-var _DatastoreArn = &s_DatastoreArn
-
-var DatastoreBackupStatus = &sDatastoreBackupStatus
-var DatastoreBackupStatus_Configuration = &sDatastoreBackupStatus_Configuration
-var DatastoreBackupStatus_BackupEnabledAt = &sDatastoreBackupStatus_BackupEnabledAt
-var DatastoreBackupStatus_EarliestRestorePoint = &sDatastoreBackupStatus_EarliestRestorePoint
-var DatastoreBackupStatus_LatestRestorePoint = &sDatastoreBackupStatus_LatestRestorePoint
-var DatastoreBackupStatus_ScheduledPermanentDeletionTime = &sDatastoreBackupStatus_ScheduledPermanentDeletionTime
-
-var DatastoreFilter = &sDatastoreFilter
-var DatastoreFilter_DatastoreName = &sDatastoreFilter_DatastoreName
-var DatastoreFilter_DatastoreStatus = &sDatastoreFilter_DatastoreStatus
-var DatastoreFilter_CreatedBefore = &sDatastoreFilter_CreatedBefore
-var DatastoreFilter_CreatedAfter = &sDatastoreFilter_CreatedAfter
-
-var _DatastoreId = &s_DatastoreId
-
-var _DatastoreName = &s_DatastoreName
-
-var DatastoreProperties = &sDatastoreProperties
-var DatastoreProperties_DatastoreId = &sDatastoreProperties_DatastoreId
-var DatastoreProperties_DatastoreArn = &sDatastoreProperties_DatastoreArn
-var DatastoreProperties_DatastoreName = &sDatastoreProperties_DatastoreName
-var DatastoreProperties_DatastoreStatus = &sDatastoreProperties_DatastoreStatus
-var DatastoreProperties_CreatedAt = &sDatastoreProperties_CreatedAt
-var DatastoreProperties_DatastoreTypeVersion = &sDatastoreProperties_DatastoreTypeVersion
-var DatastoreProperties_DatastoreEndpoint = &sDatastoreProperties_DatastoreEndpoint
-var DatastoreProperties_SseConfiguration = &sDatastoreProperties_SseConfiguration
-var DatastoreProperties_PreloadDataConfig = &sDatastoreProperties_PreloadDataConfig
-var DatastoreProperties_IdentityProviderConfiguration = &sDatastoreProperties_IdentityProviderConfiguration
-var DatastoreProperties_ErrorCause = &sDatastoreProperties_ErrorCause
-var DatastoreProperties_NlpConfiguration = &sDatastoreProperties_NlpConfiguration
-var DatastoreProperties_AnalyticsConfiguration = &sDatastoreProperties_AnalyticsConfiguration
-var DatastoreProperties_ProfileConfiguration = &sDatastoreProperties_ProfileConfiguration
-var DatastoreProperties_BackupStatusInfo = &sDatastoreProperties_BackupStatusInfo
-
-var _DatastorePropertiesList = &s_DatastorePropertiesList
-var _DatastorePropertiesList_member = &s_DatastorePropertiesList_member
-
-var DatastoreStatus = &sDatastoreStatus
-var DatastoreStatus_CREATING = &sDatastoreStatus_CREATING
-var DatastoreStatus_ACTIVE = &sDatastoreStatus_ACTIVE
-var DatastoreStatus_DELETING = &sDatastoreStatus_DELETING
-var DatastoreStatus_DELETED = &sDatastoreStatus_DELETED
-var DatastoreStatus_CREATE_FAILED = &sDatastoreStatus_CREATE_FAILED
-var DatastoreStatus_UPDATING = &sDatastoreStatus_UPDATING
-var DatastoreStatus_UPDATE_FAILED = &sDatastoreStatus_UPDATE_FAILED
-
-var _DataTransformationChatOptionsList = &s_DataTransformationChatOptionsList
-var _DataTransformationChatOptionsList_member = &s_DataTransformationChatOptionsList_member
-
-var _DataTransformationChatOptionString = &s_DataTransformationChatOptionString
-
-var _DataTransformationIamRoleArn = &s_DataTransformationIamRoleArn
-
-var _DataTransformationJobId = &s_DataTransformationJobId
-
-var _DataTransformationJobName = &s_DataTransformationJobName
-
-var _DataTransformationNextToken = &s_DataTransformationNextToken
-
-var DataTransformationProfileSummary = &sDataTransformationProfileSummary
-var DataTransformationProfileSummary_ProfileId = &sDataTransformationProfileSummary_ProfileId
-var DataTransformationProfileSummary_Version = &sDataTransformationProfileSummary_Version
-var DataTransformationProfileSummary_SourceFormat = &sDataTransformationProfileSummary_SourceFormat
-var DataTransformationProfileSummary_TargetFormat = &sDataTransformationProfileSummary_TargetFormat
-var DataTransformationProfileSummary_ProfileName = &sDataTransformationProfileSummary_ProfileName
-var DataTransformationProfileSummary_ProfileDescription = &sDataTransformationProfileSummary_ProfileDescription
-var DataTransformationProfileSummary_LastUpdatedAt = &sDataTransformationProfileSummary_LastUpdatedAt
-
-var _DataTransformationProfileSummaryList = &s_DataTransformationProfileSummaryList
-var _DataTransformationProfileSummaryList_member = &s_DataTransformationProfileSummaryList_member
-
-var DataTransformationProfileVersionSummary = &sDataTransformationProfileVersionSummary
-var DataTransformationProfileVersionSummary_ProfileId = &sDataTransformationProfileVersionSummary_ProfileId
-var DataTransformationProfileVersionSummary_Version = &sDataTransformationProfileVersionSummary_Version
-var DataTransformationProfileVersionSummary_SourceFormat = &sDataTransformationProfileVersionSummary_SourceFormat
-var DataTransformationProfileVersionSummary_TargetFormat = &sDataTransformationProfileVersionSummary_TargetFormat
-var DataTransformationProfileVersionSummary_ProfileName = &sDataTransformationProfileVersionSummary_ProfileName
-var DataTransformationProfileVersionSummary_ChangeDescription = &sDataTransformationProfileVersionSummary_ChangeDescription
-var DataTransformationProfileVersionSummary_LastUpdatedAt = &sDataTransformationProfileVersionSummary_LastUpdatedAt
-
-var _DataTransformationProfileVersionSummaryList = &s_DataTransformationProfileVersionSummaryList
-var _DataTransformationProfileVersionSummaryList_member = &s_DataTransformationProfileVersionSummaryList_member
-
-var DataTransformationS3Configuration = &sDataTransformationS3Configuration
-var DataTransformationS3Configuration_S3Uri = &sDataTransformationS3Configuration_S3Uri
-var DataTransformationS3Configuration_KmsKeyId = &sDataTransformationS3Configuration_KmsKeyId
-
-var _DataTransformationS3Uri = &s_DataTransformationS3Uri
-
-var _DataTransformationTagKey = &s_DataTransformationTagKey
-
-var _DataTransformationTagValue = &s_DataTransformationTagValue
-
-var _DateTime = &s_DateTime
-
-var _DefaultEnabledBoolean = &s_DefaultEnabledBoolean
-
-var _DefaultProfiles = &s_DefaultProfiles
-var _DefaultProfiles_member = &s_DefaultProfiles_member
-
-var _EncryptionKeyID = &s_EncryptionKeyID
-
-var EndOfOutputEvent = &sEndOfOutputEvent
-var EndOfOutputEvent_FinalResponseMessage = &sEndOfOutputEvent_FinalResponseMessage
-var EndOfOutputEvent_Options = &sEndOfOutputEvent_Options
-var EndOfOutputEvent_ConversationId = &sEndOfOutputEvent_ConversationId
-
-var ErrorCategory = &sErrorCategory
-var ErrorCategory_RETRYABLE_ERROR = &sErrorCategory_RETRYABLE_ERROR
-var ErrorCategory_NON_RETRYABLE_ERROR = &sErrorCategory_NON_RETRYABLE_ERROR
-
-var ErrorCause = &sErrorCause
-var ErrorCause_ErrorMessage = &sErrorCause_ErrorMessage
-var ErrorCause_ErrorCategory = &sErrorCause_ErrorCategory
-
-var ErrorEvent = &sErrorEvent
-var ErrorEvent_Error = &sErrorEvent_Error
-var ErrorEvent_Message = &sErrorEvent_Message
-
-var _ErrorMessage = &s_ErrorMessage
-
-var ExistingVersionedProfileSource = &sExistingVersionedProfileSource
-var ExistingVersionedProfileSource_ProfileId = &sExistingVersionedProfileSource_ProfileId
-var ExistingVersionedProfileSource_Version = &sExistingVersionedProfileSource_Version
-
-var ExportJobProperties = &sExportJobProperties
-var ExportJobProperties_JobId = &sExportJobProperties_JobId
-var ExportJobProperties_JobName = &sExportJobProperties_JobName
-var ExportJobProperties_JobStatus = &sExportJobProperties_JobStatus
-var ExportJobProperties_SubmitTime = &sExportJobProperties_SubmitTime
-var ExportJobProperties_EndTime = &sExportJobProperties_EndTime
-var ExportJobProperties_DatastoreId = &sExportJobProperties_DatastoreId
-var ExportJobProperties_OutputDataConfig = &sExportJobProperties_OutputDataConfig
-var ExportJobProperties_DataAccessRoleArn = &sExportJobProperties_DataAccessRoleArn
-var ExportJobProperties_Message = &sExportJobProperties_Message
-
-var _ExportJobPropertiesList = &s_ExportJobPropertiesList
-var _ExportJobPropertiesList_member = &s_ExportJobPropertiesList_member
-
-var FailedDependencyException = &sFailedDependencyException
-var FailedDependencyException_Message = &sFailedDependencyException_Message
-
-var FHIRVersion = &sFHIRVersion
-var FHIRVersion_R4 = &sFHIRVersion_R4
-
-var _GenericDouble = &s_GenericDouble
-
-var _GenericLong = &s_GenericLong
-
-var _HealthLakeBoolean = &s_HealthLakeBoolean
-
-var _HealthLakeString = &s_HealthLakeString
-
-var _HealthLakeTimestamp = &s_HealthLakeTimestamp
-
-var HeartbeatEvent = &sHeartbeatEvent
-
-var _IamRoleArn = &s_IamRoleArn
-
-var IdentityProviderConfiguration = &sIdentityProviderConfiguration
-var IdentityProviderConfiguration_AuthorizationStrategy = &sIdentityProviderConfiguration_AuthorizationStrategy
-var IdentityProviderConfiguration_FineGrainedAuthorizationEnabled = &sIdentityProviderConfiguration_FineGrainedAuthorizationEnabled
-var IdentityProviderConfiguration_Metadata = &sIdentityProviderConfiguration_Metadata
-var IdentityProviderConfiguration_IdpLambdaArn = &sIdentityProviderConfiguration_IdpLambdaArn
-
-var ImportJobProperties = &sImportJobProperties
-var ImportJobProperties_JobId = &sImportJobProperties_JobId
-var ImportJobProperties_JobName = &sImportJobProperties_JobName
-var ImportJobProperties_JobStatus = &sImportJobProperties_JobStatus
-var ImportJobProperties_SubmitTime = &sImportJobProperties_SubmitTime
-var ImportJobProperties_EndTime = &sImportJobProperties_EndTime
-var ImportJobProperties_DatastoreId = &sImportJobProperties_DatastoreId
-var ImportJobProperties_InputDataConfig = &sImportJobProperties_InputDataConfig
-var ImportJobProperties_JobOutputDataConfig = &sImportJobProperties_JobOutputDataConfig
-var ImportJobProperties_JobProgressReport = &sImportJobProperties_JobProgressReport
-var ImportJobProperties_DataAccessRoleArn = &sImportJobProperties_DataAccessRoleArn
-var ImportJobProperties_Message = &sImportJobProperties_Message
-var ImportJobProperties_ValidationLevel = &sImportJobProperties_ValidationLevel
-
-var _ImportJobPropertiesList = &s_ImportJobPropertiesList
-var _ImportJobPropertiesList_member = &s_ImportJobPropertiesList_member
-
-var InputDataConfig = &sInputDataConfig
-var InputDataConfig_S3Uri = &sInputDataConfig_S3Uri
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var _JobId = &s_JobId
-
-var _JobName = &s_JobName
-
-var JobProgressReport = &sJobProgressReport
-var JobProgressReport_TotalNumberOfScannedFiles = &sJobProgressReport_TotalNumberOfScannedFiles
-var JobProgressReport_TotalSizeOfScannedFilesInMB = &sJobProgressReport_TotalSizeOfScannedFilesInMB
-var JobProgressReport_TotalNumberOfImportedFiles = &sJobProgressReport_TotalNumberOfImportedFiles
-var JobProgressReport_TotalNumberOfResourcesScanned = &sJobProgressReport_TotalNumberOfResourcesScanned
-var JobProgressReport_TotalNumberOfResourcesImported = &sJobProgressReport_TotalNumberOfResourcesImported
-var JobProgressReport_TotalNumberOfResourcesWithCustomerError = &sJobProgressReport_TotalNumberOfResourcesWithCustomerError
-var JobProgressReport_TotalNumberOfFilesReadWithCustomerError = &sJobProgressReport_TotalNumberOfFilesReadWithCustomerError
-var JobProgressReport_TotalNumberOfScannedNonFhirFiles = &sJobProgressReport_TotalNumberOfScannedNonFhirFiles
-var JobProgressReport_TotalSizeOfScannedNonFhirFilesInMB = &sJobProgressReport_TotalSizeOfScannedNonFhirFilesInMB
-var JobProgressReport_TotalNumberOfImportedNonFhirFiles = &sJobProgressReport_TotalNumberOfImportedNonFhirFiles
-var JobProgressReport_TotalNumberOfNonFhirResourcesScanned = &sJobProgressReport_TotalNumberOfNonFhirResourcesScanned
-var JobProgressReport_TotalNumberOfNonFhirResourcesImported = &sJobProgressReport_TotalNumberOfNonFhirResourcesImported
-var JobProgressReport_TotalNumberOfNonFhirResourcesWithCustomerError = &sJobProgressReport_TotalNumberOfNonFhirResourcesWithCustomerError
-var JobProgressReport_TotalNumberOfNonFhirFilesReadWithCustomerError = &sJobProgressReport_TotalNumberOfNonFhirFilesReadWithCustomerError
-var JobProgressReport_Throughput = &sJobProgressReport_Throughput
-var JobProgressReport_TotalFilesConverted = &sJobProgressReport_TotalFilesConverted
-var JobProgressReport_TotalResourcesGenerated = &sJobProgressReport_TotalResourcesGenerated
-
-var JobStatus = &sJobStatus
-var JobStatus_SUBMITTED = &sJobStatus_SUBMITTED
-var JobStatus_QUEUED = &sJobStatus_QUEUED
-var JobStatus_IN_PROGRESS = &sJobStatus_IN_PROGRESS
-var JobStatus_COMPLETED_WITH_ERRORS = &sJobStatus_COMPLETED_WITH_ERRORS
-var JobStatus_COMPLETED = &sJobStatus_COMPLETED
-var JobStatus_FAILED = &sJobStatus_FAILED
-var JobStatus_CANCEL_SUBMITTED = &sJobStatus_CANCEL_SUBMITTED
-var JobStatus_CANCEL_IN_PROGRESS = &sJobStatus_CANCEL_IN_PROGRESS
-var JobStatus_CANCEL_COMPLETED = &sJobStatus_CANCEL_COMPLETED
-var JobStatus_CANCEL_FAILED = &sJobStatus_CANCEL_FAILED
-
-var KmsEncryptionConfig = &sKmsEncryptionConfig
-var KmsEncryptionConfig_CmkType = &sKmsEncryptionConfig_CmkType
-var KmsEncryptionConfig_KmsKeyId = &sKmsEncryptionConfig_KmsKeyId
-
-var _KmsKeyId = &s_KmsKeyId
-
-var _LambdaArn = &s_LambdaArn
-
-var _MaxResults = &s_MaxResults
-
-var _MaxResultsInteger = &s_MaxResultsInteger
-
-var _Message = &s_Message
-
-var _NextToken = &s_NextToken
-
-var NlpConfiguration = &sNlpConfiguration
-var NlpConfiguration_Status = &sNlpConfiguration_Status
-
-var NlpStatus = &sNlpStatus
-var NlpStatus_ENABLED = &sNlpStatus_ENABLED
-var NlpStatus_ENABLING = &sNlpStatus_ENABLING
-var NlpStatus_DISABLED = &sNlpStatus_DISABLED
-var NlpStatus_DISABLING = &sNlpStatus_DISABLING
-
-var OutputDataConfig = &sOutputDataConfig
-var OutputDataConfig_S3Configuration = &sOutputDataConfig_S3Configuration
-
-var PreloadDataConfig = &sPreloadDataConfig
-var PreloadDataConfig_PreloadDataType = &sPreloadDataConfig_PreloadDataType
-
-var PreloadDataType = &sPreloadDataType
-var PreloadDataType_SYNTHEA = &sPreloadDataType_SYNTHEA
-
-var ProfileConfiguration = &sProfileConfiguration
-var ProfileConfiguration_DefaultProfiles = &sProfileConfiguration_DefaultProfiles
-
-var _ProfileDescription = &s_ProfileDescription
-
-var _ProfileIdString = &s_ProfileIdString
-
-var _ProfileMapping = &s_ProfileMapping
-var _ProfileMapping_key = &s_ProfileMapping_key
-var _ProfileMapping_value = &s_ProfileMapping_value
-
-var _ProfileMappingKey = &s_ProfileMappingKey
-
-var ProfileMappingSource = &sProfileMappingSource
-var ProfileMappingSource_ProfileMapping = &sProfileMappingSource_ProfileMapping
-
-var _ProfileMappingValue = &s_ProfileMappingValue
-
-var _ProfileNameString = &s_ProfileNameString
-
-var _ProfileVersion = &s_ProfileVersion
-
-var ProgressEvent = &sProgressEvent
-var ProgressEvent_Message = &sProgressEvent_Message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var RestoreConfiguration = &sRestoreConfiguration
-var RestoreConfiguration_ContinuousBackupRestoreConfiguration = &sRestoreConfiguration_ContinuousBackupRestoreConfiguration
-
-var S3Configuration = &sS3Configuration
-var S3Configuration_S3Uri = &sS3Configuration_S3Uri
-var S3Configuration_KmsKeyId = &sS3Configuration_KmsKeyId
-
-var _S3Uri = &s_S3Uri
-
-var _SampleDataS3Uri = &s_SampleDataS3Uri
-
-var SampleDataSource = &sSampleDataSource
-var SampleDataSource_S3Uri = &sSampleDataSource_S3Uri
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-
-var SourceFormat = &sSourceFormat
-var SourceFormat_CCDA = &sSourceFormat_CCDA
-var SourceFormat_CSV = &sSourceFormat_CSV
-
-var SseConfiguration = &sSseConfiguration
-var SseConfiguration_KmsEncryptionConfig = &sSseConfiguration_KmsEncryptionConfig
-
-var StarterProfileSource = &sStarterProfileSource
-var StarterProfileSource_StarterProfileName = &sStarterProfileSource_StarterProfileName
-
-var _StringMap = &s_StringMap
-var _StringMap_key = &s_StringMap_key
-var _StringMap_value = &s_StringMap_value
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var TargetFormat = &sTargetFormat
-var TargetFormat_FHIR_R4 = &sTargetFormat_FHIR_R4
-
-var TextMessageEvent = &sTextMessageEvent
-var TextMessageEvent_Message = &sTextMessageEvent_Message
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var TransformationInputDataConfig = &sTransformationInputDataConfig
-var TransformationInputDataConfig_S3Uri = &sTransformationInputDataConfig_S3Uri
-var TransformationInputDataConfig_SourceFormat = &sTransformationInputDataConfig_SourceFormat
-
-var TransformationJobProgressReport = &sTransformationJobProgressReport
-var TransformationJobProgressReport_TotalFilesScanned = &sTransformationJobProgressReport_TotalFilesScanned
-var TransformationJobProgressReport_TotalFilesConverted = &sTransformationJobProgressReport_TotalFilesConverted
-var TransformationJobProgressReport_TotalFilesFailed = &sTransformationJobProgressReport_TotalFilesFailed
-var TransformationJobProgressReport_TotalResourcesGenerated = &sTransformationJobProgressReport_TotalResourcesGenerated
-
-var TransformationJobProperties = &sTransformationJobProperties
-var TransformationJobProperties_JobId = &sTransformationJobProperties_JobId
-var TransformationJobProperties_JobStatus = &sTransformationJobProperties_JobStatus
-var TransformationJobProperties_InputDataConfig = &sTransformationJobProperties_InputDataConfig
-var TransformationJobProperties_OutputDataConfig = &sTransformationJobProperties_OutputDataConfig
-var TransformationJobProperties_DataAccessRoleArn = &sTransformationJobProperties_DataAccessRoleArn
-var TransformationJobProperties_SubmitTime = &sTransformationJobProperties_SubmitTime
-var TransformationJobProperties_JobName = &sTransformationJobProperties_JobName
-var TransformationJobProperties_ProfileId = &sTransformationJobProperties_ProfileId
-var TransformationJobProperties_ProfileName = &sTransformationJobProperties_ProfileName
-var TransformationJobProperties_ProfileVersion = &sTransformationJobProperties_ProfileVersion
-var TransformationJobProperties_EndTime = &sTransformationJobProperties_EndTime
-var TransformationJobProperties_DriftDetectionEnabled = &sTransformationJobProperties_DriftDetectionEnabled
-var TransformationJobProperties_ProvenanceEnabled = &sTransformationJobProperties_ProvenanceEnabled
-var TransformationJobProperties_Message = &sTransformationJobProperties_Message
-var TransformationJobProperties_JobProgressReport = &sTransformationJobProperties_JobProgressReport
-
-var TransformationJobStatus = &sTransformationJobStatus
-var TransformationJobStatus_SUBMITTED = &sTransformationJobStatus_SUBMITTED
-var TransformationJobStatus_QUEUED = &sTransformationJobStatus_QUEUED
-var TransformationJobStatus_IN_PROGRESS = &sTransformationJobStatus_IN_PROGRESS
-var TransformationJobStatus_COMPLETED = &sTransformationJobStatus_COMPLETED
-var TransformationJobStatus_COMPLETED_WITH_ERRORS = &sTransformationJobStatus_COMPLETED_WITH_ERRORS
-var TransformationJobStatus_FAILED = &sTransformationJobStatus_FAILED
-
-var TransformationJobSummary = &sTransformationJobSummary
-var TransformationJobSummary_JobId = &sTransformationJobSummary_JobId
-var TransformationJobSummary_JobStatus = &sTransformationJobSummary_JobStatus
-var TransformationJobSummary_SubmitTime = &sTransformationJobSummary_SubmitTime
-var TransformationJobSummary_JobName = &sTransformationJobSummary_JobName
-var TransformationJobSummary_EndTime = &sTransformationJobSummary_EndTime
-var TransformationJobSummary_SourceFormat = &sTransformationJobSummary_SourceFormat
-
-var _TransformationJobSummaryList = &s_TransformationJobSummaryList
-var _TransformationJobSummaryList_member = &s_TransformationJobSummaryList_member
-
-var TransformationOutputDataConfig = &sTransformationOutputDataConfig
-var TransformationOutputDataConfig_S3Configuration = &sTransformationOutputDataConfig_S3Configuration
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var ValidationLevel = &sValidationLevel
-var ValidationLevel_STRICT = &sValidationLevel_STRICT
-var ValidationLevel_STRUCTURE_ONLY = &sValidationLevel_STRUCTURE_ONLY
-var ValidationLevel_MINIMAL = &sValidationLevel_MINIMAL
-
-var CreateDataTransformationProfileRequest = &sCreateDataTransformationProfileRequest
-var CreateDataTransformationProfileRequest_SourceFormat = &sCreateDataTransformationProfileRequest_SourceFormat
-var CreateDataTransformationProfileRequest_Source = &sCreateDataTransformationProfileRequest_Source
-var CreateDataTransformationProfileRequest_KmsKeyId = &sCreateDataTransformationProfileRequest_KmsKeyId
-var CreateDataTransformationProfileRequest_ProfileDescription = &sCreateDataTransformationProfileRequest_ProfileDescription
-var CreateDataTransformationProfileRequest_ProfileName = &sCreateDataTransformationProfileRequest_ProfileName
-var CreateDataTransformationProfileRequest_Tags = &sCreateDataTransformationProfileRequest_Tags
-var CreateDataTransformationProfileRequest_ClientToken = &sCreateDataTransformationProfileRequest_ClientToken
-
-var CreateDataTransformationProfileResponse = &sCreateDataTransformationProfileResponse
-var CreateDataTransformationProfileResponse_ProfileId = &sCreateDataTransformationProfileResponse_ProfileId
-var CreateDataTransformationProfileResponse_Version = &sCreateDataTransformationProfileResponse_Version
-var CreateDataTransformationProfileResponse_SourceFormat = &sCreateDataTransformationProfileResponse_SourceFormat
-var CreateDataTransformationProfileResponse_TargetFormat = &sCreateDataTransformationProfileResponse_TargetFormat
-var CreateDataTransformationProfileResponse_ProfileName = &sCreateDataTransformationProfileResponse_ProfileName
-var CreateDataTransformationProfileResponse_LastUpdatedAt = &sCreateDataTransformationProfileResponse_LastUpdatedAt
-
-var CreateFHIRDatastoreRequest = &sCreateFHIRDatastoreRequest
-var CreateFHIRDatastoreRequest_DatastoreName = &sCreateFHIRDatastoreRequest_DatastoreName
-var CreateFHIRDatastoreRequest_DatastoreTypeVersion = &sCreateFHIRDatastoreRequest_DatastoreTypeVersion
-var CreateFHIRDatastoreRequest_SseConfiguration = &sCreateFHIRDatastoreRequest_SseConfiguration
-var CreateFHIRDatastoreRequest_PreloadDataConfig = &sCreateFHIRDatastoreRequest_PreloadDataConfig
-var CreateFHIRDatastoreRequest_ClientToken = &sCreateFHIRDatastoreRequest_ClientToken
-var CreateFHIRDatastoreRequest_Tags = &sCreateFHIRDatastoreRequest_Tags
-var CreateFHIRDatastoreRequest_IdentityProviderConfiguration = &sCreateFHIRDatastoreRequest_IdentityProviderConfiguration
-var CreateFHIRDatastoreRequest_AnalyticsConfiguration = &sCreateFHIRDatastoreRequest_AnalyticsConfiguration
-var CreateFHIRDatastoreRequest_NlpConfiguration = &sCreateFHIRDatastoreRequest_NlpConfiguration
-var CreateFHIRDatastoreRequest_ProfileConfiguration = &sCreateFHIRDatastoreRequest_ProfileConfiguration
-var CreateFHIRDatastoreRequest_BackupConfiguration = &sCreateFHIRDatastoreRequest_BackupConfiguration
-
-var CreateFHIRDatastoreResponse = &sCreateFHIRDatastoreResponse
-var CreateFHIRDatastoreResponse_DatastoreId = &sCreateFHIRDatastoreResponse_DatastoreId
-var CreateFHIRDatastoreResponse_DatastoreArn = &sCreateFHIRDatastoreResponse_DatastoreArn
-var CreateFHIRDatastoreResponse_DatastoreStatus = &sCreateFHIRDatastoreResponse_DatastoreStatus
-var CreateFHIRDatastoreResponse_DatastoreEndpoint = &sCreateFHIRDatastoreResponse_DatastoreEndpoint
-
-var DeleteDataTransformationProfileRequest = &sDeleteDataTransformationProfileRequest
-var DeleteDataTransformationProfileRequest_ProfileId = &sDeleteDataTransformationProfileRequest_ProfileId
-
-var DeleteDataTransformationProfileResponse = &sDeleteDataTransformationProfileResponse
-var DeleteDataTransformationProfileResponse_ProfileId = &sDeleteDataTransformationProfileResponse_ProfileId
-var DeleteDataTransformationProfileResponse_ProfileName = &sDeleteDataTransformationProfileResponse_ProfileName
-var DeleteDataTransformationProfileResponse_DeletionTime = &sDeleteDataTransformationProfileResponse_DeletionTime
-
-var DeleteFHIRDatastoreRequest = &sDeleteFHIRDatastoreRequest
-var DeleteFHIRDatastoreRequest_DatastoreId = &sDeleteFHIRDatastoreRequest_DatastoreId
-
-var DeleteFHIRDatastoreResponse = &sDeleteFHIRDatastoreResponse
-var DeleteFHIRDatastoreResponse_DatastoreId = &sDeleteFHIRDatastoreResponse_DatastoreId
-var DeleteFHIRDatastoreResponse_DatastoreArn = &sDeleteFHIRDatastoreResponse_DatastoreArn
-var DeleteFHIRDatastoreResponse_DatastoreStatus = &sDeleteFHIRDatastoreResponse_DatastoreStatus
-var DeleteFHIRDatastoreResponse_DatastoreEndpoint = &sDeleteFHIRDatastoreResponse_DatastoreEndpoint
-
-var DescribeDataTransformationJobRequest = &sDescribeDataTransformationJobRequest
-var DescribeDataTransformationJobRequest_JobId = &sDescribeDataTransformationJobRequest_JobId
-
-var DescribeDataTransformationJobResponse = &sDescribeDataTransformationJobResponse
-var DescribeDataTransformationJobResponse_TransformationJobProperties = &sDescribeDataTransformationJobResponse_TransformationJobProperties
-
-var DescribeFHIRDatastoreRequest = &sDescribeFHIRDatastoreRequest
-var DescribeFHIRDatastoreRequest_DatastoreId = &sDescribeFHIRDatastoreRequest_DatastoreId
-
-var DescribeFHIRDatastoreResponse = &sDescribeFHIRDatastoreResponse
-var DescribeFHIRDatastoreResponse_DatastoreProperties = &sDescribeFHIRDatastoreResponse_DatastoreProperties
-
-var DescribeFHIRExportJobRequest = &sDescribeFHIRExportJobRequest
-var DescribeFHIRExportJobRequest_DatastoreId = &sDescribeFHIRExportJobRequest_DatastoreId
-var DescribeFHIRExportJobRequest_JobId = &sDescribeFHIRExportJobRequest_JobId
-
-var DescribeFHIRExportJobResponse = &sDescribeFHIRExportJobResponse
-var DescribeFHIRExportJobResponse_ExportJobProperties = &sDescribeFHIRExportJobResponse_ExportJobProperties
-
-var DescribeFHIRImportJobRequest = &sDescribeFHIRImportJobRequest
-var DescribeFHIRImportJobRequest_DatastoreId = &sDescribeFHIRImportJobRequest_DatastoreId
-var DescribeFHIRImportJobRequest_JobId = &sDescribeFHIRImportJobRequest_JobId
-
-var DescribeFHIRImportJobResponse = &sDescribeFHIRImportJobResponse
-var DescribeFHIRImportJobResponse_ImportJobProperties = &sDescribeFHIRImportJobResponse_ImportJobProperties
-
-var GetDataTransformationProfileRequest = &sGetDataTransformationProfileRequest
-var GetDataTransformationProfileRequest_ProfileId = &sGetDataTransformationProfileRequest_ProfileId
-var GetDataTransformationProfileRequest_ProfileVersion = &sGetDataTransformationProfileRequest_ProfileVersion
-
-var GetDataTransformationProfileResponse = &sGetDataTransformationProfileResponse
-var GetDataTransformationProfileResponse_ProfileId = &sGetDataTransformationProfileResponse_ProfileId
-var GetDataTransformationProfileResponse_Version = &sGetDataTransformationProfileResponse_Version
-var GetDataTransformationProfileResponse_SourceFormat = &sGetDataTransformationProfileResponse_SourceFormat
-var GetDataTransformationProfileResponse_TargetFormat = &sGetDataTransformationProfileResponse_TargetFormat
-var GetDataTransformationProfileResponse_ProfileMapping = &sGetDataTransformationProfileResponse_ProfileMapping
-var GetDataTransformationProfileResponse_ProfileName = &sGetDataTransformationProfileResponse_ProfileName
-var GetDataTransformationProfileResponse_ProfileDescription = &sGetDataTransformationProfileResponse_ProfileDescription
-var GetDataTransformationProfileResponse_ChangeDescription = &sGetDataTransformationProfileResponse_ChangeDescription
-var GetDataTransformationProfileResponse_LastUpdatedAt = &sGetDataTransformationProfileResponse_LastUpdatedAt
-
-var ListDataTransformationJobsRequest = &sListDataTransformationJobsRequest
-var ListDataTransformationJobsRequest_MaxResults = &sListDataTransformationJobsRequest_MaxResults
-var ListDataTransformationJobsRequest_NextToken = &sListDataTransformationJobsRequest_NextToken
-var ListDataTransformationJobsRequest_JobStatus = &sListDataTransformationJobsRequest_JobStatus
-var ListDataTransformationJobsRequest_JobName = &sListDataTransformationJobsRequest_JobName
-var ListDataTransformationJobsRequest_SubmittedAfter = &sListDataTransformationJobsRequest_SubmittedAfter
-var ListDataTransformationJobsRequest_SubmittedBefore = &sListDataTransformationJobsRequest_SubmittedBefore
-
-var ListDataTransformationJobsResponse = &sListDataTransformationJobsResponse
-var ListDataTransformationJobsResponse_Items = &sListDataTransformationJobsResponse_Items
-var ListDataTransformationJobsResponse_NextToken = &sListDataTransformationJobsResponse_NextToken
-
-var ListDataTransformationProfilesRequest = &sListDataTransformationProfilesRequest
-var ListDataTransformationProfilesRequest_SourceFormat = &sListDataTransformationProfilesRequest_SourceFormat
-var ListDataTransformationProfilesRequest_MaxResults = &sListDataTransformationProfilesRequest_MaxResults
-var ListDataTransformationProfilesRequest_NextToken = &sListDataTransformationProfilesRequest_NextToken
-
-var ListDataTransformationProfilesResponse = &sListDataTransformationProfilesResponse
-var ListDataTransformationProfilesResponse_Items = &sListDataTransformationProfilesResponse_Items
-var ListDataTransformationProfilesResponse_NextToken = &sListDataTransformationProfilesResponse_NextToken
-
-var ListDataTransformationProfileVersionsRequest = &sListDataTransformationProfileVersionsRequest
-var ListDataTransformationProfileVersionsRequest_ProfileId = &sListDataTransformationProfileVersionsRequest_ProfileId
-var ListDataTransformationProfileVersionsRequest_MaxResults = &sListDataTransformationProfileVersionsRequest_MaxResults
-var ListDataTransformationProfileVersionsRequest_NextToken = &sListDataTransformationProfileVersionsRequest_NextToken
-
-var ListDataTransformationProfileVersionsResponse = &sListDataTransformationProfileVersionsResponse
-var ListDataTransformationProfileVersionsResponse_Items = &sListDataTransformationProfileVersionsResponse_Items
-var ListDataTransformationProfileVersionsResponse_NextToken = &sListDataTransformationProfileVersionsResponse_NextToken
-
-var ListFHIRDatastoresRequest = &sListFHIRDatastoresRequest
-var ListFHIRDatastoresRequest_Filter = &sListFHIRDatastoresRequest_Filter
-var ListFHIRDatastoresRequest_NextToken = &sListFHIRDatastoresRequest_NextToken
-var ListFHIRDatastoresRequest_MaxResults = &sListFHIRDatastoresRequest_MaxResults
-
-var ListFHIRDatastoresResponse = &sListFHIRDatastoresResponse
-var ListFHIRDatastoresResponse_DatastorePropertiesList = &sListFHIRDatastoresResponse_DatastorePropertiesList
-var ListFHIRDatastoresResponse_NextToken = &sListFHIRDatastoresResponse_NextToken
-
-var ListFHIRExportJobsRequest = &sListFHIRExportJobsRequest
-var ListFHIRExportJobsRequest_DatastoreId = &sListFHIRExportJobsRequest_DatastoreId
-var ListFHIRExportJobsRequest_NextToken = &sListFHIRExportJobsRequest_NextToken
-var ListFHIRExportJobsRequest_MaxResults = &sListFHIRExportJobsRequest_MaxResults
-var ListFHIRExportJobsRequest_JobName = &sListFHIRExportJobsRequest_JobName
-var ListFHIRExportJobsRequest_JobStatus = &sListFHIRExportJobsRequest_JobStatus
-var ListFHIRExportJobsRequest_SubmittedBefore = &sListFHIRExportJobsRequest_SubmittedBefore
-var ListFHIRExportJobsRequest_SubmittedAfter = &sListFHIRExportJobsRequest_SubmittedAfter
-
-var ListFHIRExportJobsResponse = &sListFHIRExportJobsResponse
-var ListFHIRExportJobsResponse_ExportJobPropertiesList = &sListFHIRExportJobsResponse_ExportJobPropertiesList
-var ListFHIRExportJobsResponse_NextToken = &sListFHIRExportJobsResponse_NextToken
-
-var ListFHIRImportJobsRequest = &sListFHIRImportJobsRequest
-var ListFHIRImportJobsRequest_DatastoreId = &sListFHIRImportJobsRequest_DatastoreId
-var ListFHIRImportJobsRequest_NextToken = &sListFHIRImportJobsRequest_NextToken
-var ListFHIRImportJobsRequest_MaxResults = &sListFHIRImportJobsRequest_MaxResults
-var ListFHIRImportJobsRequest_JobName = &sListFHIRImportJobsRequest_JobName
-var ListFHIRImportJobsRequest_JobStatus = &sListFHIRImportJobsRequest_JobStatus
-var ListFHIRImportJobsRequest_SubmittedBefore = &sListFHIRImportJobsRequest_SubmittedBefore
-var ListFHIRImportJobsRequest_SubmittedAfter = &sListFHIRImportJobsRequest_SubmittedAfter
-
-var ListFHIRImportJobsResponse = &sListFHIRImportJobsResponse
-var ListFHIRImportJobsResponse_ImportJobPropertiesList = &sListFHIRImportJobsResponse_ImportJobPropertiesList
-var ListFHIRImportJobsResponse_NextToken = &sListFHIRImportJobsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceARN = &sListTagsForResourceRequest_ResourceARN
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var PublishDataTransformationProfileRequest = &sPublishDataTransformationProfileRequest
-var PublishDataTransformationProfileRequest_ProfileId = &sPublishDataTransformationProfileRequest_ProfileId
-var PublishDataTransformationProfileRequest_SourceFormat = &sPublishDataTransformationProfileRequest_SourceFormat
-var PublishDataTransformationProfileRequest_FromExistingVersion = &sPublishDataTransformationProfileRequest_FromExistingVersion
-var PublishDataTransformationProfileRequest_ChangeDescription = &sPublishDataTransformationProfileRequest_ChangeDescription
-
-var PublishDataTransformationProfileResponse = &sPublishDataTransformationProfileResponse
-var PublishDataTransformationProfileResponse_ProfileId = &sPublishDataTransformationProfileResponse_ProfileId
-var PublishDataTransformationProfileResponse_Version = &sPublishDataTransformationProfileResponse_Version
-var PublishDataTransformationProfileResponse_SourceFormat = &sPublishDataTransformationProfileResponse_SourceFormat
-var PublishDataTransformationProfileResponse_TargetFormat = &sPublishDataTransformationProfileResponse_TargetFormat
-var PublishDataTransformationProfileResponse_ProfileName = &sPublishDataTransformationProfileResponse_ProfileName
-var PublishDataTransformationProfileResponse_LastUpdatedAt = &sPublishDataTransformationProfileResponse_LastUpdatedAt
-
-var RestoreFHIRDatastoreRequest = &sRestoreFHIRDatastoreRequest
-var RestoreFHIRDatastoreRequest_SourceDatastoreId = &sRestoreFHIRDatastoreRequest_SourceDatastoreId
-var RestoreFHIRDatastoreRequest_RestoreConfiguration = &sRestoreFHIRDatastoreRequest_RestoreConfiguration
-var RestoreFHIRDatastoreRequest_DatastoreName = &sRestoreFHIRDatastoreRequest_DatastoreName
-var RestoreFHIRDatastoreRequest_SseConfiguration = &sRestoreFHIRDatastoreRequest_SseConfiguration
-var RestoreFHIRDatastoreRequest_ClientToken = &sRestoreFHIRDatastoreRequest_ClientToken
-var RestoreFHIRDatastoreRequest_Tags = &sRestoreFHIRDatastoreRequest_Tags
-var RestoreFHIRDatastoreRequest_IdentityProviderConfiguration = &sRestoreFHIRDatastoreRequest_IdentityProviderConfiguration
-var RestoreFHIRDatastoreRequest_AnalyticsConfiguration = &sRestoreFHIRDatastoreRequest_AnalyticsConfiguration
-var RestoreFHIRDatastoreRequest_NlpConfiguration = &sRestoreFHIRDatastoreRequest_NlpConfiguration
-var RestoreFHIRDatastoreRequest_ProfileConfiguration = &sRestoreFHIRDatastoreRequest_ProfileConfiguration
-
-var RestoreFHIRDatastoreResponse = &sRestoreFHIRDatastoreResponse
-var RestoreFHIRDatastoreResponse_DatastoreId = &sRestoreFHIRDatastoreResponse_DatastoreId
-var RestoreFHIRDatastoreResponse_DatastoreArn = &sRestoreFHIRDatastoreResponse_DatastoreArn
-var RestoreFHIRDatastoreResponse_DatastoreStatus = &sRestoreFHIRDatastoreResponse_DatastoreStatus
-var RestoreFHIRDatastoreResponse_DatastoreEndpoint = &sRestoreFHIRDatastoreResponse_DatastoreEndpoint
-
-var StartDataTransformationJobRequest = &sStartDataTransformationJobRequest
-var StartDataTransformationJobRequest_InputDataConfig = &sStartDataTransformationJobRequest_InputDataConfig
-var StartDataTransformationJobRequest_OutputDataConfig = &sStartDataTransformationJobRequest_OutputDataConfig
-var StartDataTransformationJobRequest_DataAccessRoleArn = &sStartDataTransformationJobRequest_DataAccessRoleArn
-var StartDataTransformationJobRequest_ClientToken = &sStartDataTransformationJobRequest_ClientToken
-var StartDataTransformationJobRequest_JobName = &sStartDataTransformationJobRequest_JobName
-var StartDataTransformationJobRequest_ProfileId = &sStartDataTransformationJobRequest_ProfileId
-var StartDataTransformationJobRequest_DriftDetectionEnabled = &sStartDataTransformationJobRequest_DriftDetectionEnabled
-var StartDataTransformationJobRequest_ProvenanceEnabled = &sStartDataTransformationJobRequest_ProvenanceEnabled
-
-var StartDataTransformationJobResponse = &sStartDataTransformationJobResponse
-var StartDataTransformationJobResponse_JobId = &sStartDataTransformationJobResponse_JobId
-var StartDataTransformationJobResponse_JobStatus = &sStartDataTransformationJobResponse_JobStatus
-
-var StartFHIRExportJobRequest = &sStartFHIRExportJobRequest
-var StartFHIRExportJobRequest_JobName = &sStartFHIRExportJobRequest_JobName
-var StartFHIRExportJobRequest_OutputDataConfig = &sStartFHIRExportJobRequest_OutputDataConfig
-var StartFHIRExportJobRequest_DatastoreId = &sStartFHIRExportJobRequest_DatastoreId
-var StartFHIRExportJobRequest_DataAccessRoleArn = &sStartFHIRExportJobRequest_DataAccessRoleArn
-var StartFHIRExportJobRequest_ClientToken = &sStartFHIRExportJobRequest_ClientToken
-
-var StartFHIRExportJobResponse = &sStartFHIRExportJobResponse
-var StartFHIRExportJobResponse_JobId = &sStartFHIRExportJobResponse_JobId
-var StartFHIRExportJobResponse_JobStatus = &sStartFHIRExportJobResponse_JobStatus
-var StartFHIRExportJobResponse_DatastoreId = &sStartFHIRExportJobResponse_DatastoreId
-
-var StartFHIRImportJobRequest = &sStartFHIRImportJobRequest
-var StartFHIRImportJobRequest_JobName = &sStartFHIRImportJobRequest_JobName
-var StartFHIRImportJobRequest_InputDataConfig = &sStartFHIRImportJobRequest_InputDataConfig
-var StartFHIRImportJobRequest_JobOutputDataConfig = &sStartFHIRImportJobRequest_JobOutputDataConfig
-var StartFHIRImportJobRequest_DatastoreId = &sStartFHIRImportJobRequest_DatastoreId
-var StartFHIRImportJobRequest_DataAccessRoleArn = &sStartFHIRImportJobRequest_DataAccessRoleArn
-var StartFHIRImportJobRequest_ClientToken = &sStartFHIRImportJobRequest_ClientToken
-var StartFHIRImportJobRequest_ValidationLevel = &sStartFHIRImportJobRequest_ValidationLevel
-var StartFHIRImportJobRequest_ProfileId = &sStartFHIRImportJobRequest_ProfileId
-var StartFHIRImportJobRequest_InputFormat = &sStartFHIRImportJobRequest_InputFormat
-var StartFHIRImportJobRequest_DriftDetectionEnabled = &sStartFHIRImportJobRequest_DriftDetectionEnabled
-var StartFHIRImportJobRequest_ProvenanceEnabled = &sStartFHIRImportJobRequest_ProvenanceEnabled
-
-var StartFHIRImportJobResponse = &sStartFHIRImportJobResponse
-var StartFHIRImportJobResponse_JobId = &sStartFHIRImportJobResponse_JobId
-var StartFHIRImportJobResponse_JobStatus = &sStartFHIRImportJobResponse_JobStatus
-var StartFHIRImportJobResponse_DatastoreId = &sStartFHIRImportJobResponse_DatastoreId
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceARN = &sTagResourceRequest_ResourceARN
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceARN = &sUntagResourceRequest_ResourceARN
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateDataTransformationProfileRequest = &sUpdateDataTransformationProfileRequest
-var UpdateDataTransformationProfileRequest_ProfileId = &sUpdateDataTransformationProfileRequest_ProfileId
-var UpdateDataTransformationProfileRequest_ProfileMapping = &sUpdateDataTransformationProfileRequest_ProfileMapping
-var UpdateDataTransformationProfileRequest_ChangeDescription = &sUpdateDataTransformationProfileRequest_ChangeDescription
-
-var UpdateDataTransformationProfileResponse = &sUpdateDataTransformationProfileResponse
-var UpdateDataTransformationProfileResponse_ProfileId = &sUpdateDataTransformationProfileResponse_ProfileId
-var UpdateDataTransformationProfileResponse_SourceFormat = &sUpdateDataTransformationProfileResponse_SourceFormat
-var UpdateDataTransformationProfileResponse_TargetFormat = &sUpdateDataTransformationProfileResponse_TargetFormat
-var UpdateDataTransformationProfileResponse_ProfileName = &sUpdateDataTransformationProfileResponse_ProfileName
-var UpdateDataTransformationProfileResponse_LastUpdatedAt = &sUpdateDataTransformationProfileResponse_LastUpdatedAt
-
-var UpdateFHIRDatastoreRequest = &sUpdateFHIRDatastoreRequest
-var UpdateFHIRDatastoreRequest_DatastoreId = &sUpdateFHIRDatastoreRequest_DatastoreId
-var UpdateFHIRDatastoreRequest_DatastoreName = &sUpdateFHIRDatastoreRequest_DatastoreName
-var UpdateFHIRDatastoreRequest_AnalyticsConfiguration = &sUpdateFHIRDatastoreRequest_AnalyticsConfiguration
-var UpdateFHIRDatastoreRequest_NlpConfiguration = &sUpdateFHIRDatastoreRequest_NlpConfiguration
-var UpdateFHIRDatastoreRequest_ProfileConfiguration = &sUpdateFHIRDatastoreRequest_ProfileConfiguration
-var UpdateFHIRDatastoreRequest_IdentityProviderConfiguration = &sUpdateFHIRDatastoreRequest_IdentityProviderConfiguration
-var UpdateFHIRDatastoreRequest_BackupConfiguration = &sUpdateFHIRDatastoreRequest_BackupConfiguration
-
-var UpdateFHIRDatastoreResponse = &sUpdateFHIRDatastoreResponse
-var UpdateFHIRDatastoreResponse_DatastoreProperties = &sUpdateFHIRDatastoreResponse_DatastoreProperties
-
-var UpdateProfileWithAgentRequest = &sUpdateProfileWithAgentRequest
-var UpdateProfileWithAgentRequest_ProfileId = &sUpdateProfileWithAgentRequest_ProfileId
-var UpdateProfileWithAgentRequest_InputMessage = &sUpdateProfileWithAgentRequest_InputMessage
-var UpdateProfileWithAgentRequest_ConversationId = &sUpdateProfileWithAgentRequest_ConversationId
-
-var UpdateProfileWithAgentResponse = &sUpdateProfileWithAgentResponse
-var UpdateProfileWithAgentResponse_AgentResponse = &sUpdateProfileWithAgentResponse_AgentResponse
-
-var HealthLake = &smithy.ServiceSchema{Schema: &s_HealthLake, Version: "2017-07-01"}
+var sdAYV = s(&idAYV, nil, &t1, kO, &edAYV)
+var s7RDj = s(&i7RDj, nil, nil, kO, &e7RDj)
+var sWgV8 = s(&iWgV8, nil, &t2, kO, &eWgV8)
+var sEYJ7 = s(&iEYJ7, nil, nil, kO, &eEYJ7)
+var s1nzx = s(&i1nzx, nil, &t3, kO, &e1nzx)
+var s6crS = s(&i6crS, nil, nil, kO, &e6crS)
+var snmJa = s(&inmJa, nil, nil, kO, &enmJa)
+var sewaZ = s(&iewaZ, nil, nil, kO, &eewaZ)
+var sIJM2 = s(&iIJM2, nil, &t4, kO, &eIJM2)
+var sfLVj = s(&ifLVj, nil, &t5, kO, &efLVj)
+var soVNv = s(&ioVNv, nil, &t6, kO, &eoVNv)
+var sxknY = s(&ixknY, nil, &t7, kO, &exknY)
+var sSB4u = s(&iSB4u, nil, nil, kO, &eSB4u)
+var sBKOK = s(&iBKOK, nil, nil, kO, &eBKOK)
+var sDyas = s(&iDyas, nil, nil, kO, &eDyas)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sWcB6 = s(&iWcB6, nil, &t8, kO, &eWcB6)
+var sFgWL = s(&iFgWL, nil, nil, kO, &eFgWL)
+var sCwck = s(&iCwck, nil, &t9, kO, &eCwck)
+var smgVK = s(&imgVK, nil, nil, kO, &emgVK)
+var sblDj = s(&iblDj, nil, nil, kO, &eblDj)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s2BPf = s(&i2BPf, nil, &t10, kO, &e2BPf)
+var s8yYr = s(&i8yYr, nil, nil, kO, &e8yYr)
+var siTkR = s(&iiTkR, nil, &t11, kO, &eiTkR)
+var sos4K = s(&ios4K, nil, nil, kV, &eos4K)
+var srhKV = s(&irhKV, &mrhKV, &t12, kT, &erhKV)
+var sxSnA = f("Message", &imK9P, nil, nil, ks, &exSnA)
+var s3jeB = s(&i3jeB, &m3jeB, nil, ke, &e3jeB)
+var sM05z = f("InternalServerException", &pUnit, nil, nil, kT, &eM05z)
+var slqm5 = f("ResourceNotFoundException", &pUnit, nil, nil, kT, &elqm5)
+var sdub0 = f("ValidationException", &pUnit, nil, nil, kT, &edub0)
+var sKmG5 = f("AccessDeniedException", &pUnit, nil, nil, kT, &eKmG5)
+var sNMn8 = f("ThrottlingException", &pUnit, nil, nil, kT, &eNMn8)
+var s2zDE = s(&i2zDE, &m2zDE, nil, kT, &e2zDE)
+var sTzGQ = f("Body", &iJy91, nil, &t13, ks, &eTzGQ)
+var sV9xp = f("Type", &ic3tN, &mc3tN, nil, ke, &eV9xp)
+var sc3tN = s(&ic3tN, &mc3tN, nil, ke, &ec3tN)
+var sgQ2h = f("NORMAL", &pUnit, nil, nil, kT, &egQ2h)
+var sJdRs = f("USER_CONFIRMATION_RESPONSE", &pUnit, nil, nil, kT, &eJdRs)
+var sJy91 = s(&iJy91, nil, &t14, ks, &eJy91)
+var s5FMr = s(&i5FMr, &m5FMr, &t15, kU, &e5FMr)
+var sqeRJ = f("TextMessageEvent", &irnW9, &mrnW9, nil, kT, &eqeRJ)
+var sX14k = f("ProgressEvent", &iSspY, &mSspY, nil, kT, &eX14k)
+var sTKIx = f("HeartbeatEvent", &iHIsV, nil, nil, kT, &eTKIx)
+var stQLP = f("ErrorEvent", &iCUhZ, &mCUhZ, nil, kT, &etQLP)
+var seXTJ = f("EndOfOutputEvent", &iJlZU, &mJlZU, nil, kT, &eeXTJ)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sgNDP = s(&igNDP, &mgNDP, nil, kT, &egNDP)
+var s9J3G = f("Status", &i8U3U, &m8U3U, nil, ke, &e9J3G)
+var s8U3U = s(&i8U3U, &m8U3U, nil, ke, &e8U3U)
+var sIK5Z = f("ENABLED", &pUnit, nil, nil, kT, &eIK5Z)
+var s2bCg = f("ENABLING", &pUnit, nil, nil, kT, &e2bCg)
+var syiZk = f("DISABLED", &pUnit, nil, nil, kT, &eyiZk)
+var siUZF = f("DISABLING", &pUnit, nil, nil, kT, &eiUZF)
+var syfVP = f("PAUSING", &pUnit, nil, nil, kT, &eyfVP)
+var sCkzD = f("PAUSED", &pUnit, nil, nil, kT, &eCkzD)
+var siaTE = s(&iiaTE, &miaTE, nil, ke, &eiaTE)
+var svZhy = f("SMARTV1", &pUnit, nil, nil, kT, &evZhy)
+var s4qK2 = f("SMART_ON_FHIR", &pUnit, nil, nil, kT, &e4qK2)
+var s5pMi = f("AWS_AUTH", &pUnit, nil, nil, kT, &e5pMi)
+var smQvV = s(&imQvV, &mmQvV, nil, kT, &emQvV)
+var sL5EI = f("Status", &iTfak, &mTfak, nil, ke, &eL5EI)
+var sHY6K = f("BackupType", &iUocC, &mUocC, nil, ke, &eHY6K)
+var sA4ce = f("RetentionPeriodInDays", &iD0M0, nil, nil, ki, &eA4ce)
+var sMJhc = f("BackupTagsEnabled", &iZaWi, nil, nil, kz, &eMJhc)
+var sD0M0 = s(&iD0M0, nil, nil, ki, &eD0M0)
+var sTfak = s(&iTfak, &mTfak, nil, ke, &eTfak)
+var scuXQ = f("ENABLED", &pUnit, nil, nil, kT, &ecuXQ)
+var s1Sln = f("DISABLED", &pUnit, nil, nil, kT, &e1Sln)
+var sUocC = s(&iUocC, &mUocC, nil, ke, &eUocC)
+var sRsJR = f("CONTINUOUS", &pUnit, nil, nil, kT, &eRsJR)
+var sdj65 = s(&idj65, nil, nil, ks, &edj65)
+var sFXf9 = s(&iFXf9, nil, nil, ks, &eFXf9)
+var sbmvc = s(&ibmvc, nil, nil, ks, &ebmvc)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sINY0 = s(&iINY0, nil, nil, ks, &eINY0)
+var sBvqU = s(&iBvqU, &mBvqU, nil, ke, &eBvqU)
+var sN5U1 = f("CM_CMK", &pUnit, nil, nil, kT, &eN5U1)
+var spxjP = f("AO_CMK", &pUnit, nil, nil, kT, &epxjP)
+var s2qbo = s(&i2qbo, nil, nil, ks, &e2qbo)
+var srXRE = s(&irXRE, &mrXRE, &t16, kT, &erXRE)
+var sNc7w = f("Message", &imK9P, nil, nil, ks, &eNc7w)
+var shaxT = s(&ihaxT, &mhaxT, nil, kT, &ehaxT)
+var skkRC = f("RestorePointTime", &ib99a, nil, nil, kt, &ekkRC)
+var sysDL = s(&iysDL, nil, nil, ks, &eysDL)
+var sbe3f = s(&ibe3f, &mbe3f, nil, kU, &ebe3f)
+var sHzOH = f("StarterProfile", &isf3i, &msf3i, nil, kT, &eHzOH)
+var swGy2 = f("ExistingVersionedProfileId", &ipZSf, &mpZSf, nil, kT, &ewGy2)
+var sh1Lv = f("ProfileMapping", &ij8aL, &mj8aL, &t13, kT, &eh1Lv)
+var sWszX = f("SampleData", &i6AlJ, &m6AlJ, nil, kT, &eWszX)
+var sOUUy = s(&iOUUy, nil, nil, ks, &eOUUy)
+var scbmG = s(&icbmG, &mcbmG, nil, kT, &ecbmG)
+var shD9l = f("Configuration", &imQvV, &mmQvV, nil, kT, &ehD9l)
+var sWk4f = f("BackupEnabledAt", &ib99a, nil, nil, kt, &eWk4f)
+var sDNXb = f("EarliestRestorePoint", &ib99a, nil, nil, kt, &eDNXb)
+var sn9q2 = f("LatestRestorePoint", &ib99a, nil, nil, kt, &en9q2)
+var sm7H6 = f("ScheduledPermanentDeletionTime", &ib99a, nil, nil, kt, &em7H6)
+var sUyrh = s(&iUyrh, &mUyrh, nil, kT, &eUyrh)
+var sQEsS = f("DatastoreName", &ikGoe, nil, nil, ks, &eQEsS)
+var sCi3A = f("DatastoreStatus", &iCBcJ, &mCBcJ, nil, ke, &eCi3A)
+var s5bSi = f("CreatedBefore", &ib99a, nil, nil, kt, &e5bSi)
+var s041Z = f("CreatedAfter", &ib99a, nil, nil, kt, &e041Z)
+var s9ZqH = s(&i9ZqH, nil, nil, ks, &e9ZqH)
+var skGoe = s(&ikGoe, nil, nil, ks, &ekGoe)
+var s1zd1 = s(&i1zd1, &m1zd1, nil, kT, &e1zd1)
+var sLKSO = f("DatastoreId", &i9ZqH, nil, nil, ks, &eLKSO)
+var sDX7T = f("DatastoreArn", &iOUUy, nil, nil, ks, &eDX7T)
+var siwCD = f("DatastoreName", &ikGoe, nil, nil, ks, &eiwCD)
+var sXVOD = f("DatastoreStatus", &iCBcJ, &mCBcJ, nil, ke, &eXVOD)
+var swBwJ = f("CreatedAt", &ib99a, nil, nil, kt, &ewBwJ)
+var sX6wL = f("DatastoreTypeVersion", &iwgmy, &mwgmy, nil, ke, &eX6wL)
+var spGio = f("DatastoreEndpoint", &imK9P, nil, nil, ks, &epGio)
+var svGnr = f("SseConfiguration", &im2yl, &mm2yl, nil, kT, &evGnr)
+var sUP07 = f("PreloadDataConfig", &iIerk, &mIerk, nil, kT, &eUP07)
+var szQrT = f("IdentityProviderConfiguration", &ihssF, &mhssF, nil, kT, &ezQrT)
+var si2Lp = f("ErrorCause", &iMoWE, &mMoWE, nil, kT, &ei2Lp)
+var suwo6 = f("NlpConfiguration", &iJIdP, &mJIdP, nil, kT, &euwo6)
+var skUOy = f("AnalyticsConfiguration", &igNDP, &mgNDP, nil, kT, &ekUOy)
+var sPBV6 = f("ProfileConfiguration", &iaNnb, &maNnb, nil, kT, &ePBV6)
+var sbUxt = f("BackupStatusInfo", &icbmG, &mcbmG, nil, kT, &ebUxt)
+var s2qSE = s(&i2qSE, &m2qSE, nil, kL, &e2qSE)
+var smW67 = f("member", &i1zd1, &m1zd1, nil, kT, &emW67)
+var sCBcJ = s(&iCBcJ, &mCBcJ, nil, ke, &eCBcJ)
+var s0HX8 = f("CREATING", &pUnit, nil, nil, kT, &e0HX8)
+var sC68y = f("ACTIVE", &pUnit, nil, nil, kT, &eC68y)
+var sFB6a = f("DELETING", &pUnit, nil, nil, kT, &eFB6a)
+var sLjR3 = f("DELETED", &pUnit, nil, nil, kT, &eLjR3)
+var sgDbN = f("CREATE_FAILED", &pUnit, nil, nil, kT, &egDbN)
+var shZVk = f("UPDATING", &pUnit, nil, nil, kT, &ehZVk)
+var sUK8s = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &eUK8s)
+var sRjFv = s(&iRjFv, &mRjFv, nil, kL, &eRjFv)
+var sqPUt = f("member", &iED1a, nil, &t13, ks, &eqPUt)
+var sED1a = s(&iED1a, nil, &t14, ks, &eED1a)
+var sIyq5 = s(&iIyq5, nil, nil, ks, &eIyq5)
+var srbbk = s(&irbbk, nil, nil, ks, &erbbk)
+var s0NgT = s(&i0NgT, nil, nil, ks, &e0NgT)
+var sR35H = s(&iR35H, nil, nil, ks, &eR35H)
+var sOrBS = s(&iOrBS, &mOrBS, nil, kT, &eOrBS)
+var s3mPx = f("ProfileId", &iFdyb, nil, nil, ks, &e3mPx)
+var so0ZI = f("Version", &iSvN8, nil, nil, ki, &eo0ZI)
+var soLcI = f("SourceFormat", &iurMa, &murMa, nil, ke, &eoLcI)
+var si9z3 = f("TargetFormat", &iRgUH, &mRgUH, nil, ke, &ei9z3)
+var sWzot = f("ProfileName", &i10W3, nil, nil, ks, &eWzot)
+var sPgOI = f("ProfileDescription", &iJ7m7, nil, nil, ks, &ePgOI)
+var seZlA = f("LastUpdatedAt", &iQBxG, nil, nil, kt, &eeZlA)
+var sB6Lc = s(&iB6Lc, &mB6Lc, nil, kL, &eB6Lc)
+var sVBO2 = f("member", &iOrBS, &mOrBS, nil, kT, &eVBO2)
+var sCUSs = s(&iCUSs, &mCUSs, nil, kT, &eCUSs)
+var sUWCo = f("ProfileId", &iFdyb, nil, nil, ks, &eUWCo)
+var sdQWT = f("Version", &iSvN8, nil, nil, ki, &edQWT)
+var s3DWT = f("SourceFormat", &iurMa, &murMa, nil, ke, &e3DWT)
+var snja2 = f("TargetFormat", &iRgUH, &mRgUH, nil, ke, &enja2)
+var smKzF = f("ProfileName", &i10W3, nil, nil, ks, &emKzF)
+var sv1bT = f("ChangeDescription", &ibmvc, nil, nil, ks, &ev1bT)
+var sgjq7 = f("LastUpdatedAt", &iQBxG, nil, nil, kt, &egjq7)
+var suaoB = s(&iuaoB, &muaoB, nil, kL, &euaoB)
+var swCCx = f("member", &iCUSs, &mCUSs, nil, kT, &ewCCx)
+var sWKul = s(&iWKul, &mWKul, nil, kT, &eWKul)
+var sBKmS = f("S3Uri", &ixzkz, nil, nil, ks, &eBKmS)
+var sszLP = f("KmsKeyId", &iKbe2, nil, nil, ks, &eszLP)
+var sxzkz = s(&ixzkz, nil, nil, ks, &exzkz)
+var skMhX = s(&ikMhX, nil, nil, ks, &ekMhX)
+var sbqh8 = s(&ibqh8, nil, nil, ks, &ebqh8)
+var sQBxG = s(&iQBxG, nil, nil, kt, &eQBxG)
+var swQg7 = s(&iwQg7, nil, nil, kz, &ewQg7)
+var s68F1 = s(&i68F1, &m68F1, nil, kL, &e68F1)
+var sh5px = f("member", &imK9P, nil, nil, ks, &eh5px)
+var sfRzG = s(&ifRzG, nil, nil, ks, &efRzG)
+var sJlZU = s(&iJlZU, &mJlZU, nil, kT, &eJlZU)
+var sImpm = f("FinalResponseMessage", &iJy91, nil, &t13, ks, &eImpm)
+var sP1Iw = f("Options", &iRjFv, &mRjFv, nil, kL, &eP1Iw)
+var szRBy = f("ConversationId", &iysDL, nil, nil, ks, &ezRBy)
+var sQ0Bt = s(&iQ0Bt, &mQ0Bt, nil, ke, &eQ0Bt)
+var sQbFt = f("RETRYABLE_ERROR", &pUnit, nil, nil, kT, &eQbFt)
+var sXQAN = f("NON_RETRYABLE_ERROR", &pUnit, nil, nil, kT, &eXQAN)
+var sMoWE = s(&iMoWE, &mMoWE, nil, kT, &eMoWE)
+var s1euB = f("ErrorMessage", &iuPT3, nil, nil, ks, &e1euB)
+var sJsDQ = f("ErrorCategory", &iQ0Bt, &mQ0Bt, nil, ke, &eJsDQ)
+var sCUhZ = s(&iCUhZ, &mCUhZ, nil, kT, &eCUhZ)
+var saJsg = f("Error", &i3jeB, &m3jeB, nil, ke, &eaJsg)
+var sZR0s = f("Message", &iJy91, nil, &t13, ks, &eZR0s)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var spZSf = s(&ipZSf, &mpZSf, nil, kT, &epZSf)
+var s8Wsd = f("ProfileId", &pString, nil, nil, ks, &e8Wsd)
+var sF0nx = f("Version", &pInteger, nil, nil, ki, &eF0nx)
+var sQEcU = s(&iQEcU, &mQEcU, nil, kT, &eQEcU)
+var s5Kgd = f("JobId", &i00Ac, nil, nil, ks, &e5Kgd)
+var s6cGZ = f("JobName", &iz9PM, nil, nil, ks, &e6cGZ)
+var sm1Dj = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &em1Dj)
+var ssKzp = f("SubmitTime", &ib99a, nil, nil, kt, &esKzp)
+var shjQH = f("EndTime", &ib99a, nil, nil, kt, &ehjQH)
+var sHJrF = f("DatastoreId", &i9ZqH, nil, nil, ks, &eHJrF)
+var sGZRE = f("OutputDataConfig", &isBLF, &msBLF, nil, kU, &eGZRE)
+var sQBei = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eQBei)
+var sGzY7 = f("Message", &iJJJN, nil, nil, ks, &eGzY7)
+var sNZtt = s(&iNZtt, &mNZtt, nil, kL, &eNZtt)
+var sIz1Q = f("member", &iQEcU, &mQEcU, nil, kT, &eIz1Q)
+var sA7Mz = s(&iA7Mz, &mA7Mz, &t17, kT, &eA7Mz)
+var sqeGa = f("Message", &imK9P, nil, nil, ks, &eqeGa)
+var swgmy = s(&iwgmy, &mwgmy, nil, ke, &ewgmy)
+var sHxY1 = f("R4", &pUnit, nil, nil, kT, &eHxY1)
+var sygrQ = s(&iygrQ, nil, nil, kx, &eygrQ)
+var s596f = s(&i596f, nil, nil, kl, &e596f)
+var sZaWi = s(&iZaWi, nil, nil, kz, &eZaWi)
+var smK9P = s(&imK9P, nil, nil, ks, &emK9P)
+var sb99a = s(&ib99a, nil, nil, kt, &eb99a)
+var sHIsV = s(&iHIsV, nil, nil, kT, &eHIsV)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var shssF = s(&ihssF, &mhssF, nil, kT, &ehssF)
+var stePI = f("AuthorizationStrategy", &iiaTE, &miaTE, nil, ke, &etePI)
+var sOuNA = f("FineGrainedAuthorizationEnabled", &iZaWi, nil, nil, kz, &eOuNA)
+var sLJCn = f("Metadata", &i2qbo, nil, nil, ks, &eLJCn)
+var sAlFs = f("IdpLambdaArn", &iFToF, nil, nil, ks, &eAlFs)
+var sEmJg = s(&iEmJg, &mEmJg, nil, kT, &eEmJg)
+var saNWl = f("JobId", &i00Ac, nil, nil, ks, &eaNWl)
+var s1cU9 = f("JobName", &iz9PM, nil, nil, ks, &e1cU9)
+var sc9Wb = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &ec9Wb)
+var swbYV = f("SubmitTime", &ib99a, nil, nil, kt, &ewbYV)
+var s6XAZ = f("EndTime", &ib99a, nil, nil, kt, &e6XAZ)
+var sd3VN = f("DatastoreId", &i9ZqH, nil, nil, ks, &ed3VN)
+var sxvsf = f("InputDataConfig", &ib6mr, &mb6mr, nil, kU, &exvsf)
+var shA6t = f("JobOutputDataConfig", &isBLF, &msBLF, nil, kU, &ehA6t)
+var sYYWf = f("JobProgressReport", &i57zO, &m57zO, nil, kT, &eYYWf)
+var sUFQX = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eUFQX)
+var svJQ1 = f("Message", &iJJJN, nil, nil, ks, &evJQ1)
+var swXLK = f("ValidationLevel", &ige8E, &mge8E, nil, ke, &ewXLK)
+var sMtpv = s(&iMtpv, &mMtpv, nil, kL, &eMtpv)
+var svo48 = f("member", &iEmJg, &mEmJg, nil, kT, &evo48)
+var sb6mr = s(&ib6mr, &mb6mr, nil, kU, &eb6mr)
+var soHTJ = f("S3Uri", &io8vO, nil, nil, ks, &eoHTJ)
+var sw1MU = s(&iw1MU, &mw1MU, &t18, kT, &ew1MU)
+var svx6u = f("Message", &imK9P, nil, nil, ks, &evx6u)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var sz9PM = s(&iz9PM, nil, nil, ks, &ez9PM)
+var s57zO = s(&i57zO, &m57zO, nil, kT, &e57zO)
+var sdutm = f("TotalNumberOfScannedFiles", &i596f, nil, nil, kl, &edutm)
+var sKrfy = f("TotalSizeOfScannedFilesInMB", &iygrQ, nil, nil, kx, &eKrfy)
+var sXN9b = f("TotalNumberOfImportedFiles", &i596f, nil, nil, kl, &eXN9b)
+var sVaO3 = f("TotalNumberOfResourcesScanned", &i596f, nil, nil, kl, &eVaO3)
+var sXbVV = f("TotalNumberOfResourcesImported", &i596f, nil, nil, kl, &eXbVV)
+var sRvj8 = f("TotalNumberOfResourcesWithCustomerError", &i596f, nil, nil, kl, &eRvj8)
+var sGj6c = f("TotalNumberOfFilesReadWithCustomerError", &i596f, nil, nil, kl, &eGj6c)
+var sZqSm = f("TotalNumberOfScannedNonFhirFiles", &i596f, nil, nil, kl, &eZqSm)
+var s9kVs = f("TotalSizeOfScannedNonFhirFilesInMB", &iygrQ, nil, nil, kx, &e9kVs)
+var sA3yy = f("TotalNumberOfImportedNonFhirFiles", &i596f, nil, nil, kl, &eA3yy)
+var suv4B = f("TotalNumberOfNonFhirResourcesScanned", &i596f, nil, nil, kl, &euv4B)
+var ssuxr = f("TotalNumberOfNonFhirResourcesImported", &i596f, nil, nil, kl, &esuxr)
+var sMQVB = f("TotalNumberOfNonFhirResourcesWithCustomerError", &i596f, nil, nil, kl, &eMQVB)
+var syMac = f("TotalNumberOfNonFhirFilesReadWithCustomerError", &i596f, nil, nil, kl, &eyMac)
+var s82E1 = f("Throughput", &iygrQ, nil, nil, kx, &e82E1)
+var sO8wc = f("TotalFilesConverted", &i596f, nil, nil, kl, &eO8wc)
+var sfsWj = f("TotalResourcesGenerated", &i596f, nil, nil, kl, &efsWj)
+var suDlJ = s(&iuDlJ, &muDlJ, nil, ke, &euDlJ)
+var suHLS = f("SUBMITTED", &pUnit, nil, nil, kT, &euHLS)
+var slXgu = f("QUEUED", &pUnit, nil, nil, kT, &elXgu)
+var szV1b = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ezV1b)
+var sRAah = f("COMPLETED_WITH_ERRORS", &pUnit, nil, nil, kT, &eRAah)
+var sx2aP = f("COMPLETED", &pUnit, nil, nil, kT, &ex2aP)
+var sVHJ7 = f("FAILED", &pUnit, nil, nil, kT, &eVHJ7)
+var slJQH = f("CANCEL_SUBMITTED", &pUnit, nil, nil, kT, &elJQH)
+var shlqC = f("CANCEL_IN_PROGRESS", &pUnit, nil, nil, kT, &ehlqC)
+var sgfQm = f("CANCEL_COMPLETED", &pUnit, nil, nil, kT, &egfQm)
+var sR0G1 = f("CANCEL_FAILED", &pUnit, nil, nil, kT, &eR0G1)
+var slmCl = s(&ilmCl, &mlmCl, nil, kT, &elmCl)
+var sKXs0 = f("CmkType", &iBvqU, &mBvqU, nil, ke, &eKXs0)
+var sRWYx = f("KmsKeyId", &ifRzG, nil, nil, ks, &eRWYx)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var sFToF = s(&iFToF, nil, nil, ks, &eFToF)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sdmBR = s(&idmBR, nil, nil, ki, &edmBR)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sJIdP = s(&iJIdP, &mJIdP, nil, kT, &eJIdP)
+var s6wdn = f("Status", &i0Ciz, &m0Ciz, nil, ke, &e6wdn)
+var s0Ciz = s(&i0Ciz, &m0Ciz, nil, ke, &e0Ciz)
+var s4FEN = f("ENABLED", &pUnit, nil, nil, kT, &e4FEN)
+var sOGj9 = f("ENABLING", &pUnit, nil, nil, kT, &eOGj9)
+var sNsVI = f("DISABLED", &pUnit, nil, nil, kT, &eNsVI)
+var sJYXc = f("DISABLING", &pUnit, nil, nil, kT, &eJYXc)
+var ssBLF = s(&isBLF, &msBLF, nil, kU, &esBLF)
+var ssU71 = f("S3Configuration", &iMRnk, &mMRnk, nil, kT, &esU71)
+var sIerk = s(&iIerk, &mIerk, nil, kT, &eIerk)
+var sj7fe = f("PreloadDataType", &irvM9, &mrvM9, nil, ke, &ej7fe)
+var srvM9 = s(&irvM9, &mrvM9, nil, ke, &ervM9)
+var sOjEr = f("SYNTHEA", &pUnit, nil, nil, kT, &eOjEr)
+var saNnb = s(&iaNnb, &maNnb, nil, kT, &eaNnb)
+var s9Tl3 = f("DefaultProfiles", &i68F1, &m68F1, nil, kL, &e9Tl3)
+var sJ7m7 = s(&iJ7m7, nil, nil, ks, &eJ7m7)
+var sFdyb = s(&iFdyb, nil, nil, ks, &eFdyb)
+var suQw2 = s(&iuQw2, &muQw2, &t14, kM, &euQw2)
+var sK18q = f("key", &iuFdX, nil, nil, ks, &eK18q)
+var sGegG = f("value", &idoNp, nil, nil, ks, &eGegG)
+var suFdX = s(&iuFdX, nil, nil, ks, &euFdX)
+var sj8aL = s(&ij8aL, &mj8aL, &t14, kT, &ej8aL)
+var sZvJe = f("ProfileMapping", &i5fqj, &m5fqj, nil, kM, &eZvJe)
+var sdoNp = s(&idoNp, nil, nil, ks, &edoNp)
+var s10W3 = s(&i10W3, nil, nil, ks, &e10W3)
+var sSvN8 = s(&iSvN8, nil, nil, ki, &eSvN8)
+var sSspY = s(&iSspY, &mSspY, nil, kT, &eSspY)
+var sdeYh = f("Message", &iJy91, nil, &t13, ks, &edeYh)
+var svunP = s(&ivunP, &mvunP, &t19, kT, &evunP)
+var sYgrR = f("Message", &imK9P, nil, nil, ks, &eYgrR)
+var sYx0D = s(&iYx0D, &mYx0D, nil, kU, &eYx0D)
+var sUVZG = f("ContinuousBackupRestoreConfiguration", &ihaxT, &mhaxT, nil, kT, &eUVZG)
+var sMRnk = s(&iMRnk, &mMRnk, nil, kT, &eMRnk)
+var szX2Y = f("S3Uri", &io8vO, nil, nil, ks, &ezX2Y)
+var s4Kol = f("KmsKeyId", &ifRzG, nil, nil, ks, &e4Kol)
+var so8vO = s(&io8vO, nil, nil, ks, &eo8vO)
+var shnGp = s(&ihnGp, nil, nil, ks, &ehnGp)
+var s6AlJ = s(&i6AlJ, &m6AlJ, nil, kT, &e6AlJ)
+var sYokC = f("S3Uri", &ihnGp, nil, nil, ks, &eYokC)
+var s0a0b = s(&i0a0b, &m0a0b, &t20, kT, &e0a0b)
+var sCqnO = f("Message", &imK9P, nil, nil, ks, &eCqnO)
+var surMa = s(&iurMa, &murMa, nil, ke, &eurMa)
+var sw0MF = f("CCDA", &pUnit, nil, nil, kT, &ew0MF)
+var sqdLz = f("CSV", &pUnit, nil, nil, kT, &eqdLz)
+var sm2yl = s(&im2yl, &mm2yl, nil, kT, &em2yl)
+var szy92 = f("KmsEncryptionConfig", &ilmCl, &mlmCl, nil, kT, &ezy92)
+var ssf3i = s(&isf3i, &msf3i, nil, kT, &esf3i)
+var sb726 = f("StarterProfileName", &pString, nil, nil, ks, &eb726)
+var s5fqj = s(&i5fqj, &m5fqj, nil, kM, &e5fqj)
+var sitSt = f("key", &pString, nil, nil, ks, &eitSt)
+var sSF18 = f("value", &pString, nil, nil, ks, &eSF18)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &ikMhX, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &ibqh8, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sRgUH = s(&iRgUH, &mRgUH, nil, ke, &eRgUH)
+var sdNmW = f("FHIR_R4", &pUnit, nil, nil, kT, &edNmW)
+var srnW9 = s(&irnW9, &mrnW9, nil, kT, &ernW9)
+var sewgd = f("Message", &iJy91, nil, &t13, ks, &eewgd)
+var sOkKV = s(&iOkKV, &mOkKV, &t21, kT, &eOkKV)
+var smGb8 = f("Message", &imK9P, nil, nil, ks, &emGb8)
+var s5gTO = s(&i5gTO, &m5gTO, nil, kT, &e5gTO)
+var snzL8 = f("S3Uri", &ixzkz, nil, nil, ks, &enzL8)
+var sKpqv = f("SourceFormat", &iurMa, &murMa, nil, ke, &eKpqv)
+var sZR7q = s(&iZR7q, &mZR7q, nil, kT, &eZR7q)
+var sNqHG = f("TotalFilesScanned", &pLong, nil, nil, kl, &eNqHG)
+var sbTcb = f("TotalFilesConverted", &pLong, nil, nil, kl, &ebTcb)
+var sZx3t = f("TotalFilesFailed", &pLong, nil, nil, kl, &eZx3t)
+var sjrv4 = f("TotalResourcesGenerated", &pLong, nil, nil, kl, &ejrv4)
+var sSATA = s(&iSATA, &mSATA, nil, kT, &eSATA)
+var swqm3 = f("JobId", &irbbk, nil, nil, ks, &ewqm3)
+var srNoV = f("JobStatus", &i7mKE, &m7mKE, nil, ke, &erNoV)
+var s3eRH = f("InputDataConfig", &i5gTO, &m5gTO, nil, kT, &e3eRH)
+var srseN = f("OutputDataConfig", &iQh2o, &mQh2o, nil, kT, &erseN)
+var sUxT4 = f("DataAccessRoleArn", &iIyq5, nil, nil, ks, &eUxT4)
+var sG12D = f("SubmitTime", &iQBxG, nil, nil, kt, &eG12D)
+var s2BKG = f("JobName", &i0NgT, nil, nil, ks, &e2BKG)
+var stxvj = f("ProfileId", &iFdyb, nil, nil, ks, &etxvj)
+var sn8Yv = f("ProfileName", &i10W3, nil, nil, ks, &en8Yv)
+var sEUV7 = f("ProfileVersion", &pInteger, nil, nil, ki, &eEUV7)
+var sM88d = f("EndTime", &iQBxG, nil, nil, kt, &eM88d)
+var sDvuH = f("DriftDetectionEnabled", &pBoolean, nil, nil, kz, &eDvuH)
+var sxjpP = f("ProvenanceEnabled", &pBoolean, nil, nil, kz, &exjpP)
+var sCvkP = f("Message", &iFXf9, nil, nil, ks, &eCvkP)
+var siAgW = f("JobProgressReport", &iZR7q, &mZR7q, nil, kT, &eiAgW)
+var s7mKE = s(&i7mKE, &m7mKE, nil, ke, &e7mKE)
+var ssivf = f("SUBMITTED", &pUnit, nil, nil, kT, &esivf)
+var sRAx7 = f("QUEUED", &pUnit, nil, nil, kT, &eRAx7)
+var shhmi = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ehhmi)
+var sw55w = f("COMPLETED", &pUnit, nil, nil, kT, &ew55w)
+var sakEp = f("COMPLETED_WITH_ERRORS", &pUnit, nil, nil, kT, &eakEp)
+var s7XZ6 = f("FAILED", &pUnit, nil, nil, kT, &e7XZ6)
+var sWvYi = s(&iWvYi, &mWvYi, nil, kT, &eWvYi)
+var sRt4a = f("JobId", &irbbk, nil, nil, ks, &eRt4a)
+var sfZIm = f("JobStatus", &i7mKE, &m7mKE, nil, ke, &efZIm)
+var sQRk6 = f("SubmitTime", &iQBxG, nil, nil, kt, &eQRk6)
+var saUvs = f("JobName", &i0NgT, nil, nil, ks, &eaUvs)
+var sQZXt = f("EndTime", &iQBxG, nil, nil, kt, &eQZXt)
+var sFUs8 = f("SourceFormat", &iurMa, &murMa, nil, ke, &eFUs8)
+var sHks2 = s(&iHks2, &mHks2, nil, kL, &eHks2)
+var sfY8t = f("member", &iWvYi, &mWvYi, nil, kT, &efY8t)
+var sQh2o = s(&iQh2o, &mQh2o, nil, kT, &eQh2o)
+var s2naU = f("S3Configuration", &iWKul, &mWKul, nil, kT, &e2naU)
+var sOfYK = s(&iOfYK, &mOfYK, &t20, kT, &eOfYK)
+var sd9Ix = f("Message", &imK9P, nil, nil, ks, &ed9Ix)
+var sge8E = s(&ige8E, &mge8E, nil, ke, &ege8E)
+var sdYjd = f("STRICT", &pUnit, nil, nil, kT, &edYjd)
+var syEXV = f("STRUCTURE_ONLY", &pUnit, nil, nil, kT, &eyEXV)
+var sP2hS = f("MINIMAL", &pUnit, nil, nil, kT, &eP2hS)
+var snv0G = s(&inv0G, &mnv0G, nil, kT, &env0G)
+var s3Veu = f("SourceFormat", &iurMa, &murMa, nil, ke, &e3Veu)
+var sfGlc = f("Source", &ibe3f, &mbe3f, nil, kU, &efGlc)
+var soIkq = f("KmsKeyId", &iKbe2, nil, nil, ks, &eoIkq)
+var ss8hC = f("ProfileDescription", &iJ7m7, nil, nil, ks, &es8hC)
+var spid0 = f("ProfileName", &i10W3, nil, nil, ks, &epid0)
+var syY9n = f("Tags", &i3suJ, &m3suJ, nil, kM, &eyY9n)
+var sTk4S = f("ClientToken", &iMQq9, nil, nil, ks, &eTk4S)
+var sIYBA = s(&iIYBA, &mIYBA, nil, kT, &eIYBA)
+var ssrCv = f("ProfileId", &iFdyb, nil, nil, ks, &esrCv)
+var sKhHZ = f("Version", &iSvN8, nil, nil, ki, &eKhHZ)
+var sLpO2 = f("SourceFormat", &iurMa, &murMa, nil, ke, &eLpO2)
+var sXEAr = f("TargetFormat", &iRgUH, &mRgUH, nil, ke, &eXEAr)
+var sdWLp = f("ProfileName", &i10W3, nil, nil, ks, &edWLp)
+var sSjc1 = f("LastUpdatedAt", &iQBxG, nil, nil, kt, &eSjc1)
+var snWYy = s(&inWYy, &mnWYy, nil, kT, &enWYy)
+var sml8t = f("DatastoreName", &ikGoe, nil, nil, ks, &eml8t)
+var sdV3V = f("DatastoreTypeVersion", &iwgmy, &mwgmy, nil, ke, &edV3V)
+var s0aNM = f("SseConfiguration", &im2yl, &mm2yl, nil, kT, &e0aNM)
+var s5G0Z = f("PreloadDataConfig", &iIerk, &mIerk, nil, kT, &e5G0Z)
+var srlXj = f("ClientToken", &iINY0, nil, nil, ks, &erlXj)
+var syyiH = f("Tags", &ivT8A, &mvT8A, nil, kL, &eyyiH)
+var svLOa = f("IdentityProviderConfiguration", &ihssF, &mhssF, nil, kT, &evLOa)
+var s4oDP = f("AnalyticsConfiguration", &igNDP, &mgNDP, nil, kT, &e4oDP)
+var sS3cj = f("NlpConfiguration", &iJIdP, &mJIdP, nil, kT, &eS3cj)
+var sGGi7 = f("ProfileConfiguration", &iaNnb, &maNnb, nil, kT, &eGGi7)
+var sI7Pi = f("BackupConfiguration", &imQvV, &mmQvV, nil, kT, &eI7Pi)
+var sCWIm = s(&iCWIm, &mCWIm, nil, kT, &eCWIm)
+var s6RWC = f("DatastoreId", &i9ZqH, nil, nil, ks, &e6RWC)
+var sd8CD = f("DatastoreArn", &iOUUy, nil, nil, ks, &ed8CD)
+var s8I4D = f("DatastoreStatus", &iCBcJ, &mCBcJ, nil, ke, &e8I4D)
+var sWaoT = f("DatastoreEndpoint", &idj65, nil, nil, ks, &eWaoT)
+var slsEY = s(&ilsEY, &mlsEY, nil, kT, &elsEY)
+var saE4p = f("ProfileId", &iFdyb, nil, &t22, ks, &eaE4p)
+var sl87n = s(&il87n, &ml87n, nil, kT, &el87n)
+var sfAtK = f("ProfileId", &iFdyb, nil, nil, ks, &efAtK)
+var sgNx3 = f("ProfileName", &i10W3, nil, nil, ks, &egNx3)
+var szqzk = f("DeletionTime", &iQBxG, nil, nil, kt, &ezqzk)
+var shCAG = s(&ihCAG, &mhCAG, nil, kT, &ehCAG)
+var sR8GD = f("DatastoreId", &i9ZqH, nil, nil, ks, &eR8GD)
+var sFO88 = s(&iFO88, &mFO88, nil, kT, &eFO88)
+var sUU0r = f("DatastoreId", &i9ZqH, nil, nil, ks, &eUU0r)
+var snEN0 = f("DatastoreArn", &iOUUy, nil, nil, ks, &enEN0)
+var s5C8t = f("DatastoreStatus", &iCBcJ, &mCBcJ, nil, ke, &e5C8t)
+var swtMy = f("DatastoreEndpoint", &idj65, nil, nil, ks, &ewtMy)
+var siCMv = s(&iiCMv, &miCMv, nil, kT, &eiCMv)
+var s4p13 = f("JobId", &irbbk, nil, &t22, ks, &e4p13)
+var shHO7 = s(&ihHO7, &mhHO7, nil, kT, &ehHO7)
+var sCZgc = f("TransformationJobProperties", &iSATA, &mSATA, nil, kT, &eCZgc)
+var s63b3 = s(&i63b3, &m63b3, nil, kT, &e63b3)
+var syRzJ = f("DatastoreId", &i9ZqH, nil, nil, ks, &eyRzJ)
+var sZWl7 = s(&iZWl7, &mZWl7, nil, kT, &eZWl7)
+var sTrmi = f("DatastoreProperties", &i1zd1, &m1zd1, nil, kT, &eTrmi)
+var se7ou = s(&ie7ou, &me7ou, nil, kT, &ee7ou)
+var sgaXC = f("DatastoreId", &i9ZqH, nil, nil, ks, &egaXC)
+var saM3Y = f("JobId", &i00Ac, nil, nil, ks, &eaM3Y)
+var sGxiI = s(&iGxiI, &mGxiI, nil, kT, &eGxiI)
+var sdJGe = f("ExportJobProperties", &iQEcU, &mQEcU, nil, kT, &edJGe)
+var so5PJ = s(&io5PJ, &mo5PJ, nil, kT, &eo5PJ)
+var sBxHq = f("DatastoreId", &i9ZqH, nil, nil, ks, &eBxHq)
+var sAvPT = f("JobId", &i00Ac, nil, nil, ks, &eAvPT)
+var sDinC = s(&iDinC, &mDinC, nil, kT, &eDinC)
+var sDgE8 = f("ImportJobProperties", &iEmJg, &mEmJg, nil, kT, &eDgE8)
+var sBuCe = s(&iBuCe, &mBuCe, nil, kT, &eBuCe)
+var siwyU = f("ProfileId", &iFdyb, nil, &t22, ks, &eiwyU)
+var sGqwe = f("ProfileVersion", &iSvN8, nil, &t23, ki, &eGqwe)
+var sAaDm = s(&iAaDm, &mAaDm, nil, kT, &eAaDm)
+var smcXC = f("ProfileId", &iFdyb, nil, nil, ks, &emcXC)
+var sqhIu = f("Version", &iSvN8, nil, nil, ki, &eqhIu)
+var ssFL1 = f("SourceFormat", &iurMa, &murMa, nil, ke, &esFL1)
+var sDwol = f("TargetFormat", &iRgUH, &mRgUH, nil, ke, &eDwol)
+var skcoA = f("ProfileMapping", &iuQw2, &muQw2, &t13, kM, &ekcoA)
+var sdg81 = f("ProfileName", &i10W3, nil, nil, ks, &edg81)
+var sY97i = f("ProfileDescription", &iJ7m7, nil, nil, ks, &eY97i)
+var sdeFy = f("ChangeDescription", &ibmvc, nil, nil, ks, &edeFy)
+var sr7K8 = f("LastUpdatedAt", &iQBxG, nil, nil, kt, &er7K8)
+var sNFnf = s(&iNFnf, &mNFnf, nil, kT, &eNFnf)
+var sTSm1 = f("MaxResults", &iXYwW, nil, &t24, ki, &eTSm1)
+var sQZiR = f("NextToken", &iR35H, nil, &t25, ks, &eQZiR)
+var sV3Jd = f("JobStatus", &i7mKE, &m7mKE, &t26, ke, &eV3Jd)
+var sr65w = f("JobName", &i0NgT, nil, &t27, ks, &er65w)
+var sSRpl = f("SubmittedAfter", &iQBxG, nil, &t28, kt, &eSRpl)
+var sOKQ6 = f("SubmittedBefore", &iQBxG, nil, &t29, kt, &eOKQ6)
+var skHwZ = s(&ikHwZ, &mkHwZ, nil, kT, &ekHwZ)
+var s9qDy = f("Items", &iHks2, &mHks2, nil, kL, &e9qDy)
+var sPWQV = f("NextToken", &iR35H, nil, nil, ks, &ePWQV)
+var sG7fV = s(&iG7fV, &mG7fV, nil, kT, &eG7fV)
+var sNpZb = f("SourceFormat", &iurMa, &murMa, &t30, ke, &eNpZb)
+var spr7p = f("MaxResults", &iXYwW, nil, &t24, ki, &epr7p)
+var s9kEC = f("NextToken", &iR35H, nil, &t25, ks, &e9kEC)
+var stpnQ = s(&itpnQ, &mtpnQ, nil, kT, &etpnQ)
+var syeNL = f("Items", &iB6Lc, &mB6Lc, nil, kL, &eyeNL)
+var swGh8 = f("NextToken", &iR35H, nil, nil, ks, &ewGh8)
+var sceKx = s(&iceKx, &mceKx, nil, kT, &eceKx)
+var sFAp8 = f("ProfileId", &iFdyb, nil, &t22, ks, &eFAp8)
+var sprl8 = f("MaxResults", &iXYwW, nil, &t24, ki, &eprl8)
+var sSYYK = f("NextToken", &iR35H, nil, &t25, ks, &eSYYK)
+var sae9Q = s(&iae9Q, &mae9Q, nil, kT, &eae9Q)
+var syEsc = f("Items", &iuaoB, &muaoB, nil, kL, &eyEsc)
+var s3lOu = f("NextToken", &iR35H, nil, nil, ks, &e3lOu)
+var sdznM = s(&idznM, &mdznM, nil, kT, &edznM)
+var seIcn = f("Filter", &iUyrh, &mUyrh, nil, kT, &eeIcn)
+var swgnN = f("NextToken", &iEW8R, nil, nil, ks, &ewgnN)
+var sg9IP = f("MaxResults", &idmBR, nil, nil, ki, &eg9IP)
+var sm2Xk = s(&im2Xk, &mm2Xk, nil, kT, &em2Xk)
+var sM8i3 = f("DatastorePropertiesList", &i2qSE, &m2qSE, nil, kL, &eM8i3)
+var seOCt = f("NextToken", &iEW8R, nil, nil, ks, &eeOCt)
+var s2YFi = s(&i2YFi, &m2YFi, nil, kT, &e2YFi)
+var seLYy = f("DatastoreId", &i9ZqH, nil, nil, ks, &eeLYy)
+var sC9Pc = f("NextToken", &iEW8R, nil, nil, ks, &eC9Pc)
+var s0yN9 = f("MaxResults", &idmBR, nil, nil, ki, &e0yN9)
+var sk2In = f("JobName", &iz9PM, nil, nil, ks, &ek2In)
+var sG2pL = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eG2pL)
+var saIoc = f("SubmittedBefore", &ib99a, nil, nil, kt, &eaIoc)
+var s4tUK = f("SubmittedAfter", &ib99a, nil, nil, kt, &e4tUK)
+var sQsof = s(&iQsof, &mQsof, nil, kT, &eQsof)
+var sWOeE = f("ExportJobPropertiesList", &iNZtt, &mNZtt, nil, kL, &eWOeE)
+var s2Uf4 = f("NextToken", &iEW8R, nil, nil, ks, &e2Uf4)
+var sSNiT = s(&iSNiT, &mSNiT, nil, kT, &eSNiT)
+var s9ktL = f("DatastoreId", &i9ZqH, nil, nil, ks, &e9ktL)
+var sfCkt = f("NextToken", &iEW8R, nil, nil, ks, &efCkt)
+var suglz = f("MaxResults", &idmBR, nil, nil, ki, &euglz)
+var sGEfl = f("JobName", &iz9PM, nil, nil, ks, &eGEfl)
+var sSEqp = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eSEqp)
+var sciyg = f("SubmittedBefore", &ib99a, nil, nil, kt, &eciyg)
+var sc5Oz = f("SubmittedAfter", &ib99a, nil, nil, kt, &ec5Oz)
+var sYSzN = s(&iYSzN, &mYSzN, nil, kT, &eYSzN)
+var sfolA = f("ImportJobPropertiesList", &iMtpv, &mMtpv, nil, kL, &efolA)
+var sIApT = f("NextToken", &iEW8R, nil, nil, ks, &eIApT)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i5dau, nil, nil, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var s5yd3 = s(&i5yd3, &m5yd3, nil, kT, &e5yd3)
+var si82X = f("ProfileId", &iFdyb, nil, &t22, ks, &ei82X)
+var sJUgU = f("SourceFormat", &iurMa, &murMa, &t30, ke, &eJUgU)
+var sxDIT = f("FromExistingVersion", &iSvN8, nil, nil, ki, &exDIT)
+var slgS1 = f("ChangeDescription", &ibmvc, nil, nil, ks, &elgS1)
+var sLWEO = s(&iLWEO, &mLWEO, nil, kT, &eLWEO)
+var sWdVr = f("ProfileId", &iFdyb, nil, nil, ks, &eWdVr)
+var sCMie = f("Version", &iSvN8, nil, nil, ki, &eCMie)
+var sS2em = f("SourceFormat", &iurMa, &murMa, nil, ke, &eS2em)
+var sNWZC = f("TargetFormat", &iRgUH, &mRgUH, nil, ke, &eNWZC)
+var srj7E = f("ProfileName", &i10W3, nil, nil, ks, &erj7E)
+var snhyC = f("LastUpdatedAt", &iQBxG, nil, nil, kt, &enhyC)
+var sbn6V = s(&ibn6V, &mbn6V, nil, kT, &ebn6V)
+var sK8jj = f("SourceDatastoreId", &i9ZqH, nil, nil, ks, &eK8jj)
+var sHZ7D = f("RestoreConfiguration", &iYx0D, &mYx0D, nil, kU, &eHZ7D)
+var sNWRI = f("DatastoreName", &ikGoe, nil, nil, ks, &eNWRI)
+var s0wbE = f("SseConfiguration", &im2yl, &mm2yl, nil, kT, &e0wbE)
+var sTOSE = f("ClientToken", &iINY0, nil, nil, ks, &eTOSE)
+var slXnu = f("Tags", &ivT8A, &mvT8A, nil, kL, &elXnu)
+var sJWJB = f("IdentityProviderConfiguration", &ihssF, &mhssF, nil, kT, &eJWJB)
+var sBst2 = f("AnalyticsConfiguration", &igNDP, &mgNDP, nil, kT, &eBst2)
+var s9YtM = f("NlpConfiguration", &iJIdP, &mJIdP, nil, kT, &e9YtM)
+var sOZDv = f("ProfileConfiguration", &iaNnb, &maNnb, nil, kT, &eOZDv)
+var sfgoe = s(&ifgoe, &mfgoe, nil, kT, &efgoe)
+var saiPj = f("DatastoreId", &i9ZqH, nil, nil, ks, &eaiPj)
+var suDFr = f("DatastoreArn", &iOUUy, nil, nil, ks, &euDFr)
+var sSQYp = f("DatastoreStatus", &iCBcJ, &mCBcJ, nil, ke, &eSQYp)
+var s7Usy = f("DatastoreEndpoint", &idj65, nil, nil, ks, &e7Usy)
+var snAtu = s(&inAtu, &mnAtu, nil, kT, &enAtu)
+var se1M5 = f("InputDataConfig", &i5gTO, &m5gTO, nil, kT, &ee1M5)
+var sgVHC = f("OutputDataConfig", &iQh2o, &mQh2o, nil, kT, &egVHC)
+var sXxXD = f("DataAccessRoleArn", &iIyq5, nil, nil, ks, &eXxXD)
+var sdT69 = f("ClientToken", &iMQq9, nil, nil, ks, &edT69)
+var sZs3P = f("JobName", &i0NgT, nil, nil, ks, &eZs3P)
+var sFBLS = f("ProfileId", &iFdyb, nil, nil, ks, &eFBLS)
+var syjov = f("DriftDetectionEnabled", &pBoolean, nil, nil, kz, &eyjov)
+var sGLLZ = f("ProvenanceEnabled", &pBoolean, nil, nil, kz, &eGLLZ)
+var seOsR = s(&ieOsR, &meOsR, nil, kT, &eeOsR)
+var sN2V3 = f("JobId", &irbbk, nil, nil, ks, &eN2V3)
+var sroUO = f("JobStatus", &i7mKE, &m7mKE, nil, ke, &eroUO)
+var sNAxI = s(&iNAxI, &mNAxI, nil, kT, &eNAxI)
+var s5H2T = f("JobName", &iz9PM, nil, nil, ks, &e5H2T)
+var szvlo = f("OutputDataConfig", &isBLF, &msBLF, nil, kU, &ezvlo)
+var sxlaX = f("DatastoreId", &i9ZqH, nil, nil, ks, &exlaX)
+var sT7Pn = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eT7Pn)
+var sy92H = f("ClientToken", &iINY0, nil, nil, ks, &ey92H)
+var sTjap = s(&iTjap, &mTjap, nil, kT, &eTjap)
+var sYhuc = f("JobId", &i00Ac, nil, nil, ks, &eYhuc)
+var sNOG0 = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eNOG0)
+var syRmF = f("DatastoreId", &i9ZqH, nil, nil, ks, &eyRmF)
+var sGJyX = s(&iGJyX, &mGJyX, nil, kT, &eGJyX)
+var saYnu = f("JobName", &iz9PM, nil, nil, ks, &eaYnu)
+var ssW3w = f("InputDataConfig", &ib6mr, &mb6mr, nil, kU, &esW3w)
+var sq7wO = f("JobOutputDataConfig", &isBLF, &msBLF, nil, kU, &eq7wO)
+var sbqlL = f("DatastoreId", &i9ZqH, nil, nil, ks, &ebqlL)
+var sGwBT = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eGwBT)
+var swALK = f("ClientToken", &iINY0, nil, nil, ks, &ewALK)
+var soBiE = f("ValidationLevel", &ige8E, &mge8E, nil, ke, &eoBiE)
+var sFmUg = f("ProfileId", &idj65, nil, nil, ks, &eFmUg)
+var s5ahV = f("InputFormat", &idj65, nil, nil, ks, &e5ahV)
+var ss6NM = f("DriftDetectionEnabled", &iZaWi, nil, nil, kz, &es6NM)
+var sADKH = f("ProvenanceEnabled", &iwQg7, nil, nil, kz, &eADKH)
+var sBDLm = s(&iBDLm, &mBDLm, nil, kT, &eBDLm)
+var sqBuS = f("JobId", &i00Ac, nil, nil, ks, &eqBuS)
+var sT70z = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eT70z)
+var sPaCj = f("DatastoreId", &i9ZqH, nil, nil, ks, &ePaCj)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i5dau, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i5dau, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s924h = s(&i924h, &m924h, nil, kT, &e924h)
+var seQDc = f("ProfileId", &iFdyb, nil, &t22, ks, &eeQDc)
+var sOVvE = f("ProfileMapping", &iuQw2, &muQw2, &t13, kM, &eOVvE)
+var s4Q7e = f("ChangeDescription", &ibmvc, nil, nil, ks, &e4Q7e)
+var sOykC = s(&iOykC, &mOykC, nil, kT, &eOykC)
+var sO7X3 = f("ProfileId", &iFdyb, nil, nil, ks, &eO7X3)
+var sJyhl = f("SourceFormat", &iurMa, &murMa, nil, ke, &eJyhl)
+var sOIPq = f("TargetFormat", &iRgUH, &mRgUH, nil, ke, &eOIPq)
+var sM623 = f("ProfileName", &i10W3, nil, nil, ks, &eM623)
+var seGU9 = f("LastUpdatedAt", &iQBxG, nil, nil, kt, &eeGU9)
+var sMxkN = s(&iMxkN, &mMxkN, nil, kT, &eMxkN)
+var sVxX7 = f("DatastoreId", &i9ZqH, nil, nil, ks, &eVxX7)
+var sySf9 = f("DatastoreName", &ikGoe, nil, nil, ks, &eySf9)
+var sDeXq = f("AnalyticsConfiguration", &igNDP, &mgNDP, nil, kT, &eDeXq)
+var s5HGG = f("NlpConfiguration", &iJIdP, &mJIdP, nil, kT, &e5HGG)
+var soKfs = f("ProfileConfiguration", &iaNnb, &maNnb, nil, kT, &eoKfs)
+var sa2vG = f("IdentityProviderConfiguration", &ihssF, &mhssF, nil, kT, &ea2vG)
+var ssmvk = f("BackupConfiguration", &imQvV, &mmQvV, nil, kT, &esmvk)
+var scle0 = s(&icle0, &mcle0, nil, kT, &ecle0)
+var sGtCs = f("DatastoreProperties", &i1zd1, &m1zd1, nil, kT, &eGtCs)
+var syy65 = s(&iyy65, &myy65, nil, kT, &eyy65)
+var s6p09 = f("ProfileId", &iFdyb, nil, nil, ks, &e6p09)
+var s4dLN = f("InputMessage", &i2zDE, &m2zDE, nil, kT, &e4dLN)
+var svI8I = f("ConversationId", &iysDL, nil, nil, ks, &evI8I)
+var sY7XW = s(&iY7XW, &mY7XW, nil, kT, &eY7XW)
+var sTV0e = f("AgentResponse", &i5FMr, &m5FMr, &t31, kU, &eTV0e)
+
+var CreateDataTransformationProfile = &sdAYV
+
+var CreateFHIRDatastore = &s7RDj
+
+var DeleteDataTransformationProfile = &sWgV8
+
+var DeleteFHIRDatastore = &sEYJ7
+
+var DescribeDataTransformationJob = &s1nzx
+
+var DescribeFHIRDatastore = &s6crS
+
+var DescribeFHIRExportJob = &snmJa
+
+var DescribeFHIRImportJob = &sewaZ
+
+var GetDataTransformationProfile = &sIJM2
+
+var ListDataTransformationJobs = &sfLVj
+
+var ListDataTransformationProfiles = &soVNv
+
+var ListDataTransformationProfileVersions = &sxknY
+
+var ListFHIRDatastores = &sSB4u
+
+var ListFHIRExportJobs = &sBKOK
+
+var ListFHIRImportJobs = &sDyas
+
+var ListTagsForResource = &sM9Sf
+
+var PublishDataTransformationProfile = &sWcB6
+
+var RestoreFHIRDatastore = &sFgWL
+
+var StartDataTransformationJob = &sCwck
+
+var StartFHIRExportJob = &smgVK
+
+var StartFHIRImportJob = &sblDj
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateDataTransformationProfile = &s2BPf
+
+var UpdateFHIRDatastore = &s8yYr
+
+var UpdateProfileWithAgent = &siTkR
+
+var _HealthLake = &sos4K
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AgentErrorType = &s3jeB
+var AgentErrorType_InternalServerException = &sM05z
+var AgentErrorType_ResourceNotFoundException = &slqm5
+var AgentErrorType_ValidationException = &sdub0
+var AgentErrorType_AccessDeniedException = &sKmG5
+var AgentErrorType_ThrottlingException = &sNMn8
+
+var AgentInputMessage = &s2zDE
+var AgentInputMessage_Body = &sTzGQ
+var AgentInputMessage_Type = &sV9xp
+
+var AgentInputMessageType = &sc3tN
+var AgentInputMessageType_NORMAL = &sgQ2h
+var AgentInputMessageType_USER_CONFIRMATION_RESPONSE = &sJdRs
+
+var _AgentMessageString = &sJy91
+
+var AgentOutputMessageStream = &s5FMr
+var AgentOutputMessageStream_TextMessageEvent = &sqeRJ
+var AgentOutputMessageStream_ProgressEvent = &sX14k
+var AgentOutputMessageStream_HeartbeatEvent = &sTKIx
+var AgentOutputMessageStream_ErrorEvent = &stQLP
+var AgentOutputMessageStream_EndOfOutputEvent = &seXTJ
+
+var _AmazonResourceName = &s5dau
+
+var AnalyticsConfiguration = &sgNDP
+var AnalyticsConfiguration_Status = &s9J3G
+
+var AnalyticsStatus = &s8U3U
+var AnalyticsStatus_ENABLED = &sIK5Z
+var AnalyticsStatus_ENABLING = &s2bCg
+var AnalyticsStatus_DISABLED = &syiZk
+var AnalyticsStatus_DISABLING = &siUZF
+var AnalyticsStatus_PAUSING = &syfVP
+var AnalyticsStatus_PAUSED = &sCkzD
+
+var AuthorizationStrategy = &siaTE
+var AuthorizationStrategy_SMARTV1 = &svZhy
+var AuthorizationStrategy_SMART_ON_FHIR = &s4qK2
+var AuthorizationStrategy_AWS_AUTH = &s5pMi
+
+var BackupConfiguration = &smQvV
+var BackupConfiguration_Status = &sL5EI
+var BackupConfiguration_BackupType = &sHY6K
+var BackupConfiguration_RetentionPeriodInDays = &sA4ce
+var BackupConfiguration_BackupTagsEnabled = &sMJhc
+
+var _BackupRetentionPeriodInDays = &sD0M0
+
+var BackupStatus = &sTfak
+var BackupStatus_ENABLED = &scuXQ
+var BackupStatus_DISABLED = &s1Sln
+
+var BackupType = &sUocC
+var BackupType_CONTINUOUS = &sRsJR
+
+var _BoundedLengthString = &sdj65
+
+var _BoundedString = &sFXf9
+
+var _ChangeDescription = &sbmvc
+
+var _ClientToken = &sMQq9
+
+var _ClientTokenString = &sINY0
+
+var CmkType = &sBvqU
+var CmkType_CM_CMK = &sN5U1
+var CmkType_AO_CMK = &spxjP
+
+var _ConfigurationMetadata = &s2qbo
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ContinuousBackupRestoreConfiguration = &shaxT
+var ContinuousBackupRestoreConfiguration_RestorePointTime = &skkRC
+
+var _ConversationIdString = &sysDL
+
+var CreateDataTransformationProfileSource = &sbe3f
+var CreateDataTransformationProfileSource_StarterProfile = &sHzOH
+var CreateDataTransformationProfileSource_ExistingVersionedProfileId = &swGy2
+var CreateDataTransformationProfileSource_ProfileMapping = &sh1Lv
+var CreateDataTransformationProfileSource_SampleData = &sWszX
+
+var _DatastoreArn = &sOUUy
+
+var DatastoreBackupStatus = &scbmG
+var DatastoreBackupStatus_Configuration = &shD9l
+var DatastoreBackupStatus_BackupEnabledAt = &sWk4f
+var DatastoreBackupStatus_EarliestRestorePoint = &sDNXb
+var DatastoreBackupStatus_LatestRestorePoint = &sn9q2
+var DatastoreBackupStatus_ScheduledPermanentDeletionTime = &sm7H6
+
+var DatastoreFilter = &sUyrh
+var DatastoreFilter_DatastoreName = &sQEsS
+var DatastoreFilter_DatastoreStatus = &sCi3A
+var DatastoreFilter_CreatedBefore = &s5bSi
+var DatastoreFilter_CreatedAfter = &s041Z
+
+var _DatastoreId = &s9ZqH
+
+var _DatastoreName = &skGoe
+
+var DatastoreProperties = &s1zd1
+var DatastoreProperties_DatastoreId = &sLKSO
+var DatastoreProperties_DatastoreArn = &sDX7T
+var DatastoreProperties_DatastoreName = &siwCD
+var DatastoreProperties_DatastoreStatus = &sXVOD
+var DatastoreProperties_CreatedAt = &swBwJ
+var DatastoreProperties_DatastoreTypeVersion = &sX6wL
+var DatastoreProperties_DatastoreEndpoint = &spGio
+var DatastoreProperties_SseConfiguration = &svGnr
+var DatastoreProperties_PreloadDataConfig = &sUP07
+var DatastoreProperties_IdentityProviderConfiguration = &szQrT
+var DatastoreProperties_ErrorCause = &si2Lp
+var DatastoreProperties_NlpConfiguration = &suwo6
+var DatastoreProperties_AnalyticsConfiguration = &skUOy
+var DatastoreProperties_ProfileConfiguration = &sPBV6
+var DatastoreProperties_BackupStatusInfo = &sbUxt
+
+var _DatastorePropertiesList = &s2qSE
+var _DatastorePropertiesList_member = &smW67
+
+var DatastoreStatus = &sCBcJ
+var DatastoreStatus_CREATING = &s0HX8
+var DatastoreStatus_ACTIVE = &sC68y
+var DatastoreStatus_DELETING = &sFB6a
+var DatastoreStatus_DELETED = &sLjR3
+var DatastoreStatus_CREATE_FAILED = &sgDbN
+var DatastoreStatus_UPDATING = &shZVk
+var DatastoreStatus_UPDATE_FAILED = &sUK8s
+
+var _DataTransformationChatOptionsList = &sRjFv
+var _DataTransformationChatOptionsList_member = &sqPUt
+
+var _DataTransformationChatOptionString = &sED1a
+
+var _DataTransformationIamRoleArn = &sIyq5
+
+var _DataTransformationJobId = &srbbk
+
+var _DataTransformationJobName = &s0NgT
+
+var _DataTransformationNextToken = &sR35H
+
+var DataTransformationProfileSummary = &sOrBS
+var DataTransformationProfileSummary_ProfileId = &s3mPx
+var DataTransformationProfileSummary_Version = &so0ZI
+var DataTransformationProfileSummary_SourceFormat = &soLcI
+var DataTransformationProfileSummary_TargetFormat = &si9z3
+var DataTransformationProfileSummary_ProfileName = &sWzot
+var DataTransformationProfileSummary_ProfileDescription = &sPgOI
+var DataTransformationProfileSummary_LastUpdatedAt = &seZlA
+
+var _DataTransformationProfileSummaryList = &sB6Lc
+var _DataTransformationProfileSummaryList_member = &sVBO2
+
+var DataTransformationProfileVersionSummary = &sCUSs
+var DataTransformationProfileVersionSummary_ProfileId = &sUWCo
+var DataTransformationProfileVersionSummary_Version = &sdQWT
+var DataTransformationProfileVersionSummary_SourceFormat = &s3DWT
+var DataTransformationProfileVersionSummary_TargetFormat = &snja2
+var DataTransformationProfileVersionSummary_ProfileName = &smKzF
+var DataTransformationProfileVersionSummary_ChangeDescription = &sv1bT
+var DataTransformationProfileVersionSummary_LastUpdatedAt = &sgjq7
+
+var _DataTransformationProfileVersionSummaryList = &suaoB
+var _DataTransformationProfileVersionSummaryList_member = &swCCx
+
+var DataTransformationS3Configuration = &sWKul
+var DataTransformationS3Configuration_S3Uri = &sBKmS
+var DataTransformationS3Configuration_KmsKeyId = &sszLP
+
+var _DataTransformationS3Uri = &sxzkz
+
+var _DataTransformationTagKey = &skMhX
+
+var _DataTransformationTagValue = &sbqh8
+
+var _DateTime = &sQBxG
+
+var _DefaultEnabledBoolean = &swQg7
+
+var _DefaultProfiles = &s68F1
+var _DefaultProfiles_member = &sh5px
+
+var _EncryptionKeyID = &sfRzG
+
+var EndOfOutputEvent = &sJlZU
+var EndOfOutputEvent_FinalResponseMessage = &sImpm
+var EndOfOutputEvent_Options = &sP1Iw
+var EndOfOutputEvent_ConversationId = &szRBy
+
+var ErrorCategory = &sQ0Bt
+var ErrorCategory_RETRYABLE_ERROR = &sQbFt
+var ErrorCategory_NON_RETRYABLE_ERROR = &sXQAN
+
+var ErrorCause = &sMoWE
+var ErrorCause_ErrorMessage = &s1euB
+var ErrorCause_ErrorCategory = &sJsDQ
+
+var ErrorEvent = &sCUhZ
+var ErrorEvent_Error = &saJsg
+var ErrorEvent_Message = &sZR0s
+
+var _ErrorMessage = &suPT3
+
+var ExistingVersionedProfileSource = &spZSf
+var ExistingVersionedProfileSource_ProfileId = &s8Wsd
+var ExistingVersionedProfileSource_Version = &sF0nx
+
+var ExportJobProperties = &sQEcU
+var ExportJobProperties_JobId = &s5Kgd
+var ExportJobProperties_JobName = &s6cGZ
+var ExportJobProperties_JobStatus = &sm1Dj
+var ExportJobProperties_SubmitTime = &ssKzp
+var ExportJobProperties_EndTime = &shjQH
+var ExportJobProperties_DatastoreId = &sHJrF
+var ExportJobProperties_OutputDataConfig = &sGZRE
+var ExportJobProperties_DataAccessRoleArn = &sQBei
+var ExportJobProperties_Message = &sGzY7
+
+var _ExportJobPropertiesList = &sNZtt
+var _ExportJobPropertiesList_member = &sIz1Q
+
+var FailedDependencyException = &sA7Mz
+var FailedDependencyException_Message = &sqeGa
+
+var FHIRVersion = &swgmy
+var FHIRVersion_R4 = &sHxY1
+
+var _GenericDouble = &sygrQ
+
+var _GenericLong = &s596f
+
+var _HealthLakeBoolean = &sZaWi
+
+var _HealthLakeString = &smK9P
+
+var _HealthLakeTimestamp = &sb99a
+
+var HeartbeatEvent = &sHIsV
+
+var _IamRoleArn = &sXW48
+
+var IdentityProviderConfiguration = &shssF
+var IdentityProviderConfiguration_AuthorizationStrategy = &stePI
+var IdentityProviderConfiguration_FineGrainedAuthorizationEnabled = &sOuNA
+var IdentityProviderConfiguration_Metadata = &sLJCn
+var IdentityProviderConfiguration_IdpLambdaArn = &sAlFs
+
+var ImportJobProperties = &sEmJg
+var ImportJobProperties_JobId = &saNWl
+var ImportJobProperties_JobName = &s1cU9
+var ImportJobProperties_JobStatus = &sc9Wb
+var ImportJobProperties_SubmitTime = &swbYV
+var ImportJobProperties_EndTime = &s6XAZ
+var ImportJobProperties_DatastoreId = &sd3VN
+var ImportJobProperties_InputDataConfig = &sxvsf
+var ImportJobProperties_JobOutputDataConfig = &shA6t
+var ImportJobProperties_JobProgressReport = &sYYWf
+var ImportJobProperties_DataAccessRoleArn = &sUFQX
+var ImportJobProperties_Message = &svJQ1
+var ImportJobProperties_ValidationLevel = &swXLK
+
+var _ImportJobPropertiesList = &sMtpv
+var _ImportJobPropertiesList_member = &svo48
+
+var InputDataConfig = &sb6mr
+var InputDataConfig_S3Uri = &soHTJ
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _JobId = &s00Ac
+
+var _JobName = &sz9PM
+
+var JobProgressReport = &s57zO
+var JobProgressReport_TotalNumberOfScannedFiles = &sdutm
+var JobProgressReport_TotalSizeOfScannedFilesInMB = &sKrfy
+var JobProgressReport_TotalNumberOfImportedFiles = &sXN9b
+var JobProgressReport_TotalNumberOfResourcesScanned = &sVaO3
+var JobProgressReport_TotalNumberOfResourcesImported = &sXbVV
+var JobProgressReport_TotalNumberOfResourcesWithCustomerError = &sRvj8
+var JobProgressReport_TotalNumberOfFilesReadWithCustomerError = &sGj6c
+var JobProgressReport_TotalNumberOfScannedNonFhirFiles = &sZqSm
+var JobProgressReport_TotalSizeOfScannedNonFhirFilesInMB = &s9kVs
+var JobProgressReport_TotalNumberOfImportedNonFhirFiles = &sA3yy
+var JobProgressReport_TotalNumberOfNonFhirResourcesScanned = &suv4B
+var JobProgressReport_TotalNumberOfNonFhirResourcesImported = &ssuxr
+var JobProgressReport_TotalNumberOfNonFhirResourcesWithCustomerError = &sMQVB
+var JobProgressReport_TotalNumberOfNonFhirFilesReadWithCustomerError = &syMac
+var JobProgressReport_Throughput = &s82E1
+var JobProgressReport_TotalFilesConverted = &sO8wc
+var JobProgressReport_TotalResourcesGenerated = &sfsWj
+
+var JobStatus = &suDlJ
+var JobStatus_SUBMITTED = &suHLS
+var JobStatus_QUEUED = &slXgu
+var JobStatus_IN_PROGRESS = &szV1b
+var JobStatus_COMPLETED_WITH_ERRORS = &sRAah
+var JobStatus_COMPLETED = &sx2aP
+var JobStatus_FAILED = &sVHJ7
+var JobStatus_CANCEL_SUBMITTED = &slJQH
+var JobStatus_CANCEL_IN_PROGRESS = &shlqC
+var JobStatus_CANCEL_COMPLETED = &sgfQm
+var JobStatus_CANCEL_FAILED = &sR0G1
+
+var KmsEncryptionConfig = &slmCl
+var KmsEncryptionConfig_CmkType = &sKXs0
+var KmsEncryptionConfig_KmsKeyId = &sRWYx
+
+var _KmsKeyId = &sKbe2
+
+var _LambdaArn = &sFToF
+
+var _MaxResults = &sXYwW
+
+var _MaxResultsInteger = &sdmBR
+
+var _Message = &sJJJN
+
+var _NextToken = &sEW8R
+
+var NlpConfiguration = &sJIdP
+var NlpConfiguration_Status = &s6wdn
+
+var NlpStatus = &s0Ciz
+var NlpStatus_ENABLED = &s4FEN
+var NlpStatus_ENABLING = &sOGj9
+var NlpStatus_DISABLED = &sNsVI
+var NlpStatus_DISABLING = &sJYXc
+
+var OutputDataConfig = &ssBLF
+var OutputDataConfig_S3Configuration = &ssU71
+
+var PreloadDataConfig = &sIerk
+var PreloadDataConfig_PreloadDataType = &sj7fe
+
+var PreloadDataType = &srvM9
+var PreloadDataType_SYNTHEA = &sOjEr
+
+var ProfileConfiguration = &saNnb
+var ProfileConfiguration_DefaultProfiles = &s9Tl3
+
+var _ProfileDescription = &sJ7m7
+
+var _ProfileIdString = &sFdyb
+
+var _ProfileMapping = &suQw2
+var _ProfileMapping_key = &sK18q
+var _ProfileMapping_value = &sGegG
+
+var _ProfileMappingKey = &suFdX
+
+var ProfileMappingSource = &sj8aL
+var ProfileMappingSource_ProfileMapping = &sZvJe
+
+var _ProfileMappingValue = &sdoNp
+
+var _ProfileNameString = &s10W3
+
+var _ProfileVersion = &sSvN8
+
+var ProgressEvent = &sSspY
+var ProgressEvent_Message = &sdeYh
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var RestoreConfiguration = &sYx0D
+var RestoreConfiguration_ContinuousBackupRestoreConfiguration = &sUVZG
+
+var S3Configuration = &sMRnk
+var S3Configuration_S3Uri = &szX2Y
+var S3Configuration_KmsKeyId = &s4Kol
+
+var _S3Uri = &so8vO
+
+var _SampleDataS3Uri = &shnGp
+
+var SampleDataSource = &s6AlJ
+var SampleDataSource_S3Uri = &sYokC
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var SourceFormat = &surMa
+var SourceFormat_CCDA = &sw0MF
+var SourceFormat_CSV = &sqdLz
+
+var SseConfiguration = &sm2yl
+var SseConfiguration_KmsEncryptionConfig = &szy92
+
+var StarterProfileSource = &ssf3i
+var StarterProfileSource_StarterProfileName = &sb726
+
+var _StringMap = &s5fqj
+var _StringMap_key = &sitSt
+var _StringMap_value = &sSF18
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var TargetFormat = &sRgUH
+var TargetFormat_FHIR_R4 = &sdNmW
+
+var TextMessageEvent = &srnW9
+var TextMessageEvent_Message = &sewgd
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var TransformationInputDataConfig = &s5gTO
+var TransformationInputDataConfig_S3Uri = &snzL8
+var TransformationInputDataConfig_SourceFormat = &sKpqv
+
+var TransformationJobProgressReport = &sZR7q
+var TransformationJobProgressReport_TotalFilesScanned = &sNqHG
+var TransformationJobProgressReport_TotalFilesConverted = &sbTcb
+var TransformationJobProgressReport_TotalFilesFailed = &sZx3t
+var TransformationJobProgressReport_TotalResourcesGenerated = &sjrv4
+
+var TransformationJobProperties = &sSATA
+var TransformationJobProperties_JobId = &swqm3
+var TransformationJobProperties_JobStatus = &srNoV
+var TransformationJobProperties_InputDataConfig = &s3eRH
+var TransformationJobProperties_OutputDataConfig = &srseN
+var TransformationJobProperties_DataAccessRoleArn = &sUxT4
+var TransformationJobProperties_SubmitTime = &sG12D
+var TransformationJobProperties_JobName = &s2BKG
+var TransformationJobProperties_ProfileId = &stxvj
+var TransformationJobProperties_ProfileName = &sn8Yv
+var TransformationJobProperties_ProfileVersion = &sEUV7
+var TransformationJobProperties_EndTime = &sM88d
+var TransformationJobProperties_DriftDetectionEnabled = &sDvuH
+var TransformationJobProperties_ProvenanceEnabled = &sxjpP
+var TransformationJobProperties_Message = &sCvkP
+var TransformationJobProperties_JobProgressReport = &siAgW
+
+var TransformationJobStatus = &s7mKE
+var TransformationJobStatus_SUBMITTED = &ssivf
+var TransformationJobStatus_QUEUED = &sRAx7
+var TransformationJobStatus_IN_PROGRESS = &shhmi
+var TransformationJobStatus_COMPLETED = &sw55w
+var TransformationJobStatus_COMPLETED_WITH_ERRORS = &sakEp
+var TransformationJobStatus_FAILED = &s7XZ6
+
+var TransformationJobSummary = &sWvYi
+var TransformationJobSummary_JobId = &sRt4a
+var TransformationJobSummary_JobStatus = &sfZIm
+var TransformationJobSummary_SubmitTime = &sQRk6
+var TransformationJobSummary_JobName = &saUvs
+var TransformationJobSummary_EndTime = &sQZXt
+var TransformationJobSummary_SourceFormat = &sFUs8
+
+var _TransformationJobSummaryList = &sHks2
+var _TransformationJobSummaryList_member = &sfY8t
+
+var TransformationOutputDataConfig = &sQh2o
+var TransformationOutputDataConfig_S3Configuration = &s2naU
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var ValidationLevel = &sge8E
+var ValidationLevel_STRICT = &sdYjd
+var ValidationLevel_STRUCTURE_ONLY = &syEXV
+var ValidationLevel_MINIMAL = &sP2hS
+
+var CreateDataTransformationProfileRequest = &snv0G
+var CreateDataTransformationProfileRequest_SourceFormat = &s3Veu
+var CreateDataTransformationProfileRequest_Source = &sfGlc
+var CreateDataTransformationProfileRequest_KmsKeyId = &soIkq
+var CreateDataTransformationProfileRequest_ProfileDescription = &ss8hC
+var CreateDataTransformationProfileRequest_ProfileName = &spid0
+var CreateDataTransformationProfileRequest_Tags = &syY9n
+var CreateDataTransformationProfileRequest_ClientToken = &sTk4S
+
+var CreateDataTransformationProfileResponse = &sIYBA
+var CreateDataTransformationProfileResponse_ProfileId = &ssrCv
+var CreateDataTransformationProfileResponse_Version = &sKhHZ
+var CreateDataTransformationProfileResponse_SourceFormat = &sLpO2
+var CreateDataTransformationProfileResponse_TargetFormat = &sXEAr
+var CreateDataTransformationProfileResponse_ProfileName = &sdWLp
+var CreateDataTransformationProfileResponse_LastUpdatedAt = &sSjc1
+
+var CreateFHIRDatastoreRequest = &snWYy
+var CreateFHIRDatastoreRequest_DatastoreName = &sml8t
+var CreateFHIRDatastoreRequest_DatastoreTypeVersion = &sdV3V
+var CreateFHIRDatastoreRequest_SseConfiguration = &s0aNM
+var CreateFHIRDatastoreRequest_PreloadDataConfig = &s5G0Z
+var CreateFHIRDatastoreRequest_ClientToken = &srlXj
+var CreateFHIRDatastoreRequest_Tags = &syyiH
+var CreateFHIRDatastoreRequest_IdentityProviderConfiguration = &svLOa
+var CreateFHIRDatastoreRequest_AnalyticsConfiguration = &s4oDP
+var CreateFHIRDatastoreRequest_NlpConfiguration = &sS3cj
+var CreateFHIRDatastoreRequest_ProfileConfiguration = &sGGi7
+var CreateFHIRDatastoreRequest_BackupConfiguration = &sI7Pi
+
+var CreateFHIRDatastoreResponse = &sCWIm
+var CreateFHIRDatastoreResponse_DatastoreId = &s6RWC
+var CreateFHIRDatastoreResponse_DatastoreArn = &sd8CD
+var CreateFHIRDatastoreResponse_DatastoreStatus = &s8I4D
+var CreateFHIRDatastoreResponse_DatastoreEndpoint = &sWaoT
+
+var DeleteDataTransformationProfileRequest = &slsEY
+var DeleteDataTransformationProfileRequest_ProfileId = &saE4p
+
+var DeleteDataTransformationProfileResponse = &sl87n
+var DeleteDataTransformationProfileResponse_ProfileId = &sfAtK
+var DeleteDataTransformationProfileResponse_ProfileName = &sgNx3
+var DeleteDataTransformationProfileResponse_DeletionTime = &szqzk
+
+var DeleteFHIRDatastoreRequest = &shCAG
+var DeleteFHIRDatastoreRequest_DatastoreId = &sR8GD
+
+var DeleteFHIRDatastoreResponse = &sFO88
+var DeleteFHIRDatastoreResponse_DatastoreId = &sUU0r
+var DeleteFHIRDatastoreResponse_DatastoreArn = &snEN0
+var DeleteFHIRDatastoreResponse_DatastoreStatus = &s5C8t
+var DeleteFHIRDatastoreResponse_DatastoreEndpoint = &swtMy
+
+var DescribeDataTransformationJobRequest = &siCMv
+var DescribeDataTransformationJobRequest_JobId = &s4p13
+
+var DescribeDataTransformationJobResponse = &shHO7
+var DescribeDataTransformationJobResponse_TransformationJobProperties = &sCZgc
+
+var DescribeFHIRDatastoreRequest = &s63b3
+var DescribeFHIRDatastoreRequest_DatastoreId = &syRzJ
+
+var DescribeFHIRDatastoreResponse = &sZWl7
+var DescribeFHIRDatastoreResponse_DatastoreProperties = &sTrmi
+
+var DescribeFHIRExportJobRequest = &se7ou
+var DescribeFHIRExportJobRequest_DatastoreId = &sgaXC
+var DescribeFHIRExportJobRequest_JobId = &saM3Y
+
+var DescribeFHIRExportJobResponse = &sGxiI
+var DescribeFHIRExportJobResponse_ExportJobProperties = &sdJGe
+
+var DescribeFHIRImportJobRequest = &so5PJ
+var DescribeFHIRImportJobRequest_DatastoreId = &sBxHq
+var DescribeFHIRImportJobRequest_JobId = &sAvPT
+
+var DescribeFHIRImportJobResponse = &sDinC
+var DescribeFHIRImportJobResponse_ImportJobProperties = &sDgE8
+
+var GetDataTransformationProfileRequest = &sBuCe
+var GetDataTransformationProfileRequest_ProfileId = &siwyU
+var GetDataTransformationProfileRequest_ProfileVersion = &sGqwe
+
+var GetDataTransformationProfileResponse = &sAaDm
+var GetDataTransformationProfileResponse_ProfileId = &smcXC
+var GetDataTransformationProfileResponse_Version = &sqhIu
+var GetDataTransformationProfileResponse_SourceFormat = &ssFL1
+var GetDataTransformationProfileResponse_TargetFormat = &sDwol
+var GetDataTransformationProfileResponse_ProfileMapping = &skcoA
+var GetDataTransformationProfileResponse_ProfileName = &sdg81
+var GetDataTransformationProfileResponse_ProfileDescription = &sY97i
+var GetDataTransformationProfileResponse_ChangeDescription = &sdeFy
+var GetDataTransformationProfileResponse_LastUpdatedAt = &sr7K8
+
+var ListDataTransformationJobsRequest = &sNFnf
+var ListDataTransformationJobsRequest_MaxResults = &sTSm1
+var ListDataTransformationJobsRequest_NextToken = &sQZiR
+var ListDataTransformationJobsRequest_JobStatus = &sV3Jd
+var ListDataTransformationJobsRequest_JobName = &sr65w
+var ListDataTransformationJobsRequest_SubmittedAfter = &sSRpl
+var ListDataTransformationJobsRequest_SubmittedBefore = &sOKQ6
+
+var ListDataTransformationJobsResponse = &skHwZ
+var ListDataTransformationJobsResponse_Items = &s9qDy
+var ListDataTransformationJobsResponse_NextToken = &sPWQV
+
+var ListDataTransformationProfilesRequest = &sG7fV
+var ListDataTransformationProfilesRequest_SourceFormat = &sNpZb
+var ListDataTransformationProfilesRequest_MaxResults = &spr7p
+var ListDataTransformationProfilesRequest_NextToken = &s9kEC
+
+var ListDataTransformationProfilesResponse = &stpnQ
+var ListDataTransformationProfilesResponse_Items = &syeNL
+var ListDataTransformationProfilesResponse_NextToken = &swGh8
+
+var ListDataTransformationProfileVersionsRequest = &sceKx
+var ListDataTransformationProfileVersionsRequest_ProfileId = &sFAp8
+var ListDataTransformationProfileVersionsRequest_MaxResults = &sprl8
+var ListDataTransformationProfileVersionsRequest_NextToken = &sSYYK
+
+var ListDataTransformationProfileVersionsResponse = &sae9Q
+var ListDataTransformationProfileVersionsResponse_Items = &syEsc
+var ListDataTransformationProfileVersionsResponse_NextToken = &s3lOu
+
+var ListFHIRDatastoresRequest = &sdznM
+var ListFHIRDatastoresRequest_Filter = &seIcn
+var ListFHIRDatastoresRequest_NextToken = &swgnN
+var ListFHIRDatastoresRequest_MaxResults = &sg9IP
+
+var ListFHIRDatastoresResponse = &sm2Xk
+var ListFHIRDatastoresResponse_DatastorePropertiesList = &sM8i3
+var ListFHIRDatastoresResponse_NextToken = &seOCt
+
+var ListFHIRExportJobsRequest = &s2YFi
+var ListFHIRExportJobsRequest_DatastoreId = &seLYy
+var ListFHIRExportJobsRequest_NextToken = &sC9Pc
+var ListFHIRExportJobsRequest_MaxResults = &s0yN9
+var ListFHIRExportJobsRequest_JobName = &sk2In
+var ListFHIRExportJobsRequest_JobStatus = &sG2pL
+var ListFHIRExportJobsRequest_SubmittedBefore = &saIoc
+var ListFHIRExportJobsRequest_SubmittedAfter = &s4tUK
+
+var ListFHIRExportJobsResponse = &sQsof
+var ListFHIRExportJobsResponse_ExportJobPropertiesList = &sWOeE
+var ListFHIRExportJobsResponse_NextToken = &s2Uf4
+
+var ListFHIRImportJobsRequest = &sSNiT
+var ListFHIRImportJobsRequest_DatastoreId = &s9ktL
+var ListFHIRImportJobsRequest_NextToken = &sfCkt
+var ListFHIRImportJobsRequest_MaxResults = &suglz
+var ListFHIRImportJobsRequest_JobName = &sGEfl
+var ListFHIRImportJobsRequest_JobStatus = &sSEqp
+var ListFHIRImportJobsRequest_SubmittedBefore = &sciyg
+var ListFHIRImportJobsRequest_SubmittedAfter = &sc5Oz
+
+var ListFHIRImportJobsResponse = &sYSzN
+var ListFHIRImportJobsResponse_ImportJobPropertiesList = &sfolA
+var ListFHIRImportJobsResponse_NextToken = &sIApT
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PublishDataTransformationProfileRequest = &s5yd3
+var PublishDataTransformationProfileRequest_ProfileId = &si82X
+var PublishDataTransformationProfileRequest_SourceFormat = &sJUgU
+var PublishDataTransformationProfileRequest_FromExistingVersion = &sxDIT
+var PublishDataTransformationProfileRequest_ChangeDescription = &slgS1
+
+var PublishDataTransformationProfileResponse = &sLWEO
+var PublishDataTransformationProfileResponse_ProfileId = &sWdVr
+var PublishDataTransformationProfileResponse_Version = &sCMie
+var PublishDataTransformationProfileResponse_SourceFormat = &sS2em
+var PublishDataTransformationProfileResponse_TargetFormat = &sNWZC
+var PublishDataTransformationProfileResponse_ProfileName = &srj7E
+var PublishDataTransformationProfileResponse_LastUpdatedAt = &snhyC
+
+var RestoreFHIRDatastoreRequest = &sbn6V
+var RestoreFHIRDatastoreRequest_SourceDatastoreId = &sK8jj
+var RestoreFHIRDatastoreRequest_RestoreConfiguration = &sHZ7D
+var RestoreFHIRDatastoreRequest_DatastoreName = &sNWRI
+var RestoreFHIRDatastoreRequest_SseConfiguration = &s0wbE
+var RestoreFHIRDatastoreRequest_ClientToken = &sTOSE
+var RestoreFHIRDatastoreRequest_Tags = &slXnu
+var RestoreFHIRDatastoreRequest_IdentityProviderConfiguration = &sJWJB
+var RestoreFHIRDatastoreRequest_AnalyticsConfiguration = &sBst2
+var RestoreFHIRDatastoreRequest_NlpConfiguration = &s9YtM
+var RestoreFHIRDatastoreRequest_ProfileConfiguration = &sOZDv
+
+var RestoreFHIRDatastoreResponse = &sfgoe
+var RestoreFHIRDatastoreResponse_DatastoreId = &saiPj
+var RestoreFHIRDatastoreResponse_DatastoreArn = &suDFr
+var RestoreFHIRDatastoreResponse_DatastoreStatus = &sSQYp
+var RestoreFHIRDatastoreResponse_DatastoreEndpoint = &s7Usy
+
+var StartDataTransformationJobRequest = &snAtu
+var StartDataTransformationJobRequest_InputDataConfig = &se1M5
+var StartDataTransformationJobRequest_OutputDataConfig = &sgVHC
+var StartDataTransformationJobRequest_DataAccessRoleArn = &sXxXD
+var StartDataTransformationJobRequest_ClientToken = &sdT69
+var StartDataTransformationJobRequest_JobName = &sZs3P
+var StartDataTransformationJobRequest_ProfileId = &sFBLS
+var StartDataTransformationJobRequest_DriftDetectionEnabled = &syjov
+var StartDataTransformationJobRequest_ProvenanceEnabled = &sGLLZ
+
+var StartDataTransformationJobResponse = &seOsR
+var StartDataTransformationJobResponse_JobId = &sN2V3
+var StartDataTransformationJobResponse_JobStatus = &sroUO
+
+var StartFHIRExportJobRequest = &sNAxI
+var StartFHIRExportJobRequest_JobName = &s5H2T
+var StartFHIRExportJobRequest_OutputDataConfig = &szvlo
+var StartFHIRExportJobRequest_DatastoreId = &sxlaX
+var StartFHIRExportJobRequest_DataAccessRoleArn = &sT7Pn
+var StartFHIRExportJobRequest_ClientToken = &sy92H
+
+var StartFHIRExportJobResponse = &sTjap
+var StartFHIRExportJobResponse_JobId = &sYhuc
+var StartFHIRExportJobResponse_JobStatus = &sNOG0
+var StartFHIRExportJobResponse_DatastoreId = &syRmF
+
+var StartFHIRImportJobRequest = &sGJyX
+var StartFHIRImportJobRequest_JobName = &saYnu
+var StartFHIRImportJobRequest_InputDataConfig = &ssW3w
+var StartFHIRImportJobRequest_JobOutputDataConfig = &sq7wO
+var StartFHIRImportJobRequest_DatastoreId = &sbqlL
+var StartFHIRImportJobRequest_DataAccessRoleArn = &sGwBT
+var StartFHIRImportJobRequest_ClientToken = &swALK
+var StartFHIRImportJobRequest_ValidationLevel = &soBiE
+var StartFHIRImportJobRequest_ProfileId = &sFmUg
+var StartFHIRImportJobRequest_InputFormat = &s5ahV
+var StartFHIRImportJobRequest_DriftDetectionEnabled = &ss6NM
+var StartFHIRImportJobRequest_ProvenanceEnabled = &sADKH
+
+var StartFHIRImportJobResponse = &sBDLm
+var StartFHIRImportJobResponse_JobId = &sqBuS
+var StartFHIRImportJobResponse_JobStatus = &sT70z
+var StartFHIRImportJobResponse_DatastoreId = &sPaCj
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateDataTransformationProfileRequest = &s924h
+var UpdateDataTransformationProfileRequest_ProfileId = &seQDc
+var UpdateDataTransformationProfileRequest_ProfileMapping = &sOVvE
+var UpdateDataTransformationProfileRequest_ChangeDescription = &s4Q7e
+
+var UpdateDataTransformationProfileResponse = &sOykC
+var UpdateDataTransformationProfileResponse_ProfileId = &sO7X3
+var UpdateDataTransformationProfileResponse_SourceFormat = &sJyhl
+var UpdateDataTransformationProfileResponse_TargetFormat = &sOIPq
+var UpdateDataTransformationProfileResponse_ProfileName = &sM623
+var UpdateDataTransformationProfileResponse_LastUpdatedAt = &seGU9
+
+var UpdateFHIRDatastoreRequest = &sMxkN
+var UpdateFHIRDatastoreRequest_DatastoreId = &sVxX7
+var UpdateFHIRDatastoreRequest_DatastoreName = &sySf9
+var UpdateFHIRDatastoreRequest_AnalyticsConfiguration = &sDeXq
+var UpdateFHIRDatastoreRequest_NlpConfiguration = &s5HGG
+var UpdateFHIRDatastoreRequest_ProfileConfiguration = &soKfs
+var UpdateFHIRDatastoreRequest_IdentityProviderConfiguration = &sa2vG
+var UpdateFHIRDatastoreRequest_BackupConfiguration = &ssmvk
+
+var UpdateFHIRDatastoreResponse = &scle0
+var UpdateFHIRDatastoreResponse_DatastoreProperties = &sGtCs
+
+var UpdateProfileWithAgentRequest = &syy65
+var UpdateProfileWithAgentRequest_ProfileId = &s6p09
+var UpdateProfileWithAgentRequest_InputMessage = &s4dLN
+var UpdateProfileWithAgentRequest_ConversationId = &svI8I
+
+var UpdateProfileWithAgentResponse = &sY7XW
+var UpdateProfileWithAgentResponse_AgentResponse = &sTV0e
+
+var HealthLake = &smithy.ServiceSchema{Schema: &sos4K, Version: "2017-07-01"}

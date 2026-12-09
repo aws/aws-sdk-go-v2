@@ -7,602 +7,537 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eDeleteReportDefinition                              smithy.SchemaExtensions
-	eDescribeReportDefinitions                           smithy.SchemaExtensions
-	eListTagsForResource                                 smithy.SchemaExtensions
-	eModifyReportDefinition                              smithy.SchemaExtensions
-	ePutReportDefinition                                 smithy.SchemaExtensions
-	eTagResource                                         smithy.SchemaExtensions
-	eUntagResource                                       smithy.SchemaExtensions
-	e_AWSOrigamiServiceGatewayService                    smithy.SchemaExtensions
-	eAdditionalArtifact                                  smithy.SchemaExtensions
-	eAdditionalArtifact_REDSHIFT                         smithy.SchemaExtensions
-	eAdditionalArtifact_QUICKSIGHT                       smithy.SchemaExtensions
-	eAdditionalArtifact_ATHENA                           smithy.SchemaExtensions
-	e_AdditionalArtifactList                             smithy.SchemaExtensions
-	e_AdditionalArtifactList_member                      smithy.SchemaExtensions
-	eAWSRegion                                           smithy.SchemaExtensions
-	eAWSRegion_CAPE_TOWN                                 smithy.SchemaExtensions
-	eAWSRegion_HONG_KONG                                 smithy.SchemaExtensions
-	eAWSRegion_MUMBAI                                    smithy.SchemaExtensions
-	eAWSRegion_HYDERABAD                                 smithy.SchemaExtensions
-	eAWSRegion_SINGAPORE                                 smithy.SchemaExtensions
-	eAWSRegion_SYDNEY                                    smithy.SchemaExtensions
-	eAWSRegion_JAKARTA                                   smithy.SchemaExtensions
-	eAWSRegion_TOKYO                                     smithy.SchemaExtensions
-	eAWSRegion_SEOUL                                     smithy.SchemaExtensions
-	eAWSRegion_OSAKA                                     smithy.SchemaExtensions
-	eAWSRegion_CANADA_CENTRAL                            smithy.SchemaExtensions
-	eAWSRegion_FRANKFURT                                 smithy.SchemaExtensions
-	eAWSRegion_ZURICH                                    smithy.SchemaExtensions
-	eAWSRegion_IRELAND                                   smithy.SchemaExtensions
-	eAWSRegion_LONDON                                    smithy.SchemaExtensions
-	eAWSRegion_PARIS                                     smithy.SchemaExtensions
-	eAWSRegion_STOCKHOLM                                 smithy.SchemaExtensions
-	eAWSRegion_MILANO                                    smithy.SchemaExtensions
-	eAWSRegion_SPAIN                                     smithy.SchemaExtensions
-	eAWSRegion_UAE                                       smithy.SchemaExtensions
-	eAWSRegion_BAHRAIN                                   smithy.SchemaExtensions
-	eAWSRegion_SAO_PAULO                                 smithy.SchemaExtensions
-	eAWSRegion_US_STANDARD                               smithy.SchemaExtensions
-	eAWSRegion_OHIO                                      smithy.SchemaExtensions
-	eAWSRegion_NORTHERN_CALIFORNIA                       smithy.SchemaExtensions
-	eAWSRegion_OREGON                                    smithy.SchemaExtensions
-	eAWSRegion_BEIJING                                   smithy.SchemaExtensions
-	eAWSRegion_NINGXIA                                   smithy.SchemaExtensions
-	e_BillingViewArn                                     smithy.SchemaExtensions
-	eCompressionFormat                                   smithy.SchemaExtensions
-	eCompressionFormat_ZIP                               smithy.SchemaExtensions
-	eCompressionFormat_GZIP                              smithy.SchemaExtensions
-	eCompressionFormat_Parquet                           smithy.SchemaExtensions
-	e_DeleteResponseMessage                              smithy.SchemaExtensions
-	eDuplicateReportNameException                        smithy.SchemaExtensions
-	eDuplicateReportNameException_Message                smithy.SchemaExtensions
-	e_ErrorMessage                                       smithy.SchemaExtensions
-	e_GenericString                                      smithy.SchemaExtensions
-	eInternalErrorException                              smithy.SchemaExtensions
-	eInternalErrorException_Message                      smithy.SchemaExtensions
-	e_LastDelivery                                       smithy.SchemaExtensions
-	eLastStatus                                          smithy.SchemaExtensions
-	eLastStatus_SUCCESS                                  smithy.SchemaExtensions
-	eLastStatus_ERROR_PERMISSIONS                        smithy.SchemaExtensions
-	eLastStatus_ERROR_NO_BUCKET                          smithy.SchemaExtensions
-	e_MaxResults                                         smithy.SchemaExtensions
-	e_RefreshClosedReports                               smithy.SchemaExtensions
-	eReportDefinition                                    smithy.SchemaExtensions
-	eReportDefinition_ReportName                         smithy.SchemaExtensions
-	eReportDefinition_TimeUnit                           smithy.SchemaExtensions
-	eReportDefinition_Format                             smithy.SchemaExtensions
-	eReportDefinition_Compression                        smithy.SchemaExtensions
-	eReportDefinition_AdditionalSchemaElements           smithy.SchemaExtensions
-	eReportDefinition_S3Bucket                           smithy.SchemaExtensions
-	eReportDefinition_S3Prefix                           smithy.SchemaExtensions
-	eReportDefinition_S3Region                           smithy.SchemaExtensions
-	eReportDefinition_AdditionalArtifacts                smithy.SchemaExtensions
-	eReportDefinition_RefreshClosedReports               smithy.SchemaExtensions
-	eReportDefinition_ReportVersioning                   smithy.SchemaExtensions
-	eReportDefinition_BillingViewArn                     smithy.SchemaExtensions
-	eReportDefinition_ReportStatus                       smithy.SchemaExtensions
-	e_ReportDefinitionList                               smithy.SchemaExtensions
-	e_ReportDefinitionList_member                        smithy.SchemaExtensions
-	eReportFormat                                        smithy.SchemaExtensions
-	eReportFormat_CSV                                    smithy.SchemaExtensions
-	eReportFormat_Parquet                                smithy.SchemaExtensions
-	eReportLimitReachedException                         smithy.SchemaExtensions
-	eReportLimitReachedException_Message                 smithy.SchemaExtensions
-	e_ReportName                                         smithy.SchemaExtensions
-	eReportStatus                                        smithy.SchemaExtensions
-	eReportStatus_lastDelivery                           smithy.SchemaExtensions
-	eReportStatus_lastStatus                             smithy.SchemaExtensions
-	eReportVersioning                                    smithy.SchemaExtensions
-	eReportVersioning_CREATE_NEW_REPORT                  smithy.SchemaExtensions
-	eReportVersioning_OVERWRITE_REPORT                   smithy.SchemaExtensions
-	eResourceNotFoundException                           smithy.SchemaExtensions
-	eResourceNotFoundException_Message                   smithy.SchemaExtensions
-	e_S3Bucket                                           smithy.SchemaExtensions
-	e_S3Prefix                                           smithy.SchemaExtensions
-	eSchemaElement                                       smithy.SchemaExtensions
-	eSchemaElement_RESOURCES                             smithy.SchemaExtensions
-	eSchemaElement_SPLIT_COST_ALLOCATION_DATA            smithy.SchemaExtensions
-	eSchemaElement_MANUAL_DISCOUNT_COMPATIBILITY         smithy.SchemaExtensions
-	e_SchemaElementList                                  smithy.SchemaExtensions
-	e_SchemaElementList_member                           smithy.SchemaExtensions
-	eTag                                                 smithy.SchemaExtensions
-	eTag_Key                                             smithy.SchemaExtensions
-	eTag_Value                                           smithy.SchemaExtensions
-	e_TagKey                                             smithy.SchemaExtensions
-	e_TagKeyList                                         smithy.SchemaExtensions
-	e_TagKeyList_member                                  smithy.SchemaExtensions
-	e_TagList                                            smithy.SchemaExtensions
-	e_TagList_member                                     smithy.SchemaExtensions
-	e_TagValue                                           smithy.SchemaExtensions
-	eTimeUnit                                            smithy.SchemaExtensions
-	eTimeUnit_HOURLY                                     smithy.SchemaExtensions
-	eTimeUnit_DAILY                                      smithy.SchemaExtensions
-	eTimeUnit_MONTHLY                                    smithy.SchemaExtensions
-	eValidationException                                 smithy.SchemaExtensions
-	eValidationException_Message                         smithy.SchemaExtensions
-	eDeleteReportDefinitionRequest                       smithy.SchemaExtensions
-	eDeleteReportDefinitionRequest_ReportName            smithy.SchemaExtensions
-	eDeleteReportDefinitionResponse                      smithy.SchemaExtensions
-	eDeleteReportDefinitionResponse_ResponseMessage      smithy.SchemaExtensions
-	eDescribeReportDefinitionsRequest                    smithy.SchemaExtensions
-	eDescribeReportDefinitionsRequest_MaxResults         smithy.SchemaExtensions
-	eDescribeReportDefinitionsRequest_NextToken          smithy.SchemaExtensions
-	eDescribeReportDefinitionsResponse                   smithy.SchemaExtensions
-	eDescribeReportDefinitionsResponse_ReportDefinitions smithy.SchemaExtensions
-	eDescribeReportDefinitionsResponse_NextToken         smithy.SchemaExtensions
-	eListTagsForResourceRequest                          smithy.SchemaExtensions
-	eListTagsForResourceRequest_ReportName               smithy.SchemaExtensions
-	eListTagsForResourceResponse                         smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                    smithy.SchemaExtensions
-	eModifyReportDefinitionRequest                       smithy.SchemaExtensions
-	eModifyReportDefinitionRequest_ReportName            smithy.SchemaExtensions
-	eModifyReportDefinitionRequest_ReportDefinition      smithy.SchemaExtensions
-	eModifyReportDefinitionResponse                      smithy.SchemaExtensions
-	ePutReportDefinitionRequest                          smithy.SchemaExtensions
-	ePutReportDefinitionRequest_ReportDefinition         smithy.SchemaExtensions
-	ePutReportDefinitionRequest_Tags                     smithy.SchemaExtensions
-	ePutReportDefinitionResponse                         smithy.SchemaExtensions
-	eTagResourceRequest                                  smithy.SchemaExtensions
-	eTagResourceRequest_ReportName                       smithy.SchemaExtensions
-	eTagResourceRequest_Tags                             smithy.SchemaExtensions
-	eTagResourceResponse                                 smithy.SchemaExtensions
-	eUntagResourceRequest                                smithy.SchemaExtensions
-	eUntagResourceRequest_ReportName                     smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                        smithy.SchemaExtensions
-	eUntagResourceResponse                               smithy.SchemaExtensions
+const ns = "com.amazonaws.costandusagereportservice"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iDeleteReportDefinition            = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "DeleteReportDefinition"}
-	iDescribeReportDefinitions         = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "DescribeReportDefinitions"}
-	iListTagsForResource               = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ListTagsForResource"}
-	iModifyReportDefinition            = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ModifyReportDefinition"}
-	iPutReportDefinition               = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "PutReportDefinition"}
-	iTagResource                       = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "TagResource"}
-	iUntagResource                     = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "UntagResource"}
-	i_AWSOrigamiServiceGatewayService  = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "AWSOrigamiServiceGatewayService"}
-	iAdditionalArtifact                = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "AdditionalArtifact"}
-	i_AdditionalArtifactList           = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "AdditionalArtifactList"}
-	iAWSRegion                         = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "AWSRegion"}
-	i_BillingViewArn                   = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "BillingViewArn"}
-	iCompressionFormat                 = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "CompressionFormat"}
-	i_DeleteResponseMessage            = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "DeleteResponseMessage"}
-	iDuplicateReportNameException      = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "DuplicateReportNameException"}
-	i_ErrorMessage                     = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ErrorMessage"}
-	i_GenericString                    = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "GenericString"}
-	iInternalErrorException            = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "InternalErrorException"}
-	i_LastDelivery                     = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "LastDelivery"}
-	iLastStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "LastStatus"}
-	i_MaxResults                       = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "MaxResults"}
-	i_RefreshClosedReports             = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "RefreshClosedReports"}
-	iReportDefinition                  = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ReportDefinition"}
-	i_ReportDefinitionList             = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ReportDefinitionList"}
-	iReportFormat                      = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ReportFormat"}
-	iReportLimitReachedException       = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ReportLimitReachedException"}
-	i_ReportName                       = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ReportName"}
-	iReportStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ReportStatus"}
-	iReportVersioning                  = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ReportVersioning"}
-	iResourceNotFoundException         = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ResourceNotFoundException"}
-	i_S3Bucket                         = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "S3Bucket"}
-	i_S3Prefix                         = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "S3Prefix"}
-	iSchemaElement                     = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "SchemaElement"}
-	i_SchemaElementList                = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "SchemaElementList"}
-	iTag                               = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "Tag"}
-	i_TagKey                           = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "TagKey"}
-	i_TagKeyList                       = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "TagKeyList"}
-	i_TagList                          = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "TagList"}
-	i_TagValue                         = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "TagValue"}
-	iTimeUnit                          = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "TimeUnit"}
-	iValidationException               = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ValidationException"}
-	iDeleteReportDefinitionRequest     = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "DeleteReportDefinitionRequest"}
-	iDeleteReportDefinitionResponse    = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "DeleteReportDefinitionResponse"}
-	iDescribeReportDefinitionsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "DescribeReportDefinitionsRequest"}
-	iDescribeReportDefinitionsResponse = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "DescribeReportDefinitionsResponse"}
-	iListTagsForResourceRequest        = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse       = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ListTagsForResourceResponse"}
-	iModifyReportDefinitionRequest     = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ModifyReportDefinitionRequest"}
-	iModifyReportDefinitionResponse    = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "ModifyReportDefinitionResponse"}
-	iPutReportDefinitionRequest        = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "PutReportDefinitionRequest"}
-	iPutReportDefinitionResponse       = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "PutReportDefinitionResponse"}
-	iTagResourceRequest                = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "TagResourceRequest"}
-	iTagResourceResponse               = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "TagResourceResponse"}
-	iUntagResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "UntagResourceRequest"}
-	iUntagResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.costandusagereportservice", Name: "UntagResourceResponse"}
-	pUnit                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAdditionalArtifact = smithy.SchemaMembers{List: []*smithy.Schema{&sAdditionalArtifact_REDSHIFT, &sAdditionalArtifact_QUICKSIGHT, &sAdditionalArtifact_ATHENA}}
-var m_AdditionalArtifactList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdditionalArtifactList_member}}
-var mAWSRegion = smithy.SchemaMembers{List: []*smithy.Schema{&sAWSRegion_CAPE_TOWN, &sAWSRegion_HONG_KONG, &sAWSRegion_MUMBAI, &sAWSRegion_HYDERABAD, &sAWSRegion_SINGAPORE, &sAWSRegion_SYDNEY, &sAWSRegion_JAKARTA, &sAWSRegion_TOKYO, &sAWSRegion_SEOUL, &sAWSRegion_OSAKA, &sAWSRegion_CANADA_CENTRAL, &sAWSRegion_FRANKFURT, &sAWSRegion_ZURICH, &sAWSRegion_IRELAND, &sAWSRegion_LONDON, &sAWSRegion_PARIS, &sAWSRegion_STOCKHOLM, &sAWSRegion_MILANO, &sAWSRegion_SPAIN, &sAWSRegion_UAE, &sAWSRegion_BAHRAIN, &sAWSRegion_SAO_PAULO, &sAWSRegion_US_STANDARD, &sAWSRegion_OHIO, &sAWSRegion_NORTHERN_CALIFORNIA, &sAWSRegion_OREGON, &sAWSRegion_BEIJING, &sAWSRegion_NINGXIA}, Hash: &hAWSRegion}
-var mCompressionFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sCompressionFormat_ZIP, &sCompressionFormat_GZIP, &sCompressionFormat_Parquet}}
-var mDuplicateReportNameException = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicateReportNameException_Message}}
-var mInternalErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalErrorException_Message}}
-var mLastStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sLastStatus_SUCCESS, &sLastStatus_ERROR_PERMISSIONS, &sLastStatus_ERROR_NO_BUCKET}}
-var mReportDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sReportDefinition_ReportName, &sReportDefinition_TimeUnit, &sReportDefinition_Format, &sReportDefinition_Compression, &sReportDefinition_AdditionalSchemaElements, &sReportDefinition_S3Bucket, &sReportDefinition_S3Prefix, &sReportDefinition_S3Region, &sReportDefinition_AdditionalArtifacts, &sReportDefinition_RefreshClosedReports, &sReportDefinition_ReportVersioning, &sReportDefinition_BillingViewArn, &sReportDefinition_ReportStatus}, Hash: &hReportDefinition}
-var m_ReportDefinitionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReportDefinitionList_member}}
-var mReportFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sReportFormat_CSV, &sReportFormat_Parquet}}
-var mReportLimitReachedException = smithy.SchemaMembers{List: []*smithy.Schema{&sReportLimitReachedException_Message}}
-var mReportStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sReportStatus_lastDelivery, &sReportStatus_lastStatus}}
-var mReportVersioning = smithy.SchemaMembers{List: []*smithy.Schema{&sReportVersioning_CREATE_NEW_REPORT, &sReportVersioning_OVERWRITE_REPORT}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mSchemaElement = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaElement_RESOURCES, &sSchemaElement_SPLIT_COST_ALLOCATION_DATA, &sSchemaElement_MANUAL_DISCOUNT_COMPATIBILITY}}
-var m_SchemaElementList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SchemaElementList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTimeUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeUnit_HOURLY, &sTimeUnit_DAILY, &sTimeUnit_MONTHLY}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mDeleteReportDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteReportDefinitionRequest_ReportName}}
-var mDeleteReportDefinitionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteReportDefinitionResponse_ResponseMessage}}
-var mDescribeReportDefinitionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeReportDefinitionsRequest_MaxResults, &sDescribeReportDefinitionsRequest_NextToken}}
-var mDescribeReportDefinitionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeReportDefinitionsResponse_ReportDefinitions, &sDescribeReportDefinitionsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ReportName}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mModifyReportDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sModifyReportDefinitionRequest_ReportName, &sModifyReportDefinitionRequest_ReportDefinition}}
-var mPutReportDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutReportDefinitionRequest_ReportDefinition, &sPutReportDefinitionRequest_Tags}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ReportName, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ReportName, &sUntagResourceRequest_TagKeys}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hAWSRegion = smithy.MemberHash{Seed: 3349, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var egryn,
+	eVoEt,
+	eM9Sf,
+	e5ofu,
+	eBbef,
+	eTF9d,
+	edZFM,
+	eGql5,
+	eDxym, e1KPe, e02cT, eGkcs,
+	eEqlG, ernuQ,
+	ejUBu, eDuK3, e6kCT, ex2pL, evBc3, eG5LN, ePbrW, eZ8Eu, eErwN, eERze, e0ybb, eTy4K, e2kaN, eLgLW, ebi6A, e8vOL, eACoK, ed8jN, embCN, ebxds, ehKKD, eTWsK, e4YLQ, efCDB, eF15y, enzXv, epfO6, eBCct, ec2y1,
+	eyscH,
+	enaQe, eY0WQ, eQZI4, eYpZb,
+	eUDyb,
+	eoL3N, ej2tu,
+	euPT3,
+	eLQh6,
+	eTIPd, e0o43,
+	eBk1C,
+	epuJS, eZ980, eJybP, eNaAI,
+	eXYwW,
+	eO4yZ,
+	eiUvz, eI8Ec, e81Oh, eDmdY, edZFO, e2vhz, eAHOr, eLzQl, ePDZA, eN7P7, eYJq4, evVUe, e5ORX, eF0XO,
+	e0O2m, ezUr4,
+	eqrmj, enw8c, evy86,
+	ewygE, ezJC8,
+	enepE,
+	euGTc, eDlvC, eZuiq,
+	eLng6, eOd0Z, ele82,
+	evunP, eYgrR,
+	eQbiU,
+	eHwmy,
+	edKHf, ekG2h, emQqR, eH8rk,
+	eQ4g9, eOwQs,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eCt3N, eI5Dj, eU7w7, eIbis,
+	eOfYK, ed9Ix,
+	eTsjD, eA27g,
+	ebBUM, eNMBI,
+	eJci1, exK1m, eH907,
+	epHOV, eCG1f, epQTY,
+	ehTxW, ez8tb,
+	eafXZ, eXaSM,
+	ejuwE, eIfFL, e8pLe,
+	e9nzM,
+	eTFRd, ekL8J, eCKKl,
+	eXNqx,
+	eHpCO, epb94, eeLaW,
+	euaLD,
+	eHL0K, e2J61, eK3Vp,
+	eR4oi smithy.SchemaExtensions
+
+var igryn = n("DeleteReportDefinition")
+var iVoEt = n("DescribeReportDefinitions")
+var iM9Sf = n("ListTagsForResource")
+var i5ofu = n("ModifyReportDefinition")
+var iBbef = n("PutReportDefinition")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iGql5 = n("AWSOrigamiServiceGatewayService")
+var iDxym = n("AdditionalArtifact")
+var iEqlG = n("AdditionalArtifactList")
+var ijUBu = n("AWSRegion")
+var iyscH = n("BillingViewArn")
+var inaQe = n("CompressionFormat")
+var iUDyb = n("DeleteResponseMessage")
+var ioL3N = n("DuplicateReportNameException")
+var iuPT3 = n("ErrorMessage")
+var iLQh6 = n("GenericString")
+var iTIPd = n("InternalErrorException")
+var iBk1C = n("LastDelivery")
+var ipuJS = n("LastStatus")
+var iXYwW = n("MaxResults")
+var iO4yZ = n("RefreshClosedReports")
+var iiUvz = n("ReportDefinition")
+var i0O2m = n("ReportDefinitionList")
+var iqrmj = n("ReportFormat")
+var iwygE = n("ReportLimitReachedException")
+var inepE = n("ReportName")
+var iuGTc = n("ReportStatus")
+var iLng6 = n("ReportVersioning")
+var ivunP = n("ResourceNotFoundException")
+var iQbiU = n("S3Bucket")
+var iHwmy = n("S3Prefix")
+var idKHf = n("SchemaElement")
+var iQ4g9 = n("SchemaElementList")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iCt3N = n("TimeUnit")
+var iOfYK = n("ValidationException")
+var iTsjD = n("DeleteReportDefinitionRequest")
+var ibBUM = n("DeleteReportDefinitionResponse")
+var iJci1 = n("DescribeReportDefinitionsRequest")
+var ipHOV = n("DescribeReportDefinitionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var ijuwE = n("ModifyReportDefinitionRequest")
+var i9nzM = n("ModifyReportDefinitionResponse")
+var iTFRd = n("PutReportDefinitionRequest")
+var iXNqx = n("PutReportDefinitionResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+
+var mDxym = l(&s1KPe, &s02cT, &sGkcs)
+var mEqlG = l(&srnuQ)
+var mjUBu = lh(&hjUBu, &sDuK3, &s6kCT, &sx2pL, &svBc3, &sG5LN, &sPbrW, &sZ8Eu, &sErwN, &sERze, &s0ybb, &sTy4K, &s2kaN, &sLgLW, &sbi6A, &s8vOL, &sACoK, &sd8jN, &smbCN, &sbxds, &shKKD, &sTWsK, &s4YLQ, &sfCDB, &sF15y, &snzXv, &spfO6, &sBCct, &sc2y1)
+var mnaQe = l(&sY0WQ, &sQZI4, &sYpZb)
+var moL3N = l(&sj2tu)
+var mTIPd = l(&s0o43)
+var mpuJS = l(&sZ980, &sJybP, &sNaAI)
+var miUvz = lh(&hiUvz, &sI8Ec, &s81Oh, &sDmdY, &sdZFO, &s2vhz, &sAHOr, &sLzQl, &sPDZA, &sN7P7, &sYJq4, &svVUe, &s5ORX, &sF0XO)
+var m0O2m = l(&szUr4)
+var mqrmj = l(&snw8c, &svy86)
+var mwygE = l(&szJC8)
+var muGTc = l(&sDlvC, &sZuiq)
+var mLng6 = l(&sOd0Z, &sle82)
+var mvunP = l(&sYgrR)
+var mdKHf = l(&skG2h, &smQqR, &sH8rk)
+var mQ4g9 = l(&sOwQs)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mCt3N = l(&sI5Dj, &sU7w7, &sIbis)
+var mOfYK = l(&sd9Ix)
+var mTsjD = l(&sA27g)
+var mbBUM = l(&sNMBI)
+var mJci1 = l(&sxK1m, &sH907)
+var mpHOV = l(&sCG1f, &spQTY)
+var mhTxW = l(&sz8tb)
+var mafXZ = l(&sXaSM)
+var mjuwE = l(&sIfFL, &s8pLe)
+var mTFRd = l(&skL8J, &sCKKl)
+var mHpCO = l(&spb94, &seLaW)
+var mHL0K = l(&s2J61, &sK3Vp)
+
+var hjUBu = smithy.MemberHash{Seed: 3349, Slots: []uint16{
 	11, 0, 2, 10, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0,
 	0, 8, 16, 9, 12, 0, 0, 0, 28, 13, 0, 0, 1, 21, 7, 14, 22, 0, 6, 18, 0, 0, 0, 0,
 	23, 0, 26, 27, 0, 3, 0, 20, 4, 24, 0, 15, 25, 19, 0, 0,
 }}
-var hReportDefinition = smithy.MemberHash{Seed: 22, Slots: []uint16{
+var hiUvz = smithy.MemberHash{Seed: 22, Slots: []uint16{
 	1, 5, 0, 0, 9, 0, 0, 0, 0, 2, 7, 0, 13, 0, 0, 0, 11, 0, 0, 6, 3, 4, 10, 0,
 	0, 8, 0, 0, 0, 12, 0, 0,
 }}
 
-var sDeleteReportDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReportDefinition, Type: smithy.ShapeTypeOperation, Ext: &eDeleteReportDefinition})
-var sDescribeReportDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeReportDefinitions, Type: smithy.ShapeTypeOperation, Ext: &eDescribeReportDefinitions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sModifyReportDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModifyReportDefinition, Type: smithy.ShapeTypeOperation, Ext: &eModifyReportDefinition})
-var sPutReportDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutReportDefinition, Type: smithy.ShapeTypeOperation, Ext: &ePutReportDefinition})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_AWSOrigamiServiceGatewayService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSOrigamiServiceGatewayService, Type: smithy.ShapeTypeService, Ext: &e_AWSOrigamiServiceGatewayService})
-var sAdditionalArtifact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdditionalArtifact, Members: &mAdditionalArtifact, Type: smithy.ShapeTypeEnum, Ext: &eAdditionalArtifact})
-var sAdditionalArtifact_REDSHIFT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REDSHIFT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalArtifact_REDSHIFT})
-var sAdditionalArtifact_QUICKSIGHT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUICKSIGHT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalArtifact_QUICKSIGHT})
-var sAdditionalArtifact_ATHENA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ATHENA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalArtifact_ATHENA})
-var s_AdditionalArtifactList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdditionalArtifactList, Members: &m_AdditionalArtifactList, Type: smithy.ShapeTypeList, Ext: &e_AdditionalArtifactList})
-var s_AdditionalArtifactList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAdditionalArtifact, Members: &mAdditionalArtifact, Type: smithy.ShapeTypeEnum, Ext: &e_AdditionalArtifactList_member})
-var sAWSRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAWSRegion, Members: &mAWSRegion, Type: smithy.ShapeTypeEnum, Ext: &eAWSRegion})
-var sAWSRegion_CAPE_TOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAPE_TOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_CAPE_TOWN})
-var sAWSRegion_HONG_KONG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HONG_KONG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_HONG_KONG})
-var sAWSRegion_MUMBAI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MUMBAI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_MUMBAI})
-var sAWSRegion_HYDERABAD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HYDERABAD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_HYDERABAD})
-var sAWSRegion_SINGAPORE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGAPORE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_SINGAPORE})
-var sAWSRegion_SYDNEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYDNEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_SYDNEY})
-var sAWSRegion_JAKARTA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JAKARTA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_JAKARTA})
-var sAWSRegion_TOKYO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOKYO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_TOKYO})
-var sAWSRegion_SEOUL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEOUL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_SEOUL})
-var sAWSRegion_OSAKA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OSAKA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_OSAKA})
-var sAWSRegion_CANADA_CENTRAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANADA_CENTRAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_CANADA_CENTRAL})
-var sAWSRegion_FRANKFURT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FRANKFURT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_FRANKFURT})
-var sAWSRegion_ZURICH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZURICH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_ZURICH})
-var sAWSRegion_IRELAND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IRELAND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_IRELAND})
-var sAWSRegion_LONDON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LONDON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_LONDON})
-var sAWSRegion_PARIS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARIS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_PARIS})
-var sAWSRegion_STOCKHOLM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOCKHOLM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_STOCKHOLM})
-var sAWSRegion_MILANO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MILANO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_MILANO})
-var sAWSRegion_SPAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_SPAIN})
-var sAWSRegion_UAE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UAE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_UAE})
-var sAWSRegion_BAHRAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BAHRAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_BAHRAIN})
-var sAWSRegion_SAO_PAULO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAO_PAULO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_SAO_PAULO})
-var sAWSRegion_US_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_US_STANDARD})
-var sAWSRegion_OHIO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OHIO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_OHIO})
-var sAWSRegion_NORTHERN_CALIFORNIA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NORTHERN_CALIFORNIA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_NORTHERN_CALIFORNIA})
-var sAWSRegion_OREGON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OREGON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_OREGON})
-var sAWSRegion_BEIJING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BEIJING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_BEIJING})
-var sAWSRegion_NINGXIA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NINGXIA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAWSRegion_NINGXIA})
-var s_BillingViewArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BillingViewArn, Type: smithy.ShapeTypeString, Ext: &e_BillingViewArn})
-var sCompressionFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompressionFormat, Members: &mCompressionFormat, Type: smithy.ShapeTypeEnum, Ext: &eCompressionFormat})
-var sCompressionFormat_ZIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompressionFormat_ZIP})
-var sCompressionFormat_GZIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GZIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompressionFormat_GZIP})
-var sCompressionFormat_Parquet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parquet", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompressionFormat_Parquet})
-var s_DeleteResponseMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeleteResponseMessage, Type: smithy.ShapeTypeString, Ext: &e_DeleteResponseMessage})
-var sDuplicateReportNameException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicateReportNameException, Members: &mDuplicateReportNameException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eDuplicateReportNameException})
-var sDuplicateReportNameException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDuplicateReportNameException_Message})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_GenericString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &e_GenericString})
-var sInternalErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalErrorException, Members: &mInternalErrorException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInternalErrorException})
-var sInternalErrorException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalErrorException_Message})
-var s_LastDelivery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastDelivery, Type: smithy.ShapeTypeString, Ext: &e_LastDelivery})
-var sLastStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLastStatus, Members: &mLastStatus, Type: smithy.ShapeTypeEnum, Ext: &eLastStatus})
-var sLastStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLastStatus_SUCCESS})
-var sLastStatus_ERROR_PERMISSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR_PERMISSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLastStatus_ERROR_PERMISSIONS})
-var sLastStatus_ERROR_NO_BUCKET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR_NO_BUCKET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLastStatus_ERROR_NO_BUCKET})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_RefreshClosedReports = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RefreshClosedReports, Type: smithy.ShapeTypeBoolean, Ext: &e_RefreshClosedReports})
-var sReportDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportDefinition, Members: &mReportDefinition, Type: smithy.ShapeTypeStructure, Ext: &eReportDefinition})
-var sReportDefinition_ReportName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportName", ID: &i_ReportName, Type: smithy.ShapeTypeString, Ext: &eReportDefinition_ReportName})
-var sReportDefinition_TimeUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeUnit", ID: &iTimeUnit, Members: &mTimeUnit, Type: smithy.ShapeTypeEnum, Ext: &eReportDefinition_TimeUnit})
-var sReportDefinition_Format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Format", ID: &iReportFormat, Members: &mReportFormat, Type: smithy.ShapeTypeEnum, Ext: &eReportDefinition_Format})
-var sReportDefinition_Compression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Compression", ID: &iCompressionFormat, Members: &mCompressionFormat, Type: smithy.ShapeTypeEnum, Ext: &eReportDefinition_Compression})
-var sReportDefinition_AdditionalSchemaElements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalSchemaElements", ID: &i_SchemaElementList, Members: &m_SchemaElementList, Type: smithy.ShapeTypeList, Ext: &eReportDefinition_AdditionalSchemaElements})
-var sReportDefinition_S3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Bucket", ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &eReportDefinition_S3Bucket})
-var sReportDefinition_S3Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Prefix", ID: &i_S3Prefix, Type: smithy.ShapeTypeString, Ext: &eReportDefinition_S3Prefix})
-var sReportDefinition_S3Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Region", ID: &iAWSRegion, Members: &mAWSRegion, Type: smithy.ShapeTypeEnum, Ext: &eReportDefinition_S3Region})
-var sReportDefinition_AdditionalArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalArtifacts", ID: &i_AdditionalArtifactList, Members: &m_AdditionalArtifactList, Type: smithy.ShapeTypeList, Ext: &eReportDefinition_AdditionalArtifacts})
-var sReportDefinition_RefreshClosedReports = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RefreshClosedReports", ID: &i_RefreshClosedReports, Type: smithy.ShapeTypeBoolean, Ext: &eReportDefinition_RefreshClosedReports})
-var sReportDefinition_ReportVersioning = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportVersioning", ID: &iReportVersioning, Members: &mReportVersioning, Type: smithy.ShapeTypeEnum, Ext: &eReportDefinition_ReportVersioning})
-var sReportDefinition_BillingViewArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BillingViewArn", ID: &i_BillingViewArn, Type: smithy.ShapeTypeString, Ext: &eReportDefinition_BillingViewArn})
-var sReportDefinition_ReportStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportStatus", ID: &iReportStatus, Members: &mReportStatus, Type: smithy.ShapeTypeStructure, Ext: &eReportDefinition_ReportStatus})
-var s_ReportDefinitionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportDefinitionList, Members: &m_ReportDefinitionList, Type: smithy.ShapeTypeList, Ext: &e_ReportDefinitionList})
-var s_ReportDefinitionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReportDefinition, Members: &mReportDefinition, Type: smithy.ShapeTypeStructure, Ext: &e_ReportDefinitionList_member})
-var sReportFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportFormat, Members: &mReportFormat, Type: smithy.ShapeTypeEnum, Ext: &eReportFormat})
-var sReportFormat_CSV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CSV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportFormat_CSV})
-var sReportFormat_Parquet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parquet", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportFormat_Parquet})
-var sReportLimitReachedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportLimitReachedException, Members: &mReportLimitReachedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eReportLimitReachedException})
-var sReportLimitReachedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eReportLimitReachedException_Message})
-var s_ReportName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportName, Type: smithy.ShapeTypeString, Ext: &e_ReportName})
-var sReportStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportStatus, Members: &mReportStatus, Type: smithy.ShapeTypeStructure, Ext: &eReportStatus})
-var sReportStatus_lastDelivery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDelivery", ID: &i_LastDelivery, Type: smithy.ShapeTypeString, Ext: &eReportStatus_lastDelivery})
-var sReportStatus_lastStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastStatus", ID: &iLastStatus, Members: &mLastStatus, Type: smithy.ShapeTypeEnum, Ext: &eReportStatus_lastStatus})
-var sReportVersioning = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportVersioning, Members: &mReportVersioning, Type: smithy.ShapeTypeEnum, Ext: &eReportVersioning})
-var sReportVersioning_CREATE_NEW_REPORT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_NEW_REPORT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportVersioning_CREATE_NEW_REPORT})
-var sReportVersioning_OVERWRITE_REPORT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OVERWRITE_REPORT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportVersioning_OVERWRITE_REPORT})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_S3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &e_S3Bucket})
-var s_S3Prefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Prefix, Type: smithy.ShapeTypeString, Ext: &e_S3Prefix})
-var sSchemaElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaElement, Members: &mSchemaElement, Type: smithy.ShapeTypeEnum, Ext: &eSchemaElement})
-var sSchemaElement_RESOURCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaElement_RESOURCES})
-var sSchemaElement_SPLIT_COST_ALLOCATION_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPLIT_COST_ALLOCATION_DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaElement_SPLIT_COST_ALLOCATION_DATA})
-var sSchemaElement_MANUAL_DISCOUNT_COMPATIBILITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANUAL_DISCOUNT_COMPATIBILITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaElement_MANUAL_DISCOUNT_COMPATIBILITY})
-var s_SchemaElementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaElementList, Members: &m_SchemaElementList, Type: smithy.ShapeTypeList, Ext: &e_SchemaElementList})
-var s_SchemaElementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSchemaElement, Members: &mSchemaElement, Type: smithy.ShapeTypeEnum, Ext: &e_SchemaElementList_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTimeUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeUnit, Members: &mTimeUnit, Type: smithy.ShapeTypeEnum, Ext: &eTimeUnit})
-var sTimeUnit_HOURLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOURLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeUnit_HOURLY})
-var sTimeUnit_DAILY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAILY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeUnit_DAILY})
-var sTimeUnit_MONTHLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeUnit_MONTHLY})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sDeleteReportDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReportDefinitionRequest, Members: &mDeleteReportDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteReportDefinitionRequest})
-var sDeleteReportDefinitionRequest_ReportName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportName", ID: &i_ReportName, Type: smithy.ShapeTypeString, Ext: &eDeleteReportDefinitionRequest_ReportName})
-var sDeleteReportDefinitionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReportDefinitionResponse, Members: &mDeleteReportDefinitionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteReportDefinitionResponse})
-var sDeleteReportDefinitionResponse_ResponseMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseMessage", ID: &i_DeleteResponseMessage, Type: smithy.ShapeTypeString, Ext: &eDeleteReportDefinitionResponse_ResponseMessage})
-var sDescribeReportDefinitionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeReportDefinitionsRequest, Members: &mDescribeReportDefinitionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeReportDefinitionsRequest})
-var sDescribeReportDefinitionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeReportDefinitionsRequest_MaxResults})
-var sDescribeReportDefinitionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &eDescribeReportDefinitionsRequest_NextToken})
-var sDescribeReportDefinitionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeReportDefinitionsResponse, Members: &mDescribeReportDefinitionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeReportDefinitionsResponse})
-var sDescribeReportDefinitionsResponse_ReportDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportDefinitions", ID: &i_ReportDefinitionList, Members: &m_ReportDefinitionList, Type: smithy.ShapeTypeList, Ext: &eDescribeReportDefinitionsResponse_ReportDefinitions})
-var sDescribeReportDefinitionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_GenericString, Type: smithy.ShapeTypeString, Ext: &eDescribeReportDefinitionsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ReportName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportName", ID: &i_ReportName, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ReportName})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sModifyReportDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModifyReportDefinitionRequest, Members: &mModifyReportDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eModifyReportDefinitionRequest})
-var sModifyReportDefinitionRequest_ReportName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportName", ID: &i_ReportName, Type: smithy.ShapeTypeString, Ext: &eModifyReportDefinitionRequest_ReportName})
-var sModifyReportDefinitionRequest_ReportDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportDefinition", ID: &iReportDefinition, Members: &mReportDefinition, Type: smithy.ShapeTypeStructure, Ext: &eModifyReportDefinitionRequest_ReportDefinition})
-var sModifyReportDefinitionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModifyReportDefinitionResponse, Type: smithy.ShapeTypeStructure, Ext: &eModifyReportDefinitionResponse})
-var sPutReportDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutReportDefinitionRequest, Members: &mPutReportDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutReportDefinitionRequest})
-var sPutReportDefinitionRequest_ReportDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportDefinition", ID: &iReportDefinition, Members: &mReportDefinition, Type: smithy.ShapeTypeStructure, Ext: &ePutReportDefinitionRequest_ReportDefinition})
-var sPutReportDefinitionRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &ePutReportDefinitionRequest_Tags})
-var sPutReportDefinitionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutReportDefinitionResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutReportDefinitionResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ReportName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportName", ID: &i_ReportName, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ReportName})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ReportName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportName", ID: &i_ReportName, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ReportName})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
+var sgryn = s(&igryn, nil, nil, kO, &egryn)
+var sVoEt = s(&iVoEt, nil, nil, kO, &eVoEt)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var s5ofu = s(&i5ofu, nil, nil, kO, &e5ofu)
+var sBbef = s(&iBbef, nil, nil, kO, &eBbef)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sGql5 = s(&iGql5, nil, nil, kV, &eGql5)
+var sDxym = s(&iDxym, &mDxym, nil, ke, &eDxym)
+var s1KPe = f("REDSHIFT", &pUnit, nil, nil, kT, &e1KPe)
+var s02cT = f("QUICKSIGHT", &pUnit, nil, nil, kT, &e02cT)
+var sGkcs = f("ATHENA", &pUnit, nil, nil, kT, &eGkcs)
+var sEqlG = s(&iEqlG, &mEqlG, nil, kL, &eEqlG)
+var srnuQ = f("member", &iDxym, &mDxym, nil, ke, &ernuQ)
+var sjUBu = s(&ijUBu, &mjUBu, nil, ke, &ejUBu)
+var sDuK3 = f("CAPE_TOWN", &pUnit, nil, nil, kT, &eDuK3)
+var s6kCT = f("HONG_KONG", &pUnit, nil, nil, kT, &e6kCT)
+var sx2pL = f("MUMBAI", &pUnit, nil, nil, kT, &ex2pL)
+var svBc3 = f("HYDERABAD", &pUnit, nil, nil, kT, &evBc3)
+var sG5LN = f("SINGAPORE", &pUnit, nil, nil, kT, &eG5LN)
+var sPbrW = f("SYDNEY", &pUnit, nil, nil, kT, &ePbrW)
+var sZ8Eu = f("JAKARTA", &pUnit, nil, nil, kT, &eZ8Eu)
+var sErwN = f("TOKYO", &pUnit, nil, nil, kT, &eErwN)
+var sERze = f("SEOUL", &pUnit, nil, nil, kT, &eERze)
+var s0ybb = f("OSAKA", &pUnit, nil, nil, kT, &e0ybb)
+var sTy4K = f("CANADA_CENTRAL", &pUnit, nil, nil, kT, &eTy4K)
+var s2kaN = f("FRANKFURT", &pUnit, nil, nil, kT, &e2kaN)
+var sLgLW = f("ZURICH", &pUnit, nil, nil, kT, &eLgLW)
+var sbi6A = f("IRELAND", &pUnit, nil, nil, kT, &ebi6A)
+var s8vOL = f("LONDON", &pUnit, nil, nil, kT, &e8vOL)
+var sACoK = f("PARIS", &pUnit, nil, nil, kT, &eACoK)
+var sd8jN = f("STOCKHOLM", &pUnit, nil, nil, kT, &ed8jN)
+var smbCN = f("MILANO", &pUnit, nil, nil, kT, &embCN)
+var sbxds = f("SPAIN", &pUnit, nil, nil, kT, &ebxds)
+var shKKD = f("UAE", &pUnit, nil, nil, kT, &ehKKD)
+var sTWsK = f("BAHRAIN", &pUnit, nil, nil, kT, &eTWsK)
+var s4YLQ = f("SAO_PAULO", &pUnit, nil, nil, kT, &e4YLQ)
+var sfCDB = f("US_STANDARD", &pUnit, nil, nil, kT, &efCDB)
+var sF15y = f("OHIO", &pUnit, nil, nil, kT, &eF15y)
+var snzXv = f("NORTHERN_CALIFORNIA", &pUnit, nil, nil, kT, &enzXv)
+var spfO6 = f("OREGON", &pUnit, nil, nil, kT, &epfO6)
+var sBCct = f("BEIJING", &pUnit, nil, nil, kT, &eBCct)
+var sc2y1 = f("NINGXIA", &pUnit, nil, nil, kT, &ec2y1)
+var syscH = s(&iyscH, nil, nil, ks, &eyscH)
+var snaQe = s(&inaQe, &mnaQe, nil, ke, &enaQe)
+var sY0WQ = f("ZIP", &pUnit, nil, nil, kT, &eY0WQ)
+var sQZI4 = f("GZIP", &pUnit, nil, nil, kT, &eQZI4)
+var sYpZb = f("Parquet", &pUnit, nil, nil, kT, &eYpZb)
+var sUDyb = s(&iUDyb, nil, nil, ks, &eUDyb)
+var soL3N = s(&ioL3N, &moL3N, &t1, kT, &eoL3N)
+var sj2tu = f("Message", &iuPT3, nil, nil, ks, &ej2tu)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sLQh6 = s(&iLQh6, nil, nil, ks, &eLQh6)
+var sTIPd = s(&iTIPd, &mTIPd, &t2, kT, &eTIPd)
+var s0o43 = f("Message", &iuPT3, nil, nil, ks, &e0o43)
+var sBk1C = s(&iBk1C, nil, nil, ks, &eBk1C)
+var spuJS = s(&ipuJS, &mpuJS, nil, ke, &epuJS)
+var sZ980 = f("SUCCESS", &pUnit, nil, nil, kT, &eZ980)
+var sJybP = f("ERROR_PERMISSIONS", &pUnit, nil, nil, kT, &eJybP)
+var sNaAI = f("ERROR_NO_BUCKET", &pUnit, nil, nil, kT, &eNaAI)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sO4yZ = s(&iO4yZ, nil, nil, kz, &eO4yZ)
+var siUvz = s(&iiUvz, &miUvz, nil, kT, &eiUvz)
+var sI8Ec = f("ReportName", &inepE, nil, nil, ks, &eI8Ec)
+var s81Oh = f("TimeUnit", &iCt3N, &mCt3N, nil, ke, &e81Oh)
+var sDmdY = f("Format", &iqrmj, &mqrmj, nil, ke, &eDmdY)
+var sdZFO = f("Compression", &inaQe, &mnaQe, nil, ke, &edZFO)
+var s2vhz = f("AdditionalSchemaElements", &iQ4g9, &mQ4g9, nil, kL, &e2vhz)
+var sAHOr = f("S3Bucket", &iQbiU, nil, nil, ks, &eAHOr)
+var sLzQl = f("S3Prefix", &iHwmy, nil, nil, ks, &eLzQl)
+var sPDZA = f("S3Region", &ijUBu, &mjUBu, nil, ke, &ePDZA)
+var sN7P7 = f("AdditionalArtifacts", &iEqlG, &mEqlG, nil, kL, &eN7P7)
+var sYJq4 = f("RefreshClosedReports", &iO4yZ, nil, nil, kz, &eYJq4)
+var svVUe = f("ReportVersioning", &iLng6, &mLng6, nil, ke, &evVUe)
+var s5ORX = f("BillingViewArn", &iyscH, nil, nil, ks, &e5ORX)
+var sF0XO = f("ReportStatus", &iuGTc, &muGTc, nil, kT, &eF0XO)
+var s0O2m = s(&i0O2m, &m0O2m, nil, kL, &e0O2m)
+var szUr4 = f("member", &iiUvz, &miUvz, nil, kT, &ezUr4)
+var sqrmj = s(&iqrmj, &mqrmj, nil, ke, &eqrmj)
+var snw8c = f("CSV", &pUnit, nil, nil, kT, &enw8c)
+var svy86 = f("Parquet", &pUnit, nil, nil, kT, &evy86)
+var swygE = s(&iwygE, &mwygE, &t1, kT, &ewygE)
+var szJC8 = f("Message", &iuPT3, nil, nil, ks, &ezJC8)
+var snepE = s(&inepE, nil, nil, ks, &enepE)
+var suGTc = s(&iuGTc, &muGTc, nil, kT, &euGTc)
+var sDlvC = f("lastDelivery", &iBk1C, nil, nil, ks, &eDlvC)
+var sZuiq = f("lastStatus", &ipuJS, &mpuJS, nil, ke, &eZuiq)
+var sLng6 = s(&iLng6, &mLng6, nil, ke, &eLng6)
+var sOd0Z = f("CREATE_NEW_REPORT", &pUnit, nil, nil, kT, &eOd0Z)
+var sle82 = f("OVERWRITE_REPORT", &pUnit, nil, nil, kT, &ele82)
+var svunP = s(&ivunP, &mvunP, &t1, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sQbiU = s(&iQbiU, nil, nil, ks, &eQbiU)
+var sHwmy = s(&iHwmy, nil, nil, ks, &eHwmy)
+var sdKHf = s(&idKHf, &mdKHf, nil, ke, &edKHf)
+var skG2h = f("RESOURCES", &pUnit, nil, nil, kT, &ekG2h)
+var smQqR = f("SPLIT_COST_ALLOCATION_DATA", &pUnit, nil, nil, kT, &emQqR)
+var sH8rk = f("MANUAL_DISCOUNT_COMPATIBILITY", &pUnit, nil, nil, kT, &eH8rk)
+var sQ4g9 = s(&iQ4g9, &mQ4g9, nil, kL, &eQ4g9)
+var sOwQs = f("member", &idKHf, &mdKHf, nil, ke, &eOwQs)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sCt3N = s(&iCt3N, &mCt3N, nil, ke, &eCt3N)
+var sI5Dj = f("HOURLY", &pUnit, nil, nil, kT, &eI5Dj)
+var sU7w7 = f("DAILY", &pUnit, nil, nil, kT, &eU7w7)
+var sIbis = f("MONTHLY", &pUnit, nil, nil, kT, &eIbis)
+var sOfYK = s(&iOfYK, &mOfYK, &t1, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sTsjD = s(&iTsjD, &mTsjD, nil, kT, &eTsjD)
+var sA27g = f("ReportName", &inepE, nil, nil, ks, &eA27g)
+var sbBUM = s(&ibBUM, &mbBUM, nil, kT, &ebBUM)
+var sNMBI = f("ResponseMessage", &iUDyb, nil, nil, ks, &eNMBI)
+var sJci1 = s(&iJci1, &mJci1, nil, kT, &eJci1)
+var sxK1m = f("MaxResults", &iXYwW, nil, nil, ki, &exK1m)
+var sH907 = f("NextToken", &iLQh6, nil, nil, ks, &eH907)
+var spHOV = s(&ipHOV, &mpHOV, nil, kT, &epHOV)
+var sCG1f = f("ReportDefinitions", &i0O2m, &m0O2m, nil, kL, &eCG1f)
+var spQTY = f("NextToken", &iLQh6, nil, nil, ks, &epQTY)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sz8tb = f("ReportName", &inepE, nil, nil, ks, &ez8tb)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sjuwE = s(&ijuwE, &mjuwE, nil, kT, &ejuwE)
+var sIfFL = f("ReportName", &inepE, nil, nil, ks, &eIfFL)
+var s8pLe = f("ReportDefinition", &iiUvz, &miUvz, nil, kT, &e8pLe)
+var s9nzM = s(&i9nzM, nil, nil, kT, &e9nzM)
+var sTFRd = s(&iTFRd, &mTFRd, nil, kT, &eTFRd)
+var skL8J = f("ReportDefinition", &iiUvz, &miUvz, nil, kT, &ekL8J)
+var sCKKl = f("Tags", &ivT8A, &mvT8A, nil, kL, &eCKKl)
+var sXNqx = s(&iXNqx, nil, nil, kT, &eXNqx)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var spb94 = f("ReportName", &inepE, nil, nil, ks, &epb94)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s2J61 = f("ReportName", &inepE, nil, nil, ks, &e2J61)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
 
-var DeleteReportDefinition = &sDeleteReportDefinition
+var DeleteReportDefinition = &sgryn
 
-var DescribeReportDefinitions = &sDescribeReportDefinitions
+var DescribeReportDefinitions = &sVoEt
 
-var ListTagsForResource = &sListTagsForResource
+var ListTagsForResource = &sM9Sf
 
-var ModifyReportDefinition = &sModifyReportDefinition
+var ModifyReportDefinition = &s5ofu
 
-var PutReportDefinition = &sPutReportDefinition
+var PutReportDefinition = &sBbef
 
-var TagResource = &sTagResource
+var TagResource = &sTF9d
 
-var UntagResource = &sUntagResource
+var UntagResource = &sdZFM
 
-var _AWSOrigamiServiceGatewayService = &s_AWSOrigamiServiceGatewayService
+var _AWSOrigamiServiceGatewayService = &sGql5
 
-var AdditionalArtifact = &sAdditionalArtifact
-var AdditionalArtifact_REDSHIFT = &sAdditionalArtifact_REDSHIFT
-var AdditionalArtifact_QUICKSIGHT = &sAdditionalArtifact_QUICKSIGHT
-var AdditionalArtifact_ATHENA = &sAdditionalArtifact_ATHENA
+var AdditionalArtifact = &sDxym
+var AdditionalArtifact_REDSHIFT = &s1KPe
+var AdditionalArtifact_QUICKSIGHT = &s02cT
+var AdditionalArtifact_ATHENA = &sGkcs
 
-var _AdditionalArtifactList = &s_AdditionalArtifactList
-var _AdditionalArtifactList_member = &s_AdditionalArtifactList_member
+var _AdditionalArtifactList = &sEqlG
+var _AdditionalArtifactList_member = &srnuQ
 
-var AWSRegion = &sAWSRegion
-var AWSRegion_CAPE_TOWN = &sAWSRegion_CAPE_TOWN
-var AWSRegion_HONG_KONG = &sAWSRegion_HONG_KONG
-var AWSRegion_MUMBAI = &sAWSRegion_MUMBAI
-var AWSRegion_HYDERABAD = &sAWSRegion_HYDERABAD
-var AWSRegion_SINGAPORE = &sAWSRegion_SINGAPORE
-var AWSRegion_SYDNEY = &sAWSRegion_SYDNEY
-var AWSRegion_JAKARTA = &sAWSRegion_JAKARTA
-var AWSRegion_TOKYO = &sAWSRegion_TOKYO
-var AWSRegion_SEOUL = &sAWSRegion_SEOUL
-var AWSRegion_OSAKA = &sAWSRegion_OSAKA
-var AWSRegion_CANADA_CENTRAL = &sAWSRegion_CANADA_CENTRAL
-var AWSRegion_FRANKFURT = &sAWSRegion_FRANKFURT
-var AWSRegion_ZURICH = &sAWSRegion_ZURICH
-var AWSRegion_IRELAND = &sAWSRegion_IRELAND
-var AWSRegion_LONDON = &sAWSRegion_LONDON
-var AWSRegion_PARIS = &sAWSRegion_PARIS
-var AWSRegion_STOCKHOLM = &sAWSRegion_STOCKHOLM
-var AWSRegion_MILANO = &sAWSRegion_MILANO
-var AWSRegion_SPAIN = &sAWSRegion_SPAIN
-var AWSRegion_UAE = &sAWSRegion_UAE
-var AWSRegion_BAHRAIN = &sAWSRegion_BAHRAIN
-var AWSRegion_SAO_PAULO = &sAWSRegion_SAO_PAULO
-var AWSRegion_US_STANDARD = &sAWSRegion_US_STANDARD
-var AWSRegion_OHIO = &sAWSRegion_OHIO
-var AWSRegion_NORTHERN_CALIFORNIA = &sAWSRegion_NORTHERN_CALIFORNIA
-var AWSRegion_OREGON = &sAWSRegion_OREGON
-var AWSRegion_BEIJING = &sAWSRegion_BEIJING
-var AWSRegion_NINGXIA = &sAWSRegion_NINGXIA
+var AWSRegion = &sjUBu
+var AWSRegion_CAPE_TOWN = &sDuK3
+var AWSRegion_HONG_KONG = &s6kCT
+var AWSRegion_MUMBAI = &sx2pL
+var AWSRegion_HYDERABAD = &svBc3
+var AWSRegion_SINGAPORE = &sG5LN
+var AWSRegion_SYDNEY = &sPbrW
+var AWSRegion_JAKARTA = &sZ8Eu
+var AWSRegion_TOKYO = &sErwN
+var AWSRegion_SEOUL = &sERze
+var AWSRegion_OSAKA = &s0ybb
+var AWSRegion_CANADA_CENTRAL = &sTy4K
+var AWSRegion_FRANKFURT = &s2kaN
+var AWSRegion_ZURICH = &sLgLW
+var AWSRegion_IRELAND = &sbi6A
+var AWSRegion_LONDON = &s8vOL
+var AWSRegion_PARIS = &sACoK
+var AWSRegion_STOCKHOLM = &sd8jN
+var AWSRegion_MILANO = &smbCN
+var AWSRegion_SPAIN = &sbxds
+var AWSRegion_UAE = &shKKD
+var AWSRegion_BAHRAIN = &sTWsK
+var AWSRegion_SAO_PAULO = &s4YLQ
+var AWSRegion_US_STANDARD = &sfCDB
+var AWSRegion_OHIO = &sF15y
+var AWSRegion_NORTHERN_CALIFORNIA = &snzXv
+var AWSRegion_OREGON = &spfO6
+var AWSRegion_BEIJING = &sBCct
+var AWSRegion_NINGXIA = &sc2y1
 
-var _BillingViewArn = &s_BillingViewArn
+var _BillingViewArn = &syscH
 
-var CompressionFormat = &sCompressionFormat
-var CompressionFormat_ZIP = &sCompressionFormat_ZIP
-var CompressionFormat_GZIP = &sCompressionFormat_GZIP
-var CompressionFormat_Parquet = &sCompressionFormat_Parquet
+var CompressionFormat = &snaQe
+var CompressionFormat_ZIP = &sY0WQ
+var CompressionFormat_GZIP = &sQZI4
+var CompressionFormat_Parquet = &sYpZb
 
-var _DeleteResponseMessage = &s_DeleteResponseMessage
+var _DeleteResponseMessage = &sUDyb
 
-var DuplicateReportNameException = &sDuplicateReportNameException
-var DuplicateReportNameException_Message = &sDuplicateReportNameException_Message
+var DuplicateReportNameException = &soL3N
+var DuplicateReportNameException_Message = &sj2tu
 
-var _ErrorMessage = &s_ErrorMessage
+var _ErrorMessage = &suPT3
 
-var _GenericString = &s_GenericString
+var _GenericString = &sLQh6
 
-var InternalErrorException = &sInternalErrorException
-var InternalErrorException_Message = &sInternalErrorException_Message
+var InternalErrorException = &sTIPd
+var InternalErrorException_Message = &s0o43
 
-var _LastDelivery = &s_LastDelivery
+var _LastDelivery = &sBk1C
 
-var LastStatus = &sLastStatus
-var LastStatus_SUCCESS = &sLastStatus_SUCCESS
-var LastStatus_ERROR_PERMISSIONS = &sLastStatus_ERROR_PERMISSIONS
-var LastStatus_ERROR_NO_BUCKET = &sLastStatus_ERROR_NO_BUCKET
+var LastStatus = &spuJS
+var LastStatus_SUCCESS = &sZ980
+var LastStatus_ERROR_PERMISSIONS = &sJybP
+var LastStatus_ERROR_NO_BUCKET = &sNaAI
 
-var _MaxResults = &s_MaxResults
+var _MaxResults = &sXYwW
 
-var _RefreshClosedReports = &s_RefreshClosedReports
+var _RefreshClosedReports = &sO4yZ
 
-var ReportDefinition = &sReportDefinition
-var ReportDefinition_ReportName = &sReportDefinition_ReportName
-var ReportDefinition_TimeUnit = &sReportDefinition_TimeUnit
-var ReportDefinition_Format = &sReportDefinition_Format
-var ReportDefinition_Compression = &sReportDefinition_Compression
-var ReportDefinition_AdditionalSchemaElements = &sReportDefinition_AdditionalSchemaElements
-var ReportDefinition_S3Bucket = &sReportDefinition_S3Bucket
-var ReportDefinition_S3Prefix = &sReportDefinition_S3Prefix
-var ReportDefinition_S3Region = &sReportDefinition_S3Region
-var ReportDefinition_AdditionalArtifacts = &sReportDefinition_AdditionalArtifacts
-var ReportDefinition_RefreshClosedReports = &sReportDefinition_RefreshClosedReports
-var ReportDefinition_ReportVersioning = &sReportDefinition_ReportVersioning
-var ReportDefinition_BillingViewArn = &sReportDefinition_BillingViewArn
-var ReportDefinition_ReportStatus = &sReportDefinition_ReportStatus
+var ReportDefinition = &siUvz
+var ReportDefinition_ReportName = &sI8Ec
+var ReportDefinition_TimeUnit = &s81Oh
+var ReportDefinition_Format = &sDmdY
+var ReportDefinition_Compression = &sdZFO
+var ReportDefinition_AdditionalSchemaElements = &s2vhz
+var ReportDefinition_S3Bucket = &sAHOr
+var ReportDefinition_S3Prefix = &sLzQl
+var ReportDefinition_S3Region = &sPDZA
+var ReportDefinition_AdditionalArtifacts = &sN7P7
+var ReportDefinition_RefreshClosedReports = &sYJq4
+var ReportDefinition_ReportVersioning = &svVUe
+var ReportDefinition_BillingViewArn = &s5ORX
+var ReportDefinition_ReportStatus = &sF0XO
 
-var _ReportDefinitionList = &s_ReportDefinitionList
-var _ReportDefinitionList_member = &s_ReportDefinitionList_member
+var _ReportDefinitionList = &s0O2m
+var _ReportDefinitionList_member = &szUr4
 
-var ReportFormat = &sReportFormat
-var ReportFormat_CSV = &sReportFormat_CSV
-var ReportFormat_Parquet = &sReportFormat_Parquet
+var ReportFormat = &sqrmj
+var ReportFormat_CSV = &snw8c
+var ReportFormat_Parquet = &svy86
 
-var ReportLimitReachedException = &sReportLimitReachedException
-var ReportLimitReachedException_Message = &sReportLimitReachedException_Message
+var ReportLimitReachedException = &swygE
+var ReportLimitReachedException_Message = &szJC8
 
-var _ReportName = &s_ReportName
+var _ReportName = &snepE
 
-var ReportStatus = &sReportStatus
-var ReportStatus_lastDelivery = &sReportStatus_lastDelivery
-var ReportStatus_lastStatus = &sReportStatus_lastStatus
+var ReportStatus = &suGTc
+var ReportStatus_lastDelivery = &sDlvC
+var ReportStatus_lastStatus = &sZuiq
 
-var ReportVersioning = &sReportVersioning
-var ReportVersioning_CREATE_NEW_REPORT = &sReportVersioning_CREATE_NEW_REPORT
-var ReportVersioning_OVERWRITE_REPORT = &sReportVersioning_OVERWRITE_REPORT
+var ReportVersioning = &sLng6
+var ReportVersioning_CREATE_NEW_REPORT = &sOd0Z
+var ReportVersioning_OVERWRITE_REPORT = &sle82
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
 
-var _S3Bucket = &s_S3Bucket
+var _S3Bucket = &sQbiU
 
-var _S3Prefix = &s_S3Prefix
+var _S3Prefix = &sHwmy
 
-var SchemaElement = &sSchemaElement
-var SchemaElement_RESOURCES = &sSchemaElement_RESOURCES
-var SchemaElement_SPLIT_COST_ALLOCATION_DATA = &sSchemaElement_SPLIT_COST_ALLOCATION_DATA
-var SchemaElement_MANUAL_DISCOUNT_COMPATIBILITY = &sSchemaElement_MANUAL_DISCOUNT_COMPATIBILITY
+var SchemaElement = &sdKHf
+var SchemaElement_RESOURCES = &skG2h
+var SchemaElement_SPLIT_COST_ALLOCATION_DATA = &smQqR
+var SchemaElement_MANUAL_DISCOUNT_COMPATIBILITY = &sH8rk
 
-var _SchemaElementList = &s_SchemaElementList
-var _SchemaElementList_member = &s_SchemaElementList_member
+var _SchemaElementList = &sQ4g9
+var _SchemaElementList_member = &sOwQs
 
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
 
-var _TagKey = &s_TagKey
+var _TagKey = &snU9A
 
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
 
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
+var _TagList = &svT8A
+var _TagList_member = &suvtv
 
-var _TagValue = &s_TagValue
+var _TagValue = &sH8rv
 
-var TimeUnit = &sTimeUnit
-var TimeUnit_HOURLY = &sTimeUnit_HOURLY
-var TimeUnit_DAILY = &sTimeUnit_DAILY
-var TimeUnit_MONTHLY = &sTimeUnit_MONTHLY
+var TimeUnit = &sCt3N
+var TimeUnit_HOURLY = &sI5Dj
+var TimeUnit_DAILY = &sU7w7
+var TimeUnit_MONTHLY = &sIbis
 
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
 
-var DeleteReportDefinitionRequest = &sDeleteReportDefinitionRequest
-var DeleteReportDefinitionRequest_ReportName = &sDeleteReportDefinitionRequest_ReportName
+var DeleteReportDefinitionRequest = &sTsjD
+var DeleteReportDefinitionRequest_ReportName = &sA27g
 
-var DeleteReportDefinitionResponse = &sDeleteReportDefinitionResponse
-var DeleteReportDefinitionResponse_ResponseMessage = &sDeleteReportDefinitionResponse_ResponseMessage
+var DeleteReportDefinitionResponse = &sbBUM
+var DeleteReportDefinitionResponse_ResponseMessage = &sNMBI
 
-var DescribeReportDefinitionsRequest = &sDescribeReportDefinitionsRequest
-var DescribeReportDefinitionsRequest_MaxResults = &sDescribeReportDefinitionsRequest_MaxResults
-var DescribeReportDefinitionsRequest_NextToken = &sDescribeReportDefinitionsRequest_NextToken
+var DescribeReportDefinitionsRequest = &sJci1
+var DescribeReportDefinitionsRequest_MaxResults = &sxK1m
+var DescribeReportDefinitionsRequest_NextToken = &sH907
 
-var DescribeReportDefinitionsResponse = &sDescribeReportDefinitionsResponse
-var DescribeReportDefinitionsResponse_ReportDefinitions = &sDescribeReportDefinitionsResponse_ReportDefinitions
-var DescribeReportDefinitionsResponse_NextToken = &sDescribeReportDefinitionsResponse_NextToken
+var DescribeReportDefinitionsResponse = &spHOV
+var DescribeReportDefinitionsResponse_ReportDefinitions = &sCG1f
+var DescribeReportDefinitionsResponse_NextToken = &spQTY
 
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ReportName = &sListTagsForResourceRequest_ReportName
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ReportName = &sz8tb
 
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
 
-var ModifyReportDefinitionRequest = &sModifyReportDefinitionRequest
-var ModifyReportDefinitionRequest_ReportName = &sModifyReportDefinitionRequest_ReportName
-var ModifyReportDefinitionRequest_ReportDefinition = &sModifyReportDefinitionRequest_ReportDefinition
+var ModifyReportDefinitionRequest = &sjuwE
+var ModifyReportDefinitionRequest_ReportName = &sIfFL
+var ModifyReportDefinitionRequest_ReportDefinition = &s8pLe
 
-var ModifyReportDefinitionResponse = &sModifyReportDefinitionResponse
+var ModifyReportDefinitionResponse = &s9nzM
 
-var PutReportDefinitionRequest = &sPutReportDefinitionRequest
-var PutReportDefinitionRequest_ReportDefinition = &sPutReportDefinitionRequest_ReportDefinition
-var PutReportDefinitionRequest_Tags = &sPutReportDefinitionRequest_Tags
+var PutReportDefinitionRequest = &sTFRd
+var PutReportDefinitionRequest_ReportDefinition = &skL8J
+var PutReportDefinitionRequest_Tags = &sCKKl
 
-var PutReportDefinitionResponse = &sPutReportDefinitionResponse
+var PutReportDefinitionResponse = &sXNqx
 
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ReportName = &sTagResourceRequest_ReportName
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ReportName = &spb94
+var TagResourceRequest_Tags = &seLaW
 
-var TagResourceResponse = &sTagResourceResponse
+var TagResourceResponse = &suaLD
 
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ReportName = &sUntagResourceRequest_ReportName
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ReportName = &s2J61
+var UntagResourceRequest_TagKeys = &sK3Vp
 
-var UntagResourceResponse = &sUntagResourceResponse
+var UntagResourceResponse = &sR4oi
 
-var AWSOrigamiServiceGatewayService = &smithy.ServiceSchema{Schema: &s_AWSOrigamiServiceGatewayService, Version: "2017-01-06"}
+var AWSOrigamiServiceGatewayService = &smithy.ServiceSchema{Schema: &sGql5, Version: "2017-01-06"}

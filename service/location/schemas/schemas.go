@@ -7,4734 +7,4017 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateTrackerConsumer                                   smithy.SchemaExtensions
-	eBatchDeleteDevicePositionHistory                           smithy.SchemaExtensions
-	eBatchDeleteGeofence                                        smithy.SchemaExtensions
-	eBatchEvaluateGeofences                                     smithy.SchemaExtensions
-	eBatchGetDevicePosition                                     smithy.SchemaExtensions
-	eBatchPutGeofence                                           smithy.SchemaExtensions
-	eBatchUpdateDevicePosition                                  smithy.SchemaExtensions
-	eCalculateRoute                                             smithy.SchemaExtensions
-	eCalculateRouteMatrix                                       smithy.SchemaExtensions
-	eCancelJob                                                  smithy.SchemaExtensions
-	eCreateGeofenceCollection                                   smithy.SchemaExtensions
-	eCreateKey                                                  smithy.SchemaExtensions
-	eCreateMap                                                  smithy.SchemaExtensions
-	eCreatePlaceIndex                                           smithy.SchemaExtensions
-	eCreateRouteCalculator                                      smithy.SchemaExtensions
-	eCreateTracker                                              smithy.SchemaExtensions
-	eDeleteGeofenceCollection                                   smithy.SchemaExtensions
-	eDeleteKey                                                  smithy.SchemaExtensions
-	eDeleteMap                                                  smithy.SchemaExtensions
-	eDeletePlaceIndex                                           smithy.SchemaExtensions
-	eDeleteRouteCalculator                                      smithy.SchemaExtensions
-	eDeleteTracker                                              smithy.SchemaExtensions
-	eDescribeGeofenceCollection                                 smithy.SchemaExtensions
-	eDescribeKey                                                smithy.SchemaExtensions
-	eDescribeMap                                                smithy.SchemaExtensions
-	eDescribePlaceIndex                                         smithy.SchemaExtensions
-	eDescribeRouteCalculator                                    smithy.SchemaExtensions
-	eDescribeTracker                                            smithy.SchemaExtensions
-	eDisassociateTrackerConsumer                                smithy.SchemaExtensions
-	eForecastGeofenceEvents                                     smithy.SchemaExtensions
-	eGetDevicePosition                                          smithy.SchemaExtensions
-	eGetDevicePositionHistory                                   smithy.SchemaExtensions
-	eGetGeofence                                                smithy.SchemaExtensions
-	eGetJob                                                     smithy.SchemaExtensions
-	eGetMapGlyphs                                               smithy.SchemaExtensions
-	eGetMapSprites                                              smithy.SchemaExtensions
-	eGetMapStyleDescriptor                                      smithy.SchemaExtensions
-	eGetMapTile                                                 smithy.SchemaExtensions
-	eGetPlace                                                   smithy.SchemaExtensions
-	eListDevicePositions                                        smithy.SchemaExtensions
-	eListGeofenceCollections                                    smithy.SchemaExtensions
-	eListGeofences                                              smithy.SchemaExtensions
-	eListJobs                                                   smithy.SchemaExtensions
-	eListKeys                                                   smithy.SchemaExtensions
-	eListMaps                                                   smithy.SchemaExtensions
-	eListPlaceIndexes                                           smithy.SchemaExtensions
-	eListRouteCalculators                                       smithy.SchemaExtensions
-	eListTagsForResource                                        smithy.SchemaExtensions
-	eListTrackerConsumers                                       smithy.SchemaExtensions
-	eListTrackers                                               smithy.SchemaExtensions
-	ePutGeofence                                                smithy.SchemaExtensions
-	eSearchPlaceIndexForPosition                                smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestions                             smithy.SchemaExtensions
-	eSearchPlaceIndexForText                                    smithy.SchemaExtensions
-	eStartJob                                                   smithy.SchemaExtensions
-	eTagResource                                                smithy.SchemaExtensions
-	eUntagResource                                              smithy.SchemaExtensions
-	eUpdateGeofenceCollection                                   smithy.SchemaExtensions
-	eUpdateKey                                                  smithy.SchemaExtensions
-	eUpdateMap                                                  smithy.SchemaExtensions
-	eUpdatePlaceIndex                                           smithy.SchemaExtensions
-	eUpdateRouteCalculator                                      smithy.SchemaExtensions
-	eUpdateTracker                                              smithy.SchemaExtensions
-	eVerifyDevicePosition                                       smithy.SchemaExtensions
-	e_LocationService                                           smithy.SchemaExtensions
-	eAccessDeniedException                                      smithy.SchemaExtensions
-	eAccessDeniedException_Message                              smithy.SchemaExtensions
-	eAndroidApp                                                 smithy.SchemaExtensions
-	eAndroidApp_Package                                         smithy.SchemaExtensions
-	eAndroidApp_CertificateFingerprint                          smithy.SchemaExtensions
-	e_AndroidAppList                                            smithy.SchemaExtensions
-	e_AndroidAppList_member                                     smithy.SchemaExtensions
-	e_AndroidPackageName                                        smithy.SchemaExtensions
-	e_ApiKey                                                    smithy.SchemaExtensions
-	e_ApiKeyAction                                              smithy.SchemaExtensions
-	e_ApiKeyActionList                                          smithy.SchemaExtensions
-	e_ApiKeyActionList_member                                   smithy.SchemaExtensions
-	eApiKeyFilter                                               smithy.SchemaExtensions
-	eApiKeyFilter_KeyStatus                                     smithy.SchemaExtensions
-	eApiKeyRestrictions                                         smithy.SchemaExtensions
-	eApiKeyRestrictions_AllowActions                            smithy.SchemaExtensions
-	eApiKeyRestrictions_AllowResources                          smithy.SchemaExtensions
-	eApiKeyRestrictions_AllowReferers                           smithy.SchemaExtensions
-	eApiKeyRestrictions_AllowAndroidApps                        smithy.SchemaExtensions
-	eApiKeyRestrictions_AllowAppleApps                          smithy.SchemaExtensions
-	eAppleApp                                                   smithy.SchemaExtensions
-	eAppleApp_BundleId                                          smithy.SchemaExtensions
-	e_AppleAppList                                              smithy.SchemaExtensions
-	e_AppleAppList_member                                       smithy.SchemaExtensions
-	e_AppleBundleId                                             smithy.SchemaExtensions
-	e_Arn                                                       smithy.SchemaExtensions
-	e_ArnList                                                   smithy.SchemaExtensions
-	e_ArnList_member                                            smithy.SchemaExtensions
-	e_Base64EncodedGeobuf                                       smithy.SchemaExtensions
-	eBatchDeleteDevicePositionHistoryError                      smithy.SchemaExtensions
-	eBatchDeleteDevicePositionHistoryError_DeviceId             smithy.SchemaExtensions
-	eBatchDeleteDevicePositionHistoryError_Error                smithy.SchemaExtensions
-	e_BatchDeleteDevicePositionHistoryErrorList                 smithy.SchemaExtensions
-	e_BatchDeleteDevicePositionHistoryErrorList_member          smithy.SchemaExtensions
-	eBatchDeleteGeofenceError                                   smithy.SchemaExtensions
-	eBatchDeleteGeofenceError_GeofenceId                        smithy.SchemaExtensions
-	eBatchDeleteGeofenceError_Error                             smithy.SchemaExtensions
-	e_BatchDeleteGeofenceErrorList                              smithy.SchemaExtensions
-	e_BatchDeleteGeofenceErrorList_member                       smithy.SchemaExtensions
-	eBatchEvaluateGeofencesError                                smithy.SchemaExtensions
-	eBatchEvaluateGeofencesError_DeviceId                       smithy.SchemaExtensions
-	eBatchEvaluateGeofencesError_SampleTime                     smithy.SchemaExtensions
-	eBatchEvaluateGeofencesError_Error                          smithy.SchemaExtensions
-	e_BatchEvaluateGeofencesErrorList                           smithy.SchemaExtensions
-	e_BatchEvaluateGeofencesErrorList_member                    smithy.SchemaExtensions
-	eBatchGetDevicePositionError                                smithy.SchemaExtensions
-	eBatchGetDevicePositionError_DeviceId                       smithy.SchemaExtensions
-	eBatchGetDevicePositionError_Error                          smithy.SchemaExtensions
-	e_BatchGetDevicePositionErrorList                           smithy.SchemaExtensions
-	e_BatchGetDevicePositionErrorList_member                    smithy.SchemaExtensions
-	eBatchItemError                                             smithy.SchemaExtensions
-	eBatchItemError_Code                                        smithy.SchemaExtensions
-	eBatchItemError_Message                                     smithy.SchemaExtensions
-	e_BatchItemErrorCode                                        smithy.SchemaExtensions
-	eBatchPutGeofenceError                                      smithy.SchemaExtensions
-	eBatchPutGeofenceError_GeofenceId                           smithy.SchemaExtensions
-	eBatchPutGeofenceError_Error                                smithy.SchemaExtensions
-	e_BatchPutGeofenceErrorList                                 smithy.SchemaExtensions
-	e_BatchPutGeofenceErrorList_member                          smithy.SchemaExtensions
-	eBatchPutGeofenceRequestEntry                               smithy.SchemaExtensions
-	eBatchPutGeofenceRequestEntry_GeofenceId                    smithy.SchemaExtensions
-	eBatchPutGeofenceRequestEntry_Geometry                      smithy.SchemaExtensions
-	eBatchPutGeofenceRequestEntry_GeofenceProperties            smithy.SchemaExtensions
-	e_BatchPutGeofenceRequestEntryList                          smithy.SchemaExtensions
-	e_BatchPutGeofenceRequestEntryList_member                   smithy.SchemaExtensions
-	eBatchPutGeofenceSuccess                                    smithy.SchemaExtensions
-	eBatchPutGeofenceSuccess_GeofenceId                         smithy.SchemaExtensions
-	eBatchPutGeofenceSuccess_CreateTime                         smithy.SchemaExtensions
-	eBatchPutGeofenceSuccess_UpdateTime                         smithy.SchemaExtensions
-	e_BatchPutGeofenceSuccessList                               smithy.SchemaExtensions
-	e_BatchPutGeofenceSuccessList_member                        smithy.SchemaExtensions
-	eBatchUpdateDevicePositionError                             smithy.SchemaExtensions
-	eBatchUpdateDevicePositionError_DeviceId                    smithy.SchemaExtensions
-	eBatchUpdateDevicePositionError_SampleTime                  smithy.SchemaExtensions
-	eBatchUpdateDevicePositionError_Error                       smithy.SchemaExtensions
-	e_BatchUpdateDevicePositionErrorList                        smithy.SchemaExtensions
-	e_BatchUpdateDevicePositionErrorList_member                 smithy.SchemaExtensions
-	e_BoundingBox                                               smithy.SchemaExtensions
-	e_BoundingBox_member                                        smithy.SchemaExtensions
-	eCalculateRouteCarModeOptions                               smithy.SchemaExtensions
-	eCalculateRouteCarModeOptions_AvoidFerries                  smithy.SchemaExtensions
-	eCalculateRouteCarModeOptions_AvoidTolls                    smithy.SchemaExtensions
-	eCalculateRouteMatrixSummary                                smithy.SchemaExtensions
-	eCalculateRouteMatrixSummary_DataSource                     smithy.SchemaExtensions
-	eCalculateRouteMatrixSummary_RouteCount                     smithy.SchemaExtensions
-	eCalculateRouteMatrixSummary_ErrorCount                     smithy.SchemaExtensions
-	eCalculateRouteMatrixSummary_DistanceUnit                   smithy.SchemaExtensions
-	eCalculateRouteSummary                                      smithy.SchemaExtensions
-	eCalculateRouteSummary_RouteBBox                            smithy.SchemaExtensions
-	eCalculateRouteSummary_DataSource                           smithy.SchemaExtensions
-	eCalculateRouteSummary_Distance                             smithy.SchemaExtensions
-	eCalculateRouteSummary_DurationSeconds                      smithy.SchemaExtensions
-	eCalculateRouteSummary_DistanceUnit                         smithy.SchemaExtensions
-	eCalculateRouteTruckModeOptions                             smithy.SchemaExtensions
-	eCalculateRouteTruckModeOptions_AvoidFerries                smithy.SchemaExtensions
-	eCalculateRouteTruckModeOptions_AvoidTolls                  smithy.SchemaExtensions
-	eCalculateRouteTruckModeOptions_Dimensions                  smithy.SchemaExtensions
-	eCalculateRouteTruckModeOptions_Weight                      smithy.SchemaExtensions
-	eCellSignals                                                smithy.SchemaExtensions
-	eCellSignals_LteCellDetails                                 smithy.SchemaExtensions
-	eCircle                                                     smithy.SchemaExtensions
-	eCircle_Center                                              smithy.SchemaExtensions
-	eCircle_Radius                                              smithy.SchemaExtensions
-	e_ClientToken                                               smithy.SchemaExtensions
-	eConflictException                                          smithy.SchemaExtensions
-	eConflictException_Message                                  smithy.SchemaExtensions
-	e_CountryCode3                                              smithy.SchemaExtensions
-	e_CountryCode3OrEmpty                                       smithy.SchemaExtensions
-	e_CountryCodeList                                           smithy.SchemaExtensions
-	e_CountryCodeList_member                                    smithy.SchemaExtensions
-	e_CustomLayer                                               smithy.SchemaExtensions
-	e_CustomLayerList                                           smithy.SchemaExtensions
-	e_CustomLayerList_member                                    smithy.SchemaExtensions
-	eDataSourceConfiguration                                    smithy.SchemaExtensions
-	eDataSourceConfiguration_IntendedUse                        smithy.SchemaExtensions
-	e_DeviceIdsList                                             smithy.SchemaExtensions
-	e_DeviceIdsList_member                                      smithy.SchemaExtensions
-	eDevicePosition                                             smithy.SchemaExtensions
-	eDevicePosition_DeviceId                                    smithy.SchemaExtensions
-	eDevicePosition_SampleTime                                  smithy.SchemaExtensions
-	eDevicePosition_ReceivedTime                                smithy.SchemaExtensions
-	eDevicePosition_Position                                    smithy.SchemaExtensions
-	eDevicePosition_Accuracy                                    smithy.SchemaExtensions
-	eDevicePosition_PositionProperties                          smithy.SchemaExtensions
-	e_DevicePositionList                                        smithy.SchemaExtensions
-	e_DevicePositionList_member                                 smithy.SchemaExtensions
-	eDevicePositionUpdate                                       smithy.SchemaExtensions
-	eDevicePositionUpdate_DeviceId                              smithy.SchemaExtensions
-	eDevicePositionUpdate_SampleTime                            smithy.SchemaExtensions
-	eDevicePositionUpdate_Position                              smithy.SchemaExtensions
-	eDevicePositionUpdate_Accuracy                              smithy.SchemaExtensions
-	eDevicePositionUpdate_PositionProperties                    smithy.SchemaExtensions
-	e_DevicePositionUpdateList                                  smithy.SchemaExtensions
-	e_DevicePositionUpdateList_member                           smithy.SchemaExtensions
-	eDeviceState                                                smithy.SchemaExtensions
-	eDeviceState_DeviceId                                       smithy.SchemaExtensions
-	eDeviceState_SampleTime                                     smithy.SchemaExtensions
-	eDeviceState_Position                                       smithy.SchemaExtensions
-	eDeviceState_Accuracy                                       smithy.SchemaExtensions
-	eDeviceState_Ipv4Address                                    smithy.SchemaExtensions
-	eDeviceState_WiFiAccessPoints                               smithy.SchemaExtensions
-	eDeviceState_CellSignals                                    smithy.SchemaExtensions
-	e_DimensionUnit                                             smithy.SchemaExtensions
-	e_DistanceUnit                                              smithy.SchemaExtensions
-	e_Earfcn                                                    smithy.SchemaExtensions
-	e_EutranCellId                                              smithy.SchemaExtensions
-	e_FilterPlaceCategoryList                                   smithy.SchemaExtensions
-	e_FilterPlaceCategoryList_member                            smithy.SchemaExtensions
-	eForecastedEvent                                            smithy.SchemaExtensions
-	eForecastedEvent_EventId                                    smithy.SchemaExtensions
-	eForecastedEvent_GeofenceId                                 smithy.SchemaExtensions
-	eForecastedEvent_IsDeviceInGeofence                         smithy.SchemaExtensions
-	eForecastedEvent_NearestDistance                            smithy.SchemaExtensions
-	eForecastedEvent_EventType                                  smithy.SchemaExtensions
-	eForecastedEvent_ForecastedBreachTime                       smithy.SchemaExtensions
-	eForecastedEvent_GeofenceProperties                         smithy.SchemaExtensions
-	e_ForecastedEventsList                                      smithy.SchemaExtensions
-	e_ForecastedEventsList_member                               smithy.SchemaExtensions
-	e_ForecastedGeofenceEventType                               smithy.SchemaExtensions
-	eForecastGeofenceEventsDeviceState                          smithy.SchemaExtensions
-	eForecastGeofenceEventsDeviceState_Position                 smithy.SchemaExtensions
-	eForecastGeofenceEventsDeviceState_Speed                    smithy.SchemaExtensions
-	e_GeoArn                                                    smithy.SchemaExtensions
-	e_GeoArnList                                                smithy.SchemaExtensions
-	e_GeoArnList_member                                         smithy.SchemaExtensions
-	e_GeoArnV2                                                  smithy.SchemaExtensions
-	eGeofenceGeometry                                           smithy.SchemaExtensions
-	eGeofenceGeometry_Polygon                                   smithy.SchemaExtensions
-	eGeofenceGeometry_Circle                                    smithy.SchemaExtensions
-	eGeofenceGeometry_Geobuf                                    smithy.SchemaExtensions
-	eGeofenceGeometry_MultiPolygon                              smithy.SchemaExtensions
-	e_IamRoleArn                                                smithy.SchemaExtensions
-	e_Id                                                        smithy.SchemaExtensions
-	e_IdList                                                    smithy.SchemaExtensions
-	e_IdList_member                                             smithy.SchemaExtensions
-	eInferredState                                              smithy.SchemaExtensions
-	eInferredState_Position                                     smithy.SchemaExtensions
-	eInferredState_Accuracy                                     smithy.SchemaExtensions
-	eInferredState_DeviationDistance                            smithy.SchemaExtensions
-	eInferredState_ProxyDetected                                smithy.SchemaExtensions
-	e_IntendedUse                                               smithy.SchemaExtensions
-	eInternalServerException                                    smithy.SchemaExtensions
-	eInternalServerException_Message                            smithy.SchemaExtensions
-	e_JobAction                                                 smithy.SchemaExtensions
-	eJobActionOptions                                           smithy.SchemaExtensions
-	eJobActionOptions_ValidateAddress                           smithy.SchemaExtensions
-	eJobError                                                   smithy.SchemaExtensions
-	eJobError_Code                                              smithy.SchemaExtensions
-	eJobError_Messages                                          smithy.SchemaExtensions
-	e_JobErrorCode                                              smithy.SchemaExtensions
-	e_JobErrorMessage                                           smithy.SchemaExtensions
-	e_JobErrorMessagesList                                      smithy.SchemaExtensions
-	e_JobErrorMessagesList_member                               smithy.SchemaExtensions
-	e_JobId                                                     smithy.SchemaExtensions
-	e_JobInputFormat                                            smithy.SchemaExtensions
-	e_JobInputLocation                                          smithy.SchemaExtensions
-	eJobInputOptions                                            smithy.SchemaExtensions
-	eJobInputOptions_Location                                   smithy.SchemaExtensions
-	eJobInputOptions_Format                                     smithy.SchemaExtensions
-	e_JobOutputFormat                                           smithy.SchemaExtensions
-	e_JobOutputLocation                                         smithy.SchemaExtensions
-	eJobOutputOptions                                           smithy.SchemaExtensions
-	eJobOutputOptions_Format                                    smithy.SchemaExtensions
-	eJobOutputOptions_Location                                  smithy.SchemaExtensions
-	eJobsFilter                                                 smithy.SchemaExtensions
-	eJobsFilter_JobStatus                                       smithy.SchemaExtensions
-	e_JobStatus                                                 smithy.SchemaExtensions
-	e_KmsKeyId                                                  smithy.SchemaExtensions
-	e_LanguageTag                                               smithy.SchemaExtensions
-	e_LargeToken                                                smithy.SchemaExtensions
-	eLeg                                                        smithy.SchemaExtensions
-	eLeg_StartPosition                                          smithy.SchemaExtensions
-	eLeg_EndPosition                                            smithy.SchemaExtensions
-	eLeg_Distance                                               smithy.SchemaExtensions
-	eLeg_DurationSeconds                                        smithy.SchemaExtensions
-	eLeg_Geometry                                               smithy.SchemaExtensions
-	eLeg_Steps                                                  smithy.SchemaExtensions
-	eLegGeometry                                                smithy.SchemaExtensions
-	eLegGeometry_LineString                                     smithy.SchemaExtensions
-	e_LegList                                                   smithy.SchemaExtensions
-	e_LegList_member                                            smithy.SchemaExtensions
-	e_LinearRing                                                smithy.SchemaExtensions
-	e_LinearRing_member                                         smithy.SchemaExtensions
-	e_LinearRings                                               smithy.SchemaExtensions
-	e_LinearRings_member                                        smithy.SchemaExtensions
-	e_LineString                                                smithy.SchemaExtensions
-	e_LineString_member                                         smithy.SchemaExtensions
-	eListDevicePositionsResponseEntry                           smithy.SchemaExtensions
-	eListDevicePositionsResponseEntry_DeviceId                  smithy.SchemaExtensions
-	eListDevicePositionsResponseEntry_SampleTime                smithy.SchemaExtensions
-	eListDevicePositionsResponseEntry_Position                  smithy.SchemaExtensions
-	eListDevicePositionsResponseEntry_Accuracy                  smithy.SchemaExtensions
-	eListDevicePositionsResponseEntry_PositionProperties        smithy.SchemaExtensions
-	e_ListDevicePositionsResponseEntryList                      smithy.SchemaExtensions
-	e_ListDevicePositionsResponseEntryList_member               smithy.SchemaExtensions
-	eListGeofenceCollectionsResponseEntry                       smithy.SchemaExtensions
-	eListGeofenceCollectionsResponseEntry_CollectionName        smithy.SchemaExtensions
-	eListGeofenceCollectionsResponseEntry_Description           smithy.SchemaExtensions
-	eListGeofenceCollectionsResponseEntry_PricingPlan           smithy.SchemaExtensions
-	eListGeofenceCollectionsResponseEntry_PricingPlanDataSource smithy.SchemaExtensions
-	eListGeofenceCollectionsResponseEntry_CreateTime            smithy.SchemaExtensions
-	eListGeofenceCollectionsResponseEntry_UpdateTime            smithy.SchemaExtensions
-	e_ListGeofenceCollectionsResponseEntryList                  smithy.SchemaExtensions
-	e_ListGeofenceCollectionsResponseEntryList_member           smithy.SchemaExtensions
-	eListGeofenceResponseEntry                                  smithy.SchemaExtensions
-	eListGeofenceResponseEntry_GeofenceId                       smithy.SchemaExtensions
-	eListGeofenceResponseEntry_Geometry                         smithy.SchemaExtensions
-	eListGeofenceResponseEntry_Status                           smithy.SchemaExtensions
-	eListGeofenceResponseEntry_CreateTime                       smithy.SchemaExtensions
-	eListGeofenceResponseEntry_UpdateTime                       smithy.SchemaExtensions
-	eListGeofenceResponseEntry_GeofenceProperties               smithy.SchemaExtensions
-	e_ListGeofenceResponseEntryList                             smithy.SchemaExtensions
-	e_ListGeofenceResponseEntryList_member                      smithy.SchemaExtensions
-	eListJobsResponseEntry                                      smithy.SchemaExtensions
-	eListJobsResponseEntry_Action                               smithy.SchemaExtensions
-	eListJobsResponseEntry_ActionOptions                        smithy.SchemaExtensions
-	eListJobsResponseEntry_CreatedAt                            smithy.SchemaExtensions
-	eListJobsResponseEntry_ExecutionRoleArn                     smithy.SchemaExtensions
-	eListJobsResponseEntry_EndedAt                              smithy.SchemaExtensions
-	eListJobsResponseEntry_Error                                smithy.SchemaExtensions
-	eListJobsResponseEntry_InputOptions                         smithy.SchemaExtensions
-	eListJobsResponseEntry_JobId                                smithy.SchemaExtensions
-	eListJobsResponseEntry_JobArn                               smithy.SchemaExtensions
-	eListJobsResponseEntry_Name                                 smithy.SchemaExtensions
-	eListJobsResponseEntry_OutputOptions                        smithy.SchemaExtensions
-	eListJobsResponseEntry_Status                               smithy.SchemaExtensions
-	eListJobsResponseEntry_UpdatedAt                            smithy.SchemaExtensions
-	e_ListJobsResponseEntryList                                 smithy.SchemaExtensions
-	e_ListJobsResponseEntryList_member                          smithy.SchemaExtensions
-	eListKeysResponseEntry                                      smithy.SchemaExtensions
-	eListKeysResponseEntry_KeyName                              smithy.SchemaExtensions
-	eListKeysResponseEntry_ExpireTime                           smithy.SchemaExtensions
-	eListKeysResponseEntry_Description                          smithy.SchemaExtensions
-	eListKeysResponseEntry_Restrictions                         smithy.SchemaExtensions
-	eListKeysResponseEntry_CreateTime                           smithy.SchemaExtensions
-	eListKeysResponseEntry_UpdateTime                           smithy.SchemaExtensions
-	e_ListKeysResponseEntryList                                 smithy.SchemaExtensions
-	e_ListKeysResponseEntryList_member                          smithy.SchemaExtensions
-	eListMapsResponseEntry                                      smithy.SchemaExtensions
-	eListMapsResponseEntry_MapName                              smithy.SchemaExtensions
-	eListMapsResponseEntry_Description                          smithy.SchemaExtensions
-	eListMapsResponseEntry_DataSource                           smithy.SchemaExtensions
-	eListMapsResponseEntry_PricingPlan                          smithy.SchemaExtensions
-	eListMapsResponseEntry_CreateTime                           smithy.SchemaExtensions
-	eListMapsResponseEntry_UpdateTime                           smithy.SchemaExtensions
-	e_ListMapsResponseEntryList                                 smithy.SchemaExtensions
-	e_ListMapsResponseEntryList_member                          smithy.SchemaExtensions
-	eListPlaceIndexesResponseEntry                              smithy.SchemaExtensions
-	eListPlaceIndexesResponseEntry_IndexName                    smithy.SchemaExtensions
-	eListPlaceIndexesResponseEntry_Description                  smithy.SchemaExtensions
-	eListPlaceIndexesResponseEntry_DataSource                   smithy.SchemaExtensions
-	eListPlaceIndexesResponseEntry_PricingPlan                  smithy.SchemaExtensions
-	eListPlaceIndexesResponseEntry_CreateTime                   smithy.SchemaExtensions
-	eListPlaceIndexesResponseEntry_UpdateTime                   smithy.SchemaExtensions
-	e_ListPlaceIndexesResponseEntryList                         smithy.SchemaExtensions
-	e_ListPlaceIndexesResponseEntryList_member                  smithy.SchemaExtensions
-	eListRouteCalculatorsResponseEntry                          smithy.SchemaExtensions
-	eListRouteCalculatorsResponseEntry_CalculatorName           smithy.SchemaExtensions
-	eListRouteCalculatorsResponseEntry_Description              smithy.SchemaExtensions
-	eListRouteCalculatorsResponseEntry_DataSource               smithy.SchemaExtensions
-	eListRouteCalculatorsResponseEntry_PricingPlan              smithy.SchemaExtensions
-	eListRouteCalculatorsResponseEntry_CreateTime               smithy.SchemaExtensions
-	eListRouteCalculatorsResponseEntry_UpdateTime               smithy.SchemaExtensions
-	e_ListRouteCalculatorsResponseEntryList                     smithy.SchemaExtensions
-	e_ListRouteCalculatorsResponseEntryList_member              smithy.SchemaExtensions
-	eListTrackersResponseEntry                                  smithy.SchemaExtensions
-	eListTrackersResponseEntry_TrackerName                      smithy.SchemaExtensions
-	eListTrackersResponseEntry_Description                      smithy.SchemaExtensions
-	eListTrackersResponseEntry_PricingPlan                      smithy.SchemaExtensions
-	eListTrackersResponseEntry_PricingPlanDataSource            smithy.SchemaExtensions
-	eListTrackersResponseEntry_CreateTime                       smithy.SchemaExtensions
-	eListTrackersResponseEntry_UpdateTime                       smithy.SchemaExtensions
-	e_ListTrackersResponseEntryList                             smithy.SchemaExtensions
-	e_ListTrackersResponseEntryList_member                      smithy.SchemaExtensions
-	eLteCellDetails                                             smithy.SchemaExtensions
-	eLteCellDetails_CellId                                      smithy.SchemaExtensions
-	eLteCellDetails_Mcc                                         smithy.SchemaExtensions
-	eLteCellDetails_Mnc                                         smithy.SchemaExtensions
-	eLteCellDetails_LocalId                                     smithy.SchemaExtensions
-	eLteCellDetails_NetworkMeasurements                         smithy.SchemaExtensions
-	eLteCellDetails_TimingAdvance                               smithy.SchemaExtensions
-	eLteCellDetails_NrCapable                                   smithy.SchemaExtensions
-	eLteCellDetails_Rsrp                                        smithy.SchemaExtensions
-	eLteCellDetails_Rsrq                                        smithy.SchemaExtensions
-	eLteCellDetails_Tac                                         smithy.SchemaExtensions
-	e_LteCellDetailsList                                        smithy.SchemaExtensions
-	e_LteCellDetailsList_member                                 smithy.SchemaExtensions
-	eLteLocalId                                                 smithy.SchemaExtensions
-	eLteLocalId_Earfcn                                          smithy.SchemaExtensions
-	eLteLocalId_Pci                                             smithy.SchemaExtensions
-	eLteNetworkMeasurements                                     smithy.SchemaExtensions
-	eLteNetworkMeasurements_Earfcn                              smithy.SchemaExtensions
-	eLteNetworkMeasurements_CellId                              smithy.SchemaExtensions
-	eLteNetworkMeasurements_Pci                                 smithy.SchemaExtensions
-	eLteNetworkMeasurements_Rsrp                                smithy.SchemaExtensions
-	eLteNetworkMeasurements_Rsrq                                smithy.SchemaExtensions
-	e_LteNetworkMeasurementsList                                smithy.SchemaExtensions
-	e_LteNetworkMeasurementsList_member                         smithy.SchemaExtensions
-	eMapConfiguration                                           smithy.SchemaExtensions
-	eMapConfiguration_Style                                     smithy.SchemaExtensions
-	eMapConfiguration_PoliticalView                             smithy.SchemaExtensions
-	eMapConfiguration_CustomLayers                              smithy.SchemaExtensions
-	eMapConfigurationUpdate                                     smithy.SchemaExtensions
-	eMapConfigurationUpdate_PoliticalView                       smithy.SchemaExtensions
-	eMapConfigurationUpdate_CustomLayers                        smithy.SchemaExtensions
-	e_MapStyle                                                  smithy.SchemaExtensions
-	e_MultiLinearRings                                          smithy.SchemaExtensions
-	e_MultiLinearRings_member                                   smithy.SchemaExtensions
-	e_NearestDistance                                           smithy.SchemaExtensions
-	e_OptimizationMode                                          smithy.SchemaExtensions
-	e_Pci                                                       smithy.SchemaExtensions
-	ePlace                                                      smithy.SchemaExtensions
-	ePlace_Label                                                smithy.SchemaExtensions
-	ePlace_Geometry                                             smithy.SchemaExtensions
-	ePlace_AddressNumber                                        smithy.SchemaExtensions
-	ePlace_Street                                               smithy.SchemaExtensions
-	ePlace_Neighborhood                                         smithy.SchemaExtensions
-	ePlace_Municipality                                         smithy.SchemaExtensions
-	ePlace_SubRegion                                            smithy.SchemaExtensions
-	ePlace_Region                                               smithy.SchemaExtensions
-	ePlace_Country                                              smithy.SchemaExtensions
-	ePlace_PostalCode                                           smithy.SchemaExtensions
-	ePlace_Interpolated                                         smithy.SchemaExtensions
-	ePlace_TimeZone                                             smithy.SchemaExtensions
-	ePlace_UnitType                                             smithy.SchemaExtensions
-	ePlace_UnitNumber                                           smithy.SchemaExtensions
-	ePlace_Categories                                           smithy.SchemaExtensions
-	ePlace_SupplementalCategories                               smithy.SchemaExtensions
-	ePlace_SubMunicipality                                      smithy.SchemaExtensions
-	e_PlaceCategory                                             smithy.SchemaExtensions
-	e_PlaceCategoryList                                         smithy.SchemaExtensions
-	e_PlaceCategoryList_member                                  smithy.SchemaExtensions
-	ePlaceGeometry                                              smithy.SchemaExtensions
-	ePlaceGeometry_Point                                        smithy.SchemaExtensions
-	e_PlaceId                                                   smithy.SchemaExtensions
-	e_PlaceIndexSearchResultLimit                               smithy.SchemaExtensions
-	e_PlaceSupplementalCategory                                 smithy.SchemaExtensions
-	e_PlaceSupplementalCategoryList                             smithy.SchemaExtensions
-	e_PlaceSupplementalCategoryList_member                      smithy.SchemaExtensions
-	e_Position                                                  smithy.SchemaExtensions
-	e_Position_member                                           smithy.SchemaExtensions
-	ePositionalAccuracy                                         smithy.SchemaExtensions
-	ePositionalAccuracy_Horizontal                              smithy.SchemaExtensions
-	e_PositionFiltering                                         smithy.SchemaExtensions
-	e_PositionList                                              smithy.SchemaExtensions
-	e_PositionList_member                                       smithy.SchemaExtensions
-	e_PositionPropertyMap                                       smithy.SchemaExtensions
-	e_PositionPropertyMap_key                                   smithy.SchemaExtensions
-	e_PositionPropertyMap_value                                 smithy.SchemaExtensions
-	e_PricingPlan                                               smithy.SchemaExtensions
-	e_PropertyMap                                               smithy.SchemaExtensions
-	e_PropertyMap_key                                           smithy.SchemaExtensions
-	e_PropertyMap_value                                         smithy.SchemaExtensions
-	e_RefererPattern                                            smithy.SchemaExtensions
-	e_RefererPatternList                                        smithy.SchemaExtensions
-	e_RefererPatternList_member                                 smithy.SchemaExtensions
-	e_ResourceDescription                                       smithy.SchemaExtensions
-	e_ResourceName                                              smithy.SchemaExtensions
-	eResourceNotFoundException                                  smithy.SchemaExtensions
-	eResourceNotFoundException_Message                          smithy.SchemaExtensions
-	e_RouteMatrix                                               smithy.SchemaExtensions
-	e_RouteMatrix_member                                        smithy.SchemaExtensions
-	eRouteMatrixEntry                                           smithy.SchemaExtensions
-	eRouteMatrixEntry_Distance                                  smithy.SchemaExtensions
-	eRouteMatrixEntry_DurationSeconds                           smithy.SchemaExtensions
-	eRouteMatrixEntry_Error                                     smithy.SchemaExtensions
-	eRouteMatrixEntryError                                      smithy.SchemaExtensions
-	eRouteMatrixEntryError_Code                                 smithy.SchemaExtensions
-	eRouteMatrixEntryError_Message                              smithy.SchemaExtensions
-	e_RouteMatrixErrorCode                                      smithy.SchemaExtensions
-	e_RouteMatrixRow                                            smithy.SchemaExtensions
-	e_RouteMatrixRow_member                                     smithy.SchemaExtensions
-	e_Rsrp                                                      smithy.SchemaExtensions
-	e_Rsrq                                                      smithy.SchemaExtensions
-	eSearchForPositionResult                                    smithy.SchemaExtensions
-	eSearchForPositionResult_Place                              smithy.SchemaExtensions
-	eSearchForPositionResult_Distance                           smithy.SchemaExtensions
-	eSearchForPositionResult_PlaceId                            smithy.SchemaExtensions
-	e_SearchForPositionResultList                               smithy.SchemaExtensions
-	e_SearchForPositionResultList_member                        smithy.SchemaExtensions
-	eSearchForSuggestionsResult                                 smithy.SchemaExtensions
-	eSearchForSuggestionsResult_Text                            smithy.SchemaExtensions
-	eSearchForSuggestionsResult_PlaceId                         smithy.SchemaExtensions
-	eSearchForSuggestionsResult_Categories                      smithy.SchemaExtensions
-	eSearchForSuggestionsResult_SupplementalCategories          smithy.SchemaExtensions
-	e_SearchForSuggestionsResultList                            smithy.SchemaExtensions
-	e_SearchForSuggestionsResultList_member                     smithy.SchemaExtensions
-	eSearchForTextResult                                        smithy.SchemaExtensions
-	eSearchForTextResult_Place                                  smithy.SchemaExtensions
-	eSearchForTextResult_Distance                               smithy.SchemaExtensions
-	eSearchForTextResult_Relevance                              smithy.SchemaExtensions
-	eSearchForTextResult_PlaceId                                smithy.SchemaExtensions
-	e_SearchForTextResultList                                   smithy.SchemaExtensions
-	e_SearchForTextResultList_member                            smithy.SchemaExtensions
-	eSearchPlaceIndexForPositionSummary                         smithy.SchemaExtensions
-	eSearchPlaceIndexForPositionSummary_Position                smithy.SchemaExtensions
-	eSearchPlaceIndexForPositionSummary_MaxResults              smithy.SchemaExtensions
-	eSearchPlaceIndexForPositionSummary_DataSource              smithy.SchemaExtensions
-	eSearchPlaceIndexForPositionSummary_Language                smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsSummary                      smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsSummary_Text                 smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsSummary_BiasPosition         smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsSummary_FilterBBox           smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsSummary_FilterCountries      smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsSummary_MaxResults           smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsSummary_DataSource           smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsSummary_Language             smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsSummary_FilterCategories     smithy.SchemaExtensions
-	eSearchPlaceIndexForTextSummary                             smithy.SchemaExtensions
-	eSearchPlaceIndexForTextSummary_Text                        smithy.SchemaExtensions
-	eSearchPlaceIndexForTextSummary_BiasPosition                smithy.SchemaExtensions
-	eSearchPlaceIndexForTextSummary_FilterBBox                  smithy.SchemaExtensions
-	eSearchPlaceIndexForTextSummary_FilterCountries             smithy.SchemaExtensions
-	eSearchPlaceIndexForTextSummary_MaxResults                  smithy.SchemaExtensions
-	eSearchPlaceIndexForTextSummary_ResultBBox                  smithy.SchemaExtensions
-	eSearchPlaceIndexForTextSummary_DataSource                  smithy.SchemaExtensions
-	eSearchPlaceIndexForTextSummary_Language                    smithy.SchemaExtensions
-	eSearchPlaceIndexForTextSummary_FilterCategories            smithy.SchemaExtensions
-	e_SensitiveBoolean                                          smithy.SchemaExtensions
-	e_SensitiveDouble                                           smithy.SchemaExtensions
-	e_SensitiveInteger                                          smithy.SchemaExtensions
-	e_SensitiveString                                           smithy.SchemaExtensions
-	eServiceQuotaExceededException                              smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                      smithy.SchemaExtensions
-	e_Sha1CertificateFingerprint                                smithy.SchemaExtensions
-	e_SpeedUnit                                                 smithy.SchemaExtensions
-	e_Status                                                    smithy.SchemaExtensions
-	eStep                                                       smithy.SchemaExtensions
-	eStep_StartPosition                                         smithy.SchemaExtensions
-	eStep_EndPosition                                           smithy.SchemaExtensions
-	eStep_Distance                                              smithy.SchemaExtensions
-	eStep_DurationSeconds                                       smithy.SchemaExtensions
-	eStep_GeometryOffset                                        smithy.SchemaExtensions
-	e_StepList                                                  smithy.SchemaExtensions
-	e_StepList_member                                           smithy.SchemaExtensions
-	e_TagKey                                                    smithy.SchemaExtensions
-	e_TagKeys                                                   smithy.SchemaExtensions
-	e_TagKeys_member                                            smithy.SchemaExtensions
-	e_TagMap                                                    smithy.SchemaExtensions
-	e_TagMap_key                                                smithy.SchemaExtensions
-	e_TagMap_value                                              smithy.SchemaExtensions
-	e_TagValue                                                  smithy.SchemaExtensions
-	eThrottlingException                                        smithy.SchemaExtensions
-	eThrottlingException_Message                                smithy.SchemaExtensions
-	e_Timestamp                                                 smithy.SchemaExtensions
-	eTimeZone                                                   smithy.SchemaExtensions
-	eTimeZone_Name                                              smithy.SchemaExtensions
-	eTimeZone_Offset                                            smithy.SchemaExtensions
-	e_Token                                                     smithy.SchemaExtensions
-	eTrackingFilterGeometry                                     smithy.SchemaExtensions
-	eTrackingFilterGeometry_Polygon                             smithy.SchemaExtensions
-	e_TravelMode                                                smithy.SchemaExtensions
-	eTruckDimensions                                            smithy.SchemaExtensions
-	eTruckDimensions_Length                                     smithy.SchemaExtensions
-	eTruckDimensions_Height                                     smithy.SchemaExtensions
-	eTruckDimensions_Width                                      smithy.SchemaExtensions
-	eTruckDimensions_Unit                                       smithy.SchemaExtensions
-	eTruckWeight                                                smithy.SchemaExtensions
-	eTruckWeight_Total                                          smithy.SchemaExtensions
-	eTruckWeight_Unit                                           smithy.SchemaExtensions
-	e_Uuid                                                      smithy.SchemaExtensions
-	eValidateAddressActionOptions                               smithy.SchemaExtensions
-	eValidateAddressActionOptions_AdditionalFeatures            smithy.SchemaExtensions
-	e_ValidateAddressAdditionalFeature                          smithy.SchemaExtensions
-	e_ValidateAddressAdditionalFeatureList                      smithy.SchemaExtensions
-	e_ValidateAddressAdditionalFeatureList_member               smithy.SchemaExtensions
-	eValidationException                                        smithy.SchemaExtensions
-	eValidationException_Message                                smithy.SchemaExtensions
-	eValidationException_Reason                                 smithy.SchemaExtensions
-	eValidationException_FieldList                              smithy.SchemaExtensions
-	eValidationExceptionField                                   smithy.SchemaExtensions
-	eValidationExceptionField_Name                              smithy.SchemaExtensions
-	eValidationExceptionField_Message                           smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                              smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                       smithy.SchemaExtensions
-	e_ValidationExceptionReason                                 smithy.SchemaExtensions
-	e_VehicleWeightUnit                                         smithy.SchemaExtensions
-	e_WaypointPositionList                                      smithy.SchemaExtensions
-	e_WaypointPositionList_member                               smithy.SchemaExtensions
-	eWiFiAccessPoint                                            smithy.SchemaExtensions
-	eWiFiAccessPoint_MacAddress                                 smithy.SchemaExtensions
-	eWiFiAccessPoint_Rss                                        smithy.SchemaExtensions
-	e_WiFiAccessPointList                                       smithy.SchemaExtensions
-	e_WiFiAccessPointList_member                                smithy.SchemaExtensions
-	eAssociateTrackerConsumerRequest                            smithy.SchemaExtensions
-	eAssociateTrackerConsumerRequest_TrackerName                smithy.SchemaExtensions
-	eAssociateTrackerConsumerRequest_ConsumerArn                smithy.SchemaExtensions
-	eAssociateTrackerConsumerResponse                           smithy.SchemaExtensions
-	eBatchDeleteDevicePositionHistoryRequest                    smithy.SchemaExtensions
-	eBatchDeleteDevicePositionHistoryRequest_TrackerName        smithy.SchemaExtensions
-	eBatchDeleteDevicePositionHistoryRequest_DeviceIds          smithy.SchemaExtensions
-	eBatchDeleteDevicePositionHistoryResponse                   smithy.SchemaExtensions
-	eBatchDeleteDevicePositionHistoryResponse_Errors            smithy.SchemaExtensions
-	eBatchDeleteGeofenceRequest                                 smithy.SchemaExtensions
-	eBatchDeleteGeofenceRequest_CollectionName                  smithy.SchemaExtensions
-	eBatchDeleteGeofenceRequest_GeofenceIds                     smithy.SchemaExtensions
-	eBatchDeleteGeofenceResponse                                smithy.SchemaExtensions
-	eBatchDeleteGeofenceResponse_Errors                         smithy.SchemaExtensions
-	eBatchEvaluateGeofencesRequest                              smithy.SchemaExtensions
-	eBatchEvaluateGeofencesRequest_CollectionName               smithy.SchemaExtensions
-	eBatchEvaluateGeofencesRequest_DevicePositionUpdates        smithy.SchemaExtensions
-	eBatchEvaluateGeofencesResponse                             smithy.SchemaExtensions
-	eBatchEvaluateGeofencesResponse_Errors                      smithy.SchemaExtensions
-	eBatchGetDevicePositionRequest                              smithy.SchemaExtensions
-	eBatchGetDevicePositionRequest_TrackerName                  smithy.SchemaExtensions
-	eBatchGetDevicePositionRequest_DeviceIds                    smithy.SchemaExtensions
-	eBatchGetDevicePositionResponse                             smithy.SchemaExtensions
-	eBatchGetDevicePositionResponse_Errors                      smithy.SchemaExtensions
-	eBatchGetDevicePositionResponse_DevicePositions             smithy.SchemaExtensions
-	eBatchPutGeofenceRequest                                    smithy.SchemaExtensions
-	eBatchPutGeofenceRequest_CollectionName                     smithy.SchemaExtensions
-	eBatchPutGeofenceRequest_Entries                            smithy.SchemaExtensions
-	eBatchPutGeofenceResponse                                   smithy.SchemaExtensions
-	eBatchPutGeofenceResponse_Successes                         smithy.SchemaExtensions
-	eBatchPutGeofenceResponse_Errors                            smithy.SchemaExtensions
-	eBatchUpdateDevicePositionRequest                           smithy.SchemaExtensions
-	eBatchUpdateDevicePositionRequest_TrackerName               smithy.SchemaExtensions
-	eBatchUpdateDevicePositionRequest_Updates                   smithy.SchemaExtensions
-	eBatchUpdateDevicePositionResponse                          smithy.SchemaExtensions
-	eBatchUpdateDevicePositionResponse_Errors                   smithy.SchemaExtensions
-	eCalculateRouteRequest                                      smithy.SchemaExtensions
-	eCalculateRouteRequest_CalculatorName                       smithy.SchemaExtensions
-	eCalculateRouteRequest_DeparturePosition                    smithy.SchemaExtensions
-	eCalculateRouteRequest_DestinationPosition                  smithy.SchemaExtensions
-	eCalculateRouteRequest_WaypointPositions                    smithy.SchemaExtensions
-	eCalculateRouteRequest_TravelMode                           smithy.SchemaExtensions
-	eCalculateRouteRequest_DepartureTime                        smithy.SchemaExtensions
-	eCalculateRouteRequest_DepartNow                            smithy.SchemaExtensions
-	eCalculateRouteRequest_DistanceUnit                         smithy.SchemaExtensions
-	eCalculateRouteRequest_IncludeLegGeometry                   smithy.SchemaExtensions
-	eCalculateRouteRequest_CarModeOptions                       smithy.SchemaExtensions
-	eCalculateRouteRequest_TruckModeOptions                     smithy.SchemaExtensions
-	eCalculateRouteRequest_ArrivalTime                          smithy.SchemaExtensions
-	eCalculateRouteRequest_OptimizeFor                          smithy.SchemaExtensions
-	eCalculateRouteRequest_Key                                  smithy.SchemaExtensions
-	eCalculateRouteMatrixRequest                                smithy.SchemaExtensions
-	eCalculateRouteMatrixRequest_CalculatorName                 smithy.SchemaExtensions
-	eCalculateRouteMatrixRequest_DeparturePositions             smithy.SchemaExtensions
-	eCalculateRouteMatrixRequest_DestinationPositions           smithy.SchemaExtensions
-	eCalculateRouteMatrixRequest_TravelMode                     smithy.SchemaExtensions
-	eCalculateRouteMatrixRequest_DepartureTime                  smithy.SchemaExtensions
-	eCalculateRouteMatrixRequest_DepartNow                      smithy.SchemaExtensions
-	eCalculateRouteMatrixRequest_DistanceUnit                   smithy.SchemaExtensions
-	eCalculateRouteMatrixRequest_CarModeOptions                 smithy.SchemaExtensions
-	eCalculateRouteMatrixRequest_TruckModeOptions               smithy.SchemaExtensions
-	eCalculateRouteMatrixRequest_Key                            smithy.SchemaExtensions
-	eCalculateRouteMatrixResponse                               smithy.SchemaExtensions
-	eCalculateRouteMatrixResponse_RouteMatrix                   smithy.SchemaExtensions
-	eCalculateRouteMatrixResponse_SnappedDeparturePositions     smithy.SchemaExtensions
-	eCalculateRouteMatrixResponse_SnappedDestinationPositions   smithy.SchemaExtensions
-	eCalculateRouteMatrixResponse_Summary                       smithy.SchemaExtensions
-	eCalculateRouteResponse                                     smithy.SchemaExtensions
-	eCalculateRouteResponse_Legs                                smithy.SchemaExtensions
-	eCalculateRouteResponse_Summary                             smithy.SchemaExtensions
-	eCancelJobRequest                                           smithy.SchemaExtensions
-	eCancelJobRequest_JobId                                     smithy.SchemaExtensions
-	eCancelJobResponse                                          smithy.SchemaExtensions
-	eCancelJobResponse_JobArn                                   smithy.SchemaExtensions
-	eCancelJobResponse_JobId                                    smithy.SchemaExtensions
-	eCancelJobResponse_Status                                   smithy.SchemaExtensions
-	eCreateGeofenceCollectionRequest                            smithy.SchemaExtensions
-	eCreateGeofenceCollectionRequest_CollectionName             smithy.SchemaExtensions
-	eCreateGeofenceCollectionRequest_PricingPlan                smithy.SchemaExtensions
-	eCreateGeofenceCollectionRequest_PricingPlanDataSource      smithy.SchemaExtensions
-	eCreateGeofenceCollectionRequest_Description                smithy.SchemaExtensions
-	eCreateGeofenceCollectionRequest_Tags                       smithy.SchemaExtensions
-	eCreateGeofenceCollectionRequest_KmsKeyId                   smithy.SchemaExtensions
-	eCreateGeofenceCollectionResponse                           smithy.SchemaExtensions
-	eCreateGeofenceCollectionResponse_CollectionName            smithy.SchemaExtensions
-	eCreateGeofenceCollectionResponse_CollectionArn             smithy.SchemaExtensions
-	eCreateGeofenceCollectionResponse_CreateTime                smithy.SchemaExtensions
-	eCreateKeyRequest                                           smithy.SchemaExtensions
-	eCreateKeyRequest_KeyName                                   smithy.SchemaExtensions
-	eCreateKeyRequest_Restrictions                              smithy.SchemaExtensions
-	eCreateKeyRequest_Description                               smithy.SchemaExtensions
-	eCreateKeyRequest_ExpireTime                                smithy.SchemaExtensions
-	eCreateKeyRequest_NoExpiry                                  smithy.SchemaExtensions
-	eCreateKeyRequest_Tags                                      smithy.SchemaExtensions
-	eCreateKeyResponse                                          smithy.SchemaExtensions
-	eCreateKeyResponse_Key                                      smithy.SchemaExtensions
-	eCreateKeyResponse_KeyArn                                   smithy.SchemaExtensions
-	eCreateKeyResponse_KeyName                                  smithy.SchemaExtensions
-	eCreateKeyResponse_CreateTime                               smithy.SchemaExtensions
-	eCreateMapRequest                                           smithy.SchemaExtensions
-	eCreateMapRequest_MapName                                   smithy.SchemaExtensions
-	eCreateMapRequest_Configuration                             smithy.SchemaExtensions
-	eCreateMapRequest_PricingPlan                               smithy.SchemaExtensions
-	eCreateMapRequest_Description                               smithy.SchemaExtensions
-	eCreateMapRequest_Tags                                      smithy.SchemaExtensions
-	eCreateMapResponse                                          smithy.SchemaExtensions
-	eCreateMapResponse_MapName                                  smithy.SchemaExtensions
-	eCreateMapResponse_MapArn                                   smithy.SchemaExtensions
-	eCreateMapResponse_CreateTime                               smithy.SchemaExtensions
-	eCreatePlaceIndexRequest                                    smithy.SchemaExtensions
-	eCreatePlaceIndexRequest_IndexName                          smithy.SchemaExtensions
-	eCreatePlaceIndexRequest_DataSource                         smithy.SchemaExtensions
-	eCreatePlaceIndexRequest_PricingPlan                        smithy.SchemaExtensions
-	eCreatePlaceIndexRequest_Description                        smithy.SchemaExtensions
-	eCreatePlaceIndexRequest_DataSourceConfiguration            smithy.SchemaExtensions
-	eCreatePlaceIndexRequest_Tags                               smithy.SchemaExtensions
-	eCreatePlaceIndexResponse                                   smithy.SchemaExtensions
-	eCreatePlaceIndexResponse_IndexName                         smithy.SchemaExtensions
-	eCreatePlaceIndexResponse_IndexArn                          smithy.SchemaExtensions
-	eCreatePlaceIndexResponse_CreateTime                        smithy.SchemaExtensions
-	eCreateRouteCalculatorRequest                               smithy.SchemaExtensions
-	eCreateRouteCalculatorRequest_CalculatorName                smithy.SchemaExtensions
-	eCreateRouteCalculatorRequest_DataSource                    smithy.SchemaExtensions
-	eCreateRouteCalculatorRequest_PricingPlan                   smithy.SchemaExtensions
-	eCreateRouteCalculatorRequest_Description                   smithy.SchemaExtensions
-	eCreateRouteCalculatorRequest_Tags                          smithy.SchemaExtensions
-	eCreateRouteCalculatorResponse                              smithy.SchemaExtensions
-	eCreateRouteCalculatorResponse_CalculatorName               smithy.SchemaExtensions
-	eCreateRouteCalculatorResponse_CalculatorArn                smithy.SchemaExtensions
-	eCreateRouteCalculatorResponse_CreateTime                   smithy.SchemaExtensions
-	eCreateTrackerRequest                                       smithy.SchemaExtensions
-	eCreateTrackerRequest_TrackerName                           smithy.SchemaExtensions
-	eCreateTrackerRequest_PricingPlan                           smithy.SchemaExtensions
-	eCreateTrackerRequest_KmsKeyId                              smithy.SchemaExtensions
-	eCreateTrackerRequest_PricingPlanDataSource                 smithy.SchemaExtensions
-	eCreateTrackerRequest_Description                           smithy.SchemaExtensions
-	eCreateTrackerRequest_Tags                                  smithy.SchemaExtensions
-	eCreateTrackerRequest_PositionFiltering                     smithy.SchemaExtensions
-	eCreateTrackerRequest_EventBridgeEnabled                    smithy.SchemaExtensions
-	eCreateTrackerRequest_KmsKeyEnableGeospatialQueries         smithy.SchemaExtensions
-	eCreateTrackerResponse                                      smithy.SchemaExtensions
-	eCreateTrackerResponse_TrackerName                          smithy.SchemaExtensions
-	eCreateTrackerResponse_TrackerArn                           smithy.SchemaExtensions
-	eCreateTrackerResponse_CreateTime                           smithy.SchemaExtensions
-	eDeleteGeofenceCollectionRequest                            smithy.SchemaExtensions
-	eDeleteGeofenceCollectionRequest_CollectionName             smithy.SchemaExtensions
-	eDeleteGeofenceCollectionResponse                           smithy.SchemaExtensions
-	eDeleteKeyRequest                                           smithy.SchemaExtensions
-	eDeleteKeyRequest_KeyName                                   smithy.SchemaExtensions
-	eDeleteKeyRequest_ForceDelete                               smithy.SchemaExtensions
-	eDeleteKeyResponse                                          smithy.SchemaExtensions
-	eDeleteMapRequest                                           smithy.SchemaExtensions
-	eDeleteMapRequest_MapName                                   smithy.SchemaExtensions
-	eDeleteMapResponse                                          smithy.SchemaExtensions
-	eDeletePlaceIndexRequest                                    smithy.SchemaExtensions
-	eDeletePlaceIndexRequest_IndexName                          smithy.SchemaExtensions
-	eDeletePlaceIndexResponse                                   smithy.SchemaExtensions
-	eDeleteRouteCalculatorRequest                               smithy.SchemaExtensions
-	eDeleteRouteCalculatorRequest_CalculatorName                smithy.SchemaExtensions
-	eDeleteRouteCalculatorResponse                              smithy.SchemaExtensions
-	eDeleteTrackerRequest                                       smithy.SchemaExtensions
-	eDeleteTrackerRequest_TrackerName                           smithy.SchemaExtensions
-	eDeleteTrackerResponse                                      smithy.SchemaExtensions
-	eDescribeGeofenceCollectionRequest                          smithy.SchemaExtensions
-	eDescribeGeofenceCollectionRequest_CollectionName           smithy.SchemaExtensions
-	eDescribeGeofenceCollectionResponse                         smithy.SchemaExtensions
-	eDescribeGeofenceCollectionResponse_CollectionName          smithy.SchemaExtensions
-	eDescribeGeofenceCollectionResponse_CollectionArn           smithy.SchemaExtensions
-	eDescribeGeofenceCollectionResponse_Description             smithy.SchemaExtensions
-	eDescribeGeofenceCollectionResponse_PricingPlan             smithy.SchemaExtensions
-	eDescribeGeofenceCollectionResponse_PricingPlanDataSource   smithy.SchemaExtensions
-	eDescribeGeofenceCollectionResponse_KmsKeyId                smithy.SchemaExtensions
-	eDescribeGeofenceCollectionResponse_Tags                    smithy.SchemaExtensions
-	eDescribeGeofenceCollectionResponse_CreateTime              smithy.SchemaExtensions
-	eDescribeGeofenceCollectionResponse_UpdateTime              smithy.SchemaExtensions
-	eDescribeGeofenceCollectionResponse_GeofenceCount           smithy.SchemaExtensions
-	eDescribeKeyRequest                                         smithy.SchemaExtensions
-	eDescribeKeyRequest_KeyName                                 smithy.SchemaExtensions
-	eDescribeKeyResponse                                        smithy.SchemaExtensions
-	eDescribeKeyResponse_Key                                    smithy.SchemaExtensions
-	eDescribeKeyResponse_KeyArn                                 smithy.SchemaExtensions
-	eDescribeKeyResponse_KeyName                                smithy.SchemaExtensions
-	eDescribeKeyResponse_Restrictions                           smithy.SchemaExtensions
-	eDescribeKeyResponse_CreateTime                             smithy.SchemaExtensions
-	eDescribeKeyResponse_ExpireTime                             smithy.SchemaExtensions
-	eDescribeKeyResponse_UpdateTime                             smithy.SchemaExtensions
-	eDescribeKeyResponse_Description                            smithy.SchemaExtensions
-	eDescribeKeyResponse_Tags                                   smithy.SchemaExtensions
-	eDescribeMapRequest                                         smithy.SchemaExtensions
-	eDescribeMapRequest_MapName                                 smithy.SchemaExtensions
-	eDescribeMapResponse                                        smithy.SchemaExtensions
-	eDescribeMapResponse_MapName                                smithy.SchemaExtensions
-	eDescribeMapResponse_MapArn                                 smithy.SchemaExtensions
-	eDescribeMapResponse_PricingPlan                            smithy.SchemaExtensions
-	eDescribeMapResponse_DataSource                             smithy.SchemaExtensions
-	eDescribeMapResponse_Configuration                          smithy.SchemaExtensions
-	eDescribeMapResponse_Description                            smithy.SchemaExtensions
-	eDescribeMapResponse_Tags                                   smithy.SchemaExtensions
-	eDescribeMapResponse_CreateTime                             smithy.SchemaExtensions
-	eDescribeMapResponse_UpdateTime                             smithy.SchemaExtensions
-	eDescribePlaceIndexRequest                                  smithy.SchemaExtensions
-	eDescribePlaceIndexRequest_IndexName                        smithy.SchemaExtensions
-	eDescribePlaceIndexResponse                                 smithy.SchemaExtensions
-	eDescribePlaceIndexResponse_IndexName                       smithy.SchemaExtensions
-	eDescribePlaceIndexResponse_IndexArn                        smithy.SchemaExtensions
-	eDescribePlaceIndexResponse_PricingPlan                     smithy.SchemaExtensions
-	eDescribePlaceIndexResponse_Description                     smithy.SchemaExtensions
-	eDescribePlaceIndexResponse_CreateTime                      smithy.SchemaExtensions
-	eDescribePlaceIndexResponse_UpdateTime                      smithy.SchemaExtensions
-	eDescribePlaceIndexResponse_DataSource                      smithy.SchemaExtensions
-	eDescribePlaceIndexResponse_DataSourceConfiguration         smithy.SchemaExtensions
-	eDescribePlaceIndexResponse_Tags                            smithy.SchemaExtensions
-	eDescribeRouteCalculatorRequest                             smithy.SchemaExtensions
-	eDescribeRouteCalculatorRequest_CalculatorName              smithy.SchemaExtensions
-	eDescribeRouteCalculatorResponse                            smithy.SchemaExtensions
-	eDescribeRouteCalculatorResponse_CalculatorName             smithy.SchemaExtensions
-	eDescribeRouteCalculatorResponse_CalculatorArn              smithy.SchemaExtensions
-	eDescribeRouteCalculatorResponse_PricingPlan                smithy.SchemaExtensions
-	eDescribeRouteCalculatorResponse_Description                smithy.SchemaExtensions
-	eDescribeRouteCalculatorResponse_CreateTime                 smithy.SchemaExtensions
-	eDescribeRouteCalculatorResponse_UpdateTime                 smithy.SchemaExtensions
-	eDescribeRouteCalculatorResponse_DataSource                 smithy.SchemaExtensions
-	eDescribeRouteCalculatorResponse_Tags                       smithy.SchemaExtensions
-	eDescribeTrackerRequest                                     smithy.SchemaExtensions
-	eDescribeTrackerRequest_TrackerName                         smithy.SchemaExtensions
-	eDescribeTrackerResponse                                    smithy.SchemaExtensions
-	eDescribeTrackerResponse_TrackerName                        smithy.SchemaExtensions
-	eDescribeTrackerResponse_TrackerArn                         smithy.SchemaExtensions
-	eDescribeTrackerResponse_Description                        smithy.SchemaExtensions
-	eDescribeTrackerResponse_PricingPlan                        smithy.SchemaExtensions
-	eDescribeTrackerResponse_PricingPlanDataSource              smithy.SchemaExtensions
-	eDescribeTrackerResponse_Tags                               smithy.SchemaExtensions
-	eDescribeTrackerResponse_CreateTime                         smithy.SchemaExtensions
-	eDescribeTrackerResponse_UpdateTime                         smithy.SchemaExtensions
-	eDescribeTrackerResponse_KmsKeyId                           smithy.SchemaExtensions
-	eDescribeTrackerResponse_PositionFiltering                  smithy.SchemaExtensions
-	eDescribeTrackerResponse_EventBridgeEnabled                 smithy.SchemaExtensions
-	eDescribeTrackerResponse_KmsKeyEnableGeospatialQueries      smithy.SchemaExtensions
-	eDisassociateTrackerConsumerRequest                         smithy.SchemaExtensions
-	eDisassociateTrackerConsumerRequest_TrackerName             smithy.SchemaExtensions
-	eDisassociateTrackerConsumerRequest_ConsumerArn             smithy.SchemaExtensions
-	eDisassociateTrackerConsumerResponse                        smithy.SchemaExtensions
-	eForecastGeofenceEventsRequest                              smithy.SchemaExtensions
-	eForecastGeofenceEventsRequest_CollectionName               smithy.SchemaExtensions
-	eForecastGeofenceEventsRequest_DeviceState                  smithy.SchemaExtensions
-	eForecastGeofenceEventsRequest_TimeHorizonMinutes           smithy.SchemaExtensions
-	eForecastGeofenceEventsRequest_DistanceUnit                 smithy.SchemaExtensions
-	eForecastGeofenceEventsRequest_SpeedUnit                    smithy.SchemaExtensions
-	eForecastGeofenceEventsRequest_NextToken                    smithy.SchemaExtensions
-	eForecastGeofenceEventsRequest_MaxResults                   smithy.SchemaExtensions
-	eForecastGeofenceEventsResponse                             smithy.SchemaExtensions
-	eForecastGeofenceEventsResponse_ForecastedEvents            smithy.SchemaExtensions
-	eForecastGeofenceEventsResponse_NextToken                   smithy.SchemaExtensions
-	eForecastGeofenceEventsResponse_DistanceUnit                smithy.SchemaExtensions
-	eForecastGeofenceEventsResponse_SpeedUnit                   smithy.SchemaExtensions
-	eGetDevicePositionHistoryRequest                            smithy.SchemaExtensions
-	eGetDevicePositionHistoryRequest_TrackerName                smithy.SchemaExtensions
-	eGetDevicePositionHistoryRequest_DeviceId                   smithy.SchemaExtensions
-	eGetDevicePositionHistoryRequest_NextToken                  smithy.SchemaExtensions
-	eGetDevicePositionHistoryRequest_StartTimeInclusive         smithy.SchemaExtensions
-	eGetDevicePositionHistoryRequest_EndTimeExclusive           smithy.SchemaExtensions
-	eGetDevicePositionHistoryRequest_MaxResults                 smithy.SchemaExtensions
-	eGetDevicePositionHistoryResponse                           smithy.SchemaExtensions
-	eGetDevicePositionHistoryResponse_DevicePositions           smithy.SchemaExtensions
-	eGetDevicePositionHistoryResponse_NextToken                 smithy.SchemaExtensions
-	eGetDevicePositionRequest                                   smithy.SchemaExtensions
-	eGetDevicePositionRequest_TrackerName                       smithy.SchemaExtensions
-	eGetDevicePositionRequest_DeviceId                          smithy.SchemaExtensions
-	eGetDevicePositionResponse                                  smithy.SchemaExtensions
-	eGetDevicePositionResponse_DeviceId                         smithy.SchemaExtensions
-	eGetDevicePositionResponse_SampleTime                       smithy.SchemaExtensions
-	eGetDevicePositionResponse_ReceivedTime                     smithy.SchemaExtensions
-	eGetDevicePositionResponse_Position                         smithy.SchemaExtensions
-	eGetDevicePositionResponse_Accuracy                         smithy.SchemaExtensions
-	eGetDevicePositionResponse_PositionProperties               smithy.SchemaExtensions
-	eGetGeofenceRequest                                         smithy.SchemaExtensions
-	eGetGeofenceRequest_CollectionName                          smithy.SchemaExtensions
-	eGetGeofenceRequest_GeofenceId                              smithy.SchemaExtensions
-	eGetGeofenceResponse                                        smithy.SchemaExtensions
-	eGetGeofenceResponse_GeofenceId                             smithy.SchemaExtensions
-	eGetGeofenceResponse_Geometry                               smithy.SchemaExtensions
-	eGetGeofenceResponse_Status                                 smithy.SchemaExtensions
-	eGetGeofenceResponse_CreateTime                             smithy.SchemaExtensions
-	eGetGeofenceResponse_UpdateTime                             smithy.SchemaExtensions
-	eGetGeofenceResponse_GeofenceProperties                     smithy.SchemaExtensions
-	eGetJobRequest                                              smithy.SchemaExtensions
-	eGetJobRequest_JobId                                        smithy.SchemaExtensions
-	eGetJobResponse                                             smithy.SchemaExtensions
-	eGetJobResponse_Action                                      smithy.SchemaExtensions
-	eGetJobResponse_ActionOptions                               smithy.SchemaExtensions
-	eGetJobResponse_CreatedAt                                   smithy.SchemaExtensions
-	eGetJobResponse_EndedAt                                     smithy.SchemaExtensions
-	eGetJobResponse_Error                                       smithy.SchemaExtensions
-	eGetJobResponse_ExecutionRoleArn                            smithy.SchemaExtensions
-	eGetJobResponse_InputOptions                                smithy.SchemaExtensions
-	eGetJobResponse_JobArn                                      smithy.SchemaExtensions
-	eGetJobResponse_JobId                                       smithy.SchemaExtensions
-	eGetJobResponse_Name                                        smithy.SchemaExtensions
-	eGetJobResponse_OutputOptions                               smithy.SchemaExtensions
-	eGetJobResponse_Status                                      smithy.SchemaExtensions
-	eGetJobResponse_UpdatedAt                                   smithy.SchemaExtensions
-	eGetJobResponse_Tags                                        smithy.SchemaExtensions
-	eGetMapGlyphsRequest                                        smithy.SchemaExtensions
-	eGetMapGlyphsRequest_MapName                                smithy.SchemaExtensions
-	eGetMapGlyphsRequest_FontStack                              smithy.SchemaExtensions
-	eGetMapGlyphsRequest_FontUnicodeRange                       smithy.SchemaExtensions
-	eGetMapGlyphsRequest_Key                                    smithy.SchemaExtensions
-	eGetMapGlyphsResponse                                       smithy.SchemaExtensions
-	eGetMapGlyphsResponse_Blob                                  smithy.SchemaExtensions
-	eGetMapGlyphsResponse_ContentType                           smithy.SchemaExtensions
-	eGetMapGlyphsResponse_CacheControl                          smithy.SchemaExtensions
-	eGetMapSpritesRequest                                       smithy.SchemaExtensions
-	eGetMapSpritesRequest_MapName                               smithy.SchemaExtensions
-	eGetMapSpritesRequest_FileName                              smithy.SchemaExtensions
-	eGetMapSpritesRequest_Key                                   smithy.SchemaExtensions
-	eGetMapSpritesResponse                                      smithy.SchemaExtensions
-	eGetMapSpritesResponse_Blob                                 smithy.SchemaExtensions
-	eGetMapSpritesResponse_ContentType                          smithy.SchemaExtensions
-	eGetMapSpritesResponse_CacheControl                         smithy.SchemaExtensions
-	eGetMapStyleDescriptorRequest                               smithy.SchemaExtensions
-	eGetMapStyleDescriptorRequest_MapName                       smithy.SchemaExtensions
-	eGetMapStyleDescriptorRequest_Key                           smithy.SchemaExtensions
-	eGetMapStyleDescriptorResponse                              smithy.SchemaExtensions
-	eGetMapStyleDescriptorResponse_Blob                         smithy.SchemaExtensions
-	eGetMapStyleDescriptorResponse_ContentType                  smithy.SchemaExtensions
-	eGetMapStyleDescriptorResponse_CacheControl                 smithy.SchemaExtensions
-	eGetMapTileRequest                                          smithy.SchemaExtensions
-	eGetMapTileRequest_MapName                                  smithy.SchemaExtensions
-	eGetMapTileRequest_Z                                        smithy.SchemaExtensions
-	eGetMapTileRequest_X                                        smithy.SchemaExtensions
-	eGetMapTileRequest_Y                                        smithy.SchemaExtensions
-	eGetMapTileRequest_Key                                      smithy.SchemaExtensions
-	eGetMapTileResponse                                         smithy.SchemaExtensions
-	eGetMapTileResponse_Blob                                    smithy.SchemaExtensions
-	eGetMapTileResponse_ContentType                             smithy.SchemaExtensions
-	eGetMapTileResponse_CacheControl                            smithy.SchemaExtensions
-	eGetPlaceRequest                                            smithy.SchemaExtensions
-	eGetPlaceRequest_IndexName                                  smithy.SchemaExtensions
-	eGetPlaceRequest_PlaceId                                    smithy.SchemaExtensions
-	eGetPlaceRequest_Language                                   smithy.SchemaExtensions
-	eGetPlaceRequest_Key                                        smithy.SchemaExtensions
-	eGetPlaceResponse                                           smithy.SchemaExtensions
-	eGetPlaceResponse_Place                                     smithy.SchemaExtensions
-	eListDevicePositionsRequest                                 smithy.SchemaExtensions
-	eListDevicePositionsRequest_TrackerName                     smithy.SchemaExtensions
-	eListDevicePositionsRequest_MaxResults                      smithy.SchemaExtensions
-	eListDevicePositionsRequest_NextToken                       smithy.SchemaExtensions
-	eListDevicePositionsRequest_FilterGeometry                  smithy.SchemaExtensions
-	eListDevicePositionsResponse                                smithy.SchemaExtensions
-	eListDevicePositionsResponse_Entries                        smithy.SchemaExtensions
-	eListDevicePositionsResponse_NextToken                      smithy.SchemaExtensions
-	eListGeofenceCollectionsRequest                             smithy.SchemaExtensions
-	eListGeofenceCollectionsRequest_MaxResults                  smithy.SchemaExtensions
-	eListGeofenceCollectionsRequest_NextToken                   smithy.SchemaExtensions
-	eListGeofenceCollectionsResponse                            smithy.SchemaExtensions
-	eListGeofenceCollectionsResponse_Entries                    smithy.SchemaExtensions
-	eListGeofenceCollectionsResponse_NextToken                  smithy.SchemaExtensions
-	eListGeofencesRequest                                       smithy.SchemaExtensions
-	eListGeofencesRequest_CollectionName                        smithy.SchemaExtensions
-	eListGeofencesRequest_NextToken                             smithy.SchemaExtensions
-	eListGeofencesRequest_MaxResults                            smithy.SchemaExtensions
-	eListGeofencesResponse                                      smithy.SchemaExtensions
-	eListGeofencesResponse_Entries                              smithy.SchemaExtensions
-	eListGeofencesResponse_NextToken                            smithy.SchemaExtensions
-	eListJobsRequest                                            smithy.SchemaExtensions
-	eListJobsRequest_Filter                                     smithy.SchemaExtensions
-	eListJobsRequest_MaxResults                                 smithy.SchemaExtensions
-	eListJobsRequest_NextToken                                  smithy.SchemaExtensions
-	eListJobsResponse                                           smithy.SchemaExtensions
-	eListJobsResponse_Entries                                   smithy.SchemaExtensions
-	eListJobsResponse_NextToken                                 smithy.SchemaExtensions
-	eListKeysRequest                                            smithy.SchemaExtensions
-	eListKeysRequest_MaxResults                                 smithy.SchemaExtensions
-	eListKeysRequest_NextToken                                  smithy.SchemaExtensions
-	eListKeysRequest_Filter                                     smithy.SchemaExtensions
-	eListKeysResponse                                           smithy.SchemaExtensions
-	eListKeysResponse_Entries                                   smithy.SchemaExtensions
-	eListKeysResponse_NextToken                                 smithy.SchemaExtensions
-	eListMapsRequest                                            smithy.SchemaExtensions
-	eListMapsRequest_MaxResults                                 smithy.SchemaExtensions
-	eListMapsRequest_NextToken                                  smithy.SchemaExtensions
-	eListMapsResponse                                           smithy.SchemaExtensions
-	eListMapsResponse_Entries                                   smithy.SchemaExtensions
-	eListMapsResponse_NextToken                                 smithy.SchemaExtensions
-	eListPlaceIndexesRequest                                    smithy.SchemaExtensions
-	eListPlaceIndexesRequest_MaxResults                         smithy.SchemaExtensions
-	eListPlaceIndexesRequest_NextToken                          smithy.SchemaExtensions
-	eListPlaceIndexesResponse                                   smithy.SchemaExtensions
-	eListPlaceIndexesResponse_Entries                           smithy.SchemaExtensions
-	eListPlaceIndexesResponse_NextToken                         smithy.SchemaExtensions
-	eListRouteCalculatorsRequest                                smithy.SchemaExtensions
-	eListRouteCalculatorsRequest_MaxResults                     smithy.SchemaExtensions
-	eListRouteCalculatorsRequest_NextToken                      smithy.SchemaExtensions
-	eListRouteCalculatorsResponse                               smithy.SchemaExtensions
-	eListRouteCalculatorsResponse_Entries                       smithy.SchemaExtensions
-	eListRouteCalculatorsResponse_NextToken                     smithy.SchemaExtensions
-	eListTagsForResourceRequest                                 smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                     smithy.SchemaExtensions
-	eListTagsForResourceResponse                                smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                           smithy.SchemaExtensions
-	eListTrackerConsumersRequest                                smithy.SchemaExtensions
-	eListTrackerConsumersRequest_TrackerName                    smithy.SchemaExtensions
-	eListTrackerConsumersRequest_MaxResults                     smithy.SchemaExtensions
-	eListTrackerConsumersRequest_NextToken                      smithy.SchemaExtensions
-	eListTrackerConsumersResponse                               smithy.SchemaExtensions
-	eListTrackerConsumersResponse_ConsumerArns                  smithy.SchemaExtensions
-	eListTrackerConsumersResponse_NextToken                     smithy.SchemaExtensions
-	eListTrackersRequest                                        smithy.SchemaExtensions
-	eListTrackersRequest_MaxResults                             smithy.SchemaExtensions
-	eListTrackersRequest_NextToken                              smithy.SchemaExtensions
-	eListTrackersResponse                                       smithy.SchemaExtensions
-	eListTrackersResponse_Entries                               smithy.SchemaExtensions
-	eListTrackersResponse_NextToken                             smithy.SchemaExtensions
-	ePutGeofenceRequest                                         smithy.SchemaExtensions
-	ePutGeofenceRequest_CollectionName                          smithy.SchemaExtensions
-	ePutGeofenceRequest_GeofenceId                              smithy.SchemaExtensions
-	ePutGeofenceRequest_Geometry                                smithy.SchemaExtensions
-	ePutGeofenceRequest_GeofenceProperties                      smithy.SchemaExtensions
-	ePutGeofenceResponse                                        smithy.SchemaExtensions
-	ePutGeofenceResponse_GeofenceId                             smithy.SchemaExtensions
-	ePutGeofenceResponse_CreateTime                             smithy.SchemaExtensions
-	ePutGeofenceResponse_UpdateTime                             smithy.SchemaExtensions
-	eSearchPlaceIndexForPositionRequest                         smithy.SchemaExtensions
-	eSearchPlaceIndexForPositionRequest_IndexName               smithy.SchemaExtensions
-	eSearchPlaceIndexForPositionRequest_Position                smithy.SchemaExtensions
-	eSearchPlaceIndexForPositionRequest_MaxResults              smithy.SchemaExtensions
-	eSearchPlaceIndexForPositionRequest_Language                smithy.SchemaExtensions
-	eSearchPlaceIndexForPositionRequest_Key                     smithy.SchemaExtensions
-	eSearchPlaceIndexForPositionResponse                        smithy.SchemaExtensions
-	eSearchPlaceIndexForPositionResponse_Summary                smithy.SchemaExtensions
-	eSearchPlaceIndexForPositionResponse_Results                smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsRequest                      smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsRequest_IndexName            smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsRequest_Text                 smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsRequest_BiasPosition         smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsRequest_FilterBBox           smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsRequest_FilterCountries      smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsRequest_MaxResults           smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsRequest_Language             smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsRequest_FilterCategories     smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsRequest_Key                  smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsResponse                     smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsResponse_Summary             smithy.SchemaExtensions
-	eSearchPlaceIndexForSuggestionsResponse_Results             smithy.SchemaExtensions
-	eSearchPlaceIndexForTextRequest                             smithy.SchemaExtensions
-	eSearchPlaceIndexForTextRequest_IndexName                   smithy.SchemaExtensions
-	eSearchPlaceIndexForTextRequest_Text                        smithy.SchemaExtensions
-	eSearchPlaceIndexForTextRequest_BiasPosition                smithy.SchemaExtensions
-	eSearchPlaceIndexForTextRequest_FilterBBox                  smithy.SchemaExtensions
-	eSearchPlaceIndexForTextRequest_FilterCountries             smithy.SchemaExtensions
-	eSearchPlaceIndexForTextRequest_MaxResults                  smithy.SchemaExtensions
-	eSearchPlaceIndexForTextRequest_Language                    smithy.SchemaExtensions
-	eSearchPlaceIndexForTextRequest_FilterCategories            smithy.SchemaExtensions
-	eSearchPlaceIndexForTextRequest_Key                         smithy.SchemaExtensions
-	eSearchPlaceIndexForTextResponse                            smithy.SchemaExtensions
-	eSearchPlaceIndexForTextResponse_Summary                    smithy.SchemaExtensions
-	eSearchPlaceIndexForTextResponse_Results                    smithy.SchemaExtensions
-	eStartJobRequest                                            smithy.SchemaExtensions
-	eStartJobRequest_ClientToken                                smithy.SchemaExtensions
-	eStartJobRequest_Action                                     smithy.SchemaExtensions
-	eStartJobRequest_ActionOptions                              smithy.SchemaExtensions
-	eStartJobRequest_ExecutionRoleArn                           smithy.SchemaExtensions
-	eStartJobRequest_InputOptions                               smithy.SchemaExtensions
-	eStartJobRequest_Name                                       smithy.SchemaExtensions
-	eStartJobRequest_OutputOptions                              smithy.SchemaExtensions
-	eStartJobRequest_Tags                                       smithy.SchemaExtensions
-	eStartJobResponse                                           smithy.SchemaExtensions
-	eStartJobResponse_CreatedAt                                 smithy.SchemaExtensions
-	eStartJobResponse_JobArn                                    smithy.SchemaExtensions
-	eStartJobResponse_JobId                                     smithy.SchemaExtensions
-	eStartJobResponse_Status                                    smithy.SchemaExtensions
-	eTagResourceRequest                                         smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                             smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                    smithy.SchemaExtensions
-	eTagResourceResponse                                        smithy.SchemaExtensions
-	eUntagResourceRequest                                       smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                           smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                               smithy.SchemaExtensions
-	eUntagResourceResponse                                      smithy.SchemaExtensions
-	eUpdateGeofenceCollectionRequest                            smithy.SchemaExtensions
-	eUpdateGeofenceCollectionRequest_CollectionName             smithy.SchemaExtensions
-	eUpdateGeofenceCollectionRequest_PricingPlan                smithy.SchemaExtensions
-	eUpdateGeofenceCollectionRequest_PricingPlanDataSource      smithy.SchemaExtensions
-	eUpdateGeofenceCollectionRequest_Description                smithy.SchemaExtensions
-	eUpdateGeofenceCollectionResponse                           smithy.SchemaExtensions
-	eUpdateGeofenceCollectionResponse_CollectionName            smithy.SchemaExtensions
-	eUpdateGeofenceCollectionResponse_CollectionArn             smithy.SchemaExtensions
-	eUpdateGeofenceCollectionResponse_UpdateTime                smithy.SchemaExtensions
-	eUpdateKeyRequest                                           smithy.SchemaExtensions
-	eUpdateKeyRequest_KeyName                                   smithy.SchemaExtensions
-	eUpdateKeyRequest_Description                               smithy.SchemaExtensions
-	eUpdateKeyRequest_ExpireTime                                smithy.SchemaExtensions
-	eUpdateKeyRequest_NoExpiry                                  smithy.SchemaExtensions
-	eUpdateKeyRequest_ForceUpdate                               smithy.SchemaExtensions
-	eUpdateKeyRequest_Restrictions                              smithy.SchemaExtensions
-	eUpdateKeyResponse                                          smithy.SchemaExtensions
-	eUpdateKeyResponse_KeyArn                                   smithy.SchemaExtensions
-	eUpdateKeyResponse_KeyName                                  smithy.SchemaExtensions
-	eUpdateKeyResponse_UpdateTime                               smithy.SchemaExtensions
-	eUpdateMapRequest                                           smithy.SchemaExtensions
-	eUpdateMapRequest_MapName                                   smithy.SchemaExtensions
-	eUpdateMapRequest_PricingPlan                               smithy.SchemaExtensions
-	eUpdateMapRequest_Description                               smithy.SchemaExtensions
-	eUpdateMapRequest_ConfigurationUpdate                       smithy.SchemaExtensions
-	eUpdateMapResponse                                          smithy.SchemaExtensions
-	eUpdateMapResponse_MapName                                  smithy.SchemaExtensions
-	eUpdateMapResponse_MapArn                                   smithy.SchemaExtensions
-	eUpdateMapResponse_UpdateTime                               smithy.SchemaExtensions
-	eUpdatePlaceIndexRequest                                    smithy.SchemaExtensions
-	eUpdatePlaceIndexRequest_IndexName                          smithy.SchemaExtensions
-	eUpdatePlaceIndexRequest_PricingPlan                        smithy.SchemaExtensions
-	eUpdatePlaceIndexRequest_Description                        smithy.SchemaExtensions
-	eUpdatePlaceIndexRequest_DataSourceConfiguration            smithy.SchemaExtensions
-	eUpdatePlaceIndexResponse                                   smithy.SchemaExtensions
-	eUpdatePlaceIndexResponse_IndexName                         smithy.SchemaExtensions
-	eUpdatePlaceIndexResponse_IndexArn                          smithy.SchemaExtensions
-	eUpdatePlaceIndexResponse_UpdateTime                        smithy.SchemaExtensions
-	eUpdateRouteCalculatorRequest                               smithy.SchemaExtensions
-	eUpdateRouteCalculatorRequest_CalculatorName                smithy.SchemaExtensions
-	eUpdateRouteCalculatorRequest_PricingPlan                   smithy.SchemaExtensions
-	eUpdateRouteCalculatorRequest_Description                   smithy.SchemaExtensions
-	eUpdateRouteCalculatorResponse                              smithy.SchemaExtensions
-	eUpdateRouteCalculatorResponse_CalculatorName               smithy.SchemaExtensions
-	eUpdateRouteCalculatorResponse_CalculatorArn                smithy.SchemaExtensions
-	eUpdateRouteCalculatorResponse_UpdateTime                   smithy.SchemaExtensions
-	eUpdateTrackerRequest                                       smithy.SchemaExtensions
-	eUpdateTrackerRequest_TrackerName                           smithy.SchemaExtensions
-	eUpdateTrackerRequest_PricingPlan                           smithy.SchemaExtensions
-	eUpdateTrackerRequest_PricingPlanDataSource                 smithy.SchemaExtensions
-	eUpdateTrackerRequest_Description                           smithy.SchemaExtensions
-	eUpdateTrackerRequest_PositionFiltering                     smithy.SchemaExtensions
-	eUpdateTrackerRequest_EventBridgeEnabled                    smithy.SchemaExtensions
-	eUpdateTrackerRequest_KmsKeyEnableGeospatialQueries         smithy.SchemaExtensions
-	eUpdateTrackerResponse                                      smithy.SchemaExtensions
-	eUpdateTrackerResponse_TrackerName                          smithy.SchemaExtensions
-	eUpdateTrackerResponse_TrackerArn                           smithy.SchemaExtensions
-	eUpdateTrackerResponse_UpdateTime                           smithy.SchemaExtensions
-	eVerifyDevicePositionRequest                                smithy.SchemaExtensions
-	eVerifyDevicePositionRequest_TrackerName                    smithy.SchemaExtensions
-	eVerifyDevicePositionRequest_DeviceState                    smithy.SchemaExtensions
-	eVerifyDevicePositionRequest_DistanceUnit                   smithy.SchemaExtensions
-	eVerifyDevicePositionResponse                               smithy.SchemaExtensions
-	eVerifyDevicePositionResponse_InferredState                 smithy.SchemaExtensions
-	eVerifyDevicePositionResponse_DeviceId                      smithy.SchemaExtensions
-	eVerifyDevicePositionResponse_SampleTime                    smithy.SchemaExtensions
-	eVerifyDevicePositionResponse_ReceivedTime                  smithy.SchemaExtensions
-	eVerifyDevicePositionResponse_DistanceUnit                  smithy.SchemaExtensions
+const ns = "com.amazonaws.location"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAssociateTrackerConsumer                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "AssociateTrackerConsumer"}
-	iBatchDeleteDevicePositionHistory           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchDeleteDevicePositionHistory"}
-	iBatchDeleteGeofence                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchDeleteGeofence"}
-	iBatchEvaluateGeofences                     = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchEvaluateGeofences"}
-	iBatchGetDevicePosition                     = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchGetDevicePosition"}
-	iBatchPutGeofence                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchPutGeofence"}
-	iBatchUpdateDevicePosition                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchUpdateDevicePosition"}
-	iCalculateRoute                             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CalculateRoute"}
-	iCalculateRouteMatrix                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CalculateRouteMatrix"}
-	iCancelJob                                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CancelJob"}
-	iCreateGeofenceCollection                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreateGeofenceCollection"}
-	iCreateKey                                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreateKey"}
-	iCreateMap                                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreateMap"}
-	iCreatePlaceIndex                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreatePlaceIndex"}
-	iCreateRouteCalculator                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreateRouteCalculator"}
-	iCreateTracker                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreateTracker"}
-	iDeleteGeofenceCollection                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeleteGeofenceCollection"}
-	iDeleteKey                                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeleteKey"}
-	iDeleteMap                                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeleteMap"}
-	iDeletePlaceIndex                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeletePlaceIndex"}
-	iDeleteRouteCalculator                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeleteRouteCalculator"}
-	iDeleteTracker                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeleteTracker"}
-	iDescribeGeofenceCollection                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribeGeofenceCollection"}
-	iDescribeKey                                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribeKey"}
-	iDescribeMap                                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribeMap"}
-	iDescribePlaceIndex                         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribePlaceIndex"}
-	iDescribeRouteCalculator                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribeRouteCalculator"}
-	iDescribeTracker                            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribeTracker"}
-	iDisassociateTrackerConsumer                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DisassociateTrackerConsumer"}
-	iForecastGeofenceEvents                     = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ForecastGeofenceEvents"}
-	iGetDevicePosition                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetDevicePosition"}
-	iGetDevicePositionHistory                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetDevicePositionHistory"}
-	iGetGeofence                                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetGeofence"}
-	iGetJob                                     = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetJob"}
-	iGetMapGlyphs                               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetMapGlyphs"}
-	iGetMapSprites                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetMapSprites"}
-	iGetMapStyleDescriptor                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetMapStyleDescriptor"}
-	iGetMapTile                                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetMapTile"}
-	iGetPlace                                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetPlace"}
-	iListDevicePositions                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListDevicePositions"}
-	iListGeofenceCollections                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListGeofenceCollections"}
-	iListGeofences                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListGeofences"}
-	iListJobs                                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListJobs"}
-	iListKeys                                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListKeys"}
-	iListMaps                                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListMaps"}
-	iListPlaceIndexes                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListPlaceIndexes"}
-	iListRouteCalculators                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListRouteCalculators"}
-	iListTagsForResource                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListTagsForResource"}
-	iListTrackerConsumers                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListTrackerConsumers"}
-	iListTrackers                               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListTrackers"}
-	iPutGeofence                                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PutGeofence"}
-	iSearchPlaceIndexForPosition                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchPlaceIndexForPosition"}
-	iSearchPlaceIndexForSuggestions             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchPlaceIndexForSuggestions"}
-	iSearchPlaceIndexForText                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchPlaceIndexForText"}
-	iStartJob                                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "StartJob"}
-	iTagResource                                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "TagResource"}
-	iUntagResource                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UntagResource"}
-	iUpdateGeofenceCollection                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdateGeofenceCollection"}
-	iUpdateKey                                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdateKey"}
-	iUpdateMap                                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdateMap"}
-	iUpdatePlaceIndex                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdatePlaceIndex"}
-	iUpdateRouteCalculator                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdateRouteCalculator"}
-	iUpdateTracker                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdateTracker"}
-	iVerifyDevicePosition                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "VerifyDevicePosition"}
-	i_LocationService                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "LocationService"}
-	iAccessDeniedException                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "AccessDeniedException"}
-	iAndroidApp                                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "AndroidApp"}
-	i_AndroidAppList                            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "AndroidAppList"}
-	i_AndroidPackageName                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "AndroidPackageName"}
-	i_ApiKey                                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ApiKey"}
-	i_ApiKeyAction                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ApiKeyAction"}
-	i_ApiKeyActionList                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ApiKeyActionList"}
-	iApiKeyFilter                               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ApiKeyFilter"}
-	iApiKeyRestrictions                         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ApiKeyRestrictions"}
-	iAppleApp                                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "AppleApp"}
-	i_AppleAppList                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "AppleAppList"}
-	i_AppleBundleId                             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "AppleBundleId"}
-	i_Arn                                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Arn"}
-	i_ArnList                                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ArnList"}
-	i_Base64EncodedGeobuf                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Base64EncodedGeobuf"}
-	iBatchDeleteDevicePositionHistoryError      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchDeleteDevicePositionHistoryError"}
-	i_BatchDeleteDevicePositionHistoryErrorList = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchDeleteDevicePositionHistoryErrorList"}
-	iBatchDeleteGeofenceError                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchDeleteGeofenceError"}
-	i_BatchDeleteGeofenceErrorList              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchDeleteGeofenceErrorList"}
-	iBatchEvaluateGeofencesError                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchEvaluateGeofencesError"}
-	i_BatchEvaluateGeofencesErrorList           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchEvaluateGeofencesErrorList"}
-	iBatchGetDevicePositionError                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchGetDevicePositionError"}
-	i_BatchGetDevicePositionErrorList           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchGetDevicePositionErrorList"}
-	iBatchItemError                             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchItemError"}
-	i_BatchItemErrorCode                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchItemErrorCode"}
-	iBatchPutGeofenceError                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchPutGeofenceError"}
-	i_BatchPutGeofenceErrorList                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchPutGeofenceErrorList"}
-	iBatchPutGeofenceRequestEntry               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchPutGeofenceRequestEntry"}
-	i_BatchPutGeofenceRequestEntryList          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchPutGeofenceRequestEntryList"}
-	iBatchPutGeofenceSuccess                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchPutGeofenceSuccess"}
-	i_BatchPutGeofenceSuccessList               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchPutGeofenceSuccessList"}
-	iBatchUpdateDevicePositionError             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchUpdateDevicePositionError"}
-	i_BatchUpdateDevicePositionErrorList        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchUpdateDevicePositionErrorList"}
-	i_BoundingBox                               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BoundingBox"}
-	iCalculateRouteCarModeOptions               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CalculateRouteCarModeOptions"}
-	iCalculateRouteMatrixSummary                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CalculateRouteMatrixSummary"}
-	iCalculateRouteSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CalculateRouteSummary"}
-	iCalculateRouteTruckModeOptions             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CalculateRouteTruckModeOptions"}
-	iCellSignals                                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CellSignals"}
-	iCircle                                     = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Circle"}
-	i_ClientToken                               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ClientToken"}
-	iConflictException                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ConflictException"}
-	i_CountryCode3                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CountryCode3"}
-	i_CountryCode3OrEmpty                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CountryCode3OrEmpty"}
-	i_CountryCodeList                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CountryCodeList"}
-	i_CustomLayer                               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CustomLayer"}
-	i_CustomLayerList                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CustomLayerList"}
-	iDataSourceConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DataSourceConfiguration"}
-	i_DeviceIdsList                             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeviceIdsList"}
-	iDevicePosition                             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DevicePosition"}
-	i_DevicePositionList                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DevicePositionList"}
-	iDevicePositionUpdate                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DevicePositionUpdate"}
-	i_DevicePositionUpdateList                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DevicePositionUpdateList"}
-	iDeviceState                                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeviceState"}
-	i_DimensionUnit                             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DimensionUnit"}
-	i_DistanceUnit                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DistanceUnit"}
-	i_Earfcn                                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Earfcn"}
-	i_EutranCellId                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "EutranCellId"}
-	i_FilterPlaceCategoryList                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "FilterPlaceCategoryList"}
-	iForecastedEvent                            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ForecastedEvent"}
-	i_ForecastedEventsList                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ForecastedEventsList"}
-	i_ForecastedGeofenceEventType               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ForecastedGeofenceEventType"}
-	iForecastGeofenceEventsDeviceState          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ForecastGeofenceEventsDeviceState"}
-	i_GeoArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GeoArn"}
-	i_GeoArnList                                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GeoArnList"}
-	i_GeoArnV2                                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GeoArnV2"}
-	iGeofenceGeometry                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GeofenceGeometry"}
-	i_IamRoleArn                                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "IamRoleArn"}
-	i_Id                                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Id"}
-	i_IdList                                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "IdList"}
-	iInferredState                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "InferredState"}
-	i_IntendedUse                               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "IntendedUse"}
-	iInternalServerException                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "InternalServerException"}
-	i_JobAction                                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "JobAction"}
-	iJobActionOptions                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "JobActionOptions"}
-	iJobError                                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "JobError"}
-	i_JobErrorCode                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "JobErrorCode"}
-	i_JobErrorMessage                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "JobErrorMessage"}
-	i_JobErrorMessagesList                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "JobErrorMessagesList"}
-	i_JobId                                     = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "JobId"}
-	i_JobInputFormat                            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "JobInputFormat"}
-	i_JobInputLocation                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "JobInputLocation"}
-	iJobInputOptions                            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "JobInputOptions"}
-	i_JobOutputFormat                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "JobOutputFormat"}
-	i_JobOutputLocation                         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "JobOutputLocation"}
-	iJobOutputOptions                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "JobOutputOptions"}
-	iJobsFilter                                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "JobsFilter"}
-	i_JobStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "JobStatus"}
-	i_KmsKeyId                                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "KmsKeyId"}
-	i_LanguageTag                               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "LanguageTag"}
-	i_LargeToken                                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "LargeToken"}
-	iLeg                                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Leg"}
-	iLegGeometry                                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "LegGeometry"}
-	i_LegList                                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "LegList"}
-	i_LinearRing                                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "LinearRing"}
-	i_LinearRings                               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "LinearRings"}
-	i_LineString                                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "LineString"}
-	iListDevicePositionsResponseEntry           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListDevicePositionsResponseEntry"}
-	i_ListDevicePositionsResponseEntryList      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListDevicePositionsResponseEntryList"}
-	iListGeofenceCollectionsResponseEntry       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListGeofenceCollectionsResponseEntry"}
-	i_ListGeofenceCollectionsResponseEntryList  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListGeofenceCollectionsResponseEntryList"}
-	iListGeofenceResponseEntry                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListGeofenceResponseEntry"}
-	i_ListGeofenceResponseEntryList             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListGeofenceResponseEntryList"}
-	iListJobsResponseEntry                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListJobsResponseEntry"}
-	i_ListJobsResponseEntryList                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListJobsResponseEntryList"}
-	iListKeysResponseEntry                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListKeysResponseEntry"}
-	i_ListKeysResponseEntryList                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListKeysResponseEntryList"}
-	iListMapsResponseEntry                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListMapsResponseEntry"}
-	i_ListMapsResponseEntryList                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListMapsResponseEntryList"}
-	iListPlaceIndexesResponseEntry              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListPlaceIndexesResponseEntry"}
-	i_ListPlaceIndexesResponseEntryList         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListPlaceIndexesResponseEntryList"}
-	iListRouteCalculatorsResponseEntry          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListRouteCalculatorsResponseEntry"}
-	i_ListRouteCalculatorsResponseEntryList     = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListRouteCalculatorsResponseEntryList"}
-	iListTrackersResponseEntry                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListTrackersResponseEntry"}
-	i_ListTrackersResponseEntryList             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListTrackersResponseEntryList"}
-	iLteCellDetails                             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "LteCellDetails"}
-	i_LteCellDetailsList                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "LteCellDetailsList"}
-	iLteLocalId                                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "LteLocalId"}
-	iLteNetworkMeasurements                     = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "LteNetworkMeasurements"}
-	i_LteNetworkMeasurementsList                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "LteNetworkMeasurementsList"}
-	iMapConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "MapConfiguration"}
-	iMapConfigurationUpdate                     = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "MapConfigurationUpdate"}
-	i_MapStyle                                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "MapStyle"}
-	i_MultiLinearRings                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "MultiLinearRings"}
-	i_NearestDistance                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "NearestDistance"}
-	i_OptimizationMode                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "OptimizationMode"}
-	i_Pci                                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Pci"}
-	iPlace                                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Place"}
-	i_PlaceCategory                             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PlaceCategory"}
-	i_PlaceCategoryList                         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PlaceCategoryList"}
-	iPlaceGeometry                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PlaceGeometry"}
-	i_PlaceId                                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PlaceId"}
-	i_PlaceIndexSearchResultLimit               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PlaceIndexSearchResultLimit"}
-	i_PlaceSupplementalCategory                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PlaceSupplementalCategory"}
-	i_PlaceSupplementalCategoryList             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PlaceSupplementalCategoryList"}
-	i_Position                                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Position"}
-	iPositionalAccuracy                         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PositionalAccuracy"}
-	i_PositionFiltering                         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PositionFiltering"}
-	i_PositionList                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PositionList"}
-	i_PositionPropertyMap                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PositionPropertyMap"}
-	i_PricingPlan                               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PricingPlan"}
-	i_PropertyMap                               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PropertyMap"}
-	i_RefererPattern                            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "RefererPattern"}
-	i_RefererPatternList                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "RefererPatternList"}
-	i_ResourceDescription                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ResourceDescription"}
-	i_ResourceName                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ResourceName"}
-	iResourceNotFoundException                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ResourceNotFoundException"}
-	i_RouteMatrix                               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "RouteMatrix"}
-	iRouteMatrixEntry                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "RouteMatrixEntry"}
-	iRouteMatrixEntryError                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "RouteMatrixEntryError"}
-	i_RouteMatrixErrorCode                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "RouteMatrixErrorCode"}
-	i_RouteMatrixRow                            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "RouteMatrixRow"}
-	i_Rsrp                                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Rsrp"}
-	i_Rsrq                                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Rsrq"}
-	iSearchForPositionResult                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchForPositionResult"}
-	i_SearchForPositionResultList               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchForPositionResultList"}
-	iSearchForSuggestionsResult                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchForSuggestionsResult"}
-	i_SearchForSuggestionsResultList            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchForSuggestionsResultList"}
-	iSearchForTextResult                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchForTextResult"}
-	i_SearchForTextResultList                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchForTextResultList"}
-	iSearchPlaceIndexForPositionSummary         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchPlaceIndexForPositionSummary"}
-	iSearchPlaceIndexForSuggestionsSummary      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchPlaceIndexForSuggestionsSummary"}
-	iSearchPlaceIndexForTextSummary             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchPlaceIndexForTextSummary"}
-	i_SensitiveBoolean                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SensitiveBoolean"}
-	i_SensitiveDouble                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SensitiveDouble"}
-	i_SensitiveInteger                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SensitiveInteger"}
-	i_SensitiveString                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SensitiveString"}
-	iServiceQuotaExceededException              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ServiceQuotaExceededException"}
-	i_Sha1CertificateFingerprint                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Sha1CertificateFingerprint"}
-	i_SpeedUnit                                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SpeedUnit"}
-	i_Status                                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Status"}
-	iStep                                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Step"}
-	i_StepList                                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "StepList"}
-	i_TagKey                                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "TagKey"}
-	i_TagKeys                                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "TagKeys"}
-	i_TagMap                                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "TagMap"}
-	i_TagValue                                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "TagValue"}
-	iThrottlingException                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ThrottlingException"}
-	i_Timestamp                                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Timestamp"}
-	iTimeZone                                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "TimeZone"}
-	i_Token                                     = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Token"}
-	iTrackingFilterGeometry                     = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "TrackingFilterGeometry"}
-	i_TravelMode                                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "TravelMode"}
-	iTruckDimensions                            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "TruckDimensions"}
-	iTruckWeight                                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "TruckWeight"}
-	i_Uuid                                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "Uuid"}
-	iValidateAddressActionOptions               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ValidateAddressActionOptions"}
-	i_ValidateAddressAdditionalFeature          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ValidateAddressAdditionalFeature"}
-	i_ValidateAddressAdditionalFeatureList      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ValidateAddressAdditionalFeatureList"}
-	iValidationException                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ValidationException"}
-	iValidationExceptionField                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ValidationExceptionFieldList"}
-	i_ValidationExceptionReason                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ValidationExceptionReason"}
-	i_VehicleWeightUnit                         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "VehicleWeightUnit"}
-	i_WaypointPositionList                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "WaypointPositionList"}
-	iWiFiAccessPoint                            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "WiFiAccessPoint"}
-	i_WiFiAccessPointList                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "WiFiAccessPointList"}
-	iAssociateTrackerConsumerRequest            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "AssociateTrackerConsumerRequest"}
-	iAssociateTrackerConsumerResponse           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "AssociateTrackerConsumerResponse"}
-	iBatchDeleteDevicePositionHistoryRequest    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchDeleteDevicePositionHistoryRequest"}
-	iBatchDeleteDevicePositionHistoryResponse   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchDeleteDevicePositionHistoryResponse"}
-	iBatchDeleteGeofenceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchDeleteGeofenceRequest"}
-	iBatchDeleteGeofenceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchDeleteGeofenceResponse"}
-	iBatchEvaluateGeofencesRequest              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchEvaluateGeofencesRequest"}
-	iBatchEvaluateGeofencesResponse             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchEvaluateGeofencesResponse"}
-	iBatchGetDevicePositionRequest              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchGetDevicePositionRequest"}
-	iBatchGetDevicePositionResponse             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchGetDevicePositionResponse"}
-	iBatchPutGeofenceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchPutGeofenceRequest"}
-	iBatchPutGeofenceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchPutGeofenceResponse"}
-	iBatchUpdateDevicePositionRequest           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchUpdateDevicePositionRequest"}
-	iBatchUpdateDevicePositionResponse          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "BatchUpdateDevicePositionResponse"}
-	iCalculateRouteRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CalculateRouteRequest"}
-	iCalculateRouteMatrixRequest                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CalculateRouteMatrixRequest"}
-	iCalculateRouteMatrixResponse               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CalculateRouteMatrixResponse"}
-	iCalculateRouteResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CalculateRouteResponse"}
-	iCancelJobRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CancelJobRequest"}
-	iCancelJobResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CancelJobResponse"}
-	iCreateGeofenceCollectionRequest            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreateGeofenceCollectionRequest"}
-	iCreateGeofenceCollectionResponse           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreateGeofenceCollectionResponse"}
-	iCreateKeyRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreateKeyRequest"}
-	iCreateKeyResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreateKeyResponse"}
-	iCreateMapRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreateMapRequest"}
-	iCreateMapResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreateMapResponse"}
-	iCreatePlaceIndexRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreatePlaceIndexRequest"}
-	iCreatePlaceIndexResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreatePlaceIndexResponse"}
-	iCreateRouteCalculatorRequest               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreateRouteCalculatorRequest"}
-	iCreateRouteCalculatorResponse              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreateRouteCalculatorResponse"}
-	iCreateTrackerRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreateTrackerRequest"}
-	iCreateTrackerResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "CreateTrackerResponse"}
-	iDeleteGeofenceCollectionRequest            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeleteGeofenceCollectionRequest"}
-	iDeleteGeofenceCollectionResponse           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeleteGeofenceCollectionResponse"}
-	iDeleteKeyRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeleteKeyRequest"}
-	iDeleteKeyResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeleteKeyResponse"}
-	iDeleteMapRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeleteMapRequest"}
-	iDeleteMapResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeleteMapResponse"}
-	iDeletePlaceIndexRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeletePlaceIndexRequest"}
-	iDeletePlaceIndexResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeletePlaceIndexResponse"}
-	iDeleteRouteCalculatorRequest               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeleteRouteCalculatorRequest"}
-	iDeleteRouteCalculatorResponse              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeleteRouteCalculatorResponse"}
-	iDeleteTrackerRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeleteTrackerRequest"}
-	iDeleteTrackerResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DeleteTrackerResponse"}
-	iDescribeGeofenceCollectionRequest          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribeGeofenceCollectionRequest"}
-	iDescribeGeofenceCollectionResponse         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribeGeofenceCollectionResponse"}
-	iDescribeKeyRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribeKeyRequest"}
-	iDescribeKeyResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribeKeyResponse"}
-	iDescribeMapRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribeMapRequest"}
-	iDescribeMapResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribeMapResponse"}
-	iDescribePlaceIndexRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribePlaceIndexRequest"}
-	iDescribePlaceIndexResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribePlaceIndexResponse"}
-	iDescribeRouteCalculatorRequest             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribeRouteCalculatorRequest"}
-	iDescribeRouteCalculatorResponse            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribeRouteCalculatorResponse"}
-	iDescribeTrackerRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribeTrackerRequest"}
-	iDescribeTrackerResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DescribeTrackerResponse"}
-	iDisassociateTrackerConsumerRequest         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DisassociateTrackerConsumerRequest"}
-	iDisassociateTrackerConsumerResponse        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "DisassociateTrackerConsumerResponse"}
-	iForecastGeofenceEventsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ForecastGeofenceEventsRequest"}
-	iForecastGeofenceEventsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ForecastGeofenceEventsResponse"}
-	iGetDevicePositionHistoryRequest            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetDevicePositionHistoryRequest"}
-	iGetDevicePositionHistoryResponse           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetDevicePositionHistoryResponse"}
-	iGetDevicePositionRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetDevicePositionRequest"}
-	iGetDevicePositionResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetDevicePositionResponse"}
-	iGetGeofenceRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetGeofenceRequest"}
-	iGetGeofenceResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetGeofenceResponse"}
-	iGetJobRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetJobRequest"}
-	iGetJobResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetJobResponse"}
-	iGetMapGlyphsRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetMapGlyphsRequest"}
-	iGetMapGlyphsResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetMapGlyphsResponse"}
-	iGetMapSpritesRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetMapSpritesRequest"}
-	iGetMapSpritesResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetMapSpritesResponse"}
-	iGetMapStyleDescriptorRequest               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetMapStyleDescriptorRequest"}
-	iGetMapStyleDescriptorResponse              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetMapStyleDescriptorResponse"}
-	iGetMapTileRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetMapTileRequest"}
-	iGetMapTileResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetMapTileResponse"}
-	iGetPlaceRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetPlaceRequest"}
-	iGetPlaceResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "GetPlaceResponse"}
-	iListDevicePositionsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListDevicePositionsRequest"}
-	iListDevicePositionsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListDevicePositionsResponse"}
-	iListGeofenceCollectionsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListGeofenceCollectionsRequest"}
-	iListGeofenceCollectionsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListGeofenceCollectionsResponse"}
-	iListGeofencesRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListGeofencesRequest"}
-	iListGeofencesResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListGeofencesResponse"}
-	iListJobsRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListJobsRequest"}
-	iListJobsResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListJobsResponse"}
-	iListKeysRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListKeysRequest"}
-	iListKeysResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListKeysResponse"}
-	iListMapsRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListMapsRequest"}
-	iListMapsResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListMapsResponse"}
-	iListPlaceIndexesRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListPlaceIndexesRequest"}
-	iListPlaceIndexesResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListPlaceIndexesResponse"}
-	iListRouteCalculatorsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListRouteCalculatorsRequest"}
-	iListRouteCalculatorsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListRouteCalculatorsResponse"}
-	iListTagsForResourceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListTagsForResourceResponse"}
-	iListTrackerConsumersRequest                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListTrackerConsumersRequest"}
-	iListTrackerConsumersResponse               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListTrackerConsumersResponse"}
-	iListTrackersRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListTrackersRequest"}
-	iListTrackersResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "ListTrackersResponse"}
-	iPutGeofenceRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PutGeofenceRequest"}
-	iPutGeofenceResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "PutGeofenceResponse"}
-	iSearchPlaceIndexForPositionRequest         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchPlaceIndexForPositionRequest"}
-	iSearchPlaceIndexForPositionResponse        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchPlaceIndexForPositionResponse"}
-	iSearchPlaceIndexForSuggestionsRequest      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchPlaceIndexForSuggestionsRequest"}
-	iSearchPlaceIndexForSuggestionsResponse     = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchPlaceIndexForSuggestionsResponse"}
-	iSearchPlaceIndexForTextRequest             = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchPlaceIndexForTextRequest"}
-	iSearchPlaceIndexForTextResponse            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "SearchPlaceIndexForTextResponse"}
-	iStartJobRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "StartJobRequest"}
-	iStartJobResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "StartJobResponse"}
-	iTagResourceRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "TagResourceRequest"}
-	iTagResourceResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "TagResourceResponse"}
-	iUntagResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UntagResourceResponse"}
-	iUpdateGeofenceCollectionRequest            = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdateGeofenceCollectionRequest"}
-	iUpdateGeofenceCollectionResponse           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdateGeofenceCollectionResponse"}
-	iUpdateKeyRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdateKeyRequest"}
-	iUpdateKeyResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdateKeyResponse"}
-	iUpdateMapRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdateMapRequest"}
-	iUpdateMapResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdateMapResponse"}
-	iUpdatePlaceIndexRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdatePlaceIndexRequest"}
-	iUpdatePlaceIndexResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdatePlaceIndexResponse"}
-	iUpdateRouteCalculatorRequest               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdateRouteCalculatorRequest"}
-	iUpdateRouteCalculatorResponse              = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdateRouteCalculatorResponse"}
-	iUpdateTrackerRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdateTrackerRequest"}
-	iUpdateTrackerResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "UpdateTrackerResponse"}
-	iVerifyDevicePositionRequest                = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "VerifyDevicePositionRequest"}
-	iVerifyDevicePositionResponse               = smithy.ShapeName{Namespace: "com.amazonaws.location", Name: "VerifyDevicePositionResponse"}
-	pString                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pDouble                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pInteger                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pBoolean                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pBlob                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Blob"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eNIIY,
+	eytLf,
+	e2suU,
+	eixtl,
+	eBM20,
+	eqMj3,
+	egTEg,
+	eDfl1,
+	eoabd,
+	efrtt,
+	eVIiq,
+	eXfSL,
+	evdgj,
+	eSnJR,
+	eMPLo,
+	eVowi,
+	eaTQK,
+	e0G6k,
+	eQNPC,
+	eGcRn,
+	elwOX,
+	eF7Ph,
+	eEL1o,
+	eEUEY,
+	eChJD,
+	e83h1,
+	egwQR,
+	ed0RE,
+	eNPZz,
+	e1fk2,
+	ec2oI,
+	ec6yF,
+	eoaQM,
+	ep1Pl,
+	e5WQK,
+	ekwtt,
+	e5Z43,
+	eczQR,
+	eOSep,
+	e72wO,
+	ebYB0,
+	eFbq1,
+	eveWg,
+	exwQA,
+	ebnVo,
+	eqLbl,
+	eFesO,
+	eM9Sf,
+	eKgtn,
+	ePFvf,
+	e5oGf,
+	eqe3L,
+	ebkwP,
+	eWo1q,
+	e4V6r,
+	eTF9d,
+	edZFM,
+	ertWm,
+	elycx,
+	esA3i,
+	elmWo,
+	eARik,
+	eLUU4,
+	ezRmK,
+	eW1wL,
+	erhKV, exSnA,
+	eNXPs, eXOqZ, es63K,
+	eAMK8, eR8WZ,
+	e75my,
+	efvLd,
+	eWWSX,
+	ee4b6, e0UOt,
+	edvHr, ehnDe,
+	eUyab, eMJdz, eotTP, eX3MS, e9fb4, eBoKR,
+	e9YPM, eJxum,
+	eC7Uk, eL6Wl,
+	eOn6f,
+	ec9eP,
+	ez0F0, eJcM8,
+	epWQj,
+	eMj9z, eg4hF, eDZhe,
+	eezmH, ego5y,
+	eA3gu, eXFKn, ebley,
+	ed5Pe, eT6az,
+	etQ5a, eHwFf, eVe8k, e9N2Z,
+	eVRCh, eSdK4,
+	e3hxc, eslW1, enxBw,
+	eoiTB, ezPzR,
+	ewI3R, e7AvO, ePwwf,
+	eaPfn,
+	eNBw4, eMGEt, eWqz6,
+	efJYK, ekD2v,
+	eeDk2, ehn9x, eFWiU, esKK1,
+	ekn2t, ef0tc,
+	eQY5X, eaLLl, eWFNC, eMwZL,
+	el4vl, ex7r7,
+	eUJhz, ewtAi, ew7V1, ewHFw,
+	eiXZz, eytme,
+	e6u13, e2GHO,
+	ehZlh, eCwAY, ehtkb,
+	esJ4G, eV2g2, e0E1H, egjJW, eKgrx,
+	eJfHA, eZTFh, e86P6, eGb2q, eFUqi, ez7ke,
+	eTtLH, eHQF2, eLRoT, e0UMz, en6WA,
+	eRdqy, eaWv3,
+	ecNDP, eh2Km, eR4cK,
+	eMQq9,
+	erXRE, eNc7w,
+	em3WX,
+	ex2He,
+	ervdj, ecqDM,
+	eglpg,
+	eqkRe, e1yv5,
+	eG8qt, eiwdd,
+	e67qq, elJHS,
+	eeaEi, e5u2D, exF0F, en9aP, ecutZ, e1Q5l, eymvw,
+	eA5bG, eoxrM,
+	ex2FW, eNgLN, ejTtV, eHY3m, eNgml, eZzrQ,
+	eXyn6, e8A62,
+	eNuWn, e74o0, eWcY5, ev36J, eKQeg, e9Cvd, en4jx, edSn1,
+	emd25,
+	eT8Gj,
+	eBuTU,
+	ehYKr,
+	eXnwn, ejL72,
+	e4XPE, e2AGn, emaGT, eoqKM, eX7If, edDYG, ehK7E, e8eIg,
+	ewicf, e6FnS,
+	e3VeI,
+	elP03, ebGS4, eb2F8,
+	emSZC,
+	eagUy, eSjo8,
+	eIQ4I,
+	eJ1kF, evPBP, ecBx3, eMOmt, e3qUX,
+	eXW48,
+	etlYD,
+	eRt53, eWEe2,
+	e6fhx, eH0Ir, ellrQ, eG3Qs, eUizQ,
+	eOG9f,
+	ew1MU, evx6u,
+	eYA5z,
+	ex9DO, eQHXi,
+	e8Paw, eT4mW, eCqTp,
+	eu8fd,
+	eF3vW,
+	eV7E6, e8uFD,
+	e00Ac,
+	ewtDB,
+	eUblp,
+	e1yWj, erBhg, e9flV,
+	eyDJU,
+	ey8FA,
+	eDD7f, evhR0, e9GXG,
+	eKwxm, e3mrX,
+	eK2Xb,
+	eKbe2,
+	eVGBl,
+	eAgB9,
+	esHib, eRDZ7, enNpg, epWWh, eaKbT, eX7eB, eh868,
+	e6Mfz, e9FRK,
+	eK6dI, eTMzM,
+	edzLm, erJUu,
+	eEW6Q, eXlX5,
+	ednzq, eEeEt,
+	ebG1O, ey1tO, eglRK, euLBc, eB2Vl, e9OrB,
+	eXacO, eZPHe,
+	emc6s, e9GOV, e1Nry, eokqA, eql9O, eQMR4, er6aj,
+	e4di6, eS3AH,
+	ejld5, enHjP, eNffb, eklDv, eXtqX, eEhP0, eI0k1,
+	ea2Jn, eewjM,
+	e82e4, eIH9v, ePVe5, e2ZyG, e7JWh, eu6oA, epsIv, eul2h, eGTYo, eHPfp, e8daA, epWlS, ejtmi, e0y7v,
+	ergsJ, egP6j,
+	eSkrk, eglMn, eZdtd, eDfLU, eVg3x, eMDj7, eQWZ3,
+	eDAbF, e423l,
+	eSbj3, eslOK, eaFCa, eOMhA, ed7aO, eMGIZ, ekgGk,
+	e8iUD, ex1lg,
+	ebwBx, em1ZN, eTRJh, eM8u4, eETCA, ep9ua, eRI64,
+	ernR1, eGUFV,
+	eRBXY, ecU9M, e1bep, eeUel, e6AMr, eg5V8, eXnZh,
+	eB8nr, eRWnV,
+	e0Q5K, ef8jP, eA6xl, eQ1Wn, egCng, eqibC, edof9,
+	e4yea, eckR9,
+	ecf8A, eeq7N, esFe1, epdxo, eJpFJ, ee6m6, eTDJB, eiiRb, eKYvF, emsxO, ex3oE,
+	eJKMs, ehuze,
+	er8Nv, eT9UU, epPmx,
+	eKccJ, e5z6V, eRrFf, e6G69, eFjEv, eLBBg,
+	eLI30, ewCa9,
+	ey6F0, eG6OJ, eVtkQ, eNYXU,
+	esOUm, eMEDL, eg0bO,
+	eNG5y,
+	elUV9, eJmLD,
+	eY2VZ,
+	eCR4p,
+	eRMug,
+	eSkoD, e1Rdg, eTUic, exikr, e34NE, e2p0J, eCsjZ, euVHt, e7sfY, evq3l, eNN8a, eZesg, ev0UA, eD5xA, eudoR, ec6f9, ejLjj, e8CDy,
+	eSeDR,
+	ewEzk, eiggm,
+	eyR7l, eULsD,
+	efn24,
+	e29YH,
+	esxbB,
+	eCo7O, e8zOW,
+	e6RL9, enFn1,
+	ekXUG, eT6IU,
+	eOKY1,
+	e5bQi, exB24,
+	exwu4, ey7bC, eDKUq,
+	etKIc,
+	eIbfG, eyGWM, ehnhF,
+	eOfhO,
+	e0JM4, eilGd,
+	etFqn,
+	eSKtp,
+	evunP, eYgrR,
+	ewjwm, e55O3,
+	eL7PI, e0Bzh, eIetU, eE7Eo,
+	eYMD1, eCshQ, eTlyK,
+	eK26B,
+	eh3Zh, erp4h,
+	eXgKq,
+	ehXv8,
+	eyhwk, eMnOZ, e0qry, ev38R,
+	eBiDE, en0z6,
+	eyRE5, epGWo, en8sA, eC5ba, ekJtS,
+	eeQX3, e7Fjj,
+	eHqxu, e9E4P, eznzz, eqpdo, eE01N,
+	eR74P, eAdcz,
+	eXuLY, eNdIz, ekzJ6, eLPUF, eIrJh,
+	eDv07, eBmkQ, ehtPF, egmlc, eF0cT, eqLov, eGnA9, eHpHh, eyvIf,
+	eTX8h, e9yZS, esEuO, e3HOn, eSZRA, eHpUb, eeIej, e2H9O, eCmtq, e33Ds,
+	eTLo5,
+	eQQ6j,
+	ejFar,
+	eoSOf,
+	e0a0b, eCqnO,
+	eqrjj,
+	eOQMA,
+	eMUhg,
+	eqqgm, esiMB, ekQrA, etP4f, eZbsy, eMX8V,
+	ekfer, eo6qy,
+	enU9A,
+	eZ7sN, eliN7,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, emGb8,
+	enIVj,
+	etT9R, ewoYF, eLV5G,
+	eu3R1,
+	eWNLX, e83WJ,
+	eejcc,
+	ekyqk, evmid, eIjSS, eY1ZD, edJe8,
+	esyWe, ey9Ao, eKp0v,
+	eSyfD,
+	eRf7y, ezFo8,
+	eRbZm,
+	eX0Pi, eGO7M,
+	eOfYK, ed9Ix, eD5fK, exS1L,
+	eaupK, eOabi, eDjRF,
+	ein10, efRly,
+	eRTRn,
+	e7LEy,
+	eAEUN, ew6RL,
+	e8aXN, e9JcR, e3i15,
+	ec2a1, eUq1M,
+	ebfvt, e12no, egLYV,
+	evkGt,
+	eAzou, eve0i, eKMpZ,
+	eo38I, ecRGm,
+	eYYKt, esBKq, elg6m,
+	eUjHK, ePWtc,
+	eR8hX, exBRD, eQ8NX,
+	eYASO, eDP5T,
+	eMvmi, e6buO, evUkY,
+	eqyvw, exvE8, eJcnn,
+	emxiV, edu0n, eVC0h,
+	eROfN, eLhHh, eaGa1,
+	eXWkn, eJqIy, ejLce,
+	ex4Lo, etteZ,
+	evXSj, eF622, eQjY3, eIF5X, eutrI, eFKe3, evVwJ, enxtx, eFBkb, eSQW7, ekyFt, eyucb, eeuOa, e76Kf, eo0Uz,
+	ei3RG, e3Ccz, eVmpZ, eRdmS, eUTg4, ega0q, eUTPd, ePezf, emSoh, eiW9d, eqwsq,
+	efo3J, eYxPj, eAS6P, eSkSE, ek8Qw,
+	e1hE3, eTnjC, e6KEJ,
+	eC8kH, eOaf7,
+	eKmFx, e1SUK, eIZXK, e55fg,
+	eYlkX, e2dVB, eguli, egoBu, eRVam, eVBcF, eEFMt,
+	eqW93, eHzAb, eRhmW, e2zxk,
+	ejPKy, e4F8w, eTW8e, eBkSq, er9Wm, eCKPN, eeJaE,
+	ePhlE, eKVvB, ebLdv, eln3V, eZQCT,
+	em99C, e6aRu, esdcc, eLni7, eiuq6, eNbp4,
+	eDdqv, emAvv, ek0fO, eDe2h,
+	eXpDB, ePfNf, e41UZ, eA8rY, egzug, eqJ6J, eBfaY,
+	eJzx6, eblQO, eHJ5A, euwoR,
+	e5nUs, exct3, eZHDV, ekJi2, e37rs, e766n,
+	eYwMQ, esjxE, eOdpG, eHi5a,
+	eILj0, eMnON, e91Gx, ec8lG, eq8we, e3i1s, ej1jK, efPp1, eOi5p, ee3oR,
+	e2uAb, eFzFG, eIyf2, e8tBL,
+	eRZ7M, e0BYd,
+	eAkDZ,
+	eViEh, eIQTu, eVkN4,
+	e1jYe,
+	e4Mgz, eERBJ,
+	eZFAo,
+	e11be, e8HIm,
+	ebTht,
+	eYhiF, e2ZVR,
+	epOR2,
+	evz8G, eIL4g,
+	eJwz7,
+	e57Ak, ebufr,
+	eNf23, eijiV, eqBYD, eQZV6, eXsjY, ePhAx, eAiWM, em6WA, ekCGz, eecvo, eB1Gx,
+	e5Fqs, eYhI0,
+	eFVPj, ePcoO, e4xUz, eMpMX, e5rez, elO7u, eSutI, eSWXH, e8Do1, eLl2X,
+	eX6aR, eUZze,
+	e27s9, erKeL, eqh3U, eUqe7, eZZ0L, eu6kD, eRrzE, eSUjg, eybod, el9UM,
+	e3Ku1, eIRgk,
+	eSA1t, eW9vZ, ehxvR, eF2y0, eu0FJ, eUrmb, eiPqi, e5ovS, eECGP, egzEb,
+	eM8Yw, ewJfj,
+	ebQL4, eui0R, etK4y, eI8V8, eHtNO, eQ2IV, eP8gj, euUqG, e4BwE,
+	evSXS, e2vxb,
+	encPq, eM1EM, e3Zck, eOwQJ, e26QC, eE70r, eX8jV, e0TRl, eTU06, ebTba, e9b3O, eolBH, evVtt,
+	evvmw, eG0f8, ewTBh,
+	ejxo2,
+	eDa3R, eaLi4, egp0i, ebt8a, eddKv, eoXY8, eCdx7, eopQP,
+	ecz39, eSrck, eiDod, ewXqd, euumd,
+	eLpl5, e90H1, eiTsk, enshd, eElh3, eq7gU, evcVM,
+	eiCjN, eoRua, enaij,
+	ePkS9, eKoTm, e8An4,
+	ePoXo, eQpGP, ebrlt, eBhnK, egcvX, eHmq1, e6txn,
+	e0OmH, e80eO, e38qN,
+	eof3p, elxmS, eggOG, e9kYQ, emMjD, e20uV, eQKyM,
+	eHXw2, egn9k,
+	eLbPR, eDs8O, egav7, eCaiR, ec4RK, eHQRo, e4j37, e5tFa, eHq8m, e3N4v, eMqve, e8uE0, e1Mza, eG7Jd, ecbPd,
+	eGW8G, eXt5P, eZZU9, ewFCG, elKyA,
+	eWhJB, eSieO, eQ1lD, eY3zz,
+	eJFCO, e1zBN, eouYv, eMl2I,
+	e1pO1, eDUdh, exotp, eBN6s,
+	ewk5X, e5zte, ebGHn,
+	eKOsE, eGPtc, euAoB, esI6S,
+	eXNyK, eJqnY, etbY3, egMrF, eZcZI, eK6PH,
+	erWEf, entKg, ed4pp, e5zJH,
+	e36R4, ePED1, eElvs, e3qQ6, edNnK,
+	ewMvj, ep8qU,
+	eAfo7, eyb2D, eE3Ui, edGq2, eQ3wo,
+	eQF2O, ePjrH, eA6KJ,
+	eMicg, ec9ys, ekJwR,
+	ezlvp, eLq1S, eq8Sg,
+	eIuaI, eouFd, eWLWV, eHdhy,
+	ehJCh, eTcY7, eYvvN,
+	e0pNG, eZMVC, eiJNd, esVxd,
+	evJOM, eQ4li, ehOrp,
+	eY5Nc, eGtX7, e61Wf, epR5y,
+	egRSB, eNU2t, eheoo,
+	eLZVX, ejRww, e83sH,
+	eVOVB, evB6i, eyHeI,
+	euEwq, eCwXq, eUa5U,
+	egPiK, eiCAQ, evwZF,
+	eDnNb, evh7k, eitHE,
+	eBEDw, e4aYe, eBwcR,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eyb1X, ePZuS, e3BI2, em48S,
+	eOA8Z, erpFA, eAXXE,
+	etGDr, ecaUo, eU4N9,
+	ezOyu, erIrr, erV7X,
+	eiRAw, e8ZMS, ehvv9, e1kKU, ea7I3,
+	e08nL, eJvOK, epKZX, e4Lwk,
+	eJsl9, eipfn, e481U, etdsN, eSHzE, eCDGc,
+	e7dx7, ePhF3, eRlrB,
+	ewogQ, esQDB, eqCWa, eeC8M, erzk2, eYEzJ, eTv1k, eBO8V, eIPWp, eYqjV,
+	epipo, eCly7, ew2hu,
+	eyP1p, eOjUC, e06LF, eR0Ip, eays3, eSoG6, eap3h, etgZJ, eDraJ, eeW2T,
+	eVOAA, eRkQo, ebWaL,
+	eSFWx, emAOh, eaK3l, elTMo, eWGOM, eGX5w, eJLOT, ejAhW, e8GeK,
+	eDMW0, eMjFi, eiMOW, eiBZ0, eeq8y,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eX8Sc, eKmNx, etqIj, eVv1K, ebsWC,
+	edcf6, eb6VI, erpoK, eLqjW,
+	ebxrU, ekgue, ewvn2, eeha4, eSOQ9, eVUAS, e62S5,
+	eLrK7, e731s, egzAf, es2ns,
+	e6j3Q, edsvd, eLOl9, e5HUf, e0BQ9,
+	eSCob, eT4lc, eqXF9, eGc4q,
+	e1Lda, e7qj2, eo8xk, ecwlq, ebRYS,
+	eZlrE, emPNq, eiHuq, e82Ka,
+	erTfP, eqL6Z, eskgA, ey2q1,
+	eydws, e0Rk6, eeWPA, e8O9w,
+	eCMzJ, esonX, evdEh, e1ps7, erKSB, e30nf, ewpkY, eEa1G,
+	e5rWU, eNIMX, egMov, ehmrs,
+	ewQ70, eHben, eBMtx, errBT,
+	eTE69, eaEcw, eITP4, eGIEK, eQr19, ex5jx smithy.SchemaExtensions
+
+var iNIIY = n("AssociateTrackerConsumer")
+var iytLf = n("BatchDeleteDevicePositionHistory")
+var i2suU = n("BatchDeleteGeofence")
+var iixtl = n("BatchEvaluateGeofences")
+var iBM20 = n("BatchGetDevicePosition")
+var iqMj3 = n("BatchPutGeofence")
+var igTEg = n("BatchUpdateDevicePosition")
+var iDfl1 = n("CalculateRoute")
+var ioabd = n("CalculateRouteMatrix")
+var ifrtt = n("CancelJob")
+var iVIiq = n("CreateGeofenceCollection")
+var iXfSL = n("CreateKey")
+var ivdgj = n("CreateMap")
+var iSnJR = n("CreatePlaceIndex")
+var iMPLo = n("CreateRouteCalculator")
+var iVowi = n("CreateTracker")
+var iaTQK = n("DeleteGeofenceCollection")
+var i0G6k = n("DeleteKey")
+var iQNPC = n("DeleteMap")
+var iGcRn = n("DeletePlaceIndex")
+var ilwOX = n("DeleteRouteCalculator")
+var iF7Ph = n("DeleteTracker")
+var iEL1o = n("DescribeGeofenceCollection")
+var iEUEY = n("DescribeKey")
+var iChJD = n("DescribeMap")
+var i83h1 = n("DescribePlaceIndex")
+var igwQR = n("DescribeRouteCalculator")
+var id0RE = n("DescribeTracker")
+var iNPZz = n("DisassociateTrackerConsumer")
+var i1fk2 = n("ForecastGeofenceEvents")
+var ic2oI = n("GetDevicePosition")
+var ic6yF = n("GetDevicePositionHistory")
+var ioaQM = n("GetGeofence")
+var ip1Pl = n("GetJob")
+var i5WQK = n("GetMapGlyphs")
+var ikwtt = n("GetMapSprites")
+var i5Z43 = n("GetMapStyleDescriptor")
+var iczQR = n("GetMapTile")
+var iOSep = n("GetPlace")
+var i72wO = n("ListDevicePositions")
+var ibYB0 = n("ListGeofenceCollections")
+var iFbq1 = n("ListGeofences")
+var iveWg = n("ListJobs")
+var ixwQA = n("ListKeys")
+var ibnVo = n("ListMaps")
+var iqLbl = n("ListPlaceIndexes")
+var iFesO = n("ListRouteCalculators")
+var iM9Sf = n("ListTagsForResource")
+var iKgtn = n("ListTrackerConsumers")
+var iPFvf = n("ListTrackers")
+var i5oGf = n("PutGeofence")
+var iqe3L = n("SearchPlaceIndexForPosition")
+var ibkwP = n("SearchPlaceIndexForSuggestions")
+var iWo1q = n("SearchPlaceIndexForText")
+var i4V6r = n("StartJob")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var irtWm = n("UpdateGeofenceCollection")
+var ilycx = n("UpdateKey")
+var isA3i = n("UpdateMap")
+var ilmWo = n("UpdatePlaceIndex")
+var iARik = n("UpdateRouteCalculator")
+var iLUU4 = n("UpdateTracker")
+var izRmK = n("VerifyDevicePosition")
+var iW1wL = n("LocationService")
+var irhKV = n("AccessDeniedException")
+var iNXPs = n("AndroidApp")
+var iAMK8 = n("AndroidAppList")
+var i75my = n("AndroidPackageName")
+var ifvLd = n("ApiKey")
+var iWWSX = n("ApiKeyAction")
+var ie4b6 = n("ApiKeyActionList")
+var idvHr = n("ApiKeyFilter")
+var iUyab = n("ApiKeyRestrictions")
+var i9YPM = n("AppleApp")
+var iC7Uk = n("AppleAppList")
+var iOn6f = n("AppleBundleId")
+var ic9eP = n("Arn")
+var iz0F0 = n("ArnList")
+var ipWQj = n("Base64EncodedGeobuf")
+var iMj9z = n("BatchDeleteDevicePositionHistoryError")
+var iezmH = n("BatchDeleteDevicePositionHistoryErrorList")
+var iA3gu = n("BatchDeleteGeofenceError")
+var id5Pe = n("BatchDeleteGeofenceErrorList")
+var itQ5a = n("BatchEvaluateGeofencesError")
+var iVRCh = n("BatchEvaluateGeofencesErrorList")
+var i3hxc = n("BatchGetDevicePositionError")
+var ioiTB = n("BatchGetDevicePositionErrorList")
+var iwI3R = n("BatchItemError")
+var iaPfn = n("BatchItemErrorCode")
+var iNBw4 = n("BatchPutGeofenceError")
+var ifJYK = n("BatchPutGeofenceErrorList")
+var ieDk2 = n("BatchPutGeofenceRequestEntry")
+var ikn2t = n("BatchPutGeofenceRequestEntryList")
+var iQY5X = n("BatchPutGeofenceSuccess")
+var il4vl = n("BatchPutGeofenceSuccessList")
+var iUJhz = n("BatchUpdateDevicePositionError")
+var iiXZz = n("BatchUpdateDevicePositionErrorList")
+var i6u13 = n("BoundingBox")
+var ihZlh = n("CalculateRouteCarModeOptions")
+var isJ4G = n("CalculateRouteMatrixSummary")
+var iJfHA = n("CalculateRouteSummary")
+var iTtLH = n("CalculateRouteTruckModeOptions")
+var iRdqy = n("CellSignals")
+var icNDP = n("Circle")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var im3WX = n("CountryCode3")
+var ix2He = n("CountryCode3OrEmpty")
+var irvdj = n("CountryCodeList")
+var iglpg = n("CustomLayer")
+var iqkRe = n("CustomLayerList")
+var iG8qt = n("DataSourceConfiguration")
+var i67qq = n("DeviceIdsList")
+var ieaEi = n("DevicePosition")
+var iA5bG = n("DevicePositionList")
+var ix2FW = n("DevicePositionUpdate")
+var iXyn6 = n("DevicePositionUpdateList")
+var iNuWn = n("DeviceState")
+var imd25 = n("DimensionUnit")
+var iT8Gj = n("DistanceUnit")
+var iBuTU = n("Earfcn")
+var ihYKr = n("EutranCellId")
+var iXnwn = n("FilterPlaceCategoryList")
+var i4XPE = n("ForecastedEvent")
+var iwicf = n("ForecastedEventsList")
+var i3VeI = n("ForecastedGeofenceEventType")
+var ilP03 = n("ForecastGeofenceEventsDeviceState")
+var imSZC = n("GeoArn")
+var iagUy = n("GeoArnList")
+var iIQ4I = n("GeoArnV2")
+var iJ1kF = n("GeofenceGeometry")
+var iXW48 = n("IamRoleArn")
+var itlYD = n("Id")
+var iRt53 = n("IdList")
+var i6fhx = n("InferredState")
+var iOG9f = n("IntendedUse")
+var iw1MU = n("InternalServerException")
+var iYA5z = n("JobAction")
+var ix9DO = n("JobActionOptions")
+var i8Paw = n("JobError")
+var iu8fd = n("JobErrorCode")
+var iF3vW = n("JobErrorMessage")
+var iV7E6 = n("JobErrorMessagesList")
+var i00Ac = n("JobId")
+var iwtDB = n("JobInputFormat")
+var iUblp = n("JobInputLocation")
+var i1yWj = n("JobInputOptions")
+var iyDJU = n("JobOutputFormat")
+var iy8FA = n("JobOutputLocation")
+var iDD7f = n("JobOutputOptions")
+var iKwxm = n("JobsFilter")
+var iK2Xb = n("JobStatus")
+var iKbe2 = n("KmsKeyId")
+var iVGBl = n("LanguageTag")
+var iAgB9 = n("LargeToken")
+var isHib = n("Leg")
+var i6Mfz = n("LegGeometry")
+var iK6dI = n("LegList")
+var idzLm = n("LinearRing")
+var iEW6Q = n("LinearRings")
+var idnzq = n("LineString")
+var ibG1O = n("ListDevicePositionsResponseEntry")
+var iXacO = n("ListDevicePositionsResponseEntryList")
+var imc6s = n("ListGeofenceCollectionsResponseEntry")
+var i4di6 = n("ListGeofenceCollectionsResponseEntryList")
+var ijld5 = n("ListGeofenceResponseEntry")
+var ia2Jn = n("ListGeofenceResponseEntryList")
+var i82e4 = n("ListJobsResponseEntry")
+var irgsJ = n("ListJobsResponseEntryList")
+var iSkrk = n("ListKeysResponseEntry")
+var iDAbF = n("ListKeysResponseEntryList")
+var iSbj3 = n("ListMapsResponseEntry")
+var i8iUD = n("ListMapsResponseEntryList")
+var ibwBx = n("ListPlaceIndexesResponseEntry")
+var irnR1 = n("ListPlaceIndexesResponseEntryList")
+var iRBXY = n("ListRouteCalculatorsResponseEntry")
+var iB8nr = n("ListRouteCalculatorsResponseEntryList")
+var i0Q5K = n("ListTrackersResponseEntry")
+var i4yea = n("ListTrackersResponseEntryList")
+var icf8A = n("LteCellDetails")
+var iJKMs = n("LteCellDetailsList")
+var ir8Nv = n("LteLocalId")
+var iKccJ = n("LteNetworkMeasurements")
+var iLI30 = n("LteNetworkMeasurementsList")
+var iy6F0 = n("MapConfiguration")
+var isOUm = n("MapConfigurationUpdate")
+var iNG5y = n("MapStyle")
+var ilUV9 = n("MultiLinearRings")
+var iY2VZ = n("NearestDistance")
+var iCR4p = n("OptimizationMode")
+var iRMug = n("Pci")
+var iSkoD = n("Place")
+var iSeDR = n("PlaceCategory")
+var iwEzk = n("PlaceCategoryList")
+var iyR7l = n("PlaceGeometry")
+var ifn24 = n("PlaceId")
+var i29YH = n("PlaceIndexSearchResultLimit")
+var isxbB = n("PlaceSupplementalCategory")
+var iCo7O = n("PlaceSupplementalCategoryList")
+var i6RL9 = n("Position")
+var ikXUG = n("PositionalAccuracy")
+var iOKY1 = n("PositionFiltering")
+var i5bQi = n("PositionList")
+var ixwu4 = n("PositionPropertyMap")
+var itKIc = n("PricingPlan")
+var iIbfG = n("PropertyMap")
+var iOfhO = n("RefererPattern")
+var i0JM4 = n("RefererPatternList")
+var itFqn = n("ResourceDescription")
+var iSKtp = n("ResourceName")
+var ivunP = n("ResourceNotFoundException")
+var iwjwm = n("RouteMatrix")
+var iL7PI = n("RouteMatrixEntry")
+var iYMD1 = n("RouteMatrixEntryError")
+var iK26B = n("RouteMatrixErrorCode")
+var ih3Zh = n("RouteMatrixRow")
+var iXgKq = n("Rsrp")
+var ihXv8 = n("Rsrq")
+var iyhwk = n("SearchForPositionResult")
+var iBiDE = n("SearchForPositionResultList")
+var iyRE5 = n("SearchForSuggestionsResult")
+var ieQX3 = n("SearchForSuggestionsResultList")
+var iHqxu = n("SearchForTextResult")
+var iR74P = n("SearchForTextResultList")
+var iXuLY = n("SearchPlaceIndexForPositionSummary")
+var iDv07 = n("SearchPlaceIndexForSuggestionsSummary")
+var iTX8h = n("SearchPlaceIndexForTextSummary")
+var iTLo5 = n("SensitiveBoolean")
+var iQQ6j = n("SensitiveDouble")
+var ijFar = n("SensitiveInteger")
+var ioSOf = n("SensitiveString")
+var i0a0b = n("ServiceQuotaExceededException")
+var iqrjj = n("Sha1CertificateFingerprint")
+var iOQMA = n("SpeedUnit")
+var iMUhg = n("Status")
+var iqqgm = n("Step")
+var ikfer = n("StepList")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var itT9R = n("TimeZone")
+var iu3R1 = n("Token")
+var iWNLX = n("TrackingFilterGeometry")
+var iejcc = n("TravelMode")
+var ikyqk = n("TruckDimensions")
+var isyWe = n("TruckWeight")
+var iSyfD = n("Uuid")
+var iRf7y = n("ValidateAddressActionOptions")
+var iRbZm = n("ValidateAddressAdditionalFeature")
+var iX0Pi = n("ValidateAddressAdditionalFeatureList")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iRTRn = n("ValidationExceptionReason")
+var i7LEy = n("VehicleWeightUnit")
+var iAEUN = n("WaypointPositionList")
+var i8aXN = n("WiFiAccessPoint")
+var ic2a1 = n("WiFiAccessPointList")
+var ibfvt = n("AssociateTrackerConsumerRequest")
+var ivkGt = n("AssociateTrackerConsumerResponse")
+var iAzou = n("BatchDeleteDevicePositionHistoryRequest")
+var io38I = n("BatchDeleteDevicePositionHistoryResponse")
+var iYYKt = n("BatchDeleteGeofenceRequest")
+var iUjHK = n("BatchDeleteGeofenceResponse")
+var iR8hX = n("BatchEvaluateGeofencesRequest")
+var iYASO = n("BatchEvaluateGeofencesResponse")
+var iMvmi = n("BatchGetDevicePositionRequest")
+var iqyvw = n("BatchGetDevicePositionResponse")
+var imxiV = n("BatchPutGeofenceRequest")
+var iROfN = n("BatchPutGeofenceResponse")
+var iXWkn = n("BatchUpdateDevicePositionRequest")
+var ix4Lo = n("BatchUpdateDevicePositionResponse")
+var ivXSj = n("CalculateRouteRequest")
+var ii3RG = n("CalculateRouteMatrixRequest")
+var ifo3J = n("CalculateRouteMatrixResponse")
+var i1hE3 = n("CalculateRouteResponse")
+var iC8kH = n("CancelJobRequest")
+var iKmFx = n("CancelJobResponse")
+var iYlkX = n("CreateGeofenceCollectionRequest")
+var iqW93 = n("CreateGeofenceCollectionResponse")
+var ijPKy = n("CreateKeyRequest")
+var iPhlE = n("CreateKeyResponse")
+var im99C = n("CreateMapRequest")
+var iDdqv = n("CreateMapResponse")
+var iXpDB = n("CreatePlaceIndexRequest")
+var iJzx6 = n("CreatePlaceIndexResponse")
+var i5nUs = n("CreateRouteCalculatorRequest")
+var iYwMQ = n("CreateRouteCalculatorResponse")
+var iILj0 = n("CreateTrackerRequest")
+var i2uAb = n("CreateTrackerResponse")
+var iRZ7M = n("DeleteGeofenceCollectionRequest")
+var iAkDZ = n("DeleteGeofenceCollectionResponse")
+var iViEh = n("DeleteKeyRequest")
+var i1jYe = n("DeleteKeyResponse")
+var i4Mgz = n("DeleteMapRequest")
+var iZFAo = n("DeleteMapResponse")
+var i11be = n("DeletePlaceIndexRequest")
+var ibTht = n("DeletePlaceIndexResponse")
+var iYhiF = n("DeleteRouteCalculatorRequest")
+var ipOR2 = n("DeleteRouteCalculatorResponse")
+var ivz8G = n("DeleteTrackerRequest")
+var iJwz7 = n("DeleteTrackerResponse")
+var i57Ak = n("DescribeGeofenceCollectionRequest")
+var iNf23 = n("DescribeGeofenceCollectionResponse")
+var i5Fqs = n("DescribeKeyRequest")
+var iFVPj = n("DescribeKeyResponse")
+var iX6aR = n("DescribeMapRequest")
+var i27s9 = n("DescribeMapResponse")
+var i3Ku1 = n("DescribePlaceIndexRequest")
+var iSA1t = n("DescribePlaceIndexResponse")
+var iM8Yw = n("DescribeRouteCalculatorRequest")
+var ibQL4 = n("DescribeRouteCalculatorResponse")
+var ivSXS = n("DescribeTrackerRequest")
+var incPq = n("DescribeTrackerResponse")
+var ivvmw = n("DisassociateTrackerConsumerRequest")
+var ijxo2 = n("DisassociateTrackerConsumerResponse")
+var iDa3R = n("ForecastGeofenceEventsRequest")
+var icz39 = n("ForecastGeofenceEventsResponse")
+var iLpl5 = n("GetDevicePositionHistoryRequest")
+var iiCjN = n("GetDevicePositionHistoryResponse")
+var iPkS9 = n("GetDevicePositionRequest")
+var iPoXo = n("GetDevicePositionResponse")
+var i0OmH = n("GetGeofenceRequest")
+var iof3p = n("GetGeofenceResponse")
+var iHXw2 = n("GetJobRequest")
+var iLbPR = n("GetJobResponse")
+var iGW8G = n("GetMapGlyphsRequest")
+var iWhJB = n("GetMapGlyphsResponse")
+var iJFCO = n("GetMapSpritesRequest")
+var i1pO1 = n("GetMapSpritesResponse")
+var iwk5X = n("GetMapStyleDescriptorRequest")
+var iKOsE = n("GetMapStyleDescriptorResponse")
+var iXNyK = n("GetMapTileRequest")
+var irWEf = n("GetMapTileResponse")
+var i36R4 = n("GetPlaceRequest")
+var iwMvj = n("GetPlaceResponse")
+var iAfo7 = n("ListDevicePositionsRequest")
+var iQF2O = n("ListDevicePositionsResponse")
+var iMicg = n("ListGeofenceCollectionsRequest")
+var izlvp = n("ListGeofenceCollectionsResponse")
+var iIuaI = n("ListGeofencesRequest")
+var ihJCh = n("ListGeofencesResponse")
+var i0pNG = n("ListJobsRequest")
+var ivJOM = n("ListJobsResponse")
+var iY5Nc = n("ListKeysRequest")
+var igRSB = n("ListKeysResponse")
+var iLZVX = n("ListMapsRequest")
+var iVOVB = n("ListMapsResponse")
+var iuEwq = n("ListPlaceIndexesRequest")
+var igPiK = n("ListPlaceIndexesResponse")
+var iDnNb = n("ListRouteCalculatorsRequest")
+var iBEDw = n("ListRouteCalculatorsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iyb1X = n("ListTrackerConsumersRequest")
+var iOA8Z = n("ListTrackerConsumersResponse")
+var itGDr = n("ListTrackersRequest")
+var izOyu = n("ListTrackersResponse")
+var iiRAw = n("PutGeofenceRequest")
+var i08nL = n("PutGeofenceResponse")
+var iJsl9 = n("SearchPlaceIndexForPositionRequest")
+var i7dx7 = n("SearchPlaceIndexForPositionResponse")
+var iwogQ = n("SearchPlaceIndexForSuggestionsRequest")
+var ipipo = n("SearchPlaceIndexForSuggestionsResponse")
+var iyP1p = n("SearchPlaceIndexForTextRequest")
+var iVOAA = n("SearchPlaceIndexForTextResponse")
+var iSFWx = n("StartJobRequest")
+var iDMW0 = n("StartJobResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iX8Sc = n("UpdateGeofenceCollectionRequest")
+var idcf6 = n("UpdateGeofenceCollectionResponse")
+var ibxrU = n("UpdateKeyRequest")
+var iLrK7 = n("UpdateKeyResponse")
+var i6j3Q = n("UpdateMapRequest")
+var iSCob = n("UpdateMapResponse")
+var i1Lda = n("UpdatePlaceIndexRequest")
+var iZlrE = n("UpdatePlaceIndexResponse")
+var irTfP = n("UpdateRouteCalculatorRequest")
+var iydws = n("UpdateRouteCalculatorResponse")
+var iCMzJ = n("UpdateTrackerRequest")
+var i5rWU = n("UpdateTrackerResponse")
+var iwQ70 = n("VerifyDevicePositionRequest")
+var iTE69 = n("VerifyDevicePositionResponse")
+var pString = p("String")
+var pDouble = p("Double")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+var pBlob = p("Blob")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tracking/v0/trackers/{TrackerName}/consumers",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tracking/v0/trackers/{TrackerName}/delete-positions",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/geofencing/v0/collections/{CollectionName}/delete-geofences",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/geofencing/v0/collections/{CollectionName}/positions",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tracking/v0/trackers/{TrackerName}/get-positions",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/geofencing/v0/collections/{CollectionName}/put-geofences",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tracking/v0/trackers/{TrackerName}/positions",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/routes/v0/calculators/{CalculatorName}/calculate/route",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/routes/v0/calculators/{CalculatorName}/calculate/route-matrix",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/metadata/v0/jobs/cancel-job",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/geofencing/v0/collections",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/metadata/v0/keys",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/maps/v0/maps",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/places/v0/indexes",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/routes/v0/calculators",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tracking/v0/trackers",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/geofencing/v0/collections/{CollectionName}",
-	Code: 200}}, DirectMask: 0x2}
 var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/metadata/v0/keys/{KeyName}",
+	URI:  "/geofencing/v0/collections/{CollectionName}",
 	Code: 200}}, DirectMask: 0x2}
 var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/maps/v0/maps/{MapName}",
+	URI:  "/metadata/v0/keys/{KeyName}",
 	Code: 200}}, DirectMask: 0x2}
 var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/places/v0/indexes/{IndexName}",
+	URI:  "/maps/v0/maps/{MapName}",
 	Code: 200}}, DirectMask: 0x2}
 var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/routes/v0/calculators/{CalculatorName}",
+	URI:  "/places/v0/indexes/{IndexName}",
 	Code: 200}}, DirectMask: 0x2}
 var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tracking/v0/trackers/{TrackerName}",
+	URI:  "/routes/v0/calculators/{CalculatorName}",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/geofencing/v0/collections/{CollectionName}",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tracking/v0/trackers/{TrackerName}",
 	Code: 200}}, DirectMask: 0x2}
 var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/metadata/v0/keys/{KeyName}",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/maps/v0/maps/{MapName}",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/places/v0/indexes/{IndexName}",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/routes/v0/calculators/{CalculatorName}",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tracking/v0/trackers/{TrackerName}",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tracking/v0/trackers/{TrackerName}/consumers/{ConsumerArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/geofencing/v0/collections/{CollectionName}/forecast-geofence-events",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tracking/v0/trackers/{TrackerName}/devices/{DeviceId}/positions/latest",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tracking/v0/trackers/{TrackerName}/devices/{DeviceId}/list-positions",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/geofencing/v0/collections/{CollectionName}/geofences/{GeofenceId}",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/metadata/v0/jobs/{JobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/maps/v0/maps/{MapName}/glyphs/{FontStack}/{FontUnicodeRange}",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/maps/v0/maps/{MapName}/sprites/{FileName}",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/maps/v0/maps/{MapName}/style-descriptor",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/maps/v0/maps/{MapName}/tiles/{Z}/{X}/{Y}",
-	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/places/v0/indexes/{IndexName}/places/{PlaceId}",
-	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tracking/v0/trackers/{TrackerName}/list-positions",
-	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/geofencing/v0/list-collections",
-	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/geofencing/v0/collections/{CollectionName}/list-geofences",
-	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/metadata/v0/jobs/list-jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/metadata/v0/list-keys",
-	Code: 200}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/maps/v0/list-maps",
-	Code: 200}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/places/v0/list-indexes",
-	Code: 200}}, DirectMask: 0x2}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/routes/v0/list-calculators",
-	Code: 200}}, DirectMask: 0x2}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tracking/v0/trackers/{TrackerName}/list-consumers",
-	Code: 200}}, DirectMask: 0x2}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tracking/v0/list-trackers",
-	Code: 200}}, DirectMask: 0x2}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/geofencing/v0/collections/{CollectionName}/geofences/{GeofenceId}",
-	Code: 200}}, DirectMask: 0x2}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/places/v0/indexes/{IndexName}/search/position",
-	Code: 200}}, DirectMask: 0x2}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/places/v0/indexes/{IndexName}/search/suggestions",
-	Code: 200}}, DirectMask: 0x2}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/places/v0/indexes/{IndexName}/search/text",
-	Code: 200}}, DirectMask: 0x2}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/metadata/v0/jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/geofencing/v0/collections/{CollectionName}",
 	Code: 200}}, DirectMask: 0x2}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/metadata/v0/keys/{KeyName}",
 	Code: 200}}, DirectMask: 0x2}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/maps/v0/maps/{MapName}",
 	Code: 200}}, DirectMask: 0x2}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/places/v0/indexes/{IndexName}",
 	Code: 200}}, DirectMask: 0x2}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/routes/v0/calculators/{CalculatorName}",
 	Code: 200}}, DirectMask: 0x2}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tracking/v0/trackers/{TrackerName}",
 	Code: 200}}, DirectMask: 0x2}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tracking/v0/trackers/{TrackerName}/consumers/{ConsumerArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/geofencing/v0/collections/{CollectionName}/forecast-geofence-events",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tracking/v0/trackers/{TrackerName}/devices/{DeviceId}/positions/latest",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tracking/v0/trackers/{TrackerName}/devices/{DeviceId}/list-positions",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/geofencing/v0/collections/{CollectionName}/geofences/{GeofenceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/metadata/v0/jobs/{JobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/maps/v0/maps/{MapName}/glyphs/{FontStack}/{FontUnicodeRange}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/maps/v0/maps/{MapName}/sprites/{FileName}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/maps/v0/maps/{MapName}/style-descriptor",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/maps/v0/maps/{MapName}/tiles/{Z}/{X}/{Y}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/places/v0/indexes/{IndexName}/places/{PlaceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tracking/v0/trackers/{TrackerName}/list-positions",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/geofencing/v0/list-collections",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/geofencing/v0/collections/{CollectionName}/list-geofences",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/metadata/v0/jobs/list-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/metadata/v0/list-keys",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/maps/v0/list-maps",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/places/v0/list-indexes",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/routes/v0/list-calculators",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tracking/v0/trackers/{TrackerName}/list-consumers",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tracking/v0/list-trackers",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/geofencing/v0/collections/{CollectionName}/geofences/{GeofenceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/places/v0/indexes/{IndexName}/search/position",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/places/v0/indexes/{IndexName}/search/suggestions",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/places/v0/indexes/{IndexName}/search/text",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/metadata/v0/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/geofencing/v0/collections/{CollectionName}",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/metadata/v0/keys/{KeyName}",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/maps/v0/maps/{MapName}",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/places/v0/indexes/{IndexName}",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/routes/v0/calculators/{CalculatorName}",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/tracking/v0/trackers/{TrackerName}",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tracking/v0/trackers/{TrackerName}/positions/verify",
 	Code: 200}}, DirectMask: 0x2}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x500}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t76 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "reason"}}, DirectMask: 0x1}
-var t77 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "fieldList"}}, DirectMask: 0x1}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "name"}}, DirectMask: 0x1}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "key"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "forceDelete"}}, DirectMask: 0x10}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Cache-Control"}}, DirectMask: 0x80}
-var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x4}
-var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "language"}}, DirectMask: 0x10}
-var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x500}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "reason"}}, DirectMask: 0x1}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "fieldList"}}, DirectMask: 0x1}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "name"}}, DirectMask: 0x1}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "key"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "forceDelete"}}, DirectMask: 0x10}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Cache-Control"}}, DirectMask: 0x80}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x4}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "language"}}, DirectMask: 0x10}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAndroidApp = smithy.SchemaMembers{List: []*smithy.Schema{&sAndroidApp_Package, &sAndroidApp_CertificateFingerprint}}
-var m_AndroidAppList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AndroidAppList_member}}
-var m_ApiKeyActionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApiKeyActionList_member}}
-var mApiKeyFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sApiKeyFilter_KeyStatus}}
-var mApiKeyRestrictions = smithy.SchemaMembers{List: []*smithy.Schema{&sApiKeyRestrictions_AllowActions, &sApiKeyRestrictions_AllowResources, &sApiKeyRestrictions_AllowReferers, &sApiKeyRestrictions_AllowAndroidApps, &sApiKeyRestrictions_AllowAppleApps}}
-var mAppleApp = smithy.SchemaMembers{List: []*smithy.Schema{&sAppleApp_BundleId}}
-var m_AppleAppList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AppleAppList_member}}
-var m_ArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ArnList_member}}
-var mBatchDeleteDevicePositionHistoryError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteDevicePositionHistoryError_DeviceId, &sBatchDeleteDevicePositionHistoryError_Error}}
-var m_BatchDeleteDevicePositionHistoryErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchDeleteDevicePositionHistoryErrorList_member}}
-var mBatchDeleteGeofenceError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteGeofenceError_GeofenceId, &sBatchDeleteGeofenceError_Error}}
-var m_BatchDeleteGeofenceErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchDeleteGeofenceErrorList_member}}
-var mBatchEvaluateGeofencesError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchEvaluateGeofencesError_DeviceId, &sBatchEvaluateGeofencesError_SampleTime, &sBatchEvaluateGeofencesError_Error}}
-var m_BatchEvaluateGeofencesErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchEvaluateGeofencesErrorList_member}}
-var mBatchGetDevicePositionError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetDevicePositionError_DeviceId, &sBatchGetDevicePositionError_Error}}
-var m_BatchGetDevicePositionErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchGetDevicePositionErrorList_member}}
-var mBatchItemError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchItemError_Code, &sBatchItemError_Message}}
-var mBatchPutGeofenceError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchPutGeofenceError_GeofenceId, &sBatchPutGeofenceError_Error}}
-var m_BatchPutGeofenceErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchPutGeofenceErrorList_member}}
-var mBatchPutGeofenceRequestEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchPutGeofenceRequestEntry_GeofenceId, &sBatchPutGeofenceRequestEntry_Geometry, &sBatchPutGeofenceRequestEntry_GeofenceProperties}}
-var m_BatchPutGeofenceRequestEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchPutGeofenceRequestEntryList_member}}
-var mBatchPutGeofenceSuccess = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchPutGeofenceSuccess_GeofenceId, &sBatchPutGeofenceSuccess_CreateTime, &sBatchPutGeofenceSuccess_UpdateTime}}
-var m_BatchPutGeofenceSuccessList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchPutGeofenceSuccessList_member}}
-var mBatchUpdateDevicePositionError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUpdateDevicePositionError_DeviceId, &sBatchUpdateDevicePositionError_SampleTime, &sBatchUpdateDevicePositionError_Error}}
-var m_BatchUpdateDevicePositionErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchUpdateDevicePositionErrorList_member}}
-var m_BoundingBox = smithy.SchemaMembers{List: []*smithy.Schema{&s_BoundingBox_member}}
-var mCalculateRouteCarModeOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sCalculateRouteCarModeOptions_AvoidFerries, &sCalculateRouteCarModeOptions_AvoidTolls}}
-var mCalculateRouteMatrixSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCalculateRouteMatrixSummary_DataSource, &sCalculateRouteMatrixSummary_RouteCount, &sCalculateRouteMatrixSummary_ErrorCount, &sCalculateRouteMatrixSummary_DistanceUnit}}
-var mCalculateRouteSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCalculateRouteSummary_RouteBBox, &sCalculateRouteSummary_DataSource, &sCalculateRouteSummary_Distance, &sCalculateRouteSummary_DurationSeconds, &sCalculateRouteSummary_DistanceUnit}}
-var mCalculateRouteTruckModeOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sCalculateRouteTruckModeOptions_AvoidFerries, &sCalculateRouteTruckModeOptions_AvoidTolls, &sCalculateRouteTruckModeOptions_Dimensions, &sCalculateRouteTruckModeOptions_Weight}}
-var mCellSignals = smithy.SchemaMembers{List: []*smithy.Schema{&sCellSignals_LteCellDetails}}
-var mCircle = smithy.SchemaMembers{List: []*smithy.Schema{&sCircle_Center, &sCircle_Radius}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var m_CountryCodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CountryCodeList_member}}
-var m_CustomLayerList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomLayerList_member}}
-var mDataSourceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSourceConfiguration_IntendedUse}}
-var m_DeviceIdsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeviceIdsList_member}}
-var mDevicePosition = smithy.SchemaMembers{List: []*smithy.Schema{&sDevicePosition_DeviceId, &sDevicePosition_SampleTime, &sDevicePosition_ReceivedTime, &sDevicePosition_Position, &sDevicePosition_Accuracy, &sDevicePosition_PositionProperties}}
-var m_DevicePositionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DevicePositionList_member}}
-var mDevicePositionUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sDevicePositionUpdate_DeviceId, &sDevicePositionUpdate_SampleTime, &sDevicePositionUpdate_Position, &sDevicePositionUpdate_Accuracy, &sDevicePositionUpdate_PositionProperties}}
-var m_DevicePositionUpdateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DevicePositionUpdateList_member}}
-var mDeviceState = smithy.SchemaMembers{List: []*smithy.Schema{&sDeviceState_DeviceId, &sDeviceState_SampleTime, &sDeviceState_Position, &sDeviceState_Accuracy, &sDeviceState_Ipv4Address, &sDeviceState_WiFiAccessPoints, &sDeviceState_CellSignals}}
-var m_FilterPlaceCategoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterPlaceCategoryList_member}}
-var mForecastedEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sForecastedEvent_EventId, &sForecastedEvent_GeofenceId, &sForecastedEvent_IsDeviceInGeofence, &sForecastedEvent_NearestDistance, &sForecastedEvent_EventType, &sForecastedEvent_ForecastedBreachTime, &sForecastedEvent_GeofenceProperties}}
-var m_ForecastedEventsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ForecastedEventsList_member}}
-var mForecastGeofenceEventsDeviceState = smithy.SchemaMembers{List: []*smithy.Schema{&sForecastGeofenceEventsDeviceState_Position, &sForecastGeofenceEventsDeviceState_Speed}}
-var m_GeoArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GeoArnList_member}}
-var mGeofenceGeometry = smithy.SchemaMembers{List: []*smithy.Schema{&sGeofenceGeometry_Polygon, &sGeofenceGeometry_Circle, &sGeofenceGeometry_Geobuf, &sGeofenceGeometry_MultiPolygon}}
-var m_IdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdList_member}}
-var mInferredState = smithy.SchemaMembers{List: []*smithy.Schema{&sInferredState_Position, &sInferredState_Accuracy, &sInferredState_DeviationDistance, &sInferredState_ProxyDetected}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mJobActionOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sJobActionOptions_ValidateAddress}}
-var mJobError = smithy.SchemaMembers{List: []*smithy.Schema{&sJobError_Code, &sJobError_Messages}}
-var m_JobErrorMessagesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobErrorMessagesList_member}}
-var mJobInputOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sJobInputOptions_Location, &sJobInputOptions_Format}}
-var mJobOutputOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sJobOutputOptions_Format, &sJobOutputOptions_Location}}
-var mJobsFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sJobsFilter_JobStatus}}
-var mLeg = smithy.SchemaMembers{List: []*smithy.Schema{&sLeg_StartPosition, &sLeg_EndPosition, &sLeg_Distance, &sLeg_DurationSeconds, &sLeg_Geometry, &sLeg_Steps}}
-var mLegGeometry = smithy.SchemaMembers{List: []*smithy.Schema{&sLegGeometry_LineString}}
-var m_LegList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LegList_member}}
-var m_LinearRing = smithy.SchemaMembers{List: []*smithy.Schema{&s_LinearRing_member}}
-var m_LinearRings = smithy.SchemaMembers{List: []*smithy.Schema{&s_LinearRings_member}}
-var m_LineString = smithy.SchemaMembers{List: []*smithy.Schema{&s_LineString_member}}
-var mListDevicePositionsResponseEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sListDevicePositionsResponseEntry_DeviceId, &sListDevicePositionsResponseEntry_SampleTime, &sListDevicePositionsResponseEntry_Position, &sListDevicePositionsResponseEntry_Accuracy, &sListDevicePositionsResponseEntry_PositionProperties}}
-var m_ListDevicePositionsResponseEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListDevicePositionsResponseEntryList_member}}
-var mListGeofenceCollectionsResponseEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sListGeofenceCollectionsResponseEntry_CollectionName, &sListGeofenceCollectionsResponseEntry_Description, &sListGeofenceCollectionsResponseEntry_PricingPlan, &sListGeofenceCollectionsResponseEntry_PricingPlanDataSource, &sListGeofenceCollectionsResponseEntry_CreateTime, &sListGeofenceCollectionsResponseEntry_UpdateTime}}
-var m_ListGeofenceCollectionsResponseEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListGeofenceCollectionsResponseEntryList_member}}
-var mListGeofenceResponseEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sListGeofenceResponseEntry_GeofenceId, &sListGeofenceResponseEntry_Geometry, &sListGeofenceResponseEntry_Status, &sListGeofenceResponseEntry_CreateTime, &sListGeofenceResponseEntry_UpdateTime, &sListGeofenceResponseEntry_GeofenceProperties}}
-var m_ListGeofenceResponseEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListGeofenceResponseEntryList_member}}
-var mListJobsResponseEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sListJobsResponseEntry_Action, &sListJobsResponseEntry_ActionOptions, &sListJobsResponseEntry_CreatedAt, &sListJobsResponseEntry_ExecutionRoleArn, &sListJobsResponseEntry_EndedAt, &sListJobsResponseEntry_Error, &sListJobsResponseEntry_InputOptions, &sListJobsResponseEntry_JobId, &sListJobsResponseEntry_JobArn, &sListJobsResponseEntry_Name, &sListJobsResponseEntry_OutputOptions, &sListJobsResponseEntry_Status, &sListJobsResponseEntry_UpdatedAt}, Hash: &hListJobsResponseEntry}
-var m_ListJobsResponseEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListJobsResponseEntryList_member}}
-var mListKeysResponseEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sListKeysResponseEntry_KeyName, &sListKeysResponseEntry_ExpireTime, &sListKeysResponseEntry_Description, &sListKeysResponseEntry_Restrictions, &sListKeysResponseEntry_CreateTime, &sListKeysResponseEntry_UpdateTime}}
-var m_ListKeysResponseEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListKeysResponseEntryList_member}}
-var mListMapsResponseEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sListMapsResponseEntry_MapName, &sListMapsResponseEntry_Description, &sListMapsResponseEntry_DataSource, &sListMapsResponseEntry_PricingPlan, &sListMapsResponseEntry_CreateTime, &sListMapsResponseEntry_UpdateTime}}
-var m_ListMapsResponseEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListMapsResponseEntryList_member}}
-var mListPlaceIndexesResponseEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sListPlaceIndexesResponseEntry_IndexName, &sListPlaceIndexesResponseEntry_Description, &sListPlaceIndexesResponseEntry_DataSource, &sListPlaceIndexesResponseEntry_PricingPlan, &sListPlaceIndexesResponseEntry_CreateTime, &sListPlaceIndexesResponseEntry_UpdateTime}}
-var m_ListPlaceIndexesResponseEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListPlaceIndexesResponseEntryList_member}}
-var mListRouteCalculatorsResponseEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sListRouteCalculatorsResponseEntry_CalculatorName, &sListRouteCalculatorsResponseEntry_Description, &sListRouteCalculatorsResponseEntry_DataSource, &sListRouteCalculatorsResponseEntry_PricingPlan, &sListRouteCalculatorsResponseEntry_CreateTime, &sListRouteCalculatorsResponseEntry_UpdateTime}}
-var m_ListRouteCalculatorsResponseEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListRouteCalculatorsResponseEntryList_member}}
-var mListTrackersResponseEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sListTrackersResponseEntry_TrackerName, &sListTrackersResponseEntry_Description, &sListTrackersResponseEntry_PricingPlan, &sListTrackersResponseEntry_PricingPlanDataSource, &sListTrackersResponseEntry_CreateTime, &sListTrackersResponseEntry_UpdateTime}}
-var m_ListTrackersResponseEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListTrackersResponseEntryList_member}}
-var mLteCellDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sLteCellDetails_CellId, &sLteCellDetails_Mcc, &sLteCellDetails_Mnc, &sLteCellDetails_LocalId, &sLteCellDetails_NetworkMeasurements, &sLteCellDetails_TimingAdvance, &sLteCellDetails_NrCapable, &sLteCellDetails_Rsrp, &sLteCellDetails_Rsrq, &sLteCellDetails_Tac}, Hash: &hLteCellDetails}
-var m_LteCellDetailsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LteCellDetailsList_member}}
-var mLteLocalId = smithy.SchemaMembers{List: []*smithy.Schema{&sLteLocalId_Earfcn, &sLteLocalId_Pci}}
-var mLteNetworkMeasurements = smithy.SchemaMembers{List: []*smithy.Schema{&sLteNetworkMeasurements_Earfcn, &sLteNetworkMeasurements_CellId, &sLteNetworkMeasurements_Pci, &sLteNetworkMeasurements_Rsrp, &sLteNetworkMeasurements_Rsrq}}
-var m_LteNetworkMeasurementsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LteNetworkMeasurementsList_member}}
-var mMapConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMapConfiguration_Style, &sMapConfiguration_PoliticalView, &sMapConfiguration_CustomLayers}}
-var mMapConfigurationUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sMapConfigurationUpdate_PoliticalView, &sMapConfigurationUpdate_CustomLayers}}
-var m_MultiLinearRings = smithy.SchemaMembers{List: []*smithy.Schema{&s_MultiLinearRings_member}}
-var mPlace = smithy.SchemaMembers{List: []*smithy.Schema{&sPlace_Label, &sPlace_Geometry, &sPlace_AddressNumber, &sPlace_Street, &sPlace_Neighborhood, &sPlace_Municipality, &sPlace_SubRegion, &sPlace_Region, &sPlace_Country, &sPlace_PostalCode, &sPlace_Interpolated, &sPlace_TimeZone, &sPlace_UnitType, &sPlace_UnitNumber, &sPlace_Categories, &sPlace_SupplementalCategories, &sPlace_SubMunicipality}, Hash: &hPlace}
-var m_PlaceCategoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PlaceCategoryList_member}}
-var mPlaceGeometry = smithy.SchemaMembers{List: []*smithy.Schema{&sPlaceGeometry_Point}}
-var m_PlaceSupplementalCategoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PlaceSupplementalCategoryList_member}}
-var m_Position = smithy.SchemaMembers{List: []*smithy.Schema{&s_Position_member}}
-var mPositionalAccuracy = smithy.SchemaMembers{List: []*smithy.Schema{&sPositionalAccuracy_Horizontal}}
-var m_PositionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PositionList_member}}
-var m_PositionPropertyMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_PositionPropertyMap_key, &s_PositionPropertyMap_value}}
-var m_PropertyMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_PropertyMap_key, &s_PropertyMap_value}}
-var m_RefererPatternList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RefererPatternList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var m_RouteMatrix = smithy.SchemaMembers{List: []*smithy.Schema{&s_RouteMatrix_member}}
-var mRouteMatrixEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sRouteMatrixEntry_Distance, &sRouteMatrixEntry_DurationSeconds, &sRouteMatrixEntry_Error}}
-var mRouteMatrixEntryError = smithy.SchemaMembers{List: []*smithy.Schema{&sRouteMatrixEntryError_Code, &sRouteMatrixEntryError_Message}}
-var m_RouteMatrixRow = smithy.SchemaMembers{List: []*smithy.Schema{&s_RouteMatrixRow_member}}
-var mSearchForPositionResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchForPositionResult_Place, &sSearchForPositionResult_Distance, &sSearchForPositionResult_PlaceId}}
-var m_SearchForPositionResultList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchForPositionResultList_member}}
-var mSearchForSuggestionsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchForSuggestionsResult_Text, &sSearchForSuggestionsResult_PlaceId, &sSearchForSuggestionsResult_Categories, &sSearchForSuggestionsResult_SupplementalCategories}}
-var m_SearchForSuggestionsResultList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchForSuggestionsResultList_member}}
-var mSearchForTextResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchForTextResult_Place, &sSearchForTextResult_Distance, &sSearchForTextResult_Relevance, &sSearchForTextResult_PlaceId}}
-var m_SearchForTextResultList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchForTextResultList_member}}
-var mSearchPlaceIndexForPositionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchPlaceIndexForPositionSummary_Position, &sSearchPlaceIndexForPositionSummary_MaxResults, &sSearchPlaceIndexForPositionSummary_DataSource, &sSearchPlaceIndexForPositionSummary_Language}}
-var mSearchPlaceIndexForSuggestionsSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchPlaceIndexForSuggestionsSummary_Text, &sSearchPlaceIndexForSuggestionsSummary_BiasPosition, &sSearchPlaceIndexForSuggestionsSummary_FilterBBox, &sSearchPlaceIndexForSuggestionsSummary_FilterCountries, &sSearchPlaceIndexForSuggestionsSummary_MaxResults, &sSearchPlaceIndexForSuggestionsSummary_DataSource, &sSearchPlaceIndexForSuggestionsSummary_Language, &sSearchPlaceIndexForSuggestionsSummary_FilterCategories}}
-var mSearchPlaceIndexForTextSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchPlaceIndexForTextSummary_Text, &sSearchPlaceIndexForTextSummary_BiasPosition, &sSearchPlaceIndexForTextSummary_FilterBBox, &sSearchPlaceIndexForTextSummary_FilterCountries, &sSearchPlaceIndexForTextSummary_MaxResults, &sSearchPlaceIndexForTextSummary_ResultBBox, &sSearchPlaceIndexForTextSummary_DataSource, &sSearchPlaceIndexForTextSummary_Language, &sSearchPlaceIndexForTextSummary_FilterCategories}, Hash: &hSearchPlaceIndexForTextSummary}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mStep = smithy.SchemaMembers{List: []*smithy.Schema{&sStep_StartPosition, &sStep_EndPosition, &sStep_Distance, &sStep_DurationSeconds, &sStep_GeometryOffset}}
-var m_StepList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StepList_member}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mTimeZone = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeZone_Name, &sTimeZone_Offset}}
-var mTrackingFilterGeometry = smithy.SchemaMembers{List: []*smithy.Schema{&sTrackingFilterGeometry_Polygon}}
-var mTruckDimensions = smithy.SchemaMembers{List: []*smithy.Schema{&sTruckDimensions_Length, &sTruckDimensions_Height, &sTruckDimensions_Width, &sTruckDimensions_Unit}}
-var mTruckWeight = smithy.SchemaMembers{List: []*smithy.Schema{&sTruckWeight_Total, &sTruckWeight_Unit}}
-var mValidateAddressActionOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sValidateAddressActionOptions_AdditionalFeatures}}
-var m_ValidateAddressAdditionalFeatureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidateAddressAdditionalFeatureList_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Reason, &sValidationException_FieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_Name, &sValidationExceptionField_Message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var m_WaypointPositionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WaypointPositionList_member}}
-var mWiFiAccessPoint = smithy.SchemaMembers{List: []*smithy.Schema{&sWiFiAccessPoint_MacAddress, &sWiFiAccessPoint_Rss}}
-var m_WiFiAccessPointList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WiFiAccessPointList_member}}
-var mAssociateTrackerConsumerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateTrackerConsumerRequest_TrackerName, &sAssociateTrackerConsumerRequest_ConsumerArn}}
-var mBatchDeleteDevicePositionHistoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteDevicePositionHistoryRequest_TrackerName, &sBatchDeleteDevicePositionHistoryRequest_DeviceIds}}
-var mBatchDeleteDevicePositionHistoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteDevicePositionHistoryResponse_Errors}}
-var mBatchDeleteGeofenceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteGeofenceRequest_CollectionName, &sBatchDeleteGeofenceRequest_GeofenceIds}}
-var mBatchDeleteGeofenceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteGeofenceResponse_Errors}}
-var mBatchEvaluateGeofencesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchEvaluateGeofencesRequest_CollectionName, &sBatchEvaluateGeofencesRequest_DevicePositionUpdates}}
-var mBatchEvaluateGeofencesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchEvaluateGeofencesResponse_Errors}}
-var mBatchGetDevicePositionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetDevicePositionRequest_TrackerName, &sBatchGetDevicePositionRequest_DeviceIds}}
-var mBatchGetDevicePositionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetDevicePositionResponse_Errors, &sBatchGetDevicePositionResponse_DevicePositions}}
-var mBatchPutGeofenceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchPutGeofenceRequest_CollectionName, &sBatchPutGeofenceRequest_Entries}}
-var mBatchPutGeofenceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchPutGeofenceResponse_Successes, &sBatchPutGeofenceResponse_Errors}}
-var mBatchUpdateDevicePositionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUpdateDevicePositionRequest_TrackerName, &sBatchUpdateDevicePositionRequest_Updates}}
-var mBatchUpdateDevicePositionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUpdateDevicePositionResponse_Errors}}
-var mCalculateRouteRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCalculateRouteRequest_CalculatorName, &sCalculateRouteRequest_DeparturePosition, &sCalculateRouteRequest_DestinationPosition, &sCalculateRouteRequest_WaypointPositions, &sCalculateRouteRequest_TravelMode, &sCalculateRouteRequest_DepartureTime, &sCalculateRouteRequest_DepartNow, &sCalculateRouteRequest_DistanceUnit, &sCalculateRouteRequest_IncludeLegGeometry, &sCalculateRouteRequest_CarModeOptions, &sCalculateRouteRequest_TruckModeOptions, &sCalculateRouteRequest_ArrivalTime, &sCalculateRouteRequest_OptimizeFor, &sCalculateRouteRequest_Key}, Hash: &hCalculateRouteRequest}
-var mCalculateRouteMatrixRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCalculateRouteMatrixRequest_CalculatorName, &sCalculateRouteMatrixRequest_DeparturePositions, &sCalculateRouteMatrixRequest_DestinationPositions, &sCalculateRouteMatrixRequest_TravelMode, &sCalculateRouteMatrixRequest_DepartureTime, &sCalculateRouteMatrixRequest_DepartNow, &sCalculateRouteMatrixRequest_DistanceUnit, &sCalculateRouteMatrixRequest_CarModeOptions, &sCalculateRouteMatrixRequest_TruckModeOptions, &sCalculateRouteMatrixRequest_Key}, Hash: &hCalculateRouteMatrixRequest}
-var mCalculateRouteMatrixResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCalculateRouteMatrixResponse_RouteMatrix, &sCalculateRouteMatrixResponse_SnappedDeparturePositions, &sCalculateRouteMatrixResponse_SnappedDestinationPositions, &sCalculateRouteMatrixResponse_Summary}}
-var mCalculateRouteResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCalculateRouteResponse_Legs, &sCalculateRouteResponse_Summary}}
-var mCancelJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelJobRequest_JobId}}
-var mCancelJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelJobResponse_JobArn, &sCancelJobResponse_JobId, &sCancelJobResponse_Status}}
-var mCreateGeofenceCollectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateGeofenceCollectionRequest_CollectionName, &sCreateGeofenceCollectionRequest_PricingPlan, &sCreateGeofenceCollectionRequest_PricingPlanDataSource, &sCreateGeofenceCollectionRequest_Description, &sCreateGeofenceCollectionRequest_Tags, &sCreateGeofenceCollectionRequest_KmsKeyId}}
-var mCreateGeofenceCollectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateGeofenceCollectionResponse_CollectionName, &sCreateGeofenceCollectionResponse_CollectionArn, &sCreateGeofenceCollectionResponse_CreateTime}}
-var mCreateKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateKeyRequest_KeyName, &sCreateKeyRequest_Restrictions, &sCreateKeyRequest_Description, &sCreateKeyRequest_ExpireTime, &sCreateKeyRequest_NoExpiry, &sCreateKeyRequest_Tags}}
-var mCreateKeyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateKeyResponse_Key, &sCreateKeyResponse_KeyArn, &sCreateKeyResponse_KeyName, &sCreateKeyResponse_CreateTime}}
-var mCreateMapRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMapRequest_MapName, &sCreateMapRequest_Configuration, &sCreateMapRequest_PricingPlan, &sCreateMapRequest_Description, &sCreateMapRequest_Tags}}
-var mCreateMapResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMapResponse_MapName, &sCreateMapResponse_MapArn, &sCreateMapResponse_CreateTime}}
-var mCreatePlaceIndexRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePlaceIndexRequest_IndexName, &sCreatePlaceIndexRequest_DataSource, &sCreatePlaceIndexRequest_PricingPlan, &sCreatePlaceIndexRequest_Description, &sCreatePlaceIndexRequest_DataSourceConfiguration, &sCreatePlaceIndexRequest_Tags}}
-var mCreatePlaceIndexResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePlaceIndexResponse_IndexName, &sCreatePlaceIndexResponse_IndexArn, &sCreatePlaceIndexResponse_CreateTime}}
-var mCreateRouteCalculatorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRouteCalculatorRequest_CalculatorName, &sCreateRouteCalculatorRequest_DataSource, &sCreateRouteCalculatorRequest_PricingPlan, &sCreateRouteCalculatorRequest_Description, &sCreateRouteCalculatorRequest_Tags}}
-var mCreateRouteCalculatorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRouteCalculatorResponse_CalculatorName, &sCreateRouteCalculatorResponse_CalculatorArn, &sCreateRouteCalculatorResponse_CreateTime}}
-var mCreateTrackerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTrackerRequest_TrackerName, &sCreateTrackerRequest_PricingPlan, &sCreateTrackerRequest_KmsKeyId, &sCreateTrackerRequest_PricingPlanDataSource, &sCreateTrackerRequest_Description, &sCreateTrackerRequest_Tags, &sCreateTrackerRequest_PositionFiltering, &sCreateTrackerRequest_EventBridgeEnabled, &sCreateTrackerRequest_KmsKeyEnableGeospatialQueries}, Hash: &hCreateTrackerRequest}
-var mCreateTrackerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTrackerResponse_TrackerName, &sCreateTrackerResponse_TrackerArn, &sCreateTrackerResponse_CreateTime}}
-var mDeleteGeofenceCollectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteGeofenceCollectionRequest_CollectionName}}
-var mDeleteKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteKeyRequest_KeyName, &sDeleteKeyRequest_ForceDelete}}
-var mDeleteMapRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMapRequest_MapName}}
-var mDeletePlaceIndexRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePlaceIndexRequest_IndexName}}
-var mDeleteRouteCalculatorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRouteCalculatorRequest_CalculatorName}}
-var mDeleteTrackerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTrackerRequest_TrackerName}}
-var mDescribeGeofenceCollectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeGeofenceCollectionRequest_CollectionName}}
-var mDescribeGeofenceCollectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeGeofenceCollectionResponse_CollectionName, &sDescribeGeofenceCollectionResponse_CollectionArn, &sDescribeGeofenceCollectionResponse_Description, &sDescribeGeofenceCollectionResponse_PricingPlan, &sDescribeGeofenceCollectionResponse_PricingPlanDataSource, &sDescribeGeofenceCollectionResponse_KmsKeyId, &sDescribeGeofenceCollectionResponse_Tags, &sDescribeGeofenceCollectionResponse_CreateTime, &sDescribeGeofenceCollectionResponse_UpdateTime, &sDescribeGeofenceCollectionResponse_GeofenceCount}, Hash: &hDescribeGeofenceCollectionResponse}
-var mDescribeKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeKeyRequest_KeyName}}
-var mDescribeKeyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeKeyResponse_Key, &sDescribeKeyResponse_KeyArn, &sDescribeKeyResponse_KeyName, &sDescribeKeyResponse_Restrictions, &sDescribeKeyResponse_CreateTime, &sDescribeKeyResponse_ExpireTime, &sDescribeKeyResponse_UpdateTime, &sDescribeKeyResponse_Description, &sDescribeKeyResponse_Tags}, Hash: &hDescribeKeyResponse}
-var mDescribeMapRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeMapRequest_MapName}}
-var mDescribeMapResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeMapResponse_MapName, &sDescribeMapResponse_MapArn, &sDescribeMapResponse_PricingPlan, &sDescribeMapResponse_DataSource, &sDescribeMapResponse_Configuration, &sDescribeMapResponse_Description, &sDescribeMapResponse_Tags, &sDescribeMapResponse_CreateTime, &sDescribeMapResponse_UpdateTime}, Hash: &hDescribeMapResponse}
-var mDescribePlaceIndexRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePlaceIndexRequest_IndexName}}
-var mDescribePlaceIndexResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePlaceIndexResponse_IndexName, &sDescribePlaceIndexResponse_IndexArn, &sDescribePlaceIndexResponse_PricingPlan, &sDescribePlaceIndexResponse_Description, &sDescribePlaceIndexResponse_CreateTime, &sDescribePlaceIndexResponse_UpdateTime, &sDescribePlaceIndexResponse_DataSource, &sDescribePlaceIndexResponse_DataSourceConfiguration, &sDescribePlaceIndexResponse_Tags}, Hash: &hDescribePlaceIndexResponse}
-var mDescribeRouteCalculatorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRouteCalculatorRequest_CalculatorName}}
-var mDescribeRouteCalculatorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRouteCalculatorResponse_CalculatorName, &sDescribeRouteCalculatorResponse_CalculatorArn, &sDescribeRouteCalculatorResponse_PricingPlan, &sDescribeRouteCalculatorResponse_Description, &sDescribeRouteCalculatorResponse_CreateTime, &sDescribeRouteCalculatorResponse_UpdateTime, &sDescribeRouteCalculatorResponse_DataSource, &sDescribeRouteCalculatorResponse_Tags}}
-var mDescribeTrackerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrackerRequest_TrackerName}}
-var mDescribeTrackerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrackerResponse_TrackerName, &sDescribeTrackerResponse_TrackerArn, &sDescribeTrackerResponse_Description, &sDescribeTrackerResponse_PricingPlan, &sDescribeTrackerResponse_PricingPlanDataSource, &sDescribeTrackerResponse_Tags, &sDescribeTrackerResponse_CreateTime, &sDescribeTrackerResponse_UpdateTime, &sDescribeTrackerResponse_KmsKeyId, &sDescribeTrackerResponse_PositionFiltering, &sDescribeTrackerResponse_EventBridgeEnabled, &sDescribeTrackerResponse_KmsKeyEnableGeospatialQueries}, Hash: &hDescribeTrackerResponse}
-var mDisassociateTrackerConsumerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateTrackerConsumerRequest_TrackerName, &sDisassociateTrackerConsumerRequest_ConsumerArn}}
-var mForecastGeofenceEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sForecastGeofenceEventsRequest_CollectionName, &sForecastGeofenceEventsRequest_DeviceState, &sForecastGeofenceEventsRequest_TimeHorizonMinutes, &sForecastGeofenceEventsRequest_DistanceUnit, &sForecastGeofenceEventsRequest_SpeedUnit, &sForecastGeofenceEventsRequest_NextToken, &sForecastGeofenceEventsRequest_MaxResults}}
-var mForecastGeofenceEventsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sForecastGeofenceEventsResponse_ForecastedEvents, &sForecastGeofenceEventsResponse_NextToken, &sForecastGeofenceEventsResponse_DistanceUnit, &sForecastGeofenceEventsResponse_SpeedUnit}}
-var mGetDevicePositionHistoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDevicePositionHistoryRequest_TrackerName, &sGetDevicePositionHistoryRequest_DeviceId, &sGetDevicePositionHistoryRequest_NextToken, &sGetDevicePositionHistoryRequest_StartTimeInclusive, &sGetDevicePositionHistoryRequest_EndTimeExclusive, &sGetDevicePositionHistoryRequest_MaxResults}}
-var mGetDevicePositionHistoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDevicePositionHistoryResponse_DevicePositions, &sGetDevicePositionHistoryResponse_NextToken}}
-var mGetDevicePositionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDevicePositionRequest_TrackerName, &sGetDevicePositionRequest_DeviceId}}
-var mGetDevicePositionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDevicePositionResponse_DeviceId, &sGetDevicePositionResponse_SampleTime, &sGetDevicePositionResponse_ReceivedTime, &sGetDevicePositionResponse_Position, &sGetDevicePositionResponse_Accuracy, &sGetDevicePositionResponse_PositionProperties}}
-var mGetGeofenceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetGeofenceRequest_CollectionName, &sGetGeofenceRequest_GeofenceId}}
-var mGetGeofenceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetGeofenceResponse_GeofenceId, &sGetGeofenceResponse_Geometry, &sGetGeofenceResponse_Status, &sGetGeofenceResponse_CreateTime, &sGetGeofenceResponse_UpdateTime, &sGetGeofenceResponse_GeofenceProperties}}
-var mGetJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetJobRequest_JobId}}
-var mGetJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetJobResponse_Action, &sGetJobResponse_ActionOptions, &sGetJobResponse_CreatedAt, &sGetJobResponse_EndedAt, &sGetJobResponse_Error, &sGetJobResponse_ExecutionRoleArn, &sGetJobResponse_InputOptions, &sGetJobResponse_JobArn, &sGetJobResponse_JobId, &sGetJobResponse_Name, &sGetJobResponse_OutputOptions, &sGetJobResponse_Status, &sGetJobResponse_UpdatedAt, &sGetJobResponse_Tags}, Hash: &hGetJobResponse}
-var mGetMapGlyphsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMapGlyphsRequest_MapName, &sGetMapGlyphsRequest_FontStack, &sGetMapGlyphsRequest_FontUnicodeRange, &sGetMapGlyphsRequest_Key}}
-var mGetMapGlyphsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMapGlyphsResponse_Blob, &sGetMapGlyphsResponse_ContentType, &sGetMapGlyphsResponse_CacheControl}}
-var mGetMapSpritesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMapSpritesRequest_MapName, &sGetMapSpritesRequest_FileName, &sGetMapSpritesRequest_Key}}
-var mGetMapSpritesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMapSpritesResponse_Blob, &sGetMapSpritesResponse_ContentType, &sGetMapSpritesResponse_CacheControl}}
-var mGetMapStyleDescriptorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMapStyleDescriptorRequest_MapName, &sGetMapStyleDescriptorRequest_Key}}
-var mGetMapStyleDescriptorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMapStyleDescriptorResponse_Blob, &sGetMapStyleDescriptorResponse_ContentType, &sGetMapStyleDescriptorResponse_CacheControl}}
-var mGetMapTileRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMapTileRequest_MapName, &sGetMapTileRequest_Z, &sGetMapTileRequest_X, &sGetMapTileRequest_Y, &sGetMapTileRequest_Key}}
-var mGetMapTileResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMapTileResponse_Blob, &sGetMapTileResponse_ContentType, &sGetMapTileResponse_CacheControl}}
-var mGetPlaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlaceRequest_IndexName, &sGetPlaceRequest_PlaceId, &sGetPlaceRequest_Language, &sGetPlaceRequest_Key}}
-var mGetPlaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlaceResponse_Place}}
-var mListDevicePositionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDevicePositionsRequest_TrackerName, &sListDevicePositionsRequest_MaxResults, &sListDevicePositionsRequest_NextToken, &sListDevicePositionsRequest_FilterGeometry}}
-var mListDevicePositionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDevicePositionsResponse_Entries, &sListDevicePositionsResponse_NextToken}}
-var mListGeofenceCollectionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListGeofenceCollectionsRequest_MaxResults, &sListGeofenceCollectionsRequest_NextToken}}
-var mListGeofenceCollectionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListGeofenceCollectionsResponse_Entries, &sListGeofenceCollectionsResponse_NextToken}}
-var mListGeofencesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListGeofencesRequest_CollectionName, &sListGeofencesRequest_NextToken, &sListGeofencesRequest_MaxResults}}
-var mListGeofencesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListGeofencesResponse_Entries, &sListGeofencesResponse_NextToken}}
-var mListJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListJobsRequest_Filter, &sListJobsRequest_MaxResults, &sListJobsRequest_NextToken}}
-var mListJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListJobsResponse_Entries, &sListJobsResponse_NextToken}}
-var mListKeysRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListKeysRequest_MaxResults, &sListKeysRequest_NextToken, &sListKeysRequest_Filter}}
-var mListKeysResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListKeysResponse_Entries, &sListKeysResponse_NextToken}}
-var mListMapsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMapsRequest_MaxResults, &sListMapsRequest_NextToken}}
-var mListMapsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMapsResponse_Entries, &sListMapsResponse_NextToken}}
-var mListPlaceIndexesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPlaceIndexesRequest_MaxResults, &sListPlaceIndexesRequest_NextToken}}
-var mListPlaceIndexesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPlaceIndexesResponse_Entries, &sListPlaceIndexesResponse_NextToken}}
-var mListRouteCalculatorsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRouteCalculatorsRequest_MaxResults, &sListRouteCalculatorsRequest_NextToken}}
-var mListRouteCalculatorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRouteCalculatorsResponse_Entries, &sListRouteCalculatorsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mListTrackerConsumersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTrackerConsumersRequest_TrackerName, &sListTrackerConsumersRequest_MaxResults, &sListTrackerConsumersRequest_NextToken}}
-var mListTrackerConsumersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTrackerConsumersResponse_ConsumerArns, &sListTrackerConsumersResponse_NextToken}}
-var mListTrackersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTrackersRequest_MaxResults, &sListTrackersRequest_NextToken}}
-var mListTrackersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTrackersResponse_Entries, &sListTrackersResponse_NextToken}}
-var mPutGeofenceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutGeofenceRequest_CollectionName, &sPutGeofenceRequest_GeofenceId, &sPutGeofenceRequest_Geometry, &sPutGeofenceRequest_GeofenceProperties}}
-var mPutGeofenceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutGeofenceResponse_GeofenceId, &sPutGeofenceResponse_CreateTime, &sPutGeofenceResponse_UpdateTime}}
-var mSearchPlaceIndexForPositionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchPlaceIndexForPositionRequest_IndexName, &sSearchPlaceIndexForPositionRequest_Position, &sSearchPlaceIndexForPositionRequest_MaxResults, &sSearchPlaceIndexForPositionRequest_Language, &sSearchPlaceIndexForPositionRequest_Key}}
-var mSearchPlaceIndexForPositionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchPlaceIndexForPositionResponse_Summary, &sSearchPlaceIndexForPositionResponse_Results}}
-var mSearchPlaceIndexForSuggestionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchPlaceIndexForSuggestionsRequest_IndexName, &sSearchPlaceIndexForSuggestionsRequest_Text, &sSearchPlaceIndexForSuggestionsRequest_BiasPosition, &sSearchPlaceIndexForSuggestionsRequest_FilterBBox, &sSearchPlaceIndexForSuggestionsRequest_FilterCountries, &sSearchPlaceIndexForSuggestionsRequest_MaxResults, &sSearchPlaceIndexForSuggestionsRequest_Language, &sSearchPlaceIndexForSuggestionsRequest_FilterCategories, &sSearchPlaceIndexForSuggestionsRequest_Key}, Hash: &hSearchPlaceIndexForSuggestionsRequest}
-var mSearchPlaceIndexForSuggestionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchPlaceIndexForSuggestionsResponse_Summary, &sSearchPlaceIndexForSuggestionsResponse_Results}}
-var mSearchPlaceIndexForTextRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchPlaceIndexForTextRequest_IndexName, &sSearchPlaceIndexForTextRequest_Text, &sSearchPlaceIndexForTextRequest_BiasPosition, &sSearchPlaceIndexForTextRequest_FilterBBox, &sSearchPlaceIndexForTextRequest_FilterCountries, &sSearchPlaceIndexForTextRequest_MaxResults, &sSearchPlaceIndexForTextRequest_Language, &sSearchPlaceIndexForTextRequest_FilterCategories, &sSearchPlaceIndexForTextRequest_Key}, Hash: &hSearchPlaceIndexForTextRequest}
-var mSearchPlaceIndexForTextResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchPlaceIndexForTextResponse_Summary, &sSearchPlaceIndexForTextResponse_Results}}
-var mStartJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartJobRequest_ClientToken, &sStartJobRequest_Action, &sStartJobRequest_ActionOptions, &sStartJobRequest_ExecutionRoleArn, &sStartJobRequest_InputOptions, &sStartJobRequest_Name, &sStartJobRequest_OutputOptions, &sStartJobRequest_Tags}}
-var mStartJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartJobResponse_CreatedAt, &sStartJobResponse_JobArn, &sStartJobResponse_JobId, &sStartJobResponse_Status}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateGeofenceCollectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGeofenceCollectionRequest_CollectionName, &sUpdateGeofenceCollectionRequest_PricingPlan, &sUpdateGeofenceCollectionRequest_PricingPlanDataSource, &sUpdateGeofenceCollectionRequest_Description}}
-var mUpdateGeofenceCollectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGeofenceCollectionResponse_CollectionName, &sUpdateGeofenceCollectionResponse_CollectionArn, &sUpdateGeofenceCollectionResponse_UpdateTime}}
-var mUpdateKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateKeyRequest_KeyName, &sUpdateKeyRequest_Description, &sUpdateKeyRequest_ExpireTime, &sUpdateKeyRequest_NoExpiry, &sUpdateKeyRequest_ForceUpdate, &sUpdateKeyRequest_Restrictions}}
-var mUpdateKeyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateKeyResponse_KeyArn, &sUpdateKeyResponse_KeyName, &sUpdateKeyResponse_UpdateTime}}
-var mUpdateMapRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMapRequest_MapName, &sUpdateMapRequest_PricingPlan, &sUpdateMapRequest_Description, &sUpdateMapRequest_ConfigurationUpdate}}
-var mUpdateMapResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMapResponse_MapName, &sUpdateMapResponse_MapArn, &sUpdateMapResponse_UpdateTime}}
-var mUpdatePlaceIndexRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePlaceIndexRequest_IndexName, &sUpdatePlaceIndexRequest_PricingPlan, &sUpdatePlaceIndexRequest_Description, &sUpdatePlaceIndexRequest_DataSourceConfiguration}}
-var mUpdatePlaceIndexResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePlaceIndexResponse_IndexName, &sUpdatePlaceIndexResponse_IndexArn, &sUpdatePlaceIndexResponse_UpdateTime}}
-var mUpdateRouteCalculatorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRouteCalculatorRequest_CalculatorName, &sUpdateRouteCalculatorRequest_PricingPlan, &sUpdateRouteCalculatorRequest_Description}}
-var mUpdateRouteCalculatorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRouteCalculatorResponse_CalculatorName, &sUpdateRouteCalculatorResponse_CalculatorArn, &sUpdateRouteCalculatorResponse_UpdateTime}}
-var mUpdateTrackerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTrackerRequest_TrackerName, &sUpdateTrackerRequest_PricingPlan, &sUpdateTrackerRequest_PricingPlanDataSource, &sUpdateTrackerRequest_Description, &sUpdateTrackerRequest_PositionFiltering, &sUpdateTrackerRequest_EventBridgeEnabled, &sUpdateTrackerRequest_KmsKeyEnableGeospatialQueries}}
-var mUpdateTrackerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTrackerResponse_TrackerName, &sUpdateTrackerResponse_TrackerArn, &sUpdateTrackerResponse_UpdateTime}}
-var mVerifyDevicePositionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyDevicePositionRequest_TrackerName, &sVerifyDevicePositionRequest_DeviceState, &sVerifyDevicePositionRequest_DistanceUnit}}
-var mVerifyDevicePositionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyDevicePositionResponse_InferredState, &sVerifyDevicePositionResponse_DeviceId, &sVerifyDevicePositionResponse_SampleTime, &sVerifyDevicePositionResponse_ReceivedTime, &sVerifyDevicePositionResponse_DistanceUnit}}
+var mrhKV = l(&sxSnA)
+var mNXPs = l(&sXOqZ, &ss63K)
+var mAMK8 = l(&sR8WZ)
+var me4b6 = l(&s0UOt)
+var mdvHr = l(&shnDe)
+var mUyab = l(&sMJdz, &sotTP, &sX3MS, &s9fb4, &sBoKR)
+var m9YPM = l(&sJxum)
+var mC7Uk = l(&sL6Wl)
+var mz0F0 = l(&sJcM8)
+var mMj9z = l(&sg4hF, &sDZhe)
+var mezmH = l(&sgo5y)
+var mA3gu = l(&sXFKn, &sbley)
+var md5Pe = l(&sT6az)
+var mtQ5a = l(&sHwFf, &sVe8k, &s9N2Z)
+var mVRCh = l(&sSdK4)
+var m3hxc = l(&sslW1, &snxBw)
+var moiTB = l(&szPzR)
+var mwI3R = l(&s7AvO, &sPwwf)
+var mNBw4 = l(&sMGEt, &sWqz6)
+var mfJYK = l(&skD2v)
+var meDk2 = l(&shn9x, &sFWiU, &ssKK1)
+var mkn2t = l(&sf0tc)
+var mQY5X = l(&saLLl, &sWFNC, &sMwZL)
+var ml4vl = l(&sx7r7)
+var mUJhz = l(&swtAi, &sw7V1, &swHFw)
+var miXZz = l(&sytme)
+var m6u13 = l(&s2GHO)
+var mhZlh = l(&sCwAY, &shtkb)
+var msJ4G = l(&sV2g2, &s0E1H, &sgjJW, &sKgrx)
+var mJfHA = l(&sZTFh, &s86P6, &sGb2q, &sFUqi, &sz7ke)
+var mTtLH = l(&sHQF2, &sLRoT, &s0UMz, &sn6WA)
+var mRdqy = l(&saWv3)
+var mcNDP = l(&sh2Km, &sR4cK)
+var mrXRE = l(&sNc7w)
+var mrvdj = l(&scqDM)
+var mqkRe = l(&s1yv5)
+var mG8qt = l(&siwdd)
+var m67qq = l(&slJHS)
+var meaEi = l(&s5u2D, &sxF0F, &sn9aP, &scutZ, &s1Q5l, &symvw)
+var mA5bG = l(&soxrM)
+var mx2FW = l(&sNgLN, &sjTtV, &sHY3m, &sNgml, &sZzrQ)
+var mXyn6 = l(&s8A62)
+var mNuWn = l(&s74o0, &sWcY5, &sv36J, &sKQeg, &s9Cvd, &sn4jx, &sdSn1)
+var mXnwn = l(&sjL72)
+var m4XPE = l(&s2AGn, &smaGT, &soqKM, &sX7If, &sdDYG, &shK7E, &s8eIg)
+var mwicf = l(&s6FnS)
+var mlP03 = l(&sbGS4, &sb2F8)
+var magUy = l(&sSjo8)
+var mJ1kF = l(&svPBP, &scBx3, &sMOmt, &s3qUX)
+var mRt53 = l(&sWEe2)
+var m6fhx = l(&sH0Ir, &sllrQ, &sG3Qs, &sUizQ)
+var mw1MU = l(&svx6u)
+var mx9DO = l(&sQHXi)
+var m8Paw = l(&sT4mW, &sCqTp)
+var mV7E6 = l(&s8uFD)
+var m1yWj = l(&srBhg, &s9flV)
+var mDD7f = l(&svhR0, &s9GXG)
+var mKwxm = l(&s3mrX)
+var msHib = l(&sRDZ7, &snNpg, &spWWh, &saKbT, &sX7eB, &sh868)
+var m6Mfz = l(&s9FRK)
+var mK6dI = l(&sTMzM)
+var mdzLm = l(&srJUu)
+var mEW6Q = l(&sXlX5)
+var mdnzq = l(&sEeEt)
+var mbG1O = l(&sy1tO, &sglRK, &suLBc, &sB2Vl, &s9OrB)
+var mXacO = l(&sZPHe)
+var mmc6s = l(&s9GOV, &s1Nry, &sokqA, &sql9O, &sQMR4, &sr6aj)
+var m4di6 = l(&sS3AH)
+var mjld5 = l(&snHjP, &sNffb, &sklDv, &sXtqX, &sEhP0, &sI0k1)
+var ma2Jn = l(&sewjM)
+var m82e4 = lh(&h82e4, &sIH9v, &sPVe5, &s2ZyG, &s7JWh, &su6oA, &spsIv, &sul2h, &sGTYo, &sHPfp, &s8daA, &spWlS, &sjtmi, &s0y7v)
+var mrgsJ = l(&sgP6j)
+var mSkrk = l(&sglMn, &sZdtd, &sDfLU, &sVg3x, &sMDj7, &sQWZ3)
+var mDAbF = l(&s423l)
+var mSbj3 = l(&sslOK, &saFCa, &sOMhA, &sd7aO, &sMGIZ, &skgGk)
+var m8iUD = l(&sx1lg)
+var mbwBx = l(&sm1ZN, &sTRJh, &sM8u4, &sETCA, &sp9ua, &sRI64)
+var mrnR1 = l(&sGUFV)
+var mRBXY = l(&scU9M, &s1bep, &seUel, &s6AMr, &sg5V8, &sXnZh)
+var mB8nr = l(&sRWnV)
+var m0Q5K = l(&sf8jP, &sA6xl, &sQ1Wn, &sgCng, &sqibC, &sdof9)
+var m4yea = l(&sckR9)
+var mcf8A = lh(&hcf8A, &seq7N, &ssFe1, &spdxo, &sJpFJ, &se6m6, &sTDJB, &siiRb, &sKYvF, &smsxO, &sx3oE)
+var mJKMs = l(&shuze)
+var mr8Nv = l(&sT9UU, &spPmx)
+var mKccJ = l(&s5z6V, &sRrFf, &s6G69, &sFjEv, &sLBBg)
+var mLI30 = l(&swCa9)
+var my6F0 = l(&sG6OJ, &sVtkQ, &sNYXU)
+var msOUm = l(&sMEDL, &sg0bO)
+var mlUV9 = l(&sJmLD)
+var mSkoD = lh(&hSkoD, &s1Rdg, &sTUic, &sxikr, &s34NE, &s2p0J, &sCsjZ, &suVHt, &s7sfY, &svq3l, &sNN8a, &sZesg, &sv0UA, &sD5xA, &sudoR, &sc6f9, &sjLjj, &s8CDy)
+var mwEzk = l(&siggm)
+var myR7l = l(&sULsD)
+var mCo7O = l(&s8zOW)
+var m6RL9 = l(&snFn1)
+var mkXUG = l(&sT6IU)
+var m5bQi = l(&sxB24)
+var mxwu4 = l(&sy7bC, &sDKUq)
+var mIbfG = l(&syGWM, &shnhF)
+var m0JM4 = l(&silGd)
+var mvunP = l(&sYgrR)
+var mwjwm = l(&s55O3)
+var mL7PI = l(&s0Bzh, &sIetU, &sE7Eo)
+var mYMD1 = l(&sCshQ, &sTlyK)
+var mh3Zh = l(&srp4h)
+var myhwk = l(&sMnOZ, &s0qry, &sv38R)
+var mBiDE = l(&sn0z6)
+var myRE5 = l(&spGWo, &sn8sA, &sC5ba, &skJtS)
+var meQX3 = l(&s7Fjj)
+var mHqxu = l(&s9E4P, &sznzz, &sqpdo, &sE01N)
+var mR74P = l(&sAdcz)
+var mXuLY = l(&sNdIz, &skzJ6, &sLPUF, &sIrJh)
+var mDv07 = l(&sBmkQ, &shtPF, &sgmlc, &sF0cT, &sqLov, &sGnA9, &sHpHh, &syvIf)
+var mTX8h = lh(&hTX8h, &s9yZS, &ssEuO, &s3HOn, &sSZRA, &sHpUb, &seIej, &s2H9O, &sCmtq, &s33Ds)
+var m0a0b = l(&sCqnO)
+var mqqgm = l(&ssiMB, &skQrA, &stP4f, &sZbsy, &sMX8V)
+var mkfer = l(&so6qy)
+var mZ7sN = l(&sliN7)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&smGb8)
+var mtT9R = l(&swoYF, &sLV5G)
+var mWNLX = l(&s83WJ)
+var mkyqk = l(&svmid, &sIjSS, &sY1ZD, &sdJe8)
+var msyWe = l(&sy9Ao, &sKp0v)
+var mRf7y = l(&szFo8)
+var mX0Pi = l(&sGO7M)
+var mOfYK = l(&sd9Ix, &sD5fK, &sxS1L)
+var maupK = l(&sOabi, &sDjRF)
+var min10 = l(&sfRly)
+var mAEUN = l(&sw6RL)
+var m8aXN = l(&s9JcR, &s3i15)
+var mc2a1 = l(&sUq1M)
+var mbfvt = l(&s12no, &sgLYV)
+var mAzou = l(&sve0i, &sKMpZ)
+var mo38I = l(&scRGm)
+var mYYKt = l(&ssBKq, &slg6m)
+var mUjHK = l(&sPWtc)
+var mR8hX = l(&sxBRD, &sQ8NX)
+var mYASO = l(&sDP5T)
+var mMvmi = l(&s6buO, &svUkY)
+var mqyvw = l(&sxvE8, &sJcnn)
+var mmxiV = l(&sdu0n, &sVC0h)
+var mROfN = l(&sLhHh, &saGa1)
+var mXWkn = l(&sJqIy, &sjLce)
+var mx4Lo = l(&stteZ)
+var mvXSj = lh(&hvXSj, &sF622, &sQjY3, &sIF5X, &sutrI, &sFKe3, &svVwJ, &snxtx, &sFBkb, &sSQW7, &skyFt, &syucb, &seuOa, &s76Kf, &so0Uz)
+var mi3RG = lh(&hi3RG, &s3Ccz, &sVmpZ, &sRdmS, &sUTg4, &sga0q, &sUTPd, &sPezf, &smSoh, &siW9d, &sqwsq)
+var mfo3J = l(&sYxPj, &sAS6P, &sSkSE, &sk8Qw)
+var m1hE3 = l(&sTnjC, &s6KEJ)
+var mC8kH = l(&sOaf7)
+var mKmFx = l(&s1SUK, &sIZXK, &s55fg)
+var mYlkX = l(&s2dVB, &sguli, &sgoBu, &sRVam, &sVBcF, &sEFMt)
+var mqW93 = l(&sHzAb, &sRhmW, &s2zxk)
+var mjPKy = l(&s4F8w, &sTW8e, &sBkSq, &sr9Wm, &sCKPN, &seJaE)
+var mPhlE = l(&sKVvB, &sbLdv, &sln3V, &sZQCT)
+var mm99C = l(&s6aRu, &ssdcc, &sLni7, &siuq6, &sNbp4)
+var mDdqv = l(&smAvv, &sk0fO, &sDe2h)
+var mXpDB = l(&sPfNf, &s41UZ, &sA8rY, &sgzug, &sqJ6J, &sBfaY)
+var mJzx6 = l(&sblQO, &sHJ5A, &suwoR)
+var m5nUs = l(&sxct3, &sZHDV, &skJi2, &s37rs, &s766n)
+var mYwMQ = l(&ssjxE, &sOdpG, &sHi5a)
+var mILj0 = lh(&hILj0, &sMnON, &s91Gx, &sc8lG, &sq8we, &s3i1s, &sj1jK, &sfPp1, &sOi5p, &se3oR)
+var m2uAb = l(&sFzFG, &sIyf2, &s8tBL)
+var mRZ7M = l(&s0BYd)
+var mViEh = l(&sIQTu, &sVkN4)
+var m4Mgz = l(&sERBJ)
+var m11be = l(&s8HIm)
+var mYhiF = l(&s2ZVR)
+var mvz8G = l(&sIL4g)
+var m57Ak = l(&sbufr)
+var mNf23 = lh(&hNf23, &sijiV, &sqBYD, &sQZV6, &sXsjY, &sPhAx, &sAiWM, &sm6WA, &skCGz, &secvo, &sB1Gx)
+var m5Fqs = l(&sYhI0)
+var mFVPj = lh(&hFVPj, &sPcoO, &s4xUz, &sMpMX, &s5rez, &slO7u, &sSutI, &sSWXH, &s8Do1, &sLl2X)
+var mX6aR = l(&sUZze)
+var m27s9 = lh(&h27s9, &srKeL, &sqh3U, &sUqe7, &sZZ0L, &su6kD, &sRrzE, &sSUjg, &sybod, &sl9UM)
+var m3Ku1 = l(&sIRgk)
+var mSA1t = lh(&hSA1t, &sW9vZ, &shxvR, &sF2y0, &su0FJ, &sUrmb, &siPqi, &s5ovS, &sECGP, &sgzEb)
+var mM8Yw = l(&swJfj)
+var mbQL4 = l(&sui0R, &stK4y, &sI8V8, &sHtNO, &sQ2IV, &sP8gj, &suUqG, &s4BwE)
+var mvSXS = l(&s2vxb)
+var mncPq = lh(&hncPq, &sM1EM, &s3Zck, &sOwQJ, &s26QC, &sE70r, &sX8jV, &s0TRl, &sTU06, &sbTba, &s9b3O, &solBH, &svVtt)
+var mvvmw = l(&sG0f8, &swTBh)
+var mDa3R = l(&saLi4, &sgp0i, &sbt8a, &sddKv, &soXY8, &sCdx7, &sopQP)
+var mcz39 = l(&sSrck, &siDod, &swXqd, &suumd)
+var mLpl5 = l(&s90H1, &siTsk, &snshd, &sElh3, &sq7gU, &svcVM)
+var miCjN = l(&soRua, &snaij)
+var mPkS9 = l(&sKoTm, &s8An4)
+var mPoXo = l(&sQpGP, &sbrlt, &sBhnK, &sgcvX, &sHmq1, &s6txn)
+var m0OmH = l(&s80eO, &s38qN)
+var mof3p = l(&slxmS, &sggOG, &s9kYQ, &smMjD, &s20uV, &sQKyM)
+var mHXw2 = l(&sgn9k)
+var mLbPR = lh(&hLbPR, &sDs8O, &sgav7, &sCaiR, &sc4RK, &sHQRo, &s4j37, &s5tFa, &sHq8m, &s3N4v, &sMqve, &s8uE0, &s1Mza, &sG7Jd, &scbPd)
+var mGW8G = l(&sXt5P, &sZZU9, &swFCG, &slKyA)
+var mWhJB = l(&sSieO, &sQ1lD, &sY3zz)
+var mJFCO = l(&s1zBN, &souYv, &sMl2I)
+var m1pO1 = l(&sDUdh, &sxotp, &sBN6s)
+var mwk5X = l(&s5zte, &sbGHn)
+var mKOsE = l(&sGPtc, &suAoB, &ssI6S)
+var mXNyK = l(&sJqnY, &stbY3, &sgMrF, &sZcZI, &sK6PH)
+var mrWEf = l(&sntKg, &sd4pp, &s5zJH)
+var m36R4 = l(&sPED1, &sElvs, &s3qQ6, &sdNnK)
+var mwMvj = l(&sp8qU)
+var mAfo7 = l(&syb2D, &sE3Ui, &sdGq2, &sQ3wo)
+var mQF2O = l(&sPjrH, &sA6KJ)
+var mMicg = l(&sc9ys, &skJwR)
+var mzlvp = l(&sLq1S, &sq8Sg)
+var mIuaI = l(&souFd, &sWLWV, &sHdhy)
+var mhJCh = l(&sTcY7, &sYvvN)
+var m0pNG = l(&sZMVC, &siJNd, &ssVxd)
+var mvJOM = l(&sQ4li, &shOrp)
+var mY5Nc = l(&sGtX7, &s61Wf, &spR5y)
+var mgRSB = l(&sNU2t, &sheoo)
+var mLZVX = l(&sjRww, &s83sH)
+var mVOVB = l(&svB6i, &syHeI)
+var muEwq = l(&sCwXq, &sUa5U)
+var mgPiK = l(&siCAQ, &svwZF)
+var mDnNb = l(&svh7k, &sitHE)
+var mBEDw = l(&s4aYe, &sBwcR)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var myb1X = l(&sPZuS, &s3BI2, &sm48S)
+var mOA8Z = l(&srpFA, &sAXXE)
+var mtGDr = l(&scaUo, &sU4N9)
+var mzOyu = l(&srIrr, &srV7X)
+var miRAw = l(&s8ZMS, &shvv9, &s1kKU, &sa7I3)
+var m08nL = l(&sJvOK, &spKZX, &s4Lwk)
+var mJsl9 = l(&sipfn, &s481U, &stdsN, &sSHzE, &sCDGc)
+var m7dx7 = l(&sPhF3, &sRlrB)
+var mwogQ = lh(&hwogQ, &ssQDB, &sqCWa, &seC8M, &srzk2, &sYEzJ, &sTv1k, &sBO8V, &sIPWp, &sYqjV)
+var mpipo = l(&sCly7, &sw2hu)
+var myP1p = lh(&hyP1p, &sOjUC, &s06LF, &sR0Ip, &says3, &sSoG6, &sap3h, &stgZJ, &sDraJ, &seW2T)
+var mVOAA = l(&sRkQo, &sbWaL)
+var mSFWx = l(&smAOh, &saK3l, &slTMo, &sWGOM, &sGX5w, &sJLOT, &sjAhW, &s8GeK)
+var mDMW0 = l(&sMjFi, &siMOW, &siBZ0, &seq8y)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mX8Sc = l(&sKmNx, &stqIj, &sVv1K, &sbsWC)
+var mdcf6 = l(&sb6VI, &srpoK, &sLqjW)
+var mbxrU = l(&skgue, &swvn2, &seha4, &sSOQ9, &sVUAS, &s62S5)
+var mLrK7 = l(&s731s, &sgzAf, &ss2ns)
+var m6j3Q = l(&sdsvd, &sLOl9, &s5HUf, &s0BQ9)
+var mSCob = l(&sT4lc, &sqXF9, &sGc4q)
+var m1Lda = l(&s7qj2, &so8xk, &scwlq, &sbRYS)
+var mZlrE = l(&smPNq, &siHuq, &s82Ka)
+var mrTfP = l(&sqL6Z, &sskgA, &sy2q1)
+var mydws = l(&s0Rk6, &seWPA, &s8O9w)
+var mCMzJ = l(&ssonX, &svdEh, &s1ps7, &srKSB, &s30nf, &swpkY, &sEa1G)
+var m5rWU = l(&sNIMX, &sgMov, &shmrs)
+var mwQ70 = l(&sHben, &sBMtx, &srrBT)
+var mTE69 = l(&saEcw, &sITP4, &sGIEK, &sQr19, &sx5jx)
 
-var hListJobsResponseEntry = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var h82e4 = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	2, 6, 0, 10, 0, 0, 0, 0, 0, 11, 0, 9, 5, 7, 0, 0, 0, 1, 3, 0, 8, 4, 0, 13,
 	0, 0, 0, 0, 0, 0, 0, 12,
 }}
-var hLteCellDetails = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hcf8A = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 5, 0, 0, 7, 0, 0, 10, 0, 2, 6, 1, 0, 8, 9, 0, 0, 0, 0, 0, 4, 0,
 	0, 0, 0, 3, 0, 0, 0, 0,
 }}
-var hPlace = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hSkoD = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 11, 9, 14, 0, 0, 0, 0, 0, 2, 10, 8,
 	0, 1, 0, 0, 0, 0, 0, 3, 4, 0, 0, 0, 0, 0, 0, 6, 0, 0, 13, 17, 0, 0, 0, 5,
 	0, 0, 0, 0, 15, 0, 0, 0, 12, 16, 0, 0, 0, 0, 0, 0,
 }}
-var hSearchPlaceIndexForTextSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hTX8h = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 0, 0, 8, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 4, 3, 0, 0, 0, 0, 2, 0,
 	0, 0, 9, 0, 0, 5, 6, 0,
 }}
-var hCalculateRouteRequest = smithy.MemberHash{Seed: 61, Slots: []uint16{
+var hvXSj = smithy.MemberHash{Seed: 61, Slots: []uint16{
 	0, 1, 0, 8, 0, 11, 9, 0, 0, 3, 0, 0, 0, 5, 14, 0, 0, 0, 0, 0, 12, 13, 2, 6,
 	0, 7, 10, 0, 0, 0, 4, 0,
 }}
-var hCalculateRouteMatrixRequest = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hi3RG = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 8, 5, 7, 0, 1, 0, 0, 0, 6, 0, 4, 9, 10,
 	0, 0, 3, 0, 0, 0, 0, 0,
 }}
-var hCreateTrackerRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hILj0 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 6, 0, 0, 0, 0, 1, 3, 0, 9, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 5, 0, 8, 0,
 	4, 2, 0, 0, 0, 0, 0, 0,
 }}
-var hDescribeGeofenceCollectionResponse = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hNf23 = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 8, 0, 6, 7, 1, 0, 0, 0, 10, 0, 0,
 	2, 0, 0, 5, 0, 4, 0, 3,
 }}
-var hDescribeKeyResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hFVPj = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 7, 4, 0, 0, 0, 0, 8, 0, 0, 0, 2, 9, 1, 0, 0, 0, 3, 6, 0, 0, 0, 0,
 	0, 0, 5, 0, 0, 0, 0, 0,
 }}
-var hDescribeMapResponse = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h27s9 = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 9, 0, 0, 8, 1, 0, 7, 0, 0, 2, 0, 0, 0, 4,
 	0, 0, 0, 0, 0, 3, 0, 6,
 }}
-var hDescribePlaceIndexResponse = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hSA1t = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 6, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 9, 0, 0, 8, 0, 0, 0, 7, 0, 0, 2,
 	0, 0, 5, 0, 0, 3, 0, 0,
 }}
-var hDescribeTrackerResponse = smithy.MemberHash{Seed: 27, Slots: []uint16{
+var hncPq = smithy.MemberHash{Seed: 27, Slots: []uint16{
 	9, 0, 5, 0, 12, 0, 0, 0, 8, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 0, 7, 2, 0, 10,
 	0, 0, 11, 4, 1, 0, 0, 0,
 }}
-var hGetJobResponse = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hLbPR = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	2, 5, 0, 10, 0, 0, 0, 0, 14, 11, 0, 8, 4, 7, 0, 0, 0, 1, 3, 0, 9, 6, 0, 13,
 	0, 0, 0, 0, 0, 0, 0, 12,
 }}
-var hSearchPlaceIndexForSuggestionsRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hwogQ = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	2, 0, 0, 7, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 5, 4, 0, 9, 0, 0, 3, 0,
 	0, 0, 8, 0, 0, 6, 0, 0,
 }}
-var hSearchPlaceIndexForTextRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hyP1p = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	2, 0, 0, 7, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 5, 4, 0, 9, 0, 0, 3, 0,
 	0, 0, 8, 0, 0, 6, 0, 0,
 }}
 
-var sAssociateTrackerConsumer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateTrackerConsumer, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssociateTrackerConsumer})
-var sBatchDeleteDevicePositionHistory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteDevicePositionHistory, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eBatchDeleteDevicePositionHistory})
-var sBatchDeleteGeofence = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteGeofence, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eBatchDeleteGeofence})
-var sBatchEvaluateGeofences = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchEvaluateGeofences, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eBatchEvaluateGeofences})
-var sBatchGetDevicePosition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetDevicePosition, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetDevicePosition})
-var sBatchPutGeofence = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchPutGeofence, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eBatchPutGeofence})
-var sBatchUpdateDevicePosition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateDevicePosition, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eBatchUpdateDevicePosition})
-var sCalculateRoute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculateRoute, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eCalculateRoute})
-var sCalculateRouteMatrix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculateRouteMatrix, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eCalculateRouteMatrix})
-var sCancelJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelJob, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eCancelJob})
-var sCreateGeofenceCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGeofenceCollection, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eCreateGeofenceCollection})
-var sCreateKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateKey, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eCreateKey})
-var sCreateMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMap, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eCreateMap})
-var sCreatePlaceIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePlaceIndex, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eCreatePlaceIndex})
-var sCreateRouteCalculator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRouteCalculator, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eCreateRouteCalculator})
-var sCreateTracker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTracker, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eCreateTracker})
-var sDeleteGeofenceCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGeofenceCollection, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eDeleteGeofenceCollection})
-var sDeleteKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteKey, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eDeleteKey})
-var sDeleteMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMap, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMap})
-var sDeletePlaceIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePlaceIndex, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eDeletePlaceIndex})
-var sDeleteRouteCalculator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRouteCalculator, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRouteCalculator})
-var sDeleteTracker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTracker, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTracker})
-var sDescribeGeofenceCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeGeofenceCollection, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eDescribeGeofenceCollection})
-var sDescribeKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeKey, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eDescribeKey})
-var sDescribeMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMap, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eDescribeMap})
-var sDescribePlaceIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePlaceIndex, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eDescribePlaceIndex})
-var sDescribeRouteCalculator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRouteCalculator, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRouteCalculator})
-var sDescribeTracker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTracker, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTracker})
-var sDisassociateTrackerConsumer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateTrackerConsumer, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateTrackerConsumer})
-var sForecastGeofenceEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForecastGeofenceEvents, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eForecastGeofenceEvents})
-var sGetDevicePosition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDevicePosition, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eGetDevicePosition})
-var sGetDevicePositionHistory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDevicePositionHistory, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eGetDevicePositionHistory})
-var sGetGeofence = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGeofence, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eGetGeofence})
-var sGetJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJob, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eGetJob})
-var sGetMapGlyphs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMapGlyphs, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eGetMapGlyphs})
-var sGetMapSprites = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMapSprites, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eGetMapSprites})
-var sGetMapStyleDescriptor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMapStyleDescriptor, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eGetMapStyleDescriptor})
-var sGetMapTile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMapTile, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eGetMapTile})
-var sGetPlace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlace, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eGetPlace})
-var sListDevicePositions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDevicePositions, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eListDevicePositions})
-var sListGeofenceCollections = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGeofenceCollections, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eListGeofenceCollections})
-var sListGeofences = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGeofences, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eListGeofences})
-var sListJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobs, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eListJobs})
-var sListKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeys, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eListKeys})
-var sListMaps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMaps, Traits: &t44, Type: smithy.ShapeTypeOperation, Ext: &eListMaps})
-var sListPlaceIndexes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlaceIndexes, Traits: &t45, Type: smithy.ShapeTypeOperation, Ext: &eListPlaceIndexes})
-var sListRouteCalculators = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRouteCalculators, Traits: &t46, Type: smithy.ShapeTypeOperation, Ext: &eListRouteCalculators})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t47, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTrackerConsumers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrackerConsumers, Traits: &t48, Type: smithy.ShapeTypeOperation, Ext: &eListTrackerConsumers})
-var sListTrackers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrackers, Traits: &t49, Type: smithy.ShapeTypeOperation, Ext: &eListTrackers})
-var sPutGeofence = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutGeofence, Traits: &t50, Type: smithy.ShapeTypeOperation, Ext: &ePutGeofence})
-var sSearchPlaceIndexForPosition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPlaceIndexForPosition, Traits: &t51, Type: smithy.ShapeTypeOperation, Ext: &eSearchPlaceIndexForPosition})
-var sSearchPlaceIndexForSuggestions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPlaceIndexForSuggestions, Traits: &t52, Type: smithy.ShapeTypeOperation, Ext: &eSearchPlaceIndexForSuggestions})
-var sSearchPlaceIndexForText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPlaceIndexForText, Traits: &t53, Type: smithy.ShapeTypeOperation, Ext: &eSearchPlaceIndexForText})
-var sStartJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartJob, Traits: &t54, Type: smithy.ShapeTypeOperation, Ext: &eStartJob})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t55, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t56, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateGeofenceCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGeofenceCollection, Traits: &t57, Type: smithy.ShapeTypeOperation, Ext: &eUpdateGeofenceCollection})
-var sUpdateKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateKey, Traits: &t58, Type: smithy.ShapeTypeOperation, Ext: &eUpdateKey})
-var sUpdateMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMap, Traits: &t59, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMap})
-var sUpdatePlaceIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePlaceIndex, Traits: &t60, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePlaceIndex})
-var sUpdateRouteCalculator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRouteCalculator, Traits: &t61, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRouteCalculator})
-var sUpdateTracker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTracker, Traits: &t62, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTracker})
-var sVerifyDevicePosition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyDevicePosition, Traits: &t63, Type: smithy.ShapeTypeOperation, Ext: &eVerifyDevicePosition})
-var s_LocationService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocationService, Type: smithy.ShapeTypeService, Ext: &e_LocationService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t64, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAndroidApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAndroidApp, Members: &mAndroidApp, Type: smithy.ShapeTypeStructure, Ext: &eAndroidApp})
-var sAndroidApp_Package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Package", ID: &i_AndroidPackageName, Type: smithy.ShapeTypeString, Ext: &eAndroidApp_Package})
-var sAndroidApp_CertificateFingerprint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateFingerprint", ID: &i_Sha1CertificateFingerprint, Type: smithy.ShapeTypeString, Ext: &eAndroidApp_CertificateFingerprint})
-var s_AndroidAppList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AndroidAppList, Members: &m_AndroidAppList, Type: smithy.ShapeTypeList, Ext: &e_AndroidAppList})
-var s_AndroidAppList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAndroidApp, Members: &mAndroidApp, Type: smithy.ShapeTypeStructure, Ext: &e_AndroidAppList_member})
-var s_AndroidPackageName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AndroidPackageName, Type: smithy.ShapeTypeString, Ext: &e_AndroidPackageName})
-var s_ApiKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApiKey, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &e_ApiKey})
-var s_ApiKeyAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApiKeyAction, Type: smithy.ShapeTypeString, Ext: &e_ApiKeyAction})
-var s_ApiKeyActionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApiKeyActionList, Members: &m_ApiKeyActionList, Type: smithy.ShapeTypeList, Ext: &e_ApiKeyActionList})
-var s_ApiKeyActionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ApiKeyAction, Type: smithy.ShapeTypeString, Ext: &e_ApiKeyActionList_member})
-var sApiKeyFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiKeyFilter, Members: &mApiKeyFilter, Type: smithy.ShapeTypeStructure, Ext: &eApiKeyFilter})
-var sApiKeyFilter_KeyStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyStatus", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eApiKeyFilter_KeyStatus})
-var sApiKeyRestrictions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiKeyRestrictions, Members: &mApiKeyRestrictions, Type: smithy.ShapeTypeStructure, Ext: &eApiKeyRestrictions})
-var sApiKeyRestrictions_AllowActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowActions", ID: &i_ApiKeyActionList, Members: &m_ApiKeyActionList, Type: smithy.ShapeTypeList, Ext: &eApiKeyRestrictions_AllowActions})
-var sApiKeyRestrictions_AllowResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowResources", ID: &i_GeoArnList, Members: &m_GeoArnList, Type: smithy.ShapeTypeList, Ext: &eApiKeyRestrictions_AllowResources})
-var sApiKeyRestrictions_AllowReferers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowReferers", ID: &i_RefererPatternList, Members: &m_RefererPatternList, Type: smithy.ShapeTypeList, Ext: &eApiKeyRestrictions_AllowReferers})
-var sApiKeyRestrictions_AllowAndroidApps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowAndroidApps", ID: &i_AndroidAppList, Members: &m_AndroidAppList, Type: smithy.ShapeTypeList, Ext: &eApiKeyRestrictions_AllowAndroidApps})
-var sApiKeyRestrictions_AllowAppleApps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowAppleApps", ID: &i_AppleAppList, Members: &m_AppleAppList, Type: smithy.ShapeTypeList, Ext: &eApiKeyRestrictions_AllowAppleApps})
-var sAppleApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppleApp, Members: &mAppleApp, Type: smithy.ShapeTypeStructure, Ext: &eAppleApp})
-var sAppleApp_BundleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BundleId", ID: &i_AppleBundleId, Type: smithy.ShapeTypeString, Ext: &eAppleApp_BundleId})
-var s_AppleAppList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppleAppList, Members: &m_AppleAppList, Type: smithy.ShapeTypeList, Ext: &e_AppleAppList})
-var s_AppleAppList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAppleApp, Members: &mAppleApp, Type: smithy.ShapeTypeStructure, Ext: &e_AppleAppList_member})
-var s_AppleBundleId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppleBundleId, Type: smithy.ShapeTypeString, Ext: &e_AppleBundleId})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_ArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &e_ArnList})
-var s_ArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_ArnList_member})
-var s_Base64EncodedGeobuf = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Base64EncodedGeobuf, Traits: &t66, Type: smithy.ShapeTypeBlob, Ext: &e_Base64EncodedGeobuf})
-var sBatchDeleteDevicePositionHistoryError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteDevicePositionHistoryError, Members: &mBatchDeleteDevicePositionHistoryError, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteDevicePositionHistoryError})
-var sBatchDeleteDevicePositionHistoryError_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteDevicePositionHistoryError_DeviceId})
-var sBatchDeleteDevicePositionHistoryError_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iBatchItemError, Members: &mBatchItemError, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteDevicePositionHistoryError_Error})
-var s_BatchDeleteDevicePositionHistoryErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchDeleteDevicePositionHistoryErrorList, Members: &m_BatchDeleteDevicePositionHistoryErrorList, Type: smithy.ShapeTypeList, Ext: &e_BatchDeleteDevicePositionHistoryErrorList})
-var s_BatchDeleteDevicePositionHistoryErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchDeleteDevicePositionHistoryError, Members: &mBatchDeleteDevicePositionHistoryError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchDeleteDevicePositionHistoryErrorList_member})
-var sBatchDeleteGeofenceError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteGeofenceError, Members: &mBatchDeleteGeofenceError, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteGeofenceError})
-var sBatchDeleteGeofenceError_GeofenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteGeofenceError_GeofenceId})
-var sBatchDeleteGeofenceError_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iBatchItemError, Members: &mBatchItemError, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteGeofenceError_Error})
-var s_BatchDeleteGeofenceErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchDeleteGeofenceErrorList, Members: &m_BatchDeleteGeofenceErrorList, Type: smithy.ShapeTypeList, Ext: &e_BatchDeleteGeofenceErrorList})
-var s_BatchDeleteGeofenceErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchDeleteGeofenceError, Members: &mBatchDeleteGeofenceError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchDeleteGeofenceErrorList_member})
-var sBatchEvaluateGeofencesError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchEvaluateGeofencesError, Members: &mBatchEvaluateGeofencesError, Type: smithy.ShapeTypeStructure, Ext: &eBatchEvaluateGeofencesError})
-var sBatchEvaluateGeofencesError_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eBatchEvaluateGeofencesError_DeviceId})
-var sBatchEvaluateGeofencesError_SampleTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchEvaluateGeofencesError_SampleTime})
-var sBatchEvaluateGeofencesError_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iBatchItemError, Members: &mBatchItemError, Type: smithy.ShapeTypeStructure, Ext: &eBatchEvaluateGeofencesError_Error})
-var s_BatchEvaluateGeofencesErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchEvaluateGeofencesErrorList, Members: &m_BatchEvaluateGeofencesErrorList, Type: smithy.ShapeTypeList, Ext: &e_BatchEvaluateGeofencesErrorList})
-var s_BatchEvaluateGeofencesErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchEvaluateGeofencesError, Members: &mBatchEvaluateGeofencesError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchEvaluateGeofencesErrorList_member})
-var sBatchGetDevicePositionError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetDevicePositionError, Members: &mBatchGetDevicePositionError, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetDevicePositionError})
-var sBatchGetDevicePositionError_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eBatchGetDevicePositionError_DeviceId})
-var sBatchGetDevicePositionError_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iBatchItemError, Members: &mBatchItemError, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetDevicePositionError_Error})
-var s_BatchGetDevicePositionErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchGetDevicePositionErrorList, Members: &m_BatchGetDevicePositionErrorList, Type: smithy.ShapeTypeList, Ext: &e_BatchGetDevicePositionErrorList})
-var s_BatchGetDevicePositionErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchGetDevicePositionError, Members: &mBatchGetDevicePositionError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchGetDevicePositionErrorList_member})
-var sBatchItemError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchItemError, Members: &mBatchItemError, Type: smithy.ShapeTypeStructure, Ext: &eBatchItemError})
-var sBatchItemError_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_BatchItemErrorCode, Type: smithy.ShapeTypeString, Ext: &eBatchItemError_Code})
-var sBatchItemError_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBatchItemError_Message})
-var s_BatchItemErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchItemErrorCode, Type: smithy.ShapeTypeString, Ext: &e_BatchItemErrorCode})
-var sBatchPutGeofenceError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchPutGeofenceError, Members: &mBatchPutGeofenceError, Type: smithy.ShapeTypeStructure, Ext: &eBatchPutGeofenceError})
-var sBatchPutGeofenceError_GeofenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eBatchPutGeofenceError_GeofenceId})
-var sBatchPutGeofenceError_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iBatchItemError, Members: &mBatchItemError, Type: smithy.ShapeTypeStructure, Ext: &eBatchPutGeofenceError_Error})
-var s_BatchPutGeofenceErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchPutGeofenceErrorList, Members: &m_BatchPutGeofenceErrorList, Type: smithy.ShapeTypeList, Ext: &e_BatchPutGeofenceErrorList})
-var s_BatchPutGeofenceErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchPutGeofenceError, Members: &mBatchPutGeofenceError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchPutGeofenceErrorList_member})
-var sBatchPutGeofenceRequestEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchPutGeofenceRequestEntry, Members: &mBatchPutGeofenceRequestEntry, Type: smithy.ShapeTypeStructure, Ext: &eBatchPutGeofenceRequestEntry})
-var sBatchPutGeofenceRequestEntry_GeofenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eBatchPutGeofenceRequestEntry_GeofenceId})
-var sBatchPutGeofenceRequestEntry_Geometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Geometry", ID: &iGeofenceGeometry, Members: &mGeofenceGeometry, Type: smithy.ShapeTypeStructure, Ext: &eBatchPutGeofenceRequestEntry_Geometry})
-var sBatchPutGeofenceRequestEntry_GeofenceProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceProperties", ID: &i_PropertyMap, Members: &m_PropertyMap, Traits: &t68, Type: smithy.ShapeTypeMap, Ext: &eBatchPutGeofenceRequestEntry_GeofenceProperties})
-var s_BatchPutGeofenceRequestEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchPutGeofenceRequestEntryList, Members: &m_BatchPutGeofenceRequestEntryList, Type: smithy.ShapeTypeList, Ext: &e_BatchPutGeofenceRequestEntryList})
-var s_BatchPutGeofenceRequestEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchPutGeofenceRequestEntry, Members: &mBatchPutGeofenceRequestEntry, Type: smithy.ShapeTypeStructure, Ext: &e_BatchPutGeofenceRequestEntryList_member})
-var sBatchPutGeofenceSuccess = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchPutGeofenceSuccess, Members: &mBatchPutGeofenceSuccess, Type: smithy.ShapeTypeStructure, Ext: &eBatchPutGeofenceSuccess})
-var sBatchPutGeofenceSuccess_GeofenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eBatchPutGeofenceSuccess_GeofenceId})
-var sBatchPutGeofenceSuccess_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchPutGeofenceSuccess_CreateTime})
-var sBatchPutGeofenceSuccess_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchPutGeofenceSuccess_UpdateTime})
-var s_BatchPutGeofenceSuccessList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchPutGeofenceSuccessList, Members: &m_BatchPutGeofenceSuccessList, Type: smithy.ShapeTypeList, Ext: &e_BatchPutGeofenceSuccessList})
-var s_BatchPutGeofenceSuccessList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchPutGeofenceSuccess, Members: &mBatchPutGeofenceSuccess, Type: smithy.ShapeTypeStructure, Ext: &e_BatchPutGeofenceSuccessList_member})
-var sBatchUpdateDevicePositionError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateDevicePositionError, Members: &mBatchUpdateDevicePositionError, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdateDevicePositionError})
-var sBatchUpdateDevicePositionError_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eBatchUpdateDevicePositionError_DeviceId})
-var sBatchUpdateDevicePositionError_SampleTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchUpdateDevicePositionError_SampleTime})
-var sBatchUpdateDevicePositionError_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iBatchItemError, Members: &mBatchItemError, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdateDevicePositionError_Error})
-var s_BatchUpdateDevicePositionErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchUpdateDevicePositionErrorList, Members: &m_BatchUpdateDevicePositionErrorList, Type: smithy.ShapeTypeList, Ext: &e_BatchUpdateDevicePositionErrorList})
-var s_BatchUpdateDevicePositionErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchUpdateDevicePositionError, Members: &mBatchUpdateDevicePositionError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchUpdateDevicePositionErrorList_member})
-var s_BoundingBox = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t66, Type: smithy.ShapeTypeList, Ext: &e_BoundingBox})
-var s_BoundingBox_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &e_BoundingBox_member})
-var sCalculateRouteCarModeOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculateRouteCarModeOptions, Members: &mCalculateRouteCarModeOptions, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteCarModeOptions})
-var sCalculateRouteCarModeOptions_AvoidFerries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvoidFerries", ID: &i_SensitiveBoolean, Traits: &t68, Type: smithy.ShapeTypeBoolean, Ext: &eCalculateRouteCarModeOptions_AvoidFerries})
-var sCalculateRouteCarModeOptions_AvoidTolls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvoidTolls", ID: &i_SensitiveBoolean, Traits: &t68, Type: smithy.ShapeTypeBoolean, Ext: &eCalculateRouteCarModeOptions_AvoidTolls})
-var sCalculateRouteMatrixSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculateRouteMatrixSummary, Members: &mCalculateRouteMatrixSummary, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteMatrixSummary})
-var sCalculateRouteMatrixSummary_DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCalculateRouteMatrixSummary_DataSource})
-var sCalculateRouteMatrixSummary_RouteCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCalculateRouteMatrixSummary_RouteCount})
-var sCalculateRouteMatrixSummary_ErrorCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCalculateRouteMatrixSummary_ErrorCount})
-var sCalculateRouteMatrixSummary_DistanceUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DistanceUnit", ID: &i_DistanceUnit, Type: smithy.ShapeTypeString, Ext: &eCalculateRouteMatrixSummary_DistanceUnit})
-var sCalculateRouteSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculateRouteSummary, Members: &mCalculateRouteSummary, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteSummary})
-var sCalculateRouteSummary_RouteBBox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteBBox", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eCalculateRouteSummary_RouteBBox})
-var sCalculateRouteSummary_DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCalculateRouteSummary_DataSource})
-var sCalculateRouteSummary_Distance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Distance", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eCalculateRouteSummary_Distance})
-var sCalculateRouteSummary_DurationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationSeconds", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eCalculateRouteSummary_DurationSeconds})
-var sCalculateRouteSummary_DistanceUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DistanceUnit", ID: &i_DistanceUnit, Type: smithy.ShapeTypeString, Ext: &eCalculateRouteSummary_DistanceUnit})
-var sCalculateRouteTruckModeOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculateRouteTruckModeOptions, Members: &mCalculateRouteTruckModeOptions, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteTruckModeOptions})
-var sCalculateRouteTruckModeOptions_AvoidFerries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvoidFerries", ID: &i_SensitiveBoolean, Traits: &t68, Type: smithy.ShapeTypeBoolean, Ext: &eCalculateRouteTruckModeOptions_AvoidFerries})
-var sCalculateRouteTruckModeOptions_AvoidTolls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvoidTolls", ID: &i_SensitiveBoolean, Traits: &t68, Type: smithy.ShapeTypeBoolean, Ext: &eCalculateRouteTruckModeOptions_AvoidTolls})
-var sCalculateRouteTruckModeOptions_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimensions", ID: &iTruckDimensions, Members: &mTruckDimensions, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteTruckModeOptions_Dimensions})
-var sCalculateRouteTruckModeOptions_Weight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Weight", ID: &iTruckWeight, Members: &mTruckWeight, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteTruckModeOptions_Weight})
-var sCellSignals = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCellSignals, Members: &mCellSignals, Type: smithy.ShapeTypeStructure, Ext: &eCellSignals})
-var sCellSignals_LteCellDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LteCellDetails", ID: &i_LteCellDetailsList, Members: &m_LteCellDetailsList, Type: smithy.ShapeTypeList, Ext: &eCellSignals_LteCellDetails})
-var sCircle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCircle, Members: &mCircle, Traits: &t66, Type: smithy.ShapeTypeStructure, Ext: &eCircle})
-var sCircle_Center = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Center", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eCircle_Center})
-var sCircle_Radius = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Radius", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eCircle_Radius})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t69, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_CountryCode3 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryCode3, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &e_CountryCode3})
-var s_CountryCode3OrEmpty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryCode3OrEmpty, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &e_CountryCode3OrEmpty})
-var s_CountryCodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryCodeList, Members: &m_CountryCodeList, Type: smithy.ShapeTypeList, Ext: &e_CountryCodeList})
-var s_CountryCodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CountryCode3, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &e_CountryCodeList_member})
-var s_CustomLayer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomLayer, Type: smithy.ShapeTypeString, Ext: &e_CustomLayer})
-var s_CustomLayerList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomLayerList, Members: &m_CustomLayerList, Type: smithy.ShapeTypeList, Ext: &e_CustomLayerList})
-var s_CustomLayerList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CustomLayer, Type: smithy.ShapeTypeString, Ext: &e_CustomLayerList_member})
-var sDataSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSourceConfiguration, Members: &mDataSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataSourceConfiguration})
-var sDataSourceConfiguration_IntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntendedUse", ID: &i_IntendedUse, Type: smithy.ShapeTypeString, Ext: &eDataSourceConfiguration_IntendedUse})
-var s_DeviceIdsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceIdsList, Members: &m_DeviceIdsList, Type: smithy.ShapeTypeList, Ext: &e_DeviceIdsList})
-var s_DeviceIdsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &e_DeviceIdsList_member})
-var sDevicePosition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDevicePosition, Members: &mDevicePosition, Type: smithy.ShapeTypeStructure, Ext: &eDevicePosition})
-var sDevicePosition_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eDevicePosition_DeviceId})
-var sDevicePosition_SampleTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDevicePosition_SampleTime})
-var sDevicePosition_ReceivedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReceivedTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDevicePosition_ReceivedTime})
-var sDevicePosition_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eDevicePosition_Position})
-var sDevicePosition_Accuracy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accuracy", ID: &iPositionalAccuracy, Members: &mPositionalAccuracy, Type: smithy.ShapeTypeStructure, Ext: &eDevicePosition_Accuracy})
-var sDevicePosition_PositionProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PositionProperties", ID: &i_PositionPropertyMap, Members: &m_PositionPropertyMap, Traits: &t68, Type: smithy.ShapeTypeMap, Ext: &eDevicePosition_PositionProperties})
-var s_DevicePositionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DevicePositionList, Members: &m_DevicePositionList, Type: smithy.ShapeTypeList, Ext: &e_DevicePositionList})
-var s_DevicePositionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDevicePosition, Members: &mDevicePosition, Type: smithy.ShapeTypeStructure, Ext: &e_DevicePositionList_member})
-var sDevicePositionUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDevicePositionUpdate, Members: &mDevicePositionUpdate, Type: smithy.ShapeTypeStructure, Ext: &eDevicePositionUpdate})
-var sDevicePositionUpdate_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eDevicePositionUpdate_DeviceId})
-var sDevicePositionUpdate_SampleTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDevicePositionUpdate_SampleTime})
-var sDevicePositionUpdate_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eDevicePositionUpdate_Position})
-var sDevicePositionUpdate_Accuracy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accuracy", ID: &iPositionalAccuracy, Members: &mPositionalAccuracy, Type: smithy.ShapeTypeStructure, Ext: &eDevicePositionUpdate_Accuracy})
-var sDevicePositionUpdate_PositionProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PositionProperties", ID: &i_PositionPropertyMap, Members: &m_PositionPropertyMap, Traits: &t68, Type: smithy.ShapeTypeMap, Ext: &eDevicePositionUpdate_PositionProperties})
-var s_DevicePositionUpdateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DevicePositionUpdateList, Members: &m_DevicePositionUpdateList, Type: smithy.ShapeTypeList, Ext: &e_DevicePositionUpdateList})
-var s_DevicePositionUpdateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDevicePositionUpdate, Members: &mDevicePositionUpdate, Type: smithy.ShapeTypeStructure, Ext: &e_DevicePositionUpdateList_member})
-var sDeviceState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeviceState, Members: &mDeviceState, Type: smithy.ShapeTypeStructure, Ext: &eDeviceState})
-var sDeviceState_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eDeviceState_DeviceId})
-var sDeviceState_SampleTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDeviceState_SampleTime})
-var sDeviceState_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eDeviceState_Position})
-var sDeviceState_Accuracy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accuracy", ID: &iPositionalAccuracy, Members: &mPositionalAccuracy, Type: smithy.ShapeTypeStructure, Ext: &eDeviceState_Accuracy})
-var sDeviceState_Ipv4Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv4Address", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeviceState_Ipv4Address})
-var sDeviceState_WiFiAccessPoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WiFiAccessPoints", ID: &i_WiFiAccessPointList, Members: &m_WiFiAccessPointList, Type: smithy.ShapeTypeList, Ext: &eDeviceState_WiFiAccessPoints})
-var sDeviceState_CellSignals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellSignals", ID: &iCellSignals, Members: &mCellSignals, Type: smithy.ShapeTypeStructure, Ext: &eDeviceState_CellSignals})
-var s_DimensionUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DimensionUnit, Type: smithy.ShapeTypeString, Ext: &e_DimensionUnit})
-var s_DistanceUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DistanceUnit, Type: smithy.ShapeTypeString, Ext: &e_DistanceUnit})
-var s_Earfcn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Earfcn, Type: smithy.ShapeTypeInteger, Ext: &e_Earfcn})
-var s_EutranCellId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EutranCellId, Type: smithy.ShapeTypeInteger, Ext: &e_EutranCellId})
-var s_FilterPlaceCategoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterPlaceCategoryList, Members: &m_FilterPlaceCategoryList, Type: smithy.ShapeTypeList, Ext: &e_FilterPlaceCategoryList})
-var s_FilterPlaceCategoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PlaceCategory, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &e_FilterPlaceCategoryList_member})
-var sForecastedEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForecastedEvent, Members: &mForecastedEvent, Type: smithy.ShapeTypeStructure, Ext: &eForecastedEvent})
-var sForecastedEvent_EventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventId", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eForecastedEvent_EventId})
-var sForecastedEvent_GeofenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eForecastedEvent_GeofenceId})
-var sForecastedEvent_IsDeviceInGeofence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsDeviceInGeofence", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eForecastedEvent_IsDeviceInGeofence})
-var sForecastedEvent_NearestDistance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NearestDistance", ID: &i_NearestDistance, Type: smithy.ShapeTypeDouble, Ext: &eForecastedEvent_NearestDistance})
-var sForecastedEvent_EventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventType", ID: &i_ForecastedGeofenceEventType, Type: smithy.ShapeTypeString, Ext: &eForecastedEvent_EventType})
-var sForecastedEvent_ForecastedBreachTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForecastedBreachTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eForecastedEvent_ForecastedBreachTime})
-var sForecastedEvent_GeofenceProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceProperties", ID: &i_PropertyMap, Members: &m_PropertyMap, Traits: &t68, Type: smithy.ShapeTypeMap, Ext: &eForecastedEvent_GeofenceProperties})
-var s_ForecastedEventsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ForecastedEventsList, Members: &m_ForecastedEventsList, Type: smithy.ShapeTypeList, Ext: &e_ForecastedEventsList})
-var s_ForecastedEventsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iForecastedEvent, Members: &mForecastedEvent, Type: smithy.ShapeTypeStructure, Ext: &e_ForecastedEventsList_member})
-var s_ForecastedGeofenceEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ForecastedGeofenceEventType, Type: smithy.ShapeTypeString, Ext: &e_ForecastedGeofenceEventType})
-var sForecastGeofenceEventsDeviceState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForecastGeofenceEventsDeviceState, Members: &mForecastGeofenceEventsDeviceState, Type: smithy.ShapeTypeStructure, Ext: &eForecastGeofenceEventsDeviceState})
-var sForecastGeofenceEventsDeviceState_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eForecastGeofenceEventsDeviceState_Position})
-var sForecastGeofenceEventsDeviceState_Speed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Speed", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eForecastGeofenceEventsDeviceState_Speed})
-var s_GeoArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GeoArn, Type: smithy.ShapeTypeString, Ext: &e_GeoArn})
-var s_GeoArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GeoArnList, Members: &m_GeoArnList, Type: smithy.ShapeTypeList, Ext: &e_GeoArnList})
-var s_GeoArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_GeoArnV2, Type: smithy.ShapeTypeString, Ext: &e_GeoArnList_member})
-var s_GeoArnV2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GeoArnV2, Type: smithy.ShapeTypeString, Ext: &e_GeoArnV2})
-var sGeofenceGeometry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeofenceGeometry, Members: &mGeofenceGeometry, Type: smithy.ShapeTypeStructure, Ext: &eGeofenceGeometry})
-var sGeofenceGeometry_Polygon = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Polygon", ID: &i_LinearRings, Members: &m_LinearRings, Type: smithy.ShapeTypeList, Ext: &eGeofenceGeometry_Polygon})
-var sGeofenceGeometry_Circle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Circle", ID: &iCircle, Members: &mCircle, Traits: &t68, Type: smithy.ShapeTypeStructure, Ext: &eGeofenceGeometry_Circle})
-var sGeofenceGeometry_Geobuf = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Geobuf", ID: &i_Base64EncodedGeobuf, Traits: &t68, Type: smithy.ShapeTypeBlob, Ext: &eGeofenceGeometry_Geobuf})
-var sGeofenceGeometry_MultiPolygon = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiPolygon", ID: &i_MultiLinearRings, Members: &m_MultiLinearRings, Type: smithy.ShapeTypeList, Ext: &eGeofenceGeometry_MultiPolygon})
-var s_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArn})
-var s_Id = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &e_Id})
-var s_IdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdList, Members: &m_IdList, Type: smithy.ShapeTypeList, Ext: &e_IdList})
-var s_IdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &e_IdList_member})
-var sInferredState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInferredState, Members: &mInferredState, Type: smithy.ShapeTypeStructure, Ext: &eInferredState})
-var sInferredState_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eInferredState_Position})
-var sInferredState_Accuracy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accuracy", ID: &iPositionalAccuracy, Members: &mPositionalAccuracy, Type: smithy.ShapeTypeStructure, Ext: &eInferredState_Accuracy})
-var sInferredState_DeviationDistance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviationDistance", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eInferredState_DeviationDistance})
-var sInferredState_ProxyDetected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxyDetected", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInferredState_ProxyDetected})
-var s_IntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntendedUse, Type: smithy.ShapeTypeString, Ext: &e_IntendedUse})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t70, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var s_JobAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobAction, Type: smithy.ShapeTypeString, Ext: &e_JobAction})
-var sJobActionOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobActionOptions, Members: &mJobActionOptions, Type: smithy.ShapeTypeStructure, Ext: &eJobActionOptions})
-var sJobActionOptions_ValidateAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidateAddress", ID: &iValidateAddressActionOptions, Members: &mValidateAddressActionOptions, Type: smithy.ShapeTypeStructure, Ext: &eJobActionOptions_ValidateAddress})
-var sJobError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobError, Members: &mJobError, Type: smithy.ShapeTypeStructure, Ext: &eJobError})
-var sJobError_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_JobErrorCode, Type: smithy.ShapeTypeString, Ext: &eJobError_Code})
-var sJobError_Messages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Messages", ID: &i_JobErrorMessagesList, Members: &m_JobErrorMessagesList, Type: smithy.ShapeTypeList, Ext: &eJobError_Messages})
-var s_JobErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobErrorCode, Type: smithy.ShapeTypeString, Ext: &e_JobErrorCode})
-var s_JobErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_JobErrorMessage})
-var s_JobErrorMessagesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobErrorMessagesList, Members: &m_JobErrorMessagesList, Type: smithy.ShapeTypeList, Ext: &e_JobErrorMessagesList})
-var s_JobErrorMessagesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_JobErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_JobErrorMessagesList_member})
-var s_JobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &e_JobId})
-var s_JobInputFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobInputFormat, Type: smithy.ShapeTypeString, Ext: &e_JobInputFormat})
-var s_JobInputLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobInputLocation, Type: smithy.ShapeTypeString, Ext: &e_JobInputLocation})
-var sJobInputOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobInputOptions, Members: &mJobInputOptions, Type: smithy.ShapeTypeStructure, Ext: &eJobInputOptions})
-var sJobInputOptions_Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Location", ID: &i_JobInputLocation, Type: smithy.ShapeTypeString, Ext: &eJobInputOptions_Location})
-var sJobInputOptions_Format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Format", ID: &i_JobInputFormat, Type: smithy.ShapeTypeString, Ext: &eJobInputOptions_Format})
-var s_JobOutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobOutputFormat, Type: smithy.ShapeTypeString, Ext: &e_JobOutputFormat})
-var s_JobOutputLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobOutputLocation, Type: smithy.ShapeTypeString, Ext: &e_JobOutputLocation})
-var sJobOutputOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobOutputOptions, Members: &mJobOutputOptions, Type: smithy.ShapeTypeStructure, Ext: &eJobOutputOptions})
-var sJobOutputOptions_Format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Format", ID: &i_JobOutputFormat, Type: smithy.ShapeTypeString, Ext: &eJobOutputOptions_Format})
-var sJobOutputOptions_Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Location", ID: &i_JobOutputLocation, Type: smithy.ShapeTypeString, Ext: &eJobOutputOptions_Location})
-var sJobsFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobsFilter, Members: &mJobsFilter, Type: smithy.ShapeTypeStructure, Ext: &eJobsFilter})
-var sJobsFilter_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &i_JobStatus, Type: smithy.ShapeTypeString, Ext: &eJobsFilter_JobStatus})
-var s_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobStatus, Type: smithy.ShapeTypeString, Ext: &e_JobStatus})
-var s_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyId})
-var s_LanguageTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &e_LanguageTag})
-var s_LargeToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LargeToken, Type: smithy.ShapeTypeString, Ext: &e_LargeToken})
-var sLeg = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLeg, Members: &mLeg, Type: smithy.ShapeTypeStructure, Ext: &eLeg})
-var sLeg_StartPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartPosition", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eLeg_StartPosition})
-var sLeg_EndPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndPosition", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eLeg_EndPosition})
-var sLeg_Distance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Distance", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eLeg_Distance})
-var sLeg_DurationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationSeconds", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eLeg_DurationSeconds})
-var sLeg_Geometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Geometry", ID: &iLegGeometry, Members: &mLegGeometry, Type: smithy.ShapeTypeStructure, Ext: &eLeg_Geometry})
-var sLeg_Steps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Steps", ID: &i_StepList, Members: &m_StepList, Type: smithy.ShapeTypeList, Ext: &eLeg_Steps})
-var sLegGeometry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLegGeometry, Members: &mLegGeometry, Type: smithy.ShapeTypeStructure, Ext: &eLegGeometry})
-var sLegGeometry_LineString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LineString", ID: &i_LineString, Members: &m_LineString, Type: smithy.ShapeTypeList, Ext: &eLegGeometry_LineString})
-var s_LegList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LegList, Members: &m_LegList, Type: smithy.ShapeTypeList, Ext: &e_LegList})
-var s_LegList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLeg, Members: &mLeg, Type: smithy.ShapeTypeStructure, Ext: &e_LegList_member})
-var s_LinearRing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinearRing, Members: &m_LinearRing, Type: smithy.ShapeTypeList, Ext: &e_LinearRing})
-var s_LinearRing_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &e_LinearRing_member})
-var s_LinearRings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinearRings, Members: &m_LinearRings, Type: smithy.ShapeTypeList, Ext: &e_LinearRings})
-var s_LinearRings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LinearRing, Members: &m_LinearRing, Type: smithy.ShapeTypeList, Ext: &e_LinearRings_member})
-var s_LineString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LineString, Members: &m_LineString, Type: smithy.ShapeTypeList, Ext: &e_LineString})
-var s_LineString_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &e_LineString_member})
-var sListDevicePositionsResponseEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDevicePositionsResponseEntry, Members: &mListDevicePositionsResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &eListDevicePositionsResponseEntry})
-var sListDevicePositionsResponseEntry_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eListDevicePositionsResponseEntry_DeviceId})
-var sListDevicePositionsResponseEntry_SampleTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListDevicePositionsResponseEntry_SampleTime})
-var sListDevicePositionsResponseEntry_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eListDevicePositionsResponseEntry_Position})
-var sListDevicePositionsResponseEntry_Accuracy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accuracy", ID: &iPositionalAccuracy, Members: &mPositionalAccuracy, Type: smithy.ShapeTypeStructure, Ext: &eListDevicePositionsResponseEntry_Accuracy})
-var sListDevicePositionsResponseEntry_PositionProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PositionProperties", ID: &i_PositionPropertyMap, Members: &m_PositionPropertyMap, Traits: &t68, Type: smithy.ShapeTypeMap, Ext: &eListDevicePositionsResponseEntry_PositionProperties})
-var s_ListDevicePositionsResponseEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListDevicePositionsResponseEntryList, Members: &m_ListDevicePositionsResponseEntryList, Type: smithy.ShapeTypeList, Ext: &e_ListDevicePositionsResponseEntryList})
-var s_ListDevicePositionsResponseEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListDevicePositionsResponseEntry, Members: &mListDevicePositionsResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListDevicePositionsResponseEntryList_member})
-var sListGeofenceCollectionsResponseEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGeofenceCollectionsResponseEntry, Members: &mListGeofenceCollectionsResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &eListGeofenceCollectionsResponseEntry})
-var sListGeofenceCollectionsResponseEntry_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListGeofenceCollectionsResponseEntry_CollectionName})
-var sListGeofenceCollectionsResponseEntry_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eListGeofenceCollectionsResponseEntry_Description})
-var sListGeofenceCollectionsResponseEntry_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eListGeofenceCollectionsResponseEntry_PricingPlan})
-var sListGeofenceCollectionsResponseEntry_PricingPlanDataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlanDataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListGeofenceCollectionsResponseEntry_PricingPlanDataSource})
-var sListGeofenceCollectionsResponseEntry_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListGeofenceCollectionsResponseEntry_CreateTime})
-var sListGeofenceCollectionsResponseEntry_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListGeofenceCollectionsResponseEntry_UpdateTime})
-var s_ListGeofenceCollectionsResponseEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListGeofenceCollectionsResponseEntryList, Members: &m_ListGeofenceCollectionsResponseEntryList, Type: smithy.ShapeTypeList, Ext: &e_ListGeofenceCollectionsResponseEntryList})
-var s_ListGeofenceCollectionsResponseEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListGeofenceCollectionsResponseEntry, Members: &mListGeofenceCollectionsResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListGeofenceCollectionsResponseEntryList_member})
-var sListGeofenceResponseEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGeofenceResponseEntry, Members: &mListGeofenceResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &eListGeofenceResponseEntry})
-var sListGeofenceResponseEntry_GeofenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eListGeofenceResponseEntry_GeofenceId})
-var sListGeofenceResponseEntry_Geometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Geometry", ID: &iGeofenceGeometry, Members: &mGeofenceGeometry, Type: smithy.ShapeTypeStructure, Ext: &eListGeofenceResponseEntry_Geometry})
-var sListGeofenceResponseEntry_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListGeofenceResponseEntry_Status})
-var sListGeofenceResponseEntry_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListGeofenceResponseEntry_CreateTime})
-var sListGeofenceResponseEntry_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListGeofenceResponseEntry_UpdateTime})
-var sListGeofenceResponseEntry_GeofenceProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceProperties", ID: &i_PropertyMap, Members: &m_PropertyMap, Traits: &t68, Type: smithy.ShapeTypeMap, Ext: &eListGeofenceResponseEntry_GeofenceProperties})
-var s_ListGeofenceResponseEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListGeofenceResponseEntryList, Members: &m_ListGeofenceResponseEntryList, Type: smithy.ShapeTypeList, Ext: &e_ListGeofenceResponseEntryList})
-var s_ListGeofenceResponseEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListGeofenceResponseEntry, Members: &mListGeofenceResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListGeofenceResponseEntryList_member})
-var sListJobsResponseEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobsResponseEntry, Members: &mListJobsResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &eListJobsResponseEntry})
-var sListJobsResponseEntry_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &i_JobAction, Type: smithy.ShapeTypeString, Ext: &eListJobsResponseEntry_Action})
-var sListJobsResponseEntry_ActionOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionOptions", ID: &iJobActionOptions, Members: &mJobActionOptions, Type: smithy.ShapeTypeStructure, Ext: &eListJobsResponseEntry_ActionOptions})
-var sListJobsResponseEntry_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListJobsResponseEntry_CreatedAt})
-var sListJobsResponseEntry_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eListJobsResponseEntry_ExecutionRoleArn})
-var sListJobsResponseEntry_EndedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndedAt", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListJobsResponseEntry_EndedAt})
-var sListJobsResponseEntry_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iJobError, Members: &mJobError, Type: smithy.ShapeTypeStructure, Ext: &eListJobsResponseEntry_Error})
-var sListJobsResponseEntry_InputOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputOptions", ID: &iJobInputOptions, Members: &mJobInputOptions, Type: smithy.ShapeTypeStructure, Ext: &eListJobsResponseEntry_InputOptions})
-var sListJobsResponseEntry_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eListJobsResponseEntry_JobId})
-var sListJobsResponseEntry_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobArn", ID: &i_GeoArn, Type: smithy.ShapeTypeString, Ext: &eListJobsResponseEntry_JobArn})
-var sListJobsResponseEntry_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListJobsResponseEntry_Name})
-var sListJobsResponseEntry_OutputOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputOptions", ID: &iJobOutputOptions, Members: &mJobOutputOptions, Type: smithy.ShapeTypeStructure, Ext: &eListJobsResponseEntry_OutputOptions})
-var sListJobsResponseEntry_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_JobStatus, Type: smithy.ShapeTypeString, Ext: &eListJobsResponseEntry_Status})
-var sListJobsResponseEntry_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListJobsResponseEntry_UpdatedAt})
-var s_ListJobsResponseEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListJobsResponseEntryList, Members: &m_ListJobsResponseEntryList, Type: smithy.ShapeTypeList, Ext: &e_ListJobsResponseEntryList})
-var s_ListJobsResponseEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListJobsResponseEntry, Members: &mListJobsResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListJobsResponseEntryList_member})
-var sListKeysResponseEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeysResponseEntry, Members: &mListKeysResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &eListKeysResponseEntry})
-var sListKeysResponseEntry_KeyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListKeysResponseEntry_KeyName})
-var sListKeysResponseEntry_ExpireTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpireTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListKeysResponseEntry_ExpireTime})
-var sListKeysResponseEntry_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eListKeysResponseEntry_Description})
-var sListKeysResponseEntry_Restrictions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Restrictions", ID: &iApiKeyRestrictions, Members: &mApiKeyRestrictions, Type: smithy.ShapeTypeStructure, Ext: &eListKeysResponseEntry_Restrictions})
-var sListKeysResponseEntry_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListKeysResponseEntry_CreateTime})
-var sListKeysResponseEntry_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListKeysResponseEntry_UpdateTime})
-var s_ListKeysResponseEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListKeysResponseEntryList, Members: &m_ListKeysResponseEntryList, Type: smithy.ShapeTypeList, Ext: &e_ListKeysResponseEntryList})
-var s_ListKeysResponseEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListKeysResponseEntry, Members: &mListKeysResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListKeysResponseEntryList_member})
-var sListMapsResponseEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMapsResponseEntry, Members: &mListMapsResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &eListMapsResponseEntry})
-var sListMapsResponseEntry_MapName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListMapsResponseEntry_MapName})
-var sListMapsResponseEntry_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eListMapsResponseEntry_Description})
-var sListMapsResponseEntry_DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListMapsResponseEntry_DataSource})
-var sListMapsResponseEntry_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eListMapsResponseEntry_PricingPlan})
-var sListMapsResponseEntry_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListMapsResponseEntry_CreateTime})
-var sListMapsResponseEntry_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListMapsResponseEntry_UpdateTime})
-var s_ListMapsResponseEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListMapsResponseEntryList, Members: &m_ListMapsResponseEntryList, Type: smithy.ShapeTypeList, Ext: &e_ListMapsResponseEntryList})
-var s_ListMapsResponseEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListMapsResponseEntry, Members: &mListMapsResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListMapsResponseEntryList_member})
-var sListPlaceIndexesResponseEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlaceIndexesResponseEntry, Members: &mListPlaceIndexesResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &eListPlaceIndexesResponseEntry})
-var sListPlaceIndexesResponseEntry_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListPlaceIndexesResponseEntry_IndexName})
-var sListPlaceIndexesResponseEntry_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eListPlaceIndexesResponseEntry_Description})
-var sListPlaceIndexesResponseEntry_DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListPlaceIndexesResponseEntry_DataSource})
-var sListPlaceIndexesResponseEntry_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eListPlaceIndexesResponseEntry_PricingPlan})
-var sListPlaceIndexesResponseEntry_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListPlaceIndexesResponseEntry_CreateTime})
-var sListPlaceIndexesResponseEntry_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListPlaceIndexesResponseEntry_UpdateTime})
-var s_ListPlaceIndexesResponseEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListPlaceIndexesResponseEntryList, Members: &m_ListPlaceIndexesResponseEntryList, Type: smithy.ShapeTypeList, Ext: &e_ListPlaceIndexesResponseEntryList})
-var s_ListPlaceIndexesResponseEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListPlaceIndexesResponseEntry, Members: &mListPlaceIndexesResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListPlaceIndexesResponseEntryList_member})
-var sListRouteCalculatorsResponseEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRouteCalculatorsResponseEntry, Members: &mListRouteCalculatorsResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &eListRouteCalculatorsResponseEntry})
-var sListRouteCalculatorsResponseEntry_CalculatorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculatorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListRouteCalculatorsResponseEntry_CalculatorName})
-var sListRouteCalculatorsResponseEntry_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eListRouteCalculatorsResponseEntry_Description})
-var sListRouteCalculatorsResponseEntry_DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRouteCalculatorsResponseEntry_DataSource})
-var sListRouteCalculatorsResponseEntry_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eListRouteCalculatorsResponseEntry_PricingPlan})
-var sListRouteCalculatorsResponseEntry_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListRouteCalculatorsResponseEntry_CreateTime})
-var sListRouteCalculatorsResponseEntry_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListRouteCalculatorsResponseEntry_UpdateTime})
-var s_ListRouteCalculatorsResponseEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListRouteCalculatorsResponseEntryList, Members: &m_ListRouteCalculatorsResponseEntryList, Type: smithy.ShapeTypeList, Ext: &e_ListRouteCalculatorsResponseEntryList})
-var s_ListRouteCalculatorsResponseEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListRouteCalculatorsResponseEntry, Members: &mListRouteCalculatorsResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListRouteCalculatorsResponseEntryList_member})
-var sListTrackersResponseEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrackersResponseEntry, Members: &mListTrackersResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &eListTrackersResponseEntry})
-var sListTrackersResponseEntry_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListTrackersResponseEntry_TrackerName})
-var sListTrackersResponseEntry_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eListTrackersResponseEntry_Description})
-var sListTrackersResponseEntry_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eListTrackersResponseEntry_PricingPlan})
-var sListTrackersResponseEntry_PricingPlanDataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlanDataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListTrackersResponseEntry_PricingPlanDataSource})
-var sListTrackersResponseEntry_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListTrackersResponseEntry_CreateTime})
-var sListTrackersResponseEntry_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eListTrackersResponseEntry_UpdateTime})
-var s_ListTrackersResponseEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListTrackersResponseEntryList, Members: &m_ListTrackersResponseEntryList, Type: smithy.ShapeTypeList, Ext: &e_ListTrackersResponseEntryList})
-var s_ListTrackersResponseEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListTrackersResponseEntry, Members: &mListTrackersResponseEntry, Type: smithy.ShapeTypeStructure, Ext: &e_ListTrackersResponseEntryList_member})
-var sLteCellDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLteCellDetails, Members: &mLteCellDetails, Type: smithy.ShapeTypeStructure, Ext: &eLteCellDetails})
-var sLteCellDetails_CellId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellId", ID: &i_EutranCellId, Type: smithy.ShapeTypeInteger, Ext: &eLteCellDetails_CellId})
-var sLteCellDetails_Mcc = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mcc", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eLteCellDetails_Mcc})
-var sLteCellDetails_Mnc = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mnc", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eLteCellDetails_Mnc})
-var sLteCellDetails_LocalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocalId", ID: &iLteLocalId, Members: &mLteLocalId, Type: smithy.ShapeTypeStructure, Ext: &eLteCellDetails_LocalId})
-var sLteCellDetails_NetworkMeasurements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkMeasurements", ID: &i_LteNetworkMeasurementsList, Members: &m_LteNetworkMeasurementsList, Type: smithy.ShapeTypeList, Ext: &eLteCellDetails_NetworkMeasurements})
-var sLteCellDetails_TimingAdvance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimingAdvance", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eLteCellDetails_TimingAdvance})
-var sLteCellDetails_NrCapable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NrCapable", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eLteCellDetails_NrCapable})
-var sLteCellDetails_Rsrp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rsrp", ID: &i_Rsrp, Type: smithy.ShapeTypeInteger, Ext: &eLteCellDetails_Rsrp})
-var sLteCellDetails_Rsrq = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rsrq", ID: &i_Rsrq, Type: smithy.ShapeTypeFloat, Ext: &eLteCellDetails_Rsrq})
-var sLteCellDetails_Tac = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tac", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eLteCellDetails_Tac})
-var s_LteCellDetailsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LteCellDetailsList, Members: &m_LteCellDetailsList, Type: smithy.ShapeTypeList, Ext: &e_LteCellDetailsList})
-var s_LteCellDetailsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLteCellDetails, Members: &mLteCellDetails, Type: smithy.ShapeTypeStructure, Ext: &e_LteCellDetailsList_member})
-var sLteLocalId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLteLocalId, Members: &mLteLocalId, Type: smithy.ShapeTypeStructure, Ext: &eLteLocalId})
-var sLteLocalId_Earfcn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Earfcn", ID: &i_Earfcn, Type: smithy.ShapeTypeInteger, Ext: &eLteLocalId_Earfcn})
-var sLteLocalId_Pci = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pci", ID: &i_Pci, Type: smithy.ShapeTypeInteger, Ext: &eLteLocalId_Pci})
-var sLteNetworkMeasurements = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLteNetworkMeasurements, Members: &mLteNetworkMeasurements, Type: smithy.ShapeTypeStructure, Ext: &eLteNetworkMeasurements})
-var sLteNetworkMeasurements_Earfcn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Earfcn", ID: &i_Earfcn, Type: smithy.ShapeTypeInteger, Ext: &eLteNetworkMeasurements_Earfcn})
-var sLteNetworkMeasurements_CellId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CellId", ID: &i_EutranCellId, Type: smithy.ShapeTypeInteger, Ext: &eLteNetworkMeasurements_CellId})
-var sLteNetworkMeasurements_Pci = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pci", ID: &i_Pci, Type: smithy.ShapeTypeInteger, Ext: &eLteNetworkMeasurements_Pci})
-var sLteNetworkMeasurements_Rsrp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rsrp", ID: &i_Rsrp, Type: smithy.ShapeTypeInteger, Ext: &eLteNetworkMeasurements_Rsrp})
-var sLteNetworkMeasurements_Rsrq = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rsrq", ID: &i_Rsrq, Type: smithy.ShapeTypeFloat, Ext: &eLteNetworkMeasurements_Rsrq})
-var s_LteNetworkMeasurementsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LteNetworkMeasurementsList, Members: &m_LteNetworkMeasurementsList, Type: smithy.ShapeTypeList, Ext: &e_LteNetworkMeasurementsList})
-var s_LteNetworkMeasurementsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLteNetworkMeasurements, Members: &mLteNetworkMeasurements, Type: smithy.ShapeTypeStructure, Ext: &e_LteNetworkMeasurementsList_member})
-var sMapConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMapConfiguration, Members: &mMapConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMapConfiguration})
-var sMapConfiguration_Style = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Style", ID: &i_MapStyle, Type: smithy.ShapeTypeString, Ext: &eMapConfiguration_Style})
-var sMapConfiguration_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode3, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eMapConfiguration_PoliticalView})
-var sMapConfiguration_CustomLayers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomLayers", ID: &i_CustomLayerList, Members: &m_CustomLayerList, Type: smithy.ShapeTypeList, Ext: &eMapConfiguration_CustomLayers})
-var sMapConfigurationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMapConfigurationUpdate, Members: &mMapConfigurationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eMapConfigurationUpdate})
-var sMapConfigurationUpdate_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode3OrEmpty, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eMapConfigurationUpdate_PoliticalView})
-var sMapConfigurationUpdate_CustomLayers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomLayers", ID: &i_CustomLayerList, Members: &m_CustomLayerList, Type: smithy.ShapeTypeList, Ext: &eMapConfigurationUpdate_CustomLayers})
-var s_MapStyle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MapStyle, Type: smithy.ShapeTypeString, Ext: &e_MapStyle})
-var s_MultiLinearRings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MultiLinearRings, Members: &m_MultiLinearRings, Type: smithy.ShapeTypeList, Ext: &e_MultiLinearRings})
-var s_MultiLinearRings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LinearRings, Members: &m_LinearRings, Type: smithy.ShapeTypeList, Ext: &e_MultiLinearRings_member})
-var s_NearestDistance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NearestDistance, Type: smithy.ShapeTypeDouble, Ext: &e_NearestDistance})
-var s_OptimizationMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OptimizationMode, Type: smithy.ShapeTypeString, Ext: &e_OptimizationMode})
-var s_Pci = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Pci, Type: smithy.ShapeTypeInteger, Ext: &e_Pci})
-var sPlace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlace, Members: &mPlace, Type: smithy.ShapeTypeStructure, Ext: &ePlace})
-var sPlace_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &ePlace_Label})
-var sPlace_Geometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Geometry", ID: &iPlaceGeometry, Members: &mPlaceGeometry, Type: smithy.ShapeTypeStructure, Ext: &ePlace_Geometry})
-var sPlace_AddressNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressNumber", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &ePlace_AddressNumber})
-var sPlace_Street = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Street", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &ePlace_Street})
-var sPlace_Neighborhood = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Neighborhood", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &ePlace_Neighborhood})
-var sPlace_Municipality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Municipality", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &ePlace_Municipality})
-var sPlace_SubRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubRegion", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &ePlace_SubRegion})
-var sPlace_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &ePlace_Region})
-var sPlace_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &ePlace_Country})
-var sPlace_PostalCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalCode", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &ePlace_PostalCode})
-var sPlace_Interpolated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Interpolated", ID: &i_SensitiveBoolean, Traits: &t68, Type: smithy.ShapeTypeBoolean, Ext: &ePlace_Interpolated})
-var sPlace_TimeZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeZone", ID: &iTimeZone, Members: &mTimeZone, Type: smithy.ShapeTypeStructure, Ext: &ePlace_TimeZone})
-var sPlace_UnitType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnitType", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &ePlace_UnitType})
-var sPlace_UnitNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnitNumber", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &ePlace_UnitNumber})
-var sPlace_Categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Categories", ID: &i_PlaceCategoryList, Members: &m_PlaceCategoryList, Type: smithy.ShapeTypeList, Ext: &ePlace_Categories})
-var sPlace_SupplementalCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SupplementalCategories", ID: &i_PlaceSupplementalCategoryList, Members: &m_PlaceSupplementalCategoryList, Type: smithy.ShapeTypeList, Ext: &ePlace_SupplementalCategories})
-var sPlace_SubMunicipality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubMunicipality", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &ePlace_SubMunicipality})
-var s_PlaceCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaceCategory, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &e_PlaceCategory})
-var s_PlaceCategoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaceCategoryList, Members: &m_PlaceCategoryList, Type: smithy.ShapeTypeList, Ext: &e_PlaceCategoryList})
-var s_PlaceCategoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PlaceCategory, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &e_PlaceCategoryList_member})
-var sPlaceGeometry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlaceGeometry, Members: &mPlaceGeometry, Type: smithy.ShapeTypeStructure, Ext: &ePlaceGeometry})
-var sPlaceGeometry_Point = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Point", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &ePlaceGeometry_Point})
-var s_PlaceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaceId, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &e_PlaceId})
-var s_PlaceIndexSearchResultLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaceIndexSearchResultLimit, Type: smithy.ShapeTypeInteger, Ext: &e_PlaceIndexSearchResultLimit})
-var s_PlaceSupplementalCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaceSupplementalCategory, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &e_PlaceSupplementalCategory})
-var s_PlaceSupplementalCategoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaceSupplementalCategoryList, Members: &m_PlaceSupplementalCategoryList, Type: smithy.ShapeTypeList, Ext: &e_PlaceSupplementalCategoryList})
-var s_PlaceSupplementalCategoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PlaceSupplementalCategory, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &e_PlaceSupplementalCategoryList_member})
-var s_Position = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Position, Members: &m_Position, Traits: &t66, Type: smithy.ShapeTypeList, Ext: &e_Position})
-var s_Position_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &e_Position_member})
-var sPositionalAccuracy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPositionalAccuracy, Members: &mPositionalAccuracy, Type: smithy.ShapeTypeStructure, Ext: &ePositionalAccuracy})
-var sPositionalAccuracy_Horizontal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Horizontal", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &ePositionalAccuracy_Horizontal})
-var s_PositionFiltering = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PositionFiltering, Type: smithy.ShapeTypeString, Ext: &e_PositionFiltering})
-var s_PositionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PositionList, Members: &m_PositionList, Type: smithy.ShapeTypeList, Ext: &e_PositionList})
-var s_PositionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &e_PositionList_member})
-var s_PositionPropertyMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PositionPropertyMap, Members: &m_PositionPropertyMap, Traits: &t66, Type: smithy.ShapeTypeMap, Ext: &e_PositionPropertyMap})
-var s_PositionPropertyMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_PositionPropertyMap_key})
-var s_PositionPropertyMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_PositionPropertyMap_value})
-var s_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &e_PricingPlan})
-var s_PropertyMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PropertyMap, Members: &m_PropertyMap, Traits: &t66, Type: smithy.ShapeTypeMap, Ext: &e_PropertyMap})
-var s_PropertyMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_PropertyMap_key})
-var s_PropertyMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_PropertyMap_value})
-var s_RefererPattern = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RefererPattern, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &e_RefererPattern})
-var s_RefererPatternList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RefererPatternList, Members: &m_RefererPatternList, Type: smithy.ShapeTypeList, Ext: &e_RefererPatternList})
-var s_RefererPatternList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RefererPattern, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &e_RefererPatternList_member})
-var s_ResourceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &e_ResourceDescription})
-var s_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceName})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t71, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_RouteMatrix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RouteMatrix, Members: &m_RouteMatrix, Type: smithy.ShapeTypeList, Ext: &e_RouteMatrix})
-var s_RouteMatrix_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RouteMatrixRow, Members: &m_RouteMatrixRow, Type: smithy.ShapeTypeList, Ext: &e_RouteMatrix_member})
-var sRouteMatrixEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRouteMatrixEntry, Members: &mRouteMatrixEntry, Type: smithy.ShapeTypeStructure, Ext: &eRouteMatrixEntry})
-var sRouteMatrixEntry_Distance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Distance", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eRouteMatrixEntry_Distance})
-var sRouteMatrixEntry_DurationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationSeconds", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eRouteMatrixEntry_DurationSeconds})
-var sRouteMatrixEntry_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iRouteMatrixEntryError, Members: &mRouteMatrixEntryError, Type: smithy.ShapeTypeStructure, Ext: &eRouteMatrixEntry_Error})
-var sRouteMatrixEntryError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRouteMatrixEntryError, Members: &mRouteMatrixEntryError, Type: smithy.ShapeTypeStructure, Ext: &eRouteMatrixEntryError})
-var sRouteMatrixEntryError_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_RouteMatrixErrorCode, Type: smithy.ShapeTypeString, Ext: &eRouteMatrixEntryError_Code})
-var sRouteMatrixEntryError_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRouteMatrixEntryError_Message})
-var s_RouteMatrixErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RouteMatrixErrorCode, Type: smithy.ShapeTypeString, Ext: &e_RouteMatrixErrorCode})
-var s_RouteMatrixRow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RouteMatrixRow, Members: &m_RouteMatrixRow, Type: smithy.ShapeTypeList, Ext: &e_RouteMatrixRow})
-var s_RouteMatrixRow_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRouteMatrixEntry, Members: &mRouteMatrixEntry, Type: smithy.ShapeTypeStructure, Ext: &e_RouteMatrixRow_member})
-var s_Rsrp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Rsrp, Type: smithy.ShapeTypeInteger, Ext: &e_Rsrp})
-var s_Rsrq = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Rsrq, Type: smithy.ShapeTypeFloat, Ext: &e_Rsrq})
-var sSearchForPositionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchForPositionResult, Members: &mSearchForPositionResult, Type: smithy.ShapeTypeStructure, Ext: &eSearchForPositionResult})
-var sSearchForPositionResult_Place = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Place", ID: &iPlace, Members: &mPlace, Type: smithy.ShapeTypeStructure, Ext: &eSearchForPositionResult_Place})
-var sSearchForPositionResult_Distance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Distance", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eSearchForPositionResult_Distance})
-var sSearchForPositionResult_PlaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceId", ID: &i_PlaceId, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eSearchForPositionResult_PlaceId})
-var s_SearchForPositionResultList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchForPositionResultList, Members: &m_SearchForPositionResultList, Type: smithy.ShapeTypeList, Ext: &e_SearchForPositionResultList})
-var s_SearchForPositionResultList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchForPositionResult, Members: &mSearchForPositionResult, Type: smithy.ShapeTypeStructure, Ext: &e_SearchForPositionResultList_member})
-var sSearchForSuggestionsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchForSuggestionsResult, Members: &mSearchForSuggestionsResult, Type: smithy.ShapeTypeStructure, Ext: &eSearchForSuggestionsResult})
-var sSearchForSuggestionsResult_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eSearchForSuggestionsResult_Text})
-var sSearchForSuggestionsResult_PlaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceId", ID: &i_PlaceId, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eSearchForSuggestionsResult_PlaceId})
-var sSearchForSuggestionsResult_Categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Categories", ID: &i_PlaceCategoryList, Members: &m_PlaceCategoryList, Type: smithy.ShapeTypeList, Ext: &eSearchForSuggestionsResult_Categories})
-var sSearchForSuggestionsResult_SupplementalCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SupplementalCategories", ID: &i_PlaceSupplementalCategoryList, Members: &m_PlaceSupplementalCategoryList, Type: smithy.ShapeTypeList, Ext: &eSearchForSuggestionsResult_SupplementalCategories})
-var s_SearchForSuggestionsResultList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchForSuggestionsResultList, Members: &m_SearchForSuggestionsResultList, Type: smithy.ShapeTypeList, Ext: &e_SearchForSuggestionsResultList})
-var s_SearchForSuggestionsResultList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchForSuggestionsResult, Members: &mSearchForSuggestionsResult, Type: smithy.ShapeTypeStructure, Ext: &e_SearchForSuggestionsResultList_member})
-var sSearchForTextResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchForTextResult, Members: &mSearchForTextResult, Type: smithy.ShapeTypeStructure, Ext: &eSearchForTextResult})
-var sSearchForTextResult_Place = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Place", ID: &iPlace, Members: &mPlace, Type: smithy.ShapeTypeStructure, Ext: &eSearchForTextResult_Place})
-var sSearchForTextResult_Distance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Distance", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eSearchForTextResult_Distance})
-var sSearchForTextResult_Relevance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Relevance", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eSearchForTextResult_Relevance})
-var sSearchForTextResult_PlaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceId", ID: &i_PlaceId, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eSearchForTextResult_PlaceId})
-var s_SearchForTextResultList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchForTextResultList, Members: &m_SearchForTextResultList, Type: smithy.ShapeTypeList, Ext: &e_SearchForTextResultList})
-var s_SearchForTextResultList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchForTextResult, Members: &mSearchForTextResult, Type: smithy.ShapeTypeStructure, Ext: &e_SearchForTextResultList_member})
-var sSearchPlaceIndexForPositionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPlaceIndexForPositionSummary, Members: &mSearchPlaceIndexForPositionSummary, Type: smithy.ShapeTypeStructure, Ext: &eSearchPlaceIndexForPositionSummary})
-var sSearchPlaceIndexForPositionSummary_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForPositionSummary_Position})
-var sSearchPlaceIndexForPositionSummary_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_PlaceIndexSearchResultLimit, Type: smithy.ShapeTypeInteger, Ext: &eSearchPlaceIndexForPositionSummary_MaxResults})
-var sSearchPlaceIndexForPositionSummary_DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForPositionSummary_DataSource})
-var sSearchPlaceIndexForPositionSummary_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForPositionSummary_Language})
-var sSearchPlaceIndexForSuggestionsSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPlaceIndexForSuggestionsSummary, Members: &mSearchPlaceIndexForSuggestionsSummary, Type: smithy.ShapeTypeStructure, Ext: &eSearchPlaceIndexForSuggestionsSummary})
-var sSearchPlaceIndexForSuggestionsSummary_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForSuggestionsSummary_Text})
-var sSearchPlaceIndexForSuggestionsSummary_BiasPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BiasPosition", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForSuggestionsSummary_BiasPosition})
-var sSearchPlaceIndexForSuggestionsSummary_FilterBBox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterBBox", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForSuggestionsSummary_FilterBBox})
-var sSearchPlaceIndexForSuggestionsSummary_FilterCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterCountries", ID: &i_CountryCodeList, Members: &m_CountryCodeList, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForSuggestionsSummary_FilterCountries})
-var sSearchPlaceIndexForSuggestionsSummary_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchPlaceIndexForSuggestionsSummary_MaxResults})
-var sSearchPlaceIndexForSuggestionsSummary_DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForSuggestionsSummary_DataSource})
-var sSearchPlaceIndexForSuggestionsSummary_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForSuggestionsSummary_Language})
-var sSearchPlaceIndexForSuggestionsSummary_FilterCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterCategories", ID: &i_FilterPlaceCategoryList, Members: &m_FilterPlaceCategoryList, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForSuggestionsSummary_FilterCategories})
-var sSearchPlaceIndexForTextSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPlaceIndexForTextSummary, Members: &mSearchPlaceIndexForTextSummary, Type: smithy.ShapeTypeStructure, Ext: &eSearchPlaceIndexForTextSummary})
-var sSearchPlaceIndexForTextSummary_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForTextSummary_Text})
-var sSearchPlaceIndexForTextSummary_BiasPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BiasPosition", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForTextSummary_BiasPosition})
-var sSearchPlaceIndexForTextSummary_FilterBBox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterBBox", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForTextSummary_FilterBBox})
-var sSearchPlaceIndexForTextSummary_FilterCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterCountries", ID: &i_CountryCodeList, Members: &m_CountryCodeList, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForTextSummary_FilterCountries})
-var sSearchPlaceIndexForTextSummary_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_PlaceIndexSearchResultLimit, Type: smithy.ShapeTypeInteger, Ext: &eSearchPlaceIndexForTextSummary_MaxResults})
-var sSearchPlaceIndexForTextSummary_ResultBBox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultBBox", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForTextSummary_ResultBBox})
-var sSearchPlaceIndexForTextSummary_DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForTextSummary_DataSource})
-var sSearchPlaceIndexForTextSummary_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForTextSummary_Language})
-var sSearchPlaceIndexForTextSummary_FilterCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterCategories", ID: &i_FilterPlaceCategoryList, Members: &m_FilterPlaceCategoryList, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForTextSummary_FilterCategories})
-var s_SensitiveBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveBoolean, Traits: &t66, Type: smithy.ShapeTypeBoolean, Ext: &e_SensitiveBoolean})
-var s_SensitiveDouble = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveDouble, Traits: &t66, Type: smithy.ShapeTypeDouble, Ext: &e_SensitiveDouble})
-var s_SensitiveInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveInteger, Traits: &t66, Type: smithy.ShapeTypeInteger, Ext: &e_SensitiveInteger})
-var s_SensitiveString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveString, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &e_SensitiveString})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t72, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var s_Sha1CertificateFingerprint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Sha1CertificateFingerprint, Type: smithy.ShapeTypeString, Ext: &e_Sha1CertificateFingerprint})
-var s_SpeedUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpeedUnit, Type: smithy.ShapeTypeString, Ext: &e_SpeedUnit})
-var s_Status = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &e_Status})
-var sStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStep, Members: &mStep, Type: smithy.ShapeTypeStructure, Ext: &eStep})
-var sStep_StartPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartPosition", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eStep_StartPosition})
-var sStep_EndPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndPosition", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eStep_EndPosition})
-var sStep_Distance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Distance", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eStep_Distance})
-var sStep_DurationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationSeconds", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eStep_DurationSeconds})
-var sStep_GeometryOffset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeometryOffset", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eStep_GeometryOffset})
-var s_StepList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StepList, Members: &m_StepList, Type: smithy.ShapeTypeList, Ext: &e_StepList})
-var s_StepList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStep, Members: &mStep, Type: smithy.ShapeTypeStructure, Ext: &e_StepList_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t73, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Traits: &t74, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTimeZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeZone, Members: &mTimeZone, Type: smithy.ShapeTypeStructure, Ext: &eTimeZone})
-var sTimeZone_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eTimeZone_Name})
-var sTimeZone_Offset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Offset", ID: &i_SensitiveInteger, Traits: &t68, Type: smithy.ShapeTypeInteger, Ext: &eTimeZone_Offset})
-var s_Token = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &e_Token})
-var sTrackingFilterGeometry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrackingFilterGeometry, Members: &mTrackingFilterGeometry, Type: smithy.ShapeTypeStructure, Ext: &eTrackingFilterGeometry})
-var sTrackingFilterGeometry_Polygon = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Polygon", ID: &i_LinearRings, Members: &m_LinearRings, Type: smithy.ShapeTypeList, Ext: &eTrackingFilterGeometry_Polygon})
-var s_TravelMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TravelMode, Type: smithy.ShapeTypeString, Ext: &e_TravelMode})
-var sTruckDimensions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTruckDimensions, Members: &mTruckDimensions, Type: smithy.ShapeTypeStructure, Ext: &eTruckDimensions})
-var sTruckDimensions_Length = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Length", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eTruckDimensions_Length})
-var sTruckDimensions_Height = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Height", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eTruckDimensions_Height})
-var sTruckDimensions_Width = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Width", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eTruckDimensions_Width})
-var sTruckDimensions_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &i_DimensionUnit, Type: smithy.ShapeTypeString, Ext: &eTruckDimensions_Unit})
-var sTruckWeight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTruckWeight, Members: &mTruckWeight, Type: smithy.ShapeTypeStructure, Ext: &eTruckWeight})
-var sTruckWeight_Total = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Total", ID: &i_SensitiveDouble, Traits: &t68, Type: smithy.ShapeTypeDouble, Ext: &eTruckWeight_Total})
-var sTruckWeight_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &i_VehicleWeightUnit, Type: smithy.ShapeTypeString, Ext: &eTruckWeight_Unit})
-var s_Uuid = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &e_Uuid})
-var sValidateAddressActionOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidateAddressActionOptions, Members: &mValidateAddressActionOptions, Type: smithy.ShapeTypeStructure, Ext: &eValidateAddressActionOptions})
-var sValidateAddressActionOptions_AdditionalFeatures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalFeatures", ID: &i_ValidateAddressAdditionalFeatureList, Members: &m_ValidateAddressAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &eValidateAddressActionOptions_AdditionalFeatures})
-var s_ValidateAddressAdditionalFeature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidateAddressAdditionalFeature, Type: smithy.ShapeTypeString, Ext: &e_ValidateAddressAdditionalFeature})
-var s_ValidateAddressAdditionalFeatureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidateAddressAdditionalFeatureList, Members: &m_ValidateAddressAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &e_ValidateAddressAdditionalFeatureList})
-var s_ValidateAddressAdditionalFeatureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ValidateAddressAdditionalFeature, Type: smithy.ShapeTypeString, Ext: &e_ValidateAddressAdditionalFeatureList_member})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t75, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &i_ValidationExceptionReason, Traits: &t76, Type: smithy.ShapeTypeString, Ext: &eValidationException_Reason})
-var sValidationException_FieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Traits: &t77, Type: smithy.ShapeTypeList, Ext: &eValidationException_FieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Traits: &t78, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Name})
-var sValidationExceptionField_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var s_ValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionReason})
-var s_VehicleWeightUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VehicleWeightUnit, Type: smithy.ShapeTypeString, Ext: &e_VehicleWeightUnit})
-var s_WaypointPositionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WaypointPositionList, Members: &m_WaypointPositionList, Type: smithy.ShapeTypeList, Ext: &e_WaypointPositionList})
-var s_WaypointPositionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &e_WaypointPositionList_member})
-var sWiFiAccessPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWiFiAccessPoint, Members: &mWiFiAccessPoint, Type: smithy.ShapeTypeStructure, Ext: &eWiFiAccessPoint})
-var sWiFiAccessPoint_MacAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MacAddress", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eWiFiAccessPoint_MacAddress})
-var sWiFiAccessPoint_Rss = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rss", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eWiFiAccessPoint_Rss})
-var s_WiFiAccessPointList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WiFiAccessPointList, Members: &m_WiFiAccessPointList, Type: smithy.ShapeTypeList, Ext: &e_WiFiAccessPointList})
-var s_WiFiAccessPointList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWiFiAccessPoint, Members: &mWiFiAccessPoint, Type: smithy.ShapeTypeStructure, Ext: &e_WiFiAccessPointList_member})
-var sAssociateTrackerConsumerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateTrackerConsumerRequest, Members: &mAssociateTrackerConsumerRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateTrackerConsumerRequest})
-var sAssociateTrackerConsumerRequest_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eAssociateTrackerConsumerRequest_TrackerName})
-var sAssociateTrackerConsumerRequest_ConsumerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsumerArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAssociateTrackerConsumerRequest_ConsumerArn})
-var sAssociateTrackerConsumerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateTrackerConsumerResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateTrackerConsumerResponse})
-var sBatchDeleteDevicePositionHistoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteDevicePositionHistoryRequest, Members: &mBatchDeleteDevicePositionHistoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteDevicePositionHistoryRequest})
-var sBatchDeleteDevicePositionHistoryRequest_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteDevicePositionHistoryRequest_TrackerName})
-var sBatchDeleteDevicePositionHistoryRequest_DeviceIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceIds", ID: &i_DeviceIdsList, Members: &m_DeviceIdsList, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteDevicePositionHistoryRequest_DeviceIds})
-var sBatchDeleteDevicePositionHistoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteDevicePositionHistoryResponse, Members: &mBatchDeleteDevicePositionHistoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteDevicePositionHistoryResponse})
-var sBatchDeleteDevicePositionHistoryResponse_Errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Errors", ID: &i_BatchDeleteDevicePositionHistoryErrorList, Members: &m_BatchDeleteDevicePositionHistoryErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteDevicePositionHistoryResponse_Errors})
-var sBatchDeleteGeofenceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteGeofenceRequest, Members: &mBatchDeleteGeofenceRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteGeofenceRequest})
-var sBatchDeleteGeofenceRequest_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteGeofenceRequest_CollectionName})
-var sBatchDeleteGeofenceRequest_GeofenceIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceIds", ID: &i_IdList, Members: &m_IdList, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteGeofenceRequest_GeofenceIds})
-var sBatchDeleteGeofenceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteGeofenceResponse, Members: &mBatchDeleteGeofenceResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteGeofenceResponse})
-var sBatchDeleteGeofenceResponse_Errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Errors", ID: &i_BatchDeleteGeofenceErrorList, Members: &m_BatchDeleteGeofenceErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteGeofenceResponse_Errors})
-var sBatchEvaluateGeofencesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchEvaluateGeofencesRequest, Members: &mBatchEvaluateGeofencesRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchEvaluateGeofencesRequest})
-var sBatchEvaluateGeofencesRequest_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eBatchEvaluateGeofencesRequest_CollectionName})
-var sBatchEvaluateGeofencesRequest_DevicePositionUpdates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DevicePositionUpdates", ID: &i_DevicePositionUpdateList, Members: &m_DevicePositionUpdateList, Type: smithy.ShapeTypeList, Ext: &eBatchEvaluateGeofencesRequest_DevicePositionUpdates})
-var sBatchEvaluateGeofencesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchEvaluateGeofencesResponse, Members: &mBatchEvaluateGeofencesResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchEvaluateGeofencesResponse})
-var sBatchEvaluateGeofencesResponse_Errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Errors", ID: &i_BatchEvaluateGeofencesErrorList, Members: &m_BatchEvaluateGeofencesErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchEvaluateGeofencesResponse_Errors})
-var sBatchGetDevicePositionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetDevicePositionRequest, Members: &mBatchGetDevicePositionRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetDevicePositionRequest})
-var sBatchGetDevicePositionRequest_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eBatchGetDevicePositionRequest_TrackerName})
-var sBatchGetDevicePositionRequest_DeviceIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceIds", ID: &i_IdList, Members: &m_IdList, Type: smithy.ShapeTypeList, Ext: &eBatchGetDevicePositionRequest_DeviceIds})
-var sBatchGetDevicePositionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetDevicePositionResponse, Members: &mBatchGetDevicePositionResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetDevicePositionResponse})
-var sBatchGetDevicePositionResponse_Errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Errors", ID: &i_BatchGetDevicePositionErrorList, Members: &m_BatchGetDevicePositionErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchGetDevicePositionResponse_Errors})
-var sBatchGetDevicePositionResponse_DevicePositions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DevicePositions", ID: &i_DevicePositionList, Members: &m_DevicePositionList, Type: smithy.ShapeTypeList, Ext: &eBatchGetDevicePositionResponse_DevicePositions})
-var sBatchPutGeofenceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchPutGeofenceRequest, Members: &mBatchPutGeofenceRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchPutGeofenceRequest})
-var sBatchPutGeofenceRequest_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eBatchPutGeofenceRequest_CollectionName})
-var sBatchPutGeofenceRequest_Entries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Entries", ID: &i_BatchPutGeofenceRequestEntryList, Members: &m_BatchPutGeofenceRequestEntryList, Type: smithy.ShapeTypeList, Ext: &eBatchPutGeofenceRequest_Entries})
-var sBatchPutGeofenceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchPutGeofenceResponse, Members: &mBatchPutGeofenceResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchPutGeofenceResponse})
-var sBatchPutGeofenceResponse_Successes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Successes", ID: &i_BatchPutGeofenceSuccessList, Members: &m_BatchPutGeofenceSuccessList, Type: smithy.ShapeTypeList, Ext: &eBatchPutGeofenceResponse_Successes})
-var sBatchPutGeofenceResponse_Errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Errors", ID: &i_BatchPutGeofenceErrorList, Members: &m_BatchPutGeofenceErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchPutGeofenceResponse_Errors})
-var sBatchUpdateDevicePositionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateDevicePositionRequest, Members: &mBatchUpdateDevicePositionRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdateDevicePositionRequest})
-var sBatchUpdateDevicePositionRequest_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eBatchUpdateDevicePositionRequest_TrackerName})
-var sBatchUpdateDevicePositionRequest_Updates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Updates", ID: &i_DevicePositionUpdateList, Members: &m_DevicePositionUpdateList, Type: smithy.ShapeTypeList, Ext: &eBatchUpdateDevicePositionRequest_Updates})
-var sBatchUpdateDevicePositionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateDevicePositionResponse, Members: &mBatchUpdateDevicePositionResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdateDevicePositionResponse})
-var sBatchUpdateDevicePositionResponse_Errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Errors", ID: &i_BatchUpdateDevicePositionErrorList, Members: &m_BatchUpdateDevicePositionErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchUpdateDevicePositionResponse_Errors})
-var sCalculateRouteRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculateRouteRequest, Members: &mCalculateRouteRequest, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteRequest})
-var sCalculateRouteRequest_CalculatorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculatorName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eCalculateRouteRequest_CalculatorName})
-var sCalculateRouteRequest_DeparturePosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeparturePosition", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eCalculateRouteRequest_DeparturePosition})
-var sCalculateRouteRequest_DestinationPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationPosition", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eCalculateRouteRequest_DestinationPosition})
-var sCalculateRouteRequest_WaypointPositions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WaypointPositions", ID: &i_WaypointPositionList, Members: &m_WaypointPositionList, Type: smithy.ShapeTypeList, Ext: &eCalculateRouteRequest_WaypointPositions})
-var sCalculateRouteRequest_TravelMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TravelMode", ID: &i_TravelMode, Type: smithy.ShapeTypeString, Ext: &eCalculateRouteRequest_TravelMode})
-var sCalculateRouteRequest_DepartureTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DepartureTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eCalculateRouteRequest_DepartureTime})
-var sCalculateRouteRequest_DepartNow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DepartNow", ID: &i_SensitiveBoolean, Traits: &t68, Type: smithy.ShapeTypeBoolean, Ext: &eCalculateRouteRequest_DepartNow})
-var sCalculateRouteRequest_DistanceUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DistanceUnit", ID: &i_DistanceUnit, Type: smithy.ShapeTypeString, Ext: &eCalculateRouteRequest_DistanceUnit})
-var sCalculateRouteRequest_IncludeLegGeometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeLegGeometry", ID: &i_SensitiveBoolean, Traits: &t68, Type: smithy.ShapeTypeBoolean, Ext: &eCalculateRouteRequest_IncludeLegGeometry})
-var sCalculateRouteRequest_CarModeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CarModeOptions", ID: &iCalculateRouteCarModeOptions, Members: &mCalculateRouteCarModeOptions, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteRequest_CarModeOptions})
-var sCalculateRouteRequest_TruckModeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TruckModeOptions", ID: &iCalculateRouteTruckModeOptions, Members: &mCalculateRouteTruckModeOptions, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteRequest_TruckModeOptions})
-var sCalculateRouteRequest_ArrivalTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArrivalTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eCalculateRouteRequest_ArrivalTime})
-var sCalculateRouteRequest_OptimizeFor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OptimizeFor", ID: &i_OptimizationMode, Type: smithy.ShapeTypeString, Ext: &eCalculateRouteRequest_OptimizeFor})
-var sCalculateRouteRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eCalculateRouteRequest_Key})
-var sCalculateRouteMatrixRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculateRouteMatrixRequest, Members: &mCalculateRouteMatrixRequest, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteMatrixRequest})
-var sCalculateRouteMatrixRequest_CalculatorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculatorName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eCalculateRouteMatrixRequest_CalculatorName})
-var sCalculateRouteMatrixRequest_DeparturePositions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeparturePositions", ID: &i_PositionList, Members: &m_PositionList, Type: smithy.ShapeTypeList, Ext: &eCalculateRouteMatrixRequest_DeparturePositions})
-var sCalculateRouteMatrixRequest_DestinationPositions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationPositions", ID: &i_PositionList, Members: &m_PositionList, Type: smithy.ShapeTypeList, Ext: &eCalculateRouteMatrixRequest_DestinationPositions})
-var sCalculateRouteMatrixRequest_TravelMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TravelMode", ID: &i_TravelMode, Type: smithy.ShapeTypeString, Ext: &eCalculateRouteMatrixRequest_TravelMode})
-var sCalculateRouteMatrixRequest_DepartureTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DepartureTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eCalculateRouteMatrixRequest_DepartureTime})
-var sCalculateRouteMatrixRequest_DepartNow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DepartNow", ID: &i_SensitiveBoolean, Traits: &t68, Type: smithy.ShapeTypeBoolean, Ext: &eCalculateRouteMatrixRequest_DepartNow})
-var sCalculateRouteMatrixRequest_DistanceUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DistanceUnit", ID: &i_DistanceUnit, Type: smithy.ShapeTypeString, Ext: &eCalculateRouteMatrixRequest_DistanceUnit})
-var sCalculateRouteMatrixRequest_CarModeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CarModeOptions", ID: &iCalculateRouteCarModeOptions, Members: &mCalculateRouteCarModeOptions, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteMatrixRequest_CarModeOptions})
-var sCalculateRouteMatrixRequest_TruckModeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TruckModeOptions", ID: &iCalculateRouteTruckModeOptions, Members: &mCalculateRouteTruckModeOptions, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteMatrixRequest_TruckModeOptions})
-var sCalculateRouteMatrixRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eCalculateRouteMatrixRequest_Key})
-var sCalculateRouteMatrixResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculateRouteMatrixResponse, Members: &mCalculateRouteMatrixResponse, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteMatrixResponse})
-var sCalculateRouteMatrixResponse_RouteMatrix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteMatrix", ID: &i_RouteMatrix, Members: &m_RouteMatrix, Type: smithy.ShapeTypeList, Ext: &eCalculateRouteMatrixResponse_RouteMatrix})
-var sCalculateRouteMatrixResponse_SnappedDeparturePositions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnappedDeparturePositions", ID: &i_PositionList, Members: &m_PositionList, Type: smithy.ShapeTypeList, Ext: &eCalculateRouteMatrixResponse_SnappedDeparturePositions})
-var sCalculateRouteMatrixResponse_SnappedDestinationPositions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnappedDestinationPositions", ID: &i_PositionList, Members: &m_PositionList, Type: smithy.ShapeTypeList, Ext: &eCalculateRouteMatrixResponse_SnappedDestinationPositions})
-var sCalculateRouteMatrixResponse_Summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Summary", ID: &iCalculateRouteMatrixSummary, Members: &mCalculateRouteMatrixSummary, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteMatrixResponse_Summary})
-var sCalculateRouteResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCalculateRouteResponse, Members: &mCalculateRouteResponse, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteResponse})
-var sCalculateRouteResponse_Legs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Legs", ID: &i_LegList, Members: &m_LegList, Type: smithy.ShapeTypeList, Ext: &eCalculateRouteResponse_Legs})
-var sCalculateRouteResponse_Summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Summary", ID: &iCalculateRouteSummary, Members: &mCalculateRouteSummary, Type: smithy.ShapeTypeStructure, Ext: &eCalculateRouteResponse_Summary})
-var sCancelJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelJobRequest, Members: &mCancelJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelJobRequest})
-var sCancelJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eCancelJobRequest_JobId})
-var sCancelJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelJobResponse, Members: &mCancelJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelJobResponse})
-var sCancelJobResponse_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobArn", ID: &i_GeoArn, Type: smithy.ShapeTypeString, Ext: &eCancelJobResponse_JobArn})
-var sCancelJobResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eCancelJobResponse_JobId})
-var sCancelJobResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_JobStatus, Type: smithy.ShapeTypeString, Ext: &eCancelJobResponse_Status})
-var sCreateGeofenceCollectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGeofenceCollectionRequest, Members: &mCreateGeofenceCollectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateGeofenceCollectionRequest})
-var sCreateGeofenceCollectionRequest_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateGeofenceCollectionRequest_CollectionName})
-var sCreateGeofenceCollectionRequest_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eCreateGeofenceCollectionRequest_PricingPlan})
-var sCreateGeofenceCollectionRequest_PricingPlanDataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlanDataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateGeofenceCollectionRequest_PricingPlanDataSource})
-var sCreateGeofenceCollectionRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateGeofenceCollectionRequest_Description})
-var sCreateGeofenceCollectionRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateGeofenceCollectionRequest_Tags})
-var sCreateGeofenceCollectionRequest_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateGeofenceCollectionRequest_KmsKeyId})
-var sCreateGeofenceCollectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGeofenceCollectionResponse, Members: &mCreateGeofenceCollectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateGeofenceCollectionResponse})
-var sCreateGeofenceCollectionResponse_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateGeofenceCollectionResponse_CollectionName})
-var sCreateGeofenceCollectionResponse_CollectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateGeofenceCollectionResponse_CollectionArn})
-var sCreateGeofenceCollectionResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateGeofenceCollectionResponse_CreateTime})
-var sCreateKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateKeyRequest, Members: &mCreateKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateKeyRequest})
-var sCreateKeyRequest_KeyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateKeyRequest_KeyName})
-var sCreateKeyRequest_Restrictions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Restrictions", ID: &iApiKeyRestrictions, Members: &mApiKeyRestrictions, Type: smithy.ShapeTypeStructure, Ext: &eCreateKeyRequest_Restrictions})
-var sCreateKeyRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateKeyRequest_Description})
-var sCreateKeyRequest_ExpireTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpireTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateKeyRequest_ExpireTime})
-var sCreateKeyRequest_NoExpiry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NoExpiry", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateKeyRequest_NoExpiry})
-var sCreateKeyRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateKeyRequest_Tags})
-var sCreateKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateKeyResponse, Members: &mCreateKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateKeyResponse})
-var sCreateKeyResponse_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eCreateKeyResponse_Key})
-var sCreateKeyResponse_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateKeyResponse_KeyArn})
-var sCreateKeyResponse_KeyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateKeyResponse_KeyName})
-var sCreateKeyResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateKeyResponse_CreateTime})
-var sCreateMapRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMapRequest, Members: &mCreateMapRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateMapRequest})
-var sCreateMapRequest_MapName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateMapRequest_MapName})
-var sCreateMapRequest_Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configuration", ID: &iMapConfiguration, Members: &mMapConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateMapRequest_Configuration})
-var sCreateMapRequest_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eCreateMapRequest_PricingPlan})
-var sCreateMapRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateMapRequest_Description})
-var sCreateMapRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateMapRequest_Tags})
-var sCreateMapResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMapResponse, Members: &mCreateMapResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateMapResponse})
-var sCreateMapResponse_MapName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateMapResponse_MapName})
-var sCreateMapResponse_MapArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapArn", ID: &i_GeoArn, Type: smithy.ShapeTypeString, Ext: &eCreateMapResponse_MapArn})
-var sCreateMapResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateMapResponse_CreateTime})
-var sCreatePlaceIndexRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePlaceIndexRequest, Members: &mCreatePlaceIndexRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePlaceIndexRequest})
-var sCreatePlaceIndexRequest_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreatePlaceIndexRequest_IndexName})
-var sCreatePlaceIndexRequest_DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreatePlaceIndexRequest_DataSource})
-var sCreatePlaceIndexRequest_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eCreatePlaceIndexRequest_PricingPlan})
-var sCreatePlaceIndexRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreatePlaceIndexRequest_Description})
-var sCreatePlaceIndexRequest_DataSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceConfiguration", ID: &iDataSourceConfiguration, Members: &mDataSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreatePlaceIndexRequest_DataSourceConfiguration})
-var sCreatePlaceIndexRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreatePlaceIndexRequest_Tags})
-var sCreatePlaceIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePlaceIndexResponse, Members: &mCreatePlaceIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePlaceIndexResponse})
-var sCreatePlaceIndexResponse_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreatePlaceIndexResponse_IndexName})
-var sCreatePlaceIndexResponse_IndexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexArn", ID: &i_GeoArn, Type: smithy.ShapeTypeString, Ext: &eCreatePlaceIndexResponse_IndexArn})
-var sCreatePlaceIndexResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eCreatePlaceIndexResponse_CreateTime})
-var sCreateRouteCalculatorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRouteCalculatorRequest, Members: &mCreateRouteCalculatorRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRouteCalculatorRequest})
-var sCreateRouteCalculatorRequest_CalculatorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculatorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateRouteCalculatorRequest_CalculatorName})
-var sCreateRouteCalculatorRequest_DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateRouteCalculatorRequest_DataSource})
-var sCreateRouteCalculatorRequest_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eCreateRouteCalculatorRequest_PricingPlan})
-var sCreateRouteCalculatorRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateRouteCalculatorRequest_Description})
-var sCreateRouteCalculatorRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateRouteCalculatorRequest_Tags})
-var sCreateRouteCalculatorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRouteCalculatorResponse, Members: &mCreateRouteCalculatorResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRouteCalculatorResponse})
-var sCreateRouteCalculatorResponse_CalculatorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculatorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateRouteCalculatorResponse_CalculatorName})
-var sCreateRouteCalculatorResponse_CalculatorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculatorArn", ID: &i_GeoArn, Type: smithy.ShapeTypeString, Ext: &eCreateRouteCalculatorResponse_CalculatorArn})
-var sCreateRouteCalculatorResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateRouteCalculatorResponse_CreateTime})
-var sCreateTrackerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrackerRequest, Members: &mCreateTrackerRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateTrackerRequest})
-var sCreateTrackerRequest_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateTrackerRequest_TrackerName})
-var sCreateTrackerRequest_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eCreateTrackerRequest_PricingPlan})
-var sCreateTrackerRequest_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateTrackerRequest_KmsKeyId})
-var sCreateTrackerRequest_PricingPlanDataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlanDataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateTrackerRequest_PricingPlanDataSource})
-var sCreateTrackerRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eCreateTrackerRequest_Description})
-var sCreateTrackerRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateTrackerRequest_Tags})
-var sCreateTrackerRequest_PositionFiltering = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PositionFiltering", ID: &i_PositionFiltering, Type: smithy.ShapeTypeString, Ext: &eCreateTrackerRequest_PositionFiltering})
-var sCreateTrackerRequest_EventBridgeEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventBridgeEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTrackerRequest_EventBridgeEnabled})
-var sCreateTrackerRequest_KmsKeyEnableGeospatialQueries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyEnableGeospatialQueries", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTrackerRequest_KmsKeyEnableGeospatialQueries})
-var sCreateTrackerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrackerResponse, Members: &mCreateTrackerResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateTrackerResponse})
-var sCreateTrackerResponse_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateTrackerResponse_TrackerName})
-var sCreateTrackerResponse_TrackerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateTrackerResponse_TrackerArn})
-var sCreateTrackerResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateTrackerResponse_CreateTime})
-var sDeleteGeofenceCollectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGeofenceCollectionRequest, Members: &mDeleteGeofenceCollectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteGeofenceCollectionRequest})
-var sDeleteGeofenceCollectionRequest_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eDeleteGeofenceCollectionRequest_CollectionName})
-var sDeleteGeofenceCollectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGeofenceCollectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteGeofenceCollectionResponse})
-var sDeleteKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteKeyRequest, Members: &mDeleteKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteKeyRequest})
-var sDeleteKeyRequest_KeyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eDeleteKeyRequest_KeyName})
-var sDeleteKeyRequest_ForceDelete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceDelete", ID: &pBoolean, Traits: &t81, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteKeyRequest_ForceDelete})
-var sDeleteKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteKeyResponse})
-var sDeleteMapRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMapRequest, Members: &mDeleteMapRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMapRequest})
-var sDeleteMapRequest_MapName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eDeleteMapRequest_MapName})
-var sDeleteMapResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMapResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMapResponse})
-var sDeletePlaceIndexRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePlaceIndexRequest, Members: &mDeletePlaceIndexRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePlaceIndexRequest})
-var sDeletePlaceIndexRequest_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eDeletePlaceIndexRequest_IndexName})
-var sDeletePlaceIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePlaceIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeletePlaceIndexResponse})
-var sDeleteRouteCalculatorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRouteCalculatorRequest, Members: &mDeleteRouteCalculatorRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRouteCalculatorRequest})
-var sDeleteRouteCalculatorRequest_CalculatorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculatorName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eDeleteRouteCalculatorRequest_CalculatorName})
-var sDeleteRouteCalculatorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRouteCalculatorResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRouteCalculatorResponse})
-var sDeleteTrackerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTrackerRequest, Members: &mDeleteTrackerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTrackerRequest})
-var sDeleteTrackerRequest_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eDeleteTrackerRequest_TrackerName})
-var sDeleteTrackerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTrackerResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTrackerResponse})
-var sDescribeGeofenceCollectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeGeofenceCollectionRequest, Members: &mDescribeGeofenceCollectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeGeofenceCollectionRequest})
-var sDescribeGeofenceCollectionRequest_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eDescribeGeofenceCollectionRequest_CollectionName})
-var sDescribeGeofenceCollectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeGeofenceCollectionResponse, Members: &mDescribeGeofenceCollectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeGeofenceCollectionResponse})
-var sDescribeGeofenceCollectionResponse_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDescribeGeofenceCollectionResponse_CollectionName})
-var sDescribeGeofenceCollectionResponse_CollectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeGeofenceCollectionResponse_CollectionArn})
-var sDescribeGeofenceCollectionResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eDescribeGeofenceCollectionResponse_Description})
-var sDescribeGeofenceCollectionResponse_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eDescribeGeofenceCollectionResponse_PricingPlan})
-var sDescribeGeofenceCollectionResponse_PricingPlanDataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlanDataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDescribeGeofenceCollectionResponse_PricingPlanDataSource})
-var sDescribeGeofenceCollectionResponse_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eDescribeGeofenceCollectionResponse_KmsKeyId})
-var sDescribeGeofenceCollectionResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eDescribeGeofenceCollectionResponse_Tags})
-var sDescribeGeofenceCollectionResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeGeofenceCollectionResponse_CreateTime})
-var sDescribeGeofenceCollectionResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeGeofenceCollectionResponse_UpdateTime})
-var sDescribeGeofenceCollectionResponse_GeofenceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDescribeGeofenceCollectionResponse_GeofenceCount})
-var sDescribeKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeKeyRequest, Members: &mDescribeKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeKeyRequest})
-var sDescribeKeyRequest_KeyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eDescribeKeyRequest_KeyName})
-var sDescribeKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeKeyResponse, Members: &mDescribeKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeKeyResponse})
-var sDescribeKeyResponse_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eDescribeKeyResponse_Key})
-var sDescribeKeyResponse_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeKeyResponse_KeyArn})
-var sDescribeKeyResponse_KeyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDescribeKeyResponse_KeyName})
-var sDescribeKeyResponse_Restrictions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Restrictions", ID: &iApiKeyRestrictions, Members: &mApiKeyRestrictions, Type: smithy.ShapeTypeStructure, Ext: &eDescribeKeyResponse_Restrictions})
-var sDescribeKeyResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeKeyResponse_CreateTime})
-var sDescribeKeyResponse_ExpireTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpireTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeKeyResponse_ExpireTime})
-var sDescribeKeyResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeKeyResponse_UpdateTime})
-var sDescribeKeyResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eDescribeKeyResponse_Description})
-var sDescribeKeyResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eDescribeKeyResponse_Tags})
-var sDescribeMapRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMapRequest, Members: &mDescribeMapRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMapRequest})
-var sDescribeMapRequest_MapName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eDescribeMapRequest_MapName})
-var sDescribeMapResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMapResponse, Members: &mDescribeMapResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMapResponse})
-var sDescribeMapResponse_MapName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDescribeMapResponse_MapName})
-var sDescribeMapResponse_MapArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapArn", ID: &i_GeoArn, Type: smithy.ShapeTypeString, Ext: &eDescribeMapResponse_MapArn})
-var sDescribeMapResponse_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eDescribeMapResponse_PricingPlan})
-var sDescribeMapResponse_DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDescribeMapResponse_DataSource})
-var sDescribeMapResponse_Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configuration", ID: &iMapConfiguration, Members: &mMapConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMapResponse_Configuration})
-var sDescribeMapResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eDescribeMapResponse_Description})
-var sDescribeMapResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eDescribeMapResponse_Tags})
-var sDescribeMapResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeMapResponse_CreateTime})
-var sDescribeMapResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeMapResponse_UpdateTime})
-var sDescribePlaceIndexRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePlaceIndexRequest, Members: &mDescribePlaceIndexRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribePlaceIndexRequest})
-var sDescribePlaceIndexRequest_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eDescribePlaceIndexRequest_IndexName})
-var sDescribePlaceIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePlaceIndexResponse, Members: &mDescribePlaceIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribePlaceIndexResponse})
-var sDescribePlaceIndexResponse_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDescribePlaceIndexResponse_IndexName})
-var sDescribePlaceIndexResponse_IndexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexArn", ID: &i_GeoArn, Type: smithy.ShapeTypeString, Ext: &eDescribePlaceIndexResponse_IndexArn})
-var sDescribePlaceIndexResponse_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eDescribePlaceIndexResponse_PricingPlan})
-var sDescribePlaceIndexResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eDescribePlaceIndexResponse_Description})
-var sDescribePlaceIndexResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribePlaceIndexResponse_CreateTime})
-var sDescribePlaceIndexResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribePlaceIndexResponse_UpdateTime})
-var sDescribePlaceIndexResponse_DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDescribePlaceIndexResponse_DataSource})
-var sDescribePlaceIndexResponse_DataSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceConfiguration", ID: &iDataSourceConfiguration, Members: &mDataSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribePlaceIndexResponse_DataSourceConfiguration})
-var sDescribePlaceIndexResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eDescribePlaceIndexResponse_Tags})
-var sDescribeRouteCalculatorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRouteCalculatorRequest, Members: &mDescribeRouteCalculatorRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRouteCalculatorRequest})
-var sDescribeRouteCalculatorRequest_CalculatorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculatorName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eDescribeRouteCalculatorRequest_CalculatorName})
-var sDescribeRouteCalculatorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRouteCalculatorResponse, Members: &mDescribeRouteCalculatorResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRouteCalculatorResponse})
-var sDescribeRouteCalculatorResponse_CalculatorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculatorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDescribeRouteCalculatorResponse_CalculatorName})
-var sDescribeRouteCalculatorResponse_CalculatorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculatorArn", ID: &i_GeoArn, Type: smithy.ShapeTypeString, Ext: &eDescribeRouteCalculatorResponse_CalculatorArn})
-var sDescribeRouteCalculatorResponse_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eDescribeRouteCalculatorResponse_PricingPlan})
-var sDescribeRouteCalculatorResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eDescribeRouteCalculatorResponse_Description})
-var sDescribeRouteCalculatorResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeRouteCalculatorResponse_CreateTime})
-var sDescribeRouteCalculatorResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeRouteCalculatorResponse_UpdateTime})
-var sDescribeRouteCalculatorResponse_DataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDescribeRouteCalculatorResponse_DataSource})
-var sDescribeRouteCalculatorResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eDescribeRouteCalculatorResponse_Tags})
-var sDescribeTrackerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrackerRequest, Members: &mDescribeTrackerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrackerRequest})
-var sDescribeTrackerRequest_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eDescribeTrackerRequest_TrackerName})
-var sDescribeTrackerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrackerResponse, Members: &mDescribeTrackerResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrackerResponse})
-var sDescribeTrackerResponse_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDescribeTrackerResponse_TrackerName})
-var sDescribeTrackerResponse_TrackerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDescribeTrackerResponse_TrackerArn})
-var sDescribeTrackerResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eDescribeTrackerResponse_Description})
-var sDescribeTrackerResponse_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eDescribeTrackerResponse_PricingPlan})
-var sDescribeTrackerResponse_PricingPlanDataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlanDataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDescribeTrackerResponse_PricingPlanDataSource})
-var sDescribeTrackerResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eDescribeTrackerResponse_Tags})
-var sDescribeTrackerResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeTrackerResponse_CreateTime})
-var sDescribeTrackerResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeTrackerResponse_UpdateTime})
-var sDescribeTrackerResponse_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eDescribeTrackerResponse_KmsKeyId})
-var sDescribeTrackerResponse_PositionFiltering = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PositionFiltering", ID: &i_PositionFiltering, Type: smithy.ShapeTypeString, Ext: &eDescribeTrackerResponse_PositionFiltering})
-var sDescribeTrackerResponse_EventBridgeEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventBridgeEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeTrackerResponse_EventBridgeEnabled})
-var sDescribeTrackerResponse_KmsKeyEnableGeospatialQueries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyEnableGeospatialQueries", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeTrackerResponse_KmsKeyEnableGeospatialQueries})
-var sDisassociateTrackerConsumerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateTrackerConsumerRequest, Members: &mDisassociateTrackerConsumerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateTrackerConsumerRequest})
-var sDisassociateTrackerConsumerRequest_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eDisassociateTrackerConsumerRequest_TrackerName})
-var sDisassociateTrackerConsumerRequest_ConsumerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsumerArn", ID: &i_Arn, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eDisassociateTrackerConsumerRequest_ConsumerArn})
-var sDisassociateTrackerConsumerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateTrackerConsumerResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateTrackerConsumerResponse})
-var sForecastGeofenceEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForecastGeofenceEventsRequest, Members: &mForecastGeofenceEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eForecastGeofenceEventsRequest})
-var sForecastGeofenceEventsRequest_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eForecastGeofenceEventsRequest_CollectionName})
-var sForecastGeofenceEventsRequest_DeviceState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceState", ID: &iForecastGeofenceEventsDeviceState, Members: &mForecastGeofenceEventsDeviceState, Type: smithy.ShapeTypeStructure, Ext: &eForecastGeofenceEventsRequest_DeviceState})
-var sForecastGeofenceEventsRequest_TimeHorizonMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeHorizonMinutes", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eForecastGeofenceEventsRequest_TimeHorizonMinutes})
-var sForecastGeofenceEventsRequest_DistanceUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DistanceUnit", ID: &i_DistanceUnit, Type: smithy.ShapeTypeString, Ext: &eForecastGeofenceEventsRequest_DistanceUnit})
-var sForecastGeofenceEventsRequest_SpeedUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeedUnit", ID: &i_SpeedUnit, Type: smithy.ShapeTypeString, Ext: &eForecastGeofenceEventsRequest_SpeedUnit})
-var sForecastGeofenceEventsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_LargeToken, Type: smithy.ShapeTypeString, Ext: &eForecastGeofenceEventsRequest_NextToken})
-var sForecastGeofenceEventsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eForecastGeofenceEventsRequest_MaxResults})
-var sForecastGeofenceEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForecastGeofenceEventsResponse, Members: &mForecastGeofenceEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eForecastGeofenceEventsResponse})
-var sForecastGeofenceEventsResponse_ForecastedEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForecastedEvents", ID: &i_ForecastedEventsList, Members: &m_ForecastedEventsList, Type: smithy.ShapeTypeList, Ext: &eForecastGeofenceEventsResponse_ForecastedEvents})
-var sForecastGeofenceEventsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_LargeToken, Type: smithy.ShapeTypeString, Ext: &eForecastGeofenceEventsResponse_NextToken})
-var sForecastGeofenceEventsResponse_DistanceUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DistanceUnit", ID: &i_DistanceUnit, Type: smithy.ShapeTypeString, Ext: &eForecastGeofenceEventsResponse_DistanceUnit})
-var sForecastGeofenceEventsResponse_SpeedUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeedUnit", ID: &i_SpeedUnit, Type: smithy.ShapeTypeString, Ext: &eForecastGeofenceEventsResponse_SpeedUnit})
-var sGetDevicePositionHistoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDevicePositionHistoryRequest, Members: &mGetDevicePositionHistoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDevicePositionHistoryRequest})
-var sGetDevicePositionHistoryRequest_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetDevicePositionHistoryRequest_TrackerName})
-var sGetDevicePositionHistoryRequest_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_Id, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetDevicePositionHistoryRequest_DeviceId})
-var sGetDevicePositionHistoryRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eGetDevicePositionHistoryRequest_NextToken})
-var sGetDevicePositionHistoryRequest_StartTimeInclusive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimeInclusive", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDevicePositionHistoryRequest_StartTimeInclusive})
-var sGetDevicePositionHistoryRequest_EndTimeExclusive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTimeExclusive", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDevicePositionHistoryRequest_EndTimeExclusive})
-var sGetDevicePositionHistoryRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetDevicePositionHistoryRequest_MaxResults})
-var sGetDevicePositionHistoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDevicePositionHistoryResponse, Members: &mGetDevicePositionHistoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDevicePositionHistoryResponse})
-var sGetDevicePositionHistoryResponse_DevicePositions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DevicePositions", ID: &i_DevicePositionList, Members: &m_DevicePositionList, Type: smithy.ShapeTypeList, Ext: &eGetDevicePositionHistoryResponse_DevicePositions})
-var sGetDevicePositionHistoryResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eGetDevicePositionHistoryResponse_NextToken})
-var sGetDevicePositionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDevicePositionRequest, Members: &mGetDevicePositionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDevicePositionRequest})
-var sGetDevicePositionRequest_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetDevicePositionRequest_TrackerName})
-var sGetDevicePositionRequest_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_Id, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetDevicePositionRequest_DeviceId})
-var sGetDevicePositionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDevicePositionResponse, Members: &mGetDevicePositionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDevicePositionResponse})
-var sGetDevicePositionResponse_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetDevicePositionResponse_DeviceId})
-var sGetDevicePositionResponse_SampleTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDevicePositionResponse_SampleTime})
-var sGetDevicePositionResponse_ReceivedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReceivedTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDevicePositionResponse_ReceivedTime})
-var sGetDevicePositionResponse_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eGetDevicePositionResponse_Position})
-var sGetDevicePositionResponse_Accuracy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accuracy", ID: &iPositionalAccuracy, Members: &mPositionalAccuracy, Type: smithy.ShapeTypeStructure, Ext: &eGetDevicePositionResponse_Accuracy})
-var sGetDevicePositionResponse_PositionProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PositionProperties", ID: &i_PositionPropertyMap, Members: &m_PositionPropertyMap, Traits: &t68, Type: smithy.ShapeTypeMap, Ext: &eGetDevicePositionResponse_PositionProperties})
-var sGetGeofenceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGeofenceRequest, Members: &mGetGeofenceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetGeofenceRequest})
-var sGetGeofenceRequest_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetGeofenceRequest_CollectionName})
-var sGetGeofenceRequest_GeofenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceId", ID: &i_Id, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetGeofenceRequest_GeofenceId})
-var sGetGeofenceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetGeofenceResponse, Members: &mGetGeofenceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetGeofenceResponse})
-var sGetGeofenceResponse_GeofenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eGetGeofenceResponse_GeofenceId})
-var sGetGeofenceResponse_Geometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Geometry", ID: &iGeofenceGeometry, Members: &mGeofenceGeometry, Type: smithy.ShapeTypeStructure, Ext: &eGetGeofenceResponse_Geometry})
-var sGetGeofenceResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetGeofenceResponse_Status})
-var sGetGeofenceResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eGetGeofenceResponse_CreateTime})
-var sGetGeofenceResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eGetGeofenceResponse_UpdateTime})
-var sGetGeofenceResponse_GeofenceProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceProperties", ID: &i_PropertyMap, Members: &m_PropertyMap, Traits: &t68, Type: smithy.ShapeTypeMap, Ext: &eGetGeofenceResponse_GeofenceProperties})
-var sGetJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJobRequest, Members: &mGetJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetJobRequest})
-var sGetJobRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetJobRequest_JobId})
-var sGetJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJobResponse, Members: &mGetJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse})
-var sGetJobResponse_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &i_JobAction, Type: smithy.ShapeTypeString, Ext: &eGetJobResponse_Action})
-var sGetJobResponse_ActionOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionOptions", ID: &iJobActionOptions, Members: &mJobActionOptions, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse_ActionOptions})
-var sGetJobResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eGetJobResponse_CreatedAt})
-var sGetJobResponse_EndedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndedAt", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eGetJobResponse_EndedAt})
-var sGetJobResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iJobError, Members: &mJobError, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse_Error})
-var sGetJobResponse_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eGetJobResponse_ExecutionRoleArn})
-var sGetJobResponse_InputOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputOptions", ID: &iJobInputOptions, Members: &mJobInputOptions, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse_InputOptions})
-var sGetJobResponse_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobArn", ID: &i_GeoArn, Type: smithy.ShapeTypeString, Ext: &eGetJobResponse_JobArn})
-var sGetJobResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eGetJobResponse_JobId})
-var sGetJobResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetJobResponse_Name})
-var sGetJobResponse_OutputOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputOptions", ID: &iJobOutputOptions, Members: &mJobOutputOptions, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResponse_OutputOptions})
-var sGetJobResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_JobStatus, Type: smithy.ShapeTypeString, Ext: &eGetJobResponse_Status})
-var sGetJobResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eGetJobResponse_UpdatedAt})
-var sGetJobResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetJobResponse_Tags})
-var sGetMapGlyphsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMapGlyphsRequest, Members: &mGetMapGlyphsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMapGlyphsRequest})
-var sGetMapGlyphsRequest_MapName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetMapGlyphsRequest_MapName})
-var sGetMapGlyphsRequest_FontStack = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FontStack", ID: &pString, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetMapGlyphsRequest_FontStack})
-var sGetMapGlyphsRequest_FontUnicodeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FontUnicodeRange", ID: &pString, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetMapGlyphsRequest_FontUnicodeRange})
-var sGetMapGlyphsRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetMapGlyphsRequest_Key})
-var sGetMapGlyphsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMapGlyphsResponse, Members: &mGetMapGlyphsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMapGlyphsResponse})
-var sGetMapGlyphsResponse_Blob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blob", ID: &pBlob, Traits: &t82, Type: smithy.ShapeTypeBlob, Ext: &eGetMapGlyphsResponse_Blob})
-var sGetMapGlyphsResponse_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eGetMapGlyphsResponse_ContentType})
-var sGetMapGlyphsResponse_CacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheControl", ID: &pString, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eGetMapGlyphsResponse_CacheControl})
-var sGetMapSpritesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMapSpritesRequest, Members: &mGetMapSpritesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMapSpritesRequest})
-var sGetMapSpritesRequest_MapName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetMapSpritesRequest_MapName})
-var sGetMapSpritesRequest_FileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileName", ID: &pString, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetMapSpritesRequest_FileName})
-var sGetMapSpritesRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetMapSpritesRequest_Key})
-var sGetMapSpritesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMapSpritesResponse, Members: &mGetMapSpritesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMapSpritesResponse})
-var sGetMapSpritesResponse_Blob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blob", ID: &pBlob, Traits: &t82, Type: smithy.ShapeTypeBlob, Ext: &eGetMapSpritesResponse_Blob})
-var sGetMapSpritesResponse_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eGetMapSpritesResponse_ContentType})
-var sGetMapSpritesResponse_CacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheControl", ID: &pString, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eGetMapSpritesResponse_CacheControl})
-var sGetMapStyleDescriptorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMapStyleDescriptorRequest, Members: &mGetMapStyleDescriptorRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMapStyleDescriptorRequest})
-var sGetMapStyleDescriptorRequest_MapName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetMapStyleDescriptorRequest_MapName})
-var sGetMapStyleDescriptorRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetMapStyleDescriptorRequest_Key})
-var sGetMapStyleDescriptorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMapStyleDescriptorResponse, Members: &mGetMapStyleDescriptorResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMapStyleDescriptorResponse})
-var sGetMapStyleDescriptorResponse_Blob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blob", ID: &pBlob, Traits: &t82, Type: smithy.ShapeTypeBlob, Ext: &eGetMapStyleDescriptorResponse_Blob})
-var sGetMapStyleDescriptorResponse_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eGetMapStyleDescriptorResponse_ContentType})
-var sGetMapStyleDescriptorResponse_CacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheControl", ID: &pString, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eGetMapStyleDescriptorResponse_CacheControl})
-var sGetMapTileRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMapTileRequest, Members: &mGetMapTileRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMapTileRequest})
-var sGetMapTileRequest_MapName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetMapTileRequest_MapName})
-var sGetMapTileRequest_Z = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Z", ID: &i_SensitiveString, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetMapTileRequest_Z})
-var sGetMapTileRequest_X = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X", ID: &i_SensitiveString, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetMapTileRequest_X})
-var sGetMapTileRequest_Y = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Y", ID: &i_SensitiveString, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetMapTileRequest_Y})
-var sGetMapTileRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetMapTileRequest_Key})
-var sGetMapTileResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMapTileResponse, Members: &mGetMapTileResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMapTileResponse})
-var sGetMapTileResponse_Blob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blob", ID: &pBlob, Traits: &t82, Type: smithy.ShapeTypeBlob, Ext: &eGetMapTileResponse_Blob})
-var sGetMapTileResponse_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eGetMapTileResponse_ContentType})
-var sGetMapTileResponse_CacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheControl", ID: &pString, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eGetMapTileResponse_CacheControl})
-var sGetPlaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlaceRequest, Members: &mGetPlaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceRequest})
-var sGetPlaceRequest_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eGetPlaceRequest_IndexName})
-var sGetPlaceRequest_PlaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceId", ID: &i_PlaceId, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetPlaceRequest_PlaceId})
-var sGetPlaceRequest_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eGetPlaceRequest_Language})
-var sGetPlaceRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eGetPlaceRequest_Key})
-var sGetPlaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlaceResponse, Members: &mGetPlaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceResponse})
-var sGetPlaceResponse_Place = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Place", ID: &iPlace, Members: &mPlace, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceResponse_Place})
-var sListDevicePositionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDevicePositionsRequest, Members: &mListDevicePositionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDevicePositionsRequest})
-var sListDevicePositionsRequest_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eListDevicePositionsRequest_TrackerName})
-var sListDevicePositionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListDevicePositionsRequest_MaxResults})
-var sListDevicePositionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListDevicePositionsRequest_NextToken})
-var sListDevicePositionsRequest_FilterGeometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterGeometry", ID: &iTrackingFilterGeometry, Members: &mTrackingFilterGeometry, Type: smithy.ShapeTypeStructure, Ext: &eListDevicePositionsRequest_FilterGeometry})
-var sListDevicePositionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDevicePositionsResponse, Members: &mListDevicePositionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDevicePositionsResponse})
-var sListDevicePositionsResponse_Entries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Entries", ID: &i_ListDevicePositionsResponseEntryList, Members: &m_ListDevicePositionsResponseEntryList, Type: smithy.ShapeTypeList, Ext: &eListDevicePositionsResponse_Entries})
-var sListDevicePositionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListDevicePositionsResponse_NextToken})
-var sListGeofenceCollectionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGeofenceCollectionsRequest, Members: &mListGeofenceCollectionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListGeofenceCollectionsRequest})
-var sListGeofenceCollectionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListGeofenceCollectionsRequest_MaxResults})
-var sListGeofenceCollectionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListGeofenceCollectionsRequest_NextToken})
-var sListGeofenceCollectionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGeofenceCollectionsResponse, Members: &mListGeofenceCollectionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListGeofenceCollectionsResponse})
-var sListGeofenceCollectionsResponse_Entries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Entries", ID: &i_ListGeofenceCollectionsResponseEntryList, Members: &m_ListGeofenceCollectionsResponseEntryList, Type: smithy.ShapeTypeList, Ext: &eListGeofenceCollectionsResponse_Entries})
-var sListGeofenceCollectionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListGeofenceCollectionsResponse_NextToken})
-var sListGeofencesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGeofencesRequest, Members: &mListGeofencesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListGeofencesRequest})
-var sListGeofencesRequest_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eListGeofencesRequest_CollectionName})
-var sListGeofencesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_LargeToken, Type: smithy.ShapeTypeString, Ext: &eListGeofencesRequest_NextToken})
-var sListGeofencesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListGeofencesRequest_MaxResults})
-var sListGeofencesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGeofencesResponse, Members: &mListGeofencesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListGeofencesResponse})
-var sListGeofencesResponse_Entries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Entries", ID: &i_ListGeofenceResponseEntryList, Members: &m_ListGeofenceResponseEntryList, Type: smithy.ShapeTypeList, Ext: &eListGeofencesResponse_Entries})
-var sListGeofencesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_LargeToken, Type: smithy.ShapeTypeString, Ext: &eListGeofencesResponse_NextToken})
-var sListJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobsRequest, Members: &mListJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListJobsRequest})
-var sListJobsRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iJobsFilter, Members: &mJobsFilter, Type: smithy.ShapeTypeStructure, Ext: &eListJobsRequest_Filter})
-var sListJobsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListJobsRequest_MaxResults})
-var sListJobsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_LargeToken, Type: smithy.ShapeTypeString, Ext: &eListJobsRequest_NextToken})
-var sListJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobsResponse, Members: &mListJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListJobsResponse})
-var sListJobsResponse_Entries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Entries", ID: &i_ListJobsResponseEntryList, Members: &m_ListJobsResponseEntryList, Type: smithy.ShapeTypeList, Ext: &eListJobsResponse_Entries})
-var sListJobsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_LargeToken, Type: smithy.ShapeTypeString, Ext: &eListJobsResponse_NextToken})
-var sListKeysRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeysRequest, Members: &mListKeysRequest, Type: smithy.ShapeTypeStructure, Ext: &eListKeysRequest})
-var sListKeysRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListKeysRequest_MaxResults})
-var sListKeysRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListKeysRequest_NextToken})
-var sListKeysRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iApiKeyFilter, Members: &mApiKeyFilter, Type: smithy.ShapeTypeStructure, Ext: &eListKeysRequest_Filter})
-var sListKeysResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeysResponse, Members: &mListKeysResponse, Type: smithy.ShapeTypeStructure, Ext: &eListKeysResponse})
-var sListKeysResponse_Entries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Entries", ID: &i_ListKeysResponseEntryList, Members: &m_ListKeysResponseEntryList, Type: smithy.ShapeTypeList, Ext: &eListKeysResponse_Entries})
-var sListKeysResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListKeysResponse_NextToken})
-var sListMapsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMapsRequest, Members: &mListMapsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMapsRequest})
-var sListMapsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListMapsRequest_MaxResults})
-var sListMapsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListMapsRequest_NextToken})
-var sListMapsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMapsResponse, Members: &mListMapsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMapsResponse})
-var sListMapsResponse_Entries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Entries", ID: &i_ListMapsResponseEntryList, Members: &m_ListMapsResponseEntryList, Type: smithy.ShapeTypeList, Ext: &eListMapsResponse_Entries})
-var sListMapsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListMapsResponse_NextToken})
-var sListPlaceIndexesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlaceIndexesRequest, Members: &mListPlaceIndexesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPlaceIndexesRequest})
-var sListPlaceIndexesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListPlaceIndexesRequest_MaxResults})
-var sListPlaceIndexesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListPlaceIndexesRequest_NextToken})
-var sListPlaceIndexesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlaceIndexesResponse, Members: &mListPlaceIndexesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPlaceIndexesResponse})
-var sListPlaceIndexesResponse_Entries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Entries", ID: &i_ListPlaceIndexesResponseEntryList, Members: &m_ListPlaceIndexesResponseEntryList, Type: smithy.ShapeTypeList, Ext: &eListPlaceIndexesResponse_Entries})
-var sListPlaceIndexesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListPlaceIndexesResponse_NextToken})
-var sListRouteCalculatorsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRouteCalculatorsRequest, Members: &mListRouteCalculatorsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRouteCalculatorsRequest})
-var sListRouteCalculatorsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListRouteCalculatorsRequest_MaxResults})
-var sListRouteCalculatorsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListRouteCalculatorsRequest_NextToken})
-var sListRouteCalculatorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRouteCalculatorsResponse, Members: &mListRouteCalculatorsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRouteCalculatorsResponse})
-var sListRouteCalculatorsResponse_Entries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Entries", ID: &i_ListRouteCalculatorsResponseEntryList, Members: &m_ListRouteCalculatorsResponseEntryList, Type: smithy.ShapeTypeList, Ext: &eListRouteCalculatorsResponse_Entries})
-var sListRouteCalculatorsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListRouteCalculatorsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
-var sListTrackerConsumersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrackerConsumersRequest, Members: &mListTrackerConsumersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTrackerConsumersRequest})
-var sListTrackerConsumersRequest_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eListTrackerConsumersRequest_TrackerName})
-var sListTrackerConsumersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListTrackerConsumersRequest_MaxResults})
-var sListTrackerConsumersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListTrackerConsumersRequest_NextToken})
-var sListTrackerConsumersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrackerConsumersResponse, Members: &mListTrackerConsumersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTrackerConsumersResponse})
-var sListTrackerConsumersResponse_ConsumerArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsumerArns", ID: &i_ArnList, Members: &m_ArnList, Type: smithy.ShapeTypeList, Ext: &eListTrackerConsumersResponse_ConsumerArns})
-var sListTrackerConsumersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListTrackerConsumersResponse_NextToken})
-var sListTrackersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrackersRequest, Members: &mListTrackersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTrackersRequest})
-var sListTrackersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListTrackersRequest_MaxResults})
-var sListTrackersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListTrackersRequest_NextToken})
-var sListTrackersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrackersResponse, Members: &mListTrackersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTrackersResponse})
-var sListTrackersResponse_Entries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Entries", ID: &i_ListTrackersResponseEntryList, Members: &m_ListTrackersResponseEntryList, Type: smithy.ShapeTypeList, Ext: &eListTrackersResponse_Entries})
-var sListTrackersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListTrackersResponse_NextToken})
-var sPutGeofenceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutGeofenceRequest, Members: &mPutGeofenceRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutGeofenceRequest})
-var sPutGeofenceRequest_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &ePutGeofenceRequest_CollectionName})
-var sPutGeofenceRequest_GeofenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceId", ID: &i_Id, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &ePutGeofenceRequest_GeofenceId})
-var sPutGeofenceRequest_Geometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Geometry", ID: &iGeofenceGeometry, Members: &mGeofenceGeometry, Type: smithy.ShapeTypeStructure, Ext: &ePutGeofenceRequest_Geometry})
-var sPutGeofenceRequest_GeofenceProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceProperties", ID: &i_PropertyMap, Members: &m_PropertyMap, Traits: &t68, Type: smithy.ShapeTypeMap, Ext: &ePutGeofenceRequest_GeofenceProperties})
-var sPutGeofenceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutGeofenceResponse, Members: &mPutGeofenceResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutGeofenceResponse})
-var sPutGeofenceResponse_GeofenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GeofenceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &ePutGeofenceResponse_GeofenceId})
-var sPutGeofenceResponse_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &ePutGeofenceResponse_CreateTime})
-var sPutGeofenceResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &ePutGeofenceResponse_UpdateTime})
-var sSearchPlaceIndexForPositionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPlaceIndexForPositionRequest, Members: &mSearchPlaceIndexForPositionRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchPlaceIndexForPositionRequest})
-var sSearchPlaceIndexForPositionRequest_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForPositionRequest_IndexName})
-var sSearchPlaceIndexForPositionRequest_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForPositionRequest_Position})
-var sSearchPlaceIndexForPositionRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_PlaceIndexSearchResultLimit, Type: smithy.ShapeTypeInteger, Ext: &eSearchPlaceIndexForPositionRequest_MaxResults})
-var sSearchPlaceIndexForPositionRequest_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForPositionRequest_Language})
-var sSearchPlaceIndexForPositionRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForPositionRequest_Key})
-var sSearchPlaceIndexForPositionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPlaceIndexForPositionResponse, Members: &mSearchPlaceIndexForPositionResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchPlaceIndexForPositionResponse})
-var sSearchPlaceIndexForPositionResponse_Summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Summary", ID: &iSearchPlaceIndexForPositionSummary, Members: &mSearchPlaceIndexForPositionSummary, Type: smithy.ShapeTypeStructure, Ext: &eSearchPlaceIndexForPositionResponse_Summary})
-var sSearchPlaceIndexForPositionResponse_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_SearchForPositionResultList, Members: &m_SearchForPositionResultList, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForPositionResponse_Results})
-var sSearchPlaceIndexForSuggestionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPlaceIndexForSuggestionsRequest, Members: &mSearchPlaceIndexForSuggestionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchPlaceIndexForSuggestionsRequest})
-var sSearchPlaceIndexForSuggestionsRequest_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForSuggestionsRequest_IndexName})
-var sSearchPlaceIndexForSuggestionsRequest_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForSuggestionsRequest_Text})
-var sSearchPlaceIndexForSuggestionsRequest_BiasPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BiasPosition", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForSuggestionsRequest_BiasPosition})
-var sSearchPlaceIndexForSuggestionsRequest_FilterBBox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterBBox", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForSuggestionsRequest_FilterBBox})
-var sSearchPlaceIndexForSuggestionsRequest_FilterCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterCountries", ID: &i_CountryCodeList, Members: &m_CountryCodeList, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForSuggestionsRequest_FilterCountries})
-var sSearchPlaceIndexForSuggestionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchPlaceIndexForSuggestionsRequest_MaxResults})
-var sSearchPlaceIndexForSuggestionsRequest_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForSuggestionsRequest_Language})
-var sSearchPlaceIndexForSuggestionsRequest_FilterCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterCategories", ID: &i_FilterPlaceCategoryList, Members: &m_FilterPlaceCategoryList, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForSuggestionsRequest_FilterCategories})
-var sSearchPlaceIndexForSuggestionsRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForSuggestionsRequest_Key})
-var sSearchPlaceIndexForSuggestionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPlaceIndexForSuggestionsResponse, Members: &mSearchPlaceIndexForSuggestionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchPlaceIndexForSuggestionsResponse})
-var sSearchPlaceIndexForSuggestionsResponse_Summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Summary", ID: &iSearchPlaceIndexForSuggestionsSummary, Members: &mSearchPlaceIndexForSuggestionsSummary, Type: smithy.ShapeTypeStructure, Ext: &eSearchPlaceIndexForSuggestionsResponse_Summary})
-var sSearchPlaceIndexForSuggestionsResponse_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_SearchForSuggestionsResultList, Members: &m_SearchForSuggestionsResultList, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForSuggestionsResponse_Results})
-var sSearchPlaceIndexForTextRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPlaceIndexForTextRequest, Members: &mSearchPlaceIndexForTextRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchPlaceIndexForTextRequest})
-var sSearchPlaceIndexForTextRequest_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForTextRequest_IndexName})
-var sSearchPlaceIndexForTextRequest_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_SensitiveString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForTextRequest_Text})
-var sSearchPlaceIndexForTextRequest_BiasPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BiasPosition", ID: &i_Position, Members: &m_Position, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForTextRequest_BiasPosition})
-var sSearchPlaceIndexForTextRequest_FilterBBox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterBBox", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForTextRequest_FilterBBox})
-var sSearchPlaceIndexForTextRequest_FilterCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterCountries", ID: &i_CountryCodeList, Members: &m_CountryCodeList, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForTextRequest_FilterCountries})
-var sSearchPlaceIndexForTextRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_PlaceIndexSearchResultLimit, Type: smithy.ShapeTypeInteger, Ext: &eSearchPlaceIndexForTextRequest_MaxResults})
-var sSearchPlaceIndexForTextRequest_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForTextRequest_Language})
-var sSearchPlaceIndexForTextRequest_FilterCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterCategories", ID: &i_FilterPlaceCategoryList, Members: &m_FilterPlaceCategoryList, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForTextRequest_FilterCategories})
-var sSearchPlaceIndexForTextRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eSearchPlaceIndexForTextRequest_Key})
-var sSearchPlaceIndexForTextResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPlaceIndexForTextResponse, Members: &mSearchPlaceIndexForTextResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchPlaceIndexForTextResponse})
-var sSearchPlaceIndexForTextResponse_Summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Summary", ID: &iSearchPlaceIndexForTextSummary, Members: &mSearchPlaceIndexForTextSummary, Type: smithy.ShapeTypeStructure, Ext: &eSearchPlaceIndexForTextResponse_Summary})
-var sSearchPlaceIndexForTextResponse_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_SearchForTextResultList, Members: &m_SearchForTextResultList, Type: smithy.ShapeTypeList, Ext: &eSearchPlaceIndexForTextResponse_Results})
-var sStartJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartJobRequest, Members: &mStartJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartJobRequest})
-var sStartJobRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eStartJobRequest_ClientToken})
-var sStartJobRequest_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &i_JobAction, Type: smithy.ShapeTypeString, Ext: &eStartJobRequest_Action})
-var sStartJobRequest_ActionOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionOptions", ID: &iJobActionOptions, Members: &mJobActionOptions, Type: smithy.ShapeTypeStructure, Ext: &eStartJobRequest_ActionOptions})
-var sStartJobRequest_ExecutionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartJobRequest_ExecutionRoleArn})
-var sStartJobRequest_InputOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputOptions", ID: &iJobInputOptions, Members: &mJobInputOptions, Type: smithy.ShapeTypeStructure, Ext: &eStartJobRequest_InputOptions})
-var sStartJobRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eStartJobRequest_Name})
-var sStartJobRequest_OutputOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputOptions", ID: &iJobOutputOptions, Members: &mJobOutputOptions, Type: smithy.ShapeTypeStructure, Ext: &eStartJobRequest_OutputOptions})
-var sStartJobRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eStartJobRequest_Tags})
-var sStartJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartJobResponse, Members: &mStartJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartJobResponse})
-var sStartJobResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eStartJobResponse_CreatedAt})
-var sStartJobResponse_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobArn", ID: &i_GeoArn, Type: smithy.ShapeTypeString, Ext: &eStartJobResponse_JobArn})
-var sStartJobResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartJobResponse_JobId})
-var sStartJobResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_JobStatus, Type: smithy.ShapeTypeString, Ext: &eStartJobResponse_Status})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t87, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateGeofenceCollectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGeofenceCollectionRequest, Members: &mUpdateGeofenceCollectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGeofenceCollectionRequest})
-var sUpdateGeofenceCollectionRequest_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eUpdateGeofenceCollectionRequest_CollectionName})
-var sUpdateGeofenceCollectionRequest_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eUpdateGeofenceCollectionRequest_PricingPlan})
-var sUpdateGeofenceCollectionRequest_PricingPlanDataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlanDataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateGeofenceCollectionRequest_PricingPlanDataSource})
-var sUpdateGeofenceCollectionRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateGeofenceCollectionRequest_Description})
-var sUpdateGeofenceCollectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGeofenceCollectionResponse, Members: &mUpdateGeofenceCollectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGeofenceCollectionResponse})
-var sUpdateGeofenceCollectionResponse_CollectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateGeofenceCollectionResponse_CollectionName})
-var sUpdateGeofenceCollectionResponse_CollectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CollectionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateGeofenceCollectionResponse_CollectionArn})
-var sUpdateGeofenceCollectionResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateGeofenceCollectionResponse_UpdateTime})
-var sUpdateKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateKeyRequest, Members: &mUpdateKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateKeyRequest})
-var sUpdateKeyRequest_KeyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eUpdateKeyRequest_KeyName})
-var sUpdateKeyRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateKeyRequest_Description})
-var sUpdateKeyRequest_ExpireTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpireTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateKeyRequest_ExpireTime})
-var sUpdateKeyRequest_NoExpiry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NoExpiry", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateKeyRequest_NoExpiry})
-var sUpdateKeyRequest_ForceUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceUpdate", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateKeyRequest_ForceUpdate})
-var sUpdateKeyRequest_Restrictions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Restrictions", ID: &iApiKeyRestrictions, Members: &mApiKeyRestrictions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateKeyRequest_Restrictions})
-var sUpdateKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateKeyResponse, Members: &mUpdateKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateKeyResponse})
-var sUpdateKeyResponse_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateKeyResponse_KeyArn})
-var sUpdateKeyResponse_KeyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateKeyResponse_KeyName})
-var sUpdateKeyResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateKeyResponse_UpdateTime})
-var sUpdateMapRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMapRequest, Members: &mUpdateMapRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMapRequest})
-var sUpdateMapRequest_MapName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eUpdateMapRequest_MapName})
-var sUpdateMapRequest_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eUpdateMapRequest_PricingPlan})
-var sUpdateMapRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateMapRequest_Description})
-var sUpdateMapRequest_ConfigurationUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationUpdate", ID: &iMapConfigurationUpdate, Members: &mMapConfigurationUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMapRequest_ConfigurationUpdate})
-var sUpdateMapResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMapResponse, Members: &mUpdateMapResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMapResponse})
-var sUpdateMapResponse_MapName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateMapResponse_MapName})
-var sUpdateMapResponse_MapArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapArn", ID: &i_GeoArn, Type: smithy.ShapeTypeString, Ext: &eUpdateMapResponse_MapArn})
-var sUpdateMapResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateMapResponse_UpdateTime})
-var sUpdatePlaceIndexRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePlaceIndexRequest, Members: &mUpdatePlaceIndexRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePlaceIndexRequest})
-var sUpdatePlaceIndexRequest_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eUpdatePlaceIndexRequest_IndexName})
-var sUpdatePlaceIndexRequest_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eUpdatePlaceIndexRequest_PricingPlan})
-var sUpdatePlaceIndexRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eUpdatePlaceIndexRequest_Description})
-var sUpdatePlaceIndexRequest_DataSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceConfiguration", ID: &iDataSourceConfiguration, Members: &mDataSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePlaceIndexRequest_DataSourceConfiguration})
-var sUpdatePlaceIndexResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePlaceIndexResponse, Members: &mUpdatePlaceIndexResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePlaceIndexResponse})
-var sUpdatePlaceIndexResponse_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdatePlaceIndexResponse_IndexName})
-var sUpdatePlaceIndexResponse_IndexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexArn", ID: &i_GeoArn, Type: smithy.ShapeTypeString, Ext: &eUpdatePlaceIndexResponse_IndexArn})
-var sUpdatePlaceIndexResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdatePlaceIndexResponse_UpdateTime})
-var sUpdateRouteCalculatorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRouteCalculatorRequest, Members: &mUpdateRouteCalculatorRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRouteCalculatorRequest})
-var sUpdateRouteCalculatorRequest_CalculatorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculatorName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eUpdateRouteCalculatorRequest_CalculatorName})
-var sUpdateRouteCalculatorRequest_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eUpdateRouteCalculatorRequest_PricingPlan})
-var sUpdateRouteCalculatorRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateRouteCalculatorRequest_Description})
-var sUpdateRouteCalculatorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRouteCalculatorResponse, Members: &mUpdateRouteCalculatorResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRouteCalculatorResponse})
-var sUpdateRouteCalculatorResponse_CalculatorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculatorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateRouteCalculatorResponse_CalculatorName})
-var sUpdateRouteCalculatorResponse_CalculatorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CalculatorArn", ID: &i_GeoArn, Type: smithy.ShapeTypeString, Ext: &eUpdateRouteCalculatorResponse_CalculatorArn})
-var sUpdateRouteCalculatorResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateRouteCalculatorResponse_UpdateTime})
-var sUpdateTrackerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrackerRequest, Members: &mUpdateTrackerRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTrackerRequest})
-var sUpdateTrackerRequest_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eUpdateTrackerRequest_TrackerName})
-var sUpdateTrackerRequest_PricingPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlan", ID: &i_PricingPlan, Type: smithy.ShapeTypeString, Ext: &eUpdateTrackerRequest_PricingPlan})
-var sUpdateTrackerRequest_PricingPlanDataSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingPlanDataSource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateTrackerRequest_PricingPlanDataSource})
-var sUpdateTrackerRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_ResourceDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateTrackerRequest_Description})
-var sUpdateTrackerRequest_PositionFiltering = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PositionFiltering", ID: &i_PositionFiltering, Type: smithy.ShapeTypeString, Ext: &eUpdateTrackerRequest_PositionFiltering})
-var sUpdateTrackerRequest_EventBridgeEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventBridgeEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTrackerRequest_EventBridgeEnabled})
-var sUpdateTrackerRequest_KmsKeyEnableGeospatialQueries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyEnableGeospatialQueries", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTrackerRequest_KmsKeyEnableGeospatialQueries})
-var sUpdateTrackerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrackerResponse, Members: &mUpdateTrackerResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTrackerResponse})
-var sUpdateTrackerResponse_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateTrackerResponse_TrackerName})
-var sUpdateTrackerResponse_TrackerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateTrackerResponse_TrackerArn})
-var sUpdateTrackerResponse_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateTrackerResponse_UpdateTime})
-var sVerifyDevicePositionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyDevicePositionRequest, Members: &mVerifyDevicePositionRequest, Type: smithy.ShapeTypeStructure, Ext: &eVerifyDevicePositionRequest})
-var sVerifyDevicePositionRequest_TrackerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackerName", ID: &i_ResourceName, Traits: &t79, Type: smithy.ShapeTypeString, Ext: &eVerifyDevicePositionRequest_TrackerName})
-var sVerifyDevicePositionRequest_DeviceState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceState", ID: &iDeviceState, Members: &mDeviceState, Type: smithy.ShapeTypeStructure, Ext: &eVerifyDevicePositionRequest_DeviceState})
-var sVerifyDevicePositionRequest_DistanceUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DistanceUnit", ID: &i_DistanceUnit, Type: smithy.ShapeTypeString, Ext: &eVerifyDevicePositionRequest_DistanceUnit})
-var sVerifyDevicePositionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyDevicePositionResponse, Members: &mVerifyDevicePositionResponse, Type: smithy.ShapeTypeStructure, Ext: &eVerifyDevicePositionResponse})
-var sVerifyDevicePositionResponse_InferredState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferredState", ID: &iInferredState, Members: &mInferredState, Type: smithy.ShapeTypeStructure, Ext: &eVerifyDevicePositionResponse_InferredState})
-var sVerifyDevicePositionResponse_DeviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eVerifyDevicePositionResponse_DeviceId})
-var sVerifyDevicePositionResponse_SampleTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SampleTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eVerifyDevicePositionResponse_SampleTime})
-var sVerifyDevicePositionResponse_ReceivedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReceivedTime", ID: &i_Timestamp, Traits: &t67, Type: smithy.ShapeTypeTimestamp, Ext: &eVerifyDevicePositionResponse_ReceivedTime})
-var sVerifyDevicePositionResponse_DistanceUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DistanceUnit", ID: &i_DistanceUnit, Type: smithy.ShapeTypeString, Ext: &eVerifyDevicePositionResponse_DistanceUnit})
-
-var AssociateTrackerConsumer = &sAssociateTrackerConsumer
-
-var BatchDeleteDevicePositionHistory = &sBatchDeleteDevicePositionHistory
-
-var BatchDeleteGeofence = &sBatchDeleteGeofence
-
-var BatchEvaluateGeofences = &sBatchEvaluateGeofences
-
-var BatchGetDevicePosition = &sBatchGetDevicePosition
-
-var BatchPutGeofence = &sBatchPutGeofence
-
-var BatchUpdateDevicePosition = &sBatchUpdateDevicePosition
-
-var CalculateRoute = &sCalculateRoute
-
-var CalculateRouteMatrix = &sCalculateRouteMatrix
-
-var CancelJob = &sCancelJob
-
-var CreateGeofenceCollection = &sCreateGeofenceCollection
-
-var CreateKey = &sCreateKey
-
-var CreateMap = &sCreateMap
-
-var CreatePlaceIndex = &sCreatePlaceIndex
-
-var CreateRouteCalculator = &sCreateRouteCalculator
-
-var CreateTracker = &sCreateTracker
-
-var DeleteGeofenceCollection = &sDeleteGeofenceCollection
-
-var DeleteKey = &sDeleteKey
-
-var DeleteMap = &sDeleteMap
-
-var DeletePlaceIndex = &sDeletePlaceIndex
-
-var DeleteRouteCalculator = &sDeleteRouteCalculator
-
-var DeleteTracker = &sDeleteTracker
-
-var DescribeGeofenceCollection = &sDescribeGeofenceCollection
-
-var DescribeKey = &sDescribeKey
-
-var DescribeMap = &sDescribeMap
-
-var DescribePlaceIndex = &sDescribePlaceIndex
-
-var DescribeRouteCalculator = &sDescribeRouteCalculator
-
-var DescribeTracker = &sDescribeTracker
-
-var DisassociateTrackerConsumer = &sDisassociateTrackerConsumer
-
-var ForecastGeofenceEvents = &sForecastGeofenceEvents
-
-var GetDevicePosition = &sGetDevicePosition
-
-var GetDevicePositionHistory = &sGetDevicePositionHistory
-
-var GetGeofence = &sGetGeofence
-
-var GetJob = &sGetJob
-
-var GetMapGlyphs = &sGetMapGlyphs
-
-var GetMapSprites = &sGetMapSprites
-
-var GetMapStyleDescriptor = &sGetMapStyleDescriptor
-
-var GetMapTile = &sGetMapTile
-
-var GetPlace = &sGetPlace
-
-var ListDevicePositions = &sListDevicePositions
-
-var ListGeofenceCollections = &sListGeofenceCollections
-
-var ListGeofences = &sListGeofences
-
-var ListJobs = &sListJobs
-
-var ListKeys = &sListKeys
-
-var ListMaps = &sListMaps
-
-var ListPlaceIndexes = &sListPlaceIndexes
-
-var ListRouteCalculators = &sListRouteCalculators
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListTrackerConsumers = &sListTrackerConsumers
-
-var ListTrackers = &sListTrackers
-
-var PutGeofence = &sPutGeofence
-
-var SearchPlaceIndexForPosition = &sSearchPlaceIndexForPosition
-
-var SearchPlaceIndexForSuggestions = &sSearchPlaceIndexForSuggestions
-
-var SearchPlaceIndexForText = &sSearchPlaceIndexForText
-
-var StartJob = &sStartJob
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateGeofenceCollection = &sUpdateGeofenceCollection
-
-var UpdateKey = &sUpdateKey
-
-var UpdateMap = &sUpdateMap
-
-var UpdatePlaceIndex = &sUpdatePlaceIndex
-
-var UpdateRouteCalculator = &sUpdateRouteCalculator
-
-var UpdateTracker = &sUpdateTracker
-
-var VerifyDevicePosition = &sVerifyDevicePosition
-
-var _LocationService = &s_LocationService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var AndroidApp = &sAndroidApp
-var AndroidApp_Package = &sAndroidApp_Package
-var AndroidApp_CertificateFingerprint = &sAndroidApp_CertificateFingerprint
-
-var _AndroidAppList = &s_AndroidAppList
-var _AndroidAppList_member = &s_AndroidAppList_member
-
-var _AndroidPackageName = &s_AndroidPackageName
-
-var _ApiKey = &s_ApiKey
-
-var _ApiKeyAction = &s_ApiKeyAction
-
-var _ApiKeyActionList = &s_ApiKeyActionList
-var _ApiKeyActionList_member = &s_ApiKeyActionList_member
-
-var ApiKeyFilter = &sApiKeyFilter
-var ApiKeyFilter_KeyStatus = &sApiKeyFilter_KeyStatus
-
-var ApiKeyRestrictions = &sApiKeyRestrictions
-var ApiKeyRestrictions_AllowActions = &sApiKeyRestrictions_AllowActions
-var ApiKeyRestrictions_AllowResources = &sApiKeyRestrictions_AllowResources
-var ApiKeyRestrictions_AllowReferers = &sApiKeyRestrictions_AllowReferers
-var ApiKeyRestrictions_AllowAndroidApps = &sApiKeyRestrictions_AllowAndroidApps
-var ApiKeyRestrictions_AllowAppleApps = &sApiKeyRestrictions_AllowAppleApps
-
-var AppleApp = &sAppleApp
-var AppleApp_BundleId = &sAppleApp_BundleId
-
-var _AppleAppList = &s_AppleAppList
-var _AppleAppList_member = &s_AppleAppList_member
-
-var _AppleBundleId = &s_AppleBundleId
-
-var _Arn = &s_Arn
-
-var _ArnList = &s_ArnList
-var _ArnList_member = &s_ArnList_member
-
-var _Base64EncodedGeobuf = &s_Base64EncodedGeobuf
-
-var BatchDeleteDevicePositionHistoryError = &sBatchDeleteDevicePositionHistoryError
-var BatchDeleteDevicePositionHistoryError_DeviceId = &sBatchDeleteDevicePositionHistoryError_DeviceId
-var BatchDeleteDevicePositionHistoryError_Error = &sBatchDeleteDevicePositionHistoryError_Error
-
-var _BatchDeleteDevicePositionHistoryErrorList = &s_BatchDeleteDevicePositionHistoryErrorList
-var _BatchDeleteDevicePositionHistoryErrorList_member = &s_BatchDeleteDevicePositionHistoryErrorList_member
-
-var BatchDeleteGeofenceError = &sBatchDeleteGeofenceError
-var BatchDeleteGeofenceError_GeofenceId = &sBatchDeleteGeofenceError_GeofenceId
-var BatchDeleteGeofenceError_Error = &sBatchDeleteGeofenceError_Error
-
-var _BatchDeleteGeofenceErrorList = &s_BatchDeleteGeofenceErrorList
-var _BatchDeleteGeofenceErrorList_member = &s_BatchDeleteGeofenceErrorList_member
-
-var BatchEvaluateGeofencesError = &sBatchEvaluateGeofencesError
-var BatchEvaluateGeofencesError_DeviceId = &sBatchEvaluateGeofencesError_DeviceId
-var BatchEvaluateGeofencesError_SampleTime = &sBatchEvaluateGeofencesError_SampleTime
-var BatchEvaluateGeofencesError_Error = &sBatchEvaluateGeofencesError_Error
-
-var _BatchEvaluateGeofencesErrorList = &s_BatchEvaluateGeofencesErrorList
-var _BatchEvaluateGeofencesErrorList_member = &s_BatchEvaluateGeofencesErrorList_member
-
-var BatchGetDevicePositionError = &sBatchGetDevicePositionError
-var BatchGetDevicePositionError_DeviceId = &sBatchGetDevicePositionError_DeviceId
-var BatchGetDevicePositionError_Error = &sBatchGetDevicePositionError_Error
-
-var _BatchGetDevicePositionErrorList = &s_BatchGetDevicePositionErrorList
-var _BatchGetDevicePositionErrorList_member = &s_BatchGetDevicePositionErrorList_member
-
-var BatchItemError = &sBatchItemError
-var BatchItemError_Code = &sBatchItemError_Code
-var BatchItemError_Message = &sBatchItemError_Message
-
-var _BatchItemErrorCode = &s_BatchItemErrorCode
-
-var BatchPutGeofenceError = &sBatchPutGeofenceError
-var BatchPutGeofenceError_GeofenceId = &sBatchPutGeofenceError_GeofenceId
-var BatchPutGeofenceError_Error = &sBatchPutGeofenceError_Error
-
-var _BatchPutGeofenceErrorList = &s_BatchPutGeofenceErrorList
-var _BatchPutGeofenceErrorList_member = &s_BatchPutGeofenceErrorList_member
-
-var BatchPutGeofenceRequestEntry = &sBatchPutGeofenceRequestEntry
-var BatchPutGeofenceRequestEntry_GeofenceId = &sBatchPutGeofenceRequestEntry_GeofenceId
-var BatchPutGeofenceRequestEntry_Geometry = &sBatchPutGeofenceRequestEntry_Geometry
-var BatchPutGeofenceRequestEntry_GeofenceProperties = &sBatchPutGeofenceRequestEntry_GeofenceProperties
-
-var _BatchPutGeofenceRequestEntryList = &s_BatchPutGeofenceRequestEntryList
-var _BatchPutGeofenceRequestEntryList_member = &s_BatchPutGeofenceRequestEntryList_member
-
-var BatchPutGeofenceSuccess = &sBatchPutGeofenceSuccess
-var BatchPutGeofenceSuccess_GeofenceId = &sBatchPutGeofenceSuccess_GeofenceId
-var BatchPutGeofenceSuccess_CreateTime = &sBatchPutGeofenceSuccess_CreateTime
-var BatchPutGeofenceSuccess_UpdateTime = &sBatchPutGeofenceSuccess_UpdateTime
-
-var _BatchPutGeofenceSuccessList = &s_BatchPutGeofenceSuccessList
-var _BatchPutGeofenceSuccessList_member = &s_BatchPutGeofenceSuccessList_member
-
-var BatchUpdateDevicePositionError = &sBatchUpdateDevicePositionError
-var BatchUpdateDevicePositionError_DeviceId = &sBatchUpdateDevicePositionError_DeviceId
-var BatchUpdateDevicePositionError_SampleTime = &sBatchUpdateDevicePositionError_SampleTime
-var BatchUpdateDevicePositionError_Error = &sBatchUpdateDevicePositionError_Error
-
-var _BatchUpdateDevicePositionErrorList = &s_BatchUpdateDevicePositionErrorList
-var _BatchUpdateDevicePositionErrorList_member = &s_BatchUpdateDevicePositionErrorList_member
-
-var _BoundingBox = &s_BoundingBox
-var _BoundingBox_member = &s_BoundingBox_member
-
-var CalculateRouteCarModeOptions = &sCalculateRouteCarModeOptions
-var CalculateRouteCarModeOptions_AvoidFerries = &sCalculateRouteCarModeOptions_AvoidFerries
-var CalculateRouteCarModeOptions_AvoidTolls = &sCalculateRouteCarModeOptions_AvoidTolls
-
-var CalculateRouteMatrixSummary = &sCalculateRouteMatrixSummary
-var CalculateRouteMatrixSummary_DataSource = &sCalculateRouteMatrixSummary_DataSource
-var CalculateRouteMatrixSummary_RouteCount = &sCalculateRouteMatrixSummary_RouteCount
-var CalculateRouteMatrixSummary_ErrorCount = &sCalculateRouteMatrixSummary_ErrorCount
-var CalculateRouteMatrixSummary_DistanceUnit = &sCalculateRouteMatrixSummary_DistanceUnit
-
-var CalculateRouteSummary = &sCalculateRouteSummary
-var CalculateRouteSummary_RouteBBox = &sCalculateRouteSummary_RouteBBox
-var CalculateRouteSummary_DataSource = &sCalculateRouteSummary_DataSource
-var CalculateRouteSummary_Distance = &sCalculateRouteSummary_Distance
-var CalculateRouteSummary_DurationSeconds = &sCalculateRouteSummary_DurationSeconds
-var CalculateRouteSummary_DistanceUnit = &sCalculateRouteSummary_DistanceUnit
-
-var CalculateRouteTruckModeOptions = &sCalculateRouteTruckModeOptions
-var CalculateRouteTruckModeOptions_AvoidFerries = &sCalculateRouteTruckModeOptions_AvoidFerries
-var CalculateRouteTruckModeOptions_AvoidTolls = &sCalculateRouteTruckModeOptions_AvoidTolls
-var CalculateRouteTruckModeOptions_Dimensions = &sCalculateRouteTruckModeOptions_Dimensions
-var CalculateRouteTruckModeOptions_Weight = &sCalculateRouteTruckModeOptions_Weight
-
-var CellSignals = &sCellSignals
-var CellSignals_LteCellDetails = &sCellSignals_LteCellDetails
-
-var Circle = &sCircle
-var Circle_Center = &sCircle_Center
-var Circle_Radius = &sCircle_Radius
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var _CountryCode3 = &s_CountryCode3
-
-var _CountryCode3OrEmpty = &s_CountryCode3OrEmpty
-
-var _CountryCodeList = &s_CountryCodeList
-var _CountryCodeList_member = &s_CountryCodeList_member
-
-var _CustomLayer = &s_CustomLayer
-
-var _CustomLayerList = &s_CustomLayerList
-var _CustomLayerList_member = &s_CustomLayerList_member
-
-var DataSourceConfiguration = &sDataSourceConfiguration
-var DataSourceConfiguration_IntendedUse = &sDataSourceConfiguration_IntendedUse
-
-var _DeviceIdsList = &s_DeviceIdsList
-var _DeviceIdsList_member = &s_DeviceIdsList_member
-
-var DevicePosition = &sDevicePosition
-var DevicePosition_DeviceId = &sDevicePosition_DeviceId
-var DevicePosition_SampleTime = &sDevicePosition_SampleTime
-var DevicePosition_ReceivedTime = &sDevicePosition_ReceivedTime
-var DevicePosition_Position = &sDevicePosition_Position
-var DevicePosition_Accuracy = &sDevicePosition_Accuracy
-var DevicePosition_PositionProperties = &sDevicePosition_PositionProperties
-
-var _DevicePositionList = &s_DevicePositionList
-var _DevicePositionList_member = &s_DevicePositionList_member
-
-var DevicePositionUpdate = &sDevicePositionUpdate
-var DevicePositionUpdate_DeviceId = &sDevicePositionUpdate_DeviceId
-var DevicePositionUpdate_SampleTime = &sDevicePositionUpdate_SampleTime
-var DevicePositionUpdate_Position = &sDevicePositionUpdate_Position
-var DevicePositionUpdate_Accuracy = &sDevicePositionUpdate_Accuracy
-var DevicePositionUpdate_PositionProperties = &sDevicePositionUpdate_PositionProperties
-
-var _DevicePositionUpdateList = &s_DevicePositionUpdateList
-var _DevicePositionUpdateList_member = &s_DevicePositionUpdateList_member
-
-var DeviceState = &sDeviceState
-var DeviceState_DeviceId = &sDeviceState_DeviceId
-var DeviceState_SampleTime = &sDeviceState_SampleTime
-var DeviceState_Position = &sDeviceState_Position
-var DeviceState_Accuracy = &sDeviceState_Accuracy
-var DeviceState_Ipv4Address = &sDeviceState_Ipv4Address
-var DeviceState_WiFiAccessPoints = &sDeviceState_WiFiAccessPoints
-var DeviceState_CellSignals = &sDeviceState_CellSignals
-
-var _DimensionUnit = &s_DimensionUnit
-
-var _DistanceUnit = &s_DistanceUnit
-
-var _Earfcn = &s_Earfcn
-
-var _EutranCellId = &s_EutranCellId
-
-var _FilterPlaceCategoryList = &s_FilterPlaceCategoryList
-var _FilterPlaceCategoryList_member = &s_FilterPlaceCategoryList_member
-
-var ForecastedEvent = &sForecastedEvent
-var ForecastedEvent_EventId = &sForecastedEvent_EventId
-var ForecastedEvent_GeofenceId = &sForecastedEvent_GeofenceId
-var ForecastedEvent_IsDeviceInGeofence = &sForecastedEvent_IsDeviceInGeofence
-var ForecastedEvent_NearestDistance = &sForecastedEvent_NearestDistance
-var ForecastedEvent_EventType = &sForecastedEvent_EventType
-var ForecastedEvent_ForecastedBreachTime = &sForecastedEvent_ForecastedBreachTime
-var ForecastedEvent_GeofenceProperties = &sForecastedEvent_GeofenceProperties
-
-var _ForecastedEventsList = &s_ForecastedEventsList
-var _ForecastedEventsList_member = &s_ForecastedEventsList_member
-
-var _ForecastedGeofenceEventType = &s_ForecastedGeofenceEventType
-
-var ForecastGeofenceEventsDeviceState = &sForecastGeofenceEventsDeviceState
-var ForecastGeofenceEventsDeviceState_Position = &sForecastGeofenceEventsDeviceState_Position
-var ForecastGeofenceEventsDeviceState_Speed = &sForecastGeofenceEventsDeviceState_Speed
-
-var _GeoArn = &s_GeoArn
-
-var _GeoArnList = &s_GeoArnList
-var _GeoArnList_member = &s_GeoArnList_member
-
-var _GeoArnV2 = &s_GeoArnV2
-
-var GeofenceGeometry = &sGeofenceGeometry
-var GeofenceGeometry_Polygon = &sGeofenceGeometry_Polygon
-var GeofenceGeometry_Circle = &sGeofenceGeometry_Circle
-var GeofenceGeometry_Geobuf = &sGeofenceGeometry_Geobuf
-var GeofenceGeometry_MultiPolygon = &sGeofenceGeometry_MultiPolygon
-
-var _IamRoleArn = &s_IamRoleArn
-
-var _Id = &s_Id
-
-var _IdList = &s_IdList
-var _IdList_member = &s_IdList_member
-
-var InferredState = &sInferredState
-var InferredState_Position = &sInferredState_Position
-var InferredState_Accuracy = &sInferredState_Accuracy
-var InferredState_DeviationDistance = &sInferredState_DeviationDistance
-var InferredState_ProxyDetected = &sInferredState_ProxyDetected
-
-var _IntendedUse = &s_IntendedUse
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var _JobAction = &s_JobAction
-
-var JobActionOptions = &sJobActionOptions
-var JobActionOptions_ValidateAddress = &sJobActionOptions_ValidateAddress
-
-var JobError = &sJobError
-var JobError_Code = &sJobError_Code
-var JobError_Messages = &sJobError_Messages
-
-var _JobErrorCode = &s_JobErrorCode
-
-var _JobErrorMessage = &s_JobErrorMessage
-
-var _JobErrorMessagesList = &s_JobErrorMessagesList
-var _JobErrorMessagesList_member = &s_JobErrorMessagesList_member
-
-var _JobId = &s_JobId
-
-var _JobInputFormat = &s_JobInputFormat
-
-var _JobInputLocation = &s_JobInputLocation
-
-var JobInputOptions = &sJobInputOptions
-var JobInputOptions_Location = &sJobInputOptions_Location
-var JobInputOptions_Format = &sJobInputOptions_Format
-
-var _JobOutputFormat = &s_JobOutputFormat
-
-var _JobOutputLocation = &s_JobOutputLocation
-
-var JobOutputOptions = &sJobOutputOptions
-var JobOutputOptions_Format = &sJobOutputOptions_Format
-var JobOutputOptions_Location = &sJobOutputOptions_Location
-
-var JobsFilter = &sJobsFilter
-var JobsFilter_JobStatus = &sJobsFilter_JobStatus
-
-var _JobStatus = &s_JobStatus
-
-var _KmsKeyId = &s_KmsKeyId
-
-var _LanguageTag = &s_LanguageTag
-
-var _LargeToken = &s_LargeToken
-
-var Leg = &sLeg
-var Leg_StartPosition = &sLeg_StartPosition
-var Leg_EndPosition = &sLeg_EndPosition
-var Leg_Distance = &sLeg_Distance
-var Leg_DurationSeconds = &sLeg_DurationSeconds
-var Leg_Geometry = &sLeg_Geometry
-var Leg_Steps = &sLeg_Steps
-
-var LegGeometry = &sLegGeometry
-var LegGeometry_LineString = &sLegGeometry_LineString
-
-var _LegList = &s_LegList
-var _LegList_member = &s_LegList_member
-
-var _LinearRing = &s_LinearRing
-var _LinearRing_member = &s_LinearRing_member
-
-var _LinearRings = &s_LinearRings
-var _LinearRings_member = &s_LinearRings_member
-
-var _LineString = &s_LineString
-var _LineString_member = &s_LineString_member
-
-var ListDevicePositionsResponseEntry = &sListDevicePositionsResponseEntry
-var ListDevicePositionsResponseEntry_DeviceId = &sListDevicePositionsResponseEntry_DeviceId
-var ListDevicePositionsResponseEntry_SampleTime = &sListDevicePositionsResponseEntry_SampleTime
-var ListDevicePositionsResponseEntry_Position = &sListDevicePositionsResponseEntry_Position
-var ListDevicePositionsResponseEntry_Accuracy = &sListDevicePositionsResponseEntry_Accuracy
-var ListDevicePositionsResponseEntry_PositionProperties = &sListDevicePositionsResponseEntry_PositionProperties
-
-var _ListDevicePositionsResponseEntryList = &s_ListDevicePositionsResponseEntryList
-var _ListDevicePositionsResponseEntryList_member = &s_ListDevicePositionsResponseEntryList_member
-
-var ListGeofenceCollectionsResponseEntry = &sListGeofenceCollectionsResponseEntry
-var ListGeofenceCollectionsResponseEntry_CollectionName = &sListGeofenceCollectionsResponseEntry_CollectionName
-var ListGeofenceCollectionsResponseEntry_Description = &sListGeofenceCollectionsResponseEntry_Description
-var ListGeofenceCollectionsResponseEntry_PricingPlan = &sListGeofenceCollectionsResponseEntry_PricingPlan
-var ListGeofenceCollectionsResponseEntry_PricingPlanDataSource = &sListGeofenceCollectionsResponseEntry_PricingPlanDataSource
-var ListGeofenceCollectionsResponseEntry_CreateTime = &sListGeofenceCollectionsResponseEntry_CreateTime
-var ListGeofenceCollectionsResponseEntry_UpdateTime = &sListGeofenceCollectionsResponseEntry_UpdateTime
-
-var _ListGeofenceCollectionsResponseEntryList = &s_ListGeofenceCollectionsResponseEntryList
-var _ListGeofenceCollectionsResponseEntryList_member = &s_ListGeofenceCollectionsResponseEntryList_member
-
-var ListGeofenceResponseEntry = &sListGeofenceResponseEntry
-var ListGeofenceResponseEntry_GeofenceId = &sListGeofenceResponseEntry_GeofenceId
-var ListGeofenceResponseEntry_Geometry = &sListGeofenceResponseEntry_Geometry
-var ListGeofenceResponseEntry_Status = &sListGeofenceResponseEntry_Status
-var ListGeofenceResponseEntry_CreateTime = &sListGeofenceResponseEntry_CreateTime
-var ListGeofenceResponseEntry_UpdateTime = &sListGeofenceResponseEntry_UpdateTime
-var ListGeofenceResponseEntry_GeofenceProperties = &sListGeofenceResponseEntry_GeofenceProperties
-
-var _ListGeofenceResponseEntryList = &s_ListGeofenceResponseEntryList
-var _ListGeofenceResponseEntryList_member = &s_ListGeofenceResponseEntryList_member
-
-var ListJobsResponseEntry = &sListJobsResponseEntry
-var ListJobsResponseEntry_Action = &sListJobsResponseEntry_Action
-var ListJobsResponseEntry_ActionOptions = &sListJobsResponseEntry_ActionOptions
-var ListJobsResponseEntry_CreatedAt = &sListJobsResponseEntry_CreatedAt
-var ListJobsResponseEntry_ExecutionRoleArn = &sListJobsResponseEntry_ExecutionRoleArn
-var ListJobsResponseEntry_EndedAt = &sListJobsResponseEntry_EndedAt
-var ListJobsResponseEntry_Error = &sListJobsResponseEntry_Error
-var ListJobsResponseEntry_InputOptions = &sListJobsResponseEntry_InputOptions
-var ListJobsResponseEntry_JobId = &sListJobsResponseEntry_JobId
-var ListJobsResponseEntry_JobArn = &sListJobsResponseEntry_JobArn
-var ListJobsResponseEntry_Name = &sListJobsResponseEntry_Name
-var ListJobsResponseEntry_OutputOptions = &sListJobsResponseEntry_OutputOptions
-var ListJobsResponseEntry_Status = &sListJobsResponseEntry_Status
-var ListJobsResponseEntry_UpdatedAt = &sListJobsResponseEntry_UpdatedAt
-
-var _ListJobsResponseEntryList = &s_ListJobsResponseEntryList
-var _ListJobsResponseEntryList_member = &s_ListJobsResponseEntryList_member
-
-var ListKeysResponseEntry = &sListKeysResponseEntry
-var ListKeysResponseEntry_KeyName = &sListKeysResponseEntry_KeyName
-var ListKeysResponseEntry_ExpireTime = &sListKeysResponseEntry_ExpireTime
-var ListKeysResponseEntry_Description = &sListKeysResponseEntry_Description
-var ListKeysResponseEntry_Restrictions = &sListKeysResponseEntry_Restrictions
-var ListKeysResponseEntry_CreateTime = &sListKeysResponseEntry_CreateTime
-var ListKeysResponseEntry_UpdateTime = &sListKeysResponseEntry_UpdateTime
-
-var _ListKeysResponseEntryList = &s_ListKeysResponseEntryList
-var _ListKeysResponseEntryList_member = &s_ListKeysResponseEntryList_member
-
-var ListMapsResponseEntry = &sListMapsResponseEntry
-var ListMapsResponseEntry_MapName = &sListMapsResponseEntry_MapName
-var ListMapsResponseEntry_Description = &sListMapsResponseEntry_Description
-var ListMapsResponseEntry_DataSource = &sListMapsResponseEntry_DataSource
-var ListMapsResponseEntry_PricingPlan = &sListMapsResponseEntry_PricingPlan
-var ListMapsResponseEntry_CreateTime = &sListMapsResponseEntry_CreateTime
-var ListMapsResponseEntry_UpdateTime = &sListMapsResponseEntry_UpdateTime
-
-var _ListMapsResponseEntryList = &s_ListMapsResponseEntryList
-var _ListMapsResponseEntryList_member = &s_ListMapsResponseEntryList_member
-
-var ListPlaceIndexesResponseEntry = &sListPlaceIndexesResponseEntry
-var ListPlaceIndexesResponseEntry_IndexName = &sListPlaceIndexesResponseEntry_IndexName
-var ListPlaceIndexesResponseEntry_Description = &sListPlaceIndexesResponseEntry_Description
-var ListPlaceIndexesResponseEntry_DataSource = &sListPlaceIndexesResponseEntry_DataSource
-var ListPlaceIndexesResponseEntry_PricingPlan = &sListPlaceIndexesResponseEntry_PricingPlan
-var ListPlaceIndexesResponseEntry_CreateTime = &sListPlaceIndexesResponseEntry_CreateTime
-var ListPlaceIndexesResponseEntry_UpdateTime = &sListPlaceIndexesResponseEntry_UpdateTime
-
-var _ListPlaceIndexesResponseEntryList = &s_ListPlaceIndexesResponseEntryList
-var _ListPlaceIndexesResponseEntryList_member = &s_ListPlaceIndexesResponseEntryList_member
-
-var ListRouteCalculatorsResponseEntry = &sListRouteCalculatorsResponseEntry
-var ListRouteCalculatorsResponseEntry_CalculatorName = &sListRouteCalculatorsResponseEntry_CalculatorName
-var ListRouteCalculatorsResponseEntry_Description = &sListRouteCalculatorsResponseEntry_Description
-var ListRouteCalculatorsResponseEntry_DataSource = &sListRouteCalculatorsResponseEntry_DataSource
-var ListRouteCalculatorsResponseEntry_PricingPlan = &sListRouteCalculatorsResponseEntry_PricingPlan
-var ListRouteCalculatorsResponseEntry_CreateTime = &sListRouteCalculatorsResponseEntry_CreateTime
-var ListRouteCalculatorsResponseEntry_UpdateTime = &sListRouteCalculatorsResponseEntry_UpdateTime
-
-var _ListRouteCalculatorsResponseEntryList = &s_ListRouteCalculatorsResponseEntryList
-var _ListRouteCalculatorsResponseEntryList_member = &s_ListRouteCalculatorsResponseEntryList_member
-
-var ListTrackersResponseEntry = &sListTrackersResponseEntry
-var ListTrackersResponseEntry_TrackerName = &sListTrackersResponseEntry_TrackerName
-var ListTrackersResponseEntry_Description = &sListTrackersResponseEntry_Description
-var ListTrackersResponseEntry_PricingPlan = &sListTrackersResponseEntry_PricingPlan
-var ListTrackersResponseEntry_PricingPlanDataSource = &sListTrackersResponseEntry_PricingPlanDataSource
-var ListTrackersResponseEntry_CreateTime = &sListTrackersResponseEntry_CreateTime
-var ListTrackersResponseEntry_UpdateTime = &sListTrackersResponseEntry_UpdateTime
-
-var _ListTrackersResponseEntryList = &s_ListTrackersResponseEntryList
-var _ListTrackersResponseEntryList_member = &s_ListTrackersResponseEntryList_member
-
-var LteCellDetails = &sLteCellDetails
-var LteCellDetails_CellId = &sLteCellDetails_CellId
-var LteCellDetails_Mcc = &sLteCellDetails_Mcc
-var LteCellDetails_Mnc = &sLteCellDetails_Mnc
-var LteCellDetails_LocalId = &sLteCellDetails_LocalId
-var LteCellDetails_NetworkMeasurements = &sLteCellDetails_NetworkMeasurements
-var LteCellDetails_TimingAdvance = &sLteCellDetails_TimingAdvance
-var LteCellDetails_NrCapable = &sLteCellDetails_NrCapable
-var LteCellDetails_Rsrp = &sLteCellDetails_Rsrp
-var LteCellDetails_Rsrq = &sLteCellDetails_Rsrq
-var LteCellDetails_Tac = &sLteCellDetails_Tac
-
-var _LteCellDetailsList = &s_LteCellDetailsList
-var _LteCellDetailsList_member = &s_LteCellDetailsList_member
-
-var LteLocalId = &sLteLocalId
-var LteLocalId_Earfcn = &sLteLocalId_Earfcn
-var LteLocalId_Pci = &sLteLocalId_Pci
-
-var LteNetworkMeasurements = &sLteNetworkMeasurements
-var LteNetworkMeasurements_Earfcn = &sLteNetworkMeasurements_Earfcn
-var LteNetworkMeasurements_CellId = &sLteNetworkMeasurements_CellId
-var LteNetworkMeasurements_Pci = &sLteNetworkMeasurements_Pci
-var LteNetworkMeasurements_Rsrp = &sLteNetworkMeasurements_Rsrp
-var LteNetworkMeasurements_Rsrq = &sLteNetworkMeasurements_Rsrq
-
-var _LteNetworkMeasurementsList = &s_LteNetworkMeasurementsList
-var _LteNetworkMeasurementsList_member = &s_LteNetworkMeasurementsList_member
-
-var MapConfiguration = &sMapConfiguration
-var MapConfiguration_Style = &sMapConfiguration_Style
-var MapConfiguration_PoliticalView = &sMapConfiguration_PoliticalView
-var MapConfiguration_CustomLayers = &sMapConfiguration_CustomLayers
-
-var MapConfigurationUpdate = &sMapConfigurationUpdate
-var MapConfigurationUpdate_PoliticalView = &sMapConfigurationUpdate_PoliticalView
-var MapConfigurationUpdate_CustomLayers = &sMapConfigurationUpdate_CustomLayers
-
-var _MapStyle = &s_MapStyle
-
-var _MultiLinearRings = &s_MultiLinearRings
-var _MultiLinearRings_member = &s_MultiLinearRings_member
-
-var _NearestDistance = &s_NearestDistance
-
-var _OptimizationMode = &s_OptimizationMode
-
-var _Pci = &s_Pci
-
-var Place = &sPlace
-var Place_Label = &sPlace_Label
-var Place_Geometry = &sPlace_Geometry
-var Place_AddressNumber = &sPlace_AddressNumber
-var Place_Street = &sPlace_Street
-var Place_Neighborhood = &sPlace_Neighborhood
-var Place_Municipality = &sPlace_Municipality
-var Place_SubRegion = &sPlace_SubRegion
-var Place_Region = &sPlace_Region
-var Place_Country = &sPlace_Country
-var Place_PostalCode = &sPlace_PostalCode
-var Place_Interpolated = &sPlace_Interpolated
-var Place_TimeZone = &sPlace_TimeZone
-var Place_UnitType = &sPlace_UnitType
-var Place_UnitNumber = &sPlace_UnitNumber
-var Place_Categories = &sPlace_Categories
-var Place_SupplementalCategories = &sPlace_SupplementalCategories
-var Place_SubMunicipality = &sPlace_SubMunicipality
-
-var _PlaceCategory = &s_PlaceCategory
-
-var _PlaceCategoryList = &s_PlaceCategoryList
-var _PlaceCategoryList_member = &s_PlaceCategoryList_member
-
-var PlaceGeometry = &sPlaceGeometry
-var PlaceGeometry_Point = &sPlaceGeometry_Point
-
-var _PlaceId = &s_PlaceId
-
-var _PlaceIndexSearchResultLimit = &s_PlaceIndexSearchResultLimit
-
-var _PlaceSupplementalCategory = &s_PlaceSupplementalCategory
-
-var _PlaceSupplementalCategoryList = &s_PlaceSupplementalCategoryList
-var _PlaceSupplementalCategoryList_member = &s_PlaceSupplementalCategoryList_member
-
-var _Position = &s_Position
-var _Position_member = &s_Position_member
-
-var PositionalAccuracy = &sPositionalAccuracy
-var PositionalAccuracy_Horizontal = &sPositionalAccuracy_Horizontal
-
-var _PositionFiltering = &s_PositionFiltering
-
-var _PositionList = &s_PositionList
-var _PositionList_member = &s_PositionList_member
-
-var _PositionPropertyMap = &s_PositionPropertyMap
-var _PositionPropertyMap_key = &s_PositionPropertyMap_key
-var _PositionPropertyMap_value = &s_PositionPropertyMap_value
-
-var _PricingPlan = &s_PricingPlan
-
-var _PropertyMap = &s_PropertyMap
-var _PropertyMap_key = &s_PropertyMap_key
-var _PropertyMap_value = &s_PropertyMap_value
-
-var _RefererPattern = &s_RefererPattern
-
-var _RefererPatternList = &s_RefererPatternList
-var _RefererPatternList_member = &s_RefererPatternList_member
-
-var _ResourceDescription = &s_ResourceDescription
-
-var _ResourceName = &s_ResourceName
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _RouteMatrix = &s_RouteMatrix
-var _RouteMatrix_member = &s_RouteMatrix_member
-
-var RouteMatrixEntry = &sRouteMatrixEntry
-var RouteMatrixEntry_Distance = &sRouteMatrixEntry_Distance
-var RouteMatrixEntry_DurationSeconds = &sRouteMatrixEntry_DurationSeconds
-var RouteMatrixEntry_Error = &sRouteMatrixEntry_Error
-
-var RouteMatrixEntryError = &sRouteMatrixEntryError
-var RouteMatrixEntryError_Code = &sRouteMatrixEntryError_Code
-var RouteMatrixEntryError_Message = &sRouteMatrixEntryError_Message
-
-var _RouteMatrixErrorCode = &s_RouteMatrixErrorCode
-
-var _RouteMatrixRow = &s_RouteMatrixRow
-var _RouteMatrixRow_member = &s_RouteMatrixRow_member
-
-var _Rsrp = &s_Rsrp
-
-var _Rsrq = &s_Rsrq
-
-var SearchForPositionResult = &sSearchForPositionResult
-var SearchForPositionResult_Place = &sSearchForPositionResult_Place
-var SearchForPositionResult_Distance = &sSearchForPositionResult_Distance
-var SearchForPositionResult_PlaceId = &sSearchForPositionResult_PlaceId
-
-var _SearchForPositionResultList = &s_SearchForPositionResultList
-var _SearchForPositionResultList_member = &s_SearchForPositionResultList_member
-
-var SearchForSuggestionsResult = &sSearchForSuggestionsResult
-var SearchForSuggestionsResult_Text = &sSearchForSuggestionsResult_Text
-var SearchForSuggestionsResult_PlaceId = &sSearchForSuggestionsResult_PlaceId
-var SearchForSuggestionsResult_Categories = &sSearchForSuggestionsResult_Categories
-var SearchForSuggestionsResult_SupplementalCategories = &sSearchForSuggestionsResult_SupplementalCategories
-
-var _SearchForSuggestionsResultList = &s_SearchForSuggestionsResultList
-var _SearchForSuggestionsResultList_member = &s_SearchForSuggestionsResultList_member
-
-var SearchForTextResult = &sSearchForTextResult
-var SearchForTextResult_Place = &sSearchForTextResult_Place
-var SearchForTextResult_Distance = &sSearchForTextResult_Distance
-var SearchForTextResult_Relevance = &sSearchForTextResult_Relevance
-var SearchForTextResult_PlaceId = &sSearchForTextResult_PlaceId
-
-var _SearchForTextResultList = &s_SearchForTextResultList
-var _SearchForTextResultList_member = &s_SearchForTextResultList_member
-
-var SearchPlaceIndexForPositionSummary = &sSearchPlaceIndexForPositionSummary
-var SearchPlaceIndexForPositionSummary_Position = &sSearchPlaceIndexForPositionSummary_Position
-var SearchPlaceIndexForPositionSummary_MaxResults = &sSearchPlaceIndexForPositionSummary_MaxResults
-var SearchPlaceIndexForPositionSummary_DataSource = &sSearchPlaceIndexForPositionSummary_DataSource
-var SearchPlaceIndexForPositionSummary_Language = &sSearchPlaceIndexForPositionSummary_Language
-
-var SearchPlaceIndexForSuggestionsSummary = &sSearchPlaceIndexForSuggestionsSummary
-var SearchPlaceIndexForSuggestionsSummary_Text = &sSearchPlaceIndexForSuggestionsSummary_Text
-var SearchPlaceIndexForSuggestionsSummary_BiasPosition = &sSearchPlaceIndexForSuggestionsSummary_BiasPosition
-var SearchPlaceIndexForSuggestionsSummary_FilterBBox = &sSearchPlaceIndexForSuggestionsSummary_FilterBBox
-var SearchPlaceIndexForSuggestionsSummary_FilterCountries = &sSearchPlaceIndexForSuggestionsSummary_FilterCountries
-var SearchPlaceIndexForSuggestionsSummary_MaxResults = &sSearchPlaceIndexForSuggestionsSummary_MaxResults
-var SearchPlaceIndexForSuggestionsSummary_DataSource = &sSearchPlaceIndexForSuggestionsSummary_DataSource
-var SearchPlaceIndexForSuggestionsSummary_Language = &sSearchPlaceIndexForSuggestionsSummary_Language
-var SearchPlaceIndexForSuggestionsSummary_FilterCategories = &sSearchPlaceIndexForSuggestionsSummary_FilterCategories
-
-var SearchPlaceIndexForTextSummary = &sSearchPlaceIndexForTextSummary
-var SearchPlaceIndexForTextSummary_Text = &sSearchPlaceIndexForTextSummary_Text
-var SearchPlaceIndexForTextSummary_BiasPosition = &sSearchPlaceIndexForTextSummary_BiasPosition
-var SearchPlaceIndexForTextSummary_FilterBBox = &sSearchPlaceIndexForTextSummary_FilterBBox
-var SearchPlaceIndexForTextSummary_FilterCountries = &sSearchPlaceIndexForTextSummary_FilterCountries
-var SearchPlaceIndexForTextSummary_MaxResults = &sSearchPlaceIndexForTextSummary_MaxResults
-var SearchPlaceIndexForTextSummary_ResultBBox = &sSearchPlaceIndexForTextSummary_ResultBBox
-var SearchPlaceIndexForTextSummary_DataSource = &sSearchPlaceIndexForTextSummary_DataSource
-var SearchPlaceIndexForTextSummary_Language = &sSearchPlaceIndexForTextSummary_Language
-var SearchPlaceIndexForTextSummary_FilterCategories = &sSearchPlaceIndexForTextSummary_FilterCategories
-
-var _SensitiveBoolean = &s_SensitiveBoolean
-
-var _SensitiveDouble = &s_SensitiveDouble
-
-var _SensitiveInteger = &s_SensitiveInteger
-
-var _SensitiveString = &s_SensitiveString
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-
-var _Sha1CertificateFingerprint = &s_Sha1CertificateFingerprint
-
-var _SpeedUnit = &s_SpeedUnit
-
-var _Status = &s_Status
-
-var Step = &sStep
-var Step_StartPosition = &sStep_StartPosition
-var Step_EndPosition = &sStep_EndPosition
-var Step_Distance = &sStep_Distance
-var Step_DurationSeconds = &sStep_DurationSeconds
-var Step_GeometryOffset = &sStep_GeometryOffset
-
-var _StepList = &s_StepList
-var _StepList_member = &s_StepList_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var _Timestamp = &s_Timestamp
-
-var TimeZone = &sTimeZone
-var TimeZone_Name = &sTimeZone_Name
-var TimeZone_Offset = &sTimeZone_Offset
-
-var _Token = &s_Token
-
-var TrackingFilterGeometry = &sTrackingFilterGeometry
-var TrackingFilterGeometry_Polygon = &sTrackingFilterGeometry_Polygon
-
-var _TravelMode = &s_TravelMode
-
-var TruckDimensions = &sTruckDimensions
-var TruckDimensions_Length = &sTruckDimensions_Length
-var TruckDimensions_Height = &sTruckDimensions_Height
-var TruckDimensions_Width = &sTruckDimensions_Width
-var TruckDimensions_Unit = &sTruckDimensions_Unit
-
-var TruckWeight = &sTruckWeight
-var TruckWeight_Total = &sTruckWeight_Total
-var TruckWeight_Unit = &sTruckWeight_Unit
-
-var _Uuid = &s_Uuid
-
-var ValidateAddressActionOptions = &sValidateAddressActionOptions
-var ValidateAddressActionOptions_AdditionalFeatures = &sValidateAddressActionOptions_AdditionalFeatures
-
-var _ValidateAddressAdditionalFeature = &s_ValidateAddressAdditionalFeature
-
-var _ValidateAddressAdditionalFeatureList = &s_ValidateAddressAdditionalFeatureList
-var _ValidateAddressAdditionalFeatureList_member = &s_ValidateAddressAdditionalFeatureList_member
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_Reason = &sValidationException_Reason
-var ValidationException_FieldList = &sValidationException_FieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_Name = &sValidationExceptionField_Name
-var ValidationExceptionField_Message = &sValidationExceptionField_Message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var _ValidationExceptionReason = &s_ValidationExceptionReason
-
-var _VehicleWeightUnit = &s_VehicleWeightUnit
-
-var _WaypointPositionList = &s_WaypointPositionList
-var _WaypointPositionList_member = &s_WaypointPositionList_member
-
-var WiFiAccessPoint = &sWiFiAccessPoint
-var WiFiAccessPoint_MacAddress = &sWiFiAccessPoint_MacAddress
-var WiFiAccessPoint_Rss = &sWiFiAccessPoint_Rss
-
-var _WiFiAccessPointList = &s_WiFiAccessPointList
-var _WiFiAccessPointList_member = &s_WiFiAccessPointList_member
-
-var AssociateTrackerConsumerRequest = &sAssociateTrackerConsumerRequest
-var AssociateTrackerConsumerRequest_TrackerName = &sAssociateTrackerConsumerRequest_TrackerName
-var AssociateTrackerConsumerRequest_ConsumerArn = &sAssociateTrackerConsumerRequest_ConsumerArn
-
-var AssociateTrackerConsumerResponse = &sAssociateTrackerConsumerResponse
-
-var BatchDeleteDevicePositionHistoryRequest = &sBatchDeleteDevicePositionHistoryRequest
-var BatchDeleteDevicePositionHistoryRequest_TrackerName = &sBatchDeleteDevicePositionHistoryRequest_TrackerName
-var BatchDeleteDevicePositionHistoryRequest_DeviceIds = &sBatchDeleteDevicePositionHistoryRequest_DeviceIds
-
-var BatchDeleteDevicePositionHistoryResponse = &sBatchDeleteDevicePositionHistoryResponse
-var BatchDeleteDevicePositionHistoryResponse_Errors = &sBatchDeleteDevicePositionHistoryResponse_Errors
-
-var BatchDeleteGeofenceRequest = &sBatchDeleteGeofenceRequest
-var BatchDeleteGeofenceRequest_CollectionName = &sBatchDeleteGeofenceRequest_CollectionName
-var BatchDeleteGeofenceRequest_GeofenceIds = &sBatchDeleteGeofenceRequest_GeofenceIds
-
-var BatchDeleteGeofenceResponse = &sBatchDeleteGeofenceResponse
-var BatchDeleteGeofenceResponse_Errors = &sBatchDeleteGeofenceResponse_Errors
-
-var BatchEvaluateGeofencesRequest = &sBatchEvaluateGeofencesRequest
-var BatchEvaluateGeofencesRequest_CollectionName = &sBatchEvaluateGeofencesRequest_CollectionName
-var BatchEvaluateGeofencesRequest_DevicePositionUpdates = &sBatchEvaluateGeofencesRequest_DevicePositionUpdates
-
-var BatchEvaluateGeofencesResponse = &sBatchEvaluateGeofencesResponse
-var BatchEvaluateGeofencesResponse_Errors = &sBatchEvaluateGeofencesResponse_Errors
-
-var BatchGetDevicePositionRequest = &sBatchGetDevicePositionRequest
-var BatchGetDevicePositionRequest_TrackerName = &sBatchGetDevicePositionRequest_TrackerName
-var BatchGetDevicePositionRequest_DeviceIds = &sBatchGetDevicePositionRequest_DeviceIds
-
-var BatchGetDevicePositionResponse = &sBatchGetDevicePositionResponse
-var BatchGetDevicePositionResponse_Errors = &sBatchGetDevicePositionResponse_Errors
-var BatchGetDevicePositionResponse_DevicePositions = &sBatchGetDevicePositionResponse_DevicePositions
-
-var BatchPutGeofenceRequest = &sBatchPutGeofenceRequest
-var BatchPutGeofenceRequest_CollectionName = &sBatchPutGeofenceRequest_CollectionName
-var BatchPutGeofenceRequest_Entries = &sBatchPutGeofenceRequest_Entries
-
-var BatchPutGeofenceResponse = &sBatchPutGeofenceResponse
-var BatchPutGeofenceResponse_Successes = &sBatchPutGeofenceResponse_Successes
-var BatchPutGeofenceResponse_Errors = &sBatchPutGeofenceResponse_Errors
-
-var BatchUpdateDevicePositionRequest = &sBatchUpdateDevicePositionRequest
-var BatchUpdateDevicePositionRequest_TrackerName = &sBatchUpdateDevicePositionRequest_TrackerName
-var BatchUpdateDevicePositionRequest_Updates = &sBatchUpdateDevicePositionRequest_Updates
-
-var BatchUpdateDevicePositionResponse = &sBatchUpdateDevicePositionResponse
-var BatchUpdateDevicePositionResponse_Errors = &sBatchUpdateDevicePositionResponse_Errors
-
-var CalculateRouteRequest = &sCalculateRouteRequest
-var CalculateRouteRequest_CalculatorName = &sCalculateRouteRequest_CalculatorName
-var CalculateRouteRequest_DeparturePosition = &sCalculateRouteRequest_DeparturePosition
-var CalculateRouteRequest_DestinationPosition = &sCalculateRouteRequest_DestinationPosition
-var CalculateRouteRequest_WaypointPositions = &sCalculateRouteRequest_WaypointPositions
-var CalculateRouteRequest_TravelMode = &sCalculateRouteRequest_TravelMode
-var CalculateRouteRequest_DepartureTime = &sCalculateRouteRequest_DepartureTime
-var CalculateRouteRequest_DepartNow = &sCalculateRouteRequest_DepartNow
-var CalculateRouteRequest_DistanceUnit = &sCalculateRouteRequest_DistanceUnit
-var CalculateRouteRequest_IncludeLegGeometry = &sCalculateRouteRequest_IncludeLegGeometry
-var CalculateRouteRequest_CarModeOptions = &sCalculateRouteRequest_CarModeOptions
-var CalculateRouteRequest_TruckModeOptions = &sCalculateRouteRequest_TruckModeOptions
-var CalculateRouteRequest_ArrivalTime = &sCalculateRouteRequest_ArrivalTime
-var CalculateRouteRequest_OptimizeFor = &sCalculateRouteRequest_OptimizeFor
-var CalculateRouteRequest_Key = &sCalculateRouteRequest_Key
-
-var CalculateRouteMatrixRequest = &sCalculateRouteMatrixRequest
-var CalculateRouteMatrixRequest_CalculatorName = &sCalculateRouteMatrixRequest_CalculatorName
-var CalculateRouteMatrixRequest_DeparturePositions = &sCalculateRouteMatrixRequest_DeparturePositions
-var CalculateRouteMatrixRequest_DestinationPositions = &sCalculateRouteMatrixRequest_DestinationPositions
-var CalculateRouteMatrixRequest_TravelMode = &sCalculateRouteMatrixRequest_TravelMode
-var CalculateRouteMatrixRequest_DepartureTime = &sCalculateRouteMatrixRequest_DepartureTime
-var CalculateRouteMatrixRequest_DepartNow = &sCalculateRouteMatrixRequest_DepartNow
-var CalculateRouteMatrixRequest_DistanceUnit = &sCalculateRouteMatrixRequest_DistanceUnit
-var CalculateRouteMatrixRequest_CarModeOptions = &sCalculateRouteMatrixRequest_CarModeOptions
-var CalculateRouteMatrixRequest_TruckModeOptions = &sCalculateRouteMatrixRequest_TruckModeOptions
-var CalculateRouteMatrixRequest_Key = &sCalculateRouteMatrixRequest_Key
-
-var CalculateRouteMatrixResponse = &sCalculateRouteMatrixResponse
-var CalculateRouteMatrixResponse_RouteMatrix = &sCalculateRouteMatrixResponse_RouteMatrix
-var CalculateRouteMatrixResponse_SnappedDeparturePositions = &sCalculateRouteMatrixResponse_SnappedDeparturePositions
-var CalculateRouteMatrixResponse_SnappedDestinationPositions = &sCalculateRouteMatrixResponse_SnappedDestinationPositions
-var CalculateRouteMatrixResponse_Summary = &sCalculateRouteMatrixResponse_Summary
-
-var CalculateRouteResponse = &sCalculateRouteResponse
-var CalculateRouteResponse_Legs = &sCalculateRouteResponse_Legs
-var CalculateRouteResponse_Summary = &sCalculateRouteResponse_Summary
-
-var CancelJobRequest = &sCancelJobRequest
-var CancelJobRequest_JobId = &sCancelJobRequest_JobId
-
-var CancelJobResponse = &sCancelJobResponse
-var CancelJobResponse_JobArn = &sCancelJobResponse_JobArn
-var CancelJobResponse_JobId = &sCancelJobResponse_JobId
-var CancelJobResponse_Status = &sCancelJobResponse_Status
-
-var CreateGeofenceCollectionRequest = &sCreateGeofenceCollectionRequest
-var CreateGeofenceCollectionRequest_CollectionName = &sCreateGeofenceCollectionRequest_CollectionName
-var CreateGeofenceCollectionRequest_PricingPlan = &sCreateGeofenceCollectionRequest_PricingPlan
-var CreateGeofenceCollectionRequest_PricingPlanDataSource = &sCreateGeofenceCollectionRequest_PricingPlanDataSource
-var CreateGeofenceCollectionRequest_Description = &sCreateGeofenceCollectionRequest_Description
-var CreateGeofenceCollectionRequest_Tags = &sCreateGeofenceCollectionRequest_Tags
-var CreateGeofenceCollectionRequest_KmsKeyId = &sCreateGeofenceCollectionRequest_KmsKeyId
-
-var CreateGeofenceCollectionResponse = &sCreateGeofenceCollectionResponse
-var CreateGeofenceCollectionResponse_CollectionName = &sCreateGeofenceCollectionResponse_CollectionName
-var CreateGeofenceCollectionResponse_CollectionArn = &sCreateGeofenceCollectionResponse_CollectionArn
-var CreateGeofenceCollectionResponse_CreateTime = &sCreateGeofenceCollectionResponse_CreateTime
-
-var CreateKeyRequest = &sCreateKeyRequest
-var CreateKeyRequest_KeyName = &sCreateKeyRequest_KeyName
-var CreateKeyRequest_Restrictions = &sCreateKeyRequest_Restrictions
-var CreateKeyRequest_Description = &sCreateKeyRequest_Description
-var CreateKeyRequest_ExpireTime = &sCreateKeyRequest_ExpireTime
-var CreateKeyRequest_NoExpiry = &sCreateKeyRequest_NoExpiry
-var CreateKeyRequest_Tags = &sCreateKeyRequest_Tags
-
-var CreateKeyResponse = &sCreateKeyResponse
-var CreateKeyResponse_Key = &sCreateKeyResponse_Key
-var CreateKeyResponse_KeyArn = &sCreateKeyResponse_KeyArn
-var CreateKeyResponse_KeyName = &sCreateKeyResponse_KeyName
-var CreateKeyResponse_CreateTime = &sCreateKeyResponse_CreateTime
-
-var CreateMapRequest = &sCreateMapRequest
-var CreateMapRequest_MapName = &sCreateMapRequest_MapName
-var CreateMapRequest_Configuration = &sCreateMapRequest_Configuration
-var CreateMapRequest_PricingPlan = &sCreateMapRequest_PricingPlan
-var CreateMapRequest_Description = &sCreateMapRequest_Description
-var CreateMapRequest_Tags = &sCreateMapRequest_Tags
-
-var CreateMapResponse = &sCreateMapResponse
-var CreateMapResponse_MapName = &sCreateMapResponse_MapName
-var CreateMapResponse_MapArn = &sCreateMapResponse_MapArn
-var CreateMapResponse_CreateTime = &sCreateMapResponse_CreateTime
-
-var CreatePlaceIndexRequest = &sCreatePlaceIndexRequest
-var CreatePlaceIndexRequest_IndexName = &sCreatePlaceIndexRequest_IndexName
-var CreatePlaceIndexRequest_DataSource = &sCreatePlaceIndexRequest_DataSource
-var CreatePlaceIndexRequest_PricingPlan = &sCreatePlaceIndexRequest_PricingPlan
-var CreatePlaceIndexRequest_Description = &sCreatePlaceIndexRequest_Description
-var CreatePlaceIndexRequest_DataSourceConfiguration = &sCreatePlaceIndexRequest_DataSourceConfiguration
-var CreatePlaceIndexRequest_Tags = &sCreatePlaceIndexRequest_Tags
-
-var CreatePlaceIndexResponse = &sCreatePlaceIndexResponse
-var CreatePlaceIndexResponse_IndexName = &sCreatePlaceIndexResponse_IndexName
-var CreatePlaceIndexResponse_IndexArn = &sCreatePlaceIndexResponse_IndexArn
-var CreatePlaceIndexResponse_CreateTime = &sCreatePlaceIndexResponse_CreateTime
-
-var CreateRouteCalculatorRequest = &sCreateRouteCalculatorRequest
-var CreateRouteCalculatorRequest_CalculatorName = &sCreateRouteCalculatorRequest_CalculatorName
-var CreateRouteCalculatorRequest_DataSource = &sCreateRouteCalculatorRequest_DataSource
-var CreateRouteCalculatorRequest_PricingPlan = &sCreateRouteCalculatorRequest_PricingPlan
-var CreateRouteCalculatorRequest_Description = &sCreateRouteCalculatorRequest_Description
-var CreateRouteCalculatorRequest_Tags = &sCreateRouteCalculatorRequest_Tags
-
-var CreateRouteCalculatorResponse = &sCreateRouteCalculatorResponse
-var CreateRouteCalculatorResponse_CalculatorName = &sCreateRouteCalculatorResponse_CalculatorName
-var CreateRouteCalculatorResponse_CalculatorArn = &sCreateRouteCalculatorResponse_CalculatorArn
-var CreateRouteCalculatorResponse_CreateTime = &sCreateRouteCalculatorResponse_CreateTime
-
-var CreateTrackerRequest = &sCreateTrackerRequest
-var CreateTrackerRequest_TrackerName = &sCreateTrackerRequest_TrackerName
-var CreateTrackerRequest_PricingPlan = &sCreateTrackerRequest_PricingPlan
-var CreateTrackerRequest_KmsKeyId = &sCreateTrackerRequest_KmsKeyId
-var CreateTrackerRequest_PricingPlanDataSource = &sCreateTrackerRequest_PricingPlanDataSource
-var CreateTrackerRequest_Description = &sCreateTrackerRequest_Description
-var CreateTrackerRequest_Tags = &sCreateTrackerRequest_Tags
-var CreateTrackerRequest_PositionFiltering = &sCreateTrackerRequest_PositionFiltering
-var CreateTrackerRequest_EventBridgeEnabled = &sCreateTrackerRequest_EventBridgeEnabled
-var CreateTrackerRequest_KmsKeyEnableGeospatialQueries = &sCreateTrackerRequest_KmsKeyEnableGeospatialQueries
-
-var CreateTrackerResponse = &sCreateTrackerResponse
-var CreateTrackerResponse_TrackerName = &sCreateTrackerResponse_TrackerName
-var CreateTrackerResponse_TrackerArn = &sCreateTrackerResponse_TrackerArn
-var CreateTrackerResponse_CreateTime = &sCreateTrackerResponse_CreateTime
-
-var DeleteGeofenceCollectionRequest = &sDeleteGeofenceCollectionRequest
-var DeleteGeofenceCollectionRequest_CollectionName = &sDeleteGeofenceCollectionRequest_CollectionName
-
-var DeleteGeofenceCollectionResponse = &sDeleteGeofenceCollectionResponse
-
-var DeleteKeyRequest = &sDeleteKeyRequest
-var DeleteKeyRequest_KeyName = &sDeleteKeyRequest_KeyName
-var DeleteKeyRequest_ForceDelete = &sDeleteKeyRequest_ForceDelete
-
-var DeleteKeyResponse = &sDeleteKeyResponse
-
-var DeleteMapRequest = &sDeleteMapRequest
-var DeleteMapRequest_MapName = &sDeleteMapRequest_MapName
-
-var DeleteMapResponse = &sDeleteMapResponse
-
-var DeletePlaceIndexRequest = &sDeletePlaceIndexRequest
-var DeletePlaceIndexRequest_IndexName = &sDeletePlaceIndexRequest_IndexName
-
-var DeletePlaceIndexResponse = &sDeletePlaceIndexResponse
-
-var DeleteRouteCalculatorRequest = &sDeleteRouteCalculatorRequest
-var DeleteRouteCalculatorRequest_CalculatorName = &sDeleteRouteCalculatorRequest_CalculatorName
-
-var DeleteRouteCalculatorResponse = &sDeleteRouteCalculatorResponse
-
-var DeleteTrackerRequest = &sDeleteTrackerRequest
-var DeleteTrackerRequest_TrackerName = &sDeleteTrackerRequest_TrackerName
-
-var DeleteTrackerResponse = &sDeleteTrackerResponse
-
-var DescribeGeofenceCollectionRequest = &sDescribeGeofenceCollectionRequest
-var DescribeGeofenceCollectionRequest_CollectionName = &sDescribeGeofenceCollectionRequest_CollectionName
-
-var DescribeGeofenceCollectionResponse = &sDescribeGeofenceCollectionResponse
-var DescribeGeofenceCollectionResponse_CollectionName = &sDescribeGeofenceCollectionResponse_CollectionName
-var DescribeGeofenceCollectionResponse_CollectionArn = &sDescribeGeofenceCollectionResponse_CollectionArn
-var DescribeGeofenceCollectionResponse_Description = &sDescribeGeofenceCollectionResponse_Description
-var DescribeGeofenceCollectionResponse_PricingPlan = &sDescribeGeofenceCollectionResponse_PricingPlan
-var DescribeGeofenceCollectionResponse_PricingPlanDataSource = &sDescribeGeofenceCollectionResponse_PricingPlanDataSource
-var DescribeGeofenceCollectionResponse_KmsKeyId = &sDescribeGeofenceCollectionResponse_KmsKeyId
-var DescribeGeofenceCollectionResponse_Tags = &sDescribeGeofenceCollectionResponse_Tags
-var DescribeGeofenceCollectionResponse_CreateTime = &sDescribeGeofenceCollectionResponse_CreateTime
-var DescribeGeofenceCollectionResponse_UpdateTime = &sDescribeGeofenceCollectionResponse_UpdateTime
-var DescribeGeofenceCollectionResponse_GeofenceCount = &sDescribeGeofenceCollectionResponse_GeofenceCount
-
-var DescribeKeyRequest = &sDescribeKeyRequest
-var DescribeKeyRequest_KeyName = &sDescribeKeyRequest_KeyName
-
-var DescribeKeyResponse = &sDescribeKeyResponse
-var DescribeKeyResponse_Key = &sDescribeKeyResponse_Key
-var DescribeKeyResponse_KeyArn = &sDescribeKeyResponse_KeyArn
-var DescribeKeyResponse_KeyName = &sDescribeKeyResponse_KeyName
-var DescribeKeyResponse_Restrictions = &sDescribeKeyResponse_Restrictions
-var DescribeKeyResponse_CreateTime = &sDescribeKeyResponse_CreateTime
-var DescribeKeyResponse_ExpireTime = &sDescribeKeyResponse_ExpireTime
-var DescribeKeyResponse_UpdateTime = &sDescribeKeyResponse_UpdateTime
-var DescribeKeyResponse_Description = &sDescribeKeyResponse_Description
-var DescribeKeyResponse_Tags = &sDescribeKeyResponse_Tags
-
-var DescribeMapRequest = &sDescribeMapRequest
-var DescribeMapRequest_MapName = &sDescribeMapRequest_MapName
-
-var DescribeMapResponse = &sDescribeMapResponse
-var DescribeMapResponse_MapName = &sDescribeMapResponse_MapName
-var DescribeMapResponse_MapArn = &sDescribeMapResponse_MapArn
-var DescribeMapResponse_PricingPlan = &sDescribeMapResponse_PricingPlan
-var DescribeMapResponse_DataSource = &sDescribeMapResponse_DataSource
-var DescribeMapResponse_Configuration = &sDescribeMapResponse_Configuration
-var DescribeMapResponse_Description = &sDescribeMapResponse_Description
-var DescribeMapResponse_Tags = &sDescribeMapResponse_Tags
-var DescribeMapResponse_CreateTime = &sDescribeMapResponse_CreateTime
-var DescribeMapResponse_UpdateTime = &sDescribeMapResponse_UpdateTime
-
-var DescribePlaceIndexRequest = &sDescribePlaceIndexRequest
-var DescribePlaceIndexRequest_IndexName = &sDescribePlaceIndexRequest_IndexName
-
-var DescribePlaceIndexResponse = &sDescribePlaceIndexResponse
-var DescribePlaceIndexResponse_IndexName = &sDescribePlaceIndexResponse_IndexName
-var DescribePlaceIndexResponse_IndexArn = &sDescribePlaceIndexResponse_IndexArn
-var DescribePlaceIndexResponse_PricingPlan = &sDescribePlaceIndexResponse_PricingPlan
-var DescribePlaceIndexResponse_Description = &sDescribePlaceIndexResponse_Description
-var DescribePlaceIndexResponse_CreateTime = &sDescribePlaceIndexResponse_CreateTime
-var DescribePlaceIndexResponse_UpdateTime = &sDescribePlaceIndexResponse_UpdateTime
-var DescribePlaceIndexResponse_DataSource = &sDescribePlaceIndexResponse_DataSource
-var DescribePlaceIndexResponse_DataSourceConfiguration = &sDescribePlaceIndexResponse_DataSourceConfiguration
-var DescribePlaceIndexResponse_Tags = &sDescribePlaceIndexResponse_Tags
-
-var DescribeRouteCalculatorRequest = &sDescribeRouteCalculatorRequest
-var DescribeRouteCalculatorRequest_CalculatorName = &sDescribeRouteCalculatorRequest_CalculatorName
-
-var DescribeRouteCalculatorResponse = &sDescribeRouteCalculatorResponse
-var DescribeRouteCalculatorResponse_CalculatorName = &sDescribeRouteCalculatorResponse_CalculatorName
-var DescribeRouteCalculatorResponse_CalculatorArn = &sDescribeRouteCalculatorResponse_CalculatorArn
-var DescribeRouteCalculatorResponse_PricingPlan = &sDescribeRouteCalculatorResponse_PricingPlan
-var DescribeRouteCalculatorResponse_Description = &sDescribeRouteCalculatorResponse_Description
-var DescribeRouteCalculatorResponse_CreateTime = &sDescribeRouteCalculatorResponse_CreateTime
-var DescribeRouteCalculatorResponse_UpdateTime = &sDescribeRouteCalculatorResponse_UpdateTime
-var DescribeRouteCalculatorResponse_DataSource = &sDescribeRouteCalculatorResponse_DataSource
-var DescribeRouteCalculatorResponse_Tags = &sDescribeRouteCalculatorResponse_Tags
-
-var DescribeTrackerRequest = &sDescribeTrackerRequest
-var DescribeTrackerRequest_TrackerName = &sDescribeTrackerRequest_TrackerName
-
-var DescribeTrackerResponse = &sDescribeTrackerResponse
-var DescribeTrackerResponse_TrackerName = &sDescribeTrackerResponse_TrackerName
-var DescribeTrackerResponse_TrackerArn = &sDescribeTrackerResponse_TrackerArn
-var DescribeTrackerResponse_Description = &sDescribeTrackerResponse_Description
-var DescribeTrackerResponse_PricingPlan = &sDescribeTrackerResponse_PricingPlan
-var DescribeTrackerResponse_PricingPlanDataSource = &sDescribeTrackerResponse_PricingPlanDataSource
-var DescribeTrackerResponse_Tags = &sDescribeTrackerResponse_Tags
-var DescribeTrackerResponse_CreateTime = &sDescribeTrackerResponse_CreateTime
-var DescribeTrackerResponse_UpdateTime = &sDescribeTrackerResponse_UpdateTime
-var DescribeTrackerResponse_KmsKeyId = &sDescribeTrackerResponse_KmsKeyId
-var DescribeTrackerResponse_PositionFiltering = &sDescribeTrackerResponse_PositionFiltering
-var DescribeTrackerResponse_EventBridgeEnabled = &sDescribeTrackerResponse_EventBridgeEnabled
-var DescribeTrackerResponse_KmsKeyEnableGeospatialQueries = &sDescribeTrackerResponse_KmsKeyEnableGeospatialQueries
-
-var DisassociateTrackerConsumerRequest = &sDisassociateTrackerConsumerRequest
-var DisassociateTrackerConsumerRequest_TrackerName = &sDisassociateTrackerConsumerRequest_TrackerName
-var DisassociateTrackerConsumerRequest_ConsumerArn = &sDisassociateTrackerConsumerRequest_ConsumerArn
-
-var DisassociateTrackerConsumerResponse = &sDisassociateTrackerConsumerResponse
-
-var ForecastGeofenceEventsRequest = &sForecastGeofenceEventsRequest
-var ForecastGeofenceEventsRequest_CollectionName = &sForecastGeofenceEventsRequest_CollectionName
-var ForecastGeofenceEventsRequest_DeviceState = &sForecastGeofenceEventsRequest_DeviceState
-var ForecastGeofenceEventsRequest_TimeHorizonMinutes = &sForecastGeofenceEventsRequest_TimeHorizonMinutes
-var ForecastGeofenceEventsRequest_DistanceUnit = &sForecastGeofenceEventsRequest_DistanceUnit
-var ForecastGeofenceEventsRequest_SpeedUnit = &sForecastGeofenceEventsRequest_SpeedUnit
-var ForecastGeofenceEventsRequest_NextToken = &sForecastGeofenceEventsRequest_NextToken
-var ForecastGeofenceEventsRequest_MaxResults = &sForecastGeofenceEventsRequest_MaxResults
-
-var ForecastGeofenceEventsResponse = &sForecastGeofenceEventsResponse
-var ForecastGeofenceEventsResponse_ForecastedEvents = &sForecastGeofenceEventsResponse_ForecastedEvents
-var ForecastGeofenceEventsResponse_NextToken = &sForecastGeofenceEventsResponse_NextToken
-var ForecastGeofenceEventsResponse_DistanceUnit = &sForecastGeofenceEventsResponse_DistanceUnit
-var ForecastGeofenceEventsResponse_SpeedUnit = &sForecastGeofenceEventsResponse_SpeedUnit
-
-var GetDevicePositionHistoryRequest = &sGetDevicePositionHistoryRequest
-var GetDevicePositionHistoryRequest_TrackerName = &sGetDevicePositionHistoryRequest_TrackerName
-var GetDevicePositionHistoryRequest_DeviceId = &sGetDevicePositionHistoryRequest_DeviceId
-var GetDevicePositionHistoryRequest_NextToken = &sGetDevicePositionHistoryRequest_NextToken
-var GetDevicePositionHistoryRequest_StartTimeInclusive = &sGetDevicePositionHistoryRequest_StartTimeInclusive
-var GetDevicePositionHistoryRequest_EndTimeExclusive = &sGetDevicePositionHistoryRequest_EndTimeExclusive
-var GetDevicePositionHistoryRequest_MaxResults = &sGetDevicePositionHistoryRequest_MaxResults
-
-var GetDevicePositionHistoryResponse = &sGetDevicePositionHistoryResponse
-var GetDevicePositionHistoryResponse_DevicePositions = &sGetDevicePositionHistoryResponse_DevicePositions
-var GetDevicePositionHistoryResponse_NextToken = &sGetDevicePositionHistoryResponse_NextToken
-
-var GetDevicePositionRequest = &sGetDevicePositionRequest
-var GetDevicePositionRequest_TrackerName = &sGetDevicePositionRequest_TrackerName
-var GetDevicePositionRequest_DeviceId = &sGetDevicePositionRequest_DeviceId
-
-var GetDevicePositionResponse = &sGetDevicePositionResponse
-var GetDevicePositionResponse_DeviceId = &sGetDevicePositionResponse_DeviceId
-var GetDevicePositionResponse_SampleTime = &sGetDevicePositionResponse_SampleTime
-var GetDevicePositionResponse_ReceivedTime = &sGetDevicePositionResponse_ReceivedTime
-var GetDevicePositionResponse_Position = &sGetDevicePositionResponse_Position
-var GetDevicePositionResponse_Accuracy = &sGetDevicePositionResponse_Accuracy
-var GetDevicePositionResponse_PositionProperties = &sGetDevicePositionResponse_PositionProperties
-
-var GetGeofenceRequest = &sGetGeofenceRequest
-var GetGeofenceRequest_CollectionName = &sGetGeofenceRequest_CollectionName
-var GetGeofenceRequest_GeofenceId = &sGetGeofenceRequest_GeofenceId
-
-var GetGeofenceResponse = &sGetGeofenceResponse
-var GetGeofenceResponse_GeofenceId = &sGetGeofenceResponse_GeofenceId
-var GetGeofenceResponse_Geometry = &sGetGeofenceResponse_Geometry
-var GetGeofenceResponse_Status = &sGetGeofenceResponse_Status
-var GetGeofenceResponse_CreateTime = &sGetGeofenceResponse_CreateTime
-var GetGeofenceResponse_UpdateTime = &sGetGeofenceResponse_UpdateTime
-var GetGeofenceResponse_GeofenceProperties = &sGetGeofenceResponse_GeofenceProperties
-
-var GetJobRequest = &sGetJobRequest
-var GetJobRequest_JobId = &sGetJobRequest_JobId
-
-var GetJobResponse = &sGetJobResponse
-var GetJobResponse_Action = &sGetJobResponse_Action
-var GetJobResponse_ActionOptions = &sGetJobResponse_ActionOptions
-var GetJobResponse_CreatedAt = &sGetJobResponse_CreatedAt
-var GetJobResponse_EndedAt = &sGetJobResponse_EndedAt
-var GetJobResponse_Error = &sGetJobResponse_Error
-var GetJobResponse_ExecutionRoleArn = &sGetJobResponse_ExecutionRoleArn
-var GetJobResponse_InputOptions = &sGetJobResponse_InputOptions
-var GetJobResponse_JobArn = &sGetJobResponse_JobArn
-var GetJobResponse_JobId = &sGetJobResponse_JobId
-var GetJobResponse_Name = &sGetJobResponse_Name
-var GetJobResponse_OutputOptions = &sGetJobResponse_OutputOptions
-var GetJobResponse_Status = &sGetJobResponse_Status
-var GetJobResponse_UpdatedAt = &sGetJobResponse_UpdatedAt
-var GetJobResponse_Tags = &sGetJobResponse_Tags
-
-var GetMapGlyphsRequest = &sGetMapGlyphsRequest
-var GetMapGlyphsRequest_MapName = &sGetMapGlyphsRequest_MapName
-var GetMapGlyphsRequest_FontStack = &sGetMapGlyphsRequest_FontStack
-var GetMapGlyphsRequest_FontUnicodeRange = &sGetMapGlyphsRequest_FontUnicodeRange
-var GetMapGlyphsRequest_Key = &sGetMapGlyphsRequest_Key
-
-var GetMapGlyphsResponse = &sGetMapGlyphsResponse
-var GetMapGlyphsResponse_Blob = &sGetMapGlyphsResponse_Blob
-var GetMapGlyphsResponse_ContentType = &sGetMapGlyphsResponse_ContentType
-var GetMapGlyphsResponse_CacheControl = &sGetMapGlyphsResponse_CacheControl
-
-var GetMapSpritesRequest = &sGetMapSpritesRequest
-var GetMapSpritesRequest_MapName = &sGetMapSpritesRequest_MapName
-var GetMapSpritesRequest_FileName = &sGetMapSpritesRequest_FileName
-var GetMapSpritesRequest_Key = &sGetMapSpritesRequest_Key
-
-var GetMapSpritesResponse = &sGetMapSpritesResponse
-var GetMapSpritesResponse_Blob = &sGetMapSpritesResponse_Blob
-var GetMapSpritesResponse_ContentType = &sGetMapSpritesResponse_ContentType
-var GetMapSpritesResponse_CacheControl = &sGetMapSpritesResponse_CacheControl
-
-var GetMapStyleDescriptorRequest = &sGetMapStyleDescriptorRequest
-var GetMapStyleDescriptorRequest_MapName = &sGetMapStyleDescriptorRequest_MapName
-var GetMapStyleDescriptorRequest_Key = &sGetMapStyleDescriptorRequest_Key
-
-var GetMapStyleDescriptorResponse = &sGetMapStyleDescriptorResponse
-var GetMapStyleDescriptorResponse_Blob = &sGetMapStyleDescriptorResponse_Blob
-var GetMapStyleDescriptorResponse_ContentType = &sGetMapStyleDescriptorResponse_ContentType
-var GetMapStyleDescriptorResponse_CacheControl = &sGetMapStyleDescriptorResponse_CacheControl
-
-var GetMapTileRequest = &sGetMapTileRequest
-var GetMapTileRequest_MapName = &sGetMapTileRequest_MapName
-var GetMapTileRequest_Z = &sGetMapTileRequest_Z
-var GetMapTileRequest_X = &sGetMapTileRequest_X
-var GetMapTileRequest_Y = &sGetMapTileRequest_Y
-var GetMapTileRequest_Key = &sGetMapTileRequest_Key
-
-var GetMapTileResponse = &sGetMapTileResponse
-var GetMapTileResponse_Blob = &sGetMapTileResponse_Blob
-var GetMapTileResponse_ContentType = &sGetMapTileResponse_ContentType
-var GetMapTileResponse_CacheControl = &sGetMapTileResponse_CacheControl
-
-var GetPlaceRequest = &sGetPlaceRequest
-var GetPlaceRequest_IndexName = &sGetPlaceRequest_IndexName
-var GetPlaceRequest_PlaceId = &sGetPlaceRequest_PlaceId
-var GetPlaceRequest_Language = &sGetPlaceRequest_Language
-var GetPlaceRequest_Key = &sGetPlaceRequest_Key
-
-var GetPlaceResponse = &sGetPlaceResponse
-var GetPlaceResponse_Place = &sGetPlaceResponse_Place
-
-var ListDevicePositionsRequest = &sListDevicePositionsRequest
-var ListDevicePositionsRequest_TrackerName = &sListDevicePositionsRequest_TrackerName
-var ListDevicePositionsRequest_MaxResults = &sListDevicePositionsRequest_MaxResults
-var ListDevicePositionsRequest_NextToken = &sListDevicePositionsRequest_NextToken
-var ListDevicePositionsRequest_FilterGeometry = &sListDevicePositionsRequest_FilterGeometry
-
-var ListDevicePositionsResponse = &sListDevicePositionsResponse
-var ListDevicePositionsResponse_Entries = &sListDevicePositionsResponse_Entries
-var ListDevicePositionsResponse_NextToken = &sListDevicePositionsResponse_NextToken
-
-var ListGeofenceCollectionsRequest = &sListGeofenceCollectionsRequest
-var ListGeofenceCollectionsRequest_MaxResults = &sListGeofenceCollectionsRequest_MaxResults
-var ListGeofenceCollectionsRequest_NextToken = &sListGeofenceCollectionsRequest_NextToken
-
-var ListGeofenceCollectionsResponse = &sListGeofenceCollectionsResponse
-var ListGeofenceCollectionsResponse_Entries = &sListGeofenceCollectionsResponse_Entries
-var ListGeofenceCollectionsResponse_NextToken = &sListGeofenceCollectionsResponse_NextToken
-
-var ListGeofencesRequest = &sListGeofencesRequest
-var ListGeofencesRequest_CollectionName = &sListGeofencesRequest_CollectionName
-var ListGeofencesRequest_NextToken = &sListGeofencesRequest_NextToken
-var ListGeofencesRequest_MaxResults = &sListGeofencesRequest_MaxResults
-
-var ListGeofencesResponse = &sListGeofencesResponse
-var ListGeofencesResponse_Entries = &sListGeofencesResponse_Entries
-var ListGeofencesResponse_NextToken = &sListGeofencesResponse_NextToken
-
-var ListJobsRequest = &sListJobsRequest
-var ListJobsRequest_Filter = &sListJobsRequest_Filter
-var ListJobsRequest_MaxResults = &sListJobsRequest_MaxResults
-var ListJobsRequest_NextToken = &sListJobsRequest_NextToken
-
-var ListJobsResponse = &sListJobsResponse
-var ListJobsResponse_Entries = &sListJobsResponse_Entries
-var ListJobsResponse_NextToken = &sListJobsResponse_NextToken
-
-var ListKeysRequest = &sListKeysRequest
-var ListKeysRequest_MaxResults = &sListKeysRequest_MaxResults
-var ListKeysRequest_NextToken = &sListKeysRequest_NextToken
-var ListKeysRequest_Filter = &sListKeysRequest_Filter
-
-var ListKeysResponse = &sListKeysResponse
-var ListKeysResponse_Entries = &sListKeysResponse_Entries
-var ListKeysResponse_NextToken = &sListKeysResponse_NextToken
-
-var ListMapsRequest = &sListMapsRequest
-var ListMapsRequest_MaxResults = &sListMapsRequest_MaxResults
-var ListMapsRequest_NextToken = &sListMapsRequest_NextToken
-
-var ListMapsResponse = &sListMapsResponse
-var ListMapsResponse_Entries = &sListMapsResponse_Entries
-var ListMapsResponse_NextToken = &sListMapsResponse_NextToken
-
-var ListPlaceIndexesRequest = &sListPlaceIndexesRequest
-var ListPlaceIndexesRequest_MaxResults = &sListPlaceIndexesRequest_MaxResults
-var ListPlaceIndexesRequest_NextToken = &sListPlaceIndexesRequest_NextToken
-
-var ListPlaceIndexesResponse = &sListPlaceIndexesResponse
-var ListPlaceIndexesResponse_Entries = &sListPlaceIndexesResponse_Entries
-var ListPlaceIndexesResponse_NextToken = &sListPlaceIndexesResponse_NextToken
-
-var ListRouteCalculatorsRequest = &sListRouteCalculatorsRequest
-var ListRouteCalculatorsRequest_MaxResults = &sListRouteCalculatorsRequest_MaxResults
-var ListRouteCalculatorsRequest_NextToken = &sListRouteCalculatorsRequest_NextToken
-
-var ListRouteCalculatorsResponse = &sListRouteCalculatorsResponse
-var ListRouteCalculatorsResponse_Entries = &sListRouteCalculatorsResponse_Entries
-var ListRouteCalculatorsResponse_NextToken = &sListRouteCalculatorsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var ListTrackerConsumersRequest = &sListTrackerConsumersRequest
-var ListTrackerConsumersRequest_TrackerName = &sListTrackerConsumersRequest_TrackerName
-var ListTrackerConsumersRequest_MaxResults = &sListTrackerConsumersRequest_MaxResults
-var ListTrackerConsumersRequest_NextToken = &sListTrackerConsumersRequest_NextToken
-
-var ListTrackerConsumersResponse = &sListTrackerConsumersResponse
-var ListTrackerConsumersResponse_ConsumerArns = &sListTrackerConsumersResponse_ConsumerArns
-var ListTrackerConsumersResponse_NextToken = &sListTrackerConsumersResponse_NextToken
-
-var ListTrackersRequest = &sListTrackersRequest
-var ListTrackersRequest_MaxResults = &sListTrackersRequest_MaxResults
-var ListTrackersRequest_NextToken = &sListTrackersRequest_NextToken
-
-var ListTrackersResponse = &sListTrackersResponse
-var ListTrackersResponse_Entries = &sListTrackersResponse_Entries
-var ListTrackersResponse_NextToken = &sListTrackersResponse_NextToken
-
-var PutGeofenceRequest = &sPutGeofenceRequest
-var PutGeofenceRequest_CollectionName = &sPutGeofenceRequest_CollectionName
-var PutGeofenceRequest_GeofenceId = &sPutGeofenceRequest_GeofenceId
-var PutGeofenceRequest_Geometry = &sPutGeofenceRequest_Geometry
-var PutGeofenceRequest_GeofenceProperties = &sPutGeofenceRequest_GeofenceProperties
-
-var PutGeofenceResponse = &sPutGeofenceResponse
-var PutGeofenceResponse_GeofenceId = &sPutGeofenceResponse_GeofenceId
-var PutGeofenceResponse_CreateTime = &sPutGeofenceResponse_CreateTime
-var PutGeofenceResponse_UpdateTime = &sPutGeofenceResponse_UpdateTime
-
-var SearchPlaceIndexForPositionRequest = &sSearchPlaceIndexForPositionRequest
-var SearchPlaceIndexForPositionRequest_IndexName = &sSearchPlaceIndexForPositionRequest_IndexName
-var SearchPlaceIndexForPositionRequest_Position = &sSearchPlaceIndexForPositionRequest_Position
-var SearchPlaceIndexForPositionRequest_MaxResults = &sSearchPlaceIndexForPositionRequest_MaxResults
-var SearchPlaceIndexForPositionRequest_Language = &sSearchPlaceIndexForPositionRequest_Language
-var SearchPlaceIndexForPositionRequest_Key = &sSearchPlaceIndexForPositionRequest_Key
-
-var SearchPlaceIndexForPositionResponse = &sSearchPlaceIndexForPositionResponse
-var SearchPlaceIndexForPositionResponse_Summary = &sSearchPlaceIndexForPositionResponse_Summary
-var SearchPlaceIndexForPositionResponse_Results = &sSearchPlaceIndexForPositionResponse_Results
-
-var SearchPlaceIndexForSuggestionsRequest = &sSearchPlaceIndexForSuggestionsRequest
-var SearchPlaceIndexForSuggestionsRequest_IndexName = &sSearchPlaceIndexForSuggestionsRequest_IndexName
-var SearchPlaceIndexForSuggestionsRequest_Text = &sSearchPlaceIndexForSuggestionsRequest_Text
-var SearchPlaceIndexForSuggestionsRequest_BiasPosition = &sSearchPlaceIndexForSuggestionsRequest_BiasPosition
-var SearchPlaceIndexForSuggestionsRequest_FilterBBox = &sSearchPlaceIndexForSuggestionsRequest_FilterBBox
-var SearchPlaceIndexForSuggestionsRequest_FilterCountries = &sSearchPlaceIndexForSuggestionsRequest_FilterCountries
-var SearchPlaceIndexForSuggestionsRequest_MaxResults = &sSearchPlaceIndexForSuggestionsRequest_MaxResults
-var SearchPlaceIndexForSuggestionsRequest_Language = &sSearchPlaceIndexForSuggestionsRequest_Language
-var SearchPlaceIndexForSuggestionsRequest_FilterCategories = &sSearchPlaceIndexForSuggestionsRequest_FilterCategories
-var SearchPlaceIndexForSuggestionsRequest_Key = &sSearchPlaceIndexForSuggestionsRequest_Key
-
-var SearchPlaceIndexForSuggestionsResponse = &sSearchPlaceIndexForSuggestionsResponse
-var SearchPlaceIndexForSuggestionsResponse_Summary = &sSearchPlaceIndexForSuggestionsResponse_Summary
-var SearchPlaceIndexForSuggestionsResponse_Results = &sSearchPlaceIndexForSuggestionsResponse_Results
-
-var SearchPlaceIndexForTextRequest = &sSearchPlaceIndexForTextRequest
-var SearchPlaceIndexForTextRequest_IndexName = &sSearchPlaceIndexForTextRequest_IndexName
-var SearchPlaceIndexForTextRequest_Text = &sSearchPlaceIndexForTextRequest_Text
-var SearchPlaceIndexForTextRequest_BiasPosition = &sSearchPlaceIndexForTextRequest_BiasPosition
-var SearchPlaceIndexForTextRequest_FilterBBox = &sSearchPlaceIndexForTextRequest_FilterBBox
-var SearchPlaceIndexForTextRequest_FilterCountries = &sSearchPlaceIndexForTextRequest_FilterCountries
-var SearchPlaceIndexForTextRequest_MaxResults = &sSearchPlaceIndexForTextRequest_MaxResults
-var SearchPlaceIndexForTextRequest_Language = &sSearchPlaceIndexForTextRequest_Language
-var SearchPlaceIndexForTextRequest_FilterCategories = &sSearchPlaceIndexForTextRequest_FilterCategories
-var SearchPlaceIndexForTextRequest_Key = &sSearchPlaceIndexForTextRequest_Key
-
-var SearchPlaceIndexForTextResponse = &sSearchPlaceIndexForTextResponse
-var SearchPlaceIndexForTextResponse_Summary = &sSearchPlaceIndexForTextResponse_Summary
-var SearchPlaceIndexForTextResponse_Results = &sSearchPlaceIndexForTextResponse_Results
-
-var StartJobRequest = &sStartJobRequest
-var StartJobRequest_ClientToken = &sStartJobRequest_ClientToken
-var StartJobRequest_Action = &sStartJobRequest_Action
-var StartJobRequest_ActionOptions = &sStartJobRequest_ActionOptions
-var StartJobRequest_ExecutionRoleArn = &sStartJobRequest_ExecutionRoleArn
-var StartJobRequest_InputOptions = &sStartJobRequest_InputOptions
-var StartJobRequest_Name = &sStartJobRequest_Name
-var StartJobRequest_OutputOptions = &sStartJobRequest_OutputOptions
-var StartJobRequest_Tags = &sStartJobRequest_Tags
-
-var StartJobResponse = &sStartJobResponse
-var StartJobResponse_CreatedAt = &sStartJobResponse_CreatedAt
-var StartJobResponse_JobArn = &sStartJobResponse_JobArn
-var StartJobResponse_JobId = &sStartJobResponse_JobId
-var StartJobResponse_Status = &sStartJobResponse_Status
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateGeofenceCollectionRequest = &sUpdateGeofenceCollectionRequest
-var UpdateGeofenceCollectionRequest_CollectionName = &sUpdateGeofenceCollectionRequest_CollectionName
-var UpdateGeofenceCollectionRequest_PricingPlan = &sUpdateGeofenceCollectionRequest_PricingPlan
-var UpdateGeofenceCollectionRequest_PricingPlanDataSource = &sUpdateGeofenceCollectionRequest_PricingPlanDataSource
-var UpdateGeofenceCollectionRequest_Description = &sUpdateGeofenceCollectionRequest_Description
-
-var UpdateGeofenceCollectionResponse = &sUpdateGeofenceCollectionResponse
-var UpdateGeofenceCollectionResponse_CollectionName = &sUpdateGeofenceCollectionResponse_CollectionName
-var UpdateGeofenceCollectionResponse_CollectionArn = &sUpdateGeofenceCollectionResponse_CollectionArn
-var UpdateGeofenceCollectionResponse_UpdateTime = &sUpdateGeofenceCollectionResponse_UpdateTime
-
-var UpdateKeyRequest = &sUpdateKeyRequest
-var UpdateKeyRequest_KeyName = &sUpdateKeyRequest_KeyName
-var UpdateKeyRequest_Description = &sUpdateKeyRequest_Description
-var UpdateKeyRequest_ExpireTime = &sUpdateKeyRequest_ExpireTime
-var UpdateKeyRequest_NoExpiry = &sUpdateKeyRequest_NoExpiry
-var UpdateKeyRequest_ForceUpdate = &sUpdateKeyRequest_ForceUpdate
-var UpdateKeyRequest_Restrictions = &sUpdateKeyRequest_Restrictions
-
-var UpdateKeyResponse = &sUpdateKeyResponse
-var UpdateKeyResponse_KeyArn = &sUpdateKeyResponse_KeyArn
-var UpdateKeyResponse_KeyName = &sUpdateKeyResponse_KeyName
-var UpdateKeyResponse_UpdateTime = &sUpdateKeyResponse_UpdateTime
-
-var UpdateMapRequest = &sUpdateMapRequest
-var UpdateMapRequest_MapName = &sUpdateMapRequest_MapName
-var UpdateMapRequest_PricingPlan = &sUpdateMapRequest_PricingPlan
-var UpdateMapRequest_Description = &sUpdateMapRequest_Description
-var UpdateMapRequest_ConfigurationUpdate = &sUpdateMapRequest_ConfigurationUpdate
-
-var UpdateMapResponse = &sUpdateMapResponse
-var UpdateMapResponse_MapName = &sUpdateMapResponse_MapName
-var UpdateMapResponse_MapArn = &sUpdateMapResponse_MapArn
-var UpdateMapResponse_UpdateTime = &sUpdateMapResponse_UpdateTime
-
-var UpdatePlaceIndexRequest = &sUpdatePlaceIndexRequest
-var UpdatePlaceIndexRequest_IndexName = &sUpdatePlaceIndexRequest_IndexName
-var UpdatePlaceIndexRequest_PricingPlan = &sUpdatePlaceIndexRequest_PricingPlan
-var UpdatePlaceIndexRequest_Description = &sUpdatePlaceIndexRequest_Description
-var UpdatePlaceIndexRequest_DataSourceConfiguration = &sUpdatePlaceIndexRequest_DataSourceConfiguration
-
-var UpdatePlaceIndexResponse = &sUpdatePlaceIndexResponse
-var UpdatePlaceIndexResponse_IndexName = &sUpdatePlaceIndexResponse_IndexName
-var UpdatePlaceIndexResponse_IndexArn = &sUpdatePlaceIndexResponse_IndexArn
-var UpdatePlaceIndexResponse_UpdateTime = &sUpdatePlaceIndexResponse_UpdateTime
-
-var UpdateRouteCalculatorRequest = &sUpdateRouteCalculatorRequest
-var UpdateRouteCalculatorRequest_CalculatorName = &sUpdateRouteCalculatorRequest_CalculatorName
-var UpdateRouteCalculatorRequest_PricingPlan = &sUpdateRouteCalculatorRequest_PricingPlan
-var UpdateRouteCalculatorRequest_Description = &sUpdateRouteCalculatorRequest_Description
-
-var UpdateRouteCalculatorResponse = &sUpdateRouteCalculatorResponse
-var UpdateRouteCalculatorResponse_CalculatorName = &sUpdateRouteCalculatorResponse_CalculatorName
-var UpdateRouteCalculatorResponse_CalculatorArn = &sUpdateRouteCalculatorResponse_CalculatorArn
-var UpdateRouteCalculatorResponse_UpdateTime = &sUpdateRouteCalculatorResponse_UpdateTime
-
-var UpdateTrackerRequest = &sUpdateTrackerRequest
-var UpdateTrackerRequest_TrackerName = &sUpdateTrackerRequest_TrackerName
-var UpdateTrackerRequest_PricingPlan = &sUpdateTrackerRequest_PricingPlan
-var UpdateTrackerRequest_PricingPlanDataSource = &sUpdateTrackerRequest_PricingPlanDataSource
-var UpdateTrackerRequest_Description = &sUpdateTrackerRequest_Description
-var UpdateTrackerRequest_PositionFiltering = &sUpdateTrackerRequest_PositionFiltering
-var UpdateTrackerRequest_EventBridgeEnabled = &sUpdateTrackerRequest_EventBridgeEnabled
-var UpdateTrackerRequest_KmsKeyEnableGeospatialQueries = &sUpdateTrackerRequest_KmsKeyEnableGeospatialQueries
-
-var UpdateTrackerResponse = &sUpdateTrackerResponse
-var UpdateTrackerResponse_TrackerName = &sUpdateTrackerResponse_TrackerName
-var UpdateTrackerResponse_TrackerArn = &sUpdateTrackerResponse_TrackerArn
-var UpdateTrackerResponse_UpdateTime = &sUpdateTrackerResponse_UpdateTime
-
-var VerifyDevicePositionRequest = &sVerifyDevicePositionRequest
-var VerifyDevicePositionRequest_TrackerName = &sVerifyDevicePositionRequest_TrackerName
-var VerifyDevicePositionRequest_DeviceState = &sVerifyDevicePositionRequest_DeviceState
-var VerifyDevicePositionRequest_DistanceUnit = &sVerifyDevicePositionRequest_DistanceUnit
-
-var VerifyDevicePositionResponse = &sVerifyDevicePositionResponse
-var VerifyDevicePositionResponse_InferredState = &sVerifyDevicePositionResponse_InferredState
-var VerifyDevicePositionResponse_DeviceId = &sVerifyDevicePositionResponse_DeviceId
-var VerifyDevicePositionResponse_SampleTime = &sVerifyDevicePositionResponse_SampleTime
-var VerifyDevicePositionResponse_ReceivedTime = &sVerifyDevicePositionResponse_ReceivedTime
-var VerifyDevicePositionResponse_DistanceUnit = &sVerifyDevicePositionResponse_DistanceUnit
-
-var LocationService = &smithy.ServiceSchema{Schema: &s_LocationService, Version: "2020-11-19"}
+var sNIIY = s(&iNIIY, nil, &t1, kO, &eNIIY)
+var sytLf = s(&iytLf, nil, &t2, kO, &eytLf)
+var s2suU = s(&i2suU, nil, &t3, kO, &e2suU)
+var sixtl = s(&iixtl, nil, &t4, kO, &eixtl)
+var sBM20 = s(&iBM20, nil, &t5, kO, &eBM20)
+var sqMj3 = s(&iqMj3, nil, &t6, kO, &eqMj3)
+var sgTEg = s(&igTEg, nil, &t7, kO, &egTEg)
+var sDfl1 = s(&iDfl1, nil, &t8, kO, &eDfl1)
+var soabd = s(&ioabd, nil, &t9, kO, &eoabd)
+var sfrtt = s(&ifrtt, nil, &t10, kO, &efrtt)
+var sVIiq = s(&iVIiq, nil, &t11, kO, &eVIiq)
+var sXfSL = s(&iXfSL, nil, &t12, kO, &eXfSL)
+var svdgj = s(&ivdgj, nil, &t13, kO, &evdgj)
+var sSnJR = s(&iSnJR, nil, &t14, kO, &eSnJR)
+var sMPLo = s(&iMPLo, nil, &t15, kO, &eMPLo)
+var sVowi = s(&iVowi, nil, &t16, kO, &eVowi)
+var saTQK = s(&iaTQK, nil, &t17, kO, &eaTQK)
+var s0G6k = s(&i0G6k, nil, &t18, kO, &e0G6k)
+var sQNPC = s(&iQNPC, nil, &t19, kO, &eQNPC)
+var sGcRn = s(&iGcRn, nil, &t20, kO, &eGcRn)
+var slwOX = s(&ilwOX, nil, &t21, kO, &elwOX)
+var sF7Ph = s(&iF7Ph, nil, &t22, kO, &eF7Ph)
+var sEL1o = s(&iEL1o, nil, &t23, kO, &eEL1o)
+var sEUEY = s(&iEUEY, nil, &t24, kO, &eEUEY)
+var sChJD = s(&iChJD, nil, &t25, kO, &eChJD)
+var s83h1 = s(&i83h1, nil, &t26, kO, &e83h1)
+var sgwQR = s(&igwQR, nil, &t27, kO, &egwQR)
+var sd0RE = s(&id0RE, nil, &t28, kO, &ed0RE)
+var sNPZz = s(&iNPZz, nil, &t29, kO, &eNPZz)
+var s1fk2 = s(&i1fk2, nil, &t30, kO, &e1fk2)
+var sc2oI = s(&ic2oI, nil, &t31, kO, &ec2oI)
+var sc6yF = s(&ic6yF, nil, &t32, kO, &ec6yF)
+var soaQM = s(&ioaQM, nil, &t33, kO, &eoaQM)
+var sp1Pl = s(&ip1Pl, nil, &t34, kO, &ep1Pl)
+var s5WQK = s(&i5WQK, nil, &t35, kO, &e5WQK)
+var skwtt = s(&ikwtt, nil, &t36, kO, &ekwtt)
+var s5Z43 = s(&i5Z43, nil, &t37, kO, &e5Z43)
+var sczQR = s(&iczQR, nil, &t38, kO, &eczQR)
+var sOSep = s(&iOSep, nil, &t39, kO, &eOSep)
+var s72wO = s(&i72wO, nil, &t40, kO, &e72wO)
+var sbYB0 = s(&ibYB0, nil, &t41, kO, &ebYB0)
+var sFbq1 = s(&iFbq1, nil, &t42, kO, &eFbq1)
+var sveWg = s(&iveWg, nil, &t43, kO, &eveWg)
+var sxwQA = s(&ixwQA, nil, &t44, kO, &exwQA)
+var sbnVo = s(&ibnVo, nil, &t45, kO, &ebnVo)
+var sqLbl = s(&iqLbl, nil, &t46, kO, &eqLbl)
+var sFesO = s(&iFesO, nil, &t47, kO, &eFesO)
+var sM9Sf = s(&iM9Sf, nil, &t48, kO, &eM9Sf)
+var sKgtn = s(&iKgtn, nil, &t49, kO, &eKgtn)
+var sPFvf = s(&iPFvf, nil, &t50, kO, &ePFvf)
+var s5oGf = s(&i5oGf, nil, &t51, kO, &e5oGf)
+var sqe3L = s(&iqe3L, nil, &t52, kO, &eqe3L)
+var sbkwP = s(&ibkwP, nil, &t53, kO, &ebkwP)
+var sWo1q = s(&iWo1q, nil, &t54, kO, &eWo1q)
+var s4V6r = s(&i4V6r, nil, &t55, kO, &e4V6r)
+var sTF9d = s(&iTF9d, nil, &t56, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t57, kO, &edZFM)
+var srtWm = s(&irtWm, nil, &t58, kO, &ertWm)
+var slycx = s(&ilycx, nil, &t59, kO, &elycx)
+var ssA3i = s(&isA3i, nil, &t60, kO, &esA3i)
+var slmWo = s(&ilmWo, nil, &t61, kO, &elmWo)
+var sARik = s(&iARik, nil, &t62, kO, &eARik)
+var sLUU4 = s(&iLUU4, nil, &t63, kO, &eLUU4)
+var szRmK = s(&izRmK, nil, &t64, kO, &ezRmK)
+var sW1wL = s(&iW1wL, nil, nil, kV, &eW1wL)
+var srhKV = s(&irhKV, &mrhKV, &t65, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, &t66, ks, &exSnA)
+var sNXPs = s(&iNXPs, &mNXPs, nil, kT, &eNXPs)
+var sXOqZ = f("Package", &i75my, nil, nil, ks, &eXOqZ)
+var ss63K = f("CertificateFingerprint", &iqrjj, nil, nil, ks, &es63K)
+var sAMK8 = s(&iAMK8, &mAMK8, nil, kL, &eAMK8)
+var sR8WZ = f("member", &iNXPs, &mNXPs, nil, kT, &eR8WZ)
+var s75my = s(&i75my, nil, nil, ks, &e75my)
+var sfvLd = s(&ifvLd, nil, &t67, ks, &efvLd)
+var sWWSX = s(&iWWSX, nil, nil, ks, &eWWSX)
+var se4b6 = s(&ie4b6, &me4b6, nil, kL, &ee4b6)
+var s0UOt = f("member", &iWWSX, nil, nil, ks, &e0UOt)
+var sdvHr = s(&idvHr, &mdvHr, nil, kT, &edvHr)
+var shnDe = f("KeyStatus", &iMUhg, nil, nil, ks, &ehnDe)
+var sUyab = s(&iUyab, &mUyab, nil, kT, &eUyab)
+var sMJdz = f("AllowActions", &ie4b6, &me4b6, nil, kL, &eMJdz)
+var sotTP = f("AllowResources", &iagUy, &magUy, nil, kL, &eotTP)
+var sX3MS = f("AllowReferers", &i0JM4, &m0JM4, nil, kL, &eX3MS)
+var s9fb4 = f("AllowAndroidApps", &iAMK8, &mAMK8, nil, kL, &e9fb4)
+var sBoKR = f("AllowAppleApps", &iC7Uk, &mC7Uk, nil, kL, &eBoKR)
+var s9YPM = s(&i9YPM, &m9YPM, nil, kT, &e9YPM)
+var sJxum = f("BundleId", &iOn6f, nil, nil, ks, &eJxum)
+var sC7Uk = s(&iC7Uk, &mC7Uk, nil, kL, &eC7Uk)
+var sL6Wl = f("member", &i9YPM, &m9YPM, nil, kT, &eL6Wl)
+var sOn6f = s(&iOn6f, nil, nil, ks, &eOn6f)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sz0F0 = s(&iz0F0, &mz0F0, nil, kL, &ez0F0)
+var sJcM8 = f("member", &ic9eP, nil, nil, ks, &eJcM8)
+var spWQj = s(&ipWQj, nil, &t67, kb, &epWQj)
+var sMj9z = s(&iMj9z, &mMj9z, nil, kT, &eMj9z)
+var sg4hF = f("DeviceId", &itlYD, nil, nil, ks, &eg4hF)
+var sDZhe = f("Error", &iwI3R, &mwI3R, nil, kT, &eDZhe)
+var sezmH = s(&iezmH, &mezmH, nil, kL, &eezmH)
+var sgo5y = f("member", &iMj9z, &mMj9z, nil, kT, &ego5y)
+var sA3gu = s(&iA3gu, &mA3gu, nil, kT, &eA3gu)
+var sXFKn = f("GeofenceId", &itlYD, nil, nil, ks, &eXFKn)
+var sbley = f("Error", &iwI3R, &mwI3R, nil, kT, &ebley)
+var sd5Pe = s(&id5Pe, &md5Pe, nil, kL, &ed5Pe)
+var sT6az = f("member", &iA3gu, &mA3gu, nil, kT, &eT6az)
+var stQ5a = s(&itQ5a, &mtQ5a, nil, kT, &etQ5a)
+var sHwFf = f("DeviceId", &itlYD, nil, nil, ks, &eHwFf)
+var sVe8k = f("SampleTime", &inIVj, nil, &t68, kt, &eVe8k)
+var s9N2Z = f("Error", &iwI3R, &mwI3R, nil, kT, &e9N2Z)
+var sVRCh = s(&iVRCh, &mVRCh, nil, kL, &eVRCh)
+var sSdK4 = f("member", &itQ5a, &mtQ5a, nil, kT, &eSdK4)
+var s3hxc = s(&i3hxc, &m3hxc, nil, kT, &e3hxc)
+var sslW1 = f("DeviceId", &itlYD, nil, nil, ks, &eslW1)
+var snxBw = f("Error", &iwI3R, &mwI3R, nil, kT, &enxBw)
+var soiTB = s(&ioiTB, &moiTB, nil, kL, &eoiTB)
+var szPzR = f("member", &i3hxc, &m3hxc, nil, kT, &ezPzR)
+var swI3R = s(&iwI3R, &mwI3R, nil, kT, &ewI3R)
+var s7AvO = f("Code", &iaPfn, nil, nil, ks, &e7AvO)
+var sPwwf = f("Message", &pString, nil, nil, ks, &ePwwf)
+var saPfn = s(&iaPfn, nil, nil, ks, &eaPfn)
+var sNBw4 = s(&iNBw4, &mNBw4, nil, kT, &eNBw4)
+var sMGEt = f("GeofenceId", &itlYD, nil, nil, ks, &eMGEt)
+var sWqz6 = f("Error", &iwI3R, &mwI3R, nil, kT, &eWqz6)
+var sfJYK = s(&ifJYK, &mfJYK, nil, kL, &efJYK)
+var skD2v = f("member", &iNBw4, &mNBw4, nil, kT, &ekD2v)
+var seDk2 = s(&ieDk2, &meDk2, nil, kT, &eeDk2)
+var shn9x = f("GeofenceId", &itlYD, nil, nil, ks, &ehn9x)
+var sFWiU = f("Geometry", &iJ1kF, &mJ1kF, nil, kT, &eFWiU)
+var ssKK1 = f("GeofenceProperties", &iIbfG, &mIbfG, &t69, kM, &esKK1)
+var skn2t = s(&ikn2t, &mkn2t, nil, kL, &ekn2t)
+var sf0tc = f("member", &ieDk2, &meDk2, nil, kT, &ef0tc)
+var sQY5X = s(&iQY5X, &mQY5X, nil, kT, &eQY5X)
+var saLLl = f("GeofenceId", &itlYD, nil, nil, ks, &eaLLl)
+var sWFNC = f("CreateTime", &inIVj, nil, &t68, kt, &eWFNC)
+var sMwZL = f("UpdateTime", &inIVj, nil, &t68, kt, &eMwZL)
+var sl4vl = s(&il4vl, &ml4vl, nil, kL, &el4vl)
+var sx7r7 = f("member", &iQY5X, &mQY5X, nil, kT, &ex7r7)
+var sUJhz = s(&iUJhz, &mUJhz, nil, kT, &eUJhz)
+var swtAi = f("DeviceId", &itlYD, nil, nil, ks, &ewtAi)
+var sw7V1 = f("SampleTime", &inIVj, nil, &t68, kt, &ew7V1)
+var swHFw = f("Error", &iwI3R, &mwI3R, nil, kT, &ewHFw)
+var siXZz = s(&iiXZz, &miXZz, nil, kL, &eiXZz)
+var sytme = f("member", &iUJhz, &mUJhz, nil, kT, &eytme)
+var s6u13 = s(&i6u13, &m6u13, &t67, kL, &e6u13)
+var s2GHO = f("member", &pDouble, nil, nil, kx, &e2GHO)
+var shZlh = s(&ihZlh, &mhZlh, nil, kT, &ehZlh)
+var sCwAY = f("AvoidFerries", &iTLo5, nil, &t69, kz, &eCwAY)
+var shtkb = f("AvoidTolls", &iTLo5, nil, &t69, kz, &ehtkb)
+var ssJ4G = s(&isJ4G, &msJ4G, nil, kT, &esJ4G)
+var sV2g2 = f("DataSource", &pString, nil, nil, ks, &eV2g2)
+var s0E1H = f("RouteCount", &pInteger, nil, nil, ki, &e0E1H)
+var sgjJW = f("ErrorCount", &pInteger, nil, nil, ki, &egjJW)
+var sKgrx = f("DistanceUnit", &iT8Gj, nil, nil, ks, &eKgrx)
+var sJfHA = s(&iJfHA, &mJfHA, nil, kT, &eJfHA)
+var sZTFh = f("RouteBBox", &i6u13, &m6u13, &t69, kL, &eZTFh)
+var s86P6 = f("DataSource", &pString, nil, nil, ks, &e86P6)
+var sGb2q = f("Distance", &iQQ6j, nil, &t69, kx, &eGb2q)
+var sFUqi = f("DurationSeconds", &iQQ6j, nil, &t69, kx, &eFUqi)
+var sz7ke = f("DistanceUnit", &iT8Gj, nil, nil, ks, &ez7ke)
+var sTtLH = s(&iTtLH, &mTtLH, nil, kT, &eTtLH)
+var sHQF2 = f("AvoidFerries", &iTLo5, nil, &t69, kz, &eHQF2)
+var sLRoT = f("AvoidTolls", &iTLo5, nil, &t69, kz, &eLRoT)
+var s0UMz = f("Dimensions", &ikyqk, &mkyqk, nil, kT, &e0UMz)
+var sn6WA = f("Weight", &isyWe, &msyWe, nil, kT, &en6WA)
+var sRdqy = s(&iRdqy, &mRdqy, nil, kT, &eRdqy)
+var saWv3 = f("LteCellDetails", &iJKMs, &mJKMs, nil, kL, &eaWv3)
+var scNDP = s(&icNDP, &mcNDP, &t67, kT, &ecNDP)
+var sh2Km = f("Center", &i6RL9, &m6RL9, &t69, kL, &eh2Km)
+var sR4cK = f("Radius", &iQQ6j, nil, &t69, kx, &eR4cK)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t70, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, &t66, ks, &eNc7w)
+var sm3WX = s(&im3WX, nil, &t67, ks, &em3WX)
+var sx2He = s(&ix2He, nil, &t67, ks, &ex2He)
+var srvdj = s(&irvdj, &mrvdj, nil, kL, &ervdj)
+var scqDM = f("member", &im3WX, nil, &t69, ks, &ecqDM)
+var sglpg = s(&iglpg, nil, nil, ks, &eglpg)
+var sqkRe = s(&iqkRe, &mqkRe, nil, kL, &eqkRe)
+var s1yv5 = f("member", &iglpg, nil, nil, ks, &e1yv5)
+var sG8qt = s(&iG8qt, &mG8qt, nil, kT, &eG8qt)
+var siwdd = f("IntendedUse", &iOG9f, nil, nil, ks, &eiwdd)
+var s67qq = s(&i67qq, &m67qq, nil, kL, &e67qq)
+var slJHS = f("member", &itlYD, nil, nil, ks, &elJHS)
+var seaEi = s(&ieaEi, &meaEi, nil, kT, &eeaEi)
+var s5u2D = f("DeviceId", &itlYD, nil, nil, ks, &e5u2D)
+var sxF0F = f("SampleTime", &inIVj, nil, &t68, kt, &exF0F)
+var sn9aP = f("ReceivedTime", &inIVj, nil, &t68, kt, &en9aP)
+var scutZ = f("Position", &i6RL9, &m6RL9, &t69, kL, &ecutZ)
+var s1Q5l = f("Accuracy", &ikXUG, &mkXUG, nil, kT, &e1Q5l)
+var symvw = f("PositionProperties", &ixwu4, &mxwu4, &t69, kM, &eymvw)
+var sA5bG = s(&iA5bG, &mA5bG, nil, kL, &eA5bG)
+var soxrM = f("member", &ieaEi, &meaEi, nil, kT, &eoxrM)
+var sx2FW = s(&ix2FW, &mx2FW, nil, kT, &ex2FW)
+var sNgLN = f("DeviceId", &itlYD, nil, nil, ks, &eNgLN)
+var sjTtV = f("SampleTime", &inIVj, nil, &t68, kt, &ejTtV)
+var sHY3m = f("Position", &i6RL9, &m6RL9, &t69, kL, &eHY3m)
+var sNgml = f("Accuracy", &ikXUG, &mkXUG, nil, kT, &eNgml)
+var sZzrQ = f("PositionProperties", &ixwu4, &mxwu4, &t69, kM, &eZzrQ)
+var sXyn6 = s(&iXyn6, &mXyn6, nil, kL, &eXyn6)
+var s8A62 = f("member", &ix2FW, &mx2FW, nil, kT, &e8A62)
+var sNuWn = s(&iNuWn, &mNuWn, nil, kT, &eNuWn)
+var s74o0 = f("DeviceId", &itlYD, nil, nil, ks, &e74o0)
+var sWcY5 = f("SampleTime", &inIVj, nil, &t68, kt, &eWcY5)
+var sv36J = f("Position", &i6RL9, &m6RL9, &t69, kL, &ev36J)
+var sKQeg = f("Accuracy", &ikXUG, &mkXUG, nil, kT, &eKQeg)
+var s9Cvd = f("Ipv4Address", &pString, nil, nil, ks, &e9Cvd)
+var sn4jx = f("WiFiAccessPoints", &ic2a1, &mc2a1, nil, kL, &en4jx)
+var sdSn1 = f("CellSignals", &iRdqy, &mRdqy, nil, kT, &edSn1)
+var smd25 = s(&imd25, nil, nil, ks, &emd25)
+var sT8Gj = s(&iT8Gj, nil, nil, ks, &eT8Gj)
+var sBuTU = s(&iBuTU, nil, nil, ki, &eBuTU)
+var shYKr = s(&ihYKr, nil, nil, ki, &ehYKr)
+var sXnwn = s(&iXnwn, &mXnwn, nil, kL, &eXnwn)
+var sjL72 = f("member", &iSeDR, nil, &t69, ks, &ejL72)
+var s4XPE = s(&i4XPE, &m4XPE, nil, kT, &e4XPE)
+var s2AGn = f("EventId", &iSyfD, nil, nil, ks, &e2AGn)
+var smaGT = f("GeofenceId", &itlYD, nil, nil, ks, &emaGT)
+var soqKM = f("IsDeviceInGeofence", &pBoolean, nil, nil, kz, &eoqKM)
+var sX7If = f("NearestDistance", &iY2VZ, nil, nil, kx, &eX7If)
+var sdDYG = f("EventType", &i3VeI, nil, nil, ks, &edDYG)
+var shK7E = f("ForecastedBreachTime", &inIVj, nil, &t68, kt, &ehK7E)
+var s8eIg = f("GeofenceProperties", &iIbfG, &mIbfG, &t69, kM, &e8eIg)
+var swicf = s(&iwicf, &mwicf, nil, kL, &ewicf)
+var s6FnS = f("member", &i4XPE, &m4XPE, nil, kT, &e6FnS)
+var s3VeI = s(&i3VeI, nil, nil, ks, &e3VeI)
+var slP03 = s(&ilP03, &mlP03, nil, kT, &elP03)
+var sbGS4 = f("Position", &i6RL9, &m6RL9, &t69, kL, &ebGS4)
+var sb2F8 = f("Speed", &pDouble, nil, nil, kx, &eb2F8)
+var smSZC = s(&imSZC, nil, nil, ks, &emSZC)
+var sagUy = s(&iagUy, &magUy, nil, kL, &eagUy)
+var sSjo8 = f("member", &iIQ4I, nil, nil, ks, &eSjo8)
+var sIQ4I = s(&iIQ4I, nil, nil, ks, &eIQ4I)
+var sJ1kF = s(&iJ1kF, &mJ1kF, nil, kT, &eJ1kF)
+var svPBP = f("Polygon", &iEW6Q, &mEW6Q, nil, kL, &evPBP)
+var scBx3 = f("Circle", &icNDP, &mcNDP, &t69, kT, &ecBx3)
+var sMOmt = f("Geobuf", &ipWQj, nil, &t69, kb, &eMOmt)
+var s3qUX = f("MultiPolygon", &ilUV9, &mlUV9, nil, kL, &e3qUX)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var stlYD = s(&itlYD, nil, nil, ks, &etlYD)
+var sRt53 = s(&iRt53, &mRt53, nil, kL, &eRt53)
+var sWEe2 = f("member", &itlYD, nil, nil, ks, &eWEe2)
+var s6fhx = s(&i6fhx, &m6fhx, nil, kT, &e6fhx)
+var sH0Ir = f("Position", &i6RL9, &m6RL9, &t69, kL, &eH0Ir)
+var sllrQ = f("Accuracy", &ikXUG, &mkXUG, nil, kT, &ellrQ)
+var sG3Qs = f("DeviationDistance", &pDouble, nil, nil, kx, &eG3Qs)
+var sUizQ = f("ProxyDetected", &pBoolean, nil, nil, kz, &eUizQ)
+var sOG9f = s(&iOG9f, nil, nil, ks, &eOG9f)
+var sw1MU = s(&iw1MU, &mw1MU, &t71, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, &t66, ks, &evx6u)
+var sYA5z = s(&iYA5z, nil, nil, ks, &eYA5z)
+var sx9DO = s(&ix9DO, &mx9DO, nil, kT, &ex9DO)
+var sQHXi = f("ValidateAddress", &iRf7y, &mRf7y, nil, kT, &eQHXi)
+var s8Paw = s(&i8Paw, &m8Paw, nil, kT, &e8Paw)
+var sT4mW = f("Code", &iu8fd, nil, nil, ks, &eT4mW)
+var sCqTp = f("Messages", &iV7E6, &mV7E6, nil, kL, &eCqTp)
+var su8fd = s(&iu8fd, nil, nil, ks, &eu8fd)
+var sF3vW = s(&iF3vW, nil, nil, ks, &eF3vW)
+var sV7E6 = s(&iV7E6, &mV7E6, nil, kL, &eV7E6)
+var s8uFD = f("member", &iF3vW, nil, nil, ks, &e8uFD)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var swtDB = s(&iwtDB, nil, nil, ks, &ewtDB)
+var sUblp = s(&iUblp, nil, nil, ks, &eUblp)
+var s1yWj = s(&i1yWj, &m1yWj, nil, kT, &e1yWj)
+var srBhg = f("Location", &iUblp, nil, nil, ks, &erBhg)
+var s9flV = f("Format", &iwtDB, nil, nil, ks, &e9flV)
+var syDJU = s(&iyDJU, nil, nil, ks, &eyDJU)
+var sy8FA = s(&iy8FA, nil, nil, ks, &ey8FA)
+var sDD7f = s(&iDD7f, &mDD7f, nil, kT, &eDD7f)
+var svhR0 = f("Format", &iyDJU, nil, nil, ks, &evhR0)
+var s9GXG = f("Location", &iy8FA, nil, nil, ks, &e9GXG)
+var sKwxm = s(&iKwxm, &mKwxm, nil, kT, &eKwxm)
+var s3mrX = f("JobStatus", &iK2Xb, nil, nil, ks, &e3mrX)
+var sK2Xb = s(&iK2Xb, nil, nil, ks, &eK2Xb)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var sVGBl = s(&iVGBl, nil, nil, ks, &eVGBl)
+var sAgB9 = s(&iAgB9, nil, nil, ks, &eAgB9)
+var ssHib = s(&isHib, &msHib, nil, kT, &esHib)
+var sRDZ7 = f("StartPosition", &i6RL9, &m6RL9, &t69, kL, &eRDZ7)
+var snNpg = f("EndPosition", &i6RL9, &m6RL9, &t69, kL, &enNpg)
+var spWWh = f("Distance", &iQQ6j, nil, &t69, kx, &epWWh)
+var saKbT = f("DurationSeconds", &iQQ6j, nil, &t69, kx, &eaKbT)
+var sX7eB = f("Geometry", &i6Mfz, &m6Mfz, nil, kT, &eX7eB)
+var sh868 = f("Steps", &ikfer, &mkfer, nil, kL, &eh868)
+var s6Mfz = s(&i6Mfz, &m6Mfz, nil, kT, &e6Mfz)
+var s9FRK = f("LineString", &idnzq, &mdnzq, nil, kL, &e9FRK)
+var sK6dI = s(&iK6dI, &mK6dI, nil, kL, &eK6dI)
+var sTMzM = f("member", &isHib, &msHib, nil, kT, &eTMzM)
+var sdzLm = s(&idzLm, &mdzLm, nil, kL, &edzLm)
+var srJUu = f("member", &i6RL9, &m6RL9, &t69, kL, &erJUu)
+var sEW6Q = s(&iEW6Q, &mEW6Q, nil, kL, &eEW6Q)
+var sXlX5 = f("member", &idzLm, &mdzLm, nil, kL, &eXlX5)
+var sdnzq = s(&idnzq, &mdnzq, nil, kL, &ednzq)
+var sEeEt = f("member", &i6RL9, &m6RL9, &t69, kL, &eEeEt)
+var sbG1O = s(&ibG1O, &mbG1O, nil, kT, &ebG1O)
+var sy1tO = f("DeviceId", &itlYD, nil, nil, ks, &ey1tO)
+var sglRK = f("SampleTime", &inIVj, nil, &t68, kt, &eglRK)
+var suLBc = f("Position", &i6RL9, &m6RL9, &t69, kL, &euLBc)
+var sB2Vl = f("Accuracy", &ikXUG, &mkXUG, nil, kT, &eB2Vl)
+var s9OrB = f("PositionProperties", &ixwu4, &mxwu4, &t69, kM, &e9OrB)
+var sXacO = s(&iXacO, &mXacO, nil, kL, &eXacO)
+var sZPHe = f("member", &ibG1O, &mbG1O, nil, kT, &eZPHe)
+var smc6s = s(&imc6s, &mmc6s, nil, kT, &emc6s)
+var s9GOV = f("CollectionName", &iSKtp, nil, nil, ks, &e9GOV)
+var s1Nry = f("Description", &itFqn, nil, nil, ks, &e1Nry)
+var sokqA = f("PricingPlan", &itKIc, nil, nil, ks, &eokqA)
+var sql9O = f("PricingPlanDataSource", &pString, nil, nil, ks, &eql9O)
+var sQMR4 = f("CreateTime", &inIVj, nil, &t68, kt, &eQMR4)
+var sr6aj = f("UpdateTime", &inIVj, nil, &t68, kt, &er6aj)
+var s4di6 = s(&i4di6, &m4di6, nil, kL, &e4di6)
+var sS3AH = f("member", &imc6s, &mmc6s, nil, kT, &eS3AH)
+var sjld5 = s(&ijld5, &mjld5, nil, kT, &ejld5)
+var snHjP = f("GeofenceId", &itlYD, nil, nil, ks, &enHjP)
+var sNffb = f("Geometry", &iJ1kF, &mJ1kF, nil, kT, &eNffb)
+var sklDv = f("Status", &pString, nil, nil, ks, &eklDv)
+var sXtqX = f("CreateTime", &inIVj, nil, &t68, kt, &eXtqX)
+var sEhP0 = f("UpdateTime", &inIVj, nil, &t68, kt, &eEhP0)
+var sI0k1 = f("GeofenceProperties", &iIbfG, &mIbfG, &t69, kM, &eI0k1)
+var sa2Jn = s(&ia2Jn, &ma2Jn, nil, kL, &ea2Jn)
+var sewjM = f("member", &ijld5, &mjld5, nil, kT, &eewjM)
+var s82e4 = s(&i82e4, &m82e4, nil, kT, &e82e4)
+var sIH9v = f("Action", &iYA5z, nil, nil, ks, &eIH9v)
+var sPVe5 = f("ActionOptions", &ix9DO, &mx9DO, nil, kT, &ePVe5)
+var s2ZyG = f("CreatedAt", &inIVj, nil, &t68, kt, &e2ZyG)
+var s7JWh = f("ExecutionRoleArn", &iXW48, nil, nil, ks, &e7JWh)
+var su6oA = f("EndedAt", &inIVj, nil, &t68, kt, &eu6oA)
+var spsIv = f("Error", &i8Paw, &m8Paw, nil, kT, &epsIv)
+var sul2h = f("InputOptions", &i1yWj, &m1yWj, nil, kT, &eul2h)
+var sGTYo = f("JobId", &i00Ac, nil, nil, ks, &eGTYo)
+var sHPfp = f("JobArn", &imSZC, nil, nil, ks, &eHPfp)
+var s8daA = f("Name", &iSKtp, nil, nil, ks, &e8daA)
+var spWlS = f("OutputOptions", &iDD7f, &mDD7f, nil, kT, &epWlS)
+var sjtmi = f("Status", &iK2Xb, nil, nil, ks, &ejtmi)
+var s0y7v = f("UpdatedAt", &inIVj, nil, &t68, kt, &e0y7v)
+var srgsJ = s(&irgsJ, &mrgsJ, nil, kL, &ergsJ)
+var sgP6j = f("member", &i82e4, &m82e4, nil, kT, &egP6j)
+var sSkrk = s(&iSkrk, &mSkrk, nil, kT, &eSkrk)
+var sglMn = f("KeyName", &iSKtp, nil, nil, ks, &eglMn)
+var sZdtd = f("ExpireTime", &inIVj, nil, &t68, kt, &eZdtd)
+var sDfLU = f("Description", &itFqn, nil, nil, ks, &eDfLU)
+var sVg3x = f("Restrictions", &iUyab, &mUyab, nil, kT, &eVg3x)
+var sMDj7 = f("CreateTime", &inIVj, nil, &t68, kt, &eMDj7)
+var sQWZ3 = f("UpdateTime", &inIVj, nil, &t68, kt, &eQWZ3)
+var sDAbF = s(&iDAbF, &mDAbF, nil, kL, &eDAbF)
+var s423l = f("member", &iSkrk, &mSkrk, nil, kT, &e423l)
+var sSbj3 = s(&iSbj3, &mSbj3, nil, kT, &eSbj3)
+var sslOK = f("MapName", &iSKtp, nil, nil, ks, &eslOK)
+var saFCa = f("Description", &itFqn, nil, nil, ks, &eaFCa)
+var sOMhA = f("DataSource", &pString, nil, nil, ks, &eOMhA)
+var sd7aO = f("PricingPlan", &itKIc, nil, nil, ks, &ed7aO)
+var sMGIZ = f("CreateTime", &inIVj, nil, &t68, kt, &eMGIZ)
+var skgGk = f("UpdateTime", &inIVj, nil, &t68, kt, &ekgGk)
+var s8iUD = s(&i8iUD, &m8iUD, nil, kL, &e8iUD)
+var sx1lg = f("member", &iSbj3, &mSbj3, nil, kT, &ex1lg)
+var sbwBx = s(&ibwBx, &mbwBx, nil, kT, &ebwBx)
+var sm1ZN = f("IndexName", &iSKtp, nil, nil, ks, &em1ZN)
+var sTRJh = f("Description", &itFqn, nil, nil, ks, &eTRJh)
+var sM8u4 = f("DataSource", &pString, nil, nil, ks, &eM8u4)
+var sETCA = f("PricingPlan", &itKIc, nil, nil, ks, &eETCA)
+var sp9ua = f("CreateTime", &inIVj, nil, &t68, kt, &ep9ua)
+var sRI64 = f("UpdateTime", &inIVj, nil, &t68, kt, &eRI64)
+var srnR1 = s(&irnR1, &mrnR1, nil, kL, &ernR1)
+var sGUFV = f("member", &ibwBx, &mbwBx, nil, kT, &eGUFV)
+var sRBXY = s(&iRBXY, &mRBXY, nil, kT, &eRBXY)
+var scU9M = f("CalculatorName", &iSKtp, nil, nil, ks, &ecU9M)
+var s1bep = f("Description", &itFqn, nil, nil, ks, &e1bep)
+var seUel = f("DataSource", &pString, nil, nil, ks, &eeUel)
+var s6AMr = f("PricingPlan", &itKIc, nil, nil, ks, &e6AMr)
+var sg5V8 = f("CreateTime", &inIVj, nil, &t68, kt, &eg5V8)
+var sXnZh = f("UpdateTime", &inIVj, nil, &t68, kt, &eXnZh)
+var sB8nr = s(&iB8nr, &mB8nr, nil, kL, &eB8nr)
+var sRWnV = f("member", &iRBXY, &mRBXY, nil, kT, &eRWnV)
+var s0Q5K = s(&i0Q5K, &m0Q5K, nil, kT, &e0Q5K)
+var sf8jP = f("TrackerName", &iSKtp, nil, nil, ks, &ef8jP)
+var sA6xl = f("Description", &itFqn, nil, nil, ks, &eA6xl)
+var sQ1Wn = f("PricingPlan", &itKIc, nil, nil, ks, &eQ1Wn)
+var sgCng = f("PricingPlanDataSource", &pString, nil, nil, ks, &egCng)
+var sqibC = f("CreateTime", &inIVj, nil, &t68, kt, &eqibC)
+var sdof9 = f("UpdateTime", &inIVj, nil, &t68, kt, &edof9)
+var s4yea = s(&i4yea, &m4yea, nil, kL, &e4yea)
+var sckR9 = f("member", &i0Q5K, &m0Q5K, nil, kT, &eckR9)
+var scf8A = s(&icf8A, &mcf8A, nil, kT, &ecf8A)
+var seq7N = f("CellId", &ihYKr, nil, nil, ki, &eeq7N)
+var ssFe1 = f("Mcc", &pInteger, nil, nil, ki, &esFe1)
+var spdxo = f("Mnc", &pInteger, nil, nil, ki, &epdxo)
+var sJpFJ = f("LocalId", &ir8Nv, &mr8Nv, nil, kT, &eJpFJ)
+var se6m6 = f("NetworkMeasurements", &iLI30, &mLI30, nil, kL, &ee6m6)
+var sTDJB = f("TimingAdvance", &pInteger, nil, nil, ki, &eTDJB)
+var siiRb = f("NrCapable", &pBoolean, nil, nil, kz, &eiiRb)
+var sKYvF = f("Rsrp", &iXgKq, nil, nil, ki, &eKYvF)
+var smsxO = f("Rsrq", &ihXv8, nil, nil, kf, &emsxO)
+var sx3oE = f("Tac", &pInteger, nil, nil, ki, &ex3oE)
+var sJKMs = s(&iJKMs, &mJKMs, nil, kL, &eJKMs)
+var shuze = f("member", &icf8A, &mcf8A, nil, kT, &ehuze)
+var sr8Nv = s(&ir8Nv, &mr8Nv, nil, kT, &er8Nv)
+var sT9UU = f("Earfcn", &iBuTU, nil, nil, ki, &eT9UU)
+var spPmx = f("Pci", &iRMug, nil, nil, ki, &epPmx)
+var sKccJ = s(&iKccJ, &mKccJ, nil, kT, &eKccJ)
+var s5z6V = f("Earfcn", &iBuTU, nil, nil, ki, &e5z6V)
+var sRrFf = f("CellId", &ihYKr, nil, nil, ki, &eRrFf)
+var s6G69 = f("Pci", &iRMug, nil, nil, ki, &e6G69)
+var sFjEv = f("Rsrp", &iXgKq, nil, nil, ki, &eFjEv)
+var sLBBg = f("Rsrq", &ihXv8, nil, nil, kf, &eLBBg)
+var sLI30 = s(&iLI30, &mLI30, nil, kL, &eLI30)
+var swCa9 = f("member", &iKccJ, &mKccJ, nil, kT, &ewCa9)
+var sy6F0 = s(&iy6F0, &my6F0, nil, kT, &ey6F0)
+var sG6OJ = f("Style", &iNG5y, nil, nil, ks, &eG6OJ)
+var sVtkQ = f("PoliticalView", &im3WX, nil, &t69, ks, &eVtkQ)
+var sNYXU = f("CustomLayers", &iqkRe, &mqkRe, nil, kL, &eNYXU)
+var ssOUm = s(&isOUm, &msOUm, nil, kT, &esOUm)
+var sMEDL = f("PoliticalView", &ix2He, nil, &t69, ks, &eMEDL)
+var sg0bO = f("CustomLayers", &iqkRe, &mqkRe, nil, kL, &eg0bO)
+var sNG5y = s(&iNG5y, nil, nil, ks, &eNG5y)
+var slUV9 = s(&ilUV9, &mlUV9, nil, kL, &elUV9)
+var sJmLD = f("member", &iEW6Q, &mEW6Q, nil, kL, &eJmLD)
+var sY2VZ = s(&iY2VZ, nil, nil, kx, &eY2VZ)
+var sCR4p = s(&iCR4p, nil, nil, ks, &eCR4p)
+var sRMug = s(&iRMug, nil, nil, ki, &eRMug)
+var sSkoD = s(&iSkoD, &mSkoD, nil, kT, &eSkoD)
+var s1Rdg = f("Label", &ioSOf, nil, &t69, ks, &e1Rdg)
+var sTUic = f("Geometry", &iyR7l, &myR7l, nil, kT, &eTUic)
+var sxikr = f("AddressNumber", &ioSOf, nil, &t69, ks, &exikr)
+var s34NE = f("Street", &ioSOf, nil, &t69, ks, &e34NE)
+var s2p0J = f("Neighborhood", &ioSOf, nil, &t69, ks, &e2p0J)
+var sCsjZ = f("Municipality", &ioSOf, nil, &t69, ks, &eCsjZ)
+var suVHt = f("SubRegion", &ioSOf, nil, &t69, ks, &euVHt)
+var s7sfY = f("Region", &ioSOf, nil, &t69, ks, &e7sfY)
+var svq3l = f("Country", &ioSOf, nil, &t69, ks, &evq3l)
+var sNN8a = f("PostalCode", &ioSOf, nil, &t69, ks, &eNN8a)
+var sZesg = f("Interpolated", &iTLo5, nil, &t69, kz, &eZesg)
+var sv0UA = f("TimeZone", &itT9R, &mtT9R, nil, kT, &ev0UA)
+var sD5xA = f("UnitType", &ioSOf, nil, &t69, ks, &eD5xA)
+var sudoR = f("UnitNumber", &ioSOf, nil, &t69, ks, &eudoR)
+var sc6f9 = f("Categories", &iwEzk, &mwEzk, nil, kL, &ec6f9)
+var sjLjj = f("SupplementalCategories", &iCo7O, &mCo7O, nil, kL, &ejLjj)
+var s8CDy = f("SubMunicipality", &ioSOf, nil, &t69, ks, &e8CDy)
+var sSeDR = s(&iSeDR, nil, &t67, ks, &eSeDR)
+var swEzk = s(&iwEzk, &mwEzk, nil, kL, &ewEzk)
+var siggm = f("member", &iSeDR, nil, &t69, ks, &eiggm)
+var syR7l = s(&iyR7l, &myR7l, nil, kT, &eyR7l)
+var sULsD = f("Point", &i6RL9, &m6RL9, &t69, kL, &eULsD)
+var sfn24 = s(&ifn24, nil, &t67, ks, &efn24)
+var s29YH = s(&i29YH, nil, nil, ki, &e29YH)
+var ssxbB = s(&isxbB, nil, &t67, ks, &esxbB)
+var sCo7O = s(&iCo7O, &mCo7O, nil, kL, &eCo7O)
+var s8zOW = f("member", &isxbB, nil, &t69, ks, &e8zOW)
+var s6RL9 = s(&i6RL9, &m6RL9, &t67, kL, &e6RL9)
+var snFn1 = f("member", &pDouble, nil, nil, kx, &enFn1)
+var skXUG = s(&ikXUG, &mkXUG, nil, kT, &ekXUG)
+var sT6IU = f("Horizontal", &iQQ6j, nil, &t69, kx, &eT6IU)
+var sOKY1 = s(&iOKY1, nil, nil, ks, &eOKY1)
+var s5bQi = s(&i5bQi, &m5bQi, nil, kL, &e5bQi)
+var sxB24 = f("member", &i6RL9, &m6RL9, &t69, kL, &exB24)
+var sxwu4 = s(&ixwu4, &mxwu4, &t67, kM, &exwu4)
+var sy7bC = f("key", &pString, nil, nil, ks, &ey7bC)
+var sDKUq = f("value", &pString, nil, nil, ks, &eDKUq)
+var stKIc = s(&itKIc, nil, nil, ks, &etKIc)
+var sIbfG = s(&iIbfG, &mIbfG, &t67, kM, &eIbfG)
+var syGWM = f("key", &pString, nil, nil, ks, &eyGWM)
+var shnhF = f("value", &pString, nil, nil, ks, &ehnhF)
+var sOfhO = s(&iOfhO, nil, &t67, ks, &eOfhO)
+var s0JM4 = s(&i0JM4, &m0JM4, nil, kL, &e0JM4)
+var silGd = f("member", &iOfhO, nil, &t69, ks, &eilGd)
+var stFqn = s(&itFqn, nil, nil, ks, &etFqn)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var svunP = s(&ivunP, &mvunP, &t72, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, &t66, ks, &eYgrR)
+var swjwm = s(&iwjwm, &mwjwm, nil, kL, &ewjwm)
+var s55O3 = f("member", &ih3Zh, &mh3Zh, nil, kL, &e55O3)
+var sL7PI = s(&iL7PI, &mL7PI, nil, kT, &eL7PI)
+var s0Bzh = f("Distance", &iQQ6j, nil, &t69, kx, &e0Bzh)
+var sIetU = f("DurationSeconds", &iQQ6j, nil, &t69, kx, &eIetU)
+var sE7Eo = f("Error", &iYMD1, &mYMD1, nil, kT, &eE7Eo)
+var sYMD1 = s(&iYMD1, &mYMD1, nil, kT, &eYMD1)
+var sCshQ = f("Code", &iK26B, nil, nil, ks, &eCshQ)
+var sTlyK = f("Message", &pString, nil, nil, ks, &eTlyK)
+var sK26B = s(&iK26B, nil, nil, ks, &eK26B)
+var sh3Zh = s(&ih3Zh, &mh3Zh, nil, kL, &eh3Zh)
+var srp4h = f("member", &iL7PI, &mL7PI, nil, kT, &erp4h)
+var sXgKq = s(&iXgKq, nil, nil, ki, &eXgKq)
+var shXv8 = s(&ihXv8, nil, nil, kf, &ehXv8)
+var syhwk = s(&iyhwk, &myhwk, nil, kT, &eyhwk)
+var sMnOZ = f("Place", &iSkoD, &mSkoD, nil, kT, &eMnOZ)
+var s0qry = f("Distance", &iQQ6j, nil, &t69, kx, &e0qry)
+var sv38R = f("PlaceId", &ifn24, nil, &t69, ks, &ev38R)
+var sBiDE = s(&iBiDE, &mBiDE, nil, kL, &eBiDE)
+var sn0z6 = f("member", &iyhwk, &myhwk, nil, kT, &en0z6)
+var syRE5 = s(&iyRE5, &myRE5, nil, kT, &eyRE5)
+var spGWo = f("Text", &ioSOf, nil, &t69, ks, &epGWo)
+var sn8sA = f("PlaceId", &ifn24, nil, &t69, ks, &en8sA)
+var sC5ba = f("Categories", &iwEzk, &mwEzk, nil, kL, &eC5ba)
+var skJtS = f("SupplementalCategories", &iCo7O, &mCo7O, nil, kL, &ekJtS)
+var seQX3 = s(&ieQX3, &meQX3, nil, kL, &eeQX3)
+var s7Fjj = f("member", &iyRE5, &myRE5, nil, kT, &e7Fjj)
+var sHqxu = s(&iHqxu, &mHqxu, nil, kT, &eHqxu)
+var s9E4P = f("Place", &iSkoD, &mSkoD, nil, kT, &e9E4P)
+var sznzz = f("Distance", &iQQ6j, nil, &t69, kx, &eznzz)
+var sqpdo = f("Relevance", &iQQ6j, nil, &t69, kx, &eqpdo)
+var sE01N = f("PlaceId", &ifn24, nil, &t69, ks, &eE01N)
+var sR74P = s(&iR74P, &mR74P, nil, kL, &eR74P)
+var sAdcz = f("member", &iHqxu, &mHqxu, nil, kT, &eAdcz)
+var sXuLY = s(&iXuLY, &mXuLY, nil, kT, &eXuLY)
+var sNdIz = f("Position", &i6RL9, &m6RL9, &t69, kL, &eNdIz)
+var skzJ6 = f("MaxResults", &i29YH, nil, nil, ki, &ekzJ6)
+var sLPUF = f("DataSource", &pString, nil, nil, ks, &eLPUF)
+var sIrJh = f("Language", &iVGBl, nil, nil, ks, &eIrJh)
+var sDv07 = s(&iDv07, &mDv07, nil, kT, &eDv07)
+var sBmkQ = f("Text", &ioSOf, nil, &t69, ks, &eBmkQ)
+var shtPF = f("BiasPosition", &i6RL9, &m6RL9, &t69, kL, &ehtPF)
+var sgmlc = f("FilterBBox", &i6u13, &m6u13, &t69, kL, &egmlc)
+var sF0cT = f("FilterCountries", &irvdj, &mrvdj, nil, kL, &eF0cT)
+var sqLov = f("MaxResults", &pInteger, nil, nil, ki, &eqLov)
+var sGnA9 = f("DataSource", &pString, nil, nil, ks, &eGnA9)
+var sHpHh = f("Language", &iVGBl, nil, nil, ks, &eHpHh)
+var syvIf = f("FilterCategories", &iXnwn, &mXnwn, nil, kL, &eyvIf)
+var sTX8h = s(&iTX8h, &mTX8h, nil, kT, &eTX8h)
+var s9yZS = f("Text", &ioSOf, nil, &t69, ks, &e9yZS)
+var ssEuO = f("BiasPosition", &i6RL9, &m6RL9, &t69, kL, &esEuO)
+var s3HOn = f("FilterBBox", &i6u13, &m6u13, &t69, kL, &e3HOn)
+var sSZRA = f("FilterCountries", &irvdj, &mrvdj, nil, kL, &eSZRA)
+var sHpUb = f("MaxResults", &i29YH, nil, nil, ki, &eHpUb)
+var seIej = f("ResultBBox", &i6u13, &m6u13, &t69, kL, &eeIej)
+var s2H9O = f("DataSource", &pString, nil, nil, ks, &e2H9O)
+var sCmtq = f("Language", &iVGBl, nil, nil, ks, &eCmtq)
+var s33Ds = f("FilterCategories", &iXnwn, &mXnwn, nil, kL, &e33Ds)
+var sTLo5 = s(&iTLo5, nil, &t67, kz, &eTLo5)
+var sQQ6j = s(&iQQ6j, nil, &t67, kx, &eQQ6j)
+var sjFar = s(&ijFar, nil, &t67, ki, &ejFar)
+var soSOf = s(&ioSOf, nil, &t67, ks, &eoSOf)
+var s0a0b = s(&i0a0b, &m0a0b, &t73, kT, &e0a0b)
+var sCqnO = f("Message", &pString, nil, &t66, ks, &eCqnO)
+var sqrjj = s(&iqrjj, nil, nil, ks, &eqrjj)
+var sOQMA = s(&iOQMA, nil, nil, ks, &eOQMA)
+var sMUhg = s(&iMUhg, nil, nil, ks, &eMUhg)
+var sqqgm = s(&iqqgm, &mqqgm, nil, kT, &eqqgm)
+var ssiMB = f("StartPosition", &i6RL9, &m6RL9, &t69, kL, &esiMB)
+var skQrA = f("EndPosition", &i6RL9, &m6RL9, &t69, kL, &ekQrA)
+var stP4f = f("Distance", &iQQ6j, nil, &t69, kx, &etP4f)
+var sZbsy = f("DurationSeconds", &iQQ6j, nil, &t69, kx, &eZbsy)
+var sMX8V = f("GeometryOffset", &pInteger, nil, nil, ki, &eMX8V)
+var skfer = s(&ikfer, &mkfer, nil, kL, &ekfer)
+var so6qy = f("member", &iqqgm, &mqqgm, nil, kT, &eo6qy)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &pString, nil, nil, ks, &eliN7)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t74, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, &t66, ks, &emGb8)
+var snIVj = s(&inIVj, nil, &t75, kt, &enIVj)
+var stT9R = s(&itT9R, &mtT9R, nil, kT, &etT9R)
+var swoYF = f("Name", &ioSOf, nil, &t69, ks, &ewoYF)
+var sLV5G = f("Offset", &ijFar, nil, &t69, ki, &eLV5G)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var sWNLX = s(&iWNLX, &mWNLX, nil, kT, &eWNLX)
+var s83WJ = f("Polygon", &iEW6Q, &mEW6Q, nil, kL, &e83WJ)
+var sejcc = s(&iejcc, nil, nil, ks, &eejcc)
+var skyqk = s(&ikyqk, &mkyqk, nil, kT, &ekyqk)
+var svmid = f("Length", &iQQ6j, nil, &t69, kx, &evmid)
+var sIjSS = f("Height", &iQQ6j, nil, &t69, kx, &eIjSS)
+var sY1ZD = f("Width", &iQQ6j, nil, &t69, kx, &eY1ZD)
+var sdJe8 = f("Unit", &imd25, nil, nil, ks, &edJe8)
+var ssyWe = s(&isyWe, &msyWe, nil, kT, &esyWe)
+var sy9Ao = f("Total", &iQQ6j, nil, &t69, kx, &ey9Ao)
+var sKp0v = f("Unit", &i7LEy, nil, nil, ks, &eKp0v)
+var sSyfD = s(&iSyfD, nil, nil, ks, &eSyfD)
+var sRf7y = s(&iRf7y, &mRf7y, nil, kT, &eRf7y)
+var szFo8 = f("AdditionalFeatures", &iX0Pi, &mX0Pi, nil, kL, &ezFo8)
+var sRbZm = s(&iRbZm, nil, nil, ks, &eRbZm)
+var sX0Pi = s(&iX0Pi, &mX0Pi, nil, kL, &eX0Pi)
+var sGO7M = f("member", &iRbZm, nil, nil, ks, &eGO7M)
+var sOfYK = s(&iOfYK, &mOfYK, &t76, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, &t66, ks, &ed9Ix)
+var sD5fK = f("Reason", &iRTRn, nil, &t77, ks, &eD5fK)
+var sxS1L = f("FieldList", &iin10, &min10, &t78, kL, &exS1L)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOabi = f("Name", &pString, nil, &t79, ks, &eOabi)
+var sDjRF = f("Message", &pString, nil, &t66, ks, &eDjRF)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sRTRn = s(&iRTRn, nil, nil, ks, &eRTRn)
+var s7LEy = s(&i7LEy, nil, nil, ks, &e7LEy)
+var sAEUN = s(&iAEUN, &mAEUN, nil, kL, &eAEUN)
+var sw6RL = f("member", &i6RL9, &m6RL9, &t69, kL, &ew6RL)
+var s8aXN = s(&i8aXN, &m8aXN, nil, kT, &e8aXN)
+var s9JcR = f("MacAddress", &pString, nil, nil, ks, &e9JcR)
+var s3i15 = f("Rss", &pInteger, nil, nil, ki, &e3i15)
+var sc2a1 = s(&ic2a1, &mc2a1, nil, kL, &ec2a1)
+var sUq1M = f("member", &i8aXN, &m8aXN, nil, kT, &eUq1M)
+var sbfvt = s(&ibfvt, &mbfvt, nil, kT, &ebfvt)
+var s12no = f("TrackerName", &iSKtp, nil, &t80, ks, &e12no)
+var sgLYV = f("ConsumerArn", &ic9eP, nil, nil, ks, &egLYV)
+var svkGt = s(&ivkGt, nil, nil, kT, &evkGt)
+var sAzou = s(&iAzou, &mAzou, nil, kT, &eAzou)
+var sve0i = f("TrackerName", &iSKtp, nil, &t80, ks, &eve0i)
+var sKMpZ = f("DeviceIds", &i67qq, &m67qq, nil, kL, &eKMpZ)
+var so38I = s(&io38I, &mo38I, nil, kT, &eo38I)
+var scRGm = f("Errors", &iezmH, &mezmH, nil, kL, &ecRGm)
+var sYYKt = s(&iYYKt, &mYYKt, nil, kT, &eYYKt)
+var ssBKq = f("CollectionName", &iSKtp, nil, &t80, ks, &esBKq)
+var slg6m = f("GeofenceIds", &iRt53, &mRt53, nil, kL, &elg6m)
+var sUjHK = s(&iUjHK, &mUjHK, nil, kT, &eUjHK)
+var sPWtc = f("Errors", &id5Pe, &md5Pe, nil, kL, &ePWtc)
+var sR8hX = s(&iR8hX, &mR8hX, nil, kT, &eR8hX)
+var sxBRD = f("CollectionName", &iSKtp, nil, &t80, ks, &exBRD)
+var sQ8NX = f("DevicePositionUpdates", &iXyn6, &mXyn6, nil, kL, &eQ8NX)
+var sYASO = s(&iYASO, &mYASO, nil, kT, &eYASO)
+var sDP5T = f("Errors", &iVRCh, &mVRCh, nil, kL, &eDP5T)
+var sMvmi = s(&iMvmi, &mMvmi, nil, kT, &eMvmi)
+var s6buO = f("TrackerName", &iSKtp, nil, &t80, ks, &e6buO)
+var svUkY = f("DeviceIds", &iRt53, &mRt53, nil, kL, &evUkY)
+var sqyvw = s(&iqyvw, &mqyvw, nil, kT, &eqyvw)
+var sxvE8 = f("Errors", &ioiTB, &moiTB, nil, kL, &exvE8)
+var sJcnn = f("DevicePositions", &iA5bG, &mA5bG, nil, kL, &eJcnn)
+var smxiV = s(&imxiV, &mmxiV, nil, kT, &emxiV)
+var sdu0n = f("CollectionName", &iSKtp, nil, &t80, ks, &edu0n)
+var sVC0h = f("Entries", &ikn2t, &mkn2t, nil, kL, &eVC0h)
+var sROfN = s(&iROfN, &mROfN, nil, kT, &eROfN)
+var sLhHh = f("Successes", &il4vl, &ml4vl, nil, kL, &eLhHh)
+var saGa1 = f("Errors", &ifJYK, &mfJYK, nil, kL, &eaGa1)
+var sXWkn = s(&iXWkn, &mXWkn, nil, kT, &eXWkn)
+var sJqIy = f("TrackerName", &iSKtp, nil, &t80, ks, &eJqIy)
+var sjLce = f("Updates", &iXyn6, &mXyn6, nil, kL, &ejLce)
+var sx4Lo = s(&ix4Lo, &mx4Lo, nil, kT, &ex4Lo)
+var stteZ = f("Errors", &iiXZz, &miXZz, nil, kL, &etteZ)
+var svXSj = s(&ivXSj, &mvXSj, nil, kT, &evXSj)
+var sF622 = f("CalculatorName", &iSKtp, nil, &t80, ks, &eF622)
+var sQjY3 = f("DeparturePosition", &i6RL9, &m6RL9, &t69, kL, &eQjY3)
+var sIF5X = f("DestinationPosition", &i6RL9, &m6RL9, &t69, kL, &eIF5X)
+var sutrI = f("WaypointPositions", &iAEUN, &mAEUN, nil, kL, &eutrI)
+var sFKe3 = f("TravelMode", &iejcc, nil, nil, ks, &eFKe3)
+var svVwJ = f("DepartureTime", &inIVj, nil, &t68, kt, &evVwJ)
+var snxtx = f("DepartNow", &iTLo5, nil, &t69, kz, &enxtx)
+var sFBkb = f("DistanceUnit", &iT8Gj, nil, nil, ks, &eFBkb)
+var sSQW7 = f("IncludeLegGeometry", &iTLo5, nil, &t69, kz, &eSQW7)
+var skyFt = f("CarModeOptions", &ihZlh, &mhZlh, nil, kT, &ekyFt)
+var syucb = f("TruckModeOptions", &iTtLH, &mTtLH, nil, kT, &eyucb)
+var seuOa = f("ArrivalTime", &inIVj, nil, &t68, kt, &eeuOa)
+var s76Kf = f("OptimizeFor", &iCR4p, nil, nil, ks, &e76Kf)
+var so0Uz = f("Key", &ifvLd, nil, &t81, ks, &eo0Uz)
+var si3RG = s(&ii3RG, &mi3RG, nil, kT, &ei3RG)
+var s3Ccz = f("CalculatorName", &iSKtp, nil, &t80, ks, &e3Ccz)
+var sVmpZ = f("DeparturePositions", &i5bQi, &m5bQi, nil, kL, &eVmpZ)
+var sRdmS = f("DestinationPositions", &i5bQi, &m5bQi, nil, kL, &eRdmS)
+var sUTg4 = f("TravelMode", &iejcc, nil, nil, ks, &eUTg4)
+var sga0q = f("DepartureTime", &inIVj, nil, &t68, kt, &ega0q)
+var sUTPd = f("DepartNow", &iTLo5, nil, &t69, kz, &eUTPd)
+var sPezf = f("DistanceUnit", &iT8Gj, nil, nil, ks, &ePezf)
+var smSoh = f("CarModeOptions", &ihZlh, &mhZlh, nil, kT, &emSoh)
+var siW9d = f("TruckModeOptions", &iTtLH, &mTtLH, nil, kT, &eiW9d)
+var sqwsq = f("Key", &ifvLd, nil, &t81, ks, &eqwsq)
+var sfo3J = s(&ifo3J, &mfo3J, nil, kT, &efo3J)
+var sYxPj = f("RouteMatrix", &iwjwm, &mwjwm, nil, kL, &eYxPj)
+var sAS6P = f("SnappedDeparturePositions", &i5bQi, &m5bQi, nil, kL, &eAS6P)
+var sSkSE = f("SnappedDestinationPositions", &i5bQi, &m5bQi, nil, kL, &eSkSE)
+var sk8Qw = f("Summary", &isJ4G, &msJ4G, nil, kT, &ek8Qw)
+var s1hE3 = s(&i1hE3, &m1hE3, nil, kT, &e1hE3)
+var sTnjC = f("Legs", &iK6dI, &mK6dI, nil, kL, &eTnjC)
+var s6KEJ = f("Summary", &iJfHA, &mJfHA, nil, kT, &e6KEJ)
+var sC8kH = s(&iC8kH, &mC8kH, nil, kT, &eC8kH)
+var sOaf7 = f("JobId", &i00Ac, nil, nil, ks, &eOaf7)
+var sKmFx = s(&iKmFx, &mKmFx, nil, kT, &eKmFx)
+var s1SUK = f("JobArn", &imSZC, nil, nil, ks, &e1SUK)
+var sIZXK = f("JobId", &i00Ac, nil, nil, ks, &eIZXK)
+var s55fg = f("Status", &iK2Xb, nil, nil, ks, &e55fg)
+var sYlkX = s(&iYlkX, &mYlkX, nil, kT, &eYlkX)
+var s2dVB = f("CollectionName", &iSKtp, nil, nil, ks, &e2dVB)
+var sguli = f("PricingPlan", &itKIc, nil, nil, ks, &eguli)
+var sgoBu = f("PricingPlanDataSource", &pString, nil, nil, ks, &egoBu)
+var sRVam = f("Description", &itFqn, nil, nil, ks, &eRVam)
+var sVBcF = f("Tags", &i3suJ, &m3suJ, nil, kM, &eVBcF)
+var sEFMt = f("KmsKeyId", &iKbe2, nil, nil, ks, &eEFMt)
+var sqW93 = s(&iqW93, &mqW93, nil, kT, &eqW93)
+var sHzAb = f("CollectionName", &iSKtp, nil, nil, ks, &eHzAb)
+var sRhmW = f("CollectionArn", &ic9eP, nil, nil, ks, &eRhmW)
+var s2zxk = f("CreateTime", &inIVj, nil, &t68, kt, &e2zxk)
+var sjPKy = s(&ijPKy, &mjPKy, nil, kT, &ejPKy)
+var s4F8w = f("KeyName", &iSKtp, nil, nil, ks, &e4F8w)
+var sTW8e = f("Restrictions", &iUyab, &mUyab, nil, kT, &eTW8e)
+var sBkSq = f("Description", &itFqn, nil, nil, ks, &eBkSq)
+var sr9Wm = f("ExpireTime", &inIVj, nil, &t68, kt, &er9Wm)
+var sCKPN = f("NoExpiry", &pBoolean, nil, nil, kz, &eCKPN)
+var seJaE = f("Tags", &i3suJ, &m3suJ, nil, kM, &eeJaE)
+var sPhlE = s(&iPhlE, &mPhlE, nil, kT, &ePhlE)
+var sKVvB = f("Key", &ifvLd, nil, &t69, ks, &eKVvB)
+var sbLdv = f("KeyArn", &ic9eP, nil, nil, ks, &ebLdv)
+var sln3V = f("KeyName", &iSKtp, nil, nil, ks, &eln3V)
+var sZQCT = f("CreateTime", &inIVj, nil, &t68, kt, &eZQCT)
+var sm99C = s(&im99C, &mm99C, nil, kT, &em99C)
+var s6aRu = f("MapName", &iSKtp, nil, nil, ks, &e6aRu)
+var ssdcc = f("Configuration", &iy6F0, &my6F0, nil, kT, &esdcc)
+var sLni7 = f("PricingPlan", &itKIc, nil, nil, ks, &eLni7)
+var siuq6 = f("Description", &itFqn, nil, nil, ks, &eiuq6)
+var sNbp4 = f("Tags", &i3suJ, &m3suJ, nil, kM, &eNbp4)
+var sDdqv = s(&iDdqv, &mDdqv, nil, kT, &eDdqv)
+var smAvv = f("MapName", &iSKtp, nil, nil, ks, &emAvv)
+var sk0fO = f("MapArn", &imSZC, nil, nil, ks, &ek0fO)
+var sDe2h = f("CreateTime", &inIVj, nil, &t68, kt, &eDe2h)
+var sXpDB = s(&iXpDB, &mXpDB, nil, kT, &eXpDB)
+var sPfNf = f("IndexName", &iSKtp, nil, nil, ks, &ePfNf)
+var s41UZ = f("DataSource", &pString, nil, nil, ks, &e41UZ)
+var sA8rY = f("PricingPlan", &itKIc, nil, nil, ks, &eA8rY)
+var sgzug = f("Description", &itFqn, nil, nil, ks, &egzug)
+var sqJ6J = f("DataSourceConfiguration", &iG8qt, &mG8qt, nil, kT, &eqJ6J)
+var sBfaY = f("Tags", &i3suJ, &m3suJ, nil, kM, &eBfaY)
+var sJzx6 = s(&iJzx6, &mJzx6, nil, kT, &eJzx6)
+var sblQO = f("IndexName", &iSKtp, nil, nil, ks, &eblQO)
+var sHJ5A = f("IndexArn", &imSZC, nil, nil, ks, &eHJ5A)
+var suwoR = f("CreateTime", &inIVj, nil, &t68, kt, &euwoR)
+var s5nUs = s(&i5nUs, &m5nUs, nil, kT, &e5nUs)
+var sxct3 = f("CalculatorName", &iSKtp, nil, nil, ks, &exct3)
+var sZHDV = f("DataSource", &pString, nil, nil, ks, &eZHDV)
+var skJi2 = f("PricingPlan", &itKIc, nil, nil, ks, &ekJi2)
+var s37rs = f("Description", &itFqn, nil, nil, ks, &e37rs)
+var s766n = f("Tags", &i3suJ, &m3suJ, nil, kM, &e766n)
+var sYwMQ = s(&iYwMQ, &mYwMQ, nil, kT, &eYwMQ)
+var ssjxE = f("CalculatorName", &iSKtp, nil, nil, ks, &esjxE)
+var sOdpG = f("CalculatorArn", &imSZC, nil, nil, ks, &eOdpG)
+var sHi5a = f("CreateTime", &inIVj, nil, &t68, kt, &eHi5a)
+var sILj0 = s(&iILj0, &mILj0, nil, kT, &eILj0)
+var sMnON = f("TrackerName", &iSKtp, nil, nil, ks, &eMnON)
+var s91Gx = f("PricingPlan", &itKIc, nil, nil, ks, &e91Gx)
+var sc8lG = f("KmsKeyId", &iKbe2, nil, nil, ks, &ec8lG)
+var sq8we = f("PricingPlanDataSource", &pString, nil, nil, ks, &eq8we)
+var s3i1s = f("Description", &itFqn, nil, nil, ks, &e3i1s)
+var sj1jK = f("Tags", &i3suJ, &m3suJ, nil, kM, &ej1jK)
+var sfPp1 = f("PositionFiltering", &iOKY1, nil, nil, ks, &efPp1)
+var sOi5p = f("EventBridgeEnabled", &pBoolean, nil, nil, kz, &eOi5p)
+var se3oR = f("KmsKeyEnableGeospatialQueries", &pBoolean, nil, nil, kz, &ee3oR)
+var s2uAb = s(&i2uAb, &m2uAb, nil, kT, &e2uAb)
+var sFzFG = f("TrackerName", &iSKtp, nil, nil, ks, &eFzFG)
+var sIyf2 = f("TrackerArn", &ic9eP, nil, nil, ks, &eIyf2)
+var s8tBL = f("CreateTime", &inIVj, nil, &t68, kt, &e8tBL)
+var sRZ7M = s(&iRZ7M, &mRZ7M, nil, kT, &eRZ7M)
+var s0BYd = f("CollectionName", &iSKtp, nil, &t80, ks, &e0BYd)
+var sAkDZ = s(&iAkDZ, nil, nil, kT, &eAkDZ)
+var sViEh = s(&iViEh, &mViEh, nil, kT, &eViEh)
+var sIQTu = f("KeyName", &iSKtp, nil, &t80, ks, &eIQTu)
+var sVkN4 = f("ForceDelete", &pBoolean, nil, &t82, kz, &eVkN4)
+var s1jYe = s(&i1jYe, nil, nil, kT, &e1jYe)
+var s4Mgz = s(&i4Mgz, &m4Mgz, nil, kT, &e4Mgz)
+var sERBJ = f("MapName", &iSKtp, nil, &t80, ks, &eERBJ)
+var sZFAo = s(&iZFAo, nil, nil, kT, &eZFAo)
+var s11be = s(&i11be, &m11be, nil, kT, &e11be)
+var s8HIm = f("IndexName", &iSKtp, nil, &t80, ks, &e8HIm)
+var sbTht = s(&ibTht, nil, nil, kT, &ebTht)
+var sYhiF = s(&iYhiF, &mYhiF, nil, kT, &eYhiF)
+var s2ZVR = f("CalculatorName", &iSKtp, nil, &t80, ks, &e2ZVR)
+var spOR2 = s(&ipOR2, nil, nil, kT, &epOR2)
+var svz8G = s(&ivz8G, &mvz8G, nil, kT, &evz8G)
+var sIL4g = f("TrackerName", &iSKtp, nil, &t80, ks, &eIL4g)
+var sJwz7 = s(&iJwz7, nil, nil, kT, &eJwz7)
+var s57Ak = s(&i57Ak, &m57Ak, nil, kT, &e57Ak)
+var sbufr = f("CollectionName", &iSKtp, nil, &t80, ks, &ebufr)
+var sNf23 = s(&iNf23, &mNf23, nil, kT, &eNf23)
+var sijiV = f("CollectionName", &iSKtp, nil, nil, ks, &eijiV)
+var sqBYD = f("CollectionArn", &ic9eP, nil, nil, ks, &eqBYD)
+var sQZV6 = f("Description", &itFqn, nil, nil, ks, &eQZV6)
+var sXsjY = f("PricingPlan", &itKIc, nil, nil, ks, &eXsjY)
+var sPhAx = f("PricingPlanDataSource", &pString, nil, nil, ks, &ePhAx)
+var sAiWM = f("KmsKeyId", &iKbe2, nil, nil, ks, &eAiWM)
+var sm6WA = f("Tags", &i3suJ, &m3suJ, nil, kM, &em6WA)
+var skCGz = f("CreateTime", &inIVj, nil, &t68, kt, &ekCGz)
+var secvo = f("UpdateTime", &inIVj, nil, &t68, kt, &eecvo)
+var sB1Gx = f("GeofenceCount", &pInteger, nil, nil, ki, &eB1Gx)
+var s5Fqs = s(&i5Fqs, &m5Fqs, nil, kT, &e5Fqs)
+var sYhI0 = f("KeyName", &iSKtp, nil, &t80, ks, &eYhI0)
+var sFVPj = s(&iFVPj, &mFVPj, nil, kT, &eFVPj)
+var sPcoO = f("Key", &ifvLd, nil, &t69, ks, &ePcoO)
+var s4xUz = f("KeyArn", &ic9eP, nil, nil, ks, &e4xUz)
+var sMpMX = f("KeyName", &iSKtp, nil, nil, ks, &eMpMX)
+var s5rez = f("Restrictions", &iUyab, &mUyab, nil, kT, &e5rez)
+var slO7u = f("CreateTime", &inIVj, nil, &t68, kt, &elO7u)
+var sSutI = f("ExpireTime", &inIVj, nil, &t68, kt, &eSutI)
+var sSWXH = f("UpdateTime", &inIVj, nil, &t68, kt, &eSWXH)
+var s8Do1 = f("Description", &itFqn, nil, nil, ks, &e8Do1)
+var sLl2X = f("Tags", &i3suJ, &m3suJ, nil, kM, &eLl2X)
+var sX6aR = s(&iX6aR, &mX6aR, nil, kT, &eX6aR)
+var sUZze = f("MapName", &iSKtp, nil, &t80, ks, &eUZze)
+var s27s9 = s(&i27s9, &m27s9, nil, kT, &e27s9)
+var srKeL = f("MapName", &iSKtp, nil, nil, ks, &erKeL)
+var sqh3U = f("MapArn", &imSZC, nil, nil, ks, &eqh3U)
+var sUqe7 = f("PricingPlan", &itKIc, nil, nil, ks, &eUqe7)
+var sZZ0L = f("DataSource", &pString, nil, nil, ks, &eZZ0L)
+var su6kD = f("Configuration", &iy6F0, &my6F0, nil, kT, &eu6kD)
+var sRrzE = f("Description", &itFqn, nil, nil, ks, &eRrzE)
+var sSUjg = f("Tags", &i3suJ, &m3suJ, nil, kM, &eSUjg)
+var sybod = f("CreateTime", &inIVj, nil, &t68, kt, &eybod)
+var sl9UM = f("UpdateTime", &inIVj, nil, &t68, kt, &el9UM)
+var s3Ku1 = s(&i3Ku1, &m3Ku1, nil, kT, &e3Ku1)
+var sIRgk = f("IndexName", &iSKtp, nil, &t80, ks, &eIRgk)
+var sSA1t = s(&iSA1t, &mSA1t, nil, kT, &eSA1t)
+var sW9vZ = f("IndexName", &iSKtp, nil, nil, ks, &eW9vZ)
+var shxvR = f("IndexArn", &imSZC, nil, nil, ks, &ehxvR)
+var sF2y0 = f("PricingPlan", &itKIc, nil, nil, ks, &eF2y0)
+var su0FJ = f("Description", &itFqn, nil, nil, ks, &eu0FJ)
+var sUrmb = f("CreateTime", &inIVj, nil, &t68, kt, &eUrmb)
+var siPqi = f("UpdateTime", &inIVj, nil, &t68, kt, &eiPqi)
+var s5ovS = f("DataSource", &pString, nil, nil, ks, &e5ovS)
+var sECGP = f("DataSourceConfiguration", &iG8qt, &mG8qt, nil, kT, &eECGP)
+var sgzEb = f("Tags", &i3suJ, &m3suJ, nil, kM, &egzEb)
+var sM8Yw = s(&iM8Yw, &mM8Yw, nil, kT, &eM8Yw)
+var swJfj = f("CalculatorName", &iSKtp, nil, &t80, ks, &ewJfj)
+var sbQL4 = s(&ibQL4, &mbQL4, nil, kT, &ebQL4)
+var sui0R = f("CalculatorName", &iSKtp, nil, nil, ks, &eui0R)
+var stK4y = f("CalculatorArn", &imSZC, nil, nil, ks, &etK4y)
+var sI8V8 = f("PricingPlan", &itKIc, nil, nil, ks, &eI8V8)
+var sHtNO = f("Description", &itFqn, nil, nil, ks, &eHtNO)
+var sQ2IV = f("CreateTime", &inIVj, nil, &t68, kt, &eQ2IV)
+var sP8gj = f("UpdateTime", &inIVj, nil, &t68, kt, &eP8gj)
+var suUqG = f("DataSource", &pString, nil, nil, ks, &euUqG)
+var s4BwE = f("Tags", &i3suJ, &m3suJ, nil, kM, &e4BwE)
+var svSXS = s(&ivSXS, &mvSXS, nil, kT, &evSXS)
+var s2vxb = f("TrackerName", &iSKtp, nil, &t80, ks, &e2vxb)
+var sncPq = s(&incPq, &mncPq, nil, kT, &encPq)
+var sM1EM = f("TrackerName", &iSKtp, nil, nil, ks, &eM1EM)
+var s3Zck = f("TrackerArn", &ic9eP, nil, nil, ks, &e3Zck)
+var sOwQJ = f("Description", &itFqn, nil, nil, ks, &eOwQJ)
+var s26QC = f("PricingPlan", &itKIc, nil, nil, ks, &e26QC)
+var sE70r = f("PricingPlanDataSource", &pString, nil, nil, ks, &eE70r)
+var sX8jV = f("Tags", &i3suJ, &m3suJ, nil, kM, &eX8jV)
+var s0TRl = f("CreateTime", &inIVj, nil, &t68, kt, &e0TRl)
+var sTU06 = f("UpdateTime", &inIVj, nil, &t68, kt, &eTU06)
+var sbTba = f("KmsKeyId", &iKbe2, nil, nil, ks, &ebTba)
+var s9b3O = f("PositionFiltering", &iOKY1, nil, nil, ks, &e9b3O)
+var solBH = f("EventBridgeEnabled", &pBoolean, nil, nil, kz, &eolBH)
+var svVtt = f("KmsKeyEnableGeospatialQueries", &pBoolean, nil, nil, kz, &evVtt)
+var svvmw = s(&ivvmw, &mvvmw, nil, kT, &evvmw)
+var sG0f8 = f("TrackerName", &iSKtp, nil, &t80, ks, &eG0f8)
+var swTBh = f("ConsumerArn", &ic9eP, nil, &t80, ks, &ewTBh)
+var sjxo2 = s(&ijxo2, nil, nil, kT, &ejxo2)
+var sDa3R = s(&iDa3R, &mDa3R, nil, kT, &eDa3R)
+var saLi4 = f("CollectionName", &iSKtp, nil, &t80, ks, &eaLi4)
+var sgp0i = f("DeviceState", &ilP03, &mlP03, nil, kT, &egp0i)
+var sbt8a = f("TimeHorizonMinutes", &pDouble, nil, nil, kx, &ebt8a)
+var sddKv = f("DistanceUnit", &iT8Gj, nil, nil, ks, &eddKv)
+var soXY8 = f("SpeedUnit", &iOQMA, nil, nil, ks, &eoXY8)
+var sCdx7 = f("NextToken", &iAgB9, nil, nil, ks, &eCdx7)
+var sopQP = f("MaxResults", &pInteger, nil, nil, ki, &eopQP)
+var scz39 = s(&icz39, &mcz39, nil, kT, &ecz39)
+var sSrck = f("ForecastedEvents", &iwicf, &mwicf, nil, kL, &eSrck)
+var siDod = f("NextToken", &iAgB9, nil, nil, ks, &eiDod)
+var swXqd = f("DistanceUnit", &iT8Gj, nil, nil, ks, &ewXqd)
+var suumd = f("SpeedUnit", &iOQMA, nil, nil, ks, &euumd)
+var sLpl5 = s(&iLpl5, &mLpl5, nil, kT, &eLpl5)
+var s90H1 = f("TrackerName", &iSKtp, nil, &t80, ks, &e90H1)
+var siTsk = f("DeviceId", &itlYD, nil, &t80, ks, &eiTsk)
+var snshd = f("NextToken", &iu3R1, nil, nil, ks, &enshd)
+var sElh3 = f("StartTimeInclusive", &inIVj, nil, &t68, kt, &eElh3)
+var sq7gU = f("EndTimeExclusive", &inIVj, nil, &t68, kt, &eq7gU)
+var svcVM = f("MaxResults", &pInteger, nil, nil, ki, &evcVM)
+var siCjN = s(&iiCjN, &miCjN, nil, kT, &eiCjN)
+var soRua = f("DevicePositions", &iA5bG, &mA5bG, nil, kL, &eoRua)
+var snaij = f("NextToken", &iu3R1, nil, nil, ks, &enaij)
+var sPkS9 = s(&iPkS9, &mPkS9, nil, kT, &ePkS9)
+var sKoTm = f("TrackerName", &iSKtp, nil, &t80, ks, &eKoTm)
+var s8An4 = f("DeviceId", &itlYD, nil, &t80, ks, &e8An4)
+var sPoXo = s(&iPoXo, &mPoXo, nil, kT, &ePoXo)
+var sQpGP = f("DeviceId", &itlYD, nil, nil, ks, &eQpGP)
+var sbrlt = f("SampleTime", &inIVj, nil, &t68, kt, &ebrlt)
+var sBhnK = f("ReceivedTime", &inIVj, nil, &t68, kt, &eBhnK)
+var sgcvX = f("Position", &i6RL9, &m6RL9, &t69, kL, &egcvX)
+var sHmq1 = f("Accuracy", &ikXUG, &mkXUG, nil, kT, &eHmq1)
+var s6txn = f("PositionProperties", &ixwu4, &mxwu4, &t69, kM, &e6txn)
+var s0OmH = s(&i0OmH, &m0OmH, nil, kT, &e0OmH)
+var s80eO = f("CollectionName", &iSKtp, nil, &t80, ks, &e80eO)
+var s38qN = f("GeofenceId", &itlYD, nil, &t80, ks, &e38qN)
+var sof3p = s(&iof3p, &mof3p, nil, kT, &eof3p)
+var slxmS = f("GeofenceId", &itlYD, nil, nil, ks, &elxmS)
+var sggOG = f("Geometry", &iJ1kF, &mJ1kF, nil, kT, &eggOG)
+var s9kYQ = f("Status", &pString, nil, nil, ks, &e9kYQ)
+var smMjD = f("CreateTime", &inIVj, nil, &t68, kt, &emMjD)
+var s20uV = f("UpdateTime", &inIVj, nil, &t68, kt, &e20uV)
+var sQKyM = f("GeofenceProperties", &iIbfG, &mIbfG, &t69, kM, &eQKyM)
+var sHXw2 = s(&iHXw2, &mHXw2, nil, kT, &eHXw2)
+var sgn9k = f("JobId", &i00Ac, nil, &t80, ks, &egn9k)
+var sLbPR = s(&iLbPR, &mLbPR, nil, kT, &eLbPR)
+var sDs8O = f("Action", &iYA5z, nil, nil, ks, &eDs8O)
+var sgav7 = f("ActionOptions", &ix9DO, &mx9DO, nil, kT, &egav7)
+var sCaiR = f("CreatedAt", &inIVj, nil, &t68, kt, &eCaiR)
+var sc4RK = f("EndedAt", &inIVj, nil, &t68, kt, &ec4RK)
+var sHQRo = f("Error", &i8Paw, &m8Paw, nil, kT, &eHQRo)
+var s4j37 = f("ExecutionRoleArn", &iXW48, nil, nil, ks, &e4j37)
+var s5tFa = f("InputOptions", &i1yWj, &m1yWj, nil, kT, &e5tFa)
+var sHq8m = f("JobArn", &imSZC, nil, nil, ks, &eHq8m)
+var s3N4v = f("JobId", &i00Ac, nil, nil, ks, &e3N4v)
+var sMqve = f("Name", &iSKtp, nil, nil, ks, &eMqve)
+var s8uE0 = f("OutputOptions", &iDD7f, &mDD7f, nil, kT, &e8uE0)
+var s1Mza = f("Status", &iK2Xb, nil, nil, ks, &e1Mza)
+var sG7Jd = f("UpdatedAt", &inIVj, nil, &t68, kt, &eG7Jd)
+var scbPd = f("Tags", &i3suJ, &m3suJ, nil, kM, &ecbPd)
+var sGW8G = s(&iGW8G, &mGW8G, nil, kT, &eGW8G)
+var sXt5P = f("MapName", &iSKtp, nil, &t80, ks, &eXt5P)
+var sZZU9 = f("FontStack", &pString, nil, &t80, ks, &eZZU9)
+var swFCG = f("FontUnicodeRange", &pString, nil, &t80, ks, &ewFCG)
+var slKyA = f("Key", &ifvLd, nil, &t81, ks, &elKyA)
+var sWhJB = s(&iWhJB, &mWhJB, nil, kT, &eWhJB)
+var sSieO = f("Blob", &pBlob, nil, &t83, kb, &eSieO)
+var sQ1lD = f("ContentType", &pString, nil, &t84, ks, &eQ1lD)
+var sY3zz = f("CacheControl", &pString, nil, &t85, ks, &eY3zz)
+var sJFCO = s(&iJFCO, &mJFCO, nil, kT, &eJFCO)
+var s1zBN = f("MapName", &iSKtp, nil, &t80, ks, &e1zBN)
+var souYv = f("FileName", &pString, nil, &t80, ks, &eouYv)
+var sMl2I = f("Key", &ifvLd, nil, &t81, ks, &eMl2I)
+var s1pO1 = s(&i1pO1, &m1pO1, nil, kT, &e1pO1)
+var sDUdh = f("Blob", &pBlob, nil, &t83, kb, &eDUdh)
+var sxotp = f("ContentType", &pString, nil, &t84, ks, &exotp)
+var sBN6s = f("CacheControl", &pString, nil, &t85, ks, &eBN6s)
+var swk5X = s(&iwk5X, &mwk5X, nil, kT, &ewk5X)
+var s5zte = f("MapName", &iSKtp, nil, &t80, ks, &e5zte)
+var sbGHn = f("Key", &ifvLd, nil, &t81, ks, &ebGHn)
+var sKOsE = s(&iKOsE, &mKOsE, nil, kT, &eKOsE)
+var sGPtc = f("Blob", &pBlob, nil, &t83, kb, &eGPtc)
+var suAoB = f("ContentType", &pString, nil, &t84, ks, &euAoB)
+var ssI6S = f("CacheControl", &pString, nil, &t85, ks, &esI6S)
+var sXNyK = s(&iXNyK, &mXNyK, nil, kT, &eXNyK)
+var sJqnY = f("MapName", &iSKtp, nil, &t80, ks, &eJqnY)
+var stbY3 = f("Z", &ioSOf, nil, &t86, ks, &etbY3)
+var sgMrF = f("X", &ioSOf, nil, &t86, ks, &egMrF)
+var sZcZI = f("Y", &ioSOf, nil, &t86, ks, &eZcZI)
+var sK6PH = f("Key", &ifvLd, nil, &t81, ks, &eK6PH)
+var srWEf = s(&irWEf, &mrWEf, nil, kT, &erWEf)
+var sntKg = f("Blob", &pBlob, nil, &t83, kb, &entKg)
+var sd4pp = f("ContentType", &pString, nil, &t84, ks, &ed4pp)
+var s5zJH = f("CacheControl", &pString, nil, &t85, ks, &e5zJH)
+var s36R4 = s(&i36R4, &m36R4, nil, kT, &e36R4)
+var sPED1 = f("IndexName", &iSKtp, nil, &t80, ks, &ePED1)
+var sElvs = f("PlaceId", &ifn24, nil, &t86, ks, &eElvs)
+var s3qQ6 = f("Language", &iVGBl, nil, &t87, ks, &e3qQ6)
+var sdNnK = f("Key", &ifvLd, nil, &t81, ks, &edNnK)
+var swMvj = s(&iwMvj, &mwMvj, nil, kT, &ewMvj)
+var sp8qU = f("Place", &iSkoD, &mSkoD, nil, kT, &ep8qU)
+var sAfo7 = s(&iAfo7, &mAfo7, nil, kT, &eAfo7)
+var syb2D = f("TrackerName", &iSKtp, nil, &t80, ks, &eyb2D)
+var sE3Ui = f("MaxResults", &pInteger, nil, nil, ki, &eE3Ui)
+var sdGq2 = f("NextToken", &iu3R1, nil, nil, ks, &edGq2)
+var sQ3wo = f("FilterGeometry", &iWNLX, &mWNLX, nil, kT, &eQ3wo)
+var sQF2O = s(&iQF2O, &mQF2O, nil, kT, &eQF2O)
+var sPjrH = f("Entries", &iXacO, &mXacO, nil, kL, &ePjrH)
+var sA6KJ = f("NextToken", &iu3R1, nil, nil, ks, &eA6KJ)
+var sMicg = s(&iMicg, &mMicg, nil, kT, &eMicg)
+var sc9ys = f("MaxResults", &pInteger, nil, nil, ki, &ec9ys)
+var skJwR = f("NextToken", &iu3R1, nil, nil, ks, &ekJwR)
+var szlvp = s(&izlvp, &mzlvp, nil, kT, &ezlvp)
+var sLq1S = f("Entries", &i4di6, &m4di6, nil, kL, &eLq1S)
+var sq8Sg = f("NextToken", &iu3R1, nil, nil, ks, &eq8Sg)
+var sIuaI = s(&iIuaI, &mIuaI, nil, kT, &eIuaI)
+var souFd = f("CollectionName", &iSKtp, nil, &t80, ks, &eouFd)
+var sWLWV = f("NextToken", &iAgB9, nil, nil, ks, &eWLWV)
+var sHdhy = f("MaxResults", &pInteger, nil, nil, ki, &eHdhy)
+var shJCh = s(&ihJCh, &mhJCh, nil, kT, &ehJCh)
+var sTcY7 = f("Entries", &ia2Jn, &ma2Jn, nil, kL, &eTcY7)
+var sYvvN = f("NextToken", &iAgB9, nil, nil, ks, &eYvvN)
+var s0pNG = s(&i0pNG, &m0pNG, nil, kT, &e0pNG)
+var sZMVC = f("Filter", &iKwxm, &mKwxm, nil, kT, &eZMVC)
+var siJNd = f("MaxResults", &pInteger, nil, nil, ki, &eiJNd)
+var ssVxd = f("NextToken", &iAgB9, nil, nil, ks, &esVxd)
+var svJOM = s(&ivJOM, &mvJOM, nil, kT, &evJOM)
+var sQ4li = f("Entries", &irgsJ, &mrgsJ, nil, kL, &eQ4li)
+var shOrp = f("NextToken", &iAgB9, nil, nil, ks, &ehOrp)
+var sY5Nc = s(&iY5Nc, &mY5Nc, nil, kT, &eY5Nc)
+var sGtX7 = f("MaxResults", &pInteger, nil, nil, ki, &eGtX7)
+var s61Wf = f("NextToken", &iu3R1, nil, nil, ks, &e61Wf)
+var spR5y = f("Filter", &idvHr, &mdvHr, nil, kT, &epR5y)
+var sgRSB = s(&igRSB, &mgRSB, nil, kT, &egRSB)
+var sNU2t = f("Entries", &iDAbF, &mDAbF, nil, kL, &eNU2t)
+var sheoo = f("NextToken", &iu3R1, nil, nil, ks, &eheoo)
+var sLZVX = s(&iLZVX, &mLZVX, nil, kT, &eLZVX)
+var sjRww = f("MaxResults", &pInteger, nil, nil, ki, &ejRww)
+var s83sH = f("NextToken", &iu3R1, nil, nil, ks, &e83sH)
+var sVOVB = s(&iVOVB, &mVOVB, nil, kT, &eVOVB)
+var svB6i = f("Entries", &i8iUD, &m8iUD, nil, kL, &evB6i)
+var syHeI = f("NextToken", &iu3R1, nil, nil, ks, &eyHeI)
+var suEwq = s(&iuEwq, &muEwq, nil, kT, &euEwq)
+var sCwXq = f("MaxResults", &pInteger, nil, nil, ki, &eCwXq)
+var sUa5U = f("NextToken", &iu3R1, nil, nil, ks, &eUa5U)
+var sgPiK = s(&igPiK, &mgPiK, nil, kT, &egPiK)
+var siCAQ = f("Entries", &irnR1, &mrnR1, nil, kL, &eiCAQ)
+var svwZF = f("NextToken", &iu3R1, nil, nil, ks, &evwZF)
+var sDnNb = s(&iDnNb, &mDnNb, nil, kT, &eDnNb)
+var svh7k = f("MaxResults", &pInteger, nil, nil, ki, &evh7k)
+var sitHE = f("NextToken", &iu3R1, nil, nil, ks, &eitHE)
+var sBEDw = s(&iBEDw, &mBEDw, nil, kT, &eBEDw)
+var s4aYe = f("Entries", &iB8nr, &mB8nr, nil, kL, &e4aYe)
+var sBwcR = f("NextToken", &iu3R1, nil, nil, ks, &eBwcR)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ic9eP, nil, &t80, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &i3suJ, &m3suJ, nil, kM, &eXaSM)
+var syb1X = s(&iyb1X, &myb1X, nil, kT, &eyb1X)
+var sPZuS = f("TrackerName", &iSKtp, nil, &t80, ks, &ePZuS)
+var s3BI2 = f("MaxResults", &pInteger, nil, nil, ki, &e3BI2)
+var sm48S = f("NextToken", &iu3R1, nil, nil, ks, &em48S)
+var sOA8Z = s(&iOA8Z, &mOA8Z, nil, kT, &eOA8Z)
+var srpFA = f("ConsumerArns", &iz0F0, &mz0F0, nil, kL, &erpFA)
+var sAXXE = f("NextToken", &iu3R1, nil, nil, ks, &eAXXE)
+var stGDr = s(&itGDr, &mtGDr, nil, kT, &etGDr)
+var scaUo = f("MaxResults", &pInteger, nil, nil, ki, &ecaUo)
+var sU4N9 = f("NextToken", &iu3R1, nil, nil, ks, &eU4N9)
+var szOyu = s(&izOyu, &mzOyu, nil, kT, &ezOyu)
+var srIrr = f("Entries", &i4yea, &m4yea, nil, kL, &erIrr)
+var srV7X = f("NextToken", &iu3R1, nil, nil, ks, &erV7X)
+var siRAw = s(&iiRAw, &miRAw, nil, kT, &eiRAw)
+var s8ZMS = f("CollectionName", &iSKtp, nil, &t80, ks, &e8ZMS)
+var shvv9 = f("GeofenceId", &itlYD, nil, &t80, ks, &ehvv9)
+var s1kKU = f("Geometry", &iJ1kF, &mJ1kF, nil, kT, &e1kKU)
+var sa7I3 = f("GeofenceProperties", &iIbfG, &mIbfG, &t69, kM, &ea7I3)
+var s08nL = s(&i08nL, &m08nL, nil, kT, &e08nL)
+var sJvOK = f("GeofenceId", &itlYD, nil, nil, ks, &eJvOK)
+var spKZX = f("CreateTime", &inIVj, nil, &t68, kt, &epKZX)
+var s4Lwk = f("UpdateTime", &inIVj, nil, &t68, kt, &e4Lwk)
+var sJsl9 = s(&iJsl9, &mJsl9, nil, kT, &eJsl9)
+var sipfn = f("IndexName", &iSKtp, nil, &t80, ks, &eipfn)
+var s481U = f("Position", &i6RL9, &m6RL9, &t69, kL, &e481U)
+var stdsN = f("MaxResults", &i29YH, nil, nil, ki, &etdsN)
+var sSHzE = f("Language", &iVGBl, nil, nil, ks, &eSHzE)
+var sCDGc = f("Key", &ifvLd, nil, &t81, ks, &eCDGc)
+var s7dx7 = s(&i7dx7, &m7dx7, nil, kT, &e7dx7)
+var sPhF3 = f("Summary", &iXuLY, &mXuLY, nil, kT, &ePhF3)
+var sRlrB = f("Results", &iBiDE, &mBiDE, nil, kL, &eRlrB)
+var swogQ = s(&iwogQ, &mwogQ, nil, kT, &ewogQ)
+var ssQDB = f("IndexName", &iSKtp, nil, &t80, ks, &esQDB)
+var sqCWa = f("Text", &ioSOf, nil, &t69, ks, &eqCWa)
+var seC8M = f("BiasPosition", &i6RL9, &m6RL9, &t69, kL, &eeC8M)
+var srzk2 = f("FilterBBox", &i6u13, &m6u13, &t69, kL, &erzk2)
+var sYEzJ = f("FilterCountries", &irvdj, &mrvdj, nil, kL, &eYEzJ)
+var sTv1k = f("MaxResults", &pInteger, nil, nil, ki, &eTv1k)
+var sBO8V = f("Language", &iVGBl, nil, nil, ks, &eBO8V)
+var sIPWp = f("FilterCategories", &iXnwn, &mXnwn, nil, kL, &eIPWp)
+var sYqjV = f("Key", &ifvLd, nil, &t81, ks, &eYqjV)
+var spipo = s(&ipipo, &mpipo, nil, kT, &epipo)
+var sCly7 = f("Summary", &iDv07, &mDv07, nil, kT, &eCly7)
+var sw2hu = f("Results", &ieQX3, &meQX3, nil, kL, &ew2hu)
+var syP1p = s(&iyP1p, &myP1p, nil, kT, &eyP1p)
+var sOjUC = f("IndexName", &iSKtp, nil, &t80, ks, &eOjUC)
+var s06LF = f("Text", &ioSOf, nil, &t69, ks, &e06LF)
+var sR0Ip = f("BiasPosition", &i6RL9, &m6RL9, &t69, kL, &eR0Ip)
+var says3 = f("FilterBBox", &i6u13, &m6u13, &t69, kL, &eays3)
+var sSoG6 = f("FilterCountries", &irvdj, &mrvdj, nil, kL, &eSoG6)
+var sap3h = f("MaxResults", &i29YH, nil, nil, ki, &eap3h)
+var stgZJ = f("Language", &iVGBl, nil, nil, ks, &etgZJ)
+var sDraJ = f("FilterCategories", &iXnwn, &mXnwn, nil, kL, &eDraJ)
+var seW2T = f("Key", &ifvLd, nil, &t81, ks, &eeW2T)
+var sVOAA = s(&iVOAA, &mVOAA, nil, kT, &eVOAA)
+var sRkQo = f("Summary", &iTX8h, &mTX8h, nil, kT, &eRkQo)
+var sbWaL = f("Results", &iR74P, &mR74P, nil, kL, &ebWaL)
+var sSFWx = s(&iSFWx, &mSFWx, nil, kT, &eSFWx)
+var smAOh = f("ClientToken", &iMQq9, nil, nil, ks, &emAOh)
+var saK3l = f("Action", &iYA5z, nil, nil, ks, &eaK3l)
+var slTMo = f("ActionOptions", &ix9DO, &mx9DO, nil, kT, &elTMo)
+var sWGOM = f("ExecutionRoleArn", &iXW48, nil, nil, ks, &eWGOM)
+var sGX5w = f("InputOptions", &i1yWj, &m1yWj, nil, kT, &eGX5w)
+var sJLOT = f("Name", &iSKtp, nil, nil, ks, &eJLOT)
+var sjAhW = f("OutputOptions", &iDD7f, &mDD7f, nil, kT, &ejAhW)
+var s8GeK = f("Tags", &i3suJ, &m3suJ, nil, kM, &e8GeK)
+var sDMW0 = s(&iDMW0, &mDMW0, nil, kT, &eDMW0)
+var sMjFi = f("CreatedAt", &inIVj, nil, &t68, kt, &eMjFi)
+var siMOW = f("JobArn", &imSZC, nil, nil, ks, &eiMOW)
+var siBZ0 = f("JobId", &i00Ac, nil, nil, ks, &eiBZ0)
+var seq8y = f("Status", &iK2Xb, nil, nil, ks, &eeq8y)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ic9eP, nil, &t80, ks, &eRXzc)
+var seLaW = f("Tags", &i3suJ, &m3suJ, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ic9eP, nil, &t80, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iZ7sN, &mZ7sN, &t88, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sX8Sc = s(&iX8Sc, &mX8Sc, nil, kT, &eX8Sc)
+var sKmNx = f("CollectionName", &iSKtp, nil, &t80, ks, &eKmNx)
+var stqIj = f("PricingPlan", &itKIc, nil, nil, ks, &etqIj)
+var sVv1K = f("PricingPlanDataSource", &pString, nil, nil, ks, &eVv1K)
+var sbsWC = f("Description", &itFqn, nil, nil, ks, &ebsWC)
+var sdcf6 = s(&idcf6, &mdcf6, nil, kT, &edcf6)
+var sb6VI = f("CollectionName", &iSKtp, nil, nil, ks, &eb6VI)
+var srpoK = f("CollectionArn", &ic9eP, nil, nil, ks, &erpoK)
+var sLqjW = f("UpdateTime", &inIVj, nil, &t68, kt, &eLqjW)
+var sbxrU = s(&ibxrU, &mbxrU, nil, kT, &ebxrU)
+var skgue = f("KeyName", &iSKtp, nil, &t80, ks, &ekgue)
+var swvn2 = f("Description", &itFqn, nil, nil, ks, &ewvn2)
+var seha4 = f("ExpireTime", &inIVj, nil, &t68, kt, &eeha4)
+var sSOQ9 = f("NoExpiry", &pBoolean, nil, nil, kz, &eSOQ9)
+var sVUAS = f("ForceUpdate", &pBoolean, nil, nil, kz, &eVUAS)
+var s62S5 = f("Restrictions", &iUyab, &mUyab, nil, kT, &e62S5)
+var sLrK7 = s(&iLrK7, &mLrK7, nil, kT, &eLrK7)
+var s731s = f("KeyArn", &ic9eP, nil, nil, ks, &e731s)
+var sgzAf = f("KeyName", &iSKtp, nil, nil, ks, &egzAf)
+var ss2ns = f("UpdateTime", &inIVj, nil, &t68, kt, &es2ns)
+var s6j3Q = s(&i6j3Q, &m6j3Q, nil, kT, &e6j3Q)
+var sdsvd = f("MapName", &iSKtp, nil, &t80, ks, &edsvd)
+var sLOl9 = f("PricingPlan", &itKIc, nil, nil, ks, &eLOl9)
+var s5HUf = f("Description", &itFqn, nil, nil, ks, &e5HUf)
+var s0BQ9 = f("ConfigurationUpdate", &isOUm, &msOUm, nil, kT, &e0BQ9)
+var sSCob = s(&iSCob, &mSCob, nil, kT, &eSCob)
+var sT4lc = f("MapName", &iSKtp, nil, nil, ks, &eT4lc)
+var sqXF9 = f("MapArn", &imSZC, nil, nil, ks, &eqXF9)
+var sGc4q = f("UpdateTime", &inIVj, nil, &t68, kt, &eGc4q)
+var s1Lda = s(&i1Lda, &m1Lda, nil, kT, &e1Lda)
+var s7qj2 = f("IndexName", &iSKtp, nil, &t80, ks, &e7qj2)
+var so8xk = f("PricingPlan", &itKIc, nil, nil, ks, &eo8xk)
+var scwlq = f("Description", &itFqn, nil, nil, ks, &ecwlq)
+var sbRYS = f("DataSourceConfiguration", &iG8qt, &mG8qt, nil, kT, &ebRYS)
+var sZlrE = s(&iZlrE, &mZlrE, nil, kT, &eZlrE)
+var smPNq = f("IndexName", &iSKtp, nil, nil, ks, &emPNq)
+var siHuq = f("IndexArn", &imSZC, nil, nil, ks, &eiHuq)
+var s82Ka = f("UpdateTime", &inIVj, nil, &t68, kt, &e82Ka)
+var srTfP = s(&irTfP, &mrTfP, nil, kT, &erTfP)
+var sqL6Z = f("CalculatorName", &iSKtp, nil, &t80, ks, &eqL6Z)
+var sskgA = f("PricingPlan", &itKIc, nil, nil, ks, &eskgA)
+var sy2q1 = f("Description", &itFqn, nil, nil, ks, &ey2q1)
+var sydws = s(&iydws, &mydws, nil, kT, &eydws)
+var s0Rk6 = f("CalculatorName", &iSKtp, nil, nil, ks, &e0Rk6)
+var seWPA = f("CalculatorArn", &imSZC, nil, nil, ks, &eeWPA)
+var s8O9w = f("UpdateTime", &inIVj, nil, &t68, kt, &e8O9w)
+var sCMzJ = s(&iCMzJ, &mCMzJ, nil, kT, &eCMzJ)
+var ssonX = f("TrackerName", &iSKtp, nil, &t80, ks, &esonX)
+var svdEh = f("PricingPlan", &itKIc, nil, nil, ks, &evdEh)
+var s1ps7 = f("PricingPlanDataSource", &pString, nil, nil, ks, &e1ps7)
+var srKSB = f("Description", &itFqn, nil, nil, ks, &erKSB)
+var s30nf = f("PositionFiltering", &iOKY1, nil, nil, ks, &e30nf)
+var swpkY = f("EventBridgeEnabled", &pBoolean, nil, nil, kz, &ewpkY)
+var sEa1G = f("KmsKeyEnableGeospatialQueries", &pBoolean, nil, nil, kz, &eEa1G)
+var s5rWU = s(&i5rWU, &m5rWU, nil, kT, &e5rWU)
+var sNIMX = f("TrackerName", &iSKtp, nil, nil, ks, &eNIMX)
+var sgMov = f("TrackerArn", &ic9eP, nil, nil, ks, &egMov)
+var shmrs = f("UpdateTime", &inIVj, nil, &t68, kt, &ehmrs)
+var swQ70 = s(&iwQ70, &mwQ70, nil, kT, &ewQ70)
+var sHben = f("TrackerName", &iSKtp, nil, &t80, ks, &eHben)
+var sBMtx = f("DeviceState", &iNuWn, &mNuWn, nil, kT, &eBMtx)
+var srrBT = f("DistanceUnit", &iT8Gj, nil, nil, ks, &errBT)
+var sTE69 = s(&iTE69, &mTE69, nil, kT, &eTE69)
+var saEcw = f("InferredState", &i6fhx, &m6fhx, nil, kT, &eaEcw)
+var sITP4 = f("DeviceId", &itlYD, nil, nil, ks, &eITP4)
+var sGIEK = f("SampleTime", &inIVj, nil, &t68, kt, &eGIEK)
+var sQr19 = f("ReceivedTime", &inIVj, nil, &t68, kt, &eQr19)
+var sx5jx = f("DistanceUnit", &iT8Gj, nil, nil, ks, &ex5jx)
+
+var AssociateTrackerConsumer = &sNIIY
+
+var BatchDeleteDevicePositionHistory = &sytLf
+
+var BatchDeleteGeofence = &s2suU
+
+var BatchEvaluateGeofences = &sixtl
+
+var BatchGetDevicePosition = &sBM20
+
+var BatchPutGeofence = &sqMj3
+
+var BatchUpdateDevicePosition = &sgTEg
+
+var CalculateRoute = &sDfl1
+
+var CalculateRouteMatrix = &soabd
+
+var CancelJob = &sfrtt
+
+var CreateGeofenceCollection = &sVIiq
+
+var CreateKey = &sXfSL
+
+var CreateMap = &svdgj
+
+var CreatePlaceIndex = &sSnJR
+
+var CreateRouteCalculator = &sMPLo
+
+var CreateTracker = &sVowi
+
+var DeleteGeofenceCollection = &saTQK
+
+var DeleteKey = &s0G6k
+
+var DeleteMap = &sQNPC
+
+var DeletePlaceIndex = &sGcRn
+
+var DeleteRouteCalculator = &slwOX
+
+var DeleteTracker = &sF7Ph
+
+var DescribeGeofenceCollection = &sEL1o
+
+var DescribeKey = &sEUEY
+
+var DescribeMap = &sChJD
+
+var DescribePlaceIndex = &s83h1
+
+var DescribeRouteCalculator = &sgwQR
+
+var DescribeTracker = &sd0RE
+
+var DisassociateTrackerConsumer = &sNPZz
+
+var ForecastGeofenceEvents = &s1fk2
+
+var GetDevicePosition = &sc2oI
+
+var GetDevicePositionHistory = &sc6yF
+
+var GetGeofence = &soaQM
+
+var GetJob = &sp1Pl
+
+var GetMapGlyphs = &s5WQK
+
+var GetMapSprites = &skwtt
+
+var GetMapStyleDescriptor = &s5Z43
+
+var GetMapTile = &sczQR
+
+var GetPlace = &sOSep
+
+var ListDevicePositions = &s72wO
+
+var ListGeofenceCollections = &sbYB0
+
+var ListGeofences = &sFbq1
+
+var ListJobs = &sveWg
+
+var ListKeys = &sxwQA
+
+var ListMaps = &sbnVo
+
+var ListPlaceIndexes = &sqLbl
+
+var ListRouteCalculators = &sFesO
+
+var ListTagsForResource = &sM9Sf
+
+var ListTrackerConsumers = &sKgtn
+
+var ListTrackers = &sPFvf
+
+var PutGeofence = &s5oGf
+
+var SearchPlaceIndexForPosition = &sqe3L
+
+var SearchPlaceIndexForSuggestions = &sbkwP
+
+var SearchPlaceIndexForText = &sWo1q
+
+var StartJob = &s4V6r
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateGeofenceCollection = &srtWm
+
+var UpdateKey = &slycx
+
+var UpdateMap = &ssA3i
+
+var UpdatePlaceIndex = &slmWo
+
+var UpdateRouteCalculator = &sARik
+
+var UpdateTracker = &sLUU4
+
+var VerifyDevicePosition = &szRmK
+
+var _LocationService = &sW1wL
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AndroidApp = &sNXPs
+var AndroidApp_Package = &sXOqZ
+var AndroidApp_CertificateFingerprint = &ss63K
+
+var _AndroidAppList = &sAMK8
+var _AndroidAppList_member = &sR8WZ
+
+var _AndroidPackageName = &s75my
+
+var _ApiKey = &sfvLd
+
+var _ApiKeyAction = &sWWSX
+
+var _ApiKeyActionList = &se4b6
+var _ApiKeyActionList_member = &s0UOt
+
+var ApiKeyFilter = &sdvHr
+var ApiKeyFilter_KeyStatus = &shnDe
+
+var ApiKeyRestrictions = &sUyab
+var ApiKeyRestrictions_AllowActions = &sMJdz
+var ApiKeyRestrictions_AllowResources = &sotTP
+var ApiKeyRestrictions_AllowReferers = &sX3MS
+var ApiKeyRestrictions_AllowAndroidApps = &s9fb4
+var ApiKeyRestrictions_AllowAppleApps = &sBoKR
+
+var AppleApp = &s9YPM
+var AppleApp_BundleId = &sJxum
+
+var _AppleAppList = &sC7Uk
+var _AppleAppList_member = &sL6Wl
+
+var _AppleBundleId = &sOn6f
+
+var _Arn = &sc9eP
+
+var _ArnList = &sz0F0
+var _ArnList_member = &sJcM8
+
+var _Base64EncodedGeobuf = &spWQj
+
+var BatchDeleteDevicePositionHistoryError = &sMj9z
+var BatchDeleteDevicePositionHistoryError_DeviceId = &sg4hF
+var BatchDeleteDevicePositionHistoryError_Error = &sDZhe
+
+var _BatchDeleteDevicePositionHistoryErrorList = &sezmH
+var _BatchDeleteDevicePositionHistoryErrorList_member = &sgo5y
+
+var BatchDeleteGeofenceError = &sA3gu
+var BatchDeleteGeofenceError_GeofenceId = &sXFKn
+var BatchDeleteGeofenceError_Error = &sbley
+
+var _BatchDeleteGeofenceErrorList = &sd5Pe
+var _BatchDeleteGeofenceErrorList_member = &sT6az
+
+var BatchEvaluateGeofencesError = &stQ5a
+var BatchEvaluateGeofencesError_DeviceId = &sHwFf
+var BatchEvaluateGeofencesError_SampleTime = &sVe8k
+var BatchEvaluateGeofencesError_Error = &s9N2Z
+
+var _BatchEvaluateGeofencesErrorList = &sVRCh
+var _BatchEvaluateGeofencesErrorList_member = &sSdK4
+
+var BatchGetDevicePositionError = &s3hxc
+var BatchGetDevicePositionError_DeviceId = &sslW1
+var BatchGetDevicePositionError_Error = &snxBw
+
+var _BatchGetDevicePositionErrorList = &soiTB
+var _BatchGetDevicePositionErrorList_member = &szPzR
+
+var BatchItemError = &swI3R
+var BatchItemError_Code = &s7AvO
+var BatchItemError_Message = &sPwwf
+
+var _BatchItemErrorCode = &saPfn
+
+var BatchPutGeofenceError = &sNBw4
+var BatchPutGeofenceError_GeofenceId = &sMGEt
+var BatchPutGeofenceError_Error = &sWqz6
+
+var _BatchPutGeofenceErrorList = &sfJYK
+var _BatchPutGeofenceErrorList_member = &skD2v
+
+var BatchPutGeofenceRequestEntry = &seDk2
+var BatchPutGeofenceRequestEntry_GeofenceId = &shn9x
+var BatchPutGeofenceRequestEntry_Geometry = &sFWiU
+var BatchPutGeofenceRequestEntry_GeofenceProperties = &ssKK1
+
+var _BatchPutGeofenceRequestEntryList = &skn2t
+var _BatchPutGeofenceRequestEntryList_member = &sf0tc
+
+var BatchPutGeofenceSuccess = &sQY5X
+var BatchPutGeofenceSuccess_GeofenceId = &saLLl
+var BatchPutGeofenceSuccess_CreateTime = &sWFNC
+var BatchPutGeofenceSuccess_UpdateTime = &sMwZL
+
+var _BatchPutGeofenceSuccessList = &sl4vl
+var _BatchPutGeofenceSuccessList_member = &sx7r7
+
+var BatchUpdateDevicePositionError = &sUJhz
+var BatchUpdateDevicePositionError_DeviceId = &swtAi
+var BatchUpdateDevicePositionError_SampleTime = &sw7V1
+var BatchUpdateDevicePositionError_Error = &swHFw
+
+var _BatchUpdateDevicePositionErrorList = &siXZz
+var _BatchUpdateDevicePositionErrorList_member = &sytme
+
+var _BoundingBox = &s6u13
+var _BoundingBox_member = &s2GHO
+
+var CalculateRouteCarModeOptions = &shZlh
+var CalculateRouteCarModeOptions_AvoidFerries = &sCwAY
+var CalculateRouteCarModeOptions_AvoidTolls = &shtkb
+
+var CalculateRouteMatrixSummary = &ssJ4G
+var CalculateRouteMatrixSummary_DataSource = &sV2g2
+var CalculateRouteMatrixSummary_RouteCount = &s0E1H
+var CalculateRouteMatrixSummary_ErrorCount = &sgjJW
+var CalculateRouteMatrixSummary_DistanceUnit = &sKgrx
+
+var CalculateRouteSummary = &sJfHA
+var CalculateRouteSummary_RouteBBox = &sZTFh
+var CalculateRouteSummary_DataSource = &s86P6
+var CalculateRouteSummary_Distance = &sGb2q
+var CalculateRouteSummary_DurationSeconds = &sFUqi
+var CalculateRouteSummary_DistanceUnit = &sz7ke
+
+var CalculateRouteTruckModeOptions = &sTtLH
+var CalculateRouteTruckModeOptions_AvoidFerries = &sHQF2
+var CalculateRouteTruckModeOptions_AvoidTolls = &sLRoT
+var CalculateRouteTruckModeOptions_Dimensions = &s0UMz
+var CalculateRouteTruckModeOptions_Weight = &sn6WA
+
+var CellSignals = &sRdqy
+var CellSignals_LteCellDetails = &saWv3
+
+var Circle = &scNDP
+var Circle_Center = &sh2Km
+var Circle_Radius = &sR4cK
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _CountryCode3 = &sm3WX
+
+var _CountryCode3OrEmpty = &sx2He
+
+var _CountryCodeList = &srvdj
+var _CountryCodeList_member = &scqDM
+
+var _CustomLayer = &sglpg
+
+var _CustomLayerList = &sqkRe
+var _CustomLayerList_member = &s1yv5
+
+var DataSourceConfiguration = &sG8qt
+var DataSourceConfiguration_IntendedUse = &siwdd
+
+var _DeviceIdsList = &s67qq
+var _DeviceIdsList_member = &slJHS
+
+var DevicePosition = &seaEi
+var DevicePosition_DeviceId = &s5u2D
+var DevicePosition_SampleTime = &sxF0F
+var DevicePosition_ReceivedTime = &sn9aP
+var DevicePosition_Position = &scutZ
+var DevicePosition_Accuracy = &s1Q5l
+var DevicePosition_PositionProperties = &symvw
+
+var _DevicePositionList = &sA5bG
+var _DevicePositionList_member = &soxrM
+
+var DevicePositionUpdate = &sx2FW
+var DevicePositionUpdate_DeviceId = &sNgLN
+var DevicePositionUpdate_SampleTime = &sjTtV
+var DevicePositionUpdate_Position = &sHY3m
+var DevicePositionUpdate_Accuracy = &sNgml
+var DevicePositionUpdate_PositionProperties = &sZzrQ
+
+var _DevicePositionUpdateList = &sXyn6
+var _DevicePositionUpdateList_member = &s8A62
+
+var DeviceState = &sNuWn
+var DeviceState_DeviceId = &s74o0
+var DeviceState_SampleTime = &sWcY5
+var DeviceState_Position = &sv36J
+var DeviceState_Accuracy = &sKQeg
+var DeviceState_Ipv4Address = &s9Cvd
+var DeviceState_WiFiAccessPoints = &sn4jx
+var DeviceState_CellSignals = &sdSn1
+
+var _DimensionUnit = &smd25
+
+var _DistanceUnit = &sT8Gj
+
+var _Earfcn = &sBuTU
+
+var _EutranCellId = &shYKr
+
+var _FilterPlaceCategoryList = &sXnwn
+var _FilterPlaceCategoryList_member = &sjL72
+
+var ForecastedEvent = &s4XPE
+var ForecastedEvent_EventId = &s2AGn
+var ForecastedEvent_GeofenceId = &smaGT
+var ForecastedEvent_IsDeviceInGeofence = &soqKM
+var ForecastedEvent_NearestDistance = &sX7If
+var ForecastedEvent_EventType = &sdDYG
+var ForecastedEvent_ForecastedBreachTime = &shK7E
+var ForecastedEvent_GeofenceProperties = &s8eIg
+
+var _ForecastedEventsList = &swicf
+var _ForecastedEventsList_member = &s6FnS
+
+var _ForecastedGeofenceEventType = &s3VeI
+
+var ForecastGeofenceEventsDeviceState = &slP03
+var ForecastGeofenceEventsDeviceState_Position = &sbGS4
+var ForecastGeofenceEventsDeviceState_Speed = &sb2F8
+
+var _GeoArn = &smSZC
+
+var _GeoArnList = &sagUy
+var _GeoArnList_member = &sSjo8
+
+var _GeoArnV2 = &sIQ4I
+
+var GeofenceGeometry = &sJ1kF
+var GeofenceGeometry_Polygon = &svPBP
+var GeofenceGeometry_Circle = &scBx3
+var GeofenceGeometry_Geobuf = &sMOmt
+var GeofenceGeometry_MultiPolygon = &s3qUX
+
+var _IamRoleArn = &sXW48
+
+var _Id = &stlYD
+
+var _IdList = &sRt53
+var _IdList_member = &sWEe2
+
+var InferredState = &s6fhx
+var InferredState_Position = &sH0Ir
+var InferredState_Accuracy = &sllrQ
+var InferredState_DeviationDistance = &sG3Qs
+var InferredState_ProxyDetected = &sUizQ
+
+var _IntendedUse = &sOG9f
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _JobAction = &sYA5z
+
+var JobActionOptions = &sx9DO
+var JobActionOptions_ValidateAddress = &sQHXi
+
+var JobError = &s8Paw
+var JobError_Code = &sT4mW
+var JobError_Messages = &sCqTp
+
+var _JobErrorCode = &su8fd
+
+var _JobErrorMessage = &sF3vW
+
+var _JobErrorMessagesList = &sV7E6
+var _JobErrorMessagesList_member = &s8uFD
+
+var _JobId = &s00Ac
+
+var _JobInputFormat = &swtDB
+
+var _JobInputLocation = &sUblp
+
+var JobInputOptions = &s1yWj
+var JobInputOptions_Location = &srBhg
+var JobInputOptions_Format = &s9flV
+
+var _JobOutputFormat = &syDJU
+
+var _JobOutputLocation = &sy8FA
+
+var JobOutputOptions = &sDD7f
+var JobOutputOptions_Format = &svhR0
+var JobOutputOptions_Location = &s9GXG
+
+var JobsFilter = &sKwxm
+var JobsFilter_JobStatus = &s3mrX
+
+var _JobStatus = &sK2Xb
+
+var _KmsKeyId = &sKbe2
+
+var _LanguageTag = &sVGBl
+
+var _LargeToken = &sAgB9
+
+var Leg = &ssHib
+var Leg_StartPosition = &sRDZ7
+var Leg_EndPosition = &snNpg
+var Leg_Distance = &spWWh
+var Leg_DurationSeconds = &saKbT
+var Leg_Geometry = &sX7eB
+var Leg_Steps = &sh868
+
+var LegGeometry = &s6Mfz
+var LegGeometry_LineString = &s9FRK
+
+var _LegList = &sK6dI
+var _LegList_member = &sTMzM
+
+var _LinearRing = &sdzLm
+var _LinearRing_member = &srJUu
+
+var _LinearRings = &sEW6Q
+var _LinearRings_member = &sXlX5
+
+var _LineString = &sdnzq
+var _LineString_member = &sEeEt
+
+var ListDevicePositionsResponseEntry = &sbG1O
+var ListDevicePositionsResponseEntry_DeviceId = &sy1tO
+var ListDevicePositionsResponseEntry_SampleTime = &sglRK
+var ListDevicePositionsResponseEntry_Position = &suLBc
+var ListDevicePositionsResponseEntry_Accuracy = &sB2Vl
+var ListDevicePositionsResponseEntry_PositionProperties = &s9OrB
+
+var _ListDevicePositionsResponseEntryList = &sXacO
+var _ListDevicePositionsResponseEntryList_member = &sZPHe
+
+var ListGeofenceCollectionsResponseEntry = &smc6s
+var ListGeofenceCollectionsResponseEntry_CollectionName = &s9GOV
+var ListGeofenceCollectionsResponseEntry_Description = &s1Nry
+var ListGeofenceCollectionsResponseEntry_PricingPlan = &sokqA
+var ListGeofenceCollectionsResponseEntry_PricingPlanDataSource = &sql9O
+var ListGeofenceCollectionsResponseEntry_CreateTime = &sQMR4
+var ListGeofenceCollectionsResponseEntry_UpdateTime = &sr6aj
+
+var _ListGeofenceCollectionsResponseEntryList = &s4di6
+var _ListGeofenceCollectionsResponseEntryList_member = &sS3AH
+
+var ListGeofenceResponseEntry = &sjld5
+var ListGeofenceResponseEntry_GeofenceId = &snHjP
+var ListGeofenceResponseEntry_Geometry = &sNffb
+var ListGeofenceResponseEntry_Status = &sklDv
+var ListGeofenceResponseEntry_CreateTime = &sXtqX
+var ListGeofenceResponseEntry_UpdateTime = &sEhP0
+var ListGeofenceResponseEntry_GeofenceProperties = &sI0k1
+
+var _ListGeofenceResponseEntryList = &sa2Jn
+var _ListGeofenceResponseEntryList_member = &sewjM
+
+var ListJobsResponseEntry = &s82e4
+var ListJobsResponseEntry_Action = &sIH9v
+var ListJobsResponseEntry_ActionOptions = &sPVe5
+var ListJobsResponseEntry_CreatedAt = &s2ZyG
+var ListJobsResponseEntry_ExecutionRoleArn = &s7JWh
+var ListJobsResponseEntry_EndedAt = &su6oA
+var ListJobsResponseEntry_Error = &spsIv
+var ListJobsResponseEntry_InputOptions = &sul2h
+var ListJobsResponseEntry_JobId = &sGTYo
+var ListJobsResponseEntry_JobArn = &sHPfp
+var ListJobsResponseEntry_Name = &s8daA
+var ListJobsResponseEntry_OutputOptions = &spWlS
+var ListJobsResponseEntry_Status = &sjtmi
+var ListJobsResponseEntry_UpdatedAt = &s0y7v
+
+var _ListJobsResponseEntryList = &srgsJ
+var _ListJobsResponseEntryList_member = &sgP6j
+
+var ListKeysResponseEntry = &sSkrk
+var ListKeysResponseEntry_KeyName = &sglMn
+var ListKeysResponseEntry_ExpireTime = &sZdtd
+var ListKeysResponseEntry_Description = &sDfLU
+var ListKeysResponseEntry_Restrictions = &sVg3x
+var ListKeysResponseEntry_CreateTime = &sMDj7
+var ListKeysResponseEntry_UpdateTime = &sQWZ3
+
+var _ListKeysResponseEntryList = &sDAbF
+var _ListKeysResponseEntryList_member = &s423l
+
+var ListMapsResponseEntry = &sSbj3
+var ListMapsResponseEntry_MapName = &sslOK
+var ListMapsResponseEntry_Description = &saFCa
+var ListMapsResponseEntry_DataSource = &sOMhA
+var ListMapsResponseEntry_PricingPlan = &sd7aO
+var ListMapsResponseEntry_CreateTime = &sMGIZ
+var ListMapsResponseEntry_UpdateTime = &skgGk
+
+var _ListMapsResponseEntryList = &s8iUD
+var _ListMapsResponseEntryList_member = &sx1lg
+
+var ListPlaceIndexesResponseEntry = &sbwBx
+var ListPlaceIndexesResponseEntry_IndexName = &sm1ZN
+var ListPlaceIndexesResponseEntry_Description = &sTRJh
+var ListPlaceIndexesResponseEntry_DataSource = &sM8u4
+var ListPlaceIndexesResponseEntry_PricingPlan = &sETCA
+var ListPlaceIndexesResponseEntry_CreateTime = &sp9ua
+var ListPlaceIndexesResponseEntry_UpdateTime = &sRI64
+
+var _ListPlaceIndexesResponseEntryList = &srnR1
+var _ListPlaceIndexesResponseEntryList_member = &sGUFV
+
+var ListRouteCalculatorsResponseEntry = &sRBXY
+var ListRouteCalculatorsResponseEntry_CalculatorName = &scU9M
+var ListRouteCalculatorsResponseEntry_Description = &s1bep
+var ListRouteCalculatorsResponseEntry_DataSource = &seUel
+var ListRouteCalculatorsResponseEntry_PricingPlan = &s6AMr
+var ListRouteCalculatorsResponseEntry_CreateTime = &sg5V8
+var ListRouteCalculatorsResponseEntry_UpdateTime = &sXnZh
+
+var _ListRouteCalculatorsResponseEntryList = &sB8nr
+var _ListRouteCalculatorsResponseEntryList_member = &sRWnV
+
+var ListTrackersResponseEntry = &s0Q5K
+var ListTrackersResponseEntry_TrackerName = &sf8jP
+var ListTrackersResponseEntry_Description = &sA6xl
+var ListTrackersResponseEntry_PricingPlan = &sQ1Wn
+var ListTrackersResponseEntry_PricingPlanDataSource = &sgCng
+var ListTrackersResponseEntry_CreateTime = &sqibC
+var ListTrackersResponseEntry_UpdateTime = &sdof9
+
+var _ListTrackersResponseEntryList = &s4yea
+var _ListTrackersResponseEntryList_member = &sckR9
+
+var LteCellDetails = &scf8A
+var LteCellDetails_CellId = &seq7N
+var LteCellDetails_Mcc = &ssFe1
+var LteCellDetails_Mnc = &spdxo
+var LteCellDetails_LocalId = &sJpFJ
+var LteCellDetails_NetworkMeasurements = &se6m6
+var LteCellDetails_TimingAdvance = &sTDJB
+var LteCellDetails_NrCapable = &siiRb
+var LteCellDetails_Rsrp = &sKYvF
+var LteCellDetails_Rsrq = &smsxO
+var LteCellDetails_Tac = &sx3oE
+
+var _LteCellDetailsList = &sJKMs
+var _LteCellDetailsList_member = &shuze
+
+var LteLocalId = &sr8Nv
+var LteLocalId_Earfcn = &sT9UU
+var LteLocalId_Pci = &spPmx
+
+var LteNetworkMeasurements = &sKccJ
+var LteNetworkMeasurements_Earfcn = &s5z6V
+var LteNetworkMeasurements_CellId = &sRrFf
+var LteNetworkMeasurements_Pci = &s6G69
+var LteNetworkMeasurements_Rsrp = &sFjEv
+var LteNetworkMeasurements_Rsrq = &sLBBg
+
+var _LteNetworkMeasurementsList = &sLI30
+var _LteNetworkMeasurementsList_member = &swCa9
+
+var MapConfiguration = &sy6F0
+var MapConfiguration_Style = &sG6OJ
+var MapConfiguration_PoliticalView = &sVtkQ
+var MapConfiguration_CustomLayers = &sNYXU
+
+var MapConfigurationUpdate = &ssOUm
+var MapConfigurationUpdate_PoliticalView = &sMEDL
+var MapConfigurationUpdate_CustomLayers = &sg0bO
+
+var _MapStyle = &sNG5y
+
+var _MultiLinearRings = &slUV9
+var _MultiLinearRings_member = &sJmLD
+
+var _NearestDistance = &sY2VZ
+
+var _OptimizationMode = &sCR4p
+
+var _Pci = &sRMug
+
+var Place = &sSkoD
+var Place_Label = &s1Rdg
+var Place_Geometry = &sTUic
+var Place_AddressNumber = &sxikr
+var Place_Street = &s34NE
+var Place_Neighborhood = &s2p0J
+var Place_Municipality = &sCsjZ
+var Place_SubRegion = &suVHt
+var Place_Region = &s7sfY
+var Place_Country = &svq3l
+var Place_PostalCode = &sNN8a
+var Place_Interpolated = &sZesg
+var Place_TimeZone = &sv0UA
+var Place_UnitType = &sD5xA
+var Place_UnitNumber = &sudoR
+var Place_Categories = &sc6f9
+var Place_SupplementalCategories = &sjLjj
+var Place_SubMunicipality = &s8CDy
+
+var _PlaceCategory = &sSeDR
+
+var _PlaceCategoryList = &swEzk
+var _PlaceCategoryList_member = &siggm
+
+var PlaceGeometry = &syR7l
+var PlaceGeometry_Point = &sULsD
+
+var _PlaceId = &sfn24
+
+var _PlaceIndexSearchResultLimit = &s29YH
+
+var _PlaceSupplementalCategory = &ssxbB
+
+var _PlaceSupplementalCategoryList = &sCo7O
+var _PlaceSupplementalCategoryList_member = &s8zOW
+
+var _Position = &s6RL9
+var _Position_member = &snFn1
+
+var PositionalAccuracy = &skXUG
+var PositionalAccuracy_Horizontal = &sT6IU
+
+var _PositionFiltering = &sOKY1
+
+var _PositionList = &s5bQi
+var _PositionList_member = &sxB24
+
+var _PositionPropertyMap = &sxwu4
+var _PositionPropertyMap_key = &sy7bC
+var _PositionPropertyMap_value = &sDKUq
+
+var _PricingPlan = &stKIc
+
+var _PropertyMap = &sIbfG
+var _PropertyMap_key = &syGWM
+var _PropertyMap_value = &shnhF
+
+var _RefererPattern = &sOfhO
+
+var _RefererPatternList = &s0JM4
+var _RefererPatternList_member = &silGd
+
+var _ResourceDescription = &stFqn
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _RouteMatrix = &swjwm
+var _RouteMatrix_member = &s55O3
+
+var RouteMatrixEntry = &sL7PI
+var RouteMatrixEntry_Distance = &s0Bzh
+var RouteMatrixEntry_DurationSeconds = &sIetU
+var RouteMatrixEntry_Error = &sE7Eo
+
+var RouteMatrixEntryError = &sYMD1
+var RouteMatrixEntryError_Code = &sCshQ
+var RouteMatrixEntryError_Message = &sTlyK
+
+var _RouteMatrixErrorCode = &sK26B
+
+var _RouteMatrixRow = &sh3Zh
+var _RouteMatrixRow_member = &srp4h
+
+var _Rsrp = &sXgKq
+
+var _Rsrq = &shXv8
+
+var SearchForPositionResult = &syhwk
+var SearchForPositionResult_Place = &sMnOZ
+var SearchForPositionResult_Distance = &s0qry
+var SearchForPositionResult_PlaceId = &sv38R
+
+var _SearchForPositionResultList = &sBiDE
+var _SearchForPositionResultList_member = &sn0z6
+
+var SearchForSuggestionsResult = &syRE5
+var SearchForSuggestionsResult_Text = &spGWo
+var SearchForSuggestionsResult_PlaceId = &sn8sA
+var SearchForSuggestionsResult_Categories = &sC5ba
+var SearchForSuggestionsResult_SupplementalCategories = &skJtS
+
+var _SearchForSuggestionsResultList = &seQX3
+var _SearchForSuggestionsResultList_member = &s7Fjj
+
+var SearchForTextResult = &sHqxu
+var SearchForTextResult_Place = &s9E4P
+var SearchForTextResult_Distance = &sznzz
+var SearchForTextResult_Relevance = &sqpdo
+var SearchForTextResult_PlaceId = &sE01N
+
+var _SearchForTextResultList = &sR74P
+var _SearchForTextResultList_member = &sAdcz
+
+var SearchPlaceIndexForPositionSummary = &sXuLY
+var SearchPlaceIndexForPositionSummary_Position = &sNdIz
+var SearchPlaceIndexForPositionSummary_MaxResults = &skzJ6
+var SearchPlaceIndexForPositionSummary_DataSource = &sLPUF
+var SearchPlaceIndexForPositionSummary_Language = &sIrJh
+
+var SearchPlaceIndexForSuggestionsSummary = &sDv07
+var SearchPlaceIndexForSuggestionsSummary_Text = &sBmkQ
+var SearchPlaceIndexForSuggestionsSummary_BiasPosition = &shtPF
+var SearchPlaceIndexForSuggestionsSummary_FilterBBox = &sgmlc
+var SearchPlaceIndexForSuggestionsSummary_FilterCountries = &sF0cT
+var SearchPlaceIndexForSuggestionsSummary_MaxResults = &sqLov
+var SearchPlaceIndexForSuggestionsSummary_DataSource = &sGnA9
+var SearchPlaceIndexForSuggestionsSummary_Language = &sHpHh
+var SearchPlaceIndexForSuggestionsSummary_FilterCategories = &syvIf
+
+var SearchPlaceIndexForTextSummary = &sTX8h
+var SearchPlaceIndexForTextSummary_Text = &s9yZS
+var SearchPlaceIndexForTextSummary_BiasPosition = &ssEuO
+var SearchPlaceIndexForTextSummary_FilterBBox = &s3HOn
+var SearchPlaceIndexForTextSummary_FilterCountries = &sSZRA
+var SearchPlaceIndexForTextSummary_MaxResults = &sHpUb
+var SearchPlaceIndexForTextSummary_ResultBBox = &seIej
+var SearchPlaceIndexForTextSummary_DataSource = &s2H9O
+var SearchPlaceIndexForTextSummary_Language = &sCmtq
+var SearchPlaceIndexForTextSummary_FilterCategories = &s33Ds
+
+var _SensitiveBoolean = &sTLo5
+
+var _SensitiveDouble = &sQQ6j
+
+var _SensitiveInteger = &sjFar
+
+var _SensitiveString = &soSOf
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var _Sha1CertificateFingerprint = &sqrjj
+
+var _SpeedUnit = &sOQMA
+
+var _Status = &sMUhg
+
+var Step = &sqqgm
+var Step_StartPosition = &ssiMB
+var Step_EndPosition = &skQrA
+var Step_Distance = &stP4f
+var Step_DurationSeconds = &sZbsy
+var Step_GeometryOffset = &sMX8V
+
+var _StepList = &skfer
+var _StepList_member = &so6qy
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _Timestamp = &snIVj
+
+var TimeZone = &stT9R
+var TimeZone_Name = &swoYF
+var TimeZone_Offset = &sLV5G
+
+var _Token = &su3R1
+
+var TrackingFilterGeometry = &sWNLX
+var TrackingFilterGeometry_Polygon = &s83WJ
+
+var _TravelMode = &sejcc
+
+var TruckDimensions = &skyqk
+var TruckDimensions_Length = &svmid
+var TruckDimensions_Height = &sIjSS
+var TruckDimensions_Width = &sY1ZD
+var TruckDimensions_Unit = &sdJe8
+
+var TruckWeight = &ssyWe
+var TruckWeight_Total = &sy9Ao
+var TruckWeight_Unit = &sKp0v
+
+var _Uuid = &sSyfD
+
+var ValidateAddressActionOptions = &sRf7y
+var ValidateAddressActionOptions_AdditionalFeatures = &szFo8
+
+var _ValidateAddressAdditionalFeature = &sRbZm
+
+var _ValidateAddressAdditionalFeatureList = &sX0Pi
+var _ValidateAddressAdditionalFeatureList_member = &sGO7M
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+var ValidationException_FieldList = &sxS1L
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_Name = &sOabi
+var ValidationExceptionField_Message = &sDjRF
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidationExceptionReason = &sRTRn
+
+var _VehicleWeightUnit = &s7LEy
+
+var _WaypointPositionList = &sAEUN
+var _WaypointPositionList_member = &sw6RL
+
+var WiFiAccessPoint = &s8aXN
+var WiFiAccessPoint_MacAddress = &s9JcR
+var WiFiAccessPoint_Rss = &s3i15
+
+var _WiFiAccessPointList = &sc2a1
+var _WiFiAccessPointList_member = &sUq1M
+
+var AssociateTrackerConsumerRequest = &sbfvt
+var AssociateTrackerConsumerRequest_TrackerName = &s12no
+var AssociateTrackerConsumerRequest_ConsumerArn = &sgLYV
+
+var AssociateTrackerConsumerResponse = &svkGt
+
+var BatchDeleteDevicePositionHistoryRequest = &sAzou
+var BatchDeleteDevicePositionHistoryRequest_TrackerName = &sve0i
+var BatchDeleteDevicePositionHistoryRequest_DeviceIds = &sKMpZ
+
+var BatchDeleteDevicePositionHistoryResponse = &so38I
+var BatchDeleteDevicePositionHistoryResponse_Errors = &scRGm
+
+var BatchDeleteGeofenceRequest = &sYYKt
+var BatchDeleteGeofenceRequest_CollectionName = &ssBKq
+var BatchDeleteGeofenceRequest_GeofenceIds = &slg6m
+
+var BatchDeleteGeofenceResponse = &sUjHK
+var BatchDeleteGeofenceResponse_Errors = &sPWtc
+
+var BatchEvaluateGeofencesRequest = &sR8hX
+var BatchEvaluateGeofencesRequest_CollectionName = &sxBRD
+var BatchEvaluateGeofencesRequest_DevicePositionUpdates = &sQ8NX
+
+var BatchEvaluateGeofencesResponse = &sYASO
+var BatchEvaluateGeofencesResponse_Errors = &sDP5T
+
+var BatchGetDevicePositionRequest = &sMvmi
+var BatchGetDevicePositionRequest_TrackerName = &s6buO
+var BatchGetDevicePositionRequest_DeviceIds = &svUkY
+
+var BatchGetDevicePositionResponse = &sqyvw
+var BatchGetDevicePositionResponse_Errors = &sxvE8
+var BatchGetDevicePositionResponse_DevicePositions = &sJcnn
+
+var BatchPutGeofenceRequest = &smxiV
+var BatchPutGeofenceRequest_CollectionName = &sdu0n
+var BatchPutGeofenceRequest_Entries = &sVC0h
+
+var BatchPutGeofenceResponse = &sROfN
+var BatchPutGeofenceResponse_Successes = &sLhHh
+var BatchPutGeofenceResponse_Errors = &saGa1
+
+var BatchUpdateDevicePositionRequest = &sXWkn
+var BatchUpdateDevicePositionRequest_TrackerName = &sJqIy
+var BatchUpdateDevicePositionRequest_Updates = &sjLce
+
+var BatchUpdateDevicePositionResponse = &sx4Lo
+var BatchUpdateDevicePositionResponse_Errors = &stteZ
+
+var CalculateRouteRequest = &svXSj
+var CalculateRouteRequest_CalculatorName = &sF622
+var CalculateRouteRequest_DeparturePosition = &sQjY3
+var CalculateRouteRequest_DestinationPosition = &sIF5X
+var CalculateRouteRequest_WaypointPositions = &sutrI
+var CalculateRouteRequest_TravelMode = &sFKe3
+var CalculateRouteRequest_DepartureTime = &svVwJ
+var CalculateRouteRequest_DepartNow = &snxtx
+var CalculateRouteRequest_DistanceUnit = &sFBkb
+var CalculateRouteRequest_IncludeLegGeometry = &sSQW7
+var CalculateRouteRequest_CarModeOptions = &skyFt
+var CalculateRouteRequest_TruckModeOptions = &syucb
+var CalculateRouteRequest_ArrivalTime = &seuOa
+var CalculateRouteRequest_OptimizeFor = &s76Kf
+var CalculateRouteRequest_Key = &so0Uz
+
+var CalculateRouteMatrixRequest = &si3RG
+var CalculateRouteMatrixRequest_CalculatorName = &s3Ccz
+var CalculateRouteMatrixRequest_DeparturePositions = &sVmpZ
+var CalculateRouteMatrixRequest_DestinationPositions = &sRdmS
+var CalculateRouteMatrixRequest_TravelMode = &sUTg4
+var CalculateRouteMatrixRequest_DepartureTime = &sga0q
+var CalculateRouteMatrixRequest_DepartNow = &sUTPd
+var CalculateRouteMatrixRequest_DistanceUnit = &sPezf
+var CalculateRouteMatrixRequest_CarModeOptions = &smSoh
+var CalculateRouteMatrixRequest_TruckModeOptions = &siW9d
+var CalculateRouteMatrixRequest_Key = &sqwsq
+
+var CalculateRouteMatrixResponse = &sfo3J
+var CalculateRouteMatrixResponse_RouteMatrix = &sYxPj
+var CalculateRouteMatrixResponse_SnappedDeparturePositions = &sAS6P
+var CalculateRouteMatrixResponse_SnappedDestinationPositions = &sSkSE
+var CalculateRouteMatrixResponse_Summary = &sk8Qw
+
+var CalculateRouteResponse = &s1hE3
+var CalculateRouteResponse_Legs = &sTnjC
+var CalculateRouteResponse_Summary = &s6KEJ
+
+var CancelJobRequest = &sC8kH
+var CancelJobRequest_JobId = &sOaf7
+
+var CancelJobResponse = &sKmFx
+var CancelJobResponse_JobArn = &s1SUK
+var CancelJobResponse_JobId = &sIZXK
+var CancelJobResponse_Status = &s55fg
+
+var CreateGeofenceCollectionRequest = &sYlkX
+var CreateGeofenceCollectionRequest_CollectionName = &s2dVB
+var CreateGeofenceCollectionRequest_PricingPlan = &sguli
+var CreateGeofenceCollectionRequest_PricingPlanDataSource = &sgoBu
+var CreateGeofenceCollectionRequest_Description = &sRVam
+var CreateGeofenceCollectionRequest_Tags = &sVBcF
+var CreateGeofenceCollectionRequest_KmsKeyId = &sEFMt
+
+var CreateGeofenceCollectionResponse = &sqW93
+var CreateGeofenceCollectionResponse_CollectionName = &sHzAb
+var CreateGeofenceCollectionResponse_CollectionArn = &sRhmW
+var CreateGeofenceCollectionResponse_CreateTime = &s2zxk
+
+var CreateKeyRequest = &sjPKy
+var CreateKeyRequest_KeyName = &s4F8w
+var CreateKeyRequest_Restrictions = &sTW8e
+var CreateKeyRequest_Description = &sBkSq
+var CreateKeyRequest_ExpireTime = &sr9Wm
+var CreateKeyRequest_NoExpiry = &sCKPN
+var CreateKeyRequest_Tags = &seJaE
+
+var CreateKeyResponse = &sPhlE
+var CreateKeyResponse_Key = &sKVvB
+var CreateKeyResponse_KeyArn = &sbLdv
+var CreateKeyResponse_KeyName = &sln3V
+var CreateKeyResponse_CreateTime = &sZQCT
+
+var CreateMapRequest = &sm99C
+var CreateMapRequest_MapName = &s6aRu
+var CreateMapRequest_Configuration = &ssdcc
+var CreateMapRequest_PricingPlan = &sLni7
+var CreateMapRequest_Description = &siuq6
+var CreateMapRequest_Tags = &sNbp4
+
+var CreateMapResponse = &sDdqv
+var CreateMapResponse_MapName = &smAvv
+var CreateMapResponse_MapArn = &sk0fO
+var CreateMapResponse_CreateTime = &sDe2h
+
+var CreatePlaceIndexRequest = &sXpDB
+var CreatePlaceIndexRequest_IndexName = &sPfNf
+var CreatePlaceIndexRequest_DataSource = &s41UZ
+var CreatePlaceIndexRequest_PricingPlan = &sA8rY
+var CreatePlaceIndexRequest_Description = &sgzug
+var CreatePlaceIndexRequest_DataSourceConfiguration = &sqJ6J
+var CreatePlaceIndexRequest_Tags = &sBfaY
+
+var CreatePlaceIndexResponse = &sJzx6
+var CreatePlaceIndexResponse_IndexName = &sblQO
+var CreatePlaceIndexResponse_IndexArn = &sHJ5A
+var CreatePlaceIndexResponse_CreateTime = &suwoR
+
+var CreateRouteCalculatorRequest = &s5nUs
+var CreateRouteCalculatorRequest_CalculatorName = &sxct3
+var CreateRouteCalculatorRequest_DataSource = &sZHDV
+var CreateRouteCalculatorRequest_PricingPlan = &skJi2
+var CreateRouteCalculatorRequest_Description = &s37rs
+var CreateRouteCalculatorRequest_Tags = &s766n
+
+var CreateRouteCalculatorResponse = &sYwMQ
+var CreateRouteCalculatorResponse_CalculatorName = &ssjxE
+var CreateRouteCalculatorResponse_CalculatorArn = &sOdpG
+var CreateRouteCalculatorResponse_CreateTime = &sHi5a
+
+var CreateTrackerRequest = &sILj0
+var CreateTrackerRequest_TrackerName = &sMnON
+var CreateTrackerRequest_PricingPlan = &s91Gx
+var CreateTrackerRequest_KmsKeyId = &sc8lG
+var CreateTrackerRequest_PricingPlanDataSource = &sq8we
+var CreateTrackerRequest_Description = &s3i1s
+var CreateTrackerRequest_Tags = &sj1jK
+var CreateTrackerRequest_PositionFiltering = &sfPp1
+var CreateTrackerRequest_EventBridgeEnabled = &sOi5p
+var CreateTrackerRequest_KmsKeyEnableGeospatialQueries = &se3oR
+
+var CreateTrackerResponse = &s2uAb
+var CreateTrackerResponse_TrackerName = &sFzFG
+var CreateTrackerResponse_TrackerArn = &sIyf2
+var CreateTrackerResponse_CreateTime = &s8tBL
+
+var DeleteGeofenceCollectionRequest = &sRZ7M
+var DeleteGeofenceCollectionRequest_CollectionName = &s0BYd
+
+var DeleteGeofenceCollectionResponse = &sAkDZ
+
+var DeleteKeyRequest = &sViEh
+var DeleteKeyRequest_KeyName = &sIQTu
+var DeleteKeyRequest_ForceDelete = &sVkN4
+
+var DeleteKeyResponse = &s1jYe
+
+var DeleteMapRequest = &s4Mgz
+var DeleteMapRequest_MapName = &sERBJ
+
+var DeleteMapResponse = &sZFAo
+
+var DeletePlaceIndexRequest = &s11be
+var DeletePlaceIndexRequest_IndexName = &s8HIm
+
+var DeletePlaceIndexResponse = &sbTht
+
+var DeleteRouteCalculatorRequest = &sYhiF
+var DeleteRouteCalculatorRequest_CalculatorName = &s2ZVR
+
+var DeleteRouteCalculatorResponse = &spOR2
+
+var DeleteTrackerRequest = &svz8G
+var DeleteTrackerRequest_TrackerName = &sIL4g
+
+var DeleteTrackerResponse = &sJwz7
+
+var DescribeGeofenceCollectionRequest = &s57Ak
+var DescribeGeofenceCollectionRequest_CollectionName = &sbufr
+
+var DescribeGeofenceCollectionResponse = &sNf23
+var DescribeGeofenceCollectionResponse_CollectionName = &sijiV
+var DescribeGeofenceCollectionResponse_CollectionArn = &sqBYD
+var DescribeGeofenceCollectionResponse_Description = &sQZV6
+var DescribeGeofenceCollectionResponse_PricingPlan = &sXsjY
+var DescribeGeofenceCollectionResponse_PricingPlanDataSource = &sPhAx
+var DescribeGeofenceCollectionResponse_KmsKeyId = &sAiWM
+var DescribeGeofenceCollectionResponse_Tags = &sm6WA
+var DescribeGeofenceCollectionResponse_CreateTime = &skCGz
+var DescribeGeofenceCollectionResponse_UpdateTime = &secvo
+var DescribeGeofenceCollectionResponse_GeofenceCount = &sB1Gx
+
+var DescribeKeyRequest = &s5Fqs
+var DescribeKeyRequest_KeyName = &sYhI0
+
+var DescribeKeyResponse = &sFVPj
+var DescribeKeyResponse_Key = &sPcoO
+var DescribeKeyResponse_KeyArn = &s4xUz
+var DescribeKeyResponse_KeyName = &sMpMX
+var DescribeKeyResponse_Restrictions = &s5rez
+var DescribeKeyResponse_CreateTime = &slO7u
+var DescribeKeyResponse_ExpireTime = &sSutI
+var DescribeKeyResponse_UpdateTime = &sSWXH
+var DescribeKeyResponse_Description = &s8Do1
+var DescribeKeyResponse_Tags = &sLl2X
+
+var DescribeMapRequest = &sX6aR
+var DescribeMapRequest_MapName = &sUZze
+
+var DescribeMapResponse = &s27s9
+var DescribeMapResponse_MapName = &srKeL
+var DescribeMapResponse_MapArn = &sqh3U
+var DescribeMapResponse_PricingPlan = &sUqe7
+var DescribeMapResponse_DataSource = &sZZ0L
+var DescribeMapResponse_Configuration = &su6kD
+var DescribeMapResponse_Description = &sRrzE
+var DescribeMapResponse_Tags = &sSUjg
+var DescribeMapResponse_CreateTime = &sybod
+var DescribeMapResponse_UpdateTime = &sl9UM
+
+var DescribePlaceIndexRequest = &s3Ku1
+var DescribePlaceIndexRequest_IndexName = &sIRgk
+
+var DescribePlaceIndexResponse = &sSA1t
+var DescribePlaceIndexResponse_IndexName = &sW9vZ
+var DescribePlaceIndexResponse_IndexArn = &shxvR
+var DescribePlaceIndexResponse_PricingPlan = &sF2y0
+var DescribePlaceIndexResponse_Description = &su0FJ
+var DescribePlaceIndexResponse_CreateTime = &sUrmb
+var DescribePlaceIndexResponse_UpdateTime = &siPqi
+var DescribePlaceIndexResponse_DataSource = &s5ovS
+var DescribePlaceIndexResponse_DataSourceConfiguration = &sECGP
+var DescribePlaceIndexResponse_Tags = &sgzEb
+
+var DescribeRouteCalculatorRequest = &sM8Yw
+var DescribeRouteCalculatorRequest_CalculatorName = &swJfj
+
+var DescribeRouteCalculatorResponse = &sbQL4
+var DescribeRouteCalculatorResponse_CalculatorName = &sui0R
+var DescribeRouteCalculatorResponse_CalculatorArn = &stK4y
+var DescribeRouteCalculatorResponse_PricingPlan = &sI8V8
+var DescribeRouteCalculatorResponse_Description = &sHtNO
+var DescribeRouteCalculatorResponse_CreateTime = &sQ2IV
+var DescribeRouteCalculatorResponse_UpdateTime = &sP8gj
+var DescribeRouteCalculatorResponse_DataSource = &suUqG
+var DescribeRouteCalculatorResponse_Tags = &s4BwE
+
+var DescribeTrackerRequest = &svSXS
+var DescribeTrackerRequest_TrackerName = &s2vxb
+
+var DescribeTrackerResponse = &sncPq
+var DescribeTrackerResponse_TrackerName = &sM1EM
+var DescribeTrackerResponse_TrackerArn = &s3Zck
+var DescribeTrackerResponse_Description = &sOwQJ
+var DescribeTrackerResponse_PricingPlan = &s26QC
+var DescribeTrackerResponse_PricingPlanDataSource = &sE70r
+var DescribeTrackerResponse_Tags = &sX8jV
+var DescribeTrackerResponse_CreateTime = &s0TRl
+var DescribeTrackerResponse_UpdateTime = &sTU06
+var DescribeTrackerResponse_KmsKeyId = &sbTba
+var DescribeTrackerResponse_PositionFiltering = &s9b3O
+var DescribeTrackerResponse_EventBridgeEnabled = &solBH
+var DescribeTrackerResponse_KmsKeyEnableGeospatialQueries = &svVtt
+
+var DisassociateTrackerConsumerRequest = &svvmw
+var DisassociateTrackerConsumerRequest_TrackerName = &sG0f8
+var DisassociateTrackerConsumerRequest_ConsumerArn = &swTBh
+
+var DisassociateTrackerConsumerResponse = &sjxo2
+
+var ForecastGeofenceEventsRequest = &sDa3R
+var ForecastGeofenceEventsRequest_CollectionName = &saLi4
+var ForecastGeofenceEventsRequest_DeviceState = &sgp0i
+var ForecastGeofenceEventsRequest_TimeHorizonMinutes = &sbt8a
+var ForecastGeofenceEventsRequest_DistanceUnit = &sddKv
+var ForecastGeofenceEventsRequest_SpeedUnit = &soXY8
+var ForecastGeofenceEventsRequest_NextToken = &sCdx7
+var ForecastGeofenceEventsRequest_MaxResults = &sopQP
+
+var ForecastGeofenceEventsResponse = &scz39
+var ForecastGeofenceEventsResponse_ForecastedEvents = &sSrck
+var ForecastGeofenceEventsResponse_NextToken = &siDod
+var ForecastGeofenceEventsResponse_DistanceUnit = &swXqd
+var ForecastGeofenceEventsResponse_SpeedUnit = &suumd
+
+var GetDevicePositionHistoryRequest = &sLpl5
+var GetDevicePositionHistoryRequest_TrackerName = &s90H1
+var GetDevicePositionHistoryRequest_DeviceId = &siTsk
+var GetDevicePositionHistoryRequest_NextToken = &snshd
+var GetDevicePositionHistoryRequest_StartTimeInclusive = &sElh3
+var GetDevicePositionHistoryRequest_EndTimeExclusive = &sq7gU
+var GetDevicePositionHistoryRequest_MaxResults = &svcVM
+
+var GetDevicePositionHistoryResponse = &siCjN
+var GetDevicePositionHistoryResponse_DevicePositions = &soRua
+var GetDevicePositionHistoryResponse_NextToken = &snaij
+
+var GetDevicePositionRequest = &sPkS9
+var GetDevicePositionRequest_TrackerName = &sKoTm
+var GetDevicePositionRequest_DeviceId = &s8An4
+
+var GetDevicePositionResponse = &sPoXo
+var GetDevicePositionResponse_DeviceId = &sQpGP
+var GetDevicePositionResponse_SampleTime = &sbrlt
+var GetDevicePositionResponse_ReceivedTime = &sBhnK
+var GetDevicePositionResponse_Position = &sgcvX
+var GetDevicePositionResponse_Accuracy = &sHmq1
+var GetDevicePositionResponse_PositionProperties = &s6txn
+
+var GetGeofenceRequest = &s0OmH
+var GetGeofenceRequest_CollectionName = &s80eO
+var GetGeofenceRequest_GeofenceId = &s38qN
+
+var GetGeofenceResponse = &sof3p
+var GetGeofenceResponse_GeofenceId = &slxmS
+var GetGeofenceResponse_Geometry = &sggOG
+var GetGeofenceResponse_Status = &s9kYQ
+var GetGeofenceResponse_CreateTime = &smMjD
+var GetGeofenceResponse_UpdateTime = &s20uV
+var GetGeofenceResponse_GeofenceProperties = &sQKyM
+
+var GetJobRequest = &sHXw2
+var GetJobRequest_JobId = &sgn9k
+
+var GetJobResponse = &sLbPR
+var GetJobResponse_Action = &sDs8O
+var GetJobResponse_ActionOptions = &sgav7
+var GetJobResponse_CreatedAt = &sCaiR
+var GetJobResponse_EndedAt = &sc4RK
+var GetJobResponse_Error = &sHQRo
+var GetJobResponse_ExecutionRoleArn = &s4j37
+var GetJobResponse_InputOptions = &s5tFa
+var GetJobResponse_JobArn = &sHq8m
+var GetJobResponse_JobId = &s3N4v
+var GetJobResponse_Name = &sMqve
+var GetJobResponse_OutputOptions = &s8uE0
+var GetJobResponse_Status = &s1Mza
+var GetJobResponse_UpdatedAt = &sG7Jd
+var GetJobResponse_Tags = &scbPd
+
+var GetMapGlyphsRequest = &sGW8G
+var GetMapGlyphsRequest_MapName = &sXt5P
+var GetMapGlyphsRequest_FontStack = &sZZU9
+var GetMapGlyphsRequest_FontUnicodeRange = &swFCG
+var GetMapGlyphsRequest_Key = &slKyA
+
+var GetMapGlyphsResponse = &sWhJB
+var GetMapGlyphsResponse_Blob = &sSieO
+var GetMapGlyphsResponse_ContentType = &sQ1lD
+var GetMapGlyphsResponse_CacheControl = &sY3zz
+
+var GetMapSpritesRequest = &sJFCO
+var GetMapSpritesRequest_MapName = &s1zBN
+var GetMapSpritesRequest_FileName = &souYv
+var GetMapSpritesRequest_Key = &sMl2I
+
+var GetMapSpritesResponse = &s1pO1
+var GetMapSpritesResponse_Blob = &sDUdh
+var GetMapSpritesResponse_ContentType = &sxotp
+var GetMapSpritesResponse_CacheControl = &sBN6s
+
+var GetMapStyleDescriptorRequest = &swk5X
+var GetMapStyleDescriptorRequest_MapName = &s5zte
+var GetMapStyleDescriptorRequest_Key = &sbGHn
+
+var GetMapStyleDescriptorResponse = &sKOsE
+var GetMapStyleDescriptorResponse_Blob = &sGPtc
+var GetMapStyleDescriptorResponse_ContentType = &suAoB
+var GetMapStyleDescriptorResponse_CacheControl = &ssI6S
+
+var GetMapTileRequest = &sXNyK
+var GetMapTileRequest_MapName = &sJqnY
+var GetMapTileRequest_Z = &stbY3
+var GetMapTileRequest_X = &sgMrF
+var GetMapTileRequest_Y = &sZcZI
+var GetMapTileRequest_Key = &sK6PH
+
+var GetMapTileResponse = &srWEf
+var GetMapTileResponse_Blob = &sntKg
+var GetMapTileResponse_ContentType = &sd4pp
+var GetMapTileResponse_CacheControl = &s5zJH
+
+var GetPlaceRequest = &s36R4
+var GetPlaceRequest_IndexName = &sPED1
+var GetPlaceRequest_PlaceId = &sElvs
+var GetPlaceRequest_Language = &s3qQ6
+var GetPlaceRequest_Key = &sdNnK
+
+var GetPlaceResponse = &swMvj
+var GetPlaceResponse_Place = &sp8qU
+
+var ListDevicePositionsRequest = &sAfo7
+var ListDevicePositionsRequest_TrackerName = &syb2D
+var ListDevicePositionsRequest_MaxResults = &sE3Ui
+var ListDevicePositionsRequest_NextToken = &sdGq2
+var ListDevicePositionsRequest_FilterGeometry = &sQ3wo
+
+var ListDevicePositionsResponse = &sQF2O
+var ListDevicePositionsResponse_Entries = &sPjrH
+var ListDevicePositionsResponse_NextToken = &sA6KJ
+
+var ListGeofenceCollectionsRequest = &sMicg
+var ListGeofenceCollectionsRequest_MaxResults = &sc9ys
+var ListGeofenceCollectionsRequest_NextToken = &skJwR
+
+var ListGeofenceCollectionsResponse = &szlvp
+var ListGeofenceCollectionsResponse_Entries = &sLq1S
+var ListGeofenceCollectionsResponse_NextToken = &sq8Sg
+
+var ListGeofencesRequest = &sIuaI
+var ListGeofencesRequest_CollectionName = &souFd
+var ListGeofencesRequest_NextToken = &sWLWV
+var ListGeofencesRequest_MaxResults = &sHdhy
+
+var ListGeofencesResponse = &shJCh
+var ListGeofencesResponse_Entries = &sTcY7
+var ListGeofencesResponse_NextToken = &sYvvN
+
+var ListJobsRequest = &s0pNG
+var ListJobsRequest_Filter = &sZMVC
+var ListJobsRequest_MaxResults = &siJNd
+var ListJobsRequest_NextToken = &ssVxd
+
+var ListJobsResponse = &svJOM
+var ListJobsResponse_Entries = &sQ4li
+var ListJobsResponse_NextToken = &shOrp
+
+var ListKeysRequest = &sY5Nc
+var ListKeysRequest_MaxResults = &sGtX7
+var ListKeysRequest_NextToken = &s61Wf
+var ListKeysRequest_Filter = &spR5y
+
+var ListKeysResponse = &sgRSB
+var ListKeysResponse_Entries = &sNU2t
+var ListKeysResponse_NextToken = &sheoo
+
+var ListMapsRequest = &sLZVX
+var ListMapsRequest_MaxResults = &sjRww
+var ListMapsRequest_NextToken = &s83sH
+
+var ListMapsResponse = &sVOVB
+var ListMapsResponse_Entries = &svB6i
+var ListMapsResponse_NextToken = &syHeI
+
+var ListPlaceIndexesRequest = &suEwq
+var ListPlaceIndexesRequest_MaxResults = &sCwXq
+var ListPlaceIndexesRequest_NextToken = &sUa5U
+
+var ListPlaceIndexesResponse = &sgPiK
+var ListPlaceIndexesResponse_Entries = &siCAQ
+var ListPlaceIndexesResponse_NextToken = &svwZF
+
+var ListRouteCalculatorsRequest = &sDnNb
+var ListRouteCalculatorsRequest_MaxResults = &svh7k
+var ListRouteCalculatorsRequest_NextToken = &sitHE
+
+var ListRouteCalculatorsResponse = &sBEDw
+var ListRouteCalculatorsResponse_Entries = &s4aYe
+var ListRouteCalculatorsResponse_NextToken = &sBwcR
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListTrackerConsumersRequest = &syb1X
+var ListTrackerConsumersRequest_TrackerName = &sPZuS
+var ListTrackerConsumersRequest_MaxResults = &s3BI2
+var ListTrackerConsumersRequest_NextToken = &sm48S
+
+var ListTrackerConsumersResponse = &sOA8Z
+var ListTrackerConsumersResponse_ConsumerArns = &srpFA
+var ListTrackerConsumersResponse_NextToken = &sAXXE
+
+var ListTrackersRequest = &stGDr
+var ListTrackersRequest_MaxResults = &scaUo
+var ListTrackersRequest_NextToken = &sU4N9
+
+var ListTrackersResponse = &szOyu
+var ListTrackersResponse_Entries = &srIrr
+var ListTrackersResponse_NextToken = &srV7X
+
+var PutGeofenceRequest = &siRAw
+var PutGeofenceRequest_CollectionName = &s8ZMS
+var PutGeofenceRequest_GeofenceId = &shvv9
+var PutGeofenceRequest_Geometry = &s1kKU
+var PutGeofenceRequest_GeofenceProperties = &sa7I3
+
+var PutGeofenceResponse = &s08nL
+var PutGeofenceResponse_GeofenceId = &sJvOK
+var PutGeofenceResponse_CreateTime = &spKZX
+var PutGeofenceResponse_UpdateTime = &s4Lwk
+
+var SearchPlaceIndexForPositionRequest = &sJsl9
+var SearchPlaceIndexForPositionRequest_IndexName = &sipfn
+var SearchPlaceIndexForPositionRequest_Position = &s481U
+var SearchPlaceIndexForPositionRequest_MaxResults = &stdsN
+var SearchPlaceIndexForPositionRequest_Language = &sSHzE
+var SearchPlaceIndexForPositionRequest_Key = &sCDGc
+
+var SearchPlaceIndexForPositionResponse = &s7dx7
+var SearchPlaceIndexForPositionResponse_Summary = &sPhF3
+var SearchPlaceIndexForPositionResponse_Results = &sRlrB
+
+var SearchPlaceIndexForSuggestionsRequest = &swogQ
+var SearchPlaceIndexForSuggestionsRequest_IndexName = &ssQDB
+var SearchPlaceIndexForSuggestionsRequest_Text = &sqCWa
+var SearchPlaceIndexForSuggestionsRequest_BiasPosition = &seC8M
+var SearchPlaceIndexForSuggestionsRequest_FilterBBox = &srzk2
+var SearchPlaceIndexForSuggestionsRequest_FilterCountries = &sYEzJ
+var SearchPlaceIndexForSuggestionsRequest_MaxResults = &sTv1k
+var SearchPlaceIndexForSuggestionsRequest_Language = &sBO8V
+var SearchPlaceIndexForSuggestionsRequest_FilterCategories = &sIPWp
+var SearchPlaceIndexForSuggestionsRequest_Key = &sYqjV
+
+var SearchPlaceIndexForSuggestionsResponse = &spipo
+var SearchPlaceIndexForSuggestionsResponse_Summary = &sCly7
+var SearchPlaceIndexForSuggestionsResponse_Results = &sw2hu
+
+var SearchPlaceIndexForTextRequest = &syP1p
+var SearchPlaceIndexForTextRequest_IndexName = &sOjUC
+var SearchPlaceIndexForTextRequest_Text = &s06LF
+var SearchPlaceIndexForTextRequest_BiasPosition = &sR0Ip
+var SearchPlaceIndexForTextRequest_FilterBBox = &says3
+var SearchPlaceIndexForTextRequest_FilterCountries = &sSoG6
+var SearchPlaceIndexForTextRequest_MaxResults = &sap3h
+var SearchPlaceIndexForTextRequest_Language = &stgZJ
+var SearchPlaceIndexForTextRequest_FilterCategories = &sDraJ
+var SearchPlaceIndexForTextRequest_Key = &seW2T
+
+var SearchPlaceIndexForTextResponse = &sVOAA
+var SearchPlaceIndexForTextResponse_Summary = &sRkQo
+var SearchPlaceIndexForTextResponse_Results = &sbWaL
+
+var StartJobRequest = &sSFWx
+var StartJobRequest_ClientToken = &smAOh
+var StartJobRequest_Action = &saK3l
+var StartJobRequest_ActionOptions = &slTMo
+var StartJobRequest_ExecutionRoleArn = &sWGOM
+var StartJobRequest_InputOptions = &sGX5w
+var StartJobRequest_Name = &sJLOT
+var StartJobRequest_OutputOptions = &sjAhW
+var StartJobRequest_Tags = &s8GeK
+
+var StartJobResponse = &sDMW0
+var StartJobResponse_CreatedAt = &sMjFi
+var StartJobResponse_JobArn = &siMOW
+var StartJobResponse_JobId = &siBZ0
+var StartJobResponse_Status = &seq8y
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateGeofenceCollectionRequest = &sX8Sc
+var UpdateGeofenceCollectionRequest_CollectionName = &sKmNx
+var UpdateGeofenceCollectionRequest_PricingPlan = &stqIj
+var UpdateGeofenceCollectionRequest_PricingPlanDataSource = &sVv1K
+var UpdateGeofenceCollectionRequest_Description = &sbsWC
+
+var UpdateGeofenceCollectionResponse = &sdcf6
+var UpdateGeofenceCollectionResponse_CollectionName = &sb6VI
+var UpdateGeofenceCollectionResponse_CollectionArn = &srpoK
+var UpdateGeofenceCollectionResponse_UpdateTime = &sLqjW
+
+var UpdateKeyRequest = &sbxrU
+var UpdateKeyRequest_KeyName = &skgue
+var UpdateKeyRequest_Description = &swvn2
+var UpdateKeyRequest_ExpireTime = &seha4
+var UpdateKeyRequest_NoExpiry = &sSOQ9
+var UpdateKeyRequest_ForceUpdate = &sVUAS
+var UpdateKeyRequest_Restrictions = &s62S5
+
+var UpdateKeyResponse = &sLrK7
+var UpdateKeyResponse_KeyArn = &s731s
+var UpdateKeyResponse_KeyName = &sgzAf
+var UpdateKeyResponse_UpdateTime = &ss2ns
+
+var UpdateMapRequest = &s6j3Q
+var UpdateMapRequest_MapName = &sdsvd
+var UpdateMapRequest_PricingPlan = &sLOl9
+var UpdateMapRequest_Description = &s5HUf
+var UpdateMapRequest_ConfigurationUpdate = &s0BQ9
+
+var UpdateMapResponse = &sSCob
+var UpdateMapResponse_MapName = &sT4lc
+var UpdateMapResponse_MapArn = &sqXF9
+var UpdateMapResponse_UpdateTime = &sGc4q
+
+var UpdatePlaceIndexRequest = &s1Lda
+var UpdatePlaceIndexRequest_IndexName = &s7qj2
+var UpdatePlaceIndexRequest_PricingPlan = &so8xk
+var UpdatePlaceIndexRequest_Description = &scwlq
+var UpdatePlaceIndexRequest_DataSourceConfiguration = &sbRYS
+
+var UpdatePlaceIndexResponse = &sZlrE
+var UpdatePlaceIndexResponse_IndexName = &smPNq
+var UpdatePlaceIndexResponse_IndexArn = &siHuq
+var UpdatePlaceIndexResponse_UpdateTime = &s82Ka
+
+var UpdateRouteCalculatorRequest = &srTfP
+var UpdateRouteCalculatorRequest_CalculatorName = &sqL6Z
+var UpdateRouteCalculatorRequest_PricingPlan = &sskgA
+var UpdateRouteCalculatorRequest_Description = &sy2q1
+
+var UpdateRouteCalculatorResponse = &sydws
+var UpdateRouteCalculatorResponse_CalculatorName = &s0Rk6
+var UpdateRouteCalculatorResponse_CalculatorArn = &seWPA
+var UpdateRouteCalculatorResponse_UpdateTime = &s8O9w
+
+var UpdateTrackerRequest = &sCMzJ
+var UpdateTrackerRequest_TrackerName = &ssonX
+var UpdateTrackerRequest_PricingPlan = &svdEh
+var UpdateTrackerRequest_PricingPlanDataSource = &s1ps7
+var UpdateTrackerRequest_Description = &srKSB
+var UpdateTrackerRequest_PositionFiltering = &s30nf
+var UpdateTrackerRequest_EventBridgeEnabled = &swpkY
+var UpdateTrackerRequest_KmsKeyEnableGeospatialQueries = &sEa1G
+
+var UpdateTrackerResponse = &s5rWU
+var UpdateTrackerResponse_TrackerName = &sNIMX
+var UpdateTrackerResponse_TrackerArn = &sgMov
+var UpdateTrackerResponse_UpdateTime = &shmrs
+
+var VerifyDevicePositionRequest = &swQ70
+var VerifyDevicePositionRequest_TrackerName = &sHben
+var VerifyDevicePositionRequest_DeviceState = &sBMtx
+var VerifyDevicePositionRequest_DistanceUnit = &srrBT
+
+var VerifyDevicePositionResponse = &sTE69
+var VerifyDevicePositionResponse_InferredState = &saEcw
+var VerifyDevicePositionResponse_DeviceId = &sITP4
+var VerifyDevicePositionResponse_SampleTime = &sGIEK
+var VerifyDevicePositionResponse_ReceivedTime = &sQr19
+var VerifyDevicePositionResponse_DistanceUnit = &sx5jx
+
+var LocationService = &smithy.ServiceSchema{Schema: &sW1wL, Version: "2020-11-19"}

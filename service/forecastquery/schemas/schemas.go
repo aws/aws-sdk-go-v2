@@ -7,240 +7,235 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eQueryForecast                                smithy.SchemaExtensions
-	eQueryWhatIfForecast                          smithy.SchemaExtensions
-	e_AmazonForecastRuntime                       smithy.SchemaExtensions
-	e_Arn                                         smithy.SchemaExtensions
-	e_AttributeName                               smithy.SchemaExtensions
-	e_AttributeValue                              smithy.SchemaExtensions
-	eDataPoint                                    smithy.SchemaExtensions
-	eDataPoint_Timestamp                          smithy.SchemaExtensions
-	eDataPoint_Value                              smithy.SchemaExtensions
-	e_DateTime                                    smithy.SchemaExtensions
-	e_Double                                      smithy.SchemaExtensions
-	e_ErrorMessage                                smithy.SchemaExtensions
-	e_Filters                                     smithy.SchemaExtensions
-	e_Filters_key                                 smithy.SchemaExtensions
-	e_Filters_value                               smithy.SchemaExtensions
-	eForecast                                     smithy.SchemaExtensions
-	eForecast_Predictions                         smithy.SchemaExtensions
-	eInvalidInputException                        smithy.SchemaExtensions
-	eInvalidInputException_Message                smithy.SchemaExtensions
-	eInvalidNextTokenException                    smithy.SchemaExtensions
-	eInvalidNextTokenException_Message            smithy.SchemaExtensions
-	eLimitExceededException                       smithy.SchemaExtensions
-	eLimitExceededException_Message               smithy.SchemaExtensions
-	e_LongArn                                     smithy.SchemaExtensions
-	e_NextToken                                   smithy.SchemaExtensions
-	e_Predictions                                 smithy.SchemaExtensions
-	e_Predictions_key                             smithy.SchemaExtensions
-	e_Predictions_value                           smithy.SchemaExtensions
-	eResourceInUseException                       smithy.SchemaExtensions
-	eResourceInUseException_Message               smithy.SchemaExtensions
-	eResourceNotFoundException                    smithy.SchemaExtensions
-	eResourceNotFoundException_Message            smithy.SchemaExtensions
-	e_Statistic                                   smithy.SchemaExtensions
-	e_TimeSeries                                  smithy.SchemaExtensions
-	e_TimeSeries_member                           smithy.SchemaExtensions
-	e_Timestamp                                   smithy.SchemaExtensions
-	eQueryForecastRequest                         smithy.SchemaExtensions
-	eQueryForecastRequest_ForecastArn             smithy.SchemaExtensions
-	eQueryForecastRequest_StartDate               smithy.SchemaExtensions
-	eQueryForecastRequest_EndDate                 smithy.SchemaExtensions
-	eQueryForecastRequest_Filters                 smithy.SchemaExtensions
-	eQueryForecastRequest_NextToken               smithy.SchemaExtensions
-	eQueryForecastResponse                        smithy.SchemaExtensions
-	eQueryForecastResponse_Forecast               smithy.SchemaExtensions
-	eQueryWhatIfForecastRequest                   smithy.SchemaExtensions
-	eQueryWhatIfForecastRequest_WhatIfForecastArn smithy.SchemaExtensions
-	eQueryWhatIfForecastRequest_StartDate         smithy.SchemaExtensions
-	eQueryWhatIfForecastRequest_EndDate           smithy.SchemaExtensions
-	eQueryWhatIfForecastRequest_Filters           smithy.SchemaExtensions
-	eQueryWhatIfForecastRequest_NextToken         smithy.SchemaExtensions
-	eQueryWhatIfForecastResponse                  smithy.SchemaExtensions
-	eQueryWhatIfForecastResponse_Forecast         smithy.SchemaExtensions
+const ns = "com.amazonaws.forecastquery"
+
+const (
+	kx = smithy.ShapeTypeDouble
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iQueryForecast               = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "QueryForecast"}
-	iQueryWhatIfForecast         = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "QueryWhatIfForecast"}
-	i_AmazonForecastRuntime      = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "AmazonForecastRuntime"}
-	i_Arn                        = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "Arn"}
-	i_AttributeName              = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "AttributeName"}
-	i_AttributeValue             = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "AttributeValue"}
-	iDataPoint                   = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "DataPoint"}
-	i_DateTime                   = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "DateTime"}
-	i_Double                     = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "Double"}
-	i_ErrorMessage               = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "ErrorMessage"}
-	i_Filters                    = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "Filters"}
-	iForecast                    = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "Forecast"}
-	iInvalidInputException       = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "InvalidInputException"}
-	iInvalidNextTokenException   = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "InvalidNextTokenException"}
-	iLimitExceededException      = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "LimitExceededException"}
-	i_LongArn                    = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "LongArn"}
-	i_NextToken                  = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "NextToken"}
-	i_Predictions                = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "Predictions"}
-	iResourceInUseException      = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "ResourceInUseException"}
-	iResourceNotFoundException   = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "ResourceNotFoundException"}
-	i_Statistic                  = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "Statistic"}
-	i_TimeSeries                 = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "TimeSeries"}
-	i_Timestamp                  = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "Timestamp"}
-	iQueryForecastRequest        = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "QueryForecastRequest"}
-	iQueryForecastResponse       = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "QueryForecastResponse"}
-	iQueryWhatIfForecastRequest  = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "QueryWhatIfForecastRequest"}
-	iQueryWhatIfForecastResponse = smithy.ShapeName{Namespace: "com.amazonaws.forecastquery", Name: "QueryWhatIfForecastResponse"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mDataPoint = smithy.SchemaMembers{List: []*smithy.Schema{&sDataPoint_Timestamp, &sDataPoint_Value}}
-var m_Filters = smithy.SchemaMembers{List: []*smithy.Schema{&s_Filters_key, &s_Filters_value}}
-var mForecast = smithy.SchemaMembers{List: []*smithy.Schema{&sForecast_Predictions}}
-var mInvalidInputException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidInputException_Message}}
-var mInvalidNextTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidNextTokenException_Message}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Message}}
-var m_Predictions = smithy.SchemaMembers{List: []*smithy.Schema{&s_Predictions_key, &s_Predictions_value}}
-var mResourceInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceInUseException_Message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var m_TimeSeries = smithy.SchemaMembers{List: []*smithy.Schema{&s_TimeSeries_member}}
-var mQueryForecastRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryForecastRequest_ForecastArn, &sQueryForecastRequest_StartDate, &sQueryForecastRequest_EndDate, &sQueryForecastRequest_Filters, &sQueryForecastRequest_NextToken}}
-var mQueryForecastResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryForecastResponse_Forecast}}
-var mQueryWhatIfForecastRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryWhatIfForecastRequest_WhatIfForecastArn, &sQueryWhatIfForecastRequest_StartDate, &sQueryWhatIfForecastRequest_EndDate, &sQueryWhatIfForecastRequest_Filters, &sQueryWhatIfForecastRequest_NextToken}}
-var mQueryWhatIfForecastResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryWhatIfForecastResponse_Forecast}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var sQueryForecast = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryForecast, Type: smithy.ShapeTypeOperation, Ext: &eQueryForecast})
-var sQueryWhatIfForecast = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryWhatIfForecast, Type: smithy.ShapeTypeOperation, Ext: &eQueryWhatIfForecast})
-var s_AmazonForecastRuntime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonForecastRuntime, Type: smithy.ShapeTypeService, Ext: &e_AmazonForecastRuntime})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &e_AttributeName})
-var s_AttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeValue, Type: smithy.ShapeTypeString, Ext: &e_AttributeValue})
-var sDataPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataPoint, Members: &mDataPoint, Type: smithy.ShapeTypeStructure, Ext: &eDataPoint})
-var sDataPoint_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeString, Ext: &eDataPoint_Timestamp})
-var sDataPoint_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &eDataPoint_Value})
-var s_DateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateTime, Type: smithy.ShapeTypeString, Ext: &e_DateTime})
-var s_Double = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &e_Double})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_Filters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Filters, Members: &m_Filters, Type: smithy.ShapeTypeMap, Ext: &e_Filters})
-var s_Filters_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &e_Filters_key})
-var s_Filters_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_AttributeValue, Type: smithy.ShapeTypeString, Ext: &e_Filters_value})
-var sForecast = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForecast, Members: &mForecast, Type: smithy.ShapeTypeStructure, Ext: &eForecast})
-var sForecast_Predictions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Predictions", ID: &i_Predictions, Members: &m_Predictions, Type: smithy.ShapeTypeMap, Ext: &eForecast_Predictions})
-var sInvalidInputException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidInputException, Members: &mInvalidInputException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputException})
-var sInvalidInputException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidInputException_Message})
-var sInvalidNextTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidNextTokenException, Members: &mInvalidNextTokenException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidNextTokenException})
-var sInvalidNextTokenException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidNextTokenException_Message})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
-var s_LongArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LongArn, Type: smithy.ShapeTypeString, Ext: &e_LongArn})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_Predictions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Predictions, Members: &m_Predictions, Type: smithy.ShapeTypeMap, Ext: &e_Predictions})
-var s_Predictions_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_Statistic, Type: smithy.ShapeTypeString, Ext: &e_Predictions_key})
-var s_Predictions_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TimeSeries, Members: &m_TimeSeries, Type: smithy.ShapeTypeList, Ext: &e_Predictions_value})
-var sResourceInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceInUseException, Members: &mResourceInUseException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eResourceInUseException})
-var sResourceInUseException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceInUseException_Message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_Statistic = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Statistic, Type: smithy.ShapeTypeString, Ext: &e_Statistic})
-var s_TimeSeries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeSeries, Members: &m_TimeSeries, Type: smithy.ShapeTypeList, Ext: &e_TimeSeries})
-var s_TimeSeries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataPoint, Members: &mDataPoint, Type: smithy.ShapeTypeStructure, Ext: &e_TimeSeries_member})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeString, Ext: &e_Timestamp})
-var sQueryForecastRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryForecastRequest, Members: &mQueryForecastRequest, Type: smithy.ShapeTypeStructure, Ext: &eQueryForecastRequest})
-var sQueryForecastRequest_ForecastArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForecastArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eQueryForecastRequest_ForecastArn})
-var sQueryForecastRequest_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDate", ID: &i_DateTime, Type: smithy.ShapeTypeString, Ext: &eQueryForecastRequest_StartDate})
-var sQueryForecastRequest_EndDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndDate", ID: &i_DateTime, Type: smithy.ShapeTypeString, Ext: &eQueryForecastRequest_EndDate})
-var sQueryForecastRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_Filters, Members: &m_Filters, Type: smithy.ShapeTypeMap, Ext: &eQueryForecastRequest_Filters})
-var sQueryForecastRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eQueryForecastRequest_NextToken})
-var sQueryForecastResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryForecastResponse, Members: &mQueryForecastResponse, Type: smithy.ShapeTypeStructure, Ext: &eQueryForecastResponse})
-var sQueryForecastResponse_Forecast = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Forecast", ID: &iForecast, Members: &mForecast, Type: smithy.ShapeTypeStructure, Ext: &eQueryForecastResponse_Forecast})
-var sQueryWhatIfForecastRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryWhatIfForecastRequest, Members: &mQueryWhatIfForecastRequest, Type: smithy.ShapeTypeStructure, Ext: &eQueryWhatIfForecastRequest})
-var sQueryWhatIfForecastRequest_WhatIfForecastArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WhatIfForecastArn", ID: &i_LongArn, Type: smithy.ShapeTypeString, Ext: &eQueryWhatIfForecastRequest_WhatIfForecastArn})
-var sQueryWhatIfForecastRequest_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDate", ID: &i_DateTime, Type: smithy.ShapeTypeString, Ext: &eQueryWhatIfForecastRequest_StartDate})
-var sQueryWhatIfForecastRequest_EndDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndDate", ID: &i_DateTime, Type: smithy.ShapeTypeString, Ext: &eQueryWhatIfForecastRequest_EndDate})
-var sQueryWhatIfForecastRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_Filters, Members: &m_Filters, Type: smithy.ShapeTypeMap, Ext: &eQueryWhatIfForecastRequest_Filters})
-var sQueryWhatIfForecastRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eQueryWhatIfForecastRequest_NextToken})
-var sQueryWhatIfForecastResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryWhatIfForecastResponse, Members: &mQueryWhatIfForecastResponse, Type: smithy.ShapeTypeStructure, Ext: &eQueryWhatIfForecastResponse})
-var sQueryWhatIfForecastResponse_Forecast = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Forecast", ID: &iForecast, Members: &mForecast, Type: smithy.ShapeTypeStructure, Ext: &eQueryWhatIfForecastResponse_Forecast})
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
 
-var QueryForecast = &sQueryForecast
+var eDWbG,
+	eMUeJ,
+	eNpKi,
+	ec9eP,
+	eZPlI,
+	ee00n,
+	en3VA, emPJX, epzK4,
+	eQBxG,
+	ey7ad,
+	euPT3,
+	e0Bz0, ejD5R, efnyj,
+	eCJ3U, eYZO2,
+	eHciu, eg5db,
+	e5b4x, eWWNk,
+	eeC8n, eSrIW,
+	eL3kz,
+	eEW8R,
+	efc8Y, eTxNN, exGCD,
+	eLBAp, eZKgt,
+	evunP, eYgrR,
+	eI2E2,
+	eNXKt, eUxFs,
+	enIVj,
+	ePYIM, e8JfF, eQpAa, epFZw, eG5ux, e7wHZ,
+	eyonk, eK1RS,
+	ePzBF, eWkcD, eOrJS, elvN8, e2Y0e, e0pVk,
+	eujFw, exFoK smithy.SchemaExtensions
 
-var QueryWhatIfForecast = &sQueryWhatIfForecast
+var iDWbG = n("QueryForecast")
+var iMUeJ = n("QueryWhatIfForecast")
+var iNpKi = n("AmazonForecastRuntime")
+var ic9eP = n("Arn")
+var iZPlI = n("AttributeName")
+var ie00n = n("AttributeValue")
+var in3VA = n("DataPoint")
+var iQBxG = n("DateTime")
+var iy7ad = n("Double")
+var iuPT3 = n("ErrorMessage")
+var i0Bz0 = n("Filters")
+var iCJ3U = n("Forecast")
+var iHciu = n("InvalidInputException")
+var i5b4x = n("InvalidNextTokenException")
+var ieC8n = n("LimitExceededException")
+var iL3kz = n("LongArn")
+var iEW8R = n("NextToken")
+var ifc8Y = n("Predictions")
+var iLBAp = n("ResourceInUseException")
+var ivunP = n("ResourceNotFoundException")
+var iI2E2 = n("Statistic")
+var iNXKt = n("TimeSeries")
+var inIVj = n("Timestamp")
+var iPYIM = n("QueryForecastRequest")
+var iyonk = n("QueryForecastResponse")
+var iPzBF = n("QueryWhatIfForecastRequest")
+var iujFw = n("QueryWhatIfForecastResponse")
 
-var _AmazonForecastRuntime = &s_AmazonForecastRuntime
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var _Arn = &s_Arn
+var mn3VA = l(&smPJX, &spzK4)
+var m0Bz0 = l(&sjD5R, &sfnyj)
+var mCJ3U = l(&sYZO2)
+var mHciu = l(&sg5db)
+var m5b4x = l(&sWWNk)
+var meC8n = l(&sSrIW)
+var mfc8Y = l(&sTxNN, &sxGCD)
+var mLBAp = l(&sZKgt)
+var mvunP = l(&sYgrR)
+var mNXKt = l(&sUxFs)
+var mPYIM = l(&s8JfF, &sQpAa, &spFZw, &sG5ux, &s7wHZ)
+var myonk = l(&sK1RS)
+var mPzBF = l(&sWkcD, &sOrJS, &slvN8, &s2Y0e, &s0pVk)
+var mujFw = l(&sxFoK)
 
-var _AttributeName = &s_AttributeName
+var sDWbG = s(&iDWbG, nil, nil, kO, &eDWbG)
+var sMUeJ = s(&iMUeJ, nil, nil, kO, &eMUeJ)
+var sNpKi = s(&iNpKi, nil, nil, kV, &eNpKi)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sZPlI = s(&iZPlI, nil, nil, ks, &eZPlI)
+var se00n = s(&ie00n, nil, nil, ks, &ee00n)
+var sn3VA = s(&in3VA, &mn3VA, nil, kT, &en3VA)
+var smPJX = f("Timestamp", &inIVj, nil, nil, ks, &emPJX)
+var spzK4 = f("Value", &iy7ad, nil, nil, kx, &epzK4)
+var sQBxG = s(&iQBxG, nil, nil, ks, &eQBxG)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var s0Bz0 = s(&i0Bz0, &m0Bz0, nil, kM, &e0Bz0)
+var sjD5R = f("key", &iZPlI, nil, nil, ks, &ejD5R)
+var sfnyj = f("value", &ie00n, nil, nil, ks, &efnyj)
+var sCJ3U = s(&iCJ3U, &mCJ3U, nil, kT, &eCJ3U)
+var sYZO2 = f("Predictions", &ifc8Y, &mfc8Y, nil, kM, &eYZO2)
+var sHciu = s(&iHciu, &mHciu, &t1, kT, &eHciu)
+var sg5db = f("Message", &iuPT3, nil, nil, ks, &eg5db)
+var s5b4x = s(&i5b4x, &m5b4x, &t1, kT, &e5b4x)
+var sWWNk = f("Message", &iuPT3, nil, nil, ks, &eWWNk)
+var seC8n = s(&ieC8n, &meC8n, &t2, kT, &eeC8n)
+var sSrIW = f("Message", &iuPT3, nil, nil, ks, &eSrIW)
+var sL3kz = s(&iL3kz, nil, nil, ks, &eL3kz)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sfc8Y = s(&ifc8Y, &mfc8Y, nil, kM, &efc8Y)
+var sTxNN = f("key", &iI2E2, nil, nil, ks, &eTxNN)
+var sxGCD = f("value", &iNXKt, &mNXKt, nil, kL, &exGCD)
+var sLBAp = s(&iLBAp, &mLBAp, &t2, kT, &eLBAp)
+var sZKgt = f("Message", &iuPT3, nil, nil, ks, &eZKgt)
+var svunP = s(&ivunP, &mvunP, &t3, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sI2E2 = s(&iI2E2, nil, nil, ks, &eI2E2)
+var sNXKt = s(&iNXKt, &mNXKt, nil, kL, &eNXKt)
+var sUxFs = f("member", &in3VA, &mn3VA, nil, kT, &eUxFs)
+var snIVj = s(&inIVj, nil, nil, ks, &enIVj)
+var sPYIM = s(&iPYIM, &mPYIM, nil, kT, &ePYIM)
+var s8JfF = f("ForecastArn", &ic9eP, nil, nil, ks, &e8JfF)
+var sQpAa = f("StartDate", &iQBxG, nil, nil, ks, &eQpAa)
+var spFZw = f("EndDate", &iQBxG, nil, nil, ks, &epFZw)
+var sG5ux = f("Filters", &i0Bz0, &m0Bz0, nil, kM, &eG5ux)
+var s7wHZ = f("NextToken", &iEW8R, nil, nil, ks, &e7wHZ)
+var syonk = s(&iyonk, &myonk, nil, kT, &eyonk)
+var sK1RS = f("Forecast", &iCJ3U, &mCJ3U, nil, kT, &eK1RS)
+var sPzBF = s(&iPzBF, &mPzBF, nil, kT, &ePzBF)
+var sWkcD = f("WhatIfForecastArn", &iL3kz, nil, nil, ks, &eWkcD)
+var sOrJS = f("StartDate", &iQBxG, nil, nil, ks, &eOrJS)
+var slvN8 = f("EndDate", &iQBxG, nil, nil, ks, &elvN8)
+var s2Y0e = f("Filters", &i0Bz0, &m0Bz0, nil, kM, &e2Y0e)
+var s0pVk = f("NextToken", &iEW8R, nil, nil, ks, &e0pVk)
+var sujFw = s(&iujFw, &mujFw, nil, kT, &eujFw)
+var sxFoK = f("Forecast", &iCJ3U, &mCJ3U, nil, kT, &exFoK)
 
-var _AttributeValue = &s_AttributeValue
+var QueryForecast = &sDWbG
 
-var DataPoint = &sDataPoint
-var DataPoint_Timestamp = &sDataPoint_Timestamp
-var DataPoint_Value = &sDataPoint_Value
+var QueryWhatIfForecast = &sMUeJ
 
-var _DateTime = &s_DateTime
+var _AmazonForecastRuntime = &sNpKi
 
-var _Double = &s_Double
+var _Arn = &sc9eP
 
-var _ErrorMessage = &s_ErrorMessage
+var _AttributeName = &sZPlI
 
-var _Filters = &s_Filters
-var _Filters_key = &s_Filters_key
-var _Filters_value = &s_Filters_value
+var _AttributeValue = &se00n
 
-var Forecast = &sForecast
-var Forecast_Predictions = &sForecast_Predictions
+var DataPoint = &sn3VA
+var DataPoint_Timestamp = &smPJX
+var DataPoint_Value = &spzK4
 
-var InvalidInputException = &sInvalidInputException
-var InvalidInputException_Message = &sInvalidInputException_Message
+var _DateTime = &sQBxG
 
-var InvalidNextTokenException = &sInvalidNextTokenException
-var InvalidNextTokenException_Message = &sInvalidNextTokenException_Message
+var _Double = &sy7ad
 
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_Message = &sLimitExceededException_Message
+var _ErrorMessage = &suPT3
 
-var _LongArn = &s_LongArn
+var _Filters = &s0Bz0
+var _Filters_key = &sjD5R
+var _Filters_value = &sfnyj
 
-var _NextToken = &s_NextToken
+var Forecast = &sCJ3U
+var Forecast_Predictions = &sYZO2
 
-var _Predictions = &s_Predictions
-var _Predictions_key = &s_Predictions_key
-var _Predictions_value = &s_Predictions_value
+var InvalidInputException = &sHciu
+var InvalidInputException_Message = &sg5db
 
-var ResourceInUseException = &sResourceInUseException
-var ResourceInUseException_Message = &sResourceInUseException_Message
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_Message = &sWWNk
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
 
-var _Statistic = &s_Statistic
+var _LongArn = &sL3kz
 
-var _TimeSeries = &s_TimeSeries
-var _TimeSeries_member = &s_TimeSeries_member
+var _NextToken = &sEW8R
 
-var _Timestamp = &s_Timestamp
+var _Predictions = &sfc8Y
+var _Predictions_key = &sTxNN
+var _Predictions_value = &sxGCD
 
-var QueryForecastRequest = &sQueryForecastRequest
-var QueryForecastRequest_ForecastArn = &sQueryForecastRequest_ForecastArn
-var QueryForecastRequest_StartDate = &sQueryForecastRequest_StartDate
-var QueryForecastRequest_EndDate = &sQueryForecastRequest_EndDate
-var QueryForecastRequest_Filters = &sQueryForecastRequest_Filters
-var QueryForecastRequest_NextToken = &sQueryForecastRequest_NextToken
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_Message = &sZKgt
 
-var QueryForecastResponse = &sQueryForecastResponse
-var QueryForecastResponse_Forecast = &sQueryForecastResponse_Forecast
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
 
-var QueryWhatIfForecastRequest = &sQueryWhatIfForecastRequest
-var QueryWhatIfForecastRequest_WhatIfForecastArn = &sQueryWhatIfForecastRequest_WhatIfForecastArn
-var QueryWhatIfForecastRequest_StartDate = &sQueryWhatIfForecastRequest_StartDate
-var QueryWhatIfForecastRequest_EndDate = &sQueryWhatIfForecastRequest_EndDate
-var QueryWhatIfForecastRequest_Filters = &sQueryWhatIfForecastRequest_Filters
-var QueryWhatIfForecastRequest_NextToken = &sQueryWhatIfForecastRequest_NextToken
+var _Statistic = &sI2E2
 
-var QueryWhatIfForecastResponse = &sQueryWhatIfForecastResponse
-var QueryWhatIfForecastResponse_Forecast = &sQueryWhatIfForecastResponse_Forecast
+var _TimeSeries = &sNXKt
+var _TimeSeries_member = &sUxFs
 
-var AmazonForecastRuntime = &smithy.ServiceSchema{Schema: &s_AmazonForecastRuntime, Version: "2018-06-26"}
+var _Timestamp = &snIVj
+
+var QueryForecastRequest = &sPYIM
+var QueryForecastRequest_ForecastArn = &s8JfF
+var QueryForecastRequest_StartDate = &sQpAa
+var QueryForecastRequest_EndDate = &spFZw
+var QueryForecastRequest_Filters = &sG5ux
+var QueryForecastRequest_NextToken = &s7wHZ
+
+var QueryForecastResponse = &syonk
+var QueryForecastResponse_Forecast = &sK1RS
+
+var QueryWhatIfForecastRequest = &sPzBF
+var QueryWhatIfForecastRequest_WhatIfForecastArn = &sWkcD
+var QueryWhatIfForecastRequest_StartDate = &sOrJS
+var QueryWhatIfForecastRequest_EndDate = &slvN8
+var QueryWhatIfForecastRequest_Filters = &s2Y0e
+var QueryWhatIfForecastRequest_NextToken = &s0pVk
+
+var QueryWhatIfForecastResponse = &sujFw
+var QueryWhatIfForecastResponse_Forecast = &sxFoK
+
+var AmazonForecastRuntime = &smithy.ServiceSchema{Schema: &sNpKi, Version: "2018-06-26"}
